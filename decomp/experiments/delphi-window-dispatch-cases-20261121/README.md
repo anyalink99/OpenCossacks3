@@ -1,11 +1,7 @@
-# Таблицы переходов окон, диалогов и прокрутки
+# Window, Dialog, and Scroll Dispatch Tables
 
-Delphi 7 строит Windows-параметры формы, обрабатывает сообщения диалога
-открытия файла и рассчитывает прокрутку Grids. Установленные функции
-сохраняют данные окон и исходный Win32 ABI. Проверка сопоставляет размеры,
-таблицы case, графы и ссылки. Полная идентичность DefMDIChildProcA
-проверена также для использования адреса функции как аргумента.
+Delphi 7 builds Windows form parameters, handles open-file dialog messages, and computes `Grids` scrolling. The installed functions preserve window data and the original Win32 ABI. Verification matches sizes, `case` tables, control-flow graphs, and references. Full identity of `DefMDIChildProcA` is also verified when the function address is passed as an argument.
 
-Из корня запустите `python decomp/experiments/delphi-window-dispatch-cases-20261121/verify.py`.
-Путь дальнейшей проверки описан в [сборке](../../recovered/README.md).
-Пробная правка и выполнение в игре ожидают проверки.
+From the repository root, run `python decomp/experiments/delphi-window-dispatch-cases-20261121/verify.py`.
+Further verification steps are described in the [build guide](../../recovered/README.md).
+Trial edits and in-game execution remain pending.

@@ -1,7 +1,7 @@
-# Свойства оформления и выделения SynEdit
+# SynEdit Styling and Selection Properties
 
-Установлены три метода свойств на 307 уникальных байтов вне фиксированного индекса. Свежий Delphi MAP и RTTI подтверждают реализацию и нативные границы. Каждое тело прошло полный CFG, ABI, relocation и побайтовый replay. [Границы](forecast.json) · [Доказательства](proof.json)
+Installed three property methods totaling 307 unique bytes outside the fixed index. Fresh Delphi MAP and RTTI confirm implementations and native bounds. Each body passed full CFG, ABI, relocation, and byte-exact replay. [Boundaries](forecast.json) · [Proofs](proof.json)
 
-Вызовы `InvalidateLine`, `GutterChanged` и `InvalidateSelection` подтверждены ранее принятыми точными телами Pascal. Верификатор повторно проверяет владение, графы, соответствие текущей сборке и полный replay каждого из этих тел. Зачёт получают три новых метода.
+Calls to `InvalidateLine`, `GutterChanged`, and `InvalidateSelection` are confirmed by previously accepted exact Pascal bodies. The verifier re-checks ownership, graphs, agreement with the current build, and full replay for each of those bodies. Source credit goes to the three new methods.
 
-После редактирования соберите [полный EXE](../../recovered/README.md). Проверьте смену шрифта, обновление активной строки и скрытие выделения в изолированной копии. Эти проверки поведения ожидаются.
+After editing, build the [full EXE](../../recovered/README.md) and test font changes, active-line repainting, and hiding selection in an isolated copy. These behavioral checks remain pending.

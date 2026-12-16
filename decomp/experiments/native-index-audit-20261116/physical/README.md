@@ -1,41 +1,41 @@
-# Физический учёт и происхождение байтов
+# Physical Accounting and Byte Provenance
 
-`report/physical-ranges.csv` покрывает `[0, 5768048)` ровно один раз:
-75 715 смежных непустых интервалов. Границы указаны как полуоткрытые file offsets;
-для отображаемых PE-секций указан VA. Заголовки, padding и нераспознанные области
-не исключены. BSS/TLS: 37 021 байт памяти отдельно, поскольку байтов в файле нет.
+`report/physical-ranges.csv` covers `[0, 5768048)` exactly once:
+75 715 contiguous non-empty intervals. Bounds are half-open file offsets;
+for mapped PE sections, VA is provided. Headers, padding, and unrecognized regions
+are not excluded. BSS/TLS: 37 021 memory bytes separately, since they have no bytes in the file.
 
-У каждого интервала независимые оси:
+Each interval has independent axes:
 
-- `physical_kind` — консервативная классификация прежнего инвентаризатора,
-  пересчитанная по текущим входам в отдельной временной папке. Старый отчёт не менялся.
-- `build_origin` — итоговое происхождение после установленных Pascal/DCU-замен.
-  ASM отмечается только внутри действительных chunks старого индекса, а не во
-  всём размере NASM-контейнеров, содержащих `incbin`-дыры. Literal fallbacks
-  отделены от ASM; retained opaque не означает автоматически неизвестные данные.
-- `source_availability` — установленный Pascal, экспериментальный принятый
-  Pascal вне сборки, исходные данные или отсутствие принятых Pascal-исходников.
-- `system_hint` / `attribution_tier` — гипотеза подсистемы и уровень исходного
-  свидетельства, не доказательство владения. `owner_id` ссылается на `owners.json`.
+- `physical_kind` — conservative classification from the previous inventory tool,
+  recomputed on current inputs in a separate temporary folder. The old report was not changed.
+- `build_origin` — final provenance after installed Pascal/DCU replacements.
+  ASM is marked only inside valid chunks of the old index, not across the
+  entire size of NASM containers that hold `incbin` holes. Literal fallbacks
+  are separated from ASM; retained opaque does not automatically mean unknown data.
+- `source_availability` — installed Pascal, accepted experimental
+  Pascal outside the build, source data, or no accepted Pascal source.
+- `system_hint` / `attribution_tier` — subsystem hypothesis and source evidence
+  level, not proof of ownership. `owner_id` references `owners.json`.
 
-По каждой оси сумма отдельно равна размеру файла. Нельзя складывать суммы
-разных осей. `summary.json` включает их перекрёстную таблицу, секции и SHA входов.
-Предложения CFG из `../boundaries/` не получают source credit и не заменяют
-консервативные semantic labels; они имеют собственные VA/range и оговорки.
+Each axis independently sums to the file size. Sums across different axes
+cannot be added. `summary.json` includes their cross-tabulation, sections, and input SHAs.
+CFG proposals from `../boundaries/` receive no source credit and do not replace
+conservative semantic labels; they carry their own VA/range and caveats.
 
-Основная метрика: **1 076 974 /5 768 048 = 18,671377215%**. Установленные тела
-дают 1 076 970 байт, четыре DATA-байта — только путь `tools/recovery_data.py`.
-Legacy mixed сохраняет эти четыре байта из оригинала. Для DATA сверены прежний
-proof, актуальный SHA Pascal и точные emitted bytes; свежая сборка не выполнялась.
-Все установленные тела сверены с baseline SHA и accepted extents, пересечения
-отклоняются. 80 экспериментальных тел /4 826 байт не установлены и не входят
-в числитель. ASM, DCU, literal fallbacks и opaque не считаются Pascal-исходниками.
+Primary metric: **1 076 974 / 5 768 048 = 18.671377215%**. Installed bodies
+account for 1 076 970 bytes; four DATA bytes come only from the `tools/recovery_data.py` path.
+Legacy mixed retains those four bytes from the original. For DATA, the previous
+proof, current Pascal SHA, and exact emitted bytes were verified; no fresh build was run.
+All installed bodies were checked against baseline SHA and accepted extents; overlaps
+are rejected. 80 experimental bodies / 4 826 bytes are not installed and are excluded
+from the numerator. ASM, DCU, literal fallbacks, and opaque are not counted as Pascal source.
 
 ```powershell
 python tools/recovery.py run --claim CLAIM -- python decomp/experiments/native-index-audit-20261116/physical/inventory.py
 ```
 
-Можно указать `--output PATH` для нового снимка. Скрипт меняет только output,
-не native index, manifest, ledger или исторические proofs. Полное физическое
-покрытие означает отсутствие неучтённых байтов, а не полное распознавание функций,
-данных и метаданных, устранение зависимости от оригинала или готовность игры.
+Pass `--output PATH` for a new snapshot. The script modifies only output,
+never the native index, manifest, ledger, or historical proofs. Complete physical
+coverage means no unaccounted bytes, not full recognition of functions,
+data, and metadata, removal of original-binary dependence, or game readiness.

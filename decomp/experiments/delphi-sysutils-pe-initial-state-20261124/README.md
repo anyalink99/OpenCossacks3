@@ -1,11 +1,11 @@
-# Начальные данные SysUtils в секции DATA
+# SysUtils Initial Data in the DATA Section
 
-Шесть диапазонов DATA занимают 72 байта. Пять ячеек хранят стартовое состояние версии Windows. `LeadBytes` начинается с пустого множества байтов, `ExitProcList` с nil. `HexDisplayPrefix` и `cSimpleBoolStrs` ссылаются на строки Delphi, а `WesternGroups` кодирует множество языковых групп.
+Six DATA ranges occupy 72 bytes. Five slots hold initial Windows version state. `LeadBytes` starts as an empty byte set, and `ExitProcList` as nil. `HexDisplayPrefix` and `cSimpleBoolStrs` point to Delphi strings, while `WesternGroups` encodes a set of language groups.
 
-Свежие носители Delphi и MAP подтверждают объявления и ширину. Для каждого диапазона проверяется независимо найденный операнд принятой процедуры. Строки определяются по полным дескрипторам литералов вне целевых ячеек. В смешанной сборке все 72 байта заменяются инверсией и восстанавливаются из типизированных значений. [Проверка](verify.py)
+Fresh Delphi carriers and MAP confirm declarations and widths. Each range is verified via an independently matched operand of an accepted procedure. Strings are identified via complete literal descriptors outside the target slots. In the mixed build, all 72 bytes are inverted and restored from typed values. [Verification](verify.py)
 
-## Интеграция в main (24.11.2026)
+## Integration into main (2026-11-24)
 
-При интеграции ветки после этой партии установлены другие партии начальных данных, и их строки идут в манифесте после её строк. Поэтому проверка получила версию `own-rows-v2` (поле `check` в [proof.json](proof.json)). Вместо равенства всего проекта с «предыдущим проектом плюс свои строки в конце» она отдельно сравнивает строки этой партии с выведенными заново и остальные строки с предыдущим проектом. Все прочие утверждения не изменились.
+During branch integration, other initial-data batches were installed after this batch, so their manifest rows follow its rows. The check was therefore updated to version `own-rows-v2` (`check` field in [proof.json](proof.json)). Instead of asserting equality of the entire project with "previous project plus own rows at the end", it separately compares this batch's rows against freshly derived rows and all other rows against the previous project. All other assertions remain unchanged.
 
-Proof перефиксирован на дереве интеграции по варианту A. Строки партии, её asm-файлы и `proof.json` удалялись, затем выполнялся `verify.py --install`. Заново выведенные строки и asm совпали с прежними байт-в-байт, и строки вернулись на исходное место в манифесте, так что `project.json` не изменился. В proof изменились только хеши входов `verify.py` и поле `check`; таблицы и подстановки остались прежними.
+The proof was re-pinned on the integration tree using option A: the batch's rows, its `.asm` files, and `proof.json` were removed, followed by `verify.py --install`. Freshly derived rows and `.asm` matched previous outputs byte-for-byte, and the rows returned to their exact position in the manifest so `project.json` stayed unchanged. In `proof.json`, only `verify.py` input hashes and the `check` field changed; tables and substitutions stayed identical.

@@ -1,7 +1,7 @@
-# Свойства меню VCL
+# VCL Menu Properties
 
-Установлены девять методов на 426 уникальных байтов, из них 49 вне фиксированного индекса. Свежая сборка Delphi, MAP и опубликованные свойства связывают исходные методы с нативными границами. Доказательство включает полный CFG, ABI, relocation и побайтовый replay. [Границы](forecast.json) · [Доказательства](proof.json)
+Nine methods totaling 426 unique bytes are installed, of which 49 are outside the fixed index. Fresh Delphi compilation, MAP, and published properties link the source methods to native bounds. The proof covers full CFG, ABI, relocations, and byte-for-byte replay. [Bounds](forecast.json) · [Proof](proof.json)
 
-Таблицы флагов `Checks` и `Enables` проверены с учётом порядка элементов. Связь с `dwPlatformId` проходит через проверенную инициализацию `GetVersionExA`. Графические объекты и `FreeNotification` используют существующих владельцев.
+The `Checks` and `Enables` flag tables are verified including element order. The binding to `dwPlatformId` goes through the verified `GetVersionExA` initialization. Graphic objects and `FreeNotification` use existing owners.
 
-После редактирования соберите [полный EXE](../../recovered/README.md) и проверьте переключение флагов, замену списков изображений и пересчёт клавиш меню в изолированной копии. Эти проверки поведения ожидаются.
+After editing, build the [full EXE](../../recovered/README.md) and test toggling flags, replacing image lists, and recalculating menu shortcuts in an isolated copy. These behavior checks are pending.

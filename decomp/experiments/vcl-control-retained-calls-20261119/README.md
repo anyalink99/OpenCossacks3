@@ -1,7 +1,7 @@
-# Колонки, завершение ComboBox и подготовка WinHelp
+# ListView Columns, ComboBox Destruction, and WinHelp Setup
 
-В сборку включены `ReadCols` из `TCustomListView.CreateWnd`, `TCustomCombo.Destroy` и `TWinHelpViewer.MakeWinHelpHappy`, всего 362 уникальных байта. Свежий MAP, прямые вызовы из принятых CFG, ABI, relocation и exact replay проверены. [Границы](forecast.json) · [Доказательства](proof.json)
+`ReadCols` inside `TCustomListView.CreateWnd`, `TCustomCombo.Destroy`, and `TWinHelpViewer.MakeWinHelpHappy` are installed into the build, totaling 362 unique bytes. Fresh MAP, direct calls from accepted CFGs, ABI, relocation, and exact replay are verified. [Bounds](forecast.json) · [Proofs](proof.json)
 
-`ReadCols` сохраняет существующий ABI вложенной процедуры и использует `TReader` для принадлежащего контролу потока. Уничтожение ComboBox использует существующую обёртку Forms. WinHelp сохраняет существующий вызов проверки занятости окна и системный ABI. У этих зависимостей нет дополнительного зачёта в ledger.
+`ReadCols` preserves the existing nested-procedure ABI and uses `TReader` on the control's owned stream. ComboBox destruction uses the existing Forms wrapper. WinHelp preserves the existing window-busy check and system ABI. None of these dependencies receive additional ledger credit.
 
-После правки соберите [полный EXE](../../recovered/README.md). Проверьте чтение колонок из контролируемого потока, закрытие ComboBox с созданным окном и перечисление окон справки в изолированной копии. Эти сценарии остаются открытыми.
+After editing, build the [full EXE](../../recovered/README.md). Test reading columns from a controlled stream, closing a ComboBox with an active window, and enumerating help windows in an isolated copy. These scenarios remain pending.

@@ -1,28 +1,28 @@
-# Две таблицы Delphi в полном EXE
+# Two Delphi Tables in the Full EXE
 
-Полная сборка использует в том числе Borland C++ 5.0 для zlib и C++Builder 6 для JPEG. Пути, закреплённые версии и установка описаны в [CONTRIBUTING.md](../../../CONTRIBUTING.md). Из корня подготовленного checkout:
+The full build also uses Borland C++ 5.0 for zlib and C++Builder 6 for JPEG. Paths, pinned versions, and setup are documented in [CONTRIBUTING.md](../../../CONTRIBUTING.md). From the root of a prepared checkout:
 
 ```powershell
 & .\.local\recovery-venv\Scripts\python.exe tools/build_cossacks.py
 ```
 
-Команда извлекает объявления из штатных `Variants.pas` и `Controls.pas` с сохранением выражений и типа `TImeMode`. Delphi 7 компилирует их в отдельную DLL. Имена в DATA-сегменте MAP и две экспортированные функции адреса независимо указывают на одни и те же таблицы. В проект включаются следующие интервалы.
+The command extracts declarations from standard `Variants.pas` and `Controls.pas`, preserving expressions and `TImeMode`. Delphi 7 compiles them into a separate DLL. Names in the MAP `DATA` segment and two exported address functions independently point to the same tables. The following intervals enter the project:
 
-| Объявление | Адрес в игре | Смещение файла | Часть таблицы |
+| Declaration | Game VA | File offset | Table slice |
 | --- | --- | --- | --- |
-| `Variants._VarFromInt.CRangeToType` | `008F2FF0` | `004F21F0` | четыре `TVarType`, индексы −4…−1 |
-| `Controls.SetImeMode.ModeMap` | `008F3F84` | `004F3184` | восемь `Byte`, индексы `imSAlpha..imHanguel` |
+| `Variants._VarFromInt.CRangeToType` | `008F2FF0` | `004F21F0` | four `TVarType` entries, indices −4…−1 |
+| `Controls.SetImeMode.ModeMap` | `008F3F84` | `004F3184` | eight `Byte` entries, indices `imSAlpha..imHanguel` |
 
-У первого читателя подписанный индекс выбирает слово относительно `008F2FF8`. Второй читает байт относительно `008F3F80`, начиная с ordinal 4. Обе адресные константы имеют PE-релокацию. Для первой таблицы проверяются все 18 байт, а установка заканчивается перед существующим владельцем `008F2FF8`.
+In the first reader, a signed index selects a word relative to `008F2FF8`. The second reads a byte relative to `008F3F80` starting at ordinal 4. Both address constants carry PE relocations. For the first table all 18 bytes are verified, while installation stops before the existing owner at `008F2FF8`.
 
-Сборочная команда заново порождает два входа NASM из данных DLL, проверяет их против строк основного manifest и вызывает каноническую сборку маршрута 17. Версионированные копии этих двух производных входов доступны историческим сборщикам. Кэш учитывает содержимое входов. После сборки команда сверяет весь исторический образ, получает основной DRM-free EXE по правилам проекта и сравнивает его с основным эталоном. Последняя строка вывода — путь к полному `cossacks.exe`. Рядом сохраняются `historical.exe`, `proof.json`, скомпилированный DPR, DLL, подробный MAP и лог.
+The build command regenerates two NASM inputs from DLL data, checks them against main manifest rows, and invokes route 17's canonical build. Versioned copies of both derived inputs remain available to historical builders. The cache keys on input contents. After building, the command verifies the full historical image, derives the primary DRM-free EXE per project rules, and compares it against the primary reference binary. The final output line is the path to the full `cossacks.exe`; `historical.exe`, `proof.json`, compiled DPR, DLL, detailed MAP, and log are saved alongside it.
 
-Отдельная проверка под VA claim:
+Standalone check under a VA claim:
 
 ```powershell
 python tools/recovery.py run --claim UUID -- python decomp/experiments/stock-tables-20261206/verify.py
 ```
 
-Проверка инвертирует все 16 исходных байт и восстанавливает их собранными участками. Затем она меняет по одному элементу каждой таблицы во временной копии Pascal и проверяет смещения двух изменений. Штатные исходники остаются источником baseline. Поведение изменённых значений в запущенной игре отдельно не проверялось. [Зафиксированные входы и привязки](proof.json).
+Verification inverts all 16 original bytes and restores them via the assembled segments, then mutates one element of each table in a temporary Pascal copy and verifies the offsets of both changes. Standard sources remain the baseline. Runtime behavior of modified values in-game was not tested separately. [Pinned inputs and bindings](proof.json).
 
-На длинном пути Delphi 7 завершал загрузку `VariantOperationProbe.dpr` с кодом `0xC0000005` и пустым выводом. При таком сбое сборщик один раз повторяет ту же команду с короткими именами тех же каталогов NTFS. Перед повтором проверяется идентичность каталогов. Версия этого преобразования входит в ключ канонического кэша.
+On long paths, Delphi 7 exited while loading `VariantOperationProbe.dpr` with code `0xC0000005` and empty output. On that failure, the builder retries the exact command once using NTFS 8.3 short paths for the same directories after verifying directory identity. The version of this transform is part of the canonical cache key.

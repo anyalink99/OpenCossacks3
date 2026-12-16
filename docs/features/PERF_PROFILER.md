@@ -53,7 +53,7 @@ All storage is pre-allocated once in `TPerfProfiler.Create`:
 | `PERF_ZONE_SHADOWS` | `3` | `Shadows` | `render` | Shadow map generation & projection |
 | `PERF_ZONE_PATHFIND` | `4` | `Pathfind` | `sim` | A* / flow-field / `XPathfindMT` pathfinding |
 | `PERF_ZONE_SCRIPTVM` | `5` | `ScriptVM` | `sim` | PascalScript / mission / mod script execution |
-| `PERF_ZONE_AI` | `6` | `AI` | `sim` | Skirmish AI, tactical decisions, `c3ai` hooks |
+| `PERF_ZONE_AI` | `6` | `AI` | `sim` | Skirmish AI, tactical decisions, AI bridge hooks |
 | `PERF_ZONE_NETWORK` | `7` | `Network` | `net` | Lockstep turn sync, packet serialization, sockets |
 | `PERF_ZONE_AUDIO` | `8` | `Audio` | `audio` | OpenAL / mixer updates and battle SFX |
 | `PERF_ZONE_UI` | `9` | `UI` | `ui` | Minimap, HUD panels, menus, tooltips |

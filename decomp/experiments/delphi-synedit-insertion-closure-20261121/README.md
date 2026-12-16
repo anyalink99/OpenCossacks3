@@ -1,7 +1,7 @@
-# Вставка в SynEdit
+# SynEdit Insertion Closure
 
-Четыре тела из [SynEdit.pas](../../recovered/pascal-synedit79/upstream/SynEdit.pas) восстанавливают выбор режима вставки, вставку обычного текста и целых строк, а также обновление меток. Владение подтверждают парные прямые вызовы от установленного `TCustomSynEdit.SetSelTextPrimitiveEx` через вложенную `InsertText`. Доказательство проверяет декларации, строки MAP, две локальные константы множества `[scCaretX]`, полный CFG и адресные поля.
+Four bodies from [SynEdit.pas](../../recovered/pascal-synedit79/upstream/SynEdit.pas) recover insertion mode dispatch, plain-text and whole-line insertion, and mark updates. Ownership is confirmed by paired direct calls from installed `TCustomSynEdit.SetSelTextPrimitiveEx` via nested `InsertText`. The proof verifies declarations, MAP lines, two local `[scCaretX]` set constants, full CFG, and address fields.
 
-`TSynEditStringList.InsertLines` остаётся внешней типизированной зависимостью. Его диапазон занят по локальному снимку claims.
+`TSynEditStringList.InsertLines` remains an external typed dependency; its range is claimed per the local claims snapshot.
 
-Запустите `python decomp/experiments/delphi-synedit-insertion-closure-20261121/verify.py` для свежей сборки стенда и проверки воспроизведения 1 876 байт. Сквозная проверка правки с полным EXE и выполнение в игре остаются открытыми стадиями.
+Run `python decomp/experiments/delphi-synedit-insertion-closure-20261121/verify.py` for a fresh harness build and replay check of 1,876 bytes. End-to-end edit testing with full EXE and in-game execution remain open stages.

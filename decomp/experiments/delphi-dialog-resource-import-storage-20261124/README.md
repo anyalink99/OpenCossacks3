@@ -1,7 +1,7 @@
-# Таблица импорта ресурсов Dialogs
+# Dialogs Resource Import Table
 
-Delphi 7 генерирует таблицу по адресу `00440F9C`. Она содержит 15 записей для `ButtonCaptions` и `Captions`. У каждой записи три поля. Адрес назначения указывает на элемент Pascal-массива, адрес источника указывает на ячейку импорта ресурса, а смещение равно нулю для прямого указателя.
+Delphi 7 emits a table at address `00440F9C` containing 15 entries for `ButtonCaptions` and `Captions`. Each entry has three fields: destination address pointing to a Pascal array element, source address pointing to a resource import slot, and a zero offset for a direct pointer.
 
-Свежая компиляция подтверждает порядок, значения и релокации. Принятая `Dialogs.CreateMessageDialog` независимо связывает обе базы массивов. Инициализатор доказывает вход в таблицу, полный CFG и вызов загрузчика. Для адресов источников проверяются тексты ресурсов, общий сдвиг дескрипторов и независимые ячейки импорта. При поиске исключаются сами массивы назначения и инвертируются все байты оригинальной таблицы.
+Fresh compilation confirms order, values, and relocations. Accepted `Dialogs.CreateMessageDialog` independently binds both array bases. The initializer proves table entry, full CFG, and loader call. For source addresses, resource texts, shared descriptor shift, and independent import slots are verified. Search excludes the destination arrays themselves and inverts all bytes of the original table.
 
-Граница двух сборочных блоков проходит внутри одной записи. Генератор использует одно адресное выражение для обеих частей поля. Проверка смешанной сборкой восстанавливает все 184 инвертированных байта и сравнивает оба блока целиком. Полная проверка EXE и запуск в игре остаются на этапе интеграции. [Воспроизводимая проверка](verify.py)
+A boundary between two build blocks falls inside one entry; the generator uses the same address expression for both parts of the field. Mixed-build verification restores all 184 inverted bytes and compares both blocks in full. Full EXE verification and game launch remain for integration. [Reproducible check](verify.py)

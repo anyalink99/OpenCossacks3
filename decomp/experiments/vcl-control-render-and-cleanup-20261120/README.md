@@ -1,7 +1,7 @@
-# Отрисовка, хранение свойств и освобождение контролов VCL
+# VCL Control Rendering, Property Persistence, and Cleanup
 
-Установлены 29 методов и вложенных функций на 1 082 уникальных байт, из них 1 082 вне исторического индекса. [Границы](forecast.json) · [Доказательства](proof.json)
+29 methods and nested functions totaling 1,082 unique bytes are installed, all 1,082 outside the historical index. [Bounds](forecast.json) · [Proofs](proof.json)
 
-Версия носителя VCL используется для связанных участков формы и сетки. Партия включает рисование рамки, чтение проектных размеров и ширин столбцов, состояние IsControl, обновление тем и изображений, а также освобождение таймера, изображений, списков и секции синхронизации. Каждое тело имеет независимое нативное имя, точную Delphi MAP и побайтовый replay.
+The VCL carrier version is used for related form and grid routines. The batch includes border drawing, reading design sizes and column widths, IsControl state, theme and image updates, and freeing timers, images, lists, and synchronization sections. Every body has an independent native name, exact Delphi MAP, and byte-exact replay.
 
-Вызовы системных API, прочие части рендеринга, сериализации и освобождения ресурсов сохраняют действующие привязки. После правки соберите [полный EXE](../../recovered/README.md) и проверьте загрузку ширин, границы рамки, обновление изображений и освобождение связанных объектов. Проверки редактирования и выполнения ожидаются.
+System API calls and remaining parts of rendering, serialization, and resource cleanup retain their existing bindings. After editing, build the [full EXE](../../recovered/README.md) and test loading column widths, border bounds, image updates, and freeing related objects. Source-edit and runtime verification remain pending.

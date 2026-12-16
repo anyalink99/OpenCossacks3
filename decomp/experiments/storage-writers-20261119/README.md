@@ -1,40 +1,40 @@
-# Поиск Delphi-глобалов по архивному отказу
+# Finding Delphi Globals from Archived Refusals
 
-Команда `tools/recovery_storage.py` принимает имя функции с отказом VCL142 либо явную пару адресов. Она сверяет хеш квитанции компилятора, DLL, MAP и исходника, находит объявление из раздела implementation, декодирует обращения к нативной ячейке и ищет отдельную именованную функцию, которая в неё записывает. В отчёте видны исходник и строка, тип, ревизия Delphi, читающие и пишущие инструкции, ширина доступа и происхождение записанного значения, когда его можно установить.
+`tools/recovery_storage.py` takes a function name from a VCL142 refusal or an explicit address pair. It checks hashes of the compiler receipt, DLL, MAP, and source, locates the declaration in the `implementation` section, decodes accesses to the native cell, and searches for a separate named function writing to it. The report lists source file and line, type, Delphi revision, reader/writer instructions, access width, and value provenance where determinable.
 
-Из корня проекта для сохранённой сборки Controls:
+From the project root on the saved `Controls` build:
 
 ```powershell
 & ./.local/recovery-venv/Scripts/python.exe tools/recovery_storage.py --carrier .local/paired19/12 --receipt-sha256 853241ed969c3040c5854b113708e3845cd7fd8947a9445a19860055cf9d5458 --symbol Controls.DoDragOver
 ```
 
-Команда найдёт `Controls.DragObject`, объявление `TDragObject` в строке 2033 и запись из `DragInit`. Для оконного атома она показывает запись AX после `GlobalAddAtomA`, для `HintHook` — результат `SetWindowsHookExA`, для DPI — результат `GetDeviceCaps`. Квалифицированная запись из другого unit допускается при точном совпадении его исходника. Дубликат MAP-имени, конфликт пар адресов или отсутствие отдельного писателя оставляют привязку открытой. Списки исходных присваиваний привязаны к функции и переменной. При нескольких присваиваниях выбор конкретной строки требует дополнительной проверки.
+The command locates `Controls.DragObject`, its `TDragObject` declaration at line 2033, and the write in `DragInit`. For the window atom it reports the `AX` write after `GlobalAddAtomA`, for `HintHook` the `SetWindowsHookExA` result, and for DPI the `GetDeviceCaps` result. A qualified write from another unit is allowed when its source matches exactly. Duplicate MAP names, conflicting address pairs, or lack of a separate writer leave the binding open. Source assignment lists tie to function and variable; multiple assignments require extra checks to pinpoint one line.
 
-## Сравнение на тех же функциях
+## Comparison on the Same Functions
 
-В 13 исходных отказах Controls правильное имя раньше попадало в полный список 4 раза, в первую тройку — 3 раза. Новый запрос поставил его первым в **13/13**. Отдельная проверка DragTo, где прежний поиск не сформировал адресную пробу, также вернула правильное имя. В этом наборе у каждой ячейки было однозначное имя в MAP. Уже один поиск адреса в MAP даёт правильное первое место во всех случаях.
+Across 13 original `Controls` refusals, the right name previously appeared anywhere in the list 4 times and in top-3 3 times. The new query ranked it first in **13/13**. A separate check on `DragTo`—where old search emitted no address probe—also returned the right name. Every cell in this set had an unambiguous MAP name, so MAP-address lookup alone yields #1 in every case.
 
-| Архив | Функции / разные ячейки | Правильное первое имя | Найден отдельный писатель и прошёл строгий replay |
+| Archive | Functions / distinct cells | Correct #1 name | Separate writer found and strict replay passed |
 | --- | ---: | ---: | ---: |
-| Controls, исходное сравнение | 13 / 4 | 13 | 12 |
-| Controls.DragTo, отдельный случай той же ячейки ActiveDrag | 1 / 1 | 1 | 1 |
-| Forms | 3 / 1 | 3 | 3 |
-| Graphics | 3 / 1 | 3 | 2 |
+| `Controls`, baseline comparison | 13 / 4 | 13 | 12 |
+| `Controls.DragTo`, separate case of same `ActiveDrag` cell | 1 / 1 | 1 | 1 |
+| `Forms` | 3 / 1 | 3 | 3 |
+| `Graphics` | 3 / 1 | 3 | 2 |
 
-Итого 20 функций обращаются к шести разным глобалам. SetCaptureControl и InitScreenLogPixels сами оказались единственными найденными писателями соответствующих ячеек. У обеих есть MAP-имя и читатели. В рабочем результате они сохранены как unresolved. Для остальных 18 функций проверка приняла привязку с первой попытки; намеренная замена нативного адреса на соседнее слово по смещению +4 дала 18 отказов. Перекомпиляций не потребовалось. Остальные привязки и типизированные константы в этом строгом контроле взяты из принятого доказательства тела. Это изолирует проверку одной адресной пары.
+In total, 20 functions access six distinct globals. `SetCaptureControl` and `InitScreenLogPixels` turned out to be the sole found writers to their own cells; both have MAP names and readers, and remain marked `unresolved` in live output. For the remaining 18 functions, verification accepted the binding on attempt 1, while shifting the native address to the neighboring word at `+4` produced 18 refusals with zero recompiles. Other bindings and typed constants in this strict control come from each body's accepted proof, isolating verification of one address pair.
 
-| На 13 исходных функциях Controls | Строгие попытки | Успехи | До первого успеха, медиана | Все 13, медиана |
+| On the 13 original `Controls` functions | Strict attempts | Successes | To first success, median | All 13, median |
 | --- | ---: | ---: | ---: | ---: |
-| Старый список, первые три имени | 8 | 3 | 1,353 с | 1,359 с |
-| Одно имя по адресу из MAP | 13 | 13 | 1,457 с | 1,484 с |
-| MAP и отдельный писатель | 12 | 12 | 1,350 с | 1,411 с |
+| Legacy list, top three names | 8 | 3 | 1.353 s | 1.359 s |
+| Single name by MAP address | 13 | 13 | 1.457 s | 1.484 s |
+| MAP plus separate writer | 12 | 12 | 1.350 s | 1.411 s |
 
-Каждый вариант прошёл три запуска, порядок чередовался. Во всех таймерах учтена одинаковая процедура открытия и индексации архива. Список старых подсказок и вспомогательные доказательства для выставления оценки уже были загружены. На имена без однозначного MAP-адреса строгий verifier не запускался. Новый вариант дал ноль неудачных попыток против пяти у прежнего и больше успешных результатов. Время до первого успеха почти целиком занимает подготовка архива; этот опыт не устанавливает ускорения восстановления новых исходников. [Сырые замеры](benchmark.json)
+Each variant ran three times in alternating order, including the same archive open/index step in all timers. Legacy hint lists and scoring proofs were preloaded. Names without an unambiguous MAP address never ran the strict verifier. The new method had zero failed attempts vs. five legacy failures and yielded more successes. Time to first success is dominated by archive setup; this test does not establish speedup on new source recovery. [Raw timings](benchmark.json)
 
-## Воспроизведение и пределы
+## Reproduction and Limits
 
-1. Запустить `predict.py predictions.json` из каталога эксперимента. Он открывает исходный архив отказов VCL142, закреплённые нативные EXE/индекс/IDR и сохранённый носитель. Результат записывается до чтения эталонных ответов. Архив DLL/MAP создан позднее исторических попыток Forms и Graphics. Сравнение ретроспективное.
-2. Запустить `score.py predictions.json scores.json`. Он открывает принятые proofs, сверяет имена, полные тела, CFG, адресные патчи и побайтовый replay. Файл оценки содержит хеш файла прогнозов. [Прогнозы](predictions.json) · [Оценки](scores.json)
-3. `benchmark.py` повторяет сравнение по времени. `test_storage.py` проверяет локальное затенение, инициализированные глобалы, перегрузки, подмену квитанции, конфликт имён в MAP, подмену пары и случай единственного писателя. Длительные запуски выполняются под служебной бронью.
+1. Run `predict.py predictions.json` from the experiment directory. It opens the VCL142 refusal archive, pinned native EXE/index/IDR, and saved carrier, writing predictions before reading ground truth. The DLL/MAP archive postdates the historical `Forms` and `Graphics` attempts, making comparison retrospective.
+2. Run `score.py predictions.json scores.json`. It opens accepted proofs and verifies names, full bodies, CFGs, address patches, and byte-exact replay. The score file records the prediction file's hash. [Predictions](predictions.json) · [Scores](scores.json)
+3. `benchmark.py` repeats timing comparisons. `test_storage.py` tests local shadowing, initialized globals, overloads, receipt tampering, MAP name conflicts, pair tampering, and the sole-writer case. Run long jobs under a service claim.
 
-Распознавание ограничено объявлением в поддерживаемом формате исходников Delphi 7 и полями HIGHLOW в индексированных диапазонах. Неопознанные и косвенные обращения остаются открытыми. Значения и условия статические. Отчёт указывает непосредственную условную ветвь там, где установлена связь с переходом; счётчик вызывающих функций взят из индекса. Запуск игры, принятие новых тел и смена владельца данных в этот эксперимент не входят.
+Recognition is limited to declarations in supported Delphi 7 source format and `HIGHLOW` fields in indexed ranges; unrecognized and indirect accesses remain open. Values and conditions are static. Reports cite the immediate conditional branch where linked to a jump, and caller counts come from the index. Game launch, accepting new bodies, and transferring data ownership are outside this experiment.

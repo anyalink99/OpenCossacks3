@@ -1,7 +1,7 @@
 # Game routines from shape templates, round 9: globals, factories and accessors
 
 157 routines (2,088 bytes, all indexed) from the pools that remained after rounds 7 and 8:
-unowned single-chunk 6–96 byte routines outside the stock RTL/VCL units and outside other
+unowned single-chunk 6â€“96 byte routines outside the stock RTL/VCL units and outside other
 contributors' claims, with or without relocations.
 
 | Shape | Source form |

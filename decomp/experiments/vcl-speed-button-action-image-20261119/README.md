@@ -1,7 +1,7 @@
-# Изображение из действия TSpeedButton
+# TSpeedButton Action Image
 
-Установлены `TSpeedButton.ActionChange` и вложенная процедура `CopyImage` на 300 уникальных байтов. Свежий Delphi MAP, полный CFG, relocation и побайтовый replay проверены. Адрес вложенной процедуры сопоставлен с вызовом родителя и таблицей строк Delphi. [Доказательства](proof.json)
+`TSpeedButton.ActionChange` and nested procedure `CopyImage` totaling 300 unique bytes are installed. Fresh Delphi MAP, full CFG, relocations, and byte-for-byte replay are verified. The nested procedure address is matched against the parent call and Delphi line table. [Proof](proof.json)
 
-Действие может задать группу и перенести изображение в существующий `Glyph`, когда он пуст. Список изображений остаётся у действия, `Glyph` и его холст у кнопки. Доказательства фиксируют опубликованный getter и перегрузку рисования с настройками списка.
+The action can assign a group and copy an image into the existing `Glyph` when it is empty. The image list stays owned by the action; `Glyph` and its canvas stay owned by the button. Proofs pin the published getter and the drawing overload with image list settings.
 
-После редактирования соберите [полный EXE](../../recovered/README.md). Проверьте переход от пустого `Glyph` к изображению из действия, сохранение заданного изображения и работу группы кнопок. Эти проверки ожидаются.
+After editing, build the [full EXE](../../recovered/README.md). Test transitioning from an empty `Glyph` to an image from an action, preserving an assigned image, and button group behavior. These checks are pending.

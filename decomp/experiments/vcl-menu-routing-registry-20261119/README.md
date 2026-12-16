@@ -1,7 +1,7 @@
-# Маршрутизация меню, реестр и буфер обмена Delphi VCL
+# Delphi VCL Menu Routing, Registry, and Clipboard
 
-В локальную сборку включены 16 тел, 1 395 уникальных байтов. Группа добавляет обработку клавиш и мнемоник меню, обновление изображений и объединение меню, доступ к строковым и целочисленным значениям реестра и завершение операции с буфером обмена. [Перечень тел](forecast.json)
+16 bodies totaling 1,395 unique bytes are included in the local build. The group adds menu key and mnemonic handling, image updates and menu merging, access to registry string and integer values, and closing clipboard operations. [Body list](forecast.json)
 
-Свежая сборка на носителе VCL129 подтвердила привязки MAP к Pascal. Сопоставление полного CFG и ABI и replay релокаций подтвердили исходные байты. Пункты принадлежат дереву меню, ключи реестра обслуживает экземпляр `TRegistry`, а буфером управляет существующий `TClipboard`. [Доказательства](proof.json)
+A fresh build on carrier VCL129 confirmed MAP bindings to Pascal. Full CFG and ABI matching and relocation replay confirmed the original bytes. Items belong to the menu tree, registry keys are managed by the `TRegistry` instance, and the clipboard is owned by the existing `TClipboard`. [Proof](proof.json)
 
-Для проверки редактирования соберите [полный EXE](../../recovered/README.md) из рабочей копии. Проверьте выбранную правку в изолированном запуске. Для реестра используйте временный тестовый ключ, для меню проверьте мнемонику и возврат к исходному меню после разъединения. Сценарии правки и GUI остаются открытыми.
+To verify an edit, build the [full EXE](../../recovered/README.md) from the working copy. Test the chosen edit in an isolated launch. For the registry use a temporary test key; for menus test mnemonics and reverting to the original menu after unmerging. Edit and GUI scenarios remain open.

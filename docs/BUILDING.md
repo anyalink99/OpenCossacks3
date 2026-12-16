@@ -1,6 +1,6 @@
 # Building & Testing Cossacks 3 (Windows Developer Guide)
 
-This guide covers every build and verification workflow in `cossacks-deep` on Windows x64:
+This guide covers every build and verification workflow in this repository on Windows x64:
 
 1. Building the **32-bit standalone** `cossacks.exe` from `src/` (Delphi 7.1 `DCC32.EXE`).
 2. Building the **64-bit native** `cossacks64.exe` from `src/` (FPC 3.2.2 + Lazarus 3.8 LCL).
@@ -8,7 +8,7 @@ This guide covers every build and verification workflow in `cossacks-deep` on Wi
 4. Running the built executable safely in an **isolated runtime sandbox** without touching Steam installs.
 
 > [!IMPORTANT]
-> All commands below assume **Windows PowerShell 5.1+** from the repository root (`C:\projects\other\cossacks-deep`). Keep temporary build artifacts (`.dcu`, `.ppu`, `.o`, `.exe`, `.map`, logs) inside `.local/` (gitignored).
+> All commands below assume **Windows PowerShell 5.1+** from the repository root (`<repo-root>`). Keep temporary build artifacts (`.dcu`, `.ppu`, `.o`, `.exe`, `.map`, logs) inside `.local/` (gitignored).
 
 ---
 
@@ -81,7 +81,7 @@ python tools/build_standalone.py --verbose --verify-pe
 Install or extract **Lazarus 3.8.0 Windows 64-bit** (which bundles **FPC 3.2.2** and precompiled `x86_64-win64` LCL units) into `.local/fpc64`:
 
 1. Download `lazarus-3.8-fpc-3.2.2-win64.exe` from the official Lazarus / SourceForge releases.
-2. Install into `C:\projects\other\cossacks-deep\.local\fpc64` (check **Secondary installation** if you already have Lazarus installed elsewhere so your global environment stays untouched).
+2. Install into `<repo-root>\.local\fpc64` (check **Secondary installation** if you already have Lazarus installed elsewhere so your global environment stays untouched).
 3. Verify the local layout:
 
 ```powershell
@@ -200,7 +200,7 @@ Never overwrite your installed Steam `cossacks.exe` or modify user mods/saves in
 
 ```powershell
 $SteamGameDir = "C:\Program Files (x86)\Steam\steamapps\common\Cossacks 3"
-$Sandbox = "C:\projects\other\cossacks-deep\.local\runtime_sandbox"
+$Sandbox = Join-Path (Get-Location) ".local\runtime_sandbox"
 
 New-Item -ItemType Directory -Force -Path $Sandbox | Out-Null
 

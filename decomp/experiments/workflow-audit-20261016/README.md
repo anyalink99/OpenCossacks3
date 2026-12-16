@@ -1,111 +1,111 @@
-**Аудит восстановления Cossacks EXE — 16 октября 2026.**
+**Cossacks EXE Recovery Audit — October 16, 2026.**
 
-Рекомендация: сохранить существующий строгий контур доказательства, развить поддержку Delphi ABI/границ/данных и очередь кандидатов; Ghidra RPC использовать как постоянный источник контекста, REA подключать адресно. Массовый запуск LLM на весь EXE сейчас будет многократно встречать ограничения инструментов. Полную стоимость восстановления в Weekly Usage этот замер не определил: счётчик не изменился, а сложные классы кода ещё не проходят проверку.
+Recommendation: keep the existing strict proof loop, expand Delphi ABI/bounds/data support and the candidate queue; use Ghidra RPC as a persistent context source and apply REA selectively. Running an LLM across the entire EXE right now would repeatedly hit tooling limitations. This measurement did not determine the full recovery cost in Weekly Usage: the counter did not move, and complex code classes do not yet pass verification.
 
-Это аудит и ограниченная калибровка, а не изменение производственного пайплайна. Исходный EXE, manifest, checkers и recovered-проект сохранены. Старые незакоммиченные материалы REA сохранены отдельно от этой работы.
+This is an audit and bounded calibration, not a change to the production pipeline. The original EXE, manifest, checkers, and recovered project are preserved. Old uncommitted REA materials are preserved separately from this work.
 
-**Фактическое покрытие.**
+**Actual coverage.**
 
-| Слой | Тел | Байтов | Что доказано |
+| Layer | Bodies | Bytes | What is proven |
 |---|---:|---:|---|
-| Индекс функций | 22 368 | 2 997 258 | Объявленные диапазоны; объединение интервалов даёт столько же уникальных байтов |
-| Pascal в текущем recovered | 796 | 17 572 | Тела перекомпилируются; 3,56% индексированных тел, 0,586% байтов |
-| Stock DCU в recovered | 94 | 4 115 | Связанные библиотечные тела; это не восстановленные исходники RTL |
-| Отдельные эксперименты, ещё не установлены | 64 | 4 236 | 36 small RPC + 13 medium RPC + 3 новых из REA/control + 12 Sol; пересечений с recovered нет |
-| Осталось после всех этих доказательств | 21 414 | 2 971 335 | Не считать автоматически игровым кодом: здесь остаются библиотеки и неизвестные категории |
+| Function index | 22,368 | 2,997,258 | Declared ranges; interval union yields the same unique bytes |
+| Pascal in current recovered | 796 | 17,572 | Bodies recompile; 3.56% of indexed bodies, 0.586% of bytes |
+| Stock DCU in recovered | 94 | 4,115 | Linked library bodies; not recovered RTL source |
+| Separate experiments, not yet installed | 64 | 4,236 | 36 small RPC + 13 medium RPC + 3 new from REA/control + 12 Sol; zero overlap with recovered |
+| Remaining after all these proofs | 21,414 | 2,971,335 | Do not automatically treat as game code: libraries and unknown categories remain here |
 
-С учётом всех опытов Pascal-body evidence составляет 860 тел / 21 808 байт, то есть 0,728% индексированных байтов. Установка экспериментальных тел в основной проект ещё не выполнена. Даже body-exact не доказывает исходные имена, прототипы, структуры или восстановление вызываемых функций.
+Counting all experiments, Pascal-body evidence totals 860 bodies / 21,808 bytes, i.e., 0.728% of indexed bytes. Installing experimental bodies into the main project has not yet been performed. Even body-exact does not prove original names, prototypes, structs, or recovery of callees.
 
-Текущий `recovered/build/cossacks.exe` действительно имеет SHA256 оригинала `1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040`. Это полноценная смешанная сборка с ASM/opaque, а не полные Pascal-исходники. Свежую сборку всего проекта в этом аудите не запускали; проверены существующий результат, manifest и отдельные экспериментальные proof.
+The current `recovered/build/cossacks.exe` indeed matches the original SHA256 `1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040`. It is a full mixed build with ASM/opaque, not complete Pascal source. A fresh build of the entire project was not launched in this audit; the existing output, manifest, and individual experimental proofs were verified.
 
-За пределами индекса в executable-секциях находятся 2 330 470 байт: 2 193 599 в CODE и 136 871 в `.bind`. Это смесь встроенных данных и неизвестного кода, не 2,33 MB доказанно недостающих функций. До классификации этой области знаменатель «весь EXE» не закрыт. Остальные PE-данные тоже нужны для полного проекта, но не являются функциями.
+Outside the index in executable sections lie 2,330,470 bytes: 2,193,599 in CODE and 136,871 in `.bind`. This is a mix of embedded data and unknown code, not 2.33 MB of proven missing functions. Until this region is classified, the "whole EXE" denominator is not closed. Remaining PE data is also required for a complete project, but is not functions.
 
-Среди оставшихся тел есть 187 групп буквально одинаковых байтов, 588 участников, 401 повтор сверх первого. Это полезный материал для шаблонов, но переносы адресов и контекст могут различаться; эти повторы не вычтены из объёма работ. RTTI даёт 1308 классов, 14 форм и 28 205 фактов о точках входа; это контекст, не столько восстановленных тел. `metadata_links` содержит 7008 адресов с подсказками. В `delphi_metadata.compiler` стоит `None`, а IDR fingerprints — кандидаты нескольких версий: закреплённый DCC32 и совпадения кода не доказывают единственную точную сборку оригинального компилятора.
+Among remaining bodies there are 187 groups of literally identical bytes, 588 members, 401 duplicates beyond the first. This is useful material for templates, though relocations and context may differ; these duplicates are not subtracted from the workload. RTTI provides 1,308 classes, 14 forms, and 28,205 entry-point facts; this is context, not recovered bodies. `metadata_links` holds 7,008 addresses with hints. `delphi_metadata.compiler` is `None`, and IDR fingerprints show candidates from multiple versions: the pinned DCC32 and code matches do not prove a single exact original compiler build.
 
-**Что работает в существующих workflow.**
+**What works in existing workflows.**
 
-| Workflow | Подтверждённый результат | Ограничение и следующий шаг |
+| Workflow | Confirmed result | Limitation and next step |
 |---|---|---|
-| `decompiled/`, `findings/`, metadata, именование Ghidra | Исследовательский контекст, связи классов/данных/подсистем | Связать утверждения с VA, evidence и confidence; псевдо-C и имя не засчитывать как source recovery |
-| `decomp/source` + address linker | Из 164 прежних кандидатов приняты 161, 14 273 байта; 58 literal / 103 address-resolved | Это подготовленный workbench, его 98% нельзя переносить на весь EXE |
-| Шаблонное восстановление | 635 дополнительных тел, 3299 байт; быстрые batch compile/проверки | Узкие семейства; перенести новые устойчивые LLM-находки в параметризованные шаблоны |
-| CPU behavior harness | Проверки регистров, flags и собственной памяти; для 635 принятых шаблонов 40 640 случаев | Ограниченный integer-контур; нет общего доказательства для FPU/SEH/вызовов и всех входов |
-| Stock RTL/DCU probes | 94 из 147 кандидатов; 49 неразрешённых identity, 4 indirect-jump/table блока | Расширить probes, сохранить неоднозначность; не смешивать DCU и собственные Pascal-тела |
-| Persistent pipeline | Pins, checkpoint/journal, продолжение, ограниченный retry, whole-image hash | Автоматизирует текущие шаблоны/DCU, не весь процесс LLM-восстановления; три задания повторили одинаковые шесть отказов |
-| Ghidra RPC | Small: 36/40, 367 байт; medium: 13/40, 2714 байт | Хороший транспорт контекста, но типы/ABI требуют проверки компилятором; выборки разной трудности |
-| REA | Treatment 2/10; control 2/10; объединение 3 новых тела, 807 байт | Ускорение не установлено: время control неполное, один запуск, разные истории. 9/10 dossiers, 4/5 traces, 97 unknowns |
-| Graph-link / out-of-line | Рост двух setter-тел 7→22 байта с общим helper, 256 CPU cases; отдельный leaf 7→15 | Это демонстрация изменяемости, не новые восстановленные функции и не универсальный linker |
-| Игровой runtime smoke | Ранее подтверждены меню/карта/короткая симуляция | Длительная работа и все подсистемы не покрыты. Replay исключён текущими правилами проекта |
+| `decompiled/`, `findings/`, metadata, Ghidra naming | Exploratory context, class/data/subsystem links | Link claims to VA, evidence, and confidence; do not count pseudo-C or names as source recovery |
+| `decomp/source` + address linker | 161 of 164 prior candidates accepted, 14,273 bytes; 58 literal / 103 address-resolved | Curated workbench; its 98% rate cannot be extrapolated to the full EXE |
+| Template recovery | 635 additional bodies, 3,299 bytes; fast batch compile/checks | Narrow families; promote stable new LLM findings into parameterized templates |
+| CPU behavior harness | Register, flag, and owned-memory checks; 40,640 cases for 635 accepted templates | Bounded integer loop; no general proof for FPU/SEH/calls or all inputs |
+| Stock RTL/DCU probes | 94 of 147 candidates; 49 unresolved identities, 4 indirect-jump/table blocks | Expand probes, preserve ambiguity; do not mix DCUs and owned Pascal bodies |
+| Persistent pipeline | Pins, checkpoint/journal, resume, bounded retry, whole-image hash | Automates current templates/DCUs, not full LLM recovery; three jobs repeated the same six failures |
+| Ghidra RPC | Small: 36/40, 367 bytes; medium: 13/40, 2,714 bytes | Good context transport, but types/ABI require compiler verification; samples vary in difficulty |
+| REA | Treatment 2/10; control 2/10; union 3 new bodies, 807 bytes | Speedup not established: control timing incomplete, single run, different histories. 9/10 dossiers, 4/5 traces, 97 unknowns |
+| Graph-link / out-of-line | Two setter bodies grew 7→22 bytes with shared helper, 256 CPU cases; separate leaf 7→15 | Demonstrates modifiability, not new recovered functions or a general linker |
+| Game runtime smoke | Menu/map/short simulation previously confirmed | Long runs and all subsystems uncovered. Replay excluded by current project rules |
 
-У REA canonical bundle содержит 41 запись, 21,4 MB до сжатия; четыре referenced evidence ID не закрыты внутри bundle. Это не обесценивает отдельные byte/proof результаты, но требует отдельного статуса полноты evidence. Холодный импорт занимал около 235 секунд; сохранять сессию и запрашивать ограниченный контекст разумнее, чем делать новый импорт для каждого адреса.
+In REA, the canonical bundle contains 41 entries, 21.4 MB uncompressed; four referenced evidence IDs are not closed inside the bundle. This does not invalidate individual byte/proof results, but requires a separate evidence-completeness status. Cold import took about 235 seconds; keeping a session alive and requesting bounded context is more sensible than re-importing per address.
 
-**Новая калибровка Sol.**
+**New Sol calibration.**
 
-Модель `gpt-6.1-sol`, reasoning `high` подтверждены локальной телеметрией дочернего агента. Speed/service tier не раскрыты, поэтому Standard не заявляется. Основной Astra-чат во время прогона не выполнял аудит, но делал ожидания и короткие сообщения о статусе. Их накладной расход не отделяется аккаунтным счётчиком: это окно запуска Sol с сопровождением родителя, а не идеально изолированное измерение одной модели. Пользователь подтвердил отсутствие других задач аккаунта. Отдельный рост счётчика 3→4% до запуска относится к подготовке/аудиту и не приписывается Sol.
+Model `gpt-6.1-sol`, reasoning `high`, confirmed by local child-agent telemetry. Speed/service tier is not disclosed, so Standard is not claimed. The main Astra chat did not run the audit during the run, but waited and sent short status messages. Their overhead is not separable in the account counter: this is a Sol run window with parent supervision, not an ideally isolated single-model measurement. The user confirmed no other tasks on the account. A separate 3→4% counter increase before launch belongs to prep/audit and is not attributed to Sol.
 
-Frozen seed 20261016, 24 новых VA, по четыре из шести взаимоисключающих групп. Исключены baseline 890 и все 80 адресов прежних выборок, а не только успехи. Сначала определена выборка, затем прочитан контекст; замены после неудач отсутствуют. Размер ограничен 1200 байт; хвост 278 функций / 735 814 байт не тестировался. Полный порядок классификации сохранён в `calibration/selection.json`.
+Frozen seed 20261016, 24 new VAs, four from each of six mutually exclusive groups. Excluded baseline 890 and all 80 addresses from prior selections, not just successes. Selection was fixed before reading context; no replacements after failures. Size capped at 1,200 bytes; the tail of 278 functions / 735,814 bytes was not tested. Full classification precedence is saved in `calibration/selection.json`.
 
-| Группа | Размер пула | Выбрано | Exact | Байтов выбрано → exact |
+| Group | Pool size | Selected | Exact | Bytes selected → exact |
 |---|---:|---:|---:|---:|
-| Простые | 673 | 4 | 2 | 40 → 8 |
-| Ветвления | 479 | 4 | 4 | 90 → 90 |
-| Циклы | 110 | 4 | 2 | 224 → 97 |
-| Прямые вызовы | 8035 | 4 | 4 | 153 → 153 |
-| Данные / indirect / FPU / SEH | 8800 | 4 | 0 | 472 → 0 |
-| Границы / большие тела | 3023 | 4 | 0 | 1676 → 0 |
-| Всего | 21 120 | 24 | 12 | 2655 → 348 |
+| Simple | 673 | 4 | 2 | 40 → 8 |
+| Branches | 479 | 4 | 4 | 90 → 90 |
+| Loops | 110 | 4 | 2 | 224 → 97 |
+| Direct calls | 8,035 | 4 | 4 | 153 → 153 |
+| Data / indirect / FPU / SEH | 8,800 | 4 | 0 | 472 → 0 |
+| Boundaries / large bodies | 3,023 | 4 | 0 | 1,676 → 0 |
+| Total | 21,120 | 24 | 12 | 2,655 → 348 |
 
-Пул плюс исключённый хвост = 21 398, отличается от общего остатка 21 414 вследствие исключения всех старых выборок и новых принятых тел. Это не ошибка суммирования. Группы hard/boundary плюс хвост составляют примерно 84,7% байтов этого пула. Равные четыре наблюдения на группу не отражают их долю в EXE; 50% успеха по выборке не является прогнозом полного покрытия.
+Pool plus excluded tail = 21,398, differing from the total remaining 21,414 due to excluding all prior selections and newly accepted bodies. This is not a summation error. Hard/boundary groups plus tail account for roughly 84.7% of pool bytes. Equal four-item strata do not reflect EXE proportions; 50% sample success is not a forecast of full coverage.
 
-14 Pascal-кандидатов, максимум два содержательных прохода: 11 exact после первого, 12 после второго. Принято 348 байт, 13,1% выбранных байтов; 2 literal, 10 address-resolved. Десять случаев диагностированы без компиляции, два rejected. Главные причины: CDQ/IDIV не поддержаны bounds checker, x87, FS/SEH, REP, косвенные вызовы, нестандартный регистровый ABI, parent frame и несмежные диапазоны. Понимание формулы не равно принятому телу; блокер checker не означает неспособность модели понять код.
+14 Pascal candidates, at most two substantive passes: 11 exact after pass 1, 12 after pass 2. Accepted 348 bytes, 13.1% of selected bytes; 2 literal, 10 address-resolved. Ten cases diagnosed without compilation, two rejected. Main causes: CDQ/IDIV unsupported by bounds checker, x87, FS/SEH, REP, indirect calls, non-standard register ABI, parent frame, and non-contiguous ranges. Understanding a formula does not equal an accepted body; a checker blocker does not mean the model failed to understand the code.
 
-Проведена независимая повторная проверка всех 12 принятых тел по архивным DLL/MAP и неизменённым checkers, с проверкой совпадения PAS с submissions: **12/12 подтверждены, 348 байт**, pins сохранены. Это не новый runtime-тест и не свежая повторная компиляция.
+Independent re-verification of all 12 accepted bodies against archived DLL/MAP and unmodified checkers, checking PAS matches submissions: **12/12 confirmed, 348 bytes**, pins preserved. This is not a new runtime test or fresh recompilation.
 
-Замер 23:09:37–23:20:00 UTC 15 октября (02:09:37–02:20:00 МСК 16 октября), 623 секунды. Evidence RPC 13,77 s, connection RPC 19,91 s, успешные batch compile+verify 0,677 s; они не включают все неудачные попытки. Остаток времени нельзя назвать чистым compute модели.
+Measurement window 23:09:37–23:20:00 UTC Oct 15 (02:09:37–02:20:00 MSK Oct 16), 623 seconds. Evidence RPC 13.77 s, connection RPC 19.91 s, successful batch compile+verify 0.677 s; these do not include all failed attempts. The remaining time cannot be called pure model compute.
 
-Последний счётчик токенов всего дочернего сеанса: 2 602 651 input, из них 2 521 216 cached; 81 435 uncached input и 21 527 output. Reasoning 3978 уже входит в output. Кеш около 96,87% входа. Повторная передача контекста учтена на каждом вызове; это не 2,6M разных прочитанных токенов. Финальный счётчик включает ответ после конечного usage snapshot; отдельный предшествующий счётчик сохранён в JSON. Эти числа полезны для сравнения запусков, но не дают формулы перевода в недельный процент.
+Final token counter for the entire child session: 2,602,651 input, of which 2,521,216 cached; 81,435 uncached input and 21,527 output. Reasoning 3,978 is already included in output. Cache hit rate ~96.87% of input. Repeated context transmission is counted on every call; this is not 2.6M distinct tokens read. The final counter includes the response after the final usage snapshot; a separate prior counter is saved in JSON. These numbers are useful for comparing runs, but give no formula for translating into weekly percentage.
 
-**Weekly Usage: измерение и сценарии.**
+**Weekly Usage: measurement and scenarios.**
 
-Факт: **4% → 4% → 4%**, одно окно Pro с reset `1792649594`. Показанный delta — 0 п.п. Это не нулевой реальный расход. При обычном округлении счётчика до целого и своевременном обновлении такая запись совместима с расходом менее 1 п.п.; правила округления/задержки не подтверждены, поэтому даже этот предел условный. Нельзя получить ни надёжный средний расход на функцию, ни верхнюю границу стоимости всего проекта.
+Observed: **4% → 4% → 4%**, single Pro window with reset `1792649594`. Reported delta: 0 pp. This is not zero actual consumption. Under standard integer rounding and timely updates, such a reading is consistent with usage below 1 pp; rounding/delay rules are unconfirmed, so even that bound is conditional. Neither reliable average cost per function nor an upper bound on full project cost can be derived.
 
-Подписочный расход зависит от модели, контекста и режима. API-цены и кредитные ставки не переводятся напрямую в включённую квоту. Fast/Ultrafast также меняют расход, а режим текущего прогона неизвестен. Источник: [официальная документация OpenAI](https://learn.chatgpt.com/docs/pricing).
+Subscription consumption depends on model, context, and mode. API prices and credit rates do not translate directly into included quota. Fast/Ultrafast also change consumption, and the mode of this run is unknown. Source: [official OpenAI documentation](https://learn.chatgpt.com/docs/pricing).
 
-Для представления масштаба введём **q** — будущий измеренный расход на сопоставимую пачку из 24 функций в процентных пунктах недельной квоты. Условная цена одного прохода: `21 414 / 24 × q = 892,25 × q`. Это модель чувствительности при одинаковом среднем труде на функцию, не экстраполяция доказанного успеха; большие тела и ранние отказы нарушают это допущение.
+To illustrate scale, introduce **q** — future measured consumption for a comparable 24-function batch in percentage points of weekly quota. Conditional single-pass cost: `21,414 / 24 × q = 892.25 × q`. This is a sensitivity model assuming uniform average effort per function, not an extrapolation of proven success; large bodies and early refusals violate that assumption.
 
-| Условный q, НЕ измеренный | Один проход по остатку | Эквивалент полных недельных квот | Три таких прохода |
+| Assumed q (NOT measured) | One pass over remainder | Equivalent full weekly quotas | Three such passes |
 |---|---:|---:|---:|
-| 0,1 п.п. | 89% | 0,89 | 268% |
-| 0,3 п.п. | 268% | 2,68 | 803% |
-| 0,8 п.п. | 714% | 7,14 | 2141% |
+| 0.1 pp | 89% | 0.89 | 268% |
+| 0.3 pp | 268% | 2.68 | 803% |
+| 0.8 pp | 714% | 7.14 | 2,141% |
 
-Это три примера возможной цены прохода, без присвоения вероятностей. «Три прохода» — арифметический сценарий, а не утверждение, что трёх хватит. 100% здесь означает одну полную недельную квоту этого аккаунта, не календарную неделю непрерывной работы. Различие затрат между группами пока не измерено; нельзя получить надёжный взвешенный бюджет из единственного общего delta=0.
+These are three examples of possible single-pass cost, without assigning probabilities. "Three passes" is an arithmetic scenario, not a claim that three suffice. Here 100% means one full weekly quota of this account, not a calendar week of continuous work. Cost differences across groups are unmeasured; no reliable weighted budget can be built from a single aggregate delta=0.
 
-| Желаемый итог | Что позволяет оценить текущий замер | Что не вошло |
+| Desired outcome | What the current measurement estimates | What is excluded |
 |---|---|---|
-| Карта программы и статическое понимание | Условная цена первого обзора по формуле выше | Проверка семантики, неизвестный код, общие типы и связи подсистем |
-| Собираемый и изменяемый проект с проверенными высокоуровневыми реализациями | Смешанный проект уже существует; полного исходного восстановления бюджет пока не измерен | Backend/ABI, FPU/SEH, данные, интеграция, поведенческие fixtures, runtime; число повторных проходов неизвестно |
-| Полное восстановление native-кода с byte-exact доказательством | Проверяем отдельные тела; стоимость и достижимость полного покрытия пока не ограничены сверху | Все предыдущие задачи плюс границы/внутренние входы/таблицы/размещение и закрытие unknown code; ASM-копия исходного EXE не засчитывается |
+| Program map and static understanding | Conditional first-pass survey cost by the formula above | Semantic verification, unknown code, shared types, and subsystem links |
+| Buildable, editable project with verified high-level implementations | Mixed project already exists; full source recovery budget unmeasured | Backend/ABI, FPU/SEH, data, integration, behavior fixtures, runtime; number of re-passes unknown |
+| Full native recovery with byte-exact proof | Individual bodies verified; full-coverage cost and feasibility not upper-bounded | All prior tasks plus boundaries/internal entries/tables/placement and closing unknown code; ASM copy of original EXE does not count |
 
-Для двух последних целей конечный численный диапазон сейчас означал бы выдумать стоимость неподдерживаемого хвоста. Формула будущего бюджета: `sum(N_group × cost_per_attempt_group × attempts_per_accepted_group) + shared_backend + integration + unknown_code`. Для неподдерживаемой группы нельзя подставлять нулевую стоимость отказа вместо стоимости её завершения.
+For the last two goals, giving a finite numerical range now would invent the cost of the unsupported tail. Future budget formula: `sum(N_group × cost_per_attempt_group × attempts_per_accepted_group) + shared_backend + integration + unknown_code`. For an unsupported group, zero refusal cost cannot substitute for its completion cost.
 
-**Порядок улучшений и критерии результата.**
+**Improvement priority order and acceptance criteria.**
 
-| Приоритет | Изменение | Ожидаемая польза / трудность | Как проверить |
+| Priority | Change | Expected benefit / effort | How to verify |
 |---|---|---|---|
-| P0 | Единый ledger по binary hash + VA/ranges, статусы understood/candidate/body-exact/integrated/behavior-tested | Высокая прозрачность, небольшая/средняя работа; устраняет двойной счёт 64 экспериментальных тел | Пересчёт даёт ровно 796 Pascal + 94 DCU в baseline; все 64 отдельно |
-| P0 | Кеш отказов по body/source/context hash и версии relevant generator/checker | Убирает повторные бесполезные попытки; небольшая/средняя работа | Без изменённых входов шесть прежних отказов не компилируются снова; релевантная правка разрешает retry |
-| P0 | Preflight поддерживаемости и отдельные очереди understand / recover / backend-blocked | Не тратить дорогие source passes на известный невозможный proof | Все десять блокеров новой выборки получают точную категорию до генерации; чтение контекста остаётся доступным |
-| P1 | Отделить доказательство границ recovery от ограничений relocation graph-link; добавить CDQ/IDIV и Delphi parent-frame/ABI support | Высокая системная отдача, средняя/большая работа | Сохранить все прежние positive/negative controls; тестировать реальные тела и повреждённые границы/привязки, не расширять whitelist вслепую |
-| P1 | Массовые RTL/VCL probes, общий каталог типов/ABI, продвижение зависимостей/SCC | Высокая отдача на общих callees; средняя/большая работа | Свежие полные body proof, неоднозначность сохранена; у крупнейшего hub 0x00705944 — 4159 direct callers, но это потенциальный охват, не гарантированные новые тела |
-| P1 | Стабильная очередь LLM: компактный dossier, bounded passes, compile feedback, сохраняемые evidence | Масштабирует удачный Sol workflow; средняя работа | Метрики accepted bytes/attempt, uncached input/output, причина отказа; свежая frozen выборка и одинаковый лимит обоих вариантов |
-| P2 | FPU/SEH, indirect target sets, данные и whole-game behavior | Необходимы для основной массы байтов; большая работа, бюджет неизвестен | Fixtures на FPU/исключения/память, отрицательные случаи, затем ограниченные native runtime checkpoints |
-| P2 | Закрыть неизвестные области CODE и `.bind` | Уточняет полный объём EXE; большая работа | Каждая область классифицирована как код/данные/паддинг/unknown с доказательством, без автоматического приписывания к функциям |
+| P0 | Unified ledger by binary hash + VA/ranges, statuses understood/candidate/body-exact/integrated/behavior-tested | High transparency, small/medium work; removes double-counting of 64 experimental bodies | Recount yields exactly 796 Pascal + 94 DCU in baseline; all 64 separate |
+| P0 | Failure cache keyed by body/source/context hash and relevant generator/checker versions | Eliminates repeated useless attempts; small/medium work | With unchanged inputs, six prior failures are not recompiled; relevant edit re-enables retry |
+| P0 | Supportability preflight and separate understand / recover / backend-blocked queues | Avoid spending expensive source passes on known impossible proofs | All ten blockers in the new sample get accurate categories before generation; context reading remains available |
+| P1 | Decouple recovery boundary proofs from graph-link relocation limits; add CDQ/IDIV and Delphi parent-frame/ABI support | High systemic payoff, medium/large work | Keep all prior positive/negative controls; test real bodies and corrupted bounds/bindings, never widen whitelists blindly |
+| P1 | Bulk RTL/VCL probes, shared type/ABI catalog, dependency/SCC promotion | High payoff on shared callees; medium/large work | Fresh full body proofs, ambiguity preserved; largest hub 0x00705944 has 4,159 direct callers, which is potential reach, not guaranteed new bodies |
+| P1 | Stable LLM queue: compact dossier, bounded passes, compile feedback, persisted evidence | Scales the working Sol workflow; medium work | Metrics: accepted bytes/attempt, uncached input/output, refusal reason; fresh frozen sample and equal budget for both variants |
+| P2 | FPU/SEH, indirect target sets, data, and whole-game behavior | Required for the bulk of bytes; large work, budget unknown | Fixtures for FPU/exceptions/memory, negative cases, then bounded native runtime checkpoints |
+| P2 | Close unknown CODE and `.bind` regions | Pins down full EXE scope; large work | Every region classified as code/data/padding/unknown with proof, without automatic function attribution |
 
-У pipeline глобальный input key сейчас включает все `toolchain/c3/*.py`: даже нерелевантное изменение скрипта инвалидирует job. Отсюда полезно разделить зависимости стадий; проверки compiler/binary/checker pins при этом обязательны. Этот аудит намеренно хранит свои скрипты вне toolchain, чтобы не менять его ключ.
+Currently the pipeline's global input key includes all `toolchain/c3/*.py`: even an unrelated script edit invalidates a job. Splitting stage dependencies is therefore useful while keeping compiler/binary/checker pin checks mandatory. This audit deliberately keeps its scripts outside `toolchain` to avoid changing its key.
 
-Следующий экономически осмысленный замер — после P0 и первого ABI/checker улучшения: заранее замороженные пачки с отдельным расходом по сложности, тем же режимом модели и коротким контекстом. Для относительной ошибки от округления порядка 10–20% нужна суммарная разница счётчика примерно 10 п.п. при консервативной неопределённости 1–2 п.п.; сначала следует выяснить задержку обновления. Это предложение следующего этапа, такой расход в текущем аудите не запускался.
+The next economically meaningful measurement comes after P0 and the first ABI/checker upgrade: pre-frozen batches with separate cost tracking by complexity, the same model mode, and short context. For ~10–20% relative rounding error, a total counter delta of ~10 pp is needed given conservative 1–2 pp uncertainty; update latency should be determined first. This is a proposal for the next stage; no such spend was run in this audit.
 
-**Воспроизводимость.**
+**Reproducibility.**
 
-Из корня репозитория: `python decomp/experiments/workflow-audit-20261016/build_audit.py` пересчитает факты из сохранённых входов; `python decomp/experiments/workflow-audit-20261016/verify_calibration.py` повторит proof по архивным MAP/DLL. Полные источники, evidence, результаты компиляций и usage snapshots находятся в `calibration/`. `audit-facts.json`, `independent-validation.json`, `calibration-token-telemetry.json` и `forecast.json` — машинные результаты. Калибровка закончена; broad implementation, интеграция кандидатов, commit/push и запуск установленной игры не выполнялись.
+From the repository root: `python decomp/experiments/workflow-audit-20261016/build_audit.py` recomputes facts from saved inputs; `python decomp/experiments/workflow-audit-20261016/verify_calibration.py` replays proofs against archived MAP/DLL. Full sources, evidence, compile outputs, and usage snapshots live in `calibration/`. `audit-facts.json`, `independent-validation.json`, `calibration-token-telemetry.json`, and `forecast.json` are machine outputs. Calibration is finished; broad implementation, candidate integration, commit/push, and launching the installed game were not performed.

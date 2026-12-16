@@ -1,7 +1,7 @@
-# События компонентов Indy
+# Indy Component Events
 
-В локальную сборку включены `TIdComponent.BeginWork`, `TIdComponent.DoWork`, `TIdUDPServer.BroadcastEnabledChanged` и `TIdUDPServer.DoUDPRead`. Всего 203 уникальных байта вне фиксированного индекса. [Границы](forecast.json)
+`TIdComponent.BeginWork`, `TIdComponent.DoWork`, `TIdUDPServer.BroadcastEnabledChanged`, and `TIdUDPServer.DoUDPRead` have been added to the local build—203 unique bytes outside the fixed index. [Boundaries](forecast.json)
 
-Свежие Delphi и MAP подтверждают исходные тела. Проверены соответствующие смещения VMT и селектор DMT, границы CFG, ABI и побайтовый replay. Владение сокетом, потоком входных данных и записями привязки остаётся у исходных вызывающих объектов. [Доказательства](proof.json)
+Fresh Delphi and MAP confirm the source bodies. Corresponding VMT offsets and DMT selector, CFG boundaries, ABI, and byte-for-byte replay are verified. Ownership of the socket, input stream, and binding records stays with the original caller objects. [Proofs](proof.json)
 
-После правки соберите [полный EXE](../../recovered/README.md). Для проверки используйте изолированный локальный компонент с собственным обработчиком и loopback-трафиком. Проверки правки и событий остаются открытыми.
+After editing, build the [full EXE](../../recovered/README.md). Verify using an isolated local component with a custom handler and loopback traffic. Edit and event tests remain open.

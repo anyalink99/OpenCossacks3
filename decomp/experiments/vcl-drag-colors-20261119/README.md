@@ -1,7 +1,7 @@
-# Перетаскивание и имена цветов VCL
+# VCL Dragging and Color Names
 
-В сборку включены `TControl.DoDragMsg` и `Graphics.IdentToColor` на 251 уникальный байт. Свежий MAP, прямые вызовы в принятых CFG, ABI, relocation и побайтовый replay подтверждают границы и привязки. [Границы](forecast.json) · [Доказательства](proof.json)
+`TControl.DoDragMsg` and `Graphics.IdentToColor` totaling 251 unique bytes are included in the build. Fresh MAP, direct calls in accepted CFGs, ABI, relocations, and byte-for-byte replay confirm bounds and bindings. [Bounds](forecast.json) · [Proof](proof.json)
 
-Проверены 52 записи таблицы имён и их значения, размеры классов перетаскивания и три записи флага владения. Общая таблица, флаг и классы сохраняют нативных владельцев.
+52 entries of the color name table and their values, drag class sizes, and three ownership flag writes are verified. The shared table, flag, and classes retain their native owners.
 
-После правки соберите [полный EXE](../../recovered/README.md). Проверьте распознавание имени цвета и сценарии начала, движения и завершения перетаскивания с собственными контролами. Эти проверки остаются открытыми.
+After editing, build the [full EXE](../../recovered/README.md). Test color name resolution and drag start, move, and end scenarios on custom controls. These checks remain pending.

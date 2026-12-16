@@ -1,7 +1,7 @@
-# Таблица тангенсов корон в GLScene Imposter
+# Corona Tangent Lookup Table in GLScene Imposter
 
-`TGLStaticImposterBuilderCoronas.PrepareCoronaTangentLookup` устанавливает 346 уникальных индексированных байт Pascal в интервале `[0055E79C,0055E8F6)`.
+`TGLStaticImposterBuilderCoronas.PrepareCoronaTangentLookup` installs 346 unique indexed Pascal bytes in `[0055E79C,0055E8F6)`.
 
-Тело из `GLImposter.pas` работает с заимствованным представлением коллекции. В нативных VMT и RTTI подтверждены владелец, поле массива на смещении 28 и размер записи 12 байт. Нативный поиск по таблице подтверждает верхнюю границу на смещении 4 и ссылку на корону на смещении 8. Последняя верхняя граница получает `1e30`, как в нативной инструкции. Закреплённый справочный исходник задаёт это значение полю нижней границы.
+The body from `GLImposter.pas` operates on a borrowed view of the collection. Native VMT and RTTI confirm the owner, the array field at offset 28, and the 12-byte record size. The native table lookup confirms the upper bound at offset 4 and the corona reference at offset 8. The final upper bound receives `1e30`, matching the native instruction; the pinned reference source assigns that value to the lower-bound field.
 
-Повторная проверка выполняется командой `python decomp/experiments/glscene-corona-tangent-20261122/verify.py`. Проверены свежая компиляция, MAP, ABI, полный CFG, релокации, владение и точный replay. Нативные зависимости включают доступ к элементам коллекции и типизированные операции Delphi над динамическим массивом. Нативный поиск по таблице остаётся без изменений. Общий checkpoint, проверка редактирования исходника и проверка поведения ожидаются. Редактируемый сценарий для проверки поведения включает подготовку и выбор корон на нижней границе, между коронами и на верхней границе.
+Re-run verification with `python decomp/experiments/glscene-corona-tangent-20261122/verify.py`. Fresh compilation, MAP, ABI, full CFG, relocations, ownership, and exact replay are verified. Native dependencies include collection item access and typed Delphi dynamic-array operations; the native lookup remains unchanged. Full checkpoint, source-edit check, and behavioral verification remain pending. The editable behavioral scenario covers preparing and selecting coronas at the lower bound, between coronas, and at the upper bound.

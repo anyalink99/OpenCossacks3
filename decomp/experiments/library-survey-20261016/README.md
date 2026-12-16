@@ -1,29 +1,28 @@
-# Исторические GLScene и DWS II: исследование 16 октября 2026
+# Historical GLScene and DWS II: Survey of October 16, 2026
 
-Исследование в пределах десяти минут. Новое восстановленное покрытие: **0 байт**.
-Найдены дополнительные кандидаты; production manifest и accepted ledger не менялись.
+Time-boxed ten-minute survey. New recovered coverage: **0 bytes**.
+Additional candidates were identified; production manifest and accepted ledger were untouched.
 
-Скомпилированы оригинальные исходники трёх вариантов геометрии и GeometryBB
-закреплённым Delphi 7, затем применён существующий `literal_hits`: полное тело,
-замкнутый CFG, отсутствие адресных ссылок и relocations. DLL-пробы не запускались.
-Все неоднозначные адреса сохранены. Совпадение машинного тела не доказывает
-происхождение, ABI, имя и владение модулем.
+Original sources of three geometry variants and `GeometryBB` were compiled with
+pinned Delphi 7, then scanned with existing `literal_hits` (full body, closed CFG,
+no address references or relocations). No probe DLLs were executed. All ambiguous
+addresses are retained. Machine-body equality does not prove provenance, ABI,
+original name, or module ownership.
 
-| Геометрия | Символы MAP | Совпавшие символы | С единственным адресом | Уникальные байты кандидатов | Байты вне accepted ledger |
+| Geometry | MAP symbols | Matched symbols | Single address | Unique candidate bytes | Bytes outside accepted ledger |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| GLScene 0.9.1, архив 2003 | 351 | 113 | 61 | 4 430 | 2 828 |
-| GLScene 1.0.0.0714, архив 2006 | 374 | 108 | 59 | 3 794 | 2 188 |
-| Ранее исследованный Lazarus snapshot | 521 | 121 | 68 | 3 986 | 2 380 |
+| GLScene 0.9.1, 2003 archive | 351 | 113 | 61 | 4 430 | 2 828 |
+| GLScene 1.0.0.0714, 2006 archive | 374 | 108 | 59 | 3 794 | 2 188 |
+| Previously surveyed Lazarus snapshot | 521 | 121 | 68 | 3 986 | 2 380 |
 
-У каждого варианта GeometryBB совпали шесть символов / 590 байт; все уже приняты.
-Суммы таблицы нельзя складывать: версии покрывают пересекающиеся адреса.
-Число совпавших символов также отличается от числа адресов из-за алиасов и
-одинаковых реализаций в разных модулях.
+Every `GeometryBB` variant matched six symbols / 590 bytes, all already accepted.
+Table totals cannot be summed because versions overlap on addresses, and matched symbol
+counts differ from address counts due to aliases and identical bodies across units.
 
-Версия 2003 года дала **15 адресов / 771 байт**, которых нет ни в прежнем
-geometry probe, ни в принятых исходниках. Семь адресов однозначны, всего 343 байта:
+The 2003 version yielded **15 addresses / 771 bytes** absent from both the previous
+geometry probe and accepted sources. Seven addresses are unique, totaling 343 bytes:
 
-| Символ исходника | Native VA | Размер |
+| Source symbol | Native VA | Size |
 | --- | --- | ---: |
 | VectorLerp | 004A2C00 | 51 |
 | VectorLerp | 004A2DB0 | 68 |
@@ -33,82 +32,75 @@ geometry probe, ни в принятых исходниках. Семь адре
 | SinCos | 004A6624 | 16 |
 | MaxFloat | 004A6C5C | 113 |
 
-Это основание продолжать поиск ранних ревизий, но не идентификация точной версии.
-771 байт — около 0,026% закреплённого знаменателя 2 997 258, даже если впоследствии
-удастся принять все кандидаты. Находка не подтверждает возможность быстро закрыть 10%.
+This justifies searching earlier revisions, not pinpointing the exact version.
+771 bytes is ~0.026% of the pinned 2,997,258 denominator even if all candidates are
+eventually accepted; this finding does not imply a quick path to 10%.
 
-## Проверка гипотезы DWScript
+## Checking the DWScript Hypothesis
 
-Оригинальный DWS II 2.0 от 7 сентября 2003 скачан и собран с удержанием конструктора
-TDelphiWebScriptII и связанных классов. В MAP 1 037 символов dws2-модулей.
-Найдены 46 совпавших символов, **все тела размером 1–10 байт**: пустые методы,
-геттеры, COM-заготовки и другие неразличимые короткие последовательности.
-Это не подтверждает использование DWS II в игре; проба не гарантирует линковку
-всех функций библиотеки.
+Original DWS II 2.0 (September 7, 2003) was downloaded and compiled retaining the
+`TDelphiWebScriptII` constructor and related classes, yielding 1,037 `dws2` symbols in MAP.
+46 symbols matched, **all 1–10 bytes long**: empty methods, getters, COM stubs, and other
+indistinguishable short sequences. This does not confirm DWS II in the game (nor does the
+probe guarantee linking every library function).
 
-В полном архиве, включая demos/libraries, обнаружено 646 объявлений классов.
-С игровым RTTI по имени пересекаются только TStack, TRegExpr, ERegExpr.
-Игровые dsBase/dsProgram/dsCompiler/dsPasTokenizer и 28 классов TDS* отличаются
-от dws2-модулей и не имеют соответствующих TDS-имён в архиве. Название формы
-frmDWSDebugger само по себе не доказывает библиотеку DWScript. Другой движок или
-сильно изменённый fork остаются гипотезами; Dream Scripter не установлен.
+Across the entire archive (including demos/libraries), 646 class declarations were found,
+overlapping game RTTI by name only on `TStack`, `TRegExpr`, and `ERegExpr`.
+The game's `dsBase`/`dsProgram`/`dsCompiler`/`dsPasTokenizer` and 28 `TDS*` classes differ
+from `dws2` units and have no matching `TDS` names in the archive. Form name `frmDWSDebugger`
+alone does not prove DWScript. Another engine or heavily modified fork remains a hypothesis;
+Dream Scripter is not established.
 
-## Следующая задача: идентифицировать ds* / TDS* и найти исходники
+## Next Task: Identify ds* / TDS* and Locate Sources
 
-Поставлена пользователем после исследования. Это план дальнейшей работы,
-а не уже выполненная идентификация движка. DWScript, Dream Scripter и собственная
-разработка остаются проверяемыми гипотезами.
+Assigned by the user after the survey. This is a plan for follow-up work,
+not a completed engine identification. DWScript, Dream Scripter, and an in-house
+engine all remain testable hypotheses.
 
-1. **Собрать отпечаток движка из закреплённого EXE.** Сохранить полный список
-   ds-модулей, TDS-классов, родителей, размеров, VMT/RTTI и доступных имён методов.
-   Найти диагностические сообщения компилятора, грамматику/ключевые слова,
-   строки версии, copyright, пути исходников и ссылки из инициализации модулей.
-   Каждую находку связать с VA и входным SHA; отсутствие строки не считать
-   доказательством отсутствия библиотеки.
-2. **Искать по редким сочетаниям признаков.** Начать с `TDSPasTokenizer`,
-   `TDSCompilerFuncCall`, `TDSCompileProgInfo`, `dsTypeArray`, `dsPasTokenizer`
-   и точных текстов ошибок. Проверить исторические Git/SVN/CVS-репозитории,
-   SourceForge, Google Code Archive, сайты авторов и Internet Archive.
-   Сначала искать происхождение семейства; современные похожие названия
-   не принимать за совпавший движок.
-3. **Составить каталог кандидатов и происхождения.** Для каждой библиотеки
-   записать автора, первичный URL, версию/дату, лицензию, commit или SHA архива,
-   доступность исходников и поддержку Delphi 7. Отдельно фиксировать совпавшие
-   классы/модули/сообщения и противоречия. Если исходники не найдены, сохранить
-   проверенные запросы, архивные ссылки и конкретные пробелы для продолжения.
-4. **Проверить наиболее сильных кандидатов сборкой.** Использовать закреплённый
-   D7 и отдельные пробы, которые удерживают токенизатор, компилятор и программу.
-   Сопоставить структуры/ABI, нетривиальные полные тела, константы и связи вызовов.
-   При необходимости проверить несколько исторических ревизий. Общие геттеры,
-   пустые методы и совпадения 1–10 байт сами по себе не подтверждают библиотеку.
-5. **Зафиксировать вывод и следующий объём восстановления.** Результат задачи —
-   отчёт с подтверждённым семейством и границами знания о версии/fork, либо
-   обоснованное «не установлено»; каталог доступных исходников и воспроизводимая
-   проба. Только после проверки владения и ABI предложить незанятые функции
-   для восстановления через shared claim. Кандидаты, идентичности и готовые DCU
-   не увеличивают accepted source coverage.
+1. **Collect an engine fingerprint from the pinned EXE.** Record the full list of
+   `ds*` units, `TDS*` classes, parents, sizes, VMT/RTTI, and available method names.
+   Extract compiler diagnostics, grammar/keywords, version strings, copyrights, source paths,
+   and unit-init references. Tie every finding to its VA and input SHA; never treat an absent
+   string as proof that a library was not used.
+2. **Search using rare signature combinations.** Start with `TDSPasTokenizer`,
+   `TDSCompilerFuncCall`, `TDSCompileProgInfo`, `dsTypeArray`, `dsPasTokenizer`,
+   and exact error messages across historical Git/SVN/CVS repos, SourceForge,
+   Google Code Archive, author sites, and the Internet Archive. Identify the family first;
+   do not conflate similar modern names with a matching engine.
+3. **Catalog candidates and provenance.** For each library, record author, primary URL,
+   version/date, license, archive commit or SHA, source availability, and Delphi 7 support,
+   noting matching classes/units/messages alongside contradictions. If sources are not found,
+   archive queries, links, and concrete gaps for follow-up.
+4. **Verify top candidates by compilation.** Use pinned D7 and standalone probes retaining
+   tokenizer, compiler, and program classes to match layouts/ABI, non-trivial full bodies,
+   constants, and call graphs across historical revisions as needed. Generic getters,
+   empty methods, and 1–10-byte matches alone never confirm a library.
+5. **Document findings and next recovery scope.** Deliver a report naming the confirmed
+   family and version/fork bounds—or a justified "unestablished"—plus a source catalog and
+   reproducible probe. Only after verifying ownership and ABI should unclaimed functions be
+   proposed for recovery via shared claims. Candidates, identities, and prebuilt DCUs do
+   not increase accepted source coverage.
 
-## Повторение и артефакты
+## Reproduction and Artifacts
 
-Из корня данного worktree, с установленными repo requirements:
+From this worktree root with repo requirements installed:
 
 ```powershell
 python decomp/experiments/library-survey-20261016/prepare_downloads.py --downloads .local/library-survey
 python tools/recovery.py run --claim YOUR_ACTIVE_CLAIM -- python decomp/experiments/library-survey-20261016/survey.py --reference-root C:/projects/other/cossacks-deep --downloads .local/library-survey
 ```
 
-`--reference-root` указывает собственный настроенный checkout с закреплёнными
-EXE/index/compiler и ранее подготовленным GLScene snapshot. Скрипт пишет только
-артефакты эксперимента. Загрузчик проверяет SHA всех трёх архивов и извлекает
-исходные тексты в ignored `.local`; сторонние исходники не добавлены в Git.
-Происхождение исходного snapshot: decomp/UPSTREAM.md, commit
-9f4613144017cf2df2aaa6884adde2b948afccae.
+`--reference-root` points to a configured checkout containing the pinned EXE/index/compiler
+and previously prepared GLScene snapshot. The script writes only experiment artifacts.
+The downloader checks SHA hashes of all three archives and extracts sources into ignored
+`.local`; no third-party sources are added to Git. Snapshot provenance: `decomp/UPSTREAM.md`,
+commit `9f4613144017cf2df2aaa6884adde2b948afccae`.
 
-`report.json` содержит хеши binary/index/compiler/ledger, все кандидаты и отдельную
-проверку DWS. Рядом сохранены DPR/MAP/compiler.log каждой из семи успешных сборок.
-DLL/DCU остаются локальными. Проверены повторная сборка и тот же набор GL-кандидатов;
-принятия нового source proof и запуска игры не было.
+`report.json` stores binary/index/compiler/ledger hashes, all candidates, and the separate
+DWS check, with DPR/MAP/`compiler.log` for all seven successful builds alongside (DLL/DCU
+stay local). Re-compilation and identical GL candidate sets were verified; no new source
+proof was accepted and the game was not launched.
 
-Первичные источники: [GLScene 0.9.1](https://sourceforge.net/projects/glscene/files/GLScene/GLScene%20v0.9.1%20Beta/),
+Primary sources: [GLScene 0.9.1](https://sourceforge.net/projects/glscene/files/GLScene/GLScene%20v0.9.1%20Beta/),
 [GLScene 1.0.0.0714](https://sourceforge.net/projects/glscene/files/GLScene/GLScene%20v1.0.0.0714/),
 [DWS II 2.0](https://sourceforge.net/projects/dws/files/DWSII%20-%20Stable/V%202.0/).

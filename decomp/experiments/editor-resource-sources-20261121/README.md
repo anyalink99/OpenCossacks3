@@ -1,7 +1,7 @@
-# Редактируемые формы и строки Windows
+# Editable Forms and Windows String Tables
 
-Источники в `decomp/recovered/source-editor-resources/` содержат двенадцать текстовых форм Delphi и 27 JSON-таблиц ресурсов Windows по числовым ID и языку. Из них собираются 23 559 байт форм и 18 938 байт строк. В каждом случае привязаны тип, имя или ID, язык и физическое смещение в ресурсном каталоге PE. Хвостовое выравнивание строковых таблиц в зачёт не включено.
+Sources in `decomp/recovered/source-editor-resources/` contain twelve Delphi text forms and 27 JSON Windows resource tables keyed by numeric ID and language. They assemble into 23,559 bytes of forms and 18,938 bytes of strings. Each entry binds its type, name or ID, language, and physical offset in the PE resource directory. Trailing padding of string tables is excluded from credit.
 
-`verify.py` свежим Delphi 7 компилирует конвертер `ObjectTextToBinary`, проверяет структуру потока каждой формы, собирает символические представления NASM и сравнивает каждый результат с нативным ресурсом. Правка заголовка редактора аргументов меняет ровно один ожидаемый байт. Карта установленных интервалов приведена в `proof.json`; проверка появления изменённой формы в окне игры ожидается.
+`verify.py` compiles the `ObjectTextToBinary` converter fresh with Delphi 7, verifies the stream structure of each form, assembles symbolic NASM representations, and compares every output against the native resource. Editing the caption of the argument editor changes exactly one expected byte. The map of installed ranges is recorded in `proof.json`; verifying that the modified form renders in the game window remains pending.
 
-`check_data_build.py` проводит совместный тест через обычный `decomp.py mixed build`. В тестовой копии исходного EXE заменяются все 530 302 байта четырёх новых групп данных. Восемьдесят штатных блоков восстанавливают их и дают совпадение образа размером 5 768 048 байт. Остальные байты для этого теста предоставлены эталоном. [Итог](mixed-check.json).
+`check_data_build.py` runs an integrated test via the standard `decomp.py mixed build`. In a test copy of the original EXE, all 530,302 bytes across four new data groups are overwritten. Eighty standard blocks restore them and yield a byte-exact 5,768,048-byte image. All other bytes for this test come from the reference image. [Summary](mixed-check.json).

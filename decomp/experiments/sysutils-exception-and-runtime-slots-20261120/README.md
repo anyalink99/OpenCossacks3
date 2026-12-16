@@ -1,7 +1,7 @@
-# Обработчики исключений и указатели RTL в Delphi SysUtils
+# Delphi SysUtils Exception Handlers and RTL Pointers
 
-Семь тел из [SysUtils.pas](../../recovered/pascal-fast-rtl-123/SysUtils.pas) подключают и освобождают обработчики исключений, находят класс по коду ошибки, форматируют Variant через установленные процедуры и выбирают обработчик GetDiskFreeSpaceExA.
+Seven bodies from [SysUtils.pas](../../recovered/pascal-fast-rtl-123/SysUtils.pas) install and release exception handlers, look up exception classes by error code, format Variants through installed procedures, and select the GetDiskFreeSpaceExA handler.
 
-Проверка повторяет сборку Delphi 7, сверяет владельцев по MAP, полностью проверяет CFG и воспроизводит машинные байты после релокаций. Таблица классов подтверждена по 22 позициям и RTTI. Для каждого системного обработчика проверены инструкции инициализации и слот. Ресурсы исключений сверены по текстам и модулям. Обе функции форматирования сохраняют типы AnsiString и WideString и используют назначенные Variants процедуры.
+Verification repeats the Delphi 7 build, confirms owners via MAP, verifies the full CFG, and replays machine bytes after relocations. The class table is verified across all 22 entries and RTTI. For each system handler, initialization instructions and slot are verified. Exception resources are checked by text and module. Both formatting functions preserve AnsiString and WideString types and invoke the assigned Variants procedures.
 
-Манифест подключает эти тела к полной сборке по [CONTRIBUTING.md](../../../CONTRIBUTING.md). Таблица классов, хранилище указателей и внешние процедуры сохраняют нативных владельцев. Проверки редактирования и поведения изменённого EXE остаются pending.
+The manifest wires these bodies into the full build per [CONTRIBUTING.md](../../../CONTRIBUTING.md). The class table, pointer storage, and external procedures retain their native owners. Source-edit and modified-EXE behavior checks remain pending.

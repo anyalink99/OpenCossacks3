@@ -1,7 +1,7 @@
 # SysUtils.StrLFmt
 
-В основную сборку подключена 73-байтная перегрузка Delphi 7 по адресу `0x40ddac`. Типизированная локальная запись закрепляет машинный стековый слот результата `PChar`. Порядок аргументов, ограничение длины буфера и добавление нулевого терминатора сохраняются в полном replay.
+The 73-byte Delphi 7 overload at `0x40ddac` has been integrated into the main build. A typed local record anchors the machine stack slot for the `PChar` result. Argument order, buffer length clamping, and null-terminator appending are preserved in full replay.
 
-Верификатор свежо компилирует Pascal и проверяет MAP, полный CFG, ABI трёх регистровых аргументов и открытого массива, вызовы `StrLen` и `FormatBuf`, relocation и побайтовое совпадение. Вход подтверждают два независимо принятых вызова из `ExceptionErrorMessage` и `WinHelpViewer.DisplayTopic`.
+The verifier compiles the Pascal source fresh and checks the MAP, full CFG, three-register-argument and open-array ABI, calls to `StrLen` and `FormatBuf`, relocations, and byte-for-byte match. Entry ownership is confirmed by two independently accepted calls from `ExceptionErrorMessage` and `WinHelpViewer.DisplayTopic`.
 
-Редактируемая реализация находится в `decomp/recovered/pascal-sysutils-strlfmt/SysUtils.pas`. Проверка поведения после изменения исходника остаётся pending.
+The editable implementation lives in `decomp/recovered/pascal-sysutils-strlfmt/SysUtils.pas`. Behavioral verification after source modification remains pending.

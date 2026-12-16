@@ -1,7 +1,7 @@
-# Загрузка материала и TextureEx в GLScene
+# Loading Material and TextureEx in GLScene
 
-Партия устанавливает 82 индексированных байта Pascal. `TGLTextureEx.Loaded` занимает `[004EE7D8,004EE804)`, `TGLMaterial.Loaded` — `[004EF41C,004EF42B)`, а `TGLCustomSceneObject.Loaded` — `[004CD0DC,004CD0F3)`.
+This batch installs 82 indexed Pascal bytes: `TGLTextureEx.Loaded` occupies `[004EE7D8,004EE804)`, `TGLMaterial.Loaded` occupies `[004EF41C,004EF42B)`, and `TGLCustomSceneObject.Loaded` occupies `[004CD0DC,004CD0F3)`.
 
-Коллекция компилируется из исходного `GLTexture.pas`. Заимствованные классы используют поля материала и коллекции в живых нативных объектах. Смещение материала подтверждено нативным конструктором, а смещение коллекции и её тип — доказанным `GetTextureEx` и RTTI. В загрузчике материала вызов getter заменён доступом к полю под проверкой `Assigned`. Такой доступ сохраняет порядок вызовов и точные байты нативного тела. Проверены также унаследованный слот загрузки, аксессор элемента и сохранённый вызов расчёта матрицы текстуры.
+The collection compiles from original `GLTexture.pas`. Borrowed classes access material and collection fields on live native objects. The material offset is confirmed by the native constructor, and the collection offset and type by proven `GetTextureEx` and RTTI. In the material loader, the getter call is replaced by a field read guarded by `Assigned`, preserving call order and exact native bytes. The inherited load slot, item accessor, and preserved texture-matrix calculation call are also verified.
 
-Повторная проверка выполняется командой `python decomp/experiments/glscene-texture-loaded-20261122/verify.py`. Общий checkpoint, проверка правки исходника и проверка поведения остаются открытыми. Для проверки поведения нужны загрузка объекта сцены с пустой коллекцией и загрузка нескольких элементов с пересчётом их текстурных матриц.
+Re-run verification with `python decomp/experiments/glscene-texture-loaded-20261122/verify.py`. Full checkpoint, source-edit check, and behavioral verification remain open; behavioral testing requires loading a scene object with an empty collection and loading multiple items while recalculating their texture matrices.

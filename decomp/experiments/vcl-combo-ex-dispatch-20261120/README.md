@@ -1,7 +1,7 @@
-# Окно ComboBoxEx и перечисление строк для автодополнения
+# ComboBoxEx Window Handling and AutoComplete Enumeration
 
-Установлены 12 методов на 822 уникальных байт, из них 798 вне исторического индекса. [Границы](forecast.json) · [Доказательства](proof.json)
+12 methods totaling 822 unique bytes are installed, including 798 outside the historical index. [Bounds](forecast.json) · [Proofs](proof.json)
 
-Партия подключает создание и освобождение окна, изменение списка изображений, выбор классов коллекций и action link, обновление элемента и методы Next, Reset и Skip адаптера IEnumString. Доказательство сверяет VMT и динамические селекторы, класс Win32 ComboBoxEx32, таблицу стилей и делегаты получения владельца коллекции и освобождения оконного callback.
+The batch wires window creation and destruction, image list changes, collection and action-link class selection, item updates, and the Next, Reset, and Skip methods of the IEnumString adapter. The proof verifies VMT and dynamic selectors, the Win32 ComboBoxEx32 class, the style table, and delegates for retrieving the collection owner and freeing the window callback.
 
-Инициализация COM и Win32, создание экземпляра адаптера и прочие методы сохраняют существующие привязки. После правки соберите [полный EXE](../../recovered/README.md) и проверьте полный и частичный запрос строк, обновление элемента и освобождение окна после автодополнения. Проверки редактирования и выполнения ожидаются.
+COM and Win32 initialization, adapter instantiation, and other methods retain their existing bindings. After editing, build the [full EXE](../../recovered/README.md) and test full and partial string fetches, item updates, and window destruction after autocomplete. Source-edit and runtime verification remain pending.

@@ -1,5 +1,5 @@
-# Разметка редактора AIX и отладчика Delphi Web Script
+# AIX Editor and Delphi Web Script Debugger Form Layouts
 
-В `source-editor-layouts` доступны свойства, дочерние компоненты, меню, обработчики и размещение двух форм. Свойство `Bitmap = {}` служит границей с исходным списком изображений. Сборка игры устанавливает два отдельных участка каждой формы и сохраняет прежний список изображений между ними.
+`source-editor-layouts` exposes properties, child components, menus, handlers, and layout for two forms. The `Bitmap = {}` property serves as the boundary with the original image list. The game build installs two separate sections of each form while preserving the existing image list between them.
 
-`verify.py` компилирует конвертер Delphi 7, сериализует обе формы, находит границу свойства по структуре потока и собирает четыре участка NASM. Подмена прежних байтов в этих участках устраняется полностью. Проверка сопоставляет реконструированные формы с именованными ресурсами PE. Сериализованный тип, размер и содержимое обеих битовых карт исключены из зачёта. Запуск редакторов в игре ожидается.
+`verify.py` compiles the Delphi 7 converter, serializes both forms, locates the property boundary from the stream structure, and assembles four NASM sections. Any corruption of original bytes in these sections is fully reversed. Verification compares the reconstructed forms against the named PE resources. The serialized type, size, and payload of both bitmaps are excluded from credit. Launching the editors in-game remains pending.

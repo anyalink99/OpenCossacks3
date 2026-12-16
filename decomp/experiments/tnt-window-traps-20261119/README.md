@@ -1,7 +1,7 @@
-# Оконная ловушка TNT
+# TNT Window Trap Management
 
-Установлены `FindOrCreateWinControlTrap`, вложенный `GetObjectInstance`, `SubClassWindowProc` и `SubClassControl` на 355 уникальных байтов. Свежий Delphi MAP, полный CFG, relocation и побайтовый replay проверены. [Границы](forecast.json) · [Доказательства](proof.json)
+`FindOrCreateWinControlTrap`, nested `GetObjectInstance`, `SubClassWindowProc`, and `SubClassControl` are installed totaling 355 unique bytes. Fresh Delphi MAP, full CFG, relocation, and byte-exact replay are verified. [Bounds](forecast.json) · [Proofs](proof.json)
 
-Тело поиска повторно использует ловушку из переходного списка или передаёт создание конструктору. Список и экземпляр остаются у TNT. Поля процедуры и экземпляра `WindowProc` меняются вместе. Исходные обработчики и текст сохраняются через существующие методы. Полный CFG обработчика подтверждает границу вызова. Его тело остаётся в исходном EXE.
+The lookup body reuses an existing trap from the transient list or delegates creation to the constructor. The list and instance remain owned by TNT. The `WindowProc` procedure and instance fields are updated together. Original handlers and text are preserved through existing methods. The handler's full CFG confirms the call boundary; its body remains in the original EXE.
 
-После редактирования соберите [полный EXE](../../recovered/README.md). Проверьте повторное создание окна, отсутствие дублированной ловушки, сохранение текста и возврат к исходному обработчику при освобождении. Эти проверки ожидаются.
+After editing, build the [full EXE](../../recovered/README.md). Test window recreation, absence of duplicate traps, text preservation, and restoring the original handler on destruction. These checks remain pending.

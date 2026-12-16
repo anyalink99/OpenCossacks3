@@ -1,40 +1,38 @@
-# Пакет Classes и SysUtils из RTLProbe123
+# Classes and SysUtils Batch from RTLProbe123
 
-Одна свежая сборка Delphi 7 проверила 91 адрес. В основной манифест вошли
-10 тел на 2 602 байта, включая 2 143 байта вне фиксированного индекса.
-Список [отбора](selection.json) фиксирует базу ledger, интервалы, границы
-добавленных владельцев и причины исключения 17 обнаруженных адресов.
-[Отчёт](proof.json) хранит обе CFG, полные сигнатуры и строки MAP, привязки,
-побайтовый replay и отказы по каждому кандидату.
+A single fresh Delphi 7 build checked 91 addresses. Ten bodies totaling 2,602 bytes
+entered the main manifest, including 2,143 bytes outside the fixed index.
+The [selection list](selection.json) pins the ledger base, intervals, boundaries
+of added owners, and exclusion reasons for 17 discovered addresses.
+The [report](proof.json) stores both CFGs, full signatures and MAP lines, bindings,
+byte-exact replay, and refusals for every candidate.
 
-| Семейство | Установлено |
+| Family | Installed |
 | --- | --- |
-| Файлы | `SysUtils.GetFileVersion` с освобождением буфера и проверенным аргументом `VerQueryValueA`. |
-| Потоки | `TStream.SetSize(const NewSize: Int64)`; виртуальные операции потока остаются у классов-потомков. |
-| Коллекции и строки | `CollectionsEqual`, `TStrings.AddStrings`, `Exchange`, `Move`, `ReadData`. Списки и элементы сохраняют исходное владение, а обновление и очистка используют штатные вызовы Delphi. |
-| Сериализация | `TWriter.WriteData` и вложенная `WriteCollectionProp` из `TWriter.WriteProperty`. Экземпляры и состояние writer остаются у существующих владельцев. |
-| RTL | `SysUtils.ErrorHandler` сохраняет нативные привязки обработчиков и контекст Delphi. |
+| Files | `SysUtils.GetFileVersion` with buffer cleanup and verified `VerQueryValueA` argument. |
+| Streams | `TStream.SetSize(const NewSize: Int64)`; virtual stream operations remain with subclasses. |
+| Collections and strings | `CollectionsEqual`, `TStrings.AddStrings`, `Exchange`, `Move`, `ReadData`. Lists and items retain original ownership; update and cleanup use standard Delphi calls. |
+| Serialization | `TWriter.WriteData` and nested `WriteCollectionProp` from `TWriter.WriteProperty`. Instances and writer state stay with existing owners. |
+| RTL | `SysUtils.ErrorHandler` retains native handler bindings and Delphi context. |
 
-Overload определяется сигнатурой и строками MAP. У вложенной процедуры
-проверяется также сигнатура родителя. Привязки переиспользуются после
-совпадения полных хешей тел и воспроизведения архивного replay на текущих
-DLL и EXE. Новые привязки литерала, VMT и обратных вызовов проверяются по
-конкретным потребителям. Нативные ASM-помощники и данные остаются на
-существующих адресах.
+Overloads are identified by signature and MAP lines; nested procedures also
+verify the parent signature. Bindings are reused after matching full body hashes
+and reproducing archived replay on current DLL and EXE images. New literal, VMT,
+and callback bindings are verified via specific consumers. Native ASM helpers and
+data remain at their existing addresses.
 
-81 адрес не установлен. Для 26 разошёлся код, для 27 требуется дальнейшая
-проверка границ `finally`, у одного осталась открытая цель вызова.
-Ещё 27 соответствуют ASM, внешней реализации или заглушке в исходнике.
-У 12 адресов за пределами пакета границы или владение пока не установлены.
-Пять адресов заняты действующими claims.
+81 addresses were not installed: 26 differed in code, 27 require further
+`finally`-boundary verification, and one had an open call target. Another 27
+correspond to ASM, external implementations, or source stubs. Twelve addresses
+outside the batch lack established boundaries or ownership, and five are held by
+active claims.
 
 ```powershell
 python tools/recovery.py run --claim CLAIM -- PATH_TO_CORE_PYTHON decomp/experiments/rtl-probe123-batch-20261120/verify.py
 ```
 
-`--work NEW_DIRECTORY` сохраняет свежие DLL и MAP. Для пробной правки
-соберите [полный EXE](../../recovered/README.md), затем в изолированной
-среде проверьте чтение версии существующего и отсутствующего файла,
-изменение размера производного потока, порядок обновлений списка и
-сохранение коллекций и дочерних компонентов. Стадии пробной правки,
-поведения в игре и общего чекпоинта ожидаются.
+`--work NEW_DIRECTORY` saves fresh DLL and MAP outputs. For a trial edit, build
+the [full EXE](../../recovered/README.md), then test version queries on existing
+and missing files, resizing a derived stream, list update ordering, and
+serializing collections and child components in an isolated environment. Trial
+edit, in-game behavior, and full checkpoint stages remain pending.

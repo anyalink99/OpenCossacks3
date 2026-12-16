@@ -1,59 +1,59 @@
-**Кеш отказов, предварительная проверка и расширение Delphi recovery — 16 октября 2026.**
+**Failure cache, preflight check, and Delphi recovery expansion — October 16, 2026.**
 
-Реализован кеш отрицательных результатов для шаблонного генератора и `ghidra_rpc_pilot.evaluate_batch`. Совпадающий кандидат не компилируется повторно. Ключ включает VA и собственные диапазоны/байты, предложенный исходник, привязки зависимостей, закреплённые compiler/DCU/support-файлы, релевантные реализации проверок и версию Capstone. Фактические файлы компилятора проверяются даже при полном попадании в кеш. Изменение входа даёт новый ключ; `--retry-failures` явно повторяет старые отказы. Успешная повторная попытка удаляет прежнюю отрицательную запись. Ошибки запуска/компиляции не кешируются как доказанный отказ тела.
+Implemented a negative-result cache for the template generator and `ghidra_rpc_pilot.evaluate_batch`. An identical candidate is not recompiled. The cache key covers VA and native ranges/bytes, proposed source, dependency bindings, pinned compiler/DCU/support files, relevant checker implementations, and Capstone version. Actual compiler files are still checked even on a full cache hit. Any input change produces a new key; `--retry-failures` explicitly retries old failures. A successful retry deletes the prior negative entry. Launch/compilation errors are not cached as proven body refusals.
 
-Запись кеша атомарная; пакетный исполнитель держит project lock. Кеш ничего не принимает вместо proof. Отдельно сохраняются причина, стадия отказа и отметка повторного использования. Если свежих поддерживаемых кандидатов нет, pipeline не создаёт пустой Pascal-слой и не вызывает компилятор.
+Cache writes are atomic; the batch runner holds the project lock. The cache never accepts anything in place of a proof. Refusal reason, failure stage, and reuse marker are stored separately. When no fresh supported candidates remain, the pipeline creates no empty Pascal layer and skips invoking the compiler.
 
-`recovery_gate.preflight` проверяет владение одним полным native span, декодирование, достижимость и возможности recovery-backend. Это проверка до генерации исходника: она не требует LLM или компиляции. CLI из корня репозитория:
+`recovery_gate.preflight` checks single-span native ownership, decoding, reachability, and recovery-backend capability. This pre-generation check requires neither an LLM nor compilation. CLI from repository root:
 
 ```powershell
 python decomp/toolchain/c3/recovery_gate.py --selection decomp/experiments/workflow-audit-20261016/calibration/selection.json --output decomp/.local/preflight.json
 ```
 
-Отчёт содержит наблюдаемые stack offsets, RET cleanup и наличие signed division, но не объявляет исходный прототип доказанным. Неподдерживаемая функция остаётся доступной для семантического анализа; её не надо многократно предлагать компилятору.
+The report records observed stack offsets, `RET` cleanup, and presence of signed division, without claiming the original prototype is proved. Unsupported functions remain available for semantic analysis rather than being repeatedly fed to the compiler.
 
-Для `bounded_body` введён отдельный `profile='recovery'`: к прежним целочисленным операциям добавлены CDQ/CWD/CWDE/CBW, IDIV/DIV/MUL, ADC/SBB/XCHG. Сравнение всех байтов и операндов остаётся обязательным. Профиль `graph`, используемый при переносе изменённого кода, не расширен. Косвенные переходы/вызовы, SEH, x87, данные образа и неполные границы по-прежнему отвергаются. Поддержка деления в доказательстве не означает разрешение запускать произвольное деление в CPU worker без проверки исключений.
+A separate `profile='recovery'` was added to `bounded_body`, extending prior integer operations with `CDQ`/`CWD`/`CWDE`/`CBW`, `IDIV`/`DIV`/`MUL`, and `ADC`/`SBB`/`XCHG`. Full byte and operand comparison remains mandatory. The `graph` profile used when relocating modified code was not expanded. Indirect branches/calls, SEH, x87, image data, and incomplete boundaries are still rejected. Supporting division in proof does not authorize running arbitrary division in a CPU worker without exception handling.
 
-Шаблонный генератор теперь определяет полное скомпилированное тело независимо по MAP и CFG. Он больше не читает префикс длиной native-функции для сравнения. У шести прежних кандидатов диагностируется `body_size_differs`, а не ошибка декодирования усечённого префикса.
+The template generator now determines the full compiled body independently via MAP and CFG instead of slicing a prefix equal to the native function length. Six previous candidates now diagnose `body_size_differs` rather than a truncated-prefix decode error.
 
-Добавлен узкий Delphi ABI-шаблон для чтения бита по отрицательному смещению от stack-passed frame pointer. Используется обычный Pascal `PChar` с отрицательным индексом; исходная последовательность пролога/аргумента/test/setne/эпилога проверяется полностью. Это явный ABI-wrapper, а не утверждение, что оригинальная функция была объявлена cdecl или что известен тип родительского кадра.
+Added a narrow Delphi ABI template for reading a bit at a negative offset from a stack-passed frame pointer using standard Pascal `PChar` negative indexing; the entire prologue/argument/`test`/`setne`/epilogue sequence is verified. This is an explicit ABI wrapper, not a claim that the original function was declared `cdecl` or that the parent frame type is known.
 
-**Проверки завершённого этапа.**
+**Completed stage verification.**
 
-- `python -m unittest discover -p 'test_*.py'` в `decomp/toolchain/c3`: **99 тестов, все прошли**. Новые проверки покрывают инвалидацию ключей, кеширование и обход компилятора, отсутствие кеша для compiler failures, отрицательные CFG/SEH/FPU/indirect-примеры, неизменность строгого graph-профиля и ABI-шаблон.
-- Реальный изолированный запуск генератора: 7 кандидатов, 1 exact body / 15 байт, 6 отказов. Повторный запуск: **0 кандидатов для компиляции, 6 попаданий в кеш, пустой слой не создан**.
-- `0x005E9480`: прежний parent-frame reject теперь буквально совпадает, 15 байт.
-- `0x007D95A0`: прежний CDQ/IDIV blocker теперь буквально совпадает из Pascal, 17 байт. Его source, DLL/MAP и log архивированы в `division-compiler/`.
-- Все **12 прежних accepted** повторно прошли новые проверки по архивным DLL/MAP. Старые frozen evidence не изменялись.
-- Preflight прежних 24 функций: 16 supported, 8 blocked. Supported означает возможность попробовать доказательство, не автоматически восстановленное тело.
+- `python -m unittest discover -p 'test_*.py'` in `decomp/toolchain/c3`: **99 tests, all passed**. New tests cover key invalidation, caching and compiler bypass, non-caching of compiler errors, negative CFG/SEH/FPU/indirect cases, unchanged strict `graph` profile, and the ABI template.
+- Live isolated generator run: 7 candidates, 1 exact body / 15 bytes, 6 refusals. Rerun: **0 candidates to compile, 6 cache hits, no empty layer created**.
+- `0x005E9480`: previous parent-frame reject now matches literally, 15 bytes.
+- `0x007D95A0`: previous `CDQ`/`IDIV` blocker now matches literally from Pascal, 17 bytes. Source, DLL/MAP, and log are archived in `division-compiler/`.
+- All **12 prior accepted** bodies re-passed the updated checks against archived DLL/MAP files; frozen evidence was untouched.
+- Preflight on the previous 24 functions: 16 supported, 8 blocked. Supported means eligible for proof attempt, not automatically recovered.
 
-Производственный `decomp/recovered`, эталонный EXE и manifest не изменялись. Новые 15+17 байт остаются экспериментальными. Игра не запускалась, поведенческая эквивалентность на всех входах не заявляется.
+Production `decomp/recovered`, the reference EXE, and the manifest were not modified. The new 15+17 bytes remain experimental. The game was not launched, and behavioral equivalence across all inputs is not claimed.
 
-Воспроизводимость: `python decomp/experiments/recovery-pipeline-20261016/validate_pipeline.py` создаёт новый изолированный scratch-проект и выполняет обе проверки кеша. Результаты: `pipeline-validation.json`, `first-report.json`, `second-report.json`, `preflight-previous-sample.json`, `previous-positive-regression.json`, `division-regression.json`.
+Reproducibility: `python decomp/experiments/recovery-pipeline-20261016/validate_pipeline.py` creates a fresh isolated scratch project and executes both cache checks. Outputs: `pipeline-validation.json`, `first-report.json`, `second-report.json`, `preflight-previous-sample.json`, `previous-positive-regression.json`, `division-regression.json`.
 
-**Повторная калибровка Sol завершена.**
+**Sol recalibration complete.**
 
-Отдельный агент `gpt-6.1-sol`, reasoning `high`, подтверждён телеметрией; speed/service tier неизвестны. Основной чат не выполнял параллельную разработку, но делал краткие сообщения/ожидания: их расход входит в общие аккаунтные snapshots. Поэтому это не идеально изолированный счётчик одной модели.
+Separate `gpt-6.1-sol` agent, `high` reasoning confirmed by telemetry; speed/service tier unknown. The main chat did no parallel development but sent brief status/wait turns whose spend appears in shared account snapshots, so this is not a perfectly isolated single-model meter.
 
-Новая замороженная выборка seed 20261017: 24 функции / 2747 байт, по четыре из тех же шести групп; исключены baseline 890 и все 104 VA предыдущих выборок. Неподдержанные функции не заменялись. Preflight разрешил 16 кандидатов и отложил 8 / 2181 байт до генерации Pascal. Ghidra dossier запрошен для 16, получен для 15 (пустой RET не объявлен функцией в Ghidra). Native ASM сохранён для всех 24.
+New frozen sample (seed 20261017): 24 functions / 2,747 bytes, four from each of the same six groups, excluding the 890 baseline and all 104 VAs from earlier samples. Unsupported functions were not substituted. Preflight permitted 16 candidates and deferred 8 / 2,181 bytes before Pascal generation. Ghidra dossiers were requested for 16 and obtained for 15 (a bare `RET` is not declared as a function in Ghidra). Native ASM was saved for all 24.
 
-| Показатель | Первый Sol-прогон | Повтор после изменений |
+| Metric | First Sol run | Repeat after changes |
 |---|---:|---:|
-| Выборка | 24 / 2655 байт | 24 / 2747 байт |
-| Принято после максимум двух проходов | 12 тел / 348 байт | 11 тел / 383 байта |
-| Длительность измерения | 623 s | 323 s |
-| Uncached input tokens всего дочернего сеанса | 81 435 | 49 691 |
-| Output tokens всего дочернего сеанса | 21 527 | 12 157 |
+| Sample | 24 / 2,655 bytes | 24 / 2,747 bytes |
+| Accepted after at most two passes | 12 bodies / 348 bytes | 11 bodies / 383 bytes |
+| Measurement duration | 623 s | 323 s |
+| Total child-session uncached input tokens | 81,435 | 49,691 |
+| Total child-session output tokens | 21,527 | 12,157 |
 | Weekly Usage | 4% → 4% | 5% → 5% |
 
-Повтор: первый проход 9/16, второй ещё 2/7; всего 23 candidate compilations, 5 конечных отказов, 8 preflight blocks, ошибок компиляции нет. Cache hits в новом LLM-прогоне **0**: все VA новые, а повторные предложения изменились. Экономия от повторного использования отказов отдельно доказана тестом шести старых template-кандидатов; ей нельзя приписывать весь выигрыш этого замера. Новое принятое тело `0x008A8BA8` содержит ADC и использует расширенный recovery-профиль.
+Repeat run: pass 1 got 9/16, pass 2 got 2/7; 23 candidate compilations total, 5 final refusals, 8 preflight blocks, 0 compile errors. Cache hits in the fresh LLM run: **0** (all VAs are new and revised proposals differed). Failure-cache savings are proven separately by the six-candidate template test and must not be credited with the entire speedup here. Newly accepted body `0x008A8BA8` contains `ADC` and uses the extended recovery profile.
 
-Все 11 результатов независимо перепроверены родительским процессом по сохранённым DLL/MAP, фактическому `compiled_unit`, исходникам и native chunk hashes. `repeat-independent-validation.json` подтверждает 11 / 383. Свежая компиляция здесь не повторялась, игра не запускалась. Вместе с двумя целевыми ABI/checker-регрессиями этап дал **13 новых доказанных тел / 415 байт**, пока вне производственного recovered.
+All 11 results were independently re-verified by the parent process against saved DLL/MAP files, actual `compiled_unit`, sources, and native chunk hashes. `repeat-independent-validation.json` confirms 11 / 383. Fresh compilation was not repeated here and the game was not launched. Combined with the two targeted ABI/checker regressions, the stage yielded **13 newly proven bodies / 415 bytes**, still outside production `recovered`.
 
-Измерение: 16 октября 2026, **02:39:36–02:44:59 МСК** (15 октября 23:39:36–23:44:59 UTC). Snapshot gaps: запрос ожидания 12 s, фактические конечные отметки разделены 27 s. Weekly 5% → 5% → 5%, reset 1792649594. Нулевой показанный delta не означает нулевой реальный расход и не задаёт надёжную цену всего EXE. Скорость/тарифный подуровень, округление и задержка учёта не установлены.
+Measurement window: October 16, 2026, **02:39:36–02:44:59 MSK** (October 15, 23:39:36–23:44:59 UTC). Snapshot gaps: 12 s wait poll, actual end timestamps separated by 27 s. Weekly usage 5% → 5% → 5%, reset `1792649594`. Zero displayed delta does not imply zero actual spend and does not establish a reliable full-EXE cost. Speed/service sub-tier, rounding, and accounting lag are unknown.
 
-Последний token counter: 1 374 235 input, из них 1 324 544 cached, 49 691 uncached; 12 157 output, включая 2609 reasoning. Повторяющийся контекст считается на каждом запросе; это не число уникальных прочитанных токенов. Финальный ответ включён в token totals уже после конечного usage snapshot; последний предшествующий счётчик сохранён отдельно. Подписочные проценты из токенов не вычислялись.
+Final token counter: 1,374,235 input (1,324,544 cached, 49,691 uncached); 12,157 output including 2,609 reasoning. Repeated context is counted per request rather than unique tokens read. The final reply is included in token totals after the final usage snapshot; the last preceding counter is archived separately. Subscription percentages were not derived from token counts.
 
-По наблюдению новый прогон занял примерно половину времени и использовал меньше токенов, но **причинное двукратное ускорение не доказано**: выборки разные, preflight-протокол изменён, один запуск на вариант. Достаточная подтверждённая польза этого этапа — отсутствие повторной компиляции неизменённых отказов, раннее отделение неподдерживаемых тел и точные новые ABI/арифметические тела при сохранении строгих отрицательных проверок. Основной FPU/SEH/indirect хвост остаётся нерешённым.
+Observed runtime roughly halved with fewer tokens, but **a causal 2x speedup is not proved**: samples differed, the preflight protocol changed, and each arm ran once. Solid confirmed benefits of this stage are skipping re-compilation of unchanged refusals, early separation of unsupported bodies, and exact new ABI/arithmetic bodies while keeping strict negative controls. The main FPU/SEH/indirect tail remains open.
 
-Архив повторного замера: `sol-repeat/report.json`, `sol-repeat/report.md`, frozen selection, evidence, оба source passes и usage snapshots. `python decomp/experiments/recovery-pipeline-20261016/verify_repeat.py` повторяет независимую проверку. `repeat-token-telemetry.json` содержит только обезличенные счётчики/настройки модели.
+Repeat archive: `sol-repeat/report.json`, `sol-repeat/report.md`, frozen selection, evidence, both source passes, and usage snapshots. `python decomp/experiments/recovery-pipeline-20261016/verify_repeat.py` repeats independent verification. `repeat-token-telemetry.json` contains only anonymized counters and model settings.

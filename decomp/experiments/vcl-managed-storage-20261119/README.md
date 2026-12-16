@@ -1,7 +1,7 @@
-# Управляемые данные Grids и WinHelpViewer
+# Managed Data of Grids and WinHelpViewer
 
-В сборку включены `Grids.NewStrItem`, `Grids.DisposeStrItem` и `TWinHelpViewer.GetViewerName`, три тела на 73 уникальных байта. [Границы](forecast.json)
+`Grids.NewStrItem`, `Grids.DisposeStrItem`, and `TWinHelpViewer.GetViewerName` are included in the build, three bodies totaling 73 unique bytes. [Bounds](forecast.json)
 
-Проверен полный RTTI восьмибайтной `TStrItem` со строкой по смещению 4. В обеих сборках выделение и освобождение записи используют один и тот же собственный дескриптор. Строка `ViewerName` привязана по её единственной очистке в финализаторе. Свежий MAP исходной пробы, полный CFG, ABI и повторный побайтовый replay подтверждены. Дескриптор, существующее глобальное поле и вызовы RTL сохраняют нативных владельцев. [Доказательства](proof.json)
+Full RTTI of the 8-byte `TStrItem` with a string at offset 4 is verified. In both builds, allocating and freeing the record use the same own descriptor. The `ViewerName` string is bound via its sole cleanup in the finalizer. Fresh MAP of the original probe, full CFG, ABI, and repeated byte-for-byte replay are confirmed. The descriptor, existing global field, and RTL calls retain native owners. [Proof](proof.json)
 
-После правки соберите [полный EXE](../../recovered/README.md). Для грида проверьте вставку и освобождение записи с непустой строкой. Для WinHelp проверьте чтение имени до закрытия просмотрщика и его корректную финализацию. Эти проверки редактирования остаются открытыми.
+After editing, build the [full EXE](../../recovered/README.md). For the grid, test inserting and freeing an entry with a non-empty string. For WinHelp, test reading the name before closing the viewer and its proper finalization. These edit checks remain pending.

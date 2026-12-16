@@ -1,7 +1,7 @@
-# Состояние окон, тем и ввода Delphi VCL
+# Delphi VCL Window, Theme, and Input State
 
-В локальную сборку включены 14 методов и функций, 1 843 уникальных байта. Среди них освобождение библиотеки тем, установка и сброс IME, обработка окна поиска, объединение меню, восстановление контекста подсказки и операции со шрифтом. [Перечень](forecast.json)
+14 methods and functions totaling 1,843 unique bytes are included in the local build. They cover freeing the theme library, setting and resetting IME, handling the find dialog window, merging menus, restoring hint context, and font operations. [Inventory](forecast.json)
 
-Свежая компиляция связала каждое тело с реализацией Pascal по MAP. При полном CFG и байтовом replay заново проверены границы вызовов и необходимые ссылки на глобальные ячейки. Существующие нативные инициализаторы сохраняют владение экземплярами VCL, ресурсами и состоянием окон. Таблицы и вспомогательные процедуры используются для привязки и не добавляют зачтённых тел. [Доказательства](proof.json)
+Fresh compilation bound each body to its Pascal implementation via MAP. Full CFG and byte-for-byte replay re-verified call boundaries and required global cell references. Existing native initializers retain ownership of VCL instances, resources, and window state. Tables and helper procedures are used for binding and do not add credited bodies. [Proof](proof.json)
 
-Для проверки редактирования соберите [полный EXE](../../recovered/README.md) из рабочей копии и измените один наблюдаемый случай. Проверьте соответствующий сценарий в изолированном запуске, например смену метода ввода в окне или закрытие диалога поиска с последующим открытием. Проверки правки и GUI остаются открытыми.
+To verify an edit, build the [full EXE](../../recovered/README.md) from the working copy and modify one observable case. Test the corresponding scenario in an isolated launch, such as switching IME in a window or closing and reopening the find dialog. Edit and GUI checks remain pending.

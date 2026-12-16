@@ -1,17 +1,17 @@
-# Инициализация и финализация модуля ComObj
+# ComObj Unit Initialization and Finalization
 
-Два тела на 212 байт за пределами исторического индекса. [Границы](forecast.json) · [Доказательства](proof.json)
+Two bodies totaling 212 bytes outside the historical index. [Boundaries](forecast.json) · [Proofs](proof.json)
 
-Инициализатор загружает функции Ole32, подключает обработчики Variant,
-ID-диспетчеризации и `safecall`, затем устанавливает инициализатор COM
-для EXE. Финализатор очищает указатели, освобождает список менеджера
-и вызывает `CoUninitialize`, когда инициализация завершилась успешно.
-Сверены счётчик модуля, нативные потребители состояния RTL,
-`finally` и освобождение пяти строк `ThreadStrs`.
+The initializer loads Ole32 functions, hooks Variant, ID-dispatch, and
+`safecall` handlers, and registers the COM initializer for the EXE.
+The finalizer clears pointers, frees the manager list, and invokes
+`CoUninitialize` when initialization succeeded.
+Verified the unit counter, native RTL state consumers,
+`finally`, and freeing of the five `ThreadStrs` strings.
 
-`DispCallByID` и `SafeCallError` остаются нативными привязками.
-`VarDispInvoke`, загрузчик и инициализатор потока уже установлены из Pascal.
-После правки соберите [полный EXE](../../recovered/README.md) и проверьте
-в изолированном сценарии порядок регистрации, обработку ошибки OLE,
-освобождение интерфейсов и отсутствие позднего вызова очищенных указателей.
-Проверки редактирования и выполнения ожидаются.
+`DispCallByID` and `SafeCallError` remain native bindings.
+`VarDispInvoke`, the loader, and the thread initializer are already installed from Pascal.
+After editing, build the [full EXE](../../recovered/README.md) and verify
+in an isolated scenario: registration order, OLE error handling,
+interface cleanup, and absence of late calls through cleared pointers.
+Edit and execution tests are pending.

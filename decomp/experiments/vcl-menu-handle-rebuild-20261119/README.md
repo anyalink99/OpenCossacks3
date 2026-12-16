@@ -1,7 +1,7 @@
-# Потоковая загрузка и перестройка меню VCL
+# VCL Menu Streaming Load and Handle Rebuild
 
-Установлены `TMenuItem.Loaded` и `RebuildHandle` на 266 уникальных байтов. Свежий Delphi MAP, полный CFG, relocation и побайтовый replay проверены. [Границы](forecast.json) · [Доказательства](proof.json)
+`TMenuItem.Loaded` and `RebuildHandle` totaling 266 unique bytes are installed. Fresh Delphi MAP, full CFG, relocations, and byte-for-byte replay are verified. [Bounds](forecast.json) · [Proof](proof.json)
 
-`Loaded` переносит отложенную перестройку из состояния чтения. `RebuildHandle` учитывает объединённое меню, удаляет системные пункты по позиции и при необходимости пересоздаёт меню через его существующие API. Дескриптор принадлежит пункту меню. `PopulateMenu`, `GetHandle` и системный Win32 API остаются зависимостями.
+`Loaded` flushes a deferred rebuild out of the reading state. `RebuildHandle` accounts for a merged menu, removes system items by position, and recreates the menu through its existing APIs when needed. The handle belongs to the menu item. `PopulateMenu`, `GetHandle`, and the Win32 system API remain dependencies.
 
-После редактирования соберите [полный EXE](../../recovered/README.md) и проверьте загрузку, перестройку объединённого меню и обновление пустого главного меню. Эти проверки ожидаются.
+After editing, build the [full EXE](../../recovered/README.md) and test loading, rebuilding a merged menu, and updating an empty main menu. These checks are pending.

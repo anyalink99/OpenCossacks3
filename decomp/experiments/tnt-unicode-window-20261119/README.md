@@ -1,7 +1,7 @@
-# Создание Unicode-окон TNT
+# TNT Unicode Window Creation
 
-Установлены `TntControls.CreateUnicodeHandle`, `TntComCtrls.CreateUnicodeHandle_ComCtl` и шесть переопределений `CreateWindowHandle` на 567 уникальных байтов. Свежий Delphi MAP, полный CFG, relocation и побайтовый replay подтверждают 37 байтов вне фиксированного индекса в двух ветках `finally`. [Границы](forecast.json) · [Доказательства](proof.json)
+`TntControls.CreateUnicodeHandle`, `TntComCtrls.CreateUnicodeHandle_ComCtl`, and six `CreateWindowHandle` overrides are installed totaling 567 unique bytes. Fresh Delphi MAP, full CFG, relocation, and byte-exact replay confirm 37 bytes outside the fixed index across two `finally` branches. [Bounds](forecast.json) · [Proofs](proof.json)
 
-Обёртки передают существующие `TCreateParams` и имя широкого класса. Создание выбирает ANSI- или Unicode-вариант Win32, а общий контрол дополнительно устанавливает Unicode-формат сообщений. Дескриптор остаётся у компонента. Временная ссылка `UnicodeCreationControl` очищается в `finally`. Регистрация класса и установка подкласса остаются зависимостями.
+The wrappers pass the existing `TCreateParams` and wide class name. Creation selects the ANSI or Unicode Win32 path, and the common-control variant additionally sets the Unicode message format. The handle remains owned by the component. The temporary `UnicodeCreationControl` reference is cleared in `finally`. Class registration and subclass installation remain dependencies.
 
-После редактирования соберите [полный EXE](../../recovered/README.md). Проверьте создание полей со списком, кнопок, вкладок и подсказок с Unicode-текстом. Проверьте очистку временной ссылки после успешного создания и ошибки. Эти проверки ожидаются.
+After editing, build the [full EXE](../../recovered/README.md). Test creating combo boxes, buttons, tabs, and hints with Unicode text, and verify clearing the temporary reference on both success and failure. These checks remain pending.

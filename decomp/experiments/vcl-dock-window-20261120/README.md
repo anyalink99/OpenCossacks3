@@ -1,7 +1,7 @@
-# Контур закрепления, менеджер зоны и порядок окон VCL
+# VCL Dock Frame, Zone Manager, and Window Order
 
-Установлены три метода на 497 уникальных байт, из них 497 вне исторического индекса. Свежий Delphi MAP, динамические селекторы, полные CFG и relocation replay подтверждают интервалы. [Границы](forecast.json) · [Доказательства](proof.json)
+Three methods totaling 497 unique bytes are installed, all 497 outside the historical index. Fresh Delphi MAP, dynamic selectors, full CFGs, and relocation replay confirm the intervals. [Bounds](forecast.json) · [Proof](proof.json)
 
-DefaultDockImage выбирает исходный или стираемый прямоугольник, рисует обратимым растровым режимом и освобождает контекст GDI. CreateDockManager создаёт менеджер из подтверждённого DefaultDockTreeClass. SetZOrder передаёт позицию в список родителя или вызывает Win32 с проверенной парой HWND_TOP и HWND_BOTTOM.
+DefaultDockImage selects the initial or erase rectangle, draws in an invertible raster mode, and releases the GDI context. CreateDockManager creates the manager from the verified DefaultDockTreeClass. SetZOrder forwards the position to the parent list or calls Win32 with the verified HWND_TOP and HWND_BOTTOM pair.
 
-В базовом образе остаются конструктор менеджера, класс и платформенные вызовы. После правки соберите [полный EXE](../../recovered/README.md) и проверьте появление и удаление контура, создание менеджера и порядок дочерних и отдельных окон. Проверка редактирования и выполнения ожидается.
+The manager constructor, class, and platform calls remain in the base image. After editing, build the [full EXE](../../recovered/README.md) and verify drawing and erasing the dock outline, manager creation, and ordering of child and standalone windows. Edit and runtime verification are pending.

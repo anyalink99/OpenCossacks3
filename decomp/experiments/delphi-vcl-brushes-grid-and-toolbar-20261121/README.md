@@ -1,5 +1,5 @@
-# Назначение ресурсов VCL и оконные методы
+# VCL Resource Assignment and Window Methods
 
-Семь тел из [носителя VCL142](../../recovered/pascal-vcl-142) восстанавливают присваивания шрифта, пера, кисти и строк сетки, оконную обработку и перенос кнопок панели, а также оконную процедуру MDI-клиента. Свидетельства закрепляют выделение менеджеров ресурсов в инициализаторе Graphics, типы передаваемых объектов и вызов вложенной процедуры `Default` из уже принятого диапазона.
+Seven bodies from the [VCL142 carrier](../../recovered/pascal-vcl-142) recover font, pen, brush, and grid-row assignments, window handling and toolbar button wrapping, and the MDI client window procedure. Evidence anchors resource-manager allocation in the `Graphics` initializer, the types of passed objects, and the call to the nested `Default` procedure from an already accepted range.
 
-`python decomp/experiments/delphi-vcl-brushes-grid-and-toolbar-20261121/verify.py` заново собирает стенд и воспроизводит 2 456 байт. Сквозная проверка правки через полный EXE и поведение в игре остаются открытыми стадиями.
+`python decomp/experiments/delphi-vcl-brushes-grid-and-toolbar-20261121/verify.py` rebuilds the harness and reproduces 2,456 bytes. End-to-end edit verification through the full EXE and in-game behavior remain open stages.

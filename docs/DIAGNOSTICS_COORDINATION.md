@@ -1,213 +1,227 @@
-# Координация разработки диагностики ошибок
+# Error Diagnostics Development Coordination
 
-Для переноса всей работы на другой компьютер см.
-[инструкцию продолжения](../decomp/diagnostics/CONTINUE.md): `handoff --tasks A B C`
-освобождает принадлежащие координатору незавершённые задачи и открывает передачу
-роли; `adopt --actor FG-coordinator` принимает её с новыми локальными
-capabilities. Передача требует checkpoint в Git; owner tokens не публикуются.
-По отдельному поручению 16 ноября ветка диагностики публикуется в origin для
-этого переноса; более ранние указания ниже о fetch/bundle описывают прежний режим.
+To transfer all work to another computer, see the
+[continuation guide](../decomp/diagnostics/CONTINUE.md): `handoff --tasks A B C`
+releases unfinished tasks owned by the coordinator and opens a role transfer;
+`adopt --actor FG-coordinator` accepts the role with new local capabilities.
+Handoff requires a Git checkpoint; owner tokens are never published.
+Under a separate directive on 16 November, the diagnostics branch is published to
+`origin` for this transfer; earlier references below to fetch/bundle describe the
+previous mode.
 
-Для процесса из [дорожной карты](SCRIPT_ERROR_DIAGNOSTICS_ROADMAP.md) используется
-отдельная общая доска задач. Команда `tools/diagnostics_workflow.py` хранит её
-в `claims.json` служебной remote-ветки `recovery-coordination`, в поле
-`diagnostics_script_errors_v1`. Остальные recovery claims остаются на месте.
-Обновления проходят через существующие атомарные Git-транзакции и обычный push
-служебной ветки; рабочие ветки и продуктовый `main` этот инструмент не публикует.
+The workflow from the [roadmap](SCRIPT_ERROR_DIAGNOSTICS_ROADMAP.md) uses a
+dedicated shared task board. The `tools/diagnostics_workflow.py` command stores
+it in `claims.json` on the service remote branch `recovery-coordination`, under
+the `diagnostics_script_errors_v1` field. Other recovery claims remain untouched.
+Updates go through existing atomic Git transactions and a regular push to the
+service branch; this tool never publishes working branches or production `main`.
 
-Один чат — интегратор и одновременно исполнитель. Второй работает в своём клоне.
-Оба читают одну доску, поэтому владельцев, блокировки и сдачи больше не нужно
-передавать через пользователя. Чаты не получают уведомления сами: каждый агент
-читает доску в начале работы и на границе очередного пакета. Не нужен частый polling.
+One session acts as both integrator and implementer. A second works in its own
+clone. Both read the same board, so owners, locks, and handoffs no longer need to
+be relayed manually through the user. Sessions do not receive automatic
+notifications: each agent reads the board at the start of work and at the
+boundary of each work package. Frequent polling is unnecessary.
 
-## Подключение второго агента
+## Connecting a Second Agent
 
-У второго клона `origin` должен указывать на тот же GitHub-репозиторий.
-Клонирование первого рабочего каталога как `origin` не обеспечивает общей
-remote-координации. Установка игры и рабочий каталог первого агента не используются
-в качестве каталога записи второго.
+In the second clone, `origin` must point to the same GitHub repository. Cloning
+the first working directory as `origin` does not provide shared remote
+coordination. Neither the game installation nor the first agent's working
+directory is used as a write directory for the second agent.
 
-Пока реализация находится только в локальной рабочей ветке интегратора, из
-второго клона на той же машине получить её так:
+While the implementation lives only on the integrator's local working branch,
+fetch it from a second clone on the same machine as follows:
 
 ```powershell
-git fetch C:/cossacks-deep work/FG/script-error-diagnostics-roadmap
+git fetch <path-to-integrator-clone> work/FG/script-error-diagnostics-roadmap
 git switch -c work/FG/diagnostics-source FETCH_HEAD
 python tools/recovery.py setup
 python tools/recovery.py doctor
 ```
 
-Если короткая команда `python` недоступна, использовать настроенный интерпретатор
-своего клона. Далее примеры явно используют этот путь:
+If the short `python` command is unavailable, use the configured interpreter for
+your clone. The examples below explicitly use that path:
 
 ```powershell
 & .local/recovery-venv/Scripts/python.exe tools/diagnostics_workflow.py status
 & .local/recovery-venv/Scripts/python.exe tools/diagnostics_workflow.py next
 ```
 
-На разных машинах нужен перенос согласованного Git bundle с кодом инструмента
-и впоследствии с результатами. Shared board хранит ссылки и SHA, но не делает
-локальные Git objects доступными через GitHub. Это ограничение отдельно от
-доступности общей доски. Рабочие ветки по-прежнему нельзя пушить на GitHub.
+Across different machines, transfer an agreed Git bundle containing the tooling
+code and, later, the results. The shared board stores references and SHAs, but
+does not make local Git objects available via GitHub. This constraint is separate
+from board availability. Working branches must still not be pushed to GitHub.
 
-## Инициализация и роли
+## Initialization and Roles
 
-Только первый интегратор один раз выполняет после коммита инструмента:
+Only the first integrator runs this once after committing the tooling:
 
 ```powershell
 & .local/recovery-venv/Scripts/python.exe tools/diagnostics_workflow.py init --actor FG-coordinator
 ```
 
-Повторный `init` отказывается переписывать доску. В ней записываются bootstrap
-commit, ветка и путь клона, набор задач и claim координатора. Локальный owner
-capability хранится существующим механизмом в `.local/recovery/`; он не попадает
-в Git. Второму агенту не копируют capability координатора. Имя `--actor` служит
-подписью, а владение проверяется по capability, не по совпадению имени.
+A repeated `init` refuses to overwrite the board. The board records the bootstrap
+commit, branch, clone path, task set, and coordinator claim. The local owner
+capability is stored via the existing mechanism in `.local/recovery/` and never
+enters Git. The coordinator capability is not copied to the second agent. The
+`--actor` name acts as a signature, while ownership is verified by capability
+rather than name matching.
 
-Координатор может брать обычные задачи и принимать свой результат, если он сам
-исполнитель. Это фиксация проверки интегратором, а не независимое ревью.
-Новый чат в том же клоне может продолжить эту роль с сохранённым capability.
-Автоматического захвата роли из другого клона и истечения claims нет.
+The coordinator may claim regular tasks and accept its own results when acting as
+an implementer. That records integrator verification rather than an independent
+review. A new session in the same clone can continue this role using the saved
+capability. There is no automatic role takeover from another clone and no
+automatic claim expiration.
 
-Текущий scope доски — `static-only`: без запуска игры, DLL и runtime fixtures.
-У команды `run` нет технической возможности понять произвольный shell/script
-и гарантировать отсутствие запуска игры; это ограничение поручения, а не sandbox.
-Переход к runtime не происходит автоматически после статической интеграции.
+The board's current scope is `static-only`: no launching the game, DLLs, or
+runtime fixtures. The `run` command has no technical way to inspect an arbitrary
+shell command or script to guarantee the game is not launched; that is a policy
+boundary of the assignment rather than a sandbox. Transitioning to runtime does
+not happen automatically after static integration.
 
-## Задачи и зависимости
+## Tasks and Dependencies
 
-| ID | Результат | Что должно быть принято раньше | Кто берёт |
+| ID | Deliverable | Must Be Accepted First | Owner |
 | --- | --- | --- | --- |
-| G0 | Форматы, ABI, владение памятью и общий контракт | — | Координатор |
-| A0 | Статическое исследование загрузчика, includes и модов | — | Второй агент |
-| B0 | Статическое исследование адресов кода и lifetime | — | Координатор как исполнитель либо свободный агент |
-| A | Реализация карты происхождения файлов | G0, A0 | Владелец source-направления |
-| B | Карта окончательных инструкций и реестр поколений | G0, B0 | Владелец code-направления |
-| C | Захват исключений и сохранение событий | G0 | Свободный агент |
-| D | Offline resolver и смешанный стек | G0 | Свободный агент |
-| E | Строки восстановленного Pascal | G0 | После приоритетной работы со скриптами |
-| I | Общая статическая интеграция скриптовой диагностики | A, B, C, D | Координатор |
+| G0 | Formats, ABI, memory ownership, and shared contract | — | Coordinator |
+| A0 | Static research of loader, includes, and mods | — | Second agent |
+| B0 | Static research of code addresses and lifetime | — | Coordinator as implementer, or free agent |
+| A | Implementation of file provenance map | G0, A0 | Source-track owner |
+| B | Final instruction map and generation registry | G0, B0 | Code-track owner |
+| C | Exception capture and event persistence | G0 | Free agent |
+| D | Offline resolver and mixed stack | G0 | Free agent |
+| E | Recovered Pascal line numbers | G0 | After priority script work |
+| I | Overall static integration of script diagnostics | A, B, C, D | Coordinator |
 
-`next` показывает доступные задачи, но не резервирует их. Например, второй
-агент берёт A0, пока координатор готовит G0. После принятия G0/A0 второй
-агент переходит к A; координатор — к B0/B. Затем роли распределяют C/D.
-При необходимости изменить этот граф сначала меняется версия определения
-и согласуется миграция доски; старый клиент откажется работать с другим hash.
+`next` lists available tasks without reserving them. For example, the second
+agent takes `A0` while the coordinator prepares `G0`. Once `G0`/`A0` are
+accepted, the second agent moves to `A` and the coordinator moves to `B0`/`B`.
+Afterward, roles divide `C`/`D`. If this dependency graph must change, first bump
+the definition version and coordinate a board migration; older clients will
+refuse to operate against a different hash.
 
-Одна задача резервирует свой ресурс `diagnostics:script-errors:v1:<area>`.
-G0 использует `contracts`, A0/A — `source`, B0/B — `code`, остальные — свои
-направления. Claims видны и обычному `tools/recovery.py status`.
-Произвольная запись файлов вне процесса этим не блокируется.
+Each task reserves its own resource `diagnostics:script-errors:v1:<area>`. `G0`
+uses `contracts`, `A0`/`A` use `source`, `B0`/`B` use `code`, and the remaining
+tasks use their respective areas. Claims are also visible through regular
+`tools/recovery.py status`. Arbitrary file writes outside the workflow are not
+blocked by this mechanism.
 
-## Цикл исполнителя
+## Implementer Lifecycle
 
 ```powershell
 & .local/recovery-venv/Scripts/python.exe tools/diagnostics_workflow.py take A0 --actor FG-source
-# Получить выданный claim и изучить dependency_commits.
-# До дорогой работы взять дополнительные обычные VA claims, если нужны новые native тела.
+# Receive the issued claim and inspect dependency_commits.
+# Before expensive work, take additional standard VA claims if new native bodies are needed.
 & .local/recovery-venv/Scripts/python.exe tools/diagnostics_workflow.py run A0 -- python PATH_TO_VERIFIER
-& .local/recovery-venv/Scripts/python.exe tools/diagnostics_workflow.py renew A0 --note "Исследование продолжается"
+& .local/recovery-venv/Scripts/python.exe tools/diagnostics_workflow.py renew A0 --note "Research continuing"
 ```
 
-`take` атомарно резервирует задачу и ресурс. При гонке одного пакета только
-один агент получает владение; другой перечитывает доску и выбирает свободный
-объём. Успех локального создания token-файла сам по себе не подтверждает claim.
-При неопределённом сетевом результате сначала прочитать `status`, а не повторять
-мутацию вслепую. Независимые задачи могут обновляться одновременно.
+`take` atomically reserves both the task and its resource. If two agents race for
+the same package, only one receives ownership; the other re-reads the board and
+selects a free task. Local creation of a token file alone does not confirm a
+claim. On an uncertain network result, read `status` first instead of blindly
+retrying a mutation. Independent tasks can update concurrently.
 
-Зависимости должны иметь статус `accepted`, а их сданные коммиты — быть предками
-локального HEAD. Если код ещё не получен, `take`/`run` отказываются с указанием
-зависимости. Нужно получить и интегрировать соответствующий commit, а не просто
-прочитать отчёт. `run` также сохраняет обычную проверку актуальности upstream main.
+Dependencies must have status `accepted`, and their submitted commits must be
+ancestors of local `HEAD`. If the code has not been fetched yet, `take`/`run`
+refuse and name the missing dependency. You must fetch and integrate the
+corresponding commit rather than merely reading its report. `run` also keeps the
+standard upstream `main` freshness check.
 
-Если работа упёрлась в зависимость, владелец записывает конкретную причину:
+If work hits a dependency blocker, the owner records the concrete reason:
 
 ```powershell
-& .local/recovery-venv/Scripts/python.exe tools/diagnostics_workflow.py block A0 --note "Нужна проверка выбора файла при одинаковых путях модов"
-# После устранения причины:
-& .local/recovery-venv/Scripts/python.exe tools/diagnostics_workflow.py resume A0 --note "Контракт выбора установлен, продолжаю"
+& .local/recovery-venv/Scripts/python.exe tools/diagnostics_workflow.py block A0 --note "Need to verify file selection when mods share identical paths"
+# Once the blocker is resolved:
+& .local/recovery-venv/Scripts/python.exe tools/diagnostics_workflow.py resume A0 --note "Selection contract established, resuming"
 ```
 
-`blocked` сохраняет владельца и блокировку: другой агент не начинает тот же
-объём. При отказе от работы используется `release`, который возвращает задачу
-в `planned` и сохраняет историю. Не освобождать workflow claims через общий
-`recovery.py release`: он не обновляет состояние задачи. Стороннее изменение
-claim видно в `claim_status`; при рассогласовании мутации отказываются, требуется
-аудируемое исправление состояния, а не самовольный takeover.
+`blocked` preserves the owner and lock so another agent does not start the same
+scope. To give up a task, use `release`, which returns the task to `planned` and
+preserves its history. Do not release workflow claims through generic
+`recovery.py release`, as it does not update task state. External tampering with
+a claim is visible in `claim_status`; on a mismatch, mutations refuse and require
+an auditable state fix rather than an ad-hoc takeover.
 
-## Сдача и приёмка
+## Submission and Acceptance
 
-Исполнитель сохраняет в репозитории отчёт: что сделано, команды и результаты
-проверок, native boundaries, непроверенные сценарии, связанные VA claims,
-потребности следующего пакета. Затем коммитит результат и сдаёт его:
+The implementer saves a report in the repository covering: what was done,
+verification commands and results, native boundaries, untested scenarios, related
+VA claims, and needs of the next package. Then they commit the result and submit:
 
 ```powershell
 git add -- PATHS_TO_RESULT
 git commit -m "diagnostics: source loading research"
-& .local/recovery-venv/Scripts/python.exe tools/diagnostics_workflow.py submit A0 --report PATH_TO_TRACKED_REPORT --note "Статическое исследование завершено; runtime не запускался"
+& .local/recovery-venv/Scripts/python.exe tools/diagnostics_workflow.py submit A0 --report PATH_TO_TRACKED_REPORT --note "Static research complete; runtime not executed"
 ```
 
-`submit` требует чистое дерево и файл отчёта в текущем коммите. В общую доску
-записываются SHA, путь клона, ветка, report path и summary. Статус становится
-`ready`; ресурс остаётся занят до приёмки или возврата. Игнорируемые локальные
-артефакты не заменяют committed report и должны иметь воспроизводимый путь.
+`submit` requires a clean working tree and the report file present in the current
+commit. The shared board records the SHA, clone path, branch, report path, and
+summary. Status becomes `ready`; the resource remains held until acceptance or
+return. Ignored local artifacts do not substitute for a committed report and must
+have a reproducible path.
 
-Интегратор читает `status`, получает указанный commit, проверяет отчёт и код,
-сливает его в свою рабочую ветку и принимает:
+The integrator reads `status`, fetches the listed commit, verifies the report and
+code, merges it into their working branch, and accepts it:
 
 ```powershell
-git fetch C:/path/to/agent-clone work/FG/diagnostics-source
-# Сверить FETCH_HEAD с submission.commit из доски.
+git fetch <path-to-agent-clone> work/FG/diagnostics-source
+# Verify FETCH_HEAD matches submission.commit from the board.
 git merge --no-edit SUBMITTED_COMMIT_SHA
-& .local/recovery-venv/Scripts/python.exe tools/diagnostics_workflow.py accept A0 --note "Коммит интегрирован, evidence проверены"
+& .local/recovery-venv/Scripts/python.exe tools/diagnostics_workflow.py accept A0 --note "Commit integrated, evidence verified"
 ```
 
-`accept` доступен только владельцу coordinator capability, требует чистого дерева
-и присутствия сданного SHA в истории текущего HEAD. Поэтому для этого протокола
-используется merge/fast-forward, а не cherry-pick с потерей исходного SHA.
-Если ветка исполнителя продвинулась, получать можно новую ветку, но принимать
-нужно ровно `submission.commit`. Существование отчёта и ancestry проверяются
-автоматически; корректность его выводов проверяет интегратор.
+`accept` is restricted to the holder of the coordinator capability and requires a
+clean tree plus the submitted SHA in the history of current `HEAD`. Therefore,
+this protocol uses merge/fast-forward rather than cherry-pick (which changes the
+SHA). If the implementer's branch has moved ahead, you may fetch the updated
+branch, but you must accept the exact `submission.commit`. Report existence and
+commit ancestry are checked automatically; correctness of conclusions is verified
+by the integrator.
 
-Для доработки координатор выполняет:
+To request revisions, the coordinator runs:
 
 ```powershell
-& .local/recovery-venv/Scripts/python.exe tools/diagnostics_workflow.py return A0 --note "Нужны доказательства порядка вложенных includes"
+& .local/recovery-venv/Scripts/python.exe tools/diagnostics_workflow.py return A0 --note "Need evidence for nested include ordering"
 ```
 
-Это возвращает задачу тому же владельцу в `active`. Следующая сдача фиксирует
-новый SHA, предыдущая остаётся в истории событий. `accepted` означает принятие
-пакета интегратором в локальную историю, **не публикацию в main**, не source
-credit и не подтверждение runtime. Его workflow resource освобождается; отдельные
-VA claims остаются активными до принятия через общий recovery-протокол.
+This returns the task to the same owner in `active` state. The next submission
+records a new SHA while the previous one remains in the event history. `accepted`
+means the integrator accepted the package into local history — **not publication
+to `main`**, not source credit, and not runtime verification. Its workflow
+resource is released; separate VA claims stay active until accepted through the
+standard recovery protocol.
 
-## Границы с обычным recovery
+## Boundaries with Standard Recovery
 
-- Доска координирует только диагностику ошибок; чужие claims, ledger, proofs и
-  исходники не изменяются её командами. Общий транспорт остаётся неизменным.
-- Resource claims процесса не устанавливают владение native-байтами. Новые
-  тела требуют `catalog`, обычных `--va`/`--range` claims и строгих proofs.
-- Принятые ранее тела не получают повторный source credit. Изменения таких
-  тел согласуются по ресурсам, контрактам и затронутым проверкам.
-- История одной задачи не заменяет журнал доказательств. План/исследование,
-  реализация, статическая проверка и проверенное поведение остаются разными стадиями.
-- Итоговый checkpoint и публикация, если будут поручены, выполняются одним
-  интегратором через `main-publication-window` и существующий guard. Coordinator
-  claim этой доски такого полномочия не даёт. Изменённой диагностической сборке
-  требуется свой проверяемый путь, а не ослабленный baseline checker.
-- Код координации пока передаётся через локальный fetch/bundle. Изменяется только
-  разрешённая remote-ветка `recovery-coordination`; новые remote-ветки не создаются.
+- The board coordinates error diagnostics only; unrelated claims, the ledger,
+  proofs, and source files are not modified by its commands. The shared transport
+  remains unchanged.
+- Workflow resource claims do not establish ownership of native bytes. New bodies
+  require `catalog`, regular `--va`/`--range` claims, and strict proofs.
+- Previously accepted bodies do not receive duplicate source credit. Changes to
+  such bodies are coordinated by resource, contract, and affected checks.
+- A single task's history does not replace the proof log. Planning/research,
+  implementation, static verification, and verified behavior remain distinct
+  stages.
+- Final checkpointing and publication, if commissioned, are performed by a single
+  integrator via `main-publication-window` and the existing guard. This board's
+  coordinator claim grants no such authority. A modified diagnostic build
+  requires its own verifiable route, not a weakened baseline checker.
+- Coordination code is transferred via local fetch/bundle for now. Only the
+  permitted remote branch `recovery-coordination` is modified; no new remote
+  branches are created.
 
-## Проверка самого механизма
+## Verifying the Coordination Mechanism Itself
 
 ```powershell
 & .local/recovery-venv/Scripts/python.exe -m unittest discover -s tools -p test_diagnostics_workflow.py -v
 ```
 
-Тесты создают временный bare remote и два отдельных клона. Проверяются гонки
-одной/разных задач, пересечение с обычными resource claims, права владельца,
-зависимости и наличие их коммитов, handoff/merge, возврат/освобождение,
-сохранность посторонних claims, refusal для dirty/missing report, stale upstream
-и несовместимого определения доски. Они не обращаются к живому GitHub и не
-запускают игру. При рабочем запуске дорогих проверок использовать действующий
-bootstrap claim либо соответствующую задачу и guarded `run`.
+The test suite creates a temporary bare remote and two separate clones. It tests
+single-task and multi-task races, overlap with standard resource claims, owner
+permissions, dependencies and commit ancestry, handoff/merge, return/release,
+preservation of unrelated claims, refusal for dirty trees or missing reports,
+stale upstream detection, and incompatible board definitions. It never contacts
+live GitHub and never launches the game. For actual expensive verification runs,
+use an active bootstrap claim or the corresponding task with guarded `run`.

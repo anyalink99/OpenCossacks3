@@ -1,118 +1,184 @@
-# Карта назначения байтов Cossacks 3
+# Cossacks 3 Byte-Attribution Map
 
-Карта строится по **основному бинарнику** — официальному DRM-free EXE, 5 621 248 байт (Steam-образ без обёртки
-SteamStub `.bind`, [переход](../drm-free-reference-20261127/README.md)). Физический инвентарь по-прежнему считает весь
-Steam-файл; `build.py` берёт из него байты до `.bind` по тем же смещениям и требует, чтобы строки `.bind` не
-принадлежали источникам.
+The map targets the **primary binary**—the official DRM-free EXE, 5,621,248 bytes (the Steam image without the
+SteamStub `.bind` wrapper, [transition](../drm-free-reference-20261127/README.md)). The physical inventory still
+accounts for the entire Steam file; `build.py` slices bytes before `.bind` at the same offsets and requires that
+`.bind` rows carry no source ownership.
 
-[Открыть интерактивную карту](index.html). Сохранённый HTML открывается с диска и содержит агрегаты по категориям и адресным ячейкам. Для обновления HTML и [картинки для README](preview.svg) добавьте к команде ниже `--snapshot decomp/experiments/semantic-coverage-map/index.html`. Генератор запишет оба снимка рядом. Площадь каждой плитки соответствует размеру категории в EXE, затемнение снизу показывает долю восстановленных байтов внутри неё.
+[Open interactive map](index.html). The saved HTML opens directly from disk and holds aggregates by category and
+address cell. To update the HTML and [README preview](preview.svg), append
+`--snapshot decomp/experiments/semantic-coverage-map/index.html` to the command below; the generator writes both
+snapshots side by side. Each tile's area represents its category size in the EXE, and shading from the bottom shows
+the recovered-byte share within it.
 
-Локальный отчёт сопоставляет исходное покрытие с назначением диапазонов закреплённого EXE. Переключатель в HTML показывает площадь категорий или смещения в файле. Карта работает с диска в автономном режиме. Генератор использует стандартную библиотеку Python, локальные входы проекта и Git для подписи ревизии.
+This local report maps source coverage onto functional regions of the pinned EXE. An HTML toggle switches between
+category area and file offsets. The map runs offline from disk, using only the Python standard library, local project
+inputs, and Git for revision tagging.
 
-Из корня репозитория с материализованным проектом и эталонным EXE выполните команду ниже. После получения новых частей манифеста через Git сначала обновите локальный `project.json` командой `python tools/project_manifest.py materialize`.
+From the repository root with materialized project and reference EXE, run the command below. After pulling new
+manifest shards via Git, refresh local `project.json` first with `python tools/project_manifest.py materialize`.
 
 ```powershell
 python decomp/experiments/semantic-coverage-map/build.py .local/coverage-map
 ```
 
-Откройте `.local/coverage-map/map.html`. Рядом находятся таблицы `ranges.csv` (все интервалы) и `engine-api.csv` (уникальные точки входа, их имена, источники и места регистрации), а также агрегаты `summary.json`. Действительную опись можно переиспользовать через `--physical PATH`. Хеши её входов сверяются с содержимым рабочей копии. Снимок описывает локальные данные на момент генерации. Статус публикации и runtime-проверок ведётся отдельно в [PROGRESS.md](../../../PROGRESS.md).
+Open `.local/coverage-map/map.html`. Alongside it are `ranges.csv` (all intervals), `engine-api.csv` (unique entry
+points, names, sources, and registration sites), and `summary.json` aggregates. A valid inventory can be reused via
+`--physical PATH`; its input hashes are verified against the working copy. The snapshot reflects local data at
+generation time; publication and runtime status are tracked separately in [PROGRESS.md](../../../PROGRESS.md).
 
-Сразу после карты команда обновляет ежедневный ряд `.local/coverage-map/history/daily.csv` и строит график `.local/coverage-map/history/progress.svg`. Для обновления графика в README скопируйте оба файла в `docs/recovery-progress-history/`. Генератор сверяет итог ряда со свежей картой и требует, чтобы её входы покрытия были зафиксированы в Git. Правила подсчёта описаны в [истории покрытия](../../../docs/recovery-progress-history/README.md).
+Immediately after building the map, the command updates the daily series `.local/coverage-map/history/daily.csv` and
+renders `.local/coverage-map/history/progress.svg`. To refresh the README chart, copy both files into
+`docs/recovery-progress-history/`. The generator reconciles the series total against the fresh map and requires its
+coverage inputs to be committed in Git. Counting rules are in [coverage history](../../../docs/recovery-progress-history/README.md).
 
-На ревизии `2f43e70af6c9` три последовательных запуска с `--snapshot` заняли 7,250, 7,321 и 7,276 с (медиана 7,276 с). Каждый раз команда заново строила физическую опись всех 5 768 048 байтов и записывала HTML, CSV и JSON. Время подготовки окружения в замер не входит.
+At revision `2f43e70af6c9`, three consecutive runs with `--snapshot` took 7.250, 7.321, and 7.276 s (median 7.276 s),
+rebuilding the full 5,768,048-byte physical inventory and writing HTML, CSV, and JSON each time. Environment setup time
+is excluded.
 
-[Опись статических AnsiString и их ссылок](ANSI_STRINGS.md).
+[Inventory of static AnsiStrings and their references](ANSI_STRINGS.md).
 
-## Карта в полном чекпоинте
+## Map in Full Checkpoint
 
-После проверки полного EXE и ledger маршрут `iteration126` запускает генератор в чистом снимке, заново строит физическую опись и побайтово сверяет карту HTML, её SVG-превью, ежедневный CSV и SVG-график с файлами проверяемого коммита. HTML содержит отпечаток ledger. Локальный отчёт `map.html` также показывает ревизию сборки.
+After verifying the full EXE and ledger, the `iteration126` route runs the generator in a clean snapshot, rebuilds the
+physical inventory, and compares HTML map, SVG preview, daily CSV, and SVG chart byte-for-byte against the checked
+commit. The HTML embeds the ledger fingerprint; local `map.html` also displays the build revision.
 
-При расхождении команда завершается с ошибкой. Из `.local/coverage-map/update/` рабочего дерева валидатора скопируйте `index.html` и `preview.svg` в каталог карты, а из подкаталога `update/history/` скопируйте `daily.csv` и `progress.svg` в `docs/recovery-progress-history/`. Закоммитьте файлы и повторите чекпоинт. При успехе поле `coverage_map` содержит пути и SHA-256 файлов, SHA-256 ledger, размер EXE и число байтов покрытия. Длительность генерации карты и графика записывается в `timings.json` как `coverage_map_build`.
+On mismatch, the command exits with error. From `.local/coverage-map/update/` in the validator working tree, copy
+`index.html` and `preview.svg` into the map directory, and from `update/history/` copy `daily.csv` and `progress.svg`
+into `docs/recovery-progress-history/`, commit them, and rerun the checkpoint. On success, `coverage_map` records file
+paths and SHA-256 hashes, ledger SHA-256, EXE size, and covered bytes; map+chart build duration is logged in
+`timings.json` as `coverage_map_build`.
 
-## Основания разметки
+## Attribution Basis
 
-- **Engine API** включает зарегистрированные скриптовые обработчики и регистраторы. Генератор объединяет три архива регистраций, пометки `DWS-native` в экспорте Ghidra и пары «строка декларации — адрес обработчика» в нативных вызовах регистрации. Для двух дополнительных регистраторов проверяются все инструкции тела по грамматике регистрации и вызовов других регистраторов. Повторные регистрации сохраняются в CSV, площадь тела учитывается один раз. Размер берётся из принадлежащих функции интервалов, включая разнесённые участки. Адрес без установленных границ остаётся в реестре с нулевой площадью.
-- **Данные** включают файловые секции данных, ограниченные записи метаданных Delphi и строки деклараций, адресованные конкретными вызовами Engine API. У последних в CSV указано назначение. Для оставшихся вероятных строк есть отдельная категория. Ресурсы, таблицы импорта и экспорта, релокации и заголовки составляют строку PE.
-- **Подсистемы** определяются в пределах установленного тела по имени unit IDR, согласованной группе RTTI, каталогу исходника или подсказке физической описи для конкретного тела. Тип основания записан в каждом интервале. Игровые группы детализированы там, где есть свидетельства, например `XCastleGenerator`, `XAIRegion`, `XCameraTrack`. Редактор регионов ИИ относится к интерфейсу. Общие функции реализации учитываются один раз. Внутренние вызываемые сервисы движка автоматически не включаются в Engine API.
-- **Неизвестная область** включает неразобранные байты и тела, для которых пока отсутствует достаточно конкретное назначение. Подсказки от соседства сохранены в столбцах `hint` и `tier`. Нулевые блоки с неясной ролью сохраняют статус неизвестных.
-- **Покрытие** наследует [физическую опись](../native-index-audit-20261116/physical/README.md). Только установленный Pascal и подтверждённый путь сборки исходных данных увеличивают счётчик. Внутри доказанного диапазона могут находиться принадлежащие функции хвосты и локальные таблицы. Более тонкое разделение потребует дополнительных свидетельств владения. Перечень подсистем и их размеры уточняются по мере анализа.
-- **BSS и TLS** показываются по отдельным виртуальным диапазонам. Их размер соответствует превышению виртуального размера секции над размером её содержимого в файле, без округления до страницы.
+- **Engine API** covers registered script handlers and registrars, combining three registration archives, `DWS-native`
+  tags in Ghidra exports, and `(declaration string, handler address)` pairs in native registration calls. For two
+  additional registrars, every body instruction is verified against registration and sub-registrar call grammar.
+  Duplicate registrations stay in CSV while body area counts once. Size comes from all owned intervals, including
+  discontiguous fragments; unbounded addresses stay in the registry with zero area.
+- **Data** covers file-backed data sections, bounded Delphi metadata records, and declaration strings addressed by
+  specific Engine API registration calls (annotated with purpose in CSV). Remaining likely strings form a separate
+  category. Resources, import/export tables, relocations, and headers make up the PE row.
+- **Subsystems** are assigned within an established body via IDR unit name, agreed RTTI group, source directory, or
+  per-body physical-inventory hint, with evidence type stored on each interval. Game groups are broken down where
+  evidence exists (e.g., `XCastleGenerator`, `XAIRegion`, `XCameraTrack`; AI region editor belongs to UI). Shared
+  implementation routines count once; internal engine helpers are not automatically rolled into Engine API.
+- **Unknown Region** holds unparsed bytes and bodies lacking a sufficiently specific attribution. Neighborhood hints
+  appear in `hint` and `tier` columns. Zero blocks with unclear roles stay unknown.
+- **Coverage** inherits the [physical inventory](../native-index-audit-20261116/physical/README.md). Only installed
+  Pascal and verified source-data build paths increment the counter. Proven ranges may contain owned tails and local
+  tables; finer splits require additional ownership evidence. Subsystem lists and sizes evolve with analysis.
+- **BSS and TLS** appear as separate virtual ranges whose sizes equal virtual section size minus file-backed raw size,
+  without page rounding.
 
-Границы интервалов полуоткрытые. Сумма категорий и суммарное покрытие сверяются с текущей описью, а сумма ячеек адресной карты — с размером EXE. Исторические отчёты и реестр восстановления генератор открывает только для чтения.
+Interval bounds are half-open. Category sums and total coverage reconcile against the current inventory, and address-map
+cell totals match EXE size. Historical reports and the recovery registry are opened read-only.
 
-## Уточнение неизвестной области
+## Refining the Unknown Region
 
-Быстрый проход перераспределил **77 419 байт** из Unknown Region. Имена модулей `XStretchBrush`, `XMiniMap`, `XArmiesViewer` и `XSelectionBrush` сверены с именами классов и методов в IDR. Для анонимных модулей `_Unit…` правило действует только на конкретное тело с явно указанным классом из списка в генераторе и без кандидата RTTI. Соседние безымянные тела того же модуля сохраняют своё назначение.
+A quick pass reassigned **77,419 bytes** out of Unknown Region. Unit names `XStretchBrush`, `XMiniMap`, `XArmiesViewer`,
+and `XSelectionBrush` were cross-checked against IDR class and method names. For anonymous `_Unit…` modules, the rule
+applies only to a specific body with an explicitly listed class and no RTTI candidate; adjacent unnamed bodies in the
+same unit keep their prior status.
 
-| Куда перенесено | Байт | Основание |
+| Reassigned to | Bytes | Basis |
 | --- | ---: | --- |
-| Игровая логика и группы | 31 119 | `XStretchBrush` и методы классов игрового менеджера и сценариев |
-| Данные | 22 759 | 1 114 имён, передаваемых в `opengl32.dll!wglGetProcAddress` |
-| Игровой интерфейс и редакторы | 18 787 | Мини-карта, просмотрщик армий, кисть выделения и метод менеджера редактора |
-| Рендер, модели и эффекты | 2 370 | Именованные методы классов HDR и воды |
-| Мир, рельеф и навигация | 1 503 | Методы генератора карт, топологии, сетки объектов и данных рельефа |
-| Компилятор и среда скриптов | 300 | Именованные методы классов DS и TX64 |
-| Библиотеки Delphi и компоненты | 227 | Обработчик клавиатуры и перенос строк SynEdit |
-| Сериализация и архивы | 211 | Методы `TOSWZipWriter` |
-| Сеть и Steam | 143 | Методы `TXLan` |
+| Game Logic and Groups | 31,119 | `XStretchBrush` and game-manager / scenario class methods |
+| Data | 22,759 | 1,114 names passed to `opengl32.dll!wglGetProcAddress` |
+| Game UI and Editors | 18,787 | Minimap, armies viewer, selection brush, and editor-manager method |
+| Render, Models, and Effects | 2,370 | Named HDR and water class methods |
+| World, Terrain, and Navigation | 1,503 | Map generator, topology, object grid, and terrain data methods |
+| Script Compiler and Runtime | 300 | Named DS and TX64 class methods |
+| Delphi Libraries and Components | 227 | SynEdit keyboard handler and line wrapping |
+| Serialization and Archives | 211 | `TOSWZipWriter` methods |
+| Networking and Steam | 143 | `TXLan` methods |
 
-Разметка OpenGL переиспользует [закреплённое доказательство ссылок на имена](../native-index-completion-20261116/regions/README.md): генератор сверяет хеш образа и байты каждого имени с терминатором. Нулевые промежутки между именами остаются в Unknown. После этого прохода Unknown занимал **1 870 813 байт (32,43% EXE)**, включая неразобранные участки `.bind` и CODE. Перераспределение сохраняет границы владения и общий счётчик установленного покрытия, равный 1 356 797 байтам.
+OpenGL attribution reuses the [pinned name-reference proof](../native-index-completion-20261116/regions/README.md): the
+generator checks the image hash and each null-terminated name's bytes, leaving zero gaps between names in Unknown. After
+this pass, Unknown stood at **1,870,813 bytes (32.43% of EXE)**, including unparsed `.bind` and `CODE` regions.
+Reassignment preserves ownership bounds and the total established coverage counter of 1,356,797 bytes.
 
 ### TXTerrainBorders
 
-В **World, Terrain and Navigation** перенесены ещё **23 451 байт** по VA `[0x77CC40, 0x7827DB)`, файловый диапазон `[0x37C040, 0x381BDB)`. Вход подтверждают имя IDR и релокированный слот `TXTerrainBorders.vmt[38]`. От входа обходятся 6 409 инструкций, 229 условных переходов и 610 прямых вызовов с продолжением после вызова. Инструкции покрывают диапазон без дыр и пересечений. Единственный выход — `ret 4` по адресу `0x7827D8`. Два байта перед входом и девять между выходом и следующим владельцем остались в Unknown.
+An additional **23,451 bytes** at VA `[0x77CC40, 0x7827DB)`, file range `[0x37C040, 0x381BDB)`, moved into **World,
+Terrain and Navigation**. Entry is confirmed by the IDR name and relocated slot `TXTerrainBorders.vmt[38]`. Traversal
+from entry covers 6,409 instructions, 229 conditional branches, and 610 direct calls with fallthrough, spanning the range
+without gaps or overlaps. The sole exit is `ret 4` at `0x7827D8`. Two bytes before entry and nine between exit and the
+next owner remained in Unknown.
 
-Проверка исключила пересечения с рабочим индексом и принятыми интервалами, другие входы RTTI, релокированные указатели внутрь тела и видимые прямые переходы внутрь из исполняемых секций. Единственное похожее на вызов совпадение `0x53E919` оказалось байтом релокированного указателя по адресу `0x53E918`. Проверка охватывает статически наблюдаемые ссылки и обход тела, без проверки поведения в игре.
+Verification ruled out overlaps with the working index and accepted intervals, other RTTI entries, relocated interior
+pointers, and visible direct jumps from executable sections. The only call-like match at `0x53E919` proved to be a byte
+inside a relocated pointer at `0x53E918`. This covers statically observed references and CFG traversal, not live behavior.
 
-Снимок карты использует [отчёт с хешами и границами](terrain-borders-native.json). Для повторной проверки отчёта используйте [верификатор](verify_terrain_borders.py) с Capstone 5.0.7 и pefile под подходящим claim.
+The map snapshot uses the [hash and boundary report](terrain-borders-native.json). Re-verify with
+[verify_terrain_borders.py](verify_terrain_borders.py) using Capstone 5.0.7 and `pefile` under a claim:
 
 ```powershell
 python tools/recovery.py run --claim CLAIM -- PATH_TO_PYTHON decomp/experiments/semantic-coverage-map/verify_terrain_borders.py
 ```
 
-После переноса Unknown занимает **1 847 362 байта (32,03% EXE)**. Установленное покрытие исходниками составляет **1 356 797 байт**.
+After this move, Unknown stood at **1,847,362 bytes (32.03% of EXE)**, with established source coverage at **1,356,797 bytes**.
 
-### Пакетный проход по VMT и RTTI
+### Batch VMT and RTTI Pass
 
-Пакетный проход перенёс ещё **208 323 байта**. Unknown уменьшился до **1 639 039 байт (28,42% EXE)**. Проверка двух карт по полным файловым интервалам подтвердила, что каждый перенос начинается в Unknown, покрытие исходниками составляет 1 356 797 байт, а дневной CSV и график совпадают побайтово.
+A batch pass reassigned another **208,323 bytes**, reducing Unknown to **1,639,039 bytes (28.42% of EXE)**. Full
+file-interval diffing between maps confirmed every transfer originated in Unknown, source coverage stayed 1,356,797
+bytes, and the daily CSV and chart matched byte-for-byte.
 
-- **160 612 байт → Data.** Включено 139 763 байта записей 3 752 свойств, 15 871 байт заголовков `tkClass` и 4 978 байт таблиц динамических методов. Размеры и поля проверены по `TypInfo.pas` и `System.pas`, указателям VMT, релокациям и байтам EXE. В карту попали только ранее неизвестные фрагменты этих записей.
-- **47 711 байт → 286 тел.** Из 1 385 VMT-входов в неизвестном CODE прошли тела с согласованной категорией, непрерывным CFG до `ret`, вызовами к установленным владельцам и без обнаруженных независимых входов внутрь. Наибольший вклад — рендер (22 452 байта), игровая логика (13 982) и UI (4 421). Прямые вызовы обходятся с продолжением после вызова. Это статическая разметка, без утверждения о поведении всех путей в игре.
+- **160,612 bytes → Data.** Covers 139,763 bytes of 3,752 property records, 15,871 bytes of `tkClass` headers, and
+  4,978 bytes of dynamic-method tables. Sizes and fields were verified against `TypInfo.pas`, `System.pas`, VMT
+  pointers, relocations, and EXE bytes; only previously unknown portions entered the map.
+- **47,711 bytes → 286 bodies.** Out of 1,385 VMT entries in unknown `CODE`, bodies passed with consistent category,
+  contiguous CFG to `ret`, calls to established owners, and no detected independent interior entries. Largest shares:
+  render (22,452 bytes), game logic (13,982), and UI (4,421). Direct calls assume fallthrough. This is static attribution
+  with no claim about live path behavior.
 
-[Генератор аудита](audit_unknown.py) сохраняет полную проверку диапазонов и причин отсрочки, а компактный [набор свидетельств](unknown-batch-native.json) используется при построении карты. Повторение на закреплённом EXE с Capstone 5.0.7 и pefile:
+[audit_unknown.py](audit_unknown.py) records full range checks and deferral reasons, while compact
+[unknown-batch-native.json](unknown-batch-native.json) feeds map generation. Reproduce on the pinned EXE with Capstone
+5.0.7 and `pefile`:
 
 ```powershell
 python decomp/experiments/semantic-coverage-map/build.py .local/unknown-base --omit-native-batch
 python tools/recovery.py run --claim CLAIM -- PATH_TO_PYTHON decomp/experiments/semantic-coverage-map/audit_unknown.py .local/unknown-base/ranges.csv .local/unknown-base/audit.json --map-evidence .local/unknown-base/evidence.json
 ```
 
-Остаток исследования делится на четыре объёма:
+The remaining research volume divides into four buckets:
 
-| Объём | Байт | Что закрывает пробел |
+| Volume | Bytes | What closes the gap |
 | --- | ---: | --- |
-| Неописанные интервалы CODE | 875 733 | Сопоставить сохранённые входы Ghidra, RTTI, IDR и прямые ссылки; проверить замкнутые CFG. Для данных используйте записи с проверяемым размером, типами полей и ссылкой из кода или метаданных. |
-| Тела CODE с установленными границами | 615 930 | Сгруппировать адреса по VMT и типам объектов, проверить классы `_Unit313`, `_Unit267`, `_Unit268` и другие на уровне методов, включая общие вызовы из нескольких подсистем. |
-| `.bind` | 146 800 | Исследовать отдельно как секцию PE. От точки входа сверить ссылки на файл, границы читаемых диапазонов и формат записей по потребителю. Имя и энтропия секции служат только подсказками. |
-| Нулевые интервалы CODE | 576 | Подтвердить принадлежность формату таблицы либо правилу выравнивания по окружающим записям. |
+| Undescribed `CODE` intervals | 875,733 | Cross-check saved Ghidra entries, RTTI, IDR, and direct references; verify closed CFGs. For data, use records with verifiable size, field types, and code/metadata references. |
+| Bounded `CODE` bodies | 615,930 | Group addresses by VMT and object types; inspect `_Unit313`, `_Unit267`, `_Unit268`, and others at method level, including cross-subsystem calls. |
+| `.bind` | 146,800 | Inspect separately as a PE section. Trace file references, readable ranges, and record formats from entry via consumers. Section name and entropy are hints only. |
+| Zero `CODE` intervals | 576 | Confirm table format membership or alignment rule from surrounding records. |
 
-Из VMT-кандидатов 357 требуют разбора SEH или сегментных обращений, 218 — косвенных переходов или вызовов, 211 — уточнения потенциальных входящих ссылок. Ещё 310 имеют неясную принадлежность к подсистеме, три вызывают адреса без установленного владельца. Эти счётчики описывают причины остановки прохода, а не размеры подтверждённого кода.
+Among VMT candidates, 357 need SEH/segment handling, 218 have indirect jumps/calls, 211 need incoming-reference
+clarification, 310 lack clear subsystem attribution, and three call unowned addresses. These counts reflect pass
+stopping reasons, not confirmed code sizes.
 
-Сохранённый анализ Ghidra для `cossacks.exe-b4b865` прочитан из отдельной временной копии, без реанализа. Выгрузка `functions --with-body` вернула 17 146 внутренних функций без thunk-записей. Ни одна из этих точек входа и ни одно непрерывное тело из выгрузки не пересекли оставшийся неописанный CODE. Для этого объёма нужны новые опоры: проверка прямых входов, таблиц переходов и форматов данных, включая крупнейшие промежутки VA `[0x6FB1E5, 0x703830)` и `[0x6EF016, 0x6F3370)`.
+Saved Ghidra analysis for `cossacks.exe-b4b865` was read from a temporary copy without re-analysis.
+`functions --with-body` returned 17,146 non-thunk internal functions; none of those entries or contiguous bodies
+intersected the remaining undescribed `CODE`. Closing it requires new anchors: direct entries, jump tables, and data
+formats, including the largest gaps VA `[0x6FB1E5, 0x703830)` and `[0x6EF016, 0x6F3370)`.
 
-### Локальный углублённый разбор
+### Local Deep Pass
 
-Локальный проход по трём объёмам перенёс **656 130 байт** из Unknown. Снимок после этого прохода содержит **982 909 неизвестных байт (17,04% EXE)**. Границы установленных функций и метрика исходного покрытия (1 356 797 байт) сверены с предыдущим снимком.
+A local pass across three volumes moved **656,130 bytes** out of Unknown, leaving **982,909 unknown bytes (17.04% of
+EXE)**. Installed function bounds and source coverage (1,356,797 bytes) were reconciled against the prior snapshot.
 
-| Что уточнено | Байт | Основание |
+| Refined area | Bytes | Basis |
 | --- | ---: | --- |
-| Уже ограниченный CODE | 221 747 | Точные IDR-адреса, переопределённые слоты VMT, совпадающие имена и модули TypeInfo, установленные исходные слои. В том числе `_Unit313 → XMapGenerator`, `_Unit332 → XCollisionMask`, `_Unit316 → XRecordManager` и семейства DS/TX64. Смешанные группы требуют отдельного доказательства по телам. |
-| Новые границы CODE | 128 182 | 557 тел, включая 27 060 байт из таблицы колбэков `TSteamCallbacksManager`. Прямые вызовы, VMT и указатели свойств дали точки входа. Для обычного Delphi finally переиспользован проверенный протокол регистрации, очистки и продолжения. Пересечение тел или внешняя ссылка внутрь оставляют запись открытой. |
-| Структуры и выравнивание CODE | 159 401 | 105 513 байт записей Delphi, 22 313 байт строк, передаваемых загрузчикам имён экспорта Steam и FMOD, 3 776 байт списка 471 Delphi unit, 27 799 байт подтверждённого выравнивания. |
-| Оболочка PE `.bind` | 146 800 | Собственные потребители заголовка и точно совпавший размер секции подтвердили четыре файловых диапазона. Код и данные всей оболочки отнесены к PE. |
+| Already-bounded `CODE` | 221,747 | Exact IDR addresses, overridden VMT slots, matching `TypeInfo` names/units, installed source layers—including `_Unit313 → XMapGenerator`, `_Unit332 → XCollisionMask`, `_Unit316 → XRecordManager`, and DS/TX64 families. Mixed groups need per-body proof. |
+| New `CODE` boundaries | 128,182 | 557 bodies, including 27,060 bytes from `TSteamCallbacksManager` callback table. Direct calls, VMTs, and property pointers gave entries; standard Delphi `finally` reused the verified register/cleanup/continue protocol. Overlaps or interior external refs stay open. |
+| `CODE` structures and alignment | 159,401 | 105,513 bytes of Delphi records, 22,313 bytes of Steam/FMOD export-name loader strings, 3,776 bytes for the 471-unit Delphi list, and 27,799 bytes of verified alignment. |
+| PE wrapper `.bind` | 146,800 | Header consumers and exact section size confirmed four file ranges; all wrapper code and data map to PE. |
 
-Границы `.bind` в VA: служебные записи `[0x96C000, 0x96C220)`, заголовок `[0x96C220, 0x96C310)`, стартовая область `[0x96C310, 0x96EB70)` и непрозрачный блок `[0x96EB70, 0x98FD70)` (135 680 байт). Длины и адреса сверены с циклом чтения заголовка, двумя циклами копирования и обходом стартовой области. Содержимое непрозрачного блока не интерпретировалось.
+`.bind` VA ranges: service entries `[0x96C000, 0x96C220)`, header `[0x96C220, 0x96C310)`, startup region
+`[0x96C310, 0x96EB70)`, and opaque payload `[0x96EB70, 0x98FD70)` (135,680 bytes). Lengths and addresses were verified
+against the header-read loop, two copy loops, and startup traversal; opaque payload contents were not interpreted.
 
-[Офлайн-аудит](audit_residual.py) использует закреплённый EXE, предыдущую карту, физическую опись, IDR, метаданные и библиотечные свидетельства. [Сводка интервалов](residual-native.json) применяется генератором карты. Воспроизведение на исходных входах:
+[audit_residual.py](audit_residual.py) uses the pinned EXE, prior map, physical inventory, IDR, metadata, and library
+witnesses; [residual-native.json](residual-native.json) feeds map generation. Reproduce from original inputs:
 
 ```powershell
 python decomp/experiments/native-index-audit-20261116/physical/inventory.py --output .local/residual-physical
@@ -120,91 +186,122 @@ python decomp/experiments/semantic-coverage-map/build.py .local/residual-input -
 PATH_TO_PYTHON decomp/experiments/semantic-coverage-map/audit_residual.py .local/residual-input/ranges.csv .local/residual-physical .local/residual-input/report.json --map-evidence .local/residual-input/evidence.json
 ```
 
-### Повторный проход по CODE
+### Follow-Up Pass on CODE
 
-Ещё **340 958 байт** получили назначение. За два локальных прохода Unknown уменьшился с **1 639 039 до 641 951 байта** (с 28,42% до 11,13% EXE).
+Another **340,958 bytes** were attributed, bringing Unknown across both local passes from **1,639,039 down to 641,951
+bytes** (28.42% → 11.13% of EXE).
 
-| Что уточнено | Байт | Основание |
+| Refined area | Bytes | Basis |
 | --- | ---: | --- |
-| Уже ограниченные тела | 135 754 | Переопределённые слоты VMT, имена и типы классов, несколько согласованных исходных совпадений для анонимных IDR units. Ещё 11 226 байт занимают загрузчик `steamwrap.dll`, резолвер и очистка всех 499 указателей на найденные экспорты. |
-| Новые полные тела | 154 412 | 1 203 тела. Включены 112 thunk-функций Winsock, сверенных с индексами, записями указателей и вызовом резолвера. CFG поддерживает ограниченные таблицы переходов и дополнительные формы Delphi SEH. |
-| Первые базовые блоки | 4 787 | 285 входов, независимо подтверждённых вызовом, VMT или таблицей, в том числе таблицами published-методов. Остальная часть этих функций сохраняет отдельный статус. |
-| Области `_TEXT` JPEG 6b и zlib 1.0.4 | 16 196 | Размеры и SHA-256 совпадают с закреплёнными доказательствами побайтового воспроизведения C-объектов. JPEG относится к рендеру, zlib — к сериализации и архивам. |
-| Данные внутри CODE | 29 809 | RTTI, строки, значения с установленным размером чтения, имена экспорта Winsock и выравнивание. Для 7 814 байт AnsiString сверены релокация в инструкции, статический `StrRec`, длина и терминатор. |
+| Already-bounded bodies | 135,754 | Overridden VMT slots, class names/types, multiple consistent source matches for anonymous IDR units, plus 11,226 bytes for the `steamwrap.dll` loader, resolver, and cleanup of all 499 resolved export pointers. |
+| New full bodies | 154,412 | 1,203 bodies, including 112 Winsock thunks verified against indices, pointer records, and resolver calls. CFG supports bounded jump tables and additional Delphi SEH forms. |
+| Entry basic blocks | 4,787 | 285 entries independently confirmed by call, VMT, or table (including published-method tables); the rest of those functions keeps separate status. |
+| JPEG 6b and zlib 1.0.4 `_TEXT` regions | 16,196 | Sizes and SHA-256 match pinned byte-exact C-object proofs; JPEG maps to render, zlib to serialization/archives. |
+| Data inside `CODE` | 29,809 | RTTI, strings, values with verified read widths, Winsock export names, and alignment. For 7,814 bytes of `AnsiString`, verified instruction relocation, static `StrRec`, length, and terminator. |
 
-Например, тело SynEdit по VA `[0x8B59C8, 0x8B7E7C)` занимает 9 396 байт и относится к библиотекам Delphi и компонентам. Внутри подтверждены девять рамок исключений и четыре таблицы переходов. Для тела `OSWAnimatedSprite` по VA `[0x7F5474, 0x7F63B8)` проверка распознала ложные совпадения с кодами переходов внутри строк, на которые ссылаются декодированные инструкции.
+For example, the SynEdit body at VA `[0x8B59C8, 0x8B7E7C)` (9,396 bytes) maps to Delphi Libraries and Components with
+nine verified exception frames and four jump tables. For `OSWAnimatedSprite` at VA `[0x7F5474, 0x7F63B8)`, checking
+identified false branch-opcode hits inside strings referenced by decoded instructions.
 
-[Аудит второго прохода](audit_followup.py) и [интервалы с основаниями](residual-followup-native.json) воспроизводятся на той же физической описи:
+[audit_followup.py](audit_followup.py) and [residual-followup-native.json](residual-followup-native.json) reproduce on
+the same physical inventory:
 
 ```powershell
 python decomp/experiments/semantic-coverage-map/build.py .local/residual-followup-input --physical .local/residual-physical --omit-residual-followup
 PATH_TO_PYTHON decomp/experiments/semantic-coverage-map/audit_followup.py .local/residual-followup-input/ranges.csv .local/residual-physical .local/residual-followup-input/report.json --map-evidence .local/residual-followup-input/evidence.json
 ```
 
-В полном отчёте `deferred_entries` перечисляет адреса, основания и причины, по которым очередное тело не принято. Возможные внешние переходы записаны парами «адрес инструкции — адрес назначения». Точный остаток Unknown можно выгрузить из `ranges.csv` по категории «Неизвестная область».
+In the full report, `deferred_entries` lists addresses, evidence, and refusal reasons; potential external branches are
+recorded as `(instruction address, target address)` pairs. Export the exact Unknown remainder from `ranges.csv` under
+category "Unknown Region".
 
-Остаток целиком внутри CODE. У **258 429 байт** уже есть границы тела и ещё нет подтверждённой подсистемы. У **382 982 байт** остаются открытыми границы кода или формат данных. Ещё **540 байт** составляют нулевые интервалы с неизвестной ролью.
+The remainder lies wholly within `CODE`: **258,429 bytes** have established body bounds without confirmed subsystem,
+**382,982 bytes** have open code bounds or data format, and **540 bytes** are zero intervals of unknown role.
 
-### Разметка тел с известными границами
+### Attributing Bounded Bodies
 
-В отдельном проходе назначение получили **116 309 байт в 599 телах**. Unknown уменьшился до **525 642 байт (9,11% EXE)**.
+A separate pass attributed **116,309 bytes across 599 bodies**, shrinking Unknown to **525,642 bytes (9.11% of EXE)**.
 
-| Основание | Байт |
+| Basis | Bytes |
 | --- | ---: |
-| Имена классов из проверенного VMT, собственные виртуальные слоты и ссылки на конструкторы | 44 331 |
-| Нативные импорты, типизированные вызовы и строки с релокациями | 25 540 |
-| Передача конкретного объекта менеджера через EAX | 20 644 |
-| Численные инструкции и вызовы подтверждённых математических функций | 16 540 |
-| Диспетчеры Delphi Variant, проверенные по тегу, таблице переходов и именованным вспомогательным вызовам | 5 916 |
-| Именованные установленные исходники | 3 338 |
+| Class names from verified VMTs, own virtual slots, and constructor references | 44,331 |
+| Native imports, typed calls, and relocated strings | 25,540 |
+| Passing a specific manager object in `EAX` | 20,644 |
+| Numeric instructions and calls to confirmed math routines | 16,540 |
+| Delphi Variant dispatchers verified by tag, jump table, and named helper calls | 5,916 |
+| Named installed sources | 3,338 |
 
-У `TXProject` записи RTTI подтверждают поля `EditManager` по смещению `0x64` и `GameManager` по `0x68`. Аудит прослеживает передачу получателя через регистры по CFG, проверяет обращения к полям получателя в вызываемом теле и исключает конфликтующие типы. Например, VA `0x73C330` относится к редактору, а `0x740AB8` — к игровой логике. Для `TXGameObjectsGrid` и `TXCollisionInertia` сырые релокации связывают вызов конструктора с классом и его собственным слотом деструктора. Среди библиотечных групп подтверждены загрузчики OpenAL и Ogg/Vorbis, распределитель памяти Delphi и обёртки файловых потоков zlib.
+On `TXProject`, RTTI confirms fields `EditManager` at offset `0x64` and `GameManager` at `0x68`. The audit tracks
+receiver propagation through registers across the CFG, verifies receiver-field reads in the callee, and excludes
+conflicting types (e.g., VA `0x73C330` → editor, `0x740AB8` → game logic). For `TXGameObjectsGrid` and
+`TXCollisionInertia`, raw relocations tie constructor calls to the class and its own destructor slot. Confirmed library
+groups include OpenAL and Ogg/Vorbis loaders, Delphi memory allocator, and zlib file-stream wrappers.
 
 ```powershell
 python decomp/experiments/semantic-coverage-map/build.py .local/bounded-attribution --physical .local/residual-physical --omit-bounded-audit
 PATH_TO_PYTHON decomp/experiments/semantic-coverage-map/audit_bounded.py .local/bounded-attribution/ranges.csv .local/residual-physical .local/bounded-attribution/report.json --map-evidence .local/bounded-attribution/evidence.json
 ```
 
-[Интервалы с основаниями](residual-bounded-native.json). В полном JSON сохраняются все согласованные основания и конфликты.
+[Intervals and evidence](residual-bounded-native.json). The full JSON preserves all consistent bases and conflicts.
 
-### Разметка открытых интервалов
+### Attributing Open Intervals
 
-Следующий проход распределил ещё **260 503 байта**. От исходных для этого этапа **641 951 байта (11,13%)** осталось **265 139 байт (4,60% EXE)**.
+The next pass assigned another **260,503 bytes**. From that stage's **641,951 bytes (11.13%)**, **265,139 bytes
+(4.60% of EXE)** remained.
 
-| Основание | Байт |
+| Basis | Bytes |
 | --- | ---: |
-| 954 полных тела, включая 17 PE thunk-функций | 144 136 |
-| 243 продолжения после ранее проверенного входного блока | 49 470 |
-| Строки Delphi, имена экспорта OpenAL и Ogg/Vorbis, таблицы переходов, скаляры и выравнивание | 47 913 |
-| Дополнительные ранее ограниченные тела с подтверждённым назначением | 18 984 |
+| 954 full bodies, including 17 PE thunks | 144,136 |
+| 243 continuations after previously verified entry blocks | 49,470 |
+| Delphi strings, OpenAL and Ogg/Vorbis export names, jump tables, scalars, and alignment | 47,913 |
+| Additional previously bounded bodies with confirmed attribution | 18,984 |
 
-Проверка CFG учитывает протокол `ClassCreate` и `AfterConstruction`, короткие и длинные переходы Delphi finally, таблицы `HandleOnException` и таблицы case с промежуточной картой байтов. Для двух косвенных вызовов найдены точные поля, в которые тело сохраняет результат `GetProcAddress`. Новые точки входа подтверждают слоты VMT и DMT, ссылки на конструкторы, пары указателей `TMethod`, прямые вызовы и стандартные прологи на границе уже проверенного объекта. Закрытый CFG без согласованного назначения остаётся в Unknown.
+CFG checking handles `ClassCreate`/`AfterConstruction`, short and long Delphi `finally` jumps, `HandleOnException`
+tables, and byte-indexed `case` tables. For two indirect calls, exact fields storing `GetProcAddress` results were
+located. New entries are confirmed by VMT/DMT slots, constructor refs, `TMethod` pointer pairs, direct calls, and
+standard prologues adjacent to verified objects. Closed CFGs lacking consistent attribution remain in Unknown.
 
-Среди разобранных крупных тел — регистрация дескрипторов инструкций TX64, загрузка элементов `frmConfig`, реализация MD5 и конструктор `TXProject`. Положение выравнивания проверено по соседним объектам, формату заполнения, релокациям и входящим переходам. В локальных пробах подмена сохранённого байта конструктора, адреса карты case, цели typed-except и релокации ячейки импорта вызвала ожидаемый отказ.
+Major resolved bodies include TX64 instruction-descriptor registration, `frmConfig` loading, MD5, and `TXProject`
+constructor. Alignment placement is checked against adjacent objects, fill patterns, relocations, and incoming jumps.
+In local controls, mutating a saved constructor byte, `case`-map address, typed-`except` target, or import-cell
+relocation triggered expected rejection.
 
-Для стартового диспетчера RTL сверены все 14 ячеек выбора реализаций и их переходники к именованным функциям `System`, `SysUtils` и `StrUtils`. Две последовательные релокации связывают каждую запись выбора с конкретной реализацией для процессора. Из найденных входов в карту вошли тела с закрытыми границами.
+For the RTL startup dispatcher, all 14 implementation-selection cells and thunks to named `System`, `SysUtils`, and
+`StrUtils` routines were verified; consecutive relocation pairs link each entry to a CPU-specific implementation.
+Found entries with closed bounds entered the map.
 
 ```powershell
 python decomp/experiments/semantic-coverage-map/build.py .local/open-attribution --physical .local/residual-physical --omit-open-audit
 PATH_TO_PYTHON decomp/experiments/semantic-coverage-map/audit_open.py .local/open-attribution/ranges.csv .local/residual-physical .local/open-attribution/report.json --map-evidence .local/open-attribution/evidence.json
 ```
 
-[Интервалы с основаниями](residual-open-native.json). Оставшиеся **123 136 байт** относятся к телам с установленными границами, **141 464 байта** — к открытым интервалам CODE, **539 байт** — к нулевым интервалам с неизвестной ролью. Полный отчёт сохраняет точные адреса структурно закрытых, но не атрибутированных тел и причины отказов.
+[Intervals and evidence](residual-open-native.json). Remaining **123,136 bytes** belong to bounded bodies, **141,464
+bytes** to open `CODE` intervals, and **539 bytes** to unknown zero intervals. The full report records exact addresses
+of structurally closed but unattributed bodies and refusal reasons.
 
-### Повторная разметка остатка
+### Second Refinement Pass on the Remainder
 
-Из **265 139 байт (4,60% EXE)** распределено **132 729 байт**. В Unknown осталось **132 410 байт (2,30% EXE)**.
+Out of **265,139 bytes (4.60% of EXE)**, **132,729 bytes** were attributed, leaving **132,410 bytes (2.30% of EXE)**
+in Unknown.
 
-| Проход | Распределено |
+| Pass | Assigned |
 | --- | ---: |
-| Тела с установленными границами | 58 194 байта |
-| Открытые интервалы, продолжения и встроенные данные | 74 535 байт |
+| Bodies with established bounds | 58,194 bytes |
+| Open intervals, continuations, and embedded data | 74,535 bytes |
 
-В первом проходе размечено 431 тело. Код модулей Delphi 7 сверялся по неизменяемым байтам инструкций с маской на операндах, которые заполняет линкер. Для других тел использованы точные PE-импорты, типы получателей и ссылки из зарегистрированных обработчиков Engine API.
+The first pass attributed 431 bodies: Delphi 7 library code matched immutable instruction bytes with linker-filled
+operands masked, while other bodies used exact PE imports, receiver types, and references from registered Engine API
+handlers.
 
-Второй проход проверяет разнесённые участки одного CFG, вложенные исключения с ранним выходом через `TryFinallyExit`, таблицы выбора с картой байтов и вычисляемые переходы вариантов `FillChar`. Он сопоставляет ложные входящие переходы с верифицированными операндами и встроенными данными. Среди восстановленных границ есть продолжения `TJPEGImage.Compress`, функции `XStretchBrush`, обработчики высоты `XTerrainBorders` и реализация `ReallocMem` из FastMM. Связанные участки одного тела используют его исходный адрес входа. Имена экспортов UxTheme и строки сообщений проверены по аргументам нативных вызовов.
+The second pass verifies discontiguous fragments of one CFG, nested exceptions with early exit via `TryFinallyExit`,
+byte-mapped `case` tables, and computed branches in `FillChar` variants, reconciling spurious incoming-jump hits against
+verified operands and embedded data. Recovered boundaries include `TJPEGImage.Compress` continuations, `XStretchBrush`
+routines, `XTerrainBorders` height handlers, and FastMM `ReallocMem`. Linked fragments of one body share its original
+entry address. UxTheme export names and message strings were verified via native call arguments.
 
-В остатке **64 745 байт** с установленными границами, **67 127 байт** в открытых интервалах CODE и **538 байт** в нулевых интервалах. Покрытие исходниками составляет **1 356 797 байт из 5 768 048 (23,52%)**. Сверка CSV проверяет прежние назначения, адреса уже известных владельцев и исходное покрытие каждого интервала.
+Remainder: **64,745 bytes** bounded, **67,127 bytes** in open `CODE` intervals, and **538 bytes** in zero intervals.
+Source coverage is **1,356,797 of 5,768,048 bytes (23.52%)**. CSV verification confirms prior assignments, existing
+owner addresses, and source coverage of every interval.
 
 ```powershell
 $map = 'decomp/experiments/semantic-coverage-map'
@@ -216,4 +313,4 @@ python "$map/build.py" "$audit/with-bounded" --physical $physical --omit-open-re
 PATH_TO_PYTHON "$map/audit_open_refinement.py" "$audit/with-bounded/ranges.csv" $physical "$audit/open.json" --map-evidence "$audit/open-evidence.json"
 ```
 
-[Основания для тел с установленными границами](residual-refinement-native.json). [Интервалы открытого прохода](residual-open-refinement-native.json).
+[Bounded-body bases](residual-refinement-native.json). [Open-pass intervals](residual-open-refinement-native.json).

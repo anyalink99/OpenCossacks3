@@ -1,19 +1,7 @@
-# Конструкторы изображений GLScene
+# GLScene Image Constructors
 
-Пакет включает `TGLBlankImage.Create` и `TGLFloatDataImage.Create`.
-Оба передают ссылку `AOwner` уже установленному `TGLTextureImage.Create`
-и задают ширину и высоту 256. Порядок выделения и освобождения ресурсов
-определяют существующие методы GLScene.
+This batch covers `TGLBlankImage.Create` and `TGLFloatDataImage.Create`. Both forward `AOwner` to the already installed `TGLTextureImage.Create` and initialize width and height to 256. Allocation and cleanup order are governed by existing GLScene methods.
 
-Проверка заново компилирует оба исходных носителя. Для каждого она сверяет
-строки MAP, VMT класса, ABI, полный CFG и точный побайтовый replay. Уже
-доказанный базовый конструктор повторно проверяется в каждом носителе
-как зависимость. Пакет добавляет 134 байта за пределами замороженного индекса.
+Verification recompiles both source carriers fresh and checks MAP lines, class VMT, ABI, full CFG, and exact byte-for-byte replay for each. The already proven base constructor is re-verified in each carrier as a dependency. The batch adds 134 bytes outside the frozen index.
 
-Команда `python decomp/experiments/glscene-texture-image-subclasses-20261122/verify.py`
-воспроизводит проверку. Исходники находятся в
-[GLTexture.pas для TGLBlankImage](../../recovered/pascal-glscene-scene/091-GLScene/GLTexture.pas)
-и [GLTexture.pas для TGLFloatDataImage](../../recovered/pascal-glscene-scene/1000714-GLScene/GLTexture.pas).
-После правки и обновления доказательства соберите EXE через
-`python decomp/decomp.py mixed build` и проверьте начальный размер обоих типов.
-Пробная правка через полный EXE и выполнение в игре ожидаются.
+`python decomp/experiments/glscene-texture-image-subclasses-20261122/verify.py` reproduces verification. Sources live in [GLTexture.pas for TGLBlankImage](../../recovered/pascal-glscene-scene/091-GLScene/GLTexture.pas) and [GLTexture.pas for TGLFloatDataImage](../../recovered/pascal-glscene-scene/1000714-GLScene/GLTexture.pas). After editing and refreshing the proof, build the EXE with `python decomp/decomp.py mixed build` and verify initial dimensions of both types. Trial editing through the full EXE and in-game execution remain pending.

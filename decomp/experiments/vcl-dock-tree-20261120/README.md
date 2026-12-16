@@ -1,7 +1,7 @@
-# Вставка, размещение и сериализация docking-зон VCL
+# VCL Docking Zone Insertion, Positioning, and Serialization
 
-Установлены InsertControl, PositionDockRect и вложенный DoSaveZone на 1 087 уникальных байт, из них 899 вне исторического индекса. Свежий Delphi MAP, виртуальные слоты, полные CFG и relocation replay подтверждают интервалы. [Границы](forecast.json) · [Доказательства](proof.json)
+InsertControl, PositionDockRect, and nested DoSaveZone totaling 1,087 unique bytes are installed, of which 899 are outside the historical index. Fresh Delphi MAP, virtual slots, full CFGs, and relocation replay confirm the intervals. [Bounds](forecast.json) · [Proof](proof.json)
 
-InsertControl использует совпадающие таблицы TAlign и вызывает конструктор TDockZone с подтверждённым классом. PositionDockRect рассчитывает прямоугольник для свободной площадки или текущего дочернего окна. DoSaveZone достигнут из виртуального SaveToStream и сохраняет положение, ориентацию и дочерние зоны в исходном порядке.
+InsertControl uses matching TAlign tables and calls the TDockZone constructor with a verified class. PositionDockRect computes the rectangle for a free dock site or current child window. DoSaveZone is reached from virtual SaveToStream and saves position, orientation, and child zones in the original order.
 
-В базовом образе остаются конструктор зоны, VMT дерева, потоковые вызовы и остальная часть SaveToStream. После правки соберите [полный EXE](../../recovered/README.md) и проверьте первый и последующие dock-клиенты, размещение с разных сторон и повторное чтение сохранённого дерева. Проверка редактирования и выполнения ожидается.
+The zone constructor, tree VMT, stream calls, and the rest of SaveToStream remain in the base image. After editing, build the [full EXE](../../recovered/README.md) and verify the first and subsequent dock clients, placement on different sides, and re-reading a saved tree. Edit and runtime verification are pending.

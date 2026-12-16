@@ -1,13 +1,14 @@
-# Условия сохранения свойств VCL
+# VCL Property Storage Predicates
 
-Четыре метода на 24 байта. [Границы](forecast.json) · [Доказательства](proof.json)
+Four methods totaling 24 bytes. [Bounds](forecast.json) · [Proof](proof.json)
 
-Предикаты определяют сохранение свойств Width, BiDiMode, Color и Increment.
-Абсолютный указатель StoredProc берётся из одноимённого свойства в
-Delphi RTTI обоих образов. TListColumn и TControlScrollBar публикуют свои
-свойства. TPanel публикует унаследованные свойства TControl. Изменение
-предиката влияет на сохранение компонента через библиотечный writer.
+The predicates determine persistence of the Width, BiDiMode, Color, and
+Increment properties. The absolute StoredProc pointer is taken from the
+matching property in Delphi RTTI of both images. TListColumn and
+TControlScrollBar publish their own properties. TPanel publishes inherited
+TControl properties. Modifying a predicate affects component persistence
+through the library writer.
 
-После правки соберите [полный EXE](../../recovered/README.md) и сопоставьте
-сохранение значений по умолчанию и изменённых значений в изолированном
-оконном сценарии. Проверки редактирования и выполнения ожидаются.
+After editing, build the [full EXE](../../recovered/README.md) and compare
+saving default and modified values in an isolated windowed scenario.
+Edit and runtime checks are pending.

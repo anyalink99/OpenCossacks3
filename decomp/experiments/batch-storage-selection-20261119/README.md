@@ -1,28 +1,28 @@
-# От диагностики отказа до приёмки двух семейств VCL
+# From Refusal Diagnosis to Acceptance of Two VCL Families
 
-## Проспективное сравнение №15
+## Prospective Comparison #15
 
-До компиляции выбрали разные семейства из диапазона 50–100 прогнозных байт. Среди них первое по штатному селектору дало две функции ComCtrls. Первое по зависимостям дало одну функцию Forms. В полной выдаче из 42 семейств их места в соответствующих рейтингах были 1 и 3. [Зафиксированный прогноз](forecast.json)
+Before compilation, different families were chosen from the 50-100 forecast-byte range. Among them, the top choice by the standard selector gave two ComCtrls functions. The top choice by dependencies gave one Forms function. Across the full 42-family output, their ranks in the respective lists were 1 and 3. [Frozen forecast](forecast.json)
 
-| Отбор | Семейство | Прогноз / принято | Проверки тел | Компиляции при подборе | До последней приёмки семейства | Принятые байты/ч |
+| Selection | Family | Forecast / accepted | Body checks | Compilations during tuning | Until last family acceptance | Accepted bytes/h |
 | --- | --- | ---: | ---: | ---: | ---: | ---: |
-| Штатный | ComCtrls, установка и снятие хука меню | 71 / 71 | 4 | 1 | 218,95 с | 1 167 |
-| По зависимостям | Forms.TCustomForm.SetWindowState | 63 / 63 | 2 | 1 | 48,99 с | 4 629 |
+| Standard | ComCtrls, menu hook install and uninstall | 71 / 71 | 4 | 1 | 218.95 s | 1,167 |
+| By dependencies | Forms.TCustomForm.SetWindowState | 63 / 63 | 2 | 1 | 48.99 s | 4,629 |
 
-В обоих случаях потребовалось две пробы на тело. Первая фиксировала отказ. Вторая после исправления привязки использовала тот же DLL/MAP. Измеренные внутри команд подготовка и проверки заняли 9,65 и 6,73 с соответственно. Семейства обрабатывались последовательно. Часы семьи включают поиск свидетельств между пробами. Общая подготовка процесса и формирование прогноза лежат вне этих часов. От момента записи прогноза до последней приёмки прошло 616,49 с, или 782 байта/ч на всю работу за этот интервал. Последующая установка и независимая проверка исключены из обеих скоростей. Размер выборки, различия зависимостей и фиксированный порядок ограничивают перенос результата. [Отказы, времена и receipts](results.json)
+Both cases required two probes per body. The first recorded the refusal; after fixing the binding, the second reused the same DLL/MAP. Inside-command setup and verification took 9.65 s and 6.73 s respectively. Families were processed sequentially. The family clock includes evidence search between probes. General process setup and forecast generation lie outside those clocks. From recording the forecast to the last acceptance took 616.49 s, or 782 bytes/h for all work over that interval. Subsequent installation and independent verification are excluded from both rates. Sample size, dependency differences, and fixed order limit generalization. [Refusals, timings, and receipts](results.json)
 
-## Свидетельства и границы владения
+## Evidence and Ownership Boundaries
 
-Для сравнения часы семейства запускаются перед его первой компиляцией. Во время разбора ComCtrls общий просмотр дизассемблера также показал тело Forms. Интервал Forms поэтому не включает первый просмотр его инструкций. В следующем сравнении стоит чередовать порядок семейств и открывать каждое тело после старта его часов.
+For comparison, each family's clock starts before its first compilation. During ComCtrls analysis, general disassembly inspection also showed the Forms body, so the Forms interval does not include the first look at its instructions. In future comparisons, family order should be alternated and each body opened only after its clock starts.
 
-* У ComCtrls адрес хука подтверждают запись результата SetWindowsHookExA и передача того же значения в UnhookWindowsHookEx. Другой адрес подтверждает присваивание MenuToolBar2 := Self в TToolBar.InitMenu. При установке сохранены вызовы Win32 и исходные глобальные ячейки.
-* У Forms компилятор читает локальную таблицу ShowCommands по четырёхбайтовому индексу Value. Тип TWindowState допускает три значения. Три константы из Windows.pas дают последовательность 1, 6, 3, которая целиком встречается ровно один раз в каждом образе. Проверены передача результата в ShowWindow и связь параметра с индексом. Приняты 63 байта функции. Таблица остаётся в исходном образе.
-* Для Controls.SetCaptureControl независимый читатель GetCaptureControl возвращает CaptureControl. Для Graphics.InitScreenLogPixels запись результата GetDeviceCaps согласуется с чтениями в TFont.Create и InitDefFontData. Для каждой пары полный архивный replay прошёл, а подмена исходного адреса на соседний (+4) дала отказ. Архивные тела уже учтены. [Оба контроля](archive-results.json)
+* For ComCtrls, the hook address is confirmed by writing the result of SetWindowsHookExA and passing the same value to UnhookWindowsHookEx. The other address is confirmed by assigning MenuToolBar2 := Self in TToolBar.InitMenu. Installation preserves Win32 calls and original global slots.
+* For Forms, the compiler reads the local ShowCommands table using the four-byte index Value. TWindowState allows three values. Three constants from Windows.pas form the sequence 1, 6, 3, which occurs intact exactly once in each image. Passing the result to ShowWindow and linking the parameter to the index were verified. 63 function bytes were accepted; the table remains in the original image.
+* For Controls.SetCaptureControl, the independent reader GetCaptureControl returns CaptureControl. For Graphics.InitScreenLogPixels, writing the result of GetDeviceCaps agrees with reads in TFont.Create and InitDefFontData. For each pair, full archive replay passed, while shifting the original address by +4 caused a refusal. Archive bodies are already accounted for. [Both controls](archive-results.json)
 
-## Проверки и повтор
+## Checks and Replay
 
-Штатная команда `tools/recovery.py review-refusals` прикладывает диагностику к отказам VCL типа image_memory. Предварительный просмотр `dependency_rank.py --order carrier --json` показывает её в checks каждой семьи. Обе команды принимают `--run-id` и `--receipt` от совместимого запуска `shared-batch-proof-20261118/run.py`. Для частичного повтора добавьте к review-refusals параметры `--replay --from-scenario missing` и нужные `--symbol`. В контрольном прогоне перепроверена только Forms.HintGetMsgHook, пять подтверждений сохранены, запусков Delphi при повторе — ноль.
+The standard command `tools/recovery.py review-refusals` attaches diagnostics to VCL `image_memory` refusals. Previewing `dependency_rank.py --order carrier --json` displays it in each family's checks. Both commands accept `--run-id` and `--receipt` from a compatible `shared-batch-proof-20261118/run.py` execution. For partial replay, add `--replay --from-scenario missing` and the desired `--symbol` to `review-refusals`. In a control run, only Forms.HintGetMsgHook was re-checked, five confirmations were preserved, and Delphi invocations on replay were zero.
 
-Для новой партии verify.py использует общий check_bodies и сохраняет диагноз при самом отказе. Один первый запуск на семейство создаёт DLL/MAP/DCU, а повтор требует SHA256 предыдущего результата и сверяет исходники, параметры компиляции и артефакты. Чтобы независимо проверить текущую установку, запустите `verify.py` без аргументов через guarded run. Он заново соберёт оба носителя и сверит MAP, ABI, полный CFG, relocation, replay, уникальное владение, установленный слой и [доказательство](proof.json). Для двух старых отказов `score_archive.py --check` требует сохранённый производитель, указанный в archive-results.json.
+For a new batch, `verify.py` uses shared `check_bodies` and saves diagnostics at refusal time. One initial run per family creates DLL/MAP/DCU, while replay requires the SHA256 of the previous result and checks sources, compiler options, and artifacts. To independently verify the current installation, run `verify.py` with no arguments via guarded run. It rebuilds both carriers and checks MAP, ABI, full CFG, relocations, replay, unique ownership, installed layer, and [proof](proof.json). For the two old refusals, `score_archive.py --check` requires the saved producer referenced in `archive-results.json`.
 
-Путь для будущей проверки поведения проходит от правки ComCtrls.pas или Forms.pas через пересборку проекта до сценариев установки/снятия хука и смены состояния окна. Полный EXE этого дерева, проверка правки источника и GUI этих сценариев остаются отдельными стадиями.
+The path for future behavioral testing runs from editing ComCtrls.pas or Forms.pas through project rebuild to hook install/uninstall and window state transition scenarios. A full EXE of this tree, source-edit verification, and GUI testing of these scenarios remain separate stages.

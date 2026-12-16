@@ -1,14 +1,14 @@
-# Состояние кнопок и ориентация ползунка VCL
+# VCL Button State and TrackBar Orientation
 
-Четыре тела на 276 байт из `Buttons.pas` и `ComCtrls.pas`. [Границы](forecast.json) · [Доказательства](proof.json)
+Four bodies totaling 276 bytes from `Buttons.pas` and `ComCtrls.pas`. [Bounds](forecast.json) · [Proofs](proof.json)
 
-Установлены освобождение изображения кнопки и общего glyph cache,
-уменьшение счётчика кнопок, изменение прозрачности и ориентации ползунка.
-Доказательство связывает cache с конструктором `TGlyphCache` и счётчик
-с инкрементом в `TSpeedButton.Create`. Битовые наборы для `csOpaque`,
-`csLoading` и `csUpdating` сверены с объявлениями Delphi.
+Installed button glyph and shared glyph cache release,
+button reference-count decrement, transparency toggle, and trackbar orientation change.
+The proof binds the cache to the `TGlyphCache` constructor and the counter
+to the increment in `TSpeedButton.Create`. Bit sets for `csOpaque`,
+`csLoading`, and `csUpdating` match Delphi declarations.
 
-После правки соберите [полный EXE](../../recovered/README.md) и проверьте
-в изолированном оконном запуске прозрачность кнопки, освобождение последней
-кнопки с изображением и смену ориентации ползунка при загрузке и после неё.
-Проверки редактирования и выполнения ожидаются.
+After editing, build the [full EXE](../../recovered/README.md) and test
+in an isolated windowed run: button transparency, freeing the last
+button with an image, and changing trackbar orientation during and after loading.
+Source-edit and runtime verification remain pending.

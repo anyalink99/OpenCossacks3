@@ -1,16 +1,16 @@
-# Завершение работы с массивом статусов Indy
+# Finalizing the Indy Status Array
 
-В [IdComponent.pas](../../recovered/pascal-network-indy-20261115/IdComponent.pas) объявлен массив `IdStati` из девяти строк Delphi. Инициализатор заполняет его ресурсными строками. При завершении модуля сгенерированный компилятором код вызывает `System.@FinalizeArray` с адресом массива, типом `String` и числом элементов 9. Комментарии в секции `finalization` относятся к отдельному объекту `GStackCriticalSection`.
+[IdComponent.pas](../../recovered/pascal-network-indy-20261115/IdComponent.pas) declares the `IdStati` array of nine Delphi strings, which the initializer populates with resource strings. On unit finalization, compiler-generated code calls `System.@FinalizeArray` with the array address, `String` type, and count 9. Comments in the `finalization` section refer to the separate `GStackCriticalSection` object.
 
-[Проверка](verify.py) компилирует закреплённые исходники Indy. Она находит финализатор через пару адресов в таблице запуска Delphi и связывает его с [принятым инициализатором](../delphi-unit-import-tables-20261121/README.md). В DLL и EXE проверяются все девять строк по порядку, счётчик состояния модуля, RTTI и полный граф управления с обработчиком `finally`. Диапазон `005B13BC..005B1401` содержит 69 байт и заканчивается перед выравниванием следующей процедуры. Учёт охватывает только тело финализатора.
+[Verification](verify.py) compiles the pinned Indy sources, locates the finalizer via the paired addresses in the Delphi startup table, and links it to the [accepted initializer](../delphi-unit-import-tables-20261121/README.md). Across DLL and EXE, all nine strings in order, the unit state counter, RTTI, and the full control-flow graph with its `finally` handler are verified. Range `005B13BC..005B1401` holds 69 bytes ending before the alignment padding of the next procedure. Only the finalizer body is credited.
 
 ```powershell
 python tools/recovery.py run --claim CLAIM --batch decomp/experiments/indy-status-array-finalization-20261124/cases.json -- python decomp/experiments/validation-catalog-122/compiler_paths.py decomp/experiments/indy-status-array-finalization-20261124/verify.py
 ```
 
-В [отдельной пробной DLL](check_source_edit.py) добавлен десятый статус. В результате обе скомпилированные константы количества элементов выросли с 9 до 10. Чтобы повторить, выполните ту же guarded-команду с `check_source_edit.py` вместо `verify.py`.
+In a [separate trial DLL](check_source_edit.py), a tenth status was added, causing both compiled element-count constants to increase from 9 to 10. To reproduce, run the same guarded command with `check_source_edit.py` in place of `verify.py`.
 
-Адреса загрузчика ресурсов, строкового RTTI и процедур System остаются зависимостями. Для изменения статуса правят исходные объявления Indy, собирают [полный EXE](../../recovered/README.md) и проверяют получение уведомления и завершение программы. Проверка правки в игре ожидается.
+Addresses of the resource loader, string RTTI, and `System` routines remain dependencies. To edit a status, modify the Indy source declarations, build the [full EXE](../../recovered/README.md), and test receiving notifications and program shutdown. In-game edit testing remains pending.
 
 
-Проверка чтений `opaque.bin` по текущему manifest оставляет отдельный кандидат: 76 байт таблицы импорта IdComponent по `005B1370` и 36 байт начальных ячеек `IdStati` по `008F78F8`. Шесть таблиц из отчёта об инициализации (Menus, IdComponent, Buttons, Dialogs, ExtCtrls и Forms) вместе занимают 928 ещё читаемых байт. Для отдельной установки потребуются независимые привязки полей, проверка владения и подмена байтов в шаблоне. В этом приросте учтён только исполняемый финализатор.
+Auditing `opaque.bin` reads against the current manifest leaves a separate candidate: 76 bytes of the `IdComponent` import table at `005B1370` and 36 bytes of initial `IdStati` slots at `008F78F8`. The six tables from the initialization report (`Menus`, `IdComponent`, `Buttons`, `Dialogs`, `ExtCtrls`, and `Forms`) together occupy 928 still-read bytes. Installing them separately will require independent field bindings, ownership checks, and template byte inversion. Only the executable finalizer is counted in this increment.

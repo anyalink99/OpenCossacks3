@@ -1,41 +1,41 @@
-# Повторная проверка привязок Controls на сохранённом носителе
+# Re-verifying Controls Bindings on a Saved Carrier
 
-Из очереди в 49 кандидатов обе версии подтвердили те же 38 тел на 3 793 байта за 38 проб. Девять тел ожидали привязок, два были исключены до пробы. Медиана всей команды уменьшилась с 4,072 до 3,617 с (11,2%). Во всех семи парах полная очередь завершилась раньше.
+From a 49-candidate queue, both versions confirmed the same 38 bodies totaling 3,793 bytes in 38 probes. Nine bodies awaited bindings and two were excluded pre-probe. Full-command median dropped from 4.072 s to 3.617 s (11.2%). In all seven pairs, the full queue finished faster.
 
-## Два вызова witnesses.extra
+## Two `witnesses.extra` Calls
 
-Для каждой из восьми ссылок на класс прежняя проверка читала и разбирала 8 891 189 байт Delphi-метаданных. Вторая группа повторяла тот же разбор восемь раз. Теперь обе группы одного плана используют один декодер, который запоминает последний набор байтов и результат разбора. Каждая проверка заново читает файл, проверяет хеш образа и уникальность владельца VMT. Правка входных байтов сразу вызывает новый разбор. Архивные тела функций, выполняющих сверку, сохранены.
+For each of eight class references, the old check read and parsed 8,891,189 bytes of Delphi metadata. The second group repeated the same parse eight times. Now both groups in one plan share a single decoder that caches the last raw byte buffer and parsed result. Each check still re-reads the file, verifies the image hash, and checks VMT owner uniqueness. Modifying input bytes immediately triggers a fresh parse. Archive bodies of the verifying functions are preserved.
 
-| Группа | Привязок | Вызов целиком до → после, с | Чтение JSON до → после, с | Разбор всех JSON до → после, с | Из них разбор Delphi-метаданных, с |
+| Group | Bindings | Full call before -> after, s | JSON read before -> after, s | All JSON parse before -> after, s | Of which Delphi metadata parse, s |
 |---|---:|---:|---:|---:|---:|
-| №2, drag/drop | 78 | 0,941 → 0,646 | 0,045 → 0,044 | 0,638 → 0,380 | 0,277 → 0,031 |
-| №18, оконные атомы и IMM32 | 81 | 0,917 → 0,569 | 0,047 → 0,045 | 0,614 → 0,339 | 0,273 → 0,000 |
+| #2, drag/drop | 78 | 0.941 -> 0.646 | 0.045 -> 0.044 | 0.638 -> 0.380 | 0.277 -> 0.031 |
+| #18, window atoms & IMM32 | 81 | 0.917 -> 0.569 | 0.047 -> 0.045 | 0.614 -> 0.339 | 0.273 -> 0.000 |
 
-Медианы пяти чередующихся повторов с трассировкой файлов. Число чтений Delphi-метаданных осталось равным 16. Число разборов уменьшилось с 16 до 1. Наборы групп частично пересекаются. Для каждой группы сверены адрес компиляции, исходный адрес и текст основания каждой привязки.
+Medians of five interleaved repetitions with file tracing. Delphi metadata reads stayed at 16; parses dropped from 16 to 1. The group sets partially overlap. For each group, compiled address, original address, and rationale text of every binding matched.
 
-## Полная команда
+## Full Command
 
-Сравнение с локальным коммитом `a97a6e77`. На каждый сценарий приходятся семь пар новых процессов с тёплым кэшем манифеста. Порядок вариантов чередовался, время считалось от старта процесса. В этой серии трассировка файлов была выключена.
+Comparison against local commit `a97a6e77`. Seven pairs of fresh processes per scenario with warm manifest cache. Variant order alternated, and time was measured from process launch. File tracing was disabled for this series.
 
-| Семейства | Проб / архивных байтов | Команда до → после, с | Первая / последняя приёмка до → после, с | Архивных байт/ч до → после | Пар с ускорением |
+| Families | Probes / archive bytes | Command before -> after, s | First / last acceptance before -> after, s | Archive bytes/h before -> after | Faster pairs |
 |---|---:|---:|---|---:|---:|
-| №26 | 1 / 53 | 1,027 → 1,017 | 0,960 / 0,960 → 0,945 / 0,945 | 185 711 → 187 557 | 3/7 |
-| №26 и №39 | 2 / 777 | 1,361 → 1,382 | 1,187 / 1,295 → 1,204 / 1,302 | 2 055 100 → 2 023 930 | 2/7 |
-| Вся очередь | 38 / 3 793 | 4,072 → 3,617 | 3,257 / 4,002 → 2,780 / 3,537 | 3 353 122 → 3 775 184 | 7/7 |
+| #26 | 1 / 53 | 1.027 -> 1.017 | 0.960 / 0.960 -> 0.945 / 0.945 | 185,711 -> 187,557 | 3/7 |
+| #26 and #39 | 2 / 777 | 1.361 -> 1.382 | 1.187 / 1.295 -> 1.204 / 1.302 | 2,055,100 -> 2,023,930 | 2/7 |
+| Full queue | 38 / 3,793 | 4.072 -> 3.617 | 3.257 / 4.002 -> 2.780 / 3.537 | 3,353,122 -> 3,775,184 | 7/7 |
 
-Подготовка плана очереди заняла 1,670 с вместо 2,201 с. Малые сценарии проходят по прежней общей проверке без групп №2 и №18. Ускорение на них не подтверждено. В [results.json](results.json) сохранены индивидуальные замеры и 38 эталонных SHA256.
+Queue plan preparation took 1.670 s instead of 2.201 s. Small scenarios run on the prior shared check without groups #2 and #18; no speedup is confirmed for them. [results.json](results.json) stores per-run timings and the 38 reference SHA256 hashes.
 
-## Отказы и подмены
+## Refusals and Tamper Controls
 
-Для каждого сценария сравнили целиком результаты CLI до и после, исключив только таймеры. В очереди совпали все 132 записи о привязках, включая 77 с установленным на первом этапе основанием, события поставщиков, состав ожидающих тел и решения по 49 кандидатам.
+For each scenario, full CLI outputs before and after were compared (excluding timers). In the queue, all 132 binding entries matched—including 77 with first-stage rationales—along with provider events, pending body membership, and decisions across all 49 candidates.
 
-- Подмена адреса DragObject в MAP, операнда записи в копии DLL или строки в копии Controls.pas отклонила группу №2. Группа №18 вернула все 81 исходную привязку. При удалении владельца InitIMM32 из таблицы диапазонов отказала группа №18, а все 78 привязок группы №2 совпали.
-- Подмена хеша тела в архивном proof дала `No matching frozen body`. Подмена хеша образа в Delphi-метаданных при прежнем размере и времени файла дала `Native metadata changed`. Дублирование владельца VMT класса TFont дало `Class cell differs`. Обе реализации вернули одинаковые отказы. После восстановления входов обе группы вернули исходные адреса и основания, включая проверку с уже использованным декодером.
-- При отдельном запуске всей очереди с неверным MAP-адресом отказала только группа №2. Обе версии воспроизвели 35 архивных proofs, ещё 12 тел ожидали привязок, два были исключены. Сводку, списки привязок и трассировки по файлам см. в [controls.json](controls.json).
+- Swapping the `DragObject` address in MAP, a write operand in a DLL copy, or a string in a `Controls.pas` copy rejected group #2 while group #18 returned all 81 original bindings. Removing the `InitIMM32` owner from the range table caused group #18 to fail while all 78 bindings of group #2 matched.
+- Swapping a body hash in the archive proof triggered `No matching frozen body`. Swapping the image hash in Delphi metadata while keeping size and mtime triggered `Native metadata changed`. Duplicating the `TFont` VMT owner triggered `Class cell differs`. Both implementations returned identical refusals. After restoring inputs, both groups returned original addresses and rationales, including with an already-used decoder.
+- In a standalone full-queue run with an invalid MAP address, only group #2 failed. Both versions reproduced 35 archive proofs, while 12 bodies awaited bindings and two were excluded. Summary, binding lists, and file traces are in [controls.json](controls.json).
 
-## Следующая цепочка
+## Next Chain
 
-В двух вызовах вместе разбор `official-vcl-121/proof.json` занял 0,219 с (8 раз), а `official-vcl-107/proof.json` — 0,178 с (26 раз). В следующем архивном прогоне стоит разделить разбор и поиск нужной записи, переиспользовать разбор при совпадении байтов, сверить найденные символы, VA и хеши тел, проверить замену строки и файла между вызовами, затем сравнить один ранг, два и всю очередь с теми же 38 proofs.
+Across both calls combined, parsing `official-vcl-121/proof.json` took 0.219 s (8 times) and `official-vcl-107/proof.json` took 0.178 s (26 times). In the next archive run, separate parsing from target lookup, reuse parsed data on byte equality, verify matched symbols/VAs/body hashes, test entry and file swaps between calls, and then compare single rank, pair, and full queue against the same 38 proofs.
 
 ```powershell
 & ./.local/recovery-venv/Scripts/python.exe decomp/experiments/controls-witness-replay-20261119/measure.py

@@ -16,7 +16,7 @@ L15705-15728): index 0 Standard, 1 Professional, 2 Enterprise. The game's key `A
 0F 2A 25 17` gives AL1 = $FFFFEBF0, AL2 = $20F7AEB6 = index 1: the original build used a **Professional** edition
 compiler. (The owner question called it Enterprise; that label was wrong and is corrected here; the rule is the
 approved one.) The pinned DCC32 (7.0 and 7.1) emits its own key `26 3D 4F 38 ...` (AL1 = 0, Enterprise), so no
-compile reproduces the game's resource (resource-section-20261122, "Почему остались 16 байт"); the description is
+compile reproduces the game's resource (resource-section-20261122, "Why 16 bytes remained"); the description is
 the source.
 
 `dvclal.py` reads only the description and the pinned SysUtils.pas: the key must be an edition key and its edition

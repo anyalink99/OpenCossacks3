@@ -1,7 +1,7 @@
-# Проверки индекса и принадлежности пункта меню VCL
+# VCL Menu Item Index and Membership Checks
 
-Установлены `TMenuItem.VerifyGroupIndex`, `GetItem` и `Remove` на 171 уникальный байт. Свежий Delphi MAP, полный CFG, relocation и побайтовый replay проверены. Каждое обращение к сообщению об ошибке сопоставлено с объявлением ресурса, байтами дескриптора, модулем и текстом строки. [Границы](forecast.json) · [Доказательства](proof.json)
+`TMenuItem.VerifyGroupIndex`, `GetItem`, and `Remove` totaling 171 unique bytes are installed. Fresh Delphi MAP, full CFG, relocations, and byte-for-byte replay are verified. Each error message reference is matched to its resource declaration, descriptor bytes, module, and string text. [Bounds](forecast.json) · [Proof](proof.json)
 
-Код использует существующий список пунктов и передаёт освобождение и перестройку меню методу `Delete`. Состав списка и хранение ресурсов остаются у VCL.
+The code uses the existing item list and delegates release and menu rebuild to `Delete`. List storage and resource ownership stay with VCL.
 
-После редактирования соберите [полный EXE](../../recovered/README.md) и проверьте порядок групп, выбор пункта по индексу и удаление принадлежащего меню пункта. Проверьте также сообщения при ошибочных вызовах. Эти проверки ожидаются.
+After editing, build the [full EXE](../../recovered/README.md) and test group ordering, item lookup by index, and removing an item belonging to a menu. Also test error messages on invalid calls. These checks are pending.

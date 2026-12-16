@@ -1,5 +1,5 @@
-# Оконная процедура меню, сочетания клавиш и справка VCL
+# VCL Menu Window Proc, Shortcuts, and Help
 
-Три тела из [Menus.pas](../../recovered/pascal-fast-vcl-129/Menus.pas) и [HelpIntfs.pas](../../recovered/pascal-fast-vcl-129/HelpIntfs.pas) восстанавливают обработку всплывающих меню, поиск сочетаний клавиш и выбор оглавления справки. Свидетельства закрепляют инициализированные ссылки на Application и Screen, типы объектов, строковый ресурс и вложенный вызов `DoClick`.
+Three bodies from [Menus.pas](../../recovered/pascal-fast-vcl-129/Menus.pas) and [HelpIntfs.pas](../../recovered/pascal-fast-vcl-129/HelpIntfs.pas) recover popup menu message handling, shortcut lookup, and help table-of-contents selection. Evidence pins initialized references to `Application` and `Screen`, object types, string resource, and the nested `DoClick` call.
 
-`python decomp/experiments/delphi-popup-window-and-help-20261121/verify.py` заново компилирует стенд и воспроизводит 2 044 байта. Сквозная проверка правки через полный EXE и выполнение в игре остаются открытыми стадиями.
+`python decomp/experiments/delphi-popup-window-and-help-20261121/verify.py` recompiles the harness and reproduces 2,044 bytes. End-to-end edit testing via full EXE and in-game execution remain open stages.

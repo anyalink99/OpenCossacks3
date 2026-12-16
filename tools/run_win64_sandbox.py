@@ -308,8 +308,8 @@ def get_documents_dir_like_engine() -> tuple[str | None, str | None, bool]:
 
     Returns `(docs_ansi_decoded, docs_wide, ansi_is_valid_utf8)`.
     Because FPC/Lazarus LCL `OSWDirectoryExists` interprets `AnsiString` as UTF-8,
-    a non-ASCII MBCS path returned by `SHGetSpecialFolderPathA` (e.g. Cyrillic
-    `Документы`) is NOT valid UTF-8, causing `OSWGetAppSaveDirectoryPath` to fall
+    a non-ASCII MBCS path returned by `SHGetSpecialFolderPathA` (such as a localized
+    Documents folder name) is NOT valid UTF-8, causing `OSWGetAppSaveDirectoryPath` to fall
     back to `ExtractFilePath(Application.ExeName)` (the sandbox root itself!).
     """
     shell32 = ctypes.windll.shell32
@@ -849,8 +849,8 @@ def compute_isolated_save_dir_setting(sandbox_dir: Path) -> dict[str, Any]:
       - If `SHGetSpecialFolderPathA` returns valid UTF-8 (ASCII) and exists on the same
         drive as `sandbox_dir`, `os.path.relpath(sandbox_dir, docs_a)` resolves directly
         to `<sandbox_dir>\\` with ZERO files created anywhere inside `Documents\\`.
-      - If `SHGetSpecialFolderPathA` returns non-UTF-8 MBCS bytes (e.g. localized
-        Documents like Cyrillic `Документы`), `OSWDirectoryExists` returns False and
+      - If `SHGetSpecialFolderPathA` returns non-UTF-8 MBCS bytes (e.g. a localized
+        non-ASCII Documents folder name), `OSWDirectoryExists` returns False and
         the engine automatically falls back to `<sandbox_dir>`, so setting
         `GameSaveDirectoryPath = .` resolves directly to `<sandbox_dir>\\`!
     """
@@ -952,16 +952,24 @@ def discover_user_replay_source_dirs() -> list[Path]:
     home = Path.home()
     doc_roots.extend([
         home / "Documents",
-        home / "OneDrive" / "Документы",
         home / "OneDrive" / "Documents",
     ])
+    onedrive_dirs: list[Path] = [home / "OneDrive"]
     onedrive_env = os.environ.get("OneDrive", "").strip()
     if onedrive_env:
         od = Path(onedrive_env)
-        doc_roots.extend([
-            od / "Документы",
-            od / "Documents",
-        ])
+        doc_roots.append(od / "Documents")
+        onedrive_dirs.append(od)
+
+    # Also check top-level localized OneDrive folders (e.g. non-English Documents)
+    for od_dir in onedrive_dirs:
+        try:
+            if od_dir.is_dir():
+                for child in od_dir.iterdir():
+                    if child.is_dir():
+                        doc_roots.append(child)
+        except OSError:
+            pass
 
     seen: set[str] = set()
     profile_roots: list[Path] = []

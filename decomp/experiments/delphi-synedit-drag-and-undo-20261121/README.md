@@ -1,5 +1,5 @@
-# Перетаскивание и выход из undo-блока SynEdit
+# SynEdit DragDrop and Undo-Block Exit
 
-Восстановлены `TCustomSynEdit.DragDrop` и вызываемый из ветки очистки `UnlockUndo` из [SynEdit.pas](../../recovered/pascal-synedit79/upstream/SynEdit.pas). Парный селектор Delphi DMT подтверждает владельца перетаскивания. Доказательства проверяют полный CFG, блоки finally, точный тип источника перетаскивания и оба вызова снятия блокировки. Уже учтённый счётчик блокировки остаётся зависимостью.
+Recovered `TCustomSynEdit.DragDrop` and `UnlockUndo` (called from the cleanup branch) from [SynEdit.pas](../../recovered/pascal-synedit79/upstream/SynEdit.pas). The paired Delphi DMT selector confirms drag-drop ownership. Proofs check full CFG, `finally` blocks, exact drag-source type, and both unlock calls. The already accounted lock counter remains a dependency.
 
-`python decomp/experiments/delphi-synedit-drag-and-undo-20261121/verify.py` заново компилирует стенд и воспроизводит 954 байта. Проверка правки через полный EXE и запуск в игре остаются открытыми стадиями.
+`python decomp/experiments/delphi-synedit-drag-and-undo-20261121/verify.py` recompiles the harness and reproduces 954 bytes. Edit testing via full EXE and in-game execution remain open stages.

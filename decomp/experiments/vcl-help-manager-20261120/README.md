@@ -1,7 +1,7 @@
-# Маршрутизация запросов менеджером справки VCL
+# VCL Help Manager Request Routing
 
-Установлены восемь методов THelpManager на 1 814 уникальных байт, из них 1 085 вне исторического индекса. [Границы](forecast.json) · [Доказательства](proof.json)
+Eight THelpManager methods totaling 1,814 unique bytes are installed, of which 1,085 are outside the historical index. [Bounds](forecast.json) · [Proof](proof.json)
 
-Методы регистрируют просмотрщиков, назначают селектор, выбирают обработчик для ключевого слова, контекста или темы и передают команды WinHelp. Доказательство закрепляет типы Delphi для интерфейсов и создание узлов списка. Сообщения об отсутствии справки привязаны к полным ресурсам. обработчики управляемых ссылок остаются частью существующей Delphi RTL.
+The methods register viewers, assign a selector, choose a handler for a keyword, context, or topic, and dispatch WinHelp commands. The proof pins Delphi interface types and list node creation. Missing-help error messages are bound to full resources. Managed reference handlers remain part of the existing Delphi RTL.
 
-Операции со списками, прочие методы менеджера и обработчики конкретных просмотрщиков могут оставаться зависимостями базового образа. После правки соберите [полный EXE](../../recovered/README.md) и проверьте выбор при одном и нескольких просмотрщиках, а также маршрутизацию HELP_CONTEXT, HELP_QUIT и HELP_CONTENTS. Проверки редактирования и выполнения ожидаются.
+List operations, other manager methods, and specific viewer handlers may remain base-image dependencies. After editing, build the [full EXE](../../recovered/README.md) and test selection with single and multiple viewers, as well as routing of HELP_CONTEXT, HELP_QUIT, and HELP_CONTENTS. Edit and runtime checks are pending.

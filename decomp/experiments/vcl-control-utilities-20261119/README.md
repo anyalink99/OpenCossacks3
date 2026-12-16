@@ -1,7 +1,7 @@
-# Таймер, рисунки кнопок и поиск ListView
+# Timer, Button Glyphs, and ListView Nearest-Item Search
 
-В сборку включены `Graphics.OutOfResources`, `TTimer.UpdateTimer`, `TButtonGlyph.Invalidate` и `TCustomListView.GetNearestItem`, всего 393 уникальных байта. Свежие MAP, CFG, ABI и побайтовый replay подтверждены. [Границы](forecast.json) · [Доказательства](proof.json)
+`Graphics.OutOfResources`, `TTimer.UpdateTimer`, `TButtonGlyph.Invalidate`, and `TCustomListView.GetNearestItem` are installed into the build, totaling 393 unique bytes. Fresh MAP, CFG, ABI, and byte-exact replay are verified. [Bounds](forecast.json) · [Proofs](proof.json)
 
-Две строки ошибок сверены по нативному ресурсу. Таблица из пяти направлений и проверенный ленивый конструктор `TGlyphCache` подтвердили адреса данных. Существующие Windows-дескрипторы, общий кэш и объекты VCL сохраняют своих владельцев.
+Two error strings are checked against the native resource. The five-direction lookup table and verified lazy `TGlyphCache` constructor confirm the data addresses. Existing Windows handles, shared cache, and VCL objects retain their owners.
 
-После правки соберите [полный EXE](../../recovered/README.md) и проверьте обновление таймера, очистку изображения кнопки и направления поиска в собственном ListView. Эти сценарии остаются открытыми.
+After editing, build the [full EXE](../../recovered/README.md) and test timer updates, button glyph invalidation, and directional search in a ListView. These scenarios remain pending.

@@ -1,12 +1,12 @@
-# Таблицы переходов VCL и перегрузка RTTI
+# VCL Jump Tables and RTTI Overload
 
-Terra VCLProbe142 компилирует таблицы переходов для клавиатурного ввода и
-прокрутки Grids, состояния TListItem и выбора следующего элемента ListView.
-Проверяются инструкции, таблицы, рёбра графа, внешние цели и replay обоих
-образов. Для второго GetPropInfo RTLProbe123 повторно доказывает привязку
-к уже принятой соседней перегрузке. Владение данными RTTI сохраняет TypInfo.
+`VCLProbe142` compiles jump tables for `Grids` keyboard input and
+scrolling, `TListItem` state handling, and `ListView` next-item selection.
+Instructions, tables, CFG edges, external targets, and replay of both
+images are verified. For the second `GetPropInfo`, `RTLProbe123` re-proves the binding
+to the already accepted neighboring overload. `TypInfo` retains ownership of RTTI data.
 
-Из корня репозитория запустите
+From the repository root, run
 `python decomp/experiments/delphi-dense-and-nested-20261121/verify.py`.
-Путь пробной правки описан в [руководстве сборки](../../recovered/README.md).
-Пробная правка и поведение в игре ожидают проверки.
+The test-edit workflow is described in the [build guide](../../recovered/README.md).
+Test edits and in-game behavior await verification.

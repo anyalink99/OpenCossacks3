@@ -1,34 +1,33 @@
-# Потоки zlib 1.0.4
+# zlib 1.0.4 Streams
 
-Слой `zlib-104-streams` устанавливает 16 тел Delphi 7 на 1 444 байта.
-Из них 1 000 байт входят в фиксированный индекс, а 444 лежат за его пределами.
-Подтверждены полные границы, Delphi MAP, ABI, CFG, адресные поля и точный replay.
-Проверка штатного установщика слоя восстановила все 16 слотов из Pascal
-в копии эталонного образа, где их предварительно заполнили байтом `CC`.
-Результат побайтово совпал с эталоном.
+The `zlib-104-streams` layer installs 16 Delphi 7 bodies totaling 1,444 bytes: 1,000
+bytes inside the fixed index and 444 bytes outside it. Complete boundaries, Delphi MAP,
+ABI, CFG, address fields, and exact replay are confirmed. Verification of the stock
+layer installer restored all 16 slots from Pascal into a copy of the reference image
+where those slots had been filled with `CC`; the result matched the reference
+byte-for-byte.
 
-`TCompressionStream` и `TDecompressionStream` используют переданный `TStream`.
-Обёртки хранят ссылку и позицию потока, а память состояния кодека выделяется
-и освобождается его вызовами через Delphi callbacks. Слой устанавливает
-конструкторы, деструкторы, потоковые операции, обработку ошибок и callbacks.
-Исходные VMT, RTTI, ресурсные ячейки, литералы версии, таблица уровней
-сжатия и кодек остаются по нативным адресам.
-Отдельная локальная сборка BCC32 теперь воспроизводит все девять объектов
-C-ядра из исходников. Проба с подстановкой кода и данных дала эталонный EXE,
-а отдельная Delphi-программа проверила потоки и результат правки C.
-Обычная сборка слоя по-прежнему привязывает кодек к нативным адресам.
-[Локальная сборка и результаты проверки](../../experiments/zlib-104/README.md#точная-сборка-c-ядра-и-локальная-подстановка-в-exe)
+`TCompressionStream` and `TDecompressionStream` operate on the passed `TStream`. The
+wrappers hold the stream reference and position, while codec state memory is allocated
+and freed by its calls through Delphi callbacks. The layer installs constructors,
+destructors, stream operations, error handling, and callbacks. Original VMTs, RTTI,
+resource cells, version literals, the compression-level table, and the codec remain at
+native addresses. A separate local BCC32 build now reproduces all nine C-core objects
+from source. A trial substituting both code and data produced the reference EXE, and a
+standalone Delphi program verified streams and the effect of a C edit. The regular
+layer build still binds the codec to native addresses.
+[Local build and verification results](../../experiments/zlib-104/README.md)
 
-`ZLib.pas` происходит из закреплённого снимка Delphi 7. В Windows-части
-девять объектных входов и их объявления заменены семью компиляционными
-фасадами с исходными сигнатурами. Каждый вызов к ним из устанавливаемого
-кода привязывается к одноимённому нативному символу. Слой устанавливает
-только 16 тел из manifest. DLL-проба предназначена для чтения MAP и машинного кода.
+`ZLib.pas` comes from the pinned Delphi 7 snapshot. In the Windows section, nine object
+entries and their declarations are replaced with seven compilation facades keeping the
+original signatures. Every call to them from installed code binds to the identically
+named native symbol. The layer installs only the 16 bodies listed in the manifest. The
+DLL probe exists for reading MAP and machine code.
 
-Для правки начните с тел `Read`, `Write` или `Seek` и соберите смешанный EXE
-по [порядку проекта](../README.md). Текущий установщик требует совместимого
-размера слота и проверяемых адресных полей. Проверьте результат чтением и
-записью через собственные потоки, включая конец данных и операцию Seek.
-Демонстрация правки, тесты поведения и общий EXE-чекпоинт этой ветки ожидаются.
+To make edits, start with `Read`, `Write`, or `Seek` and build the mixed EXE per the
+[project workflow](../README.md). The current installer requires a compatible slot size
+and verifiable address fields. Test results by reading and writing via owned streams,
+including EOF and `Seek`. Edit demonstration, behavior tests, and a combined EXE
+checkpoint for this branch are pending.
 
-[Доказательства и команды](../../experiments/zlib-104/README.md)
+[Proofs and commands](../../experiments/zlib-104/README.md)

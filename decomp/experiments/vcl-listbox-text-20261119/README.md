@@ -1,7 +1,7 @@
-# Чтение текста списка VCL
+# VCL ListBox Text Retrieval
 
-Установлен `TListBoxStrings.Get` на 210 уникальных байтов. Свежий Delphi MAP, полный CFG, relocation и побайтовый replay проверены. [Границы](forecast.json) · [Доказательства](proof.json)
+`TListBoxStrings.Get` totaling 210 unique bytes is installed. Fresh Delphi MAP, full CFG, relocations, and byte-for-byte replay are verified. [Bounds](forecast.json) · [Proof](proof.json)
 
-Для виртуального списка метод запрашивает текст у существующего callback. Для обычного списка он управляет результирующей строкой и вызывает Win32. Ошибка индекса использует конкретную строковую перегрузку `TStrings.Error`. Загрузчик ресурсов остаётся в исходном EXE. Полная проверка его границы учла буферы разного размера в исходном и компилируемом вариантах.
+For a virtual list, the method queries text from the existing callback. For a regular list, it manages the result string and calls Win32. Index errors use the specific string overload of `TStrings.Error`. The resource loader remains in the original EXE. Full verification of its boundary accounted for differing buffer sizes between the original and compiled variants.
 
-После редактирования соберите [полный EXE](../../recovered/README.md). Проверьте пустой и непустой текст, виртуальный список и ошибку индекса. Эти проверки ожидаются.
+After editing, build the [full EXE](../../recovered/README.md). Test empty and non-empty text, a virtual list, and an index error. These checks are pending.

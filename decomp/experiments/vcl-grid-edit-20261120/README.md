@@ -1,7 +1,7 @@
-# Клавиатура, размещение редактора и создание окна таблицы VCL
+# VCL Grid Editor Keyboard, Placement, and Window Creation
 
-Установлены четыре метода на 794 уникальных байт, из них 794 вне исторического индекса. Свежий Delphi MAP, VMT, DMT, полный CFG и relocation replay подтверждают интервалы. [Границы](forecast.json) · [Доказательства](proof.json)
+Four methods totaling 794 unique bytes are installed, all 794 outside the historical index. Fresh Delphi MAP, VMT, DMT, full CFG, and relocation replay confirm the intervals. [Bounds](forecast.json) · [Proof](proof.json)
 
-Обработчик клавиш редактора пересылает навигацию родительской таблице или обрабатывает её согласно положению каретки и состоянию модификаторов. Проверены наборы без модификаторов и только с Shift. CreateParams обновляет прокрутку и рамку в зависимости от настроек окна. BoundsChanged и TopLeftChanged связывают обновление редактора с геометрией ячейки и прокруткой.
+The editor key handler forwards navigation to the parent grid or processes it according to caret position and modifier state. Sets without modifiers and with Shift only are verified. CreateParams updates scrolling and border styles based on window settings. BoundsChanged and TopLeftChanged tie editor updates to cell geometry and scrolling.
 
-Системные вызовы, часть вложенных функций редактора и инициализация NewStyleControls остаются зависимостями базового образа. После правки соберите [полный EXE](../../recovered/README.md), проверьте движение каретки, пересылку навигации, рамку, прокрутку и перемещение редактора. Проверка редактирования и выполнения ожидается.
+System calls, some nested editor functions, and NewStyleControls initialization remain base-image dependencies. After editing, build the [full EXE](../../recovered/README.md) and test caret movement, navigation forwarding, borders, scrolling, and editor repositioning. Edit and runtime verification are pending.

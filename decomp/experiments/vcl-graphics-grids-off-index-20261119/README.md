@@ -1,7 +1,7 @@
-# Внеиндексные методы графики и сеток VCL
+# Off-Index VCL Graphics and Grids Methods
 
-В локальную сборку включены 26 тел `Graphics` и `Grids`, 2 030 уникальных байтов вне фиксированного индекса. Группа охватывает загрузку и запись изображений, присваивание и обновление графических объектов, редактирование ячеек и перемещение строк и столбцов. [Перечень и границы](forecast.json)
+26 `Graphics` and `Grids` bodies totaling 2,030 unique bytes outside the fixed index are included in the local build. The group covers loading and writing images, assigning and updating graphic objects, cell editing, and moving rows and columns. [Inventory and bounds](forecast.json)
 
-Свежий MAP со строками Pascal, VMT или DMT и полные CFG подтвердили тела в обоих образах. Строгий replay восстановил исходные байты. Существующие экземпляры VCL сохраняют владение графическими ресурсами и содержимым сеток. Переданные потоки остаются у вызывающего кода. [Доказательства](proof.json)
+A fresh MAP with Pascal lines, VMT or DMT slots, and full CFGs confirmed the bodies in both images. Strict replay reproduced the original bytes. Existing VCL instances retain ownership of graphic resources and grid contents. Passed streams remain owned by the caller. [Proof](proof.json)
 
-Для проверки правки соберите [полный EXE](../../recovered/README.md) из рабочей копии. В изолированном запуске проверьте операцию над собственным изображением или нужную правку ячейки. Проверки правки и GUI остаются открытыми.
+To verify an edit, build the [full EXE](../../recovered/README.md) from the working copy. In an isolated launch, test an operation on a custom image or the target cell edit. Edit and GUI checks remain pending.

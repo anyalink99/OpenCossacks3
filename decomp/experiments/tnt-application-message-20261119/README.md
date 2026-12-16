@@ -1,9 +1,9 @@
-# Очередь Unicode-сообщений и обработчик простоя TNT
+# TNT Unicode Message Queue and Idle Handler
 
-Из Pascal установлены четыре тела на 200 уникальных байт, из них 67 вне исторического индекса. Свежий Delphi MAP, VMT, ABI stdcall, полные CFG и relocation replay подтверждают интервалы. [Границы](forecast.json) · [Доказательства](proof.json)
+Four bodies totaling 200 unique bytes are installed from Pascal, including 67 outside the historical index. Fresh Delphi MAP, VMT, stdcall ABI, full CFGs, and relocation replay confirm the intervals. [Bounds](forecast.json) · [Proofs](proof.json)
 
-Сопоставлены создание и удаление оконного hook текущего потока, проверка результата SetWindowsHookExW, передача сообщения далее и обработчик простоя. Указатели на объект приложения и HHOOK привязаны к инициализации и финализации TntForms, а OnIdle — к событиям Execute и Update.
+Matched creation and removal of the current thread's window hook, SetWindowsHookExW result checking, forwarding to the next hook, and the idle handler. Pointers to the application object and HHOOK are bound to TntForms initialization and finalization, and OnIdle to Execute and Update events.
 
-ProcessMessage остаётся в базовом образе. В нём проверка класса читает ячейку 0x8F20B8 вместо VMT TTntForm, который читает Delphi-носитель. Доказательство связывает вызов с исходной обработкой WM_CHAR, диспетчеризацией Unicode и принятым IsDlgMsg. Восстановление проверки класса и установка ProcessMessage отложены.
+ProcessMessage remains in the base image. Its class check reads cell 0x8F20B8 instead of the TTntForm VMT read by the Delphi carrier. The proof binds the call to original WM_CHAR handling, Unicode dispatch, and the accepted IsDlgMsg. Recovering the class check and installing ProcessMessage are deferred.
 
-После правки соберите [полный EXE](../../recovered/README.md). Проверьте обнаружение простоя, доставку Unicode WM_CHAR в оконном потоке и освобождение hook при завершении. Проверка редактирования и выполнения ожидается.
+After editing, build the [full EXE](../../recovered/README.md). Test idle detection, Unicode WM_CHAR delivery on the window thread, and hook cleanup on exit. Source-edit and execution verification remain pending.

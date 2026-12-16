@@ -1,25 +1,25 @@
-# №12. Повторная опись входов Delphi в полной сборке EXE
+# #12. Repeated Delphi Input Inventory in Full EXE Build
 
-В чекпоинте `b6fd2b9d` инвентаризация компилятора заняла 82,64 с из 251,08 с этапа полного EXE. На выборке из 24 слоёв зафиксировано 18 492 вызова `tool_digest`. Из них складывались повторные поиски одного файла сначала в каталоге компилятора, затем в каталоге библиотек. В проекте 776 библиотечных и 27 вспомогательных ссылок для типового профиля.
+In checkpoint `b6fd2b9d`, compiler inventory took 82.64 s out of 251.08 s for the full EXE stage. On a sample of 24 layers, 18,492 `tool_digest` calls were recorded, stemming from repeated lookups of the same file first in the compiler directory and then in the library directory. The project has 776 library references and 27 helper references for a typical profile.
 
-Канонический сборщик теперь запоминает каноническое имя файла и его относительный путь в каждой из двух описей. При каждой ссылке он по-прежнему извлекает отпечаток из текущей описи и сверяет его с объявленным SHA-256. Если файл находится вне описей, сборщик заново читает его. Время жизни таблицы ограничено существующим `tool_scan`. Предварительная опись проекта, выполнение компиляций и заключительная опись получают отдельные таблицы. Код нового поиска входит в ключ артефакта.
+The canonical builder now records each file's canonical name and relative path in both inventories. On every reference it still reads the digest from the current inventory and checks it against the declared SHA-256. If a file lies outside the inventories, the builder reads it fresh. Table lifetime is scoped to the existing `tool_scan`. Project pre-inventory, compilation execution, and final inventory each get separate tables. The new lookup code is part of the artifact key.
 
-Проверки исходников, включений, конфигов Delphi и пересечений с генерируемыми файлами выполняются на каждой пробе. На текущем проекте совпали 498 полных описей и причины пяти отказов. Тесты воспроизводят замену содержимого при сохранении длины и mtime, изменение эталонного SHA-256, добавление и удаление библиотеки, смену корня, вложенные каталоги, повторное имя через `..`, внешний файл и пересечение с генерируемым DRC.
+Checks for sources, includes, Delphi configs, and collisions with generated files run on every probe. On the current project, 498 full inventories and the reasons for five refusals matched. Tests reproduce content replacement with preserved length and mtime, changing the reference SHA-256, adding and removing a library, switching root, nested directories, duplicate name via `..`, external file, and collision with a generated DRC.
 
-## Три пары тёплых сборок
+## Three Pairs of Warm Builds
 
-| Медиана | Исходный поиск | Индекс путей | Экономия |
+| Median | Original lookup | Path index | Savings |
 | --- | ---: | ---: | ---: |
-| Опись компилятора | 84,05 с | 50,48 с | 33,57 с (39,9%) |
-| Полный этап EXE | 243,04 с | 208,23 с | 34,80 с (14,3%) |
+| Compiler inventory | 84.05 s | 50.48 s | 33.57 s (39.9%) |
+| Full EXE stage | 243.04 s | 208.23 s | 34.80 s (14.3%) |
 
-Во всех шести запусках совпали SHA-256 входов проекта, набор 575 ключей артефактов и все 5 768 048 байт EXE. В каждом прогоне кэш обслужил все 575 обращений. Зарегистрировано 1 995 вызовов описи для 297 пар «каталог + точка входа» и 1 601 985 объявленных ссылок, включая настройки с последующим отказом. Новый поиск создал 2 409 записей о расположении файлов за три обхода. Прогрев после смены версии занял отдельно 348,63 с с 197 попаданиями. [Замеры по запускам и контроль подмены](results.json)
+Across all six runs, project input SHA-256 hashes, the set of 575 artifact keys, and all 5,768,048 bytes of the EXE matched. In every run the cache served all 575 lookups. Recorded 1,995 inventory calls across 297 "directory + entry point" pairs and 1,601,985 declared references, including configurations that later refused. The new lookup built 2,409 file-location records across three scans. Warmup after the version change separately took 348.63 s with 197 hits. [Per-run measurements and tamper control](results.json)
 
-В отдельном запуске штатного этапа сборки изменили один байт `ACCCTRL.DCU` в одноразовом снимке, сохранив размер и время файла. Сборка завершилась через 9,67 с с кодом 1 и причиной `Pinned compiler input changed`. Новый успешный отчёт не был выдан. После опыта файл восстановили и сверили с исходным SHA-256.
+In a separate run of the standard build stage, one byte of `ACCCTRL.DCU` was modified in a disposable snapshot while keeping file size and timestamp unchanged. The build failed after 9.67 s with exit code 1 and reason `Pinned compiler input changed`. No new success report was emitted. Afterwards the file was restored and verified against its original SHA-256.
 
-## Как повторить
+## How to Reproduce
 
-Из корня отдельного подготовленного снимка выполните `test_inventory.py` и `compare_project.py` из этого каталога. Сравнение читает материализованный `decomp/recovered/project.json`. Для замера используйте одно окружение Python, один локальный канонический кэш и один путь к снимку. Команды сборки запускайте под рабочим claim. Сборщик пишет полный EXE и отчёт в `decomp/recovered/build` этого снимка.
+From the root of a separate prepared snapshot, run `test_inventory.py` and `compare_project.py` from this directory. The comparison reads the materialized `decomp/recovered/project.json`. For benchmarking, use one Python environment, one local canonical cache, and one snapshot path. Run build commands under an active claim. The builder writes the full EXE and report into `decomp/recovered/build` of that snapshot.
 
 ```powershell
 $bench = 'decomp/experiments/compiler-inventory-20261120/benchmark.py'
@@ -28,4 +28,4 @@ python $bench legacy  --cache $cache --nonce A1 --result .local/A1.json
 python $bench indexed --cache $cache --nonce B1 --result .local/B1.json
 ```
 
-`legacy` подставляет исходную функцию cache54 только в измерительном процессе. Обе стороны используют одни и те же код сборщика, политику ключей, компилятор, файлы проекта и таймеры. Для сравнения нужны совпадающие ключи и число попаданий. Поле `wall_seconds` охватывает канонический этап полного EXE. Поле `compiler_seconds` показывает его время внутри описи компилятора после выделения вложенных операций в отдельные категории.
+`legacy` substitutes the original cache54 function only inside the benchmark process. Both sides share the same builder code, key policy, compiler, project files, and timers. Comparison requires matching keys and hit counts. `wall_seconds` covers the canonical full-EXE stage. `compiler_seconds` reports time spent inside compiler inventory after separating nested operations into their own categories.

@@ -1,21 +1,21 @@
-# Конструктор диалога, каретка SynEdit и IsNan для Single
+# Dialog Constructor, SynEdit Caret, and Single IsNan
 
-Установлены Dialogs.TMessageForm.CreateNew, SynEdit.TCustomSynEdit.SetCaretXYEx,
-SynEdit.TCustomSynEdit.InvalidateRect и Math.IsNan(const AValue: Single).
-Это четыре полных Pascal-тела на 768 байт из трёх стендов Delphi 7.
+Installed `Dialogs.TMessageForm.CreateNew`, `SynEdit.TCustomSynEdit.SetCaretXYEx`,
+`SynEdit.TCustomSynEdit.InvalidateRect`, and `Math.IsNan(const AValue: Single)`.
+These are four full Pascal bodies totaling 768 bytes from three Delphi 7 harnesses.
 
-Для создания диалога сверены расширенный локальный стек, флаг выделения и
-восстановление обработчика Delphi. Методы SynEdit привязаны по VMT.
-Перемещение каретки сохраняет оба finally, штатное освобождение блокировки
-отрисовки и ABI координат. Предикат Single принимает четыре байта и
-проверяет маску мантиссы как числовой литерал без релокации.
+For dialog creation, expanded local stack, allocation flag, and
+Delphi handler restoration are verified. SynEdit methods are bound via VMT.
+Caret movement preserves both `finally` blocks, standard paint-lock release,
+and coordinate ABI. The `Single` predicate takes four bytes and
+tests the mantissa mask as a numeric literal without relocation.
 
 ```powershell
 python decomp/experiments/delphi-construction-caret-and-float-20261121/verify.py
 ```
 
-Используются исходники в decomp/recovered/pascal-vcl-142,
-decomp/recovered/pascal-synedit79/upstream и
-decomp/recovered/pascal-delphi-wide-and-math. Порядок редактирования,
-сборки и оконной проверки описан в [CONTRIBUTING](../../../CONTRIBUTING.md).
-Правка с полной сборкой и поведение в игре ещё не проверялись.
+Sources reside in `decomp/recovered/pascal-vcl-142`,
+`decomp/recovered/pascal-synedit79/upstream`, and
+`decomp/recovered/pascal-delphi-wide-and-math`. Edit, build, and
+window-testing procedures are documented in [CONTRIBUTING](../../../CONTRIBUTING.md).
+Full-build editing and in-game behavior have not yet been tested.

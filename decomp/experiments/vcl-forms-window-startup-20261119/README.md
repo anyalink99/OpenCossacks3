@@ -1,7 +1,7 @@
-# Инициализация окна и параметры VCL Forms
+# VCL Forms Window Initialization and Parameters
 
-Установлены `TScreen.CreateCursors`, `TApplication.CheckIniChange` и `InitProcs` на 212 уникальных байтов. Свежий Delphi MAP, полный CFG, relocation и побайтовый replay проверены. [Границы](forecast.json) · [Доказательства](proof.json)
+`TScreen.CreateCursors`, `TApplication.CheckIniChange`, and `InitProcs` totaling 212 unique bytes are installed. Fresh Delphi MAP, full CFG, relocations, and byte-for-byte replay are verified. [Bounds](forecast.json) · [Proof](proof.json)
 
-Таблица курсоров содержит 21 идентификатор ресурсов. `CheckIniChange` использует код сообщения, полученный при регистрации `TaskbarCreated`, и существующий экземпляр `Screen`. `InitProcs` сохраняет адрес доступной Win32-функции в типизированной переменной Forms. Владение экземпляром `Screen`, курсорами и загруженным модулем остаётся у штатного VCL и Win32.
+The cursor table contains 21 resource IDs. `CheckIniChange` uses the message code obtained from registering `TaskbarCreated` and the existing `Screen` instance. `InitProcs` stores the address of an available Win32 function in a typed Forms variable. Ownership of the `Screen` instance, cursors, and loaded module remains with standard VCL and Win32.
 
-После редактирования соберите [полный EXE](../../recovered/README.md). Проверьте системные и встроенные курсоры, обновление формата и метрик, а также запуск с доступным Win32 API для прозрачности. Эти проверки ожидаются.
+After editing, build the [full EXE](../../recovered/README.md). Test system and built-in cursors, format and metrics updates, and startup with available Win32 transparency APIs. These checks are pending.

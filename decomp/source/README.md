@@ -1,17 +1,17 @@
-# source/ — частичный Pascal matching-workbench
+# source/ — Partial Pascal Matching Workbench
 
-Здесь восстанавливаются отдельные модули и проверяется совпадение их тел
-с машинным кодом эталона. **Это не полный исходный проект игры.**
-Результат обычного `decomp.py build` нельзя считать готовым игровым EXE.
+Individual modules are reconstructed here and their bodies are verified for
+machine-code equivalence against the reference binary. **This is not a complete game source project.**
+The output of a plain `decomp.py build` must not be treated as a finished game EXE.
 
-Сборка всей игры: [../recovered/](../recovered/README.md), команда из корня:
+Building the full game: [../recovered/](../recovered/README.md), command from the repository root:
 
 ```powershell
 python decomp/decomp.py mixed build --project recovered
 ```
 
-Принятие новых тел требует свежей компиляции и независимой проверки границ
-и адресных зависимостей, а не только похожего псевдокода или имени функции.
-Дальнейшее восстановление: [../README.md](../README.md),
-[массовый конвейер](../docs/batch-automation.md).
-Общие роли каталогов: [карта проекта](../../PROJECT_LAYOUT.md).
+Accepting new bodies requires a fresh compilation and independent verification of boundaries
+and address dependencies, not just similar pseudocode or a matching function name.
+Further recovery: [../README.md](../README.md),
+[batch pipeline](../docs/batch-automation.md).
+General directory roles: [project layout](../../PROJECT_LAYOUT.md).

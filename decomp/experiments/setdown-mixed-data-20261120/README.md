@@ -1,36 +1,36 @@
-# Таблица DownMessage в смешанной сборке
+# DownMessage Table in the Mixed Build
 
-Штатная команда `decomp.py mixed build` устанавливает восемь байтов
-`ComCtrls.DownMessage` из той же DLL, по которой проходит приёмку
-`TToolButton.SetDown`. MAP указывает на таблицу в секции DATA, а инструкция
-по native-адресу `0x0045A629` подтверждает обращение к ней. Для установки
-таблицы отдельный вызов Delphi не требуется. Производитель канонической
-сборки использует тот же установщик и включает его файлы в ключ кэша образа.
+Standard `decomp.py mixed build` installs the eight bytes of
+`ComCtrls.DownMessage` from the same DLL used to verify
+`TToolButton.SetDown`. The MAP locates the table in the `DATA` section, and the
+instruction at native VA `0x0045A629` confirms access to it. Installing the
+table requires no separate Delphi invocation. The canonical build producer uses
+the same installer and includes its files in the image cache key.
 
-| Контроль | Результат |
+| Control | Result |
 | --- | --- |
-| Исходные байты, восемь нулей, затем `DE AD BE EF 76 54 32 10` по смещению 5 188 592 | Все три тестовых образа побайтово совпали. В таблице оказались `03 04 00 00 02 04 00 00`. Входной файл каждой подмены сохранил записанные значения. |
-| Перестановка `TB_PRESSBUTTON` и `TB_CHECKBUTTON` в Pascal | Сборка с разрешённой правкой изменила только байты 5 188 592 и 5 188 596. Во всех вариантах 94 байта сеттера совпали с замороженным доказательством. |
-| Изменение соседнего байта шаблона, пересечение слота с ASM, правка Pascal без разрешения | Каждый вариант завершился отказом до записи выходного образа. |
-| Компилятор через аутентифицированный кэш | Первый вызов скомпилировал DLL, повтор использовал кэш. После порчи сохранённого MAP компилятор отработал заново. Все три результата совпали с тестовым образом. |
+| Original bytes, eight zeros, then `DE AD BE EF 76 54 32 10` at offset 5,188,592 | All three test images matched byte-for-byte with `03 04 00 00 02 04 00 00` in the table. Each substituted input file preserved its written bytes. |
+| Swapping `TB_PRESSBUTTON` and `TB_CHECKBUTTON` in Pascal | Build with allowed changes altered only bytes 5,188,592 and 5,188,596. Across all variants, all 94 bytes of the setter matched the frozen proof. |
+| Mutating an adjacent template byte, overlapping the slot with ASM, editing Pascal without permission | Each case failed before writing the output image. |
+| Compiler via authenticated cache | First run compiled the DLL, rerun hit cache. Corrupting the saved MAP forced recompilation. All three outputs matched the test image. |
 
-Проверка перекрытий охватывает все ASM-интервалы и Pascal-слои текущего
-манифеста. Сборочный эксперимент использует только принятый слой SetDown и
-ноль ASM-заданий. Эталон тестового образа собран из оригинального шаблона и
-закреплённого тела сеттера. SHA-256 этого образа отличается от хеша игры.
-Полный checkpoint и поведение игры с изменённой таблицей предстоит проверить.
-Дополнительный зачёт исходных байтов равен нулю. [Результаты по случаям](results.json)
-· [Проверка значений False/True](../setdown-annotations-20261120/README.md).
+Overlap checking spans all ASM intervals and Pascal layers of the active
+manifest. The build experiment uses only the accepted `SetDown` layer and zero
+ASM jobs. The test-image reference is assembled from the original template and
+pinned setter body; its SHA-256 differs from the game EXE. Full checkpoint and
+in-game behavior with a modified table remain to be tested. Additional source
+byte credit is zero. [Per-case results](results.json)
+· [False/True value checks](../setdown-annotations-20261120/README.md).
 
-## Повторить проверку
+## Reproducing Verification
 
-Из корня настроенного checkout под активным служебным claim запустите:
+From the root of a configured checkout under an active service claim:
 
 ```powershell
 $core = (Get-Content .local/recovery-config.json -Raw | ConvertFrom-Json).core_python
 & ./.local/recovery-venv/Scripts/python.exe tools/recovery.py run --claim CLAIM_UUID -- $core decomp/experiments/setdown-mixed-data-20261120/verify.py
 ```
 
-Скрипт создаёт временный проект и отдельный кэш в `.local`, проверяет
-все байты каждого результата и сохраняет итог в `results.json`. Проверка кэша
-использует тот же Python, что и каноническая сборка.
+The script creates a temporary project and isolated cache in `.local`, verifies
+every byte of every output, and writes `results.json`. Cache verification uses
+the same Python interpreter as the canonical build.

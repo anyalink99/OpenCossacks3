@@ -1,5 +1,5 @@
-# Уведомления компонентов VCL
+# VCL Component Notifications
 
-В сборку включены `TButtonGlyph.SetNumGlyphs`, `TCustomTabControl.SetImages` и `TCustomForm.SetObjectMenuItem`, всего 182 уникальных байта. Свежий MAP и прямые вызовы из ранее доказанных CFG подтвердили исходные тела и границы. Сохранённое доказательство `TComponent.FreeNotification` проверено на адресах текущей компиляции и байтах закреплённого native. [Границы](forecast.json) · [Доказательства](proof.json)
+`TButtonGlyph.SetNumGlyphs`, `TCustomTabControl.SetImages`, and `TCustomForm.SetObjectMenuItem` are included in the build, totaling 182 unique bytes. Fresh MAP and direct calls from previously proven CFGs confirmed source bodies and bounds. The preserved `TComponent.FreeNotification` proof was checked at current compilation addresses and pinned native bytes. [Bounds](forecast.json) · [Proof](proof.json)
 
-Списки изображений и пункты меню остаются объектами с существующим владением VCL. После правки соберите [полный EXE](../../recovered/README.md) и проверьте смену изображения или состояния меню, в том числе освобождение связанного компонента. Проверки правки и GUI остаются открытыми.
+Image lists and menu items remain objects with existing VCL ownership. After editing, build the [full EXE](../../recovered/README.md) and test changing images or menu state, including freeing a linked component. Edit and GUI checks remain pending.

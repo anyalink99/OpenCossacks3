@@ -1,7 +1,7 @@
-# Доступ к Unicode-строкам списка и размер подсказки
+# TNT ListBox Unicode String Access and Hint Sizing
 
-Из Pascal установлены три тела на 651 уникальный байт, из них 360 вне исторического индекса. Свежий Delphi MAP, VMT и DMT, CFG и relocation replay подтверждают интервалы. [Границы](forecast.json) · [Доказательства](proof.json)
+Three bodies totaling 651 unique bytes are installed from Pascal, including 360 outside the historical index. Fresh Delphi MAP, VMT and DMT, CFG, and relocation replay confirm the intervals. [Bounds](forecast.json) · [Proofs](proof.json)
 
-Get и Insert сохраняют ANSI и Unicode-ветки списка. Подтверждены сообщения LB_GETTEXTLEN, LB_GETTEXT и LB_INSERTSTRING, ресурсы ошибок и класс EOutOfResources. CMTextChanged использует уже принятые чтение подписи и измерение текста. Доступ к объекту списка и освобождение временных строк воспроизводятся из Pascal. Разрешение ресурсов и генерация исключений всё ещё используют проверенные компоненты базового образа.
+Get and Insert preserve the ANSI and Unicode branches of the listbox. LB_GETTEXTLEN, LB_GETTEXT, and LB_INSERTSTRING messages, error resources, and the EOutOfResources class are verified. CMTextChanged uses the already accepted caption read and text measurement routines. Listbox object access and temporary string cleanup reproduce from Pascal. Resource lookup and exception raising still use verified base-image components.
 
-После правки соберите [полный EXE](../../recovered/README.md). Проверьте чтение и вставку на Unicode и ANSI, включая ошибки индекса и вставки, и пересчёт размеров подсказки при смене подписи. Проверка редактирования и выполнения ожидается.
+After editing, build the [full EXE](../../recovered/README.md). Test reading and inserting on Unicode and ANSI paths, including index and insertion errors, and hint-size recalculation on caption change. Source-edit and runtime verification remain pending.

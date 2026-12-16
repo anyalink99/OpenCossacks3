@@ -1,7 +1,7 @@
-# Освобождение и сохраняемые свойства форм VCL
+# VCL Form Destruction and Persistent Properties
 
-Установлены девять методов на 758 уникальных байт, из них 429 вне исторического индекса. [Границы](forecast.json) · [Доказательства](proof.json)
+Nine methods totaling 758 unique bytes are installed, of which 429 are outside the historical index. [Bounds](forecast.json) · [Proof](proof.json)
 
-Партия покрывает начало и завершение освобождения формы, стандартный обработчик, свойства PixelsPerInch, TextHeight и IgnoreFontProperty и расчёт клиентского размера с полосой прокрутки. Доказательство сверяет ссылки на Screen и GlobalNameSpace, сигнатуры и назначения callbacks и точную маску WS_BORDER | WS_THICKFRAME.
+The batch covers form destruction entry and completion, the default handler, PixelsPerInch, TextHeight, and IgnoreFontProperty properties, and client size calculation with scrollbars. The proof verifies references to Screen and GlobalNameSpace, callback signatures and targets, and the exact WS_BORDER | WS_THICKFRAME mask.
 
-Глобальные данные и вложенные вызовы Delphi и Win32 сохраняют существующие привязки. После правки соберите [полный EXE](../../recovered/README.md) и проверьте загрузку форм, сохранение DPI и высоты текста, освобождение и вычисление размеров при видимых и скрытых полосах прокрутки. Проверки редактирования и выполнения ожидаются.
+Global data and nested Delphi and Win32 calls retain existing bindings. After editing, build the [full EXE](../../recovered/README.md) and test form loading, DPI and text height persistence, destruction, and size calculation with visible and hidden scrollbars. Edit and runtime checks are pending.

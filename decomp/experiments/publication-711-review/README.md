@@ -1,64 +1,64 @@
-# Какие отказы публикации 711 функций можно увидеть заранее
+# Which Failures of the 711-Function Publication Can Be Seen in Advance
 
-Проверка от 19 ноября 2026 года. На 67 исторических партиях два диагностических правила выделили обе сборки с проблемной областью поиска Delphi и одну проблемную привязку ListView. На 62 парах успешных проверок архив подтвердил одинаковые назначенные отчёты. Подтверждённых пропусков повторной проверки между этими двумя ревизиями — **0 из 62**. [Построчные результаты](results.json)
+Check dated November 19, 2026. Across 67 historical batches, two diagnostic rules flagged both builds with a problematic Delphi search scope and one problematic `ListView` binding. Across 62 pairs of successful checks, the archive confirmed identical assigned reports. Confirmed skippable re-checks between those two revisions: **0 of 62**. [Per-row results](results.json)
 
-## Раннее обнаружение
+## Early Detection
 
-Для прогноза использованы только Git-объекты, существовавшие к началу соответствующей попытки. Исходная база — `79ada40c`. Манифест 711 тел и ledger совпадают на всех четырёх снимках. Изменения области компиляции прочитаны из версии установщика на каждом снимке. Логи постмортема доступны только при выставлении оценки. Правила подобраны ретроспективно по известным классам отказов. Точность на независимой публикации ещё предстоит измерить.
+Only Git objects existing at the start of each attempt were used for prediction. The baseline is `79ada40c`. The 711-body manifest and ledger are identical across all four snapshots. Compilation-scope changes were read from the installer version in each snapshot. Postmortem logs were consulted only during evaluation. The rules were chosen retrospectively for known failure classes; precision on an independent publication remains to be measured.
 
-Текущие проверки `inspect_project` и `inspect_ledger` приняли 67 слоёв / 711 функций. Из 67 точек входа ни одна не имела поддерживаемого контракта текущего прогноза MAP для Classes. Команда `review-refusals --archive-index` перечисляет отдельные сборки Actions и VCL. Проверенные там DLL/MAP не представляют собой квитанции двух сборок этой публикации. Обычная проверка манифеста и прогноз Classes не выдали ни одного из трёх конкретных диагнозов.
+Current `inspect_project` and `inspect_ledger` checks accepted 67 layers / 711 functions. None of the 67 entry points had a supported contract for the current `Classes` MAP forecast. `review-refusals --archive-index` lists separate `Actions` and `VCL` builds; the DLL/MAP pairs checked there are not receipts of the two builds in this publication. Standard manifest validation and the `Classes` forecast produced none of the three concrete diagnoses.
 
-| Диагностика этого эксперимента | Что было видно до запуска | Проверка по исходу |
+| Diagnostic in this experiment | Visible before launch | Checked against outcome |
 | --- | --- | --- |
-| Поиск лишних исходников | Для каждого слоя сопоставили объявленные исходники с файлами PAS/DCU, которые видны в каталоге сборки и каталогах поиска. Учли, когда установщик уже копировал в сборку только объявленные файлы. На `cdc77a46` предупреждение получили 4 из 17 сборок (8 из 67 слоёв), включая ListView и ImageList. Для обеих видны дополнительные ActnList, Buttons, ExtDlgs и Menus. | После исправления ListView осталось 3 сборки с предупреждением, после исправления ImageList — 2. С этими двумя, SynEdit и Win32Geometry, полный EXE в попытке 3 совпал. Наличие дополнительного файла указывает на риск изменения линковки. Его фактическое включение требует отдельного подтверждения. |
-| Переход от распознавания перегрузки к уже принятому коду | В старом отчёте ListView зависимость отмечена как `exact_retained_overload`. В новом составе манифеста тот же адрес уже принадлежит `classes-geometry`. Из 67 групп правило указало одну — `Classes.InvalidPoint`, адрес `0x42370C`. | Старый verifier на этой ветке потребовал единственный адрес по имени и получил несколько. В пятой попытке предупреждений среди 62 прошедших групп — 0. Ещё 4 группы тогда не получили результата. |
+| Extra-source scan | For each layer, declared sources were compared against PAS/DCU files visible in the build directory and search paths, accounting for cases where the installer copied only declared files into the build. At `cdc77a46`, 4 of 17 builds (8 of 67 layers) triggered a warning, including `ListView` and `ImageList`, both seeing extra `ActnList`, `Buttons`, `ExtDlgs`, and `Menus`. | After fixing `ListView`, 3 builds still warned; after fixing `ImageList`, 2 remained. With those two (`SynEdit` and `Win32Geometry`), the full EXE matched in attempt 3. An extra visible file indicates a linking-change risk; actual inclusion requires separate confirmation. |
+| Transition from overload resolution to already-accepted code | In the old `ListView` report, a dependency was marked `exact_retained_overload`. In the new manifest composition, the same address already belongs to `classes-geometry`. Out of 67 groups, the rule flagged one: `Classes.InvalidPoint`, address `0x42370C`. | The old verifier on that branch required a single address by name and got multiple. In attempt 5, warnings among the 62 passing groups were 0. Four other groups did not produce a result then. |
 
-Оба правила выдают подсказки для выбора целевой проверки. Уверенность выше у предупреждения с конкретной перегрузкой. Блокировать сборку только по списку соседних файлов означало бы остановить и две прошедшие сборки.
+Both rules provide hints for targeted pre-checks. Confidence is higher for the specific overload warning. Blocking a build solely on adjacent visible files would also have stopped two passing builds.
 
-## Что известно о повторе 62 групп
+## What Is Known About Re-Running the 62 Groups
 
-Сравниваются `677e9c9b` и `2ad31382`. Для каждой группы сопоставлены имя реально исполненного verifier из таймеров, назначение в ledger, список закреплённых входов, журнал pipeline и оба инвентаря артефактов. Одинаковые имена файлов артефактов сравниваются по хешу после удаления временного префикса каталога запуска.
+Comparing `677e9c9b` and `2ad31382`. For each group, we matched the verifier name actually executed in timers, the ledger assignment, the pinned-input list, the pipeline log, and both artifact inventories. Identical artifact filenames are compared by hash after stripping the temporary run-directory prefix.
 
-| Сопоставление | Результат |
+| Comparison | Result |
 | --- | --- |
-| Назначенный verifier, список закреплённых входов, изменения файлов из этого списка | Без изменений у 62/62. Отдельная 63-я группа ListView сменила verifier и служит контролем обязательной перепроверки. |
-| Сохранённые Pascal/DPR и назначенные отчёты | Перечисленные Pascal/DPR и все назначенные отчёты совпали у 62/62, включая отчёт с нестандартным именем. Отчёты закреплены в Git и были проверены в обоих успешных запусках каждой группы. |
-| Переход между ревизиями | В ledger изменилось назначение одного verifier. В native index изменился только хеш ledger. Добавились новый verifier ListView и его список входов. |
-| Общий хеш входов | Различается у 62/62. Pipeline хеширует снимок всего дерева, включая изменившиеся файлы. Ключ сертификата дополнительно включает точный HEAD. |
-| DLL и MAP с теми же именами | Хеши DLL и MAP различаются у 62/62. Инвентари содержат хеши, архив публикации не содержит самих пар файлов. По хешам нельзя локализовать разницу до заголовков, путей, кода или адресов. |
+| Assigned verifier, pinned-input list, changes to files in that list | Unchanged in 62/62. A separate 63rd group (`ListView`) changed verifier and serves as the mandatory re-check control. |
+| Saved Pascal/DPR and assigned reports | Listed Pascal/DPR files and all assigned reports matched in 62/62, including a report with a non-standard name. Reports are pinned in Git and were checked in both successful runs of each group. |
+| Transition between revisions | One verifier assignment changed in the ledger. In the native index, only the ledger hash changed. The new `ListView` verifier and its input list were added. |
+| Aggregate input hash | Differs in 62/62. The pipeline hashes a snapshot of the entire tree, including changed files. The certificate key additionally includes exact `HEAD`. |
+| Same-named DLL and MAP files | DLL and MAP hashes differ in 62/62. Inventories record hashes, while the publication archive does not store the file pairs themselves. Hashes alone cannot isolate whether the difference lies in headers, paths, code, or addresses. |
 
-Действующий механизм переиспользовал 0 сертификатов. Независимо подтвердить перенос хотя бы одного доказательства по этим отчётам тоже не удалось. Совпадение замороженного отчёта при двух свежих успешных запусках не устанавливает полноту всех входов компилятора и verifier. Для следующей проверки №13 полезнее всего сохранить **обе** пары DLL/MAP одной группы вместе с фактически разрешёнными PAS/DCU, окружением и входами verifier. Тогда можно сопоставить секции кода, адреса и привязки и проверить отказ при изменении значимого входа. Экономия времени остаётся неизмеренной.
+The active mechanism reused 0 certificates. Independently proving transfer of even a single proof from these reports was also impossible. Matching a frozen report across two fresh successful runs does not establish completeness of all compiler and verifier inputs. For the next check (#13), the most useful step is to preserve **both** DLL/MAP pairs of one group along with the actually resolved PAS/DCU files, environment, and verifier inputs. Then code sections, addresses, and bindings can be compared, and rejection verified when a significant input changes. Time savings remain unmeasured.
 
-## Воспроизведение
+## Reproduction
 
-Нужны recovery Python, Git-объекты архивной ветки `origin/temp/FG/recovery-711-postmortem` (коммит `758b2605`) и история основного проекта. Запуск из корня:
+Requires the recovery Python environment, Git objects from the archive branch `origin/temp/FG/recovery-711-postmortem` (commit `758b2605`), and the main project history. Run from the repository root:
 
 ```powershell
 & ./.local/recovery-venv/Scripts/python.exe decomp/experiments/publication-711-review/review.py --check
 ```
 
-Без `--check` команда выводит полный JSON в stdout. Используются только чтение Git, анализ данных и временная копия проверяемого файла производителя. Проверка не запускает Delphi, не устанавливает функции и не выдаёт сертификаты.
+Without `--check`, the command prints the full JSON to stdout. It uses only Git reads, data analysis, and a temporary copy of the checked producer file. It does not invoke Delphi, install functions, or issue certificates.
 
-## Очередь штатного валидатора
+## Standard Validator Queue
 
-Маршрут `iteration126` теперь после предварительного аудита записывает `proof-queue.json` в каталог журналов запуска. В нём перечислены порядок, причины приоритета, число исполнителей и время подготовки. Внутри очереди каждого исполнителя первыми идут конфликты перегрузки, следом — сборки с дополнительными видимыми PAS/DCU, затем остальные группы в прежнем порядке. Это сохраняет рабочие каталоги и ключи кэша. Каждый назначенный verifier проходит через обычный пул ровно один раз. Квитанция перечисляет результаты в исходном порядке аудита. Подробный отказ виден в `<группа>/verifier.log` по мере работы.
+The `iteration126` route now writes `proof-queue.json` to the run log directory after preflight audit. It records ordering, priority reasons, worker count, and preparation time. Within each worker's queue, overload conflicts come first, followed by builds with extra visible PAS/DCU files, then the remaining groups in original order. This preserves working directories and cache keys. Each assigned verifier runs through the regular pool exactly once. The receipt lists results in the original audit order. Detailed failure output appears in `<group>/verifier.log` as execution proceeds.
 
-На снимке перед первой попыткой очередь выделила четыре сборки, включая ListView и ImageList. После исправления ListView сохранилось предупреждение по ImageList. Такая подсказка показывает риск ещё до сборки полного EXE. Строгий verifier отдельной группы может пройти даже при расхождении в канонической линковке.
+On the snapshot before attempt 1, the queue highlighted four builds, including `ListView` and `ImageList`. After fixing `ListView`, the `ImageList` warning remained. Such a hint flags risk before building the full EXE. A strict per-group verifier can still pass even when canonical linking diverges.
 
-| Четыре исполнителя | Исходный журнал | Переставленная очередь, модель |
+| Four workers | Original log | Reordered queue, model |
 | --- | ---: | ---: |
-| Позиция verifier ListView в пятой попытке | 51 (13-й у своего исполнителя) | 3 (1-й у того же исполнителя) |
-| Первое сообщение об отказе от старта runner | 1:02:43 | 8:46 |
-| Группы, начавшие подготовку к этому моменту | 54 | 6 |
-| Начатые процессы verifier к этому моменту | 52 | 5 |
-| Весь успешный запуск шестой попытки | 1:26:53,07 | 1:26:53,75 |
-| Число назначенных и прошедших групп в успешном запуске | 67 | 67 |
+| `ListView` verifier position in attempt 5 | 51 (13th on its worker) | 3 (1st on the same worker) |
+| First failure notice from runner start | 1:02:43 | 8:46 |
+| Groups that started preparation by then | 54 | 6 |
+| Verifier processes started by then | 52 | 5 |
+| Entire successful attempt 6 run | 1:26:53.07 | 1:26:53.75 |
+| Assigned and passing groups in successful run | 67 | 67 |
 
-В модели экономия **до обнаружения отказа** составила 53 мин 58 с с округлением разности исходных таймеров. Остальные исполнители продолжают работу по обычным правилам. Ожидаемое время возврата всей неуспешной команды осталось около 1:14:50.
+In the model, savings **until failure detection** were 53 min 58 s (rounding the difference of original timers). The other workers continue under normal rules. Expected return time of the entire failed command remained around 1:14:50.
 
-Измерено напрямую время планирования на четырёх исторических наборах входов (пять тёплых запусков на снимок, медианы 0,41–0,43 с). Модель воспроизводит исходный порядок и время первого отказа из журнала. Затем она переносит наблюдавшиеся интервалы от начала подготовки группы до начала следующей подготовки на том же исполнителе. Внутри интервала сохранено смещение до старта verifier и до его результата. Для последней группы берётся окончание архивирования или отказа. Общий хвост и время вне пула остаются прежними. Поэтому при успешном запуске изменение длительности в модели равно стоимости планирования и дополнительного набора тестов. Изменение конкуренции за диск и блокировки при новом порядке установит живой прогон. [Замеры и обе очереди](queue-results.json)
+Scheduling overhead was measured directly on four historical input sets (five warm runs per snapshot, medians 0.41–0.43 s). The model reproduces the original order and first-failure time from the log, then transfers observed intervals from the start of one group's preparation to the start of the next preparation on the same worker, preserving internal offsets to verifier launch and result. For the final group, archiving or failure completion is used. The shared tail and out-of-pool time remain unchanged. Therefore, on a successful run, the modeled duration change equals the cost of scheduling plus the extra test suite. Changes in disk contention and locking under the new ordering must be established by a live run. [Measurements and both queues](queue-results.json)
 
-Повторить сравнение с текущим планировщиком и вывести JSON можно из корня проекта:
+Reproduce the comparison against the current scheduler and print JSON from the project root:
 
 ```powershell
 & ./.local/recovery-venv/Scripts/python.exe decomp/experiments/publication-711-review/benchmark_queue.py

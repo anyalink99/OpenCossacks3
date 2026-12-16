@@ -1,7 +1,7 @@
-# Подписи и подсказки действий TNT
+# TNT Action Captions and Hints
 
-Из Pascal установлены шесть тел на 662 уникальных байта вне исторического индекса. Свежий Delphi MAP, RTTI, полный CFG и relocation replay подтверждают все интервалы. [Границы](forecast.json) · [Доказательства](proof.json)
+Six bodies totaling 662 unique bytes outside the historical index are installed from Pascal. Fresh Delphi MAP, RTTI, full CFG, and relocation replay confirm all intervals. [Bounds](forecast.json) · [Proofs](proof.json)
 
-Маршрутизация подписи и подсказки использует проверенный IID `ITntAction`. При записи через помощника WideString и ANSI-состояние синхронизируются соответствующими callbacks. Подтверждены точные перегрузки `Supports`, вложенная очистка и освобождение временных строк и интерфейсов.
+Caption and hint routing uses the verified `ITntAction` IID. When writing through the helper, WideString and ANSI state are synchronized via the corresponding callbacks. Exact `Supports` overloads, nested cleanup, and temporary string and interface releases are verified.
 
-После правок соберите [полный EXE](../../recovered/README.md). Проверьте Unicode-подписи и подсказки действий с интерфейсом `ITntAction` и через обычный помощник. Проверка редактирования и исполнения ожидается.
+After editing, build the [full EXE](../../recovered/README.md). Test Unicode captions and hints for actions implementing `ITntAction` as well as via the standard helper. Source-edit and execution verification remain pending.

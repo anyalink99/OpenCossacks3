@@ -1,7 +1,7 @@
-# Буферы, подсветка и время жизни SynEdit
+# SynEdit Buffers, Highlighting, and Lifecycle
 
-Шестнадцать тел подключены из исходных модулей [SynEdit](../../recovered/pascal-ui-synedit-20261116c/upstream). Они обрабатывают хранение строк, файловую загрузку, очистку буфера отмены, изменения подсветки, параметры окна и освобождение объектов.
+Wired sixteen bodies from [SynEdit](../../recovered/pascal-ui-synedit-20261116c/upstream) source modules covering line storage, file loading, undo-buffer clearing, highlighter changes, window parameters, and object teardown.
 
-Каждое тело прошло свежую компиляцию Delphi 7, сверку MAP и полного CFG, проверку владения и точное воспроизведение байтов после релокаций. Для строки подтверждён двадцатибайтовый Delphi record с полем AnsiString. Унаследованный деструктор привязан по VMT TPersistent. Флаг стиля окна прослежен до GetVersion. Ранее подтверждённые нативные тела сверены по хешам и структуре инструкций.
+Every body passed fresh Delphi 7 compilation, MAP and full CFG comparison, ownership checks, and byte-exact replay after relocations. Line storage confirmed a 20-byte Delphi record containing an `AnsiString` field. The inherited destructor is bound via `TPersistent`'s VMT. The window-style flag was traced to `GetVersion`. Previously confirmed native bodies were re-checked by hash and instruction structure.
 
-Тела подключены к полной сборке по [CONTRIBUTING.md](../../../CONTRIBUTING.md). Настройки Windows, данные RTTI и нативные обработчики сохраняют существующих владельцев. Тесты правки и поведения остаются pending.
+Bodies are wired into the full build per [CONTRIBUTING.md](../../../CONTRIBUTING.md). Windows settings, RTTI data, and native handlers retain their existing owners. Edit and behavior tests remain pending.

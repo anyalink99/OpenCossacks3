@@ -1,72 +1,73 @@
-# Вид ledger по index-split-v1 для защищённой описи (1 декабря 2026)
+# Ledger View for index-split-v1 in the Guarded Inventory (December 1, 2026)
 
-Правило index-split-v1 (RULES4, решение владельца от 30 ноября; модуль
-[d7_index_split.py](../../toolchain/c3/d7_index_split.py), pack `INDEX_SPLIT=1`) разрешает строке раунда владеть
-chunks записи фиксированного индекса, лежащими целиком внутри неё (запись указана в `splits` строки), а остальными
-chunks владеет процедура-партнёр. Раунды 331–336 (RULES4 r2–r7, 1 685 байт) прошли preflight и ledger, но опись v2
-([source-revision-views-20261130/inventory.py](../source-revision-views-20261130/inventory.py)) остановилась в виде
-ledger index-merge-v1 ([index_merge.py](../source-revision-views-20261130/index_merge.py)):
-`00405B18 overlaps index entries outside index-merge-v1: 00405B84`. Вид v1 допускает чужую запись индекса внутри
-строки только через `merges`. Раунды откачены в 4509b4335.
+Rule `index-split-v1` (RULES4, owner decision of November 30; module
+[d7_index_split.py](../../toolchain/c3/d7_index_split.py), pack `INDEX_SPLIT=1`) allows a round row to own
+chunks of a fixed-index entry that lie wholly inside it (with that entry listed in the row's `splits`), while
+a partner procedure owns the remaining chunks. Rounds 331–336 (RULES4 r2–r7, 1,685 bytes) passed preflight and ledger,
+but inventory v2 ([source-revision-views-20261130/inventory.py](../source-revision-views-20261130/inventory.py)) halted
+inside the `index-merge-v1` ledger view ([index_merge.py](../source-revision-views-20261130/index_merge.py)):
+`00405B18 overlaps index entries outside index-merge-v1: 00405B84`. View v1 only allows a foreign index entry inside a
+row via `merges`. Those rounds were reverted in `4509b4335`.
 
-Ни один замороженный модуль не изменён: v2-версии лежат здесь и запускают закреплённые по SHA-256 v1 без изменений.
+No frozen module was modified: the v2 versions live here and execute the SHA-256-pinned v1 modules unmodified.
 
-## Состав
+## Contents
 
-| Файл | Назначение |
+| File | Purpose |
 | --- | --- |
-| [index_split.py](index_split.py) | вид ledger v2: index-merge-v1 в точности как v1 (закреплён, исполняется из проверенных байтов) плюс index-split-v1 (правило `check_row`/`coverage` из закреплённого d7_index_split.py) |
-| [inventory.py](inventory.py) | опись v3: опись v2 (закреплена, исполняется без изменений; её Views, frozen_inventory, served) с видом ledger из index_split.py; отчёт `index-split-views.json` |
-| [check_data.py](check_data.py) | проверки данных v3: check_data.py v2 (закреплён) с одним переназначенным именем `HERE` — опись v3 вместо v2 |
-| [test_index_split_views.py](test_index_split_views.py) | синтетические пары, совпадение с v1 без split-строк, отказы, реальный ledger рабочего дерева и ddf7f3286 |
+| [index_split.py](index_split.py) | ledger view v2: `index-merge-v1` identical to v1 (pinned, executed from verified bytes) plus `index-split-v1` (`check_row`/`coverage` rules from pinned `d7_index_split.py`) |
+| [inventory.py](inventory.py) | inventory v3: inventory v2 (pinned, executed unmodified; its `Views`, `frozen_inventory`, `served`) using the ledger view from `index_split.py`; report `index-split-views.json` |
+| [check_data.py](check_data.py) | data checks v3: pinned `check_data.py` v2 with a single rebound name `HERE` pointing to inventory v3 instead of v2 |
+| [test_index_split_views.py](test_index_split_views.py) | synthetic pairs, byte-exact agreement with v1 when no split rows exist, rejection cases, live working-tree ledger, and `ddf7f3286` |
 
-## Правило вида v2
+## View v2 Rule
 
-Строка рассматривается, если её доказанные ranges задевают чужую запись индекса (как в v1) или если часть её
-собственной записи лежит вне её (это допустимо только для index-split-v1). Остальные строки не меняются. Строки раунда
-берутся из selection.json рядом с каждым proof.json строки (`merges` или `splits`), indexed_bytes и size — из строки
-proof.json с тем же VA.
+A row is processed if its proven ranges overlap a foreign index entry (as in v1) or if part of its own entry
+lies outside it (allowed only under `index-split-v1`). All other rows are untouched. Round rows come from
+`selection.json` beside each row's `proof.json` (`merges` or `splits`), and `indexed_bytes` and `size` come from
+the matching-VA row in `proof.json`.
 
-- Строка без `splits` — строка index-merge-v1: проверки и вид v1 без изменений; собственная запись целиком внутри.
-- Строка со `splits`: ranges в ledger — один интервал [VA, VA + size из proof); `check_row` правила на этом интервале
-  принимает ровно перечисленные `splits` и `merges` (каждый задетый chunk целиком внутри, chunk не делится, split —
-  ровно частично принадлежащие записи, merge — ровно целиком принадлежащие чужие); задетые чужие записи = merges ∪
-  (splits без собственного ключа); собственная запись указана как split тогда и только тогда, когда её часть вне строки;
-  indexed_ranges в ledger — ровно chunks собственной записи внутри строки (правило генератора ledger). Для merges —
-  проверки v1. Из чужой split-записи в indexed_ranges добавляются только chunks целиком внутри строки. Итоговый
-  размер равен indexed_bytes из proof.json.
-- По всем split-строкам `coverage` правила: у каждого chunk не более одного владельца, ни один владелец не делит
-  chunk; chunks ещё не принятого партнёра отмечаются как pending и не засчитываются.
-- Меняются только indexed_ranges этих строк и производные итоги; VA, ranges, proof_sources и full_proved_bytes те же;
-  добавленные байты не должны быть уже засчитаны (`Merged index bytes are already counted elsewhere`).
+- A row without `splits` is an `index-merge-v1` row: v1 checks and view unchanged; its own entry lies wholly inside.
+- A row with `splits`: ledger `ranges` is a single interval `[VA, VA + size from proof)`; the rule's `check_row` on that
+  interval accepts exactly the listed `splits` and `merges` (every touched chunk lies wholly inside, no chunk is cut,
+  `splits` are exactly partially owned entries, `merges` are exactly wholly owned foreign entries); touched foreign
+  entries = `merges ∪ (splits without own key)`; own entry is listed as a split iff part of it lies outside the row;
+  `indexed_ranges` in the ledger are exactly the own-entry chunks inside the row (ledger-generator rule). `merges` follow
+  v1 checks. From a foreign split entry, only chunks wholly inside the row are added to `indexed_ranges`. The resulting
+  size equals `indexed_bytes` from `proof.json`.
+- Across all split rows, the rule's `coverage` holds: every chunk has at most one owner, no owner splits a chunk, and
+  chunks belonging to an as-yet-unaccepted partner are marked `pending` and not credited.
+- Only `indexed_ranges` of these rows and derived totals change; `VA`, `ranges`, `proof_sources`, and `full_proved_bytes`
+  are unchanged; added bytes must not already be counted (`Merged index bytes are already counted elsewhere`).
 
-Всё прочее отклоняется: строка задевает запись, не указанную в `merges`/`splits`; split-chunk не целиком внутри
-строки; запись целиком внутри указана как split; собственная запись частично вне строки без `splits`; indexed_bytes
-proof не совпадает; строка split не один интервал своего размера; ledger уже содержит чужой chunk; merge принят
-отдельно; два владельца одного chunk; изменён закреплённый модуль.
+Everything else is rejected: overlapping an entry unlisted in `merges`/`splits`; a split chunk not wholly inside the row;
+a wholly contained entry listed as a split; own entry partially outside without `splits`; mismatched `indexed_bytes` in proof;
+a split row not consisting of a single interval of its size; a foreign chunk already in the ledger; a separately accepted
+merge; two owners for one chunk; or a modified pinned module.
 
-На ledger без split-строк вид v2 и факты (rows, bytes, changed) побайтно совпадают с v1 (4509b4335 и bd4868096:
-17 строк, 2 176 байт, вид `9c67d35a…`, как у описи интегратора).
+On a ledger with no split rows, view v2 and its facts (`rows`, `bytes`, `changed`) match v1 byte-for-byte (`4509b4335` and
+`bd4868096`: 17 rows, 2,176 bytes, view `9c67d35a…`, matching the integrator's inventory).
 
-## Результат на ddf7f3286 (раунды 331–336)
+## Result on ddf7f3286 (Rounds 331–336)
 
-Проверка во временном отсоединённом worktree на ddf7f3286 (коммит с шестью раундами до их отката в 4509b4335):
+Verified in a temporary detached worktree at `ddf7f3286` (the commit with all six rounds prior to revert in `4509b4335`):
 
-- вид: v1 отказывает; v2 — 21 строка, +3 075 байт индекса (2 176 — merges v1, 899 — split-строки 00405B18 +7,
-  00409854 +151, 0040C6F8 +96 (28 split + 68 merge), 0040DF78 +645 (532 split + 113 merge)); 00405B84 и 00409D48
-  (часть собственной записи у партнёра) проверены без изменения. Все три split-записи 00405B84, 0040E0B8, 00409D48
-  покрыты полностью, pending 0. indexed_bytes ledger-вида 2 977 202 (+1 601 к 4509b4335), outside 822 833 (+84);
-- опись v3: `passed`, числитель **5 577 690** = 5 576 005 (опись интегратора на 4509b4335) + 1 685;
-  installed_pascal 3 800 035 (= `full_proved_bytes`), source_owned_data 1 777 655 без изменений; 139 адаптеров на
-  виде до ревизий; 3 мин 17 с;
-- на 4509b4335 (без split-строк) вид v2 побайтно равен v1 (`9c67d35a…`, 17 строк / 2 176 байт).
+- view: v1 rejects; v2 accepts 21 rows, `+3,075` index bytes (2,176 from v1 merges, 899 from split rows `00405B18` `+7`,
+  `00409854` `+151`, `0040C6F8` `+96` (`28` split + `68` merge), `0040DF78` `+645` (`532` split + `113` merge));
+  `00405B84` and `00409D48` (part of own entry owned by partner) verified unmodified. All three split entries
+  (`00405B84`, `0040E0B8`, `00409D48`) are completely covered, `pending = 0`. Ledger-view `indexed_bytes` is 2,977,202
+  (`+1,601` over `4509b4335`), `outside` is 822,833 (`+84`);
+- inventory v3: `passed`, numerator **5,577,690** = 5,576,005 (integrator inventory at `4509b4335`) + 1,685;
+  `installed_pascal` 3,800,035 (`= full_proved_bytes`), `source_owned_data` 1,777,655 unchanged; 139 adapters on
+  the pre-revision view; 3 min 17 s;
+- on `4509b4335` (no split rows), view v2 equals v1 byte-for-byte (`9c67d35a…`, 17 rows / 2,176 bytes).
 
-## Применение
+## Usage
 
-Маршрут 14 вызывает опись v3 везде, где раньше была опись v2: `check_data.py` маршрута — через
-[check_data.py](check_data.py) этого каталога, `prepare.py --run-inventory` и проверка свежести числителя, `map.py`
-(вид ledger для `git show HEAD:recovery/accepted.json` — тот же index_split.py). Каталог закреплён в
-inputs-sha256.json маршрута (PIN_DIRECTORIES), правило d7_index_split.py — в FIXED_PINS.
+Route 14 invokes inventory v3 wherever inventory v2 was used: route `check_data.py` via this directory's
+[check_data.py](check_data.py), `prepare.py --run-inventory` and numerator freshness checks, and `map.py`
+(ledger view for `git show HEAD:recovery/accepted.json` uses the same `index_split.py`). The directory is pinned in the
+route's `inputs-sha256.json` (`PIN_DIRECTORIES`), and `d7_index_split.py` is pinned in `FIXED_PINS`.
 
 ```powershell
 $py = 'C:/cossacks-deep/.local/recovery310/Scripts/python.exe'

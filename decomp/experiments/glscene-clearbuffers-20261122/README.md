@@ -1,7 +1,7 @@
-# Очистка буферов сцены GLScene
+# Clearing GLScene Scene Buffers
 
-`GLScene.TGLSceneBuffer.ClearBuffers` даёт 64 индексированных байта Pascal в диапазоне `[004D1FBC,004D1FFC)`. Тело сохранено из `GLScene.pas`. Рендерер держит текущий контекст OpenGL и выполняет очистку через живой нативный буфер.
+`GLScene.TGLSceneBuffer.ClearBuffers` contributes 64 indexed Pascal bytes in `[004D1FBC,004D1FFC)`. The body is preserved from `GLScene.pas`. The renderer holds the current OpenGL context and clears through the live native buffer.
 
-Заимствованный `TSceneBufferClearView` читает `ContextOptions` по смещению 291. RTTI обеих сборок подтверждает двухбайтовый набор флагов. Свежий MAP подтверждает вызов из `Render`, а нативная цепочка `glClearColor` → `ClearBuffers` подтверждает получателя и границу. `glClear` привязан по импорту `opengl32.dll`. Константы масок порождает компилятор Pascal.
+The borrowed `TSceneBufferClearView` reads `ContextOptions` at offset 291. RTTI from both builds confirms the two-byte flag set. A fresh MAP confirms the call from `Render`, and the native chain `glClearColor` → `ClearBuffers` confirms receiver and boundary. `glClear` is bound via the `opengl32.dll` import. Mask constants are emitted by the Pascal compiler.
 
-Чтобы повторить проверку, запустите `python decomp/experiments/glscene-clearbuffers-20261122/verify.py`. Подтверждены полный CFG, соглашение вызова, релокации и точный replay. Общий checkpoint, проверка правки исходника и проверка поведения остаются открытыми. Для проверки поведения нужны флаги цветового буфера и stencil в живом контексте.
+To repeat verification, run `python decomp/experiments/glscene-clearbuffers-20261122/verify.py`. Full CFG, calling convention, relocations, and exact replay are confirmed. Full checkpoint, source-edit check, and behavioral verification remain open; behavioral testing requires color-buffer and stencil flags in a live context.

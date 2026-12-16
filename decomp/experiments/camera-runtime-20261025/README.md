@@ -32,7 +32,7 @@ modified; rendered pixels and user input were not tested.
 ## First-run environment correction
 
 The [diagnostic run](run-1792882845455906300/report.json) found the owned
-configuration utility, titled `Казаки 3 - утилита конфигурации`, instead of the
+configuration utility, titled `Cossacks 3 - Configuration Utility` (Russian-localized title), instead of the
 game window. The fresh isolated profile lacked `hardware.info`; the bridge's
 zero state was not evidence of a ready main menu. Its native guard conservatively
 refused control, rather than proving a network session existed.

@@ -1,7 +1,7 @@
-# Delphi SysUtils Boolean и отображение исключений
+# Delphi SysUtils Boolean Conversion and Exception Display
 
-Партия устанавливает преобразование Boolean, проверку таблиц строк и отображение исключения из [SysUtils.pas](../../recovered/pascal-fast-rtl-123/SysUtils.pas).
+This batch installs Boolean conversion, string-table checks, and exception display from [SysUtils.pas](../../recovered/pascal-fast-rtl-123/SysUtils.pas).
 
-Для всех четырёх тел свежая сборка Delphi 7 выдаёт код и MAP. Проверка охватывает весь CFG, владение интервалами и побайтовое воспроизведение после релокаций. Метаданные TrueBoolStrs и FalseBoolStrs подтверждают четырёхбайтовый элемент AnsiString. Числовой путь сверяет перегрузку TryStrToFloat для Extended. Консольный путь использует те же глобальные поля, что System.WriteErrorMessage. Заголовок окна проверен по ресурсу и модулю.
+For all four bodies, a fresh Delphi 7 build produces the code and MAP. Verification covers the full CFG, interval ownership, and byte-exact replay after relocations. TrueBoolStrs and FalseBoolStrs metadata confirm four-byte AnsiString elements. The numeric path verifies the TryStrToFloat overload for Extended. The console path uses the same global fields as System.WriteErrorMessage. The dialog title is verified by resource and module.
 
-Подключение к полному EXE описано в [CONTRIBUTING.md](../../../CONTRIBUTING.md). Тесты правки и поведения изменённого образа остаются pending. Хранилище строк, консольный вывод и ресурс диалога сохраняют нативных владельцев.
+Integration into the full EXE is described in [CONTRIBUTING.md](../../../CONTRIBUTING.md). Edit and runtime behavior tests of the modified image remain pending. String storage, console output, and the dialog resource retain their native owners.

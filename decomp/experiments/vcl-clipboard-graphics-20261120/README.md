@@ -1,7 +1,7 @@
-# Графические операции буфера обмена VCL
+# VCL Clipboard Graphics Operations
 
-Установлены шесть методов TClipboard на 631 уникальных байт, из них 631 вне исторического индекса. [Границы](forecast.json) · [Доказательства](proof.json)
+Six TClipboard methods totaling 631 unique bytes are installed, all 631 outside the historical index. [Bounds](forecast.json) · [Proofs](proof.json)
 
-Партия покрывает передачу изображения и палитры, получение графики, выбор пути по классу изображения и освобождение объекта буфера. Доказательство связывает VMT классов TPicture, TBitmap, TMetafile и TGraphic, ресурс SInvalidClipFmt и общий FClipboard по деструктору и финализации Delphi unit.
+The batch covers image and palette assignment, retrieving graphics, dispatching by graphic class, and releasing the clipboard object. The proof binds the VMTs of TPicture, TBitmap, TMetafile, and TGraphic, the SInvalidClipFmt resource, and the shared FClipboard global via the destructor and Delphi unit finalization.
 
-Форматы Win32, владение системным буфером и реализации загрузки и сохранения конкретных форматов сохраняют существующие привязки. После правки соберите [полный EXE](../../recovered/README.md) и проверьте перенос изображения и палитры в изолированном сеансе. Проверки редактирования и выполнения ожидаются.
+Win32 formats, system clipboard ownership, and format-specific load/save implementations retain their existing bindings. After editing, build the [full EXE](../../recovered/README.md) and test transferring an image and palette in an isolated session. Source-edit and runtime verification remain pending.

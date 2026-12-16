@@ -1,7 +1,7 @@
-# Создание окна поля ввода TNT
+# TNT Edit Control Window Creation
 
-Из Pascal установлены два тела на 140 уникальных байт исторического индекса. Свежий Delphi MAP, VMT, полные CFG и relocation replay подтверждают оба интервала. [Границы](forecast.json) · [Доказательства](proof.json)
+Two bodies totaling 140 unique bytes within the historical index are installed from Pascal. Fresh Delphi MAP, VMT, full CFGs, and relocation replay confirm both intervals. [Bounds](forecast.json) · [Proofs](proof.json)
 
-Виртуальный CreateWindowHandle вызывает общий помощник TNT. Для старого ANSI-варианта с FarEast и ES_READONLY он копирует 140 байт TCreateParams, очищает флаг в локальной копии и восстанавливает его сообщением контрольному окну. Подтверждены смещение поля Style, временное владение копией, Unicode-имя класса EDIT и принятый CreateUnicodeHandle.
+Virtual CreateWindowHandle invokes the shared TNT helper. For the legacy ANSI path with FarEast and ES_READONLY, it copies 140 bytes of TCreateParams, clears the flag in the local copy, and restores it by sending a message to the control window. The Style field offset, temporary ownership of the copy, Unicode class name EDIT, and accepted CreateUnicodeHandle are verified.
 
-Вызовы платформы и исходная инициализация SysLocale остаются зависимостями от базового образа. Для проверки правки соберите [полный EXE](../../recovered/README.md), проверьте создание и пересоздание обычного и read-only поля ввода. Проверка редактирования и выполнения ожидается.
+Platform calls and original SysLocale initialization remain base-image dependencies. To test an edit, build the [full EXE](../../recovered/README.md) and verify creating and recreating regular and read-only edit controls. Source-edit and runtime verification remain pending.

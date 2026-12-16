@@ -1,7 +1,7 @@
-# Активация, обработчики событий и время жизни Delphi ScktComp
+# Delphi ScktComp Activation, Event Handlers, and Lifecycle
 
-Из [ScktComp.pas](../../recovered/pascal-fast-vcl-120/ScktComp.pas) подключены 24 тела. Они обслуживают активацию клиента и сервера, события чтения и записи, создание и освобождение потоков и завершение работы компонентов.
+Wired 24 bodies from [ScktComp.pas](../../recovered/pascal-fast-vcl-120/ScktComp.pas). They handle client and server activation, read/write events, thread creation and destruction, and component shutdown.
 
-Проверка повторяет компиляцию Delphi 7, сверяет MAP и полные CFG, проверяет владельцев интервалов и воспроизводит байты с релокациями. Свежий код сохраняет типы объектов, обработчиков и аргументов WinSock.
+Verification repeats Delphi 7 compilation, checks MAP and full CFGs, validates interval owners, and replays bytes with relocations. Fresh code preserves object, handler, and WinSock argument types.
 
-Манифест включает эти тела в полную сборку по [CONTRIBUTING.md](../../../CONTRIBUTING.md). Вызовы Windows и WinSock и внешнее состояние сохраняют прежних владельцев. Тесты поведения в игре и правки исходника остаются pending.
+The manifest includes these bodies in the full build per [CONTRIBUTING.md](../../../CONTRIBUTING.md). Windows and WinSock calls and external state retain their prior owners. In-game behavior and source-edit tests remain pending.

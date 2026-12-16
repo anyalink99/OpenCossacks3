@@ -1,5 +1,5 @@
-# Операции Delphi Variant
+# Delphi Variant Operations
 
-Типизированные публичные точки входа сохраняют приватные обработчики стандартной Variants.pas в свежей DLL Delphi. Редактируемый C3StockVariants.pas совпадает с закреплённым исходником Delphi 7 с одной заменой имени unit. Проверка связывает объявления со строками MAP и сверяет полные графы и байты после разрешения адресов. Для перегруженных функций используются самостоятельные принятые тела, для преобразования Double — доказанный вызов из VarToDoubleAny, а для VarNeg — загрузка соответствующего символа из OleAut32.
+Typed public entry points retain private handlers of standard `Variants.pas` in a fresh Delphi DLL. Editable `C3StockVariants.pas` matches the pinned Delphi 7 source with only the unit name changed. Verification binds declarations to MAP lines and checks full graphs and bytes after address resolution. Overloaded functions use independently accepted bodies; `Double` conversion uses the proven call from `VarToDoubleAny`, and `VarNeg` uses loading the matching symbol from `OleAut32`.
 
-Поддерживаемый исходник используется для копирования Variant, проверки типа, унарного минуса и преобразований. Владение данными и интерфейсными ссылками остаётся у Variant runtime. При намеренной правке verify.py показывает первое несовпадение строгой сборки с baseline. Полный EXE и проверка изменённого поведения ожидают отдельного checkpoint.
+The maintained source covers `Variant` copying, type checks, unary negation, and conversions. Data and interface reference ownership stays with the `Variant` runtime. On intentional edits, `verify.py` reports the first mismatch between strict build and baseline. Full EXE and modified-behavior checks await a separate checkpoint.

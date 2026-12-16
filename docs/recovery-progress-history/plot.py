@@ -9,16 +9,16 @@ from pathlib import Path
 WIDTH, HEIGHT = 1280, 760
 INK, MUTED, GRID = "#172937", "#4b606d", "#dce5e8"
 GROWTH, FLAT, LOWER = "#007869", "#8c9ba4", "#a14421"
-MONTHS = ("", "янв", "фев", "мар", "апр", "мая", "июн", "июл",
-          "авг", "сен", "окт", "ноя", "дек")
+MONTHS = ("", "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul",
+          "Aug", "Sep", "Oct", "Nov", "Dec")
 
 
 def short_date(day):
-    return f"{day.day} {MONTHS[day.month]}"
+    return f"{MONTHS[day.month]} {day.day}"
 
 
 def number(value, places=2):
-    return f"{float(value):.{places}f}".replace(".", ",")
+    return f"{float(value):.{places}f}"
 
 
 def label(x, y, caption, size=16, color=INK, weight=400, align="start"):
@@ -79,50 +79,50 @@ def render(rows):
     rise_days = sum(row["delta"] > 0 for row in rows)
     flat_days = sum(row["delta"] == 0 for row in rows)
     down_days = len(rows) - rise_days - flat_days
-    period = f"{short_date(start)} — {short_date(end)} {end.year}  ·  {rise_days}/{len(rows)} дней"
-    size = f"{int(last['exe_bytes']):,}".replace(",", " ")
+    period = f"{short_date(start)} – {short_date(end)}, {end.year}  ·  {rise_days}/{len(rows)} days"
+    size = f"{int(last['exe_bytes']):,}"
     elements = [
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{WIDTH}" height="{HEIGHT}" '
         f'viewBox="0 0 {WIDTH} {HEIGHT}" role="img" aria-labelledby="title">',
-        '<title id="title">Ежедневное покрытие исходниками</title>',
+        '<title id="title">Daily Source Recovery Coverage</title>',
         f'<rect width="{WIDTH}" height="{HEIGHT}" fill="#f2f6f7"/>',
         f'<g font-family="Segoe UI, Arial, sans-serif">',
-        label(48, 63, "Восстановление исходников", 39, INK, 700),
-        label(50, 103, f"{period}  ·  доля всего EXE ({size} байт)  ·  только этапы 3–5", 18, MUTED),
+        label(48, 63, "Source Code Recovery", 39, INK, 700),
+        label(50, 103, f"{period}  ·  share of full EXE ({size} bytes)  ·  stages 3–5 only", 18, MUTED),
         label(1227, 65, f"{number(last['value'])}%", 42, GROWTH, 700, "end"),
-        label(1227, 96, f"на {short_date(end)}", 16, MUTED, align="end"),
+        label(1227, 96, f"as of {short_date(end)}", 16, MUTED, align="end"),
         '<rect x="34" y="126" width="1212" height="434" rx="16" fill="#fff" stroke="#dce5e8"/>',
     ]
-    elements += panel(rows, "Накопленное покрытие", 184, 296, spaced_ticks(start, end, 7), maximum)
+    elements += panel(rows, "Cumulative Coverage", 184, 296, spaced_ticks(start, end, 7), maximum)
     elements += [
-        line(59, 532, 85, 532, GROWTH, 3.2), label(94, 537, f"Рост · {rise_days} дн.", 15, MUTED),
-        line(240, 532, 266, 532, FLAT, 3.2), label(275, 537, f"Без прироста · {flat_days} дн.", 15, MUTED),
+        line(59, 532, 85, 532, GROWTH, 3.2), label(94, 537, f"Growth · {rise_days} days", 15, MUTED),
+        line(250, 532, 276, 532, FLAT, 3.2), label(285, 537, f"No change · {flat_days} days", 15, MUTED),
     ]
     if down_days:
-        elements += [line(484, 532, 510, 532, LOWER, 3.2),
-                     label(519, 537, f"Снижение · {down_days} дн.", 15, MUTED)]
+        elements += [line(475, 532, 501, 532, LOWER, 3.2),
+                     label(510, 537, f"Decrease · {down_days} days", 15, MUTED)]
 
     elements += [
-        label(50, 597, "Дата", 14, MUTED, 650),
-        label(225, 597, "Событие", 14, MUTED, 650),
-        label(1050, 597, "Исходных байт", 14, MUTED, 650, "end"),
-        label(1228, 597, "Доля EXE", 14, MUTED, 650, "end"),
+        label(50, 597, "Date", 14, MUTED, 650),
+        label(225, 597, "Milestone", 14, MUTED, 650),
+        label(1050, 597, "Source Bytes", 14, MUTED, 650, "end"),
+        label(1228, 597, "EXE Share", 14, MUTED, 650, "end"),
     ]
     events = {
-        date(2026, 10, 3): "Первое доказанное тело Pascal · вне сборки",
-        date(2026, 10, 4): "День первой смешанной сборки с Pascal",
-        date(2026, 11, 16): "Переход проекта к учёту всего файла",
+        date(2026, 10, 3): "First proven Pascal function · outside main build",
+        date(2026, 10, 4): "First hybrid build with Pascal code",
+        date(2026, 11, 16): "Project switch to full-binary coverage tracking",
     }
     milestones = [(row, events[row["day"]]) for row in rows if row["day"] in events]
     if end not in events:
-        milestones.append((last, "Последний учтённый снимок"))
+        milestones.append((last, "Latest recorded snapshot"))
     for i, (row, name) in enumerate(milestones):
         top = 608 + i * 33
         elements.extend([
             line(50, top, 1228, top, "#cdd9dd"),
             label(50, top + 23, row["date"], 16),
             label(225, top + 23, name, 16),
-            label(1050, top + 23, f"{int(row['source_bytes']):,}".replace(",", " "), 16, align="end"),
+            label(1050, top + 23, f"{int(row['source_bytes']):,}", 16, align="end"),
             label(1228, top + 23, f"{number(row['value'], 4)}%", 16, align="end"),
         ])
     elements.extend(["</g>", "</svg>"])

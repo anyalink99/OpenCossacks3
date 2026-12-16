@@ -1,5 +1,5 @@
-# Инициализация указателей Windows DEP
+# Windows DEP Pointer Initialization
 
-`FastCodeSystemResolvers.pas` воспроизводит штатную инициализацию `_Unit30`. Она сохраняет адреса `GetProcessDEPPolicy`, `SetProcessDEPPolicy` и `GetSystemDEPPolicy` из `kernel32.dll` в трёх нативных слотах. Указатели принадлежат процессу. Вызовы API проходят через существующие точки импорта, а строки с именами остаются привязаны к нативным константам.
+`FastCodeSystemResolvers.pas` reproduces the stock initialization of `_Unit30`. It stores the addresses of `GetProcessDEPPolicy`, `SetProcessDEPPolicy`, and `GetSystemDEPPolicy` from `kernel32.dll` into three native slots. The pointers belong to the process. API calls route through existing import entries, and name strings remain bound to native constants.
 
-Точку `0x00418340` подтверждают IDR и таблица запуска Delphi. Свежая компиляция, полный CFG, переносы и replay проверяют цельный диапазон `[0x00418340, 0x00418398)`. Редакторский маршрут описан в `decomp/README.md`. Для изменения набора подключаемых функций нужно сохранить сигнатуры потребителей слотов и заново выполнить proof, сборку EXE и тест запуска. Правка исходника и запуск ожидаются.
+Entry `0x00418340` is confirmed by IDR and the Delphi startup table. Fresh compilation, full CFG, relocations, and replay verify the contiguous range `[0x00418340, 0x00418398)`. The editing workflow is described in `decomp/README.md`. Changing the set of resolved functions requires preserving consumer slot signatures and re-running the proof, EXE build, and launch test. Source edits and runtime launch remain pending.

@@ -1,7 +1,7 @@
-# Ресурсы рисования и меню формы VCL
+# VCL Drawing Resources and Form Menu
 
-В сборку включены `TPen.SetData`, `TBrush.SetData`, `TBrush.SetBitmap`, `DrawAxisLines` и `TCustomForm.SetMenu`, всего 1 146 уникальных байтов. Принятые типизированные вызовы `SetColor` и `GetHandle` подтвердили владельцев и показали перестановку имён `SetData` в исторической карте. Исходные карты сохранены. [Границы](forecast.json) · [Доказательства](proof.json)
+`TPen.SetData`, `TBrush.SetData`, `TBrush.SetBitmap`, `DrawAxisLines`, and `TCustomForm.SetMenu` are included in the build, totaling 1,146 unique bytes. Accepted typed `SetColor` and `GetHandle` calls confirmed the owners and revealed a swap of `SetData` names in the historical map. Original maps are preserved. [Bounds](forecast.json) · [Proof](proof.json)
 
-Менеджеры ресурсов создаются и освобождаются нативным модулем. Полные записи значений по умолчанию, вспомогательный `TPen.SetHandle` и класс `EInvalidOperation` сохраняют существующее владение. Свежий MAP, CFG, ABI, relocation и побайтовый replay подтверждены.
+Resource managers are created and freed by the native module. Full default value records, helper `TPen.SetHandle`, and class `EInvalidOperation` retain their existing ownership. Fresh MAP, CFG, ABI, relocations, and byte-for-byte replay are confirmed.
 
-После правки соберите [полный EXE](../../recovered/README.md). Проверьте назначение пера и кисти, линии грида, перенос меню между формами и освобождение связанных ресурсов на собственных компонентах. Эти сценарии остаются открытыми.
+After editing, build the [full EXE](../../recovered/README.md). Test pen and brush assignment, grid axis lines, moving a menu between forms, and freeing associated resources on custom components. These scenarios remain open.

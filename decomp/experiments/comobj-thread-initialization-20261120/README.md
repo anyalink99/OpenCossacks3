@@ -1,19 +1,19 @@
-# Инициализация COM для потока Delphi
+# Delphi Thread COM Initialization
 
-Одно тело на 118 байт за пределами исторического индекса. [Границы](forecast.json) · [Доказательства](proof.json)
+One body of 118 bytes outside the historical index. [Boundaries](forecast.json) · [Proofs](proof.json)
 
-`InitComObj` вызывает сохранённый обработчик инициализации и выбирает
-`CoInitializeEx` или `CoInitialize`. Результат нужен финализатору для
-`CoUninitialize`. Многопоточный режим связывается с флагом RTL, который
-читает аллокатор и устанавливает нативный `BeginThread`.
+`InitComObj` invokes the saved initialization handler and chooses
+`CoInitializeEx` or `CoInitialize`. The result is required by the finalizer for
+`CoUninitialize`. Multi-threaded mode links to the RTL flag read by
+the allocator and set by native `BeginThread`.
 
-Владелец подтверждён записью указателя в инициализаторе модуля, который
-вызывает ранее доказанный `LoadComExProcs`. Проверены исходное значение
-флагов COM, обе ветви, указатель предыдущего обработчика и потребитель
-флага завершения. Инициализатор модуля и его финализатор сохраняют
-существующие привязки.
+Ownership is confirmed by the pointer write in the unit initializer, which
+calls previously proven `LoadComExProcs`. Verified the initial COM flags
+value, both branches, previous handler pointer, and consumer of the
+completion flag. The unit initializer and its finalizer retain
+existing bindings.
 
-После правки соберите [полный EXE](../../recovered/README.md) и проверьте
-в изолированном сценарии запуск и завершение для каждого режима COM,
-в том числе успешную и неуспешную инициализацию. Проверки редактирования
-и выполнения ожидаются.
+After editing, build the [full EXE](../../recovered/README.md) and test
+startup and shutdown for each COM mode in an isolated scenario,
+including both successful and failed initialization. Edit and
+execution tests are pending.

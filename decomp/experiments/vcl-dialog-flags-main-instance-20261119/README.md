@@ -1,7 +1,7 @@
-# Флаги диалога поиска и экземпляр оконного класса
+# Find Dialog Flags and Window Class Instance
 
-В локальную сборку включены `TFindDialog.MessageHook` и `TWinControl.CreateSubClass`, 329 уникальных байтов. Хук читает флаги ответа Windows и передаёт события поиска и замены. Метод окна ищет описание класса под соответствующим экземпляром программы или библиотеки. [Перечень](forecast.json)
+`TFindDialog.MessageHook` and `TWinControl.CreateSubClass` are installed into the local build, totaling 329 unique bytes. The hook reads Windows response flags and dispatches find and replace events. The window method looks up the class descriptor under the appropriate application or library instance. [Inventory](forecast.json)
 
-После первого прогона подтверждены все 13 DWORD-элементов `FindOptions`, их индексация и обработка флагов. Для `MainInstance` проверены запись из `TLibModule.Instance` при старте EXE, проверка при старте DLL и передача значения в `GetClassInfoA`. Свежий MAP из исходной партии и повтор на той же DLL подтвердили полный CFG, ABI и replay. [Доказательства](proof.json)
+After the first pass, all 13 `FindOptions` DWORD entries, their indexing, and flag handling are verified. For `MainInstance`, writing from `TLibModule.Instance` at EXE startup, checking at DLL startup, and passing the value to `GetClassInfoA` are confirmed. Fresh MAP from the source batch and replay on the same DLL confirm full CFG, ABI, and replay. [Proofs](proof.json)
 
-Для проверки редактирования соберите [полный EXE](../../recovered/README.md) из рабочей копии. В изолированном запуске проверьте поиск, замену и закрытие диалога, либо выбранный путь разрешения оконного класса. Сценарии правки и GUI остаются открытыми.
+To test an edit, build the [full EXE](../../recovered/README.md) from a working copy. In an isolated run, test find, replace, and closing the dialog, or the targeted window-class resolution path. Source-edit and GUI scenarios remain pending.

@@ -1,17 +1,17 @@
-# Удалённая активация COM Delphi
+# Delphi Remote COM Activation
 
-Одно тело на 338 байт, включая 14 байт завершения и обработки `finally`
-за границей исторического индекса. [Границы](forecast.json) · [Доказательства](proof.json)
+One body of 338 bytes, including 14 bytes of epilogue and `finally` handling
+beyond the historical index boundary. [Boundaries](forecast.json) · [Proofs](proof.json)
 
-`CreateRemoteComObject` проверяет доступность `CoCreateInstanceEx`, сравнивает
-имя машины и устанавливает флаги контекста. Запись `MultiQI` содержит один
-управляемый `IUnknown` по смещению 4. После вызова функция проверяет общий
-HRESULT и HRESULT интерфейса, затем передаёт ссылку вызывающему коду.
-Доказательство охватывает оба выхода из очистки, GUID, тип записи,
-ресурс ошибки и указатель динамически загруженной функции Ole32.
+`CreateRemoteComObject` checks `CoCreateInstanceEx` availability, compares
+the machine name, and sets context flags. The `MultiQI` record holds one
+managed `IUnknown` at offset 4. After the call, the function checks both the
+overall HRESULT and the interface HRESULT, then returns the reference to the caller.
+The proof covers both cleanup exits, GUID, record type,
+error resource, and the dynamically loaded Ole32 function pointer.
 
-Загрузка функций и RTL управления интерфейсами используют существующие
-привязки. После правки соберите [полный EXE](../../recovered/README.md)
-и проверьте в отдельном окружении локальную машину, тестовый удалённый
-сервер, отсутствие API и ошибку при выдаче интерфейса.
-Проверки редактирования и выполнения ожидаются.
+Function loading and interface-management RTL use existing
+bindings. After editing, build the [full EXE](../../recovered/README.md)
+and test in a separate environment: local machine, test remote
+server, missing API, and interface retrieval failure.
+Edit and execution tests are pending.

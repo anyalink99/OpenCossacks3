@@ -471,7 +471,7 @@ def discover_code(image, metadata, idr, prior, types, structures, wrapper, *, ex
                          [span for body in bodies.values() for span in body['literals']] +
                          [(a, b) for a, b, _, owner, _, category, kind in image.rows
                           if kind in {'vmt_metadata', 'data_sections'}
-                          or (extended and owner is None and category == 'Данные')]):
+                          or (extended and owner is None and category == 'Data')]):
         if noncode and lo <= noncode[-1][1]:
             noncode[-1] = (noncode[-1][0], max(hi, noncode[-1][1]))
         else:

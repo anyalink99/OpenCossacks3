@@ -1,354 +1,338 @@
-# Справочник исследования и инструментов
+# Research & Reverse-Engineering Tooling Reference
 
-[Главная](../README.md) · [Карта проекта](../PROJECT_LAYOUT.md) · [Участникам](../CONTRIBUTING.md)
+[Home](../README.md) · [Project Layout](../archive/act1-history/PROJECT_LAYOUT.md) · [Contributing](../CONTRIBUTING.md)
 
-Подробные описания каталогов, артефактов и исследовательских команд перенесены
-из README. Локальные абсолютные пути в примерах — историческое окружение автора;
-для нового компьютера используйте setup/doctor из CONTRIBUTING.md.
-Все команды ниже выполняются из корня репозитория.
+Detailed descriptions of directories, historical reverse-engineering artifacts,
+and research commands live here. Local absolute paths in legacy commands reflect
+the original analysis environment; on a new machine, use the setup/doctor
+workflow from [CONTRIBUTING.md](../CONTRIBUTING.md). All commands below are
+run from the repository root (`<repo-root>`).
 
-План развития recovery tooling: [дорожная карта](RECOVERY_TOOLCHAIN_ROADMAP.md).
-Основания, сравнение со Space Rangers и измерения:
-[исследования toolchain](RECOVERY_TOOLCHAIN_RESEARCH.md).
-Дополнительно: [LEGIE](LEGIE_TOOLCHAIN_RESEARCH.md) и
-[IDR, objdiff и другие recovery-инструменты](EXTERNAL_RECOVERY_TOOLS_RESEARCH.md).
-Приоритеты, зависимости, ограниченные эксперименты и критерии принятия:
-[план реализации toolchain](RECOVERY_TOOLCHAIN_IMPLEMENTATION_PLAN.md).
+Recovery toolchain roadmap: [RECOVERY_TOOLCHAIN_ROADMAP.md](RECOVERY_TOOLCHAIN_ROADMAP.md).
+Rationale, Space Rangers comparison, and measurements:
+[RECOVERY_TOOLCHAIN_RESEARCH.md](RECOVERY_TOOLCHAIN_RESEARCH.md).
+Additional references: [LEGIE research](LEGIE_TOOLCHAIN_RESEARCH.md) and
+[IDR, objdiff, and external recovery tools](EXTERNAL_RECOVERY_TOOLS_RESEARCH.md).
+Priorities, dependencies, bounded pilots, and acceptance criteria:
+[RECOVERY_TOOLCHAIN_IMPLEMENTATION_PLAN.md](RECOVERY_TOOLCHAIN_IMPLEMENTATION_PLAN.md).
 
-## Начать здесь: сборка и роли каталогов
+## Start Here: Build Roots and Directory Roles
 
-Основной проект восстановления и сборки — **`decomp/`**. Текущий проверенный
-смешанный снимок — **`decomp/recovered/`**. **`decompiled/` — исследовательский
-C-подобный псевдокод Ghidra, не собираемые исходники игры.** Он сохраняется
-как справочник и не нужен обычной сборке.
+The standalone modernized engine source lives in **`src/`** (see
+[BUILDING.md](BUILDING.md) and [ARCHITECTURE.md](ARCHITECTURE.md)). The frozen
+Act 1 exact-recovery project lives in **`decomp/`**, with its verified mixed
+snapshot in **`decomp/recovered/`**. **`archive/pre-decomp-research/decompiled/`
+holds exploratory C-like Ghidra pseudocode, not buildable game source.** It is
+archived as reference material and is not required for building the engine.
 
-Из корня репозитория:
+To rebuild the historical Act 1 mixed snapshot from the repository root:
 
 ```powershell
 python -m pip install -r decomp/requirements.txt
 python decomp/decomp.py mixed build --project recovered
 ```
 
-Результат: `decomp/recovered/build/cossacks.exe`. Снимок содержит Pascal, ASM
-и бинарные остатки: пересборка всего EXE не означает восстановления всех
-Delphi-исходников. `decomp.py build` — частичный matching-workbench, не готовая игра.
+Output: `decomp/recovered/build/cossacks.exe`. Note that `decomp.py build` is a
+partial matching workbench rather than the standalone `src/` build.
 
-Карта и правила сохранения: **[PROJECT_LAYOUT.md](../PROJECT_LAYOUT.md)**.
-Сборка/восстановление: [decomp/README.md](../decomp/README.md).
-Псевдокод: [decompiled/README.md](../decompiled/README.md).
-Патчи и AI остаются отдельными продуктами в `native_mods/` и `c3ai/`.
+Directory map and preservation rules:
+**[PROJECT_LAYOUT.md](../archive/act1-history/PROJECT_LAYOUT.md)**.
+Act 1 build/recovery details: [decomp/README.md](../decomp/README.md).
+Archived pseudocode notes:
+[decompiled/README.md](../archive/pre-decomp-research/decompiled/README.md).
 
-## Не для публикации
+## Distribution & Legal Notice
 
-Здесь лежат декомпиляции из `cossacks.exe` и производные от них заметки.
-Cossacks 3 — закрытый коммерческий продукт компании GSC Game World.
-Публичная публикация декомпилированного кода даёт повод для DMCA.
-По указанию владельца рабочие исходники, бинарные артефакты и смешанная сборка
-хранятся также в закрытом GitHub-репозитории. Это не разрешение на публичное
-распространение и не замена лицензий игры или Delphi.
+The archived pre-decomp research tree contains Ghidra decompilations of
+`cossacks.exe` and derived analysis notes. *Cossacks 3* is a commercial product
+of GSC Game World; do not redistribute proprietary game binaries, assets, or
+third-party Delphi compiler files publicly. Nothing in this repository replaces
+a legally owned copy of *Cossacks 3* or a valid compiler license.
 
-Публичный компаньон (`c:/projects/other/cossacks`) содержит только
-наблюдаемое поведение, формулы и анализы открытых скриптов из
-`data/scripts/`. Всё, что требует чтения бинаря, живёт здесь.
+Any public companion repository (`<public-companion-repo>`) contains only
+observable gameplay behavior, formulas, and analysis of open `.script` files
+from `data/scripts/`.
 
-## Структура репо
+## Archived Pre-Decomp Research Layout
 
-```
-README.md                этот файл — карта репо и поток работы
-.gitignore               исключает Ghidra-проекты, лог-файлы, snapshots/
-c3ai/                    платформа игровых агентов: native bridge, MCP, training
-PROJECT_LAYOUT.md        роли каталогов и разные пути работы
-decomp/                  основной центр восстановления и смешанной сборки игры
-decompiled/              исследовательский псевдокод Ghidra; не build inputs
-findings/                рукописные заметки по конкретным механизмам
-native_mods/             общий injection/build/package слой нативных утилит
-tooling/                 Ghidra-скрипты, headless-launcher'ы, шаблоны
-derived/                 канонические машинные артефакты RE
-```
+Historical reverse-engineering artifacts were consolidated under `archive/`:
 
-### `c3ai/`
-
-Самостоятельная AI-подсистема проекта. Здесь находится `c3agent` — нативный
-адаптер и MCP-сервер для наблюдения и управления матчем, детерминированный
-исполнитель точных планов, playbook и логи тестовых партий. Здесь же развивается
-контур ускоренного сбора траекторий, обучения и оценки нейросетевого бота.
-
-Начинать с [`c3ai/README.md`](../c3ai/README.md); архитектурные границы и дорожная
-карта описаны в [`c3ai/ARCHITECTURE.md`](../c3ai/ARCHITECTURE.md). Инжектируемая
-DLL намеренно не принимает стратегических решений: общий код инжектора и
-упаковки остаётся в `native_mods/`, а AI-продукт и его документация — в `c3ai/`.
-
-### `decompiled/`
-
-**Вспомогательный исследовательский материал, не исходники для сборки.**
-Собираемый проект — `decomp/recovered/`; состав определяет его `project.json`.
-[Роль и сохранение выгрузок](../decompiled/README.md).
-
-Декомпиляции из Ghidra, агрегированные по нескольким схемам — все
-машинно-генерёные `DecompileAll.py`. Каждая функция начинается баннером
-с адресом / размером / callers / callees.
-
-| Подкаталог / файл | Содержимое | Источник |
-|---|---|---|
-| `<bucket>.c` (например `topology.c`, `path.c`) | **Именованные** функции данного бакета (имя по `derived/function_categories.json`). ~145 файлов. | `DecompileAll.py` фаза 1 |
-| `_anonymous/<addr_prefix>.c` (`0040.c`, `0050.c`, …) | **Анонимные** `FUN_xxxxxxxx`, бакетированные по высоким 16 битам адреса. ~10 файлов, ~15 K функций. Закрывает «где у нас хранятся анонимные?» — теперь они тут, можно грепать. | `DecompileAll.py` фаза 2 |
-| `_scratch/<name>.c` | Архив ad-hoc запросов, выполненных через `DecompileByName.py`. Когда я даю имя `FUN_xxx → _Something`, исходный анонимный snapshot сохраняется тут. Накапливается. | `DecompileByName.py` (зеркалит из `C:\re\out\decomp\`) |
-
-Для состояния исследовательской выгрузки источник — соответствующая Ghidra-база,
-не байты/состав игровой сборки. При заметных изменениях имён —
-переэкспортировать через `DecompileAll.py`. Apply_all этого **не**
-делает (медленно), запускается отдельно.
-
-### `findings/`
-
-Разделено на **две принципиально разные категории**, чтобы не смешивать
-уровни абстракции:
-
-```
-findings/
-  meta/      — cross-cutting reference: справочники, методология, индексы
-  systems/   — per-subsystem deep-dives: разбор конкретных подсистем игры
+```text
+archive/
+├── act1-history/                 Act 1 progress logs, workflow & layout docs
+├── legacy/
+│   └── pre-source-experiments/   Archived pre-source runtime experiments
+└── pre-decomp-research/
+    ├── decompiled/               Exploratory Ghidra pseudocode; not build inputs
+    ├── derived/                  Canonical machine-generated RE artifacts
+    ├── engine_bugs/              Documented vanilla engine bug analyses
+    ├── findings/                 Handwritten notes on specific engine mechanisms
+    └── tooling/                  Ghidra scripts, headless launchers, templates
 ```
 
-#### `findings/meta/` — справочники и методология
+### `archive/pre-decomp-research/decompiled/`
 
-Для исследования читать после [карты проекта](../PROJECT_LAYOUT.md).
-Для сборки/восстановления начинать с `decomp/README.md`. Cross-subsystem-материал; служит
-навигационным фундаментом для всех тематических раскопок.
+**Exploratory reference material only — not buildable source code.** The
+standalone Act 2 engine lives in `src/`, and the frozen Act 1 recovery project
+lives in `decomp/recovered/`. See
+[decompiled/README.md](../archive/pre-decomp-research/decompiled/README.md).
 
-| Документ | Назначение |
-|---|---|
-| `engine_overview.md` | Карта движка верхнего уровня |
-| `global_state.md` | DMScriptRoot chain + DAT-globals + VMT-адреса — навигационный хаб |
-| `struct_layouts.md` | Layout всех типизированных структур (TGameObject, TPlayer, TStateMachine, TCadencer, TTopology, MapGenState, …) |
-| `vtables.md` | VMT-слоты по классам (`vmt[+0x30] = Progress` и т. п.) + список зарегистрированных vtable struct'ов |
-| `data_globals_registry.md` | DAT_xxx инвентарь + roadmap для именования |
-| `decompilation_handbook.md` | Как читать декомпиляцию, идиомы Delphi/Ghidra, **§11 — методология именования FUN_xxx** |
-| `cleanup_log.md` | Журнал cleanup-проходов с метрикой до/после |
+Ghidra decompilations aggregated under several schemes — all machine-generated
+by `DecompileAll.py`. Every function starts with a banner showing its address,
+size, callers, and callees.
 
-Структура каждого: обзор → таблицы → перекрёстные ссылки.
+| Subdirectory / File | Contents | Source |
+| --- | --- | --- |
+| `<bucket>.c` (e.g., `topology.c`, `path.c`) | **Named** functions in that bucket (grouped via `derived/function_categories.json`). ~145 files. | `DecompileAll.py` phase 1 |
+| `_anonymous/<addr_prefix>.c` (`0040.c`, `0050.c`, …) | **Anonymous** `FUN_xxxxxxxx` functions bucketed by the upper 16 bits of their address (~10 files, ~15K functions) for easy grepping. | `DecompileAll.py` phase 2 |
+| `_scratch/<name>.c` | Archive of ad-hoc requests run via `DecompileByName.py`. Preserves original anonymous snapshots when functions are renamed. | `DecompileByName.py` (mirrored from `<re-root>\out\decomp\`) |
 
-#### `findings/systems/` — тематические deep-dives
+The source of truth for these exploratory dumps is the corresponding Ghidra
+database rather than the game build bytes. After significant renames, re-export
+with `DecompileAll.py` (`apply_all.bat` does **not** run bulk decompilation
+automatically because it is slow).
 
-Одна `.md` на одну подсистему. Структура: TL;DR → карта адресов → разделы
-по функциям/механизмам → выводы → перекрёстные ссылки. Новые сессии
-дополняют **этот** каталог.
+### `archive/pre-decomp-research/findings/`
 
-| Подсистема | Что разобрано |
-|---|---|
-| `rng_implementation.md` | Четыре независимых seed-хранилища, `Random` vs `RandomExt` |
-| `threading_model.md` | Все 7 TThread descendants + CPU-нагрузка |
-| `collision_and_cadencer.md` | TCadencer per-tick loop, «quantum tunneling» |
-| `pathfinding.md` | Двухуровневый pathfind, walkability predicate, «юниты в воду» |
-| `record_sync.md` | RecordManager + PackedFloat + sync-packet format |
-| `state_machine.md` | TStateMachine, как state-handler'ы исполняются |
-| `group_squad.md` | TGroup, отрядная логика |
+Split into **two distinct categories** to keep abstraction levels separate (see
+[findings/README.md](../archive/pre-decomp-research/findings/README.md)):
+
+```text
+archive/pre-decomp-research/findings/
+  meta/      — cross-cutting reference: handbooks, methodology, indexes
+  systems/   — per-subsystem deep-dives on specific game subsystems
+```
+
+#### `findings/meta/` — Reference Handbooks & Methodology
+
+For reverse-engineering research, read after
+[PROJECT_LAYOUT.md](../archive/act1-history/PROJECT_LAYOUT.md). For Act 1
+recovery builds, start with `decomp/README.md`. Cross-subsystem material serving
+as the navigation foundation for deep-dives:
+
+| Document | Purpose |
+| --- | --- |
+| `engine_overview.md` | High-level map of the engine |
+| `global_state.md` | `DMScriptRoot` chain + `DAT_` globals + VMT addresses — navigation hub |
+| `struct_layouts.md` | Layouts of typed structs (`TGameObject`, `TPlayer`, `TStateMachine`, `TCadencer`, `TTopology`, `MapGenState`, …) |
+| `vtables.md` | VMT slots by class (`vmt[+0x30] = Progress`, etc.) + list of registered vtable structs |
+| `data_globals_registry.md` | `DAT_xxx` inventory + naming roadmap |
+| `decompilation_handbook.md` | How to read decompilations, Delphi/Ghidra idioms, **§11 — `FUN_xxx` naming methodology** |
+| `cleanup_log.md` | Cleanup pass log with before/after metrics |
+
+Each document follows the pattern: overview → tables → cross-references.
+
+#### `findings/systems/` — Subsystem Deep-Dives
+
+One `.md` per subsystem, structured as: TL;DR → address map → per-function /
+mechanism sections → conclusions → cross-references.
+
+| Subsystem | Topics Covered |
+| --- | --- |
+| `rng_implementation.md` | Four independent seed stores, `Random` vs `RandomExt` |
+| `threading_model.md` | All 7 `TThread` descendants + CPU load |
+| `collision_and_cadencer.md` | `TCadencer` per-tick loop, "quantum tunneling" |
+| `pathfinding.md` | Two-level pathfinding, walkability predicate, units walking into water |
+| `record_sync.md` | `RecordManager` + `PackedFloat` + sync-packet format |
+| `state_machine.md` | `TStateMachine`, how state handlers execute |
+| `group_squad.md` | `TGroup`, squad/formation logic |
 | `behaviour_components.md` | Class registry + per-class virtual methods |
-| `ai_region.md` | TAIRegion |
+| `ai_region.md` | `TAIRegion` |
 | `world_topology_terrain_map.md` | Terrain grid, world coordinates |
-| `camera_system.md` | TCamera + tracks |
+| `camera_system.md` | `TCamera` + tracks |
 | `gui_event_dispatch.md` | GUI event pipeline |
 | `stretch_formation.md` | Boid-style formation logic |
 
-### `tooling/`
+### `archive/pre-decomp-research/tooling/`
 
-Ghidra-исследовательский контур, не сборщик игры. [Точка входа](../tooling/README.md).
-Единый источник файлов Ghidra-скриптов. Копии в
-`~/ghidra_scripts/` и `C:/re/ghidra/Ghidra/Features/Base/ghidra_scripts/` —
-**мирроры**. При правке любого скрипта здесь — нужно
-синхронизировать копии (см. §«Поток работы» ниже).
+Ghidra research pipeline — not a game builder. Entry point:
+[tooling/README.md](../archive/pre-decomp-research/tooling/README.md).
+This directory is the canonical source for Ghidra scripts; local copies under
+`~/ghidra_scripts/` or `<re-root>/ghidra/Ghidra/Features/Base/ghidra_scripts/`
+are mirrors and must be synced after editing scripts here.
 
-| Файл | Назначение |
-|---|---|
-| **Bootstrapping (запускать единожды на свежем проекте):** | |
-| `AnnotateCossacksNative.py` | Pass 1: расставляет labels на signature-строки в .rdata |
-| `AnnotateCossacksNativeP2.py` | Pass 2: через xref'ы переименовывает реальный код 4856 DWS native |
-| `CleanupDWSNatives.py` | Cleanup: для 4856 DWS native ставит `__stdcall`, типы и имена параметров, тип возврата |
-| **Mutating (применяются регулярно после правки):** | |
-| `NameKnownAnonymous.py` | Назначает осмысленные имена анонимным `FUN_xxxxxxxx` (~120 entries) |
-| `TypeStructs.py` | Определяет partial-struct'ы в Ghidra `/Cossacks/` (TGameObject, TPlayer, TStateMachine, TGroup, TBehaviour, TAIRegion, TTopology, TCadencer, …) |
-| `TypeRTLHelpers.py` | Назначает сигнатуры RTL + ValidateXxxHandle → возвращают типизированные `TXxx*` для автоматической propagation полей в callers |
-| **Exporting (генерируют `derived/`):** | |
-| `ExportDWSFunctions.py` | `derived/named_functions.json` — все ~5732 именованные функции с n_callers/n_callees/plate |
-| `ExportAnonymousCandidates.py` | `derived/anonymous_candidates.json` — топ-500 ещё анонимных `FUN_xxxxxxxx` с эвристикой |
-| `CategoriseNamedFunctions.py` | `derived/function_categories.json` — bucket-классификация по name-prefix |
-| `ExportXrefs.py` | `derived/xrefs.json` — call graph для всех 20992 функций (caller/callee имена) |
-| `BuildFunctionIndex.py` | `derived/functions.md` — browsable markdown index по бакетам (CPython, без Ghidra) |
-| `DetectVtableCalls.py` | `derived/vtable_calls.md` — частотная карта `(**(code **)(*X + 0xNN))()` паттернов в декомпиляциях; помогает заметить vtable-слоты которых ещё нет в `findings/meta/vtables.md` (CPython) |
+| File | Purpose |
+| --- | --- |
+| **Bootstrapping (run once on a fresh project):** | |
+| `AnnotateCossacksNative.py` | Pass 1: places labels on signature strings in `.rdata` |
+| `AnnotateCossacksNativeP2.py` | Pass 2: follows xrefs to rename the actual code of 4,856 DWS natives |
+| `CleanupDWSNatives.py` | Cleanup: sets `__stdcall`, parameter types/names, and return types on 4,856 DWS natives |
+| **Mutating (re-applied after edits):** | |
+| `NameKnownAnonymous.py` | Assigns meaningful names to anonymous `FUN_xxxxxxxx` routines (~120 entries) |
+| `TypeStructs.py` | Defines partial structs in Ghidra `/Cossacks/` (`TGameObject`, `TPlayer`, `TStateMachine`, `TGroup`, `TBehaviour`, `TAIRegion`, `TTopology`, `TCadencer`, …) |
+| `TypeRTLHelpers.py` | Sets signatures on RTL + `ValidateXxxHandle` helpers so callers automatically propagate typed `TXxx*` fields |
+| **Exporting (generates `derived/`):** | |
+| `ExportDWSFunctions.py` | `derived/named_functions.json` — all ~5,732 named functions with `n_callers`/`n_callees`/plate |
+| `ExportAnonymousCandidates.py` | `derived/anonymous_candidates.json` — top 500 remaining anonymous `FUN_xxxxxxxx` with heuristics |
+| `CategoriseNamedFunctions.py` | `derived/function_categories.json` — bucket classification by name prefix |
+| `ExportXrefs.py` | `derived/xrefs.json` — call graph for all 20,992 functions (caller/callee names) |
+| `BuildFunctionIndex.py` | `derived/functions.md` — browsable Markdown index by bucket (CPython, no Ghidra required) |
+| `DetectVtableCalls.py` | `derived/vtable_calls.md` — frequency map of `(**(code **)(*X + 0xNN))()` calls in decompilations to surface vtable slots missing from `findings/meta/vtables.md` (CPython) |
 | **Decompilation:** | |
-| `DecompileAll.py` | Bulk-декомпиляция всех именованных функций в `decompiled/<bucket>.c` (с TOC) |
-| `DecompileByName.py` | Batch-декомпиляция по списку имён из `C:\re\out\decompile_request.txt` → `C:\re\out\decomp\` |
-| **Утилиты + orchestration:** | |
-| `apply_all.bat` | **Точка входа Ghidra-аннотации**, не сборки игры. Прогоняет NameKnown → TypeStructs → TypeRTLHelpers → все Export* → BuildFunctionIndex. Пишет в `derived/`. При `sync` сначала robocopy live → `_ro`. |
-| `run_decompile.bat` | Headless-launcher для DecompileByName.py против `_ro` мирора |
-| `snapshot_ghidra.bat` | Снимок живого Ghidra-проекта в `C:/re/snapshots/` (вне репо) |
-| `ResetRTLHelpers.py` | Откатывает типизацию RTL — для отладки TypeRTLHelpers |
-| `ListCallingConventions.py` | Утилита-проба: показывает доступные calling convention'ы |
-| `sample_request.txt` | Пример формата request-файла для DecompileByName.py |
+| `DecompileAll.py` | Bulk decompilation of all named functions into `decompiled/<bucket>.c` (with TOC) |
+| `DecompileByName.py` | Batch decompilation by function-name list from `<re-root>\out\decompile_request.txt` → `<re-root>\out\decomp\` |
+| **Utilities + Orchestration:** | |
+| `apply_all.bat` | **Ghidra annotation entrypoint** (not a game build). Runs `NameKnown` → `TypeStructs` → `TypeRTLHelpers` → all `Export*` → `BuildFunctionIndex`. Writes into `derived/`. Passing `sync` first robocopies live → `_ro`. |
+| `run_decompile.bat` | Headless launcher for `DecompileByName.py` against the `_ro` mirror |
+| `snapshot_ghidra.bat` | Snapshots the live Ghidra project to `<re-root>/snapshots/` (outside the repo) |
+| `ResetRTLHelpers.py` | Rolls back RTL typing — for debugging `TypeRTLHelpers` |
+| `ListCallingConventions.py` | Probe utility listing available calling conventions |
+| `sample_request.txt` | Example request file format for `DecompileByName.py` |
 
-### `derived/`
+### `archive/pre-decomp-research/derived/`
 
-Канонические машинные артефакты, которые имеет смысл держать в репо
-(не пере-генерируются мгновенно, переживают сессии):
+Canonical machine-generated RE artifacts tracked in the repository because they
+are expensive to regenerate and persist across sessions:
 
-| Файл | Размер | Источник | Зачем |
-|---|---|---|---|
-| `named_functions.json` | ~1.4 MB | `ExportDWSFunctions.py` | Индекс всех ~5700 именованных функций (имя, адрес, размер, plate, n_callers, n_callees). Машинно-читаемая база для остальных derived'ов. |
-| `function_categories.json` | ~1.2 MB | `CategoriseNamedFunctions.py` | Bucket-классификация (top/sub) по name-prefix. ~150 бакетов. |
-| `xrefs.json` | ~5.4 MB | `ExportXrefs.py` | Call graph: для каждой функции — список имён callers + callees. Замещает «давай декомпилируем ещё раз чтобы посмотреть кто зовёт». |
-| `functions.md` | ~880 KB | `BuildFunctionIndex.py` (CPython) | Browsable markdown index по бакетам. Открывается в любом MD-viewer, поиск через grep. |
-| `anonymous_candidates.json` | ~165 KB | `ExportAnonymousCandidates.py` | Топ-500 ещё анонимных `FUN_xxxxxxxx`, отсортированных по «callers + body_size». Источник кандидатов в `NameKnownAnonymous.py`. |
-| `cossacks_idr.map` | ~1.3 MB | IDR против `cossacks.exe` | Borland-MAP с именами RTL и WinAPI-импортов. |
+| File | Size | Source | Purpose |
+| --- | --- | --- | --- |
+| `named_functions.json` | ~1.4 MB | `ExportDWSFunctions.py` | Index of all ~5,700 named functions (name, address, size, plate, `n_callers`, `n_callees`). Machine-readable foundation for other `derived/` files. |
+| `function_categories.json` | ~1.2 MB | `CategoriseNamedFunctions.py` | Bucket classification (`top`/`sub`) by name prefix (~150 buckets). |
+| `xrefs.json` | ~5.4 MB | `ExportXrefs.py` | Call graph listing caller and callee names for every function, avoiding repeated decompilations just to find callers. |
+| `functions.md` | ~880 KB | `BuildFunctionIndex.py` (CPython) | Browsable Markdown index grouped by bucket; searchable with grep or any Markdown viewer. |
+| `anonymous_candidates.json` | ~165 KB | `ExportAnonymousCandidates.py` | Top 500 remaining anonymous `FUN_xxxxxxxx` sorted by `callers + body_size`; feeds candidates into `NameKnownAnonymous.py`. |
+| `cossacks_idr.map` | ~1.3 MB | IDR against `cossacks.exe` | Borland MAP with RTL and WinAPI import names. |
 
-**Не лежит здесь, потому что живёт в публичном репо:**
-- `derived/dws_native_signatures.json` (2.8 MB) — pascal-сигнатуры
-  4856 native. Это **public API**, описывает что движок выставляет в
-  открытые скрипты. Сами скрипты с этими именами лежат в
-  `data/scripts/`, так что сигнатуры публичны по определению. Источник
-  правды — `parser/engine_recon/extract_dws_signatures.py` в публичном
-  репо; аннотаторы здесь читают этот файл по абсолютному пути.
+**External companion artifact (not stored here):**
+- `derived/dws_native_signatures.json` (2.8 MB) — Pascal signatures of the 4,856
+  native functions exposed to open `.script` files in `data/scripts/`. Generated
+  by `parser/engine_recon/extract_dws_signatures.py` in the public companion
+  repository.
 
-## Внешние ресурсы (вне репо, но критичные)
+## External Resources (Outside the Repository)
 
-Критичны для соответствующих **исследовательских Ghidra-команд**, не для
-обычной пересборки `decomp/recovered/`. Снимку не нужна внешняя база.
+Required only for **Ghidra research commands**, not for building `src/` or
+rebuilding `decomp/recovered/`:
 
-```
-C:\re\ghidra\                     ← Ghidra 12.1 PUBLIC (инструмент, ~1.5 GB)
-C:\re\idr\                        ← IDR (инструмент, ~5 MB)
-C:\re\projects\                   ← живой Ghidra-проект (~200 MB)
-C:\re\projects_ro\                ← read-only mirror живого (~200 MB)
-C:\re\snapshots\                  ← датированные снапшоты (вне git, не в репо)
-C:\re\out\                        ← scratch: decompile_request.txt, decomp/
+```text
+<re-root>\ghidra\                 <- Ghidra 12.1 PUBLIC (~1.5 GB)
+<re-root>\idr\                    <- IDR (~5 MB)
+<re-root>\projects\               <- Live Ghidra project (~200 MB)
+<re-root>\projects_ro\            <- Read-only mirror of live project (~200 MB)
+<re-root>\snapshots\              <- Dated snapshots (outside Git)
+<re-root>\out\                    <- Scratch: decompile_request.txt, decomp/
 ```
 
-Ghidra-проекты не в git: 200 MB бинарного блоба, меняется при каждом
-открытии. Восстановимость: при потере живого проекта можно регенерировать
-за ~5 минут (см. §«Восстановление с нуля»). Снапшоты — для защиты
-ручных правок (rename'ы структур, кастомные комментарии), которые Pass-2
-не воспроизводит.
+Ghidra projects are excluded from Git (200 MB binary blobs that mutate on every
+open). A lost live project can be regenerated in ~5–10 minutes (see
+[Rebuilding the Ghidra Database from Scratch](#rebuilding-the-ghidra-database-from-scratch)).
+Snapshots protect manual GUI edits (struct renames, custom comments) that
+automated passes do not recreate.
 
-## Поток работы
+## Ghidra Research Workflow
 
-Ниже — **Ghidra-исследование**, не основной путь получения игрового EXE.
-Текущий сборочный/массовый контур:
+The steps below describe **Ghidra reverse-engineering research**, not building
+the game executable. For Act 1 batch automation, see
 [decomp/docs/batch-automation.md](../decomp/docs/batch-automation.md).
-Ручное именование всех функций не является условием сборки.
 
-### Стандартный цикл: «понять подсистему X»
+### Standard Loop: "Understand Subsystem X"
 
-1. **Найти функции** — открой `derived/functions.md`, ищи по теме или по
-   bucket'у (`topology`, `path`, `state/machine`, …). Альтернативно
-   grep по `derived/named_functions.json`.
-2. **Понять зависимости** — для интересной функции глянь в
-   `derived/xrefs.json` чтобы увидеть callers/callees, прежде чем
-   тратить декомпиляцию.
-3. **Записать в request** — `C:\re\out\decompile_request.txt`, одно
-   имя на строку.
-4. **Запустить headless** — `tooling/run_decompile.bat`. Идёт против
-   `C:\re\projects_ro\`, не конфликтует с GUI.
-5. **Прочитать `C:\re\out\decomp\*.c`**.
-6. **Назвать новые функции** — добавить entry в `NameKnownAnonymous.py`.
-   Поля структур — в `TypeStructs.py`. Сигнатуры — `TypeRTLHelpers.py`.
-7. **Применить + переэкспортировать** — `tooling/apply_all.bat`. Это
-   обновит `derived/` (включая `functions.md` и `xrefs.json`) с
-   новыми именами.
-8. **Написать finding** — `findings/systems/<topic>.md` по шаблону из
-   `findings/meta/decompilation_handbook.md` §9. Сослаться на
-   `findings/meta/vtables.md` и `findings/meta/struct_layouts.md` при
-   новых открытиях по vtable/полям.
-9. **Закоммитить** — `git commit -m "topic: ..."`.
+1. **Locate functions** — open `archive/pre-decomp-research/derived/functions.md`
+   and search by topic or bucket (`topology`, `path`, `state/machine`, …), or
+   grep `derived/named_functions.json`.
+2. **Inspect dependencies** — check `derived/xrefs.json` to see callers/callees
+   before spending time on decompilation.
+3. **Write a request** — add one function name per line to
+   `<re-root>\out\decompile_request.txt`.
+4. **Run headless decompilation** — execute `tooling/run_decompile.bat` against
+   `<re-root>\projects_ro\` so it never conflicts with the GUI.
+5. **Read `<re-root>\out\decomp\*.c`**.
+6. **Name newly identified symbols** — add entries to `NameKnownAnonymous.py`,
+   struct fields to `TypeStructs.py`, and signatures to `TypeRTLHelpers.py`.
+7. **Apply and re-export** — run `tooling/apply_all.bat` to refresh `derived/`
+   (including `functions.md` and `xrefs.json`).
+8. **Write a finding** — add `findings/systems/<topic>.md` following the
+   template in `findings/meta/decompilation_handbook.md` §9, cross-referencing
+   `findings/meta/vtables.md` and `findings/meta/struct_layouts.md` for newly
+   discovered vtable slots or fields.
+9. **Commit** — `git commit -m "topic: ..."`.
 
-### Стандартная пересборка после правки `tooling/`
+### Standard Rebuild After Editing `tooling/`
 
-**Один шаг:**
+**Single step:**
 
 ```bash
-"C:/projects/other/cossacks-deep/tooling/apply_all.bat"
+"<repo-root>/archive/pre-decomp-research/tooling/apply_all.bat"
 ```
 
-Прогоняет все 8 шагов (NameKnown → TypeStructs → TypeRTLHelpers → все
-Export'ы + BuildFunctionIndex). ~2-3 минуты. Работает на `_ro` мирore,
-живой проект не трогает.
+Runs all 8 steps (`NameKnown` → `TypeStructs` → `TypeRTLHelpers` → all
+`Export*` scripts + `BuildFunctionIndex`) in ~2–3 minutes against the `_ro`
+mirror without touching the live project.
 
-> **Важное замечание.** `apply_all` обновляет **состояние Ghidra-проекта
-> и индексы в `derived/`**, но **не пересоздаёт `decompiled/*.c`**.
-> Эти .c-снимки — heavy artefact: они генерятся отдельным
-> `DecompileAll.py` (15-25 минут на 21 K функций). После крупных правок
-> типов/сигнатур (когда хочется увидеть как cleanup отразился на
-> читабельности кода в репо) — запускай явно:
+> **Important note:** `apply_all` updates the **Ghidra project state and
+> `derived/` indexes**, but **does not regenerate `decompiled/*.c`**. Those `.c`
+> dumps are heavy artifacts produced by running `DecompileAll.py` explicitly
+> (15–25 minutes across 21K functions):
 >
 > ```bash
-> "C:/re/ghidra/support/analyzeHeadless.bat" "C:/re/projects_ro" cossacks \
+> "<re-root>/ghidra/support/analyzeHeadless.bat" "<re-root>/projects_ro" cossacks \
 >   -process cossacks.exe -noanalysis \
->   -scriptPath "C:/projects/other/cossacks-deep/tooling" \
+>   -scriptPath "<repo-root>/archive/pre-decomp-research/tooling" \
 >   -postScript DecompileAll.py
 > ```
 >
-> Без этого `derived/field_offsets.md` и `derived/vtable_calls.md` будут
-> мерить stale snapshot, не текущее состояние.
+> Without re-running `DecompileAll.py`, `derived/field_offsets.md` and
+> `derived/vtable_calls.md` measure a stale snapshot rather than current types.
 
-Если перед apply нужно синкнуть live → `_ro` (например, ты делал
-ручные правки в GUI):
+If you need to sync live → `_ro` first (for example after manual GUI edits):
 
 ```bash
-"C:/projects/other/cossacks-deep/tooling/apply_all.bat" sync
+"<repo-root>/archive/pre-decomp-research/tooling/apply_all.bat" sync
 ```
 
-Это сначала robocopy'нет `C:\re\projects\` → `C:\re\projects_ro\`, а
-потом погонит обычный цикл. Требует чтобы Ghidra GUI был закрыт (lock
-проверяется автоматически).
+This robocopies `<re-root>\projects\` → `<re-root>\projects_ro\` before running
+the regular pass. Close the Ghidra GUI first (the lock is checked automatically).
 
-### Снапшот живого Ghidra-проекта
+### Snapshotting the Live Ghidra Project
 
-`tooling/snapshot_ghidra.bat` (закрыть GUI перед запуском). Создаёт
-`C:\re\snapshots\<datestamp>\` со всем содержимым `projects/`. Эти
-снапшоты вне репо.
+Close the Ghidra GUI and run `tooling/snapshot_ghidra.bat`. It writes a copy of
+`projects/` into `<re-root>\snapshots\<datestamp>\` outside the repository.
 
-## Восстановление Ghidra-базы с нуля
+## Rebuilding the Ghidra Database from Scratch
 
-Это восстановление исследовательской базы, **не сборка игры из исходников**.
-Для сборки переносимого EXE использовать `decomp/recovered/` и инструкции
-в [карте проекта](../PROJECT_LAYOUT.md).
+This reconstructs the exploratory Ghidra database — **not** the game binary. To
+build the standalone engine, see [BUILDING.md](BUILDING.md); for the Act 1
+mixed snapshot, see `decomp/recovered/` and
+[PROJECT_LAYOUT.md](../archive/act1-history/PROJECT_LAYOUT.md).
 
-Если потерян живой Ghidra-проект (`C:\re\projects\`) и снапшота нет.
-Закрыть Ghidra GUI, затем:
+If `<re-root>\projects\` is lost with no snapshot, close the Ghidra GUI and run:
 
-1. Создать пустой проект в `C:\re\projects\`, импортировать
-   `cossacks.exe`, auto-analyze (~3 мин — вручную через GUI или
-   `analyzeHeadless ... -import`).
-2. `tooling/AnnotateCossacksNative.py` (Pass 1) — labels на
-   signature-строки в .rdata.
-3. `tooling/AnnotateCossacksNativeP2.py` (Pass 2) — переименовывает
-   4854 / 4856 DWS native через xref-паттерн MOV ECX/EDX.
-4. `tooling/CleanupDWSNatives.py` — `__stdcall` + типы параметров + тип
-   возврата для DWS native.
-5. **`tooling/apply_all.bat`** — единым прогоном:
-   `NameKnownAnonymous → TypeStructs → TypeRTLHelpers → все Export*
-   → BuildFunctionIndex`. Все наши осмысленные имена + структуры +
-   индексы за один заход.
+1. Create an empty project in `<re-root>\projects\`, import `cossacks.exe`, and
+   run auto-analysis (~3 minutes via GUI or `analyzeHeadless ... -import`).
+2. `tooling/AnnotateCossacksNative.py` (Pass 1) — label signature strings in
+   `.rdata`.
+3. `tooling/AnnotateCossacksNativeP2.py` (Pass 2) — rename 4,854 / 4,856 DWS
+   native functions via the `MOV ECX/EDX` xref pattern.
+4. `tooling/CleanupDWSNatives.py` — apply `__stdcall`, parameter types, and
+   return types to DWS natives.
+5. **`tooling/apply_all.bat`** — single-pass execution of
+   `NameKnownAnonymous → TypeStructs → TypeRTLHelpers → all Export* → BuildFunctionIndex`
+   to restore all custom names, structs, and indexes.
 
-Полный цикл — ≈10 минут. Подробности и журнал — в `findings/meta/cleanup_log.md`.
+Total time: ~10 minutes. Details and pass history live in
+`archive/pre-decomp-research/findings/meta/cleanup_log.md`.
 
-## Quick-reference: «где это лежит?»
+## Quick Reference: "Where Does X Live?"
 
-| Нужно | Куда |
-|---|---|
-| Собрать текущий игровой EXE | `decomp/recovered/`; `python decomp/decomp.py mixed build --project recovered` |
-| Разобраться в ролях каталогов | [PROJECT_LAYOUT.md](../PROJECT_LAYOUT.md) |
-| Массово восстанавливать или модифицировать код | [decomp/docs/batch-automation.md](../decomp/docs/batch-automation.md) |
-| Имя функции по адресу | `derived/named_functions.json` (jq/grep) |
-| Все функции в bucket'е | `derived/functions.md` (browsable) |
-| Кто зовёт X / что X зовёт | `derived/xrefs.json` (по имени → callers/callees) |
-| Какие FUN_xxx стоит назвать дальше | `derived/anonymous_candidates.json` |
-| Layout структуры TXxx | `findings/meta/struct_layouts.md` |
-| Что значит `vmt[+0xNN]` | `findings/meta/vtables.md` |
-| Сама декомпиляция функции | `decompiled/<bucket>.c` (one-shot: `tooling/run_decompile.bat`) |
-| Полная картина подсистемы | `findings/systems/<topic>.md` |
+| Need | Location |
+| --- | --- |
+| Build standalone Win32/Win64 engine | `src/`; see [BUILDING.md](BUILDING.md) |
+| Rebuild frozen Act 1 mixed EXE | `decomp/recovered/`; `python decomp/decomp.py mixed build --project recovered` |
+| Understand directory roles | [PROJECT_LAYOUT.md](../archive/act1-history/PROJECT_LAYOUT.md) |
+| Act 1 batch recovery workflow | [decomp/docs/batch-automation.md](../decomp/docs/batch-automation.md) |
+| Function name by address | `archive/pre-decomp-research/derived/named_functions.json` (jq/grep) |
+| All functions in a bucket | `archive/pre-decomp-research/derived/functions.md` (browsable) |
+| Who calls X / what X calls | `archive/pre-decomp-research/derived/xrefs.json` (by name → callers/callees) |
+| Next `FUN_xxx` candidates to name | `archive/pre-decomp-research/derived/anonymous_candidates.json` |
+| Layout of struct `TXxx` | `archive/pre-decomp-research/findings/meta/struct_layouts.md` |
+| Meaning of `vmt[+0xNN]` | `archive/pre-decomp-research/findings/meta/vtables.md` |
+| Decompilation of a function | `archive/pre-decomp-research/decompiled/<bucket>.c` (one-shot: `tooling/run_decompile.bat`) |
+| Full subsystem analysis | `archive/pre-decomp-research/findings/systems/<topic>.md` |
 
-## Язык
+## Conventions
 
-Все документы — **на русском**. Технические термины (RTTI, vtable, RVA,
-LCG, xref) остаются как есть. Имена функций и адреса — латиницей и
-шестнадцатеричные. См. также `findings/meta/decompilation_handbook.md` про
-стиль и соглашения.
+Active repository documentation is maintained in **English**. Standard technical
+terms (`RTTI`, `vtable`, `RVA`, `LCG`, `xref`), function names, and hexadecimal
+addresses are preserved verbatim. Historical reverse-engineering notes under
+`archive/pre-decomp-research/findings/` remain preserved as originally written;
+see `findings/meta/decompilation_handbook.md` for their style conventions.

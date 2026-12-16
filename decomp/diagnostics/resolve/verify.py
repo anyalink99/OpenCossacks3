@@ -164,7 +164,7 @@ class OfflineResolution(unittest.TestCase):
 
     def test_display_newlines_and_byte_columns(self):
         for encoding in ('utf-8', 'cp1251'):
-            raw = 'first\r\nя x := y;\rfinal'.encode(encoding)
+            raw = 'first\r\n\u00a7 x := y;\rfinal'.encode(encoding)
             content = dict(content_b64=base64.b64encode(raw).decode(), sha256=wire.digest(raw), encoding=encoding)
             self.s['files'][0].update(content)
             self.s['merged'].update(content)
@@ -173,7 +173,7 @@ class OfflineResolution(unittest.TestCase):
             self.s['locations'][0].update(source_start=start, source_end=start+7)
             source = self.report()['frames'][0]['source']
             self.assertEqual(2, source['line'])
-            self.assertEqual(len('я '.encode(encoding)), source['byte_column'])
+            self.assertEqual(len('\u00a7 '.encode(encoding)), source['byte_column'])
             self.assertEqual('x := y;', source['excerpt'])
 
     def test_last_observed_is_separate_stale_and_thread_specific(self):

@@ -1,7 +1,7 @@
-# Инициализация Win32 atom в TNT
+# TNT Win32 Atom Initialization
 
-Установлены `InitAtomStrings_D6_D7_D9`, `InitAtomStrings` и `InitControls` на 253 уникальных байта. Свежий Delphi MAP, полный CFG, relocation и побайтовый replay проверены. Двенадцать байтов завершения `finally` подтверждены вне индекса. [Границы](forecast.json) · [Доказательства](proof.json)
+`InitAtomStrings_D6_D7_D9`, `InitAtomStrings`, and `InitControls` are installed totaling 253 unique bytes. Fresh Delphi MAP, full CFG, relocation, and byte-exact replay are verified. Twelve bytes of `finally` cleanup are verified outside the index. [Bounds](forecast.json) · [Proofs](proof.json)
 
-Процедуры формируют имена atom из идентификаторов процесса, потока и модуля контрола. Доказано, что обе строки записываются в те же ячейки, из которых их читает регистрация через `GlobalAddAtomA`. TNT сохраняет 16-битные значения atom и освобождает их при финализации.
+The procedures format atom names from the process, thread, and control module identifiers. Both strings are proven to be written to the exact cells read by `GlobalAddAtomA` registration. TNT stores the 16-bit atom values and releases them during finalization.
 
-После редактирования соберите [полный EXE](../../recovered/README.md) и проверьте регистрацию обоих atom, работу зависимых контролов и освобождение atom при выходе. Эти проверки ожидаются.
+After editing, build the [full EXE](../../recovered/README.md) and verify registration of both atoms, behavior of dependent controls, and atom cleanup on exit. These checks remain pending.

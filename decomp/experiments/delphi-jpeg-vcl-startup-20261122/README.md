@@ -1,7 +1,7 @@
-# Регистрация и снятие регистрации Delphi JPEG
+# Delphi JPEG Registration and Unregistration
 
-Из [редактируемого модуля JPEG](../../recovered/pascal-fast-script-98aa/jpeg.pas) установлено 211 уникальных байт вне исторического индекса. Инициализация вычисляет формат по глубине цвета устройства и регистрирует в `TPicture` расширения `jpeg` и `jpg`. Финализация снимает регистрацию класса `TJPEGImage`.
+Installed 211 unique bytes outside the historical index from [editable JPEG unit](../../recovered/pascal-fast-script-98aa/jpeg.pas). Initialization computes the format from device color depth and registers `jpeg` and `jpg` extensions with `TPicture`. Finalization unregisters `TJPEGImage`.
 
-[Доказательство](proof.json) фиксирует парные Delphi startup slots, именованные MAP-записи, исходное объявление `InitDefaults` и его подробные MAP-строки. Проверены классы `TJPEGImage` и `TPicture`, строковый ресурс JPEG, оба расширения, полный CFG, ABI и точный relocation replay. Источники строк и классов по-прежнему обслуживают прежние владельцы.
+[Proof](proof.json) pins paired Delphi startup slots, named MAP entries, original `InitDefaults` declaration, and its detailed MAP lines. Verified `TJPEGImage` and `TPicture` classes, JPEG string resource, both extensions, full CFG, ABI, and exact relocation replay. String and class sources remain managed by their existing owners.
 
-Для повторения запустите `verify.py` под активным guarded run с [двумя интервалами](cases.json). Правку проверяйте в отдельном клоне после обновления доказательства и [сборки смешанного EXE](../../recovered/README.md). В своём процессе откройте собственные JPEG с обоими расширениями и проверьте завершение. Правка исходника и выполнение в игре ожидаются.
+To reproduce, run `verify.py` under an active guarded run with the [two intervals](cases.json). Test edits in a separate clone after updating the proof and [building a mixed EXE](../../recovered/README.md), opening owned JPEG files with both extensions and checking shutdown. Source editing and in-game execution remain pending.

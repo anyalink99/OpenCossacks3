@@ -1,76 +1,76 @@
-# Запуск без Steam: 17 ноября 2026
+# Steam-Free Launch: November 17, 2026
 
-Пользователь разрешил запуск EXE/DLL на тестовом стенде из ванильной игры
-`C:\cos-united\rengame`, затем потребовал исключить Steam. Это заменяет прежнее
-ограничение static-only для этих испытаний. Установленная игра не изменялась.
+The user authorized launching the EXE/DLL in a testbed copied from the vanilla game
+`C:\cos-united\rengame`, and then required excluding Steam. This supersedes the earlier
+static-only restriction for these trials. The installed game was not modified.
 
-Текущий стенд: `.local/diagnostics-runtime-20261117/vanilla/cossacks.exe` и
-соседняя `c3diagnostics.dll`. Это полная отдельная копия 18 229 файлов, без
-ссылок на установленные assets, с отдельным профилем сохранений. Harness проверяет
-инвентарь перед запуском, не присоединяется к чужому процессу и останавливает
-только созданный PID. Никакие Steam-процессы пользователя не завершаются.
+Current testbed: `.local/diagnostics-runtime-20261117/vanilla/cossacks.exe` and the
+adjacent `c3diagnostics.dll`. This is a full standalone copy of 18,229 files with no
+links to installed assets and with a separate save profile. The harness validates the
+inventory before launch, never attaches to a foreign process, and terminates only the
+spawned PID. No user Steam processes are terminated.
 
-## Что отключено
+## What Is Disabled
 
-Обычная точка входа закреплённого EXE — RVA `0056C310` в `.bind`. При отсутствии
-Steam DLL и baseline, и первый диагностический кандидат завершались с кодом 53.
-Теперь bootstrap диагностики передаёт управление непосредственно Delphi entry
-RVA `004F1A08` (VA `008F1A08`). Адрес дополнительно подтверждён предоставленным
-`cossacks_mod.exe`; его изменения проверки второго экземпляра не заимствованы.
-Старые секции оригинального EXE, включая CODE, остаются побайтово неизменными.
+The normal entry point of the pinned EXE is RVA `0056C310` in `.bind`. Without Steam
+DLLs, both the baseline and the first diagnostic candidate exited with code 53.
+Diagnostic bootstrap now transfers control directly to Delphi entry RVA `004F1A08`
+(VA `008F1A08`). The address is additionally corroborated by the provided
+`cossacks_mod.exe`; its second-instance check edits were not borrowed. Original sections
+of the baseline EXE, including CODE, remain byte-for-byte unchanged.
 
-Из owned snapshot исключены `local/steamwrap.dll` и `local/steam_api.dll`;
-они сохранены вне дерева игры в `excluded-steam-libraries`. Это часть конфигурации
-стенда: сборка EXE сама не удаляет библиотеки из произвольного каталога. Экспортируемые
-скриптам Steam API не переписаны; отсутствие Steam гарантируется здесь сочетанием
-прямого старта движка и отсутствия этих DLL. Устанавливать Steam DLL обратно в этот
-стенд не следует.
+`local/steamwrap.dll` and `local/steam_api.dll` are excluded from the owned snapshot
+and moved outside the game tree into `excluded-steam-libraries`. This is part of the
+testbed configuration: the EXE build itself does not delete libraries from an arbitrary
+directory. Steam APIs exported to scripts were not rewritten; absence of Steam here is
+guaranteed by combining direct engine startup with the absence of those DLLs. Do not
+copy Steam DLLs back into this testbed.
 
-`build.py` по умолчанию собирает именно этот вариант в
-`.local/diagnostics-native/no-steam/`. `--with-steam-startup` оставлен только для
-явного исторического сравнения. EXE требует соседнюю диагностическую DLL.
+`build.py` builds this variant by default into `.local/diagnostics-native/no-steam/`.
+`--with-steam-startup` is retained solely for explicit historical comparison. The EXE
+requires the adjacent diagnostic DLL.
 
-## Наблюдения и границы проверки
+## Observations and Verification Boundaries
 
-Три ограниченных запуска с прямым entry прошли без прежнего exit 53. Во всех
-загружена `c3diagnostics.dll`, созданы окна движка и началась настоящая компиляция;
-Steam-модулей в снимках процесса нет. Второй запуск длился 50 секунд и был
-остановлен harness, а не аварией игры. Его exit 1 после принудительной остановки
-не является результатом самостоятельного завершения.
+Three bounded launches with the direct entry passed without the previous exit 53. In
+all runs `c3diagnostics.dll` loaded, engine windows were created, and real compilation
+started; no Steam modules appeared in process snapshots. The second run lasted 50
+seconds and was stopped by the harness rather than by a game crash. Its exit code 1
+after forced termination is not a self-termination result.
 
-Избыточный `FILE_FLAG_WRITE_THROUGH` снят с журнала наблюдений; отдельный flush-поток
-сохранён. Журнал второго запуска: 229 817 978 байт, 1 241 937 полных записей с проверенными
-CRC, 0 partial observations, 0 зарегистрированных hardware faults. Незавершённый
-хвост записи соответствует остановке работающего процесса. Потерю хвоста декодер
-обрабатывает консервативно, не выдавая достоверную строку для неполного архива.
+Redundant `FILE_FLAG_WRITE_THROUGH` was removed from the observation journal while
+keeping the separate flush thread. Journal of the second run: 229,817,978 bytes,
+1,241,937 complete records with verified CRCs, 0 partial observations, 0 recorded
+hardware faults. The incomplete trailing record matches stopping a running process. The
+decoder handles a truncated tail conservatively rather than reporting a reliable line
+for an incomplete archive.
 
-Пользователь предположил, что ноутбуку нужно больше времени. **Третий запуск
-продлён до 300 секунд: видимое TMainForm появилось на 142,05 секунде** и оставалось
-открытым до плановой остановки. Сохранены 42 входа и 42 выхода компилятора,
-42 relocation snapshots. Полный журнал — 645 253 587 байт / 4 732 971 запись;
-CRC проверены, partial/dropped/journal_failed/hardware faults — 0,
-незавершённого хвоста нет. Лимит 1 GiB не достигнут.
+The user suspected the laptop needed more time. **The third run was extended to 300
+seconds: a visible TMainForm appeared at 142.05 seconds** and remained open until
+scheduled shutdown. 42 compiler entries, 42 exits, and 42 relocation snapshots were
+saved. Full journal: 645,253,587 bytes / 4,732,971 records; CRCs verified,
+partial/dropped/journal_failed/hardware faults = 0, no truncated tail. The 1 GiB limit
+was not reached.
 
-Короткое ожидание действительно было недостаточным. Доля задержки от самого
-ноутбука и от диагностики пока не измерена сравнительным тестом. **Содержимое
-меню визуально не подтверждено**: снимок не получен (Pillow отсутствует,
-последующая Win32-проверка владения окном не прошла, захват отменён).
-Игровой сценарий, контролируемая ошибка скрипта и правильная строка реального
-исключения остаются pending. Следующий шаг — разбор полного журнала и управляемый
-script fault, затем сокращение стоимости hooks и размера отчёта без потери
-provenance. Бесконечных повторов модальных ошибок не было.
+The short timeout was indeed insufficient. The share of delay attributable to the laptop
+versus diagnostics has not yet been measured by a comparative test. **Menu contents were
+not visually confirmed**: no screenshot was captured (Pillow missing, and a subsequent
+Win32 window-ownership check failed, cancelling capture). Gameplay scenario, controlled
+script error, and exact line of a real exception remain pending. Next step: parse the
+full journal and test a controlled script fault, then reduce hook overhead and report
+size without losing provenance. There were no infinite modal error loops.
 
-Краткие наблюдения: `runtime-evidence/no-steam-initial.json` и
-`runtime-evidence/no-steam-buffered.json`, `runtime-evidence/no-steam-300s.json`.
-Полные журналы и сведения об окнах остаются
-в `.local/diagnostics-runtime-20261117/`; их хеши и хеши EXE/DLL сохранены в evidence.
-Это свидетельство локального испытания, а не переносимый native proof.
-13 host/static-тестов `verify.py` прошли; аудит скомпилированного callback также
-прошёл. Исторические frozen static-отчёты рядом не переписаны.
+Summary observations: `runtime-evidence/no-steam-initial.json`,
+`runtime-evidence/no-steam-buffered.json`, and `runtime-evidence/no-steam-300s.json`.
+Full journals and window details remain in `.local/diagnostics-runtime-20261117/`; their
+hashes and the EXE/DLL hashes are saved in evidence. This is local trial evidence, not a
+portable native proof. All 13 host/static tests of `verify.py` passed; the compiled
+callback audit also passed. Historical frozen static reports alongside were not
+rewritten.
 
-## Воспроизведение
+## Reproduction
 
-После получения claim C и настройки toolchain, из корня репозитория:
+After acquiring claim C and configuring the toolchain, from the repository root:
 
 ```powershell
 & .local/recovery-venv/Scripts/python.exe tools/diagnostics_workflow.py run C -- python decomp/diagnostics/native/build.py
@@ -78,7 +78,7 @@ provenance. Бесконечных повторов модальных ошиб�
 & .local/recovery-venv/Scripts/python.exe decomp/diagnostics/native/verify.py
 ```
 
-Для нового стенда (prepare/profile/no-steam однократно, существующий стенд не стирать):
+For a fresh testbed (`prepare`/`profile`/`no-steam` once; do not wipe an existing testbed):
 
 ```powershell
 & .local/recovery-venv/Scripts/python.exe tools/diagnostics_workflow.py run C -- python decomp/diagnostics/native/runtime_test.py prepare
@@ -87,10 +87,10 @@ provenance. Бесконечных повторов модальных ошиб�
 & .local/recovery-venv/Scripts/python.exe tools/diagnostics_workflow.py run C -- python decomp/diagnostics/native/runtime_test.py startup --seconds 300
 ```
 
-После пересборки на существующем стенде выбрать `runtime_test.py diagnostic-no-steam`
-перед startup. `profile` копирует только hardware.info в новый профиль; существующий
-профиль игры не меняется. Имена/пути выходного стенда закреплены в этом эксперименте.
-На другом ПК источник можно указать через `prepare --source PATH`; SHA-256
-исходного EXE проверяется.
-Pascal map предыдущего static checkpoint не включена автоматически в новый build
-report; для её использования нужен явный связанный хеш карты в этом отчёте.
+After rebuilding on an existing testbed, run `runtime_test.py diagnostic-no-steam`
+before `startup`. `profile` copies only `hardware.info` into a fresh profile; the
+existing game profile is untouched. Testbed output names/paths are pinned in this
+experiment. On another PC, the source can be specified via `prepare --source PATH`; the
+source EXE SHA-256 is verified. The Pascal map from the previous static checkpoint is
+not automatically included in the new build report; using it requires an explicit linked
+map hash in that report.

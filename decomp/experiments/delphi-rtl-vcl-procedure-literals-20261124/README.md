@@ -1,7 +1,7 @@
-# Литералы RTL и VCL
+# RTL and VCL Literals
 
-В основную сборку подключены 15 деклараций данных Delphi 7, всего 210 уникальных байт. Они включают пустой `set of Char` из `InitSysLocale`, строку точки из `ExceptionErrorMessage`, два имени класса окон и 11 полных неизменяемых AnsiString из `Dialogs.ButtonNames`. Размеры включают заголовки AnsiString и нулевые терминаторы. Выравнивание между строками исключено из зачёта.
+15 Delphi 7 data declarations totaling 210 unique bytes are wired into the main build. They include an empty `set of Char` from `InitSysLocale`, the period string from `ExceptionErrorMessage`, two window class names, and 11 complete immutable AnsiStrings from `Dialogs.ButtonNames`. Sizes include AnsiString headers and null terminators; inter-string padding is excluded from credit.
 
-Адреса установлены по свежим Delphi MAP, полному replay двух Pascal-тел и уже доказанным указателям начального состояния VCL. Основной смешанный сборщик порождает значения из типизированных полей манифеста. Проверка инвертирует эти 210 байт в отдельном шаблоне и собирает затронутые секции в контрольном и рабочем вариантах. Рабочий вариант восстанавливает точный образ, контрольный сохраняет подмену.
+Addresses are established from fresh Delphi MAPs, full replay of two Pascal bodies, and previously proven VCL initial-state pointers. The main mixed builder emits values from typed manifest fields. Verification inverts those 210 bytes in an isolated template and builds affected sections in control and working modes: the working mode restores the exact image while the control preserves the tamper.
 
-`proof.json` связывает каждое поле с исходником Pascal и физическим интервалом. Поддерживаемые изменения сохраняют размер поля. Проверка поведения после редактирования остаётся pending.
+`proof.json` links each field to its Pascal source and physical interval. Supported edits preserve field size. Post-edit behavioral verification remains pending.

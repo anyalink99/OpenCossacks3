@@ -1,45 +1,45 @@
-# Ресурсная секция Cossacks 3
+# Cossacks 3 Resource Section
 
-Из оставшихся 68 479 байт местная сборка воспроизводит из редактируемых ресурсов 68 463. В секции размером 128 000 байт из исходников собирается 127 984 (99,9875%). Файловый интервал `[0x549500, 0x549510)` по-прежнему предоставляет `opaque.bin`. Исходные 59 521 байт форм и строк сохраняют своих прежних владельцев.
+Out of the remaining 68,479 bytes, the local build reproduces 68,463 from editable resources. Across the 128,000-byte section, 127,984 bytes (99.9875%) are built from source. File interval `[0x549500, 0x549510)` is still supplied by `opaque.bin`. The original 59,521 bytes of forms and strings retain their prior owners.
 
-| Содержимое новой партии | Байт |
+| Contents of this batch | Bytes |
 |---|---:|
-| Цветные изображения и маски двух списков изображений Delphi | 29 910 |
-| Основной значок | 16 936 |
-| PACKAGEINFO, список 471 модуля с флагами и хешами поиска | 6 628 |
-| 15 растровых ресурсов | 6 300 |
-| Каталоги PE, имена ресурсов и межресурсное выравнивание | 4 741 |
-| 7 курсоров | 2 156 |
-| Зарезервированные нули в 27 строковых таблицах | 866 |
-| Информация о версии | 684 |
-| Группы курсоров и значка | 160 |
-| Диалог | 82 |
-| **Итого** | **68 463** |
+| Color images and masks of two Delphi image lists | 29,910 |
+| Main icon | 16,936 |
+| `PACKAGEINFO`, list of 471 units with flags and lookup hashes | 6,628 |
+| 15 bitmap resources | 6,300 |
+| PE directories, resource names, and inter-resource alignment | 4,741 |
+| 7 cursors | 2,156 |
+| Reserved zeros in 27 string tables | 866 |
+| Version info | 684 |
+| Cursor and icon groups | 160 |
+| Dialog | 82 |
+| **Total** | **68,463** |
 
-[Редактируемые ресурсы](../../recovered/source-resource-section/) содержат 35 PNG и четыре описания JSON. Изображения реконструированы по пикселям исходного EXE. Для индексированных изображений сохранены палитры, для курсоров и значка отдельно редактируются форма прозрачности и цвет. В двух списках изображений форм исходный зарезервированный альфа-канал нулевой, поэтому цвет в рабочем PNG показан непрозрачным, а видимость задаёт отдельная маска. Каталог PE строится по идентификаторам, размерам и языкам ресурсов. Поля VERSIONINFO, диалога, информации о модулях, координаты горячих точек и размеры ячеек доступны в JSON. Метаданные PACKAGEINFO описывают загруженные units и не добавляют исходного кода этих модулей.
+[Editable resources](../../recovered/source-resource-section/) consist of 35 PNGs and four JSON descriptors. Images were reconstructed from original EXE pixels. Indexed images preserve palettes; cursors and the icon allow editing transparency mask and color separately. In the two form image lists, the original reserved alpha channel is zero, so color is rendered opaque in the working PNG while visibility comes from a separate mask. The PE directory is generated from resource IDs, sizes, and languages. `VERSIONINFO`, dialog, unit metadata, hotspot coordinates, and cell dimensions are editable in JSON. `PACKAGEINFO` metadata describes loaded units and does not contribute unit source code.
 
-## Проверка шаблона
+## Template Verification
 
-`verify.py` заново генерирует 41 новый вход NASM без чтения байтов эталона генератором. Предыдущие 43 блока остаются входами обычной сборки. Три проверки проходят через штатную команду `decomp.py mixed build` в отдельном каталоге.
+`verify.py` regenerates 41 new NASM inputs without the generator reading reference-binary bytes. The previous 43 blocks remain standard build inputs. Three checks run via standard `decomp.py mixed build` in a separate directory:
 
-1. После инверсии всей секции в копии настоящего `opaque.bin` получено ровно 16 отличий. Все они совпали с диапазоном DVCLAL.
-2. При восстановлении только этих 16 байт в испорченном шаблоне строгая проверка воспроизвела исходную секцию. Когда байты вне секции предоставил эталон, получено полное побайтовое совпадение файла размером 5 768 048 байт.
-3. Изменение красного канала верхнего левого пикселя `icon-1.png` дошло до собранного EXE и изменило только байт по файловому смещению `0x544452`.
+1. Inverting the entire section in a copy of real `opaque.bin` yields exactly 16 differences, all matching the `DVCLAL` range.
+2. Restoring only those 16 bytes in the corrupted template reproduces the original section under strict checks; with bytes outside the section supplied by the reference binary, the full 5,768,048-byte file matches byte-for-byte.
+3. Editing the red channel of the top-left pixel in `icon-1.png` propagates to the built EXE and alters only the byte at file offset `0x544452`.
 
-Под общим адресным claim проверку можно повторить командой `python decomp/experiments/resource-section-20261122/verify.py`. Первичное извлечение из EXE нужно только для документирования происхождения материалов. `import_resources.py DEST` предназначен для нового каталога. Повторная сборка использует сохранённые исходники.
+Under a shared address claim, reproduce with `python decomp/experiments/resource-section-20261122/verify.py`. Initial EXE extraction exists solely to document provenance; `import_resources.py DEST` targets a fresh directory, while rebuilds use the saved sources.
 
-## Как внести правку
+## How to Make an Edit
 
-Скопируйте каталог `decomp/recovered/source-resource-section` в эксперимент. Например, измените пиксель `icon-1.png`, сохранив размеры и формат RGBA, затем выполните:
+Copy `decomp/recovered/source-resource-section` into an experiment directory. For example, edit a pixel in `icon-1.png` while preserving dimensions and RGBA format, then run:
 
 ```powershell
 python decomp/experiments/resource-section-20261122/verify.py --source .local/my-artwork --emit-asm .local/my-resource-asm
 ```
 
-Выходной каталог должен быть новым. Генератор принимает PNG без чересстрочной развёртки с сохранением типа пикселей, палитры и размеров ресурса. Для изменения картинки с маской можно работать с двумя PNG отдельно. В экспериментальной копии проекта установите полученные одноимённые файлы в `asm` и соберите проект штатным `mixed build --allow-changes`. Проверка фиксирует расположение ресурсов в этом EXE. Перемещение ресурсов и смена размеров потребуют обновления размещения и доказательств. Пробная правка проверена в собранном файле, запуск игры и общий canonical checkpoint не проводились.
+The output directory must be new. The generator accepts non-interlaced PNGs preserving pixel type, palette, and resource dimensions. Masked images can be edited via their two PNGs independently. In an experimental project copy, install the generated files into `asm` and build with standard `mixed build --allow-changes`. Verification pins resource layout in this EXE; moving or resizing resources requires updating placement and proofs. The trial edit was verified in the built file; game launch and full canonical checkpoint were not run.
 
-## Почему остались 16 байт
+## Why 16 Bytes Remain
 
-`RT_RCDATA / DVCLAL / 0`, VA `0x00958300`. RTL получает этот служебный ресурс по имени. Закреплённый Delphi 7 создал 16-байтовый DVCLAL в трёх свежих программах — пустой, с SysUtils и с Forms. Ни один результат не совпал с записью игры. Для этих байтов пока неизвестен воспроизводимый исходный вход оригинальной сборки. В проверяемой сборке их по-прежнему предоставляет шаблон.
+`RT_RCDATA / DVCLAL / 0`, VA `0x00958300`. The RTL loads this internal resource by name. Pinned Delphi 7 emitted a 16-byte `DVCLAL` in three fresh programs—empty, with `SysUtils`, and with `Forms`—none matching the game's bytes. No reproducible source input for the original build's bytes is currently known, so the template continues to supply them.
 
-[Точный набор интервалов, исходники, пробы компилятора и результаты подмены](proof.json) · [Чтение DVCLAL в RTL](../../reference/delphi7/Source/Rtl/Sys/SysUtils.pas#L15740)
+[Exact intervals, sources, compiler probes, and substitution results](proof.json) · [RTL DVCLAL read](../../reference/delphi7/Source/Rtl/Sys/SysUtils.pas#L15740)

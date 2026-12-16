@@ -1,7 +1,7 @@
-# Запись графики в файл VCL
+# VCL Graphic File Saving
 
-Установлен `TGraphic.SaveToFile` на 86 уникальных байтов. Свежий Delphi MAP, полный CFG, relocation и побайтовый replay проверены. [Границы](forecast.json) · [Доказательства](proof.json)
+`TGraphic.SaveToFile` totaling 86 unique bytes is installed. Fresh Delphi MAP, full CFG, relocations, and byte-for-byte replay are verified. [Bounds](forecast.json) · [Proof](proof.json)
 
-Метод владеет созданным `TFileStream` и освобождает его через `finally`. Формат определяет виртуальный `SaveToStream`. Проверена граница конструктора с параметром `Mode` и передачей нулевых прав Windows следующей перегрузке. Код конструктора остаётся в исходном EXE.
+The method owns the created `TFileStream` and frees it via `finally`. The format is determined by virtual `SaveToStream`. The constructor boundary with the `Mode` parameter and passing zero Windows rights to the next overload is verified. The constructor code remains in the original EXE.
 
-После редактирования соберите [полный EXE](../../recovered/README.md). Проверьте запись в новый тестовый файл, ошибку открытия и освобождение потока при исключении внутри сериализации. Эти проверки ожидаются.
+After editing, build the [full EXE](../../recovered/README.md). Test writing to a new test file, open errors, and stream release on an exception inside serialization. These checks are pending.

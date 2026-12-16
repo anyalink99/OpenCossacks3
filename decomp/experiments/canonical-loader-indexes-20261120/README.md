@@ -1,27 +1,27 @@
-# Индекс PE и поиск владельца символа MAP в штатном сборщике
+# PE Index and MAP Symbol Owner Lookup in the Standard Builder
 
-База сравнения — `36df07bf`. Канонический сборщик использует проверенный индекс `HIGHLOW` при промахе кэша одного PE. Для других раскладок используется общий загрузчик. Прямой доступ к исходной таблице релокаций остаётся доступен по запросу. Оба файла реализации входят в контекст дискового кэша.
+Comparison base: `36df07bf`. The canonical builder uses a verified `HIGHLOW` index on a single-PE cache miss. A general loader is used for other layouts. Direct access to the raw relocation table remains available on demand. Both implementation files are included in the disk cache context.
 
-MAP сортирует границы вкладов модулей и обходит их вместе с символами по адресу. Активные вклады одного владельца учитываются с кратностью. При нескольких различных владельцах символ остаётся неоднозначным. Правые границы полуоткрытые, код и данные обрабатываются отдельно. Формирование имени, квалификация, выбор доказанного адреса и проверка перегрузок сохраняют прежние правила.
+MAP sorts module contribution boundaries and sweeps them together with symbols by address. Active contributions of the same owner are counted with multiplicity. With multiple distinct owners, the symbol remains ambiguous. Right bounds are half-open, and code and data are handled separately. Name formatting, qualification, proven-address selection, and overload checking keep their prior rules.
 
-## Вклад изменений
+## Contribution of Changes
 
-По три прогона каждого режима, порядок чередуется. Во всех режимах включён кэш одного PE, получивший 120 попаданий из 492. Медианы:
+Three runs per mode in interleaved order. All modes enable the single-PE cache, achieving 120 hits out of 492. Medians:
 
-| Вариант | Весь архивный прогон | Загрузка PE | Индекс MAP | Пиковый рабочий набор |
+| Variant | Full archive run | PE load | MAP index | Peak working set |
 | --- | ---: | ---: | ---: | ---: |
-| База | 22,46 с | 17,33 с | 4,48 с | 139,06 МиБ |
-| Только быстрый PE | 6,68 с | 1,91 с | 4,15 с | 102,72 МиБ |
-| Только владельцы MAP | 21,23 с | 17,36 с | 3,11 с | 142,28 МиБ |
-| Оба изменения | **4,96 с** | 1,91 с | 2,37 с | **107,25 МиБ** |
+| Base | 22.46 s | 17.33 s | 4.48 s | 139.06 MiB |
+| Fast PE only | 6.68 s | 1.91 s | 4.15 s | 102.72 MiB |
+| MAP owners only | 21.23 s | 17.36 s | 3.11 s | 142.28 MiB |
+| Both changes | **4.96 s** | 1.91 s | 2.37 s | **107.25 MiB** |
 
-Весь прогон сократился на 17,50 с (77,9%). При прежнем MAP быстрый PE дал 15,78 с. С уже включённым быстрым PE индекс MAP дал ещё 1,72 с. При изолированной замене MAP сокращение медианы всего прогона составило 1,23 с. Замер включает чтение сохранённых DLL/MAP и привязки; полное время канонической сборки здесь не измерялось. [Все 12 прогонов](results.json)
+The full run dropped by 17.50 s (77.9%). With the old MAP, fast PE saved 15.78 s. With fast PE already enabled, the MAP index saved another 1.72 s. Replacing MAP alone reduced the full-run median by 1.23 s. The measurement covers reading saved DLL/MAP files and bindings; full canonical build wall time was not measured here. [All 12 runs](results.json)
 
-## Сверка
+## Verification
 
-- Совпали все 12 537 решений по адресу и байтам, включая 11 479 привязок MAP. Для 11 902 тел также проверили закреплённый отпечаток компилированного тела.
-- Для 294 уникальных PE совпали секции, импорт, экспорт, адреса и типы релокаций. На восьми образах отдельно сверили лениво запрошенную исходную таблицу релокаций. Контроли проверяют неверный размер блока, изменение адреса и общий путь для другого типа.
-- Для 269 уникальных пар DLL/MAP обе реализации выдали **331 371 одинаковую запись** в том же порядке. Отдельные тесты проверяют повторные вклады одного владельца, пересечение разных владельцев, смену владельца на границе, пустой вклад, повреждённый размер и независимые сегменты.
-- На прежнем архивном пути совпали полные результаты по 17 телам и восемь контролей подмены общей привязки.
+- All 12,537 decisions matched on address and bytes, including 11,479 MAP bindings. For 11,902 bodies, the pinned compiled-body fingerprint was also checked.
+- Across 294 unique PEs, sections, imports, exports, relocation addresses, and relocation types all matched. On eight images, the lazily queried raw relocation table was separately checked. Controls test an invalid block size, shifted address, and fallback path for another relocation type.
+- Across 269 unique DLL/MAP pairs, both implementations emitted **331,371 identical records** in the same order. Separate tests verify repeated contributions from one owner, overlapping distinct owners, owner transitions at boundaries, empty contributions, corrupted sizes, and independent segments.
+- On the legacy archive path, full results matched across 17 bodies and eight shared-binding swap controls.
 
-Для повторения используйте `benchmark.py ARTIFACTS OUT` под рабочим claim. `ARTIFACTS` — каталог сохранённого прогона `canonical-pe-cache-20261120/verify_archive.py`. Сборщик использует оба индекса по умолчанию.
+To reproduce, run `benchmark.py ARTIFACTS OUT` under an active claim. `ARTIFACTS` is the directory of a saved `canonical-pe-cache-20261120/verify_archive.py` run. The builder uses both indexes by default.

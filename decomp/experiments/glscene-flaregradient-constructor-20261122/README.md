@@ -1,20 +1,7 @@
-# Конструктор TGLFlareGradient
+# TGLFlareGradient Constructor
 
-В основной проект подключено 87 байт за пределами замороженного индекса
-`GLLensFlare.TGLFlareGradient.Create(AOwner: TPersistent)`. Конструктор передаёт
-базовому объекту ссылку на `AOwner` и создаёт два принадлежащих градиенту
-экземпляра `TGLColor`. Освобождение цветов остаётся в существующем деструкторе.
+87 bytes outside the frozen index for `GLLensFlare.TGLFlareGradient.Create(AOwner: TPersistent)` have been integrated into the main project. The constructor forwards `AOwner` to the base object and instantiates two owned `TGLColor` instances. Color cleanup remains in the existing destructor.
 
-Свежий DLL-носитель подтвердил оба вызова `TGLColor.Create` и вызов
-`TGLUpdateAbleObject.Create` по уже принятым телам. Для `TGLColor.Create`
-проверка использует объявленный 16-байтный `GLTexture.clrBlack` и принятое
-соответствие `TGLColor.Initialize` из того же профиля компиляции. Привязки
-используют существующие адреса GLScene. Доказательство фиксирует привязку
-к исходным строкам в MAP, слот VMT, полный CFG, ABI и точный replay конструктора.
+A fresh DLL carrier confirmed both `TGLColor.Create` calls and the `TGLUpdateAbleObject.Create` call against already accepted bodies. For `TGLColor.Create`, verification uses the declared 16-byte `GLTexture.clrBlack` and the accepted `TGLColor.Initialize` match from the same compiler profile. Bindings use existing GLScene addresses. The proof records MAP source-line bindings, the VMT slot, full CFG, ABI, and exact constructor replay.
 
-`python decomp/experiments/glscene-flaregradient-constructor-20261122/verify.py`
-воспроизводит проверку. Правка начинается в
-[GLLensFlare.pas](../../recovered/pascal-fast-lens-137/GLLensFlare.pas).
-После обновления доказательства используйте `python decomp/decomp.py mixed build`.
-Затем проверьте создание, начальные цвета и освобождение градиента.
-Пробная правка через полный EXE и проверка поведения ожидаются.
+`python decomp/experiments/glscene-flaregradient-constructor-20261122/verify.py` reproduces verification. Edits start in [GLLensFlare.pas](../../recovered/pascal-fast-lens-137/GLLensFlare.pas). After updating the proof, run `python decomp/decomp.py mixed build`, then test gradient creation, initial colors, and destruction. Trial editing through the full EXE and behavioral verification remain pending.

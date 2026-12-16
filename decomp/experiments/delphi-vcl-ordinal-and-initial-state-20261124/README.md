@@ -1,7 +1,7 @@
-# Начальные поля и порядковые таблицы Delphi
+# Delphi Initial Fields and Ordinal Tables
 
-В основную сборку подключены 24 области на 112 уникальных байт. Это начальные поля классов и VCL, таблицы флагов рисования и окон, варианты кнопок и две таблицы разреженного массива Grids. Адреса занятых областей исключены на этапе claims. Восемь байт `ComCtrls.DownMessage` уже порождает существующая сборка.
+24 regions totaling 112 unique bytes have been integrated into the main build. They cover class and VCL initial fields, drawing and window flag tables, button variants, and two sparse-array tables from `Grids`. Occupied address ranges were excluded at the claims stage. Eight bytes of `ComCtrls.DownMessage` are already emitted by the existing build.
 
-Для каждой области `verify.py` свежо компилирует нужный Pascal-проект, проверяет декларацию, байты данных и MAP. Независимый адрес закрепляет операнд из принятой процедуры, сопоставленный с полным хешем её тела. Инверсия 112 байт в отдельном `opaque.bin` проверяет обычный маршрут смешанной сборки. Канонический инвентарь сохраняет прошлые записи и учитывает новые диапазоны один раз.
+For each region, `verify.py` compiles the corresponding Pascal project fresh and verifies the declaration, data bytes, and MAP. An independent address is anchored by an operand from an accepted procedure matched against its full body hash. Inverting all 112 bytes in a separate `opaque.bin` validates the standard mixed-build path. The canonical inventory preserves previous entries and counts the new ranges once.
 
-Связь полей с Pascal-файлами указана в `proof.json`. Поведенческая проверка после изменения значений остаётся pending.
+The mapping of fields to Pascal files is recorded in `proof.json`. Behavioral verification after changing values remains pending.

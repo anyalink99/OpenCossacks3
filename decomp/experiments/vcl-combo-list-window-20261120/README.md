@@ -1,7 +1,7 @@
-# Оконные обработчики VCL для списков и комбинированных полей
+# VCL ListBox and ComboBox Window Procedures
 
-Установлены пять тел на 1 006 уникальных байт, из них 1 000 вне исторического индекса. Свежий Delphi MAP, полный CFG и relocation replay подтверждают исходники и границы. [Границы](forecast.json) · [Доказательства](proof.json)
+Five bodies totaling 1,006 unique bytes are installed, including 1,000 outside the historical index. Fresh Delphi MAP, full CFG, and relocation replay confirm sources and boundaries. [Bounds](forecast.json) · [Proofs](proof.json)
 
-Партия содержит обработку WM_PAINT, параметры создания окна и выбор класса списка элементов TCustomComboBox, оконный callback поля ввода TCustomCombo и передачу мыши стандартному списку в TCustomListBox.WndProc с учётом csLButtonDown. Обработчики работают с существующими полями и canvas контролов. Связанные Win32-вызовы, базовые оконные обработчики и остальные методы сохраняют привязки к базовому образу.
+The batch contains WM_PAINT handling, window creation parameters and item-list class selection for TCustomComboBox, the edit-box window callback for TCustomCombo, and forwarding mouse messages to the standard listbox in TCustomListBox.WndProc respecting csLButtonDown. Handlers operate on existing control fields and canvases. Associated Win32 calls, base window handlers, and other methods remain bound to the base image.
 
-После правки соберите [полный EXE](../../recovered/README.md) и проверьте отрисовку, обработку мыши в списке и передачу оконных сообщений полю ввода. Проверки редактирования и выполнения ожидаются.
+After editing, build the [full EXE](../../recovered/README.md) and test painting, mouse handling in listboxes, and forwarding window messages to the edit control. Source-edit and runtime verification remain pending.

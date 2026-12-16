@@ -1,108 +1,108 @@
-# Ghidra RPC → Pascal: 40 функций на 100–500 байт
+# Ghidra RPC → Pascal: 40 Functions of 100–500 Bytes
 
-11 октября 2026 года проведён второй эксперимент: **13 из 40 функций (32,5%) прошли строгое сравнение полного тела после компиляции Pascal**. Совместная пересборка повторила 13/13; три намеренно неправильных кандидата отклонены. Первый проход дал 6 совпадений, второй добавил 5, третий — ещё 2.
+On October 11, 2026, a second experiment was run: **13 of 40 functions (32.5%) passed strict full-body comparison after Pascal compilation**. Combined rebuilding repeated 13/13; three intentionally broken candidates were rejected. Pass 1 produced 6 matches, pass 2 added 5, and pass 3 added 2 more.
 
-| Группа | Выбрано | Принято |
+| Group | Selected | Accepted |
 |---|---:|---:|
-| Без ветвлений и вызовов | 4 | 2 |
-| Ветвления | 11 | 4 |
-| Циклы без вызовов | 10 | 0 |
-| Прямые вызовы, в том числе внутри циклов | 15 | 7 |
-| Всего | 40 | 13 |
+| No branches or calls | 4 | 2 |
+| Branches | 11 | 4 |
+| Loops without calls | 10 | 0 |
+| Direct calls, including inside loops | 15 | 7 |
+| Total | 40 | 13 |
 
-Выбрано **9220 байт**, принято **2714 байт (29,4%)**. Фактические размеры выборки — 102–484 байта, принятых тел — 103–432 байта.
+**9,220 bytes** were selected and **2,714 bytes (29.4%)** accepted. Actual sample sizes ranged from 102 to 484 bytes; accepted bodies ranged from 103 to 432 bytes.
 
-| Размер | Выбрано | Принято |
+| Size | Selected | Accepted |
 |---|---:|---:|
-| 100–199 байт | 20 | 8 |
-| 200–349 байт | 12 | 2 |
-| 350–500 байт | 8 | 3 |
+| 100–199 bytes | 20 | 8 |
+| 200–349 bytes | 12 | 2 |
+| 350–500 bytes | 8 | 3 |
 
-По сравнению с предыдущим пилотом результат снизился с 36/40 до 13/40. Там функции занимали 8–22 байта, здесь встречаются длинные последовательности операций, несколько зависимостей и вложенные циклы. Это разные выборки; разница не измеряет изменение качества инструмента или коэффициент ускорения.
+Compared to the earlier pilot, the pass rate dropped from 36/40 to 13/40. Those functions were 8–22 bytes, whereas these feature long operation sequences, multiple dependencies, and nested loops. These are different samples; the difference does not measure tool quality drift or speedup.
 
-## Выборка и условия приёмки
+## Selection and Acceptance Criteria
 
-`selection.json` зафиксирован **до получения результатов**. Выбор не заменяли после отказов. Использованы фиксированные квоты по размеру и форме управления; внутри каждой квоты — порядок SHA256 от постоянного seed и адреса, по одной нормализованной форме инструкций. Уже восстановленные в baseline тела исключены.
+`selection.json` was frozen **before seeing any results**. Failed selections were never replaced. Fixed quotas were applied by size and control-flow shape; within each quota, candidates were ordered by SHA-256 of a fixed seed and address, taking one per normalized instruction shape. Bodies already recovered in the baseline were excluded.
 
-Выборка ограничена замкнутыми статическими CFG без x87, SEH, косвенных переходов/вызовов, многокусковых тел и ссылок на данные образа. Это проверка осуществимости на ограниченном подмножестве. Она не представляет всю игру. Выборка взята из Delphi EXE, но язык и компилятор каждой отдельной функции не установлены: в образе могут присутствовать нативные библиотеки другого происхождения.
+The sample is restricted to closed static CFGs without x87, SEH, indirect jumps/calls, multi-chunk bodies, or references to image data. This is a feasibility check on a constrained subset and does not represent the whole game. While taken from a Delphi EXE, the language and compiler of each individual function are not guaranteed: native libraries of other origins may exist in the image.
 
-Ghidra RPC получил байты, декомпиляцию, CFG и исходящие ссылки для всех 40 функций. **Все 160 запросов успешны, все 40 прочитанных тел совпали с независимым эталоном.** Работа шла с экспериментальной копией проекта `C:\re\experiments\ghidra-rpc-pilot-20261011\cossacks.gpr`.
+Ghidra RPC retrieved bytes, decompilation, CFG, and outgoing references for all 40 functions. **All 160 requests succeeded, and all 40 fetched bodies matched the independent reference.** Work ran against an experimental copy of the project at `C:\re\experiments\ghidra-rpc-pilot-20261011\cossacks.gpr`.
 
-Агент написал и уточнил Pascal-гипотезы по декомпиляции и дизассемблированию. Это управляемый инструментами эксперимент, не автономный нейронный декомпилятор. Исходники не содержат ASM, исходных машинных байтов или абсолютных адресов кода. `TData` — временное представление памяти через варианты записи, а не восстановленные классы игры.
+The agent authored and refined Pascal hypotheses from decompilation and disassembly. This is a tool-assisted workflow, not an autonomous neural decompiler. Sources contain no inline ASM, raw machine bytes, or absolute code addresses. `TData` is a temporary variant-record memory view, not recovered game classes.
 
-Компилировал закреплённый в проекте DCC32 из `tools/Delphi7/bin`, с прежними библиотеками, оптимизацией и флагами. Хеши проверяет штатный сборщик. Metadata Ghidra `compiler=borlanddelphi` указывает семейство; совпадения с этим DCC32 **не устанавливают точную версию исходного Delphi**.
+Compilation used the project's pinned `DCC32` in `tools/Delphi7/bin` with existing libraries, optimizations, and flags; hashes are verified by the standard builder. Ghidra metadata `compiler=borlanddelphi` indicates the family; matches with this `DCC32` **do not prove the exact original Delphi version**.
 
-Неизменённые `graph_link.py` и `address_link.py` определяли границы скомпилированного тела по MAP и достижимому CFG, независимо от эталонной длины. Проверялись полное тело, инструкции, границы, переходы и байты. Разрешены только доказанные соответствия адресов внутренних переходов и явно объявленных исходных целей CALL. Хеши эталонного EXE, manifest, индекса и обеих проверок перепроверены при экспорте результата.
+Unmodified `graph_link.py` and `address_link.py` determined compiled body boundaries from the MAP and reachable CFG independently of reference length, checking the full body, instructions, boundaries, branches, and bytes. Only proven correspondences for internal branch targets and explicitly declared `CALL` targets were allowed. Hashes of the reference EXE, manifest, index, and both verifiers were re-checked on export.
 
-**6 тел совпали буквально байт в байт; 7 требуют привязки относительных CALL к исходным целям.** Заглушки зависимостей служат для компиляции; реализации вызываемых функций этим экспериментом не восстановлены. Проверочная DLL вызывает заглушки и не предназначена для установки в игру. Совпадение тела не доказывает исходные имена, классы, объявления API или уникальность найденного Pascal-исходника.
+**6 bodies matched literally byte-for-byte; 7 require binding relative `CALL` targets to source callees.** Dependency stubs exist only for compilation; callee implementations are not recovered by this experiment. The verification DLL calls stubs and is not meant to be installed into the game. A body match does not prove original names, classes, API declarations, or uniqueness of the Pascal source.
 
-## Принятые функции
+## Accepted Functions
 
-| Адрес | Байты | Первое принятие | Наблюдаемая операция |
+| Address | Bytes | First accepted | Observed operation |
 |---|---:|---|---|
-| `0079211C` | 103 | Первый проход | Копирование полей в связанный объект |
-| `0056A0B0` | 181 | Первый проход | Копирование набора полей |
-| `00551BD8` | 127 | Третий проход | Выбор режима изменения значения и ограничение диапазона |
-| `005AD678` | 124 | Первый проход | Запись пары полей по номеру режима |
-| `008A3388` | 109 | Второй проход | Классификация Word-флагов |
-| `007080FC` | 110 | Второй проход | Поиск в коллекции с двумя проверками; цикл и вызовы |
-| `00870734` | 188 | Первый проход | Обновление связей объектов при смене состояния; циклы и вызовы |
-| `006B7F88` | 133 | Третий проход | Подготовка двух векторов, вызов, восстановление временно изменённого поля |
-| `007D806C` | 254 | Первый проход | Проверка восьми соседей и счётчики |
-| `0081BF4C` | 200 | Первый проход | Инициализация полей с тремя вызовами |
-| `008B4B60` | 355 | Второй проход | Сброс и перенос полей с сохранением состояния |
-| `0055CBD0` | 398 | Второй проход | Последовательность вызовов с координатами вершин |
-| `00732BDC` | 432 | Второй проход | Последовательность операций записи объекта в поток |
+| `0079211C` | 103 | Pass 1 | Copy fields into a linked object |
+| `0056A0B0` | 181 | Pass 1 | Copy a set of fields |
+| `00551BD8` | 127 | Pass 3 | Mode-switched value update with range clamping |
+| `005AD678` | 124 | Pass 1 | Write a pair of fields selected by mode number |
+| `008A3388` | 109 | Pass 2 | Classify `Word` flags |
+| `007080FC` | 110 | Pass 2 | Collection lookup with two checks; loop and calls |
+| `00870734` | 188 | Pass 1 | Update object links on state change; loops and calls |
+| `006B7F88` | 133 | Pass 3 | Prepare two vectors, call, restore temporarily modified field |
+| `007D806C` | 254 | Pass 1 | Eight-neighbor check with counters |
+| `0081BF4C` | 200 | Pass 1 | Initialize fields with three calls |
+| `008B4B60` | 355 | Pass 2 | Reset and transfer fields while preserving state |
+| `0055CBD0` | 398 | Pass 2 | Sequence of calls with vertex coordinates |
+| `00732BDC` | 432 | Pass 2 | Sequence of object-to-stream write operations |
 
-Назначение в последнем столбце описывает наблюдаемое поведение; исходные названия функций не установлены.
+The last column describes observed behavior; original function names are not established.
 
-## Что остановило остальные 27
+## What Blocked the Remaining 27
 
-В **9 исходных функциях** есть операции вне белого списка текущей проверки: `adc`, `cdq`, `idiv`, `xchg`. Из них 8 последних отказов непосредственно связаны с неподдерживаемой инструкцией; девятая функция пока отклоняется раньше по размеру. Белый список и критерии приёмки не расширялись. Это ограничение инфраструктуры проверки, а не доказательство невозможности восстановить эти функции.
+**9 original functions** contain instructions outside the current verifier allowlist: `adc`, `cdq`, `idiv`, `xchg`. Eight final rejections stem directly from an unsupported instruction; the ninth currently fails earlier on body size. Neither the allowlist nor acceptance rules were relaxed. This is a verifier infrastructure limitation, not proof that these functions cannot be recovered.
 
-| Последний формальный отказ | Функций |
+| Final formal rejection | Functions |
 |---|---:|
-| Неподдерживаемая инструкция | 8 |
-| Другой размер полного тела | 17 |
-| Другие байты вне полей адресов | 1 |
-| Другие границы инструкций | 1 |
+| Unsupported instruction | 8 |
+| Different full-body size | 17 |
+| Different bytes outside address fields | 1 |
+| Different instruction boundaries | 1 |
 
-В пяти кандидатах приходится выражать доступ к кадру родительской функции обычным параметром; такой источник пока не воспроизводит ABI вложенной Delphi-функции. Есть пересечение с ограничением по `adc`. В других случаях расходятся регистры, размещение локальных переменных, форма циклов, работа с указателями или выбранные типы. **Непринятые исходники остаются непроверенными гипотезами**; их смысловая эквивалентность не установлена.
+Five candidates have to express parent-frame access as an ordinary parameter; such source cannot yet reproduce the nested Delphi function ABI (with some overlap with the `adc` limitation). Elsewhere, register allocation, local variable layout, loop structure, pointer arithmetic, or chosen types diverge. **Unaccepted sources remain unproven hypotheses**; semantic equivalence is not established.
 
-Первоначальные гипотезы содержали ошибки: например, `Inc(PData)` сдвигал указатель на размер большой записи вместо четырёх байт. Точная проверка отклонила такие тела. При массовой правке второго прохода ошибочно затронут целочисленный `Row` в `004DAB28`; сборка остановилась. Ошибка, исходники и compiler.log сохранены как `round2`, исправленный запуск — `round2-fixed`. Изменён только этот счётчик. Неудачная сборка не считается отрицательным результатом проверки 34 функций.
+Initial hypotheses contained bugs: for example, `Inc(PData)` advanced the pointer by the size of a large record instead of four bytes. Strict verification rejected those bodies. During a bulk pass-2 edit, integer `Row` in `004DAB28` was accidentally touched, stopping the build. The error, sources, and `compiler.log` are preserved as `round2`, and the corrected run as `round2-fixed` (only that counter changed). A failed build is not counted as a negative verification result for the 34 functions.
 
-Отрицательные контроли проверили три разных ошибки: неверное поле-источник, неверный результат условной ветки и привязку CALL к адресу, отсутствующему в исходных прямых вызовах. Все три отклонены неизменённой проверкой.
+Negative controls tested three distinct errors: wrong source field, wrong conditional branch result, and binding a `CALL` to an address absent from the original direct calls. All three were rejected by the unmodified verifier.
 
-## Время и вывод об ускорении
+## Timing and Speedup Conclusion
 
-| Измерение | Результат |
+| Measurement | Result |
 |---|---:|
-| 160 RPC-запросов, включая запуск CLI | 32,47 с |
-| Компиляция и проверка первого прохода, 40 кандидатов | 1,51 с |
-| Второй исправленный проход, 34 кандидата | 1,02 с |
-| Третий проход, 9 кандидатов | 0,52 с |
-| Повторная совместная проверка 13 принятых тел | 0,47 с |
-| Проверка трёх отрицательных контролей | 0,28 с |
-| От фиксации выборки до третьего прохода, по временам файлов | Около 14 мин 27 с |
+| 160 RPC requests, including CLI startup | 32.47 s |
+| Pass 1 compile and verify, 40 candidates | 1.51 s |
+| Fixed pass 2, 34 candidates | 1.02 s |
+| Pass 3, 9 candidates | 0.52 s |
+| Combined re-verification of 13 accepted bodies | 0.47 s |
+| Verification of three negative controls | 0.28 s |
+| From freezing selection to pass 3 (by file timestamps) | ~14 min 27 s |
 
-Последнее значение включает подготовку кандидатов, чтение контекста, правки и неудачную сборку. Оно исключает установку инструмента, предыдущий пилот, финальную перепроверку и оформление отчёта. Время неудачной сборки отдельно не инструментировано; расход токенов также не измерен. Быстрая компиляция не означает столь же быстрое восстановление исходников.
+The final figure includes candidate preparation, reading context, edits, and the failed build, while excluding tool installation, the earlier pilot, final re-verification, and report writing. Failed-build time was not instrumented separately, nor was token usage. Fast compilation does not imply equally fast source recovery.
 
-Старый распознаватель примитивов дал 0/40 за 0,03 с; его ограничения делают этот результат ожидаемым на длинных функциях. Это **не контроль «та же модель без RPC»**. Поэтому коэффициент ускорения не измерен. Для него нужны независимые сопоставимые задания, одна модель и равные бюджеты с RPC и без RPC.
+The legacy primitive recognizer scored 0/40 in 0.03 s—expected on larger functions given its limits. This is **not a "same model without RPC" control**, so no speedup factor is claimed. Measuring speedup requires independent comparable tasks, one model, and equal budgets with and without RPC.
 
-Получение контекста через Ghidra работает стабильно и быстро. Для функций этого размера основная работа остаётся в восстановлении типов, ABI и подходящей формы Pascal, воспроизводящей машинный код. Первоочередные технические продолжения — отдельная проверяемая поддержка недостающих целочисленных инструкций и независимые границы/сигнатуры вложенных функций, затем повторная оценка той же замороженной выборки.
+Fetching context via Ghidra is fast and reliable. For functions of this size, the main work remains recovering types, ABI, and the Pascal structure that reproduces machine code. Priority technical follow-ups are audited support for the missing integer instructions and independent boundaries/signatures for nested functions, followed by re-evaluating the same frozen sample.
 
-## Артефакты и воспроизведение
+## Artifacts and Reproduction
 
-- `summary.json`: все 40 исходов, попытки, ограничения проверки, хеши и измерения.
-- `selection.json`, `evidence/`, `ghidra-metadata.json`: фиксированная выборка и первичные ответы RPC.
-- `round1-submissions.json`, `round2-submissions.json`, `round2-fixed-submissions.json`, `round3-submissions.json`: исходники всех попыток; соответствующие отчёты и журналы рядом.
-- `round2-failed-build.json`, `round2-failed-compiler.log`: отдельная запись ошибки компиляции.
-- `accepted-submissions.json`, `pascal/`: 13 принятых модулей и проверочный DPR.
-- `accepted-validation-report.json`, `negative-validation-report.json`, `negative-submissions.json`: повторная проверка и отрицательные контроли.
-- `propose.py`, `refine.py`, `repair_round2.py`, `refine_round3.py`, `prepare_validation.py`, `summarize.py`: записанные решения и экспорт эксперимента; не универсальный декомпилятор.
-- `decomp/toolchain/c3/ghidra_rpc_medium.py`: выборка и обёртка неизменённой проверки предыдущего пилота.
+- `summary.json`: all 40 outcomes, attempts, verifier constraints, hashes, and timings.
+- `selection.json`, `evidence/`, `ghidra-metadata.json`: frozen sample and raw RPC responses.
+- `round1-submissions.json`, `round2-submissions.json`, `round2-fixed-submissions.json`, `round3-submissions.json`: sources for all attempts, with matching reports and logs alongside.
+- `round2-failed-build.json`, `round2-failed-compiler.log`: separate record of the compilation error.
+- `accepted-submissions.json`, `pascal/`: 13 accepted units and the verification DPR.
+- `accepted-validation-report.json`, `negative-validation-report.json`, `negative-submissions.json`: combined re-verification and negative controls.
+- `propose.py`, `refine.py`, `repair_round2.py`, `refine_round3.py`, `prepare_validation.py`, `summarize.py`: recorded experiment solutions and export scripts; not a general decompiler.
+- `decomp/toolchain/c3/ghidra_rpc_medium.py`: sampling and wrapper around the unmodified pilot verifier.
 
-Из корня репозитория на подготовленной машине:
+From the repository root on a prepared machine:
 
 ```powershell
 python decomp/toolchain/c3/ghidra_rpc_medium.py connect
@@ -110,6 +110,6 @@ python decomp/toolchain/c3/ghidra_rpc_medium.py evaluate-batch --submissions dec
 python decomp/toolchain/c3/ghidra_rpc_medium.py evaluate-batch --submissions decomp/experiments/ghidra-rpc-medium-20261011/negative-submissions.json --round replay-negative-01
 ```
 
-Каждому запуску требуется новое имя прохода. В чистой рабочей копии сначала создайте `decomp/.local/ghidra-rpc-medium-20261011` и скопируйте туда `selection.json` из этой папки. Нужны прежние эталонный EXE, manifest, индекс и закреплённая toolchain; для одной компиляции и сравнения работающая Ghidra не требуется.
+Each run requires a fresh round name. In a clean working copy, first create `decomp/.local/ghidra-rpc-medium-20261011` and copy `selection.json` from this folder into it. The same reference EXE, manifest, index, and pinned toolchain are required; a running Ghidra instance is not needed for compilation and comparison alone.
 
-Базовый manifest и проверки не менялись. Экспериментальные исходники не интегрировались в игровую сборку; игра не запускалась. Исходный EXE и исходный проект Ghidra не изменялись.
+The base manifest and verifiers were untouched. Experimental sources were not integrated into the game build, and the game was not launched. Neither the original EXE nor the original Ghidra project was modified.

@@ -1,35 +1,35 @@
-# Полная инвентаризация EXE — 16 ноября 2026
+# Complete EXE Inventory — November 16, 2026
 
-**Весь файл учтён: 5 768 048 байт, без дыр и двойного счёта.** Основная метрика:
-**1 076 974 /5 768 048 = 18,671377215%** байтов из установленного принятого Pascal
-и исходного описания данных. Это покрытие исходниками, а не готовность игры.
-Смысл всех областей ещё не установлен; текущая сборка зависит от оригинала.
+**The entire file is accounted for: 5 768 048 bytes, with no gaps or double counting.** Primary metric:
+**1 076 974 / 5 768 048 = 18.671377215%** of bytes from installed accepted Pascal
+and source data definitions. This is source coverage, not game readiness.
+The purpose of all regions is not yet established; the current build depends on the original binary.
 
-Аудит выполнен после source-checkpoint `b61c80faf730cb66ab979465e9a32f7aeb0764af`.
-Эталон: SHA-256 `1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040`.
-Новые Pascal-тела не добавлялись, прежние proofs, native index и ledger не менялись.
+Audit performed after source-checkpoint `b61c80faf730cb66ab979465e9a32f7aeb0764af`.
+Reference binary: SHA-256 `1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040`.
+No new Pascal bodies were added; previous proofs, native index, and ledger were not modified.
 
-## Что находится в файле и откуда берутся байты
+## File Contents and Byte Provenance
 
-| Способ получения в основном пути `tools/recovery_data.py` | Байтов |
+| Build origin in main `tools/recovery_data.py` path | Bytes |
 | --- | ---: |
-| Установленный принятый Pascal: 10 242 тела | 1 076 970 |
-| Исходное описание данных: `EPSILON2` | 4 |
-| Native-инструкции, переведённые в ASM | 1 923 561 |
-| Инструкции, сохранённые буквально как fallback | 10 852 |
-| Stock DCU: 94 записи, без зачёта исходников | 4 115 |
-| Сохранённые фрагменты оригинального образа | 2 752 546 |
-| **Итого** | **5 768 048** |
+| Installed accepted Pascal: 10 242 bodies | 1 076 970 |
+| Source data definition: `EPSILON2` | 4 |
+| Native instructions translated to ASM | 1 923 561 |
+| Instructions retained verbatim as fallback | 10 852 |
+| Stock DCU: 94 entries, no source credit | 4 115 |
+| Retained fragments of original image | 2 752 546 |
+| **Total** | **5 768 048** |
 
-Это непересекающаяся раскладка **после** установленных замен Pascal. Старые
-счётчики manifest до замен нельзя складывать с Pascal. Последняя строка остатков
-включает и известные ресурсы/метаданные, и нераспознанные области: «сохранено из
-оригинала» не равнозначно «неизвестное назначение». ASM и DCU не получают Pascal credit.
-Legacy mixed-команда сохраняет четыре байта DATA из оригинала, поэтому её
-исходный объём равен 1 076 970 байт. Проверка самостоятельности всего модуля —
-другая задача: наличие исходного тела не устраняет его native-вызовы и данные.
+This is a non-overlapping breakdown **after** installed Pascal replacements. Old
+manifest counters before replacements cannot be added to Pascal. The last retained row
+includes both known resources/metadata and unrecognized regions: "retained from
+original" does not mean "unknown purpose". ASM and DCU receive no Pascal credit.
+The legacy mixed command retains four DATA bytes from the original, so its
+source total is 1 076 970 bytes. Proving whole-module independence is a
+separate task: having a source body does not eliminate its native calls and data.
 
-| Физическое размещение, включая padding | Байтов файла |
+| Physical layout, including padding | File bytes |
 | --- | ---: |
 | PE headers | 1 024 |
 | CODE | 5 180 928 |
@@ -40,99 +40,99 @@ Legacy mixed-команда сохраняет четыре байта DATA из
 | .reloc | 248 320 |
 | .rsrc | 128 000 |
 | .bind | 146 800 |
-| **Итого** | **5 768 048** |
+| **Total** | **5 768 048** |
 
-BSS (36 977) и TLS (44) занимают **37 021 байт только в памяти** и перечислены
-отдельно. Для данного файла нет неучтённого overlay между/после секций.
-Секция с execute-флагом может содержать данные; имя секции не доказывает функцию.
+BSS (36 977) and TLS (44) occupy **37 021 bytes in memory only** and are listed
+separately. This file has no unaccounted overlay between or after sections.
+A section with the execute flag may contain data; a section name does not prove function.
 
-[Физическая карта](physical/README.md) содержит 75 715 интервалов с file offsets,
-VA, секцией, способом сборки, доступностью исходника, owner ID и отдельно
-подсистемной гипотезой. [owners.json](physical/report/owners.json) связывает
-установленные и экспериментальные тела с proof sources. Отсутствие идентификации
-явно видно в карте; оно не убирает байты из знаменателя.
+[Physical map](physical/README.md) contains 75 715 intervals with file offsets,
+VA, section, build method, source availability, owner ID, and a separate
+subsystem hypothesis. [owners.json](physical/report/owners.json) links
+installed and experimental bodies to proof sources. Lack of identification is
+explicitly visible in the map; it does not remove bytes from the denominator.
 
-## Где неполон индекс
+## Where the Index Is Incomplete
 
-[Реестр входов](entries/README.md) сохраняет **74 559 наблюдений /25 769 различных
-адресов**: IDR, metadata entrypoints и 20 793 VMT slots. Все VMT slot values и
-self-pointers сверены с фактическими байтами эталона. В исполняемых секциях
-обнаружены **4 943 различных внеиндексных адреса-кандидата**, ещё не покрытых
-accepted-интервалом. Это не 4 943 доказанные функции: возможны aliases, данные,
-внутренние входы и ошибки меток. Исходная несогласованность IDR entrypoint/offset
-сохранена в отчёте, а не молча исправлена.
+[Entry registry](entries/README.md) preserves **74 559 observations / 25 769 distinct
+addresses**: IDR, metadata entrypoints, and 20 793 VMT slots. All VMT slot values and
+self-pointers were verified against the actual reference bytes. In executable sections,
+**4 943 distinct off-index candidate addresses** not yet covered by an
+accepted interval were found. These are not 4 943 proven functions: aliases, data,
+internal entries, and label errors are possible. The original IDR entrypoint/offset
+mismatch is preserved in the report rather than silently fixed.
 
-Уже принятые **18 240 байт вне индекса** полностью разобраны по владельцам:
-11 485 байт у 567 индексированных roots и 6 755 байт у 71 root, отсутствующего
-в индексе. Это уже восстановленный код, повторного зачёта нет.
+Already accepted **18 240 off-index bytes** are fully broken down by owner:
+11 485 bytes across 567 indexed roots and 6 755 bytes across 71 roots missing
+from the index. This is already recovered code; there is no double credit.
 
-[Аудит границ](boundaries/README.md) охватывает 1 990 roots: все подходящие
-внеиндексные VMT-входы и 96 ранее найденных сетевых адресов.
+[Boundary audit](boundaries/README.md) covers 1 990 roots: all eligible
+off-index VMT entries and 96 previously identified network addresses.
 
-| Результат | Адресов | Candidate bytes | Что означает |
+| Outcome | Addresses | Candidate bytes | Meaning |
 | --- | ---: | ---: | --- |
-| Предложение владельца VMT + IDR + terminal CFG | 27 | 1 221 | Нет вызовов, внешних переходов и обнаруженных конфликтов; входы из внеиндексного кода ещё не обследованы полностью |
-| Условный VMT/CFG-кандидат | 1 122 | 158 994 | Граница зависит от возврата прямых/косвенных вызовов; ownership ещё не установлен |
-| Отложен | 841 | Не засчитываются | Индивидуальная причина в report: незамкнутый CFG, неподдержанный переход, отсутствующая независимая метка и другие ограничения |
+| VMT + IDR + terminal CFG owner proposal | 27 | 1 221 | No calls, external jumps, or detected conflicts; entries from off-index code are not yet exhaustively surveyed |
+| Conditional VMT/CFG candidate | 1 122 | 158 994 | Boundary depends on return behavior of direct/indirect calls; ownership is not yet established |
+| Deferred | 841 | Not counted | Individual reason in report: unclosed CFG, unsupported jump, missing independent label, and other limits |
 
-27 и 1 122 — **предложения**, не новый индекс и не Pascal credit. Не используется
-граница «до следующей IDR-метки». Проверены пересечения с known owners, accepted
-и другими candidate extents, известные внутренние entry и прямые входы из всех
-2 997 258 байт старого индекса. Это не анализ всех возможных косвенных входов.
+27 and 1 122 are **proposals**, not a new index and not Pascal credit. No
+"until next IDR label" boundary is used. Overlaps were checked against known owners, accepted
+intervals, and other candidate extents, known internal entries, and direct entries from all
+2 997 258 bytes of the old index. This is not an analysis of all possible indirect entries.
 [index-extension-proposal.json](boundaries/index-extension-proposal.json)
-сохраняет уже принятые пропуски и новые предложения отдельно.
+stores already-accepted gaps and new proposals separately.
 
-## Какие исходники доступны и чего не хватает
+## Available Sources and Missing Pieces
 
-[Каталог источников](sources/README.md) связывает **245 установленных слоёв**,
-их units, guides и proofs. В ledger 10 322 тела /1 081 796 полных байт;
-**80 тел /4 826 байт** существуют только в принятых экспериментальных proofs,
-не установлены и не пересекают установленные тела. Они не попадают в текущий
-числитель. Интеграция потребует проверки способа установки, а не новой декомпиляции.
+[Source catalog](sources/README.md) links **245 installed layers**,
+their units, guides, and proofs. The ledger holds 10 322 bodies / 1 081 796 full bytes;
+**80 bodies / 4 826 bytes** exist only in accepted experimental proofs,
+are not installed, and do not overlap installed bodies. They are excluded from the current
+numerator. Integration will require verifying the installation path rather than new decompilation.
 
-Доступны 3 347 отслеживаемых исходных/сопутствующих файлов по перечисленным
-в inventory.py путям и расширениям, 2 838 уникальных SHA-содержимых. В их числе
-793 файла Delphi Source (695 Pascal) и license.txt; наличие файлов не доказывает
-совпадение с игрой. Дубликаты, support binaries и frozen snapshots перечислены
-отдельными ролями. [readiness](sources/readiness.json) сохраняет 25 документированных
-строк состояния модулей; остальные стадии остаются unknown, если нет доказательств.
+3 347 tracked source and support files are available under the paths and extensions
+listed in inventory.py, representing 2 838 unique content SHAs. These include
+793 Delphi Source files (695 Pascal) and license.txt; file presence does not prove
+a match with the game. Duplicates, support binaries, and frozen snapshots are listed
+under separate roles. [readiness](sources/readiness.json) preserves 25 documented
+module status rows; remaining stages stay unknown where no evidence exists.
 
-Базовая семантическая раскладка оставляет **1 391 542 байта исполняемых секций
-нераспознанными**. Ещё 704 368 байт имеют лишь эвристический признак Delphi-строк;
-подсистемная принадлежность по соседним именам также не доказана. Native CFG audit
-добавляет локальные свидетельства поверх карты, но не перекрашивает предложения
-в принятых владельцев. Полнота функций, RTTI/таблиц, globals/init, косвенных связей
-и runtime closure пока не установлена. Перечень импортов/ресурсов в PE inventory
-не является доказательством их воспроизводства из исходных описаний.
+The baseline semantic breakdown leaves **1 391 542 executable section bytes
+unrecognized**. Another 704 368 bytes have only a heuristic Delphi-string indicator;
+subsystem attribution by neighboring names is likewise unproven. The native CFG audit
+adds local evidence on top of the map, but does not recolor proposals into
+accepted owners. Completeness of functions, RTTI/tables, globals/init, indirect links,
+and runtime closure is not yet established. Listing imports/resources in PE inventory
+is not proof of reproducing them from source definitions.
 
-## Следующий практический объём
+## Next Practical Scope
 
-1. Оформить расширение native ownership на уже доказанные 18 240 байт, сохранив
-   версии исторических входов; разобрать 27 наиболее обоснованных новых предложений.
-2. Для 1 122 условных кандидатов установить nonreturn/tail/SEH-контракты вызываемых
-   функций и неизвестные входы; оставшиеся адреса разбирать по конкретным причинам.
-   Наличие внеиндексного адреса само по себе больше не повод отбрасывать семейство.
-3. Проверить установку 80 уже принятых экспериментальных тел и выбирать следующие
-   партии по связности API и наличию подходящих Delphi/других исходников.
-4. Параллельно с будущим кодом восстанавливать данные, VMT/RTTI, globals/init и
-   ресурсы. Убирать зависимости от оригинала; подтверждать source-edit/runtime
-   только для реально выполненного объёма, а не по проценту покрытия.
+1. Formalize native ownership extension for the already-proven 18 240 bytes while preserving
+   historical entry versions; review the 27 strongest new proposals.
+2. For the 1 122 conditional candidates, establish nonreturn/tail/SEH contracts of callees
+   and unknown entries; triage remaining addresses by specific reason.
+   An off-index address alone is no longer a reason to discard a family.
+3. Check installation of the 80 already-accepted experimental bodies and select next
+   batches by API connectivity and availability of matching Delphi/other sources.
+4. Alongside future code, recover data, VMT/RTTI, globals/init, and
+   resources. Remove dependencies on the original; confirm source-edit/runtime
+   only for actually completed scope, never by coverage percentage.
 
-Старый процент индекса больше не является текущей метрикой. Сам frozen index
-сохранён для воспроизводимости proofs; автоматически расширять его по меткам
-или размеру исполняемой секции нельзя. Этот этап заканчивается аудитом и
-публикацией, без возобновления массового восстановления.
+The old index percentage is no longer the current metric. The frozen index itself
+is preserved for proof reproducibility; it must not be extended automatically from labels
+or executable section size. This stage ends with audit and publication,
+without resuming bulk recovery.
 
-## Воспроизведение и объём проверки
+## Reproduction and Verification Scope
 
-Каждый подкаталог содержит скрипт и SHA-256 входов. Команды запускаются через
-`tools/recovery.py run --claim CLAIM -- ...`; границы исследуются существующим
-строгим native CFG helper. Общий `verify.py` проверяет согласованность опубликованных
-отчётов, полное физическое покрытие, хеши входов и неизменность исходной сборки
-относительно `b61c80f`. Это узкая проверка аудита, не повтор компиляции исходников.
+Each subdirectory contains a script and input SHA-256 hashes. Commands run via
+`tools/recovery.py run --claim CLAIM -- ...`; boundaries are analyzed with the existing
+strict native CFG helper. The top-level `verify.py` verifies consistency of published
+reports, complete physical coverage, input hashes, and build-input invariance
+relative to `b61c80f`. This is a narrow audit check, not a source recompilation.
 
-Полный EXE source-checkpoint ранее собран и побайтово совпал с эталоном. Для
-неизменённых исполняемых входов здесь повторно не запускались компиляции,
-исторические suites, полный EXE, игра или source-edit тесты. Четыре DATA-байта
-опираются на сохранённое доказательство [source-data-79](../source-data-79/proof.json)
-и неизменный Pascal, а не на объявленный новым запуск.
+The full source-checkpoint EXE was previously built and matched the reference byte-for-byte.
+For unchanged executable inputs, compilations, historical suites, full EXE builds,
+game runs, and source-edit tests were not re-run here. The four DATA bytes
+rely on the saved proof [source-data-79](../source-data-79/proof.json)
+and unchanged Pascal rather than a freshly declared run.

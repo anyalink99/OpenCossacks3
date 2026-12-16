@@ -1,9 +1,9 @@
-# Примитивы UTF‑16 и файловый конструктор TNT
+# TNT UTF‑16 Primitives and File Stream Constructor
 
-Из Pascal установлены `WStrNew`, `WStrLen` и `TTntFileStream.Create`. Свежая Delphi-компиляция, MAP, полный CFG и relocation replay подтверждают 459 уникальных байтов, включая 40 байтов за границей исторического индекса. [Границы](forecast.json) · [Доказательства](proof.json)
+`WStrNew`, `WStrLen`, and `TTntFileStream.Create` are installed from Pascal. Fresh Delphi compilation, MAP, full CFG, and relocation replay confirm 459 unique bytes, including 40 bytes outside the historical index. [Bounds](forecast.json) · [Proofs](proof.json)
 
-`WStrNew` выделяет буфер с завершающим нулём или возвращает `nil` для отсутствующего источника. `WStrLen` считает кодовые единицы UTF‑16. Скан `WStrEnd` используется через проверенную привязку к исходному образу. Зачёт его тела отложен до проверки возможного отдельного входа в цикл.
+`WStrNew` allocates a NUL-terminated buffer or returns `nil` for a missing source. `WStrLen` counts UTF‑16 code units. The `WStrEnd` scan is used via a verified binding to the original image; crediting its body is deferred until a possible alternate loop entry is verified.
 
-Конструктор передаёт полученный дескриптор в `THandleStream`. Доказательства покрывают режимы создания и открытия, выбор Win32 API в сохраняемых зависимостях, оба ресурса с сообщениями об ошибках, классы исключений и восстановление записей Delphi в `FS`. Родительский конструктор и вспомогательные функции, использованные для привязок, сохраняют существующее владение.
+The constructor passes the resulting handle to `THandleStream`. Proofs cover create and open modes, Win32 API selection in retained dependencies, both error-message resources, exception classes, and restoring Delphi `FS` exception records. The parent constructor and helper functions used for bindings retain their existing ownership.
 
-После правок в `TntClasses.pas` или `TntWideStrUtils.pas` соберите [полный EXE](../../recovered/README.md). Проверьте открытие и создание файла с Unicode-именем, оба пути ошибок и сохранение нулевого завершителя при копировании UTF‑16. Проверка редактирования и исполнения ожидается.
+After editing `TntClasses.pas` or `TntWideStrUtils.pas`, build the [full EXE](../../recovered/README.md). Test opening and creating files with Unicode names, both error paths, and NUL-terminator preservation when copying UTF‑16 strings. Source-edit and execution verification remain pending.

@@ -1,9 +1,9 @@
-# Завершение работы распределителя Delphi
+# Delphi Allocator Shutdown
 
-Из [редактируемого GETMEM](../../recovered/pascal-system-allocator-cleanup-profile/getmem.inc) установлено 255 уникальных байт `System.UninitAllocator`. Из них 248 находятся в историческом индексе. Ещё семь принадлежат переходу и продолжению обработчика `finally` внутри полного тела.
+Installed 255 unique bytes of `System.UninitAllocator` from [editable GETMEM](../../recovered/pascal-system-allocator-cleanup-profile/getmem.inc). Of these, 248 lie inside the historical index, and seven more belong to the `finally` handler jump and continuation inside the full body.
 
-Функция завершает работу распределителя Delphi, освобождает таблицу малых блоков, зарезервированные области и блоки дескрипторов, затем удаляет критическую секцию. Три узла списков возвращаются в пустое состояние. Оригинальная сборка размещала локальные указатели на стеке. Область `{$O-}` охватывает только это тело в производителе. Остальные объявления совпадают с закреплённым System carrier с нормализованными окончаниями строк.
+The routine shuts down the Delphi allocator, frees the small-block table, reserved regions, and descriptor blocks, and then deletes the critical section. Three list nodes are reset to empty state. The original build kept local pointers on the stack; a `{$O-}` region covers only this body in the producer. All other declarations match the pinned System carrier with normalized line endings.
 
-[Доказательство](proof.json) фиксирует полный CFG с обработчиком `finally`, подробный MAP, ABI Win32 и типы восьми ссылок на состояние. Точный replay включает все семь байт обработчика. Состояние распределителя и вызываемые фрагменты сохраняют прежних владельцев.
+[Proof](proof.json) pins the full CFG with its `finally` handler, detailed MAP, Win32 ABI, and types of eight state references. Exact replay covers all seven handler bytes. Allocator state and called helpers retain their existing owners.
 
-Для повторения запустите `verify.py` под активным guarded run с [интервалом](cases.json). Проверку правки проводите в отдельной копии через обновление proof и [сборку смешанного EXE](../../recovered/README.md). В собственном процессе выделите и освободите тестовые блоки, затем проверьте штатное завершение. Правка исходника и выполнение в игре ожидаются.
+To reproduce, run `verify.py` under an active guarded run with the [interval](cases.json). Test edits in a separate copy by updating the proof and [building a mixed EXE](../../recovered/README.md). In an owned process, allocate and free test blocks and verify clean shutdown. Source editing and in-game execution remain pending.

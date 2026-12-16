@@ -1,7 +1,7 @@
 # SysUtils.ExceptionErrorMessage
 
-В основную сборку подключён весь Pascal-форматтер исключений Delphi 7 по адресу `0x410b50` (400 уникальных байт). Типизированные записи воспроизводят три стековых слота, оставляя указатель выходного буфера в регистре. Прежний ассемблерный `ConvertAddr` вынесен из лексического тела форматтера в отдельную процедуру, которая проверяется как сохранённая зависимость.
+The full Delphi 7 Pascal exception formatter at `0x410b50` (400 unique bytes) is wired into the main build. Typed records reproduce three stack slots while keeping the output buffer pointer in a register. The legacy assembly `ConvertAddr` is factored out of the formatter's lexical body into a separate procedure verified as a preserved dependency.
 
-`verify.py` свежо компилирует исходник, сверяет MAP и полный CFG, проверяет ABI, разрешает импорты и выполняет строгий relocation/replay. Два алиаса `GetModuleFileNameA` различаются порядком деклараций, подтверждённым свежим MAP. Тип исключения закреплён вызовом из принятого `InitExceptions`, вход форматтера подтверждён вызовом из `ShowException`. `SException` связан по типу ресурсного указателя и тексту PE STRINGTABLE. Для оставшихся native-реализаций `AnsiStrRScan` и `StrLFmt` зафиксированы полные графы и аргументы вызовов.
+`verify.py` compiles the source fresh, reconciles MAP and full CFG, checks ABI, resolves imports, and performs strict relocation/replay. Two `GetModuleFileNameA` aliases are distinguished by declaration order confirmed in fresh MAP. Exception type is pinned via the call from accepted `InitExceptions`, and formatter entry via the call from `ShowException`. `SException` is bound by resource-pointer type and PE STRINGTABLE text. Full CFGs and call arguments are pinned for the remaining native implementations `AnsiStrRScan` and `StrLFmt`.
 
-Редактируемая реализация находится в `decomp/recovered/pascal-sysutils-exception-message/SysUtils.pas`. Проверка поведения после правки исходника остаётся pending.
+The editable implementation lives in `decomp/recovered/pascal-sysutils-exception-message/SysUtils.pas`. Post-edit behavioral verification remains pending.

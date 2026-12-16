@@ -1,7 +1,7 @@
-# Unicode-текст в элементах управления TNT
+# TNT Unicode Text Controls
 
-Из Pascal установлены восемь тел на 1 144 уникальных байта, включая 966 байтов вне исторического индекса. Свежий Delphi MAP, полный CFG и relocation replay подтверждают все устанавливаемые интервалы. [Границы](forecast.json) · [Доказательства](proof.json)
+Eight bodies totaling 1,144 unique bytes are installed from Pascal, including 966 bytes outside the historical index. Fresh Delphi MAP, full CFG, and relocation replay confirm all installed intervals. [Bounds](forecast.json) · [Proofs](proof.json)
 
-Проверены вставка и добавление строк двух вариантов combo box, передача полного `WideChar` в setter пароля и его ANSI-ветку, вычисление длины текста list box и отрисовка подписи. Владение подтверждено виртуальными и динамическими слотами, а также RTTI свойства `PasswordChar`. Ветви ошибок вставки используют проверенный ресурс Delphi и класс `EOutOfResources`.
+Verified inserting and adding strings for both combo box variants, passing full `WideChar` to the password setter and its ANSI branch, computing listbox text length, and drawing captions. Ownership is confirmed via virtual and dynamic slots as well as `PasswordChar` property RTTI. Insertion error branches use the verified Delphi resource and `EOutOfResources` class.
 
-После правок соберите [полный EXE](../../recovered/README.md). Проверьте Unicode-ввод и добавление пунктов, подписи, длину текста list box и символы пароля на поддерживаемых путях. Проверка изменения исходника и исполнения ожидается.
+After editing, build the [full EXE](../../recovered/README.md). Test Unicode input and item insertion, captions, listbox text length, and password characters across supported paths. Source-edit and execution verification remain pending.

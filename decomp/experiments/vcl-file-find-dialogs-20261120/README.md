@@ -1,7 +1,7 @@
-# Диалоги выбора файла и поиска VCL
+# VCL File Open and Find Dialogs
 
-Установлены семь методов и оконных callback на 1 280 уникальных байт, из них 591 вне исторического индекса. [Границы](forecast.json) · [Доказательства](proof.json)
+Seven methods and window callbacks totaling 1,280 unique bytes are installed, of which 591 are outside the historical index. [Bounds](forecast.json) · [Proof](proof.json)
 
-Партия покрывает подготовку и вызов диалога выбора файла, свойства старых форм, пересылку сообщений поиска, запуск и освобождение диалога. Доказательство сверяет таблицы Win32, источники версии и HInstance, Win32 atom и ссылки на временное состояние создания окон. Вызовы системных диалогов и вложенные обработчики сохраняют текущие привязки.
+The batch covers preparing and invoking the file selection dialog, legacy form properties, forwarding find messages, and launching and freeing the dialog. The proof verifies Win32 tables, version and HInstance sources, a Win32 atom, and references to temporary window creation state. System dialog calls and nested handlers keep their current bindings.
 
-После правки соберите [полный EXE](../../recovered/README.md) и проверьте открытие и отмену выбора, множественный выбор, обработку фильтра, открытие поиска и завершение при открытом окне. Проверки редактирования и выполнения ожидаются.
+After editing, build the [full EXE](../../recovered/README.md) and test opening and canceling selection, multi-select, filter handling, opening the find dialog, and exiting while the dialog is open. Edit and runtime checks are pending.

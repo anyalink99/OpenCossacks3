@@ -1,18 +1,18 @@
-# Всплывающие меню и клавиши доступа VCL
+# VCL Popup Menus and Hotkeys
 
-Пять тел на 571 байт из `Menus.pas`. [Границы](forecast.json) · [Доказательства](proof.json)
+Five bodies totaling 571 bytes from `Menus.pas`. [Bounds](forecast.json) · [Proof](proof.json)
 
-`TPopupMenu.Popup` пересобирает меню перед вызовом Win32, учитывает выравнивание,
-кнопку мыши и анимацию. Деструктор удаляет меню из списка зарегистрированных
-окон. `InsertHotkeyFarEastFormat` форматирует клавиши доступа в многобайтовых
-подписях и сохраняет суффикс диалога. Партия включает добавление пункта и
-уведомление об изменении списка изображений.
+`TPopupMenu.Popup` rebuilds the menu before calling Win32, accounting for
+alignment, mouse button, and animation. The destructor removes the menu from
+the list of registered windows. `InsertHotkeyFarEastFormat` formats access keys
+in multibyte captions while preserving the dialog suffix. The batch includes
+item addition and image list change notification.
 
-Доказательство сверяет инициализацию `TPopupList`, таблицы Win32-флагов,
-переносимые строки Delphi и ссылку на набор `LeadBytes`.
-`TMenuItem.RebuildHandle` уже доступен из ранее принятого исходника.
+The proof verifies `TPopupList` initialization, Win32 flag tables, relocatable
+Delphi strings, and the reference to the `LeadBytes` set.
+`TMenuItem.RebuildHandle` is already available from previously accepted source.
 
-После правки соберите [полный EXE](../../recovered/README.md) и проверьте
-в изолированном оконном запуске выравнивание меню, выбор кнопки и подписи с
-восточноазиатским текстом, а также закрытие и повторное создание меню.
-Проверки редактирования и выполнения ожидаются.
+After editing, build the [full EXE](../../recovered/README.md) and verify in an
+isolated windowed launch menu alignment, mouse button selection, East Asian text
+captions, and closing and recreating the menu.
+Edit and runtime checks are pending.

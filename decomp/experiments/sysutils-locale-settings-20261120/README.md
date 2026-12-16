@@ -1,7 +1,7 @@
-# Локаль и календарь Delphi SysUtils
+# Delphi SysUtils Locale and Calendar Settings
 
-Установлены инициализация GetFormatSettings, GetMonthDayNames, обход календарных эр, поиск смещения года и проверка группы языков. Код собирается из [SysUtils.pas](../../recovered/pascal-fast-rtl-123/SysUtils.pas). Для каждого тела подтверждены Pascal, MAP, полный граф, релокации и побайтовое воспроизведение.
+Installs GetFormatSettings initialization, GetMonthDayNames, calendar era enumeration, year-offset lookup, and language-group checking. The code compiles from [SysUtils.pas](../../recovered/pascal-fast-rtl-123/SysUtils.pas). Pascal, MAP, full CFG, relocations, and byte-exact replay are verified for every body.
 
-Владение параметрами локали подтверждают совпадающие селекторы Windows, запись значений нужной ширины и расположение глобальных полей. Для названий месяцев и дней проверены все 38 исходных записей ресурсов и их модули. Для функций обратного вызова календаря сверены Delphi MAP, нативные адреса, импорт EnumCalendarInfoA и stdcall. Ресурсы и глобальные данные сохраняют нативных владельцев.
+Ownership of locale settings is confirmed by matching Windows selectors, writes of matching widths, and global field layout. For month and day names, all 38 source resource entries and their modules are verified. For calendar callbacks, Delphi MAP, native addresses, the EnumCalendarInfoA import, and stdcall ABI are confirmed. Resources and global data retain their native owners.
 
-Сборка полного образа с этой партией выполняется по [CONTRIBUTING.md](../../../CONTRIBUTING.md). Проверки правки исходника и поведения изменённого образа остаются pending. Тело исторически помеченного DateToStr по адресу 0x40FC6C отложено, поскольку исходник Delphi и нативная функция читают разные поля форматирования.
+Building the full image with this batch follows [CONTRIBUTING.md](../../../CONTRIBUTING.md). Source-edit and modified-image behavior checks remain pending. The body historically labeled DateToStr at 0x40FC6C is deferred because Delphi source and the native function read different formatting fields.

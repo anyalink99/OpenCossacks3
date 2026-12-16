@@ -1,17 +1,17 @@
-# Режимы привязки текстурных координат OpenGL
+# OpenGL Texture Coordinate Mapping Modes
 
-`xglMapTexCoordToSecond` и `xglMapTexCoordToDual` переключают 15 типизированных
-колбэков. Они учитывают запрет второго текстурного блока и отложенное
-обновление. `xglMapTexCoordToArbitraryAdd` добавляет биты к текущей маске
-перед передачей штатному обработчику. Три Pascal-тела занимают 431 байт,
-из них 0 лежат вне исторического индекса.
+`xglMapTexCoordToSecond` and `xglMapTexCoordToDual` switch 15 typed
+callbacks. They account for disabling the second texture unit and deferred
+updates. `xglMapTexCoordToArbitraryAdd` adds bits to the current mask
+before forwarding to the standard handler. The three Pascal bodies occupy 431 bytes,
+with 0 outside the historical index.
 
-Проверка сопоставляет свежий MAP с исходником, отдельно воспроизводит старые
-режимы и принятые колбэки. Для каждого нового переключателя она сверяет слот
-и конкретную целевую процедуру. Полные CFG и побайтовое воспроизведение
-сохранены в [proof](proof.json). Глобальные слоты, таблица драйвера и состояние
-контекста остаются на существующих нативных границах.
+Verification matches a fresh MAP against the source and separately reproduces the old
+modes and accepted callbacks. For each new switcher it checks the slot and the
+specific target procedure. Full CFGs and byte-exact replay are stored in
+[proof](proof.json). Global slots, the driver table, and context state
+remain on existing native boundaries.
 
-Из корня запустите `python decomp/experiments/opengl-texcoord-modes-20261121/verify.py`.
-Стадии редактирования и поведения с игровым GL-контекстом ещё предстоят.
-Путь к EXE описан в [CONTRIBUTING.md](../../../CONTRIBUTING.md).
+From the root, run `python decomp/experiments/opengl-texcoord-modes-20261121/verify.py`.
+Editing and live game GL-context verification stages remain ahead.
+The EXE path is documented in [CONTRIBUTING.md](../../../CONTRIBUTING.md).

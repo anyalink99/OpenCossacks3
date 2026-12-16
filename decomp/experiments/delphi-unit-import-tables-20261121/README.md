@@ -1,7 +1,7 @@
-# Инициализаторы с таблицами импорта Delphi 7
+# Delphi 7 Initializers with Import Tables
 
-Восстановлены шесть тел из Buttons, Dialogs, ExtCtrls, Forms, IdComponent и Menus. Исходники Pascal дают 364 новых байта EXE, все вне прежнего фиксированного индекса.
+Six bodies from `Buttons`, `Dialogs`, `ExtCtrls`, `Forms`, `IdComponent`, and `Menus` have been recovered. The Pascal sources provide 364 new EXE bytes, all outside the previous fixed index.
 
-Владение подтверждено позициями в парных таблицах инициализации и финализации. В каждом теле проверены полный CFG и поля relocation, ABI соответствующего загрузчика Delphi, число записей и порядок импортов. Ссылки на строки ресурсов сверены по данным PE, привязка HintWindowClass по классу THintWindow. Самим таблицам и системным загрузчикам зачёт не начислен.
+Ownership is confirmed by positions in the paired initialization and finalization tables. Each body is verified for full CFG and relocation fields, the ABI of the corresponding Delphi loader, entry count, and import order. Resource string references are checked against PE data, and the `HintWindowClass` binding against class `THintWindow`. No credit is claimed for the tables themselves or the system loaders.
 
-Команда verify.py воспроизводит свежую компиляцию и побайтовый replay по отдельным probe DLL. Проверки редактирования и поведения остаются открытыми.
+`verify.py` reproduces fresh compilation and byte-for-byte replay across separate probe DLLs. Source edit and behavioral checks remain open.

@@ -1,7 +1,7 @@
-# Отрисовка окна VCL и печать окна подсказки
+# VCL Window Painting and Hint Window Printing
 
-Из Pascal установлены три тела на 482 уникальных байта, из них 142 вне исторического индекса. Свежий Delphi MAP, полные CFG, VMT, DMT и relocation replay подтверждают интервалы. [Границы](forecast.json) · [Доказательства](proof.json)
+Three bodies totaling 482 unique bytes are installed from Pascal, of which 142 are outside the historical index. Fresh Delphi MAP, full CFGs, VMT, DMT, and relocation replay confirm the intervals. [Bounds](forecast.json) · [Proof](proof.json)
 
-PaintTo(HDC) ограничивает область вывода, рисует рамку и восстанавливает контекст GDI. Числовая маска WS_BORDER проверена отдельно от перемещаемых адресов. THintWindow.WMPrint вызывает эту перегрузку и виртуальный NCPaint, в котором подтверждены обычная и тематическая рамки.
+PaintTo(HDC) clips the output region, draws the border, and restores the GDI context. The numeric WS_BORDER mask is verified separately from relocatable addresses. THintWindow.WMPrint calls this overload and virtual NCPaint, in which classic and themed borders are confirmed.
 
-Тематическая перегрузка TThemedWindow и её таблицы остаются в базовом образе. Подтверждены все ветви таблицы и тип параметра. После правки соберите [полный EXE](../../recovered/README.md), проверьте вывод окна с HDC, рамки с темой и без неё и восстановление области обрезки. Проверка редактирования и выполнения ожидается.
+The themed TThemedWindow overload and its tables remain in the base image. All table branches and the parameter type are confirmed. After editing, build the [full EXE](../../recovered/README.md) and test painting a window to an HDC, borders with and without themes, and restoring the clipping region. Edit and runtime verification are pending.

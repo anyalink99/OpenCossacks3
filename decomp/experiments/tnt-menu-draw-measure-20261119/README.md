@@ -1,7 +1,7 @@
-# Отрисовка и размеры Unicode-меню TNT
+# TNT Unicode Menu Drawing and Measurement
 
-Из Pascal установлены семь тел на 2 014 уникальных байтов, включая 1 874 байта вне исторического индекса. Свежий Delphi MAP, виртуальные слоты, полный CFG и relocation replay подтверждают установленные интервалы. [Границы](forecast.json) · [Доказательства](proof.json)
+Seven bodies totaling 2,014 unique bytes are installed from Pascal, including 1,874 bytes outside the historical index. Fresh Delphi MAP, virtual slots, full CFG, and relocation replay confirm the installed intervals. [Bounds](forecast.json) · [Proofs](proof.json)
 
-Восстановлены выбор выравнивания, расчёт ширины, рисование Unicode-подписи и горячей клавиши, обработка изображений и связь с классом действий. `AdvancedDrawItem` сохраняет все четыре записи очистки и копирование `TRect`. Для измерения подтверждены две записи очистки и выход с нужным размером аргументов. Доказаны таблица выравнивания, набор `[fsBold]` и привязки к состоянию версии Windows.
+Recovered alignment selection, width calculation, Unicode caption and shortcut rendering, image handling, and action-class linkage. `AdvancedDrawItem` preserves all four cleanup records and `TRect` copying. Measurement confirms two cleanup records and exit with the expected argument size. The alignment table, `[fsBold]` set, and Windows version state bindings are proven.
 
-После правок соберите [полный EXE](../../recovered/README.md). Проверьте меню со значками, выделением, RTL-подписями и горячими клавишами, а также ширину без значков и в длинных пунктах. Проверка редактирования и исполнения ожидается.
+After editing, build the [full EXE](../../recovered/README.md). Test menus with icons, selection highlight, RTL captions, and shortcuts, as well as width calculation without icons and for long items. Source-edit and execution verification remain pending.

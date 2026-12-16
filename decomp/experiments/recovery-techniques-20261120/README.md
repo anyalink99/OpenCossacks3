@@ -1,135 +1,135 @@
-# Локальная проверка пяти техник
+# Local Evaluation of Five Techniques
 
-Серия использует сохранённые носители, ранее принятые доказательства и две
-самостоятельные тестовые программы Delphi. Команды работают с копиями и
-локальными Git-объектами. Принятый ledger и строгие проверяющие правила те же.
+This series uses saved carriers, previously accepted proofs, and two standalone
+Delphi test programs. Commands operate on copies and local Git objects. The
+accepted ledger and strict verification rules remain unchanged.
 
-## 1. Поиск принятых свидетелей
+## 1. Searching Accepted Witnesses
 
-Индекс содержит 5 846 записей из зафиксированной ревизии `a8a21f9d`. Ключ
-включает адрес в DLL и native-адрес. Поиск отдаёт ссылки на принятые тела, а
-повтор проверяет MAP, байты обоих тел и целый replay до выдачи пары. На
-`TScreen.Create` поиск нашёл два операнда в отдельно принятом `TScreen.Destroy`.
-В более раннем снимке подходящих свидетелей было ноль. Итоговый proof на 342
-байта совпал. Подмена каждой пары на адрес `+4` дала отказ. Для `SetDown`
-сохранённый DLL/MAP также воспроизвёл весь proof на 94 байта.
+The index holds 5,846 entries from pinned revision `a8a21f9d`. Keys include both
+DLL address and native address. Lookup returns references to accepted bodies,
+and replay verifies MAP, both body bytes, and full replay before emitting a pair.
+On `TScreen.Create`, lookup found two operands in separately accepted `TScreen.Destroy`.
+An earlier snapshot had zero matching witnesses. The final 342-byte proof matched.
+Shifting either pair to address `+4` caused rejection. For `SetDown`, the saved
+DLL/MAP also reproduced the full 94-byte proof.
 
-Медиана шести запросов по двум привязкам с replay составила 104,11 мс при
-переборе и 103,47 мс с индексом. Опись уже была прочитана до измерения.
-Построение индекса заняло 0,82 мс. Заметный выигрыш по времени на этой выборке
-не подтверждён. [Свидетельства и отказы](witnesses.json)
+Median time across six queries over two bindings with replay was 104.11 ms by
+linear scan vs. 103.47 ms with the index (inventory already loaded before timing).
+Index construction took 0.82 ms. No meaningful speedup was confirmed on this
+sample. [Witnesses and refusals](witnesses.json)
 
-## 2. Сигнатуры и подтверждённые соседи
+## 2. Signatures and Confirmed Neighbors
 
-Маска меняет только разобранные адресные поля за пределами тела. Маскированные
-байты различаются с обычным нулём. Сравнение требует полного декодирования
-границы из MAP. Подсказки учитывают идентичные импортные переходы, уникальные
-совпадающие тела без внешних операндов и одинаковые доступные только для
-чтения данные. Сопоставление по форме и этим связям имеет статус подсказки.
+Masking replaces only parsed address fields outside the body; masked bytes are
+distinguished from literal zero. Comparison requires full decoding of the MAP
+boundary. Hints factor in identical import thunks, unique matching bodies without
+external operands, and identical read-only data. Matching by shape and these links
+carries hint status only.
 
-| Сложная выборка из 20 запросов и 60 кандидатов | Правильный аналог в топ-5 | Без результата |
+| Hard sample of 20 queries and 60 candidates | Correct match in top-5 | No result |
 | --- | ---: | ---: |
-| Прежняя эвристика | 12 | — |
-| Сохранённый BSim | 20 | — |
-| Точная сигнатура | 0 | 20 |
-| Сходство маскированных инструкций | 7 | 13 |
-| Инструкции плюс связи | 7 | 13 |
+| Previous heuristic | 12 | — |
+| Saved BSim | 20 | — |
+| Exact signature | 0 | 20 |
+| Masked instruction similarity | 7 | 13 |
+| Instructions plus links | 7 | 13 |
 
-Сложная выборка специально исключает случаи, совпадавшие после старой
-нормализации адресов. Отдельные 20 почти неизменных тел выбраны по другому
-правилу: MAP-адрес изменился, старая нормализация дала одинаковый хеш. Точный
-индекс нашёл **17 из 20** в библиотеке из 80 имён. Три остались без ответа,
-ложных первых совпадений не было. Подготовка двух образов и индекса заняла
-7,60 с. Медиана обращения к готовой таблице составила 5,15 мкс без декодирования.
-В отдельной фикстуре две одинаковые маски различились по подтверждённому
-вызываемому телу. Числовые константы сохранились. BSim остаётся основным
-поиском для сложной выборки. [Списки кандидатов и результаты](signatures.json)
+The hard sample explicitly excludes cases that matched under old address
+normalization. A separate set of 20 near-identical bodies was chosen by another
+rule: MAP address changed while old normalization gave the same hash. The exact
+index found **17 of 20** in a library of 80 names, leaving three unanswered with
+zero false top-1 matches. Preparing both images and the index took 7.60 s; median
+lookup in the built table was 5.15 µs without decoding. On a separate fixture,
+two identical masks were separated by a confirmed callee body while numeric
+constants stayed intact. BSim remains the primary search for the hard sample.
+[Candidate lists and results](signatures.json)
 
-## 3. Сводка по стеку в штатной диагностике
+## 3. Stack Summary in Standard Diagnostics
 
-`proof_diagnostics.py` показывает обращения относительно EBP и ESP, их ширину,
-сохранение регистров на входе и очистку при `ret`. При обычном EBP-прологе
-выделяет области кадра. Наблюдение само по себе не присваивает слоту исходный
-тип или имя. У принятого `SetDown` сводки совпали. Для двух архивных отказов
-отсутствует compiled-сторона, поэтому сравнение осталось неполным. В тестах
-подмена ширины слота и очистки стека выявляется без изменения вердикта.
-[Архивные отчёты](stack.json)
+`proof_diagnostics.py` reports EBP- and ESP-relative accesses, widths, callee-save
+register pushes on entry, and `ret` stack cleanup, highlighting frame regions for
+standard EBP prologues. Observation alone does not assign original slot types or
+names. Summaries matched on accepted `SetDown`. Two archived refusals lack a
+compiled side, leaving comparison partial. In tests, mutating slot width or stack
+cleanup is detected without altering the verdict.
+[Archived reports](stack.json)
 
-## 4. Привязанные к инструкции подсказки типов
+## 4. Instruction-Bound Type Hints
 
-В `SetDown` сохранена подсказка для чтения `EAX` со значениями 0 и 1 в точке
-`0x0045A629`. JSON фиксирует образ, тело, инструкцию, её байты и хеш
-доказательства. Две независимые копии приняли подсказку одинаково. Повтор
-ничего не изменил, ручная заметка сохранилась при конфликте. Подмены образа,
-инструкции, регистра и доказательства отклонены. Проверка работает с
-переносимым JSON. Автоматическая запись в Ghidra в эту серию не входила.
-[Подсказка](type-hints.json) · [Контроль импорта](type-hint-checks.json)
+In `SetDown`, a hint is recorded for reading `EAX` with values 0 and 1 at
+`0x0045A629`. The JSON pins image, body, instruction, its bytes, and proof hash.
+Two independent copies applied the hint identically; re-running changed nothing,
+and manual notes survived conflicts. Mutations to image, instruction, register,
+or proof were rejected. Verification operates on portable JSON; automatic Ghidra
+write-back was outside this series.
+[Hint](type-hints.json) · [Import controls](type-hint-checks.json)
 
-## 5. Целевые пробы Delphi
+## 5. Targeted Delphi Probes
 
-На двух небольших фикстурах сравнили перебор четырёх известных пар параметров
-с предварительным отбором по очистке стека и ветке проверки переполнения.
-При том же точном результате число компиляций кандидатов снизилось с шести до
-двух, суммарное время компиляции — с 0,200 до 0,086 с. При неизменной форме
-стека лишняя арифметическая операция не прошла точную сверку. Это проверка двух
-форм Delphi, перенос на произвольный отказ пока не измерен.
-[Варианты и контроль](delphi-variants.json)
+On two small fixtures, exhaustive search over four known parameter pairs was
+compared with pre-filtering by stack cleanup and overflow-check branch. Achieving
+the same exact result, candidate compilations dropped from six to two and total
+compile time from 0.200 s to 0.086 s. With identical stack layout, an extra
+arithmetic operation failed exact comparison. This checks two Delphi shapes;
+generalization to arbitrary refusals is unmeasured.
+[Variants and controls](delphi-variants.json)
 
-## Воспроизведение
+## Reproduction
 
-Из корня репозитория запустите `run_chain.py` через локальный recovery Python
-и передайте новый каталог под `.local`. Понадобятся сохранённый carrier
-`roadmap15-followup-pair/carrier-1` и пара DLL/MAP из проверки BSim в
-`canonical-pe-cache-242d3222/artifacts`. Для отдельной переносимой подсказки
-доступна команда `python tools/recovery_type_hints.py HINTS --annotations JSON`.
-Параметр `--out` сохраняет результат в новом файле.
+From the repository root, run `run_chain.py` with the local recovery Python and
+pass a new directory under `.local`. Requires saved carrier
+`roadmap15-followup-pair/carrier-1` and the DLL/MAP pair from the BSim check in
+`canonical-pe-cache-242d3222/artifacts`. For standalone portable hints, run
+`python tools/recovery_type_hints.py HINTS --annotations JSON` (`--out` writes to
+a new file).
 
-## Сравнение двух маршрутов на шести семействах
+## Comparing Two Routes Across Six Families
 
-Снимок `f9188d40` и уже сохранённые локально Git-ссылки зафиксированы в
-[плане](route-plan.json). Селектор архивных отказов VCL142 выдал два кандидата
-и ноль подходящих для обычного проверяющего профиля. Для сравнения использовали
-четыре заранее зафиксированных семейства Controls и два тела TScreen. Все шесть
-перекомпилированы на одном профиле Delphi. Один свежий DLL/MAP в каждой из
-четырёх пар использовали оба маршрута, порядок их запуска чередовался.
+Snapshot `f9188d40` and locally saved Git refs are pinned in
+[the plan](route-plan.json). The archived VCL142 refusal selector produced two
+candidates and zero eligible under the standard checker profile. For comparison,
+we used four pre-pinned `Controls` families and two `TScreen` bodies, all six
+recompiled under one Delphi profile. Both routes shared one fresh DLL/MAP in each
+of four alternating pairs.
 
-В обоих маршрутах штатные проверки готовят известные свидетельства. При
-отказе текущий маршрут ищет подтверждённую пару адресов в том же сохранённом
-снимке. Индексированный маршрут ищет её до первой пробы. В поиск не допускается
-свидетельство от тела из проверяемой группы. У обеих веток все 16 строгих
-доказательств совпали со своими сохранёнными результатами.
+In both routes, standard checks prepare known witnesses. On refusal, the current
+route searches the same saved snapshot for a confirmed address pair; the indexed
+route searches before the first probe. No witness from a body in the checked
+group is permitted. Across both arms, all 16 strict proofs matched their saved
+results.
 
-| Медиана четырёх пар | Текущий маршрут | Индексированный маршрут |
+| Median of four pairs | Current route | Indexed route |
 | --- | ---: | ---: |
-| Строгие пробы | 17 | 16 |
-| Доказанные байты | 2 905 | 2 905 |
-| До первой приёмки с готовой описью | 2,823 с | 2,704 с |
-| До последней приёмки с готовой описью | 4,026 с | 3,496 с |
-| Доказанных байтов/ч с готовой описью | 2 598 081 | 2 992 685 |
-| До последней приёмки с разовой загрузкой описи | 18,895 с | 18,365 с |
-| Доказанных байтов/ч с разовой загрузкой описи | 553 470 | 569 450 |
+| Strict probes | 17 | 16 |
+| Proven bytes | 2,905 | 2,905 |
+| To first acceptance (preloaded inventory) | 2.823 s | 2.704 s |
+| To last acceptance (preloaded inventory) | 4.026 s | 3.496 s |
+| Proven bytes/h (preloaded inventory) | 2,598,081 | 2,992,685 |
+| To last acceptance (with one-time inventory load) | 18.895 s | 18.365 s |
+| Proven bytes/h (with one-time inventory load) | 553,470 | 569,450 |
 
-Время включает свежую компиляцию, приёмку DLL/MAP, поиск свидетелей и строгую
-сверку. Разовое чтение двух описей Git заняло 14,870 с. При готовой описи
-ускорение составило 13,2% по времени и наблюдалось в трёх парах из четырёх.
-Все отличия по числу проб пришлись на `TScreen.Create`. Медиана проверки
-этого семейства упала с 0,512 до 0,341 с. Первое тело в общей очереди было
-одинаковым в обоих режимах. [Замеры по каждому семейству](route-results.json)
+Timings cover fresh compilation, DLL/MAP acceptance, witness lookup, and strict
+verification. One-time loading of the two Git inventories took 14.870 s. With
+preloaded inventory, speedup was 13.2% and appeared in three of four pairs. All
+probe-count differences occurred in `TScreen.Create`, whose family median dropped
+from 0.512 s to 0.341 s. The first body in the shared queue was identical in both
+modes. [Per-family timings](route-results.json)
 
-Отказов стека или ABI на этих телах не было. На отдельной Delphi-фикстуре
-намеренно неверный ABI дал иную очистку стека. После отказа перебор потребовал
-трёх дополнительных компиляций, а целевой отбор — одной. Данный контроль
-считался отдельно от 2 905 байтов. [Контроль ABI](abi-control.json)
+No stack or ABI failures occurred on these bodies. On a separate Delphi fixture,
+an intentionally wrong ABI produced different stack cleanup: after refusal,
+exhaustive search needed three extra compilations vs. one for targeted selection.
+This control was counted separately from the 2,905 bytes. [ABI control](abi-control.json)
 
-На второй, непересекающейся паре DLL точный индекс нашёл 15 из 20 почти
-неизменных тел, оставил пять без результата и не дал ложного первого
-совпадения. Сложный поиск остаётся за BSim. [Независимый быстрый путь](exact-fast-path.json)
+On a second disjoint DLL pair, the exact index found 15 of 20 near-identical
+bodies, left five unanswered, and produced zero false top-1 matches. Hard search
+remains with BSim. [Independent fast path](exact-fast-path.json)
 
-Проверенный маршрут годится для повторов с уже подготовленной описью. В этой
-серии ускорилась одна семья благодаря двум адресам из сохранённой ревизии `a8a21f9d`,
-которой ещё нет в локальном `main`. Общий поиск по умолчанию не изменился.
-Результаты отражают скорость повторной проверки, source credit равен нулю.
+The verified route suits replays with an already-loaded inventory. In this series
+one family sped up thanks to two addresses from saved revision `a8a21f9d`, not
+yet in local `main`. Default general search did not change. Results reflect
+re-verification speed; source credit is zero.
 
-Для повтора передайте `route-selector.json` и новый каталог под `.local`
-скрипту `route_benchmark.py`. Скрипт читает только закреплённые локальные
-Git-объекты и сохранённые архивы.
+To reproduce, pass `route-selector.json` and a new directory under `.local` to
+`route_benchmark.py`. The script reads only pinned local Git objects and saved
+archives.

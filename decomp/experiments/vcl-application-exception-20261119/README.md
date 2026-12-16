@@ -1,7 +1,7 @@
-# Диспетчеризация исключений VCL
+# VCL Application Exception Dispatch
 
-В сборку включено 142 внеиндексных байта исходного `TApplication.HandleException` из `pascal-vcl-142/Forms.pas`. Владение входом подтверждено ранее принятым прямым вызовом. Свежий MAP, полный CFG, ABI, relocation и побайтовый replay подтверждены. [Границы](forecast.json) · [Доказательства](proof.json)
+142 off-index bytes of original `TApplication.HandleException` from `pascal-vcl-142/Forms.pas` are installed into the build. Entry ownership is confirmed by a previously accepted direct call. Fresh MAP, full CFG, ABI, relocation, and byte-exact replay are verified. [Bounds](forecast.json) · [Proofs](proof.json)
 
-Отдельный проект компиляции удерживает `EAbort`, чтобы обе проверки класса сверялись с реальными VMT. В основной образ устанавливается тело из `Forms.pas`. Вспомогательная обёртка проекта компиляции остаётся без зачёта. Метаданные классов, RTL и существующий объект приложения сохраняют своих владельцев.
+A separate compilation project retains `EAbort` so both class checks resolve against real VMTs. The body from `Forms.pas` is installed into the main image; the helper compilation wrapper receives no credit. Class metadata, RTL, and the existing application object retain their owners.
 
-После правки соберите [полный EXE](../../recovered/README.md) и проверьте обработку `EAbort`, обычного `Exception` и назначенного обработчика исключений в изолированной копии. Эти сценарии остаются открытыми.
+After editing, build the [full EXE](../../recovered/README.md) and test `EAbort`, regular `Exception`, and a custom exception handler in an isolated copy. These scenarios remain pending.

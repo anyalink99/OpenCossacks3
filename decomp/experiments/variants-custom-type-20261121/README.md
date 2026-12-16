@@ -1,17 +1,17 @@
-# Пользовательские типы Delphi Variant
+# Delphi Custom Variant Types
 
-`CastToOle` спрашивает тип о доступном OLE-представлении, вызывает виртуальное
-преобразование или поднимает ошибку. `Destroy` заменяет запись
-типа признаком недоступности под исходной критической секцией.
+`CastToOle` queries the type for an available OLE representation, invokes the virtual
+conversion, or raises an error. `Destroy` replaces the type slot with an
+unavailable sentinel under the original critical section.
 
-Два полных тела занимают 195 байт, из них 195 вне старого
-индекса. Для каждого тела проверены отдельный слот VMT, Delphi MAP, CFG и
-побайтовое связывание. Инициализация и финализация подтверждают адреса
-центральной таблицы типов и критической секции. Эти данные и память созданных
-Variant-значений остаются на нативных границах. `LeftPromotion`,
-`RightPromotion` и `OlePromotion` установлены через существующий DCU-слой.
+The two full bodies occupy 195 bytes, all 195 outside the old
+index. Each body is verified against its VMT slot, Delphi MAP, CFG, and
+byte-exact binding. Initialization and finalization confirm the addresses of the
+central type table and critical section. That data and the memory of created
+Variant values remain on native boundaries. `LeftPromotion`,
+`RightPromotion`, and `OlePromotion` are installed through the existing DCU layer.
 
-Из корня запустите `python decomp/experiments/variants-custom-type-20261121/verify.py`.
-[Proof](proof.json) хранит границы и правила передачи. Стадии редактирования и
-поведения в игре ещё предстоят. Путь к EXE описан в
+From the repository root, run `python decomp/experiments/variants-custom-type-20261121/verify.py`.
+[Proof](proof.json) stores boundaries and calling rules. Source-edit and
+in-game behavior stages remain pending. The path to the EXE is described in
 [CONTRIBUTING.md](../../../CONTRIBUTING.md).

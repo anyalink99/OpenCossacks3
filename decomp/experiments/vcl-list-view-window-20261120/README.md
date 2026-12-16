@@ -1,7 +1,7 @@
-# Окно TListView и преобразование данных списка
+# TListView Window and List Data Conversion
 
-Установлены 11 методов и вложенных функций на 1 085 уникальных байт, из них 1 085 вне исторического индекса. [Границы](forecast.json) · [Доказательства](proof.json)
+11 methods and nested functions totaling 1,085 unique bytes are installed, all 1,085 outside the historical index. [Bounds](forecast.json) · [Proof](proof.json)
 
-Партия покрывает создание и освобождение окна, выбор стилей Win32, перенаправление уведомлений о смене canvas, выбор изображений элементов и вложенные преобразования состояний и длины строк для хранения. Доказательство сверяет таблицы стилей, класс SysListView32, пустой набор флагов, флаг NewStyleControls и вызов RTL для освобождения оконного callback.
+The batch covers window creation and destruction, Win32 style selection, forwarding canvas change notifications, selecting item images, and nested state and string-length conversions for storage. The proof verifies style tables, the SysListView32 class, the empty flag set, the NewStyleControls flag, and the RTL call freeing the window callback.
 
-Операции системного Common Controls, сериализация целого списка и оставшиеся оконные обработчики сохраняют текущие привязки. После правки соберите [полный EXE](../../recovered/README.md) и проверьте несколько режимов списка, выбор изображений, вложенные флаги уведомлений и освобождение окна. Проверки редактирования и выполнения ожидаются.
+System Common Controls operations, full-list serialization, and remaining window handlers retain their current bindings. After editing, build the [full EXE](../../recovered/README.md) and test multiple list view modes, image selection, nested notification flags, and window destruction. Edit and runtime checks are pending.

@@ -680,6 +680,18 @@ begin
   ApplyLivePortSettingsForProject(gProject);
 end;
 
+procedure SyncPortUILangFromProject(Proj: TXProject);
+var
+  LocalePath: AnsiString;
+begin
+  if (Proj = nil) or (Proj.Resources = nil) then Exit;
+  LocalePath := Proj.Resources.GetLocaleTableFileName;
+  if LocalePath = '' then
+    LocalePath := Proj.Resources.GetLocaleTableListFileName;
+  if LocalePath <> '' then
+    SyncPortUILangFromLocalePath(LocalePath);
+end;
+
 procedure EnsureLiveOverlayInitialized(Proj: TXProject);
 var
   Overlay: TReplayLiveOverlay;
@@ -716,6 +728,7 @@ begin
     Overlay.SetReplayCollapsed(S^.ReplayOverlayCollapsed);
   end;
   ApplyLivePortSettingsForProject(Proj);
+  SyncPortUILangFromProject(Proj);
 end;
 
 function FindGuiControlRecursive(Root: TOSWBaseSceneObject; const CtrlName: AnsiString): TOSWBaseGuiControl;
@@ -805,6 +818,7 @@ begin
       Proj.GetScene.CurrentBuffer.Height);
 
   { Update native Cossacks 3 'Settings' panel injector & sync live display preferences }
+  SyncPortUILangFromProject(Proj);
   GuiRoot := Proj.GetGuiBaseControl;
   UpdateNativeSettingsInjector(GuiRoot);
   if GetPortSettings <> nil then
@@ -828,7 +842,7 @@ begin
     SnapCount := Proj.FRecordManager.GetReplaySnapshotCount;
     St.SnapshotCount := SnapCount;
     if St.IsSeeking then
-      St.ExtraBadgeText := 'SEEKING ' + FormatOverlayTimeMMSS(Proj.FRecordManager.FReplaySeekTarget) + '...'
+      St.ExtraBadgeText := C3UILocalizeSeekingToText(Proj.FRecordManager.FReplaySeekTarget)
     else
       St.ExtraBadgeText := '';
     Overlay.SetState(St);
@@ -939,7 +953,7 @@ begin
           RM.CaptureReplaySnapshotNow(False);
         Proj.SetProgressPauseMode(RM.FReplayPaused);
         GetReplayLiveOverlay.ShowToast(
-          'Перемотка ' + FormatOverlayTimeMMSS(RM.FRecordedTime), 1.5);
+          C3UILocalizeSeekToast(RM.FRecordedTime), 1.5);
       end;
     end
     else if RM.FReplayPaused then

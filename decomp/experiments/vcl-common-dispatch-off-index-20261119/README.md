@@ -1,7 +1,7 @@
-# Внеиндексные методы общих контролов VCL
+# Off-Index VCL Common Control Methods
 
-В локальную сборку включён 31 метод `ComCtrls`, 3 056 уникальных байтов вне замороженного индекса. Тела охватывают вкладки, списки, ползунки, индикаторы, панели инструментов и расширенные выпадающие списки. Они обрабатывают создание окон, ввод, отрисовку, обновление состояния и уведомления. [Перечень и границы](forecast.json)
+31 `ComCtrls` methods totaling 3,056 unique bytes outside the frozen index are installed into the local build. The bodies cover tabs, lists, trackbars, progress bars, toolbars, and extended combo boxes, handling window creation, input, rendering, state updates, and notifications. [Inventory and bounds](forecast.json)
 
-Владелец каждого тела подтверждён по VMT или DMT, IDR и строкам Pascal в свежем MAP. Полный CFG ограничен собственным телом и следующей независимой границей. Replay восстановил исходные байты без байтов выравнивания. Существующие экземпляры контролов и Windows сохраняют владение окнами, вкладками, элементами списков и изображениями. [Доказательства](proof.json)
+Ownership of each body is confirmed by VMT or DMT, IDR, and Pascal lines in fresh MAP. The full CFG is bounded by its own body and the next independent boundary. Replay restored the original bytes excluding alignment padding. Existing control instances and Windows retain ownership of windows, tabs, list items, and images. [Proofs](proof.json)
 
-Для проверки правки соберите [полный EXE](../../recovered/README.md) из рабочей копии. В изолированном запуске воспроизведите соответствующий сценарий создания окна, выбора вкладки, прокрутки или операции со списком. Проверки правки и GUI остаются открытыми.
+To test an edit, build the [full EXE](../../recovered/README.md) from a working copy. In an isolated run, exercise the corresponding window creation, tab selection, scrolling, or list operation scenario. Source-edit and GUI checks remain pending.

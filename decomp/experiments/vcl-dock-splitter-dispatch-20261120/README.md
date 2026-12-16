@@ -1,7 +1,7 @@
-# Оконные сообщения docking и отрисовка разделителей VCL
+# VCL Docking Window Messages and Splitter Rendering
 
-Установлены 13 методов TDockTree и TSplitter на 1 764 уникальных байт, из них 1 423 вне исторического индекса. [Границы](forecast.json) · [Доказательства](proof.json)
+13 TDockTree and TSplitter methods totaling 1,764 unique bytes are installed, of which 1,423 are outside the historical index. [Bounds](forecast.json) · [Proof](proof.json)
 
-TDockTree.WindowProc маршрутизирует мышь, изменение курсора, подсказки и docking-уведомления. Связанные методы масштабируют, смещают и удаляют зоны, определяют попадание мыши и рисуют разделитель. Методы TSplitter обновляют линию, обрабатывают клавиши и освобождают выделенные ресурсы. Доказательство сверяет типы дочерних контролов, таблицу курсоров и положение PATINVERT в аргументах Win32 PatBlt. Ссылки на глобальный Screen и прочие методы VCL сохраняют привязку к базовому образу.
+TDockTree.WindowProc routes mouse, cursor change, hint, and docking notifications. Related methods scale, shift, and remove zones, perform mouse hit-testing, and draw the splitter. TSplitter methods update the line, handle keys, and free allocated resources. The proof verifies child control types, the cursor table, and the position of PATINVERT in Win32 PatBlt arguments. References to global Screen and other VCL methods keep their bindings to the base image.
 
-После правки соберите [полный EXE](../../recovered/README.md) и проверьте перетаскивание разделителя мышью, смену курсора, подсказки и закрытие присоединённого окна. Проверки редактирования и выполнения ожидаются.
+After editing, build the [full EXE](../../recovered/README.md) and verify mouse dragging of the splitter, cursor changes, hints, and closing a docked window. Edit and runtime checks are pending.

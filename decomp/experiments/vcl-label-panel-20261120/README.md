@@ -1,7 +1,7 @@
-# Отрисовка и размещение панели и меток VCL
+# VCL Panel and Label Painting and Layout
 
-Установлены пять методов на 965 уникальных байт, из них 965 вне исторического индекса. Свежий Delphi MAP, VMT, DMT, полные CFG и relocation replay подтверждают интервалы. [Границы](forecast.json) · [Доказательства](proof.json)
+Five methods totaling 965 unique bytes are installed, all 965 outside the historical index. Fresh Delphi MAP, VMT, DMT, full CFGs, and relocation replay confirm the intervals. [Bounds](forecast.json) · [Proof](proof.json)
 
-Панель вычисляет рамку и выравнивание подписи, а её параметры окна учитывают обычную и современную рамку. Метки рассчитывают перенос и размеры текста, прозрачность и направление справа налево. Подтверждены отдельные таблицы выравнивания, переносов и рамок, метрика строки и проверка класса владельца связанной метки.
+The panel computes bevels and caption alignment, and its window parameters account for classic and modern borders. Labels calculate word wrapping, text dimensions, transparency, and right-to-left direction. Separate alignment, wrap, and border tables, string metrics, and the owner class check for a linked label are confirmed.
 
-Объекты Canvas, платформенная отрисовка и инициализация NewStyleControls остаются зависимостями базового образа. После правки соберите [полный EXE](../../recovered/README.md), проверьте перенос, выравнивание, авторазмер и рамки в обеих конфигурациях. Проверка редактирования и выполнения ожидается.
+Canvas objects, platform drawing, and NewStyleControls initialization remain base-image dependencies. After editing, build the [full EXE](../../recovered/README.md) and test wrapping, alignment, autosizing, and borders in both configurations. Edit and runtime verification are pending.

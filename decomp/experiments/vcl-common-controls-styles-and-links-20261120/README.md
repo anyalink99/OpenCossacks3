@@ -1,7 +1,7 @@
-# Стили общих контролов и классы связи действий VCL
+# VCL Common Control Styles and Action Link Classes
 
-Установлены девять методов на 419 уникальных байт, из них 395 вне исторического индекса. [Границы](forecast.json) · [Доказательства](proof.json)
+Nine methods totaling 419 unique bytes are installed, including 395 outside the historical index. [Bounds](forecast.json) · [Proofs](proof.json)
 
-Партия покрывает создание ползунка, индикатора прогресса и контейнера прокрутки, выбор состояния кнопки, шаблон диалога изображения и классы связи действий. Доказательство сверяет VMT и динамические селекторы, Win32-имена, таблицы флагов, класс связи действия и имя шаблона.
+The batch covers creating trackbars, progress bars, and scroll boxes, button state selection, the picture dialog template, and action-link classes. The proof checks VMT and dynamic selectors, Win32 class names, flag tables, the action-link class, and template name.
 
-Темы, системные окна и базовые обработчики сохраняют существующие привязки. После правки соберите [полный EXE](../../recovered/README.md) и проверьте вертикальные и горизонтальные стили, индикатор, состояние кнопки и открытие диалога изображения. Проверки редактирования и выполнения ожидаются.
+Themes, system windows, and base handlers retain their existing bindings. After editing, build the [full EXE](../../recovered/README.md) and test vertical and horizontal styles, progress indicators, button states, and opening the picture dialog. Source-edit and runtime verification remain pending.

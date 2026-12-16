@@ -1,7 +1,7 @@
-# Службы Indy по имени и порту
+# Indy Service Lookups by Name and Port
 
-Два метода из редактируемого IdStackWindows.pas дают 483 уникальных байта исходного EXE. Из них 349 вне прежнего фиксированного индекса.
+Two methods from editable `IdStackWindows.pas` contribute 483 unique bytes of the original EXE, of which 349 lie outside the prior pinned index.
 
-Свежая сборка Delphi 7 и MAP подтверждают границы обоих методов. Таблица Indy из 112 экспортов, номера и переходы загрузочных процедур и адреса переменных подтверждают используемые ячейки Winsock. Особый дескриптор array of PChar проверяется по Pascal, двум операциям Delphi над динамическими массивами, содержимому RTTI и перемещениям. Загрузчик строк опирается на ранее закреплённую привязку в опыте zlib-104. Сами зависимости не получают зачёт.
+Fresh Delphi 7 compilation and MAP confirm boundaries for both methods. Indy's 112-export table, loader routine indices and branches, and variable addresses confirm the Winsock slots used. The custom `array of PChar` descriptor is verified via Pascal, two Delphi dynamic-array operations, RTTI content, and relocations. The string loader relies on a binding pinned earlier in `zlib-104`. Dependencies themselves receive no credit.
 
-Полный CFG, ABI, relocation, байты после replay и интервалы владения записаны в proof.json. Свежая проверка воспроизводится через verify.py. Проверки редактирования и поведения остаются открытыми.
+Full CFG, ABI, relocations, post-replay bytes, and ownership intervals are recorded in `proof.json`. Fresh verification runs via `verify.py`. Edit and behavior checks remain open.

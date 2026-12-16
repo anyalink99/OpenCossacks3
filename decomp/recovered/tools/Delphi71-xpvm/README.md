@@ -1,55 +1,66 @@
-# Delphi 7.1 с детерминированной раскладкой памяти (профиль `delphi71-xpvm`)
+# Delphi 7.1 with Deterministic Memory Layout (`delphi71-xpvm` Profile)
 
-Официальный `bin` Delphi 7.1 Update из [tools/Delphi71](../Delphi71/README.md), в котором заменён только
-`DCC32.EXE`. Библиотеки слоёв этого профиля — `tools/Delphi71/lib`. Профиль утверждён владельцем
-4 декабря 2026 (решение Q-SYNORD4-1 = A) для отдельной сборки `LoadNewStyle` (0x8A1C88) из SynEdit;
-существующие слои SynEdit остаются на Delphi 7.0.
+Official Delphi 7.1 Update `bin` from [tools/Delphi71](../Delphi71/README.md) with only
+`DCC32.EXE` replaced. Libraries for layers using this profile come from
+`tools/Delphi71/lib`. The profile was approved by the owner on December 4, 2026
+(decision Q-SYNORD4-1 = A) for the separate build of SynEdit's `LoadNewStyle`
+(`0x8A1C88`); existing SynEdit layers stay on Delphi 7.0.
 
-## Что изменено
+## What Changed
 
-DCC32 выбирает форму выхода из `try..except` по `Exit` по байту временной арены компилятора, который
-он не инициализирует (узел вызова строковой функции, см. `.local/wave11/SYNVAR/rules.md`). На
-современной Windows адреса арены зависят от случайного размещения `VirtualAlloc`/`LocalAlloc`, поэтому
-этот байт и код меняются от запуска к запуску. Шим делает размещение памяти самого DCC32
-детерминированным, как в Windows XP:
+DCC32 selects the `Exit`-from-`try..except` codegen form based on an uninitialized byte
+in the compiler's temporary arena (a string-function call node; see
+`.local/wave11/SYNVAR/rules.md`). On modern Windows, arena addresses depend on
+randomized `VirtualAlloc`/`LocalAlloc` placement, causing that byte and emitted code to
+vary across runs. The shim makes DCC32's own memory placement deterministic, matching
+Windows XP:
 
-- блоки `LocalAlloc`/`LocalReAlloc` от `0x7EFF0` байт берутся через `VirtualAlloc` без случайного смещения кучи;
-- каждый `VirtualAlloc(NULL, …)` DCC32 получает наименьший свободный адрес с шагом 64 КБ начиная с `0x10000000`.
+- `LocalAlloc`/`LocalReAlloc` blocks of `0x7EFF0` bytes or more are allocated via
+  `VirtualAlloc` without randomized heap offsets;
+- every `VirtualAlloc(NULL, …)` from DCC32 receives the lowest free address aligned to
+  64 KB starting from `0x10000000`.
 
-Логика компилятора не меняется: в официальном образе четыре import thunk (`LocalAlloc`, `LocalFree`,
-`LocalReAlloc`, `VirtualAlloc`) заменены переходом `jmp rel32; nop` в новую секцию `.w13`
-(RVA `0xC9000`, 0x200 байт файла, заполнение `0xCC`), где лежит собранный [xpvm_stub.asm](xpvm_stub.asm).
-Остальные байты `DCC32.EXE`, включая таблицу релокаций, и все остальные файлы `bin` совпадают с 7.1.
+Compiler logic is unchanged: in the official image, four import thunks (`LocalAlloc`,
+`LocalFree`, `LocalReAlloc`, `VirtualAlloc`) are replaced by `jmp rel32; nop` into a
+new `.w13` section (RVA `0xC9000`, `0x200` file bytes, padded with `0xCC`) containing
+the assembled [xpvm_stub.asm](xpvm_stub.asm). All other bytes of `DCC32.EXE`, including
+the relocation table, and all other `bin` files are identical to 7.1.
 
-## Происхождение и воспроизведение
+## Provenance and Reproduction
 
 ```powershell
-python tools/delphi71_xpvm.py verify     # пересобирает DCC32.EXE в памяти и сверяет все файлы с manifest.json
-python tools/delphi71_xpvm.py build      # записывает bin/ заново
+python tools/delphi71_xpvm.py verify     # rebuilds DCC32.EXE in memory and checks all files against manifest.json
+python tools/delphi71_xpvm.py build      # rewrites bin/ from scratch
 ```
 
-Входы закреплены в [manifest.json](manifest.json): официальный `DCC32.EXE` 7.1
-(`6d2fdf49…`, получен `tools/delphi71_update.py` из установщика Embarcadero), NASM репозитория
-(`decomp/recovered/tools/nasm.exe`, 3.01), исходник шима и его машинный код (287 байт, `dfefe968…`).
-Результат: `DCC32.EXE` sha256 `95b0fd4a31474d311b20cee6b09ad861311a2ebb244173c1b6b14223386c8af6`,
-754 688 байт. Это тот же файл, на котором 3–4 декабря 2026 сделаны измерения волны 13
-(`C:/Temp/w13-COMPILER-lab/xpheap71`; исходник `xpvm_stub2_71.asm`, sha256 `2f696d8b…`; здесь
-переписаны только комментарии, машинный код тот же).
+Inputs are pinned in [manifest.json](manifest.json): official `DCC32.EXE` 7.1
+(`6d2fdf49…`, extracted by `tools/delphi71_update.py` from the Embarcadero installer),
+repository NASM (`decomp/recovered/tools/nasm.exe`, 3.01), shim source, and its machine
+code (287 bytes, `dfefe968…`). Output: `DCC32.EXE` sha256
+`95b0fd4a31474d311b20cee6b09ad861311a2ebb244173c1b6b14223386c8af6`, 754,688 bytes. This
+is the exact same binary used for Wave 13 measurements on December 3–4, 2026
+(`C:/Temp/w13-COMPILER-lab/xpheap71`; source `xpvm_stub2_71.asm`, sha256 `2f696d8b…`;
+only comments were rewritten here, machine code is identical).
 
-## Измерения (волна 13)
+## Measurements (Wave 13)
 
-- 7.1 + шим: исходный порядок `SynLocaleProbe.dpr` 10/10 одинаковых сборок; порядок
-  `SynLoadNewStyleProbe.dpr` 10/10 одинаковых сборок с родной формой `LoadNewStyle`; без шима тот же
-  порядок даёт родную форму примерно в 1 из 5 запусков.
-- Шим не меняет остальной вывод: GLScene `GeometryCatalogProbe.dpr` и `SynLocaleProbe.dpr` (7.0 + аналогичный
-  шим) совпадают со штатной сборкой вне меток времени `.rsrc`.
-- Результат не зависит от длины пути рабочего каталога и от базы `0x10000000`/`0x20000000`.
-- Повторная проверка в репозитории (SYNPROF): собранный здесь `DCC32.EXE` дал одинаковое тело `LoadNewStyle`
-  (sha256/16 `4259188b1c2caaad`, родная форма выходов) в двух сборках по короткому пути и в сборке по длинному
-  пути с посторонними DCU и предварительной сборкой 7.0 в том же каталоге.
+- 7.1 + shim: original `SynLocaleProbe.dpr` order gave 10/10 identical builds;
+  `SynLoadNewStyleProbe.dpr` order gave 10/10 identical builds with the native
+  `LoadNewStyle` form; without the shim, the same order produces the native form in
+  roughly 1 out of 5 runs.
+- The shim does not alter other outputs: GLScene `GeometryCatalogProbe.dpr` and
+  `SynLocaleProbe.dpr` (7.0 + equivalent shim) match the stock build outside `.rsrc`
+  timestamps.
+- Results are independent of working-directory path length and of base address
+  `0x10000000` vs `0x20000000`.
+- Re-verification in the repository (SYNPROF): the `DCC32.EXE` built here produced the
+  exact same `LoadNewStyle` body (sha256/16 `4259188b1c2caaad`, native exit form) in
+  two short-path builds and in a long-path build with unrelated DCUs and a prior 7.0
+  build in the same directory.
 
-## Ограничения
+## Limitations
 
-- Профиль применяется только к слоям, где он доказан (сейчас — `LoadNewStyle`). Остальной код 7.1
-  собирается штатным `tools/Delphi71/bin/DCC32.EXE`.
-- Наличие компилятора не даёт source credit; тела засчитываются только полным Pascal/MAP/CFG/ABI/replay proof.
+- The profile is applied only to layers where it is proved (currently `LoadNewStyle`).
+  Other 7.1 code builds with stock `tools/Delphi71/bin/DCC32.EXE`.
+- Having the compiler grants no source credit; bodies are counted only via full
+  Pascal/MAP/CFG/ABI/replay proof.

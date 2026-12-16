@@ -1,38 +1,38 @@
-# Один носитель для двух связанных семейств
+# One Carrier for Two Linked Families
 
-Сравнили три последовательности штатной команды `prepare-bindings --last-dependency` на одном прогнозе и одном producer receipt. Семейство №26 содержит `ComCtrls.InitToolMenuHooks` (53 байта), №39 — `ComCtrls.ToolMenuGetMsgHook` (724 байта). Обоим нужны ячейки `LastMousePos` и `StillModal`. Пара была описана в [предыдущем архивном сравнении](../linked-family-replay-20261119/README.md). Для измерения стоимости повторной подготовки отдельно запустили №26, затем сравнили два последовательных вызова CLI и один вызов с двумя рангами. Во всех режимах зафиксированные хеши полностью совпали.
+Compared three invocations of standard `prepare-bindings --last-dependency` on the same forecast and producer receipt. Family #26 holds `ComCtrls.InitToolMenuHooks` (53 bytes); #39 holds `ComCtrls.ToolMenuGetMsgHook` (724 bytes). Both need cells `LastMousePos` and `StillModal`. The pair was described in the [previous archived comparison](../linked-family-replay-20261119/README.md). To measure repeated preparation overhead, we ran #26 alone, then compared two sequential CLI calls against one call passing both ranks. Recorded hashes matched identically across all modes.
 
-## Что открывается повторно
+## What Gets Reopened
 
-Счётчик Python `open` записывает обращения к четырём конкретным файлам. Это логические открытия файлов, в том числе для хеширования. Дисковый кэш ОС может обслуживать их из памяти.
+A Python `open` counter logs accesses to four specific files. These are logical file opens (including hashing); the OS page cache may serve them from memory.
 
-| Последовательность | Процессов CLI | Исходный EXE | Native-индекс | DLL | MAP | Подготовка носителя, с |
+| Sequence | CLI processes | Original EXE | Native index | DLL | MAP | Carrier prep, s |
 |---|---:|---:|---:|---:|---:|---:|
-| №26 | 1 | 1 | 2 | 2 | 3 | 2,213 |
-| №26, затем №39 отдельной командой | 2 | 2 | 4 | 4 | 6 | 4,491 |
-| №26 и №39 одной командой | 1 | 1 | 2 | 2 | 3 | 2,223 |
+| #26 | 1 | 1 | 2 | 2 | 3 | 2.213 |
+| #26, then #39 in a separate command | 2 | 2 | 4 | 4 | 6 | 4.491 |
+| #26 and #39 in one command | 1 | 1 | 2 | 2 | 3 | 2.223 |
 
-Экономия на самой подготовке для этой пары составила 2,268 с. Оба ранга передаются существующей опцией `--rank`, по одному аргументу на семейство. Для этой пары достаточно одного аутентифицированного носителя на процесс, а межпроцессный кэш не требуется. В историческом тесте `related.py` обе стратегии уже открывали носитель один раз на пару. К тому замеру эта экономия неприменима.
+Preparation savings alone were 2.268 s for this pair. Both ranks pass via the existing `--rank` flag, one argument per family. One authenticated carrier per process suffices for this pair, needing no cross-process cache. In the historical `related.py` test, both strategies already opened the carrier once per pair, so this saving does not apply to that benchmark.
 
-## Время и результат
+## Timing and Results
 
-| Последовательность | Вся команда/цепочка, с | Первая / последняя приёмка, с | Строгих проб | Архивных байтов | Архивных байт/ч |
+| Sequence | Whole command/chain, s | First / last acceptance, s | Strict probes | Archived bytes | Archived bytes/h |
 |---|---:|---:|---:|---:|---:|
-| №26 | 2,797 | 2,629 / 2,629 | 1 | 53 | 68 226 |
-| №26, затем №39 отдельно | 5,872 | 2,695 / 5,781 | 2 | 777 | 476 325 |
-| №26 и №39 вместе | 3,120 | 2,873 / 2,927 | 2 | 777 | 896 484 |
+| #26 | 2.797 | 2.629 / 2.629 | 1 | 53 | 68,226 |
+| #26, then #39 separately | 5.872 | 2.695 / 5.781 | 2 | 777 | 476,325 |
+| #26 and #39 together | 3.120 | 2.873 / 2.927 | 2 | 777 | 896,484 |
 
-Два ранга одним вызовом сэкономили 2,752 с (46,9%). Все пять прямых замеров общей команды уложились в 3,006–3,246 с, отдельных — в 5,766–6,127 с. Первая приёмка при группировке пришла на 0,178 с позже, последняя — на 2,854 с раньше по медианам инструментированной серии. Для одного семейства подготовка выполняется один раз в исходном режиме. Самая малая проверенная группа с выигрышем — два указанных семейства. Зачёт новых исходных байтов — 0.
+Combining two ranks in one invocation saved 2.752 s (46.9%). All five uninstrumented runs finished in 3.006–3.246 s combined vs. 5.766–6.127 s split. First acceptance arrived 0.178 s later when grouped, while last acceptance arrived 2.854 s earlier by instrumented-series medians. For a single family, preparation already runs once. The smallest tested group showing a gain is this two-family pair. New source byte credit is 0.
 
-## Проверки
+## Verification
 
-* При подмене адреса `FindOptions` на +4 в прогнозе для 11 тел остался в ожидании только `Dialogs.TFindDialog.MessageHook`. У остальных десяти сохранились исходные хеши proof. Команда вернула 2.
-* При неверном SHA256 квитанции команда отказала с `Producer receipt differs`.
-* Для проверки MAP сделали одноразовую копию носителя. В тестовой квитанции изменили только рабочий каталог копии. Перед подменой оба proof совпали с архивом. После добавления перевода строки в копию MAP тот же вызов с той же тестовой квитанцией завершился с `Changed DLL/MAP/DCU`.
+* Shifting `FindOptions` by +4 in the 11-body forecast left only `Dialogs.TFindDialog.MessageHook` waiting, while all other ten retained their original proof hashes (exit code 2).
+* An invalid receipt SHA256 failed with `Producer receipt differs`.
+* For MAP tampering, a disposable carrier copy was created with only the copy's working directory edited in the test receipt. Before tampering, both proofs matched the archive; appending a newline to the copied MAP caused the same call with the same receipt to fail with `Changed DLL/MAP/DCU`.
 
-## Воспроизведение
+## Reproduction
 
-Из корня репозитория:
+From the repository root:
 
 ```powershell
 $py = '.local/recovery-venv/Scripts/python.exe'
@@ -42,4 +42,4 @@ $receipt = '853241ed969c3040c5854b113708e3845cd7fd8947a9445a19860055cf9d5458'
 & $py decomp/experiments/shared-carrier-sequence-20261119/measure.py
 ```
 
-Полный замер выполняется последовательно. Отдельная трассировка считает открытия файлов. В пяти повторах каждого сценария отмечается момент возврата первой и последней строгой пробы относительно начала всей последовательности. Ещё пять повторов каждого сценария идут непосредственно через CLI без инструментирования. Порядок сценариев меняется от повтора к повтору. Полная длительность и байты в час берутся из прямых вызовов. [Исходные замеры](results.json).
+The full benchmark runs sequentially. A separate trace counts file opens. Across five repeats per scenario, first and last strict-probe completion times are logged relative to sequence start; five more uninstrumented repeats run directly via CLI in rotating order. Total duration and bytes/h come from uninstrumented calls. [Raw measurements](results.json).

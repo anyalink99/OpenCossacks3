@@ -1,50 +1,50 @@
-# Подготовка сохранённого VCL142 DLL/MAP
+# Preparation of Saved VCL142 DLL/MAP
 
-Сравнение штатного `prepare-bindings --last-dependency` с загрузчиком из коммита `4224d69b` на носителе `.local/paired19/12`. Один сценарий выбирает `ComCtrls.InitToolMenuHooks` (№26, 53 байта), второй добавляет связанное семейство `ComCtrls.ToolMenuGetMsgHook` (№39, вместе 777 байт). Прогноз и квитанция одинаковы в обоих сценариях.
+Comparison of standard `prepare-bindings --last-dependency` against the loader from commit `4224d69b` on carrier `.local/paired19/12`. One scenario selects `ComCtrls.InitToolMenuHooks` (#26, 53 bytes); the second adds the related family `ComCtrls.ToolMenuGetMsgHook` (#39, 777 bytes combined). Forecast and receipt are identical in both scenarios.
 
-Старый загрузчик вычислял границы всех методов `Controls` через `code_symbols`, внутри которого повторно вызывался `map_entries`. При запуске очереди дополнительно строился общий индекс границ. Загрузчик теперь передаёт уже извлечённые записи в общий индекс и сразу проверяет с его помощью `Controls`. Квитанция, DLL и MAP читаются по одному разу. Хеширование и разбор используют одни и те же байты. Валидация списка и содержимого всех DCU и компиляционного контекста сохраняется.
+The old loader computed bounds for all `Controls` methods via `code_symbols`, which repeatedly called `map_entries` internally. When starting the queue, a shared bounds index was built additionally. The loader now passes already extracted entries into the shared index and immediately checks `Controls` using it. Receipt, DLL, and MAP are each read once. Hashing and parsing operate on the same bytes. Validation of the list and contents of all DCUs and the compilation context is preserved.
 
-## Как читать замеры
+## How to Read the Measurements
 
-Профиль конструктора и замер команды выполняются раздельно в новых процессах. Профиль трижды измеряет каждую версию. Время вложенных вызовов вычитается из времени родительской операции. Чтение текста включает декодирование. В профиле старой версии создание общего индекса для очереди приходилось на этап после конструктора, в новой входит в подготовку. Сравнение всей команды включает этот этап с обеих сторон.
+Constructor profiling and command timing run separately in fresh processes. The profiler measures each version three times. Nested call durations are subtracted from the parent operation. Text reading includes decoding. In the old version's profile, building the shared queue index happened after the constructor; in the new version, it is part of preparation. Full-command timing includes this stage on both sides.
 
-В пяти парных повторах меняется порядок версий и сценариев. Времена первой и последней приёмки отсчитываются с запуска дочернего процесса до возврата неизменённой строгой проверки. Полное время включает запуск Python, вывод и чтение отчёта. Один и тот же измерительный код используется в обеих версиях. Для каждой пробы хеш результата проверяется против архивного.
+Across five paired repetitions, version order and scenario order alternate. Time to first and last acceptance is measured from child process launch until the unmodified strict check returns. Total time includes Python startup, output, and reading the report. Identical timing harness code is used for both versions. For each probe, the result hash is verified against the archive.
 
-## Результаты
+## Results
 
-Предыдущая серия дала 2,22 с подготовки пары. В свежем сравнении без профилировщика исходная медиана — 2,275 с, после правки — 2,000 с. Для одного семейства подготовка сократилась с 2,283 до 2,059 с. Профиль конструктора добавляет инструментальные расходы, поэтому абсолютные времена в следующей таблице относятся к отдельной серии.
+The previous series measured 2.22 s for preparing the pair. In the fresh comparison without profiling overhead, the baseline median is 2.275 s and after the fix is 2.000 s. For one family, preparation dropped from 2.283 s to 2.059 s. Constructor profiling adds instrumentation overhead, so absolute times in the table below come from the separate profiled series.
 
-| Выбранные операции, с | До | После |
+| Selected operations, s | Before | After |
 |---|---:|---:|
-| Релокации двух PE | 0,707 | 0,669 |
-| Разбор JSON манифеста | 0,378 | 0,355 |
-| Разбор JSON native-индекса | 0,126 | 0,128 |
-| Все вызовы чтения через Path | 0,223 | 0,214 |
-| SHA256 через hashlib.sha256 | 0,108 | 0,092 |
-| Первое / повторное разрешение путей | 0,077 / 0,139 | 0,069 / 0,149 |
-| Разбор записей MAP | 0,115 (2 вызова) | 0,068 (1 вызов) |
-| Расчёт границ Controls старой функцией, без вложенного разбора MAP | 0,156 | 0 |
-| Общий индекс и запрос Controls внутри конструктора | 0 | 0,015 |
-| Конструктор целиком с инструментированием | 2,387 | 2,102 |
+| Relocations of two PEs | 0.707 | 0.669 |
+| Manifest JSON parsing | 0.378 | 0.355 |
+| Native-index JSON parsing | 0.126 | 0.128 |
+| All read calls via Path | 0.223 | 0.214 |
+| SHA256 via hashlib.sha256 | 0.108 | 0.092 |
+| First / repeated path resolution | 0.077 / 0.139 | 0.069 / 0.149 |
+| MAP entry parsing | 0.115 (2 calls) | 0.068 (1 call) |
+| Controls bounds via old function, excluding nested MAP parse | 0.156 | 0 |
+| Shared index and Controls lookup inside constructor | 0 | 0.015 |
+| Full constructor with instrumentation | 2.387 | 2.102 |
 
-MAP теперь открывается один раз вместо трёх, DLL — один раз вместо двух. Изменение убрало повторный разбор карты и поиск границ; простое ускорение дискового чтения объясняет лишь малую часть результата. Оба PE различны, их релокации по-прежнему обрабатываются независимо. Исходный индекс открывается дважды.
+MAP is now opened once instead of three times, and DLL once instead of twice. The change eliminated duplicate map parsing and bounds search; faster disk reads alone explain only a small fraction of the gain. Both PEs differ, so their relocations are still processed independently. The source index is still opened twice.
 
-| Семейств | Полная команда до → после, с | До первой приёмки, с | До последней, с | Строгих проб | Архивные байты/ч |
+| Families | Full command before -> after, s | To first acceptance, s | To last acceptance, s | Strict probes | Archive bytes/h |
 |---|---:|---:|---:|---:|---:|
-| №26 | 2,897 → 2,678 | 2,678 → 2,452 | 2,678 → 2,452 | 1 → 1 | 65 867 → 71 246 |
-| №26 и №39 | 3,140 → 2,901 | 2,893 → 2,623 | 2,937 → 2,671 | 2 → 2 | 890 833 → 964 196 |
+| #26 | 2.897 -> 2.678 | 2.678 -> 2.452 | 2.678 -> 2.452 | 1 -> 1 | 65,867 -> 71,246 |
+| #26 and #39 | 3.140 -> 2.901 | 2.893 -> 2.623 | 2.937 -> 2.671 | 2 -> 2 | 890,833 -> 964,196 |
 
-В первой серии один ранг выиграл в 5 из 5 пар, два ранга — в 3 из 5. Медианы полной команды снизились на 7,5% и 7,6% соответственно.
+In the first series, single-rank won 5 of 5 pairs, and two-rank won 3 of 5. Full-command medians dropped by 7.5% and 7.6% respectively.
 
-Для двух семейств провели ещё пять повторов с обратным начальным порядком вариантов. В этой серии медианы составили 3,097 и 2,940 с (−5,1%), ускорились 4 из 5 пар. За две серии общий счёт — 7 из 10. Поэтому выигрыш виден в медианах обеих серий, при этом отдельный запуск может занять больше времени.
+For two families, we ran five more repetitions with reversed initial variant order. In that series, medians were 3.097 s and 2.940 s (-5.1%), with 4 of 5 pairs faster. Across both series, the overall score is 7 of 10. Thus the speedup is consistent in both series medians, though an individual run can take longer.
 
-**Контроли.** Все 6 042 границы в 66 модулях совпали с исходным расчётом. У 11 тел из остатка совпали полные хеши строгих proofs. На полном архиве из 49 кандидатов совпали все 38 доказательств (3 793 байта); девять тел ждут привязок и два исключены предварительной проверкой. Замена адреса FindOptions на +4 удержала только MessageHook, десять соседних proofs сохранились. Неверный хеш квитанции отклонён сообщением `Producer receipt differs`. На исправной копии оба тела сначала прошли, а отдельные подмены MAP и DLL были отклонены с `Changed DLL/MAP/DCU`.
+**Controls.** All 6,042 bounds across 66 modules matched the original calculation. All 11 remainder bodies matched full strict proof hashes. Across the full archive of 49 candidates, all 38 proofs (3,793 bytes) matched; nine bodies await bindings and two are excluded by pre-check. Shifting the FindOptions address by +4 held back only MessageHook, while ten neighboring proofs remained intact. An invalid receipt hash was rejected with `Producer receipt differs`. On a valid copy, both bodies passed initially, while individual swaps of MAP and DLL were rejected with `Changed DLL/MAP/DCU`.
 
-## Воспроизведение
+## Reproduction
 
 ```powershell
 & ./.local/recovery-venv/Scripts/python.exe decomp/experiments/carrier-preparation-20261119/measure.py
 & ./.local/recovery-venv/Scripts/python.exe tools/test_recovery_queue.py
 ```
 
-Требуются Git-объект базовой ревизии и сохранённый носитель. Все проверки подмен используют временный каталог. Полные профили, таймеры, исходные повторы и результаты контролей находятся в [results.json](results.json).
+Requires the base revision Git object and the saved carrier. All tamper checks use a temporary directory. Full profiles, timers, raw repetitions, and control results are in [results.json](results.json).

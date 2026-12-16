@@ -1,154 +1,146 @@
-# Cossacks 3: проверяемое восстановление Delphi
+# Cossacks 3: Verifiable Delphi Recovery
 
-Отдельный рабочий проект matching decompilation внутри `cossacks-deep`.
-Цель — исходники, которые компилируются в эталонный `cossacks.exe`.
-**Сейчас это инструментарий и частичная реконструкция, не восстановленная игра.**
+A standalone matching-decompilation project inside `cossacks-deep`.
+The goal is source code that compiles into the reference `cossacks.exe`.
+**Currently this is tooling and a partial reconstruction, not a fully recovered game.**
 
-## Навигация: сборка и исследование
+## Navigation: Building and Research
 
-Это основной каталог восстановления. Общая [карта проекта](../PROJECT_LAYOUT.md)
-разделяет сборочные входы, исследования и отдельные продукты.
+This is the main recovery directory. The overall [project layout](../PROJECT_LAYOUT.md)
+separates build inputs, research, and separate deliverables.
 
-- [recovered/](recovered/README.md) — текущий переносимый смешанный проект
-  всей игры: Pascal + ASM + закреплённые бинарные остатки.
-- [source/](source/README.md) — частичные Pascal-модули matching-workbench;
-  это не полный игровой проект.
-- `toolchain/` и `decomp.py` — инструменты сборки и проверки восстановления.
-- `reference/`, `game/`, `probes/` — эталонные факты и исследовательские входы.
-- `experiments/` — воспроизводимые модификации и их доказательства.
-- [Пресеты камеры](experiments/camera-presets-20261016/README.md) — 30 точных
-  Pascal-тел, 309 сценарных проверок и A/B-проверка изменения из исходника
-  в настоящем движке; отдельный эксперимент, ещё не слой `recovered/`.
-- [mixed/](mixed/README.md) — предыдущая замороженная контрольная точка,
-  не текущий снимок.
-- `.local/` — локальные зависимости, рабочие копии и результаты; не весь
-  каталог является одноразовым кэшем.
-- [../decompiled/](../decompiled/README.md) — справочный псевдокод Ghidra;
-  **не исходники для сборки**, сборщик `recovered` его не читает.
+- [recovered/](recovered/README.md) — current portable mixed project of the entire game:
+  Pascal + ASM + pinned binary remainders.
+- [source/](source/README.md) — partial Pascal modules of the matching workbench;
+  this is not a complete game project.
+- `toolchain/` and `decomp.py` — recovery build and verification tools.
+- `reference/`, `game/`, `probes/` — reference facts and research inputs.
+- `experiments/` — reproducible modifications and their proofs.
+- [Camera Presets](experiments/camera-presets-20261016/README.md) — 30 exact Pascal
+  bodies, 309 scenario checks, and an A/B check of a source edit in the real engine;
+  a standalone experiment, not yet a `recovered/` layer.
+- [mixed/](mixed/README.md) — previous frozen checkpoint, not the current snapshot.
+- `.local/` — local dependencies, working copies, and outputs; not everything in this
+  directory is a disposable cache.
+- [../decompiled/](../decompiled/README.md) — reference Ghidra pseudocode;
+  **not buildable source**, and the `recovered` builder does not read it.
 
-Обычная пересборка из корня репозитория:
+Standard rebuild from the repository root:
 
 ```powershell
 python -m pip install -r decomp/requirements.txt
 python decomp/decomp.py mixed build --project recovered
 ```
 
-Результат — `recovered/build/cossacks.exe`. Python-зависимости перечислены
-в `requirements.txt`, Delphi/DCU/NASM включены в закрытый снимок. Для этой
-сборки не нужны Ghidra, Rust/MSVC или установленная игра. Для запуска EXE
-нужны игровые данные. Дополнительные зависимости ниже относятся к дальнейшему
-исследованию и matching-workbench, а не к обычной пересборке снимка.
+Output: `recovered/build/cossacks.exe`. Python dependencies are listed in
+`requirements.txt`; Delphi/DCU/NASM are bundled in the private snapshot. This build
+does not require Ghidra, Rust/MSVC, or an installed game. Running the EXE requires
+game data. Additional dependencies below apply to further research and the matching
+workbench, not to ordinary snapshot rebuilds.
 
-**`decomp.py build` собирает частичный workbench, не готовую игру.**
-Совпадающий смешанный EXE также не означает, что весь код восстановлен в Delphi.
+**`decomp.py build` builds the partial workbench, not a playable game.**
+A matching mixed EXE also does not mean all code has been recovered into Delphi.
 
-## Смешанный собираемый EXE
+## Mixed Buildable EXE
 
-Добавлен массовый низкоуровневый путь: `python decomp.py mixed export`,
-`mixed pascal`, `mixed build`. Контрольный EXE целиком совпал с эталоном
-по SHA-256 и размеру 5 768 048 байт. В текущем снимке 809 833 инструкции пересобираются NASM;
-4 925 проверенных тел компилируются из Pascal в текущем снимке `recovered/`;
-отдельно 94 тела линкуются из штатных DCU. Остаточные бинарные блоки
-учитываются явно; **это не полное восстановление Delphi-исходников**.
-Нативно проверены загрузка карты и короткое продвижение симуляции; длительный
-устойчивый прогон ещё не подтверждён. В этой нативной проверке реплеи не проверялись.
-Команды массового конвейера, CPU-тесты, перенос выросших функций и ограничения:
-[docs/batch-automation.md](docs/batch-automation.md).
-Исходная контрольная точка: [docs/mixed-build.md](docs/mixed-build.md).
+Added a bulk low-level path: `python decomp.py mixed export`, `mixed pascal`,
+`mixed build`. The reference EXE matched the original in full SHA-256 and size
+(5,768,048 bytes). In the current snapshot, 809,833 instructions are reassembled by
+NASM; 4,925 verified bodies compile from Pascal in the current `recovered/` snapshot;
+separately, 94 bodies link from stock DCUs. Residual binary blocks are accounted for
+explicitly; **this is not complete recovery of Delphi source**. Map loading and brief
+simulation advancement were natively verified; a long stable run is not yet confirmed.
+Replays were not tested in that native check. Batch pipeline commands, CPU tests,
+relocating grown functions, and limitations: [docs/batch-automation.md](docs/batch-automation.md).
+Initial checkpoint: [docs/mixed-build.md](docs/mixed-build.md).
 
-## Что проверено
+## What Has Been Verified
 
-- Эталон Steam 2.0.0.1199: 5 768 048 байт; SHA-256 закреплён в `project.toml`.
-  Последняя секция `.bind` (146 800 байт, точка входа PE `0x96C310`) — обёртка SteamStub (DRM Valve),
-  наложенная инструментом Steamworks после сборки Delphi; подробности в [docs/mixed-build.md](docs/mixed-build.md#секция-bind-steamstub).
-- Из существующей Ghidra-базы экспортировано 21 059 функций. Экспорт read-only,
-  без повторного анализа; SHA базы должен совпасть с SHA бинаря.
-- По конкретным указателям методов RTTI добавлено 1295 маленьких входов функций,
-  включая ограниченные линейные тела с вызовами. С учётом отдельно проверенных
-  диапазонов в индексе теперь 22 368 входов. Это не восстановленные исходники.
-  У 844 тел дополнен пропущенный Ghidra хвост `finally`/эпилог (10 341 байт):
-  только по строгому шаблону регистрации обработчика, relocations и переходов.
-- `undelphi` извлёк 1308 классов, 14 форм, 471 имя модуля PACKAGEINFO
-  и 28 205 фактов о точках входа. Последнее число НЕ означает столько функций:
-  разные классы могут ссылаться на одну реализацию.
-- Семейство компилятора — Delphi 7: размеры VCL и 211-байтная сигнатура
-  инициализации System совпадают с D7. Точная версия RTL/DCU ещё проверяется.
-- Rust-инструментарий собирается на Windows; 59 обычных тестов прошли.
-  Ещё восемь Python-тестов проверяют ограничения принятия бинарных доказательств,
-  одиннадцать — выбор условных деклараций, границы тел/relocations и ограничения
-  буквального и структурного поиска библиотечного probe.
-  Компиляторный тест отдельно тоже прошёл: инкрементальная сборка,
-  диагностическая ошибка, исправление, немедленный откат и повторное использование.
-- Первая функция `0x004CC5C8` восстановлена и пересобрана: 14/14 байт
-  совпали буквально. Это прогресс одной функции, НЕ 100% восстановления EXE.
-- Текущий промежуточный результат: 163 из 164 восстановленных тел
-  совпадают после проверки адресных ссылок: 14 289 байт.
-  Включены конструкторы, копирование, удаление и поиск элементов, регистрация
-  классов и полная сериализация с вложенными `finally`. У `MoveTo` ещё отличаются
-  порядок операндов сравнения и условный переход. Это не весь игровой проект.
-  Инициализация и финализация OSWCollection проверены вместе со всеми телами.
-  Генератор сохраняет порядок объявления динамических методов независимо
-  от порядка реализаций и удерживает VMT классов в промежуточной сборке.
-  Полное подтверждение таблиц обоих классов пока не завершено.
-  В OSWPersistentClasses проверены 34 точных тела (1849 байт): базовые
-  конструкторы читателя/писателя, TPersistentObject, копирование через
-  TStringStream, клонирование, COM-методы без счётчика ссылок и операции
-  сохранения/загрузки через поток, строку и файл, чтение тегов, целых,
-  Boolean и Extended, запись упакованных чисел и маркеров списков.
-  LoadFromStream проверен с вложенными finally и ресурсом ошибки сигнатуры.
-  Остаются неизвестными ReaderError, чтение/запись строк, WriteBoolean
-  и реализация CreateFileStream из OSWApplicationFileIO; точные вызывающие
-  тела не являются доказательством этих зависимостей или готового модуля.
-  Штатный SysUtils.Exception импортируется как ABI, не восстановленный код.
-  Генератор сохраняет public/private resourcestring; matcher проверяет
-  восьмибайтный дескриптор, relocation к System.HInstance, текст и все языки
-  PE-ресурса. Номер ресурса может отличаться в промежуточной сборке;
-  совпадение всего файла по-прежнему требует строгой проверки SHA-256.
-  Генератор теперь сохраняет реализуемые интерфейсы и явно учитывает скрытые
-  указатели по проверенным смещениям, не дублируя их обычными полями.
-  Отдельно подтверждены GUID, смещение и все пять переходников таблицы
-  IPersistentObject. Это не подтверждение всех таблиц TPersistentObject
-  или всех тел, на которые указывают остальные виртуальные методы.
-  Добавлены 64 векторные/матричные реализации (6307 байт) и 24 тела блока
-  геометрических объёмов (3326 байт), включая инициализацию/финализацию. Пересобраны оба
-  410-байтных преобразования AABB, преобразования матриц, пересечения, углы,
-  ограничение точки и работа со сферами. Ветка 3DNow в VectorTransform4
-  сохранена вместе с x87-веткой, а адрес байта vSIMD проверяется как объявленное
-  хранилище. Это не восстановленная инициализация определения CPU.
-  Предикат BSphereContainsAABB намеренно сохраняет нативное сравнение с 7,
-  а не исправляет его до 8. Теперь проверены также 694-байтное пересечение луча
-  с объёмом и его 344-байтная зависимость пересечения луча с треугольником.
-  В матричной группе восстановлены преобразование 4x4 в 3x3, детерминант,
-  масштабирование, перенос и транспонирование, а также умножение кватернионов.
-  Проверены связанные реализации детерминанта 4x4, присоединённой матрицы,
-  общего и сохраняющего углы обращения матрицы, нормализации и преобразования
-  кватерниона в матрицу вместе с вызываемыми векторными примитивами. Проверка
-  ссылок учитывает EPSILON, единичные матрицу/кватернион и обе SIMD/FPU-ветки.
-  Восстановлена связанная группа ближайших точек/расстояний для точек, прямых
-  и отрезков, включая 633-байтную SegmentSegmentClosestPoint. Проекции точки
-  сохраняют нативные Double-промежуточные значения; ограничение параметра
-  отрезка встроено, а не подменено Single-вызовом ClampValue из другой версии.
-  Также проверены RayCastPlaneIntersect, RayCastSphereIntersect и
-  IntersectLinePlane с зависимостями. Проверки знака битового представления
-  Single в пересечении сферы не заменены обычными сравнениями float, а
-  однородные перегрузки проекции/расстояния сохраняют нативное игнорирование W.
-  Имена и принадлежность новых функций к OSWGeometry /
-  OSWGeometryBB — семантическая реконструкция, не доказанное исходное написание.
-  Отдельно 70 тел стандартной библиотеки (2980 байт) совпали буквально после
-  линковки штатных DCU. Это не пересборка RTL из исходников.
-  Объединение подтверждённых нативных диапазонов — 17 269 байт без повторного
-  подсчёта пересечений. Это не процент готовности всей игры.
+- Steam 2.0.0.1199 reference: 5,768,048 bytes; SHA-256 pinned in `project.toml`.
+  The final `.bind` section (146,800 bytes, PE entry point `0x96C310`) is the SteamStub
+  wrapper (Valve DRM) applied by Steamworks tooling after Delphi compilation; details
+  in [docs/mixed-build.md](docs/mixed-build.md#the-bind-section-steamstub).
+- Exported 21,059 functions from the existing Ghidra database. Export is read-only with
+  no reanalysis; the database SHA must match the binary SHA.
+- Added 1,295 small function entries from concrete RTTI method pointers, including
+  bounded linear bodies with calls. Counting separately reviewed ranges, the index now
+  holds 22,368 entries. These are not recovered sources. For 844 bodies, missing Ghidra
+  `finally`/epilogue tails (10,341 bytes) were supplemented strictly by handler
+  registration pattern, relocations, and jumps.
+- `undelphi` extracted 1,308 classes, 14 forms, 471 PACKAGEINFO unit names, and 28,205
+  entry-point facts. That last number does NOT mean that many distinct functions:
+  multiple classes may point to one implementation.
+- Compiler family is Delphi 7: VCL sizes and the 211-byte `System` initialization
+  signature match D7. Exact RTL/DCU revision is still being checked.
+- The Rust toolchain builds on Windows; 59 unit tests pass. Another 8 Python tests
+  check binary-proof acceptance constraints, and 11 check conditional declaration
+  selection, body/relocation bounds, and limits of literal and structural library probe
+  matching. The compiler test also passed separately: incremental build, diagnostic
+  error, fix, immediate rollback, and reuse.
+- First function `0x004CC5C8` recovered and rebuilt: 14/14 bytes matched literally.
+  This is one function's progress, NOT 100% EXE recovery.
+- Intermediate workbench result: 163 of 164 recovered bodies match after address-reference
+  verification: 14,289 bytes. Includes constructors, copying, deletion, item lookup,
+  class registration, and full serialization with nested `finally`. `MoveTo` still
+  differs in comparison operand order and conditional jump. This is not the full game
+  project. `OSWCollection` initialization and finalization are verified along with all
+  bodies. The generator preserves dynamic method declaration order regardless of
+  implementation order and retains class VMTs in intermediate builds. Full confirmation
+  of both classes' tables is not yet complete.
+  In `OSWPersistentClasses`, 34 exact bodies (1,849 bytes) are verified: base
+  reader/writer constructors, `TPersistentObject`, copying via `TStringStream`, cloning,
+  non-refcounted COM methods, stream/string/file save and load operations, reading tags,
+  integers, `Boolean`, and `Extended`, and writing packed integers and list markers.
+  `LoadFromStream` is verified with nested `finally` and the signature-error resource.
+  `ReaderError`, string reading/writing, `WriteBoolean`, and `CreateFileStream` from
+  `OSWApplicationFileIO` remain unknown; exact caller bodies do not prove those
+  dependencies or a finished unit. Stock `SysUtils.Exception` is imported as ABI, not
+  recovered code. The generator preserves public/private `resourcestring`; the matcher
+  verifies the 8-byte descriptor, relocation to `System.HInstance`, text, and all PE
+  resource languages. Resource IDs may differ in an intermediate build; full-file
+  equivalence still requires strict SHA-256 verification. The generator now preserves
+  implemented interfaces and explicitly tracks hidden pointers at verified offsets
+  without duplicating them as regular fields. GUID, offset, and all five thunks of the
+  `IPersistentObject` table are verified separately. This does not prove all
+  `TPersistentObject` tables or all bodies targeted by other virtual methods.
+  Added 64 vector/matrix implementations (6,307 bytes) and 24 geometric-volume bodies
+  (3,326 bytes), including initialization/finalization. Rebuilt both 410-byte AABB
+  transforms, matrix transforms, intersections, angles, point clamping, and sphere
+  operations. The 3DNow branch in `VectorTransform4` is preserved alongside the x87
+  branch, and the `vSIMD` byte address is checked as declared storage. This is not
+  recovered CPU-detection initialization. Predicate `BSphereContainsAABB` intentionally
+  preserves the native comparison against 7 rather than fixing it to 8. Also verified
+  are the 694-byte ray-volume intersection and its 344-byte ray-triangle intersection
+  dependency. In the matrix group, 4x4-to-3x3 conversion, determinant, scaling,
+  translation, transposition, and quaternion multiplication are recovered. Verified
+  related implementations of 4x4 determinant, adjoint matrix, general and
+  angle-preserving matrix inversion, normalization, and quaternion-to-matrix conversion
+  along with called vector primitives. Reference checking accounts for `EPSILON`,
+  identity matrix/quaternion, and both SIMD/FPU branches. Recovered the related
+  closest-point/distance group for points, lines, and segments, including the 633-byte
+  `SegmentSegmentClosestPoint`. Point projections preserve native `Double`
+  intermediates; segment parameter clamping is inlined rather than replaced by a
+  `Single` `ClampValue` call from another version. Also verified `RayCastPlaneIntersect`,
+  `RayCastSphereIntersect`, and `IntersectLinePlane` with dependencies. Bit-pattern sign
+  checks on `Single` in sphere intersection are not replaced with ordinary float
+  comparisons, and homogeneous projection/distance overloads preserve native ignoring of
+  W. Names and unit assignments of new functions to `OSWGeometry`/`OSWGeometryBB` are
+  semantic reconstructions, not proved original spellings. Separately, 70 standard
+  library bodies (2,980 bytes) matched literally after linking stock DCUs. This is not
+  rebuilding the RTL from source. The union of confirmed native ranges is 17,269 bytes
+  without double-counting overlaps. This is not a completion percentage for the whole
+  game.
 
-## Запуск исследовательского matching-контура
+## Running the Research Matching Loop
 
-Команды ниже выполняются из `decomp/` и настраивают дополнительные инструменты
-дальнейшего восстановления. Для обычной сборки переносимого снимка использовать
-команды раздела «Навигация» выше; этот этап для неё не требуется.
+The commands below run from `decomp/` and set up additional tools for further recovery.
+For ordinary rebuilding of the portable snapshot, use the commands in the "Navigation"
+section above; this stage is not needed for it.
 
-Нужны Python 3.10+, Rust и MSVC Build Tools, 7-Zip для полного ISO.
-По разрешению владельца компилятор и игровые материалы включены в закрытые
-снимки `mixed/` и `recovered/`; публичное распространение не разрешается.
-Использовать лицензированную установку Delphi 7:
+Requires Python 3.10+, Rust and MSVC Build Tools, and 7-Zip for a full ISO.
+By owner permission, the compiler and game materials are bundled in the private
+`mixed/` and `recovered/` snapshots; public redistribution is not permitted.
+Use a licensed Delphi 7 installation:
 
 ```powershell
 python -m pip install -r requirements.txt
@@ -171,80 +163,76 @@ python -m unittest discover -s toolchain/c3 -p test_recovery.py -v
 python -m unittest discover -s toolchain/c3 -p test_geometry_catalog.py -v
 ```
 
-Перед этим положить свою копию эталонного `cossacks.exe` в `game/`.
-`setup --media-ranges` извлекает только файлы компилятора из архивного носителя,
-без запуска установщика и изменения реестра. Записывает SHA отдельных файлов;
-не выдаёт их за проверенный SHA всего ISO. `setup --download-only` скачивает
-полный носитель и проверяет архивную SHA-1. Наличие носителя не заменяет лицензию.
+Before running, place your copy of the reference `cossacks.exe` into `game/`.
+`setup --media-ranges` extracts only compiler files from archive media without running
+the installer or modifying the registry. It records SHAs of individual files rather than
+claiming a verified full-ISO SHA. `setup --download-only` downloads the full media and
+verifies the archive SHA-1. Possessing the media does not replace a license.
 
-## Артефакты и достоверность
+## Artifacts and Integrity
 
-`reference/delphi_metadata.json` — исходные RTTI/VMT/DFM/PACKAGEINFO факты.
-`reference/native_ranges.json` — функции и адреса из Ghidra с отдельно
-помеченными дополнениями RTTI и владения хвостами EH.
-`reference/compiler_fingerprints.json` — кандидаты библиотечных совпадений IDR,
-НЕ доказательство пересборки. `source/` — собственно восстанавливаемый Pascal.
-`reference/metadata_links.json` связывает RTTI-факты с функциями Ghidra:
-7008 уникальных адресов; актуальную связку обновляет команда `facts`. У 798 адресов несколько
-кандидатов модулей из-за наследования/общих реализаций; неоднозначность сохранена.
-`.local/` — инструкции, компилятор, кэш сборок, логи и результаты сравнений.
+`reference/delphi_metadata.json` — raw RTTI/VMT/DFM/PACKAGEINFO facts.
+`reference/native_ranges.json` — functions and addresses from Ghidra with separately
+tagged RTTI supplements and EH tail ownership.
+`reference/compiler_fingerprints.json` — IDR library match candidates, NOT proof of
+rebuilding. `source/` — the Pascal code being recovered.
+`reference/metadata_links.json` links RTTI facts to Ghidra functions: 7,008 unique
+addresses; `facts` refreshes the linkage. 798 addresses have multiple candidate units
+due to inheritance or shared implementations; ambiguity is preserved.
+`.local/` — instructions, compiler, build cache, logs, and match outputs.
 
-`reference/library_matches.json`: `matches` содержит только буквальные
-совпадения полного тела с замкнутым CFG и без адресных ссылок. `identities`
-содержит отдельно опознанные символы (80 сейчас): они помогают разрешать вызовы,
-но НЕ засчитываются как совпавшие тела. `types` подтверждает только размеры,
-родителя и количество виртуальных слотов, не полноту восстановления класса.
+`reference/library_matches.json`: `matches` contains only literal full-body matches with
+closed CFGs and no address references. `identities` holds separately identified symbols
+(80 currently): they help resolve calls but are NOT counted as matched bodies. `types`
+confirms only sizes, parent class, and virtual slot count, not full class recovery.
 
-`progress` заново собирает и сравнивает все восстановленные тела; проверяет
-штатные библиотечные байты и свежесть компиляторного probe, затем создаёт
-`.local/progress.json`. `progress --json` выдаёт тот же отчёт для автоматизации.
-Метаданные, исходники, библиотечные совпадения и равенство всего файла показаны
-раздельно. Старые отчёты отдельных функций не служат доказательством.
-Сумма подтверждённых участков учитывает перекрытия, но НЕ означает готовый EXE.
-`python toolchain/c3/geometry_catalog.py --upstream PATH` компилирует локальный
-исторический GLScene probe, не выполняя его, и ищет буквальные совпадения
-полных независимых тел. Размеры probe выводятся по достижимому CFG и границам
-MAP, не по размеру ожидаемой нативной функции. Текущий checkout — см. `UPSTREAM.md`.
-Условные декларации выбираются только для проверенного профиля D7; неизвестные
-условия отклоняются. `.local/geometry_candidates.json` хранит SHA входов,
-дублирующиеся кандидаты и неоднозначность. Найденные 121 кандидат (68 с одним
-адресом) не добавляются автоматически ни в исходники, ни в каталог RTL:
-совпадение байтов ещё не доказывает сигнатуру, исходное имя или принадлежность
-целого модуля. Числа кандидатов не являются прогрессом восстановления игры.
-Флаг `--structural` дополнительно ищет адресно-нормализованные кандидаты:
-219 символов, 140 с одним адресом; 98 содержат ещё не подтверждённые ссылки.
-Каждое замаскированное поле и его цель сохраняются в отчёте. Числовые константы,
-регистры, инструкции и смещения внутренних переходов не маскируются; ссылки
-на данные требуют PE relocation. Структурное сходство не подтверждает равенство
-вызываемых функций или данных и никогда автоматически не становится exact.
-Переводы строк исходников закреплены как LF в `.gitattributes`: Git-синхронизация
-не должна менять байтовые хеши входов компилятора. Тесты поддерживают и CRLF.
+`progress` freshly rebuilds and compares all recovered bodies, checks stock library
+bytes and compiler-probe freshness, then writes `.local/progress.json`. `progress --json`
+emits the same report for automation. Metadata, source, library matches, and full-file
+equality are reported separately. Stale single-function reports do not serve as proof.
+The sum of confirmed ranges accounts for overlaps but does NOT mean a finished EXE.
+`python toolchain/c3/geometry_catalog.py --upstream PATH` compiles a local historical
+GLScene probe without executing it and searches for literal matches of complete
+independent bodies. Probe sizes come from reachable CFG and MAP bounds, never from the
+expected native function size. For the current checkout, see `UPSTREAM.md`. Conditional
+declarations are selected only for the verified D7 profile; unknown conditions are
+rejected. `.local/geometry_candidates.json` records input SHAs, duplicate candidates,
+and ambiguity. The 121 found candidates (68 single-address) are never automatically
+added to sources or the RTL catalog: byte equality does not by itself prove a signature,
+original name, or ownership of an entire unit. Candidate counts are not game recovery
+progress. The `--structural` flag additionally searches address-normalized candidates:
+219 symbols, 140 single-address; 98 still contain unverified references. Every masked
+field and its target are recorded in the report. Numeric constants, registers,
+instructions, and internal jump offsets are never masked; data references require a PE
+relocation. Structural similarity does not prove equivalence of called functions or data
+and never automatically becomes exact. Source line endings are pinned to LF in
+`.gitattributes`: Git sync must not alter byte hashes of compiler inputs. Tests support
+CRLF as well.
 
-`@addr` — связь декларации с адресом; `@routine`/`@end` — владение телом.
-`check` проверяет синтаксис и разметку, но не доказывает совпадение машинного кода.
-`match` сравнивает пересобранные функции; неизвестные ссылки не считаются exact.
-`verify` должен требовать равенство всего EXE. Собирать и запускать игровой EXE
-из текущего matching-каркаса нельзя: главный блок, большинство модулей и .bind пока
-не восстановлены. Ghidra C-псевдокод не считается готовыми Delphi-исходниками.
-Это ограничение относится к `decomp.py build`; `mixed build` отдельно сохраняет
-оригинальную адресную раскладку и opaque-код, проверяя полный SHA результата.
+`@addr` binds a declaration to an address; `@routine`/`@end` marks body ownership.
+`check` verifies syntax and annotations, not machine-code matching. `match` compares
+rebuilt functions; unknown references are never counted as exact. `verify` must require
+full-EXE equality. A playable game EXE cannot be built from the current matching
+workbench alone: the main block, most units, and `.bind` are not yet recovered. Ghidra C
+pseudocode does not count as ready Delphi source. That restriction applies to
+`decomp.py build`; `mixed build` separately preserves original address layout and opaque
+code while checking the full output SHA.
 
-Наследованные команды IDA (`sync`, прямой Rust `index`) пока не использовать:
-наш read-only адаптер Ghidra вызывается через `python decomp.py index`.
-`vmt` и `signatures` также пока используют IDA; для фактов о VMT смотреть
-`reference/delphi_metadata.json`. После `index` повторить `supplement` и `seh`:
-исходный экспорт намеренно не включает эти дополнения. Затем повторить `reviewed`:
-он применяет независимо рассмотренные и закреплённые SHA-256 диапазоны
-из `reference/reviewed_ranges.json`, в том числе вложенные EH-хвосты.
-Диапазоны не выводятся из размера пересобранных функций и не доказывают
-равенство исходников, вызываемых функций или всего EXE.
-Таблицы `native-*.tsv` в upstream-каталоге относятся к Space Rangers;
-их адреса нельзя применять к Cossacks. Происхождение и лицензии — [UPSTREAM.md](UPSTREAM.md).
+Do not use legacy IDA commands (`sync`, direct Rust `index`) yet: our read-only Ghidra
+adapter runs via `python decomp.py index`. `vmt` and `signatures` also still use IDA;
+for VMT facts see `reference/delphi_metadata.json`. After `index`, re-run `supplement`
+and `seh`: the base export intentionally omits those additions. Then re-run `reviewed`:
+it applies independently reviewed SHA-256-pinned ranges from
+`reference/reviewed_ranges.json`, including nested EH tails. Ranges are never derived
+from rebuilt function sizes and do not prove equivalence of sources, callees, or the
+entire EXE. The `native-*.tsv` tables in the upstream directory belong to Space Rangers;
+their addresses must not be applied to Cossacks. Provenance and licenses —
+[UPSTREAM.md](UPSTREAM.md).
 
-Актуальные две оси прогресса и активные назначения см. в [корневом README](../README.md),
-[CONTRIBUTING](../CONTRIBUTING.md) и `python tools/recovery.py status` из корня.
-Общий source-only ledger: `recovery/accepted.json`; исторические отчёты ниже не
-подменяют текущий dedup/state.
+For the current two progress axes and active assignments, see the
+[root README](../README.md), [CONTRIBUTING](../CONTRIBUTING.md), and
+`python tools/recovery.py status` from the repository root. Shared source-only ledger:
+`recovery/accepted.json`; historical reports below do not override current dedup/state.
 
 
 Batch37 adds25 complete save/replay dependency bodies:1,306 indexed +14
@@ -518,72 +506,71 @@ behavior is not claimed by these fixture tests.
 [independent proof/edit obligations](experiments/script-gameplay-59/README.md).
 
 
-## Числовые script ABI и геометрия построения группы — этап60
+## Numeric Script ABI and Group Formation Geometry — Stage 60
 
-**94 новых полных production Pascal-тела /5 558 индексных и полных байт**:
-88 числовых script API и шесть настоящих kernels геометрии группы. Уникальные
-исходники: **5 005 тел /528 909 indexed /541 258 full bytes =17,646428836%**.
-Основная сборка: **4 925 тел /524 083 indexed /536 432 full bytes =17,485415003%**.
-Знаменатель2 997 258 и12 349 внеиндексных байт не меняются; experimental Pascal
-и штатные DCU остаются отдельными. Повторы API, linkage shims и модели не засчитаны.
+**94 new complete production Pascal bodies / 5,558 indexed and full bytes**: 88 numeric
+script APIs and six real group geometry kernels. Unique source union: **5,005 bodies /
+528,909 indexed / 541,258 full bytes = 17.646428836%**. Main build: **4,925 bodies /
+524,083 indexed / 536,432 full bytes = 17.485415003%**. The 2,997,258 denominator and
+12,349 outside-index bytes are unchanged; experimental Pascal and stock DCUs remain
+separate. Duplicate APIs, linkage shims, and models are not credited.
 
-Четыре угла, центры первого/последнего рядов, выбор основного/резервного направления
-и несимметричные масштабы построения доступны как типизированные editable kernels
-за установленными API. Scalar defaults, значения object/group/GUI/map/world
-и12-байтные record results включены в `recovered/project.json`. Borrowed-префиксы
-группы332 байта и formation76 байт не дают owning lifetime. Два float-запроса
-сохраняют стековые аргументы через промежуточный getter; отброшенные результаты
-сохраняют исходный порядок вычисления.
+Four corners, first/last row centers, primary/fallback direction selection, and
+asymmetric formation scales are available as typed editable kernels behind installed
+APIs. Scalar defaults, object/group/GUI/map/world values, and 12-byte record results
+are integrated into `recovered/project.json`. Borrowed 332-byte group and 76-byte
+formation prefixes confer no owning lifetime. Two float queries preserve stack arguments
+across an intermediate getter; discarded results keep their original evaluation order.
 
-Полные Pascal/MAP/index/CFG/relocation proofs используют старые bounds/SEH checkers.
-39 189 собственных CPU assertions упражняют все94 настоящих тела;572 отрицательных
-случая отвергают повреждения proofs, границ, кода, returns, ABI и serialized PE.
-Настоящая source-правка выбора направления меняет ровно один conditional opcode
-в полном EXE и проходит revised CPU expectations. Native service/math models
-явные и не устанавливаются. VM, игровые кадры, rendering, native allocation/lifetime,
-нулевые векторы и особые числовые значения не проверены.
+Full Pascal/MAP/index/CFG/relocation proofs reuse the existing bounds/SEH checkers.
+39,189 owned CPU assertions exercise all 94 real bodies; 572 negative cases reject
+corrupted proofs, bounds, code, returns, ABI, and serialized PEs. A real source edit to
+direction selection changes exactly one conditional opcode in the full EXE and passes
+revised CPU expectations. Native service/math models are explicit and uninstalled. VM,
+game frames, rendering, native allocation/lifetime, zero vectors, and special numeric
+values are not verified.
 
-При сверке зависимостей обнаружены три старые векторные реализации set0 с inline
-asm, которые прежний ledger классифицирует как Pascal. Метрики выше следуют этому
-ledger; исправление исходного baseline требует отдельного аудита/cache epoch.
-Новый прирост не содержит inline asm и не учитывает эти зависимости повторно.
+During dependency checking, three old `set0` vector implementations with inline asm
+were found classified as Pascal by the earlier ledger. Metrics above follow that
+ledger; fixing the original baseline requires a separate audit/cache epoch. The new
+increment contains no inline asm and does not re-credit those dependencies.
 
-Завершён меньший связанный объём, чем запрошенные100–200KB. Фронтир оставшихся
-1 777 script-тел /182 440 байт дал307 скомпилированных кандидатов и94 exact API
-(шесть camera-event bindings исключены). Три дополнительно обследованных крупных
-native-метода содержат72 276 индексных байт и сложные movement/frame/geometry
-границы. Зачёт недоказанных тел или ослабление старых checkers не дали бы
-пригодного модуля. Claims всех неустановленных кандидатов освобождены;
-точный94-body claim сохранён для локальной передачи. Scripting и движение групп
-остаются незавершёнными подсистемами.
+A smaller coherent scope was delivered than the requested 100–200 KB. The frontier of
+remaining 1,777 script bodies / 182,440 bytes yielded 307 compiled candidates and 94
+exact APIs (six camera-event bindings excluded). Three additionally surveyed large
+native methods contain 72,276 indexed bytes and complex movement/frame/geometry
+boundaries. Crediting unproved bodies or weakening old checkers would not yield a
+usable module. Claims on all uninstalled candidates were released; the exact 94-body
+claim is retained for local handoff. Scripting and group movement remain incomplete
+subsystems.
 
-[API, владение и правки](recovered/pascal-script-numeric/README.md),
-[свежие доказательства и ограничения](experiments/script-numeric-60/README.md).
+[API, ownership, and edits](recovered/pascal-script-numeric/README.md),
+[fresh proofs and limitations](experiments/script-numeric-60/README.md).
 
-## Script values, managed strings и native views — этап61
+## Script Values, Managed Strings, and Native Views — Stage 61
 
-Установлены **816 новых полных тел /50 261 indexed +86 outside-index =50 347
-full bytes**:755 script API и61 связанный native value service. Уникальный
-Pascal: **5 821 тело /579 170 indexed /591 605 full bytes =19,323328189%**.
-Main: **5 741 тело /574 344 indexed /586 779 full bytes =19,162314355%**.
-Прирост **1,676899353 п.п.**; фиксированный знаменатель2 997 258 сохранён.
+Installed **816 new complete bodies / 50,261 indexed + 86 outside-index = 50,347 full
+bytes**: 755 script APIs and 61 related native value services. Unique Pascal:
+**5,821 bodies / 579,170 indexed / 591,605 full bytes = 19.323328189%**. Main build:
+**5,741 bodies / 574,344 indexed / 586,779 full bytes = 19.162314355%**. Increment:
+**1.676899353 percentage points**; the fixed 2,997,258 denominator is preserved.
 
-Свежие реальные Pascal/MAP/CFG/SEH/relocation proofs дополняют **4 952 rejected
-mutations** и **1 777 owned Win32 checks**, в том числе1 270 field-layout checks.
-Исходные объявления755 API проверены независимо от byte proof. Existing
-stock RTL/DCU getter425DDC исключён из прироста и main-overlap.
+Fresh real Pascal/MAP/CFG/SEH/relocation proofs are accompanied by **4,952 rejected
+mutations** and **1,777 owned Win32 checks**, including 1,270 field-layout checks.
+Source declarations of the 755 APIs are checked independently of the byte proof. The
+existing stock RTL/DCU getter `425DDC` is excluded from the increment and main overlap.
 
-Guard GetLightPatternID изменяется в Pascal: `Input0<0` → `Input0<=0`. Два полных
-EXE отличаются одним `JL` → `JLE`; baseline byte-exact. Из обоих образов реально
-исполнены101 байт getter в owned процессах с пятью explicit callbacks:
-540 baseline /492 edited checks,48 →32 item lookups. Выбранное тело не содержит
-абсолютных relocations и остаётся неизменным в memory; PE entry игры не вызывается.
-Native VM/compiler, owning objects, natural frames/rendering остаются native/
-непроверенными. Старые frozen artifacts и checkers не изменены; source commits
-остаются локальными, main не затрагивается.
+The `GetLightPatternID` guard is edited in Pascal: `Input0<0` → `Input0<=0`. Two full
+EXEs differ by one `JL` → `JLE`; baseline is byte-exact. From both images, all 101
+bytes of the getter are actually executed in owned processes with five explicit
+callbacks: 540 baseline / 492 edited checks, 48 → 32 item lookups. The selected body
+contains no absolute relocations and stays unmodified in memory; the game PE entry is
+not invoked. Native VM/compiler, owning objects, and natural frames/rendering remain
+native/untested. Old frozen artifacts and checkers are untouched; source commits stay
+local and `main` is not affected.
 
-[API, типы и границы](recovered/pascal-script-values/README.md),
-[полное evidence и ограничения](experiments/script-values-61/README.md).
+[API, types, and boundaries](recovered/pascal-script-values/README.md),
+[full evidence and limitations](experiments/script-values-61/README.md).
 
 
 ## Regex compiler/parser ? increment62
@@ -1018,9 +1005,9 @@ and [proof scope](experiments/script-map-81/README.md). Unmatched methods
 and SynEdit79 remain native/deferred with zero added credit. No source push.
 
 
-### Asset resources88 — 11 ноября 2026
+### Asset Resources 88 — November 11, 2026
 
-[Редактируемый модуль](recovered/pascal-assets-88/README.md) и
-[полное доказательство](experiments/asset-resources-88/README.md):190 тел,
-25 539 новых indexed bytes. Уникальный итог26,760525787%; актуальные две оси
-и оставшиеся native-зависимости приведены в [PROGRESS](../PROGRESS.md).
+[Editable module](recovered/pascal-assets-88/README.md) and
+[full proof](experiments/asset-resources-88/README.md): 190 bodies,
+25,539 new indexed bytes. Unique total 26.760525787%; current two progress axes
+and remaining native dependencies are documented in [PROGRESS](../PROGRESS.md).

@@ -1,7 +1,7 @@
-# Рассылка событий приложения VCL
+# VCL Application Event Multicasting
 
-Установлены девять методов TMultiCaster на 1 378 уникальных байт, из них 1 203 вне исторического индекса. [Границы](forecast.json) · [Доказательства](proof.json)
+Nine TMultiCaster methods totaling 1,378 unique bytes are installed, including 1,203 outside the historical index. [Bounds](forecast.json) · [Proofs](proof.json)
 
-Конструктор TMultiCaster связывает события приложения с методами рассылки. Партия покрывает обработку команд, активацию, минимизацию, сообщения, справку, подсказки и исключения. Деструктор обнуляет ссылку MultiCaster и снимает обработчики. Delphi MAP и соответствующие поля конструктора и VMT закрепляют владельцев. Ссылки Forms.Application и AppEvnts.MultiCaster подтверждены кодом инициализации. Фильтр исключений использует класс EAbort.
+The TMultiCaster constructor hooks application events to its multicast dispatchers. The batch covers action execution, activation, minimization, messages, help, hints, and exceptions. The destructor clears the MultiCaster pointer and unhooks handlers. Delphi MAP and the corresponding constructor fields and VMT establish owners. Forms.Application and AppEvnts.MultiCaster pointers are verified by initialization code. The exception filter uses the EAbort class.
 
-Остальные методы рассылки, создание объекта и глобальные переменные остаются привязаны к базовому образу. После правки соберите [полный EXE](../../recovered/README.md) и проверьте последовательность вызовов при нескольких подписчиках, флаги обработки и снятие обработчиков. Проверки редактирования и выполнения ожидаются.
+Remaining multicast methods, object creation, and global variables remain bound to the base image. After editing, build the [full EXE](../../recovered/README.md) and test call ordering with multiple subscribers, handled flags, and handler removal. Source-edit and runtime verification remain pending.

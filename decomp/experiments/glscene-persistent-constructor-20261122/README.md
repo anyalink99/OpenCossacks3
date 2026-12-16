@@ -1,20 +1,7 @@
-# Конструктор TGLParticleList
+# TGLParticleList Constructor
 
-Подключено 84 индексированных байта
-`GLParticleFX.TGLParticleList.Create` из исходника Delphi. Конструктор вызывает
-уже установленный `TPersistentObject.Create`, создаёт принадлежащий ему
-список `FItemList`, задаёт шаг роста 64 и обнуляет `FDirectList`.
-Освобождение списка выполняет существующий деструктор.
+84 indexed bytes of `GLParticleFX.TGLParticleList.Create` from Delphi source have been integrated. The constructor calls the already installed `TPersistentObject.Create`, allocates its owned `FItemList`, sets the growth step to 64, and clears `FDirectList`. List cleanup is performed by the existing destructor.
 
-Нативный `TPersistentObjectList.Create` выделяет объект по нативной VMT.
-Размер нативного объекта составляет 28 байт. Его конструктор инициализирует
-дополнительный Boolean по смещению 24. Новый вызывающий код использует
-32-битное поле `GrowthDelta` по смещению 20. Доказательство сверяет исходные
-строки MAP, VMT, ABI конструкторов, полный CFG, релокации и побайтовый replay.
+Native `TPersistentObjectList.Create` allocates the object via its native VMT. The native object size is 28 bytes, and its constructor initializes an extra `Boolean` at offset 24. The new caller uses the 32-bit `GrowthDelta` field at offset 20. The proof verifies MAP source lines, VMT, constructor ABIs, full CFG, relocations, and byte-for-byte replay.
 
-Команда `python decomp/experiments/glscene-persistent-constructor-20261122/verify.py`
-заново компилирует носитель и воспроизводит проверку. Для правки см.
-[GLParticleFX.pas](../../recovered/pascal-glscene-effects-153/GLParticleFX.pas).
-После обновления доказательства соберите EXE через
-`python decomp/decomp.py mixed build` и проверьте создание списка и добавление
-первых частиц. Пробная правка и выполнение в игре ожидаются.
+`python decomp/experiments/glscene-persistent-constructor-20261122/verify.py` recompiles the carrier and repeats verification. For edits, see [GLParticleFX.pas](../../recovered/pascal-glscene-effects-153/GLParticleFX.pas). After refreshing the proof, build the EXE with `python decomp/decomp.py mixed build` and verify list creation and adding initial particles. Trial edits and in-game execution remain pending.

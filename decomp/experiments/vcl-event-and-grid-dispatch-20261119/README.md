@@ -1,7 +1,7 @@
-# События приложения, сетки и диспетчер OLE
+# Application Events, Grid, and OLE Dispatcher
 
-В Pascal-сборку включены 22 функции на 497 уникальных байтов. Группы охватывают callbacks `TCustomApplicationEvents`, обновление ListView, уведомления строк и столбцов `TCustomGrid` и передачу вызова OLE. [Отбор](forecast.json) · [Доказательство](proof.json)
+22 functions totaling 497 unique bytes are included in the Pascal build. The groups cover `TCustomApplicationEvents` callbacks, ListView updates, `TCustomGrid` row and column notifications, and OLE call forwarding. [Selection](forecast.json) · [Proof](proof.json)
 
-Кандидаты отобраны по точному совпадению всего индексированного тела в архиве и по уникальным именам MAP и IDR. Свежая компиляция подтвердила исходный вид тел. Повтор на том же носителе подтвердил дополнительно требуемые вызываемые границы, включая общий `TCustomGrid.UpdateEdit`. Ячейки событий, заимствованные параметры сообщений, COM-ссылки и состояние окна сохраняют исходное владение. Пустые COM-заглушки и ASM исключены.
+Candidates were selected by exact match of the entire indexed body in the archive and unique MAP and IDR names. Fresh compilation confirmed the original bodies. Replay on the same carrier confirmed additional required callee bounds, including shared `TCustomGrid.UpdateEdit`. Event slots, borrowed message parameters, COM references, and window state retain their original ownership. Empty COM stubs and ASM are excluded.
 
-Свежий `verify.py` через guarded run проверяет полные CFG, ABI и replay всей группы. Для проверки правки соберите [полный образ](../../recovered/README.md) из рабочей копии и проверьте делегирование событий, обновление размеров сетки и освобождение ссылки OLE в своём процессе. Эти сценарии пока открыты.
+A fresh `verify.py` via guarded run checks full CFGs, ABI, and replay for the entire group. To verify an edit, build the [full image](../../recovered/README.md) from the working copy and test event delegation, grid size updates, and OLE reference release in your own process. These scenarios remain open.

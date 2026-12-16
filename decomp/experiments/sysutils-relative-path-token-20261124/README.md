@@ -1,32 +1,32 @@
-# Разбор компонентов относительного пути в SysUtils
+# SysUtils Relative Path Token Parsing
 
-В сборку входит вложенная функция `Next(var Lead: PChar): PChar` из
+This build includes the nested function `Next(var Lead: PChar): PChar` from
 [`SysUtils.pas`](../../recovered/pascal-rtl-relative-token/SysUtils.pas).
-Она возвращает начало компонента пути, заменяет найденный разделитель нулём и
-передвигает переданный по ссылке указатель. При отсутствии разделителя
-следующий курсор равен `nil`. Для пустого входного указателя функция возвращает `nil`.
+It returns the start of the path component, overwrites the found separator with NUL, and
+advances the by-reference pointer. When no separator is found, the next cursor
+is `nil`. For an empty input pointer, the function returns `nil`.
 
-Исходник Delphi 7 хранит начало компонента в регистре. В восстановленной
-версии `Start` и `Token` обозначают один локальный указатель, доступный после
-вызова `AnsiStrScan`. Это воспроизводит обращение к стеку в оригинале без
-изменения алгоритма. Точная редакция исходника, использованная при выпуске
-игры, неизвестна.
+Stock Delphi 7 source keeps the component start in a register. In the recovered
+version, `Start` and `Token` denote a single local pointer available after
+calling `AnsiStrScan`. This reproduces the stack access in the original without
+changing the algorithm. The exact source revision used for the game's release
+build is unknown.
 
-Свежая сборка, MAP и [proof](proof.json) подтверждают все инструкции и
-релокацию вызова `SysUtils.AnsiStrScan` в интервале `0040D2E0..0040D310`
-(правая граница исключена). Два вызова ранее принятого
-[ExtractFilePathNoDrive](../rtl-relative-path-20261121/README.md) и пять
-вызовов `Next` в родительской процедуре подтверждают владельца. Внешняя
-процедура `ExtractRelativePath` и зависимость от `AnsiStrScan` остаются на
-существующих адресах. Засчитывается только 48 байт `Next`.
+Fresh build, MAP, and [proof](proof.json) confirm all instructions and
+the `SysUtils.AnsiStrScan` call relocation in interval `0040D2E0..0040D310`
+(right-exclusive). Two calls to the previously accepted
+[ExtractFilePathNoDrive](../rtl-relative-path-20261121/README.md) and five
+calls to `Next` in the parent procedure confirm the owner. The outer
+`ExtractRelativePath` procedure and the `AnsiStrScan` dependency remain at
+their existing addresses. Only the 48 bytes of `Next` are credited.
 
-Повторную проверку запускают из корня репозитория:
+Re-run verification from the repository root:
 
 ```powershell
 python tools/recovery.py run --claim CLAIM --batch decomp/experiments/sysutils-relative-path-token-20261124/cases.json -- python decomp/experiments/validation-catalog-122/compiler_paths.py decomp/experiments/sysutils-relative-path-token-20261124/verify.py
 ```
 
-Для проверки правки этого исходника используйте
-[сборку полного EXE](../../recovered/README.md) и проверьте вложенный путь,
-один компонент без разделителя и пустой путь. Проверка после правки и
-исполнение в игре ожидаются.
+To verify edits to this source, use the
+[full EXE build](../../recovered/README.md) and test a nested path,
+a single component without a separator, and an empty path. Post-edit verification and
+in-game execution remain pending.

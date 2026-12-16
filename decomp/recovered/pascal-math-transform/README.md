@@ -1,54 +1,54 @@
-# Матричные преобразования, кватернионы и плоскости видимости
+# Matrix Transforms, Quaternions, and Frustum Planes
 
-`TransformMath.pas` содержит три полных тела Pascal, устанавливаемые основной
-смешанной сборкой. Алгоритмы сопоставлены с историческими GLScene Geometry
-(0.9.1, 2003) и VectorGeometry (1.0.0.0714, 2006); точная версия игрового форка
-не установлена. Имена API — смысловые соответствия историческим исходникам.
+`TransformMath.pas` contains three complete Pascal bodies installed by the main mixed
+build. The algorithms are matched against historical GLScene `Geometry` (0.9.1, 2003)
+and `VectorGeometry` (1.0.0.0714, 2006); the exact version of the game's fork is not
+established. API names are semantic correspondences to historical sources.
 
-| API | Native VA | Байтов | Контракт |
+| API | Native VA | Bytes | Contract |
 | --- | --- | ---: | --- |
-| `MatrixDecompose` | `004A5218` | 1 079 | Читает 64-байтную матрицу, пишет 16 Single: масштабы, shear, углы, перенос и перспектива; возвращает Boolean |
-| `QuaternionSlerp` | `004A6FA4` | 334 | Читает два 16-байтных кватерниона и Single T; возвращает 16-байтный результат, выбирает короткую дугу и вызывает native-нормализацию |
-| `ExtractFrustumFromModelViewProjection` | `004A7D00` | 293 | Читает 64-байтную матрицу, возвращает шесть нормализованных четырёхкомпонентных плоскостей |
+| `MatrixDecompose` | `004A5218` | 1,079 | Reads a 64-byte matrix, writes 16 Singles: scale, shear, angles, translation, and perspective; returns Boolean |
+| `QuaternionSlerp` | `004A6FA4` | 334 | Reads two 16-byte quaternions and Single `T`; returns a 16-byte result, selects the shortest arc, and calls native normalization |
+| `ExtractFrustumFromModelViewProjection` | `004A7D00` | 293 | Reads a 64-byte matrix, returns six normalized 4-component planes |
 
-## Типы и владение
+## Types and Ownership
 
-32-битный Delphi register ABI. `TAffineVector` — 12 байт, `TVector` — 16,
-`TMatrix` — 64. Матрица хранится четырьмя векторами/столбцами; перевод строки
-и столбца меняет алгоритм. `TQuaternion` — XYZ в 12-байтном `ImagPart`, затем
-Single `RealPart`. `TFrustum` — 96 байт; порядок хранения **left, top, right,
-bottom, near, far**, несмотря на вычисление far раньше near.
-`TTransformations` — 16 Single, порядок указан перечислением `TTransType`.
+32-bit Delphi register ABI. `TAffineVector` is 12 bytes, `TVector` is 16, `TMatrix` is
+64. A matrix is stored as four vectors/columns; transposing rows and columns changes
+the algorithm. `TQuaternion` stores XYZ in the 12-byte `ImagPart` followed by Single
+`RealPart`. `TFrustum` is 96 bytes; storage order is **left, top, right, bottom, near,
+far**, even though `far` is computed before `near`. `TTransformations` is 16 Singles in
+the order given by the `TTransType` enum.
 
-Все входы и выходы — память вызывающей стороны. Нет выделения/освобождения
-памяти, owning-объектов и managed-полей. Память входов/выходов должна быть
-валидной и не перекрываться. Тесты проверяют размеры, сохранность входов и
-контрольные слова вокруг выходов. Нулевые нормы, NaN/Inf и вырожденные плоскости
-не получили отдельного контракта; поведение external helpers остаётся native.
+All inputs and outputs reside in caller-owned memory. There is no memory
+allocation/deallocation, no owning objects, and no managed fields. Input/output memory
+must be valid and non-overlapping. Tests check sizes, input preservation, and guard
+words around outputs. Zero norms, NaN/Inf, and degenerate planes have no separate
+contract; external helper behavior remains native.
 
-## Сохранённые особенности baseline
+## Preserved Baseline Quirks
 
-`MatrixDecompose` намеренно сохраняет исходный код, включая спорные места:
+`MatrixDecompose` intentionally preserves the original code, including questionable spots:
 
-- результат `NativeVectorScale` не присваивается обратно строкам; для диагональной
-  положительной матрицы scale-выходы равны квадратам диагональных коэффициентов;
-- ветка перспективы передаёт неинициализированную `tinvpmat` в преобразование;
-  эта ветка входит в полное byte-exact доказательство, но не исполняется фикстурами;
-- нулевой M[3,3] и вырожденный affine determinant возвращают False, не записывая выход;
-- `NativeArcSin` принимает и возвращает **Extended**, а не Single.
+- the result of `NativeVectorScale` is not written back to the rows; for a positive
+  diagonal matrix, scale outputs equal the squares of the diagonal entries;
+- the perspective branch passes an uninitialized `tinvpmat` into the transform; this
+  branch is included in the full byte-exact proof but is not exercised by fixtures;
+- zero `M[3,3]` and a degenerate affine determinant return `False` without writing output;
+- `NativeArcSin` takes and returns **Extended**, not `Single`.
 
-Это baseline recovery, не исправление исторических ошибок и не обещание
-математически корректной декомпозиции произвольной матрицы.
+This is baseline recovery, not a bugfix for historical defects and not a claim of
+mathematically valid decomposition for arbitrary matrices.
 
-## Native-границы и правки
+## Native Boundaries and Edits
 
-В исходнике явно объявлены 17 native helpers. Адреса, прототипы и ABI evidence
-сохранены в `../../experiments/math-transform-recovery-20261025/source-provenance.json`.
-Их пустые тела нужны только компилятору и **никогда не устанавливаются**.
-COS/SIN из D7 совпадают с native полными телами, но это runtime identities,
-без source credit. EPSILON2 привязан к существующему mutable Single `008F4BD8`;
-изменение начального значения compiler carrier не меняет этот игровой глобал.
-`Epsilon2Address` — compiler-only anchor, также не устанавливается.
+17 native helpers are explicitly declared in the source. Addresses, prototypes, and ABI
+evidence are recorded in `../../experiments/math-transform-recovery-20261025/source-provenance.json`.
+Their empty bodies exist only for the compiler and are **never installed**. `COS`/`SIN`
+from D7 match the full native bodies, but are runtime identities with no source credit.
+`EPSILON2` is bound to the existing mutable `Single` at `008F4BD8`; changing the initial
+value in the compiler carrier does not alter that game global. `Epsilon2Address` is a
+compiler-only anchor and is not installed either.
 
 Baseline:
 
@@ -57,11 +57,11 @@ python decomp/decomp.py mixed build --project recovered
 python decomp/experiments/math-transform-recovery-20261025/verify.py
 ```
 
-Для собственных правок сначала `python decomp/decomp.py batch init --source recovered --project .local/my-transform`.
-Файл правки: `decomp/.local/my-transform/pascal-math-transform/TransformMath.pas`.
-Полный изменённый EXE строится `python decomp/decomp.py mixed build --project .local/my-transform --allow-changes`.
-Это fixed-slot путь: длина тела, инструкции/адресные связи и публичный ABI должны
-соответствовать разрешённым проверкам linker. Рост/перестройка алгоритма требует
-отдельного relocation backend; произвольная редактируемость здесь не заявляется.
-Для новых исходников baseline точность определяется полной компиляцией и
-сравнением EXE. Проверки изменённого поведения в игре в этот этап не входят.
+For your own edits, first run `python decomp/decomp.py batch init --source recovered --project .local/my-transform`.
+File to edit: `decomp/.local/my-transform/pascal-math-transform/TransformMath.pas`.
+Build the full modified EXE via `python decomp/decomp.py mixed build --project .local/my-transform --allow-changes`.
+This is a fixed-slot path: body length, instruction/address bindings, and public ABI
+must satisfy the linker checks. Growing or restructuring the algorithm requires a
+separate relocation backend; arbitrary editability is not claimed here. For new
+baseline sources, accuracy is established by full compilation and EXE comparison.
+In-game verification of edited behavior is outside this stage.

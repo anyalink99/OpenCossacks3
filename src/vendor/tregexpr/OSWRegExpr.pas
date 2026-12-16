@@ -81,7 +81,7 @@ by TRegExpr's users (see Gratitude below).
     Implemented UniCode support, found and fixed some bugs
   Ralf Junker
     Implemented some features, many optimization suggestions
-  Filip Jirsбk and Matthew Winter (wintermi@yahoo.com)
+  Filip Jirsak and Matthew Winter (wintermi@yahoo.com)
     Help in Implementation non-greedy mode
   Kit Eason
     many examples for introduction help section
@@ -193,7 +193,7 @@ Legend:
   get exception while calling Exec[Next], Substitute, Dump, etc if there
   are errors in Expression or other properties.
  -=- (+) Non-greedy style iterators (like '*?'), modifier /g.
-  Implemented with help from Matthew Winter and Filip Jirsбk
+  Implemented with help from Matthew Winter and Filip Jirsak
  -=- (+) /x modifier (eXtended syntax - allow formating r.e., see description
   in the help)
  -=- (+) Procedure Compile to [re]compile r.e. Usefull for GUI r.e. editors
@@ -384,7 +384,7 @@ Legend:
  -=- added \s (AnySpace) and \S (NotSpace) meta-symbols
      - implemented by Stephan Klimek with minor fixes by AVS
  -=- added \f, \a and \b chars (translates into FF, BEL, BS)
- -=- removed meta-symbols 'ц' & 'Ц' - sorry for any inconvenients
+ -=- removed legacy meta-symbols (0xF6 & 0xD6) - sorry for any inconvenience
  -=- added Match property (== copy (InputStr, MatchPos [Idx], MatchLen [Idx]))
  -=- added extra parameter Offset to Exec method
      (thanks to Steve Mudford)
@@ -419,10 +419,10 @@ Legend:
  -=- packed into object-pascal class
  -=- code slightly rewriten for pascal
  -=- now macro correct proceeded in ranges
- -=- r.e.ranges syntax extended for russian letters ranges:
-     а-я - replaced with all small russian letters (Win1251)
-     А-Я - replaced with all capital russian letters (Win1251)
-     а-Я - replaced with all russian letters (Win1251)
+ -=- r.e.ranges syntax extended for Russian letter ranges:
+     a-ya (U+0430..U+044F) - replaced with all lowercase Russian letters (Win1251)
+     A-Ya (U+0410..U+042F) - replaced with all uppercase Russian letters (Win1251)
+     a-Ya (U+0430..U+042F) - replaced with all Russian letters (Win1251)
  -=- added macro '\d' (opcode ANYDIGIT) - match any digit
  -=- added macro '\D' (opcode NOTDIGIT) - match not digit
  -=- added macro '\w' (opcode ANYLETTER) - match any english letter or '_'
@@ -759,8 +759,8 @@ type
     property ModifierR : boolean index 2 read GetModifier write SetModifier;
     // Modifier /r - use r.e.syntax extended for russian, 
     // (was property ExtSyntaxEnabled in previous versions)
-    // If true, then а-я  additional include russian letter 'ё',
-    // А-Я  additional include 'Ё', and а-Я include all russian symbols.
+    // If true, then Russian lowercase range (U+0430..U+044F) also includes 'yo' (U+0451),
+    // uppercase range (U+0410..U+042F) also includes 'Yo' (U+0401), and mixed range covers all Russian letters.
     // You have to turn it off if it may interfere with you national alphabet.
     // , initialized from RegExprModifierR
 
@@ -1852,10 +1852,10 @@ const
    #$418,#$419,#$41A,#$41B,#$41C,#$41D,#$41E,#$41F,
    #$420,#$421,#$422,#$423,#$424,#$425,#$426,#$427,
    #$428,#$429,#$42A,#$42B,#$42C,#$42D,#$42E,#$42F,#0);
- RusRangeLoLow = #$430{'а'};
- RusRangeLoHigh = #$44F{'я'};
- RusRangeHiLow = #$410{'А'};
- RusRangeHiHigh = #$42F{'Я'};
+ RusRangeLoLow = #$430{Cyrillic small a};
+ RusRangeLoHigh = #$44F{Cyrillic small ya};
+ RusRangeHiLow = #$410{Cyrillic capital A};
+ RusRangeHiHigh = #$42F{Cyrillic capital Ya};
 {$ELSE}
  // Russian ranges in the engine's Windows-1251 byte encoding.
  RusRangeLo = #$E0#$E1#$E2#$E3#$E4#$E5#$B8#$E6#$E7#$E8#$E9#$EA +
@@ -3817,7 +3817,7 @@ procedure TRegExpr.SetInputString (const AInputString : RegExprString);
   fInputStart := PChar (fInputString);
   Len := length (fInputString);
   fInputEnd := PRegExprChar (integer (fInputStart) + Len); ??
-  !! startp/endp все равно будет опасно использовать ?
+  !! startp/endp would still be unsafe to use?
   }
  end; { of procedure TRegExpr.SetInputString
 --------------------------------------------------------------}

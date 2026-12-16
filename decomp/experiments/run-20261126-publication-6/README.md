@@ -1,32 +1,33 @@
-# Шестая публикация FG от 26 ноября 2026
+# FG Sixth Publication — November 26, 2026
 
-Третий пакет статических AnsiString из установленных выражений Pascal (704 объекта, 14 538 байт) и шаблонные раунды
-96–111 без 102 (259 процедур игрового кода, 216 635 байт Pascal) поверх 07a0a52b. Волны агентов 22–25: процедуры вне индекса,
-последние непройденные процедуры индекса, процедуры с `try`/`except` (раунды 98, 99, 103, 108) и гигантские процедуры по
-2–25 КБ, написанные генераторами по нативному потоку инструкций.
+Third batch of static `AnsiString` objects from installed Pascal expressions (704 objects, 14,538 bytes) and template
+rounds 96–111 excluding 102 (259 game-code procedures, 216,635 Pascal bytes) on top of `07a0a52b`. Agent waves 22–25:
+off-index procedures, final remaining indexed procedures, procedures with `try`/`except` (rounds 98, 99, 103, 108), and
+giant 2–25 KB procedures emitted by generators from the native instruction stream.
 
-Новые строгие профили в `decomp/toolchain/c3`:
-- `d7_typeinfo_objects` (`d7-typeinfo-objects-v1`, с раунда 96) — структурная идентичность ячеек TypeInfo
-  динамических массивов, записей, статических массивов и порядковых типов;
-- `d7_large_bounds` (`d7-large-body-bounds-v1`, с раунда 100) — замороженный обход regex-62 по SHA-закреплённому
-  исходнику, в котором подняты только ресурсные пределы (65 536 байт, 32 768 инструкций) и допущен хвост `movsb`
-  встроенной копии записи;
-- `d7_case_record_copy` (`d7-guarded-dense-case-record-copy-v1`, только в дискавери-прувере; раунд 102 с ним отозван,
-  потому что установщик образа не знает этого профиля) — принятый `d7_case_link` по
-  SHA-закреплённому исходнику с допуском копий `movsd`/`rep movsd`/`movsb`.
+New strict profiles in `decomp/toolchain/c3`:
+- `d7_typeinfo_objects` (`d7-typeinfo-objects-v1`, from round 96) — structural identity of `TypeInfo` cells for
+  dynamic arrays, records, static arrays, and ordinal types;
+- `d7_large_bounds` (`d7-large-body-bounds-v1`, from round 100) — frozen `regex-62` traversal over SHA-pinned source,
+  raising only resource limits (65,536 bytes, 32,768 instructions) and allowing the trailing `movsb` of an inline
+  record copy;
+- `d7_case_record_copy` (`d7-guarded-dense-case-record-copy-v1`, discovery prover only; round 102 using it was withdrawn
+  because the image installer does not recognize this profile) — accepted `d7_case_link` over SHA-pinned source allowing
+  `movsd`/`rep movsd`/`movsb` copies.
 
-Слой данных: `installed-ansi-literals-3-20261126` (наложение на строки фрагментов, свой verify.py). Проверенные
-исторические входы: дискавери-прувер `tools/d7_lifter/probe.py` (откат к новым профилям), `tools/d7_lifter/pack.py`
-(отказ на строках длиннее 1023 символов) и `tools/d7_lifter/finalize.sh` (аудит входов после verify) и `native-index-audit-20261116/physical/inventory.py` (адаптер пакета строк 3).
+Data layer: `installed-ansi-literals-3-20261126` (overlay on fragment strings, own `verify.py`). Reviewed historical
+inputs: discovery prover `tools/d7_lifter/probe.py` (reverted to new profiles), `tools/d7_lifter/pack.py` (refusal on
+strings longer than 1,023 chars), `tools/d7_lifter/finalize.sh` (post-verify input audit), and
+`native-index-audit-20261116/physical/inventory.py` (string batch 3 adapter).
 
-Исправление: README и сообщение коммита раунда 106 называют 5 процедур / 12 137 байт; установлено 4 / 9 730 байт
-(пятая, 0077275C, — в раунде 108). Это записано и в README раунда 107.
+Correction: round 106's README and commit message report 5 procedures / 12,137 bytes; 4 procedures / 9,730 bytes were
+installed (the fifth, `0077275C`, is in round 108). This is also noted in round 107's README.
 
 ```powershell
 python decomp/experiments/run-20261126-publication-6/runner.py validate --claim UUID --cache CACHE
 python tools/recovery.py publish --claim UUID
 ```
 
-Маршрут повторяет доказательства всех новых раундов и проверку слоя строк, проверяет каталог, собирает весь EXE через
-канонический кэш и сравнивает его с эталоном, проверяет ledger и карту покрытия. Установлено 4 435 099 / 5 768 048
-байт. Правки исходников и поведение в игре ожидаются.
+The route replays proofs for all new rounds and the string layer, checks the catalog, builds the full EXE via the
+canonical cache and compares it against the reference binary, and checks the ledger and coverage map. Established:
+4,435,099 / 5,768,048 bytes. Source edits and in-game behavior verification remain pending.

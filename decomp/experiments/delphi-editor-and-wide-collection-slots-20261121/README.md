@@ -1,5 +1,5 @@
-# Виртуальные методы SynEdit и TNT WideStrings
+# SynEdit and TNT WideStrings Virtual Methods
 
-Delphi 7 компилирует `TSynEditMark.SetLine(const Value: Integer)` из [SynEdit.pas](../../recovered/pascal-synedit79/upstream/SynEdit.pas) и `TWideStrings.AddStrings(Strings: TStrings)` из [TntWideStrings.pas](../../recovered/pascal-fast-tnt-112/TntWideStrings.pas). Слоты 12 и 64 связывают соответствующие тела с установленными типами Delphi. Проверяются полный размер и цепочка наследования получателя, строки MAP, границы CFG, все перемещения и точное воспроизведение 266 байт. Перегрузку с `TWideStrings` слот исключает.
+Delphi 7 compiles `TSynEditMark.SetLine(const Value: Integer)` from [SynEdit.pas](../../recovered/pascal-synedit79/upstream/SynEdit.pas) and `TWideStrings.AddStrings(Strings: TStrings)` from [TntWideStrings.pas](../../recovered/pascal-fast-tnt-112/TntWideStrings.pas). Slots 12 and 64 bind the respective bodies to installed Delphi types. Full receiver size and inheritance chain, MAP lines, CFG bounds, all relocations, and exact replay of 266 bytes are verified. The slot rules out the `TWideStrings` overload.
 
-`python decomp/experiments/delphi-editor-and-wide-collection-slots-20261121/verify.py` заново компилирует стенды и сверяет зафиксированное доказательство. Установленные слои входят в основной манифест. Проверка правки через полный EXE и проверка поведения в игре остаются отдельными открытыми стадиями.
+`python decomp/experiments/delphi-editor-and-wide-collection-slots-20261121/verify.py` recompiles the harnesses and checks the pinned proof. The installed layers are part of the main manifest. Edit testing via full EXE and in-game behavior testing remain open stages.

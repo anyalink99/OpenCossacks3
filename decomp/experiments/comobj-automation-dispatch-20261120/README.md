@@ -1,19 +1,19 @@
-# Диспетчеризация OLE Automation Delphi
+# Delphi OLE Automation Dispatch
 
-Шесть тел на 1 090 байт из `ComObj.pas`. [Границы](forecast.json) · [Доказательства](proof.json)
+Six bodies totaling 1,090 bytes from `ComObj.pas`. [Boundaries](forecast.json) · [Proofs](proof.json)
 
-`VarDispInvoke` проверяет Variant и подготавливает вызов. `DispatchInvoke`
-преобразует аргументы, вызывает `IDispatch` и освобождает временные строки.
-Проверены оба вложенных `finally`, три поля WideString в `EXCEPINFO`,
-значения GUID и типы исключений. В партию также входят два обработчика
-ошибки объявления, очистка записи и передача HRESULT в `DispCallError`.
+`VarDispInvoke` validates the Variant and prepares the call. `DispatchInvoke`
+converts arguments, invokes `IDispatch`, and frees temporary strings.
+Verified both nested `finally` blocks, three WideString fields in `EXCEPINFO`,
+GUID values, and exception types. The batch also includes two declaration
+error handlers, record cleanup, and forwarding HRESULT to `DispCallError`.
 
-`GetIDsOfNames` и `DispCall` сохраняют привязки к исходному образу из-за
-ASM. Для установки `DispCallError` остаётся доказать участок между двумя
-достижимыми диапазонами. Средства преобразования Variant и Win32 COM
-остаются библиотечными зависимостями.
+`GetIDsOfNames` and `DispCall` keep bindings to the original image due to
+ASM. Installing `DispCallError` still requires proving the region between two
+reachable ranges. Variant conversion helpers and Win32 COM
+remain library dependencies.
 
-После правки соберите [полный EXE](../../recovered/README.md) и проверьте
-на тестовом объекте обычный вызов, именованные аргументы, преобразование
-и обратную запись WideString, ошибку получения имени и исключение Invoke.
-Проверки редактирования и выполнения ожидаются.
+After editing, build the [full EXE](../../recovered/README.md) and test
+on a probe object: normal invocation, named arguments, WideString conversion
+and write-back, name lookup error, and Invoke exception.
+Edit and execution tests are pending.

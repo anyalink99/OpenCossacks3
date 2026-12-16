@@ -7,10 +7,12 @@ unit XReplayLiveOverlay;
   Designed for Cossacks 3 (Act 2 Win64 engine modernization).
   Compiles cleanly with 0 errors and 0 warnings under BOTH:
     - Free Pascal 3.2.2 (x86_64-win64, -Mdelphi) -> Full OpenGL 2D renderer
-      with cached GDI TrueType anti-aliased serif font atlas (Cyrillic +
-      fixed-width tabular digits), procedural aged parchment & smoked-oak
-      textures, forged-steel/bronze beveled frames, leather buttons,
-      zero-jitter 250ms-throttled FPS HUD, and collapsible Replay Control Bar.
+      with cached GDI TrueType anti-aliased serif font atlas (ASCII + Latin-1
+      + Latin Extended-A + Russian/Ukrainian Cyrillic + fixed-width tabular
+      digits), 11-language Cossacks 3 localization (English default),
+      procedural aged parchment & smoked-oak textures, forged-steel/bronze
+      beveled frames, leather buttons, zero-jitter 250ms-throttled FPS HUD,
+      and collapsible Replay Control Bar.
     - Borland Delphi 7.1 (DCC32.EXE, i386-win32) -> Clean lightweight no-op
       stub so Win32 builds pass cleanly.
 
@@ -79,7 +81,7 @@ const
   { FPS Overlay Modes }
   OVERLAY_FPS_OFF                = 0;
   OVERLAY_FPS_SIMPLE             = 1;  { FPS 144 }
-  OVERLAY_FPS_FULL               = 2;  { FPS 144 • 6.9 мс • 612 МБ }
+  OVERLAY_FPS_FULL               = 2;  { FPS 144 * 6.9 ms * 612 MB }
 
   { FPS Overlay Corner Positions }
   OVERLAY_CORNER_TOP_LEFT        = 0;
@@ -112,6 +114,21 @@ const
   OVERLAY_VSYNC_ADAPTIVE         = 2;
 
 type
+  { 11 official Cossacks 3 locales (data/locale/*), defaulting to English (ulEn) }
+  TPortUILang = (
+    ulEn,  { en - English (default) }
+    ulRu,  { ru - Russian }
+    ulUk,  { uk - Ukrainian }
+    ulDe,  { de - German }
+    ulFr,  { fr - French }
+    ulPl,  { pl - Polish }
+    ulEs,  { es - Spanish }
+    ulIt,  { it - Italian }
+    ulCs,  { cs - Czech }
+    ulPo,  { po - Portuguese }
+    ulTu   { tu - Turkish }
+  );
+
   TDoubleDynArray = array of Double;
 
   TOverlayRect = record
@@ -408,6 +425,28 @@ procedure C3UIDrawTextOnParchment(FontId: Integer; X, Y: Single;
 function GetReplayLiveOverlay: TReplayLiveOverlay;
 procedure FreeReplayLiveOverlay;
 
+{ 11-Language Win64 Port UI Localization API (English default, zero disk spam) }
+function GetPortUILang: TPortUILang;
+procedure SetPortUILang(Lang: TPortUILang);
+procedure SyncPortUILangFromLocalePath(const LocalePath: AnsiString);
+procedure ResetPortUILangCache;
+function TryParsePortUILangCode(const Code: AnsiString; out Lang: TPortUILang): Boolean;
+function ParsePortUILangCode(const Code: AnsiString): TPortUILang;
+function TryParsePortUILangFromPath(const Path: AnsiString; out Lang: TPortUILang): Boolean;
+function PortUILangToCode(Lang: TPortUILang): AnsiString;
+
+{ Shared localized UI primitives (reused by XNativeSettingsInjector & XProject) }
+function C3UILocalizeOnOff(Enabled: Boolean): AnsiString;
+function C3UILocalizeSecUnit: AnsiString;
+function C3UILocalizeMsUnit: AnsiString;
+function C3UILocalizeMBUnit: AnsiString;
+function C3UILocalizeFpsFullMode: AnsiString;
+function C3UILocalizeUnlimited: AnsiString;
+function C3UILocalizePanelTitle: AnsiString;
+function C3UILocalizeSave: AnsiString;
+function C3UILocalizeSeekingToText(TargetSec: Double): AnsiString;
+function C3UILocalizeSeekToast(TimeSec: Double): AnsiString;
+
 { Built-in deterministic console self-test (no OpenGL context or GUI required) }
 function RunReplayLiveOverlaySelfTest: Boolean;
 
@@ -580,24 +619,805 @@ begin
     Exit;
   end;
 
-  { Fallback: Windows-1251 single-byte Russian Cyrillic }
+  { Fallback: Windows-1251 single-byte Cyrillic (Russian + Ukrainian) }
   Inc(Idx);
   if B0 >= $C0 then
     Result := $0410 + (B0 - $C0)
   else if B0 = $A8 then
-    Result := $0401 { Ё }
+    Result := $0401 { Cyrillic capital Yo }
   else if B0 = $B8 then
-    Result := $0451 { ё }
+    Result := $0451 { Cyrillic small yo }
+  else if B0 = $AA then
+    Result := $0404 { Ukrainian capital Ye }
+  else if B0 = $BA then
+    Result := $0454 { Ukrainian small ye }
+  else if B0 = $B2 then
+    Result := $0406 { Ukrainian capital I }
+  else if B0 = $B3 then
+    Result := $0456 { Ukrainian small i }
+  else if B0 = $AF then
+    Result := $0407 { Ukrainian capital Yi }
+  else if B0 = $BF then
+    Result := $0457 { Ukrainian small yi }
+  else if B0 = $A5 then
+    Result := $0490 { Ukrainian capital Ghe with upturn }
+  else if B0 = $B4 then
+    Result := $0491 { Ukrainian small ghe with upturn }
   else if B0 = $97 then
-    Result := $2014 { — }
+    Result := $2014 { Em dash }
   else if B0 = $95 then
-    Result := $2022 { • }
+    Result := $2022 { Bullet }
   else if B0 = $AB then
-    Result := $00AB { « }
+    Result := $00AB { Left guillemet }
   else if B0 = $BB then
-    Result := $00BB { » }
+    Result := $00BB { Right guillemet }
   else
     Result := Ord('?');
+end;
+
+{ ============================================================================
+  11-Language Localization Engine (English Default, Zero Disk Spam)
+  Official Cossacks 3 locales: en, ru, uk, de, fr, pl, es, it, cs, po, tu
+  ============================================================================ }
+
+const
+  cPortUILangCodes: array[TPortUILang] of AnsiString = (
+    'en', 'ru', 'uk', 'de', 'fr', 'pl', 'es', 'it', 'cs', 'po', 'tu'
+  );
+
+  cLocOn: array[TPortUILang] of AnsiString = (
+    'On',       { en }
+    'Вкл',      { ru }
+    'Увімк',    { uk }
+    'Ein',      { de }
+    'Oui',      { fr }
+    'Wł.',      { pl }
+    'Sí',       { es }
+    'Sì',       { it }
+    'Zap',      { cs }
+    'Sim',      { po }
+    'Açık'      { tu }
+  );
+
+  cLocOff: array[TPortUILang] of AnsiString = (
+    'Off',      { en }
+    'Выкл',     { ru }
+    'Вимк',     { uk }
+    'Aus',      { de }
+    'Non',      { fr }
+    'Wył.',     { pl }
+    'No',       { es }
+    'No',       { it }
+    'Vyp',      { cs }
+    'Não',      { po }
+    'Kapalı'    { tu }
+  );
+
+  cLocSecUnit: array[TPortUILang] of AnsiString = (
+    's', 'с', 'с', 's', 's', 's', 's', 's', 's', 's', 'sn'
+  );
+
+  cLocMsUnit: array[TPortUILang] of AnsiString = (
+    'ms', 'мс', 'мс', 'ms', 'ms', 'ms', 'ms', 'ms', 'ms', 'ms', 'ms'
+  );
+
+  cLocMBUnit: array[TPortUILang] of AnsiString = (
+    'MB', 'МБ', 'МБ', 'MB', 'Mo', 'MB', 'MB', 'MB', 'MB', 'MB', 'MB'
+  );
+
+  cLocFpsFullMode: array[TPortUILang] of AnsiString = (
+    'FPS + ms + RAM',  { en }
+    'FPS + мс + ОЗУ',  { ru }
+    'FPS + мс + ОЗП',  { uk }
+    'FPS + ms + RAM',  { de }
+    'FPS + ms + RAM',  { fr }
+    'FPS + ms + RAM',  { pl }
+    'FPS + ms + RAM',  { es }
+    'FPS + ms + RAM',  { it }
+    'FPS + ms + RAM',  { cs }
+    'FPS + ms + RAM',  { po }
+    'FPS + ms + RAM'   { tu }
+  );
+
+  cLocUnlimited: array[TPortUILang] of AnsiString = (
+    'Unlimited',  { en }
+    'Без лим.',   { ru }
+    'Без лім.',   { uk }
+    'Unbegrenzt', { de }
+    'Illimité',   { fr }
+    'Bez lim.',   { pl }
+    'Sin límite', { es }
+    'Illimitato', { it }
+    'Bez limitu', { cs }
+    'Ilimitado',  { po }
+    'Sınırsız'    { tu }
+  );
+
+  cLocAdaptive: array[TPortUILang] of AnsiString = (
+    'Adapt.', { en }
+    'Адапт.', { ru }
+    'Адапт.', { uk }
+    'Adapt.', { de }
+    'Adapt.', { fr }
+    'Adapt.', { pl }
+    'Adapt.', { es }
+    'Adatt.', { it }
+    'Adapt.', { cs }
+    'Adapt.', { po }
+    'Uyarl.'  { tu }
+  );
+
+  cLocPanelTitle: array[TPortUILang] of AnsiString = (
+    'Win64 Port Settings',      { en }
+    'Настройки порта Win64',    { ru }
+    'Налаштування порту Win64', { uk }
+    'Win64-Port-Einstellungen', { de }
+    'Paramètres du port Win64', { fr }
+    'Ustawienia portu Win64',   { pl }
+    'Ajustes del port Win64',   { es }
+    'Impostazioni port Win64',  { it }
+    'Nastavení portu Win64',    { cs }
+    'Definições do port Win64', { po }
+    'Win64 Port Ayarları'       { tu }
+  );
+
+  cLocSave: array[TPortUILang] of AnsiString = (
+    'Save',        { en }
+    'Сохранить',   { ru }
+    'Зберегти',    { uk }
+    'Speichern',   { de }
+    'Enregistrer', { fr }
+    'Zapisz',      { pl }
+    'Guardar',     { es }
+    'Salva',       { it }
+    'Uložit',      { cs }
+    'Guardar',     { po }
+    'Kaydet'       { tu }
+  );
+
+  cLocSaveAndClose: array[TPortUILang] of AnsiString = (
+    'Save & Close',           { en }
+    'Сохранить и закрыть',    { ru }
+    'Зберегти і закрити',     { uk }
+    'Speichern & Schließen',  { de }
+    'Enregistrer et fermer',  { fr }
+    'Zapisz i zamknij',       { pl }
+    'Guardar y cerrar',       { es }
+    'Salva e chiudi',         { it }
+    'Uložit a zavřít',        { cs }
+    'Guardar e fechar',       { po }
+    'Kaydet ve Kapat'         { tu }
+  );
+
+  cLocPlay: array[TPortUILang] of AnsiString = (
+    'Play',   { en }
+    'Пуск',   { ru }
+    'Відтв.', { uk }
+    'Start',  { de }
+    'Lire',   { fr }
+    'Graj',   { pl }
+    'Repr.',  { es }
+    'Avvia',  { it }
+    'Přehr.', { cs }
+    'Repr.',  { po }
+    'Oynat'   { tu }
+  );
+
+  cLocPause: array[TPortUILang] of AnsiString = (
+    'Pause',  { en }
+    'Пауза',  { ru }
+    'Пауза',  { uk }
+    'Pause',  { de }
+    'Pause',  { fr }
+    'Pauza',  { pl }
+    'Pausa',  { es }
+    'Pausa',  { it }
+    'Pauza',  { cs }
+    'Pausa',  { po }
+    'Durak.'  { tu }
+  );
+
+  cLocReplayWord: array[TPortUILang] of AnsiString = (
+    'Replay',   { en }
+    'Реплей',   { ru }
+    'Реплей',   { uk }
+    'Replay',   { de }
+    'Replay',   { fr }
+    'Powtórka', { pl }
+    'Replay',   { es }
+    'Replay',   { it }
+    'Záznam',   { cs }
+    'Replay',   { po }
+    'Tekrar'    { tu }
+  );
+
+  cLocSnapshotBtn: array[TPortUILang] of AnsiString = (
+    'Snapshot', { en }
+    'Снимок',   { ru }
+    'Знімок',   { uk }
+    'Snapshot', { de }
+    'Capture',  { fr }
+    'Migawka',  { pl }
+    'Captura',  { es }
+    'Cattura',  { it }
+    'Snímek',   { cs }
+    'Captura',  { po }
+    'Anlık'     { tu }
+  );
+
+  cLocSnapShort: array[TPortUILang] of AnsiString = (
+    'sn.',  { en }
+    'сн.',  { ru }
+    'зн.',  { uk }
+    'Sn.',  { de }
+    'cap.', { fr }
+    'mig.', { pl }
+    'cap.', { es }
+    'ist.', { it }
+    'sn.',  { cs }
+    'cap.', { po }
+    'anl.'  { tu }
+  );
+
+  cLocToastSnapCreated: array[TPortUILang] of AnsiString = (
+    'Replay snapshot created',            { en }
+    'Снимок реплея создан',               { ru }
+    'Знімок реплею створено',             { uk }
+    'Replay-Snapshot erstellt',           { de }
+    'Instantané de replay créé',          { fr }
+    'Utworzono migawkę powtórki',         { pl }
+    'Captura de replay creada',           { es }
+    'Istantanea replay creata',           { it }
+    'Snímek záznamu vytvořen',            { cs }
+    'Captura de replay criada',           { po }
+    'Tekrar anlık görüntüsü oluşturuldu'  { tu }
+  );
+
+  cLocToastSeekingTo: array[TPortUILang] of AnsiString = (
+    'Seeking to ',    { en }
+    'Перемотка к ',   { ru }
+    'Перемотка до ',  { uk }
+    'Springe zu ',    { de }
+    'Saut vers ',     { fr }
+    'Przewijanie do ',{ pl }
+    'Saltando a ',    { es }
+    'Salto a ',       { it }
+    'Přetáčení na ',  { cs }
+    'Avançar para ',  { po }
+    'Atlanıyor: '     { tu }
+  );
+
+  cLocToastSeekPrefix: array[TPortUILang] of AnsiString = (
+    'Seek',        { en }
+    'Перемотка',   { ru }
+    'Перемотка',   { uk }
+    'Sprung',      { de }
+    'Saut',        { fr }
+    'Przewijanie', { pl }
+    'Salto',       { es }
+    'Salto',       { it }
+    'Posun',       { cs }
+    'Salto',       { po }
+    'Atlama'       { tu }
+  );
+
+  cLocToastJumpStart: array[TPortUILang] of AnsiString = (
+    'Seeking to start (00:00)...',          { en }
+    'Перемотка в начало (00:00)...',        { ru }
+    'Перемотка на початок (00:00)...',      { uk }
+    'Sprung zum Anfang (00:00)...',         { de }
+    'Retour au début (00:00)...',           { fr }
+    'Przewijanie na początek (00:00)...',   { pl }
+    'Saltando al inicio (00:00)...',        { es }
+    'Salto all''inizio (00:00)...',         { it }
+    'Přetáčení na začátek (00:00)...',      { cs }
+    'Voltar ao início (00:00)...',          { po }
+    'Başa sarılıyor (00:00)...'             { tu }
+  );
+
+  cLocToastPaused: array[TPortUILang] of AnsiString = (
+    'Replay paused',       { en }
+    'Реплей на паузе',     { ru }
+    'Реплей на паузі',     { uk }
+    'Replay pausiert',     { de }
+    'Replay en pause',     { fr }
+    'Powtórka wstrzymana', { pl }
+    'Repetición en pausa', { es }
+    'Replay in pausa',     { it }
+    'Záznam pozastaven',   { cs }
+    'Repetição em pausa',  { po }
+    'Tekrar duraklatıldı'  { tu }
+  );
+
+  cLocToastPlaying: array[TPortUILang] of AnsiString = (
+    'Playing',          { en }
+    'Воспроизведение',  { ru }
+    'Відтворення',      { uk }
+    'Wiedergabe',       { de }
+    'Lecture',          { fr }
+    'Odtwarzanie',      { pl }
+    'Reproduciendo',    { es }
+    'Riproduzione',     { it }
+    'Přehrávání',       { cs }
+    'A reproduzir',     { po }
+    'Oynatılıyor'       { tu }
+  );
+
+  cLocToastSpeed: array[TPortUILang] of AnsiString = (
+    'Speed',       { en }
+    'Скорость',    { ru }
+    'Швидкість',   { uk }
+    'Tempo',       { de }
+    'Vitesse',     { fr }
+    'Prędkość',    { pl }
+    'Velocidad',   { es }
+    'Velocità',    { it }
+    'Rychlost',    { cs }
+    'Velocidade',  { po }
+    'Hız'          { tu }
+  );
+
+  cLocToastSettingsSaved: array[TPortUILang] of AnsiString = (
+    'Port settings saved',            { en }
+    'Настройки порта сохранены',      { ru }
+    'Налаштування порту збережено',   { uk }
+    'Port-Einstellungen gespeichert', { de }
+    'Paramètres du port enregistrés', { fr }
+    'Zapisano ustawienia portu',      { pl }
+    'Ajustes del port guardados',     { es }
+    'Impostazioni port salvate',      { it }
+    'Nastavení portu uloženo',        { cs }
+    'Definições do port guardadas',   { po }
+    'Port ayarları kaydedildi'        { tu }
+  );
+
+  cLocToastBarShown: array[TPortUILang] of AnsiString = (
+    'Replay bar shown [F9]',           { en }
+    'Панель реплея показана [F9]',     { ru }
+    'Панель реплею показано [F9]',     { uk }
+    'Replay-Leiste eingeblendet [F9]', { de }
+    'Barre de replay affichée [F9]',   { fr }
+    'Pasek powtórki pokazany [F9]',    { pl }
+    'Barra de replay visible [F9]',    { es }
+    'Barra replay mostrata [F9]',      { it }
+    'Panel záznamu zobrazen [F9]',     { cs }
+    'Barra de replay visível [F9]',    { po }
+    'Tekrar çubuğu gösterildi [F9]'    { tu }
+  );
+
+  cLocToastBarHidden: array[TPortUILang] of AnsiString = (
+    'Replay bar hidden [F9]',          { en }
+    'Панель реплея скрыта [F9]',       { ru }
+    'Панель реплею приховано [F9]',    { uk }
+    'Replay-Leiste ausgeblendet [F9]', { de }
+    'Barre de replay masquée [F9]',    { fr }
+    'Pasek powtórki ukryty [F9]',      { pl }
+    'Barra de replay oculta [F9]',     { es }
+    'Barra replay nascosta [F9]',      { it }
+    'Panel záznamu skryt [F9]',        { cs }
+    'Barra de replay oculta [F9]',     { po }
+    'Tekrar çubuğu gizlendi [F9]'      { tu }
+  );
+
+  cLocFpsCounterName: array[TPortUILang] of AnsiString = (
+    'FPS Counter',     { en }
+    'Счётчик FPS',     { ru }
+    'Лічильник FPS',   { uk }
+    'FPS-Zähler',      { de }
+    'Compteur FPS',    { fr }
+    'Licznik FPS',     { pl }
+    'Contador de FPS', { es }
+    'Contatore FPS',   { it }
+    'Počitadlo FPS',   { cs }
+    'Contador de FPS', { po }
+    'FPS Sayacı'       { tu }
+  );
+
+  cLocFbRowJit64: array[TPortUILang] of AnsiString = (
+    'Script Accelerator (JIT64)',    { en }
+    'Ускоритель скриптов (JIT64)',   { ru }
+    'Прискорювач скриптів (JIT64)',  { uk }
+    'Skript-Beschleuniger (JIT64)',  { de }
+    'Accélérateur scripts (JIT64)',  { fr }
+    'Akcelerator skryptów (JIT64)',  { pl }
+    'Acelerador de scripts (JIT64)', { es }
+    'Acceleratore script (JIT64)',   { it }
+    'Akcelerátor skriptů (JIT64)',   { cs }
+    'Acelerador de scripts (JIT64)', { po }
+    'Betik Hızlandırıcı (JIT64)'     { tu }
+  );
+
+  cLocFbRowFpsLimit: array[TPortUILang] of AnsiString = (
+    'FPS Limit',     { en }
+    'Лимит FPS',     { ru }
+    'Ліміт FPS',     { uk }
+    'FPS-Limit',     { de }
+    'Limite FPS',    { fr }
+    'Limit FPS',     { pl }
+    'Límite de FPS', { es }
+    'Limite FPS',    { it }
+    'Limit FPS',     { cs }
+    'Limite de FPS', { po }
+    'FPS Sınırı'     { tu }
+  );
+
+  cLocFbRowVSync: array[TPortUILang] of AnsiString = (
+    'VSync (Vertical Sync)', { en }
+    'VSync (верт. синхр.)',  { ru }
+    'VSync (верт. синхр.)',  { uk }
+    'VSync (Vert. Synchr.)', { de }
+    'VSync (Synchro vert.)', { fr }
+    'VSync (Synchr. pion.)', { pl }
+    'VSync (Sincr. vert.)',  { es }
+    'VSync (Sincr. vert.)',  { it }
+    'VSync (Vert. synchr.)', { cs }
+    'VSync (Sincr. vert.)',  { po }
+    'VSync (Dikey Eşit.)'    { tu }
+  );
+
+  cLocFbRowFastBoot: array[TPortUILang] of AnsiString = (
+    'Fast Boot',         { en }
+    'Быстрый запуск',    { ru }
+    'Швидкий запуск',    { uk }
+    'Schnellstart',      { de }
+    'Démarrage rapide',  { fr }
+    'Szybki start',      { pl }
+    'Inicio rápido',     { es }
+    'Avvio rapido',      { it }
+    'Rychlé spuštění',   { cs }
+    'Arranque rápido',   { po }
+    'Hızlı Başlatma'     { tu }
+  );
+
+  cLocFbRowCamZoom: array[TPortUILang] of AnsiString = (
+    'Extended Camera Zoom',    { en }
+    'Расширенный зум камеры',  { ru }
+    'Розширений зум камери',   { uk }
+    'Erweiterter Kamerazoom',  { de }
+    'Zoom caméra étendu',      { fr }
+    'Rozszerzony zoom kamery', { pl }
+    'Zoom de cámara ampliado', { es }
+    'Zoom camera esteso',      { it }
+    'Rozšířený zoom kamery',   { cs }
+    'Zoom de câmara alargado', { po }
+    'Genişletilmiş Kamera'     { tu }
+  );
+
+  cLocFbRowCleanStereo: array[TPortUILang] of AnsiString = (
+    'Clean Stereo (no HRTF)',   { en }
+    'Чистое стерео (без HRTF)', { ru }
+    'Чисте стерео (без HRTF)',  { uk }
+    'Klares Stereo (ohne HRTF)',{ de }
+    'Stéréo pur (sans HRTF)',   { fr }
+    'Czyste stereo (bez HRTF)', { pl }
+    'Estéreo puro (sin HRTF)',  { es }
+    'Stereo pulito (no HRTF)',  { it }
+    'Čisté stereo (bez HRTF)',  { cs }
+    'Estéreo puro (sem HRTF)',  { po }
+    'Temiz Stereo (HRTF yok)'   { tu }
+  );
+
+  cLocFbRowScrubber: array[TPortUILang] of AnsiString = (
+    'Replay Scrubber',       { en }
+    'Перемотка реплеев',     { ru }
+    'Перемотка реплеїв',     { uk }
+    'Replay-Zeitleiste',     { de }
+    'Défilement de replay',  { fr }
+    'Przewijanie powtórek',  { pl }
+    'Búsqueda en replays',   { es }
+    'Scorrimento replay',    { it }
+    'Přetáčení záznamů',     { cs }
+    'Avanço em replays',     { po }
+    'Tekrar Sarma'           { tu }
+  );
+
+  cLocFbRowSnapInterval: array[TPortUILang] of AnsiString = (
+    'Snapshot Interval',      { en }
+    'Интервал снапшотов',     { ru }
+    'Інтервал знімків',       { uk }
+    'Snapshot-Intervall',     { de }
+    'Intervalle instantanés', { fr }
+    'Interwał migawek',       { pl }
+    'Intervalo de capturas',  { es }
+    'Intervallo istantanee',  { it }
+    'Interval snímků',        { cs }
+    'Intervalo de capturas',  { po }
+    'Anlık Görüntü Aralığı'   { tu }
+  );
+
+  cLocFbRowReplayBar: array[TPortUILang] of AnsiString = (
+    'Replay Bar [F9]',       { en }
+    'Панель реплея [F9]',    { ru }
+    'Панель реплею [F9]',    { uk }
+    'Replay-Leiste [F9]',    { de }
+    'Barre de replay [F9]',  { fr }
+    'Pasek powtórki [F9]',   { pl }
+    'Barra de replay [F9]',  { es }
+    'Barra replay [F9]',     { it }
+    'Panel záznamu [F9]',    { cs }
+    'Barra de replay [F9]',  { po }
+    'Tekrar Çubuğu [F9]'     { tu }
+  );
+
+var
+  GPortUILang: TPortUILang = ulEn;
+  GPortUILangInitialized: Boolean = False;
+  GPortUILangExplicitIni: Boolean = False;
+  GLastSyncedLocalePath: AnsiString = '';
+
+function TryParsePortUILangCode(const Code: AnsiString; out Lang: TPortUILang): Boolean;
+var
+  S: AnsiString;
+begin
+  Result := True;
+  S := LowerCase(Trim(Code));
+  if (S = 'en') or (S = 'eng') or (S = 'english') or (S = 'en-us') or (S = 'en-gb') then
+    Lang := ulEn
+  else if (S = 'ru') or (S = 'rus') or (S = 'russian') or (S = 'ru-ru') then
+    Lang := ulRu
+  else if (S = 'uk') or (S = 'ua') or (S = 'ukr') or (S = 'ukrainian') or (S = 'uk-ua') then
+    Lang := ulUk
+  else if (S = 'de') or (S = 'ger') or (S = 'deu') or (S = 'german') or (S = 'de-de') then
+    Lang := ulDe
+  else if (S = 'fr') or (S = 'fre') or (S = 'fra') or (S = 'french') or (S = 'fr-fr') then
+    Lang := ulFr
+  else if (S = 'pl') or (S = 'pol') or (S = 'polish') or (S = 'pl-pl') then
+    Lang := ulPl
+  else if (S = 'es') or (S = 'spa') or (S = 'spanish') or (S = 'es-es') then
+    Lang := ulEs
+  else if (S = 'it') or (S = 'ita') or (S = 'italian') or (S = 'it-it') then
+    Lang := ulIt
+  else if (S = 'cs') or (S = 'cz') or (S = 'ces') or (S = 'cze') or (S = 'czech') or (S = 'cs-cz') then
+    Lang := ulCs
+  else if (S = 'po') or (S = 'pt') or (S = 'por') or (S = 'portuguese') or (S = 'brazilian') or (S = 'pt-pt') or (S = 'pt-br') then
+    Lang := ulPo
+  else if (S = 'tu') or (S = 'tr') or (S = 'tur') or (S = 'turkish') or (S = 'tr-tr') then
+    Lang := ulTu
+  else
+  begin
+    Lang := ulEn;
+    Result := False;
+  end;
+end;
+
+function ParsePortUILangCode(const Code: AnsiString): TPortUILang;
+begin
+  if not TryParsePortUILangCode(Code, Result) then
+    Result := ulEn;
+end;
+
+function TryParsePortUILangFromPath(const Path: AnsiString; out Lang: TPortUILang): Boolean;
+var
+  Norm, Seg: AnsiString;
+  I, P, StartPos, EndPos: Integer;
+begin
+  Result := False;
+  Lang := ulEn;
+  Norm := LowerCase(Trim(Path));
+  if Norm = '' then
+    Exit;
+
+  { Direct language code or name (e.g. 'de', 'english', 'ru') }
+  if TryParsePortUILangCode(Norm, Lang) then
+  begin
+    Result := True;
+    Exit;
+  end;
+
+  { Normalize slashes to '/' and locate '/locale/<code>/' segment }
+  for I := 1 to Length(Norm) do
+    if Norm[I] = '\' then
+      Norm[I] := '/';
+
+  P := Pos('/locale/', Norm);
+  if P > 0 then
+    StartPos := P + 8
+  else if Copy(Norm, 1, 7) = 'locale/' then
+    StartPos := 8
+  else
+    StartPos := 0;
+
+  if (StartPos > 0) and (StartPos <= Length(Norm)) then
+  begin
+    EndPos := StartPos;
+    while (EndPos <= Length(Norm)) and (Norm[EndPos] <> '/') do
+      Inc(EndPos);
+    Seg := Copy(Norm, StartPos, EndPos - StartPos);
+    if TryParsePortUILangCode(Seg, Lang) then
+    begin
+      Result := True;
+      Exit;
+    end;
+  end;
+end;
+
+function PortUILangToCode(Lang: TPortUILang): AnsiString;
+begin
+  Result := cPortUILangCodes[Lang];
+end;
+
+function TryReadKeyFromTextConfigFile(const FileName: AnsiString;
+  const Key1, Key2: AnsiString; out Value: AnsiString): Boolean;
+var
+  TF: TextFile;
+  Line, Trimmed, K: AnsiString;
+  EqPos, LineCount: Integer;
+begin
+  Result := False;
+  Value := '';
+  if not FileExists(FileName) then
+    Exit;
+
+  AssignFile(TF, FileName);
+  {$I-}
+  Reset(TF);
+  {$I+}
+  if IOResult <> 0 then
+    Exit;
+  try
+    LineCount := 0;
+    while (not Eof(TF)) and (LineCount < 512) do
+    begin
+      ReadLn(TF, Line);
+      Inc(LineCount);
+      Trimmed := Trim(Line);
+      if (Trimmed = '') or (Trimmed[1] = ';') or (Trimmed[1] = '#') or (Trimmed[1] = '[') then
+        Continue;
+      EqPos := Pos('=', Trimmed);
+      if EqPos <= 1 then
+        Continue;
+      K := LowerCase(Trim(Copy(Trimmed, 1, EqPos - 1)));
+      if (K = Key1) or ((Key2 <> '') and (K = Key2)) then
+      begin
+        Value := Trim(Copy(Trimmed, EqPos + 1, Length(Trimmed) - EqPos));
+        if Value <> '' then
+        begin
+          Result := True;
+          Break;
+        end;
+      end;
+    end;
+  finally
+    {$I-}
+    CloseFile(TF);
+    {$I+}
+    if IOResult <> 0 then ;
+  end;
+end;
+
+procedure DetectPortUILangOnce;
+var
+  RawVal: AnsiString;
+  Parsed: TPortUILang;
+begin
+  if GPortUILangInitialized then
+    Exit;
+  GPortUILangInitialized := True;
+  GPortUILang := ulEn;
+  GPortUILangExplicitIni := False;
+  RawVal := '';
+
+  { 1. Optional explicit UI language override in cossacks64.ini or cossacks.ini }
+  if TryReadKeyFromTextConfigFile('cossacks64.ini', 'uilanguage', 'language', RawVal) and
+     TryParsePortUILangCode(RawVal, Parsed) then
+  begin
+    GPortUILang := Parsed;
+    GPortUILangExplicitIni := True;
+    Exit;
+  end;
+  if TryReadKeyFromTextConfigFile('cossacks.ini', 'uilanguage', 'language', RawVal) and
+     TryParsePortUILangCode(RawVal, Parsed) then
+  begin
+    GPortUILang := Parsed;
+    GPortUILangExplicitIni := True;
+    Exit;
+  end;
+
+  { 2. Active Cossacks 3 resource.lib (LocaleTableFileName / LocaleTableListFileName) }
+  if TryReadKeyFromTextConfigFile('resource.lib', 'localetablefilename', 'localetablelistfilename', RawVal) and
+     TryParsePortUILangFromPath(RawVal, Parsed) then
+  begin
+    GPortUILang := Parsed;
+    Exit;
+  end;
+
+  { 3. Default fallback: English (ulEn) }
+  GPortUILang := ulEn;
+end;
+
+function GetPortUILang: TPortUILang;
+begin
+  if not GPortUILangInitialized then
+    DetectPortUILangOnce;
+  Result := GPortUILang;
+end;
+
+procedure SetPortUILang(Lang: TPortUILang);
+begin
+  GPortUILang := Lang;
+  GPortUILangInitialized := True;
+end;
+
+procedure SyncPortUILangFromLocalePath(const LocalePath: AnsiString);
+var
+  Parsed: TPortUILang;
+begin
+  if not GPortUILangInitialized then
+    DetectPortUILangOnce;
+  { Respect an explicit user UILanguage override in cossacks64.ini / cossacks.ini }
+  if GPortUILangExplicitIni then
+    Exit;
+  if LocalePath = '' then
+    Exit;
+  if LocalePath = GLastSyncedLocalePath then
+    Exit;
+  GLastSyncedLocalePath := LocalePath;
+  if TryParsePortUILangFromPath(LocalePath, Parsed) then
+    GPortUILang := Parsed;
+end;
+
+procedure ResetPortUILangCache;
+begin
+  GPortUILang := ulEn;
+  GPortUILangInitialized := False;
+  GPortUILangExplicitIni := False;
+  GLastSyncedLocalePath := '';
+end;
+
+function C3UILocalizeOnOff(Enabled: Boolean): AnsiString;
+var
+  L: TPortUILang;
+begin
+  L := GetPortUILang;
+  if Enabled then
+    Result := cLocOn[L]
+  else
+    Result := cLocOff[L];
+end;
+
+function C3UILocalizeSecUnit: AnsiString;
+begin
+  Result := cLocSecUnit[GetPortUILang];
+end;
+
+function C3UILocalizeMsUnit: AnsiString;
+begin
+  Result := cLocMsUnit[GetPortUILang];
+end;
+
+function C3UILocalizeMBUnit: AnsiString;
+begin
+  Result := cLocMBUnit[GetPortUILang];
+end;
+
+function C3UILocalizeFpsFullMode: AnsiString;
+begin
+  Result := cLocFpsFullMode[GetPortUILang];
+end;
+
+function C3UILocalizeUnlimited: AnsiString;
+begin
+  Result := cLocUnlimited[GetPortUILang];
+end;
+
+function C3UILocalizePanelTitle: AnsiString;
+begin
+  Result := cLocPanelTitle[GetPortUILang];
+end;
+
+function C3UILocalizeSave: AnsiString;
+begin
+  Result := cLocSave[GetPortUILang];
+end;
+
+function C3UILocalizeSeekingToText(TargetSec: Double): AnsiString;
+begin
+  Result := cLocToastSeekingTo[GetPortUILang] + FormatOverlayTimeMMSS(TargetSec) + '...';
+end;
+
+function C3UILocalizeSeekToast(TimeSec: Double): AnsiString;
+begin
+  Result := cLocToastSeekPrefix[GetPortUILang] + ' ' + FormatOverlayTimeMMSS(TimeSec);
 end;
 
 function GetReplayLiveOverlay: TReplayLiveOverlay;
@@ -710,10 +1530,10 @@ const
   C3_ON_BOT_R    = 0.133; C3_ON_BOT_G    = 0.235; C3_ON_BOT_B    = 0.102; { #223C1A }
   C3_OFF_R       = 0.720; C3_OFF_G       = 0.412; C3_OFF_B       = 0.341;
 
-  { Font atlas dimensions }
-  ATLAS_W        = 512;
-  ATLAS_H        = 512;
-  ATLAS_MAX_GLYPHS = 224;
+  { Font atlas dimensions (1024x512 comfortably fits all 11 Cossacks 3 locales) }
+  ATLAS_W          = 1024;
+  ATLAS_H          = 512;
+  ATLAS_MAX_GLYPHS = 512;
 
 type
   GLenum      = Cardinal;
@@ -859,8 +1679,9 @@ type
     GlyphCount: Integer;
     Glyphs: array[0..ATLAS_MAX_GLYPHS - 1] of TC3GlyphInfo;
     { Direct lookup tables for O(1) lookup }
-    AsciiMap: array[0..255] of SmallInt;     { U+0000..U+00FF }
-    CyrillicMap: array[0..95] of SmallInt;   { U+0400..U+045F }
+    AsciiMap: array[0..255] of SmallInt;     { U+0000..U+00FF (ASCII + Latin-1) }
+    LatinExtAMap: array[0..127] of SmallInt; { U+0100..U+017F (Polish, Czech, Turkish, French) }
+    CyrillicMap: array[0..95] of SmallInt;   { U+0400..U+045F (Russian + Ukrainian) }
     RgbaPixels: array of Byte;               { Retained for instant re-upload on GL context change }
   end;
 
@@ -1233,7 +2054,7 @@ begin
 end;
 
 { ============================================================================
-  Anti-Aliased GDI TrueType Serif Font Atlas (Cyrillic + Fixed Tabular Digits)
+  Anti-Aliased GDI TrueType Serif Font Atlas (11 Locales + Tabular Digits)
   ============================================================================ }
 
 procedure CollectAtlasCodePoints(out Codes: array of Word; out Count: Integer);
@@ -1252,24 +2073,39 @@ begin
   { Printable ASCII 32..126 }
   for C := 32 to 126 do
     AddCP(C);
-  { Full Russian Cyrillic U+0410..U+044F + Ё/ё }
-  AddCP($0401); { Ё }
-  AddCP($0451); { ё }
+  { Latin-1 Supplement punctuation & diacritics (de, fr, es, it, po, pl, cs, tu) }
+  AddCP($00A1); { Inverted exclamation mark }
+  AddCP($00AB); { Left guillemet }
+  AddCP($00BB); { Right guillemet }
+  AddCP($00BF); { Inverted question mark }
+  for C := $00C0 to $00FF do
+    AddCP(C);   { Includes accented Latin-1 letters and multiplication sign U+00D7 }
+  { Latin Extended-A U+0100..U+017F (Polish, Czech, Turkish, French ligatures) }
+  for C := $0100 to $017F do
+    AddCP(C);
+  { Cyrillic (Russian + Ukrainian: U+0410..U+044F + Yo, Ye, I, Yi, Ghe-upturn) }
+  AddCP($0401); { Cyrillic capital Yo }
+  AddCP($0404); { Ukrainian capital Ye }
+  AddCP($0406); { Ukrainian capital I }
+  AddCP($0407); { Ukrainian capital Yi }
   for C := $0410 to $044F do
     AddCP(C);
+  AddCP($0451); { Cyrillic small yo }
+  AddCP($0454); { Ukrainian small ye }
+  AddCP($0456); { Ukrainian small i }
+  AddCP($0457); { Ukrainian small yi }
+  AddCP($0490); { Ukrainian capital Ghe with upturn }
+  AddCP($0491); { Ukrainian small ghe with upturn }
   { Typographic & UI glyphs }
-  AddCP($00AB); { « }
-  AddCP($00BB); { » }
-  AddCP($00D7); { × }
-  AddCP($2013); { – }
-  AddCP($2014); { — }
-  AddCP($2022); { • }
-  AddCP($2026); { … }
-  AddCP($25B2); { ▲ }
-  AddCP($25BA); { ► }
-  AddCP($25BC); { ▼ }
-  AddCP($25C4); { ◄ }
-  AddCP($2713); { ✓ }
+  AddCP($2013); { En dash }
+  AddCP($2014); { Em dash }
+  AddCP($2022); { Bullet }
+  AddCP($2026); { Ellipsis }
+  AddCP($25B2); { Up triangle }
+  AddCP($25BA); { Right triangle }
+  AddCP($25BC); { Down triangle }
+  AddCP($25C4); { Left triangle }
+  AddCP($2713); { Check mark }
 end;
 
 function IsSymbolFallbackCodePoint(CP: Word): Boolean;
@@ -1321,6 +2157,7 @@ begin
   F^.RgbaPixels := nil;
   FillChar(F^.Glyphs, SizeOf(F^.Glyphs), 0);
   for I := 0 to High(F^.AsciiMap) do F^.AsciiMap[I] := -1;
+  for I := 0 to High(F^.LatinExtAMap) do F^.LatinExtAMap[I] := -1;
   for I := 0 to High(F^.CyrillicMap) do F^.CyrillicMap[I] := -1;
 
   case FontId of
@@ -1475,6 +2312,8 @@ begin
 
     if Codes[I] <= 255 then
       F^.AsciiMap[Codes[I]] := F^.GlyphCount
+    else if (Codes[I] >= $0100) and (Codes[I] <= $017F) then
+      F^.LatinExtAMap[Codes[I] - $0100] := F^.GlyphCount
     else if (Codes[I] >= $0400) and (Codes[I] <= $045F) then
       F^.CyrillicMap[Codes[I] - $0400] := F^.GlyphCount;
 
@@ -1565,12 +2404,20 @@ begin
   if CP <= 255 then
   begin
     Result := F.AsciiMap[CP];
-    Exit;
-  end;
-  if (CP >= $0400) and (CP <= $045F) then
+    if Result >= 0 then
+      Exit;
+  end
+  else if (CP >= $0100) and (CP <= $017F) then
+  begin
+    Result := F.LatinExtAMap[CP - $0100];
+    if Result >= 0 then
+      Exit;
+  end
+  else if (CP >= $0400) and (CP <= $045F) then
   begin
     Result := F.CyrillicMap[CP - $0400];
-    Exit;
+    if Result >= 0 then
+      Exit;
   end;
   for I := 0 to F.GlyphCount - 1 do
     if F.Glyphs[I].CodePoint = CP then
@@ -2005,7 +2852,7 @@ begin
     end;
     TxtR := C3_GOLD_R; TxtG := C3_GOLD_G; TxtB := C3_GOLD_B;
     BdA := 0.88;
-    LabelStr := 'Вкл';
+    LabelStr := C3UILocalizeOnOff(True);
   end
   else
   begin
@@ -2023,7 +2870,7 @@ begin
       TxtR := C3_MUTED_R + 0.14; TxtG := C3_MUTED_G + 0.12; TxtB := C3_MUTED_B + 0.10;
       BdA := 0.48;
     end;
-    LabelStr := 'Выкл';
+    LabelStr := C3UILocalizeOnOff(False);
   end;
 
   C3UIDrawGradientRectV(Rect.X + 1.0, Rect.Y + 1.0, Rect.W - 2.0, Rect.H - 2.0,
@@ -2554,11 +3401,14 @@ procedure TReplayLiveOverlay.TriggerManualSnapshot;
 begin
   if Assigned(FCallbacks.OnRequestSnapshot) then
     FCallbacks.OnRequestSnapshot();
-  ShowToast('Снимок реплея создан', 2.0);
+  ShowToast(cLocToastSnapCreated[GetPortUILang], 2.0);
 end;
 
 function TReplayLiveOverlay.GetSettingsItem(RowIndex: Integer): TPortSettingsOverlayItem;
+var
+  L: TPortUILang;
 begin
+  L := GetPortUILang;
   Result.Id := RowIndex;
   Result.LabelText := '';
   Result.ValueText := '';
@@ -2567,70 +3417,70 @@ begin
   case RowIndex of
     SETTING_ROW_JIT64:
       begin
-        Result.LabelText := 'Ускоритель скриптов (JIT64)';
-        if FSettings.NativeJit64 then Result.ValueText := 'Вкл' else Result.ValueText := 'Выкл';
+        Result.LabelText := cLocFbRowJit64[L];
+        Result.ValueText := C3UILocalizeOnOff(FSettings.NativeJit64);
         Result.IsHighlighted := FSettings.NativeJit64;
       end;
     SETTING_ROW_FPS_HUD:
       begin
-        Result.LabelText := 'Счётчик FPS [F11]';
-        if FSettings.ShowFpsHud then Result.ValueText := 'Вкл' else Result.ValueText := 'Выкл';
+        Result.LabelText := cLocFpsCounterName[L] + ' [F11]';
+        Result.ValueText := C3UILocalizeOnOff(FSettings.ShowFpsHud);
         Result.IsHighlighted := FSettings.ShowFpsHud;
       end;
     SETTING_ROW_FPS_LIMIT:
       begin
-        Result.LabelText := 'Лимит FPS';
+        Result.LabelText := cLocFbRowFpsLimit[L];
         if FSettings.FpsLimit <= 0 then
-          Result.ValueText := 'Без лим.'
+          Result.ValueText := cLocUnlimited[L]
         else
           Result.ValueText := AnsiString(IntToStr(FSettings.FpsLimit));
         Result.IsHighlighted := FSettings.FpsLimit > 0;
       end;
     SETTING_ROW_VSYNC:
       begin
-        Result.LabelText := 'VSync (верт. синхр.)';
+        Result.LabelText := cLocFbRowVSync[L];
         case FSettings.VSyncMode of
-          OVERLAY_VSYNC_ON:       Result.ValueText := 'Вкл';
-          OVERLAY_VSYNC_ADAPTIVE: Result.ValueText := 'Адапт.';
+          OVERLAY_VSYNC_ON:       Result.ValueText := cLocOn[L];
+          OVERLAY_VSYNC_ADAPTIVE: Result.ValueText := cLocAdaptive[L];
         else
-          Result.ValueText := 'Выкл';
+          Result.ValueText := cLocOff[L];
         end;
         Result.IsHighlighted := FSettings.VSyncMode <> OVERLAY_VSYNC_OFF;
       end;
     SETTING_ROW_FASTBOOT:
       begin
-        Result.LabelText := 'Быстрый запуск';
-        if FSettings.FastBoot then Result.ValueText := 'Вкл' else Result.ValueText := 'Выкл';
+        Result.LabelText := cLocFbRowFastBoot[L];
+        Result.ValueText := C3UILocalizeOnOff(FSettings.FastBoot);
         Result.IsHighlighted := FSettings.FastBoot;
       end;
     SETTING_ROW_CAMERA_ZOOM:
       begin
-        Result.LabelText := 'Расширенный зум камеры';
-        if FSettings.ExtendedCameraZoom then Result.ValueText := 'Вкл' else Result.ValueText := 'Выкл';
+        Result.LabelText := cLocFbRowCamZoom[L];
+        Result.ValueText := C3UILocalizeOnOff(FSettings.ExtendedCameraZoom);
         Result.IsHighlighted := FSettings.ExtendedCameraZoom;
       end;
     SETTING_ROW_CLEAN_STEREO:
       begin
-        Result.LabelText := 'Чистое стерео (без HRTF)';
-        if FSettings.CleanStereoAudio then Result.ValueText := 'Вкл' else Result.ValueText := 'Выкл';
+        Result.LabelText := cLocFbRowCleanStereo[L];
+        Result.ValueText := C3UILocalizeOnOff(FSettings.CleanStereoAudio);
         Result.IsHighlighted := FSettings.CleanStereoAudio;
       end;
     SETTING_ROW_REPLAY_SCRUBBER:
       begin
-        Result.LabelText := 'Перемотка реплеев';
-        if FSettings.ReplayScrubberEnabled then Result.ValueText := 'Вкл' else Result.ValueText := 'Выкл';
+        Result.LabelText := cLocFbRowScrubber[L];
+        Result.ValueText := C3UILocalizeOnOff(FSettings.ReplayScrubberEnabled);
         Result.IsHighlighted := FSettings.ReplayScrubberEnabled;
       end;
     SETTING_ROW_SNAPSHOT_INTERVAL:
       begin
-        Result.LabelText := 'Интервал снапшотов';
-        Result.ValueText := AnsiString(IntToStr(FSettings.ReplaySnapshotIntervalSec) + 'с');
+        Result.LabelText := cLocFbRowSnapInterval[L];
+        Result.ValueText := AnsiString(IntToStr(FSettings.ReplaySnapshotIntervalSec)) + cLocSecUnit[L];
         Result.IsHighlighted := True;
       end;
     SETTING_ROW_REPLAY_BAR:
       begin
-        Result.LabelText := 'Панель реплея [F9]';
-        if FSettings.ShowReplayControlBar then Result.ValueText := 'Вкл' else Result.ValueText := 'Выкл';
+        Result.LabelText := cLocFbRowReplayBar[L];
+        Result.ValueText := C3UILocalizeOnOff(FSettings.ShowReplayControlBar);
         Result.IsHighlighted := FSettings.ShowReplayControlBar;
       end;
   end;
@@ -2730,7 +3580,7 @@ begin
     FTrackRect.W + Round(10.0 * BS),
     FTrackRect.H + Round(16.0 * BS));
 
-  { Row 2: Play/Pause, -30с, -10с, +10с, +30с | 0.5x..16x | Снимок | Time + Snap badge }
+  { Row 2: Play/Pause, -30s, -10s, +10s, +30s | 0.5x..16x | Snapshot | Time + Snap badge }
   Row2Y := BarY + Round(38.0 * BS);
   BtnH := Round(30.0 * BS);
   Gap := Round(6.0 * BS);
@@ -2965,7 +3815,7 @@ begin
     FCallbacks.OnSeek(Norm, TargetTick);
 
   if ShowSeekToast then
-    ShowToast('Перемотка к ' + FormatOverlayTimeMMSS(TargetSec) + '...', 2.2);
+    ShowToast(C3UILocalizeSeekingToText(TargetSec), 2.2);
 end;
 
 procedure TReplayLiveOverlay.TriggerStepSeconds(DeltaSec: Double);
@@ -3003,11 +3853,11 @@ begin
     FCallbacks.OnSeek(ClampDouble(NewSec / TotSec, 0.0, 1.0), FState.CurrentTick);
 
   if DeltaSec >= 0.0 then
-    ShowToast(AnsiString('Перемотка +' + IntToStr(Round(DeltaSec)) + 'с (' +
-      string(FormatOverlayTimeMMSS(NewSec)) + ')'), 2.0)
+    ShowToast(cLocToastSeekPrefix[GetPortUILang] + ' +' + AnsiString(IntToStr(Round(DeltaSec))) +
+      cLocSecUnit[GetPortUILang] + ' (' + FormatOverlayTimeMMSS(NewSec) + ')', 2.0)
   else
-    ShowToast(AnsiString('Перемотка ' + IntToStr(Round(DeltaSec)) + 'с (' +
-      string(FormatOverlayTimeMMSS(NewSec)) + ')'), 2.0);
+    ShowToast(cLocToastSeekPrefix[GetPortUILang] + ' ' + AnsiString(IntToStr(Round(DeltaSec))) +
+      cLocSecUnit[GetPortUILang] + ' (' + FormatOverlayTimeMMSS(NewSec) + ')', 2.0);
 end;
 
 procedure TReplayLiveOverlay.TriggerTogglePause;
@@ -3016,9 +3866,9 @@ begin
   if Assigned(FCallbacks.OnTogglePause) then
     FCallbacks.OnTogglePause();
   if FState.IsPaused then
-    ShowToast('Реплей на паузе', 2.0)
+    ShowToast(cLocToastPaused[GetPortUILang], 2.0)
   else
-    ShowToast('Воспроизведение', 1.6);
+    ShowToast(cLocToastPlaying[GetPortUILang], 1.6);
 end;
 
 procedure TReplayLiveOverlay.TriggerSetSpeed(Speed: Double);
@@ -3032,7 +3882,7 @@ begin
     SpdStr := AnsiString(IntToStr(Round(Speed)) + 'x')
   else
     SpdStr := FormatOverlayFloat1(Speed) + 'x';
-  ShowToast('Скорость ' + SpdStr, 1.8);
+  ShowToast(cLocToastSpeed[GetPortUILang] + ' ' + SpdStr, 1.8);
 end;
 
 procedure TReplayLiveOverlay.TriggerJumpStart;
@@ -3044,7 +3894,7 @@ begin
     FCallbacks.OnJumpStart()
   else if Assigned(FCallbacks.OnSeek) then
     FCallbacks.OnSeek(0.0, 0);
-  ShowToast('Перемотка в начало (00:00)...', 2.0);
+  ShowToast(cLocToastJumpStart[GetPortUILang], 2.0);
 end;
 
 procedure TReplayLiveOverlay.TriggerToggleCollapse;
@@ -3147,7 +3997,7 @@ begin
     FCallbacks.OnSaveSettings(FSettings)
   else if Assigned(FCallbacks.OnSettingsChanged) then
     FCallbacks.OnSettingsChanged(FSettings);
-  ShowToast('Настройки порта сохранены', 2.2);
+  ShowToast(cLocToastSettingsSaved[GetPortUILang], 2.2);
 end;
 
 function TReplayLiveOverlay.HandleMouseMove(X, Y: Integer): Boolean;
@@ -3301,7 +4151,7 @@ begin
             FSettings.ShowReplayControlBar := False;
             if Assigned(FCallbacks.OnToggleReplayBar) then
               FCallbacks.OnToggleReplayBar(False);
-            ShowToast('Панель реплея скрыта [F9]', 2.0);
+            ShowToast(cLocToastBarHidden[GetPortUILang], 2.0);
           end;
       end;
     end;
@@ -3367,7 +4217,7 @@ begin
 
   if Key = OVERLAY_VK_F11 then
   begin
-    { Cycle FPS HUD mode: Off -> FPS -> FPS + мс + ОЗУ -> Off }
+    { Cycle FPS HUD mode: Off -> FPS -> FPS + ms + RAM -> Off }
     NewMode := (EffectiveFpsMode + 1) mod 3;
     SetFpsOverlayMode(NewMode);
     if Assigned(FCallbacks.OnToggleFpsHud) then
@@ -3375,10 +4225,10 @@ begin
     if Assigned(FCallbacks.OnSettingsChanged) then
       FCallbacks.OnSettingsChanged(FSettings);
     case NewMode of
-      OVERLAY_FPS_SIMPLE: ShowToast('Счётчик FPS: FPS', 1.8);
-      OVERLAY_FPS_FULL:   ShowToast('Счётчик FPS: FPS + мс + ОЗУ', 1.8);
+      OVERLAY_FPS_SIMPLE: ShowToast(cLocFpsCounterName[GetPortUILang] + ': FPS', 1.8);
+      OVERLAY_FPS_FULL:   ShowToast(cLocFpsCounterName[GetPortUILang] + ': ' + cLocFpsFullMode[GetPortUILang], 1.8);
     else
-      ShowToast('Счётчик FPS: Выкл', 1.8);
+      ShowToast(cLocFpsCounterName[GetPortUILang] + ': ' + cLocOff[GetPortUILang], 1.8);
     end;
     Result := True;
     Exit;
@@ -3393,9 +4243,9 @@ begin
     if Assigned(FCallbacks.OnSettingsChanged) then
       FCallbacks.OnSettingsChanged(FSettings);
     if FState.ShowReplayBar then
-      ShowToast('Панель реплея показана [F9]', 1.8)
+      ShowToast(cLocToastBarShown[GetPortUILang], 1.8)
     else
-      ShowToast('Панель реплея скрыта [F9]', 1.8);
+      ShowToast(cLocToastBarHidden[GetPortUILang], 1.8);
     Result := True;
     Exit;
   end;
@@ -3623,7 +4473,7 @@ begin
   end
   else
   begin
-    { Mode 2: FPS 144 • 6.9 мс • 612 МБ (each numeric field in its own fixed tabular slot) }
+    { Mode 2: FPS 144 * 6.9 ms * 612 MB (each numeric field in its own fixed tabular slot) }
     MsStr := FormatOverlayFloat1(FDisplayFrameMs);
     MemStr := AnsiString(IntToStr(FDisplayMemMB));
 
@@ -3637,7 +4487,7 @@ begin
 
     C3UIDrawTextRight(MainFont, PillRect.X + Round(162.0 * S), TextY, MsStr,
       C3_TEXT_R, C3_TEXT_G, C3_TEXT_B, 1.0, True);
-    C3UIDrawText(UnitFont, PillRect.X + Round(167.0 * S), UnitY, 'мс',
+    C3UIDrawText(UnitFont, PillRect.X + Round(167.0 * S), UnitY, C3UILocalizeMsUnit,
       C3_MUTED_R + 0.14, C3_MUTED_G + 0.12, C3_MUTED_B + 0.10, 1.0, True);
 
     C3UIDrawText(UnitFont, PillRect.X + Round(198.0 * S), UnitY, '•',
@@ -3645,7 +4495,7 @@ begin
 
     C3UIDrawTextRight(MainFont, PillRect.X + Round(266.0 * S), TextY, MemStr,
       C3_TEXT_R, C3_TEXT_G, C3_TEXT_B, 1.0, True);
-    C3UIDrawText(UnitFont, PillRect.X + Round(271.0 * S), UnitY, 'МБ',
+    C3UIDrawText(UnitFont, PillRect.X + Round(271.0 * S), UnitY, C3UILocalizeMBUnit,
       C3_MUTED_R + 0.14, C3_MUTED_G + 0.12, C3_MUTED_B + 0.10, 1.0, True);
   end;
 
@@ -3689,7 +4539,7 @@ begin
   BtnFont := ReplayBarFontId;
   if FUIScale >= 1.18 then PillFont := C3UI_FONT_BODY else PillFont := C3UI_FONT_SMALL;
 
-  { Collapsed state: compact dark-oak & bronze toggle pill "▲ Реплей 1x" }
+  { Collapsed state: compact dark-oak & bronze toggle pill "Replay 1x" }
   if FState.ReplayCollapsed then
   begin
     IsHover := (FHoveredControl = ocBtnCollapse);
@@ -3698,9 +4548,9 @@ begin
     else
       SpdStr := FormatOverlayFloat1(FState.SpeedMultiplier) + 'x';
     if FState.IsPaused then
-      PillCaption := 'Пауза ' + SpdStr
+      PillCaption := cLocPause[GetPortUILang] + ' ' + SpdStr
     else
-      PillCaption := 'Реплей ' + SpdStr;
+      PillCaption := cLocReplayWord[GetPortUILang] + ' ' + SpdStr;
 
     C3UIDrawDarkOakPanel(FCollapsedRect, 0.96);
     if IsHover then
@@ -3812,17 +4662,20 @@ begin
       C3_GOLD_R, C3_GOLD_G, C3_GOLD_B, 1.0, True);
   end;
 
-  { Row 2: Transport buttons (Пауза/Пуск, -30с, -10с, +10с, +30с) }
-  if FState.IsPaused then PlayLabel := 'Пуск' else PlayLabel := 'Пауза';
+  { Row 2: Transport buttons (Play/Pause, -30s, -10s, +10s, +30s) }
+  if FState.IsPaused then
+    PlayLabel := cLocPlay[GetPortUILang]
+  else
+    PlayLabel := cLocPause[GetPortUILang];
   C3UIDrawButton(FBtnRects[ocBtnPlayPause], PlayLabel, BtnFont,
     FHoveredControl = ocBtnPlayPause, FState.IsPaused, True, 1.0);
-  C3UIDrawButton(FBtnRects[ocBtnBack30], '-30с', BtnFont,
+  C3UIDrawButton(FBtnRects[ocBtnBack30], '-30' + C3UILocalizeSecUnit, BtnFont,
     FHoveredControl = ocBtnBack30, False, False, 1.0);
-  C3UIDrawButton(FBtnRects[ocBtnBack10], '-10с', BtnFont,
+  C3UIDrawButton(FBtnRects[ocBtnBack10], '-10' + C3UILocalizeSecUnit, BtnFont,
     FHoveredControl = ocBtnBack10, False, False, 1.0);
-  C3UIDrawButton(FBtnRects[ocBtnFwd10], '+10с', BtnFont,
+  C3UIDrawButton(FBtnRects[ocBtnFwd10], '+10' + C3UILocalizeSecUnit, BtnFont,
     FHoveredControl = ocBtnFwd10, False, False, 1.0);
-  C3UIDrawButton(FBtnRects[ocBtnFwd30], '+30с', BtnFont,
+  C3UIDrawButton(FBtnRects[ocBtnFwd30], '+30' + C3UILocalizeSecUnit, BtnFont,
     FHoveredControl = ocBtnFwd30, False, False, 1.0);
 
   { Bronze divider 1 }
@@ -3848,13 +4701,13 @@ begin
     C3_BRONZE_R, C3_BRONZE_G, C3_BRONZE_B, 0.65);
 
   { Manual snapshot button }
-  C3UIDrawButton(FBtnRects[ocBtnSnapshot], 'Снимок', BtnFont,
+  C3UIDrawButton(FBtnRects[ocBtnSnapshot], cLocSnapshotBtn[GetPortUILang], BtnFont,
     FHoveredControl = ocBtnSnapshot, False, True, 1.0);
 
-  { Snapshot counter badge on far right: "3 сн." }
+  { Snapshot counter badge on far right: e.g. "3 sn." }
   PadX := Round(14.0 * BS);
   SnapBadgeW := Round(56.0 * BS);
-  SnapStr := AnsiString(IntToStr(FState.SnapshotCount) + ' сн.');
+  SnapStr := AnsiString(IntToStr(FState.SnapshotCount)) + ' ' + cLocSnapShort[GetPortUILang];
   SnapBadgeRect := MakeOverlayRect(
     FBarRect.X + FBarRect.W - PadX - SnapBadgeW,
     FBtnRects[ocBtnSnapshot].Y + Round(2.0 * BS),
@@ -3920,7 +4773,7 @@ begin
   C3UIDrawHLine(HeaderRect.X, HeaderRect.X + HeaderRect.W, HeaderRect.Y + HeaderRect.H + 1.0,
     C3_SUBGOLD_R, C3_SUBGOLD_G, C3_SUBGOLD_B, 0.55);
 
-  TitleText := 'Настройки порта Win64';
+  TitleText := C3UILocalizePanelTitle;
   C3UIDrawTextCentered(C3UI_FONT_TITLE, HeaderRect, TitleText,
     C3_GOLD_R, C3_GOLD_G, C3_GOLD_B, 1.0, True);
 
@@ -3951,8 +4804,9 @@ begin
       Item.LabelText, C3_INK_R, C3_INK_G, C3_INK_B, 1.0);
 
     ValRect := MakeOverlayRect(RowRect.X + RowRect.W - 106.0, RowRect.Y + 3.0, 100.0, 24.0);
-    if (Item.ValueText = 'Вкл') or (Item.ValueText = 'Выкл') then
-      C3UIDrawToggleSwitch(ValRect, Item.ValueText = 'Вкл', IsRowHover, 1.0)
+    if (I <> SETTING_ROW_FPS_LIMIT) and (I <> SETTING_ROW_VSYNC) and
+       (I <> SETTING_ROW_SNAPSHOT_INTERVAL) then
+      C3UIDrawToggleSwitch(ValRect, Item.IsHighlighted, IsRowHover, 1.0)
     else
       C3UIDrawButton(ValRect, Item.ValueText, C3UI_FONT_SMALL, IsRowHover, False, False, 1.0);
   end;
@@ -3961,7 +4815,7 @@ begin
     FSettingsPanelRect.X + FSettingsPanelRect.W - 16.0,
     FSettingsSaveRect.Y - 10.0, 1.0);
 
-  if Docked then SaveLabel := 'Сохранить' else SaveLabel := 'Сохранить и закрыть';
+  if Docked then SaveLabel := cLocSave[GetPortUILang] else SaveLabel := cLocSaveAndClose[GetPortUILang];
   C3UIDrawButton(FSettingsSaveRect, SaveLabel, C3UI_FONT_BODY,
     FHoveredControl = ocSettingsSave, False, True, 1.0);
 end;
@@ -4110,8 +4964,11 @@ var
   Idx: Integer;
   CP: Word;
   MidX, MidY: Integer;
+  SavedLang, ParsedLang, L: TPortUILang;
+  GI, QMarkIdx: Integer;
 begin
   Result := False;
+  SavedLang := GetPortUILang;
   GSelfTestSeekCalls := 0;
   GSelfTestLastSeekNorm := -1.0;
   GSelfTestLastSeekTick := -1;
@@ -4129,18 +4986,47 @@ begin
   try
     Ov.SetViewportSize(1920, 1080);
 
-    { 1. Verify UTF-8 Cyrillic decoding & tabular fixed-width digits }
+    { 1. Verify UTF-8 decoding (Cyrillic + Latin-1 + Latin Extended-A) & tabular fixed-width digits }
     Idx := 1;
-    CP := DecodeUtf8Next('Настройки', Idx);
-    if CP <> $041D then Exit; { 'Н' }
+    CP := DecodeUtf8Next(cLocPanelTitle[ulRu], Idx);
+    if CP <> $041D then Exit; { Cyrillic capital N }
     Idx := 1;
     CP := DecodeUtf8Next('•', Idx);
     if CP <> $2022 then Exit;
+    Idx := 1;
+    CP := DecodeUtf8Next('Ł', Idx);
+    if CP <> $0141 then Exit; { Polish capital L with stroke }
+    Idx := 1;
+    CP := DecodeUtf8Next('Ğ', Idx);
+    if CP <> $011E then Exit; { Turkish capital G with breve }
+    Idx := 1;
+    CP := DecodeUtf8Next('Ґ', Idx);
+    if CP <> $0490 then Exit; { Ukrainian capital Ghe with upturn }
 
     W0 := C3UIMeasureText(C3UI_FONT_BODY, '0000');
     W1 := C3UIMeasureText(C3UI_FONT_BODY, '1111');
     W8 := C3UIMeasureText(C3UI_FONT_BODY, '8888');
     if (W0 <= 0.0) or (Abs(W0 - W1) > 0.01) or (Abs(W0 - W8) > 0.01) then Exit;
+
+    { Verify every 11-locale glyph is packed in the font atlas (no fallback to '?') }
+    QMarkIdx := GFonts[C3UI_FONT_BODY].AsciiMap[Ord('?')];
+    for L := Low(TPortUILang) to High(TPortUILang) do
+    begin
+      if not TryParsePortUILangFromPath('.\data\locale\' + PortUILangToCode(L) + '\table.lng', ParsedLang) then Exit;
+      if ParsedLang <> L then Exit;
+      SetPortUILang(L);
+      if C3UILocalizePanelTitle = '' then Exit;
+      Idx := 1;
+      while Idx <= Length(cLocPanelTitle[L]) do
+      begin
+        CP := DecodeUtf8Next(cLocPanelTitle[L], Idx);
+        if CP = 0 then Break;
+        GI := LookupGlyphIndex(GFonts[C3UI_FONT_BODY], CP);
+        if (GI < 0) or ((CP <> Ord('?')) and (GI = QMarkIdx)) then Exit;
+      end;
+    end;
+    SetPortUILang(ulEn);
+    if C3UILocalizePanelTitle <> 'Win64 Port Settings' then Exit;
 
     if FormatOverlayTimeMMSS(252.0) <> '04:12' then Exit;
     if FormatOverlayTimeMMSS(3665.0) <> '1:01:05' then Exit;
@@ -4241,6 +5127,7 @@ begin
 
     Result := True;
   finally
+    SetPortUILang(SavedLang);
     Ov.Free;
   end;
 end;

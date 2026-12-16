@@ -1,7 +1,7 @@
-# Направление меню VCL
+# VCL Menu BiDi Direction
 
-Установлен `TMenu.SetParentBiDiMode` на 14 уникальных байтов вне фиксированного индекса. Свежий Delphi MAP и RTTI подтверждают исходник и нативные границы. Проверены полный CFG, ABI, relocation и побайтовый replay. [Границы](forecast.json) · [Доказательства](proof.json)
+`TMenu.SetParentBiDiMode` totaling 14 unique bytes outside the fixed index is installed. Fresh Delphi MAP and RTTI confirm the source and native bounds. Full CFG, ABI, relocations, and byte-for-byte replay are verified. [Bounds](forecast.json) · [Proof](proof.json)
 
-Вызов `ParentBiDiModeChanged` проходит через перегрузку без аргументов. Обе перегрузки различаются по MAP и декларациям Pascal. Полное тело вызываемой перегрузки проверено вместе с `FindControl` и `SetBiDiMode`, которые используют существующих владельцев.
+The `ParentBiDiModeChanged` call goes through the zero-argument overload. Both overloads are distinguished by MAP and Pascal declarations. The full body of the called overload is verified along with `FindControl` and `SetBiDiMode`, which use existing owners.
 
-После редактирования соберите [полный EXE](../../recovered/README.md) и проверьте наследование направления меню от родительской формы в изолированной копии. Эта проверка поведения ожидается.
+After editing, build the [full EXE](../../recovered/README.md) and test menu direction inheritance from the parent form in an isolated copy. This behavior check is pending.

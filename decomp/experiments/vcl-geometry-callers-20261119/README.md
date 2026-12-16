@@ -1,5 +1,5 @@
-# Геометрия списка и стыковки VCL
+# VCL List and Docking Geometry
 
-В сборку включены `StdCtrls.PaintListBox` и `Controls.TControl.ManualDock`, два тела на 828 уникальных байтов. Прямые вызовы в уже принятых CFG и свежий MAP подтверждают владение интервалами. Сохранённые `Classes.Rect` и `Classes.Bounds` перепроверены на текущих адресах и закреплённых нативных байтах. [Границы](forecast.json) · [Доказательства](proof.json)
+`StdCtrls.PaintListBox` and `Controls.TControl.ManualDock` are included in the build, two bodies totaling 828 unique bytes. Direct calls in already accepted CFGs and a fresh MAP confirm interval ownership. Preserved `Classes.Rect` and `Classes.Bounds` were re-verified at current addresses and pinned native bytes. [Bounds](forecast.json) · [Proof](proof.json)
 
-Операции используют существующее владение контролом, холстом и объектом стыковки. После правки соберите [полный EXE](../../recovered/README.md) и проверьте отрисовку выделенного списка и ручную стыковку на собственном окне. Эти проверки редактирования остаются открытыми.
+The operations use existing ownership of the control, canvas, and dock object. After editing, build the [full EXE](../../recovered/README.md) and test drawing a selected list and manual docking on a custom window. These edit checks remain pending.

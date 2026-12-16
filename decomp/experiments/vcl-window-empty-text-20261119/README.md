@@ -1,7 +1,7 @@
-# Обработка пустого текста в контролах VCL
+# Empty Text Handling in VCL Controls
 
-Установлены `TControl.DefaultHandler`, `TWinControl.DestroyWnd` и `TCustomCombo.Clear` на 251 уникальный байт. Свежий Delphi MAP, полный CFG, relocation и побайтовый replay проверены. Возврат или передача пустого текста используют ссылку на нулевой байт в выровненной области литералов за телом метода. [Границы](forecast.json) · [Доказательства](proof.json)
+`TControl.DefaultHandler`, `TWinControl.DestroyWnd`, and `TCustomCombo.Clear` totaling 251 unique bytes are installed. Fresh Delphi MAP, full CFG, relocations, and byte-for-byte replay are verified. Returning or passing empty text references a null byte in the aligned literal area following the method body. [Bounds](forecast.json) · [Proof](proof.json)
 
-Обработчик использует буфер сообщения, `DestroyWnd` сохраняет текст компонента перед освобождением ресурсов окна, а `Clear` сбрасывает текст, список и сохранённый индекс. Владение буферами остаётся у компонента и вызывающего кода в соответствии с каждым API.
+The handler uses the message buffer, `DestroyWnd` saves the component text before freeing window resources, and `Clear` resets the text, list, and saved index. Buffer ownership stays with the component and caller per each API.
 
-После редактирования соберите [полный EXE](../../recovered/README.md). Проверьте получение пустого и непустого текста, сохранение содержимого после пересоздания окна и очистку выпадающего списка. Эти проверки ожидаются.
+After editing, build the [full EXE](../../recovered/README.md). Test retrieving empty and non-empty text, preserving contents across window recreation, and clearing a combo box. These checks are pending.

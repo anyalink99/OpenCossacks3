@@ -1,36 +1,36 @@
-# Индексы в установщике Pascal и профиль подготовки слоёв
+# Pascal Installer Indexes and Layer Preparation Profile
 
-База сравнения — `594177d5`, включая ускоренную опись компилятора из №12. Установщик обрабатывает 12 605 тел, включая stock DCU. По старому алгоритму на принятом манифесте выполняется 79 436 710 сравнений интервалов размещения, а для учёта бинарных остатков — 94 978 675 проверок адреса. Реестр принятых исходников учитывается отдельно.
+Baseline is `594177d5`, including the faster compiler inventory from #12. The installer processes 12,605 bodies including stock DCUs. Under the legacy algorithm on the accepted manifest, placement checks execute 79,436,710 interval comparisons and binary-remainder accounting runs 94,978,675 address checks. The accepted-source registry is accounted separately.
 
-Установщик заранее сортирует полуоткрытые файловые интервалы всех слоёв и сверяет соседей. При установке каждого тела по-прежнему сверяется соответствие VA файловому смещению. Для учёта остатков установщик один раз сортирует 7 535 записей по начальному VA и строит накопленные суммы размеров. Два двоичных поиска возвращают в точности записи, начало которых лежит внутри тела. Размер такой записи учитывается целиком. Независимый перебор всех функций подтвердил 2 069 учтённых записей и 3 860 байт.
+The installer pre-sorts half-open file ranges across all layers and checks neighbors; VA-to-file-offset agreement is still verified for every installed body. For remainder accounting, the installer sorts the 7,535 entries once by starting VA and builds prefix sums of sizes; two binary searches return exactly the entries whose start lies inside a body, counting each entry's full size. An independent scan of all functions confirmed 2,069 counted entries and 3,860 bytes.
 
-MAP читается при каждом запросе. Ключ включает SHA-256 всех прочитанных байтов, базу PE и упорядоченные имена, характеристики и RVA секций. Это покрывает все данные образа, используемые `library_batch.map_entries`. Кэш живёт в одном вызове установщика и хранит до восьми недавно использованных индексов. Код тела, его границы, тип привязки и доказательства проверяются на фактической DLL каждого слоя.
+MAP files are read on every request. The cache key combines the SHA-256 of all read bytes, the PE image base, and the ordered section names, characteristics, and RVAs—covering all image data read by `library_batch.map_entries`. The cache lives for a single installer invocation and holds up to eight recently used indexes. Body code, boundaries, binding kind, and proofs are still checked against each layer's actual DLL.
 
-## Медианы трёх тёплых серий
+## Medians Across Three Warm Series
 
-| Вариант | Полный этап EXE | Проверка пересечений | Учёт остатков с построением индекса | Построение индексов MAP |
+| Variant | Full EXE stage | Overlap check | Remainder accounting + index build | MAP index building |
 | --- | ---: | ---: | ---: | ---: |
-| Исходный | 207,61 с | 7,485 с | 6,925 с | 21,55 с |
-| Два индекса диапазонов | 195,35 с | 0,008 с | 0,047 с | 21,14 с |
-| Диапазоны и MAP | **178,93 с** | 0,008 с | 0,047 с | 5,02 с |
+| Original | 207.61 s | 7.485 s | 6.925 s | 21.55 s |
+| Two range indexes | 195.35 s | 0.008 s | 0.047 s | 21.14 s |
+| Ranges + MAP | **178.93 s** | 0.008 s | 0.047 s | 5.02 s |
 
-Индексы диапазонов сократили медиану полного этапа на 12,26 с. Переиспользование MAP дало ещё 16,42 с. Общая экономия относительно локальной базы — **28,68 с (13,8%)**. Во всех девяти измерениях совпали 575 ключей и попаданий в кэш, последовательность 11 547 привязок MAP, все поля отчёта о покрытии и 5 768 048 байт EXE. Прогрев с новой версией установщика занял 316,65 с при 197 попаданиях из 575 и учтён отдельно. [Измерения и отпечатки](results.json)
+Range indexes cut full-stage median time by 12.26 s, and MAP reuse saved another 16.42 s—total savings of **28.68 s (13.8%)** over the local baseline. Across all nine runs, 575 cache keys and hit counts, the sequence of 11,547 MAP bindings, all coverage-report fields, and all 5,768,048 EXE bytes matched identically. Warmup with the new installer took 316.65 s with 197 hits out of 575 and is reported separately. [Measurements and fingerprints](results.json)
 
-## Подготовка слоёв
+## Layer Preparation
 
-В штатном варианте на 503 слоя пришлось 492 вызова загрузчика PE. Медиана разбора образов составила **52,57 с**. Прямые записи файлов заняли 0,66 с, чтения — 0,40 с, ожидание процессов Delphi — 1,04 с. Остаток собственного времени подготовки слоёв — 3,52 с. Эти значения относятся к тёплым сборкам; вложенные операции с артефактами и инвентаризацией выделены в отдельные фазы профиля.
+In the standard path, 503 layers triggered 492 PE loader calls, with median image parsing of **52.57 s**. Direct file writes took 0.66 s, reads 0.40 s, and waiting on Delphi processes 1.04 s, leaving 3.52 s of self-time in layer preparation. These figures apply to warm builds; nested artifact and inventory work appear in separate profile phases.
 
-Из 472 запросов MAP было 280 различных ключей «содержимое + раскладка». Ограниченный кэш из восьми индексов обслужил 167 повторов. Всего понадобилось 305 построений, включая 25 повторных построений после вытеснения.
+Across 472 MAP requests there were 280 distinct content-plus-layout keys. The 8-entry bounded cache served 167 repeats, requiring 305 total builds including 25 rebuilds after eviction.
 
-После замеров повторно проверили аутентифицированные записи компиляции из последнего прогона. При 492 загрузках PE было 295 ключей компиляции и 294 различных SHA-256 образов, то есть 198 повторов. На этой последовательности кэш последнего образа дал бы 120 попаданий, LRU из восьми — 171. Перед переиспользованием результатов разбора предстоит проверить, какие поля объекта PE меняют вызывающие функции, и измерить влияние на время и память.
+Post-benchmark analysis inspected authenticated compilation records from the final run: 492 PE loads covered 295 compilation keys and 294 distinct image SHA-256 hashes (198 repeats). On that sequence, a 1-entry last-image cache would hit 120 times and an 8-entry LRU would hit 171 times. Before reusing parsed PE objects, callers must be audited for mutations and time/memory impact measured.
 
-## Варианты измерения
+## Benchmark Variants
 
-- `original` исполняет функцию установки из Git-ревизии `594177d5` с двумя парами вызовов часов непосредственно вокруг старых циклов.
-- `ranges` использует оба индекса интервалов и заново строит индекс для каждого MAP.
-- `combined` использует штатный установщик со всеми тремя изменениями.
+- `original` runs the install function from Git revision `594177d5` with two timer pairs immediately around the old loops.
+- `ranges` enables both range indexes while rebuilding the MAP index on every request.
+- `combined` runs the standard installer with all three changes enabled.
 
-Все варианты запускаются отдельными процессами в одном одноразовом материализованном снимке под рабочим claim. Код производителя, версия компилятора, путь к кэшу и набор входов одинаковы. После прогрева порядок в трёх сериях циклически меняется. Этап включает построение и побайтовую проверку всего EXE. Измерение публикующего чекпоинта включает дополнительные стадии.
+All variants run in separate processes inside one throwaway materialized snapshot under an active claim, sharing identical producer code, compiler version, cache path, and inputs. After warmup, order rotates cyclically across three series. Each stage includes building and byte-checking the full EXE; publishing checkpoints include additional stages.
 
 ```powershell
 $bench = 'decomp/experiments/installer-indexes-20261120/benchmark.py'

@@ -1,7 +1,7 @@
-# Диспетчеры событий и вспомогательные методы SynEdit
+# SynEdit Event Dispatchers and Helper Methods
 
-Из исходных модулей [SynEdit](../../recovered/pascal-ui-synedit-20261116c/upstream) подключены двенадцать тел. Они разбирают обработчики клавиатуры и мыши, извлекают пары указателей TMethod, очищают выделение, разделяют буферы и формируют имена команд.
+Twelve bodies are installed from the upstream [SynEdit](../../recovered/pascal-ui-synedit-20261116c/upstream) units. They dispatch keyboard and mouse handlers, extract TMethod pointer pairs, clear selections, split buffers, and format command names.
 
-Владельцы определены по заново проверенным вызовам из принятых тел, исходным декларациям и Delphi MAP. Свежая компиляция, полный CFG, релокации и побайтовое воспроизведение подтверждены для каждого устанавливаемого интервала. Обёртки используют прежних владельцев данных, списков обработчиков и процедур выделения текста.
+Owners are established from re-verified calls in accepted bodies, upstream declarations, and Delphi MAP. Fresh compilation, full CFG, relocations, and byte-exact replay are verified for every installed interval. The wrappers rely on the existing owners of data, handler lists, and text selection procedures.
 
-Полный образ собирается по [CONTRIBUTING.md](../../../CONTRIBUTING.md). Проверки изменения исходника и поведения остаются pending.
+The full image builds per [CONTRIBUTING.md](../../../CONTRIBUTING.md). Source-edit and runtime behavior checks remain pending.

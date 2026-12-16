@@ -19,24 +19,24 @@ ROOT = HERE.parents[2]
 EXP = ROOT / 'decomp/experiments'
 SCHEMA = {
     'api': ('Engine API', '#19796e'),
-    'unknown': ('Неизвестная область', '#6b7280'),
-    'data': ('Данные', '#7963ad'),
-    'strings': ('Данные · кандидаты в строки', '#a790c4'),
-    'pe_services': ('Структуры PE и ресурсы', '#8b654d'),
-    'rtl_vcl': ('Библиотеки Delphi и компоненты', '#36639b'),
-    'script_compiler': ('Компилятор и среда скриптов', '#436d77'),
-    'script_tools': ('Инструменты и инфраструктура скриптов', '#497780'),
-    'world_navigation': ('Мир, рельеф и навигация', '#53823a'),
-    'gameplay': ('Игровая логика и группы', '#bc5b35'),
-    'castle': ('Замки · генерация и пресеты', '#a96b2a'),
-    'ai_region': ('ИИ · регионы', '#995778'),
-    'camera': ('Камера и траектории камеры', '#56759a'),
-    'render_assets': ('Рендер, модели и эффекты', '#386ea0'),
-    'game_ui_tools': ('Игровой интерфейс и редакторы', '#996639'),
-    'network': ('Сеть и Steam', '#456e84'),
-    'audio': ('Звук', '#93537a'),
-    'persistence': ('Сериализация и архивы', '#876942'),
-    'math_containers': ('Математика и контейнеры', '#576c94'),
+    'unknown': ('Unknown Region', '#6b7280'),
+    'data': ('Data', '#7963ad'),
+    'strings': ('Data · String Candidates', '#a790c4'),
+    'pe_services': ('PE Structures and Resources', '#8b654d'),
+    'rtl_vcl': ('Delphi Libraries and Components', '#36639b'),
+    'script_compiler': ('Script Compiler and Runtime', '#436d77'),
+    'script_tools': ('Script Tools and Infrastructure', '#497780'),
+    'world_navigation': ('World, Terrain and Navigation', '#53823a'),
+    'gameplay': ('Game Logic and Groups', '#bc5b35'),
+    'castle': ('Castle Generation and Presets', '#a96b2a'),
+    'ai_region': ('AI Regions', '#995778'),
+    'camera': ('Camera and Camera Tracks', '#56759a'),
+    'render_assets': ('Rendering, Models and Effects', '#386ea0'),
+    'game_ui_tools': ('Game UI and Editors', '#996639'),
+    'network': ('Networking and Steam', '#456e84'),
+    'audio': ('Audio', '#93537a'),
+    'persistence': ('Serialization and Archives', '#876942'),
+    'math_containers': ('Math and Containers', '#576c94'),
 }
 IDR_CLASS_CATEGORIES = {
     'TDSCompiler': 'script_compiler', 'TDSManager': 'script_compiler',
@@ -176,7 +176,7 @@ def semantic_owners(owners, api, registrars, prior, supplemental):
         basis = 'IDR: ' + unit
         if va in api:
             key = 'api'
-            basis = 'регистратор' if va in registrars else 'обработчик'
+            basis = 'registrar' if va in registrars else 'callback'
             name = sorted(api[va])[0]
         elif key == 'unknown':
             units = metadata.get(va, [])
@@ -195,7 +195,7 @@ def semantic_owners(owners, api, registrars, prior, supplemental):
                     ('pascal-synedit', 'rtl_vcl'), ('pascal-rtl-', 'rtl_vcl'),
                     ('pascal-action-', 'rtl_vcl'), ('pascal-glscene-', 'render_assets')):
                     if directory.startswith(prefix):
-                        key, basis = target, 'исходник: ' + directory
+                        key, basis = target, 'source: ' + directory
                         break
             if (key == 'unknown' and not units and re.fullmatch(r'_Unit\d+', unit)
                     and len(parts) >= 3 and parts[1] in IDR_CLASS_CATEGORIES):
@@ -403,7 +403,7 @@ def produce(physical, output, snapshot=None, *, include_batch=True, include_resi
             while cursor < high:
                 va = None if base is None else base + cursor-low
                 end, owner, name = high, None, ''
-                key, basis = 'unknown', 'нет установленного назначения'
+                key, basis = 'unknown', 'no established attribution'
                 if va is not None:
                     i = bisect.bisect_right(starts,va)-1
                     if i >= 0 and va < records[i][1]:
@@ -428,7 +428,7 @@ def produce(physical, output, snapshot=None, *, include_batch=True, include_resi
                 if signature:
                     if owner is not None:
                         raise ValueError('API declaration overlaps a function')
-                    key, basis = 'data', 'Engine API: строка декларации из вызова регистрации'
+                    key, basis = 'data', 'Engine API: declaration string from registration call'
                     segment_kind = 'api_declaration'
                 elif status == 'source_owned_data' or kind in physical_data:
                     key, basis = 'data', kind
@@ -437,14 +437,14 @@ def produce(physical, output, snapshot=None, *, include_batch=True, include_resi
                         basis = item.get('source', 'source-data.json')
                         name = item.get('symbol', name)
                 elif kind == 'delphi_string_candidates':
-                    key, basis = 'strings', 'заголовок, длина, содержимое и терминатор AnsiString'
+                    key, basis = 'strings', 'AnsiString header, length, payload, and terminator'
                 elif kind in {'pe_headers','imports_exports','resources','relocations'}:
                     key, basis = 'pe_services', kind
                 elif key == 'unknown':
                     if owner is not None and r['attribution_tier']=='2' and r['system_hint'] not in {'script_api','unknown'}:
-                        key, basis = r['system_hint'], 'подсказка описи по функции или принятой партии'
+                        key, basis = r['system_hint'], 'inventory hint from function or accepted batch'
                     else:
-                        basis = 'нет установленного назначения'
+                        basis = 'no established attribution'
                     if key == 'unknown' and owner in owner_categories:
                         key, basis = owner_categories[owner]
                         if r['section'] == '.bind':
@@ -480,7 +480,7 @@ def produce(physical, output, snapshot=None, *, include_batch=True, include_resi
         w = csv.writer(f)
         w.writerow(['VA','role','mapped_bytes','signatures_or_names','evidence','registration_sites_VA'])
         for va in sorted(api):
-            w.writerow([hex(va),'регистратор' if va in registrars else 'обработчик',api_bytes[va],
+            w.writerow([hex(va),'registrar' if va in registrars else 'callback',api_bytes[va],
                         ' | '.join(sorted(api[va])),' | '.join(sorted(evidence[va])), ' '.join(map(hex,sites[va]))])
     if any(api_bytes[va] == 0 for va in api.keys() & bounded):
         raise ValueError('Missing known API body')
@@ -503,8 +503,8 @@ def produce(physical, output, snapshot=None, *, include_batch=True, include_resi
     def page(data, csv_links):
         encoded = json.dumps(data,ensure_ascii=False).replace('<', r'\u003c')
         return template.replace('/*REPORT*/null',encoded).replace('<!-- LOCAL_CSV_LINKS -->',csv_links)
-    links = ('<p class="links"><a href="ranges.csv">Все интервалы CSV</a> · '
-             '<a href="engine-api.csv">Обработчики и регистраторы CSV</a></p>')
+    links = ('<p class="links"><a href="ranges.csv">All intervals CSV</a> · '
+             '<a href="engine-api.csv">Callbacks and registrars CSV</a></p>')
     (output/'map.html').write_text(page(report,links),encoding='utf-8',newline='\n')
     picture = preview(report)
     (output/'preview.svg').write_bytes(picture)

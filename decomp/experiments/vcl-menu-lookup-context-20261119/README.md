@@ -1,7 +1,7 @@
-# Поиск пункта меню и справочного контекста VCL
+# VCL Menu Item Lookup and Help Context
 
-Установлены `TMenu.FindItem` и `GetHelpContext` на 156 уникальных байтов. Для обоих методов проверены свежий Delphi MAP, полный CFG, relocation и побайтовый replay. [Границы](forecast.json) · [Доказательства](proof.json)
+`TMenu.FindItem` and `GetHelpContext` totaling 156 unique bytes are installed. Fresh Delphi MAP, full CFG, relocations, and byte-for-byte replay are verified for both methods. [Bounds](forecast.json) · [Proof](proof.json)
 
-Поиск использует существующий `IterateMenus` и вложенный callback `Find`, который обращается к кадру родительской функции. MAP и полный CFG подтверждают идентичность callback. Его 150 байтов остаются в исходном EXE. Определение справочного контекста использует тип `TPopupMenu`, зарегистрированный дескриптор и цепочку родительских пунктов. Владение самими пунктами сохраняет меню.
+Lookup uses the existing `IterateMenus` and nested callback `Find`, which accesses the parent function frame. MAP and full CFG confirm the callback identity; its 150 bytes remain in the base EXE. Help context resolution uses type `TPopupMenu`, a registered handle, and the parent item chain. Item ownership stays with the menu.
 
-После редактирования соберите [полный EXE](../../recovered/README.md) и проверьте поиск команды, дескриптора и горячей клавиши, включая вложенные и объединённые меню. Для справочного контекста проверьте собственное значение всплывающего меню и наследование от предка. Эти проверки ожидаются.
+After editing, build the [full EXE](../../recovered/README.md) and test lookup by command, handle, and shortcut, including nested and merged menus. For help context, test a popup menu's own value and inheritance from an ancestor. These checks are pending.

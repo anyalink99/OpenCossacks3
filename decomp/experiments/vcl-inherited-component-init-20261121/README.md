@@ -1,17 +1,16 @@
-# Загрузка ресурсов предков VCL-компонента
+# VCL Inherited Component Resource Loading
 
-Вложенный `Classes.InitComponent` проходит цепочку классов предков до
-`TComponent` или заданного корневого класса. Он передаёт имя класса и модуль
-в `InternalReadComponentRes`. Полное тело занимает 165 байт, из них
-15 лежат в хвосте `finally` вне исторического индекса.
+Nested `Classes.InitComponent` walks the ancestor class chain up to `TComponent`
+or the given root class. It passes the class name and module to
+`InternalReadComponentRes`. The full body occupies 165 bytes, of which 15 lie in
+a `finally` tail outside the historical index.
 
-Владелец подтверждён вызовом из `InitInheritedComponent`, который передаёт
-статическую ссылку на родительский кадр. Проверка устанавливает класс
-`TComponent`, тип ABI двух поисков модуля, нативную границу загрузчика,
-детальный MAP, полный CFG и побайтовое воспроизведение тела.
+Ownership is confirmed by the call from `InitInheritedComponent`, which passes a
+static link to the parent frame. Verification establishes the `TComponent` class,
+the ABI type of the two module lookups, the native loader boundary, detailed MAP,
+full CFG, and byte-for-byte replay of the body.
 
-Из корня запустите `python decomp/experiments/vcl-inherited-component-init-20261121/verify.py`.
-[Proof](proof.json) хранит адреса и границы. Загрузчик ресурсов и состояние
-компонента остаются на прежних нативных границах. Стадии редактирования и
-поведения в игре ещё предстоят. Путь к EXE описан в
-[CONTRIBUTING.md](../../../CONTRIBUTING.md).
+From the repo root, run `python decomp/experiments/vcl-inherited-component-init-20261121/verify.py`.
+[Proof](proof.json) stores addresses and bounds. The resource loader and component
+state remain on their existing native boundaries. Edit and in-game behavior stages
+remain pending. The EXE path is described in [CONTRIBUTING.md](../../../CONTRIBUTING.md).

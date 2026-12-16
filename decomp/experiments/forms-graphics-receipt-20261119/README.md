@@ -1,29 +1,29 @@
-# Повтор проверки Forms и Graphics после посторонней правки
+# Re-Verifying Forms and Graphics After an Unrelated Edit
 
-Проверены шесть ранее принятых тел VCL142, три в Forms и три в Graphics, всего 504 байта. В пяти парных сравнениях со штатным свежим запуском повтор по сохранённой квитанции каждый раз закончился раньше. Медиана полного времени команды сократилась на 0,70 с (12,4%). Установка и зачёт новых исходников в этот эксперимент не входят. [Пары со штатной сборкой](ordinary-runner.json)
+Six previously accepted VCL142 bodies—three in `Forms` and three in `Graphics`, totaling 504 bytes—were tested. Across five paired comparisons against the standard fresh run, re-verifying from a saved receipt finished faster every time. Median end-to-end command time dropped by 0.70 s (12.4%). Installing or crediting new sources is outside the scope of this experiment. [Pairs against the standard build](ordinary-runner.json)
 
-| Серия | Число пар | Свежая компиляция и проверка | Повтор по квитанции | Запуски Delphi на один повтор |
+| Series | Pairs | Fresh compile and verify | Repeat via receipt | Delphi runs per repeat |
 | --- | ---: | ---: | ---: | ---: |
-| Существующая команда shared-batch-proof | 5 | 5,628 с | 4,928 с | 0 |
-| Одинаковый профиль с записью зависимостей Delphi | 6 | 6,048 с | 4,583 с | 0 |
+| Existing `shared-batch-proof` command | 5 | 5.628 s | 4.928 s | 0 |
+| Same profile with Delphi dependency logging | 6 | 6.048 s | 4.583 s | 0 |
 
-Время измерялось снаружи процесса до завершения команды. Каждая пара включает запуск Python, чтение входов и проверку результата. Порядок вариантов чередовался. Перед серией из шести пар подготовка отдельного каталога заняла 0,823 с, первая сборка с выдачей квитанции — ещё 6,541 с. Эти разовые расходы нужны при решении, готовить ли квитанцию для однократной проверки. [Все замеры, хеши шести доказательств и причины отказов](results.json)
+Wall time was measured externally until command exit. Each pair includes Python startup, reading inputs, and verifying results, with variants alternated. Before the six-pair series, preparing the isolated directory took 0.823 s, and the initial build issuing the receipt took 6.541 s. Factor these one-time costs in when deciding whether to build a receipt for a single check. [All timings, six proof hashes, and rejection reasons](results.json)
 
-## Что выбрал Delphi
+## What Delphi Selected
 
-Свежий DCC32 с `-B --depends` записал в `VCLProbe142.d` имена 18 созданных DCU, 47 библиотечных DCU, двух INC и DPR. В пустом рабочем каталоге Forms.dcu появился рядом с исходным `vcl/Forms.pas`, Graphics.dcu — рядом с `graphics/Graphics.pas`. Среди библиотечных единиц выбраны System, SysInit и Windows. Для каждой строки сохранены путь и SHA-256. Для скомпилированного PAS также сохранён хеш созданного DCU. Порядок путей поиска зафиксирован в аргументах DCC32. [Список в порядке вывода компилятора и флаги](selection.json)
+A fresh `DCC32` run with `-B --depends` recorded 18 emitted DCUs, 47 library DCUs, two INCs, and the DPR in `VCLProbe142.d`. In an empty working directory, `Forms.dcu` appeared alongside `vcl/Forms.pas`, and `Graphics.dcu` alongside `graphics/Graphics.pas`. Library units selected included `System`, `SysInit`, and `Windows`. Path and SHA-256 were captured for every entry, plus the emitted DCU hash for each compiled PAS. Search-path order is pinned in the `DCC32` arguments. [Compiler-order list and flags](selection.json)
 
-Исходный DPR архива не включает текстовые INC. Только в рабочую копию добавлены две директивы из двух разных каталогов, первая определяет символ, который проверяет вторая. Ресурсы RES проверены по хешам полного набора входов. Свежая сборка воспроизвела все шесть исходных доказательств целиком, включая CFG, границы, привязки, релокации и результат replay. [Исходная проверка семейств](../shared-batch-proof-20261118/README.md)
+The archive's original DPR does not include text INCs. Only the working copy adds two directives from two separate directories, the first defining a symbol tested by the second. `RES` resources are verified by hashing the full input set. Fresh compilation reproduced all six original proofs in full, including CFG, boundaries, bindings, relocations, and replay output. [Original family check](../shared-batch-proof-20261118/README.md)
 
-## Что допускает повтор
+## What Permits Repeat Verification
 
-Производитель выдаёт SHA-256 квитанции только после свежей компиляции и строгой проверки. Для повтора нужен этот доверенный хеш и тот же локальный каталог. Проверка заново читает входы, сверяет среду, настройки, код проверки, исходный образ, проект, ledger и сохранённые продукты. Полные строки доказательств сравниваются с замороженными результатами, принадлежность каждого интервала проверяется заново.
+The producer issues a receipt SHA-256 only after fresh compilation and strict verification. Re-verification requires that trusted hash and the same local directory. It re-reads all inputs and checks the environment, settings, verifier code, reference image, project, ledger, and stored outputs. Full proof lines are compared against frozen results, and ownership of every range is re-checked.
 
-Два коммита в отдельном локальном Git-репозитории отличались только `notes.md`. После второго коммита свежие и повторные запуски вернули одинаковые шесть доказательств. Счётчик дочерних процессов наблюдал каждый запуск DCC32. При отдельных побайтовых подменах сохранены размер и mtime. Проверены оба целевых PAS, библиотечный DCU, INC, RES, DLL, MAP, созданный Graphics.dcu, сохранённые доказательства и сама квитанция. В одиннадцатом контроле точную копию Windows.dcu поместили выше в порядке поиска. Все одиннадцать повторов завершились отказом до запуска компилятора. После возврата исходных файлов повтор снова прошёл. [Протокол](results.json)
+Two commits in a separate local Git repository differed only in `notes.md`. After the second commit, fresh and repeat runs returned the same six proofs. A child-process counter monitored every `DCC32` launch. Individual byte-level tampering tests preserved file size and mtime, covering both target PAS files, a library DCU, INC, RES, DLL, MAP, emitted `Graphics.dcu`, stored proofs, and the receipt itself. In the eleventh control, an exact copy of `Windows.dcu` was placed earlier in the search path. All eleven repeats failed before invoking the compiler; restoring the original files allowed repeat verification to pass again. [Protocol](results.json)
 
-## Воспроизведение
+## Reproduction
 
-Из корня проекта, в настроенной среде recovery, можно подготовить квитанцию и использовать выданный производителем хеш для дальнейших повторов в том же каталоге.
+From the project root in a configured recovery environment, prepare a receipt and use the producer's hash for subsequent repeats in the same directory:
 
 ```powershell
 $py = (Resolve-Path .local/recovery-venv/Scripts/python.exe).Path
@@ -33,7 +33,7 @@ $producer = & $py tools/recovery.py vcl-receipt produce $project | ConvertFrom-J
 & $py tools/recovery.py vcl-receipt repeat $project --receipt $producer.receipt_sha256
 ```
 
-Для воспроизведения серий используйте действующий ресурсный claim. Первая команда проводит контроль посторонней правки и подмен, вторая сравнивает результат со штатным свежим запуском. Обе записывают измерения в каталог эксперимента.
+To reproduce the benchmark series, use an active resource claim. The first command runs the unrelated-edit and tampering controls; the second compares against the standard fresh runner. Both write measurements into the experiment directory.
 
 ```powershell
 $exp = 'decomp/experiments/forms-graphics-receipt-20261119'

@@ -1,7 +1,7 @@
-# Библиотека и имя звука XSound
+# XSound Library and Sound Name
 
-[Pascal](../../recovered/pascal-xsound-library/XSoundLibrary.pas) устанавливает три метода TXSoundVolume на 66 байтов. [Proof](proof.json) подтверждает RTTI, размеры native-классов по VMT, смещение поля AnsiString, MAP, полный CFG, адресные привязки и точный replay.
+[Pascal](../../recovered/pascal-xsound-library/XSoundLibrary.pas) installs three TXSoundVolume methods totaling 66 bytes. [Proof](proof.json) confirms RTTI, native class sizes via VMT, AnsiString field offset, MAP, full CFG, address bindings, and exact replay.
 
-Методы заимствуют источник и передают указатель библиотеки в нативный setter, который сохраняет исходные правила владения. Имя копируется по правилам Delphi AnsiString. Получение источника связано с ранее доказанным GetSoundSource. Получение и установка библиотеки на уровне источника и RTL-присваивание остаются привязками к слотам смешанного EXE.
+The methods borrow the source and pass the library pointer to the native setter, which preserves original ownership rules. The name is copied under Delphi AnsiString rules. Source lookup binds to previously proven GetSoundSource. Source-level library getter/setter and RTL assignment remain bound to mixed-EXE slots.
 
-Для проверки правки измените нужный метод, выполните [сборку полного EXE](../../recovered/README.md) и в изолированной игре проверьте чтение и смену библиотеки и возврат имени звука. Пробная правка и игровой runtime пока не проверены. Следующий связанный метод — установка имени звука через setter источника.
+To test an edit, change the target method, run the [full EXE build](../../recovered/README.md), and in an isolated game test reading and switching the library and returning the sound name. Trial edit and game runtime are not yet verified. The next related method is setting the sound name via the source setter.

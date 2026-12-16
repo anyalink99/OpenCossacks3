@@ -1,10 +1,10 @@
-# Native Modding & External AI (`c3ai`) Bridge API
+# Native Modding & External AI Bridge API
 
 `src/engine_ext/XModBridgeAPI.pas` provides an official, in-engine **Modding & External AI Bridge** for Cossacks 3 (Act 2 — both **Win64 FPC 3.2.2** and **Win32 Delphi 7.1**).
 
-It replaces fragile process-injection / memory-patching hooks (such as legacy `agent_controller.dll` injection) with two clean, first-class interfaces backed by a deterministic, thread-safe simulation boundary:
+It offers two clean, first-class in-engine interfaces backed by a deterministic, thread-safe simulation boundary:
 
-1. **Windows Named Pipe JSON-Line RPC Server (`\\.\pipe\cossacks3_ai_bridge`)** — for out-of-process AI agents (`c3ai`, Python RL/LLM agents, telemetry dashboards, replay analyzers) operating at 60Hz+ with zero DLL injection.
+1. **Windows Named Pipe JSON-Line RPC Server (`\\.\pipe\cossacks3_ai_bridge`)** — for out-of-process AI agents (Python RL/LLM agents, telemetry dashboards, replay analyzers) operating at 60Hz+.
 2. **Fixed-Width, 8-Byte Aligned C-ABI Plugin Interface** — for high-throughput native DLL mods written in **Rust, C/C++, Pascal, or Python `ctypes`** with identical memory layouts on both **Win64** and **Win32**.
 
 ---
@@ -30,7 +30,7 @@ It replaces fragile process-injection / memory-patching hooks (such as legacy `a
 └─────────────────────────┬───────────────────────────────▲───────────────┘
                           │                               │
                           ▼                               │
-                External AI Agent (c3ai / Python / Rust / Go)
+                External AI Agent (Python / Rust / Go)
 ```
 
 ### Key Guarantees
@@ -138,7 +138,7 @@ Returns the latest atomic double-buffered game tick snapshot, including all play
         "nation_id": 4,
         "control_mode": 3,
         "flags": 7,
-        "name": "Prussia_c3ai",
+        "name": "Prussia_AI",
         "population": 18,
         "pop_limit": 50,
         "unit_count": 2,
@@ -287,12 +287,12 @@ Every command submitted via **Named Pipe JSON-Line RPC** or **Native C-ABI `Subm
 
 ---
 
-## 4. Python Client Example (`c3ai`)
+## 4. Python Client Example
 
 No third-party packages are required on Windows — Python's built-in `open()` speaks directly to Windows Named Pipes:
 
 ```python
-"""Minimal 60Hz c3ai client for \\.\pipe\cossacks3_ai_bridge (Windows stdlib only)."""
+"""Minimal 60Hz Python client for \\.\pipe\cossacks3_ai_bridge (Windows stdlib only)."""
 
 from __future__ import annotations
 

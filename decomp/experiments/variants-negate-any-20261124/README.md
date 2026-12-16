@@ -1,5 +1,5 @@
-# Отрицание пользовательского значения Any
+# Negating Custom Any Variant Values
 
-Delphi передаёт `Dest` по ссылке в `Variants.NegateAny`. После преобразования через `ChangeAnyProc` тот же адрес возвращается в диспетчер `_VarNeg`. Принятый диспетчер вызывает эту процедуру по операнду со смещением 330. Инициализатор Variants независимо устанавливает адрес ячейки callback.
+Delphi passes `Dest` by reference to `Variants.NegateAny`. After conversion via `ChangeAnyProc`, the same address returns to the `_VarNeg` dispatcher. The accepted dispatcher calls this procedure via the operand at offset 330. The Variants initializer independently establishes the callback cell address.
 
-[Проверка](verify.py) собирает редактируемый `C3StockVariants.pas`, сверяет объявление с MAP, проверяет полный граф из восьми инструкций, типы релокаций и точный повтор 20 байт. Для правки меняют тело в [носителе Variants](../../recovered/pascal-variant-source-probe-20261121/C3StockVariants.pas) и собирают основной проект. Запуск изменённого EXE в игре ожидает отдельной проверки.
+[Verification](verify.py) compiles the editable `C3StockVariants.pas`, checks the declaration against MAP, verifies the full eight-instruction CFG, relocation types, and byte-exact replay of 20 bytes. To edit, modify the body in the [Variants carrier](../../recovered/pascal-variant-source-probe-20261121/C3StockVariants.pas) and rebuild the main project. Running the modified EXE in-game awaits separate verification.

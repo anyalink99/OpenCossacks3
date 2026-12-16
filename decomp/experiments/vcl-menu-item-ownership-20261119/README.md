@@ -1,7 +1,7 @@
-# Присоединение и удаление пунктов меню VCL
+# VCL Menu Item Merging, Insertion, and Deletion
 
-Установлены `TMenuItem.MergeWith`, `Insert` и `Delete` на 351 уникальный байт. Проверены свежий Delphi MAP, полный CFG, relocation и побайтовый replay. [Границы](forecast.json) · [Доказательства](proof.json)
+`TMenuItem.MergeWith`, `Insert`, and `Delete` totaling 351 unique bytes are installed. Fresh Delphi MAP, full CFG, relocations, and byte-for-byte replay are verified. [Bounds](forecast.json) · [Proof](proof.json)
 
-Вставка связывает пункт с родителем и задаёт обработчик изменения. Удаление снимает эти связи и сохраняет состояние объекта для владельца. Объединение синхронизирует встречные ссылки и использует уведомление Delphi при освобождении компонента. Проверены тип списка, оба текста ошибок и точки вызова уже восстановленного `RebuildHandle`. Обработчик `SubItemChanged` доказан как зависимость; его 87 байтов остаются в исходном EXE.
+Insertion links an item to its parent and assigns the change handler. Deletion removes these links and preserves object state for the owner. Merging synchronizes cross-references and uses Delphi's component free notification. The list type, both error texts, and call sites to the already recovered `RebuildHandle` are verified. The `SubItemChanged` handler is proven as a dependency; its 87 bytes remain in the base EXE.
 
-После редактирования соберите [полный EXE](../../recovered/README.md). Проверьте повторную вставку, порядок групп, удаление пункта из открытого меню и освобождение объединённого меню. Эти проверки ожидаются.
+After editing, build the [full EXE](../../recovered/README.md). Test re-insertion, group ordering, deleting an item from an open menu, and freeing a merged menu. These checks are pending.

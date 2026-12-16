@@ -1,84 +1,86 @@
-# Быстрое точное восстановление — 15 ноября 2026
+# Fast Exact Recovery — November 15, 2026
 
-Текущая цель — 50% фиксированного индекса, с сохранением побайтного совпадения.
-Прогон завершён ближайшей контрольной точкой по поручению от 16 ноября.
-Всего 9 912 доказанных Pascal-тел и 1 022 143 /2 997 258 = 34,102603113%.
-До порога 50% остаётся 476 486 indexed bytes. Дальнейшее восстановление
-приостановлено; незавершённые кандидаты не включены в покрытие.
+Current target — 50% of the fixed index while preserving byte-exact matching.
+The run concluded at the nearest checkpoint per the November 16 directive.
+Total: 9,912 proved Pascal bodies and 1,022,143 / 2,997,258 = 34.102603113%.
+476,486 indexed bytes remain to reach the 50% threshold. Further recovery is paused;
+incomplete candidates are not included in coverage.
 
-## Подключённый объём
+## Integrated Scope
 
-- `fast-library-97`, `fast-library-100`: операции списков векторов.
-- `fast-track-101`: сериализация точек камерного трека и индексы.
-- `fast-script-98`, `98b`–`98g`, `98i`–`98m`: связи PFX, создание/удаление
-  эффектов, поля источников, сетка видимости, распространение расстояний,
-  координатный поиск и рекурсивное заполнение pattern grid.
-- `fast-engine-99`–`106`: пространственные callbacks, групповая геометрия,
-  траектории, пересечения, преобразования и выборочная проверка проходимости.
+- `fast-library-97`, `fast-library-100`: vector list operations.
+- `fast-track-101`: camera track point serialization and indices.
+- `fast-script-98`, `98b`–`98g`, `98i`–`98m`: PFX links, effect creation/deletion,
+  emitter fields, visibility grid, distance propagation, coordinate lookup, and
+  recursive pattern grid filling.
+- `fast-engine-99`–`106`: spatial callbacks, group geometry, trajectories,
+  intersections, transforms, and selective passability checks.
 
-Каждый слой находится в `project.json`; его исходники и описание API/ownership
-лежат в соответствующем `pascal-fast-*`, полный proof и воспроизводимый verifier —
-в `../experiments/fast-*`. Главный учёт — `../../recovery/accepted.json`.
-Неустановленные зависимости, исходные VMT, live globals, native allocations и
-движковые вызовы перечислены в документации слоёв и остаются внешними границами.
-Borrowed views не дают права создавать или уничтожать native owning-объекты.
+Each layer is registered in `project.json`; its sources and API/ownership description
+live in the corresponding `pascal-fast-*` directory, and its full proof and
+reproducible verifier live in `../experiments/fast-*`. The master ledger is
+`../../recovery/accepted.json`. Unresolved dependencies, original VMTs, live globals,
+native allocations, and engine calls are listed in layer documentation and remain
+external boundaries. Borrowed views do not authorize creating or destroying native
+owning objects.
 
-- `fast-sysutils-106`, `fast-classes-103`: 26 +129 тел из официальных SysUtils/Classes.
-- `official-vcl-107`, `fast-vcl-109`: 236 +191 тел из оригинальных Controls,
-  Graphics, Forms, StdCtrls, ExtCtrls, Dialogs и ComCtrls. Исходные заголовки
-  copyright и файлы .pas сохранены; ASM, DCU, пустые и неоднозначные тела исключены.
+- `fast-sysutils-106`, `fast-classes-103`: 26 + 129 bodies from official SysUtils/Classes.
+- `official-vcl-107`, `fast-vcl-109`: 236 + 191 bodies from original Controls,
+  Graphics, Forms, StdCtrls, ExtCtrls, Dialogs, and ComCtrls. Original copyright headers
+  and `.pas` files are preserved; ASM, DCU, empty, and ambiguous bodies are excluded.
 
-## Продолжение после первой публикации
+## Continuation After the First Publication
 
-`28586cb` опубликован в upstream main с 30,388274883% покрытия. После него
-добавлены исходные Math/StrUtils, дополнительные VCL методы, typed globals
-MultiMon/Screen/Application/SysLocale, меню, image lists, actions, кнопки и
-Tnt Unicode 2.3.0; игровые пачки продолжают
-редактирование рельефа, пространственный выбор и списки объектов. Точный список
-слоёв и счётчики берутся из ledger; никаких повторных credit за ABI bindings нет.
+`28586cb` was published to upstream `main` at 30.388274883% coverage. Following it,
+original Math/StrUtils, additional VCL methods, typed globals for
+MultiMon/Screen/Application/SysLocale, menus, image lists, actions, buttons, and Tnt
+Unicode 2.3.0 were added; game batches continue terrain editing, spatial selection, and
+object lists. Exact layer lists and counters come from the ledger; no duplicate credit
+is granted for ABI bindings.
 
-Tnt взят из публичного зеркала rofl0r/TntUnicode, commit
-`56395c8bda4eeb33561fcaca3176ffb523627683`. Исходные файлы и условия сохранены
-в `pascal-fast-tnt-112`; это отдельное происхождение от официального образа Delphi7.
+Tnt is sourced from the public mirror `rofl0r/TntUnicode`, commit
+`56395c8bda4eeb33561fcaca3176ffb523627683`. Original files and license terms are
+preserved in `pascal-fast-tnt-112`; this is a separate provenance from the official
+Delphi 7 image.
 
-## Продолжение после 1f10e80
+## Continuation After `1f10e80`
 
-Добавлено 693 тел /53 520 indexed bytes в 19 новых слоях: Delphi7
-Classes/SysUtils/TypInfo, Grids и прочие VCL, SynEdit, Tnt Unicode/UTF7,
-JPEG Pascal wrappers, Indy и GLScene skeleton/mesh lists. GetInterface восстановлен
-из Pascal с точной раскладкой компилятора. ASM, DCU и IJG OBJ — только зависимости,
-без source credit. Новые GUIDEs фиксируют оставшиеся native API, данные и владение.
-Каждая пачка уже прошла свою свежую компиляцию и строгий proof. Общая публикация
-повторно их не исполняет: проверяет неизменность pinned inputs и текущий полный EXE.
+Added 693 bodies / 53,520 indexed bytes across 19 new layers: Delphi 7
+Classes/SysUtils/TypInfo, Grids and other VCL units, SynEdit, Tnt Unicode/UTF7, JPEG
+Pascal wrappers, Indy, and GLScene skeleton/mesh lists. `GetInterface` was recovered
+from Pascal with exact compiler layout. ASM, DCU, and IJG OBJ remain dependencies only,
+with no source credit. New GUIDEs document remaining native APIs, data, and ownership.
+Each batch already passed its own fresh compilation and strict proof. The combined
+publication does not re-execute them: it verifies immutability of pinned inputs and the
+current full EXE.
 
-## Что проверено
+## What Was Verified
 
-Для каждого нового тела сохранены свежая компиляция Pascal, MAP, полный CFG,
-ABI bindings, независимые native bounds и точный replay исходных байтов.
-Общий полный EXE опубликованной точки `28586cb` (27 новых слоёв,
-723 тела /48 210 indexed bytes) совпал с оригиналом:
-5 768 048 байт, SHA-256
+For each new body, fresh Pascal compilation, MAP, full CFG, ABI bindings, independent
+native bounds, and exact replay of original bytes are recorded. The combined full EXE
+at published checkpoint `28586cb` (27 new layers, 723 bodies / 48,210 indexed bytes)
+matched the original: 5,768,048 bytes, SHA-256
 `1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040`.
-Это доказательство опубликованной точки; более новые слои имеют свежие
-индивидуальные proofs и проходят общую сборку перед следующей отправкой.
+This is the proof for the published checkpoint; newer layers have fresh individual
+proofs and pass the combined build before the next push.
 
-Историческая полная валидация, новые behavior/edit fixtures и запуск игры
-по текущему поручению не выполнялись. Эти слои не объявляются завершёнными
-подсистемами. Для публикации текущей общей точки запускаются один cached full baseline95
-и `ledger --check` на точном committed HEAD в отдельном validation snapshot.
-Этот ограниченный набор команд фиксируется реальным guarded receipt; он не
-является сертификатом полного исторического validation95. Проверки новых тел
-уже выполнены в рабочих клонах и сохранены в неизменных proofs.
+Historical full validation, new behavior/edit fixtures, and game launches were not
+executed under the current directive. These layers are not declared finished subsystems.
+To publish the current combined checkpoint, one cached full `baseline95` and
+`ledger --check` are executed on the exact committed HEAD in a separate validation
+snapshot. That bounded command set is recorded by a real guarded receipt; it is not a
+certificate of full historical `validation95`. Checks of new bodies were already run in
+working clones and preserved in immutable proofs.
 
-## Исходники Delphi 7
+## Delphi 7 Sources
 
-Для калибровки используется официальный образ Delphi 7 Enterprise:
+Calibration uses the official Delphi 7 Enterprise image:
 https://altd.embarcadero.com/download/delphi/d7/english/ent/delphi_7_ent_en.iso
 
-Размер 680 765 440 байт, SHA-256
+Size 680,765,440 bytes, SHA-256
 `6c7c2b2fd7d6832dae84600c1d1fc63fee8992b015a47d3d08fc3d8165454ce0`.
-Извлечены исходники RTL/VCL; установщик не запускался. Архиватор сообщил
-`Incorrect big-endian headers`; нужные файлы извлечены и компилируются.
-Калибровка или структурное сходство не дают source credit: учитываются только
-полностью доказанные Pascal-тела. ASM, DCU и пустые identities исключаются.
-Принятые исходники сохраняют оригинальные copyright notices и происхождение.
+RTL/VCL sources were extracted; the installer was not run. The archiver reported
+`Incorrect big-endian headers`; the needed files extracted cleanly and compile.
+Calibration or structural similarity grants no source credit: only fully proved Pascal
+bodies are counted. ASM, DCU, and empty identities are excluded. Accepted sources
+preserve original copyright notices and provenance.

@@ -1,95 +1,97 @@
-# Данные из Pascal в общей сборке
+# Pascal-Sourced Data in the Full Build
 
-## Таблица кнопки панели инструментов
+## Toolbar Button Table
 
-В `pascal-vcl-142/ComCtrls.pas` процедура `TToolButton.SetDown` объявляет
-`DownMessage: array[Boolean] of Integer`. Штатный `decomp.py mixed build` и
-производитель канонической сборки получают оба начальных значения из DLL этого слоя.
-MAP связывает таблицу с адресом, а инструкция сеттера подтверждает ширину
-четыре байта и выбор по булеву индексу. В native-образе таблица занимает
-восемь байтов с адреса `0x008F39F0`.
+In `pascal-vcl-142/ComCtrls.pas`, `TToolButton.SetDown` declares
+`DownMessage: array[Boolean] of Integer`. Both the stock `decomp.py mixed build` and
+the canonical build producer obtain both initial values from that layer's DLL. The MAP
+links the table to its address, and the setter instruction confirms a 4-byte width and
+boolean-indexed selection. In the native image, the table occupies 8 bytes starting at
+address `0x008F39F0`.
 
-Перестановка двух констант с `--allow-changes` проверена на этом слое.
-Остальные байты шаблона защищены SHA-256. Проверка поведения в игре
-и полный EXE с изменённым сборщиком ожидаются. [Проверки и воспроизведение](../experiments/setdown-mixed-data-20261120/README.md).
+Swapping the two constants with `--allow-changes` has been verified on this layer. All
+remaining template bytes are protected by SHA-256. In-game behavior verification and a
+full EXE with the modified builder are pending.
+[Checks and reproduction](../experiments/setdown-mixed-data-20261120/README.md).
 
-## Начальное значение EPSILON2
+## Initial Value of `EPSILON2`
 
-Этот путь устраняет зависимость начального значения общего `EPSILON2` от четырёх
-сохранённых байтов оригинального EXE. Остальные модули собираются прежним строгим
-mixed builder. Это небольшой шаг по данным, **не независимый EXE и не закрытие
-математической подсистемы**.
+This path eliminates the dependency of the shared `EPSILON2` initial value on four
+stored bytes of the original EXE. All other modules are built by the existing strict
+mixed builder. This is a small data milestone, **not an independent EXE and not closure
+of the math subsystem**.
 
-## Источник и владение
+## Source and Ownership
 
-Объявление `EPSILON2: Single = 1e-30` в `pascal-math-transform/TransformMath.pas`
-управляет начальным значением в полном EXE. Свежий Delphi 7 компилирует настоящую
-unit; typed-address контракт проверяет тип, уникальный DATA-символ MAP определяет
-значение. Оно устанавливается в сборочный вход **до** сборки ASM и replay Pascal.
+The declaration `EPSILON2: Single = 1e-30` in `pascal-math-transform/TransformMath.pas`
+controls the initial value in the full EXE. Fresh Delphi 7 compiles the real unit; a
+typed-address contract checks the type, and the unique MAP DATA symbol determines the
+value. It is injected into the build input **before** ASM assembly and Pascal replay.
 
-`source-data.json` описывает единственную рассмотренную область: 4 байта по VA
-`008F4BD8`, file offset `5193176`. Исходное содержимое игнорируется; хеш с обнулённой
-областью защищает остальные байты `opaque.bin`. Проверяются file-backed writable
-DATA, отсутствие пересечения с генерируемым кодом и HIGHLOW. Новый массив исходных
-бинарных байтов не используется как замена исходнику.
+`source-data.json` describes the single covered region: 4 bytes at VA `008F4BD8`, file
+offset `5193176`. Original bytes there are ignored; a hash with that region zeroed out
+protects all remaining bytes of `opaque.bin`. File-backed writable DATA, non-overlap
+with generated code, and HIGHLOW checks are enforced. No raw binary byte array is used
+as a substitute for source code.
 
-Общая mutable-ячейка, адрес и ссылки сохраняются. Среди принятых функций её
-используют `QuaternionSlerp`, `NormalizeQuaternion`, `RayCastPlaneIntersect`,
-`RayCastTriangleIntersect`. Это не полный аудит читателей/писателей игры; начальное
-значение не ограничивает будущие runtime-записи. В этом пути именно **TransformMath**
-владеет начальным значением; одноимённое объявление в `pascal/OSWGeometry.pas`
-не является вторым владельцем слота.
+The shared mutable slot, address, and references are preserved. Among accepted
+functions, it is used by `QuaternionSlerp`, `NormalizeQuaternion`,
+`RayCastPlaneIntersect`, and `RayCastTriangleIntersect`. This is not a complete audit
+of all game readers/writers; the initial value does not restrict future runtime writes.
+In this path, **TransformMath** owns the initial value; the identically named
+declaration in `pascal/OSWGeometry.pas` is not a second owner of the slot.
 
-## Собрать и изменить
+## Build and Modify
 
-После `python tools/recovery.py setup`, из корня checkout:
+After `python tools/recovery.py setup`, from the checkout root:
 
 ```powershell
 & .\.local\recovery-venv\Scripts\python.exe tools/recovery_data.py
 ```
 
-Команда создаёт собственную копию проекта во временном каталоге и печатает путь
-к `build/cossacks.exe`. Рядом находятся `build/report.json`, `build/source-data.json`,
-свежие DLL/MAP/log. Исходный checkout не изменяется. Для постоянного места задайте
-`--stage NEW_DIRECTORY`: новый каталог вне исходного проекта. Длина пути проверяется
-заранее из-за ограничения Delphi 7. `C3_SOURCE_DATA_STORAGE` при необходимости
-задаёт короткий локальный родитель автоматически создаваемых каталогов.
+The command creates an owned working copy of the project in a temporary directory and
+prints the path to `build/cossacks.exe`. Alongside it are `build/report.json`,
+`build/source-data.json`, and fresh DLL/MAP/log files. The original checkout is
+untouched. For a persistent location, pass `--stage NEW_DIRECTORY`: a new directory
+outside the source project. Path length is checked upfront due to Delphi 7 limits.
+`C3_SOURCE_DATA_STORAGE` optionally specifies a short local parent for auto-created
+directories.
 
-Для правки измените значение `EPSILON2` в своей рабочей копии
-`decomp/recovered/pascal-math-transform/TransformMath.pas`, затем:
+To edit it, change the value of `EPSILON2` in your working copy of
+`decomp/recovered/pascal-math-transform/TransformMath.pas`, then run:
 
 ```powershell
 & .\.local\recovery-venv\Scripts\python.exe tools/recovery_data.py --allow-changes
 ```
 
-Демонстрационная правка — `1e-30` → `0.25`. Она влияет на общий порог всех
-потребителей; **это не рекомендация менять игровой epsilon на 0.25**. Тип, ширина
-и адрес фиксированы. Без `--allow-changes` изменение исходника отвергается.
-Legacy-команда `decomp.py mixed build` сохраняет прежнее поведение и берёт значение
-из opaque; старое руководство TransformMath описывает этот исторический путь.
-Для исходных правок данных используйте новый CLI.
+Demonstration edit: `1e-30` → `0.25`. This affects the shared threshold across all
+consumers; **this is not a recommendation to change the game's epsilon to 0.25**. Type,
+width, and address are fixed. Without `--allow-changes`, source modifications are
+rejected. The legacy `decomp.py mixed build` command preserves its earlier behavior and
+reads the value from opaque; the older TransformMath guide describes that historical
+path. For source-driven data edits, use the new CLI.
 
-## Проверка и незакрытые границы
+## Verification and Open Boundaries
 
 ```powershell
 python tools/recovery.py run --claim CLAIM -- python decomp/experiments/source-data-79/verify.py
 ```
 
-Verifier отравляет исходные четыре байта, собирает точный полный baseline EXE,
-затем меняет Pascal и собирает второй полный EXE. Разница ограничена четырьмя
-выделенными байтами. Из обоих образов исполняется настоящая `RayCastPlaneIntersect`
-с настоящим dot-product helper: по 24 случая, включая знак, ноль, равенство и
-окрестность порога; проверяются stack/FS и сохраняемые регистры. PE entry, игра
-и renderer не запускаются. Installed assets/mods не затрагиваются. Проверяются
-отказы при повреждении соседних данных, изменении binding/типа и неразрешённой
-правке исходника. Свежие результаты: [verifier](../experiments/source-data-79/verify.py).
+The verifier poisons the original four bytes, builds an exact full baseline EXE, then
+edits the Pascal source and builds a second full EXE. The difference is confined to the
+four designated bytes. From both images, the real `RayCastPlaneIntersect` is executed
+with the real dot-product helper across 24 cases each (covering sign, zero, equality,
+and threshold neighborhood), verifying stack/FS and preserved registers. PE entry, the
+game, and the renderer are not launched. Installed assets/mods are untouched. Failure
+paths are tested for corruption of neighboring data, binding/type mismatch, and
+unauthorized source edits. Fresh results: [verifier](../experiments/source-data-79/verify.py).
 
-**Устранено:** источник начальных четырёх байтов `EPSILON2` в новом пути полной
-сборки. **Осталось:** общий фиксированный адрес, другие opaque code/data,
-17 native helper declarations TransformMath, RTL/DCU и PE layout. Пустые carrier
-helpers не устанавливаются. Часть целей уже восстановлена в других слоях;
-это не превращает весь граф в самостоятельный модуль.
+**Eliminated:** the opaque origin of the initial four bytes of `EPSILON2` in the new
+full-build path. **Remaining:** the shared fixed address, other opaque code/data, 17
+native helper declarations in TransformMath, RTL/DCU, and PE layout. Empty carrier
+helpers are not installed. Some targets are already recovered in other layers; that
+does not turn the entire graph into a standalone module.
 
-Следующий связанный шаг — аудит остальных общих математических данных и замыкание
-конкретного helper-графа с сохранением x87/ABI и проверкой настоящего поведения.
-Уникальное покрытие не увеличивается: **0 новых тел / 0 indexed bytes**.
+The next related step is auditing remaining shared math data and closing a concrete
+helper graph while preserving x87/ABI and verifying real behavior. Unique coverage does
+not increase: **0 new bodies / 0 indexed bytes**.

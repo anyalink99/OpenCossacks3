@@ -1,49 +1,49 @@
-# Основной бинарник: официальный DRM-free релиз (27 ноября 2026)
+# Primary Binary: Official DRM-Free Release (November 27, 2026)
 
-С 27 ноября 2026 основная цель восстановления — официальный DRM-free релиз Cossacks 3 2.0.0.1199,
-`decomp/game-g/cossacks.exe` (5 621 248 байт, SHA-256
-`60cec73b8cb61cbf4f4d75a5f4467f9c3c31f2622c56a0a1e7b504ecf888d178`). Источник — официальный релиз без DRM
-(со слов владельца проекта). Прежний эталон Steam, `decomp/game/cossacks.exe` (5 768 048 байт, `1a88936e…`), остаётся
-историческим входом: его хеш закреплён в доказательствах всех принятых раундов, и они продолжают проверяться по нему.
+As of November 27, 2026, the primary recovery target is the official DRM-free release of Cossacks 3 2.0.0.1199,
+`decomp/game-g/cossacks.exe` (5,621,248 bytes, SHA-256
+`60cec73b8cb61cbf4f4d75a5f4467f9c3c31f2622c56a0a1e7b504ecf888d178`). Its provenance is the official DRM-free release
+(per the project owner). The previous Steam reference, `decomp/game/cossacks.exe` (5,768,048 bytes, `1a88936e…`), remains
+a historical input: its hash is pinned in the proofs of all accepted rounds, which continue to verify against it.
 
-## Чем файлы отличаются
+## How the Files Differ
 
-[verify.py](verify.py) проверяет по [target.json](target.json):
+[verify.py](verify.py) checks against [target.json](target.json):
 
-- все девять секций DRM-free релиза (CODE, DATA, BSS, `.idata`, `.edata`, `.tls`, `.rdata`, `.reloc`, `.rsrc`)
-  побайтово совпадают с секциями Steam-образа, по тем же file offset и VA;
-- в Steam-образе есть ровно одна лишняя секция, последняя: `.bind`, 146 800 байт (обёртка SteamStub, см.
-  [docs/mixed-build.md](../../docs/mixed-build.md#секция-bind-steamstub));
-- заголовок PE отличается ровно в 19 байтах: NumberOfSections 10 → 9, SizeOfImage до конца `.rsrc`,
-  AddressOfEntryPoint = вход программы Delphi RVA `0x4F1A08` (VA `0x8F1A08`, пролог `push ebp; mov ebp,esp`, передаёт
-  таблицу инициализации модулей в `System.@InitExe`) и запись секции после последней, которую загрузчик не читает:
-  имя и размеры обнулены, VA `0x56C000` и смещение `0x55C600` прежней `.bind` сохранены, флаги `0x50000040`;
-- то же преобразование, применённое к полной сборке (`decomp/recovered/build/cossacks.exe`, побайтово равной
-  Steam-образу), даёт DRM-free файл байт в байт. Содержимое `.bind` при этом не читается, не расшифровывается и не
-  исполняется: секция просто отбрасывается.
+- all nine sections of the DRM-free release (`CODE`, `DATA`, `BSS`, `.idata`, `.edata`, `.tls`, `.rdata`, `.reloc`, `.rsrc`)
+  match the Steam image byte-for-byte at the exact same file offsets and VAs;
+- the Steam image has exactly one extra section at the end: `.bind`, 146,800 bytes (SteamStub wrapper; see the `.bind` SteamStub section in
+  [docs/mixed-build.md](../../docs/mixed-build.md));
+- the PE header differs in exactly 19 bytes: `NumberOfSections` `10 → 9`, `SizeOfImage` up to the end of `.rsrc`,
+  `AddressOfEntryPoint` = Delphi program entry RVA `0x4F1A08` (VA `0x8F1A08`, prologue `push ebp; mov ebp,esp`, passes
+  the unit initialization table to `System.@InitExe`), and the trailing section-table entry not read by the loader:
+  name and sizes zeroed, previous `.bind` VA `0x56C000` and raw offset `0x55C600` retained, flags `0x50000040`;
+- applying the same transform to the full build (`decomp/recovered/build/cossacks.exe`, byte-identical to the
+  Steam image) yields the DRM-free file byte-for-byte. The contents of `.bind` are never read, decrypted, or
+  executed; the section is simply dropped.
 
-`tools/recovery.py setup` выводит `decomp/game-g/cossacks.exe` этим преобразованием из закреплённого эталона и
-проверяет хеш; `doctor` показывает проверку `primary_exe`. Копировать файл вручную не нужно.
+`tools/recovery.py setup` derives `decomp/game-g/cossacks.exe` from the pinned reference using this transform and
+verifies its hash; `doctor` reports the `primary_exe` check. Manual file copying is unnecessary.
 
 ```powershell
 python decomp/experiments/drm-free-reference-20261127/verify.py --inventory .local/coverage27p8/physical
 ```
 
-## Метрика
+## Metric
 
-Основная метрика — физически принадлежащие источникам байты DRM-free файла:
-**4 535 908 / 5 621 248 = 80,692187927%** на опубликованном 21f259d8. Заголовки PE и `.bind` источникам не
-принадлежали, поэтому числитель тот же, что у метрики всего Steam-файла (4 535 908 / 5 768 048 = 78,638%), которая
-сохраняется как историческая. Потолок основной метрики — 100%: в DRM-free файле нет чужого кода.
+The primary metric is source-owned physical bytes of the DRM-free file:
+**4,535,908 / 5,621,248 = 80.692187927%** on published `21f259d8`. PE headers and `.bind` were not
+source-owned, so the numerator matches the full Steam-file metric (`4,535,908 / 5,768,048 = 78.638%`), which
+is kept as a historical metric. The ceiling of the primary metric is 100%: the DRM-free file contains no third-party wrapper code.
 
-## Что не меняется
+## What Does Not Change
 
-Полная смешанная сборка, чекпоинты и публикации по-прежнему побайтово сверяют образ со Steam-эталоном
-(`[target]` в `project.toml`); DRM-free образ из него выводится и проверяется этим экспериментом. Сравнение двух EXE на
-каждой публикации не делается: маршрут публикации запускает только этот verify.py как проверку данных.
+The full mixed build, checkpoints, and publications still compare the built image byte-for-byte against the Steam reference
+(`[target]` in `project.toml`); the DRM-free image is derived from it and verified by this experiment. Comparing both EXEs on
+every publication is avoided: the publication pipeline runs only this `verify.py` as a data check.
 
-## Следующий шаг
+## Next Step
 
-Сборка, порождающая DRM-free образ напрямую (заголовок из описания, без opaque-строк `.bind` в манифесте), и
-перевод полной сверки чекпоинта на `[primary]`. Это изменение общих сборщиков; до него DRM-free образ выводится из
-Steam-сборки.
+A build that emits the DRM-free image directly (header from description, without `.bind` opaque rows in the manifest) and
+switches full checkpoint verification to `[primary]`. That changes the shared builders; until then, the DRM-free image is derived from the
+Steam build.

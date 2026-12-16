@@ -1,7 +1,7 @@
-# Запуск и завершение Controls и WinHelpViewer
+# Controls and WinHelpViewer Startup and Shutdown
 
-Четыре тела из редактируемых исходников Delphi 7 дают 457 уникальных байт EXE, включая 247 вне прежнего фиксированного индекса.
+Four bodies from editable Delphi 7 sources provide 457 unique EXE bytes, including 247 outside the previous fixed index.
 
-Владение подтверждено таблицей жизненного цикла и парными счётчиками. У обоих инициализаторов счётчик находится внутри пролога finally. Поля DockSiteList, HelpViewerIntf и ViewerName связаны с ранее доказанными слотами. Для завершения Controls повторно использована проверка записи TIdentMapEntry.
+Ownership is confirmed by the lifecycle table and paired counters. In both initializers, the counter sits inside the `finally` prologue. The `DockSiteList`, `HelpViewerIntf`, and `ViewerName` fields are linked to previously proven slots. For `Controls` finalization, the `TIdentMapEntry` record verification is reused.
 
-Команда verify.py повторяет свежую компиляцию, полный CFG, ABI, relocation и побайтовый replay. Проверки изменения исходников и поведения остаются открытыми.
+`verify.py` repeats fresh compilation, full CFG, ABI, relocations, and byte-for-byte replay. Source modification and behavioral checks remain open.

@@ -1,7 +1,7 @@
-# Потоковое чтение TWideStrings
+# TWideStrings Stream Reading
 
-Установлены `TWideStrings.DefineProperties` и `ReadData` на 406 уникальных байтов. Свежий Delphi MAP, полный CFG, relocation и побайтовый replay подтверждают регистрацию callback и 348 байтов тела вне индекса. [Границы](forecast.json) · [Доказательства](proof.json)
+`TWideStrings.DefineProperties` and `ReadData` are installed totaling 406 unique bytes. Fresh Delphi MAP, full CFG, relocation, and byte-exact replay confirm callback registration and 348 off-index body bytes. [Bounds](forecast.json) · [Proofs](proof.json)
 
-Чтение поддерживает старые ANSI- и Unicode-строки и список записей. Внутренняя ветка `finally` завершает пакет обновлений. Внешняя освобождает временные строки Delphi. Запись свойства и проверка отличий от исходного списка используют ранее восстановленные процедуры.
+Reading supports legacy ANSI and Unicode strings as well as item lists. The inner `finally` branch ends the update batch; the outer branch frees temporary Delphi strings. Property writing and diff checking against the source list use previously recovered procedures.
 
-После редактирования соберите [полный EXE](../../recovered/README.md). Проверьте чтение ANSI-, Unicode- и смешанных потоков и восстановление состояния списка при ошибке чтения. Эти проверки ожидаются.
+After editing, build the [full EXE](../../recovered/README.md). Test reading ANSI, Unicode, and mixed streams and restoring list state on read error. These checks remain pending.

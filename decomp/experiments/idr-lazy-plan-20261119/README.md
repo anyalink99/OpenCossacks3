@@ -1,63 +1,63 @@
-# Повторная проверка дополнительных карт IDR и lazy_storage
+# Re-Checking Auxiliary IDR Maps and lazy_storage
 
-На архиве VCL142 совместное изменение сократило медиану полной очереди на 242 мс (8,3%). База — `8fd3f159`. Сверка охватывает весь план, включая отрицательные решения. Архивная пропускная способность учитывает 3 793 ранее принятых байта. Начисление новых исходных байтов равно нулю.
+On the VCL142 archive, the combined change reduced full-queue median runtime by 242 ms (8.3%) relative to baseline `8fd3f159`. Comparison covers the entire plan including negative decisions. Archive throughput counts 3,793 previously accepted bytes; new source credit is zero.
 
-## Время и память
+## Time and Memory
 
-В каждой ячейке указаны медиана времени от старта до выхода процесса в секундах и медиана пикового рабочего набора Python в МиБ. Восемь раундов, 96 отдельных процессов, чередование позиций вариантов и порядка сценариев. Время включает Git. Рабочий набор дочернего Git измерением Python не охвачен. [Все выборки, время первой и последней приёмки, хеши](results.json)
+Each cell shows median process wall time (seconds) and median peak Python working set (MiB) across eight rounds and 96 separate processes with alternating variant positions and scenario order. Wall time includes Git; child Git working set is outside Python's measurement. [All samples, first/last acceptance times, and hashes](results.json)
 
-| Архивный отбор | База | Только IDR | Только lazy_storage | Оба |
+| Archive selection | Baseline | IDR only | `lazy_storage` only | Both |
 |---|---:|---:|---:|---:|
-| №26, 53 байта | 1,030 / 285,5 | 1,077 / 287,2 | 1,048 / 285,7 | 1,102 / 287,2 |
-| №26 и №39, 777 байт | 1,341 / 286,9 | 1,386 / 283,6 | 1,375 / 283,7 | 1,436 / 283,5 |
-| Вся очередь, 3 793 байта | 2,906 / 292,3 | 2,778 / 300,8 | 2,740 / 283,9 | 2,664 / 283,9 |
+| #26, 53 bytes | 1.030 / 285.5 | 1.077 / 287.2 | 1.048 / 285.7 | 1.102 / 287.2 |
+| #26 and #39, 777 bytes | 1.341 / 286.9 | 1.386 / 283.6 | 1.375 / 283.7 | 1.436 / 283.5 |
+| Full queue, 3,793 bytes | 2.906 / 292.3 | 2.778 / 300.8 | 2.740 / 283.9 | 2.664 / 283.9 |
 
-На очереди IDR выиграл у базы 7 из 8 пар, каждый из вариантов с новым lazy_storage — 8 из 8. Первая приёмка с обоими изменениями сдвинулась с 2,080 до 1,870 с, последняя — с 2,835 до 2,565 с. Скорость архивной сверки выросла с 4,70 до 5,13 млн байт/ч. На малых отборах совместный вариант выиграл лишь одну пару из восьми в каждом. Вариантная обвязка загружает общий комплект экспериментальных модулей до входа в команду.
+On the full queue, IDR beat baseline in 7 of 8 pairs, and each variant with the new `lazy_storage` won 8 of 8. With both changes, first acceptance shifted from 2.080 s to 1.870 s, and last acceptance from 2.835 s to 2.565 s; archive verification throughput rose from 4.70 to 5.13 MB/h. On small selections, the combined variant won only 1 of 8 pairs each because the harness imports the full experimental module bundle before dispatching.
 
-Отдельный проход с tracemalloc измеряет живые выделения с момента создания FamilyEvidence. Колонки показывают МиБ после обработки очереди. Замер включает кэши текущего носителя и исключает созданные до начала трассировки объекты. Значения после исходного плана также сохранены в отчёте. [Удерживаемые выделения](retained.json)
+A separate `tracemalloc` pass measures live allocations from `FamilyEvidence` creation, showing MiB after queue completion (including current-carrier caches, excluding pre-trace objects; post-initial-plan figures are also saved). [Retained allocations](retained.json)
 
-| Отбор | База | IDR | lazy_storage | Оба |
+| Selection | Baseline | IDR | `lazy_storage` | Both |
 |---|---:|---:|---:|---:|
-| №26 | 3,59 | 3,59 | 3,59 | 3,60 |
-| №26 и №39 | 3,66 | 13,23 | 3,66 | 13,24 |
-| Вся очередь | 14,84 | 15,99 | 45,16 | 46,31 |
+| #26 | 3.59 | 3.59 | 3.59 | 3.60 |
+| #26 and #39 | 3.66 | 13.23 | 3.66 | 13.24 |
+| Full queue | 14.84 | 15.99 | 45.16 | 46.31 |
 
-Ещё 36 запусков сравнивают базу и совместное изменение с загрузкой только выбранной реализации. В шести чередующихся парах полная очередь ускорилась с 2,740 до 2,600 с (5,1%, выигрыш в пяти парах). Для одного семейства получено 1,039 → 1,055 с, для двух — 1,360 → 1,375 с. В каждом малом сценарии быстрее оказались три пары из шести. Оба эксперимента подтверждают выигрыш на полной очереди. [Независимое парное сравнение](confirm.json)
+Another 36 runs compare baseline vs. combined loading only the chosen implementation. Across six alternating pairs, the full queue sped up from 2.740 s to 2.600 s (5.1%, winning 5 pairs); single-family moved 1.039 → 1.055 s and two-family 1.360 → 1.375 s (each winning 3 of 6 pairs). Both experiments confirm the gain on the full queue. [Independent paired comparison](confirm.json)
 
 ## IDR
 
-Три разных пути содержат одну карту из 25 560 строк. В `fast-script-98aa` локальный SHA256 расходится с закреплённым, поэтому обычная очередь упражняет чтение из Git. Меню требует совпадения локальных байтов. Для flags, managed и version перед каждым использованием проверяются байты всех шести файлов и, при расхождении, содержимое соответствующего объекта HEAD. Один дочерний Git обслуживает запросы очереди и закрывается при выходе.
+Three distinct paths share one 25,560-line map. In `fast-script-98aa`, the local SHA-256 differs from the pinned value, so the regular queue exercises reading from Git, whereas menus require local byte equality. For `flags`, `managed`, and `version`, bytes of all six files—and, on mismatch, the corresponding `HEAD` object—are verified before every use. One child Git process serves queue queries and closes on exit.
 
-Число разборов уменьшилось с восьми до четырёх. В трижды повторённом профиле медиана собственно разбора за последовательность сократилась с 57,6 до 24,0 мс, чтение файлов заняло 3,5 и 2,6 мс, вычисление SHA256 — 4,4 и 6,6 мс, обращения к Git — 46,0 и 43,9 мс соответственно. У flags медиана всего шага сдвинулась со 122,6 до 54,5 мс. Поздняя перепроверка заняла дополнительно 4,7 мс у managed и 4,5 мс у version. Времена раздельных медиан нельзя складывать в общее время команды. [Пути, закреплённые хеши, счётчики и распределение времени](idr.json)
+Parse count fell from eight to four. Across three profiled runs, median pure parse time per sequence dropped from 57.6 ms to 24.0 ms; file reads took 3.5 vs. 2.6 ms, SHA-256 took 4.4 vs. 6.6 ms, and Git queries took 46.0 vs. 43.9 ms. For `flags`, median step time moved from 122.6 ms to 54.5 ms; late re-verification added 4.7 ms for `managed` and 4.5 ms for `version`. Separate phase medians do not sum to total command time. [Paths, pinned hashes, counters, and time breakdown](idr.json)
 
-Для одинаковых 25 451 имён отдельно сравнили полную копию и наложение изменений поверх исходной карты. При построении уже разобранных наборов медианы составили 6,1 и 8,3 мс, удерживаемые выделения — 6,16 и 5,54 МиБ. На каждом этапе совпали все множества адресов. Проверены повтор с разным регистром, несколько владельцев, пропущенное имя и сохранность исходной карты.
+Across the same 25,451 names, a full copy was compared against overlaying deltas onto the base map. Building already-parsed sets took median 6.1 vs. 8.3 ms with retained allocations of 6.16 vs. 5.54 MiB, with identical address sets at every stage. Case-variant repeats, multiple owners, missing names, and base-map immutability were all verified.
 
-## Конструкторы и изоляция отказов
+## Constructors and Fault Isolation
 
-На 49 кандидатах отдельно измерены распознавание Pascal (5,6 → 4,1 мс), инструкции (2,3 → 2,4 мс), класс (147,1 → 21,9 мс) и конструктор (10,3 → 4,5 мс). Это один инструментированный профиль. На трёх обращениях lazy_storage сохранились три чтения файла метаданных, повторные декодирования сократились с трёх до нуля. Для каждого подходящего имени переиспользуется отбор строк исторических конструкторов. Для каждого кандидата проверяются MAP, текущие IDR-адреса и историческая ABI-декларация. [Стадии по каждому кандидату и обращения Controls](lazy.json)
+Across 49 candidates, separate timings measured Pascal recognition (`5.6 → 4.1 ms`), instructions (`2.3 → 2.4 ms`), class (`147.1 → 21.9 ms`), and constructor (`10.3 → 4.5 ms`) in one instrumented profile. Across three `lazy_storage` calls, three metadata file reads remained while repeat JSON decodes dropped from three to zero. Historical constructor-row filtering is reused per matching name, while MAP, current IDR addresses, and historical ABI declarations are checked per candidate. [Per-candidate stages and Controls checks](lazy.json)
 
-У Controls.RegisterDockSite, Graphics.GetClipboardFormats и Graphics.GetFileFormats совпали адреса ячейки, классовой ссылки, конструктора, основания привязок и места вызова с обеих сторон. Совпали результаты ранних и всех шести поздних поставщиков. Подмены цели вызова, VMT, размера класса, HIGHLOW, владельца и ABI отклонились также после прогрева. Проверены по отдельности GetParentMenu, HiWord и callback FindItem. [Пары адресов, причины отказов и подмены](controls.json)
+For `Controls.RegisterDockSite`, `Graphics.GetClipboardFormats`, and `Graphics.GetFileFormats`, slot addresses, class references, constructors, binding justifications, and callsites matched on both sides, agreeing across early and all six late providers. Tampering with call target, VMT, class size, `HIGHLOW`, owner, and ABI was still rejected after warmup. `GetParentMenu`, `HiWord`, and the `FindItem` callback were checked individually. [Address pairs, rejection reasons, and tampering controls](controls.json)
 
-Подмена карты с сохранением размера и времени вызвала отказ строгой проверки меню. Независимые поставщики сохранили все 38 подтверждений. Подмена непосредственно перед version с верным Git-объектом сохранила весь план. Подмена также Git-байтов дала единственный отказ поставщика version и 37 сохранившихся подтверждений. Проверены также отсутствующий объект и ответ типа tree с последующим чтением правильного blob через тот же процесс.
+Tampering with the map while preserving size and mtime triggered a strict menu-verification failure while independent providers preserved all 38 confirmations. Tampering right before `version` with a valid Git object kept the entire plan intact; tampering with Git bytes as well caused only the `version` provider to fail while 37 confirmations held. A missing object and a `tree` response followed by reading a valid `blob` through the same process were also verified.
 
-В обычном прогоне совпали все 38 SHA256 доказательств, 49 решений (38 подтверждено, 9 ожидают, 2 исключены) и 132 записи привязок, включая 77 с отдельным свидетельством. Число проб осталось равным 38. Контрольный хеш нормализованного полного плана — `ecd28c0460731ace965554e94ad988455b8a3f0dc0dc3d492fac82ebff503499`.
+In the standard run, all 38 proof SHA-256 hashes, 49 decisions (38 confirmed, 9 pending, 2 excluded), and 132 binding entries (including 77 with separate evidence) matched, with trial count unchanged at 38. Normalized full-plan digest: `ecd28c0460731ace965554e94ad988455b8a3f0dc0dc3d492fac82ebff503499`.
 
-## Следующая цепочка на том же архиве
+## Next Chain on the Same Archive
 
-1. Снять живые выделения до Controls, после Controls, после lazy_storage и при выходе из плана.
-2. Разнести по владельцам исходные байты метаданных, разобранные записи классов и структуры IDR.
-3. Определить последнее обращение к каждому объекту для всех трёх размеров отбора.
-4. Сравнить освобождение декодированного документа после плана с текущим временем его жизни.
-5. Сравнить полный документ с выборкой полей, которые читает исходный проверяющий класса.
-6. Проверить повторный план на том же носителе, смену байтов и дубликат владельца после прогрева.
-7. Измерить три прохода по записям MAP при выдаче прямых пар из flags, managed и version.
-8. Проверить повторную выдачу подтверждённых пар с ключом из фактической карты и MAP.
-9. Сверить порядок, дубли, несколько адресов имени и основания каждой выданной пары.
-10. Проверить разные закреплённые хеши у последовательных поставщиков, позднюю подмену и отказ Git.
-11. Сравнить базу, изменение срока жизни данных, переиспользование пар и совместный вариант на трёх отборах, включая отдельный учёт дочернего Git.
-12. Сверить 38 доказательств, 49 решений, 132 записи, время первой приёмки, полное время и удерживаемые МиБ.
+1. Capture live allocations before `Controls`, after `Controls`, after `lazy_storage`, and on plan exit.
+2. Attribute raw metadata bytes, parsed class records, and IDR structures by owner.
+3. Determine the last access to each object across all three selection sizes.
+4. Compare freeing the decoded document after the plan against its current lifetime.
+5. Compare the full document against only the subset of fields read by the class verifier.
+6. Test repeating the plan on the same carrier, byte changes, and duplicate owners after warmup.
+7. Measure the three MAP-entry passes when emitting direct pairs from `flags`, `managed`, and `version`.
+8. Test re-emitting confirmed pairs keyed by actual map and MAP digests.
+9. Verify ordering, duplicates, multi-address names, and justifications for every emitted pair.
+10. Test distinct pinned hashes across consecutive providers, late tampering, and Git failures.
+11. Compare baseline, data-lifetime changes, pair reuse, and combined across all three selections, including separate child-Git accounting.
+12. Cross-check 38 proofs, 49 decisions, 132 entries, time to first acceptance, total time, and retained MiB.
 
-## Воспроизведение
+## Reproduction
 
 ```powershell
 & ./.local/recovery-venv/Scripts/python.exe decomp/experiments/idr-lazy-plan-20261119/measure.py

@@ -1,7 +1,7 @@
-# Управляемые строки Delphi IniFiles и TypInfo
+# Delphi IniFiles and TypInfo Managed Strings
 
-В основную сборку установлено 164 уникальных байта вне исторического индекса. Два слота `IniFiles` занимают 77 байт, два слота `TypInfo` — 87 байт. Компилятор Delphi ведёт отдельный счётчик каждого модуля. При финализации `IniFiles` освобождает массив строк `Values`, который `TCustomIniFile.WriteBool` использует для записи булевых значений. `TypInfo` освобождает массив `BooleanIdents` и строку `DotSep`.
+Installed 164 unique bytes outside the historical index into the main build: two `IniFiles` slots (77 bytes) and two `TypInfo` slots (87 bytes). Delphi maintains a per-unit counter. On finalization, `IniFiles` frees the `Values` string array used by `TCustomIniFile.WriteBool` when writing booleans, while `TypInfo` frees `BooleanIdents` and `DotSep`.
 
-[Доказательство](proof.json) связывает объявления Pascal с подробным MAP, двумя слотовыми парами, замкнутыми CFG и точным relocation replay. Нативные значения, ячейки `AnsiString` и счётчики проверены как зависимости. Установка в этой партии заменяет только код.
+[Proof](proof.json) links Pascal declarations with detailed MAP, two slot pairs, closed CFGs, and exact relocation replay. Native values, `AnsiString` slots, and counters are checked as dependencies. This batch installs code only.
 
-Для повторения запустите `verify.py` под активным guarded run с [четырьмя интервалами](cases.json). Для проверки правки измените представление булева значения в отдельной копии, обновите доказательство, [соберите смешанный EXE](../../recovered/README.md) и проверьте запись в одноразовый INI-файл и завершение собственного процесса. Замена и проверка самих строк в полном EXE и выполнение в игре ожидаются.
+To reproduce, run `verify.py` under an active guarded run with the [four intervals](cases.json). For edit verification, change a boolean representation in a separate copy, update the proof, [build a mixed EXE](../../recovered/README.md), and test writing to a throwaway INI file and clean process exit. Replacing/verifying the strings themselves in the full EXE and in-game execution remain pending.

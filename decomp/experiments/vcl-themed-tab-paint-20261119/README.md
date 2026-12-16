@@ -1,7 +1,7 @@
-# Отрисовка рамки вкладки VCL
+# VCL Tab Border Painting
 
-Установлен `TTabSheet.WMNCPaint` на 279 уникальных байтов, включая 17 байтов вне фиксированного индекса. Свежий Delphi MAP, ABI `TTabSheet`, полный CFG, relocation и побайтовый replay проверены. [Границы](forecast.json) · [Доказательства](proof.json)
+`TTabSheet.WMNCPaint` totaling 279 unique bytes is installed, including 17 bytes outside the fixed index. Fresh Delphi MAP, `TTabSheet` ABI, full CFG, relocations, and byte-for-byte replay are verified. [Bounds](forecast.json) · [Proof](proof.json)
 
-Сохранённая перегрузка `GetElementDetails(TThemedTab)` связана по сигнатуре параметра, двум полным таблицам переходов и коду всех веток. Отрисовка использует существующий сервис темы. `finally` возвращает DC.
+The preserved `GetElementDetails(TThemedTab)` overload is bound by parameter signature, two full jump tables, and the code of all branches. Painting uses the existing theme service. `finally` releases the DC.
 
-После редактирования соберите [полный EXE](../../recovered/README.md) и проверьте отрисовку вкладки при включённой и выключенной теме, а также при нулевой ширине рамки. Эти проверки ожидаются.
+After editing, build the [full EXE](../../recovered/README.md) and test tab painting with themes enabled and disabled, as well as with zero border width. These checks are pending.

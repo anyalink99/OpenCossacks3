@@ -1,7 +1,7 @@
-# Результаты диалогов и стили панелей Delphi
+# Delphi Dialog Results and Panel Styles
 
-В основной mixed builder включены три таблицы, 64 байта. `Dialogs.ModalResults` занимает 44 байта, `TCustomPanel.CreateParams.BorderStyles` — 8 байт, `TCustomPanel.Paint.Alignments` — 12 байт.
+Three tables totaling 64 bytes are wired into the main mixed builder: `Dialogs.ModalResults` (44 bytes), `TCustomPanel.CreateParams.BorderStyles` (8 bytes), and `TCustomPanel.Paint.Alignments` (12 bytes).
 
-Проверка извлекает типизированные объявления из Pascal и компилирует библиотеку Delphi 7 с экспортом адресов и размеров объектов. MAP и PE-релокации привязывают указатели к именам. В исходном образе потребители подтверждают четыре байта на элемент и точные адреса таблиц. Штатный mixed builder возвращает все 64 байта после XOR в частном `opaque.bin`, а контроль без трёх производителей сохраняет подмену. [Доказательство](proof.json)
+Verification extracts typed declarations from Pascal and compiles a Delphi 7 library exporting object addresses and sizes. MAP and PE relocations bind pointers to names. In the original image, consumers confirm four bytes per element and exact table addresses. The standard mixed builder restores all 64 bytes after XOR tampering in a private `opaque.bin`, while a control build without the three producers preserves the tamper. [Proof](proof.json)
 
-Для воспроизведения используйте `verify.py` под активным guarded run с [тремя интервалами](cases.json). Для изменения выбирайте объявления Pascal со старым размером массива и обновляйте установленные данные. Затем [соберите mixed EXE](../../recovered/README.md) и проверьте результаты кнопок диалога и отрисовку панели в собственном процессе. Правка исходника и выполнение в игре ожидаются.
+To reproduce, run `verify.py` under an active guarded run with the [three intervals](cases.json). For edits, modify Pascal declarations keeping the array size unchanged and update installed data, then [build a mixed EXE](../../recovered/README.md) and test dialog button results and panel rendering in an owned process. Source editing and in-game execution are pending.

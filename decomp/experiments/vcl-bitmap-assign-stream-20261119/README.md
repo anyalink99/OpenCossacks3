@@ -1,7 +1,7 @@
-# Два варианта записи `TBitmap` в поток
+# Two `TBitmap` Stream-Write Variants
 
-Установлены `WriteData` и `SaveToStream` на 16 индексированных байтов. Они передают разные флаги размера одному ранее принятому `WriteStream`. Свежий MAP, полный CFG, ABI, relocation и replay подтверждают обе формы вызова. [Границы](forecast.json) · [Доказательства](proof.json)
+`WriteData` and `SaveToStream` are installed totaling 16 indexed bytes. They pass different size-prefix flags to the same previously accepted `WriteStream`. Fresh MAP, full CFG, ABI, relocation, and replay confirm both call forms. [Bounds](forecast.json) · [Proofs](proof.json)
 
-`Assign` отложен. Полный нативный CFG занимает 247 байтов, текущая компиляция даёт 239. Для установки нужно установить причину расхождения до обработчика `finally`.
+`Assign` is deferred: its full native CFG spans 247 bytes while current compilation produces 239. Installing it requires resolving the divergence before the `finally` handler.
 
-После редактирования соберите [полный EXE](../../recovered/README.md) и проверьте запись BMP с префиксом размера из `WriteData` и обычную запись из `SaveToStream`. Эти проверки ожидаются.
+After editing, build the [full EXE](../../recovered/README.md) and verify size-prefixed BMP writing via `WriteData` and standard writing via `SaveToStream`. These checks remain pending.

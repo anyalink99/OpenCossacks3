@@ -1,36 +1,36 @@
-# Короткие именованные методы Delphi
+# Short Named Delphi Methods
 
-На состоянии экспериментального клона `fe8e046c` проверены 39 исходных сборок и один снимок занятых адресов. Каждый порог запускался с двумя процессами, с `--named-only --retry`, без переиспользования старых отказов. Время — один последовательный замер на порог. [Поадресные результаты](summary.json).
+On experimental clone state `fe8e046c`, 39 source builds and one snapshot of occupied addresses were tested. Each threshold ran with two worker processes using `--named-only --retry` without reusing prior rejections; timing is one sequential run per threshold. [Per-address results](summary.json).
 
-| Порог | Адресов отобрано по MAP | Адресов с результатом проверки | Готовых тел | Время, с |
+| Threshold | Addresses selected from MAP | Addresses with check result | Ready bodies | Time, s |
 |---:|---:|---:|---:|---:|
-| 48 | 91 | 44 | 0 | 9,58 |
-| 4 | 124 | 108 | 1 | 9,95 |
-| 1 | 124 | 123 | 1 | 10,30 |
+| 48 | 91 | 44 | 0 | 9.58 |
+| 4 | 124 | 108 | 1 | 9.95 |
+| 1 | 124 | 123 | 1 | 10.30 |
 
-Первичный отбор использует расстояние до следующей границы MAP. Эта длина может включать выравнивание. После разбора графа сканер проверяет фактическую длину и пересечение всего тела с занятыми интервалами. Поэтому два порога могут отобрать одни и те же адреса и вернуть разное число результатов.
+Initial selection uses distance to the next MAP boundary, which may include padding. After graph parsing, the scanner checks the actual body length and overlaps against occupied ranges—so two thresholds can select the same addresses yet yield different result counts.
 
-| Размер владения в индексе EXE | Отобрано при пороге 1 | С результатом | Готово | Работа внутри проверки кандидатов, процессо-секунды |
+| Ownership size in EXE index | Selected at threshold 1 | With result | Ready | Candidate-check work, process-seconds |
 |---|---:|---:|---:|---:|
-| 1–3 | 17 | 17 | 0 | 2,47 |
-| 4–7 | 3 | 3 | 1 | 0,07 |
-| 8–15 | 4 | 4 | 0 | 0,04 |
-| 16–47 | 21 | 20 | 0 | 0,91 |
-| 48 и больше | 29 | 29 | 0 | 1,94 |
-| Нет единственной установленной индексом длины | 50 | 50 | 0 | 3,09 |
+| 1–3 | 17 | 17 | 0 | 2.47 |
+| 4–7 | 3 | 3 | 1 | 0.07 |
+| 8–15 | 4 | 4 | 0 | 0.04 |
+| 16–47 | 21 | 20 | 0 | 0.91 |
+| 48 and larger | 29 | 29 | 0 | 1.94 |
+| No single index-established length | 50 | 50 | 0 | 3.09 |
 
-Время в группах суммирует работу обоих процессов внутри испытаний, включая ленивые вычисления. Загрузка образов, первичный отбор, создание процессов и итоговая сортировка входят в общее время. Из 17 адресов на 1–3 байта в 13 встречались пустые или константные исходники, в четырёх — отказ размера или владения, в одном — неоднозначные строки MAP. Один адрес имел разные причины в разных сборках.
+Group times sum work across both worker processes inside trials, including lazy computations; image loading, initial selection, process spawning, and final sorting belong to total wall time. Among the 17 addresses of 1–3 bytes, 13 had empty or constant sources, 4 failed size or ownership checks, and 1 had ambiguous MAP lines (one address failed for different reasons across builds).
 
-`Controls.TControl.GetParentComponent` по адресу `0048ADAC` прошёл сканирование в 14 сборках. Свежая сборка закреплённого Delphi 7 подтвердила исходник `Result := Parent`, свойство `Parent`, поле объекта по смещению 48, динамический селектор −14 в оригинале и в DLL, размер класса 348 байт, полные графы и точные четыре байта `8B 40 30 C3`. Возвращается ссылка на уже существующий родительский компонент. Функция использует layout нативного TControl. Проверяемое изменение игрового поведения и полный checkpoint ожидают отдельного прогона. [Доказательство](proof.json) · [Приёмка в клоне](acceptance.json).
+`Controls.TControl.GetParentComponent` at `0048ADAC` passed scanning across 14 builds. Fresh compilation with pinned Delphi 7 confirmed source `Result := Parent`, property `Parent`, object field at offset 48, dynamic selector `−14` in both original and DLL, 348-byte class size, full control-flow graphs, and the exact four bytes `8B 40 30 C3`. It returns a reference to the existing parent component using the native `TControl` layout. Testable behavioral edits in-game and a full checkpoint await a separate run. [Proof](proof.json) · [Clone acceptance](acceptance.json).
 
-## Сканер и воспроизведение
+## Scanner and Reproduction
 
-В экспериментальном клоне обычный `recovery.py scan` и режим `--named-only` по умолчанию рассматривают тела с однозначной парой имён IDR/MAP от одного байта. Остальные кандидаты используют прежний минимум 64. Явный `--min-size N` задаёт общий порог. Сигнатурный поиск по образу по-прежнему требует восьми устойчивых байт. В положительном контроле на состоянии до установки `BeginDispatch` оба режима по умолчанию нашли тело из четырёх байт, режим с явным порогом 48 пропустил его. Пустой или константный исходник после директивы вызова также исключается из очереди готовых. [Контрольный пример](control.json).
+In the experimental clone, both standard `recovery.py scan` and `--named-only` default to considering bodies with a unique IDR/MAP name pair starting at 1 byte; all other candidates retain the 64-byte minimum, while explicit `--min-size N` sets a global threshold. Image signature search still requires eight stable bytes. In a positive control prior to `BeginDispatch` installation, both default modes found the 4-byte body whereas explicit threshold 48 skipped it. Empty or constant bodies after a calling directive are also excluded from the ready queue. [Control example](control.json).
 
-Для воспроизведения сравнения из корня подготовленного клона под действующим claim:
+To reproduce the comparison from the root of a prepared clone under an active claim:
 
 ```powershell
 python decomp/experiments/named-size-sensitivity-20261121/measure.py --base fe8e046c --snapshot decomp/experiments/named-size-sensitivity-20261121/selection.json --carriers C:/cossacks-deep/.local/wide-fresh --out .local/named-threshold-replay
 ```
 
-Сохранённый снимок содержит ревизию upstream и объединение тех же активных интервалов, что и в исходной синхронизации. Для свежего доказательства установленного тела запустить `python decomp/experiments/named-size-sensitivity-20261121/verify.py`. Код сканера, слой Pascal и доказательства находятся в экспериментальном клоне.
+The saved snapshot records the upstream revision and the union of active ranges from the original sync. To freshly prove the installed body, run `python decomp/experiments/named-size-sensitivity-20261121/verify.py`. Scanner code, Pascal layer, and proofs live in the experimental clone.

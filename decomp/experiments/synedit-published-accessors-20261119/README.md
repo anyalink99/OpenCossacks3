@@ -1,7 +1,7 @@
-# Опубликованные свойства SynEdit
+# SynEdit Published Properties
 
-В сборку включены 26 методов на 671 уникальный байт вне фиксированного индекса. Восстановлены связанные свойства оформления, подсветки, области номеров строк, закладок, изображений и настроек редактора. [Границы](forecast.json)
+26 methods totaling 671 unique bytes outside the fixed index are installed into the build. Related properties for styling, highlighting, gutter line numbers, bookmarks, images, and editor settings are recovered. [Bounds](forecast.json)
 
-Владение подтверждено соответствующими слотами опубликованных свойств Delphi. Свежие MAP, типы свойств, полные CFG, ABI и побайтовый replay проверены. События и поля остаются частью существующего ABI редактора. [Доказательства](proof.json)
+Ownership is confirmed by the corresponding Delphi published property slots. Fresh MAP, property types, full CFGs, ABI, and byte-exact replay are verified. Events and fields remain part of the existing editor ABI. [Proofs](proof.json)
 
-После правки соберите [полный EXE](../../recovered/README.md) и проверьте изменение нужного свойства из редактора, его отображение и сохранение. Эти проверки остаются открытыми.
+After editing, build the [full EXE](../../recovered/README.md) and verify changing the target property from the editor, its rendering, and persistence. These checks remain pending.

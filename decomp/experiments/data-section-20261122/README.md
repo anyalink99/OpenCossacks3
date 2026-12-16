@@ -1,45 +1,45 @@
-# Инициализированная секция DATA
+# Initialized DATA Section
 
-Из 43 744 байт, которые брал из шаблона обычный `mixed build`, новые исходники воспроизводят **25 628**. Прежние производители обеспечивали ещё 1 312 байт. Обычная сборка теперь воспроизводит 26 940 из 45 056 байт секции. В масштабе EXE прибавилось 25 628 уникальных байт данных. Общий аудит шаблона подтвердил снижение числа копируемых байт с 1 899 777 до 1 874 149.
+Out of 43,744 bytes previously taken from the template by standard `mixed build`, new sources reproduce **25,628**. Prior producers accounted for another 1,312 bytes. The standard build now reproduces 26,940 of 45,056 bytes in the section. Across the EXE, 25,628 unique data bytes were added. A full template audit confirmed copied bytes dropped from 1,899,777 to 1,874,149.
 
-| Источник | Новых байт |
+| Source | New bytes |
 |---|---:|
-| 41 клавиатурный псевдоним и код Windows | 10 537 |
-| 26 пресетов реверберации FMOD | 3 120 |
-| JPEG, включая квантование, Хаффмана, зигзаг и масштабирование DCT | 2 144 |
-| 56 классов размера блока в менеджере памяти | 1 792 |
-| zlib, включая таблицы DEFLATE, стратегии и сообщения | 1 654 |
-| VCL и SynEdit, таблицы идентификаторов и типизированные константы | 1 634 |
-| 112 записей диспетчеризации Indy Winsock | 1 344 |
-| 68 таблиц имён перечислений Delphi | 1 280 |
-| Имена и число вариантов 113 блоков рельефа XCliff | 791 |
-| Таблицы преобразования регистра ASCII | 512 |
-| Выравнивание секции по FileAlignment | 476 |
-| Начальное состояние MD5, константы раундов и шестнадцатеричные цифры | 288 |
-| Две таблицы глубины GLScene и XOR-ключ PAK | 56 |
+| 41 keyboard aliases and Windows key codes | 10,537 |
+| 26 FMOD reverb presets | 3,120 |
+| JPEG, including quantization, Huffman, zigzag, and DCT scaling | 2,144 |
+| 56 block-size classes in the memory manager | 1,792 |
+| zlib, including DEFLATE tables, strategies, and messages | 1,654 |
+| VCL and SynEdit identifier tables and typed constants | 1,634 |
+| 112 Indy Winsock dispatch entries | 1,344 |
+| 68 Delphi enum name tables | 1,280 |
+| Names and variant counts of 113 XCliff terrain blocks | 791 |
+| ASCII case conversion tables | 512 |
+| Section FileAlignment padding | 476 |
+| MD5 initial state, round constants, and hex digits | 288 |
+| Two GLScene depth tables and PAK XOR key | 56 |
 
-Таблица клавиатуры хранит имя как Delphi `ShortString`. Каждая из 41 записей занимает 256 байт под имя с длиной и ещё один байт под код клавиши. Потребитель по VA `0x005F9E47` адресует записи с шагом 257. Незаполненное место внутри имён поэтому тоже воспроизводится из Pascal.
+The keyboard table stores each name as a Delphi `ShortString`. Each of the 41 entries occupies 256 bytes for the length-prefixed name plus one byte for the key code. The consumer at VA `0x005F9E47` indexes records with stride 257. Unused tail space inside the names is therefore also reproduced from Pascal.
 
-## Проверка подменой
+## Tamper Verification
 
-[verify.py](verify.py) строит временную DLL свежим Delphi 7, получает адрес и SizeOf каждого пробного объявления и читает секции DLL без её запуска. Имена, размеры и точки привязки каждого из 141 объектов находятся в [proof.json](proof.json). Четыре таблицы идентификаторов ссылаются на прежние литералы в CODE. Winsock также сохраняет внешние цели в CODE и BSS. Для JPEG параметры кодовых таблиц и квантования заданы в [редактируемом описании](../../recovered/source-initialized-data/jpeg-tables.json), остальные значения выводятся формулами. Штатные OBJ независимо подтверждают значения при проверке. Данные менеджера памяти сверены с количеством и шагом записей в цикле аллокатора, у девяти функций копирования проверен размер записываемой области.
+[verify.py](verify.py) builds a temporary DLL with fresh Delphi 7, reads the address and `SizeOf` of each probe declaration, and inspects DLL sections without executing it. Names, sizes, and binding points for all 141 objects are in [proof.json](proof.json). Four identifier tables reference existing literals in CODE. Winsock likewise keeps external targets in CODE and BSS. For JPEG, Huffman and quantization parameters live in an [editable specification](../../recovered/source-initialized-data/jpeg-tables.json), while the remaining values are derived by formulas. Stock OBJs independently confirm values during verification. Memory-manager data are reconciled against entry count and stride in the allocator loop, and nine copy routines have their written region size checked.
 
-1. В частной копии настоящего `opaque.bin` проверка инвертировала все 43 744 исходно зависимых байта. Обычный сборщик с новыми NASM-входами вернул ровно 25 628. Каждое из оставшихся 18 116 отличий совпало с картой остатка.
-2. Когда оставшиеся 18 116 байт вернули в проверочный шаблон, строгая сборка в точности воспроизвела шаблон. При подаче эталонных байтов вне исследуемых интервалов строгая сборка дала исходный EXE размером 5 768 048 байт, SHA-256 `1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040`.
-3. В копии [KeyAliases.pas](../../recovered/source-initialized-data/KeyAliases.pas) заменили `BKSP` на `BKSp`. Свежая компиляция и сборка изменили только файловый байт `0x004F6B70`. Участие правки в сборке проверено, поведение запущенной игры и полный canonical checkpoint в этот эксперимент не входили.
+1. In a private copy of the real `opaque.bin`, verification inverted all 43,744 originally dependent bytes. The standard builder with new NASM inputs restored exactly 25,628. Every one of the remaining 18,116 differences matched the residual map.
+2. When those remaining 18,116 bytes were restored into the test template, strict build matched the template exactly. With reference bytes outside the tested intervals, strict build produced the original 5,768,048-byte EXE, SHA-256 `1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040`.
+3. In a copy of [KeyAliases.pas](../../recovered/source-initialized-data/KeyAliases.pas), `BKSP` was changed to `BKSp`. Fresh compilation and build altered only file byte `0x004F6B70`. Participation of the edit in the build is verified; live game behavior and a full canonical checkpoint were outside this experiment.
 
-Для воспроизведения под активным claim выполните `python decomp/experiments/data-section-20261122/verify.py` в настроенном клоне. Для правки используйте экспериментальную копию клона. Измените, например, имя клавиши, значение FMOD, число вариантов XCliff или элемент матрицы JPEG. Команда `python decomp/experiments/data-section-20261122/verify.py --emit-asm .local/edited-data` выдаст ассемблерные входы в новый каталог. Перенесите их в `decomp/recovered/asm` экспериментальной копии и выполните обычный `mixed build --allow-changes`. Поддерживается фиксированное размещение. Расширение таблицы или перенос строкового пула требует перепривязки потребителей. Полная проверка исходного состояния отдельно сопоставляет каждый байт и все входы с закреплённым доказательством.
+To reproduce under an active claim, run `python decomp/experiments/data-section-20261122/verify.py` in a configured clone. To edit, use an experimental clone copy—for example, change a key name, FMOD value, XCliff variant count, or JPEG matrix entry. Running `python decomp/experiments/data-section-20261122/verify.py --emit-asm .local/edited-data` writes assembly inputs into a new folder; copy them into `decomp/recovered/asm` of the experimental clone and run `mixed build --allow-changes`. Fixed placement is supported; growing a table or moving the string pool requires re-binding consumers. Full verification of the original state separately checks every byte and all inputs against the pinned proof.
 
-## Где остаётся зависимость от оригинала
+## Where Dependency on Original Remains
 
-[Карта остатка](residual.tsv) задаёт VA начала, исключительную правую границу, файловое смещение, длину и причину для каждого интервала.
+[Residual map](residual.tsv) gives start VA, exclusive end VA, file offset, length, and reason for every interval.
 
-| Что удалось установить | Байт | Чего не хватает |
+| What is known | Bytes | What is missing |
 |---|---:|---|
-| Переменные и таблицы без доказанного владельца | 9 188 | Нужны объявление, границы и значения инициализатора. Три крупнейших участка начинаются по VA `0x008FAFB8` (636 байт), `0x008F572C` (624) и `0x008F5AA4` (536). |
-| Ячейки указателей по VA `[0x008FB9EC, 0x008FCE24)` | 5 176 | Для всех 1 294 ячеек есть релокация и ссылка. Нужно сопоставить их с именованными символами и воспроизвести порядок размещения. |
-| Указатели на литералы Delphi AnsiString | 2 556 | Видны цели 639 указателей. Нужна связь с полем или таблицей, которая их хранит. |
-| Прочие релокируемые адреса | 1 192 | Для 298 указателей ещё нет символической привязки источника к цели. |
-| `TransformMath.EPSILON2` | 4 | Владелец уже известен. Эти байты генерирует отдельный [маршрут сборки](../../recovered/SOURCE_DATA.md), обычный mixed всё ещё берёт их из шаблона. |
+| Variables and tables without a proven owner | 9,188 | Needs declaration, boundaries, and initializer values. Three largest spans start at VA `0x008FAFB8` (636 bytes), `0x008F572C` (624), and `0x008F5AA4` (536). |
+| Pointer slots at VA `[0x008FB9EC, 0x008FCE24)` | 5,176 | All 1,294 slots have a relocation and reference. Need mapping to named symbols and reproduction of layout order. |
+| Pointers to Delphi AnsiString literals | 2,556 | Targets of 639 pointers are visible. Need linkage to the owning field or table. |
+| Other relocatable addresses | 1,192 | 298 pointers still lack symbolic source-to-target bindings. |
+| `TransformMath.EPSILON2` | 4 | Owner is already known. These bytes are generated by a separate [build route](../../recovered/SOURCE_DATA.md), while standard mixed still pulls them from the template. |
 
-Для очередной пробы можно начать с таблицы ячеек. Её границы уже установлены. Для каждой ячейки нужны пара «символ в Pascal/MAP, адрес в исходном EXE» и подтверждение у потребителя. Карта отдельно сохраняет неизвестные участки, где по одним нулям или числовому сходству определить границы нельзя.
+For the next probe, the pointer slot table is a good starting point: its boundaries are already established. Each slot needs a "Pascal/MAP symbol, original EXE address" pair and consumer confirmation. The map separately tracks unknown regions where zeroes or numeric similarity alone cannot establish boundaries.

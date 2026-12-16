@@ -1,7 +1,7 @@
-# Запись палитры и операции VCL с ресурсами
+# Palette Writing and VCL Resource Operations
 
-В локальную сборку включены шесть тел, 1 354 уникальных байта. `TBitmap.WriteStream` записывает растровое изображение в переданный поток. Остальные методы изменяют фиксированные строки и столбцы сетки, строки и вкладки и активный контрол формы. [Перечень](forecast.json)
+Six bodies totaling 1,354 unique bytes are included in the local build. `TBitmap.WriteStream` writes a bitmap image to the passed stream. The remaining methods update fixed grid rows and columns, list strings and tabs, and a form's active control. [Inventory](forecast.json)
 
-В двух образах проверена полная таблица `PalSize` с размерами двух упакованных Windows-записей, её релокация, индекс формата палитры и расчёт длины записи. Для остальных операций сверены ресурсные дескрипторы и класс исключения `EInvalidOperation`. Свежий MAP связал все тела с Pascal. Полный CFG, ABI и replay подтвердили исходные байты. [Доказательства](proof.json)
+In both images, the full `PalSize` table with sizes of two packed Windows records, its relocation, palette format index, and entry length calculation were verified. For the remaining operations, resource handles and the `EInvalidOperation` exception class were checked. A fresh MAP linked all bodies to Pascal. Full CFG, ABI, and replay confirmed the original bytes. [Proof](proof.json)
 
-Для проверки редактирования соберите [полный EXE](../../recovered/README.md) из рабочей копии. Для растрового изображения используйте собственный файл и проверьте запись потока, размер палитры и чтение результата. Для формы и сетки воспроизведите нужную правку в изолированном запуске. Проверки правки и GUI остаются открытыми.
+To verify an edit, build the [full EXE](../../recovered/README.md) from the working copy. For bitmap output, use your own file and test stream writing, palette size, and reading the result back. For forms and grids, reproduce the target edit in an isolated launch. Edit and GUI checks remain pending.

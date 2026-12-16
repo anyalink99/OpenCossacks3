@@ -1,7 +1,7 @@
-# Запуск SysUtils из RTLProbe123
+# SysUtils Startup from RTLProbe123
 
-Инициализатор из редактируемого SysUtils.pas даёт 113 уникальных байт EXE вне прежнего фиксированного индекса. Владелец установлен по парным таблицам жизненного цикла и счётчику внутри пролога finally.
+The initializer from editable `SysUtils.pas` contributes 113 unique EXE bytes outside the prior pinned index. Ownership is established via paired lifecycle tables and the counter inside the `finally` prologue.
 
-Для таблиц импорта проверены ABI обоих загрузчиков, все 29 и 40 записей, назначения и строки ресурсов. Привязка ModuleIsCpp следует из именованного поля Boolean и адреса HInstance, который используют оба набора ресурсных дескрипторов. Для HexDisplayPrefix проверены исходное значение и условное присваивание в инициализаторе.
+For the import tables, verified the ABI of both loaders, all 29 and 40 entries, destinations, and resource strings. `ModuleIsCpp` binding follows from the named `Boolean` field and the `HInstance` address used by both sets of resource descriptors. For `HexDisplayPrefix`, verified its initial value and conditional assignment in the initializer.
 
-Команда verify.py повторяет свежую компиляцию RTLProbe123, MAP, полный CFG, relocation и побайтовый replay. Проверки изменения исходника и поведения остаются открытыми.
+`verify.py` replays fresh `RTLProbe123` compilation, MAP, full CFG, relocations, and byte-exact replay. Source-edit and behavior tests remain open.

@@ -1,23 +1,24 @@
-# Методы TThread из Delphi 7
+# Delphi 7 TThread Methods
 
-Подключены `TThread.GetPriority` и экземплярная перегрузка
-`TThread.Synchronize(Method: TThreadMethod)`, в сумме 95 уникальных байт.
-Исходник — [Classes.pas](../../recovered/pascal-fast-rtl-123/Classes.pas).
-Носитель содержит две экспортируемые ссылки для компилятора. Тела этих
-точек входа в основной EXE не устанавливаются.
+Wired `TThread.GetPriority` and the instance overload
+`TThread.Synchronize(Method: TThreadMethod)`, totaling 95 unique bytes.
+Source: [Classes.pas](../../recovered/pascal-fast-rtl-123/Classes.pas).
+The carrier exports two references for the compiler; those carrier entry-point
+bodies are not installed into the main EXE.
 
-`GetPriority` читает приоритет Win32, вызывает булеву перегрузку проверки
-ошибок и сопоставляет полученное значение с семью элементами `Priorities`.
-Связь таблицы подтверждает уже принятый `SetPriority`. `Synchronize` заполняет
-запись потока и передаёт её классовой перегрузке. Различие перегрузок
-подтверждают строки MAP и вызов из принятого `DoTerminate`. Классовая
-перегрузка, таблица, Win32 и обработка ошибок остаются у прежних владельцев.
+`GetPriority` reads the Win32 thread priority, invokes the boolean error-check
+overload, and maps the result across the seven elements of `Priorities`
+(table binding confirmed by already-accepted `SetPriority`). `Synchronize`
+fills the thread record and forwards it to the class overload; overload
+distinction is confirmed by MAP lines and the call from accepted `DoTerminate`.
+The class overload, table, Win32 APIs, and error handling remain with their
+prior owners.
 
 ```powershell
 python tools/recovery.py run --claim CLAIM -- PATH_TO_CORE_PYTHON decomp/experiments/rtl-thread-methods-20261120/verify.py
 ```
 
-`--work NEW_DIRECTORY` сохраняет DLL, MAP и лог. После правки исходника
-соберите [полный EXE](../../recovered/README.md) и отдельно проверьте
-нормальный и ошибочный ответ Win32, передачу записи синхронизации и вызов
-в оконном потоке. Правки, общий checkpoint и выполнение в игре ожидаются.
+`--work NEW_DIRECTORY` saves DLL, MAP, and log outputs. After editing the source,
+build the [full EXE](../../recovered/README.md) and test normal and failing Win32
+returns, passing the synchronization record, and main-thread invocation. Edits,
+full checkpoint, and in-game execution remain pending.

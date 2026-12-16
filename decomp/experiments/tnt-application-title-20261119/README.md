@@ -1,9 +1,9 @@
-# Unicode-заголовок и оконный обработчик TNT
+# TNT Unicode Title and Window Hook Handler
 
-Из Pascal установлены пять тел на 784 уникальных байта, из них 591 вне исторического индекса. Свежий Delphi MAP, VMT, CFG и relocation replay подтверждают интервалы. [Границы](forecast.json) · [Доказательства](proof.json)
+Five bodies totaling 784 unique bytes are installed from Pascal, including 591 outside the historical index. Fresh Delphi MAP, VMT, CFG, and relocation replay confirm the intervals. [Bounds](forecast.json) · [Proofs](proof.json)
 
-TTntApplication читает и меняет заголовок через Unicode-ветку Windows либо синхронизирует его с ANSI-заголовком VCL. Подтверждены регистрация и снятие оконного обработчика, восстановление заголовка при WM_CREATE, обновление отметки времени при WM_SETTINGCHANGE и вложенная очистка при исполнении подсказки действия.
+TTntApplication reads and updates the title via the Windows Unicode branch or synchronizes it with the VCL ANSI title. Window hook registration and removal, title restoration on WM_CREATE, timestamp refresh on WM_SETTINGCHANGE, and nested cleanup during action hint execution are verified.
 
-Конструктор и глобальная инициализация VCL остаются в базовом образе. Доказательство привязывает вызовы к именованным классам и подтверждённым Pascal-помощникам TNT.
+The constructor and global VCL initialization remain in the base image. The proof binds calls to named classes and verified TNT Pascal helpers.
 
-После правки соберите [полный EXE](../../recovered/README.md). Проверьте заголовок до и после создания окна, ANSI fallback и подсказки действий. Проверка редактирования и выполнения ожидается.
+After editing, build the [full EXE](../../recovered/README.md). Test the title before and after window creation, ANSI fallback, and action hints. Source-edit and execution verification remain pending.

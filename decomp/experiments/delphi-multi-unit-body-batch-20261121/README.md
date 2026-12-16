@@ -1,7 +1,7 @@
-# Пакет Delphi 7 из VCL
+# Delphi 7 VCL Batch
 
-Одиннадцать редактируемых тел дают 2 358 уникальных байт EXE.
+Eleven editable bodies contribute 2,358 unique EXE bytes.
 
-Партия включает операции с изображениями и буфером обмена, обработчики VCL и сокетов, жизненный цикл TDragObject. Положение двух методов TDragObject следует из полных MAP-имён и слотов VMT жизненного цикла TObject.
+The batch covers image and clipboard operations, VCL and socket handlers, and `TDragObject` lifecycle. Placement of two `TDragObject` methods follows from full MAP names and `TObject` lifecycle VMT slots.
 
-Проверка verify.py компилирует четыре probe DLL и повторяет полный CFG, ABI, relocation и точный replay. Проверки редактирования и поведения остаются открытыми.
+`verify.py` compiles four probe DLLs and replays full CFG, ABI, relocations, and exact replay. Edit and behavior tests remain open.

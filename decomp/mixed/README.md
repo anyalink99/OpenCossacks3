@@ -1,16 +1,16 @@
-# mixed/ — историческая контрольная точка
+# mixed/ — Historical Checkpoint
 
-Этот каталог сохраняет предыдущий замороженный baseline смешанной сборки.
-Он не является текущим проектом и не должен подменять его в новых инструкциях.
+This directory preserves the previous frozen mixed-build baseline.
+It is not the current project and must not replace it in new instructions.
 
-Текущий переносимый снимок: [../recovered/](../recovered/README.md).
-Из корня репозитория:
+Current portable snapshot: [../recovered/](../recovered/README.md).
+From the repository root:
 
 ```powershell
 python decomp/decomp.py mixed build --project recovered
 ```
 
-Исторические результаты: [../docs/mixed-build.md](../docs/mixed-build.md).
-Роли каталогов и правила сохранения: [карта проекта](../../PROJECT_LAYOUT.md).
-Этот baseline сохраняется для сравнения; пометка «исторический» не означает
-разрешение удалить его.
+Historical results: [../docs/mixed-build.md](../docs/mixed-build.md).
+Directory roles and retention rules: [project layout](../../PROJECT_LAYOUT.md).
+This baseline is preserved for comparison; the "historical" label does not mean
+permission to delete it.

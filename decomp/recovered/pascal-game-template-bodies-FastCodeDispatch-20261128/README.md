@@ -1,7 +1,7 @@
-# Таблица выбора реализаций FastCode
+# FastCode Implementation Dispatch Table
 
-Инициализация `_Unit29` выбирает по классу процессора 14 реализаций RTL. В `FastCodeDispatchInit.pas` каждая ветвь задаёт те же указатели из `GCFastCodeDispatchInit.pas`, после чего штатные привязанные процедуры устанавливают выбранные реализации системных точек входа. Слоты и значения принадлежат нативному процессу, работающие объекты из них не создаются.
+The `_Unit29` initialization selects 14 RTL implementations according to CPU class. In `FastCodeDispatchInit.pas`, each branch assigns the same pointers from `GCFastCodeDispatchInit.pas`, after which the stock bound procedures install the chosen implementations at the system entry points. The slots and values belong to the native process; no live objects are instantiated from them.
 
-Точка входа инициализации `0x00417930` подтверждена таблицей запуска Delphi и картой IDR. Закрытый CFG владеет диапазоном `[0x00417930, 0x00418171)`, включая все 14 релокированных ячеек таблицы Pascal `case`. Delphi 7 генерирует тело и счётчик при свежей компиляции. `verify.py` сверяет строгий CFG, переносы и весь диапазон при replay.
+The initialization entry point `0x00417930` is confirmed by the Delphi startup table and the IDR map. The closed CFG owns the range `[0x00417930, 0x00418171)`, including all 14 relocated entries of the Pascal `case` table. Delphi 7 generates the body and counter on a fresh compilation. `verify.py` verifies the strict CFG, relocations, and the entire range during replay.
 
-Для правки выбора реализации измените ветку `case`, подтвердите совместимый с исходным слотом ABI и обновите proof. Соберите полный EXE по `decomp/README.md` и проверьте запуск в отдельном каталоге с контролируемыми ресурсами. Правка и запуск ожидаются. Нативные реализации CPU-специфичных функций и установки переходов остаются за границей этого модуля.
+To modify implementation selection, edit the `case` branch, verify an ABI compatible with the original slot, and update the proof. Build the full EXE following `decomp/README.md` and test launching in a separate directory with controlled assets. Source editing and launch testing are expected. The native CPU-specific function implementations and jump installers remain outside the boundary of this module.

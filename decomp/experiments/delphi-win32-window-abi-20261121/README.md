@@ -1,5 +1,5 @@
-# Оконные обёртки Win32 из Windows.pas
+# Win32 Window Wrappers from Windows.pas
 
-Две функции дают 172 уникальных байта исходного EXE. Probe собирает редактируемый Windows.pas с полными объявлениями CreateWindowExW и CreateWindow. Проверка различает регистровый ABI Delphi и используемые ими импорты stdcall, число снимаемых со стека байтов и восстановление управляющего слова x87.
+Two functions provide 172 unique bytes of the original EXE. The probe compiles editable `Windows.pas` with full declarations of `CreateWindowExW` and `CreateWindow`. Verification distinguishes the Delphi register ABI from the `stdcall` imports they invoke, the number of stack bytes popped, and x87 control-word restoration.
 
-Владение широким вариантом подтверждает ранее доказанный вызов из TNT. Узкий вариант привязан к фиксированному диапазону и контексту регистрации класса TApplication. Вызывающее тело использовано только как свидетельство. Полные CFG, перемещения и replay записаны в proof.json.
+Ownership of the wide variant is confirmed by a previously proven call from TNT. The narrow variant is anchored to a fixed range and the `TApplication` class-registration context; the caller body is used only as evidence. Full CFGs, relocations, and replay are recorded in `proof.json`.

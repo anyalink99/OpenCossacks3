@@ -1,32 +1,32 @@
-# Доказательство владельца GetVarDataArrayInfo
+# Ownership Proof for GetVarDataArrayInfo
 
-На базе ee186482 локальный эксперимент добавил одну приватную функцию Delphi Variants. GetVarDataArrayInfo занимает 67 байт в диапазоне [0x00420488, 0x004204CB). Независимая перекомпиляция из исходников и строгий replay воспроизвели все байты тела. В исходном прогоне по 39 DLL/MAP этот же адрес получил отказ по владению при пустом списке недоказанных операндов.
+Based on ee186482, a local experiment added one private Delphi Variants function. GetVarDataArrayInfo occupies 67 bytes in `[0x00420488, 0x004204CB)`. Independent source recompilation and strict replay reproduced all bytes of the body. In the original scan across 39 DLL/MAP pairs, this same address failed ownership with an empty list of unproven operands.
 
-## Почему очередь была пустой
+## Why the Queue Was Empty
 
-При нижней границе 48 байт сохранённый скан дал 804 записи отказов по 148 различным VA. Встреча одного адреса в нескольких DLL даёт несколько записей. В таблице сгруппирована первая зарегистрированная причина в каждой пробе. Один адрес попадает в две группы.
+With a 48-byte floor, the saved scan produced 804 rejection records across 148 distinct VAs. Encountering the same address in multiple DLLs creates multiple records. The table groups by the first recorded reason in each probe; one address appears in two groups.
 
-| Причина | Записи | Различные VA |
+| Reason | Records | Distinct VAs |
 |---|---:|---:|
-| Проверка потока управления остановилась | 428 | 57 |
-| MAP не привязал строки к одной полной Pascal-декларации | 154 | 39 |
-| Не доказаны нативный вход или полный интервал | 31 | 27 |
-| Реализация содержит ASM или external | 101 | 15 |
-| Разошлись размер тела или владение интервалом | 75 | 8 |
-| Несовместимое или повторное соответствие операнда | 15 | 3 |
+| Control-flow verification stopped | 428 | 57 |
+| MAP did not bind lines to a single full Pascal declaration | 154 | 39 |
+| Native entry or full interval not proven | 31 | 27 |
+| Implementation contains ASM or external | 101 | 15 |
+| Body size or interval ownership diverged | 75 | 8 |
+| Incompatible or duplicate operand binding | 15 | 3 |
 
-В первой группе 352 пробы на 37 адресах остановились на обращении к сегменту или обработке исключений. Расширенные профили сканера требуют однозначного имени и независимой границы. У переименованного unit C3StockVariants имя в MAP может отличаться от Variants в IDR. В группе владения 20 разных VA подходят по форме одному деструктору TSynEditMarkList.Destroy. Назначить один адрес по этому совпадению нельзя. [Полная статистика и SHA-256 входного отчёта](scan-summary.json).
+In the first group, 352 probes at 37 addresses stopped on segment access or exception handling. Extended scanner profiles require an unambiguous name and an independent boundary. For the renamed `C3StockVariants` unit, the MAP name can differ from `Variants` in IDR. In the ownership group, 20 different VAs match the shape of a single destructor `TSynEditMarkList.Destroy`, so no single address can be assigned from that match alone. [Full statistics and input report SHA-256](scan-summary.json).
 
-## Как установили владельца
+## How Ownership Was Established
 
-Редактируемая C3StockVariants.pas совпадает с Variants.pas из снимка Delphi 7 за исключением заголовка unit. Новый DPR удерживает в DLL обе перегрузки VarIsArray. Карта IDR независимо связывает имя Variants.VarIsArray с двумя нативными входами. Строки MAP, параметр AResolveByRef и полный граф определяют перегрузку длиной 38 байт. В её теле сверены все неадресные байты и роли всех операндов. Вызову на строке 4411 соответствует инструкция по адресу 0x004204E1. Её цель 0x00420488. В DLL на том же смещении вызывается именованная GetVarDataArrayInfo.
+Editable `C3StockVariants.pas` matches `Variants.pas` from the Delphi 7 snapshot except for the unit header. A new DPR retains both `VarIsArray` overloads in the DLL. The IDR map independently links `Variants.VarIsArray` to two native entries. MAP lines, the `AResolveByRef` parameter, and the full CFG identify the 38-byte overload. All non-address bytes and operand roles in its body are verified. The call on line 4411 corresponds to the instruction at `0x004204E1`, whose target is `0x00420488`. At the same offset in the DLL, the named `GetVarDataArrayInfo` is called.
 
-Для самой функции проверены исходная декларация, строки MAP, нативная граница, отсутствие пересечений с ранее принятыми телами, полный достижимый CFG, размеры инструкций, адресные операнды и точный replay. Обе стороны содержат рекурсивный вызов. Сигнатура принимает TVarData и два выходных параметра, возвращает Boolean. По флагам типа функция извлекает ссылку на массив или снимает один уровень ссылки на Variant. Владение массивом остаётся у вызывающей стороны. [Полные доказательства и адреса обеих сборок](proof.json).
+For the function itself, the source declaration, MAP lines, native boundary, absence of overlaps with previously accepted bodies, full reachable CFG, instruction lengths, address operands, and exact replay are verified. Both sides contain a recursive call. The signature takes `TVarData` and two out parameters and returns `Boolean`. Based on type flags, it extracts the array pointer or dereferences one level of Variant reference. Array ownership remains with the caller. [Full proofs and addresses of both builds](proof.json).
 
-У второго VA 0x00419C3C прошли сравнение сразу две функции Increment размером 91 байт. Одна вложена в VarArrayClear, вторая в VarArrayCopyForEach. Новый MAP показывает вызов внутри VarArrayCopyForEach на строке 889, однако смещение вызова в DLL равно 421, в EXE — 442. Нативный владелец имеет размер 479 байт, верхняя граница MAP отстоит от скомпилированного входа на 460 байт. Для зачёта этого варианта остаётся независимо подтвердить соответствующий участок цикла и layout родительского кадра, передаваемого вложенной функции. В ledger учтена только GetVarDataArrayInfo.
+At the second VA `0x00419C3C`, two 91-byte `Increment` functions passed comparison simultaneously: one nested in `VarArrayClear`, the other in `VarArrayCopyForEach`. The new MAP shows a call inside `VarArrayCopyForEach` at line 889, but the call offset is 421 in the DLL versus 442 in the EXE. The native owner is 479 bytes, while the upper MAP bound is 460 bytes from the compiled entry. Crediting that variant still requires independently confirming the corresponding loop region and the parent frame layout passed to the nested function. Only `GetVarDataArrayInfo` is credited in the ledger.
 
-## Проверка и границы результата
+## Verification and Scope Limits
 
-В настроенном клоне под действующим claim команда `python decomp/experiments/variants-array-info-owner-20261121/verify.py` собирает новую DLL и MAP из исходников, вновь проверяет обе пробы и сравнивает доказанный слой с манифестом. Сводку по исходному скану воспроизводит `summarize_scan.py ПУТЬ_К_ОТЧЁТУ`. [Проверка изменения ledger и preflight](acceptance.json).
+In a configured clone under an active claim, `python decomp/experiments/variants-array-info-owner-20261121/verify.py` builds a fresh DLL and MAP from source, re-verifies both probes, and checks the proven layer against the manifest. `summarize_scan.py PATH_TO_REPORT` reproduces the original scan summary. [Ledger diff and preflight check](acceptance.json).
 
-Установленный слой ссылается на редактируемый исходник в decomp/recovered/pascal-variant-source-probe-20261121. Изменение логики затрагивает Variant ABI, типы и косвенные ссылки. Для такой правки требуются новый proof, сборка полного EXE штатной командой и проверка поведения на массивах по значению и по ссылке. Проверены статические доказательства для неизменённого поведения. Source-edit, полный EXE и выполнение в игре остаются pending. Публикация и интеграция в main находятся за пределами изолированного эксперимента.
+The installed layer points to editable source in `decomp/recovered/pascal-variant-source-probe-20261121`. Logic edits touch the Variant ABI, types, and indirect references; such edits require a new proof, a full EXE build with the standard command, and behavior testing on by-value and by-reference arrays. Static proofs for unmodified behavior are verified; source-edit, full EXE, and in-game execution remain pending. Publication and integration into `main` are outside this isolated experiment.

@@ -1,12 +1,12 @@
-# Записи линкера для общих процедур игры и редактора
+# Linker Entries for Procedures Shared by Game and Editor
 
-В этой партии 5 352 слова HIGHLOW, или 10 704 байта каталога PE. Для каждой записи в declarations.json указаны функция, смещение инструкции и четырёхбайтового поля, способ адресации и секция назначения. Соответствующий машинный код остаётся отдельным объектом восстановления.
+This batch covers 5,352 `HIGHLOW` words, or 10,704 bytes of the PE relocation directory. For each entry, `declarations.json` records the function, instruction offset, four-byte field offset, addressing mode, and target section. The corresponding machine code remains a separate recovery item.
 
-В игре и редакторе 1 098 сопоставленных процедур имеют разные привязки адресов. Верификатор декодирует оба тела с начала до заявленной границы. Сравниваются инструкции, размеры, регистры и все байты за пределами проверенных полей компоновки. Смещения внутренних ветвлений совпадают. Для учитываемого поля проверяются достижимость от входа в обоих образах, точный тип операнда, различие его значений, совпадение назначения секции и HIGHLOW у независимого редактора. Исходная таблица релокаций игры подтверждает размещение уже выведенных деклараций.
+Across the game and editor, 1,098 matched procedures have different address bindings. The verifier decodes both bodies from entry to the declared boundary, comparing instructions, sizes, registers, and all bytes outside the verified link fields. Internal branch offsets match. For each credited field, reachability from entry in both images, exact operand type, differing values, matching target section, and a `HIGHLOW` record in the independent editor are verified. The original game relocation table confirms placement of the derived declarations.
 
-NASM строит слово по формуле PE32 из адреса процедуры и смещения поля в инструкции. Отдельная проверка инвертирует все выбранные байты шаблона и пересобирает их секцию. Для воспроизведения проверки на исходном editor.exe укажите путь через COSSACKS_EDITOR_EXE либо передайте аргумент командной строки.
+NASM computes each word using the PE32 formula from the procedure address and field offset within the instruction. A separate check inverts all selected template bytes and rebuilds their section. To reproduce verification against the original `editor.exe`, pass the path via `COSSACKS_EDITOR_EXE` or as a command-line argument.
 
     python decomp/experiments/editor-operand-relocations-20261126/witness.py --editor PATH_TO_EDITOR_EXE
     python decomp/experiments/editor-operand-relocations-20261126/verify.py
 
-Перемещение процедуры или изменение расположения поля требует повторного расчёта декларации, положения записи в блоке и проверки полного EXE. Редактор используется как независимое свидетельство при перепроверке. Обычная смешанная сборка читает созданный NASM. Проверка изменённой игры ожидается.
+Moving a procedure or shifting a field requires recomputing the declaration, its entry position within the block, and verifying the full EXE. The editor serves as an independent witness during re-verification. The standard mixed build reads the generated NASM. Testing a modified game remains pending.

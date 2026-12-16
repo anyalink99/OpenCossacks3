@@ -1,7 +1,7 @@
-# Элементы управления и события Delphi VCL
+# Delphi VCL Controls and Events
 
-В локальную сборку включены 47 тел Delphi 7, 5 301 уникальный байт. Общий носитель VCL142 компилирует отрисовку меток, кнопок и списков, изменение строк и полос прокрутки, маски ввода, ресурсы изображений, события приложения, обработку справки и смежные оконные методы. [Полный перечень](forecast.json)
+47 Delphi 7 bodies totaling 5,301 unique bytes are included in the local build. The shared VCL142 carrier compiles label, button, and list drawing, string and scrollbar updates, input masks, image resources, application events, help handling, and adjacent window methods. [Full list](forecast.json)
 
-Архивный отбор сопоставлял полные границы функций и разрешённые к перемещению поля. Свежая компиляция связала каждый адрес MAP со строкой реализации Pascal. Строгая проверка повторила CFG, ABI и релокации и восстановила исходные байты для каждого тела. Внешние вызовы привязаны по уникальным именам MAP/IDR или по одинаковым импортам. Владение окнами, обработчиками и ресурсами сохраняется за существующими VCL-объектами. [Доказательства](proof.json)
+Archive selection matched full function bounds and relocatable fields. Fresh compilation linked each MAP address to its Pascal implementation line. Strict verification replayed CFG, ABI, and relocations and reproduced the original bytes for every body. External calls are bound by unique MAP/IDR names or identical imports. Ownership of windows, handlers, and resources stays with existing VCL objects. [Proof](proof.json)
 
-Для проверки правки соберите [полный EXE](../../recovered/README.md) из рабочей копии и воспроизведите соответствующий сценарий в изолированном запуске. Для отрисовки, прокрутки, ввода и делегирования событий изменение должно быть наблюдаемо в соответствующем контроле или обработчике. Проверки правки исходников и GUI остаются открытыми.
+To verify an edit, build the [full EXE](../../recovered/README.md) from the working copy and reproduce the corresponding scenario in an isolated launch. For drawing, scrolling, input, and event delegation, the change must be observable in the relevant control or handler. Source-edit and GUI checks remain pending.

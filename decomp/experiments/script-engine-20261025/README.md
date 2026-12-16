@@ -1,120 +1,122 @@
-# ds* / TDS*: идентификация скриптового компилятора
+# ds* / TDS*: Script Compiler Identification
 
-Начато 25 октября, проверено 27 октября 2026. Actor: **Niotid**;
-claim `793ee733-f95f-40f3-83ec-c3e7d592b793`, ресурс `ds-engine-identification`.
-Работа не включает восстановление GLScene, занятое другим участником.
+Started October 25, verified October 27, 2026. Actor: **Niotid**;
+claim `793ee733-f95f-40f3-83ec-c3e7d592b793`, resource `ds-engine-identification`.
+This work excludes GLScene recovery, which is claimed by another contributor.
 
-**Установлен механизм: встроенный Pascal-компилятор семейства ds/TDS с backend
-x64_, генерирующим x86-код и подготавливающим буфер к исполнению. Автор,
-поставщик, исходная версия и исходники именно этого движка пока не найдены.**
-Старое раскрытие «DWS = DelphiWebScript» не подтверждено. Внутренние названия
-не позволяют автоматически объявить движок собственной разработкой GSC.
+**Mechanism established: an embedded `ds`/`TDS`-family Pascal compiler with an
+`x64_` backend generating x86 machine code and preparing an executable buffer.
+Author, vendor, original version, and upstream source of this exact engine have
+not yet been found.**
+The legacy expansion "DWS = DelphiWebScript" is not confirmed. Internal names
+alone do not warrant declaring the engine an in-house GSC creation.
 
-## Доказательства из EXE
+## Evidence from the EXE
 
-Все сведения привязаны к SHA-256
+All data is pinned to SHA-256
 `1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040`.
-`fingerprint.json` содержит 28 имён модулей, 28 классов TDS* и девять TX64*,
-родителей, размеры, VMT, адреса методов, 899 проверенных постоянных AnsiString
-в окне исследования и машинные инструкции выбранных участков.
+`fingerprint.json` records 28 unit names, 28 `TDS*` and nine `TX64*` classes,
+parents, sizes, VMTs, method addresses, 899 verified constant `AnsiString`s
+in the search window, and machine instructions for selected regions.
 
-| Слой | Нативные признаки |
+| Layer | Native indicators |
 | --- | --- |
-| Разбор языка | dsPasTokenizer, dsSyntax; TDSPasTokenizer наследует TDSTokenizer |
-| Объектная модель | dsBase, dsTypeArray, dsTypeString, dsTypeClass, dsUnit, dsProgram |
-| Компиляция | dsCompiler / TDSCompiler, dsManager / TDSManager, dsMessages |
-| Генератор | x64_Instruction, x64_Command, x64_ModRm, x64_Sib, x64_Prefixes, x64_Registers |
-| Компоновка | x64_Linker / TX64_Linker, x64_InstrStream / TX64_InstrStream |
-| Интеграция | TDSList наследует TPersistentObjectList из уже исследуемого persistence-слоя |
+| Parsing | `dsPasTokenizer`, `dsSyntax`; `TDSPasTokenizer` inherits `TDSTokenizer` |
+| Object model | `dsBase`, `dsTypeArray`, `dsTypeString`, `dsTypeClass`, `dsUnit`, `dsProgram` |
+| Compilation | `dsCompiler` / `TDSCompiler`, `dsManager` / `TDSManager`, `dsMessages` |
+| Code generation | `x64_Instruction`, `x64_Command`, `x64_ModRm`, `x64_Sib`, `x64_Prefixes`, `x64_Registers` |
+| Linking | `x64_Linker` / `TX64_Linker`, `x64_InstrStream` / `TX64_InstrStream` |
+| Integration | `TDSList` inherits `TPersistentObjectList` from the persistence layer under study |
 
-В таблице ключевых слов есть `args`, `global`, `debug`, `packed`, `record`,
-`class`, `constructor` и `destructor`. Идентификатор `x64 Compiler` находится
-по VA `0052F5E4`. Его возвращает метод VMT TDSCompiler +1C (`0052F5C8`).
-Это внутреннее имя, не строка авторства или версии. Префикс x64_ не устанавливает
-64-битную целевую архитектуру: EXE — PE32/IA-32, в просмотренных описаниях
-инструкций фигурируют gr_8/gr_16/gr_32 и x87.
+The keyword table includes `args`, `global`, `debug`, `packed`, `record`,
+`class`, `constructor`, and `destructor`. Identifier `x64 Compiler` resides
+at VA `0052F5E4`, returned by `TDSCompiler` VMT `+1C` (`0052F5C8`).
+This is an internal name, not an authorship or version string. Prefix `x64_` does
+not imply a 64-bit target architecture: the EXE is PE32/IA-32, and inspected
+instruction descriptions use `gr_8`/`gr_16`/`gr_32` and x87.
 
-Связанный путь, проверенный по непосредственным CALL в машинном коде:
+Connected path verified via direct `CALL` instructions in machine code:
 
-| Native VA | Наблюдаемая роль и связи |
+| Native VA | Observed role and links |
 | --- | --- |
-| 00534F30 | Метод TDSManager VMT +4C создаёт Pascal-токенизатор и TDSCompiler; вызывает 005301BC |
-| 005301BC | Завершение компиляции вызывает 0052E7BC, с отдельными сообщениями об ошибках компоновки |
-| 0052E7BC | Создаёт TX64_InstrStream через 0052D984, выполняет проходы и вызывает 0052E2F0 |
-| 0052E2F0 | Кодирует команды через 0052DA48, выполняет завершающий проход 0052DE34, возвращает буфер и размер |
-| 0051F8A8 | Установщик буфера, TDSProgram VMT +54; вызывает 0051F140 и 0051F148 |
-| 0051F140 | Возвращает 0x40, PAGE_EXECUTE_READWRITE |
-| 0051F148 | GetCurrentProcess → FlushInstructionCache → VirtualProtect для переданного буфера |
+| 00534F30 | `TDSManager` VMT `+4C` creates Pascal tokenizer and `TDSCompiler`; calls `005301BC` |
+| 005301BC | Finalizes compilation, calls `0052E7BC` with distinct linker error messages |
+| 0052E7BC | Creates `TX64_InstrStream` via `0052D984`, runs passes, calls `0052E2F0` |
+| 0052E2F0 | Encodes instructions via `0052DA48`, runs finalization pass `0052DE34`, returns buffer and size |
+| 0051F8A8 | Buffer installer, `TDSProgram` VMT `+54`; calls `0051F140` and `0051F148` |
+| 0051F140 | Returns `0x40`, `PAGE_EXECUTE_READWRITE` |
+| 0051F148 | `GetCurrentProcess` → `FlushInstructionCache` → `VirtualProtect` on the supplied buffer |
 
-Названия ролей — исследовательские описания, а не восстановленные исходные имена
-всех методов. Ghidra-сигнатуры и отдельные ошибочные имена RTL-функций не являются
-доказательством ABI. `verify.py` заново проверяет **13 связей CALL**, VMT-слот,
-импорты Win32, защиту 0x40, хеши входов и весь сохранённый fingerprint.
+Role labels are analytical descriptions, not recovered original method names.
+Ghidra signatures and occasional misnamed RTL functions are not ABI proof.
+`verify.py` re-verifies **13 `CALL` links**, the VMT slot, Win32 imports,
+`0x40` protection, input hashes, and the entire saved fingerprint.
 
-Установщик сохраняет указатель на буфер в +4C, размер в +5C, прежнюю защиту
-в +54 и флаг в +58. Это наблюдения для дальнейшего анализа владения, **не готовый
-SDK для вызовов или owning-record**. Программа владения буфером и контракты
-вызова с параметрами ещё не восстановлены.
+The installer stores buffer pointer at `+4C`, size at `+5C`, prior protection
+at `+54`, and flag at `+58`. These are observations for future ownership analysis,
+**not a ready call SDK or owning record**. Buffer-ownership lifecycle and
+parameterized call contracts are not yet recovered.
 
-Нативы EvaluateCode (`006C4A0C`) и внутренняя обёртка TXDMScript рассматриваются
-отдельно от ядра. Исторические имена/комментарии «DWS-native» в Ghidra не
-подтверждают происхождение библиотеки. Сырые RPC-ответы сохранены в `rpc/`.
-Декомпиляция адреса внутри функции может вернуть её содержащий вход — смотреть
-`result.address`, а не только имя файла результата.
+Native `EvaluateCode` (`006C4A0C`) and internal wrapper `TXDMScript` are studied
+separately from the core. Historical "DWS-native" names/comments in Ghidra do not
+establish library provenance. Raw RPC replies are archived in `rpc/`.
+Decompiling an address inside a function may return its enclosing entry—check
+`result.address`, not just the output filename.
 
-## Поиск и сравнение исходников
+## Source Search and Comparison
 
-Сравнены закреплённые исходные архивы; SHA/commit, происхождение и лицензии
-перечислены в `candidates.lock.json`. `candidate-comparison.json` хранит SHA
-каждого просмотренного Pascal/include-файла.
+Pinned source archives were compared; SHAs/commits, provenance, and licenses are
+listed in `candidates.lock.json`. `candidate-comparison.json` stores the SHA of
+every inspected Pascal/include file.
 
-| Кандидат | Pascal/include-файлов | Имен классов | Имен модулей | Совпадения с 37 классами / 28 модулями игры |
+| Candidate | Pascal/include files | Class names | Unit names | Matches against game's 37 classes / 28 units |
 | --- | ---: | ---: | ---: | --- |
-| DScript/CryScript, commit 80db6f1, 2013 | 13 | 28 | 13 | 0 / 0 |
-| RemObjects Pascal Script, commit f94aa66, 2026 | 108 | 298 | 84 | 0 / 0 |
-| DelphiWebScript II 2.0, 7 сентября 2003 | 143 | 646 | 134 | 0 / 0 |
+| DScript/CryScript, commit `80db6f1`, 2013 | 13 | 28 | 13 | 0 / 0 |
+| RemObjects Pascal Script, commit `f94aa66`, 2026 | 108 | 298 | 84 | 0 / 0 |
+| DelphiWebScript II 2.0, September 7, 2003 | 143 | 646 | 134 | 0 / 0 |
 
-В этих архивах также не найдены восемь редких маркеров движка. Это лексическое
-сравнение, включая комментарии и forward-декларации; оно не исключает сильно
-переделанного предка или переименования всего API. Современный RemObjects
-snapshot не заменяет поиск исторических выпусков. Для DWS II уже сохранена
-[проба D7](../library-survey-20261016/README.md): 1 037 связанных символов,
-только шаблонные совпадения тел размером 1–10 байт.
+None of the engine's eight rare markers appeared in these archives either. This is
+a lexical comparison including comments and forward declarations; it does not rule
+out a heavily reworked ancestor or full API rename. A modern RemObjects snapshot
+does not replace checking historical releases. A [D7 probe](../library-survey-20261016/README.md)
+is already archived for DWS II: 1,037 linked symbols, only boilerplate 1–10-byte matches.
 
-**Проверена также официальная демоверсия Dream Scripter.** Архивная страница
-самого Dream Company описывает нативную компиляцию и поставку исходников
-зарегистрированным пользователям. 25 октября следующие страницы дали HTTP 429.
-После многодневной паузы 27 октября страница загрузок стала доступна; скачан
-scrdemo.zip из снимка 19 сентября 2000 года. Полные исходники реализации не получены.
+**The official Dream Scripter demo was also checked.** Dream Company's archived
+page describes native compilation and shipping source to registered users. On
+October 25, follow-up pages returned HTTP 429; after a multi-day pause on
+October 27, the download page became reachable and `scrdemo.zip` was fetched
+from a September 19, 2000 snapshot. Full implementation sources were not obtained.
 
-ScrDemo.exe упакован UPX 0.94. Отсутствие имён в упакованном EXE не использовалось
-как отрицательное доказательство. Официальным UPX 4.2.4 получен распакованный
-PE32 без запуска демоверсии. Хеши архива, обоих EXE и инструмента закреплены в
-`inspect_dream.py` / `dream-demo.json`; это записанные при загрузке SHA, не заявление
-о проверке отдельной цифровой подписи инструмента.
+`ScrDemo.exe` is packed with UPX 0.94. Absence of names in the packed EXE was not
+used as negative evidence. Official UPX 4.2.4 unpacked the PE32 without running
+the demo. Hashes of the archive, both EXEs, and tool are pinned in
+`inspect_dream.py` / `dream-demo.json`; these are download-time SHAs, not a claim
+of verifying a separate digital signature on the tool.
 
-Независимый сканер VMT распознал 740 классов демо; он также сверил все 37 классов
-исследуемого игрового семейства с прежним metadata parser. В демо есть TDCScripter,
-THalCompiler и TExprParser, но не редкие имена ядра игры. Общее имя только одно:
+An independent VMT scanner recognized 740 demo classes and cross-checked all 37
+game classes against the earlier metadata parser. The demo contains `TDCScripter`,
+`THalCompiler`, and `TExprParser`, but none of the game's rare core names. Only
+one name overlaps:
 
-| Класс | Dream Scripter demo | Cossacks |
+| Class | Dream Scripter demo | Cossacks |
 | --- | --- | --- |
-| TDSUnit | 40 байт, родитель TObject | 56 байт, родитель TDSTypeBase |
+| `TDSUnit` | 40 bytes, parent `TObject` | 56 bytes, parent `TDSTypeBase` |
 
-Это **не прямое совпадение проверенного дистрибутива**. Происхождение от иной
-версии или сильно переработанного Dream Scripter всё ещё не исключено.
-Исторический paxScript по объявлению автора описан как интерпретатор;
-его исходная реализация в этом исследовании не сравнивалась.
+This is **not a direct match to the tested distribution**. Descent from another
+version or a heavily modified Dream Scripter remains unexcluded. Historical
+`paxScript` was announced by its author as an interpreter; its source
+implementation was not compared in this study.
 
-Поиск по редким именам, сообщениям об ошибках и источникам зафиксирован в
-`source-search.json`, включая ограничения GitHub metadata search, Sourcegraph,
-первоначальный HTTP 429 grep.app/Wayback и недоступность первичного обсуждения DOU. Отрицательная
-выдача не доказывает, что исходников не существует. Наш almanac и его опубликованные
-копии исключены из независимых подтверждений: они повторяют прежнее утверждение DWS.
+Searches for rare names, error messages, and sources are logged in
+`source-search.json`, including GitHub metadata-search limits, Sourcegraph,
+initial HTTP 429 from grep.app/Wayback, and unavailability of the original DOU
+thread. Negative search results do not prove sources do not exist. Our own
+almanac and its published copies are excluded as independent corroboration since
+they repeat the old DWS claim.
 
-## Проверить или повторить
+## Verification and Reproduction
 
-Из корня собственного настроенного checkout, через актуальный shared claim:
+From the root of a configured checkout, under an active shared claim:
 
 ```powershell
 python tools/recovery.py run --claim YOUR_CLAIM -- python decomp/experiments/script-engine-20261025/verify.py
@@ -124,52 +126,52 @@ python tools/recovery.py run --claim YOUR_CLAIM -- python decomp/experiments/scr
 python tools/recovery.py run --claim YOUR_CLAIM -- python decomp/experiments/script-engine-20261025/verify.py --archives .local/source-lookup --dream-directory .local/source-lookup
 ```
 
-Первая команда не требует Ghidra или сети: она проверяет свежие байты EXE/метаданные,
-сохранённый отчёт источников и его связь с lockfile; дополнительно независимо
-разбирает VMT всех 37 игровых классов. Она **не перечитывает исходные архивы**,
-если нет `--archives`, и **не перечитывает демо**, если нет `--dream-directory`.
-Остальные команды позволяют повторить сравнения на самих входах. inspect_dream
-может загрузить закреплённый UPX, распаковать только архивное демо и сверить его;
-демоверсия не запускается, инструменты и бинарники остаются в ignored .local.
-`collect.py fingerprint` намеренно перегенерирует fingerprint для исследователя;
-`collect.py verify` только сравнивает. Для RPC использовать конфигурацию своего
-окружения и установленный pinned ghidra-rpc через uv run --frozen, например:
+The first command requires neither Ghidra nor network: it checks fresh EXE
+bytes/metadata, the saved source report and its link to the lockfile, and
+independently parses VMTs of all 37 game classes. It **does not re-read source
+archives** without `--archives` and **does not re-read the demo** without
+`--dream-directory`. The remaining commands reproduce comparisons on raw inputs.
+`inspect_dream` can fetch pinned UPX, unpack only the archived demo, and verify
+it without running the demo; tools and binaries stay in gitignored `.local`.
+`collect.py fingerprint` intentionally regenerates the fingerprint for research;
+`collect.py verify` only compares. For RPC, use your environment config and
+pinned `ghidra-rpc` via `uv run --frozen`, e.g.:
 
 ```powershell
 python tools/recovery.py run --claim YOUR_CLAIM -- python decomp/experiments/script-engine-20261025/collect.py rpc --config .local/recovery-config.json --label manager -- decompile cossacks.exe 0x534F30 --timeout 30
 ```
 
-У используемой исследовательской базы отсутствует функция 0051F8A8, хотя её
-вход подтверждается VMT. Использованы read-bytes и независимое дизассемблирование
-Capstone без изменения Ghidra. Этот вход и помощники 0051F140/0051F148 отсутствуют
-в закреплённом индексе; они показаны как ограниченные участки анализа, не как
-принятые функции. Артефакт не утверждает полноту индекса или владения всем окном.
-После паузы 27 октября ещё два RPC-запроса получили `Available: []` — в сессии
-не было загруженного binary. Это сохранено как ошибка окружения; результаты этих
-запросов не использованы для выводов. Офлайн-проверка читает закреплённый EXE
-и не зависит от состояния Ghidra. Автоматический повторный анализ не запускался.
+The research database lacked function `0051F8A8` despite VMT entry confirmation;
+`read-bytes` and independent Capstone disassembly were used without modifying
+Ghidra. That entry and helpers `0051F140`/`0051F148` are absent from the pinned
+index and are presented as bounded analysis spans rather than accepted functions.
+This artifact does not claim index completeness or ownership of the entire window.
+After the October 27 pause, two more RPC queries returned `Available: []` (no
+loaded binary in session); archived as an environment error and excluded from
+conclusions. Offline verification reads the pinned EXE and does not depend on
+Ghidra state. Automatic re-analysis was not triggered.
 
-## Граница результата и дальнейшие действия
+## Scope Boundary and Next Steps
 
-Добавлено **0 байт восстановленных исходников**. Accepted ledger, fixed index,
-recovered/project.json и игровой EXE не менялись. Игра не запускалась: проверена
-генерация и подготовка нативного кода статическим анализом, а не поведение конкретного
-скомпилированного скрипта. Сторонние архивы остаются в ignored .local.
+Added **0 bytes of recovered source**. The accepted ledger, fixed index,
+`recovered/project.json`, and game EXE were unchanged. The game was not launched:
+native code generation and preparation were verified statically, not runtime
+execution of a compiled script. Third-party archives stay in gitignored `.local`.
 
-Следующий поиск должен опираться на `dsPasTokenizer` + `x64_Linker`, специфические
-мнемоники и диагностику, а не только имя DWS. Для дальнейшей проверки Dream Scripter
-нужны другие исторические версии или доступные исходники: одно демо 2000 года
-не совпало напрямую. Если
-подходящий архив появится, `compare_candidates.py` даёт воспроизводимый первый фильтр;
-затем нужны нетривиальные полные тела, типы/ABI и связанные константы.
-Если происхождение не установится, самостоятельное восстановление следует начинать
-с ограниченного токенизатора/диагностики и контрактов TDSManager, а не с подмены ядра
-современным DWScript. Новый source recovery требует отдельного claim на VA.
+Future searches should focus on `dsPasTokenizer` + `x64_Linker`, specific
+mnemonics, and diagnostics rather than the DWS label alone. Further Dream
+Scripter verification requires other historical versions or accessible sources,
+as the single 2000 demo did not directly match. If a candidate archive surfaces,
+`compare_candidates.py` provides a reproducible first filter, after which
+non-trivial full bodies, types/ABI, and linked constants are needed. If lineage
+remains unknown, independent recovery should start with bounded
+tokenizer/diagnostics and `TDSManager` contracts rather than replacing the core
+with modern DWScript. Any new source recovery requires a separate VA claim.
 
-Первичные источники: [DWS II](https://sourceforge.net/projects/dws/files/DWSII%20-%20Stable/V%202.0/),
+Primary sources: [DWS II](https://sourceforge.net/projects/dws/files/DWSII%20-%20Stable/V%202.0/),
 [DScript mirror](https://github.com/adem0x/dscript),
-[оригинальные метаданные Google Code](https://storage.googleapis.com/google-code-archive/v2/code.google.com/dscript/project.json),
+[original Google Code metadata](https://storage.googleapis.com/google-code-archive/v2/code.google.com/dscript/project.json),
 [RemObjects source](https://github.com/remobjects/pascalscript),
-[Dream Company, архив 2001](https://web.archive.org/web/20010410024220id_/http://dream-com.com/scripter.html),
-[официальная демоверсия, архив 2000](https://web.archive.org/web/20000919052058id_/http://www.dream-com.com/Download/demos/scrdemo.zip),
-[объявление автора paxScript](https://groups.google.com/g/borland.public.delphi.thirdpartytools.general/c/97lwBgZjPjE).
+[Dream Company, 2001 archive](https://web.archive.org/web/20010410024220id_/http://dream-com.com/scripter.html),
+[official demo, 2000 archive](https://web.archive.org/web/20000919052058id_/http://www.dream-com.com/Download/demos/scrdemo.zip),
+[paxScript author announcement](https://groups.google.com/g/borland.public.delphi.thirdpartytools.general/c/97lwBgZjPjE).

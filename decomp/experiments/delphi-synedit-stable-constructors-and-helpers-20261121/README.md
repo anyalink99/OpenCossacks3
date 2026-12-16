@@ -1,5 +1,5 @@
-# Конструкторы, изображения и таблицы клавиш SynEdit
+# SynEdit Constructors, Images, and Key Tables
 
-Семь тел дают 1 532 уникальных байта EXE. Свежий стенд использует отдельную копию SynEditHighlighter с отключённой оптимизацией внутри LoadNewStyle. Эта процедура давала различную раскладку соседних тел при равном исходнике. Пакет восстанавливает LoadOldStyle и соседние реализации. Владельцев подтверждают установленные вызовы, виртуальные слоты и типизированный конструктор изображений.
+Seven bodies contribute 1,532 unique EXE bytes. The fresh harness uses a separate copy of `SynEditHighlighter` with optimization disabled inside `LoadNewStyle`, which otherwise produced differing layouts in adjacent bodies from identical source. The batch recovers `LoadOldStyle` and neighboring implementations. Owners are confirmed by installed calls, virtual slots, and the typed image constructor.
 
-Проверка повторяет Delphi 7, MAP, ABI, полный CFG и точный replay. Проверки изменения исходника и поведения остаются открытыми.
+Verification replays Delphi 7, MAP, ABI, full CFG, and exact replay. Source-edit and behavior tests remain open.

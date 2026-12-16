@@ -1,0 +1,451 @@
+# Modding Guide for `c3patch` (Archived)
+
+Developer reference for the legacy `c3patch` plugin platform.
+
+## Table of Contents
+
+0. [Overview](#0-overview)
+1. [Quick Start](#1-quick-start--new-plugin-in-5-minutes)
+2. [Plugin Contract](#2-plugin-contract)
+3. [Schema (Self-Describing Settings)](#3-schema-self-describing-settings)
+4. [HostApi](#4-hostapi--what-a-plugin-receives)
+5. [DWS-Evaluated Scripts](#5-dws-evaluated-scripts)
+6. [Debug Rendering](#6-debug-rendering-text-and-lines-in-world-space)
+7. [Common Patterns and Gotchas](#7-common-patterns-and-gotchas)
+8. [Troubleshooting](#8-troubleshooting)
+9. [Dev Tools](#9-dev-tools)
+10. [Distribution](#10-distribution)
+11. [Scripts vs Plugins](#11-scripts-vs-plugins)
+12. [Hot-Reload and Debug Mode](#12-hot-reload-and-debug-mode-dev-workflow)
+
+---
+
+## 0. Overview
+
+**Platform** — a DLL injector and host (`c3patch.dll`) for Cossacks 3 that:
+- loads multiple plugins from one host DLL;
+- makes each plugin self-describing via a schema so INI defaults and GUI controls are generated automatically;
+- catches known engine bugs (Access Violations in `cossacks.exe` and GPU drivers) via a Vectored Exception Handler so error popups do not appear;
+- supports plugin hot-reload without restarting the game;
+- exits cleanly before `Halt -> FastMM -> ExitProcess` (avoiding `FreeMem` warnings);
+- provides 4 intra-mod communication mechanisms: hotkeys, built-in events (`on_tick`/`on_match_start`/etc.), pub/sub messaging, and `HostApi` (unit iteration, config IO, logging).
+
+**GUI** (`c3patch_gui.exe`) — Win32 + DX11 + ImGui:
+- auto-injects `c3patch.dll` when a `cossacks.exe` PID appears;
+- 4 tabs: Plugins (schema-driven UI), Log (live tail with highlighting), Actions (inject / open log / open INI), Scripts (inline DWS Pascal editor);
+- does not lock plugin DLLs (deep-copies schema and calls `FreeLibrary`).
+
+**10 stock plugins** (can be disabled, replaced, or extended):
+
+| Plugin | Behavior |
+|---|---|
+| `game_settings` | Overrides lobby settings: peacetime, FOW, starting resources, unit limit, starting units |
+| `balance_tweaks` | Multipliers for HP, damage, attack speed, vision, cost, build time |
+| `cheats` | Unlocks `gProfile.bCheat*` flags (switch player, peace mode, no-fog, etc.) |
+| `hp_bars` | HP bars above units (`DebugDrawLine`) |
+| `unit_groups` | N / DPS / HP labels above groups of same-type units |
+| `resource_chunks` | N/M (current/max peasants) labels above mines, trees, and stone deposits |
+| `trade` | Removes the ally filter on the "Send resources" dialog (GUI hook via DWS eval) |
+| `range_circles` | Terrain-conforming attack-range circle around selected units |
+| `cadencer_cap` | Clamps cadencer `max_step` to damp dt spikes (alt-tab / slow PC), reducing desyncs |
+| `pause_on_alttab` | Alt-tab triggers the engine's synchronized MP pause (`WritePause`) with zero desync |
+
+**Distribution**: `build_all.bat` stages loader + host + GUI + plugins + INI into `dist/`.
+
+**Not implemented (historical roadmap):**
+- Engine-event subscriptions via native hooks (`OnUnitDied`/`OnDamageDealt` — only built-in tick/match/second exist).
+- Multiplayer mod sync (rated-safe mode, fingerprint exchange).
+- Auto-update mechanism.
+- Installer (NSIS/Inno).
+- Plugin marketplace.
+
+---
+
+## 1. Quick Start — New Plugin in 5 Minutes
+
+```bat
+cd <repo>\archive\legacy\pre-source-experiments\runtime-patches\dev
+gen_plugin.bat my_plugin
+```
+
+Creates:
+```text
+plugins\my_plugin\
+   build.bat
+   my_plugin.cpp     <-- skeleton with c3plugin_* exports + schema
+```
+
+Next steps:
+1. **Edit** `my_plugin.cpp` — implement `read_cfg()`, `build_apply()` (DWS Pascal), and extend `FIELDS[]`.
+2. **Build**: run `plugins\my_plugin\build.bat` to produce `my_plugin.dll`.
+3. **Install**: add `plugins/my_plugin.dll` to `[loader] plugins=` in `c3patch.ini` (or copy the `.dll` into `dist/plugins/` and re-scan in `c3patch_gui.exe`).
+4. **Test**: launch Cossacks 3 alongside `c3patch_gui.exe`. The host/GUI automatically seeds `[my_plugin]` in the INI with defaults from your schema.
+
+## 2. Plugin Contract
+
+Each plugin DLL exports 5 C functions (see `shared/c3_plugin.h`):
+
+```cpp
+extern "C" {
+    __declspec(dllexport) const c3::PluginManifest *c3plugin_manifest(void);
+    __declspec(dllexport) const c3::PluginSchema   *c3plugin_get_schema(void);
+    __declspec(dllexport) void c3plugin_init(const c3::HostApi *api);
+    __declspec(dllexport) void c3plugin_tick(void);
+    __declspec(dllexport) void c3plugin_shutdown(void);
+}
+```
+
+- **manifest** — name, version, `interval_ms` (how often the host calls `tick`), `run_in_menu` (`1` = tick in menu too, `0` = match only).
+- **get_schema** — INI field and GUI control metadata (see §3).
+- **init** — called once on load; save `api` in a global.
+- **tick** — called every `interval_ms`; poll INI, update state, evaluate DWS snippets.
+- **shutdown** — called on unload.
+
+The skeleton generated by `gen_plugin.bat` already wires all five exports.
+
+## 3. Schema (Self-Describing Settings)
+
+A schema is a static array of `PluginField`:
+
+```cpp
+static const c3::PluginField FIELDS[] = {
+    {"enabled", "Enabled", "Tooltip description",
+     c3::FT_BOOL, false,0,0,nullptr, 0,0,0, 0,0, nullptr,nullptr,nullptr},
+
+    {"threshold", "HP threshold (%)", "Alert when HP drops below this value.",
+     c3::FT_INT, false,50,0,nullptr, 0,0,0, 0,100, nullptr,nullptr,nullptr},
+
+    {"color", "Color", "",
+     c3::FT_STRING_ENUM, false,0,0,"red", 0,0,0, 0,0,
+     COLOR_LABELS, nullptr, COLOR_VALUES},
+};
+```
+
+Supported `FieldType` values:
+- `FT_BOOL` — checkbox
+- `FT_INT`, `FT_FLOAT` — numeric input (`imin`/`imax`/`idef` or `fmin`/`fmax`/`fstep`/`fdef`)
+- `FT_STRING` — text input
+- `FT_INT_ENUM` — combo box with integer values (`enum_labels` + `enum_int_vals`)
+- `FT_STRING_ENUM` — combo box with string values (`enum_labels` + `enum_str_vals`)
+- `FT_PEACETIME_SPECIAL` — custom widget used by `game_settings`
+
+**How the host uses schemas:**
+- On plugin load, for each field whose key is absent from the INI, the host writes the default value while preserving existing user customizations.
+- The GUI reads the schema and renders controls automatically.
+
+Adding a field to `FIELDS` seeds the INI and renders a new GUI control without editing host or GUI code.
+
+## 4. HostApi — What a Plugin Receives
+
+Save the `api` pointer passed to `init(api)`.
+
+Base methods (`api_version = 1`):
+
+```cpp
+api->log(plugin_name, fmt, ...);      // printf-style logging to c3patch.log
+api->safe_eval(name, script);          // execute DWS Pascal code (see §5)
+api->get_project_mode();               // 0=menu, 1=editor, 2=match
+api->config_int(section, key, fallback);
+api->config_bool(...);
+api->config_float(...);
+api->config_str(section, key, fallback, out, outlen);
+api->ini_path;                         // path to c3patch.ini
+api->host_self;                        // HMODULE of c3patch.dll
+```
+
+R3 extensions (`api_version >= 2`):
+
+**Iterate game state without DWS eval** — faster than `safe_eval`, suitable for hot paths:
+
+```cpp
+int n = api->get_player_count();                  // 12
+for (int pi = 0; pi < n; pi++) {
+    int plh = api->get_player_handle(pi);
+    if (!plh) continue;
+    int cnt = api->get_unit_count(plh);
+    for (int ui = 0; ui < cnt; ui++) {
+        int hnd = api->get_unit_handle(plh, ui);
+        if (!api->get_unit_visible(hnd)) continue;
+        float x = api->get_unit_pos_x(hnd);
+        ...
+    }
+}
+```
+
+Available helpers: `get_player_count`/`handle`, `get_unit_count`/`handle`, `get_unit_pos_x`/`y`/`z`, `get_unit_visible`, `get_unit_playable`, `get_project_mode_int`. `TObj`-derived fields (`cid`/`id`/`hp`/`pl`) still use DWS eval.
+
+**Hotkey API** — register a key callback:
+
+```cpp
+void my_callback(void *user_data) {
+    g_api->log("my_plugin", "F5 pressed!\n");
+}
+
+// In init():
+int id = api->register_hotkey("my_hotkey", VK_F5,
+                               c3::HOTKEY_MOD_CTRL,  // or _NONE/_SHIFT/_ALT
+                               my_callback, nullptr);
+```
+
+Callbacks run on a separate hotkey polling thread (~40 ms latency) and should be fast. Offload heavy work via `publish("my_event", ...)` and handle it on the next tick.
+
+**Event subscriptions** — built-in events published automatically by the host:
+
+```cpp
+void on_match_start(const char *event, const void *data, int size, void *ud) {
+    g_api->log("my_plugin", "match started!\n");
+}
+
+// In init():
+api->subscribe_event("on_match_start", on_match_start, nullptr);
+```
+
+Topics: `on_tick`, `on_match_start`, `on_match_end`, `on_second`.
+
+**Cross-plugin messaging** — pub/sub over arbitrary custom topics:
+
+```cpp
+// Plugin A publishes:
+api->publish("damage_dealt", &damage_data, sizeof(damage_data));
+
+// Plugin B subscribes:
+void on_damage(const char *topic, const void *data, int size, void *ud) {
+    auto *d = (DamageData*)data;
+    // draw floating damage number...
+}
+api->subscribe_msg("damage_dealt", on_damage, nullptr);
+```
+
+## 5. DWS-Evaluated Scripts
+
+`safe_eval(name, pascal_code)` executes a Pascal snippet in the Cossacks 3 DWS script context, with access to all game script globals (`gPlayer`, `gMap`, `gObjProp`, ...) and DWS natives (see [`DWS_NATIVES.md`](DWS_NATIVES.md)).
+
+### Core Rules
+
+See `archive/pre-decomp-research/findings/meta/modding_lessons.md` for full details. Key points:
+
+- **Put all `var` declarations first** at the top of the script with no statements between them; otherwise compilation succeeds and runtime fails silently.
+- **DWS does not short-circuit** boolean `and`/`or` — `if (p<>nil) and (p^.x>0)` crashes on `nil`. Use nested `if` or separate guards.
+- **Use `TIntegerList.GetCount`**, not `.Count` (silent runtime failure otherwise).
+- **`DebugTextWrite` appends** rather than replacing — pair `DebugTextClean(id); DebugTextWrite(id, ...)` per ID, never `Clean('')` (which wipes other plugins).
+- **Y coordinate for `DebugTextWrite`** must be the actual terrain/object height rather than a fixed constant like `5`, to avoid render-cull AVs.
+
+### Script Eval Template
+
+```cpp
+void build_apply(char *out, size_t out_size) {
+    snprintf(out, out_size,
+        "DebugTextClean('myid'); "
+        "DebugTextWrite('myid', 'sans14', 'hello', 0, 5, 0, 0.05, "
+        "  1, 1, 1, 1, 1, 1); ");
+}
+
+// In tick():
+char buf[4096];
+build_apply(buf, sizeof(buf));
+g_api->safe_eval("my_plugin", buf);
+```
+
+## 6. Debug Rendering: Text and Lines in World Space
+
+See [`DWS_NATIVES.md`](DWS_NATIVES.md) §4 for the full API. Quick reference:
+
+| Need | Native |
+|---|---|
+| World-space text | `DebugTextWrite(id, 'sans14', text, x, y, z, scale, r,g,b,a, align, layout)` |
+| Line | `DebugDrawLine(name, x1,y1,z1, x2,y2,z2, r,g,b)` |
+| Wireframe box | `DebugDrawBox(name, x,y,z, size, r,g,b)` |
+| Sphere | `DebugDrawSphere(name, x,y,z, radius, slices, stacks, r,g,b)` |
+| Per-ID cleanup | `DebugTextClean(id)` / `DebugDrawClean(name)` (exact match, not prefix) |
+
+Font names: `sans10..sans21`, `serif12`. Scale `0.03..0.05` = subtitle; `1.0` = very large.
+
+## 7. Common Patterns and Gotchas
+
+### Per-Tick INI Polling
+
+```cpp
+DWORD now = GetTickCount();
+if (now - g_last_ini_check > 1500 || g_last_ini_check == 0) {
+    read_cfg();
+    g_last_ini_check = now;
+}
+```
+
+Changes to the INI take effect within ~1.5 seconds without restarting.
+
+### Active State Guard
+
+```cpp
+int mode = g_api->get_project_mode();
+bool active = (mode == 1 || mode == 2) && g_cfg.enabled;
+if (active != g_was_active) {
+    g_api->log("my_plugin", "state: %s\n", active ? "ACTIVE" : "INACTIVE");
+    g_was_active = active;
+}
+if (!active) return;
+```
+
+### Defensive Iteration
+
+```pascal
+for plInd := 0 to gc_MaxPlayerCount-1 do begin
+   var plh: Integer = GetPlayerHandleByIndex(plInd);
+   if plh = 0 then continue;
+   count := GetPlayerGameObjectsCountByHandle(plh);
+   for i := 0 to count-1 do begin
+   try
+      hnd := GetGameObjectHandleByIndex(i, plh);
+      if hnd = 0 then continue;
+      pObj := _unit_GetTObj(hnd);
+      if pObj = nil then continue;
+      if TObj(pObj).hp <= 0 then continue;
+      ...
+   except end;
+   end;
+end;
+```
+
+Always wrap inner loops in `try/except end` so a single script exception does not kill the whole evaluated tick.
+
+### Environment Objects (Trees, Stone, Fields)
+
+These are not returned by `GetPlayerGameObjectsCountByHandle`. Iterate through **`gResGrid[gx][gy]`** (160x160 cells of 4 tiles each), where the engine pre-aggregates `fResCount[restype]` and `fWorkerCount[plInd][restype]` per cell.
+
+## 8. Troubleshooting
+
+### Plugin Fails to Load
+
+Check `c3patch.log` (next to `c3patch.exe`):
+- `[host] LoadLibrary FAILED` -> invalid DLL or missing dependencies
+- `[host] plugin <name> missing exports` -> missing `c3plugin_*` exports
+- `[host]   no schema export (legacy plugin)` -> older plugin without `c3plugin_get_schema`
+
+### Plugin Loads But Nothing Happens
+
+Check the log for:
+- `[<name>] state: ACTIVE` -> ticks are running and eval is called
+- `[<name>] safe_eval: compile FAILED` -> Pascal syntax error
+- `[<name>] safe_eval: SLOW dispatch Nms` -> heavy eval; optimize
+
+If none of these appear and the script produces no effect, the snippet likely died silently in the DWS worker (check `var` ordering, short-circuit booleans, or `.GetCount`).
+
+### "Access violation at 0x..." Popup
+
+Check `archive/pre-decomp-research/engine_bugs/` for known engine AVs. If a new address appears, add it to `g_known_avs[]` in `host/host.cpp` following existing entries.
+
+### Text Does Not Render
+
+- Invalid Y coordinate (not at terrain height)
+- ID collision with another plugin (use a unique prefix)
+- Invalid font name (silently ignored)
+
+## 9. Dev Tools
+
+- **`dev/gen_plugin.bat <name>`** — scaffolds a new plugin (see §1).
+- **`build_all.bat`** — builds loader + host + GUI + all plugins and stages into `dist/` while preserving existing `dist/c3patch.ini`.
+- **Per-plugin `build.bat`** — builds a single DLL.
+- **`dev/attach.py` and `dev/inject.py`** — Python development injectors (alternatives to `c3patch_gui.exe`).
+- **`c3patch.log`** — primary diagnostic log; can be opened directly from the GUI Actions tab.
+
+## 10. Distribution
+
+1. Run `build_all.bat` (full rebuild + staging).
+2. `dist/` contents:
+   - `c3patch.exe` — console loader (legacy fallback)
+   - `c3patch_gui.exe` — main GUI launcher
+   - `c3patch.dll` — host DLL
+   - `c3patch.ini` — active config
+   - `c3patch.ini.example` — defaults template
+   - `plugins/*.dll` — plugins
+   - `README.md` — user instructions
+3. Zip `dist/` and distribute. Users extract anywhere and run `c3patch_gui.exe`, which auto-injects when Cossacks 3 starts.
+
+---
+
+## 11. Scripts vs Plugins
+
+The GUI includes a "Scripts" tab with a multiline inline DWS Pascal editor. Clicking Run writes the code to `dist/inline_script.dws`; the host picks it up on the next worker tick and runs it via `safe_eval`. Output from `Log('...')` appears in `c3patch.log` (and the Log tab).
+
+| Capability | Scripts | Plugins |
+|---|---|---|
+| Run DWS Pascal | Yes | Yes |
+| Access `gPlayer` / `gMap` / `gObjProp` | Yes | Yes |
+| Call DWS natives (`DebugTextWrite`, etc.) | Yes | Yes |
+| One-shot execution | Yes | No |
+| **Persistent state** across ticks | No (fresh eval each Run) | Yes (C++ globals) |
+| **Periodic tick** | No | Yes (`c3plugin_tick` `interval_ms`) |
+| **INI config + GUI controls** | No | Yes (via schema) |
+| **HostApi** (hotkeys/events/messaging) | No | Yes |
+| **Hot-reload** via INI flag | N/A | Yes (`_reload=1`) |
+| **Crash isolation** via SEH | Yes (VEH) | Yes (VEH + per-tick SEH) |
+| **Maturity** | Prototype / experiment | Packaged release |
+
+**When to use Scripts:**
+- Quick one-shot experiments ("give 999999 gold now")
+- Testing a DWS snippet before wrapping it in a plugin
+- Inspecting runtime game state
+- Prototyping a future plugin
+
+**When to use a Plugin:**
+- Features that run every tick or every match
+- Configurable features with user-facing settings
+- Features using hotkeys, events, or cross-plugin messaging
+- Distributable features
+
+**Script -> Plugin workflow:**
+1. Prototype in the Scripts tab until working.
+2. Run `dev/gen_plugin.bat my_plugin`.
+3. Move the DWS code into `build_apply()`.
+4. Add `FIELDS[]` to the schema for configurable parameters.
+5. Run `plugins\my_plugin\build.bat` and copy the DLL to `dist/plugins/`.
+6. Click "Re-scan plugin list" in the GUI.
+
+## 12. Hot-Reload and Debug Mode (Dev Workflow)
+
+**Previous workflow** (before hot-reload):
+```text
+edit plugin .cpp -> close Cossacks -> build -> start Cossacks via Steam ->
+enter match -> check -> close -> ...
+```
+(~30s per iteration)
+
+**Hot-reload workflow:**
+```text
+edit plugin .cpp -> build -> set [plugin] _reload=1 in c3patch.ini ->
+host reloads -> ~3s per iteration
+```
+
+**Details:**
+- **The GUI does not lock plugin DLLs** — after `LoadLibrary`, it deep-copies the schema to its own heap and calls `FreeLibrary`, allowing rebuilds while the GUI is open.
+- **`_reload = 1`** in a plugin's INI section causes the host to run `shutdown_fn -> FreeLibrary -> LoadLibrary -> init_fn` and reset `_reload` back to `0`, logging `[host] reload OK: 'plugin_name'`.
+- **`_debug = 1`** makes the host log `[plugin] tick start / tick done in Xms (avg Y, max Z, count N)` on every tick.
+- **Crash bundles** in `dist/crashes/<ts>_0xADDR.txt` dump registers, stack, and module info for each newly encountered exception address (capped at 10 unique IPs per host lifetime to avoid flooding).
+
+**Useful commands:**
+
+```bat
+:: Hot-reload a single plugin
+echo. >> dist\c3patch.ini
+echo [hp_bars]>> dist\c3patch.ini
+echo _reload = 1>> dist\c3patch.ini
+
+:: Enable verbose tick logging for a single plugin
+echo. >> dist\c3patch.ini
+echo [resource_chunks]>> dist\c3patch.ini
+echo _debug = 1>> dist\c3patch.ini
+
+:: Tail the log in a separate window
+powershell Get-Content dist\c3patch.log -Wait -Tail 30
+```
+
+Alternatively, edit `c3patch.ini` in a text editor and save; the host detects changes within ~1.5 seconds.
+
+## Related Documents
+
+- [`README.md`](README.md) — overview
+- [`ARCHITECTURE.md`](ARCHITECTURE.md) — design overview
+- [`DWS_NATIVES.md`](DWS_NATIVES.md) — DWS native API reference
+- [`CHANGELOG.md`](CHANGELOG.md) — version history
+- `archive/pre-decomp-research/findings/meta/modding_lessons.md` — gotchas and patterns
+- `archive/pre-decomp-research/engine_bugs/` — known engine AV catalog

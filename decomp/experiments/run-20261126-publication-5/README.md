@@ -1,18 +1,18 @@
-# Пятая публикация FG от 26 ноября 2026
+# FG Fifth Publication — November 26, 2026
 
-Шаблонные раунды 82–95 (2 284 процедуры игрового кода, 231 915 байт Pascal) поверх 9b8c86e7. Волны агентов 13–21:
-мелкие и крупные процедуры индекса, повторные попытки по правилам dcc32, выведенным опытами с компилятором, таблицы
-переходов `case` (раунд 84, строгий профиль `d7-guarded-dense-case-v1`, установка через case-диспетчер `fixed_image_cases`),
-процедуры с `try`/`except` (раунды 85 и 95), вложенные процедуры (раунды 91–93), процедуры вне индекса из рабочего индекса
-(раунды 87–89) и новые входы из relocated-адресов и целей вызовов (раунды 94–95). Изменения данных нет (`batch.json`
-без слоёв). Проверенные исторические входы: дискавери-прувер `tools/d7_lifter/probe.py` (откат к строгому профилю
-case-таблиц) и `tools/d7_lifter/check_frozen.py` (CRLF, совпадающий с закоммиченным блобом).
+Template rounds 82–95 (2,284 game-code procedures, 231,915 Pascal bytes) on top of `9b8c86e7`. Agent waves 13–21:
+small and large indexed procedures, retries using dcc32 rules derived from compiler experiments, `case` jump tables
+(round 84, strict profile `d7-guarded-dense-case-v1`, installed via the `fixed_image_cases` case dispatcher),
+procedures with `try`/`except` (rounds 85 and 95), nested procedures (rounds 91–93), off-index procedures from the
+working index (rounds 87–89), and newly discovered entries from relocated addresses and call targets (rounds 94–95).
+No data changes (`batch.json` has no data layers). Reviewed historical inputs: discovery prover `tools/d7_lifter/probe.py`
+(reverted to strict case-table profile) and `tools/d7_lifter/check_frozen.py` (CRLF matching the committed blob).
 
 ```powershell
 python decomp/experiments/run-20261126-publication-5/runner.py validate --claim UUID --cache CACHE
 python tools/recovery.py publish --claim UUID
 ```
 
-Маршрут повторяет доказательства всех новых раундов, проверяет каталог, собирает весь EXE через канонический кэш и
-сравнивает его с эталоном, проверяет ledger и карту покрытия. Установлено 4 203 926 / 5 768 048 байт. Правки исходников
-и поведение в игре ожидаются.
+The route replays proofs for all new rounds, checks the catalog, builds the full EXE via the canonical cache and
+compares it against the reference binary, and checks the ledger and coverage map. Established: 4,203,926 / 5,768,048 bytes.
+Source edits and in-game behavior verification remain pending.

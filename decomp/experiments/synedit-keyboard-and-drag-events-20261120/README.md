@@ -1,7 +1,7 @@
-# Клавиатура и перетаскивание SynEdit
+# SynEdit Keyboard and Drag Events
 
-В исходных модулях [SynEdit](../../recovered/pascal-ui-synedit-20261116c/upstream) подключены шесть тел для клавиатуры, отпускания кнопки мыши, перетаскивания, позиции курсора и отображаемого имени клавиши.
+Six bodies are installed from the upstream [SynEdit](../../recovered/pascal-ui-synedit-20261116c/upstream) units for keyboard handling, mouse button release, drag-and-drop, caret position, and display key names.
 
-Свежая компиляция Delphi 7, MAP и полный CFG подтверждают владельцев. Повторная линковка воспроизводит нативные байты. Для цепочек событий подтверждены двухуказательные методы TMethod и все вызовы диспетчеров. Для MouseUp проверены порядки перечислений и значения множеств. Для имени клавиши сверены 101 идентификатор и строка, а также числовая перегрузка IntToStr.
+Fresh Delphi 7 compilation, MAP, and full CFG confirm the owners. Re-linking reproduces the native bytes. For event chains, two-pointer TMethod handlers and all dispatcher calls are confirmed. For MouseUp, enum ordinals and set values are verified. For key names, all 101 identifiers and strings as well as the numeric IntToStr overload are verified.
 
-Тела подключены к общей сборке по [CONTRIBUTING.md](../../../CONTRIBUTING.md). Командная таблица, глобальное состояние и внешние обработчики сохраняют прежних владельцев. Тесты исправления и поведения остаются pending.
+The bodies are wired into the full build per [CONTRIBUTING.md](../../../CONTRIBUTING.md). The command table, global state, and external handlers retain their existing owners. Source-edit and behavior tests remain pending.

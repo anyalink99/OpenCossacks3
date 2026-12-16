@@ -1,7 +1,7 @@
-# Потоки, сериализация и время жизни Delphi Classes
+# Delphi Classes Streams, Serialization, and Lifetime
 
-Партия устанавливает 36 тел из [Classes.pas](../../recovered/pascal-fast-rtl-123/Classes.pas). Они охватывают операции потоков, чтение и запись свойств, сериализацию списка строк, освобождение контейнеров и компонентов и служебные действия потоков выполнения.
+This batch installs 36 bodies from [Classes.pas](../../recovered/pascal-fast-rtl-123/Classes.pas). They cover stream operations, property reading and writing, string list serialization, container and component destruction, and thread utility routines.
 
-Свежая сборка Delphi 7 подтверждает владельцев по MAP и строкам исходника. Проверка покрывает полные CFG, проверяет каждый нативный интервал и повторяет линковку до точного совпадения байтов. Для THandleStream.Seek отдельно проверены полная перегрузка FileSeek с Int64, передача старшего слова через адрес и импорт SetFilePointer.
+A fresh Delphi 7 build confirms owners via MAP and source lines. Verification covers full CFGs, checks every native interval, and replays linking to exact byte equality. For `THandleStream.Seek`, the full `Int64` `FileSeek` overload, passing the high word by address, and the `SetFilePointer` import are separately verified.
 
-Все тела участвуют в полной сборке по [CONTRIBUTING.md](../../../CONTRIBUTING.md). Существующие границы системных вызовов, владеющих объектов и виртуальных методов сохраняются. Тесты изменённого EXE и поведения остаются pending.
+All bodies participate in the full build per [CONTRIBUTING.md](../../../CONTRIBUTING.md). Existing boundaries of system calls, owning objects, and virtual methods are preserved. Modified-EXE and behavior tests remain pending.

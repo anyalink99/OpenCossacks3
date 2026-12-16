@@ -1,7 +1,7 @@
-# Инициализация и завершение с Delphi RTTI
+# Initialization and Finalization with Delphi RTTI
 
-Четыре тела Graphics, Menus и Themes дают 638 уникальных байт EXE вне прежнего фиксированного индекса.
+Four bodies from `Graphics`, `Menus`, and `Themes` provide 638 unique EXE bytes outside the previous fixed index.
 
-Инициализатор Graphics использует полные ordinal RTTI для TColor и TFontCharset, проверенные по объявлениям Pascal и потребителю RegisterIntegerConsts. Финализатор Graphics использует запись TIdentMapEntry с одним управляемым полем String. Для Menus сопоставлены 18 ячеек подписей, таблица ресурсного импорта и тип String. Остальные строки проверены по исходным объявлениям, полным значениям и вызовам освобождения.
+The `Graphics` initializer uses full ordinal RTTI for `TColor` and `TFontCharset`, verified against Pascal declarations and the `RegisterIntegerConsts` consumer. The `Graphics` finalizer uses the `TIdentMapEntry` record with one managed `String` field. For `Menus`, 18 caption slots, the resource import table, and the `String` type are matched. The remaining strings are verified against source declarations, full values, and release calls.
 
-Команда verify.py повторяет свежую компиляцию Pascal, привязку к таблице жизненного цикла, полный CFG и точный replay. Проверки изменения исходника и поведения остаются открытыми.
+`verify.py` repeats fresh Pascal compilation, lifecycle table binding, full CFG verification, and exact replay. Source modification and behavioral checks remain open.

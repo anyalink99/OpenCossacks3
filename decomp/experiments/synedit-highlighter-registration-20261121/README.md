@@ -1,16 +1,16 @@
-# Регистрация подсветки SynEdit
+# SynEdit Highlighter Registration
 
-`RegisterPlaceableHighlighter` добавляет класс подсветки в список после
-проверки на дубликат. Pascal-тело занимает 39 байт, из них
-0 вне исторического индекса.
+`RegisterPlaceableHighlighter` appends a highlighter class to the list after
+checking for duplicates. The Pascal body occupies 39 bytes, of which
+0 lie outside the historical index.
 
-Вызов из инициализатора Pascal-подсветки фиксирует владельца процедуры.
-Пара инициализации и финализации `SynEditHighlighter` идентифицирует
-глобальный указатель, его исходное нулевое состояние, конструктор, освобождение
-и обнуление. `TList` и эта глобальная запись остаются на прежних нативных
-границах, их байты учитываются отдельно.
+A call from the Pascal highlighter initializer establishes the procedure's owner.
+The `SynEditHighlighter` initialization and finalization pair identifies
+the global pointer, its initial zero state, constructor, destruction,
+and zeroing. `TList` and this global slot remain on their existing native
+boundaries, and their bytes are accounted for separately.
 
-Из корня репозитория запустите `python decomp/experiments/synedit-highlighter-registration-20261121/verify.py`.
-[Proof](proof.json) хранит строки MAP, полный CFG, размещение и побайтовую
-проверку. Стадии редактирования и поведения в игре ещё предстоят. Путь к EXE
-описан в [CONTRIBUTING.md](../../../CONTRIBUTING.md).
+From the repository root, run `python decomp/experiments/synedit-highlighter-registration-20261121/verify.py`.
+[Proof](proof.json) stores the MAP lines, full CFG, placement, and byte-exact
+verification. Source-edit and in-game behavior stages remain pending. The path
+to the EXE is described in [CONTRIBUTING.md](../../../CONTRIBUTING.md).

@@ -1,44 +1,44 @@
-# Аудит входов четырёх исполнителей
+# Four-Worker Input Audit
 
-На дереве публикации 711 функций (`2ad31382`) медиана контрольного прогона сократилась с **33,48 с до 22,81 с**. Экономия составила **10,67 с (31,9%)**. Итоговый SHA-256 снимка совпал во всех шести прогонах. [Парные измерения](comparison.json)
+On the 711-function publication tree (`2ad31382`), median control-run duration dropped from **33.48 s to 22.81 s**—a savings of **10.67 s (31.9%)**. The resulting snapshot SHA-256 matched across all six runs. [Paired measurements](comparison.json)
 
-## Что измерено
+## What Was Measured
 
-В каждом из пяти отдельных каталогов лежали те же 11 407 файлов из Git (1 005 678 137 байт), развёрнутый `project.json` и копия нативного EXE. Четыре потока использовали независимые рабочие копии и общую блокировку обхода, как в штатном пуле. От начала до конца таймер включал два снимка родительского каталога, два снимка каждого работника, первое подтверждение манифеста, ожидание блокировки и сравнение всех десяти результатов. Таблицы подтверждений начинали пустыми в каждом прогоне. Подготовка каталогов, компиляция Pascal, выполнение verifier, сборка EXE и одноразовый запуск тестов валидатора находятся вне этого замера.
+Each of five separate directories held the exact same 11,407 Git files (1,005,678,137 bytes), expanded `project.json`, and a copy of the native EXE. Four threads used independent working copies and a shared traversal lock, matching the production pool. End-to-end timing covered two parent-directory snapshots, two snapshots per worker, initial manifest confirmation, lock wait, and comparing all ten results. Confirmation tables started empty on every run. Directory setup, Pascal compilation, verifier runs, EXE build, and one-time validator tests are outside this benchmark.
 
-| Пара | Порядок | Старая реализация, с | Новая реализация, с |
+| Pair | Order | Old implementation, s | New implementation, s |
 | ---: | --- | ---: | ---: |
-| 1 | Старая, новая | 37,89 | 22,81 |
-| 2 | Новая, старая | 32,29 | 22,43 |
-| 3 | Старая, новая | 33,48 | 22,83 |
+| 1 | Old, new | 37.89 | 22.81 |
+| 2 | New, old | 32.29 | 22.43 |
+| 3 | Old, new | 33.48 | 22.83 |
 
-Медиана суммарного ожидания блокировки четырьмя исполнителями снизилась с 33,36 до 20,90 с. Эти интервалы перекрываются, их нельзя прибавлять к экономии стендового времени. Для полного чекпоинта требуется отдельный замер с работающими verifier и сборщиком.
+Median aggregate lock wait across the four workers dropped from 33.36 s to 20.90 s. Because wait intervals overlap, they cannot be added to wall-clock savings. Full checkpoint impact requires a separate benchmark with live verifiers and builder.
 
-## Куда уходило время одного тёплого обхода
+## Where One Warm Traversal Spent Time
 
-Инструментированные обходы выполнялись отдельно от парных измерений. Обе версии читали файлы с диска и вернули один и тот же снимок.
+Instrumented traversals ran separately from paired timings. Both versions read files from disk and returned the identical snapshot.
 
-| Операция | До, с | После, с |
+| Operation | Before, s | After, s |
 | --- | ---: | ---: |
-| Проверка пути, ссылок и точек повторного анализа Windows | 0,821 | 0,345 |
-| Открытие, чтение и закрытие файлов | 0,754 | 0,682 |
-| Вычисление Git SHA-1 | 0,448 | 0 вызовов |
-| SHA-256 данных и результата | 0,503 | 0,535 |
-| Проверка развёрнутого манифеста при действительном подтверждении | 0,054 | 0,053 |
-| Остальное, включая подготовку буферов и накладные расходы измерения | 0,266 | 0,081 |
-| **Весь обход** | **2,845** | **1,696** |
+| Path, symlink, and Windows reparse-point checks | 0.821 | 0.345 |
+| File open, read, and close | 0.754 | 0.682 |
+| Computing Git SHA-1 | 0.448 | 0 calls |
+| Data and aggregate SHA-256 | 0.503 | 0.535 |
+| Checking expanded manifest with valid confirmation | 0.054 | 0.053 |
+| Remainder, including buffer prep and instrumentation overhead | 0.266 | 0.081 |
+| **Full traversal** | **2.845** | **1.696** |
 
-Раньше для проверки пути выполнялись и `is_symlink()`, и `lstat()`, а список предков строился заново даже у файлов с общим родителем. Теперь один `lstat()` проверяет тип и признаки reparse point. Для каждого файла проверяется сам файл, для родительских каталогов обход доходит до предка, уже проверенного в этом же снимке. Следующий снимок начинает проверку каталогов заново. [Исходный профиль](profile.json) · [Новый профиль](profile-after.json)
+Previously, path validation invoked both `is_symlink()` and `lstat()`, rebuilding ancestor lists even for files sharing a parent. Now a single `lstat()` checks file type and reparse-point flags: every file itself is checked, while parent directory traversal stops at an ancestor already verified in the same snapshot. Each new snapshot starts directory validation fresh. [Baseline profile](profile.json) · [Post-change profile](profile-after.json)
 
-При первом появлении содержимого пул сверяет его Git blob ID с деревом и запоминает соответствие SHA-256 → Git blob ID в памяти. В каждом следующем каталоге файл снова открывается, читается и хешируется SHA-256. Повтор Git SHA-1 пропускается только при совпадении и свежего отпечатка, и ожидаемого Git ID. Хеши из метаданных файлов или с диска в эту таблицу не загружаются. Режим без таблицы продолжает сверять Git-хеш для каждого файла.
+When file contents first appear, the pool verifies its Git blob ID against the tree and caches `SHA-256 → Git blob ID` in memory. In every subsequent directory, the file is still opened, read, and SHA-256 hashed; skipping Git SHA-1 occurs only when both the fresh digest and expected Git ID match. No hashes from file metadata or disk are loaded into this table. Without the table, Git SHA-1 is verified on every file as before.
 
-## Проверки отказа
+## Failure Controls
 
-Один из четырёх исполнителей подменил Pascal-файл байтами другого уже проверенного файла той же длины и восстановил исходное время записи. Его проверка отказала с точным именем файла, остальные три вернули исходный снимок. Восстановление правильных байтов позволило повторить проверку. Отдельно проверены изменение физического `project.json` при тёплом кэше, запрет выхода за корень и отклонение признаков символьной ссылки и reparse point. Проверки признаков ссылок используют подставной результат `lstat`. [Тесты](test_audit.py)
+One of the four workers swapped a Pascal file with bytes of another already-verified file of the same length and restored its original mtime: its audit failed naming the exact file while the other three returned the original snapshot; restoring original bytes allowed verification to succeed. Separate tests cover modifying physical `project.json` under warm cache, rejecting escapes outside the root, and rejecting symlink/reparse-point attributes (using mocked `lstat` results). [Tests](test_audit.py)
 
-## Воспроизведение
+## Reproduction
 
-Из корня репозитория, с действующим служебным claim для длительного замера:
+From the repository root, under an active service claim for long benchmarks:
 
 ```powershell
 $python = '.local/recovery-venv/Scripts/python.exe'
@@ -49,4 +49,4 @@ $bench = 'decomp/experiments/snapshot-audit-711/benchmark.py'
 & $python decomp/experiments/snapshot-audit-711/test_audit.py
 ```
 
-Стенд извлекает предыдущую функцию из `bdee61f3` и запускает новый путь через `Workers.snapshot`. Временные копии создаются в отдельном каталоге внутри `.local` и удаляются после измерения.
+The harness loads the previous function from `bdee61f3` and runs the new path via `Workers.snapshot`. Temporary copies are created inside `.local` and removed after measurement.

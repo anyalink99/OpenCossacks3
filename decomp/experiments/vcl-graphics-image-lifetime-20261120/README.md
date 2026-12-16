@@ -1,7 +1,7 @@
-# Хранение изображений и размеры метафайлов VCL
+# VCL Image Storage and Metafile Dimensions
 
-Установлены 18 методов на 1 097 уникальных байт, из них 1 097 вне исторического индекса. [Границы](forecast.json) · [Доказательства](proof.json)
+18 methods totaling 1,097 unique bytes are installed, all 1,097 outside the historical index. [Bounds](forecast.json) · [Proof](proof.json)
 
-Партия покрывает освобождение изображений и дескрипторов, удаление менеджеров общих графических ресурсов, передачу потоков TPicture и пересчёт размеров метафайла. Доказательство сверяет слоты VMT деструкторов, базовый деструктор TPersistent и запись ScreenLogPixels из GetDeviceCaps(LOGPIXELSY).
+The batch covers freeing images and handles, removing shared graphic resource managers, passing TPicture streams, and recalculating metafile dimensions. The proof verifies destructor VMT slots, the base TPersistent destructor, and writing ScreenLogPixels from GetDeviceCaps(LOGPIXELSY).
 
-Инициализация DPI, привязки GDI и менеджеры ресурсов шрифтов, перьев и кистей остаются в базовом образе. После правки соберите [полный EXE](../../recovered/README.md) и проверьте размеры WMF и EMF, чтение и запись потоков и освобождение общих дескрипторов. Проверки редактирования и выполнения ожидаются.
+DPI initialization, GDI bindings, and font, pen, and brush resource managers remain in the base image. After editing, build the [full EXE](../../recovered/README.md) and test WMF and EMF dimensions, reading and writing streams, and releasing shared handles. Edit and runtime checks are pending.

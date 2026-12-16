@@ -1,7 +1,7 @@
-# Чтение JPEG из потока
+# Reading JPEG from a Stream
 
-В сборку включено полное тело `TJPEGImage.ReadStream` на 322 уникальных байта. Проверены нативный прямой вызов, соответствие свежему MAP, полные CFG, ABI и побайтовый replay. [Границы](forecast.json) · [Доказательства](proof.json)
+The full body of `TJPEGImage.ReadStream` totaling 322 unique bytes is included in the build. Native direct call, fresh MAP match, full CFGs, ABI, and byte-for-byte replay are verified. [Bounds](forecast.json) · [Proof](proof.json)
 
-Исходящий `TMemoryStream` принадлежит объекту изображения. Входной поток принадлежит вызывающему коду. Таблица обработчиков ошибок, нативный RTL и IJG сохраняют существующих владельцев. Привязка включает все 132 байта шаблона, пять адресов обработчиков и полный CFG обработчика исключения. Эти зависимости не дают дополнительных байтов в ledger.
+The output `TMemoryStream` belongs to the image object. The input stream belongs to the caller. The error handler table, native RTL, and IJG retain their existing owners. The binding covers all 132 bytes of the template, five handler addresses, and the full CFG of the exception handler. These dependencies add no extra bytes to the ledger.
 
-После правки соберите [полный EXE](../../recovered/README.md). Проверьте чтение корректного и повреждённого JPEG из собственных потоков, в том числе сохранение ожидаемой позиции и обработку исключения. Эти проверки редактирования остаются открытыми.
+After editing, build the [full EXE](../../recovered/README.md). Test reading valid and corrupted JPEGs from custom streams, including preserving the expected position and handling exceptions. These edit checks remain pending.

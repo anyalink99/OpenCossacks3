@@ -1,7 +1,7 @@
-# Диспетчеризация событий COM Automation в VCL
+# VCL COM Automation Event Dispatch
 
-Установлены семь методов на 589 уникальных байт, из них 554 вне исторического индекса. [Границы](forecast.json) · [Доказательства](proof.json)
+Seven methods totaling 589 unique bytes are installed, of which 554 are outside the historical index. [Bounds](forecast.json) · [Proof](proof.json)
 
-Партия покрывает вход IDispatch.Invoke, передачу массива OleVariant обработчику события, возврат параметров по ссылке, методы информации о типах, подсчёт ссылок и освобождение TOleServer. Доказательство сверяет структуру RTTI для динамического массива TVariantArray, тип его элементов OleVariant, размеры, ссылки и полные CFG.
+The batch covers IDispatch.Invoke entry, passing an OleVariant array to an event handler, returning by-reference parameters, type info methods, reference counting, and TOleServer destruction. The proof verifies RTTI layout for dynamic array TVariantArray, its OleVariant element type, sizes, references, and full CFGs.
 
-Активация сервера и среда исполнения COM, остальные методы Delphi и Win32 сохраняют текущие привязки. После правки соберите [полный EXE](../../recovered/README.md) и проверьте вызов события с обычными и именованными параметрами, передачу по ссылке и освобождение COM-объекта. Проверки редактирования и выполнения ожидаются.
+Server activation and the COM runtime, along with remaining Delphi and Win32 methods, retain their current bindings. After editing, build the [full EXE](../../recovered/README.md) and test invoking an event with positional and named parameters, by-reference passing, and COM object release. Edit and runtime checks are pending.

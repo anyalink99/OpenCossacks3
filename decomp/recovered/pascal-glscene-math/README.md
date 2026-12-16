@@ -1,75 +1,75 @@
-# GLScene math: 40 установленных Pascal-тел
+# GLScene Math: 40 Installed Pascal Bodies
 
-Два source-pinned исторических carrier-модуля служат входом настоящего Delphi 7:
-`2003/Geometry.pas` из GLScene 0.9.1 и `2006/VectorGeometry.pas` из 1.0.0.0714.
-Исходные notices сохранены в самих файлах. Это частичное сопоставление с игровым
-форком: принадлежность всего движка конкретной версии GLScene не установлена.
+Two source-pinned historical carrier modules serve as inputs to real Delphi 7:
+`2003/Geometry.pas` from GLScene 0.9.1 and `2006/VectorGeometry.pas` from 1.0.0.0714.
+Original notices are preserved in the files themselves. This is a partial match against
+the game's fork: the exact GLScene version of the entire engine is not asserted.
 
-**Устанавливается только whitelist из `recovered/project.json`: 40 полных
-Pascal-тел / 2 923 новых байта.** Другие функции carrier, его inline ASM,
-инициализация CPU и созданные DLL не устанавливаются в игру и не засчитываются
-как восстановленные исходники. Три тела предыдущего этапа остаются в отдельном
-`pascal-math-transform`; повторного зачёта нет.
+**Only the whitelist in `recovered/project.json` is installed: 40 complete Pascal
+bodies / 2,923 new bytes.** Other functions in the carriers, their inline ASM, CPU
+initialization, and built DLLs are neither installed into the game nor credited as
+recovered source. The three bodies from the earlier stage remain in their separate
+`pascal-math-transform` layer; there is no double counting.
 
-## Поддерживаемый API
+## Supported API
 
-Полный список адресов, перегрузок, прототипов и source lines:
-[API.md](API.md). Имена из старых GLScene — смысловые соответствия; детальный
-MAP связывает каждое установленное тело с конкретной исходной перегрузкой.
+Full list of addresses, overloads, prototypes, and source lines: [API.md](API.md).
+Names from old GLScene are semantic correspondences; the detailed MAP links each
+installed body to its exact source overload.
 
-- точки, копирование XYZ/W и прибавление скаляра;
-- скалярная/векторная интерполяция, положительные массивы vector3/vector4,
-  angular equality path; squared norm и покомпонентный scale/abs;
-- scale/translation/комбинированные и осевые rotation matrices;
-- перпендикулярная составляющая, нормаль треугольника, plane и площадь;
-- quaternion angle-axis, Extended degrees/radians и asin/acos, нормализация углов,
-  Single sign, max of three и minimum clamp;
-- sphere visible radius, box clipping wrapper, отражение вектора и матрица отражения;
-- homogeneous-axis rotation wrapper и приближённый FastArcTan2.
+- points, XYZ/W copying, and scalar addition;
+- scalar/vector interpolation, positive vector3/vector4 arrays, angular equality path;
+  squared norm and component-wise scale/abs;
+- scale/translation/combined and axis rotation matrices;
+- perpendicular component, triangle normal, plane, and area;
+- quaternion angle-axis, Extended degrees/radians and asin/acos, angle normalization,
+  Single sign, max of three, and minimum clamp;
+- sphere visible radius, box clipping wrapper, vector reflection, and reflection matrix;
+- homogeneous-axis rotation wrapper and approximate `FastArcTan2`.
 
-## Типы, единицы и владение
+## Types, Units, and Ownership
 
-32-битный Delphi ABI. `TAffineVector` — 12 байт, `TVector`/quaternion — 16,
-`TMatrix` — 64. Матрицы — четыре столбца; homogeneous W не следует считать XYZ.
-`TQuaternion` хранит XYZ в ImagPart и затем scalar RealPart.
-`QuaternionFromAngleAxis` принимает **градусы**, rotation matrices — sine/cosine
-либо радианы согласно конкретному прототипу. Extended asin/acos/degrees имеют
-10-байтное scalar ABI; нельзя заменять их на Single. `VectorNorm(x,y)` возвращает
-квадрат длины. `FastArcTan2(y,x)` — приближение, не точный Math.ArcTan2.
+32-bit Delphi ABI. `TAffineVector` is 12 bytes, `TVector`/quaternion is 16, `TMatrix`
+is 64. Matrices are four columns; homogeneous W must not be treated as XYZ.
+`TQuaternion` stores XYZ in `ImagPart` followed by scalar `RealPart`.
+`QuaternionFromAngleAxis` takes **degrees**; rotation matrices take sine/cosine or
+radians per their specific prototypes. Extended asin/acos/degrees use the 10-byte
+scalar ABI and must not be replaced with `Single`. `VectorNorm(x,y)` returns the
+squared length. `FastArcTan2(y,x)` is an approximation, not exact `Math.ArcTan2`.
 
-Память входов/выходов принадлежит вызывающей стороне; эти routines не выделяют
-и не освобождают engine objects или managed strings. Для массивов требуется
-положительный n и достаточно непрерывной памяти. Отдельное перекрытие массивов,
-нулевые длины, NaN/Inf и вырожденные геометрические случаи не проверены.
-Нормали для reflection/perpendicular — единичные, axis quaternion — ненулевой;
-SphereVisibleRadius проверен при distance>radius>0.
+Input/output memory belongs to the caller; these routines neither allocate nor free
+engine objects or managed strings. Arrays require positive `n` and sufficient
+contiguous memory. Array overlap, zero lengths, NaN/Inf, and degenerate geometric cases
+were not verified. Normals for reflection/perpendicular are unit-length, quaternion
+axis is non-zero; `SphereVisibleRadius` is verified for `distance > radius > 0`.
 
-Native helpers сохраняют исходные адреса. Их именованные ABI bindings, конкретные
-перегрузки и typed global spans перечислены в proof reports. Mutable globals
-(например vSIMD и angular constants) принадлежат engine; изменение initial values
-в compiler carrier не меняет эти native storage slots. Историческая математика
-в dependencies используется в CPU-фикстурах, но не доказывается ими как native код.
-Legacy SIMD branches намеренно не включались специальными переключениями.
+Native helpers keep their original addresses. Their named ABI bindings, exact
+overloads, and typed global spans are listed in the proof reports. Mutable globals
+(such as `vSIMD` and angular constants) belong to the engine; editing initial values in
+a compiler carrier does not change those native storage slots. Historical math in
+dependencies is used in CPU fixtures, not proved as native code by them. Legacy SIMD
+branches were intentionally not enabled via special switches.
 
-## Воспроизводимость и правки
+## Reproducibility and Edits
 
-Одна документированная адаптация carrier — `{$C-}` на строке unit declaration.
-Она убирает абсолютные пути из assertion metadata **только неустанавливаемых
-helper bodies**. Все выбранные source routines проверены на отсутствие Assert;
-строки алгоритмов и line numbers сохранены. Игровые native assertions остаются
-исходными. Адресные ссылки и каждый байт установленных тел доказываются полностью.
+One documented carrier adaptation is `{$C-}` on the unit declaration line. It removes
+absolute paths from assertion metadata in **uninstalled helper bodies only**. All
+selected source routines are verified to contain no `Assert`; algorithm lines and line
+numbers are preserved. Game native assertions stay original. Address references and
+every byte of installed bodies are proved completely.
 
 ```powershell
 python decomp/decomp.py mixed build --project recovered
 python decomp/experiments/glscene-math-batch-20261025/verify.py
 ```
 
-Для собственных правок: `python decomp/decomp.py batch init --source recovered --project .local/my-glscene`.
-Меняйте только реально установленную перегрузку из API.md; затем
+For your own edits:
+`python decomp/decomp.py batch init --source recovered --project .local/my-glscene`.
+Edit only an actually installed overload from `API.md`, then run
 `python decomp/decomp.py mixed build --project .local/my-glscene --allow-changes`.
-Это fixed-slot путь: публичный ABI, расположение compiler roots, длины и
-проверяемые инструкции/ссылки ограничены linker. Добавление неподтверждённого
-метода в carrier или правка неустановленного helper не меняет игру. Рост/перенос
-тел требует отдельного backend; общая редактируемость всей GLScene не заявляется.
-Новые правки поведения в игре в этом шаге не проверялись; baseline определяется
-byte matching полной сборки без запуска игры.
+This is a fixed-slot path: public ABI, compiler root locations, lengths, and verified
+instructions/references are constrained by the linker. Adding an unverified method to a
+carrier or editing an uninstalled helper does not change the game. Growing or
+relocating bodies requires a separate backend; general editability of all of GLScene is
+not claimed. In-game behavior of edits was not tested in this step; the baseline is
+defined by full-build byte matching without launching the game.

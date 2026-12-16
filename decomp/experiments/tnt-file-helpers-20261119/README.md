@@ -1,7 +1,7 @@
-# Unicode-пути и файловые ошибки TNT
+# TNT Unicode Paths and File Errors
 
-Из Pascal установлены восемь тел на 1 216 уникальных байтов. 51 байт в обработчиках Delphi лежит за границами исторического индекса. Свежий MAP связывает тела с `TntWindows.pas` и `TntSysUtils.pas`. Полный CFG включает зарегистрированные в `FS` ветки очистки. Relocation replay воспроизводит все устанавливаемые байты. [Границы](forecast.json) · [Доказательства](proof.json)
+Eight bodies totaling 1,216 unique bytes are installed from Pascal. 51 bytes inside Delphi handlers lie outside the historical index. Fresh MAP binds the bodies to `TntWindows.pas` and `TntSysUtils.pas`. The full CFG includes cleanup branches registered in `FS`. Relocation replay reproduces all installed bytes. [Bounds](forecast.json) · [Proofs](proof.json)
 
-Восстановлены обработка UNC-подпутей и длины буфера, ветки ANSI и Unicode для полного пути, преобразование кодов Win32 в сообщения, открытие файла и формирование исключения. `Tnt_GetFullPathNameW` привязан к `GetFullPathNameW` и `GetFullPathNameA`. `WideLibraryErrorMessage` привязан к `FormatMessageW` и `FormatMessageA`. Восстановленный конструктор файлового потока вызывает установленные процедуры по тем же native-адресам.
+Recovered UNC subpath and buffer-length handling, ANSI and Unicode branches for full paths, Win32 error code formatting, file opening, and exception construction. `Tnt_GetFullPathNameW` is bound to `GetFullPathNameW` and `GetFullPathNameA`. `WideLibraryErrorMessage` is bound to `FormatMessageW` and `FormatMessageA`. The recovered file-stream constructor invokes the installed procedures at the same native addresses.
 
-После редактирования соберите [полный EXE](../../recovered/README.md). Проверьте Unicode- и UNC-имена, точный размер буфера и буфер меньшего размера, варианты режима открытия и ошибку неизвестного кода. Проверка редактирования и исполнения ожидается.
+After editing, build the [full EXE](../../recovered/README.md). Test Unicode and UNC names, exact and undersized buffers, open-mode variants, and unknown error codes. Source-edit and execution verification remain pending.

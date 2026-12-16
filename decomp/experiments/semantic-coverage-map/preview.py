@@ -49,8 +49,8 @@ def tiles(rows, x, y, width, height, file_size):
 def preview(report):
     svg = ET.Element('svg', xmlns='http://www.w3.org/2000/svg', viewBox='0 0 960 446',
                      width='960', height='446', attrib={'font-family': 'Arial, sans-serif'})
-    ET.SubElement(svg, 'title').text = 'Карта покрытия cossacks.exe'
-    legend = 'Площадь — доля категории в EXE. Затемнение снизу — восстановленные байты (только этапы 3–5).'
+    ET.SubElement(svg, 'title').text = 'cossacks.exe Coverage Map'
+    legend = 'Area represents category share of the EXE. Bottom shading shows recovered bytes (stages 3–5 only).'
     ET.SubElement(svg, 'desc').text = legend
 
     def rect(parent, x, y, w, h, fill, **attrs):
@@ -65,15 +65,15 @@ def preview(report):
         return f'{100 * part / report["file"]:.2f}'.replace('.', ',') + '%'
 
     rect(svg, 0, 0, 960, 446, '#ffffff')
-    label(svg, 14, 27, 'Восстановление исходников · карта покрытия EXE', 22, '#17202a', **{'font-weight': 'bold'})
-    label(svg, 946, 27, 'Восстановлено ' + percent(report['source']), 17, '#26384a',
+    label(svg, 14, 27, 'Source Recovery · EXE Coverage Map', 22, '#17202a', **{'font-weight': 'bold'})
+    label(svg, 946, 27, 'Recovered ' + percent(report['source']), 17, '#26384a',
           **{'text-anchor': 'end'})
     label(svg, 14, 53, legend, 16, '#334155')
     for row, x, y, w, h in tiles(report['rows'], 12, 68, 936, 365, report['file']):
         key, _, color, size, recovered = row
         name, short = CATEGORY_NAMES[key]
         group = ET.SubElement(svg, 'g')
-        ET.SubElement(group, 'title').text = f'{name} ({percent(size)} EXE) · восстановлено {recovered} из {size} байт'
+        ET.SubElement(group, 'title').text = f'{name} ({percent(size)} EXE) · recovered {recovered} of {size} bytes'
         rect(group, x, y, w, h, color)
         shade = h * recovered / size
         if shade:

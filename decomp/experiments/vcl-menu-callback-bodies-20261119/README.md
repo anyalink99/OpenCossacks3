@@ -1,7 +1,7 @@
-# Тела callback меню VCL
+# VCL Menu Callback Bodies
 
-Установлены вложенный `TMenu.FindItem.Find` и метод `TMenuItem.SubItemChanged` на 237 уникальных байтов. Свежий Delphi MAP, полный CFG и побайтовый replay подтверждают оба адреса. Адрес вложенной функции проверяется по таблице строк и фактическому операнду вызова. [Доказательства](proof.json)
+Nested `TMenu.FindItem.Find` and method `TMenuItem.SubItemChanged` totaling 237 unique bytes are installed. Fresh Delphi MAP, full CFG, and byte-for-byte replay confirm both addresses. The nested function address is verified via the line table and actual call operand. [Proof](proof.json)
 
-Поиск сохраняет связь с кадром родителя и останавливается при первом совпадении. Метод изменения дочернего пункта получает существующие ссылки и уведомляет владельца меню. `IterateMenus` и `TMainMenu.ItemChanged` остаются зависимостями.
+The search preserves the link to the parent frame and stops on the first match. The child-item change method receives existing references and notifies the menu owner. `IterateMenus` and `TMainMenu.ItemChanged` remain dependencies.
 
-После редактирования соберите [полный EXE](../../recovered/README.md) и проверьте обход вложенных пунктов, событие изменения и обновление главного меню. Эти проверки ожидаются.
+After editing, build the [full EXE](../../recovered/README.md) and test traversing nested items, the change event, and main menu updates. These checks are pending.

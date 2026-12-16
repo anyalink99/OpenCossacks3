@@ -1,14 +1,14 @@
-# Обработка нажатия мыши в SynEdit
+# SynEdit Mouse-Down Handling
 
-`ExecuteMouseDown` вызывает обработчики с конца списка и снимает флаг
-повторного входа в `finally`. Весь интервал занимает 150 байт, из
-них 7 находятся между фрагментами исторического индекса.
+`ExecuteMouseDown` invokes handlers from the end of the list and clears the
+re-entrancy flag in `finally`. The full interval occupies 150 bytes, of
+which 7 lie between fragments of the historical index.
 
-Свежий Delphi MAP и побайтовая проверка соседей подтверждают границы.
-`ExecuteMouseUp` подтверждает вызовы `TMethodList.GetCount` и `GetItem`.
-Список и обработчики принадлежат существующему экземпляру SynEdit.
+Fresh Delphi MAP and byte-exact verification of neighbors confirm the boundaries.
+`ExecuteMouseUp` confirms the calls to `TMethodList.GetCount` and `GetItem`.
+The list and handlers belong to the existing SynEdit instance.
 
-Из корня запустите `python decomp/experiments/synedit-mousedown-20261121/verify.py`.
-[Proof](proof.json) хранит строки Pascal, CFG и сопоставление адресов. Стадии
-проверки редактирования и поведения в игре ещё предстоят. Путь к EXE описан
-в [CONTRIBUTING.md](../../../CONTRIBUTING.md).
+From the repository root, run `python decomp/experiments/synedit-mousedown-20261121/verify.py`.
+[Proof](proof.json) stores Pascal line info, CFG, and address mapping. Source-edit
+and in-game behavior verification stages remain pending. The path to the EXE is described
+in [CONTRIBUTING.md](../../../CONTRIBUTING.md).

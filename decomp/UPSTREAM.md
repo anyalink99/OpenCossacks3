@@ -53,18 +53,18 @@ helpers; no selected routine contains Assert. See the module guide and
 `experiments/glscene-math-batch-20261025/carrier-adapters.json` for exact source
 hashes, boundary contracts and limits. This does not identify the game's exact
 GLScene revision or install an upstream renderer.
-# NASM для смешанной сборки
+# NASM for mixed builds
 
-`mixed setup` использует официальный portable NASM 3.01:
+`mixed setup` uses the official portable NASM 3.01:
 https://www.nasm.us/pub/nasm/releasebuilds/3.01/win64/nasm-3.01-win64.zip
 
-Закреплён SHA-256 скачанного архива:
+Pinned SHA-256 of the downloaded archive:
 `e0ba5157007abc7b1a65118a96657a961ddf55f7e3f632ee035366dfce039ca4`.
-Бинарники и поставляемая LICENSE остаются в ignored `.local/toolchains/nasm`.
-Генератор `toolchain/c3/fixed_image.py` написан в этом проекте; исходники
-DDisasm, GTIRB, petool, pcrecomp и rev.ng в него не импортированы. Они были
-исследованы как альтернативы. Первый реализованный путь использует уже
-проверенный native index и сохраняет адреса без зависимости от Linux/WSL.
+The binaries and bundled LICENSE remain in the ignored `.local/toolchains/nasm` directory.
+The generator `toolchain/c3/fixed_image.py` was written in this project; sources from
+DDisasm, GTIRB, petool, pcrecomp, and rev.ng were not imported into it. They were
+researched as alternatives. The first implemented path uses the already
+verified native index and preserves addresses without requiring Linux/WSL.
 
 The subsequent authorized 127-candidate GLScene stage vendors source-pinned
 0.9.1, SVN 2003-12-31 / 2004-06-30, and 1.0.0.0714 dependency carriers under

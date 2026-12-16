@@ -1,19 +1,19 @@
-# Исходники Delphi 7.1 Update
+# Delphi 7.1 Update Sources
 
-50 исходных `.pas` Delphi 7 Enterprise, которые меняет официальное обновление 7.1, а также
-`readme_upd1.txt` из обновления. Пути совпадают с [снимком Delphi 7](../delphi7/README.md).
-Файлы, которых здесь нет, обновление не меняет: берите их из снимка Delphi 7.
+50 Delphi 7 Enterprise `.pas` source files modified by the official 7.1 update, plus
+`readme_upd1.txt` from the update. Paths match the [Delphi 7 snapshot](../delphi7/README.md).
+Files absent here are unchanged by the update: take them from the Delphi 7 snapshot.
 
 - `Source/Rtl/Sys/System.pas`, `SysInit.pas`, `SysUtils.pas`, `Variants.pas` — runtime.
 - `Source/Rtl/Common/ComServ.pas`, `IniFiles.pas`, `Registry.pas`.
-- `Source/Vcl/` — Forms, Graphics, Menus, StdCtrls, ComCtrls, AxCtrls, Printers, ValEdit и модули баз данных.
-- `Source/Clx/` — модули CLX.
+- `Source/Vcl/` — Forms, Graphics, Menus, StdCtrls, ComCtrls, AxCtrls, Printers, ValEdit, and database units.
+- `Source/Clx/` — CLX units.
 
-Снимок получен [tools/delphi71_update.py](../../../tools/delphi71_update.py) применением дельт
-официального установщика к снимку Delphi 7. Хеши всех файлов закреплены в [manifest.json](manifest.json);
-происхождение и измерения описаны в [tools/Delphi71](../../recovered/tools/Delphi71/README.md).
-Снимок не редактируйте: для эксперимента копируйте файлы в отдельный каталог. Он не подключён
-к `recovered/project.json` и сам по себе не даёт прироста покрытия.
+The snapshot was produced by [tools/delphi71_update.py](../../../tools/delphi71_update.py) applying deltas
+from the official installer to the Delphi 7 snapshot. Hashes of all files are pinned in [manifest.json](manifest.json);
+provenance and measurements are described in [tools/Delphi71](../../recovered/tools/Delphi71/README.md).
+Do not edit the snapshot: copy files into a separate directory for experiments. It is not wired
+into `recovered/project.json` and adds no coverage credit by itself.
 
-Для воспроизведения кода RTL 7.1 одних исходников мало: их нужно собирать компилятором 7.1.
-Тот же System.pas, собранный компилятором 7.0, даёт код 7.0.
+Reproducing RTL 7.1 code requires more than the sources: they must be built with the 7.1 compiler.
+The same System.pas compiled with compiler 7.0 produces 7.0 code.

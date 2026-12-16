@@ -1,7 +1,7 @@
-# Данные и метаданные ключа VCL Registry
+# VCL Registry Key Data and Metadata
 
-Установлены `ReadError`, `TRegistry.GetKeyInfo`, `PutData` и `GetData` на 365 уникальных байтов. Свежий Delphi MAP, полный CFG, relocation и побайтовый replay проверены. [Границы](forecast.json) · [Доказательства](proof.json)
+`ReadError`, `TRegistry.GetKeyInfo`, `PutData`, and `GetData` totaling 365 unique bytes are installed. Fresh Delphi MAP, full CFG, relocations, and byte-for-byte replay are verified. [Bounds](forecast.json) · [Proof](proof.json)
 
-Дескриптор ключа остаётся у `TRegistry`, буферы передачи у вызывающего кода. Метаданные учитывают поля локали и платформы, заполненные штатными инициализаторами. Доказательства фиксируют VMT `ERegistryException` и `Exception`, тексты ресурсов и Win32-вызовы.
+The key handle stays owned by `TRegistry`, and transfer buffers stay with the caller. Metadata accounts for locale and platform fields populated by standard initializers. Proofs pin `ERegistryException` and `Exception` VMTs, resource texts, and Win32 calls.
 
-После редактирования соберите [полный EXE](../../recovered/README.md). Проверьте метаданные, успешную передачу и ошибки типов и доступа на отдельном тестовом ключе. Эти проверки ожидаются.
+After editing, build the [full EXE](../../recovered/README.md). Test metadata, successful data transfer, and type and access errors on a separate test key. These checks are pending.

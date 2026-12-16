@@ -1,30 +1,29 @@
-# Конструкторы коллекций и событий Delphi 7
+# Delphi 7 Collection and Event Constructors
 
-Пять конструкторов из [Contnrs.pas](../../recovered/pascal-stock-support-20261120/Contnrs.pas)
-и [SyncObjs.pas](../../recovered/pascal-stock-support-20261120/SyncObjs.pas)
-дают 341 байт исходников в основной сборке. [Доказательство](proof.json)
-содержит свежие тела Delphi, строки MAP, CFG и точный replay.
+Five constructors from [Contnrs.pas](../../recovered/pascal-stock-support-20261120/Contnrs.pas)
+and [SyncObjs.pas](../../recovered/pascal-stock-support-20261120/SyncObjs.pas)
+contribute 341 source bytes to the main build. [Proof](proof.json)
+records fresh Delphi bodies, MAP lines, CFGs, and exact replay.
 
-- Две перегрузки `TObjectList.Create` задают владение элементами. По умолчанию
-  список владеет объектами. Перегрузка с `AOwnsObjects` хранит переданное значение.
-- `TOrderedList.Create` создаёт принадлежащий коллекции `TList`. При проверке
-  подтверждены имя, VMT и релокация указателя на класс. Деструктор списка
-  использует по-прежнему установленную привязку.
-- `TEvent.Create` создаёт дескриптор Win32 с переданными атрибутами, режимом
-  сброса, начальным состоянием и именем. `TSimpleEvent.Create` создаёт
-  безымянное событие ручного сброса без начального сигнала.
-  Владелец дескриптора закрывает его по существующему пути `THandleObject.Destroy`.
+- Two `TObjectList.Create` overloads configure item ownership: default owns
+  objects, while the `AOwnsObjects` overload stores the passed flag.
+- `TOrderedList.Create` creates the collection's owned `TList`. Verification
+  confirmed name, VMT, and class-pointer relocation; the list destructor keeps
+  its previously established binding.
+- `TEvent.Create` creates a Win32 event handle with the supplied attributes,
+  reset mode, initial state, and name. `TSimpleEvent.Create` creates an unnamed
+  manual-reset event initially unsignaled. Handle ownership closes through the
+  existing `THandleObject.Destroy` path.
 
-Носитель [RTLConstructors.dpr](../../recovered/pascal-rtl-constructors-20261120/RTLConstructors.dpr)
-делает достижимыми все пять тел при сборке DLL. Точки входа носителя
-остаются за пределами игрового образа.
+Carrier [RTLConstructors.dpr](../../recovered/pascal-rtl-constructors-20261120/RTLConstructors.dpr)
+keeps all five bodies reachable during DLL build; carrier entry points remain
+outside the game image.
 
 ```powershell
 python tools/recovery.py run --claim CLAIM -- PATH_TO_CORE_PYTHON decomp/experiments/rtl-container-event-constructors-20261120/verify.py
 ```
 
-`--work NEW_DIRECTORY` сохраняет DLL и MAP. После правки Pascal соберите
-[полный EXE](../../recovered/README.md). Для испытания в изолированной среде
-проверьте удаление элементов при обоих значениях `AOwnsObjects`, ручной
-и автоматический сброс события, переходы состояния и закрытие дескриптора.
-Проверка этих сценариев и общий чекпоинт ожидаются.
+`--work NEW_DIRECTORY` saves DLL and MAP outputs. After editing Pascal, build
+the [full EXE](../../recovered/README.md). In an isolated environment, test
+item deletion for both `AOwnsObjects` values, manual and automatic event reset,
+state transitions, and handle closing. These scenarios and full checkpoint remain pending.

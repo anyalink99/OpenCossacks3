@@ -1,35 +1,33 @@
-# Файловый поток, присваивание коллекции и исключения Delphi 7
+# Delphi 7 File Stream, Collection Assign, and Exceptions
 
-Из исходников [Classes.pas](../../recovered/pascal-fast-rtl-123/Classes.pas)
-и [SysUtils.pas](../../recovered/pascal-fast-rtl-123/SysUtils.pas) установлено
-пять тел на 651 байт. [Доказательство](proof.json) хранит строки MAP,
-бинарные тела, CFG, привязки и исходные диапазоны.
+Installed five bodies totaling 651 bytes from [Classes.pas](../../recovered/pascal-fast-rtl-123/Classes.pas)
+and [SysUtils.pas](../../recovered/pascal-fast-rtl-123/SysUtils.pas).
+[Proof](proof.json) stores MAP lines, binary bodies, CFGs, bindings, and source ranges.
 
-- `TFileStream.Create(FileName, Mode, Rights)` создаёт либо открывает дескриптор
-  и передаёт его `THandleStream`. При ошибке выбирает соответствующий ресурс
-  и класс исключения. Проверены флаг выделения Delphi и освобождение
-  четырёх временных строк. Нативный поток сохраняет владение дескриптором.
-- `TCollection.Assign` копирует элементы из совместимой коллекции и завершает
-  обновление даже при исключении. Создание и удаление элементов, их виртуальное
-  присваивание и уведомления используют существующие привязки. При несовместимом
-  источнике вызывается унаследованное присваивание.
-- Обе перегрузки `TStrings.Error` сохраняют `EStringListError`, загрузку
-  ресурса, освобождение промежуточной строки и адрес вызывающего кода.
-  `SysUtils.Abort` сохраняет `EAbort` и ресурс `SOperationAborted`.
-  Два обособленных ASM-помощника `ReturnAddr` остаются нативными зависимостями.
+- `TFileStream.Create(FileName, Mode, Rights)` creates or opens the handle and
+  passes it to `THandleStream`. On failure it selects the matching resource and
+  exception class. Checked Delphi allocation flag and cleanup of four temporary
+  strings; the native stream retains handle ownership.
+- `TCollection.Assign` copies items from a compatible collection and finishes
+  updates even under exceptions. Item creation/deletion, virtual `Assign`, and
+  notifications use existing bindings; incompatible sources call `inherited Assign`.
+- Both `TStrings.Error` overloads preserve `EStringListError`, resource loading,
+  temporary string cleanup, and caller address. `SysUtils.Abort` preserves
+  `EAbort` and `SOperationAborted`. Two standalone ASM `ReturnAddr` helpers
+  remain native dependencies.
 
-В старом индексе отсутствовали 41 байт обработчика и эпилога конструктора
-и 7 байт обработчика `Assign`. Владение подтверждают PE-релокации, переходы
-к `@HandleFinally` и очистке, замыкание обеих CFG и следующий адрес в MAP и
-нативной карте. Из тела исключены выравнивающие байты. Тексты ресурсов
-и модуль проверены на обеих сторонах.
+The old index lacked 41 bytes of the constructor's handler/epilogue and 7 bytes
+of `Assign`'s handler. Ownership is confirmed by PE relocations, jumps to
+`@HandleFinally` and cleanup, closure of both CFGs, and the next address in MAP
+and the native map. Alignment padding is excluded. Resource strings and module
+identity are verified on both sides.
 
 ```powershell
 python tools/recovery.py run --claim CLAIM -- PATH_TO_CORE_PYTHON decomp/experiments/rtl-managed-file-and-collections-20261120/verify.py
 ```
 
-`--work NEW_DIRECTORY` сохраняет свежие DLL и MAP. После правки Pascal
-соберите [полный EXE](../../recovered/README.md). В изолированной среде
-проверьте создание, открытие, ошибку ввода-вывода, порядок уведомлений
-после присваивания и после исключения при копировании, а также обработку
-обоих исключений. Эти сценарии и общий чекпоинт ожидаются.
+`--work NEW_DIRECTORY` saves fresh DLL and MAP outputs. After editing Pascal,
+build the [full EXE](../../recovered/README.md). In an isolated environment,
+test file creation, opening, I/O errors, notification order after assignment
+and after copy exceptions, and handling of both exception classes. These
+scenarios and full checkpoint remain pending.

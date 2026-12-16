@@ -1,5 +1,5 @@
-# Завершение SysUtils из RTLProbe123
+# SysUtils Shutdown from RTLProbe123
 
-Финализатор из SysUtils.pas воспроизводит 382 байта EXE. Доказательство связывает парные таблицы жизненного цикла, 29 строковых назначений старта, RTTI двух записей с управляемой строкой и места освобождения. Известные формы обхода списка TerminateProcList подтверждают вызов FreeTerminateProcs как сохраняемую зависимость.
+The finalizer from `SysUtils.pas` reproduces 382 EXE bytes. Proof links paired lifecycle tables, 29 startup string destinations, RTTI of two records containing a managed string, and release sites. Known traversal patterns of `TerminateProcList` confirm the call to `FreeTerminateProcs` as a preserved dependency.
 
-Команда verify.py повторяет Delphi 7, MAP, полный CFG, адресные привязки и точный replay. Проверки правки исходника и поведения остаются открытыми.
+`verify.py` replays Delphi 7, MAP, full CFG, address bindings, and exact replay. Source-edit and behavior checks remain open.

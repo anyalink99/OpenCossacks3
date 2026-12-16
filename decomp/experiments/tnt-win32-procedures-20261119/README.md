@@ -1,7 +1,7 @@
-# Оконные процедуры Win32 в TNT
+# TNT Win32 Window Procedures
 
-Установлены `TWinControlTrap.Win32Proc`, `DefWin32Proc` и `WMNotifyFormatResult` на 468 уникальных байтов. Свежий Delphi MAP, полный CFG, relocation и побайтовый replay подтверждают 420 байтов вне фиксированного индекса. Конструктор передаёт оба адреса в `MakeObjectInstance` и хранит результаты в разных полях. [Границы](forecast.json) · [Доказательства](proof.json)
+`TWinControlTrap.Win32Proc`, `DefWin32Proc`, and `WMNotifyFormatResult` are installed totaling 468 unique bytes. Fresh Delphi MAP, full CFG, relocation, and byte-exact replay confirm 420 bytes outside the fixed index. The constructor passes both addresses to `MakeObjectInstance` and stores the results in distinct fields. [Bounds](forecast.json) · [Proofs](proof.json)
 
-Процедуры используют существующий `TMessage` и заимствуют ссылки на контрол и его прежнюю оконную процедуру. Код сохраняет маршрутизацию IME и определяет формат уведомлений по платформе и окну. `finally` восстанавливает счётчик вложенных вызовов. Владение ловушкой и дескриптором сохраняют TNT и контрол.
+The procedures use the existing `TMessage` and borrow references to the control and its prior window procedure. The code preserves IME routing and selects the notification format based on platform and window. `finally` restores the nested call counter. Ownership of the trap and handle stays with TNT and the control.
 
-После редактирования соберите [полный EXE](../../recovered/README.md). Проверьте `WM_NOTIFYFORMAT`, Unicode-ввод через IME, вложенные вызовы оконной процедуры и её поведение при завершении. Эти проверки ожидаются.
+After editing, build the [full EXE](../../recovered/README.md). Test `WM_NOTIFYFORMAT`, Unicode IME input, nested window-procedure calls, and shutdown behavior. These checks remain pending.

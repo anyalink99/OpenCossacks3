@@ -1,20 +1,20 @@
-# Преобразование строковых Variant Delphi
+# Delphi Variant String Conversions
 
-Семь тел на 1 323 байта. [Границы](forecast.json) · [Доказательства](proof.json)
+Seven bodies totaling 1,323 bytes. [Bounds](forecast.json) · [Proofs](proof.json)
 
-Партия преобразует строковые Variant в Integer, Int64, Boolean, Double,
-TDateTime и Currency, а также выбирает строковое преобразование при cast.
-Вызовы OleAut32 связаны по полным именам пяти API, их ячейкам и
-`GetProcAddress`. Проверены обе перегрузки `TryStrToFloat`, знаковое
-представление Boolean, обработка HRESULT и пути очистки WideString.
+The batch converts string Variants to Integer, Int64, Boolean, Double,
+TDateTime, and Currency, and selects string conversion during casting.
+OleAut32 calls are bound via the full names of five APIs, their cells, and
+`GetProcAddress`. Both `TryStrToFloat` overloads, signed Boolean
+representation, HRESULT handling, and WideString cleanup paths are verified.
 
-Полный модуль компилируется как `VariantsRecovered`. Отдельное имя позволяет
-Delphi разрешать встроенные процедуры через штатный Variants DCU.
-Проверка сверяет остальной исходный текст со справочным снимком.
-Штатные VarUtils, системные преобразования и неустановленные функции
-пока используют существующие привязки.
+The full unit compiles as `VariantsRecovered`. Using a distinct name lets
+Delphi resolve intrinsic procedures through the stock Variants DCU.
+Verification checks the remaining source text against the reference snapshot.
+Stock VarUtils, system conversions, and uninstalled functions currently
+use existing bindings.
 
-После правки соберите [полный EXE](../../recovered/README.md). В изолированном
-сценарии проверьте корректные и ошибочные строки, переполнение, локаль,
-логические значения и освобождение временной WideString.
-Проверки редактирования и выполнения ожидаются.
+After editing, build the [full EXE](../../recovered/README.md). In an isolated
+scenario, test valid and invalid strings, overflow, locale handling,
+booleans, and temporary WideString cleanup.
+Source-edit and runtime verification remain pending.

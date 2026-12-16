@@ -1,13 +1,13 @@
-# Релокации виртуальных методов Delphi
+# Delphi Virtual Method Relocations
 
-В 980 Delphi VMT установлены 20 788 уникальных записей HIGHLOW, по два байта каждая. Это 41 576 физических байт таблицы релокаций. Указатели в самих VMT и код методов в этот объём не входят.
+Across 980 Delphi VMTs, 20,788 unique HIGHLOW entries of two bytes each are installed. This accounts for 41,576 physical bytes of the relocation table. Pointers inside the VMTs themselves and method code are not included in this total.
 
-Правило для 32-битного PE использует адрес начала VMT и порядковый номер виртуального метода. Адрес поля равен базе VMT плюс четыре байта на слот. В младшие 12 бит записи попадает смещение поля внутри страницы, старшие четыре бита задают HIGHLOW. При переходе через границу страницы вывод разделяется существующим заголовком следующего блока. Процедура проверки независимо находит каждый HIGHLOW в каталоге эталона, сверяет нативный указатель со значением слота и проверяет, что метод лежит в исполняемой секции. Смещения размещения в выходном файле описаны в placement.json.
+The 32-bit PE rule uses the VMT start address and virtual method index. The field address equals the VMT base plus four bytes per slot. The low 12 bits of the entry hold the page offset of the field, and the high 4 bits encode HIGHLOW. On crossing a page boundary, output is split by the existing header of the next block. The verification procedure independently locates every HIGHLOW entry in the reference directory, checks the native pointer against the slot value, and verifies that the method lies in the executable section. Output file offsets are described in placement.json.
 
-Основная смешанная сборка собирает asm/vmt_relocation_records.asm входящим в проект NASM. Только интервалы из placement.json снимают зависимость от шаблона оригинала. Остальные байты секции, включая заголовки блоков и записи других владельцев, по-прежнему берутся из opaque.bin. Повторный физический учёт исключает их.
+The main mixed build assembles asm/vmt_relocation_records.asm with the project-bundled NASM. Only intervals from placement.json remove dependence on the original template. Remaining bytes of the section, including block headers and other owners' entries, still come from opaque.bin. Physical re-accounting excludes them.
 
-Из корня подготовленного клона:
+From the root of a prepared clone:
 
     python tools/recovery.py run --claim CLAIM --batch decomp/experiments/vmt-relocation-records-20261124/recovery-targets.json -- python decomp/experiments/vmt-relocation-records-20261124/verify.py
 
-Проверка заново выводит адреса слотов из delphi_metadata.json, инвертирует все 41 576 байт в отдельной копии шаблона, собирает NASM и сравнивает всю физическую секцию .reloc с закреплённым EXE. Список проверенных интервалов в recovery-targets.json использует VA секции .reloc. Исходные адреса самих слотов находятся в CODE. Физический отчёт проверяет входы, выходные байты, пересечения и суммарный вклад. После изменения размещения VMT требуется пересчитать адреса полей и положение записей внутри страниц, затем проверить общий EXE. Изменение поведения и запуск игры в этом эксперименте не проверялись.
+Verification re-derives slot addresses from delphi_metadata.json, inverts all 41,576 bytes in a separate template copy, assembles with NASM, and compares the entire physical .reloc section against the pinned EXE. The list of verified intervals in recovery-targets.json uses .reloc section VAs. The source slot addresses themselves reside in CODE. The physical report verifies inputs, output bytes, overlaps, and total contribution. After moving VMT placement, field addresses and intra-page entry positions must be recalculated and the full EXE re-verified. Behavior modification and game launch were not tested in this experiment.

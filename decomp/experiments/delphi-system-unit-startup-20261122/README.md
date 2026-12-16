@@ -1,7 +1,7 @@
-# Запуск и завершение Delphi System
+# Delphi System Startup and Shutdown
 
-Из [исходников System](../../recovered/pascal-system-file-allocator/System.pas) установлено 294 уникальных байта вне исторического индекса. Код запуска настраивает обработчики RTL, FPU, стандартные потоки, строку командной строки, кодовую страницу и идентификатор главного потока. Код завершения закрывает три стандартных потока и завершает работу распределителя Delphi.
+Installed 294 unique bytes outside the historical index from [System sources](../../recovered/pascal-system-file-allocator/System.pas). Startup code configures RTL handlers, FPU state, standard streams, command-line string, code page, and main thread ID. Shutdown code closes the three standard streams and tears down the Delphi allocator.
 
-[Доказательство](proof.json) подтверждает обе записи таблицы запуска, подробный MAP исходников System и SysInit, ABI Win32, смещения в трёх `TTextRec` и исходные значения переменных. Полный CFG и точный relocation replay проверены на свежем DLL. Байты переменных и вызываемых процедур остаются за их прежними владельцами.
+[Proof](proof.json) confirms both startup-table entries, detailed MAP for `System` and `SysInit` sources, Win32 ABI, offsets inside three `TTextRec` records, and initial variable values. Full CFG and exact relocation replay are verified on a fresh DLL. Bytes of variables and called routines remain with their prior owners.
 
-Для повторения запустите `verify.py` под активным guarded run с [двумя интервалами](cases.json). Для проверки правки используйте отдельный клон и [сборку смешанного EXE](../../recovered/README.md). В собственном процессе проверьте запуск с перенаправленными потоками, разбор строки запуска и нормальное завершение. Правка исходника и выполнение в игре ожидаются.
+To reproduce, run `verify.py` under an active guarded run with the [two intervals](cases.json). For edit testing, use a separate clone and [build a mixed EXE](../../recovered/README.md), then verify startup with redirected streams, command-line parsing, and clean exit in an owned process. Source editing and in-game execution remain pending.

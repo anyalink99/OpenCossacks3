@@ -126,7 +126,7 @@ unit MyUnit;
    - Prefer `GetWindowLongPtr` / `SetWindowLongPtr` with `GWLP_USERDATA` / `GWLP_WNDPROC` under `{$IFDEF CPUX86_64}` (falling back to `GetWindowLong` / `SetWindowLong` on Delphi 7 Win32).
    - Never pack a `TObject` or `Pointer` into a 32-bit `Integer` field or `SendMessage` cast without `LPARAM(PtrInt(Obj))`.
 3. **No new 32-bit inline `asm`.**  
-   All 220+ legacy x86 inline `asm` blocks have been ported to portable pure Pascal. Write new routines in clean Pascal. If an existing x86 `asm` path must be kept temporarily for Win32, guard the pure-Pascal implementation under `{$IFDEF CPUX86_64}` (or prefer pure Pascal for both targets).
+   All 230+ legacy x86 inline `asm` blocks have been ported to portable pure Pascal. Write new routines in clean Pascal. If an existing x86 `asm` path must be kept temporarily for Win32, guard the pure-Pascal implementation under `{$IFDEF CPUX86_64}` (or prefer pure Pascal for both targets).
 4. **Keep binary, file, and network layouts fixed-width.**  
    Never use `Pointer`, `PtrInt`, or `NativeInt` inside packed structs written to disk, savegames, replays, or network packets. Use explicit fixed-width types (`Byte`, `Word`, `SmallInt`, `Cardinal`/`LongWord`, `LongInt`, `Int64`, `Single`, `Double`).
 5. **Guard Win32-only legacy units.**  
@@ -169,15 +169,17 @@ Before opening a pull request, please confirm:
 - [ ] **Determinism intact**: Simulation, pathfinding, and multiplayer-visible logic remains deterministic.
 - [ ] **Tests & scripts pass**: `tools/test_engine_suite.py` (if present) and Python syntax checks for `tools/*.py` pass.
 - [ ] **Clean diff**: No `.dcu`, `.ppu`, `.o`, `.exe`, `.dll`, `.local/`, `build/`, or copyrighted game assets staged.
-- [ ] **Docs updated**: Relevant notes added to `docs/features/`, inline comments, or `PROGRESS.md` when introducing user-facing changes.
+- [ ] **Docs updated**: Relevant notes added to `docs/MODIFICATIONS.md`, `docs/features/`, or inline comments when introducing user-facing changes.
 
 ---
 
 ## Helpful References
 
 - [README.md](README.md) — Project overview and quickstart
+- [docs/MODIFICATIONS.md](docs/MODIFICATIONS.md) — Complete Act 2 engine modification catalog
 - [docs/BUILDING.md](docs/BUILDING.md) — Detailed Win32 & Win64 build and launch guide
 - [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) — Engine and 64-bit architecture overview
 - [docs/ACT1_ARCHIVE.md](docs/ACT1_ARCHIVE.md) — Historical Act 1 100.000% decompilation proof archive
 - [SECURITY.md](SECURITY.md) — Vulnerability disclosure and security guidelines
 - [AGENTS.md](AGENTS.md) — Working rules for AI coding assistants
+- [LICENSE](LICENSE) — Licensing terms and scope notice

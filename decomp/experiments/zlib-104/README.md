@@ -1,361 +1,358 @@
-# Сравнение zlib 1.0.4 и потоков Delphi 7
+# Comparison of zlib 1.0.4 and Delphi 7 Streams
 
-- `proof.json` связывает исходные объявления, свежий MAP, полный CFG и replay
-  для 16 установленных тел. Владение проверяется по индексу, локальному
-  манифесту и ledger. Guarded run проверяет интервалы против удалённого ledger
-  и общей брони.
-- `core-comparison.json` сравнивает девять функций C-ядра на 1 740 байт.
-  Delphi 7 заново связал их из закреплённого штатного `ZLIB.DCU`.
-  Все девять тел совпали побайтово и прошли строгую проверку CFG и полей адресов.
-- Из архива тега `v1.0.4` прочитаны значения `cplens`, `cplext`, `cpdist` и
-  `cpdext`. Все 488 байт совпали между исходными описаниями, DLL и EXE.
-  Обращения к каждой таблице найдены в паре тел `inflate_trees_fixed`.
-  [Архив автора](https://zlib.net/fossils/)
+- `proof.json` links source declarations, fresh MAP, full CFG, and replay
+  for 16 installed bodies. Ownership is checked against the index, local
+  manifest, and ledger. Guarded run checks intervals against the remote ledger
+  and shared claim.
+- `core-comparison.json` compares nine C-core functions totaling 1,740 bytes.
+  Delphi 7 re-linked them from the pinned stock `ZLIB.DCU`.
+  All nine bodies matched byte-for-byte and passed strict CFG and address-field checks.
+- From the `v1.0.4` tag archive, values of `cplens`, `cplext`, `cpdist`, and
+  `cpdext` were read. All 488 bytes matched across source declarations, DLL, and EXE.
+  References to each table were found in the pair of `inflate_trees_fixed` bodies.
+  [Author archive](https://zlib.net/fossils/)
 
-Эти девять совпадений относятся к поставленным объектам Borland. Результаты
-сравнения ядра и таблиц дают ноль исходного зачёта.
+These nine matches belong to Borland-shipped objects. The core and table
+comparison results earn zero source credit.
 
-В настроенном рабочем дереве с материализованным manifest и эталонным EXE
-запустите под активной бронью:
+In a configured working tree with materialized manifest and reference EXE,
+run under an active claim:
 
 ```powershell
 python tools/recovery.py run --claim CLAIM -- python decomp/experiments/zlib-104/verify.py
 python tools/recovery.py run --claim CLAIM -- python decomp/experiments/zlib-104/compare_core.py PATH_TO_ARCHIVE
 ```
 
-Для второго вызова используется gzip-снимок [тега v1.0.4](https://codeload.github.com/madler/zlib/tar.gz/refs/tags/v1.0.4).
-SHA-256 закреплён в скрипте и отчёте. Сборки создаются во временных каталогах.
+The second command uses the gzip snapshot of [tag v1.0.4](https://codeload.github.com/madler/zlib/tar.gz/refs/tags/v1.0.4).
+SHA-256 is pinned in the script and report. Builds are created in temporary directories.
 
-## Свежая компиляция C-исходников
+## Fresh C Source Compilation
 
-[`c-source-comparison.json`](c-source-comparison.json) фиксирует сборку
-14 C-файлов исторического релиза Borland C++ 5.5.1 и ILINK32 5.00 с ABI
-регистровых вызовов `-pr`. Единственная правка касается входа тестового
-`example.c`: для вызова из консольного startup он объявлен `__cdecl`.
-В обоих профилях штатный тест проверил сжатие и распаковку, gzip, большие
-буферы, синхронизацию потока и словарь.
+[`c-source-comparison.json`](c-source-comparison.json) records building
+14 C files of the historical release with Borland C++ 5.5.1 and ILINK32 5.00 using the
+register calling convention ABI `-pr`. The sole edit touches the entry of test
+`example.c`: it is declared `__cdecl` for invocation from console startup.
+In both profiles the standard test verified compression and decompression, gzip, large
+buffers, stream sync, and preset dictionaries.
 
-| Профиль | Точные тела из 25 кандидатов | Совпавшие таблицы |
+| Profile | Exact bodies out of 25 candidates | Matched tables |
 | --- | --- | --- |
-| `-Od -k-` | 0 | 4, 488 байт |
-| `-O -r- -k-` | `adler32`, 567 байт | 4, 488 байт |
+| `-Od -k-` | 0 | 4, 488 bytes |
+| `-O -r- -k-` | `adler32`, 567 bytes | 4, 488 bytes |
 
-Сравнение берёт имена из MAP и метки из IDR, ограничивает чтение кода
-скомпилированного EXE соседним MAP-символом, а чтение оригинала — фиксированными
-интервалами. Три разнесённых тела получили диагностику первого интервала.
-Полное совпадение засчитывается после строгой проверки инструкций, CFG и
-адресных полей. В лучшем профиле на смещении +21 от `deflateInit_` компилятор
-выдал `push [ebp-0xc]`, а игровой EXE загружает значение в EAX перед `push eax`.
-У `inflate_trees_fixed` уже в прологе различаются размеры кадров: 0x4cc и
-0x4e0. Четыре таблицы сверены с C-объявлениями. В свежей сборке адрес каждой
-таблицы подтверждён релокацией в `inflate_trees_fixed`.
+Comparison takes names from MAP and labels from IDR, bounding compiled EXE code
+reads by the adjacent MAP symbol and original reads by fixed intervals. Three
+split bodies received first-interval diagnostics. A full match is credited only
+after strict instruction, CFG, and address-field checks. In the best profile,
+at offset +21 of `deflateInit_`, the compiler emitted `push [ebp-0xc]`, whereas
+the game EXE loads the value into EAX before `push eax`. In `inflate_trees_fixed`,
+frame sizes already differ in the prologue: `0x4cc` vs `0x4e0`. The four tables
+were verified against C declarations. In the fresh build, each table address is
+confirmed by a relocation in `inflate_trees_fixed`.
 
-Ветка сохраняет C-ядро на нативных адресах. Для следующей пробы нужен новый
-факт о версии или настройках компилятора Borland либо об отличиях их C-исходников.
-Один совпавший алгоритм и тесты автономного EXE дают основание для последующего
-сопоставления, а установка ядра требует доказательств его полного кода,
-таблиц, разделяемого состояния и связей с Delphi.
+The branch keeps the C core at native addresses. The next probe needs a new
+fact about the Borland compiler version or flags, or differences in their C source.
+One matching algorithm and standalone EXE tests justify further comparison, while
+installing the core requires proof of its full code, tables, shared state, and
+Delphi bindings.
 
-Для воспроизведения подготовьте архивы
+To reproduce, prepare the archives
 [zlib v1.0.4](https://codeload.github.com/madler/zlib/tar.gz/refs/tags/v1.0.4)
-и [Borland Free Command Line Tools 5.5.1](https://webspace.science.uu.nl/~kouzn101/CONTENT/freecommandLinetools.exe).
-Скрипт проверяет оба архива и хеши компилятора и линкера. 7-Zip распаковывает
-поставку во временный каталог.
+and [Borland Free Command Line Tools 5.5.1](https://webspace.science.uu.nl/~kouzn101/CONTENT/freecommandLinetools.exe).
+The script checks both archives and compiler/linker hashes. 7-Zip unpacks the
+distribution into a temporary directory.
 
 ```powershell
 python tools/recovery.py run --claim CLAIM -- python decomp/experiments/zlib-104/compare_c_source.py ZLIB_ARCHIVE BORLAND_ARCHIVE
 ```
 
-## Происхождение объектов Borland
+## Provenance of Borland Objects
 
-`IdCompressionIntercept.pas`, переданный Borland проекту Indy, идентифицирует
-версию 1.0.4 и перечисляет те же девять `.obj`, что и `ZLib.pas` Delphi 7.
-Во всех девяти файлах из закреплённого архива Indy OMF-комментарий производителя
-гласит `Borland C++ 5.0`. Записи о зависимостях указывают на C-файлы и каталог
-`c:\bc4\include`. У `deflate.c` и `inflate.c` в записях указано 10 декабря 1996,
-у `inftrees.c` и `trees.c` — 24 июля 1996. Эти записи отражают даты файлов.
-Исходных C-файлов и строки запуска компилятора в найденном архиве нет.
-[Коммит Indy](https://github.com/IndySockets/Indy9/tree/853621a57783c731c0ec4b5cd8ea8546c3a2f675)
-· [Исходный Pascal-модуль в поставке](../../reference/delphi7/Source/Indy/IdCompressionIntercept.pas)
+`IdCompressionIntercept.pas`, contributed by Borland to the Indy project, identifies
+version 1.0.4 and lists the exact same nine `.obj` files as Delphi 7's `ZLib.pas`.
+In all nine files from the pinned Indy archive, the OMF producer comment reads
+`Borland C++ 5.0`. Dependency records point to C files and directory
+`c:\bc4\include`. `deflate.c` and `inflate.c` record December 10, 1996, while
+`inftrees.c` and `trees.c` record July 24, 1996. These records reflect file dates.
+Source C files and compiler command lines are absent from the found archive.
+[Indy commit](https://github.com/IndySockets/Indy9/tree/853621a57783c731c0ec4b5cd8ea8546c3a2f675)
+· [Shipped Pascal unit](../../reference/delphi7/Source/Indy/IdCompressionIntercept.pas)
 
-После свежей линковки этих объектов с исходным `ZLib.pas` Delphi 7 проверены
-51 индексированный интервал на 29 319 байт. В позициях 108 полей `HIGHLOW`
-у трёх образов совпали места и типы релокаций. Все байты вне этих полей совпали
-между сборкой Indy, сборкой из штатного `ZLIB.DCU` и игровым EXE. Четыре
-таблицы совпали полностью. Этот результат связывает метку компилятора с ядром
-игры. Он не устанавливает эквивалентность всех целей релокаций.
-[Сверка объектов](borland-objects-comparison.json)
+After freshly linking these objects with original Delphi 7 `ZLib.pas`, 51 indexed
+intervals totaling 29,319 bytes were checked. Across 108 `HIGHLOW` field positions,
+relocation sites and types matched across all three images. All bytes outside
+those fields matched across the Indy build, stock `ZLIB.DCU` build, and game EXE.
+The four tables matched completely. This result links the compiler tag to the game
+core, without establishing equivalence of every relocation target.
+[Object comparison](borland-objects-comparison.json)
 
-## Повторная C-сборка на Borland C++ 5.0
+## Repeated C Build on Borland C++ 5.0
 
-Архивный `bcc32.exe` представился как Borland C++ 5.0 for Win32.
-Проверены флаги `-3 -a4 -pr -O -r- -k- -d`. Это профиль эксперимента.
-По объектам и инструкциям подтверждены регистровые вызовы ядра
-(`EAX/EDX/ECX`) и `cdecl` на границе с `_memcpy` и `_memset`.
-Вызовы `fastcall` соответствуют `-pr`, который применялся в пробе.
-Исторический набор ключей и точную ревизию компилятора комментарии не содержат.
+The archived `bcc32.exe` identifies itself as Borland C++ 5.0 for Win32.
+Flags `-3 -a4 -pr -O -r- -k- -d` were tested as an experimental profile.
+Objects and instructions confirm register calls for the core (`EAX/EDX/ECX`)
+and `cdecl` at the `_memcpy` and `_memset` boundary. `fastcall` calls match `-pr`
+used in the probe. Comments do not record the historical flag set or exact
+compiler revision.
 
-Оба варианта с этим профилем дали **1 точное тело из 25**, `adler32`
-на 567 байт, и совпадение всех четырёх таблиц. Публичный C-релиз прошёл
-штатный автономный пример. Второй вариант перелинкован с обёрткой Delphi 7
-после ограниченной реконструкции поведения аллокаторов и сообщений.
-В оригинале `deflateInit2_` требует оба callback, `inflateInit2_`
-использует переданный аллокатор, а сообщения `deflate` ссылаются на литерал
-из одного пробела. Оригинальные объекты не ссылаются на `zcalloc`, `zcfree`
-и `z_errmsg`. Это дополнительное свидетельство отличий от публичного C-релиза.
-Реконструкция прошла линковку, её проверка ограничена статическим сравнением.
-Доказательства для установки исходного ядра остаются открытыми.
-[Сравнение C-сборок](bc50-source-comparison.json)
+Both variants under this profile produced **1 exact body out of 25**, `adler32`
+at 567 bytes, plus exact matches for all four tables. The public C release passed
+the standard standalone example. The second variant was relinked with the Delphi 7
+wrapper after a bounded reconstruction of allocator and message behavior.
+In the original, `deflateInit2_` requires both callbacks, `inflateInit2_` uses
+the supplied allocator, and `deflate` messages reference a single-space string
+literal. Original objects do not reference `zcalloc`, `zcfree`, or `z_errmsg`.
+This is additional evidence of divergence from the public C release.
+The reconstruction linked cleanly; verification is limited to static comparison.
+Proofs for installing the source core remain open.
+[C build comparison](bc50-source-comparison.json)
 
-Для воспроизведения используйте ZIP-снимки закреплённых коммитов
+To reproduce, use ZIP snapshots of the pinned commits
 [Indy](https://codeload.github.com/IndySockets/Indy9/zip/853621a57783c731c0ec4b5cd8ea8546c3a2f675)
-и [Borland C++ 5.0](https://codeload.github.com/earthsiege2/borland-cpp-ide/zip/68856aab0269a3f2ccc314c2b54380ed3979bf12).
-Пробы сверяют SHA архивов. Вторая проба также проверяет SHA `bcc32.exe`
-и `tlink32.exe`.
+and [Borland C++ 5.0](https://codeload.github.com/earthsiege2/borland-cpp-ide/zip/68856aab0269a3f2ccc314c2b54380ed3979bf12).
+Probes verify archive SHAs. The second probe also checks SHAs of `bcc32.exe`
+and `tlink32.exe`.
 
 ```powershell
 python tools/recovery.py run --claim CLAIM -- python decomp/experiments/zlib-104/compare_borland_objects.py INDY_ZIP
 python tools/recovery.py run --claim CLAIM -- python decomp/experiments/zlib-104/compare_bc50_source.py ZLIB_ARCHIVE BC50_ZIP
 ```
 
-## Сверка `deflateInit_` до линковки
+## Pre-Link Verification of `deflateInit_`
 
-Из публичного `deflate.c` zlib 1.0.4 собран `deflate.obj` с `bcc32.exe` и
-`bcc32i.exe` из того же закреплённого архива. Скрипт находит
-`@deflateInit_` по `PUBDEF`, извлекает инструкции до `ret` из `LEDATA` и
-проверяет поля `FIXUPP` внутри тела. Эталон взят из `DEFLATE.OBJ` Indy 9.
+`deflate.obj` was compiled from public zlib 1.0.4 `deflate.c` with `bcc32.exe`
+and `bcc32i.exe` from the same pinned archive. The script locates `@deflateInit_`
+via `PUBDEF`, extracts instructions up to `ret` from `LEDATA`, and checks `FIXUPP`
+fields inside the body. The reference comes from Indy 9's `DEFLATE.OBJ`.
 
-| Сборка | Байтов в теле | Первое отличие от Indy |
+| Build | Body bytes | First diff vs Indy |
 | --- | ---: | --- |
 | Indy 9 | 51 | |
-| BCC32 с основным профилем, с `-Od` вместо `-O` или с `-4` вместо `-3` | 49 | `+0x15` |
-| BCC32I с основным профилем | 80 | `+0x04` |
+| BCC32 with base profile, `-Od` instead of `-O`, or `-4` instead of `-3` | 49 | `+0x15` |
+| BCC32I with base profile | 80 | `+0x04` |
 
-Для всех трёх профилей BCC32 получились одни и те же байты тела. У Indy
-два аргумента проходят через `mov` и `push` регистра. У BCC32 эти аргументы
-кладутся в стек инструкциями `push` с операндом в памяти. В обоих объектах
-вызов разрешается по относительному смещению к `@deflateInit2_` в том же
-сегменте. У BCC32I другой пролог и есть `FIXUPP` внутри тела по `+0x40`.
-Его OMF-комментарий производителя гласит `Intel Reference Compiler`.
-У BCC32 он совпадает с Indy, `Borland C++ 5.0`. Точный профиль среди
-проверенных не найден. Сравнение тел `deflateInit2_` и `inflateInit2_` в этой
-пробе не запускалось.
+All three BCC32 profiles produced identical body bytes. In Indy, two arguments
+go through register `mov` and `push`. In BCC32, those arguments are pushed onto
+the stack via memory-operand `push` instructions. In both objects the call
+resolves via relative offset to `@deflateInit2_` in the same segment. BCC32I has
+a different prologue and an internal `FIXUPP` at `+0x40`. Its OMF producer
+comment reads `Intel Reference Compiler`, whereas BCC32 matches Indy's
+`Borland C++ 5.0`. No exact profile was found among those tested. Comparison of
+`deflateInit2_` and `inflateInit2_` was not run in this probe.
 
-[Байты, инструкции и флаги](init-omf-comparison.json)
+[Bytes, instructions, and flags](init-omf-comparison.json)
 
 ```powershell
 python tools/recovery.py run --claim CLAIM -- python decomp/experiments/zlib-104/compare_init_omf.py ZLIB_ARCHIVE BC50_ZIP INDY_ZIP
 ```
 
-## Сверка `deflateInit2_` и `inflateInit2_` до линковки
+## Pre-Link Verification of `deflateInit2_` and `inflateInit2_`
 
-Проба использует тот же `bcc32.exe` и исходный профиль `-3 -a4 -pr -O -r- -k- -d`.
-Тела извлечены из `DEFLATE.OBJ` и `INFLATE.OBJ` по `PUBDEF` и `LEDATA`.
-Выравнивающие `nop` после `ret` учтены отдельно. Все выпуски получены с `-c`.
+The probe uses the same `bcc32.exe` and baseline profile `-3 -a4 -pr -O -r- -k- -d`.
+Bodies are extracted from `DEFLATE.OBJ` and `INFLATE.OBJ` via `PUBDEF` and `LEDATA`.
+Padding `nop`s after `ret` are tracked separately. All outputs are compiled with `-c`.
 
-**Правки исходников.** На исходном профиле публичная версия даёт 699 и 332 байта,
-Indy — 680 и 286. С теми же флагами ранее восстановленные правки C дают 680 и 286
-байт. В `deflateInit2_` Indy проверяет оба callback и возвращает `Z_MEM_ERROR`, если
-один отсутствует. При ошибке выделения рабочих буферов сообщение ссылается на
-строку из одного пробела. В `inflateInit2_` Indy вызывает переданный аллокатор,
-убрав автоустановку `zcalloc`, `zcfree` и обнуление `opaque` в этой ветке.
-Эти наблюдения воспроизведены изменениями из `compare_bc50_source.adapt`.
+**Source edits.** Under the baseline profile, the public release gives 699 and 332 bytes,
+Indy gives 680 and 286. With the same flags, the previously recovered C edits yield
+680 and 286 bytes. In `deflateInit2_`, Indy checks both callbacks and returns
+`Z_MEM_ERROR` if either is missing. On work-buffer allocation failure, the message
+references a single-space string. In `inflateInit2_`, Indy calls the supplied
+allocator, removing auto-assignment of `zcalloc`, `zcfree`, and zeroing `opaque`
+on that branch. These observations are reproduced by changes in `compare_bc50_source.adapt`.
 
-**Флаги компилятора.** При неизменных адаптированных C-исходниках `-a1` вместо `-a4`
-воспроизводит размеры и смещения полей `deflate_state` из Indy. В частности,
-`sizeof(deflate_state)` меняется с `0x16b8` на `0x16b1`, `w_size` с `+0x20` на `+0x1e`,
-а `lit_bufsize` с `+0x1690` на `+0x168b`. `-OS` воспроизводит порядок независимых
-инструкций в обоих телах. Например, в `inflateInit2_` вызов аллокатора получает
-те же аргументы, а `test eax,eax` выполняется перед записью `state`, как в Indy.
-[Руководство Borland C++ 5, раздел Pentium instruction scheduling](https://www.bitsavers.org/pdf/borland/borland_C%2B%2B/Borland_C%2B%2B_Version_5_Users_Guide_1997.pdf)
+**Compiler flags.** With adapted C sources unchanged, `-a1` instead of `-a4`
+reproduces `deflate_state` field sizes and offsets from Indy. Specifically,
+`sizeof(deflate_state)` changes from `0x16b8` to `0x16b1`, `w_size` from `+0x20` to `+0x1e`,
+and `lit_bufsize` from `+0x1690` to `+0x168b`. `-OS` reproduces the ordering of
+independent instructions in both bodies. For example, in `inflateInit2_` the
+allocator call receives the same arguments and `test eax,eax` executes before
+storing `state`, just as in Indy.
+[Borland C++ 5 User's Guide, Pentium instruction scheduling](https://www.bitsavers.org/pdf/borland/borland_C%2B%2B/Borland_C%2B%2B_Version_5_Users_Guide_1997.pdf)
 
-| Адаптированная сборка | Отличающихся байтов `deflateInit2_` | Отличающихся байтов `inflateInit2_` |
+| Adapted build | Differing bytes in `deflateInit2_` | Differing bytes in `inflateInit2_` |
 | --- | ---: | ---: |
-| Исходный профиль | 241 | 51 |
-| `-a1` вместо `-a4` | 224 | 51 |
-| Добавлен `-OS` | 34 | 3 |
-| `-a1` и `-OS` | 2 | 3 |
+| Baseline profile | 241 | 51 |
+| `-a1` instead of `-a4` | 224 | 51 |
+| Added `-OS` | 34 | 3 |
+| `-a1` and `-OS` | 2 | 3 |
 
-На последнем профиле оба тела совпадают после проверки адресных полей по цели.
-Все пять отличающихся сырых байтов лежат в относительных смещениях вызовов
-`deflateEnd`, `deflateReset`, `inflateEnd` и `inflateReset`. Цели подтверждены
-по `PUBDEF`. `FIXUPP` указывает на те же строки, `adler32` и `inflate_blocks_new`.
-Внутренние переходы проверены побайтово. Вне этих двух тел обёртка `deflateInit_`
-по-прежнему занимает 49 вместо 51 байта. Историческая строка сборки и совпадение
-целых `.obj` не установлены.
-[Спецификация OMF, раздел FIXUPP](https://refspecs.linuxfoundation.org/elf/TIS1.1.pdf)
+On the last profile, both bodies match after checking address fields by target.
+All five differing raw bytes lie in relative call offsets to `deflateEnd`,
+`deflateReset`, `inflateEnd`, and `inflateReset`. Targets are confirmed via
+`PUBDEF`. `FIXUPP` points to the same strings, `adler32`, and `inflate_blocks_new`.
+Internal branches were checked byte-for-byte. Outside these two bodies, the
+`deflateInit_` wrapper still takes 49 instead of 51 bytes. Neither the historical
+build command nor whole-`.obj` match is established.
+[OMF specification, FIXUPP section](https://refspecs.linuxfoundation.org/elf/TIS1.1.pdf)
 
-[Отчёт с инструкциями, целями и флагами](init2-omf-comparison.json)
+[Report with instructions, targets, and flags](init2-omf-comparison.json)
 
 ```powershell
 python tools/recovery.py run --claim CLAIM -- python decomp/experiments/zlib-104/compare_init2_omf.py ZLIB_ARCHIVE BC50_ZIP INDY_ZIP
 ```
 
-## Сверка девяти объектов ядра с Indy
+## Comparing Nine Core Objects Against Indy
 
-BCC32 собрал девять единиц C из версии 1.0.4 с правками аллокаторов и сообщений
-из `compare_bc50_source.adapt`. Профиль `-3 -a1 -pr -O -r- -k- -d -OS`, только
-`-c`. Сравнение читает `SEGDEF`, `PUBDEF`, `EXTDEF`, `LEDATA`, `LIDATA` и `FIXUPP`.
-Для `_TEXT` единица сравнения — интервал между `PUBDEF` или границей секции.
-Один интервал может включать статические функции. Адресные поля сверяются по
-символу, содержимому уникальной строки либо позиции в сегменте или интервале.
-Позиционное сравнение даёт диагностику таблиц переходов и локальных ссылок.
-Выравнивающий хвост распознаётся как до трёх `nop` после декодированного `ret`.
+BCC32 compiled nine C translation units from version 1.0.4 with allocator and
+message edits from `compare_bc50_source.adapt`. Profile `-3 -a1 -pr -O -r- -k- -d -OS`,
+`-c` only. Comparison parses `SEGDEF`, `PUBDEF`, `EXTDEF`, `LEDATA`, `LIDATA`, and `FIXUPP`.
+For `_TEXT`, the unit of comparison is the interval between `PUBDEF` symbols or
+section boundaries. A single interval may include static functions. Address fields
+are matched by symbol, unique string contents, or position within a segment or
+interval. Positional comparison diagnoses jump tables and local references.
+Alignment tails are recognized as up to three `nop` bytes after a decoded `ret`.
 
-| Модуль | `_TEXT` Indy / BCC32, байт | Интервалы с остаточными отличиями / всего |
+| Module | `_TEXT` Indy / BCC32, bytes | Intervals with residual diffs / total |
 | --- | ---: | ---: |
 | `adler32` | 567 / 567 | 0 / 1 |
-| `deflate` | 7 032 / 6 991 | 6 / 8 |
-| `inflate` | 2 412 / 2 401 | 1 / 7 |
-| `inftrees` | 2 441 / 2 307 | 4 / 5 |
-| `trees` | 12 256 / 11 782 | 6 / 6 |
-| `infblock` | 5 310 / 5 289 | 2 / 5 |
-| `infcodes` | 3 418 / 3 409 | 1 / 3 |
+| `deflate` | 7,032 / 6,991 | 6 / 8 |
+| `inflate` | 2,412 / 2,401 | 1 / 7 |
+| `inftrees` | 2,441 / 2,307 | 4 / 5 |
+| `trees` | 12,256 / 11,782 | 6 / 6 |
+| `infblock` | 5,310 / 5,289 | 2 / 5 |
+| `infcodes` | 3,418 / 3,409 | 1 / 3 |
 | `infutil` | 460 / 454 | 1 / 1 |
-| `inffast` | 1 174 / 1 174 | 0 / 1 |
+| `inffast` | 1,174 / 1,174 | 0 / 1 |
 
-Из 37 интервалов `_TEXT` пять совпали напрямую, пять отличаются только хвостовыми
-NOP, четыре — только адресными полями, два — обоими. Остался 21 интервал.
-У Indy все `PUBDEF` в `_TEXT` выровнены на четыре байта. В частности, 15 записей
-таблицы переходов `inflate` сдвинулись вслед за началом функции на 11 байт
-и указывают на те же позиции внутри её тела. В модуле `inflate.obj` остается
-разница в машинных инструкциях потоковой обёртки `inflateInit_`.
+Of 37 `_TEXT` intervals, five matched directly, five differ only in trailing NOPs,
+four only in address fields, and two in both. 21 intervals remained. In Indy,
+all `PUBDEF` entries in `_TEXT` are 4-byte aligned. Specifically, 15 entries of
+the `inflate` jump table shifted by 11 bytes along with the function start and
+point to the same offsets inside its body. In `inflate.obj`, an instruction
+difference remains in the `inflateInit_` stream wrapper.
 
-В обеих обёртках `*Init_` и при вызовах `_memcpy` в `inflate_flush` и
-`inflate_set_dictionary` Indy загружает аргументы через `mov` и кладёт регистры
-в стек. Новая сборка использует `push` с операндом в памяти. В `inflate_flush`
-также изменился порядок загрузок при сравнениях указателей. Расходятся большие
-участки `trees`, `inftrees`, `deflate` и два цикла распаковки `inflate_blocks`
-и `inflate_codes`. Например, локальный кадр `inflate_trees_fixed` составляет
-`0x4e0` байт у Indy и `0x4cc` в пробе. Точная причина этих отличий открыта.
+In both `*Init_` wrappers and `_memcpy` calls in `inflate_flush` and
+`inflate_set_dictionary`, Indy loads arguments via `mov` and pushes registers.
+The fresh build uses memory-operand `push`. In `inflate_flush`, load ordering
+also changed in pointer comparisons. Large regions diverge in `trees`, `inftrees`,
+`deflate`, and two decompression loops in `inflate_blocks` and `inflate_codes`.
+For example, the local frame of `inflate_trees_fixed` is `0x4e0` bytes in Indy
+and `0x4cc` in the probe. The exact cause of these differences remains open.
 
-Размеры и содержимое `_BSS` совпадают во всех девяти объектах. Секции `_DATA`
-одинаковы по размеру. Восемь совпадают целиком. В `deflate.obj` различаются
-10 байт в десяти полях релокаций таблицы `configuration_table`. В обеих таблицах
-те же числовые параметры и схема ссылок на три локальные точки кода. Эти точки
-требуют отдельного сопоставления тел. Наборы внешних символов совпадают во всех
-девяти модулях. `adler32.obj` и `inffast.obj` различаются только записями `COMENT`.
+`_BSS` sizes and contents match across all nine objects. `_DATA` sections have
+identical sizes; eight match completely. In `deflate.obj`, 10 bytes differ across
+ten relocation fields of `configuration_table`. Both tables hold the same numeric
+parameters and reference pattern to three local code points, which require
+separate body matching. External symbol sets match across all nine modules.
+`adler32.obj` and `inffast.obj` differ only in `COMENT` records.
 
-[Отчёт по всем секциям, интервалам и адресным полям](core-omf-comparison.json)
+[Report on all sections, intervals, and address fields](core-omf-comparison.json)
 
 ```powershell
 python tools/recovery.py run --claim CLAIM -- python decomp/experiments/zlib-104/compare_core_omf.py ZLIB_ARCHIVE BC50_ZIP INDY_ZIP --objects-dir .local/zlib-core-104/core-omf-bcc32
 ```
 
-## Стек `inflate_trees_fixed` и флаг `-Ov`
+## `inflate_trees_fixed` Stack Frame and `-Ov`
 
-Контрольные сборки `inftrees.c` и `trees.c` отличаются только добавлением `-Ov`
-к профилю `-3 -a1 -pr -O -r- -k- -d -OS`. SHA исходников и ранее внесённых
-правок совпадают у обеих сборок. В руководстве Borland `-Ov` соответствует
-оптимизации индукционных переменных циклов.
-[Руководство Borland C++, раздел Induction Variables](https://www.bitsavers.org/pdf/borland/borland_C%2B%2B/Borland_C%2B%2B_Version_3.0_Users_Guide_1991.pdf)
+Control builds of `inftrees.c` and `trees.c` differ only by adding `-Ov` to
+profile `-3 -a1 -pr -O -r- -k- -d -OS`. Source SHAs and prior edits match across
+both builds. In the Borland manual, `-Ov` enables loop induction variable optimization.
+[Borland C++ User's Guide, Induction Variables](https://www.bitsavers.org/pdf/borland/borland_C%2B%2B/Borland_C%2B%2B_Version_3.0_Users_Guide_1991.pdf)
 
-| Параметр `inflate_trees_fixed` | Прежний профиль | С `-Ov` | Indy |
+| `inflate_trees_fixed` parameter | Prior profile | With `-Ov` | Indy |
 | --- | ---: | ---: | ---: |
-| Кадр стека | `0x4cc` | `0x4e0` | `0x4e0` |
-| Начало `unsigned c[288]` относительно EBP | `-0x494` | `-0x4a8` | `-0x4a8` |
-| Стековые указатели циклов | 0 | 5 | 5 |
-| Байтов от входа до конца `ret` | 402 | 455 | 455 |
+| Stack frame | `0x4cc` | `0x4e0` | `0x4e0` |
+| Start of `unsigned c[288]` relative to EBP | `-0x494` | `-0x4a8` | `-0x4a8` |
+| Stack loop pointers | 0 | 5 | 5 |
+| Bytes from entry to end of `ret` | 402 | 455 | 455 |
 
-В обоих объектах с кадром `0x4e0` пять циклов держат текущий адрес записи в
-`[ebp-0x18]`, `[ebp-0x1c]`, `[ebp-0x20]`, `[ebp-0x24]` и `[ebp-0x28]`.
-Каждый указатель увеличивается на 4 после записи в массив. Прежний профиль
-использует `[ebp + index*4 - 0x494]` внутри циклов. Размер массива остаётся
-1152 байта. Все дополнительные 20 байт воспроизводятся ключом компилятора
-без новых правок C.
+In both `0x4e0`-frame objects, five loops hold their current write address in
+`[ebp-0x18]`, `[ebp-0x1c]`, `[ebp-0x20]`, `[ebp-0x24]`, and `[ebp-0x28]`.
+Each pointer increments by 4 after writing to the array. The prior profile uses
+`[ebp + index*4 - 0x494]` inside the loops. The array size remains 1,152 bytes.
+All 20 additional bytes are reproduced by the compiler switch with no new C edits.
 
-В теле с `-Ov` относительно Indy различаются четыре байта. Два входят в
-адресное поле `falloc`, описанное в `FIXUPP`. Код `falloc` и его ссылка в `_BSS`
-совпали. Ещё два входят в
-смещения вызовов `huft_build` по адресу `_TEXT+0` в обоих объектах. Остальные
-инструкции и цели `FIXUPP` совпали. У Indy после тела дополнительный `nop`.
+In the `-Ov` body vs Indy, four bytes differ. Two belong to the `falloc` address
+field described in `FIXUPP`; `falloc` code and its `_BSS` reference match. The
+other two belong to relative call offsets to `huft_build` at `_TEXT+0` in both
+objects. All other instructions and `FIXUPP` targets match. Indy has an extra
+trailing `nop`.
 
-Ключ приблизил оба модуля. `_TEXT` `inftrees` вырос с 2307 до 2429 байт при
-2441 у Indy, а `_TEXT` `trees` — с 11 782 до 12 227 при 12 256 у Indy.
-Начальный интервал `huft_build` с `-Ov` совпал по длине, осталось 38
-сравниваемых различий вне сопоставленных адресных полей. В `trees` участок
-до `_tr_init` теперь одинаков по длине. Два оставшихся байта входят в
-смещения локальных вызовов на `+0x2b8` и `+0x2db` от начала `_TEXT`.
-Сопоставление тел этих целей и других частей `trees` и `inftrees` открыто.
+The switch brought both modules closer. `inftrees` `_TEXT` grew from 2,307 to
+2,429 bytes vs Indy's 2,441, and `trees` `_TEXT` grew from 11,782 to 12,227 vs
+Indy's 12,256. The leading `huft_build` interval matched in length under `-Ov`,
+leaving 38 comparable diffs outside matched address fields. In `trees`, the
+region up to `_tr_init` now matches in length; two remaining bytes are local call
+offsets at `+0x2b8` and `+0x2db` from `_TEXT` start. Matching bodies of those
+targets and remaining parts of `trees` and `inftrees` remains open.
 
-[Отчёт по стеку и обоим модулям](fixed-stack-comparison.json)
+[Stack and module comparison report](fixed-stack-comparison.json)
 
 ```powershell
 python tools/recovery.py run --claim CLAIM -- python decomp/experiments/zlib-104/compare_fixed_stack.py ZLIB_ARCHIVE BC50_ZIP INDY_ZIP
 ```
 
-## Стек `huft_build` и цели вызовов `tr_static_init`
+## `huft_build` Stack Frame and `tr_static_init` Call Targets
 
-В `huft_build` профиль BCC32 с `-Ov` воспроизводит границы и типы инструкций
-Indy на всём интервале до `inflate_trees_bits`. Из 39 различающихся байтов один
-входит в относительный вызов `inflate_trees_free`. Обе цели подтверждены по
-`PUBDEF`. Из оставшихся 38 один меняет размер кадра с `0x59c` у Indy на
-`0x5a0` у BCC32, а 37 относятся к смещениям операндов относительно `EBP`.
+In `huft_build`, the BCC32 profile with `-Ov` reproduces Indy's bounds and
+instruction types across the entire interval up to `inflate_trees_bits`. Of 39
+differing bytes, one belongs to the relative call to `inflate_trees_free` (both
+targets confirmed via `PUBDEF`). Of the remaining 38, one changes frame size from
+`0x59c` in Indy to `0x5a0` in BCC32, and 37 are operand displacements relative to `EBP`.
 
-Indy использует `[ebp-0x58]` сперва для указателя на `c[j]` в цикле дополнения
-счётчиков длин, затем для указателя на `c[k]` при построении таблиц. BCC32
-выделяет второму указателю `[ebp-0x5c]`, сдвигая остальные затронутые слоты на
-четыре байта. В каждой из 37 инструкций остальные байты совпадают. Проба
-`-Oe` дала те же машинные байты и кадр `0x5a0`. Историческая причина совместного использования
-слота остаётся открытой. [Руководство Borland C++ 5, раздел Global register allocation](https://www.bitsavers.org/pdf/borland/borland_C%2B%2B/Borland_C%2B%2B_Version_5_Users_Guide_1997.pdf)
+Indy reuses `[ebp-0x58]` first for the pointer to `c[j]` in the length-count
+completion loop, then for the pointer to `c[k]` during table construction. BCC32
+allocates `[ebp-0x5c]` for the second pointer, shifting other affected slots by
+four bytes. In each of the 37 instructions, all other bytes match. Testing `-Oe`
+yielded the same machine bytes and `0x5a0` frame. The historical reason for slot
+sharing remains open. [Borland C++ 5 User's Guide, Global register allocation](https://www.bitsavers.org/pdf/borland/borland_C%2B%2B/Borland_C%2B%2B_Version_5_Users_Guide_1997.pdf)
 
-В `tr_static_init` два отличающихся байта находятся в полях относительных
-вызовов. Имена статических целей подтверждает отдельный листинг `bcc32 -S`.
-Проверка декодирует вызовы и сравнивает тела целей до `ret`, включая границы
-внутренних переходов.
+In `tr_static_init`, two differing bytes lie in relative call fields. Static
+target names are confirmed by a separate `bcc32 -S` listing. Verification decodes
+calls and compares target bodies up to `ret`, including internal branch bounds.
 
-| Вызов в `_TEXT` | Цель | Адрес Indy / BCC32 в `_TEXT` | Проверка тела |
+| Call in `_TEXT` | Target | Indy / BCC32 address in `_TEXT` | Body verification |
 | --- | --- | --- | --- |
-| `+0x2b8` | `gen_codes` | `+0x92c` / `+0x926` | 195 байт, совпали с учётом одного вызова той же `bi_reverse` |
-| `+0x2db` | `bi_reverse` | `+0x2db0` / `+0x2d97` | 55 байт, полное совпадение |
+| `+0x2b8` | `gen_codes` | `+0x92c` / `+0x926` | 195 bytes, matched accounting for one call to the same `bi_reverse` |
+| `+0x2db` | `bi_reverse` | `+0x2db0` / `+0x2d97` | 55 bytes, exact match |
 
-Все 772 байта `tr_static_init` совпадают после сверки этих двух относительных
-вызовов. [Отчёт с инструкциями и целями](huft-calls-comparison.json)
+All 772 bytes of `tr_static_init` match after verifying these two relative calls.
+[Report with instructions and targets](huft-calls-comparison.json)
 
 ```powershell
 python tools/recovery.py run --claim CLAIM -- python decomp/experiments/zlib-104/compare_huft_calls.py ZLIB_ARCHIVE BC50_ZIP INDY_ZIP
 ```
 
-## Точная сборка C-ядра и локальная подстановка в EXE
+## Exact C-Core Build and Local EXE Substitution
 
-Закреплённый BCC32 5.0 воспроизводит девять объектов Indy из zlib 1.0.4 с
-правками `compare_bc50_source.adapt` на профиле `-3 -a1 -pr -O2 -r- -k- -d`.
-Каждая единица компиляции передаётся отдельному процессу. При одном вызове BCC32
-для девяти файлов в `trees.c` меняется порядок `mov edx,[ebp-4]` и `sub ecx,16`
-на `_TEXT+0x1ba5`. При отдельной компиляции этот участок точно совпадает.
-Сравнение всех девяти объектов проверяет порядок и содержимое записей OMF
-за пределами `COMENT`, включая `FIXUPP`, `PUBDEF` и секции данных. Подбор профиля
-воспроизводит результат Borland, историческая строка запуска не установлена.
+Pinned BCC32 5.0 reproduces all nine Indy objects from zlib 1.0.4 with
+`compare_bc50_source.adapt` edits under profile `-3 -a1 -pr -O2 -r- -k- -d`.
+Each translation unit is compiled in its own process. Passing all nine files to
+a single BCC32 invocation swaps the order of `mov edx,[ebp-4]` and `sub ecx,16`
+at `_TEXT+0x1ba5` in `trees.c`; compiling separately yields an exact match there.
+Comparison of all nine objects checks ordering and contents of all OMF records
+outside `COMENT`, including `FIXUPP`, `PUBDEF`, and data sections. The tuned
+profile reproduces Borland's output; the historical command line is not proven.
 
-Скрипт отдельно компилирует Delphi-носитель со свежими C-объектами и сверяет
-каждую секцию с независимым применением OMF fixup по именам и смещениям.
-Тот же алгоритм строит секции игрового ядра по нативным адресам.
+The script separately compiles a Delphi carrier with the fresh C objects and
+verifies each section against independent OMF fixup application by name and
+offset. The same algorithm builds the game core sections at native addresses.
 
-| Секция | Адрес в EXE | Размер | Проверка |
+| Section | EXE address | Size | Verification |
 | --- | --- | ---: | --- |
-| `_TEXT` | `0x497D28` | 35 080 | 153 абсолютных релокации и 89 внешних относительных fixup, включая Delphi-мосты `_memcpy` и `_memset` |
-| `_DATA` | `0x8F3F90` | 1 740 | 15 абсолютных релокаций, четыре таблицы и конфигурация компрессора |
-| `_BSS` | `0x9000FC` | 6 532 | Нулевое начальное состояние и виртуальные границы |
+| `_TEXT` | `0x497D28` | 35,080 | 153 absolute relocations and 89 external relative fixups, including Delphi bridges `_memcpy` and `_memset` |
+| `_DATA` | `0x8F3F90` | 1,740 | 15 absolute relocations, four tables, and compressor configuration |
+| `_BSS` | `0x9000FC` | 6,532 | Zero initial state and virtual bounds |
 
-Тест затирает обе файловые области EXE, записывает результат из свежих `.obj`
-и получает точный SHA-256 эталона. Записи Indy используются для проверки.
-Delphi линкует сгенерированные `.obj`, которые и служат входом подстановки.
-Локальный `--output` сохраняет проверенную копию. Входной EXE остаётся источником
-остальных секций и метаданных. Основной манифест и счётчик исходного покрытия
-сохраняют прежнее состояние.
+The test wipes both EXE file regions, writes output from the fresh `.obj` files,
+and obtains the exact reference SHA-256. Indy records are used for verification.
+Delphi links the generated `.obj` files, which also feed the substitution.
+Local `--output` writes the verified copy. The input EXE remains the source of
+all other sections and metadata. The main manifest and source coverage counter
+remain unchanged.
 
-Отдельная Delphi-программа проверяет 16 потоковых сценариев на четырёх уровнях
-сжатия и буферах от 0 до 262 177 байт. Проверены потоковые запись, чтение, конец
-данных и сброс позиции. Python дополнительно распаковывает созданные потоки.
-Замена уровня по умолчанию с 6 на 1 в пробном `deflate.c` меняет только выход
-режима `clDefault`. Он становится побайтово равен прежнему `clFastest`.
-Пробный EXE игры не запускался.
+A standalone Delphi program exercises 16 streaming scenarios across four
+compression levels and buffers from 0 to 262,177 bytes, verifying stream writing,
+reading, end-of-data, and position reset. Python independently decompresses the
+produced streams. Changing the default level from 6 to 1 in a trial `deflate.c`
+changes only `clDefault` output, making it byte-for-byte identical to `clFastest`.
+The trial game EXE was not launched.
 
-Для локальной проверки из кешированных архивов с ранее настроенными BCC32
-и Delphi выполните команду ниже. `--output` можно опустить для сверки без записи EXE.
+For local verification from cached archives with preconfigured BCC32 and Delphi,
+run the command below. `--output` may be omitted to verify without writing an EXE.
 
 ```powershell
 python decomp/experiments/zlib-104/verify_exact_c_core.py ZLIB_ARCHIVE BC50_ZIP INDY_ZIP --output COSSACKS_REPLAYED_EXE
 ```
 
-[Хеши, размеры, цели и результаты потоковых тестов](exact-c-core-proof.json)
+[Hashes, sizes, targets, and streaming test results](exact-c-core-proof.json)

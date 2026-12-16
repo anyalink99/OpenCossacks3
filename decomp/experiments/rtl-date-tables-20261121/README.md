@@ -1,21 +1,21 @@
-# Календарные преобразования Delphi 7
+# Delphi 7 Calendar Conversions
 
-В локальной сборке подключены `SysUtils.TryEncodeDate` и
-`SysUtils.DecodeDateFully` на 541 байт. [Доказательство](proof.json)
-содержит полный MAP, CFG и точный replay обеих функций.
+Wired `SysUtils.TryEncodeDate` and `SysUtils.DecodeDateFully` (541 bytes) into
+the local build. [Proof](proof.json) holds full MAP, CFG, and exact replay for
+both functions.
 
 [RTLDateTablesProbe.dpr](../../recovered/pascal-rtl-ansi-dates-20261121/RTLDateTablesProbe.dpr)
-сохраняет календарные алгоритмы SysUtils, типы Delphi и указатель на
-строку таблицы дней. В образе функции обращаются к существующей таблице
-`MonthDays`, сверенной как 24 значения Word. `Math.DivMod` подтверждён
-побайтовым совпадением с одноимённым приватным помощником SysUtils.
-Таблица и тело помощника сохраняют существующее нативное владение.
+preserves `SysUtils` calendar algorithms, Delphi types, and the pointer to the
+month-days table row. In the image, the functions access the existing `MonthDays`
+table, verified as 24 `Word` values. `Math.DivMod` is confirmed by byte-exact
+match with the identically named private `SysUtils` helper. Both the table and
+helper body retain their existing native ownership.
 
 ```powershell
 python tools/recovery.py run --claim CLAIM -- PATH_TO_CORE_PYTHON decomp/experiments/rtl-date-tables-20261121/verify.py
 ```
 
-`--work NEW_DIRECTORY` сохраняет DLL и MAP. После правки соберите
-[полный EXE](../../recovered/README.md) и проверьте недопустимые даты,
-февраль високосного и обычного года, нулевые даты и переходы года.
-Пробные правки и выполнение в игре ожидаются.
+`--work NEW_DIRECTORY` saves DLL and MAP outputs. After editing, build the
+[full EXE](../../recovered/README.md) and test invalid dates, leap and non-leap
+February, zero dates, and year rollovers. Trial edits and in-game execution
+remain pending.

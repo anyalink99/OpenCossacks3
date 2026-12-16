@@ -1,20 +1,19 @@
-# Обновления переноса строк SynEdit
+# SynEdit Word-Wrap Updates
 
-`DisplayChanged` пересчитывает перенос после изменения ширины редактора.
-`LinesDeleted` корректирует смещения и длины видимых строк при удалении.
-`LinesPutted` перевычисляет перенос изменённых строк. Приняты три тела на
-210 байт, из них 210 вне исторического индекса.
+`DisplayChanged` recalculates wrapping after editor width changes.
+`LinesDeleted` adjusts offsets and visible row lengths on deletion.
+`LinesPutted` recomputes wrapping for modified lines. Three bodies totaling
+210 bytes are accepted, all 210 outside the historical index.
 
-Владение проверено на свежем Delphi MAP по единственному телу между двумя
-независимо воспроизведёнными соседями. Проверка сопоставляет границы, байты
-выравнивания, запись в архиве IDR и строки исходника. Для обоих образов
-воспроизводятся полный CFG и адресные операнды. Нативный `ReWrapLine`
-подтверждён точным вызовом из ранее принятого `LinesInserted` и остаётся
-отдельной границей. Рабочие массивы принадлежат существующему экземпляру
-`TSynWordWrapPlugin`.
+Ownership is verified on fresh Delphi MAP as the unique body between two
+independently reproduced neighbors. Verification matches boundaries, alignment
+bytes, the IDR archive entry, and source lines. Full CFG and address operands
+reproduce for both images. Native `ReWrapLine` is confirmed by an exact call
+from the previously accepted `LinesInserted` and remains a separate boundary.
+Working arrays belong to the existing `TSynWordWrapPlugin` instance.
 
-Из корня репозитория запустите `python decomp/experiments/synedit-wordwrap-updates-20261121/verify.py`.
-Проверка сохраняет [proof](proof.json) для установленных методов и сравнивает
-его с результатом свежей компиляции. Стадии проверки редактирования и
-поведения в игре ещё предстоят. Путь к EXE описан в
+From the repository root, run `python decomp/experiments/synedit-wordwrap-updates-20261121/verify.py`.
+Verification writes [proof](proof.json) for the installed methods and checks
+it against the fresh compilation result. Source-edit and in-game behavior
+verification stages remain pending. The path to the EXE is described in
 [CONTRIBUTING.md](../../../CONTRIBUTING.md).

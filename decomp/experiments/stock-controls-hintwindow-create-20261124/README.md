@@ -1,7 +1,7 @@
 # Controls.THintWindow.Create
 
-В основную сборку подключён 105-байтный конструктор Delphi 7 по адресу `0x4936b4`. Исходная декларация из `decomp/recovered/pascal-vcl-142/Controls.pas` совпадает со справочной копией.
+Wired the 105-byte Delphi 7 constructor at `0x4936b4` into the main build. The source declaration in `decomp/recovered/pascal-vcl-142/Controls.pas` matches the reference copy.
 
-Свежая Delphi-компиляция подтверждает MAP, полный CFG, ABI конструктора, снятие кадра SEH и строгий relocation/replay. В режиме проверки компилируется весь фиксированный экземпляр VCL. Для нативной величины `$80FFFF` проверяются позиция, отсутствие relocation и литерал `TColor` в исходнике. Ячейка `Forms.Screen` закреплена принятым `THintWindow.Paint` и проверкой ширины PE-указателя.
+Fresh Delphi compilation confirms MAP, full CFG, constructor ABI, SEH frame teardown, and strict relocation/replay. Verification compiles the entire pinned VCL instance. For native value `$80FFFF`, position, absence of relocation, and the `TColor` literal in source are checked. Cell `Forms.Screen` is pinned by accepted `THintWindow.Paint` and PE pointer-width verification.
 
-Редактирование начинается с конструкции `THintWindow.Create` в `Controls.pas`. Проверки поведения после изменения исходника остаются pending.
+Editing starts at `THintWindow.Create` in `Controls.pas`. Post-edit behavioral checks remain pending.

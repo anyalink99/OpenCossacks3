@@ -1,59 +1,59 @@
-# Recovery: x87, косвенные вызовы и Delphi finally
+# Recovery: x87, Indirect Calls, and Delphi finally
 
-16 октября 2026. Расширен **только recovery-профиль** проверки полного тела. Профиль переноса изменённого кода `graph` сохраняет прежние ограничения. Это позволяет предлагать Pascal для более сложных функций и доказывать совпадение с native; автоматическое восстановление всего графа вызовов не заявляется.
+16 October 2026. Extended **only the recovery profile** for full-body verification. The `graph` relocation profile for edited code retains its prior restrictions. This allows proposing Pascal for more complex functions and proving native equivalence; automatic recovery of the full call graph is not claimed.
 
-- x87: явный список инструкций, включая арифметику, сравнения, преобразования, округление и работу со словом управления. Все opcode/operand bytes сравниваются; адрес константы разрешается только по доказанной идентичности содержимого. Алгебраически похожая формула не заменяет точное совпадение порядка операций.
-- Косвенный near CALL: регистр или память с base/index, включая VMT и callback. Сохраняются регистр, смещение слота и все байты вызова. ABI observations явно отмечают `target_set: unresolved`. Косвенный JMP, таблицы переходов, абсолютный/IAT CALL и far calls пока отвергаются.
-- SEH: одна строгая форма Delphi `try/finally` с регистрацией FS:[0], unlink, cleanup, переходом к `System.@HandleFinally` и нормальным продолжением. Требуются HIGHLOW-релокации, полное владение телом и независимая верхняя граница MAP. Идентичность runtime берётся из каталога для закреплённого EXE и символа MAP закреплённого компилятора. Это идентификация runtime, не восстановление его исходника. Вложенные кадры, `try/except`, конструкторные варианты и произвольные FS-доступы пока не поддержаны.
+- x87: explicit allowlist of instructions including arithmetic, comparisons, conversions, rounding, and control-word operations. All opcode/operand bytes are compared; constant addresses resolve only via proven content identity. An algebraically similar formula does not substitute for exact operation order.
+- Indirect near CALL: register or base/index memory, including VMT and callbacks. Register, slot offset, and all call bytes are preserved. ABI observations explicitly mark `target_set: unresolved`. Indirect JMP, jump tables, absolute/IAT CALL, and far calls remain rejected.
+- SEH: one strict Delphi `try/finally` form with `FS:[0]` registration, unlink, cleanup, jump to `System.@HandleFinally`, and normal continuation. Requires HIGHLOW relocations, full body ownership, and an independent MAP upper bound. Runtime identity comes from the catalog for the pinned EXE and MAP symbol of the pinned compiler. This is runtime identification, not recovery of its source. Nested frames, `try/except`, constructor variants, and arbitrary FS accesses are not yet supported.
 
-Кеш отказов включает новые checker-файлы, существующий распознаватель SEH и каталог runtime: прежний отказ не скрывает кандидата после расширения поддержки. Диагностика отвергнутых компиляций использует те же runtime bindings.
+The refusal cache includes the new checker files, existing SEH recognizer, and runtime catalog so prior refusals do not mask candidates after expanding support. Rejected compilation diagnostics use the same runtime bindings.
 
-## Подтверждено компилятором и native bytes
+## Confirmed by Compiler and Native Bytes
 
-Каждый пример написан на Pascal без inline ASM; компиляция выполнена закреплённым DCC32. Полное тело определено через MAP/CFG, затем сравнено с EXE.
+Each example is written in Pascal without inline ASM and compiled with pinned DCC32. The full body is bounded via MAP/CFG and then compared against the EXE.
 
-| VA | Пример | Байты | Доказательство |
+| VA | Example | Bytes | Proof |
 |---|---|---:|---|
-| `00515720` | Getter поля Single через x87 | 12 | literal_exact |
-| `004EC3E8` | Вызов виртуального слота +0x14 | 6 | literal_exact |
-| `004CC794` | Пустой try/finally | 40 | address_resolved_exact |
-| `004A2888` | Взвешенная сумма двух четырёхкомпонентных векторов | 76 | literal_exact |
-| `006AFABC` | try/finally с тремя внешними вызовами | 63 | address_resolved_exact |
+| `00515720` | Single field getter via x87 | 12 | literal_exact |
+| `004EC3E8` | Virtual slot +0x14 call | 6 | literal_exact |
+| `004CC794` | Empty try/finally | 40 | address_resolved_exact |
+| `004A2888` | Weighted sum of two 4-component vectors | 76 | literal_exact |
+| `006AFABC` | try/finally with three external calls | 63 | address_resolved_exact |
 
-Итого **5 тел / 197 байт**. В последнем примере три helper-заглушки дают адресные привязки; их реализация не восстановлена. Названия полей, классов и прототипы — рабочие модели для получения доказанного тела, не восстановленные оригинальные имена.
+Total **5 bodies / 197 bytes**. In the last example, three helper stubs provide address bindings; their implementations are not recovered. Field names, class names, and prototypes are working models to obtain a proven body, not recovered original identifiers.
 
-**106 unit tests проходят**, включая отрицательные проверки изменённого FPU opcode/ширины/округления, константы, регистра вызова/VMT-слота, SEH-релокаций, runtime identity, cleanup-перехода и обрезанной границы. Повторное независимое чтение архивных DLL/MAP подтвердило все пять новых примеров и **23 прежних accepted тела / 731 байт**. Старые замороженные артефакты не изменены; отчёт хранит их исходные pins отдельно от новых.
+**106 unit tests pass**, including negative controls for altered FPU opcode/width/rounding, constants, call register/VMT slot, SEH relocations, runtime identity, cleanup jump, and truncated boundaries. Independent re-reading of archive DLL/MAP confirmed all five new examples and **23 prior accepted bodies / 731 bytes**. Old frozen artifacts were not modified; the report tracks their original pins separately from the new ones.
 
-Исходники, DLL, MAP и compiler.log сохранены в пяти подпапках. `archive.json` содержит их SHA-256 и первоначальные proofs. `initial-probes.json` и `functional-probes.json` сохраняют происхождение scratch-компиляций; для воспроизведения эти локальные scratch-пути не нужны.
+Sources, DLL, MAP, and `compiler.log` are stored in five subfolders. `archive.json` holds their SHA-256 digests and initial proofs. `initial-probes.json` and `functional-probes.json` record scratch compilation provenance; those local scratch paths are not required for reproduction.
 
-Из корня репозитория:
+From the repository root:
 
 ```powershell
 python decomp/experiments/complex-recovery-20261016/validate.py
-# Необязательно: также выполнить новые компиляции в отдельном scratch:
+# Optional: also run fresh compilations in a separate scratch directory:
 python decomp/experiments/complex-recovery-20261016/validate.py --compile
 ```
 
-По умолчанию выполняется повторная проверка архивов, результат пишется в новый каталог `decomp/.local/complex-replay-*`. `validation.json` — сохранённый результат этого этапа. Свежая компиляция требует локального закреплённого toolchain/DCU; исходный EXE нужен обоим режимам. Игра не запускалась. Экспериментальные тела не добавлены в производственный `recovered`, поэтому его счётчик покрытия этим этапом не увеличивается.
+By default, archive re-verification runs and writes results to a fresh `decomp/.local/complex-replay-*` directory. `validation.json` is the saved output of this milestone. Fresh compilation requires the local pinned toolchain/DCU; both modes require the original EXE. The game was not launched. Experimental bodies were not added to production `recovered`, so its coverage counter does not increase in this milestone.
 
-Дополнительно выполнен режим `--compile`: **все 5 / 197 байт прошли свежую компиляцию и proof повторно** (`fresh-validation.json`).
+`--compile` mode was also executed: **all 5 / 197 bytes passed fresh compilation and proof again** (`fresh-validation.json`).
 
-## Проверка на прежних выборках
+## Check on Prior Samples
 
-`measure_support.py` сравнивает прежний bounds checker из коммита `f9ba793` с текущим на двух замороженных выборках, суммарно 48 функций / 5402 байта. Общий address proof checker в сравнении имеет один SHA-256; границы, EXE и manifest также неизменны. Выборки не перегенерировались, неудобные функции не заменялись.
+`measure_support.py` compares the previous bounds checker from commit `f9ba793` against the current one on two frozen samples totaling 48 functions / 5402 bytes. The shared address proof checker has the same SHA-256 in both; boundaries, EXE, and manifest are also unchanged. Samples were not regenerated, and difficult functions were not replaced.
 
-| Native preflight | До | После |
+| Native preflight | Before | After |
 |---|---:|---:|
-| Допущено функций | 32 / 48 | 44 / 48 |
-| Их собственные байты | 1073 / 5402 | 4816 / 5402 |
-| Отложено функций | 16 | 4 |
+| Admitted functions | 32 / 48 | 44 / 48 |
+| Their own bytes | 1073 / 5402 | 4816 / 5402 |
+| Deferred functions | 16 | 4 |
 
-12 новых допущенных кандидатов перечислены с причинами прежних отказов, ABI observations и адресными полями в `support-comparison.json`. Среди них есть `0051641C` (366 байт), `0072959C` (401 байт) и `007AD5D8` (518 байт). Это очередь для генерации Pascal и полного proof; здесь исходники для этих 12 не генерировались. Глобальные адреса, прототипы и реализации вызываемых функций ещё могут препятствовать доказательству. Эти цифры не являются процентом восстановленного EXE, замером скорости или оценкой Weekly Usage.
+The 12 newly admitted candidates are listed with prior refusal reasons, ABI observations, and address fields in `support-comparison.json`. They include `0051641C` (366 bytes), `0072959C` (401 bytes), and `007AD5D8` (518 bytes). This is a queue for Pascal generation and full proof; no sources were generated here for those 12. Global addresses, prototypes, and callee implementations may still block proof. These figures are not a percentage of recovered EXE, a speed benchmark, or a Weekly Usage estimate.
 
-Четыре оставшихся блока: `00403F98` — `rep stosb`; `00559B8C` — несколько участков владения; `008B972C` — пока не поддержанный SEH/FS-доступ; `0040883C` — абсолютный косвенный вызов. Их нельзя пропускать, ослабляя сравнение байтов.
+Four remaining blocks: `00403F98` (`rep stosb`), `00559B8C` (multiple ownership spans), `008B972C` (unsupported SEH/FS access), and `0040883C` (absolute indirect call). They must not be bypassed by weakening byte comparison.
 
 ```powershell
 python decomp/experiments/complex-recovery-20261016/measure_support.py
 ```
 
-Для сравнения нужна Git-история с `f9ba793`; скрипт читает её, не меняя checkout. Результат по умолчанию сохраняется отдельно в `.local`.
+Comparison requires Git history containing `f9ba793`; the script reads it without modifying the checkout. By default, output is saved separately under `.local`.

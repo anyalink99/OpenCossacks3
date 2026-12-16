@@ -1,63 +1,26 @@
-# Расширенный GLScene math-пакет, 25 октября 2026
+# Extended GLScene Math Batch, October 25, 2026
 
-По текущему поручению продолжен разбор GLScene более крупным связанным пакетом.
-**40 новых полных Pascal-тел / 2 923 уникальных индексированных байта** включены
-в `recovered/project.json`. Вместе с предыдущими тремя это 43 тела / 4 629 байт
-за два последовательных шага, без повторного зачёта.
+Continuing GLScene analysis as a larger connected batch, **40 new full Pascal bodies / 2,923 unique indexed bytes** have been integrated into `recovered/project.json`. Combined with the prior three, this totals 43 bodies / 4,629 bytes across two consecutive steps, with no double counting.
 
-Общий результат этой ветки: **1 049 тел / 53 746 индексированных байт /
-1,793172293%** фиксированного индекса 2 997 258 байт. В основной сборке —
-967 тел / 48 898 индексированных байт. 694 байта вне индекса и знаменатель
-не изменены. Полнота GLScene и всей игры не заявляется.
+Branch total: **1,049 bodies / 53,746 indexed bytes / 1.793172293%** of the 2,997,258-byte fixed index (main build: 967 bodies / 48,898 indexed bytes). The 694 off-index bytes and the denominator are unchanged. Completeness of GLScene or the full game is not claimed.
 
-## От выбора к полным доказательствам
+## From Selection to Full Proofs
 
-Использован сохранённый survey-каталог исторических GLScene. Исключены remote
-accepted intervals и три ранее принятых локальных тела. Детальные MAP line tables
-связывают symbol/overload ordinal с полным source routine; отброшены inline ASM,
-assembler alternatives и forward declarations. Два неоднозначных кандидата
-уточнены связями direct-call graph без выбора ближайшего адреса или имени.
-`selection.json` сохраняет roots, source prototypes/lines и исходные candidates.
+The saved survey catalog of historical GLScene releases was used, excluding remote accepted ranges and the three previously accepted local bodies. Detailed MAP line tables bind each symbol/overload ordinal to a complete source routine; inline ASM, assembler alternatives, and forward declarations were dropped. Two ambiguous candidates were resolved via direct-call-graph edges without picking the nearest address or name. `selection.json` preserves roots, source prototypes/lines, and original candidates.
 
-Два historical carrier units и их VectorTypes/includes находятся в production
-`pascal-glscene-math`. Только установленный whitelist даёт source credit.
-Неустановленные routines, ASM, helper implementations и CPU initialization
-не попадают в EXE. Зафиксированные source/ABI/владение:
-[руководство модуля](../../recovered/pascal-glscene-math/README.md).
+Two historical carrier units along with their `VectorTypes`/includes live in production `pascal-glscene-math`. Only the installed whitelist receives source credit; uninstalled routines, ASM, helper implementations, and CPU initialization are not linked into the EXE. Pinned source/ABI/ownership details are documented in the [module guide](../../recovered/pascal-glscene-math/README.md).
 
-Исходные MAP/DLL/findings находятся в `reference/`. Native index независимо
-ограничивает каждое тело. Fresh MAP contributions + полный reachable CFG задают
-границы compiler output. Неизменённый prove_body проверяет каждый байт и
-адресную связь; external callees связаны по именам/перегрузкам, globals — по
-именам, ширинам/типам и полному initial content. Повторные typed spans учитываются
-один раз. Отсутствующая или конфликтующая identity вызывает отказ.
+Reference MAP/DLL/findings live in `reference/`. The native index bounds each body independently; fresh MAP contributions plus the full reachable CFG bound compiler output. Unmodified `prove_body` verifies every byte and address link: external callees are bound by name/overload, and globals by name, width/type, and full initial content. Repeated typed spans are counted once; any missing or conflicting identity fails the check.
 
-`pass03` retains the final full proof reports.
-Carrier assertion metadata содержали абсолютные пути и сдвигали CODE между
-каталогами. Единственная адаптация `{$C-}` записана в `carrier-adapters.json`:
-selected routines не содержат Assert, их алгоритмы/line numbers не изменены,
-неустановленные helper assertions не переносятся в игру. Checker не изменён.
+`pass03` retains the final full proof reports. Carrier assertion metadata embedded absolute paths and shifted `CODE` across directories. The sole adaptation `{$C-}` is recorded in `carrier-adapters.json`: selected routines contain no `Assert`, their algorithms and line numbers are untouched, and uninstalled helper assertions are not carried into the game. The checker is unchanged.
 
-У перегруженных символов имя MAP не уникально. Source lines и tuple
-`(segment, qualified symbol, overload ordinal)` независимо определяют entry;
-install row фиксирует его compiled VA/hash и полную link proof. Нельзя выбирать
-любой одноимённый символ. Fresh recompilation повторно проверяет tuple, source
-ownership, полный CFG, все patches и byte equality.
+For overloaded symbols, the MAP name is not unique. Source lines and the tuple `(segment, qualified symbol, overload ordinal)` uniquely identify the entry; the install row pins its compiled VA/hash and full link proof rather than picking an arbitrary matching name. Fresh recompilation re-verifies the tuple, source ownership, full CFG, all patches, and byte equality.
 
-## Численные проверки и ограничения
+## Numerical Checks and Limitations
 
-Owned CPU-программы выполнили **23 891 проверку**: 21 603 для carrier 2003 и
-2 288 для 2006. Это интерполяция/экстраполяция массивов, XYZ/W, matrix coefficients,
-inverse rotations, plane normals, triangle area, degree/radian units, quaternion
-angle-axis, angular normalization, sign/max/clamp, reflected vectors/matrices,
-visible sphere radius, clipping cases, rotation orthogonality и FastArcTan2 accuracy.
-Angular-vector fixture покрывает equal-input path, не произвольные Euler transitions.
-Upstream helpers исполняются только как owned numerical fixtures, а не native
-engine dependencies. Нулевые/перекрывающиеся массивы, вырожденные геометрические
-входы, NaN/Inf, специальное включение 3DNow и engine rendering не проверены.
-Игра не запускалась. Полная baseline сборка должна быть byte-exact.
+Owned CPU test programs executed **23,891 checks**: 21,603 for the 2003 carrier and 2,288 for 2006, covering array interpolation/extrapolation, XYZ/W, matrix coefficients, inverse rotations, plane normals, triangle area, degree/radian conversions, quaternion angle-axis, angular normalization, sign/max/clamp, reflected vectors/matrices, visible sphere radius, clipping cases, rotation orthogonality, and `FastArcTan2` accuracy. The angular-vector fixture covers the equal-input path, not arbitrary Euler transitions. Upstream helpers run strictly as owned numerical fixtures rather than native engine dependencies. Null/overlapping arrays, degenerate geometry inputs, NaN/Inf, explicit 3DNow toggling, and engine rendering were not tested. The game was not launched. The full baseline build must remain byte-exact.
 
-После setup/sync и собственного claim:
+After setup/sync and your own claim:
 
 ```powershell
 python tools/recovery.py run --claim CLAIM_UUID -- python decomp/experiments/glscene-math-batch-20261025/verify.py

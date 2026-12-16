@@ -1,14 +1,14 @@
-# Возврат сохранённого SynEdit 2.0.3
+# Restored SynEdit 2.0.3 Archive
 
-Исходные файлы перенесены из `.local/recovery-bulk79/draft-public`.
-Точные пути и SHA-256 каждой исходной копии записаны в [provenance.json](provenance.json).
-Свежая компиляция штатным Delphi profile дала новый MAP. Сохранённые проверки
-формы тела, ABI и адресных привязок выполнены повторно на той же паре DLL/MAP.
+Source files were migrated from `.local/recovery-bulk79/draft-public`.
+Exact paths and SHA-256 hashes of every source copy are recorded in [provenance.json](provenance.json).
+A fresh compilation with the standard Delphi profile produced a new MAP. Archived checks
+for body shape, ABI, and address bindings were re-run on the same DLL/MAP pair.
 
-Слой содержит **8 тел / 896 байт**, в том числе 882 внутри исторического индекса
-и 14 в полном интервале `WrapLines` за его границей. Установка проверяет полные
-интервалы против индекса, слоёв и ledger. Вспомогательные тела из архивного
-проверяющего участвуют в подтверждении связей без зачёта их байтов. Исходники и
-таблицы Delphi carrier сохранены для воспроизводимой компиляции.
+The layer contains **8 bodies / 896 bytes**, including 882 inside the historical index
+and 14 in the full `WrapLines` interval beyond its boundary. Installation checks full
+intervals against the index, layers, and ledger. Helper bodies from the archived
+verifier participate in confirming bindings without crediting their bytes. Sources and
+Delphi carrier tables are preserved for reproducible compilation.
 
-[Proof](proof.json) · [Закреплённые входы](inputs-sha256.json) · [API и редактирование](../../recovered/pascal-synedit79/README.md)
+[Proof](proof.json) · [Pinned inputs](inputs-sha256.json) · [API and editing](../../recovered/pascal-synedit79/README.md)

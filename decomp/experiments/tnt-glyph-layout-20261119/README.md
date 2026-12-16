@@ -1,7 +1,7 @@
-# Размеры и отрисовка глифов кнопок TNT
+# TNT Button Glyph Layout and Rendering
 
-Из Pascal установлены семь тел на 1 673 уникальных байта, включая 1 054 байта вне исторического индекса. Свежий Delphi MAP, полный CFG и relocation replay подтверждают все устанавливаемые интервалы. [Границы](forecast.json) · [Доказательства](proof.json)
+Seven bodies totaling 1,673 unique bytes are installed from Pascal, including 1,054 bytes outside the historical index. Fresh Delphi MAP, full CFG, and relocation replay confirm all installed intervals. [Bounds](forecast.json) · [Proofs](proof.json)
 
-Доказаны расчёт размеров и положения текста и глифа, выбор состояния, обновление внутреннего списка, отрисовка и переход в унаследованный `Paint`. Связь исходных обработчиков с native проверена через виртуальный слот `Paint`, динамические селекторы и две точки вызова из `PaintButton`. Интерфейс глифов, классы исключений, Unicode-отрисовка и результат темы подтверждены отдельными привязками. `PaintButton` остаётся зависимостью исходного образа.
+Verified text and glyph measurement and layout, state selection, internal list updates, rendering, and delegation to inherited `Paint`. Source-to-native linkage is confirmed via the virtual `Paint` slot, dynamic selectors, and two call sites in `PaintButton`. The glyph interface, exception classes, Unicode drawing, and theme result are confirmed by separate bindings. `PaintButton` remains a base-image dependency.
 
-После правок в `TntButtons.pas` соберите [полный EXE](../../recovered/README.md). Проверьте кнопки без глифа, с разными наборами состояний и с длинными Unicode-подписями при включённых и отключённых темах. Проверка редактирования и исполнения ожидается.
+After editing `TntButtons.pas`, build the [full EXE](../../recovered/README.md). Test buttons without glyphs, with various state sets, and with long Unicode captions with themes enabled and disabled. Source-edit and execution verification remain pending.

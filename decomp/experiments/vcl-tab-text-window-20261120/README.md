@@ -1,7 +1,7 @@
-# Чтение и создание вкладок VCL
+# VCL Tab Text Retrieval and Window Creation
 
-Установлены четыре метода на 766 уникальных байт, из них 766 вне исторического индекса. Свежий Delphi MAP, виртуальные слоты, полные CFG и relocation replay подтверждают интервалы. [Границы](forecast.json) · [Доказательства](proof.json)
+Four methods totaling 766 unique bytes are installed, all 766 outside the historical index. Fresh Delphi MAP, virtual slots, full CFGs, and relocation replay confirm the intervals. [Bounds](forecast.json) · [Proof](proof.json)
 
-TTabStrings.Get и Insert передают текст и направление чтения через сообщения вкладки, обрабатывают ошибки и уведомляют контрол о вставке. CreateParams выбирает класс SysTabControl32 и применяет таблицы расположения и стиля. ShowControl проверяет класс дочерней страницы перед активацией.
+TTabStrings.Get and Insert pass text and reading direction through tab messages, handle errors, and notify the control on insertion. CreateParams selects the SysTabControl32 class and applies position and style tables. ShowControl verifies the child page class before activation.
 
-Системные сообщения и управление ресурсами остаются зависимостями базового образа. После правки соберите [полный EXE](../../recovered/README.md), проверьте вставку и чтение текста, направление вкладок, ошибочный индекс и выбор дочерней страницы. Проверка редактирования и выполнения ожидается.
+System messages and resource management remain base-image dependencies. After editing, build the [full EXE](../../recovered/README.md) and test inserting and reading text, tab direction, out-of-range indices, and selecting a child page. Edit and runtime verification are pending.

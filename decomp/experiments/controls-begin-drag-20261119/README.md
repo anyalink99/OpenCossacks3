@@ -1,7 +1,7 @@
-# Начало перетаскивания Controls
+# Controls BeginDrag
 
-В локальный Pascal-проект включено тело `TControl.BeginDrag` на 194 уникальных байта. Новое свидетельство связывает создание `TMouse` и запись результата в `InitControls` с чтением `Mouse.DragThreshold` в обоих образах. Оно дополняет проверку строки исключения и полного тела `PointToSmallPoint`. [Исходник](../../recovered/pascal-vcl-142/Controls.pas) · [Доказательство](proof.json)
+The body of `TControl.BeginDrag` (194 unique bytes) is included in the local Pascal project. New evidence links `TMouse` creation and storing its result in `InitControls` with reading `Mouse.DragThreshold` in both images. It complements verification of the exception string and the full body of `PointToSmallPoint`. [Source](../../recovered/pascal-vcl-142/Controls.pas) · [Proof](proof.json)
 
-`Self` и ссылка на объект `Mouse` заимствованы. Исходный код сохраняет время жизни объекта, регистрацию состояния и исходные вызовы оконных callbacks. Закреплённый `verify.py` через guarded run заново собирает DLL/MAP, проверяет полный CFG, ABI и воспроизводит исходные байты.
+`Self` and the `Mouse` object reference are borrowed. The source preserves object lifetime, state registration, and original window callback invocations. Pinned `verify.py` via guarded run rebuilds DLL/MAP, verifies full CFG and ABI, and reproduces the original bytes.
 
-Для будущего теста правки используйте рабочую копию, [полную сборку](../../recovered/README.md) и собственный процесс с обычным и нулевым порогом, перетаскиванием формы и завершением существующего drag. Проверки правки и поведения пока открыты.
+For a future edit test, use a working copy, a [full build](../../recovered/README.md), and an owned process covering default and zero thresholds, form dragging, and terminating an active drag. Edit and behavior checks remain open.

@@ -323,8 +323,8 @@ def get_documents_dir_like_engine() -> tuple[str | None, str | None]:
     """Query CSIDL_PERSONAL via both ANSI (matching Delphi 7 OSWCrossPlatform.pas) and Wide API.
 
     Unlike FPC/LCL UTF-8, Delphi 7's Win32 `OSWDirectoryExists` calls ANSI
-    `GetFileAttributesA` (CP_ACP / MBCS), so localized Documents paths (e.g.
-    Cyrillic `Документы`) evaluate as EXISTING in `cossacks.exe`.
+    `GetFileAttributesA` (CP_ACP / MBCS), so localized non-ASCII Documents paths
+    evaluate as EXISTING in `cossacks.exe`.
     """
     shell32 = ctypes.windll.shell32
     buf_w = ctypes.create_unicode_buffer(260)
@@ -843,16 +843,24 @@ def discover_user_replay_source_dirs() -> list[Path]:
     home = Path.home()
     doc_roots.extend([
         home / "Documents",
-        home / "OneDrive" / "Документы",
         home / "OneDrive" / "Documents",
     ])
+    onedrive_dirs: list[Path] = [home / "OneDrive"]
     onedrive_env = os.environ.get("OneDrive", "").strip()
     if onedrive_env:
         od = Path(onedrive_env)
-        doc_roots.extend([
-            od / "Документы",
-            od / "Documents",
-        ])
+        doc_roots.append(od / "Documents")
+        onedrive_dirs.append(od)
+
+    # Also check top-level localized OneDrive folders (e.g. non-English Documents)
+    for od_dir in onedrive_dirs:
+        try:
+            if od_dir.is_dir():
+                for child in od_dir.iterdir():
+                    if child.is_dir():
+                        doc_roots.append(child)
+        except OSError:
+            pass
 
     seen: set[str] = set()
     profile_roots: list[Path] = []
@@ -1039,8 +1047,8 @@ def compute_isolated_save_dir_setting(sandbox_dir: Path) -> dict[str, Any]:
       3. `Result := Result + '\\' + GameSaveDirectoryPath + '\\'`
 
     Because Delphi 7's `OSWDirectoryExists` uses native Windows ANSI (`GetFileAttributesA`),
-    `docs_a` exists even when the Documents folder has localized/non-ASCII characters
-    (e.g. `Документы`). Using `os.path.relpath(sandbox_abs, docs_a)` when both share
+    `docs_a` exists even when the Documents folder has localized/non-ASCII characters.
+    Using `os.path.relpath(sandbox_abs, docs_a)` when both share
     the same drive redirects all save/config/profile I/O straight into `<sandbox_dir>\\`
     with ZERO writes anywhere inside `Documents\\`.
     """

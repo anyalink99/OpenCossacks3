@@ -1,7 +1,7 @@
-# Начальное состояние VCL
+# VCL Initial State
 
-В основную сборку подключены 146 байт, порождаемых из девяти деклараций Delphi 7. Два полных `TWndClass` закрепляют стандартную обработку сообщений и имена `TPUtilWindow` и `TApplication`. Таблица `Dialogs.ButtonNames` сохраняет порядок 11 неизменяемых AnsiString. Из объявлений `Graphics`, `Dialogs` и `Forms` восстановлены ещё шесть нулевых слотов с проверкой ширины.
+146 bytes generated from nine Delphi 7 declarations have been integrated into the main build. Two complete `TWndClass` records anchor standard message handling and the names `TPUtilWindow` and `TApplication`. The `Dialogs.ButtonNames` table preserves the order of 11 immutable `AnsiString` values. Six additional zero-initialized slots from `Graphics`, `Dialogs`, and `Forms` declarations are recovered with width verification.
 
-`verify.py` свежо компилирует три Pascal DLL. MAP и операнды принятых процедур устанавливают адрес каждого поля. Для указателей проверяется PE relocation. Привязка `DefWindowProcA` проверяется по импорту USER32, строки сопоставляются полными представлениями в двух образах. Все 146 байт одновременно инвертируются в `opaque.bin`. Сборка с девятью вновь порождёнными фрагментами восстанавливает ровно эти байты и сохраняет все остальные.
+`verify.py` compiles three Pascal DLLs fresh. The MAP and operands of accepted procedures establish the address of each field. PE relocations are verified for pointers. The `DefWindowProcA` binding is checked against `USER32` imports, and strings are matched by full representations across both images. All 146 bytes are simultaneously inverted in `opaque.bin`. Building with the nine newly generated fragments restores exactly those bytes while preserving all others.
 
-Имена и начальные значения меняются в декларациях Pascal, перечисленных в `proof.json`. Проверка изменения поведения после редактирования и полный EXE остаются pending.
+Names and initial values can be edited in the Pascal declarations listed in `proof.json`. Post-edit behavioral verification and full EXE testing remain pending.

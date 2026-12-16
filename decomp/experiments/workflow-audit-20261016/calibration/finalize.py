@@ -11,41 +11,41 @@ attempts={}
 for r in r1['rows']:attempts.setdefault(r['name'],[]).append({'source_pass':1,**r})
 for r in r2['rows']:attempts.setdefault(r['name'],[]).append({'source_pass':2,**r})
 semantic={
-'sub_0046B978':'Пустая процедура: единственная инструкция RET. В Ghidra объект функции отсутствует; native index и reference bytes задают тело.',
-'sub_007D95A0':'Возвращает signed Integer поля +8, делённый на zero-extended Word +14; инструкция CDQ и signed IDIV. Читаемая формула: Result := Self.Value div Self.Divisor.',
-'sub_0078E450':'Записывает Byte из DL в поле +9 объекта по указателю Self+18h.',
-'sub_005E9480':'Возвращает Boolean наличия бита 4 в байте родительского кадра по смещению -9; указатель кадра передаётся через стек. Кандидат cdecl использует явную адресную арифметику.',
-'sub_00704738':'Возвращает элемент по индексу при 0 <= Index < Count; иначе 0. Count и массив принадлежат двум вложенным объектам.',
-'sub_0053C32C':'При допустимом индексе записывает Integer в поле +1Ch записи размером 24h; иначе ничего не делает.',
-'sub_005EE31C':'Если таблица отсутствует или Index >= Count, возвращает DefaultValue; иначе Items[Index+1]. Отрицательный индекс явно не отсекается.',
-'sub_004CC3C0':'Присваивает Byte полю +76h только при изменении значения.',
-'sub_0040EA3A':'Внутренний decimal parser: входной курсор ESI, результат EDX, курсор продвигается; учитывает знак и прекращает чтение при недесятичном символе или накопленном значении >=500. Это нестандартный интерфейс, не обычная функция Integer по Delphi register ABI.',
-'sub_00768BD4':'Ищет первый объект с Key в поле +A8h, обходя List вперёд; возвращает индекс или -1.',
-'sub_00546B54':'Ищет последний объект с Key в поле +4, обходя List назад; возвращает индекс или -1.',
-'sub_008BB030':'Вложенный помощник кадра: считает начальные пробелы до лимита и дополнительную табуляцию, ставит байтовый флаг по -5. Начальная табуляция сразу возвращает 1.',
-'sub_006844BC':'Stdcall wrapper: получает script root, проходит поля +4Ch/+6Ch и передаёт Email процедуре по 005B5FF8. Имена из Ghidra: LanPublicServerForgotPassword; прототипы зависимостей только рабочие предположения.',
-'sub_005655A0':'Перебирает элементы до Count, сравнивает поле Name через прямой вызов 0040BE30 и вызывает 00565560 на первом совпадении. Семантика сравнения и удаления зависит от внешних тел.',
-'sub_0068526C':'Получает менеджер, проверяет его через 005B72C0; если проверка истинна, повторно получает root и Count списка +7Ch через 005B36B4, иначе возвращает 0.',
-'sub_005B4170':'Передаёт указатель на локальный Integer прямому вызову 005B3FB0 и возвращает записанный результат. Начальное значение локальной ячейки не задано, ECX сохраняется push ecx.',
-'sub_0045A8A4':'Setter Byte по +17Ch; при изменении и ненулевом поле +184h вызывает виртуальный метод VMT+98h.',
-'sub_0051641C':'Обновляет запись с проверками состояния, виртуальными callbacks, очередями и переносом элементов; преобразует Single в Double через FLD/FSTP. Декомпилятор теряет часть x87 аргументов; все вызовы и типы ещё не восстановлены.',
-'sub_0046DD54':'Вызывает optional method/event в паре полей +270h/+274h, передавая Self, параметр и указатель на локальный результат. Контроль наличия использует Word +272h; точную модель event без контекста не утверждаем.',
-'sub_00403F98':'REP STOSB/MOVSB заполняет 32-байтовое окно: leading zeros из DL, копирование длиной DH-DL, trailing zeros длиной 20h-DH. Сегмент ES — не свидетельство SEH; блокер здесь REP инструкции.',
-'sub_007AD5D8':'Геометрический помощник: обходит рёбра/вершины объекта и выбирает ближайшую точку/пересечение. Прямые векторные вызовы и x87 вычисления; decompile содержит неразрешённые ST0..ST7.',
-'sub_00615FB0':'Чтение/десериализация полей объекта из потока, строковых временных и Single. FS:[0] устанавливает обработчик исключений; есть cleanup/finally tails и unreachable owned bytes.',
-'sub_00559B8C':'Вложенная процедура обрабатывает очередь строк в родительском кадре, с вложенными FS exception handlers и cleanup. Native ownership состоит из нескольких chunk; diagnose only.',
-'sub_00739D3C':'Сериализация TerrainMap и модулей: маркеры TerrainMapBegin/End, MergeCamera, MergeModules, двойной цикл по ячейкам, множество прямых и виртуальных stream-write вызовов. Строки/relocated image addresses не поддержаны backend.'}
+'sub_0046B978':'Empty procedure: a single RET instruction. No function object exists in Ghidra; the native index and reference bytes define the body.',
+'sub_007D95A0':'Returns signed Integer field +8 divided by zero-extended Word +14; CDQ instruction and signed IDIV. Readable formula: Result := Self.Value div Self.Divisor.',
+'sub_0078E450':'Writes Byte from DL to field +9 of the object pointed to by Self+18h.',
+'sub_005E9480':'Returns Boolean testing bit 4 of the byte in the parent frame at offset -9; the frame pointer is passed on the stack. The cdecl candidate uses explicit pointer arithmetic.',
+'sub_00704738':'Returns element by index when 0 <= Index < Count; otherwise 0. Count and the array belong to two nested objects.',
+'sub_0053C32C':'When the index is in range, writes an Integer to field +1Ch of a record of size 24h; otherwise does nothing.',
+'sub_005EE31C':'If the table is absent or Index >= Count, returns DefaultValue; otherwise Items[Index+1]. Negative indices are not explicitly rejected.',
+'sub_004CC3C0':'Assigns Byte to field +76h only when the value changes.',
+'sub_0040EA3A':'Internal decimal parser: input cursor ESI, result EDX, cursor advances; handles sign and stops on a non-decimal character or accumulated value >=500. This is a non-standard interface, not an ordinary Delphi register-ABI Integer function.',
+'sub_00768BD4':'Searches for the first object with Key in field +A8h by scanning List forward; returns index or -1.',
+'sub_00546B54':'Searches for the last object with Key in field +4 by scanning List backward; returns index or -1.',
+'sub_008BB030':'Nested frame helper: counts leading spaces up to a limit plus an extra tab, sets a byte flag at -5. A leading tab immediately returns 1.',
+'sub_006844BC':'Stdcall wrapper: obtains script root, traverses fields +4Ch/+6Ch, and passes Email to the procedure at 005B5FF8. Ghidra name: LanPublicServerForgotPassword; dependency prototypes are working hypotheses only.',
+'sub_005655A0':'Iterates elements up to Count, compares field Name via direct call 0040BE30, and calls 00565560 on the first match. Comparison and removal semantics depend on external bodies.',
+'sub_0068526C':'Obtains the manager and checks it via 005B72C0; if true, re-fetches root and Count of list +7Ch via 005B36B4, otherwise returns 0.',
+'sub_005B4170':'Passes a pointer to a local Integer to direct call 005B3FB0 and returns the written result. The local slot is uninitialized, and ECX is preserved via push ecx.',
+'sub_0045A8A4':'Byte setter at +17Ch; on change with non-zero field +184h, invokes virtual method VMT+98h.',
+'sub_0051641C':'Updates a record with state checks, virtual callbacks, queues, and item transfer; converts Single to Double via FLD/FSTP. The decompiler drops some x87 arguments; not all calls and types are recovered yet.',
+'sub_0046DD54':'Invokes an optional method/event in the field pair +270h/+274h, passing Self, a parameter, and a pointer to a local result. Presence check uses Word +272h; exact event model is not claimed without context.',
+'sub_00403F98':'REP STOSB/MOVSB fills a 32-byte window: leading zeros of length DL, copy of length DH-DL, trailing zeros of length 20h-DH. Segment ES is not evidence of SEH; the blocker here is the REP instructions.',
+'sub_007AD5D8':'Geometry helper: iterates edges/vertices of an object and selects the nearest point/intersection. Direct vector calls and x87 math; decompilation contains unresolved ST0..ST7.',
+'sub_00615FB0':'Reads/deserializes object fields from a stream, including string temporaries and Single values. FS:[0] installs an exception handler; has cleanup/finally tails and unreachable owned bytes.',
+'sub_00559B8C':'Nested procedure processing a string queue in the parent frame, with nested FS exception handlers and cleanup. Native ownership spans multiple chunks; diagnose only.',
+'sub_00739D3C':'Serialization of TerrainMap and modules: TerrainMapBegin/End markers, MergeCamera, MergeModules, nested double loop over cells, many direct and virtual stream-write calls. Strings/relocated image addresses are not supported by the backend.'}
 blocked={
-'sub_007D95A0':'Strict bounded_body отвергает CDQ, затем потребовался бы IDIV. Checker не расширялся; исходная формула понятна, source pass не запускался.',
-'sub_0040EA3A':'Статический CFG поддержан, но Delphi procedure/function ABI не выражает одновременно вход ESI, выход EDX и изменённый ESI без assembly/adapters. Source pass не запускался.',
-'sub_0045A8A4':'Indirect virtual call [EDX+98h] не поддерживается strict checker.',
-'sub_0051641C':'FPU FLD/FSTP, indirect virtual calls, absolute image byte и CDQ/IDIV выходят за контракт checker.',
-'sub_0046DD54':'Indirect event call [EBX+270h] не поддерживается strict checker; прототип требует отдельного анализа.',
-'sub_00403F98':'REP STOSB и REP MOVSB отсутствуют в INTEGER_OPS checker; не заменялись assembly escape.',
-'sub_007AD5D8':'518 байт, CDQ/IDIV и x87; проверки полного тела текущим checker невозможны.',
-'sub_00615FB0':'FS SEH, cleanup tail и unreachable body bytes. Ни исходные границы, ни checker не подменялись.',
-'sub_00559B8C':'Несколько owned chunks, FS SEH и cleanup. Не создан фиктивный contiguous body; hash каждого chunk сохранён отдельно.',
-'sub_00739D3C':'739 байт, indirect virtual calls и image/string operands; contract checker отвергает их.'}
+'sub_007D95A0':'Strict bounded_body rejects CDQ, and IDIV would then be required. The checker was not expanded; the source formula is clear, and no source pass was run.',
+'sub_0040EA3A':'Static CFG is supported, but the Delphi procedure/function ABI cannot simultaneously express ESI input, EDX output, and updated ESI without assembly/adapters. No source pass was run.',
+'sub_0045A8A4':'Indirect virtual call [EDX+98h] is not supported by the strict checker.',
+'sub_0051641C':'FPU FLD/FSTP, indirect virtual calls, absolute image byte, and CDQ/IDIV fall outside the checker contract.',
+'sub_0046DD54':'Indirect event call [EBX+270h] is not supported by the strict checker; the prototype requires separate analysis.',
+'sub_00403F98':'REP STOSB and REP MOVSB are absent from the checker INTEGER_OPS; not replaced with an assembly escape.',
+'sub_007AD5D8':'518 bytes, CDQ/IDIV, and x87; full-body verification is not possible with the current checker.',
+'sub_00615FB0':'FS SEH, cleanup tail, and unreachable body bytes. Neither the original bounds nor the checker were altered.',
+'sub_00559B8C':'Multiple owned chunks, FS SEH, and cleanup. No fictitious contiguous body was created; each chunk hash is preserved separately.',
+'sub_00739D3C':'739 bytes, indirect virtual calls, and image/string operands; the contract checker rejects them.'}
 rows=[]
 for r in s['functions']:
     name=r['name'];e=read(D/'evidence'/(name+'.json'));a=attempts.get(name,[])
@@ -55,7 +55,7 @@ for r in s['functions']:
     accepted=next((x for x in reversed(a) if x['status'].endswith('_exact')),None)
     status=accepted['status'] if accepted else 'blocked' if name in blocked else 'rejected_after_two_source_passes'
     reason=blocked.get(name)
-    if not accepted and not reason:reason='Первый source pass скомпилирован, но exact proof отвергнут: '+a[0]['reason']+'. Второй вариант прямой индексации negative offset не компилируется в Delphi 7.'
+    if not accepted and not reason:reason='First source pass compiled, but exact proof was rejected: '+a[0]['reason']+'. The second variant with direct negative-offset indexing does not compile in Delphi 7.'
     rows.append({'va':r['va'],'va_hex':'0x%08X'%r['va'],'name':name,'declared_bytes':r['declared_bytes'],'group':r['group'],
       'chunks':r['chunks'],'native_sha256':r['native_sha256'],'owned_bytes_sha256':r['owned_bytes_sha256'],'features':r['features'],
       'evidence':'evidence/'+name+'.json','evidence_bytes_match':all(b['match_reference'] for b in e['bytes']),
@@ -97,25 +97,25 @@ report={'schema':1,'model':'GPT-6.1 Sol','reasoning':'high','speed':'unknown','s
 run.write_json(D/'report.json',report)
 run.write_json(D/'timing.json',timing)
 table='\n'.join('| %s | %s | %d | %d | %s |'%(r['va_hex'],r['group'],r['declared_bytes'],r['source_pass_count'],r['proof_status']) for r in rows)
-readme=f'''# Калибровка GPT-6.1 Sol / high, 16 октября 2026
+readme=f'''# Calibration: GPT-6.1 Sol / high, October 16, 2026
 
-Реальный ограниченный первый проход на **24 новых функциях / {s['selected_bytes']} owned bytes**. Принято строгим checker **{len(accepted)} / 24**, **{sum(r['declared_bytes'] for r in accepted)} байт**: 2 literal exact, 10 address-resolved exact. Подготовлено 14 Pascal кандидатов; 10 функций диагностированы без компиляции, 2 остались rejected. Это не полное восстановление EXE и не поведенческий тест. Зависимости привязаны к прямым вызовам; их тела и прототипы не объявляются восстановленными.
+Bounded real first pass on **24 new functions / {s['selected_bytes']} owned bytes**. Accepted by the strict checker: **{len(accepted)} / 24**, **{sum(r['declared_bytes'] for r in accepted)} bytes** (2 literal exact, 10 address-resolved exact). Prepared 14 Pascal candidates; 10 functions were diagnosed without compilation, and 2 remained rejected. This is neither full EXE recovery nor behavioral testing. Dependencies are bound to direct calls; their bodies and prototypes are not claimed as recovered.
 
-Модель: GPT-6.1 Sol, reasoning high. Speed/service tier: unknown. Начальный UTC: {start.isoformat()}. Промежуточный срок завершения артефактов: {now.isoformat()}; затрачено {(now-start).total_seconds():.1f} s. Финальные usage snapshots и окончательная длительность добавляются отдельно после упаковки. Usage integer проценты не позволяют трактовать неизменность как бесплатную работу.
+Model: GPT-6.1 Sol, reasoning high. Speed/service tier: unknown. Start UTC: {start.isoformat()}. Intermediate artifact completion timestamp: {now.isoformat()}; elapsed {(now-start).total_seconds():.1f} s. Final usage snapshots and total duration are added separately after packaging. Integer usage percentages must not be interpreted as zero-cost work when unchanged.
 
-Выборка заморожена до чтения target source/decompile: seed 20261016, random.Random, четыре VA из каждого VA-sorted stratum. Precedence: boundary/nonclosed CFG/size>500; hard data/indirect/FPU/SEH; direct calls; loops; branches; simple. Excluded baseline 890 (796 Pascal + 94 stock DCU), union prior selections 80. Все шесть найденных selection файлов (experiments + .local) pinned. Под cap <=1200 осталось 21 120 функций; tail >1200 исключён: 278 / 735 814 байт. Не было замены кандидатов после неудач. Pool counts/bytes и полный tail в selection.json.
+Selection was frozen before reading target source/decompile: seed 20261016, random.Random, four VAs from each VA-sorted stratum. Precedence: boundary/nonclosed CFG/size>500; hard data/indirect/FPU/SEH; direct calls; loops; branches; simple. Excluded baseline 890 (796 Pascal + 94 stock DCU), union of prior selections 80. All six discovered selection files (experiments + .local) are pinned. Under the cap <=1200, 21,120 functions remained; tail >1200 excluded: 278 / 735,814 bytes. No candidate replacement occurred after failures. Pool counts/bytes and full tail are in selection.json.
 
-Native chunks hashed отдельно; sub_00559B8C не изображён contiguous. Harness compilation-subset.json содержит только 14 фактически предложенных contiguous функций, а полная frozen selection остаётся 24. Дизассемблирование и byte matches есть для всех 24, decompile для 23; пустая RET отсутствует в Ghidra function catalog. CFG запрошен только для loops/boundaries. Checker и reference pins совпали после работы. Production/source/recovered/reference не изменялись, target не запускался, коммитов/пуша нет.
+Native chunks were hashed separately; sub_00559B8C is not represented as contiguous. Harness compilation-subset.json contains only the 14 actually proposed contiguous functions, while the full frozen selection remains 24. Disassembly and byte matches exist for all 24, decompile for 23; the empty RET is absent from the Ghidra function catalog. CFG was requested only for loops/boundaries. Checker and reference pins matched after the run. Production/source/recovered/reference were untouched, target was not executed, and nothing was committed or pushed.
 
-Транспорт evidence RPC: {timing['rpc_transport_evidence_seconds']:.3f} s, connection RPC: {timing['connection_rpc_seconds']:.3f} s. Успешная batch compile + verify: {timing['successful_batch_compile_and_verify_seconds']:.3f} s. Время модели отдельно не измерено; остаток wall-clock нельзя выдавать за чистое вычисление модели.
+Evidence RPC transport: {timing['rpc_transport_evidence_seconds']:.3f} s, connection RPC: {timing['connection_rpc_seconds']:.3f} s. Successful batch compile + verify: {timing['successful_batch_compile_and_verify_seconds']:.3f} s. Model time was not measured separately; residual wall-clock time must not be reported as pure model compute.
 
 | VA | Group | Bytes | Source passes | Proof |
 |---|---|---:|---:|---|
 {table}
 
-В report.json для каждой функции: семантическое чтение, причины blocker/mismatch, оба source passes, точные accepted proof и bindings, evidence, тайминги. Static semantic understanding не равно проверке поведения. Hard cases включают CDQ/IDIV, x87, indirect events/VMT, REP и FS SEH; checker не расширялся.
+In report.json for each function: semantic reading, blocker/mismatch reasons, both source passes, exact accepted proof and bindings, evidence, and timings. Static semantic understanding is not equivalent to behavioral verification. Hard cases include CDQ/IDIV, x87, indirect events/VMT, REP, and FS SEH; the checker was not expanded.
 
-Воспроизводимость: run.py делает select/collect/prepare/evaluate; candidates.py генерирует написанные вручную Pascal proposals, pass2.py — второй ограниченный проход. Существующую frozen selection не перезаписывать; для повторного эксперимента нужны новые output/scratch directories. compile/ содержит фактические PAS/DPR/MAP/DLL/log/report и неуспешные compile logs. Scratch: decomp/.local/sol-calibration-20261016. Usage-before/after/settled sanitized: accountId не сохраняется.
+Reproducibility: run.py performs select/collect/prepare/evaluate; candidates.py generates hand-written Pascal proposals, and pass2.py runs the bounded second pass. Do not overwrite the existing frozen selection; re-runs require fresh output/scratch directories. compile/ stores actual PAS/DPR/MAP/DLL/log/report files and failed compile logs. Scratch: decomp/.local/sol-calibration-20261016. Usage-before/after/settled are sanitized: accountId is not stored.
 '''
 (D/'README.md').write_text(readme,encoding='utf-8')
 print(json.dumps({k:report[k] for k in ['count','selected_bytes','accepted_count','accepted_bytes','blocked_count','rejected_count','timing']},indent=2))

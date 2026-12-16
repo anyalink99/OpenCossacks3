@@ -1,24 +1,24 @@
-# Потоковый поиск Delphi и пакетная приёмка
+# Streaming Delphi Search and Batch Acceptance
 
-Сканер выдаёт кандидатов в ходе поиска по сохранённым DLL/MAP. Для принятия нужны свежая компиляция из исходников и проверка конкретной партии. Сводка повторного прогона хранится в [evidence.json](evidence.json).
+The scanner emits candidates while traversing saved DLL/MAP builds. Acceptance still requires fresh compilation from source and batch-specific verification. The replay summary is stored in [evidence.json](evidence.json).
 
-На историческом срезе все варианты вернули одну очередь из **22 функций на 5 747 уникальных байт**. Два воркера нашли первое готовое тело за 8,42 с. Из 10 260 запросов сигнатур понадобилось 1 256 поисков по секциям EXE.
+On the historical slice, all variants returned the same queue of **22 functions covering 5,747 unique bytes**. Two workers found the first ready body in 8.42 s. Out of 10,260 signature queries, only 1,256 EXE-section searches were needed.
 
-| Вариант на тех же 39 сборках | Первое готовое тело, с | Весь поиск, с |
+| Variant on the same 39 builds | First ready body, s | Full search, s |
 |---|---:|---:|
-| Последовательный контроль, отдельный поиск каждой сигнатуры | 34,92 | 119,39 |
-| Потоковая передача, 1 воркер | 12,92 | 87,48 |
-| Потоковая передача, 2 воркера | 8,42 | 49,41 |
-| Потоковая передача, 4 воркера | 8,95 | 35,45 |
-| Повтор с кэшем отказов, 2 воркера | 8,67 | 13,56 |
+| Sequential control, separate search per signature | 34.92 | 119.39 |
+| Streaming pipeline, 1 worker | 12.92 | 87.48 |
+| Streaming pipeline, 2 workers | 8.42 | 49.41 |
+| Streaming pipeline, 4 workers | 8.95 | 35.45 |
+| Rerun with refusal cache, 2 workers | 8.67 | 13.56 |
 
-Повтор пропустил 3 750 записей отказов. С включённой проверкой импортов строгий отбор дополнительно прошли четыре исторические функции на 1 616 байт. У самой крупной, `Grids.TCustomGrid.MouseDown` (972 байта), последнюю привязку закрыл `user32.dll!SetTimer`. Остальные три использовали `PostMessageA`, `DeleteObject` и `LoadCursorA`. Эти функции ранее приняты в проект. Пакетная приёмка независимо воспроизвела две другие архивные функции на 490 байт за один цикл pack, ledger и preflight.
+The rerun skipped 3,750 refusal entries. With import verification enabled, strict selection passed four additional historical functions totaling 1,616 bytes. On the largest, `Grids.TCustomGrid.MouseDown` (972 bytes), the final binding was closed by `user32.dll!SetTimer`; the other three used `PostMessageA`, `DeleteObject`, and `LoadCursorA`. These functions were already accepted in the project. Batch acceptance independently reproduced two other archived functions (490 bytes) in a single pack, ledger, and preflight cycle.
 
-На текущей локальной базе те же 39 сборок с минимальным размером 48 байт дали **0 готовых новых функций**. Для контроля воспроизводимости одна DLL была собрана заново. Исполняемые секции совпали. В MAP изменилось имя временного файла, в DLL изменились 24 байта вне исполняемых секций. Все 31 записи проверки этой сборки, включая доказательства и 140 готовых байт на историческом срезе, совпали после исключения идентификатора физической сборки.
+On the current local baseline, the same 39 builds with a 48-byte minimum yielded **0 new ready functions**. As a reproducibility control, one DLL was rebuilt from scratch: executable sections matched; the MAP changed its temporary filename and 24 bytes outside executable sections changed in the DLL. All 31 verification entries for that build—including proofs and 140 ready bytes on the historical slice—matched once the physical build ID was excluded.
 
-## Поиск в текущем дереве
+## Searching the Current Tree
 
-Из корня настроенного клона сохраните результат обычного sync. В примере $claim содержит действующий идентификатор из протокола координации, $carriers указывает на каталог подготовленных Delphi-сборок. Для нескольких каталогов повторите параметр --carrier-root. Выходные файлы каждого параллельного запуска должны иметь отдельные имена.
+From the root of a configured clone, save standard `sync` output. In the example, `$claim` holds an active coordination claim ID and `$carriers` points to prepared Delphi builds (repeat `--carrier-root` for multiple directories). Use distinct output filenames for concurrent runs.
 
 ~~~powershell
 $py = ".local/recovery310/Scripts/python.exe"
@@ -26,35 +26,35 @@ $py = ".local/recovery310/Scripts/python.exe"
 & $py tools/recovery.py run --claim $claim -- $py tools/recovery.py scan --carrier-root $carriers --coordination .local/scan-sync.json --out .local/scan.json --live-queue .local/ready.json --workers 2
 ~~~
 
-Для широкого поиска по умолчанию берутся тела от 64 байт. --min-size задаёт нижнюю границу, --unit ограничивает модули, --named-only включает только поиск по именам. Внутри каталога сканер находит MAP и соседнюю DLL в структуре исходной сборки. Он сверяет копии исходников со слоем манифеста и с редактируемыми файлами проекта. Разные компиляции одного unit могут иметь разные адреса.
+Broad search defaults to bodies ≥64 bytes. `--min-size` sets the lower bound, `--unit` filters units, and `--named-only` restricts to named matching. Within each root, the scanner locates MAP and adjacent DLL files in the original build layout, comparing source copies against the manifest layer and editable project files. Distinct compilations of a unit may have different addresses.
 
-### Как читать очередь
+### Reading the Queue
 
-- **ready** содержит отдельные VA, для которых на сохранённой сборке прошли проверка строк исходника по MAP, проверка владельца, CFG, операндов и побайтовый replay. Поле ready_unique_bytes считает объединение интервалов. В live-queue эти данные появляются после готовности первой подходящей DLL/MAP. Финальная очередь детерминирована при разном порядке завершения процессов.
-- **last_dependency** показывает, какое соответствие адресов могло бы закрыть оставшуюся зависимость. Для каждого такого тела проверяющий скрипт выполняет пробный replay с гипотезой. Поле unique_bytes считает доступные байты один раз и вычитает готовые интервалы. В alternatives перечислены другие сборки, дающие тот же набор потребителей для той же нативной цели. Возможности разных строк могут пересекаться.
-- **deferred** в results сохраняет причину отказа. Например, совпадение сигнатуры в анонимном коде помогает найти место в EXE, а точный владелец или полная граница могут всё ещё требовать отдельного доказательства. Для нестандартных профилей и владения вне индекса применяются соответствующие эксперименты семейств.
+- **ready** lists individual VAs that passed source-line MAP verification, ownership, CFG, operand checks, and byte-exact replay on a saved build. `ready_unique_bytes` computes the interval union. Entries appear in `--live-queue` as soon as the first qualifying DLL/MAP finishes. The final queue is deterministic regardless of worker completion order.
+- **last_dependency** shows which address mapping would close a body's sole remaining dependency; the checker runs a speculative replay with that hypothesis. `unique_bytes` counts available bytes once after subtracting ready intervals. `alternatives` lists other builds yielding the same consumer set for the same native target. Opportunities across rows may overlap.
+- **deferred** in `results` records refusal reasons. For instance, a signature match in anonymous code locates a site in the EXE while exact ownership or full bounds still need separate proof. Non-standard profiles and off-index ownership are handled by family-specific experiments.
 
-До отбора исключаются локальные установленные интервалы всех слоёв, принятые интервалы локального и синхронизированного удалённого ledger, занятые интервалы снимка и проверенные по хешу участки кода и данных C-ядер zlib и JPEG. Фильтр использует адреса. Например, ZLib.deflateInit_ попадает в C-ядро, а ZLib.Finalization начинается на первом байте после него.
+Excluded prior to selection are all local installed layer intervals, accepted intervals in local and synced remote ledgers, claimed snapshot intervals, and hash-verified code/data ranges of the C zlib and JPEG cores. Filtering is address-based: e.g., `ZLib.deflateInit_` falls inside the C core while `ZLib.Finalization` starts on the first byte after it.
 
-Список исходных слоёв и файлов MAP строится один раз. Одинаковые фрагменты для поиска в секциях EXE используют общий список попаданий. Каждый потребитель проверяет собственную маску. Обнаружение следующей DLL и строгие проверки предыдущих работают одновременно. Обычные тела, Delphi finally, таблицы переходов и несколько видов кадров исключений проверяются существующими линковщиками. Ссылки на внешние API могут получить свидетельство по двум таблицам импорта, релокациям и уникальным исполняемым переходникам в обоих PE. Поле operand_witnesses сохраняет имя DLL, API и оба адреса.
+The source-layer and MAP file list is built once. Identical EXE-section search fragments share one hit list, while each consumer checks its own mask. Discovering the next DLL and running strict checks on earlier ones execute concurrently. Standard bodies, Delphi `finally` frames, jump tables, and several exception-frame variants are verified by existing linkers. External API references can be witnessed via both import tables, relocations, and unique executable thunks across both PEs; `operand_witnesses` stores DLL name, API name, and both addresses.
 
-Кэш отказов учитывает DLL, MAP, исходники, профиль, образ игры, нативный индекс, карту IDR, код проверок и версии библиотек. При изменении занятости кандидаты отбираются заново. Сохраняются отказы, для которых совпадает занятость в проверяемом диапазоне. Полностью неудачная неизменная сборка пропускается целиком. Положительные результаты проверяются заново. --retry принудительно повторяет проверку. Сканер печатает число обработанных сборок, а при долгом прогоне — ориентировочный остаток времени.
+The refusal cache keys on DLL, MAP, sources, profile, game image, native index, IDR map, checker code, and library versions. When occupancy changes, candidates are re-selected; refusals whose checked range keeps the same occupancy are retained. Completely failed unchanged builds are skipped wholesale, while positive results are always re-checked. `--retry` forces re-verification. The scanner reports processed build counts and, on longer runs, estimated remaining time.
 
-## Пакетная приёмка
+## Batch Acceptance
 
-Выберите подготовленные эксперименты на общей базе, каждый со своим verify.py --install и обычным режимом свежей проверки. До новой работы по VA оформите владельческие claims. $workspace указывает на новый отдельный каталог клона. Каждый дополнительный каталог подготовленных исходников передайте через --input. Если нужен контроль соответствия очереди сканера, передайте --queue с итоговым или промежуточным файлом.
+Select prepared experiments on a shared base, each providing `verify.py --install` and standard fresh verification. Acquire ownership VA claims before new VA work. `$workspace` points to a new isolated clone directory; pass each extra prepared source directory via `--input`. To verify alignment with a scanner queue, pass `--queue` with the final or live queue file.
 
 ~~~powershell
 & $py tools/recovery.py run --claim $claim -- $py tools/recovery.py accept-batches --workspace $workspace --base HEAD --batch $experimentA --batch $experimentB --input $sourcesA --input $sourcesB
 ~~~
 
-Команда собирает и устанавливает каждый эксперимент в его очереди, один раз выполняет pack, ledger и preflight, затем повторяет свежие проверки обоих экспериментов и сверяет добавленные VA. При успехе проверенный локальный коммит и квитанция .local/group-accept.json находятся в отдельном клоне. Повтор с теми же входами проверяет квитанцию и возвращает тот же коммит. При отказе промежуточное состояние сохраняется для разбора.
+The command builds and installs each experiment in order, runs pack, ledger, and preflight once, then repeats fresh checks for both experiments and verifies added VAs. On success, the verified local commit and receipt `.local/group-accept.json` live in the isolated clone. Re-running with identical inputs validates the receipt and returns the same commit; on failure, intermediate state is preserved for inspection.
 
-Для применения в исходном клоне добавьте --apply и отдельный --claim для каждого владельческого VA claim после accept-batches. Этот шаг сверяет базу и покрытие всех добавленных интервалов, затем выполняет локальный fast-forward. Общий checkpoint и публикация выполняются обычным протоколом интегратора.
+To apply into the original clone, add `--apply` and a separate `--claim` for each ownership VA claim after `accept-batches`. This verifies the base and coverage of all added intervals, then performs a local fast-forward. Shared checkpoint and publication follow the normal integrator protocol.
 
-## Повтор измерений
+## Reproducing Measurements
 
-[evidence.json](evidence.json) содержит исходные рецепты 39 сборок, хеши DLL/MAP, времена до первого результата и конца поиска, контроль смены занятости и сравнение очередей. [selection.json](selection.json) воспроизводит использованные удалённую ревизию и занятые интервалы. Для новой рабочей партии нужен свежий sync.
+[evidence.json](evidence.json) holds the 39 build recipes, DLL/MAP hashes, time to first result and completion, occupancy-change control, and queue comparisons. [selection.json](selection.json) reproduces the remote revision and occupied intervals used; live work requires a fresh `sync`.
 
 ~~~powershell
 $exp = "decomp/experiments/recovery-stream-pipeline-20261121"
@@ -62,6 +62,6 @@ $exp = "decomp/experiments/recovery-stream-pipeline-20261121"
 & $py tools/recovery.py run --claim $claim -- $py "$exp/benchmark.py" --carrier-root .local/rebuilt-carriers --coordination "$exp/selection.json" --out .local/scan-comparison --replay-selection ec95ea6aeca63ee280937a5ef5ab15fe1f57ec5e
 ~~~
 
-Контрольный последовательный алгоритм сначала собирает кандидатов всех DLL, каждый раз ищет сигнатуру заново, затем проверяет кандидатов. Варианты с одним, двумя и четырьмя воркерами используют тот же набор исходников и те же строгие проверки. Сравниваются хеши полных записей с доказательствами и очередей. Замеры относятся к одному запуску каждого варианта на этой машине. Историческая ревизия задаёт занятость при отборе, а исходники и DLL взяты из более позднего сохранённого дерева. Совпадение с принятыми позднее телами проверяется отдельно по VA, размеру и SHA-256 нативных байтов.
+The sequential control gathers all DLL candidates first, searches every signature afresh, and checks candidates sequentially. The 1-, 2-, and 4-worker runs use identical sources and strict checks, comparing hashes of full proof records and queues. Timings reflect single runs per variant on this machine. The historical revision defines occupancy at selection time, while sources and DLLs come from a later saved tree; agreement with later-accepted bodies is checked separately by VA, size, and native-byte SHA-256.
 
-Для воспроизведения пакетного примера выберите базу ec8bf3aa, эксперименты delphi-toolbar-button-index-20261121 и delphi-thread-entry-20261121 в этом порядке и каталоги исходников pascal-vcl-toolbar-button-index и pascal-rtl-thread-entry. Они находятся соответственно в decomp/experiments и decomp/recovered. Аудит сравнивает дерево исходников и слоёв, оба эксперимента и ledger с историческим коммитом fb07bf90. Команда audit.py --help показывает входы для сохранения компактного отчёта.
+To reproduce the batch example, choose base `ec8bf3aa`, experiments `delphi-toolbar-button-index-20261121` and `delphi-thread-entry-20261121` in that order, and source directories `pascal-vcl-toolbar-button-index` and `pascal-rtl-thread-entry` under `decomp/experiments` and `decomp/recovered`. The audit compares the source/layer tree, both experiments, and ledger against historical commit `fb07bf90`. Run `audit.py --help` to see inputs for saving a compact report.

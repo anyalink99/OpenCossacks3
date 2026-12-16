@@ -107,27 +107,27 @@ Act 2 scales gracefully across an enormous span of Windows PCs: a 4-core / 8 GiB
 
 Use `tools/configure_engine.py --preset <tier>` to generate an optimized, locale-safe `cossacks.ini` for your exact machine or workflow:
 
-| Setting / Subsystem | `potato` (Laptop / iGPU / 8 GiB) | `balanced` (Midrange 1080p–1440p / 16 GiB) | `ultra` (4K / 32+ GiB / High-End GPU) | `esports` (144–240 Hz Competitive) | `replay` (Casting / VOD Review) | `c3ai` (Bot Training / Automation) |
-| --- | --- | --- | --- | --- | --- | --- |
-| **Target Profile** | Low RAM & thermal headroom, stable 60 FPS | Best all-around default for modern PCs | Maximum visual fidelity, RAM cache & audio | Lowest input latency, QWER Grid, crisp 240 Hz | Bi-directional scrub, POV switching, OOS audit | Deterministic 60 Hz+ Named-Pipe AI bridge |
-| **`[FastBoot]`** | `SkipHelloScreen=1`, index cache ON, 2 preload threads | `SkipHelloScreen=1`, index cache ON, 4 preload threads | `SkipHelloScreen=1`, index cache ON, auto threads | `SkipHelloScreen=1`, index cache ON, max speed | `SkipHelloScreen=1`, index cache ON | `SkipHelloScreen=1`, minimal splash/UI overhead |
-| **`[AssetCache]` `MaxCacheMB`** | `512` MiB (gentle on 8 GiB laptops) | `2048` MiB (2 GiB) | `8192`–`16384` MiB (8–16 GiB) | `4096` MiB (4 GiB, zero battle stutter) | `4096` MiB (fast timeline jumps) | `2048` MiB (steady headless/windowed footprint) |
-| **`[Performance]` `PathfindThreads`** | `2` (or `Max(1, Cores-2)`) | `0` (auto: `CPUCount - 1`) | `0` (auto: `CPUCount - 1`) | `0` (auto: `CPUCount - 1`) | `0` (auto: `CPUCount - 1`) | `0` (bit-exact across 1..N cores) |
-| **`[Performance]` `PathfindAlgorithm`** | `JPS` | `JPS` | `JPS` | `JPS` | `JPS` | `JPS` |
-| **`[ModernDisplay]` Mode & FPS Cap** | Borderless, `60` FPS (`TFramePacer`), PMv2 DPI | Borderless, `120` / `144` FPS, PMv2 DPI | Borderless, `144` / `240` FPS (or Adaptive VSync) | Borderless, `240` FPS (or `0` uncapped), CursorClip ON | Borderless, `60` / `120` FPS | Windowed / Borderless, `60` FPS (or uncapped fast-sim) |
-| **`[ModernCamera]`** | `Enabled=1`, `MaxHeight=1400`, smooth pan | `Enabled=1`, `MaxHeight=1800`, ultrawide Hor+ | `Enabled=1`, `MaxHeight=3000`, `DepthOfView=3200` | `Enabled=1`, fast damping (`SmoothFactor=18`), `MaxHeight=1600` | `Enabled=1`, `MaxHeight=4500`, Free-Pitch ON | `Enabled=0` (or observer follow) |
-| **`[ModernAudio]` Voices & HRTF** | `128` voices, `HrtfMode=Disabled`, Alt-Tab mute | `192` voices, `HrtfMode=Auto`, voice ducking ON | `256` voices, `HrtfMode=Enabled`, output limiter ON | `192` voices, `UI > Hero > Combat` priority, low fade | `192` voices, `AutoDuckOnVoice=1` (caster friendly) | `128` voices, `MuteWhenUnfocused=1` |
-| **`[Hotkeys]` Preset** | `Classic` or `ModernGrid` | `ModernGrid` (QWER + SC2/AoE4 Steal groups) | `ModernGrid` | `ModernGrid` (`DoubleTapWindowMs=300`) | `ModernGrid` + Replay scrub keys | `Classic` |
-| **Rendering Accelerators** | `BatchInstancing=1`, `FastFowGpuTexture=1`, low shadows | `BatchInstancing=1`, `FastFowGpuTexture=1`, 2048² CSM | `BatchInstancing=1`, `FastFowGpuTexture=1`, 4096² CSM + `RGBA16F` | `BatchInstancing=1`, `FastFowGpuTexture=1`, clean shadows | `BatchInstancing=1`, `FastFowGpuTexture=1` | `BatchInstancing=1`, `FastFowGpuTexture=1` |
-| **`[Replay]` & `[ModBridge]`** | Keyframes OFF (saves RAM), Bridge OFF | Keyframes every `15s` (`256 MiB` cap), Bridge OFF | Keyframes every `10s` (`512 MiB` cap), Bridge OFF | Keyframes every `15s`, `DesyncCheckInterval=1` | Keyframes every `5s` (`1024 MiB`), `32×` speed, POV + OOS audit | **`[ModBridge] Enabled=1`**, `\\.\pipe\cossacks3_ai_bridge`, `DesyncCheckInterval=1` |
+| Setting / Subsystem | `potato` (Laptop / iGPU / 8 GiB) | `balanced` (Midrange 1080p–1440p / 16 GiB) | `ultra` (4K / 32+ GiB / High-End GPU) | `esports` (144–240 Hz Competitive) | `replay` (Casting / VOD Review) |
+| --- | --- | --- | --- | --- | --- |
+| **Target Profile** | Low RAM & thermal headroom, stable 60 FPS | Best all-around default for modern PCs | Maximum visual fidelity, RAM cache & audio | Lowest input latency, QWER Grid, crisp 240 Hz | Bi-directional scrub, POV switching, OOS audit |
+| **`[FastBoot]`** | `SkipHelloScreen=1`, index cache ON, 2 preload threads | `SkipHelloScreen=1`, index cache ON, 4 preload threads | `SkipHelloScreen=1`, index cache ON, auto threads | `SkipHelloScreen=1`, index cache ON, max speed | `SkipHelloScreen=1`, index cache ON |
+| **`[AssetCache]` `MaxCacheMB`** | `512` MiB (gentle on 8 GiB laptops) | `2048` MiB (2 GiB) | `8192`–`16384` MiB (8–16 GiB) | `4096` MiB (4 GiB, zero battle stutter) | `4096` MiB (fast timeline jumps) |
+| **`[Performance]` `PathfindThreads`** | `2` (or `Max(1, Cores-2)`) | `0` (auto: `CPUCount - 1`) | `0` (auto: `CPUCount - 1`) | `0` (auto: `CPUCount - 1`) | `0` (auto: `CPUCount - 1`) |
+| **`[Performance]` `PathfindAlgorithm`** | `JPS` | `JPS` | `JPS` | `JPS` | `JPS` |
+| **`[ModernDisplay]` Mode & FPS Cap** | Borderless, `60` FPS (`TFramePacer`), PMv2 DPI | Borderless, `120` / `144` FPS, PMv2 DPI | Borderless, `144` / `240` FPS (or Adaptive VSync) | Borderless, `240` FPS (or `0` uncapped), CursorClip ON | Borderless, `60` / `120` FPS |
+| **`[ModernCamera]`** | `Enabled=1`, `MaxHeight=1400`, smooth pan | `Enabled=1`, `MaxHeight=1800`, ultrawide Hor+ | `Enabled=1`, `MaxHeight=3000`, `DepthOfView=3200` | `Enabled=1`, fast damping (`SmoothFactor=18`), `MaxHeight=1600` | `Enabled=1`, `MaxHeight=4500`, Free-Pitch ON |
+| **`[ModernAudio]` Voices & HRTF** | `128` voices, `HrtfMode=Disabled`, Alt-Tab mute | `192` voices, `HrtfMode=Auto`, voice ducking ON | `256` voices, `HrtfMode=Enabled`, output limiter ON | `192` voices, `UI > Hero > Combat` priority, low fade | `192` voices, `AutoDuckOnVoice=1` (caster friendly) |
+| **`[Hotkeys]` Preset** | `Classic` or `ModernGrid` | `ModernGrid` (QWER + SC2/AoE4 Steal groups) | `ModernGrid` | `ModernGrid` (`DoubleTapWindowMs=300`) | `ModernGrid` + Replay scrub keys |
+| **Rendering Accelerators** | `BatchInstancing=1`, `FastFowGpuTexture=1`, low shadows | `BatchInstancing=1`, `FastFowGpuTexture=1`, 2048² CSM | `BatchInstancing=1`, `FastFowGpuTexture=1`, 4096² CSM + `RGBA16F` | `BatchInstancing=1`, `FastFowGpuTexture=1`, clean shadows | `BatchInstancing=1`, `FastFowGpuTexture=1` |
+| **`[Replay]` & `[ModBridge]`** | Keyframes OFF (saves RAM), Bridge OFF | Keyframes every `15s` (`256 MiB` cap), Bridge OFF | Keyframes every `10s` (`512 MiB` cap), Bridge OFF | Keyframes every `15s`, `DesyncCheckInterval=1` | Keyframes every `5s` (`1024 MiB`), `32×` speed, POV + OOS audit |
 
 ```powershell
 # Generate a tailored cossacks.ini for any hardware tier:
 python tools/configure_engine.py --preset potato   --out .local/run_win64/cossacks.ini
+python tools/configure_engine.py --preset balanced --out .local/run_win64/cossacks.ini
 python tools/configure_engine.py --preset ultra    --out .local/run_win64/cossacks.ini
 python tools/configure_engine.py --preset esports  --out .local/run_win64/cossacks.ini
 python tools/configure_engine.py --preset replay   --out .local/run_win64/cossacks.ini
-python tools/configure_engine.py --preset c3ai     --out .local/run_win64/cossacks.ini
 ```
 
 ---
@@ -150,7 +150,7 @@ Every module under [`src/engine_ext/`](../src/engine_ext/) compiles with **0 err
 | **`XCameraModern`** | Frame-rate-independent exponential damping (`60 Hz` vs `240 Hz` identical within `1e-7`), zoom up to `8000` | **PASS** (Win64 + Win32) | Fluid WASD/middle-drag/edge panning, auto-pitch curve, and distortion-free 21:9/32:9 ultrawide optics | [MODERN_CAMERA.md](features/MODERN_CAMERA.md) |
 | **`XInputModern`** | Zero-conflict **Classic** & **Modern QWER Grid** presets, SC2/AoE4 `StealAssign`/`StealAdd`, idle peasant cycler, `F1..F8` bookmarks | **PASS** (Win64 + Win32) | Tournament-grade RTS macro ergonomics with `[Hotkeys]` INI remapping | [MODERN_INPUT.md](features/MODERN_INPUT.md) |
 | **`XModManager`** | Deterministic Kahn topo-sort, SemVer (`>=`, `>`, `=`, `<=`, `<`), exact cycle extraction, `O(log N)` VFS conflict index | **24 / 24 PASS** | Clean multi-mod load orders with full legacy Steam Workshop fallback & override reports | [MOD_MANAGER.md](features/MOD_MANAGER.md) |
-| **`XModBridgeAPI`** | `60 Hz+` Overlapped WinAPI Named-Pipe JSON-RPC (`\\.\pipe\cossacks3_ai_bridge`) + 8-byte aligned C-ABI DLL host (`33,888 B` tear-free snapshot) | **PASS** (live WinAPI pipe + guards) | Zero-injection external AI (`c3ai`) & native Rust/C/C++ mod plugins with replay/MP safety guards | [MOD_AND_AI_API.md](features/MOD_AND_AI_API.md) |
+| **`XModBridgeAPI`** | `60 Hz+` Overlapped WinAPI Named-Pipe JSON-RPC (`\\.\pipe\cossacks3_ai_bridge`) + 8-byte aligned C-ABI DLL host (`33,888 B` tear-free snapshot) | **PASS** (live WinAPI pipe + guards) | In-engine external AI bridge & native Rust/C/C++ mod plugins with replay/MP safety guards | [MOD_AND_AI_API.md](features/MOD_AND_AI_API.md) |
 
 ---
 
@@ -454,9 +454,9 @@ WriteMiniDump=1
 SoftMemoryWarningMB=4096
 CriticalMemoryWarningMB=8192
 
-; --- Native Modding & External AI (c3ai) Bridge -----------------------------
+; --- Native Modding & External AI Bridge ------------------------------------
 [ModBridge]
-; [Live in XModBridgeAPI] Enable only when running c3ai bots or native C-ABI DLL mods
+; [Live in XModBridgeAPI] Enable only when running external AI clients or native C-ABI DLL mods
 Enabled=0
 PipeName=\\.\pipe\cossacks3_ai_bridge
 MaxCommandsPerSecond=120
@@ -493,4 +493,4 @@ Want to inspect the implementation details, C-ABI headers, exact OpenGL hooks, o
 | **Performance & Memory Specs** | [MULTITHREADED_PATHFINDING.md](features/MULTITHREADED_PATHFINDING.md) · [ASSET_CACHE.md](features/ASSET_CACHE.md) · [PERF_PROFILER.md](features/PERF_PROFILER.md) · [CRASH_AND_MEMORY_GUARD.md](features/CRASH_AND_MEMORY_GUARD.md) |
 | **Display, Camera, Audio & Input Specs** | [MODERN_DISPLAY.md](features/MODERN_DISPLAY.md) · [MODERN_CAMERA.md](features/MODERN_CAMERA.md) · [MODERN_AUDIO.md](features/MODERN_AUDIO.md) · [MODERN_INPUT.md](features/MODERN_INPUT.md) |
 | **Modding, Scripting, AI & Desync Specs** | [MODDING_GUIDE.md](MODDING_GUIDE.md) · [MOD_AND_AI_API.md](features/MOD_AND_AI_API.md) · [MOD_MANAGER.md](features/MOD_MANAGER.md) · [DESYNC_INSPECTOR.md](features/DESYNC_INSPECTOR.md) · [SCRIPT_HANDLE_TABLE.md](features/SCRIPT_HANDLE_TABLE.md) · [SCRIPT_WIN64_FFI.md](features/SCRIPT_WIN64_FFI.md) |
-| **Project Overview & Act 1 Archive** | [README.md](../README.md) · [PROGRESS.md](../PROGRESS.md) · [ACT1_ARCHIVE.md](ACT1_ARCHIVE.md) |
+| **Project Overview & Act 1 Archive** | [README.md](../README.md) · [PROGRESS.md](../archive/act1-history/PROGRESS.md) · [ACT1_ARCHIVE.md](ACT1_ARCHIVE.md) |

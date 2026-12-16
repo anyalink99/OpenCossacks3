@@ -1,5 +1,5 @@
-# Ветки очистки VCL для палитр, шаблонов и docking
+# VCL Cleanup Branches for Palettes, Patterns, and Docking
 
-Установлены `UpdateDIBColorTable`, `TPatternManager.FreePatterns` и `TDockZone.SetControlName` на 436 уникальных байтов, включая 44 байта между индексированными участками. Свежий MAP подтверждает тела в `Graphics.pas` и `Controls.pas`. Верификатор проверяет именованные нативные границы, полный CFG, ABI, relocation и побайтовый replay. [Границы](forecast.json) · [Доказательства](proof.json)
+`UpdateDIBColorTable`, `TPatternManager.FreePatterns`, and `TDockZone.SetControlName` totaling 436 unique bytes are installed, including 44 bytes between indexed regions. A fresh MAP confirms the bodies in `Graphics.pas` and `Controls.pas`. The verifier checks named native bounds, full CFG, ABI, relocations, and byte-for-byte replay. [Bounds](forecast.json) · [Proof](proof.json)
 
-Палитры, шаблоны и строки сохраняют прежних владельцев. После редактирования соберите [полный EXE](../../recovered/README.md) и проверьте цвета DIB, удаление нескольких шаблонов и обработку имени при загрузке docking. Эти проверки ожидаются.
+Palettes, patterns, and strings retain their prior owners. After editing, build the [full EXE](../../recovered/README.md) and test DIB colors, deleting multiple patterns, and name handling during dock loading. These checks are pending.

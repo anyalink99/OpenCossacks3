@@ -1,7 +1,7 @@
-# Создание, видимость, отрисовка и действия формы VCL
+# VCL Form Creation, Visibility, Painting, and Actions
 
-Установлены семь методов и вложенных тел на 899 уникальных байт, из них 783 вне исторического индекса. Свежий Delphi MAP, виртуальные и динамические слоты, полные CFG и relocation replay подтверждают интервалы. [Границы](forecast.json) · [Доказательства](proof.json)
+Seven methods and nested bodies totaling 899 unique bytes are installed, of which 783 are outside the historical index. Fresh Delphi MAP, virtual and dynamic slots, full CFGs, and relocation replay confirm the intervals. [Bounds](forecast.json) · [Proof](proof.json)
 
-Методы обрабатывают создание MDI-клиента, показ и закрытие формы, рисование обычного и свёрнутого окна и обновление связанных действий. Проверены пользовательский контекст отрисовки, таблица показа для трёх состояний и исключение недопустимого скрытия MDI-ребёнка. Вложенный обход action-клиентов получает родительский кадр и обходит только показанные контейнеры.
+The methods handle MDI client creation, form showing and closing, painting normal and minimized windows, and updating associated actions. The custom paint context, the three-state show table, and the invalid MDI child hide exception are verified. Nested action-client traversal receives the parent frame and visits only visible containers.
 
-Обработчик MDI-клиента, классы исключений и оконные функции остаются зависимостями базового образа. После правки соберите [полный EXE](../../recovered/README.md) и проверьте создание, показ, сворачивание и закрытие MDI-формы, а также обновление действий для видимых и скрытых контейнеров. Проверка редактирования и выполнения ожидается.
+The MDI client handler, exception classes, and window functions remain base-image dependencies. After editing, build the [full EXE](../../recovered/README.md) and test creating, showing, minimizing, and closing an MDI form, as well as updating actions for visible and hidden containers. Edit and runtime verification are pending.

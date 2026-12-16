@@ -1,37 +1,37 @@
-# Статический checkpoint — 17 ноября 2026
+# Static Checkpoint — November 17, 2026
 
-Результат: отдельный собираемый EXE/DLL-кандидат с настоящими native hooks и
-offline-расшифровкой его транспорта. Установленная игра, baseline, recovered
-manifest, accepted ledger и main не изменялись. Ни EXE, ни DLL не исполнялись.
+Result: a standalone buildable EXE/DLL candidate with real native hooks and offline
+decoding of its transport. The installed game, baseline, recovered manifest, accepted
+ledger, and `main` were untouched. Neither the EXE nor the DLL was executed.
 
-| Проверка | Результат |
+| Check | Result |
 | --- | --- |
 | x86 MSVC /W4 /WX, DLL exports, PE sections/import/bootstrap | PASS |
-| 41 hook site: baseline SHA, инструкции, границы, отсутствие stolen-relative/relocation operands | PASS |
-| Исходные секции EXE на диске сохранены побайтово | PASS |
-| Layout x86 CONTEXT/fault transport, compile-time assertions | PASS |
-| Compiled VEH: direct-call allowlist, все 3 выхода CONTINUE_SEARCH | PASS |
+| 41 hook sites: baseline SHA, instructions, boundaries, no stolen-relative/relocation operands | PASS |
+| Original on-disk EXE sections preserved byte-for-byte | PASS |
+| x86 CONTEXT/fault transport layout, compile-time assertions | PASS |
+| Compiled VEH: direct-call allowlist, all 3 exits CONTINUE_SEARCH | PASS |
 | Native transport → G0 → script filename/line/token, synthetic input | PASS |
-| Host/static suite нового адаптера | 12 PASS |
-| Существующие G0/A/B/C/D host suites | 10 + 10 + 7 + 10 + 18 PASS |
-| Свежий Pascal/MAP/CFG/relocation/replay ранее принятых тел | 26 MATCH / 1669 bytes |
-| Перенос D7 line assignments в native map | 122 spans / 26 functions |
-| Дополнительные SetCommand/AppendCommand recovery drafts | 2 DEFERRED; 0 installed |
-| Загрузка diagnostic EXE/DLL, поведение игры, реальный script/engine fault | **NOT RUN** |
-| Скорость, конкурентные компиляции, исключения при нехватке стека, аварийное сохранение | **NOT RUN** |
-| Полный G0 DLL API / exact expression provenance / все восстановленные Pascal-модули | **NOT COMPLETE** |
+| Host/static suite of the new adapter | 12 PASS |
+| Existing G0/A/B/C/D host suites | 10 + 10 + 7 + 10 + 18 PASS |
+| Fresh Pascal/MAP/CFG/relocation/replay of previously accepted bodies | 26 MATCH / 1669 bytes |
+| Transfer of D7 line assignments into native map | 122 spans / 26 functions |
+| Additional SetCommand/AppendCommand recovery drafts | 2 DEFERRED; 0 installed |
+| Loading diagnostic EXE/DLL, game behavior, real script/engine fault | **NOT RUN** |
+| Performance, concurrent compilations, stack-exhaustion exceptions, crash persistence | **NOT RUN** |
+| Full G0 DLL API / exact expression provenance / all recovered Pascal modules | **NOT COMPLETE** |
 
-Хеши конкретных EXE/DLL, компилятора и build sources — [static-build.json](static-build.json).
-Аудит привязан к SHA той же DLL: [callback-audit.json](callback-audit.json).
-Архив исходников и карта Pascal: [pascal-lines.json](pascal-lines.json).
-Неуспешные recovery-попытки сохранены в [copies-deferred.json](copies-deferred.json).
+Hashes of the specific EXE/DLL, compiler, and build sources — [static-build.json](static-build.json).
+Audit bound to the SHA of the same DLL: [callback-audit.json](callback-audit.json).
+Source archive and Pascal map: [pascal-lines.json](pascal-lines.json).
+Unsuccessful recovery attempts are saved in [copies-deferred.json](copies-deferred.json).
 
-Скриптовая строка сейчас anchor оператора; это не доказанная точная инструкция
-сложного выражения. Native `.pas` map содержит строки текущего восстановленного
-исходника и исключает runtime-переписанные hook intervals. Поведение `.bind`/Steam
-entry с изменёнными импортами остаётся первым runtime-вопросом.
+The script line is currently a statement anchor, not a proved exact instruction of a
+complex expression. The native `.pas` map contains lines of the current recovered source
+and excludes runtime-overwritten hook intervals. Behavior of the `.bind`/Steam entry
+with modified imports remains the first runtime question.
 
-Следующий необходимый шаг — разрешённый запуск этой пары в owned asset snapshot
-с проверкой наблюдений загрузчика/компилятора и контролируемого fault. Пользователь
-поручил работать до этой границы; она достигнута, запуск не выполнялся. Принятие
-всего A/B/C/E/I и готовность для конечных пользователей не объявляются.
+The next required step is an authorized launch of this pair in an owned asset snapshot
+verifying loader/compiler observations and a controlled fault. The user instructed
+working up to this boundary; it has been reached and no launch was executed. Acceptance
+of A/B/C/E/I and end-user readiness are not claimed.

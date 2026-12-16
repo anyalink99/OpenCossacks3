@@ -12,7 +12,7 @@ planning was expanded against documentation checkpoint `141c13cf`.
 Each ID counts once. The percentages measure package counts. The work packages
 vary in size, and the evidence does not support an estimate of remaining hours.
 Item 6 requires a reproducible compiler discrepancy. For installed source coverage see
-[recovery progress](../PROGRESS.md).
+[recovery progress](../archive/act1-history/PROGRESS.md).
 
 “Ready” means the named capability has a reproducible working example within
 the scope shown. “Partial” means an implemented part can be used, with a
@@ -110,7 +110,7 @@ identifies accepted operand witnesses, measures an exact signature index,
 adds stack diagnostics and portable type hints, and tests guided Delphi probes.
 On six VCL142 families, indexed witness preparation removed one strict attempt
 and reproduced all 16 proofs on four fresh carriers. The timing gain concerns
-the archived proof route and depends on two compatible bindings. [Paired comparison](../decomp/experiments/recovery-techniques-20261120/README.md#сравнение-двух-маршрутов-на-шести-семействах)
+the archived proof route and depends on two compatible bindings. [Paired comparison](../decomp/experiments/recovery-techniques-20261120/README.md)
 Batch Git reads and one donor replay lowered the corresponding cold witness
 route from 12.641 to 3.942 s. The opted-in `prepare-bindings` path reproduced
 the same proofs and rejected changed DLL, MAP and addresses.

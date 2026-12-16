@@ -1,7 +1,7 @@
-# Отрисовка и диспетчеризация VCL Menus
+# VCL Menus Drawing and Dispatch
 
-Из Pascal установлены 15 тел на 1 398 уникальных байтов. Свежий Delphi MAP, полный CFG и relocation replay подтверждают все устанавливаемые интервалы. [Границы](forecast.json) · [Доказательства](proof.json)
+15 bodies totaling 1,398 unique bytes are installed from Pascal. Fresh Delphi MAP, full CFG, and relocation replay confirm all installed intervals. [Bounds](forecast.json) · [Proof](proof.json)
 
-Партия покрывает выделение номера команды, наполнение меню, создание handle, регистрацию свойства `ShortCutText`, отрисовку, порядок и обновление элементов, диспетчеризацию popup и направление текста. Доказательства связывают отрисовку с полями `OSVERSIONINFOA`, ведущими байтами MBCS и локалью. Для popup проверены привязки к `Forms.Application`, зарегистрированному оконному обработчику и установленному `RebuildHandle`. Два вложенных `UpdateItem` проверены по полным телам и привязаны к своим вызывающим методам.
+The batch covers command ID allocation, menu population, handle creation, `ShortCutText` property registration, drawing, item ordering and updates, popup dispatch, and text direction. Proofs link drawing to `OSVERSIONINFOA` fields, MBCS lead bytes, and locale. For popups, bindings to `Forms.Application`, the registered window handler, and the installed `RebuildHandle` are verified. Two nested `UpdateItem` bodies are verified in full and bound to their callers.
 
-После правок в `Menus.pas` соберите [полный EXE](../../recovered/README.md). Проверьте перерисовку, горячие клавиши многобайтового текста, смену родительского окна, порядок дочерних элементов и popup в обеих ориентациях. Проверка редактирования и исполнения ожидается.
+After editing `Menus.pas`, build the [full EXE](../../recovered/README.md). Test repainting, multibyte text shortcuts, changing the parent window, child item ordering, and popups in both orientations. Edit and runtime verification are pending.

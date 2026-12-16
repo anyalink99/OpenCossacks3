@@ -1,64 +1,64 @@
-# Когда перепроверять тело и какое семейство брать следующим
+# When to Re-Check a Body and Which Family to Pick Next
 
-Эксперимент воспроизводит приёмку на сохранённых DLL и MAP. Исходная выборка — 11 тел и 883 байта, оставшихся в [предыдущем опыте](../linked-family-replay-20261119/README.md). Все они впоследствии получили доказательства в ledger. Эта выборка позволяет проверить полноту очереди и стоимость повторов. Для выбора семейства использованы отдельно 11 исторических снимков с кандидатами, известными в момент выбора.
+This experiment replays acceptance on saved DLL and MAP files. The input sample is the 11 bodies / 883 bytes remaining from the [previous experiment](../linked-family-replay-20261119/README.md), all of which later gained proofs in the ledger—allowing us to test queue completeness and retry cost. Family selection is evaluated separately across 11 historical snapshots using only candidates known at selection time.
 
-## Очередь по последней зависимости
+## Last-Dependency Queue
 
-1. Сохранить VA, размер, пары адресов и приоритеты до получения новых свидетельств в [initial.json](initial.json).
-2. Начать с двух крупнейших оставшихся потребителей. Для `Dialogs.TFindDialog.MessageHook` (222 байта) проверить массив `FindOptions`. Для `Controls.TControl.BeginDrag` (194 байта) установить адрес вызова `PointToSmallPoint` и принадлежность ресурса `SCannotDragForm`. Проверка первого набора свидетельств также открывает `CreateSubClass` через `MainInstance`.
-3. Для каждой независимо доказанной пары отметить всех её потребителей. Запустить строгую проверку тела в момент, когда у него закроется последняя пара. При подмене каждого из трёх адресов на адрес со смещением +4 требовать отказ на конкретном операнде. В конце один раз проверить все 11 тел исчерпывающе, сравнить proof с архивным и независимо проверить сведения о владельце исходника там, где они входят в архивную запись.
+1. Record VA, size, address pairs, and priorities prior to gathering new evidence in [initial.json](initial.json).
+2. Start with the two largest remaining consumers: for `Dialogs.TFindDialog.MessageHook` (222 bytes), verify the `FindOptions` array; for `Controls.TControl.BeginDrag` (194 bytes), establish the `PointToSmallPoint` call address and `SCannotDragForm` resource ownership. Checking the initial evidence set also unlocks `CreateSubClass` via `MainInstance`.
+3. For each independently proven pair, mark all of its consumers and trigger strict verification of a body as soon as its final open pair closes. Shifting each of the three addresses by `+4` must fail on the exact tampered operand. At the end, run an exhaustive check of all 11 bodies, compare each proof against the archive, and independently check source-owner metadata where present in archive records.
 
-[seed.json](seed.json) содержит события, длительность поиска свидетельств, каждую попытку, три отрицательных контроля и результат исчерпывающей проверки. [queue-results.json](queue-results.json) содержит три замера каждого из пяти режимов, порядок работы, время от старта до первой и последней успешной проверки и проверенные хеши. В замер очереди входят подготовка носителя, получение свидетельств и строгие проверки. Отрицательные контроли и итоговая сверка вынесены за его границу. Порядок режимов чередуется между повторами. Для eager-контроля используется тот же порядок поиска, что и для запуска с двух заданных тел. Промежуточное совпадение с ещё открытой зависимостью записывается отдельно.
+[seed.json](seed.json) records events, evidence-lookup timings, every trial, three negative controls, and exhaustive verification output. [queue-results.json](queue-results.json) records three runs for each of five modes, execution order, time from start to first and last passing check, and verified hashes. Queue timing includes carrier setup, evidence lookup, and strict checks, excluding negative controls and final cross-checking; mode order rotates across repeats. The eager control uses the same lookup order as the two-seed run; any intermediate match with an open dependency is recorded separately.
 
-## Три способа выбрать семейство
+## Three Ways to Pick a Family
 
-4. На каждом снимке зафиксировать три порядка до чтения следующей архивной квитанции. Первый сортирует по размеру. Второй — по байтам с доказанными привязками, затем по максимальному числу байтов, которые открывает одна недостающая пара. Третий делит ожидаемые байты на оценку времени. Именованная зависимость получает одну единицу трудоёмкости, анонимная с известным обращением к памяти — две, прочая — четыре. Для каждого тела его размер делится на единицу плюс сумму трудоёмкости недостающих зависимостей. Заблокированное тело даёт нулевую ожидаемую отдачу. В оценке времени семейства общий факт оплачивается один раз, плюс одна единица на семейство и на каждое тело. Это эвристика. Первые два поиска калибруют общий масштаб времени, который не меняет порядок семейств.
-5. По зафиксированным порядкам посчитать уникальные байты из следующей исторической квитанции среди первых 3, 5 и 10 семейств. Для сравнения при одинаковом времени дополнительно использовать один носитель VCL142 на четырёх совместимых снимках. Каждое из 56 различных семейств/наборов входов измеряется трижды с поиском свидетельств и строгими проверками, включая отказы. Все три расписания получают одинаковые длительности соответствующих операций и общий расход на открытие DLL/MAP. В зачёт идут только совпадения с архивным подтверждённым телом и его интервалом. Время подготовки самих исторических снимков приведено отдельно.
+4. On each snapshot, freeze three rankings before inspecting the next archive receipt: (1) sort by size; (2) sort by bytes with proven bindings, then by maximum bytes unlocked by one missing pair; (3) divide expected bytes by estimated time. A named dependency costs 1 work unit, an anonymous one with known memory access costs 2, and any other costs 4. Each body's size is divided by `1 + sum(missing dependency costs)`, with blocked bodies yielding zero. In the family time estimate, shared facts are paid once plus 1 unit per family and per body. This is a heuristic; the first two searches calibrate a global time scale without changing family order.
+5. Using the frozen rankings, count unique bytes from the next historical receipt within the top 3, 5, and 10 families. For equal-time comparison, use one VCL142 carrier across four compatible snapshots. Each of 56 distinct family/input sets is timed three times with evidence lookup and strict verification (including failures). All three schedules receive identical operation durations and shared DLL/MAP open overhead, crediting only matches against archived proven bodies and ranges. Historical snapshot preparation time is reported separately.
 
-Полный прогноз сохранён в [historical-forecast.json](historical-forecast.json), места и байты из **следующей** квитанции — в [historical-results.json](historical-results.json), замеренные операции и расписания для сравнения по **всем** подтверждённым архивным телам — в [historical-clock.json](historical-clock.json). Поле `projected_budget` использует прогноз длительности и имеет отдельный смысл от измеренных операций. У пяти снимков в момент выбора нет доступных кандидатов. Отсутствие тела в следующей квитанции означает, что его результат тогда неизвестен.
+Full forecasts live in [historical-forecast.json](historical-forecast.json), ranks and bytes from the **next** receipt in [historical-results.json](historical-results.json), and measured operations and schedules across **all** proven archive bodies in [historical-clock.json](historical-clock.json). `projected_budget` uses forecasted duration and is distinct from measured operations. Five snapshots have no eligible candidates at selection time; absence of a body from the next receipt means its outcome was unknown then.
 
-## Результаты
+## Results
 
-При одинаковом порядке поиска ожидание последней зависимости сократило число строгих проб с 20 до 11 (−45%). Убраны восемь преждевременных отказов и одно промежуточное совпадение для `GetComCtlVersion`. Все 11 результатов и 883 байта подтвердились при итоговой сверке, включая шесть записей с отдельным доказательством владения Pascal-исходником. Каждый из трёх подменённых адресов дал ожидаемый отказ. Новых байтов в ledger — 0.
+Under identical lookup order, waiting for the last dependency cut strict trials from 20 to 11 (−45%), eliminating eight premature rejections and one intermediate match on `GetComCtlVersion`. All 11 results and 883 bytes matched on final audit, including six records with separate Pascal source-ownership proofs. All three shifted-address controls failed as expected. New ledger bytes: 0.
 
-| Режим на остатке из 11 тел | Проб | До первой приёмки, с | До последней, с | Подготовка, с | Байт/ч архивного повтора |
+| Mode on 11-body remainder | Trials | To first pass, s | To last pass, s | Setup, s | Archive replay bytes/h |
 |---|---:|---:|---:|---:|---:|
-| Проверять после каждого факта, сначала MessageHook и BeginDrag | 20 | 4,65 | 6,29 | 4,32 | 505 150 |
-| Ждать последней зависимости, тот же порядок | 11 | 4,72 | 6,27 | 4,35 | 506 620 |
-| Ждать последней, выбирать по размеру | 11 | 4,78 | 6,44 | 4,40 | 493 577 |
-| Ждать последней, выбирать по готовности | 11 | 4,88 | 6,59 | 4,53 | 482 473 |
-| Ждать последней, выбирать по прогнозу байт/мин | 11 | 4,97 | 6,63 | 4,63 | 479 173 |
+| Check after every fact, MessageHook and BeginDrag first | 20 | 4.65 | 6.29 | 4.32 | 505 150 |
+| Wait for last dependency, same order | 11 | 4.72 | 6.27 | 4.35 | 506 620 |
+| Wait for last, pick by size | 11 | 4.78 | 6.44 | 4.40 | 493 577 |
+| Wait for last, pick by readiness | 11 | 4.88 | 6.59 | 4.53 | 482 473 |
+| Wait for last, pick by bytes/min forecast | 11 | 4.97 | 6.63 | 4.63 | 479 173 |
 
-Медианы трёх повторов. При заданном порядке `MessageHook` прошёл на 4,83 с, `BeginDrag` на 4,89 с. Разница медиан полного времени между двумя режимами одного порядка — 0,018 с. Разброс больше эффекта. На этой выборке только одна последняя привязка открыла два тела одновременно, `Grids.NewStrItem` и `Grids.DisposeStrItem` из одного семейства.
+Medians of three repeats. Under the fixed order, `MessageHook` passed at 4.83 s and `BeginDrag` at 4.89 s. Total-time median difference between the two same-order modes was 0.018 s—smaller than run variance. On this sample, only one final binding unlocked two bodies simultaneously (`Grids.NewStrItem` and `Grids.DisposeStrItem` in one family).
 
-| Рейтинг | Первые 3 семейства, байт | Первые 5, байт | Первые 10, байт | Место SetDown | Место Forms | Место Graphics |
+| Ranking | Top 3 families, bytes | Top 5, bytes | Top 10, bytes | `SetDown` rank | `Forms` rank | `Graphics` rank |
 |---|---:|---:|---:|---:|---:|---:|
-| Размер | 181 | 181 | 181 | 27 | 11 | 14 |
-| Готовность | 181 | 181 | 685 | 35 | 9 | 9 |
-| Прогноз байт/мин | 181 | 181 | 507 | 10 | 18 | 6 |
+| Size | 181 | 181 | 181 | 27 | 11 | 14 |
+| Readiness | 181 | 181 | 685 | 35 | 9 | 9 |
+| Bytes/min forecast | 181 | 181 | 507 | 10 | 18 | 6 |
 
-Здесь суммируются байты из следующей квитанции по 11 снимкам. На двух ранних снимках все рейтинги исчерпывают доступный выбор в первых двух позициях и получают 110 и 71 байт. На пяти снимках выбор пуст, на снимке Click следующая квитанция не пересекается с кандидатами. Оставшиеся три различают методы.
+Totals sum bytes from the next receipt across 11 snapshots. On two early snapshots all rankings exhaust candidates within the top two slots (110 and 71 bytes); five snapshots are empty, and on `Click` the next receipt does not overlap candidates. The remaining three separate the methods.
 
-Для SetDown в момент выбора два вызова имели только native-имена (`GetIndex`, `UpdateButtonStates`), а у таблицы `DownMessage` отсутствовала доказанная пара. Готовых байтов было 0. Прогноз оценил 94 байта как 18,8 ожидаемых байта на шесть единиц работы. Проверка Boolean-индекса, обеих записей таблицы, вызовов и полного CFG воспроизвела архивное тело. Исторический интервал от claim до коммита — 562 с для фактического выбора.
+For `SetDown` at selection time, two calls had only native names (`GetIndex`, `UpdateButtonStates`) and table `DownMessage` lacked a proven pair, leaving 0 ready bytes. The forecast scored 94 bytes as 18.8 expected bytes over six work units. Verifying the `Boolean` index, both table entries, calls, and full CFG reproduced the archive body; historical claim-to-commit duration was 562 s for the actual choice.
 
-Сравнение при одинаковом бюджете времени даёт другой ориентир. Ниже медианное количество подтверждённых архивных байтов через **5 / 7 / 10 секунд** от открытия носителя. Снимки частично пересекаются, поэтому строки не суммируются.
+Equal-time-budget comparison gives a different view: median confirmed archive bytes at **5 / 7 / 10 seconds** after opening the carrier (snapshots partially overlap, so rows do not sum).
 
-| Снимок | Размер | Готовность | Прогноз байт/мин |
+| Snapshot | Size | Readiness | Bytes/min forecast |
 |---|---:|---:|---:|
 | Click | 2 338 / 4 943 / 6 074 | 1 278 / 4 876 / 6 062 | 925 / 3 201 / 6 081 |
 | SetDown | 2 338 / 4 943 / 6 074 | 1 278 / 4 876 / 6 062 | 925 / 3 201 / 6 081 |
 | Forms | 2 776 / 4 943 / 6 017 | 1 278 / 4 876 / 6 017 | 925 / 4 202 / 6 017 |
 | Graphics | 2 338 / 4 943 / 6 017 | 1 278 / 4 876 / 6 017 | 1 142 / 4 202 / 6 017 |
 
-Для отдельного тела SetDown медианное время в этих расписаниях составило 7,78 с по размеру, 8,53 с по готовности и 5,40 с по прогнозу. При этом по всем архивным телам суммарно размер дал больше байтов за первые 5 и 7 с на каждом из четырёх снимков. Поэтому прогноз байт/мин остаётся экспериментальной подсказкой. Главный измеримый эффект для штатного процесса здесь — экономия девяти строгих проб после получения новых свидетельств. Перенос результатов на время восстановления новых исходников требует отдельного наблюдения.
+For `SetDown` alone, median time was 7.78 s by size, 8.53 s by readiness, and 5.40 s by forecast. Yet across all archived bodies, size delivered more bytes at 5 s and 7 s on all four snapshots, so the bytes/min forecast remains an experimental hint. The main measurable win for the standard workflow is saving nine strict trials after new evidence arrives. Extrapolating to new-source recovery time requires separate observation.
 
-## Воспроизведение
+## Reproduction
 
-Из корня репозитория с сохранённым носителем `.local/paired19/12`, штатным Python и историческими Git-объектами:
+From the repository root with saved carrier `.local/paired19/12`, standard Python, and historical Git objects:
 
 ```powershell
 & ./.local/recovery-venv/Scripts/python.exe decomp/experiments/last-dependency-20261119/experiment.py
 & ./.local/recovery-venv/Scripts/python.exe tools/test_recovery_yield.py
 ```
 
-Первый скрипт заново открывает сохранённые входы и перезаписывает отчёты замеров этого эксперимента. Компиляция, установка кода и публикация в процедуру не входят.
+The first script re-opens saved inputs and regenerates this experiment's benchmark reports. Compilation, code installation, and publication are outside its scope.

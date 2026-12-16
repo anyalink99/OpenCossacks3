@@ -1,7 +1,7 @@
-# Позиция прокрутки и файл справки VCL
+# VCL Scroll Position and Help File
 
-В локальную сборку включены `TControlScrollBar.Update`, `SetPosition` и `TWinHelpViewer.HelpFile`, 667 уникальных байтов. Первые два метода согласуют состояние прокрутки с Windows. `HelpFile` выбирает имя и путь файла через существующий интерфейс справки. [Перечень](forecast.json)
+`TControlScrollBar.Update`, `SetPosition`, and `TWinHelpViewer.HelpFile` totaling 667 unique bytes are included in the local build. The first two methods synchronize scrollbar state with Windows. `HelpFile` selects the file name and path via the existing help interface. [Inventory](forecast.json)
 
-В обоих образах проверены разрешение нужных API из `comctl32.dll`, запасные вызовы User32 и релокируемые ячейки контролов. Для `WinHelpTester` проверена очистка той же ячейки через `IntfClear` в `ShutDown`. Инициализация и владение интерфейсом остаются у нативной библиотеки. Свежий MAP, полный CFG, ABI и replay подтвердили все тела. [Доказательства](proof.json)
+In both images, resolution of required `comctl32.dll` APIs, User32 fallback calls, and relocatable control cells were verified. For `WinHelpTester`, clearing of the same cell via `IntfClear` in `ShutDown` is verified. Initialization and interface ownership remain in the native library. Fresh MAP, full CFG, ABI, and replay confirmed all bodies. [Proof](proof.json)
 
-Для проверки правки соберите [полный EXE](../../recovered/README.md) из рабочей копии. В изолированном запуске проверьте ограничение позиции прокрутки и выбранную ветку разрешения пути к собственному тестовому файлу справки. Проверки правки и GUI остаются открытыми.
+To verify an edit, build the [full EXE](../../recovered/README.md) from the working copy. In an isolated launch, test scroll position clamping and the target path-resolution branch using your own test help file. Edit and GUI checks remain pending.

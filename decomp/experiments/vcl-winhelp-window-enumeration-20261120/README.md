@@ -1,16 +1,15 @@
-# Перечисление окон и завершение WinHelp Viewer
+# WinHelp Viewer Window Enumeration and Destruction
 
-Три тела на 202 байта из `WinHelpViewer.pas`. [Границы](forecast.json) · [Доказательства](proof.json)
+Three bodies totaling 202 bytes from `WinHelpViewer.pas`. [Bounds](forecast.json) · [Proof](proof.json)
 
-Два оконных callback записывают результат в переданную запись
-`TWinHelpFinder`. Они используют `GetClassNameA` и полные ANSI-имена
-`MS_WINHELP` и `#32770`. Деструктор снимает ссылку просмотрщика и вызывает
-базовый деструктор. Его владелец подтверждён слотом деструктора VMT
-`TWinHelpViewer`, а ссылка просмотрщика установлена по производителю,
-который выделяет экземпляр именно этого класса.
+Two window callbacks write their result into the passed `TWinHelpFinder`
+record. They use `GetClassNameA` and the full ANSI names `MS_WINHELP` and
+`#32770`. The destructor clears the viewer reference and calls the base
+destructor. Its owner is confirmed by the `TWinHelpViewer` VMT destructor
+slot, and the viewer reference is established by the producer that allocates
+an instance of that exact class.
 
-Вызывающие процедуры и реализация Win32 WinHelp сохраняют свои привязки.
-После правки соберите [полный EXE](../../recovered/README.md) и проверьте в
-изолированном запуске обнаружение главного окна и диалога, а также
-освобождение просмотрщика при закрытии. Проверки редактирования и выполнения
-ожидаются.
+Calling procedures and the Win32 WinHelp implementation retain their bindings.
+After editing, build the [full EXE](../../recovered/README.md) and test in an
+isolated launch detecting the main window and dialog, as well as freeing the
+viewer on close. Edit and runtime checks are pending.

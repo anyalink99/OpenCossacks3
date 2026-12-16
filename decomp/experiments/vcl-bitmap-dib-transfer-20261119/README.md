@@ -1,7 +1,7 @@
-# Строки DIB и загрузка `TBitmap` из ресурса
+# `TBitmap` DIB Scanlines and Resource Loading
 
-Установлены два метода на 197 индексированных байтов. Свежий Delphi MAP подтверждает тела в `Graphics.pas`. Полные CFG, ABI, relocation и replay проверены для `GetScanLine` и `LoadFromResourceName`. [Границы](forecast.json) · [Доказательства](proof.json)
+Two methods totaling 197 indexed bytes are installed. Fresh Delphi MAP confirms the bodies in `Graphics.pas`. Full CFGs, ABI, relocation, and replay are verified for `GetScanLine` and `LoadFromResourceName`. [Bounds](forecast.json) · [Proofs](proof.json)
 
-Указатель строки заимствует память DIB. Верификатор проверяет текст `SScanLine` и его таблицу ресурсов, а также класс потока, который `LoadFromResourceName` освобождает после чтения. `DIBNeeded`, ресурсное исключение, конструктор потока и вызываемый `ReadDIB` сохраняют существующие границы.
+The scanline pointer borrows DIB memory. The verifier checks the `SScanLine` text and its resource table, as well as the stream class that `LoadFromResourceName` frees after reading. `DIBNeeded`, the resource exception, stream constructor, and called `ReadDIB` retain their existing boundaries.
 
-После редактирования соберите [полный EXE](../../recovered/README.md) и проверьте первую и последнюю строки DIB, неверный индекс, существующий и отсутствующий ресурс. Эти проверки ожидаются.
+After editing, build the [full EXE](../../recovered/README.md) and test the first and last DIB scanlines, an out-of-range index, an existing resource, and a missing resource. These checks remain pending.

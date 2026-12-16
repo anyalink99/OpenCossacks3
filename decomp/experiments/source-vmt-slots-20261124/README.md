@@ -1,13 +1,13 @@
-# Адреса виртуальных методов из исходников Delphi
+# Virtual Method Addresses from Delphi Sources
 
-В секции CODE восстанавливаются 5 253 указателя для 246 классов RTL, VCL и других библиотек Delphi. Каждый указатель занимает четыре байта, всего 21 012 байт. Указатели сохраняют существующий нативный ABI и ведут на уже принятую Pascal-реализацию. Тела методов своей стоимости повторно не добавляют.
+Recovers 5,253 four-byte pointers in the `CODE` section across 246 RTL, VCL, and third-party Delphi library classes (21,012 bytes total). Pointers preserve the existing native ABI and target already-accepted Pascal implementations; method bodies receive no duplicate credit.
 
-Верификатор компилирует девять закреплённых наборов исходников. Подтверждаются объявление класса в unit, его имя в VMT, совпадение размера экземпляра и родительский класс, если он указан. Свежая таблица класса по номеру слота определяет адрес метода в DLL. Подробный MAP определяет его квалифицированное имя. Компоновщик разрешает это имя в единственный адрес принятой Pascal-реализации. Независимые native IDR и значение по тому же смещению в нативной VMT подтверждают выбор. Ячейки имеют HIGHLOW в обоих образах. При первичном отборе карта чтения opaque.bin проверяет, что слот ещё не восстанавливался смешанной сборкой.
+The verifier compiles nine pinned source sets, confirming class declaration in its unit, VMT class name, instance size, and parent class when specified. The fresh VMT resolves the method address in the DLL by slot number, detailed MAP gives its qualified name, and the linker resolves that name to a unique accepted Pascal implementation address. Independent native IDR and the value at the same offset in the native VMT confirm the match. Both images carry `HIGHLOW` on the slots. During initial selection, the `opaque.bin` read map verifies the slot was not yet recovered by the mixed build.
 
-В selection.json записаны размещение, класс, база VMT, номер слота, символ реализации и исходный набор. Содержимое поля генерируется из принятого символа, без чтения оригинальной таблицы. Функция code_entries(root) предоставляет размещение, выражение NASM и значение общего установщика. Свежий проверяющий проход инвертирует байты слотов в отдельной копии и требует восстановления всего EXE. Полную mixed-сборку итогового установленного дерева проверяет совместный checkpoint.
+`selection.json` records placement, class, VMT base, slot index, implementation symbol, and source set. Field payloads are generated from the accepted symbol without reading the original table. `code_entries(root)` supplies placement, NASM expression, and shared-installer value. A fresh verification pass inverts the slot bytes in a separate copy and requires full-EXE reconstruction. The full mixed build of the final installed tree is verified at the shared checkpoint.
 
-Из корня подготовленного клона:
+From the root of a prepared clone:
 
     python tools/recovery.py run --claim CLAIM --batch decomp/experiments/source-vmt-slots-20261124/recovery-targets.json -- python decomp/experiments/source-vmt-slots-20261124/verify.py
 
-Добавление или перестановка виртуального метода требует заново сопоставить класс, слот, принимающую реализацию и ABI. Изменения поведения и выполнение игровых вызовов проверяются отдельно.
+Adding or reordering a virtual method requires re-matching class, slot, target implementation, and ABI. Behavioral edits and live game calls are verified separately.

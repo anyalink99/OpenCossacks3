@@ -1,7 +1,7 @@
-# Окно панели инструментов VCL
+# VCL ToolBar Window
 
-Установлены семь методов на 284 уникальных байт, из них 272 вне исторического индекса. [Границы](forecast.json) · [Доказательства](proof.json)
+Seven methods totaling 284 unique bytes are installed, of which 272 are outside the historical index. [Bounds](forecast.json) · [Proof](proof.json)
 
-Партия покрывает подготовку стилей окна, изменение трёх списков изображений, пересчёт размеров и выбор класса связанного действия кнопки. Доказательство закрепляет имя Win32 ToolbarWindow32, пять таблиц стилей, VMT класса связи действия и VCL-селекторы.
+The batch covers preparing window styles, updating the three image lists, recalculating sizes, and choosing the button action-link class. The proof pins the Win32 ToolbarWindow32 class name, five style tables, the action-link class VMT, and VCL selectors.
 
-Win32 Common Controls, применение темы и вложенный расчёт расположения кнопок сохраняют существующие привязки. После правки соберите [полный EXE](../../recovered/README.md) и проверьте смену обычного, неактивного и выделенного списка изображений, раскладку и основные стили. Проверки редактирования и выполнения ожидаются.
+Win32 Common Controls, theme application, and nested button layout calculation retain existing bindings. After editing, build the [full EXE](../../recovered/README.md) and test changing the normal, disabled, and hot image lists, layout, and core styles. Edit and runtime checks are pending.

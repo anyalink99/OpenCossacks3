@@ -1,7 +1,7 @@
-# Unicode-выбор и клавиатура combo box TNT
+# TNT Unicode ComboBox Selection and Keyboard Handling
 
-Из Pascal установлены 12 тел на 1 647 уникальных байтов, включая 871 байт вне исторического индекса. Свежий Delphi MAP, виртуальные и динамические слоты, полный CFG и relocation replay подтверждают все интервалы. [Границы](forecast.json) · [Доказательства](proof.json)
+12 bodies totaling 1,647 unique bytes are installed from Pascal, including 871 bytes outside the historical index. Fresh Delphi MAP, virtual and dynamic slots, full CFG, and relocation replay confirm all intervals. [Bounds](forecast.json) · [Proofs](proof.json)
 
-Проверены автопоиск и автодополнение, сохранение выделения при раскрытии списка, копирование выбранного пункта, сохранение текста при уничтожении окна и обработка уведомлений. Двойные `finally` сохраняют передачу изменённого символа в оконное сообщение и освобождают временные строки. Связи с RTL-склейкой `WideString`, операциями с выделением и источником списка проверены отдельно.
+Auto-search and autocomplete, preserving selection on dropdown, copying the selected item, preserving text on window destruction, and notification handling are verified. Nested `finally` blocks preserve forwarding the modified character to the window message and release temporary strings. Bindings to RTL `WideString` concatenation, selection operations, and list sources are verified separately.
 
-После правок соберите [полный EXE](../../recovered/README.md). Проверьте Unicode-ввод в редактируемом и нередактируемом режимах, Backspace, Tab, Escape, сохранение выделения и восстановление введённого текста при пересоздании окна. Проверка редактирования и исполнения ожидается.
+After editing, build the [full EXE](../../recovered/README.md). Test Unicode input in editable and non-editable modes, Backspace, Tab, Escape, selection preservation, and restoring entered text on window recreation. Source-edit and execution verification remain pending.

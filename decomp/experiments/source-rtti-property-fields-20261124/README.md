@@ -1,13 +1,13 @@
-# Поля опубликованных свойств Delphi
+# Published Property Fields of Delphi Classes
 
-Наборы исходников RTL, VCL и совместимых библиотек собираются закреплённым компилятором Delphi. Для 1 725 свойств из 91 класса проверяются 9 051 поле общей длиной 32 754 байта в секции CODE. Основа модели — запись TPropInfo из unit TypInfo. У каждого поля закреплены unit, класс, имя свойства, роль, параметр и исходный набор.
+RTL, VCL, and compatible library source sets are compiled with the pinned Delphi compiler. Across 1,725 properties in 91 classes, 9,051 fields totaling 32,754 bytes in the `CODE` section are verified. The model is based on `TPropInfo` from `TypInfo`. Each field pins unit, class, property name, role, parameter, and source set.
 
-Для каждого свойства проверяющий код находит объявление Pascal в том же классе, находит скомпилированную VMT по её собственной ссылке и проверяет размер класса. Через RTTI этого класса он вычисляет начало списка свойств. Имена владельца, unit, свойства и тип свойства проверяются в двух образах. Смещения внутри TPropInfo получаются из фиксированного Delphi 7 layout. Режимы field/virtual для getter, setter и stored несут смещение поля экземпляра или смещение виртуального метода. Остальные значения описаны как признак отсутствующего accessor, постоянный stored, индекс, значение по умолчанию или порядковый номер имени.
+For each property, the checker locates the Pascal declaration in the same class, finds the compiled VMT via its self-reference, and checks instance size. From that class's RTTI it computes the start of the property list. Owner, unit, property, and property-type names are verified in both images. Offsets inside `TPropInfo` follow the fixed Delphi 7 layout. `field`/`virtual` modes for getter, setter, and `stored` carry an instance-field offset or virtual-method offset; remaining values represent missing accessor, constant `stored`, index, default value, or name ordinal.
 
-В selection.json содержатся параметры модели. Чистый генератор typed_entries(root) преобразует их в выражения NASM и числа размером два или четыре байта. От исходного EXE требуется только размещение записи и проверка совпадения. Поля типа, статические адреса методов, строки имён и данные, уже принадлежавшие другим источникам, остаются за границами этой партии.
+`selection.json` holds the model parameters. Pure generator `typed_entries(root)` emits NASM expressions and two- or four-byte integers. The original EXE is needed only for record placement and equality checks. Type fields, static method addresses, name strings, and data already owned by other sources lie outside this batch.
 
-Из корня подготовленного клона:
+From the root of a prepared clone:
 
     python tools/recovery.py run --claim CLAIM --batch decomp/experiments/source-rtti-property-fields-20261124/recovery-targets.json -- python decomp/experiments/source-rtti-property-fields-20261124/verify.py
 
-Верификатор повторно собирает исходники, сравнивает типизированные поля и размещение, затем заменяет все принадлежащие им байты в копии EXE и восстанавливает каждое поле по формату. Изменения объявления свойства требуют обновить RTTI-модель и повторить проверку. Полная mixed-сборка устанавливает модель в общем checkpoint. Исполнение при изменении поведения отдельно не проверялось.
+The verifier recompiles the sources, compares typed fields and placement, then overwrites all owned bytes in a copy of the EXE and restores every field from the format. Editing a property declaration requires updating the RTTI model and re-verifying. The full mixed build installs the model at the shared checkpoint. Behavioral execution after edits was not tested separately.

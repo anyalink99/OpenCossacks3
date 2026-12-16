@@ -1,49 +1,50 @@
-# Массовый конвейер и модифицируемая сборка
+# Batch Pipeline and Modifiable Build
 
-Текущий переносимый снимок — [../recovered/](../recovered/README.md).
-Роли сборочных входов, частичного workbench и справочного Ghidra-псевдокода:
-[карта проекта](../../PROJECT_LAYOUT.md). `decompiled/` не участвует в сборке
-этого снимка.
+Current portable snapshot — [../recovered/](../recovered/README.md).
+Roles of build inputs, the partial workbench, and reference Ghidra pseudocode:
+[project layout](../../PROJECT_LAYOUT.md). `decompiled/` does not participate in
+building this snapshot.
 
-Цель — целиком собираемая игра и инструментарий для её модификации. Реплеи
-не входят в эту задачу. Оригинальные имена тысяч функций не нужны для сборки:
-автоматически восстановленные тела получают технические имена `sub_XXXXXXXX`.
+The goal is a fully buildable game and tooling for modifying it. Replays are outside
+this task. Original names for thousands of functions are not required to build:
+automatically recovered bodies receive technical names `sub_XXXXXXXX`.
 
-## Проверенный результат
+## Verified Result
 
-На 2026-10-04 в текущем проекте 796 Pascal-тел, 17 572 нативных байта.
-Из них 161 тело интегрировано из прежнего workbench, 635 новых получены
-пакетной генерацией Pascal. Отдельно: 94 тела / 4115 байт штатных DCU.
-DCU не считаются восстановленными исходниками RTL.
+As of 2026-10-04, the current project contains 796 Pascal bodies / 17,572 native bytes.
+Of those, 161 bodies were integrated from the earlier workbench and 635 new ones were
+produced by batch Pascal generation. Separately: 94 bodies / 4,115 bytes from stock
+DCUs. DCUs are not counted as recovered RTL source.
 
-Полный baseline EXE: 5 768 048 байт, SHA-256
+Full baseline EXE: 5,768,048 bytes, SHA-256
 `1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040`.
-Остальная реализация собирается из ASM и явно выделенных opaque-блоков.
-**Это ещё не весь высокоуровневый исходный код игры.** Доля кандидатов и
-побайтная сборка не означают такой же процент готовности Delphi-реконструкции.
+The rest of the implementation is assembled from ASM and explicitly marked opaque
+blocks. **This is not yet the full high-level source code of the game.** Candidate
+ratios and byte-exact rebuilding do not indicate the same percentage of Delphi
+reconstruction completeness.
 
-## Переносимая сборка
+## Portable Build
 
-`mixed/` — прежняя контрольная точка. `recovered/` — текущий переносимый
-проект: Pascal, ASM, opaque, компилятор/DCU/NASM, EXE и отчёты. Снимки
-содержат лицензируемые материалы только по разрешению владельца в закрытом
-репозитории; это не разрешение публично распространять игру/Delphi.
+`mixed/` is the previous checkpoint. `recovered/` is the current portable project:
+Pascal, ASM, opaque, compiler/DCU/NASM, EXE, and reports. Snapshots include licensed
+material only by owner permission in a private repository; this is not permission to
+publicly distribute the game or Delphi.
 
-Из корня репозитория:
+From the repository root:
 
 ```powershell
 python decomp/decomp.py mixed build --project recovered
 ```
 
-Строитель не читает оригинальный игровой EXE и не подставляет его тела
-обратно. Свежая компиляция Pascal переносится по закреплённым доказательствам
-адресов. Любое непроверенное изменение останавливает сборку.
+The builder does not read the original game EXE and does not copy its bodies back.
+Fresh Pascal compilation is relocated using pinned address proofs. Any unverified
+change stops the build.
 
-## Повторение исследования
+## Reproducing the Research
 
-Для восстановления новых тел нужны эталон `decomp/game/cossacks.exe`, индекс
-и свежая matching-сессия workbench. Это отдельные входы исследования; они
-не нужны обычной пересборке готового снимка.
+Recovering new bodies requires the reference `decomp/game/cossacks.exe`, the index, and
+a fresh workbench matching session. These are separate research inputs and are not
+required for a regular rebuild of an existing snapshot.
 
 ```powershell
 python decomp/decomp.py batch init --source recovered --project .local/my-batch
@@ -52,14 +53,14 @@ cmd /c decomp\toolchain\c3\build_behavior_worker.bat
 python decomp/decomp.py pipeline --project .local/my-batch
 ```
 
-Повторная команда продолжает ту же очередь при неизменных входах. Состояние:
-`build/pipeline-state.json`; журнал: `build/pipeline-events.jsonl`.
-Повторение завершённых шагов не требуется. Ошибка компиляции не выдаётся за
-свежий успех. За один запуск отказавший шаг пробуется один раз, без бесконечного
-цикла. Созданные кандидаты не перезаписываются: следующая попытка получает
-новый каталог. Изменённые пользователем исходники сохраняются.
+Re-running the command resumes the same queue when inputs are unchanged. State:
+`build/pipeline-state.json`; event log: `build/pipeline-events.jsonl`. Completed steps
+do not need to be repeated. A compilation error is never reported as a fresh success.
+In a single run, a failing step is tried once, with no infinite loop. Created
+candidates are never overwritten: the next attempt gets a new directory. User-edited
+sources are preserved.
 
-Отдельные команды:
+Individual commands:
 
 ```powershell
 python decomp/decomp.py batch run --project .local/my-batch
@@ -68,106 +69,104 @@ python decomp/decomp.py library-batch --project .local/my-batch --retry
 python decomp/decomp.py behavior --project .local/my-batch --layer primitives-fields
 ```
 
-Генератор сейчас поддерживает константы, простую арифметику, чтение/запись
-полей, цепочки полей объектов, постоянные присваивания. Он использует целиком
-независимо индексированное тело; случайный удобный первый `RET` не является
-границей оригинальной функции. Сгенерированный Pascal — не скрытый ASM.
+The generator currently supports constants, simple arithmetic, field reads/writes,
+object field chains, and constant assignments. It uses the complete independently
+indexed body; an arbitrary convenient first `RET` is not treated as the original
+function boundary. Generated Pascal is not disguised ASM.
 
-## Доказательства адресов
+## Address Proofs
 
-`address_link.py` проверяет границы команд, CFG, релокации, вызовы, объявленные
-диапазоны хранилищ, readonly-константы, managed AnsiString и resourcestring
-со всеми языками. Меняются только доказанные адресные поля, а не любые
-«неудобные» несовпадающие байты. `finally` принимается по узкому шаблону
-и установленной идентичности `System.@HandleFinally`.
+`address_link.py` checks instruction boundaries, CFG, relocations, calls, declared
+storage ranges, read-only constants, managed `AnsiString`s, and `resourcestring`s
+across all languages. Only proved address fields are patched, never arbitrary
+"inconvenient" mismatching bytes. `finally` is accepted under a narrow pattern and
+established `System.@HandleFinally` identity.
 
-Символ вызываемой функции не доказывает её реализацию: вызов может продолжать
-вести в нативный код. Неподтверждённые jump tables и адреса остаются отказами.
+A called function's symbol does not prove its implementation: the call may still target
+native code. Unverified jump tables and addresses remain rejected.
 
-## Проверки на процессоре
+## CPU Verification
 
-Отдельный 32-битный помощник сравнивает результаты исполнения на настоящем x86:
-EAX/EDX/ECX, флаги условий, всю выделенную память и ошибки доступа.
-Для цепочек объектов задаются собственные графы указателей, а не случайные
-указатели из памяти игры. Проверки не инжектятся в игру.
+A separate 32-bit helper compares execution results on a real x86 CPU: `EAX`/`EDX`/`ECX`,
+condition flags, all allocated memory, and access faults. Object chains receive owned
+pointer graphs rather than arbitrary pointers from game memory. Checks are not injected
+into the game.
 
-У принятых полевых реализаций прошли 153 × 64 случая, у составных — 219 × 64.
-В старой группе неудачных pointer-arithmetic шаблонов выявлены 150 реальных
-расхождений, в новой составной группе — ещё 6. Они не устанавливаются.
-Тесты не доказывают эквивалентность на всех входах. FPU, SEH и внешние вызовы
-пока не входят в CPU-помощник; полностью игровая логика этим не проверена.
-Для 635 новых принятых Pascal-тел выполнено 40 640 успешных случаев на процессоре.
+Accepted field implementations passed 153 × 64 cases; composite ones passed 219 × 64.
+In the older group of failed pointer-arithmetic templates, 150 real divergences were
+caught; in the new composite group, 6 more. They are not installed. Tests do not prove
+equivalence over all inputs. FPU, SEH, and external calls are not yet handled by the
+CPU helper; full game logic is not verified by this alone. For the 635 newly accepted
+Pascal bodies, 40,640 passing CPU cases were executed.
 
-## Изменения размера функции
+## Function Size Changes
 
-Обычный `mixed build --allow-changes` сохраняет адресные слоты. Для увеличения
-есть экспериментальный `out-of-line`: RX-секция `.c3text`, относительный
-переход со старого входа, прежние RVA всех игровых секций сохраняются.
-Практический пример: Pascal-тело выросло с 7 до 15 байт и EXE собран.
-Windows SEC_IMAGE загрузила этот образ без выполнения инициализаторов игры;
-вызов через настоящий входной JMP совпал со скомпилированным изменённым телом
-в 64 случаях. Это проверка размещения, не исходной семантики и не всей игры.
-Исходник, EXE, отчёт: [../experiments/grown-leaf/README.md](../experiments/grown-leaf/README.md).
+Normal `mixed build --allow-changes` preserves address slots. For grown functions, an
+experimental `out-of-line` path exists: an RX section `.c3text`, a relative jump from
+the original entry, while preserving original RVAs of all game sections. Practical
+example: a Pascal body grew from 7 to 15 bytes and the EXE built cleanly. Windows
+`SEC_IMAGE` loaded that image without running game initializers; calling through the
+real entry JMP matched the compiled modified body across 64 cases. This verifies
+placement, not original semantics or the full game. Source, EXE, report:
+[../experiments/grown-leaf/README.md](../experiments/grown-leaf/README.md).
 
 ```powershell
 python decomp/decomp.py out-of-line --project .local/edited-copy --layer primitives-fields --function sub_00553934 --output .local/edited-copy/build/cossacks.edited.exe --allow-source-edits
 ```
 
-В команде `out-of-line` разрешены только сгенерированные call-free примитивы: интерфейс и
-exports должны оставаться прежними, новые image-address/SEH/FPU/вызовы запрещены.
-Проверяются входной слот от 5 байт, relocation-пointers и известные переходы
-внутрь тела по всему индексу. Неизвестные косвенные входы отсутствующими
-не объявляются. Новый файл не перезаписывает baseline и не получает статус
-эквивалентной/проверенной в игре сборки автоматически.
+The `out-of-line` command permits only generated call-free primitives: interface and
+exports must stay identical, and new image-address/SEH/FPU/call references are
+forbidden. It checks an entry slot of at least 5 bytes, relocation pointers, and known
+branches into the body across the full index. Unknown indirect entries are not assumed
+absent. The new file does not overwrite the baseline and does not automatically gain
+equivalent or in-game verified status.
 
-## Перенос графа изменённого Pascal
+## Relocating a Modified Pascal Graph
 
-`graph-link` расширяет размещение: несколько закреплённых игровых входов,
-транзитивные приватные Pascal-помощники, прямые вызовы, условия/циклы и обычный
-стек. Независимые границы свежей компиляции берутся из MAP contribution/publics
-и обхода CFG; первый встреченный RET или длина оригинала не используются как
-граница функции. Неразрешённые зависимости не угадываются.
+`graph-link` extends placement to multiple pinned game entries, transitive private
+Pascal helpers, direct calls, branches/loops, and standard stack usage. Independent
+boundaries of a fresh compilation come from MAP contributions/publics and CFG
+traversal; the first encountered `RET` or the original length is never used as a
+function boundary. Unresolved dependencies are never guessed.
 
-Практический пример: две процедуры 7 → 22 байта, общий помощник с циклом,
-входные адаптеры сохраняют регистры/флаги исходных MOV-setter-ов. 128 случаев
-сравнения с перенесённым кодом и ещё 128 с оригиналом на реальном x86. Исходник,
-команда и пределы проверки:
-[../experiments/graph-mod/README.md](../experiments/graph-mod/README.md).
-Это новый инструментарий модификации, не увеличение числа восстановленных тел.
-Image-data/imports/SEH/x87 и косвенный control-flow остаются отказами.
-CPU-выполнение требует явных доверенных `--cpu-fixtures`, не security sandbox.
-Сохранение сгенерированного интерфейса не доказывает исходный прототип.
-Native-контракты адаптеров и результаты сравнения с оригиналом отмечаются
-отдельно; остальные виды ABI нельзя предполагать совместимыми автоматически.
+Practical example: two procedures 7 → 22 bytes, a shared helper with a loop, and entry
+adapters preserving registers/flags of the original MOV setters. 128 cases comparing
+against the relocated code plus 128 against the original on real x86. Source, command,
+and test boundaries: [../experiments/graph-mod/README.md](../experiments/graph-mod/README.md).
+This is new modification tooling, not an increase in recovered body count.
+Image-data/imports/SEH/x87 and indirect control flow remain rejected. CPU execution
+requires explicit trusted `--cpu-fixtures` and is not a security sandbox. Preserving a
+generated interface does not prove the original prototype. Native adapter contracts and
+comparison results against the original are noted separately; other ABI shapes cannot
+be assumed compatible automatically.
 
-`census` составляет массовую карту остальных тел, вызовов и препятствий;
-индексированные границы/CFG не выдаются за восстановленные исходники.
-Сводка и данные всех 22 368 записей:
-[../experiments/mass-census/README.md](../experiments/mass-census/README.md).
+`census` builds a comprehensive map of remaining bodies, calls, and blockers; indexed
+boundaries/CFGs are not presented as recovered source. Summary and data for all 22,368
+entries: [../experiments/mass-census/README.md](../experiments/mass-census/README.md).
 
 ## Runtime
 
-Изолированный каталог использует junctions к установленным данным; установленный
-EXE не меняется. Нативно подтверждены меню, загрузка карты и короткое продвижение
-симуляции. Владелец затем снял фокус; полный стабильный длительный прогон пока
-не подтверждён. Скриншоты, клавиатура и автоматический перевод фокуса не используются.
-Не удалять рекурсивно тестовые каталоги через junctions.
+The isolated directory uses junctions to installed data; the installed EXE is never
+modified. Menu, map loading, and brief simulation advancement were natively confirmed.
+The owner later withdrew focus; a full stable long run is not yet confirmed.
+Screenshots, keyboard input, and automatic focus stealing are not used. Never
+recursively delete test directories through junctions.
 
-Runtime-подготовка поддерживает также edited-image при `--evidence` и
-закреплённом baseline: реконструирует секцию/входные JMP и сравнивает весь EXE.
-Для предыдущего grown-leaf EXE подтверждены меню и карта; долгий прогон
-без фокуса не прошёл. После загрузки карты контроль симуляции нужно включать
-повторно, так как загрузка пересоздаёт cadencer. Неподвижные часы не считаются
-успехом; успешность самой модифицированной игровой логики отдельно не доказана.
+Runtime preparation also supports an edited image given `--evidence` and a pinned
+baseline: it reconstructs the section/entry JMPs and compares the entire EXE. For the
+earlier grown-leaf EXE, menu and map were confirmed; a long unfocused run did not pass.
+After loading a map, simulation tracking must be re-enabled because map load recreates
+the cadencer. A frozen clock is not counted as success; correctness of the modified
+game logic itself is not separately proved.
 
-## Следующие ограничения, а не ручное именование
+## Next Limitations, Not Manual Naming
 
-1. Синтез целых CFG: условия, циклы, таблицы переходов, register/stack ABI.
-2. Расширенный перенос выросших тел: вызовы/данные/relocations/SEH и входные thunk.
-3. Динамические тесты FPU, исключений и полноценных игровых состояний.
-4. Расширение библиотечных probes и источников идентичности глобальных данных.
-5. Классификация неизвестного кода среди неиндексированных исполняемых байтов.
+1. Full CFG synthesis: branches, loops, jump tables, register/stack ABIs.
+2. Expanded relocation of grown bodies: calls/data/relocations/SEH and entry thunks.
+3. Dynamic tests for FPU, exceptions, and full game states.
+4. Expanding library probes and sources of global data identity.
+5. Classifying unknown code among non-indexed executable bytes.
 
-Нынешний конвейер автоматизирует поддержанные семейства и показывает системные
-отказы. Он не обещает автоматически переводить произвольный бинарный код
-в полноценный поддерживаемый Pascal без дальнейших backend-ов.
+The current pipeline automates supported families and exposes systemic failures. It
+does not promise automatic translation of arbitrary binary code into fully maintainable
+Pascal without further backends.

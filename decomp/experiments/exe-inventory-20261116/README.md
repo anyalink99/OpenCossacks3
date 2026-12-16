@@ -1,138 +1,138 @@
-# Предварительный учёт содержимого EXE
+# Preliminary Inventory of EXE Contents
 
-[Прогресс](../../../PROGRESS.md) · [Таблицы снимка](report/tables.md) ·
-[JSON](report/summary.json) · [Подсистемы CSV](report/systems.csv) ·
-[Группы IDR CSV](report/units.csv)
+[Progress](../../../PROGRESS.md) · [Snapshot Tables](report/tables.md) ·
+[JSON](report/summary.json) · [Subsystems CSV](report/systems.csv) ·
+[IDR Groups CSV](report/units.csv)
 
-Первый снимок: **16 ноября 2026**, actor **Niotid**. Это карта для планирования
-исследования, не новый proof и не новый знаменатель покрытия. Она учитывает
-**все 5 768 048 байт закреплённого EXE**, каждый ровно один раз.
-Принадлежность подсистемам приблизительная.
+First snapshot: **November 16, 2026**, actor **Niotid**. This is a planning map for
+investigation, not a new proof or a new coverage denominator. It accounts for
+**all 5,768,048 bytes of the pinned EXE**, each exactly once.
+Subsystem attribution is approximate.
 
-![Содержимое EXE и предварительная карта подсистем](report/overview.png)
+![EXE contents and preliminary subsystem map](report/overview.png)
 
-## Результат первого снимка
+## First Snapshot Results
 
-- Фиксированный индекс: **2 997 258 байт**, около **52% файла**. Он включает
-  восстановленные и ещё не восстановленные тела.
-- Вне индекса в исполняемых секциях выделено **704 368 байт кандидатов на
-  статические строки Delphi** и **215 521 байт проверенных фрагментов VMT,
-  имён классов и заголовков RTTI**. Это не весь объём строк и метаданных.
-- **1 391 845 байт** исполняемых секций остаются неразделённой смесью
-  неизвестного кода и данных. Ещё **799 байт** — длинные нулевые блоки с
-  неустановленным назначением. Они автоматически не считаются выравниванием.
-- **17 937 байт** — доказанные исходные интервалы вне индекса, включая
-  принадлежащие телам таблицы и завершающие участки.
-- Остальные **440 320 байт** — PE-заголовки, ресурсы, релокации, импорт/экспорт
-  и секции данных. Их внутреннее назначение известно не полностью.
-- Отдельно **37 021 байт** BSS/TLS существуют в виртуальном образе, но
-  не занимают места в EXE и не включены в круговую диаграмму файла.
+- Fixed index: **2,997,258 bytes**, roughly **52% of the file**. It includes
+  both recovered and not-yet-recovered bodies.
+- Outside the index in executable sections, **704,368 bytes of static Delphi
+  string candidates** and **215,521 bytes of verified VMT fragments,
+  class names, and RTTI headers** are identified. This is not the full volume of strings and metadata.
+- **1,391,845 bytes** of executable sections remain an unseparated mix of
+  unknown code and data. Another **799 bytes** are long zero runs of
+  unestablished purpose; they are not automatically treated as alignment padding.
+- **17,937 bytes** are proven source ranges outside the index, including
+  body-owned tables and trailing regions.
+- The remaining **440,320 bytes** are PE headers, resources, relocations, imports/exports,
+  and data sections. Their internal layout is not yet completely mapped.
+- Separately, **37,021 bytes** of BSS/TLS exist in the virtual image, occupy
+  no space in the EXE file, and are excluded from the file pie chart.
 
-Ledger этого снимка уже включает новую UI-партию: **1 032 229 indexed Pascal
-bytes**, **1 050 166 full proved bytes**. Это обновление upstream, а не результат
-создания карты. Более ранние графики чата показывали предыдущую точку.
+The ledger for this snapshot already includes a new UI batch: **1,032,229 indexed Pascal
+bytes**, **1,050,166 full proved bytes**. That is an upstream update, not an output of
+creating this map. Earlier chat charts showed the prior point.
 
-## Как читать системы
+## How to Read Subsystems
 
-Это независимая от физической раскладки ось: один байт имеет один физический
-класс и одну системную категорию. Строки систем складываются в размер всего EXE;
-столбцы «в индексе» и «вне индекса» не пересекаются.
+This axis is independent of the physical breakdown: every byte has one physical
+class and one subsystem category. Subsystem rows sum to the entire EXE size;
+the "in index" and "outside index" columns are disjoint.
 
-**1 844 460 байт (31,98% файла) пока не отнесены к подсистемам.** Неизвестные
-байты могут увеличить любую строку. Сеть, звук и компилятор на диаграмме не
-объявляются полными размерами подсистем. Общие RTL-функции отнесены к библиотеке
-реализации, а не повторены в каждом вызывающем модуле. Сериализаторы внутри
-игровых классов могут учитываться в игровой системе. Границы групп — явное
-аналитическое соглашение, а не восстановленная структура оригинальных исходников.
+**1,844,460 bytes (31.98% of the file) are not yet assigned to subsystems.** Unknown
+bytes may enlarge any row. Network, audio, and compiler totals on the chart are not
+claimed as full subsystem sizes. Shared RTL functions are attributed to their implementing
+library rather than duplicated across callers. Serializers inside game classes may be
+counted under the game subsystem. Group boundaries are an explicit analytical convention,
+not a recovered original source tree.
 
-Три вида оснований сохраняются отдельно от неизвестного остатка:
+Three evidence tiers are tracked separately from the unknown remainder:
 
-1. **Точка входа или принятая партия — 2 267 547 байт.** Именованный unit IDR,
-   согласованные RTTI-подсказки либо назначение принятой Pascal-партии. Это
-   семантическая подсказка, не proof структуры модулей. Имена IDR приоритетнее
-   списков наследников общей реализации; расхождения сохранены в JSON.
-2. **Региональная гипотеза — 1 116 867 байт.** Между соседними символами одного
-   именованного IDR-unit, не далее 64 КБ, в одной исполняемой секции. Границы
-   unit не пересекаются; последний символ не растягивается до конца секции.
-   Отдельное исключение: ранее исследованное окно компилятора
-   `00517000–00536300`, заполняющее только неизвестную принадлежность.
-   Это **окно исследования, не доказанное владение компилятора**.
-3. **Ограниченная структура метаданных либо PE-область — 539 174 байта.**
-   Проверенные VMT/имена классов и физические служебные разделы PE.
+1. **Entry point or accepted batch — 2,267,547 bytes.** Named IDR unit,
+   consistent RTTI hints, or accepted Pascal batch assignment. This is a
+   semantic hint, not a proof of module structure. IDR names take precedence over
+   descendant lists of shared implementations; discrepancies are stored in JSON.
+2. **Regional hypothesis — 1,116,867 bytes.** Between adjacent symbols of the same
+   named IDR unit, within 64 KB, inside one executable section. Unit boundaries do
+   not overlap; the last symbol is not stretched to the end of the section.
+   One explicit exception: the previously studied compiler window
+   `00517000–00536300`, filling only unknown attribution.
+   This is a **study window, not proven compiler ownership**.
+3. **Bounded metadata structure or PE area — 539,174 bytes.**
+   Verified VMT/class names and physical PE service sections.
 
-Разрез оснований по системам — в `systems.csv`. Правила группировки unit —
-в `subsystem()` инструмента; они допускают аргументированную корректировку.
-Номера `_UnitNNN` не раскрываются по догадке или порядку PACKAGEINFO.
-Их адресные группы вынесены в `units.csv` как цели дальнейшего исследования.
+The breakdown of evidence tiers by subsystem is in `systems.csv`. Unit grouping rules live
+in the tool's `subsystem()` function and may be adjusted with justification.
+`_UnitNNN` numbers are not expanded by guesswork or `PACKAGEINFO` order;
+their address groups are exported to `units.csv` as targets for further study.
 
-## Метод физического учёта
+## Physical Accounting Method
 
-Входы: EXE, `native_ranges.json`, `pe_inventory.json`, `delphi_metadata.json`,
-`metadata_links.json`, `derived/cossacks_idr.map`, fingerprint исследования
-скриптового компилятора и accepted ledger. SHA-256 входов и алгоритма — в JSON.
+Inputs: EXE, `native_ranges.json`, `pe_inventory.json`, `delphi_metadata.json`,
+`metadata_links.json`, `derived/cossacks_idr.map`, the script-compiler study fingerprint,
+and the accepted ledger. Input and algorithm SHA-256 hashes are recorded in JSON.
 
-PE-заголовки читаются из самого файла. Размеры, адреса и хеши секций сверяются
-с сохранённой инвентаризацией. Адресные диапазоны переводятся в физические
-смещения; виртуальные BSS/TLS учитываются отдельно.
+PE headers are parsed directly from the file. Section sizes, addresses, and hashes are checked
+against the stored inventory. Virtual ranges are translated to physical offsets;
+virtual BSS/TLS are tracked separately.
 
-Приоритет непересекающихся классов:
+Disjoint class priority:
 
-1. Интервалы индекса, разделённые ledger на доказанный Pascal и остальной индекс.
-2. Объединение доказанных интервалов вне индекса, без двойного зачёта.
-3. VMT-заголовки по self-pointer и отдельные слоты по фактическим адресам методов;
-   имена классов и короткие RTTI-заголовки по содержимому. Целые RTTI-графы
-   или соседние области автоматически не присваиваются.
-4. Кандидаты AnsiString: refcount `-1`, допустимая длина, завершающий ноль,
-   печатное содержимое. Возможны ложные совпадения; это не полный классификатор
-   данных. Unicode и короткие строки могут быть пропущены.
-5. Нулевые серии от 16 байт и остальной неопределённый объём.
+1. Index ranges, split by the ledger into proven Pascal and remaining index.
+2. Union of proven ranges outside the index, with no double counting.
+3. VMT headers via self-pointer and individual slots via actual method addresses;
+   class names and short RTTI headers by content. Entire RTTI graphs or neighboring
+   regions are not automatically claimed.
+4. `AnsiString` candidates: refcount `-1`, valid length, null terminator,
+   printable payload. False positives are possible; this is not a full data classifier.
+   Unicode and short strings may be missed.
+5. Zero runs of 16+ bytes and the remaining unclassified volume.
 
-Индекс и доказанные интервалы имеют приоритет над поиском строк и метаданных.
-Сверяются отсутствие наложений индекса, размер файла, сумма индекса,
-indexed Pascal, full proved union, внеиндексный proof, суммы систем и хеши.
-Оригинальный EXE не исполняется.
+Index and proven ranges take precedence over string and metadata scans.
+Checks verify absence of index overlaps, file size, index total,
+indexed Pascal, full proved union, off-index proof, subsystem totals, and hashes.
+The original EXE is never executed.
 
-## Обновление
+## Updating
 
-Из корня репозитория, после `sync` и регистрации ресурса обслуживания:
+From the repository root, after `sync` and registering a maintenance resource:
 
 ```powershell
 python tools/recovery.py run --claim CLAIM_UUID -- python decomp/experiments/exe-inventory-20261116/inventory.py
 python decomp/experiments/exe-inventory-20261116/plot.py
 ```
 
-Анализатор требует только стандартную библиотеку Python. Картинка — отдельная
-необязательная команда с Matplotlib; использована версия 3.10.9.
-Команды обновляют только `decomp/experiments/exe-inventory-20261116/report/`. Числа этого руководства относятся
-к первому снимку; после повторного запуска актуальны `tables.md`/JSON/CSV.
+The analyzer uses only the Python standard library. Plotting is a separate
+optional command using Matplotlib (version 3.10.9 used).
+These commands update only `decomp/experiments/exe-inventory-20261116/report/`. Numbers in this guide refer
+to the first snapshot; after re-running, `tables.md`/JSON/CSV hold the current figures.
 
-Для подробного адресного аудита:
+For a detailed address audit:
 
 ```powershell
 python tools/recovery.py run --claim CLAIM_UUID -- python decomp/experiments/exe-inventory-20261116/inventory.py --output .local/exe-inventory-audit --ranges
 ```
 
-`physical-ranges.csv` содержит полуоткрытые физические интервалы, тип,
-подсистему и вид основания. Он не заменяет shared claims на восстановление.
+`physical-ranges.csv` contains half-open physical ranges, class,
+subsystem, and evidence tier. It does not replace shared recovery claims.
 
-## Следующие уточнения
+## Next Refinements
 
-1. Разобрать крупнейшие неизвестные IDR-группы и привязать их к модулям по
-   независимым фактам; не распространять догадку по всей группе без проверки.
-2. В смешанном остатке исследовать начала функций, переходы и ссылки на данные;
-   отличить инструкции от таблиц и строк.
-3. Расширить учёт Delphi-структур: полные RTTI, initialization/finalization,
-   интерфейсы, динамические методы, обработчики исключений.
-4. Отдельно учитывать владение исходными данными и зависимости от оригинального
-   образа. Эта карта не измеряет готовность самостоятельной сборки.
-5. После адресного аудита рассмотреть новую версию индекса, сохранив сопоставимые
-   исторические метрики.
+1. Analyze the largest unnamed IDR groups and bind them to units using
+   independent facts; never extrapolate a guess across an entire group unchecked.
+2. Inspect function entries, branches, and data references in the mixed remainder
+   to distinguish instructions from tables and strings.
+3. Expand Delphi structure accounting: full RTTI, initialization/finalization,
+   interfaces, dynamic methods, exception handlers.
+4. Track source-data ownership and dependencies on the original image separately.
+   This map does not measure standalone build readiness.
+5. After the address audit, evaluate a new index version while preserving comparable
+   historical metrics.
 
-Полный reanalysis, компиляция исторических proofs, сборка EXE и запуск игры
-для этого предварительного учёта не выполнялись и не требовались.
+Full reanalysis, historical proof compilation, EXE builds, and game launches
+were neither performed nor required for this preliminary inventory.
 
-Проверка первого снимка: 68 478 последовательных физических диапазонов без
-пропусков/пересечений, суммы классов и систем равны размеру EXE. Суммы исполняемых
-секций и внеиндексного остатка независимо сверены с manifest основной сборки.
-Повторный расчёт дал побайтно одинаковые JSON/CSV/Markdown; копия EXE с изменённым
-байтом была отклонена по SHA до создания результатов. Картинка просмотрена.
+First-snapshot check: 68,478 contiguous physical ranges without gaps or overlaps,
+with class and subsystem sums equal to the EXE size. Executable-section and
+off-index remainder totals were independently cross-checked against the main build manifest.
+Re-running produced byte-identical JSON/CSV/Markdown; an EXE copy with one flipped
+byte was rejected by SHA before generating outputs. The chart was visually inspected.

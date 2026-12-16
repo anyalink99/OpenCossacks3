@@ -1,7 +1,7 @@
-# Финализация таблицы цветов Delphi ExtCtrls
+# Finalization of Delphi ExtCtrls Color Table
 
-Установлено 69 уникальных байт вне исторического индекса. Финализатор из [редактируемого ExtCtrls](../../recovered/pascal-vcl-142/ExtCtrls.pas) проверяет счётчик модуля и освобождает строковые поля 47 записей `ColorToPretyName`. Компилятор хранит в RTTI ширину записи 8 байт и управляемый `AnsiString` на смещении 4. Исходник объявляет имена цветов ресурсными строками. Строковые поля таблицы в нативном образе имеют нулевые начальные значения.
+Installed 69 unique bytes outside the historical index. The finalizer from [editable ExtCtrls](../../recovered/pascal-vcl-142/ExtCtrls.pas) checks the unit counter and frees the string fields of all 47 `ColorToPretyName` entries. The compiler stores record width 8 and managed `AnsiString` at offset 4 in RTTI. The source declares color names as resource strings; the table's string fields have null initial values in the native image.
 
-[Доказательство](proof.json) сопоставляет все 47 числовых значений и начальные строковые поля, подтверждает RTTI и парный startup slot уже принятой инициализации. Проверены свежий Delphi MAP, полный CFG, ABI, релокации и точный replay. В основной сборке заменены байты финализатора. Таблица, ресурсы и счётчик остаются нативными зависимостями.
+[Proof](proof.json) reconciles all 47 numeric values and initial string slots, confirming RTTI and the paired startup slot of the already accepted initializer. Fresh Delphi MAP, full CFG, ABI, relocations, and exact replay are verified. The main build replaces only the finalizer bytes; the table, resources, and counter remain native dependencies.
 
-Для повторения запустите `verify.py` под активным guarded run с [интервалом](cases.json). Проверка правки требует отдельного клона, обновлённого доказательства, [сборки смешанного EXE](../../recovered/README.md) и запуска цветового списка в собственном процессе с последующим завершением. Правка таблицы и выполнение в игре ожидаются.
+To reproduce, run `verify.py` under an active guarded run with the [interval](cases.json). Edit verification requires a separate clone, updated proof, [building a mixed EXE](../../recovered/README.md), and running the color list in an owned process through shutdown. Table editing and in-game execution remain pending.

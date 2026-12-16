@@ -1,5 +1,5 @@
-# Глифы кнопок и прозрачное копирование VCL
+# VCL Button Glyphs and Transparent Blit
 
-Восстановлены `TButtonGlyph.CreateButtonGlyph` из [Buttons.pas](../../recovered/pascal-vcl-142/Buttons.pas) и `TransparentStretchBlt` из [Graphics.pas](../../recovered/pascal-vcl-142/Graphics.pas). Проверены оба пути Delphi finally, две привязки к перегрузке `Classes.Rect`, типы VMT, назначение и освобождение кэша глифов, инициализация платформы Windows и принадлежность системной 16-цветной палитры.
+Recovered `TButtonGlyph.CreateButtonGlyph` from [Buttons.pas](../../recovered/pascal-vcl-142/Buttons.pas) and `TransparentStretchBlt` from [Graphics.pas](../../recovered/pascal-vcl-142/Graphics.pas). Verified both Delphi `finally` paths, two bindings to the `Classes.Rect` overload, VMT types, glyph cache assignment and release, Windows platform initialization, and ownership of the system 16-color palette.
 
-`python decomp/experiments/delphi-glyph-cache-and-mask-blit-20261121/verify.py` заново компилирует стенд и проверяет 2 153 байта. Проверка изменения исходников через полный EXE и работа в игре остаются открытыми стадиями.
+`python decomp/experiments/delphi-glyph-cache-and-mask-blit-20261121/verify.py` recompiles the harness and checks 2,153 bytes. Source-edit testing via full EXE and in-game behavior remain open stages.

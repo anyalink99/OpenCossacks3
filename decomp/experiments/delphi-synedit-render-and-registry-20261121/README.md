@@ -1,24 +1,24 @@
-# Отрисовка строк SynEdit и настройки подсветки
+# SynEdit Line Rendering and Highlighter Settings
 
-Восстановлены двенадцать оригинальных тел из SynLocaleProbe. Основной
-прирост дают PaintTextLines, вложенные PaintLines и AddHighlightToken.
-Парные VMT и вызовы родительских процедур подтверждают области владения
-для открытых обработчиков и вложенных подпрограмм. Доказательство
-сохраняет весь CFG, включая управление строками и очистку TokenAccu.
-Проверены 28-байтный TokenAccu, тип управляемой строки по смещению 12,
-глифы табуляции и конца строки, пустой набор стилей и локальные вызовы.
+Recovered twelve original bodies from `SynLocaleProbe`. The main gain comes
+from `PaintTextLines`, nested `PaintLines`, and `AddHighlightToken`.
+Paired VMTs and parent procedure calls confirm ownership spans for
+public handlers and nested subroutines. The proof preserves the full CFG,
+including string management and `TokenAccu` cleanup.
+Verified the 28-byte `TokenAccu`, managed string type at offset 12,
+tab and line-end glyphs, empty style set, and local calls.
 
-Вместе с отрисовкой подключены поиск меток в поле редактора, обновление
-областей по событиям, чтение и запись параметров подсветки. Для реестра
-сохранены ABI TRegistry.Create и полный набор ключей свойства.
-Оставшиеся области инициализации и управляемые данные используют
-соответствующие нативные адреса из proof.json.
+Alongside rendering, wired gutter mark lookup, event-driven region
+invalidation, and reading/writing highlighter settings. For registry
+access, `TRegistry.Create` ABI and the full property key set are preserved.
+Remaining initialization regions and managed data use their respective
+native addresses from `proof.json`.
 
 ```powershell
 python decomp/experiments/delphi-synedit-render-and-registry-20261121/verify.py
 ```
 
-Редактируемые исходники находятся в decomp/recovered/pascal-synedit79/upstream.
-После правки обновите доказательства, выполните сборку и оконную проверку
-по [CONTRIBUTING](../../../CONTRIBUTING.md). Демонстрация исходной правки и
-проверка отрисовки или реестра во время выполнения ещё не проводились.
+Editable sources live in `decomp/recovered/pascal-synedit79/upstream`.
+After editing, update proofs and run build and window testing per
+[CONTRIBUTING](../../../CONTRIBUTING.md). Source-edit demonstration and
+runtime rendering/registry testing have not yet been performed.

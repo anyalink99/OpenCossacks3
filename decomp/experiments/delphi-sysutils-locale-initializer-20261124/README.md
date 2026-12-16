@@ -1,7 +1,7 @@
 # SysUtils.InitSysLocale
 
-В основную сборку подключено тело Delphi 7 по адресу `0x411f14` (344 уникальных байта). Справочная реализация использует локальный указатель на строку системного имени. В установленной копии тот же указатель хранится в типизированной записи с вариантами. Это заставляет Delphi выделить локальный слот стека и воспроизводит адресацию поля без вставок ASM.
+The Delphi 7 body at `0x411f14` (344 unique bytes) is wired into the main build. The reference implementation uses a local pointer to the system locale name string; in the installed copy, that pointer is stored inside a typed variant record, forcing Delphi to allocate a local stack slot and reproducing field addressing without inline ASM.
 
-`verify.py` свежо компилирует RTLProbe123 и сверяет символ в MAP, полный CFG, ABI, поля relocation и побайтовый replay. Связи с Win32 и `LeadBytes` закреплены принятыми данными. `GetThreadLocale` разрешается через проверенный прямой вызов из `ConvertYearString`, а вход в тело подтверждает `GetFormatSettings`. Два операнда пустого множества относятся к одной константе вне границы восстановленного тела.
+`verify.py` compiles `RTLProbe123` fresh and checks the MAP symbol, full CFG, ABI, relocation fields, and byte-exact replay. Links to Win32 and `LeadBytes` are pinned by accepted data. `GetThreadLocale` resolves via a verified direct call from `ConvertYearString`, and body entry is confirmed by `GetFormatSettings`. Two empty-set operands reference one constant outside the recovered body boundary.
 
-Редактирование начинается в `decomp/recovered/pascal-sysutils-locale-initializer/SysUtils.pas`. Тело использует системную локаль Win32, типизированный BSS `SysLocale` и принятые вспомогательные routines. Проверки поведения при изменении исходника и смене локали остаются pending.
+Editing starts in `decomp/recovered/pascal-sysutils-locale-initializer/SysUtils.pas`. The body uses Win32 system locale APIs, typed BSS `SysLocale`, and accepted helper routines. Post-edit and locale-switching behavioral checks remain pending.

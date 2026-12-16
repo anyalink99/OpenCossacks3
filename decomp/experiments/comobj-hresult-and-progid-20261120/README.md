@@ -1,15 +1,15 @@
-# Ошибки COM и преобразование ProgID Delphi
+# Delphi COM Errors and ProgID Conversion
 
-Три тела на 139 байт из `ComObj.pas`. [Границы](forecast.json) · [Доказательства](proof.json)
+Three bodies totaling 139 bytes from `ComObj.pas`. [Boundaries](forecast.json) · [Proofs](proof.json)
 
-`ProgIDToClassID` передаёт строку UTF-16 в `CLSIDFromProgID` и освобождает
-временную строку. `OleCheck` проверяет HRESULT. При ошибке `OleError`
-создаёт `EOleSysError` с тем же HRESULT и передаёт управление RTL.
-Проверены Win32-имя конвертера, знаковый тест HRESULT, класс исключения и
-аргументы конструктора.
+`ProgIDToClassID` passes a UTF-16 string to `CLSIDFromProgID` and frees
+the temporary string. `OleCheck` inspects HRESULT. On failure, `OleError`
+constructs `EOleSysError` with the same HRESULT and hands control to the RTL.
+Verified the Win32 converter name, signed HRESULT check, exception class, and
+constructor arguments.
 
-Конструктор исключения и Ole32 сохраняют существующие привязки.
-После правки соберите [полный EXE](../../recovered/README.md) и проверьте
-в изолированном COM-сценарии известный и неизвестный ProgID, положительный
-и отрицательный HRESULT и освобождение временной строки.
-Проверки редактирования и выполнения ожидаются.
+The exception constructor and Ole32 retain existing bindings.
+After editing, build the [full EXE](../../recovered/README.md) and test
+in an isolated COM scenario: known and unknown ProgID, positive
+and negative HRESULT, and temporary string release.
+Edit and execution tests are pending.

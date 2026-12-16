@@ -1,7 +1,7 @@
-# Обёртки и загрузчик Delphi MultiMon
+# Delphi MultiMon Wrappers and Loader
 
-Из редактируемого MultiMon.pas восстановлены восемь обёрток мониторов и общий загрузчик InitAnApi. Они дают 1 490 уникальных байт EXE.
+Recovered eight monitor wrappers and the shared loader `InitAnApi` from editable `MultiMon.pas`, contributing 1,490 unique EXE bytes.
 
-Входы обёрток подтверждены инициализатором unit. Вызовы через указатели проверены по типам stdcall, числу байтов снятых со стека, исходной таблице инициализации и перемещениям. Вызов перечисления мониторов через параметр подтверждён типом TMonitorEnumProc и смещением аргумента. Связи InitApis и MMAvailable подтверждены индексирующими чтениями и записями загрузчика, а также всеми восемью проверками состояния.
+Wrapper entry points are confirmed by the unit initializer. Indirect calls through pointers are verified by `stdcall` types, stack-cleanup byte counts, the original init table, and relocations. Monitor enumeration via callback parameter is verified by `TMonitorEnumProc` type and argument offset. Links to `InitApis` and `MMAvailable` are confirmed by indexed reads/writes in the loader and all eight state checks.
 
-Команда verify.py воспроизводит свежую компиляцию Pascal, MAP, полный CFG и побайтовый replay. Проверки правок исходника и работы с реальной конфигурацией мониторов остаются открытыми.
+`verify.py` replays fresh Pascal compilation, MAP, full CFG, and byte-exact replay. Source-edit testing and real multi-monitor runtime checks remain open.

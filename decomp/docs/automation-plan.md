@@ -1,48 +1,49 @@
-# Массовое восстановление: обновлённая цель
+# Batch Recovery: Updated Goal
 
-По указанию владельца от 2026-10-04 работа возобновлена. Цель: собираемый,
-изменяемый проект всей игры с постепенной автоматической заменой ASM/opaque
-проверенными высокоуровневыми реализациями. Технические имена допустимы.
-Возвращение оригинальных имён и комментариев не является условием сборки.
+By owner directive on 2026-10-04, work has resumed. Goal: a buildable, modifiable
+project of the entire game with gradual automatic replacement of ASM/opaque blocks by
+verified high-level implementations. Technical names are acceptable. Restoring original
+names and comments is not a build prerequisite.
 
-Существующий byte-exact смешанный снимок — контрольная точка, не свидетельство
-полного восстановления Delphi. Его не перезаписываем экспериментами.
+The existing byte-exact mixed snapshot is a checkpoint, not proof of full Delphi
+recovery. Do not overwrite it with experiments.
 
-## Очередность и критерии
+## Sequence and Criteria
 
-1. **Эталон:** реальный запуск смешанного EXE с установленными игровыми данными;
-   меню и карта. Реплеи исключены владельцем из текущей задачи. Управление только native injection, без ввода и снимков
-   экрана. Записывать конкретные выполненные проверки, не один общий флаг.
-2. **Адресный слой:** свежая компиляция; проверенные привязки вызовов, данных и
-   внутренних переходов; точное сравнение после переноса операндов. Не маскировать
-   несовпадения произвольных чисел, регистров, смещений полей или команд. Начать
-   с 164 существующих кандидатов (106 ранее отложены в mixed Pascal).
-3. **Библиотечный слой:** массовые probes RTL/VCL/доступных библиотек. Разделять
-   DCU-linked тела и реализации, заново скомпилированные из исходников. Не считать
-   сигнатуру или имя доказательством тела. Сохранять неоднозначные совпадения.
-4. **Пакетный исполнитель:** устойчивые ID и хеши входов, очередь кандидатов,
-   журнал попыток, продолжение после остановки, ограниченные повторные попытки,
-   группы причин отказов. Первое измерение — 100–300 кандидатов, без обещания
-   заранее определённой доли успеха. Для генерации использовать строгие шаблоны
-   и контекст зависимостей; произвольный псевдокод не считать реализацией.
-5. **Поведенческий слой:** изолированные сравнения оригинала и замены, результаты,
-   память, исключения/FPU, затем одинаковые контрольные состояния игры.
-   Успешные тесты не являются доказательством эквивалентности на всех входах.
-6. **Масштабирование:** исправлять системные причины отказов и повторять группы,
-   а не выполнять ручной цикл для каждого адреса. Отдельно учитывать unknown
-   code, встроенные данные и контейнерные секции, например `.bind`.
+1. **Reference baseline:** real launch of the mixed EXE with installed game data; menu
+   and map. Replays are excluded from the current task by the owner. Control is via
+   native injection only, without synthetic input or screenshots. Record the specific
+   checks performed, not a single blanket flag.
+2. **Address layer:** fresh compilation; verified bindings for calls, data, and
+   internal jumps; exact comparison after operand relocation. Do not mask mismatches in
+   arbitrary constants, registers, field offsets, or instructions. Start with the 164
+   existing candidates (106 previously deferred in mixed Pascal).
+3. **Library layer:** bulk probes of RTL/VCL/available libraries. Separate DCU-linked
+   bodies from implementations freshly compiled from source. Do not treat a signature
+   or name as proof of a body. Retain ambiguous matches.
+4. **Batch runner:** stable IDs and input hashes, candidate queue, attempt log, resume
+   after interruption, bounded retries, failure-reason buckets. First measurement is
+   100–300 candidates, without promising a predetermined success rate. Use strict
+   templates and dependency context for generation; do not treat arbitrary pseudocode
+   as an implementation.
+5. **Behavioral layer:** isolated comparisons of original and replacement — outputs,
+   memory, exceptions/FPU — followed by identical game reference states. Passing tests
+   do not prove equivalence over all inputs.
+6. **Scaling:** fix systemic failure causes and rerun groups rather than running a
+   manual loop per address. Separately track unknown code, embedded data, and container
+   sections such as `.bind`.
 
-## Правила принятия
+## Acceptance Rules
 
-- `literal_exact`: свежие байты совпадают, полный проверенный диапазон тела.
-- `address_resolved_exact`: совпадают после проверенного переноса адресных полей;
-  все привязки и изменения перечислены. Это не доказательство восстановления
-  реализации вызываемых функций: они могут оставаться нативными.
-- `behavior_tested`: отдельный статус, перечень тестов и ограничение покрытия.
-- `candidate`/`blocked`: не устанавливаются вместо работающего кода автоматически.
-- Любая неуспешная попытка оставляет исходный ASM и baseline рабочими.
-- Новые релокации, увеличившиеся тела и неизвестные таблицы — отдельные проверки,
-  а не разрешение на безусловную правку PE.
+- `literal_exact`: fresh bytes match across the full verified body range.
+- `address_resolved_exact`: bytes match after verified relocation of address fields;
+  all bindings and edits are enumerated. This does not prove recovery of called
+  functions' implementations: they may remain native.
+- `behavior_tested`: separate status with the list of tests and coverage limits.
+- `candidate`/`blocked`: never installed automatically in place of working code.
+- Any failed attempt leaves the original ASM and baseline working.
+- New relocations, grown bodies, and unknown tables require separate verification, not
+  blanket permission to patch the PE.
 
-Процент байтов ASM, доля принятых кандидатов, Pascal coverage и runtime-проверки
-публикуются раздельно. Общий процент «всей работы» из них не вычисляется.
+ASM byte percentage, accepted candidate ratio, Pascal coverage, and runtime checks are
+published separately. No combined "total progress" percentage is computed from them.

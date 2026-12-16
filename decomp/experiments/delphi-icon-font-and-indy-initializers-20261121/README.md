@@ -1,5 +1,5 @@
-# Иконки VCL, шрифты SynEdit, настройки JPEG и строки Indy
+# VCL Icons, SynEdit Fonts, JPEG Defaults, and Indy Strings
 
-Шесть тел восстанавливают чтение ресурса иконки VCL, конструкторы шрифтового кеша и текстового отрисовщика, индекс картинки метки SynEdit, конструктор JPEG и поиск разделителя Indy без учёта регистра. Проверки используют исходники соответствующих стендов, полные границы MAP, типы VMT, запись формата пикселей в принятом инициализаторе JPEG и присваивание `IndyPos` по результату сравнения набора `LeadBytes`.
+Six bodies recover VCL icon resource reading, font-cache and text-drawer constructors, SynEdit mark image index, JPEG constructor, and case-insensitive Indy delimiter search. Verification uses the corresponding harness sources, full MAP bounds, VMT types, pixel-format write in the accepted JPEG initializer, and `IndyPos` assignment from comparing the `LeadBytes` set.
 
-Для воспроизведения 1 320 байт запустите `python decomp/experiments/delphi-icon-font-and-indy-initializers-20261121/verify.py`. Слои входят в основной манифест. Сквозная проверка правки через полный EXE и поведение в игре остаются открытыми стадиями.
+To reproduce 1,320 bytes, run `python decomp/experiments/delphi-icon-font-and-indy-initializers-20261121/verify.py`. Layers are included in the main manifest. End-to-end edit testing via full EXE and in-game behavior remain open stages.

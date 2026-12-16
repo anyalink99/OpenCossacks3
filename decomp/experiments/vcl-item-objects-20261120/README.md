@@ -1,7 +1,7 @@
-# Объекты элементов вкладок, списков и комбобоксов VCL
+# VCL Tab, ListBox, and ComboBox Item Objects
 
-Установлены четыре метода на 580 уникальных байт, из них 334 вне исторического индекса. Свежий Delphi MAP, VMT, полные CFG и relocation replay подтверждают интервалы. [Границы](forecast.json) · [Доказательства](proof.json)
+Four methods totaling 580 unique bytes are installed, of which 334 are outside the historical index. Fresh Delphi MAP, VMT, full CFGs, and relocation replay confirm the intervals. [Bounds](forecast.json) · [Proof](proof.json)
 
-Методы вкладок читают и записывают lParam через сообщения Win32. Методы списка и комбобокса читают связанный объект и передают ошибки индекса через подтверждённую перегрузку TStrings.Error. Проверены ресурсы обеих ошибок вкладок, общий ресурс индекса и Delphi-загрузчик с размером буфера базового EXE.
+Tab methods read and write lParam through Win32 messages. ListBox and ComboBox methods read the associated object and report index errors via the verified TStrings.Error overload. Resources for both tab errors, the shared index resource, and the Delphi loader with the base EXE buffer size are verified.
 
-Загрузчик ресурсов, конструкторы исключений и вызовы оконных контролов остаются зависимостями от базового образа. После правки соберите [полный EXE](../../recovered/README.md) и проверьте чтение и запись объекта, ошибочный индекс и виртуальный список. Проверка редактирования и выполнения ожидается.
+The resource loader, exception constructors, and window control calls remain base-image dependencies. After editing, build the [full EXE](../../recovered/README.md) and test reading and writing item objects, out-of-range indices, and a virtual list. Edit and runtime verification are pending.

@@ -4,7 +4,7 @@ This guide covers all supported ways to build, package, load, and verify mods an
 
 1. **Legacy `.script` & Virtual Filesystem (VFS) Override Modding** (`OSWApplicationFileIO.pas`, `OSWMod.pas`, `OSWPak.pas`, `XDMScript.pas`)
 2. **Modern `mod.ini` Manifests & Deterministic Load Order** (`src/engine_ext/XModManager.pas`)
-3. **Native DLL C-ABI Plugins & Named-Pipe `c3ai` Bots** (`src/engine_ext/XModBridgeAPI.pas` + `c3ai/bridge_client.py`)
+3. **Native DLL C-ABI Plugins & Named-Pipe External AI Bridge** (`src/engine_ext/XModBridgeAPI.pas`)
 4. **Read-Only Mod Inspection & Conflict Matrix** (`tools/inspect_mods.py`)
 
 For deeper wire-protocol and C11 struct layouts, see [`docs/features/MOD_AND_AI_API.md`](features/MOD_AND_AI_API.md). For engine architecture, see [`docs/ARCHITECTURE.md`](ARCHITECTURE.md).
@@ -200,9 +200,9 @@ You can also run the built-in unit verification via `XModManager.RunModManagerSe
 
 ---
 
-## 3. Native DLL C-ABI Plugins & Named-Pipe `c3ai` Bots
+## 3. Native DLL C-ABI Plugins & Named-Pipe External AI Bridge
 
-Act 2 replaces fragile memory-patching / DLL-injection approaches with `src/engine_ext/XModBridgeAPI.pas`, providing two official, determinism-guarded integration channels backed by the same validation pipeline:
+Act 2 provides `src/engine_ext/XModBridgeAPI.pas`, offering two official, determinism-guarded in-engine integration channels backed by the same validation pipeline:
 
 ```mermaid
 flowchart TB
@@ -220,7 +220,7 @@ flowchart TB
     end
 
     DLL["Native C-ABI Mod DLL (C / C++ / Rust / Pascal)"]
-    Bot["External AI Bot (c3ai/bridge_client.py / Python / RL / LLM)"]
+    Bot["External AI Client (Python / Rust / RL / LLM)"]
 
     Tick --> DLL
     DLL -->|"C3ModHostAPI.submit_command"| Guard
@@ -299,83 +299,77 @@ __declspec(dllexport) void __cdecl C3Mod_Shutdown(void) {
 > [!IMPORTANT]
 > **Architecture Matching:** Build an `x86_64` DLL for `cossacks64.exe` and a 32-bit `x86` DLL for `cossacks.exe`. Keep `C3Mod_OnTick` non-blocking (microseconds per tick) because it executes on the simulation thread.
 
-### 3.2 Building Out-of-Process `c3ai` Bots with `c3ai/bridge_client.py`
+### 3.2 Building Out-of-Process AI Bots Over the Named Pipe
 
-For Python bots, LLM/RL agents, or telemetry dashboards, use `c3ai/bridge_client.py` — a pure-stdlib Windows Named Pipe client SDK (`ctypes` bindings to `kernel32.dll` with overlapped I/O timeouts and automatic reconnect) speaking JSON-Line RPC over `\\.\pipe\cossacks3_ai_bridge`.
+For Python bots, RL/LLM agents, or telemetry dashboards, connect directly to the in-engine JSON-Line RPC server at `\\.\pipe\cossacks3_ai_bridge` (`src/engine_ext/XModBridgeAPI.pas`) using any language with Windows Named Pipe support (including Python's built-in `open(r"\\.\pipe\cossacks3_ai_bridge", "r+b", buffering=0)` with zero third-party packages). A reference Python SDK is also preserved in `archive/legacy/pre-source-experiments/ai-bridge/bridge_client.py`.
 
-#### Verify the Client SDK Offline
-
-Run the built-in self-test (spawns an in-process Win32 `CreateNamedPipeW` mock server and exercises every RPC, timeout, reconnect, and validation guard):
-
-```powershell
-python c3ai/bridge_client.py --self-test
-```
-
-#### Writing a Bot Using `C3BridgeClient`
+#### Minimal Python Bot Example (Stdlib Only)
 
 ```python
-"""Minimal Act 2 external AI bot using c3ai/bridge_client.py."""
+"""Minimal Act 2 external AI bot over \\.\pipe\cossacks3_ai_bridge."""
 
+import json
 import time
-from c3ai.bridge_client import (
-    C3BridgeClient,
-    C3BridgeRPCError,
-    DEFAULT_PIPE_NAME,
-    ValidationCode,
-)
+
+PIPE_PATH = r"\\.\pipe\cossacks3_ai_bridge"
+C3_ENT_FLAG_BUILDING = 0x0001
+C3_ENT_FLAG_MILITARY = 0x0020
+
+
+def rpc(fp, req_id: int, method: str, params: dict | None = None) -> dict:
+    payload = {"id": req_id, "method": method}
+    if params is not None:
+        payload["params"] = params
+    fp.write((json.dumps(payload, separators=(",", ":")) + "\n").encode("utf-8"))
+    resp = json.loads(fp.readline().decode("utf-8"))
+    if not resp.get("ok"):
+        err = resp.get("error", {})
+        raise RuntimeError(f"RPC {method} rejected [{err.get('code')}]: {err.get('reason')}")
+    return resp["result"]
 
 
 def run_bot(player_id: int = 0) -> None:
-    with C3BridgeClient(
-        pipe_name=DEFAULT_PIPE_NAME,
-        connect_timeout=5.0,
-        io_timeout=2.0,
-        auto_reconnect=True,
-    ) as bridge:
-        hello = bridge.ping()
-        print(f"Connected to Cossacks 3 ({hello.arch}) protocol v{hello.protocol_version} @ tick {hello.tick}")
+    req_id = 1
+    with open(PIPE_PATH, "r+b", buffering=0) as fp:
+        hello = rpc(fp, req_id, "ping"); req_id += 1
+        print(f"Connected to Cossacks 3 ({hello['arch']}) protocol v{hello['protocol_version']} @ tick {hello['tick']}")
 
         last_tick = -1
         while True:
-            # Paginate all units/buildings owned by our player
-            snap = bridge.get_all_entities(player_id=player_id)
-            if snap.tick == last_tick or snap.paused or snap.is_replay:
+            snap = rpc(fp, req_id, "get_state", {"include_entities": True, "player_id": player_id, "offset": 0, "limit": 256}); req_id += 1
+            if snap["tick"] == last_tick or snap["paused"] or snap["is_replay"]:
                 time.sleep(1.0 / 30.0)
                 continue
-            last_tick = snap.tick
+            last_tick = snap["tick"]
 
-            me = snap.get_player(player_id)
-            if me is None or not me.is_alive:
+            me = next((p for p in snap["players"] if p["player_id"] == player_id), None)
+            if me is None:
                 break
 
             # 1. Keep idle production buildings training peasants (example proto_id=101)
             idle_buildings = [
-                e.handle for e in snap.entities
-                if e.is_building and not e.is_under_construction and e.queue_length == 0
+                e["handle"] for e in snap["entities"]
+                if (e["flags"] & C3_ENT_FLAG_BUILDING) and e["queue_length"] == 0
             ]
-            if idle_buildings and me.food >= 100 and me.population < me.pop_limit:
-                res = bridge.train(
-                    player_id,
-                    idle_buildings[0],
-                    proto_id=101,
-                    count=1,
-                    raise_on_reject=False,
-                )
-                if not res.accepted and res.validation_code != ValidationCode.RATE_LIMITED:
-                    print(f"Train rejected [{res.validation_code}]: {res.reason} ({res.detail})")
+            if idle_buildings and me["resources"]["food"] >= 100 and me["population"] < me["pop_limit"]:
+                rpc(fp, req_id, "issue_order", {
+                    "command": "train",
+                    "player_id": player_id,
+                    "units": [idle_buildings[0]],
+                    "proto_id": 101,
+                    "param0": 1,
+                }); req_id += 1
 
             # 2. Send military army toward map center when >= 20 strong
-            army = [e.handle for e in snap.entities if e.is_military]
-            if len(army) >= 20 and snap.tick % 120 == 0:
-                try:
-                    bridge.attack_move(
-                        player_id,
-                        army[:64],
-                        snap.map_width * 0.5,
-                        snap.map_height * 0.5,
-                    )
-                except C3BridgeRPCError as exc:
-                    print(f"Order rejected: {exc}")
+            army = [e["handle"] for e in snap["entities"] if (e["flags"] & C3_ENT_FLAG_MILITARY)]
+            if len(army) >= 20 and snap["tick"] % 120 == 0:
+                rpc(fp, req_id, "issue_order", {
+                    "command": "attack_move",
+                    "player_id": player_id,
+                    "units": army[:64],
+                    "target_x": snap["map_width"] * 0.5,
+                    "target_y": snap["map_height"] * 0.5,
+                }); req_id += 1
 
             time.sleep(1.0 / 30.0)
 
@@ -384,14 +378,13 @@ if __name__ == "__main__":
     run_bot(player_id=0)
 ```
 
-#### Available `C3BridgeClient` Methods
+#### Available Named-Pipe RPC Methods
 
-- **Session & Health**: `connect()`, `close()`, `reconnect()`, `ping() -> PingResult`, `get_stats() -> BridgeStats`, `list_plugins() -> list[PluginInfo]`
-- **State Observation**: `get_state(include_entities=True, player_id=-1, offset=0, limit=128) -> GameTickSnapshot`, `get_all_entities(player_id=-1, page_size=256) -> GameTickSnapshot`
-- **Validated Commands** (all return `OrderResult`, up to 64 unit handles per order):
+- **Session & Health**: `ping`, `get_stats`, `list_plugins`
+- **State Observation**: `get_state` (`include_entities`, `player_id`, `offset`, `limit`)
+- **Validated Commands** (`issue_order`, up to 64 unit handles per order):
   - Movement & combat: `move`, `attack_move`, `attack_target`, `stop`, `hold_position`, `patrol`, `formation`
   - Economy & production: `gather`, `build`, `train`, `research`, `cancel_queue`, `set_rally`, `market_trade`, `garrison`
-  - Generic escape hatch: `issue_order(command, player_id, units, ...)`
 
 ### 3.3 Determinism & Safety Guards
 
@@ -465,5 +458,5 @@ python tools/inspect_mods.py --self-test
 1. **Include a modern `mod.ini`** with a stable lowercase `Id`, SemVer `Version`, `MinEngineVersion`, and explicit `Requires` / `LoadAfter` / `Conflicts`.
 2. **Avoid full-file vanilla `.script` replacements** whenever additive `dmscript.global` / `dmscript.source` registration can hook your changes cleanly.
 3. **Use lowercase forward-slash-safe paths** inside `data/` and `.pak` files to avoid subtle case mismatches across tools and platforms.
-4. **Never rely on memory patching or DLL injection** — use `XModBridgeAPI` C-ABI plugins or `c3ai/bridge_client.py` over the Named Pipe for deterministic, replay-safe, Win64-ready extensions.
+4. **Use supported in-engine extension interfaces** — build against `XModBridgeAPI` C-ABI plugins or the `\\.\pipe\cossacks3_ai_bridge` Named Pipe RPC for deterministic, replay-safe, Win64-ready extensions.
 5. **Run `python tools/inspect_mods.py --mods-dir <test_pack> --check-conflicts`** against popular community mods before releasing an update.

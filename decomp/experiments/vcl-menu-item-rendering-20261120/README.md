@@ -1,7 +1,7 @@
-# Измерение и отрисовка пунктов меню VCL
+# VCL Menu Item Measurement and Rendering
 
-Установлены девять методов TMenuItem на 2 008 уникальных байт, из них 439 вне исторического индекса. [Границы](forecast.json) · [Доказательства](proof.json)
+Nine TMenuItem methods totaling 2,008 unique bytes are installed, of which 439 are outside the historical index. [Bounds](forecast.json) · [Proof](proof.json)
 
-Партия покрывает измерение пункта, отрисовку подписи и разделителя, вставку в Win32-меню, позицию, присоединение к родителю и освобождение. Доказательство сверяет таблицы флагов Win32, маску fsBold, строковые константы и использование общих ссылок CommandPool и ShortCutItems в деструкторе.
+The batch covers item measurement, caption and separator drawing, insertion into a Win32 menu, positioning, attachment to a parent, and destruction. The proof verifies Win32 flag tables, the fsBold mask, string constants, and use of shared CommandPool and ShortCutItems references in the destructor.
 
-Глобальные объекты, вызовы рисования Win32 и часть методов соседних пунктов сохраняют существующие привязки. После правки соберите [полный EXE](../../recovered/README.md) и проверьте размеры и рисование разделителя, отключённые пункты, сочетания клавиш, смену родителя и направление текста. Проверки редактирования и выполнения ожидаются.
+Global objects, Win32 drawing calls, and some sibling item methods retain existing bindings. After editing, build the [full EXE](../../recovered/README.md) and test separator sizing and drawing, disabled items, keyboard shortcuts, reparenting, and text direction. Edit and runtime checks are pending.

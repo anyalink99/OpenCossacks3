@@ -1,7 +1,7 @@
-# Списки форматов и системная палитра Graphics
+# Graphics Format Lists and System Palette
 
-Установлены `GetClipboardFormats`, `GetFileFormats` и `InternalDeletePalette`, всего 83 уникальных байта Pascal. [Исходник](../../recovered/pascal-vcl-142/Graphics.pas) · [Доказательство](proof.json)
+`GetClipboardFormats`, `GetFileFormats`, and `InternalDeletePalette` have been installed, totaling 83 unique Pascal bytes. [Source](../../recovered/pascal-vcl-142/Graphics.pas) · [Proof](proof.json)
 
-Оба accessor проверяют, создают и возвращают принадлежащий Graphics список через одну и ту же исходную ячейку. При возврате список остаётся заимствованным. Третий метод освобождает ненулевой дескриптор палитры через GDI, сохраняя дескриптор `SystemPalette16`. Подтверждены VMT, конструкторы, исходная таблица из 16 цветов, создание системной палитры и исключение этого дескриптора из удаления. Сами хранилища и инициализация по-прежнему исходные.
+Both accessors check, lazily instantiate, and return the `Graphics`-owned list via the same original slot; the returned list remains borrowed. The third method frees a non-zero palette handle via GDI while preserving `SystemPalette16`. VMTs, constructors, the original 16-color table, system-palette creation, and exclusion of that handle from deletion are confirmed. The storage slots and initialization remain original.
 
-Свежий `verify.py` через guarded run проверяет Pascal/MAP, полный CFG, ABI, relocation и replay. Для будущей проверки правки соберите [полный образ](../../recovered/README.md) из рабочей копии и в своём процессе проверьте регистрацию обоих видов форматов и освобождение обычной и системной палитр. Проверка намеренной правки и поведения пока открыта.
+Fresh `verify.py` via a guarded run verifies Pascal/MAP, full CFG, ABI, relocations, and replay. For future edit testing, build the [full image](../../recovered/README.md) from a working copy and test registering both format kinds plus freeing normal and system palettes in an owned process. Intentional edit and behavioral checks remain open.

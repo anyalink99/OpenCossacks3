@@ -1,7 +1,7 @@
-# Полные тела методов диспетчеризации VCL
+# Full Bodies of VCL Dispatch Methods
 
-В локальную сборку включены 28 тел Delphi VCL, 4 481 уникальный байт. Из них 2 140 байтов лежат в исторических chunks, а 2 341 байт доказан за их пределами. Партия охватывает отрисовку, списки, фокус и создание окон. [Перечень и границы](forecast.json)
+28 Delphi VCL bodies totaling 4,481 unique bytes are included in the local build. Of these, 2,140 bytes lie within historical chunks, and 2,341 bytes are proven beyond them. The batch covers rendering, lists, focus, and window creation. [Inventory and bounds](forecast.json)
 
-Слоты VMT и DMT, имена IDR и свежий MAP подтвердили владельцев. Для каждого метода проверены полный CFG до следующего подтверждённого входа и исходные chunks. Выравнивание и перекрытия с другими владельцами исключены. Для внешних вызовов и данных повторно использованы проверенные перегрузки, ресурсные дескрипторы и места обращения к состоянию контролов. [Доказательства](proof.json)
+VMT and DMT slots, IDR names, and a fresh MAP confirmed owners. For each method, the full CFG up to the next confirmed entry and the original chunks were verified. Padding and overlaps with other owners are excluded. For external calls and data, verified overloads, resource handles, and control state access sites are reused. [Proof](proof.json)
 
-Для проверки правки соберите [полный EXE](../../recovered/README.md) из рабочей копии. В изолированном запуске проверьте выбранное действие окна, списка или отрисовки и соседние действия с тем же экземпляром VCL. Проверки правки и GUI остаются открытыми.
+To verify an edit, build the [full EXE](../../recovered/README.md) from the working copy. In an isolated launch, test the chosen window, list, or drawing action and neighboring actions on the same VCL instance. Edit and GUI checks remain pending.

@@ -1,7 +1,7 @@
-# Перетаскивание и присоединение контролов VCL
+# VCL Control Dragging and Docking
 
-Установлены десять методов и вспомогательных функций на 502 уникальных байт, из них 502 вне исторического индекса. [Границы](forecast.json) · [Доказательства](proof.json)
+Ten methods and helper functions totaling 502 unique bytes are installed, all 502 outside the historical index. [Bounds](forecast.json) · [Proof](proof.json)
 
-Партия покрывает порядок окон для перетаскивания, завершение drag, курсор и изображение перетаскивания, копирование состояния docking и освобождение объектов. Доказательство связывает тип TDragDockObject с VMT и сверяет полные CFG и перемещения адресов.
+The batch covers drag window ordering, drag completion, drag cursor and image, docking state copying, and object destruction. The proof links the TDragDockObject type to its VMT and verifies full CFGs and address relocations.
 
-Захват мыши, состояние Win32 и прочие вызовы передаются существующим обработчикам. После правки соберите [полный EXE](../../recovered/README.md) и проверьте отпускание drag, смену курсора, освобождение изображения и перенос между двумя окнами docking. Проверки редактирования и выполнения ожидаются.
+Mouse capture, Win32 state, and other calls are delegated to existing handlers. After editing, build the [full EXE](../../recovered/README.md) and test drag release, cursor changes, image freeing, and transfer between two dock windows. Edit and runtime checks are pending.

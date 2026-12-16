@@ -1,72 +1,75 @@
-# GLScene: сцена, контейнеры и rendering boundaries
+# GLScene: Scene, Containers, and Rendering Boundaries
 
-В основную сборку установлены **93 полных Pascal-тела / 3 939 новых indexed bytes**.
-Проверены все 127 кандидатов согласованного этапа: 93 приняты, 22 отклонены полным
-proof checker, 12 исключены при проверке исходника/принадлежности. Весь исходный
-GLScene не восстановлен. Перечень установленных перегрузок: [API.md](API.md).
+Installed into the main build: **93 complete Pascal bodies / 3,939 new indexed bytes**.
+All 127 candidates of the agreed stage were checked: 93 accepted, 22 rejected by the
+full proof checker, and 12 excluded during source/ownership verification. Full original
+GLScene is not recovered. List of installed overloads: [API.md](API.md).
 
-Установка: GLScene 29, VectorLists 16, GLTexture 35, GLState 7, GLSilhouette 6.
-Уже принятые 23 тела scene/coordinates и 43 математических тела остаются в своих
-слоях и повторно не засчитываются. Ранее отвергнутый child getter 004C9D70 теперь
-доказан полным историческим Pascal-методом с настоящим вызовом списка.
+Breakdown: `GLScene` 29, `VectorLists` 16, `GLTexture` 35, `GLState` 7, `GLSilhouette` 6.
+The previously accepted 23 scene/coordinates bodies and 43 math bodies remain in their
+own layers and are not double-counted. The earlier rejected child getter `004C9D70` is
+now proved by a full historical Pascal method with a genuine list call.
 
-## API и типы
+## API and Types
 
-* Сцена: дети/Count/Index/HasParent, абсолютная позиция/direction/up, локальная
-  матрица и её borrowed address, roll/turn, notifications, scene association,
-  удаление детей, BeginUpdate и callbacks отдельного nonvisual viewer.
-* Контейнеры: capacity/flush, адрес элемента, affine get/index/normalize/translate,
-  vector Add/AddPoint, integer get/put, byte put, writer wrapper и paired sort.
-* Текстуры: color initialization, shader users/destructor, image properties,
-  filtering/wrap/mode/enabled, S/T mapping, material/library helpers и texture matrix.
-* GLState: polygon mode, material colors/alpha, texture matrix reset и front-face cache.
+* Scene: children/`Count`/`Index`/`HasParent`, absolute position/direction/up, local
+  matrix and its borrowed address, roll/turn, notifications, scene association,
+  deleting children, `BeginUpdate`, and callbacks of the nonvisual viewer.
+* Containers: capacity/flush, item address, affine get/index/normalize/translate,
+  vector `Add`/`AddPoint`, integer get/put, byte put, writer wrapper, and paired sort.
+* Textures: color initialization, shader users/destructor, image properties,
+  filtering/wrap/mode/enabled, S/T mapping, material/library helpers, and texture matrix.
+* GLState: polygon mode, material colors/alpha, texture matrix reset, and front-face cache.
 * Silhouette/connectivity: flush/clear/destructor, vertex reuse, indexed edges/faces.
 
-Это Win32 Delphi register ABI. Affine vector имеет 12 байт, homogeneous vector 16,
-матрица 64; матрицы используют homogeneous W и столбцы, как исходная GLScene.
-Методы с `Single`, managed strings и method pointers сохраняют исходные прототипы.
-Callback — пара Code/Data (8 байт), не одиночный указатель на функцию.
-Полные source line/prototype ownership и callee/global bindings сохранены в proofs.
+This uses the Win32 Delphi register ABI. An affine vector is 12 bytes, a homogeneous
+vector is 16, and a matrix is 64; matrices use homogeneous W and columns just like
+original GLScene. Methods taking `Single`, managed strings, and method pointers retain
+their original prototypes. A callback is a `Code`/`Data` pair (8 bytes), not a single
+function pointer. Full source line/prototype ownership and callee/global bindings are
+recorded in the proofs.
 
-## Владение и native-границы
+## Ownership and Native Boundaries
 
-Исторические `TGL...` классы — compiler views для выбранных тел. Они НЕ являются
-универсальными owning-типами native `TOSW...` объектов: полный layout/наследование
-может отличаться. Нельзя создавать, memcpy-копировать, уничтожать native объекты
-или менять их VMT через исторические классы. Выбранные destructor/DeleteChildren
-сохраняют существующие native функции освобождения и допустимы только в исходном
-контексте владения; наличие source тела не разрешает освобождать borrowed объект.
+Historical `TGL...` classes are compiler views for the selected bodies. They are NOT
+universal owning types for native `TOSW...` objects: full layout and inheritance may
+differ. Do not allocate, `memcpy`-copy, destroy native objects, or alter their VMTs
+through historical classes. Selected destructors/`DeleteChildren` preserve existing
+native release logic and are valid only within their original ownership context; having
+the source body does not permit freeing a borrowed object.
 
-Матрицы, coordinate objects, дочерние списки, raw item buffers, materials и shaders
-принадлежат engine. Borrowed pointer действителен пока жив владелец и не изменена
-capacity/структура. Индексы должны быть допустимыми; пустой allocated list не даёт
-права читать элемент 0. Граф должен быть ациклическим, менять его во время обхода
-нельзя. Парная сортировка требует одинаковых длин и соответствующих ассоциаций.
-Методы списков сохраняют native virtual slots, allocator и caller ownership.
+Matrices, coordinate objects, child lists, raw item buffers, materials, and shaders
+belong to the engine. A borrowed pointer is valid only while its owner is alive and
+capacity/structure have not changed. Indices must be in bounds; an empty allocated list
+does not authorize reading element 0. The graph must be acyclic and must not be mutated
+during traversal. Paired sorting requires equal lengths and matching associations. List
+methods preserve native virtual slots, allocators, and caller ownership.
 
-Все native callees, OpenGL entrypoints и globals остаются на исходных адресах.
-DLL/carrier startup, большинство constructors, невыбранные helpers и inline ASM
-в EXE не устанавливаются и source credit не получают. Изменение этих helpers
-в carrier не меняет игру. Глобальные values/pointer cells принадлежат engine.
-Class-reference cells проверены self VMT, ClassName, InstanceSize и независимым
-native RTTI; alias TGL→TOSW не означает идентичности полного класса.
+All native callees, OpenGL entry points, and globals remain at their original addresses.
+DLL/carrier startup, most constructors, unselected helpers, and inline ASM are not
+installed into the EXE and earn no source credit. Editing those helpers in a carrier
+does not affect the game. Global values/pointer cells belong to the engine.
+Class-reference cells are verified by self VMT, `ClassName`, `InstanceSize`, and
+independent native RTTI; aliasing `TGL`→`TOSW` does not assert identity of the full
+class.
 
-## Адаптации и доказательства
+## Adaptations and Proofs
 
-Исходники: GLScene 0.9.1, SVN snapshots конца 2003 / июня 2004 и 1.0.0.0714.
-Оригинальные notices сохранены. Отдельные carriers сохраняют compiler retention
-и overload ownership; копии зависимостей не являются дополнительным покрытием.
-`{$C-}` на строке unit убирает path-dependent assertions в неустановленных helpers.
-В выбранных активных телах Assert нет; IFOPT R+ блоки неактивны при закреплённом R-.
-Include ../GLScene.inc адаптирован к flat carrier без изменения source lines.
-Единственная алгоритмическая адаптация — GetMappingTCoordinates: XHmgVector→YHmgVector.
-Полные 16 байт native Y vector и все байты caller доказаны; исходный X отвергнут.
+Sources: GLScene 0.9.1, late-2003 / June-2004 SVN snapshots, and 1.0.0.0714. Original
+notices are preserved. Separate carriers maintain compiler retention and overload
+ownership; duplicate dependency files do not represent additional coverage. `{$C-}` on
+the unit line removes path-dependent assertions in uninstalled helpers. Selected active
+bodies contain no `Assert`; `IFOPT R+` blocks are inactive under pinned `R-`.
+`Include ../GLScene.inc` is adapted to a flat carrier without altering source lines.
+The sole algorithmic adaptation is `GetMappingTCoordinates`: `XHmgVector`→`YHmgVector`.
+All 16 bytes of the native Y vector and all caller bytes are proved; original X was
+rejected.
 
-Каждое тело имеет полный native index interval, независимые MAP/CFG bounds,
-source line ownership, строгую проверку каждого неадресного байта и явных ссылок.
-Core checker не изменён. Полный EXE должен совпасть с pinned baseline.
+Every body has a complete native index interval, independent MAP/CFG bounds, source
+line ownership, strict verification of every non-address byte, and explicit references.
+The core checker is unchanged. The full EXE must match the pinned baseline.
 
-## Проверка и правки
+## Verification and Edits
 
 ```powershell
 python decomp/decomp.py mixed build --project recovered
@@ -74,26 +77,27 @@ python decomp/experiments/glscene-scene-batch-20261025/verify.py
 python tools/recovery.py ledger --check
 ```
 
-Для правок создайте свою копию:
+For edits, create your own working copy:
 ```powershell
 python decomp/decomp.py batch init --source recovered --project .local/my-scene
 python decomp/decomp.py mixed build --project .local/my-scene --allow-changes
 ```
 
-Менять следует установленную перегрузку из API.md. Это fixed-slot путь:
-сохраняются ABI, compiler roots, размеры/границы инструкций и проверенные ссылки.
-Правки констант/условий возможны только в этих ограничениях; рост/перенос функций,
-добавление методов и расширение native layouts требуют отдельного backend/proof.
+Edit an installed overload from `API.md`. This is a fixed-slot path: ABI, compiler
+roots, instruction sizes/boundaries, and verified references must be preserved.
+Constant/condition edits are possible only within these constraints; growing/relocating
+functions, adding methods, and extending native layouts require a separate
+backend/proof.
 
-CPU fixtures выполняют 44 820 проверок: списки/сортировка, иерархия parent/child,
-local/world translation, direction/up, borrowed matrix, углы и адаптированные S/T.
-Fixtures владеют историческими объектами и используют исторические helpers;
-это не native helper proof и не проверка рендера. GLState/OpenGL, lifetime в движке,
-shader execution, context loss, script loading и произвольные edits не проверены.
-Игра не запускалась. Стадия объёма: восстановлен и интегрирован; вся подсистема
-не объявляется готовой или проверенной в движке.
+CPU fixtures run 44,820 checks: lists/sorting, parent/child hierarchy, local/world
+translation, direction/up, borrowed matrix, angles, and adapted S/T coordinates.
+Fixtures own historical objects and call historical helpers; this is neither a native
+helper proof nor a renderer test. GLState/OpenGL, in-engine lifetime, shader execution,
+context loss, script loading, and arbitrary edits were not tested. The game was not
+launched. Scope stage: recovered and integrated; the full subsystem is not declared
+complete or engine-verified.
 
-Следующий [lifecycle-этап](../pascal-glscene-lifecycle/README.md) восстановил все
-22 прежних full-proof отказа в отдельных carriers. Этот первоначальный whitelist
-из 93 тел и его frozen proofs остаются неизменными; 12 selection/identity исключений
-не переобъявляются восстановленными.
+The subsequent [lifecycle stage](../pascal-glscene-lifecycle/README.md) recovered all
+22 earlier full-proof rejections in separate carriers. This initial 93-body whitelist
+and its frozen proofs remain unchanged; the 12 selection/identity exclusions are not
+reclassified as recovered.

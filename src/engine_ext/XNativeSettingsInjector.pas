@@ -1,16 +1,18 @@
 unit XNativeSettingsInjector;
 
 {******************************************************************************
-  XNativeSettingsInjector - Native Cossacks 3 «Настройки» Win64 Parchment Panel
+  XNativeSettingsInjector - Native Cossacks 3 Settings Win64 Parchment Panel
   =============================================================================
   Detects the native Cossacks 3 settings screen (GUI element 'Settings' and its
-  centered child dialog 'main' — fixing the legacy 'ShowSettings' mismatch!)
+  centered child dialog 'main' -- fixing the legacy 'ShowSettings' mismatch)
   and renders an authentic Cossacks 3 aged-parchment & forged-steel side panel
-  («Настройки порта Win64») neatly docked right beside the native dialog.
+  ("Win64 Port Settings", localized across all 11 official Cossacks 3 locales
+  with English default) neatly docked right beside the native dialog.
 
   Also supports F10 standalone quick-toggle anywhere in-game.
-  Shares the cached TrueType serif font atlas (Cyrillic + tabular digits) and
-  procedural parchment/oak OpenGL 2D toolkit from XReplayLiveOverlay.
+  Shares the cached TrueType serif font atlas (ASCII + Latin-1 + Latin
+  Extended-A + Russian/Ukrainian Cyrillic + tabular digits) and procedural
+  parchment/oak OpenGL 2D toolkit from XReplayLiveOverlay.
 
   Compatibility:
     - Free Pascal 3.2.2 (x86_64-win64, -Mdelphi): Full OpenGL 2D UI & input.
@@ -32,7 +34,7 @@ unit XNativeSettingsInjector;
 interface
 
 uses
-  SysUtils, Types, OSWGui;
+  SysUtils, Types, OSWGui, XReplayLiveOverlay;
 
 const
   NSI_ROW_BORDERLESS         = 0;
@@ -81,9 +83,11 @@ implementation
 
 {$IFDEF NATIVE_SETTINGS_WIN64}
 uses
-  Windows, OSWScene, XPortSettings, XReplayLiveOverlay;
+  Windows, OSWScene, XPortSettings;
 
 type
+  TNativeFlashKind = (nfkNone, nfkSaved, nfkReset);
+
   TNativeHitZone = (
     nhNone,
     nhPanelBody,
@@ -117,6 +121,7 @@ type
     DefaultsBtnRect: TOverlayRect;
     HoverHit: TNativeHitResult;
     FocusRow: Integer;
+    FlashKind: TNativeFlashKind;
     FlashText: AnsiString;
     FlashStartMs: Int64;
     FlashDurationMs: Int64;
@@ -125,15 +130,260 @@ type
   end;
 
 const
-  PANEL_WIDTH      = 376.0;
+  PANEL_WIDTH      = 404.0;
   PANEL_HEIGHT     = 452.0;
   HEADER_HEIGHT    = 36.0;
   ROW_HEIGHT       = 32.0;
   ROW_STRIDE       = 34.0;
   TOGGLE_WIDTH     = 96.0;
-  SELECTOR_WIDTH   = 146.0;
+  SELECTOR_WIDTH   = 152.0;
   ARROW_HIT_WIDTH  = 20.0;
   CTRL_HEIGHT      = 24.0;
+
+  { 11-Language Localization Tables (en, ru, uk, de, fr, pl, es, it, cs, po, tu) }
+  cRowLabels: array[0..NSI_ROW_COUNT - 1, TPortUILang] of AnsiString = (
+    { NSI_ROW_BORDERLESS }
+    (
+      'Borderless Fullscreen',    { en }
+      'Режим без рамки',          { ru }
+      'Режим без рамки',          { uk }
+      'Randloser Vollbildmodus',  { de }
+      'Plein écran sans bordure', { fr }
+      'Pełny ekran bez ramki',    { pl }
+      'Pantalla sin bordes',      { es }
+      'Schermo senza bordi',      { it }
+      'Bezrámečkový režim',       { cs }
+      'Ecrã inteiro sem bordas',  { po }
+      'Çerçevesiz Tam Ekran'      { tu }
+    ),
+    { NSI_ROW_FPS_MODE }
+    (
+      'FPS Counter',              { en }
+      'Счётчик FPS',              { ru }
+      'Лічильник FPS',            { uk }
+      'FPS-Zähler',               { de }
+      'Compteur FPS',             { fr }
+      'Licznik FPS',              { pl }
+      'Contador de FPS',          { es }
+      'Contatore FPS',            { it }
+      'Počitadlo FPS',            { cs }
+      'Contador de FPS',          { po }
+      'FPS Sayacı'                { tu }
+    ),
+    { NSI_ROW_FPS_CORNER }
+    (
+      'FPS Corner',               { en }
+      'Угол FPS',                 { ru }
+      'Кут FPS',                  { uk }
+      'FPS-Ecke',                 { de }
+      'Coin FPS',                 { fr }
+      'Róg FPS',                  { pl }
+      'Esquina FPS',              { es }
+      'Angolo FPS',               { it }
+      'Roh FPS',                  { cs }
+      'Canto FPS',                { po }
+      'FPS Köşesi'                { tu }
+    ),
+    { NSI_ROW_FAST_UNIT_RESPONSE }
+    (
+      'Fast Unit Response',       { en }
+      'Быстрый отклик юнитов',    { ru }
+      'Швидкий відгук юнітів',    { uk }
+      'Schnelle Einheitenreakt.', { de }
+      'Réponse rapide unités',    { fr }
+      'Szybka reakcja jednostek', { pl }
+      'Respuesta rápida unid.',   { es }
+      'Risposta rapida unità',    { it }
+      'Rychlá odezva jednotek',   { cs }
+      'Resposta rápida unid.',    { po }
+      'Hızlı Birim Tepkisi'       { tu }
+    ),
+    { NSI_ROW_AUTO_SNAPSHOTS }
+    (
+      'Auto Replay Snapshots',    { en }
+      'Авто-снапшоты реплея',     { ru }
+      'Авто-знімки реплею',       { uk }
+      'Auto-Replay-Snapshots',    { de }
+      'Instantanés auto replay',  { fr }
+      'Auto-migawki powtórek',    { pl }
+      'Auto-capturas de replay',  { es }
+      'Auto-istantanee replay',   { it }
+      'Auto-snímky záznamu',      { cs }
+      'Auto-capturas de replay',  { po }
+      'Oto. Tekrar Anlık Görüntü' { tu }
+    ),
+    { NSI_ROW_SNAPSHOT_INTERVAL }
+    (
+      'Snapshot Interval',        { en }
+      'Интервал снапшотов',       { ru }
+      'Інтервал знімків',         { uk }
+      'Snapshot-Intervall',       { de }
+      'Intervalle instantanés',   { fr }
+      'Interwał migawek',         { pl }
+      'Intervalo de capturas',    { es }
+      'Intervallo istantanee',    { it }
+      'Interval snímků',          { cs }
+      'Intervalo de capturas',    { po }
+      'Anlık Görüntü Aralığı'     { tu }
+    ),
+    { NSI_ROW_REPLAY_BAR }
+    (
+      'Replay Control Bar',       { en }
+      'Панель реплея',            { ru }
+      'Панель реплею',            { uk }
+      'Replay-Steuerleiste',      { de }
+      'Barre de replay',          { fr }
+      'Pasek powtórki',           { pl }
+      'Barra de repetición',      { es }
+      'Barra replay',             { it }
+      'Panel záznamu',            { cs }
+      'Barra de repetição',       { po }
+      'Tekrar Kontrol Çubuğu'     { tu }
+    ),
+    { NSI_ROW_JIT64 }
+    (
+      'Script Accelerator (JIT64)',{ en }
+      'Ускоритель (JIT64)',       { ru }
+      'Прискорювач (JIT64)',      { uk }
+      'Skript-Turbo (JIT64)',     { de }
+      'Accélérateur (JIT64)',     { fr }
+      'Akcelerator (JIT64)',      { pl }
+      'Acelerador (JIT64)',       { es }
+      'Acceleratore (JIT64)',     { it }
+      'Akcelerátor (JIT64)',      { cs }
+      'Acelerador (JIT64)',       { po }
+      'Hızlandırıcı (JIT64)'      { tu }
+    ),
+    { NSI_ROW_VSYNC }
+    (
+      'VSync (Vertical Sync)',    { en }
+      'VSync (верт. синхр.)',     { ru }
+      'VSync (верт. синхр.)',     { uk }
+      'VSync (Vert. Synchr.)',    { de }
+      'VSync (Synchro vert.)',    { fr }
+      'VSync (Synchr. pion.)',    { pl }
+      'VSync (Sincr. vert.)',     { es }
+      'VSync (Sincr. vert.)',     { it }
+      'VSync (Vert. synchr.)',    { cs }
+      'VSync (Sincr. vert.)',     { po }
+      'VSync (Dikey Eşitleme)'    { tu }
+    ),
+    { NSI_ROW_FPS_LIMIT }
+    (
+      'FPS Limit',                { en }
+      'Лимит FPS',                { ru }
+      'Ліміт FPS',                { uk }
+      'FPS-Limit',                { de }
+      'Limite FPS',               { fr }
+      'Limit FPS',                { pl }
+      'Límite de FPS',            { es }
+      'Limite FPS',               { it }
+      'Limit FPS',                { cs }
+      'Limite de FPS',            { po }
+      'FPS Sınırı'                { tu }
+    )
+  );
+
+  cCornerLabels: array[0..3, TPortUILang] of AnsiString = (
+    { 0: Top-Left }
+    (
+      'Top-Left',    { en }
+      'Слев.-верх',  { ru }
+      'Зліва-верх',  { uk }
+      'Oben-Links',  { de }
+      'Haut-Gauche', { fr }
+      'Góra-Lewo',   { pl }
+      'Arr.-Izq.',   { es }
+      'Alto-Sin.',   { it }
+      'Vlevo nah.',  { cs }
+      'Sup.-Esq.',   { po }
+      'Üst-Sol'      { tu }
+    ),
+    { 1: Top-Right }
+    (
+      'Top-Right',   { en }
+      'Справ.-верх', { ru }
+      'Справа-верх', { uk }
+      'Oben-Rechts', { de }
+      'Haut-Droite', { fr }
+      'Góra-Prawo',  { pl }
+      'Arr.-Der.',   { es }
+      'Alto-Des.',   { it }
+      'Vpravo nah.', { cs }
+      'Sup.-Dir.',   { po }
+      'Üst-Sağ'      { tu }
+    ),
+    { 2: Bottom-Left }
+    (
+      'Bot.-Left',   { en }
+      'Слев.-низ',   { ru }
+      'Зліва-низ',   { uk }
+      'Unten-Links', { de }
+      'Bas-Gauche',  { fr }
+      'Dół-Lewo',    { pl }
+      'Ab.-Izq.',    { es }
+      'Basso-Sin.',  { it }
+      'Vlevo dole',  { cs }
+      'Inf.-Esq.',   { po }
+      'Alt-Sol'      { tu }
+    ),
+    { 3: Bottom-Right }
+    (
+      'Bot.-Right',   { en }
+      'Справ.-низ',   { ru }
+      'Справа-низ',   { uk }
+      'Unten-Rechts', { de }
+      'Bas-Droite',   { fr }
+      'Dół-Prawo',    { pl }
+      'Ab.-Der.',     { es }
+      'Basso-Des.',   { it }
+      'Vpravo dole',  { cs }
+      'Inf.-Dir.',    { po }
+      'Alt-Sağ'       { tu }
+    )
+  );
+
+  cBtnDefaults: array[TPortUILang] of AnsiString = (
+    'Defaults',     { en }
+    'По умолчанию', { ru }
+    'За замовч.',   { uk }
+    'Standard',     { de }
+    'Par défaut',   { fr }
+    'Domyślne',     { pl }
+    'Por defecto',  { es }
+    'Predefiniti',  { it }
+    'Výchozí',      { cs }
+    'Padrão',       { po }
+    'Varsayılan'    { tu }
+  );
+
+  cFlashSaved: array[TPortUILang] of AnsiString = (
+    '✓ Saved!',       { en }
+    '✓ Сохранено!',   { ru }
+    '✓ Збережено!',   { uk }
+    '✓ Gespeichert!', { de }
+    '✓ Enregistré!',  { fr }
+    '✓ Zapisano!',    { pl }
+    '✓ ¡Guardado!',   { es }
+    '✓ Salvato!',     { it }
+    '✓ Uloženo!',     { cs }
+    '✓ Guardado!',    { po }
+    '✓ Kaydedildi!'   { tu }
+  );
+
+  cFlashReset: array[TPortUILang] of AnsiString = (
+    'Reset to defaults',     { en }
+    'Сброшено по умолчанию', { ru }
+    'Скинуто за замовч.',    { uk }
+    'Zurückgesetzt',         { de }
+    'Réinitialisé',          { fr }
+    'Przywrócono domyślne',  { pl }
+    'Restablecido',          { es }
+    'Ripristinato',          { it }
+    'Obnoveno výchozí',      { cs }
+    'Reposto padrão',        { po }
+    'Varsayılana sıfırlandı' { tu }
+  );
 
   { Warm sepia & antique gold palette }
   INK_R     = 0.145; INK_G     = 0.086; INK_B     = 0.039;
@@ -285,20 +535,10 @@ end;
 
 function GetRowLabel(RowIdx: Integer): AnsiString;
 begin
-  case RowIdx of
-    NSI_ROW_BORDERLESS:         Result := 'Режим без рамки';
-    NSI_ROW_FPS_MODE:           Result := 'Счётчик FPS';
-    NSI_ROW_FPS_CORNER:         Result := 'Угол FPS';
-    NSI_ROW_FAST_UNIT_RESPONSE: Result := 'Быстрый отклик юнитов';
-    NSI_ROW_AUTO_SNAPSHOTS:     Result := 'Авто-снапшоты реплея';
-    NSI_ROW_SNAPSHOT_INTERVAL:  Result := 'Интервал снапшотов';
-    NSI_ROW_REPLAY_BAR:         Result := 'Панель реплея';
-    NSI_ROW_JIT64:              Result := 'Ускоритель (JIT64)';
-    NSI_ROW_VSYNC:              Result := 'VSync (верт. синхр.)';
-    NSI_ROW_FPS_LIMIT:          Result := 'Лимит FPS';
+  if (RowIdx >= 0) and (RowIdx < NSI_ROW_COUNT) then
+    Result := cRowLabels[RowIdx, GetPortUILang]
   else
     Result := '';
-  end;
 end;
 
 function GetRowToggleValue(RowIdx: Integer; const S: TPortSettings): Boolean;
@@ -316,29 +556,28 @@ begin
 end;
 
 function GetRowSelectorText(RowIdx: Integer; const S: TPortSettings): AnsiString;
+var
+  L: TPortUILang;
 begin
+  L := GetPortUILang;
   case RowIdx of
     NSI_ROW_FPS_MODE:
       case S.FpsOverlayMode of
         1: Result := 'FPS';
-        2: Result := 'FPS + мс + ОЗУ';
+        2: Result := C3UILocalizeFpsFullMode;
       else
-        Result := 'Выкл';
+        Result := C3UILocalizeOnOff(False);
       end;
     NSI_ROW_FPS_CORNER:
-      case S.FpsOverlayCorner of
-        0: Result := 'Слев.-верх';
-        1: Result := 'Справ.-верх';
-        2: Result := 'Слев.-низ';
-        3: Result := 'Справ.-низ';
+      if (S.FpsOverlayCorner >= 0) and (S.FpsOverlayCorner <= 3) then
+        Result := cCornerLabels[S.FpsOverlayCorner, L]
       else
-        Result := 'Справ.-верх';
-      end;
+        Result := cCornerLabels[1, L];
     NSI_ROW_SNAPSHOT_INTERVAL:
-      Result := AnsiString(IntToStr(S.ReplaySnapshotMinRealSec) + 'с');
+      Result := AnsiString(IntToStr(S.ReplaySnapshotMinRealSec)) + C3UILocalizeSecUnit;
     NSI_ROW_FPS_LIMIT:
       if S.FpsLimit <= 0 then
-        Result := 'Без лим.'
+        Result := C3UILocalizeUnlimited
       else
         Result := AnsiString(IntToStr(S.FpsLimit));
   else
@@ -363,8 +602,9 @@ begin
   Ov.SetReplayCollapsed(S^.ReplayOverlayCollapsed);
 end;
 
-procedure TriggerFlash(const Msg: AnsiString; DurationMs: Int64);
+procedure TriggerFlash(Kind: TNativeFlashKind; const Msg: AnsiString; DurationMs: Int64);
 begin
+  GState.FlashKind := Kind;
   GState.FlashText := Msg;
   GState.FlashStartMs := GetNowMs;
   GState.FlashDurationMs := DurationMs;
@@ -374,7 +614,7 @@ function HasActiveFlash: Boolean;
 var
   Elapsed: Int64;
 begin
-  if (GState.FlashText = '') or (GState.FlashDurationMs <= 0) then
+  if (GState.FlashKind = nfkNone) or (GState.FlashText = '') or (GState.FlashDurationMs <= 0) then
   begin
     Result := False;
     Exit;
@@ -382,7 +622,10 @@ begin
   Elapsed := GetNowMs - GState.FlashStartMs;
   Result := (Elapsed >= 0) and (Elapsed < GState.FlashDurationMs);
   if not Result then
+  begin
+    GState.FlashKind := nfkNone;
     GState.FlashText := '';
+  end;
 end;
 
 procedure ApplyRowStep(RowIdx: Integer; Dir: Integer);
@@ -474,7 +717,7 @@ begin
     GState.OnSaved()
   else if Assigned(GState.OnChanged) then
     GState.OnChanged();
-  TriggerFlash('✓ Сохранено!', 2200);
+  TriggerFlash(nfkSaved, cFlashSaved[GetPortUILang], 2200);
 end;
 
 procedure TriggerResetDefaults;
@@ -488,7 +731,7 @@ begin
   SyncOverlayFromPortSettings;
   if Assigned(GState.OnChanged) then
     GState.OnChanged();
-  TriggerFlash('Сброшено по умолчанию', 1800);
+  TriggerFlash(nfkReset, cFlashReset[GetPortUILang], 1800);
 end;
 
 procedure EnsurePanelLayout(ViewportW, ViewportH: Integer);
@@ -834,7 +1077,7 @@ begin
     C3UIDrawHLine(GState.HeaderRect.X, GState.HeaderRect.X + GState.HeaderRect.W,
       GState.HeaderRect.Y + GState.HeaderRect.H + 1.0, SUBGOLD_R, SUBGOLD_G, SUBGOLD_B, 0.55);
 
-    C3UIDrawTextCentered(C3UI_FONT_TITLE, GState.HeaderRect, 'Настройки порта Win64',
+    C3UIDrawTextCentered(C3UI_FONT_TITLE, GState.HeaderRect, C3UILocalizePanelTitle,
       GOLD_R, GOLD_G, GOLD_B, 1.0, True);
 
     { Standalone F10 close button (×) }
@@ -887,21 +1130,21 @@ begin
       GState.PanelRect.X + GState.PanelRect.W - 16.0,
       GState.SaveBtnRect.Y - 12.0, 1.0);
 
-    { Bottom Action Buttons: «Сохранить» (with gold flash «✓ Сохранено!») & «По умолчанию» }
+    { Bottom Action Buttons: Save (with gold saved flash) & Defaults }
     SavedFlash := HasActiveFlash;
-    if SavedFlash and (Pos('Сохранено', string(GState.FlashText)) > 0) then
+    if SavedFlash and (GState.FlashKind = nfkSaved) then
       SaveCaption := GState.FlashText
     else
-      SaveCaption := 'Сохранить';
+      SaveCaption := C3UILocalizeSave;
 
     C3UIDrawButton(GState.SaveBtnRect, SaveCaption, C3UI_FONT_BODY,
       GState.HoverHit.Zone = nhSaveBtn,
-      SavedFlash and (Pos('Сохранено', string(GState.FlashText)) > 0),
+      SavedFlash and (GState.FlashKind = nfkSaved),
       True, 1.0);
 
-    C3UIDrawButton(GState.DefaultsBtnRect, 'По умолчанию', C3UI_FONT_BODY,
+    C3UIDrawButton(GState.DefaultsBtnRect, cBtnDefaults[GetPortUILang], C3UI_FONT_BODY,
       GState.HoverHit.Zone = nhDefaultsBtn,
-      SavedFlash and (Pos('Сброшено', string(GState.FlashText)) > 0),
+      SavedFlash and (GState.FlashKind = nfkReset),
       False, 1.0);
   finally
     C3UIEnd2D;
@@ -911,16 +1154,34 @@ end;
 function RunNativeSettingsInjectorSelfTest: Boolean;
 var
   SavedSettings: TPortSettings;
+  SavedLang, L: TPortUILang;
   S: PPortSettings;
   Bounds: TRect;
   CtrlR: TOverlayRect;
+  RowIdx: Integer;
 begin
   Result := False;
+  SavedLang := GetPortUILang;
   S := GetPortSettings;
   if S = nil then
     Exit;
   SavedSettings := S^;
   try
+    { 0. Verify all 11 locales have complete labels and selector texts }
+    for L := Low(TPortUILang) to High(TPortUILang) do
+    begin
+      SetPortUILang(L);
+      for RowIdx := 0 to NSI_ROW_COUNT - 1 do
+        if GetRowLabel(RowIdx) = '' then Exit;
+      if (cBtnDefaults[L] = '') or (cFlashSaved[L] = '') or (cFlashReset[L] = '') then Exit;
+      if GetRowSelectorText(NSI_ROW_FPS_MODE, S^) = '' then Exit;
+      if GetRowSelectorText(NSI_ROW_FPS_CORNER, S^) = '' then Exit;
+      if GetRowSelectorText(NSI_ROW_SNAPSHOT_INTERVAL, S^) = '' then Exit;
+      if GetRowSelectorText(NSI_ROW_FPS_LIMIT, S^) = '' then Exit;
+    end;
+    SetPortUILang(ulEn);
+    if GetRowLabel(NSI_ROW_BORDERLESS) <> 'Borderless Fullscreen' then Exit;
+
     { 1. Verify nil GuiRoot safely reports False }
     if IsNativeSettingsOpen(nil, Bounds) then
       Exit;
@@ -970,6 +1231,7 @@ begin
     GState.ManualOpen := False;
     Result := True;
   finally
+    SetPortUILang(SavedLang);
     S^ := SavedSettings;
     GState.NativeOpen := False;
     GState.ManualOpen := False;

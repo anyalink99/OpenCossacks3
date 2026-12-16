@@ -1,19 +1,19 @@
-# Какие байты сборки всё ещё зависят от opaque.bin
+# Which Build Bytes Still Depend on opaque.bin
 
-22 ноября 2026. В исходной mixed-сборке от шаблона зависели 2 012 565 байт. После установки 3 436 интервалов остались 1 968 240. Физическая опись подтвердила прирост 44 325 байт данных. Общая метрика составляет 2 112 356 из 5 768 048 байт EXE (36,621678599%). Новых тел функций в этой партии нет.
+November 22, 2026. In the baseline mixed build, 2,012,565 bytes depended on the template. After installing 3,436 intervals, 1,968,240 bytes remained. The physical inventory confirmed a gain of 44,325 data bytes. The overall metric stands at 2,112,356 of 5,768,048 EXE bytes (36.621678599%). There are no new function bodies in this batch.
 
-| Источник | Физических записей | Байтов | Чем подтверждён адрес |
+| Source | Physical entries | Bytes | How the address is verified |
 | --- | ---: | ---: | --- |
-| Имена классов, units и опубликованных свойств | 2 361 | 25 507 | VMT и обратная ссылка на RTTI, запись типа, declaring unit, последовательность TPropInfo и объявление Pascal |
-| Имена внешних функций и DLL | 660 | 9 443 | Объявление external с именем DLL и экспортом, import descriptor и указатель на имя в PE |
-| Строковые константы Pascal | 412 | 8 071 | Свежий Delphi 7, MAP потребителя, хеш всего тела, смещение операнда и совпадение значения с заголовком и терминатором |
-| CRC32 и две таблицы декодирования UTF-8 | 3 | 1 304 | Типы и значения Pascal, ширина и масштаб индексного чтения. Для CRC проверены также два потребителя и 256 значений полинома |
+| Class, unit, and published property names | 2,361 | 25,507 | VMT and RTTI back-reference, type record, declaring unit, TPropInfo sequence, and Pascal declaration |
+| External function and DLL names | 660 | 9,443 | `external` declaration with DLL and export name, import descriptor, and PE name pointer |
+| Pascal string constants | 412 | 8,071 | Fresh Delphi 7 build, consumer MAP, full body hash, operand offset, and value match with header and terminator |
+| CRC32 and two UTF-8 decoding tables | 3 | 1,304 | Pascal types and values, width and scale of indexed reads. For CRC, two consumers and 256 polynomial values are also verified |
 
-В импортах учтены 637 физических имён функций и 23 имени DLL. Некоторые записи повторяют один импорт. Delphi 7 независимо построил 593 различных именных импорта и воспроизвёл 714 различных коротких строк. У таблицы CRC32 подтверждено стандартное содержимое и его использование двумя функциями игры. Происхождение кода обеих функций из Indy не установлено.
+Imports account for 637 physical function names and 23 DLL names. Some entries repeat the same import. Delphi 7 independently built 593 distinct named imports and reproduced 714 distinct short strings. The CRC32 table's standard contents and usage by two game functions are verified. Whether either function originated from Indy is not established.
 
-## Как повторить проверку
+## How to Reproduce Verification
 
-Из корня репозитория, в подготовленном окружении и под своим shared claim:
+From the repository root, in a prepared environment under your shared claim:
 
 ```powershell
 python tools/recovery_opaque_audit.py --challenge --workers 2 --output .local/opaque-audit
@@ -21,18 +21,18 @@ python decomp/experiments/opaque-source-audit-20261122/verify.py
 python decomp/experiments/native-index-audit-20261116/physical/inventory.py --output .local/opaque-physical
 ```
 
-Аудит проверяет SHA эталона и шаблона и сопоставляет файловые диапазоны директив NASM с приоритетом производителей в mixed-сборке. С параметром `--challenge` он инвертирует каждый байт шаблона, собирает все блоки и сверяет побайтно наблюдаемый эффект. Он учитывает установку Pascal и обычный путь SetDown. У EPSILON2 есть отдельный путь сборки. Сканер пишет перечень полуоткрытых файловых диапазонов, совпадения с путями к исходникам, кандидатов с привязками к операндам и сводку JSON.
+The audit verifies the SHA of the reference binary and template and maps NASM directive file ranges according to producer priority in the mixed build. With `--challenge`, it inverts every template byte, builds all blocks, and checks the observed effect byte-for-byte. It accounts for Pascal installation and the standard SetDown path. EPSILON2 has a separate build path. The scanner writes a list of half-open file ranges, source-path matches, operand-bound candidates, and a JSON summary.
 
-Поиск охватывает 2 992 отслеживаемых файла исходников, описаний и ресурсов. Он ищет литералы, распознаваемые типизированные массивы Pascal, целые файлы ресурсов, записи Windows RES с совпадающим типом, именем и языком, именованные импорты и Delphi RTTI. Произвольные вычисляемые значения, составные строковые выражения и все способы сериализации этими правилами не охватываются. Карта зависимости от шаблона покрывает весь файл независимо от распознавания содержимого.
+The search covers 2,992 tracked source, descriptor, and resource files. It searches for literals, recognizable typed Pascal arrays, whole resource files, Windows RES entries matching type, name, and language, named imports, and Delphi RTTI. Arbitrary computed values, compound string expressions, and all serialization formats are not covered by these rules. The template-dependency map covers the entire file regardless of content recognition.
 
-В проверочной сборке все 44 325 установленных байт одновременно инвертированы в отдельной копии шаблона. Остальные позиции предоставляет эталон. Штатный `decomp.py mixed build` собрал 45 затронутых блоков и воспроизвёл полный EXE. Изменение одного символа при сохранении длины нарушило контрольную сумму. При обычной сборке строковые поля берутся из типизированного описания в манифесте, импорты и числовые таблицы выпускает NASM. `verify.py` заново выводит этот набор из Pascal и сверяет установленные представления. При изменении исходных объявлений требуется обновить соответствующую генерацию и proof. Полный canonical checkpoint всех слоёв и запуск игры для этой локальной партии не проводились.
+In the verification build, all 44,325 installed bytes are simultaneously inverted in a separate copy of the template; the remaining positions come from the reference binary. Standard `decomp.py mixed build` rebuilt the 45 affected blocks and reproduced the full EXE. Changing a single character while preserving length broke the checksum. In the regular build, string fields are drawn from typed descriptions in the manifest, while imports and numeric tables are emitted by NASM. `verify.py` re-derives this set from Pascal and checks the installed representations. Editing the source declarations requires updating the corresponding generation and proof. A full canonical checkpoint of all layers and an in-game launch were not run for this local batch.
 
-## Незакрытая часть
+## Uncovered Remainder
 
-После установки совпадения остались на 101 255 уникальных байтах. Среди них 3 023 полные записи AnsiString (52 743 байта), 518 совпадений массивов (4 112 байт после устранения пересечений внутри класса) и 28 записей из готовых .res (8 374 байта). Категории пересекаются. Например, текст C-строки может лежать внутри записи AnsiString. При частичном покрытии совпадение перестаёт быть целой записью, поэтому убывание объединения кандидатов может отличаться от прироста исходников.
+After installation, matches remained on 101,255 unique bytes. These include 3,023 complete AnsiString records (52,743 bytes), 518 array matches (4,112 bytes after deduplicating overlaps within the class), and 28 entries from compiled `.res` files (8,374 bytes). Categories overlap—for example, C-string text may lie inside an AnsiString record. Under partial coverage, a match ceases to be a whole record, so the reduction in the candidate union may differ from the source gain.
 
-В RegExpr.pas найдены строки с полными записями длиной 178 и 97 байт. Для них требуется установить потребителя и указатель. Для cColorDepthToColorBits нашлись несколько адресов и варианты массива разной длины. Для содержимого SynEdit.res и BUTTONS.RES требуется редактируемый источник ресурса. Ещё для 1 866 985 байт текущие правила совпадений не нашли.
+In `RegExpr.pas`, strings with complete records of length 178 and 97 bytes were found; their consumer and pointer remain to be established. For `cColorDepthToColorBits`, multiple addresses and array variants of differing lengths were found. Contents of `SynEdit.res` and `BUTTONS.RES` require an editable resource source. For another 1,866,985 bytes, current rules found no matches.
 
-[До установки](before.json) · [После установки](after.json) · [Итог и примеры с файловыми смещениями](result.json) · [Привязки всех установленных интервалов](proof.json)
+[Before installation](before.json) · [After installation](after.json) · [Summary and examples with file offsets](result.json) · [Bindings for all installed intervals](proof.json)
 
-Для сравнения двух каталогов со снимками используется `compare.py BEFORE AFTER`. Он сверяет точное множество исчезнувших физических байтов с принятыми интервалами. Оба снимка должны пройти проверку с инверсией.
+`compare.py BEFORE AFTER` compares two snapshot directories, checking the exact set of disappeared physical bytes against the accepted intervals. Both snapshots must pass inversion verification.

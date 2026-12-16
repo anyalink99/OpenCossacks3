@@ -1,72 +1,72 @@
-# Выбор одного или двух семейств на архиве VCL142
+# Selecting One or Two Families on the VCL142 Archive
 
-Исходная очередь зафиксирована на `837b45ad`. В ней 40 семейств и 49 уникальных тел. Позднее 38 из них попали в ledger на `989ac528`. Во всех режимах использован один и тот же аутентифицированный производитель DLL/MAP. Строгий verifier проверяет Pascal, границы, CFG, relocation и воспроизведение нативных байтов. Затем отдельная команда сверяет владельца и полный proof с архивом. Прирост ledger в этом эксперименте равен нулю. [Условия сравнения](design.json) · [Исходный прогноз](../heldout-carriers-20261119/prediction.json)
+The starting queue is frozen at `837b45ad` with 40 families and 49 unique bodies, 38 of which later entered the ledger at `989ac528`. All modes share one authenticated DLL/MAP producer. The strict verifier checks Pascal, boundaries, CFG, relocations, and native byte replay; a separate step compares owner and full proof against the archive. Ledger gain in this experiment is zero. [Comparison design](design.json) · [Initial forecast](../heldout-carriers-20261119/prediction.json)
 
-## Какие зависимости закрылись
+## Which Dependencies Closed
 
-| Проверяемый случай | Тела | Байты | Решающая проверка |
+| Verified case | Bodies | Bytes | Decisive check |
 | --- | ---: | ---: | --- |
-| Реестр стыковки Controls | 2 | 438 | Один адрес в проверке nil, записи результата конструктора и чтении получателя вызова TList.IndexOf. Удаление отдельной привязки QualifyingSites возвращает отказ GetDockSiteAtPos. |
-| Получение объекта по HWND | 2 | 311 | Результат RegisterWindowMessageA сохраняется в ячейку. ObjectFromHWnd использует её в SendMessageA, DefaultHandler сравнивает то же сообщение. |
-| Два диалоговых хука | 2 | 234 | Значение Self, записанное TaskModalDialog, определяет получателя в обоих обработчиках. Подстановка другой известной 32-битной переменной Dialogs.HelpMsg отклонена в обоих случаях. |
-| Использование и освобождение хука меню | 2 | 198 | Сходятся результат установки, аргумент освобождения и запись после освобождения. Для ReleaseToolMenuHooks доказаны также ячейки состояния. |
-| Поиск окна через callback | 2 | 155 | Проверены аргумент EnumThreadWindows, записи результата в callback и чтения в FindTopMostWindow. |
-| Большой обработчик меню | 1 | 724 | Проверены 26 пар адресов, включая три удерживаемых вызова. У прежнего планировщика оставалось 11 открытых пар. |
+| Controls dock registry | 2 | 438 | Same address in `nil` check, constructor result store, and `TList.IndexOf` receiver load. Dropping the separate `QualifyingSites` binding re-triggers failure on `GetDockSiteAtPos`. |
+| Object lookup by HWND | 2 | 311 | `RegisterWindowMessageA` result stored to slot; `ObjectFromHWnd` passes it to `SendMessageA`, and `DefaultHandler` compares the same message. |
+| Two dialog hooks | 2 | 234 | `Self` stored by `TaskModalDialog` identifies the receiver in both handlers. Substituting another known 32-bit variable (`Dialogs.HelpMsg`) is rejected in both cases. |
+| Menu hook use and release | 2 | 198 | Install return value, release argument, and post-release clear converge; state slots are also proven for `ReleaseToolMenuHooks`. |
+| Window lookup via callback | 2 | 155 | `EnumThreadWindows` argument, callback result writes, and `FindTopMostWindow` reads are verified. |
+| Large menu handler | 1 | 724 | 26 address pairs verified, including three retained calls. The legacy planner left 11 open pairs. |
 
-Для большого обработчика отдельно выполнена последовательная перепроверка. После каждого отказа добавлялось одно независимо полученное свидетельство для указанного операнда. Понадобились 11 отказов и 12-я, успешная проба. При подготовке всех привязок заранее тот же полный proof получен одной пробой. Это контроль двух стратегий на готовом архиве. Он не устанавливает число попыток автора исторической партии. [Все операнды, отказы и отрицательные контроли](diagnostics.json)
+For the large handler, sequential re-verification added one independently obtained witness for the reported operand after each rejection: 11 rejections were followed by the 12th passing trial. Preparing all bindings upfront produced the same full proof in one trial—a comparison of two archive-replay strategies, not a measurement of the historical author's iteration count. [All operands, rejections, and negative controls](diagnostics.json)
 
-Семь семейств, названных в задании, использованы при разработке. Остальные 33 оценивались отдельно. Часть подключённых исторических проверок писалась для конкретных процедур. Для проверки переносимости общего правила отдельно оставили только прежние привязки и правило «nil → конструктор → запись в ту же ячейку». Тот же код подтвердил Controls.RegisterDockSite и оба 32-байтовых аксессора Graphics. Для каждого из трёх тел соседний адрес вернул отказ. [Контроль переноса без специальных правил для Graphics](transfer-results.json)
+Seven families named in the task guided development; the remaining 33 were evaluated separately. Some historical checks were procedure-specific. To test generality, only prior bindings and the rule "`nil` → constructor → store to same slot" were kept: the same code confirmed `Controls.RegisterDockSite` and both 32-byte `Graphics` accessors, while a neighboring address failed on all three. [Transfer control without Graphics-specific rules](transfer-results.json)
 
-## Как выбирается следующая партия
+## How the Next Batch Is Selected
 
-В рейтинге сначала учитываются байты, для которых уже найдены все свидетельства. Второй критерий — сколько байтов откроет одна оставшаяся привязка с наибольшим числом байтов у потребителей. При равенстве сохраняется старый ранг. Для режима двух семейств второй кандидат берётся по тому же рейтингу при наличии общего исторически нерешённого операнда доступа к данным. Из 780 возможных сочетаний этому условию отвечают шесть, все в ComCtrls. Каждое семейство обрабатывается только один раз за проход полной очереди.
+Ranking prioritizes bytes whose evidence is already complete, then the maximum bytes unlocked by a single remaining binding (breaking ties by previous rank). In two-family mode, a second family is chosen by the same ranking if it shares a historically unresolved data-access operand: 6 of 780 pairs qualify, all in `ComCtrls`. Each family is processed once per full-queue pass.
 
-В сравнении рейтингов предварительная проверка общей очереди входит в таймер. Доказанная пара переиспользуется только на тех же образах и только для запросивших её тел. Контрольные режимы сравнивают исторический порядок, сортировку по размеру и предложенный рейтинг при одной и той же предварительной проверке. Дополнительный контроль делит выбранные пары на одиночные решения с сохранением порядка функций.
+In ranking benchmarks, shared queue pre-checking is inside the timer. A proven pair is reused only on the same images and only for bodies that request it. Control modes compare historical order, size sorting, and the proposed ranking under identical pre-checking; an extra control splits chosen pairs into single decisions while preserving function order.
 
-В подробном тесте каждой из шести связей обе стороны получают одинаковые семьи в одинаковом порядке. Таймер включает подготовку одного носителя на пару в обоих режимах. В одиночном режиме планировщик вызывается по очереди для каждого семейства. В парном он вызывается на обоих сразу. Одна и та же функция может участвовать в нескольких независимых сравнениях. Полная очередь и сравнения отдельных пар имеют разные знаменатели.
+In detailed tests of each of the six links, both modes receive identical families in identical order, including one carrier setup per pair. Single mode runs the planner per family sequentially; paired mode invokes it on both together. One function may appear across multiple independent pair tests; full-queue and per-pair comparisons have different denominators.
 
-## Результат на очереди из 49 тел
+## Results on the 49-Body Queue
 
-Медианы трёх проходов с чередованием режимов. Таймер начинается до открытия прогноза и носителя. Время до приёмки считается от этого же момента. Скорость рассчитана по всей длительности прохода. Контроли с подменами и последующая сверка с историческими proofs измерены отдельно.
+Medians across three alternating passes. The timer starts before opening the forecast and carrier; time-to-acceptance uses the same origin, and throughput uses full pass duration. Tampering controls and archive proof comparisons are timed separately.
 
-| Режим | Пробы | Тела / байты | До первого / последнего совпадения, с | Весь проход, с | Архивные байты/ч |
+| Mode | Trials | Bodies / bytes | To first / last match, s | Full pass, s | Archive bytes/h |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Прежние правила, старый порядок | 49 | 4 / 315 | 3,33 / 5,30 | 6,44 | 176 091 |
-| Расширенные правила локально на семействе, старый порядок | 49 | 25 / 2 881 | 2,75 / 6,43 | 6,46 | 1 606 219 |
-| Общие свидетельства и рейтинг, по одному | 49 | 27 / 2 910 | 4,96 / 5,81 | 6,38 | 1 641 152 |
-| Общие свидетельства и рейтинг, до двух связанных | 49 | 27 / 2 910 | 4,88 / 5,73 | 6,31 | 1 661 380 |
-| По одному, в точном порядке парного режима | 49 | 27 / 2 910 | 4,92 / 5,76 | 6,34 | 1 651 519 |
-| Строгая проба только для «готово», по одному | 27 | 27 / 2 910 | 5,06 / 5,91 | 5,91 | 1 771 243 |
-| Строгая проба только для «готово», до двух | 27 | 27 / 2 910 | 5,14 / 6,01 | 6,01 | 1 742 734 |
+| Legacy rules, old order | 49 | 4 / 315 | 3.33 / 5.30 | 6.44 | 176 091 |
+| Extended rules locally per family, old order | 49 | 25 / 2 881 | 2.75 / 6.43 | 6.46 | 1 606 219 |
+| Shared evidence + ranking, one at a time | 49 | 27 / 2 910 | 4.96 / 5.81 | 6.38 | 1 641 152 |
+| Shared evidence + ranking, up to two linked | 49 | 27 / 2 910 | 4.88 / 5.73 | 6.31 | 1 661 380 |
+| One at a time, in exact paired-mode order | 49 | 27 / 2 910 | 4.92 / 5.76 | 6.34 | 1 651 519 |
+| Strict trial only when "ready", one at a time | 27 | 27 / 2 910 | 5.06 / 5.91 | 5.91 | 1 771 243 |
+| Strict trial only when "ready", up to two | 27 | 27 / 2 910 | 5.14 / 6.01 | 6.01 | 1 742 734 |
 
-Общая подготовка дала второму семейству Forms доказанный адрес WakeMainThread. Это добавило HookSynchronizeWakeup и UnhookSynchronizeWakeup, всего 29 байт. Все 27 полных proofs совпали с историческими. На семи семействах разработки приняты 12 из 12 тел, на остальных — 15 из 37 кандидатов, среди которых 26 позднее были приняты. Ложных «готово» во всей очереди — 0. Все 44 подмены привязок у прошедших тел и отдельное удаление QualifyingSites дали ожидаемый отказ. [Сводка и оценки вне семейств разработки](summary.json) · [Таймеры каждого тела](samples.json) · [Фактический запуск только готовых](selective.json)
+Shared preparation gave the second `Forms` family a proven `WakeMainThread` address, adding `HookSynchronizeWakeup` and `UnhookSynchronizeWakeup` (29 bytes). All 27 full proofs matched history: 12/12 on the seven dev families and 15/37 on the rest (26 of which were later accepted), with zero false "ready" flags across the entire queue. All 44 binding-tamper controls on passing bodies plus removing `QualifyingSites` failed as expected. [Summary and non-dev metrics](summary.json) · [Per-body timers](samples.json) · [Selective ready-only runs](selective.json)
 
-| Порядок при общей подготовке | Первые 3 семейства | Первые 5 | Первые 10 |
+| Order under shared preparation | First 3 families | First 5 | First 10 |
 | --- | ---: | ---: | ---: |
-| Исторический | 479 байт | 557 байт | 854 байта |
-| По размеру кандидатов | 1 162 байта | 1 162 байта | 1 965 байтов |
-| По готовым байтам и последней привязке, по одному | 1 473 байта | 1 965 байтов | 2 536 байтов |
-| Тот же рейтинг, до двух связанных | 1 420 байтов | 1 965 байтов | 2 536 байтов |
+| Historical | 479 bytes | 557 bytes | 854 bytes |
+| By candidate size | 1 162 bytes | 1 162 bytes | 1 965 bytes |
+| By ready bytes and last binding, single | 1 473 bytes | 1 965 bytes | 2 536 bytes |
+| Same ranking, up to two linked | 1 420 bytes | 1 965 bytes | 2 536 bytes |
 
-При счёте по **решениям** парный режим дал 1 731, 2 195 и 2 648 байт за 3, 5 и 10 решений. По всей очереди он сформировал две пары и 36 одиночных решений. При одинаковом бюджете в 6 секунд оба рейтинговых режима дали медиану 2 910 байт, сортировка по размеру — 2 301, исторический порядок с общей подготовкой — 854. Первая приёмка с общей подготовкой наступала позже, чем при локальной подготовке одного семейства. Разброс трёх повторов сопоставим с разницей в скорости одиночного и парного режимов.
+Counted by **decisions**, paired mode yielded 1,731 / 2,195 / 2,648 bytes in 3 / 5 / 10 decisions (forming 2 pairs and 36 single decisions across the queue). Within a 6-second budget, both ranked modes hit median 2,910 bytes versus 2,301 for size sorting and 854 for historical order with shared prep. First acceptance occurred later with shared prep than with per-family local prep; repeat variance is comparable to the speed gap between single and paired modes.
 
-## Сколько дают две действительно связанные семьи
+## Gain from Two Truly Linked Families
 
-Каждая из шести связей измерена трижды в трёх режимах. В каждом независимом сценарии оба режима используют один носитель. Сумма 3 984 байта включает повторяющиеся тела из пересекающихся сценариев. Скорость получена по сумме секунд шести сценариев, время до первого и последнего совпадений — по медиане внутри пары. [Все 54 замера и полные хеши proofs](related-results.json)
+Each of the six links ran three times across three modes sharing one carrier per scenario. The 3,984-byte total includes bodies shared across overlapping scenarios; throughput divides by the 6-scenario time sum, while first/last match times are per-pair medians. [All 54 runs and full proof hashes](related-results.json)
 
-| Режим | Пробы на 6 сценариев | До первого / последнего совпадения в паре, с | Суммарно, с | Архивные байты/ч |
+| Mode | Trials across 6 scenarios | First / last match in pair, s | Total, s | Archive bytes/h |
 | --- | ---: | ---: | ---: | ---: |
-| Прежняя проба, затем целевой повтор с новыми свидетельствами | 26 | 2,92 / 3,41 | 20,32 | 705 872 |
-| Новые свидетельства, семейства по одному | 14 | 2,78 / 3,09 | 18,29 | 784 270 |
-| Новые свидетельства, два семейства вместе | 14 | 2,99 / 3,02 | 18,26 | 785 387 |
+| Legacy trial, then targeted repeat with new evidence | 26 | 2.92 / 3.41 | 20.32 | 705 872 |
+| New evidence, families one by one | 14 | 2.78 / 3.09 | 18.29 | 784 270 |
+| New evidence, two families together | 14 | 2.99 / 3.02 | 18.26 | 785 387 |
 
-Подготовка свидетельств до пробы устранила 12 из 26 запусков при одинаковых proofs. Группировка добавила около 0,14% к скорости на этих шести сравнениях. Самый заметный локальный выигрыш дал совместный разбор InitToolMenuHooks и ToolMenuGetMsgHook, ранги 26 и 39, с 3,20 до 2,94 с. В парах 10/39 и 24/29 медиана оказалась лучше при последовательной работе. В архивном выборе разумно начинать с наиболее готового семейства и присоединять второе при доказанной общей зависимости.
+Pre-trial evidence preparation eliminated 12 of 26 trials with identical proofs. Pairing added ~0.14% throughput across these six comparisons; the largest local gain was joint analysis of `InitToolMenuHooks` and `ToolMenuGetMsgHook` (ranks 26 and 39, `3.20 → 2.94 s`), while sequential execution beat pairing on pairs 10/39 and 24/29. In archive selection, it is reasonable to start with the most ready family and attach a second when a shared dependency is proven.
 
-На всей отложенной выборке осталось 11 из 38 позднее принятых тел, 883 байта. Наибольшие оставшиеся потребители — Dialogs.TFindDialog.MessageHook (222 байта) и Controls.TControl.BeginDrag (194 байта). Приёмка на новом исходном коде и полная сборка в этот замер не входили.
+Across the entire held-out set, 11 of 38 later-accepted bodies (883 bytes) remained, led by `Dialogs.TFindDialog.MessageHook` (222 bytes) and `Controls.TControl.BeginDrag` (194 bytes). New-source acceptance and full EXE builds were excluded from these timings.
 
-## Воспроизведение
+## Reproduction
 
-Из корня репозитория с Python из `.local/recovery-venv` выполните команды из каталога этого эксперимента. Нужны исходный прогноз, сохранённый носитель `.local/paired19/12` и архивные Git-объекты.
+From the repository root using Python in `.local/recovery-venv` (requires the initial forecast, saved carrier `.local/paired19/12`, and archive Git objects):
 
 ```powershell
 $py = '.local/recovery-venv/Scripts/python.exe'
@@ -78,4 +78,4 @@ $exp = 'decomp/experiments/linked-family-replay-20261119'
 & $py "$exp/related.py"
 ```
 
-Для штатной команды `tools/recovery.py prepare-bindings` доступен флаг `--family-evidence`. В поле `family_priority` выводятся готовые байты и потребители, у которых осталась ровно одна привязка. Добавление `--verify` выполнит строгую проверку выбранных тел на сохранённом носителе.
+Standard `tools/recovery.py prepare-bindings` supports `--family-evidence`, reporting ready bytes and single-missing-binding consumers under `family_priority`; adding `--verify` runs strict verification of selected bodies on the saved carrier.

@@ -167,4 +167,4 @@ python decomp/toolchain/c3/delta_exe_build.py `
 | [`decomp/toolchain/c3/data_layers.py`](../decomp/toolchain/c3/data_layers.py) | Merge-free declarative data-layer schema, PE reloc checker & `b ^ 0xFF` replay engine |
 | [`decomp/experiments/semantic-coverage-map/`](../decomp/experiments/semantic-coverage-map/README.md) | Interactive HTML/SVG semantic byte-coverage map |
 | [`docs/recovery-progress-history/`](recovery-progress-history/README.md) | Daily Act 1 recovery CSV & SVG progress history |
-| [`docs/RECOVERY_HISTORY.md`](RECOVERY_HISTORY.md) | Complete chronological log of Act 1 milestones |
+| [`archive/act1-history/PROGRESS.md`](../archive/act1-history/PROGRESS.md) | Complete chronological log of Act 1 milestones |

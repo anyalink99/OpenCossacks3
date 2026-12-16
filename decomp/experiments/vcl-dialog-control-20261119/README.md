@@ -1,9 +1,9 @@
-# Диалоги, поток колонок и состояние окон VCL
+# VCL Dialogs, Column Streaming, and Control Visibility State
 
-Из Pascal установлены `TOpenDialog.Execute`, `TSaveDialog.Execute`, `InitGlobals`, `WriteCols` и `TWinControl.UpdateControlState`. Свежий Delphi MAP, полный CFG и relocation replay подтверждают 446 уникальных байтов, включая семь байтов обработчика очистки вне исторического индекса. [Границы](forecast.json) · [Доказательства](proof.json)
+`TOpenDialog.Execute`, `TSaveDialog.Execute`, `InitGlobals`, `WriteCols`, and `TWinControl.UpdateControlState` are installed from Pascal. Fresh Delphi MAP, full CFG, and relocation replay confirm 446 unique bytes, including seven cleanup-handler bytes outside the historical index. [Bounds](forecast.json) · [Proofs](proof.json)
 
-Диалоги передают в `DoExecute` соответствующий Win32 callback. Регистрация сообщений и оконного atom опирается на проверенные C-строки и ячейки Delphi. `WriteCols` проверяет состояние списка, записывает коллекцию в поток, освобождает writer и возвращает позицию потока к началу в `finally`.
+The dialogs pass the corresponding Win32 callback to `DoExecute`. Message and window-atom registration rely on verified C strings and Delphi cells. `WriteCols` checks list state, writes the collection to a stream, frees the writer, and rewinds the stream position in `finally`.
 
-`UpdateControlState` проверяет видимость предков перед вызовом `UpdateShowing`. Привязка к `UpdateShowing` охватывает полное тело с обработчиком, который возвращает состояние видимости и повторно выбрасывает исключение. Установка самого `UpdateShowing` отложена до проверки этого профиля сборщиком. Вклад этой зависимости в счётчик равен нулю.
+`UpdateControlState` checks ancestor visibility before calling `UpdateShowing`. The `UpdateShowing` binding covers the full body including the handler that restores visibility state and re-raises the exception. Installing `UpdateShowing` itself is deferred until the builder supports that profile; this dependency contributes zero bytes to the counter.
 
-После правок соберите [полный EXE](../../recovered/README.md). Проверьте отмену и выбор файла в обоих диалогах, сериализацию колонок и переходы видимости дочернего окна. Проверка редактирования и исполнения ожидается.
+After editing, build the [full EXE](../../recovered/README.md). Test cancellation and file selection in both dialogs, column serialization, and child window visibility transitions. Source-edit and execution verification remain pending.

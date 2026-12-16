@@ -1,7 +1,7 @@
-# Таблицы ресурсов SysUtils
+# SysUtils Resource Tables
 
-Две таблицы, которые Delphi 7 генерирует для инициализации SysUtils, занимают 720 байт. По адресу `00412CBC` находятся 29 назначений строк исключений и ошибок ввода-вывода. По адресу `00412DA8` находятся 40 назначений для резервных имён месяцев, дней недели и двух сообщений форматирования.
+Two tables emitted by Delphi 7 for `SysUtils` initialization occupy 720 bytes. Address `00412CBC` holds 29 destinations for exception and I/O error strings; address `00412DA8` holds 40 destinations for fallback month/weekday names and two formatting messages.
 
-Свежая компиляция воспроизводит оба загрузчика и полный код инициализации и финализации. Адреса назначения подтверждены финализатором и ранее принятыми `GetMonthDayNames` и `FormatError`. Ресурсные дескрипторы связываются по локализованным текстам и общему сдвигу. При поиске ячеек импорта исключаются сами массивы. Смешанная сборка восстанавливает все 720 подменённых байт и сверяет весь затронутый сборочный блок.
+Fresh compilation reproduces both loaders and the full initialization and finalization code. Destination addresses are confirmed by the finalizer and previously accepted `GetMonthDayNames` and `FormatError`. Resource descriptors are linked by localized texts and shared shift. Import-slot search excludes the destination arrays themselves. The mixed build restores all 720 tampered bytes and checks the entire affected build block.
 
-[Проверка](verify.py) использует исходный SysUtils Delphi 7 и сохранённые доказательства адресных привязок. Полная сборка и запуск в игре остаются на этапе интеграции.
+[Verification](verify.py) uses original Delphi 7 `SysUtils` and archived address-binding proofs. Full build and game launch remain for integration.

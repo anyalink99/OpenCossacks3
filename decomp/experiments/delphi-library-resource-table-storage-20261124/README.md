@@ -1,21 +1,21 @@
-# Таблицы загрузки ресурсов Delphi
+# Delphi Resource Loader Tables
 
-Обычная mixed-сборка собирает таблицы из объявлений Pascal и проверенных адресов их элементов. В каждом блоке NASM первая величина — число элементов. За ней следуют пары адресов: куда загрузчик запишет строку и откуда он получит ресурс.
+The standard mixed build assembles tables from Pascal declarations and verified element addresses. In each NASM block, the first field is the element count, followed by address pairs: destination where the loader writes the string, and source from which it loads the resource.
 
-| Модуль | Объявление | Адрес таблицы | Элементы | Байты |
+| Unit | Declaration | Table address | Entries | Bytes |
 | --- | --- | --- | ---: | ---: |
 | ExtCtrls | `ColorToPretyName` | `00445DE8` | 47 | 380 |
 | Menus | `MenuKeyCaps` | `00485FE4` | 18 | 148 |
 | IdComponent | `IdStati` | `005B1370` | 9 | 76 |
 
-Итого 604 уникальных байта. Начальные ячейки массивов, ресурсы Windows и код обработчиков учитываются отдельно.
+Total 604 unique bytes. Initial array slots, Windows resources, and handler code are accounted for separately.
 
-[Генератор](resource_tables.py) компилирует три исходных DLL Delphi 7. Для каждого модуля он берёт имя и порядок элементов из Pascal, привязывает массив к символу MAP и проверяет два вызова жизненного цикла по их полным принятым доказательствам. Для независимого разрешения адресов все три исходные таблицы в копии EXE инвертируются до поиска. Тексты ресурсов и взаимное расположение их дескрипторов задают единственное соответствие всей декларации. Для Menus и Indy отдельно проверяется единственная перемещаемая ячейка импорта каждого ресурса. ExtCtrls использует прямой адрес дескриптора.
+[Generator](resource_tables.py) compiles three source Delphi 7 DLLs. For each unit, it takes element names and order from Pascal, binds the array to its MAP symbol, and checks both lifecycle calls against their full accepted proofs. To resolve addresses independently, all three original tables are inverted in an EXE copy prior to lookup. Resource texts and relative descriptor positions determine a unique match for the entire declaration. For `Menus` and `Indy`, the single relocatable import slot of each resource is checked separately; `ExtCtrls` uses a direct descriptor address.
 
-[Проверка](verify.py) компилирует заново, воспроизводит CFG и байты шести процедур и проверяет право на интервалы. В отдельной копии `opaque.bin` инвертируются все 604 байта. Три исторических сборочных блока сохраняют инверсию, три блока с [генерируемыми декларациями](physical.py) восстанавливают эталон. Предыдущие файлы ASM остаются доступными по своим хешам. Проверка генератора сравнивает всю остальную часть каждого блока с его историческим исходником.
+[Verification](verify.py) recompiles fresh, replays CFG and bytes of all six procedures, and checks interval ownership. In an isolated copy of `opaque.bin`, all 604 bytes are inverted: the three legacy build blocks retain the inversion, while the three blocks with [generated declarations](physical.py) restore the reference. Prior ASM files remain accessible by hash. Generator verification compares the remainder of each block against its historical source.
 
 ```powershell
 python tools/recovery.py run --claim CLAIM --batch decomp/experiments/delphi-library-resource-table-storage-20261124/cases.json -- python decomp/experiments/validation-catalog-122/compiler_paths.py decomp/experiments/delphi-library-resource-table-storage-20261124/verify.py
 ```
 
-Для правки меняют исходные объявления ресурсов и порядок элементов в Pascal, затем повторяют компиляцию и обновляют доказанные привязки. Изменение числа элементов затрагивает фиксированные интервалы и требует новой проверки владения. [Полная сборка](../../recovered/README.md), проверка пользовательских изменений и выполнение в игре остаются за отдельной проверкой интеграции.
+To edit, change resource declarations and entry order in Pascal, then recompile and update proven bindings. Changing the entry count affects fixed intervals and requires new ownership verification. [Full build](../../recovered/README.md), custom edit verification, and in-game execution remain for separate integration testing.

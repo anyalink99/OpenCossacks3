@@ -1,7 +1,7 @@
-# Внеиндексные события, маски ввода и вспомогательные контролы
+# Off-Index Events, Input Masks, and Auxiliary Controls
 
-В локальную сборку включены 17 тел Delphi VCL, 1 801 уникальный байт вне фиксированного индекса. Партия охватывает изменение типа диалога, перемещение разделителя, системный цвет, события стыковки и подсказок, маску ввода и запрос OLE-интерфейса. [Перечень и границы](forecast.json)
+17 Delphi VCL bodies totaling 1,801 unique bytes outside the fixed index are installed into the local build. The batch covers dialog type changes, splitter movement, system colors, docking and hint events, input masks, and OLE interface queries. [Inventory and bounds](forecast.json)
 
-Каждое тело подтверждено VMT или DMT, строками Pascal в свежем MAP, полным CFG, ABI и replay. Существующие VCL-объекты сохраняют владение оконным состоянием, текстом и COM-интерфейсами. [Доказательства](proof.json)
+Each body is confirmed by VMT or DMT, Pascal lines in fresh MAP, full CFG, ABI, and replay. Existing VCL objects retain ownership of window state, text, and COM interfaces. [Proofs](proof.json)
 
-Для проверки правки соберите [полный EXE](../../recovered/README.md) из рабочей копии. В изолированном запуске проверяйте выбранное событие, например перемещение разделителя или ввод и вставку текста с маской. Проверки правки и GUI остаются открытыми.
+To test an edit, build the [full EXE](../../recovered/README.md) from a working copy. In an isolated run, test the targeted event such as splitter dragging or masked text input/paste. Source-edit and GUI checks remain pending.

@@ -1,12 +1,12 @@
 <svg font-family="Arial, sans-serif" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 446" width="960" height="446">
-  <title>Карта покрытия cossacks.exe</title>
-  <desc>Площадь — доля категории в EXE. Затемнение снизу — восстановленные байты (только этапы 3–5).</desc>
+  <title>cossacks.exe Coverage Map</title>
+  <desc>Area represents category share of the EXE. Bottom shading shows recovered bytes (stages 3–5 only).</desc>
   <rect x="0.0000" y="0.0000" width="960.0000" height="446.0000" fill="#ffffff" />
-  <text font-size="22" font-weight="bold" x="14.00" y="27.00" fill="#17202a">Восстановление исходников · карта покрытия EXE</text>
-  <text font-size="17" text-anchor="end" x="946.00" y="27.00" fill="#26384a">Восстановлено 100,00%</text>
-  <text font-size="16" x="14.00" y="53.00" fill="#334155">Площадь — доля категории в EXE. Затемнение снизу — восстановленные байты (только этапы 3–5).</text>
+  <text font-size="22" font-weight="bold" x="14.00" y="27.00" fill="#17202a">Source Recovery · EXE Coverage Map</text>
+  <text font-size="17" text-anchor="end" x="946.00" y="27.00" fill="#26384a">Recovered 100,00%</text>
+  <text font-size="16" x="14.00" y="53.00" fill="#334155">Area represents category share of the EXE. Bottom shading shows recovered bytes (stages 3–5 only).</text>
   <g>
-    <title>Data (32,16% EXE) · восстановлено 1807685 из 1807685 байт</title>
+    <title>Data (32,16% EXE) · recovered 1807685 of 1807685 bytes</title>
     <rect x="12.0000" y="68.0000" width="300.9996" height="365.0000" fill="#7963ad" />
     <rect opacity=".32" x="12.0000" y="68.0000" width="300.9996" height="365.0000" fill="#000000" />
     <rect stroke="#ffffff" stroke-width="1.5" x="12.0000" y="68.0000" width="300.9996" height="365.0000" fill="none" />
@@ -14,7 +14,7 @@
     <text font-size="14" paint-order="stroke" stroke="#293544" stroke-width="2" stroke-linejoin="round" x="18.00" y="108.00" fill="#ffffff">32,16%</text>
   </g>
   <g>
-    <title>Rendering, Models and Effects (14,86% EXE) · восстановлено 835557 из 835557 байт</title>
+    <title>Rendering, Models and Effects (14,86% EXE) · recovered 835557 of 835557 bytes</title>
     <rect x="312.9996" y="68.0000" width="139.1295" height="365.0000" fill="#386ea0" />
     <rect opacity=".32" x="312.9996" y="68.0000" width="139.1295" height="365.0000" fill="#000000" />
     <rect stroke="#ffffff" stroke-width="1.5" x="312.9996" y="68.0000" width="139.1295" height="365.0000" fill="none" />
@@ -22,7 +22,7 @@
     <text font-size="14" paint-order="stroke" stroke="#293544" stroke-width="2" stroke-linejoin="round" x="319.00" y="108.00" fill="#ffffff">14,86%</text>
   </g>
   <g>
-    <title>Delphi Libraries and Components (12,67% EXE) · восстановлено 712129 из 712129 байт</title>
+    <title>Delphi Libraries and Components (12,67% EXE) · recovered 712129 of 712129 bytes</title>
     <rect x="452.1290" y="68.0000" width="260.2330" height="166.3153" fill="#36639b" />
     <rect opacity=".32" x="452.1290" y="68.0000" width="260.2330" height="166.3153" fill="#000000" />
     <rect stroke="#ffffff" stroke-width="1.5" x="452.1290" y="68.0000" width="260.2330" height="166.3153" fill="none" />
@@ -30,7 +30,7 @@
     <text font-size="14" paint-order="stroke" stroke="#293544" stroke-width="2" stroke-linejoin="round" x="458.13" y="108.00" fill="#ffffff">12,67%</text>
   </g>
   <g>
-    <title>World, Terrain and Navigation (7,82% EXE) · восстановлено 439823 из 439823 байт</title>
+    <title>World, Terrain and Navigation (7,82% EXE) · recovered 439823 of 439823 bytes</title>
     <rect x="452.1290" y="234.3153" width="134.5394" height="198.6847" fill="#53823a" />
     <rect opacity=".32" x="452.1290" y="234.3153" width="134.5394" height="198.6847" fill="#000000" />
     <rect stroke="#ffffff" stroke-width="1.5" x="452.1290" y="234.3153" width="134.5394" height="198.6847" fill="none" />
@@ -38,7 +38,7 @@
     <text font-size="14" paint-order="stroke" stroke="#293544" stroke-width="2" stroke-linejoin="round" x="458.13" y="274.32" fill="#ffffff">7,82%</text>
   </g>
   <g>
-    <title>Engine API (7,31% EXE) · восстановлено 410905 из 410905 байт</title>
+    <title>Engine API (7,31% EXE) · recovered 410905 of 410905 bytes</title>
     <rect x="586.6685" y="234.3153" width="125.6936" height="198.6847" fill="#19796e" />
     <rect opacity=".32" x="586.6685" y="234.3153" width="125.6936" height="198.6847" fill="#000000" />
     <rect stroke="#ffffff" stroke-width="1.5" x="586.6685" y="234.3153" width="125.6936" height="198.6847" fill="none" />
@@ -46,7 +46,7 @@
     <text font-size="14" paint-order="stroke" stroke="#293544" stroke-width="2" stroke-linejoin="round" x="592.67" y="274.32" fill="#ffffff">7,31%</text>
   </g>
   <g>
-    <title>Game Logic and Groups (6,80% EXE) · восстановлено 382076 из 382076 байт</title>
+    <title>Game Logic and Groups (6,80% EXE) · recovered 382076 of 382076 bytes</title>
     <rect x="712.3620" y="68.0000" width="118.6864" height="195.6522" fill="#bc5b35" />
     <rect opacity=".32" x="712.3620" y="68.0000" width="118.6864" height="195.6522" fill="#000000" />
     <rect stroke="#ffffff" stroke-width="1.5" x="712.3620" y="68.0000" width="118.6864" height="195.6522" fill="none" />
@@ -54,7 +54,7 @@
     <text font-size="14" paint-order="stroke" stroke="#293544" stroke-width="2" stroke-linejoin="round" x="718.36" y="108.00" fill="#ffffff">6,80%</text>
   </g>
   <g>
-    <title>Game UI and Editors (3,59% EXE) · восстановлено 202024 из 202024 байт</title>
+    <title>Game UI and Editors (3,59% EXE) · recovered 202024 of 202024 bytes</title>
     <rect x="831.0485" y="68.0000" width="116.9515" height="104.9864" fill="#996639" />
     <rect opacity=".32" x="831.0485" y="68.0000" width="116.9515" height="104.9864" fill="#000000" />
     <rect stroke="#ffffff" stroke-width="1.5" x="831.0485" y="68.0000" width="116.9515" height="104.9864" fill="none" />
@@ -62,7 +62,7 @@
     <text font-size="14" paint-order="stroke" stroke="#293544" stroke-width="2" stroke-linejoin="round" x="837.05" y="108.00" fill="#ffffff">3,59%</text>
   </g>
   <g>
-    <title>Unknown Region (3,10% EXE) · восстановлено 174467 из 174467 байт</title>
+    <title>Unknown Region (3,10% EXE) · recovered 174467 of 174467 bytes</title>
     <rect x="831.0485" y="172.9864" width="116.9515" height="90.6658" fill="#6b7280" />
     <rect opacity=".32" x="831.0485" y="172.9864" width="116.9515" height="90.6658" fill="#000000" />
     <rect stroke="#ffffff" stroke-width="1.5" x="831.0485" y="172.9864" width="116.9515" height="90.6658" fill="none" />
@@ -70,7 +70,7 @@
     <text font-size="14" paint-order="stroke" stroke="#293544" stroke-width="2" stroke-linejoin="round" x="837.05" y="212.99" fill="#ffffff">3,10%</text>
   </g>
   <g>
-    <title>Serialization and Archives (3,06% EXE) · восстановлено 171731 из 171731 байт</title>
+    <title>Serialization and Archives (3,06% EXE) · recovered 171731 of 171731 bytes</title>
     <rect x="712.3620" y="263.6522" width="108.6990" height="96.0194" fill="#876942" />
     <rect opacity=".32" x="712.3620" y="263.6522" width="108.6990" height="96.0194" fill="#000000" />
     <rect stroke="#ffffff" stroke-width="1.5" x="712.3620" y="263.6522" width="108.6990" height="96.0194" fill="none" />
@@ -78,7 +78,7 @@
     <text font-size="14" paint-order="stroke" stroke="#293544" stroke-width="2" stroke-linejoin="round" x="718.36" y="303.65" fill="#ffffff">3,06%</text>
   </g>
   <g>
-    <title>Math and Containers (2,33% EXE) · восстановлено 131148 из 131148 байт</title>
+    <title>Math and Containers (2,33% EXE) · recovered 131148 of 131148 bytes</title>
     <rect x="712.3620" y="359.6716" width="108.6990" height="73.3284" fill="#576c94" />
     <rect opacity=".32" x="712.3620" y="359.6716" width="108.6990" height="73.3284" fill="#000000" />
     <rect stroke="#ffffff" stroke-width="1.5" x="712.3620" y="359.6716" width="108.6990" height="73.3284" fill="none" />
@@ -86,21 +86,21 @@
     <text font-size="14" paint-order="stroke" stroke="#293544" stroke-width="2" stroke-linejoin="round" x="718.36" y="399.67" fill="#ffffff">2,33%</text>
   </g>
   <g>
-    <title>Script Compiler and Runtime (1,70% EXE) · восстановлено 95345 из 95345 байт</title>
+    <title>Script Compiler and Runtime (1,70% EXE) · recovered 95345 of 95345 bytes</title>
     <rect x="821.0610" y="263.6522" width="73.2592" height="79.0992" fill="#436d77" />
     <rect opacity=".32" x="821.0610" y="263.6522" width="73.2592" height="79.0992" fill="#000000" />
     <rect stroke="#ffffff" stroke-width="1.5" x="821.0610" y="263.6522" width="73.2592" height="79.0992" fill="none" />
     <text font-size="11.78" paint-order="stroke" stroke="#293544" stroke-width="2" stroke-linejoin="round" x="827.06" y="307.32" fill="#ffffff">Compiler</text>
   </g>
   <g>
-    <title>Script Tools and Infrastructure (1,24% EXE) · восстановлено 69863 из 69863 байт</title>
+    <title>Script Tools and Infrastructure (1,24% EXE) · recovered 69863 of 69863 bytes</title>
     <rect x="894.3202" y="263.6522" width="53.6798" height="79.0992" fill="#497780" />
     <rect opacity=".32" x="894.3202" y="263.6522" width="53.6798" height="79.0992" fill="#000000" />
     <rect stroke="#ffffff" stroke-width="1.5" x="894.3202" y="263.6522" width="53.6798" height="79.0992" fill="none" />
     <text font-size="10.69" paint-order="stroke" stroke="#293544" stroke-width="2" stroke-linejoin="round" x="900.32" y="306.94" fill="#ffffff">Script</text>
   </g>
   <g>
-    <title>Networking and Steam (1,12% EXE) · восстановлено 63025 из 63025 байт</title>
+    <title>Networking and Steam (1,12% EXE) · recovered 63025 of 63025 bytes</title>
     <rect x="821.0610" y="342.7513" width="71.7787" height="53.3646" fill="#456e84" />
     <rect opacity=".32" x="821.0610" y="342.7513" width="71.7787" height="53.3646" fill="#000000" />
     <rect stroke="#ffffff" stroke-width="1.5" x="821.0610" y="342.7513" width="71.7787" height="53.3646" fill="none" />
@@ -108,35 +108,35 @@
     <text font-size="14" paint-order="stroke" stroke="#293544" stroke-width="2" stroke-linejoin="round" x="827.06" y="382.75" fill="#ffffff">1,12%</text>
   </g>
   <g>
-    <title>Camera and Camera Tracks (0,77% EXE) · восстановлено 43561 из 43561 байт</title>
+    <title>Camera and Camera Tracks (0,77% EXE) · recovered 43561 of 43561 bytes</title>
     <rect x="821.0610" y="396.1160" width="71.7787" height="36.8840" fill="#56759a" />
     <rect opacity=".32" x="821.0610" y="396.1160" width="71.7787" height="36.8840" fill="#000000" />
     <rect stroke="#ffffff" stroke-width="1.5" x="821.0610" y="396.1160" width="71.7787" height="36.8840" fill="none" />
     <text font-size="12" paint-order="stroke" stroke="#293544" stroke-width="2" stroke-linejoin="round" x="827.06" y="412.12" fill="#ffffff">Camera</text>
   </g>
   <g>
-    <title>Audio (0,75% EXE) · восстановлено 41896 из 41896 байт</title>
+    <title>Audio (0,75% EXE) · recovered 41896 of 41896 bytes</title>
     <rect x="892.8397" y="342.7513" width="55.1603" height="46.1617" fill="#93537a" />
     <rect opacity=".32" x="892.8397" y="342.7513" width="55.1603" height="46.1617" fill="#000000" />
     <rect stroke="#ffffff" stroke-width="1.5" x="892.8397" y="342.7513" width="55.1603" height="46.1617" fill="none" />
     <text font-size="12" paint-order="stroke" stroke="#293544" stroke-width="2" stroke-linejoin="round" x="898.84" y="358.75" fill="#ffffff">Audio</text>
   </g>
   <g>
-    <title>Castle Generation and Presets (0,55% EXE) · восстановлено 30671 из 30671 байт</title>
+    <title>Castle Generation and Presets (0,55% EXE) · recovered 30671 of 30671 bytes</title>
     <rect x="892.8397" y="388.9130" width="55.1603" height="33.7938" fill="#a96b2a" />
     <rect opacity=".32" x="892.8397" y="388.9130" width="55.1603" height="33.7938" fill="#000000" />
     <rect stroke="#ffffff" stroke-width="1.5" x="892.8397" y="388.9130" width="55.1603" height="33.7938" fill="none" />
     <text font-size="10.27" paint-order="stroke" stroke="#293544" stroke-width="2" stroke-linejoin="round" x="897.06" y="409.40" fill="#ffffff">Castles</text>
   </g>
   <g>
-    <title>AI Regions (0,16% EXE) · восстановлено 9032 из 9032 байт</title>
+    <title>AI Regions (0,16% EXE) · recovered 9032 of 9032 bytes</title>
     <rect x="892.8397" y="422.7068" width="53.3299" height="10.2932" fill="#995778" />
     <rect opacity=".32" x="892.8397" y="422.7068" width="53.3299" height="10.2932" fill="#000000" />
     <rect stroke="#ffffff" stroke-width="1.5" x="892.8397" y="422.7068" width="53.3299" height="10.2932" fill="none" />
     <text font-size="6.56" paint-order="stroke" stroke="#293544" stroke-width="2" stroke-linejoin="round" x="894.13" y="430.15" fill="#ffffff">AI</text>
   </g>
   <g>
-    <title>PE Structures and Resources (0,01% EXE) · восстановлено 310 из 310 байт</title>
+    <title>PE Structures and Resources (0,01% EXE) · recovered 310 of 310 bytes</title>
     <rect x="946.1696" y="422.7068" width="1.8304" height="10.2932" fill="#8b654d" />
     <rect opacity=".32" x="946.1696" y="422.7068" width="1.8304" height="10.2932" fill="#000000" />
     <rect stroke="#ffffff" stroke-width="1.5" x="946.1696" y="422.7068" width="1.8304" height="10.2932" fill="none" />

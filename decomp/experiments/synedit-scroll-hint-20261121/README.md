@@ -1,16 +1,16 @@
-# Окно подсказки при прокрутке SynEdit
+# SynEdit Scroll Hint Window
 
-`GetScrollHint` создаёт окно при первом обращении через настраиваемый
-`Forms.HintWindowClass` с владельцем `Forms.Application`. При следующих
-обращениях возвращается сохранённый указатель. Тело занимает 40 байт,
-из них 0 вне исторического индекса.
+`GetScrollHint` creates the window on first use via the configurable
+`Forms.HintWindowClass` owned by `Forms.Application`. Subsequent calls
+return the cached pointer. The body occupies 40 bytes,
+of which 0 lie outside the historical index.
 
-Свежий MAP и сверка принятых соседей устанавливают владельца. Proof проверяет
-двойное косвенное обращение к параметрам VCL, начальные значения, слот
-виртуального конструктора, полный CFG и исходные байты. Владение окном и
-время жизни приложения сохраняет VCL.
+Fresh MAP and cross-checking accepted neighbors establish the owner. The proof checks
+double-indirect access to VCL parameters, initial values, the virtual
+constructor slot, full CFG, and original bytes. Window ownership and
+application lifetime remain with VCL.
 
-Из корня запустите `python decomp/experiments/synedit-scroll-hint-20261121/verify.py`.
-[Proof](proof.json) хранит адреса и ABI. Стадии редактирования и поведения
-в игре ещё предстоят. Путь к EXE описан в
+From the repository root, run `python decomp/experiments/synedit-scroll-hint-20261121/verify.py`.
+[Proof](proof.json) stores addresses and ABI. Source-edit and in-game behavior
+stages remain pending. The path to the EXE is described in
 [CONTRIBUTING.md](../../../CONTRIBUTING.md).

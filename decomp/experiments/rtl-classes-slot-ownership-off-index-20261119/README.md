@@ -1,7 +1,7 @@
-# Виртуальные методы Classes
+# Virtual Methods of Classes
 
-В сборку включены два тела Delphi на 249 уникальных байтов вне фиксированного индекса. `TStrings.IndexOfName` ищет имя строки. `TInterfacedPersistent.QueryInterface` разрешает запрос интерфейса с доступом к владельцу через существующий ABI. [Границы](forecast.json)
+Added two Delphi bodies totaling 249 unique bytes outside the fixed index. `TStrings.IndexOfName` searches for a name entry. `TInterfacedPersistent.QueryInterface` resolves interface queries with owner lookup over the existing ABI. [Boundaries](forecast.json)
 
-Свежие Pascal и MAP, независимо установленные слоты VMT, ABI, полный CFG и побайтовый replay подтверждены. VMT и внешние адресные привязки остаются частью нативной границы. [Доказательства](proof.json)
+Fresh Pascal and MAP, independently established VMT slots, ABI, full CFG, and byte-exact replay are confirmed. VMTs and external address bindings remain part of the native boundary. [Proofs](proof.json)
 
-После изменения поиска проверьте совпадающее имя, отсутствие совпадений и пустой список. После правки запроса интерфейсов проверьте доступность интерфейса у объекта и владельца. Эти проверки правки на [полном EXE](../../recovered/README.md) остаются открытыми.
+After editing lookup, test matching name, no match, and empty list. After editing `QueryInterface`, test interface availability on both the object and its owner. These edit checks on the [full EXE](../../recovered/README.md) remain open.

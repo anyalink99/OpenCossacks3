@@ -1,7 +1,7 @@
-# Таблицы Memo, видимость и выбор монитора VCL
+# VCL Memo Tables, Visibility, and Monitor Selection
 
-В локальную Pascal-сборку включены `TControl.Dragging`, `TCustomMemo.CreateParams`, вложенная `Forms.SetVisible` и `TScreen.MonitorFromPoint`. Четыре функции занимают 248 уникальных байтов. [Доказательство](proof.json) · [Отбор](forecast.json)
+`TControl.Dragging`, `TCustomMemo.CreateParams`, nested `Forms.SetVisible`, and `TScreen.MonitorFromPoint` are included in the local Pascal build. The four functions occupy 248 unique bytes. [Proof](proof.json) · [Selection](forecast.json)
 
-Для Memo проверены полные массивы выравнивания, прокрутки и переноса по исходным константам Win32. Видимость использует собственную булеву ячейку и два исходных слова флагов. Поиск монитора сохраняет исходный stub MultiMon, левую и правую координаты `TPoint` и значения перечисления. `Dragging` сравнивает `Self` с заимствованной ссылкой исходного состояния. Инициализация MultiMon, остальные оконные вызовы и хранилища остаются исходными.
+For Memo, full alignment, scrollbar, and word-wrap arrays are verified against original Win32 constants. Visibility uses its own boolean cell and two original flag words. Monitor lookup preserves the original MultiMon stub, left and right `TPoint` coordinates, and enum values. `Dragging` compares `Self` with a borrowed reference to original state. MultiMon initialization, other window calls, and storage remain native.
 
-Свежий `verify.py` через guarded run проверяет Delphi DLL/MAP, полный CFG, ABI и replay. Проверка правки требует рабочей копии [Pascal-проекта](../../recovered/README.md), полного EXE и сценариев Memo, видимости окна, выбора монитора и перетаскивания в собственном процессе. Эти сценарии пока ожидают проверки.
+A fresh `verify.py` via guarded run checks Delphi DLL/MAP, full CFG, ABI, and replay. Verifying an edit requires a working copy of the [Pascal project](../../recovered/README.md), a full EXE, and Memo, window visibility, monitor selection, and dragging scenarios in your own process. These scenarios remain pending.

@@ -1,18 +1,18 @@
-# Delphi Menus, Variants и виртуальные методы VCL
+# Delphi Menus, Variants, and VCL Virtual Methods
 
-Пакет устанавливает конструкторы и обновления меню, регистрацию
-справочного просмотра, отрисовку изображения, предварительный просмотр
-диалога, отключение серверного сокета и четыре процедуры Variants.
-Код окна и списка изображений сопоставлен по положительным слотам VMT и
-размерам экземпляров в обоих образах. Нативные метаданные сохраняют
-владение объектами. Обёртка Classes.Rect использует принятый Types.Rect.
+This batch installs menu constructors and updates, help-viewer
+registration, image drawing, dialog preview, server socket
+disconnect, and four `Variants` procedures.
+Window and image-list code is matched via positive VMT slots and
+instance sizes in both images. Native metadata retain object
+ownership. The `Classes.Rect` wrapper uses accepted `Types.Rect`.
 
-Редактируемый Delphi Variants отличается от закреплённого оригинала
-именем unit. Отдельное имя позволяет DCC32 оставить свои Variant
-операции в штатном DCU и собрать выбранные Pascal-тела. Слой сохраняет
-исходные адреса менеджера Variant и глобальные данные. Инициализация
-копии unit в основную сборку не подключается.
+Editable Delphi `Variants` differs from the pinned original only in
+unit name. A distinct unit name allows DCC32 to keep its own Variant
+operations in stock DCU while compiling the selected Pascal bodies.
+The layer preserves original Variant manager addresses and global data.
+Initialization of the copy unit is not wired into the main build.
 
-Из корня запустите `python decomp/experiments/delphi-menus-variants-and-visuals-20261121/verify.py`.
-Путь пробной правки описан в [руководстве сборки](../../recovered/README.md).
-Пробная правка и выполнение в игре ожидают проверки.
+From the root, run `python decomp/experiments/delphi-menus-variants-and-visuals-20261121/verify.py`.
+Test-edit workflow is described in the [build guide](../../recovered/README.md).
+Test edits and in-game execution await verification.

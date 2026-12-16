@@ -1,7 +1,7 @@
-# Строковые списки, файловые потоки и свойства Delphi Classes
+# Delphi Classes String Lists, File Streams, and Properties
 
-В [Classes.pas](../../recovered/pascal-fast-rtl-123/Classes.pas) подключены 17 тел, включая операции TStringList, загрузку и сохранение TStrings, проверку сигнатуры потока и методы сериализации компонента.
+17 bodies are enabled in [Classes.pas](../../recovered/pascal-fast-rtl-123/Classes.pas), including `TStringList` operations, `TStrings` load/save, stream signature checks, and component serialization methods.
 
-Проверка компилирует Pascal с MAP, закрывает полные CFG и повторяет релокации до совпадения машинных байтов. Для TStringItem проверены размер восемь байт, поле AnsiString и полный вызов системного финализатора. Перегрузки TStrings.Error, TFileStream.Create и TWriter.WriteInteger привязаны по телу и ABI. Сигнатура TPF0, диалоги ошибок и имя свойства Strings сверены с исходником и исходным образом.
+Verification compiles Pascal with MAP, closes full CFGs, and replays relocations to exact machine-byte equality. For `TStringItem`, the eight-byte size, `AnsiString` field, and full system finalizer call are verified. Overloads of `TStrings.Error`, `TFileStream.Create`, and `TWriter.WriteInteger` are bound by body and ABI. The `TPF0` signature, error dialogs, and `Strings` property name are reconciled against the source and original image.
 
-Полная сборка и порядок проверки правки описаны в [CONTRIBUTING.md](../../../CONTRIBUTING.md). Существующие данные, RTTI и внешние вызовы остаются у прежних владельцев. Проверки редактирования и поведения остаются pending.
+Full build and edit verification instructions are in [CONTRIBUTING.md](../../../CONTRIBUTING.md). Existing data, RTTI, and external calls remain with their prior owners. Edit and behavior checks remain pending.

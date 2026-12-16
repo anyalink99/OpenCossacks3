@@ -1,7 +1,7 @@
-# Синхронизация потоков и глобальные компоненты Delphi Classes
+# Delphi Classes Thread Synchronization and Global Components
 
-Из [Classes.pas](../../recovered/pascal-fast-rtl-123/Classes.pas) подключены семь тел. Они создают событие синхронизации, ожидают завершение потока, вызывают обработчик завершения и ведут список обратных вызовов для поиска глобальных компонентов.
+Seven bodies from [Classes.pas](../../recovered/pascal-fast-rtl-123/Classes.pas) are enabled. They create the synchronization event, wait for thread completion, invoke the termination handler, and maintain the callback list for global component lookups.
 
-Свежая сборка даёт Pascal и MAP. Проверка охватывает полный CFG, нативные интервалы и релокации до совпадения байтов. MainThreadID прослежен до GetCurrentThreadId, событие до CreateEventA, критическая секция до 32-битного определения Windows. Список компонентов сохраняет тип TList, а перегрузки ожидания и синхронизации подтверждены по ABI и телам.
+A fresh build produces Pascal and MAP. Verification covers full CFGs, native intervals, and relocations to byte equality. `MainThreadID` is traced to `GetCurrentThreadId`, the event to `CreateEventA`, and the critical section to the 32-bit Windows definition. The component list preserves the `TList` type, and wait/synchronization overloads are confirmed by ABI and bodies.
 
-Манифест подключает тела к полной сборке по [CONTRIBUTING.md](../../../CONTRIBUTING.md). Владельцы системных дескрипторов, списка и глобальных полей сохраняются. Тесты редактирования и поведения остаются pending.
+The manifest wires the bodies into the full build per [CONTRIBUTING.md](../../../CONTRIBUTING.md). Owners of system handles, the list, and global fields are preserved. Edit and behavior tests remain pending.

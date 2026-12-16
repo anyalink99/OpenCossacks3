@@ -1,7 +1,7 @@
-# Системная палитра и разреженный список VCL
+# VCL System Palette and Sparse List
 
-В сборку включены `Graphics.SystemPaletteOverride`, `TSparseList.Insert` и `TSparseList.Put`, всего 428 уникальных байтов. Владение телами подтверждено вызовами в ранее принятых CFG. Свежий MAP, полные CFG, ABI, relocation и побайтовый replay проверены. [Границы](forecast.json) · [Доказательства](proof.json)
+`Graphics.SystemPaletteOverride`, `TSparseList.Insert`, and `TSparseList.Put` are included in the build, totaling 428 unique bytes. Body ownership is confirmed by calls in previously accepted CFGs. Fresh MAP, full CFGs, ABI, relocations, and byte-for-byte replay are verified. [Bounds](forecast.json) · [Proof](proof.json)
 
-Адрес системной палитры подтверждён записью результата фабрики и полными 16 значениями исходной таблицы. Строковая перегрузка `TList.Error` подтверждена адресом возврата, типом `EListError` и вызовом RTL. Палитра и исключения сохраняют существующее владение.
+The system palette address is confirmed by writing the factory result and all 16 values of the original table. The string overload of `TList.Error` is confirmed by return address, type `EListError`, and RTL call. The palette and exceptions retain existing ownership.
 
-После правки соберите [полный EXE](../../recovered/README.md). Проверьте сценарий палитры на собственном устройстве и вставку, замену и выход за допустимые границы разреженного списка. Эти проверки редактирования остаются открытыми.
+After editing, build the [full EXE](../../recovered/README.md). Test the palette scenario on your own device and insertion, replacement, and out-of-bounds access on a sparse list. These edit checks remain pending.

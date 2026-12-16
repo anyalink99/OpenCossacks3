@@ -1,9 +1,10 @@
-# Измерение скорости восстановления
+# Measuring Recovery Speed
 
-Этот необязательный инструмент нужен для выбора улучшений процесса. Он не меняет
-recovery guard, proof checkers, исходники игры, ledger и критерии приёмки. Журнал,
-snapshot исходного ledger и отчёты держите в игнорируемом `.local/` своего checkout.
-Он не требует исторических pilot-build/behavior фаз для побайтно точной партии.
+This optional utility supports choosing process improvements. It does not alter
+the recovery guard, proof checkers, game sources, ledger, or acceptance criteria.
+Keep the journal, baseline ledger snapshot, and reports inside your checkout's
+gitignored `.local/`. It does not require historical pilot-build/behavior phases
+for a byte-exact batch.
 
 Review and current comparison contract: [measurement baseline review](BASELINE_REVIEW.md).
 The review changes only this optional measurement utility; source acceptance and
@@ -15,30 +16,30 @@ measures and archives the same guarded producer invocation without repeating it.
 `recovery.py investigate` separately records bounded evidence-inspection cases,
 their decisions and later review; it does not substitute for actual batch timing.
 
-## Что измеряется
+## What Is Measured
 
-Единица сравнения — **одна связная партия** от начала отбора до общего checkpoint.
-Время включает неудачные пробы, интеграцию и ожидание. Запускайте отдельный журнал
-для каждой партии, а не обнуляйте таймер после первого совпадения.
+The unit of comparison is **one coherent batch** from selection start to shared checkpoint.
+Time includes failed probes, integration, and waiting. Start a separate journal
+per batch rather than resetting the timer after the first match.
 
-| Уровень | Данные | Источник |
+| Level | Data | Source |
 | --- | --- | --- |
-| Кандидат | VA, семейство, источник Pascal, статус границ/ABI, исходы и причины отказов | `candidate`, `attempt` |
-| Этап | Отбор, владение, ABI, исходник, пробы, proof, интеграция, checkpoint, разбор | `mark`; промежутки свыше пяти минут без команды/отметки показаны отдельно |
-| Команда | Вид, время, exit code, cache hit/miss/none | `run` через существующий `recovery.py run --claim` |
-| Партия | Календарное время, новые уникальные полные и индексированные байты, тела | Snapshot и текущий `recovery/accepted.json` |
-| Самостоятельность | Закрытые/открытые native-зависимости, source-edit и уровни runtime | `dependency`, `readiness` с хешем evidence |
-| Ресурсы | Токены, CPU, пиковая память и API-стоимость, если измерены | `usage` с файлом исходного отчёта; отсутствие значения означает «не измерено» |
+| Candidate | VA, family, Pascal source, boundary/ABI status, outcomes, and refusal reasons | `candidate`, `attempt` |
+| Stage | Selection, ownership, ABI, source, probes, proof, integration, checkpoint, analysis | `mark`; gaps over five minutes without a command/mark are reported separately |
+| Command | Kind, duration, exit code, cache hit/miss/none | `run` via existing `recovery.py run --claim` |
+| Batch | Wall time, new unique full and indexed bytes, bodies | Snapshot and current `recovery/accepted.json` |
+| Independence | Closed/open native dependencies, source-edit and runtime levels | `dependency`, `readiness` with evidence hash |
+| Resources | Tokens, CPU, peak memory, and API cost when measured | `usage` with source report file; missing value means "not measured" |
 
-`match` — только результат пробы. Новый VA учитывается в числителе лишь при появлении
-в accepted ledger. Инструмент также показывает, сколько новых тел подключено к
-`recovered/project.json`; экспериментальный proof и установленное тело различаются.
-`finish --checkpoint` записывает **хеш переданного отчёта**, но не удостоверяет
-его успешность: читать сам guarded receipt всё равно обязательно.
+`match` is only a probe outcome. A new VA enters the numerator only once it appears
+in the accepted ledger. The tool also reports how many new bodies are wired into
+`recovered/project.json`; an experimental proof and an installed body are distinct.
+`finish --checkpoint` records the **hash of the supplied report**, but does not
+authenticate its success: reading the guarded receipt itself remains mandatory.
 
-## Запуск
+## Usage
 
-После штатных `sync` и shared claim, до отбора кандидатов:
+After standard `sync` and shared claim, before selecting candidates:
 
 ```powershell
 python decomp/experiments/recovery-measurement-20261117/recovery_measure.py --journal .local/measure-batch01.jsonl start --name batch01 --variant baseline --family camera --machine workstation-A --compiler-profile delphi7-pinned --workload camera-connected-family --workers 1 --execution-mode fresh --observation basic
@@ -47,8 +48,8 @@ python decomp/experiments/recovery-measurement-20261117/recovery_measure.py --jo
 python decomp/experiments/recovery-measurement-20261117/recovery_measure.py --journal .local/measure-batch01.jsonl mark --stage probe
 ```
 
-Для дорогой команды используйте `run`; он передаёт её штатному claim guard.
-Названия `--kind` описывают измерение и не заменяют проверку результата.
+For expensive commands use `run`, which forwards through the standard claim guard.
+`--kind` labels describe the measurement and do not replace result verification.
 
 ```powershell
 python decomp/experiments/recovery-measurement-20261117/recovery_measure.py --journal .local/measure-batch01.jsonl run --kind compile --claim CLAIM_UUID -- python PATH/build.py
@@ -57,17 +58,16 @@ python decomp/experiments/recovery-measurement-20261117/recovery_measure.py --jo
 python decomp/experiments/recovery-measurement-20261117/recovery_measure.py --journal .local/measure-batch01.jsonl report > .local/measure-batch01-report.json
 ```
 
-При работе дольше пяти минут без команды повторите `mark` для текущего этапа.
-`mark --stage ownership --va VA` дополнительно относит следующий интервал времени
-к одному кандидату; без VA время остаётся общим для семьи. Не распределяйте
-групповое время между VA задним числом.
-Паузы отмечайте `mark --stage pause`. Прерывание команды остаётся в отчёте как
-`interrupted_runs`; не выдавайте сохранившийся файл вывода за завершённый запуск.
-`--cache hit|miss` задаётся только по фактическому результату canonical cache,
-иначе оставьте `none`. Эти метки объявлены оператором, не аутентифицированы кэшем.
+When working longer than five minutes without a command, repeat `mark` for the current stage.
+`mark --stage ownership --va VA` additionally attributes the next time interval
+to a single candidate; without `--va`, time stays shared at the family level. Do not
+split group time across VAs retroactively.
+Record pauses with `mark --stage pause`. An interrupted command remains in the report as
+`interrupted_runs`; never present a partial output file as a completed run.
+Set `--cache hit|miss` only from the actual canonical cache outcome; otherwise
+leave `none`. These labels are operator-declared, not cache-authenticated.
 
-Для устранённой зависимости и достигнутой стадии укажите существующий файл
-доказательства:
+For a closed dependency or achieved readiness stage, pass an existing evidence file:
 
 ```powershell
 python decomp/experiments/recovery-measurement-20261117/recovery_measure.py --journal .local/measure-batch01.jsonl dependency --name camera-EPSILON2 --status closed --evidence decomp/recovered/SOURCE_DATA.md
@@ -76,42 +76,42 @@ python decomp/experiments/recovery-measurement-20261117/recovery_measure.py --jo
 python decomp/experiments/recovery-measurement-20261117/recovery_measure.py --journal .local/measure-batch01.jsonl usage --metric input-tokens --value 12000 --evidence .local/actual-agent-usage.json
 ```
 
-После фактической guarded validation итогового HEAD и проверки её receipt:
+After actual guarded validation of the final HEAD and inspection of its receipt:
 
 ```powershell
 python decomp/experiments/recovery-measurement-20261117/recovery_measure.py --journal .local/measure-batch01.jsonl finish --checkpoint PATH/guarded-receipt.json
 python decomp/experiments/recovery-measurement-20261117/recovery_measure.py --journal .local/measure-batch01.jsonl report > .local/measure-batch01-report.json
 ```
 
-Путь `PATH/guarded-receipt.json` здесь пример: возьмите действительный файл из
-текущего validation-маршрута. `finish` откажет при незавершённой команде, изменении
-старых ledger-интервалов или смене native image/index. Записи не редактируются;
-для исправления неверной человеческой метки добавьте новую запись того же вида.
-Число `12000` выше — только образец синтаксиса; используйте фактический счётчик
-из указанного evidence, не оценивайте токены по длине текста. Пиковую память
-отчёт берёт как максимум наблюдений, остальные ресурсы суммирует.
+`PATH/guarded-receipt.json` above is an example: supply a real file from the
+current validation route. `finish` rejects incomplete commands, altered historical
+ledger intervals, or changed native image/index. Entries are append-only; to correct
+an operator label, append a new entry of the same kind.
+`12000` above is syntax-only; use the real counter from the cited evidence rather
+than estimating tokens from text length. The report takes maximum peak memory across
+observations and sums all other resources.
 
-## Сравнение и решение
+## Comparison and Decision
 
 ```powershell
 python decomp/experiments/recovery-measurement-20261117/recovery_measure.py compare --report .local/measure-batch01-report.json --report .local/measure-batch02-report.json
 ```
 
-Сравнивайте партии одной категории: семейство, размер кандидатов, доступность
-исходника, зрелость ABI, машина, compiler/profile и правила proof. Запишите версию
-процесса в `--variant`; меняйте одно улучшение за раз. Для кэша допустим прямой
-тест на одинаковых закреплённых входах в отдельном owned snapshot. Для стратегии
-отбора кандидаты различаются, поэтому сравнение партий остаётся описательным.
+Compare batches within the same category: family, candidate size, source availability,
+ABI maturity, machine, compiler/profile, and proof rules. Record the process version
+in `--variant` and change one improvement at a time. For caching, a direct test on
+identical pinned inputs in a separate owned snapshot is valid. For selection strategies,
+candidates differ, so batch comparisons remain descriptive.
 
-Основной показатель сравнения — новые уникальные полные байты выбранных кандидатов,
-установленных к завершению партии, на час полного времени
-(`selected_installed_full_bytes_per_hour`). Общий прирост code ledger выводится
-отдельно: изменения вне выбранных VA не приписываются этой партии.
-Вместе с ним смотрите долю отобранных VA, дошедших до ledger, попытки и отсрочки,
-время по этапам и операциям, неучтённое время, установленные тела, закрытые
-зависимости и реально пройденные edit/runtime стадии. Нулевой прирост байтов при
-закрытии важной зависимости может быть полезным; рост байтов без готовности модуля
-не доказывает практическое улучшение. Одна партия не доказывает ускорение.
+The primary comparison metric is new unique full bytes of selected candidates
+installed by batch completion per hour of wall time
+(`selected_installed_full_bytes_per_hour`). Total code-ledger growth is reported
+separately so changes outside selected VAs are not credited to the batch.
+Alongside it, inspect the share of selected VAs reaching the ledger, attempts and
+deferrals, per-stage and per-operation time, unobserved time, installed bodies,
+closed dependencies, and actually passed edit/runtime stages. Zero byte gain while
+closing an important dependency can still be valuable; byte growth without module
+readiness does not prove practical improvement. A single batch does not prove speedup.
 
 ## Stable reports and compatible comparisons
 
@@ -146,12 +146,12 @@ Schema-1 journals remain readable, but their live final-ledger reports are not
 eligible for the new comparison. Do not fabricate missing historical metadata or
 rewrite old observations. Existing archived reports remain historical evidence.
 
-Решение о внедрении принимайте после нескольких сопоставимых партий и проверки,
-что обязательные Pascal/MAP/CFG/ABI/relocation/replay, ownership, ledger и полный
-EXE прошли без изменения строгости. Отчёт измерения сам ничего не принимает и
-не заменяет [CONTRIBUTING.md](../../../CONTRIBUTING.md) или [VALIDATION.md](../../../docs/VALIDATION.md).
+Make adoption decisions only after several comparable batches and confirming that
+mandatory Pascal/MAP/CFG/ABI/relocation/replay, ownership, ledger, and full EXE
+checks pass with unchanged strictness. A measurement report accepts nothing by itself
+and does not replace [CONTRIBUTING.md](../../../CONTRIBUTING.md) or [VALIDATION.md](../../../docs/VALIDATION.md).
 
-Фокусные тесты без native compiler и сети:
+Focused unit tests without native compiler or network:
 
 ```powershell
 python -m unittest decomp/experiments/recovery-measurement-20261117/test_recovery_measure.py -v

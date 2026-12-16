@@ -1,7 +1,7 @@
-# Методы TJPEGImage
+# TJPEGImage Methods
 
-В локальную сборку включены `Draw`, `GetWidth` и `ReadData`, всего 113 уникальных байтов Delphi Pascal. Методы обслуживают отрисовку, чтение ширины и загрузку из потока. Экземпляром и его изображением владеет существующий `TJPEGImage`, жизненный цикл переданного потока остаётся у вызывающего кода. IJG-кодек остаётся нативной зависимостью. [Доказательства и слоты](proof.json)
+`Draw`, `GetWidth`, and `ReadData` are included in the local build, totaling 113 unique bytes of Delphi Pascal. The methods handle drawing, reading width, and loading from a stream. The existing `TJPEGImage` owns the instance and its image; lifetime of the passed stream stays with the caller. The IJG codec remains a native dependency. [Proof and slots](proof.json)
 
-Свежая сборка привязала каждую реализацию к строкам Pascal через MAP. В обоих образах проверены имя класса, размер экземпляра, соответствующий релокируемый виртуальный слот, полный CFG, ABI и replay.
+A fresh build bound each implementation to Pascal lines via MAP. Class name, instance size, the corresponding relocatable virtual slot, full CFG, ABI, and replay were verified in both images.
 
-Для проверки правки соберите [полный EXE](../../recovered/README.md) из рабочей копии и используйте собственный небольшой JPEG-файл. Проверьте загрузку из потока, объявленную ширину и отрисовку в изолированном сценарии. Проверки правки и GUI остаются открытыми.
+To verify an edit, build the [full EXE](../../recovered/README.md) from the working copy and use your own small JPEG file. Test loading from a stream, reported width, and drawing in an isolated scenario. Edit and GUI checks remain pending.

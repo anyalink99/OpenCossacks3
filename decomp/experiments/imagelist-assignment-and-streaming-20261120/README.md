@@ -1,7 +1,7 @@
-# Присваивание, потоки и уведомления VCL ImgList
+# VCL ImgList Assignment, Streaming, and Notifications
 
-Из [ImgList.pas](../../recovered/pascal-fast-vcl-117/ImgList.pas) подключены семь тел. Они переносят свойства и изображения между списками, выбирают формат входного потока, сериализуют Bitmap и передают уведомления об изменении.
+Seven bodies from [ImgList.pas](../../recovered/pascal-fast-vcl-117/ImgList.pas) have been integrated. They copy properties and images between image lists, select the input stream format, serialize `Bitmap`, and dispatch change notifications.
 
-Свежая сборка Delphi 7 выдаёт код и MAP. Для каждого тела подтверждены владелец, полный CFG и точное воспроизведение с релокациями. Для присваивания и записи проверен VMT класса TCustomImageList. Для сериализации отдельно проверено имя свойства Bitmap.
+Fresh Delphi 7 compilation produces the code and MAP. Owner, full CFG, and exact replay with relocations are confirmed for each body. The `TCustomImageList` VMT is verified for assignment and writing, and the `Bitmap` property name is verified separately for serialization.
 
-Тела включены в полную сборку по [CONTRIBUTING.md](../../../CONTRIBUTING.md). Дескрипторы изображений и внешние функции перечисления и чтения форматов сохраняют своих владельцев. Тесты редактирования и поведения остаются pending.
+The bodies are included in the full build per [CONTRIBUTING.md](../../../CONTRIBUTING.md). Image handles and external format-enumeration/reading helpers retain their existing owners. Edit and behavioral tests remain pending.

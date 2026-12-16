@@ -1,7 +1,7 @@
-# Освобождение дескрипторов текстур GLScene
+# Releasing GLScene Texture Handles
 
-Партия устанавливает 66 индексированных байт Pascal. `TGLTexture.DestroyHandles` занимает `[004ED22C,004ED248)`, `TGLMaterial.DestroyHandles` — `[004EFD18,004EFD27)`, `TGLCustomSceneObject.DestroyHandle` — `[004CD104,004CD11B)`.
+This batch installs 66 indexed Pascal bytes: `TGLTexture.DestroyHandles` occupies `[004ED22C,004ED248)`, `TGLMaterial.DestroyHandles` occupies `[004EFD18,004EFD27)`, and `TGLCustomSceneObject.DestroyHandle` occupies `[004CD104,004CD11B)`.
 
-Тела методов сохранены из GLScene. Заимствованные классы обращаются к полям живых нативных объектов. Конструктор текстуры подтверждает смещения дескриптора, набора изменений и кэша размера. RTTI и getter `Texture` подтверждают поле в материале. Вызовы сцены проверены по DMT в Delphi и VMT в нативном EXE. Вызов освобождения контекста сохранён по доказанному адресу предка. Проверены полный CFG, релокации и точный replay всех трёх тел.
+The method bodies are preserved from GLScene, with borrowed classes accessing fields of live native objects. The texture constructor confirms offsets of the handle, change set, and size cache; RTTI and the `Texture` getter confirm the field in material. Scene calls are verified via DMT in Delphi and VMT in the native EXE, and context release preserves the proven ancestor address. Full CFG, relocations, and exact replay are verified for all three bodies.
 
-Повторная проверка выполняется командой `python decomp/experiments/glscene-texture-destroy-20261122/verify.py`. Общий checkpoint, проверка правки исходника и проверка поведения остаются открытыми. Для проверки поведения нужны освобождение существующего дескриптора, обработка материала без текстуры и последующее создание ресурса в контексте OpenGL.
+Re-run verification with `python decomp/experiments/glscene-texture-destroy-20261122/verify.py`. Full checkpoint, source-edit check, and behavioral verification remain open; behavioral testing requires releasing an existing handle, handling a textureless material, and recreating the resource in an OpenGL context.

@@ -1,5 +1,5 @@
-# Запись `TMetafile` в WMF
+# Writing `TMetafile` to WMF
 
-Установлен `Graphics.TMetafile.WriteWMFStream` на 328 байтов. Свежий Delphi MAP подтверждает исходник, а проверка класса `TMetafile` подтверждает ABI получателя. Верификатор проверяет полный CFG, relocation и побайтовый replay до границы следующего метода. Вне фиксированного индекса учтены 39 байтов обеих вложенных веток `finally`. [Границы](forecast.json) · [Доказательства](proof.json)
+`Graphics.TMetafile.WriteWMFStream` totaling 328 bytes is installed. A fresh Delphi MAP confirms the source, and checking class `TMetafile` confirms the receiver ABI. The verifier checks full CFG, relocations, and byte-for-byte replay up to the next method boundary. Outside the fixed index, 39 bytes of both nested `finally` branches are accounted for. [Bounds](forecast.json) · [Proof](proof.json)
 
-Временный буфер освобождается до возврата DC. Функция использует существующие Win32 GDI, вычисление контрольной суммы WMF и интерфейс записи потока. После редактирования соберите [полный EXE](../../recovered/README.md) и проверьте запись заголовка и WMF-байтов обычного метафайла и освобождение временных ресурсов при ошибке записи. Эти проверки ожидаются.
+The temporary buffer is freed before returning the DC. The function uses existing Win32 GDI, WMF checksum calculation, and the stream write interface. After editing, build the [full EXE](../../recovered/README.md) and test writing the header and WMF bytes of a standard metafile and releasing temporary resources on write errors. These checks are pending.

@@ -1,7 +1,7 @@
-# Инициализация Controls с нативным префиксом оконного атома
+# Controls Initialization with Native Window Atom Prefix
 
-Установлено тело InitControls на 388 уникальных байт, из них 12 вне исторического индекса. [Границы](forecast.json) · [Доказательства](proof.json)
+The `InitControls` body totaling 388 unique bytes is installed, of which 12 are outside the historical index. [Bounds](forecast.json) · [Proof](proof.json)
 
-Партия восстанавливает регистрацию оконных атомов и сообщения, создание общих объектов Controls, регистрацию TCursor и поиск AnimateWindow. Исторический EXE использует строку Unicor%.8X. Эту строку воспроизводит отдельная версия Controls.pas, которую компилирует VCLProbe142.dpr. Доказательство сверяет оба формата имён, запись результатов Win32, сырые и типизированные ссылки, полную Delphi MAP и CFG.
+The batch recovers window atom and message registration, creation of shared Controls objects, TCursor registration, and AnimateWindow lookup. The historical EXE uses the string `Unicor%.8X`. A separate version of Controls.pas compiled by VCLProbe142.dpr reproduces this string. The proof checks both name formats, storing Win32 results, raw and typed references, full Delphi MAP, and CFG.
 
-Создаваемые объекты, статические данные и системные API сохраняют существующие привязки. Для пробной компиляции используйте короткий путь внутри .local. После правки соберите [полный EXE](../../recovered/README.md) и проверьте создание окна, регистрацию сообщения и освобождение атомов в изолированном сеансе. Проверки редактирования и выполнения ожидаются.
+Created objects, static data, and system APIs retain existing bindings. For trial compilation, use a short path inside `.local`. After editing, build the [full EXE](../../recovered/README.md) and test window creation, message registration, and atom release in an isolated session. Edit and runtime checks are pending.

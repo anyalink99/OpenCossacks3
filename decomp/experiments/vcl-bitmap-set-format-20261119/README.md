@@ -1,7 +1,7 @@
-# Смена формата пикселей `TBitmap`
+# `TBitmap` Pixel Format Conversion
 
-Установлен полный `Graphics.TBitmap.SetPixelFormat` на 358 байтов, включая 18 байтов `finally` между индексированными участками. Обращение к свойству и ссылка на класс сохраняют тело и VMT в свежем Delphi MAP. Проверены полный CFG, ABI, relocation и побайтовый replay. [Границы](forecast.json) · [Доказательства](proof.json)
+The full `Graphics.TBitmap.SetPixelFormat` totaling 358 bytes is installed, including 18 `finally` bytes between indexed regions. Property access and class reference retain the body and VMT in fresh Delphi MAP. Full CFG, ABI, relocation, and byte-exact replay are verified. [Bounds](forecast.json) · [Proofs](proof.json)
 
-Проверены семь значений таблицы глубины цвета, ресурс ошибки и присваивание `SystemPalette16` из инициализатора. Копирование изображения, владение дескрипторами и глобальная палитра используют существующие реализации. Временная halftone-палитра освобождается в ветке `finally`.
+All seven color-depth table values, the error resource, and `SystemPalette16` assignment from initialization are verified. Image copying, handle ownership, and the global palette use existing implementations. The temporary halftone palette is freed in the `finally` branch.
 
-После редактирования соберите [полный EXE](../../recovered/README.md) и проверьте переходы DDB/DIB, 16-битные маски, ошибку `pfCustom` и освобождение временной палитры в изолированной копии. Эти проверки ожидаются.
+After editing, build the [full EXE](../../recovered/README.md) and test DDB/DIB transitions, 16-bit masks, the `pfCustom` error, and temporary palette cleanup in an isolated copy. These checks remain pending.

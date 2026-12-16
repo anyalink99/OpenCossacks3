@@ -1,7 +1,7 @@
-# Адаптеры и перестановка строк TNT
+# TNT Text Adapters and String Reordering
 
-Из Pascal установлены четыре тела на 719 уникальных байтов, включая 606 байтов вне исторического индекса. Свежий Delphi MAP, полный CFG и relocation replay подтверждают все интервалы. [Границы](forecast.json) · [Доказательства](proof.json)
+Four bodies totaling 719 unique bytes are installed from Pascal, including 606 bytes outside the historical index. Fresh Delphi MAP, full CFG, and relocation replay confirm all intervals. [Bounds](forecast.json) · [Proofs](proof.json)
 
-`Exchange` и `Move` принадлежат предку `TWideStrings` и завершают пакет обновления даже при исключении. Адаптер потока сохраняет выбор кодовой страницы при декодировании. `CreateHelper` подписывается на уведомление о завершении компонента и добавляет помощника в упорядоченный список. Проверены наследование и доступ к списку через типизированный `Insert`.
+`Exchange` and `Move` belong to the ancestor `TWideStrings` and close the update batch even on exception. The stream adapter preserves code-page selection during decoding. `CreateHelper` registers for component destruction notification and inserts the helper into an ordered list. Inheritance and list access via typed `Insert` are verified.
 
-После правок соберите [полный EXE](../../recovered/README.md). Проверьте перестановку, копирование текста из потоков нескольких кодировок и освобождение компонента с зарегистрированным помощником. Проверка изменения исходника и исполнения ожидается.
+After editing, build the [full EXE](../../recovered/README.md). Test reordering, copying text from multi-encoding streams, and freeing a component with a registered helper. Source-edit and execution verification remain pending.

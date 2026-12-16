@@ -166,7 +166,7 @@ section.end
 How `GameSaveDirectoryPath` keeps `Documents\cossacks\` untouched across Windows locales:
 
 - **ASCII `Documents` on the same drive as the sandbox**: computes `os.path.relpath(sandbox_dir, documents_dir)` (queried via Win32 `SHGetSpecialFolderPathA(..., CSIDL_PERSONAL)`), so `OSWGetAppSaveDirectoryPath` resolves directly to `<sandbox_dir>\`.
-- **Non-ASCII / localized `Documents` (e.g. OneDrive Cyrillic `Документы`)**: FPC/Lazarus LCL's `OSWDirectoryExists` expects UTF-8 while `SHGetSpecialFolderPathA` returns local ANSI/MBCS bytes, causing `OSWGetAppSaveDirectoryPath` to fall back to `ExtractFilePath(Application.ExeName)` (the sandbox directory itself). The launcher detects this automatically and sets `GameSaveDirectoryPath = .`, keeping all files strictly inside `.local/sandbox_win64/`.
+- **Non-ASCII / localized `Documents` (e.g., localized Cyrillic OneDrive `Documents` folders)**: FPC/Lazarus LCL's `OSWDirectoryExists` expects UTF-8 while `SHGetSpecialFolderPathA` returns local ANSI/MBCS bytes, causing `OSWGetAppSaveDirectoryPath` to fall back to `ExtractFilePath(Application.ExeName)` (the sandbox directory itself). The launcher detects this automatically and sets `GameSaveDirectoryPath = .`, keeping all files strictly inside `.local/sandbox_win64/`.
 - **Cross-drive (e.g. `Documents` on `C:\`, repository on `D:\`)**: sets `GameSaveDirectoryPath = cossacks_win64_sandbox` so your real `Documents\cossacks\` folder is still never touched.
 
 ---

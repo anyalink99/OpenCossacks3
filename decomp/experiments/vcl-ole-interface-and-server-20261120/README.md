@@ -1,20 +1,20 @@
-# Интерфейс событий и выбор OLE-сервера VCL
+# VCL OLE Event Interface and Server Selection
 
-Два тела на 427 байт из `OleServer.pas`. [Границы](forecast.json) · [Доказательства](proof.json)
+Two bodies totaling 427 bytes from `OleServer.pas`. [Bounds](forecast.json) · [Proof](proof.json)
 
-`TServerEventDispatch.QueryInterface` сопоставляет IID и выдаёт поддерживаемый
-интерфейс. Слот QueryInterface подтверждён таблицей `IDispatch` и переходником,
-который восстанавливает указатель Self. `TOleServer.GetServer` выбирает создание
-локального экземпляра, подключение к запущенному объекту или удалённое
-подключение. Владелец подтверждён виртуальным слотом `TOleServer`.
+`TServerEventDispatch.QueryInterface` matches an IID and returns a supported
+interface. The QueryInterface slot is confirmed by the `IDispatch` table and
+the thunk that restores the Self pointer. `TOleServer.GetServer` chooses
+between creating a local instance, attaching to a running object, or connecting
+remotely. Ownership is confirmed by the `TOleServer` virtual slot.
 
-Запросы COM пользуются существующими привязками Ole32, ComObj и RTL.
-Доказательство сверяет интерфейсный GUID, обработку HRESULT, ресурс ошибки,
-класс исключения и аргументы вызовов на границе с COM. Динамическая
-`CoCreateInstanceEx` сопоставлена по именованному разрешению в Ole32.
+COM queries use existing Ole32, ComObj, and RTL bindings. The proof verifies
+the interface GUID, HRESULT handling, error resource, exception class, and
+call arguments at the COM boundary. Dynamic `CoCreateInstanceEx` is matched
+by named resolution in Ole32.
 
-После правки соберите [полный EXE](../../recovered/README.md) и проверьте
-в изолированном окружении запрос поддерживаемого и неизвестного IID,
-локальное создание, переход от отсутствующего запущенного объекта к созданию
-и освобождение ссылки. Для удалённого варианта нужен отдельный тестовый
-COM-сервер. Проверки редактирования и выполнения ожидаются.
+After editing, build the [full EXE](../../recovered/README.md) and verify in an
+isolated environment querying a supported and unknown IID, local creation,
+falling back from a missing running object to creation, and releasing the
+reference. The remote variant requires a separate test COM server.
+Edit and runtime checks are pending.

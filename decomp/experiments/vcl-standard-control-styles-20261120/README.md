@@ -1,7 +1,7 @@
-# Стили стандартных контролов и удаление строки TMemo
+# Standard Control Styles and TMemo Line Deletion
 
-Установлены 11 методов на 641 уникальных байт, из них 635 вне исторического индекса. [Границы](forecast.json) · [Доказательства](proof.json)
+11 methods totaling 641 unique bytes are installed, of which 635 are outside the historical index. [Bounds](forecast.json) · [Proof](proof.json)
 
-Партия покрывает стили кнопок, флажков и статического текста, прозрачность подписей, стили списка и поля редактирования, маршрутизацию оконных сообщений, удаление строки TMemo и выбор класса связи действия кнопки. Доказательство сверяет Win32-классы и таблицы флагов, бит csOpaque, ссылку на пустую строку для EM_REPLACESEL и динамический селектор кнопки.
+The batch covers button, checkbox, and static text styles, label transparency, list and edit box styles, window message routing, TMemo line deletion, and button action-link class selection. The proof verifies Win32 classes and flag tables, the csOpaque bit, the empty-string reference for EM_REPLACESEL, and the dynamic button selector.
 
-Полная установка текста TMemo отложена до подтверждения нативной привязки AdjustLineBreaks. После правки соберите [полный EXE](../../recovered/README.md) и проверьте создание контролов, прозрачность и выравнивание, удаление строки и пересылку сообщений. Проверки редактирования и выполнения ожидаются.
+Full TMemo text assignment is deferred until the native AdjustLineBreaks binding is confirmed. After editing, build the [full EXE](../../recovered/README.md) and test control creation, transparency and alignment, line deletion, and message forwarding. Edit and runtime checks are pending.

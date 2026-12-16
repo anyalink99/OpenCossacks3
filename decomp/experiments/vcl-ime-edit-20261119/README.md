@@ -1,7 +1,7 @@
-# IME и создание полей ввода VCL
+# VCL IME and Edit Control Creation
 
-Из Pascal установлены `InitIMM32`, `TCustomEdit.Clear`, `TCustomEdit.CreateParams` и `TCustomMemo.CreateWindowHandle`. Свежая Delphi-компиляция, MAP, полный CFG и relocation replay подтверждают 773 уникальных байта, включая семь байтов обработчика `finally` вне исторического индекса. [Границы](forecast.json) · [Доказательства](proof.json)
+`InitIMM32`, `TCustomEdit.Clear`, `TCustomEdit.CreateParams`, and `TCustomMemo.CreateWindowHandle` are installed from Pascal. Fresh Delphi compilation, MAP, full CFG, and relocation replay confirm 773 unique bytes, including seven bytes of a `finally` handler outside the historical index. [Bounds](forecast.json) · [Proof](proof.json)
 
-`InitIMM32` связывает имена экспортов с парными ячейками Delphi и исходного образа для USER32 и IMM32. CFG включает восстановление режима ошибок в `finally`. Поля ввода используют проверенные таблицы флагов Win32, `SysLocale`, `Win32Platform`, `NewStyleControls` и `HInstance`. Сами системные библиотеки и данные остаются внешними зависимостями восстановленных тел.
+`InitIMM32` links export names to paired Delphi and base-image cells for USER32 and IMM32. The CFG includes restoring the error mode in `finally`. Edit controls use verified Win32 flag tables, `SysLocale`, `Win32Platform`, `NewStyleControls`, and `HInstance`. The system libraries and data themselves remain external dependencies of the recovered bodies.
 
-После правок соберите [полный EXE](../../recovered/README.md). Проверьте очистку, создание полей с разными стилями, восстановление режима ошибок, работу с доступной и недоступной IME. Проверка ввода на запущенной игре и редактирования ожидается.
+After editing, build the [full EXE](../../recovered/README.md). Test clearing, creating controls with different styles, restoring the error mode, and behavior with IME available and unavailable. In-game input and edit checks are pending.

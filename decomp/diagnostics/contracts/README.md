@@ -1,180 +1,184 @@
-# Контракт диагностики G0
+# G0 Diagnostics Contract
 
-Версия interchange и DLL ABI: **1**. Приоритет — позиции исходных скриптов;
-второй этап — строки восстановленного Pascal. Контракт не означает наличия
-подключённой к игре диагностики. Все native/runtime стадии остаются pending.
+Interchange and DLL ABI version: **1**. Priority is script source positions;
+second stage is recovered Pascal source lines. The contract does not imply diagnostics
+are already wired into the game. All native/runtime stages remain pending.
 
-Владельцы: A создаёт source_map, B — generation, C — fault_event, D разрешает
-адреса. Общий валидатор — [wire.py](wire.py); примеры и проверки —
-[verify.py](verify.py). Новые поля допускаются только в `extensions`; изменение
-смысла основного поля требует новой версии и согласования с интегратором.
+Owners: A creates `source_map`, B creates `generation`, C creates `fault_event`, D
+resolves addresses. Shared validator — [wire.py](wire.py); examples and checks —
+[verify.py](verify.py). New fields are allowed only inside `extensions`; changing the
+meaning of a core field requires a new version and integrator approval.
 
-## Передача данных
+## Data Interchange
 
-Долговременный формат — UTF-8 JSON с `schema_version: 1` и `kind`.
-Байты записываются base64, хеши — lowercase SHA-256. Адреса — unsigned 32-bit
-integers, не float; счётчик событий — unsigned 64-bit integer. Читатели JS
-обязаны использовать lossless integer parser. ID — непустые строки, уникальные
-в своём scope; production session/generation IDs должны исключать повторное
-использование между запусками. Путь — метаданные, не команда открыть произвольный
-файл на машине получателя. Не использовать его для извлечения без безопасного
-разрешения пути; расшифровка берёт сохранённые bytes и проверяет хеш.
+Long-term format is UTF-8 JSON with `schema_version: 1` and `kind`.
+Bytes are base64-encoded, hashes are lowercase SHA-256. Addresses are unsigned 32-bit
+integers, not floats; the event sequence counter is an unsigned 64-bit integer. JS
+readers must use a lossless integer parser. IDs are non-empty strings, unique within
+their scope; production session/generation IDs must prevent reuse across runs. A path
+is metadata, not an instruction to open an arbitrary file on the recipient's machine.
+Do not use it for extraction without safe path resolution; resolution uses the stored
+bytes and verifies the hash.
 
-`canonical` сортирует ключи и добавляет LF, но SHA исходника и кода всегда
-вычисляется по исходным байтам, не по текстовому представлению JSON. Перед
-проверкой ограничивать размер входного файла по политике продукта; валидатор
-не является защитой от неограниченного потребления памяти недоверенным файлом.
+`canonical` sorts keys and appends LF, but source and code SHA hashes are always
+computed over raw bytes, never over JSON text representation. Limit input file size
+per product policy before validation; the validator does not protect against unbounded
+memory consumption from an untrusted file.
 
-## source_map и координаты A
+## `source_map` and A Coordinates
 
-Обязательные поля: `map_id`, `files`, `merged`, `segments`, `locations`.
-`files` содержит `file_id/path/origin/encoding/sha256/content_b64`; origin
-различает vanilla, мод и динамически созданный источник. `merged` содержит
-`encoding/sha256/content_b64` именно поданного компилятору буфера, без
-добавленного нулевого терминатора. Ничего не нормализовать после хеширования.
+Required fields: `map_id`, `files`, `merged`, `segments`, `locations`.
+`files` contains `file_id/path/origin/encoding/sha256/content_b64`; `origin`
+distinguishes vanilla, mod, and dynamically generated sources. `merged` contains
+`encoding/sha256/content_b64` of the exact buffer passed to the compiler, without an
+appended null terminator. Do not normalize anything after hashing.
 
-Все offsets — **нулевые byte offsets**, полуоткрытые интервалы `[start,end)`.
-Поддержаны utf-8, ascii, cp1251, cp1252 и latin-1. Декодирование строгое.
-Если реальная кодировка не установлена, A должен сообщить блокировку/предложить
-расширение; подбирать codepage ради красивого текста нельзя.
+All offsets are **zero-based byte offsets**, half-open intervals `[start,end)`.
+Supported encodings: utf-8, ascii, cp1251, cp1252, and latin-1. Decoding is strict.
+If the real encoding is not established, A must report a blocker or propose an
+extension; guessing a codepage for prettier text is forbidden.
 
-`segments` полностью покрывают merged bytes без дыр и пересечений:
+`segments` completely cover merged bytes without gaps or overlaps:
 `merged_start/end`, `file_id`, `source_start/end`, `precision`, `reason`.
-Для `exact` последовательности байтов равны, отображение внутри сегмента
-линейное. `anchor` означает лишь связь с исходным диапазоном после преобразования,
-не даёт точного посимвольного отображения. Для вставок загрузчика используются
-`synthetic`, null file/offsets и непустая причина. Повторный include — отдельный
-сегмент; нельзя восстанавливать происхождение лишь по последнему имени файла.
+For `exact`, byte sequences are identical and mapping inside the segment is linear.
+`anchor` indicates only association with a source range after transformation, without
+exact per-character mapping. Loader insertions use `synthetic`, null file/offsets, and
+a non-empty reason. A repeated include is a separate segment; provenance must not be
+reconstructed solely from the last filename.
 
-`locations` содержит `location_id/file_id/source_start/source_end/precision/reason`.
-Локация — исходный диапазон оператора или выражения; `exact` или `anchor`.
-Пустой диапазон допустим для точки. B ссылается на location_id, но не создаёт
-ложные позиции для кода без соответствия. Происхождение координат parser/tokenizer
-и преобразование их base должны быть доказаны A/B; G0 их не угадывает.
+`locations` contains `location_id/file_id/source_start/source_end/precision/reason`.
+A location is the source range of a statement or expression: `exact` or `anchor`.
+An empty range is allowed for a point. B references `location_id` without fabricating
+false positions for code with no correspondence. Parser/tokenizer coordinate origin and
+base conversion must be proved by A/B; G0 does not guess them.
 
-Стык A/B: A предоставляет host API `resolve_merged_span(source_map, start, end)`
-для byte-диапазона в merged input. Результат — location record либо явная причина
-невозможности точной привязки; диапазон через несколько файлов нельзя приписать
-первому файлу. До окончания компиляции source_map является локальным draft.
-B собирает использованные locations через A API, затем A/B запечатывают полный
-source_map с уникальным map_id и регистрируют его до generation. После регистрации
-менять документ под прежним ID нельзя. Пока A не готов, B использует переданный
-тестом location provider; синтетический provider не считается игровым loader.
+A/B boundary: A provides host API `resolve_merged_span(source_map, start, end)` for a
+byte range in merged input. The result is a location record or an explicit reason why
+exact binding is impossible; a span crossing multiple files cannot be attributed to the
+first file. Until compilation finishes, `source_map` is a local draft. B collects used
+locations via A's API, then A/B seal the complete `source_map` with a unique `map_id`
+and register it before `generation`. Once registered, a document cannot be mutated
+under the same ID. While A is not ready, B uses a test-supplied location provider; a
+synthetic provider does not count as the game loader.
 
-Для отображения `byte_position` вычисляет **строку от 1, колонку в байтах от 0**.
-CRLF — один перевод строки, LF и одиночный CR тоже перевод. Offsets в середине
-CRLF не назначаются исходным операторам. Для UI можно отдельно вычислить колонку
-в Unicode codepoints; число байтов не выдавать за визуальную колонку.
+For display, `byte_position` computes **1-based line, 0-based byte column**.
+CRLF counts as a single line break; LF and lone CR are also line breaks. Offsets in
+the middle of CRLF are not assigned to source statements. UIs may separately compute a
+column in Unicode codepoints; byte count must not be presented as a visual column.
 
-## generation и адреса B
+## `generation` and B Addresses
 
-Обязательные поля: `session_id`, `build_sha256`, `generation_id`, `program_name`,
+Required fields: `session_id`, `build_sha256`, `generation_id`, `program_name`,
 `source_map_id`, `base_address`, `allocation_size`, `code_size`, `code_sha256`,
 `code_b64`, `registered_seq`, `retired_seq`, `spans`.
 
-`code_size` — реально закодированные байты; `allocation_size` может быть больше.
-Spans относятся только к `[0,code_size)`, отсортированы и не пересекаются.
-Каждый span: `start/end/function_name/location_id/precision/reason`.
-`exact`/`anchor` требуют location; `unknown` требует null location и причины.
-Дыры допустимы, но разрешаются только как unknown, не по ближайшей строке.
-Inline/generated helpers и прологи без доказанной связи не присоединяются к
-соседнему оператору. Несколько spans могут ссылаться на одну исходную позицию.
+`code_size` is the actually encoded byte count; `allocation_size` may be larger.
+Spans apply only to `[0,code_size)`, sorted and non-overlapping.
+Each span: `start/end/function_name/location_id/precision/reason`.
+`exact`/`anchor` require a location; `unknown` requires null location and a reason.
+Gaps are allowed, but resolve only as unknown, never to the nearest line.
+Inline/generated helpers and prologues without proved links are not attached to an
+adjacent statement. Multiple spans may reference the same source position.
 
-Адрес = base_address + final offset. Позиция до окончательного encoding/relocation
-не является final offset. Перед принятием проверяются не только размеры/hash,
-но и связи с конкретным source_map через `validate_generation(g, source_map)`.
-Структурная проверка generation без source_map эти связи не подтверждает.
+Address = `base_address + final offset`. Position before final encoding/relocation is
+not a final offset. Before acceptance, not only sizes/hashes are checked, but also links
+to the specific `source_map` via `validate_generation(g, source_map)`. Structural
+validation of `generation` without `source_map` does not confirm these links.
 
-Все поколения и события используют один session sequence. Поколение живо при
-`registered_seq <= fault.sequence < retired_seq`; null retirement означает,
-что на момент снимка оно ещё не закрыто. Замена кода создаёт новый ID, даже при
-том же адресе. Пересекающиеся живые поколения запрещены. Регистрация и retirement
-публикуются как неизменяемые снимки; история сохраняется для прежних ошибок.
+All generations and events share one session sequence. A generation is live when
+`registered_seq <= fault.sequence < retired_seq`; null retirement means it was not yet
+closed at snapshot time. Replacing code creates a new ID even at the same address.
+Overlapping live generations are forbidden. Registration and retirement are published
+as immutable snapshots; history is retained for earlier faults.
 
-Перед установкой исполнения метаданные и bytes должны быть подготовлены,
-а порядок их видимости согласован с snapshot события. Для failure диагностики
-обычная компиляция не становится искусственно успешной/неуспешной: запись
-помечается недоступной, native поведение сохраняется по явному контракту C/B.
-Не читать live Delphi объекты из fault handler. Lifetime и конкурентный доступ
-к native буферу требуют исследования B0, а не следуют из этих новых записей.
+Before execution is installed, metadata and bytes must be prepared and their visibility
+order synchronized with event snapshots. On diagnostic failure, normal compilation does
+not artificially succeed or fail: the record is marked unavailable and native behavior
+is preserved per the explicit C/B contract. Never read live Delphi objects from a fault
+handler. Lifetime and concurrent access to native buffers require B0 research and do
+not follow from these new records.
 
-## fault_event и захват C
+## `fault_event` and C Capture
 
-Обязательные поля перечислены в `validate_fault`. Сохраняются исходные
-exception `code/flags/address/parameters`, десять x86 `registers`, полный сырой
-CONTEXT в `context_b64`, стек (`stack_address`, `stack_b64`), loaded `modules`
-и `generation_ids` согласованного снимка. Пустой raw context допустим только
-как неполный capture с объяснением в notes; проверка полноты — ответственность C.
+Required fields are listed in `validate_fault`. Original exception
+`code/flags/address/parameters`, ten x86 `registers`, full raw `CONTEXT` in
+`context_b64`, stack (`stack_address`, `stack_b64`), loaded `modules`, and
+`generation_ids` of a consistent snapshot are preserved. Empty raw context is permitted
+only as an incomplete capture explained in `notes`; checking completeness is C's
+responsibility.
 
-`frames`: `pc/pc_kind/method/generation_id/module_id`. pc_kind — fault, return
-или доказанный callsite; method — context, ebp, scan, instrumented. Capture
-может сохранить только исходный frame и сырые stack bytes; D достраивает стек
-с явно указанным методом. Доверять результату stack scan как точному нельзя.
-Return PC не уменьшать на 1 без установления вызывающей инструкции.
+`frames`: `pc/pc_kind/method/generation_id/module_id`. `pc_kind` is fault, return, or
+proved callsite; `method` is context, ebp, scan, or instrumented. Capture may store
+only the initial frame and raw stack bytes; D reconstructs the stack with the method
+explicitly labeled. Stack scan results must not be trusted as exact. Return PC must not
+be decremented by 1 without establishing the calling instruction.
 
-`last_observed`: thread_id, generation_id, location_id, sequence. Это отдельные
-наблюдения, не часть точного стека и не замена месту падения. `capture_status`
-равен complete/partial, `notes` объясняет ограничения. fault.sequence фиксируется
-вместе со снимком и не назначается задним числом по времени записи файла.
+`last_observed`: `thread_id`, `generation_id`, `location_id`, `sequence`. These are
+separate observations, not part of the exact stack and not a replacement for the crash
+site. `capture_status` is complete/partial, and `notes` explains limitations.
+`fault.sequence` is captured together with the snapshot and never assigned
+retroactively when writing the file.
 
-Режим exception capture — наблюдение и продолжение штатного поиска обработчика.
-First-chance запись не равна fatal report. Сопоставление с обработкой Delphi/VCL,
-дедупликация и ограничения частоты остаются задачей C. Для AV исходный parameter[0]
-0/1/8 означает read/write/execute; любое другое значение — unknown, не write.
+Exception capture mode is observation followed by continuing normal handler search.
+A first-chance record is not equivalent to a fatal report. Correlation with Delphi/VCL
+handling, deduplication, and rate limiting remain C's task. For AV, raw `parameter[0]`
+values 0/1/8 mean read/write/execute; any other value is unknown, not write.
 
-## DLL ABI и владение
+## DLL ABI and Ownership
 
-Предпочтительная архитектура: явные точки подключения в диагностическом
-EXE и отдельная x86 DLL. Установка hook в baseline по недоказанной сигнатуре
-не входит в G0. [DiagnosticsABI.pas](DiagnosticsABI.pas) задаёт новые типы,
-не подменяет VMT и не разрешает owning-операции над borrowed native views.
+Preferred architecture: explicit hook points in the diagnostic EXE and a separate x86
+DLL. Installing hooks into the baseline via an unproved signature is not part of G0.
+[DiagnosticsABI.pas](DiagnosticsABI.pas) defines new types, does not replace VMTs, and
+forbids owning operations on borrowed native views.
 
-Экспорты с указанными именами, все `stdcall`, возвращают LongWord status:
+Exports with the exact names below, all `stdcall`, returning a `LongWord` status:
 
-- `C3DiagInitializeV1(ConfigData, ConfigBytes)`: UTF-8 JSON с version=1,
-  session_id, build_sha256, spool_directory, ring_slots, max_context_bytes,
-  max_stack_bytes; точные лимиты/валидация и I/O принадлежат C. Выполняется один
-  раз вне DllMain до регистрации скриптов. Одновременные initialize запрещены.
-- `C3DiagSubmitV1(Kind, Data, Bytes)`: source_map=1, generation=2. JSON из этого
-  контракта. Только нормальный путь; DLL копирует данные до возврата. Отдельный
-  update retirement для существующего generation допускает только null → seq,
-  остальные поля и bytes должны совпадать. Повтор идентичной записи идемпотентен.
-- `C3DiagCaptureV1(Data)`: packed 116-byte x86 descriptor. ContextData/StackData
-  borrowed только до возврата. Capture копирует в заранее подготовленные
-  bounded slots; при нехватке места возвращает Full без исключения.
-- `C3DiagCloseV1()`: вне handler/DllMain; после остановки producers. Данные,
-  необходимые для уже записанных событий, должны быть сохранены до освобождения.
+- `C3DiagInitializeV1(ConfigData, ConfigBytes)`: UTF-8 JSON with version=1,
+  `session_id`, `build_sha256`, `spool_directory`, `ring_slots`, `max_context_bytes`,
+  `max_stack_bytes`; exact limits/validation and I/O belong to C. Executed once outside
+  `DllMain` before script registration. Concurrent initialize calls are forbidden.
+- `C3DiagSubmitV1(Kind, Data, Bytes)`: `source_map=1`, `generation=2`. JSON from this
+  contract. Normal path only; the DLL copies the data before returning. A separate
+  retirement update for an existing generation allows only `null → seq`, and all other
+  fields and bytes must match. Repeating an identical submission is idempotent.
+- `C3DiagCaptureV1(Data)`: packed 116-byte x86 descriptor. `ContextData`/`StackData`
+  are borrowed only until return. Capture copies into pre-allocated bounded slots; on
+  exhaustion it returns `Full` without throwing an exception.
+- `C3DiagCloseV1()`: outside handler/`DllMain`, after producers stop. Data needed for
+  already recorded events must be persisted before freeing.
 
-Нельзя передавать AnsiString, interfaces, dynamic arrays или ownership памяти
-Delphi между модулями. Нельзя освобождать чужие buffers. Ни один export не
-пропускает исключения через ABI. Unknown Size/Version отвергается.
-Константы status: OK=0, Unsupported=1, Invalid=2, NotReady=3, Full=4, IOError=5.
-При отключённой диагностике native execution/exception semantics не меняются.
+Do not pass `AnsiString`, interfaces, dynamic arrays, or Delphi memory ownership across
+modules. Never free foreign buffers. No export lets exceptions cross the ABI. Unknown
+`Size`/`Version` is rejected.
+Status constants: OK=0, Unsupported=1, Invalid=2, NotReady=3, Full=4, IOError=5.
+When diagnostics are disabled, native execution/exception semantics are unchanged.
 
 Descriptor offsets: Size=0, Version=4, ThreadId=8, ExceptionCode=12,
 ExceptionFlags=16, ExceptionAddress=20, ParameterCount=24, Parameters=28,
 ContextData=88, ContextSize=92, StackAddress=96, StackData=100, StackSize=104,
-SequenceLo=108, SequenceHi=112. Это новый ABI; его реальная D7 компиляция и
-соответствие DLL должны проверяться C до подключения. G0 не объявляет их native proof.
+SequenceLo=108, SequenceHi=112. This is a new ABI; its actual D7 compilation and DLL
+compatibility must be verified by C before integration. G0 does not claim them as
+native proof.
 
-## Границы D и E
+## D and E Boundaries
 
-D принимает только совпадающие session/build/map identities. Выход:
+D accepts only matching session/build/map identities. Output:
 `schema_version`, `event_id`, `frames`, `last_observed`, `warnings`, `resolver_version`.
-Каждый resolved frame сохраняет исходный PC/kind/method и outcome:
-exact, callsite, last-observed, symbol-only или unknown; отдельно указываются
-причина, функция, generation/module, файл/хеш, строка/byte-column и source excerpt.
-Эвристический кадр не получает статус exact только потому, что адрес попал в карту.
+Each resolved frame keeps the original PC/kind/method and outcome:
+`exact`, `callsite`, `last-observed`, `symbol-only`, or `unknown`; reason, function,
+generation/module, file/hash, line/byte-column, and source excerpt are reported
+separately. A heuristic frame never receives `exact` status merely because its address
+falls inside a map.
 
-Native map E должен связывать SHA установленного EXE/модуля и RVA с исходником
-и его хешем. До согласованного пакета E D выводит native module/RVA без обещания
-строки Pascal. Поздняя символизация старого события допустима только по карте
-именно его машинного кода. Переписанный исходник другого build не подходит.
+Native map E must link the SHA of the installed EXE/module and RVA to the source file
+and its hash. Until package E is agreed upon, D outputs native module/RVA without
+promising a Pascal line. Deferred symbolization of an old event is valid only using the
+map for its exact machine code. Rewritten source from another build does not apply.
 
-## Проверка и сдача
+## Verification and Delivery
 
-`python decomp/diagnostics/contracts/verify.py` проверяет synthetic packets,
-идентичности, границы, координаты, несовместимые/повреждённые входы и ABI offsets
-независимым x86 descriptor. Игра, DLL и native probes не исполняются.
-Настоящие источники компилятора, точные script hooks, I/O crash safety, перенос
-линий Pascal и runtime-поведение не доказываются синтетическими пакетами.
+`python decomp/diagnostics/contracts/verify.py` checks synthetic packets, identities,
+boundaries, coordinates, incompatible/corrupted inputs, and ABI offsets with an
+independent x86 descriptor. The game, DLL, and native probes are not executed.
+Real compiler inputs, exact script hooks, I/O crash safety, Pascal line transfer, and
+runtime behavior are not proved by synthetic packets.

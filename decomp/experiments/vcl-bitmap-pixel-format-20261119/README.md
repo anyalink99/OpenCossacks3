@@ -1,5 +1,5 @@
-# Формат пикселей `TBitmap`
+# `TBitmap` Pixel Format Query
 
-Установлено 129 индексированных байтов `Graphics.TBitmap.GetPixelFormat` из редактируемого `Graphics.pas`. Свежая компиляция и MAP подтверждают исходник. Проверены полный CFG, ABI, relocation и побайтовый replay. Небольшой проект Delphi удерживает обращение к свойству и служит входом для компилятора. [Границы](forecast.json) · [Доказательства](proof.json)
+129 indexed bytes of `Graphics.TBitmap.GetPixelFormat` are installed from editable `Graphics.pas`. Fresh compilation and MAP confirm the source. Full CFG, ABI, relocation, and byte-exact replay are verified. A small Delphi project retains property access and serves as the compiler input. [Bounds](forecast.json) · [Proofs](proof.json)
 
-Ранее принятый `GetHandleType` использует существующего владельца. Метод читает заголовок и маску DIB через `FImage`. После редактирования соберите [полный EXE](../../recovered/README.md) и проверьте чтение `PixelFormat` для аппаратного bitmap, 15- и 16-битных DIB и 32-битного RGB в изолированной копии. Эти проверки ожидаются.
+The previously accepted `GetHandleType` keeps its existing owner. The method reads the DIB header and bitfields via `FImage`. After editing, build the [full EXE](../../recovered/README.md) and test reading `PixelFormat` for a device-dependent bitmap, 15- and 16-bit DIBs, and 32-bit RGB in an isolated copy. These checks remain pending.

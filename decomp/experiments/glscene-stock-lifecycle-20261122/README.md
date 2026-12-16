@@ -1,24 +1,13 @@
-# Конструктор коллекции и деструкторы GLScene
+# GLScene Collection Constructor and Destructors
 
-В основную сборку включено 145 индексированных байт из Pascal.
+145 indexed bytes from Pascal have been integrated into the main build.
 
-| Метод | Байт | Проверенная граница |
+| Method | Bytes | Verified boundary |
 | --- | ---: | --- |
-| `TGLBehaviours.Create` | 53 | Уже установленный вызывающий метод передаёт нативный метакласс. Конструктор вызывает `TXCollection.Create` и передаёт ему ссылку `AOwner`. |
-| `TGLCamera.Destroy` | 46 | Сеттеру свойства `TargetObject` передаётся `nil`, затем вызывается нативный деструктор предка. |
-| `TGLParticleFXEffect.Destroy` | 46 | Сеттеру свойства `Manager` передаётся `nil`, затем вызывается нативный деструктор предка. |
+| `TGLBehaviours.Create` | 53 | Already installed caller passes the native metaclass. Constructor calls `TXCollection.Create` and forwards `AOwner`. |
+| `TGLCamera.Destroy` | 46 | Passes `nil` to the `TargetObject` property setter, then invokes the native ancestor destructor. |
+| `TGLParticleFXEffect.Destroy` | 46 | Passes `nil` to the `Manager` property setter, then invokes the native ancestor destructor. |
 
-Свежая компиляция двух носителей подтверждает исходные строки MAP, полные CFG,
-ABI и релокации с побайтовым replay. Для вызовов деструкторов проверены слоты
-VMT текущих классов и их предков. Сеттеры подтверждены парными RTTI.
-Доказанные деструкторы используют нативные методы через их штатный ABI.
-Выделение и освобождение объектов следует существующим правилам GLScene.
+Fresh compilation of both carriers confirms MAP source lines, full CFGs, ABI, and relocations with byte-for-byte replay. Destructor calls are checked against VMT slots of the current classes and their ancestors; setters are confirmed by paired RTTI. Proven destructors invoke native methods via their standard ABI, and object allocation/deallocation follows existing GLScene rules.
 
-Команда `python decomp/experiments/glscene-stock-lifecycle-20261122/verify.py`
-воспроизводит проверку. Исходники находятся в
-[GLScene.pas](../../recovered/pascal-glscene-scene/svn-2004-06-30-GLScene/GLScene.pas)
-и [GLParticleFX.pas](../../recovered/pascal-glscene-effects-153/GLParticleFX.pas).
-После правки и обновления доказательства соберите EXE через
-`python decomp/decomp.py mixed build`. Проверьте создание коллекции и
-освобождение объектов при назначенном и пустом `TargetObject` или `Manager`.
-Пробная правка через полный EXE и выполнение в игре ожидаются.
+`python decomp/experiments/glscene-stock-lifecycle-20261122/verify.py` reproduces verification. Sources live in [GLScene.pas](../../recovered/pascal-glscene-scene/svn-2004-06-30-GLScene/GLScene.pas) and [GLParticleFX.pas](../../recovered/pascal-glscene-effects-153/GLParticleFX.pas). After editing and refreshing the proof, build the EXE via `python decomp/decomp.py mixed build` and test collection creation and object destruction with both assigned and `nil` `TargetObject` or `Manager`. Trial editing through the full EXE and in-game execution remain pending.

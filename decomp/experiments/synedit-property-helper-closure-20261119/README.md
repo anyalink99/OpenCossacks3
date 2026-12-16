@@ -1,7 +1,7 @@
-# Свойства SynEdit с проверенными вспомогательными вызовами
+# SynEdit Properties with Verified Helper Calls
 
-В сборку включены шесть методов на 243 уникальных байта вне фиксированного индекса. Свежая компиляция Delphi, MAP и опубликованные свойства подтверждают исходники и нативные границы. Для каждого тела проверены полный CFG, ABI, relocation и побайтовый replay. [Границы методов](forecast.json) · [Доказательства](proof.json)
+Six methods totaling 243 unique bytes outside the fixed index are installed into the build. Fresh Delphi compilation, MAP, and published properties confirm the sources and native boundaries. Full CFG, ABI, relocation, and byte-exact replay are verified for every body. [Method bounds](forecast.json) · [Proofs](proof.json)
 
-Сохранённые вызовы проверяются через полные тела вспомогательных методов, ранее проверенный `Rect`, целочисленный `Max` и именованные импорты Windows. Вспомогательные тела сохраняют прежних владельцев и дают ноль новых байтов в этой партии. [Границы вспомогательных тел](retained-forecasts.json)
+Retained calls are verified through full helper method bodies, the previously verified `Rect`, integer `Max`, and named Windows imports. Helper bodies retain their existing owners and contribute zero new bytes in this batch. [Helper bounds](retained-forecasts.json)
 
-После редактирования соберите [полный EXE](../../recovered/README.md) и проверьте каретку в обоих режимах, полосы прокрутки, обрезку списка отмены, линию правого края и отступ правой границы поля. Эти проверки поведения ожидаются.
+After editing, build the [full EXE](../../recovered/README.md) and test the caret in both modes, scrollbars, undo-list trimming, right-edge line, and right gutter margin. These behavior checks remain pending.

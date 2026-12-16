@@ -1,15 +1,15 @@
-# Рисование списка изображений VCL
+# VCL Image List Drawing
 
-`TCustomImageList.DoDraw` рисует обычное изображение через COMCTL32, а для
-отключённого строит монохромную маску и выполняет два прохода GDI. Полное тело
-занимает 468 байт, из них 0 вне исторического индекса.
+`TCustomImageList.DoDraw` draws a normal image via COMCTL32, and for a disabled
+image builds a monochrome mask and performs two GDI passes. The full body
+occupies 468 bytes, of which 0 are outside the historical index.
 
-Владение определяет слот 48 в VMT, а свежий MAP связывает его с `ImgList.pas`.
-Проверены обе ветви CFG, класс `TBitmap`, полные границы используемых
-Pascal-методов и тождество импорта `ImageList_DrawEx`. Кэшированная маска
-остаётся собственностью существующего экземпляра `TCustomImageList`.
+Ownership is established by VMT slot 48, and a fresh MAP binds it to
+`ImgList.pas`. Both CFG branches, the `TBitmap` class, full bounds of called
+Pascal methods, and identity of the `ImageList_DrawEx` import are verified.
+The cached mask remains owned by the existing `TCustomImageList` instance.
 
-Из корня репозитория запустите `python decomp/experiments/vcl-imagelist-draw-20261121/verify.py`.
-[Proof](proof.json) хранит исходные строки MAP, CFG и точные адресные поля.
-Стадии редактирования и поведения в игре ещё предстоят. Путь к EXE описан в
+From the repository root, run `python decomp/experiments/vcl-imagelist-draw-20261121/verify.py`.
+[Proof](proof.json) stores source MAP lines, CFG, and exact address fields.
+Edit and in-game behavior stages remain pending. The EXE path is described in
 [CONTRIBUTING.md](../../../CONTRIBUTING.md).

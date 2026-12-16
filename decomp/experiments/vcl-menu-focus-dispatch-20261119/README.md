@@ -1,7 +1,7 @@
-# Действия VCL-меню и сообщения о фокусе
+# VCL Menu Actions and Focus Messages
 
-В локальную сборку включены семь тел Delphi 7, 269 уникальных байтов. Пять методов `TMenuItem` и `TMenu` обслуживают действия, выбор соседних пунктов и передачу команды. `TWinControl.WMSetFocus` и `WMKillFocus` обрабатывают сообщения о смене фокуса с вызовами `SetIme` и `ResetIme`.
+Seven Delphi 7 bodies totaling 269 unique bytes are included in the local build. Five `TMenuItem` and `TMenu` methods handle actions, sibling item selection, and command dispatch. `TWinControl.WMSetFocus` and `WMKillFocus` process focus change messages with `SetIme` and `ResetIme` calls.
 
-`ListActionProbe` компилирует `Menus.pas` из `pascal-fast-vcl-129` и `Controls.pas` из `pascal-vcl-142`. Установленные тела определяются по строкам исходника в MAP, именам IDR и полным интервалам индекса. Для обоих обработчиков подтверждены размер экземпляра `TWinControl` и релокируемые ячейки таблицы сообщений 7 и 8 в обоих образах. Границы вызовов определены по уникальным MAP/IDR-именам. [Отбор](forecast.json) · [Тела, CFG, привязки и replay](proof.json)
+`ListActionProbe` compiles `Menus.pas` from `pascal-fast-vcl-129` and `Controls.pas` from `pascal-vcl-142`. Installed bodies are identified via source lines in MAP, IDR names, and full index intervals. For both handlers, `TWinControl` instance size and relocatable message table cells 7 and 8 are confirmed in both images. Call boundaries are established by unique MAP/IDR names. [Selection](forecast.json) · [Bodies, CFG, bindings, and replay](proof.json)
 
-Для проверки редактирования соберите [полный образ](../../recovered/README.md) из рабочей копии и проверьте наблюдаемое изменение действия меню либо обработки фокуса в изолированной копии игры. Контракт сохраняет владение пунктами за меню и оконным состоянием за `TWinControl`. Проверки работы правки и GUI остаются открытыми.
+To verify an edit, build the [full image](../../recovered/README.md) from the working copy and check an observable change in a menu action or focus handling in an isolated copy of the game. The contract keeps item ownership with the menu and window state with `TWinControl`. Edit and GUI checks remain pending.

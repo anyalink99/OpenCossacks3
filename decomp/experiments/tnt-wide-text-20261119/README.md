@@ -1,7 +1,7 @@
-# Текст и файловые потоки TWideStrings
+# TWideStrings Text and File Streams
 
-Семь методов `TWideStrings` установлены из Pascal. `Add`, `GetTextW`, `GetTextStr`, `LoadFromFile`, `SaveToFile`, `SaveToStream` и `SetTextW` занимают 752 уникальных байта, включая 683 байта вне замороженного индекса. Свежий Delphi MAP подтверждает исходники. Полный CFG и relocation replay подтверждают границы и побайтовое совпадение всех тел. [Границы](forecast.json) · [Доказательства](proof.json)
+Seven `TWideStrings` methods are installed from Pascal. `Add`, `GetTextW`, `GetTextStr`, `LoadFromFile`, `SaveToFile`, `SaveToStream`, and `SetTextW` occupy 752 unique bytes, including 683 bytes outside the frozen index. Fresh Delphi MAP confirms the sources. Full CFG and relocation replay confirm the boundaries and byte-exact match of all bodies. [Bounds](forecast.json) · [Proofs](proof.json)
 
-`GetTextW` выделяет строку UTF‑16 с завершающим нулём. Текстовые методы используют проверенную константу CRLF. Файловые обёртки владеют созданным потоком и освобождают его в `finally`. Привязки к функциям выделения строк, файловому конструктору и виртуальным методам проверены отдельно.
+`GetTextW` allocates a NUL-terminated UTF‑16 string. Text methods use the verified CRLF constant. File wrappers own the created stream and free it in `finally`. Bindings to string-allocation functions, the file constructor, and virtual methods are verified separately.
 
-После редактирования `TntWideStrings.pas` соберите [полный EXE](../../recovered/README.md) и проверьте чтение и запись файлов с Unicode-именами, смешанными окончаниями строк и пустым списком. Проверка поведения после изменения исходника и проверка на запущенной игре ожидаются.
+After editing `TntWideStrings.pas`, build the [full EXE](../../recovered/README.md) and test reading and writing files with Unicode names, mixed line endings, and an empty list. Post-edit behavior and live-game verification remain pending.

@@ -120,7 +120,7 @@ Expected output:
 
 ```text
 === Win64 Runtime DLLs (CHECK): OK ===
-Directory: ...\cossacks-deep\.local\runtime_win64
+Directory: <repo-root>\.local\runtime_win64
   [OK  ] OpenAL32.dll     arch=0x8664  exports=176 imports=[AVRT.dll, KERNEL32.dll, msvcrt.dll, ole32.dll, SHELL32.dll, USER32.dll, WINMM.dll]
   [OK  ] ogg.dll          arch=0x8664  exports= 66 imports=[KERNEL32.dll]
   [OK  ] vorbis.dll       arch=0x8664  exports= 46 imports=[KERNEL32.dll]

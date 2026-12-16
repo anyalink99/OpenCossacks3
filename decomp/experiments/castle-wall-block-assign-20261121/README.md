@@ -1,16 +1,16 @@
-# Копирование блока стены в графе замка
+# Castle Graph Wall Block Assignment
 
-`TXWallBlockItem.Assign` проверяет тип источника, копирует имя и имя шаблона,
-затем передаёт дочернюю коллекцию её виртуальному `Assign`. Полный размер
-тела составляет 63 байт, из них 63 вне исторического индекса.
+`TXWallBlockItem.Assign` checks the source type, copies the name and template name,
+and then delegates the child collection to its virtual `Assign`. Total body size
+is 63 bytes, of which 63 lie outside the historical index.
 
-Проверка получает точные границы из свежего MAP, ближайших ранее принятых
-методов и VMT `TXWallBlockItem`. Слот `Assign` `TXWallBlockCollection`, размер
-объектов и смещение поля `Children` проверяются отдельно. Коллекция остаётся
-собственностью экземпляра. VMT, менеджер строк и служба проверки класса
-сохраняют нативные границы и учитываются отдельно.
+Verification obtains exact boundaries from a fresh MAP, neighboring previously accepted
+methods, and the `TXWallBlockItem` VMT. The `TXWallBlockCollection` `Assign` slot, object
+sizes, and `Children` field offset are checked separately. The collection remains
+owned by the instance. VMT, string manager, and class-checking helper
+retain native boundaries and are tracked separately.
 
-Из корня репозитория запустите `python decomp/experiments/castle-wall-block-assign-20261121/verify.py`.
-[Proof](proof.json) хранит обе стороны CFG, адресные поля и доказательства
-владения. Проверки редактирования и поведения в игре ещё предстоят. Путь
-к EXE описан в [CONTRIBUTING.md](../../../CONTRIBUTING.md).
+From the repository root, run `python decomp/experiments/castle-wall-block-assign-20261121/verify.py`.
+[Proof](proof.json) stores both sides of the CFG, address fields, and ownership
+evidence. Edit and in-game behavior checks remain pending. The path
+to building the EXE is documented in [CONTRIBUTING.md](../../../CONTRIBUTING.md).

@@ -1,7 +1,7 @@
-# Косвенные вызовы в VCL и Indy
+# Indirect Calls in VCL and Indy
 
-Три тела из редактируемых исходников Delphi 7 дают 476 уникальных байт EXE. Из них 261 находится вне прежнего фиксированного индекса.
+Three bodies from editable Delphi 7 sources contribute 476 unique EXE bytes, of which 261 lie outside the prior pinned index.
 
-Для ComboBoxEx проверены виртуальный слот установки Items, тип указателя CoInitializeEx, загрузка из ole32.dll и запасной вызов. Для FlatSB_SetScrollProp и Indy Fetch закреплены процедуры через ранее доказанные владельцы адресов и исходные объявления. Проверены все инструкции, переходы, соглашения вызова, relocation и полный replay.
+For `ComboBoxEx`, verified the virtual `Items` setter slot, `CoInitializeEx` pointer type, `ole32.dll` load, and fallback call. For `FlatSB_SetScrollProp` and Indy `Fetch`, procedures are pinned through previously proven address owners and source declarations. All instructions, branches, calling conventions, relocations, and full replay are verified.
 
-Команда verify.py собирает три probe DLL. Проверки изменения исходников и поведения остаются открытыми.
+`verify.py` builds three probe DLLs. Source-edit and behavior checks remain open.

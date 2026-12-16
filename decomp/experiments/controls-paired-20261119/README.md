@@ -1,32 +1,32 @@
-# Controls: захват мыши, drag/drop и оконные атомы
+# Controls: Mouse Capture, Drag/Drop, and Window Atoms
 
-Проверены 14 ранее свободных функций Delphi из исходного `Controls.pas`. Все 2 226 прогнозных байт прошли свежую компиляцию, MAP, проверку границ и полного CFG, ABI, relocation и точный replay. Все 14 интервалов установлены отдельным слоем основного проекта. [Прогноз](forecast.json) · [Полные доказательства](proof.json)
+Verified 14 previously unclaimed Delphi functions from original `Controls.pas`. All 2,226 forecast bytes passed fresh compilation, MAP, boundary and full CFG checks, ABI, relocation, and exact replay. All 14 intervals are installed as a separate layer of the main project. [Forecast](forecast.json) · [Full proofs](proof.json)
 
-## Сравнение отбора
+## Selection Comparison
 
-Оба рейтинга получили одни и те же 46 свободных групп на `f030ca00`. Для сравнения выбраны две категории прогнозного размера, 200–399 и 700–899 байт. В каждой взят первый независимый кандидат каждого рейтинга из Controls на одном типе носителя. Так сохраняется близкая ожидаемая трудоёмкость по размеру; число функций различается. Весь порядок и состав четырёх семейств зафиксированы до оформления брони и первой компиляции. Работа шла попеременно на общих свидетельствах.
+Both rankings received the same 46 unclaimed groups on `f030ca00`. Two forecast-size brackets were selected for comparison: 200-399 and 700-899 bytes. In each bracket, we took the top independent candidate from each ranking in Controls on the same carrier type, keeping expected effort by size similar while function counts differed. Order and membership of all four families were frozen before claiming and first compilation. Work alternated on shared evidence.
 
-| Категория и метод | Место в своём рейтинге | Семейство | Функции | Прогноз / принято, байт | Проверки отдельных тел | Время от фиксации прогноза до последнего успеха семьи |
+| Bracket and method | Rank in own list | Family | Functions | Forecast / accepted, bytes | Individual body checks | Time from forecast freeze to last family pass |
 | --- | ---: | --- | ---: | ---: | ---: | ---: |
-| Крупная, штатный | 2 | DragObject | 6 | 811 / 811 | 13 | 424,4 с |
-| Крупная, по зависимостям | 2 | ActiveDrag | 2 | 803 / 803 | 5 | 425,2 с |
-| Средняя, по зависимостям | 1 | CaptureControl | 3 | 276 / 276 | 8 | 425,9 с |
-| Средняя, штатный | 3 | ControlAtom | 3 | 336 / 336 | 8 | 460,2 с |
+| Large, standard | 2 | DragObject | 6 | 811 / 811 | 13 | 424.4 s |
+| Large, by dependencies | 2 | ActiveDrag | 2 | 803 / 803 | 5 | 425.2 s |
+| Medium, by dependencies | 1 | CaptureControl | 3 | 276 / 276 | 8 | 425.9 s |
+| Medium, standard | 3 | ControlAtom | 3 | 336 / 336 | 8 | 460.2 s |
 
-От начала отбора до последнего строгого подтверждения прошло 8 мин 20 с, приблизительно 16,0 тыс. байт/ч на эти четыре семейства вместе. Часы в последнем столбце идут одновременно. Одна значительная часть работы, установление идентичности глобальных данных, помогала нескольким семействам. Это ограничивает сравнение скорости двух методов. Сумма времени завершённых команд подготовки и проверки по строкам составляет 3,44 / 3,33 / 2,81 / 3,95 с. Эта сумма исключает разработку свидетельств, старт процессов, координацию и одно прерванное построение свидетельства. Общая верификация, упаковка проекта и полный EXE идут после указанного интервала. Штатный рейтинг сохраняется. [Время, отказы и результаты по каждому телу](results.json)
+From selection start to the last strict confirmation took 8 min 20 s—roughly 16.0k bytes/h across all four families combined. Clocks in the last column run concurrently. A major portion of the work—establishing global data identity—helped multiple families, limiting a clean speed comparison between the two methods. Total time of completed prep and verification commands per row was 3.44 / 3.33 / 2.81 / 3.95 s, excluding evidence authoring, process startup, coordination, and one aborted evidence build. Global verification, project packaging, and full EXE build follow this window. The standard ranking is retained. [Timings, refusals, and per-body results](results.json)
 
-## Компиляции и повторные проверки
+## Compilations and Re-checks
 
-У каждого семейства был свой свежий Delphi DLL/MAP и комплект DCU. Первая проверка обнаружила недоказанную привязку у всех 14 тел. Первая серия повторов приняла девять тел. Следующая серия проверила только пять оставшихся и приняла четыре. Финальный повтор проверил только DoneControls. Итог рабочих проб — четыре компиляции, 34 проверки тел, ноль перекомпиляций для исправления привязок. После установки независимый verifier заново собирает один общий носитель и сверяет все 14 тел.
+Each family had its own fresh Delphi DLL/MAP and DCU set. The first check detected an unproven binding in all 14 bodies. The first replay round accepted nine bodies; the next checked only the remaining five and accepted four; the final replay checked only `DoneControls`. Total working probes: four compilations, 34 body checks, zero recompilations to fix bindings. After installation, the independent verifier rebuilds one combined carrier and reconciles all 14 bodies.
 
-Проверка InitControls в первой попытке построения свидетельства остановилась до выдачи результатов по трём телам. Нативный формат оконного атома использует префикс `Unicor`; Delphi использует `Delphi`. Свидетельство проверяет оба точных литерала, отдельный формат `ControlOfs`, два вызова GlobalAddAtomA, ширину сохранённого AX и соответствующие имена в MAP. InitControls служит свидетелем и не входит в установленные функции.
+Verification of `InitControls` in the first evidence-building attempt halted before producing results for three bodies. The native window-atom format uses prefix `Unicor`; Delphi uses `Delphi`. The evidence verifies both exact literals, the separate `ControlOfs` format, two `GlobalAddAtomA` calls, width of the stored `AX`, and corresponding MAP names. `InitControls` serves as a witness and is not among the installed functions.
 
-До компиляции диагностические правила публикации 711 дали ноль предупреждений на исходном VCL142-носителе. Компиляции завершились успешно. Проверки адресов в телах отдельно обнаружили отказы. У правил не было примера прежнего отказа линковки или конфликта перегрузки, на котором здесь можно было бы измерить выигрыш по времени.
+Before compilation, publication 711 diagnostic rules emitted zero warnings on the original VCL142 carrier. Compilations succeeded. Body address checks detected refusals separately. The rules had no instance of a prior link refusal or overload conflict here on which to measure time savings.
 
-Подсказки по инструкции отбросили семь упоминаний в трёх функциях. Для 13 из 14 функций средство сохранило адрес рассматриваемой пары операндов. Независимо установленное имя присутствовало в итоговом списке только в четырёх из 13 случаев. В остальных девяти его не было и в исходном перечне имён. У DragTo не сформировалась адресная проба. Семь отброшенных упоминаний не были семью сэкономленными запусками компилятора. Для следующего сравнения нужен поиск глобальных переменных раздела implementation и источников записи в них. [Исходные подсказки](preflight.json)
+Instruction hints eliminated seven mentions across three functions. For 13 of 14 functions, the tool preserved the address of the operand pair under review. The independently established name appeared in the final list in only four of 13 cases; in the other nine it was absent even from the initial name list. `DragTo` produced no address probe. The seven filtered mentions were not seven saved compiler runs. A future comparison needs lookup of `implementation`-section global variables and their write sites. [Raw hints](preflight.json)
 
-## Использование и границы
+## Usage and Boundaries
 
-Исходный модуль расположен в `decomp/recovered/pascal-vcl-142/Controls.pas`. SetCaptureControl и IsControlMouseMsg обслуживают захват и передачу сообщений мыши. DragInit, DragTo и связанные методы управляют перемещением и стыковкой. CreateHandle, WMDestroy и DoneControls обслуживают свойства окна и ресурсы модуля. Доказанные переменные используют исходное хранилище. Ссылки на TControl и TDragObject, дескрипторы окон, загруженных DLL и объекты VCL сохраняют правила владения Delphi и Win32. Программа не получает права освобождать эти ссылки через новый слой. Данные, код инициализации, Win32 и часть вызываемых процедур остаются внешними для этого объёма.
+The source unit lives in `decomp/recovered/pascal-vcl-142/Controls.pas`. `SetCaptureControl` and `IsControlMouseMsg` handle mouse capture and mouse message dispatch. `DragInit`, `DragTo`, and related methods drive dragging and docking. `CreateHandle`, `WMDestroy`, and `DoneControls` handle window properties and unit resources. Proven variables use original storage. References to `TControl` and `TDragObject`, window handles, loaded DLLs, and VCL objects preserve Delphi and Win32 ownership rules; the program gains no authority to free them via the new layer. Data, initialization code, Win32, and part of the callees remain external to this scope.
 
-Для проверки неизменённого слоя запускают `verify.py` через guarded run. Для разработки используют рабочую копию Pascal-проекта, меняют реализацию, собирают полный образ командой `python decomp/decomp.py mixed build --project PROJECT --allow-changes` и проверяют захват мыши, начало/отмену перетаскивания и уничтожение окна в принадлежащем участнику процессе. Проверка намеренной правки и GUI-поведения для этого объёма остаётся открытой.
+To verify the unmodified layer, run `verify.py` via guarded run. For development, edit the implementation in a working copy of the Pascal project, build a full image with `python decomp/decomp.py mixed build --project PROJECT --allow-changes`, and test mouse capture, drag start/cancel, and window destruction in an owned process. Intentional edit and GUI behavior testing remain open for this scope.

@@ -1,9 +1,9 @@
-# Сохранение Unicode-свойств и окно подсказки TNT
+# TNT Stored Unicode Properties and Hint Window
 
-Из Pascal установлено 21 тело на 877 уникальных байт, из них 556 вне исторического индекса. Свежий Delphi MAP, полные CFG и relocation replay подтверждают интервалы. [Границы](forecast.json) · [Доказательства](proof.json)
+21 bodies totaling 877 unique bytes are installed from Pascal, including 556 outside the historical index. Fresh Delphi MAP, full CFGs, and relocation replay confirm the intervals. [Bounds](forecast.json) · [Proofs](proof.json)
 
-Обработчики сохраняемости Caption и Hint подтверждены через опубликованные RTTI-свойства. Выбор action link привязан к DMT-селектору −39 и классам унаследованных ссылок. Окно подсказки получает и меняет Unicode-подпись, рисует текст, рассчитывает прямоугольник и активируется с проверкой типа HintInfo. Для ActivateHintData подтверждены копирование TRect, три Delphi finally-кадра и освобождение временных WideString.
+Caption and Hint storage specifiers are verified via published RTTI properties. Action-link selection is bound to DMT selector −39 and inherited link classes. The hint window reads and writes Unicode captions, draws text, computes its rectangle, and activates with a HintInfo type check. For ActivateHintData, TRect copying, three Delphi finally frames, and temporary WideString cleanup are confirmed.
 
-Проверка типа HintInfo, инициализация Forms.Screen и определения классов действий пока остаются зависимостями от базового образа. Доказательство закрепляет их вызовы и владение. Для устранения этой зависимости нужны установка Pascal-предиката с обработчиком исключения и доказанное замещение инициализации и VMT.
+The HintInfo type check, Forms.Screen initialization, and action class definitions currently remain base-image dependencies; the proof pins their calls and ownership. Removing that dependency requires installing the Pascal predicate with its exception handler and proven replacement of initialization and VMTs.
 
-После правки соберите [полный EXE](../../recovered/README.md). Проверьте сохранение Unicode-свойств, смену action link, расчёт размера и отображение подсказки с данными и без них. Проверка редактирования и выполнения ожидается.
+After editing, build the [full EXE](../../recovered/README.md). Test Unicode property persistence, action-link switching, hint sizing, and displaying hints with and without data. Source-edit and runtime verification remain pending.

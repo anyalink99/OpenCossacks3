@@ -1,22 +1,22 @@
-# Конструктор и ввод SynEdit
+# SynEdit Constructor and Input
 
-Установлены TCustomSynEdit.Create, WMMouseWheel и два метода привязки
-клавиш TSynEditKeyStroke. Стенд SynLocaleProbe собирается из закреплённых
-редактируемых исходников SynEdit.
+Installed `TCustomSynEdit.Create`, `WMMouseWheel`, and two `TSynEditKeyStroke`
+key-binding methods. The `SynLocaleProbe` harness builds from pinned editable
+SynEdit sources.
 
-Конструктор сохраняет создание списков строк, истории правок и меток,
-таймера, шрифта и компонентов отрисовки. Для обработчиков сверены VMT
-конструктора и записи указателя кода вместе с Self в соответствующей
-паре полей события. Типы VMT и локальные константы проверены отдельно.
-Сеттерам клавиш сопоставлены каждый ранее принятый помощник и ABI
-ресурсной ошибки. Для прокрутки подтверждено хранилище Controls.Mouse,
-которое заполняет Controls.InitControls.
+The constructor preserves creation of line lists, edit history and marks,
+timer, font, and rendering components. For event handlers, verified constructor
+VMT and writing code pointer plus `Self` into the corresponding event field
+pair. VMT types and local constants are checked separately.
+Key setters are matched against every previously accepted helper and the
+resource-error ABI. For wheel scrolling, confirmed `Controls.Mouse` storage
+populated by `Controls.InitControls`.
 
 ```powershell
 python decomp/experiments/delphi-synedit-construction-and-input-20261121/verify.py
 ```
 
-Исходники лежат в decomp/recovered/pascal-synedit79/upstream. После
-правки обновите доказательства и выполните процедуру сборки и оконной
-проверки из [CONTRIBUTING](../../../CONTRIBUTING.md). Фактическая
-редакция исходников с полной сборкой и проверка в игре ожидаются.
+Sources live in `decomp/recovered/pascal-synedit79/upstream`. After
+editing, update proofs and follow the build and window testing procedure in
+[CONTRIBUTING](../../../CONTRIBUTING.md). Actual source editing with full
+build and in-game verification remain pending.

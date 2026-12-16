@@ -1,7 +1,7 @@
-# Ошибка недопустимой операции с NULL Variant
+# Invalid NULL Variant Operation Error
 
-В основном проекте восстановлено 84 байта `VarInvalidNullOp` из [редактируемого Pascal](../../recovered/pascal-variant-source-probe-20261121/C3StockVariants.pas). Полное тело поднимает `EVariantInvalidNullOpError` со штатной строкой ресурса. Delphi runtime управляет выделением исключения, передачей управления и освобождением временной строки.
+84 bytes of `VarInvalidNullOp` have been recovered in the main project from [editable Pascal](../../recovered/pascal-variant-source-probe-20261121/C3StockVariants.pas). The full body raises `EVariantInvalidNullOpError` with the stock resource string. The Delphi runtime handles exception allocation, control transfer, and releasing the temporary string.
 
-[Доказательство](proof.json) фиксирует исходное объявление, свежий MAP, полный CFG и точные релокации. Оно подтверждает класс исключения через VMT, читаемый строковый ресурс через идентичность дескрипторов и двоично проверенный ABI загрузчика ресурса. Тело воспроизводит закреплённые 84 байта.
+The [proof](proof.json) records the source declaration, fresh MAP, full CFG, and exact relocations. It confirms the exception class via its VMT, the readable string resource via descriptor identity, and the binary-verified ABI of the resource loader. The body reproduces the anchored 84 bytes.
 
-Запустите `verify.py` в активном guarded run для повторной компиляции и replay. Для проверки изменения создайте отдельный клон, измените обработку недопустимого NULL Variant, обновите доказательство и [соберите смешанный EXE](../../recovered/README.md). В собственном процессе проверьте тип и текст исключения при недопустимой операции с NULL Variant. Проверка правки и выполнение в игре ожидаются.
+Run `verify.py` under an active guarded run to recompile and replay. To test an edit, create a separate clone, modify the invalid NULL Variant handling, update the proof, and [build the mixed EXE](../../recovered/README.md). In an owned process, verify the exception type and message on an invalid NULL Variant operation. Edit verification and in-game execution remain pending.

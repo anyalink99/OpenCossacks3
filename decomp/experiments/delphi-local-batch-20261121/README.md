@@ -1,20 +1,20 @@
-# Локальный пакет VCL и RTL Delphi 7
+# Local Delphi 7 VCL and RTL Batch
 
-Пакет подключает Pascal из существующих стендов VCLProbe142 и RTLProbe123.
-В нём операции с изображениями и метафайлами, ограничения дочерних окон,
-раскладка панелей и списков, создание элементов управления, отрисовка,
-сохранение значений таблицы и перегрузка TypInfo.GetPropInfo.
+This batch wires Pascal from existing `VCLProbe142` and `RTLProbe123` harnesses.
+It covers image and metafile operations, child window constraints,
+panel and list layout, control creation, painting,
+grid value storage, and a `TypInfo.GetPropInfo` overload.
 
-Проверка сопоставляет полную сигнатуру и лексического родителя со строками
-свежего MAP. Она проверяет границы, ABI, CFG, релокации и побайтовый replay
-обоих образов. Привязка из архива используется после сверки машинных байтов
-обеих сторон и повторного replay. При установке проверяются интервалы
-манифеста и ledger. Локальная сверка claims зафиксирована в cases.json.
-Тела из предыдущих слоёв исключены из нового зачёта.
+Verification matches full signatures and lexical parents against lines of a
+fresh MAP, checking bounds, ABI, CFG, relocations, and byte-exact replay of
+both images. Archived bindings are reused only after checking machine bytes on
+both sides and repeating replay. Installation checks manifest and ledger
+intervals. Local claim reconciliation is recorded in `cases.json`.
+Bodies from earlier layers are excluded from new credit.
 
-Из корня репозитория запустите
+From the repository root, run
 `python decomp/experiments/delphi-local-batch-20261121/verify.py`.
-Путь проверки редактирования описан в [руководстве сборки](../../recovered/README.md).
-Изменения алгоритмов и поведения остаются на стадии пробной правки и проверки
-в игре. Объекты окон, экранный контекст, ресурсы и общие RTL-данные остаются
-у существующих владельцев.
+Edit verification workflow is described in the [build guide](../../recovered/README.md).
+Algorithmic and behavioral edits remain for test-edit and in-game verification.
+Window objects, screen context, resources, and shared RTL data remain with
+their existing owners.

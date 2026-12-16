@@ -93,7 +93,7 @@ class Contracts(unittest.TestCase):
         self.reject(self.f, lambda x: x['frames'][0].update(generation_id='missing'))
 
     def test_source_coordinates(self):
-        raw = 'а\r\nb\nc\rd'.encode('utf-8')
+        raw = '\u00e9\r\nb\nc\rd'.encode('utf-8')
         for offset, expected in [(0, (1, 0)), (2, (1, 2)), (4, (2, 0)), (6, (3, 0)), (8, (4, 0)), (9, (4, 1))]:
             self.assertEqual(expected, wire.byte_position(raw, offset))
         with self.assertRaises(wire.ContractError):

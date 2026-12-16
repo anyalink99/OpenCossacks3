@@ -1,40 +1,40 @@
-# Архивные проверки оптимизаций процесса
+# Archived Process-Optimization Benchmarks
 
-Базовая ревизия `1dc86417`. Проверки используют сохранённые артефакты, исторические отчёты и самостоятельный тест Delphi. Результаты замеров относятся к этим входам.
+Baseline revision `1dc86417`. Checks use saved artifacts, historical reports, and a standalone Delphi test. Measurement results apply to these inputs.
 
-## Пакет 1, 3 и 2
+## Packages 1, 3, and 2
 
-**1. Индекс PE-релокаций.** Сравнили штатный кэш одного образа с тем же кэшем и `load_indexed_pe` на промахах. У обоих вариантов 492 загрузки и 372 разбора. В трёх чередующихся парах совпали 12 537 решений по адресам и байтам тел, включая 11 479 привязок MAP. Отдельно сверили базы, секции, импорт, экспорт, адреса и типы релокаций у всех 294 различных PE. Проверили изменение адреса, тип с переходом на общий путь и повреждённый размер блока. [Замеры](pe.json)
+**1. PE relocation index.** Compared the standard single-image cache against the same cache using `load_indexed_pe` on misses. Both variants executed 492 loads and 372 parses. Across three alternating pairs, 12,537 address and body-byte decisions matched, including 11,479 MAP bindings. Separately verified bases, sections, imports, exports, relocation addresses, and types across all 294 distinct PEs. Tested address mutation, fallback-path type mutation, and corrupted block size. [Measurements](pe.json)
 
-| Медиана | Штатный PE | Индексированный PE |
+| Median | Standard PE | Indexed PE |
 | --- | ---: | ---: |
-| Разбор и поиск в кэше | 15,75 с | 1,81 с |
-| Архивный повтор с проверкой привязок | 20,76 с | 6,16 с |
-| Пиковый рабочий набор | 139,27 МиБ | 102,79 МиБ |
+| Parse and cache lookup | 15.75 s | 1.81 s |
+| Archived replay with binding verification | 20.76 s | 6.16 s |
+| Peak working set | 139.27 MiB | 102.79 MiB |
 
-**3. Профиль.** WPR вернул `0x80070032` для CPU/FileIO в файловом режиме и для GeneralProfile в памяти. ETL не получен. Отдельный запуск `cProfile` с индексом показал 6,60 с в `MapCache.load`, включая 5,06 с в `map_entries`. Внутри парсера каждый символ сейчас ищет владельца перебором вкладов модулей. На разбор импорта ушло 2,37 с. Это вложенные времена отдельного профилируемого запуска. Его результат по привязкам совпал с обычными замерами. [Статус WPR и профиль](profile.json) · [Верхние строки профиля](archive-profile.txt)
+**3. Profile.** WPR returned `0x80070032` for CPU/FileIO in file mode and for GeneralProfile in memory; no ETL was obtained. A separate `cProfile` run with the index showed 6.60 s in `MapCache.load`, including 5.06 s in `map_entries`. Inside the parser, each symbol currently searches for its owner by scanning module contributions. Import parsing took 2.37 s. These are inclusive times of a separate profiled run whose binding outputs matched regular runs. [WPR status and profile](profile.json) · [Top profile lines](archive-profile.txt)
 
-**2. Влияние изменения DLL/MAP.** Из прогона `original-1` и `ranges-3` взяты по одной аутентифицированной паре для `pascal-stock-rtl` и `pascal-camera-presets`. Для каждой совпали входы компилятора, а хеши DLL и MAP изменились. У 55 и 29 сравнимых тел совпали адрес, граница MAP, байты тела и релокации внутри него. Для 34 дополнительных символов RTL не удалось установить однозначную границу этим способом. Контроли обнаружили подмену байта тела, адреса, границы MAP и типа релокации при прежних байтах тела. Эти 84 совпадения обозначают кандидатов для дальнейшего анализа влияния. Решение о пропуске полного доказательства требует полной модели входов, включая внешние ссылки и связанные данные. [Построчная сверка](impact.json)
+**2. Impact of DLL/MAP changes.** One authenticated pair each for `pascal-stock-rtl` and `pascal-camera-presets` was taken from runs `original-1` and `ranges-3`. Compiler inputs matched in both cases while DLL and MAP hashes changed. Across 55 and 29 comparable bodies, address, MAP boundary, body bytes, and internal relocations matched. For 34 additional RTL symbols, no unambiguous boundary could be established this way. Controls detected mutations in body byte, address, MAP boundary, and relocation type with unchanged body bytes. These 84 matches identify candidates for further impact analysis; skipping full proof requires a complete input model including external references and linked data. [Row-by-row check](impact.json)
 
-## Пакет 4 и 5
+## Packages 4 and 5
 
-**4. Минимизация Delphi.** Автоматически сократили шесть правок собственной программы до двух за 11 компиляций. Чтобы сохранить наблюдаемое изменение между двумя вызовами, понадобились именованная временная переменная и изменение аргумента с компенсацией возвращаемого значения. Исключение любой из двух правок меняло последовательность. Все варианты прошли проверку значения и числа вызовов. [Флаги, инструкции и минимальный пример](delphi.json)
+**4. Delphi minimization.** Automatically reduced six edits to a standalone program down to two in 11 compilations. Preserving the observed change between two calls required a named temporary variable and an argument change with return-value compensation. Removing either edit altered the sequence. All variants passed value and call-count checks. [Flags, instructions, and minimal example](delphi.json)
 
-**5. BSim.** Оценили 20 известных соответствий среди 60 кандидатов по двум сохранённым DLL. Скрипт Ghidra 12.1 использовал адреса и анонимные идентификаторы. Одинаковые байты исключались для каждого запроса, равные оценки считались по наихудшему месту. BSim дал 20 попаданий в первую пятёрку, из них 13 на первое место. Скрытая по именам эвристика банка по общим вызовам и длинам инструкций дала 15 попаданий в первую пятёрку. Выборка основана на известных MAP-именах в одной паре, при этом адресные отличия в коде могли использоваться при отборе. Подготовка и поиск BSim заняли 15,93 с. [Ранги и оценки](bsim.json)
+**5. BSim.** Evaluated 20 known matches among 60 candidates across two saved DLLs. The Ghidra 12.1 script used addresses and anonymous identifiers. Identical bytes were excluded per query, and tied scores were ranked by worst place. BSim achieved 20 top-5 hits, 13 of them ranked #1. The name-blind observation-bank heuristic using shared calls and instruction lengths achieved 15 top-5 hits. The sample is based on known MAP names within one pair, and address differences in code could influence selection. BSim setup and search took 15.93 s. [Ranks and scores](bsim.json)
 
-## Архивная часть №15
+## Archived Part #15
 
-До чтения квитанций заморозили четвёртый порядок. Сначала идут семейства с положительным числом готовых байтов, внутри групп сохраняется порядок по прогнозу байт/мин. Для 11 снимков сравнили первую десятку с очередной принятой квитанцией. На четырёх снимках с сохранёнными таймерами повторно вычислили число проб до лимита, время первого результата и байты в бюджете 5, 7 и 10 секунд.
+A fourth ordering was frozen before reading receipts: families with positive ready-byte counts come first, preserving predicted bytes/min order within each group. Across 11 snapshots, the top ten were compared against the next accepted receipt. On four snapshots with saved timers, we recomputed probe count to limit, time to first result, and bytes within 5-, 7-, and 10-second budgets.
 
-| Политика | Принятые байты из следующих квитанций в первой десятке |
+| Policy | Accepted bytes from subsequent receipts in top ten |
 | --- | ---: |
-| По размеру | 181 |
-| По готовности | 685 |
-| По прогнозу байт/мин | 507 |
-| Готовые сначала, затем прогноз внутри группы | 507 |
+| By size | 181 |
+| By readiness | 685 |
+| By predicted bytes/min | 507 |
+| Ready first, then forecast within group | 507 |
 
-На четырёх снимках с таймерами гибрид сохранил результат прогноза. За семь секунд на снимках Click и SetDown прогноз дал 3 201 байт за 36 проб, а сортировка по размеру — 4 943 за 43. Эти интервалы берутся из сохранённых повторов. №15 остаётся отложенным до сравнения на новых семействах с учётом поиска доказательств и компиляции. [Полный расчёт](ranking15.json)
+On the four timed snapshots, the hybrid matched the forecast result. Within seven seconds on the `Click` and `SetDown` snapshots, the forecast yielded 3,201 bytes in 36 probes while size ordering yielded 4,943 in 43. These intervals come from saved replays. #15 remains deferred until compared on new families including proof search and compilation. [Full calculation](ranking15.json)
 
-## Повторение
+## Reproduction
 
-Запускайте скрипты из корня проекта на Python 3.10 из окружения recovery. Для ресурсоёмких замеров используйте рабочий claim. Входы для PE и BSim — каталог `artifacts` успешного `canonical-pe-cache-20261120/verify_archive.py`. Для сравнения артефактов нужны сохранённые канонические квитанции обоих прогонов. Скрипты и пути к входам находятся в этом каталоге. Временные файлы DLL, проект Ghidra и трассы хранятся локально.
+Run scripts from the project root using Python 3.10 from the recovery environment. Use an active claim for resource-intensive benchmarks. Inputs for PE and BSim come from the `artifacts` directory of a passing `canonical-pe-cache-20261120/verify_archive.py`. Artifact comparisons require saved canonical receipts from both runs. Scripts and input paths are in this directory; temporary DLLs, Ghidra project, and traces are stored locally.

@@ -1,7 +1,7 @@
-# Жизненный цикл меню и поиск кнопки ComCtrls
+# ComCtrls Menu Hook Lifecycle and Button Lookup
 
-В локальную сборку включены `InitToolMenuHooks`, `ReleaseToolMenuHooks` и отдельное тело вложенной `FindButton`, 283 уникальных байта. [Исходник](../../recovered/pascal-vcl-142/ComCtrls.pas) · [Доказательство](proof.json)
+`InitToolMenuHooks`, `ReleaseToolMenuHooks`, and the separate body of nested `FindButton` (283 unique bytes) are included in the local build. [Source](../../recovered/pascal-vcl-142/ComCtrls.pas) · [Proof](proof.json)
 
-Принятые тела используют исходные ячейки хука, ссылки на элементы меню и индекса. Установка и снятие хука подтверждены по одним и тем же Win32-адресатам и независимым обращениям к ячейкам. `FindButton` пользуется исходной панелью и возвращает заимствованную ссылку. Нативные владельцы данных, внешний callback `ToolMenuGetMsgHook` и его оставшиеся зависимости сохраняются.
+The accepted bodies use the original hook slots, menu item references, and index. Hook installation and removal are confirmed by matching Win32 targets and independent accesses to the slots. `FindButton` operates on the original toolbar and returns a borrowed reference. Native data owners, the external `ToolMenuGetMsgHook` callback, and its remaining dependencies are preserved.
 
-Свежий `verify.py` через guarded run проверяет все три тела на Delphi DLL/MAP, включая полные CFG, ABI и replay. Для проверки правки соберите [полный образ](../../recovered/README.md) из рабочей копии и проверьте в своём процессе установку и снятие хука, выбор следующей и предыдущей кнопок. Эти сценарии пока открыты.
+A fresh `verify.py` via guarded run checks all three bodies against the Delphi DLL/MAP, including full CFGs, ABI, and replay. For edit testing, build a [full image](../../recovered/README.md) from a working copy and test hook install/uninstall and next/previous button selection in your own process. Those scenarios remain open.

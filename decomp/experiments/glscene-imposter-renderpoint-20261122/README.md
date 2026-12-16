@@ -1,7 +1,7 @@
-# Точка рендеринга GLScene Imposter
+# GLScene Imposter Render Point
 
-Свежая компиляция `GLImposter.pas`, подробный MAP, RTTI свойства `RenderPoint` и релокация адреса callback подтвердили 85 байт за пределами замороженного индекса. `SetRenderPoint` занимает `[0055E1A8,0055E1F7)`, `RenderPointFreed` — `[0055E1F8,0055E1FE)`.
+Fresh compilation of `GLImposter.pas`, a detailed MAP, RTTI for the `RenderPoint` property, and the callback address relocation confirmed 85 bytes outside the frozen index: `SetRenderPoint` occupies `[0055E1A8,0055E1F7)` and `RenderPointFreed` occupies `[0055E1F8,0055E1FE)`.
 
-Доказательство сохраняет полный CFG, границы владения, ABI событий и точный replay. Нативный мост удаления уведомления проверен через слот `Notification` класса точки рендеринга и полный путь до `RemoveFreeNotification`. Для `RegisterCallBack` и `UnRegisterCallBack` проверены сохранённые доказательства, класс-получатель и расположение двух указателей метода в стеке.
+The proof preserves the full CFG, ownership boundaries, event ABI, and exact replay. The native notification-removal bridge is verified through the render-point class's `Notification` slot and the full path to `RemoveFreeNotification`. For `RegisterCallBack` and `UnRegisterCallBack`, saved proofs, receiver class, and stack layout of the two method pointers are verified.
 
-Повторная проверка выполняется командой `python decomp/experiments/glscene-imposter-renderpoint-20261122/verify.py`. Общий checkpoint, проверка правки исходника и проверка поведения остаются открытыми. Для проверки поведения нужны назначение, замена и освобождение точки рендеринга при живом impostor builder.
+Re-run verification with `python decomp/experiments/glscene-imposter-renderpoint-20261122/verify.py`. Full checkpoint, source-edit check, and behavioral verification remain open; behavioral testing requires assigning, replacing, and freeing a render point with a live impostor builder.

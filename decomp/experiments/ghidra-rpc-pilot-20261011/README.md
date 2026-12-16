@@ -1,81 +1,81 @@
-# Ghidra RPC → Delphi: пилот на 40 функциях
+# Ghidra RPC → Delphi: 40-Function Pilot
 
-Проведён 11 октября 2026 года (Москва). **36 из 40 тел функций прошли строгое сравнение после компиляции Pascal.** Первый проход дал 20 совпадений; ещё два прохода с обратной связью компилятора — 36. Совместная пересборка всех 36 повторила результат. Три намеренно неправильных кандидата были отвергнуты.
+Run on October 11, 2026 (Moscow). **36 of 40 function bodies passed strict comparison after Pascal compilation.** Pass 1 yielded 20 matches; two additional passes with compiler feedback reached 36. Combined rebuilding of all 36 reproduced the result. Three intentionally broken candidates were rejected.
 
-| Группа | Выбрано | Принято |
+| Group | Selected | Accepted |
 |---|---:|---:|
-| Без ветвлений и вызовов | 10 | 9 |
-| Ветвления | 20 | 20 |
-| Циклы | 5 | 3 |
-| Обёртки с вызовами | 5 | 4 |
-| Всего | 40 | 36 |
+| No branches or calls | 10 | 9 |
+| Branches | 20 | 20 |
+| Loops | 5 | 3 |
+| Call wrappers | 5 | 4 |
+| Total | 40 | 36 |
 
-Это **425 байт выбранного кода и 367 байт принятых тел**, а не восстановление 90% игры. Фактический размер функций — **8–22 байта**. Выборка намеренно состоит из небольших функций, отсутствующих в текущих Pascal-наборах проекта: по одной нормализованной форме инструкций, самые короткие первыми, без FPU, SEH, косвенного управления и адресов данных образа. Она зафиксирована до получения результатов в `selection.json` и не заменялась после неудач.
+This represents **425 bytes of selected code and 367 bytes of accepted bodies**, not 90% game recovery. Actual function sizes are **8–22 bytes**. The sample intentionally targets small functions absent from current project Pascal sets: one per normalized instruction shape, shortest first, excluding FPU, SEH, indirect control flow, and image-data addresses. It was frozen in `selection.json` before seeing results and never substituted after failures.
 
-## Что именно проверено
+## What Was Verified
 
-1. Ghidra RPC прочитал байты, декомпиляцию, блоки CFG и исходящие ссылки для каждой функции. Все 40 прочитанных тел совпали с эталонным EXE.
-2. Агент написал Pascal-гипотезы по этому контексту и дизассемблированию. Это работа агента с инструментами, а не автономная нейронная модель декомпиляции. Исходники не содержат ASM, инъекции исходных байтов или абсолютных адресов кода.
-3. Использован уже закреплённый компилятор проекта `tools/Delphi7/bin/DCC32.EXE`, с оптимизацией и прежними библиотеками. Его хеши проверены штатным сборщиком.
-4. Границы скомпилированного тела определялись независимо от длины эталона: по принадлежности символа в MAP и достижимому CFG до всех выходов. Сравнивалось полное тело, а не префикс нужной длины.
-5. Неизменённые `address_link.py` и `graph_link.py` проверяли инструкции, границы, CFG и все байты. Разрешались только доказанные соответствия адресов внутренних переходов и явно объявленных целей CALL.
+1. Ghidra RPC fetched bytes, decompilation, CFG blocks, and outgoing references for each function. All 40 fetched bodies matched the reference EXE.
+2. The agent authored Pascal hypotheses from that context and disassembly. This is tool-assisted agent work, not an autonomous neural decompiler. Sources contain no inline ASM, raw byte injection, or absolute code addresses.
+3. The project's already pinned `tools/Delphi7/bin/DCC32.EXE` compiler was used with optimization and existing libraries; its hashes are verified by the standard builder.
+4. Compiled body boundaries were derived independently of reference length using MAP symbol ownership and reachable CFG to all exits. The full body was compared, not a fixed-length prefix.
+5. Unmodified `address_link.py` and `graph_link.py` verified instructions, boundaries, CFG, and every byte. Only proven correspondences for internal branch targets and explicitly declared `CALL` targets were permitted.
 
-**32 тела совпали буквально байт в байт.** Для четырёх обёрток совпадение получено с привязкой относительного CALL к исходной цели. Заглушки зависимостей нужны только для компиляции и **не являются восстановленными реализациями**. В итоговой DLL вызовы направлены в заглушки; это проверочный артефакт, а не готовый игровой модуль.
+**32 bodies matched literally byte-for-byte.** For four wrappers, matching used relative `CALL` binding to the source target. Dependency stubs exist solely for compilation and **are not recovered implementations**. Calls in the output DLL jump into stubs; it is a verification artifact, not a playable game module.
 
-Имена, типы объектов и исходные объявления Delphi не восстановлены достоверно. Представленные сигнатуры — гипотезы, обеспечившие нужный код; в частности, совпадение не доказывает, что функция была методом или имела именно такие аргументы. Декомпилятор иногда выводит неверный тип результата: для `0055602C` он показывает конкатенацию частей регистра вместо чтения `Word`; в других местах — `void` при содержательном EAX.
+Original names, object types, and Delphi declarations are not reliably recovered. Presented signatures are hypotheses that emit the required code; in particular, a match does not prove a function was a method or took those exact parameters. The decompiler occasionally infers wrong return types: for `0055602C` it shows register-part concatenation instead of a `Word` read; elsewhere it reports `void` despite a meaningful `EAX`.
 
-## Время и предел вывода об ускорении
+## Timing and Speedup Limits
 
-| Измерение | Результат |
+| Measurement | Result |
 |---|---:|
-| Первичные 160 RPC-запросов, включая запуск CLI | 41,27 с |
-| Компиляция и сравнение, первый проход / 40 кандидатов | 1,06 с |
-| Второй проход / 20 кандидатов | 0,51 с |
-| Третий проход / 8 кандидатов, включая уточнение одной принятой ABI-гипотезы | 0,33 с |
-| Совместная повторная проверка 36 принятых кандидатов | 0,77 с |
-| Проверка трёх отрицательных примеров | 0,26 с |
-| От фиксации выборки до третьего прохода, примерно по временам файлов | 6 мин 41 с |
+| Initial 160 RPC requests, including CLI startup | 41.27 s |
+| Compile and compare, pass 1 / 40 candidates | 1.06 s |
+| Pass 2 / 20 candidates | 0.51 s |
+| Pass 3 / 8 candidates, including refining one accepted ABI hypothesis | 0.33 s |
+| Combined re-verification of 36 accepted candidates | 0.77 s |
+| Verification of three negative examples | 0.26 s |
+| From freezing selection to pass 3 (approx. by file timestamps) | 6 min 41 s |
 
-Последнее число включает подготовку кода проверки, чтение контекста, написание и правку исходников. Оно исключает первоначальную установку инструмента, последующую повторную проверку и оформление отчёта; это наблюдение одной сессии, не воспроизводимый бенчмарк производительности модели. Время самого компилятора не равно времени восстановления. Расход токенов не инструментирован.
+The final figure covers preparing verification code, reading context, writing, and editing sources. It excludes initial tool setup, subsequent re-verification, and report writing; it is a single-session observation, not a reproducible model benchmark. Compiler runtime does not equal recovery time, and token spend was not instrumented.
 
-Старый `primitive_recovery.recognize` на той же фиксированной выборке дал **0/40 принятых**, распознав один кандидат, который не совпал после компиляции. Его полный прогон занял 10,14 с. Это сравнение **покрытия с простым распознавателем**, не контрольная группа «та же модель без Ghidra RPC». Поэтому коэффициент ускорения **не измерен**, деление этих времён было бы некорректно.
+The legacy `primitive_recovery.recognize` scored **0/40 accepted** on the same frozen sample, recognizing one candidate that failed post-compile matching; its full run took 10.14 s. That compares **coverage against a simple recognizer**, not a "same model without Ghidra RPC" control group. Therefore speedup is **not measured**, and dividing those times would be invalid.
 
-Практический результат: получение контекста через RPC и цикл «Pascal → компилятор → точное сравнение → правка» работают и расширяют покрытие. Для измерения ускорения следующая серия должна иметь независимые сопоставимые выборки, один бюджет времени/токенов, одну модель и варианты с RPC и без него. Для оценки всей игры нужны более крупные функции, строки, методы/VMT, FPU, SEH и вызовы со сложными зависимостями.
+Practical takeaway: pulling context via RPC and iterating through "Pascal → compiler → exact compare → edit" works and expands coverage. Measuring speedup requires independent comparable samples, equal time/token budgets, one model, and both RPC and non-RPC arms. Assessing full-game coverage requires larger functions, strings, methods/VMTs, FPU, SEH, and calls with complex dependencies.
 
-## Четыре непринятые функции
+## Four Unaccepted Functions
 
-| Адрес | Причина последнего отказа |
+| Address | Final rejection reason |
 |---|---|
-| `005F9B88` | Нормализация Boolean/ByteBool/Integer даёт иной код; оригинал использует `sbb`, который также не поддерживает текущая проверка границ |
-| `0054B434` | Поиск в связном списке: лишнее перемещение регистра в Pascal-кандидате |
-| `008D3948` | Копирование слов: лишний `test`/другая проверка счётчика цикла |
-| `004D5524` | Не воспроизведён исходный стековый слот `push edx` / `pop ecx` вокруг вызова |
+| `005F9B88` | `Boolean`/`ByteBool`/`Integer` normalization emits different code; original uses `sbb`, which is also unsupported by the current boundary checker |
+| `0054B434` | Linked-list search: extra register move in the Pascal candidate |
+| `008D3948` | Word copy: extra `test`/different loop counter check |
+| `004D5524` | Original `push edx` / `pop ecx` stack slot around the call not reproduced |
 
-Эти кандидаты сохранены вместе с диагностикой, но не включены в принятое множество. Условия приёмки ради них не ослаблялись.
+These candidates are retained with diagnostics but excluded from the accepted set; acceptance criteria were not loosened for them.
 
-## Подключение и особенности базы
+## Connection and Database Notes
 
-Использован [cellebrite-labs/ghidra-rpc](https://github.com/cellebrite-labs/ghidra-rpc/tree/5b5cb7ba4666215122718ce1ac5a1299ea3db722), ревизия `5b5cb7ba4666215122718ce1ac5a1299ea3db722`. Скилл установлен в `C:\Users\stasi\.codex\skills\ghidra-rpc`; команды запускаются там через `uv run ghidra-rpc`. Локальный headless-проект: `C:\re\experiments\ghidra-rpc-pilot-20261011\cossacks.gpr`, копия исходного проекта `C:\re\projects_ro\cossacks.gpr`.
+Used [cellebrite-labs/ghidra-rpc](https://github.com/cellebrite-labs/ghidra-rpc/tree/5b5cb7ba4666215122718ce1ac5a1299ea3db722), revision `5b5cb7ba4666215122718ce1ac5a1299ea3db722`. The skill is installed at `C:\Users\stasi\.codex\skills\ghidra-rpc`; commands run there via `uv run ghidra-rpc`. Local headless project: `C:\re\experiments\ghidra-rpc-pilot-20261011\cossacks.gpr`, copied from the original `C:\re\projects_ro\cossacks.gpr`.
 
-Ghidra отказалась открывать проект из пути с компонентом `.local`; поэтому база размещена вне такого пути. После перезапуска daemon список открытых программ оказался пустым: `connect` явно открывает сохранённый `/cossacks.exe` через `load --no-analyze`, затем проверяет metadata. Переимпорт и повторный полный анализ не нужны.
+Ghidra refused to open a project whose path contained `.local`, so the database was placed outside such paths. After a daemon restart, the open-programs list was empty: `connect` explicitly opens saved `/cossacks.exe` via `load --no-analyze` and checks metadata. Re-import and full re-analysis are unnecessary.
 
-Неиспользуемая копия первого запуска в `decomp/.local/ghidra-rpc-pilot-20261011/ghidra` осталась на диске: автоматическая проверка заблокировала её рекурсивное удаление без подробной причины. Рабочая база находится в `C:\re\experiments`; эта копия для повторения не нужна.
+An unused copy from the first run at `decomp/.local/ghidra-rpc-pilot-20261011/ghidra` remained on disk because an automated check blocked recursive deletion without detail. The active database lives in `C:\re\experiments`; that copy is not needed for reproduction.
 
-Первоначально Ghidra не имела определений по трём адресам. `create-function` добавил их **только в исследовательскую копию**. По `007175B8` инструмент сообщил тело длиной 1 байт, хотя независимый индекс и EXE содержат 8; декомпиляция при этом получилась осмысленной, а listing начинался со следующего адреса с предупреждением. Поэтому ни псевдокод, ни границы Ghidra не использовались как доказательство совпадения. Первичные ошибки и результаты повторных запросов сохранены отдельно. Локальное описание проблем записано в `%TEMP%\ghidra-rpc-issues-20261011-cossacks.md`.
+Ghidra initially lacked function definitions at three addresses; `create-function` added them **only in the research copy**. At `007175B8`, the tool reported a 1-byte body although the independent index and EXE have 8 bytes; decompilation still looked plausible while the listing started at the next address with a warning. Consequently, neither Ghidra pseudocode nor Ghidra boundaries were trusted as match evidence. Initial errors and retry results are saved separately. A local issue log was written to `%TEMP%\ghidra-rpc-issues-20261011-cossacks.md`.
 
-Metadata `compiler=borlanddelphi` определяет семейство, **не точную версию Delphi**. Совпадения с закреплённым Delphi 7 показывают совместимость генерации этих тел, но сами по себе не доказывают точную версию исходного компилятора.
+Metadata `compiler=borlanddelphi` identifies the family, **not the exact Delphi version**. Matches with pinned Delphi 7 demonstrate codegen compatibility for these bodies, not proof of the exact original compiler version.
 
-## Артефакты и повторение
+## Artifacts and Reproduction
 
-- `summary.json`: результаты по каждой функции, хеши входов, компилятора через manifest, проверок и исходников, измерения и ограничения.
-- `evidence/`: первичные JSON-ответы Ghidra для всех 40 функций; `missing-function-repair*.json` и `supplemental-disassembly.json`: последующие действия и диагностика.
-- `round*-submissions.json`, `round*-report.json`: все три прохода с исходниками и отказами.
-- `pascal/`: 36 принятых модулей и `Pilot.dpr`; декларации зависимостей имеют проверочные заглушки.
-- `accepted-validation-report.json`, `negative-validation-report.json`: повторная проверка принятого множества и отрицательных примеров.
-- `propose.py`, `refine.py`, `refine_last.py`: записанные решения агента, не универсальный декомпилятор.
-- `decomp/toolchain/c3/ghidra_rpc_pilot.py`: подключение, фиксация выборки, сбор контекста, baseline и независимая проверка кандидатов.
+- `summary.json`: per-function outcomes, hashes of inputs, manifest-pinned compiler, verifiers, and sources, plus timings and limits.
+- `evidence/`: raw Ghidra JSON responses for all 40 functions; `missing-function-repair*.json` and `supplemental-disassembly.json` capture follow-up actions and diagnostics.
+- `round*-submissions.json`, `round*-report.json`: all three passes with sources and failures.
+- `pascal/`: 36 accepted units and `Pilot.dpr`; dependency declarations use verification stubs.
+- `accepted-validation-report.json`, `negative-validation-report.json`: combined re-verification of accepted items and negative controls.
+- `propose.py`, `refine.py`, `refine_last.py`: recorded agent solutions, not a general decompiler.
+- `decomp/toolchain/c3/ghidra_rpc_pilot.py`: connection, sample freezing, context collection, baseline, and independent candidate verification.
 
-Из корня репозитория, в подготовленном окружении этой машины:
+From the repository root in a prepared environment on this machine:
 
 ```powershell
 python decomp/toolchain/c3/ghidra_rpc_pilot.py connect
@@ -83,6 +83,6 @@ python decomp/toolchain/c3/ghidra_rpc_pilot.py evaluate-batch --submissions deco
 python decomp/toolchain/c3/ghidra_rpc_pilot.py evaluate-batch --submissions decomp/experiments/ghidra-rpc-pilot-20261011/negative-submissions.json --round replay-negative-01
 ```
 
-Каждая проверка требует новое имя прохода и не перезаписывает предыдущие попытки. Для чистой рабочей копии сначала создайте `decomp/.local/ghidra-rpc-pilot-20261011` и скопируйте туда зафиксированный `selection.json` из этой папки; нужны тот же эталонный EXE и закреплённая в manifest toolchain. Повторение компиляции не требует работающей Ghidra.
+Each check requires a new round name and never overwrites previous attempts. In a clean working copy, first create `decomp/.local/ghidra-rpc-pilot-20261011` and copy the frozen `selection.json` from this folder into it; the same reference EXE and manifest-pinned toolchain are required. Re-running compilation does not require a live Ghidra instance.
 
-Базовый `decomp/recovered/project.json` и файлы независимых проверок не изменялись. Принятые тела пока находятся в экспериментальном наборе; игровая сборка и запуск игры в этом пилоте не выполнялись.
+The base `decomp/recovered/project.json` and independent verifier files were untouched. Accepted bodies remain in the experimental set; full game builds and game launches were not performed in this pilot.

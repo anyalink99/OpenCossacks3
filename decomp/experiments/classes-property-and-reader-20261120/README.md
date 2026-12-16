@@ -1,7 +1,7 @@
-# RTTI свойств и чтение компонентов Delphi Classes
+# Delphi Classes Property RTTI and Component Reading
 
-Одиннадцать тел из [Classes.pas](../../recovered/pascal-fast-rtl-123/Classes.pas) обрабатывают свойства интерфейсных типов и Variant, ссылки на компоненты, восстановление чтения, ошибки и расширение потока памяти.
+Eleven bodies from [Classes.pas](../../recovered/pascal-fast-rtl-123/Classes.pas) handle interface and Variant properties, component references, read recovery, error paths, and memory stream growth.
 
-Проверка использует свежую компиляцию Delphi 7, MAP, полный CFG и побайтовое воспроизведение после релокаций. Перегрузки Supports и процедур TypInfo подтверждены по типам аргументов и полным телам. Для ссылок на компоненты проверены GUID, дескрипторы RTTI и классы. Поля ошибки, разделитель свойств и флаги выделения связаны с типизированными владельцами.
+Verification uses a fresh Delphi 7 compilation, MAP, full CFG, and byte-exact replay after relocations. Overloads of `Supports` and `TypInfo` routines are confirmed by argument types and full bodies. For component references, GUIDs, RTTI descriptors, and classes are verified. Error fields, property separator, and allocation flags are bound to typed owners.
 
-Тела включены в полную сборку по [CONTRIBUTING.md](../../../CONTRIBUTING.md). Данные RTTI, ресурсы ошибок и оставшиеся системные обработчики используют нативных владельцев. Тесты правки и поведения остаются pending.
+The bodies are included in the full build per [CONTRIBUTING.md](../../../CONTRIBUTING.md). RTTI data, error resources, and remaining system handlers retain native owners. Edit and behavior tests remain pending.

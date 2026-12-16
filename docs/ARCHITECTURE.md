@@ -55,7 +55,7 @@ flowchart TD
     subgraph ModernExt["src/engine_ext (Act 2 Modern Extensions)"]
         ExtCam["Camera Enhancements"]
         ExtPath["MT Pathfinding Pool"]
-        ExtBridge["Mod & c3ai Bridge"]
+        ExtBridge["Native Mod & AI Bridge"]
         ExtGuard["Crash & Memory Guard"]
         ExtDisp["Modern Display (XDisplayModern)"]
     end
@@ -259,7 +259,7 @@ flowchart TD
 - **Entities, Formations & AI**:
   - `XGameObject.pas` (`TXGameObject(TOSWBaseSceneObject)`) represents every unit, building, projectile, and prop, linking visual proxies (`TXLODProxyActor`), animations (`TXAnimationController`), custom properties (`TXProperties`), collision interfaces, and state transitions.
   - `XGroup.pas` manages military formations and collective movement; `XPlayer.pas` manages factions (`XRace`), economies, armies (`TXArmy`/`TXArmies`), and AI target tracking; `XTown.pas`, `XAIRegion.pas`, `XStateMachine.pas`, `XQueryMachine.pas`, and `XScenario.pas` drive campaign and skirmish AI.
-  - External AI agents live separately in `c3ai/` (`c3agent` MCP server + protocol IPC), designed to connect cleanly via the Act 2 Mod/AI Bridge.
+  - External AI controllers and automation tools connect cleanly out-of-process via the Act 2 in-engine Mod & AI Bridge (`src/engine_ext/XModBridgeAPI.pas`).
 - **Networking, Replays & Steam**:
   - `XLan.pas` (`TXLan`) handles TCP lobby/gameplay sessions (`TServerSocket`/`TClientSocket` on Win32/Win64 via `ScktComp`, or `TLTCP` from `lNet` on Linux), LAN UDP server discovery (`TIdUDPServer`/`TIdUDPClient`), and public lobby communication (`XLanPublicServer`).
   - `XRecordManager.pas` and `XRecordPackage.pas` serialize deterministic command streams for multiplayer sync and match replays.
@@ -312,7 +312,7 @@ flowchart LR
         Display["XDisplayModern (Per-Monitor v2 DPI, Borderless Fullscreen, Ultrawide Hor+ FOV, TFramePacer)"]
         Camera["XCameraModern (Unlocked Zoom, Exponential Damping, Auto-Pitch, Ultrawide FOV)"]
         MTPath["XPathfindMT (TPathGridSnapshot, TPathWorkerPool, Deterministic Octile A* & JPS)"]
-        ModBridge["XModBridgeAPI (C-ABI Plugins & Named Pipe JSON-Line RPC for c3ai)"]
+        ModBridge["XModBridgeAPI (C-ABI Plugins & Named Pipe JSON-Line RPC)"]
         Guard["XCrashGuard (VEH/SEH, Register & Stack Dump, Dynamic MiniDump, 64-bit Memory Telemetry)"]
     end
 
@@ -320,19 +320,19 @@ flowchart LR
     XCamera["XCamera (TXCamera)"]
     XWorld["XWorld / XPath"]
     XProj["TXProject / XDMScript"]
-    C3AI["External Mods & c3ai"]
+    ExtClients["External Mods & AI Clients"]
 
     Display -. "Window/DPI/Pacing Hook" .-> WinMain
     Camera -. "Transform/Input Hook" .-> XCamera
     MTPath -. "Async Route Queries" .-> XWorld
     Guard -. "Startup & Exception Handler" .-> WinMain
     ModBridge -. "Tick & Command Hook" .-> XProj
-    ModBridge <--> C3AI
+    ModBridge <--> ExtClients
 ```
 
 ### Extension Responsibilities
 1. **Modern Display (`XDisplayModern.pas`)**: Dynamic zero-hard-import Win32/Win10+ Per-Monitor v2 DPI awareness, monitor enumeration, borderless fullscreen without OpenGL context teardown (instant Alt-Tab), ultrawide (`21:9` / `32:9`) Hor+ FOV and HUD safe-zone scaling, and a high-precision QPC + Sleep + spin-tail `TFramePacer`.
 2. **Modern Camera (`XCameraModern.pas`)**: Pure-math, zero-VCL/OpenGL camera controller supporting opt-in `[ModernCamera]` `cossacks.ini` settings, unlocked altitude zoom (`60..1600+`), frame-rate-independent exponential damping, tactical auto-pitch coupled to zoom, smooth WASD/edge/drag panning, ultrawide FOV focal-length scaling, and built-in deterministic self-tests (`RunModernCameraSelfTest`).
 3. **Multi-Threaded Deterministic Pathfinding (`XPathfindMT.pas`)**: Immutable `TPathGridSnapshot` aligned with `TXWorld`/`TXCollisionMask` layers, auto-sized `TPathWorkerPool` (`[Performance] PathfindThreads`) with generation-stamped zero-allocation scratch buffers, fast binary-heap Octile A* and iterative Jump Point Search (JPS) with strict total-order tie-breaking and `RequestId` sorting for multiplayer/replay determinism, plus self-test and benchmark harnesses.
-4. **Native Mod & AI Bridge (`XModBridgeAPI.pas`)**: Fixed-width 8-byte-aligned C-ABI structs for native DLL mods (`C3Mod_QueryInfo`/`Init`/`OnTick`/`Shutdown`), a background Windows Named Pipe JSON-Line RPC server (`\\.\pipe\cossacks3_ai_bridge`) with double-buffered snapshots for `c3ai`, and a command validation & determinism guard (ownership, bounds, replay read-only lock, rolling command hash).
+4. **Native Mod & AI Bridge (`XModBridgeAPI.pas`)**: Fixed-width 8-byte-aligned C-ABI structs for native DLL mods (`C3Mod_QueryInfo`/`Init`/`OnTick`/`Shutdown`), a background Windows Named Pipe JSON-Line RPC server (`\\.\pipe\cossacks3_ai_bridge`) with double-buffered snapshots for out-of-process AI clients, and a command validation & determinism guard (ownership, bounds, replay read-only lock, rolling command hash).
 5. **Crash & Memory Guard (`XCrashGuard.pas`)**: Vectored Exception Handler (`AddVectoredExceptionHandler`) + `SetUnhandledExceptionFilter` capturing full x86/x64 register dumps, dynamic `RtlCaptureStackBackTrace` + module/RVA resolution, zero-hard-import MiniDump output via `dbghelp.dll`, and `UInt64` 64-bit memory telemetry (`GlobalMemoryStatusEx` + `GetProcessMemoryInfo`) with soft/critical thresholds for >4 GB / >16 GB address spaces.

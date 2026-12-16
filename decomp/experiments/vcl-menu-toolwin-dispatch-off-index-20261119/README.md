@@ -1,7 +1,7 @@
-# Внеиндексные методы меню, панелей и буфера обмена
+# Off-Index Menu, Tool Window, and Clipboard Methods
 
-В локальную сборку включены десять тел Delphi VCL на 524 уникальных байта. Партия охватывает отрисовку и уведомления меню, рамку панели инструментов и очистку буфера обмена. [Перечень и границы](forecast.json)
+Ten Delphi VCL bodies totaling 524 unique bytes are included in the local build. The batch covers menu drawing and notifications, tool window borders, and clipboard clearing. [Inventory and bounds](forecast.json)
 
-Свежий MAP носителя VCL129 подтверждает строки Pascal. Владельцы тел сверены по VMT или DMT и именам IDR, а полные CFG и replay подтверждают границы и исходные байты. Windows и существующие экземпляры VCL сохраняют владение окнами, меню и буфером. [Доказательства](proof.json)
+A fresh MAP of carrier VCL129 confirms Pascal lines. Body owners were checked via VMT or DMT and IDR names, and full CFGs and replay confirm bounds and original bytes. Windows and existing VCL instances retain ownership of windows, menus, and the clipboard. [Proof](proof.json)
 
-Для проверки правки соберите [полный EXE](../../recovered/README.md) из рабочей копии. В изолированном запуске проверьте нужное действие меню или рамки панели. Для операции с буфером используйте собственные тестовые данные. Проверки правки и GUI остаются открытыми.
+To verify an edit, build the [full EXE](../../recovered/README.md) from the working copy. In an isolated launch, test the relevant menu or tool window border action. For clipboard operations, use your own test data. Edit and GUI checks remain pending.

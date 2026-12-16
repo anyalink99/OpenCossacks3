@@ -1,97 +1,96 @@
-# SynEdit 2.0.6 в локальной копии Cossacks 3
+# SynEdit 2.0.6 in a Local Copy of Cossacks 3
 
-Свежий прогон Delphi 7 собрал `SynEditTextBuffer`, `SynEditSearch` и
-`SynHighlighterPas` в одном `SynProbe.dll`. Закреплённые версии компилятора,
-DCU и исходников взяты из штатного проекта. Подготовка использует чистую
-копию исходников из [pascal-synedit78](../../recovered/pascal-synedit78/upstream)
-и доказательства [fast-synedit-126](../fast-synedit-126/README.md).
+A fresh Delphi 7 build compiled `SynEditTextBuffer`, `SynEditSearch`, and
+`SynHighlighterPas` into a single `SynProbe.dll`. Pinned compiler, DCU,
+and source versions are taken from the standard project. Preparation uses a clean
+source copy from [pascal-synedit78](../../recovered/pascal-synedit78/upstream)
+and proofs from [fast-synedit-126](../fast-synedit-126/README.md).
 
-| Модуль | Совпало из свежего MAP | Байты тел и внутренних таблиц |
+| Unit | Matched from fresh MAP | Body and internal table bytes |
 | --- | ---: | ---: |
 | `SynEditTextBuffer` | 62 / 62 | 5 691 |
 | `SynEditSearch` | 17 / 17 | 1 158 |
 | `SynHighlighterPas` | 127 / 127 | 9 737 |
-| Всего | 206 / 206 | 16 586 |
+| Total | 206 / 206 | 16 586 |
 
-Локальное подключение повторно использует 186 тел штатных Pascal-слоёв
-на 12 133 байта и ранее доказанный 10-байтовый `TSynEditUndoList.Unlock`.
-Новая партия содержит 19 тел на **4 443 байта**, из них 2 333 покрывает
-фиксированный индекс, 2 110 лежат вне него. Кроме методов, подключены шесть
-сгенерированных Delphi процедур инициализации и финализации на 179 байт
-и три записи таблицы модулей на 24 байта. Все 215 интервалов на **16 789 байт**
-были предварительно испорчены в памяти и восстановлены из свежей сборки.
-Результат побайтно совпал со всем эталонным EXE. SHA‑256
+The local overlay reuses 186 bodies from standard Pascal layers totaling
+12,133 bytes plus the previously proven 10-byte `TSynEditUndoList.Unlock`.
+The new batch adds 19 bodies totaling **4,443 bytes**, of which 2,333 are covered by
+the fixed index and 2,110 lie outside it. In addition to methods, six
+Delphi-generated initialization and finalization procedures totaling 179 bytes
+and three unit table entries totaling 24 bytes are included. All 215 intervals totaling **16,789 bytes**
+were poisoned in memory beforehand and restored from the fresh build.
+The result matched the entire reference EXE byte-for-byte. SHA‑256:
 `1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040`.
 
-Компиляция, разбор MAP, ABI, полные CFG и точное воспроизведение выполнены для
-всех подключённых методов. Три формы, которые не покрывались обычной границей
-Delphi 7, проверены отдельными узкими правилами. Это варианты `finally` с ECX
-и вложенными кадрами, два `except` с доказанным возобновлением в
-`@HandleAnyException` и компактная таблица переходов `MakeMethodTables`.
-Обычный связыватель и исторические proofs сохранены. Интервалы сверены с
-фиксированным индексом, локальным манифестом и локальными снимками двух
-удалённых refs. Общий claim для штатного слоя оформляется через push
-в ветку coordination. Применённый слой находится в изолированной копии.
-В [evidence.json](evidence.json) сохранены снимки refs, полные новые proofs,
-владельцы, адресные поля, исходные хеши и перечень всех установленных в копию
-интервалов. Это локальный эксперимент без зачёта в принятом ledger.
+Compilation, MAP parsing, ABI, full CFGs, and exact replay were verified for
+all installed methods. Three forms not covered by the standard Delphi 7
+boundary were checked with narrow dedicated rules: `finally` variants with ECX
+and nested frames, two `except` handlers with proven resumption into
+`@HandleAnyException`, and the compact jump table in `MakeMethodTables`.
+The standard binder and historical proofs are preserved. Intervals were cross-checked against
+the fixed index, local manifest, and local snapshots of two
+remote refs. The shared claim for the standard layer is submitted via push
+to the coordination branch. The applied layer resides in an isolated copy.
+[evidence.json](evidence.json) preserves the ref snapshots, full new proofs,
+owners, address fields, source hashes, and the list of all intervals installed
+into the copy. This is a local experiment without credit in the accepted ledger.
 
-## Откуда взялись расхождения
+## Sources of Discrepancies
 
-| Проба | Точные тела | Что показало сравнение |
+| Probe | Exact bodies | Comparison result |
 | --- | ---: | --- |
-| Закреплённый профиль `-$O+ -$R- -$Q- -$B- -$C-`, релизные исходники | 202 | Остались четыре обращения к отличающимся AnsiString, а имя свойства версии и имена enum различались в RTTI. |
-| Только имена RTTI | 202 | Имена опубликованных свойств, имя типа и все девять enum-значений совпали. Смещение поля, ABI setter и default 8 подтверждены в обеих сборках. |
-| Вариант `native-source` | 206 | Совпали тела, включая четыре потребителя изменённых строк, и проверенные поля RTTI. |
-| `-$O-` | 0 | Изменилась генерация кода во всех трёх units. Например, 185 тел имели другую длину. |
-| `-$R+` | 147 | 24 тела имели другую длину. Остальные отказы включали сдвиги адресов, для которых текущие исторические привязки не воспроизводились. |
-| `-$C+` | 171 | Изменились compiler carrier и абсолютные размещения. Часть отказов связана с этими сдвигами и с областью специальных проверок. |
+| Pinned profile `-$O+ -$R- -$Q- -$B- -$C-`, release sources | 202 | Four references to differing AnsiStrings remained, and the version property name and enum names differed in RTTI. |
+| RTTI names only | 202 | Published property names, type name, and all nine enum values matched. Field offset, setter ABI, and default 8 confirmed in both builds. |
+| `native-source` variant | 206 | All bodies matched, including the four consumers of modified strings, along with the checked RTTI fields. |
+| `-$O-` | 0 | Code generation changed across all three units. For example, 185 bodies had different lengths. |
+| `-$R+` | 147 | 24 bodies had different lengths. Remaining failures involved address shifts for which current historical bindings did not replay. |
+| `-$C+` | 171 | Compiler carrier and absolute placements shifted. Part of the failures stemmed from these shifts and from the scope of specialized checks. |
 
-В `native-source` изменяется только приватная копия `SynHighlighterPas.pas`.
-В ней `DelphiVersion/TDelphiVersion/dvDelphi*` заменены на
-`SynpasVersion/TSynpasVersion/dvSynpas*`. Строка `GetSampleSource` в EXE
-содержит только `{ Syntax highlighting }`, тогда как релизный исходник содержит
-пример программы. Три адресных операнда в процедурах реестра указывают на
-пути с `Unicorn\Unicor` вместо `Borland\Delphi`. Замена этих литералов
-восстановила точное совпадение. Эти различия установлены по строкам и RTTI
-обоих PE, без предположения о другом upstream-релизе.
+In `native-source`, only a private copy of `SynHighlighterPas.pas` is modified:
+`DelphiVersion/TDelphiVersion/dvDelphi*` are replaced with
+`SynpasVersion/TSynpasVersion/dvSynpas*`. The `GetSampleSource` string in the EXE
+contains only `{ Syntax highlighting }`, whereas the release source contains
+a sample program. Three address operands in the registry procedures point to
+paths with `Unicorn\Unicor` instead of `Borland\Delphi`. Replacing these literals
+restored an exact match. These differences were established from the strings and RTTI
+of both PEs without assuming a different upstream release.
 
-Остальные различия адресных полей разрешены историческими replay,
-VMT и типизированными вызовами, именованными границами Delphi RTL/VCL
-и идентичностью ресурсов по всем языкам. В частности, потоковый
-`TStream.SetPosition`, перегрузка `TRegistry.Create` без явного аргумента
-и вызов регистрации Pascal-подсветчика привязаны к реальным нативным целям.
+Remaining address-field differences were resolved via historical replays,
+VMT and typed calls, named Delphi RTL/VCL boundaries,
+and resource identity across all languages. Specifically, streaming
+`TStream.SetPosition`, the `TRegistry.Create` overload without an explicit argument,
+and the Pascal highlighter registration call were bound to their actual native targets.
 
-## Таблицы, владение и оставшиеся границы
+## Tables, Ownership, and Remaining Boundaries
 
-- В `InitIdent` проверены 192 слота `TMethod` по 8 байт. Из них 73
-  специализированных, 119 заполняются `AltFunc`. В `MakeMethodTables`
-  проверены 256 слотов и все 213 байт двух таблиц переходов и байтового индекса.
-  Эти слоты создаются внутри экземпляра по коду совместимого конструктора.
-- `Identifiers` и `mHashTable` занимают 256 и 1 024 байта в нативной BSS.
-  Проверены размеры, нулевое отображение, поля адресов явного writer и его
-  вызов из инициализатора. Перекомпилированный writer и инициализатор работают
-  с нативным хранилищем. Счётчики трёх units занимают ещё по четыре байта.
-- У поиска проверены методы построения `CompTable` и `DelimTable` по 256 байт
-  и `Shift` на 256 четырёхбайтовых элементов. Режим сравнения по-прежнему
-  получает локальные правила регистра символов из RTL.
-- Буфер владеет элементами строк и управляемыми `AnsiString`. Вызовы с
-  `TStream` используют экземпляр вызывающей стороны. `TSynEditSearch`
-  хранит позицию в буфере поиска. Указатель строки, переданный сканеру
-  `TSynPasSyn`, используется в пределах срока жизни буфера.
-  Инициализация и освобождение экземпляров следуют контрактам
-  Delphi 7 и существующим VMT.
-- Полное восстановление SynEdit требует воспроизвести остальные 13 units
-  (557 записей CODE в свежем MAP, включая уже принятые слои), все VMT, RTTI
-  и ресурсные данные, а также замкнуть границы с VCL/RTL и кодом редактора.
-  Сравнены имена опубликованных свойств и enum версии `TSynPasSyn`.
-  Владелец полных метаданных класса и всех внешних зависимостей остаётся
-  в смешанной сборке. Статическое сравнение завершено для всех 206 методов
-  выбранной тройки и всех её известных IDR-начал.
+- In `InitIdent`, 192 `TMethod` slots of 8 bytes each were verified: 73
+  specialized and 119 filled with `AltFunc`. In `MakeMethodTables`,
+  256 slots and all 213 bytes of the two jump tables and byte index were verified.
+  These slots are initialized inside the instance by compatible constructor code.
+- `Identifiers` and `mHashTable` occupy 256 and 1,024 bytes in native BSS.
+  Their sizes, zero-initialized layout, explicit writer address fields, and
+  call from the initializer are verified. The recompiled writer and initializer operate
+  on the native storage. The three unit counters occupy four bytes each.
+- For search, the methods building `CompTable` and `DelimTable` (256 bytes each)
+  and `Shift` (256 four-byte entries) are verified. Case-folding comparison still
+  receives local character-case rules from the RTL.
+- The buffer owns its line items and managed `AnsiString`s. `TStream` calls
+  use the caller's instance. `TSynEditSearch` stores the position within the search
+  buffer. The string pointer passed to the `TSynPasSyn` scanner is valid for the
+  lifetime of the buffer. Instance initialization and finalization follow
+  Delphi 7 contracts and existing VMTs.
+- Full SynEdit recovery requires reproducing the remaining 13 units
+  (557 CODE entries in the fresh MAP, including already accepted layers), all VMTs, RTTI,
+  and resource data, as well as closing boundaries with VCL/RTL and editor code.
+  Published property names and the version enum of `TSynPasSyn` were compared.
+  Ownership of full class metadata and all external dependencies remains
+  in the mixed build. Static comparison is complete for all 206 methods
+  of the selected trio and all of its known IDR entry points.
 
-## Воспроизведение
+## Reproduction
 
-Из корня ветки `work/FG/synedit` на том же снимке refs:
+From the root of branch `work/FG/synedit` on the same ref snapshot:
 
 ```powershell
 $python = '.\.local\recovery-venv\Scripts\python.exe'
@@ -104,15 +103,15 @@ $probe = 'decomp/experiments/synedit-module-20261120/verify.py'
 & $python $probe --variant assertions
 ```
 
-Каждая команда печатает новый каталог в `.local/synedit-module`.
-В нём остаются исходники конкретной пробы, свежие DLL, MAP, лог компиляции
-и `comparison.json`. `--check` собирает вариант с нативными именами и строками
-и сверяет новое доказательство с архивом. Команды с подстановкой сохраняют
-`Cossacks3-SynEdit-local.exe` и `overlay.json` в том же каталоге.
+Each command prints a new directory under `.local/synedit-module`,
+containing the probe's sources, fresh DLL, MAP, compiler log,
+and `comparison.json`. `--check` builds the variant with native names and strings
+and verifies the new proof against the archive. Overlay commands save
+`Cossacks3-SynEdit-local.exe` and `overlay.json` in the same directory.
 
-Демонстрация правки и поведение в игре ожидаются. Для правки нужно изолировать
-Pascal-источник, обновить proof или доказать размещение для намеренно изменённого
-тела, собрать смешанный EXE и проверить нужный сценарий на owned-копии.
-Поддерживаемые границы пока ограничены теми же сигнатурами Delphi, владением
-входами и фиксированными интервалами. Штатные команды и условия подключения
-описаны в [CONTRIBUTING.md](../../../CONTRIBUTING.md).
+Source-edit demonstration and in-game behavior testing remain pending. Editing requires isolating
+the Pascal source, updating the proof or proving placement for an intentionally modified
+body, building the mixed EXE, and testing the target scenario on an owned copy.
+Supported boundaries are currently constrained to the same Delphi signatures, input
+ownership, and fixed intervals. Standard commands and integration conditions
+are described in [CONTRIBUTING.md](../../../CONTRIBUTING.md).

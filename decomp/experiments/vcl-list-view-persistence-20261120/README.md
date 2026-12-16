@@ -1,7 +1,7 @@
-# Сохранение элементов и колонок TListView
+# TListView Item and Column Persistence
 
-Установлены 12 методов на 712 уникальных байт, из них 712 вне исторического индекса. [Границы](forecast.json) · [Доказательства](proof.json)
+12 methods totaling 712 unique bytes are installed, all 712 outside the historical index. [Bounds](forecast.json) · [Proof](proof.json)
 
-Партия подключает свойства Data и WidthType к Delphi filer, обработчики чтения и записи WidthType и операции со значками, отступами и пользовательскими данными элементов. Доказательство сверяет имена сохраняемых свойств, адреса callback, VMT деструктора TPersistent и точную перегрузку записи Longint. Обработчики двоичного Data для списка и базовые вызовы Win32 сохраняют существующие привязки.
+The batch registers the Data and WidthType properties with the Delphi filer, WidthType read/write handlers, and operations on item icons, indents, and user data. The proof verifies persisted property names, callback addresses, the TPersistent destructor VMT, and the exact Longint write overload. Binary Data handlers for the list and base Win32 calls retain existing bindings.
 
-После правки соберите [полный EXE](../../recovered/README.md) и проверьте чтение и сохранение колонок, значения ширины по умолчанию, сравнение элементов и повторное освобождение вложенных списков. Проверки редактирования и выполнения ожидаются.
+After editing, build the [full EXE](../../recovered/README.md) and test reading and saving columns, default width values, item comparison, and repeated destruction of nested lists. Edit and runtime checks are pending.

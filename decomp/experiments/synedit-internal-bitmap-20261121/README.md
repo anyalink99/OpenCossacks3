@@ -1,16 +1,16 @@
-# Внутренний кэш изображений SynEdit
+# SynEdit Internal Image Cache
 
-`CreateBitmapFromInternalList` ищет изображение по имени и загружает ресурс
-в `TBitmap`, когда записи ещё нет. При повторном обращении метод использует
-существующую запись и увеличивает её счётчик ссылок. Полное тело занимает
-260 байт, из них 16 относятся к хвосту за пределами индекса.
+`CreateBitmapFromInternalList` looks up an image by name and loads the resource
+into a `TBitmap` when no entry exists yet. On subsequent calls, the method reuses
+the existing entry and increments its reference count. The full body occupies
+260 bytes, of which 16 belong to the tail outside the index.
 
-Свежие Delphi MAP, CFG и побайтовое воспроизведение связывают исходник
-с исходным образом. Проверены принимающий список, запись `TInternalResource`
-и штатная граница `TBitmap.LoadFromResourceName`. Общий список, виртуальные
-таблицы и освобождение по счётчику ссылок остаются на прежних границах.
+Fresh Delphi MAP, CFG, and byte-exact replay link the source
+to the original image. The receiving list, `TInternalResource` record,
+and standard `TBitmap.LoadFromResourceName` boundary are verified. The shared list,
+virtual tables, and reference-counted release remain on their existing boundaries.
 
-Из корня запустите `python decomp/experiments/synedit-internal-bitmap-20261121/verify.py`.
-[Proof](proof.json) содержит диапазоны и проверку владельца кэша. Стадии
-редактирования и поведения в игре ещё предстоят. Путь к EXE описан в
+From the repository root, run `python decomp/experiments/synedit-internal-bitmap-20261121/verify.py`.
+[Proof](proof.json) holds the ranges and cache-owner verification. Source-edit
+and in-game behavior stages remain pending. The path to the EXE is described in
 [CONTRIBUTING.md](../../../CONTRIBUTING.md).

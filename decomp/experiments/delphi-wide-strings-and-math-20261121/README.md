@@ -1,25 +1,11 @@
-# Перегрузки Math, Registry и Delphi TWideStrings
+# Math Overloads, Registry, and Delphi TWideStrings
 
-Восстановлены девять математических тел, оба конструктора TRegistry
-и три метода TWideStrings. Стенд использует копии Math.pas, Registry.pas
-и WSDLIntf.pas из закреплённого снимка Delphi 7. Для восьми перегрузок
-Min, Max и InRange сверены полная Pascal-сигнатура, передача аргументов,
-тип результата и размер очищаемого стека в обеих сборках.
+Nine math bodies, both `TRegistry` constructors, and three `TWideStrings` methods have been recovered. The harness uses copies of `Math.pas`, `Registry.pas`, and `WSDLIntf.pas` from the pinned Delphi 7 snapshot. For eight `Min`, `Max`, and `InRange` overloads, the full Pascal signature, argument passing, return type, and stack cleanup size are matched across both builds.
 
-TRegistry сохраняет сигнатуры по умолчанию и с явной маской доступа.
-TWideStrings.Create создаёт TList через подтверждённую ячейку его VMT.
-Get и IndexOf используют поле WideString по смещению 0. Они оставляют
-владение существующими записями за родным списком и используют штатную
-семантику управляемых строк Delphi. Для Clear проверка выявила 8-байтный
-native TWString при 4-байтном объявлении в снимке. Clear освобождает записи
-через RTTI, поэтому его установка отложена до подтверждения полного layout.
+`TRegistry` preserves both the default signature and the explicit access-mask overload. `TWideStrings.Create` allocates `TList` through its verified VMT slot. `Get` and `IndexOf` access the `WideString` field at offset 0; they leave ownership of existing entries to the native list and rely on standard Delphi managed-string semantics. For `Clear`, verification revealed an 8-byte native `TWString` versus a 4-byte declaration in the snapshot. Because `Clear` frees records via RTTI, its installation is deferred until the full layout is confirmed.
 
 ```powershell
 python decomp/experiments/delphi-wide-strings-and-math-20261121/verify.py
 ```
 
-Редактируемые исходники находятся в decomp/recovered/pascal-delphi-wide-and-math.
-После изменения обновите локальные доказательства, затем выполните сборку
-образа и проверку поведения по [CONTRIBUTING](../../../CONTRIBUTING.md).
-Исходники этой партии пока проверены на точное воспроизведение байтов.
-Отдельная демонстрация редактирования и выполнение игры ожидаются.
+The editable sources live in `decomp/recovered/pascal-delphi-wide-and-math`. After editing, refresh the local proofs, then run the image build and behavioral check per [CONTRIBUTING](../../../CONTRIBUTING.md). Sources in this batch have so far been verified for exact byte reproduction; a standalone edit demonstration and in-game execution remain pending.

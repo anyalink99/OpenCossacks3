@@ -1,6 +1,6 @@
-# Установленные GLScene math routines
+# Installed GLScene math routines
 
-| Native VA | Байтов | Carrier | Прототип (конкретная перегрузка) |
+| Native VA | Bytes | Carrier | Prototype (specific overload) |
 | --- | ---: | --- | --- |
 | `004A2224` | 31 | 2003 | `function PointMake(const x, y, z: Single) : TVector;` |
 | `004A2244` | 24 | 2003 | `function PointMake(const v : TAffineVector) : TVector;` |

@@ -1,7 +1,7 @@
-# Меню панели инструментов ComCtrls
+# ComCtrls Toolbar Menu
 
-В локальную Pascal-сборку включены `ToolMenuKeyMsgHook` и `TToolBar.InitMenu`, всего 258 уникальных байтов. Носитель компилируется из [ComCtrls.pas](../../recovered/pascal-vcl-142/ComCtrls.pas). Хук перенаправляет клавиатурные сообщения панели. Инициализация записывает заимствованную ссылку на панель и ставит хук, состояние которого обслуживает ComCtrls.
+`ToolMenuKeyMsgHook` and `TToolBar.InitMenu` (258 unique bytes total) are included in the local Pascal build. The carrier compiles from [ComCtrls.pas](../../recovered/pascal-vcl-142/ComCtrls.pas). The hook forwards keyboard messages to the toolbar. Initialization writes a borrowed toolbar reference and installs the hook whose state is managed by ComCtrls.
 
-Адрес `ToolMenuHook` подтверждают нативная и скомпилированная регистрации `WH_MSGFILTER`, передача того же значения в `UnhookWindowsHookEx` и обнуление. Привязки второго хука и получателя панели подтверждает ранее принятый verifier. Полный proof отдельного `ToolMenuGetMsgHook` остановлен на ещё не доказанной паре переходов в `TMenuItem.GetParentMenu`. [Прогноз](forecast.json) · [Доказательство двух функций](proof.json)
+The `ToolMenuHook` address is confirmed by native and compiled `WH_MSGFILTER` registrations, passing the same value to `UnhookWindowsHookEx`, and zeroing it out. Bindings for the second hook and toolbar receiver are confirmed by a previously accepted verifier. Full proof of the separate `ToolMenuGetMsgHook` stopped on an unproven branch pair in `TMenuItem.GetParentMenu`. [Forecast](forecast.json) · [Proof of two functions](proof.json)
 
-Свежий `verify.py` запускается через guarded run и проверяет полный CFG, ABI, relocation и replay двух тел. Для проверки правки требуется рабочая копия, полный образ по [руководству](../../recovered/README.md) и проверка открытия и закрытия меню, клавиш и деактивации в собственном процессе. Сценарий правки и GUI остаётся открытым.
+A fresh `verify.py` runs via guarded run and verifies full CFG, ABI, relocation, and replay of both bodies. Edit verification requires a working copy, a full image per the [guide](../../recovered/README.md), and testing menu open/close, keyboard input, and deactivation in an owned process. The edit and GUI scenario remains open.

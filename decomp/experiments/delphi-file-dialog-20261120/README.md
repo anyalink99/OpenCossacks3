@@ -1,40 +1,41 @@
-# Файловые потоки RTL и стандартные диалоги VCL
+# RTL File Streams and Standard VCL Dialogs
 
-Два небольших носителя сохраняют достижимость методов исходных Delphi 7
-`Classes` и `Dialogs` в отдельной DLL. Они участвуют в штатной смешанной
-сборке через два слоя манифеста. Экспортированные точки входа нужны компилятору
-носителя. Код этих точек и его запуск не устанавливаются в игровой EXE.
+Two small carriers keep methods of original Delphi 7
+`Classes` and `Dialogs` reachable inside a separate DLL. They participate in
+the standard mixed build through two manifest layers. Exported entry points
+exist for the carrier compiler; their code and execution are not installed
+into the game EXE.
 
-| Слой | Тел | Байтов | Вне фиксированного индекса |
+| Layer | Bodies | Bytes | Outside pinned index |
 | --- | ---: | ---: | ---: |
-| [RTL, файловые методы потоков](rtl-file-proof.json) | 2 | 169 | 0 |
-| [VCL, стандартные диалоги](vcl-dialog-proof.json) | 8 | 851 | 32 |
+| [RTL, file stream methods](rtl-file-proof.json) | 2 | 169 | 0 |
+| [VCL, standard dialogs](vcl-dialog-proof.json) | 8 | 851 | 32 |
 
 ## Classes
 
-Исходник [Classes.pas](../../recovered/pascal-fast-rtl-123/Classes.pas)
-устанавливает `TCustomMemoryStream.SaveToFile` и `TMemoryStream.LoadFromFile`.
-Оба метода держат временный `TFileStream` до выхода из `finally`. Ссылка на
-класс подтверждена через VMT и релокированный `vmtSelfPtr`, двухаргументный
-конструктор подтверждён полным сравнением тела и строками MAP. Перегрузка с
-`Rights: Cardinal`, конструктор файла, файловые API и виртуальные методы
-потока используются по прежним адресам.
+Source [Classes.pas](../../recovered/pascal-fast-rtl-123/Classes.pas)
+installs `TCustomMemoryStream.SaveToFile` and `TMemoryStream.LoadFromFile`.
+Both methods hold a temporary `TFileStream` until leaving `finally`. The class
+reference is confirmed via VMT and relocated `vmtSelfPtr`; the two-argument
+constructor is confirmed by full body comparison and MAP lines. The overload
+with `Rights: Cardinal`, file constructor, file APIs, and virtual stream
+methods remain at their existing addresses.
 
 ## Dialogs
 
-Из [Dialogs.pas](../../recovered/pascal-vcl-142/Dialogs.pas) установлены
+From [Dialogs.pas](../../recovered/pascal-vcl-142/Dialogs.pas), installed
 `GetAveCharSize`, `TMessageForm.GetFormText`, `MessageDlg`,
-`MessageDlgPos`, `MessageDlgPosHelp`, `ShowMessage`, `ShowMessagePos`
-и `InputBox`. Тела `GetFormText` и `MessageDlgPosHelp` включают 14 и 18
-байтов продолжений `finally`, которых нет в фиксированном индексе. Владение
-хвостами подтверждено полным CFG, ссылками на обработчик и отсутствием
-конфликта со следующим именованным входом. Проверены тип `TButton` и его
-релокированный VMT-указатель. `CreateMessageDialog`, `InputQuery`, ресурсы,
-RTTI и виртуальные методы формы сохраняют существующие границы.
+`MessageDlgPos`, `MessageDlgPosHelp`, `ShowMessage`, `ShowMessagePos`,
+and `InputBox`. `GetFormText` and `MessageDlgPosHelp` include 14 and 18
+bytes of `finally` continuations outside the pinned index. Tail ownership is
+confirmed by full CFG, handler references, and absence of conflict with the
+next named entry. `TButton` and its relocated VMT pointer are verified.
+`CreateMessageDialog`, `InputQuery`, resources, RTTI, and form virtual
+methods retain existing boundaries.
 
-## Сборка и проверка
+## Build and Verification
 
-В настроенном checkout запустите каждый verifier под его claim:
+In a configured checkout, run each verifier under its claim:
 
 ```powershell
 $exp = 'decomp/experiments/delphi-file-dialog-20261120'
@@ -42,9 +43,9 @@ python tools/recovery.py run --claim RTL_CLAIM -- PATH_TO_CORE_PYTHON "$exp/veri
 python tools/recovery.py run --claim VCL_CLAIM -- PATH_TO_CORE_PYTHON "$exp/verify_vcl.py"
 ```
 
-`--work NEW_DIRECTORY` сохраняет свежие DLL, MAP и лог компилятора. После
-правки Pascal используйте [штатный путь полного EXE](../../recovered/README.md).
-Для потоков проверяйте сохранение и загрузку одинаковых данных и освобождение
-файла после ошибки. Для диалогов проверяйте выбор кнопки, координаты,
-сбор текста и отмену ввода. Пробные правки, общий checkpoint и выполнение
-в игре ещё не проверены.
+`--work NEW_DIRECTORY` keeps fresh DLL, MAP, and compiler log outputs. After
+editing Pascal, follow the [standard full-EXE path](../../recovered/README.md).
+For streams, test saving and loading identical data and file release after
+errors. For dialogs, test button choice, coordinates, text assembly, and input
+cancellation. Test edits, combined checkpoint, and in-game execution remain
+untested.

@@ -1,5 +1,5 @@
-# Заголовки блоков и выравнивание PE-релокаций
+# PE Relocation Block Headers and Alignment
 
-После установки 25 записей HIGHLOW сборщик может вывести размер или выравнивание ещё десяти блоков. Длина определяется числом объявленных записей. Delphi дополняет нечётное число записей словом ABSOLUTE, чтобы итоговый размер блока делился на четыре.
+After installing the 25 HIGHLOW entries, the builder can derive the size or alignment of ten additional blocks. Block length is determined by the count of declared entries. Delphi pads an odd entry count with an `ABSOLUTE` word so the total block size is divisible by four.
 
-Двенадцать интервалов добавляют 32 байта в раздел `.reloc`. Проверка инвертирует эти байты во входной заготовке и сверяет весь заново собранный раздел с эталоном. [Интервалы](recovery-targets.json) · [Результат сборки](proof.json).
+Twelve intervals add 32 bytes in the `.reloc` section. Verification inverts these bytes in the input template and checks the entire rebuilt section against the reference binary. [Intervals](recovery-targets.json) · [Build result](proof.json).

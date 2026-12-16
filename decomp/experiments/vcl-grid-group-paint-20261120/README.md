@@ -1,7 +1,7 @@
-# Отрисовка таблицы и рамки группы VCL
+# VCL Grid and Group Box Painting
 
-Установлены TCustomGrid.Paint и TCustomGroupBox.Paint на 2 206 уникальных байт, из них 1 276 вне исторического индекса. Свежий Delphi MAP, VMT, полные CFG и relocation replay подтверждают оба интервала. [Границы](forecast.json) · [Доказательства](proof.json)
+TCustomGrid.Paint and TCustomGroupBox.Paint totaling 2,206 unique bytes are installed, of which 1,276 are outside the historical index. Fresh Delphi MAP, VMT, full CFGs, and relocation replay confirm both intervals. [Bounds](forecast.json) · [Proof](proof.json)
 
-Таблица рассчитывает границы ячеек, рисует линии и выделение и поддерживает направление справа налево. Подтверждены маски gdFixed и пустого набора, числовой цвет clGray и перестановка координат фокусного прямоугольника. Рамка группы использует тематическую или обычную отрисовку. Подтверждены перегрузка темы, метрика строки и очистка временных строк.
+The grid computes cell bounds, draws lines and selection, and supports right-to-left layout. The gdFixed and empty set masks, numeric color clGray, and swapping of focus rectangle coordinates are confirmed. The group box uses themed or classic painting. The theme overload, string metrics, and temporary string cleanup are confirmed.
 
-Вложенные процедуры таблицы, объекты Canvas и системные графические вызовы остаются зависимостями от базового образа. После правки соберите [полный EXE](../../recovered/README.md) и проверьте фиксированные ячейки, выделение, направление текста, темы и рамки с подписью и без неё. Проверка редактирования и выполнения ожидается.
+Nested grid procedures, Canvas objects, and system graphics calls remain dependencies on the base image. After editing, build the [full EXE](../../recovered/README.md) and test fixed cells, selection, text direction, themes, and group boxes with and without captions. Edit and runtime verification are pending.

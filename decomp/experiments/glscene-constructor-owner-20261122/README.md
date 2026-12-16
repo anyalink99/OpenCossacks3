@@ -1,17 +1,7 @@
-# Конструктор TGLDamping
+# TGLDamping Constructor
 
-Восстановлено 53 байта конструктора `TGLDamping.Create(aOwner: TPersistent)`.
-Проверка сопоставляет исходный метод и слот нативной VMT. Повторно собранный
-конструктор `TGLUpdateAbleObject.Create` подтверждает точную привязку
-унаследованного вызова. Выделение экземпляра, нативная VMT и остальные методы
-объекта используют существующие правила Delphi и границы GLScene.
+53 bytes of `TGLDamping.Create(aOwner: TPersistent)` have been recovered. Verification matches the source method against the native VMT slot. Rebuilding `TGLUpdateAbleObject.Create` confirms the exact binding of the inherited call. Instance allocation, the native VMT, and the remaining object methods follow existing Delphi rules and GLScene boundaries.
 
-`python decomp/experiments/glscene-constructor-owner-20261122/verify.py`
-заново компилирует исходник и проверяет MAP, границы, полную достижимость и
-адресные операнды. Правки конструктора начинаются в
-[GLBehaviours.pas](../../recovered/pascal-glscene-behaviours-156/GLBehaviours.pas).
-После обновления доказательства используйте `python decomp/decomp.py mixed build`.
-Пробная правка через полный EXE и проверка поведения GLScene ожидаются.
+`python decomp/experiments/glscene-constructor-owner-20261122/verify.py` recompiles the source fresh and checks MAP, boundaries, full reachability, and address operands. Constructor edits start in [GLBehaviours.pas](../../recovered/pascal-glscene-behaviours-156/GLBehaviours.pas). After refreshing the proof, run `python decomp/decomp.py mixed build`. Trial editing through the full EXE and GLScene behavioral testing remain pending.
 
-У конструктора `TGLFlareGradient` остаётся неподтверждённая связь с
-`004E9988`. `TVertexList.Create` остаётся в очереди.
+`TGLFlareGradient`'s constructor still has an unconfirmed link to `004E9988`; `TVertexList.Create` remains queued.

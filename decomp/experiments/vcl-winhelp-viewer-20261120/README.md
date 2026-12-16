@@ -1,7 +1,7 @@
-# Запросы и диспетчеризация просмотрщика WinHelp
+# WinHelp Viewer Queries and Dispatch
 
-Установлены десять методов на 1 343 уникальных байт, из них 956 вне исторического индекса. [Границы](forecast.json) · [Доказательства](proof.json)
+Ten methods totaling 1,343 unique bytes are installed, of which 956 are outside the historical index. [Bounds](forecast.json) · [Proof](proof.json)
 
-TWinHelpViewer определяет поддержку темы, ключевого слова и контекста, получает список ответов, обрабатывает команды и освобождает интерфейсы при завершении. Доказательство закрепляет глобальную ссылку WinHelpTester по методу освобождения, класс EHelpSystemException и ресурс hNoKeyword. Используемая перегрузка IntToStr(Integer) подтверждена полным совпадающим телом.
+TWinHelpViewer determines topic, keyword, and context support, retrieves answer lists, handles commands, and releases interfaces on shutdown. The proof pins the global WinHelpTester reference via its release method, class EHelpSystemException, and resource hNoKeyword. The IntToStr(Integer) overload used is confirmed by a full matching body.
 
-DisplayTopic, формирование части команд и реализация Win32 WinHelp остаются внешними для партии. Для DisplayTopic требуется установить полные границы и ABI нативной перегрузки StrLFmt. После правки соберите [полный EXE](../../recovered/README.md) и проверьте запросы по ключевому слову и контексту, повторный запрос и завершение при установленном и отсутствующем WinHelpTester. Проверки редактирования и выполнения ожидаются.
+DisplayTopic, building some commands, and the Win32 WinHelp implementation remain external to this batch. DisplayTopic requires establishing full bounds and ABI for the native StrLFmt overload. After editing, build the [full EXE](../../recovered/README.md) and test keyword and context queries, repeated queries, and shutdown with WinHelpTester present and absent. Edit and runtime checks are pending.

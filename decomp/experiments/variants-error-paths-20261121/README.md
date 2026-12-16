@@ -1,16 +1,16 @@
-# Ошибки массивов и преобразований Delphi Variant
+# Delphi Variant Array and Conversion Error Paths
 
-`VarArrayCreateError` поднимает штатное исключение создания массива.
-`HandleConversionException` различает переполнение, недопустимое значение
-и повторный выброс исключения. Два Pascal-тела занимают 216 байт,
-из них 132 вне исторического индекса.
+`VarArrayCreateError` raises the standard array-creation exception.
+`HandleConversionException` distinguishes overflow, invalid value,
+and exception re-raising. The two Pascal bodies occupy 216 bytes,
+of which 132 lie outside the historical index.
 
-Свежий MAP и полный CFG проверяются вместе с четырьмя классами исключений,
-строковым ресурсом, `AcquireExceptionObject` и нужной перегрузкой
-`VarResultCheck`. Тела побайтово совпадают после связывания. Среда выполнения
-сохраняет владение исключениями и их ресурсами.
+Fresh MAP and full CFG are verified alongside the four exception classes,
+the string resource, `AcquireExceptionObject`, and the matching `VarResultCheck`
+overload. The bodies match byte-for-byte after binding. The runtime
+retains ownership of exceptions and their resources.
 
-Из корня запустите `python decomp/experiments/variants-error-paths-20261121/verify.py`.
-[Proof](proof.json) хранит границы, типы и проверку. Стадии редактирования и
-поведения в игре ещё предстоят. Путь к EXE описан в
+From the repository root, run `python decomp/experiments/variants-error-paths-20261121/verify.py`.
+[Proof](proof.json) stores boundaries, types, and verification data. Source-edit and
+in-game behavior stages remain pending. The path to the EXE is described in
 [CONTRIBUTING.md](../../../CONTRIBUTING.md).

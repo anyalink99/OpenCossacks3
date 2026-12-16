@@ -1,7 +1,7 @@
-# Чтение списка частиц GLScene
+# Reading the GLScene Particle List
 
-Свежая компиляция `GLParticleFX.pas` и подробный MAP подтвердили 66 байт `TGLParticleList.ReadFromFiler` в точном диапазоне `[00888EA0,00888EE2)` за пределами замороженного индекса. Владение подтверждено слотами списков и их базового типа. Полный CFG, привязки адресов и replay проверены для всего тела.
+Fresh compilation of `GLParticleFX.pas` and a detailed MAP confirmed 66 bytes of `TGLParticleList.ReadFromFiler` in the exact range `[00888EA0,00888EE2)` outside the frozen index. Ownership is confirmed by the list slots and their base type. Full CFG, address bindings, and replay are verified for the entire body.
 
-Граница списка с `ReadFromFilerWithEvent` подтверждена виртуальной обёрткой и порядком передачи объекта, кода и контекста callback. Ошибка версии архива сохраняет установленное нативное поведение. Сборка передаёт исходный адрес `AfterItemCreated`, который использует поле владельца списка при записи в частицу.
+The list boundary with `ReadFromFilerWithEvent` is confirmed by the virtual wrapper and the argument order of object, code, and callback context. Archive-version error handling preserves the established native behavior. The build passes the original address of `AfterItemCreated`, which uses the list owner field when writing into a particle.
 
-Чтобы повторить проверку, запустите `python decomp/experiments/glscene-particle-filer-20261122/verify.py`. Общий checkpoint, проверка правки исходника и проверка поведения остаются открытыми. Для последней нужны чтение списка с элементами и отказ на неподдерживаемой версии архива.
+To repeat verification, run `python decomp/experiments/glscene-particle-filer-20261122/verify.py`. Full checkpoint, source-edit check, and behavioral verification remain open; the latter requires reading a populated list and failing on an unsupported archive version.

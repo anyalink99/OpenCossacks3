@@ -1,7 +1,7 @@
-# Системные метрики и время жизни объектов TScreen
+# System Metrics and Lifetime of TScreen Objects
 
-Установлены пять методов TScreen на 631 уникальных байт, из них 306 вне исторического индекса. [Границы](forecast.json) · [Доказательства](proof.json)
+Five TScreen methods totaling 631 unique bytes are installed, of which 306 are outside the historical index. [Bounds](forecast.json) · [Proof](proof.json)
 
-Партия покрывает настройку шрифтов меню, значков и подсказок, управление списком модулей и освобождение ресурсов экрана. Доказательство подтверждает получение Application из Controls.InitControls и запись двух обработчиков TMethod при создании TScreen.
+The batch covers configuring menu, icon, and hint fonts, managing the data module list, and freeing screen resources. The proof confirms obtaining Application from Controls.InitControls and writing two TMethod handlers during TScreen creation.
 
-Получение метрик Win32, установка шрифтов, создание окна и прочие методы остаются зависимостями базового образа. После правки соберите [полный EXE](../../recovered/README.md) и проверьте обновление шрифтов, сохранение состояния подсказок, добавление и удаление модуля и завершение приложения. Проверки редактирования и выполнения ожидаются.
+Win32 metrics retrieval, font installation, window creation, and other methods remain base-image dependencies. After editing, build the [full EXE](../../recovered/README.md) and test font updates, hint state persistence, adding and removing a data module, and application shutdown. Edit and runtime checks are pending.

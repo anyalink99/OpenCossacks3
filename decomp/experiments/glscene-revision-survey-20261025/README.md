@@ -1,4 +1,4 @@
-# Исторические GLScene: расширенный поиск, 25 октября 2026
+# Historical GLScene: Extended Search, October 25, 2026
 Portable export prepared for local main integration. Original survey commit: `e6e69a00d9d7b359a8f0be5bdca4ec6c393ea158`.
 `summary-portable.json` and `artifact-receipt-portable.json` retain the historical
 results and original-file hashes. Compiler diagnostic text is omitted and
@@ -7,94 +7,92 @@ are unchanged. No new recovery coverage or new historical archive verification
 is claimed by this export. Raw scanner output belongs only in ignored ARTIFACTS.
 
 
-Поручение: поиск старых версий модифицированной игровой GLScene и проверка
-возможности массового совпадения исходников с закреплённым EXE. Игра не
-запускалась, production-исходники и accepted ledger не изменялись.
-**Принятое новое покрытие: 0 байт; общий показатель остаётся 1,638731134%.**
+Task: search older versions of the game's modified GLScene and evaluate
+bulk source matching against the pinned EXE. The game was not launched,
+and production sources and the accepted ledger were not modified.
+**Accepted new coverage: 0 bytes; overall metric remains 1.638731134%.**
 
-## Входы и метод
+## Inputs and Method
 
-Скачаны десять вариантов: официальные 0.8.2 (2001), 0.9b (2002), 0.9.1 (2003),
-1.0.0.0714 (2006), Lazarus 0.9.1.2/0.9.1.6 (2005/2006), а также датированные
-снимки CVS/SVN на конец 2002, конец 2003, июнь 2004 и июнь 2005.
-История получена через зеркало `svn2github/glscene`; это происхождение архива,
-а не установление точной версии игрового форка. Полные URL/commit/SHA находятся
-в `archives.json` и `history-archives.json` локального архива.
+Ten variants were downloaded: official 0.8.2 (2001), 0.9b (2002), 0.9.1 (2003),
+1.0.0.0714 (2006), Lazarus 0.9.1.2/0.9.1.6 (2005/2006), plus dated CVS/SVN
+snapshots from late 2002, late 2003, June 2004, and June 2005.
+History came via the `svn2github/glscene` mirror; that records archive provenance,
+not the exact version of the game's fork. Full URLs, commits, and SHAs are in
+`archives.json` and `history-archives.json` inside the local archive.
 
-Источники поиска:
+Search sources:
 - https://sourceforge.net/projects/glscene/files/GLScene/
 - https://sourceforge.net/projects/lazarus-ccr/files/GLScene/
 - https://sourceforge.net/projects/lazarus-ccr/files/OldFiles/
 - https://github.com/svn2github/glscene
 
-Закреплённый Delphi 7 компилирует геометрию, GeometryBB, PersistentClasses,
-VectorLists, XCollection, GLScene и GLObjects. Typed anchors удерживают публичные
-геометрические процедуры, class anchors удерживают VMT и достижимые зависимости.
-Последний способ не гарантирует удержания всех невиртуальных методов библиотеки.
-Ни одна полученная DLL не исполняется. Размеры и замкнутость полных тел определяет
-существующий `geometry_catalog.probe_spans`, независимо от размеров игрового кода.
+Pinned Delphi 7 compiles geometry, `GeometryBB`, `PersistentClasses`,
+`VectorLists`, `XCollection`, `GLScene`, and `GLObjects`. Typed anchors retain public
+geometry routines; class anchors retain VMTs and reachable dependencies (the latter does
+not guarantee keeping every non-virtual library method). No produced DLL is executed.
+Full body sizes and closure are determined by existing `geometry_catalog.probe_spans`,
+independently of game code sizes.
 
-Сравнение сохраняет инструкции, регистры, константы, смещения полей и внутренние
-переходы. Для структурных кандидатов существующий `structural_body` выделяет
-только прямые вызовы и адресные операнды с relocation evidence. Все их ссылки
-сохранены явно и остаются недоказанными. Checker не изменён.
+Comparison preserves instructions, registers, constants, field offsets, and internal
+branches. For structural candidates, existing `structural_body` isolates only direct calls
+and address operands with relocation evidence; all their targets are preserved explicitly
+and remain unproven. The checker was not modified.
 
-Для снимков 2003/2004 созданы отдельные производные деревья `*-winpaths`:
-заменены только разделители include-путей. В снимке 2003 рядом с GLCrossPlatform
-добавлен байт-идентичный GLScene.inc для полного написания `$include ../...`.
-Оригинальные деревья сохранены. `winpaths-adapter.json` фиксирует изменения.
-Это совместимость файлового ввода DCC32, не правка алгоритмов.
+For the 2003/2004 snapshots, separate derived `*-winpaths` trees were created, changing
+only include-path separators. In the 2003 snapshot, a byte-identical `GLScene.inc` was
+placed beside `GLCrossPlatform` for the `$include ../...` spelling. Original trees remain
+untouched; `winpaths-adapter.json` records all changes. This is purely DCC32 file-input
+compatibility, not algorithm modification.
 
-Три недостающих настоящих ресурса VCL (`Buttons.res`, `ExtDlgs.res`, `Controls.res`)
-прочитаны точными HTTP ranges с исходного носителя Delphi 7. `vcl-resources.json`
-содержит offsets/size/SHA; хеш всего ISO не проверялся. В основной toolchain
-ничего не установлено. Первоначальные отказы находятся в scan-отчётах.
-Lazarus-архивы не собраны D7 из-за FPC-директив/структуры includes; это **не ноль
-совпадений**, а отсутствие результата компиляции. 0.8.2 GLScene также не собрана
-из-за несовместимого GLScreen; её геометрия/списки проверены отдельно.
+Three missing genuine VCL resources (`Buttons.res`, `ExtDlgs.res`, `Controls.res`) were
+fetched via exact HTTP byte ranges from original Delphi 7 media. `vcl-resources.json`
+stores offsets, sizes, and SHAs; the full ISO hash was not checked. Nothing was installed
+into the main toolchain. Initial failures remain in the scan reports. Lazarus archives
+did not compile under D7 due to FPC directives and include layout; that is an absence of
+compilation output, **not zero matches**. 0.8.2 GLScene also failed to build due to an
+incompatible `GLScreen`; its geometry and lists were checked separately.
 
-## Результат после удаления повторов
+## Deduplicated Results
 
-Каждый адрес и пересекающийся интервал учитывается один раз. Исключены любые
-пересечения с текущим accepted ledger. Разные версии/имена одного тела не
-суммируются. «Однозначный» ниже означает единственный адрес внутри проверенного
-индекса, а не доказанное имя, происхождение или отсутствие такого кода вне индекса.
+Each address and overlapping range is counted once, excluding any overlap with the
+current accepted ledger. Different versions or names of the same body are never summed.
+"Unique" below means a single address inside the scanned index, not a proven name,
+provenance, or absence of identical code outside the index.
 
-| Уровень новых кандидатов | Адресов | Байтов | Доля фиксированного индекса |
+| New candidate tier | Addresses | Bytes | Share of fixed index |
 | --- | ---: | ---: | ---: |
-| Все, включая неоднозначные | 1 294 | 38 094 | 1,27096% |
-| С единственным адресом | 272 | 17 952 | 0,59895% |
-| Из них буквальные, без адресных ссылок | 74 | 2 065 | 0,06890% |
-| Буквальные, длиной не менее 16 байт | 52 | 1 818 | 0,06066% |
+| All, including ambiguous | 1 294 | 38 094 | 1.27096% |
+| Single address | 272 | 17 952 | 0.59895% |
+| Of which literal, no address references | 74 | 2 065 | 0.06890% |
+| Literal, at least 16 bytes long | 52 | 1 818 | 0.06066% |
 
-Все строки — кандидаты, а не принятые Pascal-исходники. Среди них встречаются
-upstream inline ASM, общие getters/RTL-алгоритмы и одинаковые реализации разных
-методов; библиотечное владение требует проверки. Совпадения вне индекса не ищутся.
-Даже 17 952 байта нельзя автоматически прибавлять к покрытию.
+All rows are candidates, not accepted Pascal sources. They include upstream inline ASM,
+generic getters/RTL routines, and identical implementations across different methods;
+library ownership requires verification. Matches outside the index were not searched.
+Even the 17,952 bytes cannot be automatically added to coverage.
 
-После проверки полных GLScene/GLObjects больше однозначных новых байтов дал
-1.0.0.0714 (14 118); версия 0.9.1 дала 12 154, снимок конца 2003 — 12 265,
-снимок июня 2004 — 12 717. Наборы пересекаются. В отдельной геометрической пробе
-0.9.1 сильнее 2006. **Одной полностью совпавшей версии не обнаружено.**
+After scanning full `GLScene`/`GLObjects`, 1.0.0.0714 yielded the most unique new bytes
+(14,118); 0.9.1 gave 12,154, late-2003 gave 12,265, and June-2004 gave 12,717, with
+overlapping sets. In the standalone geometry probe, 0.9.1 outperformed 2006. **No single
+exact matching version was found.**
 
-Перспективные крупные Pascal-кандидаты: `MatrixDecompose` (`004A5218`, 1079 байт),
-`QuaternionSlerp` (`004A6FA4`, 334), `ExtractFrustumFromModelViewProjection`
-(`004A7D00`, 293). Их адресные зависимости пока не доказаны. Есть буквальные
-кандидаты `TGLBitmap32.SetAlphaFromIntensity` (`004C275C`, 71) и
-`TPersistentObjectList.IndexOf` (`0089DF38`, 71). Следующий содержательный этап —
-проверить ABI/владение и замкнуть зависимости связанных групп этих кандидатов,
-затем строго prove_body, включение в основной EXE и byte-exact сборка.
+Promising large Pascal candidates include `MatrixDecompose` (`004A5218`, 1,079 bytes),
+`QuaternionSlerp` (`004A6FA4`, 334), and `ExtractFrustumFromModelViewProjection`
+(`004A7D00`, 293), whose address dependencies are not yet proven. Literal candidates
+include `TGLBitmap32.SetAlphaFromIntensity` (`004C275C`, 71) and
+`TPersistentObjectList.IndexOf` (`0089DF38`, 71). The next substantive step is to verify
+ABI/ownership and close dependencies for linked groups of these candidates, followed by
+strict `prove_body`, main EXE integration, and a byte-exact build.
 
-## Артефакты и повторение
+## Artifacts and Reproduction
 
-Локальный полный архив этой машины:
-`.local/glscene-survey-20261025`.
-Он содержит исходные ZIP, оригинальные и адаптированные исходники, DPR/DLL/MAP,
-compiler logs, явные ссылки кандидатов, отказы, `summary.json`,
-`candidate-catalog.json` и SHA-manifest. Старые frozen отчёты не переписаны.
+Full local archive on this machine: `.local/glscene-survey-20261025`.
+It holds source ZIPs, original and adapted sources, DPR/DLL/MAP outputs, compiler logs,
+explicit candidate references, failures, `summary.json`, `candidate-catalog.json`, and
+the SHA manifest. Frozen reports were not overwritten.
 
-После обычных setup/sync и своего узкого maintenance claim, с тем же набором
-проверенных входов в ARTIFACTS:
+After standard setup/sync and a narrow maintenance claim, using the same verified inputs in `ARTIFACTS`:
 
 ```powershell
 python tools/recovery.py run --claim CLAIM_UUID -- python decomp/experiments/glscene-revision-survey-20261025/scan.py --artifacts ARTIFACTS --mode both --label=-fresh --only 091 1000714
@@ -102,7 +100,6 @@ python decomp/experiments/glscene-revision-survey-20261025/summarize.py --artifa
 python decomp/experiments/glscene-revision-survey-20261025/freeze_artifacts.py --artifacts FROZEN_ARTIFACTS
 ```
 
-Для нового прогона используйте копию входов в отдельном каталоге: frozen архив
-не перезаписывается. Manifest проверяет сохранность артефактов; он не является
-доказательством восстановления исходников. Скрипты компиляции и суммирования
-сохранены в этой ветке задачи, публикации в main не было.
+For a new run, copy inputs to a separate directory so the frozen archive is never overwritten.
+The manifest checks artifact integrity and is not a source-recovery proof. Compilation and
+summary scripts are kept on this task branch; nothing was published to `main`.

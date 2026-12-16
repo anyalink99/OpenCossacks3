@@ -1,7 +1,7 @@
-# Импорт подписей Buttons и класса подсказок Forms
+# Buttons Caption Imports and Forms Hint Class
 
-Таблица Buttons по адресу `00448F70` содержит десять записей для подписей `BitBtnCaptions`. Массив назначения находится по типовому расположению и полному набору дескрипторов ресурсов в доступных для записи данных. Массив исключается из поиска ячеек импорта, поскольку сам содержит ссылки на те же дескрипторы.
+The `Buttons` table at `00448F70` contains ten entries for `BitBtnCaptions`. The destination array is located by its typical layout and the complete set of resource descriptors in writable data. The array itself is excluded from the import-slot search because it references the same descriptors.
 
-Таблица Forms по адресу `0047DE10` создаёт ссылку на `THintWindow`. MAP, VMT с именем класса и ранее принятый потребитель SynEdit независимо подтверждают класс и адрес ячейки `HintWindowClass` по адресу `008F3C14`. Ячейка установки создаётся из Pascal-объявления с исходным значением `THintWindow`.
+The `Forms` table at `0047DE10` creates a reference to `THintWindow`. The MAP, the VMT with class name, and a previously accepted `SynEdit` consumer independently confirm the class and the address of the `HintWindowClass` slot at `008F3C14`. The installed slot is generated from a Pascal declaration with initial value `THintWindow`.
 
-[Проверка](verify.py) компилирует оба исходника в закреплённом носителе, воспроизводит полные тела инициализаторов и ABI загрузчика. Все 144 байта инвертируются одновременно. Смешанная сборка восстанавливает две таблицы и одну ячейку класса из новых производителей. Полная сборка и запуск в игре остаются на этапе интеграции.
+[Verification](verify.py) compiles both sources in the pinned carrier and reproduces the full initializer bodies and loader ABI. All 144 bytes are inverted simultaneously. The mixed build restores both tables and the single class slot from the new producers. Full EXE build and in-game execution remain at the integration stage.

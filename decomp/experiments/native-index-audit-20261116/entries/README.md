@@ -1,29 +1,29 @@
-# Аудит меток и входов metadata — 16 ноября 2026
+# Label and Metadata Entry Audit — November 16, 2026
 
-Реестр `entries.json` и `entries.csv` сохраняет отдельные записи наблюдений: все **25 561** адресные строки IDR, все **28 205** фактов `delphi_metadata.entrypoints` и все **20 793** слота virtual methods. Всего **74 559 записей**, **25 769 различных адресов**. Счётчики и хеши входов — в `summary.json`. Факты `metadata_links` сверены как мультимножество с исходными metadata-entrypoint фактами; поле `metadata_link_index` ссылается на соответствующую запись исходного файла links. Повторяющиеся метки, разные имена, унаследованные слоты и совпадающие metadata факты не схлопнуты.
+The registry `entries.json` and `entries.csv` preserves individual observation records: all **25 561** IDR address lines, all **28 205** `delphi_metadata.entrypoints` facts, and all **20 793** virtual method slots. Total: **74 559 records**, **25 769 distinct addresses**. Counters and input hashes are in `summary.json`. `metadata_links` facts were verified as a multiset against the raw metadata-entrypoint facts; the `metadata_link_index` field references the corresponding record in the raw links file. Duplicate labels, differing names, inherited slots, and matching metadata facts are not collapsed.
 
-Классификация адресов и число записей / различных адресов:
+Address classification and record / distinct address counts:
 
-| Класс | Записей | Адресов |
+| Class | Records | Addresses |
 | --- | ---: | ---: |
-| Точное начало frozen index | 53 956 | 20 727 |
-| Внутри индексированного chunk, возможный alias | 10 | 6 |
-| В промежутке между chunks одного владельца | 4 | 4 |
-| В accepted интервале за пределами индекса | 102 | 56 |
-| Неиндексированный кандидат в исполняемой секции | 16 686 | 4 943 |
-| Неисполняемая секция или unmapped | 3 375 | 31 |
-| Неверный адрес или имя метки | 426 | 2 |
+| Exact frozen index start | 53 956 | 20 727 |
+| Inside indexed chunk, possible alias | 10 | 6 |
+| In gap between chunks of one owner | 4 | 4 |
+| In accepted interval outside index | 102 | 56 |
+| Unindexed candidate in executable section | 16 686 | 4 943 |
+| Non-executable section or unmapped | 3 375 | 31 |
+| Invalid address or label name | 426 | 2 |
 
-Эти классы имеют указанный приоритет, а `index_owners`, `index_gap_owners`, `accepted_owners` и `active_claims` сохраняют пересечения независимо от класса. Gap означает лишь позицию между крайними chunks того же владельца, а не доказанное тело или владение промежутком. Включение в executable section не устанавливает начало функции, границу, достижимость или назначение данных. Число строк и адресов нельзя считать числом функций, долей EXE или source credit. Размер по следующей метке не выводится. Индекс и ledger не изменялись.
+These classes follow the listed priority, while `index_owners`, `index_gap_owners`, `accepted_owners`, and `active_claims` record overlaps independently of class. Gap means only a position between extreme chunks of the same owner, not a proven body or ownership of the gap. Inclusion in an executable section does not establish a function start, boundary, reachability, or data purpose. Record and address counts must not be treated as function counts, EXE share, or source credit. Size is never inferred from the next label. Index and ledger were not modified.
 
-Для каждого VMT slot проверены исходные четыре байта закреплённого PE и self-pointer в Delphi VMT header: **20 793 / 20 793** слотов и заголовков совпали. Это подтверждает конкретную ссылку из таблицы, но не полную границу функции. `slot_va`, `slot_bytes_verified`, `vmt_self_pointer_verified` доступны в обеих таблицах. Метаданные могут содержать другие виды ссылок, они не объявляются VMT. Дополнительных независимых calls или exports здесь не утверждается.
+For every VMT slot, the original four bytes in the pinned PE and the self-pointer in the Delphi VMT header were verified: **20 793 / 20 793** slots and headers matched. This confirms a specific table reference, not a full function boundary. `slot_va`, `slot_bytes_verified`, and `vmt_self_pointer_verified` are available in both tables. Metadata may contain other kinds of references; they are not declared VMT. No additional independent calls or exports are asserted here.
 
-У IDR есть одно несовпадение поля offset и адресного суффикса: `EntryPoint_0096C310`, offset `00503310`. Адрес 0096C310 соответствует PE entrypoint; сохранены оба значения и `offset_consistent=false`, без молчаливой коррекции исходной строки. Снимок `active-claims.json` содержит **151 active claim** на момент получения, привязан к remote main `b61c80f`; он не является live-локом. 96 адресов сетевого предварительного survey найдены среди IDR и классифицированы как executable unindexed; у 39 из них есть 64 проверенных VMT слота в snapshot. Совпадение стартового адреса с claim не заменяет проверку пересечений полного тела.
+IDR has one mismatch between the offset field and address suffix: `EntryPoint_0096C310`, offset `00503310`. Address 0096C310 matches the PE entrypoint; both values and `offset_consistent=false` are preserved without silently fixing the source line. The `active-claims.json` snapshot contains **151 active claims** at capture time, pinned to remote main `b61c80f`; it is not a live lock. 96 addresses from the preliminary network survey were found in IDR and classified as executable unindexed; 39 of them have 64 verified VMT slots in the snapshot. Matching a start address against a claim does not replace full-body overlap checking.
 
-Воспроизведение из корня (нужен закреплённый `decomp/game/cossacks.exe`):
+Reproduction from repo root (requires pinned `decomp/game/cossacks.exe`):
 
 ```powershell
 python tools/recovery.py run --claim CLAIM_UUID -- python decomp/experiments/native-index-audit-20261116/entries/audit.py
 ```
 
-Скрипт сверяет хеш EXE, индекса и идентификаторы метаданных, полную кратность строк и фактов metadata, проверяет примеры начала/внутренней позиции/границы chunk и известный accepted camera entry вне индекса. Он сохраняет полный JSON/CSV и summary, не изменяет старые данные и не выполняет компиляцию. Исторический accepted ledger и набор active claims в отчёте — снимки конкретного момента; при изменении входов счётчики надо пересчитать и описать новый snapshot.
+The script verifies the EXE hash, index hash, and metadata identifiers, full multiplicity of lines and metadata facts, and checks examples of chunk start/interior/boundary plus a known accepted camera entry outside the index. It saves the full JSON/CSV and summary, modifies no old data, and runs no compilation. The historical accepted ledger and active claims set in the report are point-in-time snapshots; when inputs change, counters must be recomputed and a new snapshot documented.

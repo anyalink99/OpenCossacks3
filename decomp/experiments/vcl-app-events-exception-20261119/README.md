@@ -1,7 +1,7 @@
-# Фильтр исключений VCL AppEvnts
+# VCL AppEvnts Exception Filter
 
-Установлен `TCustomApplicationEvents.DoException` на 47 уникальных байтов. Свежий Delphi MAP, полный CFG, relocation и побайтовый replay проверены. Отдельный [DPR](../../recovered/pascal-vcl-app-events-20261119/VCLAppEventsProbe.dpr) явно удерживает слабый класс `EAbort`, чтобы ссылка обработчика имела подтверждённый VMT. [Границы](forecast.json) · [Доказательства](proof.json)
+`TCustomApplicationEvents.DoException` is installed totaling 47 unique bytes. Fresh Delphi MAP, full CFG, relocation, and byte-exact replay are verified. A separate [DPR](../../recovered/pascal-vcl-app-events-20261119/VCLAppEventsProbe.dpr) explicitly retains the weak class `EAbort` so the handler's reference resolves to a verified VMT. [Bounds](forecast.json) · [Proofs](proof.json)
 
-Обработчик получает заимствованную ссылку на исключение. Для `EAbort` он пропускает событие. Для других исключений он вызывает подключённый `OnException`, когда обработчик назначен.
+The handler receives a borrowed exception reference. For `EAbort`, it skips the event. For other exceptions, it invokes the assigned `OnException` handler if present.
 
-После редактирования соберите [полный EXE](../../recovered/README.md). Проверьте доставку обычного исключения, фильтр `EAbort` и случай без назначенного события. Эти проверки ожидаются.
+After editing, build the [full EXE](../../recovered/README.md). Test normal exception delivery, `EAbort` filtering, and the unassigned-handler case. These checks remain pending.

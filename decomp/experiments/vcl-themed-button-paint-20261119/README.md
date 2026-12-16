@@ -1,7 +1,7 @@
-# Отрисовка кнопок и глифов VCL
+# VCL Button and Glyph Painting
 
-В локальную сборку включены `TToolButton.Paint` и `TButtonGlyph.DrawButtonGlyph`, 996 уникальных байтов. Методы поддерживают классическую и тематическую отрисовку. Холст, изображения, выбранная тема и состояние кнопки остаются у существующих VCL-объектов.
+`TToolButton.Paint` and `TButtonGlyph.DrawButtonGlyph` totaling 996 unique bytes are included in the local build. The methods support classic and themed painting. The canvas, images, active theme, and button state remain owned by existing VCL objects.
 
-Для перегрузок `GetElementDetails` и `Rectangle` сверены полные тела с ранее принятыми доказательствами и ledger. Свежая компиляция связала оба установленных метода со строками Pascal по MAP. Полный CFG, ABI и replay подтвердили исходные байты. [Перечень](forecast.json) · [Доказательства](proof.json)
+For the `GetElementDetails` and `Rectangle` overloads, full bodies were checked against previously accepted proofs and the ledger. Fresh compilation bound both installed methods to Pascal lines via MAP. Full CFG, ABI, and replay confirmed the original bytes. [Inventory](forecast.json) · [Proof](proof.json)
 
-Для проверки правки соберите [полный EXE](../../recovered/README.md) из рабочей копии. В изолированном запуске проверьте рисунок кнопки и глиф в классическом режиме и при активной теме, включая нажатое и отключённое состояния. Проверка правки и GUI остаётся открытой.
+To verify an edit, build the [full EXE](../../recovered/README.md) from the working copy. In an isolated launch, check button and glyph rendering in classic mode and with themes enabled, including pressed and disabled states. Edit and GUI checks remain pending.

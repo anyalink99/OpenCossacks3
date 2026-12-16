@@ -1,36 +1,36 @@
-# Исходники Delphi 7 Enterprise
+# Delphi 7 Enterprise Sources
 
-Справочный снимок всех исходников, ранее извлечённых из официального английского
-образа Delphi 7 Enterprise: **794 файла / 28 954 499 байт**, включая 695 `.pas`.
-Дерево `Source` сохранено целиком, с исходными именами, кодировками, окончаниями
-строк, copyright notices, include-файлами, формами и ресурсами. Три поставляемых
-`.obj` сохранены как сопутствующие зависимости; это не восстановленные исходники.
-Сам ISO и установщик в этот каталог не входят.
+Reference snapshot of all sources previously extracted from the official English
+Delphi 7 Enterprise image: **794 files / 28,954,499 bytes**, including 695 `.pas` files.
+The `Source` tree is preserved in full, with original names, encodings, line
+endings, copyright notices, include files, forms, and resources. Three shipped
+`.obj` files are retained as accompanying dependencies; they are not recovered sources.
+The ISO itself and installer are not included in this directory.
 
-## Где искать
+## Where to look
 
-- `Source/Rtl/Sys/System.pas` — runtime и базовые типы.
-- `Source/Rtl/Sys/SysUtils.pas` — системные вспомогательные функции.
-- `Source/Rtl/Common/Classes.pas` — классы, потоки, коллекции.
+- `Source/Rtl/Sys/System.pas` — runtime and base types.
+- `Source/Rtl/Sys/SysUtils.pas` — system utility functions.
+- `Source/Rtl/Common/Classes.pas` — classes, streams, collections.
 - `Source/Vcl/Controls.pas`, `Graphics.pas`, `Forms.pas` — VCL.
-- Остальные каталоги: Clx, Decision Cube, Indy, Internet, IntraWeb,
+- Remaining directories: Clx, Decision Cube, Indy, Internet, IntraWeb,
   Property Editors, Samples, Soap, ToolsAPI, WebMidas, WebSnap, Xml.
 
-Агентам: сначала ищите нужный unit здесь, повторно скачивать образ не нужно.
-Для эксперимента копируйте нужные файлы в отдельный рабочий каталог; этот снимок
-сохраняйте неизменным. Он не подключён к `recovered/project.json` и сам по себе
-не даёт прироста покрытия. Принятие функций по-прежнему требует строгого
+For agents: look up the needed unit here first; do not re-download the image.
+For experiments, copy needed files into a separate working directory; keep this
+snapshot unchanged. It is not wired into `recovered/project.json` and adds no
+coverage credit by itself. Function acceptance still requires a strict
 Pascal/MAP/CFG/ABI/replay proof.
 
-## Происхождение
+## Provenance
 
-[Официальный образ](https://altd.embarcadero.com/download/delphi/d7/english/ent/delphi_7_ent_en.iso).
-Размер ISO: 680 765 440 байт. SHA-256:
+[Official image](https://altd.embarcadero.com/download/delphi/d7/english/ent/delphi_7_ent_en.iso).
+ISO size: 680,765,440 bytes. SHA-256:
 `6c7c2b2fd7d6832dae84600c1d1fc63fee8992b015a47d3d08fc3d8165454ce0`.
 
-[manifest.json](manifest.json) содержит полный список извлечённых файлов,
-размеры и SHA-256. [license.txt](license.txt) сохранён из образа.
-Архиватор при исходном извлечении сообщил `Incorrect big-endian headers`;
-снимок фиксирует полученные файлы, а не утверждает полноту всего дистрибутива.
-Установщик не запускался. Для этой архивации проверены состав и точное копирование;
-новая компиляция всего набора не выполнялась.
+[manifest.json](manifest.json) lists all extracted files, sizes, and SHA-256 hashes.
+[license.txt](license.txt) is preserved from the image.
+During initial extraction, the archiver reported `Incorrect big-endian headers`;
+the snapshot records the obtained files rather than claiming completeness of the
+entire distribution. The installer was not run. For this archive, contents and
+exact copying were verified; a fresh full-set compilation was not performed.

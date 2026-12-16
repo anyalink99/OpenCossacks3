@@ -1,31 +1,31 @@
-# Диалоги Delphi, кисть и курсоры
+# Delphi Dialogs, Brush, and Cursors
 
-Партия подключает семь тел на 3 166 байтов из Delphi 7. Стенд
-VCLWindowGraphicsProbe использует исходники прежнего VCLProbe142 и добавляет
-явные ссылки, чтобы линкер сохранил методы и диалоговые функции в DLL и MAP.
+This batch wires seven bodies totaling 3,166 bytes from Delphi 7. The
+`VCLWindowGraphicsProbe` harness uses sources from prior `VCLProbe142` and adds
+explicit references so the linker preserves methods and dialog functions in DLL and MAP.
 
-- Dialogs. CreateMessageDialog, InputQuery, TMessageForm.CustomKeyDown и
-  TMessageForm.HelpButtonClick. Исходники сохраняют типы TMsgDlgType и
-  TMsgDlgBtn, границы очистки управляемых строк и существующее владение
-  дочерними компонентами формы.
-- Graphics. TCanvas.BrushCopy и TCanvas.FloodFill. Исходники сохраняют
-  время жизни маски, выбор GDI-объектов и порядок блокировок TCanvas.
-- Forms. TScreen.SetCursors. Исходник устанавливает курсор через имеющееся
-  хранилище TScreen и сохраняет существующий порядок удаления записи.
+- `Dialogs`: `CreateMessageDialog`, `InputQuery`, `TMessageForm.CustomKeyDown`, and
+  `TMessageForm.HelpButtonClick`. Sources preserve `TMsgDlgType` and
+  `TMsgDlgBtn`, managed string cleanup bounds, and existing ownership of
+  child form components.
+- `Graphics`: `TCanvas.BrushCopy` and `TCanvas.FloodFill`. Sources preserve
+  mask lifetime, GDI object selection, and `TCanvas` lock ordering.
+- `Forms`: `TScreen.SetCursors`. Source sets the cursor via existing
+  `TScreen` storage and preserves entry-removal order.
 
-Проверка восстанавливает привязки к ячейкам Application и Screen через
-Controls.InitControls. Таблицы диалога, строки, VMT, ресурсы и ABI RTL
-проверяются отдельно. Инициализация и хранилище этих данных остаются в
-native-образе. Их байты не входят в прирост партии.
+Verification recovers bindings to `Application` and `Screen` slots via
+`Controls.InitControls`. Dialog tables, strings, VMTs, resources, and RTL ABI
+are checked separately. Initialization and storage for those data remain in the
+native image; their bytes are not counted in this batch's gain.
 
-Локальный точный прогон из корня репозитория
+Local exact run from the repository root:
 
 ```powershell
 python decomp/experiments/delphi-dialog-and-canvas-20261121/verify.py
 ```
 
-Для редактирования используйте Dialogs.pas, Graphics.pas и Forms.pas в
-decomp/recovered/pascal-vcl-142. После обновления доказательств сборка и
-оконная проверка выполняются по [руководству VCL](../../recovered/pascal-vcl-142/README.md)
-и [CONTRIBUTING](../../../CONTRIBUTING.md). Правка и выполнение в игре
-для этих семи тел пока не проверялись.
+For editing, use `Dialogs.pas`, `Graphics.pas`, and `Forms.pas` in
+`decomp/recovered/pascal-vcl-142`. After updating proofs, build and
+window testing follow the [VCL guide](../../recovered/pascal-vcl-142/README.md)
+and [CONTRIBUTING](../../../CONTRIBUTING.md). Editing and in-game execution
+for these seven bodies have not yet been tested.

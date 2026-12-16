@@ -1,24 +1,25 @@
-# Одиннадцатая публикация FG от 29 ноября 2026
+# FG Eleventh Publication — November 29, 2026
 
-Шаблонные раунды 169–202 и 12 партий данных 28 ноября поверх 95769859. Установлено **5 357 443 / 5 621 248 байт
-(95,306932853%)** основного DRM-free бинарника; из установленного кода процедур BASM — 4 124 байта в 105 процедурах
-(`tools/d7_lifter/basm_split.py`, правило BASM — [PROGRESS.md](../../../PROGRESS.md)).
+Template rounds 169–202 and 12 November 28 data batches on top of `95769859`. Established: **5,357,443 / 5,621,248 bytes
+(95.306932853%)** of the primary DRM-free binary; of installed procedure code, BASM accounts for 4,124 bytes across 105
+procedures (`tools/d7_lifter/basm_split.py`, BASM rule in [PROGRESS.md](../../../PROGRESS.md)).
 
-Раунды несут профили расширения итерации сборщика 149
-([recovery-iteration-149-20261127](../recovery-iteration-149-20261127/README.md)): двухуровневые таблицы case
-(v1 и v2), таблицы case внутри кадра finally, вызовы через процедурную переменную внутри кадров исключений — вместе с
-прежними (case с копированием записей, case с `cmc`, ближний `finally`, переходник импорта). Поэтому маршрут собирает
-весь EXE через голову этой итерации, вход [checkpoint-speed-3](../checkpoint-speed-3-20261127/README.md).
+The rounds carry builder-extension profiles from iteration 149
+([recovery-iteration-149-20261127](../recovery-iteration-149-20261127/README.md)): two-level `case` tables (v1 and v2),
+`case` tables inside a `finally` frame, and procedural-variable calls inside exception frames, alongside the prior
+profiles (`case` with record copy, `case` with `cmc`, short `finally`, import thunk). Therefore the route builds the
+full EXE through the head of that iteration, entry [checkpoint-speed-3](../checkpoint-speed-3-20261127/README.md).
 
-Раунды 199–202 — первые процедуры RTL Delphi 7, собранные дословно из исходников `decomp/reference/delphi7`
-(Pascal и BASM). Раунд 202 заменяет ими 38 слотов готовых DCU в слое `0003-pascal-stock-rtl`: строки убраны целиком,
-замена проверяется `tools/recovery_dcu_retirement_v2.py` поверх закреплённого v1 (тот же адрес, размер, смещение, хеш и процедура; `System.@Name` — это `_Name`), в том числе в аудите переходов манифеста.
+Rounds 199–202 are the first Delphi 7 RTL procedures compiled verbatim from `decomp/reference/delphi7` sources
+(Pascal and BASM). Round 202 uses them to replace 38 prebuilt DCU slots in layer `0003-pascal-stock-rtl`: those rows are
+removed completely and verified by `tools/recovery_dcu_retirement_v2.py` on top of pinned v1 (same address, size, offset,
+hash, and procedure; `System.@Name` maps to `_Name`), including in the manifest transition audit.
 
-| Описание данных (в порядке установки) | Установленные байты |
+| Data description (in installation order) | Established bytes |
 | --- | ---: |
 | [installed-ansi-literals-10-20261128](../installed-ansi-literals-10-20261128/README.md) | 967 |
-| [pascal-operand-relocations-12-20261128](../pascal-operand-relocations-12-20261128/README.md) | 1 302 |
-| [vmt-method-slots-6-20261128](../vmt-method-slots-6-20261128/README.md) | 3 672 |
+| [pascal-operand-relocations-12-20261128](../pascal-operand-relocations-12-20261128/README.md) | 1,302 |
+| [vmt-method-slots-6-20261128](../vmt-method-slots-6-20261128/README.md) | 3,672 |
 | [linker-alignment-fill-13-20261128](../linker-alignment-fill-13-20261128/README.md) | 628 |
 | [installed-ansi-literals-11-20261128](../installed-ansi-literals-11-20261128/README.md) | 464 |
 | [pascal-operand-relocations-13-20261128](../pascal-operand-relocations-13-20261128/README.md) | 760 |
@@ -34,7 +35,7 @@ python decomp/experiments/run-20261129-publication-11/runner.py validate --claim
 python tools/recovery.py publish --claim UUID
 ```
 
-Маршрут сверяет исторические входы и переходы манифеста ([reviewed-inputs.json](reviewed-inputs.json) — изменённые
-и новые инструменты), повторяет доказательство каждого нового раунда, проверяет каждый слой данных на его собственном
-виде манифеста ([check_data.py](check_data.py)), каталог, собирает весь EXE через канонический кэш, сравнивает его с
-эталоном и проверяет ledger. Карта покрытия строится только с `--with-map`. Правки исходников и поведение в игре ожидаются.
+The route verifies historical inputs and manifest transitions ([reviewed-inputs.json](reviewed-inputs.json) lists modified
+and new tools), replays each new round's proof, checks every data layer on its own manifest view ([check_data.py](check_data.py)),
+verifies the catalog, builds the full EXE via the canonical cache, compares it against the reference binary, and checks
+the ledger. The coverage map is built only with `--with-map`. Source edits and in-game behavior remain pending.

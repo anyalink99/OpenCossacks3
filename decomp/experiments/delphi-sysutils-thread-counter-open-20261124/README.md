@@ -1,7 +1,7 @@
 # SysUtils.TThreadLocalCounter.Open
 
-В основную сборку подключено тело Delphi 7 по адресу `0x41274c), 146 уникальных байт. Вариантная запись сохраняет стековый слот указателя цепочки. Сравнение через его целочисленное представление воспроизводит полную форму цикла без изменения типов узла, атомарного обновления и публичного ABI.
+The Delphi 7 body at `0x41274c` (146 unique bytes) has been integrated into the main build. A variant record preserves the stack slot for the chain pointer. Comparing via its integer representation reproduces the exact loop form without altering node types, atomic updates, or the public ABI.
 
-`verify.py` свежо компилирует Pascal, находит декларацию в MAP и проверяет полный CFG, вызовы, ABI и побайтовый replay. Связь с принятым `EndRead` проверяется по входящему вызову. Внешний `Recycle` закреплён полными графами и типом результата `PThreadInfo`. `GetCurrentThreadId` подтверждается PE IAT. Для атомарного обмена проверяется существующий ABI EAX/EDX и полное тело зависимости.
+`verify.py` compiles the Pascal source fresh, locates the declaration in the MAP, and checks the full CFG, calls, ABI, and byte-for-byte replay. The link to the accepted `EndRead` is verified via the incoming call. External `Recycle` is anchored by full control-flow graphs and its `PThreadInfo` return type. `GetCurrentThreadId` is confirmed via the PE IAT. For the atomic exchange, the existing EAX/EDX ABI and full dependency body are verified.
 
-Исходник установленного метода находится в `decomp/recovered/pascal-sysutils-thread-counter-open/SysUtils.pas`. Проверка поведения после редактирования и многопоточный runtime остаются pending.
+The source of the installed method lives in `decomp/recovered/pascal-sysutils-thread-counter-open/SysUtils.pas`. Post-edit behavioral verification and multithreaded runtime testing remain pending.

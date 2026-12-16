@@ -1,7 +1,7 @@
-# Unicode-сообщения и присоединение окон к вкладкам TNT
+# TNT PageControl Unicode Messages and Docking
 
-Установлены два метода TTntPageControl на 602 уникальных байт, из них 602 вне исторического индекса. [Границы](forecast.json) · [Доказательства](proof.json)
+Two TTntPageControl methods totaling 602 unique bytes are installed, all 602 outside the historical index. [Bounds](forecast.json) · [Proofs](proof.json)
 
-WndProc переводит сообщения смены текста вкладки на Unicode там, где это поддерживает платформа. CMDockNotification получает подпись окна и обрезает её на первой новой строке. Доказательство связывает флаг Unicode с принятой инициализацией, сверяет классы вкладок и окна и таблицу TCIF_RTLREADING.
+WndProc translates tab-text change messages to Unicode where supported by the platform. CMDockNotification reads the window caption and truncates it at the first newline. The proof links the Unicode flag to the accepted initialization and verifies the tab/window classes and the TCIF_RTLREADING table.
 
-Диспетчеризация в базовый VCL, хранение текста и Win32-API сохраняют существующие привязки. После правки соберите [полный EXE](../../recovered/README.md) и проверьте Unicode-подписи, направление чтения и уведомления о присоединении окна. Проверки редактирования и выполнения ожидаются.
+Dispatch to base VCL, text storage, and Win32 APIs retain their existing bindings. After editing, build the [full EXE](../../recovered/README.md) and test Unicode captions, reading direction, and dock notifications. Source-edit and runtime verification remain pending.

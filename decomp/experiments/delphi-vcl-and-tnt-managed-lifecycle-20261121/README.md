@@ -1,5 +1,5 @@
-# Запуск и завершение ComCtrls и TNT
+# ComCtrls and TNT Startup and Shutdown
 
-Четыре тела Pascal воспроизводят 447 уникальных байт EXE. Проверены парные слоты таблицы запуска, счётчики units, освобождение DLL, запись TConversionFormat с управляемой строкой, COM-вызов IActiveIMMApp.Deactivate и жизненный цикл оконных атомов и списков TNT.
+Four Pascal bodies reproduce 447 unique EXE bytes. Paired startup-table slots, unit counters, DLL unloading, the `TConversionFormat` record with its managed string, the `IActiveIMMApp.Deactivate` COM call, and the lifecycle of TNT window atoms and lists are all verified.
 
-Команда verify.py повторяет обе сборки Delphi 7, MAP, полные графы, ABI, привязки и точный replay. Проверки изменения исходника и поведения остаются открытыми.
+`verify.py` repeats both Delphi 7 builds, MAP checks, full graphs, ABI, bindings, and exact replay. Source modification and behavioral checks remain open.

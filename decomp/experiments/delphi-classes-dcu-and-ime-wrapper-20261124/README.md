@@ -1,7 +1,7 @@
-# Редактируемые процедуры Classes и обёртка IME
+# Editable Classes Procedures and IME Wrapper
 
-Семь процедур Classes заменяют прежние тела из stock DCU в тех же интервалах. В партии есть поиск по списку, доступ к счётчикам, настройка указателей потока, корневой компонент и проверка принадлежности. Принятые вызывающие процедуры подтверждают, в частности, владельцев `OwnedBy`, `TList.IndexOf` и `TFiler.SetRoot`.
+Seven `Classes` procedures replace prior stock-DCU bodies at the same intervals. The batch includes list search, counter accessors, stream pointer setup, root component handling, and ownership checks. Accepted callers independently confirm owners including `OwnedBy`, `TList.IndexOf`, and `TFiler.SetRoot`.
 
-`Controls.Imm32IsIME` использует дескриптор загруженной библиотеки и ячейку функции `ImmIsIME`. Принятый `InitIMM32` устанавливает обе ячейки, а `TScreen.GetImes` независимо подтверждает адрес обёртки. Динамический вызов и обычная ветвь с нулевым результатом входят в полное доказательство.
+`Controls.Imm32IsIME` uses the loaded library handle and the `ImmIsIME` function pointer slot. Accepted `InitIMM32` populates both slots, while `TScreen.GetImes` independently confirms the wrapper address. Both the dynamic call and the default zero-return branch are covered in the full proof.
 
-[Проверка](verify.py) заново компилирует два носителя Delphi 7 и сверяет MAP, полные CFG, ABI и повтор машинного кода. Прирост 109 уникальных байт. Полная сборка и проверка изменённого поведения остаются на этапе интеграции.
+[Verification](verify.py) recompiles two Delphi 7 carriers and reconciles MAP, full CFGs, ABI, and machine-code replay. Net gain is 109 unique bytes. Full build and edited-behavior testing remain for integration.

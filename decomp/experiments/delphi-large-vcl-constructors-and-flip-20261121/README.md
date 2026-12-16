@@ -1,5 +1,5 @@
-# Крупные конструкторы VCL и обход дочерних окон
+# Large VCL Constructors and Child Window Traversal
 
-Четыре конструктора и FlipChildren воспроизводят 2 026 байт EXE. Для каждого конструктора проверены полная процедура выделения и сохранения, управление FS и расположенные после возврата константы. FlipChildren проверен по парным рёбрам, ведущим в одну область очистки из обычного пути и обработчика finally. Для оконного колбэка подтверждены получатель, тип TWndMethod и вызов Classes.MakeObjectInstance.
+Four constructors and `FlipChildren` reproduce 2,026 EXE bytes. For each constructor, verified the full allocation/preservation routine, `FS` management, and post-return constants. `FlipChildren` is checked across paired edges entering one cleanup region from both normal flow and `finally` handler. For the window callback, confirmed receiver, `TWndMethod` type, and `Classes.MakeObjectInstance` call.
 
-Проверка повторяет Delphi 7, MAP, полный CFG, ABI, relocation и точный replay. Проверки изменения исходника и поведения остаются открытыми.
+Verification replays Delphi 7, MAP, full CFG, ABI, relocations, and exact replay. Source-edit and behavior checks remain open.

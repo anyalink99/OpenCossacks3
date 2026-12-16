@@ -1,12 +1,12 @@
-# Время восстановления и повторных сборок
+# Recovery and Rebuild Timing
 
-`tools/recovery.py validate` использует этот маршрут для проекта с sharded manifest. После создания чистого снимка он сначала выполняет проверки каталога и сериализации, затем проверяет метаданные и хеши, запускает назначенные новые proofs и остальные тесты инструментария. Сборка полного образа, ledger и повторная проверка входов завершают checkpoint.
+`tools/recovery.py validate` uses this route for a project with a sharded manifest. After creating a clean snapshot, it first runs catalog and serialization checks, then checks metadata and hashes, executes assigned new proofs and remaining tooling tests. Full image build, ledger check, and input re-verification finish the checkpoint.
 
-Аудит читает исторические списки закреплённых входов одним вызовом `git cat-file --batch` и сверяет хеш каждого Git-объекта. Финальная проверка повторно читает файлы рабочего дерева. Workers по очереди читают полные снимки, пока другие workers могут выполнять компиляцию и операции Git. В пределах сессии результат проверки развёрнутого manifest используется повторно при совпадении Git ID и SHA256 всех частей и SHA256 физического `project.json`. Изменения общего реестра Git worktrees остаются под блокировкой. Тесты координации получают отдельные копии начального локального remote и клонов для каждого сценария.
+The audit reads historical pinned-input lists via a single `git cat-file --batch` call and verifies each Git object's hash. Final verification re-reads working-tree files. Workers take turns reading full snapshots while other workers can run compilation and Git operations. Within a session, expanded-manifest verification results are reused when Git IDs and SHA256s of all shards and the physical `project.json` SHA256 match. Mutations to the shared Git worktree registry remain under lock. Coordination tests receive separate copies of the initial local remote and clones for each scenario.
 
-## Перед пробой Delphi
+## Before the Delphi Probe
 
-Запускайте работу над новой партией под своим действующим claim. Планировщик принимает JSON с массивом `functions`, у каждой записи нужны целочисленные `va` и `size`. Для ретроспективной проверки ниже используется только список диапазонов старого proof. Планировщик читает инструкции из закреплённого EXE.
+Work on a new batch under your active claim. The planner accepts a JSON with a `functions` array whose entries have integer `va` and `size`. For the retrospective check below, only the range list of the old proof is used. The planner reads instructions from the pinned EXE.
 
 ```powershell
 $iteration = 'decomp/experiments/recovery-iteration-126'
@@ -14,39 +14,39 @@ $family = 'decomp/experiments/action-family-20261118'
 python "$iteration/batch.py" plan --targets "$family/proof.json" --helpers decomp/experiments/fast-classes-103/historical-boundaries.json
 ```
 
-С парой `--map first.map --image first.dll` отчёт также покажет отсутствующие и неоднозначные символы. `proof_waves` задаёт порядок по прямым зависимостям, `blocked_by_cycles` содержит циклические остатки и зависимые от них тела. Косвенные переходы перечислены отдельно. В `binding_candidates` попадают только затребованные прямые цели с однозначными символом и парой адресов. Идентичность тела, ABI, принадлежность и допустимость relocation устанавливает обычный verifier.
+With `--map first.map --image first.dll`, the report also lists missing and ambiguous symbols. `proof_waves` orders targets by direct dependencies; `blocked_by_cycles` holds cyclic remainders and bodies depending on them. Indirect jumps/calls are listed separately. Only requested direct targets with an unambiguous symbol and address pair enter `binding_candidates`. Body identity, ABI, ownership, and relocation legality are established by the regular verifier.
 
-Для семейства с ранее установленным carrier команда `retain --draft DRAFT.dpr --seed INSTALLED.dpr --output .local/NEW.dpr` сохраняет существующие ссылки и добавляет отсутствующие классы. Она проверяет SHA256 шаблона в установленном manifest и пишет новый файл. Поддерживается последовательный массив `Refs[0..N]` с отдельными присваиваниями. Сопоставьте imports и классы с текущим семейством перед компиляцией.
+For a family with a previously installed carrier, `retain --draft DRAFT.dpr --seed INSTALLED.dpr --output .local/NEW.dpr` preserves existing references and adds missing classes. It checks the template SHA256 in the installed manifest and writes the new file. A sequential `Refs[0..N]` array with individual assignments is supported. Reconcile imports and classes with the current family before compiling.
 
-Для совместимого preparation recipe можно проверить настоящую приёмку до общего checkpoint. Команда запускает проверку pins, затем обычный verifier без параметров заморозки или установки. Передайте её в `recovery.py run` или в измеряемый `measure run` с claim. Вывод содержит код завершения и время обоих шагов. Эта команда подходит для локальной проверки уже подготовленного verifier, когда иным путём его стандартный режим ещё не выполнялся.
+For a compatible preparation recipe, real acceptance can be checked before the shared checkpoint. The command runs pin validation followed by the regular verifier without freeze or install flags. Pass it through `recovery.py run` or timed `measure run` with a claim. Output includes exit codes and durations of both steps. This is useful for local verification of an already-prepared verifier when its standard mode has not yet been run elsewhere.
 
 ```powershell
 python tools/recovery.py run --claim CLAIM -- python "$iteration/batch.py" accept --recipe "$family/preparation.json"
 ```
 
-## Измерения
+## Measurements
 
-В `recovery.py measure` появились стадии `carrier-setup`, `map-bindings`, `failure-analysis` и `acceptance-preflight`. Обычный `report` показывает процент времени по стадиям, стеновое время внутри и вне команд, задержку первого зарегистрированного отказа, причины повторов и охват выбранных адресов. Время вне команд включает ожидание и работу без инструмента. Прежние журналы читаются в исходном формате.
+`recovery.py measure` adds stages `carrier-setup`, `map-bindings`, `failure-analysis`, and `acceptance-preflight`. Standard `report` displays stage percentages, wall-clock time inside and outside commands, delay to first recorded failure, retry reasons, and coverage of selected addresses. Out-of-command time includes waiting and tool-free work. Older journals remain readable in their original format.
 
-При частичном совпадении producer может вернуть код 0. После измеряемой команды с `--kind probe` запишите фактический объём из её вывода. Идентификатор находится в событии `run-end` журнала.
+On a partial match, a producer may exit with code 0. After a timed command with `--kind probe`, record the actual yield from its output. The run ID is in the journal's `run-end` event.
 
 ```powershell
 python tools/recovery.py measure --journal .local/batch.jsonl probe-result --run-id RUN_ID --selected 15 --matched 11 --reason missing-callee --evidence .local/probe.log
 python tools/recovery.py measure --journal .local/batch.jsonl report
 ```
 
-Отчёт сохраняет порядковый номер первого зарегистрированного полного совпадения и долю совпадений в первой пробе. При отсутствии результата пробы доля остаётся неизвестной. Сводка отдельно считает первые записи по кандидатам, которые могли быть внесены уже после успешной приёмки.
+The report preserves the sequence number of the first recorded full match and the match rate on the first probe. Without a probe result, the rate remains unknown. The summary separately counts initial candidate entries that may have been logged after successful acceptance.
 
-В checkpoint `process-state/logs-NONCE/timings.json` хранит начало, длительность, исход и команду измеренных этапов. Пересекающиеся интервалы учитываются один раз при подсчёте времени по часам. Дополнительный отчёт сборки сопоставляет наблюдения с receipt того же запуска.
+In a checkpoint, `process-state/logs-NONCE/timings.json` stores start time, duration, outcome, and command for measured stages. Overlapping intervals are counted once for wall-clock totals. A companion build report aligns observations with the receipt of the same run.
 
 ```powershell
 python "$iteration/build_report.py" SNAPSHOT/.local/baseline95
 ```
 
-Сводка показывает реальные вызовы инструментов, попадания, промахи, компиляции вне кэша, десять самых долгих обращений и остаток времени вне измеренных обращений. Исходные записи с именами заданий находятся в `artifact-timings.json`.
+The summary lists real tool invocations, cache hits, misses, uncached compilations, the ten longest calls, and remaining time outside measured calls. Raw entries with job names are in `artifact-timings.json`.
 
-## Область кэша
+## Cache Scope
 
-Для 278 неизменных рецептов Delphi и 83 заданий NASM ключ учитывает полный рецепт, фактический компилятор и библиотеки, исходники и включения, Python, проверяющий код, исходный образ и окружение инструментов. Два идентификатора сессии Codex исключаются из окружения непосредственно запускаемых DCC32 и NASM. Производный индекс каталога исключён из ключа этих заданий. Проверка полного дерева, каталога, источника и образа сохраняет свои входы. Новый или изменённый рецепт возвращается к прежнему полному ключу. Неподдерживаемый JPEG-проект компилируется заново.
+For 278 unchanged Delphi recipes and 83 NASM jobs, the key covers the full recipe, actual compiler and libraries, sources and includes, Python, verifier code, reference image, and tool environment. Two Codex session identifiers are stripped from the environment directly passed to DCC32 and NASM. The derived catalog index is excluded from the key of these jobs. Full tree, catalog, source, and image validation keeps all its inputs. Any new or edited recipe falls back to the previous full key. The unsupported JPEG project is always recompiled.
 
-`admit.py` воспроизводит перечень по трём историческим полным сборкам. Он проверяет HMAC каждого артефакта, байты исполняемых секций, MAP и выход NASM. Для сравнения MAP нормализуются временное имя DCC и каталог временного junction. В кэше сохраняются реальные DLL и MAP целиком. Перед принятием EXE валидатор сверяет длину и SHA256 всего созданного образа с закреплённым оригиналом.
+`admit.py` reproduces the list across three historical full builds. It checks each artifact's HMAC, executable section bytes, MAP, and NASM output. For MAP comparison, the temporary DCC name and temporary junction path are normalized. Real full DLL and MAP files are stored in the cache. Before accepting the EXE, the validator checks the length and SHA256 of the entire built image against the pinned original.

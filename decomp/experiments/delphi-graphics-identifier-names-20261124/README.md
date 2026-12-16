@@ -1,7 +1,7 @@
-# Имена цветов и кодировок Graphics
+# Graphics Color and Charset Names
 
-69 неизменяемых Delphi AnsiString дают 1 414 новых байт в основной сборке. Это записи `Graphics.Colors` и `Graphics.FontCharsets`, включая заголовки и нулевые терминаторы. Таблицы значений и указателей были учтены ранее. Одна 15-байтная запись пересекает границу двух старых секций NASM и остаётся открытой.
+69 immutable Delphi AnsiStrings contribute 1,414 new bytes to the main build. These are entries from `Graphics.Colors` and `Graphics.FontCharsets`, including headers and null terminators. Value-and-pointer tables were accounted for earlier. One 15-byte entry crosses the boundary between two legacy NASM sections and remains open.
 
-Свежая Delphi-компиляция подтверждает порядок и значения записей `TIdentMapEntry`, оба MAP-символа и ссылки из `ColorToIdent` и `CharsetToIdent`. Имена сверяются с исходником и полными представлениями в двух образах. Изолированная смешанная сборка инвертирует все 1 414 байт. Включение типизированных полей восстанавливает образ побайтно.
+Fresh Delphi compilation confirms `TIdentMapEntry` order and values, both MAP symbols, and references from `ColorToIdent` and `CharsetToIdent`. Names are reconciled against source and full representations in both images. An isolated mixed build inverts all 1,414 bytes; enabling typed fields restores the image byte-for-byte.
 
-Имена задаются в декларациях `decomp/recovered/pascal-vcl-142/Graphics.pas`. Для изменения длины нужна новая проверка границ и размещения. Поведенческая проверка после правки остаётся pending.
+Names are defined in `decomp/recovered/pascal-vcl-142/Graphics.pas`. Changing lengths requires re-checking boundaries and placement. Post-edit behavioral verification remains pending.

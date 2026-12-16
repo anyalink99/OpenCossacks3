@@ -1,86 +1,87 @@
-# Числовые script API и геометрия построения группы — этап60
+# Numeric Script APIs and Group Formation Geometry — Stage 60
 
-В основной `recovered/project.json` установлены **94 полных тела /5 558 уникальных
-индексных байт**:88 числовых script API и шесть настоящих функций геометрии группы.
-Для этого объёма доступны редактируемый исходник и проверяемый путь через полный
-EXE и собственные CPU-фикстуры. Скриптовый движок и движение групп остаются открытыми.
+Installed into the main `recovered/project.json`: **94 complete bodies / 5,558 unique
+indexed bytes**: 88 numeric script APIs and six real group geometry functions. Editable
+source and a verified pipeline through the full EXE and owned CPU fixtures are
+available for this scope. The script engine and group movement remain open.
 
-`NumericAPI.pas` сохраняет исходные понятные имена script-входов. Полный перечень
-сигнатур, native-адресов, значений по умолчанию и borrowed-полей находится в
-[api.json](../../experiments/script-numeric-60/api.json). Масштаб и направление
-объектов, координаты групп, числовые GUI/map/user-параметры, время, terrain/FOW
-и два координатных запроса используют подтверждённый32-битный stdcall ABI.
-Часть функций сохраняет неопределённый результат при отсутствии native-владельца:
-в частности,12 компонентных getter-функций углов требуют существующую группу.
-Добавлять им отсутствовавшее значение по умолчанию нельзя. Обёртки центров рядов
-сохраняют исходный нулевой результат при отсутствии группы.
+`NumericAPI.pas` preserves the original clear script entry names. The complete list of
+signatures, native addresses, default values, and borrowed fields is in
+[api.json](../../experiments/script-numeric-60/api.json). Object scale and direction,
+group coordinates, numeric GUI/map/user parameters, time, terrain/FOW, and two
+coordinate queries use the confirmed 32-bit `stdcall` ABI. Some functions preserve an
+undefined result when the native owner is missing: in particular, the 12 corner
+component getters require an existing group and must not be given a previously absent
+default value. Row-center wrappers preserve their original zero result when the group
+is missing.
 
-`GroupGeometry.pas` предоставляет следующие kernels с register-конвенцией:
+`GroupGeometry.pas` provides the following kernels using the `register` convention:
 
-| Функция | Native-вход | Полное тело, байт |
+| Function | Native Entry | Full Body, Bytes |
 | --- | --- | ---: |
-| `TopLeft` | `007BE1C0` |232|
-| `TopRight` | `007BE2AC` |232|
-| `BottomLeft` | `007BE398` |232|
-| `BottomRight` | `007BE484` |232|
-| `FirstRowCenter` | `007B40C4` |334|
-| `LastRowCenter` | `007B4218` |334|
+| `TopLeft` | `007BE1C0` | 232 |
+| `TopRight` | `007BE2AC` | 232 |
+| `BottomLeft` | `007BE398` | 232 |
+| `BottomRight` | `007BE484` | 232 |
+| `FirstRowCenter` | `007B40C4` | 334 |
+| `LastRowCenter` | `007B4218` | 334 |
 
-Углы нормализуют основное направление при `DirectionCount>0`, иначе резервное;
-поворачивают его на ±pi/2 и применяют полуширину/полуглубину с независимыми
-масштабами относительно позиции группы. Центры рядов всегда берут основное
-направление и сохраняют нулевую полуширину перед интерполяцией двух точек.
-Сохранение этих внешне избыточных операций удерживает исходные округления
-и порядок вызовов сервисов. Шесть векторных примитивов имеют явные адресные
-bindings; их carrier-декларации и модели не дают нового покрытия.
+Corners normalize the primary direction when `DirectionCount > 0`, otherwise the
+fallback direction; rotate it by `±pi/2` and apply half-width/half-depth with
+independent scales relative to group position. Row centers always take the primary
+direction and preserve a zero half-width before interpolating two points. Keeping these
+seemingly redundant operations preserves original rounding and service call order. Six
+vector primitives have explicit address bindings; their carrier declarations and models
+earn no new coverage.
 
-| Зависимость | Адрес | Установленная реализация до этапа60 |
+| Dependency | Address | Installed Implementation Before Stage 60 |
 | --- | --- | --- |
-| `Add` | `004A2338` | Существующий слой set0, inline asm |
-| `Subtract` | `004A2504` | Существующий слой set0, inline asm |
-| `Scale` | `004A368C` | Существующий слой set0, inline asm |
-| `Lerp` | `004A2C00` | Принятый Pascal, слой set12 |
-| `RotateY` | `004A3C30` | Принятый Pascal, слой set12 |
-| `Normalize` | `004A3308` | Сохранённая native-реализация |
+| `Add` | `004A2338` | Existing `set0` layer, inline asm |
+| `Subtract` | `004A2504` | Existing `set0` layer, inline asm |
+| `Scale` | `004A368C` | Existing `set0` layer, inline asm |
+| `Lerp` | `004A2C00` | Accepted Pascal, `set12` layer |
+| `RotateY` | `004A3C30` | Accepted Pascal, `set12` layer |
+| `Normalize` | `004A3308` | Retained native implementation |
 
-Старый ledger относит три реализации set0 с inline asm к Pascal. Это обнаруженный
-долг классификации исходного baseline; отдельный аудит должен определить его объём
-и новую cache epoch. Этап60 не меняет старый учёт или frozen evidence и не получает
-нового покрытия за эти зависимости. Все 94 новых тела написаны без inline asm.
+The older ledger classifies three `set0` inline-asm implementations as Pascal. This is
+an identified classification debt in the original baseline; a separate audit should
+quantify its scope and establish a new cache epoch. Stage 60 does not alter old
+accounting or frozen evidence and takes no new coverage for these dependencies. All 94
+new bodies are written without inline asm.
 
-Имена `NumericNative`/native boundary обозначают привязку к исходным адресам,
-а не утверждение, что каждый target остался без Pascal. Getters007101F0/
-007101F8/00710220/00710228/00710248 уже входят в set5;00739BF8/007E5FA8 —
-в ранее принятый set48. Основной EXE повторно использует эти принятые тела.
-CPU-фикстура этого этапа отдельно и явно подставляет модели сервисов, включая
-векторные зависимости, поэтому не доказывает исполнение их настоящих реализаций.
+The names `NumericNative` / native boundary denote binding to original addresses, not a
+claim that every target lacks Pascal. Getters `007101F0`/`007101F8`/`00710220`/
+`00710228`/`00710248` are already in `set5`; `00739BF8`/`007E5FA8` are in the
+previously accepted `set48`. The main EXE reuses those accepted bodies. This stage's
+CPU fixture separately and explicitly substitutes service models, including vector
+dependencies, so it does not prove execution of their real implementations.
 
-## ABI и владение
+## ABI and Ownership
 
-`TVector3` занимает ровно12 байт. Native receiver передаётся через EAX, адрес
-record-result — через EDX. Подмена этого результата процедурой с обычным
-выходным указателем меняет код caller и отвергается. `MapGetAngleByAxisX/Z`
-помещают три float-аргумента конечного запроса в стек до вычисления receiver;
-промежуточный terrain getter этих аргументов не потребляет.
-`GetTrackNodeDistFactorByHandle` явно сохраняет вызов с отброшенным результатом.
+`TVector3` is exactly 12 bytes. The native receiver is passed in `EAX`, and the
+record-result address in `EDX`. Replacing that return value with a procedure taking an
+ordinary output pointer alters caller code and is rejected. `MapGetAngleByAxisX/Z` push
+the three float arguments of the final query onto the stack before computing the
+receiver; the intermediate terrain getter does not consume those arguments.
+`GetTrackNodeDistFactorByHandle` explicitly preserves a call whose result is discarded.
 
-Packed-префиксы `TGroup`332 байта и `TFormation`76 байт — borrowed views,
-а не полные owning-размеры native-объектов. Доступны formation-указатель14,
-позиция48, основное направление54, резервное70, масштабы88/8C и signed count148
-(смещения hex). Суммы signed-полей formation3C/40 и44/48 задают полуширину
-и полуглубину. `Left/Right/Front/Back` — местные описательные имена, а не
-заявление о восстановлении исходных названий полей. `NumericViews` и отдельные
-borrowed-префиксы также описывают только доказанные смещения и ширины.
+Packed prefixes `TGroup` (332 bytes) and `TFormation` (76 bytes) are borrowed views,
+not full owning sizes of native objects. Accessible fields (hex offsets): formation
+pointer `14`, position `48`, primary direction `54`, fallback `70`, scales `88`/`8C`,
+and signed count `148`. Sums of signed formation fields `3C`/`40` and `44`/`48` give
+half-width and half-depth. `Left`/`Right`/`Front`/`Back` are local descriptive names,
+not claims of recovering original field names. `NumericViews` and individual borrowed
+prefixes likewise document only proved offsets and widths.
 
-Нельзя выделять, копировать, инициализировать/finalize или освобождать native-
-объекты через эти views: владение остаётся у caller/движка. Собственные фикстуры
-используют только raw-буферы. Aborting-тела `NumericNative` и векторных примитивов,
-source VMT и модели не устанавливаются и не засчитываются. Декларации описывают
-используемый boundary ABI, но не восстанавливают owning-класс или VM.
+Do not allocate, copy, initialize/finalize, or free native objects via these views:
+ownership stays with the caller/engine. Owned fixtures use raw buffers only. Aborting
+bodies in `NumericNative` and vector primitives, source VMTs, and models are neither
+installed nor credited. Declarations document the boundary ABI used, without recovering
+owning classes or the VM.
 
-## Воспроизведение и правка
+## Reproduction and Edit
 
-Из корня репозитория с действующим собственным claim:
+From the repository root with an active owned claim:
 
 ```powershell
 python tools/recovery.py run --claim CLAIM -- python decomp/experiments/script-numeric-60/verify.py
@@ -88,33 +89,31 @@ python tools/recovery.py run --claim CLAIM -- python tools/recovery_fast.py buil
 python tools/recovery.py run --claim CLAIM -- python decomp/experiments/script-numeric-60/edit_demo.py --cache LOCAL_CACHE
 ```
 
-Полный baseline EXE обязан побайтно совпасть с закреплённым оригиналом.
-Демонстрационная правка меняет только `TopLeft`: `DirectionCount>0` на
-`DirectionCount>=0`. В полном EXE ровно один opcode JLE становится JL;
-при нулевом count этот угол использует основное направление. Обновлённые CPU-
-ожидания проверяют изменённую ветку, все шесть kernels и все88 API. Поведение
-при положительном/отрицательном count и политика других углов сохраняются.
-Другие правки, рост тела, изменение lifetime/layout/констант требуют своих
-link- и поведенческих proofs; эта демонстрация доказывает указанную правку ветки.
-Правка проверена при заданных валидных ненулевых векторах собственных фикстур.
-Её применимость к состояниям естественных игровых групп требует native-проверки.
+The full baseline EXE must match the pinned original byte-for-byte. The demonstration
+edit changes only `TopLeft`: `DirectionCount > 0` to `DirectionCount >= 0`. In the full
+EXE, exactly one `JLE` opcode becomes `JL`; at zero count this corner uses the primary
+direction. Updated CPU expectations check the modified branch, all six kernels, and all
+88 APIs. Behavior for positive/negative counts and the policy of the other corners
+remain unchanged. Other edits, body growth, or lifetime/layout/constant changes require
+their own link and behavioral proofs; this demonstration proves the stated branch edit.
+The edit is verified on valid non-zero vectors in owned fixtures; its applicability to
+natural in-game group states requires native verification.
 
-39 189 собственных CPU assertions упражняют все установленные тела, layout,
-обычные signed count/размеры, несимметричное построение, разные масштабы,
-ненулевые3D-направления, определённые missing-owner defaults и chained float ABI.
-572 отрицательных случая отвергают повреждённые code/proof/MAP/return/relocation,
-нарушения CFG/SEH, ABI и serialized PE. Полный Pascal/MAP/CFG/relocation proof
-отделён от моделей CPU. Native math/services представлены явными неустановленными
-моделями. Исходные VM, игровые кадры, rendering, native allocation/lifetime,
-особые числа, нулевые векторы и переполнение сумм размеров не проверены.
+39,189 owned CPU assertions exercise all installed bodies, layout, normal signed
+counts/dimensions, asymmetric formations, varied scales, non-zero 3D directions,
+defined missing-owner defaults, and chained float ABIs. 572 negative cases reject
+corrupted code/proof/MAP/return/relocation, CFG/SEH violations, ABI errors, and
+serialized PE corruption. Full Pascal/MAP/CFG/relocation proof is separated from CPU
+models. Native math/services are represented by explicit uninstalled models. Original
+VM, game frames, rendering, native allocation/lifetime, special floats, zero vectors,
+and size-sum overflow are not tested.
 
-## Следующий объём
+## Next Scope
 
-Фронтир100–200KB был обследован; завершён этот меньший связанный объём,
-без зачёта несовпавших черновиков. Точный
-[frontier](../../experiments/script-numeric-60/frontier.json) сохраняет результат.
-Следующий связанный кусок — центры первого/последнего столбцов007B436C/007B4414,
-парные script-обёртки с var x/z, соседние bounds/direction helpers и setters;
-затем отдельный контракт movement/update.
-Крупные методы00755F30/007B7D4C/007829A4 остаются native. Этот этап не закрывает
-всю группу или числовую script-подсистему.
+A 100–200 KB frontier was surveyed; this smaller cohesive slice was completed without
+crediting non-matching drafts. The exact [frontier](../../experiments/script-numeric-60/frontier.json)
+records the outcome. The next related slice covers first/last column centers
+`007B436C`/`007B4414`, paired script wrappers with `var x/z`, neighboring
+bounds/direction helpers and setters, followed by a separate movement/update contract.
+Large methods `00755F30`/`007B7D4C`/`007829A4` remain native. This stage does not close
+the entire group or numeric script subsystem.

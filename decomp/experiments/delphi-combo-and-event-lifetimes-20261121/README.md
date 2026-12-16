@@ -1,23 +1,23 @@
-# ComboBoxEx, WinHelp и события приложения
+# ComboBoxEx, WinHelp, and Application Events
 
-Восстановлены ComCtrls.TCustomComboBoxEx.CreateWnd,
-WinHelpViewer.TWinHelpViewer.Create и AppEvnts.TCustomApplicationEvents.Create.
-Стенд VCLProbe142 пересобирается из тех же редактируемых Delphi units.
+Recovered `ComCtrls.TCustomComboBoxEx.CreateWnd`,
+`WinHelpViewer.TWinHelpViewer.Create`, and `AppEvnts.TCustomApplicationEvents.Create`.
+The `VCLProbe142` harness rebuilds from the same editable Delphi units.
 
-CreateWnd сохраняет установку оконных процедур, обработку потока элементов и
-инициализацию IAutoComplete. Доказательство сверяет IID и CLSID целиком и
-подтверждает порядок аргументов CoCreateInstance и привязку VMT перечислителя.
+`CreateWnd` preserves window-procedure installation, item stream handling, and
+`IAutoComplete` initialization. The proof checks IID and CLSID in full and
+confirms `CoCreateInstance` argument order and enumerator VMT binding.
 
-Конструкторы сохраняют типы и передачу ссылки на интерфейс HelpViewer и
-существующее владение MultiCaster. Адреса хранилищ подтверждены через
-регистрацию HelpViewer и инициализацию AppEvnts. Данные и инициализация
-остаются в native-образе.
+The constructors preserve types, `HelpViewer` interface reference passing, and
+existing `MultiCaster` ownership. Storage addresses are confirmed via
+`HelpViewer` registration and `AppEvnts` initialization. Data and initialization
+remain in the native image.
 
 ```powershell
 python decomp/experiments/delphi-combo-and-event-lifetimes-20261121/verify.py
 ```
 
-Редактируемые файлы лежат в decomp/recovered/pascal-vcl-142. Порядок
-сборки после правки и оконной проверки описан в [руководстве VCL](../../recovered/pascal-vcl-142/README.md)
-и [CONTRIBUTING](../../../CONTRIBUTING.md). Правка с полной сборкой и
-выполнение в игре пока не проверялись.
+Editable files live in `decomp/recovered/pascal-vcl-142`. Post-edit
+build and window verification steps are documented in the [VCL guide](../../recovered/pascal-vcl-142/README.md)
+and [CONTRIBUTING](../../../CONTRIBUTING.md). Full-build editing and
+in-game execution have not yet been tested.

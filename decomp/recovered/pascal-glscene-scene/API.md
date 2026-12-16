@@ -1,8 +1,8 @@
-# Установленные функции GLScene: сцена, списки, текстуры, состояние и силуэты
+# Installed GLScene functions: scene, lists, textures, state, and silhouettes
 
-Только эти 93 полных тела входят в новую установку. Типы и границы: [README.md](README.md).
+Only these 93 complete bodies are part of the new installation. Types and boundaries: [README.md](README.md).
 
-| VA | Байты | Метод | Carrier и строка |
+| VA | Bytes | Method | Carrier and line |
 | --- | ---: | --- | --- |
 | `004F0850` | 25 | `GLTexture.TGLLibMaterial.SetTextureOffset` | [091-GLScene/GLTexture.pas](091-GLScene/GLTexture.pas#L4115) |
 | `004F086C` | 25 | `GLTexture.TGLLibMaterial.SetTextureScale` | [091-GLScene/GLTexture.pas](091-GLScene/GLTexture.pas#L4123) |

@@ -1,7 +1,7 @@
-# Delphi SysUtils в синхронизации, файловом вводе и форматировании
+# Delphi SysUtils Synchronization, File I/O, and Date Formatting
 
-В этой партии установлены методы освобождения блокировок и разрушения TMultiReadExclusiveWriteSynchronizer, обработчики исключений, FileOpen и два тела форматирования даты. Исходный модуль находится в [SysUtils.pas](../../recovered/pascal-fast-rtl-123/SysUtils.pas).
+This batch installs lock release and destruction methods of TMultiReadExclusiveWriteSynchronizer, exception handlers, FileOpen, and two date formatting bodies. The source unit is [SysUtils.pas](../../recovered/pascal-fast-rtl-123/SysUtils.pas).
 
-Сборка Delphi 7 подтверждает Pascal и MAP, проверка закрывает полный CFG, проверяет владельцев нативных интервалов и повторяет линковку с учётом адресов в EXE. Для FileOpen подтверждены обе таблицы флагов доступа и совместного открытия, для форматирования подтверждены литералы из исходника. Именованные тела за пределами старого индекса проверены на пересечения и учтены отдельно.
+Delphi 7 compilation confirms Pascal and MAP; verification closes the full CFG, verifies native interval owners, and repeats linking against EXE addresses. For FileOpen, both access-flag and share-mode tables are verified; for formatting, literals from source are verified. Named bodies outside the old index are checked for overlaps and accounted for separately.
 
-Манифест сопровождает путь сборки полного EXE по [CONTRIBUTING.md](../../../CONTRIBUTING.md). Системные вызовы и глобальное состояние сохраняют прежних владельцев. Правки поведения и запуск изменённого образа остаются pending.
+The manifest supports the full EXE build path per [CONTRIBUTING.md](../../../CONTRIBUTING.md). System calls and global state retain their existing owners. Behavior edits and running the modified image remain pending.

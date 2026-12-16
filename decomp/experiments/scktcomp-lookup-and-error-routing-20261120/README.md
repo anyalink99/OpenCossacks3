@@ -1,7 +1,7 @@
-# Разрешение адресов и обработчики ошибок Delphi ScktComp
+# Delphi ScktComp Address Lookup and Error Routing
 
-Одиннадцать тел из [ScktComp.pas](../../recovered/pascal-fast-vcl-120/ScktComp.pas) обрабатывают завершение разрешения адреса, настройки клиентского и серверного режима, поиск службы и передачу исключений приложению.
+Eleven bodies from [ScktComp.pas](../../recovered/pascal-fast-vcl-120/ScktComp.pas) handle address-lookup completion, client/server mode configuration, service lookup, and forwarding exceptions to the application.
 
-Партия проверена свежей компиляцией Delphi 7, MAP, полным CFG и побайтовым воспроизведением с релокациями. Доказательства подтверждают ресурсы ошибок, множества флагов, типы классов и передачу методов в Synchronize. Конструктор и деструктор TApplication подтверждают владельцев пары указателей ApplicationShowException. Для оставшегося вызова AsyncInitSocket проверена передача аргументов в Open и Listen.
+The batch is verified by fresh Delphi 7 compilation, MAP, full CFG, and byte-exact replay with relocations. Proofs confirm error resources, flag sets, class types, and method forwarding to `Synchronize`. The `TApplication` constructor and destructor confirm ownership of the `ApplicationShowException` pointer pair. For the remaining `AsyncInitSocket` call, argument passing in `Open` and `Listen` is verified.
 
-Тела включены в полную сборку по [CONTRIBUTING.md](../../../CONTRIBUTING.md). AsyncInitSocket, внешние вызовы и глобальное состояние остаются зависимостями нативного образа. Тесты правки исходника и поведения в игре остаются pending.
+Bodies are included in the full build per [CONTRIBUTING.md](../../../CONTRIBUTING.md). `AsyncInitSocket`, external calls, and global state remain native-image dependencies. Source-edit and in-game behavior tests remain pending.

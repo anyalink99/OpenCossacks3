@@ -1,7 +1,7 @@
-# Свойства строковых списков и запись Unicode TNT
+# TNT String List Properties and Unicode Writing
 
-Из Pascal установлены семь тел на 1 290 уникальных байтов, включая 961 байт вне исторического индекса. Свежий Delphi MAP, полные CFG и relocation replay подтверждают все устанавливаемые интервалы. [Границы](forecast.json) · [Доказательства](proof.json)
+Seven bodies totaling 1,290 unique bytes are installed from Pascal, including 961 bytes outside the historical index. Fresh Delphi MAP, full CFGs, and relocation replay confirm all installed intervals. [Bounds](forecast.json) · [Proofs](proof.json)
 
-`DefineProperties` регистрирует три исходных имени свойства и связывает их с читателями и писателем UTF‑7. Читатели сохраняют поддержку ANSI, WideString, UTF‑7 и UTF‑8. Внутренние `finally` завершают обновление списков. Читатели UTF после очистки переходят к `ReadListEnd`. Внешние `finally` освобождают временные строки. Запись Unicode-потока поддерживает BOM. Файловая обёртка закрывает принадлежащий ей поток.
+`DefineProperties` registers three original property names and binds them to readers and the UTF‑7 writer. Readers preserve ANSI, WideString, UTF‑7, and UTF‑8 support. Inner `finally` blocks end list updates; UTF readers proceed to `ReadListEnd` after cleanup. Outer `finally` blocks release temporary strings. Unicode stream writing supports BOM, and the file wrapper closes its owned stream.
 
-После правок соберите [полный EXE](../../recovered/README.md). Проверьте загрузку исторических вариантов свойств, пропуск лишнего значения при чтении и сохранение с BOM и без него. Проверка редактирования и исполнения ожидается.
+After editing, build the [full EXE](../../recovered/README.md). Test loading legacy property variants, skipping extra values during read, and saving with and without BOM. Source-edit and execution verification remain pending.

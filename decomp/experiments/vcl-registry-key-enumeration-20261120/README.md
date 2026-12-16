@@ -1,7 +1,7 @@
-# Чтение имён ключей через TRegistry
+# Reading Key Names via TRegistry
 
-Установлены два метода на 242 уникальных байт, из них 58 вне исторического индекса. [Границы](forecast.json) · [Доказательства](proof.json)
+Two methods totaling 242 unique bytes are installed, of which 58 are outside the historical index. [Bounds](forecast.json) · [Proof](proof.json)
 
-GetKeyNames получает список дочерних имён текущего ключа и заполняет переданную коллекцию. Destroy освобождает открытый ключ. Свежий Delphi MAP, нативные имена, VMT деструктора и полные графы команд подтверждают восстановление.
+GetKeyNames retrieves the list of child names of the current key and populates the passed collection. Destroy closes the open key. Fresh Delphi MAP, native names, destructor VMT, and full instruction graphs confirm recovery.
 
-Используются существующие Win32 API и базовые операции открытия ключа. После правки соберите [полный EXE](../../recovered/README.md) и проверьте перечисление пустого и непустого тестового дерева в изолированной среде. Проверки редактирования и выполнения ожидаются.
+Existing Win32 APIs and base key-open operations are used. After editing, build the [full EXE](../../recovered/README.md) and test enumerating an empty and non-empty test tree in an isolated environment. Edit and runtime checks are pending.

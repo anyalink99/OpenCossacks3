@@ -1,15 +1,15 @@
-# Поиск атрибута программы OpenGL
+# OpenGL Program Attribute Lookup
 
-`TGLProgramHandle.GetAttribLocation` передаёт загруженный дескриптор программы
-и имя атрибута в `glGetAttribLocationARB`. Полное тело занимает 30
-байт, из них 0 за пределами исторического индекса.
+`TGLProgramHandle.GetAttribLocation` passes the loaded program handle
+and attribute name to `glGetAttribLocationARB`. The full body occupies 30
+bytes, with 0 outside the historical index.
 
-Свежий MAP и полные CFG сопоставлены с исходным телом. Загрузчик расширений
-подтверждает имя функции драйвера и конечный слот. Проверка сверяет оба
-уровня указателя, начальное состояние слота и передачу аргументов. Драйвер
-и время жизни дескриптора остаются на существующих границах.
+A fresh MAP and full CFGs are matched against the original body. The extension
+loader confirms the driver function name and final slot. Verification checks both
+pointer indirection levels, initial slot state, and argument passing. The driver
+and handle lifetime remain on existing boundaries.
 
-Из корня запустите `python decomp/experiments/opengl-shader-attribute-20261121/verify.py`.
-[Proof](proof.json) хранит адреса и полный replay. Стадии редактирования и
-работы с игровым GL-контекстом ещё предстоят. Путь к EXE описан в
+From the root, run `python decomp/experiments/opengl-shader-attribute-20261121/verify.py`.
+[Proof](proof.json) stores addresses and full replay. Editing and live game GL-context
+verification stages remain ahead. The EXE path is documented in
 [CONTRIBUTING.md](../../../CONTRIBUTING.md).

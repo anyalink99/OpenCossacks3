@@ -1,23 +1,23 @@
-# Кэш последнего разобранного PE
+# Last-Parsed PE Cache
 
-Канонический сборщик создаёт отдельный загрузчик при подготовке очередной сборки. Загрузчик запоминает один успешно разобранный образ. При следующем обращении он сверяет полное содержимое неизменяемого `bytes` и использует сохранённый объект при точном совпадении. Другой образ вытесняет прежний. После ошибки разбора в кэше нет сохранённого образа. Очередная сборка получает новый загрузчик.
+The canonical builder creates a dedicated loader when preparing each build. The loader remembers one successfully parsed image. On the next lookup, it compares the full immutable `bytes` content and reuses the saved object on an exact match. A different image evicts the previous one. After a parse error, no image remains cached. The next build gets a fresh loader.
 
-Скомпилированные артефакты, входы компилятора и MAP проходят прежние проверки. Сборщик каждый раз материализует MAP, включая случаи одинаковой DLL с другим MAP. Это проверено тестом на штатном пути чтения артефакта. Хеш нового загрузчика входит в контекст сборщика. Первый запуск заполнит новые ключи дискового кэша.
+Compiled artifacts, compiler inputs, and MAP files undergo the same checks as before. The builder materializes MAP on every lookup, including when the same DLL pairs with a different MAP. This is verified by a test on the standard artifact-reading path. The new loader's hash is included in the builder context. The first run populates new disk cache keys.
 
-## Локальная проверка
+## Local Verification
 
-В трёх чередующихся парах запустили исходный загрузчик и штатный кэш на 492 аутентифицированных обращениях из `ranges-3`. Замер выполнен на Python 3.10 по последовательности сохранённых DLL и MAP. Пик — рабочий набор отдельного процесса Windows.
+In three interleaved pairs, we ran the original loader and the standard cache across 492 authenticated lookups from `ranges-3`. Measured on Python 3.10 over the sequence of saved DLLs and MAPs. Peak is the single Windows process working set.
 
-| Медиана | Исходный загрузчик | Кэш одного образа |
+| Median | Original loader | Single-image cache |
 | --- | ---: | ---: |
-| Разбор PE и поиск по содержимому | 33,10 с | 16,16 с |
-| Весь архивный повтор с чтением DLL/MAP и сверкой привязок | 37,89 с | 21,00 с |
-| Пиковый рабочий набор | 137,06 МиБ | 138,83 МиБ |
+| PE parse and content lookup | 33.10 s | 16.16 s |
+| Full archive replay with DLL/MAP read and binding check | 37.89 s | 21.00 s |
+| Peak working set | 137.06 MiB | 138.83 MiB |
 
-Разборов стало 372 вместо 492. Совпали все 12 537 решений по адресу и байтам тела, включая 11 479 решений MAP. Для 11 902 тел дополнительно совпали адрес и SHA-256 из закреплённого доказательства. Ещё 11 слоёв проходят по пути свежей компиляции вне проверенного кэша, их состав указан в результатах.
+Parses dropped from 492 to 372. All 12,537 address and body-byte decisions matched, including 11,479 MAP decisions. For 11,902 bodies, the address and SHA-256 also matched the pinned proof. Another 11 layers follow the fresh compilation path outside the verified cache; their composition is recorded in the results.
 
-Существующий EXE прогона `ranges-3` побайтово совпал с эталоном по всем 5 768 048 байтам, размер и SHA-256 также совпали с квитанцией. Сверка EXE охватывает сохранённый образ. Эффект изменения на полную новую сборку пока не измерен. [Данные шести прогонов](results.json)
+The existing `ranges-3` EXE matched the reference byte-for-byte across all 5,768,048 bytes, and its size and SHA-256 matched the receipt. EXE verification covers the saved image. The effect of this change on a full fresh build has not yet been measured. [Data from all six runs](results.json)
 
-## Воспроизведение
+## Reproduction
 
-Запустите `test_pe_cache.py` на Python из окружения recovery. Для замера используйте `verify_archive.py ARCHIVE CACHE OUT`. `ARCHIVE` — отдельный снимок прогона `ranges-3` с материализованным манифестом, отчётом сборки и сохранённым EXE. `CACHE` — его локальное хранилище аутентифицированных артефактов. `OUT` получает копии DLL/MAP и отчёт. Для замеров используйте рабочий claim.
+Run `test_pe_cache.py` on the recovery Python environment. For benchmarking, run `verify_archive.py ARCHIVE CACHE OUT`. `ARCHIVE` is a standalone snapshot of the `ranges-3` run with materialized manifest, build report, and saved EXE. `CACHE` is its local store of authenticated artifacts. `OUT` receives DLL/MAP copies and the report. Use an active claim for benchmarks.

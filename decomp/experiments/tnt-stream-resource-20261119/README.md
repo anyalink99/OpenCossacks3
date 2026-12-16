@@ -1,7 +1,7 @@
-# Чтение с BOM и загрузка ресурсов TNT
+# TNT BOM Stream Reading and Resource Loading
 
-Из Pascal установлены шесть тел на 862 уникальных байта, включая 522 байта вне исторического индекса. Свежий Delphi MAP, виртуальные слоты, полный CFG и relocation replay подтверждают все устанавливаемые интервалы. [Границы](forecast.json) · [Доказательства](proof.json)
+Six bodies totaling 862 unique bytes are installed from Pascal, including 522 bytes outside the historical index. Fresh Delphi MAP, virtual slots, full CFG, and relocation replay confirm all installed intervals. [Bounds](forecast.json) · [Proofs](proof.json)
 
-`LoadFromFile` владеет файловым потоком. `LoadFromStream_BOM` определяет кодировку и обрабатывает UTF‑16, UTF‑16 с обратным порядком байтов, UTF‑8 и ANSI. Вложенные `finally` завершают обновление списка и освобождают локальные строки. Загрузчик ресурсов сохраняет проверенный путь через пользовательский callback, системный ресурс или строковый указатель. Для списка проверена точная перегрузка `Error(PResStringRec)`. Форматирование и выброс исключения с сохранением адреса вызывающего остаются зависимостью исходного образа.
+`LoadFromFile` owns its file stream. `LoadFromStream_BOM` detects encoding and handles UTF‑16, byte-swapped UTF‑16, UTF‑8, and ANSI. Nested `finally` blocks end list updates and release local strings. The resource loader preserves the verified path through a custom callback, system resource, or string pointer. For the list, the exact `Error(PResStringRec)` overload is verified. Formatting and raising exceptions while preserving the caller address remain base-image dependencies.
 
-После правок соберите [полный EXE](../../recovered/README.md). Проверьте пустые файлы, варианты BOM, UTF‑8 без BOM, неподдерживаемые последовательности, ресурсы со штатной и пользовательской загрузкой. Проверка редактирования и исполнения ожидается.
+After editing, build the [full EXE](../../recovered/README.md). Test empty files, BOM variants, UTF‑8 without BOM, invalid sequences, and resources loaded via default and custom loaders. Source-edit and execution verification remain pending.

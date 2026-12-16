@@ -1,31 +1,31 @@
-# Граф зависимостей и наблюдений ABI для Cossacks 3
+# Dependency Graph and ABI Observations for Cossacks 3
 
-На 49 архивных отказах VCL142 поиск независимого свидетеля через граф закрыл **0 из 80** открытых пар адресов. Для шести пар нашлись обращения из ранее принятых функций. Ни для одной пары исторический VCL142-слой не дал совместимого подтверждения операнда. Прямой перебор всех подходящих принятых свидетелей на той же ревизии также дал ноль. В отдельном положительном контроле граф нашёл обе известные привязки. [Результаты по каждому телу и каждой паре](backtest.json).
+Across 49 archived VCL142 rejections, searching for an independent witness via the graph closed **0 of 80** open address pairs. Six pairs had references from previously accepted functions, yet for none of them did the historical VCL142 layer provide a compatible operand confirmation. Exhaustive scan of all eligible accepted witnesses at the same revision likewise yielded zero. In a separate positive control, the graph located both known bindings. [Per-body and per-pair results](backtest.json).
 
-## Граф
+## Graph
 
-Локальная база SQLite расположена в `.local/native-abi/graph.sqlite` в корне этого клона. В [квитанции](graph-summary.json) записаны хеши входов, индексатора, версии библиотек и объём работы каждого процесса. Закреплённый EXE имеет SHA256 `1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040`. Снимок репозитория — `8339ed83635d4dad0977adb656d9dc2c9858eb65`.
+The local SQLite database lives at `.local/native-abi/graph.sqlite` in the root of this clone. The [receipt](graph-summary.json) records input hashes, indexer hashes, library versions, and per-process work totals. Pinned EXE SHA-256: `1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040`. Repository snapshot: `8339ed83635d4dad0977adb656d9dc2c9858eb65`.
 
-| Что записано | Количество |
+| Recorded item | Count |
 |---|---:|
-| Адреса из рабочего индекса и локального ledger | 27 429 |
-| Адреса с диапазонами из ledger / из остального индекса владельцев | 14 163 / 10 038 |
-| Кандидаты, в том числе без диапазона | 3 228, из них 681 без диапазона |
-| Адреса, для которых декодирована только часть указанного диапазона | 11 |
-| Прямые вызовы / косвенные вызовы | 126 052 / 17 923 |
-| Все строки операндов, включая переходы, адресные выражения и доступы к памяти | 680 924 |
-| Наблюдения ABI | 62 388 у 25 911 адресов |
-| Delphi-классы / виртуальные слоты / именованные поля из метаданных | 1 308 / 20 793 / 319 |
+| Addresses from working index and local ledger | 27 429 |
+| Addresses with ranges from ledger / remaining owner index | 14 163 / 10 038 |
+| Candidates, including rangeless | 3 228 (681 rangeless) |
+| Addresses with only part of specified range decoded | 11 |
+| Direct calls / indirect calls | 126 052 / 17 923 |
+| All operand rows (incl. branches, address expressions, memory accesses) | 680 924 |
+| ABI observations | 62 388 across 25 911 addresses |
+| Delphi classes / virtual slots / named metadata fields | 1 308 / 20 793 / 319 |
 
-Два процесса обработали 13 669 и 13 760 записей. Фаза декодирования, записи результатов и создания SQL-индексов заняла 9,02 с. Начальная загрузка и завершающая проверка целостности SQLite в этот интервал не входят. Проверка целостности прошла. SHA256 сохранённого файла SQLite — `c3e493ff9338b3f179a218bcdc043aeeb5e6a8572a6282e448d4065dae3cb210`.
+Two processes handled 13,669 and 13,760 entries; decoding, writing rows, and creating SQL indexes took 9.02 s (excluding startup and final SQLite integrity check, which passed). Saved SQLite SHA-256: `c3e493ff9338b3f179a218bcdc043aeeb5e6a8572a6282e448d4065dae3cb210`.
 
-Идентификатор функции — числовой VA. У операнда записаны владелец диапазона, точный VA инструкции, вид операции, известная цель либо регистр / базовый регистр / индекс / смещение, ширина и флаги доступа Capstone. Адрес ячейки косвенного вызова описывает ячейку. Получателя виртуального вызова нужно устанавливать отдельно. Каждая запись таблицы виртуальных методов сверена по указателю в самом EXE. Таблица классов сохраняет VMT родителя и размер экземпляра. Интерпретация смещений для конкретного объекта требует подтверждения типа.
+Function IDs are numeric VAs. Each operand row records range owner, exact instruction VA, operation kind, known target or register/base/index/displacement, width, and Capstone access flags. Indirect call slot addresses identify the slot; virtual call receivers must be established separately. Every VMT entry is checked against the pointer in the EXE itself, and the class table stores parent VMT and instance size; interpreting offsets on a concrete object requires type confirmation.
 
-ABI представлен наблюдаемым чтением целых EAX/EDX/ECX на начальном прямолинейном участке до первой записи и непосредственным аргументом RET. Для RET без аргумента записан ноль. Чтение по модели Capstone может включать идиому обнуления регистра. Типы Pascal, число параметров и возвращаемые типы требуют иных свидетельств. Диапазоны обходятся линейно. Значение `function.extent_kind` указывает основание границ, а `decoded` и `span_bytes` позволяют увидеть неполное декодирование. В строках кандидатов возможны гипотетические или повторно интерпретированные инструкции. Приведённые количества вызовов считают записи по владельцам. Неизвестные области без границ остаются открытыми.
+ABI is represented by observed integer `EAX`/`EDX`/`ECX` reads along the initial straight-line block before first write plus immediate `RET` operand (zero for plain `RET`). Capstone read modeling may include register-zeroing idioms; Pascal types, parameter counts, and return types require separate evidence. Ranges are scanned linearly: `function.extent_kind` indicates boundary basis, while `decoded` and `span_bytes` expose incomplete decoding. Candidate rows may include speculative or re-interpreted instructions. Call counts tally rows by owner; unknown unbounded regions remain open.
 
-## Запросы
+## Queries
 
-Из корня клона в PowerShell с Python из окружения восстановления:
+From the clone root in PowerShell using the recovery Python environment:
 
 ```powershell
 $e = 'decomp/experiments/native-dependency-abi-20261121'
@@ -34,23 +34,23 @@ python "$e/query.py" references 0x8fbe74
 python "$e/query.py" class TScreen
 ```
 
-Первый запрос показывает диапазоны, имена, ABI, виртуальные слоты и исходящие операнды. Второй находит, в частности, доступ к глобальной ячейке из `TScreen.Destroy`. Третий возвращает VMT и слоты класса.
+The first query returns ranges, names, ABI, virtual slots, and outgoing operands; the second finds, among others, the global-slot access from `TScreen.Destroy`; the third returns the class VMT and slots.
 
-## Проверка исторических отказов
+## Historical Rejection Backtest
 
-До чтения сохранённых вердиктов зафиксированы прогноз `658b7dead90211507dc9657b8f63c478248512c752ef08a1626ab4bfd87e6a60` и предел для свидетельств `837b45adb6b5f42a3c74ab9be7df5e64d8ba4eff`. Поиск шёл по входящим ссылкам. В качестве доноров допускались только функции, уже принятые к тому моменту. Все 49 проверяемых функций исключались из доноров. База построена по нынешним границам для того же неизменного EXE. Для зачёта требовались отдельные исторические границы донора, исходный MAP и DLL, совпадение нативных байтов, точного места инструкции и replay его принятого доказательства. В ретроспективном тесте использованы сохранённые артефакты компиляции с проверкой хешей и пооперандный строгий replay. Компилятор заново не запускался.
+Before reading stored verdicts, forecast `658b7dead90211507dc9657b8f63c478248512c752ef08a1626ab4bfd87e6a60` and witness cutoff `837b45adb6b5f42a3c74ab9be7df5e64d8ba4eff` were frozen. Search followed incoming references, allowing only functions already accepted by that cutoff as donors and excluding all 49 tested functions. The database uses current boundaries on the same unchanged EXE. Crediting required separate historical donor boundaries, original MAP and DLL, matching native bytes, exact instruction location, and replay of the donor's accepted proof. The retrospective test used saved hash-checked build artifacts and operand-level strict replay without invoking the compiler.
 
-Вариант с исходными привязками дал 49 отказов. Штатная историческая подготовка закрыла четыре тела на 315 байт. Обе серии по каждому телу совпали с архивным отказом либо с хешем полного успешного доказательства. Проверка через граф дала 0 дополнительных тел в обоих вариантах. Ни одна из 80 открытых целей в этой выборке не являлась целью учтённого виртуального слота. Здесь измерялась стратегия поиска совместимого принятого свидетеля. Самостоятельное восстановление типов и владения глобальными ячейками требует дополнительных правил.
+Initial bindings alone produced 49 rejections; standard historical prep closed 4 bodies (315 bytes). Both runs matched every archived rejection or full passing proof hash. Graph lookup added 0 bodies in either variant; none of the 80 open targets in this sample was a recorded virtual-slot target. This measured searching for compatible accepted witnesses; independently recovering types and ownership of global slots requires additional rules.
 
-Положительный контроль использует отдельную ревизию `a8a21f9d`. Две переменные обратного вызова подтверждены на разных инструкциях одного `TScreen.Destroy` через replay. Подмена нативного адреса на четыре байта у обеих пар исключила свидетеля. Эти два результата отделены от исторической выборки.
+The positive control uses separate revision `a8a21f9d`: two callback variables were confirmed at distinct instructions of `TScreen.Destroy` via replay, and shifting the native address by 4 bytes on either pair rejected the witness. These two results are kept separate from the historical sample.
 
-## Воспроизведение
+## Reproduction
 
-В отдельном клоне с настроенным окружением и служебным claim выполните команды через `tools/recovery.py run --claim CLAIM --`. Укажите ранее не использованное имя выходной базы и путь к сохранённому носителю с закреплённой квитанцией `853241ed969c3040c5854b113708e3845cd7fd8947a9445a19860055cf9d5458`.
+In a separate clone with a configured environment and maintenance claim, run via `tools/recovery.py run --claim CLAIM --`, specifying a fresh output DB path and the saved carrier with pinned receipt `853241ed969c3040c5854b113708e3845cd7fd8947a9445a19860055cf9d5458`:
 
 ```powershell
 python tools/recovery.py run --claim $claim -- python "$e/build_graph.py" --workers 2 --out .local/repeat/graph.sqlite
 python tools/recovery.py run --claim $claim -- python "$e/backtest.py" --graph .local/repeat/graph.sqlite --carrier $carrier --out .local/repeat/backtest.json
 ```
 
-Работа относится к диагностике. Установленный манифест, ledger и числитель исходного покрытия не менялись.
+This work is diagnostic only; the installed manifest, ledger, and source-coverage numerator were not modified.

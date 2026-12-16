@@ -1,7 +1,7 @@
-# Внеиндексные методы стандартных контролов VCL
+# Off-Index VCL Standard Control Methods
 
-В локальную сборку включены 34 тела `StdCtrls`, 3 077 уникальных байтов вне замороженного индекса. Группа охватывает выделение, ввод и позицию курсора в полях и Memo, управление списками и выпадающими списками, сообщения клавиатуры и мыши и настройку оконных контролов. [Перечень и границы](forecast.json)
+34 `StdCtrls` bodies totaling 3,077 unique bytes outside the frozen index are included in the local build. The group covers selection, input, and caret position in edit boxes and Memo controls, list and combo box management, keyboard and mouse messages, and window control setup. [Inventory and bounds](forecast.json)
 
-Владелец каждого тела подтверждён наблюдаемым VMT или DMT в обоих образах, именем IDR и свежим MAP со строками Pascal. Конец определён по полному достижимому CFG и следующей подтверждённой границе. Выравнивание исключено из зачёта. Replay восстановил исходные байты. Windows и существующие VCL-объекты сохраняют владение окном, выделением и списками. [Доказательства](proof.json)
+Ownership of each body is confirmed by an observed VMT or DMT in both images, IDR name, and fresh MAP with Pascal lines. The end is determined by the full reachable CFG and the next confirmed boundary. Padding is excluded from credit. Replay reproduced the original bytes. Windows and existing VCL objects retain ownership of windows, selection, and lists. [Proof](proof.json)
 
-Для проверки правки соберите [полный EXE](../../recovered/README.md) из рабочей копии. В изолированном запуске используйте соответствующий сценарий выделения, ввода или изменения выбора и проверьте сохранение состояния соседних контролов. Проверки правки и GUI остаются открытыми.
+To verify an edit, build the [full EXE](../../recovered/README.md) from the working copy. In an isolated launch, exercise the corresponding selection, input, or choice change scenario and verify that neighboring controls keep their state. Edit and GUI checks remain pending.

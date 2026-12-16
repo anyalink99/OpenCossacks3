@@ -1,7 +1,7 @@
-# Методы колонок, списков и форм VCL
+# VCL Column, List, and Form Methods
 
-В сборку включены пять методов Delphi на 774 уникальных байта. Они обновляют колонки, получают растр изображения, читают и записывают выделение списка и определяют сохранение размера формы. [Границы](forecast.json)
+Five Delphi methods totaling 774 unique bytes are included in the build. They update columns, retrieve an image bitmap, read and write list selection, and determine form size persistence. [Bounds](forecast.json)
 
-Прямые вызовы проверены внутри полных CFG уже принятых функций. Свежий MAP связывает все пять тел с Pascal. Проверены полные границы, ABI, relocation и побайтовый replay. Компоненты и используемые сервисы сохраняют существующее владение по ABI VCL. [Доказательства](proof.json)
+Direct calls were verified inside full CFGs of already accepted functions. A fresh MAP binds all five bodies to Pascal. Full bounds, ABI, relocations, and byte-for-byte replay are verified. Components and referenced services retain their existing ownership under the VCL ABI. [Proof](proof.json)
 
-После правки соберите [полный EXE](../../recovered/README.md) и воспроизведите изменённый сценарий на собственном контроле или форме. Проверки правки и GUI остаются открытыми.
+After editing, build the [full EXE](../../recovered/README.md) and reproduce the modified scenario on a custom control or form. Edit and GUI checks remain pending.

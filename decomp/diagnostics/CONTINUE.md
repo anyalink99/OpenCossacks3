@@ -1,77 +1,76 @@
-# Продолжение на другом компьютере
+# Continuation on Another Computer
 
-## Передача после runtime-тестов без Steam
+## Handoff After Steam-Free Runtime Tests
 
-17 ноября пользователь решил продолжить на более быстром ПК. Следующий этап —
-разработка и runtime-проверка диагностической утилиты. **Ghidra/RPC, повторная
-декомпиляция и полный recovery checkpoint для ближайшего шага не нужны.**
-Исследования адресов и код адаптеров уже в Git. Точечный реверс потребуется,
-только если наблюдения выявят пробел в provenance/ABI.
+On November 17, the user decided to continue on a faster PC. The next stage is
+developing and runtime-verifying the diagnostic utility. **Ghidra/RPC, repeated
+decompilation, and a full recovery checkpoint are not needed for the next step.**
+Address research and adapter code are already in Git. Targeted reverse engineering
+will only be needed if observations reveal a gap in provenance/ABI.
 
-Вариант без Steam собирается по умолчанию. В 300-секундном тесте окно появилось
-через 142,05 секунды; 42 компиляции завершились, Steam DLL не загрузились,
-hardware faults не зарегистрированы. Итоговый журнал 645 МБ / 4,73 млн записей
-без потери хвоста. Меню визуально не подтверждено; строка настоящего исключения
-ещё не проверена. Evidence и команды — [native/RUNTIME.md](native/RUNTIME.md).
+The Steam-free variant is built by default. In the 300-second test, the window
+appeared after 142.05 seconds; 42 compilations completed, Steam DLLs did not load,
+and no hardware faults were recorded. The resulting journal is 645 MB / 4.73M records
+with no lost tail. The menu was not visually confirmed; the line of a real exception
+has not yet been verified. Evidence and commands — [native/RUNTIME.md](native/RUNTIME.md).
 
-На новом ПК нужны Windows, x86 MSVC Build Tools с Windows SDK, Python/окружение
-репозитория и полная ванильная игра с закреплённым хешем EXE. Ghidra не обязательна.
-Delphi 7 из репозитория нужен для повторной проверки Pascal-карты, а не для
-сборки самой C++ DLL. Не копировать `.local`, токены, 9-ГБ стенд и большие журналы:
-стенд и новый журнал воспроизводятся локально. Архивы старых запусков остаются
-на исходном ноутбуке, краткое evidence опубликовано в ветке.
+On the new PC you need Windows, x86 MSVC Build Tools with Windows SDK, the Python/repo
+environment, and a full vanilla game with the pinned EXE hash. Ghidra is optional.
+Delphi 7 from the repository is needed to re-verify the Pascal map, not to build
+the C++ DLL itself. Do not copy `.local`, tokens, the 9 GB testbed, or large journals:
+the testbed and a fresh journal are reproduced locally. Archives of old runs stay on
+the original laptop; summary evidence is published on the branch.
 
-Порядок ближайшей работы после `adopt` и `take`:
+Order of immediate work after `adopt` and `take`:
 
-1. Собрать вариант без Steam и создать полный owned snapshot. У `prepare`
-   можно передать `--source C:\путь\к\ванильной\игре`; исходный EXE проверяется
-   по SHA-256. Установленную игру не менять.
-2. Сравнить время загрузки и нагрузку диагностической сборки с контрольным
-   запуском без compiler observers на том же ПК/тех же assets. Не объяснять
-   всю задержку слабым ноутбуком без такого сравнения. Для первого запуска
-   диагностики дать до 300 секунд, а не прежние 40–50.
-3. Получить полный журнал, проверить Replay на настоящих данных. Текущий
-   `read_records` материализует все записи в Python: на миллионах событий
-   потребление RAM может быть большим; при необходимости сделать потоковый
-   разбор с сохранением контроля CRC, последовательности и целостности.
-4. Внести контролируемую ошибку в отдельный raw script include только в owned
-   snapshot; проверить fault → native PC → generation → файл/строка/текст.
-   Statement anchor не повышать до exact expression без доказательства.
-5. Сократить стоимость наблюдения и размер отчёта. Полный исследовательский
-   журнал каждого переноса команды не является конечным форматом для игроков.
-   Встраивание в `d3d9.dll` — последующий этап, не обязательное условие этих тестов.
+1. Build the Steam-free variant and create a full owned snapshot. You can pass
+   `--source C:\path\to\vanilla\game` to `prepare`; the source EXE is verified by
+   SHA-256. Do not modify the installed game.
+2. Compare loading time and overhead of the diagnostic build against a control run
+   without compiler observers on the same PC and same assets. Do not attribute the
+   entire delay to a weak laptop without that comparison. Allow up to 300 seconds
+   for the first diagnostic launch, not the earlier 40–50.
+3. Capture a full journal and test Replay on real data. The current `read_records`
+   materializes all records in Python: on millions of events RAM usage may be high;
+   if needed, implement streaming parsing while preserving CRC, sequence, and integrity
+   checks.
+4. Inject a controlled error into a separate raw script include in the owned snapshot
+   only; verify fault → native PC → generation → file/line/text. Do not promote a
+   statement anchor to exact expression without proof.
+5. Reduce observation overhead and report size. A full research journal of every
+   command transfer is not the final player-facing format. Embedding into `d3d9.dll`
+   is a subsequent stage, not a prerequisite for these tests.
 
-Передача открывается через `handoff --tasks A B C E`; в новом клоне сначала
-`status`, затем `adopt --actor FG-coordinator`, после чего взять нужные
-пакеты. Не переносить owner tokens и не обходить занятые claims.
+Handoff is opened via `handoff --tasks A B C E`; in the new clone run `status` first,
+then `adopt --actor FG-coordinator`, and then take the required packages. Do not
+transfer owner tokens or bypass active claims.
 
-## Предыдущий checkpoint и получение ветки
+## Previous Checkpoint and Fetching the Branch
 
-Обновление 17 ноября: координатор продолжил работу здесь. Теперь есть
-[статический кандидат EXE/DLL](native/README.md) с настоящими точками подключения,
-декодером журнала и картой строк 26 восстановленных Pascal-функций.
-Пользователь затем разрешил runtime-тесты и потребовал запуск без Steam.
-Первые запуски выполнены: см. [native/RUNTIME.md](native/RUNTIME.md).
-Далее: завершить загрузку, проверить управляемую ошибку и привязку к строке.
-Не повторять исследование A0/B0 и не выдавать compile-only за проверку игры.
-Открытого handoff может не быть: сначала проверить доску; `adopt` допустим
-только после явной передачи текущим координатором.
+November 17 update: the coordinator continued work here. There is now a
+[static EXE/DLL candidate](native/README.md) with real hook points, a journal decoder,
+and a line map of 26 recovered Pascal functions. The user then authorized runtime
+tests and required running without Steam. Initial runs were completed: see
+[native/RUNTIME.md](native/RUNTIME.md). Next: finish loading, test a controlled error,
+and verify line mapping. Do not repeat A0/B0 research and do not present compile-only
+results as game verification. There may not be an open handoff: check the board first;
+`adopt` is allowed only after an explicit handoff by the current coordinator.
 
-Ветка: `work/FG/script-error-diagnostics-roadmap` в `origin`.
-16 ноября 2026 пользователь явно поручил опубликовать эту ветку для переноса
-работы. Это исключение для данной ветки из прежнего правила о локальных ветках;
-публикация `main` этим не разрешена. Отдельное последующее разрешение пользователя
-допускает runtime в owned snapshot из `C:\cos-united\rengame`, без Steam DLL.
+Branch: `work/FG/script-error-diagnostics-roadmap` on `origin`.
+On November 16, 2026, the user explicitly instructed publishing this branch to transfer
+work. This is an exception for this branch from the previous rule about local branches;
+publishing `main` is not authorized by this. A separate subsequent user authorization
+permits runtime testing in an owned snapshot from `C:\cos-united\rengame`, without Steam DLLs.
 
-Все нужные исходники, проверки, исследовательские свидетельства и инструкции
-находятся в Git. `.local`, venv, owner tokens, Git bundles, сгенерированные DLL,
-локальные MAP/logs и установленную игру копировать не нужно. Повторная сборка
-native-буфера описана в [capture/README.md](capture/README.md). Полученную DLL
-из старого capture-прототипа не путать с текущей `c3diagnostics.dll` из `native/`.
+All needed sources, checks, research evidence, and instructions are in Git. `.local`,
+venv, owner tokens, Git bundles, generated DLLs, local MAP/logs, and the installed game
+do not need to be copied. Rebuilding the native buffer is described in
+[capture/README.md](capture/README.md). Do not confuse the DLL produced by the old
+capture prototype with the current `c3diagnostics.dll` from `native/`.
 
-## Получить код
+## Fetch the Code
 
-В существующем чистом клоне:
+In an existing clean clone:
 
 ```powershell
 git fetch origin
@@ -79,27 +78,27 @@ git switch work/FG/script-error-diagnostics-roadmap
 git merge --ff-only origin/work/FG/script-error-diagnostics-roadmap
 ```
 
-Если локальной ветки ещё нет, вместо `git switch` выше:
+If the local branch does not exist yet, instead of `git switch` above:
 
 ```powershell
 git switch --track origin/work/FG/script-error-diagnostics-roadmap
 ```
 
-Для нового клона:
+For a fresh clone:
 
 ```powershell
 git clone --branch work/FG/script-error-diagnostics-roadmap https://github.com/anyalink99/cossacks-deep.git
 cd cossacks-deep
 ```
 
-Если есть незакоммиченные изменения или разошедшаяся история, сначала сохранить
-и изучить их; не применять reset/stash/force-push ради этих команд.
+If there are uncommitted changes or diverged history, preserve and inspect them first;
+do not use reset/stash/force-push for these commands.
 
-## Подготовить окружение и принять роль
+## Prepare the Environment and Adopt the Role
 
-Нужны Git с доступом на запись к этому закрытому репозиторию и Python >=3.10.
-Для native-сборки нужен Windows; закреплённые Delphi и библиотеки уже в Git.
-Из корня checkout:
+Requires Git with write access to this private repository and Python >=3.10.
+Windows is required for the native build; pinned Delphi and libraries are already in Git.
+From the checkout root:
 
 ```powershell
 python tools/recovery.py setup
@@ -111,71 +110,71 @@ python tools/recovery.py setup
 & .local/recovery-venv/Scripts/python.exe tools/diagnostics_workflow.py take C --actor FG-coordinator
 ```
 
-`setup` материализует локальный `project.json` и эталонный EXE из закреплённых
-входов репозитория. Он не запускает игру. Ghidra/RPC настраиваются отдельно по
-`CONTRIBUTING.md`, если нужны для следующего анализа; doctor показывает реальные
-непокрытые требования. Не выдавать отсутствие этих инструментов за полный doctor.
+`setup` materializes local `project.json` and the reference EXE from pinned repository
+inputs. It does not launch the game. Ghidra/RPC are configured separately per
+`CONTRIBUTING.md` if needed for further analysis; doctor shows actual unmet
+requirements. Do not treat missing tools as a passing doctor check.
 
-Перед передачей прежний координатор выполняет `handoff --tasks A B C` после
-публикации checkpoint. Это освобождает только перечисленные принадлежащие ему
-диагностические задачи и роль координатора. A/B/C становятся `planned`, но их
-код, результаты и история сохраняются. G0/A0/B0/D остаются `accepted`.
-`adopt` требует опубликованный checkpoint в ancestry нового HEAD и создаёт новые
-локальные capabilities. Старые секретные `.owner.json` не передаются через Git.
+Before handoff, the previous coordinator runs `handoff --tasks A B C` after publishing
+a checkpoint. This releases only the listed owned diagnostic tasks and the coordinator
+role. A/B/C return to `planned`, while their code, results, and history are preserved.
+G0/A0/B0/D remain `accepted`. `adopt` requires the published checkpoint to be in the
+ancestry of the new HEAD and creates fresh local capabilities. Old secret `.owner.json`
+files are not transferred via Git.
 
-`adopt` выполняется **один раз**. Если роль уже принята в этом клоне, продолжать
-с `status` и имеющимися claims. Если её принял другой клон, не перехватывать:
-владелец сначала должен явно выполнить новый handoff. Имена actor сами по себе
-не дают права владения. Одновременные adopt допускают ровно одного победителя.
+`adopt` is run **once**. If the role is already adopted in this clone, continue with
+`status` and existing claims. If another clone adopted it, do not hijack it: the owner
+must explicitly run a new handoff first. Actor names alone do not grant ownership.
+Concurrent adopts allow exactly one winner.
 
-Если remote main продвинулся, перед guarded run интегрировать `origin/main`
-в рабочую ветку обычным merge с чистым деревом; разрешить обычные конфликты и
-перепроверить только затронутый объём. Новые native-интервалы требуют отдельных
-VA/range claims; task claims A/B/C не заменяют владение байтами.
+If remote main has advanced, integrate `origin/main` into the working branch via a
+normal merge with a clean working tree before guarded runs; resolve normal conflicts
+and re-verify only the affected scope. New native intervals require separate VA/range
+claims; task claims A/B/C do not substitute for byte ownership.
 
-## Что продолжать
+## What to Continue
 
-Прочитать [README.md](README.md), документы A/B/C/D и
-[дорожную карту](../../docs/SCRIPT_ERROR_DIAGNOSTICS_ROADMAP.md).
-Сквозная модель уже проверена: A -> B -> C -> D через сохранение/чтение отчёта.
-Готового пользовательского релиза нет. Native adapters уже реализованы;
-ниже их обязательства, требующие завершения проверки:
+Read [README.md](README.md), the A/B/C/D documents, and the
+[roadmap](../../docs/SCRIPT_ERROR_DIAGNOSTICS_ROADMAP.md).
+The end-to-end model is already verified: A -> B -> C -> D through saving/reading a
+report. There is no finished user release yet. Native adapters are already implemented;
+below are their obligations still requiring verification:
 
-1. A: фактический выбор stream, вставки `007089B8` и привязка к compiler input;
-   физические origins inline-кода не угадывать.
-2. B: Token +04 на 24 доказанных callsites, перенос origin через команды/flatten,
-   final encoder offsets, bytes после relocation, generation lifetime и снимок C.
-3. C: защищённое получение CONTEXT/stack, VEH и game-report correlation, полный
-   G0 DLL API и доставка снимков helper-у. CoreCapture требует валидную память
-   и не является готовым безопасным VEH-обработчиком.
-4. I брать после завершения и приёмки A/B/C; строки Pascal E остаются отдельным
-   расширением. Не подменять выполнение этапов успехом synthetic fixtures.
+1. A: actual stream selection, `007089B8` insertions, and binding to compiler input;
+   do not guess physical origins of inline code.
+2. B: Token +04 at the 24 proved callsites, origin propagation through commands/flatten,
+   final encoder offsets, post-relocation bytes, generation lifetime, and C snapshot.
+3. C: guarded CONTEXT/stack capture, VEH and game-report correlation, full G0 DLL API,
+   and snapshot delivery to helper. CoreCapture requires valid memory and is not a
+   finished safe VEH handler.
+4. Take I after A/B/C are completed and accepted; Pascal lines E remain a separate
+   extension. Do not substitute synthetic fixture passes for stage completion.
 
-Guarded команды проверок приведены в руководствах пакетов. Результаты текущего
-checkpoint: G0 10, A 10, B 7, C 10, D 18 host-проверок; native-буфер скомпилирован,
-PE/layout проверены. Это исторический static checkpoint; последующие runtime
-наблюдения находятся в `native/RUNTIME.md`. Повторять всё историческое восстановление
-ради переноса не требуется. Проверки транспорта доски:
+Guarded verification commands are listed in the package guides. Results of the current
+checkpoint: G0 10, A 10, B 7, C 10, D 18 host checks; native buffer compiled,
+PE/layout verified. That is the historical static checkpoint; subsequent runtime
+observations are in `native/RUNTIME.md`. Repeating the entire historical recovery for
+transfer is not required. Board transport tests:
 
 ```powershell
 & .local/recovery-venv/Scripts/python.exe tools/recovery.py run --claim COORDINATOR_CLAIM -- python -m unittest discover -s tools -p test_diagnostics_workflow.py -v
 ```
 
-Исходный A0 snapshot фиксирует Capstone 5.0.7, тогда как текущий core requirements
-закрепляет 5.0.9. Для побуквенного воспроизведения именно старого A0 collector
-использовать отдельное окружение с `capstone==5.0.7` и `pefile==2024.8.26`, не
-понижая основной toolchain и не переписывая frozen evidence. Проверка
-`reviews/a0_verify.py` отдельно документирует допустимые LF/CRLF различия пяти
-справочных файлов. Изменение native-свидетельств не списывать на перенос строк.
+The original A0 snapshot pins Capstone 5.0.7, whereas the current core requirements
+pin 5.0.9. To reproduce the old A0 collector byte-for-byte, use a separate environment
+with `capstone==5.0.7` and `pefile==2024.8.26`, without downgrading the main toolchain
+or rewriting frozen evidence. `reviews/a0_verify.py` explicitly documents allowed
+LF/CRLF differences in five reference files. Do not attribute changes in native evidence
+to line endings.
 
-## Короткое поручение новому агенту
+## Short Brief for the Next Agent
 
-> Продолжай диагностику ошибок из decomp/diagnostics/CONTINUE.md в ветке
-> work/FG/script-error-diagnostics-roadmap. Ты единственный координатор и
-> исполнитель A/B/C/D/I. Прими открытый handoff через общую доску, если он ещё
-> не принят здесь, и продолжай проверку native-подключения. Runtime разрешён
-> на отдельном полном стенде, без Steam DLL; main не публикуй. Проверяй owned PID,
-> assets и профиль. Следующий приоритет — полный журнал реальной компиляции и
-> контролируемый script fault с проверкой файла/строки. Сравни стоимость диагностики
-> с контрольным запуском. Ghidra для начала не нужна. Не проси переносить bundles
-> или tokens. Сохраняй результаты в ветке диагностики.
+> Continue error diagnostics from decomp/diagnostics/CONTINUE.md on branch
+> work/FG/script-error-diagnostics-roadmap. You are the sole coordinator and
+> implementer of A/B/C/D/I. Accept the open handoff via the shared board if it has not
+> been adopted here yet, and continue verifying the native integration. Runtime is
+> authorized on a separate full testbed without Steam DLLs; do not publish main. Verify
+> owned PID, assets, and profile. Next priority: full journal of real compilation and a
+> controlled script fault verifying file/line resolution. Compare diagnostic overhead
+> against a control launch. Ghidra is not needed to start. Do not ask to transfer
+> bundles or tokens. Save results on the diagnostics branch.

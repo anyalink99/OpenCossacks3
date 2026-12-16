@@ -1,11 +1,11 @@
-# Календарные и файловые константы SysUtils
+# SysUtils Calendar and File Constants
 
-Партия устанавливает 84 байта из Delphi 7. `MonthDays` содержит 24 значения Word для обычного и високосного года. `AccessMode` и `ShareMode` содержат 32-битные флаги Windows. Четыре ASCII-байта `Format` задают формат дополнения числа в `AppendNumber`.
+This batch installs 84 bytes from Delphi 7: `MonthDays` holds 24 `Word` values for regular and leap years, `AccessMode` and `ShareMode` hold 32-bit Windows flags, and the four ASCII bytes of `Format` specify numeric zero-padding in `AppendNumber`.
 
-[Проверка](verify.py) извлекает значения из объявлений Pascal, компилирует SysUtils и сверяет MAP и поля полных доказанных потребителей. Смешанная сборка восстанавливает все 84 подменённых байта. Полная сборка и запуск изменённого EXE остаются на этапе интеграции.
+[Verification](verify.py) extracts values from Pascal declarations, compiles `SysUtils`, and checks MAP and fields of fully proven consumers. The mixed build restores all 84 tampered bytes. Full build and running a modified EXE remain for integration.
 
-## Интеграция в main (24.11.2026)
+## Integration into main (2026-11-24)
 
-При интеграции ветки после этой партии установлены другие партии начальных данных, и их строки идут в манифесте после её строк. Поэтому проверка получила версию `own-rows-v2` (поле `check` в [proof.json](proof.json)). Вместо равенства всего проекта с «предыдущим проектом плюс свои строки в конце» она отдельно сравнивает строки этой партии с выведенными заново и остальные строки с предыдущим проектом. Все прочие утверждения не изменились.
+During branch integration, other initial-data batches were installed after this batch, so their manifest rows follow its rows. The check was therefore updated to version `own-rows-v2` (`check` field in [proof.json](proof.json)). Instead of asserting equality of the entire project with "previous project plus own rows at the end", it separately compares this batch's rows against freshly derived rows and all other rows against the previous project. All other assertions remain unchanged.
 
-Proof перефиксирован на дереве интеграции по варианту A. Строки партии, её asm-файлы и `proof.json` удалялись, затем выполнялся `verify.py --install`. Заново выведенные строки и asm совпали с прежними байт-в-байт, и строки вернулись на исходное место в манифесте, так что `project.json` не изменился. В proof изменились только хеши входов `verify.py` и поле `check`; таблицы и подстановки остались прежними.
+The proof was re-pinned on the integration tree using option A: the batch's rows, its `.asm` files, and `proof.json` were removed, followed by `verify.py --install`. Freshly derived rows and `.asm` matched previous outputs byte-for-byte, and the rows returned to their exact position in the manifest so `project.json` stayed unchanged. In `proof.json`, only `verify.py` input hashes and the `check` field changed; tables and substitutions stayed identical.

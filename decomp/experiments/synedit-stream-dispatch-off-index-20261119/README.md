@@ -1,7 +1,7 @@
-# Сохранение буфера SynEdit
+# SynEdit Buffer Saving
 
-В сборку включено тело `TSynEditStringList.SaveToStream` на 354 уникальных байта вне фиксированного индекса. Метод сериализует строки в поток вызывающего кода. [Границы](forecast.json)
+The `TSynEditStringList.SaveToStream` body totaling 354 unique bytes outside the fixed index is installed into the build. The method serializes lines into a caller-supplied stream. [Bounds](forecast.json)
 
-Свежие Pascal и MAP, слоты VMT, ABI, полный CFG и побайтовый replay подтверждены. Внешние вызовы буфера и потока используют существующие адресные привязки. [Доказательства](proof.json)
+Fresh Pascal and MAP, VMT slots, ABI, full CFG, and byte-exact replay are verified. External buffer and stream calls use existing address bindings. [Proofs](proof.json)
 
-Для проверки правки соберите [полный EXE](../../recovered/README.md) и сравните сериализованный результат на собственном пустом и многострочном буфере с разными настройками окончания строки. Выполнение этого теста остаётся открытым.
+To test an edit, build the [full EXE](../../recovered/README.md) and compare serialized output on your own empty and multiline buffers under different line-ending settings. Running this test remains pending.

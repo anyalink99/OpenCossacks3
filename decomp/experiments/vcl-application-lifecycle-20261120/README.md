@@ -1,7 +1,7 @@
-# Завершение приложения и обработка исключений VCL
+# VCL Application Lifecycle and Exception Handling
 
-Установлены пять методов TApplication на 603 уникальных байт, из них 410 вне исторического индекса. [Границы](forecast.json) · [Доказательства](proof.json)
+Five TApplication methods totaling 603 unique bytes are installed, including 410 outside the historical index. [Bounds](forecast.json) · [Proofs](proof.json)
 
-Партия покрывает освобождение приложения, показ исключения, обновление значка, пробуждение основного потока и передачу команды справки. Доказательство связывает конструктор с регистрацией TMethod для двух обработчиков исключений, сверяет деструктор в VMT, флаг NewStyleControls и две константы точки.
+The batch covers application destruction, exception display, icon updates, waking the main thread, and dispatching help commands. The proof links the constructor to TMethod registration for two exception handlers and verifies the VMT destructor, the NewStyleControls flag, and two point constants.
 
-Инициализация глобальных обработчиков и существующие Win32-функции сохраняют текущие привязки. После правки соберите [полный EXE](../../recovered/README.md) и проверьте обработку исключения, смену значка и корректное завершение после снятия собственных обработчиков. Проверки редактирования и выполнения ожидаются.
+Initialization of global handlers and existing Win32 functions retain their current bindings. After editing, build the [full EXE](../../recovered/README.md) and test exception handling, icon changes, and clean shutdown after unhooking custom handlers. Source-edit and runtime verification remain pending.

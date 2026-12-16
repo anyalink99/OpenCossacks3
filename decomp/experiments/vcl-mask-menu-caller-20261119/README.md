@@ -1,5 +1,5 @@
-# Клавиши меню и форматирование масок
+# Menu Keys and Mask Formatting
 
-В сборку включены `Menus.IsInitialChar`, `MaskUtils.MaskDoFormatText` и `MaskUtils.PadInputLiterals` на 1 237 уникальных байтов. Свежий MAP, идентифицированные вызовы в принятых CFG, ABI и побайтовый replay подтверждают полные тела, в том числе 48 байтов за пределами исторических границ. Существующие строки и объекты VCL сохраняют владение по ABI. [Границы](forecast.json) · [Доказательства](proof.json)
+`Menus.IsInitialChar`, `MaskUtils.MaskDoFormatText`, and `MaskUtils.PadInputLiterals` totaling 1,237 unique bytes are included in the build. Fresh MAP, identified calls in accepted CFGs, ABI, and byte-for-byte replay confirm the full bodies, including 48 bytes beyond historical bounds. Existing strings and VCL objects retain ownership under the ABI. [Bounds](forecast.json) · [Proof](proof.json)
 
-После правки соберите [полный EXE](../../recovered/README.md) и проверьте совпадение клавиши меню и форматирование корректного, неполного и пустого значения через собственный контрол. Эти сценарии остаются открытыми.
+After editing, build the [full EXE](../../recovered/README.md) and test menu key matching and formatting of valid, incomplete, and empty values through a custom control. These scenarios remain open.

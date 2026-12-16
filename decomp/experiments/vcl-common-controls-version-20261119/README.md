@@ -1,5 +1,5 @@
-# Версия Common Controls
+# Common Controls Version Query
 
-В сборку включено тело `ComCtrls.GetComCtlVersion` на 30 уникальных байтов. Проверены общий DWORD для чтения и записи, литерал `comctl32.dll` с Delphi-заголовком и вызов `SysUtils.GetFileVersion`. Два блока `finally`, вызовы `version.dll` и передача строки и результата в EAX подтверждают retained ABI. [Границы](forecast.json) · [Доказательства](proof.json)
+The `ComCtrls.GetComCtlVersion` body totaling 30 unique bytes is installed into the build. The shared read/write cache DWORD, the `comctl32.dll` literal with its Delphi header, and the `SysUtils.GetFileVersion` call are verified. Two `finally` blocks, `version.dll` calls, and string/result passing in EAX confirm the retained ABI. [Bounds](forecast.json) · [Proofs](proof.json)
 
-Свежая компиляция исходной пробы, полный CFG и побайтовый replay подтверждены. Версия определяется существующим RTL и Windows, а поле кэша принадлежит нативному модулю. После правки соберите [полный EXE](../../recovered/README.md) и проверьте первое и повторное чтение версии в изолированной копии. Такая проверка остаётся открытой.
+Fresh compilation of the source probe, full CFG, and byte-exact replay are verified. The version is queried via the existing RTL and Windows, while the cache field belongs to the native unit. After editing, build the [full EXE](../../recovered/README.md) and test initial and cached version reads in an isolated copy. This check remains pending.

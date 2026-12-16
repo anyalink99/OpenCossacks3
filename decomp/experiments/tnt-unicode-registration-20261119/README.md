@@ -1,7 +1,7 @@
-# Регистрация и первичная обработка Unicode-окон TNT
+# TNT Unicode Window Registration and Initial Subclassing
 
-Установлены `RegisterUnicodeClass`, `InitWndProcW` и `SubClassUnicodeControl` на 615 уникальных байтов. Связи процедур подтверждены свежим Delphi MAP, полным CFG, relocation и побайтовым replay. Границы 245 внеиндексных байтов подтверждены вызовами и регистрацией обработчика. [Границы](forecast.json) · [Доказательства](proof.json)
+`RegisterUnicodeClass`, `InitWndProcW`, and `SubClassUnicodeControl` are installed totaling 615 unique bytes. Procedure bindings are confirmed by fresh Delphi MAP, full CFG, relocation, and byte-exact replay. Boundaries of 245 off-index bytes are confirmed by call sites and handler registration. [Bounds](forecast.json) · [Proofs](proof.json)
 
-Регистрация использует существующий `TCreateParams` и Win32. Первичный обработчик получает заимствованную ссылку `CreationControl`, назначает Unicode-процедуру и свойства окна, затем очищает ссылку. Ловушки остаются у существующего списка компонентов. Проверены инициализация списка и источники обоих Win32 atom.
+Registration uses the existing `TCreateParams` and Win32. The initial window procedure retrieves the borrowed `CreationControl` reference, assigns the Unicode procedure and window properties, then clears the reference. Traps remain owned by the existing component list. List initialization and the sources of both Win32 atoms are verified.
 
-После редактирования соберите [полный EXE](../../recovered/README.md). Проверьте создание и повторное создание Unicode-окна, передачу первого сообщения, сохранность экземпляра компонента и освобождение ловушки. Эти проверки ожидаются.
+After editing, build the [full EXE](../../recovered/README.md). Test Unicode window creation and recreation, initial message delivery, component instance preservation, and trap cleanup. These checks remain pending.

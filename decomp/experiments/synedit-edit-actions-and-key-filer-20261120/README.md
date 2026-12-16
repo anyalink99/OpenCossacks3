@@ -1,7 +1,7 @@
-# Команды редактирования и сериализация клавиш SynEdit
+# SynEdit Edit Commands and Keystroke Serialization
 
-Из исходных модулей [SynEdit](../../recovered/pascal-ui-synedit-20261116c/upstream) подключены восемь тел. Они обрабатывают команды вырезания, вставки, очистки и отмены, меню действий, двойной щелчок и сохранение изменений клавиш.
+Eight bodies are installed from the upstream [SynEdit](../../recovered/pascal-ui-synedit-20261116c/upstream) units. They handle cut, paste, clear, and undo commands, action menus, double-click, and saving keystroke changes.
 
-Партия проверяет свежий Delphi MAP, полный CFG и побайтовое воспроизведение после релокаций. Таблицы динамических методов и объявления Delphi подтверждают обработчики сообщений. Для выделения слова подтверждена передача двух полей TBufferCoord из двух независимых вызовов. Чтение и запись списков клавиш связаны с типизированными процедурами TReader и TWriter.
+The batch verifies fresh Delphi MAP, full CFG, and byte-exact replay after relocations. Dynamic method tables and Delphi declarations confirm the message handlers. For word selection, passing both TBufferCoord fields is confirmed across two independent call sites. Reading and writing keystroke lists are bound to typed TReader and TWriter procedures.
 
-Установленные тела входят в полную сборку по [CONTRIBUTING.md](../../../CONTRIBUTING.md). Внутренние реализации ряда команд продолжают выполняться по нативным адресам. Проверки поведения и правок исходника остаются pending.
+The installed bodies are included in the full build per [CONTRIBUTING.md](../../../CONTRIBUTING.md). Internal implementations of several commands continue to execute at their native addresses. Behavior and source-edit checks remain pending.

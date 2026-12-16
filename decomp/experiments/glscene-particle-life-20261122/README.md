@@ -1,9 +1,9 @@
-# Коллекция времени жизни частиц GLScene
+# GLScene Particle Lifetime Collection
 
-Свежая компиляция `GLParticleFX.pas` из носителя `pascal-glscene-effects-153` и подробный MAP подтверждают два тела `TPFXLifeColors`. Общий прирост составляет 83 уникальных байта. В замороженный индекс входят 18 байт `[0088C214,0088C226)` метода `GetItems`. За пределами индекса установлено 65 байт `[0088C240,0088C281)` метода `MaxLifeTime`.
+Fresh compilation of `GLParticleFX.pas` from carrier `pascal-glscene-effects-153` and a detailed MAP confirm two `TPFXLifeColors` bodies totaling 83 unique bytes: 18 bytes in the frozen index at `[0088C214,0088C226)` for `GetItems`, and 65 bytes outside the index at `[0088C240,0088C281)` for `MaxLifeTime`.
 
-В обеих сборках слот `MaxParticleAge` менеджера ведёт к обёртке, которая передаёт коллекцию из поля конкретного класса. Конструктор менеджера подтверждает смещение поля и принадлежность коллекции. В штатном Pascal коллекция наследует `TCollection`, а в целевом EXE цепочка проходит через `TOwnedCollection`. Два прямых вызова подтверждены полным сравнением тел `TCollection.GetItem` и `TCollection.GetCount`. RTTI подтверждает `LifeTime: Single` по смещению 20 в элементе коллекции. `MaxLifeTime` вызывает доказанный `GetItems`.
+In both builds, the manager's `MaxParticleAge` slot leads to a wrapper that passes the collection from a concrete class field. The manager constructor confirms the field offset and collection ownership. In stock Pascal the collection inherits from `TCollection`, whereas in the target EXE the chain passes through `TOwnedCollection`. Two direct calls are confirmed by full-body matching of `TCollection.GetItem` and `TCollection.GetCount`. RTTI confirms `LifeTime: Single` at offset 20 in each collection item. `MaxLifeTime` calls the proven `GetItems`.
 
-`proof.json` сохраняет исходные тела, границы MAP и полного CFG, владельцев, ABI, проверенные цели релокаций и точный replay всех байтов. `inputs-sha256.json` фиксирует входы проверки. Повторный запуск `python decomp/experiments/glscene-particle-life-20261122/verify.py` проверяет отчёт и установленный слой свежей компиляцией.
+`proof.json` stores source bodies, MAP and full CFG boundaries, owners, ABI, verified relocation targets, and exact byte replay. `inputs-sha256.json` pins verification inputs. Re-running `python decomp/experiments/glscene-particle-life-20261122/verify.py` checks the report and installed layer via fresh compilation.
 
-Полный checkpoint, проверка правки исходника и проверка поведения частиц остаются открытыми. Правки коллекции требуют отдельной проверки пустой коллекции, выбора времени жизни последнего элемента и вызова через менеджер в полном EXE.
+Full checkpoint, source-edit check, and particle behavioral verification remain open. Collection edits require separately testing an empty collection, selecting the lifetime of the final element, and invoking via the manager in the full EXE.

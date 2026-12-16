@@ -1,7 +1,7 @@
-# Наследуемые настройки меню VCL
+# VCL Inherited Menu Settings
 
-Установлены `TMenuItem.InternalRethinkLines`, `GetAutoHotkeys`, `GetAutoLineReduction` и `TMenu.GetHandle` на 424 уникальных байта. Свежий Delphi MAP и полный CFG проверены вместе с relocation и побайтовым replay. Поля опубликованных свойств и обе типизированные таблицы сопоставлены с исходным образом. [Границы](forecast.json) · [Доказательства](proof.json)
+`TMenuItem.InternalRethinkLines`, `GetAutoHotkeys`, `GetAutoLineReduction`, and `TMenu.GetHandle` totaling 424 unique bytes are installed. Fresh Delphi MAP and full CFG are verified alongside relocations and byte-for-byte replay. Published property fields and both typed tables are matched against the base image. [Bounds](forecast.json) · [Proof](proof.json)
 
-Обработчик сохраняет правила видимости разделителей и обращается к настройкам родительского меню через существующие методы VCL. Дескриптор получает `Items.GetHandle`, который отвечает за его создание и срок жизни.
+The handler preserves separator visibility rules and accesses parent menu settings via existing VCL methods. The handle is obtained by `Items.GetHandle`, which manages its creation and lifetime.
 
-После редактирования соберите [полный EXE](../../recovered/README.md) и проверьте наследование флагов, видимость разделителей после изменения пунктов и запрос дескриптора до первого показа меню. Эти проверки ожидаются.
+After editing, build the [full EXE](../../recovered/README.md) and test flag inheritance, separator visibility after item changes, and requesting the handle before the menu is first shown. These checks are pending.

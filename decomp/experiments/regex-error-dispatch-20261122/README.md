@@ -1,19 +1,19 @@
-# Диспетчер сообщений TRegExpr
+# TRegExpr Message Dispatcher
 
-Установлено 870 байт Pascal для `TRegExpr.ErrorMsg`. Слот 1 самопроверяющейся
-VMT, размер экземпляра и подробный MAP Delphi 7 связывают исходную реализацию с
-двоичным входом. Граф обеих таблиц переходов, путь по умолчанию и все адресные
-операнды проверены. Присваивание результата использует исходный ABI
-`System.@LStrAsg`. Объект `TRegExpr` остаётся во владении вызывающей стороны.
+Installed 870 bytes of Pascal for `TRegExpr.ErrorMsg`. Slot 1 of the self-verifying
+VMT, instance size, and detailed Delphi 7 MAP link the source implementation to
+the binary entry. Both jump tables' CFGs, the default path, and all address
+operands are verified. Result assignment uses the original `System.@LStrAsg`
+ABI. Ownership of the `TRegExpr` instance remains with the caller.
 
-Отдельный носитель сохраняет 37 исходных текстов, включая два оригинальных
-написания, и оставляет код ошибки 2000 на общей ветке неизвестной ошибки.
-Прежний носитель `regex-62` сохраняет свои входы и доказательства.
+A separate carrier preserves 37 original message texts, including two original
+spellings, and leaves error code 2000 on the shared unknown-error branch.
+The earlier `regex-62` carrier retains its own inputs and proofs.
 
-Из корня клона `python decomp/experiments/regex-error-dispatch-20261122/verify.py`
-заново компилирует носитель, сравнивает MAP и полный CFG и повторяет точное
-размещение. Редактируйте диспетчер в [RegExpr.pas](../../recovered/pascal-regex-error-dispatch/RegExpr.pas).
-После изменений нужна заново проверенная привязка таблиц, значений и ABI.
-Затем штатный `python decomp/decomp.py mixed build` собирает полный EXE, где
-ветки можно проверить через вызов `ErrorMsg` с известным и неизвестным кодом.
-Проверка правки через полный EXE и выполнение в игре ожидаются.
+From the clone root, `python decomp/experiments/regex-error-dispatch-20261122/verify.py`
+recompiles the carrier, compares MAP and full CFG, and replays exact
+placement. Edit the dispatcher in [RegExpr.pas](../../recovered/pascal-regex-error-dispatch/RegExpr.pas).
+After edits, re-verify table bindings, values, and ABI, then run standard
+`python decomp/decomp.py mixed build` to build the full EXE, where branches can
+be tested by calling `ErrorMsg` with known and unknown codes.
+Full-EXE edit testing and in-game execution remain pending.

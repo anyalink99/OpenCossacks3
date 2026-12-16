@@ -1,29 +1,29 @@
-# Опись статических AnsiString в CODE
+# Inventory of Static AnsiStrings in CODE
 
-Категория «Данные · кандидаты в строки» на семантической карте соответствует
-записям внутри PE-секции `CODE`. Строка Delphi 7 ссылается на первый байт
-содержимого. Перед ним располагаются счётчик ссылок `-1` и длина в байтах,
-после содержимого стоит нулевой терминатор. Размер заголовка следует из
+The "Data · string candidates" category on the semantic map corresponds to
+records inside the PE `CODE` section. A Delphi 7 string points to the first byte
+of its payload, preceded by reference count `-1` and byte length, and followed
+by a null terminator. Header size follows from
 [`System.StrRec`](../../reference/delphi7/Source/Rtl/Sys/System.pas).
 
-`audit_ansi_strings.py` проверяет заголовки, длины и терминаторы в пределах
-файловой части `CODE`. Он разбивает смежные записи, слитые в одной строке CSV,
-и ищет ссылки на их содержимое. Ссылка засчитывается, если декодирование от
-начала известного интервала кода даёт `mov` или `push` с 32-битным непосредственным
-операндом, точное место которого отмечено релокацией `HIGHLOW`. Скрипт также
-проверяет цели таких операндов в неизвестных участках `CODE`, где владелец ещё
-не назначен. Новая запись должна целиком помещаться в одной строке карты.
+`audit_ansi_strings.py` validates headers, lengths, and terminators within the
+file-backed part of `CODE`. It splits adjacent records merged in a single CSV
+row and searches for references to their payloads. A reference counts when
+decoding from the start of a known code interval yields `mov` or `push` with a
+32-bit immediate operand whose exact slot carries a `HIGHLOW` relocation. The
+script also checks targets of such operands in unknown `CODE` regions with no
+assigned owner yet; a new record must fit wholly within one map row.
 
-| Результат на `ec95ea6aeca6` | Записей | Байтов | Операндов со ссылкой |
+| Result at `ec95ea6aeca6` | Records | Bytes | Referenced operands |
 | --- | ---: | ---: | ---: |
-| Кандидаты карты со ссылкой из инструкции | 8 956 | 286 500 | 9 379 |
-| Кандидаты карты с проверенной структурой | 1 334 | 28 163 | 0 |
-| Новые записи в неизвестных участках `CODE` | 44 | 440 | 52 |
+| Map candidates with instruction reference | 8,956 | 286,500 | 9,379 |
+| Map candidates with verified structure | 1,334 | 28,163 | 0 |
+| New records in unknown `CODE` regions | 44 | 440 | 52 |
 
-## Воспроизведение
+## Reproduction
 
-Из корня checkout с материализованным `project.json` и закреплённым EXE.
-Для аудита используйте Python с Capstone 5.0.7 и pefile из окружения recovery.
+From the checkout root with materialized `project.json` and pinned EXE.
+Use Python with Capstone 5.0.7 and `pefile` from the recovery environment:
 
 ```powershell
 $map = 'decomp/experiments/semantic-coverage-map'
@@ -32,14 +32,14 @@ python "$map/build.py" "$out/base"
 & ./.local/recovery-venv/Scripts/python.exe "$map/audit_ansi_strings.py" "$out/base/ranges.csv" "$out/inventory.json"
 ```
 
-JSON содержит SHA-256 образа и входной карты, полуоткрытые границы записей,
-смещения в файле и адреса подтверждённых операндов. Содержимое строк в JSON
-отсутствует. Для повторного запуска укажите новое имя выходного файла.
+The JSON records image and input-map SHA-256, half-open record boundaries,
+file offsets, and confirmed operand addresses; string contents are omitted.
+Pass a new output filename when rerunning.
 
-Опись ограничена выбранными категориями карты и указанной формой ссылок.
-Строки деклараций Engine API, записи RTTI, `WideString` и `PChar` вне этого
-прохода. Декодирование от известных границ подтверждает форму операнда,
-а доступность инструкции во время исполнения и назначение строки требуют
-анализа её потребителя. Источник записей в смешанной сборке остаётся бинарным,
-прирост исходного покрытия равен нулю. Для установки данных из Pascal нужны
-доказанный владелец каждой записи и проверка адресов, длины и ссылок после компиляции.
+This inventory covers only the selected map categories and reference form.
+Engine API declaration strings, RTTI records, `WideString`, and `PChar` fall
+outside this pass. Decoding from known boundaries confirms operand form, while
+runtime reachability and string purpose require analyzing the consumer. Mixed-build
+storage remains binary, so source coverage gain is zero. Installing data from
+Pascal requires a proven owner per record and post-compile verification of
+addresses, lengths, and references.

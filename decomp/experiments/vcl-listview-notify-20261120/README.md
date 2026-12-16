@@ -1,7 +1,7 @@
-# Уведомления, столбцы и рабочие области ListView VCL
+# VCL ListView Notifications, Columns, and Work Areas
 
-Установлены пять методов на 1 131 уникальных байт, из них 1 131 вне исторического индекса. Свежий Delphi MAP, VMT, DMT, полные CFG и relocation replay подтверждают интервалы. [Границы](forecast.json) · [Доказательства](proof.json)
+Five methods totaling 1,131 unique bytes are installed, all 1,131 outside the historical index. Fresh Delphi MAP, VMT, DMT, full CFGs, and relocation replay confirm the intervals. [Bounds](forecast.json) · [Proof](proof.json)
 
-WMNotify обрабатывает изменения заголовка, изменение ширины и щелчки. Notification отслеживает снятие связанных компонентов. SetIndex передаёт новый порядок столбцов, Update собирает прямоугольники рабочих областей, а Assign копирует свойства выбранного элемента. Подтверждены RTTI массивов, выбор класса TListItem и совпадающая реализация унаследованного getter коллекции.
+WMNotify handles header changes, width changes, and clicks. Notification tracks removal of linked components. SetIndex applies a new column order, Update collects work area rectangles, and Assign copies properties of a selected item. Array RTTI, TListItem class selection, and a matching inherited collection getter implementation are confirmed.
 
-Локальные таблицы RTTI, общий getter и низкоуровневые вызовы Win32 остаются зависимостями базового образа. После правки соберите [полный EXE](../../recovered/README.md), проверьте сортировку столбцов, щелчок по заголовку, обновление рабочих областей и копирование элемента. Проверка редактирования и выполнения ожидается.
+Local RTTI tables, the shared getter, and low-level Win32 calls remain base-image dependencies. After editing, build the [full EXE](../../recovered/README.md) and test column reordering, header clicks, work area updates, and item copying. Edit and runtime verification are pending.

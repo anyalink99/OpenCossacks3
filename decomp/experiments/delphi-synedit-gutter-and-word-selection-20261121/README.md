@@ -1,5 +1,5 @@
-# Поле редактора и выделение слов SynEdit
+# SynEdit Gutter and Word Selection
 
-Восстановлены шесть процедур из [SynEdit.pas](../../recovered/pascal-synedit79/upstream/SynEdit.pas) и [SynEditMiscProcs.pas](../../recovered/pascal-synedit79/upstream/SynEditMiscProcs.pas). Они рисуют боковое поле, отметки и градиент, обновляют параметры подсветки и выделяют слова с учётом многобайтовых символов. Парный слот VMT и прямые вызовы из принятых методов закрепляют владельцев, включая вложенные процедуры. Проверены типы классов, ABI извлечения RGB и перегрузка рисования из `TCustomImageList`.
+Recovered six procedures from [SynEdit.pas](../../recovered/pascal-synedit79/upstream/SynEdit.pas) and [SynEditMiscProcs.pas](../../recovered/pascal-synedit79/upstream/SynEditMiscProcs.pas). They paint the gutter, marks, and gradient, refresh highlighter parameters, and select words with multibyte character awareness. A paired VMT slot and direct calls from accepted methods pin owners, including nested procedures. Class types, RGB extraction ABI, and the `TCustomImageList` draw overload are verified.
 
-`python decomp/experiments/delphi-synedit-gutter-and-word-selection-20261121/verify.py` заново компилирует стенд и воспроизводит 3 821 байт. Изменение через полный EXE и поведение в игре остаются открытыми стадиями.
+`python decomp/experiments/delphi-synedit-gutter-and-word-selection-20261121/verify.py` recompiles the harness and reproduces 3,821 bytes. Full-EXE edits and in-game behavior remain open stages.

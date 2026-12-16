@@ -1,28 +1,29 @@
-# Запись ревизий и виды v2 (1 декабря 2026)
+# Revision Record and Views v2 (December 1, 2026)
 
-Маршрут публикации 13 закрепил в своём inputs-sha256.json запись ревизий исходников
-`decomp/recovered/source-revisions.json` (v1, 7 ревизий) и виды
-[source-revision-views-20261130/views.json](../source-revision-views-20261130/views.json) (v1, 3 группы), а аудит
-`combined-53-20261124/checkpoint.py audit` держит каждый исторический pin замороженным. Дописывание ревизий
-XTerrainDataLite, OSWZipFile и RealUnits в эти файлы останавливало аудит маршрута 14 (`Modified frozen proof input:
-decomp/experiments/run-20261130-publication-13/inputs-sha256.json`). Ослаблять аудит нельзя, поэтому — версионирование,
-как у профилей v2 на закреплённом v1: оба файла v1 восстановлены побайтно (bd75a9cf9), продолжение лежит в новых файлах.
+Publication route 13 pinned the source-revision record `decomp/recovered/source-revisions.json` (v1, 7 revisions) and
+views [source-revision-views-20261130/views.json](../source-revision-views-20261130/views.json) (v1, 3 groups) in its
+`inputs-sha256.json`, and `combined-53-20261124/checkpoint.py audit` keeps every historical pin frozen. Appending
+revisions `XTerrainDataLite`, `OSWZipFile`, and `RealUnits` to those files halted route 14's audit
+(`Modified frozen proof input: decomp/experiments/run-20261130-publication-13/inputs-sha256.json`). Weakening the audit
+is disallowed, so we version them just like v2 profiles on pinned v1: both v1 files are restored byte-for-byte
+(`bd75a9cf9`) and continuations live in new files.
 
-| Файл | Что |
+| File | Purpose |
 | --- | --- |
-| `decomp/recovered/source-revisions-2.json` | запись v2: ревизии 8–10 в формате строк v1; `continues` называет запись v1, её SHA-256 и число ревизий (7) |
-| [tools/recovery_source_revision_history_v2.py](../../../tools/recovery_source_revision_history_v2.py) | `load_record`: обе записи через reader вызывающего, v1 сверяется с закреплённым SHA-256, объединённый список проверяется `load_record` v1; остальные функции — код v1 без изменений; CLI `build`, `check`, `history` |
-| [tools/test_recovery_source_revision_history_v2.py](../../../tools/test_recovery_source_revision_history_v2.py) | объединение и отказы (изменённая v1, чужое продолжение, пустая v2, ревизия в обоих файлах) |
-| [views.json](views.json) | виды v2: группа 4 (21 адаптер после ревизии SteamAPP); `continues` закрепляет виды v1; `recorded_revisions` считает объединённую запись (10) |
-| [inventory.py](inventory.py) | опись v4: опись v3 ([index-split-views-20261201](../index-split-views-20261201/inventory.py), SHA-закреплена, без изменений) с двумя заменами — `history` = модуль v2, `Views` = Views v3 на объединённых видах; load() — load() v2 с чтением обоих файлов видов и обеих записей через reader описи (все четыре попадают в input_sha256) |
-| [check_data.py](check_data.py) | проверки данных v4: check_data v3 (SHA-закреплён) с `HERE` = этот каталог и `history` = модуль v2 |
-| [history_inventory.py](history_inventory.py) | опись снимка для collect.py под map.py маршрута 14: снимок с записью v2 — виды и запись v4; без неё — history_inventory.py маршрута 13 (SHA-закреплён) без изменений |
+| `decomp/recovered/source-revisions-2.json` | Record v2: revisions 8–10 in v1 row format; `continues` names record v1, its SHA-256, and revision count (7) |
+| [tools/recovery_source_revision_history_v2.py](../../../tools/recovery_source_revision_history_v2.py) | `load_record`: reads both records via caller's reader, checks v1 against pinned SHA-256, validates merged list via v1 `load_record`; remaining functions reuse v1 unchanged; CLI `build`, `check`, `history` |
+| [tools/test_recovery_source_revision_history_v2.py](../../../tools/test_recovery_source_revision_history_v2.py) | Merging and failure controls (modified v1, foreign continuation, empty v2, revision duplicated in both files) |
+| [views.json](views.json) | Views v2: group 4 (21 adapters after `SteamAPP` revision); `continues` pins views v1; `recorded_revisions` counts the combined record (10) |
+| [inventory.py](inventory.py) | Inventory v4: inventory v3 ([index-split-views-20261201](../index-split-views-20261201/inventory.py), SHA-pinned, unchanged) with two substitutions—`history` = v2 module, `Views` = v3 `Views` over combined views; `load()` = v2 `load()` reading both view files and both records via the inventory reader (all four enter `input_sha256`) |
+| [check_data.py](check_data.py) | Data checks v4: `check_data` v3 (SHA-pinned) with `HERE` = this directory and `history` = v2 module |
+| [history_inventory.py](history_inventory.py) | Snapshot inventory for `collect.py` under route 14 `map.py`: snapshots with record v2 use v4 views and record; snapshots without it invoke route 13 `history_inventory.py` (SHA-pinned) unchanged |
 
-Объединение записей равно записи HEAD 7c678b3d6 (10 ревизий) как объекту, объединение видов — её видам (группы и
-`recorded_revisions`), поэтому числитель описи не меняется (5 582 041 на 7c678b3d6). Следующая ревизия дописывается в
-`source-revisions-2.json` (`python tools/recovery_source_revision_history_v2.py build`, затем `check`) и, если нужна
-группа, в `views.json` этого каталога; файлы v1 не трогаются. Маршрут 14 эти файлы не закрепляет (`UNPINNED` в
-prepare.py), чтобы следующая ревизия не повторила блокер; файлы v1 закреплены маршрутом 13 и SHA-256 в читателях v2.
+Merging the records equals the `HEAD` `7c678b3d6` record (10 revisions) as an object, and merging views equals its views
+(groups and `recorded_revisions`), leaving the inventory numerator unchanged (5,582,041 at `7c678b3d6`). Subsequent
+revisions append to `source-revisions-2.json` (`python tools/recovery_source_revision_history_v2.py build`, then `check`)
+and, when a new group is needed, to `views.json` in this directory; v1 files are never modified. Route 14 keeps these
+files unpinned (`UNPINNED` in `prepare.py`) so future revisions do not repeat the blocker; v1 files stay pinned by route
+13 and by SHA-256 in v2 readers.
 
 ```powershell
 $py = 'C:/cossacks-deep/.local/recovery310/Scripts/python.exe'

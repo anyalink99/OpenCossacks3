@@ -1,7 +1,7 @@
-# Вспомогательные методы VCL с подтверждёнными вызовами
+# VCL Helper Methods with Confirmed Direct Calls
 
-В локальную сборку включены 27 тел на 5 031 уникальный байт, включая 1 629 байтов вне фиксированного индекса. Группа охватывает создание палитры и запись метафайла, вкладки и панели, поиск в списках, прокрутку, маски ввода и обновление сеток. [Перечень и границы](forecast.json)
+27 bodies totaling 5,031 unique bytes, including 1,629 bytes outside the fixed index, are installed into the local build. The group covers palette creation and metafile writing, tabs and toolbars, list searching, scrolling, input masks, and grid updates. [Inventory and bounds](forecast.json)
 
-Для каждого тела проверен конкретный прямой вызов в полном CFG ранее принятого нативного тела. Запись ledger, исходные байты вызова, IDR и свежий MAP связывают вызывающий код с реализацией Pascal. Сверены полный CFG, ABI, релокации и побайтовый replay. Существующие экземпляры VCL сохраняют владение окнами, ресурсами и состоянием контролов. [Доказательства](proof.json)
+For every body, a specific direct call is verified inside the full CFG of a previously accepted native body. The ledger entry, original call bytes, IDR, and fresh MAP link the caller to the Pascal implementation. Full CFG, ABI, relocations, and byte-exact replay are verified. Existing VCL instances retain ownership of windows, resources, and control state. [Proofs](proof.json)
 
-Для проверки правки соберите [полный EXE](../../recovered/README.md) из рабочей копии. В изолированном запуске начните с доказанного вызывающего метода и проверьте наблюдаемое изменение в выбранном контроле. Проверки правки и GUI остаются открытыми.
+To test an edit, build the [full EXE](../../recovered/README.md) from a working copy. In an isolated run, start from the proven caller method and verify the observable change in the target control. Source-edit and GUI checks remain pending.

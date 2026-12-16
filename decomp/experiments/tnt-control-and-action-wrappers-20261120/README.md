@@ -1,19 +1,19 @@
-# Сообщения Unicode и передача действий TNT
+# TNT Unicode Messages and Action Propagation
 
-Четыре тела на 168 байт. [Границы](forecast.json) · [Доказательства](proof.json)
+Four bodies totaling 168 bytes. [Bounds](forecast.json) · [Proofs](proof.json)
 
-`TTntCustomComboBox.ComboWndProc` направляет сообщение Unicode-обработчику и
-передаёт остальные сообщения базовому классу. `TTntCustomListBox.LBGetTextLen`
-выбирает обработчик длины текста. `TTntSpeedButton.ActionChange` и
-`TTntHintAction.Assign` сохраняют порядок базового и Unicode-обновления.
-Владельцы подтверждены виртуальными слотами и DMT.
+`TTntCustomComboBox.ComboWndProc` routes messages to the Unicode handler and
+forwards the rest to the base class. `TTntCustomListBox.LBGetTextLen`
+selects the text-length handler. `TTntSpeedButton.ActionChange` and
+`TTntHintAction.Assign` preserve the order of base and Unicode updates.
+Owners are confirmed by virtual slots and DMT.
 
-Три вспомогательные процедуры уже установлены из Pascal. Привязку
-`TntCombo_ComboWndProc` подтверждают сопоставление формы инструкций и
-обе Win32-функции. Для установки самого вспомогательного тела остаётся
-полностью доказать его граф с вложенными `except` и `finally`.
+Three helper procedures are already installed from Pascal. The binding for
+`TntCombo_ComboWndProc` is confirmed by instruction-shape matching and
+both Win32 functions. Installing the helper body itself still requires
+fully proving its CFG with nested `except` and `finally` blocks.
 
-После правки соберите [полный EXE](../../recovered/README.md). В изолированном
-оконном сценарии проверьте ввод Unicode и IME, запрос длины текста в
-виртуальном списке и изменение подписи и подсказки через действие.
-Проверки редактирования и выполнения ожидаются.
+After editing, build the [full EXE](../../recovered/README.md). In an isolated
+window scenario, test Unicode and IME input, text-length queries in a
+virtual listbox, and caption/hint updates via actions.
+Source-edit and runtime verification remain pending.

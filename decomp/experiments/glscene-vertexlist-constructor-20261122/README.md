@@ -1,19 +1,7 @@
-# Конструктор TVertexList
+# TVertexList Constructor
 
-В основной проект подключено 75 индексированных байт
-`GLMesh.TVertexList.Create(AOwner: TPersistent)`. Свежая компиляция Delphi
-подтверждает строки исходника в MAP, слот нативной VMT, полный CFG, ABI
-конструктора и точный побайтовый replay всех адресных операндов.
+75 indexed bytes of `GLMesh.TVertexList.Create(AOwner: TPersistent)` have been integrated into the main project. Fresh Delphi compilation confirms MAP source lines, the native VMT slot, full CFG, constructor ABI, and exact byte-for-byte replay of all address operands.
 
-Конструктор передаёт `AOwner` базовому `TGLUpdateAbleObject.Create` как
-ссылку. Он начинает с пустого буфера и задаёт рост списка в 256 элементов.
-Код выделения буфера и остальные методы списка используют существующие
-границы GLScene. Уже установленный базовый конструктор повторно проверяется
-в свежем DLL-носителе как зависимость.
+The constructor passes `AOwner` by reference to base `TGLUpdateAbleObject.Create`, starts with an empty buffer, and sets list growth to 256 elements. Buffer allocation and the remaining list methods follow existing GLScene boundaries. The already installed base constructor is re-verified in a fresh DLL carrier as a dependency.
 
-`python decomp/experiments/glscene-vertexlist-constructor-20261122/verify.py`
-воспроизводит проверку. Для правки откройте
-[GLMesh.pas](../../recovered/pascal-fast-script-98ac/GLMesh.pas),
-обновите доказательство и соберите EXE командой
-`python decomp/decomp.py mixed build`. Затем проверьте создание пустого
-списка и первое добавление вершин. Пробная правка и выполнение в игре ожидаются.
+`python decomp/experiments/glscene-vertexlist-constructor-20261122/verify.py` reproduces verification. For edits, open [GLMesh.pas](../../recovered/pascal-fast-script-98ac/GLMesh.pas), refresh the proof, and build the EXE via `python decomp/decomp.py mixed build`, then test creating an empty list and adding the first vertices. Trial edits and in-game execution remain pending.

@@ -1,6 +1,6 @@
-# GLScene lifecycle: 22 установленных метода
+# GLScene lifecycle: 22 installed methods
 
-| VA | Полных байт | Indexed | Метод | Source |
+| VA | Full bytes | Indexed | Method | Source |
 | --- | ---: | ---: | --- | --- |
 | `004CEE84` | 65 | 65 | `GLScene.TGLDirectOpenGL.Create` | [svn-2003-12-31-GLScene/GLScene.pas](svn-2003-12-31-GLScene/GLScene.pas#L5013) |
 | `004CFF40` | 97 | 85 | `GLScene.TGLScene.ReadState` | [svn-2003-12-31-GLScene/GLScene.pas](svn-2003-12-31-GLScene/GLScene.pas#L5600) |

@@ -1,19 +1,19 @@
-# Создание COM-объекта и преобразование идентификаторов Delphi
+# Delphi COM Object Creation and Identifier Conversion
 
-Три тела на 121 байт из справочного `ComObj.pas`. [Границы](forecast.json) · [Доказательства](proof.json)
+Three bodies totaling 121 bytes from reference `ComObj.pas`. [Boundaries](forecast.json) · [Proofs](proof.json)
 
-`CreateComObject` вызывает Ole32 с `IUnknown` и флагами локального
-создания. `GUIDToString` и `ClassIDToProgID` преобразуют идентификатор в
-строку Delphi и освобождают выделенную Ole32 строку через `CoTaskMemFree`.
-Границы подтверждены нативным индексом, а имена и Win32-назначение
-сопоставлены с уже проверенными вызовами из `TOleServer.GetServer`.
+`CreateComObject` invokes Ole32 with `IUnknown` and local creation flags.
+`GUIDToString` and `ClassIDToProgID` convert the identifier into a
+Delphi string and release the Ole32-allocated string via `CoTaskMemFree`.
+Boundaries are confirmed by the native index, while names and Win32 roles
+are matched against already verified calls from `TOleServer.GetServer`.
 
-`ComActivationProbe.dpr` удерживает тела для свежей компиляции и MAP.
-Справочный снимок Delphi остаётся источником этой копии. Библиотечные
-вызовы Ole32, `OleCheck` и создание исключения пока используют
-существующие привязки.
+`ComActivationProbe.dpr` retains the bodies for fresh compilation and MAP.
+The Delphi reference snapshot remains the source of this copy. Ole32
+library calls, `OleCheck`, and exception construction continue using
+existing bindings.
 
-После правки `ComObj.pas` соберите [полный EXE](../../recovered/README.md)
-и проверьте в отдельном окружении создание локального COM-экземпляра,
-преобразование зарегистрированного и неизвестного CLSID и обработку ошибки.
-Проверки редактирования и выполнения ожидаются.
+After editing `ComObj.pas`, build the [full EXE](../../recovered/README.md)
+and test local COM instance creation, conversion of registered and
+unknown CLSIDs, and error handling in a separate environment.
+Edit and execution tests are pending.

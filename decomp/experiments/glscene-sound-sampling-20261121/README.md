@@ -1,16 +1,7 @@
-# Формат звуковой выборки GLScene
+# GLScene Sound Sampling Format
 
-`TGLSoundSampling.Assign` копирует частоту, число каналов и разрядность
-у экземпляра того же класса. Для другого класса вызов передаётся предку.
-`Destroy` вызывает штатное освобождение через ABI виртуального деструктора.
-Два Pascal-тела занимают 95 байт, из них 95 вне старого индекса.
+`TGLSoundSampling.Assign` copies frequency, channel count, and bits-per-sample from an instance of the same class, delegating other classes to `inherited`. `Destroy` invokes standard teardown through the virtual destructor ABI. The two Pascal bodies occupy 95 bytes, all 95 outside the legacy index.
 
-Нативный `TOSWSoundSampling` сопоставлен с исходным классом по размеру,
-родительскому VMT, слотам и трём целочисленным полям. Время жизни экземпляра
-и владельца остаётся на существующих границах. Свежая компиляция проверяет
-детальный MAP, полный CFG и точное связывание обоих методов.
+Native `TOSWSoundSampling` is matched to the source class by size, parent VMT, slots, and three integer fields. Instance and owner lifetimes remain at existing boundaries. Fresh compilation verifies the detailed MAP, full CFG, and exact linking of both methods.
 
-Из корня запустите `python decomp/experiments/glscene-sound-sampling-20261121/verify.py`.
-[Proof](proof.json) хранит адреса и ABI. Стадии проверки редактирования
-и поведения в игре ещё предстоят. Путь к EXE описан в
-[CONTRIBUTING.md](../../../CONTRIBUTING.md).
+From the repository root, run `python decomp/experiments/glscene-sound-sampling-20261121/verify.py`. [Proof](proof.json) records addresses and ABI. Source-edit and in-game behavioral verification stages remain pending. The EXE build path is documented in [CONTRIBUTING.md](../../../CONTRIBUTING.md).

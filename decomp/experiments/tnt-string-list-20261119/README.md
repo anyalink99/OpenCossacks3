@@ -1,7 +1,7 @@
-# Изменение списка строк и закрытие потока TNT
+# TNT String List Modification and Stream Destruction
 
-Из Pascal установлены десять методов `TTntStringList` и `TTntFileStream.Destroy`. Свежий Delphi MAP, виртуальные слоты, полный CFG и relocation replay подтверждают 810 уникальных байтов, включая 573 байта вне исторического индекса. [Границы](forecast.json) · [Доказательства](proof.json)
+Ten `TTntStringList` methods and `TTntFileStream.Destroy` are installed from Pascal. Fresh Delphi MAP, virtual slots, full CFG, and relocation replay confirm 810 unique bytes, including 573 bytes outside the historical index. [Bounds](forecast.json) · [Proofs](proof.json)
 
-Партия покрывает добавление, вставку, замену, перестановку, чтение, удаление и очистку элементов. Запись `TWideStringItem` занимает 8 байтов. Единственное управляемое поле `WideString` находится в начале, следом хранится ссылка на объект. Delphi-финализатор вызывается с проверенной записью типа. Для неповторяющихся и сортированных списков, а также для выхода за границы проверены ресурсные записи и перегрузки формирования исключений. Уничтожение файлового потока закрывает принадлежащий ему дескриптор.
+The batch covers adding, inserting, replacing, exchanging, reading, deleting, and clearing items. `TWideStringItem` occupies 8 bytes, with its sole managed `WideString` field first followed by the object reference. The Delphi finalizer is called with the verified type record. For duplicate-free and sorted lists as well as out-of-bounds checks, resource records and exception-raising overloads are verified. File stream destruction closes its owned handle.
 
-После правок в `TntClasses.pas` соберите [полный EXE](../../recovered/README.md). Проверьте изменения списка, исключения для недопустимых операций, очистку строк и закрытие потока при нормальном завершении и при ошибке. Проверка редактирования и исполнения ожидается.
+After editing `TntClasses.pas`, build the [full EXE](../../recovered/README.md). Test list mutations, exceptions on invalid operations, string cleanup, and stream closure on both normal exit and error. Source-edit and execution verification remain pending.

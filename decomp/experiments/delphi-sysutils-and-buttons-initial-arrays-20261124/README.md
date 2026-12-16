@@ -1,13 +1,13 @@
-# Начальные массивы SysUtils и Buttons
+# SysUtils and Buttons Initial Arrays
 
-Шесть участков DATA получают содержимое из типизированных исходников Delphi 7. В SysUtils установлены пустые строки, таблица ошибок форматирования, четыре смежных массива календарных ресурсов и две таблицы обработчиков ошибок. В Buttons установлен массив подписей `BitBtnCaptions`.
+Six DATA regions take their contents from typed Delphi 7 sources. In `SysUtils`, installed empty strings, the formatting error table, four contiguous calendar resource arrays, and two error-handler tables. In `Buttons`, installed the `BitBtnCaptions` caption array.
 
-В записи ошибки первое поле содержит код или указатель VMT класса исключения. Второе поле содержит пустую строку до вызова загрузчика ресурсов. Классы связываются по имени, слоту VMT и размеру экземпляра. Дескрипторы строк и положения массивов подтверждены принятыми процедурами и доказательствами таблиц запуска.
+In an error record, the first field holds a code or exception class VMT pointer, and the second holds a null string prior to resource loading. Classes are bound by name, VMT slot, and instance size. String descriptors and array positions are confirmed by accepted routines and startup-table proofs.
 
-[Проверка](verify.py) заново компилирует два носителя Delphi 7 и сверяет типы релокаций и содержимое всех ячеек. Смешанная сборка восстанавливает 444 подменённых байта. Полная сборка и выполнение изменённых исходников остаются на этапе интеграции.
+[Verification](verify.py) recompiles two Delphi 7 carriers and checks relocation types and contents of all slots. The mixed build restores 444 tampered bytes. Full build and running modified sources remain for integration.
 
-## Интеграция в main (24.11.2026)
+## Integration into main (2026-11-24)
 
-При интеграции ветки после этой партии установлены другие партии начальных данных, и их строки идут в манифесте после её строк. Поэтому проверка получила версию `own-rows-v2` (поле `check` в [proof.json](proof.json)). Вместо равенства всего проекта с «предыдущим проектом плюс свои строки в конце» она отдельно сравнивает строки этой партии с выведенными заново и остальные строки с предыдущим проектом. Все прочие утверждения не изменились.
+During branch integration, other initial-data batches were installed after this batch, so their manifest rows follow its rows. The check was therefore updated to version `own-rows-v2` (`check` field in [proof.json](proof.json)). Instead of asserting equality of the entire project with "previous project plus own rows at the end", it separately compares this batch's rows against freshly derived rows and all other rows against the previous project. All other assertions remain unchanged.
 
-Proof перефиксирован на дереве интеграции по варианту A. Строки партии, её asm-файлы и `proof.json` удалялись, затем выполнялся `verify.py --install`. Заново выведенные строки и asm совпали с прежними байт-в-байт, и строки вернулись на исходное место в манифесте, так что `project.json` не изменился. В proof изменились только хеши входов `verify.py` и поле `check`; таблицы и подстановки остались прежними.
+The proof was re-pinned on the integration tree using option A: the batch's rows, its `.asm` files, and `proof.json` were removed, followed by `verify.py --install`. Freshly derived rows and `.asm` matched previous outputs byte-for-byte, and the rows returned to their exact position in the manifest so `project.json` stayed unchanged. In `proof.json`, only `verify.py` input hashes and the `check` field changed; tables and substitutions stayed identical.

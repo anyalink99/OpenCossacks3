@@ -1,7 +1,7 @@
-# Внеиндексные виртуальные методы TJPEGImage
+# Off-Index Virtual Methods of TJPEGImage
 
-В локальную сборку включены семь методов Delphi, 425 уникальных байтов вне фиксированного индекса. Они охватывают высоту, палитру, чтение и запись потока и экспорт формата для буфера обмена. [Перечень и границы](forecast.json)
+Seven Delphi methods totaling 425 unique bytes outside the fixed index are included in the local build. They cover height, palette, stream reading and writing, and clipboard format export. [Inventory and bounds](forecast.json)
 
-Свежий MAP связывает адреса со строками Pascal. Сверены заголовки и слоты класса `TJPEGImage`, границы полных CFG, ABI и replay. Владелец изображения и палитры определяется существующим экземпляром VCL. Поток принадлежит вызывающему коду. IJG-кодек сохраняет нативную реализацию. [Доказательства](proof.json)
+A fresh MAP binds addresses to Pascal lines. `TJPEGImage` class headers and slots, full CFG bounds, ABI, and replay were checked. Ownership of the image and palette is determined by the existing VCL instance. The stream belongs to the caller. The IJG codec keeps its native implementation. [Proof](proof.json)
 
-Для проверки правки соберите [полный EXE](../../recovered/README.md) из рабочей копии. В изолированном тесте проверьте нужную операцию с собственным JPEG и чтение записанного потока. Проверки правки и GUI остаются открытыми.
+To verify an edit, build the [full EXE](../../recovered/README.md) from the working copy. In an isolated test, verify the target operation on your own JPEG and reading back the written stream. Edit and GUI checks remain pending.

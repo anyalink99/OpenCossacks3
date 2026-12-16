@@ -1,7 +1,7 @@
-# Внеиндексные методы форм VCL
+# Off-Index VCL Forms Methods
 
-В локальную сборку включены 29 методов `Forms`, 2 876 уникальных байтов вне фиксированного индекса. Группа включает прокрутку, изменение масштаба и видимости, фокус, меню, справку и сообщения форм стыковки. [Перечень и границы](forecast.json)
+29 `Forms` methods totaling 2,876 unique bytes outside the frozen index are included in the local build. The group covers scrolling, scaling and visibility changes, focus, menus, help, and dock form messages. [Inventory and bounds](forecast.json)
 
-В обоих образах проверены слоты VMT и DMT и границы полного достижимого CFG до следующего подтверждённого входа. Свежий MAP указывает на строки Pascal. Строгий replay подтвердил исходные байты. Существующие экземпляры форм и Windows сохраняют владение окнами, меню и размещёнными контролами. [Доказательства](proof.json)
+VMT and DMT slots and full reachable CFG bounds up to the next confirmed entry were verified in both images. A fresh MAP points to Pascal lines. Strict replay confirmed the original bytes. Existing form instances and Windows retain ownership of windows, menus, and hosted controls. [Proof](proof.json)
 
-Для проверки правки соберите [полный EXE](../../recovered/README.md) из рабочей копии. В изолированном запуске проверьте выбранное действие формы, включая переданный аргумент оконного сообщения и результат обработки. Проверки правки и GUI остаются открытыми.
+To verify an edit, build the [full EXE](../../recovered/README.md) from the working copy. In an isolated launch, test the chosen form action, including the passed window message argument and handling result. Edit and GUI checks remain pending.

@@ -1,7 +1,7 @@
-# Преобразование углов, округление и коллекции Delphi RTL
+# Angle Conversions, Rounding, and Collections in Delphi RTL
 
-В локальную сборку включены пять исходных тел, 209 уникальных байтов. `Math` предоставляет преобразование градусов и радиан и изменение режима округления FPU. `Classes` обновляет позицию компонента у владельца и вставляет элемент в коллекцию. [Перечень](forecast.json)
+Five source bodies totaling 209 unique bytes were added to the local build. `Math` provides degree/radian conversions and changing the FPU rounding mode. `Classes` updates a component's position in its owner and inserts an item into a collection. [List](forecast.json)
 
-Две свежие компиляции подтвердили исходные строки MAP. Для всех тел проверены владельцы интервалов, полный CFG, ABI и replay. Связи владения компонентами и элементами коллекции сохраняются за существующими экземплярами. Режим округления принадлежит контексту вызывающего потока. [Доказательства](proof.json)
+Two fresh compilations confirmed source MAP lines. Interval owners, full CFGs, ABI, and replay are verified for all bodies. Component and collection-item ownership stays with existing instances; rounding mode belongs to the calling thread's context. [Proofs](proof.json)
 
-Для проверки редактирования соберите [полный EXE](../../recovered/README.md) из рабочей копии и воспроизведите нужную операцию в изолированном тесте. Для округления сохраните и восстановите исходный режим при выходе. Для коллекции проверьте порядок и связь с владельцем. Проверки правки и поведения остаются открытыми.
+To test edits, build the [full EXE](../../recovered/README.md) from a working copy and exercise the target operation in an isolated test. For rounding, save and restore the original mode on exit; for collections, verify order and owner links. Edit and behavior checks remain open.

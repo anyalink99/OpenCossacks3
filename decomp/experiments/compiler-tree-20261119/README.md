@@ -1,41 +1,41 @@
-# Пути компилятора и библиотек в сохранённом VCL-контексте
+# Compiler and Library Paths in Saved VCL Context
 
-Сравнили `prepare-bindings --last-dependency` с загрузчиком из `6bd25cae` на сохранённой DLL/MAP. В манифесте 776 ссылок на библиотеки и 27 на вспомогательные файлы. Оба варианта заново перечислили каталоги компилятора и библиотек, прочитали и захешировали 803 файла (30 510 170 байт). Совпали весь контекст v1 с producer receipt и SHA256 дерева `e575b6facb4dc8089758d92d8a382a0dbaa2f32ee9f5361d1c8c581e143aaf93`.
+Compared `prepare-bindings --last-dependency` against the loader from `6bd25cae` on a saved DLL/MAP. The manifest lists 776 library references and 27 helper files. Both variants re-enumerated compiler and library directories and read and hashed 803 files (30,510,170 bytes). The entire v1 context matched the producer receipt, along with tree SHA256 `e575b6facb4dc8089758d92d8a382a0dbaa2f32ee9f5361d1c8c581e143aaf93`.
 
-## Какой повтор убран
+## Eliminated Redundancy
 
-Старый путь канонизировал имена при подготовке настроек, при обходе каталогов и при сверке ссылок с хешами. Теперь проверяющий один раз запоминает соответствие точного написания пути каноническому пути при чтении дерева. Ссылки манифеста используют эту таблицу в пределах текущей проверки. Для другого написания пути, включая `..`, вызывается обычный системный resolver. Полный состав дерева по-прежнему входит в отпечаток, включая файлы вне списка ссылок. Кэш между запусками отсутствует для этих файлов.
+The old path canonicalized names during settings setup, directory traversal, and hash reconciliation. The verifier now records the mapping from exact path spelling to canonical path once while walking the tree. Manifest references use this table within the current check. Any other path spelling, including `..`, falls back to the standard OS resolver. Full tree membership still enters the digest, including unlisted files. No cross-run cache is kept for these files.
 
-| Операция | До | После |
+| Operation | Before | After |
 |---|---:|---:|
-| Разрешение путей внутри двух корней, включая каталог lib | 2 412 | 805 |
-| Из них повторных для того же написания | 1 608 | 1 |
-| Чтения файлов | 803 | 803 |
-| Вычисления SHA256 содержимого файлов | 803 | 803 |
-| Настройки и полный компиляционный контекст, медиана 7 повторов | 0,297 с | 0,171 с |
+| Path resolutions inside both roots, including `lib` directory | 2,412 | 805 |
+| Of which duplicates for the same spelling | 1,608 | 1 |
+| File reads | 803 | 803 |
+| File content SHA256 computations | 803 | 803 |
+| Settings and full compilation context, median of 7 runs | 0.297 s | 0.171 s |
 
-В отдельной трассировке время повторных разрешений составило 0,161 с до изменения и менее 0,001 с после. Время самих повторов CLI измерялось без трассировки файлов. В [results.json](results.json) поле `path_counts` группирует конкретные пути по шести счётчикам: разрешения до/после, чтения до/после, хеши до/после.
+In a separate trace, duplicate resolutions took 0.161 s before the change and under 0.001 s after. CLI repetitions themselves were timed without file tracing. In [results.json](results.json), `path_counts` groups specific paths by six counters: resolves before/after, reads before/after, hashes before/after.
 
-## Полная команда
+## Full Command
 
-На каждой стороне семь новых процессов с тёплым кэшем манифеста, порядок вариантов и сценариев чередуется. Время до приёмки измеряется от запуска процесса до возврата неизменённой строгой проверки.
+Seven fresh processes per side with a warm manifest cache, alternating variant and scenario order. Time to acceptance is measured from process launch until the unmodified strict check returns.
 
-| Семейства | Команда, с | Подготовка, с | До первой / последней приёмки, с | Проб и байтов | Архивных байт/ч |
+| Families | Command, s | Prep, s | To first / last acceptance, s | Probes and bytes | Archive bytes/h |
 |---|---:|---:|---|---:|---:|
-| №26 | 1,163 → 1,018 | 0,834 → 0,690 | 1,098 / 1,098 → 0,951 / 0,951 | 1 / 53 | 164 114 → 187 495 |
-| №26 и №39 | 1,429 → 1,351 | 0,829 → 0,710 | 1,322 / 1,364 → 1,184 / 1,284 | 2 / 777 | 1 957 492 → 2 070 960 |
+| #26 | 1.163 -> 1.018 | 0.834 -> 0.690 | 1.098 / 1.098 -> 0.951 / 0.951 | 1 / 53 | 164,114 -> 187,495 |
+| #26 and #39 | 1.429 -> 1.351 | 0.829 -> 0.710 | 1.322 / 1.364 -> 1.184 / 1.284 | 2 / 777 | 1,957,492 -> 2,070,960 |
 
-Все 14 парных замеров показали уменьшение полного времени. Разница медиан — 12,5% для одного семейства и 5,5% для пары. На архивной очереди совпали 38 хешей полных proofs (3 793 байта). Девять из 49 кандидатов ждут привязок, два исключены предварительной проверкой.
+All 14 paired measurements showed lower total wall time. Median reductions were 12.5% for one family and 5.5% for the pair. Across the archive queue, all 38 full proof hashes (3,793 bytes) matched. Nine of 49 candidates await bindings and two are excluded by pre-check.
 
-## Контроль изменений
+## Tamper Controls
 
-На отдельной копии компилятора, библиотек и носителя тестовая квитанция привязана к новым абсолютным путям с помощью прежнего проверяющего. Оба варианта вычислили одинаковый полный контекст; у рабочей и тестовой квитанций ожидаемо различались пути и зависящий от них отпечаток. На чистой копии обычная CLI воспроизвела архивный proof.
+On a separate copy of the compiler, libraries, and carrier, a test receipt was bound to new absolute paths using the previous verifier. Both variants computed the identical full context; working and test receipts differed as expected in paths and the resulting digest. On the clean copy, the standard CLI reproduced the archive proof.
 
-* По одному изменённому байту в DCC32.EXE, ACCCTRL.DCU и BORLNDMM.DLL при сохранении исходного размера и mtime привели к `Compiler/library input changed`. Таким же был отказ при удалении закреплённой DCU.
-* Добавление файла вне перечня в каталог библиотек привело к `Changed compiler context`. С отдельной квитанцией на дерево из 804 файлов CLI успешно прошла; удаление того же файла под этой квитанцией также дало `Changed compiler context`.
-* После восстановления дерева и исходной тестовой квитанции хеш proof снова совпал. Подробности отказов — в [controls.json](controls.json).
+* Flipping a single byte in `DCC32.EXE`, `ACCCTRL.DCU`, or `BORLNDMM.DLL` while preserving original size and mtime triggered `Compiler/library input changed`. Deleting a pinned DCU caused the same refusal.
+* Adding an unlisted file to the library directory triggered `Changed compiler context`. With a separate receipt for the 804-file tree, CLI passed; deleting that file under that receipt likewise triggered `Changed compiler context`.
+* After restoring the tree and original test receipt, the proof hash matched again. Refusal details are in [controls.json](controls.json).
 
-Следующий кандидат — проверка владельцев интервалов в `native_ranges.json`. В отдельном контроле чтение и разбор 12 440 426 байт заняли 0,135 с по медиане трёх запусков. Полный обход 22 368 записей тем же предикатом пересечений занял 0,005 с для одного тела, 0,008 с для двух и 0,129 с для 38. Это изолированный замер одного условия строгой проверки.
+Next candidate: interval ownership check in `native_ranges.json`. In an isolated control, reading and parsing 12,440,426 bytes took 0.135 s (median of three runs). Full traversal of 22,368 records with the same overlap predicate took 0.005 s for one body, 0.008 s for two, and 0.129 s for 38. This is an isolated measurement of one strict-check condition.
 
 ```powershell
 & ./.local/recovery-venv/Scripts/python.exe decomp/experiments/compiler-tree-20261119/measure.py

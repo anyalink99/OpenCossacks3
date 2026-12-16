@@ -1,5 +1,5 @@
-# Инициализация стека и глобальных данных Indy
+# Indy Stack and Global Data Initialization
 
-Пять тел Pascal воспроизводят 713 байт EXE. Владельцев подтверждают парные таблицы запуска и завершения IdGlobal и IdStackWindows и виртуальный слот конструктора. Проверка связывает флаг GStarted с конструктором и завершением, слот WSACleanup с нулевой записью таблицы Winsock, а массивы и строки IdGlobal с их исходными типами и процедурами освобождения.
+Five Pascal bodies reproduce 713 EXE bytes. Owners are confirmed by paired startup/shutdown tables of `IdGlobal` and `IdStackWindows` and the virtual constructor slot. Verification links `GStarted` with construction and finalization, the `WSACleanup` slot with entry zero of the Winsock table, and `IdGlobal` arrays and strings with their original types and cleanup routines.
 
-Проверяются свежая сборка, полный граф, ABI конструирования и очистки, relocation и точный replay. Проверки изменения исходника и поведения остаются открытыми.
+Fresh build, full CFG, construction/cleanup ABI, relocations, and exact replay are verified. Source-edit and behavior tests remain open.

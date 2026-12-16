@@ -1,16 +1,16 @@
-# Релокации полей RTTI Delphi от 26 ноября 2026
+# Delphi RTTI Field Relocations from November 26, 2026
 
-Партия релокаций RTTI от 26 ноября 2026 добавила 7 196 байт таблицы релокаций для указателей в описаниях типов и свойств Delphi. Установлено 3 972 011 / 5 768 048 байт (68,862308358%).
+The November 26, 2026 RTTI relocation batch added 7,196 bytes of relocation table entries for pointers inside Delphi type and property descriptors. Established: 3,972,011 / 5,768,048 bytes (68.862308358%).
 
-| Описание данных | Установленные байты |
+| Data description | Established bytes |
 | --- | ---: |
-| [declared-rtti-relocations-20261126](../declared-rtti-relocations-20261126/README.md) | 7 196 |
+| [declared-rtti-relocations-20261126](../declared-rtti-relocations-20261126/README.md) | 7,196 |
 
-Для общей проверки запустите из настроенного окружения recovery следующий маршрут с локальным аутентифицированным кэшем и действующим окном публикации.
+For full verification, run the following route from a configured recovery environment with a local authenticated cache and an active publication window:
 
 ```powershell
 python decomp/experiments/niotid-rtti-linker-20261126/runner.py validate --claim UUID --cache CACHE
 python tools/recovery.py publish --claim UUID
 ```
 
-Маршрут сверяет исторические входы и владение интервалами, воспроизводит новые исходники и данные, затем собирает весь EXE и сравнивает его с эталоном. Ledger и карта покрытия сохраняют общий знаменатель 5 768 048 байт. Сценарии редактирования и проверки в игре указаны в документации отдельных модулей.
+The route verifies historical inputs and interval ownership, reproduces the new sources and data, then builds the entire EXE and compares it against the reference binary. The ledger and coverage map retain the shared denominator of 5,768,048 bytes. Editing and in-game verification workflows are documented in the individual module READMEs.

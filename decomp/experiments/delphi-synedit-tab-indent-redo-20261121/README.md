@@ -1,5 +1,5 @@
-# Табуляция, отступ и повтор команд SynEdit
+# SynEdit Tab, Indent, and Redo
 
-Восстановлены пять тел из [SynEdit.pas](../../recovered/pascal-synedit79/upstream/SynEdit.pas), в том числе `DoTabKey`, `DoBlockIndent` и `Redo`. Их владение подтверждает парное прохождение веток виртуального `ExecuteCommand` для числовых значений из `SynEditKeyCmds.pas`. Для `InsertBlock` и вложенного `RemoveGroupBreak` подтверждены прямые вызовы и их области в Pascal. `ExecuteCommand`, `RedoItem` и `AddChange` остаются зависимостями, их байты здесь не учитываются.
+Recovered five bodies from [SynEdit.pas](../../recovered/pascal-synedit79/upstream/SynEdit.pas), including `DoTabKey`, `DoBlockIndent`, and `Redo`. Ownership is confirmed by paired traversal of virtual `ExecuteCommand` branches for numeric constants from `SynEditKeyCmds.pas`. For `InsertBlock` and nested `RemoveGroupBreak`, direct calls and Pascal scopes are verified. `ExecuteCommand`, `RedoItem`, and `AddChange` remain dependencies and add no credit here.
 
-`python decomp/experiments/delphi-synedit-tab-indent-redo-20261121/verify.py` заново компилирует стенд, проверяет полные CFG и воспроизводит 2 976 байт. Проверка изменений через полный EXE и выполнение в игре остаются открытыми стадиями.
+`python decomp/experiments/delphi-synedit-tab-indent-redo-20261121/verify.py` recompiles the harness, checks full CFGs, and reproduces 2,976 bytes. Full-EXE edit testing and in-game execution remain open stages.

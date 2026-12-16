@@ -1,7 +1,7 @@
-# Внутренние данные DragDone и ImageList.WriteData
+# Internal Data of DragDone and ImageList.WriteData
 
-Два тела из редактируемого Controls.pas и ImgList.pas дают 991 уникальный байт EXE. Из них 384 находятся вне прежнего фиксированного индекса.
+Two bodies from editable `Controls.pas` and `ImgList.pas` provide 991 unique EXE bytes, of which 384 lie outside the previous fixed index.
 
-Для DragDone повторно использованы слоты двух методов TDragObject, записывающих DragSave. Probe сохраняет сделанное компилятором исключение неиспользуемой ссылки на класс и доказывает точную ячейку PtrToNil. Для WriteData проверены типы и операции двух ячеек кэша, имена Win32 API, строки и вызов типизированного указателя.
+`DragDone` reuses the slots of two `TDragObject` methods that write `DragSave`. The probe preserves the compiler-eliminated unused class reference and proves the exact `PtrToNil` slot. For `WriteData`, the types and operations of two cache slots, Win32 API names, strings, and the typed pointer call are verified.
 
-Команда verify.py повторяет компиляцию Delphi 7, привязку MAP, полный CFG и побайтовый replay. Для обоих тел проверка изменения исходника и поведения остаётся открытой.
+`verify.py` repeats Delphi 7 compilation, MAP binding, full CFG verification, and byte-for-byte replay. Source modification and behavioral verification remain open for both bodies.

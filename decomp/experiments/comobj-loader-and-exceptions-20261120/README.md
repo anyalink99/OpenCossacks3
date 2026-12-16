@@ -1,18 +1,18 @@
-# Загрузка Ole32 и конструкторы исключений Delphi
+# Delphi Ole32 Loading and Exception Constructors
 
-Четыре тела на 552 байта из `ComObj.pas`. [Границы](forecast.json) · [Доказательства](proof.json)
+Four bodies totaling 552 bytes from `ComObj.pas`. [Boundaries](forecast.json) · [Proofs](proof.json)
 
-`LoadComExProcs` определяет доступность Ole32 и разрешает шесть функций
-по имени. Указатель `CoCreateInstanceEx` совпадает с ячейкой, которую читает
-ранее восстановленная удалённая активация. Конструкторы `EOleSysError`
-и `EOleException` формируют сообщение, код ошибки и поле справки.
-`TrimPunctuation` удаляет завершающие пробельные символы и точки.
+`LoadComExProcs` checks Ole32 availability and resolves six functions
+by name. The `CoCreateInstanceEx` pointer matches the slot read by
+previously recovered remote activation. The `EOleSysError` and `EOleException`
+constructors assemble the message, error code, and help context field.
+`TrimPunctuation` strips trailing whitespace and periods.
 
-Доказательство сверяет имена DLL и функций, запись указателей в
-типизированные ячейки, ресурс сообщения, оба пути продолжения конструкторов
-и вызов базового класса. Управление памятью Delphi и обработка строк
-используют существующий RTL.
+The proof checks DLL and function names, pointer writes into
+typed slots, the message resource, both constructor continuation paths,
+and the base-class call. Delphi memory management and string handling
+use the existing RTL.
 
-После правки соберите [полный EXE](../../recovered/README.md) и проверьте
-в изолированном окружении наличие и отсутствие API, локализованное сообщение
-и освобождение исключения. Проверки редактирования и выполнения ожидаются.
+After editing, build the [full EXE](../../recovered/README.md) and verify
+in an isolated environment: present vs. absent API, localized message,
+and exception cleanup. Edit and execution tests are pending.

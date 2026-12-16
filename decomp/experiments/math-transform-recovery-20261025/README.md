@@ -1,58 +1,57 @@
-# Три математических тела из исторических GLScene
+# Three Math Bodies from Historical GLScene
 
-25 октября 2026, продолжение разрешённого пользователем поиска и byte-matching
-восстановления. **3 новых полных Pascal-тела / 1 706 индексированных байт**
-включены в основную сборку `recovered/project.json`.
-Общий итог: **1 009 тел / 50 823 байта / 1,695649824%** фиксированного индекса
-2 997 258 байт. Основная сборка: 927 тел / 45 975 индексированных байт.
-Прежние 694 внеиндексированных байта и знаменатель не изменены.
+October 25, 2026 — continuation of user-authorized historical search and byte-matching
+recovery. **3 new full Pascal bodies / 1,706 indexed bytes** have been integrated into
+the main build `recovered/project.json`.
+Running total: **1,009 bodies / 50,823 bytes / 1.695649824%** of the 2,997,258-byte fixed index
+(main build: 927 bodies / 45,975 indexed bytes). The prior 694 off-index bytes and denominator
+are unchanged.
 
-| Функция | Native VA | Полное тело |
+| Function | Native VA | Full body |
 | --- | --- | ---: |
 | MatrixDecompose | 004A5218 | 1 079 |
 | QuaternionSlerp | 004A6FA4 | 334 |
 | ExtractFrustumFromModelViewProjection | 004A7D00 | 293 |
 
-Исходник для разработки и [контракт API/владения/ограничений](../../recovered/pascal-math-transform/README.md)
-находятся в `recovered/pascal-math-transform`. Оригинальные MPL notices сохранены
-в `UPSTREAM-NOTICES.txt`; происхождение архивов и прототипы helper-границ —
-`source-provenance.json`. Полные исходные ZIP сохранены локальным исследованием
-GLScene, их SHA закреплены там; unrelated upstream units не вендорятся.
+Editable source and the [API/ownership/limits contract](../../recovered/pascal-math-transform/README.md)
+live in `recovered/pascal-math-transform`. Original MPL notices are preserved in
+`UPSTREAM-NOTICES.txt`; archive provenance and helper-boundary prototypes live in
+`source-provenance.json`. Full source ZIPs are retained by the local GLScene survey with
+pinned SHAs; unrelated upstream units are not vendored.
 
-## Доказательство
+## Proof
 
-Индекс независимо задаёт полные native chunks. MAP contributions и reachable CFG
-ограничивают compiler bodies. Неизменённый `address_link.prove_body` проверяет
-каждый байт и каждую адресную связь. 17 named native ABI boundaries, runtime
-COS/SIN и mutable EPSILON2 не получают source credit. Их compiler-only anchors
-не устанавливаются в EXE. Для SIN/COS дополнительно доказаны полные runtime-тела.
-EPSILON2 связывается по named DATA symbol, 4-байтному типу и одинаковой инициализации.
+The index independently defines full native chunks, while MAP contributions and reachable
+CFG bound compiler bodies. Unmodified `address_link.prove_body` checks every byte and
+address link. 17 named native ABI boundaries, runtime `COS`/`SIN`, and mutable `EPSILON2`
+receive no source credit, and their compiler-only anchors are not installed into the EXE.
+Full runtime bodies are additionally proven for `SIN`/`COS`. `EPSILON2` binds by named
+`DATA` symbol, 4-byte type, and identical initialization.
 
-`pass03/report.json` сохраняет полные успешные CFG/instruction boundaries
-и address proofs. DLL и подробный MAP пересобираются свежим verifier.
+`pass03/report.json` preserves full passing CFG/instruction boundaries and address proofs.
+The DLL and detailed MAP are rebuilt by the fresh verifier.
 
-Recovery-profile bounds получил только точное кодирование `F3 A5` (`REP MOVSD`),
-которое настоящий Delphi использует для копирования матриц. Обычный graph/edit
-профиль не изменён, остальные REP/SSE/segment/address/operand overrides не
-разрешены. Тесты подтверждают отказ иных кодирований, обычного graph-профиля и
-неравного счётчика копирования. Побайтовое сравнение и linker не ослаблены.
+Recovery-profile bounds gained support solely for the exact `F3 A5` (`REP MOVSD`) encoding
+used by Delphi for matrix copies. The regular graph/edit profile is unchanged, and other
+REP/SSE/segment/address/operand overrides remain disallowed. Tests confirm rejection of
+other encodings, the standard graph profile, and mismatched copy counts. Byte-for-byte
+matching and the linker were not weakened.
 
-## Численные проверки
+## Numerical Checks
 
-Fresh verifier заново компилирует и доказывает три тела, затем выполняет
-**11 309 проверок** в отдельной owned Delphi CPU-программе. Её реализации
-native helpers перечислены в `fixture_support.py` и не выдаются за доказанные
-исходники native helpers. Проверены диагональные affine-матрицы с переносом,
-исторические squared-scale outputs, ранние отказы без изменения выхода,
-все шесть плоскостей, интерполяция/экстраполяция кватернионов, равные и
-антиподальные ориентации, размеры типов, границы выходов и неизменность входов.
+The fresh verifier recompiles and proves all three bodies, then executes **11,309 checks**
+in a standalone owned Delphi CPU program (its native-helper implementations are listed in
+`fixture_support.py` and are not claimed as proven native sources). Checks cover diagonal
+affine matrices with translation, historical squared-scale outputs, early failures leaving
+outputs untouched, all six frustum planes, quaternion interpolation/extrapolation, equal
+and antipodal orientations, type sizes, output bounds, and input immutability.
 
-Историческое чтение неинициализированной `tinvpmat` в perspective branch
-сохранено для byte matching, но не исполняется. Поведение на вырожденных
-плоскостях, нулевых кватернионах и произвольных NaN/Inf не заявляется.
-Игра не запускалась. Полнота GLScene и проверка новых правок в движке не заявляются.
+The historical read of uninitialized `tinvpmat` in the perspective branch is preserved for
+byte matching and never executed. Behavior on degenerate planes, zero quaternions, and
+arbitrary NaN/Inf is not claimed. The game was not launched; GLScene completeness and
+in-engine edit checks are not claimed.
 
-После setup/sync и собственного maintenance claim:
+After setup/sync and your own maintenance claim:
 
 ```powershell
 python tools/recovery.py run --claim CLAIM_UUID -- python decomp/experiments/math-transform-recovery-20261025/verify.py
@@ -60,8 +59,8 @@ python tools/recovery.py run --claim CLAIM_UUID -- python decomp/decomp.py mixed
 python tools/recovery.py ledger --check
 ```
 
-Guarded validation дополнительно запускает fresh verifier этого этапа и все
-проверки accepted ledger. Итоговая сборка должна совпасть с оригиналом целиком,
+Guarded validation also runs this stage's fresh verifier and all accepted-ledger checks.
+The resulting build must match the original byte-for-byte,
 SHA-256 `1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040`.
 
 ## Source-only repository layout

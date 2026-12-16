@@ -1,17 +1,17 @@
-# Сохранение разреженной таблицы и освобождение TStringGrid
+# Sparse Grid Storage and TStringGrid Destruction
 
-Два тела на 204 байта из `Grids.pas`. [Границы](forecast.json) · [Доказательства](proof.json)
+Two bodies totaling 204 bytes from `Grids.pas`. [Bounds](forecast.json) · [Proof](proof.json)
 
-`TStringSparseList.WriteData` считает элементы, записывает число элементов
-как Longint и сохраняет пары индекс–строка через `StoreItem`. Деструктор
-`TStringGrid` освобождает элементы и принадлежащие таблице списки строк,
-столбцов и данных. Базовый деструктор вызывается через существующую привязку.
+`TStringSparseList.WriteData` counts items, writes the item count as a
+Longint, and stores index–string pairs via `StoreItem`. The `TStringGrid`
+destructor frees items and the grid-owned row, column, and data lists.
+The base destructor is called through the existing binding.
 
-Указатели `CountItem`, `StoreItem` и `FreeItem` сопоставлены с ранее
-проверенными Pascal-телами. Проверка writer использует полный код перегрузки
-`TWriter.WriteInteger(Longint)`.
+Pointers `CountItem`, `StoreItem`, and `FreeItem` are matched against
+previously verified Pascal bodies. The writer check uses the full code of
+the `TWriter.WriteInteger(Longint)` overload.
 
-После правки соберите [полный EXE](../../recovered/README.md) и проверьте в
-изолированном запуске сохранение пустой и частично заполненной таблицы,
-загрузку разреженных данных и освобождение таблицы с заполненными списками.
-Проверки редактирования и выполнения ожидаются.
+After editing, build the [full EXE](../../recovered/README.md) and verify in an
+isolated launch saving an empty and partially populated grid, loading sparse
+data, and freeing a grid with populated lists.
+Edit and runtime checks are pending.

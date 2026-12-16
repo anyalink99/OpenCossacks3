@@ -1,5 +1,5 @@
-# Отрисовка VCL, оконные сообщения и завершение Delphi finally
+# VCL Drawing, Window Messages, and Delphi finally Completion
 
-Десять тел охватывают отрисовку bitmap, расчёт размера контролов, сплиттер, кнопки toolbar, перерисовку и оконные сообщения VCL, обработку IME SynEdit и состояние потока Indy. Внутри Delphi finally проверены переносы сохранённого обработчика и адреса возврата после нормальной очистки, включая случаи, когда возврат перескакивает через несколько инструкций. Доказательство требует полного CFG и использует неизменные relocation и replay. Владение обработчиком IME подтверждено полными парными таблицами динамических сообщений.
+Ten bodies cover bitmap drawing, control sizing, splitter logic, toolbar buttons, repainting and VCL window messages, `SynEdit` IME handling, and Indy thread state. Inside Delphi `finally` blocks, transfers of the saved handler and return address after normal cleanup are verified, including cases where the return jumps over several instructions. The proof requires a full CFG and uses unchanged relocations and replay. IME handler ownership is confirmed by complete paired dynamic-message tables.
 
-`python decomp/experiments/delphi-vcl-drawing-and-window-finally-20261121/verify.py` воспроизводит 2 856 байт из редактируемых исходников трёх стендов. Проверка правки через полный EXE и выполнение в игре остаются открытыми стадиями.
+`python decomp/experiments/delphi-vcl-drawing-and-window-finally-20261121/verify.py` reproduces 2,856 bytes from editable sources across three harnesses. Edit verification through the full EXE and in-game execution remain open stages.

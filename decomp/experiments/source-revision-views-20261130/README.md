@@ -1,84 +1,81 @@
-# Опись и проверки данных после ревизий исходников (30 ноября 2026)
+# Inventory and Data Checks After Source Revisions (November 30, 2026)
 
-Решение владельца от 30 ноября разрешило **ревизию исходника** принятого тела на том же интервале
-([tools/recovery_source_revision.py](../../../tools/recovery_source_revision.py)). Раунды 248, 249, 250, 258 и 260
-сняли 270 строк (73 775 байт) из прежних слоёв `recovered_pascal` и установили их в новых слоях с
-`source_revision`: тот же VA/размер/смещение/хеш/native proof, но новые `map_symbol` и `link_proof.compiled_sha256`.
-После этого защищённая опись [native-index-audit-20261116/physical/inventory.py](../native-index-audit-20261116/physical/inventory.py)
-останавливалась на HEAD: 19 замороженных адаптеров данных закрепляют снятые строки
-(`body_pin` в [operands.py](../pascal-operand-relocations-20261124/operands.py), членство тела в слое, MAP-символ
-как ключ). Раунды 261 и 262 (index-merge-v1) добавили вторую, независимую остановку в прежнем классификаторе
-[exe-inventory-20261116](../exe-inventory-20261116/inventory.py): `Indexed Pascal mismatch`.
+An owner decision on November 30 permitted **source revisions** of an accepted body on the exact same interval
+([tools/recovery_source_revision.py](../../../tools/recovery_source_revision.py)). Rounds 248, 249, 250, 258, and 260
+retired 270 rows (73,775 bytes) from earlier `recovered_pascal` layers and reinstalled them in new layers marked with
+`source_revision`: same VA/size/offset/hash/native proof, but new `map_symbol` and `link_proof.compiled_sha256`.
+Afterward, the guarded inventory [native-index-audit-20261116/physical/inventory.py](../native-index-audit-20261116/physical/inventory.py)
+halted on `HEAD`: 19 frozen data adapters pin retired rows (`body_pin` in [operands.py](../pascal-operand-relocations-20261124/operands.py),
+body membership in a layer, `MAP` symbol as key). Rounds 261 and 262 (`index-merge-v1`) introduced a second independent
+halt in the legacy classifier [exe-inventory-20261116](../exe-inventory-20261116/inventory.py): `Indexed Pascal mismatch`.
 
-Ни один проверочный файл не изменён и ни одна проверка не ослаблена: замороженный код получает исторически
-точные входы.
+No verification file was altered and no check was weakened: frozen code receives historically exact inputs.
 
-## Состав
+## Components
 
-| Файл | Назначение |
+| File | Purpose |
 | --- | --- |
-| [decomp/recovered/source-revisions.json](../../recovered/source-revisions.json) | Каждая снятая строка точно в том виде, в каком она была установлена в родительском коммите раунда ревизии, её позиция в прежнем слое и SHA-256 исходного proof.json |
-| [tools/recovery_source_revision_history.py](../../../tools/recovery_source_revision_history.py) | `pre_revision_manifest` / `pre_revision_files`: вид манифеста до ревизий (аргументом и как файлы `project.json`, индекс и изменённые слои); `check_record`; CLI `build`, `check`, `history` |
-| [tools/test_recovery_source_revision_history.py](../../../tools/test_recovery_source_revision_history.py) | Обратимость по шагам и отказы |
-| [views.json](views.json) | 123 адаптера цепочки описи, зарегистрированные до первой ревизии (`inventory.py` не менялся с 1b3332cdd, родителя раунда 248; chunks манифеста тоже) |
-| [inventory.py](inventory.py) | Опись v2: замороженный `inventory.py` без изменений, адаптеры из views.json получают вид до ревизий |
-| [index_merge.py](index_merge.py) | Вид ledger по правилу index-merge-v1 для прежнего классификатора |
-| [check_data.py](check_data.py) | v2 [run-20261129-publication-12/check_data.py](../run-20261129-publication-12/check_data.py): та же последовательность, опись v2 и вид до ревизий в `project.json` каждого слоя данных |
+| [decomp/recovered/source-revisions.json](../../recovered/source-revisions.json) | Every retired row exactly as installed in the parent commit of its revision round, its position in the prior layer, and the SHA-256 of the original `proof.json` |
+| [tools/recovery_source_revision_history.py](../../../tools/recovery_source_revision_history.py) | `pre_revision_manifest` / `pre_revision_files`: pre-revision manifest view (in-memory and as virtual `project.json`, index, and modified layers); `check_record`; CLI `build`, `check`, `history` |
+| [tools/test_recovery_source_revision_history.py](../../../tools/test_recovery_source_revision_history.py) | Step-by-step reversibility and failure controls |
+| [views.json](views.json) | 123 inventory-chain adapters registered before the first revision (`inventory.py` unchanged since `1b3332cdd`, parent of round 248; manifest chunks unchanged too) |
+| [inventory.py](inventory.py) | Inventory v2: frozen `inventory.py` unchanged, feeding pre-revision views to adapters listed in `views.json` |
+| [index_merge.py](index_merge.py) | `index-merge-v1` ledger view for the legacy classifier |
+| [check_data.py](check_data.py) | v2 of [run-20261129-publication-12/check_data.py](../run-20261129-publication-12/check_data.py): same sequence, inventory v2, and pre-revision view in `project.json` per data layer |
 
-## Вид до ревизий
+## Pre-Revision View
 
-`pre_revision_manifest(manifest, record, first)` отменяет `revisions[first:]` от новой к старой: каждая
-записанная строка возвращается в свой прежний слой на записанную позицию, копия в слое ревизии удаляется,
-опустевший слой ревизии удаляется (до ревизии его не было). Отказ, если слой ревизии отсутствует, его
-`source_revision` отличается от записи, в манифесте есть незаписанная ревизия, строка уже на месте или
-нативная идентичность записанной строки отличается от установленной (те же поля, что сравнивает
-`recovery_source_revision`: VA, size, indexed_bytes, file_offset, baseline_sha256, link_proof native_va/size/native_sha256).
+`pre_revision_manifest(manifest, record, first)` undoes `revisions[first:]` from newest to oldest: each recorded row
+returns to its prior layer at its recorded index, its copy in the revision layer is removed, and an emptied revision
+layer is dropped (it did not exist prior to the revision). Fails if the revision layer is missing, its `source_revision`
+differs from the record, the manifest holds an unrecorded revision, the row is already present, or native identity of
+the recorded row differs from the installed one (same fields checked by `recovery_source_revision`: VA, size,
+`indexed_bytes`, `file_offset`, `baseline_sha256`, `link_proof` `native_va`/`size`/`native_sha256`).
 
-`check_record` дополнительно связывает каждую записанную строку с замороженным proof.json её исходного раунда
-(закреплён SHA-256): map_symbol и symbol, name, size, compiled_va, compiled_sha256, нативный хеш; и проверяет, что
-ledger для VA называет и исходный proof, и метку слоя ревизии, а его ranges совпадают с размером.
+`check_record` additionally binds every recorded row to its original round's frozen `proof.json` (SHA-256 pinned):
+`map_symbol` and `symbol`, `name`, `size`, `compiled_va`, `compiled_sha256`, native hash; and verifies that the ledger
+entry for that VA cites both the original proof and the revision layer label, with ranges matching size.
 
-`build` берёт строки из истории Git (родитель каждого раунда ревизии, проверка `retirements` самого v1) и
-дополнительно требует, чтобы каждая строка совпала со строкой слоя в момент появления файла слоя в first-parent
-истории, а файл слоя менялся с тех пор только в записанных раундах ревизий. `history` сверяет каждый частичный вид
-`pre_revision_manifest(HEAD, record, k)` с манифестом родителя раунда k: для всех пяти раундов `pascal` и все слои
-родителя совпадают побайтно как префикс, далее идут только слои, добавленные позже.
+`build` pulls rows from Git history (parent of each revision round, verified via v1 `retirements`) and requires each row
+to match the layer row at the layer file's first appearance in first-parent history, with the layer file modified since
+only in recorded revision rounds. `history` checks each partial view `pre_revision_manifest(HEAD, record, k)` against
+round `k`'s parent manifest: across all five rounds, `pascal` and all parent layers match byte-for-byte as a prefix,
+followed solely by later layers.
 
-Адаптеры, которые читают манифест сами (через переданный reader, например `installed()` у
-installed-inherited-slots или `slots.py`), получают тот же вид как файлы: `project.json`, индекс
-`project-manifest.json` (с пересчитанным `expanded_sha256`) и изменённые слои, закодированные функцией
-`tools/project_manifest.py`. Остальные пути reader отдаёт без изменений.
+Adapters that read the manifest directly through a supplied reader (e.g., `installed()` in `installed-inherited-slots`
+or `slots.py`) receive the same view as files: `project.json`, `project-manifest.json` index (with recomputed
+`expanded_sha256`), and modified layers encoded via `tools/project_manifest.py`; all other paths pass through unchanged.
 
-## index-merge-v1 и прежний классификатор
+## index-merge-v1 and the Legacy Classifier
 
-Генератор ledger ([source_coverage.py](../../toolchain/c3/source_coverage.py)) считает индексированными только
-chunks записи индекса по VA самой строки. Строки раундов 261/262 поглощают и соседние записи индекса (`merges` в
-selection.json); их proof.json учитывают эти байты в `indexed_bytes` (806 из 862 у раунда 262), а ledger — нет.
-Прежний классификатор считает индексированным каждый доказанный байт внутри индекса, поэтому расходится с ledger
-на 617 байт (12 строк). [index_merge.py](index_merge.py) строит ledger так, как его считает index-merge-v1, только
-из проверенных фактов: множество чужих записей индекса внутри строки равно её `merges`, каждая запись целиком
-внутри доказанных ranges, у записи нет собственного принятого VA, а размер новых indexed_ranges равен
-`indexed_bytes` строки в proof.json раунда. Меняются только indexed_ranges этих строк и производные итоги
-(`indexed_bytes` +617, `outside_index_bytes` −617); VA, ranges, proof_sources и `full_proved_bytes` прежние.
-Без строк с merges вид совпадает с файлом (на ledger раунда 260 — тождественно). Опись v2 подаёт этот вид
-замороженному коду как `recovery/accepted.json`; `--raw-ledger` воспроизводит прежний отказ. Сам ledger не
-исправлен: для этого нужен v2 генератора ledger с учётом merges (решение интегратора).
+The ledger generator ([source_coverage.py](../../toolchain/c3/source_coverage.py)) counts as indexed only chunks of the
+index entry at the row's own VA. Rows in rounds 261/262 also absorb adjacent index entries (`merges` in `selection.json`);
+their `proof.json` counts those bytes in `indexed_bytes` (806 of 862 in round 262), while the ledger does not.
+The legacy classifier counts every proven byte inside the index as indexed, causing a 617-byte (12-row) mismatch with
+the ledger. [index_merge.py](index_merge.py) constructs the `index-merge-v1` ledger view strictly from verified facts:
+the set of foreign index entries inside a row equals its `merges`, every entry lies wholly inside proven ranges, no
+entry has its own accepted VA, and the new `indexed_ranges` size equals the row's `indexed_bytes` in the round's
+`proof.json`. Only those rows' `indexed_ranges` and derived totals change (`indexed_bytes` +617, `outside_index_bytes`
+−617); VA, `ranges`, `proof_sources`, and `full_proved_bytes` stay identical. Without merge rows, the view matches the
+file (identical on round 260's ledger). Inventory v2 passes this view to frozen code as `recovery/accepted.json`;
+`--raw-ledger` reproduces the original failure. The ledger file itself is untouched pending a v2 ledger generator
+supporting merges (integrator decision).
 
-## Как применять в маршруте публикации
+## Usage in a Publication Route
 
-1. Переход манифеста: как и раньше, `recovery_source_revision.normalize_previous` в preflight разрешает снятие
-   строк объявленными ревизиями (это проверка перехода old → new). Запись истории — отдельная, для замороженных
-   производных: `python tools/recovery_source_revision_history.py check` (на дереве маршрута, без Git).
-2. Опись: везде, где маршрут вызывал `native-index-audit-20261116/physical/inventory.py` (проверка данных,
-   `checkpoint_prepare.py --refresh-inventory`, карта с `--physical`), вызывать
-   `decomp/experiments/source-revision-views-20261130/inventory.py --output DIR`. Отчёт тот же
-   (`summary.json`, `owners.json`, `physical-ranges.csv`) плюс `source-revision-views.json` с фактами обоих видов.
-3. Проверки данных: в `batch.json` маршрута указать собственный `check_data.py`, который вызывает
-   `main(HERE / 'batch.json')` этого модуля (`data_overlays`, `layer_checks`, `source_bytes` текущего дерева).
-4. reviewed-inputs: новые файлы в `tools/` (`recovery_source_revision_history.py`, тест) и этот каталог.
-5. Новый раунд ревизии: `build`, затем `history`; запись дополняется в порядке коммитов. Если после views.json
-   в цепочку описи зарегистрированы новые адаптеры и затем записана новая ревизия, опись v2 откажет:
-   нужна новая группа в views.json с `first_revision` этой ревизии (версия v3 файла видов).
+1. Manifest transition: as before, `recovery_source_revision.normalize_previous` in preflight permits row retirement by
+   declared revisions (`old → new`). The history record is separate, for frozen derivatives:
+   `python tools/recovery_source_revision_history.py check` (on the route tree, no Git required).
+2. Inventory: wherever a route called `native-index-audit-20261116/physical/inventory.py` (data checks,
+   `checkpoint_prepare.py --refresh-inventory`, map `--physical`), call
+   `decomp/experiments/source-revision-views-20261130/inventory.py --output DIR`. Same report (`summary.json`,
+   `owners.json`, `physical-ranges.csv`) plus `source-revision-views.json` recording facts for both views.
+3. Data checks: point the route's `batch.json` at its own `check_data.py` calling `main(HERE / 'batch.json')` from this
+   module (`data_overlays`, `layer_checks`, `source_bytes` of the current tree).
+4. `reviewed-inputs`: new files in `tools/` (`recovery_source_revision_history.py`, test) and this directory.
+5. New revision round: run `build`, then `history`; the record appends in commit order. If new adapters were registered
+   in the inventory chain after `views.json` and a new revision is then recorded, inventory v2 fails until a new group
+   with that revision's `first_revision` is added to `views.json` (views file v3).
 
 ```powershell
 & ".\.local\recovery-venv\Scripts\python.exe" tools/recovery_source_revision_history.py check
@@ -87,16 +84,16 @@ selection.json); их proof.json учитывают эти байты в `indexe
 & ".\.local\recovery-venv\Scripts\python.exe" decomp/experiments/source-revision-views-20261130/check_data.py --batch BATCH.json
 ```
 
-## Результат на ba72c8496 (раунд 262)
+## Result at ba72c8496 (Round 262)
 
-- Без видов замороженная цепочка отказывает в 19 адаптерах (pascal-operand-relocations-4..10 и -13,
-  installed-ansi-literals-3/5/7, compiled-pascal-string-storage, inherited-method-pointers(-2),
-  declared-method-pointers, vmt-method-slots-2/3/4/6); прежний классификатор — `Indexed Pascal mismatch`.
-- Запись: 5 ревизий, 270 строк, 73 775 байт, 52 исходных proof; `history` — все пять видов равны манифестам
-  родителей раундов (префикс слоёв и `pascal`).
-- Опись v2: `passed`, все 123 адаптера на виде до ревизий, index-merge-v1 — 12 строк / 617 байт.
-  Числитель **5 457 078** = 5 456 132 (перепись D2 до раундов 261/262) + 84 + 862; installed_pascal 3 744 853
-  (= `full_proved_bytes` ledger), source_owned_data 1 712 225.
-- check_data v2 с overlays и layer_checks публикации 12 и `source_bytes` 5 457 078: все 12 слоёв данных прошли
-  (по 5 отменённых ревизий в каждом виде), `project.json` восстановлен побайтно; 9 мин 36 с.
-- Полный EXE, catalog `--check` и `ledger --check` не запускались (вне этой задачи).
+- Without views, the frozen chain fails in 19 adapters (`pascal-operand-relocations-4..10` and `-13`,
+  `installed-ansi-literals-3/5/7`, `compiled-pascal-string-storage`, `inherited-method-pointers(-2)`,
+  `declared-method-pointers`, `vmt-method-slots-2/3/4/6`); legacy classifier fails with `Indexed Pascal mismatch`.
+- Record: 5 revisions, 270 rows, 73,775 bytes, 52 original proofs; `history` confirms all five views equal their round
+  parents' manifests (layer prefix and `pascal`).
+- Inventory v2: `passed`, all 123 adapters on pre-revision views, `index-merge-v1` covering 12 rows / 617 bytes.
+  Numerator **5,457,078** = 5,456,132 (D2 census before rounds 261/262) + 84 + 862; `installed_pascal` 3,744,853
+  (= ledger `full_proved_bytes`), `source_owned_data` 1,712,225.
+- `check_data` v2 with publication 12's overlays and `layer_checks` and `source_bytes` 5,457,078: all 12 data layers
+  passed (5 undone revisions per view), `project.json` restored byte-for-byte; 9 min 36 s.
+- Full EXE, catalog `--check`, and `ledger --check` were not run (outside this task's scope).

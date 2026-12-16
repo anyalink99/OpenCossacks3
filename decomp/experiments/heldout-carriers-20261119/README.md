@@ -1,39 +1,39 @@
-# Архивная проверка привязок, индекса MAP и зависимостей Delphi
+# Archive Evaluation of Bindings, MAP Index, and Delphi Dependencies
 
-## Первая проба
+## First Trial
 
-Снимок очереди на `837b45ad` дал 40 семейств и 49 уникальных кандидатов VCL142. Выбор учитывал ledger и claims на момент решения. Прогноз записан отдельной командой. Привязки подготовлены по исходным операндам и проверенному старому носителю. После двух вариантов строгой пробы скрипт открыл ledger на `989ac528`. Из 556 впоследствии принятых тел в этой очереди нашлось 38. Одиннадцать остальных кандидатов очереди также прошли обе пробы и получили отказ. [Снимок прогноза](prediction.json) · [Вердикты и причины отказов](heldout.json)
+A queue snapshot at `837b45ad` yielded 40 families and 49 unique VCL142 candidates, respecting ledger and claims at decision time. The forecast was recorded by a separate command, and bindings were prepared from source operands and a verified older carrier. After both strict-trial variants ran, the script inspected the ledger at `989ac528`: 38 of the 556 subsequently accepted bodies were present in this queue, while the remaining 11 queue candidates failed both trials. [Forecast snapshot](prediction.json) · [Verdicts and failure reasons](heldout.json)
 
-| Метрика | Обычная первая проба | Подготовка привязок до пробы |
+| Metric | Standard first trial | Pre-trial binding preparation |
 | --- | ---: | ---: |
-| Принято с первой пробы в отложенной выборке | 0/38 | 4/38 |
-| Байты с первой пробы | 0 | 315 |
-| Строгие пробы на всей очереди, включая целевой повтор для обычного режима | 53 | 49 |
-| Пробы на кандидата всей очереди | 1,08 | 1,00 |
-| Медиана до последнего из четырёх совпадений | 5,52 с | 5,32 с |
-| Медиана обработки всей очереди | 6,73 с | 6,40 с |
+| Accepted on first trial in held-out sample | 0/38 | 4/38 |
+| First-trial bytes | 0 | 315 |
+| Strict trials across whole queue (incl. targeted repeat for standard mode) | 53 | 49 |
+| Trials per queue candidate | 1.08 | 1.00 |
+| Median time to last of four matches | 5.52 s | 5.32 s |
+| Median time for entire queue | 6.73 s | 6.40 s |
 
-Все четыре прогноза «готово» подтверждены. Для каждого совпало полное сериализованное доказательство, включая CFG и relocation patches. Ещё 34 тела из отложенной выборки остановились на `unresolved_address_identity`. Время их исторического доведения до приёмки в эти медианы не входит. Каждая пара измерений начиналась в отдельных процессах с одним и тем же готовым DLL/MAP. В сравнительном режиме после исходных отказов тот же планировщик выбирал целевые повторы. Это измеренная стоимость двух стратегий воспроизведения архива. [Три парных замера](attempt-results.json)
+All four "ready" predictions held up, each matching its full serialized proof including CFG and relocation patches. The other 34 held-out bodies stopped at `unresolved_address_identity`; their historical completion time is excluded from these medians. Each paired measurement ran in separate processes against the same prebuilt DLL/MAP. In comparative mode, after initial rejections, the same planner chose targeted repeats—measuring the cost of both archive replay strategies. [Three paired runs](attempt-results.json)
 
-Следующий кандидат для правила — `Controls.DockSiteList`, первый недоказанный адрес `0x009000B4` у двух потребителей общим размером 438 байт. В позднем архиве есть независимая цепочка от создания списка до обращения через `TList.IndexOf`. Для `GetDockSiteAtPos` отдельно проверить `QualifyingSites`. Эти сведения использованы после оценки прогноза. [Архив принятой пары](../controls-dock-sites-20261119/README.md)
+The next candidate rule targets `Controls.DockSiteList`, the first unproven address `0x009000B4` shared by two consumers totaling 438 bytes. The later archive holds an independent chain from list creation to access via `TList.IndexOf`; for `GetDockSiteAtPos`, `QualifyingSites` must be checked separately. These facts were inspected only after grading the forecast. [Archive of the accepted pair](../controls-dock-sites-20261119/README.md)
 
-## Индекс MAP
+## MAP Index
 
-В журнале сборки `5a3c6713` у всех 84 слоёв VCL142 один и тот же ключ компиляции. Подлинность записи и байты DLL и MAP проверены через Store. Для всех 1 193 строк обе стратегии дали адрес из закреплённого link proof. На трёх повторах медиана построения индексов и разрешения символов снизилась с 11,203 до 0,194 с. Повторный путь включает SHA-256 обоих продуктов для каждого слоя. Независимое изменение каждого продукта вызвало промах. [Ключ, хеши, адресный контроль и замеры](map-results.json)
+In the `5a3c6713` build log, all 84 VCL142 layers share one compilation key. Entry authenticity and DLL/MAP bytes were verified through the Store. Across all 1,193 rows, both strategies resolved the exact address from the pinned link proof. Over three repeats, median index-building and symbol-resolution time dropped from 11.203 s to 0.194 s. The reuse path hashes both artifacts (SHA-256) per layer; modifying either artifact independently caused a cache miss. [Key, hashes, address control, and timings](map-results.json)
 
-Измерялся только участок после получения продуктов и загрузки PE. Эксперимент держит один индекс для выбранного носителя в течение одного прогона. При интеграции на общем дереве стоит выделить ему отдельное место в кеше, чтобы другие носители между слоями его не вытесняли. Штатный builder и его политика приёмки сохраняют прежнее поведение.
+Only the phase after fetching artifacts and loading the PE was timed. The experiment holds one index per chosen carrier for the duration of a run; when integrating on the shared tree, reserve a dedicated cache slot so intervening carriers do not evict it. The standard builder and its acceptance policy are unchanged.
 
-## Повтор между коммитами
+## Cross-Commit Reuse
 
-Для `CoverageMath` подготовлен изолированный каталог из исторических Git blobs. В нём только два исходника, закреплённый DCC32 с RLINK32 и два библиотечных DCU. Ключ покрывает всё содержимое подготовленного каталога, порядок поиска, флаги, среду, Python runtime, код проверки, слой, ledger и нативный образ. Delphi 7 с `-B --depends` создал `Pilot.d`, указав сгенерированный из единственного PAS `CoverageMath.dcu` и библиотечные `SysInit.dcu` и `System.dcu`. Выбор виден в выдаче компилятора. [Состав входов и результаты](unit-results.json)
+An isolated directory for `CoverageMath` was assembled from historical Git blobs containing only two sources, pinned `DCC32` with `RLINK32`, and two library DCUs. The key covers the entire prepared directory, search order, flags, environment, Python runtime, verifier code, layer, ledger, and native image. Delphi 7 with `-B --depends` emitted `Pilot.d` listing `CoverageMath.dcu` (compiled from the single PAS) plus library `SysInit.dcu` and `System.dcu`, visible in compiler output. [Input inventory and results](unit-results.json)
 
-На `aed3fbb9` свежая компиляция и строгий replay подтвердили 13 тел, 1 232 байта. На `5a3c6713` изменился посторонний файл. Имея закреплённый хеш выданной первым запуском квитанции, потребитель проверил ключ и оба продукта и вернул те же 13 доказательств без компиляции. Независимая свежая сборка на втором коммите подтвердила результат. Все 10 отрицательных контролей дали отказ. Изменялись PAS, каждый библиотечный DCU, файл с более высоким приоритетом поиска, директива, путь поиска, сохранённый proof, код проверки в ключе, DLL и MAP. Хеш квитанции передаётся от доверенного производителя внутри эксперимента.
+At `aed3fbb9`, fresh compilation and strict replay verified 13 bodies (1,232 bytes). At `5a3c6713`, an unrelated file changed. Given the pinned receipt hash from the first run, the consumer verified the key and both artifacts and returned the exact same 13 proofs without compiling; an independent fresh build on the second commit confirmed the result. All 10 negative controls failed: tampering with the PAS, each library DCU, a higher-priority shadowed file, a directive, search path, saved proof, verifier code in the key, DLL, and MAP. The receipt hash is passed from a trusted producer within the experiment.
 
-Измерение второго дерева показало 1,085 с на восстановление и проверку входов, 0,00022 с на поиск по готовому ключу и проверку продуктов, 0,887 с на свежую компиляцию с проверкой всех тел. Однократная проверка окружения дороже свежего запуска этого небольшого носителя. Выигрыш для длительной сессии требует отдельной проверки с общей описью окружения для нескольких носителей. Ретроспективные пропуски на старом архиве из 711 тел по-прежнему требуют собственных свидетельств.
+Timing on the second tree showed 1.085 s to reconstruct and verify inputs, 0.00022 s for key lookup and artifact verification, versus 0.887 s for a fresh compile and verification of all bodies. One-shot environment validation costs more than a fresh run for this tiny carrier; multi-carrier sessions require a separate benchmark sharing one environment inventory. Retrospective misses on the older 711-body archive still require their own evidence.
 
-## Воспроизведение
+## Reproduction
 
-Из корня репозитория используйте Python среды recovery и обычный guarded run для длительных измерений. Пути после имени скрипта относятся к рабочему каталогу. Для MAP нужны сохранённые журнал и аутентифицированный кэш соответствующего полного прогона. Для первой пробы нужен производитель `.local/paired19/12` с закреплённой в скрипте квитанцией.
+From the repository root, use the recovery Python environment and a standard guarded run for long measurements. Paths after script names are relative to the working directory. MAP replay needs the saved log and authenticated cache of the corresponding full run; the first-trial test needs producer `.local/paired19/12` with the receipt pinned in the script.
 
 ```powershell
 $exp = 'decomp/experiments/heldout-carriers-20261119'

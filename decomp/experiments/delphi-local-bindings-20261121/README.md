@@ -1,16 +1,16 @@
-# Привязки к классам и существующим владельцам
+# Bindings to Classes and Existing Owners
 
-Установленные функции используют исходники Delphi VCL, SynEdit и TNT.
-Пакет покрывает создание окон и Unicode-контролов, раскладку меню панели,
-контекст битмапа, отрисовку стыковки, список изображений и обработку перетаскивания
-файлов в редактор. Классы сохраняют владельцев данных, таблиц методов и оконных
-ресурсов. В плане проверки отдельно зафиксированы адреса и типы зависимостей.
+The installed functions use Delphi VCL, SynEdit, and TNT sources.
+The batch covers window and Unicode control creation, toolbar menu layout,
+bitmap contexts, dock painting, image lists, and handling file drops
+into the editor. Classes retain ownership of data, method tables, and window
+resources. Addresses and dependency types are recorded separately in the verification plan.
 
-Свежие DLL и MAP сверяются с полными графами, ABI, релокациями и replay.
-Указатель класса проверяется по релокации, заголовку VMT, размеру
-экземпляра и нативным метаданным. Привязки из уже принятых тел
-переиспользуются после повторной проверки кода обеих сторон и replay.
+Fresh DLLs and MAPs are reconciled against full CFGs, ABI, relocations, and replay.
+Each class pointer is verified via relocation, VMT header, instance size,
+and native metadata. Bindings from already accepted bodies are reused
+after re-checking code on both sides and repeating replay.
 
-Из корня запустите `python decomp/experiments/delphi-local-bindings-20261121/verify.py`.
-Для пробной правки используйте [руководство сборки](../../recovered/README.md).
-Пробная правка и проверка поведения в игре остаются на следующую стадию.
+From the root, run `python decomp/experiments/delphi-local-bindings-20261121/verify.py`.
+For test edits, follow the [build guide](../../recovered/README.md).
+Test edits and in-game behavior verification remain for the next stage.

@@ -1,7 +1,7 @@
-# Запись свойств и преобразование идентификаторов VCL
+# VCL Property Writes and Identifier Conversion
 
-Установлены семь методов и функций на 186 уникальных байт, из них 186 вне исторического индекса. [Границы](forecast.json) · [Доказательства](proof.json)
+Seven methods and functions totaling 186 unique bytes are installed, all 186 outside the historical index. [Bounds](forecast.json) · [Proof](proof.json)
 
-Партия подключает вывод проектных размеров и элемента сетки через TWriter и преобразование идентификаторов курсоров, цветов и наборов символов. Доказательство проверяет вариант записи Longint, порядок и содержание трёх таблиц Delphi и перемещения указателей на строки.
+The batch hooks up writing design-time sizes and a grid item via TWriter, plus converting cursor, color, and charset identifiers. The proof checks the Longint write overload, ordering and contents of three Delphi tables, and string pointer relocations.
 
-Таблицы данных и базовые методы RTL остаются в исходном образе. После правки соберите [полный EXE](../../recovered/README.md) и проверьте чтение сохранённых размеров, поиск по имени и обработку неизвестного значения. Проверки редактирования и выполнения ожидаются.
+Data tables and base RTL methods remain in the base image. After editing, build the [full EXE](../../recovered/README.md) and test reading saved sizes, lookup by name, and handling unknown values. Edit and runtime checks are pending.

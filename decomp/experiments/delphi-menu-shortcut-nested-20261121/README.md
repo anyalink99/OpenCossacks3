@@ -1,3 +1,3 @@
-# Вложенная обработка сочетаний клавиш в Menus
+# Nested Shortcut Handling in Menus
 
-Вложенная DoClick из TMenu.IsShortCut сохраняет 337 байт исходного EXE. Владение подтверждает вызов из уже принятого родительского метода. MAP и строки исходника устанавливают лексического владельца. Проверка повторяет свежую сборку Delphi 7, полный граф с фреймами Delphi, ABI, привязки и точный replay. Проверки изменения исходника и поведения остаются открытыми.
+Nested `DoClick` inside `TMenu.IsShortCut` preserves 337 bytes of the original EXE. Ownership is confirmed by the call from the already accepted parent method. MAP and source lines establish the lexical owner. Verification replays fresh Delphi 7 compilation, full CFG with Delphi frames, ABI, bindings, and exact replay. Source-edit and behavior checks remain open.

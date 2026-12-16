@@ -1,9 +1,9 @@
-# Закрытие ключа и жизненный цикл Delphi Registry
+# Delphi Registry Key Close and Lifecycle
 
-Из [редактируемого Pascal](../../recovered/pascal-rtl-registry-close/Registry.pas) установлено 123 уникальных байта. `TRegistry.CloseKey` занимает 46 байт внутри исторического индекса. Слоты инициализации и финализации занимают 77 байт вне него.
+Installed 123 unique bytes from [editable Pascal](../../recovered/pascal-rtl-registry-close/Registry.pas): `TRegistry.CloseKey` (46 bytes inside the historical index) plus initialization and finalization slots (77 bytes outside it).
 
-`TRegistry` владеет текущим дескриптором и строкой пути. При отключённом `LazyWrite` метод сбрасывает изменения перед закрытием дескриптора. Затем он очищает дескриптор и путь. Обращения к реестру проходят через `RegFlushKey` и `RegCloseKey` из Advapi32, а Delphi RTL освобождает строку пути. Компилятор ведёт счётчик жизненного цикла модуля и при финализации использует тип `AnsiString` для массива `Values`. Байты самого массива, дескриптора типа и счётчика в этой партии остаются за нативными диапазонами.
+`TRegistry` owns its current handle and path string. When `LazyWrite` is disabled, the method flushes changes before closing the handle, then clears both handle and path. Registry calls go through `RegFlushKey` and `RegCloseKey` in Advapi32, while Delphi RTL frees the path string. The compiler maintains a unit lifecycle counter and uses `AnsiString` RTTI for the `Values` array on finalization. Bytes of the array itself, type descriptor, and counter remain in native ranges in this batch.
 
-[Доказательство](proof.json) фиксирует свежий Delphi MAP, ABI вызовов, замкнутый CFG и точный relocation replay. Структура startup-таблиц и релокации подтверждают владение обоими слотами. Проверка также сопоставляет содержимое двух строк, тип массива и пару операций над счётчиком.
+[Proof](proof.json) pins fresh Delphi MAP, call ABI, closed CFG, and exact relocation replay. Startup table structure and relocations confirm ownership of both slots. Verification also matches contents of both strings, array type, and both operations on the counter.
 
-Для воспроизведения запустите `verify.py` под активным guarded run с [перечнем интервалов](cases.json). Для проверки правки измените политику сброса в отдельной копии, обновите доказательство и [соберите смешанный EXE](../../recovered/README.md). Используйте временный ключ в собственном тестовом процессе и проверьте сброс, закрытие и очистку полей. Сценарии изменения исходника и выполнения в игре ожидаются.
+To reproduce, run `verify.py` under an active guarded run with the [interval list](cases.json). For edit verification, alter the flush policy in a separate copy, update the proof, and [build a mixed EXE](../../recovered/README.md). Use a temporary key in an owned test process to check flush, close, and field clearing. Source editing and in-game execution remain pending.

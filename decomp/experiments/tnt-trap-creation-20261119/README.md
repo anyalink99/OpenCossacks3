@@ -1,7 +1,7 @@
-# Конструктор оконной ловушки TNT
+# TNT Window Trap Constructor
 
-Установлены `TWinControlTrap.Create` и `IsUnicodeCreationControl` на 178 уникальных байтов. Свежий Delphi MAP, полный CFG, relocation и побайтовый replay проверены. Проверка конструктора подтверждает восстановление регистрации исключений Delphi и адреса трёх привязанных оконных процедур. [Границы](forecast.json) · [Доказательства](proof.json)
+`TWinControlTrap.Create` and `IsUnicodeCreationControl` are installed totaling 178 unique bytes. Fresh Delphi MAP, full CFG, relocation, and byte-exact replay are verified. Constructor verification confirms restoring Delphi exception registration and the addresses of the three bound window procedures. [Bounds](forecast.json) · [Proofs](proof.json)
 
-Ловушка выделяет экземпляры оконных процедур и получает уведомление об освобождении контрола. Проверка создаваемого окна использует заимствованную временную ссылку и сверяет существующий дескриптор. Освобождением экземпляров по-прежнему управляет деструктор.
+The trap allocates window-procedure instances and subscribes to control destruction notifications. Checking the control under creation uses a borrowed temporary reference and inspects the existing handle. Freeing the instances remains managed by the destructor.
 
-После редактирования соберите [полный EXE](../../recovered/README.md). Проверьте создание ловушки, освобождение компонента и проверку дескриптора при создании или пересоздании окна. Эти проверки ожидаются.
+After editing, build the [full EXE](../../recovered/README.md). Test trap creation, component destruction, and handle checking during window creation or recreation. These checks remain pending.

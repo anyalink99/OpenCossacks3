@@ -1,18 +1,18 @@
-# Shift+Tab и удаление выделения в SynEdit
+# SynEdit Shift+Tab and Selection Deletion
 
-`DoShiftTabKey` убирает отступ и сохраняет координаты для отмены.
-Вложенный `SetSelectedTextEmpty` сохраняет выделенный текст и записывает
-соответствующий тип удаления. Два полных тела занимают 742 байт, из них
-26 за пределами исторического индекса. Там лежат проверенные хвосты
-Delphi `finally`.
+`DoShiftTabKey` unindents lines and records coordinates for undo.
+The nested `SetSelectedTextEmpty` saves the selected text and records
+the corresponding deletion change type. The two full bodies occupy 742 bytes, of which
+26 lie outside the historical index, containing verified
+Delphi `finally` tails.
 
-Владение обоими телами подтверждено вызовами из `ExecuteCommand` через
-слот 78 VMT `TCustomSynEdit`. Свежий MAP связывает тела с реализациями в
-`pascal-synedit78/upstream/SynEdit.pas`. Полный CFG, адресные поля и байты
-воспроизводятся после компиляции. Учёт `BufferCoord`, `UndoList.AddChange`,
-VMT и вызывающего кода остаётся отдельным. Типы аргументов и границы этих
-вызовов проверяются в составе [proof](proof.json).
+Ownership of both bodies is confirmed by calls from `ExecuteCommand` via
+VMT slot 78 of `TCustomSynEdit`. Fresh MAP links the bodies to implementations in
+`pascal-synedit78/upstream/SynEdit.pas`. Full CFG, address fields, and bytes
+reproduce after compilation. Accounting for `BufferCoord`, `UndoList.AddChange`,
+VMT, and caller code remains separate. Argument types and call boundaries
+are verified in [proof](proof.json).
 
-Из корня репозитория запустите `python decomp/experiments/synedit-shift-tab-and-delete-20261121/verify.py`.
-Стадии проверки редактирования и поведения в игре ещё предстоят. Путь к EXE
-описан в [CONTRIBUTING.md](../../../CONTRIBUTING.md).
+From the repository root, run `python decomp/experiments/synedit-shift-tab-and-delete-20261121/verify.py`.
+Source-edit and in-game behavior verification stages remain pending. The path to the EXE
+is described in [CONTRIBUTING.md](../../../CONTRIBUTING.md).

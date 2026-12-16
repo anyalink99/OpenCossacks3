@@ -1070,7 +1070,7 @@ var
     Check(DecodeUTF7ToUnicode('A+-B+-') = 'A+B+',
       'UTF7.LiteralPlus', 'Literal +- decode failed');
 
-    { 3. Cyrillic UTF-7 ('Козаки 3' = U+041A U+043E U+0437 U+0430 U+043A U+0438 ' 3') }
+    { 3. Cyrillic UTF-7 ('Kozaky 3' = U+041A U+043E U+0437 U+0430 U+043A U+0438 ' 3') }
     Uni := WideChar($041A) + WideChar($043E) + WideChar($0437) +
            WideChar($0430) + WideChar($043A) + WideChar($0438) + ' 3';
     Enc := EncodeUnicodeToUTF7(Uni);
@@ -1121,16 +1121,16 @@ var
     InstallLCLFormCompat(False, True);
     try
       CaptionCyr := WideChar($041A) + WideChar($043E) + WideChar($0437) +
-                    WideChar($0430) + WideChar($043A) + WideChar($0438); // Козаки
+                    WideChar($0430) + WideChar($043A) + WideChar($0438); // Ukrainian 'Kozaky'
       HintCyr    := WideChar($041F) + WideChar($0456) + WideChar($0434) +
                     WideChar($043A) + WideChar($0430) + WideChar($0437) +
-                    WideChar($043A) + WideChar($0430);                   // Підказка
+                    WideChar($043A) + WideChar($0430);                   // Ukrainian 'Pidkazka' (Hint)
       TextCyr    := WideChar($041F) + WideChar($0440) + WideChar($043E) +
                     WideChar($0444) + WideChar($0456) + WideChar($043B) +
-                    WideChar($044C);                                     // Профіль
-      Item1Cyr   := WideChar($0423) + WideChar($043A) + WideChar($0440); // Укр
+                    WideChar($044C);                                     // Ukrainian 'Profil' (Profile)
+      Item1Cyr   := WideChar($0423) + WideChar($043A) + WideChar($0440); // Ukrainian 'Ukr'
       Item2Cyr   := WideChar($041F) + WideChar($0440) + WideChar($0438) +
-                    WideChar($0432) + WideChar($0456) + WideChar($0442); // Привіт
+                    WideChar($0432) + WideChar($0456) + WideChar($0442); // Ukrainian 'Pryvit' (Hello)
 
       CaptionUTF7 := EncodeUnicodeToUTF7(CaptionCyr);
       HintUTF7    := EncodeUnicodeToUTF7(HintCyr);

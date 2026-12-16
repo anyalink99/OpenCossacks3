@@ -1,7 +1,7 @@
-# Форматы файлов и штатные дескрипторы Graphics VCL
+# VCL Graphics File Formats and Stock Handles
 
-Установлены шесть методов на 648 уникальных байт, из них 265 вне исторического индекса. [Границы](forecast.json) · [Доказательства](proof.json)
+Six methods totaling 648 unique bytes are installed, of which 265 are outside the historical index. [Bounds](forecast.json) · [Proof](proof.json)
 
-Партия покрывает формирование фильтров форматов, освобождение записей списка, загрузку изображения из файла и сброс кэша шрифта, пера или кисти. Доказательство сверяет две управляемые строки в TFileFormat, полный ресурс All, загрузчики строк Delphi, перегрузку конструктора TFileStream и результаты GetStockObject.
+The batch covers building format filters, freeing list records, loading an image from file, and resetting font, pen, or brush caches. The proof verifies two managed strings in TFileFormat, the full All resource, Delphi string loaders, the TFileStream constructor overload, and GetStockObject results.
 
-Источники форматов, декодирование файлов и вызовы Win32 сохраняют существующие привязки. После правки соберите [полный EXE](../../recovered/README.md) и проверьте фильтры для одного и нескольких форматов, загрузку файла и обновление canvas после замены параметров рисования. Проверки редактирования и выполнения ожидаются.
+Format sources, file decoding, and Win32 calls retain existing bindings. After editing, build the [full EXE](../../recovered/README.md) and test filters for single and multiple formats, file loading, and canvas updates after replacing drawing parameters. Edit and runtime checks are pending.

@@ -24,7 +24,8 @@ def main():
     diagnostic=json.loads((OUT/'run-1792882845455906300/report.json').read_text())
     observation=diagnostic['runs']['baseline']['guard_observation']
     assert observation['engine_thread']==0 and observation['stage']==0
-    assert 'утилита конфигурации' in observation['window_titles']
+    # Russian "configuration utility" window title in archived diagnostic report.
+    assert '\u0443\u0442\u0438\u043b\u0438\u0442\u0430 \u043a\u043e\u043d\u0444\u0438\u0433\u0443\u0440\u0430\u0446\u0438\u0438' in observation['window_titles']
     assert diagnostic['runs']['baseline']['owned_process_stopped']
     for name in ('run-1792882634090567900','run-1792883069405900900','run-1792883260083014200'):
         report=json.loads((OUT/name/'report.json').read_text())

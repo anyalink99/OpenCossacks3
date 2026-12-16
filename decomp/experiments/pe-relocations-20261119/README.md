@@ -1,36 +1,36 @@
-# Релокации PE в штатном повторе VCL142
+# PE Relocations in Standard VCL142 Replay
 
-Носитель и прогноз те же, что в [разборе подготовки](../carrier-preparation-20261119/README.md). Для EXE и DLL отдельно измерены декодирование каталога, получение таблицы адресов после загрузки и полная загрузка PE до готовности таблицы. Байты заранее прочитаны для этих микрозамеров. Измерение всей команды отдельно включает чтение файлов, проверку хешей и контекста, запуск Python и строгие пробы.
+The carrier and forecast are the same as in the [carrier preparation breakdown](../carrier-preparation-20261119/README.md). For the EXE and DLL separately, we measured directory decoding, building the address table after load, and full PE load until the table is ready. Bytes are pre-read for these microbenchmarks. Full-command timing separately includes file reads, hash and context checks, Python startup, and strict probes.
 
-В прежнем режиме `pefile` создавал объект для каждого поля релокации, после чего `address_link` строил словарь и сортировал его ключи. Новый загрузчик за один проход по упорядоченным страницам HIGHLOW собирает словарь абсолютных адресов и типов. Возрастание адресов проверяется в ходе прохода. Нулевые записи заполнения не попадают в словарь. Один блок исходного EXE заканчивается двумя нулевыми словами. Если потребуется читать сырые блоки, `RetryPE` предоставляет тот же каталог через обычный `pefile`. Другие типы и неподдержанные расположения записей передаются прежнему загрузчику. Импорты, экспорты, исходный SHA256 EXE и квитанция для DLL проверяются прежним путём.
+In the previous mode, `pefile` allocated an object for every relocation entry, after which `address_link` built a dictionary and sorted its keys. The new loader collects the dictionary of absolute addresses and types in a single pass over ordered HIGHLOW pages. Monotonic address order is checked during the pass. Zero padding entries are excluded from the dictionary. One block of the original EXE ends with two zero words. When raw blocks need to be read, `RetryPE` exposes the same directory via standard `pefile`. Other entry types and unsupported layouts fall back to the previous loader. Imports, exports, the reference EXE SHA256, and the DLL receipt are verified through the previous path.
 
-## Методика
+## Methodology
 
-Для микрозамеров каждый образ загружается пять раз каждым способом, порядок чередуется. Для полной CLI используются семь пар отдельных процессов на семейство №26 (`InitToolMenuHooks`, 53 байта) и семь пар на №26 вместе с №39 (`ToolMenuGetMsgHook`, всего 777 байт). Загружается либо прежний код `recovery_prebind.py` из коммита `75538d13`, либо текущий. Исходные входы, проверки, механизм запуска и измерения совпадают. Хеш каждого возвращённого proof сравнивается с архивным.
+For microbenchmarks, each image is loaded five times per method in alternating order. For full CLI timing, seven pairs of separate processes are run on family #26 (`InitToolMenuHooks`, 53 bytes) and seven pairs on #26 plus #39 (`ToolMenuGetMsgHook`, 777 bytes total). Either the old `recovery_prebind.py` code from commit `75538d13` or the current code is loaded. Inputs, checks, launch mechanism, and measurements are identical. Each returned proof hash is compared against the archived value.
 
-Сверяются весь словарь VA → тип, отсортированный список VA для поиска по диапазону, затем границы страниц и все сырые записи, доступные через обычный интерфейс. Для каждого из двух образов в памяти проверяются три изменения: неверная длина блока, другой адрес, другой тип. Валидное по формату изменение адреса или типа должно изменить результат точно так же, как у эталонного декодера. Подмена под исходной контрольной суммой или квитанцией должна отклоняться. Для теста с DLL используется копия носителя, в тестовой квитанции изменён только путь копии. Исходный носитель остаётся доступен другим участникам.
+We compare the entire VA → type dictionary, the sorted VA list for range queries, page boundaries, and all raw entries exposed through the standard interface. For each of the two images in memory, three mutations are tested: invalid block length, altered address, and altered type. A format-valid address or type mutation must alter the result identically to the reference decoder. Substitution under the original checksum or receipt must be rejected. The DLL test uses a copy of the carrier, changing only the copy path in the test receipt. The original carrier remains available to other participants.
 
-## Результаты
+## Results
 
-| Образ | Декодирование, мс до → после | От загрузки PE до готовой таблицы, мс | Страниц | Проверенных значимых адресов и типов |
+| Image | Decoding, ms before → after | PE load to ready table, ms | Pages | Verified significant addresses and types |
 |---|---:|---:|---:|---:|
-| cossacks.exe | 646,18 → 24,38 | 670,95 → 37,05 | 1 170 | 118 840 |
-| VCLProbe142.dll | 92,30 → 5,68 | 102,06 → 10,36 | 197 | 28 849 |
+| cossacks.exe | 646.18 → 24.38 | 670.95 → 37.05 | 1,170 | 118,840 |
+| VCLProbe142.dll | 92.30 → 5.68 | 102.06 → 10.36 | 197 | 28,849 |
 
-Это медианы пяти замеров. Раньше после загрузки PE построение таблицы занимало ещё 13,53 мс и 2,99 мс соответственно. Теперь при первом обращении таблица уже готова. Штатный интерфейс вернул исходные сырые блоки вместе с их заполнением: 119 417 записей EXE и 28 948 DLL.
+These are medians of five runs. Previously, building the table after PE load took an additional 13.53 ms and 2.99 ms respectively. Now the table is ready on first access. The standard interface returned the original raw blocks including padding: 119,417 EXE entries and 28,948 DLL entries.
 
-| Семейств | Команда, с до → после | Подготовка, с | Первая приёмка, с | Последняя, с | Байт/ч архивного повтора |
+| Families | Command, s before → after | Preparation, s | First acceptance, s | Last acceptance, s | Archived replay bytes/h |
 |---|---:|---:|---:|---:|---:|
-| №26 | 2,610 → 1,899 | 2,049 → 1,458 | 2,394 → 1,819 | 2,394 → 1,819 | 73 114 → 100 484 |
-| №26 и №39 | 2,883 → 2,143 | 2,023 → 1,437 | 2,627 → 2,018 | 2,681 → 2,062 | 970 159 → 1 305 359 |
+| #26 | 2.610 → 1.899 | 2.049 → 1.458 | 2.394 → 1.819 | 2.394 → 1.819 | 73,114 → 100,484 |
+| #26 and #39 | 2.883 → 2.143 | 2.023 → 1.437 | 2.627 → 2.018 | 2.681 → 2.062 | 970,159 → 1,305,359 |
 
-Полная команда ускорилась во всех семи парных сравнениях каждого сценария. Медиана снизилась на 27,2% с одним семейством и на 25,7% с двумя. Строгих проб осталось одна и две соответственно. Этот результат относится к повтору на сохранённом носителе.
+The full command sped up in all seven paired comparisons of both scenarios. The median dropped by 27.2% with one family and by 25.7% with two. Strict probe counts remained one and two respectively. This result applies to replay on a saved carrier.
 
-Совпали все 147 689 значимых пар VA/тип и оба упорядоченных списка адресов. Недопустимый размер блока отклонён при разборе. Варианты с допустимыми по формату изменениями адреса и типа дали отличия от исходного словаря и точное совпадение с эталоном для изменённых данных. При подстановке под исходные хеши все шесть изменений получили отказ: EXE — `Reference binary changed`, DLL — `Changed DLL/MAP/DCU`. В очереди из 49 тел совпали все 38 архивных хешей proofs (3 793 байта). Девять тел ждут привязок, два исключены предварительной проверкой.
+All 147,689 significant VA/type pairs and both sorted address lists matched. The invalid block size was rejected during parsing. Format-valid address and type mutations differed from the original dictionary and matched the reference decoder on the mutated data. When substituted under the original hashes, all six mutations were rejected: EXE with `Reference binary changed`, DLL with `Changed DLL/MAP/DCU`. In the 49-body queue, all 38 archived proof hashes (3,793 bytes) matched. Nine bodies await bindings and two are excluded by pre-check.
 
-Следующий измеренный кандидат — чтение и разбор `project.json` (133 286 600 байт). Отдельный замер нового загрузчика дал 0,452 с; для `native_ranges.json` (12 440 426 байт) — 0,126 с. Это по одному наблюдению, включая чтение и декодирование текста. Следующая серия должна проверить, достаточно ли получать и проверять используемые параметры Pascal из версионированного манифеста, включая случай изменённого локального `project.json`.
+The next measured candidate is reading and parsing `project.json` (133,286,600 bytes). A single measurement of the new loader took 0.452 s; for `native_ranges.json` (12,440,426 bytes), 0.126 s. These are single observations including file read and text decoding. The next series should test whether fetching and checking the used Pascal parameters from a versioned manifest suffices, including the case of a modified local `project.json`.
 
-## Воспроизведение
+## Reproduction
 
 ```powershell
 & ./.local/recovery-venv/Scripts/python.exe decomp/experiments/pe-relocations-20261119/measure.py
@@ -38,4 +38,4 @@
 & ./.local/recovery-venv/Scripts/python.exe tools/test_recovery_queue.py
 ```
 
-Все повторы, SHA256 сериализаций VA/тип, результаты отрицательных контролей и итоги очереди — в [results.json](results.json).
+All repeats, SHA256 hashes of VA/type serializations, negative control outcomes, and queue results are in [results.json](results.json).

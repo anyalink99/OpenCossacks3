@@ -1,70 +1,70 @@
-# Новое покрытие Pascal, 25 октября 2026
+# New Pascal Coverage, 25 October 2026
 
-По отдельному поручению пользователя три агента GPT‑6.1 Sol (reasoning high)
-восстановили **70 новых полных тел / 4 135 уникальных индексированных байт**.
-Все семь слоёв включены в `recovered/project.json`; перенос прежнего кода,
-native helper declarations, DCU и отклонённые кандидаты не дают прироста.
+Under a separate user assignment, three GPT-6.1 Sol (reasoning high) agents
+recovered **70 new full bodies / 4,135 unique indexed bytes**.
+All seven layers are included in `recovered/project.json`; moving existing code,
+native helper declarations, DCUs, and rejected candidates add no coverage credit.
 
-| Метрика | До | После |
+| Metric | Before | After |
 | --- | ---: | ---: |
-| Уникальные доказанные Pascal-тела | 936 | 1 006 |
-| Байты внутри фиксированного индекса | 44 982 | 49 117 |
-| Покрытие индексированных байтов | 1,500771705% | 1,638731134% |
-| Pascal-тела в основной сборке | 854 | 924 |
-| Индексированные байты основной сборки | 40 134 | 44 269 |
-| Доказанные байты вне индекса, отдельно | 694 | 694 |
+| Unique proven Pascal bodies | 936 | 1,006 |
+| Bytes inside the pinned index | 44,982 | 49,117 |
+| Indexed byte coverage | 1.500771705% | 1.638731134% |
+| Pascal bodies in the main build | 854 | 924 |
+| Indexed bytes in the main build | 40,134 | 44,269 |
+| Proven unindexed bytes, separately | 694 | 694 |
 
-Знаменатель неизменен: 2 997 258 байт / 22 368 входов **неполного** индекса.
-82 прежних экспериментальных тела / 4 848 байт остаются вне production и
-учитываются один раз. Новые источники не меняют прежние frozen reports.
-[Новый расчёт с VA/интервалами](coverage-final.json),
-[общий accepted ledger](../../../recovery/accepted.json).
+The denominator is unchanged: 2,997,258 bytes / 22,368 entries of the **incomplete** index.
+82 prior experimental bodies / 4,848 bytes remain outside production and
+are counted once. New sources do not alter existing frozen reports.
+[New calculation with VAs/intervals](coverage-final.json),
+[shared accepted ledger](../../../recovery/accepted.json).
 
-| Принятый объём | Тел | Новых байт | Delphi fixture checks |
+| Accepted scope | Bodies | New bytes | Delphi fixture checks |
 | --- | ---: | ---: | ---: |
-| [Векторы и матрицы](../coverage-math-20261025/README.md) | 13 | 1 232 | 663 |
-| [Полигон и преобразования](../coverage-math-20261025/batch02/README.md) | 6 | 563 | 607 |
-| [Вращение вокруг оси](../coverage-math-20261025/batch03/README.md) | 2 | 326 | 2 527 |
-| [Контейнер объектов](../coverage-data-20261025/README.md) | 24 | 1 027 | 54 789 |
-| [UTF-16 поиск и копирование](../../recovered/pascal-coverage-data/text/README.md) | 2 | 130 | 33 850 |
-| [Координаты сцены](../coverage-scene-20261025/README.md) | 19 | 559 | 18 |
-| [Объекты сцены](../coverage-scene-20261025/objects/README.md) | 4 | 298 | 9 |
-| **Всего** | **70** | **4 135** | **92 463** |
+| [Vectors and matrices](../coverage-math-20261025/README.md) | 13 | 1,232 | 663 |
+| [Polygon and transforms](../coverage-math-20261025/batch02/README.md) | 6 | 563 | 607 |
+| [Axis rotation](../coverage-math-20261025/batch03/README.md) | 2 | 326 | 2,527 |
+| [Object container](../coverage-data-20261025/README.md) | 24 | 1,027 | 54,789 |
+| [UTF-16 search and copy](../../recovered/pascal-coverage-data/text/README.md) | 2 | 130 | 33,850 |
+| [Scene coordinates](../coverage-scene-20261025/README.md) | 19 | 559 | 18 |
+| [Scene objects](../coverage-scene-20261025/objects/README.md) | 4 | 298 | 9 |
+| **Total** | **70** | **4,135** | **92,463** |
 
-Архивы содержат полный Pascal, compiler DLL/MAP/log, независимые native chunks,
-CFG и строгие proofs. Каждый fresh verifier компилирует заново и проверяет
-сохранённые хеши. Общий publish требует свежую полную смешанную сборку,
-проверку accepted ledger и все семь verifiers на одном committed HEAD.
-Ожидаемый SHA-256 полного baseline EXE:
+Archives contain full Pascal, compiler DLL/MAP/log, independent native chunks,
+CFGs, and strict proofs. Each fresh verifier recompiles and checks
+saved hashes. Combined publish requires a fresh full mixed build,
+accepted ledger verification, and all seven verifiers on a single committed HEAD.
+Expected SHA-256 of the full baseline EXE:
 `1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040`.
 
-## Что теперь можно редактировать и что не доказано
+## What Is Now Editable and What Is Not Proven
 
-Рабочие источники находятся в `recovered/pascal-coverage-math`,
-`recovered/pascal-coverage-data` и `recovered/pascal-coverage-scene`.
-Связанные руководства описывают API, borrowed views, владение памятью,
-граничные условия и оставшиеся native helpers. В частности, обновление dirty
-флагов сцены обязано обходить детей даже при уже отмеченном родителе.
+Working sources live in `recovered/pascal-coverage-math`,
+`recovered/pascal-coverage-data`, and `recovered/pascal-coverage-scene`.
+Accompanying guides document APIs, borrowed views, memory ownership,
+edge conditions, and remaining native helpers. In particular, scene dirty-flag
+propagation must traverse children even when the parent is already marked dirty.
 
-Это восстановленные и интегрированные части модулей с CPU-фикстурами.
-Новые полезные правки полного EXE в движке в этом проходе не проверялись.
-Фикстуры с подставленными математическими helpers не доказывают их native
-реализацию; placeholders не устанавливаются. Игра и installed assets не
-запускались и не изменялись. Полнота камеры и всей игры не заявляется.
+These are recovered and integrated module slices with CPU fixtures.
+New useful edits to the full EXE inside the engine were not tested in this pass.
+Fixtures using substituted math helpers do not prove their native
+implementations; placeholders are not installed. The game and installed assets were
+neither launched nor modified. Completeness of the camera or the full game is not claimed.
 
-## Квота и остановка
+## Quota and Halt
 
-[Начальный снимок](usage-before.json): использовано 8%, осталось 92%.
-[Снимок перед общей проверкой](usage-handoff.json): 12% / 88%.
-На 12% новые кандидаты остановлены; запас оставлен для validate/publish.
-Пользовательский предел — не менее 85% остатка. Это целочисленный счётчик
-всего аккаунта, включая координатора; он не измеряет отдельно расход Sol.
-Сброс той же недельной квоты: около Unix `1793383168` (наблюдалось ±1 с).
-Результат одного небольшого прохода нельзя линейно переносить на весь EXE.
+[Initial snapshot](usage-before.json): 8% used, 92% remaining.
+[Pre-validation snapshot](usage-handoff.json): 12% / 88%.
+At 12%, new candidate work stopped, reserving headroom for validate/publish.
+User floor is at least 85% remaining. This is an integer account-wide counter
+including the coordinator; it does not isolate Sol spend.
+Weekly quota reset: around Unix `1793383168` (±1 s observed).
+Yield from a single small pass cannot be extrapolated linearly to the whole EXE.
 
-## Повторная проверка
+## Re-verification
 
-После setup, sync и регистрации собственного maintenance claim:
+After setup, sync, and registering your own maintenance claim:
 
 ```powershell
 python tools/recovery.py validate --claim CLAIM_UUID `
@@ -77,6 +77,6 @@ python tools/recovery.py validate --claim CLAIM_UUID `
   --proof-script decomp/experiments/coverage-scene-20261025/objects/verify.py
 ```
 
-Validation receipt локален и привязан к точному HEAD/base. Guarded publish
-публикует только этот проверенный HEAD. Общая регистрация защищает участников
-в пределах протокола; принятые VA/интервалы нельзя восстанавливать повторно.
+The validation receipt is local and bound to the exact HEAD/base. Guarded publish
+publishes only that verified HEAD. Shared registration protects contributors
+within protocol bounds; accepted VAs/intervals must not be recovered again.

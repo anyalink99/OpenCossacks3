@@ -1,75 +1,81 @@
-# Смешанная сборка всей игры
+# Full-Game Mixed Build
 
-**Исторический baseline:** числа и команды этого документа описывают
-предыдущую контрольную точку `decomp/mixed/`, а не текущий снимок.
-Актуальная сборка: [../recovered/README.md](../recovered/README.md),
-`python decomp/decomp.py mixed build --project recovered` из корня репозитория.
-Дальнейший конвейер: [batch-automation.md](batch-automation.md);
-общая [карта проекта](../../PROJECT_LAYOUT.md).
+**Historical baseline:** the numbers and commands in this document describe the
+previous `decomp/mixed/` checkpoint, not the current snapshot.
+Current build: [../recovered/README.md](../recovered/README.md),
+`python decomp/decomp.py mixed build --project recovered` from the repository root.
+Further pipeline: [batch-automation.md](batch-automation.md);
+overall [project layout](../../PROJECT_LAYOUT.md).
 
-Это отдельный путь к **собираемому EXE**, а не заявление о восстановлении
-всех Delphi-исходников. Поштучное именование функций для него не требуется.
-Обычный `decomp.py build` остаётся частичным matching-workbench; смешанная
-игра собирается только через `decomp.py mixed build`.
+This is a separate path to a **buildable EXE**, not a claim that all Delphi sources are
+recovered. Naming functions one by one is not required for it. Plain `decomp.py build`
+remains the partial matching workbench; the mixed game is built only via
+`decomp.py mixed build`.
 
-## Проверенный результат
+## Verified Result
 
-Экспортировано 993 807 различных инструкций из индексированных диапазонов.
-NASM пересобрал 986 272 инструкции / 2 982 862 байта. Ещё 14 396 байт
-индексированных инструкций сохраняются в исходнике через явно отмеченные
-`db`: точное кодирование NASM для них не принято. Эти байты не засчитываются
-как восстановленные инструкции.
+993,807 distinct instructions were exported from indexed ranges.
+NASM reassembled 986,272 instructions / 2,982,862 bytes. Another 14,396 bytes of
+indexed instructions are preserved in source via explicitly marked `db` directives:
+exact NASM encoding was not accepted for them. Those bytes are not counted as recovered
+instructions.
 
-В executable-секциях остаётся 2 330 470 неиндексированных байт, включая
-встроенные данные и неизвестный код. Разделить эти категории точно пока
-нельзя; весь остаток, в том числе `.bind`, учитывается как opaque.
-Ещё 440 320 байт относятся к остальной структуре PE.
+In executable sections, 2,330,470 non-indexed bytes remain, including embedded data and
+unknown code. These categories cannot yet be separated precisely; the entire remainder,
+including `.bind`, is accounted for as opaque. Another 440,320 bytes belong to the rest
+of the PE structure.
 
-Контрольная сборка всего файла: **5 768 048 байт**,
+Reference build of the entire file: **5,768,048 bytes**,
 SHA-256 `1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040`.
-Это буквально тот же EXE, включая заголовки, секции, resources, relocations,
-TLS, импорты и стартовую обёртку. Копирование исходного EXE не является шагом
-сборки: его байты нужны только при экспорте проекта.
+This is literally the same EXE, including headers, sections, resources, relocations,
+TLS, imports, and the startup wrapper. Copying the original EXE is not a build step:
+its bytes are needed only when exporting the project.
 
-## Секция `.bind`: SteamStub
+## The `.bind` Section: SteamStub
 
-Последняя секция эталона, `.bind` (VA `0x96C000`, 146 800 байт), — обёртка SteamStub, DRM Valve. Её накладывает
-инструмент Steamworks при публикации в Steam, уже после сборки Delphi; в исходниках игры её нет. Признаки,
-установленные 27 ноября 2026 по устройству файла, без расшифровки и запуска содержимого:
+The final section of the reference binary, `.bind` (VA `0x96C000`, 146,800 bytes), is
+the SteamStub wrapper (Valve DRM). It is applied by Steamworks tooling upon Steam
+publication, after the Delphi build; it does not exist in the game's source code.
+Characteristics established on November 27, 2026 from the file structure without
+decrypting or executing its contents:
 
-- точка входа PE (`0x96C310`) лежит в `.bind`, а не в CODE. Заглушка сохраняет регистры, вызывает основную процедуру
-  `0x96C3A0` (9 929 байт, скомпилированный MSVC код без импортов: API ищутся во время выполнения, адреса
-  замаскированы) и через `ret` передаёт управление программе Delphi `0x8F1A08` (тот же вход использует
-  [диагностика без Steam](../diagnostics/native/RUNTIME.md));
-- 135 680 байт с `0x96EB70` — блок с высокой энтропией, без строк в открытом виде (зашифрованные данные заглушки);
-- секции CODE, DATA, `.idata`, `.reloc`, `.rsrc` и остальные не зашифрованы и не изменены: восстановленный Pascal
-  совпадает с ними побайтово.
+- the PE entry point (`0x96C310`) resides in `.bind`, not in CODE. The stub saves
+  registers, calls the main routine `0x96C3A0` (9,929 bytes, MSVC-compiled code with no
+  imports: APIs are resolved at runtime and addresses are obfuscated), and via `ret`
+  transfers control to the Delphi program at `0x8F1A08` (the same entry is used by
+  [Steam-free diagnostics](../diagnostics/native/RUNTIME.md));
+- 135,680 bytes starting at `0x96EB70` form a high-entropy block with no plaintext
+  strings (encrypted stub data);
+- CODE, DATA, `.idata`, `.reloc`, `.rsrc`, and all other sections are unencrypted and
+  unmodified: recovered Pascal matches them byte-for-byte.
 
-Следствия. `.bind` — сторонний компонент, а не код игры: из Pascal её не получить, агенты и поиск процедур на неё не
-направляются, в смешанной сборке она остаётся opaque без зачёта. Знаменатель метрики (весь файл) не меняется,
-поэтому потолок покрытия исходниками около 97,45%. Расшифровка или удаление обёртки — обход технической защиты и не
-входят в проект. Функции Steam внутри игры (`steamwrap.dll`, `steamapp.dll` через `LoadLibrary`) — обычный игровой
-код и восстанавливаются как остальной.
+Implications: `.bind` is a third-party wrapper, not game code. It cannot be produced
+from Pascal, agents and routine discovery are not directed at it, and in the mixed
+build it stays opaque with no source credit. The metric denominator (the entire file)
+does not change, so the source-coverage ceiling is around 97.45%. Decrypting or
+removing the wrapper constitutes circumventing technical protection and is outside the
+project. Steam features inside the game (`steamwrap.dll`, `steamapp.dll` via
+`LoadLibrary`) are ordinary game code and are recovered like everything else.
 
-Второй слой подключает **58 функций / 2317 байт из Pascal**: они заново
-компилируются DCC32 при каждой смешанной сборке и подставляются в свои
-оригинальные адреса. Допущены только буквально совпавшие функции с замкнутым
-CFG, без внешних адресных зависимостей и PE relocations. Остальные 106
-кандидатов отложены; неоднозначные адреса не исправляются догадками.
-Показатели ASM и Pascal пересекаются: отчёт итоговой сборки вычитает заменённые
-байты из ASM-слоя, а не складывает их повторно.
+The second layer integrates **58 functions / 2,317 bytes from Pascal**: they are
+recompiled from scratch by DCC32 on every mixed build and patched into their original
+addresses. Only literally matching functions with a closed CFG, no external address
+dependencies, and no PE relocations were admitted. The remaining 106 candidates were
+deferred; ambiguous addresses are never fixed by guessing. ASM and Pascal metrics
+overlap: the final build report subtracts replaced bytes from the ASM layer rather than
+double-counting them.
 
-Доказано совпадение полного файла и реальное изменение EXE через редактирование
-исходника на синтетическом PE. Дополнительно в настоящем смешанном проекте
-`TOSWCollectionItem.UniqueItem` изменён с `False` на `True`: после новой
-компиляции в полном EXE изменились ровно два байта по VA `004C461C` и `004C461D`.
-Исходник восстановлен; baseline снова совпал целиком. Тестовый EXE не запускался
-и не предназначен для игры. **Игровой сеанс, карта и реплей в этом этапе
-не запускались.** `runtime_tested` остаётся `false`.
+Full-file matching and real EXE modification via source editing were demonstrated on a
+synthetic PE. Additionally, in the real mixed project, `TOSWCollectionItem.UniqueItem`
+was changed from `False` to `True`: after fresh compilation, exactly two bytes changed
+in the full EXE at VA `004C461C` and `004C461D`. The source was restored and the
+baseline matched byte-for-byte again. The test EXE was not executed and is not intended
+for gameplay. **No game session, map, or replay was run in this phase.** `runtime_tested`
+remains `false`.
 
-## Команды
+## Commands
 
-Из каталога `decomp` (из корня репозитория: `python decomp/decomp.py ...`):
+From the `decomp` directory (from the repo root: `python decomp/decomp.py ...`):
 
 ```powershell
 python decomp.py mixed setup
@@ -79,87 +85,86 @@ python decomp.py mixed build
 python -m unittest discover -s toolchain/c3 -p test_fixed_image.py -v
 ```
 
-`setup` скачивает только portable NASM 3.01 с официального сайта, проверяет
-закреплённый SHA-256 архива и извлекает два инструмента и LICENSE в `.local`.
-Это SHA закреплённого скачанного артефакта, не цифровая подпись поставщика.
-Можно передать свой `--nasm PATH` или задать `C3_NASM`.
+`setup` downloads only portable NASM 3.01 from the official site, checks the pinned
+archive SHA-256, and extracts two binaries and LICENSE into `.local`. That is a pinned
+download SHA, not a vendor digital signature. You may pass a custom `--nasm PATH` or set
+`C3_NASM`.
 
-Для `pascal` требуется ранее созданный matching-workbench в
-`.local/build/project` и `.local/match/session.json`, а также лицензированные
-DCC32 и DCU в `.local/toolchains`. Источник кандидатов — существующая
-реконструкция; каждый допускаемый байт повторно проверяется после новой
-компиляции скопированного проекта. Главный блок workbench, заглушки и его
-RTL не устанавливаются в игру.
+`pascal` requires an existing matching workbench in `.local/build/project` and
+`.local/match/session.json`, plus licensed DCC32 and DCUs in `.local/toolchains`.
+Candidates come from the existing reconstruction; every admitted byte is re-verified
+after fresh compilation of the copied project. The workbench main block, stubs, and its
+RTL are never installed into the game.
 
-По умолчанию проект находится в `.local/mixed-asm`, результат —
-`.local/mixed-asm/build/cossacks.exe`. Все относительные аргументы через
-`decomp.py` разрешаются относительно каталога `decomp`, не каталога shell.
-Повторный `export` в непустой каталог запрещён, чтобы не потерять правки.
-Для нового экспорта используйте `--project .local/mixed-new`.
+By default the project lives in `.local/mixed-asm` and the output is
+`.local/mixed-asm/build/cossacks.exe`. All relative arguments passed to `decomp.py`
+resolve relative to `decomp`, not the shell working directory. Re-running `export` into
+a non-empty directory is forbidden to avoid losing edits. For a fresh export, use
+`--project .local/mixed-new`.
 
-## Из чего собирается EXE
+## What the EXE Is Built From
 
-- `project.json`: адресная раскладка, размеры, хеши, покрытия, явные fallback.
-- `asm/*.asm`: 83 адресных блока с командами и VA-комментариями.
-- `opaque.bin`: заголовки, данные и неизвестные участки. Все индексированные
-  инструкции в нём **обнулены**, включая fallback-инструкции: скрытой второй
-  копии пересобираемого кода там нет.
-- `pascal/*.pas`, `.dpr`, `.inc`: снимок сгенерированного workbench, если
-  подключён Pascal-слой. DCC32 и библиотеки закреплены хешами.
-- `build/report.json`: фактический SHA результата, byte-exact, покрытия и
-  отметка, что игрового runtime-теста ещё не было.
+- `project.json`: address layout, sizes, hashes, coverage, explicit fallbacks.
+- `asm/*.asm`: 83 address blocks with instructions and VA comments.
+- `opaque.bin`: headers, data, and unknown regions. All indexed instructions inside it
+  are **zeroed out**, including fallback instructions: there is no hidden second copy
+  of reassembled code there.
+- `pascal/*.pas`, `.dpr`, `.inc`: snapshot of the generated workbench when the Pascal
+  layer is attached. DCC32 and libraries are hash-pinned.
+- `build/report.json`: actual output SHA, byte-exact status, coverage metrics, and a
+  flag noting that no runtime game test has been run yet.
 
-При сборке NASM порождает байты из исходников, opaque-участки вставляются на
-закреплённые позиции, затем накладываются повторно скомпилированные Pascal-тела.
-Сборка **не читает оригинальный EXE, Ghidra-базу или native index**. Нужны
-экспортированный проект, NASM и, для Pascal-слоя, лицензированный компилятор/DCU.
+During a build, NASM generates bytes from source, opaque regions are placed at their
+pinned positions, and freshly compiled Pascal bodies are overlaid on top. The build
+**does not read the original EXE, Ghidra database, or native index**. Only the exported
+project, NASM, and (for the Pascal layer) the licensed compiler/DCUs are needed.
 
-`c3rr` — assembler-макрос для выбора оригинального направления ModRM:
-opcode задан явно, ModRM вычисляется из имён регистров. Это не полный `db`
-оригинальной инструкции. Например, NASM обычно меняет `8B EC` на эквивалентный
-`89 E5`; макрос позволяет получить исходное кодирование из операндов.
+`c3rr` is an assembler macro for selecting the original ModRM direction: the opcode is
+given explicitly and ModRM is computed from register names. It is not a raw `db` of the
+original instruction. For example, NASM normally encodes `8B EC` as the equivalent
+`89 E5`; the macro produces the original encoding from operands.
 
-## Правки и ограничения
+## Edits and Limitations
 
-Найти инструкцию можно по `VA=004CC5C8` в `asm`. После намеренной правки:
+You can locate an instruction by `VA=004CC5C8` in `asm`. After an intentional edit:
 
 ```powershell
 python decomp.py mixed build --allow-changes --output .local/mixed-asm/build/cossacks.modified.exe
 ```
 
-Без этого флага изменённые исходники или несовпавший SHA блокируют выпуск EXE.
-Даже с флагом запрещены изменения opaque-файла и выход за фиксированные
-адресные слоты. Pascal-код с новыми непроверенными внешними ссылками тоже
-отклоняется. Отчёт изменённой сборки не утверждает функциональную эквивалентность.
+Without this flag, modified sources or a mismatched SHA block EXE emission. Even with
+the flag, modifying the opaque file or exceeding fixed address slots is forbidden.
+Pascal code with new unverified external references is also rejected. The report of a
+modified build does not claim functional equivalence.
 
-Это не обычная свободная линковка: увеличивать функцию, переносить глобальные
-данные или добавлять зависимости без отдельного механизма relocations нельзя.
-Нужны следующие слои: проверенная подстановка адресно-зависимых Pascal-тел,
-вынесенные реализации с переходниками, дифференциальные прогоны реплеев,
-расширение индексированного кода. Эти ограничения нельзя обходить подменой
-opaque или выдавать ASM-покрытие за процент восстановления Pascal.
+This is not ordinary free linking: growing a function, moving global data, or adding
+dependencies without a dedicated relocation mechanism is not possible. Subsequent
+layers are required: verified substitution of address-dependent Pascal bodies,
+out-of-line implementations with trampolines, differential replay runs, and expanding
+indexed code. These limits must not be bypassed by patching opaque data or presenting
+ASM coverage as Pascal recovery progress.
 
-## Снимок в закрытом GitHub-репозитории
+## Snapshot in the Private GitHub Repository
 
-По явному указанию владельца в Git включён `decomp/mixed/`: исходники ASM/Pascal,
-opaque-материал, контрольный EXE, отчёты, NASM с LICENSE, DCC32/support DLL и
-закреплённые DCU. Приватность репозитория проверена перед push. Это закрытый
-рабочий снимок, не разрешение на публичное распространение и не лицензия Delphi.
-Пользователю сборки нужны соответствующие права на игру и компилятор.
+By explicit owner directive, `decomp/mixed/` is checked into Git: ASM/Pascal sources,
+opaque material, reference EXE, reports, NASM with LICENSE, DCC32/support DLLs, and
+pinned DCUs. Repository privacy was verified before pushing. This is a private working
+snapshot, not permission for public redistribution and not a Delphi license. Anyone
+using the build needs appropriate rights to the game and compiler.
 
-Из корня репозитория готовый снимок собирается так:
+From the repository root, the snapshot builds with:
 
 ```powershell
 python -m pip install -r decomp/requirements.txt
 python decomp/decomp.py mixed build --project mixed
 ```
 
-Никакие `.local`-каталоги, установленная игра, Ghidra или внешний Delphi для
-сборки этого снимка не требуются. У снимка относительные пути инструментов.
-Точка входа инструментария остаётся в `decomp`, относительный `--project mixed`
-обозначает именно `decomp/mixed`.
+No `.local` directories, installed game, Ghidra, or external Delphi installation are
+required to build this snapshot. The snapshot uses relative tool paths. The toolchain
+entry point stays in `decomp`, so relative `--project mixed` refers specifically to
+`decomp/mixed`.
 
-`mixed publish` формирует такой снимок из проверенной локальной сборки, включая
-зависимости. Непустое назначение не перезаписывает; кэши, DCU скомпилированного
-workbench и временные неудачные экспорты не публикуются. Снимок от изменённого
-не-byte-exact baseline отклоняется.
+`mixed publish` creates such a snapshot from a verified local build, including
+dependencies. It never overwrites a non-empty destination; caches, compiled workbench
+DCUs, and failed temporary exports are not published. Snapshots from modified,
+non-byte-exact baselines are rejected.

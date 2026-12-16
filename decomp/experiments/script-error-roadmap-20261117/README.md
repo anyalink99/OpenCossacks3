@@ -1,373 +1,370 @@
-# Дорожная карта диагностики ошибок скриптов и движка
+# Script and Engine Error Diagnostics Roadmap
 
-Дата: 16 ноября 2026. База планирования: локальный `main`,
+Date: November 16, 2026. Planning baseline: local `main`,
 `892ef0d79b6e4aad2c7d9f282712d2004270ad67`.
-Ветка плана: `work/FG/script-error-diagnostics-roadmap`.
+Plan branch: `work/FG/script-error-diagnostics-roadmap`.
 
-Цель — диагностическая сборка Cossacks 3 для конечного пользователя, которая
-при ошибке сохраняет место исполнения в исходном скрипте: файл, строку,
-по возможности колонку, текст и цепочку вызовов. Второй приоритет — аналогичная
-привязка к восстановленным `.pas`, включая последующую расшифровку сохранённых
-отчётов по новым доказанным соответствиям для той же версии машинного кода.
+Goal: an end-user diagnostic build of Cossacks 3 that preserves the source
+script execution site on error—file, line, column where possible, text, and
+call stack. Secondary priority: analogous mapping to recovered `.pas` sources,
+including later re-symbolization of saved reports as new proven mappings land
+for the same machine-code build.
 
-Ошибки из `.local/error-samples.txt` служат примерами формата сообщений.
-Разбор конкретных падений и исправление их причин не являются целью этапа.
-Для начала разработки реальные пользовательские дампы не требуются.
+Errors in `.local/error-samples.txt` serve as message-format examples.
+Debugging specific crashes or fixing their root causes is out of scope for this
+stage, and real user dumps are not required to begin implementation.
 
-Пакеты реализации ниже изначально имеют статус **planned**. По последующему
-поручению добавлена [общая координация диагностики](../../../docs/DIAGNOSTICS_COORDINATION.md):
-актуальные владельцы, claims, зависимости и сдачи читаются через
-`tools/diagnostics_workflow.py status`, а не из статической таблицы плана.
-Сам план не запускает агентов, игру, DLL или runtime fixtures и не разрешает
-публикацию продукта. Последующим поручением 17 ноября пользователь разрешил
-runtime в owned snapshot ванильной игры и потребовал исключить Steam.
+Work packages below initially carry status **planned**. Under a subsequent
+directive, [shared diagnostics coordination](../../../docs/DIAGNOSTICS_COORDINATION.md)
+was added: active owners, claims, dependencies, and handoffs are read via
+`tools/diagnostics_workflow.py status`, not from the static plan table.
+The plan itself launches no agents, game, DLLs, or runtime fixtures and does not
+authorize product release. Under a follow-up directive on November 17, the user
+authorized runtime execution in an owned vanilla snapshot and required excluding Steam.
 
-Актуальное продолжение: [runtime без Steam](../../diagnostics/native/RUNTIME.md)
-и [передача на другой ПК](../../diagnostics/CONTINUE.md). В 300-секундном тесте
-окно появилось через 142 секунды, 42 компиляции завершились; Steam DLL не загружены.
-Настоящий fault → файл/строка ещё pending. Ghidra для ближайшего runtime-этапа
-не нужна; сокращение накладных расходов диагностики входит в дальнейшую работу.
+Current continuation: [runtime without Steam](../../diagnostics/native/RUNTIME.md)
+and [handoff to another PC](../../diagnostics/CONTINUE.md). In a 300-second test,
+the window appeared after 142 seconds and 42 compilations completed; no Steam
+DLLs loaded. Live fault → file/line remains pending. Ghidra is not needed for
+the immediate runtime stage; reducing diagnostic overhead belongs to follow-up work.
 
-Предыдущий static checkpoint 17 ноября: [собран EXE/DLL-кандидат](../../diagnostics/native/README.md)
-с 41 native hook, VEH, двоичным журналом и его преобразованием в G0/D. На synthetic
-журнале получены script file/line/token с точностью anchor; для 26 принятых Pascal-тел
-добавлены 122 диапазона строк D7 MAP после свежего exact proof. 12 новых тестов и
-55 host-проверок совместимости прошли. Игра/DLL не запускались; G3 pending.
-Публичные экспорты G0 DLL и полная точность expression origins остаются открытыми;
-внутренний транспорт кандидата не выдаётся за завершённый G0 API.
+Prior static checkpoint on November 17: [built EXE/DLL candidate](../../diagnostics/native/README.md)
+with 41 native hooks, VEH, binary journal, and conversion into G0/D. Synthetic
+journals yielded script file/line/token at anchor precision; for 26 accepted
+Pascal bodies, 122 D7 MAP line ranges were added after fresh exact proof.
+12 new tests and 55 host compatibility checks passed. Neither game nor DLL ran;
+G3 remains pending. Public G0 DLL exports and full expression-origin precision
+remain open; internal candidate transport is not represented as a finished G0 API.
 
-## Исходная основа
+## Baseline
 
-- [Руководство диагностики](../../recovered/pascal-script-diagnostics/README.md):
-  26 установленных Pascal-тел, 1 581 indexed byte и 88 байт вне старого индекса.
-  Восстановлены части координат токенов, хранения исходников, регистрации
-  debugger interface, обработки filename markers и связи символов с адресами.
-  Это сохранение исходного поведения, а не готовая диагностика.
-- [Proof и исследование механизмов](../script-diagnostics-20261116/README.md):
-  нет завершённой обратной карты PC → файл/строка, stack walker или проверенного
-  пользовательского обработчика падений. Отложенные emitters/bridges нельзя
-  объявлять принятыми или переписывать их frozen proofs.
-- [Исследование компилятора](../script-engine-20261025/README.md):
-  семейство ds/TDS генерирует x86-код. Полные исходники и происхождение именно
-  этого компилятора не установлены. Подмена современным DWScript не входит в план.
-- `C:\cos-united\rengame\cossacks.exe` при статической проверке совпал с baseline
-  SHA-256 `1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040`.
-  Каталог установки используется только как источник чтения; будущие запуски —
-  на полном owned snapshot по [CONTRIBUTING.md](../../../CONTRIBUTING.md).
+- [Diagnostics guide](../../recovered/pascal-script-diagnostics/README.md):
+  26 installed Pascal bodies, 1,581 indexed bytes and 88 bytes outside the old
+  index. Recovered portions of token coordinates, source storage, debugger
+  interface registration, filename-marker handling, and symbol-to-address linking.
+  This preserves original behavior rather than delivering finished diagnostics.
+- [Proof and mechanism study](../script-diagnostics-20261116/README.md):
+  no complete reverse PC → file/line map, stack walker, or verified end-user
+  crash handler exists yet. Deferred emitters/bridges must not be declared
+  accepted or have their frozen proofs rewritten.
+- [Compiler investigation](../script-engine-20261025/README.md):
+  the `ds`/`TDS` family generates x86 code. Full sources and provenance of this
+  exact compiler are not established; swapping in modern DWScript is out of scope.
+- Static check of `C:\cos-united\rengame\cossacks.exe` matched baseline SHA-256
+  `1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040`.
+  The install directory is read-only source; future runs use a full owned
+  snapshot per [CONTRIBUTING.md](../../../CONTRIBUTING.md).
 
-Основной проект — `decomp/recovered`; `decompiled` используется как справочный
-псевдокод. Полное восстановление игры не является предварительным условием.
-Счётчики проекта и стадии модулей остаются в [PROGRESS.md](../../../PROGRESS.md).
+The main project is `decomp/recovered`; `decompiled` is reference pseudocode.
+Full game recovery is not a prerequisite. Project counters and module stages
+remain in [PROGRESS.md](../../../PROGRESS.md).
 
-## Архитектура результата
+## Target Architecture
 
-Предпочтительный вариант для проверки — диагностическая DLL и явные точки
-подключения в изменённом EXE/компиляторе. DLL получает сведения об исходниках,
-коде и его времени жизни, захватывает исключения и передаёт данные для отчёта.
-Окончательный способ подключения выбирается на этапе G0 по ABI и сборке.
-Вариант только с DLL допустим, если доказаны необходимые перехваты конкретного
-EXE; библиотека без доступа к компилятору не создаст отсутствующую карту строк.
+The preferred design to validate is a diagnostic DLL plus explicit hook points
+in a modified EXE/compiler. The DLL receives source, code, and lifetime data,
+captures exceptions, and emits report payloads. The final attachment strategy is
+chosen at G0 based on ABI and build constraints. A DLL-only design is permissible
+only if required hooks for the specific EXE are proven; a library lacking
+compiler access cannot conjure a missing line map.
 
 ```text
-Файлы скриптов и модов
-  → загрузчик: исходный файл ↔ участок объединённого текста
-  → компилятор: исходная позиция ↔ диапазон окончательных инструкций
-  → реестр: диапазон адресов + идентификатор поколения компиляции
+Script and mod files
+  → loader: source file ↔ merged-text slice
+  → compiler: source position ↔ final instruction range
+  → registry: address range + compilation generation ID
                                                    ↓
-Исключение → исходные регистры, PC и стек → сохранённое событие
+Exception → original registers, PC, and stack → persisted event
                                                    ↓
-Архив сборки Pascal → карта конечного EXE → расшифровщик отчётов
+Pascal build archive → final EXE map → offline report resolver
                                                    ↓
-Файл/строка/текст, место сбоя, вызывающий скрипт, стек, ограничения точности
+File/line/text, fault site, calling script, stack, precision limits
 ```
 
-Место падения и первоначальная причина ошибки различаются. Если AV возник в
-native API, отчёт показывает native PC и известный вызывающий скрипт отдельно.
-Лексический родитель программы не является кадром стека. Последний debug hook
-не выдаётся за точную строку сбоя; несколько выражений одной строки могут
-потребовать колонки или исходного диапазона. Для служебного кода, прологов и
-неизвестных участков разрешён явный результат «нет точной исходной позиции».
+Fault location and root cause are distinct. When an AV occurs inside native API,
+the report displays native PC and known calling script separately. A program's
+lexical parent is not a stack frame. The last debug hook must not be presented
+as the exact faulting line; multiple expressions on one line may require column
+or source-span data. For glue code, prologues, and unmapped regions, an explicit
+"no exact source position" result is permitted.
 
-## Общие контракты до независимой реализации
+## Shared Contracts Before Independent Implementation
 
-Интегратор выпускает версионированный контракт G0 и минимальные синтетические
-примеры для всех исполнителей. Имена ниже — проектируемые записи, не уже
-существующий ABI. Форматы не содержат живых Delphi-объектов и указателей на
-managed-строки; через границу DLL нужны явные размеры, кодировки, calling
-convention, владение памятью и срок действия передаваемых данных.
+The integrator publishes a versioned G0 contract and minimal synthetic fixtures
+for all contributors. Record names below are planned designs, not an existing
+ABI. Formats contain no live Delphi objects or managed-string pointers; crossing
+the DLL boundary requires explicit sizes, encodings, calling convention, memory
+ownership, and lifetime rules.
 
-| Запись | Обязательное содержание |
+| Record | Required fields |
 | --- | --- |
-| BuildIdentity | SHA-256 конечного EXE, архитектура, версия схемы, идентификатор пакета символов и версия диагностической DLL; хеши загруженных модулей по необходимости |
-| SourceFile | Уникальный ID, логический путь, фактический источник/мод, хеш исходных байтов, кодировка и доступ к точному тексту; абсолютный пользовательский путь не обязателен |
-| SourceSpan | Диапазон объединённого текста → исходный файл/диапазон; правила CRLF/LF, добавленных строк и вложенных включений; явные единицы колонок и база нумерации |
-| CodeGeneration | Session ID, generation ID, владелец программы, база, выделенный размер и отдельно длина исполняемого кода, create/replace/retire события |
-| CodeSpan | Полуоткрытый диапазон окончательных смещений `[start,end)`, функция, SourceSpan либо причина отсутствия позиции; ссылки на чужое поколение запрещены |
-| FaultEvent | ID события/потока, исходные EXCEPTION_RECORD и CONTEXT в сериализуемой форме, fault PC, вид доступа, адрес доступа, стек, модули и версия снимка реестра |
-| ResolvedFrame | Исходный PC, способ получения кадра, module/RVA либо generation/offset, функция, позиция и степень точности: exact / callsite / last-observed / symbol-only / unknown |
+| `BuildIdentity` | Final EXE SHA-256, architecture, schema version, symbol-bundle ID, diagnostic DLL version; loaded-module hashes as needed |
+| `SourceFile` | Unique ID, logical path, actual origin/mod, raw-byte hash, encoding, and access to exact text; absolute user path optional |
+| `SourceSpan` | Merged-text span → source file/span; rules for CRLF/LF, injected lines, and nested includes; explicit column units and index base |
+| `CodeGeneration` | Session ID, generation ID, owning program, base, allocated size and separately executable code length, create/replace/retire events |
+| `CodeSpan` | Half-open final offset range `[start,end)`, function, `SourceSpan` or explicit absence reason; cross-generation links prohibited |
+| `FaultEvent` | Event/thread ID, raw `EXCEPTION_RECORD` and `CONTEXT` in serializable form, fault PC, access kind, fault address, stack, modules, and registry snapshot version |
+| `ResolvedFrame` | Raw PC, unwind method, module/RVA or generation/offset, function, position, and precision grade: `exact` / `callsite` / `last-observed` / `symbol-only` / `unknown` |
 
-Fault PC и return address имеют разную семантику: преобразование адреса возврата
-в вызывающую инструкцию требует проверки, нельзя безусловно вычитать один байт.
-Переполнение адресной арифметики, неоднозначные интервалы и несовпадение хешей
-должны давать явный отказ от точной расшифровки, а не ближайшую удобную строку.
+Fault PC and return address have different semantics: converting a return
+address to the calling instruction requires verification rather than blindly
+subtracting one byte. Address arithmetic overflow, ambiguous spans, and hash
+mismatches must explicitly refuse exact resolution instead of picking a nearby line.
 
-Карта и исходники должны переживать завершение процесса. При регистрации
-поколения сохраняется согласованный пакет либо журнал, позволяющий его
-восстановить. Неполная последняя запись после аварии распознаётся как неполная.
-Повторное использование адреса не заменяет generation ID. Для одновременного
-исполнения/освобождения нужен контракт неизменяемых снимков и отложенного
-освобождения, не требующий брать обычный блокирующий lock из fault handler.
+Maps and sources must survive process termination. Registering a generation
+persists a consistent bundle or recoverable journal; a truncated tail record
+after a crash must be recognized as incomplete. Address reuse never replaces
+`generation ID`. Concurrent execution and retirement require immutable snapshots
+and deferred reclamation so the fault handler never acquires an ordinary blocking lock.
 
-## Пакеты работ и ответственность
+## Work Packages and Ownership
 
-Каталоги `decomp/diagnostics/*` и `decomp/experiments/diagnostics-*` ниже —
-предлагаемые новые места реализации и проверок. До их создания интегратор
-подтверждает расположение относительно действующей сборки. Перечень VA —
-исходные ориентиры исследования, не выделенные claims и не доказательство
-доступности диапазона.
+`decomp/diagnostics/*` and `decomp/experiments/diagnostics-*` below are proposed
+new implementation and verification locations; the integrator confirms placement
+relative to the active build before creation. Listed VAs are initial research
+pointers, not granted claims or proof of range availability.
 
-| Пакет | Владелец роли и зона записи | Работа и результат | Зависимость |
+| Package | Role owner and write zone | Work and deliverable | Dependency |
 | --- | --- | --- | --- |
-| I | Интегратор: `decomp/diagnostics/contracts/`, сборка и общий план | Контракты G0, режим подключения, совмещение результатов, единый итоговый пакет | Начинает первым |
-| A | Агент исходников: `decomp/diagnostics/source/`, `decomp/experiments/diagnostics-source/` | Загрузка файлов/модов и карта объединённого текста; точный source snapshot и преобразование координат | Реализация после G0 |
-| B | Агент компилятора: `decomp/diagnostics/code/`, `decomp/experiments/diagnostics-code/` | Координаты команд → окончательные интервалы; регистрация/освобождение поколений, интеграция debug hooks | После G0; синтетические SourceSpan позволяют не ждать A |
-| C | Агент исключений: `decomp/diagnostics/capture/`, `decomp/experiments/diagnostics-capture/` | Ранний захват, политика handled/fatal, сохранение событий, помощник дампов и минимальный пользовательский интерфейс | После G0; работает с тестовым реестром B |
-| D | Агент расшифровки: `decomp/diagnostics/resolve/`, `decomp/experiments/diagnostics-resolve/` | Offline resolver и отчёт, смешанный стек, проверки точности и несовместимых версий | После G0 на синтетических входах; затем A/B/C |
-| E | Агент Pascal: `decomp/diagnostics/pascal/`, `decomp/experiments/diagnostics-pascal/` | Строки компиляции → реально установленные адреса EXE; архив символов и поздняя расшифровка | После G0, может выполняться после первого результата по скриптам |
+| I | Integrator: `decomp/diagnostics/contracts/`, build, overall plan | G0 contracts, attachment mode, merging outputs, unified final bundle | Starts first |
+| A | Source agent: `decomp/diagnostics/source/`, `decomp/experiments/diagnostics-source/` | File/mod loader and merged-text map; exact source snapshot and coordinate translation | Implementation after G0 |
+| B | Compiler agent: `decomp/diagnostics/code/`, `decomp/experiments/diagnostics-code/` | Instruction coordinates → final ranges; generation lifecycle, debug hook integration | After G0; synthetic `SourceSpan` avoids blocking on A |
+| C | Capture agent: `decomp/diagnostics/capture/`, `decomp/experiments/diagnostics-capture/` | Early capture, handled/fatal policy, event persistence, out-of-process dump helper, minimal UI | After G0; works against test B registry |
+| D | Resolver agent: `decomp/diagnostics/resolve/`, `decomp/experiments/diagnostics-resolve/` | Offline resolver and report, mixed stack, precision and incompatible-version checks | After G0 on synthetic inputs; then A/B/C |
+| E | Pascal agent: `decomp/diagnostics/pascal/`, `decomp/experiments/diagnostics-pascal/` | Compile-time lines → actually installed EXE addresses; symbol archive and late re-symbolization | After G0; may follow initial script result |
 
-При четырёх одновременно работающих агентах: интегратор + A/B/C в первой
-волне; освободившиеся исполнители берут D/E во второй. При меньшем числе слотов
-пакеты сохраняются, меняется только расписание. Ни D, ни E не требуют ожидать
-все реализации для исследования форматов и подготовки синтетических примеров.
+With four concurrent agents: integrator + A/B/C in wave 1; freed workers take
+D/E in wave 2. Fewer slots preserve package boundaries and only change schedule.
+Neither D nor E needs to wait for all implementations to design formats and
+prepare synthetic fixtures.
 
-### A Карта файлов и исходного текста
+### A — File and Source Text Map
 
-Исследовать loader `007089B8`, потребителей маркеров `00709724`, `00709800`,
-`007098A8`, attachment `0051F804` и реальную нормализацию текста. Установить
-выбор файлов при модах, include-порядок, повторные включения и возврат в файл
-после вложенного включения. Сами `//#include<...>` не доказывают всю эту семантику.
+Investigate loader `007089B8`, marker consumers `00709724`, `00709800`,
+`007098A8`, attachment `0051F804`, and actual text normalization. Establish mod
+file resolution, include order, repeated includes, and returning to the outer
+file after nested includes; `//#include<...>` markers alone do not prove full semantics.
 
-Сдача: карта с точным происхождением, набор источников с хешами, договорённость
-о сырых и отображаемых координатах. Проверить первую/последнюю строку, пустой
-файл, CRLF/LF, не-ASCII, одинаковые имена в разных модах и текст, похожий на
-служебный маркер. Расхождение версии файла не должно давать ложный фрагмент.
+Deliverable: exact provenance map, hashed source set, and raw vs. display
+coordinate convention. Test first/last line, empty file, CRLF/LF, non-ASCII,
+duplicate filenames across mods, and text resembling marker syntax. Version
+mismatch must never yield a bogus snippet.
 
-### B Машинные интервалы и время жизни
+### B — Machine Ranges and Lifetimes
 
-Исследовать `EmitLocation` (`00534988`), emitter `0052AD2C`, encoder `0052DA48`,
+Investigate `EmitLocation` (`00534988`), emitter `0052AD2C`, encoder `0052DA48`,
 relocation `0052DE34`, `RecordSymbol` (`0052E3E4`), `Finish` (`0052E2F0`),
-`Link` (`0052E7BC`) и installer `0051F8A8`. Установить также реальные пути
-освобождения, замены и неудачной компиляции; их адреса пока не назначать наугад.
+`Link` (`0052E7BC`), and installer `0051F8A8`. Establish actual free, replace,
+and failed-compilation paths without guessing addresses in advance.
 
-Координаты должны дойти до окончательного смещения после изменения размеров
-команд и разрешения переходов. Запись символа функции не заменяет CodeSpan.
-Различать ёмкость буфера и реально закодированную длину; не приписывать запас
-памяти последнему оператору. Обработать вложенные программы, генерируемые
-помощники, объединение инструкций и участки без исходной позиции.
+Coordinates must survive instruction resizing and branch resolution to reach
+final offsets. Recording function symbols does not replace `CodeSpan`. Distinguish
+buffer capacity from encoded length; do not attribute spare padding to the last
+statement. Handle nested programs, generated helpers, merged instructions, and
+sourceless regions.
 
-Debug bridges `0051D010`, `0051D0C4`, `0051D174` и watcher `0051B6FC` принадлежат
-исследованию B. C получает согласованные события, не правит эти тела параллельно.
-Не затирать существующего получателя `IDSDebugger`: исследовать совместимость
-и при необходимости явно проектировать совместную доставку. Журнал enter/leave
-ведётся по потокам; исключения и повторный вход не должны оставлять ложные кадры.
+Debug bridges `0051D010`, `0051D0C4`, `0051D174` and watcher `0051B6FC` belong
+to B. C consumes agreed events rather than editing these bodies in parallel. Do
+not clobber an existing `IDSDebugger` receiver: inspect compatibility and design
+fan-out explicitly if needed. Enter/leave journals are per-thread; exceptions and
+re-entrancy must not leave stale frames.
 
-Сдача: карта окончательного кода, реестр поколений, доказанный lifecycle,
-отдельно обозначенный last-observed контекст. Проверки включают повторное
-использование адреса, unload/recompile, неудачную компиляцию, пересечения,
-начало/конец интервалов и разрыв карты без подбора соседней строки.
+Deliverable: final code map, generation registry, proven lifecycle, and
+separately labeled last-observed context. Tests cover address reuse,
+unload/recompile, failed compile, overlaps, interval endpoints, and map gaps
+without snapping to neighboring lines.
 
-### C Захват исключений и доставка отчёта
+### C — Exception Capture and Report Delivery
 
-Исследовать ранний Windows VEH и дальнейшую Delphi/VCL обработку. Сохранять
-исходный контекст до unwinding, различать read/write/execute по EXCEPTION_RECORD.
-Не восстанавливать вид доступа из старого текстового сообщения AV.
+Investigate early Windows VEH and downstream Delphi/VCL handling. Preserve the
+original context prior to unwinding, distinguishing read/write/execute via
+`EXCEPTION_RECORD` rather than parsing legacy AV message text.
 
-VEH наблюдает и обрабатываемые исключения. Определить корреляцию с последующим
-fatal/report событием, подавление дублей и ограничение потока записей; не менять
-обработку исключений без явного контракта. Один unhandled filter не охватит
-ошибки, которые игра уже перехватила для своего окна. Не продолжать произвольно
-исполнение после AV и не пропускать faulting instruction ради работы игры.
+VEH observes handled exceptions as well. Define correlation with subsequent
+fatal/report events, deduplication, and rate limiting without altering exception
+handling absent an explicit contract. An unhandled-exception filter alone misses
+faults caught by the game's window loop. Never arbitrarily resume after AV or
+skip the faulting instruction to keep the game running.
 
-Обработчик использует заранее подготовленную ограниченную память, защиту от
-повторного входа и минимальный аварийный путь. Символизацию, UI и тяжёлую запись
-дампа вынести из повреждённого потока; предпочтительно использовать помощник
-в отдельном процессе. Зафиксировать порядок загрузки DLL, готовность до первой
-компиляции, разрядность, совместимость версий, отключение и завершение работы.
+The handler uses preallocated bounded memory, re-entrancy guards, and a minimal
+crash path. Move symbolization, UI, and heavy dump writing out of the damaged
+thread—preferably to an out-of-process helper. Pin DLL load order, readiness
+before first compilation, bitness, version compatibility, disable switch, and
+shutdown.
 
-Сдача: пакет события с согласованной картой, список необходимой памяти дампа
-(включая динамический код), поведение при отсутствии помощника и повреждённом
-стеке. Передача пользователем отчёта ручная; автоматическая отправка не нужна.
-Дамп может содержать пользовательские данные, поэтому он отделён от краткого
-отчёта и создаётся/передаётся по понятным настройкам продукта.
+Deliverable: event bundle with consistent map, required dump memory list
+(including dynamic code), behavior when helper is absent or stack is corrupted.
+Report submission is user-initiated; no auto-upload. Because dumps may contain
+user data, separate them from the compact report behind clear product settings.
 
-### D Расшифровщик и стек
+### D — Resolver and Stack Unwinding
 
-Реализовать offline-чтение событий и карт; выводить отдельно место сбоя,
-скриптовый callsite и last-observed контекст. Хранить исходные данные, чтобы
-пересимволизация не уничтожала первоначальный отчёт. Выводить версию resolver.
+Implement offline reading of events and maps, reporting fault site, script
+callsite, and last-observed context separately. Preserve raw inputs so
+re-symbolization never destroys the original report, and emit resolver version.
 
-Для x86 исследовать prologue/epilogue, оптимизированные функции, границы
-script/native и исходный CONTEXT. Простая цепочка EBP не гарантирует полный
-стек. Эвристические адреса помечаются как предположения, повреждение или обрыв
-стека показывается явно. Локальные переменные и аргументы — расширение после
-доказанного layout; произвольное разыменование объектов в crash path запрещено.
+For x86, study prologues/epilogues, optimized functions, script/native
+boundaries, and initial `CONTEXT`. Simple EBP chains do not guarantee complete
+stacks. Mark heuristic frames as guesses and surface stack corruption or
+truncation explicitly. Locals and arguments are follow-up work after layout
+proofs; arbitrary object dereferencing on the crash path is forbidden.
 
-Сдача: машиночитаемый отчёт и читаемое представление с файлом, строкой и текстом,
-работающие без установленной игры. Неизвестный PC, чужая сборка, отсутствующий
-source snapshot и повреждённый пакет дают объяснимый неполный результат.
+Deliverable: machine-readable report and human-readable view with file, line,
+and text, operating without an installed game. Unknown PC, mismatched build,
+missing source snapshot, and corrupted bundles must produce clear partial results.
 
-### E Строки восстановленного Pascal
+### E — Recovered Pascal Line Info
 
-Исследовать получение line information для закреплённой Delphi-компиляции
-и перенос через действительный linker в конечный EXE. MAP промежуточного
-carrier недостаточен. Если debug options меняют код, карта должна относиться
-к соответствующей конечной диагностической сборке, а не к старому baseline.
+Investigate extracting line info from pinned Delphi compilation and carrying it
+through the actual linker into the final EXE. Intermediate carrier MAPs are
+insufficient. If debug options alter machine code, the map must match that
+specific diagnostic build rather than an older baseline.
 
-Сдача: пакет символов с хешем EXE, хешами исходников и доказанными диапазонами.
-Позднее восстановленный Pascal может расшифровать прежний отчёт только после
-проверки соответствия прежнему машинному коду. Оригинальные номера строк GSC
-из реконструированного текста не объявляются восстановленными.
+Deliverable: symbol bundle with EXE hash, source hashes, and proven ranges.
+Later-recovered Pascal may re-symbolize an older report only after verifying
+machine-code identity against the older build. Original GSC line numbers are
+never claimed from reconstructed text.
 
-## Этапы интеграции и критерии перехода
+## Integration Gates and Exit Criteria
 
-| Этап | Результат и условие завершения | Статус |
+| Gate | Deliverable and completion criterion | Status |
 | --- | --- | --- |
-| G0 | Версионированные схемы, ABI/ownership, способ подключения, границы пакетов, образцы данных и протокол изменений согласованы интегратором | accepted: `28dff718`; см. `decomp/diagnostics/contracts/` |
-| G1 | A/B/C/D обмениваются синтетическими данными; есть схема native boundaries и targeted recovery proofs там, где восстановлен код | Host-цепочка A/B/C/D проверена; A/B/C native adapters и приёмка I ещё pending. [Checkpoint](../../diagnostics/README.md) |
-| G2 | Получается отдельная диагностическая сборка; сохраняются карты файлов и окончательного кода, предусмотрен захват; статические проверки и сборка пройдены | planned |
-| G3 | В контролируемых owned runtime-сценариях реальные ошибки дают проверенный файл/строку и различают script fault от native fault с script callsite | pending runtime scope |
-| G4 | E подключает строки Pascal; старые отчёты повторно расшифровываются только при совпадении требуемых идентичностей | planned |
-| G5 | Установочный пакет, документация сборки/отчётов, измеренные накладные расходы и согласованные эксплуатационные пределы проверены | planned |
+| G0 | Versioned schemas, ABI/ownership, attachment mode, package boundaries, sample payloads, and change protocol approved by integrator | accepted: `28dff718`; see `decomp/diagnostics/contracts/` |
+| G1 | A/B/C/D exchange synthetic payloads; native boundary schema and targeted recovery proofs where code is recovered | Host A/B/C/D chain verified; A/B/C native adapters and I acceptance pending. [Checkpoint](../../diagnostics/README.md) |
+| G2 | Separate diagnostic build produced; file and final-code maps saved, capture wired; static checks and build pass | planned |
+| G3 | Controlled owned runtime scenarios produce verified file/line for live faults and distinguish script fault from native fault with script callsite | pending runtime scope |
+| G4 | E wires Pascal lines; old reports re-symbolize only when required identities match | planned |
+| G5 | Installable bundle, build/report docs, measured overhead, and agreed operational limits verified | planned |
 
-G1/G2 не означают готовность к выдаче конечным пользователям. Работающий дамп
-или последний hook без доказанной карты не закрывает G3. Поддерживаемый объём
-точности перечисляется явно: типы скриптов, compilation modes и известные пробелы.
+G1/G2 do not imply end-user readiness. A working dump or last-hook trace without
+a proven map does not close G3. Supported precision scope is enumerated
+explicitly: script types, compilation modes, and known gaps.
 
-Для G3 подготовить ожидаемые результаты заранее и проверять как минимум:
+For G3, define expected outputs upfront and verify at minimum:
 
-- AV непосредственно в коде скрипта, вложенные вызовы и вызов native API из скрипта;
-- ошибку чтения, записи и исполнения, плюс иной поддерживаемый тип исключения;
-- несколько файлов/includes и подмену модом, точный текст и номера строк;
-- повторную компиляцию, освобождение и повторное использование адреса;
-- исключение, штатно пойманное игрой, повторную ошибку при формировании отчёта;
-- многопоточность, повреждённый стек, служебный код без исходной позиции;
-- несовпадение EXE/исходников/карты, усечённый журнал и offline-расшифровку;
-- отключённую диагностику, время компиляции, расход памяти и время кадра с ней.
+- AV directly in script code, nested calls, and native API called from script;
+- read, write, and execute faults plus another supported exception type;
+- multiple files/includes and mod override, exact text and line numbers;
+- recompilation, unloading, and address reuse;
+- exceptions caught normally by the game, and secondary faults during reporting;
+- multithreading, corrupted stack, and sourceless glue code;
+- EXE/source/map mismatch, truncated journal, and offline resolution;
+- disabled diagnostics, plus compile time, memory, and frame time when enabled.
 
-Runtime на данном этапе не запускается. Будущие проверки используют только owned
-PID и полный owned asset snapshot с отдельными mods/config/profile. Пороговые
-накладные расходы фиксируются до объявления G5 завершённым; они пока не измерены.
+No runtime executes at this planning stage. Future tests use only owned PIDs and
+full owned asset snapshots with isolated mods/config/profile. Overhead thresholds
+are pinned before declaring G5 done and are not yet measured.
 
-## Параллельная работа в Git и shared claims
+## Parallel Git Workflow and Shared Claims
 
-Для данного процесса используются команды `take`, `block`, `submit`, `accept`
-из [руководства общей доски](../../../docs/DIAGNOSTICS_COORDINATION.md). Координатор и второй
-агент обмениваются состоянием через служебную remote-ветку; код получают через
-локальный fetch/bundle. Отдельные native claims остаются обязательными.
+This workflow uses `take`, `block`, `submit`, and `accept` from the
+[shared board guide](../../../docs/DIAGNOSTICS_COORDINATION.md). Coordinator and
+agents share state via the coordination remote branch and exchange code via
+local fetch/bundle. Separate native claims remain mandatory.
 
-Рабочий порядок определяют [AGENTS.md](../../../AGENTS.md),
-[recovery skill](../../../.agents/skills/cossacks-recovery/SKILL.md) и
-[CONTRIBUTING.md](../../../CONTRIBUTING.md). Каждый агент работает в отдельном клоне,
-со своим setup и локальной веткой `work/FG/diagnostics-<package>`.
-Рабочие ветки на GitHub не публикуются, PR для них не создаются.
+Operating rules are set by [AGENTS.md](../../../AGENTS.md),
+[recovery skill](../../../.agents/skills/cossacks-recovery/SKILL.md), and
+[CONTRIBUTING.md](../../../CONTRIBUTING.md). Each agent works in its own clone
+with its own setup and local branch `work/FG/diagnostics-<package>`.
+Working branches are never pushed to GitHub and no PRs are opened for them.
 
-1. Интегратор передаёт commit плана и инструмента через локальный fetch или bundle.
-   Общая доска фиксирует базу; исполнители резервируют назначенные задачи через `take`.
-   После G0 исполнители получают тот же commit контракта и схему примеров.
-2. До дорогой работы каждый выполняет `sync`, `status`, сверяет catalog и remote
-   accepted ledger. На новые тела берёт реальные VA/range claims; для общего
-   ресурса/изменения принятого API — отдельный согласованный resource claim.
-   Resource claim не заменяет владение новыми native-интервалами. Уже принятые
-   тела переиспользуются, не заявляются как новое восстановление.
-3. Дорогой анализ/компиляция выполняются через guarded `run`. Не занятые в данном
-   пакете зависимости описываются в handoff другому владельцу, без параллельных
-   правок его файлов. Новый факт о конфликте немедленно передаётся интегратору.
-4. Каждый сдаёт локальный commit с proof/проверками своего объёма. Интегратор
-   получает его через fetch из клона или bundle. Перед слиянием проверяет
-   совместимость контрактов, файлов и native intervals; обычные конфликты решает
-   явно, без reset/stash/force-push.
-5. Интегратор ведёт общие manifest, ledger, build wiring, PROGRESS и историю.
-   Рабочие экспериментальные manifest допустимы в клонах; итоговую совмещённую
-   версию устанавливает интегратор. Свежие proofs относятся к реально
-   установленным исходникам, а не к отброшенному варианту до разрешения конфликта.
-6. Если дальнейшее поручение включает публикацию: один интегратор получает
-   `main-publication-window`, объединяет готовые партии в локальный `main`,
-   выполняет требуемый общий checkpoint и guarded publish. Рабочие агенты
-   не запускают полный EXE на каждый commit. Принятые VA claims завершают через
-   `finish`; незавершённые/отменённые освобождают через `release` с причиной.
+1. Integrator distributes the plan and tool commit via local fetch or bundle.
+   The shared board pins the base; workers claim assigned tasks via `take`.
+   After G0, workers pull the same contract commit and sample schemas.
+2. Before expensive work, everyone runs `sync` and `status`, checking the
+   catalog and remote accepted ledger. Acquire real VA/range claims for new
+   bodies and separate agreed resource claims for shared resources or accepted
+   API changes. A resource claim never substitutes for ownership of new native
+   intervals. Already-accepted bodies are reused, not re-claimed as new recovery.
+3. Run expensive analysis/compilation via guarded `run`. Hand off dependencies
+   outside your package to their owner without editing their files in parallel;
+   escalate conflicts immediately to the integrator.
+4. Submit a local commit with proofs/checks for your scope. The integrator pulls
+   it via local fetch or bundle, verifies contract/file/interval compatibility,
+   and resolves merge conflicts explicitly without reset/stash/force-push.
+5. Integrator owns shared manifest, ledger, build wiring, PROGRESS, and history.
+   Experimental manifests are fine in worker clones; the integrator installs the
+   final merged version. Fresh proofs must cover the actually installed sources,
+   not a discarded pre-conflict draft.
+6. When a later directive authorizes publication: one integrator acquires
+   `main-publication-window`, merges ready batches into local `main`, runs the
+   required combined checkpoint, and performs guarded publish. Worker agents do
+   not build the full EXE on every commit. Finish accepted VA claims via
+   `finish`; release unfinished/cancelled ones via `release` with a reason.
 
-Команды из собственного клона, после получения нужной локальной ветки:
+Commands from your clone after fetching the local branch:
 
 ```powershell
 python tools/recovery.py sync
 python tools/recovery.py status
 python tools/recovery.py catalog --va NATIVE_HEX_VA
-# Выбрать непересекающийся объём; placeholders заменить реальными значениями.
+# Choose disjoint scope; replace placeholders with real values.
 python tools/diagnostics_workflow.py take A0 --actor ACTOR
-# Новые native-тела отдельно требуют соответствующих --va или --range claims.
+# New native bodies separately require corresponding --va or --range claims.
 python tools/diagnostics_workflow.py run A0 -- python PATH_TO_PACKAGE_VERIFIER
-python tools/diagnostics_workflow.py renew A0 --note "Исследование продолжается"
+python tools/diagnostics_workflow.py renew A0 --note "Investigation ongoing"
 ```
 
-Пример передачи локального результата интегратору без публикации ветки:
+Example local handoff to integrator without pushing a branch:
 
 ```powershell
 git fetch C:/path/to/agent-clone work/FG/diagnostics-source
-# Записать SHA из FETCH_HEAD; интегрировать только проверенный согласованный commit.
+# Record SHA from FETCH_HEAD; integrate only a verified, agreed commit.
 ```
 
-Исполнители не получают общей записываемой Ghidra-базы, build-output или cache
-без поддержанного механизма блокировки. Общие неизменяемые входы можно читать.
-При смене общего контракта интегратор повышает версию, перечисляет затронутые
-пакеты и сообщает новый commit; агенты не исправляют несовместимость молча.
+Workers never share writable Ghidra databases, build outputs, or caches without
+a supported locking mechanism; immutable shared inputs may be read. When a
+shared contract changes, the integrator bumps its version, lists affected
+packages, and announces the new commit; agents never silently patch around
+incompatibilities.
 
-## Два разных вида изменений и проверки
+## Two Distinct Change Classes and Verification
 
-**Точное восстановление native-тел** следует существующему baseline-протоколу:
-fresh Pascal/MAP, полный CFG, ABI/relocation/replay, ownership и исключение
-повторного зачёта. Frozen inputs и checkers сохраняются. Общий byte-exact EXE
-проверяется на объединённую партию по текущему CONTRIBUTING, не на каждую функцию.
+**Exact recovery of native bodies** follows the existing baseline protocol:
+fresh Pascal/MAP, full CFG, ABI/relocation/replay, ownership, and zero
+double-counting. Frozen inputs and checkers stay intact. Full byte-exact EXE
+verification runs per combined batch per current `CONTRIBUTING`, not per function.
 
-**Добавление диагностики** намеренно меняет поведение и иногда машинный код.
-Оно получает отдельный versioned project/build route, зависимости, перечень
-разрешённых изменений, ABI/lifecycle-проверки и source-edit/runtime evidence.
-Нельзя ослабить старый exact checker или выдать изменённый EXE за byte-exact.
-В G0 интегратор определяет путь проверки и при будущей публикации согласует его
-с действующим guard: fast exact workflow сам по себе не подтверждает изменённый
-EXE. Изменение общих инструментов требует проверки всех затронутых обязательств.
+**Adding diagnostics** intentionally changes behavior and sometimes machine
+code. It gets a separate versioned project/build route, dependencies, explicit
+allowlist of changes, ABI/lifecycle checks, and source-edit/runtime evidence.
+Never weaken the exact checker or represent a modified EXE as byte-exact. At G0,
+the integrator defines the validation path and aligns it with the guard prior to
+any future publication: the fast exact workflow alone does not certify a
+modified EXE. Modifying shared tools requires checking all impacted obligations.
 
-Рекомендуется разделять recovery и instrumentation commits. Новый диагностический
-код не увеличивает счётчик восстановленных исходных байтов baseline. Старые
-неизменные suites не повторяются без конкретной причины. Чистая правка этого
-плана требует проверки текста и ссылок, а не сборки EXE или запуска игры.
+Separate recovery commits from instrumentation commits. New diagnostic code does
+not increment the baseline recovered-source byte counter. Unchanged legacy suites
+are not rerun without reason. Pure edits to this plan require checking text and
+links, not building the EXE or launching the game.
 
-## Шаблон поручения и сдачи агенту
+## Agent Tasking and Handoff Template
 
 ```text
-Пакет: A / B / C / D / E.
-Общий base commit: <SHA>. Contract commit/version: <SHA/version>.
-Собственный clone и локальная ветка: <path>, work/FG/diagnostics-<package>.
-Разрешённый этап: <статический анализ / реализация / отдельно разрешённый runtime>.
-Результат: <конкретные артефакты и критерий из соответствующего раздела>.
-Зона записи: <назначенные каталоги и согласованные существующие файлы>.
-Native объём и claims: <VA/ranges/resources; проверить remote перед работой>.
-Общие файлы и чужие пакеты передавать интегратору через handoff.
-Не пушить рабочую ветку или main, не запускать общий checkpoint на каждый commit.
-Не запускать игру, DLL и runtime fixtures при статическом поручении.
-Сдать commit SHA, команды проверок, proofs, оставшиеся native boundaries,
-непроверенные сценарии и точные зависимости от других пакетов.
+Package: A / B / C / D / E.
+Shared base commit: <SHA>. Contract commit/version: <SHA/version>.
+Own clone and local branch: <path>, work/FG/diagnostics-<package>.
+Authorized stage: <static analysis / implementation / separately authorized runtime>.
+Deliverable: <specific artifacts and exit criteria from the matching section>.
+Write zone: <assigned directories and agreed existing files>.
+Native scope and claims: <VA/ranges/resources; check remote before working>.
+Hand off shared files and foreign packages to integrator.
+Do not push working branch or main; do not run full checkpoint per commit.
+Do not launch game, DLLs, or runtime fixtures during a static assignment.
+Deliver commit SHA, verification commands, proofs, remaining native boundaries,
+untested scenarios, and exact dependencies on other packages.
 ```
 
-Актуальная таблица назначений находится только в общей доске. В ней исследование
-A/B выделено в A0/B0, контракт — в G0, а общая статическая интеграция — в I.
-Роль интегратора I из таблицы пакетов выше не равна одному task I: эта роль
-сохраняется на всём протяжении процесса. Готовность G1–G5 оценивается отдельно
-от статусов задач, и принятие task I не означает прохождения runtime G3.
+The live assignment table exists only on the shared board, where A/B research is
+tracked as `A0`/`B0`, the contract as `G0`, and static integration as `I`. The
+integrator role `I` in the table above is ongoing rather than identical to task
+`I`. Gate readiness G1–G5 is tracked separately from task statuses, and accepting
+task `I` does not mean runtime gate G3 has passed.
 
-## Технические опорные документы
+## Technical References
 
-- [VEH и порядок относительно unwinding](https://learn.microsoft.com/en-us/windows/win32/debug/vectored-exception-handling).
-- [EXCEPTION_RECORD и вид нарушения доступа](https://learn.microsoft.com/en-us/windows/win32/api/winnt/ns-winnt-exception_record).
-- [MiniDumpWriteDump и ограничения аварийной записи](https://learn.microsoft.com/en-us/windows/win32/api/minidumpapiset/nf-minidumpapiset-minidumpwritedump).
-- [Delphi 7 reference sources](../../reference/delphi7/README.md): сначала
-  исследовать имеющиеся RTL/VCL units; справочный снимок не редактировать.
+- [VEH and ordering relative to unwinding](https://learn.microsoft.com/en-us/windows/win32/debug/vectored-exception-handling).
+- [EXCEPTION_RECORD and access violation kinds](https://learn.microsoft.com/en-us/windows/win32/api/winnt/ns-winnt-exception_record).
+- [MiniDumpWriteDump and crash-time limitations](https://learn.microsoft.com/en-us/windows/win32/api/minidumpapiset/nf-minidumpapiset-minidumpwritedump).
+- [Delphi 7 reference sources](../../reference/delphi7/README.md): inspect
+  available RTL/VCL units first; do not edit the reference snapshot.

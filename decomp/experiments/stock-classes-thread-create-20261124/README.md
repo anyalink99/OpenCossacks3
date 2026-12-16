@@ -1,7 +1,7 @@
 # Classes.TThread.Create
 
-В основную сборку подключено полное 208-байтное Pascal-тело конструктора Delphi 7 по адресу `0x42de98). После исторической границы находятся обработчик `finally` и хвост снятия кадра конструктора, всего 38 байт за пределами прежнего индекса.
+Wired the full 208-byte Delphi 7 Pascal constructor body at `0x42de98` into the main build. Beyond the historical boundary sit the `finally` handler and constructor frame-teardown tail—38 bytes outside the old index.
 
-Свежая компиляция сверяет MAP, владение полным диапазоном, ABI конструктора, CFG и побайтовый relocation/replay. Верификатор разрешает `BeginThread` и `ThreadProc` по именным границам, `GetLastError` по PE IAT, а `SThreadCreateError` по ресурсу с подтверждённым `HInstance`. Тип ошибки `EThread` проверяется по имени и размеру класса в VMT.
+Fresh compilation checks MAP, full-range ownership, constructor ABI, CFG, and byte-exact relocation/replay. The verifier resolves `BeginThread` and `ThreadProc` via named boundaries, `GetLastError` via PE IAT, and `SThreadCreateError` via resource lookup with confirmed `HInstance`. Exception class `EThread` is verified by VMT name and size.
 
-Редактирование начинается в `decomp/recovered/pascal-fast-rtl-123/Classes.pas`. Поведенческие тесты создания потока и пути ошибки после правки остаются pending.
+Editing starts in `decomp/recovered/pascal-fast-rtl-123/Classes.pas`. Behavioral tests for thread creation and error paths after edits remain pending.

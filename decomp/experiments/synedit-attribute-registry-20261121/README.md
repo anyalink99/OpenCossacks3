@@ -1,16 +1,16 @@
-# Сохранение цвета и стиля подсветки SynEdit
+# Saving SynEdit Highlight Colors and Style
 
-`TSynHighlighterAttributes.SaveToRegistry` записывает фон, цвет текста и
-стиль. После записи метод возвращается к исходному ключу переданного объекта
-`TBetterRegistry`. Полное Pascal-тело занимает 181 байт, из них
-181 за границами исторического индекса.
+`TSynHighlighterAttributes.SaveToRegistry` writes background color, foreground
+color, and style, then restores the original key on the supplied
+`TBetterRegistry` object. The full Pascal body occupies 181 bytes, all 181
+outside the historical index.
 
-Два принятых соседних тела и свежий MAP подтверждают владельца. Proof
-сопоставляет полные CFG, вызовы Delphi Registry и четыре точных строковых
-литерала. Объект реестра, его Win32-дескриптор и нативные литералы остаются
-на прежних границах. Воспроизведение выполняется без вызова реального реестра.
+Two accepted neighboring bodies and a fresh MAP confirm the owner. The proof
+matches full CFGs, Delphi `Registry` calls, and four exact string literals.
+The registry object, its Win32 handle, and native literals remain on existing
+boundaries. Replay runs without touching the live Windows registry.
 
-Из корня запустите `python decomp/experiments/synedit-attribute-registry-20261121/verify.py`.
-[Proof](proof.json) хранит адреса, MAP и связывание. Проверки редактирования
-и поведения в игре ещё предстоят. Путь к EXE описан в
+From the root, run `python decomp/experiments/synedit-attribute-registry-20261121/verify.py`.
+[Proof](proof.json) stores addresses, MAP, and bindings. Source-edit and
+in-game behavior checks remain ahead. The EXE path is documented in
 [CONTRIBUTING.md](../../../CONTRIBUTING.md).

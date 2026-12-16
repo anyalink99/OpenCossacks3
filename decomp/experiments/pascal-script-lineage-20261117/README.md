@@ -1,105 +1,105 @@
-# Pascal Script / CajScript / Innerfuse / RemObjects: проверка происхождения
+# Pascal Script / CajScript / Innerfuse / RemObjects: Lineage Verification
 
-Дата: 2026-11-17. Результат: проверенные исходники не устанавливают происхождение
-игрового `ds* / TDS* / x64_*` от этой линии. Подходящая версия не найдена;
-восстановлено **0 байт**, accepted ledger и исполняемые входы проекта не изменены.
-Это не доказательство отсутствия любого далёкого или сильно переписанного предка.
+Date: 2026-11-17. Result: the inspected sources do not establish descent of the
+game's `ds* / TDS* / x64_*` from this lineage. No matching version was found;
+**0 bytes** recovered, and the accepted ledger and executable project inputs are unchanged.
+This is not proof of the absence of any distant or heavily rewritten ancestor.
 
-## Что это за названия
+## What These Names Refer To
 
-[Официальная история RemObjects](https://www.remobjects.com/ps) связывает
+The [official RemObjects history](https://www.remobjects.com/ps) links
 CajScript → CajScript 2 / Innerfuse Pascal Script 2 → Pascal Script 3 → RemObjects
-Pascal Script. Это поколения одного проекта Carlo Kok. IFPS2 интерпретирует
-программу; IFPS3 разделяет компилятор и исполнитель собственного байткода.
-В игре ранее независимо установлен машинный backend `TX64_*`, кодировщик
-инструкций, linker и установка исполняемого буфера; подробности в
-[первичном исследовании](../script-engine-20261025/README.md).
-Архитектурное различие — дополнительный аргумент, не самостоятельный proof.
-Наличие вспомогательных native callback bridges у скриптовой VM само по себе
-не превращает её в совпадающий игровой backend.
+Pascal Script. These are generations of one project by Carlo Kok. IFPS2 interprets
+the program; IFPS3 splits the compiler and the executor of its own bytecode.
+In the game, a native machine backend `TX64_*`, instruction encoder,
+linker, and executable buffer installer were previously established independently; details are in
+the [initial investigation](../script-engine-20261025/README.md).
+Architectural divergence is a supporting argument, not standalone proof.
+Having helper native callback bridges in a script VM does not by itself
+turn it into a matching game backend.
 
-Сайт RemObjects датирует начало 2001 годом, но извлечённый `ifps/history.txt`
-содержит 1.0 от 21 января 2000, полную переработку 2.01 от 11 апреля 2000 и
-переименование CajScript 2 в Innerfuse в 2.23 от 6 ноября 2000. Даты здесь
-передают содержимое changelog, а не независимо удостоверенные даты релизов.
-Самостоятельный CajScript 1.0 не добыт и побайтово не проверен.
+The RemObjects site dates the origin to 2001, whereas the extracted `ifps/history.txt`
+lists 1.0 on January 21, 2000, a full rewrite 2.01 on April 11, 2000, and the
+renaming of CajScript 2 to Innerfuse in 2.23 on November 6, 2000. These dates
+reflect changelog entries rather than independently authenticated release dates.
+Standalone CajScript 1.0 was not obtained and was not verified byte-for-byte.
 
-## Полученные исходники
+## Obtained Sources
 
-| Набор | Объём проверки | Результат идентификации |
+| Set | Scope inspected | Identification result |
 |---|---|---|
-| IFPS 2.82, history: 14 марта 2002 | 19 Pascal/include, модифицированная копия из Ant Movie Catalog | 0 имён классов, units, редких маркеров и строк ≥15 символов из fingerprint |
-| IFPS3 1.04 / 1.20 beta3 / beta6 | 46 / 42 / 52 Pascal/include/def | Тот же результат; ограниченная достоверность происхождения ZIP, см. ниже |
-| Три дополнения IFPS3 с сайта автора | 4 / 2 / 15 исходных файлов | Тот же результат и ограничение provenance |
-| RemObjects HEAD и 2006, 2009, 2012–2016, 2020 | 9 срезов официального Git | Тот же результат |
-| Вся доступная история Git | 863 коммита, 1 201 уникальный Pascal/include blob, 238 230 870 байт | 0 вхождений восьми редких маркеров |
+| IFPS 2.82, history: March 14, 2002 | 19 Pascal/include files, modified copy from Ant Movie Catalog | 0 class names, units, rare markers, or fingerprint strings ≥15 chars |
+| IFPS3 1.04 / 1.20 beta3 / beta6 | 46 / 42 / 52 Pascal/include/def files | Same result; limited ZIP provenance confidence, see below |
+| Three IFPS3 add-ons from author's site | 4 / 2 / 15 source files | Same result and provenance limitation |
+| RemObjects HEAD and 2006, 2009, 2012–2016, 2020 | 9 snapshots from official Git | Same result |
+| Entire available Git history | 863 commits, 1,201 unique Pascal/include blobs, 238,230,870 bytes | 0 occurrences of eight rare markers |
 
-Это объём проверенного исходного текста, не размер библиотеки внутри игры.
-Скан всей истории ищет восемь маркеров; полное сравнение классов/units/строк
-выполнено для 16 выбранных наборов, а не для каждой ревизии Git.
-RemObjects HEAD закреплён на `20c4c18f8b73f9b27cd912751ee3e01070158101`.
+This is the volume of inspected source text, not the library size inside the game.
+The full-history scan searches for eight markers; full class/unit/string comparison
+was performed for 16 selected sets rather than every Git revision.
+RemObjects HEAD is pinned at `20c4c18f8b73f9b27cd912751ee3e01070158101`.
 
-Источники: [официальный Git](https://github.com/remobjects/pascalscript),
-[Ant Movie Catalog](https://antp.be/software/moviecatalog/sources), CDX и replay
-`carlo-kok.com/downloads/ifps3/`. Запросы, URL, статусы и хеши сохранены в JSON.
-Ant прямо распространяет изменённый IFPS2; это не pristine архив оригинального релиза.
+Sources: [official Git](https://github.com/remobjects/pascalscript),
+[Ant Movie Catalog](https://antp.be/software/moviecatalog/sources), CDX and replay of
+`carlo-kok.com/downloads/ifps3/`. Requests, URLs, statuses, and hashes are stored in JSON.
+Ant explicitly distributes a modified IFPS2; it is not a pristine original release archive.
 
-**Ограничение Web Archive:** все шесть replay-ответов являются читаемыми ZIP,
-но SHA1 их тел не совпал с digest строки CDX. Причина не установлена. Они
-изолированы от authenticated vendor comparisons, `identity_proof_eligible=false`;
-использованы только как закреплённые образцы текста для исследовательского
-сравнения и компиляции. Даже удачная компиляция не удостоверяет их происхождение.
-Torry вместо IFPS3 1.02 отдаёт страницу входа; UCLA возвращает HTTP 403.
-Они не выданы за скачанные исходники. Покрытие всех исторических релизов не заявляется.
+**Web Archive limitation:** all six replay responses are readable ZIPs,
+but the SHA1 of their bodies did not match the digest in the CDX line. The cause is undetermined.
+They are isolated from authenticated vendor comparisons (`identity_proof_eligible=false`)
+and used only as pinned text samples for exploratory comparison and compilation.
+Even successful compilation does not authenticate their provenance.
+Torry returns a login page instead of IFPS3 1.02; UCLA returns HTTP 403.
+Neither is represented as downloaded source. Coverage of all historical releases is not claimed.
 
-## Свежие компиляции Delphi 7
+## Fresh Delphi 7 Compilations
 
-`compile_probes.py` создаёт DLL с экспортами, удерживающими создание компилятора,
-VM и Compile; для IFPS2 — создание интерпретатора, SetText и RunScript.
-Экспорты нужны только линкеру: DLL и скрипты **не запускались**. Вендорские
-исходники не правились, дополнительные пустые VCL resources не потребовались.
+`compile_probes.py` builds a DLL with exports retaining compiler creation,
+VM, and `Compile`; for IFPS2, interpreter creation, `SetText`, and `RunScript`.
+Exports exist solely for the linker: neither DLLs nor scripts were **executed**. Vendor
+sources were not edited, and no extra empty VCL resources were needed.
 
-| Исходники | Состояние D7 | Удержано MAP-символов | Literal-кандидатов | Structural-кандидатов в игровом окне |
+| Sources | D7 status | Retained MAP symbols | Literal candidates | Structural candidates in game window |
 |---|---|---:|---:|---:|
-| IFPS2 2.82 / Ant | Успех | 93 | 0 | 0 |
-| IFPS3 1.04 | Успех | 242 | 1 | 0 |
-| IFPS3 beta3 | Успех | 371 | 5 | 5 |
-| IFPS3 beta6 | Успех | 381 | 6 | 8 |
-| RemObjects 2006 | Успех | 515 | 10 | 11 |
-| RemObjects 2015 | Успех | 553 | 10 | 11 |
-| RemObjects 2013 / HEAD | Процесс DCC32 завершился 0xC0000005 без диагностики | — | Не проверено | Не проверено |
+| IFPS2 2.82 / Ant | Success | 93 | 0 | 0 |
+| IFPS3 1.04 | Success | 242 | 1 | 0 |
+| IFPS3 beta3 | Success | 371 | 5 | 5 |
+| IFPS3 beta6 | Success | 381 | 6 | 8 |
+| RemObjects 2006 | Success | 515 | 10 | 11 |
+| RemObjects 2015 | Success | 553 | 10 | 11 |
+| RemObjects 2013 / HEAD | DCC32 process exited with 0xC0000005 without diagnostics | — | Not checked | Not checked |
 
-Все буквальные совпадения имеют длину **4–7 байт**: элементарные getters/setters,
-`min`. Это общие тела Delphi, встречающиеся и вне исследуемой подсистемы.
-Masked structural-кандидаты также не устанавливают связь исходников:
+All literal matches are **4–7 bytes** long: trivial getters/setters and `min`.
+These are generic Delphi bodies that also occur outside the target subsystem.
+Masked structural candidates likewise fail to establish source lineage:
 
-- 17 байт ErrorType в IFPS похожи на возврат имени компилятора при замаскированной
-  строковой константе и вызове RTL. Native `0052F5C8` возвращает `x64 Compiler`;
-  совпадение формы не даёт права привязать к нему класс ошибки IFPS.
-- Самая длинная форма — 45 байт: `TPSProcedure.Destroy`,
-  `TPSRuntimeAttribute.Destroy`, `TPSProcRec.Destroy` похожи на `0051702C`.
-  В исходниках это только освобождение одного поля плюс inherited Destroy.
-  Уже три разных класса RemObjects дают одну форму; принадлежность native
-  объекта и связи его полей с этими классами не установлены.
-- Остальное — коллекции и доступ к полям, 7–19 байт, часто несколько native VA.
+- 17 bytes of `ErrorType` in IFPS resemble returning a compiler name when the
+  string constant and RTL call are masked. Native `0052F5C8` returns `x64 Compiler`;
+  shape similarity does not justify binding an IFPS error class to it.
+- The longest shape is 45 bytes: `TPSProcedure.Destroy`,
+  `TPSRuntimeAttribute.Destroy`, and `TPSProcRec.Destroy` resemble `0051702C`.
+  In source this is just freeing one field plus `inherited Destroy`.
+  Three distinct RemObjects classes already yield the same shape; native object
+  identity and its field links to those classes are not established.
+- The rest are collection and field accessors, 7–19 bytes, often matching multiple native VAs.
 
-Literal-поиск использует фиксированный исторический индекс функций, structural —
-только окно `00517000..00536300`. Генерируемые тела ограничиваются MAP и полным
-достижимым CFG по существующему matcher; проверка не обрезает функции на первом RET.
-Поиск не является полным сравнением внеиндексного кода либо всех нелинкованных
-методов. Ни один кандидат не прошёл установление класса/ABI/bindings и строгий
-source proof; поэтому ни один не принят и source credit равен нулю.
+The literal search uses the fixed historical function index; structural matching scans
+only the `00517000..00536300` window. Generated bodies are bounded by MAP and the full
+reachable CFG per the existing matcher; verification does not truncate functions at the first RET.
+This search is neither a complete comparison of off-index code nor of all unlinked
+methods. No candidate passed class/ABI/binding establishment or strict source proof;
+therefore none was accepted and source credit is zero.
 
-## Файлы и повторение
+## Files and Reproduction
 
-- `source-comparison.json`, `all-history.json`: сравнение исходников и история.
-- `compiled-probes.json`: точные DPR, compiler commands/logs, SHA256 DLL/MAP,
-  все literal и structural-кандидаты с адресами и references.
-- `summary.json`, `verification.json`: закреплённые входы и проверка целостности.
-- Исходные архивы, checkout-срезы и продукты D7 лежат в исключённом из Git
-  `.local/pascal-script-lineage-20261117/`; хеши позволяют проверить их при наличии.
+- `source-comparison.json`, `all-history.json`: source comparison and history scan.
+- `compiled-probes.json`: exact DPRs, compiler commands/logs, DLL/MAP SHA256s,
+  and all literal and structural candidates with addresses and references.
+- `summary.json`, `verification.json`: pinned inputs and integrity check.
+- Original archives, checkout slices, and D7 outputs reside in gitignored
+  `.local/pascal-script-lineage-20261117/`; hashes allow verifying them when present.
 
-Команды выполняются с отдельным shared resource claim по CONTRIBUTING.md:
+Commands run under a separate shared resource claim per CONTRIBUTING.md:
 
 ```text
 python tools/recovery.py run --claim CLAIM -- python decomp/experiments/pascal-script-lineage-20261117/acquire.py
@@ -110,6 +110,6 @@ python tools/recovery.py run --claim CLAIM -- python decomp/experiments/pascal-s
 python tools/recovery.py run --claim CLAIM -- python decomp/experiments/pascal-script-lineage-20261117/verify.py
 ```
 
-`summarize.py` замораживает новый отчёт при осознанном обновлении исследования;
-не запускайте его вместо проверки сохранённых входов. Эта партия не устанавливает
-код и не требует нового EXE checkpoint. Runtime/source-edit стадии не выполнялись.
+`summarize.py` freezes a new report when intentionally refreshing the study;
+do not run it instead of verifying saved inputs. This batch installs no
+code and requires no new EXE checkpoint. Runtime and source-edit stages were not run.

@@ -1,9 +1,9 @@
-# Назначение действий и обновление Unicode-пунктов меню TNT
+# TNT Action Assignment and Unicode Menu Item Updates
 
-Из Pascal установлены два тела на 506 уникальных байт, из них 211 вне исторического индекса. Свежий Delphi MAP, VMT, полные CFG и relocation replay подтверждают интервалы. [Границы](forecast.json) · [Доказательства](proof.json)
+Two bodies totaling 506 unique bytes are installed from Pascal, including 211 outside the historical index. Fresh Delphi MAP, VMT, full CFGs, and relocation replay confirm the intervals. [Bounds](forecast.json) · [Proofs](proof.json)
 
-TTntMenuItem.ActionChange проверяет тип действия и интерфейс ITntAction, затем переносит Unicode-подпись и подсказку с учётом CheckDefaults. Подтверждены точный IID, перегрузка Supports, путь к унаследованному методу и очистка строк.
+TTntMenuItem.ActionChange checks the action type and ITntAction interface, then propagates the Unicode caption and hint respecting CheckDefaults. The exact IID, Supports overload, inherited method dispatch, and string cleanup are verified.
 
-В TntStdActn_AfterInherited_Assign сохраняется исходная обработка слабых ссылок на классы через SysInit.PtrToNil. Тесты отсутствующих классов используют ту же ячейку, что и базовый EXE. Восстановление этой ячейки и начальной инициализации SysInit остаётся отдельной задачей.
+TntStdActn_AfterInherited_Assign preserves the original weak class reference handling via SysInit.PtrToNil. Missing-class tests use the same cell as the base EXE. Recovering that cell and initial SysInit setup remains a separate task.
 
-После правки соберите [полный EXE](../../recovered/README.md). Проверьте назначение действия, смену подписи и подсказки, CheckDefaults и вызов унаследованного метода. Проверка редактирования и выполнения ожидается.
+After editing, build the [full EXE](../../recovered/README.md). Verify action assignment, caption and hint updates, CheckDefaults, and inherited method dispatch. Source-edit and runtime verification remain pending.

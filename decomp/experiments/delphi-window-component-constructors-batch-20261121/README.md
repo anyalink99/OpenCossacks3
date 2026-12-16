@@ -1,5 +1,5 @@
-# Конструкторы VCL и Indy
+# VCL and Indy Constructors
 
-Пакет включает конструкторы окон, списков изображений, и компонентов Indy. Проверка покрывает вызовы ClassCreate и AfterConstruction, флаг выделения, размер локального стека, восстановление сохраняемых регистров, все FS-операции и парные обработчики finally. Для каждого тела проверяются точная декларация в свежем MAP, отдельное свидетельство native-владения, все адресные поля и побайтовый replay.
+This batch covers constructors for windows, image lists, and Indy components. Verification checks `ClassCreate` and `AfterConstruction` calls, the allocation flag, local stack size, callee-saved register restoration, all `FS` operations, and paired `finally` handlers. For each body, the exact declaration in a fresh MAP, independent native ownership evidence, all address fields, and byte-for-byte replay are verified.
 
-Проверки изменения исходника и поведения остаются открытыми.
+Source modification and behavioral checks remain open.

@@ -1,86 +1,86 @@
-# B0 Адреса сгенерированного кода и время жизни буферов
+# B0 Generated Code Addresses and Buffer Lifetimes
 
-Статическое исследование закреплённого EXE. Task B0, claim
-`a7068ff2-c1a4-4360-97b6-2a90f537d54f`. Новых исходных native-тел и source credit нет.
-Игра, DLL и native runtime-пробы не запускались. Наблюдения отделены от гипотез
-и будущих требований к instrumentation.
+Static study of the pinned EXE. Task B0, claim
+`a7068ff2-c1a4-4360-97b6-2a90f537d54f`. No new source-backed native bodies or source credit are added.
+Neither the game, DLLs, nor native runtime probes were executed. Observations are separated from hypotheses
+and future instrumentation requirements.
 
-## Проверенные результаты
+## Verified Results
 
-[evidence.json](evidence.json) содержит 19 ограниченных окон, 17 проверяемых
-машинных свидетелей и 24 прямых вызова source dispatch в двух parser-функциях.
-Окна не объявляются новыми границами владения. Например, окно stream destructor
-захватывает и соседний helper: вывод о destructor ограничен возвратом `0052D9FA`.
-Для parser используются отдельные chunks frozen index, исключающие таблицы
-переходов; линейный decode через таблицы был отвергнут на первом проходе.
-Побайтово сверены и переиспользованы старые `mechanism.json` свидетельства.
+[evidence.json](evidence.json) contains 19 bounded windows, 17 verifiable
+machine witnesses, and 24 direct calls to source dispatch across two parser functions.
+Windows are not declared as new ownership boundaries. For example, the stream destructor window
+also spans a neighboring helper: the conclusion about the destructor is limited to the return at `0052D9FA`.
+For the parser, separate frozen-index chunks excluding jump tables are used;
+linear decoding across jump tables was rejected on the first pass.
+Previous `mechanism.json` evidence was re-verified byte-for-byte and reused.
 
-| Наблюдение | Native свидетельство | Следствие для B |
+| Observation | Native witness | Implication for B |
 | --- | --- | --- |
-| Parser передаёт координаты токена | `00535774` и `00535B90`: 24 calls к `00534988`; например `005357DF` читает token +15, `005357E3` token +19 | Строка/колонка известны во время компиляции, но byte-offset convention ещё нужно связать с A |
-| Debug emission зависит от режима и Skip | Принятый `EmitLocation`, VA `00534988`, проверенная связь с `0052AD2C` | Отсутствие runtime debug hooks не означает отсутствие исходных координат на compiler boundary |
-| Команда копируется как 57 байт | `00529268`: 14 DWORD и 1 byte, индекс *39h | Нельзя считать адрес временного record постоянным command ID |
-| Flatten добавляет prologue и заменяет kind-1 | `0052EA54`: append calls до цикла; `0052EBDB` проверяет command +38 == 1, ветка создаёт новые команды; обычный путь `0052ECF2` копирует команду | Нужен явный перенос origin sidecar через flatten, включая synthetic/unknown helpers |
-| Resolve меняет аргументы до encoding | `0052E454`, вызывается `Finish` до цикла `EncodeNative` | Размер/смещение до этого этапа не считать окончательным |
-| Finish кодирует весь поток и затем relocates | `0052E322` → `0052DA48`, затем `0052E331` → `0052DE34` | Интервалы собирать на реальном final-pass Position; bytes фиксировать после relocation |
-| Возвращается ёмкость, а Position сбрасывается | `0052E34E` читает +14; `0052E369` очищает +18 | code_size нужно захватить отдельно до reset, не брать output Size за точную длину |
-| Relocation не сокращает буфер до Position | Старое свидетельство `0052DE41–46`; Grow `0052DFEE` сравнивает requested с Position и выходит при <= | Нельзя включать неиспользованный хвост allocation в последнюю исходную строку |
-| Installer сначала освобождает прежний буфер | `0051F8B3–BD` читает старый +4C/+5C и вызывает `0051F1A0` | Retire прежнего поколения до освобождения памяти; новый ID при повторном использовании адреса |
-| Освобождение включает cache flush и FreeMem boundary | `0051F1A0`: GetCurrentProcess, FlushInstructionCache, затем `00402EAC` | Нельзя хранить borrowed pointer как долговременный snapshot |
-| Reset и destructor приходят в installer с nil/0 | `0051F904` и `0051F7C8` вызывают virtual +54; TDSProgram destructor из VMT идёт через `0051F7C8` | Registry должен видеть unload/reset, не только успешную компиляцию |
-| Незавершённый stream сохраняет владение буфером | Stream destructor `0052D9B4` освобождает +10 через realloc boundary; успешный Finish обнуляет +10 | Ошибка resolve/encode/relocate не публикует успешное поколение; provisional state очищается |
+| Parser passes token coordinates | `00535774` and `00535B90`: 24 calls to `00534988`; e.g., `005357DF` reads `token +15`, `005357E3` reads `token +19` | Line/column are known at compile time, but the byte-offset convention still needs to be aligned with A |
+| Debug emission depends on mode and `Skip` | Accepted `EmitLocation`, VA `00534988`, verified link to `0052AD2C` | Absence of runtime debug hooks does not mean source coordinates are absent at the compiler boundary |
+| Command is copied as 57 bytes | `00529268`: 14 DWORDs and 1 byte, index `*39h` | The address of a temporary record cannot be treated as a persistent command ID |
+| Flatten inserts a prologue and replaces kind-1 | `0052EA54`: append calls before the loop; `0052EBDB` checks `command +38 == 1`, branch creates new commands; normal path `0052ECF2` copies the command | Explicit origin-sidecar propagation across flatten is required, including synthetic/unknown helpers |
+| Resolve mutates arguments before encoding | `0052E454`, called by `Finish` before the `EncodeNative` loop | Sizes/offsets prior to this stage must not be treated as final |
+| Finish encodes the entire stream and then relocates | `0052E322` → `0052DA48`, then `0052E331` → `0052DE34` | Collect ranges on the actual final-pass `Position`; freeze bytes only after relocation |
+| Capacity is returned while `Position` is reset | `0052E34E` reads `+14`; `0052E369` clears `+18` | `code_size` must be captured separately before reset; do not take output `Size` as the exact length |
+| Relocation does not shrink the buffer to `Position` | Prior witness `0052DE41–46`; `Grow` `0052DFEE` compares requested size to `Position` and exits when `<=` | Do not attribute the unused allocation tail to the last source line |
+| Installer frees the previous buffer first | `0051F8B3–BD` reads old `+4C`/`+5C` and calls `0051F1A0` | Retire the previous generation before freeing memory; assign a new ID on address reuse |
+| Freeing includes cache flush and `FreeMem` boundary | `0051F1A0`: `GetCurrentProcess`, `FlushInstructionCache`, then `00402EAC` | Do not hold a borrowed pointer as a long-lived snapshot |
+| Reset and destructor enter the installer with `nil`/`0` | `0051F904` and `0051F7C8` call virtual `+54`; `TDSProgram` destructor from VMT goes through `0051F7C8` | Registry must observe unload/reset, not only successful compilation |
+| Unfinished stream retains buffer ownership | Stream destructor `0052D9B4` frees `+10` through the realloc boundary; successful `Finish` zeros `+10` | A resolve/encode/relocate failure does not publish a live generation; provisional state is discarded |
 
-Семантическое имя `FreeMem` для `00402EAC` переиспользуется из существующих
-RTL-идентификаций. Новые ownership/ABI proofs этих тел здесь не заявлены.
+The semantic name `FreeMem` for `00402EAC` is reused from existing
+RTL identifications. No new ownership/ABI proofs for these bodies are claimed here.
 
-## Контракт адаптера для B
+## Adapter Contract for B
 
-1. В compiler source-location boundary получать program/stream identity и сырые
-   line/column. Конвертация в merged byte span требует подтверждения от A и
-   tokenizer; неизвестную колонку нельзя интерпретировать как byte offset.
-2. Каждой логической команде присваивать стабильный ID вне 57-byte native record.
-   Переносить происхождение при копировании и flatten; generated prologue,
-   epilogue и помощники получают отдельный reason или доказанный origin.
-3. После Resolve, перед каждым финальным Encode, сохранить текущую Position.
-   После Encode получить end; нулевой размер не создаёт машинного интервала.
-   Сбой любого этапа отменяет draft. Данные до relocation не выдаются за final bytes.
-4. До обнуления Position в Finish зафиксировать code_size; после relocation
-   скопировать именно code_size байт и сохранить map. Перед installer сохранить
-   allocation_size отдельно и связать новый указатель с generation ID.
-5. До installer освобождения прежнего указателя завершить его поколение в том же
-   порядке событий. Null installation и destructor также закрывают поколение.
-   Исполнение освобождаемого кода другим потоком и race-free snapshot требуют
-   самостоятельного контракта; single-thread lifetime не доказан этим анализом.
+1. At the compiler source-location boundary, capture program/stream identity and raw
+   line/column. Converting to a merged byte span requires confirmation from A and the
+   tokenizer; an unknown column must not be interpreted as a byte offset.
+2. Assign each logical command a stable ID outside the 57-byte native record.
+   Propagate provenance across copies and flatten; generated prologue,
+   epilogue, and helpers receive an explicit reason or proven origin.
+3. After `Resolve`, before each final `Encode`, record the current `Position`.
+   After `Encode`, record the end; zero-length spans do not create machine ranges.
+   Failure at any stage cancels the draft. Pre-relocation data is never published as final bytes.
+4. Capture `code_size` before `Position` is zeroed in `Finish`; after relocation,
+   copy exactly `code_size` bytes and save the map. Before the installer runs, record
+   `allocation_size` separately and bind the new pointer to a generation ID.
+5. Before the installer frees the previous pointer, retire its generation in the same
+   event order. Null installation and destructor calls also retire the generation.
+   Execution of freed code on another thread and race-free snapshots require an
+   independent contract; single-thread lifetime is not proven by this analysis.
 
-Предпочтителен явный source adapter в диагностической сборке. Пока producer
-не подключён, host builder/registry может проверяться только на synthetic traces;
-это не готовая карта реальной игры. Подмена текущего body адресным detour без
-доказанного ABI, полного stolen-instruction relocation и ownership не допускается.
+An explicit source adapter in the diagnostic build is preferred. Until a producer
+is wired in, the host builder/registry can only be tested on synthetic traces;
+that is not a ready map of the live game. Replacing a live body via an address detour without
+proven ABI, full stolen-instruction relocation, and ownership is not permitted.
 
-## Что остаётся неизвестным
+## What Remains Unknown
 
-- Полнота вызовов EmitLocation для всех синтаксических конструкций и точность
-  выражений внутри одной строки. Найденные 24 вызова не доказывают полное покрытие.
-- Точная связь сырых координат tokenizer с исходными byte spans, включая
-  вложенные включения и преобразования загрузчика — стык с A0/A.
-- Sidecar через все создаваемые/копируемые команды, дополнительные buffers,
-  concurrency и исключения при создании/замене программ.
-- Полный source-edit build route, включающий producer, registry и DLL boundary.
-  Ни снятие trace с игры, ни поведение изменённого EXE пока не подтверждены.
+- Completeness of `EmitLocation` calls across all syntactic constructs and intra-line
+  expression precision. The 24 calls found do not prove full coverage.
+- Exact mapping between raw tokenizer coordinates and source byte spans, including
+  nested includes and loader transformations — interface with A0/A.
+- Sidecar propagation across all created/copied commands, auxiliary buffers,
+  concurrency, and exceptions during program creation/replacement.
+- Full source-edit build route including producer, registry, and DLL boundary.
+  Neither capturing a trace from the game nor running a modified EXE has been verified yet.
 
-Эти пункты — конкретные обязательства B и последующей интеграции, а не повод
-выдать ближайшую debug-точку за exact. B0 завершает исследование текущих точек
-вмешательства и рисков; он не завершает саму диагностику.
+These items are concrete obligations for B and subsequent integration, not a reason to
+present the nearest debug point as exact. B0 concludes the survey of current hook points
+and risks; it does not complete diagnostics itself.
 
-## Воспроизведение
+## Reproduction
 
 ```powershell
 python tools/diagnostics_workflow.py run B0 -- python decomp/experiments/diagnostics-code/research.py
 python tools/diagnostics_workflow.py run B0 -- python decomp/experiments/diagnostics-code/verify_flatten.py
 ```
 
-Первый proof-producing проход выполнялся с `--freeze`: проверил native SHA,
-17 instruction witnesses, 24 callsites, VMT destructor pointers и старые
-свидетельства, затем записал неизменяемый evidence. Обычный режим перечитывает
-байты и сравнивает результат с ним. `verify_flatten.py` проверяет ещё 12 точных
-инструкций на пути переноса команд. Все проверки статические.
+The initial proof-producing pass ran with `--freeze`: it verified the native SHA,
+17 instruction witnesses, 24 callsites, VMT destructor pointers, and prior
+evidence, then wrote the immutable evidence file. Normal mode re-reads the
+bytes and compares against it. `verify_flatten.py` checks 12 additional exact
+instructions along the command-copy path. All checks are static.
