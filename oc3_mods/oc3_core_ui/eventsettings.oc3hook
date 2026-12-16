@@ -76,9 +76,27 @@ mode = before_line
       end;
       if (tag>=9300) and (tag<=9399) then
       begin
+         var oc3ScrollPos : Float = 0;
+         var oc3OldScroll : Integer = GetGUIElementIndexByNameParent(elmname+'.col3.back2.oc3_mods_scroll', _gui_GetTop);
+         if (oc3OldScroll <> 0) then
+         begin
+            var oc3OldVScroll : Integer = GetGUIElementVScroll(oc3OldScroll);
+            if (oc3OldVScroll <> 0) then
+               oc3ScrollPos := GetGUIScrollBarPosition(oc3OldVScroll);
+         end;
          var oc3MIdx : Integer = tag - 9300;
          OC3_ModToggle(oc3MIdx);
          ExecuteState(showstate);
+         if (oc3ScrollPos > 0) then
+         begin
+            var oc3NewScroll : Integer = GetGUIElementIndexByNameParent(elmname+'.col3.back2.oc3_mods_scroll', _gui_GetTop);
+            if (oc3NewScroll <> 0) then
+            begin
+               var oc3NewVScroll : Integer = GetGUIElementVScroll(oc3NewScroll);
+               if (oc3NewVScroll <> 0) then
+                  SetGUIScrollBarPosition(oc3NewVScroll, oc3ScrollPos);
+            end;
+         end;
          exit;
       end;
       exit;

@@ -272,6 +272,7 @@ mode = after_line
       end;
 
       oc3Cnt := OC3_ModCount;
+      var oc3HasConflict : Boolean = False;
       oc3Y := 10;
       if (oc3Cnt <= 0) then
       begin
@@ -291,6 +292,12 @@ mode = after_line
                oc3TagTxt := '[' + OC3_SanitizeText(OC3_GetLocText('tag.workshop')) + ']'
             else
                oc3TagTxt := '[' + OC3_SanitizeText(OC3_GetLocText('tag.local')) + ']';
+            var oc3Conf : String = OC3_SanitizeText(OC3_ModGetConflict(oc3Idx));
+            if (oc3Conf <> '') then
+            begin
+               oc3HasConflict := True;
+               oc3TagTxt := oc3TagTxt + ' [' + OC3_SanitizeText(OC3_GetLocText('tag.conflict')) + ': ' + oc3Conf + ']';
+            end;
             oc3Hint := oc3Txt + ' ' + oc3TagTxt;
             oc3Cb := _gui_CreateCheckBox('oc3_wmod_' + IntToStr(oc3Idx), oc3Scroll, oc3IsPend, gc_halParentLeft, gc_valParentTop, oc3X+cCheckboxXOffset, oc3Y, eventstate, oc3Hint, 9300+oc3Idx, bupdate);
             SetGUIElementHint(oc3Cb, oc3Hint);
@@ -299,8 +306,11 @@ mode = after_line
             var oc3LblHnd : Integer = _gui_CreateText('t', oc3Cb, oc3DispTitle, gc_halParentLeft, gc_valParentTop, cCheckboxTextOffsetX, cCheckboxTextOffsetY, oc3Col3W-64, 0, gc_halLeft, gc_valTop, gc_font_serif_12, btncolor, bupdate);
             var oc3LblH : Integer = GetGUIElementHeight(oc3LblHnd);
             if (oc3LblH < 16) then oc3LblH := 16;
-            _gui_CreateText('tb', oc3Cb, oc3TagTxt, gc_halParentLeft, gc_valParentTop, cCheckboxTextOffsetX, cCheckboxTextOffsetY+oc3LblH, oc3Col3W-64, 0, gc_halLeft, gc_valTop, gc_font_serif_11, tipcolor, bupdate);
-            oc3Y := oc3Y + oc3LblH + 22;
+            var oc3DispTag : String = GetGUIWrappedTextFormatByFont(gUIConst.font[gc_font_serif_11], oc3TagTxt, oc3Col3W - 64);
+            var oc3TagHnd : Integer = _gui_CreateText('tb', oc3Cb, oc3DispTag, gc_halParentLeft, gc_valParentTop, cCheckboxTextOffsetX, cCheckboxTextOffsetY+oc3LblH, oc3Col3W-64, 0, gc_halLeft, gc_valTop, gc_font_serif_11, tipcolor, bupdate);
+            var oc3TagH : Integer = GetGUIElementHeight(oc3TagHnd);
+            if (oc3TagH < 14) then oc3TagH := 14;
+            oc3Y := oc3Y + oc3LblH + oc3TagH + 10;
          end;
       end;
 
@@ -310,14 +320,15 @@ mode = after_line
       SetGUIElementHeight(oc3Scroll, oc3Y);
 
       // Status line + native Apply & Reload Mods button
-      var oc3Status : String = OC3_SanitizeText(OC3_ModGetStatus);
-      if (oc3Status = '') then
-      begin
-         if (not OC3_ModCanReload) then
-            oc3Status := OC3_SanitizeText(OC3_GetLocText('msg.menuonly'))
-         else if OC3_ModHasPending then
-            oc3Status := OC3_SanitizeText(OC3_GetLocText('msg.pending'));
-      end;
+      var oc3Status : String = '';
+      if (not OC3_ModCanReload) then
+         oc3Status := OC3_SanitizeText(OC3_GetLocText('msg.menuonly'))
+      else if oc3HasConflict then
+         oc3Status := OC3_SanitizeText(OC3_GetLocText('msg.conflict'))
+      else if OC3_ModHasPending then
+         oc3Status := OC3_SanitizeText(OC3_GetLocText('msg.pending'))
+      else
+         oc3Status := OC3_SanitizeText(OC3_ModGetStatus);
       if (oc3Status <> '') then
          _gui_CreateText('oc3_mod_status', elmCol3Background, oc3Status, gc_halParentMiddle, gc_valParentBottomHeight, 0, -56, oc3Col3W-20, 0, gc_halMiddle, gc_valTop, gc_font_serif_11, tipcolor, bupdate);
 

@@ -59,6 +59,7 @@ function DScriptOC3_ModHasPending: Boolean; stdcall;
 function DScriptOC3_ModCanReload: Boolean; stdcall;
 function DScriptOC3_ModApplyReload: Boolean; stdcall;
 function DScriptOC3_ModGetStatus: AnsiString; stdcall;
+function DScriptOC3_ModGetConflict(const idx: Integer): AnsiString; stdcall;
 
 { Telemetry (XPortSettings.gFrameStageTimings) }
 function DScriptOC3_GetFps: Single; stdcall;
@@ -89,7 +90,7 @@ const
   { 11-Language Localization Tables (en, ru, uk, de, fr, pl, es, it, cs, po, tu)
     Stored as raw UTF-8 bytes and converted at runtime to the exact Windows ANSI
     code page expected by Cossacks 3 bitmap fonts (CP1251/1250/1254/1252). }
-  cOC3LocTable: array[0..42] of TOC3LocEntry = (
+  cOC3LocTable: array[0..44] of TOC3LocEntry = (
     (Key: 'tab.engine'; Text: (
       'Engine',    { en }
       'Движок',    { ru }
@@ -638,6 +639,32 @@ const
       'Změny módů připraveny k použití',       { cs }
       'Alterações de mods prontas a aplicar',  { po }
       'Uygulanacak mod değişiklikleri hazır'   { tu }
+    )),
+    (Key: 'tag.conflict'; Text: (
+      'Conflict',   { en }
+      'Конфликт',   { ru }
+      'Конфлікт',   { uk }
+      'Konflikt',   { de }
+      'Conflit',    { fr }
+      'Konflikt',   { pl }
+      'Conflicto',  { es }
+      'Conflitto',  { it }
+      'Konflikt',   { cs }
+      'Conflito',   { po }
+      'Çakışma'     { tu }
+    )),
+    (Key: 'msg.conflict'; Text: (
+      'Mod conflict detected! Disable one of the marked mods',       { en }
+      'Обнаружен конфликт модов! Отключите один из отмеченных',      { ru }
+      'Виявлено конфлікт модів! Вимкніть один із позначених',        { uk }
+      'Mod-Konflikt erkannt! Deaktiviere eine markierte Mod',        { de }
+      'Conflit de mods détecté ! Désactivez un mod marqué',          { fr }
+      'Wykryto konflikt modów! Wyłącz jeden z oznaczonych',          { pl }
+      '¡Conflicto de mods! Desactiva uno de los marcados',           { es }
+      'Conflitto mod rilevato! Disattiva una delle mod segnate',     { it }
+      'Zjištěn konflikt módů! Vypněte jeden z označených',           { cs }
+      'Conflito de mods! Desative um dos mods marcados',             { po }
+      'Mod çakışması! İşaretli modlardan birini kapatın'             { tu }
     ))
   );
 
@@ -1273,6 +1300,16 @@ begin
   Result := EnsureNativeGuiAnsi(LiveModLastStatus, GetCurrentPortLang);
 end;
 
+function DScriptOC3_ModGetConflict(const idx: Integer): AnsiString; stdcall;
+begin
+  if (idx < 0) or (idx >= LiveModCount) then
+  begin
+    Result := '';
+    Exit;
+  end;
+  Result := EnsureNativeGuiAnsi(LiveModGetConflict(idx), GetCurrentPortLang);
+end;
+
 {------------------------------------------------------------------------------
   5. Telemetry (XPortSettings.gFrameStageTimings)
 ------------------------------------------------------------------------------}
@@ -1429,6 +1466,11 @@ begin
   Result := '';
 end;
 
+function DScriptOC3_ModGetConflict(const idx: Integer): AnsiString; stdcall;
+begin
+  Result := '';
+end;
+
 function DScriptOC3_GetFps: Single; stdcall;
 begin
   Result := 0.0;
@@ -1481,6 +1523,7 @@ begin
   ScriptUnit.CreateFunction(' function OC3_ModCanReload: Boolean', @DScriptOC3_ModCanReload);
   ScriptUnit.CreateFunction(' function OC3_ModApplyReload: Boolean', @DScriptOC3_ModApplyReload);
   ScriptUnit.CreateFunction(' function OC3_ModGetStatus: String', @DScriptOC3_ModGetStatus);
+  ScriptUnit.CreateFunction(' function OC3_ModGetConflict(const idx: Integer): String', @DScriptOC3_ModGetConflict);
 
   { 5. Telemetry (XPortSettings.gFrameStageTimings) }
   ScriptUnit.CreateFunction(' function OC3_GetFps: Float', @DScriptOC3_GetFps);

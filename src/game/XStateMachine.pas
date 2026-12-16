@@ -775,6 +775,17 @@ var
   Previous: TXStateMachine;
 begin
   Index := IndexOfState(state);
+  if (Index < 0) and SameText(state, 'ShowCustomGameBetter') then
+  begin
+    {$IFNDEF UTILITY}
+    eLog('TXStateMachine.ExecuteState: missing state [%s] (mod menu.aix conflict), falling back to ShowCustomGame', [state]);
+    {$ENDIF}
+    Index := IndexOfState('ShowCustomGame');
+  end
+  {$IFNDEF UTILITY}
+  else if Index < 0 then
+    eLog('TXStateMachine.ExecuteState: missing state [%s]', [state]);
+  {$ENDIF}
   if Index >= 0 then
   begin
     ScriptMgr := DMScript;

@@ -72,9 +72,11 @@ type
     FileCount: Integer;
   end;
 
-procedure LiveModRefreshList;
+procedure LiveModRefreshList(ResetPending: Boolean = False);
+procedure LiveModResetPending;
 function LiveModCount: Integer;
 function LiveModGetEntry(Index: Integer): TLiveModEntry;
+function LiveModGetConflict(Index: Integer): AnsiString;
 procedure LiveModTogglePending(Index: Integer);
 procedure LiveModSetPending(Index: Integer; Enabled: Boolean);
 function LiveModHasPendingChanges: Boolean;
@@ -647,14 +649,20 @@ end;
   Public Mod List & Staging API
 ------------------------------------------------------------------------------}
 
-procedure LiveModRefreshList;
+procedure LiveModRefreshList(ResetPending: Boolean = False);
 var
   ModLibrary: TOSWModLibrary;
   ModLib: TOSWModLib;
-  I, OutCount: Integer;
+  PrevMods: array of TLiveModInternal;
+  I, J, OutCount: Integer;
   WID: UInt64;
   IsWs: Boolean;
 begin
+  if not ResetPending then
+    PrevMods := gLiveMods
+  else
+    PrevMods := nil;
+
   gLiveMods := nil;
   gListInitialized := True;
 
@@ -684,23 +692,119 @@ begin
     gLiveMods[OutCount].Entry.ActiveEnabled := not ModLib.FDisabled;
     gLiveMods[OutCount].Entry.PendingEnabled := not ModLib.FDisabled;
     gLiveMods[OutCount].Entry.FileCount := ModLib.GetCountOfFiles;
+
+    { Preserve staged enable/disable toggles across UI refreshes until reload or explicit reset }
+    if (not ResetPending) and (Length(PrevMods) > 0) then
+    begin
+      for J := 0 to Length(PrevMods) - 1 do
+      begin
+        if ((WID > 0) and (PrevMods[J].Entry.WorkshopID = WID)) or
+           SameText(PrevMods[J].Entry.DirPath, ModLib.FDirectory) then
+        begin
+          gLiveMods[OutCount].Entry.PendingEnabled := PrevMods[J].Entry.PendingEnabled;
+          Break;
+        end;
+      end;
+    end;
+
     Inc(OutCount);
   end;
 
   SetLength(gLiveMods, OutCount);
 end;
 
+procedure LiveModResetPending;
+var
+  I: Integer;
+begin
+  for I := 0 to Length(gLiveMods) - 1 do
+    gLiveMods[I].Entry.PendingEnabled := gLiveMods[I].Entry.ActiveEnabled;
+end;
+
+function IsCriticalModScriptFile(const RelPath: AnsiString): Boolean;
+var
+  Ext: AnsiString;
+begin
+  Ext := LowerCase(ExtractFileExt(RelPath));
+  Result := (Ext = '.aix') or (Ext = '.script') or (Ext = '.inc');
+end;
+
+function LiveModGetConflict(Index: Integer): AnsiString;
+var
+  ModLibrary: TOSWModLibrary;
+  ModA, ModB: TOSWModLib;
+  J, K: Integer;
+  RelPath, BestFile, BestOther: AnsiString;
+begin
+  Result := '';
+  if not gListInitialized then
+    LiveModRefreshList;
+  if (Index < 0) or (Index >= Length(gLiveMods)) then
+    Exit;
+  if not gLiveMods[Index].Entry.PendingEnabled then
+    Exit;
+  if (vApplicationFileIO = nil) or (vApplicationFileIO.FMods = nil) then
+    Exit;
+
+  ModLibrary := vApplicationFileIO.FMods;
+  if (gLiveMods[Index].LibIndex < 0) or (gLiveMods[Index].LibIndex >= ModLibrary.GetCount) then
+    Exit;
+
+  ModA := ModLibrary.GetMod(gLiveMods[Index].LibIndex);
+  if (ModA = nil) or (ModA.FFiles = nil) or (ModA.FFiles.Count = 0) then
+    Exit;
+
+  BestFile := '';
+  BestOther := '';
+
+  for J := 0 to Length(gLiveMods) - 1 do
+  begin
+    if (J = Index) or (not gLiveMods[J].Entry.PendingEnabled) then
+      Continue;
+    if (gLiveMods[J].LibIndex < 0) or (gLiveMods[J].LibIndex >= ModLibrary.GetCount) then
+      Continue;
+
+    ModB := ModLibrary.GetMod(gLiveMods[J].LibIndex);
+    if (ModB = nil) or (ModB.FFiles = nil) or (ModB.FFiles.Count = 0) then
+      Continue;
+
+    for K := 0 to ModA.FFiles.Count - 1 do
+    begin
+      RelPath := ModA.FFiles[K];
+      if not IsCriticalModScriptFile(RelPath) then
+        Continue;
+      if ModB.FileIndex(RelPath) >= 0 then
+      begin
+        { Prioritize menu.aix / .aix conflicts first as they break missing state transitions }
+        if SameText(ExtractFileExt(RelPath), '.aix') then
+        begin
+          Result := gLiveMods[J].Entry.Title + ' (' + ExtractFileName(RelPath) + ')';
+          Exit;
+        end;
+        if BestFile = '' then
+        begin
+          BestFile := ExtractFileName(RelPath);
+          BestOther := gLiveMods[J].Entry.Title;
+        end;
+      end;
+    end;
+  end;
+
+  if BestFile <> '' then
+    Result := BestOther + ' (' + BestFile + ')';
+end;
+
 function LiveModCount: Integer;
 begin
   if not gListInitialized then
-    LiveModRefreshList;
+    LiveModRefreshList(False);
   Result := Length(gLiveMods);
 end;
 
 function LiveModGetEntry(Index: Integer): TLiveModEntry;
 begin
   if not gListInitialized then
-    LiveModRefreshList;
+    LiveModRefreshList(False);
   if (Index < 0) or (Index >= Length(gLiveMods)) then
   begin
     Result.Index := -1;
@@ -719,7 +823,7 @@ end;
 procedure LiveModTogglePending(Index: Integer);
 begin
   if not gListInitialized then
-    LiveModRefreshList;
+    LiveModRefreshList(False);
   if (Index < 0) or (Index >= Length(gLiveMods)) then
     Exit;
   gLiveMods[Index].Entry.PendingEnabled := not gLiveMods[Index].Entry.PendingEnabled;
@@ -728,7 +832,7 @@ end;
 procedure LiveModSetPending(Index: Integer; Enabled: Boolean);
 begin
   if not gListInitialized then
-    LiveModRefreshList;
+    LiveModRefreshList(False);
   if (Index < 0) or (Index >= Length(gLiveMods)) then
     Exit;
   gLiveMods[Index].Entry.PendingEnabled := Enabled;
@@ -1028,7 +1132,7 @@ begin
     Exit;
 
   if not gListInitialized then
-    LiveModRefreshList;
+    LiveModRefreshList(False);
 
   ModLibrary := vApplicationFileIO.FMods;
 
@@ -1109,7 +1213,7 @@ begin
     end;
   end;
 
-  LiveModRefreshList;
+  LiveModRefreshList(True);
   if IsDMScriptInitialized and DMScript.HasErrors then
     gLastStatus := 'Reloaded ' + IntToStr(ActiveCount) + ' active mods (script warnings)'
   else
