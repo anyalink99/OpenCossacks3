@@ -1,0 +1,380 @@
+#!/usr/bin/env python3
+"""Package a standalone OpenCossacks3 Win64 player release ZIP.
+
+Bundles:
+  - cossacks64.exe (compiled from src/engine.dpr with FPC -O3)
+  - win64/ open-source audio runtime DLLs (OpenAL32.dll, ogg.dll, vorbis.dll,
+    vorbisfile.dll) + alsoft.ini
+  - Zero-Python INSTALL_TO_STEAM.bat and RESTORE_STEAM_ORIGINAL.bat launchers
+    (built-in Windows PowerShell locates Steam, backs up original cossacks.exe,
+    copies steam_api64.dll from the user's own local Steam installation if
+    available, and installs win64/ + cossacks64.exe cleanly and reversibly)
+  - README.txt and LICENSE
+
+Proprietary Valve binaries (steam_api64.dll) and Cossacks 3 game assets are
+never bundled into the archive.
+"""
+
+from __future__ import annotations
+
+import argparse
+import hashlib
+import shutil
+import struct
+import sys
+import zipfile
+from pathlib import Path
+
+REPO_ROOT = Path(__file__).resolve().parent.parent
+DEFAULT_EXE = REPO_ROOT / ".local" / "build_win64" / "exe" / "cossacks64.exe"
+DEFAULT_RUNTIME_DIR = REPO_ROOT / ".local" / "runtime_win64"
+DEFAULT_OUT_DIR = REPO_ROOT / ".local" / "release"
+
+OPEN_SOURCE_DLLS = (
+    "OpenAL32.dll",
+    "ogg.dll",
+    "vorbis.dll",
+    "vorbisfile.dll",
+)
+
+ALSOFT_INI_DEFAULT = """[general]
+drivers = wasapi,dsound,winmm
+channels = stereo
+sample-type = float32
+frequency = 48000
+periods = 3
+period_size = 512
+sources = 256
+slots = 64
+hrtf = false
+resampler = cubic
+"""
+
+INSTALL_BAT_CONTENT = r"""@echo off
+setlocal
+title OpenCossacks3 Win64 - Install to Steam
+powershell -NoProfile -ExecutionPolicy Bypass -File "%~dp0win64\install_steam.ps1" -Action install %*
+set "RC=%ERRORLEVEL%"
+echo.
+pause
+exit /b %RC%
+"""
+
+RESTORE_BAT_CONTENT = r"""@echo off
+setlocal
+title OpenCossacks3 Win64 - Restore Original Steam Executable
+powershell -NoProfile -ExecutionPolicy Bypass -File "%~dp0win64\install_steam.ps1" -Action restore %*
+set "RC=%ERRORLEVEL%"
+echo.
+pause
+exit /b %RC%
+"""
+
+INSTALL_PS1_CONTENT = r"""param(
+    [ValidateSet("install", "restore", "status")]
+    [string]$Action = "install",
+    [string]$SteamDir = ""
+)
+
+$ErrorActionPreference = "Stop"
+
+function Test-PeMachine([string]$FilePath) {
+    if (-not (Test-Path -LiteralPath $FilePath)) { return 0 }
+    $fs = [System.IO.File]::OpenRead($FilePath)
+    try {
+        $br = New-Object System.IO.BinaryReader($fs)
+        if ($fs.Length -lt 64) { return 0 }
+        $mz = $br.ReadBytes(2)
+        if ($mz[0] -ne 0x4D -or $mz[1] -ne 0x5A) { return 0 }
+        $fs.Seek(0x3C, [System.IO.SeekOrigin]::Begin) | Out-Null
+        $peOff = $br.ReadInt32()
+        if ($peOff -lt 64 -or ($peOff + 6) -gt $fs.Length) { return 0 }
+        $fs.Seek($peOff, [System.IO.SeekOrigin]::Begin) | Out-Null
+        $sig = $br.ReadBytes(4)
+        if ($sig[0] -ne 0x50 -or $sig[1] -ne 0x45 -or $sig[2] -ne 0 -or $sig[3] -ne 0) { return 0 }
+        return $br.ReadUInt16()
+    } finally {
+        $fs.Close()
+    }
+}
+
+function Find-SteamRoots {
+    $roots = New-Object System.Collections.Generic.List[string]
+    foreach ($regPath in @(
+        "HKCU:\Software\Valve\Steam",
+        "HKLM:\SOFTWARE\WOW6432Node\Valve\Steam",
+        "HKLM:\SOFTWARE\Valve\Steam"
+    )) {
+        try {
+            $props = Get-ItemProperty -Path $regPath -ErrorAction Stop
+            foreach ($key in @("SteamPath", "InstallPath")) {
+                if ($props.$key -and (Test-Path -LiteralPath $props.$key)) {
+                    $p = (Resolve-Path -LiteralPath $props.$key).Path
+                    if (-not $roots.Contains($p)) { $roots.Add($p) }
+                }
+            }
+        } catch {}
+    }
+    foreach ($fallback in @(
+        "C:\Program Files (x86)\Steam",
+        "C:\Program Files\Steam",
+        "D:\Steam",
+        "D:\SteamLibrary",
+        "E:\SteamLibrary"
+    )) {
+        if ((Test-Path -LiteralPath $fallback) -and (-not $roots.Contains($fallback))) {
+            $roots.Add($fallback)
+        }
+    }
+    $libs = New-Object System.Collections.Generic.List[string]
+    foreach ($r in $roots) {
+        if (-not $libs.Contains($r)) { $libs.Add($r) }
+        $vdf = Join-Path $r "steamapps\libraryfolders.vdf"
+        if (Test-Path -LiteralPath $vdf) {
+            $txt = Get-Content -LiteralPath $vdf -Raw -ErrorAction SilentlyContinue
+            foreach ($m in [regex]::Matches($txt, '"path"\s+"([^"]+)"')) {
+                $lp = $m.Groups[1].Value -replace '\\\\', '\'
+                if ((Test-Path -LiteralPath $lp) -and (-not $libs.Contains($lp))) {
+                    $libs.Add($lp)
+                }
+            }
+        }
+    }
+    return $libs
+}
+
+function Find-Cossacks3Dir([string]$ExplicitDir) {
+    if ($ExplicitDir) {
+        if (Test-Path -LiteralPath $ExplicitDir) { return (Resolve-Path -LiteralPath $ExplicitDir).Path }
+        throw "Specified SteamDir does not exist: $ExplicitDir"
+    }
+    foreach ($lib in (Find-SteamRoots)) {
+        $cand = Join-Path $lib "steamapps\common\Cossacks 3"
+        if ((Test-Path -LiteralPath (Join-Path $cand "data")) -and
+            ((Test-Path -LiteralPath (Join-Path $cand "cossacks.exe")) -or
+             (Test-Path -LiteralPath (Join-Path $cand "cossacks.exe.steam_backup")))) {
+            return $cand
+        }
+    }
+    throw "Could not find Cossacks 3 Steam installation automatically. Pass -SteamDir ""C:\path\to\Cossacks 3""."
+}
+
+function Find-LocalSteamApi64([string]$TargetSteamDir) {
+    $existing = Join-Path $TargetSteamDir "win64\steam_api64.dll"
+    if ((Test-PeMachine $existing) -eq 0x8664) { return $existing }
+
+    foreach ($lib in (Find-SteamRoots)) {
+        $common = Join-Path $lib "steamapps\common"
+        if (-not (Test-Path -LiteralPath $common)) { continue }
+        foreach ($dir in (Get-ChildItem -LiteralPath $common -Directory -ErrorAction SilentlyContinue)) {
+            $cand = Join-Path $dir.FullName "steam_api64.dll"
+            if ((Test-PeMachine $cand) -eq 0x8664) { return $cand }
+        }
+        $deep = Get-ChildItem -LiteralPath $common -Filter "steam_api64.dll" -Recurse -Depth 3 -File -ErrorAction SilentlyContinue | Select-Object -First 1
+        if ($deep -and ((Test-PeMachine $deep.FullName) -eq 0x8664)) { return $deep.FullName }
+    }
+    return ""
+}
+
+$PkgRoot = (Resolve-Path -LiteralPath (Join-Path $PSScriptRoot "..")).Path
+$SrcExe = Join-Path $PkgRoot "cossacks64.exe"
+$SrcWin64 = Join-Path $PkgRoot "win64"
+
+$GameDir = Find-Cossacks3Dir $SteamDir
+$TargetExe = Join-Path $GameDir "cossacks.exe"
+$BackupExe = Join-Path $GameDir "cossacks.exe.steam_backup"
+$TargetWin64 = Join-Path $GameDir "win64"
+
+Write-Host "Target Cossacks 3 folder: $GameDir"
+
+if ($Action -eq "status") {
+    $mExe = Test-PeMachine $TargetExe
+    $mBak = Test-PeMachine $BackupExe
+    Write-Host ("  cossacks.exe              : 0x{0:X4}" -f $mExe)
+    Write-Host ("  cossacks.exe.steam_backup : 0x{0:X4}" -f $mBak)
+    foreach ($f in @("OpenAL32.dll", "ogg.dll", "vorbis.dll", "vorbisfile.dll", "alsoft.ini", "steam_api64.dll")) {
+        $p = Join-Path $TargetWin64 $f
+        Write-Host ("  win64\{0,-16} : {1}" -f $f, (Test-Path -LiteralPath $p))
+    }
+    exit 0
+}
+
+if ($Action -eq "restore") {
+    if (-not (Test-Path -LiteralPath $BackupExe)) {
+        Write-Host "[WARN] No backup found at $BackupExe. Nothing to restore."
+        exit 0
+    }
+    Copy-Item -LiteralPath $BackupExe -Destination $TargetExe -Force
+    Write-Host "[OK] Restored original Steam cossacks.exe from cossacks.exe.steam_backup."
+    Write-Host "     (You may safely delete the win64\ folder if you no longer need it.)"
+    exit 0
+}
+
+# Action == install
+if ((Test-PeMachine $SrcExe) -ne 0x8664) {
+    throw "cossacks64.exe is missing or not a 64-bit AMD64 binary: $SrcExe"
+}
+
+$running = Get-Process -Name "cossacks" -ErrorAction SilentlyContinue
+if ($running) {
+    throw "cossacks.exe is currently running. Please close the game first and re-run INSTALL_TO_STEAM.bat."
+}
+
+if (-not (Test-Path -LiteralPath $BackupExe)) {
+    $curMachine = Test-PeMachine $TargetExe
+    if ($curMachine -eq 0x014C) {
+        Copy-Item -LiteralPath $TargetExe -Destination $BackupExe -Force
+        Write-Host "[OK] Backed up original Win32 cossacks.exe -> cossacks.exe.steam_backup"
+    } elseif ($curMachine -eq 0x8664) {
+        Write-Host "[WARN] cossacks.exe is already 64-bit and no backup exists; continuing without overwriting backup."
+    } else {
+        throw "Unexpected existing cossacks.exe at $TargetExe"
+    }
+} else {
+    Write-Host "[OK] Preserved existing original backup -> cossacks.exe.steam_backup"
+}
+
+New-Item -ItemType Directory -Force -Path $TargetWin64 | Out-Null
+foreach ($dll in @("OpenAL32.dll", "ogg.dll", "vorbis.dll", "vorbisfile.dll", "alsoft.ini")) {
+    $src = Join-Path $SrcWin64 $dll
+    if (-not (Test-Path -LiteralPath $src)) {
+        throw "Release package is missing win64\$dll"
+    }
+    Copy-Item -LiteralPath $src -Destination (Join-Path $TargetWin64 $dll) -Force
+    Write-Host "[OK] Installed win64\$dll"
+}
+
+$steamApiSrc = Find-LocalSteamApi64 $GameDir
+if ($steamApiSrc) {
+    $steamApiDst = Join-Path $TargetWin64 "steam_api64.dll"
+    if ($steamApiSrc -ne $steamApiDst) {
+        Copy-Item -LiteralPath $steamApiSrc -Destination $steamApiDst -Force
+    }
+    Write-Host "[OK] Staged win64\steam_api64.dll from local Steam library"
+} else {
+    Write-Host "[INFO] No local 64-bit steam_api64.dll found in other Steam games."
+    Write-Host "       Singleplayer and local play will run in clean offline mode."
+    Write-Host "       For Steam overlay / Workshop / Steam auth, copy Valve's steam_api64.dll into win64\."
+}
+
+Copy-Item -LiteralPath $SrcExe -Destination $TargetExe -Force
+Write-Host "[OK] Installed OpenCossacks3 Win64 as cossacks.exe"
+Write-Host ""
+Write-Host "Done! Launch Cossacks 3 normally from Steam."
+Write-Host "Original 32-bit DLLs, editor.exe, modman.exe, data/, dlcs/, and mods/ were not modified."
+Write-Host "Run RESTORE_STEAM_ORIGINAL.bat at any time to restore the original executable."
+"""
+
+
+def pe_machine(path: Path) -> int:
+    data = path.read_bytes()
+    if len(data) < 64 or data[:2] != b"MZ":
+        return 0
+    pe_off = struct.unpack_from("<I", data, 0x3C)[0]
+    if pe_off + 6 > len(data) or data[pe_off : pe_off + 4] != b"PE\x00\x00":
+        return 0
+    return struct.unpack_from("<H", data, pe_off + 4)[0]
+
+
+def sha256_file(path: Path) -> str:
+    h = hashlib.sha256()
+    with path.open("rb") as f:
+        for chunk in iter(lambda: f.read(1 << 20), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def build_readme_txt(version: str) -> str:
+    return f"""OpenCossacks3 Win64 ({version})
+========================================================================
+
+Native 64-bit Windows build of the OpenCossacks3 Object Pascal engine.
+Requires a legitimate Steam or GOG installation of Cossacks 3.
+No game assets, scripts, music, or Valve binaries are included.
+
+Quick Install (Steam)
+---------------------
+1. Close Cossacks 3 if it is running.
+2. Extract this ZIP to any temporary folder.
+3. Double-click INSTALL_TO_STEAM.bat.
+   - Backs up your original 32-bit cossacks.exe to cossacks.exe.steam_backup.
+   - Places 64-bit OpenAL / Ogg / Vorbis DLLs in a separate win64\\ folder
+     (original 32-bit DLLs, editor.exe, modman.exe, data/, dlcs/, and mods/
+     are not modified).
+   - Automatically copies steam_api64.dll from your local Steam library into
+     win64\\ if another 64-bit Steam game is installed.
+4. Click Play in Steam as usual.
+
+Restore Original Steam Build
+----------------------------
+Double-click RESTORE_STEAM_ORIGINAL.bat (or verify game files in Steam).
+
+In-Game Controls
+----------------
+- Open native Settings (the Win64 Port Settings panel docks beside it) or
+  press F10 anywhere in-game to toggle Borderless Fullscreen, FPS HUD,
+  VSync, FPS limit, fast unit response, and replay auto-snapshots.
+- The port UI defaults to English and automatically follows all 11 official
+  Cossacks 3 game languages (en, ru, uk, de, fr, pl, es, it, cs, po, tu).
+- In replays, use the bottom replay bar to scrub backward and forward
+  through RAM snapshots without disk cache writes.
+
+Source Code & Bug Reports
+-------------------------
+https://github.com/anyalink99/OpenCossacks3
+"""
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description="Package OpenCossacks3 Win64 release ZIP")
+    parser.add_argument("--version", default="v0.1.0", help="Release tag/version (default: v0.1.0)")
+    parser.add_argument("--exe", type=Path, default=DEFAULT_EXE, help="Path to compiled cossacks64.exe")
+    parser.add_argument("--runtime-dir", type=Path, default=DEFAULT_RUNTIME_DIR, help="Path to 64-bit audio DLLs")
+    parser.add_argument("--out-dir", type=Path, default=DEFAULT_OUT_DIR, help="Output directory for release ZIP")
+    args = parser.parse_args()
+
+    if not args.exe.is_file() or pe_machine(args.exe) != 0x8664:
+        print(f"[ERROR] Valid 64-bit cossacks64.exe not found at {args.exe}", file=sys.stderr)
+        return 1
+
+    for dll in OPEN_SOURCE_DLLS:
+        p = args.runtime_dir / dll
+        if not p.is_file() or pe_machine(p) != 0x8664:
+            print(f"[ERROR] Missing or non-64-bit runtime DLL: {p}", file=sys.stderr)
+            return 1
+
+    args.out_dir.mkdir(parents=True, exist_ok=True)
+    zip_name = f"OpenCossacks3-Win64-{args.version}.zip"
+    zip_path = args.out_dir / zip_name
+
+    alsoft_path = args.runtime_dir / "alsoft.ini"
+    alsoft_text = alsoft_path.read_text(encoding="utf-8") if alsoft_path.is_file() else ALSOFT_INI_DEFAULT
+    license_path = REPO_ROOT / "LICENSE"
+
+    with zipfile.ZipFile(zip_path, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=9) as zf:
+        zf.write(args.exe, "cossacks64.exe")
+        for dll in OPEN_SOURCE_DLLS:
+            zf.write(args.runtime_dir / dll, f"win64/{dll}")
+        zf.writestr("win64/alsoft.ini", alsoft_text)
+        zf.writestr("win64/install_steam.ps1", INSTALL_PS1_CONTENT)
+        zf.writestr("INSTALL_TO_STEAM.bat", INSTALL_BAT_CONTENT)
+        zf.writestr("RESTORE_STEAM_ORIGINAL.bat", RESTORE_BAT_CONTENT)
+        zf.writestr("README.txt", build_readme_txt(args.version))
+        if license_path.is_file():
+            zf.write(license_path, "LICENSE")
+
+    digest = sha256_file(zip_path)
+    sha_path = args.out_dir / f"{zip_name}.sha256"
+    sha_path.write_text(f"{digest}  {zip_name}\n", encoding="utf-8")
+
+    print(f"[OK] Packaged {zip_path}")
+    print(f"     Size   : {zip_path.stat().st_size:,} bytes")
+    print(f"     SHA-256: {digest}")
+    with zipfile.ZipFile(zip_path, "r") as zf:
+        for info in zf.infolist():
+            print(f"     - {info.filename:32s} {info.file_size:>10,} B")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

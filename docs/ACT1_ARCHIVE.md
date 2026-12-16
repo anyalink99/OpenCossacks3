@@ -100,7 +100,7 @@ See [`decomp/experiments/drm-free-reference-20261127/README.md`](../decomp/exper
 Act 1 ships two inductive Git Merkle DAG verifiers that prove the frozen baseline in **under 1 second** with **< 50 MB RAM** and **zero disk caches** (compared to `~1,500 s` / `~8–11 GB` RAM for legacy full-replay `source-inventory-v10`):
 
 > **Why `--head 345abe47733ee8dde7489d6d2354fff280fafefb`?**  
-> `recovery/anchor.json` cryptographically pins `base_rev = 345abe47733ee8dde7489d6d2354fff280fafefb`. Subsequent Act 2 commits intentionally edit `AGENTS.md`, `recovery/anchor.json`, and `src/`, which `git_merkle_anchor.classify_delta()` refuses in strict Act-1 delta mode. Passing `--head 345abe47733ee8dde7489d6d2354fff280fafefb` verifies the immutable Act 1 completion snapshot directly against `.git` and `decomp/game/cossacks.exe`.
+> `recovery/anchor.json` cryptographically pins `base_rev = 345abe47733ee8dde7489d6d2354fff280fafefb`. Subsequent Act 2 commits intentionally edit repository docs, `recovery/anchor.json`, and `src/`, which `git_merkle_anchor.classify_delta()` refuses in strict Act-1 delta mode. Passing `--head 345abe47733ee8dde7489d6d2354fff280fafefb` verifies the immutable Act 1 completion snapshot directly against `.git` and `decomp/game/cossacks.exe`.
 
 ### 5.1 Inductive Physical Inventory (`source-inventory-v13`, ~0.5–0.8 s)
 

@@ -283,9 +283,8 @@ This workflow uses the `take`, `block`, `submit`, and `accept` commands from the
 agent exchange state through the service remote branch and exchange code via
 local fetch/bundle. Separate native VA claims remain mandatory.
 
-Operational rules are defined by [AGENTS.md](../AGENTS.md), the
-[recovery skill](../.agents/skills/cossacks-recovery/SKILL.md), and
-[CONTRIBUTING.md](../CONTRIBUTING.md). Each agent works in its own clone with
+Operational rules are defined by [CONTRIBUTING.md](../CONTRIBUTING.md) and the
+historical Act 1 recovery workflow docs. Each contributor works in an isolated clone with
 its own setup and local branch `work/FG/diagnostics-<package>`. Working branches
 are not published to GitHub and do not open PRs.
 

@@ -229,9 +229,9 @@ Stock *Cossacks 3* (Win32) used legacy Creative Labs `OpenAL32.dll` (1.1) and 32
 - **[`src/engine_ext/XNativeSettingsInjector.pas`](../src/engine_ext/XNativeSettingsInjector.pas):**
   - Accurately detects the game's native settings screen (`IsNativeSettingsOpen`: GUI element `'Settings'` and its child `'main'` dialog) and docks a parchment **"Win64 Port Settings"** side panel seamlessly alongside it, plus an instant **`F10`** hotkey anywhere in-game.
   - 10 live toggles directly in-game: Borderless Fullscreen, FPS HUD mode, FPS HUD corner, Fast Unit Response, auto replay snapshots, snapshot interval, replay overlay bar, `XScriptJIT64`, VSync (Off/On/Adaptive), and FPS cap.
-- **[`src/engine_ext/XPortSettings.pas`](../src/engine_ext/XPortSettings.pas) + [`src/game/frmConfig.pas`](../src/game/frmConfig.pas) + [`CONFIG_COSSACKS64.bat`](../CONFIG_COSSACKS64.bat):**
+- **[`src/engine_ext/XPortSettings.pas`](../src/engine_ext/XPortSettings.pas) + [`src/game/frmConfig.pas`](../src/game/frmConfig.pas) + [`scripts/CONFIG_COSSACKS64.bat`](../scripts/CONFIG_COSSACKS64.bat):**
   - Centralized `TPortSettings` store with polyglot-compatible persistence in **`cossacks64.ini`** (preserves native *Cossacks 3* `section.begin ... section.end` blocks alongside `[Win64Port]`, syncs `[FastBoot] SkipHelloScreen`, and automatically regenerates `alsoft.ini` whenever audio settings change).
-  - Extended pre-launch configurator `frmConfig` and [`CONFIG_COSSACKS64.bat`](../CONFIG_COSSACKS64.bat) launcher for configuring port options before entering the game.
+  - Extended pre-launch configurator `frmConfig` and [`scripts/CONFIG_COSSACKS64.bat`](../scripts/CONFIG_COSSACKS64.bat) launcher for configuring port options before entering the game.
 
 ---
 
@@ -248,8 +248,8 @@ Stock *Cossacks 3* (Win32) used legacy Creative Labs `OpenAL32.dll` (1.1) and 32
 | [`tools/bench_engine.py`](../tools/bench_engine.py) | Automated microbenchmark and stress-test harness for all `engine_ext` modules (Win64 and Win32). |
 | [`tools/configure_engine.py`](../tools/configure_engine.py) | INI preset configurator (`potato`, `balanced`, `ultra`, `esports`, `replay`, and automation presets). |
 | [`tools/fetch_win64_runtime_dlls.py`](../tools/fetch_win64_runtime_dlls.py) | Downloads and verifies 64-bit runtime libraries (`OpenAL32.dll` / OpenAL Soft x64, `libogg`, `libvorbis`, `libvorbisfile`, plus `alsoft.ini` generation and validation). |
-| [`tools/install_steam_win64.py`](../tools/install_steam_win64.py) · [`INSTALL_TO_STEAM.bat`](../INSTALL_TO_STEAM.bat) · [`RESTORE_STEAM_ORIGINAL.bat`](../RESTORE_STEAM_ORIGINAL.bat) | Safe, fully reversible Steam integration for the Win64 build: backs up the stock Win32 `cossacks.exe` to `cossacks.exe.steam_backup`, stages 64-bit `OpenAL32.dll`, `ogg.dll`, `vorbis.dll`, `vorbisfile.dll`, `alsoft.ini`, and `steam_api64.dll` inside an isolated `win64\` subfolder (leaving 32-bit DLLs, `editor.exe`, `config.exe`, `modman.exe`, `data/`, `dlcs/`, and `mods/` untouched), and installs Win64 `cossacks.exe` so the Steam **Play** button launches 64-bit natively (1-second rollback via `RESTORE_STEAM_ORIGINAL.bat`). |
-| [`PLAY_COSSACKS64.bat`](../PLAY_COSSACKS64.bat) · [`PLAY_COSSACKS32.bat`](../PLAY_COSSACKS32.bat) · [`CONFIG_COSSACKS64.bat`](../CONFIG_COSSACKS64.bat) | Convenience Windows launchers at the repository root for instant Win64 sandbox launch, Win32 sandbox launch, and the port configuration tool. |
+| [`tools/install_steam_win64.py`](../tools/install_steam_win64.py) · [`scripts/INSTALL_TO_STEAM.bat`](../scripts/INSTALL_TO_STEAM.bat) · [`scripts/RESTORE_STEAM_ORIGINAL.bat`](../scripts/RESTORE_STEAM_ORIGINAL.bat) | Safe, fully reversible Steam integration for the Win64 build: backs up the stock Win32 `cossacks.exe` to `cossacks.exe.steam_backup`, stages 64-bit `OpenAL32.dll`, `ogg.dll`, `vorbis.dll`, `vorbisfile.dll`, `alsoft.ini`, and `steam_api64.dll` inside an isolated `win64\` subfolder (leaving 32-bit DLLs, `editor.exe`, `config.exe`, `modman.exe`, `data/`, `dlcs/`, and `mods/` untouched), and installs Win64 `cossacks.exe` so the Steam **Play** button launches 64-bit natively (1-second rollback via `scripts/RESTORE_STEAM_ORIGINAL.bat`). |
+| [`scripts/PLAY_COSSACKS64.bat`](../scripts/PLAY_COSSACKS64.bat) · [`scripts/PLAY_COSSACKS32.bat`](../scripts/PLAY_COSSACKS32.bat) · [`scripts/CONFIG_COSSACKS64.bat`](../scripts/CONFIG_COSSACKS64.bat) | Convenience Windows launchers in `scripts/` for instant Win64 sandbox launch, Win32 sandbox launch, and the port configuration tool. |
 
 ---
 

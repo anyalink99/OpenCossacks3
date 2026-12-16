@@ -1,54 +1,36 @@
-# OS / editor
+# OS, editor, and local agent state
 /.local/
 /decomp/recovered/project.json
 /decomp/recovered/.local/
 .DS_Store
 Thumbs.db
-.vscode/*
-!.vscode/tasks.json
+.vscode/
+.agents/
 .idea/
+AGENTS.md
 
-# Local Ghidra tools/projects live under .local/re/ and stay untracked.
+# Local Ghidra databases and locks
 *.gpr
 *.rep/
 *.lock
 !/tools/ghidra-rpc.uv.lock
 *.lock~
 
-# Headless analyzer logs
+# Logs and local scratch output
 *.log
 analyzeHeadless_*.log
-
-# Ad-hoc dumps from headless runs that aren't part of the curated corpus
-tooling/scratch/
-
-# Исторические snapshots перенесены в архив; здесь только tombstone
-# на случай если кто-то по ошибке создаст папку внутри:
 snapshots/
 
-# c3patch runtime артефакты в dist/
-native_mods/dist/crashes/
-native_mods/dist/c3patch_trade_state.cfg
-native_mods/dist/inline_script.dws
-
-# Python bytecode caches anywhere in the research/tooling tree
+# Python bytecode caches
 __pycache__/
 *.pyc
 
-# Reproducible c3ai benchmark/training outputs (local and potentially large)
-c3ai/training/artifacts/
-
-# Local C3AI build outputs; the distributable EXE is staged in native_mods/dist/
-c3ai/c3agent/controller/agent_controller.dll
-c3ai/c3agent/server/c3agent.exe
-
-# Act 2 build outputs, local toolchains, and local mods
+# Local build outputs, release staging, and installed mods
 build/
-.local/
 mods/
 lib/
 
-# Pascal / Delphi / Free Pascal intermediate & binary build artifacts
+# Pascal / Delphi / Free Pascal intermediate and binary build artifacts
 *.ppu
 *.o
 *.or
@@ -60,8 +42,10 @@ lib/
 *.dll
 *.bak
 *.lps
+*.rsj
+libimp*.a
 
-# Preserve checked-in Act 1 decomp/ evidence & pinned toolchain files (while .local/, project.json, *.log, __pycache__/ remain ignored)
+# Preserve checked-in Act 1 decomp/ evidence and pinned toolchain files
 !decomp/**/build/
 !decomp/**/lib/
 !decomp/**/*.ppu
@@ -80,6 +64,3 @@ lib/
 !src/resources/SPIN.RES
 !src/engine.res
 !src/vendor/synedit/SynEdit.res
-
-*.rsj
-libimp*.a

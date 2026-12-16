@@ -2,113 +2,85 @@
 
 # OpenCossacks3
 
-**Standalone Open-Source Win32 & Native 64-bit Windows Pascal Engine for *Cossacks 3***
+**Standalone Open-Source Win64 & Win32 Object Pascal Engine for *Cossacks 3***
 
-[![Win64 Engine](https://img.shields.io/badge/Win64%20Port-x86__64--win64%20%7C%20FPC%203.2.2%20%2B%20LCL-8957e5?style=flat-square)](docs/ARCHITECTURE.md)
-[![Win32 Standalone](https://img.shields.io/badge/Win32%20Build-i386--win32%20%7C%20Delphi%207%20%7C%20~7s-1f6feb?style=flat-square)](docs/BUILDING.md)
-[![Act 1 Foundation](https://img.shields.io/badge/Act%201%20Decompilation-100.000%25%20DRM--Free-2ea043?style=flat-square)](docs/ACT1_ARCHIVE.md)
-[![Platform](https://img.shields.io/badge/Platform-Windows%20x64%20%2F%20x86-0078d4?style=flat-square)](#quick-start)
-[![License](https://img.shields.io/badge/License-MIT%20(Extensions%20%26%20Tools)-d29922?style=flat-square)](LICENSE)
-
-*A clean, editable, native 64-bit Windows Pascal RTS engine (`src/`) built on a 100.000% byte-exact decompilation of `cossacks.exe`.*
+[![Latest Release](https://img.shields.io/github/v/release/anyalink99/OpenCossacks3?label=Release&style=flat-square&color=2ea043)](https://github.com/anyalink99/OpenCossacks3/releases/latest)
+[![Platform](https://img.shields.io/badge/Platform-Windows%20x64%20%2F%20x86-0078d4?style=flat-square)](#download--play)
+[![Compilers](https://img.shields.io/badge/Compilers-FPC%203.2.2%20%2B%20Lazarus%20%7C%20Delphi%207-8957e5?style=flat-square)](docs/BUILDING.md)
+[![Base Recovery](https://img.shields.io/badge/Base%20Recovery-100.000%25%20byte--exact-2ea043?style=flat-square)](docs/ACT1_ARCHIVE.md)
+[![UI Locales](https://img.shields.io/badge/UI%20Locales-11%20languages-1f6feb?style=flat-square)](docs/FAQ.md)
+[![License](https://img.shields.io/badge/License-MIT-d29922?style=flat-square)](LICENSE)
 
 </div>
 
 ---
 
-**OpenCossacks3** provides a standalone, open-source Object Pascal engine for ***Cossacks 3*** in [`src/`](src/) that compiles natively to both **64-bit Windows (`x86_64-win64`, Free Pascal 3.2.2 + Lazarus LCL)** and **32-bit Windows (`i386-win32`, Delphi 7)**.
-
-Eliminating the legacy 32-bit **2 GB virtual-memory ceiling** and 2002 compiler lock-in, the native Win64 engine (`cossacks64.exe`) brings modern rendering, JIT-compiled scripting, fast deterministic map generation, multithreaded pathfinding, instant RAM replay scrubbing, 360+ Hz display support, an 11-language in-game settings panel, and reversible side-by-side Steam + Workshop integration—while preserving full compatibility with original *Cossacks 3* assets, savegames, replays, and multiplayer lockstep.
-
-> **Full Technical Changelog:** See [`docs/MODIFICATIONS.md`](docs/MODIFICATIONS.md) for a detailed engineering catalog of all Act 2 engine upgrades and all 27 [`src/engine_ext/`](src/engine_ext/) modules.
+**OpenCossacks3** is a standalone Object Pascal engine port of *Cossacks 3* in [`src/`](src/) that compiles natively to 64-bit Windows (`x86_64-win64` via Free Pascal 3.2.2 + Lazarus LCL) and 32-bit Windows (`i386-win32` via Delphi 7.1). Built on a 100.000% byte-exact decompilation of the original executable, the 64-bit build (`cossacks64.exe`) removes the 32-bit 2 GB virtual-memory limit and modernizes rendering, scripting, map generation, pathfinding, display handling, audio, and replay playback while staying compatible with retail *Cossacks 3* assets, saves, replays, mods, and multiplayer lockstep.
 
 ---
 
-## Key Engine Upgrades (`src/` & `src/engine_ext/`)
+## Download & Play
 
-### Native 64-bit Windows Port & Standalone Dual-Target Builds
-- **Native `x86_64-win64` Executable (`cossacks64.exe`):** Compiles and links [`src/engine.dpr`](src/engine.dpr) natively via **Free Pascal 3.2.2 (`-O3`, SSE2)** + **Lazarus 3.8 LCL** (`358+` units, `0` errors, PE32+ AMD64)—completely removing the 32-bit 2 GB RAM wall with zero Wine, Docker, or binary blobs.
-- **230+ Legacy Inline `asm` Blocks Ported to Pure Pascal:** Every 32-bit x86 inline assembly routine across `OSWGeometry` (`144`), OSW framework (`43`), game simulation/script (`33`), and `TntUnicode` (`10`) has been ported to clean 64-bit Pascal.
-- **Standalone `i386-win32` Build (`cossacks.exe`):** One-command Delphi 7.1 (`DCC32.EXE`) compilation in **~7 seconds** passing **11/11** automated PE integrity checks, including automatic VCL `BI_RGB` bitmap handling.
-- **64-bit Platform Parity:** DXGI 64-bit VRAM detection (> 4 GB GPUs), byte-compatible savegame/script serialization, IEEE-754 SSE/FPU exception masking, single taskbar button, clean process exit, and [`XCrashGuard.pas`](src/engine_ext/XCrashGuard.pas) MiniDump diagnostics.
+You need a legally owned Steam or GOG copy of *Cossacks 3* for the game assets. No Python installation or compiler is required to play a prebuilt release.
 
-### Modern OpenGL Rendering & Live-Profiled Performance
-- **GLSL GPU Hardware Instancing (`TXLightShader` & [`XGPUInstancer.pas`](src/engine_ext/XGPUInstancer.pas)):** Auto-generates instanced vertex shaders (`glDrawElementsInstanced` + `glVertexAttribDivisor`) directly inside `TXLightShader` while preserving original fragment shaders. Trees, rocks/props, and buildings (batched by nation color with flags/smoke intact) render via hardware instancing (**95–99% fewer draw calls**), paired with a 4-slot streaming VBO ring buffer.
-- **Static Terrain VBOs ([`XHeightField.pas`](src/game/XHeightField.pas)):** Replaces legacy OpenGL 1.1 display lists (`glNewList`/`glCallList`) with native GPU vertex buffers (`DetailVBO` / `DepthVBO`) and cached terrain height bounds.
-- **Frame-Loop, Skinning & Fog-of-War Overhaul:** Eliminates the 15 ms cadencer sleep and per-frame `wglMakeCurrent(0, 0)` / `GL_EXTENSIONS` churn (~17% CPU saved); flat-array + `65×65` distance LUT + `3×3` sliding-window Fog of War drops FoW CPU cost from **18–45% down to ~1%**; adds a 1024-slot actor skinning cache, batched minimap `glDrawArrays`, and OpenGL state/uniform caching.
+1. Download **`OpenCossacks3-Win64-v0.1.0.zip`** from the [Latest GitHub Release](https://github.com/anyalink99/OpenCossacks3/releases/latest) (see [`docs/RELEASE_v0.1.0.md`](docs/RELEASE_v0.1.0.md) for full release notes).
+2. Close *Cossacks 3* if it is running and extract the ZIP to a temporary folder.
+3. Double-click **`INSTALL_TO_STEAM.bat`** inside the extracted folder.
+   - Backs up your original 32-bit `cossacks.exe` to `cossacks.exe.steam_backup`.
+   - Installs `cossacks64.exe` as `cossacks.exe` and places 64-bit OpenAL/Ogg/Vorbis DLLs in an isolated `win64\` directory (original 32-bit DLLs, `editor.exe`, `config.exe`, `modman.exe`, `data/`, `dlcs/`, and `mods/` are left untouched).
+   - Copies `steam_api64.dll` into `win64\` from your local Steam library if present; otherwise runs singleplayer cleanly in offline mode.
+4. Click **Play** in Steam as usual. Press **`F10`** in-game (or open the native Settings menu) to configure port options.
+5. To revert to the original Steam executable at any time, run **`RESTORE_STEAM_ORIGINAL.bat`** from the release folder (or verify game files in Steam).
 
-### 64-bit Native x86-64 Script JIT & Bytecode VM
-- **Native x86-64 Script JIT ([`XScriptJIT64.pas`](src/engine_ext/XScriptJIT64.pas)):** Enabled by default on Win64. Compiles all **65** script opcodes to native Microsoft x64 machine code with **20** peephole superinstructions, **17** inline SSE2/x64 math intrinsics, **15** fast host dispatchers, raw-local static analysis, and direct JIT-to-JIT calls—achieving **up to 41×** speedup over interpretation and cutting real-map `InitMap` time down to **1.36 s**.
-- **Portable Bytecode VM, x64 FFI & Handle Table ([`XScriptBytecodeVM.pas`](src/engine_ext/XScriptBytecodeVM.pas), [`XScriptWin64FFI.pas`](src/engine_ext/XScriptWin64FFI.pas), [`XScriptHandleTable.pas`](src/engine_ext/XScriptHandleTable.pas)):** `173.9M` opcodes/sec 64-bit VM with native string opcodes and a 256 KB bump arena, a Microsoft x64 ABI trampoline covering all **4,854** `XDScript*` callbacks, and a `12 ns/op` generational 31-bit handle table bridging 64-bit object pointers safely into 32-bit game scripts.
-
-### 60× Deterministic Map Generation & Multithreaded Pathfinding
-- **60× Faster Deterministic Map Generation (Zero Disk Caches):** Batch collision-rect updates (`~256×` faster map clearing), direct raw-bitmap pixel access (`gByteToUnitSingle` LUT), O(1) tile-block and FNV-1a pattern lookup, single-pass `pattern.lib` + lazy `.pattern` loading, and `38–75×` faster hashed serializer/PAK lookups—100% deterministic with no disk caches.
-- **Multithreaded JPS/A\* Pathfinding & Instant Unit Response ([`XPathfindMT.pas`](src/engine_ext/XPathfindMT.pas), `XPath.pas`, `XCollisionMask.pas`):** Binary-heap A\* (**50–200× faster**), multithreaded JPS/A\* worker pool (**19.58×** speedup, `7,747 paths/s`, bit-identical Win32 == Win64 determinism), and Win32 event-driven path wakeups (`< 0.05 ms`, removing legacy `Sleep(300)` stalls) while preserving strict multiplayer/replay lockstep.
-
-### Replays, Display, Audio & In-Game Settings
-- **Zero-Stutter Bit-Exact RAM Replay Scrubbing & 1440p/4K Overlay ([`XReplayScrubber.pas`](src/engine_ext/XReplayScrubber.pas), [`XReplayLiveOverlay.pas`](src/engine_ext/XReplayLiveOverlay.pas)):** Instant `-10s/-30s` rewind, click-to-seek, `0.25×..32×` playback speeds, and ±1 single-tick stepping using compressed in-RAM snapshots that restore script state and UID tables bit-for-bit, paired with a DPI-scaled 1440p/4K *Cossacks 3* parchment-and-oak replay bar and zero-jitter FPS HUD.
-- **Unlocked 360 Hz+ Refresh Rate, Borderless Fullscreen & Camera ([`XDisplayModern.pas`](src/engine_ext/XDisplayModern.pas), [`XCameraModern.pas`](src/engine_ext/XCameraModern.pas)):** Removes the legacy 85 Hz cap (`Word` refresh rate enumeration for **120 / 144 / 165 / 240 / 360+ Hz** monitors), adds **`21:9` / `32:9`** ultrawide ratios, Per-Monitor v2 DPI awareness, instant Alt-Tab **Borderless Fullscreen**, and unlocked smooth camera zoom with synchronized far-clip and fog scaling.
-- **11-Language In-Game Win64 Settings Panel ([`XNativeSettingsInjector.pas`](src/engine_ext/XNativeSettingsInjector.pas), [`XPortSettings.pas`](src/engine_ext/XPortSettings.pas)):** Authentic *Cossacks 3* aged-parchment side panel docked inside the native Settings screen (or toggled anywhere with `F10`) localized in **11 languages**, controlling Borderless Fullscreen, VSync, FPS HUD/limit, Fast Unit Response, Replay Scrubbing, and JIT64 live.
-- **Bit-Accurate 64-bit OpenAL Soft Audio & Asset Cache:** Native 64-bit `OpenAL32.dll` + `ogg`/`vorbis` with clean panpot stereo (`alsoft.ini`, output limiter, 256 voices) and a thread-safe 64-bit LRU RAM VFS cache ([`XAssetCache.pas`](src/engine_ext/XAssetCache.pas)).
-
-### Steam Side-by-Side Integration & Workshop Support
-- **Reversible Steam Integration ([`INSTALL_TO_STEAM.bat`](INSTALL_TO_STEAM.bat) / [`RESTORE_STEAM_ORIGINAL.bat`](RESTORE_STEAM_ORIGINAL.bat)):** Backs up the original Steam `cossacks.exe` to `cossacks.exe.steam_backup`, stages all 64-bit runtime DLLs—including `win64\steam_api64.dll`—inside an isolated `win64\` directory (leaving 32-bit DLLs, `editor.exe`, `config.exe`, `modman.exe`, `data/`, `dlcs/`, and `mods/` untouched), and launches directly via Steam's **Play** button.
-- **Full 64-bit Steamworks & Workshop APIs ([`XSteamStub64.pas`](src/compat/XSteamStub64.pas)):** Dynamically loads `win64\steam_api64.dll` (AppID `333420`) with all **171** Steamworks/SteamUGC/Matchmaking/Overlay entry points bound and transparent offline fallback when Steam is absent.
+Have questions about multiplayer, Workshop mods, Steam safety, or rollback? Read [`docs/FAQ.md`](docs/FAQ.md).
 
 ---
 
-## Quick Start
+## Original Win32 vs OpenCossacks3 Win64
+
+| Area | Original Win32 (`cossacks.exe`) | OpenCossacks3 Win64 (`cossacks64.exe`) |
+| --- | --- | --- |
+| **Memory ceiling** | 32-bit address space (2 GB / LAA limit); OOM crashes in late-game or modded matches | Native 64-bit PE32+ (`x86_64-win64`), full RAM access, DXGI 64-bit VRAM detection (> 4 GB GPUs) |
+| **Rendering** | Fixed per-object draw calls, 15 ms cadencer sleep, high Fog-of-War CPU overhead (18-45%) | GLSL hardware instancing for trees/props/buildings (95-99% fewer draw calls), streaming VBO ring buffer, 1024-slot skinning cache, LUT Fog of War (~1% CPU) |
+| **Terrain** | Legacy OpenGL 1.1 display lists (`glNewList` / `glCallList`) | Static GPU vertex buffers (`DetailVBO` / `DepthVBO`) with cached height bounds |
+| **Script execution** | 32-bit DelphiScript interpreter | Native x86-64 Script JIT (`XScriptJIT64`, enabled by default, up to 41x faster) + 64-bit bytecode VM (`173.9M` ops/s) and generational handle table |
+| **Map generation** | Legacy slow map clearing, per-pixel bitmap reads, linear PAK/pattern scans | Up to 60x faster deterministic map generation (real-map `InitMap` in ~1.36 s), batch collision clears, FNV-1a lookups, zero disk caches |
+| **Pathfinding & input** | Single-threaded pathfinding with `Sleep(300)` stalls | Binary-heap A* (50-200x faster), multithreaded deterministic JPS/A* worker pool (19.58x speedup), event-driven wakeups (< 0.05 ms) preserving lockstep |
+| **Replays** | Forward playback only; restart required to rewind | Instant RAM replay scrubbing (`-30s`/`-10s`, click-to-seek, `0.25x..32x`, single-tick step), bit-exact script/UID restore, zero disk caches |
+| **Display & refresh rate** | Capped at 85 Hz; exclusive fullscreen Alt-Tab delays; limited aspect ratios | Unlocked 120/144/165/240/360+ Hz enumeration, `21:9`/`32:9` ultrawide, Per-Monitor v2 DPI, Borderless Fullscreen, unlocked camera zoom |
+| **Audio** | 32-bit legacy OpenAL DLLs | Native 64-bit OpenAL Soft + Ogg/Vorbis (`win64\OpenAL32.dll`, panpot stereo, output limiter, 256 voices) |
+| **Localization** | Native game UI in 11 languages | Port settings panel and replay HUD auto-detect all 11 official *Cossacks 3* locales (`en`, `ru`, `uk`, `de`, `fr`, `pl`, `es`, `it`, `cs`, `po`, `tu`), defaulting to English |
+| **Steam & Workshop** | 32-bit `steam_api.dll` | Dynamic 64-bit `win64\steam_api64.dll` binding (171 Steamworks/Workshop/Matchmaking/Overlay entry points) with offline fallback and reversible side-by-side install |
+
+---
+
+## Developer Quick Start
 
 ### Prerequisites
-- **Windows x64**
-- **Python 3.10+** and **Git**
-- **A legally owned copy of *Cossacks 3*** (Steam or GOG) to run the compiled engine against original game assets (not required to compile).
-- **For Win64 builds:** Local **Lazarus 3.8 + Free Pascal 3.2.2 (`x86_64-win64`)** installed into `.local/fpc64` (see [`docs/BUILDING.md`](docs/BUILDING.md) or [`CONTRIBUTING.md`](CONTRIBUTING.md) for the 1-minute setup).
+- Windows x64, Python 3.10+, and Git
+- Local Lazarus 3.8 + Free Pascal 3.2.2 (`x86_64-win64`) installed in `.local/fpc64` (see [`docs/BUILDING.md`](docs/BUILDING.md))
+- A legally owned *Cossacks 3* installation for running the engine (not required to compile)
 
-### 1. Build Win64 (or Win32 Standalone)
+### Build, Sandbox Run, and Steam Install
+
 ```powershell
-# Native 64-bit Windows build (FPC 3.2.2 + Lazarus LCL -> .local/build_win64/exe/cossacks64.exe)
+# 1. Build native 64-bit Windows executable (.local/build_win64/exe/cossacks64.exe)
 python tools/build_win64.py --clean
 
-# Optional: Standalone 32-bit Windows build (Delphi 7.1 -> .local/build_win32/cossacks.exe, ~7s)
+# Optional: Build 32-bit standalone executable via Delphi 7.1 (.local/build_win32/cossacks.exe, ~7 s)
 python tools/build_standalone.py --verify-pe
-```
 
-### 2. Play in Safe Isolated Sandbox
-Zero copies of gigabytes of assets (uses read-only NTFS junctions) and **zero writes** to your Steam/GOG install or `Documents\cossacks`:
-```powershell
-# Double-click or run from terminal:
-.\PLAY_COSSACKS64.bat          # Launch Win64 engine in isolated sandbox
-.\CONFIG_COSSACKS64.bat        # Open Win64 engine configuration dialog
-.\PLAY_COSSACKS32.bat          # Launch Win32 standalone build in isolated sandbox
+# 2. Launch in an isolated NTFS-junction sandbox (zero writes to Steam or Documents\cossacks)
+.\scripts\PLAY_COSSACKS64.bat
+.\scripts\CONFIG_COSSACKS64.bat
+.\scripts\PLAY_COSSACKS32.bat
 
-# Or run the sandbox CLI directly (with smoke tests / custom --game-dir):
-python tools/run_win64_sandbox.py --launch
-python tools/run_win64_sandbox.py --smoke 4
-```
+# 3. Install built Win64 engine side-by-side to Steam, or restore the original binary
+.\scripts\INSTALL_TO_STEAM.bat
+.\scripts\RESTORE_STEAM_ORIGINAL.bat
 
-### 3. Install Side-by-Side to Steam
-Install your built `cossacks64.exe` into your Steam *Cossacks 3* library (keeps all original 32-bit tools and game data untouched, stages 64-bit DLLs in `win64\`, and saves a permanent `cossacks.exe.steam_backup`):
-```powershell
-.\INSTALL_TO_STEAM.bat
-# Equivalent CLI (pass --game-dir if Steam is in a custom library):
-python tools/install_steam_win64.py --install
-```
-
-### 4. Restore Original Steam Installation
-Revert `cossacks.exe` from `cossacks.exe.steam_backup` and remove `win64\` cleanly in one click:
-```powershell
-.\RESTORE_STEAM_ORIGINAL.bat
-# Equivalent CLI:
-python tools/install_steam_win64.py --restore
-```
-
-### 5. Run Verification Suite & Benchmarks
-```powershell
-# Dual-target Win32 + Win64 engine and engine_ext verification suite
+# 4. Run automated dual-target tests and Win64 benchmarks
 python tools/test_engine_suite.py --all --strict-win64-engine
-
-# Live Win64 performance benchmarks across engine_ext modules
 python tools/bench_engine.py --win64 --quick
 ```
 
@@ -116,15 +88,15 @@ python tools/bench_engine.py --win64 --quick
 
 ## Repository Layout
 
-| Directory / Files | Purpose |
+| Directory | Contents |
 | --- | --- |
-| [`src/`](src/) | **Standalone *Cossacks 3* Object Pascal engine (Active Act 2 codebase)** — [`engine.dpr`](src/engine.dpr), `framework/` (116 OSW/GL/audio/math/script units), `game/` (191 simulation/AI/UI/terrain units), `engine_ext/` (27 modern Win64/Win32 engine extensions), `compat/` (12 FPC/LCL & Win64 Steamworks shims), `vendor/` (72 third-party units), and `resources/`. |
-| [`docs/`](docs/) | Build guides ([`BUILDING.md`](docs/BUILDING.md)), architecture ([`ARCHITECTURE.md`](docs/ARCHITECTURE.md)), full Act 2 modification catalog ([`MODIFICATIONS.md`](docs/MODIFICATIONS.md)), feature specs ([`features/`](docs/features/)), sandbox testing ([`SANDBOX_TESTING.md`](docs/SANDBOX_TESTING.md)), and Act 1 archive overview ([`ACT1_ARCHIVE.md`](docs/ACT1_ARCHIVE.md)). |
-| [`tools/`](tools/) | Build drivers ([`build_win64.py`](tools/build_win64.py), [`build_standalone.py`](tools/build_standalone.py)), isolated sandbox launchers ([`run_win64_sandbox.py`](tools/run_win64_sandbox.py), [`run_win32_sandbox.py`](tools/run_win32_sandbox.py)), Steam side-by-side installer ([`install_steam_win64.py`](tools/install_steam_win64.py)), runtime DLL fetcher, profiler, test suite, and Act 1 verification scripts. |
-| [`archive/`](archive/) | Historical project records (`act1-history/` including [`PROGRESS.md`](archive/act1-history/PROGRESS.md) and [`PROJECT_LAYOUT.md`](archive/act1-history/PROJECT_LAYOUT.md)), pre-decompilation research (`pre-decomp-research/`), and legacy archived experiments. |
-| [`decomp/`](decomp/) | Frozen Act 1 byte-exact decompilation proof base (`1,607` recovery layers, `12` conflict-free `data-layers`, reference Delphi 7 headers, and interactive semantic EXE coverage map). |
+| [`src/`](src/) | Active Object Pascal engine codebase: [`engine.dpr`](src/engine.dpr), `framework/` (116 OSW/OpenGL/audio/math/script units), `game/` (191 simulation/AI/UI/terrain units), `engine_ext/` (27 Win64/Win32 engine extensions), `compat/` (12 FPC/LCL and Win64 Steamworks shims), `vendor/` (72 third-party units), and `resources/`. |
+| [`docs/`](docs/) | Player FAQ, release notes, build guide, engine architecture, modification catalog, sandbox testing guide, modding guide, feature specs, and Act 1 archive overview. |
+| [`scripts/`](scripts/) | Repository Windows batch launchers: [`PLAY_COSSACKS64.bat`](scripts/PLAY_COSSACKS64.bat), [`PLAY_COSSACKS32.bat`](scripts/PLAY_COSSACKS32.bat), [`CONFIG_COSSACKS64.bat`](scripts/CONFIG_COSSACKS64.bat), [`INSTALL_TO_STEAM.bat`](scripts/INSTALL_TO_STEAM.bat), and [`RESTORE_STEAM_ORIGINAL.bat`](scripts/RESTORE_STEAM_ORIGINAL.bat). |
+| [`tools/`](tools/) | Build drivers (`build_win64.py`, `build_standalone.py`), sandbox runners (`run_win64_sandbox.py`, `run_win32_sandbox.py`), Steam installer (`install_steam_win64.py`), release packager (`package_release.py`), runtime DLL fetcher, sampling profiler, test suite, and Act 1 verifiers. |
+| [`archive/`](archive/) | Historical Act 1 records (`act1-history/` including [`PROGRESS.md`](archive/act1-history/PROGRESS.md) and [`COORDINATION_SUMMARY.md`](archive/act1-history/COORDINATION_SUMMARY.md)) and pre-decompilation research. |
+| [`decomp/`](decomp/) | Frozen Act 1 byte-exact decompilation proof base (`1,607` recovery layers, `12` conflict-free `data-layers`, Delphi 7 reference headers, and semantic EXE coverage map). |
 | [`recovery/`](recovery/) | Cryptographic Act 1 reference anchor ([`anchor.json`](recovery/anchor.json)) and inventory verification metadata. |
-| `*.bat` (root) | One-click Windows launchers: [`PLAY_COSSACKS64.bat`](PLAY_COSSACKS64.bat), [`PLAY_COSSACKS32.bat`](PLAY_COSSACKS32.bat), [`CONFIG_COSSACKS64.bat`](CONFIG_COSSACKS64.bat), [`INSTALL_TO_STEAM.bat`](INSTALL_TO_STEAM.bat), and [`RESTORE_STEAM_ORIGINAL.bat`](RESTORE_STEAM_ORIGINAL.bat). |
 
 ---
 
@@ -132,26 +104,25 @@ python tools/bench_engine.py --win64 --quick
 
 | Topic | Document |
 | --- | --- |
-| **Complete Act 2 Changelog & Reference** | [`docs/MODIFICATIONS.md`](docs/MODIFICATIONS.md) |
-| **Building & Running (Win64 & Win32)** | [`docs/BUILDING.md`](docs/BUILDING.md) · [`docs/SANDBOX_TESTING.md`](docs/SANDBOX_TESTING.md) |
-| **Engine & 64-bit Architecture** | [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) · [`docs/PERFORMANCE_AND_FEATURES.md`](docs/PERFORMANCE_AND_FEATURES.md) |
-| **Win64 Technical Audits & Roadmaps** | [`docs/SCRIPT_VM_X64_AUDIT.md`](docs/SCRIPT_VM_X64_AUDIT.md) · [`docs/WIN64_SERIALIZATION_AUDIT.md`](docs/WIN64_SERIALIZATION_AUDIT.md) · [`docs/WIN64_RUNTIME_DLLS.md`](docs/WIN64_RUNTIME_DLLS.md) · [`docs/LCL_DFM_COMPAT.md`](docs/LCL_DFM_COMPAT.md) · [`docs/OPENGL_MODERNIZATION_PLAN.md`](docs/OPENGL_MODERNIZATION_PLAN.md) · [`docs/NETCODE_MODERNIZATION_PLAN.md`](docs/NETCODE_MODERNIZATION_PLAN.md) |
-| **Contributing, Security & License** | [`CONTRIBUTING.md`](CONTRIBUTING.md) · [`SECURITY.md`](SECURITY.md) · [`LICENSE`](LICENSE) |
+| **Player FAQ** | [`docs/FAQ.md`](docs/FAQ.md) |
+| **Release Notes (v0.1.0)** | [`docs/RELEASE_v0.1.0.md`](docs/RELEASE_v0.1.0.md) |
+| **Building & Sandbox Testing** | [`docs/BUILDING.md`](docs/BUILDING.md) \| [`docs/SANDBOX_TESTING.md`](docs/SANDBOX_TESTING.md) |
+| **Complete Engine Changelog** | [`docs/MODIFICATIONS.md`](docs/MODIFICATIONS.md) |
+| **Engine & 64-bit Architecture** | [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) \| [`docs/PERFORMANCE_AND_FEATURES.md`](docs/PERFORMANCE_AND_FEATURES.md) |
+| **Modding Guide** | [`docs/MODDING_GUIDE.md`](docs/MODDING_GUIDE.md) |
+| **Act 1 Decompilation Archive** | [`docs/ACT1_ARCHIVE.md`](docs/ACT1_ARCHIVE.md) |
+| **Contributing, Security & License** | [`CONTRIBUTING.md`](CONTRIBUTING.md) \| [`SECURITY.md`](SECURITY.md) \| [`LICENSE`](LICENSE) |
 
 ---
 
 ## Decompilation History (Act 1)
 
-This engine stands on a completed, cryptographically verified **Act 1** reverse-engineering foundation that achieved **100.000000%** byte-exact ownership of the official DRM-free Windows executable:
+This engine builds on a completed Act 1 reverse-engineering effort that achieved **100.000000%** byte-exact ownership of the DRM-free Windows executable (`5,621,248 / 5,621,248` bytes across `CODE`, `DATA`, `.idata`, `.edata`, `.rdata`, `.reloc`, and `.rsrc`). The proof comprises `1,607` recovery layers and `12` conflict-free `data-layers` covering `27,784` verified functions, checked in under 1 second by `source-inventory-v13` and rebuilt bit-for-bit by `delta_exe_build`.
 
-- **Byte-Exact Coverage:** **`5,621,248 / 5,621,248` bytes (`100.000000%`, `0` bytes remaining)** across all PE headers, `CODE`, `DATA`, `.idata`, `.edata`, `.rdata`, `.reloc`, and `.rsrc` sections.
-- **Proof Architecture:** `1,607` recovery layers + `12` conflict-free `data-layers` covering `27,784` verified functions (`3,813,214` bytes of proven Pascal/C code), verified end-to-end by `source-inventory-v13` in `< 1 s` and bit-for-bit rebuilt by `delta_exe_build` (`SHA-256: 1a88936e...`) in `~0.39 s`.
-- **Frozen Archive:** Preserved in [`docs/ACT1_ARCHIVE.md`](docs/ACT1_ARCHIVE.md), [`decomp/`](decomp/README.md), [`recovery/anchor.json`](recovery/anchor.json), and [`archive/act1-history/PROGRESS.md`](archive/act1-history/PROGRESS.md).
+Historical records and verification scripts are archived in [`docs/ACT1_ARCHIVE.md`](docs/ACT1_ARCHIVE.md), [`decomp/`](decomp/README.md), [`archive/act1-history/PROGRESS.md`](archive/act1-history/PROGRESS.md), and [`archive/act1-history/COORDINATION_SUMMARY.md`](archive/act1-history/COORDINATION_SUMMARY.md).
 
 <details>
-<summary>View Act 1 Coverage Map & Historical Progress Chart</summary>
-
-[![Semantic EXE Coverage Map by category — darkened regions denote source-recovered bytes](decomp/experiments/semantic-coverage-map/preview.svg?v=eff8e39d1108)](decomp/experiments/semantic-coverage-map/README.md)
+<summary>View Act 1 Recovery Progress Chart</summary>
 
 [![Daily source recovery progress history reaching 100.000%](docs/recovery-progress-history/progress.svg?v=2c5fc1120ce5)](docs/recovery-progress-history/README.md)
 
@@ -159,14 +130,8 @@ This engine stands on a completed, cryptographically verified **Act 1** reverse-
 
 ---
 
-## Contributors
-
-**OpenCossacks3** is built by open-source reverse-engineering and Pascal engine contributors—including **anyalink99**, **FG**, **Niotid**, and the broader Delphi / Free Pascal preservation, Ghidra, and *Cossacks 3* modding communities.
-
----
-
 ## Legal Notice
 
-- **Source Code & Tooling Only — No Game Assets Included:** This repository contains **engine source code, build/test tooling, and reverse-engineering verification metadata only**. No copyrighted *Cossacks 3* game assets (textures, 3D models, audio, maps, campaigns, localization packs, proprietary `.pak` archives, or retail binaries) are distributed here. You must supply the game assets from your own legally licensed copy of *Cossacks 3* to run the compiled engine.
-- **Trademarks:** *Cossacks 3* and related marks are trademarks of **GSC Game World**. This is an independent, non-commercial open-source preservation and engine-modernization project and is not affiliated with, sponsored by, or endorsed by GSC Game World.
-- **License:** Newly authored Act 2 engine extensions (`src/engine_ext/`), tooling (`tools/`), and documentation are licensed under the **MIT License** — see [`LICENSE`](LICENSE) for full terms and scope notes.
+- **Source code and tooling only:** This repository contains engine source code, build/test tooling, and reverse-engineering verification metadata. No copyrighted *Cossacks 3* game assets (textures, 3D models, audio, maps, campaigns, localization packs, `.pak` archives, or retail binaries) or Valve binaries are distributed here. You must supply game assets from your own legally owned copy of *Cossacks 3*.
+- **Trademarks:** *Cossacks 3* and related marks are trademarks of **GSC Game World**. OpenCossacks3 is an independent, non-commercial open-source project and is not affiliated with, sponsored by, or endorsed by GSC Game World.
+- **License:** Newly authored Act 2 engine extensions (`src/engine_ext/`), tooling (`tools/`), and documentation are licensed under the **MIT License**. See [`LICENSE`](LICENSE) for full terms and scope.
