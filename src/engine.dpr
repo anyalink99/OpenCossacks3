@@ -121,23 +121,52 @@ begin
       on E: Exception do
         eLog('OnException: engine.dpr: %s: %s', [E.ClassName, E.Message]);
     end;
+    try
+      FreeAndNil(FileIO);
+    except
+    end;
     {$ELSE}
     Application.CreateForm(TMainForm, MainForm);
     if MainForm.Project <> nil then Application.Run;
-    {$ENDIF}
     FileIO.Free;
+    {$ENDIF}
     if gNeedRestart then
     {$IFDEF LINUX}
       DoProjectRestart(gAppExeName);
     {$ELSE}
     begin
-      ReleaseMutex(gAppMutex);
-      CloseHandle(gAppMutex);
+      if gAppMutex <> 0 then
+      begin
+        ReleaseMutex(gAppMutex);
+        CloseHandle(gAppMutex);
+        gAppMutex := 0;
+      end;
       if gNeedRestartParam = '' then
         WinExec(PChar(gAppExeName + ' ' + '-restart'), SW_SHOW)
       else
         WinExec(PChar(gAppExeName + ' ' + '-restart' + ' ' + gNeedRestartParam), SW_SHOW);
     end;
+    {$ENDIF}
+    {$IFDEF FPC}
+    {$IFNDEF LINUX}
+    if gAppMutex <> 0 then
+    begin
+      try
+        ReleaseMutex(gAppMutex);
+        CloseHandle(gAppMutex);
+      except
+      end;
+      gAppMutex := 0;
+    end;
+    try
+      LogFileClose;
+    except
+    end;
+    // Terminate cleanly with exit code 0 so lingering OpenAL/NVIDIA/LCL worker
+    // threads or unit finalization teardown exceptions can never hang the
+    // process as a zombie or exit with FPC Runtime Error 217 (0xD9).
+    Windows.ExitProcess(0);
+    {$ENDIF}
     {$ENDIF}
   end;
 end.

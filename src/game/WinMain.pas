@@ -178,6 +178,24 @@ var
   Raw: AnsiString;
 begin
   Result := Default;
+{$IFDEF FPC}
+{$IFNDEF LINUX}
+  if SysUtils.FileExists('cossacks64.ini') then
+  begin
+    Ini := TMemIniFile.Create('cossacks64.ini');
+    try
+      Raw := Ini.ReadString(Section, Key, '');
+      if Raw <> '' then
+      begin
+        Result := ParseIniBool(Raw, Default);
+        Exit;
+      end;
+    finally
+      Ini.Free;
+    end;
+  end;
+{$ENDIF}
+{$ENDIF}
   if SysUtils.FileExists('cossacks.ini') then
   begin
     Ini := TMemIniFile.Create('cossacks.ini');
@@ -192,21 +210,6 @@ begin
       Ini.Free;
     end;
   end;
-{$IFDEF FPC}
-{$IFNDEF LINUX}
-  if SysUtils.FileExists('cossacks64.ini') then
-  begin
-    Ini := TMemIniFile.Create('cossacks64.ini');
-    try
-      Raw := Ini.ReadString(Section, Key, '');
-      if Raw <> '' then
-        Result := ParseIniBool(Raw, Default);
-    finally
-      Ini.Free;
-    end;
-  end;
-{$ENDIF}
-{$ENDIF}
 end;
 
 {$IFDEF LINUX}
@@ -536,15 +539,56 @@ begin
     ApplicationEvents.OnException := nil;
   if Assigned(Project) then
   begin
+{$IFDEF FPC}
+{$IFNDEF LINUX}
+    try
+      if Assigned(Project.FCadencer) then
+        Project.FCadencer.SetEnabled(False);
+    except
+    end;
+{$ENDIF}
+{$ENDIF}
     if Assigned(Timer) then
     begin
+{$IFDEF FPC}
+{$IFNDEF LINUX}
+      try
+        Timer.Enabled := False;
+        Timer.OnTimer := nil;
+        Timer.Free;
+      except
+      end;
+      Timer := nil;
+{$ELSE}
       Timer.Enabled := False;
       Timer.OnTimer := nil;
       Timer.Free;
       Timer := nil;
+{$ENDIF}
+{$ELSE}
+      Timer.Enabled := False;
+      Timer.OnTimer := nil;
+      Timer.Free;
+      Timer := nil;
+{$ENDIF}
     end;
+{$IFDEF FPC}
+{$IFNDEF LINUX}
+    try
+      Project.Destroy;
+    except
+      on E: Exception do
+        eLog('OnException: FormDestroy: %s: %s', [E.ClassName, E.Message]);
+    end;
+    Project := nil;
+{$ELSE}
     Project.Destroy;
     Project := nil;
+{$ENDIF}
+{$ELSE}
+    Project.Destroy;
+    Project := nil;
+{$ENDIF}
   end;
 end;
 { @end $8EEE1C }
@@ -617,7 +661,12 @@ begin
   FastBoot := ReadCossacksIniBool('FastBoot', 'SkipHelloScreen', FastBoot);
   {$IFDEF FPC}
   {$IFNDEF LINUX}
+  FastBoot := ReadCossacksIniBool('FastBoot', 'Enabled', FastBoot);
+  FastBoot := ReadCossacksIniBool('Win64Port', 'SkipHelloScreen', FastBoot);
+  FastBoot := ReadCossacksIniBool('Win64Port', 'FastBoot', FastBoot);
   FBorderlessFullscreen := ReadCossacksIniBool('ModernDisplay', 'BorderlessFullscreen', FBorderlessFullscreen);
+  FBorderlessFullscreen := ReadCossacksIniBool('Display', 'BorderlessFullscreen', FBorderlessFullscreen);
+  FBorderlessFullscreen := ReadCossacksIniBool('Win64Port', 'BorderlessFullscreen', FBorderlessFullscreen);
   {$ENDIF}
   {$ENDIF}
   if GetAppParamExist then
@@ -931,6 +980,18 @@ begin
     Timer.Enabled := False;
     Timer.OnTimer := nil;
   end;
+{$IFDEF FPC}
+{$IFNDEF LINUX}
+  if Assigned(Project) then
+  begin
+    try
+      if Assigned(Project.FCadencer) then
+        Project.FCadencer.SetEnabled(False);
+    except
+    end;
+  end;
+{$ENDIF}
+{$ENDIF}
   CanClose := True;
 end;
 { @end $8EFFF0 }
@@ -1271,8 +1332,15 @@ end;
 procedure TMainForm.UnregisterHotKeys;
 begin
 {$IFNDEF LINUX}
+  {$IFDEF FPC}
+  if not HandleAllocated then
+    Exit;
+  {$ENDIF}
   UnregisterHotKey(Handle, 101);
   UnregisterHotKey(Handle, 102);
+  {$IFDEF FPC}
+  UnregisterHotKey(Handle, 103);
+  {$ENDIF}
 {$ENDIF}
 end;
 { @end $8F07E4 }
@@ -1295,8 +1363,25 @@ end;
 { @routine $8F0858 TMainForm_Destroy }
 destructor TMainForm.Destroy;
 begin
+{$IFDEF FPC}
+{$IFNDEF LINUX}
+  try
+    UnregisterHotKeys;
+  except
+  end;
+  try
+    inherited Destroy;
+  except
+    on E: Exception do
+      eLog('OnException: TMainForm.Destroy: %s: %s', [E.ClassName, E.Message]);
+  end;
+{$ELSE}
+  inherited Destroy;
+{$ENDIF}
+{$ELSE}
   {$IFNDEF LINUX}UnregisterHotKeys;{$ENDIF}
   inherited Destroy;
+{$ENDIF}
 end;
 { @end $8F0858 }
 

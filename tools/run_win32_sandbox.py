@@ -40,6 +40,7 @@ import csv
 import ctypes
 import ctypes.wintypes as wintypes
 import datetime
+import hashlib
 import io
 import json
 import os
@@ -799,6 +800,140 @@ def _find_file_case_insensitive(directory: Path, target_name: str) -> Path | Non
     return None
 
 
+def _sha256_file(path: Path) -> str:
+    """Compute SHA-256 hex digest of a file in 1 MiB chunks."""
+    h = hashlib.sha256()
+    with path.open("rb") as f:
+        while True:
+            chunk = f.read(1024 * 1024)
+            if not chunk:
+                break
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def copy_if_changed(src: Path, dst: Path, locked_hint: str = "") -> str:
+    """Copy `src` to `dst` unless `dst` already exists with identical size and SHA-256.
+
+    Returns `'skipped-identical'` or `'copied'`.
+    """
+    try:
+        if dst.is_file():
+            if src.stat().st_size == dst.stat().st_size and _sha256_file(src) == _sha256_file(dst):
+                return "skipped-identical"
+    except OSError:
+        pass
+
+    try:
+        shutil.copy2(src, dst)
+        return "copied"
+    except PermissionError as exc:
+        hint = locked_hint or f"Is {dst.name} currently in use? Close it and try again."
+        raise PermissionError(f"Cannot update {dst} (file is locked). {hint}") from exc
+
+
+def discover_user_replay_source_dirs() -> list[Path]:
+    """Locate read-only user Cossacks 3 `profiles/` directories in Documents / OneDrive."""
+    doc_roots: list[Path] = []
+    docs_a, docs_w = get_documents_dir_like_engine()
+    for raw in (docs_w, docs_a):
+        if raw:
+            doc_roots.append(Path(raw))
+
+    home = Path.home()
+    doc_roots.extend([
+        home / "Documents",
+        home / "OneDrive" / "Документы",
+        home / "OneDrive" / "Documents",
+    ])
+    onedrive_env = os.environ.get("OneDrive", "").strip()
+    if onedrive_env:
+        od = Path(onedrive_env)
+        doc_roots.extend([
+            od / "Документы",
+            od / "Documents",
+        ])
+
+    seen: set[str] = set()
+    profile_roots: list[Path] = []
+    for root in doc_roots:
+        cand = root / "cossacks" / "profiles"
+        try:
+            if not cand.is_dir():
+                continue
+            resolved = cand.resolve()
+        except OSError:
+            continue
+        key = os.path.normcase(str(resolved))
+        if key not in seen:
+            seen.add(key)
+            profile_roots.append(resolved)
+    return profile_roots
+
+
+def sync_replays_to_sandbox(sandbox_dir: Path, profile_name: str = "Cossack") -> dict[str, Any]:
+    """Read-only copy-if-missing of `*.rep` replays from user Documents/OneDrive into sandbox.
+
+    NEVER modifies, renames, or deletes anything in the user's Documents folders.
+    """
+    sandbox_abs = sandbox_dir.resolve()
+    dst_dir = sandbox_abs / "profiles" / profile_name / "replays"
+    dst_dir.mkdir(parents=True, exist_ok=True)
+
+    source_roots = discover_user_replay_source_dirs()
+    copied: list[str] = []
+    skipped_existing = 0
+    errors: list[str] = []
+    scanned_dirs: list[str] = []
+
+    for profiles_root in source_roots:
+        try:
+            profile_entries = sorted(profiles_root.iterdir(), key=lambda p: p.name.lower())
+        except OSError as exc:
+            errors.append(f"{profiles_root}: {exc}")
+            continue
+
+        for prof_dir in profile_entries:
+            try:
+                if not prof_dir.is_dir():
+                    continue
+                replays_dir = prof_dir / "replays"
+                if not replays_dir.is_dir():
+                    continue
+            except OSError:
+                continue
+
+            scanned_dirs.append(str(replays_dir))
+            try:
+                rep_entries = sorted(replays_dir.iterdir(), key=lambda p: p.name.lower())
+            except OSError as exc:
+                errors.append(f"{replays_dir}: {exc}")
+                continue
+
+            for src_rep in rep_entries:
+                try:
+                    if not src_rep.is_file() or src_rep.suffix.lower() != ".rep":
+                        continue
+                    dst_rep = dst_dir / src_rep.name
+                    if dst_rep.exists():
+                        skipped_existing += 1
+                        continue
+                    shutil.copy2(src_rep, dst_rep)
+                    copied.append(src_rep.name)
+                except OSError as exc:
+                    errors.append(f"{src_rep}: {exc}")
+
+    return {
+        "ok": True,
+        "destination_dir": str(dst_dir),
+        "scanned_replay_dirs": scanned_dirs,
+        "copied_count": len(copied),
+        "copied_files": copied,
+        "skipped_existing": skipped_existing,
+        "errors": errors,
+    }
+
+
 def stage_retail_win32_dlls(
     game_dir: Path,
     sandbox_dir: Path,
@@ -836,11 +971,16 @@ def stage_retail_win32_dlls(
             )
 
         dst_dll = sandbox_dir / dll_name
-        shutil.copy2(src_dll, dst_dll)
+        dll_action = copy_if_changed(
+            src_dll,
+            dst_dll,
+            locked_hint="Is cossacks.exe already running? Close it and try again.",
+        )
         dst_pe = inspect_pe_header(dst_dll)
         staged.append({
             "name": dll_name,
             "source": str(src_dll),
+            "action": dll_action,
             "required": required,
             "size_bytes": dst_pe.get("size_bytes"),
             "machine_hex": dst_pe.get("machine_hex"),
@@ -1014,6 +1154,7 @@ def prepare_sandbox(
     seed_video_info: bool = False,
     windowed_resource_override: bool = False,
     rebuild: bool = False,
+    sync_replays: bool = True,
 ) -> dict[str, Any]:
     """Stage the complete isolated 32-bit standalone sandbox directory."""
     build_info: dict[str, Any] | None = None
@@ -1068,15 +1209,13 @@ def prepare_sandbox(
                 shutil.copy2(pak, dst_pak)
             linked_paks.append(pak.name)
 
-    # 2. Stage standalone Win32 cossacks.exe
+    # 2. Stage standalone Win32 cossacks.exe (skip copy if identical size & SHA-256)
     staged_exe = sandbox_abs / "cossacks.exe"
-    try:
-        shutil.copy2(exe_abs, staged_exe)
-    except PermissionError as exc:
-        raise PermissionError(
-            f"Cannot update {staged_exe} (file is locked). "
-            "Is cossacks.exe already running? Close it and try again."
-        ) from exc
+    exe_stage_action = copy_if_changed(
+        exe_abs,
+        staged_exe,
+        locked_hint="Is cossacks.exe already running? Close it and try again.",
+    )
 
     # 3. Stage verified 32-bit retail runtime DLLs
     staged_dlls, skipped_optional_dlls = stage_retail_win32_dlls(
@@ -1119,6 +1258,11 @@ def prepare_sandbox(
         )
         seeded_files.append(str(video_info_path))
 
+    # Auto-sync new user replays read-only into sandbox (copy-if-missing)
+    replay_sync: dict[str, Any] | None = None
+    if sync_replays:
+        replay_sync = sync_replays_to_sandbox(sandbox_abs)
+
     # 5. Record sandbox manifest for `--status` and safe `--clean`
     manifest = {
         "schema_version": 1,
@@ -1128,6 +1272,7 @@ def prepare_sandbox(
         "game_dir": str(game_dir),
         "source_exe": str(exe_abs),
         "staged_exe": str(staged_exe),
+        "exe_stage_action": exe_stage_action,
         "exe_pe": exe_pe,
         "build_info": build_info,
         "staged_dlls": staged_dlls,
@@ -1138,6 +1283,7 @@ def prepare_sandbox(
         "ini_files": [str(ini_path)],
         "seeded_files": seeded_files,
         "save_isolation": save_isolation,
+        "replay_sync": replay_sync,
         "writable_dirs": [str(log_dir), str(profiles_dir)],
     }
     (sandbox_abs / SANDBOX_MANIFEST_NAME).write_text(
@@ -2442,6 +2588,12 @@ def print_prepare_summary(manifest: dict[str, Any]) -> None:
         f"(touches_documents={iso['touches_documents']})"
     )
     print(f"  INI files   : {', '.join(Path(p).name for p in manifest['ini_files'])}")
+    if manifest.get("replay_sync"):
+        rs = manifest["replay_sync"]
+        print(
+            f"  Replays sync: +{rs['copied_count']} copied, "
+            f"{rs['skipped_existing']} existing -> {rs['destination_dir']}"
+        )
 
 
 def print_diag_logs(diag_logs: dict[str, Any], max_print_lines: int = 200) -> None:
@@ -2679,6 +2831,11 @@ def build_arg_parser() -> argparse.ArgumentParser:
         action="store_true",
         help="Inspect current sandbox state (read-only).",
     )
+    mode.add_argument(
+        "--sync-replays",
+        action="store_true",
+        help="Copy missing *.rep replays read-only from Documents/OneDrive into <sandbox>/profiles/Cossack/replays/.",
+    )
 
     parser.add_argument(
         "--game-dir",
@@ -2751,7 +2908,12 @@ def build_arg_parser() -> argparse.ArgumentParser:
         "--game-arg",
         action="append",
         default=[],
-        help="Extra CLI argument forwarded to cossacks.exe (repeatable).",
+        help="Extra CLI argument forwarded to cossacks.exe (repeatable; you can also pass args after `--`).",
+    )
+    parser.add_argument(
+        "--no-sync-replays",
+        action="store_true",
+        help="Skip automatic read-only replay sync from Documents/OneDrive during --prepare/--launch.",
     )
     parser.add_argument(
         "--strict",
@@ -2774,7 +2936,14 @@ def build_arg_parser() -> argparse.ArgumentParser:
 def main(argv: list[str] | None = None) -> int:
     ensure_windows()
     parser = build_arg_parser()
-    args = parser.parse_args(argv)
+    raw_argv = list(sys.argv[1:] if argv is None else argv)
+    passthrough_args: list[str] = []
+    if "--" in raw_argv:
+        sep_idx = raw_argv.index("--")
+        passthrough_args = raw_argv[sep_idx + 1 :]
+        raw_argv = raw_argv[:sep_idx]
+    args = parser.parse_args(raw_argv)
+    extra_game_args = list(args.game_arg) + passthrough_args
 
     report: dict[str, Any] = {}
     exit_code = 0
@@ -2799,6 +2968,22 @@ def main(argv: list[str] | None = None) -> int:
                 print(json.dumps(status_res, indent=2))
             return 0
 
+        if args.sync_replays:
+            sync_res = sync_replays_to_sandbox(args.sandbox_dir)
+            report = {"mode": "sync-replays", "ok": sync_res["ok"], "sync_replays": sync_res}
+            if args.json:
+                print(json.dumps(report, indent=2))
+            else:
+                print("=== Win32 Replay Sync (Read-Only from Documents) ===")
+                print(f"  Destination : {sync_res['destination_dir']}")
+                print(f"  Copied      : {sync_res['copied_count']} new replay(s)")
+                print(f"  Existing    : {sync_res['skipped_existing']} already present")
+                for src_d in sync_res["scanned_replay_dirs"]:
+                    print(f"  Scanned     : {src_d}")
+                for err in sync_res["errors"]:
+                    print(f"  Warning     : {err}")
+            return 0
+
         # Modes requiring game discovery + sandbox staging (--prepare, --smoke, --diag-smoke, --launch)
         game_dir, discovery_source, checked = discover_game_dir(args.game_dir)
         is_smoke_mode = (args.smoke is not None) or args.diag_smoke
@@ -2816,6 +3001,7 @@ def main(argv: list[str] | None = None) -> int:
             seed_video_info=is_smoke_mode,
             windowed_resource_override=use_windowed_override,
             rebuild=args.build,
+            sync_replays=(not is_smoke_mode) and (not args.no_sync_replays),
         )
         manifest["discovery_source"] = discovery_source
         manifest["discovery_candidates_checked"] = checked
@@ -2839,7 +3025,7 @@ def main(argv: list[str] | None = None) -> int:
                 game_dir=game_dir,
                 duration_s=duration_s,
                 windowed=not args.fullscreen,
-                extra_game_args=args.game_arg,
+                extra_game_args=extra_game_args,
                 silent_error_mode=True,
                 screenshot_path=shot_path,
                 save_dir=resolved_save_dir,
@@ -2870,7 +3056,7 @@ def main(argv: list[str] | None = None) -> int:
             launch_res = run_interactive_launch(
                 sandbox_dir=args.sandbox_dir,
                 windowed=args.windowed,
-                extra_game_args=args.game_arg,
+                extra_game_args=extra_game_args,
                 detach=args.detach and not args.wait,
                 save_dir=resolved_save_dir,
             )

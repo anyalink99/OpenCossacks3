@@ -165,7 +165,7 @@ function StringToHDRType(Value: AnsiString): TXHDRType; // @addr $5DA9FC
 implementation
 
 uses OSWXOpenGL, OSWOpenGL, OSWGeometry, OSWGui,
-  XLightShader, XBaseActor, XWater, OSWVectorFileObjects, XCover, XMath;
+  XLightShader, XBaseActor, XWater, OSWVectorFileObjects, XCover, XMath{$IFDEF FPC}{$IFNDEF LINUX}, XReplayLiveOverlay{$ENDIF}{$ENDIF};
 
 const
   GLModelView = $1700;
@@ -611,6 +611,10 @@ begin
         if FSelectionBrush.FVisible then
           FSelectionBrush.DoRenderBrush(RCI);
       end;
+      {$IFDEF FPC}{$IFNDEF LINUX}
+      if (not RCI.IgnoreMaterials) and (RCI.ViewportSize.cx > 64) and (RCI.ViewportSize.cy > 64) then
+        GetReplayLiveOverlay.Render(RCI.ViewportSize.cx, RCI.ViewportSize.cy);
+      {$ENDIF}{$ENDIF}
     end;
   end;
   PerfViewRender.EndPerformance;

@@ -3,7 +3,7 @@ unit frmConfig;
 interface
 
 uses Classes, Controls, Dialogs, Forms, ExtCtrls,
-  {$IFDEF LINUX}Buttons, ComCtrls, StdCtrls{$ELSE}TntButtons, TntComCtrls, TntStdCtrls{$ENDIF},
+  {$IFDEF LINUX}Buttons, ComCtrls, StdCtrls{$ELSE}TntButtons, TntComCtrls, TntStdCtrls{$IFDEF FPC}, StdCtrls, ComCtrls{$ENDIF}{$ENDIF},
   XConfig, XHardwareInfo, XLocaleTable, OSWSerializer;
 
 type
@@ -100,6 +100,37 @@ type
     function GetTabByName(const Name: AnsiString; Default: TTntTabSheet): TTntTabSheet; // @addr $8ECF44
     procedure SpeedButtonClick(Sender: TObject); // @addr $8EDF84
     procedure InitItemComponent(Option: TOSWParserStruct; Page: TWinControl; Current, Defaults, Localized: TOSWParserStruct); // @addr $8EB1F0
+  {$IFDEF FPC}
+  {$IFNDEF LINUX}
+  private
+    FTabSheetWin64Port: TTntTabSheet;
+    FWin64PortBox: TScrollBox;
+    FWin64PortReady: Boolean;
+    FWin64PortUpdating: Boolean;
+    FChkScriptJIT64: TCheckBox;
+    FChkFastBoot: TCheckBox;
+    FChkShowFpsOverlay: TCheckBox;
+    FCmbFpsLimit: TComboBox;
+    FCmbVSyncMode: TComboBox;
+    FChkBorderlessFullscreen: TCheckBox;
+    FChkAudioDisableHRTF: TCheckBox;
+    FChkAudioOutputLimiter: TCheckBox;
+    FCmbAudioMaxVoices: TComboBox;
+    FChkExtendedCameraZoom: TCheckBox;
+    FTrkCameraZoomSpeed: TTrackBar;
+    FLblCameraZoomSpeedVal: TLabel;
+    FChkReplayScrubberEnabled: TCheckBox;
+    FCmbReplaySnapshotInterval: TComboBox;
+    FCmbReplayMaxSnapshots: TComboBox;
+    FChkShowReplayHud: TCheckBox;
+    procedure InitWin64PortTab;
+    procedure LoadWin64PortControls;
+    procedure SaveWin64PortControls;
+    procedure Win64PortControlChange(Sender: TObject);
+    procedure Win64PortZoomSpeedChange(Sender: TObject);
+    procedure Win64PortResetDefaultsClick(Sender: TObject);
+  {$ENDIF}
+  {$ENDIF}
   end;
 
 var
@@ -115,9 +146,9 @@ implementation
 
 uses OSWCrossPlatform, XMisc, {$IFNDEF LINUX}Windows, {$ENDIF}XDScriptParser, XDScriptProject,
   {$IFNDEF LINUX}XMonitorApi, {$ENDIF}OSWGraphicsFormats, XDScriptMisc, XDMScript{$IFDEF CPUX86_64}{$IFDEF FPC}, XScriptHandleTable{$ENDIF}{$ENDIF},
-  OSWUtils, OSWScreen, SysUtils, {$IFNDEF LINUX}StdCtrls, {$ENDIF}OSWMisc,
-  frmProgress, {$IFDEF LINUX}LConvEncoding, Process, {$ELSE}ShellAPI, {$ENDIF}Math, {$IFNDEF LINUX}ComCtrls, {$ENDIF}
-  OSWGeometry, OSWContext, OSWOpenGL, OSWApplicationFileIO;
+  OSWUtils, OSWScreen, SysUtils, {$IFNDEF LINUX}{$IFNDEF FPC}StdCtrls, {$ENDIF}{$ENDIF}OSWMisc,
+  frmProgress, {$IFDEF LINUX}LConvEncoding, Process, {$ELSE}ShellAPI, {$ENDIF}Math, {$IFNDEF LINUX}{$IFNDEF FPC}ComCtrls, {$ENDIF}{$ENDIF}
+  OSWGeometry, OSWContext, OSWOpenGL, OSWApplicationFileIO{$IFDEF FPC}{$IFNDEF LINUX}, Graphics, XPortSettings{$ENDIF}{$ENDIF};
 
 {$IFDEF LINUX}
 {$R *.lfm}
@@ -255,6 +286,11 @@ begin
       else if Control is TBevel then
         TBevel(Control).Visible := Visible;
   end;
+  {$IFDEF FPC}
+  {$IFNDEF LINUX}
+  InitWin64PortTab;
+  {$ENDIF}
+  {$ENDIF}
   InitSelectProfilePage;
 end;
 { @end $8E998C }
@@ -476,7 +512,7 @@ begin
       Child.Free;
     end;
     {$ELSE}
-    ShellExecute(0, 'open', 'cossacks.exe', nil, nil, 1);
+    ShellExecute(0, 'open', {$IFDEF FPC}'cossacks64.exe'{$ELSE}'cossacks.exe'{$ENDIF}, nil, nil, 1);
     OSWCrossPlatform.Sleep(1000);
     {$ENDIF}
   end;
@@ -582,6 +618,11 @@ begin
   end;
   Config.GenerateResourceFile('');
   Config.GenerateEngineFile('', '');
+  {$IFDEF FPC}
+  {$IFNDEF LINUX}
+  SaveWin64PortControls;
+  {$ENDIF}
+  {$ENDIF}
   Modified := False;
 end;
 { @end $8EB0B8 }
@@ -1431,6 +1472,348 @@ begin
   end;
 end;
 { @end $8EDF84 }
+
+{$IFDEF FPC}
+{$IFNDEF LINUX}
+procedure TFormConfig.InitWin64PortTab;
+const
+  cLeftLabel = 16;
+  cLeftCtrl = 215;
+  cCtrlWidth = 230;
+var
+  Y: Integer;
+  BtnReset: TButton;
+
+  procedure AddSectionHeader(const Title: AnsiString);
+  var
+    Lbl: TLabel;
+    Line: TBevel;
+  begin
+    if Y > 12 then
+      Inc(Y, 8);
+    Lbl := TLabel.Create(FWin64PortBox);
+    Lbl.Parent := FWin64PortBox;
+    Lbl.Left := cLeftLabel;
+    Lbl.Top := Y;
+    Lbl.Caption := Title;
+    Lbl.Font.Name := 'Tahoma';
+    Lbl.Font.Style := [fsBold];
+    Lbl.Tag := 0;
+    Inc(Y, 18);
+
+    Line := TBevel.Create(FWin64PortBox);
+    Line.Parent := FWin64PortBox;
+    Line.Left := cLeftLabel;
+    Line.Top := Y;
+    Line.Width := 440;
+    Line.Height := 2;
+    Line.Shape := bsTopLine;
+    Line.Tag := 0;
+    Inc(Y, 8);
+  end;
+
+  function AddCheck(const AName, ACaption: AnsiString): TCheckBox;
+  begin
+    Result := TCheckBox.Create(FWin64PortBox);
+    Result.Parent := FWin64PortBox;
+    Result.Name := AName;
+    Result.Left := cLeftLabel + 8;
+    Result.Top := Y;
+    Result.Width := 430;
+    Result.Height := 20;
+    Result.Caption := ACaption;
+    Result.Font.Name := 'Tahoma';
+    Result.Tag := 0;
+    Result.OnClick := Win64PortControlChange;
+    Inc(Y, 24);
+  end;
+
+  function AddCombo(const AName, ACaption: AnsiString; const Items: array of AnsiString): TComboBox;
+  var
+    Lbl: TLabel;
+    I: Integer;
+  begin
+    Lbl := TLabel.Create(FWin64PortBox);
+    Lbl.Parent := FWin64PortBox;
+    Lbl.Left := cLeftLabel + 8;
+    Lbl.Top := Y + 3;
+    Lbl.Caption := ACaption;
+    Lbl.Font.Name := 'Tahoma';
+    Lbl.Tag := 0;
+
+    Result := TComboBox.Create(FWin64PortBox);
+    Result.Parent := FWin64PortBox;
+    Result.Name := AName;
+    Result.Left := cLeftCtrl;
+    Result.Top := Y;
+    Result.Width := cCtrlWidth;
+    Result.Style := csDropDownList;
+    Result.Font.Name := 'Tahoma';
+    Result.Tag := 0;
+    for I := Low(Items) to High(Items) do
+      Result.Items.Add(Items[I]);
+    Result.OnChange := Win64PortControlChange;
+    Inc(Y, 28);
+  end;
+
+var
+  LblZoom: TLabel;
+begin
+  if FWin64PortReady or (PageControl = nil) then
+    Exit;
+
+  FTabSheetWin64Port := TTntTabSheet.Create(Self);
+  FTabSheetWin64Port.Name := 'TabSheetWin64Port';
+  FTabSheetWin64Port.PageControl := PageControl;
+  FTabSheetWin64Port.Caption := 'Win64 Port';
+  FTabSheetWin64Port.Tag := 0;
+
+  FWin64PortBox := TScrollBox.Create(FTabSheetWin64Port);
+  FWin64PortBox.Name := 'Win64Port_ScrollBox';
+  FWin64PortBox.Parent := FTabSheetWin64Port;
+  FWin64PortBox.Align := alClient;
+  FWin64PortBox.BorderStyle := bsNone;
+  FWin64PortBox.HorzScrollBar.Smooth := True;
+  FWin64PortBox.VertScrollBar.Smooth := True;
+  FWin64PortBox.HorzScrollBar.Tracking := True;
+  FWin64PortBox.VertScrollBar.Tracking := True;
+  FWin64PortBox.Tag := 0;
+
+  Y := 12;
+
+  AddSectionHeader('Performance & Display');
+  FChkScriptJIT64 := AddCheck('Win64Port_ScriptJIT64', 'Enable x64 Script JIT Compiler (ScriptJIT64)');
+  FChkFastBoot := AddCheck('Win64Port_FastBoot', 'Enable FastBoot & Skip Intro Splash (FastBoot)');
+  FChkShowFpsOverlay := AddCheck('Win64Port_ShowFpsOverlay', 'Show FPS / Frame-Time Overlay');
+  FChkBorderlessFullscreen := AddCheck('Win64Port_BorderlessFullscreen', 'Borderless Fullscreen Window');
+  FCmbFpsLimit := AddCombo('Win64Port_FpsLimit', 'FPS Limit:',
+    ['Unlimited (0)', '60 FPS', '120 FPS', '144 FPS', '240 FPS']);
+  FCmbVSyncMode := AddCombo('Win64Port_VSyncMode', 'VSync Mode:',
+    ['Off', 'On', 'Adaptive']);
+
+  AddSectionHeader('Audio (OpenAL Soft)');
+  FChkAudioDisableHRTF := AddCheck('Win64Port_AudioDisableHRTF', 'Disable HRTF (Stereo Speakers / Panpot)');
+  FChkAudioOutputLimiter := AddCheck('Win64Port_AudioOutputLimiter', 'Enable Audio Output Limiter (Anti-Clipping)');
+  FCmbAudioMaxVoices := AddCombo('Win64Port_AudioMaxVoices', 'Max Audio Voices:',
+    ['64', '128', '256']);
+
+  AddSectionHeader('Camera');
+  FChkExtendedCameraZoom := AddCheck('Win64Port_ExtendedCameraZoom', 'Extended Camera Zoom Range');
+
+  LblZoom := TLabel.Create(FWin64PortBox);
+  LblZoom.Parent := FWin64PortBox;
+  LblZoom.Left := cLeftLabel + 8;
+  LblZoom.Top := Y + 5;
+  LblZoom.Caption := 'Camera Zoom Speed:';
+  LblZoom.Font.Name := 'Tahoma';
+  LblZoom.Tag := 0;
+
+  FTrkCameraZoomSpeed := TTrackBar.Create(FWin64PortBox);
+  FTrkCameraZoomSpeed.Parent := FWin64PortBox;
+  FTrkCameraZoomSpeed.Name := 'Win64Port_CameraZoomSpeed';
+  FTrkCameraZoomSpeed.Left := cLeftCtrl;
+  FTrkCameraZoomSpeed.Top := Y;
+  FTrkCameraZoomSpeed.Width := 180;
+  FTrkCameraZoomSpeed.Height := 26;
+  FTrkCameraZoomSpeed.Min := 50;
+  FTrkCameraZoomSpeed.Max := 300;
+  FTrkCameraZoomSpeed.Frequency := 25;
+  FTrkCameraZoomSpeed.Tag := 0;
+  FTrkCameraZoomSpeed.OnChange := Win64PortZoomSpeedChange;
+
+  FLblCameraZoomSpeedVal := TLabel.Create(FWin64PortBox);
+  FLblCameraZoomSpeedVal.Parent := FWin64PortBox;
+  FLblCameraZoomSpeedVal.Left := cLeftCtrl + 188;
+  FLblCameraZoomSpeedVal.Top := Y + 5;
+  FLblCameraZoomSpeedVal.Caption := '1.20x';
+  FLblCameraZoomSpeedVal.Font.Name := 'Tahoma';
+  FLblCameraZoomSpeedVal.Tag := 0;
+  Inc(Y, 32);
+
+  AddSectionHeader('Replay Scrubber & HUD');
+  FChkReplayScrubberEnabled := AddCheck('Win64Port_ReplayScrubberEnabled', 'Enable Replay Timeline Scrubber');
+  FChkShowReplayHud := AddCheck('Win64Port_ShowReplayHud', 'Show Replay HUD Overlay');
+  FCmbReplaySnapshotInterval := AddCombo('Win64Port_ReplaySnapshotInterval', 'Snapshot Interval:',
+    ['10 sec', '15 sec', '30 sec', '60 sec']);
+  FCmbReplayMaxSnapshots := AddCombo('Win64Port_ReplayMaxSnapshots', 'Max Snapshots:',
+    ['16', '32', '48', '64', '120']);
+
+  Inc(Y, 6);
+  BtnReset := TButton.Create(FWin64PortBox);
+  BtnReset.Parent := FWin64PortBox;
+  BtnReset.Name := 'Win64Port_BtnResetDefaults';
+  BtnReset.Left := cLeftLabel + 8;
+  BtnReset.Top := Y;
+  BtnReset.Width := 150;
+  BtnReset.Height := 25;
+  BtnReset.Caption := 'Reset Win64 Defaults';
+  BtnReset.Font.Name := 'Tahoma';
+  BtnReset.Tag := 0;
+  BtnReset.OnClick := Win64PortResetDefaultsClick;
+
+  FWin64PortReady := True;
+  LoadWin64PortControls;
+end;
+
+procedure TFormConfig.LoadWin64PortControls;
+var
+  S: PPortSettings;
+  ZoomPos: Integer;
+begin
+  if not FWin64PortReady then
+    Exit;
+  S := GetPortSettings;
+  FWin64PortUpdating := True;
+  try
+    FChkScriptJIT64.Checked := S^.ScriptJIT64;
+    FChkFastBoot.Checked := S^.FastBoot;
+    FChkShowFpsOverlay.Checked := S^.ShowFpsOverlay;
+    FChkBorderlessFullscreen.Checked := S^.BorderlessFullscreen;
+
+    case S^.FpsLimit of
+      60:  FCmbFpsLimit.ItemIndex := 1;
+      120: FCmbFpsLimit.ItemIndex := 2;
+      144: FCmbFpsLimit.ItemIndex := 3;
+      240: FCmbFpsLimit.ItemIndex := 4;
+    else
+      FCmbFpsLimit.ItemIndex := 0;
+    end;
+
+    case S^.VSyncMode of
+      cVSyncOn:       FCmbVSyncMode.ItemIndex := 1;
+      cVSyncAdaptive: FCmbVSyncMode.ItemIndex := 2;
+    else
+      FCmbVSyncMode.ItemIndex := 0;
+    end;
+
+    FChkAudioDisableHRTF.Checked := S^.AudioDisableHRTF;
+    FChkAudioOutputLimiter.Checked := S^.AudioOutputLimiter;
+    case S^.AudioMaxVoices of
+      64:  FCmbAudioMaxVoices.ItemIndex := 0;
+      128: FCmbAudioMaxVoices.ItemIndex := 1;
+    else
+      FCmbAudioMaxVoices.ItemIndex := 2;
+    end;
+
+    FChkExtendedCameraZoom.Checked := S^.ExtendedCameraZoom;
+    ZoomPos := System.Round(S^.CameraZoomSpeed * 100.0);
+    if ZoomPos < 50 then ZoomPos := 50;
+    if ZoomPos > 300 then ZoomPos := 300;
+    FTrkCameraZoomSpeed.Position := ZoomPos;
+    FLblCameraZoomSpeedVal.Caption := Format('%.2fx', [ZoomPos / 100.0]);
+
+    FChkReplayScrubberEnabled.Checked := S^.ReplayScrubberEnabled;
+    FChkShowReplayHud.Checked := S^.ShowReplayHud;
+    case S^.ReplaySnapshotIntervalSec of
+      10: FCmbReplaySnapshotInterval.ItemIndex := 0;
+      15: FCmbReplaySnapshotInterval.ItemIndex := 1;
+      30: FCmbReplaySnapshotInterval.ItemIndex := 2;
+      60: FCmbReplaySnapshotInterval.ItemIndex := 3;
+    else
+      FCmbReplaySnapshotInterval.ItemIndex := 1;
+    end;
+
+    case S^.ReplayMaxSnapshots of
+      16:  FCmbReplayMaxSnapshots.ItemIndex := 0;
+      32:  FCmbReplayMaxSnapshots.ItemIndex := 1;
+      48:  FCmbReplayMaxSnapshots.ItemIndex := 2;
+      64:  FCmbReplayMaxSnapshots.ItemIndex := 3;
+      120: FCmbReplayMaxSnapshots.ItemIndex := 4;
+    else
+      FCmbReplayMaxSnapshots.ItemIndex := 2;
+    end;
+  finally
+    FWin64PortUpdating := False;
+  end;
+end;
+
+procedure TFormConfig.SaveWin64PortControls;
+var
+  S: PPortSettings;
+begin
+  if not FWin64PortReady then
+    Exit;
+  S := GetPortSettings;
+  S^.ScriptJIT64 := FChkScriptJIT64.Checked;
+  S^.FastBoot := FChkFastBoot.Checked;
+  S^.ShowFpsOverlay := FChkShowFpsOverlay.Checked;
+  S^.BorderlessFullscreen := FChkBorderlessFullscreen.Checked;
+
+  case FCmbFpsLimit.ItemIndex of
+    1: S^.FpsLimit := 60;
+    2: S^.FpsLimit := 120;
+    3: S^.FpsLimit := 144;
+    4: S^.FpsLimit := 240;
+  else
+    S^.FpsLimit := 0;
+  end;
+
+  case FCmbVSyncMode.ItemIndex of
+    1: S^.VSyncMode := cVSyncOn;
+    2: S^.VSyncMode := cVSyncAdaptive;
+  else
+    S^.VSyncMode := cVSyncOff;
+  end;
+
+  S^.AudioDisableHRTF := FChkAudioDisableHRTF.Checked;
+  S^.AudioOutputLimiter := FChkAudioOutputLimiter.Checked;
+  case FCmbAudioMaxVoices.ItemIndex of
+    0: S^.AudioMaxVoices := 64;
+    1: S^.AudioMaxVoices := 128;
+  else
+    S^.AudioMaxVoices := 256;
+  end;
+
+  S^.ExtendedCameraZoom := FChkExtendedCameraZoom.Checked;
+  S^.CameraZoomSpeed := FTrkCameraZoomSpeed.Position / 100.0;
+
+  S^.ReplayScrubberEnabled := FChkReplayScrubberEnabled.Checked;
+  S^.ShowReplayHud := FChkShowReplayHud.Checked;
+  case FCmbReplaySnapshotInterval.ItemIndex of
+    0: S^.ReplaySnapshotIntervalSec := 10;
+    1: S^.ReplaySnapshotIntervalSec := 15;
+    2: S^.ReplaySnapshotIntervalSec := 30;
+    3: S^.ReplaySnapshotIntervalSec := 60;
+  else
+    S^.ReplaySnapshotIntervalSec := 15;
+  end;
+
+  case FCmbReplayMaxSnapshots.ItemIndex of
+    0: S^.ReplayMaxSnapshots := 16;
+    1: S^.ReplayMaxSnapshots := 32;
+    2: S^.ReplayMaxSnapshots := 48;
+    3: S^.ReplayMaxSnapshots := 64;
+    4: S^.ReplayMaxSnapshots := 120;
+  else
+    S^.ReplayMaxSnapshots := 48;
+  end;
+
+  NormalizePortSettings(S^);
+  SavePortSettings(cPortSettingsIniFile);
+end;
+
+procedure TFormConfig.Win64PortControlChange(Sender: TObject);
+begin
+  if not FWin64PortUpdating then
+    Modified := True;
+end;
+
+procedure TFormConfig.Win64PortZoomSpeedChange(Sender: TObject);
+begin
+  if Assigned(FLblCameraZoomSpeedVal) and Assigned(FTrkCameraZoomSpeed) then
+    FLblCameraZoomSpeedVal.Caption := Format('%.2fx', [FTrkCameraZoomSpeed.Position / 100.0]);
+  if not FWin64PortUpdating then
+    Modified := True;
+end;
+
+procedure TFormConfig.Win64PortResetDefaultsClick(Sender: TObject);
+begin
+  GetPortSettings^ := DefaultPortSettings;
+  LoadWin64PortControls;
+  Modified := True;
+end;
+{$ENDIF}
+{$ENDIF}
 
 // @unit-initialization $8EE08C
 // @unit-finalization $8EE05C

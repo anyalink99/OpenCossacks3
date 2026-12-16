@@ -2,7 +2,7 @@ unit XRecordManager;
 
 interface
 
-uses XLan, OSWSerializer, XLanManager, XRecordPackage, Classes, OSWPersistentClasses, XLanCommands, XPlayer, XGameObject, OSWGeometry, XGroup, XStateMachine;
+uses XLan, OSWSerializer, XLanManager, XRecordPackage, Classes, OSWPersistentClasses, XLanCommands, XPlayer, XGameObject, OSWGeometry, XGroup, XStateMachine{$IFDEF FPC}{$IFNDEF LINUX}, XReplayScrubber{$ENDIF}{$ENDIF};
 
 type
   TXRecordGameMode = (rgmEdit, rgmReplay, rgmSingle, rgmLan); // @size $01
@@ -52,6 +52,19 @@ type
     FScriptChecksum: AnsiString; // @offset $148
     FOnTickRecorded: TXRecordTickNotify;
     FOnBeforeActionExecute: TXRecordBeforeActionNotify;
+    {$IFDEF FPC}{$IFNDEF LINUX}
+    FReplayPaused: Boolean;
+    FReplaySpeed: Single;
+    FReplayTotalTime: Double;
+    FReplayScrubber: TReplayScrubber;
+    FReplayLastSnapTime: Double;
+    FReplayInitialSnapDone: Boolean;
+    FReplaySeeking: Boolean;
+    FReplaySeekTarget: Double;
+    FReplaySkipPackagesSave: Boolean;
+    FReplayRestoringSnapshot: Boolean;
+    FReplaySnapshotIntervalSec: Double;
+    {$ENDIF}{$ENDIF}
     procedure DoLanClientDisconnect(Info: TXLanClientInfoBase); override; // @addr $735F44 @slot $04
     procedure DoLanError(Info: TXLanClientInfoBase); override; // @addr $7360EC @slot $08
     procedure DoLanTerminated(Tag: Integer); override; // @addr $7361B4 @slot $0C
@@ -124,6 +137,23 @@ type
     procedure DoLanFramePackage(Packet: TXPackageWriter); override; // @addr $735E68 @slot $4C
     function GetRecordPackage(Index: Integer): TXPackageWriter; // @addr $736774
     function ActionRecordBeginCustomPackage(Machine: TXStateMachine; const Index: Integer): Boolean; // @addr $733590
+    {$IFDEF FPC}{$IFNDEF LINUX}
+    function IsReplayActive: Boolean;
+    function GetReplayCurrentTime: Double;
+    function GetReplayTotalTime: Double;
+    function GetReplaySnapshotCount: Integer;
+    function GetReplaySnapshotMemoryMB: Single;
+    procedure SetReplaySpeed(NewSpeed: Single);
+    procedure ToggleReplayPause;
+    procedure StepReplaySpeedUp;
+    procedure StepReplaySpeedDown;
+    procedure EnsureReplayScrubber;
+    procedure ResetReplayScrubberState;
+    procedure CaptureReplaySnapshotNow(Pinned: Boolean = False);
+    function RestoreReplaySnapshotIndex(SnapIndex: Integer): Boolean;
+    procedure RequestReplaySeek(TargetSeconds: Double);
+    procedure CancelReplaySeek;
+    {$ENDIF}{$ENDIF}
     property OnTickRecorded: TXRecordTickNotify read FOnTickRecorded write FOnTickRecorded;
     property OnBeforeActionExecute: TXRecordBeforeActionNotify read FOnBeforeActionExecute write FOnBeforeActionExecute;
   end;
@@ -135,7 +165,7 @@ var
 
 implementation
 
-uses {$IFDEF EDITOR}Controls, {$ENDIF}XTypes, XAnimation, XDScriptMisc, XProject, XMath, debug, XGameObjectsGrid, SysUtils, XGui, XDateTimeManager, XWallConstructor, XCastleCollection, OSWMisc, XSpacePartition, OSWApplicationFileIO;
+uses {$IFDEF EDITOR}Controls, {$ENDIF}XTypes, XAnimation, XDScriptMisc, XProject, XMath, debug, XGameObjectsGrid, SysUtils, XGui, XDateTimeManager, XWallConstructor, XCastleCollection, OSWMisc, XSpacePartition, OSWApplicationFileIO{$IFDEF FPC}{$IFNDEF LINUX}, XPortSettings{$ENDIF}{$ENDIF};
 
 { @routine $731E5C TXRecordManager_RequestToDestroy }
 procedure TXRecordManager.RequestToDestroy(GameObject: TXGameObject);
@@ -187,12 +217,28 @@ begin
   FScriptChecksum := '';
   FOnTickRecorded := nil;
   FOnBeforeActionExecute := nil;
+  {$IFDEF FPC}{$IFNDEF LINUX}
+  FReplayPaused := False;
+  FReplaySpeed := 1.0;
+  FReplayTotalTime := 0.0;
+  FReplayScrubber := nil;
+  FReplayLastSnapTime := -1e9;
+  FReplayInitialSnapDone := False;
+  FReplaySeeking := False;
+  FReplaySeekTarget := 0.0;
+  FReplaySkipPackagesSave := False;
+  FReplayRestoringSnapshot := False;
+  FReplaySnapshotIntervalSec := 15.0;
+  {$ENDIF}{$ENDIF}
 end;
 { @end $731E9C }
 
 { @routine $731FDC TXRecordManager_Destroy }
 destructor TXRecordManager.Destroy;
 begin
+  {$IFDEF FPC}{$IFNDEF LINUX}
+  FreeAndNil(FReplayScrubber);
+  {$ENDIF}{$ENDIF}
   SendDataThreadTerminate;
   FRecordPackages.CleanFree;
   FQueuedPackages.CleanFree;
@@ -392,6 +438,27 @@ begin
     else
       FOnTickRecorded(Self, FRecordedTime, FRecordPackages.Count - 1);
   end;
+  {$IFDEF FPC}{$IFNDEF LINUX}
+  if IsReplayActive and not FReplayRestoringSnapshot then
+  begin
+    if GetPortSettings^.ReplayScrubberEnabled then
+    begin
+      if GetPortSettings^.ReplaySnapshotIntervalSec >= 5 then
+        FReplaySnapshotIntervalSec := GetPortSettings^.ReplaySnapshotIntervalSec;
+      if not FReplayInitialSnapDone then
+      begin
+        FReplayInitialSnapDone := True;
+        CaptureReplaySnapshotNow(True);
+      end
+      else if not FReplaySeeking then
+      begin
+        if (FReplaySnapshotIntervalSec >= 5.0) and
+           ((FRecordedTime - FReplayLastSnapTime) >= FReplaySnapshotIntervalSec) then
+          CaptureReplaySnapshotNow(False);
+      end;
+    end;
+  end;
+  {$ENDIF}{$ENDIF}
   FReplayPass := rmFrameBegin;
   {$IFDEF LINUX}
   PublicCallAction;
@@ -2139,6 +2206,17 @@ end;
 { @routine $735B6C TXRecordManager_BeginInitialize }
 procedure TXRecordManager.BeginInitialize;
 begin
+  {$IFDEF FPC}{$IFNDEF LINUX}
+  if FReplayRestoringSnapshot then
+  begin
+    FRecordEnabled := False;
+    FQueuedPackages.Clean;
+    FWriter.MakePackage(1200);
+    FParserSelectRecordManager.Clear;
+    Exit;
+  end;
+  ResetReplayScrubberState;
+  {$ENDIF}{$ENDIF}
   FRecordEnabled := False;
   FRecordPackages.Clean;
   FQueuedPackages.Clean;
@@ -2173,7 +2251,33 @@ var
   PacketTime: Single;
   Count, Index: Integer;
   Packet: TXPackageWriter;
+  {$IFDEF FPC}{$IFNDEF LINUX}
+  DummyRecordedTime: Double;
+  DummyOpt: Integer;
+  DummyMin, DummyMax: Single;
+  {$ENDIF}{$ENDIF}
 begin
+  {$IFDEF FPC}{$IFNDEF LINUX}
+  if FReplayRestoringSnapshot then
+  begin
+    FWriter.MakePackage(1200);
+    FParserSelectRecordManager.LoadFromBinStream(Stream);
+    Stream.Read(DummyRecordedTime, SizeOf(DummyRecordedTime));
+    Stream.Read(DummyOpt, SizeOf(DummyOpt));
+    Stream.Read(DummyMin, SizeOf(DummyMin));
+    Stream.Read(DummyMax, SizeOf(DummyMax));
+    Stream.Seek(Int64(96), soCurrent);
+    Stream.Read(Count, SizeOf(Count));
+    for Index := 0 to Count - 1 do
+    begin
+      Packet := CreatePackage;
+      Stream.Read(PacketTime, SizeOf(PacketTime));
+      Packet.ReadDataFromStream(Stream);
+      FreePackage(Packet);
+    end;
+    Exit;
+  end;
+  {$ENDIF}{$ENDIF}
   FRecordPackages.Clean;
   FWriter.MakePackage(1200);
   FParserSelectRecordManager.LoadFromBinStream(Stream);
@@ -2201,6 +2305,15 @@ begin
     Packet.ReadDataFromStream(Stream);
     FRecordPackages.Push(Packet);
   end;
+  {$IFDEF FPC}{$IFNDEF LINUX}
+  FReplayTotalTime := FPlaybackTime;
+  for Index := 0 to FRecordPackages.Count - 1 do
+  begin
+    Packet := TXPackageWriter(FRecordPackages.Get(Index));
+    if (Packet <> nil) and (Packet.FRecordedTime > FReplayTotalTime) then
+      FReplayTotalTime := Packet.FRecordedTime;
+  end;
+  {$ENDIF}{$ENDIF}
 end;
 { @end $735C04 }
 
@@ -2217,6 +2330,14 @@ begin
   Stream.Write(FPackedMinimum, SizeOf(FPackedMinimum));
   Stream.Write(FPackedMaximum, SizeOf(FPackedMaximum));
   FillStreamZeroBytes(Stream, 96);
+  {$IFDEF FPC}{$IFNDEF LINUX}
+  if FReplaySkipPackagesSave then
+  begin
+    Index := 0;
+    Stream.Write(Index, SizeOf(Index));
+    Exit;
+  end;
+  {$ENDIF}{$ENDIF}
   Index := FRecordPackages.Count;
   Stream.Write(Index, SizeOf(Index));
   PacketTime := 0;
@@ -2444,6 +2565,266 @@ begin
   eLog(Format('RecordManager: PublicSrvSendChecksum(%s)', [GetChecksum]));
 end;
 { @end $7367D8 }
+
+{$IFDEF FPC}{$IFNDEF LINUX}
+function TXRecordManager.IsReplayActive: Boolean;
+begin
+  Result := (FGameMode = rgmReplay) and (FRecordPackages <> nil) and (FRecordPackages.Count > 0);
+end;
+
+function TXRecordManager.GetReplayCurrentTime: Double;
+begin
+  Result := FRecordedTime;
+end;
+
+function TXRecordManager.GetReplayTotalTime: Double;
+var
+  I: Integer;
+  Pkt: TXPackage;
+begin
+  if (FReplayTotalTime <= 0.0) and (FRecordPackages <> nil) and (FRecordPackages.Count > 0) then
+  begin
+    FReplayTotalTime := FPlaybackTime;
+    for I := 0 to FRecordPackages.Count - 1 do
+    begin
+      Pkt := TXPackage(FRecordPackages.Get(I));
+      if (Pkt <> nil) and (Pkt.FRecordedTime > FReplayTotalTime) then
+        FReplayTotalTime := Pkt.FRecordedTime;
+    end;
+  end;
+  Result := FReplayTotalTime;
+  if FRecordedTime > Result then
+    Result := FRecordedTime;
+end;
+
+function TXRecordManager.GetReplaySnapshotCount: Integer;
+begin
+  if FReplayScrubber <> nil then
+    Result := FReplayScrubber.Keyframes.Count
+  else
+    Result := 0;
+end;
+
+function TXRecordManager.GetReplaySnapshotMemoryMB: Single;
+begin
+  if FReplayScrubber <> nil then
+    Result := FReplayScrubber.Keyframes.TotalCompressedBytes / (1024.0 * 1024.0)
+  else
+    Result := 0.0;
+end;
+
+procedure TXRecordManager.SetReplaySpeed(NewSpeed: Single);
+begin
+  if NewSpeed < 0.25 then NewSpeed := 0.25;
+  if NewSpeed > 16.0 then NewSpeed := 16.0;
+  FReplaySpeed := NewSpeed;
+end;
+
+procedure TXRecordManager.ToggleReplayPause;
+begin
+  if not IsReplayActive then Exit;
+  FReplayPaused := not FReplayPaused;
+end;
+
+procedure TXRecordManager.StepReplaySpeedUp;
+const
+  cPresets: array[0..6] of Single = (0.25, 0.5, 1.0, 2.0, 4.0, 8.0, 16.0);
+var
+  I: Integer;
+begin
+  for I := 0 to High(cPresets) do
+    if cPresets[I] > FReplaySpeed + 0.01 then
+    begin
+      FReplaySpeed := cPresets[I];
+      Exit;
+    end;
+  FReplaySpeed := 16.0;
+end;
+
+procedure TXRecordManager.StepReplaySpeedDown;
+const
+  cPresets: array[0..6] of Single = (0.25, 0.5, 1.0, 2.0, 4.0, 8.0, 16.0);
+var
+  I: Integer;
+begin
+  for I := High(cPresets) downto 0 do
+    if cPresets[I] < FReplaySpeed - 0.01 then
+    begin
+      FReplaySpeed := cPresets[I];
+      Exit;
+    end;
+  FReplaySpeed := 0.25;
+end;
+
+procedure TXRecordManager.EnsureReplayScrubber;
+var
+  Cfg: TReplayScrubberConfig;
+begin
+  if FReplayScrubber = nil then
+  begin
+    Cfg := DefaultReplayScrubberConfig;
+    if GetPortSettings^.ReplaySnapshotIntervalSec >= 5 then
+      FReplaySnapshotIntervalSec := GetPortSettings^.ReplaySnapshotIntervalSec;
+    if FReplaySnapshotIntervalSec >= 5.0 then
+      Cfg.KeyframeIntervalSec := FReplaySnapshotIntervalSec;
+    FReplayScrubber := TReplayScrubber.Create(Cfg);
+  end;
+end;
+
+procedure TXRecordManager.ResetReplayScrubberState;
+begin
+  FReplayPaused := False;
+  FReplaySpeed := 1.0;
+  FReplayTotalTime := 0.0;
+  FReplayLastSnapTime := -1e9;
+  FReplayInitialSnapDone := False;
+  FReplaySeeking := False;
+  FReplaySeekTarget := 0.0;
+  if FReplayScrubber <> nil then
+    FReplayScrubber.Keyframes.Clear(False);
+end;
+
+procedure TXRecordManager.CaptureReplaySnapshotNow(Pinned: Boolean = False);
+var
+  MemStream: TMemoryStream;
+  Proj: TXProject;
+  TickMs: Int64;
+begin
+  if (not IsReplayActive) or FReplayRestoringSnapshot or (FProject = nil) then
+    Exit;
+  EnsureReplayScrubber;
+  Proj := TXProject(FProject);
+  MemStream := TMemoryStream.Create;
+  try
+    Proj.DisableProgressThreads;
+    if (Proj.FMap <> nil) and (Proj.FMap.FWorld <> nil) then
+      Proj.FMap.FWorld.PathDataThreadSuspend;
+    try
+      FReplaySkipPackagesSave := True;
+      try
+        Proj.SaveToStreamGameMap(MemStream);
+      finally
+        FReplaySkipPackagesSave := False;
+      end;
+    finally
+      if (Proj.FMap <> nil) and (Proj.FMap.FWorld <> nil) then
+        Proj.FMap.FWorld.PathDataThreadResume;
+      Proj.UpdateProgressThreads;
+    end;
+    if MemStream.Size > 0 then
+    begin
+      MemStream.Position := 0;
+      TickMs := Round(FRecordedTime * 1000.0);
+      if TickMs < 0 then TickMs := 0;
+      FReplayScrubber.Keyframes.AddKeyframeStream(
+        TickMs, FRecordedTime, MemStream,
+        FRecordPackagesCursor, FRecordedAnimationSeed, 0, Pinned);
+      FReplayLastSnapTime := FRecordedTime;
+    end;
+  finally
+    MemStream.Free;
+  end;
+end;
+
+function TXRecordManager.RestoreReplaySnapshotIndex(SnapIndex: Integer): Boolean;
+var
+  SnapStream: TMemoryStream;
+  Meta: TKeyframeMetadata;
+  Proj: TXProject;
+begin
+  Result := False;
+  if (FReplayScrubber = nil) or (FProject = nil) or FReplayRestoringSnapshot then
+    Exit;
+  SnapStream := TMemoryStream.Create;
+  try
+    if not FReplayScrubber.Keyframes.ExtractKeyframeToStream(SnapIndex, SnapStream, Meta) then
+      Exit;
+    SnapStream.Position := 0;
+    Proj := TXProject(FProject);
+    FReplayRestoringSnapshot := True;
+    try
+      Result := Proj.LoadFromStreamGameMap(SnapStream, '', True);
+      if Result then
+      begin
+        Proj.FCurrentGameMapType := gmtReplay;
+        FGameMode := rgmReplay;
+        FRecordPackagesCursor := Meta.PackageCursor;
+        FRecordedTime := Meta.TimeSec;
+        FRecordedAnimationSeed := Meta.AnimationSeed;
+        AnimationSetRandomKey(Meta.AnimationSeed);
+        FRecordEnabled := True;
+        FReplayLastSnapTime := Meta.TimeSec;
+      end;
+    finally
+      FReplayRestoringSnapshot := False;
+    end;
+  finally
+    SnapStream.Free;
+  end;
+end;
+
+procedure TXRecordManager.RequestReplaySeek(TargetSeconds: Double);
+var
+  TotalSec: Double;
+  SnapIdx: Integer;
+  Meta: TKeyframeMetadata;
+begin
+  if (not IsReplayActive) or FReplayRestoringSnapshot then
+    Exit;
+  TotalSec := GetReplayTotalTime;
+  if TargetSeconds < 0.0 then
+    TargetSeconds := 0.0
+  else if (TotalSec > 0.0) and (TargetSeconds > TotalSec) then
+    TargetSeconds := TotalSec;
+
+  EnsureReplayScrubber;
+
+  if TargetSeconds < FRecordedTime then
+  begin
+    if FReplayScrubber.Keyframes.FindNearestPrecedingByTime(TargetSeconds, SnapIdx) then
+    begin
+      if RestoreReplaySnapshotIndex(SnapIdx) then
+      begin
+        if FRecordedTime < TargetSeconds - 0.05 then
+        begin
+          FReplaySeeking := True;
+          FReplaySeekTarget := TargetSeconds;
+        end
+        else
+        begin
+          FReplaySeeking := False;
+          FReplaySeekTarget := FRecordedTime;
+        end;
+      end;
+    end;
+  end
+  else
+  begin
+    if FReplayScrubber.Keyframes.FindNearestPrecedingByTime(TargetSeconds, SnapIdx) and
+       FReplayScrubber.Keyframes.GetMetadata(SnapIdx, Meta) and
+       (Meta.TimeSec > FRecordedTime + 1.0) then
+    begin
+      RestoreReplaySnapshotIndex(SnapIdx);
+    end;
+    if FRecordedTime < TargetSeconds - 0.05 then
+    begin
+      FReplaySeeking := True;
+      FReplaySeekTarget := TargetSeconds;
+    end
+    else
+    begin
+      FReplaySeeking := False;
+      FReplaySeekTarget := FRecordedTime;
+    end;
+  end;
+end;
+
+procedure TXRecordManager.CancelReplaySeek;
+begin
+  FReplaySeeking := False;
+  FReplaySeekTarget := FRecordedTime;
+end;
+{$ENDIF}{$ENDIF}
 
 // @unit-initialization $7368C8
 // @unit-finalization $736898

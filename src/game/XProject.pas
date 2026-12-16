@@ -328,7 +328,449 @@ procedure DoProjectRestart(ExeName: AnsiString);
 
 implementation
 
-uses XLanManager, XLan, XSeasonType, OSWKeyboard, OSWUtils, XHardwareUtils, XPattern, dsBase, XGameObject, Math, StrUtils, OSWOpenGL, OSWState, XMath, XTerrainBorders, XWorld, XButton, XTile, XMiniMap, XPHDR, XHighlight, XLODActor, XLODActorLibrary, XMaterialLibraryInterface, XStateMachine, DDS, OSWFileOSM, OSWTexture, OSWFullScreenViewer, OSWScreen, XWater, XLightShader, XShadowMap, XHorizonRender, XTopology, XParticleFX, OSWApplicationFileIO, SysUtils, OSWFileStream, XHash, XDMScript, XGroupDataViewer, OSWSound, XFont, XProgressBarCollection, XMapCover, debug, XLightPatterns, XArrowBrush, XStretchBrush, OSWCrossPlatform, XMisc;
+uses XLanManager, XLan, XSeasonType, OSWKeyboard, OSWUtils, XHardwareUtils, XPattern, dsBase, XGameObject, Math, StrUtils, OSWOpenGL, OSWState, XMath, XTerrainBorders, XWorld, XButton, XTile, XMiniMap, XPHDR, XHighlight, XLODActor, XLODActorLibrary, XMaterialLibraryInterface, XStateMachine, DDS, OSWFileOSM, OSWTexture, OSWFullScreenViewer, OSWScreen, XWater, XLightShader, XShadowMap, XHorizonRender, XTopology, XParticleFX, OSWApplicationFileIO, SysUtils, OSWFileStream, XHash, XDMScript, XGroupDataViewer, OSWSound, XFont, XProgressBarCollection, XMapCover, debug, XLightPatterns, XArrowBrush, XStretchBrush, OSWCrossPlatform, XMisc{$IFDEF FPC}{$IFNDEF LINUX}, OSWGui, XPortSettings, XReplayLiveOverlay, XScriptJIT64, XReplayScrubber{$ENDIF}{$ENDIF};
+
+{$IFDEF FPC}{$IFNDEF LINUX}
+var
+  gLiveOverlayInit: Boolean = False;
+  gLiveOverlayQpcFreq: Int64 = 0;
+  gLiveOverlayLastQpc: Int64 = 0;
+  gLiveOverlayLimitQpc: Int64 = 0;
+  gLiveOverlayFps: Double = 60.0;
+  gLiveOverlayFrameMs: Double = 16.6;
+  gLiveOverlayLastSnapCount: Integer = -1;
+  gLiveOverlayLastVSync: Integer = -1;
+  gLiveOverlayReplaySpeedActive: Boolean = False;
+  gLiveOverlayBaseCamPtr: Pointer = nil;
+  gLiveOverlayBaseSphereLen: Single = 0.0;
+
+function SyncPortSettingsToOverlayView(const S: TPortSettings): TPortSettingsView;
+begin
+  Result := DefaultPortSettingsView;
+  Result.NativeJit64 := S.ScriptJIT64;
+  Result.ShowFpsHud := S.ShowFpsOverlay;
+  Result.FpsLimit := S.FpsLimit;
+  Result.VSyncMode := S.VSyncMode;
+  Result.FastBoot := S.FastBoot;
+  Result.ExtendedCameraZoom := S.ExtendedCameraZoom;
+  Result.CleanStereoAudio := S.AudioDisableHRTF;
+  Result.ReplayScrubberEnabled := S.ReplayScrubberEnabled;
+  Result.ReplaySnapshotIntervalSec := S.ReplaySnapshotIntervalSec;
+  Result.ShowReplayControlBar := S.ShowReplayHud;
+end;
+
+procedure ApplyOverlayViewToPortSettings(const V: TPortSettingsView; var S: TPortSettings);
+begin
+  S.ScriptJIT64 := V.NativeJit64;
+  S.ShowFpsOverlay := V.ShowFpsHud;
+  S.FpsLimit := V.FpsLimit;
+  S.VSyncMode := V.VSyncMode;
+  S.FastBoot := V.FastBoot;
+  S.ExtendedCameraZoom := V.ExtendedCameraZoom;
+  S.AudioDisableHRTF := V.CleanStereoAudio;
+  S.ReplayScrubberEnabled := V.ReplayScrubberEnabled;
+  S.ReplaySnapshotIntervalSec := V.ReplaySnapshotIntervalSec;
+  S.ShowReplayHud := V.ShowReplayControlBar;
+  NormalizePortSettings(S);
+end;
+
+procedure ApplyLivePortSettingsForProject(Proj: TXProject);
+var
+  S: PPortSettings;
+  Cam: TXCamera;
+begin
+  if Proj = nil then Exit;
+  S := GetPortSettings;
+  if S = nil then Exit;
+
+  if GlobalScriptJIT64 <> nil then
+    GlobalScriptJIT64.Enabled := S^.ScriptJIT64;
+
+  if (Proj.FViewer <> nil) and (gLiveOverlayLastVSync <> S^.VSyncMode) then
+  begin
+    gLiveOverlayLastVSync := S^.VSyncMode;
+    if S^.VSyncMode = cVSyncOff then
+      Proj.FViewer.SetVSyncMode(vsmNoSync)
+    else
+      Proj.FViewer.SetVSyncMode(vsmSync);
+  end;
+
+  Cam := Proj.Camera;
+  if Cam <> nil then
+  begin
+    if (gLiveOverlayBaseCamPtr <> Pointer(Cam)) or (gLiveOverlayBaseSphereLen <= 0.0) then
+    begin
+      gLiveOverlayBaseCamPtr := Pointer(Cam);
+      gLiveOverlayBaseSphereLen := Cam.FRestrictInfo.SphereLength;
+      if gLiveOverlayBaseSphereLen <= 0.0 then
+        gLiveOverlayBaseSphereLen := 10.0;
+    end;
+    if S^.ExtendedCameraZoom then
+    begin
+      if Cam.FRestrictInfo.SphereLength < gLiveOverlayBaseSphereLen * 2.2 then
+        Cam.FRestrictInfo.SphereLength := Max(gLiveOverlayBaseSphereLen * 2.2, 36.0);
+    end
+    else
+    begin
+      if Cam.FRestrictInfo.SphereLength > gLiveOverlayBaseSphereLen + 0.01 then
+        Cam.FRestrictInfo.SphereLength := gLiveOverlayBaseSphereLen;
+    end;
+  end;
+end;
+
+procedure OverlayOnSeek(TargetNorm: Double; TargetTick: Integer);
+var
+  TotalSec: Double;
+begin
+  if (gProject = nil) or (gProject.FRecordManager = nil) then Exit;
+  TotalSec := gProject.FRecordManager.GetReplayTotalTime;
+  if TotalSec > 0.0 then
+    gProject.FRecordManager.RequestReplaySeek(TargetNorm * TotalSec);
+end;
+
+procedure OverlayOnStepSeconds(DeltaSeconds: Double);
+begin
+  if (gProject = nil) or (gProject.FRecordManager = nil) then Exit;
+  gProject.FRecordManager.RequestReplaySeek(
+    gProject.FRecordManager.GetReplayCurrentTime + DeltaSeconds);
+end;
+
+procedure OverlayOnTogglePause;
+begin
+  if (gProject = nil) or (gProject.FRecordManager = nil) then Exit;
+  gProject.FRecordManager.ToggleReplayPause;
+end;
+
+procedure OverlayOnJumpStart;
+begin
+  if (gProject = nil) or (gProject.FRecordManager = nil) then Exit;
+  gProject.FRecordManager.RequestReplaySeek(0.0);
+end;
+
+procedure OverlayOnSetSpeed(SpeedMultiplier: Double);
+begin
+  if (gProject = nil) or (gProject.FRecordManager = nil) then Exit;
+  gProject.FRecordManager.SetReplaySpeed(SpeedMultiplier);
+end;
+
+procedure OverlayOnSettingsChanged(const V: TPortSettingsView);
+var
+  S: PPortSettings;
+begin
+  S := GetPortSettings;
+  if S = nil then Exit;
+  ApplyOverlayViewToPortSettings(V, S^);
+  ApplyLivePortSettingsForProject(gProject);
+end;
+
+procedure OverlayOnSaveSettings(const V: TPortSettingsView);
+var
+  S: PPortSettings;
+begin
+  S := GetPortSettings;
+  if S = nil then Exit;
+  ApplyOverlayViewToPortSettings(V, S^);
+  SavePortSettings;
+  ApplyLivePortSettingsForProject(gProject);
+end;
+
+procedure OverlayOnToggleReplayBar(NewValue: Boolean);
+var
+  S: PPortSettings;
+begin
+  S := GetPortSettings;
+  if S <> nil then
+    S^.ShowReplayHud := NewValue;
+end;
+
+procedure OverlayOnToggleFpsHud(NewValue: Boolean);
+var
+  S: PPortSettings;
+begin
+  S := GetPortSettings;
+  if S <> nil then
+    S^.ShowFpsOverlay := NewValue;
+end;
+
+procedure EnsureLiveOverlayInitialized(Proj: TXProject);
+var
+  Overlay: TReplayLiveOverlay;
+  Cbs: TReplayOverlayCallbacks;
+  S: PPortSettings;
+begin
+  if gLiveOverlayInit then Exit;
+  gLiveOverlayInit := True;
+  LoadPortSettings;
+  S := GetPortSettings;
+  Overlay := GetReplayLiveOverlay;
+  Cbs := EmptyReplayOverlayCallbacks;
+  Cbs.OnSeek := OverlayOnSeek;
+  Cbs.OnStepSeconds := OverlayOnStepSeconds;
+  Cbs.OnTogglePause := OverlayOnTogglePause;
+  Cbs.OnJumpStart := OverlayOnJumpStart;
+  Cbs.OnSetSpeed := OverlayOnSetSpeed;
+  Cbs.OnSettingsChanged := OverlayOnSettingsChanged;
+  Cbs.OnSaveSettings := OverlayOnSaveSettings;
+  Cbs.OnToggleReplayBar := OverlayOnToggleReplayBar;
+  Cbs.OnToggleFpsHud := OverlayOnToggleFpsHud;
+  Overlay.SetCallbacks(Cbs);
+  if S <> nil then
+  begin
+    Overlay.SetSettings(SyncPortSettingsToOverlayView(S^));
+    Overlay.SetShowFpsOverlay(S^.ShowFpsOverlay);
+    Overlay.SetShowReplayBar(S^.ShowReplayHud);
+  end;
+  ApplyLivePortSettingsForProject(Proj);
+end;
+
+function FindGuiControlRecursive(Root: TOSWBaseSceneObject; const CtrlName: AnsiString): TOSWBaseGuiControl;
+var
+  I: Integer;
+  Child: TOSWBaseSceneObject;
+begin
+  Result := nil;
+  if Root = nil then Exit;
+  if (Root is TOSWBaseGuiControl) and SameText(TOSWBaseGuiControl(Root).FName, CtrlName) then
+  begin
+    Result := TOSWBaseGuiControl(Root);
+    Exit;
+  end;
+  for I := 0 to Root.GetCount - 1 do
+  begin
+    Child := Root.Get(I);
+    if Child <> nil then
+    begin
+      Result := FindGuiControlRecursive(Child, CtrlName);
+      if Result <> nil then Exit;
+    end;
+  end;
+end;
+
+function IsGuiControlTreeVisible(Ctrl: TOSWBaseSceneObject): Boolean;
+var
+  Cur: TOSWBaseSceneObject;
+begin
+  Result := False;
+  if Ctrl = nil then Exit;
+  Cur := Ctrl;
+  while Cur <> nil do
+  begin
+    if not Cur.FVisible then Exit;
+    if Cur is TXBaseControl then Break;
+    Cur := Cur.FParent;
+  end;
+  Result := True;
+end;
+
+procedure UpdateLiveOverlayFromProject(Proj: TXProject);
+var
+  Overlay: TReplayLiveOverlay;
+  St: TReplayOverlayState;
+  NowQpc: Int64;
+  DtMs, InstFps, TotalSec: Double;
+  MemMB, SnapCount, I: Integer;
+  SnapPositions: array of Double;
+  Meta: TKeyframeMetadata;
+  GuiRoot: TXBaseControl;
+  SettingsCtrl: TOSWBaseGuiControl;
+  NativeOpen: Boolean;
+  AnchorRightX, AnchorTopY, AnchorH: Integer;
+  ScaleX, ScaleY: Single;
+  HeapSt: TFPCHeapStatus;
+begin
+  if Proj = nil then Exit;
+  Overlay := GetReplayLiveOverlay;
+
+  if gLiveOverlayQpcFreq = 0 then
+    Windows.QueryPerformanceFrequency(gLiveOverlayQpcFreq);
+  if (gLiveOverlayQpcFreq > 0) and Windows.QueryPerformanceCounter(NowQpc) then
+  begin
+    if gLiveOverlayLastQpc > 0 then
+    begin
+      DtMs := (NowQpc - gLiveOverlayLastQpc) * 1000.0 / gLiveOverlayQpcFreq;
+      if (DtMs > 0.05) and (DtMs < 2000.0) then
+      begin
+        InstFps := 1000.0 / DtMs;
+        gLiveOverlayFrameMs := gLiveOverlayFrameMs * 0.9 + DtMs * 0.1;
+        gLiveOverlayFps := gLiveOverlayFps * 0.9 + InstFps * 0.1;
+      end;
+    end;
+    gLiveOverlayLastQpc := NowQpc;
+  end;
+
+  HeapSt := GetFPCHeapStatus;
+  MemMB := Integer(HeapSt.CurrHeapUsed div (1024 * 1024));
+  Overlay.SetPerfMetrics(
+    gLiveOverlayFps, gLiveOverlayFrameMs, MemMB,
+    (GlobalScriptJIT64 <> nil) and GlobalScriptJIT64.Enabled);
+
+  if (Proj.GetScene <> nil) and (Proj.GetScene.CurrentBuffer <> nil) then
+    Overlay.SetViewportSize(
+      Proj.GetScene.CurrentBuffer.Width,
+      Proj.GetScene.CurrentBuffer.Height);
+
+  { Detect native in-game Settings ('ShowSettings') menu for auto-docking }
+  NativeOpen := False;
+  AnchorRightX := 0;
+  AnchorTopY := 0;
+  AnchorH := 0;
+  GuiRoot := Proj.GetGuiBaseControl;
+  if (GuiRoot <> nil) and GuiRoot.FVisible then
+  begin
+    SettingsCtrl := FindGuiControlRecursive(GuiRoot, 'ShowSettings');
+    if (SettingsCtrl <> nil) and IsGuiControlTreeVisible(SettingsCtrl) then
+    begin
+      NativeOpen := True;
+      ScaleX := SettingsCtrl.FScreenScaleX;
+      if ScaleX <= 0.01 then ScaleX := 1.0;
+      ScaleY := SettingsCtrl.FScreenScaleY;
+      if ScaleY <= 0.01 then ScaleY := 1.0;
+      AnchorTopY := SettingsCtrl.AlignY;
+      AnchorRightX := SettingsCtrl.AlignX + System.Round(SettingsCtrl.FWidth * ScaleX);
+      AnchorH := System.Round(SettingsCtrl.FHeight * ScaleY);
+    end;
+  end;
+  Overlay.SetNativeSettingsOpen(NativeOpen, AnchorRightX, AnchorTopY, AnchorH);
+
+  St := Overlay.GetState;
+  if Proj.FRecordManager <> nil then
+  begin
+    St.ReplayActive := Proj.FRecordManager.IsReplayActive;
+    St.IsPaused := Proj.FRecordManager.FReplayPaused;
+    St.IsSeeking := Proj.FRecordManager.FReplaySeeking;
+    St.CurrentTimeSec := Proj.FRecordManager.GetReplayCurrentTime;
+    TotalSec := Proj.FRecordManager.GetReplayTotalTime;
+    St.TotalTimeSec := TotalSec;
+    St.SpeedMultiplier := Proj.FRecordManager.FReplaySpeed;
+    SnapCount := Proj.FRecordManager.GetReplaySnapshotCount;
+    St.SnapshotCount := SnapCount;
+    if St.IsSeeking then
+      St.ExtraBadgeText := 'SEEKING ' + FormatOverlayTimeMMSS(Proj.FRecordManager.FReplaySeekTarget) + '...'
+    else
+      St.ExtraBadgeText := '';
+    Overlay.SetState(St);
+
+    if SnapCount <> gLiveOverlayLastSnapCount then
+    begin
+      gLiveOverlayLastSnapCount := SnapCount;
+      if (SnapCount > 0) and (TotalSec > 0.0) and (Proj.FRecordManager.FReplayScrubber <> nil) then
+      begin
+        SetLength(SnapPositions, SnapCount);
+        for I := 0 to SnapCount - 1 do
+        begin
+          if Proj.FRecordManager.FReplayScrubber.Keyframes.GetMetadata(I, Meta) then
+            SnapPositions[I] := Meta.TimeSec / TotalSec
+          else
+            SnapPositions[I] := 0.0;
+        end;
+        Overlay.SetSnapshotPositions(SnapPositions);
+      end
+      else
+        Overlay.SetSnapshotPositions([]);
+    end;
+  end
+  else
+  begin
+    St.ReplayActive := False;
+    Overlay.SetState(St);
+  end;
+end;
+
+procedure HandleReplayProgressForProject(Proj: TXProject; Sender: TObject);
+const
+  cSeekStepSec = 0.033333333;
+  cSeekBudgetMs = 50;
+var
+  RM: TXRecordManager;
+  StartTick: DWORD;
+  StepTimes: TProgressTimes;
+  TotalSec: Double;
+  S: PPortSettings;
+  NowQpc, TargetTicks, RemainMs: Int64;
+begin
+  if (Proj = nil) or (Proj.FRecordManager = nil) then Exit;
+  RM := Proj.FRecordManager;
+
+  if RM.IsReplayActive then
+  begin
+    if RM.FReplaySeeking then
+    begin
+      Proj.SetProgressPauseMode(False);
+      StartTick := Windows.GetTickCount;
+      TotalSec := RM.GetReplayTotalTime;
+      while RM.FReplaySeeking and (RM.FRecordedTime < RM.FReplaySeekTarget) do
+      begin
+        if DWORD(Windows.GetTickCount - StartTick) >= cSeekBudgetMs then
+          Break;
+        if (RM.FRecordPackagesCursor >= RM.FRecordPackages.Count) and
+           (RM.FRecordedTime >= TotalSec) then
+        begin
+          RM.FReplaySeeking := False;
+          Break;
+        end;
+        Proj.FDeltaTime := cSeekStepSec;
+        Proj.Time := Proj.Time + cSeekStepSec;
+        RM.BeginFrame;
+        StepTimes.DeltaTime := cSeekStepSec;
+        StepTimes.NewTime := Proj.Time;
+        if Proj.FPlayers <> nil then
+          Proj.FPlayers.DoProgress(StepTimes);
+        if (Proj.FProjectMode = pmRun) and (Proj.FGameManager <> nil) then
+          Proj.FGameManager.DoProgress(Sender, cSeekStepSec, Proj.Time);
+        RM.EndFrame;
+      end;
+      if (not RM.FReplaySeeking) or (RM.FRecordedTime >= RM.FReplaySeekTarget) then
+      begin
+        RM.FReplaySeeking := False;
+        if (RM.FReplaySnapshotIntervalSec >= 5.0) and
+           (Abs(RM.FRecordedTime - RM.FReplayLastSnapTime) >= RM.FReplaySnapshotIntervalSec) then
+          RM.CaptureReplaySnapshotNow(False);
+        Proj.SetProgressPauseMode(RM.FReplayPaused);
+        GetReplayLiveOverlay.ShowToast(
+          'SEEK ' + FormatOverlayTimeMMSS(RM.FRecordedTime), 1.5);
+      end;
+    end
+    else if RM.FReplayPaused then
+    begin
+      Proj.SetProgressPauseMode(True);
+    end
+    else
+    begin
+      if Proj.GetProgressPauseMode then
+        Proj.SetProgressPauseMode(False);
+      if (Proj.FCadencer <> nil) and
+         (Abs(Proj.FCadencer.FTimeMultiplier - RM.FReplaySpeed) > 0.001) then
+      begin
+        Proj.FCadencer.SetTimeMultiplier(RM.FReplaySpeed);
+        gLiveOverlayReplaySpeedActive := True;
+      end;
+    end;
+  end
+  else if gLiveOverlayReplaySpeedActive then
+  begin
+    gLiveOverlayReplaySpeedActive := False;
+    if (Proj.FCadencer <> nil) and (Abs(Proj.FCadencer.FTimeMultiplier - 1.0) > 0.001) then
+      Proj.FCadencer.SetTimeMultiplier(1.0);
+  end;
+
+  { Apply live FPS limit pacing if enabled }
+  S := GetPortSettings;
+  if (S <> nil) and (S^.FpsLimit > 0) and (gLiveOverlayQpcFreq > 0) then
+  begin
+    if Windows.QueryPerformanceCounter(NowQpc) then
+    begin
+      TargetTicks := gLiveOverlayQpcFreq div S^.FpsLimit;
+      if (gLiveOverlayLimitQpc > 0) and (NowQpc - gLiveOverlayLimitQpc < TargetTicks) then
+      begin
+        RemainMs := ((TargetTicks - (NowQpc - gLiveOverlayLimitQpc)) * 1000) div gLiveOverlayQpcFreq;
+        if (RemainMs > 0) and (RemainMs <= 50) then
+          Windows.Sleep(DWORD(RemainMs));
+      end;
+      Windows.QueryPerformanceCounter(gLiveOverlayLimitQpc);
+    end;
+  end;
+end;
+{$ENDIF}{$ENDIF}
 
 {$IFDEF LINUX}
 procedure DoProjectRestart(ExeName: AnsiString);
@@ -791,6 +1233,12 @@ var
   SoundTimes: TProgressTimes;
   CameraRotation: Boolean;
 begin
+  {$IFDEF FPC}{$IFNDEF LINUX}
+  EnsureLiveOverlayInitialized(Self);
+  ApplyLivePortSettingsForProject(Self);
+  HandleReplayProgressForProject(Self, Sender);
+  UpdateLiveOverlayFromProject(Self);
+  {$ENDIF}{$ENDIF}
   SoundTimes.DeltaTime := FDeltaTime;
   SoundTimes.NewTime := Time;
   FPreviousMouseX := FMouseX;
@@ -2437,6 +2885,16 @@ end;
 procedure TXProject.MouseMove(Sender: TObject; Shift: TShiftState; X, Y: Integer);
 begin
   try
+    {$IFDEF FPC}{$IFNDEF LINUX}
+    if GetReplayLiveOverlay.HandleMouseMove(X, Y) then
+    begin
+      FMouseX := X;
+      FMouseY := Y;
+      if not GetIsMouseNavigationMode then
+        TXCursorLayer(GetCursorLayer).MouseMove(X, Y);
+      Exit;
+    end;
+    {$ENDIF}{$ENDIF}
     FMouseShift := Shift;
     FPreviousMouseX := FMouseX;
     FPreviousMouseY := FMouseY;
@@ -2461,8 +2919,22 @@ end;
 
 { @routine $716B80 TXProject_MouseDown }
 procedure TXProject.MouseDown(Sender: TObject; Button: TMouseButton; Shift: TShiftState; X, Y: Integer);
+{$IFDEF FPC}{$IFNDEF LINUX}
+var
+  OverlayBtn: Integer;
+{$ENDIF}{$ENDIF}
 begin
   try
+    {$IFDEF FPC}{$IFNDEF LINUX}
+    case Button of
+      mbRight: OverlayBtn := OVERLAY_MOUSE_RIGHT;
+      mbMiddle: OverlayBtn := OVERLAY_MOUSE_MIDDLE;
+    else
+      OverlayBtn := OVERLAY_MOUSE_LEFT;
+    end;
+    if GetReplayLiveOverlay.HandleMouseDown(X, Y, OverlayBtn) then
+      Exit;
+    {$ENDIF}{$ENDIF}
     OSWGetCursorPos(FScreenCursor);
     FMouseShift := Shift;
     FMouseDownPosition := Classes.Point(X, Y);
@@ -2487,8 +2959,22 @@ end;
 
 { @routine $716CE0 TXProject_MouseUp }
 procedure TXProject.MouseUp(Sender: TObject; Button: TMouseButton; Shift: TShiftState; X, Y: Integer);
+{$IFDEF FPC}{$IFNDEF LINUX}
+var
+  OverlayBtn: Integer;
+{$ENDIF}{$ENDIF}
 begin
   try
+    {$IFDEF FPC}{$IFNDEF LINUX}
+    case Button of
+      mbRight: OverlayBtn := OVERLAY_MOUSE_RIGHT;
+      mbMiddle: OverlayBtn := OVERLAY_MOUSE_MIDDLE;
+    else
+      OverlayBtn := OVERLAY_MOUSE_LEFT;
+    end;
+    if GetReplayLiveOverlay.HandleMouseUp(X, Y, OverlayBtn) then
+      Exit;
+    {$ENDIF}{$ENDIF}
     FMouseShift := Shift;
     FMouseUpPosition := Classes.Point(X, Y);
     UpdateMouseRay(X, Y);
@@ -2574,8 +3060,87 @@ end;
 
 { @routine $7171E4 TXProject_KeyDown }
 procedure TXProject.KeyDown(Sender: TObject; var Key: Word; Shift: TShiftState);
+{$IFDEF FPC}{$IFNDEF LINUX}
+var
+  Overlay: TReplayLiveOverlay;
+  HasCtrl, HasShift: Boolean;
+{$ENDIF}{$ENDIF}
 begin
   try
+    {$IFDEF FPC}{$IFNDEF LINUX}
+    Overlay := GetReplayLiveOverlay;
+    HasCtrl := ssCtrl in Shift;
+    HasShift := ssShift in Shift;
+    if (Key = OVERLAY_VK_F9) or (Key = OVERLAY_VK_F10) or (Key = OVERLAY_VK_F11) or
+       Overlay.State.ShowSettingsPanel then
+    begin
+      if Overlay.HandleKeyDown(Key, HasCtrl, HasShift) then
+      begin
+        Key := 0;
+        Exit;
+      end;
+    end
+    else if (FRecordManager <> nil) and FRecordManager.IsReplayActive then
+    begin
+      if Key = $DB then { '[' speed down }
+      begin
+        FRecordManager.StepReplaySpeedDown;
+        Overlay.ShowToast(Format('SPEED %.2fx', [FRecordManager.FReplaySpeed]), 1.5);
+        Key := 0;
+        Exit;
+      end
+      else if Key = $DD then { ']' speed up }
+      begin
+        FRecordManager.StepReplaySpeedUp;
+        Overlay.ShowToast(Format('SPEED %.2fx', [FRecordManager.FReplaySpeed]), 1.5);
+        Key := 0;
+        Exit;
+      end
+      else if HasCtrl and (Key = OVERLAY_VK_LEFT) then
+      begin
+        if HasShift then
+          FRecordManager.RequestReplaySeek(FRecordManager.GetReplayCurrentTime - 60.0)
+        else
+          FRecordManager.RequestReplaySeek(FRecordManager.GetReplayCurrentTime - 10.0);
+        Key := 0;
+        Exit;
+      end
+      else if HasCtrl and (Key = OVERLAY_VK_RIGHT) then
+      begin
+        if HasShift then
+          FRecordManager.RequestReplaySeek(FRecordManager.GetReplayCurrentTime + 60.0)
+        else
+          FRecordManager.RequestReplaySeek(FRecordManager.GetReplayCurrentTime + 10.0);
+        Key := 0;
+        Exit;
+      end
+      else if HasCtrl and (Key = OVERLAY_VK_HOME) then
+      begin
+        FRecordManager.RequestReplaySeek(0.0);
+        Key := 0;
+        Exit;
+      end
+      else if Key = OVERLAY_VK_SPACE then
+      begin
+        FRecordManager.ToggleReplayPause;
+        if FRecordManager.FReplayPaused then
+          Overlay.ShowToast('REPLAY PAUSED', 1.5)
+        else
+          Overlay.ShowToast('REPLAY RESUMED', 1.5);
+        Key := 0;
+        Exit;
+      end
+      else if (Key = OVERLAY_VK_ADD) or (Key = OVERLAY_VK_OEM_PLUS) or
+              (Key = OVERLAY_VK_SUBTRACT) or (Key = OVERLAY_VK_OEM_MINUS) then
+      begin
+        if Overlay.HandleKeyDown(Key, HasCtrl, HasShift) then
+        begin
+          Key := 0;
+          Exit;
+        end;
+      end;
+    end;
+    {$ENDIF}{$ENDIF}
     if FProjectMode = pmEdit then
       FEditManager.KeyDown(Sender, Key, Shift)
     else if FProjectMode = pmRun then
