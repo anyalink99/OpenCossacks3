@@ -296,6 +296,15 @@ type
     FLayoutAnchorH: Integer;
     FUIScale: Single;
     FBarScale: Single;
+    FDisplayCullMs: Single;
+    FDisplayShadowMs: Single;
+    FDisplayMainMs: Single;
+    FDisplayTerrainMs: Single;
+    FDisplayPostMs: Single;
+    FDisplayGuiMs: Single;
+    function IsReplayBarActiveAndEnabled: Boolean;
+    function IsFpsHudAllowed: Boolean;
+    function IsFrameTimeBreakdownActive: Boolean;
     function EffectiveFpsMode: Integer;
     function ReplayBarFontId: Integer;
     function IsSettingsVisible: Boolean;
@@ -454,7 +463,7 @@ implementation
 
 {$IFDEF OVERLAY_WIN64_GL}
 uses
-  Windows;
+  Windows, XPortSettings, XBuiltinMods;
 {$ENDIF}
 
 var
@@ -717,6 +726,20 @@ const
     'FPS + ms + RAM',  { cs }
     'FPS + ms + RAM',  { po }
     'FPS + ms + RAM'   { tu }
+  );
+
+  cLocFrameTimeHud: array[TPortUILang] of AnsiString = (
+    'Frame-Time HUD',       { en }
+    'Время кадра HUD',      { ru }
+    'Час кадру HUD',        { uk }
+    'Frame-Time-HUD',       { de }
+    'HUD temps de trame',   { fr }
+    'HUD czasu klatki',     { pl }
+    'HUD tiempo de cuadro', { es }
+    'HUD tempo frame',      { it }
+    'HUD času snímku',      { cs }
+    'HUD tempo de quadro',  { po }
+    'Kare Süresi HUD'       { tu }
   );
 
   cLocUnlimited: array[TPortUILang] of AnsiString = (
@@ -3150,6 +3173,12 @@ begin
   FDisplayFps := 60;
   FDisplayFrameMs := 16.6;
   FDisplayMemMB := 0;
+  FDisplayCullMs := 0.0;
+  FDisplayShadowMs := 0.0;
+  FDisplayMainMs := 0.0;
+  FDisplayTerrainMs := 0.0;
+  FDisplayPostMs := 0.0;
+  FDisplayGuiMs := 0.0;
   FLastHudUpdateMs := 0;
   FHasPerfSample := False;
   FLayoutW := 0;
@@ -3294,8 +3323,35 @@ begin
   FUseExternalSettingsPanel := UseExternal;
 end;
 
+function TReplayLiveOverlay.IsReplayBarActiveAndEnabled: Boolean;
+begin
+  Result := FState.ReplayActive and FState.ShowReplayBar and
+            BuiltinModIsEnabled(bmReplayScrubber);
+end;
+
+function TReplayLiveOverlay.IsFpsHudAllowed: Boolean;
+begin
+  Result := BuiltinModIsEnabled(bmFpsHud);
+end;
+
+function TReplayLiveOverlay.IsFrameTimeBreakdownActive: Boolean;
+var
+  S: PPortSettings;
+begin
+  Result := False;
+  if not IsFpsHudAllowed then
+    Exit;
+  S := GetPortSettings;
+  Result := (S <> nil) and S^.ShowFrameTimeBreakdown;
+end;
+
 function TReplayLiveOverlay.EffectiveFpsMode: Integer;
 begin
+  if not IsFpsHudAllowed then
+  begin
+    Result := OVERLAY_FPS_OFF;
+    Exit;
+  end;
   if FState.FpsOverlayMode > OVERLAY_FPS_OFF then
     Result := FState.FpsOverlayMode
   else if FState.ShowFpsOverlay then
@@ -3384,6 +3440,19 @@ begin
   else
     FDisplayMemMB := FState.MemoryMB;
   if FDisplayMemMB < 0 then FDisplayMemMB := 0;
+
+  FDisplayCullMs    := gFrameStageTimings.CullMs;
+  FDisplayShadowMs  := gFrameStageTimings.ShadowMs;
+  FDisplayMainMs    := gFrameStageTimings.MainMs;
+  FDisplayTerrainMs := gFrameStageTimings.TerrainMs;
+  FDisplayPostMs    := gFrameStageTimings.PostMs;
+  FDisplayGuiMs     := gFrameStageTimings.GuiMs;
+  if FDisplayCullMs < 0.0 then FDisplayCullMs := 0.0;
+  if FDisplayShadowMs < 0.0 then FDisplayShadowMs := 0.0;
+  if FDisplayMainMs < 0.0 then FDisplayMainMs := 0.0;
+  if FDisplayTerrainMs < 0.0 then FDisplayTerrainMs := 0.0;
+  if FDisplayPostMs < 0.0 then FDisplayPostMs := 0.0;
+  if FDisplayGuiMs < 0.0 then FDisplayGuiMs := 0.0;
 end;
 
 procedure TReplayLiveOverlay.SetSnapshotPositions(const Positions: array of Double);
@@ -3662,7 +3731,7 @@ var
   Ctrl: TOverlayControlId;
 begin
   Result := ocNone;
-  if not (FState.ReplayActive and FState.ShowReplayBar) then
+  if not IsReplayBarActiveAndEnabled then
     Exit;
 
   if FState.ReplayCollapsed then
@@ -4010,6 +4079,13 @@ begin
   { Active scrubber drag consumes all mouse moves }
   if FIsDraggingScrubber then
   begin
+    if not IsReplayBarActiveAndEnabled then
+    begin
+      FIsDraggingScrubber := False;
+      FScrubberHoverActive := False;
+      FHoveredControl := ocNone;
+      Exit;
+    end;
     FDragNorm := ComputeScrubberNorm(X);
     FScrubberHoverActive := True;
     FScrubberHoverNorm := FDragNorm;
@@ -4039,7 +4115,7 @@ begin
   end;
 
   { Replay Control Bar / Collapsed Pill hover }
-  if FState.ReplayActive and FState.ShowReplayBar then
+  if IsReplayBarActiveAndEnabled then
   begin
     FHoveredControl := HitTestReplayBar(X, Y);
     if (not FState.ReplayCollapsed) and (FHoveredControl = ocScrubber) then
@@ -4103,7 +4179,7 @@ begin
   end;
 
   { Replay Control Bar / Collapsed Pill clicks }
-  if FState.ReplayActive and FState.ShowReplayBar then
+  if IsReplayBarActiveAndEnabled then
   begin
     if FState.ReplayCollapsed then
       OverBar := PtInOverlayRect(FCollapsedRect, X, Y)
@@ -4169,6 +4245,12 @@ begin
 
   if FIsDraggingScrubber and (Button = OVERLAY_MOUSE_LEFT) then
   begin
+    if not IsReplayBarActiveAndEnabled then
+    begin
+      FIsDraggingScrubber := False;
+      FScrubberHoverActive := False;
+      Exit;
+    end;
     FinalNorm := ComputeScrubberNorm(X);
     FIsDraggingScrubber := False;
     FDragNorm := FinalNorm;
@@ -4188,7 +4270,7 @@ begin
       Exit;
   end;
 
-  if FState.ReplayActive and FState.ShowReplayBar then
+  if IsReplayBarActiveAndEnabled then
   begin
     if FState.ReplayCollapsed then
       Result := PtInOverlayRect(FCollapsedRect, X, Y)
@@ -4202,6 +4284,8 @@ function TReplayLiveOverlay.HandleKeyDown(Key: Word;
 var
   I, BestIdx, NewMode: Integer;
   BestDiff, Diff: Double;
+  PS: PPortSettings;
+  WasBreakdown: Boolean;
 begin
   Result := False;
 
@@ -4217,25 +4301,70 @@ begin
 
   if Key = OVERLAY_VK_F11 then
   begin
-    { Cycle FPS HUD mode: Off -> FPS -> FPS + ms + RAM -> Off }
-    NewMode := (EffectiveFpsMode + 1) mod 3;
+    if not IsFpsHudAllowed then
+      Exit;
+
+    PS := GetPortSettings;
+    if ShiftShift and (PS <> nil) then
+    begin
+      { Shift+F11 directly toggles the Frame-Time Breakdown bar }
+      PS^.ShowFrameTimeBreakdown := not PS^.ShowFrameTimeBreakdown;
+      if Assigned(FCallbacks.OnSettingsChanged) then
+        FCallbacks.OnSettingsChanged(FSettings);
+      ShowToast(cLocFrameTimeHud[GetPortUILang] + ': ' +
+        C3UILocalizeOnOff(PS^.ShowFrameTimeBreakdown), 1.8);
+      Result := True;
+      Exit;
+    end;
+
+    { Cycle FPS HUD: Off -> FPS -> FPS + ms + RAM -> Frame-Time Breakdown -> Off }
+    WasBreakdown := (PS <> nil) and PS^.ShowFrameTimeBreakdown;
+    if WasBreakdown then
+    begin
+      PS^.ShowFrameTimeBreakdown := False;
+      NewMode := OVERLAY_FPS_OFF;
+    end
+    else if EffectiveFpsMode = OVERLAY_FPS_FULL then
+    begin
+      if PS <> nil then
+        PS^.ShowFrameTimeBreakdown := True;
+      NewMode := OVERLAY_FPS_FULL;
+    end
+    else
+    begin
+      if PS <> nil then
+        PS^.ShowFrameTimeBreakdown := False;
+      NewMode := (EffectiveFpsMode + 1) mod 3;
+    end;
+
     SetFpsOverlayMode(NewMode);
+    if PS <> nil then
+    begin
+      PS^.FpsOverlayMode := NewMode;
+      PS^.ShowFpsOverlay := (NewMode > OVERLAY_FPS_OFF);
+    end;
     if Assigned(FCallbacks.OnToggleFpsHud) then
       FCallbacks.OnToggleFpsHud(FState.ShowFpsOverlay);
     if Assigned(FCallbacks.OnSettingsChanged) then
       FCallbacks.OnSettingsChanged(FSettings);
-    case NewMode of
-      OVERLAY_FPS_SIMPLE: ShowToast(cLocFpsCounterName[GetPortUILang] + ': FPS', 1.8);
-      OVERLAY_FPS_FULL:   ShowToast(cLocFpsCounterName[GetPortUILang] + ': ' + cLocFpsFullMode[GetPortUILang], 1.8);
+
+    if (PS <> nil) and PS^.ShowFrameTimeBreakdown then
+      ShowToast(cLocFpsCounterName[GetPortUILang] + ': ' + cLocFrameTimeHud[GetPortUILang], 1.8)
     else
-      ShowToast(cLocFpsCounterName[GetPortUILang] + ': ' + cLocOff[GetPortUILang], 1.8);
-    end;
+      case NewMode of
+        OVERLAY_FPS_SIMPLE: ShowToast(cLocFpsCounterName[GetPortUILang] + ': FPS', 1.8);
+        OVERLAY_FPS_FULL:   ShowToast(cLocFpsCounterName[GetPortUILang] + ': ' + cLocFpsFullMode[GetPortUILang], 1.8);
+      else
+        ShowToast(cLocFpsCounterName[GetPortUILang] + ': ' + cLocOff[GetPortUILang], 1.8);
+      end;
     Result := True;
     Exit;
   end;
 
   if Key = OVERLAY_VK_F9 then
   begin
+    if not BuiltinModIsEnabled(bmReplayScrubber) then
+      Exit;
     FState.ShowReplayBar := not FState.ShowReplayBar;
     FSettings.ShowReplayControlBar := FState.ShowReplayBar;
     if Assigned(FCallbacks.OnToggleReplayBar) then
@@ -4271,8 +4400,8 @@ begin
     Exit;
   end;
 
-  { Replay Control Bar hotkeys (only when replay is active) }
-  if FState.ReplayActive and FState.ShowReplayBar then
+  { Replay Control Bar hotkeys (only when replay is active and Replay Scrubber mod is enabled) }
+  if IsReplayBarActiveAndEnabled then
   begin
     case Key of
       OVERLAY_VK_SPACE:
@@ -4395,13 +4524,18 @@ end;
 procedure TReplayLiveOverlay.RenderFpsBadge;
 var
   Mode, MainFont, UnitFont: Integer;
-  S, PillW, PillH, PillX, PillY, TextY, UnitY, MarginX, TopY: Single;
-  PillRect, ExtraRect: TOverlayRect;
-  FpsStr, MsStr, MemStr: AnsiString;
-  ExtraW, ExtraH: Single;
+  S, PillW, PillH, PillX, PillY, TextY, UnitY, MarginX, TopY, GapY: Single;
+  PillRect, BdRect, ExtraRect: TOverlayRect;
+  FpsStr, MsStr, MemStr, BreakdownStr: AnsiString;
+  BdW, BdH, BdX, BdY, ExtraW, ExtraH, ExtraX, ExtraY, AnchorEdgeX, NextY: Single;
+  ShowBreakdown, IsBottom, IsLeft: Boolean;
 begin
+  if not IsFpsHudAllowed then
+    Exit;
+
   Mode := EffectiveFpsMode;
-  if Mode = OVERLAY_FPS_OFF then
+  ShowBreakdown := IsFrameTimeBreakdownActive;
+  if (Mode = OVERLAY_FPS_OFF) and (not ShowBreakdown) then
     Exit;
 
   RefreshHudMetricsIfDue;
@@ -4419,98 +4553,127 @@ begin
     UnitFont := C3UI_FONT_SMALL;
   end;
 
-  { FIXED resolution-scaled pill width so the HUD NEVER resizes or jitters when numbers change! }
-  PillH := Round(28.0 * S);
-  if Mode = OVERLAY_FPS_SIMPLE then
-    PillW := Round(112.0 * S)
-  else
-    PillW := Round(306.0 * S);
-
   MarginX := Round(14.0 * S);
   TopY := Round(44.0 * S);
+  GapY := Round(4.0 * S);
+  IsBottom := (FState.FpsOverlayCorner = OVERLAY_CORNER_BOTTOM_LEFT) or
+              (FState.FpsOverlayCorner = OVERLAY_CORNER_BOTTOM_RIGHT);
+  IsLeft   := (FState.FpsOverlayCorner = OVERLAY_CORNER_TOP_LEFT) or
+              (FState.FpsOverlayCorner = OVERLAY_CORNER_BOTTOM_LEFT);
 
-  case FState.FpsOverlayCorner of
-    OVERLAY_CORNER_TOP_LEFT:
-      begin
-        PillX := MarginX;
-        PillY := TopY; { Cleanly below top resource bar }
-      end;
-    OVERLAY_CORNER_BOTTOM_LEFT:
-      begin
-        PillX := MarginX;
-        PillY := FViewportH - PillH - MarginX;
-      end;
-    OVERLAY_CORNER_BOTTOM_RIGHT:
-      begin
-        PillX := FViewportW - PillW - MarginX;
-        PillY := FViewportH - PillH - MarginX;
-      end;
-  else { OVERLAY_CORNER_TOP_RIGHT }
-    begin
-      PillX := FViewportW - PillW - MarginX;
-      PillY := TopY; { Cleanly below Game Menu / top resource bar }
-    end;
-  end;
-
-  if PillX < 8.0 then PillX := 8.0;
-  if PillY < 8.0 then PillY := 8.0;
-  PillRect := MakeOverlayRect(PillX, PillY, PillW, PillH);
-
-  { Smoked-oak & bronze pill matching Cossacks 3's top resource bar }
-  C3UIDrawDarkOakPanel(PillRect, 0.96);
-
-  TextY := PillRect.Y + (PillRect.H - C3UILineHeight(MainFont)) * 0.5 - 0.5;
-  UnitY := PillRect.Y + (PillRect.H - C3UILineHeight(UnitFont)) * 0.5 + 0.5;
-  FpsStr := AnsiString(IntToStr(FDisplayFps));
-
-  if Mode = OVERLAY_FPS_SIMPLE then
+  if Mode <> OVERLAY_FPS_OFF then
   begin
-    { Mode 1: FPS 144 (right-aligned fixed 4-digit tabular slot) }
-    C3UIDrawText(MainFont, PillRect.X + Round(14.0 * S), TextY, 'FPS',
-      C3_SUBGOLD_R, C3_SUBGOLD_G, C3_SUBGOLD_B, 1.0, True);
-    C3UIDrawTextRight(MainFont, PillRect.X + PillRect.W - Round(14.0 * S), TextY, FpsStr,
-      C3_GOLD_R, C3_GOLD_G, C3_GOLD_B, 1.0, True);
+    { FIXED resolution-scaled pill width so the HUD NEVER resizes or jitters when numbers change! }
+    PillH := Round(28.0 * S);
+    if Mode = OVERLAY_FPS_SIMPLE then
+      PillW := Round(112.0 * S)
+    else
+      PillW := Round(306.0 * S);
+
+    if IsLeft then
+      PillX := MarginX
+    else
+      PillX := FViewportW - PillW - MarginX;
+
+    if IsBottom then
+      PillY := FViewportH - PillH - MarginX
+    else
+      PillY := TopY; { Cleanly below Game Menu / top resource bar }
+
+    if PillX < 8.0 then PillX := 8.0;
+    if PillY < 8.0 then PillY := 8.0;
+    PillRect := MakeOverlayRect(PillX, PillY, PillW, PillH);
+
+    { Smoked-oak & bronze pill matching Cossacks 3's top resource bar }
+    C3UIDrawDarkOakPanel(PillRect, 0.96);
+
+    TextY := PillRect.Y + (PillRect.H - C3UILineHeight(MainFont)) * 0.5 - 0.5;
+    UnitY := PillRect.Y + (PillRect.H - C3UILineHeight(UnitFont)) * 0.5 + 0.5;
+    FpsStr := AnsiString(IntToStr(FDisplayFps));
+
+    if Mode = OVERLAY_FPS_SIMPLE then
+    begin
+      { Mode 1: FPS 144 (right-aligned fixed 4-digit tabular slot) }
+      C3UIDrawText(MainFont, PillRect.X + Round(14.0 * S), TextY, 'FPS',
+        C3_SUBGOLD_R, C3_SUBGOLD_G, C3_SUBGOLD_B, 1.0, True);
+      C3UIDrawTextRight(MainFont, PillRect.X + PillRect.W - Round(14.0 * S), TextY, FpsStr,
+        C3_GOLD_R, C3_GOLD_G, C3_GOLD_B, 1.0, True);
+    end
+    else
+    begin
+      { Mode 2: FPS 144 * 6.9 ms * 612 MB (each numeric field in its own fixed tabular slot) }
+      MsStr := FormatOverlayFloat1(FDisplayFrameMs);
+      MemStr := AnsiString(IntToStr(FDisplayMemMB));
+
+      C3UIDrawText(MainFont, PillRect.X + Round(14.0 * S), TextY, 'FPS',
+        C3_SUBGOLD_R, C3_SUBGOLD_G, C3_SUBGOLD_B, 1.0, True);
+      C3UIDrawTextRight(MainFont, PillRect.X + Round(94.0 * S), TextY, FpsStr,
+        C3_GOLD_R, C3_GOLD_G, C3_GOLD_B, 1.0, True);
+
+      C3UIDrawText(UnitFont, PillRect.X + Round(104.0 * S), UnitY, '•',
+        C3_MUTED_R, C3_MUTED_G, C3_MUTED_B, 0.95, True);
+
+      C3UIDrawTextRight(MainFont, PillRect.X + Round(162.0 * S), TextY, MsStr,
+        C3_TEXT_R, C3_TEXT_G, C3_TEXT_B, 1.0, True);
+      C3UIDrawText(UnitFont, PillRect.X + Round(167.0 * S), UnitY, C3UILocalizeMsUnit,
+        C3_MUTED_R + 0.14, C3_MUTED_G + 0.12, C3_MUTED_B + 0.10, 1.0, True);
+
+      C3UIDrawText(UnitFont, PillRect.X + Round(198.0 * S), UnitY, '•',
+        C3_MUTED_R, C3_MUTED_G, C3_MUTED_B, 0.95, True);
+
+      C3UIDrawTextRight(MainFont, PillRect.X + Round(266.0 * S), TextY, MemStr,
+        C3_TEXT_R, C3_TEXT_G, C3_TEXT_B, 1.0, True);
+      C3UIDrawText(UnitFont, PillRect.X + Round(271.0 * S), UnitY, C3UILocalizeMBUnit,
+        C3_MUTED_R + 0.14, C3_MUTED_G + 0.12, C3_MUTED_B + 0.10, 1.0, True);
+    end;
+
+    if IsLeft then AnchorEdgeX := PillRect.X else AnchorEdgeX := PillRect.X + PillRect.W;
+    if IsBottom then NextY := PillRect.Y - GapY else NextY := PillRect.Y + PillRect.H + GapY;
   end
   else
   begin
-    { Mode 2: FPS 144 * 6.9 ms * 612 MB (each numeric field in its own fixed tabular slot) }
-    MsStr := FormatOverlayFloat1(FDisplayFrameMs);
-    MemStr := AnsiString(IntToStr(FDisplayMemMB));
-
-    C3UIDrawText(MainFont, PillRect.X + Round(14.0 * S), TextY, 'FPS',
-      C3_SUBGOLD_R, C3_SUBGOLD_G, C3_SUBGOLD_B, 1.0, True);
-    C3UIDrawTextRight(MainFont, PillRect.X + Round(94.0 * S), TextY, FpsStr,
-      C3_GOLD_R, C3_GOLD_G, C3_GOLD_B, 1.0, True);
-
-    C3UIDrawText(UnitFont, PillRect.X + Round(104.0 * S), UnitY, '•',
-      C3_MUTED_R, C3_MUTED_G, C3_MUTED_B, 0.95, True);
-
-    C3UIDrawTextRight(MainFont, PillRect.X + Round(162.0 * S), TextY, MsStr,
-      C3_TEXT_R, C3_TEXT_G, C3_TEXT_B, 1.0, True);
-    C3UIDrawText(UnitFont, PillRect.X + Round(167.0 * S), UnitY, C3UILocalizeMsUnit,
-      C3_MUTED_R + 0.14, C3_MUTED_G + 0.12, C3_MUTED_B + 0.10, 1.0, True);
-
-    C3UIDrawText(UnitFont, PillRect.X + Round(198.0 * S), UnitY, '•',
-      C3_MUTED_R, C3_MUTED_G, C3_MUTED_B, 0.95, True);
-
-    C3UIDrawTextRight(MainFont, PillRect.X + Round(266.0 * S), TextY, MemStr,
-      C3_TEXT_R, C3_TEXT_G, C3_TEXT_B, 1.0, True);
-    C3UIDrawText(UnitFont, PillRect.X + Round(271.0 * S), UnitY, C3UILocalizeMBUnit,
-      C3_MUTED_R + 0.14, C3_MUTED_G + 0.12, C3_MUTED_B + 0.10, 1.0, True);
+    if IsLeft then AnchorEdgeX := MarginX else AnchorEdgeX := FViewportW - MarginX;
+    if IsBottom then NextY := FViewportH - MarginX else NextY := TopY;
   end;
 
-  { Optional compact seeking status pill neatly tucked below/above FPS pill }
+  { Compact per-stage Frame-Time Breakdown pill right beneath/above the FPS pill }
+  if ShowBreakdown then
+  begin
+    BreakdownStr :=
+      'Cull '  + FormatOverlayFloat1(FDisplayCullMs) +
+      ' | Shdw ' + FormatOverlayFloat1(FDisplayShadowMs) +
+      ' | Main ' + FormatOverlayFloat1(FDisplayMainMs) +
+      ' | Terr ' + FormatOverlayFloat1(FDisplayTerrainMs) +
+      ' | Post ' + FormatOverlayFloat1(FDisplayPostMs) +
+      ' | GUI '  + FormatOverlayFloat1(FDisplayGuiMs) + ' ' + C3UILocalizeMsUnit;
+    BdH := Round(24.0 * S);
+    BdW := C3UIMeasureText(UnitFont, BreakdownStr) + Round(22.0 * S);
+    if BdW < Round(260.0 * S) then BdW := Round(260.0 * S);
+    if BdW > FViewportW - 16.0 then BdW := FViewportW - 16.0;
+    if IsLeft then BdX := AnchorEdgeX else BdX := AnchorEdgeX - BdW;
+    if BdX < 8.0 then BdX := 8.0;
+    if BdX + BdW > FViewportW - 8.0 then BdX := FViewportW - 8.0 - BdW;
+    if IsBottom then BdY := NextY - BdH else BdY := NextY;
+    if BdY < 8.0 then BdY := 8.0;
+    BdRect := MakeOverlayRect(BdX, BdY, BdW, BdH);
+    C3UIDrawDarkOakPanel(BdRect, 0.94);
+    C3UIDrawTextCentered(UnitFont, BdRect, BreakdownStr,
+      C3_TEXT_R, C3_TEXT_G, C3_TEXT_B, 1.0, True);
+    if IsBottom then NextY := BdRect.Y - GapY else NextY := BdRect.Y + BdRect.H + GapY;
+  end;
+
+  { Optional compact seeking status pill neatly tucked below/above FPS/breakdown pill }
   if FState.ExtraBadgeText <> '' then
   begin
     ExtraH := Round(24.0 * S);
     ExtraW := C3UIMeasureText(UnitFont, FState.ExtraBadgeText) + Round(22.0 * S);
     if ExtraW < Round(120.0 * S) then ExtraW := Round(120.0 * S);
-    if (FState.FpsOverlayCorner = OVERLAY_CORNER_BOTTOM_LEFT) or
-       (FState.FpsOverlayCorner = OVERLAY_CORNER_BOTTOM_RIGHT) then
-      ExtraRect := MakeOverlayRect(PillRect.X + PillRect.W - ExtraW, PillRect.Y - ExtraH - Round(4.0 * S), ExtraW, ExtraH)
-    else
-      ExtraRect := MakeOverlayRect(PillRect.X + PillRect.W - ExtraW, PillRect.Y + PillRect.H + Round(4.0 * S), ExtraW, ExtraH);
-    if ExtraRect.X < 8.0 then ExtraRect.X := 8.0;
+    if IsLeft then ExtraX := AnchorEdgeX else ExtraX := AnchorEdgeX - ExtraW;
+    if ExtraX < 8.0 then ExtraX := 8.0;
+    if ExtraX + ExtraW > FViewportW - 8.0 then ExtraX := FViewportW - 8.0 - ExtraW;
+    if IsBottom then ExtraY := NextY - ExtraH else ExtraY := NextY;
+    if ExtraY < 8.0 then ExtraY := 8.0;
+    ExtraRect := MakeOverlayRect(ExtraX, ExtraY, ExtraW, ExtraH);
     C3UIDrawDarkOakPanel(ExtraRect, 0.94);
     C3UIDrawTextCentered(UnitFont, ExtraRect, FState.ExtraBadgeText,
       C3_GOLD_R, C3_GOLD_G, C3_GOLD_B, 1.0, True);
@@ -4531,7 +4694,7 @@ var
   IsHover, IsActive: Boolean;
   TipW, TipH, TipX, TipY, TextY, SnapBadgeW, PadX, ArrowR, ArrowG, ArrowB: Single;
 begin
-  if not (FState.ReplayActive and FState.ShowReplayBar) then
+  if not IsReplayBarActiveAndEnabled then
     Exit;
 
   BS := FBarScale;
@@ -4846,7 +5009,7 @@ begin
   if ToastW < Round(160.0 * S) then
     ToastW := Round(160.0 * S);
   ToastX := Int((FViewportW - ToastW) * 0.5);
-  if FState.ReplayActive and FState.ShowReplayBar then
+  if IsReplayBarActiveAndEnabled then
   begin
     if FState.ReplayCollapsed then
       ToastY := FCollapsedRect.Y - ToastH - Round(8.0 * S)
@@ -4875,8 +5038,9 @@ begin
   FViewportH := ViewportH;
   EnsureLayout(ViewportW, ViewportH);
 
-  NeedDraw := (FState.ReplayActive and FState.ShowReplayBar) or
+  NeedDraw := IsReplayBarActiveAndEnabled or
               (EffectiveFpsMode <> OVERLAY_FPS_OFF) or
+              IsFrameTimeBreakdownActive or
               IsSettingsVisible or
               HasActiveToast;
   if not NeedDraw then
@@ -4966,9 +5130,18 @@ var
   MidX, MidY: Integer;
   SavedLang, ParsedLang, L: TPortUILang;
   GI, QMarkIdx: Integer;
+  PS: PPortSettings;
+  SavedReplayMod, SavedFpsMod, SavedBreakdown: Boolean;
 begin
   Result := False;
   SavedLang := GetPortUILang;
+  PS := GetPortSettings;
+  SavedReplayMod := BuiltinModIsEnabled(bmReplayScrubber);
+  SavedFpsMod := BuiltinModIsEnabled(bmFpsHud);
+  if PS <> nil then SavedBreakdown := PS^.ShowFrameTimeBreakdown else SavedBreakdown := False;
+  BuiltinModSetEnabled(bmReplayScrubber, True);
+  BuiltinModSetEnabled(bmFpsHud, True);
+  if PS <> nil then PS^.ShowFrameTimeBreakdown := False;
   GSelfTestSeekCalls := 0;
   GSelfTestLastSeekNorm := -1.0;
   GSelfTestLastSeekTick := -1;
@@ -5016,6 +5189,15 @@ begin
       if ParsedLang <> L then Exit;
       SetPortUILang(L);
       if C3UILocalizePanelTitle = '' then Exit;
+      if cLocFrameTimeHud[L] = '' then Exit;
+      Idx := 1;
+      while Idx <= Length(cLocFrameTimeHud[L]) do
+      begin
+        CP := DecodeUtf8Next(cLocFrameTimeHud[L], Idx);
+        if CP = 0 then Break;
+        GI := LookupGlyphIndex(GFonts[C3UI_FONT_BODY], CP);
+        if (GI < 0) or ((CP <> Ord('?')) and (GI = QMarkIdx)) then Exit;
+      end;
       Idx := 1;
       while Idx <= Length(cLocPanelTitle[L]) do
       begin
@@ -5101,13 +5283,36 @@ begin
     { 5. Click outside replay bar must NOT be consumed }
     if Ov.HandleMouseDown(20, 20, OVERLAY_MOUSE_LEFT) then Exit;
 
-    { 6. Test F11 3-state FPS cycle: Full(2) -> Off(0) -> Simple(1) -> Full(2) }
+    { 6. Test F11 4-state FPS + Frame-Time Breakdown cycle: Full(2) -> Breakdown -> Off(0) -> Simple(1) }
+    if not Ov.HandleKeyDown(OVERLAY_VK_F11, False, False) then Exit;
+    if (PS <> nil) and (not PS^.ShowFrameTimeBreakdown) then Exit;
     if not Ov.HandleKeyDown(OVERLAY_VK_F11, False, False) then Exit;
     if Ov.GetState.FpsOverlayMode <> OVERLAY_FPS_OFF then Exit;
+    if (PS <> nil) and PS^.ShowFrameTimeBreakdown then Exit;
     if not Ov.HandleKeyDown(OVERLAY_VK_F11, False, False) then Exit;
     if Ov.GetState.FpsOverlayMode <> OVERLAY_FPS_SIMPLE then Exit;
 
-    { 7. Verify Render() safely no-ops without an active OpenGL context }
+    { 6b. Test BuiltinMod gating for bmReplayScrubber and bmFpsHud }
+    BuiltinModSetEnabled(bmReplayScrubber, False);
+    R := Ov.GetControlRect(ocBtnPlayPause);
+    if Ov.HandleMouseDown(Round(R.X + 4), Round(R.Y + 4), OVERLAY_MOUSE_LEFT) then Exit;
+    BuiltinModSetEnabled(bmReplayScrubber, True);
+
+    BuiltinModSetEnabled(bmFpsHud, False);
+    if Ov.EffectiveFpsMode <> OVERLAY_FPS_OFF then Exit;
+    if Ov.IsFrameTimeBreakdownActive then Exit;
+    if Ov.HandleKeyDown(OVERLAY_VK_F11, False, False) then Exit;
+    BuiltinModSetEnabled(bmFpsHud, True);
+
+    { 7. Verify Render() safely no-ops without an active OpenGL context (with stage timings populated) }
+    gFrameStageTimings.CullMs := 0.4;
+    gFrameStageTimings.ShadowMs := 0.8;
+    gFrameStageTimings.MainMs := 1.1;
+    gFrameStageTimings.TerrainMs := 0.3;
+    gFrameStageTimings.PostMs := 0.5;
+    gFrameStageTimings.GuiMs := 0.2;
+    gFrameStageTimings.TotalMs := 3.3;
+    if PS <> nil then PS^.ShowFrameTimeBreakdown := True;
     Ov.Render(1920, 1080);
 
     { 8. Verify 1440p & 4K scaling + non-overlapping spacious button layout }
@@ -5127,6 +5332,9 @@ begin
 
     Result := True;
   finally
+    BuiltinModSetEnabled(bmReplayScrubber, SavedReplayMod);
+    BuiltinModSetEnabled(bmFpsHud, SavedFpsMod);
+    if PS <> nil then PS^.ShowFrameTimeBreakdown := SavedBreakdown;
     SetPortUILang(SavedLang);
     Ov.Free;
   end;

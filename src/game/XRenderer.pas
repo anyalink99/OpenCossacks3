@@ -165,7 +165,7 @@ function StringToHDRType(Value: AnsiString): TXHDRType; // @addr $5DA9FC
 implementation
 
 uses OSWXOpenGL, OSWOpenGL, OSWGeometry, OSWGui,
-  XLightShader, XBaseActor, XWater, OSWVectorFileObjects, XCover, XMath{$IFDEF FPC}{$IFNDEF LINUX}, XReplayLiveOverlay, XNativeSettingsInjector{$ENDIF}{$ENDIF};
+  XLightShader, XBaseActor, XWater, OSWVectorFileObjects, XCover, XMath{$IFDEF FPC}{$IFNDEF LINUX}, Windows, XPortSettings, XReplayLiveOverlay, XNativeSettingsInjector{$ENDIF}{$ENDIF};
 
 const
   GLModelView = $1700;
@@ -195,11 +195,30 @@ var
   gQuadCacheVisQuad: TQuad;
   gQuadCacheMinHeight: Single;
   gQuadCacheMaxHeight: Single;
+  {$IFDEF CPUX86_64}{$IFNDEF LINUX}
+  gQpcInvFreqMs: Double = 0.0;
+
+procedure EnsureQpcFreq;
+var
+  Freq: Int64;
+begin
+  if gQpcInvFreqMs = 0.0 then
+  begin
+    if QueryPerformanceFrequency(Freq) and (Freq > 0) then
+      gQpcInvFreqMs := 1000.0 / Freq
+    else
+      gQpcInvFreqMs := 0.0001;
+  end;
+end;
+  {$ENDIF}{$ENDIF}
 
 procedure InvalidateQuadCache(Tree: TXRenderTree);
 begin
   if gQuadCacheValid and (gQuadCacheKey.Tree = Tree) then
     gQuadCacheValid := False;
+  {$IFDEF CPUX86_64}
+  gShadowCamProjValid := False;
+  {$ENDIF}
 end;
 {$ENDIF}
 
@@ -510,9 +529,31 @@ procedure TXRenderTree.DoRender(var RCI: TRenderContextInfo; RenderSelf, RenderC
 var
   ShadowLight, MainLight: TOSWLightSource;
   LightPos, TargetPos: TVector;
+  {$IFDEF CPUX86_64}{$IFNDEF LINUX}
+  TrackPerf: Boolean;
+  FrameT0, FrameT1, StageT0, StageT1: Int64;
+  QuadCullTicks, PostTicks, GuiTicks, CullTicks, MainTicks: Int64;
+  CullMs, ShadowMs, MainMs, TerrainMs, PostMs, GuiMs, TotalMs: Single;
+  {$ENDIF}{$ENDIF}
 {$ENDIF}
 begin
   PerfViewRender.BeginPerformance;
+  {$IFDEF FPC}{$IFDEF CPUX86_64}{$IFNDEF LINUX}
+  TrackPerf := (RCI.States.DrawState = 0) and (RCI.DrawState <> dsPrinting) and (not RCI.IgnoreMaterials);
+  QuadCullTicks := 0;
+  PostTicks := 0;
+  GuiTicks := 0;
+  if TrackPerf then
+  begin
+    EnsureQpcFreq;
+    QueryPerformanceCounter(FrameT0);
+    gPerfShadowTicks := 0;
+    gPerfTerrainTicks := 0;
+    gPerfMainTicks := 0;
+    gPerfCullTicks := 0;
+    gPerfWaterTicks := 0;
+  end;
+  {$ENDIF}{$ENDIF}{$ENDIF}
   vMeshesRenderCount := 0;
   vMeshesTriangleCount := 0;
   vBindTextureCount := 0;
@@ -539,7 +580,17 @@ begin
   vTransformMeshesLerpBlendCount := 0;
   if FRenderEnabled then
   begin
+    {$IFDEF FPC}{$IFDEF CPUX86_64}{$IFNDEF LINUX}
+    if TrackPerf then QueryPerformanceCounter(StageT0);
+    {$ENDIF}{$ENDIF}{$ENDIF}
     CalculateQuadrangle(RCI);
+    {$IFDEF FPC}{$IFDEF CPUX86_64}{$IFNDEF LINUX}
+    if TrackPerf then
+    begin
+      QueryPerformanceCounter(StageT1);
+      QuadCullTicks := StageT1 - StageT0;
+    end;
+    {$ENDIF}{$ENDIF}{$ENDIF}
     if RCI.ViewportSize.cx <> FProgressBar.FWidth then
       FProgressBar.FWidth := RCI.ViewportSize.cx;
     if RCI.ViewportSize.cy <> FProgressBar.FHeight then
@@ -612,6 +663,9 @@ begin
         case FHDRType of
           htPseudoHDR:
             begin
+              {$IFDEF FPC}{$IFDEF CPUX86_64}{$IFNDEF LINUX}
+              if TrackPerf then QueryPerformanceCounter(StageT0);
+              {$ENDIF}{$ENDIF}{$ENDIF}
               if PHDR.GetDOFEnabled <> FDOFEnable then
                 PHDR.SetDOFEnabled(FDOFEnable);
               if PHDR.GetSSAOEnabled <> FSSAOEnable then
@@ -625,6 +679,13 @@ begin
               if FHDRTypeChanged then
                 FHDRTypeChanged := False;
               PHDR.DoApply(RCI, Self);
+              {$IFDEF FPC}{$IFDEF CPUX86_64}{$IFNDEF LINUX}
+              if TrackPerf then
+              begin
+                QueryPerformanceCounter(StageT1);
+                PostTicks := PostTicks + (StageT1 - StageT0);
+              end;
+              {$ENDIF}{$ENDIF}{$ENDIF}
             end;
           htNone:
             if FHDRTypeChanged then
@@ -643,9 +704,22 @@ begin
           FShadowMap.LightShader.SetPostProcess(False, False, False, False, False, False);
       end;
       Self.RenderChildren(0, GetCount - 1, RCI);
+      {$IFDEF FPC}{$IFDEF CPUX86_64}{$IFNDEF LINUX}
+      if (vWaterQuadsRenderCount = 0) and (FTerrain <> nil) and
+         (FTerrain.WaterManager <> nil) and (FTerrain.WaterManager.Shader <> nil) then
+        FTerrain.WaterManager.Shader.ReflectionActive := False;
+      if TrackPerf then QueryPerformanceCounter(StageT0);
+      {$ENDIF}{$ENDIF}{$ENDIF}
       if (GLVendor = dglNVIDIA) and (FHDRType = htPseudoHDR) and (PHDR <> nil) and
          PHDR.GetEnabled and PHDR.GetSSAOEnabled then
         DoRenderQuadSSAO(RCI);
+      {$IFDEF FPC}{$IFDEF CPUX86_64}{$IFNDEF LINUX}
+      if TrackPerf then
+      begin
+        QueryPerformanceCounter(StageT1);
+        PostTicks := PostTicks + (StageT1 - StageT0);
+      end;
+      {$ENDIF}{$ENDIF}{$ENDIF}
       if FEnvironment.ParticleCubeManager <> nil then
         FEnvironment.ParticleCubeManager.DoRender(RCI, RenderSelf, False);
       FEnvironment.DoRenderSec(RCI);
@@ -655,16 +729,29 @@ begin
           case FHDRType of
             htPseudoHDR:
               begin
+                {$IFDEF FPC}{$IFDEF CPUX86_64}{$IFNDEF LINUX}
+                if TrackPerf then QueryPerformanceCounter(StageT0);
+                {$ENDIF}{$ENDIF}{$ENDIF}
                 if (PHDR.Presets <> nil) and (FCameras <> nil) and (FCameras.FCamera <> nil) then
                   PHDR.Presets.UpdateShaders(FEnvironment.FProgressTime, not FCameras.FCamera.FDynamicDOF);
                 PHDR.DoUnApply(RCI);
                 PHDR.DoHDRImage(RCI);
                 PHDR.DoRenderFinalImageAdditive(RCI);
+                {$IFDEF FPC}{$IFDEF CPUX86_64}{$IFNDEF LINUX}
+                if TrackPerf then
+                begin
+                  QueryPerformanceCounter(StageT1);
+                  PostTicks := PostTicks + (StageT1 - StageT0);
+                end;
+                {$ENDIF}{$ENDIF}{$ENDIF}
               end;
           end;
       end
       else
         FHDRInitialized := True;
+      {$IFDEF FPC}{$IFDEF CPUX86_64}{$IFNDEF LINUX}
+      if TrackPerf then QueryPerformanceCounter(StageT0);
+      {$ENDIF}{$ENDIF}{$ENDIF}
       FOverlayRoot.SetVisible(True);
       FOverlayRoot.DoRender(RCI, False, True);
       FGui.FRenderDisabled := False;
@@ -680,9 +767,52 @@ begin
         GetReplayLiveOverlay.Render(RCI.ViewportSize.cx, RCI.ViewportSize.cy);
         RenderNativeSettingsPanel(RCI.ViewportSize.cx, RCI.ViewportSize.cy);
       end;
+      {$IFDEF CPUX86_64}
+      if TrackPerf then
+      begin
+        QueryPerformanceCounter(StageT1);
+        GuiTicks := StageT1 - StageT0;
+      end;
+      {$ENDIF}
       {$ENDIF}{$ENDIF}
     end;
   end;
+  {$IFDEF FPC}{$IFDEF CPUX86_64}{$IFNDEF LINUX}
+  if TrackPerf then
+  begin
+    QueryPerformanceCounter(FrameT1);
+    TotalMs := (FrameT1 - FrameT0) * gQpcInvFreqMs;
+    CullTicks := gPerfCullTicks + QuadCullTicks;
+    MainTicks := gPerfMainTicks - gPerfCullTicks - gPerfWaterTicks;
+    if MainTicks < 0 then MainTicks := 0;
+    CullMs := CullTicks * gQpcInvFreqMs;
+    ShadowMs := gPerfShadowTicks * gQpcInvFreqMs;
+    MainMs := MainTicks * gQpcInvFreqMs;
+    TerrainMs := gPerfTerrainTicks * gQpcInvFreqMs;
+    PostMs := (PostTicks + gPerfWaterTicks) * gQpcInvFreqMs;
+    GuiMs := GuiTicks * gQpcInvFreqMs;
+    if gFrameStageTimings.TotalMs <= 0.0 then
+    begin
+      gFrameStageTimings.CullMs := CullMs;
+      gFrameStageTimings.ShadowMs := ShadowMs;
+      gFrameStageTimings.MainMs := MainMs;
+      gFrameStageTimings.TerrainMs := TerrainMs;
+      gFrameStageTimings.PostMs := PostMs;
+      gFrameStageTimings.GuiMs := GuiMs;
+      gFrameStageTimings.TotalMs := TotalMs;
+    end
+    else
+    begin
+      gFrameStageTimings.CullMs := gFrameStageTimings.CullMs * 0.85 + CullMs * 0.15;
+      gFrameStageTimings.ShadowMs := gFrameStageTimings.ShadowMs * 0.85 + ShadowMs * 0.15;
+      gFrameStageTimings.MainMs := gFrameStageTimings.MainMs * 0.85 + MainMs * 0.15;
+      gFrameStageTimings.TerrainMs := gFrameStageTimings.TerrainMs * 0.85 + TerrainMs * 0.15;
+      gFrameStageTimings.PostMs := gFrameStageTimings.PostMs * 0.85 + PostMs * 0.15;
+      gFrameStageTimings.GuiMs := gFrameStageTimings.GuiMs * 0.85 + GuiMs * 0.15;
+      gFrameStageTimings.TotalMs := gFrameStageTimings.TotalMs * 0.85 + TotalMs * 0.15;
+    end;
+  end;
+  {$ENDIF}{$ENDIF}{$ENDIF}
   PerfViewRender.EndPerformance;
 end;
 { @end $5DB610 }
@@ -818,6 +948,11 @@ begin
   {$IFDEF FPC}
   glGetFloatv(GLProjectionMatrix, @CurProj);
   glGetFloatv(GLModelViewMatrix, @ModelView);
+  {$IFDEF CPUX86_64}
+  gShadowCamProj := CurProj;
+  gShadowCamModelView := ModelView;
+  gShadowCamProjValid := (RCI.DrawState <> dsPrinting) and (RCI.States.DrawState = 0);
+  {$ENDIF}
   CanCache := (not FTerrain.FHeightField.ChangedFlag) and
     (FSpacePartition.FVisibilityCulling = sprmVisibilityCulling);
   if CanCache then

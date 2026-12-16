@@ -135,9 +135,21 @@ type
     property SpaceHeightScale: Single read FHeightFactor write FHeightFactor;
   end;
 
+{$IFDEF CPUX86_64}{$IFDEF FPC}
+var
+  gPerfShadowTicks: Int64 = 0;
+  gPerfTerrainTicks: Int64 = 0;
+  gPerfMainTicks: Int64 = 0;
+  gPerfCullTicks: Int64 = 0;
+  gPerfWaterTicks: Int64 = 0;
+  gShadowCamProjValid: Boolean = False;
+  gShadowCamProj: TMatrix;
+  gShadowCamModelView: TMatrix;
+{$ENDIF}{$ENDIF}
+
 implementation
 
-uses OSWVectorTypes, OSWOpenGL, XTerrain;
+uses OSWVectorTypes, OSWOpenGL, XTerrain{$IFDEF CPUX86_64}{$IFDEF FPC}, Windows, XPortSettings{$ENDIF}{$ENDIF};
 
 const
   GLTexture2DTarget = $0DE1;
@@ -211,6 +223,26 @@ var
   gShadowTSMCacheKey: TShadowTSMCacheKey;
   gShadowTSMCacheProj: TMatrix;
   gShadowTSMCacheModelView: TMatrix;
+  {$IFDEF CPUX86_64}
+  gShadowMapCacheValid: Boolean = False;
+  gShadowMapCacheOwner: TXShadowMap = nil;
+  gShadowMapSkipCount: Integer = 0;
+  gShadowMapLastTarget: TVector;
+  gShadowMapLastCamPos: TVector;
+  gShadowMapLastLightDir: TVector;
+  gShadowMapLastW: Integer = 0;
+  gShadowMapLastH: Integer = 0;
+
+procedure InvalidateShadowMapSkipCache(Owner: TXShadowMap);
+begin
+  if gShadowMapCacheValid and ((Owner = nil) or (gShadowMapCacheOwner = Owner)) then
+  begin
+    gShadowMapCacheValid := False;
+    gShadowMapCacheOwner := nil;
+    gShadowMapSkipCount := 0;
+  end;
+end;
+  {$ENDIF}
 
 function BuildOrthoMatrix(HalfWidth, HalfHeight, Depth: Single; out M: TMatrix): Boolean;
 begin
@@ -306,6 +338,9 @@ begin
   {$IFDEF FPC}
   if gShadowTSMCacheValid and (gShadowTSMCacheKey.Owner = Self) then
     gShadowTSMCacheValid := False;
+  {$IFDEF CPUX86_64}
+  InvalidateShadowMapSkipCache(Self);
+  {$ENDIF}
   {$ENDIF}
   DoDestroyDepthTextureHandle;
   FLightDiffuse.Free;
@@ -402,7 +437,14 @@ end;
 procedure TXShadowMap.DoRender(var RCI: TRenderContextInfo; RenderSelf, RenderChildren: Boolean);
 var
   UseLightShader: Boolean;
+  {$IFDEF CPUX86_64}{$IFDEF FPC}
+  TrackPerf: Boolean;
+  T0, T1: Int64;
+  {$ENDIF}{$ENDIF}
 begin
+  {$IFDEF CPUX86_64}{$IFDEF FPC}
+  TrackPerf := (RCI.States.DrawState = 0) and (RCI.DrawState <> dsPrinting);
+  {$ENDIF}{$ENDIF}
   UseLightShader := (LightShader <> nil) and LightShader.Enabled and LightShader.GetGLSLSupport;
   if (GetShadowed and RenderSelf) and (RenderingShadow or UseLightShader) then
   begin
@@ -413,7 +455,17 @@ begin
       LightShader.Environment.ShadowSize := FViewportWidth;
       LightShader.Environment.ShadowColor := FLightDiffuse.Channels;
     end;
+    {$IFDEF CPUX86_64}{$IFDEF FPC}
+    if TrackPerf then QueryPerformanceCounter(T0);
+    {$ENDIF}{$ENDIF}
     DoRenderDepthTexture(RCI);
+    {$IFDEF CPUX86_64}{$IFDEF FPC}
+    if TrackPerf then
+    begin
+      QueryPerformanceCounter(T1);
+      gPerfShadowTicks := gPerfShadowTicks + (T1 - T0);
+    end;
+    {$ENDIF}{$ENDIF}
     RCI.States.ResetGLMaterialColors;
     if FHorizon <> nil then
       FHorizon.DoRender(RCI, True, True);
@@ -424,7 +476,19 @@ begin
       RCI.States.ApplyShader(LightShader, @RCI, Self);
     end;
     if FTerrain <> nil then
+    begin
+      {$IFDEF CPUX86_64}{$IFDEF FPC}
+      if TrackPerf then QueryPerformanceCounter(T0);
+      {$ENDIF}{$ENDIF}
       FTerrain.DoRender(RCI, True, True);
+      {$IFDEF CPUX86_64}{$IFDEF FPC}
+      if TrackPerf then
+      begin
+        QueryPerformanceCounter(T1);
+        gPerfTerrainTicks := gPerfTerrainTicks + (T1 - T0);
+      end;
+      {$ENDIF}{$ENDIF}
+    end;
     if UseLightShader then
       RCI.States.UnApplyShader(LightShader, @RCI);
     glActiveTextureARB(GLTextureUnit3);
@@ -443,7 +507,19 @@ begin
       RCI.States.ApplyShader(LightShader, @RCI, Self);
     end;
     if FSpacePartition <> nil then
+    begin
+      {$IFDEF CPUX86_64}{$IFDEF FPC}
+      if TrackPerf then QueryPerformanceCounter(T0);
+      {$ENDIF}{$ENDIF}
       FSpacePartition.DoRender(RCI, True, True);
+      {$IFDEF CPUX86_64}{$IFDEF FPC}
+      if TrackPerf then
+      begin
+        QueryPerformanceCounter(T1);
+        gPerfMainTicks := gPerfMainTicks + (T1 - T0);
+      end;
+      {$ENDIF}{$ENDIF}
+    end;
     if UseLightShader then
       RCI.States.UnApplyShader(LightShader, @RCI);
     if (FTerrain <> nil) and (TXTerrain(FTerrain).FHeightField <> nil) and
@@ -456,7 +532,17 @@ begin
         else LightShader.SetShaderTarget(stNon);
         RCI.States.ApplyShader(LightShader, @RCI, Self);
       end;
+      {$IFDEF CPUX86_64}{$IFDEF FPC}
+      if TrackPerf then QueryPerformanceCounter(T0);
+      {$ENDIF}{$ENDIF}
       TXTerrain(FTerrain).DoRenderCover(RCI);
+      {$IFDEF CPUX86_64}{$IFDEF FPC}
+      if TrackPerf then
+      begin
+        QueryPerformanceCounter(T1);
+        gPerfTerrainTicks := gPerfTerrainTicks + (T1 - T0);
+      end;
+      {$ENDIF}{$ENDIF}
       if UseLightShader then
         RCI.States.UnApplyShader(LightShader, @RCI);
     end;
@@ -464,6 +550,9 @@ begin
   end
   else
   begin
+    {$IFDEF CPUX86_64}{$IFDEF FPC}
+    gShadowCamProjValid := False;
+    {$ENDIF}{$ENDIF}
     if UseLightShader then
     begin
       LightShader.Environment.NewTime := FTime;
@@ -480,7 +569,19 @@ begin
       RCI.States.ApplyShader(LightShader, @RCI, Self);
     end;
     if FTerrain <> nil then
+    begin
+      {$IFDEF CPUX86_64}{$IFDEF FPC}
+      if TrackPerf then QueryPerformanceCounter(T0);
+      {$ENDIF}{$ENDIF}
       FTerrain.DoRender(RCI, True, True);
+      {$IFDEF CPUX86_64}{$IFDEF FPC}
+      if TrackPerf then
+      begin
+        QueryPerformanceCounter(T1);
+        gPerfTerrainTicks := gPerfTerrainTicks + (T1 - T0);
+      end;
+      {$ENDIF}{$ENDIF}
+    end;
     if UseLightShader then
       RCI.States.UnApplyShader(LightShader, @RCI);
     if FGroupDataViewer <> nil then
@@ -493,7 +594,19 @@ begin
       RCI.States.ApplyShader(LightShader, @RCI, Self);
     end;
     if FSpacePartition <> nil then
+    begin
+      {$IFDEF CPUX86_64}{$IFDEF FPC}
+      if TrackPerf then QueryPerformanceCounter(T0);
+      {$ENDIF}{$ENDIF}
       FSpacePartition.DoRender(RCI, True, True);
+      {$IFDEF CPUX86_64}{$IFDEF FPC}
+      if TrackPerf then
+      begin
+        QueryPerformanceCounter(T1);
+        gPerfMainTicks := gPerfMainTicks + (T1 - T0);
+      end;
+      {$ENDIF}{$ENDIF}
+    end;
     if UseLightShader then
       RCI.States.UnApplyShader(LightShader, @RCI);
     if (FTerrain <> nil) and (TXTerrain(FTerrain).FHeightField <> nil) and
@@ -506,7 +619,17 @@ begin
         else LightShader.SetShaderTarget(stNon);
         RCI.States.ApplyShader(LightShader, @RCI, Self);
       end;
+      {$IFDEF CPUX86_64}{$IFDEF FPC}
+      if TrackPerf then QueryPerformanceCounter(T0);
+      {$ENDIF}{$ENDIF}
       TXTerrain(FTerrain).DoRenderCover(RCI);
+      {$IFDEF CPUX86_64}{$IFDEF FPC}
+      if TrackPerf then
+      begin
+        QueryPerformanceCounter(T1);
+        gPerfTerrainTicks := gPerfTerrainTicks + (T1 - T0);
+      end;
+      {$ENDIF}{$ENDIF}
       if UseLightShader then
         RCI.States.UnApplyShader(LightShader, @RCI);
     end;
@@ -589,6 +712,13 @@ end;
 { @routine $81C014 TXShadowMap_GetShadowed }
 function TXShadowMap.GetShadowed: Boolean;
 begin
+  {$IFDEF CPUX86_64}{$IFDEF FPC}
+  if not FEnabled then
+  begin
+    Result := False;
+    Exit;
+  end;
+  {$ENDIF}{$ENDIF}
   if GetHardwareLoaded then
     Result := FEnabled
   else
@@ -679,6 +809,9 @@ begin
   {$IFDEF FPC}
   if gShadowTSMCacheValid and (gShadowTSMCacheKey.Owner = Self) then
     gShadowTSMCacheValid := False;
+  {$IFDEF CPUX86_64}
+  InvalidateShadowMapSkipCache(Self);
+  {$ENDIF}
   {$ENDIF}
   if FDepthTexture <> nil then
   begin
@@ -1462,9 +1595,62 @@ var
   DrawBuffers: array[0..1] of Cardinal;
   SavedFactor, SavedUnits: Single;
   SavedIgnoreMaterials, SavedCullFace, SavedLighting, SavedPolygonOffsetFill: Boolean;
+  {$IFDEF CPUX86_64}{$IFDEF FPC}
+  ShadowInterval: Integer;
+  LightDir: TVector;
+  DX, DY, DZ, TargetMove2, CamMove2, LightMove2: Single;
+  {$ENDIF}{$ENDIF}
 begin
+  {$IFDEF FPC}
+  {$IFDEF CPUX86_64}
+  ShadowInterval := GetPortSettings^.ShadowUpdateInterval;
+  LightDir := VectorSubtract(FLightPosition.AsVector, FLightTarget.AsVector);
+  if (ShadowInterval >= 2) and FFramebufferSupported and
+     (RCI.DrawState <> dsPrinting) and (not FTexturesDirty) and
+     (FDepthTexture <> nil) and (FDepthTexture.Handle <> 0) and
+     (FFramebuffer <> nil) and (FFramebuffer.Handle <> 0) and
+     gShadowMapCacheValid and (gShadowMapCacheOwner = Self) and
+     (FViewportWidth = gShadowMapLastW) and (FViewportHeight = gShadowMapLastH) and
+     (gShadowMapSkipCount < ShadowInterval - 1) then
+  begin
+    DX := FLightTarget.AsVector[0] - gShadowMapLastTarget[0];
+    DY := FLightTarget.AsVector[1] - gShadowMapLastTarget[1];
+    DZ := FLightTarget.AsVector[2] - gShadowMapLastTarget[2];
+    TargetMove2 := DX * DX + DY * DY + DZ * DZ;
+    DX := RCI.CameraPosition[0] - gShadowMapLastCamPos[0];
+    DY := RCI.CameraPosition[1] - gShadowMapLastCamPos[1];
+    DZ := RCI.CameraPosition[2] - gShadowMapLastCamPos[2];
+    CamMove2 := DX * DX + DY * DY + DZ * DZ;
+    DX := LightDir[0] - gShadowMapLastLightDir[0];
+    DY := LightDir[1] - gShadowMapLastLightDir[1];
+    DZ := LightDir[2] - gShadowMapLastLightDir[2];
+    LightMove2 := DX * DX + DY * DY + DZ * DZ;
+    if (TargetMove2 <= 4.0) and (CamMove2 <= 16.0) and (LightMove2 <= 1e-4) then
+    begin
+      Inc(gShadowMapSkipCount);
+      gShadowCamProjValid := False;
+      Exit;
+    end;
+  end;
+  if gShadowCamProjValid and (RCI.DrawState <> dsPrinting) and (RCI.States.DrawState = 0) then
+  begin
+    FProjection := gShadowCamProj;
+    FModelView := gShadowCamModelView;
+    gShadowCamProjValid := False;
+  end
+  else
+  begin
+    glGetFloatv(GLProjectionMatrix, @FProjection);
+    glGetFloatv(GLModelViewMatrix, @FModelView);
+  end;
+  {$ELSE}
   glGetFloatv(GLProjectionMatrix, @FProjection);
   glGetFloatv(GLModelViewMatrix, @FModelView);
+  {$ENDIF}
+  {$ELSE}
+  glGetFloatv(GLProjectionMatrix, @FProjection);
+  glGetFloatv(GLModelViewMatrix, @FModelView);
+  {$ENDIF}
   if FFramebufferSupported then
   begin
     SetDepthTextureSize(FViewportWidth, FViewportHeight);
@@ -1544,6 +1730,20 @@ begin
   DoUnApplyShadowMapMatrices(RCI);
   if FFramebufferSupported then RCI.States.UnbindFBOHandle(FFramebuffer)
   else glClear(GLDepthBufferBit);
+  {$IFDEF CPUX86_64}{$IFDEF FPC}
+  if FFramebufferSupported and (FDepthTexture <> nil) and (FDepthTexture.Handle <> 0) and
+     (FFramebuffer <> nil) and (FFramebuffer.Handle <> 0) then
+  begin
+    gShadowMapCacheOwner := Self;
+    gShadowMapCacheValid := True;
+    gShadowMapSkipCount := 0;
+    gShadowMapLastTarget := FLightTarget.AsVector;
+    gShadowMapLastCamPos := RCI.CameraPosition;
+    gShadowMapLastLightDir := LightDir;
+    gShadowMapLastW := FViewportWidth;
+    gShadowMapLastH := FViewportHeight;
+  end;
+  {$ENDIF}{$ENDIF}
 end;
 { @end $81E438 }
 

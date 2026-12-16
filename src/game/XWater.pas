@@ -42,6 +42,9 @@ type
     LastFrame: Integer; // @offset $1C
     procedure DoProgress(Sender: TObject; const DeltaTime, NewTime: Double); // @addr $851FD0
     procedure DoWaterShaderApply(Sender: TObject; var RCI: TRenderContextInfo); // @addr $8520A8
+    {$IFDEF CPUX86_64}{$IFDEF FPC}
+    procedure RenderMirrorIfVisible(var RCI: TRenderContextInfo);
+    {$ENDIF}{$ENDIF}
     function GetCurrentWater: TXWaterItem; // @unbound
     procedure SaveToFile(const FileName: AnsiString); // @unbound
   end;
@@ -409,9 +412,31 @@ end;
 { @routine $85224C TXWaterManager_DoWaterShaderUnApply }
 procedure TXWaterManager.DoWaterShaderUnApply(Sender: TObject; var RCI: TRenderContextInfo);
 begin
-  if Shader.ShaderActive then RCI.States.UnApplyShader(Shader, @RCI);
+  if (Shader <> nil) and Shader.ShaderActive then RCI.States.UnApplyShader(Shader, @RCI);
 end;
 { @end $85224C }
+
+{$IFDEF CPUX86_64}{$IFDEF FPC}
+procedure TXWaterManager.RenderMirrorIfVisible(var RCI: TRenderContextInfo);
+begin
+  if (vWaterQuadsRenderCount <= 0) or (Shader = nil) then
+  begin
+    if Shader <> nil then
+      Shader.ReflectionActive := False;
+    Exit;
+  end;
+  if Shader.GetGLSLEnable and Shader.GetGLFBOSupport then
+  begin
+    if (RCI.Buffer <> nil) and (TOSWSceneBuffer(RCI.Buffer).FFrameCount <> LastFrame) then
+    begin
+      LastFrame := TOSWSceneBuffer(RCI.Buffer).FFrameCount;
+      Shader.DoRenderMirrorTexture(RCI);
+    end
+    else
+      Shader.ReflectionActive := False;
+  end;
+end;
+{$ENDIF}{$ENDIF}
 
 { @routine $852264 TXWaterManager_GetCurrentMaxDist }
 function TXWaterManager.GetCurrentMaxDist: Single;

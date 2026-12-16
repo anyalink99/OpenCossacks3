@@ -328,7 +328,38 @@ procedure DoProjectRestart(ExeName: AnsiString);
 
 implementation
 
-uses XLanManager, XLan, XSeasonType, OSWKeyboard, OSWUtils, XHardwareUtils, XPattern, dsBase, XGameObject, Math, StrUtils, OSWOpenGL, OSWState, XMath, XTerrainBorders, XWorld, XButton, XTile, XMiniMap, XPHDR, XHighlight, XLODActor, XLODActorLibrary, XMaterialLibraryInterface, XStateMachine, DDS, OSWFileOSM, OSWTexture, OSWFullScreenViewer, OSWScreen, XWater, XLightShader, XShadowMap, XHorizonRender, XTopology, XParticleFX, OSWApplicationFileIO, SysUtils, OSWFileStream, XHash, XDMScript, XGroupDataViewer, OSWSound, XFont, XProgressBarCollection, XMapCover, debug, XLightPatterns, XArrowBrush, XStretchBrush, OSWCrossPlatform, XMisc{$IFDEF FPC}{$IFNDEF LINUX}, OSWGui, XPortSettings, XReplayLiveOverlay, XNativeSettingsInjector, XScriptJIT64, XReplayScrubber{$ENDIF}{$ENDIF};
+{$IFDEF FPC}
+  {$IFNDEF LINUX}
+    {$DEFINE XPROJECT_FPC_WIN}
+  {$ENDIF}
+{$ENDIF}
+
+uses XLanManager, XLan, XSeasonType, OSWKeyboard, OSWUtils, XHardwareUtils, XPattern, dsBase, XGameObject, Math, StrUtils, OSWOpenGL, OSWState, XMath, XTerrainBorders, XWorld, XButton, XTile, XMiniMap, XPHDR, XHighlight, XLODActor, XLODActorLibrary, XMaterialLibraryInterface, XStateMachine, DDS, OSWFileOSM, OSWTexture, OSWFullScreenViewer, OSWScreen, XWater, XLightShader, XShadowMap, XHorizonRender, XTopology, XParticleFX, OSWApplicationFileIO, SysUtils, OSWFileStream, XHash, XDMScript, XGroupDataViewer, OSWSound, XFont, XProgressBarCollection, XMapCover, debug, XLightPatterns, XArrowBrush, XStretchBrush, OSWCrossPlatform, XMisc{$IFDEF FPC}{$IFNDEF LINUX}, OSWGui, XPortSettings, XReplayLiveOverlay, XNativeSettingsInjector, XScriptJIT64, XReplayScrubber, XBuiltinMods, XLiveModSwitcher{$ENDIF}{$ENDIF};
+
+var
+  gLastLoadingProgressPumpMs: {$IFDEF FPC}QWord{$ELSE}DWORD{$ENDIF} = 0;
+
+procedure ResetLoadingProgressPump;
+begin
+  gLastLoadingProgressPumpMs := 0;
+end;
+
+procedure PumpLoadingProgressUI(Proj: TXProject; PartIndex, Percent: Integer; Force: Boolean = False);
+var
+  NowMs: {$IFDEF FPC}QWord{$ELSE}DWORD{$ENDIF};
+begin
+  if (Proj = nil) or (Proj.RenderTree = nil) then Exit;
+  if (not Proj.RenderTree.FProgressBar.UpdateProgress(PartIndex, Percent)) and (not Force) then Exit;
+  if not Assigned(Proj.RenderTree.Scene.CurrentBuffer) then Exit;
+  NowMs := {$IFDEF FPC}SysUtils.GetTickCount64{$ELSE}Windows.GetTickCount{$ENDIF};
+  if Force or (gLastLoadingProgressPumpMs = 0) or
+     ({$IFDEF FPC}(NowMs >= gLastLoadingProgressPumpMs) and (NowMs - gLastLoadingProgressPumpMs >= 35){$ELSE}DWORD(NowMs - gLastLoadingProgressPumpMs) >= 35{$ENDIF}) then
+  begin
+    gLastLoadingProgressPumpMs := NowMs;
+    Proj.FViewer.Invalidate;
+    Proj.ProcessMessages;
+  end;
+end;
 
 {$IFDEF FPC}{$IFNDEF LINUX}
 var
@@ -360,6 +391,28 @@ var
   gLiveOverlayAppliedFogStart: Single = 0.0;
   gLiveOverlayAppliedFogEnd: Single = 0.0;
   gLiveOverlayAppliedFogAlpha: Single = 0.0;
+  gLastNewGameMapTopoMs: Double = 0.0;
+
+function QpcElapsedMs(StartQpc, EndQpc, Freq: Int64): Double;
+begin
+  if (Freq > 0) and (EndQpc >= StartQpc) then
+    Result := (EndQpc - StartQpc) * 1000.0 / Freq
+  else
+    Result := 0.0;
+end;
+
+{$IFDEF CPUX86_64}
+function ShouldKeepAssetsResidentWin64: Boolean;
+var
+  S: PPortSettings;
+begin
+  Result := False;
+  if LiveModIsReloadRequested then Exit;
+  S := GetPortSettings;
+  if S = nil then Exit;
+  Result := S^.KeepAssetsResidentWin64 and BuiltinModIsEnabled(bmResidentAssets);
+end;
+{$ENDIF}
 
 function SyncPortSettingsToOverlayView(const S: TPortSettings): TPortSettingsView;
 begin
@@ -412,6 +465,7 @@ begin
   if Proj = nil then Exit;
   S := GetPortSettings;
   if S = nil then Exit;
+  BuiltinModsSyncFromSettings;
 
   if GlobalScriptJIT64 <> nil then
     GlobalScriptJIT64.Enabled := S^.ScriptJIT64;
@@ -476,7 +530,7 @@ begin
     if (Proj.Scene <> nil) and (Proj.Scene.CurrentBuffer <> nil) then
       FogEnv := Proj.Scene.CurrentBuffer.FogEnvironment;
 
-    if S^.ExtendedCameraZoom then
+    if S^.ExtendedCameraZoom and BuiltinModIsEnabled(bmExtendedZoom) then
     begin
       TargetSphereLen := MaxS(gLiveOverlayBaseSphereLen * 2.2, 36.0);
       ZoomScale := TargetSphereLen / MaxS(gLiveOverlayBaseSphereLen, 1.0);
@@ -657,7 +711,8 @@ end;
 
 procedure OverlayOnRequestSnapshot;
 begin
-  if (gProject <> nil) and (gProject.FRecordManager <> nil) then
+  if BuiltinModIsEnabled(bmReplayScrubber) and
+     (gProject <> nil) and (gProject.FRecordManager <> nil) then
     gProject.FRecordManager.RequestManualReplaySnapshot;
 end;
 
@@ -701,6 +756,7 @@ begin
   if gLiveOverlayInit then Exit;
   gLiveOverlayInit := True;
   LoadPortSettings;
+  BuiltinModsSyncFromSettings;
   S := GetPortSettings;
   Overlay := GetReplayLiveOverlay;
   Overlay.SetUseExternalSettingsPanel(True);
@@ -823,9 +879,12 @@ begin
   UpdateNativeSettingsInjector(GuiRoot);
   if GetPortSettings <> nil then
   begin
-    Overlay.SetFpsOverlayMode(GetPortSettings^.FpsOverlayMode);
+    if BuiltinModIsEnabled(bmFpsHud) then
+      Overlay.SetFpsOverlayMode(GetPortSettings^.FpsOverlayMode)
+    else
+      Overlay.SetFpsOverlayMode(cFpsOverlayOff);
     Overlay.SetFpsOverlayCorner(GetPortSettings^.FpsOverlayCorner);
-    Overlay.SetShowReplayBar(GetPortSettings^.ShowReplayHud);
+    Overlay.SetShowReplayBar(GetPortSettings^.ShowReplayHud and BuiltinModIsEnabled(bmReplayScrubber));
   end;
   Overlay.SetNativeSettingsOpen(False, 0, 0, 0);
 
@@ -947,7 +1006,8 @@ begin
         RM.FReplaySeeking := False;
         if (Proj.FMap <> nil) and (Proj.FMap.FWorld <> nil) then
           Proj.FMap.FWorld.FlushCompletedPaths;
-        if GetPortSettings^.ReplayAutoSnapshots and
+        if BuiltinModIsEnabled(bmReplayScrubber) and
+           GetPortSettings^.ReplayAutoSnapshots and
            (RM.FReplaySnapshotIntervalSec >= 10.0) and
            (Abs(RM.FRecordedTime - RM.FReplayLastSnapTime) >= RM.FReplaySnapshotIntervalSec) then
           RM.CaptureReplaySnapshotNow(False);
@@ -1461,6 +1521,11 @@ var
 begin
   {$IFDEF FPC}{$IFNDEF LINUX}
   EnsureLiveOverlayInitialized(Self);
+  if LiveModIsReloadRequested then
+  begin
+    LiveModExecuteDeferredReload(Self);
+    Exit;
+  end;
   ApplyLivePortSettingsForProject(Self);
   HandleReplayProgressForProject(Self, Sender);
   UpdateLiveOverlayFromProject(Self);
@@ -1733,6 +1798,7 @@ begin
   begin
     DisableProgressThreads;
     FMap.FWorld.PathDataThreadSuspend;
+    ResetLoadingProgressPump;
     RenderTree.FProgressBar.ClearParts;
     RenderTree.FProgressBar.AddPart(100);
     RenderTree.FProgressBar.LoadFromFile(
@@ -2096,7 +2162,29 @@ var
   Samples: TOSWSoundSamples;
   Times: TProgressTimes;
   NewContext: TOSWContext;
+  {$IFDEF FPC}{$IFNDEF LINUX}
+  ProfFreq, TStart, TPhase0, TPhase1: Int64;
+  MsNewMapTopo, MsMapGen, MsStateMachines, MsTerrainSectors, MsModelsTex, MsSounds, MsTotal: Double;
+  KeepResident: Boolean;
+  ProfLine: AnsiString;
+  {$ENDIF}{$ENDIF}
 begin
+  {$IFDEF FPC}{$IFNDEF LINUX}
+  ProfFreq := 0;
+  TStart := 0;
+  TPhase0 := 0;
+  TPhase1 := 0;
+  Windows.QueryPerformanceFrequency(ProfFreq);
+  Windows.QueryPerformanceCounter(TStart);
+  MsNewMapTopo := gLastNewGameMapTopoMs;
+  gLastNewGameMapTopoMs := 0.0;
+  MsMapGen := 0.0;
+  MsStateMachines := 0.0;
+  MsTerrainSectors := 0.0;
+  MsModelsTex := 0.0;
+  MsSounds := 0.0;
+  KeepResident := {$IFDEF CPUX86_64}ShouldKeepAssetsResidentWin64{$ELSE}False{$ENDIF};
+  {$ENDIF}{$ENDIF}
   FRegenerateMapNeeded := False;
   WaitForPathDataThread;
   DisableProgressThreads;
@@ -2114,12 +2202,23 @@ begin
   FMap.FWorld.PathDataThreadSuspend;
   FPlayers.Clear;
   FMap.FWorld.PathDataThreadResume;
-  Races.RacesUnloadObjectCollection;
+  {$IFDEF CPUX86_64}{$IFDEF FPC}
+  if not KeepResident then
+  {$ENDIF}{$ENDIF}
+    Races.RacesUnloadObjectCollection;
   FMap.SetSeasonSet(Season);
   RenderTree.FTerrainBorders.SetEnabled(MapBorder);
   RenderTree.FTerrainBorders.SetVisible(MapBorder);
+  {$IFDEF FPC}{$IFNDEF LINUX}
+  Windows.QueryPerformanceCounter(TPhase0);
+  {$ENDIF}{$ENDIF}
   FMap.NewMap(Width, Height, 0);
+  {$IFDEF FPC}{$IFNDEF LINUX}
+  Windows.QueryPerformanceCounter(TPhase1);
+  MsNewMapTopo := MsNewMapTopo + QpcElapsedMs(TPhase0, TPhase1, ProfFreq);
+  {$ENDIF}{$ENDIF}
   TXEnvironment(FRenderer.Tree.Environment).Sky.PrepareSkyDomeBand;
+  ResetLoadingProgressPump;
   RenderTree.FProgressBar.ClearParts;
   RenderTree.FProgressBar.AddPart(65);
   RenderTree.FProgressBar.AddPart(25);
@@ -2153,16 +2252,26 @@ begin
   GetSpacePartition.ClearUniqList;
   GetSpacePartition.ResetUniqCounter;
   GetSpacePartition.DeleteChildren;
-  Resources.FButtonCollection.MaterialLibraryInterface.UnloadTex;
-  Resources.FSoundLibraryCollection.Unload;
   GetTerrain.FHeightField.DoReleaseSectors;
-  Resources.FTileBlockLibrary.UnloadLibMats;
-  Resources.FPFXMaterialLibrary.UnloadTex;
-  Resources.Decals.MaterialLibraryInterface.UnloadTex;
-  Resources.FMaterialLibraryInterfaceCollection.UnloadColTex;
-  Resources.FLODActorLibrary.Unload;
-  Resources.FLODActorLibrary.DestroyImposterHandles;
+  {$IFDEF CPUX86_64}{$IFDEF FPC}
+  if not KeepResident then
+  begin
+  {$ENDIF}{$ENDIF}
+    Resources.FButtonCollection.MaterialLibraryInterface.UnloadTex;
+    Resources.FSoundLibraryCollection.Unload;
+    Resources.FTileBlockLibrary.UnloadLibMats;
+    Resources.FPFXMaterialLibrary.UnloadTex;
+    Resources.Decals.MaterialLibraryInterface.UnloadTex;
+    Resources.FMaterialLibraryInterfaceCollection.UnloadColTex;
+    Resources.FLODActorLibrary.Unload;
+    Resources.FLODActorLibrary.DestroyImposterHandles;
+  {$IFDEF CPUX86_64}{$IFDEF FPC}
+  end;
+  {$ENDIF}{$ENDIF}
   if Assigned(NewContext) then NewContext.Deactivate;
+  {$IFDEF FPC}{$IFNDEF LINUX}
+  Windows.QueryPerformanceCounter(TPhase0);
+  {$ENDIF}{$ENDIF}
   MapGen.OnProgressMapGenPositionChange := DoMapGenProgressBarPositionChange;
   with MapGen.ClimaticZonesCollection do
   begin
@@ -2188,6 +2297,11 @@ begin
       TXPlayer(FPlayers.GetPlayerByName(PatternPlayerName)).SetPlayerRace(Races.GetRaceByName(PatternPlayerRace));
     end;
   FMap.WaterManager.SetCurrentWaterIndex(WaterIndex);
+  {$IFDEF FPC}{$IFNDEF LINUX}
+  Windows.QueryPerformanceCounter(TPhase1);
+  MsMapGen := QpcElapsedMs(TPhase0, TPhase1, ProfFreq);
+  Windows.QueryPerformanceCounter(TPhase0);
+  {$ENDIF}{$ENDIF}
   if (InfoFile <> '') and FileStreamExists(InfoFile) then
   begin
     Parser := TOSWParserEx.Create;
@@ -2220,6 +2334,10 @@ begin
   end;
   if PostState <> '' then FMap.StateMachine.ExecuteState(PostState);
   if GuiState <> '' then FMap.GetBaseControl.FStateMachine.ExecuteState(GuiState);
+  {$IFDEF FPC}{$IFNDEF LINUX}
+  Windows.QueryPerformanceCounter(TPhase1);
+  MsStateMachines := QpcElapsedMs(TPhase0, TPhase1, ProfFreq);
+  {$ENDIF}{$ENDIF}
   NewContext := nil;
   if Assigned(GetScene.CurrentBuffer) then
   begin
@@ -2248,7 +2366,14 @@ begin
     RCI.States := GetScene.CurrentBuffer.States;
     RCI.ProxySubObject := False;
     RCI.IgnoreMaterials := True;
+    {$IFDEF FPC}{$IFNDEF LINUX}
+    Windows.QueryPerformanceCounter(TPhase0);
+    {$ENDIF}{$ENDIF}
     GetTerrain.FHeightField.DoInitializeSectors;
+    {$IFDEF XPROJECT_FPC_WIN}
+    GetTerrain.FHeightField.BuildAllSectorsParallel;
+    PumpLoadingProgressUI(Self, 2, 100);
+    {$ELSE}
     Count := GetTerrain.FHeightField.SectorColumns * GetTerrain.FHeightField.SectorRows;
     Loaded := 0;
     for Index := GetTerrain.FHeightField.SectorColumns - 1 downto 0 do
@@ -2256,15 +2381,16 @@ begin
       begin
         GetTerrain.FHeightField.BuildSector(Index, Row);
         Loaded := Loaded + 1;
-        if RenderTree.FProgressBar.UpdateProgress(2, Round(Loaded / Count * 100)) and
-          Assigned(RenderTree.Scene.CurrentBuffer) then
-        begin
-          FViewer.Invalidate;
-          ProcessMessages;
-        end;
+        if Count > 0 then
+          PumpLoadingProgressUI(Self, 2, Round(Loaded / Count * 100));
       end;
+    {$ENDIF}
     if TXTerrainBorders(GetTerrain.Borders).Enabled and TXTerrainBorders(GetTerrain.Borders).FVisible then
       TXTerrainBorders(GetTerrain.Borders).DoRenderPrepare(RCI);
+    {$IFDEF FPC}{$IFNDEF LINUX}
+    Windows.QueryPerformanceCounter(TPhase1);
+    MsTerrainSectors := QpcElapsedMs(TPhase0, TPhase1, ProfFreq);
+    {$ENDIF}{$ENDIF}
   end;
   try
     RenderTree.Scene.BeginLock;
@@ -2276,6 +2402,9 @@ begin
   end;
   if Assigned(GetScene.CurrentBuffer) then
   begin
+    {$IFDEF FPC}{$IFNDEF LINUX}
+    Windows.QueryPerformanceCounter(TPhase0);
+    {$ENDIF}{$ENDIF}
     try
       Count := Resources.FMaterialLibraryInterfaceCollection.Count;
       for Index := 0 to Resources.FLODActorLibrary.Count - 1 do
@@ -2290,12 +2419,8 @@ begin
         begin
           TXLODActor(Resources.FLODActorLibrary.GetLibItems(Index).FActor).DoFullRenderPrepare(RCI);
           Loaded := Loaded + 1;
-          if RenderTree.FProgressBar.UpdateProgress(1, Round(Loaded / Count * 100)) and
-            Assigned(RenderTree.Scene.CurrentBuffer) then
-          begin
-            FViewer.Invalidate;
-            ProcessMessages;
-          end;
+          if Count > 0 then
+            PumpLoadingProgressUI(Self, 1, Round(Loaded / Count * 100));
         end;
       Resources.Decals.MaterialLibraryInterface.LoadRequestedTex;
       Resources.FPFXMaterialLibrary.LoadRequestedTex;
@@ -2303,27 +2428,20 @@ begin
       begin
         Loaded := Loaded + 1;
         Resources.FMaterialLibraryInterfaceCollection.GetItems(Index).FMaterialLibrary.LoadRequestedTex;
-        if RenderTree.FProgressBar.UpdateProgress(1, Round(Loaded / Count * 100)) and
-          Assigned(RenderTree.Scene.CurrentBuffer) then
-        begin
-          FViewer.Invalidate;
-          ProcessMessages;
-        end;
+        if Count > 0 then
+          PumpLoadingProgressUI(Self, 1, Round(Loaded / Count * 100));
       end;
       if GetEnvironment.GetLensFlareTextured then GetEnvironment.TexturedFlare.PrepareTextures;
       GetEnvironment.MoonFlare.PrepareTextures;
-      if RenderTree.FProgressBar.UpdateProgress(1, 100) and Assigned(RenderTree.Scene.CurrentBuffer) then
-      begin
-        FViewer.Invalidate;
-        ProcessMessages;
-      end;
+      PumpLoadingProgressUI(Self, 1, 100);
     finally
     end;
-    if RenderTree.FProgressBar.UpdateProgress(2, 100) and Assigned(RenderTree.Scene.CurrentBuffer) then
-    begin
-      FViewer.Invalidate;
-      ProcessMessages;
-    end;
+    PumpLoadingProgressUI(Self, 2, 100);
+    {$IFDEF FPC}{$IFNDEF LINUX}
+    Windows.QueryPerformanceCounter(TPhase1);
+    MsModelsTex := QpcElapsedMs(TPhase0, TPhase1, ProfFreq);
+    Windows.QueryPerformanceCounter(TPhase0);
+    {$ENDIF}{$ENDIF}
     Count := 0;
     for Index := Resources.FSoundLibraryCollection.Count - 1 downto 0 do
     begin
@@ -2337,24 +2455,28 @@ begin
       Samples := Resources.FSoundLibraryCollection.GetItems(Index).FSoundLibrary.FSamples;
       for Row := Samples.Count - 1 downto 0 do
       begin
-        Samples.GetItems(Row).SetLoaded(Samples.GetItems(Row).FRequested);
+        {$IFDEF CPUX86_64}{$IFDEF FPC}
+        if KeepResident then
+        begin
+          if Samples.GetItems(Row).FRequested then
+            Samples.GetItems(Row).SetLoaded(True);
+        end
+        else
+        {$ENDIF}{$ENDIF}
+          Samples.GetItems(Row).SetLoaded(Samples.GetItems(Row).FRequested);
         if Samples.GetItems(Row).FRequested then
         begin
           Loaded := Loaded + 1;
-          if RenderTree.FProgressBar.UpdateProgress(3, Round(Loaded / Count * 100)) and
-            Assigned(RenderTree.Scene.CurrentBuffer) then
-          begin
-            FViewer.Invalidate;
-            ProcessMessages;
-          end;
+          if Count > 0 then
+            PumpLoadingProgressUI(Self, 3, Round(Loaded / Count * 100));
         end;
       end;
     end;
-    if RenderTree.FProgressBar.UpdateProgress(3, 100) and Assigned(RenderTree.Scene.CurrentBuffer) then
-    begin
-      FViewer.Invalidate;
-      ProcessMessages;
-    end;
+    PumpLoadingProgressUI(Self, 3, 100);
+    {$IFDEF FPC}{$IFNDEF LINUX}
+    Windows.QueryPerformanceCounter(TPhase1);
+    MsSounds := QpcElapsedMs(TPhase0, TPhase1, ProfFreq);
+    {$ENDIF}{$ENDIF}
   end;
   if Assigned(NewContext) then NewContext.Deactivate;
   if not Assigned(GetScene.CurrentBuffer) then RenderTree.FMiniMap.RenderToMiniMap
@@ -2381,6 +2503,14 @@ begin
   RenderTree.FProgressBar.EndProgress;
   LoadGameMapFinish;
   UpdateProgressThreads;
+  {$IFDEF FPC}{$IFNDEF LINUX}
+  Windows.QueryPerformanceCounter(TPhase1);
+  MsTotal := QpcElapsedMs(TStart, TPhase1, ProfFreq);
+  ProfLine := Format(
+    '[MatchLoad] Total=%.1fms | NewMap+Topo=%.1fms | MapGen=%.1fms | StateMachines=%.1fms | TerrainSectors=%.1fms | Models+Tex=%.1fms | Sounds=%.1fms | Resident=%d',
+    [MsTotal, MsNewMapTopo, MsMapGen, MsStateMachines, MsTerrainSectors, MsModelsTex, MsSounds, Ord(KeepResident)]);
+  Windows.OutputDebugStringA(PAnsiChar(ProfLine));
+  {$ENDIF}{$ENDIF}
 end;
 { @end $7130A0 }
 
@@ -2397,6 +2527,7 @@ begin
   begin
     DisableProgressThreads;
     FMap.FWorld.PathDataThreadSuspend;
+    ResetLoadingProgressPump;
     RenderTree.FProgressBar.ClearParts;
     RenderTree.FProgressBar.AddPart(65);
     RenderTree.FProgressBar.AddPart(25);
@@ -2563,6 +2694,7 @@ var
   HasSnapMeta: Boolean;
   SnapUniqCount, SnapUniqNullIdx, SnapUniqCounter, HasDtm: Integer;
   SnapUseUniqNull: Boolean;
+  KeepResident: Boolean;
   {$ENDIF}{$ENDIF}
 begin
   Result := False;
@@ -2575,6 +2707,7 @@ begin
   SnapUniqNullIdx := 0;
   SnapUniqCounter := 0;
   SnapUseUniqNull := False;
+  KeepResident := {$IFDEF CPUX86_64}ShouldKeepAssetsResidentWin64{$ELSE}False{$ENDIF};
   {$ENDIF}{$ENDIF}
   if Stream <> nil then
   begin
@@ -2628,15 +2761,22 @@ begin
         TXDecalManager(GetDecalManager).Clear;
         FMap.FWaterFields.Reset;
         GetSpacePartition.DeleteChildren;
-        Resources.FButtonCollection.MaterialLibraryInterface.UnloadTex;
-        Resources.FSoundLibraryCollection.Unload;
         GetTerrain.FHeightField.DoReleaseSectors;
-        Resources.FTileBlockLibrary.UnloadLibMats;
-        Resources.FPFXMaterialLibrary.UnloadTex;
-        Resources.Decals.MaterialLibraryInterface.UnloadTex;
-        Resources.FMaterialLibraryInterfaceCollection.UnloadColTex;
-        Resources.FLODActorLibrary.Unload;
-        Resources.FLODActorLibrary.DestroyImposterHandles;
+        {$IFDEF CPUX86_64}{$IFDEF FPC}
+        if not KeepResident then
+        begin
+        {$ENDIF}{$ENDIF}
+          Resources.FButtonCollection.MaterialLibraryInterface.UnloadTex;
+          Resources.FSoundLibraryCollection.Unload;
+          Resources.FTileBlockLibrary.UnloadLibMats;
+          Resources.FPFXMaterialLibrary.UnloadTex;
+          Resources.Decals.MaterialLibraryInterface.UnloadTex;
+          Resources.FMaterialLibraryInterfaceCollection.UnloadColTex;
+          Resources.FLODActorLibrary.Unload;
+          Resources.FLODActorLibrary.DestroyImposterHandles;
+        {$IFDEF CPUX86_64}{$IFDEF FPC}
+        end;
+        {$ENDIF}{$ENDIF}
         if Assigned(NewContext) then NewContext.Deactivate;
       end;
       if IsStrStream(Stream, 'GameMapSnapShotBegin', True) then
@@ -2876,6 +3016,10 @@ begin
       if not PreserveTerrain and Assigned(GetScene.CurrentBuffer) and GL_ARB_multitexture then
       begin
         GetTerrain.FHeightField.DoInitializeSectors;
+        {$IFDEF XPROJECT_FPC_WIN}
+        GetTerrain.FHeightField.BuildAllSectorsParallel;
+        PumpLoadingProgressUI(Self, 2, 100);
+        {$ELSE}
         Count := GetTerrain.FHeightField.SectorColumns * GetTerrain.FHeightField.SectorRows;
         Loaded := 0;
         for Index := GetTerrain.FHeightField.SectorColumns - 1 downto 0 do
@@ -2883,13 +3027,10 @@ begin
           begin
             GetTerrain.FHeightField.BuildSector(Index, Last);
             Loaded := Loaded + 1;
-            if RenderTree.FProgressBar.UpdateProgress(2, Round(Loaded / Count * 100)) and
-              Assigned(RenderTree.Scene.CurrentBuffer) then
-            begin
-              FViewer.Invalidate;
-              ProcessMessages;
-            end;
+            if Count > 0 then
+              PumpLoadingProgressUI(Self, 2, Round(Loaded / Count * 100));
           end;
+        {$ENDIF}
         if TXTerrainBorders(GetTerrain.Borders).Enabled and TXTerrainBorders(GetTerrain.Borders).FVisible then
           TXTerrainBorders(GetTerrain.Borders).DoRenderPrepare(RCI);
       end;
@@ -2933,12 +3074,8 @@ begin
             begin
               TXLODActor(Resources.FLODActorLibrary.GetLibItems(Index).FActor).DoFullRenderPrepare(RCI);
               Loaded := Loaded + 1;
-              if RenderTree.FProgressBar.UpdateProgress(1, Round(Loaded / Count * 100)) and
-                Assigned(RenderTree.Scene.CurrentBuffer) then
-              begin
-                FViewer.Invalidate;
-                ProcessMessages;
-              end;
+              if Count > 0 then
+                PumpLoadingProgressUI(Self, 1, Round(Loaded / Count * 100));
             end;
           Resources.Decals.MaterialLibraryInterface.LoadRequestedTex;
           Resources.FPFXMaterialLibrary.LoadRequestedTex;
@@ -2946,27 +3083,15 @@ begin
           begin
             Loaded := Loaded + 1;
             Resources.FMaterialLibraryInterfaceCollection.GetItems(Index).FMaterialLibrary.LoadRequestedTex;
-            if RenderTree.FProgressBar.UpdateProgress(1, Round(Loaded / Count * 100)) and
-              Assigned(RenderTree.Scene.CurrentBuffer) then
-            begin
-              FViewer.Invalidate;
-              ProcessMessages;
-            end;
+            if Count > 0 then
+              PumpLoadingProgressUI(Self, 1, Round(Loaded / Count * 100));
           end;
           if GetEnvironment.GetLensFlareTextured then GetEnvironment.TexturedFlare.PrepareTextures;
           GetEnvironment.MoonFlare.PrepareTextures;
-          if RenderTree.FProgressBar.UpdateProgress(1, 100) and Assigned(RenderTree.Scene.CurrentBuffer) then
-          begin
-            FViewer.Invalidate;
-            ProcessMessages;
-          end;
+          PumpLoadingProgressUI(Self, 1, 100);
         finally
         end;
-        if RenderTree.FProgressBar.UpdateProgress(2, 100) and Assigned(RenderTree.Scene.CurrentBuffer) then
-        begin
-          FViewer.Invalidate;
-          ProcessMessages;
-        end;
+        PumpLoadingProgressUI(Self, 2, 100);
         Count := 0;
         for Index := Resources.FSoundLibraryCollection.Count - 1 downto 0 do
         begin
@@ -2980,24 +3105,24 @@ begin
           Samples := Resources.FSoundLibraryCollection.GetItems(Index).FSoundLibrary.FSamples;
           for Last := Samples.Count - 1 downto 0 do
           begin
-            Samples.GetItems(Last).SetLoaded(Samples.GetItems(Last).FRequested);
+            {$IFDEF CPUX86_64}{$IFDEF FPC}
+            if KeepResident then
+            begin
+              if Samples.GetItems(Last).FRequested then
+                Samples.GetItems(Last).SetLoaded(True);
+            end
+            else
+            {$ENDIF}{$ENDIF}
+              Samples.GetItems(Last).SetLoaded(Samples.GetItems(Last).FRequested);
             if Samples.GetItems(Last).FRequested then
             begin
               Loaded := Loaded + 1;
-              if RenderTree.FProgressBar.UpdateProgress(3, Round(Loaded / Count * 100)) and
-                Assigned(RenderTree.Scene.CurrentBuffer) then
-              begin
-                FViewer.Invalidate;
-                ProcessMessages;
-              end;
+              if Count > 0 then
+                PumpLoadingProgressUI(Self, 3, Round(Loaded / Count * 100));
             end;
           end;
         end;
-        if RenderTree.FProgressBar.UpdateProgress(3, 100) and Assigned(RenderTree.Scene.CurrentBuffer) then
-        begin
-          FViewer.Invalidate;
-          ProcessMessages;
-        end;
+        PumpLoadingProgressUI(Self, 3, 100);
       end;
       if Assigned(NewContext) then NewContext.Deactivate;
     end;
@@ -3097,6 +3222,9 @@ end;
 procedure TXProject.NewGameMap(Width, Height: Integer; Surface: Byte; Season: Integer);
 var
   SavedMode: TXProjectMode;
+  {$IFDEF FPC}{$IFNDEF LINUX}
+  TopoFreq, TopoT0, TopoT1: Int64;
+  {$ENDIF}{$ENDIF}
 begin
   DisableProgressThreads;
   SavedMode := FProjectMode;
@@ -3115,14 +3243,28 @@ begin
   GetSpacePartition.ClearUniqList;
   GetSpacePartition.ResetUniqCounter;
   GetSpacePartition.DeleteChildren;
-  Races.RacesUnloadObjectCollection;
+  {$IFDEF CPUX86_64}{$IFDEF FPC}
+  if not ShouldKeepAssetsResidentWin64 then
+  {$ENDIF}{$ENDIF}
+    Races.RacesUnloadObjectCollection;
   if TXSeasonType(Season) <> FMap.FSeasonSet.DefaultIndex then
   begin
     FMap.FSeasonSet.SetDefaultIndex(TXSeasonType(Season));
     FMap.SetSeasonSet(FMap.FSeasonSet);
   end;
+  {$IFDEF FPC}{$IFNDEF LINUX}
+  TopoFreq := 0;
+  TopoT0 := 0;
+  TopoT1 := 0;
+  Windows.QueryPerformanceFrequency(TopoFreq);
+  Windows.QueryPerformanceCounter(TopoT0);
+  {$ENDIF}{$ENDIF}
   FMap.NewMap(Width, Height, Surface);
   if FMap.FWorld.FTopology <> nil then FMap.FWorld.FTopology.BuildTopology;
+  {$IFDEF FPC}{$IFNDEF LINUX}
+  Windows.QueryPerformanceCounter(TopoT1);
+  gLastNewGameMapTopoMs := QpcElapsedMs(TopoT0, TopoT1, TopoFreq);
+  {$ENDIF}{$ENDIF}
   FMapScriptName := '';
   FMapScriptState := '';
   FLoadMapNeeded := False;
@@ -3414,6 +3556,13 @@ end;
 procedure TXProject.MouseWheelUp(Sender: TObject; Shift: TShiftState; MousePos: TPoint; var Handled: Boolean);
 begin
   try
+    {$IFDEF FPC}{$IFNDEF LINUX}
+    if IsNativeSettingsVisible and HandleNativeSettingsMouseWheel(120) then
+    begin
+      Handled := True;
+      Exit;
+    end;
+    {$ENDIF}{$ENDIF}
     UpdateMouseRay(FMouseX, FMouseY);
     if FProjectMode = pmEdit then
       FEditManager.MouseWheelUp(Sender, Shift, MousePos, Handled)
@@ -3435,6 +3584,13 @@ end;
 procedure TXProject.MouseWheelDown(Sender: TObject; Shift: TShiftState; MousePos: TPoint; var Handled: Boolean);
 begin
   try
+    {$IFDEF FPC}{$IFNDEF LINUX}
+    if IsNativeSettingsVisible and HandleNativeSettingsMouseWheel(-120) then
+    begin
+      Handled := True;
+      Exit;
+    end;
+    {$ENDIF}{$ENDIF}
     UpdateMouseRay(FMouseX, FMouseY);
     if FProjectMode = pmEdit then
       FEditManager.MouseWheelDown(Sender, Shift, MousePos, Handled)
@@ -3456,6 +3612,13 @@ end;
 procedure TXProject.MouseWheel(Sender: TObject; Shift: TShiftState; WheelDelta: Integer; MousePos: TPoint; var Handled: Boolean);
 begin
   try
+    {$IFDEF FPC}{$IFNDEF LINUX}
+    if IsNativeSettingsVisible and HandleNativeSettingsMouseWheel(WheelDelta) then
+    begin
+      Handled := True;
+      Exit;
+    end;
+    {$ENDIF}{$ENDIF}
     UpdateMouseRay(FMouseX, FMouseY);
     if FProjectMode = pmEdit then
       FEditManager.MouseWheel(Sender, Shift, WheelDelta, MousePos, Handled)
@@ -3491,7 +3654,23 @@ begin
       Key := 0;
       Exit;
     end;
-    if (Key = OVERLAY_VK_F9) or (Key = OVERLAY_VK_F11) then
+    if Key = OVERLAY_VK_F11 then
+    begin
+      if Overlay.HandleKeyDown(Key, HasCtrl, HasShift) then
+      begin
+        SavePortSettings;
+        Key := 0;
+        Exit;
+      end
+      else if BuiltinModIsEnabled(bmFpsHud) and (GetPortSettings <> nil) then
+      begin
+        GetPortSettings^.ShowFrameTimeBreakdown := not GetPortSettings^.ShowFrameTimeBreakdown;
+        SavePortSettings;
+        Key := 0;
+        Exit;
+      end;
+    end
+    else if Key = OVERLAY_VK_F9 then
     begin
       if Overlay.HandleKeyDown(Key, HasCtrl, HasShift) then
       begin
@@ -3499,7 +3678,7 @@ begin
         Exit;
       end;
     end
-    else if (FRecordManager <> nil) and FRecordManager.IsReplayActive then
+    else if BuiltinModIsEnabled(bmReplayScrubber) and (FRecordManager <> nil) and FRecordManager.IsReplayActive then
     begin
       if Key = $DB then { '[' speed down }
       begin
@@ -3649,12 +3828,7 @@ procedure TXProject.DoFileStreamPositionChange(Sender: TObject);
 begin
   with TOSWProgressStream(Sender) do
     if GetPositionPercent > RenderTree.FProgressBar.FPercent then
-      if RenderTree.FProgressBar.UpdateProgress(0, GetPositionPercent) then
-        if Assigned(RenderTree.Scene.CurrentBuffer) then
-        begin
-          FViewer.Invalidate;
-          ProcessMessages;
-        end;
+      PumpLoadingProgressUI(Self, 0, GetPositionPercent);
 end;
 { @end $7174C4 }
 
@@ -3663,12 +3837,7 @@ procedure TXProject.DoMapGenProgressBarPositionChange(Sender: TObject);
 begin
   with TXMapGenerator(Sender) do
     if ProgressPercent > RenderTree.FProgressBar.FPercent then
-      if RenderTree.FProgressBar.UpdateProgress(0, ProgressPercent) then
-        if Assigned(RenderTree.Scene.CurrentBuffer) then
-        begin
-          FViewer.Invalidate;
-          ProcessMessages;
-        end;
+      PumpLoadingProgressUI(Self, 0, ProgressPercent);
 end;
 { @end $717534 }
 

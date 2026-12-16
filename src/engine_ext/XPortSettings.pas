@@ -38,9 +38,10 @@ uses
   Windows, SysUtils, Classes, IniFiles;
 
 const
-  cPortSettingsIniFile     = 'cossacks64.ini';
-  cPortSettingsSection     = 'Win64Port';
-  cPortSettingsFastBootSec = 'FastBoot';
+  cPortSettingsIniFile        = 'cossacks64.ini';
+  cPortSettingsSection        = 'Win64Port';
+  cPortSettingsFastBootSec    = 'FastBoot';
+  cPortSettingsBuiltinModsSec = 'BuiltinMods';
 
   cVSyncOff      = 0;
   cVSyncOn       = 1;
@@ -80,10 +81,27 @@ type
     ReplayMaxSnapshots: Integer;         { 16, 32, 48, 64, 120; default 48 }
     ShowReplayHud: Boolean;              { default True }
     ReplayOverlayCollapsed: Boolean;     { default False }
+    KeepAssetsResidentWin64: Boolean;    { default True; keeps assets resident in Win64 RAM/VRAM across matches }
+    ShadowUpdateInterval: Integer;       { 1 or 2; default 1 (2 updates shadow map every 2nd frame) }
+    ShowFrameTimeBreakdown: Boolean;     { default False; toggled via F11 or settings }
+    ModReplayScrubber: Boolean;          { default True }
+    ModFpsHud: Boolean;                  { default True }
+    ModExtendedZoom: Boolean;            { default True }
+  end;
+
+  TFrameStageTimings = record
+    CullMs: Single;
+    ShadowMs: Single;
+    MainMs: Single;
+    TerrainMs: Single;
+    PostMs: Single;
+    GuiMs: Single;
+    TotalMs: Single;
   end;
 
 var
   gPortSettings: TPortSettings;
+  gFrameStageTimings: TFrameStageTimings;
 
 function DefaultPortSettings: TPortSettings;
 procedure NormalizePortSettings(var S: TPortSettings);
@@ -147,6 +165,12 @@ begin
   Result.ReplayMaxSnapshots := 48;
   Result.ShowReplayHud := True;
   Result.ReplayOverlayCollapsed := False;
+  Result.KeepAssetsResidentWin64 := True;
+  Result.ShadowUpdateInterval := 1;
+  Result.ShowFrameTimeBreakdown := False;
+  Result.ModReplayScrubber := True;
+  Result.ModFpsHud := True;
+  Result.ModExtendedZoom := True;
 end;
 
 function ClampInt(Value, MinVal, MaxVal: Integer): Integer;
@@ -222,6 +246,14 @@ begin
     Result := 120;
 end;
 
+function NormalizeShadowUpdateInterval(Value: Integer): Integer;
+begin
+  if Value >= 2 then
+    Result := 2
+  else
+    Result := 1;
+end;
+
 procedure NormalizePortSettings(var S: TPortSettings);
 begin
   S.FpsOverlayMode := ClampInt(S.FpsOverlayMode, cFpsOverlayOff, cFpsOverlayDetailed);
@@ -235,6 +267,7 @@ begin
   S.ReplaySnapshotIntervalSec := NormalizeReplayInterval(S.ReplaySnapshotIntervalSec);
   S.ReplaySnapshotMinRealSec := ClampInt(S.ReplaySnapshotMinRealSec, 5, 300);
   S.ReplayMaxSnapshots := NormalizeReplayMaxSnapshots(S.ReplayMaxSnapshots);
+  S.ShadowUpdateInterval := NormalizeShadowUpdateInterval(S.ShadowUpdateInterval);
 end;
 
 procedure SetFpsOverlayMode(var S: TPortSettings; Mode: Integer);
@@ -471,6 +504,34 @@ begin
       gPortSettings.ReplayOverlayCollapsed := ReadIniBoolFlexible(Ini, cPortSettingsSection,
         'ReplayOverlayCollapsed', gPortSettings.ReplayOverlayCollapsed);
 
+      gPortSettings.KeepAssetsResidentWin64 := ReadIniBoolFlexible(Ini, cPortSettingsSection,
+        'KeepAssetsResidentWin64', gPortSettings.KeepAssetsResidentWin64);
+      gPortSettings.ShadowUpdateInterval := Ini.ReadInteger(cPortSettingsSection,
+        'ShadowUpdateInterval', gPortSettings.ShadowUpdateInterval);
+      gPortSettings.ShowFrameTimeBreakdown := ReadIniBoolFlexible(Ini, cPortSettingsSection,
+        'ShowFrameTimeBreakdown', gPortSettings.ShowFrameTimeBreakdown);
+
+      if Ini.ValueExists(cPortSettingsBuiltinModsSec, 'ModReplayScrubber') then
+        gPortSettings.ModReplayScrubber := ReadIniBoolFlexible(Ini, cPortSettingsBuiltinModsSec,
+          'ModReplayScrubber', gPortSettings.ModReplayScrubber)
+      else
+        gPortSettings.ModReplayScrubber := ReadIniBoolFlexible(Ini, cPortSettingsSection,
+          'ModReplayScrubber', gPortSettings.ModReplayScrubber);
+
+      if Ini.ValueExists(cPortSettingsBuiltinModsSec, 'ModFpsHud') then
+        gPortSettings.ModFpsHud := ReadIniBoolFlexible(Ini, cPortSettingsBuiltinModsSec,
+          'ModFpsHud', gPortSettings.ModFpsHud)
+      else
+        gPortSettings.ModFpsHud := ReadIniBoolFlexible(Ini, cPortSettingsSection,
+          'ModFpsHud', gPortSettings.ModFpsHud);
+
+      if Ini.ValueExists(cPortSettingsBuiltinModsSec, 'ModExtendedZoom') then
+        gPortSettings.ModExtendedZoom := ReadIniBoolFlexible(Ini, cPortSettingsBuiltinModsSec,
+          'ModExtendedZoom', gPortSettings.ModExtendedZoom)
+      else
+        gPortSettings.ModExtendedZoom := ReadIniBoolFlexible(Ini, cPortSettingsSection,
+          'ModExtendedZoom', gPortSettings.ModExtendedZoom);
+
       NormalizePortSettings(gPortSettings);
       RecordAudioBaseline(gPortSettings);
       RecordFpsOverlayBaseline(gPortSettings);
@@ -613,6 +674,15 @@ begin
       Ini.WriteInteger(cPortSettingsSection, 'ReplayMaxSnapshots', gPortSettings.ReplayMaxSnapshots);
       Ini.WriteBool(cPortSettingsSection, 'ShowReplayHud', gPortSettings.ShowReplayHud);
       Ini.WriteBool(cPortSettingsSection, 'ReplayOverlayCollapsed', gPortSettings.ReplayOverlayCollapsed);
+
+      Ini.WriteBool(cPortSettingsSection, 'KeepAssetsResidentWin64', gPortSettings.KeepAssetsResidentWin64);
+      Ini.WriteInteger(cPortSettingsSection, 'ShadowUpdateInterval', gPortSettings.ShadowUpdateInterval);
+      Ini.WriteBool(cPortSettingsSection, 'ShowFrameTimeBreakdown', gPortSettings.ShowFrameTimeBreakdown);
+
+      { Persist built-in engine mod toggles under [BuiltinMods] }
+      Ini.WriteBool(cPortSettingsBuiltinModsSec, 'ModReplayScrubber', gPortSettings.ModReplayScrubber);
+      Ini.WriteBool(cPortSettingsBuiltinModsSec, 'ModFpsHud', gPortSettings.ModFpsHud);
+      Ini.WriteBool(cPortSettingsBuiltinModsSec, 'ModExtendedZoom', gPortSettings.ModExtendedZoom);
 
       { Keep [FastBoot] SkipHelloScreen synchronized with FastBoot }
       Ini.WriteBool(cPortSettingsFastBootSec, 'SkipHelloScreen', gPortSettings.FastBoot);
@@ -793,7 +863,10 @@ begin
        (not S.ExtendedCameraZoom) or (Abs(S.CameraZoomSpeed - 1.2) > 0.01) or
        (not S.ReplayScrubberEnabled) or (not S.ReplayAutoSnapshots) or
        (S.ReplaySnapshotIntervalSec <> 30) or (S.ReplaySnapshotMinRealSec <> 25) or
-       (S.ReplayMaxSnapshots <> 48) or (not S.ShowReplayHud) or S.ReplayOverlayCollapsed then
+       (S.ReplayMaxSnapshots <> 48) or (not S.ShowReplayHud) or S.ReplayOverlayCollapsed or
+       (not S.KeepAssetsResidentWin64) or (S.ShadowUpdateInterval <> 1) or
+       S.ShowFrameTimeBreakdown or (not S.ModReplayScrubber) or
+       (not S.ModFpsHud) or (not S.ModExtendedZoom) then
       Exit;
 
     { 2. Verify cycling helpers }
@@ -832,11 +905,16 @@ begin
     S.RefreshRateHz := -50;
     S.ReplaySnapshotIntervalSec := 500;
     S.ReplaySnapshotMinRealSec := 1;
+    S.ShadowUpdateInterval := 9;
     NormalizePortSettings(S);
     if (Abs(S.CameraZoomSpeed - 3.0) > 0.01) or (S.VSyncMode <> 2) or (S.AudioMaxVoices <> 128) or
        (S.FpsOverlayMode <> 2) or (not S.ShowFpsOverlay) or (S.FpsOverlayCorner <> 0) or
        (S.RefreshRateHz <> 0) or (S.ReplaySnapshotIntervalSec <> 300) or
-       (S.ReplaySnapshotMinRealSec <> 5) then
+       (S.ReplaySnapshotMinRealSec <> 5) or (S.ShadowUpdateInterval <> 2) then
+      Exit;
+    S.ShadowUpdateInterval := 0;
+    NormalizePortSettings(S);
+    if S.ShadowUpdateInterval <> 1 then
       Exit;
 
     { 4. Verify polyglot INI round-trip + section preservation + alsoft.ini regeneration }
@@ -896,11 +974,17 @@ begin
     gPortSettings.ReplayMaxSnapshots := 64;
     gPortSettings.ShowReplayHud := False;
     gPortSettings.ReplayOverlayCollapsed := True;
+    gPortSettings.KeepAssetsResidentWin64 := False;
+    gPortSettings.ShadowUpdateInterval := 2;
+    gPortSettings.ShowFrameTimeBreakdown := True;
+    gPortSettings.ModReplayScrubber := False;
+    gPortSettings.ModFpsHud := False;
+    gPortSettings.ModExtendedZoom := False;
 
     if not SavePortSettings(IniFile) then
       Exit;
 
-    { Check preserved polyglot header, custom section, and [FastBoot] sync }
+    { Check preserved polyglot header, custom section, and [BuiltinMods]/[FastBoot] sync }
     SL := TStringList.Create;
     try
       SL.LoadFromFile(IniFile);
@@ -909,6 +993,7 @@ begin
          (Pos('GameSaveDirectoryPath = .', Content) = 0) or
          (Pos('[CustomUserSection]', Content) = 0) or
          (Pos('KeepMe=42', Content) = 0) or
+         (Pos('[BuiltinMods]', Content) = 0) or
          (Pos('section.end', Content) = 0) then
         Exit;
     finally
@@ -948,7 +1033,12 @@ begin
        (gPortSettings.ReplaySnapshotIntervalSec <> 45) or
        (gPortSettings.ReplaySnapshotMinRealSec <> 60) or
        (gPortSettings.ReplayMaxSnapshots <> 64) or gPortSettings.ShowReplayHud or
-       (not gPortSettings.ReplayOverlayCollapsed) then
+       (not gPortSettings.ReplayOverlayCollapsed) or
+       gPortSettings.KeepAssetsResidentWin64 or
+       (gPortSettings.ShadowUpdateInterval <> 2) or
+       (not gPortSettings.ShowFrameTimeBreakdown) or
+       gPortSettings.ModReplayScrubber or gPortSettings.ModFpsHud or
+       gPortSettings.ModExtendedZoom then
       Exit;
 
     Result := True;
@@ -973,6 +1063,7 @@ end;
 
 initialization
   gPortSettings := DefaultPortSettings;
+  FillChar(gFrameStageTimings, SizeOf(gFrameStageTimings), 0);
   gPortSettingsLoaded := False;
   gAudioBaselineValid := False;
   gFpsSyncBaselineValid := False;

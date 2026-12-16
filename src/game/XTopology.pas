@@ -522,8 +522,6 @@ end;
 
 { @routine $7DAD44 TXTopology_Create }
 constructor TXTopology.Create(World: TObject; NewWidth, NewHeight: Integer);
-var
-  Row, Column: Integer;
 begin
   FZoneSize := 15;
   FMaxZoneSize := 15;
@@ -537,14 +535,6 @@ begin
   FConnectionRadius := 0;
   FMaxBypassIndex := -1;
   SetSize(NewWidth, NewHeight);
-  for Row := 0 to FWidth - 1 do
-    for Column := 0 to FHeight - 1 do
-    begin
-      FZoneIndex[Row, Column] := -1;
-      FRoutingIndex[Row, Column] := -1;
-      FZonePairs[Row, Column].First := -1;
-      FZonePairs[Row, Column].Second := -1;
-    end;
   SetLength(FZones, 0);
   FPathGameObjects := TPersistentObjectList.Create;
   FPathGroups := TPersistentObjectList.Create;
@@ -766,7 +756,7 @@ end;
 { @routine $7DB364 TXTopology_SetSize }
 procedure TXTopology.SetSize(NewWidth, NewHeight: Integer);
 var
-  Row, Column: Integer;
+  Row: Integer;
 begin
   if NewWidth < 0 then NewWidth := 0;
   if NewHeight < 0 then NewHeight := 0;
@@ -775,13 +765,12 @@ begin
   SetLength(FZoneIndex, NewWidth, NewHeight);
   SetLength(FRoutingIndex, NewWidth, NewHeight);
   SetLength(FZonePairs, NewWidth, NewHeight);
-  for Row := 0 to FWidth - 1 do
-    for Column := 0 to FHeight - 1 do
+  if FHeight > 0 then
+    for Row := 0 to FWidth - 1 do
     begin
-      FZoneIndex[Row, Column] := -1;
-      FRoutingIndex[Row, Column] := -1;
-      FZonePairs[Row, Column].First := -1;
-      FZonePairs[Row, Column].Second := -1;
+      FillChar(FZoneIndex[Row][0], FHeight * SizeOf(Integer), $FF);
+      FillChar(FRoutingIndex[Row][0], FHeight * SizeOf(Integer), $FF);
+      FillChar(FZonePairs[Row][0], FHeight * SizeOf(TXBypassInfo), $FF);
     end;
 end;
 { @end $7DB364 }
@@ -1204,18 +1193,33 @@ end;
 { @routine $7DC66C TXTopology_UpdateZonesExtents }
 procedure TXTopology.UpdateZonesExtents(MinI, MinJ, MaxI, MaxJ: Integer);
 var
-  I, J, ZoneIndex: Integer;
+  I, J, ZoneIndex, HighZone, StartI, EndI, StartJ, EndJ: Integer;
+  Z: TXTopZone;
 begin
-  for I := MinI to MaxI do
-    for J := MinJ to MaxJ do
+  if (FWidth <= 0) or (FHeight <= 0) then Exit;
+  StartI := MinI;
+  if StartI < 0 then StartI := 0;
+  EndI := MaxI;
+  if EndI >= FWidth then EndI := FWidth - 1;
+  StartJ := MinJ;
+  if StartJ < 0 then StartJ := 0;
+  EndJ := MaxJ;
+  if EndJ >= FHeight then EndJ := FHeight - 1;
+  HighZone := High(FZones);
+  for I := StartI to EndI do
+    for J := StartJ to EndJ do
     begin
-      ZoneIndex := GetTopZonesMap(I, J);
-      if IsInRangeI(ZoneIndex, 0, High(FZones)) and Assigned(FZones[ZoneIndex]) then
+      ZoneIndex := FZoneIndex[I, J];
+      if (ZoneIndex >= 0) and (ZoneIndex <= HighZone) then
       begin
-        if FZones[ZoneIndex].FMinI > I then FZones[ZoneIndex].FMinI := I;
-        if FZones[ZoneIndex].FMaxI < I then FZones[ZoneIndex].FMaxI := I;
-        if J < FZones[ZoneIndex].FMinJ then FZones[ZoneIndex].FMinJ := J;
-        if J > FZones[ZoneIndex].FMaxJ then FZones[ZoneIndex].FMaxJ := J;
+        Z := FZones[ZoneIndex];
+        if Assigned(Z) then
+        begin
+          if Z.FMinI > I then Z.FMinI := I;
+          if Z.FMaxI < I then Z.FMaxI := I;
+          if J < Z.FMinJ then Z.FMinJ := J;
+          if J > Z.FMaxJ then Z.FMaxJ := J;
+        end;
       end;
     end;
 end;
@@ -1380,7 +1384,7 @@ end;
 { @routine $7DCBC0 TXTopology_BuildTopology }
 procedure TXTopology.BuildTopology;
 var
-  SavedPriority, I, J: Integer;
+  SavedPriority, I: Integer;
 begin
   if not Assigned(FWorld) or not Assigned(TXWorld(FWorld).FPriorityProbe) then
     Exit;
@@ -1392,13 +1396,12 @@ begin
   for I := High(FZones) downto 0 do
     FZones[I].Free;
   SetLength(FZones, 0);
-  for I := 0 to FWidth - 1 do
-    for J := 0 to FHeight - 1 do
+  if FHeight > 0 then
+    for I := 0 to FWidth - 1 do
     begin
-      SetTopZonesMap(I, J, -1);
-      SetTopDistMap(I, J, -1);
-      FZonePairs[I, J].First := -1;
-      FZonePairs[I, J].Second := -1;
+      FillChar(FZoneIndex[I][0], FHeight * SizeOf(Integer), $FF);
+      FillChar(FRoutingIndex[I][0], FHeight * SizeOf(Integer), $FF);
+      FillChar(FZonePairs[I][0], FHeight * SizeOf(TXBypassInfo), $FF);
     end;
   FMaxBypassIndex := -1;
   BuildMainZones(0, 0, FWidth - 1, FHeight - 1);
@@ -1422,6 +1425,9 @@ end;
 
 { @routine $7DCDF0 TXTopology_BuildMainZones }
 procedure TXTopology.BuildMainZones(MinI, MinJ, MaxI, MaxJ: Integer);
+const
+  cNbrDI: array[0..7] of Integer = (-1, 1, 0, 0, -1, -1, 1, 1);
+  cNbrDJ: array[0..7] of Integer = (0, 0, -1, 1, -1, 1, -1, 1);
 var
   Candidate, CandidateDistance, Wave: Integer;
   BlockCountI, BlockCountJ, CellI, CellJ, I, J: Integer;
@@ -1429,7 +1435,9 @@ var
   HalfI, HalfJ, SeedI, ReservedSeed, SeedJ: Integer;
   Zone: TXTopZone;
   X, Y: Single;
-  Changed: Boolean;
+  Changed, IsCleanFullGrid: Boolean;
+  CurWave, NextWave, CandList, TmpWave: array of Integer;
+  CurCount, NextCount, CandCount, K, D, NI, NJ, PackedIdx: Integer;
 
   // @nested $7DCD68 CheckIndices
   procedure CheckIndices(I, J: Integer); // @addr $7DCD68
@@ -1442,9 +1450,57 @@ var
     end;
   end;
 
+  procedure PushCurWave(Idx: Integer);
+  var
+    NewCap: Integer;
+  begin
+    if CurCount >= Length(CurWave) then
+    begin
+      NewCap := Length(CurWave) * 2;
+      if NewCap < 4096 then NewCap := 4096;
+      SetLength(CurWave, NewCap);
+    end;
+    CurWave[CurCount] := Idx;
+    Inc(CurCount);
+  end;
+
+  procedure PushNextWave(Idx: Integer);
+  var
+    NewCap: Integer;
+  begin
+    if NextCount >= Length(NextWave) then
+    begin
+      NewCap := Length(NextWave) * 2;
+      if NewCap < 4096 then NewCap := 4096;
+      SetLength(NextWave, NewCap);
+    end;
+    NextWave[NextCount] := Idx;
+    Inc(NextCount);
+  end;
+
+  procedure PushCand(Idx: Integer);
+  var
+    NewCap: Integer;
+  begin
+    if CandCount >= Length(CandList) then
+    begin
+      NewCap := Length(CandList) * 2;
+      if NewCap < 4096 then NewCap := 4096;
+      SetLength(CandList, NewCap);
+    end;
+    CandList[CandCount] := Idx;
+    Inc(CandCount);
+  end;
+
 begin
   if FZoneSize <= 0 then
     Exit;
+  CurWave := nil;
+  NextWave := nil;
+  CandList := nil;
+  IsCleanFullGrid := (Length(FZones) = 0) and (MinI = 0) and (MinJ = 0) and
+    (MaxI = FWidth - 1) and (MaxJ = FHeight - 1) and (FWidth > 0) and (FHeight > 0);
+  CurCount := 0;
   HalfI := FZoneSize div 2;
   HalfJ := FZoneSize div 2;
   BlockCountI := FWidth div FZoneSize;
@@ -1481,34 +1537,101 @@ begin
         Candidate := High(FZones);
         SetTopZonesMap(CellI, CellJ, Candidate);
         SetTopDistMap(CellI, CellJ, 0);
+        if IsCleanFullGrid then
+          PushCurWave(CellI * FHeight + CellJ);
       end;
     end;
-  Wave := 0;
-  repeat
-    Changed := False;
-    for I := MinI to MaxI do
-      for J := MinJ to MaxJ do
-        if (GetTopZonesMap(I, J) < 0) and not CheckCollision(I, J) then
+  if IsCleanFullGrid then
+  begin
+    { Deterministic multi-source frontier BFS: bit-identical to full-grid scan }
+    Wave := 0;
+    while (CurCount > 0) and (Wave <= FMaxZoneSize) do
+    begin
+      CandCount := 0;
+      for K := 0 to CurCount - 1 do
+      begin
+        PackedIdx := CurWave[K];
+        I := PackedIdx div FHeight;
+        J := PackedIdx mod FHeight;
+        for D := 0 to 7 do
         begin
-          Candidate := -1;
-          CandidateDistance := -1;
-          CheckIndices(I - 1, J);
-          CheckIndices(I + 1, J);
-          CheckIndices(I, J - 1);
-          CheckIndices(I, J + 1);
-          CheckIndices(I - 1, J - 1);
-          CheckIndices(I - 1, J + 1);
-          CheckIndices(I + 1, J - 1);
-          CheckIndices(I + 1, J + 1);
-          if Candidate >= 0 then
+          NI := I + cNbrDI[D];
+          NJ := J + cNbrDJ[D];
+          if (NI >= 0) and (NI < FWidth) and (NJ >= 0) and (NJ < FHeight) and
+             (FZoneIndex[NI, NJ] = -1) then
           begin
-            SetTopZonesMap(I, J, Candidate);
-            SetTopDistMap(I, J, CandidateDistance);
-            Changed := True;
+            if not CheckCollision(NI, NJ) then
+            begin
+              FZoneIndex[NI, NJ] := -2;
+              PushCand(NI * FHeight + NJ);
+            end;
           end;
         end;
-    Wave := Wave + 1;
-  until not Changed or (Wave > FMaxZoneSize);
+      end;
+      if CandCount = 0 then Break;
+      NextCount := 0;
+      for K := 0 to CandCount - 1 do
+      begin
+        PackedIdx := CandList[K];
+        I := PackedIdx div FHeight;
+        J := PackedIdx mod FHeight;
+        Candidate := -1;
+        for D := 0 to 7 do
+        begin
+          NI := I + cNbrDI[D];
+          NJ := J + cNbrDJ[D];
+          if (NI >= 0) and (NI < FWidth) and (NJ >= 0) and (NJ < FHeight) and
+             (FZoneIndex[NI, NJ] >= 0) and (FRoutingIndex[NI, NJ] = Wave) then
+          begin
+            Candidate := FZoneIndex[NI, NJ];
+            Break;
+          end;
+        end;
+        if Candidate >= 0 then
+        begin
+          FZoneIndex[I, J] := Candidate;
+          FRoutingIndex[I, J] := Wave + 1;
+          PushNextWave(PackedIdx);
+        end
+        else
+          FZoneIndex[I, J] := -1;
+      end;
+      TmpWave := CurWave;
+      CurWave := NextWave;
+      NextWave := TmpWave;
+      CurCount := NextCount;
+      Inc(Wave);
+    end;
+  end
+  else
+  begin
+    Wave := 0;
+    repeat
+      Changed := False;
+      for I := MinI to MaxI do
+        for J := MinJ to MaxJ do
+          if (GetTopZonesMap(I, J) < 0) and not CheckCollision(I, J) then
+          begin
+            Candidate := -1;
+            CandidateDistance := -1;
+            CheckIndices(I - 1, J);
+            CheckIndices(I + 1, J);
+            CheckIndices(I, J - 1);
+            CheckIndices(I, J + 1);
+            CheckIndices(I - 1, J - 1);
+            CheckIndices(I - 1, J + 1);
+            CheckIndices(I + 1, J - 1);
+            CheckIndices(I + 1, J + 1);
+            if Candidate >= 0 then
+            begin
+              SetTopZonesMap(I, J, Candidate);
+              SetTopDistMap(I, J, CandidateDistance);
+              Changed := True;
+            end;
+          end;
+      Wave := Wave + 1;
+    until not Changed or (Wave > FMaxZoneSize);
+  end;
 end;
 { @end $7DCDF0 }
 
@@ -1551,7 +1674,7 @@ begin
   Next := GetNextFreeZone(-1);
   for I := MinI to MaxI do
     for J := MinJ to MaxJ do
-      if not CheckCollision(I, J) and (GetTopZonesMap(I, J) < 0) then
+      if (GetTopZonesMap(I, J) < 0) and not CheckCollision(I, J) then
       begin
         X := (I + 0.5 - FWidth / 2) / 2;
         Y := (J + 0.5 - FHeight / 2) / 2;
@@ -1592,30 +1715,14 @@ end;
 
 { @routine $7DD574 TXTopology_ShiftZoneCenters }
 procedure TXTopology.ShiftZoneCenters(MinI, MinJ, MaxI, MaxJ: Single);
+const
+  cShiftDI: array[0..7] of Integer = (0, 0, -1, 1, -1, -1, 1, 1);
+  cShiftDJ: array[0..7] of Integer = (-1, 1, 0, 0, -1, 1, -1, 1);
 var
   Index, Distance, I, J, ZoneIndex, CellI, CellJ, FirstI, FirstJ, LastI, LastJ: Integer;
-  Changed: Boolean;
-
-  // @nested $7DD50C CheckIndices
-  function CheckIndices(I, J, ZoneIndex, Distance: Integer): Boolean; // @addr $7DD50C
-  begin
-    if CheckIndicesRange(I, J) and (ZoneIndex = GetTopZonesMap(I, J))
-      and (GetTopDistMap(I, J) < 0) then
-    begin
-      SetTopDistMap(I, J, Distance);
-      Result := True;
-    end
-    else Result := False;
-  end;
-
-  function CheckIndices1(I, J, ZoneIndex, Distance: Integer): Boolean;
-  begin
-    if CheckIndicesRange(I, J) and (GetTopZonesMap(I, J) = ZoneIndex)
-      and (GetTopDistMap(I, J) = Distance - 1) then
-      Result := True
-    else Result := False;
-  end;
-
+  HighZone, BfsHead, BfsTail, D, NI, NJ, NewCap: Integer;
+  BfsI, BfsJ: array of Integer;
+  Z: TXTopZone;
 begin
   if (FWidth <= 0) or (FHeight <= 0) then
     Exit;
@@ -1623,8 +1730,9 @@ begin
   LastI := ClampValue(Math.Ceil(2 * MaxI + FWidth / 2), 0, FWidth - 1);
   FirstJ := ClampValue(Math.Floor(2 * MinJ + FHeight / 2), 0, FHeight - 1);
   LastJ := ClampValue(Math.Ceil(2 * MaxJ + FHeight / 2), 0, FHeight - 1);
-  for Index := Low(FZones) to High(FZones) do FZones[Index].FChecked := False;
-  for Index := Low(FZones) to High(FZones) do
+  HighZone := High(FZones);
+  for Index := Low(FZones) to HighZone do FZones[Index].FChecked := False;
+  for Index := Low(FZones) to HighZone do
     with FZones[Index] do
       if (FSeedX >= MinI) and (FSeedX <= MaxI) and (FSeedY >= MinJ) and (FSeedY <= MaxJ) then
       begin
@@ -1636,16 +1744,19 @@ begin
   for Index := FirstI to LastI do
     for I := FirstJ to LastJ do
     begin
-      ZoneIndex := GetTopZonesMap(Index, I);
-      if IsInRangeI(ZoneIndex, 0, High(FZones)) and Assigned(FZones[ZoneIndex]) and FZones[ZoneIndex].FChecked then
-        with FZones[ZoneIndex] do
+      ZoneIndex := FZoneIndex[Index, I];
+      if (ZoneIndex >= 0) and (ZoneIndex <= HighZone) then
+      begin
+        Z := FZones[ZoneIndex];
+        if Assigned(Z) and Z.FChecked then
         begin
-          FCenterX := Index + FCenterX;
-          FCenterY := I + FCenterY;
-          FCellCount := FCellCount + 1;
+          Z.FCenterX := Index + Z.FCenterX;
+          Z.FCenterY := I + Z.FCenterY;
+          Z.FCellCount := Z.FCellCount + 1;
         end;
+      end;
     end;
-  for Index := Low(FZones) to High(FZones) do
+  for Index := Low(FZones) to HighZone do
     with FZones[Index] do
       if FChecked and (FCellCount > 0) then
       begin
@@ -1668,79 +1779,110 @@ begin
   for Index := FirstI to LastI do
     for I := FirstJ to LastJ do
     begin
-      ZoneIndex := GetTopZonesMap(Index, I);
-      if IsInRangeI(ZoneIndex, 0, High(FZones)) and Assigned(FZones[ZoneIndex]) and FZones[ZoneIndex].FChecked then
-        SetTopDistMap(Index, I, -1);
+      ZoneIndex := FZoneIndex[Index, I];
+      if (ZoneIndex >= 0) and (ZoneIndex <= HighZone) then
+      begin
+        Z := FZones[ZoneIndex];
+        if Assigned(Z) and Z.FChecked then
+          FRoutingIndex[Index, I] := -1;
+      end;
     end;
-  for Index := Low(FZones) to High(FZones) do
+  SetLength(BfsI, 512);
+  SetLength(BfsJ, 512);
+  for Index := Low(FZones) to HighZone do
     with FZones[Index] do
       if FChecked and (FCellCount > 0) then
       begin
         CellI := Math.Floor(2 * FCenterX + FWidth / 2);
         CellJ := Math.Floor(2 * FCenterY + FHeight / 2);
         SetTopDistMap(CellI, CellJ, 0);
-        Distance := 0;
-        repeat
-          Changed := False;
-          for I := CellI - Distance to CellI + Distance do
-            for J := CellJ - Distance to CellJ + Distance do
-              if CheckIndicesRange(I, J) and (GetTopDistMap(I, J) = Distance)
-                and (GetTopZonesMap(I, J) = Index) then
+        if (CellI >= 0) and (CellI < FWidth) and (CellJ >= 0) and (CellJ < FHeight) and
+           (FZoneIndex[CellI, CellJ] = Index) then
+        begin
+          BfsHead := 0;
+          BfsTail := 1;
+          BfsI[0] := CellI;
+          BfsJ[0] := CellJ;
+          while BfsHead < BfsTail do
+          begin
+            I := BfsI[BfsHead];
+            J := BfsJ[BfsHead];
+            Inc(BfsHead);
+            Distance := FRoutingIndex[I, J] + 1;
+            for D := 0 to 7 do
+            begin
+              NI := I + cShiftDI[D];
+              NJ := J + cShiftDJ[D];
+              if (NI >= 0) and (NI < FWidth) and (NJ >= 0) and (NJ < FHeight) and
+                 (FZoneIndex[NI, NJ] = Index) and (FRoutingIndex[NI, NJ] < 0) then
               begin
-                Changed := CheckIndices(I, J - 1, Index, Distance + 1) or Changed;
-                Changed := CheckIndices(I, J + 1, Index, Distance + 1) or Changed;
-                Changed := CheckIndices(I - 1, J, Index, Distance + 1) or Changed;
-                Changed := CheckIndices(I + 1, J, Index, Distance + 1) or Changed;
-                Changed := CheckIndices(I - 1, J - 1, Index, Distance + 1) or Changed;
-                Changed := CheckIndices(I - 1, J + 1, Index, Distance + 1) or Changed;
-                Changed := CheckIndices(I + 1, J - 1, Index, Distance + 1) or Changed;
-                Changed := CheckIndices(I + 1, J + 1, Index, Distance + 1) or Changed;
+                FRoutingIndex[NI, NJ] := Distance;
+                if BfsTail >= Length(BfsI) then
+                begin
+                  NewCap := Length(BfsI) * 2;
+                  SetLength(BfsI, NewCap);
+                  SetLength(BfsJ, NewCap);
+                end;
+                BfsI[BfsTail] := NI;
+                BfsJ[BfsTail] := NJ;
+                Inc(BfsTail);
               end;
-          Distance := Distance + 1;
-        until not Changed;
+            end;
+          end;
+        end;
       end;
 end;
 { @end $7DD574 }
 
 { @routine $7DDBF0 TXTopology_FindNeighbours }
 procedure TXTopology.FindNeighbours(MinI, MinJ, MaxI, MaxJ: Integer);
+const
+  cNDI: array[0..7] of Integer = (-1, 1, 0, 0, -1, 1, -1, 1);
+  cNDJ: array[0..7] of Integer = (0, 0, -1, 1, -1, -1, 1, 1);
 var
-  I, J, ZoneIndex: Integer;
-
-  // @nested $7DDB44 ProceedIndices
-  procedure ProceedIndices(FromI, FromJ, ToI, ToJ, Source: Integer); // @addr $7DDB44
-  var
-    Target: Integer;
-  begin
-    if CheckIndicesRange(ToI, ToJ) and (GetTopZonesMap(ToI, ToJ) >= 0) and
-      (Source <> GetTopZonesMap(ToI, ToJ)) then
+  I, J, D, NI, NJ, ZoneIndex, Target, HighZone: Integer;
+  StartI, EndI, StartJ, EndJ: Integer;
+  SrcZone, DstZone: TXTopZone;
+begin
+  if (FWidth <= 0) or (FHeight <= 0) then Exit;
+  StartI := MinI;
+  if StartI < 0 then StartI := 0;
+  EndI := MaxI;
+  if EndI >= FWidth then EndI := FWidth - 1;
+  StartJ := MinJ;
+  if StartJ < 0 then StartJ := 0;
+  EndJ := MaxJ;
+  if EndJ >= FHeight then EndJ := FHeight - 1;
+  HighZone := High(FZones);
+  for I := StartI to EndI do
+    for J := StartJ to EndJ do
     begin
-      Target := GetTopZonesMap(ToI, ToJ);
-      if IsInRangeI(Source, 0, High(FZones)) and IsInRangeI(Target, 0, High(FZones)) and
-         Assigned(FZones[Source]) and Assigned(FZones[Target]) then
+      ZoneIndex := FZoneIndex[I, J];
+      if (ZoneIndex >= 0) and (ZoneIndex <= HighZone) then
       begin
-        FZones[Source].AddNeighbour(Target, FromI, FromJ, ToI, ToJ);
-        FZones[Target].AddNeighbour(Source, ToI, ToJ, FromI, FromJ);
+        SrcZone := FZones[ZoneIndex];
+        if Assigned(SrcZone) then
+          for D := 0 to 7 do
+          begin
+            NI := I + cNDI[D];
+            NJ := J + cNDJ[D];
+            if (NI >= 0) and (NI < FWidth) and (NJ >= 0) and (NJ < FHeight) then
+            begin
+              Target := FZoneIndex[NI, NJ];
+              if (Target >= 0) and (Target <> ZoneIndex) and (Target <= HighZone) then
+              begin
+                DstZone := FZones[Target];
+                if Assigned(DstZone) then
+                begin
+                  SrcZone.AddNeighbour(Target, I, J, NI, NJ);
+                  DstZone.AddNeighbour(ZoneIndex, NI, NJ, I, J);
+                end;
+              end;
+            end;
+          end;
       end;
     end;
-  end;
-
-begin
-  for I := MinI to MaxI do
-    for J := MinJ to MaxJ do
-      if GetTopZonesMap(I, J) >= 0 then
-      begin
-        ZoneIndex := GetTopZonesMap(I, J);
-        ProceedIndices(I, J, I - 1, J, ZoneIndex);
-        ProceedIndices(I, J, I + 1, J, ZoneIndex);
-        ProceedIndices(I, J, I, J - 1, ZoneIndex);
-        ProceedIndices(I, J, I, J + 1, ZoneIndex);
-        ProceedIndices(I, J, I - 1, J - 1, ZoneIndex);
-        ProceedIndices(I, J, I + 1, J - 1, ZoneIndex);
-        ProceedIndices(I, J, I - 1, J + 1, ZoneIndex);
-        ProceedIndices(I, J, I + 1, J + 1, ZoneIndex);
-      end;
-  for I := Low(FZones) to High(FZones) do
+  for I := Low(FZones) to HighZone do
     for J := Low(FZones[I].FNeighbours) to High(FZones[I].FNeighbours) do
       if not FZones[I].FNeighbours[J].Direct then
         with FZones[I].FNeighbours[J] do

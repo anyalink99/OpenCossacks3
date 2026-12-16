@@ -385,7 +385,7 @@ var
 
 implementation
 
-uses XGameObject, XPlayer, XRace, XViewFrustum, XProject, Math, XDecal, SysUtils, OSWXOpenGL, XShadowMap, XLightShader, XLODActor, XMeshObjectsLibrary, XRenderer, XWater, OSWImposter, XBaseActor, XHorizonRender, XTerrainBorders, XCollisionInertia, OSWOpenGL, OSWApplicationFileIO, XFOWRender{$IFDEF FPC}{$IFNDEF LINUX}, OSWVectorFileObjects, XLODProxyActor, XGPUInstancer{$ENDIF}{$ENDIF};
+uses XGameObject, XPlayer, XRace, XViewFrustum, XProject, Math, XDecal, SysUtils, OSWXOpenGL, XShadowMap, XLightShader, XLODActor, XMeshObjectsLibrary, XRenderer, XWater, OSWImposter, XBaseActor, XHorizonRender, XTerrainBorders, XCollisionInertia, OSWOpenGL, OSWApplicationFileIO, XFOWRender{$IFDEF FPC}{$IFNDEF LINUX}, Windows, OSWVectorFileObjects, XLODProxyActor, XGPUInstancer, XBatchRenderer{$ENDIF}{$ENDIF};
 
 {$IFDEF FPC}
 type
@@ -640,6 +640,100 @@ begin
 
   Result := True;
 end;
+
+{$IFNDEF LINUX}
+type
+  PParallelSectorCullCtx = ^TParallelSectorCullCtx;
+  TParallelSectorCullCtx = record
+    Partition: TXSpacePartition;
+    FOW: TOSWFOWRender;
+    FastQuad: TFastQuad2D;
+    MinCol: Integer;
+    MinRow: Integer;
+    RowCount: Integer;
+    Stamp: Integer;
+    CellW: Single;
+    CellH: Single;
+    HalfCellW: Single;
+    HalfCellH: Single;
+    StartCX: Single;
+    StartCZ: Single;
+    FowPad: Single;
+    VisCull: TXSpacePartitionRenderMode;
+    UseFastQuad: Boolean;
+    Flags: PByteArray;
+  end;
+
+var
+  gSectorCullFlags: array of Byte;
+
+procedure ParallelSectorCullWorker(StartIdx, EndIdx, WorkerIdx: Integer; Context: Pointer);
+var
+  Ctx: PParallelSectorCullCtx;
+  ColOff, RowOff, Row, Col, BaseIdx: Integer;
+  ColPtr: PSpaceSectorArray;
+  Cell: TXSpaceSector;
+  CX, CZ, PadW, PadH: Single;
+  Bounds: TXFloatRect;
+  Intersects, FullyInside: Boolean;
+  FlagsPtr: PByteArray;
+begin
+  Ctx := PParallelSectorCullCtx(Context);
+  FlagsPtr := Ctx^.Flags;
+  PadW := Ctx^.HalfCellW + Ctx^.FowPad;
+  PadH := Ctx^.HalfCellH + Ctx^.FowPad;
+  for ColOff := StartIdx to EndIdx do
+  begin
+    Col := Ctx^.MinCol + ColOff;
+    ColPtr := PSpaceSectorArray(@Ctx^.Partition.FSectors[Col][0]);
+    CX := Ctx^.StartCX + ColOff * Ctx^.CellW;
+    CZ := Ctx^.StartCZ;
+    BaseIdx := ColOff * Ctx^.RowCount;
+    for RowOff := 0 to Ctx^.RowCount - 1 do
+    begin
+      Row := Ctx^.MinRow + RowOff;
+      Cell := ColPtr^[Row];
+      if (Cell.Count > 0) and (Cell.FRenderStamp <> Ctx^.Stamp) then
+      begin
+        if Ctx^.VisCull = sprmVisibilityCulling then
+        begin
+          if Ctx^.UseFastQuad then
+            Intersects := FastQuadTestSector(Ctx^.FastQuad, CX, CZ, FullyInside)
+          else
+          begin
+            Bounds := Cell.GetRectExtents;
+            Intersects := QuadrangleRectIntersect(Ctx^.Partition.FVisibleQuad,
+              Bounds.Left, Bounds.Right, Bounds.Top, Bounds.Bottom, FullyInside);
+          end;
+          if Intersects then
+          begin
+            if (Ctx^.FOW <> nil) and Ctx^.FOW.IsWorldRectFullyShrouded(CX - PadW, CZ - PadH, CX + PadW, CZ + PadH) then
+              FlagsPtr^[BaseIdx + RowOff] := 0
+            else if FullyInside then
+              FlagsPtr^[BaseIdx + RowOff] := 2
+            else
+              FlagsPtr^[BaseIdx + RowOff] := 1;
+          end
+          else
+            FlagsPtr^[BaseIdx + RowOff] := 0;
+        end
+        else
+        begin
+          if (Ctx^.FOW <> nil) and Ctx^.FOW.IsWorldRectFullyShrouded(CX - PadW, CZ - PadH, CX + PadW, CZ + PadH) then
+            FlagsPtr^[BaseIdx + RowOff] := 0
+          else if Ctx^.VisCull = sprmNoVisibilityCulling then
+            FlagsPtr^[BaseIdx + RowOff] := 2
+          else
+            FlagsPtr^[BaseIdx + RowOff] := 1;
+        end;
+      end
+      else
+        FlagsPtr^[BaseIdx + RowOff] := 255; { empty or already stamped }
+      CZ := CZ + Ctx^.CellH;
+    end;
+  end;
+end;
+{$ENDIF}
 {$ENDIF}
 
 
@@ -2089,7 +2183,10 @@ begin
       SceneObj := Child.FSceneObject;
       if SceneObj.FVisible then
       begin
-        Pos := SceneObj.AbsolutePositionAsAddress;
+        if (not (ocAbsoluteMatrix in SceneObj.FChanges)) and (SceneObj.FAbsoluteMatrix <> nil) then
+          Pos := @SceneObj.FAbsoluteMatrix^[3]
+        else
+          Pos := SceneObj.AbsolutePositionAsAddress;
         DX := CamX - Pos^[0];
         DY := CamY - Pos^[1];
         DZ := CamZ - Pos^[2];
@@ -2257,7 +2354,10 @@ begin
             SceneObj := Child.FSceneObject;
             if SceneObj.FVisible then
             begin
-              Pos := SceneObj.AbsolutePositionAsAddress;
+              if (not (ocAbsoluteMatrix in SceneObj.FChanges)) and (SceneObj.FAbsoluteMatrix <> nil) then
+                Pos := @SceneObj.FAbsoluteMatrix^[3]
+              else
+                Pos := SceneObj.AbsolutePositionAsAddress;
               DX := CamX - Pos^[0];
               DY := CamY - Pos^[1];
               DZ := CamZ - Pos^[2];
@@ -2368,7 +2468,10 @@ begin
       SceneObj := Child.FSceneObject;
       if SceneObj.FVisible then
       begin
-        Pos := SceneObj.AbsolutePositionAsAddress;
+        if (not (ocAbsoluteMatrix in SceneObj.FChanges)) and (SceneObj.FAbsoluteMatrix <> nil) then
+          Pos := @SceneObj.FAbsoluteMatrix^[3]
+        else
+          Pos := SceneObj.AbsolutePositionAsAddress;
         DX := CamX - Pos^[0];
         DY := CamY - Pos^[1];
         DZ := CamZ - Pos^[2];
@@ -4785,7 +4888,8 @@ function TrySubmitProxyForInstancing(
   TexId: Cardinal;
   AlphaTest: Single;
   TwoSided, HasCustColor: Boolean;
-  const CustColor: TVector): TInstSubmitResult;
+  const CustColor: TVector;
+  UseMeshPoolLOD: Boolean = False): TInstSubmitResult;
 var
   Master: TXLODActor;
   Col: TXLODActorCollection;
@@ -4843,7 +4947,7 @@ begin
       Exit;
     end;
   end;
-  if (Dist2 >= Master.FDistanceMax2) and (RCI.DrawState <> dsPrinting) then
+  if (not UseMeshPoolLOD) and (Dist2 >= Master.FDistanceMax2) and (RCI.DrawState <> dsPrinting) then
   begin
     Result := isrSkipped;
     Exit;
@@ -4857,20 +4961,33 @@ begin
   if (Col = nil) or (Col.Items = nil) or (Col.Items.Count <= 0) then Exit;
 
   LODList := Col.Items.List;
-  LODIdx := Col.Items.Count - 1;
-  if LODIdx > 0 then
+  if UseMeshPoolLOD then
   begin
-    for K := LODIdx downto 0 do
-      if Dist2 >= TXLODActorItem(LODList^[K]).DistanceMin2 then
-      begin
-        LODIdx := K;
-        Break;
-      end;
+    if RCI.IgnoreMaterials then
+      LODIdx := Col.GetLODIndexMeshPoolByDistance(Master.MeshPoolMinDist2)
+    else
+      LODIdx := Col.GetLODIndexMeshPoolByDistance(Dist2);
+    if (LODIdx < 0) or (LODIdx >= Col.Items.Count) then Exit;
+    Proxy.FPreviousLOD := LODIdx;
+    CurItem := TXLODActorItem(LODList^[LODIdx]);
+  end
+  else
+  begin
+    LODIdx := Col.Items.Count - 1;
+    if LODIdx > 0 then
+    begin
+      for K := LODIdx downto 0 do
+        if Dist2 >= TXLODActorItem(LODList^[K]).DistanceMin2 then
+        begin
+          LODIdx := K;
+          Break;
+        end;
+    end;
+    Proxy.FPreviousLOD := LODIdx;
+    CurItem := TXLODActorItem(LODList^[LODIdx]);
+    if RCI.IgnoreMaterials then
+      CurItem := Col.GetLowerLOD(LODIdx, 1);
   end;
-  Proxy.FPreviousLOD := LODIdx;
-  CurItem := TXLODActorItem(LODList^[LODIdx]);
-  if RCI.IgnoreMaterials then
-    CurItem := Col.GetLowerLOD(LODIdx, 1);
   if (CurItem = nil) or (CurItem.MeshData = nil) then Exit;
 
   Meshes := CurItem.MeshData.MeshObjects;
@@ -5601,6 +5718,7 @@ begin
   Water := TXRenderTree(FParent.FParent).FTerrain.WaterManager;
   if (RCI.States.DrawState <> 1) or RCI.IgnoreMaterials or (Water = nil) or
     (Water.Quality < wrmHigh) or (RCI.DrawState = dsPrinting) or
+    {$IFDEF CPUX86_64}{$IFDEF FPC}(vWaterQuadsRenderCount <= 0) or (FRenderChildren.Count <= 0) or{$ENDIF}{$ENDIF}
     not Water.Shader.GetGLSLEnable or not Water.Shader.GetGLFBOSupport then Exit;
   SavedCulling := RCI.VisibilityCulling;
   RCI.VisibilityCulling := vcObjectBased;
@@ -5665,7 +5783,25 @@ end;
 procedure TXSpacePartition.DoRenderWaterMirrorTexture(var RCI: TRenderContextInfo);
 var
   Water: TXWaterManager;
+  {$IFDEF FPC}{$IFDEF CPUX86_64}
+  T0, T1: Int64;
+  TrackPerf: Boolean;
+  {$ENDIF}{$ENDIF}
 begin
+  {$IFDEF FPC}
+  {$IFDEF CPUX86_64}
+  if vWaterQuadsRenderCount <= 0 then Exit;
+  Water := TXRenderTree(FParent.FParent).FTerrain.WaterManager;
+  if Water = nil then Exit;
+  TrackPerf := (RCI.States.DrawState = 0) and (RCI.DrawState <> dsPrinting);
+  if TrackPerf then QueryPerformanceCounter(T0);
+  Water.RenderMirrorIfVisible(RCI);
+  if TrackPerf then
+  begin
+    QueryPerformanceCounter(T1);
+    gPerfWaterTicks := gPerfWaterTicks + (T1 - T0);
+  end;
+  {$ELSE}
   Water := TXRenderTree(FParent.FParent).FTerrain.WaterManager;
   if Water.Shader.GetGLSLEnable and Water.Shader.GetGLFBOSupport then
   begin
@@ -5676,6 +5812,19 @@ begin
     end
     else Water.Shader.ReflectionActive := False;
   end;
+  {$ENDIF}
+  {$ELSE}
+  Water := TXRenderTree(FParent.FParent).FTerrain.WaterManager;
+  if Water.Shader.GetGLSLEnable and Water.Shader.GetGLFBOSupport then
+  begin
+    if TOSWSceneBuffer(RCI.Buffer).FFrameCount <> Water.LastFrame then
+    begin
+      Water.LastFrame := TOSWSceneBuffer(RCI.Buffer).FFrameCount;
+      Water.Shader.DoRenderMirrorTexture(RCI);
+    end
+    else Water.Shader.ReflectionActive := False;
+  end;
+  {$ENDIF}
 end;
 { @end $826AD8 }
 
@@ -5686,7 +5835,16 @@ var
   Child: TXSpaceChild;
   I, Y, X, J: Integer;
   Sector: TXSpaceSector;
+  {$IFDEF CPUX86_64}{$IFDEF FPC}
+  T0, T1: Int64;
+  TrackPerf: Boolean;
+  {$ENDIF}{$ENDIF}
 begin
+  {$IFDEF CPUX86_64}{$IFDEF FPC}
+  if (Pool = nil) or (TXRenderPoolItem(Pool).Objects.Count <= 0) then Exit;
+  TrackPerf := (RCI.States.DrawState = 0) and (RCI.DrawState <> dsPrinting);
+  if TrackPerf then QueryPerformanceCounter(T0);
+  {$ENDIF}{$ENDIF}
   Water := TXRenderTree(FParent.FParent).FTerrain.WaterManager;
   if not RCI.IgnoreMaterials and (Water <> nil) and (FVisible or (Water.Quality = wrmLow)) then
   begin
@@ -5741,6 +5899,13 @@ begin
     glMatrixMode($1700);
     glPopMatrix;
   end;
+  {$IFDEF CPUX86_64}{$IFDEF FPC}
+  if TrackPerf then
+  begin
+    QueryPerformanceCounter(T1);
+    gPerfWaterTicks := gPerfWaterTicks + (T1 - T0);
+  end;
+  {$ENDIF}{$ENDIF}
 end;
 { @end $826B30 }
 
@@ -5794,17 +5959,156 @@ var
   Actor: TXLODActor;
   ObjList: PPointerObjectList;
   Child: TXSpaceChild;
+  ObjCount: Integer;
+  {$IFNDEF LINUX}
+  Mat: TOSWLibMaterial;
+  SavedLibMat: Pointer;
+  Obj: TXGameObject;
+  PosPtr: PVector4f;
+  MatPtr: PMatrix;
+  CanInstance, UseCustomShader, AnyInstanced, AnyFallback, PoolBegun, TwoSided: Boolean;
+  TexId, InstProgram: Cardinal;
+  AlphaTest: Single;
+  InstViewLoc, InstProjLoc, InstVertColLoc, InstCustColLoc: Integer;
+  ActiveLightShader: TXLightShader;
+  ActiveCustomShader: TXCustomShader;
+  SubmitRes: TInstSubmitResult;
+  {$ENDIF}
   {$ENDIF}
 begin
   {$IFDEF FPC}
   PoolItem := TXRenderPoolItem(Pool);
+  ObjCount := PoolItem.Objects.Count;
+  if ObjCount <= 0 then Exit;
   Actor := TXLODActor(PoolItem.Mesh);
-  PoolItem.Material.Apply(RCI);
-  Actor.MeshObjectsLibrary.ClearEffects;
-  Actor.BeginPoolRenderDrawArrays(RCI, PoolItem.Objects.Count);
+  Mat := PoolItem.Material;
+  Mat.Apply(RCI);
   Planes := RCI.Frustum.Planes;
   ObjList := PoolItem.Objects.List;
-  for I := PoolItem.Objects.Count - 1 downto 0 do
+  {$IFNDEF LINUX}
+  CanInstance := False;
+  UseCustomShader := False;
+  AnyInstanced := False;
+  AnyFallback := False;
+  PoolBegun := False;
+  TexId := 0;
+  AlphaTest := 0.0;
+  TwoSided := False;
+  InstProgram := 0;
+  InstViewLoc := -1;
+  InstProjLoc := -1;
+  InstVertColLoc := -1;
+  InstCustColLoc := -1;
+  ActiveLightShader := nil;
+  ActiveCustomShader := nil;
+  if (Actor.NormalsOrientation = mnoDefault) and (not Actor.GotColors) then
+  begin
+    if (RCI.States.AppliedShader <> nil) and (RCI.States.AppliedShader is TXLightShader) then
+    begin
+      ActiveLightShader := TXLightShader(RCI.States.AppliedShader);
+      ActiveCustomShader := ActiveLightShader.ActiveShader;
+      if ActiveCustomShader <> nil then
+      begin
+        InstProgram := ActiveCustomShader.GetOrCreateInstancedProgram(InstViewLoc, InstProjLoc);
+        if InstProgram <> 0 then
+        begin
+          UseCustomShader := True;
+          CanInstance := True;
+          InstVertColLoc := ActiveCustomShader.FInstEnvLocs[srVertexColor];
+          InstCustColLoc := ActiveCustomShader.FInstCustColorLoc;
+        end
+        else if RCI.IgnoreMaterials and (not ActiveCustomShader.SupportsSkinning) then
+          CanInstance := GpuInstancerIsAvailable;
+      end
+      else if RCI.IgnoreMaterials then
+        CanInstance := GpuInstancerIsAvailable;
+    end
+    else if RCI.IgnoreMaterials or (RCI.States.AppliedShader = nil) then
+      CanInstance := GpuInstancerIsAvailable;
+  end;
+  if CanInstance and (Mat <> nil) and (Mat.Material <> nil) then
+  begin
+    if (not Mat.Material.Texture.Disabled) and (Mat.Material.Texture.TextureHandle <> nil) then
+      TexId := Mat.Material.Texture.TextureHandle.Handle;
+    if Mat.Material.BlendingMode = bmAlphaTest50 then
+      AlphaTest := 0.5
+    else if Mat.Material.BlendingMode = bmAlphaTest100 then
+      AlphaTest := 0.995;
+    TwoSided := (Mat.Material.FaceCulling = fcNoCull);
+  end;
+  SavedLibMat := RCI.CurrentLibMaterial;
+  if CanInstance then
+    RCI.CurrentLibMaterial := Mat;
+  for I := ObjCount - 1 downto 0 do
+  begin
+    Child := TXSpaceChild(ObjList^[I]);
+    if (not (ocAbsoluteMatrix in Child.FSceneObject.FChanges)) and (Child.FSceneObject.FAbsoluteMatrix <> nil) then
+      PosPtr := @Child.FSceneObject.FAbsoluteMatrix^[3]
+    else
+      PosPtr := Child.FSceneObject.AbsolutePositionAsAddress;
+    if Child.FCachedInsideFrustum or IsPointClipped(PosPtr^, Planes) then
+    begin
+      if CanInstance and Child.FIsGameObject then
+      begin
+        Obj := TXGameObject(Child.FSceneObject);
+        if Obj.FActive and (not Obj.GetEffectsStored) and (Obj.FActor <> nil) and
+           ((Obj.GetCount <= 1) or (Obj.FActor.FMasterObject = nil) or
+            (Child.FViewDistance >= Obj.FActor.FMasterObject.MeshChildPoolMaxDist2) or
+            (Obj.FActor.FMasterObject.MeshChildPooled = poNone)) then
+        begin
+          if (not (ocAbsoluteMatrix in Obj.FChanges)) and (Obj.FAbsoluteMatrix <> nil) then
+            MatPtr := Obj.FAbsoluteMatrix
+          else
+            MatPtr := Obj.AbsoluteMatrixAsAddress;
+          SubmitRes := TrySubmitProxyForInstancing(
+            RCI, Obj.FActor, MatPtr^, Child.FViewDistance,
+            UseCustomShader, TexId, AlphaTest, TwoSided, False, XYZWHmgVector, True);
+          if SubmitRes = isrSubmitted then
+          begin
+            AnyInstanced := True;
+            Inc(vMeshPoolRenderCount);
+            Continue;
+          end
+          else if SubmitRes = isrSkipped then
+            Continue;
+        end;
+        AnyFallback := True;
+      end;
+      if not PoolBegun then
+      begin
+        PoolBegun := True;
+        Actor.MeshObjectsLibrary.ClearEffects;
+        Actor.BeginPoolRenderDrawArrays(RCI, ObjCount);
+      end;
+      TXGameObject(Child.FSceneObject).DoRenderMeshPool(RCI, Child.FViewDistance);
+    end;
+  end;
+  if CanInstance then
+    RCI.CurrentLibMaterial := SavedLibMat;
+  if PoolBegun then
+  begin
+    Actor.MeshObjectsLibrary.DoApplyEffects(RCI);
+    Actor.EndPoolRenderDrawArrays(RCI);
+    Actor.MeshObjectsLibrary.DoUnApplyEffects(RCI);
+  end;
+  if AnyInstanced then
+  begin
+    if AnyFallback and (not RCI.IgnoreMaterials) and (Mat <> nil) and (Mat.Material <> nil) then
+      Mat.Material.ApplyFaceProperties(RCI);
+    if UseCustomShader then
+    begin
+      ActiveCustomShader.UploadInstancedUniforms(RCI, ActiveLightShader.Environment);
+      GpuInstancerFlushWithCustomProgram(
+        InstProgram, InstViewLoc, InstProjLoc,
+        RCI.IgnoreMaterials, InstVertColLoc, InstCustColLoc);
+    end
+    else
+      GpuInstancerFlushBatches(RCI.IgnoreMaterials);
+  end;
+  {$ELSE}
+  Actor.MeshObjectsLibrary.ClearEffects;
+  Actor.BeginPoolRenderDrawArrays(RCI, ObjCount);
+  for I := ObjCount - 1 downto 0 do
   begin
     Child := TXSpaceChild(ObjList^[I]);
     if Child.FCachedInsideFrustum or
@@ -5814,7 +6118,8 @@ begin
   Actor.MeshObjectsLibrary.DoApplyEffects(RCI);
   Actor.EndPoolRenderDrawArrays(RCI);
   Actor.MeshObjectsLibrary.DoUnApplyEffects(RCI);
-  PoolItem.Material.UnApply(RCI);
+  {$ENDIF}
+  Mat.UnApply(RCI);
   {$ELSE}
   TXRenderPoolItem(Pool).Material.Apply(RCI);
   TXLODActor(TXRenderPoolItem(Pool).Mesh).MeshObjectsLibrary.ClearEffects;
@@ -5929,6 +6234,21 @@ var
   Mat: TOSWLibMaterial;
   ObjList: PPointerObjectList;
   ObjCount: Integer;
+  {$IFNDEF LINUX}
+  Obj: TXGameObject;
+  MatPtr: PMatrix;
+  PosPtr: PVector4f;
+  CanInstance, UseCustomShader, AnyInstanced, AnyFallback, TwoSided, HasCustColor: Boolean;
+  TexId, InstProgram: Cardinal;
+  AlphaTest, Dist2, DX, DY, DZ: Single;
+  InstViewLoc, InstProjLoc, InstVertColLoc, InstCustColLoc, InstCustColIdx: Integer;
+  ActiveLightShader: TXLightShader;
+  ActiveCustomShader: TXCustomShader;
+  DynU: TXDynamicUniform;
+  ShaderU: TXShaderUniform;
+  CustColor: TVector;
+  SubmitRes: TInstSubmitResult;
+  {$ENDIF}
   {$ENDIF}
 begin
   {$IFDEF FPC}
@@ -5954,8 +6274,158 @@ begin
   ObjCount := PoolItem.Objects.Count;
   ObjList := PoolItem.Objects.List;
   vMatPoolRenderCount := vMatPoolRenderCount + ObjCount;
+  {$IFNDEF LINUX}
+  CanInstance := False;
+  UseCustomShader := False;
+  AnyInstanced := False;
+  AnyFallback := False;
+  TexId := 0;
+  AlphaTest := 0.0;
+  TwoSided := False;
+  InstProgram := 0;
+  InstViewLoc := -1;
+  InstProjLoc := -1;
+  InstVertColLoc := -1;
+  InstCustColLoc := -1;
+  InstCustColIdx := -1;
+  ActiveLightShader := nil;
+  ActiveCustomShader := nil;
+  if ObjCount >= 2 then
+  begin
+    if (RCI.States.AppliedShader <> nil) and (RCI.States.AppliedShader is TXLightShader) then
+    begin
+      ActiveLightShader := TXLightShader(RCI.States.AppliedShader);
+      ActiveCustomShader := ActiveLightShader.ActiveShader;
+      if ActiveCustomShader <> nil then
+      begin
+        InstProgram := ActiveCustomShader.GetOrCreateInstancedProgram(InstViewLoc, InstProjLoc);
+        if InstProgram <> 0 then
+        begin
+          UseCustomShader := True;
+          CanInstance := True;
+          InstVertColLoc := ActiveCustomShader.FInstEnvLocs[srVertexColor];
+          InstCustColIdx := ActiveCustomShader.FInstCustColorUniformIdx;
+          InstCustColLoc := ActiveCustomShader.FInstCustColorLoc;
+        end
+        else if RCI.IgnoreMaterials and (not ActiveCustomShader.SupportsSkinning) then
+          CanInstance := GpuInstancerIsAvailable;
+      end
+      else if RCI.IgnoreMaterials then
+        CanInstance := GpuInstancerIsAvailable;
+    end
+    else if RCI.IgnoreMaterials or (RCI.States.AppliedShader = nil) then
+      CanInstance := GpuInstancerIsAvailable;
+  end;
+  if CanInstance and (Mat <> nil) and (Mat.Material <> nil) then
+  begin
+    if (not Mat.Material.Texture.Disabled) and (Mat.Material.Texture.TextureHandle <> nil) then
+      TexId := Mat.Material.Texture.TextureHandle.Handle;
+    if Mat.Material.BlendingMode = bmAlphaTest50 then
+      AlphaTest := 0.5
+    else if Mat.Material.BlendingMode = bmAlphaTest100 then
+      AlphaTest := 0.995;
+    TwoSided := (Mat.Material.FaceCulling = fcNoCull);
+  end;
+  for I := ObjCount - 1 downto 0 do
+  begin
+    Obj := TXGameObject(ObjList^[I]);
+    if CanInstance and Obj.FActive and (not Obj.GetEffectsStored) and (Obj.FActor <> nil) then
+    begin
+      HasCustColor := False;
+      CustColor := XYZWHmgVector;
+      SubmitRes := isrFallback;
+      if not (stagDynamicUniforms in RCI.States.ShaderOptions) then
+      begin
+        if (not (ocAbsoluteMatrix in Obj.FChanges)) and (Obj.FAbsoluteMatrix <> nil) then
+          MatPtr := Obj.FAbsoluteMatrix
+        else
+          MatPtr := Obj.AbsoluteMatrixAsAddress;
+        PosPtr := @MatPtr^[3];
+        DX := RCI.CameraPosition[0] - PosPtr^[0];
+        DY := RCI.CameraPosition[1] - PosPtr^[1];
+        DZ := RCI.CameraPosition[2] - PosPtr^[2];
+        Dist2 := DX * DX + DY * DY + DZ * DZ;
+        SubmitRes := TrySubmitProxyForInstancing(
+          RCI, Obj.FActor, MatPtr^, Dist2,
+          UseCustomShader, TexId, AlphaTest, TwoSided, False, CustColor);
+      end
+      else if UseCustomShader and (ActiveCustomShader <> nil) then
+      begin
+        if (Obj.DynamicUniforms <> nil) and (Obj.DynamicUniforms.Count > 0) then
+        begin
+          if (Obj.DynamicUniforms.Count = 1) and (InstCustColIdx >= 0) then
+          begin
+            DynU := Obj.DynamicUniforms.Get(0);
+            if DynU.UniformIndex = InstCustColIdx then
+            begin
+              HasCustColor := True;
+              CustColor := DynU.Components[0];
+              if (not (ocAbsoluteMatrix in Obj.FChanges)) and (Obj.FAbsoluteMatrix <> nil) then
+                MatPtr := Obj.FAbsoluteMatrix
+              else
+                MatPtr := Obj.AbsoluteMatrixAsAddress;
+              PosPtr := @MatPtr^[3];
+              DX := RCI.CameraPosition[0] - PosPtr^[0];
+              DY := RCI.CameraPosition[1] - PosPtr^[1];
+              DZ := RCI.CameraPosition[2] - PosPtr^[2];
+              Dist2 := DX * DX + DY * DY + DZ * DZ;
+              SubmitRes := TrySubmitProxyForInstancing(
+                RCI, Obj.FActor, MatPtr^, Dist2,
+                UseCustomShader, TexId, AlphaTest, TwoSided, HasCustColor, CustColor);
+            end;
+          end;
+        end
+        else if InstCustColIdx >= 0 then
+        begin
+          ShaderU := ActiveCustomShader.GetUniformByIndex(InstCustColIdx);
+          if ShaderU <> nil then
+          begin
+            HasCustColor := True;
+            CustColor := ShaderU.Value[0];
+          end;
+          if (not (ocAbsoluteMatrix in Obj.FChanges)) and (Obj.FAbsoluteMatrix <> nil) then
+            MatPtr := Obj.FAbsoluteMatrix
+          else
+            MatPtr := Obj.AbsoluteMatrixAsAddress;
+          PosPtr := @MatPtr^[3];
+          DX := RCI.CameraPosition[0] - PosPtr^[0];
+          DY := RCI.CameraPosition[1] - PosPtr^[1];
+          DZ := RCI.CameraPosition[2] - PosPtr^[2];
+          Dist2 := DX * DX + DY * DY + DZ * DZ;
+          SubmitRes := TrySubmitProxyForInstancing(
+            RCI, Obj.FActor, MatPtr^, Dist2,
+            UseCustomShader, TexId, AlphaTest, TwoSided, HasCustColor, CustColor);
+        end;
+      end;
+      if SubmitRes = isrSubmitted then
+      begin
+        AnyInstanced := True;
+        Continue;
+      end
+      else if SubmitRes = isrSkipped then
+        Continue;
+      AnyFallback := True;
+    end;
+    Obj.DoRenderMatPool(RCI);
+  end;
+  if AnyInstanced then
+  begin
+    if AnyFallback and (not RCI.IgnoreMaterials) and (Mat <> nil) and (Mat.Material <> nil) then
+      Mat.Material.ApplyFaceProperties(RCI);
+    if UseCustomShader then
+    begin
+      ActiveCustomShader.UploadInstancedUniforms(RCI, ActiveLightShader.Environment);
+      GpuInstancerFlushWithCustomProgram(
+        InstProgram, InstViewLoc, InstProjLoc,
+        RCI.IgnoreMaterials, InstVertColLoc, InstCustColLoc);
+    end
+    else
+      GpuInstancerFlushBatches(RCI.IgnoreMaterials);
+  end;
+  {$ELSE}
   for I := ObjCount - 1 downto 0 do
     TXGameObject(ObjList^[I]).DoRenderMatPool(RCI);
+  {$ENDIF}
   if MaterialApplied then
   begin
     if stagMultiTextured in RCI.States.ShaderOptions then Mat.FShaderTextures.UnApply(RCI);
@@ -6245,6 +6715,13 @@ var
   HalfCellW, HalfCellH, CX, CZ, StartCZ: Single;
   UseFastQuad, Intersects, UseGLSL, LSSMApplied: Boolean;
   ShadowMap: TXShadowMap;
+  {$IFNDEF LINUX}
+  ColCount, RowCount, TotalSectors, ColOff, RowOff, BaseIdx: Integer;
+  FlagVal: Byte;
+  CullCtx: TParallelSectorCullCtx;
+  TrackCullPerf: Boolean;
+  CullT0, CullT1: Int64;
+  {$ENDIF}
   {$ENDIF}
 begin
   if FSectors <> nil then
@@ -6258,6 +6735,15 @@ begin
       FDeferredShaderPool := nil;
       FDeferredShader := nil;
       FReflectionPool := nil;
+      {$IFDEF FPC}{$IFNDEF LINUX}
+      TrackCullPerf := (not RCI.IgnoreMaterials) and (RCI.States.DrawState = 0) and (RCI.DrawState <> dsPrinting);
+      if TrackCullPerf then QueryPerformanceCounter(CullT0);
+      GetQuadrangleExtents(FVisibleQuad, Minimum, Maximum);
+      FMinColumn := PositionXToIndexSectorArray(Minimum[FAxisX]);
+      FMinRow := PositionYToIndexSectorArray(Minimum[FAxisY]);
+      FMaxColumn := PositionXToIndexSectorArray(Maximum[FAxisX]);
+      FMaxRow := PositionYToIndexSectorArray(Maximum[FAxisY]);
+      {$ELSE}
       if not RCI.IgnoreMaterials then
       begin
         GetQuadrangleExtents(FVisibleQuad, Minimum, Maximum);
@@ -6266,6 +6752,16 @@ begin
         FMaxColumn := PositionXToIndexSectorArray(Maximum[FAxisX]);
         FMaxRow := PositionYToIndexSectorArray(Maximum[FAxisY]);
       end;
+      {$ENDIF}{$ELSE}
+      if not RCI.IgnoreMaterials then
+      begin
+        GetQuadrangleExtents(FVisibleQuad, Minimum, Maximum);
+        FMinColumn := PositionXToIndexSectorArray(Minimum[FAxisX]);
+        FMinRow := PositionYToIndexSectorArray(Minimum[FAxisY]);
+        FMaxColumn := PositionXToIndexSectorArray(Maximum[FAxisX]);
+        FMaxRow := PositionYToIndexSectorArray(Maximum[FAxisY]);
+      end;
+      {$ENDIF}
       VisibilityCulling := RCI.VisibilityCulling;
       if FVisibilityCulling = sprmNoVisibilityCulling then RCI.VisibilityCulling := vcNone
       else RCI.VisibilityCulling := vcObjectBased;
@@ -6287,6 +6783,7 @@ begin
       HalfCellW := FCellWidth * 0.5;
       HalfCellH := FCellHeight * 0.5;
       UseFastQuad := False;
+      FillChar(FastQuad, SizeOf(FastQuad), 0);
       if (FVisibilityCulling = sprmVisibilityCulling) and (FAxisX = 0) and (FAxisY = 2) then
       begin
         InitFastQuad2D(FVisibleQuad, HalfCellW, HalfCellH, FastQuad);
@@ -6361,27 +6858,99 @@ begin
         {$IFDEF FPC}
         if (FColumns > 0) and (FRows > 0) and (FMinColumn <= FMaxColumn) and (FMinRow <= FMaxRow) then
         begin
-          CX := FMinColumn * FCellWidth + HalfCellW - FHalfWidth;
-          for Column := FMinColumn to FMaxColumn do
+          {$IFNDEF LINUX}
+          ColCount := FMaxColumn - FMinColumn + 1;
+          RowCount := FMaxRow - FMinRow + 1;
+          TotalSectors := ColCount * RowCount;
+          if (TotalSectors >= 128) and (ColCount >= 4) then
           begin
-            ColPtr := PSpaceSectorArray(@FSectors[Column][0]);
-            CZ := StartCZ;
-            for Row := FMinRow to FMaxRow do
+            if Length(gSectorCullFlags) < TotalSectors then
+              SetLength(gSectorCullFlags, TotalSectors);
+            CullCtx.Partition := Self;
+            CullCtx.FOW := FOW;
+            CullCtx.FastQuad := FastQuad;
+            CullCtx.MinCol := FMinColumn;
+            CullCtx.MinRow := FMinRow;
+            CullCtx.RowCount := RowCount;
+            CullCtx.Stamp := Stamp;
+            CullCtx.CellW := FCellWidth;
+            CullCtx.CellH := FCellHeight;
+            CullCtx.HalfCellW := HalfCellW;
+            CullCtx.HalfCellH := HalfCellH;
+            CullCtx.StartCX := FMinColumn * FCellWidth + HalfCellW - FHalfWidth;
+            CullCtx.StartCZ := StartCZ;
+            CullCtx.FowPad := 2.0;
+            CullCtx.VisCull := FVisibilityCulling;
+            CullCtx.UseFastQuad := UseFastQuad;
+            CullCtx.Flags := PByteArray(@gSectorCullFlags[0]);
+            FramePoolParallelFor(ColCount, 4, @ParallelSectorCullWorker, @CullCtx);
+            for ColOff := 0 to ColCount - 1 do
             begin
-              Cell := ColPtr^[Row];
-              if (Cell.Count > 0) and (Cell.FRenderStamp <> Stamp) then
+              ColPtr := PSpaceSectorArray(@FSectors[FMinColumn + ColOff][0]);
+              BaseIdx := ColOff * RowCount;
+              for RowOff := 0 to RowCount - 1 do
               begin
-                Cell.FRenderStamp := Stamp;
-                if FVisibilityCulling = sprmVisibilityCulling then
+                FlagVal := gSectorCullFlags[BaseIdx + RowOff];
+                if FlagVal <> 255 then
                 begin
-                  if UseFastQuad then
-                    Intersects := FastQuadTestSector(FastQuad, CX, CZ, FullyInside)
+                  Cell := ColPtr^[FMinRow + RowOff];
+                  Cell.FRenderStamp := Stamp;
+                  if FlagVal = 0 then
+                  begin
+                    Cell.FProgressEnabled := False;
+                    Cell.FInsideFrustum := False;
+                  end
                   else
                   begin
-                    Bounds := Cell.GetRectExtents;
-                    Intersects := QuadrangleRectIntersect(FVisibleQuad, Bounds.Left, Bounds.Right, Bounds.Top, Bounds.Bottom, FullyInside);
+                    Cell.FProgressEnabled := True;
+                    Cell.FInsideFrustum := (FlagVal = 2);
+                    Cell.RenderChildrenIM(RCI);
                   end;
-                  if Intersects then
+                end;
+              end;
+            end;
+          end
+          else
+          {$ENDIF}
+          begin
+            CX := FMinColumn * FCellWidth + HalfCellW - FHalfWidth;
+            for Column := FMinColumn to FMaxColumn do
+            begin
+              ColPtr := PSpaceSectorArray(@FSectors[Column][0]);
+              CZ := StartCZ;
+              for Row := FMinRow to FMaxRow do
+              begin
+                Cell := ColPtr^[Row];
+                if (Cell.Count > 0) and (Cell.FRenderStamp <> Stamp) then
+                begin
+                  Cell.FRenderStamp := Stamp;
+                  if FVisibilityCulling = sprmVisibilityCulling then
+                  begin
+                    if UseFastQuad then
+                      Intersects := FastQuadTestSector(FastQuad, CX, CZ, FullyInside)
+                    else
+                    begin
+                      Bounds := Cell.GetRectExtents;
+                      Intersects := QuadrangleRectIntersect(FVisibleQuad, Bounds.Left, Bounds.Right, Bounds.Top, Bounds.Bottom, FullyInside);
+                    end;
+                    if Intersects then
+                    begin
+                      if (FOW <> nil) and FOW.IsWorldRectFullyShrouded(CX - HalfCellW - 2.0, CZ - HalfCellH - 2.0, CX + HalfCellW + 2.0, CZ + HalfCellH + 2.0) then
+                      begin
+                        Cell.FProgressEnabled := False;
+                        Cell.FInsideFrustum := False;
+                      end
+                      else
+                      begin
+                        Cell.FProgressEnabled := True;
+                        Cell.FInsideFrustum := FullyInside;
+                        Cell.RenderChildrenIM(RCI);
+                      end;
+                    end
+                    else
+                      Cell.FProgressEnabled := False;
+                  end
+                  else
                   begin
                     if (FOW <> nil) and FOW.IsWorldRectFullyShrouded(CX - HalfCellW - 2.0, CZ - HalfCellH - 2.0, CX + HalfCellW + 2.0, CZ + HalfCellH + 2.0) then
                     begin
@@ -6391,31 +6960,15 @@ begin
                     else
                     begin
                       Cell.FProgressEnabled := True;
-                      Cell.FInsideFrustum := FullyInside;
+                      Cell.FInsideFrustum := FVisibilityCulling = sprmNoVisibilityCulling;
                       Cell.RenderChildrenIM(RCI);
                     end;
-                  end
-                  else
-                    Cell.FProgressEnabled := False;
-                end
-                else
-                begin
-                  if (FOW <> nil) and FOW.IsWorldRectFullyShrouded(CX - HalfCellW - 2.0, CZ - HalfCellH - 2.0, CX + HalfCellW + 2.0, CZ + HalfCellH + 2.0) then
-                  begin
-                    Cell.FProgressEnabled := False;
-                    Cell.FInsideFrustum := False;
-                  end
-                  else
-                  begin
-                    Cell.FProgressEnabled := True;
-                    Cell.FInsideFrustum := FVisibilityCulling = sprmNoVisibilityCulling;
-                    Cell.RenderChildrenIM(RCI);
                   end;
                 end;
+                CZ := CZ + FCellHeight;
               end;
-              CZ := CZ + FCellHeight;
+              CX := CX + FCellWidth;
             end;
-            CX := CX + FCellWidth;
           end;
         end;
         {$ELSE}
@@ -6471,27 +7024,99 @@ begin
         {$IFDEF FPC}
         if (FColumns > 0) and (FRows > 0) and (FMinColumn <= FMaxColumn) and (FMinRow <= FMaxRow) then
         begin
-          CX := FMinColumn * FCellWidth + HalfCellW - FHalfWidth;
-          for Column := FMinColumn to FMaxColumn do
+          {$IFNDEF LINUX}
+          ColCount := FMaxColumn - FMinColumn + 1;
+          RowCount := FMaxRow - FMinRow + 1;
+          TotalSectors := ColCount * RowCount;
+          if (TotalSectors >= 128) and (ColCount >= 4) then
           begin
-            ColPtr := PSpaceSectorArray(@FSectors[Column][0]);
-            CZ := StartCZ;
-            for Row := FMinRow to FMaxRow do
+            if Length(gSectorCullFlags) < TotalSectors then
+              SetLength(gSectorCullFlags, TotalSectors);
+            CullCtx.Partition := Self;
+            CullCtx.FOW := FOW;
+            CullCtx.FastQuad := FastQuad;
+            CullCtx.MinCol := FMinColumn;
+            CullCtx.MinRow := FMinRow;
+            CullCtx.RowCount := RowCount;
+            CullCtx.Stamp := Stamp;
+            CullCtx.CellW := FCellWidth;
+            CullCtx.CellH := FCellHeight;
+            CullCtx.HalfCellW := HalfCellW;
+            CullCtx.HalfCellH := HalfCellH;
+            CullCtx.StartCX := FMinColumn * FCellWidth + HalfCellW - FHalfWidth;
+            CullCtx.StartCZ := StartCZ;
+            CullCtx.FowPad := 0.0;
+            CullCtx.VisCull := FVisibilityCulling;
+            CullCtx.UseFastQuad := UseFastQuad;
+            CullCtx.Flags := PByteArray(@gSectorCullFlags[0]);
+            FramePoolParallelFor(ColCount, 4, @ParallelSectorCullWorker, @CullCtx);
+            for ColOff := 0 to ColCount - 1 do
             begin
-              Cell := ColPtr^[Row];
-              if (Cell.Count > 0) and (Cell.FRenderStamp <> Stamp) then
+              ColPtr := PSpaceSectorArray(@FSectors[FMinColumn + ColOff][0]);
+              BaseIdx := ColOff * RowCount;
+              for RowOff := 0 to RowCount - 1 do
               begin
-                Cell.FRenderStamp := Stamp;
-                if FVisibilityCulling = sprmVisibilityCulling then
+                FlagVal := gSectorCullFlags[BaseIdx + RowOff];
+                if FlagVal <> 255 then
                 begin
-                  if UseFastQuad then
-                    Intersects := FastQuadTestSector(FastQuad, CX, CZ, FullyInside)
+                  Cell := ColPtr^[FMinRow + RowOff];
+                  Cell.FRenderStamp := Stamp;
+                  if FlagVal = 0 then
+                  begin
+                    Cell.FProgressEnabled := False;
+                    Cell.FInsideFrustum := False;
+                  end
                   else
                   begin
-                    Bounds := Cell.GetRectExtents;
-                    Intersects := QuadrangleRectIntersect(FVisibleQuad, Bounds.Left, Bounds.Right, Bounds.Top, Bounds.Bottom, FullyInside);
+                    Cell.FProgressEnabled := True;
+                    Cell.FInsideFrustum := (FlagVal = 2);
+                    Cell.RenderChildren(RCI);
                   end;
-                  if Intersects then
+                end;
+              end;
+            end;
+          end
+          else
+          {$ENDIF}
+          begin
+            CX := FMinColumn * FCellWidth + HalfCellW - FHalfWidth;
+            for Column := FMinColumn to FMaxColumn do
+            begin
+              ColPtr := PSpaceSectorArray(@FSectors[Column][0]);
+              CZ := StartCZ;
+              for Row := FMinRow to FMaxRow do
+              begin
+                Cell := ColPtr^[Row];
+                if (Cell.Count > 0) and (Cell.FRenderStamp <> Stamp) then
+                begin
+                  Cell.FRenderStamp := Stamp;
+                  if FVisibilityCulling = sprmVisibilityCulling then
+                  begin
+                    if UseFastQuad then
+                      Intersects := FastQuadTestSector(FastQuad, CX, CZ, FullyInside)
+                    else
+                    begin
+                      Bounds := Cell.GetRectExtents;
+                      Intersects := QuadrangleRectIntersect(FVisibleQuad, Bounds.Left, Bounds.Right, Bounds.Top, Bounds.Bottom, FullyInside);
+                    end;
+                    if Intersects then
+                    begin
+                      if (FOW <> nil) and FOW.IsWorldRectFullyShrouded(CX - HalfCellW, CZ - HalfCellH, CX + HalfCellW, CZ + HalfCellH) then
+                      begin
+                        Cell.FProgressEnabled := False;
+                        Cell.FInsideFrustum := False;
+                      end
+                      else
+                      begin
+                        Cell.FProgressEnabled := True;
+                        Cell.FInsideFrustum := FullyInside;
+                        Cell.RenderChildren(RCI);
+                      end;
+                    end
+                    else
+                      Cell.FProgressEnabled := False;
+                  end
+                  else
                   begin
                     if (FOW <> nil) and FOW.IsWorldRectFullyShrouded(CX - HalfCellW, CZ - HalfCellH, CX + HalfCellW, CZ + HalfCellH) then
                     begin
@@ -6501,31 +7126,15 @@ begin
                     else
                     begin
                       Cell.FProgressEnabled := True;
-                      Cell.FInsideFrustum := FullyInside;
+                      Cell.FInsideFrustum := FVisibilityCulling = sprmNoVisibilityCulling;
                       Cell.RenderChildren(RCI);
                     end;
-                  end
-                  else
-                    Cell.FProgressEnabled := False;
-                end
-                else
-                begin
-                  if (FOW <> nil) and FOW.IsWorldRectFullyShrouded(CX - HalfCellW, CZ - HalfCellH, CX + HalfCellW, CZ + HalfCellH) then
-                  begin
-                    Cell.FProgressEnabled := False;
-                    Cell.FInsideFrustum := False;
-                  end
-                  else
-                  begin
-                    Cell.FProgressEnabled := True;
-                    Cell.FInsideFrustum := FVisibilityCulling = sprmNoVisibilityCulling;
-                    Cell.RenderChildren(RCI);
                   end;
                 end;
+                CZ := CZ + FCellHeight;
               end;
-              CZ := CZ + FCellHeight;
+              CX := CX + FCellWidth;
             end;
-            CX := CX + FCellWidth;
           end;
         end;
         {$ELSE}
@@ -6578,6 +7187,13 @@ begin
       end;
 
       {$IFDEF FPC}
+      {$IFDEF CPUX86_64}{$IFNDEF LINUX}
+      if TrackCullPerf then
+      begin
+        QueryPerformanceCounter(CullT1);
+        gPerfCullTicks := gPerfCullTicks + (CullT1 - CullT0);
+      end;
+      {$ENDIF}{$ENDIF}
       ShadowMap := TXShadowMap(FParent);
       UseGLSL := ShadowMap.LightShader.Enabled and ShadowMap.LightShader.GetGLSLSupport;
       if not RCI.IgnoreMaterials then
@@ -6646,7 +7262,7 @@ begin
           end;
           RenderShaderLODPool(RCI, FDeferredShader, FDeferredShaderPool, UseGLSL);
         end;
-        if FReflectionPool <> nil then
+        if (FReflectionPool <> nil) and (FReflectionPool.Objects.Count > 0) then
         begin
           if LSSMApplied then
           begin

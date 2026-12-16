@@ -306,6 +306,10 @@ const
   cPoolBatchFlushVertices = 262144;
   cPoolSkinCacheSize = 1024;
   cPoolSkinCacheMask = cPoolSkinCacheSize - 1;
+  cPoolLerpSkinCacheSize = 2048;
+  cPoolLerpSkinCacheMask = cPoolLerpSkinCacheSize - 1;
+  cGpuBonePoseCacheSize = 2048;
+  cGpuBonePoseCacheMask = cGpuBonePoseCacheSize - 1;
 
 type
   PPoolSkinCacheEntry = ^TPoolSkinCacheEntry;
@@ -320,11 +324,38 @@ type
     Normals: array of TAffineVector;
   end;
 
+  PPoolLerpSkinCacheEntry = ^TPoolLerpSkinCacheEntry;
+  TPoolLerpSkinCacheEntry = record
+    Mesh: TSkinnedMeshObject;
+    VertData: Pointer;
+    Frame: Integer;
+    Following: Integer;
+    QuantStep: Integer;
+    VertCount: Integer;
+    BoneCount: Integer;
+    HasNormals: Boolean;
+    Positions: array of TAffineVector;
+    Normals: array of TAffineVector;
+  end;
+
+  PGpuBonePoseCacheEntry = ^TGpuBonePoseCacheEntry;
+  TGpuBonePoseCacheEntry = record
+    Mesh: TSkinnedMeshObject;
+    Frame: Integer;
+    Following: Integer;
+    QuantStep: Integer;
+    BoneCount: Integer;
+    Matrices: array of TMatrix;
+  end;
+
 var
   gPoolSkinCache: array[0..cPoolSkinCacheSize - 1] of TPoolSkinCacheEntry;
+  gPoolLerpSkinCache: array[0..cPoolLerpSkinCacheSize - 1] of TPoolLerpSkinCacheEntry;
+  gGpuBonePoseCache: array[0..cGpuBonePoseCacheSize - 1] of TGpuBonePoseCacheEntry;
   gPoolScratchPos: array of TAffineVector;
   gPoolScratchNorm: array of TAffineVector;
   gPoolBoneMatPtrs: array of PMatrix;
+  gPoolLerpBoneMats: array of TMatrix;
 
 procedure InvalidatePoolSkinCache;
 var
@@ -332,6 +363,10 @@ var
 begin
   for I := 0 to cPoolSkinCacheSize - 1 do
     gPoolSkinCache[I].Mesh := nil;
+  for I := 0 to cPoolLerpSkinCacheSize - 1 do
+    gPoolLerpSkinCache[I].Mesh := nil;
+  for I := 0 to cGpuBonePoseCacheSize - 1 do
+    gGpuBonePoseCache[I].Mesh := nil;
 end;
 
 {$IFNDEF LINUX}
@@ -601,34 +636,60 @@ end;
 
 function FastPoolSkinnedLerpFrameToDrawArrays(Mesh: TSkinnedMeshObject; Frame, Following: Integer;
   Delta: Single; const Matrix: TMatrix; OutVertices, OutNormals, OutTexCoords: PAffineVectorArray;
-  var VertexIndex: Integer; IgnoreMaterials: Boolean): Boolean;
+  var VertexIndex: Integer; IgnoreMaterials: Boolean; IsBlend: Boolean = False): Boolean;
 var
   Group: TFGVertexNormalTexIndexList;
-  VertCount, BoneCount, IdxCount, MaxBones, I, J, BoneID, OutIdx, VIdx: Integer;
-  SrcVerts, SrcNorms, ScratchPos, ScratchNorm, TexData: PAffineVectorArray;
+  VertCount, BoneCount, IdxCount, MaxBones, I, J, B, BoneID, OutIdx, VIdx, QuantStep: Integer;
+  Slot: Cardinal;
+  Entry: PPoolLerpSkinCacheEntry;
+  BoneMatrices: PMatrixArray;
+  SrcVerts, SrcNorms, LocalPos, LocalNorm, ScratchPos, ScratchNorm, TexData: PAffineVectorArray;
   Weights: PVerticesBoneWeights;
   BW: PVertexBoneWeightArray;
-  BM: PMatrix;
+  BM, BM0, BM1, BMDst: PMatrix;
   VertexMap, NormalMap, TexMap: PListIntegers;
-  W, vx, vy, vz, nx, ny, nz, px, py, pz, rnx, rny, rnz: Single;
+  QDelta, InvDelta, W, vx, vy, vz, nx, ny, nz, px, py, pz, rnx, rny, rnz: Single;
   m00, m01, m02, m10, m11, m12, m20, m21, m22, m30, m31, m32: Single;
+  CacheHit: Boolean;
 begin
-  if (Frame = Following) or (Delta <= 0.001) then
+  if Delta <= 0.0 then
+    QuantStep := 0
+  else if Delta >= 1.0 then
+    QuantStep := 32
+  else
+    QuantStep := Trunc(Delta * 32.0 + 0.5);
+
+  if (Frame = Following) or (QuantStep <= 0) then
   begin
     Result := FastPoolSkinnedFrameToDrawArrays(Mesh, Frame, Matrix, OutVertices, OutNormals, OutTexCoords, VertexIndex, IgnoreMaterials);
+    if Result and IsBlend then
+    begin
+      Dec(vSkinnedMeshesCount);
+      Inc(vSkinnedMeshesBlendCount);
+    end;
     Exit;
   end;
-  if Delta >= 0.999 then
+  if QuantStep >= 32 then
   begin
     Result := FastPoolSkinnedFrameToDrawArrays(Mesh, Following, Matrix, OutVertices, OutNormals, OutTexCoords, VertexIndex, IgnoreMaterials);
+    if Result and IsBlend then
+    begin
+      Dec(vSkinnedMeshesCount);
+      Inc(vSkinnedMeshesBlendCount);
+    end;
     Exit;
   end;
   if IgnoreMaterials then
   begin
-    if Delta >= 0.5 then
+    if QuantStep >= 16 then
       Result := FastPoolSkinnedFrameToDrawArrays(Mesh, Following, Matrix, OutVertices, OutNormals, OutTexCoords, VertexIndex, True)
     else
       Result := FastPoolSkinnedFrameToDrawArrays(Mesh, Frame, Matrix, OutVertices, OutNormals, OutTexCoords, VertexIndex, True);
+    if Result and IsBlend then
+    begin
+      Dec(vSkinnedMeshesCount);
+      Inc(vSkinnedMeshesBlendCount);
+    end;
     Exit;
   end;
 
@@ -639,11 +700,12 @@ begin
   VertCount := Mesh.Vertices.Count;
   BoneCount := Mesh.BoneFrames.Count;
   if (VertCount <= 0) or (BoneCount <= 0) or (Mesh.VerticesBonesWeights = nil) or (Mesh.BonesPerVertex <= 0) then Exit;
+  if (Mesh.FrameCount > 0) and ((Frame < 0) or (Frame >= Mesh.FrameCount) or (Following < 0) or (Following >= Mesh.FrameCount)) then Exit;
   if Mesh.Normals.Count < VertCount then Exit;
   IdxCount := Group.VertexIndices.Count;
   if IdxCount <= 0 then
   begin
-    Inc(vSkinnedMeshesLerpCount);
+    if IsBlend then Inc(vSkinnedMeshesBlendCount) else Inc(vSkinnedMeshesLerpCount);
     vBonesCount := vBonesCount + BoneCount;
     Result := True;
     Exit;
@@ -657,81 +719,321 @@ begin
   else TexMap := VertexMap;
   if (NormalMap = nil) or (TexMap = nil) then Exit;
 
-  if Mesh.BoneMatrices = nil then
-    Mesh.BoneMatrices := AllocMem(BoneCount * SizeOf(TMatrix));
-  for I := BoneCount - 1 downto 0 do
-    Mesh.BoneFrames.InterpolatedMatrixQ(Mesh.BoneMatrices^[I], I, Frame, Following, Delta);
+  Slot := Cardinal(((PtrUInt(Mesh) shr 4) xor
+    (PtrUInt(Cardinal(Frame)) * 2654435761) xor
+    (PtrUInt(Cardinal(Following)) * 2246822519) xor
+    (PtrUInt(Cardinal(QuantStep)) * 3266489917)) and cPoolLerpSkinCacheMask);
+  Entry := @gPoolLerpSkinCache[Slot];
+  CacheHit := (Entry^.Mesh = Mesh) and
+              (Entry^.Frame = Frame) and
+              (Entry^.Following = Following) and
+              (Entry^.QuantStep = QuantStep) and
+              (Entry^.VertCount = VertCount) and
+              (Entry^.VertData = Mesh.Vertices.Data) and
+              (Entry^.BoneCount = BoneCount) and
+              Entry^.HasNormals;
 
-  if Length(gPoolScratchPos) < VertCount then SetLength(gPoolScratchPos, VertCount);
-  if Length(gPoolScratchNorm) < VertCount then SetLength(gPoolScratchNorm, VertCount);
-  ScratchPos := @gPoolScratchPos[0];
-  ScratchNorm := @gPoolScratchNorm[0];
-  SrcVerts := Mesh.Vertices.Data;
-  SrcNorms := Mesh.Normals.Data;
-  Weights := Mesh.VerticesBonesWeights;
-  MaxBones := Mesh.BonesPerVertex;
+  if not CacheHit then
+  begin
+    if Length(gPoolLerpBoneMats) < BoneCount then
+      SetLength(gPoolLerpBoneMats, BoneCount);
+    QDelta := QuantStep * 0.03125;
+    InvDelta := 1.0 - QDelta;
+    for B := 0 to BoneCount - 1 do
+    begin
+      BoneMatrices := Mesh.BoneFrames[B].LocalMatrixList;
+      if BoneMatrices = nil then Exit;
+      BM0 := @BoneMatrices^[Frame];
+      BM1 := @BoneMatrices^[Following];
+      BMDst := @gPoolLerpBoneMats[B];
+      BMDst^[0, 0] := BM0^[0, 0] * InvDelta + BM1^[0, 0] * QDelta;
+      BMDst^[0, 1] := BM0^[0, 1] * InvDelta + BM1^[0, 1] * QDelta;
+      BMDst^[0, 2] := BM0^[0, 2] * InvDelta + BM1^[0, 2] * QDelta;
+      BMDst^[1, 0] := BM0^[1, 0] * InvDelta + BM1^[1, 0] * QDelta;
+      BMDst^[1, 1] := BM0^[1, 1] * InvDelta + BM1^[1, 1] * QDelta;
+      BMDst^[1, 2] := BM0^[1, 2] * InvDelta + BM1^[1, 2] * QDelta;
+      BMDst^[2, 0] := BM0^[2, 0] * InvDelta + BM1^[2, 0] * QDelta;
+      BMDst^[2, 1] := BM0^[2, 1] * InvDelta + BM1^[2, 1] * QDelta;
+      BMDst^[2, 2] := BM0^[2, 2] * InvDelta + BM1^[2, 2] * QDelta;
+      BMDst^[3, 0] := BM0^[3, 0] * InvDelta + BM1^[3, 0] * QDelta;
+      BMDst^[3, 1] := BM0^[3, 1] * InvDelta + BM1^[3, 1] * QDelta;
+      BMDst^[3, 2] := BM0^[3, 2] * InvDelta + BM1^[3, 2] * QDelta;
+    end;
+    if Length(Entry^.Positions) < VertCount then
+      SetLength(Entry^.Positions, VertCount);
+    if Length(Entry^.Normals) < VertCount then
+      SetLength(Entry^.Normals, VertCount);
+    SrcVerts := Mesh.Vertices.Data;
+    SrcNorms := Mesh.Normals.Data;
+    Weights := Mesh.VerticesBonesWeights;
+    MaxBones := Mesh.BonesPerVertex;
+    LocalPos := @Entry^.Positions[0];
+    LocalNorm := @Entry^.Normals[0];
+    for I := 0 to VertCount - 1 do
+    begin
+      vx := SrcVerts^[I][0]; vy := SrcVerts^[I][1]; vz := SrcVerts^[I][2];
+      nx := SrcNorms^[I][0]; ny := SrcNorms^[I][1]; nz := SrcNorms^[I][2];
+      px := 0; py := 0; pz := 0;
+      rnx := 0; rny := 0; rnz := 0;
+      BW := Weights^[I];
+      for J := 0 to MaxBones - 1 do
+      begin
+        W := BW^[J].Weight;
+        if PInteger(@W)^ = 0 then Break;
+        BoneID := BW^[J].BoneID;
+        if (BoneID >= 0) and (BoneID < BoneCount) then
+        begin
+          BM := @gPoolLerpBoneMats[BoneID];
+          px := px + (vx * BM^[0, 0] + vy * BM^[1, 0] + vz * BM^[2, 0] + BM^[3, 0]) * W;
+          py := py + (vx * BM^[0, 1] + vy * BM^[1, 1] + vz * BM^[2, 1] + BM^[3, 1]) * W;
+          pz := pz + (vx * BM^[0, 2] + vy * BM^[1, 2] + vz * BM^[2, 2] + BM^[3, 2]) * W;
+          rnx := rnx + (nx * BM^[0, 0] + ny * BM^[1, 0] + nz * BM^[2, 0]) * W;
+          rny := rny + (nx * BM^[0, 1] + ny * BM^[1, 1] + nz * BM^[2, 1]) * W;
+          rnz := rnz + (nx * BM^[0, 2] + ny * BM^[1, 2] + nz * BM^[2, 2]) * W;
+        end;
+      end;
+      LocalPos^[I][0] := px; LocalPos^[I][1] := py; LocalPos^[I][2] := pz;
+      LocalNorm^[I][0] := rnx; LocalNorm^[I][1] := rny; LocalNorm^[I][2] := rnz;
+    end;
+    Entry^.Mesh := Mesh;
+    Entry^.VertData := Mesh.Vertices.Data;
+    Entry^.Frame := Frame;
+    Entry^.Following := Following;
+    Entry^.QuantStep := QuantStep;
+    Entry^.VertCount := VertCount;
+    Entry^.BoneCount := BoneCount;
+    Entry^.HasNormals := True;
+  end;
+
+  LocalPos := @Entry^.Positions[0];
+  LocalNorm := @Entry^.Normals[0];
   m00 := Matrix[0, 0]; m01 := Matrix[0, 1]; m02 := Matrix[0, 2];
   m10 := Matrix[1, 0]; m11 := Matrix[1, 1]; m12 := Matrix[1, 2];
   m20 := Matrix[2, 0]; m21 := Matrix[2, 1]; m22 := Matrix[2, 2];
   m30 := Matrix[3, 0]; m31 := Matrix[3, 1]; m32 := Matrix[3, 2];
-
-  for I := 0 to VertCount - 1 do
-  begin
-    vx := SrcVerts^[I][0]; vy := SrcVerts^[I][1]; vz := SrcVerts^[I][2];
-    nx := SrcNorms^[I][0]; ny := SrcNorms^[I][1]; nz := SrcNorms^[I][2];
-    px := 0; py := 0; pz := 0;
-    rnx := 0; rny := 0; rnz := 0;
-    BW := Weights^[I];
-    for J := 0 to MaxBones - 1 do
-    begin
-      W := BW^[J].Weight;
-      if PInteger(@W)^ = 0 then Break;
-      BoneID := BW^[J].BoneID;
-      if (BoneID >= 0) and (BoneID < BoneCount) then
-      begin
-        BM := @Mesh.BoneMatrices^[BoneID];
-        px := px + (vx * BM^[0, 0] + vy * BM^[1, 0] + vz * BM^[2, 0] + BM^[3, 0]) * W;
-        py := py + (vx * BM^[0, 1] + vy * BM^[1, 1] + vz * BM^[2, 1] + BM^[3, 1]) * W;
-        pz := pz + (vx * BM^[0, 2] + vy * BM^[1, 2] + vz * BM^[2, 2] + BM^[3, 2]) * W;
-        rnx := rnx + (nx * BM^[0, 0] + ny * BM^[1, 0] + nz * BM^[2, 0]) * W;
-        rny := rny + (nx * BM^[0, 1] + ny * BM^[1, 1] + nz * BM^[2, 1]) * W;
-        rnz := rnz + (nx * BM^[0, 2] + ny * BM^[1, 2] + nz * BM^[2, 2]) * W;
-      end;
-    end;
-    ScratchPos^[I][0] := px * m00 + py * m10 + pz * m20 + m30;
-    ScratchPos^[I][1] := px * m01 + py * m11 + pz * m21 + m31;
-    ScratchPos^[I][2] := px * m02 + py * m12 + pz * m22 + m32;
-    ScratchNorm^[I][0] := rnx * m00 + rny * m10 + rnz * m20;
-    ScratchNorm^[I][1] := rnx * m01 + rny * m11 + rnz * m21;
-    ScratchNorm^[I][2] := rnx * m02 + rny * m12 + rnz * m22;
-  end;
-
   OutIdx := VertexIndex;
-  if (NormalMap = VertexMap) and (TexMap = VertexMap) then
+
+  if VertCount * 3 < IdxCount * 2 then
   begin
-    for I := 0 to IdxCount - 1 do
+    if Length(gPoolScratchPos) < VertCount then SetLength(gPoolScratchPos, VertCount);
+    if Length(gPoolScratchNorm) < VertCount then SetLength(gPoolScratchNorm, VertCount);
+    ScratchPos := @gPoolScratchPos[0];
+    ScratchNorm := @gPoolScratchNorm[0];
+    for I := 0 to VertCount - 1 do
     begin
-      VIdx := VertexMap^[I];
-      OutVertices^[OutIdx] := ScratchPos^[VIdx];
-      OutNormals^[OutIdx] := ScratchNorm^[VIdx];
-      OutTexCoords^[OutIdx] := TexData^[VIdx];
-      Inc(OutIdx);
+      vx := LocalPos^[I][0]; vy := LocalPos^[I][1]; vz := LocalPos^[I][2];
+      ScratchPos^[I][0] := vx * m00 + vy * m10 + vz * m20 + m30;
+      ScratchPos^[I][1] := vx * m01 + vy * m11 + vz * m21 + m31;
+      ScratchPos^[I][2] := vx * m02 + vy * m12 + vz * m22 + m32;
+      nx := LocalNorm^[I][0]; ny := LocalNorm^[I][1]; nz := LocalNorm^[I][2];
+      ScratchNorm^[I][0] := nx * m00 + ny * m10 + nz * m20;
+      ScratchNorm^[I][1] := nx * m01 + ny * m11 + nz * m21;
+      ScratchNorm^[I][2] := nx * m02 + ny * m12 + nz * m22;
+    end;
+    if (NormalMap = VertexMap) and (TexMap = VertexMap) then
+    begin
+      for I := 0 to IdxCount - 1 do
+      begin
+        VIdx := VertexMap^[I];
+        OutVertices^[OutIdx] := ScratchPos^[VIdx];
+        OutNormals^[OutIdx] := ScratchNorm^[VIdx];
+        OutTexCoords^[OutIdx] := TexData^[VIdx];
+        Inc(OutIdx);
+      end;
+    end
+    else
+    begin
+      for I := 0 to IdxCount - 1 do
+      begin
+        OutVertices^[OutIdx] := ScratchPos^[VertexMap^[I]];
+        OutNormals^[OutIdx] := ScratchNorm^[NormalMap^[I]];
+        OutTexCoords^[OutIdx] := TexData^[TexMap^[I]];
+        Inc(OutIdx);
+      end;
     end;
   end
   else
   begin
     for I := 0 to IdxCount - 1 do
     begin
-      OutVertices^[OutIdx] := ScratchPos^[VertexMap^[I]];
-      OutNormals^[OutIdx] := ScratchNorm^[NormalMap^[I]];
+      VIdx := VertexMap^[I];
+      vx := LocalPos^[VIdx][0]; vy := LocalPos^[VIdx][1]; vz := LocalPos^[VIdx][2];
+      OutVertices^[OutIdx][0] := vx * m00 + vy * m10 + vz * m20 + m30;
+      OutVertices^[OutIdx][1] := vx * m01 + vy * m11 + vz * m21 + m31;
+      OutVertices^[OutIdx][2] := vx * m02 + vy * m12 + vz * m22 + m32;
+      VIdx := NormalMap^[I];
+      nx := LocalNorm^[VIdx][0]; ny := LocalNorm^[VIdx][1]; nz := LocalNorm^[VIdx][2];
+      OutNormals^[OutIdx][0] := nx * m00 + ny * m10 + nz * m20;
+      OutNormals^[OutIdx][1] := nx * m01 + ny * m11 + nz * m21;
+      OutNormals^[OutIdx][2] := nx * m02 + ny * m12 + nz * m22;
       OutTexCoords^[OutIdx] := TexData^[TexMap^[I]];
       Inc(OutIdx);
     end;
   end;
 
   VertexIndex := OutIdx;
-  Inc(vSkinnedMeshesLerpCount);
+  if IsBlend then Inc(vSkinnedMeshesBlendCount) else Inc(vSkinnedMeshesLerpCount);
   vBonesCount := vBonesCount + BoneCount;
+  Result := True;
+end;
+
+function TryFastGpuSkinnedLODRender(Actor: TXLODActor; Item: TXLODActorItem;
+  var RCI: TRenderContextInfo): Boolean;
+var
+  Meshes: TMeshObjectList;
+  Skinned: TSkinnedMeshObject;
+  ListHandle: Cardinal;
+  MatLoc, BoneCount, ScaleF, First, Last, Frame, Following, QuantStep, B: Integer;
+  Slot: Cardinal;
+  Entry: PGpuBonePoseCacheEntry;
+  BoneMatrices: PMatrixArray;
+  QDelta: Single;
+  IsLerp: Boolean;
+begin
+  Result := False;
+  if RCI.IgnoreMaterials or (not Assigned(RCI.CurrentLibMaterial)) or Actor.GotColors then Exit;
+  if not (stagHardwareSkinned in RCI.States.ShaderOptions) then Exit;
+  if (RCI.States.AppliedShader = nil) or (not TOSWShader(RCI.States.AppliedShader).Enabled) then Exit;
+  if (Actor.CurrentFrameBlend > -1) or (Item = nil) or (Item.MeshData = nil) then Exit;
+  if not (Item.FrameInterpolation in [afpSkin, afpLSkin]) then Exit;
+  Meshes := Item.MeshData.MeshObjects;
+  if (Meshes = nil) or (Meshes.MeshMode <> 2) or (Meshes.Count <> 1) then Exit;
+  if not (TObject(Meshes.List^[0]) is TSkinnedMeshObject) then Exit;
+  Skinned := TSkinnedMeshObject(Meshes.List^[0]);
+  if (not Skinned.FUseDisplayLists) or (Skinned.BoneFrames = nil) then Exit;
+  BoneCount := Skinned.BoneFrames.Count;
+  if BoneCount <= 0 then Exit;
+
+  if stagTangentSpace in RCI.States.ShaderOptions then
+  begin
+    if not Assigned(Skinned.ShaderTangentList) then Exit;
+    ListHandle := Skinned.ShaderTangentList.Handle;
+  end
+  else
+  begin
+    if not Assigned(Skinned.ShaderDrawList) then Exit;
+    ListHandle := Skinned.ShaderDrawList.Handle;
+  end;
+  if ListHandle = 0 then Exit;
+
+  if RCI.States.BoneMatricesLocation >= 0 then
+    MatLoc := RCI.States.BoneMatricesLocation
+  else
+    MatLoc := Skinned.ShaderMatricesLocation;
+  if MatLoc < 0 then Exit;
+
+  ScaleF := Actor.ScaleFrames;
+  if ScaleF <= 1 then
+  begin
+    Frame := Actor.FCurrentFrame;
+    if Item.FrameInterpolation = afpLSkin then
+      Following := Actor.NextFrameIndex
+    else
+      Following := Frame;
+  end
+  else
+  begin
+    First := (Actor.FStartFrame + (ScaleF - 1)) div ScaleF;
+    Last := (Actor.FEndFrame - (ScaleF - 1)) div ScaleF;
+    Frame := Actor.FCurrentFrame div ScaleF;
+    if Frame > Last then Frame := Last
+    else if Frame < First then Frame := First;
+    if Item.FrameInterpolation = afpLSkin then
+    begin
+      Following := Actor.NextFrameIndex div ScaleF;
+      if Following > Last then Following := Last
+      else if Following < First then Following := First;
+    end
+    else
+      Following := Frame;
+  end;
+
+  if (Skinned.FrameCount > 0) and
+     ((Frame < 0) or (Frame >= Skinned.FrameCount) or
+      (Following < 0) or (Following >= Skinned.FrameCount)) then
+    Exit;
+
+  if (Item.FrameInterpolation = afpLSkin) and (Frame <> Following) then
+  begin
+    if Actor.CurrentFrameDelta <= 0.0 then
+      QuantStep := 0
+    else if Actor.CurrentFrameDelta >= 1.0 then
+      QuantStep := 32
+    else
+      QuantStep := Trunc(Actor.CurrentFrameDelta * 32.0 + 0.5);
+    if QuantStep <= 0 then
+    begin
+      Following := Frame;
+      QuantStep := 0;
+    end
+    else if QuantStep >= 32 then
+    begin
+      Frame := Following;
+      QuantStep := 0;
+    end;
+  end
+  else
+  begin
+    Following := Frame;
+    QuantStep := 0;
+  end;
+
+  IsLerp := QuantStep > 0;
+  Slot := Cardinal(((PtrUInt(Skinned) shr 4) xor
+    (PtrUInt(Cardinal(Frame)) * 2654435761) xor
+    (PtrUInt(Cardinal(Following)) * 2246822519) xor
+    (PtrUInt(Cardinal(QuantStep)) * 3266489917)) and cGpuBonePoseCacheMask);
+  Entry := @gGpuBonePoseCache[Slot];
+
+  if (Entry^.Mesh <> Skinned) or (Entry^.Frame <> Frame) or
+     (Entry^.Following <> Following) or (Entry^.QuantStep <> QuantStep) or
+     (Entry^.BoneCount <> BoneCount) or (Length(Entry^.Matrices) < BoneCount) then
+  begin
+    if Length(Entry^.Matrices) < BoneCount then
+      SetLength(Entry^.Matrices, BoneCount);
+    if not IsLerp then
+    begin
+      for B := 0 to BoneCount - 1 do
+      begin
+        BoneMatrices := Skinned.BoneFrames[B].LocalMatrixList;
+        if BoneMatrices = nil then Exit;
+        Entry^.Matrices[B] := BoneMatrices^[Frame];
+      end;
+    end
+    else
+    begin
+      QDelta := QuantStep * 0.03125;
+      for B := 0 to BoneCount - 1 do
+      begin
+        BoneMatrices := Skinned.BoneFrames[B].LocalMatrixList;
+        if BoneMatrices = nil then Exit;
+        MatrixLerp(BoneMatrices^[Frame], BoneMatrices^[Following], QDelta, Entry^.Matrices[B]);
+      end;
+    end;
+    Entry^.Mesh := Skinned;
+    Entry^.Frame := Frame;
+    Entry^.Following := Following;
+    Entry^.QuantStep := QuantStep;
+    Entry^.BoneCount := BoneCount;
+  end;
+
+  glUniformMatrix4fvARB(MatLoc, BoneCount, False, @Entry^.Matrices[0][0][0]);
+  glCallList(ListHandle);
+  if IsLerp then
+  begin
+    Skinned.FLastFrame := -1;
+    Inc(vGPUSkinnedMeshesLerpCount);
+  end
+  else
+  begin
+    Skinned.FLastFrame := Frame;
+    Inc(vGPUSkinnedMeshesCount);
+  end;
+  Skinned.FLastBatchFrame := -1;
+  Skinned.FLastIgnoreMaterials := False;
+  vGPUBonesCount := vGPUBonesCount + BoneCount;
+  vMeshesTriangleCount := vMeshesTriangleCount + Meshes.TriangleCount;
+  Inc(vMeshesRenderCount);
   Result := True;
 end;
 {$ENDIF}
@@ -3143,7 +3445,10 @@ begin
     Item := FCurrentItem;
     if Item = nil then Item := GetCurrentLODActorItem;
     if Item <> nil then
+    begin
       FrameInterpolation := Item.FrameInterpolation;
+      if TryFastGpuSkinnedLODRender(Self, Item, RCI) then Exit;
+    end;
     DoBaseRender(RCI);
   end;
 end;
@@ -3788,6 +4093,11 @@ begin
             Weight := ClampValue((BlendLast - (BlendFrame + CurrentFrameDelta)) / (BlendLast - BlendFirst), 0, 1)
           else
             Weight := 0;
+          {$IFDEF FPC}
+          if not FastPoolSkinnedLerpFrameToDrawArrays(TSkinnedMeshObject(Mesh), Frame, BlendFrame, Weight, Matrix,
+            PooledMeshData.PooledPositions.Data, PooledMeshData.PooledNormals.Data, PooledMeshData.PooledTexCoords.Data,
+            PooledMeshData.PooledVertexCount, RCI.IgnoreMaterials, True) then
+          {$ENDIF}
           TSkinnedMeshObject(Mesh).PoolBuildListBlendToDAExt(BlendFrame, Frame, Weight, Matrix,
             PooledMeshData.PooledPositions.Data, PooledMeshData.PooledNormals.Data, PooledMeshData.PooledTexCoords.Data,
             PooledMeshData.PooledVertexCount, RCI);
@@ -3844,9 +4154,16 @@ begin
             else
               Weight := 0;
             if Frame = Following then
+            begin
+              {$IFDEF FPC}
+              if not FastPoolSkinnedLerpFrameToDrawArrays(TSkinnedMeshObject(Mesh), Frame, BlendFrame, Weight, Matrix,
+                PooledMeshData.PooledPositions.Data, PooledMeshData.PooledNormals.Data, PooledMeshData.PooledTexCoords.Data,
+                PooledMeshData.PooledVertexCount, RCI.IgnoreMaterials, True) then
+              {$ENDIF}
               TSkinnedMeshObject(Mesh).PoolBuildListBlendToDAExt(BlendFrame, Frame, Weight, Matrix,
                 PooledMeshData.PooledPositions.Data, PooledMeshData.PooledNormals.Data, PooledMeshData.PooledTexCoords.Data,
-                PooledMeshData.PooledVertexCount, RCI)
+                PooledMeshData.PooledVertexCount, RCI);
+            end
             else
               TSkinnedMeshObject(Mesh).PoolBuildListLerpBlendToDAExt(BlendFrame, NextBlend, Frame, Following, CurrentFrameDelta, Weight, Matrix,
                 PooledMeshData.PooledPositions.Data, PooledMeshData.PooledNormals.Data, PooledMeshData.PooledTexCoords.Data,
@@ -4769,5 +5086,6 @@ finalization
   gPoolScratchPos := nil;
   gPoolScratchNorm := nil;
   gPoolBoneMatPtrs := nil;
+  gPoolLerpBoneMats := nil;
 {$ENDIF}
 end.
