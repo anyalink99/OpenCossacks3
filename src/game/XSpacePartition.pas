@@ -682,9 +682,10 @@ begin
   FlagsPtr := Ctx^.Flags;
   PadW := Ctx^.HalfCellW + Ctx^.FowPad;
   PadH := Ctx^.HalfCellH + Ctx^.FowPad;
-  for ColOff := StartIdx to EndIdx do
+  for ColOff := StartIdx to EndIdx - 1 do
   begin
     Col := Ctx^.MinCol + ColOff;
+    if (Col < 0) or (Col >= Ctx^.Partition.FColumns) then Continue;
     ColPtr := PSpaceSectorArray(@Ctx^.Partition.FSectors[Col][0]);
     CX := Ctx^.StartCX + ColOff * Ctx^.CellW;
     CZ := Ctx^.StartCZ;

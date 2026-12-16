@@ -541,12 +541,31 @@ end;
 
 { @routine $5712F4 TOSWSMOpenAL_DoDeactivate }
 procedure TOSWSMOpenAL.DoDeactivate;
+{$IFDEF CPUX86_64}
+var
+  Ctx: PALCcontext;
+  Dev: PALCdevice;
+{$ENDIF}
 begin
   try
     FOpenALActive := False;
     {$IFDEF CPUX86_64}
-    if Assigned(alcGetCurrentContext) and (alcGetCurrentContext() <> nil) then
-      alutExit;
+    if Assigned(alcGetCurrentContext) then
+    begin
+      Ctx := alcGetCurrentContext();
+      if Ctx <> nil then
+      begin
+        Dev := nil;
+        if Assigned(alcGetContextsDevice) then
+          Dev := alcGetContextsDevice(Ctx);
+        if Assigned(alcMakeContextCurrent) then
+          alcMakeContextCurrent(nil);
+        if Assigned(alcDestroyContext) then
+          alcDestroyContext(Ctx);
+        if (Dev <> nil) and Assigned(alcCloseDevice) then
+          alcCloseDevice(Dev);
+      end;
+    end;
     if IsOggVorbisLoaded then
       FreeOggVorbis;
     {$ELSE}
