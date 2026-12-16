@@ -4,12 +4,13 @@ interface
 
 uses {$IFNDEF LINUX}AppEvnts,{$ENDIF} Classes, Controls, Dialogs, ExtCtrls, Forms, SysUtils,
   {$IFNDEF LINUX}Messages,{$ENDIF}{$IFDEF FPC} LCLType, LMessages,{$ENDIF}
-  Types, XLocaleTable, XProject{$IFNDEF LINUX}, XVideoPlayer{$ENDIF}, XTypes;
+  Types, XLocaleTable, XProject{$IFNDEF LINUX}, XVideoPlayer{$ENDIF}, XTypes
+  {$IFDEF FPC}{$IFNDEF LINUX}, XLiveModSwitcher{$ENDIF}{$ENDIF};
 
 {$IFDEF FPC}
 {$IFNDEF LINUX}
 const
-  WM_START_ENGINE = WM_APP + 101;
+  WM_START_ENGINE = WM_APP + 100;
 {$ENDIF}
 {$ENDIF}
 
@@ -59,6 +60,7 @@ type
 {$IFNDEF LINUX}
     procedure WMHotKey(var Message: TWMHotKey); message WM_HOTKEY;
     procedure WMStartEngine(var Message: TLMessage); message WM_START_ENGINE;
+    procedure WMOc3ReloadMods(var Message: TLMessage); message WM_OC3_RELOAD_MODS;
 {$ENDIF}
     procedure CNKeyDown(var Message: TLMKey); message CN_KEYDOWN;
     procedure CNKeyUp(var Message: TLMKey); message CN_KEYUP;
@@ -101,6 +103,9 @@ type
     FLastResizeBorderStyle: TFormBorderStyle;
     FLastResizeViewerHandle: HWND;
     procedure FormShow(Sender: TObject);
+    procedure ApplyProjectWindowTitle;
+    procedure ConfigureProjectViewer(UseFullScreen: Boolean);
+    procedure PaintReloadSplash(const StatusText: AnsiString);
 {$ENDIF}
     procedure VideoFinished(Sender: TObject); // @addr $8F0A08
     procedure VideoTimerTick(Sender: TObject); // @addr $8F0A1C
@@ -137,7 +142,7 @@ uses XLan, OSWFullScreenViewer, OSWScreen, OSWTexture, OSWCrossPlatform, XViewer
   OSWSerializer, OSWUtils, XRenderer, XProgressBar, frmHelloScreen, XDMScript,
   OSWApplicationFileIO, OSWMod, OSWGeometry, OSWScene, {$IFNDEF LINUX}XWideTable,{$ENDIF}
   Graphics, {$IFNDEF LINUX}ShellAPI,{$ENDIF} XHardwareInfo, {$IFNDEF LINUX}XInternet, XDScriptMisc,{$ENDIF}
-  IniFiles, {$IFDEF FPC}{$IFNDEF LINUX}XDisplayModern, XPortSettings, {$ENDIF}{$IFDEF CPUX86_64}XScriptHandleTable, {$ENDIF}{$ENDIF}frmConfig, debug;
+  IniFiles, {$IFDEF FPC}{$IFNDEF LINUX}XDisplayModern, XPortSettings, XNativeSettingsInjector, {$ENDIF}{$IFDEF CPUX86_64}XScriptHandleTable, {$ENDIF}{$ENDIF}frmConfig, debug;
 
 {$IFNDEF FPC}
 type
@@ -343,6 +348,12 @@ begin
     FormHelloScreen.Show;
     Application.ProcessMessages;
   end;
+{$IFDEF FPC}
+{$IFNDEF LINUX}
+  if HandleAllocated then
+    LiveModRegisterMainWindow(Handle);
+{$ENDIF}
+{$ENDIF}
   Randomize;
   Project := TXProject.CreateInitialized(MainForm, ProjectFileName,
     Mode, MainForm.Handle, Self);
@@ -409,6 +420,8 @@ begin
     if not XDisplayModern.ApplyBorderlessFullscreen(Handle, -1) then
       SetBounds(0, 0, GetSystemMetrics(SM_CXSCREEN), GetSystemMetrics(SM_CYSCREEN));
   end;
+  if HandleAllocated then
+    LiveModRegisterMainWindow(Handle);
 {$ENDIF}
 {$ENDIF}
   SetFocus;
@@ -521,6 +534,12 @@ end;
 { @routine $8EED3C TMainForm_FormResize }
 procedure TMainForm.FormResize(Sender: TObject);
 begin
+{$IFDEF FPC}
+{$IFNDEF LINUX}
+  if IsLiveModReloadInProgress then
+    Exit;
+{$ENDIF}
+{$ENDIF}
   if Assigned(Project) then
   begin
 {$IFDEF FPC}
@@ -1440,6 +1459,12 @@ end;
 { @routine $8F0884 TMainForm_ApplicationEventsActivate }
 procedure TMainForm.ApplicationEventsActivate(Sender: TObject);
 begin
+{$IFDEF FPC}
+{$IFNDEF LINUX}
+  if IsLiveModReloadInProgress then
+    Exit;
+{$ENDIF}
+{$ENDIF}
   if Assigned(Project) and Assigned(Project.FViewer) and (Project.FProjectMode = pmRun)
     {$IFNDEF LINUX}and (VideoForm = nil){$ENDIF} and not ChangingActivation then
   begin
@@ -1457,6 +1482,12 @@ end;
 { @routine $8F0918 TMainForm_ApplicationEventsDeactivate }
 procedure TMainForm.ApplicationEventsDeactivate(Sender: TObject);
 begin
+{$IFDEF FPC}
+{$IFNDEF LINUX}
+  if IsLiveModReloadInProgress then
+    Exit;
+{$ENDIF}
+{$ENDIF}
   if Assigned(Project) and Assigned(Project.FViewer) and (Project.FProjectMode = pmRun)
     {$IFNDEF LINUX}and (VideoForm = nil){$ENDIF} and not ChangingActivation then
   begin
@@ -1520,6 +1551,12 @@ end;
 { @routine $8F0A78 TMainForm_OnFrameTimer }
 procedure TMainForm.OnFrameTimer(Sender: TObject);
 begin
+{$IFDEF FPC}
+{$IFNDEF LINUX}
+  if IsLiveModReloadInProgress then
+    Exit;
+{$ENDIF}
+{$ENDIF}
   if Assigned(Project) then
   begin
     Project.CalcPerformanceLAN;
@@ -1548,6 +1585,8 @@ end;
 {$IFNDEF LINUX}
 procedure TMainForm.FormShow(Sender: TObject);
 begin
+  if HandleAllocated then
+    LiveModRegisterMainWindow(Handle);
   if (not FStartedRunMode) and Assigned(Project) and (Project.FProjectMode <> pmRun) and HandleAllocated then
     PostMessage(Handle, WM_START_ENGINE, 0, 0);
 end;
@@ -1555,8 +1594,283 @@ end;
 procedure TMainForm.WMStartEngine(var Message: TLMessage);
 begin
   Message.Result := 0;
+  if IsLiveModReloadInProgress then
+    Exit;
   if (not FStartedRunMode) and Assigned(Project) and (Project.FProjectMode <> pmRun) then
     FormPaint(Self);
+end;
+
+procedure TMainForm.ApplyProjectWindowTitle;
+var
+  WideTitle: WideString;
+begin
+  if (Project = nil) or (Project.Resources = nil) then
+    Exit;
+
+  Application.Title := Project.Resources.FLocaleTable.GetValueByKey('CORE.APP.TITLE');
+  if Application.Title = '' then
+  begin
+    Application.Title := Application.ExeName;
+    if Project.Resources.FWideTable.GetValueByKey('CORE.APP.TITLE') <> '' then
+      SetWindowTextW(Handle, PWideChar(Project.Resources.FWideTable.GetValueByKey('CORE.APP.TITLE')));
+  end;
+
+  WideTitle := Project.Resources.FWideTable.GetValueByKey('CORE.APP.TITLE');
+  if WideTitle <> '' then
+  begin
+    Caption := UTF8Encode(WideTitle);
+    Application.Title := Caption;
+    if HandleAllocated then
+      SetWindowTextW(Handle, PWideChar(WideTitle));
+  end
+  else if (Application.Title <> '') and (Application.Title <> Application.ExeName) then
+  begin
+    Caption := Application.Title;
+    if HandleAllocated then
+      SetWindowTextW(Handle, PWideChar(WideString(Application.Title)));
+  end
+  else
+  begin
+    Caption := 'Cossacks 3';
+    Application.Title := 'Cossacks 3';
+    if HandleAllocated then
+      SetWindowTextW(Handle, PWideChar(WideString('Cossacks 3')));
+  end;
+end;
+
+procedure TMainForm.ConfigureProjectViewer(UseFullScreen: Boolean);
+begin
+  if (Project = nil) or (Project.FViewer = nil) then
+    Exit;
+
+  if not UseFullScreen then
+  begin
+    Project.FViewer.SetViewerMode(vmWindow);
+    FullScreenModeIndex := Project.FViewer.FFullScreenViewer.FVideoModeIndex;
+  end
+  else
+  begin
+    Project.FViewer.SetViewerMode(vmFullScreen);
+    FullScreenModeIndex := Project.FViewer.FFullScreenViewer.FVideoModeIndex;
+    if GetPortSettings^.RefreshRateHz > 0 then
+    begin
+      ReadVideoModes;
+      if (FullScreenModeIndex >= 0) and (FullScreenModeIndex < vNumberVideoModes) then
+        FullScreenModeIndex := GetIndexFromResolution(
+          vVideoModes[FullScreenModeIndex].Width,
+          vVideoModes[FullScreenModeIndex].Height,
+          32,
+          GetPortSettings^.RefreshRateHz)
+      else
+        FullScreenModeIndex := GetIndexFromResolution(
+          Screen.Width, Screen.Height, 32, GetPortSettings^.RefreshRateHz);
+    end;
+    Project.FViewer.FFullScreenViewer.SetScreenMode(FullScreenModeIndex);
+  end;
+
+  Project.FViewer.BeginUpdate;
+  with Project.FViewer do
+  begin
+    FFullScreenViewer.FOnPaint := FormPaint;
+    SetLeft(0);
+  end;
+  Project.FViewer.SetTop(0);
+  Project.FViewer.GetBuffer.FogEnvironment.SetFogStart(25);
+  Project.FViewer.GetBuffer.FogEnvironment.SetFogEnd(50);
+  Project.FViewer.GetBuffer.FogEnvironment.SetFogDistance(fdEyeRadial);
+  Project.FViewer.GetBuffer.SetBackgroundColor(0);
+  Project.FViewer.GetBuffer.AmbientColor.SetColorVector(clrWhite);
+  Project.FViewer.GetBuffer.SetFogEnable(True);
+  Project.FViewer.GetBuffer.SetShadeModel(smSmooth);
+  if Project.FViewer.GetViewerMode = vmWindow then
+    Project.FViewer.SetRefreshRate(0);
+  if not (roTwoSideLighting in Project.FViewer.GetBuffer.ContextOptions) then
+    Project.FViewer.GetBuffer.SetContextOptions(Project.FViewer.GetBuffer.ContextOptions + [roTwoSideLighting]);
+  if Project.FViewer.GetViewerMode = vmWindow then
+  begin
+    Project.FViewer.SetAlign(alClient);
+    Project.FViewer.SetSize(ClientWidth, ClientHeight);
+  end;
+  Project.FViewer.SetOnMouseUp(MouseUp);
+  Project.FViewer.SetOnMouseDown(MouseDown);
+  Project.FViewer.SetOnMouseMove(MouseMove);
+  Project.FViewer.SetOnMouseWheel(MouseWheel);
+  Project.FViewer.FFullScreenViewer.SetScreenDepth(sd32bits);
+  Project.FViewer.EndUpdate;
+
+  if (Project.FViewer.GetViewerMode = vmWindow) and (ClientWidth > 0) and (ClientHeight > 0) and
+     Assigned(Project.FViewer.FWindow) and Project.FViewer.FWindow.HandleAllocated then
+  begin
+    FLastResizeWidth := ClientWidth;
+    FLastResizeHeight := ClientHeight;
+    FLastResizeBorderStyle := BorderStyle;
+    FLastResizeViewerHandle := Project.FViewer.FWindow.Handle;
+  end;
+end;
+
+procedure TMainForm.PaintReloadSplash(const StatusText: AnsiString);
+var
+  DC: HDC;
+  R: TRect;
+  BgBrush: HBRUSH;
+  OldBkMode: Integer;
+  OldColor: COLORREF;
+  WideMsg: WideString;
+begin
+  if (not HandleAllocated) or (ClientWidth <= 0) or (ClientHeight <= 0) then
+    Exit;
+
+  DC := GetDC(Handle);
+  if DC = 0 then
+    Exit;
+  try
+    R.Left := 0;
+    R.Top := 0;
+    R.Right := ClientWidth;
+    R.Bottom := ClientHeight;
+    BgBrush := CreateSolidBrush(RGB(20, 16, 12));
+    try
+      FillRect(DC, R, BgBrush);
+    finally
+      DeleteObject(BgBrush);
+    end;
+    OldBkMode := SetBkMode(DC, TRANSPARENT);
+    OldColor := SetTextColor(DC, RGB(229, 206, 158));
+    try
+      WideMsg := UTF8Decode(StatusText);
+      DrawTextW(DC, PWideChar(WideMsg), Length(WideMsg), R,
+        DT_CENTER or DT_VCENTER or DT_SINGLELINE or DT_NOPREFIX);
+    finally
+      SetTextColor(DC, OldColor);
+      SetBkMode(DC, OldBkMode);
+    end;
+  finally
+    ReleaseDC(Handle, DC);
+  end;
+end;
+
+procedure TMainForm.WMOc3ReloadMods(var Message: TLMessage);
+var
+  WasFullScreen: Boolean;
+  CreateMode: TXViewerMode;
+begin
+  Message.Result := 0;
+  LiveModCancelReloadRequest;
+
+  if IsLiveModReloadInProgress then
+    Exit;
+  if not LiveModCanReloadNow then
+    Exit;
+
+  LiveModSetReloadInProgress(True);
+  try
+    try
+      WasFullScreen := Assigned(Project) and Assigned(Project.FViewer) and
+        (Project.FViewer.GetViewerMode = vmFullScreen);
+
+      if Assigned(Timer) then
+        Timer.Enabled := False;
+      OnPaint := nil;
+
+      if Assigned(Project) then
+      begin
+        if Assigned(Project.FCadencer) then
+          Project.FCadencer.SetEnabled(False);
+        if Assigned(Project.FSoundManager) and Assigned(Project.FSoundManager.GetActiveManager) then
+          Project.FSoundManager.GetActiveManager.StopAllSources;
+        Project.WaitForPathDataThread;
+      end;
+
+      SetNativeSettingsManualOpen(False);
+      UpdateNativeSettingsInjector(nil);
+
+      Caption := 'Cossacks 3 - Reloading mods...';
+      if HandleAllocated then
+        SetWindowTextW(Handle, PWideChar(WideString('Cossacks 3 - Reloading mods...')));
+      Application.ProcessMessages;
+
+      { Cleanly destroy old TXProject (frees GL context, FViewer, FRenderer, FMap,
+        Resources, FSoundManager, etc. and clears gProject) }
+      FreeAndNil(Project);
+      gProject := nil;
+
+      PaintReloadSplash('Reloading mods...');
+      Application.ProcessMessages;
+
+      { Cleanly reset and release the global DMScript singleton so CreateInitialized
+        rebuilds scripts from a 100% cold-boot clean slate }
+      if IsDMScriptInitialized then
+      begin
+        DMScript.CleanFramework(True);
+        DMScript.CleanGlobal;
+        if DMScript.FParserRoot <> nil then
+        begin
+          DMScript.FParserRoot.Clear;
+          DMScript.FActiveParser := DMScript.FParserRoot;
+        end;
+        ReleaseDMScript;
+      end;
+
+      { Apply pending mod states, save mods.ini, flush RAM/GPU/JIT/handle/hook caches,
+        reload VFS, and reconcile Steam Workshop entries }
+      LiveModApplyPendingAndReloadVFS;
+
+      PaintReloadSplash('Loading project and scripts...');
+      Application.ProcessMessages;
+
+      { Recreate TXProject using the exact cold-boot sequence (while IsLiveModReloadInProgress
+        is True, XDMScript pumps Application.ProcessMessages every 35-40 ms) }
+      if WasFullScreen then
+        CreateMode := vmNone
+      else
+        CreateMode := vmWindow;
+      Project := TXProject.CreateInitialized(MainForm, ProjectFileName,
+        CreateMode, MainForm.Handle, Self);
+      Project.FCadencer.SetEnabled(False);
+
+      { Re-verify mod states after LoadFromFileProject / resource.script in case
+        SteamPrepareWorkshop touched FMods }
+      LiveModReconcileAfterProjectLoad;
+
+      ApplyProjectWindowTitle;
+      ConfigureProjectViewer(WasFullScreen);
+      OnCloseQuery := FormCloseQuery;
+      if HandleAllocated then
+        LiveModRegisterMainWindow(Handle);
+
+      { Run exact cold-boot FormPaint startup (SetMode(pmRun) + StartMapFile / GenerateGameMap) }
+      FStartedRunMode := False;
+      FormPaint(Self);
+
+      if Assigned(Project) and Assigned(Project.FCadencer) then
+        Project.FCadencer.SetEnabled(True);
+      if Assigned(Timer) then
+        Timer.Enabled := True;
+
+      LiveModFinalizeReloadStatus;
+      if Assigned(Project) and Assigned(Project.FViewer) then
+        Project.FViewer.Invalidate;
+    except
+      on E: Exception do
+      begin
+        eLog('OnException: WMOc3ReloadMods: %s: %s', [E.ClassName, E.Message]);
+        LiveModSetLastStatus(E.ClassName + ': ' + E.Message);
+        if Assigned(Project) then
+        begin
+          try
+            Project.UnlockUpdating;
+            if Assigned(Project.FCadencer) then
+              Project.FCadencer.SetEnabled(True);
+          except
+          end;
+        end;
+        if Assigned(Timer) then
+          Timer.Enabled := True;
+      end;
+    end;
+  finally
+    LiveModSetReloadInProgress(False);
+  end;
 end;
 {$ENDIF}
 {$ENDIF}

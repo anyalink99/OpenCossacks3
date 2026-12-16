@@ -13,15 +13,17 @@ unit XLiveModSwitcher;
     vApplicationFileIO.FMods, resolves real human-readable titles (from
     TOSWModDat, mod.ini/mod.dat/mod.cfg, readme.txt, locale files, or Steam
     Workshop ACF metadata), stages pending enable/disable toggles, persists
-    mods.ini, and performs a full safe deferred hot-reload in Main Menu:
+    mods.ini, and coordinates an asynchronous clean-slate TXProject hot-reload
+    via WM_OC3_RELOAD_MODS on the running TMainForm window:
       1. Refuses mid-match / LAN / replay / editor switches safely.
-      2. Suspends progress and pathfinding worker threads and stops active audio.
-      3. Flushes VFS RAM cache (XAssetCache), GPU caches (XGPUInstancer,
-         terrain sectors, water/PHDR shaders, textures, materials, LOD actors,
-         imposters, buttons, decals, PFX, patterns), and JIT64/handle caches.
-      4. Persists mods.ini and reloads VFS (FMods + FDlc + FPaks).
-      5. Reloads Project, Resources, Global/Framework scripts, State Machines,
-         and recreates the Main Menu GUI live with zero disk cache.
+      2. Posts WM_OC3_RELOAD_MODS outside active GUI callbacks and DoProgress.
+      3. Flushes VFS RAM cache (XAssetCache), GPU caches (XGPUInstancer),
+         JIT64, 64-bit script handles, and oc3_mods script hooks
+         (XScriptModHooks).
+      4. Persists mods.ini, reloads VFS (FMods + FDlc + FPaks), and reconciles
+         Steam Workshop FFileIDs so Workshop never adds enabled duplicates.
+      5. TMainForm cleanly destroys and recreates TXProject + DMScript with
+         responsive message pumping and zero disk cache.
 ===============================================================================}
 
 {$IFDEF FPC}
@@ -35,7 +37,10 @@ unit XLiveModSwitcher;
 interface
 
 uses
-  SysUtils;
+  SysUtils{$IFNDEF LINUX}, Windows, Messages{$ENDIF};
+
+const
+  WM_OC3_RELOAD_MODS = {$IFNDEF LINUX}WM_APP + 101{$ELSE}$8000 + 101{$ENDIF};
 
 type
   {$IFNDEF FPC}
@@ -46,9 +51,13 @@ type
       {$IF not Declared(PtrInt)}
   PtrInt = Integer;
       {$IFEND}
+      {$IF not Declared(PtrUInt)}
+  PtrUInt = Cardinal;
+      {$IFEND}
     {$ELSE}
   UInt64 = Int64;
   PtrInt = Integer;
+  PtrUInt = Cardinal;
     {$ENDIF}
   {$ENDIF}
 
@@ -69,11 +78,18 @@ function LiveModGetEntry(Index: Integer): TLiveModEntry;
 procedure LiveModTogglePending(Index: Integer);
 procedure LiveModSetPending(Index: Integer; Enabled: Boolean);
 function LiveModHasPendingChanges: Boolean;
+function LiveModCanReloadNow: Boolean;
+procedure LiveModRegisterMainWindow(HostWnd: {$IFNDEF LINUX}HWND{$ELSE}PtrUInt{$ENDIF});
 procedure LiveModRequestReload;
 function LiveModIsReloadRequested: Boolean;
 procedure LiveModCancelReloadRequest;
 function LiveModLastStatus: AnsiString;
+procedure LiveModSetLastStatus(const Status: AnsiString);
 function IsLiveModReloadInProgress: Boolean;
+procedure LiveModSetReloadInProgress(InProgress: Boolean);
+procedure LiveModApplyPendingAndReloadVFS;
+procedure LiveModReconcileAfterProjectLoad;
+procedure LiveModFinalizeReloadStatus;
 procedure PumpReloadMessages(ProjectObj: TObject; PartIndex: Integer = -1;
   Percent: Integer = -1; Force: Boolean = False; AllowInvalidate: Boolean = True);
 function LiveModExecuteDeferredReload(ProjectObj: TObject): Boolean;
@@ -81,34 +97,22 @@ function LiveModExecuteDeferredReload(ProjectObj: TObject): Boolean;
 implementation
 
 uses
-  {$IFNDEF LINUX}Windows,{$ENDIF}
   Classes,
+  Forms,
   OSWMod,
   OSWApplicationFileIO,
-  OSWContext,
   OSWScene,
-  OSWTexture,
-  OSWSound,
   XTypes,
   XProject,
-  XResource,
-  XMap,
-  XWorld,
-  XHeightField,
   XRenderer,
   XProgressBar,
-  XProgressBarCollection,
-  XGui,
-  XStateMachine,
   XDMScript,
   XRecordManager,
   XLan,
-  XSound,
-  XPattern,
   XAssetCache,
   XGPUInstancer,
   XScriptJIT64,
-  {$IFDEF FPC}{$IFNDEF LINUX}XNativeSettingsInjector,{$ENDIF}{$ENDIF}
+  XScriptModHooks,
   {$IFDEF CPUX86_64}{$IFDEF FPC}XScriptHandleTable,{$ENDIF}{$ENDIF}
   debug;
 
@@ -119,9 +123,8 @@ type
   end;
 
 const
-  cDefaultProjectFile = 'data\projects\project.main.prj';
   cReturnToMainMenuMsg = 'Return to Main Menu before switching mods';
-  cReloadPumpIntervalMs = 40;
+  cReloadPumpIntervalMs = 35;
 
 var
   gLiveMods: array of TLiveModInternal;
@@ -131,6 +134,7 @@ var
   gInPumpMessages: Boolean = False;
   gProgressBarRenderSafe: Boolean = False;
   gReloadProject: TXProject = nil;
+  gMainHostWnd: {$IFNDEF LINUX}HWND{$ELSE}PtrUInt{$ENDIF} = 0;
   gLastReloadPumpMs: {$IFDEF FPC}QWord{$ELSE}DWORD{$ENDIF} = 0;
   gLastStatus: AnsiString = '';
 
@@ -747,9 +751,100 @@ begin
   end;
 end;
 
-procedure LiveModRequestReload;
+function IsInMainMenuSafeForModSwitch(Proj: TXProject): Boolean;
+var
+  GameModePtr: Pointer;
+  GameModeVal: Integer;
 begin
+  Result := False;
+  if Proj = nil then
+    Exit;
+
+  { Refuse while in Map Editor }
+  if Proj.FProjectMode = pmEdit then
+    Exit;
+
+  { Refuse during any LAN/Multiplayer session or Replay playback }
+  if Proj.FRecordManager <> nil then
+  begin
+    if Proj.FRecordManager.FMode <> lmNone then
+      Exit;
+    if Proj.FRecordManager.FGameMode = rgmReplay then
+      Exit;
+    {$IFDEF FPC}{$IFNDEF LINUX}
+    if Proj.FRecordManager.IsReplayActive then
+      Exit;
+    {$ENDIF}{$ENDIF}
+  end;
+
+  { Authoritative check: Cossacks 3 script global gInterface.gamemode
+    (0 = gc_gamemode_mainmenu; 1 = game, 2 = editor, 3 = spectator,
+     4 = replay, 5 = endgamestatistics) }
+  if IsDMScriptInitialized then
+  begin
+    GameModePtr := DMScript.GetPointerGlobalVariable('gInterface', 'gamemode');
+    if GameModePtr <> nil then
+    begin
+      GameModeVal := PInteger(GameModePtr)^;
+      Result := (GameModeVal = 0);
+      Exit;
+    end;
+  end;
+
+  { Fallback if gInterface is unavailable (e.g. broken script mod):
+    an active match has an assigned local player in GameManager }
+  if (Proj.FGameManager <> nil) and (Proj.FGameManager.FPlayer <> nil) then
+    Exit;
+
+  Result := True;
+end;
+
+function LiveModCanReloadNow: Boolean;
+begin
+  Result := False;
+  if (gProject = nil) or (vApplicationFileIO = nil) or (vApplicationFileIO.FMods = nil) then
+    Exit;
+  Result := IsInMainMenuSafeForModSwitch(gProject);
+end;
+
+procedure LiveModRegisterMainWindow(HostWnd: {$IFNDEF LINUX}HWND{$ELSE}PtrUInt{$ENDIF});
+begin
+  gMainHostWnd := HostWnd;
+end;
+
+procedure LiveModRequestReload;
+{$IFNDEF LINUX}
+var
+  TargetWnd: HWND;
+{$ENDIF}
+begin
+  if gReloadInProgress then
+    Exit;
+
+  if not LiveModCanReloadNow then
+  begin
+    gReloadRequested := False;
+    gLastStatus := cReturnToMainMenuMsg;
+    Exit;
+  end;
+
+  if not LiveModHasPendingChanges then
+  begin
+    gReloadRequested := False;
+    gLastStatus := 'No pending mod changes';
+    Exit;
+  end;
+
   gReloadRequested := True;
+  {$IFNDEF LINUX}
+  TargetWnd := gMainHostWnd;
+  if (TargetWnd = 0) and (gProject <> nil) and (gProject.FViewer <> nil) and
+     (gProject.FViewer.GetForm <> nil) and gProject.FViewer.GetForm.HandleAllocated then
+    TargetWnd := gProject.FViewer.GetForm.Handle;
+
+  if (TargetWnd <> 0) and Windows.IsWindow(TargetWnd) then
+    Windows.PostMessage(TargetWnd, WM_OC3_RELOAD_MODS, 0, 0);
+  {$ENDIF}
 end;
 
 function LiveModIsReloadRequested: Boolean;
@@ -767,9 +862,23 @@ begin
   Result := gLastStatus;
 end;
 
+procedure LiveModSetLastStatus(const Status: AnsiString);
+begin
+  gLastStatus := Status;
+end;
+
 function IsLiveModReloadInProgress: Boolean;
 begin
   Result := gReloadInProgress;
+end;
+
+procedure LiveModSetReloadInProgress(InProgress: Boolean);
+begin
+  gReloadInProgress := InProgress;
+  gLastReloadPumpMs := 0;
+  gProgressBarRenderSafe := False;
+  if not InProgress then
+    gReloadProject := nil;
 end;
 
 procedure PumpReloadMessages(ProjectObj: TObject; PartIndex: Integer = -1;
@@ -788,11 +897,8 @@ begin
   else
     Proj := gReloadProject;
 
-  if Proj = nil then
-    Exit;
-
   ProgressChanged := False;
-  if (PartIndex >= 0) and (Percent >= 0) and
+  if (Proj <> nil) and (PartIndex >= 0) and (Percent >= 0) and
      (Proj.RenderTree <> nil) and (Proj.RenderTree.FProgressBar <> nil) and
      Proj.RenderTree.FProgressBar.FLayoutLoaded then
   begin
@@ -818,7 +924,7 @@ begin
   gLastReloadPumpMs := NowMs;
   gInPumpMessages := True;
   try
-    if AllowInvalidate and gProgressBarRenderSafe and
+    if (Proj <> nil) and AllowInvalidate and gProgressBarRenderSafe and
        (Proj.FViewer <> nil) and (Proj.RenderTree <> nil) and
        (Proj.RenderTree.Scene <> nil) and Assigned(Proj.RenderTree.Scene.CurrentBuffer) and
        (Proj.RenderTree.FProgressBar <> nil) and
@@ -827,64 +933,12 @@ begin
       if Force or ProgressChanged or ElapsedEnough then
         Proj.FViewer.Invalidate;
     end;
-    Proj.ProcessMessages;
+    if Proj <> nil then
+      Proj.ProcessMessages
+    else if Forms.Application <> nil then
+      Forms.Application.ProcessMessages;
   finally
     gInPumpMessages := False;
-  end;
-end;
-
-function ShowReloadLoadingScreen(Proj: TXProject; InitialStage, InitialPercent: Integer): Boolean;
-var
-  PB: TXProgressBar;
-  Col: TXProgressBarCollection;
-  BarIdx: Integer;
-  BarFile: AnsiString;
-begin
-  Result := False;
-  gProgressBarRenderSafe := False;
-  if (Proj = nil) or (Proj.RenderTree = nil) or (Proj.RenderTree.FProgressBar = nil) then
-    Exit;
-
-  PB := Proj.RenderTree.FProgressBar;
-  PB.FinishProgress;
-  PB.ClearParts;
-  PB.AddPart(15); { Stage 0: Teardown & cache flush }
-  PB.AddPart(25); { Stage 1: VFS + Project & Resources reload }
-  PB.AddPart(35); { Stage 2: Global scripts & framework compilation }
-  PB.AddPart(25); { Stage 3: Main Menu & map initialization }
-
-  BarFile := '';
-  if (Proj.Resources <> nil) and (Proj.Resources.FProgressBarCollection <> nil) then
-  begin
-    Col := Proj.Resources.FProgressBarCollection;
-    BarIdx := -1;
-    if (Proj.FMap <> nil) and (Proj.FMap.FLoadProgressBarActiveIndex >= 0) and
-       (Proj.FMap.FLoadProgressBarActiveIndex < Col.Count) then
-      BarIdx := Proj.FMap.FLoadProgressBarActiveIndex;
-    if (BarIdx < 0) and (Proj.Resources.FProgressBarLoadName <> '') then
-      BarIdx := Col.IndexByName(Proj.Resources.FProgressBarLoadName);
-    if (BarIdx < 0) and (Col.Count > 0) then
-      BarIdx := 0;
-    if (BarIdx >= 0) and (BarIdx < Col.Count) then
-      BarFile := Col.GetFileByIndex(BarIdx);
-  end;
-
-  if (BarFile <> '') and FileStreamExists(BarFile) then
-  begin
-    PB.LoadFromFile(BarFile);
-    PB.FFullScreen := True;
-  end;
-
-  if PB.FLayoutLoaded then
-  begin
-    PB.BeginProgress;
-    if InitialStage >= 1 then PB.UpdateProgress(0, 100);
-    if InitialStage >= 2 then PB.UpdateProgress(1, 100);
-    if InitialStage >= 3 then PB.UpdateProgress(2, 100);
-    if (InitialStage >= 0) and (InitialStage <= 3) then
-      PB.UpdateProgress(InitialStage, InitialPercent);
-    gProgressBarRenderSafe := True;
-    Result := True;
   end;
 end;
 
@@ -965,534 +1019,120 @@ begin
   ModLibrary.PreIO;
 end;
 
-{------------------------------------------------------------------------------
-  Main Menu Safety Check & Full Live Hot-Reload Pipeline
-------------------------------------------------------------------------------}
-
-function IsInMainMenuSafeForModSwitch(Proj: TXProject): Boolean;
+procedure LiveModApplyPendingAndReloadVFS;
 var
-  GameModePtr: Pointer;
-  GameModeVal: Integer;
-begin
-  Result := False;
-  if Proj = nil then
-    Exit;
-
-  { Refuse while in Map Editor }
-  if Proj.FProjectMode = pmEdit then
-    Exit;
-
-  { Refuse during any LAN/Multiplayer session or Replay playback }
-  if Proj.FRecordManager <> nil then
-  begin
-    if Proj.FRecordManager.FMode <> lmNone then
-      Exit;
-    if Proj.FRecordManager.FGameMode = rgmReplay then
-      Exit;
-    {$IFDEF FPC}{$IFNDEF LINUX}
-    if Proj.FRecordManager.IsReplayActive then
-      Exit;
-    {$ENDIF}{$ENDIF}
-  end;
-
-  { Authoritative check: Cossacks 3 script global gInterface.gamemode
-    (0 = gc_gamemode_mainmenu; 1 = game, 2 = editor, 3 = spectator,
-     4 = replay, 5 = endgamestatistics) }
-  if IsDMScriptInitialized then
-  begin
-    GameModePtr := DMScript.GetPointerGlobalVariable('gInterface', 'gamemode');
-    if GameModePtr <> nil then
-    begin
-      GameModeVal := PInteger(GameModePtr)^;
-      Result := (GameModeVal = 0);
-      Exit;
-    end;
-  end;
-
-  { Fallback if gInterface is unavailable (e.g. broken script mod):
-    an active match has an assigned local player in GameManager }
-  if (Proj.FGameManager <> nil) and (Proj.FGameManager.FPlayer <> nil) then
-    Exit;
-
-  Result := True;
-end;
-
-procedure FlushProjectGpuAndResourceCaches(Proj: TXProject);
-var
-  I: Integer;
-  LibTex: TOSWLibTexture;
-begin
-  { 1. GPU Instancer static mesh VBOs, IBOs, instance buffers & shader programs }
-  GpuInstancerInvalidateAll;
-
-  if Proj = nil then
-    Exit;
-
-  { 2. Terrain sectors & water shader handles }
-  if Proj.GetTerrain <> nil then
-  begin
-    if Proj.GetTerrain.FHeightField <> nil then
-      Proj.GetTerrain.FHeightField.DoReleaseSectors;
-    if (Proj.GetTerrain.WaterManager <> nil) and (Proj.GetTerrain.WaterManager.Shader <> nil) then
-      Proj.GetTerrain.WaterManager.Shader.DoDestroyHandles;
-  end;
-
-  { 3. Post-processing HDR FBOs & shader library }
-  if (Proj.RenderTree <> nil) and (Proj.RenderTree.PHDR <> nil) then
-  begin
-    Proj.RenderTree.PHDR.DestroyHandles;
-    Proj.RenderTree.PHDR.DestroyShaderLib;
-  end;
-
-  { 4. Textures, materials, LOD actors/imposters, buttons, decals, PFX, patterns }
-  if Proj.Resources <> nil then
-  begin
-    { Context is already active when called from LiveModExecuteDeferredReload }
-    Proj.Resources.UnloadTextures(False);
-
-    if Proj.Resources.FGUITextureLibrary <> nil then
-    begin
-      for I := 0 to Proj.Resources.FGUITextureLibrary.Count - 1 do
-      begin
-        LibTex := Proj.Resources.FGUITextureLibrary.GetLibTextureByIndex(I);
-        if (LibTex <> nil) and (LibTex.Texture <> nil) then
-          LibTex.Texture.DestroyHandles;
-      end;
-    end;
-
-    if Proj.Resources.FPFXMaterialLibrary <> nil then
-      Proj.Resources.FPFXMaterialLibrary.UnloadTex;
-
-    if Proj.Resources.FParticleFX <> nil then
-      Proj.Resources.FParticleFX.Clean;
-
-    if Proj.Resources.FPatternCollection <> nil then
-      Proj.Resources.FPatternCollection.UnloadPatterns(True, True);
-  end;
-end;
-
-procedure ReloadAuxiliaryStateMachines(Proj: TXProject);
-var
-  I: Integer;
-  Machine, GuiSM, MapSM, UserSM: TXStateMachine;
-  SavedScript: AnsiString;
-  SavedTag: PtrInt;
-begin
-  if (Proj = nil) or (Proj.FMachineLibrary = nil) then
-    Exit;
-
-  GuiSM := nil;
-  if Proj.GetGuiBaseControl <> nil then
-    GuiSM := Proj.GetGuiBaseControl.FStateMachine;
-  MapSM := nil;
-  if Proj.FMap <> nil then
-    MapSM := Proj.FMap.StateMachine;
-  UserSM := nil;
-  if Proj.FUserProfile <> nil then
-    UserSM := Proj.FUserProfile.FStateMachine;
-
-  for I := 0 to Proj.FMachineLibrary.Count - 1 do
-  begin
-    Machine := Proj.FMachineLibrary.Get(I);
-    if (Machine = nil) or (Machine = GuiSM) or (Machine = MapSM) or (Machine = UserSM) then
-      Continue;
-    SavedScript := Trim(Machine.FFileScript);
-    if (SavedScript <> '') and FileStreamExists(SavedScript) then
-    begin
-      SavedTag := Machine.FTagObjectByStateMachine;
-      Machine.LoadFromTextFile(SavedScript);
-      Machine.FTagObjectByStateMachine := SavedTag;
-    end;
-  end;
-end;
-
-function LiveModExecuteDeferredReload(ProjectObj: TObject): Boolean;
-var
-  Proj: TXProject;
   ModLibrary: TOSWModLibrary;
-  ModLib: TOSWModLib;
-  GuiCtrl: TXBaseControl;
-  NewContext: TOSWContext;
-  SndMgr: TOSWSoundManager;
-  GameModePtr: Pointer;
-  SavedFileName, IniFile: AnsiString;
-  SavedMode: TXProjectMode;
-  SavedWidth, SavedHeight, I, ActiveCount: Integer;
-  PathSuspended, HaveSavedVolumes, SavedCadencerEnabled, HasStartMap: Boolean;
-  SavedMaster, SavedMusic, SavedAmbient, SavedSFX, SavedVoice, SavedInterface: Single;
+  IniFile: AnsiString;
 begin
-  Result := False;
-  gReloadRequested := False;
-
-  if gReloadInProgress then
-    Exit;
-
-  if (ProjectObj = nil) or (not (ProjectObj is TXProject)) then
-  begin
-    gLastStatus := 'Invalid project instance';
-    Exit;
-  end;
-
-  Proj := TXProject(ProjectObj);
-
   if (vApplicationFileIO = nil) or (vApplicationFileIO.FMods = nil) then
-  begin
-    gLastStatus := 'Mod library is not initialized';
     Exit;
-  end;
-
-  if not IsInMainMenuSafeForModSwitch(Proj) then
-  begin
-    gLastStatus := cReturnToMainMenuMsg;
-    Exit;
-  end;
 
   if not gListInitialized then
     LiveModRefreshList;
 
-  gReloadInProgress := True;
-  gReloadProject := Proj;
-  gLastReloadPumpMs := 0;
-  gProgressBarRenderSafe := False;
-  PathSuspended := False;
-  HaveSavedVolumes := False;
-  SavedCadencerEnabled := False;
-  SavedMaster := 1.0;
-  SavedMusic := 1.0;
-  SavedAmbient := 1.0;
-  SavedSFX := 1.0;
-  SavedVoice := 1.0;
-  SavedInterface := 1.0;
+  ModLibrary := vApplicationFileIO.FMods;
 
-  try
-    try
-      ModLibrary := vApplicationFileIO.FMods;
-
-      { Save project identity, map dimensions, mode, cadencer state, and audio mixer levels }
-      SavedFileName := Trim(Proj.FProjectFileName);
-      if SavedFileName = '' then
-        SavedFileName := cDefaultProjectFile;
-      SavedMode := Proj.FProjectMode;
-      if SavedMode = pmNone then
-        SavedMode := pmRun;
-
-      if Proj.FCadencer <> nil then
-      begin
-        SavedCadencerEnabled := Proj.FCadencer.Enabled;
-        Proj.FCadencer.SetEnabled(False);
-      end;
-
-      SavedWidth := 128;
-      SavedHeight := 128;
-      if Proj.FMap <> nil then
-      begin
-        if Proj.FMap.FWidth > 0 then
-          SavedWidth := Proj.FMap.FWidth;
-        if Proj.FMap.FHeight > 0 then
-          SavedHeight := Proj.FMap.FHeight;
-      end;
-
-      if (Proj.FSoundManager <> nil) and (Proj.FSoundManager.GetActiveManager <> nil) then
-      begin
-        SndMgr := Proj.FSoundManager.GetActiveManager;
-        SavedMaster := SndMgr.FMasterVolume;
-        SavedMusic := SndMgr.GetMusicVolume;
-        SavedAmbient := SndMgr.GetAmbientVolume;
-        SavedSFX := SndMgr.GetSFXVolume;
-        SavedVoice := SndMgr.GetVoiceVolume;
-        SavedInterface := SndMgr.GetInterfaceVolume;
-        HaveSavedVolumes := True;
-      end;
-
-      { Cleanly close Settings / reset XNativeSettingsInjector so no stale GUI pointers survive }
-      {$IFDEF FPC}{$IFNDEF LINUX}
-      SetNativeSettingsManualOpen(False);
-      UpdateNativeSettingsInjector(nil);
-      {$ENDIF}{$ENDIF}
-
-      { Apply pending enable/disable toggles & deduplicate Workshop IDs, then persist mods.ini }
-      ReconcileModLibraryWithPending(ModLibrary);
-      IniFile := ModLibrary.FIniFile;
-      if Trim(IniFile) = '' then
-      begin
-        IniFile := vAFIOModDir + PathDelim + vAFIOModIni;
-        ModLibrary.FIniFile := IniFile;
-      end;
-      ModLibrary.SaveToFile(IniFile);
-
-      { Stage 0: Show native fullscreen loading screen IMMEDIATELY before teardown }
-      ShowReloadLoadingScreen(Proj, 0, 5);
-      PumpReloadMessages(Proj, 0, 5, True, True);
-
-      { Suspend background progress and pathfinding worker threads }
-      Proj.DisableProgressThreads;
-      if (Proj.FMap <> nil) and (Proj.FMap.FWorld <> nil) then
-      begin
-        Proj.FMap.FWorld.PathDataThreadSuspend;
-        PathSuspended := True;
-      end;
-
-      { Stop all active OpenAL/FMOD sound sources before unloading sound banks }
-      if (Proj.FSoundManager <> nil) and (Proj.FSoundManager.GetActiveManager <> nil) then
-        Proj.FSoundManager.GetActiveManager.StopAllSources;
-
-      { Tear down active GUI/game state without restarting worker threads }
-      Proj.FReloadProjectNeeded := False;
-      Proj.SetProjectMode(pmNone, False);
-
-      GuiCtrl := Proj.GetGuiBaseControl;
-      if GuiCtrl <> nil then
-      begin
-        GuiCtrl.FRestartPending := False;
-        GuiCtrl.UnregisterAllShortcuts;
-        GuiCtrl.ClearDelayStates;
-        GuiCtrl.ClearDelayTimeExec(False);
-        GuiCtrl.ClearEvents;
-        GuiCtrl.ClearElements;
-      end;
-
-      { Force TXResource.SetUserStateMachineFileName to reload user.aix from new VFS }
-      if (Proj.FUserProfile <> nil) and (Proj.FUserProfile.FStateMachine <> nil) then
-        Proj.FUserProfile.FStateMachine.FFileScript := '';
-
-      PumpReloadMessages(Proj, 0, 50, True, True);
-
-      { Disable loading-screen repaints while GPU/resource tables are mid-teardown & reload
-        (Windows messages are still pumped so the window never goes Not Responding) }
-      gProgressBarRenderSafe := False;
-
-      { Flush GPU caches strictly under the active OpenGL context, then deactivate BEFORE
-        calling ProcessMessages or LoadFromFileProject (matching fresh WinMain boot) }
-      NewContext := nil;
-      if (CurrentOSWContext = nil) and (Proj.GetScene <> nil) and
-         (Proj.GetScene.CurrentBuffer <> nil) then
-        NewContext := Proj.GetScene.CurrentBuffer.RenderingContext;
-      if Assigned(NewContext) then
-        NewContext.Activate;
-      try
-        FlushProjectGpuAndResourceCaches(Proj);
-      finally
-        if Assigned(NewContext) then
-          NewContext.Deactivate;
-      end;
-
-      if GlobalAssetCache <> nil then
-        GlobalAssetCache.Clear(False);
-
-      if GlobalScriptJIT64 <> nil then
-        GlobalScriptJIT64.FreeAll;
-
-      PumpReloadMessages(Proj, 0, 100, True, False);
-
-      { Stage 1: Reload VFS (packages, DLCs, and mods from updated mods.ini) and restore
-        Workshop FFileIDs + exact pending enable/disable states before resource.script runs }
-      vApplicationFileIO.Reload;
-      ReconcileModLibraryWithPending(vApplicationFileIO.FMods);
-
-      if GlobalAssetCache <> nil then
-        GlobalAssetCache.Clear(False);
-
-      PumpReloadMessages(Proj, 1, 25, True, False);
-
-      { Reload project.main.prj and all Resources (locales, races, patterns, buttons,
-        GUI state machine, fonts, models, sounds, decals, PFX, progress bars) }
-      Proj.FStartMapFile := '';
-      Proj.LoadFromFileProject(SavedFileName);
-      Proj.FProjectFileName := SavedFileName;
-
-      { Re-verify mod states in case resource.script invoked SteamPrepareWorkshop }
-      if ReconcileModLibraryWithPending(vApplicationFileIO.FMods) then
-      begin
-        vApplicationFileIO.FMods.SaveToFile(IniFile);
-        if GlobalAssetCache <> nil then
-          GlobalAssetCache.Clear(False);
-      end;
-
-      if (Proj.RenderTree <> nil) and (Proj.RenderTree.PHDR <> nil) then
-        Proj.RenderTree.PHDR.ReallocationNeeded;
-
-      { Stage 2: Re-display native fullscreen loading screen using freshly loaded bar.lib
-        so script compilation (e.g. Steam Workshop Renaissance) animates smoothly! }
-      ShowReloadLoadingScreen(Proj, 2, 5);
-      PumpReloadMessages(Proj, 2, 5, True, True);
-
-      { Flush JIT64, script parsers, and 64-bit script handles before full framework rebuild }
-      if GlobalScriptJIT64 <> nil then
-        GlobalScriptJIT64.FreeAll;
-      if IsDMScriptInitialized and (DMScript.FParserRoot <> nil) then
-      begin
-        DMScript.FParserRoot.Clear;
-        DMScript.FActiveParser := DMScript.FParserRoot;
-      end;
-      {$IFDEF CPUX86_64}{$IFDEF FPC}
-      if GlobalScriptHandleTable <> nil then
-        GlobalScriptHandleTable.Clear;
-      {$ENDIF}{$ENDIF}
-
-      { Clear pending map flags so we observe exactly what the new init.script requests }
-      Proj.FResetMapNeeded := False;
-      Proj.FRegenerateMapNeeded := False;
-      Proj.FLoadMapNeeded := False;
-      Proj.FPendingMapFile := '';
-
-      { Reload global definitions, mod script extensions, compile framework, and execute init.script }
-      DMScript.ReloadGlobal(Proj.Resources.FDMScriptGlobalFileName);
-      PumpReloadMessages(Proj, 2, 100, True, True);
-
-      { Stage 3: Reload auxiliary state machines & restore user mixer volumes }
-      ReloadAuxiliaryStateMachines(Proj);
-
-      if HaveSavedVolumes and (Proj.FSoundManager <> nil) and
-         (Proj.FSoundManager.GetActiveManager <> nil) then
-      begin
-        SndMgr := Proj.FSoundManager.GetActiveManager;
-        SndMgr.SetMusicVolume(SavedMusic);
-        SndMgr.SetAmbientVolume(SavedAmbient);
-        SndMgr.SetSFXVolume(SavedSFX);
-        SndMgr.SetVoiceVolume(SavedVoice);
-        SndMgr.SetInterfaceVolume(SavedInterface);
-        SndMgr.SetMasterVolume(SavedMaster);
-      end;
-
-      PumpReloadMessages(Proj, 3, 15, True, True);
-
-      { Mirror WinMain.pas:FormPaint startup sequence exactly:
-        1. Apply any startup NewMap() queued by init.script while still in pmNone
-           (ONLY when there is no StartMapFile and no RegenerateMapNeeded) so
-           SetProjectMode(pmRun) runs DoCreate + InitMap once instead of twice. }
-      HasStartMap := (Proj.FStartMapFile <> '') and FileStreamExists(Proj.FStartMapFile);
-      if (not HasStartMap) and (not Proj.FRegenerateMapNeeded) then
-      begin
-        if Proj.FResetMapNeeded then
-        begin
-          gProgressBarRenderSafe := False;
-          Proj.NewGameMap(Proj.FResetMapWidth, Proj.FResetMapHeight,
-            Byte(Proj.FResetMapSurface), 0);
-          Proj.DisableProgressThreads;
-          ShowReloadLoadingScreen(Proj, 3, 45);
-          PumpReloadMessages(Proj, 3, 45, True, True);
-        end
-        else if (Proj.FMap = nil) or (Proj.FMap.FWidth <= 0) or (Proj.FMap.FHeight <= 0) then
-        begin
-          gProgressBarRenderSafe := False;
-          Proj.NewGameMap(SavedWidth, SavedHeight, 0, 0);
-          Proj.DisableProgressThreads;
-          ShowReloadLoadingScreen(Proj, 3, 45);
-          PumpReloadMessages(Proj, 3, 45, True, True);
-        end;
-      end;
-
-      { Ensure gInterface.gamemode = 0 (gc_gamemode_mainmenu) before DoCreateGUI }
-      if IsDMScriptInitialized then
-      begin
-        GameModePtr := DMScript.GetPointerGlobalVariable('gInterface', 'gamemode');
-        if GameModePtr <> nil then
-          PInteger(GameModePtr)^ := 0;
-      end;
-
-      { 2. Enter pmRun -> runs FMap.DoInitState + FGameManager.GetGuiBaseControl.DoCreateGUI
-           (which runs InitMap, DoInitialize, OnResize with firstonresize=True, and ShowMainMenu) }
-      Proj.SetProjectMode(SavedMode, False);
-      PumpReloadMessages(Proj, 3, 75, True, True);
-
-      { 3. Mirror WinMain.pas: load StartMapFile or GenerateGameMap if requested }
-      if SavedMode = pmRun then
-      begin
-        if HasStartMap then
-        begin
-          gProgressBarRenderSafe := False;
-          Proj.LoadFromFileGameMap(Proj.FStartMapFile, '', False);
-          Proj.DisableProgressThreads;
-        end
-        else if Proj.FRegenerateMapNeeded then
-        begin
-          gProgressBarRenderSafe := False;
-          Proj.GenerateGameMap(False);
-          Proj.DisableProgressThreads;
-        end;
-
-        { Finalize GUI without calling DoResizeGUI (DoCreate already ran OnResize with
-          gbool_gui_firstonresize=True; calling DoResizeGUI again triggers NeedRestartGUI!) }
-        GuiCtrl := Proj.GetGuiBaseControl;
-        if GuiCtrl <> nil then
-        begin
-          GuiCtrl.FRestartPending := False;
-          GuiCtrl.DoUpdateGUI;
-        end;
-      end;
-
-      { Count active enabled mods after reload }
-      ActiveCount := 0;
-      for I := 0 to vApplicationFileIO.FMods.GetCount - 1 do
-      begin
-        ModLib := vApplicationFileIO.FMods.GetMod(I);
-        if (not IsRootOrEmptyModEntry(ModLib, vApplicationFileIO.FMods)) and
-           (not ModLib.FDisabled) then
-          Inc(ActiveCount);
-      end;
-
-      if DMScript.HasErrors then
-        gLastStatus := 'Reloaded ' + IntToStr(ActiveCount) + ' active mods (script warnings)'
-      else
-        gLastStatus := 'Reloaded ' + IntToStr(ActiveCount) + ' active mods';
-
-      PumpReloadMessages(Proj, 3, 100, True, True);
-      Result := True;
-    except
-      on E: Exception do
-      begin
-        gLastStatus := E.ClassName + ': ' + E.Message;
-        {$IFNDEF UTILITY}
-        eLog('LiveModExecuteDeferredReload exception: %s: %s', [E.ClassName, E.Message]);
-        {$ENDIF}
-        try
-          Proj.UnlockUpdating;
-        except
-        end;
-        Result := False;
-      end;
-    end;
-  finally
-    gProgressBarRenderSafe := False;
-    if (Proj.RenderTree <> nil) and (Proj.RenderTree.FProgressBar <> nil) then
-    begin
-      try
-        Proj.RenderTree.FProgressBar.FinishProgress;
-      except
-      end;
-    end;
-    if PathSuspended and (Proj.FMap <> nil) and (Proj.FMap.FWorld <> nil) then
-    begin
-      try
-        Proj.FMap.FWorld.PathDataThreadResume;
-      except
-      end;
-    end;
-    try
-      Proj.UpdateProgressThreads;
-    except
-    end;
-    if (Proj.FCadencer <> nil) and SavedCadencerEnabled then
-    begin
-      try
-        Proj.FCadencer.SetEnabled(True);
-      except
-      end;
-    end;
-    try
-      LiveModRefreshList;
-    except
-    end;
-    if Proj.FViewer <> nil then
-    begin
-      try
-        Proj.FViewer.Invalidate;
-      except
-      end;
-    end;
-    gReloadProject := nil;
-    gReloadInProgress := False;
+  { 1. Apply PendingEnabled states & deduplicate Workshop IDs, then save mods/mods.ini }
+  ReconcileModLibraryWithPending(ModLibrary);
+  IniFile := ModLibrary.FIniFile;
+  if Trim(IniFile) = '' then
+  begin
+    IniFile := vAFIOModDir + PathDelim + vAFIOModIni;
+    ModLibrary.FIniFile := IniFile;
   end;
+  ModLibrary.SaveToFile(IniFile);
+
+  { 2. Flush all RAM, GPU, JIT64, script handle, and oc3_mods script hook caches }
+  if GlobalAssetCache <> nil then
+    GlobalAssetCache.Clear(False);
+
+  GpuInstancerInvalidateAll;
+
+  if GlobalScriptJIT64 <> nil then
+    GlobalScriptJIT64.FreeAll;
+
+  {$IFDEF CPUX86_64}{$IFDEF FPC}
+  if GlobalScriptHandleTable <> nil then
+    GlobalScriptHandleTable.Clear;
+  {$ENDIF}{$ENDIF}
+
+  ScriptModHooksInvalidate;
+
+  { 3. Re-scan local mods & reload VFS (paks, DLCs, mods from mods.ini), then
+       reconcile Workshop FFileIDs and PendingEnabled states so Steam Workshop
+       never adds enabled duplicates }
+  vApplicationFileIO.FMods.Update;
+  vApplicationFileIO.Reload;
+  ReconcileModLibraryWithPending(vApplicationFileIO.FMods);
+
+  if GlobalAssetCache <> nil then
+    GlobalAssetCache.Clear(False);
+end;
+
+procedure LiveModReconcileAfterProjectLoad;
+var
+  ModLibrary: TOSWModLibrary;
+  IniFile: AnsiString;
+begin
+  if (vApplicationFileIO = nil) or (vApplicationFileIO.FMods = nil) then
+    Exit;
+
+  ModLibrary := vApplicationFileIO.FMods;
+  if ReconcileModLibraryWithPending(ModLibrary) then
+  begin
+    IniFile := ModLibrary.FIniFile;
+    if Trim(IniFile) = '' then
+    begin
+      IniFile := vAFIOModDir + PathDelim + vAFIOModIni;
+      ModLibrary.FIniFile := IniFile;
+    end;
+    ModLibrary.SaveToFile(IniFile);
+    if GlobalAssetCache <> nil then
+      GlobalAssetCache.Clear(False);
+  end;
+end;
+
+procedure LiveModFinalizeReloadStatus;
+var
+  I, ActiveCount: Integer;
+  ModLib: TOSWModLib;
+begin
+  ActiveCount := 0;
+  if (vApplicationFileIO <> nil) and (vApplicationFileIO.FMods <> nil) then
+  begin
+    for I := 0 to vApplicationFileIO.FMods.GetCount - 1 do
+    begin
+      ModLib := vApplicationFileIO.FMods.GetMod(I);
+      if (not IsRootOrEmptyModEntry(ModLib, vApplicationFileIO.FMods)) and
+         (not ModLib.FDisabled) then
+        Inc(ActiveCount);
+    end;
+  end;
+
+  LiveModRefreshList;
+  if IsDMScriptInitialized and DMScript.HasErrors then
+    gLastStatus := 'Reloaded ' + IntToStr(ActiveCount) + ' active mods (script warnings)'
+  else
+    gLastStatus := 'Reloaded ' + IntToStr(ActiveCount) + ' active mods';
+end;
+
+function LiveModExecuteDeferredReload(ProjectObj: TObject): Boolean;
+begin
+  Result := False;
+  if (ProjectObj = nil) or (not (ProjectObj is TXProject)) then
+    Exit;
+  if not LiveModCanReloadNow then
+  begin
+    gLastStatus := cReturnToMainMenuMsg;
+    Exit;
+  end;
+  if not LiveModHasPendingChanges then
+  begin
+    gLastStatus := 'No pending mod changes';
+    Exit;
+  end;
+  LiveModRequestReload;
+  Result := gReloadRequested;
 end;
 
 end.

@@ -5,6 +5,7 @@ Bundles:
   - cossacks64.exe (compiled from src/engine.dpr with FPC -O3)
   - win64/ open-source audio runtime DLLs (OpenAL32.dll, ogg.dll, vorbis.dll,
     vorbisfile.dll) + alsoft.ini
+  - win64/oc3_mods/ bundled native script mods (when <repo-root>/oc3_mods/ exists)
   - Zero-Python INSTALL_TO_STEAM.bat and RESTORE_STEAM_ORIGINAL.bat launchers
     (built-in Windows PowerShell locates Steam, backs up original cossacks.exe,
     copies steam_api64.dll from the user's own local Steam installation if
@@ -19,6 +20,7 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import os
 import shutil
 import struct
 import sys
@@ -28,7 +30,9 @@ from pathlib import Path
 REPO_ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_EXE = REPO_ROOT / ".local" / "build_win64" / "exe" / "cossacks64.exe"
 DEFAULT_RUNTIME_DIR = REPO_ROOT / ".local" / "runtime_win64"
+DEFAULT_OC3_MODS_DIR = REPO_ROOT / "oc3_mods"
 DEFAULT_OUT_DIR = REPO_ROOT / ".local" / "release"
+SKIP_DIR_NAMES = {".git", "__pycache__"}
 
 OPEN_SOURCE_DLLS = (
     "OpenAL32.dll",
@@ -196,6 +200,13 @@ if ($Action -eq "status") {
         $p = Join-Path $TargetWin64 $f
         Write-Host ("  win64\{0,-16} : {1}" -f $f, (Test-Path -LiteralPath $p))
     }
+    $targetMods = Join-Path $TargetWin64 "oc3_mods"
+    if (Test-Path -LiteralPath $targetMods) {
+        $modFiles = @(Get-ChildItem -LiteralPath $targetMods -Recurse -File -ErrorAction SilentlyContinue)
+        Write-Host ("  win64\oc3_mods\         : True ({0} file(s))" -f $modFiles.Count)
+    } else {
+        Write-Host "  win64\oc3_mods\         : False"
+    }
     exit 0
 }
 
@@ -242,6 +253,24 @@ foreach ($dll in @("OpenAL32.dll", "ogg.dll", "vorbis.dll", "vorbisfile.dll", "a
     }
     Copy-Item -LiteralPath $src -Destination (Join-Path $TargetWin64 $dll) -Force
     Write-Host "[OK] Installed win64\$dll"
+}
+
+$srcMods = Join-Path $SrcWin64 "oc3_mods"
+$dstMods = Join-Path $TargetWin64 "oc3_mods"
+if (Test-Path -LiteralPath $srcMods) {
+    if (Test-Path -LiteralPath $dstMods) {
+        $dstItem = Get-Item -LiteralPath $dstMods -Force
+        if ($dstItem.Attributes -band [System.IO.FileAttributes]::ReparsePoint) {
+            throw "Refusing to remove reparse point at $dstMods"
+        }
+        Remove-Item -LiteralPath $dstMods -Recurse -Force
+    }
+    New-Item -ItemType Directory -Force -Path $dstMods | Out-Null
+    Get-ChildItem -LiteralPath $srcMods -Force | ForEach-Object {
+        Copy-Item -LiteralPath $_.FullName -Destination $dstMods -Recurse -Force
+    }
+    $modFiles = @(Get-ChildItem -LiteralPath $dstMods -Recurse -File -ErrorAction SilentlyContinue)
+    Write-Host ("[OK] Installed win64\oc3_mods\ ({0} file(s))" -f $modFiles.Count)
 }
 
 $steamApiSrc = Find-LocalSteamApi64 $GameDir
@@ -298,9 +327,9 @@ Quick Install (Steam)
 2. Extract this ZIP to any temporary folder.
 3. Double-click INSTALL_TO_STEAM.bat.
    - Backs up your original 32-bit cossacks.exe to cossacks.exe.steam_backup.
-   - Places 64-bit OpenAL / Ogg / Vorbis DLLs in a separate win64\\ folder
-     (original 32-bit DLLs, editor.exe, modman.exe, data/, dlcs/, and mods/
-     are not modified).
+   - Places 64-bit OpenAL / Ogg / Vorbis DLLs and bundled native script hooks
+     (win64\\oc3_mods\\) in a separate win64\\ folder (original 32-bit DLLs,
+     editor.exe, modman.exe, data/, dlcs/, and mods/ are not modified).
    - Automatically copies steam_api64.dll from your local Steam library into
      win64\\ if another 64-bit Steam game is installed.
 4. Click Play in Steam as usual.
@@ -330,6 +359,7 @@ def main() -> int:
     parser.add_argument("--version", default="v0.1.0", help="Release tag/version (default: v0.1.0)")
     parser.add_argument("--exe", type=Path, default=DEFAULT_EXE, help="Path to compiled cossacks64.exe")
     parser.add_argument("--runtime-dir", type=Path, default=DEFAULT_RUNTIME_DIR, help="Path to 64-bit audio DLLs")
+    parser.add_argument("--oc3-mods-dir", type=Path, default=DEFAULT_OC3_MODS_DIR, help="Path to bundled oc3_mods directory")
     parser.add_argument("--out-dir", type=Path, default=DEFAULT_OUT_DIR, help="Output directory for release ZIP")
     args = parser.parse_args()
 
@@ -357,6 +387,20 @@ def main() -> int:
             zf.write(args.runtime_dir / dll, f"win64/{dll}")
         zf.writestr("win64/alsoft.ini", alsoft_text)
         zf.writestr("win64/install_steam.ps1", INSTALL_PS1_CONTENT)
+        if args.oc3_mods_dir.is_dir():
+            mod_files: list[tuple[str, Path]] = []
+            for dirpath, dirnames, filenames in os.walk(args.oc3_mods_dir, topdown=True, followlinks=False):
+                dirnames[:] = [d for d in sorted(dirnames) if d not in SKIP_DIR_NAMES]
+                for fname in sorted(filenames):
+                    src_file = Path(dirpath) / fname
+                    if not src_file.is_file() or src_file.is_symlink():
+                        continue
+                    rel_posix = src_file.relative_to(args.oc3_mods_dir).as_posix()
+                    mod_files.append((f"win64/oc3_mods/{rel_posix}", src_file))
+            for arcname, src_file in sorted(mod_files, key=lambda item: item[0]):
+                zf.write(src_file, arcname)
+        else:
+            print(f"[INFO] No bundled oc3_mods/ folder at {args.oc3_mods_dir}; packaging without win64/oc3_mods/.")
         zf.writestr("INSTALL_TO_STEAM.bat", INSTALL_BAT_CONTENT)
         zf.writestr("RESTORE_STEAM_ORIGINAL.bat", RESTORE_BAT_CONTENT)
         zf.writestr("README.txt", build_readme_txt(args.version))
@@ -372,7 +416,7 @@ def main() -> int:
     print(f"     SHA-256: {digest}")
     with zipfile.ZipFile(zip_path, "r") as zf:
         for info in zf.infolist():
-            print(f"     - {info.filename:32s} {info.file_size:>10,} B")
+            print(f"     - {info.filename:44s} {info.file_size:>10,} B")
     return 0
 
 

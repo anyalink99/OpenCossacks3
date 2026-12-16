@@ -1452,6 +1452,10 @@ begin
   FViewer.SetViewerMode(Mode);
   LoadFromFileProject(FileName);
   FProjectFileName := FileName;
+  {$IFDEF FPC}{$IFNDEF LINUX}
+  if IsLiveModReloadInProgress then
+    LiveModReconcileAfterProjectLoad;
+  {$ENDIF}{$ENDIF}
   {$IFDEF LINUX}ProcessMessages;{$ENDIF}
   DMScript.LoadGlobal(Resources.FDMScriptGlobalFileName, True);
   FCadencer.SetEnabled(True);
@@ -1509,6 +1513,13 @@ begin
   OSWCrossPlatform.FreeAndNil(FMapSnapshot);
   if gProject = Self then gProject := nil;
   if IsDMScriptInitialized and (DMScript.FProject = Self) then DMScript.SetProject(nil);
+  {$IFDEF FPC}{$IFNDEF LINUX}
+  gLiveOverlayLastVSync := -1;
+  gLiveOverlayBaseCamPtr := nil;
+  gLiveOverlayZoomApplied := False;
+  gLiveOverlayFogApplied := False;
+  gLiveOverlayLastSnapCount := -1;
+  {$ENDIF}{$ENDIF}
   inherited Destroy;
 end;
 { @end $710D64 }
@@ -1523,11 +1534,6 @@ begin
   if IsLiveModReloadInProgress then
     Exit;
   EnsureLiveOverlayInitialized(Self);
-  if LiveModIsReloadRequested then
-  begin
-    LiveModExecuteDeferredReload(Self);
-    Exit;
-  end;
   ApplyLivePortSettingsForProject(Self);
   HandleReplayProgressForProject(Self, Sender);
   UpdateLiveOverlayFromProject(Self);

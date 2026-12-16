@@ -1,0 +1,330 @@
+# OpenCossacks3 Core UI: ShowSettings additive hooks
+# Compatible with vanilla Cossacks 3, Renaissance, Reinforced, and all Workshop mods.
+
+[hook]
+target_state = ShowSettings
+match_contains = function ShowButton(
+mode = before_line
+---code---
+function OC3_SanitizeText(const s : String) : String;
+begin
+   Result := StrReplace(s, '|', '/');
+end;
+---end---
+
+[hook]
+target_state = ShowSettings
+match_contains = ShowButton('bprofile'
+replace_from = , 60,
+mode = replace_substring
+---code---
+, 18,
+---end---
+
+[hook]
+target_state = ShowSettings
+match_contains = ShowButton('bvideo'
+replace_from = , 40,
+mode = replace_substring
+---code---
+, 14,
+---end---
+
+[hook]
+target_state = ShowSettings
+match_contains = ShowButton('bsetdefault'
+replace_from = cmargin2*3
+mode = replace_substring
+---code---
+16
+---end---
+
+[hook]
+target_state = ShowSettings
+match_contains = ShowButton('bsetdefault'
+mode = before_line
+---code---
+var sOc3TabEngine : String = OC3_SanitizeText(OC3_GetLocText('tab.engine'));
+elmHnd := ShowButton('boc3engine', elmHnd, elmCol1, 'btn.medium', sOc3TabEngine, cmargin2, 910, True); SetGUIElementChecked(elmHnd, gInterface.settings=910);
+var sOc3TabMods : String = OC3_SanitizeText(OC3_GetLocText('tab.mods'));
+elmHnd := ShowButton('boc3mods', elmHnd, elmCol1, 'btn.medium', sOc3TabMods, cmargin2, 911, True); SetGUIElementChecked(elmHnd, gInterface.settings=911);
+---end---
+
+[hook]
+target_state = ShowSettings
+match_contains = case gInterface.settings of
+mode = after_line
+---code---
+   910 : begin
+      var oc3X : Integer = cBaseOffsetX;
+      var oc3Y : Integer = cBaseOffsetY;
+      var oc3Col2W : Integer = GetGUIElementWidth(elmCol2Background);
+      var oc3Col3W : Integer = GetGUIElementWidth(elmCol3Background);
+      var oc3Cmb2W : Integer = oc3Col2W - 22;
+      var oc3Cmb3W : Integer = oc3Col3W - 22;
+      var oc3Txt, oc3Hint : String;
+      var oc3Cmb, oc3Cb : Integer;
+      var oc3Val, oc3Sel : Integer;
+
+      // column headers
+      oc3Txt := OC3_SanitizeText(OC3_GetLocText('hdr.engine.display'));
+      _gui_CreateText('thead', elmCol2HeadHnd, oc3Txt, gc_halParentLeft, gc_valParentMiddle, cPaddingW, 2, GetGUIElementWidth(elmCol2HeadHnd), 0, gc_halMiddle, gc_valMiddle, gc_font_serif_13, btncolor, bupdate);
+      oc3Txt := OC3_SanitizeText(OC3_GetLocText('hdr.engine.hud'));
+      _gui_CreateText('thead', elmCol3HeadHnd, oc3Txt, gc_halParentLeft, gc_valParentMiddle, cPaddingW, 2, GetGUIElementWidth(elmCol3HeadHnd), 0, gc_halMiddle, gc_valMiddle, gc_font_serif_13, btncolor, bupdate);
+
+      // --- Left column: Display & Performance ---
+
+      // VSync
+      oc3Txt := OC3_SanitizeText(OC3_GetLocText('opt.vsync'));
+      oc3Cmb := _gui_CreateComboBox('oc3_vsync', elmCol2Background, 3, 0, gc_halParentLeft, gc_valParentTop, oc3X, oc3Y, oc3Cmb2W, gc_halLeft, gc_valMiddle, 5, 0, gc_font_serif_12, True, eventstate, False, bupdate);
+      _gui_CreateText('t', oc3Cmb, oc3Txt, gc_halParentLeft, gc_valParentTop, 4, -22, GetGUIElementWidth(oc3Cmb), GetGUIElementHeight(oc3Cmb), gc_halLeft, gc_valTop, gc_font_serif_12, tipcolor, bupdate);
+      GUIListBoxAddItem(oc3Cmb, OC3_SanitizeText(OC3_GetLocText('val.off')), 0);
+      GUIListBoxAddItem(oc3Cmb, OC3_SanitizeText(OC3_GetLocText('val.on')), 1);
+      GUIListBoxAddItem(oc3Cmb, OC3_SanitizeText(OC3_GetLocText('val.adaptive')), 2);
+      oc3Val := OC3_GetPortInt('vsync');
+      if (oc3Val < 0) then oc3Val := 0;
+      if (oc3Val > 2) then oc3Val := 2;
+      SetGUIListBoxItemIndexSilent(oc3Cmb, oc3Val);
+
+      // FPS Limit
+      oc3Y := oc3Y + cOffsetY;
+      oc3Txt := OC3_SanitizeText(OC3_GetLocText('opt.fpslimit'));
+      oc3Cmb := _gui_CreateComboBox('oc3_fpslimit', elmCol2Background, 6, 0, gc_halParentLeft, gc_valParentTop, oc3X, oc3Y, oc3Cmb2W, gc_halLeft, gc_valMiddle, 5, 0, gc_font_serif_12, True, eventstate, False, bupdate);
+      _gui_CreateText('t', oc3Cmb, oc3Txt, gc_halParentLeft, gc_valParentTop, 4, -22, GetGUIElementWidth(oc3Cmb), GetGUIElementHeight(oc3Cmb), gc_halLeft, gc_valTop, gc_font_serif_12, tipcolor, bupdate);
+      GUIListBoxAddItem(oc3Cmb, OC3_SanitizeText(OC3_GetLocText('val.unlimited')), 0);
+      GUIListBoxAddItem(oc3Cmb, '60 FPS', 60);
+      GUIListBoxAddItem(oc3Cmb, '120 FPS', 120);
+      GUIListBoxAddItem(oc3Cmb, '144 FPS', 144);
+      GUIListBoxAddItem(oc3Cmb, '165 FPS', 165);
+      GUIListBoxAddItem(oc3Cmb, '240 FPS', 240);
+      oc3Val := OC3_GetPortInt('fpslimit');
+      if (oc3Val <= 0) then oc3Sel := 0
+      else if (oc3Val <= 60) then oc3Sel := 1
+      else if (oc3Val <= 120) then oc3Sel := 2
+      else if (oc3Val <= 144) then oc3Sel := 3
+      else if (oc3Val <= 165) then oc3Sel := 4
+      else oc3Sel := 5;
+      SetGUIListBoxItemIndexSilent(oc3Cmb, oc3Sel);
+
+      // Borderless Fullscreen
+      oc3Y := oc3Y + 38;
+      oc3Txt := OC3_SanitizeText(OC3_GetLocText('opt.borderless'));
+      oc3Hint := oc3Txt;
+      oc3Cb := _gui_CreateCheckBox('oc3_borderless', elmCol2Background, OC3_GetPortBool('borderless'), gc_halParentLeft, gc_valParentTop, oc3X+cCheckboxXOffset, oc3Y, eventstate, oc3Hint, 9101, bupdate);
+      SetGUIElementHint(oc3Cb, oc3Hint);
+      SetGUIElementLogicWidth(oc3Cb, _gui_GetFontTextWidth(oc3Txt, gc_font_serif_12)+cCheckboxOffset);
+      _gui_CreateText('t', oc3Cb, oc3Txt, gc_halParentLeft, gc_valParentTop, cCheckboxTextOffsetX, cCheckboxTextOffsetY, oc3Col2W-44, 0, gc_halLeft, gc_valTop, gc_font_serif_12, btncolor, bupdate);
+
+      // Script Accelerator (JIT64)
+      oc3Y := oc3Y + cOffsetYCheckbox;
+      oc3Txt := OC3_SanitizeText(OC3_GetLocText('opt.jit64'));
+      oc3Hint := oc3Txt;
+      oc3Cb := _gui_CreateCheckBox('oc3_jit64', elmCol2Background, OC3_GetPortBool('jit64'), gc_halParentLeft, gc_valParentTop, oc3X+cCheckboxXOffset, oc3Y, eventstate, oc3Hint, 9102, bupdate);
+      SetGUIElementHint(oc3Cb, oc3Hint);
+      SetGUIElementLogicWidth(oc3Cb, _gui_GetFontTextWidth(oc3Txt, gc_font_serif_12)+cCheckboxOffset);
+      _gui_CreateText('t', oc3Cb, oc3Txt, gc_halParentLeft, gc_valParentTop, cCheckboxTextOffsetX, cCheckboxTextOffsetY, oc3Col2W-44, 0, gc_halLeft, gc_valTop, gc_font_serif_12, btncolor, bupdate);
+
+      // Keep Assets in RAM
+      oc3Y := oc3Y + cOffsetYCheckbox;
+      oc3Txt := OC3_SanitizeText(OC3_GetLocText('opt.resident'));
+      oc3Hint := oc3Txt;
+      oc3Cb := _gui_CreateCheckBox('oc3_resident', elmCol2Background, OC3_GetPortBool('residentassets'), gc_halParentLeft, gc_valParentTop, oc3X+cCheckboxXOffset, oc3Y, eventstate, oc3Hint, 9103, bupdate);
+      SetGUIElementHint(oc3Cb, oc3Hint);
+      SetGUIElementLogicWidth(oc3Cb, _gui_GetFontTextWidth(oc3Txt, gc_font_serif_12)+cCheckboxOffset);
+      _gui_CreateText('t', oc3Cb, oc3Txt, gc_halParentLeft, gc_valParentTop, cCheckboxTextOffsetX, cCheckboxTextOffsetY, oc3Col2W-44, 0, gc_halLeft, gc_valTop, gc_font_serif_12, btncolor, bupdate);
+
+      // Fast Shadows
+      oc3Y := oc3Y + cOffsetYCheckbox;
+      oc3Txt := OC3_SanitizeText(OC3_GetLocText('opt.fastshadows'));
+      oc3Hint := oc3Txt;
+      oc3Cb := _gui_CreateCheckBox('oc3_fastshadows', elmCol2Background, OC3_GetPortBool('fastshadows'), gc_halParentLeft, gc_valParentTop, oc3X+cCheckboxXOffset, oc3Y, eventstate, oc3Hint, 9104, bupdate);
+      SetGUIElementHint(oc3Cb, oc3Hint);
+      SetGUIElementLogicWidth(oc3Cb, _gui_GetFontTextWidth(oc3Txt, gc_font_serif_12)+cCheckboxOffset);
+      _gui_CreateText('t', oc3Cb, oc3Txt, gc_halParentLeft, gc_valParentTop, cCheckboxTextOffsetX, cCheckboxTextOffsetY, oc3Col2W-44, 0, gc_halLeft, gc_valTop, gc_font_serif_12, btncolor, bupdate);
+
+      // --- Right column: HUD & Gameplay ---
+
+      // FPS Counter
+      oc3Y := cBaseOffsetY;
+      oc3Txt := OC3_SanitizeText(OC3_GetLocText('opt.fpsmode'));
+      oc3Cmb := _gui_CreateComboBox('oc3_fpsmode', elmCol3Background, 3, 0, gc_halParentLeft, gc_valParentTop, oc3X, oc3Y, oc3Cmb3W, gc_halLeft, gc_valMiddle, 5, 0, gc_font_serif_12, True, eventstate, False, bupdate);
+      _gui_CreateText('t', oc3Cmb, oc3Txt, gc_halParentLeft, gc_valParentTop, 4, -22, GetGUIElementWidth(oc3Cmb), GetGUIElementHeight(oc3Cmb), gc_halLeft, gc_valTop, gc_font_serif_12, tipcolor, bupdate);
+      GUIListBoxAddItem(oc3Cmb, OC3_SanitizeText(OC3_GetLocText('val.off')), 0);
+      GUIListBoxAddItem(oc3Cmb, OC3_SanitizeText(OC3_GetLocText('val.fps')), 1);
+      GUIListBoxAddItem(oc3Cmb, OC3_SanitizeText(OC3_GetLocText('val.fpsfull')), 2);
+      oc3Val := OC3_GetPortInt('fpsmode');
+      if (oc3Val < 0) then oc3Val := 0;
+      if (oc3Val > 2) then oc3Val := 2;
+      SetGUIListBoxItemIndexSilent(oc3Cmb, oc3Val);
+
+      // FPS Corner
+      oc3Y := oc3Y + cOffsetY;
+      oc3Txt := OC3_SanitizeText(OC3_GetLocText('opt.fpscorner'));
+      oc3Cmb := _gui_CreateComboBox('oc3_fpscorner', elmCol3Background, 4, 0, gc_halParentLeft, gc_valParentTop, oc3X, oc3Y, oc3Cmb3W, gc_halLeft, gc_valMiddle, 5, 0, gc_font_serif_12, True, eventstate, False, bupdate);
+      _gui_CreateText('t', oc3Cmb, oc3Txt, gc_halParentLeft, gc_valParentTop, 4, -22, GetGUIElementWidth(oc3Cmb), GetGUIElementHeight(oc3Cmb), gc_halLeft, gc_valTop, gc_font_serif_12, tipcolor, bupdate);
+      GUIListBoxAddItem(oc3Cmb, OC3_SanitizeText(OC3_GetLocText('val.tl')), 0);
+      GUIListBoxAddItem(oc3Cmb, OC3_SanitizeText(OC3_GetLocText('val.tr')), 1);
+      GUIListBoxAddItem(oc3Cmb, OC3_SanitizeText(OC3_GetLocText('val.bl')), 2);
+      GUIListBoxAddItem(oc3Cmb, OC3_SanitizeText(OC3_GetLocText('val.br')), 3);
+      oc3Val := OC3_GetPortInt('fpscorner');
+      if (oc3Val < 0) then oc3Val := 0;
+      if (oc3Val > 3) then oc3Val := 3;
+      SetGUIListBoxItemIndexSilent(oc3Cmb, oc3Val);
+
+      // Snapshot Interval
+      oc3Y := oc3Y + cOffsetY;
+      oc3Txt := OC3_SanitizeText(OC3_GetLocText('opt.snapint'));
+      oc3Cmb := _gui_CreateComboBox('oc3_snapint', elmCol3Background, 5, 0, gc_halParentLeft, gc_valParentTop, oc3X, oc3Y, oc3Cmb3W, gc_halLeft, gc_valMiddle, 5, 0, gc_font_serif_12, True, eventstate, False, bupdate);
+      _gui_CreateText('t', oc3Cmb, oc3Txt, gc_halParentLeft, gc_valParentTop, 4, -22, GetGUIElementWidth(oc3Cmb), GetGUIElementHeight(oc3Cmb), gc_halLeft, gc_valTop, gc_font_serif_12, tipcolor, bupdate);
+      GUIListBoxAddItem(oc3Cmb, '15s', 15);
+      GUIListBoxAddItem(oc3Cmb, '25s', 25);
+      GUIListBoxAddItem(oc3Cmb, '45s', 45);
+      GUIListBoxAddItem(oc3Cmb, '60s', 60);
+      GUIListBoxAddItem(oc3Cmb, '120s', 120);
+      oc3Val := OC3_GetPortInt('snapinterval');
+      if (oc3Val <= 15) then oc3Sel := 0
+      else if (oc3Val <= 30) then oc3Sel := 1
+      else if (oc3Val <= 45) then oc3Sel := 2
+      else if (oc3Val <= 60) then oc3Sel := 3
+      else oc3Sel := 4;
+      SetGUIListBoxItemIndexSilent(oc3Cmb, oc3Sel);
+
+      // Frame-Time HUD (F11)
+      oc3Y := oc3Y + 38;
+      oc3Txt := OC3_SanitizeText(OC3_GetLocText('opt.frametime'));
+      oc3Hint := oc3Txt;
+      oc3Cb := _gui_CreateCheckBox('oc3_frametime', elmCol3Background, OC3_GetPortBool('frametimehud'), gc_halParentLeft, gc_valParentTop, oc3X+cCheckboxXOffset, oc3Y, eventstate, oc3Hint, 9110, bupdate);
+      SetGUIElementHint(oc3Cb, oc3Hint);
+      SetGUIElementLogicWidth(oc3Cb, _gui_GetFontTextWidth(oc3Txt, gc_font_serif_12)+cCheckboxOffset);
+      _gui_CreateText('t', oc3Cb, oc3Txt, gc_halParentLeft, gc_valParentTop, cCheckboxTextOffsetX, cCheckboxTextOffsetY, oc3Col3W-44, 0, gc_halLeft, gc_valTop, gc_font_serif_12, btncolor, bupdate);
+
+      // Fast Unit Response
+      oc3Y := oc3Y + cOffsetYCheckbox;
+      oc3Txt := OC3_SanitizeText(OC3_GetLocText('opt.fastunit'));
+      oc3Hint := oc3Txt;
+      oc3Cb := _gui_CreateCheckBox('oc3_fastunit', elmCol3Background, OC3_GetPortBool('fastunit'), gc_halParentLeft, gc_valParentTop, oc3X+cCheckboxXOffset, oc3Y, eventstate, oc3Hint, 9111, bupdate);
+      SetGUIElementHint(oc3Cb, oc3Hint);
+      SetGUIElementLogicWidth(oc3Cb, _gui_GetFontTextWidth(oc3Txt, gc_font_serif_12)+cCheckboxOffset);
+      _gui_CreateText('t', oc3Cb, oc3Txt, gc_halParentLeft, gc_valParentTop, cCheckboxTextOffsetX, cCheckboxTextOffsetY, oc3Col3W-44, 0, gc_halLeft, gc_valTop, gc_font_serif_12, btncolor, bupdate);
+
+      // Replay Control Bar
+      oc3Y := oc3Y + cOffsetYCheckbox;
+      oc3Txt := OC3_SanitizeText(OC3_GetLocText('opt.replaybar'));
+      oc3Hint := oc3Txt;
+      oc3Cb := _gui_CreateCheckBox('oc3_replaybar', elmCol3Background, OC3_GetPortBool('replaybar'), gc_halParentLeft, gc_valParentTop, oc3X+cCheckboxXOffset, oc3Y, eventstate, oc3Hint, 9112, bupdate);
+      SetGUIElementHint(oc3Cb, oc3Hint);
+      SetGUIElementLogicWidth(oc3Cb, _gui_GetFontTextWidth(oc3Txt, gc_font_serif_12)+cCheckboxOffset);
+      _gui_CreateText('t', oc3Cb, oc3Txt, gc_halParentLeft, gc_valParentTop, cCheckboxTextOffsetX, cCheckboxTextOffsetY, oc3Col3W-44, 0, gc_halLeft, gc_valTop, gc_font_serif_12, btncolor, bupdate);
+
+      // Auto Replay Snapshots
+      oc3Y := oc3Y + cOffsetYCheckbox;
+      oc3Txt := OC3_SanitizeText(OC3_GetLocText('opt.autosnap'));
+      oc3Hint := oc3Txt;
+      oc3Cb := _gui_CreateCheckBox('oc3_autosnap', elmCol3Background, OC3_GetPortBool('autosnapshots'), gc_halParentLeft, gc_valParentTop, oc3X+cCheckboxXOffset, oc3Y, eventstate, oc3Hint, 9113, bupdate);
+      SetGUIElementHint(oc3Cb, oc3Hint);
+      SetGUIElementLogicWidth(oc3Cb, _gui_GetFontTextWidth(oc3Txt, gc_font_serif_12)+cCheckboxOffset);
+      _gui_CreateText('t', oc3Cb, oc3Txt, gc_halParentLeft, gc_valParentTop, cCheckboxTextOffsetX, cCheckboxTextOffsetY, oc3Col3W-44, 0, gc_halLeft, gc_valTop, gc_font_serif_12, btncolor, bupdate);
+   end;
+   911 : begin
+      OC3_ModRefresh;
+      var oc3X : Integer = cBaseOffsetX;
+      var oc3Y : Integer = cBaseOffsetY - 16;
+      var oc3Col2W : Integer = GetGUIElementWidth(elmCol2Background);
+      var oc3Col3W : Integer = GetGUIElementWidth(elmCol3Background);
+      var oc3Col3H : Integer = GetGUIElementHeight(elmCol3Background);
+      var oc3Txt, oc3Hint, oc3TagTxt : String;
+      var oc3Cb, oc3Btn, oc3Idx, oc3Cnt : Integer;
+
+      // column headers
+      oc3Txt := OC3_SanitizeText(OC3_GetLocText('hdr.mods.builtin'));
+      _gui_CreateText('thead', elmCol2HeadHnd, oc3Txt, gc_halParentLeft, gc_valParentMiddle, cPaddingW, 2, GetGUIElementWidth(elmCol2HeadHnd), 0, gc_halMiddle, gc_valMiddle, gc_font_serif_13, btncolor, bupdate);
+      oc3Txt := OC3_SanitizeText(OC3_GetLocText('hdr.mods.game'));
+      _gui_CreateText('thead', elmCol3HeadHnd, oc3Txt, gc_halParentLeft, gc_valParentMiddle, cPaddingW, 2, GetGUIElementWidth(elmCol3HeadHnd), 0, gc_halMiddle, gc_valMiddle, gc_font_serif_13, btncolor, bupdate);
+
+      // --- Left column: Built-in Engine Mods ---
+      oc3Cnt := OC3_BuiltinModCount;
+      for oc3Idx := 0 to oc3Cnt - 1 do
+      begin
+         oc3Txt := OC3_SanitizeText(OC3_BuiltinModGetName(oc3Idx));
+         if OC3_BuiltinModIsMpSafe(oc3Idx) then
+            oc3TagTxt := '[' + OC3_SanitizeText(OC3_GetLocText('tag.mpsafe')) + ']'
+         else
+            oc3TagTxt := '[' + OC3_SanitizeText(OC3_GetLocText('tag.sponly')) + ']';
+         oc3Hint := oc3Txt + ' ' + oc3TagTxt;
+         oc3Cb := _gui_CreateCheckBox('oc3_bmod_' + IntToStr(oc3Idx), elmCol2Background, OC3_BuiltinModIsEnabled(oc3Idx), gc_halParentLeft, gc_valParentTop, oc3X+cCheckboxXOffset, oc3Y, eventstate, oc3Hint, 9200+oc3Idx, bupdate);
+         SetGUIElementHint(oc3Cb, oc3Hint);
+         SetGUIElementLogicWidth(oc3Cb, oc3Col2W - 24);
+         _gui_CreateText('t', oc3Cb, oc3Txt, gc_halParentLeft, gc_valParentTop, cCheckboxTextOffsetX, cCheckboxTextOffsetY, oc3Col2W-44, 0, gc_halLeft, gc_valTop, gc_font_serif_12, btncolor, bupdate);
+         _gui_CreateText('tb', oc3Cb, oc3TagTxt, gc_halParentLeft, gc_valParentTop, cCheckboxTextOffsetX, cCheckboxTextOffsetY+16, oc3Col2W-44, 0, gc_halLeft, gc_valTop, gc_font_serif_11, tipcolor, bupdate);
+         oc3Y := oc3Y + 42;
+      end;
+
+      // --- Right column: Game & Workshop Mods (native ScrollLayer + Scroller) ---
+      var oc3ScrollH : Integer = oc3Col3H - 86;
+      var oc3Scroll : Integer = _gui_CreateScrollLayer('oc3_mods_scroll', elmCol3Background, gc_halParentLeft, gc_valParentTop, 0, 4, oc3Col3W, oc3ScrollH, 4, 0, 0, 0, True, bupdate);
+      var oc3ScrollBar : Integer = _gui_AddScroller(oc3Scroll, gc_halParentRight, gc_valParentTop, -18, 21, 0, oc3ScrollH+14, True);
+      var oc3J : Integer;
+      for oc3J := 0 to 2 do
+      begin
+         var oc3TmpBtn : Integer = GetGUIElementScrollButtonIndex(oc3ScrollBar, oc3J);
+         if (oc3TmpBtn <> 0) then
+            SetGUIElementEnabled(oc3TmpBtn, True);
+      end;
+
+      oc3Cnt := OC3_ModCount;
+      oc3Y := 10;
+      if (oc3Cnt <= 0) then
+      begin
+         oc3Txt := GetGUIWrappedTextFormatByFont(gUIConst.font[gc_font_serif_12], OC3_SanitizeText(OC3_GetLocText('msg.nomods')), oc3Col3W - 44);
+         _gui_CreateText('oc3_nomods', oc3Scroll, oc3Txt, gc_halParentLeft, gc_valParentTop, oc3X+4, oc3Y+8, oc3Col3W-44, 0, gc_halLeft, gc_valTop, gc_font_serif_12, tipcolor, bupdate);
+      end
+      else
+      begin
+         for oc3Idx := 0 to oc3Cnt - 1 do
+         begin
+            var oc3IsPend : Boolean = OC3_ModIsPending(oc3Idx);
+            var oc3IsAct : Boolean = OC3_ModIsEnabled(oc3Idx);
+            oc3Txt := OC3_SanitizeText(OC3_ModGetTitle(oc3Idx));
+            if (oc3IsPend <> oc3IsAct) then
+               oc3Txt := '* ' + oc3Txt;
+            if OC3_ModIsWorkshop(oc3Idx) then
+               oc3TagTxt := '[' + OC3_SanitizeText(OC3_GetLocText('tag.workshop')) + ']'
+            else
+               oc3TagTxt := '[' + OC3_SanitizeText(OC3_GetLocText('tag.local')) + ']';
+            oc3Hint := oc3Txt + ' ' + oc3TagTxt;
+            oc3Cb := _gui_CreateCheckBox('oc3_wmod_' + IntToStr(oc3Idx), oc3Scroll, oc3IsPend, gc_halParentLeft, gc_valParentTop, oc3X+cCheckboxXOffset, oc3Y, eventstate, oc3Hint, 9300+oc3Idx, bupdate);
+            SetGUIElementHint(oc3Cb, oc3Hint);
+            SetGUIElementLogicWidth(oc3Cb, oc3Col3W - 36);
+            var oc3DispTitle : String = GetGUIWrappedTextFormatByFont(gUIConst.font[gc_font_serif_12], oc3Txt, oc3Col3W - 64);
+            var oc3LblHnd : Integer = _gui_CreateText('t', oc3Cb, oc3DispTitle, gc_halParentLeft, gc_valParentTop, cCheckboxTextOffsetX, cCheckboxTextOffsetY, oc3Col3W-64, 0, gc_halLeft, gc_valTop, gc_font_serif_12, btncolor, bupdate);
+            var oc3LblH : Integer = GetGUIElementHeight(oc3LblHnd);
+            if (oc3LblH < 16) then oc3LblH := 16;
+            _gui_CreateText('tb', oc3Cb, oc3TagTxt, gc_halParentLeft, gc_valParentTop, cCheckboxTextOffsetX, cCheckboxTextOffsetY+oc3LblH, oc3Col3W-64, 0, gc_halLeft, gc_valTop, gc_font_serif_11, tipcolor, bupdate);
+            oc3Y := oc3Y + oc3LblH + 22;
+         end;
+      end;
+
+      SetGUIElementCursorByIndex(oc3Scroll, 1);
+      SetGUIAllowEvents(oc3Scroll, True, False, False);
+      if (oc3Y < oc3ScrollH) then oc3Y := oc3ScrollH;
+      SetGUIElementHeight(oc3Scroll, oc3Y);
+
+      // Status line + native Apply & Reload Mods button
+      var oc3Status : String = OC3_SanitizeText(OC3_ModGetStatus);
+      if (oc3Status = '') then
+      begin
+         if (not OC3_ModCanReload) then
+            oc3Status := OC3_SanitizeText(OC3_GetLocText('msg.menuonly'))
+         else if OC3_ModHasPending then
+            oc3Status := OC3_SanitizeText(OC3_GetLocText('msg.pending'));
+      end;
+      if (oc3Status <> '') then
+         _gui_CreateText('oc3_mod_status', elmCol3Background, oc3Status, gc_halParentMiddle, gc_valParentBottomHeight, 0, -56, oc3Col3W-20, 0, gc_halMiddle, gc_valTop, gc_font_serif_11, tipcolor, bupdate);
+
+      var oc3CanApply : Boolean = OC3_ModHasPending and OC3_ModCanReload;
+      oc3Txt := OC3_SanitizeText(OC3_GetLocText('btn.applyreload'));
+      oc3Btn := _gui_CreateButton('boc3applymods', elmCol3Background, 'btn.medium', gc_halParentMiddle, gc_valParentBottomHeight, 0, -8, 0, 0, eventstate, nul, 9150, bupdate);
+      SetGUIElementEnabled(oc3Btn, oc3CanApply);
+      _gui_CreateText('txtbtn', oc3Btn, oc3Txt, gc_halParentMiddle, gc_valParentMiddle, 0, 0, 0, 0, gc_halMiddle, gc_valMiddle, gc_font_serif_12, btncolor, bupdate);
+   end;
+---end---

@@ -1,0 +1,111 @@
+# OpenCossacks3 Core UI: EventSettings additive hooks
+# Compatible with vanilla Cossacks 3, Renaissance, Reinforced, and all Workshop mods.
+
+[hook]
+target_state = EventSettings
+match_contains = if (config=cProjOptionsResolution) then
+mode = before_line
+---code---
+   if (config='oc3_vsync') or (config='oc3_fpslimit') or (config='oc3_fpsmode') or (config='oc3_fpscorner') or (config='oc3_snapint') then
+   begin
+      var oc3SelIdx : Integer = GetGUIListBoxItemIndex(elmHnd);
+      if (oc3SelIdx >= 0) then
+      begin
+         var oc3SelVal : Integer = GetGUIListBoxItemTag(elmHnd, oc3SelIdx);
+         if (config='oc3_vsync') then OC3_SetPortInt('vsync', oc3SelVal)
+         else if (config='oc3_fpslimit') then OC3_SetPortInt('fpslimit', oc3SelVal)
+         else if (config='oc3_fpsmode') then OC3_SetPortInt('fpsmode', oc3SelVal)
+         else if (config='oc3_fpscorner') then OC3_SetPortInt('fpscorner', oc3SelVal)
+         else if (config='oc3_snapint') then OC3_SetPortInt('snapinterval', oc3SelVal);
+      end;
+      exit;
+   end;
+---end---
+
+[hook]
+target_state = EventSettings
+match_contains = case tag of
+mode = before_line
+---code---
+   if (tag=910) or (tag=911) then
+   begin
+      gInterface.settings := tag;
+      gint_gui_hotkeytoedit := -1;
+      ExecuteState(showstate);
+      exit;
+   end;
+   if (tag>=9100) and (tag<=9399) then
+   begin
+      if (tag=9150) then
+      begin
+         if OC3_ModHasPending and OC3_ModCanReload then
+         begin
+            OC3_SavePortSettings;
+            _gui_SetGUIElementVisibleByName(elmname, False);
+            gbool_gui_ignoreonshortcut := False;
+            SetGUIEventStateOnKeyDown('');
+            OC3_ModApplyReload;
+         end
+         else
+            ExecuteState(showstate);
+         exit;
+      end;
+      if (tag>=9101) and (tag<=9113) then
+      begin
+         var oc3Chk : Boolean = (not GetGUIElementChecked(elmHnd));
+         SetGUIElementChecked(elmHnd, oc3Chk);
+         case tag of
+            9101 : OC3_SetPortBool('borderless', oc3Chk);
+            9102 : OC3_SetPortBool('jit64', oc3Chk);
+            9103 : OC3_SetPortBool('residentassets', oc3Chk);
+            9104 : OC3_SetPortBool('fastshadows', oc3Chk);
+            9110 : OC3_SetPortBool('frametimehud', oc3Chk);
+            9111 : OC3_SetPortBool('fastunit', oc3Chk);
+            9112 : OC3_SetPortBool('replaybar', oc3Chk);
+            9113 : OC3_SetPortBool('autosnapshots', oc3Chk);
+         end;
+         exit;
+      end;
+      if (tag>=9200) and (tag<9300) then
+      begin
+         var oc3BIdx : Integer = tag - 9200;
+         var oc3BChk : Boolean = (not GetGUIElementChecked(elmHnd));
+         OC3_BuiltinModSetEnabled(oc3BIdx, oc3BChk);
+         SetGUIElementChecked(elmHnd, oc3BChk);
+         exit;
+      end;
+      if (tag>=9300) and (tag<=9399) then
+      begin
+         var oc3MIdx : Integer = tag - 9300;
+         OC3_ModToggle(oc3MIdx);
+         ExecuteState(showstate);
+         exit;
+      end;
+      exit;
+   end;
+---end---
+
+[hook]
+target_state = EventSettings
+match_contains = _profile_SaveUserProfile;
+mode = after_line
+---code---
+               OC3_SavePortSettings;
+---end---
+
+[hook]
+target_state = EventSettings
+match_contains = cTagDefault : begin
+mode = after_line
+---code---
+         if (gInterface.settings=910) then
+         begin
+            OC3_ResetPortSettings;
+            ExecuteState(showstate);
+            exit;
+         end;
+         if (gInterface.settings=911) then
+         begin
+            exit;
+         end;
+---end---

@@ -1,0 +1,1492 @@
+unit XDScriptOC3;
+
+{===============================================================================
+  OpenCossacks3 Engine Script Bridge (OC3_* Native DWS Functions)
+  File: src/game/XDScriptOC3.pas
+
+  Compatibility:
+    - Free Pascal Compiler 3.2.2 (x86_64-win64, -Mdelphi): Full native bridge
+      to XPortSettings, XBuiltinMods, XLiveModSwitcher, XReplayLiveOverlay,
+      XScriptJIT64, and XProject telemetry/localization.
+    - Borland Delphi 7.1 (i386-win32) & Linux: Clean ABI-identical safe stubs
+      so scripts referencing OC3_* compile cleanly across all targets.
+===============================================================================}
+
+{$IFDEF FPC}
+  {$MODE DELPHI}
+  {$IFNDEF LINUX}
+    {$DEFINE OC3_SCRIPT_NATIVE}
+  {$ENDIF}
+{$ENDIF}
+{$H+}
+{$R-}
+{$Q-}
+
+interface
+
+uses
+  dsUnit;
+
+function RegisterUnit(ScriptUnit: TDSUnit): Boolean;
+
+{ Engine Settings (XPortSettings) }
+function DScriptOC3_GetPortBool(const key: AnsiString): Boolean; stdcall;
+procedure DScriptOC3_SetPortBool(const key: AnsiString; const val: Boolean); stdcall;
+function DScriptOC3_GetPortInt(const key: AnsiString): Integer; stdcall;
+procedure DScriptOC3_SetPortInt(const key: AnsiString; const val: Integer); stdcall;
+function DScriptOC3_SavePortSettings: Boolean; stdcall;
+procedure DScriptOC3_ResetPortSettings; stdcall;
+
+{ 11-Language Native Codepage Localization }
+function DScriptOC3_GetLocText(const key: AnsiString): AnsiString; stdcall;
+
+{ Built-in Engine Mods (XBuiltinMods) }
+function DScriptOC3_BuiltinModCount: Integer; stdcall;
+function DScriptOC3_BuiltinModGetName(const idx: Integer): AnsiString; stdcall;
+function DScriptOC3_BuiltinModIsMpSafe(const idx: Integer): Boolean; stdcall;
+function DScriptOC3_BuiltinModIsEnabled(const idx: Integer): Boolean; stdcall;
+procedure DScriptOC3_BuiltinModSetEnabled(const idx: Integer; const val: Boolean); stdcall;
+
+{ Game & Workshop Mods (XLiveModSwitcher) }
+procedure DScriptOC3_ModRefresh; stdcall;
+function DScriptOC3_ModCount: Integer; stdcall;
+function DScriptOC3_ModGetTitle(const idx: Integer): AnsiString; stdcall;
+function DScriptOC3_ModIsWorkshop(const idx: Integer): Boolean; stdcall;
+function DScriptOC3_ModIsEnabled(const idx: Integer): Boolean; stdcall;
+function DScriptOC3_ModIsPending(const idx: Integer): Boolean; stdcall;
+function DScriptOC3_ModToggle(const idx: Integer): Boolean; stdcall;
+function DScriptOC3_ModHasPending: Boolean; stdcall;
+function DScriptOC3_ModCanReload: Boolean; stdcall;
+function DScriptOC3_ModApplyReload: Boolean; stdcall;
+function DScriptOC3_ModGetStatus: AnsiString; stdcall;
+
+{ Telemetry (XPortSettings.gFrameStageTimings) }
+function DScriptOC3_GetFps: Single; stdcall;
+function DScriptOC3_GetStageTimings: AnsiString; stdcall;
+
+implementation
+
+uses
+  SysUtils
+  {$IFDEF OC3_SCRIPT_NATIVE}
+  , Windows, XPortSettings, XBuiltinMods, XLiveModSwitcher,
+    XReplayLiveOverlay, XScriptJIT64, XProject, OSWContext
+  {$ENDIF}
+  ;
+
+{$IFDEF OC3_SCRIPT_NATIVE}
+
+const
+  cMbErrInvalidChars = $00000008;
+
+type
+  TOC3LocEntry = record
+    Key: AnsiString;
+    Text: array[TPortUILang] of AnsiString;
+  end;
+
+const
+  { 11-Language Localization Tables (en, ru, uk, de, fr, pl, es, it, cs, po, tu)
+    Stored as raw UTF-8 bytes and converted at runtime to the exact Windows ANSI
+    code page expected by Cossacks 3 bitmap fonts (CP1251/1250/1254/1252). }
+  cOC3LocTable: array[0..42] of TOC3LocEntry = (
+    (Key: 'tab.engine'; Text: (
+      'Engine',    { en }
+      'Движок',    { ru }
+      'Рушій',     { uk }
+      'Engine',    { de }
+      'Moteur',    { fr }
+      'Silnik',    { pl }
+      'Motor',     { es }
+      'Motore',    { it }
+      'Engine',    { cs }
+      'Motor',     { po }
+      'Motor'      { tu }
+    )),
+    (Key: 'tab.mods'; Text: (
+      'Mods',      { en }
+      'Моды',      { ru }
+      'Моди',      { uk }
+      'Mods',      { de }
+      'Mods',      { fr }
+      'Mody',      { pl }
+      'Mods',      { es }
+      'Mod',       { it }
+      'Módy',      { cs }
+      'Mods',      { po }
+      'Modlar'     { tu }
+    )),
+    (Key: 'hdr.engine'; Text: (
+      'Engine Settings (Win64)',      { en }
+      'Настройки движка (Win64)',     { ru }
+      'Налаштування рушія (Win64)',   { uk }
+      'Engine-Einstellungen (Win64)', { de }
+      'Paramètres moteur (Win64)',    { fr }
+      'Ustawienia silnika (Win64)',   { pl }
+      'Ajustes del motor (Win64)',    { es }
+      'Impostazioni motore (Win64)',  { it }
+      'Nastavení enginu (Win64)',     { cs }
+      'Definições do motor (Win64)',  { po }
+      'Motor Ayarları (Win64)'        { tu }
+    )),
+    (Key: 'hdr.engine.display'; Text: (
+      'Display & Performance',     { en }
+      'Экран и быстродействие',    { ru }
+      'Екран та швидкодія',        { uk }
+      'Anzeige & Leistung',        { de }
+      'Affichage et performances', { fr }
+      'Ekran i wydajność',         { pl }
+      'Pantalla y rendimiento',    { es }
+      'Schermo e prestazioni',     { it }
+      'Obraz a výkon',             { cs }
+      'Ecrã e desempenho',         { po }
+      'Ekran ve Performans'        { tu }
+    )),
+    (Key: 'hdr.engine.hud'; Text: (
+      'HUD & Gameplay',         { en }
+      'HUD и геймплей',         { ru }
+      'HUD та геймплей',        { uk }
+      'HUD & Gameplay',         { de }
+      'HUD et jouabilité',      { fr }
+      'HUD i rozgrywka',        { pl }
+      'HUD y jugabilidad',      { es }
+      'HUD e gioco',            { it }
+      'HUD a hratelnost',       { cs }
+      'HUD e jogabilidade',     { po }
+      'HUD ve Oynanış'          { tu }
+    )),
+    (Key: 'hdr.mods'; Text: (
+      'Mods & Extensions',       { en }
+      'Моды и расширения',       { ru }
+      'Моди та розширення',      { uk }
+      'Mods & Erweiterungen',    { de }
+      'Mods et extensions',      { fr }
+      'Mody i rozszerzenia',     { pl }
+      'Mods y extensiones',      { es }
+      'Mod ed estensioni',       { it }
+      'Módy a rozšíření',        { cs }
+      'Mods e extensões',        { po }
+      'Modlar ve Eklentiler'     { tu }
+    )),
+    (Key: 'hdr.mods.builtin'; Text: (
+      'Built-in Engine Mods',        { en }
+      'Встроенные моды движка',      { ru }
+      'Вбудовані моди рушія',        { uk }
+      'Integrierte Engine-Mods',     { de }
+      'Mods moteur intégrés',        { fr }
+      'Wbudowane mody silnika',      { pl }
+      'Mods integrados del motor',   { es }
+      'Mod integrate del motore',    { it }
+      'Vestavěné módy enginu',       { cs }
+      'Mods integrados do motor',    { po }
+      'Yerleşik Motor Modları'       { tu }
+    )),
+    (Key: 'hdr.mods.game'; Text: (
+      'Game & Workshop Mods',       { en }
+      'Моды игры и Мастерской',     { ru }
+      'Моди гри та Майстерні',      { uk }
+      'Spiel- & Workshop-Mods',     { de }
+      'Mods du jeu et Workshop',    { fr }
+      'Mody gry i Warsztatu',       { pl }
+      'Mods del juego y Workshop',  { es }
+      'Mod di gioco e Workshop',    { it }
+      'Herní a Workshop módy',      { cs }
+      'Mods do jogo e Workshop',    { po }
+      'Oyun ve Atölye Modları'      { tu }
+    )),
+    (Key: 'opt.borderless'; Text: (
+      'Borderless Fullscreen',    { en }
+      'Режим без рамки',          { ru }
+      'Режим без рамки',          { uk }
+      'Randloser Vollbildmodus',  { de }
+      'Plein écran sans bordure', { fr }
+      'Pełny ekran bez ramki',    { pl }
+      'Pantalla sin bordes',      { es }
+      'Schermo senza bordi',      { it }
+      'Bezrámečkový režim',       { cs }
+      'Ecrã inteiro sem bordas',  { po }
+      'Çerçevesiz Tam Ekran'      { tu }
+    )),
+    (Key: 'opt.vsync'; Text: (
+      'VSync (Vertical Sync)',    { en }
+      'VSync (верт. синхр.)',     { ru }
+      'VSync (верт. синхр.)',     { uk }
+      'VSync (Vert. Synchr.)',    { de }
+      'VSync (Synchro vert.)',    { fr }
+      'VSync (Synchr. pion.)',    { pl }
+      'VSync (Sincr. vert.)',     { es }
+      'VSync (Sincr. vert.)',     { it }
+      'VSync (Vert. synchr.)',    { cs }
+      'VSync (Sincr. vert.)',     { po }
+      'VSync (Dikey Eşitleme)'    { tu }
+    )),
+    (Key: 'opt.fpslimit'; Text: (
+      'FPS Limit',                { en }
+      'Лимит FPS',                { ru }
+      'Ліміт FPS',                { uk }
+      'FPS-Limit',                { de }
+      'Limite FPS',               { fr }
+      'Limit FPS',                { pl }
+      'Límite de FPS',            { es }
+      'Limite FPS',               { it }
+      'Limit FPS',                { cs }
+      'Limite de FPS',            { po }
+      'FPS Sınırı'                { tu }
+    )),
+    (Key: 'opt.jit64'; Text: (
+      'Script Accelerator (JIT64)', { en }
+      'Ускоритель (JIT64)',         { ru }
+      'Прискорювач (JIT64)',        { uk }
+      'Skript-Turbo (JIT64)',       { de }
+      'Accélérateur (JIT64)',       { fr }
+      'Akcelerator (JIT64)',        { pl }
+      'Acelerador (JIT64)',         { es }
+      'Acceleratore (JIT64)',       { it }
+      'Akcelerátor (JIT64)',        { cs }
+      'Acelerador (JIT64)',         { po }
+      'Hızlandırıcı (JIT64)'        { tu }
+    )),
+    (Key: 'opt.resident'; Text: (
+      'Keep Assets in RAM',       { en }
+      'Ресурсы в памяти (RAM)',   { ru }
+      'Ресурси в пам''яті (RAM)', { uk }
+      'Assets im RAM halten',     { de }
+      'Garder actifs en RAM',     { fr }
+      'Zasoby w pamięci RAM',     { pl }
+      'Activos en memoria RAM',   { es }
+      'Mantieni asset in RAM',    { it }
+      'Držet zdroje v RAM',       { cs }
+      'Manter ativos na RAM',     { po }
+      'Varlıkları RAM''de Tut'    { tu }
+    )),
+    (Key: 'opt.fastshadows'; Text: (
+      'Fast Shadows',             { en }
+      'Быстрые тени',             { ru }
+      'Швидкі тіні',              { uk }
+      'Schnelle Schatten',        { de }
+      'Ombres rapides',           { fr }
+      'Szybkie cienie',           { pl }
+      'Sombras rápidas',          { es }
+      'Ombre veloci',             { it }
+      'Rychlé stíny',             { cs }
+      'Sombras rápidas',          { po }
+      'Hızlı Gölgeler'            { tu }
+    )),
+    (Key: 'opt.fpsmode'; Text: (
+      'FPS Counter',              { en }
+      'Счётчик FPS',              { ru }
+      'Лічильник FPS',            { uk }
+      'FPS-Zähler',               { de }
+      'Compteur FPS',             { fr }
+      'Licznik FPS',              { pl }
+      'Contador de FPS',          { es }
+      'Contatore FPS',            { it }
+      'Počitadlo FPS',            { cs }
+      'Contador de FPS',          { po }
+      'FPS Sayacı'                { tu }
+    )),
+    (Key: 'opt.fpscorner'; Text: (
+      'FPS Corner',               { en }
+      'Угол FPS',                 { ru }
+      'Кут FPS',                  { uk }
+      'FPS-Ecke',                 { de }
+      'Coin FPS',                 { fr }
+      'Róg FPS',                  { pl }
+      'Esquina FPS',              { es }
+      'Angolo FPS',               { it }
+      'Roh FPS',                  { cs }
+      'Canto FPS',                { po }
+      'FPS Köşesi'                { tu }
+    )),
+    (Key: 'opt.frametime'; Text: (
+      'Frame-Time HUD (F11)',     { en }
+      'Время кадра HUD (F11)',    { ru }
+      'Час кадру HUD (F11)',      { uk }
+      'Frame-Time-HUD (F11)',     { de }
+      'HUD temps trame (F11)',    { fr }
+      'HUD czasu klatki (F11)',   { pl }
+      'HUD tiempos (F11)',        { es }
+      'HUD tempo frame (F11)',    { it }
+      'HUD času snímku (F11)',    { cs }
+      'HUD tempos (F11)',         { po }
+      'Kare Süresi HUD (F11)'     { tu }
+    )),
+    (Key: 'opt.fastunit'; Text: (
+      'Fast Unit Response',       { en }
+      'Быстрый отклик юнитов',    { ru }
+      'Швидкий відгук юнітів',    { uk }
+      'Schnelle Einheitenreakt.', { de }
+      'Réponse rapide unités',    { fr }
+      'Szybka reakcja jednostek', { pl }
+      'Respuesta rápida unid.',   { es }
+      'Risposta rapida unità',    { it }
+      'Rychlá odezva jednotek',   { cs }
+      'Resposta rápida unid.',    { po }
+      'Hızlı Birim Tepkisi'       { tu }
+    )),
+    (Key: 'opt.replaybar'; Text: (
+      'Replay Control Bar',       { en }
+      'Панель реплея',            { ru }
+      'Панель реплею',            { uk }
+      'Replay-Steuerleiste',      { de }
+      'Barre de replay',          { fr }
+      'Pasek powtórki',           { pl }
+      'Barra de repetición',      { es }
+      'Barra replay',             { it }
+      'Panel záznamu',            { cs }
+      'Barra de repetição',       { po }
+      'Tekrar Kontrol Çubuğu'     { tu }
+    )),
+    (Key: 'opt.autosnap'; Text: (
+      'Auto Replay Snapshots',    { en }
+      'Авто-снапшоты реплея',     { ru }
+      'Авто-знімки реплею',       { uk }
+      'Auto-Replay-Snapshots',    { de }
+      'Instantanés auto replay',  { fr }
+      'Auto-migawki powtórek',    { pl }
+      'Auto-capturas de replay',  { es }
+      'Auto-istantanee replay',   { it }
+      'Auto-snímky záznamu',      { cs }
+      'Auto-capturas de replay',  { po }
+      'Oto. Tekrar Anlık Görüntü' { tu }
+    )),
+    (Key: 'opt.snapint'; Text: (
+      'Snapshot Interval',        { en }
+      'Интервал снапшотов',       { ru }
+      'Інтервал знімків',         { uk }
+      'Snapshot-Intervall',       { de }
+      'Intervalle instantanés',   { fr }
+      'Interwał migawek',         { pl }
+      'Intervalo de capturas',    { es }
+      'Intervallo istantanee',    { it }
+      'Interval snímků',          { cs }
+      'Intervalo de capturas',    { po }
+      'Anlık Görüntü Aralığı'     { tu }
+    )),
+    (Key: 'val.off'; Text: (
+      'Off',      { en }
+      'Выкл',     { ru }
+      'Вимк',     { uk }
+      'Aus',      { de }
+      'Non',      { fr }
+      'Wył.',     { pl }
+      'No',       { es }
+      'No',       { it }
+      'Vyp',      { cs }
+      'Não',      { po }
+      'Kapalı'    { tu }
+    )),
+    (Key: 'val.on'; Text: (
+      'On',       { en }
+      'Вкл',      { ru }
+      'Увімк',    { uk }
+      'Ein',      { de }
+      'Oui',      { fr }
+      'Wł.',      { pl }
+      'Sí',       { es }
+      'Sì',       { it }
+      'Zap',      { cs }
+      'Sim',      { po }
+      'Açık'      { tu }
+    )),
+    (Key: 'val.adaptive'; Text: (
+      'Adaptive', { en }
+      'Адапт.',   { ru }
+      'Адапт.',   { uk }
+      'Adaptiv',  { de }
+      'Adapt.',   { fr }
+      'Adapt.',   { pl }
+      'Adapt.',   { es }
+      'Adatt.',   { it }
+      'Adapt.',   { cs }
+      'Adapt.',   { po }
+      'Uyarl.'    { tu }
+    )),
+    (Key: 'val.unlimited'; Text: (
+      'Unlimited',  { en }
+      'Без лим.',   { ru }
+      'Без лім.',   { uk }
+      'Unbegrenzt', { de }
+      'Illimité',   { fr }
+      'Bez lim.',   { pl }
+      'Sin límite', { es }
+      'Illimitato', { it }
+      'Bez limitu', { cs }
+      'Ilimitado',  { po }
+      'Sınırsız'    { tu }
+    )),
+    (Key: 'val.fps'; Text: (
+      'FPS', 'FPS', 'FPS', 'FPS', 'FPS', 'FPS', 'FPS', 'FPS', 'FPS', 'FPS', 'FPS'
+    )),
+    (Key: 'val.fpsfull'; Text: (
+      'FPS + ms + RAM',  { en }
+      'FPS + мс + ОЗУ',  { ru }
+      'FPS + мс + ОЗП',  { uk }
+      'FPS + ms + RAM',  { de }
+      'FPS + ms + RAM',  { fr }
+      'FPS + ms + RAM',  { pl }
+      'FPS + ms + RAM',  { es }
+      'FPS + ms + RAM',  { it }
+      'FPS + ms + RAM',  { cs }
+      'FPS + ms + RAM',  { po }
+      'FPS + ms + RAM'   { tu }
+    )),
+    (Key: 'val.tl'; Text: (
+      'Top-Left',    { en }
+      'Слев.-верх',  { ru }
+      'Зліва-верх',  { uk }
+      'Oben-Links',  { de }
+      'Haut-Gauche', { fr }
+      'Góra-Lewo',   { pl }
+      'Arr.-Izq.',   { es }
+      'Alto-Sin.',   { it }
+      'Vlevo nah.',  { cs }
+      'Sup.-Esq.',   { po }
+      'Üst-Sol'      { tu }
+    )),
+    (Key: 'val.tr'; Text: (
+      'Top-Right',   { en }
+      'Справ.-верх', { ru }
+      'Справа-верх', { uk }
+      'Oben-Rechts', { de }
+      'Haut-Droite', { fr }
+      'Góra-Prawo',  { pl }
+      'Arr.-Der.',   { es }
+      'Alto-Des.',   { it }
+      'Vpravo nah.', { cs }
+      'Sup.-Dir.',   { po }
+      'Üst-Sağ'      { tu }
+    )),
+    (Key: 'val.bl'; Text: (
+      'Bot.-Left',   { en }
+      'Слев.-низ',   { ru }
+      'Зліва-низ',   { uk }
+      'Unten-Links', { de }
+      'Bas-Gauche',  { fr }
+      'Dół-Lewo',    { pl }
+      'Ab.-Izq.',    { es }
+      'Basso-Sin.',  { it }
+      'Vlevo dole',  { cs }
+      'Inf.-Esq.',   { po }
+      'Alt-Sol'      { tu }
+    )),
+    (Key: 'val.br'; Text: (
+      'Bot.-Right',   { en }
+      'Справ.-низ',   { ru }
+      'Справа-низ',   { uk }
+      'Unten-Rechts', { de }
+      'Bas-Droite',   { fr }
+      'Dół-Prawo',    { pl }
+      'Ab.-Der.',     { es }
+      'Basso-Des.',   { it }
+      'Vpravo dole',  { cs }
+      'Inf.-Dir.',    { po }
+      'Alt-Sağ'       { tu }
+    )),
+    (Key: 'btn.save'; Text: (
+      'Save',        { en }
+      'Сохранить',   { ru }
+      'Зберегти',    { uk }
+      'Speichern',   { de }
+      'Enregistrer', { fr }
+      'Zapisz',      { pl }
+      'Guardar',     { es }
+      'Salva',       { it }
+      'Uložit',      { cs }
+      'Guardar',     { po }
+      'Kaydet'       { tu }
+    )),
+    (Key: 'btn.defaults'; Text: (
+      'Defaults',     { en }
+      'По умолчанию', { ru }
+      'За замовч.',   { uk }
+      'Standard',     { de }
+      'Par défaut',   { fr }
+      'Domyślne',     { pl }
+      'Por defecto',  { es }
+      'Predefiniti',  { it }
+      'Výchozí',      { cs }
+      'Padrão',       { po }
+      'Varsayılan'    { tu }
+    )),
+    (Key: 'btn.applyreload'; Text: (
+      'Apply & Reload Mods',        { en }
+      'Применить и перезагрузить',  { ru }
+      'Застосувати й оновити моди', { uk }
+      'Mods anwenden & neu laden',  { de }
+      'Appliquer et recharger',     { fr }
+      'Zastosuj i przeładuj mody',  { pl }
+      'Aplicar y recargar mods',    { es }
+      'Applica e ricarica mod',     { it }
+      'Použít a načíst módy',       { cs }
+      'Aplicar e recarregar mods',  { po }
+      'Modları Uygula ve Yenile'    { tu }
+    )),
+    (Key: 'tag.mpsafe'; Text: (
+      'MP Safe',    { en }
+      'МП ОК',      { ru }
+      'МП ОК',      { uk }
+      'MP-Sicher',  { de }
+      'MP Sûr',     { fr }
+      'MP Bezp.',   { pl }
+      'MP Seguro',  { es }
+      'MP Sicuro',  { it }
+      'MP Bezp.',   { cs }
+      'MP Seguro',  { po }
+      'MP Güvenli'  { tu }
+    )),
+    (Key: 'tag.sponly'; Text: (
+      'SP Only',    { en }
+      'Только СП',  { ru }
+      'Лише СП',    { uk }
+      'Nur SP',     { de }
+      'Solo seul',  { fr }
+      'Tylko SP',   { pl }
+      'Solo SP',    { es }
+      'Solo SP',    { it }
+      'Jen SP',     { cs }
+      'Apenas SP',  { po }
+      'Sadece SP'   { tu }
+    )),
+    (Key: 'tag.workshop'; Text: (
+      'Workshop',   { en }
+      'Мастерская', { ru }
+      'Майстерня',  { uk }
+      'Workshop',   { de }
+      'Workshop',   { fr }
+      'Warsztat',   { pl }
+      'Workshop',   { es }
+      'Workshop',   { it }
+      'Workshop',   { cs }
+      'Workshop',   { po }
+      'Atölye'      { tu }
+    )),
+    (Key: 'tag.local'; Text: (
+      'Local',      { en }
+      'Локальный',  { ru }
+      'Локальний',  { uk }
+      'Lokal',      { de }
+      'Local',      { fr }
+      'Lokalny',    { pl }
+      'Local',      { es }
+      'Locale',     { it }
+      'Místní',     { cs }
+      'Local',      { po }
+      'Yerel'       { tu }
+    )),
+    (Key: 'msg.saved'; Text: (
+      'Saved!',       { en }
+      'Сохранено!',   { ru }
+      'Збережено!',   { uk }
+      'Gespeichert!', { de }
+      'Enregistré!',  { fr }
+      'Zapisano!',    { pl }
+      '¡Guardado!',   { es }
+      'Salvato!',     { it }
+      'Uloženo!',     { cs }
+      'Guardado!',    { po }
+      'Kaydedildi!'   { tu }
+    )),
+    (Key: 'msg.reset'; Text: (
+      'Reset to defaults',      { en }
+      'Сброшено по умолчанию',  { ru }
+      'Скинуто за замовч.',     { uk }
+      'Zurückgesetzt',          { de }
+      'Réinitialisé',           { fr }
+      'Przywrócono domyślne',   { pl }
+      'Restablecido',           { es }
+      'Ripristinato',           { it }
+      'Obnoveno výchozí',       { cs }
+      'Reposto padrão',         { po }
+      'Varsayılana sıfırlandı'  { tu }
+    )),
+    (Key: 'msg.nomods'; Text: (
+      'No game or Steam Workshop mods found',           { en }
+      'Игровые моды и моды Мастерской не найдены',      { ru }
+      'Ігрові моди та моди Майстерні не знайдено',      { uk }
+      'Keine Spiel- oder Steam-Workshop-Mods gefunden', { de }
+      'Aucun mod de jeu ou Steam Workshop trouvé',      { fr }
+      'Nie znaleziono modów gry ani Steam Workshop',    { pl }
+      'No se encontraron mods del juego ni Workshop',   { es }
+      'Nessuna mod di gioco o Steam Workshop trovata',  { it }
+      'Nenalezeny žádné herní ani Workshop módy',       { cs }
+      'Nenhum mod do jogo ou Steam Workshop achado',    { po }
+      'Oyun veya Steam Atölye modu bulunamadı'          { tu }
+    )),
+    (Key: 'msg.menuonly'; Text: (
+      'Return to Main Menu to switch mods',             { en }
+      'Вернитесь в главное меню для смены модов',       { ru }
+      'Поверніться в головне меню для зміни модів',     { uk }
+      'Für Mod-Wechsel ins Hauptmenü zurück',           { de }
+      'Revenez au menu principal pour changer de mods', { fr }
+      'Wróć do menu głównego, aby zmienić mody',        { pl }
+      'Vuelve al menú principal para cambiar mods',     { es }
+      'Torna al menu principale per cambiare mod',      { it }
+      'Pro změnu módů se vraťte do hlavního menu',      { cs }
+      'Volte ao menu principal para mudar mods',        { po }
+      'Modları değiştirmek için ana menüye dönün'       { tu }
+    )),
+    (Key: 'msg.pending'; Text: (
+      'Pending mod changes ready to apply',    { en }
+      'Есть неприменённые изменения модов',    { ru }
+      'Є незастосовані зміни модів',           { uk }
+      'Ausstehende Mod-Änderungen bereit',     { de }
+      'Changements de mods en attente',        { fr }
+      'Zmiany modów czekają na zastosowanie',  { pl }
+      'Cambios de mods listos para aplicar',   { es }
+      'Modifiche mod pronte da applicare',     { it }
+      'Změny módů připraveny k použití',       { cs }
+      'Alterações de mods prontas a aplicar',  { po }
+      'Uygulanacak mod değişiklikleri hazır'   { tu }
+    ))
+  );
+
+  cBuiltinModNames: array[TBuiltinModId, TPortUILang] of AnsiString = (
+    { bmReplayScrubber }
+    (
+      'Replay Scrubber & Bar',    { en }
+      'Перемотка и панель реплея',{ ru }
+      'Перемотка й панель реплею',{ uk }
+      'Replay-Timeline & Leiste', { de }
+      'Barre et curseur replay',  { fr }
+      'Pasek i przewijanie powt.',{ pl }
+      'Barra y control de replay',{ es }
+      'Barra e controllo replay', { it }
+      'Ovládání a panel záznamu', { cs }
+      'Barra e controlo replay',  { po }
+      'Tekrar Çubuğu ve Sarma'    { tu }
+    ),
+    { bmFpsHud }
+    (
+      'FPS & Frame-Time HUD',     { en }
+      'FPS и время кадра HUD',    { ru }
+      'FPS та час кадру HUD',     { uk }
+      'FPS- & Frame-Time-HUD',    { de }
+      'HUD FPS et temps trame',   { fr }
+      'HUD FPS i czasu klatki',   { pl }
+      'HUD de FPS y tiempos',     { es }
+      'HUD FPS e tempo frame',    { it }
+      'HUD FPS a času snímku',    { cs }
+      'HUD de FPS e tempos',      { po }
+      'FPS ve Kare Süresi HUD'    { tu }
+    ),
+    { bmFastUnitResponse }
+    (
+      'Fast Unit Response',       { en }
+      'Быстрый отклик юнитов',    { ru }
+      'Швидкий відгук юнітів',    { uk }
+      'Schnelle Einheitenreakt.', { de }
+      'Réponse rapide unités',    { fr }
+      'Szybka reakcja jednostek', { pl }
+      'Respuesta rápida unid.',   { es }
+      'Risposta rapida unità',    { it }
+      'Rychlá odezva jednotek',   { cs }
+      'Resposta rápida unid.',    { po }
+      'Hızlı Birim Tepkisi'       { tu }
+    ),
+    { bmExtendedZoom }
+    (
+      'Extended Camera Zoom',     { en }
+      'Расширенный зум камеры',   { ru }
+      'Розширений зум камери',    { uk }
+      'Erweiterter Kamera-Zoom',  { de }
+      'Zoom caméra étendu',       { fr }
+      'Rozszerzony zoom kamery',  { pl }
+      'Zoom de cámara ampliado',  { es }
+      'Zoom telecamera esteso',   { it }
+      'Rozšířený zoom kamery',    { cs }
+      'Zoom de câmara ampliado',  { po }
+      'Genişletilmiş Kamera Zoom' { tu }
+    ),
+    { bmResidentAssets }
+    (
+      'Keep Assets in RAM',       { en }
+      'Ресурсы в памяти (RAM)',   { ru }
+      'Ресурси в пам''яті (RAM)', { uk }
+      'Assets im RAM halten',     { de }
+      'Garder actifs en RAM',     { fr }
+      'Zasoby w pamięci RAM',     { pl }
+      'Activos en memoria RAM',   { es }
+      'Mantieni asset in RAM',    { it }
+      'Držet zdroje v RAM',       { cs }
+      'Manter ativos na RAM',     { po }
+      'Varlıkları RAM''de Tut'    { tu }
+    ),
+    { bmFastShadows }
+    (
+      'Fast Shadows',             { en }
+      'Быстрые тени',             { ru }
+      'Швидкі тіні',              { uk }
+      'Schnelle Schatten',        { de }
+      'Ombres rapides',           { fr }
+      'Szybkie cienie',           { pl }
+      'Sombras rápidas',          { es }
+      'Ombre veloci',             { it }
+      'Rychlé stíny',             { cs }
+      'Sombras rápidas',          { po }
+      'Hızlı Gölgeler'            { tu }
+    )
+  );
+
+function GetLangAnsiCodePage(Lang: TPortUILang): Cardinal;
+begin
+  case Lang of
+    ulRu, ulUk: Result := 1251; { Cyrillic }
+    ulPl, ulCs: Result := 1250; { Central European }
+    ulTu:       Result := 1254; { Turkish }
+  else
+    Result := 1252;             { Western European }
+  end;
+end;
+
+function GetCurrentPortLang: TPortUILang;
+var
+  LocalePath: AnsiString;
+begin
+  if (gProject <> nil) and (gProject.Resources <> nil) then
+  begin
+    LocalePath := gProject.Resources.GetLocaleTableFileName;
+    if LocalePath = '' then
+      LocalePath := gProject.Resources.GetLocaleTableListFileName;
+    if LocalePath <> '' then
+      SyncPortUILangFromLocalePath(LocalePath);
+  end;
+  Result := GetPortUILang;
+end;
+
+function Utf8ToNativeGuiAnsi(const Utf8: AnsiString; Lang: TPortUILang): AnsiString;
+var
+  I, SrcLen, WideLen, DstLen: Integer;
+  HasHighByte: Boolean;
+  WStr: WideString;
+  CP: Cardinal;
+begin
+  Result := Utf8;
+  SrcLen := Length(Utf8);
+  if SrcLen = 0 then
+    Exit;
+
+  HasHighByte := False;
+  for I := 1 to SrcLen do
+  begin
+    if Ord(Utf8[I]) >= 128 then
+    begin
+      HasHighByte := True;
+      Break;
+    end;
+  end;
+  if not HasHighByte then
+    Exit;
+
+  WideLen := MultiByteToWideChar(CP_UTF8, 0, PAnsiChar(Utf8), SrcLen, nil, 0);
+  if WideLen <= 0 then
+    Exit;
+
+  WStr := '';
+  SetLength(WStr, WideLen);
+  if MultiByteToWideChar(CP_UTF8, 0, PAnsiChar(Utf8), SrcLen, PWideChar(WStr), WideLen) <= 0 then
+    Exit;
+
+  CP := GetLangAnsiCodePage(Lang);
+  DstLen := WideCharToMultiByte(CP, 0, PWideChar(WStr), WideLen, nil, 0, nil, nil);
+  if DstLen > 0 then
+  begin
+    SetLength(Result, DstLen);
+    WideCharToMultiByte(CP, 0, PWideChar(WStr), WideLen, PAnsiChar(Result), DstLen, nil, nil);
+  end;
+end;
+
+function EnsureNativeGuiAnsi(const Raw: AnsiString; Lang: TPortUILang): AnsiString;
+var
+  I, SrcLen, WideLen, DstLen: Integer;
+  HasHighByte: Boolean;
+  WStr: WideString;
+  CP: Cardinal;
+begin
+  Result := Raw;
+  SrcLen := Length(Raw);
+  if SrcLen = 0 then
+    Exit;
+
+  HasHighByte := False;
+  for I := 1 to SrcLen do
+  begin
+    if Ord(Raw[I]) >= 128 then
+    begin
+      HasHighByte := True;
+      Break;
+    end;
+  end;
+  if not HasHighByte then
+    Exit;
+
+  { Only transcode if Raw is strictly valid UTF-8; preserve legacy ANSI titles }
+  WideLen := MultiByteToWideChar(CP_UTF8, cMbErrInvalidChars, PAnsiChar(Raw), SrcLen, nil, 0);
+  if WideLen <= 0 then
+    Exit;
+
+  WStr := '';
+  SetLength(WStr, WideLen);
+  if MultiByteToWideChar(CP_UTF8, cMbErrInvalidChars, PAnsiChar(Raw), SrcLen, PWideChar(WStr), WideLen) <= 0 then
+    Exit;
+
+  CP := GetLangAnsiCodePage(Lang);
+  DstLen := WideCharToMultiByte(CP, 0, PWideChar(WStr), WideLen, nil, 0, nil, nil);
+  if DstLen > 0 then
+  begin
+    SetLength(Result, DstLen);
+    WideCharToMultiByte(CP, 0, PWideChar(WStr), WideLen, PAnsiChar(Result), DstLen, nil, nil);
+  end;
+end;
+
+function FormatFloat1Invariant(Value: Single): AnsiString;
+var
+  S: ShortString;
+begin
+  if Value < 0.0 then
+    Value := 0.0;
+  System.Str(Value:0:1, S);
+  Result := Trim(AnsiString(S));
+end;
+
+procedure ApplyLiveSettingsNow;
+var
+  S: PPortSettings;
+  Ov: TReplayLiveOverlay;
+begin
+  S := GetPortSettings;
+  if S = nil then
+    Exit;
+
+  BuiltinModsSyncFromSettings;
+
+  if GlobalScriptJIT64 <> nil then
+    GlobalScriptJIT64.Enabled := S^.ScriptJIT64;
+
+  if (gProject <> nil) and (gProject.FViewer <> nil) then
+  begin
+    if S^.VSyncMode = cVSyncOff then
+      gProject.FViewer.SetVSyncMode(vsmNoSync)
+    else
+      gProject.FViewer.SetVSyncMode(vsmSync);
+  end;
+
+  Ov := GetReplayLiveOverlay;
+  if Ov <> nil then
+  begin
+    Ov.SetShowFpsOverlay(S^.ShowFpsOverlay);
+    Ov.SetFpsOverlayMode(S^.FpsOverlayMode);
+    Ov.SetFpsOverlayCorner(S^.FpsOverlayCorner);
+    Ov.SetShowReplayBar(S^.ShowReplayHud);
+  end;
+end;
+
+{------------------------------------------------------------------------------
+  1. Engine Settings (XPortSettings)
+------------------------------------------------------------------------------}
+
+function DScriptOC3_GetPortBool(const key: AnsiString): Boolean; stdcall;
+var
+  S: PPortSettings;
+  K: AnsiString;
+begin
+  Result := False;
+  S := GetPortSettings;
+  if S = nil then
+    Exit;
+  K := LowerCase(Trim(key));
+  if K = 'borderless' then
+    Result := S^.BorderlessFullscreen
+  else if K = 'jit64' then
+    Result := S^.ScriptJIT64
+  else if K = 'residentassets' then
+    Result := S^.KeepAssetsResidentWin64
+  else if K = 'fastshadows' then
+    Result := S^.ShadowUpdateInterval >= 2
+  else if K = 'frametimehud' then
+    Result := S^.ShowFrameTimeBreakdown
+  else if K = 'fastunit' then
+    Result := S^.FastUnitResponse
+  else if K = 'replaybar' then
+    Result := S^.ShowReplayHud
+  else if K = 'autosnapshots' then
+    Result := S^.ReplayAutoSnapshots
+  else if K = 'vsync' then
+    Result := S^.VSyncMode <> cVSyncOff
+  else if K = 'fpsmode' then
+    Result := S^.FpsOverlayMode > cFpsOverlayOff;
+end;
+
+procedure DScriptOC3_SetPortBool(const key: AnsiString; const val: Boolean); stdcall;
+var
+  S: PPortSettings;
+  K: AnsiString;
+  Changed: Boolean;
+begin
+  S := GetPortSettings;
+  if S = nil then
+    Exit;
+  K := LowerCase(Trim(key));
+  Changed := True;
+  if K = 'borderless' then
+    S^.BorderlessFullscreen := val
+  else if K = 'jit64' then
+    S^.ScriptJIT64 := val
+  else if K = 'residentassets' then
+    S^.KeepAssetsResidentWin64 := val
+  else if K = 'fastshadows' then
+  begin
+    if val then
+      S^.ShadowUpdateInterval := 2
+    else
+      S^.ShadowUpdateInterval := 1;
+  end
+  else if K = 'frametimehud' then
+    S^.ShowFrameTimeBreakdown := val
+  else if K = 'fastunit' then
+    S^.FastUnitResponse := val
+  else if K = 'replaybar' then
+    S^.ShowReplayHud := val
+  else if K = 'autosnapshots' then
+    S^.ReplayAutoSnapshots := val
+  else if K = 'vsync' then
+  begin
+    if val then
+      S^.VSyncMode := cVSyncOn
+    else
+      S^.VSyncMode := cVSyncOff;
+  end
+  else if K = 'fpsmode' then
+    SetShowFpsOverlay(S^, val)
+  else
+    Changed := False;
+
+  if Changed then
+  begin
+    SavePortSettings;
+    ApplyLiveSettingsNow;
+  end;
+end;
+
+function DScriptOC3_GetPortInt(const key: AnsiString): Integer; stdcall;
+var
+  S: PPortSettings;
+  K: AnsiString;
+begin
+  Result := 0;
+  S := GetPortSettings;
+  if S = nil then
+    Exit;
+  K := LowerCase(Trim(key));
+  if K = 'vsync' then
+    Result := S^.VSyncMode
+  else if K = 'fpslimit' then
+    Result := S^.FpsLimit
+  else if K = 'fpsmode' then
+    Result := S^.FpsOverlayMode
+  else if K = 'fpscorner' then
+    Result := S^.FpsOverlayCorner
+  else if K = 'snapinterval' then
+    Result := S^.ReplaySnapshotMinRealSec
+  else if K = 'borderless' then
+    Result := Ord(S^.BorderlessFullscreen)
+  else if K = 'jit64' then
+    Result := Ord(S^.ScriptJIT64)
+  else if K = 'residentassets' then
+    Result := Ord(S^.KeepAssetsResidentWin64)
+  else if K = 'fastshadows' then
+    Result := Ord(S^.ShadowUpdateInterval >= 2)
+  else if K = 'frametimehud' then
+    Result := Ord(S^.ShowFrameTimeBreakdown)
+  else if K = 'fastunit' then
+    Result := Ord(S^.FastUnitResponse)
+  else if K = 'replaybar' then
+    Result := Ord(S^.ShowReplayHud)
+  else if K = 'autosnapshots' then
+    Result := Ord(S^.ReplayAutoSnapshots);
+end;
+
+procedure DScriptOC3_SetPortInt(const key: AnsiString; const val: Integer); stdcall;
+var
+  S: PPortSettings;
+  K: AnsiString;
+  V: Integer;
+  Changed: Boolean;
+begin
+  S := GetPortSettings;
+  if S = nil then
+    Exit;
+  K := LowerCase(Trim(key));
+  Changed := True;
+  if K = 'vsync' then
+  begin
+    V := val;
+    if V < cVSyncOff then V := cVSyncOff
+    else if V > cVSyncAdaptive then V := cVSyncAdaptive;
+    S^.VSyncMode := V;
+  end
+  else if K = 'fpslimit' then
+  begin
+    V := val;
+    if V < 0 then V := 0;
+    S^.FpsLimit := V;
+  end
+  else if K = 'fpsmode' then
+    SetFpsOverlayMode(S^, val)
+  else if K = 'fpscorner' then
+  begin
+    V := val;
+    if V < cCornerTopLeft then V := cCornerTopLeft
+    else if V > cCornerBottomRight then V := cCornerBottomRight;
+    S^.FpsOverlayCorner := V;
+  end
+  else if K = 'snapinterval' then
+  begin
+    V := val;
+    if V < 5 then V := 5
+    else if V > 300 then V := 300;
+    S^.ReplaySnapshotMinRealSec := V;
+  end
+  else if K = 'borderless' then
+    S^.BorderlessFullscreen := val <> 0
+  else if K = 'jit64' then
+    S^.ScriptJIT64 := val <> 0
+  else if K = 'residentassets' then
+    S^.KeepAssetsResidentWin64 := val <> 0
+  else if K = 'fastshadows' then
+  begin
+    if val <> 0 then
+      S^.ShadowUpdateInterval := 2
+    else
+      S^.ShadowUpdateInterval := 1;
+  end
+  else if K = 'frametimehud' then
+    S^.ShowFrameTimeBreakdown := val <> 0
+  else if K = 'fastunit' then
+    S^.FastUnitResponse := val <> 0
+  else if K = 'replaybar' then
+    S^.ShowReplayHud := val <> 0
+  else if K = 'autosnapshots' then
+    S^.ReplayAutoSnapshots := val <> 0
+  else
+    Changed := False;
+
+  if Changed then
+  begin
+    SavePortSettings;
+    ApplyLiveSettingsNow;
+  end;
+end;
+
+function DScriptOC3_SavePortSettings: Boolean; stdcall;
+begin
+  BuiltinModsSyncFromSettings;
+  Result := SavePortSettings;
+  ApplyLiveSettingsNow;
+end;
+
+procedure DScriptOC3_ResetPortSettings; stdcall;
+var
+  S: PPortSettings;
+begin
+  S := GetPortSettings;
+  if S <> nil then
+  begin
+    S^ := DefaultPortSettings;
+    NormalizePortSettings(S^);
+  end;
+  SavePortSettings;
+  ApplyLiveSettingsNow;
+end;
+
+{------------------------------------------------------------------------------
+  2. 11-Language Native Codepage Localization
+------------------------------------------------------------------------------}
+
+function DScriptOC3_GetLocText(const key: AnsiString): AnsiString; stdcall;
+var
+  K: AnsiString;
+  Lang: TPortUILang;
+  I: Integer;
+begin
+  K := LowerCase(Trim(key));
+  if K = '' then
+  begin
+    Result := '';
+    Exit;
+  end;
+  Lang := GetCurrentPortLang;
+  for I := Low(cOC3LocTable) to High(cOC3LocTable) do
+  begin
+    if cOC3LocTable[I].Key = K then
+    begin
+      Result := Utf8ToNativeGuiAnsi(cOC3LocTable[I].Text[Lang], Lang);
+      Exit;
+    end;
+  end;
+  Result := key;
+end;
+
+{------------------------------------------------------------------------------
+  3. Built-in Engine Mods (XBuiltinMods)
+------------------------------------------------------------------------------}
+
+function DScriptOC3_BuiltinModCount: Integer; stdcall;
+begin
+  Result := BuiltinModCount;
+end;
+
+function DScriptOC3_BuiltinModGetName(const idx: Integer): AnsiString; stdcall;
+var
+  Lang: TPortUILang;
+begin
+  if (idx < 0) or (idx >= BuiltinModCount) then
+  begin
+    Result := '';
+    Exit;
+  end;
+  Lang := GetCurrentPortLang;
+  Result := Utf8ToNativeGuiAnsi(cBuiltinModNames[TBuiltinModId(idx), Lang], Lang);
+end;
+
+function DScriptOC3_BuiltinModIsMpSafe(const idx: Integer): Boolean; stdcall;
+begin
+  if (idx < 0) or (idx >= BuiltinModCount) then
+  begin
+    Result := False;
+    Exit;
+  end;
+  Result := BuiltinModGetInfo(idx).MpSafe;
+end;
+
+function DScriptOC3_BuiltinModIsEnabled(const idx: Integer): Boolean; stdcall;
+begin
+  if (idx < 0) or (idx >= BuiltinModCount) then
+  begin
+    Result := False;
+    Exit;
+  end;
+  Result := BuiltinModIsEnabled(TBuiltinModId(idx));
+end;
+
+procedure DScriptOC3_BuiltinModSetEnabled(const idx: Integer; const val: Boolean); stdcall;
+begin
+  if (idx < 0) or (idx >= BuiltinModCount) then
+    Exit;
+  BuiltinModSetEnabled(TBuiltinModId(idx), val);
+  BuiltinModsSyncToSettings;
+  SavePortSettings;
+  ApplyLiveSettingsNow;
+end;
+
+{------------------------------------------------------------------------------
+  4. Game & Workshop Mods (XLiveModSwitcher)
+------------------------------------------------------------------------------}
+
+procedure DScriptOC3_ModRefresh; stdcall;
+begin
+  LiveModRefreshList;
+end;
+
+function DScriptOC3_ModCount: Integer; stdcall;
+begin
+  Result := LiveModCount;
+end;
+
+function DScriptOC3_ModGetTitle(const idx: Integer): AnsiString; stdcall;
+var
+  Entry: TLiveModEntry;
+begin
+  if (idx < 0) or (idx >= LiveModCount) then
+  begin
+    Result := '';
+    Exit;
+  end;
+  Entry := LiveModGetEntry(idx);
+  Result := EnsureNativeGuiAnsi(Entry.Title, GetCurrentPortLang);
+end;
+
+function DScriptOC3_ModIsWorkshop(const idx: Integer): Boolean; stdcall;
+begin
+  if (idx < 0) or (idx >= LiveModCount) then
+  begin
+    Result := False;
+    Exit;
+  end;
+  Result := LiveModGetEntry(idx).IsWorkshop;
+end;
+
+function DScriptOC3_ModIsEnabled(const idx: Integer): Boolean; stdcall;
+begin
+  if (idx < 0) or (idx >= LiveModCount) then
+  begin
+    Result := False;
+    Exit;
+  end;
+  Result := LiveModGetEntry(idx).ActiveEnabled;
+end;
+
+function DScriptOC3_ModIsPending(const idx: Integer): Boolean; stdcall;
+begin
+  if (idx < 0) or (idx >= LiveModCount) then
+  begin
+    Result := False;
+    Exit;
+  end;
+  Result := LiveModGetEntry(idx).PendingEnabled;
+end;
+
+function DScriptOC3_ModToggle(const idx: Integer): Boolean; stdcall;
+begin
+  if (idx < 0) or (idx >= LiveModCount) then
+  begin
+    Result := False;
+    Exit;
+  end;
+  LiveModTogglePending(idx);
+  Result := LiveModGetEntry(idx).PendingEnabled;
+end;
+
+function DScriptOC3_ModHasPending: Boolean; stdcall;
+begin
+  Result := LiveModHasPendingChanges;
+end;
+
+function DScriptOC3_ModCanReload: Boolean; stdcall;
+begin
+  Result := LiveModCanReloadNow;
+end;
+
+function DScriptOC3_ModApplyReload: Boolean; stdcall;
+begin
+  if not LiveModCanReloadNow then
+  begin
+    Result := False;
+    Exit;
+  end;
+  LiveModRequestReload;
+  Result := True;
+end;
+
+function DScriptOC3_ModGetStatus: AnsiString; stdcall;
+begin
+  Result := EnsureNativeGuiAnsi(LiveModLastStatus, GetCurrentPortLang);
+end;
+
+{------------------------------------------------------------------------------
+  5. Telemetry (XPortSettings.gFrameStageTimings)
+------------------------------------------------------------------------------}
+
+function DScriptOC3_GetFps: Single; stdcall;
+var
+  Ov: TReplayLiveOverlay;
+begin
+  Ov := GetReplayLiveOverlay;
+  if (Ov <> nil) and (Ov.State.Fps > 0.01) then
+  begin
+    Result := Ov.State.Fps;
+    Exit;
+  end;
+  if gFrameStageTimings.TotalMs > 0.01 then
+  begin
+    Result := 1000.0 / gFrameStageTimings.TotalMs;
+    Exit;
+  end;
+  if (gProject <> nil) and (gProject.FDeltaTime > 0.0001) then
+  begin
+    Result := 1.0 / gProject.FDeltaTime;
+    Exit;
+  end;
+  Result := 0.0;
+end;
+
+function DScriptOC3_GetStageTimings: AnsiString; stdcall;
+begin
+  Result :=
+    'Total ' + FormatFloat1Invariant(gFrameStageTimings.TotalMs) + 'ms | ' +
+    'Cull ' + FormatFloat1Invariant(gFrameStageTimings.CullMs) + ' | ' +
+    'Shadow ' + FormatFloat1Invariant(gFrameStageTimings.ShadowMs) + ' | ' +
+    'Main ' + FormatFloat1Invariant(gFrameStageTimings.MainMs) + ' | ' +
+    'Terrain ' + FormatFloat1Invariant(gFrameStageTimings.TerrainMs) + ' | ' +
+    'Post ' + FormatFloat1Invariant(gFrameStageTimings.PostMs) + ' | ' +
+    'GUI ' + FormatFloat1Invariant(gFrameStageTimings.GuiMs);
+end;
+
+{$ELSE}
+
+{==============================================================================
+  Win32 Delphi 7 / Non-Win64 Safe Stubs
+  Preserves identical DWS signatures so scripts compile cleanly on all targets.
+==============================================================================}
+
+function DScriptOC3_GetPortBool(const key: AnsiString): Boolean; stdcall;
+begin
+  Result := False;
+end;
+
+procedure DScriptOC3_SetPortBool(const key: AnsiString; const val: Boolean); stdcall;
+begin
+end;
+
+function DScriptOC3_GetPortInt(const key: AnsiString): Integer; stdcall;
+begin
+  Result := 0;
+end;
+
+procedure DScriptOC3_SetPortInt(const key: AnsiString; const val: Integer); stdcall;
+begin
+end;
+
+function DScriptOC3_SavePortSettings: Boolean; stdcall;
+begin
+  Result := False;
+end;
+
+procedure DScriptOC3_ResetPortSettings; stdcall;
+begin
+end;
+
+function DScriptOC3_GetLocText(const key: AnsiString): AnsiString; stdcall;
+begin
+  Result := key;
+end;
+
+function DScriptOC3_BuiltinModCount: Integer; stdcall;
+begin
+  Result := 0;
+end;
+
+function DScriptOC3_BuiltinModGetName(const idx: Integer): AnsiString; stdcall;
+begin
+  Result := '';
+end;
+
+function DScriptOC3_BuiltinModIsMpSafe(const idx: Integer): Boolean; stdcall;
+begin
+  Result := True;
+end;
+
+function DScriptOC3_BuiltinModIsEnabled(const idx: Integer): Boolean; stdcall;
+begin
+  Result := False;
+end;
+
+procedure DScriptOC3_BuiltinModSetEnabled(const idx: Integer; const val: Boolean); stdcall;
+begin
+end;
+
+procedure DScriptOC3_ModRefresh; stdcall;
+begin
+end;
+
+function DScriptOC3_ModCount: Integer; stdcall;
+begin
+  Result := 0;
+end;
+
+function DScriptOC3_ModGetTitle(const idx: Integer): AnsiString; stdcall;
+begin
+  Result := '';
+end;
+
+function DScriptOC3_ModIsWorkshop(const idx: Integer): Boolean; stdcall;
+begin
+  Result := False;
+end;
+
+function DScriptOC3_ModIsEnabled(const idx: Integer): Boolean; stdcall;
+begin
+  Result := False;
+end;
+
+function DScriptOC3_ModIsPending(const idx: Integer): Boolean; stdcall;
+begin
+  Result := False;
+end;
+
+function DScriptOC3_ModToggle(const idx: Integer): Boolean; stdcall;
+begin
+  Result := False;
+end;
+
+function DScriptOC3_ModHasPending: Boolean; stdcall;
+begin
+  Result := False;
+end;
+
+function DScriptOC3_ModCanReload: Boolean; stdcall;
+begin
+  Result := False;
+end;
+
+function DScriptOC3_ModApplyReload: Boolean; stdcall;
+begin
+  Result := False;
+end;
+
+function DScriptOC3_ModGetStatus: AnsiString; stdcall;
+begin
+  Result := '';
+end;
+
+function DScriptOC3_GetFps: Single; stdcall;
+begin
+  Result := 0.0;
+end;
+
+function DScriptOC3_GetStageTimings: AnsiString; stdcall;
+begin
+  Result := '';
+end;
+
+{$ENDIF}
+
+{------------------------------------------------------------------------------
+  DWS Script Registration
+------------------------------------------------------------------------------}
+
+function RegisterUnit(ScriptUnit: TDSUnit): Boolean;
+begin
+  Result := False;
+  if ScriptUnit = nil then
+    Exit;
+
+  { 1. Engine Settings (XPortSettings) }
+  ScriptUnit.CreateFunction(' function OC3_GetPortBool(const key: String): Boolean', @DScriptOC3_GetPortBool);
+  ScriptUnit.CreateFunction('procedure OC3_SetPortBool(const key: String; const val: Boolean)', @DScriptOC3_SetPortBool);
+  ScriptUnit.CreateFunction(' function OC3_GetPortInt(const key: String): Integer', @DScriptOC3_GetPortInt);
+  ScriptUnit.CreateFunction('procedure OC3_SetPortInt(const key: String; const val: Integer)', @DScriptOC3_SetPortInt);
+  ScriptUnit.CreateFunction(' function OC3_SavePortSettings: Boolean', @DScriptOC3_SavePortSettings);
+  ScriptUnit.CreateFunction('procedure OC3_ResetPortSettings', @DScriptOC3_ResetPortSettings);
+
+  { 2. 11-Language Native Codepage Localization }
+  ScriptUnit.CreateFunction(' function OC3_GetLocText(const key: String): String', @DScriptOC3_GetLocText);
+
+  { 3. Built-in Engine Mods (XBuiltinMods) }
+  ScriptUnit.CreateFunction(' function OC3_BuiltinModCount: Integer', @DScriptOC3_BuiltinModCount);
+  ScriptUnit.CreateFunction(' function OC3_BuiltinModGetName(const idx: Integer): String', @DScriptOC3_BuiltinModGetName);
+  ScriptUnit.CreateFunction(' function OC3_BuiltinModIsMpSafe(const idx: Integer): Boolean', @DScriptOC3_BuiltinModIsMpSafe);
+  ScriptUnit.CreateFunction(' function OC3_BuiltinModIsEnabled(const idx: Integer): Boolean', @DScriptOC3_BuiltinModIsEnabled);
+  ScriptUnit.CreateFunction('procedure OC3_BuiltinModSetEnabled(const idx: Integer; const val: Boolean)', @DScriptOC3_BuiltinModSetEnabled);
+
+  { 4. Game & Workshop Mods (XLiveModSwitcher) }
+  ScriptUnit.CreateFunction('procedure OC3_ModRefresh', @DScriptOC3_ModRefresh);
+  ScriptUnit.CreateFunction(' function OC3_ModCount: Integer', @DScriptOC3_ModCount);
+  ScriptUnit.CreateFunction(' function OC3_ModGetTitle(const idx: Integer): String', @DScriptOC3_ModGetTitle);
+  ScriptUnit.CreateFunction(' function OC3_ModIsWorkshop(const idx: Integer): Boolean', @DScriptOC3_ModIsWorkshop);
+  ScriptUnit.CreateFunction(' function OC3_ModIsEnabled(const idx: Integer): Boolean', @DScriptOC3_ModIsEnabled);
+  ScriptUnit.CreateFunction(' function OC3_ModIsPending(const idx: Integer): Boolean', @DScriptOC3_ModIsPending);
+  ScriptUnit.CreateFunction(' function OC3_ModToggle(const idx: Integer): Boolean', @DScriptOC3_ModToggle);
+  ScriptUnit.CreateFunction(' function OC3_ModHasPending: Boolean', @DScriptOC3_ModHasPending);
+  ScriptUnit.CreateFunction(' function OC3_ModCanReload: Boolean', @DScriptOC3_ModCanReload);
+  ScriptUnit.CreateFunction(' function OC3_ModApplyReload: Boolean', @DScriptOC3_ModApplyReload);
+  ScriptUnit.CreateFunction(' function OC3_ModGetStatus: String', @DScriptOC3_ModGetStatus);
+
+  { 5. Telemetry (XPortSettings.gFrameStageTimings) }
+  ScriptUnit.CreateFunction(' function OC3_GetFps: Float', @DScriptOC3_GetFps);
+  ScriptUnit.CreateFunction(' function OC3_GetStageTimings: String', @DScriptOC3_GetStageTimings);
+
+  Result := True;
+end;
+
+end.

@@ -55,7 +55,9 @@ ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_SANDBOX_DIR = ROOT / ".local" / "sandbox_win64"
 DEFAULT_EXE_PATH = ROOT / ".local" / "build_win64" / "exe" / "cossacks64.exe"
 DEFAULT_RUNTIME_DIR = ROOT / ".local" / "runtime_win64"
+DEFAULT_OC3_MODS_DIR = ROOT / "oc3_mods"
 FETCH_DLLS_SCRIPT = ROOT / "tools" / "fetch_win64_runtime_dlls.py"
+OC3_MODS_SKIP_DIRS = {".git", "__pycache__"}
 
 REQUIRED_RUNTIME_DLLS: tuple[str, ...] = (
     "OpenAL32.dll",
@@ -1051,6 +1053,106 @@ def sync_replays_to_sandbox(sandbox_dir: Path, profile_name: str = "Cossack") ->
     }
 
 
+def mirror_oc3_mods_to_sandbox(src_dir: Path, dst_dir: Path) -> dict[str, Any]:
+    """Mirror bundled <repo-root>/oc3_mods/ cleanly into <sandbox>/win64/oc3_mods/.
+
+    Never uses shutil.rmtree and never traverses reparse points.
+    """
+    if not src_dir.is_dir():
+        return {
+            "staged": False,
+            "source_dir": str(src_dir),
+            "destination_dir": str(dst_dir),
+            "reason": "source-absent",
+            "total_files": 0,
+            "copied": 0,
+            "skipped_identical": 0,
+            "removed_files": 0,
+            "removed_dirs": 0,
+        }
+
+    if path_exists_no_follow(dst_dir) and is_reparse_point(dst_dir):
+        raise RuntimeError(f"Safety abort: refusing to mirror oc3_mods into reparse point {dst_dir}")
+
+    src_abs = src_dir.resolve()
+    dst_dir.mkdir(parents=True, exist_ok=True)
+
+    expected_dirs: set[str] = set()
+    expected_files: set[str] = set()
+    copied = 0
+    skipped_identical = 0
+    total_files = 0
+
+    for dirpath, dirnames, filenames in os.walk(src_abs, topdown=True, followlinks=False):
+        dirnames[:] = [d for d in sorted(dirnames) if d not in OC3_MODS_SKIP_DIRS]
+        rel_dir = Path(dirpath).relative_to(src_abs)
+        if rel_dir != Path("."):
+            expected_dirs.add(rel_dir.as_posix().lower())
+            target_sub = dst_dir / rel_dir
+            if path_exists_no_follow(target_sub) and is_reparse_point(target_sub):
+                raise RuntimeError(f"Safety abort: unexpected reparse point at {target_sub}")
+            target_sub.mkdir(parents=True, exist_ok=True)
+        for fname in sorted(filenames):
+            src_file = Path(dirpath) / fname
+            if not src_file.is_file() or is_reparse_point(src_file):
+                continue
+            rel_file = src_file.relative_to(src_abs)
+            expected_files.add(rel_file.as_posix().lower())
+            dst_file = dst_dir / rel_file
+            dst_file.parent.mkdir(parents=True, exist_ok=True)
+            act = copy_if_changed(
+                src_file,
+                dst_file,
+                locked_hint="Is cossacks64.exe currently running? Close it and try again.",
+            )
+            total_files += 1
+            if act == "copied":
+                copied += 1
+            else:
+                skipped_identical += 1
+
+    removed_files = 0
+    removed_dirs = 0
+    for dirpath, dirnames, filenames in os.walk(dst_dir, topdown=False, followlinks=False):
+        cur_dir = Path(dirpath)
+        if is_reparse_point(cur_dir):
+            raise RuntimeError(f"Safety abort: unexpected reparse point at {cur_dir}")
+        for fname in filenames:
+            dst_file = cur_dir / fname
+            if is_reparse_point(dst_file):
+                raise RuntimeError(f"Safety abort: unexpected reparse point at {dst_file}")
+            rel_key = dst_file.relative_to(dst_dir).as_posix().lower()
+            if rel_key not in expected_files:
+                try:
+                    os.unlink(dst_file)
+                except PermissionError:
+                    os.chmod(dst_file, 0o666)
+                    os.unlink(dst_file)
+                removed_files += 1
+        for dname in dirnames:
+            sub_dir = cur_dir / dname
+            if is_reparse_point(sub_dir):
+                raise RuntimeError(f"Safety abort: unexpected reparse point at {sub_dir}")
+            rel_key = sub_dir.relative_to(dst_dir).as_posix().lower()
+            if rel_key not in expected_dirs:
+                try:
+                    os.rmdir(sub_dir)
+                    removed_dirs += 1
+                except OSError:
+                    pass
+
+    return {
+        "staged": True,
+        "source_dir": str(src_abs),
+        "destination_dir": str(dst_dir),
+        "total_files": total_files,
+        "copied": copied,
+        "skipped_identical": skipped_identical,
+        "removed_files": removed_files,
+        "removed_dirs": removed_dirs,
+    }
+
+
 def prepare_sandbox(
     game_dir: Path,
     sandbox_dir: Path,
@@ -1060,6 +1162,7 @@ def prepare_sandbox(
     auto_fetch_dlls: bool = True,
     seed_video_info: bool = False,
     sync_replays: bool = True,
+    oc3_mods_dir: Path = DEFAULT_OC3_MODS_DIR,
 ) -> dict[str, Any]:
     """Stage the complete isolated 64-bit sandbox directory."""
     exe_abs = exe_path.resolve()
@@ -1170,6 +1273,12 @@ def prepare_sandbox(
             "action": "kept-existing",
         }
 
+    # 3c. Mirror bundled native script mods (oc3_mods/) into <sandbox>/win64/oc3_mods/
+    oc3_mods_info = mirror_oc3_mods_to_sandbox(
+        oc3_mods_dir,
+        sandbox_abs / "win64" / "oc3_mods",
+    )
+
     # 4. Write isolated cossacks.ini AND create cossacks64.ini if absent (preserve user F10/config settings)
     save_isolation = compute_isolated_save_dir_setting(sandbox_abs)
     ini_content = render_isolated_ini(save_isolation["value"])
@@ -1209,6 +1318,7 @@ def prepare_sandbox(
         "runtime_auto_fetched": runtime_info["auto_fetched"],
         "staged_dlls": staged_dlls,
         "alsoft_ini": alsoft_info,
+        "oc3_mods": oc3_mods_info,
         "junctions": junctions,
         "linked_paks": linked_paks,
         "ini_files": ini_paths,
@@ -2435,6 +2545,12 @@ def inspect_sandbox_status(sandbox_dir: Path) -> dict[str, Any]:
     dlls = {name: inspect_pe_header(sandbox_abs / name) for name in REQUIRED_RUNTIME_DLLS}
     stray_32 = scan_stray_32bit_dlls(sandbox_abs)
     alsoft_ini_path = sandbox_abs / "alsoft.ini"
+    oc3_mods_path = sandbox_abs / "win64" / "oc3_mods"
+    oc3_mods_file_count = (
+        sum(1 for p in oc3_mods_path.rglob("*") if p.is_file())
+        if oc3_mods_path.is_dir()
+        else 0
+    )
     logs = summarize_sandbox_logs(sandbox_abs / "log")
 
     return {
@@ -2448,6 +2564,11 @@ def inspect_sandbox_status(sandbox_dir: Path) -> dict[str, Any]:
             "path": str(alsoft_ini_path),
             "exists": alsoft_ini_path.is_file(),
             "size_bytes": alsoft_ini_path.stat().st_size if alsoft_ini_path.is_file() else 0,
+        },
+        "oc3_mods": {
+            "path": str(oc3_mods_path),
+            "exists": oc3_mods_path.is_dir(),
+            "file_count": oc3_mods_file_count,
         },
         "stray_32bit_dlls": stray_32,
         "logs": logs,
@@ -2485,6 +2606,15 @@ def print_prepare_summary(manifest: dict[str, Any]) -> None:
     if manifest.get("alsoft_ini"):
         ai = manifest["alsoft_ini"]
         print(f"  OpenAL cfg  : {Path(ai['path']).name} [{ai['action']}]")
+    if manifest.get("oc3_mods"):
+        om = manifest["oc3_mods"]
+        if om.get("staged"):
+            print(
+                f"  OC3 Mods    : {om['total_files']} file(s) staged -> {om['destination_dir']} "
+                f"({om['copied']} copied, {om['skipped_identical']} unchanged, {om['removed_files']} stale removed)"
+            )
+        else:
+            print(f"  OC3 Mods    : not staged ({om.get('reason', 'absent')})")
     if manifest.get("replay_sync"):
         rs = manifest["replay_sync"]
         print(
@@ -2743,6 +2873,12 @@ def build_arg_parser() -> argparse.ArgumentParser:
         help=f"Directory containing 64-bit audio runtime DLLs (default: {DEFAULT_RUNTIME_DIR}).",
     )
     parser.add_argument(
+        "--oc3-mods-dir",
+        type=Path,
+        default=DEFAULT_OC3_MODS_DIR,
+        help=f"Directory containing bundled native script mods (default: {DEFAULT_OC3_MODS_DIR}).",
+    )
+    parser.add_argument(
         "--link-mods",
         action="store_true",
         help="Also junction the game's mods/ folder (default: off, uses empty local mods/ for isolation).",
@@ -2878,6 +3014,7 @@ def main(argv: list[str] | None = None) -> int:
             auto_fetch_dlls=not args.no_auto_fetch,
             seed_video_info=is_smoke_mode,
             sync_replays=(not is_smoke_mode) and (not args.no_sync_replays),
+            oc3_mods_dir=args.oc3_mods_dir,
         )
         manifest["discovery_source"] = discovery_source
         manifest["discovery_candidates_checked"] = checked

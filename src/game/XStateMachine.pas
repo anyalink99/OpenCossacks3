@@ -290,7 +290,7 @@ const
 
 implementation
 
-uses OSWUtils, XDMScript, XStateMachineLibrary, XHash, XMisc, SysUtils, StrUtils, debug, XRecordManager, OSWApplicationFileIO{$IFDEF CPUX86_64}{$IFDEF FPC}, XScriptHandleTable, XScriptBytecodeVM{$ENDIF}{$ENDIF};
+uses OSWUtils, XDMScript, XStateMachineLibrary, XHash, XMisc, SysUtils, StrUtils, debug, XRecordManager, OSWApplicationFileIO{$IFDEF CPUX86_64}{$IFDEF FPC}, XScriptHandleTable, XScriptBytecodeVM, XScriptModHooks{$ENDIF}{$ENDIF};
 
 function FastLowerHash(const S: AnsiString): LongWord; {$IFDEF FPC}inline;{$ENDIF}
 var
@@ -1801,13 +1801,47 @@ procedure TXDWSState.Compile;
 {$IFNDEF UTILITY}
 var
   MsgIdx: Integer;
+  {$IFDEF CPUX86_64}{$IFDEF FPC}
+  CodeText: AnsiString;
+  HookApplied: Boolean;
+  {$ENDIF}{$ENDIF}
+{$ELSE}
+  {$IFDEF CPUX86_64}{$IFDEF FPC}
+var
+  CodeText: AnsiString;
+  HookApplied: Boolean;
+  {$ENDIF}{$ENDIF}
 {$ENDIF}
 begin
   Flush;
   if Length(Trim(FCode.Text)) > 0 then
   begin
+    {$IFDEF CPUX86_64}
+      {$IFDEF FPC}
+      CodeText := FCode.Text;
+      HookApplied := ApplyScriptModHooks(FUsedFileName, FName, CodeText);
+      FProgram := DMScript.CompileCode(CodeText, GetOptions);
+      FCompileFailed := DMScript.HasErrors;
+      if FCompileFailed and HookApplied then
+      begin
+        {$IFNDEF UTILITY}
+        eLog('XScriptModHooks: compile failed for hooked state [%s], falling back to unhooked script', [FName]);
+        for MsgIdx := 0 to DMScript.Messages.Count - 1 do
+          eLog('  [%s] %s', [FName, DMScript.Messages[MsgIdx]]);
+        {$ENDIF}
+        if (FProgram <> nil) and (FProgram <> DMScript.FFramework) then
+          FProgram.Free;
+        FProgram := DMScript.CompileCode(FCode.Text, GetOptions);
+        FCompileFailed := DMScript.HasErrors;
+      end;
+      {$ELSE}
+      FProgram := DMScript.CompileCode(FCode.Text, GetOptions);
+      FCompileFailed := DMScript.HasErrors;
+      {$ENDIF}
+    {$ELSE}
     FProgram := DMScript.CompileCode(FCode.Text, GetOptions);
     FCompileFailed := DMScript.HasErrors;
+    {$ENDIF}
   end;
   FCompiled := True;
   if FProgram <> nil then
