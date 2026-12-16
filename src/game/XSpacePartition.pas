@@ -385,7 +385,7 @@ var
 
 implementation
 
-uses XGameObject, XPlayer, XRace, XViewFrustum, XProject, Math, XDecal, SysUtils, OSWXOpenGL, XShadowMap, XLightShader, XLODActor, XMeshObjectsLibrary, XRenderer, XWater, OSWImposter, XBaseActor, XHorizonRender, XTerrainBorders, XCollisionInertia, OSWOpenGL, OSWApplicationFileIO, XFOWRender{$IFDEF FPC}{$IFNDEF LINUX}, Windows, OSWVectorFileObjects, XLODProxyActor, XGPUInstancer, XBatchRenderer{$ENDIF}{$ENDIF};
+uses XGameObject, XPlayer, XRace, XViewFrustum, XProject, Math, XDecal, SysUtils, OSWXOpenGL, XShadowMap, XLightShader, XLODActor, XMeshObjectsLibrary, XRenderer, XWater, OSWImposter, XBaseActor, XHorizonRender, XTerrainBorders, XCollisionInertia, OSWOpenGL, OSWApplicationFileIO, XFOWRender{$IFDEF FPC}{$IFNDEF LINUX}, Windows, OSWVectorFileObjects, XLODProxyActor, XObjectEffect, XGPUInstancer, XBatchRenderer{$ENDIF}{$ENDIF};
 
 {$IFDEF FPC}
 type
@@ -5342,6 +5342,48 @@ begin
     Result := isrSubmitted;
 end;
 
+function CanInstanceObjEffects(Obj: TXGameObject): Boolean; inline;
+var
+  Effs: TOSWObjectEffects;
+  I: Integer;
+begin
+  if not Obj.GetEffectsStored then
+  begin
+    Result := True;
+    Exit;
+  end;
+  Effs := Obj.FEffects;
+  if Effs.FDeferredCount > 0 then
+  begin
+    Result := False;
+    Exit;
+  end;
+  for I := Effs.FCount - 1 downto 0 do
+    if Effs.GetEffect(I).ClassType <> TXHighlightEffect then
+    begin
+      Result := False;
+      Exit;
+    end;
+  Result := True;
+end;
+
+procedure DispatchInstancedHighlightEffects(Obj: TXGameObject; var RCI: TRenderContextInfo); inline;
+var
+  Effs: TOSWObjectEffects;
+  I: Integer;
+  HE: TXHighlightEffect;
+begin
+  if (not Obj.GetEffectsStored) or RCI.IgnoreMaterials or (RCI.DrawState = dsPrinting) then
+    Exit;
+  Effs := Obj.FEffects;
+  for I := Effs.FCount - 1 downto 0 do
+  begin
+    HE := TXHighlightEffect(Effs.GetEffect(I));
+    if HE.FVisible and (HE.FHighlightRender <> nil) then
+      HE.FHighlightRender.AddMaterialInd(Obj, HE.FMaterialIndex);
+  end;
+end;
+
 function TrySubmitSpaceChildSkinnedInstanced(
   var RCI: TRenderContextInfo;
   Child: TXSpaceChild;
@@ -5363,7 +5405,7 @@ begin
   if Child.FIsGameObject then
   begin
     Obj := TXGameObject(Child.FSceneObject);
-    if (not Obj.FActive) or Obj.FShowAxes or Obj.GetEffectsStored then Exit;
+    if (not Obj.FActive) or Obj.FShowAxes or (not CanInstanceObjEffects(Obj)) then Exit;
     if (Obj.ObjectStyle * [osIgnoreDepthBuffer, osDoesTemperWithColorsOrFaceWinding]) <> [] then Exit;
 
     if (SavedCulling = vcNone) or Child.FCachedInsideFrustum then
@@ -5412,6 +5454,9 @@ begin
       RCI, Obj.FActor, Obj.MatrixAsAddress^, Child.FViewDistance,
       HasCustColor, CustColor, ProjScale);
 
+    if Result = isrSubmitted then
+      DispatchInstancedHighlightEffects(Obj, RCI);
+
     if (Result <> isrFallback) and (Obj.GetCount > 1) and
        not ((Child.FRenderCallbacks <> nil) and
             ((Child.FViewDistance >= Child.FRenderCallbacks.ShaderLODs.ChildPoolMax2) or
@@ -5454,7 +5499,7 @@ begin
   if Child.FIsGameObject then
   begin
     Obj := TXGameObject(Child.FSceneObject);
-    if (not Obj.FActive) or Obj.FShowAxes or Obj.GetEffectsStored then Exit;
+    if (not Obj.FActive) or Obj.FShowAxes or (not CanInstanceObjEffects(Obj)) then Exit;
     if (Obj.ObjectStyle * [osIgnoreDepthBuffer, osDoesTemperWithColorsOrFaceWinding]) <> [] then Exit;
 
     { Match TOSWBaseSceneObject.Render visibility culling }
@@ -5504,6 +5549,9 @@ begin
     Result := TrySubmitProxyForInstancing(
       RCI, Obj.FActor, Obj.MatrixAsAddress^, Child.FViewDistance,
       UseCustomShader, TexId, AlphaTest, TwoSided, HasCustColor, CustColor);
+
+    if Result = isrSubmitted then
+      DispatchInstancedHighlightEffects(Obj, RCI);
 
     { Queue child sub-objects (flags, smoke, turrets) identically to TXGameObject.DoRender }
     if (Result <> isrFallback) and (Obj.GetCount > 1) and
@@ -6387,7 +6435,7 @@ begin
       if CanInstance and Child.FIsGameObject then
       begin
         Obj := TXGameObject(Child.FSceneObject);
-        if Obj.FActive and (not Obj.GetEffectsStored) and (Obj.FActor <> nil) and
+        if Obj.FActive and CanInstanceObjEffects(Obj) and (Obj.FActor <> nil) and
            ((Obj.GetCount <= 1) or (Obj.FActor.FMasterObject = nil) or
             (Child.FViewDistance >= Obj.FActor.FMasterObject.MeshChildPoolMaxDist2) or
             (Obj.FActor.FMasterObject.MeshChildPooled = poNone)) then
@@ -6401,6 +6449,7 @@ begin
             UseCustomShader, TexId, AlphaTest, TwoSided, False, XYZWHmgVector, True);
           if SubmitRes = isrSubmitted then
           begin
+            DispatchInstancedHighlightEffects(Obj, RCI);
             AnyInstanced := True;
             Inc(vMeshPoolRenderCount);
             Continue;
@@ -6695,7 +6744,7 @@ begin
   for I := ObjCount - 1 downto 0 do
   begin
     Obj := TXGameObject(ObjList^[I]);
-    if (UseSkinnedInstancing or CanInstance) and Obj.FActive and (not Obj.GetEffectsStored) and (Obj.FActor <> nil) then
+    if (UseSkinnedInstancing or CanInstance) and Obj.FActive and CanInstanceObjEffects(Obj) and (Obj.FActor <> nil) then
     begin
       HasCustColor := False;
       CustColor := XYZWHmgVector;
@@ -6777,6 +6826,7 @@ begin
       end;
       if SubmitRes = isrSubmitted then
       begin
+        DispatchInstancedHighlightEffects(Obj, RCI);
         if UseSkinnedInstancing then AnySkinnedInstanced := True
         else AnyInstanced := True;
         Continue;
