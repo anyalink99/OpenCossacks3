@@ -4772,6 +4772,377 @@ begin
 end;
 { @end $825FE0 }
 
+{$IFDEF FPC}{$IFNDEF LINUX}
+type
+  TInstSubmitResult = (isrFallback, isrSkipped, isrSubmitted);
+
+function TrySubmitProxyForInstancing(
+  var RCI: TRenderContextInfo;
+  Proxy: TXLODProxyActor;
+  const ModelMat: TMatrix;
+  Dist2: Single;
+  UseCustomShader: Boolean;
+  TexId: Cardinal;
+  AlphaTest: Single;
+  TwoSided, HasCustColor: Boolean;
+  const CustColor: TVector): TInstSubmitResult;
+var
+  Master: TXLODActor;
+  Col: TXLODActorCollection;
+  LODList: PPointerObjectList;
+  LODIdx, K, ScaleF, Frame, First, Last, MeshFrame, M, G: Integer;
+  CurItem: TXLODActorItem;
+  Meshes: TMeshObjectList;
+  Mesh: TMeshObject;
+  Group: TFaceGroup;
+  IdxGroup: TFGVertexIndexList;
+  VntGroup: TFGVertexNormalTexIndexList;
+  MorphTarget: TMeshMorphTarget;
+  FinalMat: TMatrix;
+  Positions, Normals, TexCoords: PAffineVectorArray;
+  ColorsPtr: PVectorArray;
+  PosCount, NormCount, TexCount, ColorCount, IdxCount: Integer;
+  VertIdxs, NormIdxs, TexIdxs: PIntegerVector;
+  PerIndexUV, WantVertColors: Boolean;
+  BuiltVerts: TGpuVertexDynArray;
+  BuiltCols: TVectorDynArray;
+  BuiltIdxs: TCardinalDynArray;
+  ColDataPtr: PVector;
+  TriSum: Integer;
+begin
+  Result := isrFallback;
+  if (Proxy = nil) or (not Proxy.FVisible) then
+  begin
+    Result := isrSkipped;
+    Exit;
+  end;
+  Master := Proxy.FMasterObject;
+  if Master = nil then Exit;
+
+  { Only static / single-frame poses without active blend transitions can bypass
+    per-frame animation callbacks; animated units fall back cleanly. }
+  if ((Proxy.FAnimationMode <> aamNone) and (Proxy.AnimationStartFrame <> Proxy.AnimationEndFrame)) or
+     (Proxy.FTransitionFrame <> -1) or (Proxy.FLastFrame <> -1) then
+    Exit;
+
+  { Match TXLODProxyActor.DoRender timestamp bookkeeping }
+  if Proxy.FProgressTimes.NewTime > Proxy.FLastProgressTime then
+    Proxy.FLastProgressTime := Proxy.FProgressTimes.NewTime;
+
+  { Match TXBaseActor.DoBaseRender & TXLODActor.DoLODRender distance/shadow skips }
+  if RCI.IgnoreMaterials then
+  begin
+    if Master.Tag = 100 then
+    begin
+      Result := isrSkipped;
+      Exit;
+    end;
+    if (Master.Tag = 300) and (Dist2 > Master.FTagFloat) then
+    begin
+      Result := isrSkipped;
+      Exit;
+    end;
+  end;
+  if (Dist2 >= Master.FDistanceMax2) and (RCI.DrawState <> dsPrinting) then
+  begin
+    Result := isrSkipped;
+    Exit;
+  end;
+
+  if Master.NormalsOrientation <> mnoDefault then Exit;
+  if (not UseCustomShader) and Master.GotColors then Exit;
+
+  if (Master.Actors = nil) or (Proxy.FLOD < 0) or (Proxy.FLOD >= Master.Actors.Count) then Exit;
+  Col := TXLODActorCollection(Master.Actors.List^[Proxy.FLOD]);
+  if (Col = nil) or (Col.Items = nil) or (Col.Items.Count <= 0) then Exit;
+
+  LODList := Col.Items.List;
+  LODIdx := Col.Items.Count - 1;
+  if LODIdx > 0 then
+  begin
+    for K := LODIdx downto 0 do
+      if Dist2 >= TXLODActorItem(LODList^[K]).DistanceMin2 then
+      begin
+        LODIdx := K;
+        Break;
+      end;
+  end;
+  Proxy.FPreviousLOD := LODIdx;
+  CurItem := TXLODActorItem(LODList^[LODIdx]);
+  if RCI.IgnoreMaterials then
+    CurItem := Col.GetLowerLOD(LODIdx, 1);
+  if (CurItem = nil) or (CurItem.MeshData = nil) then Exit;
+
+  Meshes := CurItem.MeshData.MeshObjects;
+  if (Meshes = nil) or (Meshes.Count <= 0) or (Meshes.MeshMode = 2) then Exit;
+
+  { Pre-validate every mesh and face group atomically before submitting anything }
+  for M := 0 to Meshes.Count - 1 do
+  begin
+    Mesh := TMeshObject(Meshes.List^[M]);
+    if (Mesh = nil) or (not Mesh.Visible) or (Mesh.Mode <> momFaceGroups) or
+       (Mesh.Vertices.Count <= 0) or
+       (Mesh.FaceGroups = nil) or (Mesh.FaceGroups.Count <= 0) then
+      Exit;
+    if (Mesh.LightMapTexCoords.Count > 0) or (Mesh.FTexCoordsEx.Count > 0) then
+      Exit;
+    for G := 0 to Mesh.FaceGroups.Count - 1 do
+    begin
+      Group := TFaceGroup(Mesh.FaceGroups.List^[G]);
+      if not (Group is TFGVertexIndexList) then Exit;
+      IdxGroup := TFGVertexIndexList(Group);
+      if IdxGroup.Mode <> fgmmTriangles then Exit;
+      IdxCount := IdxGroup.VertexIndices.Count;
+      if (IdxCount < 3) or ((IdxCount mod 3) <> 0) then Exit;
+    end;
+  end;
+
+  { Compute clamped frame & transform matrix }
+  Frame := Proxy.FCurrentFrame;
+  if (Frame > Proxy.AnimationEndFrame) or (Frame < Proxy.AnimationStartFrame) then
+    Frame := Proxy.AnimationStartFrame;
+  ScaleF := CurItem.FScaleFrames;
+  if ScaleF <= 1 then
+  begin
+    if Master.FActorType <> aarNone then
+    begin
+      First := Proxy.AnimationStartFrame;
+      Last := Proxy.AnimationEndFrame;
+      if Frame > Last then Frame := Last
+      else if Frame < First then Frame := First;
+    end;
+  end
+  else
+  begin
+    Frame := Frame div ScaleF;
+    if Master.FActorType <> aarNone then
+    begin
+      First := (Proxy.AnimationStartFrame + (ScaleF - 1)) div ScaleF;
+      Last := (Proxy.AnimationEndFrame - (ScaleF - 1)) div ScaleF;
+      if Frame > Last then Frame := Last
+      else if Frame < First then Frame := First;
+    end;
+  end;
+
+  if Master.FActorType = aarTransform then
+  begin
+    if (Master.FRootFrame = nil) or (Master.FRootFrame.LocalMatrixList = nil) or
+       (Frame < 0) or (Frame >= Master.FRootFrame.SkeletonCount) then
+      Exit;
+    FinalMat := MatrixMultiply(Master.FRootFrame.LocalMatrixList^[Frame], ModelMat);
+  end
+  else
+    FinalMat := ModelMat;
+
+  TriSum := 0;
+  for M := 0 to Meshes.Count - 1 do
+  begin
+    Mesh := TMeshObject(Meshes.List^[M]);
+    if (Master.FActorType <> aarTransform) and (Mesh is TMorphableMeshObject) and
+       (TMorphableMeshObject(Mesh).MorphTargets.Count > 1) and
+       (Frame > 0) and (Frame < TMorphableMeshObject(Mesh).MorphTargets.Count) then
+      MeshFrame := Frame
+    else
+      MeshFrame := 0;
+
+    WantVertColors := (not RCI.IgnoreMaterials) and Master.GotColors and
+      (Mesh.Colors <> nil) and (Mesh.Colors.Count = Mesh.Vertices.Count) and
+      (Mesh.Colors.Count > 0);
+
+    for G := 0 to Mesh.FaceGroups.Count - 1 do
+    begin
+      Group := TFaceGroup(Mesh.FaceGroups.List^[G]);
+      IdxGroup := TFGVertexIndexList(Group);
+
+      { Hot path: static mesh VBO/IBO(+optional ColorVBO) already in VRAM }
+      if GpuInstancerHasCachedMeshEx(Mesh, G, MeshFrame, WantVertColors) then
+      begin
+        if not GpuInstancerSubmitStaticMeshEx(
+          Mesh, G, MeshFrame, RCI.CurrentLibMaterial,
+          TexId, AlphaTest, TwoSided, WantVertColors, HasCustColor,
+          FinalMat, CustColor) then
+          Exit;
+        Inc(TriSum, Group.TriangleCount);
+        Continue;
+      end;
+
+      { Cold path (once per unique static mesh/group/frame): pack & upload to VRAM }
+      if (MeshFrame > 0) and (Mesh is TMorphableMeshObject) and
+         (MeshFrame < TMorphableMeshObject(Mesh).MorphTargets.Count) then
+      begin
+        MorphTarget := TMorphableMeshObject(Mesh).MorphTargets.GetMeshMorphTarget(MeshFrame);
+        Positions := MorphTarget.Vertices.Data;
+        PosCount  := MorphTarget.Vertices.Count;
+        Normals   := MorphTarget.Normals.Data;
+        NormCount := MorphTarget.Normals.Count;
+      end
+      else
+      begin
+        Positions := Mesh.Vertices.Data;
+        PosCount  := Mesh.Vertices.Count;
+        Normals   := Mesh.Normals.Data;
+        NormCount := Mesh.Normals.Count;
+      end;
+
+      if WantVertColors then
+      begin
+        ColorsPtr  := Mesh.Colors.Data;
+        ColorCount := Mesh.Colors.Count;
+      end
+      else
+      begin
+        ColorsPtr  := nil;
+        ColorCount := 0;
+      end;
+
+      IdxCount := IdxGroup.VertexIndices.Count;
+      VertIdxs := IdxGroup.VertexIndices.Data;
+      NormIdxs := nil;
+      TexIdxs  := nil;
+      PerIndexUV := False;
+      if Group is TFGIndexTexCoordList then
+      begin
+        TexCoords  := TFGIndexTexCoordList(Group).TexCoords.Data;
+        TexCount   := TFGIndexTexCoordList(Group).TexCoords.Count;
+        PerIndexUV := True;
+      end
+      else if Group is TFGVertexNormalTexIndexList then
+      begin
+        VntGroup  := TFGVertexNormalTexIndexList(Group);
+        TexCoords := Mesh.TexCoords.Data;
+        TexCount  := Mesh.TexCoords.Count;
+        if VntGroup.NormalIndices.Count > 0 then NormIdxs := VntGroup.NormalIndices.Data;
+        if VntGroup.TexCoordIndices.Count > 0 then TexIdxs := VntGroup.TexCoordIndices.Data;
+      end
+      else
+      begin
+        TexCoords := Mesh.TexCoords.Data;
+        TexCount  := Mesh.TexCoords.Count;
+      end;
+
+      if not GpuInstancerBuildInterleavedVerticesColored(
+           Positions, PosCount, Normals, NormCount, TexCoords, TexCount,
+           ColorsPtr, ColorCount, VertIdxs, NormIdxs, TexIdxs, IdxCount, PerIndexUV,
+           BuiltVerts, BuiltCols, BuiltIdxs) then
+        Exit;
+      if (Length(BuiltVerts) <= 0) or (Length(BuiltIdxs) <= 0) then Exit;
+
+      if WantVertColors and (Length(BuiltCols) = Length(BuiltVerts)) then
+        ColDataPtr := @BuiltCols[0]
+      else
+        ColDataPtr := nil;
+
+      if not GpuInstancerSubmitStaticMeshEx(
+        Mesh, G, MeshFrame, RCI.CurrentLibMaterial,
+        TexId, AlphaTest, TwoSided, ColDataPtr <> nil, HasCustColor,
+        FinalMat, CustColor,
+        @BuiltVerts[0], ColDataPtr, Length(BuiltVerts),
+        @BuiltIdxs[0], Length(BuiltIdxs)) then
+        Exit;
+      Inc(TriSum, Group.TriangleCount);
+    end;
+  end;
+
+  vMeshesTriangleCount := vMeshesTriangleCount + TriSum;
+  Inc(vMeshesRenderCount);
+  Result := isrSubmitted;
+end;
+
+function TrySubmitSpaceChildInstanced(
+  var RCI: TRenderContextInfo;
+  Child: TXSpaceChild;
+  SavedCulling: TOSWVisibilityCulling;
+  UseCustomShader: Boolean;
+  ActiveCustomShader: TXCustomShader;
+  InstCustColIdx: Integer;
+  TexId: Cardinal;
+  AlphaTest: Single;
+  TwoSided: Boolean): TInstSubmitResult;
+var
+  Obj: TXGameObject;
+  Proxy: TXLODProxyActor;
+  DynU: TXDynamicUniform;
+  ShaderU: TXShaderUniform;
+  HasCustColor, RenderSelf: Boolean;
+  CustColor: TVector;
+begin
+  Result := isrFallback;
+  if Child.FSceneObject = nil then Exit;
+
+  if Child.FIsGameObject then
+  begin
+    Obj := TXGameObject(Child.FSceneObject);
+    if (not Obj.FActive) or Obj.FShowAxes or Obj.GetEffectsStored then Exit;
+    if (Obj.ObjectStyle * [osIgnoreDepthBuffer, osDoesTemperWithColorsOrFaceWinding]) <> [] then Exit;
+
+    { Match TOSWBaseSceneObject.Render visibility culling }
+    if (SavedCulling = vcNone) or Child.FCachedInsideFrustum then
+      RenderSelf := True
+    else if SavedCulling = vcObjectBased then
+      RenderSelf := (osNoVisibilityCulling in Obj.ObjectStyle) or
+        IsVolumeClipped1(Obj.AbsolutePositionAsAddress^, Obj.BoundingSphereRadius, RCI.Frustum)
+    else
+      Exit; { vcHierarchical: fall back to standard Render }
+
+    if not RenderSelf then
+    begin
+      if Obj.GetCount <= 1 then
+      begin
+        Result := isrSkipped;
+        Exit;
+      end;
+      Exit; { has child sub-objects -> let Render(RCI) evaluate RenderChildren }
+    end;
+
+    { Handle dynamic uniforms (e.g. nation team color custColor on buildings) }
+    HasCustColor := False;
+    CustColor := XYZWHmgVector;
+    if stagDynamicUniforms in RCI.States.ShaderOptions then
+    begin
+      if (not UseCustomShader) or (ActiveCustomShader = nil) then Exit;
+      if (Obj.DynamicUniforms <> nil) and (Obj.DynamicUniforms.Count > 0) then
+      begin
+        if (Obj.DynamicUniforms.Count <> 1) or (InstCustColIdx < 0) then Exit;
+        DynU := Obj.DynamicUniforms.Get(0);
+        if DynU.UniformIndex <> InstCustColIdx then Exit;
+        HasCustColor := True;
+        CustColor := DynU.Components[0];
+      end
+      else if InstCustColIdx >= 0 then
+      begin
+        ShaderU := ActiveCustomShader.GetUniformByIndex(InstCustColIdx);
+        if ShaderU <> nil then
+        begin
+          HasCustColor := True;
+          CustColor := ShaderU.Value[0];
+        end;
+      end;
+    end;
+
+    Result := TrySubmitProxyForInstancing(
+      RCI, Obj.FActor, Obj.MatrixAsAddress^, Child.FViewDistance,
+      UseCustomShader, TexId, AlphaTest, TwoSided, HasCustColor, CustColor);
+
+    { Queue child sub-objects (flags, smoke, turrets) identically to TXGameObject.DoRender }
+    if (Result <> isrFallback) and (Obj.GetCount > 1) and
+       not ((Child.FRenderCallbacks <> nil) and
+            ((Child.FViewDistance >= Child.FRenderCallbacks.ShaderLODs.ChildPoolMax2) or
+             (Child.FRenderCallbacks.ShaderLODs.ChildPooled = poNone))) then
+      Obj.RequestRenderChildren(RCI);
+  end
+  else if Child.FSceneObject.ClassType = TXLODProxyActor then
+  begin
+    if stagDynamicUniforms in RCI.States.ShaderOptions then Exit;
+    Proxy := TXLODProxyActor(Child.FSceneObject);
+    if (Proxy.FChildren <> nil) and (Proxy.FChildren.Count > 0) then Exit;
+    if (SavedCulling <> vcNone) and (not Child.FCachedInsideFrustum) then Exit;
+    Result := TrySubmitProxyForInstancing(
+      RCI, Proxy, Proxy.MatrixAsAddress^, Child.FViewDistance,
+      UseCustomShader, TexId, AlphaTest, TwoSided, False, XYZWHmgVector);
+  end;
+end;
+{$ENDIF}{$ENDIF}
+
 { @routine $82618C TXSpacePartition_DoRenderMatPool }
 procedure TXSpacePartition.DoRenderMatPool(var RCI: TRenderContextInfo; const Pool: TObject);
 var
@@ -4785,11 +5156,13 @@ var
   ObjList: PPointerObjectList;
   ObjCount: Integer;
   {$IFNDEF LINUX}
-  CanInstance, AnyInstanced, TwoSided: Boolean;
-  TexId: Cardinal;
+  CanInstance, UseCustomShader, AnyInstanced, AnyFallback, TwoSided: Boolean;
+  TexId, InstProgram: Cardinal;
   AlphaTest: Single;
-  Proxy: TXLODProxyActor;
-  Actor: TXLODActor;
+  InstViewLoc, InstProjLoc, InstVertColLoc, InstCustColLoc, InstCustColIdx: Integer;
+  ActiveLightShader: TXLightShader;
+  ActiveCustomShader: TXCustomShader;
+  SubmitRes: TInstSubmitResult;
   {$ENDIF}
   {$ENDIF}
 begin
@@ -4817,25 +5190,56 @@ begin
   ObjCount := PoolItem.Objects.Count;
   ObjList := PoolItem.Objects.List;
   {$IFNDEF LINUX}
-  CanInstance := (ObjCount >= 4) and
-    (RCI.IgnoreMaterials or (RCI.States.AppliedShader = nil)) and
-    GpuInstancerIsAvailable;
+  CanInstance := False;
+  UseCustomShader := False;
   AnyInstanced := False;
+  AnyFallback := False;
   TexId := 0;
   AlphaTest := 0.0;
   TwoSided := False;
-  if CanInstance then
+  InstProgram := 0;
+  InstViewLoc := -1;
+  InstProjLoc := -1;
+  InstVertColLoc := -1;
+  InstCustColLoc := -1;
+  InstCustColIdx := -1;
+  ActiveLightShader := nil;
+  ActiveCustomShader := nil;
+  if ObjCount >= 2 then
   begin
-    if (Mat <> nil) and (Mat.Material <> nil) then
+    if (RCI.States.AppliedShader <> nil) and (RCI.States.AppliedShader is TXLightShader) then
     begin
-      if (not Mat.Material.Texture.Disabled) and (Mat.Material.Texture.TextureHandle <> nil) then
-        TexId := Mat.Material.Texture.TextureHandle.Handle;
-      if Mat.Material.BlendingMode = bmAlphaTest50 then
-        AlphaTest := 0.5
-      else if Mat.Material.BlendingMode = bmAlphaTest100 then
-        AlphaTest := 0.995;
-      TwoSided := (Mat.Material.FaceCulling = fcNoCull);
-    end;
+      ActiveLightShader := TXLightShader(RCI.States.AppliedShader);
+      ActiveCustomShader := ActiveLightShader.ActiveShader;
+      if ActiveCustomShader <> nil then
+      begin
+        InstProgram := ActiveCustomShader.GetOrCreateInstancedProgram(InstViewLoc, InstProjLoc);
+        if InstProgram <> 0 then
+        begin
+          UseCustomShader := True;
+          CanInstance := True;
+          InstVertColLoc := ActiveCustomShader.FInstEnvLocs[srVertexColor];
+          InstCustColIdx := ActiveCustomShader.FInstCustColorUniformIdx;
+          InstCustColLoc := ActiveCustomShader.FInstCustColorLoc;
+        end
+        else if RCI.IgnoreMaterials and (not ActiveCustomShader.SupportsSkinning) then
+          CanInstance := GpuInstancerIsAvailable;
+      end
+      else if RCI.IgnoreMaterials then
+        CanInstance := GpuInstancerIsAvailable;
+    end
+    else if RCI.IgnoreMaterials or (RCI.States.AppliedShader = nil) then
+      CanInstance := GpuInstancerIsAvailable;
+  end;
+  if CanInstance and (Mat <> nil) and (Mat.Material <> nil) then
+  begin
+    if (not Mat.Material.Texture.Disabled) and (Mat.Material.Texture.TextureHandle <> nil) then
+      TexId := Mat.Material.Texture.TextureHandle.Handle;
+    if Mat.Material.BlendingMode = bmAlphaTest50 then
+      AlphaTest := 0.5
+    else if Mat.Material.BlendingMode = bmAlphaTest100 then
+      AlphaTest := 0.995;
+    TwoSided := (Mat.Material.FaceCulling = fcNoCull);
   end;
   {$ENDIF}
   if SavedCulling = vcNone then
@@ -4844,26 +5248,19 @@ begin
     begin
       Child := TXSpaceChild(ObjList^[I]);
       {$IFNDEF LINUX}
-      if CanInstance and (Child.FSceneObject <> nil) and
-         (Child.FSceneObject.ClassType = TXLODProxyActor) then
+      if CanInstance then
       begin
-        Proxy := TXLODProxyActor(Child.FSceneObject);
-        Actor := Proxy.FMasterObject;
-        if Proxy.Visible and (Actor <> nil) and (Proxy.FAnimationMode = aamNone) and
-           ((Proxy.FChildren = nil) or (Proxy.FChildren.Count = 0)) then
+        SubmitRes := TrySubmitSpaceChildInstanced(
+          RCI, Child, SavedCulling, UseCustomShader, ActiveCustomShader,
+          InstCustColIdx, TexId, AlphaTest, TwoSided);
+        if SubmitRes = isrSubmitted then
         begin
-          Actor.FActorIndex := Proxy.FLOD;
-          Actor.FLODIndex := 0;
-          Actor.FCurrentFrame := Proxy.FCurrentFrame;
-          Actor.FCurrentFrameDelta := 0;
-          Actor.FCurrentItem := nil;
-          if Actor.TrySubmitInstancedMesh(RCI, Proxy.AbsoluteMatrixAsAddress^,
-             XYZWHmgVector, TexId, AlphaTest, TwoSided) then
-          begin
-            AnyInstanced := True;
-            Continue;
-          end;
-        end;
+          AnyInstanced := True;
+          Continue;
+        end
+        else if SubmitRes = isrSkipped then
+          Continue;
+        AnyFallback := True;
       end;
       {$ENDIF}
       Child.FSceneObject.Render(RCI);
@@ -4877,26 +5274,19 @@ begin
       if Child.FCachedInsideFrustum then RCI.VisibilityCulling := vcNone
       else RCI.VisibilityCulling := SavedCulling;
       {$IFNDEF LINUX}
-      if CanInstance and Child.FCachedInsideFrustum and (Child.FSceneObject <> nil) and
-         (Child.FSceneObject.ClassType = TXLODProxyActor) then
+      if CanInstance then
       begin
-        Proxy := TXLODProxyActor(Child.FSceneObject);
-        Actor := Proxy.FMasterObject;
-        if Proxy.Visible and (Actor <> nil) and (Proxy.FAnimationMode = aamNone) and
-           ((Proxy.FChildren = nil) or (Proxy.FChildren.Count = 0)) then
+        SubmitRes := TrySubmitSpaceChildInstanced(
+          RCI, Child, SavedCulling, UseCustomShader, ActiveCustomShader,
+          InstCustColIdx, TexId, AlphaTest, TwoSided);
+        if SubmitRes = isrSubmitted then
         begin
-          Actor.FActorIndex := Proxy.FLOD;
-          Actor.FLODIndex := 0;
-          Actor.FCurrentFrame := Proxy.FCurrentFrame;
-          Actor.FCurrentFrameDelta := 0;
-          Actor.FCurrentItem := nil;
-          if Actor.TrySubmitInstancedMesh(RCI, Proxy.AbsoluteMatrixAsAddress^,
-             XYZWHmgVector, TexId, AlphaTest, TwoSided) then
-          begin
-            AnyInstanced := True;
-            Continue;
-          end;
-        end;
+          AnyInstanced := True;
+          Continue;
+        end
+        else if SubmitRes = isrSkipped then
+          Continue;
+        AnyFallback := True;
       end;
       {$ENDIF}
       Child.FSceneObject.Render(RCI);
@@ -4904,7 +5294,19 @@ begin
   end;
   {$IFNDEF LINUX}
   if AnyInstanced then
-    GpuInstancerFlushBatches(RCI.IgnoreMaterials);
+  begin
+    if AnyFallback and (not RCI.IgnoreMaterials) and (Mat <> nil) and (Mat.Material <> nil) then
+      Mat.Material.ApplyFaceProperties(RCI);
+    if UseCustomShader then
+    begin
+      ActiveCustomShader.UploadInstancedUniforms(RCI, ActiveLightShader.Environment);
+      GpuInstancerFlushWithCustomProgram(
+        InstProgram, InstViewLoc, InstProjLoc,
+        RCI.IgnoreMaterials, InstVertColLoc, InstCustColLoc);
+    end
+    else
+      GpuInstancerFlushBatches(RCI.IgnoreMaterials);
+  end;
   {$ENDIF}
   vMatPoolRenderCount := vMatPoolRenderCount + ObjCount;
   RCI.VisibilityCulling := SavedCulling;
@@ -6180,6 +6582,9 @@ begin
       UseGLSL := ShadowMap.LightShader.Enabled and ShadowMap.LightShader.GetGLSLSupport;
       if not RCI.IgnoreMaterials then
       begin
+        {$IFNDEF LINUX}
+        GpuInstancerBeginFrame;
+        {$ENDIF}
         LSSMApplied := True;
         RenderShaderLODPoolCollection(RCI, UseGLSL);
         vMeshPoolTotalCount := FNearPools.Items.Count;
@@ -6288,6 +6693,10 @@ begin
         end;
       end;
       DoRenderSortObjList(RCI, UseGLSL);
+      {$IFNDEF LINUX}
+      if not RCI.IgnoreMaterials then
+        GpuInstancerEndFrame;
+      {$ENDIF}
       {$ELSE}
       if not RCI.IgnoreMaterials then
       begin

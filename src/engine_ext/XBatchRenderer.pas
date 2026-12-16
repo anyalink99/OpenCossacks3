@@ -560,6 +560,72 @@ function SelectLodTier(DistSq: Single; const Cfg: TLodConfig): Byte; {$IFDEF FPC
 function SelectLodTierHysteresis(DistSq: Single; PrevLodTier: Byte; const Cfg: TLodConfig): Byte;
 
 {-------------------------------------------------------------------------------
+  Ultra-Low-Latency Multi-Core Persistent Worker Pool (Zero Per-Frame Allocs)
+  - Spawns Min(GetLogicalCpuCount - 1, FRAME_POOL_MAX_WORKERS) persistent OS
+    worker threads woken via atomic per-worker generation counter + adaptive
+    PAUSE spin before Win32 Event sleep (< 10 us dispatch latency).
+  - Main thread participates as Worker 0; if TotalCount <= MinChunkSize, runs
+    directly inline on the main thread with zero synchronization overhead.
+  - Clean shutdown in unit finalization (zero zombie threads on ExitProcess).
+-------------------------------------------------------------------------------}
+const
+  FRAME_POOL_MAX_WORKERS = 8;
+
+type
+  TParallelChunkProc = procedure(StartIdx, EndIdx, WorkerIdx: Integer; Context: Pointer);
+
+  PFrameWorkerSlot = ^TFrameWorkerSlot;
+  TFrameWorkerSlot = record
+    Pool: Pointer;
+    ThreadHandle: THandle;
+    WakeEvent: THandle;
+    WorkerIdx: Integer;
+    TargetGen: LongInt;
+    Sleeping: LongInt;
+    StartIdx: Integer;
+    EndIdx: Integer;
+    Pad: array[0..31] of Byte; { Pad beyond 64-byte cache line to avoid false sharing }
+  end;
+
+  TFrameWorkerPool = class
+  private
+    FWorkers: array[0..FRAME_POOL_MAX_WORKERS - 1] of TFrameWorkerSlot;
+    FBgWorkerCount: Integer;
+    FStopFlag: LongInt;
+    FInDispatch: LongInt;
+    FRemainingWorkers: LongInt;
+    FMainSleeping: LongInt;
+    FDoneEvent: THandle;
+    FJobProc: TParallelChunkProc;
+    FJobContext: Pointer;
+    FDispatchPad: array[0..31] of Byte;
+    function GetTotalWorkerCount: Integer;
+  public
+    constructor Create(AMaxWorkers: Integer = FRAME_POOL_MAX_WORKERS);
+    destructor Destroy; override;
+
+    procedure ParallelFor(
+      TotalCount, MinChunkSize: Integer;
+      Proc: TParallelChunkProc;
+      Context: Pointer
+    );
+    procedure Shutdown;
+
+    property BackgroundWorkerCount: Integer read FBgWorkerCount;
+    property WorkerCount: Integer read GetTotalWorkerCount;
+  end;
+
+function GetLogicalCpuCount: Integer;
+function GetFrameWorkerPool: TFrameWorkerPool;
+procedure FramePoolParallelFor(
+  TotalCount, MinChunkSize: Integer;
+  Proc: TParallelChunkProc;
+  Context: Pointer
+);
+function FramePoolWorkerCount: Integer;
+procedure ShutdownFrameWorkerPool;
+
+{-------------------------------------------------------------------------------
   Live 20,000-Unit Battle Benchmark & Deterministic Self-Test Suite
 -------------------------------------------------------------------------------}
 function RunBatchRendererSelfTest(
@@ -2417,6 +2483,623 @@ begin
   end;
 end;
 
+{===============================================================================
+  Ultra-Low-Latency Multi-Core Persistent Worker Pool (TFrameWorkerPool)
+===============================================================================}
+
+const
+  FRAME_POOL_ADAPTIVE_SPINS = 3000;
+
+var
+  GFrameWorkerPool: TFrameWorkerPool = nil;
+  GFramePoolInitLock: LongInt = 0;
+
+function PoolAtomicInc(var Target: LongInt): LongInt; {$IFDEF FPC}inline;{$ENDIF}
+begin
+  {$IFDEF FPC}
+  Result := System.InterlockedIncrement(Target);
+  {$ELSE}
+  Result := Windows.InterlockedIncrement(Target);
+  {$ENDIF}
+end;
+
+function PoolAtomicDec(var Target: LongInt): LongInt; {$IFDEF FPC}inline;{$ENDIF}
+begin
+  {$IFDEF FPC}
+  Result := System.InterlockedDecrement(Target);
+  {$ELSE}
+  Result := Windows.InterlockedDecrement(Target);
+  {$ENDIF}
+end;
+
+function PoolAtomicExchange(var Target: LongInt; Value: LongInt): LongInt; {$IFDEF FPC}inline;{$ENDIF}
+begin
+  {$IFDEF FPC}
+  Result := System.InterlockedExchange(Target, Value);
+  {$ELSE}
+  Result := Windows.InterlockedExchange(Target, Value);
+  {$ENDIF}
+end;
+
+function PoolAtomicCompareExchange(var Target: LongInt; Exchange, Comperand: LongInt): LongInt; {$IFDEF FPC}inline;{$ENDIF}
+begin
+  {$IFDEF FPC}
+  Result := System.InterlockedCompareExchange(Target, Exchange, Comperand);
+  {$ELSE}
+  Result := LongInt(Windows.InterlockedCompareExchange(Pointer(Target), Pointer(Exchange), Pointer(Comperand)));
+  {$ENDIF}
+end;
+
+function PoolAtomicLoad(var Target: LongInt): LongInt; {$IFDEF FPC}inline;{$ENDIF}
+begin
+  Result := PoolAtomicCompareExchange(Target, 0, 0);
+end;
+
+procedure PoolCpuPause;
+begin
+  {$IFDEF FPC}
+    {$IFDEF CPUX86_64}
+    asm
+      pause
+    end;
+    {$ELSE}
+      {$IFDEF CPUI386}
+      asm
+        pause
+      end;
+      {$ELSE}
+      Sleep(0);
+      {$ENDIF}
+    {$ENDIF}
+  {$ELSE}
+  asm
+    db $F3, $90
+  end;
+  {$ENDIF}
+end;
+
+function GetLogicalCpuCount: Integer;
+var
+  SysInfo: TSystemInfo;
+begin
+  FillChar(SysInfo, SizeOf(SysInfo), 0);
+  GetSystemInfo(SysInfo);
+  Result := Integer(SysInfo.dwNumberOfProcessors);
+  if Result < 1 then
+    Result := 1;
+end;
+
+procedure RunFrameWorkerLoop(Slot: PFrameWorkerSlot);
+var
+  Pool: TFrameWorkerPool;
+  LastGen: LongInt;
+  CurGen: LongInt;
+  Spin: Integer;
+  LocalStart, LocalEnd, LocalWorkerIdx: Integer;
+  LocalProc: TParallelChunkProc;
+  LocalCtx: Pointer;
+begin
+  if (Slot = nil) or (Slot^.Pool = nil) then
+    Exit;
+
+  Pool := TFrameWorkerPool(Slot^.Pool);
+  LastGen := 0;
+  CurGen := 0;
+
+  while PoolAtomicLoad(Pool.FStopFlag) = 0 do
+  begin
+    Spin := 0;
+    while True do
+    begin
+      if PoolAtomicLoad(Pool.FStopFlag) <> 0 then
+        Exit;
+
+      CurGen := PoolAtomicLoad(Slot^.TargetGen);
+      if CurGen <> LastGen then
+        Break;
+
+      if Spin < FRAME_POOL_ADAPTIVE_SPINS then
+      begin
+        PoolCpuPause;
+        Inc(Spin);
+      end
+      else
+      begin
+        { Publish Sleeping=1 with full barrier BEFORE re-checking TargetGen/StopFlag
+          (Dekker protocol: guarantees zero lost wakeups without kernel lock contention). }
+        PoolAtomicExchange(Slot^.Sleeping, 1);
+        if (PoolAtomicLoad(Slot^.TargetGen) <> LastGen) or
+           (PoolAtomicLoad(Pool.FStopFlag) <> 0) then
+        begin
+          PoolAtomicExchange(Slot^.Sleeping, 0);
+          Spin := 0;
+          Continue;
+        end;
+        WaitForSingleObject(Slot^.WakeEvent, INFINITE);
+        PoolAtomicExchange(Slot^.Sleeping, 0);
+        Spin := 0;
+      end;
+    end;
+
+    LastGen := CurGen;
+    LocalStart := Slot^.StartIdx;
+    LocalEnd := Slot^.EndIdx;
+    LocalWorkerIdx := Slot^.WorkerIdx;
+    LocalProc := Pool.FJobProc;
+    LocalCtx := Pool.FJobContext;
+
+    try
+      if Assigned(LocalProc) and (LocalEnd > LocalStart) then
+        LocalProc(LocalStart, LocalEnd, LocalWorkerIdx, LocalCtx);
+    except
+      { Never let a worker exception strand main thread at the completion barrier }
+    end;
+
+    { Signal main thread only if we are the last active background worker AND main is asleep }
+    if PoolAtomicDec(Pool.FRemainingWorkers) = 0 then
+    begin
+      if PoolAtomicLoad(Pool.FMainSleeping) <> 0 then
+        SetEvent(Pool.FDoneEvent);
+    end;
+  end;
+end;
+
+{$IFDEF FPC}
+function FrameWorkerThreadEntry(Param: Pointer): PtrInt;
+begin
+  RunFrameWorkerLoop(PFrameWorkerSlot(Param));
+  Result := 0;
+end;
+{$ELSE}
+function FrameWorkerThreadEntry(Param: Pointer): Integer;
+begin
+  RunFrameWorkerLoop(PFrameWorkerSlot(Param));
+  Result := 0;
+end;
+{$ENDIF}
+
+constructor TFrameWorkerPool.Create(AMaxWorkers: Integer);
+var
+  DesiredBg: Integer;
+  I: Integer;
+  {$IFDEF FPC}
+  Tid: TThreadID;
+  {$ELSE}
+  Tid: LongWord;
+  {$ENDIF}
+  H: THandle;
+begin
+  inherited Create;
+  FillChar(FWorkers, SizeOf(FWorkers), 0);
+  FillChar(FDispatchPad, SizeOf(FDispatchPad), 0);
+  FBgWorkerCount := 0;
+  FStopFlag := 0;
+  FInDispatch := 0;
+  FRemainingWorkers := 0;
+  FMainSleeping := 0;
+  FJobProc := nil;
+  FJobContext := nil;
+
+  if AMaxWorkers < 0 then
+    AMaxWorkers := 0
+  else if AMaxWorkers > FRAME_POOL_MAX_WORKERS then
+    AMaxWorkers := FRAME_POOL_MAX_WORKERS;
+
+  DesiredBg := GetLogicalCpuCount - 1;
+  if DesiredBg > AMaxWorkers then
+    DesiredBg := AMaxWorkers;
+  if DesiredBg < 0 then
+    DesiredBg := 0;
+
+  FDoneEvent := CreateEventA(nil, False, False, nil);
+  if (FDoneEvent = 0) or (DesiredBg = 0) then
+    Exit;
+
+  for I := 0 to DesiredBg - 1 do
+  begin
+    FWorkers[I].Pool := Self;
+    FWorkers[I].WorkerIdx := I + 1;
+    FWorkers[I].TargetGen := 0;
+    FWorkers[I].Sleeping := 0;
+    FWorkers[I].StartIdx := 0;
+    FWorkers[I].EndIdx := 0;
+    FWorkers[I].WakeEvent := CreateEventA(nil, False, False, nil);
+    if FWorkers[I].WakeEvent = 0 then
+      Break;
+
+    Tid := 0;
+    {$IFDEF FPC}
+    H := THandle(BeginThread(nil, 0, @FrameWorkerThreadEntry, @FWorkers[I], 0, Tid));
+    {$ELSE}
+    H := THandle(BeginThread(nil, 0, @FrameWorkerThreadEntry, @FWorkers[I], 0, Tid));
+    {$ENDIF}
+    if (H = 0) or (H = INVALID_HANDLE_VALUE) then
+    begin
+      CloseHandle(FWorkers[I].WakeEvent);
+      FWorkers[I].WakeEvent := 0;
+      Break;
+    end;
+
+    FWorkers[I].ThreadHandle := H;
+    Inc(FBgWorkerCount);
+  end;
+end;
+
+destructor TFrameWorkerPool.Destroy;
+begin
+  Shutdown;
+  inherited Destroy;
+end;
+
+function TFrameWorkerPool.GetTotalWorkerCount: Integer;
+begin
+  Result := FBgWorkerCount + 1;
+end;
+
+procedure TFrameWorkerPool.Shutdown;
+var
+  I, HandleCount: Integer;
+  Handles: array[0..FRAME_POOL_MAX_WORKERS - 1] of THandle;
+begin
+  if PoolAtomicExchange(FStopFlag, 1) <> 0 then
+    Exit;
+
+  HandleCount := 0;
+  for I := 0 to FBgWorkerCount - 1 do
+  begin
+    if FWorkers[I].WakeEvent <> 0 then
+      SetEvent(FWorkers[I].WakeEvent);
+    if (FWorkers[I].ThreadHandle <> 0) and (FWorkers[I].ThreadHandle <> INVALID_HANDLE_VALUE) then
+    begin
+      Handles[HandleCount] := FWorkers[I].ThreadHandle;
+      Inc(HandleCount);
+    end;
+  end;
+
+  if HandleCount > 0 then
+    WaitForMultipleObjects(DWORD(HandleCount), @Handles[0], True, 5000);
+
+  for I := 0 to FBgWorkerCount - 1 do
+  begin
+    if (FWorkers[I].ThreadHandle <> 0) and (FWorkers[I].ThreadHandle <> INVALID_HANDLE_VALUE) then
+    begin
+      CloseHandle(FWorkers[I].ThreadHandle);
+      FWorkers[I].ThreadHandle := 0;
+    end;
+    if FWorkers[I].WakeEvent <> 0 then
+    begin
+      CloseHandle(FWorkers[I].WakeEvent);
+      FWorkers[I].WakeEvent := 0;
+    end;
+  end;
+
+  FBgWorkerCount := 0;
+
+  if FDoneEvent <> 0 then
+  begin
+    CloseHandle(FDoneEvent);
+    FDoneEvent := 0;
+  end;
+end;
+
+procedure TFrameWorkerPool.ParallelFor(
+  TotalCount, MinChunkSize: Integer;
+  Proc: TParallelChunkProc;
+  Context: Pointer
+);
+var
+  MaxChunks: Integer;
+  ActiveTotal: Integer;
+  ActiveBg: Integer;
+  BaseChunk: Integer;
+  Rem: Integer;
+  MainEnd: Integer;
+  Cursor: Integer;
+  ChunkLen: Integer;
+  I: Integer;
+  Spin: Integer;
+begin
+  if (TotalCount <= 0) or (not Assigned(Proc)) then
+    Exit;
+  if MinChunkSize < 1 then
+    MinChunkSize := 1;
+
+  { Zero-synchronization inline fast path for small workloads or single-core systems }
+  if (FBgWorkerCount <= 0) or (TotalCount <= MinChunkSize) or (PoolAtomicLoad(FStopFlag) <> 0) then
+  begin
+    Proc(0, TotalCount, 0, Context);
+    Exit;
+  end;
+
+  MaxChunks := TotalCount div MinChunkSize;
+  if MaxChunks <= 1 then
+  begin
+    Proc(0, TotalCount, 0, Context);
+    Exit;
+  end;
+
+  ActiveTotal := FBgWorkerCount + 1;
+  if MaxChunks < ActiveTotal then
+    ActiveTotal := MaxChunks;
+  ActiveBg := ActiveTotal - 1;
+
+  { Re-entrancy / concurrent-caller guard: fall back cleanly to inline execution }
+  if PoolAtomicCompareExchange(FInDispatch, 1, 0) <> 0 then
+  begin
+    Proc(0, TotalCount, 0, Context);
+    Exit;
+  end;
+
+  try
+    BaseChunk := TotalCount div ActiveTotal;
+    Rem := TotalCount mod ActiveTotal;
+
+    { Main thread owns WorkerIdx = 0 slice [0, MainEnd) }
+    MainEnd := BaseChunk;
+    if Rem > 0 then
+      Inc(MainEnd);
+    Cursor := MainEnd;
+
+    { Assign contiguous non-overlapping slices to background workers 1..ActiveBg }
+    for I := 0 to ActiveBg - 1 do
+    begin
+      ChunkLen := BaseChunk;
+      if (I + 1) < Rem then
+        Inc(ChunkLen);
+      FWorkers[I].StartIdx := Cursor;
+      FWorkers[I].EndIdx := Cursor + ChunkLen;
+      Inc(Cursor, ChunkLen);
+    end;
+
+    FJobProc := Proc;
+    FJobContext := Context;
+    PoolAtomicExchange(FMainSleeping, 0);
+    PoolAtomicExchange(FRemainingWorkers, ActiveBg);
+
+    { Release each active worker via atomic generation increment; wake kernel event ONLY if asleep }
+    for I := 0 to ActiveBg - 1 do
+    begin
+      PoolAtomicInc(FWorkers[I].TargetGen);
+      if PoolAtomicLoad(FWorkers[I].Sleeping) <> 0 then
+        SetEvent(FWorkers[I].WakeEvent);
+    end;
+
+    { Main thread participates immediately as Worker 0 }
+    if MainEnd > 0 then
+      Proc(0, MainEnd, 0, Context);
+
+    { Adaptive spin wait before Dekker-safe sleep on FDoneEvent }
+    Spin := 0;
+    while PoolAtomicLoad(FRemainingWorkers) > 0 do
+    begin
+      if Spin < FRAME_POOL_ADAPTIVE_SPINS then
+      begin
+        PoolCpuPause;
+        Inc(Spin);
+      end
+      else
+      begin
+        PoolAtomicExchange(FMainSleeping, 1);
+        if PoolAtomicLoad(FRemainingWorkers) <= 0 then
+        begin
+          PoolAtomicExchange(FMainSleeping, 0);
+          Break;
+        end;
+        WaitForSingleObject(FDoneEvent, INFINITE);
+        PoolAtomicExchange(FMainSleeping, 0);
+        Spin := 0;
+      end;
+    end;
+  finally
+    PoolAtomicExchange(FInDispatch, 0);
+  end;
+end;
+
+function GetFrameWorkerPool: TFrameWorkerPool;
+begin
+  Result := GFrameWorkerPool;
+  if Result <> nil then
+    Exit;
+
+  while PoolAtomicCompareExchange(GFramePoolInitLock, 1, 0) <> 0 do
+    PoolCpuPause;
+  try
+    if GFrameWorkerPool = nil then
+      GFrameWorkerPool := TFrameWorkerPool.Create(FRAME_POOL_MAX_WORKERS);
+    Result := GFrameWorkerPool;
+  finally
+    PoolAtomicExchange(GFramePoolInitLock, 0);
+  end;
+end;
+
+procedure FramePoolParallelFor(
+  TotalCount, MinChunkSize: Integer;
+  Proc: TParallelChunkProc;
+  Context: Pointer
+);
+begin
+  if (TotalCount <= 0) or (not Assigned(Proc)) then
+    Exit;
+  if (MinChunkSize < 1) then
+    MinChunkSize := 1;
+  { Zero-overhead fast path before even lazily instantiating the pool }
+  if TotalCount <= MinChunkSize then
+  begin
+    Proc(0, TotalCount, 0, Context);
+    Exit;
+  end;
+  GetFrameWorkerPool.ParallelFor(TotalCount, MinChunkSize, Proc, Context);
+end;
+
+function FramePoolWorkerCount: Integer;
+begin
+  Result := GetFrameWorkerPool.WorkerCount;
+end;
+
+procedure ShutdownFrameWorkerPool;
+var
+  PoolToFree: TFrameWorkerPool;
+begin
+  while PoolAtomicCompareExchange(GFramePoolInitLock, 1, 0) <> 0 do
+    PoolCpuPause;
+  try
+    PoolToFree := GFrameWorkerPool;
+    GFrameWorkerPool := nil;
+  finally
+    PoolAtomicExchange(GFramePoolInitLock, 0);
+  end;
+  if PoolToFree <> nil then
+    PoolToFree.Free;
+end;
+
+{ Self-test context & worker callback for 100,000-item parallel correctness verification }
+type
+  TParallelTestSlot = record
+    PartialSum: Int64;
+    ItemsProcessed: Integer;
+    Pad: array[0..51] of Byte; { 64-byte cache-line isolation per worker }
+  end;
+
+  PParallelTestCtx = ^TParallelTestCtx;
+  TParallelTestCtx = record
+    InputData: array of Int64;
+    OutputData: array of Int64;
+    VisitCounts: array of Byte;
+    Slots: array[0..FRAME_POOL_MAX_WORKERS] of TParallelTestSlot;
+  end;
+
+procedure ParallelSumTestWorker(StartIdx, EndIdx, WorkerIdx: Integer; Context: Pointer);
+var
+  Ctx: PParallelTestCtx;
+  I: Integer;
+  LocalSum: Int64;
+  Val: Int64;
+begin
+  Ctx := PParallelTestCtx(Context);
+  LocalSum := 0;
+  for I := StartIdx to EndIdx - 1 do
+  begin
+    Val := Ctx^.InputData[I];
+    LocalSum := LocalSum + Val;
+    Ctx^.OutputData[I] := Val * 2 + 1;
+    Inc(Ctx^.VisitCounts[I]);
+  end;
+  Ctx^.Slots[WorkerIdx].PartialSum := Ctx^.Slots[WorkerIdx].PartialSum + LocalSum;
+  Inc(Ctx^.Slots[WorkerIdx].ItemsProcessed, EndIdx - StartIdx);
+end;
+
+procedure RunWorkerPoolChecks(var ChecksPassed, ChecksFailed: Integer; var Log: string);
+const
+  POOL_TEST_COUNT = 100000;
+  POOL_TEST_ITERS = 5;
+var
+  PoolCtx: TParallelTestCtx;
+  ExpectedSum: Int64;
+  ExpectedSmallSum: Int64;
+  IterSum: Int64;
+  IterItems: Integer;
+  Iter, WIdx, K: Integer;
+  PoolAllExact: Boolean;
+  PoolAllVisitedOnce: Boolean;
+  PoolDeterministic: Boolean;
+  SmallInlineOk: Boolean;
+  WCount: Integer;
+  PoolFreq, PoolT0, PoolT1: Int64;
+  PoolAvgUs: Double;
+
+  procedure CheckPool(Cond: Boolean; const LabelText: string);
+  begin
+    if Cond then
+    begin
+      Inc(ChecksPassed);
+      Log := Log + '[PASS] ' + LabelText + sLineBreak;
+    end
+    else
+    begin
+      Inc(ChecksFailed);
+      Log := Log + '[FAIL] ' + LabelText + sLineBreak;
+    end;
+  end;
+
+begin
+  WCount := FramePoolWorkerCount;
+  SetLength(PoolCtx.InputData, POOL_TEST_COUNT);
+  SetLength(PoolCtx.OutputData, POOL_TEST_COUNT);
+  SetLength(PoolCtx.VisitCounts, POOL_TEST_COUNT);
+
+  ExpectedSum := 0;
+  ExpectedSmallSum := 0;
+  for K := 0 to POOL_TEST_COUNT - 1 do
+  begin
+    PoolCtx.InputData[K] := Int64(K + 1) * 3 + Int64(K and 7);
+    ExpectedSum := ExpectedSum + PoolCtx.InputData[K];
+    if K < 500 then
+      ExpectedSmallSum := ExpectedSmallSum + PoolCtx.InputData[K];
+  end;
+
+  { Warm up pool workers once }
+  FillChar(PoolCtx.Slots, SizeOf(PoolCtx.Slots), 0);
+  FillChar(PoolCtx.VisitCounts[0], POOL_TEST_COUNT, 0);
+  FramePoolParallelFor(POOL_TEST_COUNT, 1024, @ParallelSumTestWorker, @PoolCtx);
+
+  PoolAllExact := True;
+  PoolAllVisitedOnce := True;
+  PoolDeterministic := True;
+  PoolFreq := QueryQpcFreq;
+  PoolT0 := QueryQpcNow;
+
+  for Iter := 1 to POOL_TEST_ITERS do
+  begin
+    FillChar(PoolCtx.Slots, SizeOf(PoolCtx.Slots), 0);
+    FillChar(PoolCtx.VisitCounts[0], POOL_TEST_COUNT, 0);
+    FramePoolParallelFor(POOL_TEST_COUNT, 1024, @ParallelSumTestWorker, @PoolCtx);
+
+    IterSum := 0;
+    IterItems := 0;
+    for WIdx := 0 to FRAME_POOL_MAX_WORKERS do
+    begin
+      IterSum := IterSum + PoolCtx.Slots[WIdx].PartialSum;
+      IterItems := IterItems + PoolCtx.Slots[WIdx].ItemsProcessed;
+    end;
+
+    if (IterSum <> ExpectedSum) or (IterItems <> POOL_TEST_COUNT) then
+      PoolAllExact := False;
+
+    if Iter = POOL_TEST_ITERS then
+    begin
+      for K := 0 to POOL_TEST_COUNT - 1 do
+      begin
+        if PoolCtx.VisitCounts[K] <> 1 then
+          PoolAllVisitedOnce := False;
+        if PoolCtx.OutputData[K] <> (PoolCtx.InputData[K] * 2 + 1) then
+          PoolDeterministic := False;
+      end;
+    end;
+  end;
+  PoolT1 := QueryQpcNow;
+  PoolAvgUs := (TicksToMs(PoolT1 - PoolT0, PoolFreq) * 1000.0) / POOL_TEST_ITERS;
+
+  { Small inline fast-path check: TotalCount <= MinChunkSize runs strictly on Worker 0 }
+  FillChar(PoolCtx.Slots, SizeOf(PoolCtx.Slots), 0);
+  FillChar(PoolCtx.VisitCounts[0], 500, 0);
+  FramePoolParallelFor(500, 1024, @ParallelSumTestWorker, @PoolCtx);
+  SmallInlineOk := (PoolCtx.Slots[0].PartialSum = ExpectedSmallSum) and
+                   (PoolCtx.Slots[0].ItemsProcessed = 500);
+  for WIdx := 1 to FRAME_POOL_MAX_WORKERS do
+    if PoolCtx.Slots[WIdx].ItemsProcessed <> 0 then
+      SmallInlineOk := False;
+
+  CheckPool((WCount >= 1) and (WCount <= FRAME_POOL_MAX_WORKERS + 1),
+    'TFrameWorkerPool active workers = ' + IntToStr(WCount) +
+    ' (1 main + ' + IntToStr(WCount - 1) + ' bg threads, avg 100k pass = ' +
+    FmtFloat2(PoolAvgUs) + ' us)');
+  CheckPool(PoolAllExact and PoolAllVisitedOnce and PoolDeterministic,
+    'FramePoolParallelFor 100,000-item exact sum, zero races & deterministic output (' +
+    IntToStr(POOL_TEST_ITERS) + ' passes)');
+  CheckPool(SmallInlineOk,
+    'FramePoolParallelFor small-chunk inline fast path (WorkerIdx=0, 0 sync)');
+end;
+
 procedure GenerateBattleUnits(
   out Units: TUnitRenderInputArray;
   UnitCount: Integer;
@@ -2835,6 +3518,11 @@ begin
     Check(BuilderA.ReallocCount = 0,
       'Zero heap reallocations even at 30,000-unit stress scale');
 
+    { -------------------------------------------------------------------------
+      5. Persistent Multi-Core Worker Pool Self-Test (100,000 Items)
+      ------------------------------------------------------------------------- }
+    RunWorkerPoolChecks(ChecksPassed, ChecksFailed, Log);
+
     Log := Log + sLineBreak +
       '--- 20,000-Unit Battle Benchmark (' + IntToStr(BENCH_FRAMES) + ' frames) ---' + sLineBreak +
       'Submitted    : ' + IntToStr(ResultInfo.BenchmarkUnitCount) + ' units' + sLineBreak +
@@ -2883,5 +3571,8 @@ end;
 
 initialization
   EnsureTrigLut;
+
+finalization
+  ShutdownFrameWorkerPool;
 
 end.

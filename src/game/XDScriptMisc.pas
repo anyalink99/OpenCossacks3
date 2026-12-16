@@ -375,9 +375,65 @@ begin
 end;
 
 {$IFDEF FPC}
+const
+  MISC_BMP_CACHE_SIZE = 4;
+
 type
   TMiscHackBitmap = class(TBitmap);
   TMiscHackSharedImage = class(TSharedImage);
+
+  PMiscBmpCacheEntry = ^TMiscBmpCacheEntry;
+  TMiscBmpCacheEntry = record
+    Handle: Integer;
+    Bmp: TBitmap;
+    Data: PByte;
+    BytesPerLine: PtrUInt;
+    Width: Integer;
+    Height: Integer;
+    BytesPerPixel: Byte;
+    RIdx: Byte;
+    GIdx: Byte;
+    BIdx: Byte;
+    AIdx: Byte;
+    HasAlpha: Boolean;
+    ZeroAlphaOnWrite: Boolean;
+    BottomUp: Boolean;
+    Writable: Boolean;
+  end;
+
+var
+  gMiscBmpCache: array[0..MISC_BMP_CACHE_SIZE - 1] of TMiscBmpCacheEntry;
+  gMiscBmpCacheNext: Integer = 0;
+  gByteToUnitSingle: array[0..255] of Single;
+
+procedure MiscBmpCacheInvalidate(Handle: Integer); {$IFDEF FPC}inline;{$ENDIF}
+var
+  I: Integer;
+begin
+  for I := 0 to MISC_BMP_CACHE_SIZE - 1 do
+    if gMiscBmpCache[I].Handle = Handle then
+    begin
+      gMiscBmpCache[I].Handle := 0;
+      gMiscBmpCache[I].Bmp := nil;
+      gMiscBmpCache[I].Data := nil;
+      gMiscBmpCache[I].Writable := False;
+    end;
+end;
+
+procedure MiscBmpCacheClear;
+begin
+  FillChar(gMiscBmpCache, SizeOf(gMiscBmpCache), 0);
+  gMiscBmpCacheNext := 0;
+end;
+
+function MiscBmpCacheFind(Handle: Integer): PMiscBmpCacheEntry; inline;
+begin
+  if gMiscBmpCache[0].Handle = Handle then begin Result := @gMiscBmpCache[0]; Exit; end;
+  if gMiscBmpCache[1].Handle = Handle then begin Result := @gMiscBmpCache[1]; Exit; end;
+  if gMiscBmpCache[2].Handle = Handle then begin Result := @gMiscBmpCache[2]; Exit; end;
+  if gMiscBmpCache[3].Handle = Handle then begin Result := @gMiscBmpCache[3]; Exit; end;
+  Result := nil;
+end;
 
 function MiscPrepareRawImageForWrite(Bmp: TBitmap): PRawImage; inline;
 begin
@@ -391,6 +447,135 @@ begin
     Bmp.EndUpdate(False);
     Result := TMiscHackBitmap(Bmp).GetRawImagePtr;
   end;
+end;
+
+function MiscBmpCachePopulate(Handle: Integer; Bmp: TBitmap; ForWrite: Boolean): PMiscBmpCacheEntry;
+var
+  RawImg: PRawImage;
+  Desc: PRawImageDescription;
+  RIdx, GIdx, BIdx, AIdx, BPP: Byte;
+  HasAlpha, ZeroAlpha: Boolean;
+  Slot, I: Integer;
+begin
+  Result := nil;
+  if (Handle = 0) or (Bmp = nil) then Exit;
+  if ForWrite then
+    RawImg := MiscPrepareRawImageForWrite(Bmp)
+  else
+  begin
+    if Bmp.BitmapHandleAllocated then
+    begin
+      { Sync any GDI Canvas drawings back into RawImage ONCE on cache miss }
+      if Bmp.RawImage.Data = nil then Exit;
+    end;
+    RawImg := TMiscHackBitmap(Bmp).GetRawImagePtr;
+  end;
+  if (RawImg = nil) or (RawImg^.Data = nil) then Exit;
+  Desc := @RawImg^.Description;
+  if (Desc^.Width = 0) or (Desc^.Height = 0) then Exit;
+
+  RIdx := 0;
+  GIdx := 0;
+  BIdx := 0;
+  AIdx := 0;
+  ZeroAlpha := False;
+  HasAlpha := Bmp.PixelFormat = pf32bit;
+
+  if (Desc^.PaletteColorCount = 0) and
+     (Desc^.RedPrec = 8) and (Desc^.GreenPrec = 8) and (Desc^.BluePrec = 8) then
+  begin
+    if Desc^.BitsPerPixel = 32 then
+    begin
+      BPP := 4;
+      if Desc^.ByteOrder = riboMSBFirst then
+      begin
+        RIdx := (Desc^.RedShift shr 3) xor 3;
+        GIdx := (Desc^.GreenShift shr 3) xor 3;
+        BIdx := (Desc^.BlueShift shr 3) xor 3;
+        if Desc^.AlphaPrec = 8 then
+          AIdx := (Desc^.AlphaShift shr 3) xor 3
+        else
+          AIdx := Byte(6 - RIdx - GIdx - BIdx);
+      end
+      else
+      begin
+        RIdx := Desc^.RedShift shr 3;
+        GIdx := Desc^.GreenShift shr 3;
+        BIdx := Desc^.BlueShift shr 3;
+        if Desc^.AlphaPrec = 8 then
+          AIdx := Desc^.AlphaShift shr 3
+        else
+          AIdx := Byte(6 - RIdx - GIdx - BIdx);
+      end;
+      ZeroAlpha := (not HasAlpha) and (Desc^.AlphaPrec = 0);
+    end
+    else if Desc^.BitsPerPixel = 24 then
+    begin
+      BPP := 3;
+      if Desc^.ByteOrder = riboMSBFirst then
+      begin
+        RIdx := Byte(2 - (Desc^.RedShift shr 3));
+        GIdx := Byte(2 - (Desc^.GreenShift shr 3));
+        BIdx := Byte(2 - (Desc^.BlueShift shr 3));
+      end
+      else
+      begin
+        RIdx := Desc^.RedShift shr 3;
+        GIdx := Desc^.GreenShift shr 3;
+        BIdx := Desc^.BlueShift shr 3;
+      end;
+      HasAlpha := False;
+    end
+    else
+      Exit;
+  end
+  else if (Desc^.BitsPerPixel = 8) and (Desc^.PaletteColorCount = 0) and
+          (Desc^.Format = ricfGray) and (Desc^.RedPrec = 8) then
+  begin
+    BPP := 1;
+    HasAlpha := False;
+  end
+  else
+    Exit;
+
+  Slot := -1;
+  for I := 0 to MISC_BMP_CACHE_SIZE - 1 do
+    if gMiscBmpCache[I].Handle = Handle then
+    begin
+      Slot := I;
+      Break;
+    end;
+  if Slot < 0 then
+  begin
+    for I := 0 to MISC_BMP_CACHE_SIZE - 1 do
+      if gMiscBmpCache[I].Handle = 0 then
+      begin
+        Slot := I;
+        Break;
+      end;
+    if Slot < 0 then
+    begin
+      Slot := gMiscBmpCacheNext;
+      gMiscBmpCacheNext := (gMiscBmpCacheNext + 1) and (MISC_BMP_CACHE_SIZE - 1);
+    end;
+  end;
+
+  Result := @gMiscBmpCache[Slot];
+  Result^.Handle := Handle;
+  Result^.Bmp := Bmp;
+  Result^.Data := RawImg^.Data;
+  Result^.BytesPerLine := Desc^.BytesPerLine;
+  Result^.Width := Integer(Desc^.Width);
+  Result^.Height := Integer(Desc^.Height);
+  Result^.BytesPerPixel := BPP;
+  Result^.RIdx := RIdx;
+  Result^.GIdx := GIdx;
+  Result^.BIdx := BIdx;
+  Result^.AIdx := AIdx;
+  Result^.HasAlpha := HasAlpha;
+  Result^.ZeroAlphaOnWrite := ZeroAlpha;
+  Result^.BottomUp := Desc^.LineOrder = riloBottomToTop;
+  Result^.Writable := ForWrite;
 end;
 
 function MiscFastSetBitmapPixelRGBA(Bmp: TBitmap; X, Y: Integer;
@@ -585,6 +770,51 @@ end;
 
 var
   RandomExtKey: Int64; // @addr $9048D4
+  gSmallIntStr: array[0..255] of AnsiString;
+
+function FastAsciiPosEx(const SubStr, Source: AnsiString; PosFrom: Integer): Integer; {$IFDEF FPC}inline;{$ENDIF}
+var
+  SubLen, SrcLen, MaxStart, I, J: Integer;
+  PSub, PSrc: PByte;
+  FirstSub, CSrc, CSub: Byte;
+begin
+  Result := 0;
+  SubLen := Length(SubStr);
+  SrcLen := Length(Source);
+  if (SubLen = 0) or (SrcLen = 0) or (PosFrom < 1) then Exit;
+  MaxStart := SrcLen - SubLen;
+  if PosFrom - 1 > MaxStart then Exit;
+  PSub := PByte(Pointer(SubStr));
+  PSrc := PByte(Pointer(Source));
+  FirstSub := PSub^;
+  if (FirstSub >= Ord('A')) and (FirstSub <= Ord('Z')) then Inc(FirstSub, 32);
+  for I := PosFrom - 1 to MaxStart do
+  begin
+    CSrc := PByteArray(PSrc)^[I];
+    if (CSrc >= Ord('A')) and (CSrc <= Ord('Z')) then Inc(CSrc, 32);
+    if CSrc = FirstSub then
+    begin
+      J := 1;
+      while J < SubLen do
+      begin
+        CSrc := PByteArray(PSrc)^[I + J];
+        CSub := PByteArray(PSub)^[J];
+        if CSrc <> CSub then
+        begin
+          if (CSrc >= Ord('A')) and (CSrc <= Ord('Z')) then Inc(CSrc, 32);
+          if (CSub >= Ord('A')) and (CSub <= Ord('Z')) then Inc(CSub, 32);
+          if CSrc <> CSub then Break;
+        end;
+        Inc(J);
+      end;
+      if J = SubLen then
+      begin
+        Result := I + 1;
+        Exit;
+      end;
+    end;
+  end;
+end;
 
 { @routine $608238 RegisterUnit }
 function RegisterUnit(ScriptUnit: TDSUnit): Boolean;
@@ -1189,21 +1419,21 @@ end;
 { @routine $60DEB4 DScriptStrPos }
 function DScriptStrPos(const substr: AnsiString; const source: AnsiString): Integer; stdcall;
 begin
-  Result := Pos(LowerCase(substr), LowerCase(source));
+  Result := FastAsciiPosEx(substr, source, 1);
 end;
 { @end $60DEB4 }
 
 { @routine $60DF1C DScriptStrPosEx }
 function DScriptStrPosEx(const substr: AnsiString; const source: AnsiString; posfrom: Integer): Integer; stdcall;
 begin
-  Result := PosEx(LowerCase(substr), LowerCase(source), posfrom);
+  Result := FastAsciiPosEx(substr, source, posfrom);
 end;
 { @end $60DF1C }
 
 { @routine $60DF88 DScriptStrExists }
 function DScriptStrExists(const source: AnsiString; const substr: AnsiString): Boolean; stdcall;
 begin
-  Result := Pos(LowerCase(substr), LowerCase(source)) > 0;
+  Result := FastAsciiPosEx(substr, source, 1) > 0;
 end;
 { @end $60DF88 }
 
@@ -1292,7 +1522,10 @@ end;
 { @routine $60E140 DScriptIntToStr }
 function DScriptIntToStr(val: Integer): AnsiString; stdcall;
 begin
-  Result := IntToStr(val);
+  if Cardinal(val) <= 255 then
+    Result := gSmallIntStr[val]
+  else
+    Result := IntToStr(val);
 end;
 { @end $60E140 }
 
@@ -1334,28 +1567,46 @@ end;
 { @routine $60E1CC DScriptRound }
 function DScriptRound(const val: Single): Integer; stdcall;
 begin
+  {$IFDEF CPUX86_64}
+  Result := System.Round(val);
+  {$ELSE}
   Result := OSWGeometry.Round(val);
+  {$ENDIF}
 end;
 { @end $60E1CC }
 
 { @routine $60E1DC DScriptTrunc }
 function DScriptTrunc(const val: Single): Integer; stdcall;
 begin
+  {$IFDEF CPUX86_64}
+  Result := System.Trunc(val);
+  {$ELSE}
   Result := OSWGeometry.Trunc(val);
+  {$ENDIF}
 end;
 { @end $60E1DC }
 
 { @routine $60E1EC DScriptFloor }
 function DScriptFloor(const val: Single): Integer; stdcall;
 begin
+  {$IFDEF CPUX86_64}
+  Result := System.Trunc(val);
+  if val < Result then Dec(Result);
+  {$ELSE}
   Result := OSWGeometry.Floor(val);
+  {$ENDIF}
 end;
 { @end $60E1EC }
 
 { @routine $60E1FC DScriptCeil }
 function DScriptCeil(const val: Single): Integer; stdcall;
 begin
+  {$IFDEF CPUX86_64}
+  Result := System.Trunc(val);
+  if val > Result then Inc(Result);
+  {$ELSE}
   Result := OSWGeometry.Ceil(val);
+  {$ENDIF}
 end;
 { @end $60E1FC }
 
@@ -1430,7 +1681,7 @@ end;
 { @routine $60E2D4 DScriptLerp }
 function DScriptLerp(const a, b, t: Single): Single; stdcall;
 begin
-  Result := OSWGeometry.Lerp(a, b, t);
+  Result := (b - a) * t + a;
 end;
 { @end $60E2D4 }
 
@@ -1493,14 +1744,18 @@ end;
 { @routine $60E3B4 DScriptClamp }
 function DScriptClamp(const val, min, max: Single): Single; stdcall;
 begin
-  Result := OSWGeometry.ClampValue(val, min, max);
+  if val < min then Result := min
+  else if val > max then Result := max
+  else Result := val;
 end;
 { @end $60E3B4 }
 
 { @routine $60E3D4 DScriptClampInt }
 function DScriptClampInt(const val, min, max: Integer): Integer; stdcall;
 begin
-  Result := OSWGeometry.ClampValue(val, min, max);
+  if val < min then Result := min
+  else if val > max then Result := max
+  else Result := val;
 end;
 { @end $60E3D4 }
 
@@ -1608,6 +1863,7 @@ procedure DScriptVectorRotateX(var x1, y1, z1: Single; angle: Single); stdcall;
 var
   V: TAffineVector;
 begin
+  if angle = 0 then Exit;
   V := AffineVectorMake(x1, y1, z1);
   V := VectorRotateAroundX(V, OSWGeometry.DegToRad(angle));
   x1 := V[0];
@@ -1621,6 +1877,7 @@ procedure DScriptVectorRotateY(var x1, y1, z1: Single; angle: Single); stdcall;
 var
   V: TAffineVector;
 begin
+  if angle = 0 then Exit;
   V := AffineVectorMake(x1, y1, z1);
   V := VectorRotateAroundY(V, OSWGeometry.DegToRad(angle));
   x1 := V[0];
@@ -1634,6 +1891,7 @@ procedure DScriptVectorRotateZ(var x1, y1, z1: Single; angle: Single); stdcall;
 var
   V: TAffineVector;
 begin
+  if angle = 0 then Exit;
   V := AffineVectorMake(x1, y1, z1);
   V := VectorRotateAroundZ(V, OSWGeometry.DegToRad(angle));
   x1 := V[0];
@@ -1659,8 +1917,22 @@ end;
 { @routine $60E77C DScriptVectorNormalize }
 procedure DScriptVectorNormalize(var x: Single; var y: Single; var z: Single); stdcall;
 var
+  {$IFDEF CPUX86_64}
+  Norm, InvLen: Single;
+  {$ELSE}
   V: TAffineVector;
+  {$ENDIF}
 begin
+  {$IFDEF CPUX86_64}
+  Norm := x * x + y * y + z * z;
+  if Norm > 0.000001 then
+  begin
+    InvLen := 1.0 / System.Sqrt(Norm);
+    x := x * InvLen;
+    y := y * InvLen;
+    z := z * InvLen;
+  end;
+  {$ELSE}
   V[0] := x;
   V[1] := y;
   V[2] := z;
@@ -1668,6 +1940,7 @@ begin
   x := V[0];
   y := V[1];
   z := V[2];
+  {$ENDIF}
 end;
 { @end $60E77C }
 
@@ -2302,9 +2575,17 @@ end;
 
 { @routine $60F64C DScriptRandomExt }
 function DScriptRandomExt: Single; stdcall;
+const
+  cInvTwoPow32: Double = 1.0 / 4294967296.0;
+var
+  NextKey: Int64;
 begin
-  RandomExtKey := ($FC0D * RandomExtKey + $3C6EF35F) mod $100000000;
-  Result := RandomExtKey / 4294967296;
+  NextKey := $FC0D * RandomExtKey + $3C6EF35F;
+  if NextKey >= 0 then
+    RandomExtKey := NextKey and $FFFFFFFF
+  else
+    RandomExtKey := NextKey mod $100000000;
+  Result := RandomExtKey * cInvTwoPow32;
 end;
 { @end $60F64C }
 
@@ -3012,6 +3293,9 @@ procedure DScriptFreeBitmap(const bitmap: Integer); stdcall;
 var
   Bmp: TBitmap;
 begin
+  {$IFDEF FPC}
+  MiscBmpCacheInvalidate(bitmap);
+  {$ENDIF}
   try
     Bmp := ResolveMiscBitmap(bitmap);
     if Bmp <> nil then
@@ -3031,6 +3315,9 @@ procedure DScriptLoadBitmap(const bitmap: Integer; const filename: AnsiString); 
 var
   Bmp: TBitmap;
 begin
+  {$IFDEF FPC}
+  MiscBmpCacheInvalidate(bitmap);
+  {$ENDIF}
   try
     Bmp := ResolveMiscBitmap(bitmap);
     if Bmp <> nil then
@@ -3045,6 +3332,9 @@ procedure DScriptSaveBitmap(const bitmap: Integer; const filename: AnsiString); 
 var
   Bmp: TBitmap;
 begin
+  {$IFDEF FPC}
+  MiscBmpCacheInvalidate(bitmap);
+  {$ENDIF}
   try
     Bmp := ResolveMiscBitmap(bitmap);
     if Bmp <> nil then
@@ -3059,6 +3349,9 @@ procedure DScriptSetBitmapSize(const bitmap, AWidth, AHeight: Integer); stdcall;
 var
   Bmp: TBitmap;
 begin
+  {$IFDEF FPC}
+  MiscBmpCacheInvalidate(bitmap);
+  {$ENDIF}
   try
     Bmp := ResolveMiscBitmap(bitmap);
     if Bmp <> nil then
@@ -3093,6 +3386,9 @@ procedure DScriptSetBitmapFormat(const bitmap, numbit: Integer); stdcall;
 var
   Bmp: TBitmap;
 begin
+  {$IFDEF FPC}
+  MiscBmpCacheInvalidate(bitmap);
+  {$ENDIF}
   try
     Bmp := ResolveMiscBitmap(bitmap);
     if Bmp <> nil then
@@ -3132,26 +3428,105 @@ var
   Bmp: TBitmap;
   Row: PByteArray;
   {$IFDEF FPC}
-  RB, GB, BB, AB: Byte;
-  Is32Bit: Boolean;
+  Entry: PMiscBmpCacheEntry;
+  LineY: Integer;
+  PixelPtr: PByte;
+  RB, GB, BB: Byte;
   {$ENDIF}
 begin
+  if bitmap = 0 then Exit;
+  {$IFDEF FPC}
+  Entry := MiscBmpCacheFind(bitmap);
+  if (Entry <> nil) and Entry^.Writable then
+  begin
+    if (Cardinal(x) >= Cardinal(Entry^.Width)) or (Cardinal(y) >= Cardinal(Entry^.Height)) then
+      Exit;
+    RB := Byte(OSWGeometry.Round(r * 255));
+    GB := Byte(OSWGeometry.Round(g * 255));
+    BB := Byte(OSWGeometry.Round(b * 255));
+    if Entry^.BottomUp then LineY := Entry^.Height - 1 - y else LineY := y;
+    PixelPtr := Entry^.Data;
+    case Entry^.BytesPerPixel of
+      3:
+      begin
+        Inc(PixelPtr, PtrUInt(LineY) * Entry^.BytesPerLine + PtrUInt(x) * 3);
+        PByteArray(PixelPtr)^[Entry^.RIdx] := RB;
+        PByteArray(PixelPtr)^[Entry^.GIdx] := GB;
+        PByteArray(PixelPtr)^[Entry^.BIdx] := BB;
+        Exit;
+      end;
+      4:
+      begin
+        Inc(PixelPtr, PtrUInt(LineY) * Entry^.BytesPerLine + PtrUInt(x) * 4);
+        PByteArray(PixelPtr)^[Entry^.RIdx] := RB;
+        PByteArray(PixelPtr)^[Entry^.GIdx] := GB;
+        PByteArray(PixelPtr)^[Entry^.BIdx] := BB;
+        if Entry^.HasAlpha then
+          PByteArray(PixelPtr)^[Entry^.AIdx] := Byte(OSWGeometry.Round(a * 255))
+        else if Entry^.ZeroAlphaOnWrite then
+          PByteArray(PixelPtr)^[Entry^.AIdx] := 0;
+        Exit;
+      end;
+      1:
+      begin
+        if (RB = GB) and (GB = BB) then
+        begin
+          Inc(PixelPtr, PtrUInt(LineY) * Entry^.BytesPerLine + PtrUInt(x));
+          PixelPtr^ := RB;
+          Exit;
+        end;
+        MiscBmpCacheInvalidate(bitmap);
+      end;
+    end;
+  end;
+  {$ENDIF}
   try
     Bmp := ResolveMiscBitmap(bitmap);
     if (Bmp <> nil) and (x >= 0) and (x < Bmp.Width) and
       (y >= 0) and (y < Bmp.Height) then
     begin
       {$IFDEF FPC}
-      RB := Byte(OSWGeometry.Round(r * 255));
-      GB := Byte(OSWGeometry.Round(g * 255));
-      BB := Byte(OSWGeometry.Round(b * 255));
-      Is32Bit := Bmp.PixelFormat = pf32bit;
-      if Is32Bit then
-        AB := Byte(OSWGeometry.Round(a * 255))
-      else
-        AB := 0;
-      if MiscFastSetBitmapPixelRGBA(Bmp, x, y, RB, GB, BB, AB, Is32Bit) then
-        Exit;
+      Entry := MiscBmpCachePopulate(bitmap, Bmp, True);
+      if Entry <> nil then
+      begin
+        RB := Byte(OSWGeometry.Round(r * 255));
+        GB := Byte(OSWGeometry.Round(g * 255));
+        BB := Byte(OSWGeometry.Round(b * 255));
+        if Entry^.BottomUp then LineY := Entry^.Height - 1 - y else LineY := y;
+        PixelPtr := Entry^.Data;
+        case Entry^.BytesPerPixel of
+          3:
+          begin
+            Inc(PixelPtr, PtrUInt(LineY) * Entry^.BytesPerLine + PtrUInt(x) * 3);
+            PByteArray(PixelPtr)^[Entry^.RIdx] := RB;
+            PByteArray(PixelPtr)^[Entry^.GIdx] := GB;
+            PByteArray(PixelPtr)^[Entry^.BIdx] := BB;
+            Exit;
+          end;
+          4:
+          begin
+            Inc(PixelPtr, PtrUInt(LineY) * Entry^.BytesPerLine + PtrUInt(x) * 4);
+            PByteArray(PixelPtr)^[Entry^.RIdx] := RB;
+            PByteArray(PixelPtr)^[Entry^.GIdx] := GB;
+            PByteArray(PixelPtr)^[Entry^.BIdx] := BB;
+            if Entry^.HasAlpha then
+              PByteArray(PixelPtr)^[Entry^.AIdx] := Byte(OSWGeometry.Round(a * 255))
+            else if Entry^.ZeroAlphaOnWrite then
+              PByteArray(PixelPtr)^[Entry^.AIdx] := 0;
+            Exit;
+          end;
+          1:
+          begin
+            if (RB = GB) and (GB = BB) then
+            begin
+              Inc(PixelPtr, PtrUInt(LineY) * Entry^.BytesPerLine + PtrUInt(x));
+              PixelPtr^ := RB;
+              Exit;
+            end;
+            MiscBmpCacheInvalidate(bitmap);
+          end;
+        end;
+      end;
       {$ENDIF}
       {$IFDEF LINUX}
       Row := PByteArray(Bmp.RawImage.GetLineStart(y));
@@ -3189,22 +3564,100 @@ var
   Row: PByteArray;
   {$IFNDEF LINUX}Color: Cardinal;{$ENDIF}
   {$IFDEF FPC}
-  RB, GB, BB, AB: Byte;
+  Entry: PMiscBmpCacheEntry;
+  LineY: Integer;
+  PixelPtr: PByte;
+  GrayVal: Single;
   {$ENDIF}
 begin
+  if bitmap = 0 then Exit;
+  {$IFDEF FPC}
+  Entry := MiscBmpCacheFind(bitmap);
+  if Entry <> nil then
+  begin
+    if (Cardinal(x) >= Cardinal(Entry^.Width)) or (Cardinal(y) >= Cardinal(Entry^.Height)) then
+      Exit;
+    if Entry^.BottomUp then LineY := Entry^.Height - 1 - y else LineY := y;
+    PixelPtr := Entry^.Data;
+    case Entry^.BytesPerPixel of
+      3:
+      begin
+        Inc(PixelPtr, PtrUInt(LineY) * Entry^.BytesPerLine + PtrUInt(x) * 3);
+        r := gByteToUnitSingle[PByteArray(PixelPtr)^[Entry^.RIdx]];
+        g := gByteToUnitSingle[PByteArray(PixelPtr)^[Entry^.GIdx]];
+        b := gByteToUnitSingle[PByteArray(PixelPtr)^[Entry^.BIdx]];
+        a := 0;
+        Exit;
+      end;
+      4:
+      begin
+        Inc(PixelPtr, PtrUInt(LineY) * Entry^.BytesPerLine + PtrUInt(x) * 4);
+        r := gByteToUnitSingle[PByteArray(PixelPtr)^[Entry^.RIdx]];
+        g := gByteToUnitSingle[PByteArray(PixelPtr)^[Entry^.GIdx]];
+        b := gByteToUnitSingle[PByteArray(PixelPtr)^[Entry^.BIdx]];
+        if Entry^.HasAlpha then
+          a := gByteToUnitSingle[PByteArray(PixelPtr)^[Entry^.AIdx]]
+        else
+          a := 0;
+        Exit;
+      end;
+      1:
+      begin
+        Inc(PixelPtr, PtrUInt(LineY) * Entry^.BytesPerLine + PtrUInt(x));
+        GrayVal := gByteToUnitSingle[PixelPtr^];
+        r := GrayVal;
+        g := GrayVal;
+        b := GrayVal;
+        a := 0;
+        Exit;
+      end;
+    end;
+  end;
+  {$ENDIF}
   try
     Bmp := ResolveMiscBitmap(bitmap);
     if (Bmp <> nil) and (x >= 0) and (x < Bmp.Width) and
       (y >= 0) and (y < Bmp.Height) then
     begin
       {$IFDEF FPC}
-      if MiscFastGetBitmapPixelRGBA(Bmp, x, y, Bmp.PixelFormat = pf32bit, RB, GB, BB, AB) then
+      Entry := MiscBmpCachePopulate(bitmap, Bmp, False);
+      if Entry <> nil then
       begin
-        r := RB / 255;
-        g := GB / 255;
-        b := BB / 255;
-        a := AB / 255;
-        Exit;
+        if Entry^.BottomUp then LineY := Entry^.Height - 1 - y else LineY := y;
+        PixelPtr := Entry^.Data;
+        case Entry^.BytesPerPixel of
+          3:
+          begin
+            Inc(PixelPtr, PtrUInt(LineY) * Entry^.BytesPerLine + PtrUInt(x) * 3);
+            r := gByteToUnitSingle[PByteArray(PixelPtr)^[Entry^.RIdx]];
+            g := gByteToUnitSingle[PByteArray(PixelPtr)^[Entry^.GIdx]];
+            b := gByteToUnitSingle[PByteArray(PixelPtr)^[Entry^.BIdx]];
+            a := 0;
+            Exit;
+          end;
+          4:
+          begin
+            Inc(PixelPtr, PtrUInt(LineY) * Entry^.BytesPerLine + PtrUInt(x) * 4);
+            r := gByteToUnitSingle[PByteArray(PixelPtr)^[Entry^.RIdx]];
+            g := gByteToUnitSingle[PByteArray(PixelPtr)^[Entry^.GIdx]];
+            b := gByteToUnitSingle[PByteArray(PixelPtr)^[Entry^.BIdx]];
+            if Entry^.HasAlpha then
+              a := gByteToUnitSingle[PByteArray(PixelPtr)^[Entry^.AIdx]]
+            else
+              a := 0;
+            Exit;
+          end;
+          1:
+          begin
+            Inc(PixelPtr, PtrUInt(LineY) * Entry^.BytesPerLine + PtrUInt(x));
+            GrayVal := gByteToUnitSingle[PixelPtr^];
+            r := GrayVal;
+            g := GrayVal;
+            b := GrayVal;
+            a := 0;
+            Exit;
+          end;
+        end;
       end;
       {$ENDIF}
       {$IFDEF LINUX}
@@ -3751,9 +4204,29 @@ begin
 end;
 { @end $6119E0 }
 
+procedure InitMiscFastTables;
+var
+  I: Integer;
+begin
+  for I := 0 to 255 do
+  begin
+    gSmallIntStr[I] := IntToStr(I);
+    {$IFDEF FPC}
+    gByteToUnitSingle[I] := I / 255;
+    {$ENDIF}
+  end;
+  {$IFDEF FPC}
+  MiscBmpCacheClear;
+  {$ENDIF}
+end;
+
 // @unit-initialization $611B68
 // @unit-finalization $611AD0
 initialization
   RandomExtKey := $AB2A51;
+  InitMiscFastTables;
 finalization
+  {$IFDEF FPC}
+  MiscBmpCacheClear;
+  {$ENDIF}
 end.

@@ -1892,7 +1892,7 @@ var
   Face, Mode: Cardinal;
   BlendSource: TBlendFunction;
   BlendDestination: TDstBlendFunction;
-  DepthTestEnabled, Texture2D, LightingEnabled, Blending, AlphaTestEnabled, ColorMaterialEnabled: Boolean;
+  DepthTestEnabled, Texture2D, LightingEnabled, Blending, AlphaTestEnabled, ColorMaterialEnabled, WasFog: Boolean;
 begin
   if not FVisible or RCI.IgnoreMaterials or (FLineOfSight.FCount = 0) then Exit;
   BuildMesh;
@@ -1907,12 +1907,14 @@ begin
   BlendSource := RCI.States.BlendSourceAlpha;
   BlendDestination := RCI.States.BlendDestinationAlpha;
   ColorMaterialEnabled := stColorMaterial in RCI.States.EnabledStates;
+  WasFog := stFog in RCI.States.EnabledStates;
   Face := RCI.States.ColorMaterialFace;
   Mode := RCI.States.ColorMaterialMode;
   RCI.States.SetDepthWriteMask(False);
   RCI.States.Disable(stDepthTest);
   if FFOWTextured then RCI.States.Enable(stTexture2D) else RCI.States.Disable(stTexture2D);
   RCI.States.Disable(stLighting);
+  RCI.States.Disable(stFog);
   RCI.States.Enable(stBlend);
   RCI.States.Enable(stAlphaTest);
   RCI.States.SetBlendFunc(bfSrcAlpha, bfOneMinusSrcAlpha);
@@ -1940,6 +1942,7 @@ begin
   if FFOWTextured then glDisableClientState($8078);
   glDisableClientState($8076);
   glDisableClientState($8074);
+  if WasFog then RCI.States.Enable(stFog);
   RCI.States.SetGLState(stColorMaterial, ColorMaterialEnabled);
   RCI.States.SetGLColorMaterial(Face, Mode);
   RCI.States.SetBlendFunc(BlendSource, BlendDestination);

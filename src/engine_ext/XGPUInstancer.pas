@@ -82,6 +82,7 @@ type
   TGpuVertexArray = array[0..$01FFFFFF] of TGpuVertex;
   PGpuVertexArray = ^TGpuVertexArray;
   TGpuVertexDynArray = array of TGpuVertex;
+  TVectorDynArray = array of TVector;
 
   TCardinalDynArray = array of Cardinal;
   PCardinalArray = ^TCardinalArray;
@@ -111,6 +112,7 @@ type
     Key: TGpuMeshCacheKey;
     VboId: Cardinal;
     IboId: Cardinal;
+    ColorVboId: Cardinal;
     VertexCount: Integer;
     IndexCount: Integer;
     DataBytes: Int64;
@@ -138,6 +140,9 @@ type
     function GetOrUpload(MeshPtr: Pointer; GroupIdx, FrameIdx: Integer;
       Vertices: PGpuVertex; VertCount: Integer; Indices: PCardinal; IdxCount: Integer;
       UploadToGL: Boolean): PGpuMeshCacheEntry;
+    function GetOrUploadColored(MeshPtr: Pointer; GroupIdx, FrameIdx: Integer;
+      Vertices: PGpuVertex; Colors: PVector; VertCount: Integer;
+      Indices: PCardinal; IdxCount: Integer; UploadToGL: Boolean): PGpuMeshCacheEntry;
     procedure InvalidateMesh(MeshPtr: Pointer; DeleteGL: Boolean);
     procedure InvalidateAll(DeleteGL: Boolean);
     procedure DropHandlesNoGL;
@@ -155,9 +160,13 @@ type
     TextureId: Cardinal;
     AlphaTestBits: Cardinal;
     TwoSided: Byte;
-    Pad0: Byte;
-    Pad1: Byte;
+    HasCustColor: Byte;
+    HasVertColors: Byte;
     Pad2: Byte;
+    CustColorR: Cardinal;
+    CustColorG: Cardinal;
+    CustColorB: Cardinal;
+    CustColorA: Cardinal;
   end;
 
   { One instanced draw batch }
@@ -167,6 +176,8 @@ type
     AlphaTest: Single;
     VboId: Cardinal;
     IboId: Cardinal;
+    ColorVboId: Cardinal;
+    CustColor: TVector;
     IndexCount: Integer;
     BaseInstance: Integer;
     InstanceCount: Integer;
@@ -198,7 +209,8 @@ type
     class function BatchKeysEqual(const A, B: TGpuBatchKey): Boolean;
     procedure RehashBatches(NewHashCap: Integer);
     function FindOrAddBatch(const Key: TGpuBatchKey; AlphaTest: Single;
-      VboId, IboId: Cardinal; IndexCount: Integer): Integer;
+      VboId, IboId, ColorVboId: Cardinal; IndexCount: Integer;
+      const CustColor: TVector): Integer;
     procedure ClearPending;
   public
     constructor Create;
@@ -208,8 +220,13 @@ type
     function SubmitInstance(const Key: TGpuBatchKey; AlphaTest: Single;
       VboId, IboId: Cardinal; IndexCount: Integer;
       const ModelMatrix: TMatrix; const TeamColor: TVector): Boolean;
+    function SubmitInstanceEx(const Key: TGpuBatchKey; AlphaTest: Single;
+      VboId, IboId, ColorVboId: Cardinal; IndexCount: Integer;
+      const ModelMatrix: TMatrix; const TeamColor: TVector): Boolean;
     procedure PackSubmittedInstances;
     procedure FlushGL(IgnoreMaterials: Boolean);
+    function FlushGLWithCustomProgram(InstProgram: Cardinal; ViewLoc, ProjLoc: Integer;
+      IgnoreMaterials: Boolean; VertexColorLoc, CustColorLoc: Integer): Boolean;
     procedure GetStats(out Batches, Instances, DrawCallsSaved: Integer);
     property PendingBatchCount: Integer read FBatchCount;
     property PendingInstanceCount: Integer read FSubmittedCount;
@@ -220,7 +237,15 @@ type
 { --- Public Procedural API --- }
 
 function GpuInstancerIsAvailable: Boolean;
+function GpuInstancerHasCoreInstancing: Boolean;
 function GpuStreamVboIsAvailable: Boolean;
+
+{ Context & custom GLSL program helpers for TXCustomShader auto-instancing }
+function GpuInstancerCurrentContextId: PtrUInt;
+function GpuInstancerBuildCustomProgram(const InstVertSrc, OrigFragSrc: AnsiString;
+  out ViewLoc, ProjLoc: Integer): Cardinal;
+procedure GpuInstancerDeleteProgram(Prog: Cardinal);
+function GpuInstancerGetUniformLocation(Prog: Cardinal; const Name: PAnsiChar): Integer;
 
 procedure GpuInstancerBeginFrame;
 procedure GpuInstancerEndFrame;
@@ -228,6 +253,8 @@ procedure GpuInstancerInvalidateAll;
 procedure GpuInstancerInvalidateMesh(MeshPtr: Pointer);
 
 function GpuInstancerHasCachedMesh(MeshPtr: Pointer; GroupIdx, FrameIdx: Integer): Boolean;
+function GpuInstancerHasCachedMeshEx(MeshPtr: Pointer; GroupIdx, FrameIdx: Integer;
+  NeedColors: Boolean): Boolean;
 
 function GpuInstancerUploadStaticMesh(MeshPtr: Pointer; GroupIdx, FrameIdx: Integer;
   Vertices: PGpuVertex; VertCount: Integer; Indices: PCardinal; IdxCount: Integer): Boolean;
@@ -243,6 +270,18 @@ function GpuInstancerBuildInterleavedVertices(
   IdxCount: Integer; PerIndexTexCoords: Boolean;
   out OutVertices: TGpuVertexDynArray; out OutIndices: TCardinalDynArray): Boolean;
 
+{ Extended vertex packer that also preserves per-vertex RGBA colors (e.g. tree AO/foliage
+  colors used by gl_Color in tree.pvl.id6 / tree.ppl.id6) across UV/normal seam splits. }
+function GpuInstancerBuildInterleavedVerticesColored(
+  Positions: PAffineVectorArray; PosCount: Integer;
+  Normals: PAffineVectorArray; NormCount: Integer;
+  TexCoords: PAffineVectorArray; TexCount: Integer;
+  Colors: PVectorArray; ColorCount: Integer;
+  VertexIndices: PIntegerVector; NormalIndices: PIntegerVector; TexIndices: PIntegerVector;
+  IdxCount: Integer; PerIndexTexCoords: Boolean;
+  out OutVertices: TGpuVertexDynArray; out OutColors: TVectorDynArray;
+  out OutIndices: TCardinalDynArray): Boolean;
+
 function GpuInstancerSubmitStaticMesh(
   MeshPtr: Pointer; GroupIdx, FrameIdx: Integer;
   MaterialPtr: Pointer; TextureId: Cardinal;
@@ -257,8 +296,32 @@ function GpuInstancerSubmitStaticMesh(
   AlphaTest: Single; TwoSided: Boolean;
   const ModelMatrix: TMatrix; const TeamColor: TVector): Boolean; overload;
 
+function GpuInstancerSubmitStaticMeshEx(
+  MeshPtr: Pointer; GroupIdx, FrameIdx: Integer;
+  MaterialPtr: Pointer; TextureId: Cardinal;
+  AlphaTest: Single; TwoSided, HasVertColors, HasCustColor: Boolean;
+  const ModelMatrix: TMatrix; const CustColor: TVector;
+  Vertices: PGpuVertex; Colors: PVector; VertCount: Integer;
+  Indices: PCardinal; IdxCount: Integer): Boolean; overload;
+
+function GpuInstancerSubmitStaticMeshEx(
+  MeshPtr: Pointer; GroupIdx, FrameIdx: Integer;
+  MaterialPtr: Pointer; TextureId: Cardinal;
+  AlphaTest: Single; TwoSided, HasVertColors, HasCustColor: Boolean;
+  const ModelMatrix: TMatrix; const CustColor: TVector): Boolean; overload;
+
 procedure GpuInstancerFlushBatches; overload;
 procedure GpuInstancerFlushBatches(IgnoreMaterials: Boolean); overload;
+
+{ Flushes all pending instanced batches using a caller-supplied auto-instanced GLSL program
+  (such as TXCustomShader.GetOrCreateInstancedProgram). Binds static GPU VBOs via legacy
+  glVertexPointer/glNormalPointer/glTexCoordPointer(+optional glColorPointer) so gl_Vertex,
+  gl_Normal, gl_MultiTexCoord0, and gl_Color work identically inside Cossacks 3's GLSL 1.20
+  shaders, while streaming per-instance ModelMatrix columns on generic attribs 4..7. }
+function GpuInstancerFlushWithCustomProgram(
+  InstProgram: Cardinal; ViewLoc, ProjLoc: Integer;
+  IgnoreMaterials: Boolean;
+  VertexColorLoc: Integer = -1; CustColorLoc: Integer = -1): Boolean;
 
 procedure GpuInstancerGetStats(out Batches, Instances, DrawCallsSaved: Integer);
 
@@ -313,6 +376,7 @@ const
   GI_GL_TEXTURE_COORD_ARRAY           = $8078;
   GI_GL_TEXTURE0                      = $84C0;
   GI_GL_ACTIVE_TEXTURE                = $84E0;
+  GI_GL_CLIENT_ACTIVE_TEXTURE         = $84E1;
   GI_GL_ARRAY_BUFFER                  = $8892;
   GI_GL_ELEMENT_ARRAY_BUFFER          = $8893;
   GI_GL_ARRAY_BUFFER_BINDING          = $8894;
@@ -428,6 +492,7 @@ type
 
     { Multitexture }
     glActiveTexture: TglActiveTexture;
+    glClientActiveTexture: TglActiveTexture;
 
     { VBO }
     glGenBuffers: TglGenBuffers;
@@ -828,6 +893,7 @@ end;
 procedure ResolveModernGLProcs;
 begin
   @gGL.glActiveTexture := GetExtProc('glActiveTexture', 'glActiveTextureARB');
+  @gGL.glClientActiveTexture := GetExtProc('glClientActiveTexture', 'glClientActiveTextureARB');
 
   @gGL.glGenBuffers    := GetExtProc('glGenBuffers', 'glGenBuffersARB');
   @gGL.glDeleteBuffers := GetExtProc('glDeleteBuffers', 'glDeleteBuffersARB');
@@ -1148,13 +1214,21 @@ end;
 function TGpuMeshCache.GetOrUpload(MeshPtr: Pointer; GroupIdx, FrameIdx: Integer;
   Vertices: PGpuVertex; VertCount: Integer; Indices: PCardinal; IdxCount: Integer;
   UploadToGL: Boolean): PGpuMeshCacheEntry;
+begin
+  Result := GetOrUploadColored(MeshPtr, GroupIdx, FrameIdx,
+    Vertices, nil, VertCount, Indices, IdxCount, UploadToGL);
+end;
+
+function TGpuMeshCache.GetOrUploadColored(MeshPtr: Pointer; GroupIdx, FrameIdx: Integer;
+  Vertices: PGpuVertex; Colors: PVector; VertCount: Integer;
+  Indices: PCardinal; IdxCount: Integer; UploadToGL: Boolean): PGpuMeshCacheEntry;
 var
   Slot: Integer;
   Found: Boolean;
   Entry: PGpuMeshCacheEntry;
   PrevArrayBuf, PrevElemBuf: Integer;
-  Vbo, Ibo: Cardinal;
-  VBytes, IBytes: TGLsizeiptr;
+  Vbo, Ibo, ColorVbo: Cardinal;
+  VBytes, IBytes, CBytes: TGLsizeiptr;
 begin
   Result := nil;
   if (MeshPtr = nil) or (Vertices = nil) or (Indices = nil) or
@@ -1175,8 +1249,33 @@ begin
   if Found then
   begin
     Entry^.LastUsedFrame := FFrameCounter;
-    if (not UploadToGL) or ((Entry^.VboId <> 0) and (Entry^.IboId <> 0)) then
+    if (not UploadToGL) or
+       ((Entry^.VboId <> 0) and (Entry^.IboId <> 0) and
+        ((Colors = nil) or (Entry^.ColorVboId <> 0))) then
     begin
+      Result := Entry;
+      Exit;
+    end;
+    { Existing VBO/IBO present, only need to attach companion ColorVbo }
+    if UploadToGL and (Entry^.VboId <> 0) and (Entry^.IboId <> 0) and
+       (Colors <> nil) and (Entry^.ColorVboId = 0) and (Entry^.VertexCount = VertCount) then
+    begin
+      if (not EnsureGLContext) or (not gGL.HasVBO) then Exit;
+      ColorVbo := 0;
+      CBytes := TGLsizeiptr(VertCount) * SizeOf(TVector);
+      PrevArrayBuf := 0;
+      gGL.glGetIntegerv(GI_GL_ARRAY_BUFFER_BINDING, @PrevArrayBuf);
+      try
+        gGL.glGenBuffers(1, @ColorVbo);
+        if ColorVbo = 0 then Exit;
+        gGL.glBindBuffer(GI_GL_ARRAY_BUFFER, ColorVbo);
+        gGL.glBufferData(GI_GL_ARRAY_BUFFER, CBytes, Colors, GI_GL_STATIC_DRAW);
+      finally
+        gGL.glBindBuffer(GI_GL_ARRAY_BUFFER, Cardinal(PrevArrayBuf));
+      end;
+      Entry^.ColorVboId := ColorVbo;
+      Inc(Entry^.DataBytes, Int64(CBytes));
+      Inc(FTotalVramBytes, Int64(CBytes));
       Result := Entry;
       Exit;
     end;
@@ -1184,8 +1283,13 @@ begin
 
   Vbo := 0;
   Ibo := 0;
+  ColorVbo := 0;
   VBytes := TGLsizeiptr(VertCount) * SizeOf(TGpuVertex);
   IBytes := TGLsizeiptr(IdxCount) * SizeOf(Cardinal);
+  if Colors <> nil then
+    CBytes := TGLsizeiptr(VertCount) * SizeOf(TVector)
+  else
+    CBytes := 0;
 
   if UploadToGL then
   begin
@@ -1198,14 +1302,22 @@ begin
     try
       gGL.glGenBuffers(1, @Vbo);
       gGL.glGenBuffers(1, @Ibo);
-      if (Vbo = 0) or (Ibo = 0) then
+      if Colors <> nil then
+        gGL.glGenBuffers(1, @ColorVbo);
+      if (Vbo = 0) or (Ibo = 0) or ((Colors <> nil) and (ColorVbo = 0)) then
       begin
         if Vbo <> 0 then gGL.glDeleteBuffers(1, @Vbo);
         if Ibo <> 0 then gGL.glDeleteBuffers(1, @Ibo);
+        if ColorVbo <> 0 then gGL.glDeleteBuffers(1, @ColorVbo);
         Exit;
       end;
       gGL.glBindBuffer(GI_GL_ARRAY_BUFFER, Vbo);
       gGL.glBufferData(GI_GL_ARRAY_BUFFER, VBytes, Vertices, GI_GL_STATIC_DRAW);
+      if ColorVbo <> 0 then
+      begin
+        gGL.glBindBuffer(GI_GL_ARRAY_BUFFER, ColorVbo);
+        gGL.glBufferData(GI_GL_ARRAY_BUFFER, CBytes, Colors, GI_GL_STATIC_DRAW);
+      end;
       gGL.glBindBuffer(GI_GL_ELEMENT_ARRAY_BUFFER, Ibo);
       gGL.glBufferData(GI_GL_ELEMENT_ARRAY_BUFFER, IBytes, Indices, GI_GL_STATIC_DRAW);
     finally
@@ -1229,9 +1341,10 @@ begin
   Entry^.Key.FrameIdx := FrameIdx;
   Entry^.VboId := Vbo;
   Entry^.IboId := Ibo;
+  Entry^.ColorVboId := ColorVbo;
   Entry^.VertexCount := VertCount;
   Entry^.IndexCount := IdxCount;
-  Entry^.DataBytes := Int64(VBytes) + Int64(IBytes);
+  Entry^.DataBytes := Int64(VBytes) + Int64(IBytes) + Int64(CBytes);
   Entry^.LastUsedFrame := FFrameCounter;
   Inc(FTotalVramBytes, Entry^.DataBytes);
   Result := Entry;
@@ -1255,12 +1368,15 @@ begin
           gGL.glDeleteBuffers(1, @FEntries[I].VboId);
         if FEntries[I].IboId <> 0 then
           gGL.glDeleteBuffers(1, @FEntries[I].IboId);
+        if FEntries[I].ColorVboId <> 0 then
+          gGL.glDeleteBuffers(1, @FEntries[I].ColorVboId);
       end;
       Dec(FTotalVramBytes, FEntries[I].DataBytes);
       FEntries[I].State := 2;
       FEntries[I].Key.MeshPtr := nil;
       FEntries[I].VboId := 0;
       FEntries[I].IboId := 0;
+      FEntries[I].ColorVboId := 0;
       FEntries[I].VertexCount := 0;
       FEntries[I].IndexCount := 0;
       FEntries[I].DataBytes := 0;
@@ -1288,6 +1404,8 @@ begin
           gGL.glDeleteBuffers(1, @FEntries[I].VboId);
         if FEntries[I].IboId <> 0 then
           gGL.glDeleteBuffers(1, @FEntries[I].IboId);
+        if FEntries[I].ColorVboId <> 0 then
+          gGL.glDeleteBuffers(1, @FEntries[I].ColorVboId);
       end;
     end;
   end;
@@ -1323,6 +1441,14 @@ begin
   H := H xor (Key.TextureId * $27D4EB2F);
   H := H xor (Key.AlphaTestBits * $165667B1);
   H := H xor (Cardinal(Key.TwoSided) * $9E3779B1);
+  H := H xor (Cardinal(Key.HasVertColors) * $517CC1B7);
+  if Key.HasCustColor <> 0 then
+  begin
+    H := H xor (Key.CustColorR * $85EBCA6B);
+    H := H xor (Key.CustColorG * $C2B2AE35);
+    H := H xor (Key.CustColorB * $27D4EB2F);
+    H := H xor (Key.CustColorA * $165667B1);
+  end;
   Result := MixHash32(H);
 end;
 
@@ -1335,7 +1461,14 @@ begin
     (A.MaterialPtr = B.MaterialPtr) and
     (A.TextureId = B.TextureId) and
     (A.AlphaTestBits = B.AlphaTestBits) and
-    (A.TwoSided = B.TwoSided);
+    (A.TwoSided = B.TwoSided) and
+    (A.HasVertColors = B.HasVertColors) and
+    (A.HasCustColor = B.HasCustColor) and
+    ((A.HasCustColor = 0) or
+     ((A.CustColorR = B.CustColorR) and
+      (A.CustColorG = B.CustColorG) and
+      (A.CustColorB = B.CustColorB) and
+      (A.CustColorA = B.CustColorA)));
 end;
 
 constructor TGpuInstanceBatcher.Create;
@@ -1386,7 +1519,8 @@ begin
 end;
 
 function TGpuInstanceBatcher.FindOrAddBatch(const Key: TGpuBatchKey; AlphaTest: Single;
-  VboId, IboId: Cardinal; IndexCount: Integer): Integer;
+  VboId, IboId, ColorVboId: Cardinal; IndexCount: Integer;
+  const CustColor: TVector): Integer;
 var
   Slot, ExistingIdx, NewCap: Integer;
 begin
@@ -1418,6 +1552,8 @@ begin
   FBatches[Result].AlphaTest := AlphaTest;
   FBatches[Result].VboId := VboId;
   FBatches[Result].IboId := IboId;
+  FBatches[Result].ColorVboId := ColorVboId;
+  FBatches[Result].CustColor := CustColor;
   FBatches[Result].IndexCount := IndexCount;
   FBatches[Result].BaseInstance := 0;
   FBatches[Result].InstanceCount := 0;
@@ -1459,10 +1595,17 @@ end;
 function TGpuInstanceBatcher.SubmitInstance(const Key: TGpuBatchKey; AlphaTest: Single;
   VboId, IboId: Cardinal; IndexCount: Integer;
   const ModelMatrix: TMatrix; const TeamColor: TVector): Boolean;
+begin
+  Result := SubmitInstanceEx(Key, AlphaTest, VboId, IboId, 0, IndexCount, ModelMatrix, TeamColor);
+end;
+
+function TGpuInstanceBatcher.SubmitInstanceEx(const Key: TGpuBatchKey; AlphaTest: Single;
+  VboId, IboId, ColorVboId: Cardinal; IndexCount: Integer;
+  const ModelMatrix: TMatrix; const TeamColor: TVector): Boolean;
 var
   BatchIdx, NewCap: Integer;
 begin
-  BatchIdx := FindOrAddBatch(Key, AlphaTest, VboId, IboId, IndexCount);
+  BatchIdx := FindOrAddBatch(Key, AlphaTest, VboId, IboId, ColorVboId, IndexCount, TeamColor);
   if FSubmittedCount >= Length(FSubmitted) then
   begin
     NewCap := Length(FSubmitted) shl 1;
@@ -1797,6 +1940,224 @@ begin
   end;
 end;
 
+function TGpuInstanceBatcher.FlushGLWithCustomProgram(
+  InstProgram: Cardinal; ViewLoc, ProjLoc: Integer;
+  IgnoreMaterials: Boolean; VertexColorLoc, CustColorLoc: Integer): Boolean;
+var
+  PrevProgram, PrevArrayBuf, PrevElemBuf, PrevClientActiveTex: Integer;
+  PrevVertArr, PrevNormArr, PrevColArr, PrevTexArr: ByteBool;
+  ViewMat, ProjMat: TMatrix;
+  TotalBytes, AllocBytes: TGLsizeiptr;
+  I: Integer;
+  Batch: PGpuBatchDesc;
+  BaseOff: PtrUInt;
+  WantVertCol, CurColorArrayOn, CurCustColorValid: Boolean;
+  CurVertColState: Integer;
+  CurCustColor: TVector;
+begin
+  Result := False;
+  if (FSubmittedCount <= 0) or (FBatchCount <= 0) then
+  begin
+    ClearPending;
+    Result := True;
+    Exit;
+  end;
+
+  if (InstProgram = 0) or (not EnsureGLContext) or (not gGL.HasInstancingProcs) then
+  begin
+    ClearPending;
+    Exit;
+  end;
+
+  PackSubmittedInstances;
+
+  { Save ALL OpenGL state we touch so legacy Cossacks 3 rendering is 100% undisturbed }
+  PrevProgram := 0;
+  PrevArrayBuf := 0;
+  PrevElemBuf := 0;
+  PrevClientActiveTex := GI_GL_TEXTURE0;
+
+  gGL.glGetIntegerv(GI_GL_CURRENT_PROGRAM, @PrevProgram);
+  gGL.glGetIntegerv(GI_GL_ARRAY_BUFFER_BINDING, @PrevArrayBuf);
+  gGL.glGetIntegerv(GI_GL_ELEMENT_ARRAY_BUFFER_BINDING, @PrevElemBuf);
+  if Assigned(gGL.glClientActiveTexture) then
+    gGL.glGetIntegerv(GI_GL_CLIENT_ACTIVE_TEXTURE, @PrevClientActiveTex);
+  PrevVertArr := gGL.glIsEnabled(GI_GL_VERTEX_ARRAY);
+  PrevNormArr := gGL.glIsEnabled(GI_GL_NORMAL_ARRAY);
+  PrevColArr := gGL.glIsEnabled(GI_GL_COLOR_ARRAY);
+  if Assigned(gGL.glClientActiveTexture) then
+    gGL.glClientActiveTexture(GI_GL_TEXTURE0);
+  PrevTexArr := gGL.glIsEnabled(GI_GL_TEXTURE_COORD_ARRAY);
+
+  try
+    { Ensure shared streaming instance VBO exists }
+    if gGL.InstanceVBO = 0 then
+    begin
+      gGL.glGenBuffers(1, @gGL.InstanceVBO);
+      gGL.InstanceVBOCapBytes := 0;
+      if gGL.InstanceVBO = 0 then Exit;
+    end;
+
+    { Upload packed instance array via orphaned GL_STREAM_DRAW buffer (zero pipeline stall) }
+    TotalBytes := TGLsizeiptr(FSubmittedCount) * SizeOf(TGpuInstanceData);
+    AllocBytes := Align64K(TotalBytes);
+    gGL.glBindBuffer(GI_GL_ARRAY_BUFFER, gGL.InstanceVBO);
+    gGL.glBufferData(GI_GL_ARRAY_BUFFER, AllocBytes, nil, GI_GL_STREAM_DRAW);
+    gGL.glBufferSubData(GI_GL_ARRAY_BUFFER, 0, TotalBytes, @FPackedInstances[0]);
+    gGL.InstanceVBOCapBytes := AllocBytes;
+
+    { Capture live OpenGL camera ModelView and Projection matrices ONCE per flush }
+    gGL.glGetFloatv(GI_GL_MODELVIEW_MATRIX, @ViewMat);
+    gGL.glGetFloatv(GI_GL_PROJECTION_MATRIX, @ProjMat);
+
+    { Activate caller's auto-instanced TXCustomShader program }
+    gGL.glUseProgram(InstProgram);
+    if ViewLoc >= 0 then
+      gGL.glUniformMatrix4fv(ViewLoc, 1, False, @ViewMat);
+    if ProjLoc >= 0 then
+      gGL.glUniformMatrix4fv(ProjLoc, 1, False, @ProjMat);
+
+    { Bind static mesh streams via legacy fixed pointers (gl_Vertex / gl_Normal /
+      gl_MultiTexCoord0 / optional gl_Color) so Cossacks 3 GLSL 1.20 shaders work
+      unchanged; stream per-instance ModelMatrix on generic attribs 4..7 ONLY
+      (zero aliasing collision with 0=gl_Vertex, 2=gl_Normal, 3=gl_Color, 8=gl_MultiTexCoord0). }
+    gGL.glEnableClientState(GI_GL_VERTEX_ARRAY);
+    if not IgnoreMaterials then
+      gGL.glEnableClientState(GI_GL_NORMAL_ARRAY)
+    else
+      gGL.glDisableClientState(GI_GL_NORMAL_ARRAY);
+    gGL.glEnableClientState(GI_GL_TEXTURE_COORD_ARRAY);
+    gGL.glDisableClientState(GI_GL_COLOR_ARRAY);
+
+    gGL.glEnableVertexAttribArray(ATTR_LOC_INST_COL0);
+    gGL.glEnableVertexAttribArray(ATTR_LOC_INST_COL1);
+    gGL.glEnableVertexAttribArray(ATTR_LOC_INST_COL2);
+    gGL.glEnableVertexAttribArray(ATTR_LOC_INST_COL3);
+
+    gGL.glVertexAttribDivisor(ATTR_LOC_INST_COL0, 1);
+    gGL.glVertexAttribDivisor(ATTR_LOC_INST_COL1, 1);
+    gGL.glVertexAttribDivisor(ATTR_LOC_INST_COL2, 1);
+    gGL.glVertexAttribDivisor(ATTR_LOC_INST_COL3, 1);
+
+    CurColorArrayOn := False;
+    CurVertColState := -1;
+    CurCustColorValid := False;
+    CurCustColor[0] := 0.0; CurCustColor[1] := 0.0; CurCustColor[2] := 0.0; CurCustColor[3] := 0.0;
+
+    { Issue ONE glDrawElementsInstanced per unique batch }
+    for I := 0 to FBatchCount - 1 do
+    begin
+      Batch := @FBatches[I];
+      if (Batch^.InstanceCount <= 0) or (Batch^.VboId = 0) or
+         (Batch^.IboId = 0) or (Batch^.IndexCount <= 0) then
+        Continue;
+
+      { Optional per-vertex color stream (trees/foliage AO via gl_Color + vertexColor=1) }
+      WantVertCol := (not IgnoreMaterials) and (Batch^.ColorVboId <> 0);
+      if WantVertCol then
+      begin
+        if not CurColorArrayOn then
+        begin
+          gGL.glEnableClientState(GI_GL_COLOR_ARRAY);
+          CurColorArrayOn := True;
+        end;
+        gGL.glBindBuffer(GI_GL_ARRAY_BUFFER, Batch^.ColorVboId);
+        gGL.glColorPointer(4, GI_GL_FLOAT, 0, nil);
+        if (VertexColorLoc >= 0) and (CurVertColState <> 1) then
+        begin
+          gGL.glUniform1i(VertexColorLoc, 1);
+          CurVertColState := 1;
+        end;
+      end
+      else
+      begin
+        if CurColorArrayOn then
+        begin
+          gGL.glDisableClientState(GI_GL_COLOR_ARRAY);
+          CurColorArrayOn := False;
+        end;
+        if (VertexColorLoc >= 0) and (CurVertColState <> 0) then
+        begin
+          gGL.glUniform1i(VertexColorLoc, 0);
+          CurVertColState := 0;
+        end;
+      end;
+
+      { Optional per-batch dynamic vec4 uniform (building nation team color custColor) }
+      if (CustColorLoc >= 0) and (Batch^.Key.HasCustColor <> 0) then
+      begin
+        if (not CurCustColorValid) or
+           (Batch^.CustColor[0] <> CurCustColor[0]) or
+           (Batch^.CustColor[1] <> CurCustColor[1]) or
+           (Batch^.CustColor[2] <> CurCustColor[2]) or
+           (Batch^.CustColor[3] <> CurCustColor[3]) then
+        begin
+          gGL.glUniform4fv(CustColorLoc, 1, @Batch^.CustColor);
+          CurCustColor := Batch^.CustColor;
+          CurCustColorValid := True;
+        end;
+      end;
+
+      { Bind static mesh interleaved VBO + IBO via legacy vertex pointers }
+      gGL.glBindBuffer(GI_GL_ARRAY_BUFFER, Batch^.VboId);
+      gGL.glVertexPointer(3, GI_GL_FLOAT, SizeOf(TGpuVertex), Pointer(PtrUInt(0)));
+      if not IgnoreMaterials then
+        gGL.glNormalPointer(GI_GL_FLOAT, SizeOf(TGpuVertex), Pointer(PtrUInt(12)));
+      gGL.glTexCoordPointer(2, GI_GL_FLOAT, SizeOf(TGpuVertex), Pointer(PtrUInt(24)));
+      gGL.glBindBuffer(GI_GL_ELEMENT_ARRAY_BUFFER, Batch^.IboId);
+
+      { Bind per-instance ModelMatrix slice in shared streaming instance VBO }
+      gGL.glBindBuffer(GI_GL_ARRAY_BUFFER, gGL.InstanceVBO);
+      BaseOff := PtrUInt(Batch^.BaseInstance) * SizeOf(TGpuInstanceData);
+      gGL.glVertexAttribPointer(ATTR_LOC_INST_COL0, 4, GI_GL_FLOAT, False,
+        SizeOf(TGpuInstanceData), Pointer(BaseOff + 0));
+      gGL.glVertexAttribPointer(ATTR_LOC_INST_COL1, 4, GI_GL_FLOAT, False,
+        SizeOf(TGpuInstanceData), Pointer(BaseOff + 16));
+      gGL.glVertexAttribPointer(ATTR_LOC_INST_COL2, 4, GI_GL_FLOAT, False,
+        SizeOf(TGpuInstanceData), Pointer(BaseOff + 32));
+      gGL.glVertexAttribPointer(ATTR_LOC_INST_COL3, 4, GI_GL_FLOAT, False,
+        SizeOf(TGpuInstanceData), Pointer(BaseOff + 48));
+
+      gGL.glDrawElementsInstanced(GI_GL_TRIANGLES, Batch^.IndexCount,
+        GI_GL_UNSIGNED_INT, nil, Batch^.InstanceCount);
+
+      Inc(FTotalBatchesThisFrame);
+      Inc(FTotalInstancesThisFrame, Batch^.InstanceCount);
+    end;
+
+    Result := True;
+  finally
+    { Restore ALL OpenGL state strictly }
+    gGL.glVertexAttribDivisor(ATTR_LOC_INST_COL0, 0);
+    gGL.glVertexAttribDivisor(ATTR_LOC_INST_COL1, 0);
+    gGL.glVertexAttribDivisor(ATTR_LOC_INST_COL2, 0);
+    gGL.glVertexAttribDivisor(ATTR_LOC_INST_COL3, 0);
+
+    gGL.glDisableVertexAttribArray(ATTR_LOC_INST_COL3);
+    gGL.glDisableVertexAttribArray(ATTR_LOC_INST_COL2);
+    gGL.glDisableVertexAttribArray(ATTR_LOC_INST_COL1);
+    gGL.glDisableVertexAttribArray(ATTR_LOC_INST_COL0);
+
+    if PrevColArr then gGL.glEnableClientState(GI_GL_COLOR_ARRAY)
+    else gGL.glDisableClientState(GI_GL_COLOR_ARRAY);
+    if PrevTexArr then gGL.glEnableClientState(GI_GL_TEXTURE_COORD_ARRAY)
+    else gGL.glDisableClientState(GI_GL_TEXTURE_COORD_ARRAY);
+    if PrevNormArr then gGL.glEnableClientState(GI_GL_NORMAL_ARRAY)
+    else gGL.glDisableClientState(GI_GL_NORMAL_ARRAY);
+    if PrevVertArr then gGL.glEnableClientState(GI_GL_VERTEX_ARRAY)
+    else gGL.glDisableClientState(GI_GL_VERTEX_ARRAY);
+
+    if Assigned(gGL.glClientActiveTexture) then
+      gGL.glClientActiveTexture(Cardinal(PrevClientActiveTex));
+
+    gGL.glBindBuffer(GI_GL_ARRAY_BUFFER, Cardinal(PrevArrayBuf));
+    gGL.glBindBuffer(GI_GL_ELEMENT_ARRAY_BUFFER, Cardinal(PrevElemBuf));
+    gGL.glUseProgram(Cardinal(PrevProgram));
+
+    ClearPending;
+  end;
+end;
+
 procedure TGpuInstanceBatcher.GetStats(out Batches, Instances, DrawCallsSaved: Integer);
 begin
   if FTotalInstancesThisFrame > 0 then
@@ -1833,9 +2194,96 @@ begin
   Result := EnsureInstancedShader;
 end;
 
+function GpuInstancerHasCoreInstancing: Boolean;
+begin
+  Result := EnsureGLContext and gGL.HasInstancingProcs;
+end;
+
 function GpuStreamVboIsAvailable: Boolean;
 begin
   Result := EnsureGLContext and gGL.HasVBO;
+end;
+
+function GpuInstancerCurrentContextId: PtrUInt;
+begin
+  Result := 0;
+  if not EnsureOpenGLModule then Exit;
+  if Assigned(gGL.wglGetCurrentContext) then
+    Result := PtrUInt(gGL.wglGetCurrentContext());
+end;
+
+function GpuInstancerBuildCustomProgram(const InstVertSrc, OrigFragSrc: AnsiString;
+  out ViewLoc, ProjLoc: Integer): Cardinal;
+var
+  VS, FS, Prog: Cardinal;
+  LinkStatus: Integer;
+begin
+  Result := 0;
+  ViewLoc := -1;
+  ProjLoc := -1;
+  if (InstVertSrc = '') or (OrigFragSrc = '') then Exit;
+  if (not EnsureGLContext) or (not gGL.HasInstancingProcs) then Exit;
+
+  VS := CompileSingleShader(GI_GL_VERTEX_SHADER, InstVertSrc);
+  if VS = 0 then Exit;
+  FS := CompileSingleShader(GI_GL_FRAGMENT_SHADER, OrigFragSrc);
+  if FS = 0 then
+  begin
+    gGL.glDeleteShader(VS);
+    Exit;
+  end;
+  Prog := gGL.glCreateProgram();
+  if Prog = 0 then
+  begin
+    gGL.glDeleteShader(VS);
+    gGL.glDeleteShader(FS);
+    Exit;
+  end;
+
+  gGL.glAttachShader(Prog, VS);
+  gGL.glAttachShader(Prog, FS);
+  { Bind ONLY per-instance matrix columns on generic attribs 4..7 so legacy built-ins
+    gl_Vertex(0), gl_Normal(2), gl_Color(3), gl_MultiTexCoord0(8) work unchanged }
+  gGL.glBindAttribLocation(Prog, ATTR_LOC_INST_COL0, 'aInstCol0');
+  gGL.glBindAttribLocation(Prog, ATTR_LOC_INST_COL1, 'aInstCol1');
+  gGL.glBindAttribLocation(Prog, ATTR_LOC_INST_COL2, 'aInstCol2');
+  gGL.glBindAttribLocation(Prog, ATTR_LOC_INST_COL3, 'aInstCol3');
+  gGL.glLinkProgram(Prog);
+
+  gGL.glDeleteShader(VS);
+  gGL.glDeleteShader(FS);
+
+  LinkStatus := 0;
+  gGL.glGetProgramiv(Prog, GI_GL_LINK_STATUS, @LinkStatus);
+  if LinkStatus = GI_GL_FALSE then
+  begin
+    gGL.glDeleteProgram(Prog);
+    Exit;
+  end;
+
+  ViewLoc := gGL.glGetUniformLocation(Prog, 'uInstViewMatrix');
+  ProjLoc := gGL.glGetUniformLocation(Prog, 'uInstProjMatrix');
+  if (ViewLoc < 0) and (ProjLoc < 0) then
+  begin
+    gGL.glDeleteProgram(Prog);
+    Exit;
+  end;
+  Result := Prog;
+end;
+
+procedure GpuInstancerDeleteProgram(Prog: Cardinal);
+begin
+  if Prog = 0 then Exit;
+  if EnsureGLContext and Assigned(gGL.glDeleteProgram) then
+    gGL.glDeleteProgram(Prog);
+end;
+
+function GpuInstancerGetUniformLocation(Prog: Cardinal; const Name: PAnsiChar): Integer;
+begin
+  Result := -1;
+  if (Prog = 0) or (Name = nil) or (Name^ = #0) then Exit;
+  if EnsureGLContext and Assigned(gGL.glGetUniformLocation) then
+    Result := gGL.glGetUniformLocation(Prog, Name);
 end;
 
 procedure GpuInstancerBeginFrame;
@@ -1870,6 +2318,12 @@ begin
 end;
 
 function GpuInstancerHasCachedMesh(MeshPtr: Pointer; GroupIdx, FrameIdx: Integer): Boolean;
+begin
+  Result := GpuInstancerHasCachedMeshEx(MeshPtr, GroupIdx, FrameIdx, False);
+end;
+
+function GpuInstancerHasCachedMeshEx(MeshPtr: Pointer; GroupIdx, FrameIdx: Integer;
+  NeedColors: Boolean): Boolean;
 var
   Entry: PGpuMeshCacheEntry;
 begin
@@ -1877,7 +2331,8 @@ begin
   if (MeshPtr = nil) or (gMeshCache = nil) then Exit;
   if not EnsureGLContext then Exit;
   Entry := gMeshCache.Find(MeshPtr, GroupIdx, FrameIdx);
-  Result := (Entry <> nil) and (Entry^.VboId <> 0) and (Entry^.IboId <> 0) and (Entry^.IndexCount > 0);
+  Result := (Entry <> nil) and (Entry^.VboId <> 0) and (Entry^.IboId <> 0) and
+    (Entry^.IndexCount > 0) and ((not NeedColors) or (Entry^.ColorVboId <> 0));
 end;
 
 function GpuInstancerUploadStaticMesh(MeshPtr: Pointer; GroupIdx, FrameIdx: Integer;
@@ -2080,6 +2535,222 @@ begin
   Result := True;
 end;
 
+function GpuInstancerBuildInterleavedVerticesColored(
+  Positions: PAffineVectorArray; PosCount: Integer;
+  Normals: PAffineVectorArray; NormCount: Integer;
+  TexCoords: PAffineVectorArray; TexCount: Integer;
+  Colors: PVectorArray; ColorCount: Integer;
+  VertexIndices: PIntegerVector; NormalIndices: PIntegerVector; TexIndices: PIntegerVector;
+  IdxCount: Integer; PerIndexTexCoords: Boolean;
+  out OutVertices: TGpuVertexDynArray; out OutColors: TVectorDynArray;
+  out OutIndices: TCardinalDynArray): Boolean;
+type
+  TSeamNode = record
+    VertOutIdx: Integer;
+    NextNode: Integer;
+  end;
+var
+  I, VIdx, NIdx, TIdx, OutVertCount, OutVertCap, ChainIdx, NodeCount, NodeCap: Integer;
+  BaseHead: array of Integer;
+  Nodes: array of TSeamNode;
+  CurVert: TGpuVertex;
+  CurCol: TVector;
+  Matched, HasCol: Boolean;
+  Existing: PGpuVertex;
+  ExistingCol: PVector;
+begin
+  Result := False;
+  OutVertices := nil;
+  OutColors := nil;
+  OutIndices := nil;
+  if (Positions = nil) or (PosCount <= 0) or (VertexIndices = nil) or (IdxCount <= 0) then Exit;
+
+  HasCol := (Colors <> nil) and (ColorCount > 0);
+  if not HasCol then
+  begin
+    Result := GpuInstancerBuildInterleavedVertices(
+      Positions, PosCount, Normals, NormCount, TexCoords, TexCount,
+      VertexIndices, NormalIndices, TexIndices, IdxCount, PerIndexTexCoords,
+      OutVertices, OutIndices);
+    Exit;
+  end;
+
+  { Fast path: per-vertex normals, UVs, and colors with identical indexing }
+  if (not PerIndexTexCoords) and
+     ((NormalIndices = nil) or (NormalIndices = VertexIndices)) and
+     ((TexIndices = nil) or (TexIndices = VertexIndices)) then
+  begin
+    SetLength(OutVertices, PosCount);
+    SetLength(OutColors, PosCount);
+    for I := 0 to PosCount - 1 do
+    begin
+      OutVertices[I].Pos := Positions^[I];
+      if (Normals <> nil) and (I < NormCount) then
+        OutVertices[I].Norm := Normals^[I]
+      else
+      begin
+        OutVertices[I].Norm[0] := 0.0;
+        OutVertices[I].Norm[1] := 1.0;
+        OutVertices[I].Norm[2] := 0.0;
+      end;
+      if (TexCoords <> nil) and (I < TexCount) then
+      begin
+        OutVertices[I].UV.S := TexCoords^[I][0];
+        OutVertices[I].UV.T := TexCoords^[I][1];
+      end
+      else
+      begin
+        OutVertices[I].UV.S := 0.0;
+        OutVertices[I].UV.T := 0.0;
+      end;
+      if I < ColorCount then
+        OutColors[I] := Colors^[I]
+      else
+      begin
+        OutColors[I][0] := 1.0; OutColors[I][1] := 1.0;
+        OutColors[I][2] := 1.0; OutColors[I][3] := 1.0;
+      end;
+    end;
+    SetLength(OutIndices, IdxCount);
+    for I := 0 to IdxCount - 1 do
+    begin
+      VIdx := VertexIndices^[I];
+      if (VIdx < 0) or (VIdx >= PosCount) then
+      begin
+        OutVertices := nil;
+        OutColors := nil;
+        OutIndices := nil;
+        Exit;
+      end;
+      OutIndices[I] := Cardinal(VIdx);
+    end;
+    Result := True;
+    Exit;
+  end;
+
+  { General seam-splitting path preserving per-vertex Colors alongside (Pos, Norm, UV) }
+  SetLength(BaseHead, PosCount);
+  for I := 0 to PosCount - 1 do
+    BaseHead[I] := -1;
+
+  OutVertCap := PosCount + (PosCount shr 2) + 16;
+  SetLength(OutVertices, OutVertCap);
+  SetLength(OutColors, OutVertCap);
+  OutVertCount := 0;
+
+  NodeCap := OutVertCap;
+  SetLength(Nodes, NodeCap);
+  NodeCount := 0;
+
+  SetLength(OutIndices, IdxCount);
+
+  for I := 0 to IdxCount - 1 do
+  begin
+    VIdx := VertexIndices^[I];
+    if (VIdx < 0) or (VIdx >= PosCount) then
+    begin
+      OutVertices := nil;
+      OutColors := nil;
+      OutIndices := nil;
+      Exit;
+    end;
+
+    CurVert.Pos := Positions^[VIdx];
+    if VIdx < ColorCount then
+      CurCol := Colors^[VIdx]
+    else
+    begin
+      CurCol[0] := 1.0; CurCol[1] := 1.0; CurCol[2] := 1.0; CurCol[3] := 1.0;
+    end;
+
+    if Normals <> nil then
+    begin
+      if NormalIndices <> nil then NIdx := NormalIndices^[I]
+      else NIdx := VIdx;
+      if (NIdx >= 0) and (NIdx < NormCount) then
+        CurVert.Norm := Normals^[NIdx]
+      else
+      begin
+        CurVert.Norm[0] := 0.0; CurVert.Norm[1] := 1.0; CurVert.Norm[2] := 0.0;
+      end;
+    end
+    else
+    begin
+      CurVert.Norm[0] := 0.0; CurVert.Norm[1] := 1.0; CurVert.Norm[2] := 0.0;
+    end;
+
+    if TexCoords <> nil then
+    begin
+      if PerIndexTexCoords then TIdx := I
+      else if TexIndices <> nil then TIdx := TexIndices^[I]
+      else TIdx := VIdx;
+      if (TIdx >= 0) and (TIdx < TexCount) then
+      begin
+        CurVert.UV.S := TexCoords^[TIdx][0];
+        CurVert.UV.T := TexCoords^[TIdx][1];
+      end
+      else
+      begin
+        CurVert.UV.S := 0.0; CurVert.UV.T := 0.0;
+      end;
+    end
+    else
+    begin
+      CurVert.UV.S := 0.0; CurVert.UV.T := 0.0;
+    end;
+
+    Matched := False;
+    ChainIdx := BaseHead[VIdx];
+    while ChainIdx >= 0 do
+    begin
+      Existing := @OutVertices[Nodes[ChainIdx].VertOutIdx];
+      ExistingCol := @OutColors[Nodes[ChainIdx].VertOutIdx];
+      if (Existing^.UV.S = CurVert.UV.S) and
+         (Existing^.UV.T = CurVert.UV.T) and
+         (Existing^.Norm[0] = CurVert.Norm[0]) and
+         (Existing^.Norm[1] = CurVert.Norm[1]) and
+         (Existing^.Norm[2] = CurVert.Norm[2]) and
+         (ExistingCol^[0] = CurCol[0]) and
+         (ExistingCol^[1] = CurCol[1]) and
+         (ExistingCol^[2] = CurCol[2]) and
+         (ExistingCol^[3] = CurCol[3]) then
+      begin
+        OutIndices[I] := Cardinal(Nodes[ChainIdx].VertOutIdx);
+        Matched := True;
+        Break;
+      end;
+      ChainIdx := Nodes[ChainIdx].NextNode;
+    end;
+
+    if not Matched then
+    begin
+      if OutVertCount >= OutVertCap then
+      begin
+        OutVertCap := OutVertCap + (OutVertCap shr 1) + 64;
+        SetLength(OutVertices, OutVertCap);
+        SetLength(OutColors, OutVertCap);
+      end;
+      if NodeCount >= NodeCap then
+      begin
+        NodeCap := NodeCap + (NodeCap shr 1) + 64;
+        SetLength(Nodes, NodeCap);
+      end;
+      OutVertices[OutVertCount] := CurVert;
+      OutColors[OutVertCount] := CurCol;
+      Nodes[NodeCount].VertOutIdx := OutVertCount;
+      Nodes[NodeCount].NextNode := BaseHead[VIdx];
+      BaseHead[VIdx] := NodeCount;
+      OutIndices[I] := Cardinal(OutVertCount);
+      Inc(OutVertCount);
+      Inc(NodeCount);
+    end;
+  end;
+
+  SetLength(OutVertices, OutVertCount);
+  SetLength(OutColors, OutVertCount);
+  Result := True;
+end;
+
 function GpuInstancerSubmitStaticMesh(
   MeshPtr: Pointer; GroupIdx, FrameIdx: Integer;
   MaterialPtr: Pointer; TextureId: Cardinal;
@@ -2107,7 +2778,10 @@ begin
   Key.TextureId := TextureId;
   Key.AlphaTestBits := SingleToBits(AlphaTest);
   if TwoSided then Key.TwoSided := 1 else Key.TwoSided := 0;
-  Key.Pad0 := 0; Key.Pad1 := 0; Key.Pad2 := 0;
+  Key.HasCustColor := 0;
+  Key.HasVertColors := 0;
+  Key.Pad2 := 0;
+  Key.CustColorR := 0; Key.CustColorG := 0; Key.CustColorB := 0; Key.CustColorA := 0;
 
   Result := gBatcher.SubmitInstance(Key, AlphaTest,
     Entry^.VboId, Entry^.IboId, Entry^.IndexCount, ModelMatrix, TeamColor);
@@ -2138,10 +2812,122 @@ begin
   Key.TextureId := TextureId;
   Key.AlphaTestBits := SingleToBits(AlphaTest);
   if TwoSided then Key.TwoSided := 1 else Key.TwoSided := 0;
-  Key.Pad0 := 0; Key.Pad1 := 0; Key.Pad2 := 0;
+  Key.HasCustColor := 0;
+  Key.HasVertColors := 0;
+  Key.Pad2 := 0;
+  Key.CustColorR := 0; Key.CustColorG := 0; Key.CustColorB := 0; Key.CustColorA := 0;
 
   Result := gBatcher.SubmitInstance(Key, AlphaTest,
     Entry^.VboId, Entry^.IboId, Entry^.IndexCount, ModelMatrix, TeamColor);
+end;
+
+function GpuInstancerSubmitStaticMeshEx(
+  MeshPtr: Pointer; GroupIdx, FrameIdx: Integer;
+  MaterialPtr: Pointer; TextureId: Cardinal;
+  AlphaTest: Single; TwoSided, HasVertColors, HasCustColor: Boolean;
+  const ModelMatrix: TMatrix; const CustColor: TVector;
+  Vertices: PGpuVertex; Colors: PVector; VertCount: Integer;
+  Indices: PCardinal; IdxCount: Integer): Boolean;
+var
+  Entry: PGpuMeshCacheEntry;
+  Key: TGpuBatchKey;
+  ColorVbo: Cardinal;
+begin
+  Result := False;
+  if not GpuInstancerHasCoreInstancing then Exit;
+  GetSingletons;
+
+  if HasVertColors and (Colors <> nil) then
+    Entry := gMeshCache.GetOrUploadColored(MeshPtr, GroupIdx, FrameIdx,
+      Vertices, Colors, VertCount, Indices, IdxCount, True)
+  else
+    Entry := gMeshCache.GetOrUpload(MeshPtr, GroupIdx, FrameIdx,
+      Vertices, VertCount, Indices, IdxCount, True);
+  if (Entry = nil) or (Entry^.VboId = 0) or (Entry^.IboId = 0) or (Entry^.IndexCount <= 0) then
+    Exit;
+  if HasVertColors then
+    ColorVbo := Entry^.ColorVboId
+  else
+    ColorVbo := 0;
+
+  Key.MeshPtr := MeshPtr;
+  Key.GroupIdx := GroupIdx;
+  Key.FrameIdx := FrameIdx;
+  Key.MaterialPtr := MaterialPtr;
+  Key.TextureId := TextureId;
+  Key.AlphaTestBits := SingleToBits(AlphaTest);
+  if TwoSided then Key.TwoSided := 1 else Key.TwoSided := 0;
+  if ColorVbo <> 0 then Key.HasVertColors := 1 else Key.HasVertColors := 0;
+  Key.Pad2 := 0;
+  if HasCustColor then
+  begin
+    Key.HasCustColor := 1;
+    Key.CustColorR := SingleToBits(CustColor[0]);
+    Key.CustColorG := SingleToBits(CustColor[1]);
+    Key.CustColorB := SingleToBits(CustColor[2]);
+    Key.CustColorA := SingleToBits(CustColor[3]);
+  end
+  else
+  begin
+    Key.HasCustColor := 0;
+    Key.CustColorR := 0; Key.CustColorG := 0; Key.CustColorB := 0; Key.CustColorA := 0;
+  end;
+
+  Result := gBatcher.SubmitInstanceEx(Key, AlphaTest,
+    Entry^.VboId, Entry^.IboId, ColorVbo, Entry^.IndexCount, ModelMatrix, CustColor);
+end;
+
+function GpuInstancerSubmitStaticMeshEx(
+  MeshPtr: Pointer; GroupIdx, FrameIdx: Integer;
+  MaterialPtr: Pointer; TextureId: Cardinal;
+  AlphaTest: Single; TwoSided, HasVertColors, HasCustColor: Boolean;
+  const ModelMatrix: TMatrix; const CustColor: TVector): Boolean;
+var
+  Entry: PGpuMeshCacheEntry;
+  Key: TGpuBatchKey;
+  ColorVbo: Cardinal;
+begin
+  Result := False;
+  if not GpuInstancerHasCoreInstancing then Exit;
+  if gMeshCache = nil then Exit;
+  GetSingletons;
+
+  Entry := gMeshCache.Find(MeshPtr, GroupIdx, FrameIdx);
+  if (Entry = nil) or (Entry^.VboId = 0) or (Entry^.IboId = 0) or (Entry^.IndexCount <= 0) then
+    Exit;
+  if HasVertColors then
+  begin
+    if Entry^.ColorVboId = 0 then Exit;
+    ColorVbo := Entry^.ColorVboId;
+  end
+  else
+    ColorVbo := 0;
+
+  Key.MeshPtr := MeshPtr;
+  Key.GroupIdx := GroupIdx;
+  Key.FrameIdx := FrameIdx;
+  Key.MaterialPtr := MaterialPtr;
+  Key.TextureId := TextureId;
+  Key.AlphaTestBits := SingleToBits(AlphaTest);
+  if TwoSided then Key.TwoSided := 1 else Key.TwoSided := 0;
+  if ColorVbo <> 0 then Key.HasVertColors := 1 else Key.HasVertColors := 0;
+  Key.Pad2 := 0;
+  if HasCustColor then
+  begin
+    Key.HasCustColor := 1;
+    Key.CustColorR := SingleToBits(CustColor[0]);
+    Key.CustColorG := SingleToBits(CustColor[1]);
+    Key.CustColorB := SingleToBits(CustColor[2]);
+    Key.CustColorA := SingleToBits(CustColor[3]);
+  end
+  else
+  begin
+    Key.HasCustColor := 0;
+    Key.CustColorR := 0; Key.CustColorG := 0; Key.CustColorB := 0; Key.CustColorA := 0;
+  end;
+
+  Result := gBatcher.SubmitInstanceEx(Key, AlphaTest,
+    Entry^.VboId, Entry^.IboId, ColorVbo, Entry^.IndexCount, ModelMatrix, CustColor);
 end;
 
 procedure GpuInstancerFlushBatches;
@@ -2153,6 +2939,18 @@ procedure GpuInstancerFlushBatches(IgnoreMaterials: Boolean);
 begin
   if gBatcher <> nil then
     gBatcher.FlushGL(IgnoreMaterials);
+end;
+
+function GpuInstancerFlushWithCustomProgram(
+  InstProgram: Cardinal; ViewLoc, ProjLoc: Integer;
+  IgnoreMaterials: Boolean;
+  VertexColorLoc: Integer; CustColorLoc: Integer): Boolean;
+begin
+  if gBatcher <> nil then
+    Result := gBatcher.FlushGLWithCustomProgram(
+      InstProgram, ViewLoc, ProjLoc, IgnoreMaterials, VertexColorLoc, CustColorLoc)
+  else
+    Result := False;
 end;
 
 procedure GpuInstancerGetStats(out Batches, Instances, DrawCallsSaved: Integer);
@@ -2295,9 +3093,11 @@ var
   Idxs: array[0..5] of Cardinal;
   Entry1, Entry2, Entry3: PGpuMeshCacheEntry;
   RawPos, RawNorm: array[0..3] of TAffineVector;
+  RawCol: array[0..3] of TVector;
   RawUV: array[0..5] of TAffineVector;
   RawIdx: array[0..5] of Integer;
   BuiltVerts: TGpuVertexDynArray;
+  BuiltCols: TVectorDynArray;
   BuiltIdxs: TCardinalDynArray;
   Key: TGpuBatchKey;
   Mat: TMatrix;
@@ -2398,7 +3198,8 @@ begin
       Key.TextureId := Cardinal(10 + ExpectedMeshIdx);
       Key.AlphaTestBits := SingleToBits(0.5);
       Key.TwoSided := Byte(ExpectedMeshIdx and 1);
-      Key.Pad0 := 0; Key.Pad1 := 0; Key.Pad2 := 0;
+      Key.HasCustColor := 0; Key.HasVertColors := 0; Key.Pad2 := 0;
+      Key.CustColorR := 0; Key.CustColorG := 0; Key.CustColorB := 0; Key.CustColorA := 0;
 
       Mat[3, 0] := I * 1.0;
       Mat[3, 1] := ExpectedMeshIdx * 1.0;
@@ -2435,7 +3236,65 @@ begin
     Batcher.Free;
   end;
 
-  { 5. Verify graceful no-GL-context fallback (when invoked offline without a GL context) }
+  { 5. Verify per-vertex color seam splitting & per-nation custColor batch grouping }
+  for I := 0 to 3 do
+  begin
+    RawCol[I][0] := 0.25 * (I + 1);
+    RawCol[I][1] := 0.5;
+    RawCol[I][2] := 0.1 * I;
+    RawCol[I][3] := 1.0;
+  end;
+  if not GpuInstancerBuildInterleavedVerticesColored(
+    @RawPos[0], 4, @RawNorm[0], 4, @RawUV[0], 6, @RawCol[0], 4,
+    @RawIdx[0], nil, nil, 6, True, BuiltVerts, BuiltCols, BuiltIdxs) then
+    Exit;
+  if (Length(BuiltVerts) <> 5) or (Length(BuiltCols) <> 5) or (Length(BuiltIdxs) <> 6) then
+    Exit;
+  if Abs(BuiltCols[BuiltIdxs[2]][0] - 0.75) > 1e-5 then Exit;
+  if Abs(BuiltCols[BuiltIdxs[4]][0] - 0.75) > 1e-5 then Exit;
+
+  Batcher := TGpuInstanceBatcher.Create;
+  try
+    Batcher.BeginFrame;
+    FillChar(Mat, SizeOf(Mat), 0);
+    Mat[0, 0] := 1.0; Mat[1, 1] := 1.0; Mat[2, 2] := 1.0; Mat[3, 3] := 1.0;
+    for I := 0 to 19 do
+    begin
+      Key.MeshPtr := Pointer(PtrUInt($90000));
+      Key.GroupIdx := 0;
+      Key.FrameIdx := 0;
+      Key.MaterialPtr := Pointer(PtrUInt($A0000));
+      Key.TextureId := 77;
+      Key.AlphaTestBits := 0;
+      Key.TwoSided := 0;
+      Key.HasVertColors := 0;
+      Key.HasCustColor := 1;
+      Key.Pad2 := 0;
+      if (I and 1) = 0 then
+      begin
+        Col[0] := 1.0; Col[1] := 0.0; Col[2] := 0.0; Col[3] := 1.0;
+      end
+      else
+      begin
+        Col[0] := 0.0; Col[1] := 0.0; Col[2] := 1.0; Col[3] := 1.0;
+      end;
+      Key.CustColorR := SingleToBits(Col[0]);
+      Key.CustColorG := SingleToBits(Col[1]);
+      Key.CustColorB := SingleToBits(Col[2]);
+      Key.CustColorA := SingleToBits(Col[3]);
+      if not Batcher.SubmitInstanceEx(Key, 0.0, 501, 502, 0, 6, Mat, Col) then
+        Exit;
+    end;
+    { 20 interleaved Red/Blue buildings must group into exactly 2 batches of 10 each }
+    if (Batcher.PendingBatchCount <> 2) or (Batcher.PendingInstanceCount <> 20) then Exit;
+    if (Batcher.GetBatch(0)^.InstanceCount <> 10) or
+       (Batcher.GetBatch(1)^.InstanceCount <> 10) then Exit;
+    Batcher.EndFrame;
+  finally
+    Batcher.Free;
+  end;
+
+  { 6. Verify graceful no-GL-context fallback (when invoked offline without a GL context) }
   if (not Assigned(gGL.wglGetCurrentContext)) or (gGL.wglGetCurrentContext() = 0) then
   begin
     if GpuStreamDrawPooledArrays(3, @RawPos[0], @RawNorm[0], @RawUV[0], nil, False, False) then

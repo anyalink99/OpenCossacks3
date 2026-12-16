@@ -863,11 +863,13 @@ procedure HandleReplayProgressForProject(Proj: TXProject; Sender: TObject);
 const
   cSeekStepSec = 0.033333333;
   cSeekBudgetMs = 50;
+  cMaxSeekStepsPerFrame = 60;
 var
   RM: TXRecordManager;
   StartTick: DWORD;
   StepTimes: TProgressTimes;
-  TotalSec: Double;
+  TotalSec, OldDeltaTime: Double;
+  Steps: Integer;
   S: PPortSettings;
   NowQpc, TargetTicks, RemainMs: Int64;
 begin
@@ -879,39 +881,65 @@ begin
     if RM.FReplaySeeking then
     begin
       Proj.SetProgressPauseMode(False);
+      OldDeltaTime := Proj.FDeltaTime;
       StartTick := Windows.GetTickCount;
       TotalSec := RM.GetReplayTotalTime;
-      while RM.FReplaySeeking and (RM.FRecordedTime < RM.FReplaySeekTarget) do
-      begin
-        if DWORD(Windows.GetTickCount - StartTick) >= cSeekBudgetMs then
-          Break;
-        if (RM.FRecordPackagesCursor >= RM.FRecordPackages.Count) and
-           (RM.FRecordedTime >= TotalSec) then
+      Steps := 0;
+      try
+        while RM.FReplaySeeking and (RM.FRecordedTime < RM.FReplaySeekTarget) do
         begin
-          RM.FReplaySeeking := False;
-          Break;
+          if (Steps >= cMaxSeekStepsPerFrame) or
+             (DWORD(Windows.GetTickCount - StartTick) >= cSeekBudgetMs) then
+            Break;
+          if (RM.FRecordPackagesCursor >= RM.FRecordPackages.Count) and
+             (RM.FRecordedTime >= TotalSec) then
+          begin
+            RM.FReplaySeeking := False;
+            Break;
+          end;
+          try
+            Proj.FDeltaTime := cSeekStepSec;
+            Proj.Time := Proj.Time + cSeekStepSec;
+            RM.BeginFrame;
+            StepTimes.DeltaTime := cSeekStepSec;
+            StepTimes.NewTime := Proj.Time;
+            if (Proj.FMap <> nil) and (Proj.FMap.FTriggerManager <> nil) then
+              Proj.FMap.FTriggerManager.DoProgress(StepTimes);
+            if (Proj.FMap <> nil) and (Proj.FMap.FScenario <> nil) then
+              Proj.FMap.FScenario.DoProgress(StepTimes);
+            if Proj.FPlayers <> nil then
+              Proj.FPlayers.DoProgress(StepTimes);
+            if (Proj.FProjectMode = pmRun) and (Proj.FGameManager <> nil) then
+              Proj.FGameManager.DoProgress(Sender, cSeekStepSec, Proj.Time);
+            if (Proj.FMap <> nil) and (Proj.FMap.FWorld <> nil) then
+              Proj.FMap.FWorld.FlushCompletedPaths;
+            RM.EndFrame;
+            Inc(Steps);
+          except
+            on E: Exception do
+            begin
+              eLog('OnException: HandleReplayProgressForProject seek: %s: %s', [E.ClassName, E.Message]);
+              Proj.UnlockUpdating;
+              RM.FReplaySeeking := False;
+              Break;
+            end;
+          end;
         end;
-        Proj.FDeltaTime := cSeekStepSec;
-        Proj.Time := Proj.Time + cSeekStepSec;
-        RM.BeginFrame;
-        StepTimes.DeltaTime := cSeekStepSec;
-        StepTimes.NewTime := Proj.Time;
-        if Proj.FPlayers <> nil then
-          Proj.FPlayers.DoProgress(StepTimes);
-        if (Proj.FProjectMode = pmRun) and (Proj.FGameManager <> nil) then
-          Proj.FGameManager.DoProgress(Sender, cSeekStepSec, Proj.Time);
-        RM.EndFrame;
+      finally
+        Proj.FDeltaTime := OldDeltaTime;
       end;
       if (not RM.FReplaySeeking) or (RM.FRecordedTime >= RM.FReplaySeekTarget) then
       begin
         RM.FReplaySeeking := False;
+        if (Proj.FMap <> nil) and (Proj.FMap.FWorld <> nil) then
+          Proj.FMap.FWorld.FlushCompletedPaths;
         if GetPortSettings^.ReplayAutoSnapshots and
            (RM.FReplaySnapshotIntervalSec >= 10.0) and
            (Abs(RM.FRecordedTime - RM.FReplayLastSnapTime) >= RM.FReplaySnapshotIntervalSec) then
           RM.CaptureReplaySnapshotNow(False);
         Proj.SetProgressPauseMode(RM.FReplayPaused);
         GetReplayLiveOverlay.ShowToast(
-          'SEEK ' + FormatOverlayTimeMMSS(RM.FRecordedTime), 1.5);
+          'Перемотка ' + FormatOverlayTimeMMSS(RM.FRecordedTime), 1.5);
       end;
     end
     else if RM.FReplayPaused then
@@ -1746,7 +1774,7 @@ begin
     Stream.Write(FMap.FMapId, (SizeOf(FMap.FMapId) - 1));
     FPlayers.ExecuteBeforeSave;
     SaveStrStream(Stream, 'GameMapSnapShotBegin');
-    if FMapSnapshot.Empty {$IFDEF FPC}{$IFNDEF LINUX}or FastDyn{$ENDIF}{$ENDIF} then
+    if FMapSnapshot.Empty {$IFDEF FPC}{$IFNDEF LINUX}or FastDyn or ((FRecordManager <> nil) and FRecordManager.FReplaySkipPackagesSave){$ENDIF}{$ENDIF} then
     begin
       Index := 0;
       Stream.Write(Index, SizeOf(Index));
@@ -1782,7 +1810,18 @@ begin
       FillStreamZeroBytes(Stream, 80);
       DMScript.SaveToBinStream(Stream);
       Resources.SaveToBinStream(Stream);
-    end;
+    end
+    {$IFDEF FPC}{$IFNDEF LINUX}
+    else
+    begin
+      { Fast dynamic replay snapshot: skip multi-MB static Resources/Terrain/Decals,
+        but ALWAYS serialize DMScript so all global script state (AI, timers,
+        diplomacy, dynamic arrays, object tables) restores bit-exact on seek. }
+      SaveStrStream(Stream, 'FastDynScriptBegin');
+      DMScript.SaveToBinStream(Stream);
+      SaveStrStream(Stream, 'FastDynScriptEnd');
+    end
+    {$ENDIF}{$ENDIF};
     FMap.SaveToBinStream(Stream);
     {$IFDEF FPC}{$IFNDEF LINUX}
     if not FastDyn then
@@ -1805,8 +1844,43 @@ begin
     end;
     TXWallConstructor(WallConstructor).SaveToBinStream(Stream);
     DMScript.CallProcFinalSerial(Stream);
+    {$IFDEF FPC}{$IFNDEF LINUX}
+    if (FRecordManager <> nil) and (FRecordManager.FReplaySkipPackagesSave or FastDyn) then
+    begin
+      { Save exact SpacePartition unique-ID table state (FUniqueObjects.Count,
+        FUniqNullIndex, FUseUniqNullIndex, FUniqIdCounter) and DateTimeManager
+        state so CreateObject UIDs and replay time steps are 100% bit-exact. }
+      SaveStrStream(Stream, 'ReplaySnapMetaBegin');
+      Index := GetSpacePartition.FUniqueObjects.Count;
+      Stream.Write(Index, SizeOf(Index));
+      Index := GetSpacePartition.FUniqNullIndex;
+      Stream.Write(Index, SizeOf(Index));
+      Stream.Write(GetSpacePartition.FUseUniqNullIndex, SizeOf(GetSpacePartition.FUseUniqNullIndex));
+      Index := GetSpacePartition.FUniqIdCounter;
+      Stream.Write(Index, SizeOf(Index));
+      if GetDateTimeManager <> nil then
+      begin
+        Count := 1;
+        Stream.Write(Count, SizeOf(Count));
+        Stream.Write(GetDateTimeManager.FDateTime, SizeOf(GetDateTimeManager.FDateTime));
+        Stream.Write(GetDateTimeManager.FElapsed, SizeOf(GetDateTimeManager.FElapsed));
+        Stream.Write(GetDateTimeManager.FSpeedFactor, SizeOf(GetDateTimeManager.FSpeedFactor));
+        Stream.Write(GetDateTimeManager.FNormalSpeedFactor, SizeOf(GetDateTimeManager.FNormalSpeedFactor));
+        Stream.Write(GetDateTimeManager.FEnabled, SizeOf(GetDateTimeManager.FEnabled));
+      end
+      else
+      begin
+        Count := 0;
+        Stream.Write(Count, SizeOf(Count));
+      end;
+      SaveStrStream(Stream, 'ReplaySnapMetaEnd');
+    end;
+    {$ENDIF}{$ENDIF}
     SaveStrStream(Stream, 'GameMapEnd');
-    TLog('Map saved');
+    {$IFDEF FPC}{$IFNDEF LINUX}
+    if not FastDyn then
+    {$ENDIF}{$ENDIF}
+      TLog('Map saved');
   end;
 end;
 { @end $712448 }
@@ -2470,10 +2544,24 @@ var
   Samples: TOSWSoundSamples;
   Times: TProgressTimes;
   NewContext: TOSWContext;
+  {$IFDEF FPC}{$IFNDEF LINUX}
+  RestoringReplaySnap: Boolean;
+  HasSnapMeta: Boolean;
+  SnapUniqCount, SnapUniqNullIdx, SnapUniqCounter, HasDtm: Integer;
+  SnapUseUniqNull: Boolean;
+  {$ENDIF}{$ENDIF}
 begin
   Result := False;
   FLoadMapNeeded := False;
   FPendingMapFile := '';
+  {$IFDEF FPC}{$IFNDEF LINUX}
+  RestoringReplaySnap := (FRecordManager <> nil) and FRecordManager.FReplayRestoringSnapshot;
+  HasSnapMeta := False;
+  SnapUniqCount := 0;
+  SnapUniqNullIdx := 0;
+  SnapUniqCounter := 0;
+  SnapUseUniqNull := False;
+  {$ENDIF}{$ENDIF}
   if Stream <> nil then
   begin
     WaitForPathDataThread;
@@ -2556,6 +2644,10 @@ begin
       end;
       if not SeekToEndOfStrStream(Stream, 'GameMapBegin') then Exit;
       Stream.Read(SavedTime, SizeOf(SavedTime));
+      {$IFDEF FPC}{$IFNDEF LINUX}
+      if RestoringReplaySnap then
+        Time := SavedTime;
+      {$ENDIF}{$ENDIF}
       FGameManager.Player := nil;
       FGameManager.Reset;
       FEditManager.Reset;
@@ -2605,7 +2697,34 @@ begin
           DMScript.LoadFromBinStream(Stream);
           Resources.LoadFromBinStream(Stream);
         end;
-      end;
+      end
+      {$IFDEF FPC}{$IFNDEF LINUX}
+      else if RestoringReplaySnap then
+      begin
+        { Replay snapshot restore with PreserveTerrain=True:
+          ALWAYS restore DMScript for both FastDyn=True ('FastDynScriptBegin')
+          and FastDyn=False (initial t=0 full snapshot), while skipping static Resources. }
+        if IsStrStream(Stream, 'FastDynScriptBegin', True) then
+        begin
+          DMScript.LoadFromBinStream(Stream);
+          SeekToEndOfStrStream(Stream, 'FastDynScriptEnd');
+        end
+        else if not IsStrStream(Stream, 'TerrainMapBegin', False) then
+        begin
+          Stream.Read(Count, SizeOf(Count));
+          for Index := 0 to Count - 1 do Name := LoadStrStream(Stream);
+          Name := LoadStrStream(Stream); { FProjectName }
+          Name := LoadStrStream(Stream); { FProjectFileName }
+          FMapScriptName := LoadStrStream(Stream);
+          FMapScriptState := LoadStrStream(Stream);
+          Stream.Read(SourceFormat, SizeOf(SourceFormat));
+          Stream.Seek(Int64(76), soCurrent);
+          if SourceFormat = 0 then
+            DMScript.LoadFromBinStream(Stream);
+          SourceFormat := 0;
+        end;
+      end
+      {$ENDIF}{$ENDIF};
       if SourceFormat > 0 then
       begin
         FRegenerateMapNeeded := True;
@@ -2620,7 +2739,7 @@ begin
           GetEnvironment.LoadFromBinStream(Stream);
           SeekToEndOfStrStream(Stream, 'EnvironmentEnd');
         end
-        else if not (PreserveTerrain and (FRecordManager <> nil) and FRecordManager.FReplayFastDynamicSnapshot) then
+        else if not (PreserveTerrain and ((FRecordManager <> nil) and (FRecordManager.FReplayFastDynamicSnapshot or RestoringReplaySnap))) then
         begin
           if SeekToEndOfStrStream(Stream, 'EnvironmentBegin') then GetEnvironment.LoadFromBinStream(Stream);
           SeekToEndOfStrStream(Stream, 'EnvironmentEnd');
@@ -2650,6 +2769,39 @@ begin
         FMap.FScenario.FEnabled := ScenarioEnabled;
         FMap.FScenario.DoScanObjects;
         DMScript.CallProcFinalUnserial(Stream);
+        {$IFDEF FPC}{$IFNDEF LINUX}
+        if IsStrStream(Stream, 'ReplaySnapMetaBegin', True) then
+        begin
+          Stream.Read(SnapUniqCount, SizeOf(SnapUniqCount));
+          Stream.Read(SnapUniqNullIdx, SizeOf(SnapUniqNullIdx));
+          Stream.Read(SnapUseUniqNull, SizeOf(SnapUseUniqNull));
+          Stream.Read(SnapUniqCounter, SizeOf(SnapUniqCounter));
+          Stream.Read(HasDtm, SizeOf(HasDtm));
+          if (HasDtm <> 0) and (GetDateTimeManager <> nil) then
+          begin
+            Stream.Read(GetDateTimeManager.FDateTime, SizeOf(GetDateTimeManager.FDateTime));
+            Stream.Read(GetDateTimeManager.FElapsed, SizeOf(GetDateTimeManager.FElapsed));
+            Stream.Read(GetDateTimeManager.FSpeedFactor, SizeOf(GetDateTimeManager.FSpeedFactor));
+            Stream.Read(GetDateTimeManager.FNormalSpeedFactor, SizeOf(GetDateTimeManager.FNormalSpeedFactor));
+            Stream.Read(GetDateTimeManager.FEnabled, SizeOf(GetDateTimeManager.FEnabled));
+          end;
+          SeekToEndOfStrStream(Stream, 'ReplaySnapMetaEnd');
+          HasSnapMeta := True;
+          while GetSpacePartition.FUniqueObjects.Count < SnapUniqCount do
+            GetSpacePartition.FUniqueObjects.Push(nil);
+          GetSpacePartition.FUseUniqNullIndex := SnapUseUniqNull;
+          GetSpacePartition.FUniqNullIndex := SnapUniqNullIdx;
+          GetSpacePartition.FUniqIdCounter := SnapUniqCounter;
+        end
+        else if RestoringReplaySnap then
+        begin
+          GetSpacePartition.FUniqNullIndex := 0;
+          if GetSpacePartition.FUseUniqNullIndex then
+            for Index := GetSpacePartition.FUniqueObjects.Count - 1 downto 1 do
+              if GetSpacePartition.FUniqueObjects.List^[Index] = nil then
+                GetSpacePartition.FUniqNullIndex := Index;
+        end;
+        {$ENDIF}{$ENDIF}
       end;
       FMap.FWorld.FTrackPriorityChanges := True;
       FMap.FWorld.RecalcAllQuadTrees;
@@ -2738,6 +2890,19 @@ begin
         RenderTree.Scene.EndUpdate;
         RenderTree.Scene.EndLock;
       end;
+      {$IFDEF FPC}{$IFNDEF LINUX}
+      if RestoringReplaySnap and HasSnapMeta then
+      begin
+        GetSpacePartition.FUseUniqNullIndex := SnapUseUniqNull;
+        if (SnapUniqNullIdx > 0) and (SnapUniqNullIdx < GetSpacePartition.FUniqueObjects.Count) and
+           (GetSpacePartition.FUniqueObjects.Get(SnapUniqNullIdx) = nil) then
+          GetSpacePartition.FUniqNullIndex := SnapUniqNullIdx
+        else if SnapUniqNullIdx = 0 then
+          GetSpacePartition.FUniqNullIndex := 0;
+        if GetSpacePartition.FUniqIdCounter <> SnapUniqCounter then
+          GetSpacePartition.FUniqIdCounter := SnapUniqCounter;
+      end;
+      {$ENDIF}{$ENDIF}
       if not PreserveTerrain and Assigned(GetScene.CurrentBuffer) and GL_ARB_multitexture then
       begin
         try
@@ -2825,15 +2990,29 @@ begin
     if not Assigned(GetScene.CurrentBuffer) then RenderTree.FMiniMap.RenderToMiniMap
     else
     begin
-      FViewer.Invalidate;
-      ProcessMessages;
+      {$IFDEF FPC}{$IFNDEF LINUX}
+      if not RestoringReplaySnap then
+      begin
+      {$ENDIF}{$ENDIF}
+        FViewer.Invalidate;
+        ProcessMessages;
+      {$IFDEF FPC}{$IFNDEF LINUX}
+      end;
+      {$ENDIF}{$ENDIF}
       Times.DeltaTime := XMath.Epsilon;
       Times.NewTime := Time;
       TXEnvironment(RenderTree.Environment).DoProgress(Times);
       RenderTree.FMiniMap.Changed := False;
       RenderTree.FMiniMap.DoProgress(Times);
-      FViewer.Invalidate;
-      ProcessMessages;
+      {$IFDEF FPC}{$IFNDEF LINUX}
+      if not RestoringReplaySnap then
+      begin
+      {$ENDIF}{$ENDIF}
+        FViewer.Invalidate;
+        ProcessMessages;
+      {$IFDEF FPC}{$IFNDEF LINUX}
+      end;
+      {$ENDIF}{$ENDIF}
       ProgressPaused := FRenderer.Tree.FProgressPaused;
       RenderTree.FProgressPaused := False;
       TOSWBaseSceneObject(RenderTree).DoProgress(Times);

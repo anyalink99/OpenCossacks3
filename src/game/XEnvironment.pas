@@ -115,7 +115,7 @@ type
 
 implementation
 
-uses SysUtils, OSWSerializer, OSWOpenGL, XMisc, OSWXOpenGL, XCamera, OSWApplicationFileIO;
+uses SysUtils, OSWSerializer, OSWOpenGL, XMisc, OSWXOpenGL, XCamera, OSWApplicationFileIO{$IFDEF FPC}{$IFNDEF LINUX}, XPortSettings{$ENDIF}{$ENDIF};
 
 { @routine $59D064 TXEnvironment_SetLightPatterns }
 procedure TXEnvironment.SetLightPatterns(Value: TXLightPatterns);
@@ -198,6 +198,10 @@ var
   Light: TOSWLightSource;
   MaximumDistance, CameraBlend, Blend: Single;
   SavedFogStart, ScaledFogStart, SavedFogEnd, ScaledFogEnd, Density, ScaledDensity: Single;
+{$IFDEF FPC}{$IFNDEF LINUX}
+  PortSettings: PPortSettings;
+  FarDist, ExtFogStart, ExtFogEnd, OrigFogEnd, FogScale, CurDensity, MaxDensity: Single;
+{$ENDIF}{$ENDIF}
 begin
   if Assigned(ColorTableInterface) and Assigned(Scene) and Assigned(Scene.CurrentBuffer) and
     Assigned(Scene.CurrentCamera) and Assigned(DateTimeManager) and Assigned(LightSourceManager) then
@@ -329,6 +333,49 @@ begin
         Color.SetColorComponent(3, OSWGeometry.Lerp(Density, ScaledDensity, Blend));
       end;
     end;
+    {$IFDEF FPC}{$IFNDEF LINUX}
+    PortSettings := GetPortSettings;
+    if (PortSettings <> nil) and PortSettings^.ExtendedCameraZoom and
+       Assigned(Scene.CurrentCamera) then
+    begin
+      FarDist := Scene.CurrentCamera.DepthOfView;
+      if FarDist < 120.0 then
+        FarDist := 260.0;
+      ExtFogStart := FarDist * 0.68;
+      ExtFogEnd := FarDist * 0.96;
+      with Scene.CurrentBuffer.FogEnvironment do
+      begin
+        OrigFogEnd := FogEnd;
+        if FogStart < ExtFogStart then
+          SetFogStart(ExtFogStart);
+        if FogEnd < ExtFogEnd then
+          SetFogEnd(ExtFogEnd);
+        if FogStart > FogEnd then
+          SetFogEnd(FogStart);
+        if FogMode in [fmExp, fmExp2] then
+        begin
+          CurDensity := Color.Channels[3];
+          if CurDensity > 0.0 then
+          begin
+            if OrigFogEnd > 1.0 then
+              FogScale := FogEnd / OrigFogEnd
+            else
+              FogScale := FarDist / 50.0;
+            if FogScale < 1.0 then
+              FogScale := 1.0;
+            CurDensity := CurDensity / FogScale;
+            if FogMode = fmExp then
+              MaxDensity := 0.40 / FarDist
+            else
+              MaxDensity := 0.90 / FarDist;
+            if CurDensity > MaxDensity then
+              CurDensity := MaxDensity;
+            Color.SetColorComponent(3, CurDensity);
+          end;
+        end;
+      end;
+    end;
+    {$ENDIF}{$ENDIF}
   end;
 end;
 { @end $59D330 }
@@ -376,6 +423,10 @@ begin
     Scene.BeginUpdate;
     DoUpdate;
     Scene.EndUpdate;
+    {$IFDEF FPC}{$IFNDEF LINUX}
+    if Scene.CurrentBuffer.FogEnabled then
+      Scene.CurrentBuffer.FogEnvironment.ApplyFog(False);
+    {$ENDIF}{$ENDIF}
   end;
   if FEnvironmentVisible then inherited DoRender(RCI, RenderSelf, RenderChildren);
 end;

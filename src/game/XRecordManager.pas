@@ -2237,8 +2237,14 @@ begin
   begin
     FRecordEnabled := False;
     FQueuedPackages.Clean;
+    ClearRequestToDestroy;
     FWriter.MakePackage(1200);
     FParserSelectRecordManager.Clear;
+    FReplayPass := rmFrameBegin;
+    FCustomReader := nil;
+    FCustomMachine := nil;
+    FCustomOwner := nil;
+    FCustomOwnerKind := rmoNone;
     Exit;
   end;
   ResetReplayScrubberState;
@@ -2789,6 +2795,7 @@ var
   SnapStream: TMemoryStream;
   Meta: TKeyframeMetadata;
   Proj: TXProject;
+  WasCadencerEnabled: Boolean;
 begin
   Result := False;
   if (FReplayScrubber = nil) or (FProject = nil) or FReplayRestoringSnapshot then
@@ -2799,14 +2806,41 @@ begin
       Exit;
     SnapStream.Position := 0;
     Proj := TXProject(FProject);
+    WasCadencerEnabled := (Proj.FCadencer <> nil) and Proj.FCadencer.Enabled;
+    if Proj.FCadencer <> nil then
+      Proj.FCadencer.Enabled := False;
+    Proj.DisableProgressThreads;
+    if (Proj.FMap <> nil) and (Proj.FMap.FWorld <> nil) then
+    begin
+      Proj.FMap.FWorld.PathDataThreadSuspend;
+      Proj.FMap.FWorld.PathDataThreadClean;
+    end;
     FReplayRestoringSnapshot := True;
     FReplayFastDynamicSnapshot := Meta.DynamicOnly;
     try
+      ClearRequestToDestroy;
+      if Proj.GetSpacePartition <> nil then
+        Proj.GetSpacePartition.ClearDestroyList;
+      FQueuedPackages.Clean;
+      FWriter.MakePackage(1200);
+      FReplayPass := rmFrameBegin;
+      FCustomReader := nil;
+      FCustomMachine := nil;
+      FCustomOwner := nil;
+      FCustomOwnerKind := rmoNone;
+
       Result := Proj.LoadFromStreamGameMap(SnapStream, '', True);
       if Result then
       begin
+        ClearRequestToDestroy;
+        if Proj.GetSpacePartition <> nil then
+          Proj.GetSpacePartition.ClearDestroyList;
+        FQueuedPackages.Clean;
+        if (Proj.FMap <> nil) and (Proj.FMap.FWorld <> nil) then
+          Proj.FMap.FWorld.PathDataThreadClean;
         Proj.FCurrentGameMapType := gmtReplay;
         FGameMode := rgmReplay;
+        FReplayPass := rmFrameBegin;
         FRecordPackagesCursor := Meta.PackageCursor;
         FRecordedTime := Meta.TimeSec;
         FRecordedAnimationSeed := Meta.AnimationSeed;
@@ -2814,10 +2848,17 @@ begin
         FRecordEnabled := True;
         FReplayLastSnapTime := Meta.TimeSec;
         FReplayLastSnapWallTick := SysUtils.GetTickCount64;
+        if FReplayPaused then
+          Proj.SetProgressPauseMode(True);
       end;
     finally
       FReplayFastDynamicSnapshot := False;
       FReplayRestoringSnapshot := False;
+      if (Proj.FMap <> nil) and (Proj.FMap.FWorld <> nil) then
+        Proj.FMap.FWorld.PathDataThreadResume;
+      Proj.UpdateProgressThreads;
+      if Proj.FCadencer <> nil then
+        Proj.FCadencer.Enabled := WasCadencerEnabled;
     end;
   finally
     SnapStream.Free;
@@ -2842,7 +2883,14 @@ begin
 
   if TargetSeconds < FRecordedTime then
   begin
-    if FReplayScrubber.Keyframes.FindNearestPrecedingByTime(TargetSeconds, SnapIdx) then
+    if not FReplayScrubber.Keyframes.FindNearestPrecedingByTime(TargetSeconds, SnapIdx) then
+    begin
+      if FReplayScrubber.Keyframes.Count > 0 then
+        SnapIdx := 0
+      else
+        SnapIdx := -1;
+    end;
+    if SnapIdx >= 0 then
     begin
       if RestoreReplaySnapshotIndex(SnapIdx) then
       begin

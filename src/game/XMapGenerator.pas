@@ -258,7 +258,11 @@ type
 
 implementation
 
-uses {$IFDEF FPC}GraphType, IntfGraphics,{$ENDIF} XTypes, XProject, XTile, XCliff, SysUtils, Math, OSWGeometry, XTerrainBorders, XTerrainData, XSeasonType, XLightPatterns, XMath, XDecal, XTrackNode, XSchemeObject, XCastleCollection, XWallConstructor, OSWScene, debug, OSWApplicationFileIO, OSWOpenGL, XWorldViewer, XWorld;
+uses {$IFDEF FPC}GraphType, IntfGraphics,{$ENDIF} XTypes, XProject, XTile, XCliff, SysUtils, Math, OSWGeometry, XTerrainBorders, XTerrainData, XTerrainDataLite, XHeightField, XSpacePartition, XSeasonType, XLightPatterns, XMath, XDecal, XTrackNode, XSchemeObject, XCastleCollection, XWallConstructor, OSWScene, debug, OSWApplicationFileIO, OSWOpenGL, XWorldViewer, XWorld;
+
+type
+  PMapGenSingleArray = ^TMapGenSingleArray;
+  TMapGenSingleArray = array[0..MaxInt div SizeOf(Single) - 1] of Single;
 
 {$IFDEF FPC}
 type
@@ -689,40 +693,43 @@ end;
 { @routine $71D8D4 TXMapGenerator_FillZeros }
 procedure TXMapGenerator.FillZeros(var Grid: TXHeightMap);
 var
-  X, Y: Integer;
+  X, RowCount: Integer;
 begin
+  if Length(Grid) = 0 then Exit;
+  RowCount := High(Grid[0]);
+  if RowCount <= 0 then Exit;
   for X := High(Grid) - 1 downto 0 do
-    for Y := High(Grid[0]) - 1 downto 0 do
-      Grid[X, Y] := 0;
+    FillChar(Grid[X, 0], RowCount * SizeOf(Single), 0);
 end;
 { @end $71D8D4 }
 
 { @routine $71D910 TXMapGenerator_FillZerosTileMap }
 procedure TXMapGenerator.FillZeros(var Grid: TXTileMap); // @identity FillZerosTileMap
 var
-  X, Y: Integer;
+  X, RowCount: Integer;
 begin
+  if Length(Grid) = 0 then Exit;
+  RowCount := High(Grid[0]);
+  if RowCount <= 0 then Exit;
   for X := High(Grid) - 1 downto 0 do
-    for Y := High(Grid[0]) - 1 downto 0 do
-      Grid[X, Y] := 0;
+    FillChar(Grid[X, 0], RowCount * SizeOf(Grid[0, 0]), 0);
 end;
 { @end $71D910 }
 
 { @routine $71D94C TXMapGenerator_ResetPatternMaps }
 procedure TXMapGenerator.ResetPatternMaps;
 var
-  X, Y: Integer;
+  X, Dim: Integer;
 begin
   with GlobalParams do
   begin
-    SetLength(PatternMask, Size * 3 + 3, Size * 3 + 3);
-    for X := 0 to Size * 3 + 2 do
-      for Y := 0 to Size * 3 + 2 do
-        PatternMask[X, Y] := False;
-    SetLength(CastleMask, Size * 3 + 3, Size * 3 + 3);
-    for X := 0 to Size * 3 + 2 do
-      for Y := 0 to Size * 3 + 2 do
-        CastleMask[X, Y] := False;
+    Dim := Size * 3 + 3;
+    SetLength(PatternMask, Dim, Dim);
+    for X := 0 to Dim - 1 do
+      FillChar(PatternMask[X, 0], Dim * SizeOf(Boolean), 0);
+    SetLength(CastleMask, Dim, Dim);
+    for X := 0 to Dim - 1 do
+      FillChar(CastleMask[X, 0], Dim * SizeOf(Boolean), 0);
   end;
 end;
 { @end $71D94C }
@@ -1022,15 +1029,40 @@ end;
 procedure TXMapGenerator.GenerateHills(MapWidth, MapHeight: Integer);
 var
   X, Y, I, PtCount: Integer;
-  Distance, Closest, SecondClosest, PointHeight, FX, FY, DX, DY: Single;
+  Distance, Closest, SecondClosest, PointHeight, FX, FY, DX, DY, DXSq: Single;
   PtData: PAffineVectorArray;
+  PtX, PtY, PtZ, PtDXSq: array of Single;
+  HillCol: PMapGenSingleArray;
 begin
   PointHeight := 0;
   PtCount := Points.Count;
+  if PtCount <= 0 then
+  begin
+    for X := 0 to MapWidth do
+      for Y := 0 to MapHeight do
+        HillsHeight[X, Y] := 0;
+    Exit;
+  end;
   PtData := Points.Data;
+  SetLength(PtX, PtCount);
+  SetLength(PtY, PtCount);
+  SetLength(PtZ, PtCount);
+  SetLength(PtDXSq, PtCount);
+  for I := 0 to PtCount - 1 do
+  begin
+    PtX[I] := PtData^[I][0];
+    PtY[I] := PtData^[I][1];
+    PtZ[I] := PtData^[I][2];
+  end;
   for X := 0 to MapWidth do
   begin
     FX := X;
+    for I := 0 to PtCount - 1 do
+    begin
+      DX := PtX[I] - FX;
+      PtDXSq[I] := DX * DX;
+    end;
+    HillCol := @HillsHeight[X, 0];
     for Y := 0 to MapHeight do
     begin
       FY := Y;
@@ -1038,19 +1070,20 @@ begin
       SecondClosest := MaxInt;
       for I := PtCount - 1 downto 0 do
       begin
-        DX := PtData^[I][0] - FX;
-        DY := PtData^[I][1] - FY;
-        Distance := DX * DX + DY * DY;
+        DXSq := PtDXSq[I];
+        if DXSq >= SecondClosest then Continue;
+        DY := PtY[I] - FY;
+        Distance := DXSq + DY * DY;
         if Distance < Closest then
         begin
           SecondClosest := Closest;
           Closest := Distance;
-          PointHeight := PtData^[I][2];
+          PointHeight := PtZ[I];
         end
         else if Distance < SecondClosest then
           SecondClosest := Distance;
       end;
-      HillsHeight[X, Y] := (SecondClosest - Closest) * PointHeight;
+      HillCol^[Y] := (SecondClosest - Closest) * PointHeight;
     end;
   end;
 end;
@@ -1313,11 +1346,15 @@ end;
 { @routine $71F968 TXMapGenerator_MakeThermalErosion }
 procedure TXMapGenerator.MakeThermalErosion(Grid: TXHeightMap; MapWidth, MapHeight: Integer);
 var
-  X, Y, Pass, PresetIndex, CellX, CellY: Integer;
+  X, Y, Pass, PresetIndex, CellX, CellY, CellDim: Integer;
   Difference, Total, Largest, CurrentHeight, NeighborHeight, Transfer, SmoothLevel, SmoothFactor: Single;
   Preset: TXTerrainLocalParamsItem;
   MaxPasses, DX, DY: Integer;
   CellXTable, CellYTable: array of Integer;
+  CellPasses: array of array of Integer;
+  CellLevel, CellFactor: array of array of Single;
+  ColPrev, ColCur, ColNext: PMapGenSingleArray;
+  D0, D1, D2, D3, D4, D5, D6, D7: Single;
 begin
   for X := 0 to TerrainParamsCollection.Count - 1 do
     ZoneMaxHeight[X] := TerrainParamsCollection.GetTerrainParamsItem(X).SmoothPasses;
@@ -1333,48 +1370,125 @@ begin
   SetLength(CellYTable, MapHeight);
   for Y := 0 to MapHeight - 1 do
     GetAllCellsIndices(0, Y, CellX, CellYTable[Y]);
-  Preset := nil;
-  PresetIndex := -1;
-  SmoothLevel := 0;
-  SmoothFactor := 0;
+  CellDim := Length(TerrainCells);
+  SetLength(CellPasses, CellDim, CellDim);
+  SetLength(CellLevel, CellDim, CellDim);
+  SetLength(CellFactor, CellDim, CellDim);
+  for CellX := 0 to CellDim - 1 do
+    for CellY := 0 to CellDim - 1 do
+    begin
+      Preset := TerrainCells[CellX, CellY];
+      PresetIndex := TerrainParamsCollection.IndexOf(Preset);
+      if PresetIndex >= 0 then
+      begin
+        CellPasses[CellX, CellY] := Preset.SmoothPasses;
+        CellLevel[CellX, CellY] := Preset.SmoothLevel;
+        CellFactor[CellX, CellY] := Preset.SmoothFactor;
+      end
+      else
+      begin
+        CellPasses[CellX, CellY] := 0;
+        CellLevel[CellX, CellY] := 0;
+        CellFactor[CellX, CellY] := 0;
+      end;
+    end;
   for Pass := MaxPasses - 1 downto 0 do
     for X := 0 to MapWidth - 1 do
     begin
       CellX := CellXTable[X];
-      for Y := 0 to MapHeight - 1 do
+      if (X > 0) and (X < MapWidth - 1) then
       begin
-        CellY := CellYTable[Y];
-        if TerrainCells[CellX, CellY] <> Preset then
+        ColPrev := @Grid[X - 1, 0];
+        ColCur := @Grid[X, 0];
+        ColNext := @Grid[X + 1, 0];
+        for Y := 0 to MapHeight - 1 do
         begin
-          Preset := TerrainCells[CellX, CellY];
-          PresetIndex := TerrainParamsCollection.IndexOf(Preset);
-          SmoothLevel := Preset.SmoothLevel;
-          SmoothFactor := Preset.SmoothFactor;
-        end;
-        if (PresetIndex >= 0) and (Pass < ZoneMaxHeight[PresetIndex]) then
-        begin
-          CurrentHeight := Grid[X, Y];
-          Largest := -3.4E38;
-          Total := 0;
-          for DX := -1 to 1 do
-            for DY := -1 to 1 do
-              if ((DX <> 0) or (DY <> 0)) and
-                (X + DX >= 0) and (X + DX < MapWidth) and
-                (Y + DY >= 0) and (Y + DY < MapHeight) then
-              begin
-                NeighborHeight := Grid[X + DX, Y + DY];
-                Difference := CurrentHeight - NeighborHeight;
-                if Difference > SmoothLevel then
-                begin
-                  Total := Total + Difference;
-                  if Difference > Largest then Largest := Difference;
-                end;
-              end;
-          if Largest <= SmoothLevel then
-            Transfer := 0
-          else
+          CellY := CellYTable[Y];
+          if Pass < CellPasses[CellX, CellY] then
           begin
-            Transfer := (Largest - SmoothLevel) * SmoothFactor;
+            SmoothLevel := CellLevel[CellX, CellY];
+            SmoothFactor := CellFactor[CellX, CellY];
+            CurrentHeight := ColCur^[Y];
+            Largest := -3.4E38;
+            Total := 0;
+            if (Y > 0) and (Y < MapHeight - 1) then
+            begin
+              D0 := CurrentHeight - ColPrev^[Y - 1];
+              if D0 > SmoothLevel then begin Total := Total + D0; if D0 > Largest then Largest := D0; end;
+              D1 := CurrentHeight - ColPrev^[Y];
+              if D1 > SmoothLevel then begin Total := Total + D1; if D1 > Largest then Largest := D1; end;
+              D2 := CurrentHeight - ColPrev^[Y + 1];
+              if D2 > SmoothLevel then begin Total := Total + D2; if D2 > Largest then Largest := D2; end;
+              D3 := CurrentHeight - ColCur^[Y - 1];
+              if D3 > SmoothLevel then begin Total := Total + D3; if D3 > Largest then Largest := D3; end;
+              D4 := CurrentHeight - ColCur^[Y + 1];
+              if D4 > SmoothLevel then begin Total := Total + D4; if D4 > Largest then Largest := D4; end;
+              D5 := CurrentHeight - ColNext^[Y - 1];
+              if D5 > SmoothLevel then begin Total := Total + D5; if D5 > Largest then Largest := D5; end;
+              D6 := CurrentHeight - ColNext^[Y];
+              if D6 > SmoothLevel then begin Total := Total + D6; if D6 > Largest then Largest := D6; end;
+              D7 := CurrentHeight - ColNext^[Y + 1];
+              if D7 > SmoothLevel then begin Total := Total + D7; if D7 > Largest then Largest := D7; end;
+              if Largest > SmoothLevel then
+              begin
+                Transfer := (Largest - SmoothLevel) * SmoothFactor;
+                if D0 > SmoothLevel then ColPrev^[Y - 1] := Transfer * D0 / Total + ColPrev^[Y - 1];
+                if D1 > SmoothLevel then ColPrev^[Y] := Transfer * D1 / Total + ColPrev^[Y];
+                if D2 > SmoothLevel then ColPrev^[Y + 1] := Transfer * D2 / Total + ColPrev^[Y + 1];
+                if D3 > SmoothLevel then ColCur^[Y - 1] := Transfer * D3 / Total + ColCur^[Y - 1];
+                if D4 > SmoothLevel then ColCur^[Y + 1] := Transfer * D4 / Total + ColCur^[Y + 1];
+                if D5 > SmoothLevel then ColNext^[Y - 1] := Transfer * D5 / Total + ColNext^[Y - 1];
+                if D6 > SmoothLevel then ColNext^[Y] := Transfer * D6 / Total + ColNext^[Y];
+                if D7 > SmoothLevel then ColNext^[Y + 1] := Transfer * D7 / Total + ColNext^[Y + 1];
+                ColCur^[Y] := CurrentHeight - Transfer;
+              end;
+            end
+            else
+            begin
+              for DX := -1 to 1 do
+                for DY := -1 to 1 do
+                  if ((DX <> 0) or (DY <> 0)) and
+                    (Y + DY >= 0) and (Y + DY < MapHeight) then
+                  begin
+                    NeighborHeight := Grid[X + DX, Y + DY];
+                    Difference := CurrentHeight - NeighborHeight;
+                    if Difference > SmoothLevel then
+                    begin
+                      Total := Total + Difference;
+                      if Difference > Largest then Largest := Difference;
+                    end;
+                  end;
+              if Largest > SmoothLevel then
+              begin
+                Transfer := (Largest - SmoothLevel) * SmoothFactor;
+                for DX := -1 to 1 do
+                  for DY := -1 to 1 do
+                    if ((DX <> 0) or (DY <> 0)) and
+                      (Y + DY >= 0) and (Y + DY < MapHeight) then
+                    begin
+                      NeighborHeight := Grid[X + DX, Y + DY];
+                      Difference := CurrentHeight - NeighborHeight;
+                      if Difference > SmoothLevel then
+                        Grid[X + DX, Y + DY] := Transfer * Difference / Total + NeighborHeight;
+                    end;
+                ColCur^[Y] := CurrentHeight - Transfer;
+              end;
+            end;
+          end;
+        end;
+      end
+      else
+      begin
+        for Y := 0 to MapHeight - 1 do
+        begin
+          CellY := CellYTable[Y];
+          if Pass < CellPasses[CellX, CellY] then
+          begin
+            SmoothLevel := CellLevel[CellX, CellY];
+            SmoothFactor := CellFactor[CellX, CellY];
+            CurrentHeight := Grid[X, Y];
+            Largest := -3.4E38;
+            Total := 0;
             for DX := -1 to 1 do
               for DY := -1 to 1 do
                 if ((DX <> 0) or (DY <> 0)) and
@@ -1385,12 +1499,27 @@ begin
                   Difference := CurrentHeight - NeighborHeight;
                   if Difference > SmoothLevel then
                   begin
-                    NeighborHeight := Transfer * Difference / Total + NeighborHeight;
-                    Grid[X + DX, Y + DY] := NeighborHeight;
+                    Total := Total + Difference;
+                    if Difference > Largest then Largest := Difference;
                   end;
                 end;
+            if Largest > SmoothLevel then
+            begin
+              Transfer := (Largest - SmoothLevel) * SmoothFactor;
+              for DX := -1 to 1 do
+                for DY := -1 to 1 do
+                  if ((DX <> 0) or (DY <> 0)) and
+                    (X + DX >= 0) and (X + DX < MapWidth) and
+                    (Y + DY >= 0) and (Y + DY < MapHeight) then
+                  begin
+                    NeighborHeight := Grid[X + DX, Y + DY];
+                    Difference := CurrentHeight - NeighborHeight;
+                    if Difference > SmoothLevel then
+                      Grid[X + DX, Y + DY] := Transfer * Difference / Total + NeighborHeight;
+                  end;
+              Grid[X, Y] := CurrentHeight - Transfer;
+            end;
           end;
-          Grid[X, Y] := Grid[X, Y] - Transfer;
         end;
       end;
     end;
@@ -2014,136 +2143,148 @@ procedure TXMapGenerator.CopyFinalHeightMapToTerrain;
 var
   TerrainWidth, TerrainHeight: Integer;
   MapTerrain: TXTerrain;
-  Border: Integer;
-  X, Y: Integer;
+  TD: TXTerrainData;
+  SP: TXSpacePartition;
+  Border, X, Y: Integer;
+  FastMainWrite: Boolean;
+
+  procedure WriteBorderGridHeights(Grid: TXTerrainDataLite; OffX, OffY, MaxX, MaxY: Integer);
+  var
+    GX, GY: Integer;
+  begin
+    for GX := 0 to MaxX do
+      for GY := 0 to MaxY do
+        if (GY < Grid.Width + 1) and (GX < Grid.Height + 1) then
+          Grid.Heights[GY, GX] := Elevation[OffX + GX, OffY + GY];
+    Grid.DoOnChangeTerrainDataQuad(0, 0, tdlcHeights);
+  end;
+
 begin
   MapTerrain := GetTerrain;
+  TD := MapTerrain.TerrainData;
   TerrainWidth := MapTerrain.Width;
   TerrainHeight := MapTerrain.Height;
-  Border := Math.Floor(TXTerrainBorders(GetTerrain.Borders).BorderSize);
+  Border := Math.Floor(TXTerrainBorders(MapTerrain.Borders).BorderSize);
+  SP := TXProject(FProject).GetSpacePartition;
+  FastMainWrite := (SP = nil) or (SP.GetCount = 0);
   if UseBorders then
     with TXTerrainBorders(MapTerrain.Borders) do
     begin
-      for X := 0 to TerrainWidth do
-        for Y := 0 to TerrainHeight do
-          MapTerrain.TerrainData.SetHeightData(X, TerrainHeight - Y, Elevation[Border + 1 + X, Border + 1 + Y]);
-      for X := 0 to Border do
-        for Y := 0 to Border do
-          Grids[bdNorthWest].SetHeightData(Y, X, Elevation[X, Y]);
-      for X := 0 to TerrainWidth do
-        for Y := 0 to Border do
-          Grids[bdNorth].SetHeightData(Y, X, Elevation[Border + 1 + X, Y]);
-      for X := 0 to Border do
-        for Y := 0 to Border do
-          Grids[bdNorthEast].SetHeightData(Y, X, Elevation[Border + TerrainWidth + 2 + X, Y]);
-      for X := 0 to Border do
-        for Y := 0 to TerrainHeight do
-          Grids[bdWest].SetHeightData(Y, X, Elevation[X, Border + 1 + Y]);
-      for X := 0 to Border do
-        for Y := 0 to TerrainHeight do
-          Grids[bdEast].SetHeightData(Y, X, Elevation[Border + TerrainWidth + 2 + X, Border + 1 + Y]);
-      for X := 0 to Border do
-        for Y := 0 to Border do
-          Grids[bdSouthWest].SetHeightData(Y, X, Elevation[X, Border + TerrainHeight + 2 + Y]);
-      for X := 0 to TerrainWidth do
-        for Y := 0 to Border do
-          Grids[bdSouth].SetHeightData(Y, X, Elevation[Border + 1 + X, Border + TerrainHeight + 2 + Y]);
-      for X := 0 to Border do
-        for Y := 0 to Border do
-          Grids[bdSouthEast].SetHeightData(Y, X, Elevation[Border + TerrainWidth + 2 + X, Border + TerrainHeight + 2 + Y]);
+      if FastMainWrite then
+      begin
+        for X := 0 to TerrainWidth do
+          for Y := 0 to TerrainHeight do
+            TD.Heights[X, TerrainHeight - Y] := Elevation[Border + 1 + X, Border + 1 + Y];
+        for X := 0 to High(TD.BlockBounds) do
+          for Y := 0 to High(TD.BlockBounds[X]) do
+            TD.BlockBounds[X, Y].Valid := False;
+        TD.BoundsValid := False;
+        TD.TextureDirty := True;
+        if MapTerrain.FHeightField <> nil then
+          MapTerrain.FHeightField.DoChangeSectors;
+      end
+      else
+        for X := 0 to TerrainWidth do
+          for Y := 0 to TerrainHeight do
+            TD.SetHeightData(X, TerrainHeight - Y, Elevation[Border + 1 + X, Border + 1 + Y]);
+      WriteBorderGridHeights(Grids[bdNorthWest], 0, 0, Border, Border);
+      WriteBorderGridHeights(Grids[bdNorth], Border + 1, 0, TerrainWidth, Border);
+      WriteBorderGridHeights(Grids[bdNorthEast], Border + TerrainWidth + 2, 0, Border, Border);
+      WriteBorderGridHeights(Grids[bdWest], 0, Border + 1, Border, TerrainHeight);
+      WriteBorderGridHeights(Grids[bdEast], Border + TerrainWidth + 2, Border + 1, Border, TerrainHeight);
+      WriteBorderGridHeights(Grids[bdSouthWest], 0, Border + TerrainHeight + 2, Border, Border);
+      WriteBorderGridHeights(Grids[bdSouth], Border + 1, Border + TerrainHeight + 2, TerrainWidth, Border);
+      WriteBorderGridHeights(Grids[bdSouthEast], Border + TerrainWidth + 2, Border + TerrainHeight + 2, Border, Border);
     end
   else
-    for X := 0 to TerrainWidth do
-      for Y := 0 to TerrainHeight do
-        MapTerrain.TerrainData.SetHeightData(X, TerrainHeight - Y, Elevation[X, Y]);
+  begin
+    if FastMainWrite then
+    begin
+      for X := 0 to TerrainWidth do
+        for Y := 0 to TerrainHeight do
+          TD.Heights[X, TerrainHeight - Y] := Elevation[X, Y];
+      for X := 0 to High(TD.BlockBounds) do
+        for Y := 0 to High(TD.BlockBounds[X]) do
+          TD.BlockBounds[X, Y].Valid := False;
+      TD.BoundsValid := False;
+      TD.TextureDirty := True;
+      if MapTerrain.FHeightField <> nil then
+        MapTerrain.FHeightField.DoChangeSectors;
+    end
+    else
+      for X := 0 to TerrainWidth do
+        for Y := 0 to TerrainHeight do
+          TD.SetHeightData(X, TerrainHeight - Y, Elevation[X, Y]);
+  end;
 end;
 { @end $720054 }
 
 { @routine $7203E4 TXMapGenerator_CopyTileMapToTerrain }
 procedure TXMapGenerator.CopyTileMapToTerrain;
 var
+  MapTerrain: TXTerrain;
+  TD: TXTerrainData;
   TerrainWidth, TerrainHeight, Border: Integer;
-  X, Y: Integer;
-  Cell: TXTileInf;
-begin
-  TerrainWidth := GetTerrain.Width;
-  TerrainHeight := GetTerrain.Height;
-  Border := Math.Floor(TXTerrainBorders(GetTerrain.Borders).BorderSize);
-  if UseBorders then
-    with TXTerrainBorders(GetTerrain.Borders) do
+  TX, TY: Integer;
+
+  procedure WriteBorderGridTiles(Grid: TXTerrainDataLite; StartTX, EndTX, StartTY, EndTY, BaseRow, BaseCol: Integer);
+  var
+    X, Y, GridRow, GridCol: Integer;
+  begin
+    for X := StartTX to EndTX do
     begin
-      for X := 0 to TerrainWidth * 2 - 1 do
-        for Y := 0 to TerrainHeight * 2 - 1 do
+      GridCol := X - BaseCol;
+      if (GridCol < 0) or (GridCol >= Grid.Height) then Continue;
+      for Y := StartTY to EndTY do
+      begin
+        GridRow := BaseRow - Y;
+        if (GridRow < 0) or (GridRow >= Grid.Width) then Continue;
+        Grid.Surfaces[GridRow, GridCol].Corners[1, 0] := SurfaceTiles[X, Y];
+        Grid.Surfaces[GridRow, GridCol].Corners[0, 0] := SurfaceTiles[X, Y + 1];
+        Grid.Surfaces[GridRow, GridCol].Corners[1, 1] := SurfaceTiles[X + 1, Y];
+        Grid.Surfaces[GridRow, GridCol].Corners[0, 1] := SurfaceTiles[X + 1, Y + 1];
+      end;
+    end;
+    Grid.DoOnChangeTerrainDataQuad(0, 0, tdlcTiles);
+  end;
+
+begin
+  MapTerrain := GetTerrain;
+  TD := MapTerrain.TerrainData;
+  TerrainWidth := MapTerrain.Width;
+  TerrainHeight := MapTerrain.Height;
+  Border := Math.Floor(TXTerrainBorders(MapTerrain.Borders).BorderSize);
+  if UseBorders then
+    with TXTerrainBorders(MapTerrain.Borders) do
+    begin
+      for TX := 0 to TerrainWidth - 1 do
+        for TY := 0 to TerrainHeight - 1 do
         begin
-          Cell := Terrain.TerrainData.GetTileInf(X div 2, Y div 2);
-          Cell.Corners[X mod 2, Y mod 2] := SurfaceTiles[Border + (X + 1) div 2, Border + (Y + 1) div 2];
-          Terrain.TerrainData.SetTileInf(X div 2, Y div 2, Cell);
+          TD.Surfaces[TX, TY].Corners[0, 0] := SurfaceTiles[Border + TX, Border + TY];
+          TD.Surfaces[TX, TY].Corners[0, 1] := SurfaceTiles[Border + TX, Border + TY + 1];
+          TD.Surfaces[TX, TY].Corners[1, 0] := SurfaceTiles[Border + TX + 1, Border + TY];
+          TD.Surfaces[TX, TY].Corners[1, 1] := SurfaceTiles[Border + TX + 1, Border + TY + 1];
         end;
-      for X := 0 to Border * 2 - 1 do
-        for Y := 0 to Border * 2 - 1 do
-        begin
-          Cell := Grids[bdNorthWest].GetTileInf(Border - 1 - Y div 2, X div 2);
-          Cell.Corners[(Y + 1) mod 2, X mod 2] := SurfaceTiles[(X + 1) div 2, (Y + 1) div 2];
-          Grids[bdNorthWest].SetTileInf(Border - 1 - Y div 2, X div 2, Cell);
-        end;
-      for X := Border * 2 to (Border + TerrainWidth) * 2 - 1 do
-        for Y := 0 to Border * 2 - 1 do
-        begin
-          Cell := Grids[bdNorth].GetTileInf(Border - 1 - Y div 2, X div 2 - Border);
-          Cell.Corners[(Y + 1) mod 2, X mod 2] := SurfaceTiles[(X + 1) div 2, (Y + 1) div 2];
-          Grids[bdNorth].SetTileInf(Border - 1 - Y div 2, X div 2 - Border, Cell);
-        end;
-      for X := (Border + TerrainWidth) * 2 to (TerrainWidth + Border * 2) * 2 - 1 do
-        for Y := 0 to Border * 2 - 1 do
-        begin
-          Cell := Grids[bdNorthEast].GetTileInf(Border - 1 - Y div 2, X div 2 - Border - TerrainWidth);
-          Cell.Corners[(Y + 1) mod 2, X mod 2] := SurfaceTiles[(X + 1) div 2, (Y + 1) div 2];
-          Grids[bdNorthEast].SetTileInf(Border - 1 - Y div 2, X div 2 - Border - TerrainWidth, Cell);
-        end;
-      for X := 0 to Border * 2 - 1 do
-        for Y := Border * 2 to (Border + TerrainHeight) * 2 - 1 do
-        begin
-          Cell := Grids[bdWest].GetTileInf(Border + TerrainHeight - 1 - Y div 2, X div 2);
-          Cell.Corners[(Y + 1) mod 2, X mod 2] := SurfaceTiles[(X + 1) div 2, (Y + 1) div 2];
-          Grids[bdWest].SetTileInf(Border + TerrainHeight - 1 - Y div 2, X div 2, Cell);
-        end;
-      for X := (Border + TerrainWidth) * 2 to (TerrainWidth + Border * 2) * 2 - 1 do
-        for Y := Border * 2 to (Border + TerrainHeight) * 2 - 1 do
-        begin
-          Cell := Grids[bdEast].GetTileInf(Border + TerrainHeight - 1 - Y div 2, X div 2 - Border - TerrainWidth);
-          Cell.Corners[(Y + 1) mod 2, X mod 2] := SurfaceTiles[(X + 1) div 2, (Y + 1) div 2];
-          Grids[bdEast].SetTileInf(Border + TerrainHeight - 1 - Y div 2, X div 2 - Border - TerrainWidth, Cell);
-        end;
-      for X := 0 to Border * 2 - 1 do
-        for Y := (Border + TerrainHeight) * 2 to (TerrainHeight + Border * 2) * 2 - 1 do
-        begin
-          Cell := Grids[bdSouthWest].GetTileInf(TerrainHeight + Border * 2 - 1 - Y div 2, X div 2);
-          Cell.Corners[(Y + 1) mod 2, X mod 2] := SurfaceTiles[(X + 1) div 2, (Y + 1) div 2];
-          Grids[bdSouthWest].SetTileInf(TerrainHeight + Border * 2 - 1 - Y div 2, X div 2, Cell);
-        end;
-      for X := Border * 2 to (Border + TerrainWidth) * 2 - 1 do
-        for Y := (Border + TerrainHeight) * 2 to (TerrainHeight + Border * 2) * 2 - 1 do
-        begin
-          Cell := Grids[bdSouth].GetTileInf(TerrainHeight + Border * 2 - 1 - Y div 2, X div 2 - Border);
-          Cell.Corners[(Y + 1) mod 2, X mod 2] := SurfaceTiles[(X + 1) div 2, (Y + 1) div 2];
-          Grids[bdSouth].SetTileInf(TerrainHeight + Border * 2 - 1 - Y div 2, X div 2 - Border, Cell);
-        end;
-      for X := (Border + TerrainWidth) * 2 to (TerrainWidth + Border * 2) * 2 - 1 do
-        for Y := (Border + TerrainHeight) * 2 to (TerrainHeight + Border * 2) * 2 - 1 do
-        begin
-          Cell := Grids[bdSouthEast].GetTileInf(TerrainHeight + Border * 2 - 1 - Y div 2, X div 2 - Border - TerrainWidth);
-          Cell.Corners[(Y + 1) mod 2, X mod 2] := SurfaceTiles[(X + 1) div 2, (Y + 1) div 2];
-          Grids[bdSouthEast].SetTileInf(TerrainHeight + Border * 2 - 1 - Y div 2, X div 2 - Border - TerrainWidth, Cell);
-        end
+      WriteBorderGridTiles(Grids[bdNorthWest], 0, Border - 1, 0, Border - 1, Border - 1, 0);
+      WriteBorderGridTiles(Grids[bdNorth], Border, Border + TerrainWidth - 1, 0, Border - 1, Border - 1, Border);
+      WriteBorderGridTiles(Grids[bdNorthEast], Border + TerrainWidth, TerrainWidth + Border * 2 - 1, 0, Border - 1, Border - 1, Border + TerrainWidth);
+      WriteBorderGridTiles(Grids[bdWest], 0, Border - 1, Border, Border + TerrainHeight - 1, Border + TerrainHeight - 1, 0);
+      WriteBorderGridTiles(Grids[bdEast], Border + TerrainWidth, TerrainWidth + Border * 2 - 1, Border, Border + TerrainHeight - 1, Border + TerrainHeight - 1, Border + TerrainWidth);
+      WriteBorderGridTiles(Grids[bdSouthWest], 0, Border - 1, Border + TerrainHeight, TerrainHeight + Border * 2 - 1, TerrainHeight + Border * 2 - 1, 0);
+      WriteBorderGridTiles(Grids[bdSouth], Border, Border + TerrainWidth - 1, Border + TerrainHeight, TerrainHeight + Border * 2 - 1, TerrainHeight + Border * 2 - 1, Border);
+      WriteBorderGridTiles(Grids[bdSouthEast], Border + TerrainWidth, TerrainWidth + Border * 2 - 1, Border + TerrainHeight, TerrainHeight + Border * 2 - 1, TerrainHeight + Border * 2 - 1, Border + TerrainWidth);
     end
   else
-    for X := 0 to TerrainWidth * 2 - 1 do
-      for Y := 0 to TerrainHeight * 2 - 1 do
+    for TX := 0 to TerrainWidth - 1 do
+      for TY := 0 to TerrainHeight - 1 do
       begin
-        Cell := GetTerrain.TerrainData.GetTileInf(X div 2, Y div 2);
-        Cell.Corners[X mod 2, Y mod 2] := SurfaceTiles[(X + 1) div 2, (Y + 1) div 2];
-        GetTerrain.TerrainData.SetTileInf(X div 2, Y div 2, Cell);
+        TD.Surfaces[TX, TY].Corners[0, 0] := SurfaceTiles[TX, TY];
+        TD.Surfaces[TX, TY].Corners[0, 1] := SurfaceTiles[TX, TY + 1];
+        TD.Surfaces[TX, TY].Corners[1, 0] := SurfaceTiles[TX + 1, TY];
+        TD.Surfaces[TX, TY].Corners[1, 1] := SurfaceTiles[TX + 1, TY + 1];
       end;
+  if MapTerrain.FHeightField <> nil then
+    MapTerrain.FHeightField.DoChangeSectors;
 end;
 { @end $7203E4 }
 
@@ -2218,15 +2359,30 @@ procedure TXMapGenerator.GenerateAngleMap;
 var
   X, Y: Integer;
   FirstPoint, SecondPoint, ThirdPoint: TVector3f;
-  Sine, Cosine, FirstSlope, SecondSlope: Single;
+  Sine, Cosine, FirstSlope, SecondSlope, H00, H10, H01, H11: Single;
   Normal, FirstEdge, SecondEdge: TVector3f;
+  ElevCol0, ElevCol1, WeightCol: PMapGenSingleArray;
 begin
   for X := 0 to Width - 1 do
+  begin
+    ElevCol0 := @Elevation[X, 0];
+    ElevCol1 := @Elevation[X + 1, 0];
+    WeightCol := @TileWeights[X, 0];
     for Y := 0 to Height - 1 do
     begin
-      FirstPoint := AffineVectorMake(X, Elevation[X, Y], Y);
-      SecondPoint := AffineVectorMake(X + 1, Elevation[X + 1, Y + 1], Y + 1);
-      ThirdPoint := AffineVectorMake(X, Elevation[X, Y + 1], Y + 1);
+      H00 := ElevCol0^[Y];
+      H10 := ElevCol1^[Y];
+      H01 := ElevCol0^[Y + 1];
+      H11 := ElevCol1^[Y + 1];
+      if (H00 = H11) and (H00 = H01) and (H00 = H10) then
+      begin
+        WeightCol^[Y] := 0;
+        Continue;
+      end;
+
+      FirstPoint := AffineVectorMake(X, H00, Y);
+      SecondPoint := AffineVectorMake(X + 1, H11, Y + 1);
+      ThirdPoint := AffineVectorMake(X, H01, Y + 1);
       FirstEdge := VectorNormalize(VectorSubtract(ThirdPoint, FirstPoint));
       SecondEdge := VectorNormalize(VectorSubtract(ThirdPoint, SecondPoint));
       Normal := VectorNormalize(VectorCrossProduct(SecondEdge, FirstEdge));
@@ -2235,9 +2391,9 @@ begin
       FirstSlope := Math.RadToDeg(AngleBySinCos(Sine, Cosine));
       if FirstSlope > 90 then FirstSlope := 180 - FirstSlope;
 
-      FirstPoint := AffineVectorMake(X, Elevation[X, Y], Y);
-      SecondPoint := AffineVectorMake(X + 1, Elevation[X + 1, Y + 1], Y + 1);
-      ThirdPoint := AffineVectorMake(X + 1, Elevation[X + 1, Y], Y);
+      FirstPoint := AffineVectorMake(X, H00, Y);
+      SecondPoint := AffineVectorMake(X + 1, H11, Y + 1);
+      ThirdPoint := AffineVectorMake(X + 1, H10, Y);
       FirstEdge := VectorNormalize(VectorSubtract(ThirdPoint, FirstPoint));
       SecondEdge := VectorNormalize(VectorSubtract(ThirdPoint, SecondPoint));
       Normal := VectorNormalize(VectorCrossProduct(SecondEdge, FirstEdge));
@@ -2246,9 +2402,10 @@ begin
       SecondSlope := Math.RadToDeg(AngleBySinCos(Sine, Cosine));
       if SecondSlope > 90 then SecondSlope := 180 - SecondSlope;
 
-      TileWeights[X, Y] := MaxFloat(FirstSlope, SecondSlope);
-      if TileWeights[X, Y] < 0 then TileWeights[X, Y] := -TileWeights[X, Y];
+      WeightCol^[Y] := MaxFloat(FirstSlope, SecondSlope);
+      if WeightCol^[Y] < 0 then WeightCol^[Y] := -WeightCol^[Y];
     end;
+  end;
 end;
 { @end $721234 }
 
@@ -2438,82 +2595,139 @@ end;
 { @routine $721FE8 TXMapGenerator_GenerateTileMapByRoughMap }
 procedure TXMapGenerator.GenerateTileMapByRoughMap(var Tiles: TXTileMap; PreviousTiles: TXTileMap; Step, PreviousStep: Integer; Probability: Single);
 var
-  DX, TileIndex, X, Y, ZoneIndex: Integer;
-  Total, Target, Weight, Average: Single;
+  DX, DY, TileIndex, X, Y, ZoneIndex, ZoneCount, ChosenTile: Integer;
+  Total, Target, Weight, Average, RelHeight: Single;
   Season: TXSeasonType;
-  DY: Integer;
+  ZoneList: TXHeightTileZonesCollection;
+  ZoneItem: TXHeightTileZoneItem;
+  ZoneMinH, ZoneMaxH, ZoneTotal: array of Single;
+  ZoneItems: array of TXHeightTileZoneItem;
 begin
-  if Step <> 0 then
-    if PreviousStep > Step then
-    begin
-      Season := TXProject(FProject).FMap.FSeasonSet.DefaultIndex;
-      for X := 0 to Width div Step do
-        for Y := 0 to Height div Step do
-          if ClimaticZonesCollection.Count > 0 then
-            if Random > Probability then
+  if (Step = 0) or (PreviousStep <= Step) or (ClimaticZonesCollection.Count <= 0) then Exit;
+  Season := TXProject(FProject).FMap.FSeasonSet.DefaultIndex;
+  ZoneList := ClimaticZonesCollection.CurrentClimaticZone.HeightTileZones;
+  ZoneCount := ZoneList.Count;
+  SetLength(ZoneItems, ZoneCount);
+  SetLength(ZoneMinH, ZoneCount);
+  SetLength(ZoneMaxH, ZoneCount);
+  SetLength(ZoneTotal, ZoneCount);
+  for ZoneIndex := 0 to ZoneCount - 1 do
+  begin
+    ZoneItem := ZoneList.GetHeightTileZoneItem(ZoneIndex);
+    ZoneItems[ZoneIndex] := ZoneItem;
+    ZoneMinH[ZoneIndex] := ZoneItem.MinHeight;
+    ZoneMaxH[ZoneIndex] := ZoneItem.MaxHeight;
+    Total := 0;
+    for TileIndex := 0 to ZoneItem.Tiles.Count - 1 do
+      if ZoneItem.Tiles.GetTileCoverItem(TileIndex).Tiles[Season].Index > -1 then
+        Total := Total + ZoneItem.Tiles.GetTileCoverItem(TileIndex).Frequency;
+    ZoneTotal[ZoneIndex] := Total;
+  end;
+  for X := 0 to Width div Step do
+    for Y := 0 to Height div Step do
+      if Random > Probability then
+      begin
+        if Step = 1 then
+          Tiles[X, Y] := PreviousTiles[X, Y]
+        else
+          for DX := 0 to Step - 1 do
+            if X * Step + DX <= Width then
+              for DY := 0 to Step - 1 do
+                if Y * Step + DY <= Height then
+                  Tiles[X * Step + DX, Y * Step + DY] := PreviousTiles[X * Step + DX, Y * Step + DY];
+      end
+      else
+      begin
+        if Step = 1 then
+          Average := Elevation[X, Y]
+        else
+        begin
+          Average := 0;
+          for DX := 0 to Step - 1 do
+            if X * Step + DX <= Width then
+              for DY := 0 to Step - 1 do
+                if Y * Step + DY <= Height then
+                  Average := Average + Elevation[X * Step + DX, Y * Step + DY];
+          Average := Average / Sqr(Step);
+        end;
+        RelHeight := Average - LowestElevation;
+        for ZoneIndex := 0 to ZoneCount - 1 do
+          if (RelHeight > ZoneMinH[ZoneIndex]) and (RelHeight < ZoneMaxH[ZoneIndex]) then
+          begin
+            ZoneItem := ZoneItems[ZoneIndex];
+            Target := Random * ZoneTotal[ZoneIndex];
+            Weight := 0;
+            TileIndex := 0;
+            while (Weight < Target) and (TileIndex < ZoneItem.Tiles.Count) do
             begin
-              for DX := 0 to Step - 1 do
-                for DY := 0 to Step - 1 do
-                  if OSWGeometry.IsInRange(X * Step + DX, 0, Width) and OSWGeometry.IsInRange(Y * Step + DY, 0, Height) then
-                    Tiles[X * Step + DX, Y * Step + DY] := PreviousTiles[X * Step + DX, Y * Step + DY];
-            end
-            else
-            begin
-              Average := 0;
-              for DX := 0 to Step - 1 do
-                for DY := 0 to Step - 1 do
-                  if OSWGeometry.IsInRange(X * Step + DX, 0, Width) and OSWGeometry.IsInRange(Y * Step + DY, 0, Height) then
-                    Average := Average + Elevation[X * Step + DX, Y * Step + DY];
-              Average := Average / Sqr(Step);
-              with ClimaticZonesCollection.CurrentClimaticZone.HeightTileZones do
-                for ZoneIndex := 0 to Count - 1 do
-                  if (Average - LowestElevation > GetHeightTileZoneItem(ZoneIndex).MinHeight) and
-                    (Average - LowestElevation < GetHeightTileZoneItem(ZoneIndex).MaxHeight) then
-                  begin
-                    Total := 0;
-                    for TileIndex := 0 to GetHeightTileZoneItem(ZoneIndex).Tiles.Count - 1 do
-                      if GetHeightTileZoneItem(ZoneIndex).Tiles.GetTileCoverItem(TileIndex).Tiles[Season].Index > -1 then
-                        Total := Total + GetHeightTileZoneItem(ZoneIndex).Tiles.GetTileCoverItem(TileIndex).Frequency;
-                    Target := Random * Total;
-                    Weight := 0;
-                    TileIndex := 0;
-                    while (Weight < Target) and (TileIndex < GetHeightTileZoneItem(ZoneIndex).Tiles.Count) do
-                    begin
-                      if GetHeightTileZoneItem(ZoneIndex).Tiles.GetTileCoverItem(TileIndex).Tiles[Season].Index > -1 then
-                        Weight := Weight + GetHeightTileZoneItem(ZoneIndex).Tiles.GetTileCoverItem(TileIndex).Frequency;
-                      TileIndex := TileIndex + 1;
-                    end;
-                    TileIndex := MaxInteger(0, TileIndex - 1);
-                    if GetHeightTileZoneItem(ZoneIndex).Tiles.GetTileCoverItem(TileIndex).Tiles[Season].Index >= 0 then
-                      for DX := 0 to Step - 1 do
-                        for DY := 0 to Step - 1 do
-                          if OSWGeometry.IsInRange(X * Step + DX, 0, Width) and OSWGeometry.IsInRange(Y * Step + DY, 0, Height) then
-                            Tiles[X * Step + DX, Y * Step + DY] := GetHeightTileZoneItem(ZoneIndex).Tiles.GetTileCoverItem(TileIndex).Tiles[Season].Index;
-                  end;
+              if ZoneItem.Tiles.GetTileCoverItem(TileIndex).Tiles[Season].Index > -1 then
+                Weight := Weight + ZoneItem.Tiles.GetTileCoverItem(TileIndex).Frequency;
+              TileIndex := TileIndex + 1;
             end;
-    end;
+            TileIndex := MaxInteger(0, TileIndex - 1);
+            ChosenTile := ZoneItem.Tiles.GetTileCoverItem(TileIndex).Tiles[Season].Index;
+            if ChosenTile >= 0 then
+            begin
+              if Step = 1 then
+                Tiles[X, Y] := ChosenTile
+              else
+                for DX := 0 to Step - 1 do
+                  if X * Step + DX <= Width then
+                    for DY := 0 to Step - 1 do
+                      if Y * Step + DY <= Height then
+                        Tiles[X * Step + DX, Y * Step + DY] := ChosenTile;
+            end;
+          end;
+      end;
 end;
 { @end $721FE8 }
 
 { @routine $7224BC TXMapGenerator_GenerateAngleTiles }
 procedure TXMapGenerator.GenerateAngleTiles;
 var
-  X, Y, I: Integer;
+  X, Y, I, ZoneCount, ActiveCount: Integer;
   Angle: Single;
   Season: TXSeasonType;
+  ZoneList: TXAngleTileZonesCollection;
+  ZoneItem: TXAngleTileZoneItem;
+  ZoneMinA, ZoneMaxA, ZoneProb: array of Single;
+  ZoneTileIdx: array of Integer;
+  WeightCol: PMapGenSingleArray;
 begin
   Season := TXProject(FProject).FMap.FSeasonSet.DefaultIndex;
+  ZoneList := ClimaticZonesCollection.CurrentClimaticZone.AngleTileZones;
+  ZoneCount := ZoneList.Count;
+  if ZoneCount <= 0 then Exit;
+  SetLength(ZoneMinA, ZoneCount);
+  SetLength(ZoneMaxA, ZoneCount);
+  SetLength(ZoneProb, ZoneCount);
+  SetLength(ZoneTileIdx, ZoneCount);
+  ActiveCount := 0;
+  for I := 0 to ZoneCount - 1 do
+  begin
+    ZoneItem := ZoneList.GetAngleTileZoneItem(I);
+    if ZoneItem.Tiles[Season].Index > -1 then
+    begin
+      ZoneMinA[ActiveCount] := ZoneItem.MinAngle;
+      ZoneMaxA[ActiveCount] := ZoneItem.MaxAngle;
+      ZoneProb[ActiveCount] := ZoneItem.Probability;
+      ZoneTileIdx[ActiveCount] := ZoneItem.Tiles[Season].Index;
+      Inc(ActiveCount);
+    end;
+  end;
+  if ActiveCount = 0 then Exit;
   for X := 0 to Width + MapScale - 2 do
+  begin
+    WeightCol := @TileWeights[X, 0];
     for Y := 0 to Height + MapScale - 2 do
     begin
-      Angle := TileWeights[X, Y];
-      with ClimaticZonesCollection.CurrentClimaticZone.AngleTileZones do
-        for I := 0 to Count - 1 do
-          if GetAngleTileZoneItem(I).Tiles[Season].Index > -1 then
-            if (GetAngleTileZoneItem(I).MinAngle < Angle) and (GetAngleTileZoneItem(I).MaxAngle > Angle) then
-              if Random < GetAngleTileZoneItem(I).Probability then
-                SurfaceTiles[X, Y] := GetAngleTileZoneItem(I).Tiles[Season].Index;
+      Angle := WeightCol^[Y];
+      for I := 0 to ActiveCount - 1 do
+        if (ZoneMinA[I] < Angle) and (ZoneMaxA[I] > Angle) then
+          if Random < ZoneProb[I] then
+            SurfaceTiles[X, Y] := ZoneTileIdx[I];
     end;
+  end;
 end;
 { @end $7224BC }
 
@@ -2594,15 +2808,47 @@ end;
 { @routine $7227EC TXMapGenerator_CheckPatternIntersect }
 function TXMapGenerator.CheckPatternIntersect(X, Y: Integer; Pattern: TXPattern; Castle: Boolean; Angle: Single): Boolean;
 var
-  I, J, GridX, GridY, HalfW, HalfH: Integer;
+  I, J, GridX, GridY, HalfW, HalfH, MinI, MaxI, MinJ, MaxJ: Integer;
   SinA, CosA, DX, DZ: Single;
 begin
   Result := True;
   if Pattern <> nil then
   begin
-    OSWGeometry.SinCos(-Angle, SinA, CosA);
     HalfW := Pattern.FWidth div 2;
     HalfH := Pattern.FHeight div 2;
+    if Angle = 0 then
+    begin
+      MinI := X - HalfW;
+      if MinI < 0 then MinI := 0;
+      MaxI := X + HalfW;
+      if MaxI >= Width then MaxI := Width - 1;
+      MinJ := Y - HalfH;
+      if MinJ < 0 then MinJ := 0;
+      MaxJ := Y + HalfH;
+      if MaxJ >= Height then MaxJ := Height - 1;
+      if Castle then
+      begin
+        for I := MinI to MaxI do
+          for J := MinJ to MaxJ do
+            if CastleMask[I, J] and (not Pattern.GetMaskValue(J - Y + HalfH, I - X + HalfW)) then
+            begin
+              Result := False;
+              Exit;
+            end;
+      end
+      else
+      begin
+        for I := MinI to MaxI do
+          for J := MinJ to MaxJ do
+            if PatternMask[I, J] and (not Pattern.GetMaskValue(J - Y + HalfH, I - X + HalfW)) then
+            begin
+              Result := False;
+              Exit;
+            end;
+      end;
+      Exit;
+    end;
+    OSWGeometry.SinCos(-Angle, SinA, CosA);
     for I := X - HalfW to X + HalfW do
     begin
       DX := I - X;
@@ -2611,7 +2857,7 @@ begin
         DZ := J - Y;
         GridX := OSWGeometry.Round(X + (CosA * DX + SinA * DZ));
         GridY := OSWGeometry.Round(Y + (CosA * DZ - SinA * DX));
-        if OSWGeometry.IsInRange(GridX, 0, Width - 1) and OSWGeometry.IsInRange(GridY, 0, Height - 1) then
+        if (Cardinal(GridX) < Cardinal(Width)) and (Cardinal(GridY) < Cardinal(Height)) then
           if not Pattern.GetMaskValue(J - Y + HalfH, I - X + HalfW) then
             if Castle then
             begin
@@ -2635,12 +2881,31 @@ end;
 { @routine $7229AC TXMapGenerator_FillPatternMaps }
 procedure TXMapGenerator.FillPatternMaps(X, Y: Integer; Pattern: TXPattern; Castle: Boolean; Angle: Single);
 var
-  I, J, GridX, GridY, HalfW, HalfH: Integer;
+  I, J, GridX, GridY, HalfW, HalfH, MinI, MaxI, MinJ, MaxJ: Integer;
   SinA, CosA, DX, DZ: Single;
 begin
-  OSWGeometry.SinCos(-Angle, SinA, CosA);
   HalfW := Pattern.FWidth div 2;
   HalfH := Pattern.FHeight div 2;
+  if Angle = 0 then
+  begin
+    MinI := X - HalfW;
+    if MinI < 0 then MinI := 0;
+    MaxI := X + HalfW;
+    if MaxI >= Width then MaxI := Width - 1;
+    MinJ := Y - HalfH;
+    if MinJ < 0 then MinJ := 0;
+    MaxJ := Y + HalfH;
+    if MaxJ >= Height then MaxJ := Height - 1;
+    for I := MinI to MaxI do
+      for J := MinJ to MaxJ do
+        if not Pattern.GetMaskValue(J - Y + HalfH, I - X + HalfW) then
+        begin
+          CastleMask[I, J] := True;
+          if Castle then PatternMask[I, J] := True;
+        end;
+    Exit;
+  end;
+  OSWGeometry.SinCos(-Angle, SinA, CosA);
   for I := X - HalfW to X + HalfW do
   begin
     DX := I - X;
@@ -2649,7 +2914,7 @@ begin
       DZ := J - Y;
       GridX := OSWGeometry.Round(X + (CosA * DX + SinA * DZ));
       GridY := OSWGeometry.Round(Y + (CosA * DZ - SinA * DX));
-      if OSWGeometry.IsInRange(GridX, 0, Width - 1) and OSWGeometry.IsInRange(GridY, 0, Height - 1) then
+      if (Cardinal(GridX) < Cardinal(Width)) and (Cardinal(GridY) < Cardinal(Height)) then
         if not Pattern.GetMaskValue(J - Y + HalfH, I - X + HalfW) then
         begin
           CastleMask[GridX, GridY] := True;
@@ -4290,9 +4555,17 @@ end;
 
 { @routine $7281BC TXMapGenerator_Random }
 function TXMapGenerator.Random: Single;
+const
+  cInvTwoPow32: Double = 1.0 / 4294967296.0;
+var
+  NextSeed: Int64;
 begin
-  Seed := (64525 * Seed + 1013904223) mod 4294967296;
-  Result := Seed / 4294967296;
+  NextSeed := 64525 * Seed + 1013904223;
+  if NextSeed >= 0 then
+    Seed := NextSeed and $FFFFFFFF
+  else
+    Seed := NextSeed mod 4294967296;
+  Result := Seed * cInvTwoPow32;
 end;
 { @end $7281BC }
 

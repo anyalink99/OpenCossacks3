@@ -141,7 +141,91 @@ procedure DScriptNewMap(const awidth, aheight, atilebrush: Integer); stdcall; //
 
 implementation
 
-uses XTile, SysUtils, Math, XGameObject, XMath, XCollisionMask, XPath{$IFDEF CPUX86_64}{$IFDEF FPC}, XScriptHandleTable{$ENDIF}{$ENDIF};
+uses XTile, XTerrain, XTerrainData, XHeightField, XPathTypes, SysUtils, Math, XGameObject, XMath, XCollisionMask, XPath{$IFDEF CPUX86_64}{$IFDEF FPC}, XScriptHandleTable{$ENDIF}{$ENDIF};
+
+type
+  PTXCell = ^TXCell;
+
+  TTileBlockCacheSlot = record
+    Season: Pointer;
+    Count: Integer;
+    TileIndex: Integer;
+  end;
+
+const
+  TILE_BLOCK_CACHE_SIZE = 64;
+  TILE_BLOCK_CACHE_MASK = TILE_BLOCK_CACHE_SIZE - 1;
+
+var
+  gTileBlockCache: array[0..TILE_BLOCK_CACHE_SIZE - 1] of TTileBlockCacheSlot;
+
+function FastAsciiSameText(const A, B: AnsiString): Boolean; {$IFDEF FPC}inline;{$ENDIF}
+var
+  Len, I: Integer;
+  PA, PB: PByte;
+  CA, CB: Byte;
+begin
+  Len := Length(A);
+  if Len <> Length(B) then
+  begin
+    Result := False;
+    Exit;
+  end;
+  if Len = 0 then
+  begin
+    Result := True;
+    Exit;
+  end;
+  PA := PByte(Pointer(A));
+  PB := PByte(Pointer(B));
+  if PA = PB then
+  begin
+    Result := True;
+    Exit;
+  end;
+  for I := 0 to Len - 1 do
+  begin
+    CA := PA^;
+    CB := PB^;
+    if CA <> CB then
+    begin
+      if (CA >= 128) or (CB >= 128) then
+      begin
+        Result := SameText(A, B);
+        Exit;
+      end;
+      if (CA >= Ord('A')) and (CA <= Ord('Z')) then Inc(CA, 32);
+      if (CB >= Ord('A')) and (CB <= Ord('Z')) then Inc(CB, 32);
+      if CA <> CB then
+      begin
+        Result := False;
+        Exit;
+      end;
+    end;
+    Inc(PA);
+    Inc(PB);
+  end;
+  Result := True;
+end;
+
+function HashAsciiLower(const S: AnsiString): Cardinal; {$IFDEF FPC}inline;{$ENDIF}
+var
+  Len, I: Integer;
+  P: PByte;
+  C: Byte;
+begin
+  Result := 5381;
+  Len := Length(S);
+  if Len = 0 then Exit;
+  P := PByte(Pointer(S));
+  for I := 0 to Len - 1 do
+  begin
+    C := P^;
+    if (C >= Ord('A')) and (C <= Ord('Z')) then Inc(C, 32);
+    Result := ((Result shl 5) xor Result) xor C;
+    Inc(P);
+  end;
+end;
 
 function MapObjToScriptHandle(Obj: TObject): Integer; {$IFDEF FPC}inline;{$ENDIF}
 begin
@@ -435,81 +519,337 @@ end;
 { @routine $689C24 DScriptGetMapCollisionTag }
 function DScriptGetMapCollisionTag(x, y: Single; buselayers: Boolean): Integer; stdcall;
 var
-  Position: TAffineVector;
-  Cell: TCellPoint;
-  I: Integer;
+  World: TXWorld;
+  CellX, CellY, I, Cnt, Prio: Integer;
+  SX, SY: Single;
+  Cell: TXCell;
+  Item: TObject;
 begin
-  Position[0] := x;
-  Position[1] := 0;
-  Position[2] := y;
-  Cell := DMScript.FProject.FMap.FWorld.PositionToWorld(Position);
-  Result := 0;
-  if (Cell.Y >= 0) and (Cell.Y < DMScript.FProject.FMap.FWorld.Height) then
-    if (Cell.X >= 0) and (Cell.X < DMScript.FProject.FMap.FWorld.Width) then
+  World := DMScript.FProject.FMap.FWorld;
+  SX := 2.0 * x;
+  CellX := System.Trunc(SX);
+  if SX < CellX then Dec(CellX);
+  Inc(CellX, World.Width shr 1);
+  if Cardinal(CellX) >= Cardinal(World.Width) then
+  begin
+    Result := 0;
+    Exit;
+  end;
+  SY := 2.0 * y;
+  CellY := System.Trunc(SY);
+  if SY < CellY then Dec(CellY);
+  Inc(CellY, World.Height shr 1);
+  if Cardinal(CellY) >= Cardinal(World.Height) then
+  begin
+    Result := 0;
+    Exit;
+  end;
+  Cell := World.Cells[CellY, CellX];
+  Result := Cell.Priority;
+  if buselayers then
+  begin
+    Cnt := Cell.Count;
+    for I := 0 to Cnt - 1 do
     begin
-      Result := DMScript.FProject.FMap.FWorld.Cells[Cell.Y, Cell.X].Priority;
-      if buselayers then
-        for I := 0 to DMScript.FProject.FMap.FWorld.Cells[Cell.Y, Cell.X].Count - 1 do
-          if DMScript.FProject.FMap.FWorld.Cells[Cell.Y, Cell.X].Get(I) <> nil then
-            Result := Math.Max(Result, TXCollisionInterface(DMScript.FProject.FMap.FWorld.Cells[Cell.Y, Cell.X].Get(I)).Priority);
+      Item := Cell.List^[I];
+      if Item <> nil then
+      begin
+        Prio := TXCollisionInterface(Item).Priority;
+        if Prio > Result then Result := Prio;
+      end;
     end;
+  end;
 end;
 { @end $689C24 }
 
 { @routine $689D58 DScriptGetMapCollisionTagInRadius }
 function DScriptGetMapCollisionTagInRadius(x, y: Single; rad: Integer; buselayers: Boolean): Integer; stdcall;
 var
-  Position: TAffineVector;
-  Cell: TCellPoint;
-  I, DX, DY: Integer;
+  World: TXWorld;
+  W, H, CellX, CellY, MinX, MaxX, MinY, MaxY, CX, CY, I, Cnt, Prio: Integer;
+  SX, SY: Single;
+  Cell: TXCell;
+  CellPtr: PTXCell;
+  Item: TObject;
 begin
-  Position[0] := x;
-  Position[1] := 0;
-  Position[2] := y;
-  Cell := DMScript.FProject.FMap.FWorld.PositionToWorld(Position);
+  World := DMScript.FProject.FMap.FWorld;
+  W := World.Width;
+  H := World.Height;
+  SX := 2.0 * x;
+  CellX := System.Trunc(SX);
+  if SX < CellX then Dec(CellX);
+  Inc(CellX, W shr 1);
+  SY := 2.0 * y;
+  CellY := System.Trunc(SY);
+  if SY < CellY then Dec(CellY);
+  Inc(CellY, H shr 1);
   Result := 0;
-  for DY := -rad to rad do
-    for DX := -rad to rad do
-      if (Cell.Y + DY >= 0) and (Cell.Y + DY < DMScript.FProject.FMap.FWorld.Height) then
-        if (Cell.X + DX >= 0) and (Cell.X + DX < DMScript.FProject.FMap.FWorld.Width) then
+  if rad = 0 then
+  begin
+    if (Cardinal(CellX) < Cardinal(W)) and (Cardinal(CellY) < Cardinal(H)) then
+    begin
+      Cell := World.Cells[CellY, CellX];
+      Result := Cell.Priority;
+      if buselayers then
+      begin
+        Cnt := Cell.Count;
+        for I := 0 to Cnt - 1 do
         begin
-          Result := Math.Max(Result, DMScript.FProject.FMap.FWorld.Cells[Cell.Y + DY, Cell.X + DX].Priority);
-          if buselayers then
-            for I := 0 to DMScript.FProject.FMap.FWorld.Cells[Cell.Y + DY, Cell.X + DX].Count - 1 do
-              if DMScript.FProject.FMap.FWorld.Cells[Cell.Y + DY, Cell.X + DX].Get(I) <> nil then
-                Result := Math.Max(Result, TXCollisionInterface(DMScript.FProject.FMap.FWorld.Cells[Cell.Y + DY, Cell.X + DX].Get(I)).Priority);
+          Item := Cell.List^[I];
+          if Item <> nil then
+          begin
+            Prio := TXCollisionInterface(Item).Priority;
+            if Prio > Result then Result := Prio;
+          end;
         end;
+      end;
+    end;
+    Exit;
+  end;
+  if rad < 0 then Exit;
+  MinY := CellY - rad;
+  if MinY < 0 then MinY := 0;
+  MaxY := CellY + rad;
+  if MaxY >= H then MaxY := H - 1;
+  MinX := CellX - rad;
+  if MinX < 0 then MinX := 0;
+  MaxX := CellX + rad;
+  if MaxX >= W then MaxX := W - 1;
+  if (MinY > MaxY) or (MinX > MaxX) then Exit;
+  for CY := MinY to MaxY do
+  begin
+    CellPtr := @World.Cells[CY, MinX];
+    for CX := MinX to MaxX do
+    begin
+      Cell := CellPtr^;
+      Prio := Cell.Priority;
+      if Prio > Result then Result := Prio;
+      if buselayers then
+      begin
+        Cnt := Cell.Count;
+        for I := 0 to Cnt - 1 do
+        begin
+          Item := Cell.List^[I];
+          if Item <> nil then
+          begin
+            Prio := TXCollisionInterface(Item).Priority;
+            if Prio > Result then Result := Prio;
+          end;
+        end;
+      end;
+      Inc(CellPtr);
+    end;
+  end;
 end;
 { @end $689D58 }
 
 { @routine $689F04 DScriptMapDrawCollision }
 procedure DScriptMapDrawCollision(x, y: Single; tag: Integer; radius: Single; round: Boolean); stdcall;
+const
+  cFullQuadTreeThreshold = 16384;
 var
-  Position: TAffineVector;
-  Cell: TCellPoint;
-  R, DY, DX: Integer;
+  World: TXWorld;
+  W, H, CellX, CellY, R, MinX, MaxX, MinY, MaxY, CX, CY, DX, DY, DYSq: Integer;
+  BlockSz, BlockX, BlockY, MaxDirtyX, MaxDirtyY, NewPathCost, ChangedCount: Integer;
+  DirtyMinX, DirtyMaxX, DirtyMinY, DirtyMaxY: Integer;
+  SX, SY, RadiusSq: Single;
+  TrackChanges, NeedFullQuadTree, NeedCheckDirty: Boolean;
+  Cell: TXCell;
+  CellPtr: PTXCell;
+  PathPtr: PXAStarCell;
 begin
-  Position[0] := x;
-  Position[1] := 0;
-  Position[2] := y;
-  Cell := DMScript.FProject.FMap.FWorld.PositionToWorld(Position);
+  World := DMScript.FProject.FMap.FWorld;
+  W := World.Width;
+  H := World.Height;
+  SX := 2.0 * x;
+  CellX := System.Trunc(SX);
+  if SX < CellX then Dec(CellX);
+  Inc(CellX, W shr 1);
+  SY := 2.0 * y;
+  CellY := System.Trunc(SY);
+  if SY < CellY then Dec(CellY);
+  Inc(CellY, H shr 1);
   R := System.Round(radius);
+  if R < 0 then Exit;
+  MinY := CellY - R;
+  if MinY < 0 then MinY := 0;
+  MaxY := CellY + R;
+  if MaxY >= H then MaxY := H - 1;
+  MinX := CellX - R;
+  if MinX < 0 then MinX := 0;
+  MaxX := CellX + R;
+  if MaxX >= W then MaxX := W - 1;
+  if (MinY > MaxY) or (MinX > MaxX) then Exit;
+
+  TrackChanges := World.FTrackPriorityChanges and (Length(World.FPriorityLevels) > 0);
+  BlockSz := World.BlockSize;
+  MaxDirtyY := High(World.FDirtyGrid);
+  if MaxDirtyY >= 0 then MaxDirtyX := High(World.FDirtyGrid[0])
+  else MaxDirtyX := -1;
+
   if round then
   begin
-    for DY := -R to R do
-      for DX := -R to R do
-        if (Cell.Y + DY >= 0) and (Cell.Y + DY < DMScript.FProject.FMap.FWorld.Height) then
-          if (Cell.X + DX >= 0) and (Cell.X + DX < DMScript.FProject.FMap.FWorld.Width) then
-            if DY * DY + DX * DX < radius * radius then
-              DMScript.FProject.FMap.FWorld.SetCellTag(Cell.Y + DY, Cell.X + DX, tag);
+    if radius <= 1.0 then
+    begin
+      if (radius > 0.0) and (Cardinal(CellY) < Cardinal(H)) and (Cardinal(CellX) < Cardinal(W)) then
+      begin
+        Cell := World.Cells[CellY, CellX];
+        if Cell.Priority <> tag then
+        begin
+          if TrackChanges then
+            World.RecalcCellQuadTreesByTag(CellY, CellX, tag);
+          Cell.Priority := tag;
+          if BlockSz > 0 then
+          begin
+            BlockY := CellY div BlockSz;
+            BlockX := CellX div BlockSz;
+            if (BlockY <= MaxDirtyY) and (BlockX <= MaxDirtyX) then
+            begin
+              if tag > 1 then
+                World.FDirtyGrid[BlockY, BlockX].HasDetail := True
+              else if (tag = 1) or World.FDirtyGrid[BlockY, BlockX].HasDetail then
+                World.FDirtyGrid[BlockY, BlockX].HasDetail := World.CheckCollisionInPathCellChanged(BlockY, BlockX);
+            end;
+          end;
+        end;
+      end;
+      for CY := MinY to MaxY do
+      begin
+        CellPtr := @World.Cells[CY, MinX];
+        PathPtr := @World.FPathGrid[CY, MinX];
+        for CX := MinX to MaxX do
+        begin
+          if CellPtr^.Priority > 1 then PathPtr^.Cost := -2
+          else PathPtr^.Cost := 32767;
+          Inc(CellPtr);
+          Inc(PathPtr);
+        end;
+      end;
+      Exit;
+    end;
+
+    RadiusSq := radius * radius;
+    ChangedCount := 0;
+    NeedFullQuadTree := False;
+    NeedCheckDirty := False;
+    DirtyMinX := MaxX;
+    DirtyMaxX := MinX;
+    DirtyMinY := MaxY;
+    DirtyMaxY := MinY;
+    for CY := MinY to MaxY do
+    begin
+      DY := CY - CellY;
+      DYSq := DY * DY;
+      if BlockSz > 0 then BlockY := CY div BlockSz else BlockY := MaxDirtyY + 1;
+      CellPtr := @World.Cells[CY, MinX];
+      PathPtr := @World.FPathGrid[CY, MinX];
+      for CX := MinX to MaxX do
+      begin
+        Cell := CellPtr^;
+        DX := CX - CellX;
+        if DYSq + DX * DX < RadiusSq then
+        begin
+          if Cell.Priority <> tag then
+          begin
+            if TrackChanges then
+            begin
+              Inc(ChangedCount);
+              if not NeedFullQuadTree then
+              begin
+                if ChangedCount <= cFullQuadTreeThreshold then
+                  World.RecalcCellQuadTreesByTag(CY, CX, tag)
+                else
+                  NeedFullQuadTree := True;
+              end;
+            end;
+            Cell.Priority := tag;
+            if BlockY <= MaxDirtyY then
+            begin
+              BlockX := CX div BlockSz;
+              if BlockX <= MaxDirtyX then
+              begin
+                if tag > 1 then
+                  World.FDirtyGrid[BlockY, BlockX].HasDetail := True
+                else if (tag = 1) or World.FDirtyGrid[BlockY, BlockX].HasDetail then
+                begin
+                  NeedCheckDirty := True;
+                  if CX < DirtyMinX then DirtyMinX := CX;
+                  if CX > DirtyMaxX then DirtyMaxX := CX;
+                  if CY < DirtyMinY then DirtyMinY := CY;
+                  if CY > DirtyMaxY then DirtyMaxY := CY;
+                end;
+              end;
+            end;
+          end;
+        end;
+        if Cell.Priority > 1 then PathPtr^.Cost := -2
+        else PathPtr^.Cost := 32767;
+        Inc(CellPtr);
+        Inc(PathPtr);
+      end;
+    end;
+    if NeedFullQuadTree then World.RecalcAllQuadTrees;
+    if NeedCheckDirty then World.UpdateRectPathCellChanged(DirtyMinY, DirtyMaxY, DirtyMinX, DirtyMaxX);
   end
   else
-    for DY := -R to R do
-      for DX := -R to R do
-        if (Cell.Y + DY >= 0) and (Cell.Y + DY < DMScript.FProject.FMap.FWorld.Height) then
-          if (Cell.X + DX >= 0) and (Cell.X + DX < DMScript.FProject.FMap.FWorld.Width) then
-            DMScript.FProject.FMap.FWorld.SetCellTag(Cell.Y + DY, Cell.X + DX, tag);
-  DMScript.FProject.FMap.FWorld.UpdatePathCells(Cell.X - R, Cell.X + R, Cell.Y - R, Cell.Y + R);
+  begin
+    if tag > 1 then NewPathCost := -2
+    else NewPathCost := 32767;
+    ChangedCount := 0;
+    NeedFullQuadTree := False;
+    NeedCheckDirty := False;
+    DirtyMinX := MaxX;
+    DirtyMaxX := MinX;
+    DirtyMinY := MaxY;
+    DirtyMaxY := MinY;
+    for CY := MinY to MaxY do
+    begin
+      if BlockSz > 0 then BlockY := CY div BlockSz else BlockY := MaxDirtyY + 1;
+      CellPtr := @World.Cells[CY, MinX];
+      PathPtr := @World.FPathGrid[CY, MinX];
+      for CX := MinX to MaxX do
+      begin
+        Cell := CellPtr^;
+        if Cell.Priority <> tag then
+        begin
+          if TrackChanges then
+          begin
+            Inc(ChangedCount);
+            if not NeedFullQuadTree then
+            begin
+              if ChangedCount <= cFullQuadTreeThreshold then
+                World.RecalcCellQuadTreesByTag(CY, CX, tag)
+              else
+                NeedFullQuadTree := True;
+            end;
+          end;
+          Cell.Priority := tag;
+          if BlockY <= MaxDirtyY then
+          begin
+            BlockX := CX div BlockSz;
+            if BlockX <= MaxDirtyX then
+            begin
+              if tag > 1 then
+                World.FDirtyGrid[BlockY, BlockX].HasDetail := True
+              else if (tag = 1) or World.FDirtyGrid[BlockY, BlockX].HasDetail then
+              begin
+                NeedCheckDirty := True;
+                if CX < DirtyMinX then DirtyMinX := CX;
+                if CX > DirtyMaxX then DirtyMaxX := CX;
+                if CY < DirtyMinY then DirtyMinY := CY;
+                if CY > DirtyMaxY then DirtyMaxY := CY;
+              end;
+            end;
+          end;
+        end;
+        PathPtr^.Cost := NewPathCost;
+        Inc(CellPtr);
+        Inc(PathPtr);
+      end;
+    end;
+    if NeedFullQuadTree then World.RecalcAllQuadTrees;
+    if NeedCheckDirty then World.UpdateRectPathCellChanged(DirtyMinY, DirtyMaxY, DirtyMinX, DirtyMaxX);
+  end;
 end;
 { @end $689F04 }
 
@@ -1564,29 +1904,54 @@ end;
 { @routine $68B494 DScriptMapReplaceTiles }
 function DScriptMapReplaceTiles(const oldtileind, newtileind: Integer; const swap: Boolean): Integer; stdcall;
 var
-  X, Y, I, J: Integer;
-  Surface: TXTileInf;
+  X, Y, I, J, W, H, SeasonCount: Integer;
+  Terrain: TXTerrain;
+  TD: TXTerrainData;
+  AnyChanged: Boolean;
 begin
-  if (oldtileind >= 0) and (oldtileind < DMScript.FProject.FMap.FSeasonSet.GetDefaultSeason.Count) and
-    (newtileind >= 0) and (newtileind < DMScript.FProject.FMap.FSeasonSet.GetDefaultSeason.Count) then
-    for X := 0 to DMScript.FProject.FMap.GetTerrain.TerrainData.Width - 1 do
-      for Y := 0 to DMScript.FProject.FMap.GetTerrain.TerrainData.Height - 1 do
-      begin
-        Surface := DMScript.FProject.FMap.GetTerrain.TerrainData.GetTileInf(X, Y);
+  Result := 0;
+  SeasonCount := DMScript.FProject.FMap.FSeasonSet.GetDefaultSeason.Count;
+  if (oldtileind >= 0) and (oldtileind < SeasonCount) and
+    (newtileind >= 0) and (newtileind < SeasonCount) then
+  begin
+    Terrain := DMScript.FProject.FMap.GetTerrain;
+    TD := Terrain.TerrainData;
+    W := TD.Width;
+    H := TD.Height;
+    AnyChanged := False;
+    for X := 0 to W - 1 do
+      for Y := 0 to H - 1 do
         for I := 0 to 1 do
           for J := 0 to 1 do
-            if Surface.Corners[I, J] = oldtileind then Surface.Corners[I, J] := newtileind
-            else if swap and (Surface.Corners[I, J] = newtileind) then Surface.Corners[I, J] := oldtileind;
-        DMScript.FProject.FMap.GetTerrain.TerrainData.SetTileInf(X, Y, Surface);
-      end;
+            if TD.Surfaces[X, Y].Corners[I, J] = oldtileind then
+            begin
+              TD.Surfaces[X, Y].Corners[I, J] := newtileind;
+              AnyChanged := True;
+            end
+            else if swap and (TD.Surfaces[X, Y].Corners[I, J] = newtileind) then
+            begin
+              TD.Surfaces[X, Y].Corners[I, J] := oldtileind;
+              AnyChanged := True;
+            end;
+    if AnyChanged and (Terrain.FHeightField <> nil) then
+      Terrain.FHeightField.DoChangeSectors;
+  end;
 end;
 { @end $68B494 }
 
 { @routine $68B5FC DScriptMapGetTileBlockByTileIndex }
 function DScriptMapGetTileBlockByTileIndex(const index: Integer): AnsiString; stdcall;
+var
+  Season: TXTerrainSet;
+  Block: TXTileBlock;
 begin
-  if (index >= 0) and (index < DMScript.FProject.FMap.FSeasonSet.GetDefaultSeason.Count) then
-    Result := DMScript.FProject.FMap.FSeasonSet.GetDefaultSeason.GetTileBlock(index).FTileBlockName
+  Season := DMScript.FProject.FMap.FSeasonSet.GetDefaultSeason;
+  if Cardinal(index) < Cardinal(Season.Tiles.Count) then
+  begin
+    Block := TXTileBlock(Season.Tiles.List^[index]);
+    if Block = nil then Block := Season.NullTile;
+    Result := Block.FTileBlockName;
+  end
   else
     Result := '';
 end;
@@ -1595,15 +1960,43 @@ end;
 { @routine $68B65C DScriptMapGetTileIndexByTileBlock }
 function DScriptMapGetTileIndexByTileBlock(const tile: AnsiString): Integer; stdcall;
 var
-  I: Integer;
+  Season: TXTerrainSet;
+  I, Cnt, Slot, CachedIdx: Integer;
+  Block: TXTileBlock;
 begin
   Result := -1;
-  for I := 0 to DMScript.FProject.FMap.FSeasonSet.GetDefaultSeason.Count - 1 do
-    if SameText(tile, DMScript.FProject.FMap.FSeasonSet.GetDefaultSeason.GetTileBlock(I).FTileBlockName) then
+  Season := DMScript.FProject.FMap.FSeasonSet.GetDefaultSeason;
+  Cnt := Season.Tiles.Count;
+  if Cnt <= 0 then Exit;
+  Slot := Integer(HashAsciiLower(tile) and TILE_BLOCK_CACHE_MASK);
+  if (gTileBlockCache[Slot].Season = Pointer(Season)) and
+     (gTileBlockCache[Slot].Count = Cnt) then
+  begin
+    CachedIdx := gTileBlockCache[Slot].TileIndex;
+    if Cardinal(CachedIdx) < Cardinal(Cnt) then
+    begin
+      Block := TXTileBlock(Season.Tiles.List^[CachedIdx]);
+      if Block = nil then Block := Season.NullTile;
+      if FastAsciiSameText(tile, Block.FTileBlockName) then
+      begin
+        Result := CachedIdx;
+        Exit;
+      end;
+    end;
+  end;
+  for I := 0 to Cnt - 1 do
+  begin
+    Block := TXTileBlock(Season.Tiles.List^[I]);
+    if Block = nil then Block := Season.NullTile;
+    if FastAsciiSameText(tile, Block.FTileBlockName) then
     begin
       Result := I;
-      Break;
+      gTileBlockCache[Slot].Season := Pointer(Season);
+      gTileBlockCache[Slot].Count := Cnt;
+      gTileBlockCache[Slot].TileIndex := I;
+      Exit;
     end;
+  end;
 end;
 { @end $68B65C }
 

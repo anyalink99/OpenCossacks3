@@ -277,7 +277,10 @@ type
     FLayoutAnchorX: Integer;
     FLayoutAnchorY: Integer;
     FLayoutAnchorH: Integer;
+    FUIScale: Single;
+    FBarScale: Single;
     function EffectiveFpsMode: Integer;
+    function ReplayBarFontId: Integer;
     function IsSettingsVisible: Boolean;
     function IsSettingsDocked: Boolean;
     procedure EnsureLayout(ViewportW, ViewportH: Integer);
@@ -2309,6 +2312,8 @@ begin
   FLayoutAnchorX := 0;
   FLayoutAnchorY := 0;
   FLayoutAnchorH := 0;
+  FUIScale := 1.0;
+  FBarScale := 1.0;
 end;
 
 procedure TReplayLiveOverlay.SetState(const AState: TReplayOverlayState);
@@ -2450,6 +2455,14 @@ begin
     Result := OVERLAY_FPS_FULL
   else
     Result := OVERLAY_FPS_OFF;
+end;
+
+function TReplayLiveOverlay.ReplayBarFontId: Integer;
+begin
+  if FBarScale >= 1.18 then
+    Result := C3UI_FONT_BODY
+  else
+    Result := C3UI_FONT_SMALL;
 end;
 
 function TReplayLiveOverlay.IsSettingsVisible: Boolean;
@@ -2625,15 +2638,17 @@ end;
 
 procedure TReplayLiveOverlay.EnsureLayout(ViewportW, ViewportH: Integer);
 var
+  S, BS, MaxBarW: Single;
   BarW, BarH, BarX, BarY: Single;
-  CurX, Row2Y, BtnH: Single;
-  ColW, ColH: Single;
+  PadX, CurX, Row2Y, BtnH, Gap, SpeedGap, DivZone: Single;
+  ColW, ColH, CollapseW, CollapseH, TrackH: Single;
   PanelW, PanelH, PanelX, PanelY: Single;
   Docked: Boolean;
   I: Integer;
   Ctrl: TOverlayControlId;
 const
-  SpeedWidths: array[0..OVERLAY_SPEED_COUNT - 1] of Single = (34, 24, 24, 24, 24, 30);
+  cBaseBarW = 840.0;
+  SpeedWidths: array[0..OVERLAY_SPEED_COUNT - 1] of Single = (44, 34, 34, 34, 34, 40);
 begin
   if (ViewportW <= 0) or (ViewportH <= 0) then
     Exit;
@@ -2654,62 +2669,99 @@ begin
   FLayoutAnchorY := FState.NativeSettingsAnchorY;
   FLayoutAnchorH := FState.NativeSettingsAnchorH;
 
+  { Resolution-aware UI scale: 1.0x at <=1080p, 1.33x at 1440p, 1.5x at 4K }
+  S := ClampDouble(ViewportH / 1080.0, 1.0, 1.5);
+  FUIScale := S;
+  MaxBarW := ViewportW - 24.0;
+  if cBaseBarW * S > MaxBarW then
+    BS := MaxBarW / cBaseBarW
+  else
+    BS := S;
+  if BS < 0.72 then
+    BS := 0.72;
+  FBarScale := BS;
+
   for Ctrl := ocBtnStart to ocBtnHideBar do
     FBtnRects[Ctrl] := MakeOverlayRect(0, 0, 0, 0);
 
   { Collapsed Replay Pill (bottom-center, compact dark-oak pill) }
-  ColW := 148.0;
-  ColH := 26.0;
+  ColW := Round(168.0 * S);
+  ColH := Round(28.0 * S);
   FCollapsedRect := MakeOverlayRect(
     Int((ViewportW - ColW) * 0.5),
-    ViewportH - ColH - 8.0,
+    ViewportH - ColH - Round(10.0 * S),
     ColW, ColH);
   if FCollapsedRect.Y < 8.0 then
     FCollapsedRect.Y := 8.0;
 
-  { Expanded Replay Control Bar (bottom-center, 656x68 px, clear of minimap & unit panel) }
-  BarW := 656.0;
-  if ViewportW - 24 < BarW then
-    BarW := ViewportW - 24;
+  { Expanded Replay Control Bar (bottom-center, spacious & scaled for 1080p/1440p/4K) }
+  BarW := Round(cBaseBarW * BS);
+  if ViewportW - 24.0 < BarW then
+    BarW := ViewportW - 24.0;
   if BarW < 460.0 then
     BarW := 460.0;
-  BarH := 68.0;
+  BarH := Round(78.0 * BS);
   BarX := Int((ViewportW - BarW) * 0.5);
-  BarY := ViewportH - 76.0;
+  BarY := ViewportH - BarH - Round(10.0 * BS);
   if BarY < 8.0 then
     BarY := 8.0;
   FBarRect := MakeOverlayRect(BarX, BarY, BarW, BarH);
 
-  { Row 1: Sleek 10px beveled bronze timeline track + top-right collapse button }
-  FBtnRects[ocBtnCollapse] := MakeOverlayRect(BarX + BarW - 30.0, BarY + 7.0, 22.0, 18.0);
-  FTrackRect := MakeOverlayRect(BarX + 12.0, BarY + 11.0, BarW - 50.0, 10.0);
+  { Row 1: Beveled bronze timeline track + top-right collapse button }
+  PadX := Round(14.0 * BS);
+  CollapseW := Round(26.0 * BS);
+  CollapseH := Round(20.0 * BS);
+  FBtnRects[ocBtnCollapse] := MakeOverlayRect(
+    BarX + BarW - PadX - CollapseW,
+    BarY + Round(8.0 * BS),
+    CollapseW, CollapseH);
+
+  TrackH := Round(11.0 * BS);
+  FTrackRect := MakeOverlayRect(
+    BarX + PadX,
+    BarY + Round(13.0 * BS),
+    (FBtnRects[ocBtnCollapse].X - Round(10.0 * BS)) - (BarX + PadX),
+    TrackH);
   if FTrackRect.W < 100.0 then
     FTrackRect.W := 100.0;
-  FTrackHitRect := MakeOverlayRect(FTrackRect.X - 4.0, FTrackRect.Y - 6.0,
-    FTrackRect.W + 8.0, FTrackRect.H + 12.0);
+  FTrackHitRect := MakeOverlayRect(
+    FTrackRect.X - Round(5.0 * BS),
+    FTrackRect.Y - Round(8.0 * BS),
+    FTrackRect.W + Round(10.0 * BS),
+    FTrackRect.H + Round(16.0 * BS));
 
   { Row 2: Play/Pause, -30с, -10с, +10с, +30с | 0.5x..16x | Снимок | Time + Snap badge }
-  Row2Y := BarY + 32.0;
-  BtnH := 26.0;
-  CurX := BarX + 10.0;
+  Row2Y := BarY + Round(38.0 * BS);
+  BtnH := Round(30.0 * BS);
+  Gap := Round(6.0 * BS);
+  SpeedGap := Round(5.0 * BS);
+  DivZone := Round(16.0 * BS);
+  CurX := BarX + PadX;
 
-  FBtnRects[ocBtnPlayPause] := MakeOverlayRect(CurX, Row2Y, 56.0, BtnH); CurX := CurX + 59.0;
-  FBtnRects[ocBtnBack30]    := MakeOverlayRect(CurX, Row2Y, 38.0, BtnH); CurX := CurX + 40.0;
-  FBtnRects[ocBtnBack10]    := MakeOverlayRect(CurX, Row2Y, 38.0, BtnH); CurX := CurX + 40.0;
-  FBtnRects[ocBtnFwd10]     := MakeOverlayRect(CurX, Row2Y, 38.0, BtnH); CurX := CurX + 40.0;
-  FBtnRects[ocBtnFwd30]     := MakeOverlayRect(CurX, Row2Y, 38.0, BtnH); CurX := CurX + 47.0;
+  FBtnRects[ocBtnPlayPause] := MakeOverlayRect(CurX, Row2Y, Round(68.0 * BS), BtnH);
+  CurX := CurX + FBtnRects[ocBtnPlayPause].W + Gap;
+  FBtnRects[ocBtnBack30] := MakeOverlayRect(CurX, Row2Y, Round(48.0 * BS), BtnH);
+  CurX := CurX + FBtnRects[ocBtnBack30].W + Gap;
+  FBtnRects[ocBtnBack10] := MakeOverlayRect(CurX, Row2Y, Round(48.0 * BS), BtnH);
+  CurX := CurX + FBtnRects[ocBtnBack10].W + Gap;
+  FBtnRects[ocBtnFwd10] := MakeOverlayRect(CurX, Row2Y, Round(48.0 * BS), BtnH);
+  CurX := CurX + FBtnRects[ocBtnFwd10].W + Gap;
+  FBtnRects[ocBtnFwd30] := MakeOverlayRect(CurX, Row2Y, Round(48.0 * BS), BtnH);
+  CurX := CurX + FBtnRects[ocBtnFwd30].W + DivZone;
 
-  { Speed pill selector }
+  { Speed pill selector (0.5x..16x) }
   for I := 0 to OVERLAY_SPEED_COUNT - 1 do
   begin
     FBtnRects[TOverlayControlId(Ord(ocBtnSpeed0) + I)] :=
-      MakeOverlayRect(CurX, Row2Y, SpeedWidths[I], BtnH);
-    CurX := CurX + SpeedWidths[I] + 2.0;
+      MakeOverlayRect(CurX, Row2Y, Round(SpeedWidths[I] * BS), BtnH);
+    CurX := CurX + FBtnRects[TOverlayControlId(Ord(ocBtnSpeed0) + I)].W;
+    if I < OVERLAY_SPEED_COUNT - 1 then
+      CurX := CurX + SpeedGap;
   end;
 
   { Divider + manual snapshot button }
-  CurX := CurX + 7.0;
-  FBtnRects[ocBtnSnapshot] := MakeOverlayRect(CurX, Row2Y, 62.0, BtnH);
+  CurX := CurX + DivZone;
+  FBtnRects[ocBtnSnapshot] := MakeOverlayRect(CurX, Row2Y, Round(78.0 * BS), BtnH);
 
   { Fallback F10 Settings Panel (only used if XNativeSettingsInjector is not wired) }
   PanelH := 436.0;
@@ -3492,11 +3544,11 @@ end;
 
 procedure TReplayLiveOverlay.RenderFpsBadge;
 var
-  Mode: Integer;
-  PillW, PillH, PillX, PillY, TextY: Single;
+  Mode, MainFont, UnitFont: Integer;
+  S, PillW, PillH, PillX, PillY, TextY, UnitY, MarginX, TopY: Single;
   PillRect, ExtraRect: TOverlayRect;
   FpsStr, MsStr, MemStr: AnsiString;
-  ExtraW: Single;
+  ExtraW, ExtraH: Single;
 begin
   Mode := EffectiveFpsMode;
   if Mode = OVERLAY_FPS_OFF then
@@ -3504,33 +3556,49 @@ begin
 
   RefreshHudMetricsIfDue;
 
-  { FIXED pill width so the HUD NEVER resizes or jitters when numbers change! }
-  PillH := 26.0;
-  if Mode = OVERLAY_FPS_SIMPLE then
-    PillW := 102.0
+  S := FUIScale;
+  if S < 1.0 then S := 1.0;
+  if S >= 1.2 then
+  begin
+    MainFont := C3UI_FONT_TITLE;
+    UnitFont := C3UI_FONT_BODY;
+  end
   else
-    PillW := 284.0;
+  begin
+    MainFont := C3UI_FONT_BODY;
+    UnitFont := C3UI_FONT_SMALL;
+  end;
+
+  { FIXED resolution-scaled pill width so the HUD NEVER resizes or jitters when numbers change! }
+  PillH := Round(28.0 * S);
+  if Mode = OVERLAY_FPS_SIMPLE then
+    PillW := Round(112.0 * S)
+  else
+    PillW := Round(306.0 * S);
+
+  MarginX := Round(14.0 * S);
+  TopY := Round(44.0 * S);
 
   case FState.FpsOverlayCorner of
     OVERLAY_CORNER_TOP_LEFT:
       begin
-        PillX := 14.0;
-        PillY := 44.0; { Cleanly below top resource bar }
+        PillX := MarginX;
+        PillY := TopY; { Cleanly below top resource bar }
       end;
     OVERLAY_CORNER_BOTTOM_LEFT:
       begin
-        PillX := 14.0;
-        PillY := FViewportH - PillH - 14.0;
+        PillX := MarginX;
+        PillY := FViewportH - PillH - MarginX;
       end;
     OVERLAY_CORNER_BOTTOM_RIGHT:
       begin
-        PillX := FViewportW - PillW - 14.0;
-        PillY := FViewportH - PillH - 14.0;
+        PillX := FViewportW - PillW - MarginX;
+        PillY := FViewportH - PillH - MarginX;
       end;
   else { OVERLAY_CORNER_TOP_RIGHT }
     begin
-      PillX := FViewportW - PillW - 14.0;
-      PillY := 44.0; { Cleanly below Game Menu / top resource bar }
+      PillX := FViewportW - PillW - MarginX;
+      PillY := TopY; { Cleanly below Game Menu / top resource bar }
     end;
   end;
 
@@ -3541,15 +3609,16 @@ begin
   { Smoked-oak & bronze pill matching Cossacks 3's top resource bar }
   C3UIDrawDarkOakPanel(PillRect, 0.96);
 
-  TextY := PillRect.Y + (PillRect.H - C3UILineHeight(C3UI_FONT_BODY)) * 0.5 - 0.5;
+  TextY := PillRect.Y + (PillRect.H - C3UILineHeight(MainFont)) * 0.5 - 0.5;
+  UnitY := PillRect.Y + (PillRect.H - C3UILineHeight(UnitFont)) * 0.5 + 0.5;
   FpsStr := AnsiString(IntToStr(FDisplayFps));
 
   if Mode = OVERLAY_FPS_SIMPLE then
   begin
     { Mode 1: FPS 144 (right-aligned fixed 4-digit tabular slot) }
-    C3UIDrawText(C3UI_FONT_BODY, PillRect.X + 12.0, TextY, 'FPS',
+    C3UIDrawText(MainFont, PillRect.X + Round(14.0 * S), TextY, 'FPS',
       C3_SUBGOLD_R, C3_SUBGOLD_G, C3_SUBGOLD_B, 1.0, True);
-    C3UIDrawTextRight(C3UI_FONT_BODY, PillRect.X + PillRect.W - 12.0, TextY, FpsStr,
+    C3UIDrawTextRight(MainFont, PillRect.X + PillRect.W - Round(14.0 * S), TextY, FpsStr,
       C3_GOLD_R, C3_GOLD_G, C3_GOLD_B, 1.0, True);
   end
   else
@@ -3558,41 +3627,42 @@ begin
     MsStr := FormatOverlayFloat1(FDisplayFrameMs);
     MemStr := AnsiString(IntToStr(FDisplayMemMB));
 
-    C3UIDrawText(C3UI_FONT_BODY, PillRect.X + 12.0, TextY, 'FPS',
+    C3UIDrawText(MainFont, PillRect.X + Round(14.0 * S), TextY, 'FPS',
       C3_SUBGOLD_R, C3_SUBGOLD_G, C3_SUBGOLD_B, 1.0, True);
-    C3UIDrawTextRight(C3UI_FONT_BODY, PillRect.X + 82.0, TextY, FpsStr,
+    C3UIDrawTextRight(MainFont, PillRect.X + Round(94.0 * S), TextY, FpsStr,
       C3_GOLD_R, C3_GOLD_G, C3_GOLD_B, 1.0, True);
 
-    C3UIDrawText(C3UI_FONT_BODY, PillRect.X + 91.0, TextY, '•',
+    C3UIDrawText(UnitFont, PillRect.X + Round(104.0 * S), UnitY, '•',
       C3_MUTED_R, C3_MUTED_G, C3_MUTED_B, 0.95, True);
 
-    C3UIDrawTextRight(C3UI_FONT_BODY, PillRect.X + 146.0, TextY, MsStr,
+    C3UIDrawTextRight(MainFont, PillRect.X + Round(162.0 * S), TextY, MsStr,
       C3_TEXT_R, C3_TEXT_G, C3_TEXT_B, 1.0, True);
-    C3UIDrawText(C3UI_FONT_SMALL, PillRect.X + 150.0, TextY + 1.5, 'мс',
+    C3UIDrawText(UnitFont, PillRect.X + Round(167.0 * S), UnitY, 'мс',
       C3_MUTED_R + 0.14, C3_MUTED_G + 0.12, C3_MUTED_B + 0.10, 1.0, True);
 
-    C3UIDrawText(C3UI_FONT_BODY, PillRect.X + 178.0, TextY, '•',
+    C3UIDrawText(UnitFont, PillRect.X + Round(198.0 * S), UnitY, '•',
       C3_MUTED_R, C3_MUTED_G, C3_MUTED_B, 0.95, True);
 
-    C3UIDrawTextRight(C3UI_FONT_BODY, PillRect.X + 244.0, TextY, MemStr,
+    C3UIDrawTextRight(MainFont, PillRect.X + Round(266.0 * S), TextY, MemStr,
       C3_TEXT_R, C3_TEXT_G, C3_TEXT_B, 1.0, True);
-    C3UIDrawText(C3UI_FONT_SMALL, PillRect.X + 248.0, TextY + 1.5, 'МБ',
+    C3UIDrawText(UnitFont, PillRect.X + Round(271.0 * S), UnitY, 'МБ',
       C3_MUTED_R + 0.14, C3_MUTED_G + 0.12, C3_MUTED_B + 0.10, 1.0, True);
   end;
 
   { Optional compact seeking status pill neatly tucked below/above FPS pill }
   if FState.ExtraBadgeText <> '' then
   begin
-    ExtraW := C3UIMeasureText(C3UI_FONT_SMALL, FState.ExtraBadgeText) + 20.0;
-    if ExtraW < 110.0 then ExtraW := 110.0;
+    ExtraH := Round(24.0 * S);
+    ExtraW := C3UIMeasureText(UnitFont, FState.ExtraBadgeText) + Round(22.0 * S);
+    if ExtraW < Round(120.0 * S) then ExtraW := Round(120.0 * S);
     if (FState.FpsOverlayCorner = OVERLAY_CORNER_BOTTOM_LEFT) or
        (FState.FpsOverlayCorner = OVERLAY_CORNER_BOTTOM_RIGHT) then
-      ExtraRect := MakeOverlayRect(PillRect.X + PillRect.W - ExtraW, PillRect.Y - 26.0, ExtraW, 22.0)
+      ExtraRect := MakeOverlayRect(PillRect.X + PillRect.W - ExtraW, PillRect.Y - ExtraH - Round(4.0 * S), ExtraW, ExtraH)
     else
-      ExtraRect := MakeOverlayRect(PillRect.X + PillRect.W - ExtraW, PillRect.Y + PillRect.H + 4.0, ExtraW, 22.0);
+      ExtraRect := MakeOverlayRect(PillRect.X + PillRect.W - ExtraW, PillRect.Y + PillRect.H + Round(4.0 * S), ExtraW, ExtraH);
     if ExtraRect.X < 8.0 then ExtraRect.X := 8.0;
     C3UIDrawDarkOakPanel(ExtraRect, 0.94);
-    C3UIDrawTextCentered(C3UI_FONT_SMALL, ExtraRect, FState.ExtraBadgeText,
+    C3UIDrawTextCentered(UnitFont, ExtraRect, FState.ExtraBadgeText,
       C3_GOLD_R, C3_GOLD_G, C3_GOLD_B, 1.0, True);
   end;
 end;
@@ -3603,16 +3673,21 @@ const
     '0.5x', '1x', '2x', '4x', '8x', '16x'
   );
 var
-  ProgressNorm, FillW, KnobX, Div1X, Div2X, SnapX: Single;
+  BS, ProgressNorm, FillW, KnobX, Div1X, Div2X, SnapX: Single;
   CurTimeStr, TotTimeStr, SnapStr, TipText, PlayLabel, PillCaption, SpdStr: AnsiString;
-  I: Integer;
+  I, BtnFont, PillFont: Integer;
   Ctrl: TOverlayControlId;
   R, TipRect, SnapBadgeRect, TimeAreaRect: TOverlayRect;
   IsHover, IsActive: Boolean;
-  TipW, TipX, TipY, TextY, ArrowR, ArrowG, ArrowB: Single;
+  TipW, TipH, TipX, TipY, TextY, SnapBadgeW, PadX, ArrowR, ArrowG, ArrowB: Single;
 begin
   if not (FState.ReplayActive and FState.ShowReplayBar) then
     Exit;
+
+  BS := FBarScale;
+  if BS < 0.72 then BS := 1.0;
+  BtnFont := ReplayBarFontId;
+  if FUIScale >= 1.18 then PillFont := C3UI_FONT_BODY else PillFont := C3UI_FONT_SMALL;
 
   { Collapsed state: compact dark-oak & bronze toggle pill "▲ Реплей 1x" }
   if FState.ReplayCollapsed then
@@ -3641,10 +3716,10 @@ begin
     begin
       ArrowR := C3_TEXT_R; ArrowG := C3_TEXT_G; ArrowB := C3_TEXT_B;
     end;
-    C3UIDrawArrowTriangle(FCollapsedRect.X + 15.0, FCollapsedRect.Y + FCollapsedRect.H * 0.5,
-      8.0, C3UI_ARROW_UP, ArrowR, ArrowG, ArrowB, 1.0);
-    C3UIDrawText(C3UI_FONT_SMALL, FCollapsedRect.X + 27.0,
-      FCollapsedRect.Y + (FCollapsedRect.H - C3UILineHeight(C3UI_FONT_SMALL)) * 0.5 - 0.5,
+    C3UIDrawArrowTriangle(FCollapsedRect.X + Round(16.0 * FUIScale), FCollapsedRect.Y + FCollapsedRect.H * 0.5,
+      8.5 * FUIScale, C3UI_ARROW_UP, ArrowR, ArrowG, ArrowB, 1.0);
+    C3UIDrawText(PillFont, FCollapsedRect.X + Round(30.0 * FUIScale),
+      FCollapsedRect.Y + (FCollapsedRect.H - C3UILineHeight(PillFont)) * 0.5 - 0.5,
       PillCaption, ArrowR, ArrowG, ArrowB, 1.0, True);
     Exit;
   end;
@@ -3655,13 +3730,13 @@ begin
   { Top-right collapse button (▼) }
   R := FBtnRects[ocBtnCollapse];
   IsHover := (FHoveredControl = ocBtnCollapse);
-  C3UIDrawButton(R, '', C3UI_FONT_SMALL, IsHover, False, False, 1.0);
+  C3UIDrawButton(R, '', BtnFont, IsHover, False, False, 1.0);
   if IsHover then begin ArrowR := C3_GOLD_R; ArrowG := C3_GOLD_G; ArrowB := C3_GOLD_B; end
   else begin ArrowR := C3_TEXT_R; ArrowG := C3_TEXT_G; ArrowB := C3_TEXT_B; end;
-  C3UIDrawArrowTriangle(R.X + R.W * 0.5, R.Y + R.H * 0.5 + 0.5, 7.5,
+  C3UIDrawArrowTriangle(R.X + R.W * 0.5, R.Y + R.H * 0.5 + 0.5, 7.5 * BS,
     C3UI_ARROW_DOWN, ArrowR, ArrowG, ArrowB, 1.0);
 
-  { Row 1: Sleek beveled bronze timeline track (height 10px) }
+  { Row 1: Sleek beveled bronze timeline track }
   C3UIDrawGradientRectV(FTrackRect.X, FTrackRect.Y, FTrackRect.W, FTrackRect.H,
     C3_TRACK_R, C3_TRACK_G, C3_TRACK_B, 0.98,
     0.115, 0.082, 0.050, 0.98);
@@ -3691,11 +3766,11 @@ begin
   begin
     SnapX := FTrackRect.X + 1.0 + (FTrackRect.W - 2.0) * FState.SnapshotPositions[I];
     { Soft outer glow }
-    C3UIDrawDiamond(SnapX, FTrackRect.Y + FTrackRect.H * 0.5, 6.2,
+    C3UIDrawDiamond(SnapX, FTrackRect.Y + FTrackRect.H * 0.5, 6.2 * BS,
       C3_SNAP_R, C3_SNAP_G, C3_SNAP_B, 0.24,
       C3_SNAP_R, C3_SNAP_G, C3_SNAP_B, 0.0);
     { Crisp inner diamond }
-    C3UIDrawDiamond(SnapX, FTrackRect.Y + FTrackRect.H * 0.5, 4.2,
+    C3UIDrawDiamond(SnapX, FTrackRect.Y + FTrackRect.H * 0.5, 4.2 * BS,
       C3_SNAP_R, C3_SNAP_G, C3_SNAP_B, 0.96,
       C3_SHADOW_R, C3_SHADOW_G, C3_SHADOW_B, 0.95);
   end;
@@ -3704,16 +3779,16 @@ begin
   KnobX := FTrackRect.X + FTrackRect.W * ProgressNorm;
   if FIsDraggingScrubber or (FHoveredControl = ocScrubber) then
   begin
-    C3UIDrawDiamond(KnobX, FTrackRect.Y + FTrackRect.H * 0.5, 8.5,
+    C3UIDrawDiamond(KnobX, FTrackRect.Y + FTrackRect.H * 0.5, 8.8 * BS,
       C3_GOLD_R, C3_GOLD_G, C3_GOLD_B, 0.30,
       C3_GOLD_R, C3_GOLD_G, C3_GOLD_B, 0.0);
-    C3UIDrawDiamond(KnobX, FTrackRect.Y + FTrackRect.H * 0.5, 6.5,
+    C3UIDrawDiamond(KnobX, FTrackRect.Y + FTrackRect.H * 0.5, 6.8 * BS,
       1.0, 0.95, 0.78, 1.0,
       C3_SHADOW_R, C3_SHADOW_G, C3_SHADOW_B, 0.98);
   end
   else
   begin
-    C3UIDrawDiamond(KnobX, FTrackRect.Y + FTrackRect.H * 0.5, 5.5,
+    C3UIDrawDiamond(KnobX, FTrackRect.Y + FTrackRect.H * 0.5, 5.8 * BS,
       C3_GOLD_R, C3_GOLD_G, C3_GOLD_B, 0.98,
       C3_SHADOW_R, C3_SHADOW_G, C3_SHADOW_B, 0.95);
   end;
@@ -3722,35 +3797,36 @@ begin
   if FScrubberHoverActive or FIsDraggingScrubber then
   begin
     TipText := FormatOverlayTimeMMSS(FScrubberHoverNorm * EffectiveTotalTimeSec);
-    TipW := C3UIMeasureText(C3UI_FONT_SMALL, TipText) + 18.0;
-    if TipW < 54.0 then TipW := 54.0;
+    TipH := Round(24.0 * BS);
+    TipW := C3UIMeasureText(BtnFont, TipText) + Round(20.0 * BS);
+    if TipW < Round(60.0 * BS) then TipW := Round(60.0 * BS);
     TipX := FTrackRect.X + FTrackRect.W * FScrubberHoverNorm - TipW * 0.5;
     if TipX < FBarRect.X + 4.0 then
       TipX := FBarRect.X + 4.0;
     if TipX + TipW > FBarRect.X + FBarRect.W - 4.0 then
       TipX := FBarRect.X + FBarRect.W - 4.0 - TipW;
-    TipY := FBarRect.Y - 26.0;
-    TipRect := MakeOverlayRect(TipX, TipY, TipW, 22.0);
+    TipY := FBarRect.Y - TipH - Round(4.0 * BS);
+    TipRect := MakeOverlayRect(TipX, TipY, TipW, TipH);
     C3UIDrawDarkOakPanel(TipRect, 0.97);
-    C3UIDrawTextCentered(C3UI_FONT_SMALL, TipRect, TipText,
+    C3UIDrawTextCentered(BtnFont, TipRect, TipText,
       C3_GOLD_R, C3_GOLD_G, C3_GOLD_B, 1.0, True);
   end;
 
   { Row 2: Transport buttons (Пауза/Пуск, -30с, -10с, +10с, +30с) }
   if FState.IsPaused then PlayLabel := 'Пуск' else PlayLabel := 'Пауза';
-  C3UIDrawButton(FBtnRects[ocBtnPlayPause], PlayLabel, C3UI_FONT_SMALL,
+  C3UIDrawButton(FBtnRects[ocBtnPlayPause], PlayLabel, BtnFont,
     FHoveredControl = ocBtnPlayPause, FState.IsPaused, True, 1.0);
-  C3UIDrawButton(FBtnRects[ocBtnBack30], '-30с', C3UI_FONT_SMALL,
+  C3UIDrawButton(FBtnRects[ocBtnBack30], '-30с', BtnFont,
     FHoveredControl = ocBtnBack30, False, False, 1.0);
-  C3UIDrawButton(FBtnRects[ocBtnBack10], '-10с', C3UI_FONT_SMALL,
+  C3UIDrawButton(FBtnRects[ocBtnBack10], '-10с', BtnFont,
     FHoveredControl = ocBtnBack10, False, False, 1.0);
-  C3UIDrawButton(FBtnRects[ocBtnFwd10], '+10с', C3UI_FONT_SMALL,
+  C3UIDrawButton(FBtnRects[ocBtnFwd10], '+10с', BtnFont,
     FHoveredControl = ocBtnFwd10, False, False, 1.0);
-  C3UIDrawButton(FBtnRects[ocBtnFwd30], '+30с', C3UI_FONT_SMALL,
+  C3UIDrawButton(FBtnRects[ocBtnFwd30], '+30с', BtnFont,
     FHoveredControl = ocBtnFwd30, False, False, 1.0);
 
   { Bronze divider 1 }
-  Div1X := FBtnRects[ocBtnFwd30].X + FBtnRects[ocBtnFwd30].W + 4.0;
+  Div1X := (FBtnRects[ocBtnFwd30].X + FBtnRects[ocBtnFwd30].W + FBtnRects[ocBtnSpeed0].X) * 0.5;
   C3UIDrawVLine(Div1X, FBtnRects[ocBtnPlayPause].Y + 3.0,
     FBtnRects[ocBtnPlayPause].Y + FBtnRects[ocBtnPlayPause].H - 3.0,
     C3_BRONZE_R, C3_BRONZE_G, C3_BRONZE_B, 0.65);
@@ -3761,38 +3837,43 @@ begin
     Ctrl := TOverlayControlId(Ord(ocBtnSpeed0) + I);
     IsHover := (FHoveredControl = Ctrl);
     IsActive := Abs(FState.SpeedMultiplier - OVERLAY_SPEED_PRESETS[I]) < 0.05;
-    C3UIDrawButton(FBtnRects[Ctrl], SpeedLabels[I], C3UI_FONT_SMALL,
+    C3UIDrawButton(FBtnRects[Ctrl], SpeedLabels[I], BtnFont,
       IsHover, IsActive, False, 1.0);
   end;
 
   { Bronze divider 2 }
-  Div2X := FBtnRects[ocBtnSpeed5].X + FBtnRects[ocBtnSpeed5].W + 4.0;
+  Div2X := (FBtnRects[ocBtnSpeed5].X + FBtnRects[ocBtnSpeed5].W + FBtnRects[ocBtnSnapshot].X) * 0.5;
   C3UIDrawVLine(Div2X, FBtnRects[ocBtnPlayPause].Y + 3.0,
     FBtnRects[ocBtnPlayPause].Y + FBtnRects[ocBtnPlayPause].H - 3.0,
     C3_BRONZE_R, C3_BRONZE_G, C3_BRONZE_B, 0.65);
 
   { Manual snapshot button }
-  C3UIDrawButton(FBtnRects[ocBtnSnapshot], 'Снимок', C3UI_FONT_SMALL,
+  C3UIDrawButton(FBtnRects[ocBtnSnapshot], 'Снимок', BtnFont,
     FHoveredControl = ocBtnSnapshot, False, True, 1.0);
 
   { Snapshot counter badge on far right: "3 сн." }
+  PadX := Round(14.0 * BS);
+  SnapBadgeW := Round(56.0 * BS);
   SnapStr := AnsiString(IntToStr(FState.SnapshotCount) + ' сн.');
-  SnapBadgeRect := MakeOverlayRect(FBarRect.X + FBarRect.W - 54.0,
-    FBtnRects[ocBtnSnapshot].Y + 2.0, 44.0, 22.0);
+  SnapBadgeRect := MakeOverlayRect(
+    FBarRect.X + FBarRect.W - PadX - SnapBadgeW,
+    FBtnRects[ocBtnSnapshot].Y + Round(2.0 * BS),
+    SnapBadgeW,
+    FBtnRects[ocBtnSnapshot].H - Round(4.0 * BS));
   C3UIDrawGradientRectV(SnapBadgeRect.X, SnapBadgeRect.Y, SnapBadgeRect.W, SnapBadgeRect.H,
     0.115, 0.086, 0.055, 0.94, 0.075, 0.055, 0.035, 0.94);
   if FState.SnapshotCount > 0 then
   begin
     C3UIDrawRectBorder(SnapBadgeRect.X, SnapBadgeRect.Y, SnapBadgeRect.W, SnapBadgeRect.H,
       C3_SNAP_R, C3_SNAP_G, C3_SNAP_B, 0.65);
-    C3UIDrawTextCentered(C3UI_FONT_SMALL, SnapBadgeRect, SnapStr,
+    C3UIDrawTextCentered(BtnFont, SnapBadgeRect, SnapStr,
       C3_SNAP_R, C3_SNAP_G, C3_SNAP_B, 1.0, True);
   end
   else
   begin
     C3UIDrawRectBorder(SnapBadgeRect.X, SnapBadgeRect.Y, SnapBadgeRect.W, SnapBadgeRect.H,
       C3_BRONZE_DK_R, C3_BRONZE_DK_G, C3_BRONZE_DK_B, 0.70);
-    C3UIDrawTextCentered(C3UI_FONT_SMALL, SnapBadgeRect, SnapStr,
+    C3UIDrawTextCentered(BtnFont, SnapBadgeRect, SnapStr,
       C3_MUTED_R, C3_MUTED_G, C3_MUTED_B, 1.0, True);
   end;
 
@@ -3800,12 +3881,12 @@ begin
   CurTimeStr := FormatOverlayTimeMMSS(EffectiveCurrentTimeSec);
   TotTimeStr := FormatOverlayTimeMMSS(EffectiveTotalTimeSec);
   TimeAreaRect := MakeOverlayRect(
-    FBtnRects[ocBtnSnapshot].X + FBtnRects[ocBtnSnapshot].W + 6.0,
+    FBtnRects[ocBtnSnapshot].X + FBtnRects[ocBtnSnapshot].W + Round(8.0 * BS),
     FBtnRects[ocBtnSnapshot].Y,
-    SnapBadgeRect.X - (FBtnRects[ocBtnSnapshot].X + FBtnRects[ocBtnSnapshot].W + 12.0),
+    SnapBadgeRect.X - (FBtnRects[ocBtnSnapshot].X + FBtnRects[ocBtnSnapshot].W + Round(18.0 * BS)),
     FBtnRects[ocBtnSnapshot].H);
-  TextY := TimeAreaRect.Y + (TimeAreaRect.H - C3UILineHeight(C3UI_FONT_SMALL)) * 0.5 - 0.5;
-  C3UIDrawTextRight(C3UI_FONT_SMALL, TimeAreaRect.X + TimeAreaRect.W, TextY,
+  TextY := TimeAreaRect.Y + (TimeAreaRect.H - C3UILineHeight(BtnFont)) * 0.5 - 0.5;
+  C3UIDrawTextRight(BtnFont, TimeAreaRect.X + TimeAreaRect.W, TextY,
     CurTimeStr + ' / ' + TotTimeStr, C3_TEXT_R, C3_TEXT_G, C3_TEXT_B, 1.0, True);
 end;
 
@@ -3888,7 +3969,7 @@ end;
 procedure TReplayLiveOverlay.RenderToast;
 var
   Elapsed, Remaining: Int64;
-  Alpha, ToastW, ToastX, ToastY: Single;
+  S, Alpha, ToastW, ToastH, ToastX, ToastY: Single;
   ToastRect: TOverlayRect;
 begin
   if not HasActiveToast then
@@ -3904,23 +3985,26 @@ begin
   else
     Alpha := 1.0;
 
-  ToastW := C3UIMeasureText(C3UI_FONT_BODY, FToastText) + 32.0;
-  if ToastW < 150.0 then
-    ToastW := 150.0;
+  S := FUIScale;
+  if S < 1.0 then S := 1.0;
+  ToastH := Round(30.0 * S);
+  ToastW := C3UIMeasureText(C3UI_FONT_BODY, FToastText) + Round(36.0 * S);
+  if ToastW < Round(160.0 * S) then
+    ToastW := Round(160.0 * S);
   ToastX := Int((FViewportW - ToastW) * 0.5);
   if FState.ReplayActive and FState.ShowReplayBar then
   begin
     if FState.ReplayCollapsed then
-      ToastY := FCollapsedRect.Y - 34.0
+      ToastY := FCollapsedRect.Y - ToastH - Round(8.0 * S)
     else
-      ToastY := FBarRect.Y - 36.0;
+      ToastY := FBarRect.Y - ToastH - Round(8.0 * S);
   end
   else
-    ToastY := FViewportH - 68.0;
+    ToastY := FViewportH - Round(68.0 * S);
   if ToastY < 16.0 then
     ToastY := 16.0;
 
-  ToastRect := MakeOverlayRect(ToastX, ToastY, ToastW, 28.0);
+  ToastRect := MakeOverlayRect(ToastX, ToastY, ToastW, ToastH);
   C3UIDrawDarkOakPanel(ToastRect, 0.94 * Alpha);
   C3UIDrawTextCentered(C3UI_FONT_BODY, ToastRect, FToastText,
     C3_GOLD_R, C3_GOLD_G, C3_GOLD_B, Alpha, True);
@@ -4139,6 +4223,21 @@ begin
 
     { 7. Verify Render() safely no-ops without an active OpenGL context }
     Ov.Render(1920, 1080);
+
+    { 8. Verify 1440p & 4K scaling + non-overlapping spacious button layout }
+    Ov.SetViewportSize(2560, 1440);
+    R := Ov.GetControlRect(ocBtnPlayPause);
+    if R.W < 85.0 then Exit; { 1.33x scaled from 68px base }
+    if R.X + R.W >= Ov.GetControlRect(ocBtnBack30).X then Exit;
+    if Ov.GetControlRect(ocBtnFwd30).X + Ov.GetControlRect(ocBtnFwd30).W >=
+       Ov.GetControlRect(ocBtnSpeed0).X then Exit;
+    if Ov.GetControlRect(ocBtnSpeed5).X + Ov.GetControlRect(ocBtnSpeed5).W >=
+       Ov.GetControlRect(ocBtnSnapshot).X then Exit;
+    if not Ov.HandleMouseDown(Round(R.X + 8), Round(R.Y + 8), OVERLAY_MOUSE_LEFT) then Exit;
+    if GSelfTestPauseCalls <> 2 then Exit;
+
+    Ov.SetViewportSize(3840, 2160);
+    if Ov.GetControlRect(ocBtnPlayPause).W < 98.0 then Exit; { 1.5x scaled }
 
     Result := True;
   finally

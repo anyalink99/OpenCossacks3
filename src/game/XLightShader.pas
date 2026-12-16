@@ -158,6 +158,22 @@ type
     procedure UnApply(var RCI: TRenderContextInfo); // @addr $85A228
     procedure ApplyDynamicUniforms(Values: TXDynamicUniforms); overload; // @addr $85A694
     procedure ApplyDynamicUniforms(var RCI: TRenderContextInfo; Obj: TOSWBaseSceneObject); overload; // @addr $85A714 @identity BindObjectUniforms
+    {$IFDEF FPC}{$IFNDEF LINUX}
+  public
+    FInstancedProgram: Cardinal;
+    FInstancedAttempted: Boolean;
+    FInstancedContext: PtrUInt;
+    FInstViewLoc: Integer;
+    FInstProjLoc: Integer;
+    FInstEnvLocs: array[TXShaderRegister] of Integer;
+    FInstUniformLocs: array of Integer;
+    FInstCustColorUniformIdx: Integer;
+    FInstCustColorLoc: Integer;
+    FInstHasUnsupportedDynamic: Boolean;
+    procedure DestroyInstancedProgram;
+    function GetOrCreateInstancedProgram(out ViewLoc, ProjLoc: Integer): Cardinal;
+    procedure UploadInstancedUniforms(var RCI: TRenderContextInfo; Env: TXCustomShaderEnv);
+    {$ENDIF}{$ENDIF}
   published
     property ProgramHandle: TOSWProgramHandle read FProgramHandle;
     property UniformsCount: Integer read GetUniformsCount;
@@ -306,9 +322,13 @@ function StringToShaderUniformType(Value: AnsiString): TXShaderUniformType; // @
 
 function StringToShaderType(Value: AnsiString): TXShaderType; // @addr $858A40
 
+{$IFDEF FPC}{$IFNDEF LINUX}
+function GenerateInstancedVertexSource(const OrigVS: AnsiString): AnsiString;
+{$ENDIF}{$ENDIF}
+
 implementation
 
-uses XMisc, OSWUtils, debug, OSWApplicationFileIO;
+uses XMisc, OSWUtils, debug, OSWApplicationFileIO{$IFDEF FPC}{$IFNDEF LINUX}, XGPUInstancer{$ENDIF}{$ENDIF};
 
 type
   TPostProcMode = 0..127; // @size $01
@@ -1067,6 +1087,10 @@ end;
 
 { @routine $859958 TXCustomShader_Create }
 constructor TXCustomShader.Create;
+{$IFDEF FPC}{$IFNDEF LINUX}
+var
+  Reg: TXShaderRegister;
+{$ENDIF}{$ENDIF}
 begin
   FProgramHandle := TOSWProgramHandle.Create;
   VertexSource := '';
@@ -1092,12 +1116,28 @@ begin
   TexGenLocation := {$IFDEF FPC}-2{$ELSE}-1{$ENDIF};
   ShadowSizeLocation := {$IFDEF FPC}-2{$ELSE}-1{$ENDIF};
   PostProcLocation := {$IFDEF FPC}-2{$ELSE}-1{$ENDIF};
+  {$IFDEF FPC}{$IFNDEF LINUX}
+  FInstancedProgram := 0;
+  FInstancedAttempted := False;
+  FInstancedContext := 0;
+  FInstViewLoc := -1;
+  FInstProjLoc := -1;
+  for Reg := Low(TXShaderRegister) to High(TXShaderRegister) do
+    FInstEnvLocs[Reg] := -1;
+  FInstUniformLocs := nil;
+  FInstCustColorUniformIdx := -1;
+  FInstCustColorLoc := -1;
+  FInstHasUnsupportedDynamic := False;
+  {$ENDIF}{$ENDIF}
 end;
 { @end $859958 }
 
 { @routine $859A3C TXCustomShader_Destroy }
 destructor TXCustomShader.Destroy;
 begin
+  {$IFDEF FPC}{$IFNDEF LINUX}
+  DestroyInstancedProgram;
+  {$ENDIF}{$ENDIF}
   ProgramHandle.Free;
   Clear;
   Uniforms.Free;
@@ -1162,6 +1202,9 @@ end;
 procedure TXCustomShader.DestroyProgram;
 var I: Integer;
 begin
+  {$IFDEF FPC}{$IFNDEF LINUX}
+  DestroyInstancedProgram;
+  {$ENDIF}{$ENDIF}
   Initialized := False;
   Active := False;
   ProgramHandle.DestroyHandle;
@@ -1190,6 +1233,9 @@ end;
 procedure TXCustomShader.Clear;
 var I: Integer;
 begin
+  {$IFDEF FPC}{$IFNDEF LINUX}
+  DestroyInstancedProgram;
+  {$ENDIF}{$ENDIF}
   VertexSource := '';
   FragmentSource := '';
   EnvFlags := [];
@@ -1636,6 +1682,481 @@ begin
   {$ENDIF}
 end;
 { @end $85A714 }
+
+{$IFDEF FPC}{$IFNDEF LINUX}
+function IsGLSLIdentStart(Ch: AnsiChar): Boolean; inline;
+begin
+  Result := ((Ch >= 'A') and (Ch <= 'Z')) or
+            ((Ch >= 'a') and (Ch <= 'z')) or
+            (Ch = '_');
+end;
+
+function IsGLSLIdentChar(Ch: AnsiChar): Boolean; inline;
+begin
+  Result := ((Ch >= 'A') and (Ch <= 'Z')) or
+            ((Ch >= 'a') and (Ch <= 'z')) or
+            ((Ch >= '0') and (Ch <= '9')) or
+            (Ch = '_');
+end;
+
+function StartsWithToken(const S: AnsiString; StartIdx: Integer; const Prefix: AnsiString): Boolean;
+var
+  I, PLen, SLen: Integer;
+begin
+  Result := False;
+  PLen := Length(Prefix);
+  SLen := Length(S);
+  if (StartIdx < 1) or (StartIdx + PLen - 1 > SLen) then Exit;
+  for I := 1 to PLen do
+    if S[StartIdx + I - 1] <> Prefix[I] then Exit;
+  if StartIdx + PLen <= SLen then
+  begin
+    if IsGLSLIdentChar(S[StartIdx + PLen]) then Exit;
+  end;
+  Result := True;
+end;
+
+function GenerateInstancedVertexSource(const OrigVS: AnsiString): AnsiString;
+const
+  cInstHeader =
+    #10 +
+    'attribute vec4 aInstCol0;' + #10 +
+    'attribute vec4 aInstCol1;' + #10 +
+    'attribute vec4 aInstCol2;' + #10 +
+    'attribute vec4 aInstCol3;' + #10 +
+    'uniform mat4 uInstViewMatrix;' + #10 +
+    'uniform mat4 uInstProjMatrix;' + #10 +
+    'mat4 _instMV()' + #10 +
+    '{' + #10 +
+    '  return uInstViewMatrix * mat4(aInstCol0, aInstCol1, aInstCol2, aInstCol3);' + #10 +
+    '}' + #10 +
+    'mat3 _instNormalMat()' + #10 +
+    '{' + #10 +
+    '  mat4 mv = _instMV();' + #10 +
+    '  vec3 c0 = mv[0].xyz;' + #10 +
+    '  vec3 c1 = mv[1].xyz;' + #10 +
+    '  vec3 c2 = mv[2].xyz;' + #10 +
+    '  vec3 r0 = cross(c1, c2);' + #10 +
+    '  vec3 r1 = cross(c2, c0);' + #10 +
+    '  vec3 r2 = cross(c0, c1);' + #10 +
+    '  float det = dot(c0, r0);' + #10 +
+    '  float invDet = (abs(det) > 0.0000001) ? (1.0 / det) : 1.0;' + #10 +
+    '  return mat3(r0 * invDet, r1 * invDet, r2 * invDet);' + #10 +
+    '}' + #10;
+var
+  Len, P, LineStart, LineEnd, TokStart, HeaderEnd, Look, IdentStart, IdentEnd: Integer;
+  OutBuf: AnsiString;
+  OutLen, OutCap: Integer;
+  Ident: AnsiString;
+  AnyReplaced, Unsupported: Boolean;
+
+  procedure AppendRange(FromIdx, ToIdx: Integer);
+  var
+    AddLen, NeedLen: Integer;
+  begin
+    AddLen := ToIdx - FromIdx + 1;
+    if AddLen <= 0 then Exit;
+    NeedLen := OutLen + AddLen;
+    if NeedLen > OutCap then
+    begin
+      while OutCap < NeedLen do
+        OutCap := OutCap shl 1;
+      SetLength(OutBuf, OutCap);
+    end;
+    Move(OrigVS[FromIdx], OutBuf[OutLen + 1], AddLen);
+    OutLen := NeedLen;
+  end;
+
+  procedure AppendStr(const S: AnsiString);
+  var
+    AddLen, NeedLen: Integer;
+  begin
+    AddLen := Length(S);
+    if AddLen <= 0 then Exit;
+    NeedLen := OutLen + AddLen;
+    if NeedLen > OutCap then
+    begin
+      while OutCap < NeedLen do
+        OutCap := OutCap shl 1;
+      SetLength(OutBuf, OutCap);
+    end;
+    Move(S[1], OutBuf[OutLen + 1], AddLen);
+    OutLen := NeedLen;
+  end;
+
+begin
+  Result := '';
+  Len := Length(OrigVS);
+  if Len = 0 then Exit;
+
+  { 1. Scan past leading #version, #extension, precision, whitespace, and comments }
+  HeaderEnd := 0;
+  P := 1;
+  while P <= Len do
+  begin
+    LineStart := P;
+    LineEnd := P;
+    while (LineEnd <= Len) and (OrigVS[LineEnd] <> #10) do
+      Inc(LineEnd);
+    if LineEnd <= Len then Inc(LineEnd); { include LF }
+
+    TokStart := LineStart;
+    while (TokStart < LineEnd) and (OrigVS[TokStart] in [' ', #9, #13, #10]) do
+      Inc(TokStart);
+
+    if TokStart >= LineEnd then
+    begin
+      { Blank line }
+      HeaderEnd := LineEnd - 1;
+      P := LineEnd;
+    end
+    else if (TokStart + 1 < LineEnd) and (OrigVS[TokStart] = '/') and (OrigVS[TokStart + 1] = '/') then
+    begin
+      { Single-line comment }
+      HeaderEnd := LineEnd - 1;
+      P := LineEnd;
+    end
+    else if (TokStart + 1 <= Len) and (OrigVS[TokStart] = '/') and (OrigVS[TokStart + 1] = '*') then
+    begin
+      { Block comment }
+      P := TokStart + 2;
+      while (P + 1 <= Len) and not ((OrigVS[P] = '*') and (OrigVS[P + 1] = '/')) do
+        Inc(P);
+      if P + 1 <= Len then Inc(P, 2) else P := Len + 1;
+      while (P <= Len) and (OrigVS[P] in [' ', #9, #13, #10]) do
+        Inc(P);
+      HeaderEnd := P - 1;
+    end
+    else if StartsWithToken(OrigVS, TokStart, '#version') or
+            StartsWithToken(OrigVS, TokStart, '#extension') or
+            StartsWithToken(OrigVS, TokStart, 'precision') then
+    begin
+      HeaderEnd := LineEnd - 1;
+      P := LineEnd;
+    end
+    else
+      Break;
+  end;
+
+  { 2. Single-pass token transform of shader body, preserving comments verbatim }
+  OutCap := Len + Length(cInstHeader) + 512;
+  if OutCap < 1024 then OutCap := 1024;
+  SetLength(OutBuf, OutCap);
+  OutLen := 0;
+
+  if HeaderEnd > 0 then
+    AppendRange(1, HeaderEnd);
+  AppendStr(cInstHeader);
+
+  AnyReplaced := False;
+  Unsupported := False;
+  P := HeaderEnd + 1;
+  while P <= Len do
+  begin
+    { Skip // single-line comments verbatim }
+    if (P + 1 <= Len) and (OrigVS[P] = '/') and (OrigVS[P + 1] = '/') then
+    begin
+      TokStart := P;
+      while (P <= Len) and (OrigVS[P] <> #10) do
+        Inc(P);
+      if P <= Len then Inc(P);
+      AppendRange(TokStart, P - 1);
+      Continue;
+    end;
+
+    { Skip /* ... */ block comments verbatim }
+    if (P + 1 <= Len) and (OrigVS[P] = '/') and (OrigVS[P + 1] = '*') then
+    begin
+      TokStart := P;
+      Inc(P, 2);
+      while (P + 1 <= Len) and not ((OrigVS[P] = '*') and (OrigVS[P + 1] = '/')) do
+        Inc(P);
+      if P + 1 <= Len then Inc(P, 2) else P := Len + 1;
+      AppendRange(TokStart, P - 1);
+      Continue;
+    end;
+
+    if IsGLSLIdentStart(OrigVS[P]) then
+    begin
+      IdentStart := P;
+      Inc(P);
+      while (P <= Len) and IsGLSLIdentChar(OrigVS[P]) do
+        Inc(P);
+      IdentEnd := P - 1;
+      Ident := Copy(OrigVS, IdentStart, IdentEnd - IdentStart + 1);
+
+      if Ident = 'gl_ModelViewProjectionMatrix' then
+      begin
+        AppendStr('(uInstProjMatrix * _instMV())');
+        AnyReplaced := True;
+      end
+      else if Ident = 'gl_ModelViewMatrix' then
+      begin
+        AppendStr('_instMV()');
+        AnyReplaced := True;
+      end
+      else if Ident = 'gl_NormalMatrix' then
+      begin
+        AppendStr('_instNormalMat()');
+        AnyReplaced := True;
+      end
+      else if Ident = 'gl_ProjectionMatrix' then
+      begin
+        AppendStr('uInstProjMatrix');
+        AnyReplaced := True;
+      end
+      else if Ident = 'ftransform' then
+      begin
+        Look := P;
+        while (Look <= Len) and (OrigVS[Look] in [' ', #9, #13, #10]) do
+          Inc(Look);
+        if (Look <= Len) and (OrigVS[Look] = '(') then
+        begin
+          Inc(Look);
+          while (Look <= Len) and (OrigVS[Look] in [' ', #9, #13, #10]) do
+            Inc(Look);
+          if (Look <= Len) and (OrigVS[Look] = ')') then
+          begin
+            P := Look + 1;
+            AppendStr('(uInstProjMatrix * (_instMV() * gl_Vertex))');
+            AnyReplaced := True;
+            Continue;
+          end;
+        end;
+        AppendRange(IdentStart, IdentEnd);
+      end
+      else if (Pos('gl_ModelViewMatrix', Ident) = 1) or
+              (Pos('gl_ModelViewProjectionMatrix', Ident) = 1) or
+              (Pos('gl_NormalMatrix', Ident) = 1) then
+      begin
+        { Unsupported inverse/transpose built-in matrix variant -> safe fallback }
+        Unsupported := True;
+        Break;
+      end
+      else
+        AppendRange(IdentStart, IdentEnd);
+    end
+    else
+    begin
+      TokStart := P;
+      Inc(P);
+      while (P <= Len) and (not IsGLSLIdentStart(OrigVS[P])) and (OrigVS[P] <> '/') do
+        Inc(P);
+      AppendRange(TokStart, P - 1);
+    end;
+  end;
+
+  if Unsupported or (not AnyReplaced) then
+    Exit;
+
+  SetLength(OutBuf, OutLen);
+  Result := OutBuf;
+end;
+
+procedure TXCustomShader.DestroyInstancedProgram;
+var
+  Reg: TXShaderRegister;
+begin
+  if FInstancedProgram <> 0 then
+  begin
+    if (FInstancedContext <> 0) and (GpuInstancerCurrentContextId = FInstancedContext) then
+      GpuInstancerDeleteProgram(FInstancedProgram);
+    FInstancedProgram := 0;
+  end;
+  FInstancedAttempted := False;
+  FInstancedContext := 0;
+  FInstViewLoc := -1;
+  FInstProjLoc := -1;
+  for Reg := Low(TXShaderRegister) to High(TXShaderRegister) do
+    FInstEnvLocs[Reg] := -1;
+  FInstUniformLocs := nil;
+  FInstCustColorUniformIdx := -1;
+  FInstCustColorLoc := -1;
+  FInstHasUnsupportedDynamic := False;
+end;
+
+function TXCustomShader.GetOrCreateInstancedProgram(out ViewLoc, ProjLoc: Integer): Cardinal;
+var
+  CurCtx: PtrUInt;
+  I: Integer;
+  U: TXShaderUniform;
+  Reg: TXShaderRegister;
+  InstVS: AnsiString;
+  Prog: Cardinal;
+begin
+  Result := 0;
+  ViewLoc := -1;
+  ProjLoc := -1;
+
+  if (not Initialized) or Changed or SupportsSkinning or FTangentSpace or FDecal then
+    Exit;
+  if (VertexSource = '') or (FragmentSource = '') then
+    Exit;
+
+  CurCtx := GpuInstancerCurrentContextId;
+  if CurCtx = 0 then
+    Exit;
+
+  if (FInstancedProgram <> 0) and (FInstancedContext <> CurCtx) then
+  begin
+    { GL context was recreated: drop stale handle without calling GL on dead handle }
+    FInstancedProgram := 0;
+    FInstancedAttempted := False;
+    FInstancedContext := 0;
+  end;
+
+  if FInstancedAttempted then
+  begin
+    Result := FInstancedProgram;
+    ViewLoc := FInstViewLoc;
+    ProjLoc := FInstProjLoc;
+    Exit;
+  end;
+
+  FInstancedAttempted := True;
+  FInstancedContext := CurCtx;
+  FInstCustColorUniformIdx := -1;
+  FInstCustColorLoc := -1;
+  FInstHasUnsupportedDynamic := False;
+
+  { Inspect declared uniforms: allow all static uniforms + at most one dynamic vec4
+    (e.g. building team color custColor). Reject absMatrix/boneMatrices/multi-dynamic
+    so those shaders fall back transparently to normal rendering. }
+  for I := 0 to Uniforms.Count - 1 do
+  begin
+    U := TXShaderUniform(Uniforms.List^[I]);
+    if U.AbsMatrix or U.BoneMatrices then
+    begin
+      FInstHasUnsupportedDynamic := True;
+      Exit;
+    end;
+    if not U.IsStatic then
+    begin
+      if (U.UniformType = sut4f) and (FInstCustColorUniformIdx < 0) then
+        FInstCustColorUniformIdx := I
+      else
+      begin
+        FInstHasUnsupportedDynamic := True;
+        Exit;
+      end;
+    end;
+  end;
+
+  InstVS := GenerateInstancedVertexSource(VertexSource);
+  if InstVS = '' then
+    Exit;
+
+  Prog := GpuInstancerBuildCustomProgram(InstVS, FragmentSource, FInstViewLoc, FInstProjLoc);
+  if Prog = 0 then
+    Exit;
+
+  for Reg := Low(TXShaderRegister) to High(TXShaderRegister) do
+  begin
+    if Reg in EnvFlags then
+      FInstEnvLocs[Reg] := GpuInstancerGetUniformLocation(Prog, PAnsiChar(cTXShaderRegisterValue[Reg]))
+    else
+      FInstEnvLocs[Reg] := -1;
+  end;
+
+  SetLength(FInstUniformLocs, Uniforms.Count);
+  for I := 0 to Uniforms.Count - 1 do
+  begin
+    U := TXShaderUniform(Uniforms.List^[I]);
+    if U.Name <> '' then
+      FInstUniformLocs[I] := GpuInstancerGetUniformLocation(Prog, PAnsiChar(U.Name))
+    else
+      FInstUniformLocs[I] := -1;
+  end;
+
+  if (FInstCustColorUniformIdx >= 0) and (FInstCustColorUniformIdx < Length(FInstUniformLocs)) then
+    FInstCustColorLoc := FInstUniformLocs[FInstCustColorUniformIdx];
+
+  FInstancedProgram := Prog;
+  Result := Prog;
+  ViewLoc := FInstViewLoc;
+  ProjLoc := FInstProjLoc;
+end;
+
+procedure TXCustomShader.UploadInstancedUniforms(var RCI: TRenderContextInfo; Env: TXCustomShaderEnv);
+var
+  PrevProg, I, Loc: Integer;
+  U: TXShaderUniform;
+begin
+  if (FInstancedProgram = 0) or (Env = nil) then Exit;
+
+  PrevProg := 0;
+  glGetIntegerv($8B8D, @PrevProg);
+  if Assigned(glUseProgram) then
+    glUseProgram(FInstancedProgram)
+  else
+    glUseProgramObjectARB(FInstancedProgram);
+  try
+    Loc := FInstEnvLocs[srShadowColor];
+    if Loc >= 0 then
+      glUniform4fARB(Loc, Env.ShadowColor[0], Env.ShadowColor[1], Env.ShadowColor[2], Env.ShadowColor[3]);
+    Loc := FInstEnvLocs[srEyePos];
+    if Loc >= 0 then
+      glUniform4fARB(Loc, Env.EyePos[0], Env.EyePos[1], Env.EyePos[2], Env.EyePos[3]);
+    Loc := FInstEnvLocs[srCameraMVM];
+    if Loc >= 0 then
+      glUniformMatrix4fvARB(Loc, 1, False, @Env.CameraMVM);
+    Loc := FInstEnvLocs[srFogMode];
+    if Loc >= 0 then
+    begin
+      if Env.FogEnabled and (stFog in RCI.States.EnabledStates) then
+        glUniform1iARB(Loc, Ord(Env.FogMode) + 1)
+      else
+        glUniform1iARB(Loc, 0);
+    end;
+    Loc := FInstEnvLocs[srShadowed];
+    if Loc >= 0 then
+    begin
+      if Env.Shadowed then glUniform1iARB(Loc, 1)
+      else glUniform1iARB(Loc, 0);
+    end;
+    Loc := FInstEnvLocs[srTexShadow];
+    if Loc >= 0 then
+      glUniform1iARB(Loc, Env.TexShadow);
+    Loc := FInstEnvLocs[srVertexColor];
+    if Loc >= 0 then
+      glUniform1iARB(Loc, Env.VertexColor);
+    Loc := FInstEnvLocs[srNewTime];
+    if Loc >= 0 then
+      glUniform1fARB(Loc, Env.NewTime);
+    Loc := FInstEnvLocs[srTexGen];
+    if Loc >= 0 then
+      glUniform1iARB(Loc, Env.TexGen);
+    Loc := FInstEnvLocs[srShadowSize];
+    if Loc >= 0 then
+      glUniform1iARB(Loc, Env.ShadowSize);
+    Loc := FInstEnvLocs[srPostProc];
+    if Loc >= 0 then
+      glUniform1fvARB(Loc, 6, @Env.PostProc);
+
+    for I := 0 to Uniforms.Count - 1 do
+    begin
+      if I >= Length(FInstUniformLocs) then Break;
+      Loc := FInstUniformLocs[I];
+      if Loc < 0 then Continue;
+      U := TXShaderUniform(Uniforms.List^[I]);
+      if not U.BindOnStart then Continue;
+      case U.UniformType of
+        sut1i: glUniform1iARB(Loc, OSWGeometry.Round(U.Value[0, 0]));
+        sut1f: glUniform1fARB(Loc, U.Value[0, 0]);
+        sut2f: glUniform2fARB(Loc, U.Value[0, 0], U.Value[0, 1]);
+        sut3f: glUniform3fARB(Loc, U.Value[0, 0], U.Value[0, 1], U.Value[0, 2]);
+        sut4f: glUniform4fARB(Loc, U.Value[0, 0], U.Value[0, 1], U.Value[0, 2], U.Value[0, 3]);
+        sutMat4f: glUniformMatrix4fvARB(Loc, 1, False, @U.Value);
+      end;
+    end;
+  finally
+    if Assigned(glUseProgram) then
+      glUseProgram(Cardinal(PrevProg))
+    else
+      glUseProgramObjectARB(Cardinal(PrevProg));
+  end;
+end;
+{$ENDIF}{$ENDIF}
 
 { @routine $85A798 TXCustomShaderLibrary_Create }
 constructor TXCustomShaderLibrary.Create;
