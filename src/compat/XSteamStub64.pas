@@ -354,6 +354,106 @@ function Stub_SteamUGC_GetSubscribedItems(Items: Pointer; Capacity: Cardinal): C
 function Stub_SteamUGC_GetItemState(ID: UInt64): Cardinal; cdecl;
 function Stub_SteamUGC_GetItemInstallInfo(ID: UInt64; var SizeOnDisk: UInt64;
   Folder: PAnsiChar; Capacity: Cardinal; var TimeStamp: Cardinal): Boolean; cdecl;
+function Stub_SteamUGC_RequestUGCDetails(ID: UInt64; MaxAgeSeconds: Cardinal): UInt64; cdecl;
+function Stub_SteamUGC_CreateItem(ConsumerAppID: Cardinal; FileType: EWorkshopFileType): UInt64; cdecl;
+function Stub_SteamUGC_StartItemUpdate(AppID: Cardinal; ID: UInt64): UInt64; cdecl;
+function Stub_SteamUGC_SetItemTitle(Handle: UInt64; Title: PAnsiChar): Boolean; cdecl;
+function Stub_SteamUGC_SetItemDescription(Handle: UInt64; Description: PAnsiChar): Boolean; cdecl;
+function Stub_SteamUGC_SetItemVisibility(Handle: UInt64; Visibility: Integer): Boolean; cdecl;
+function Stub_SteamUGC_SetItemTags(Handle: UInt64; Tags: PSteamParamStringArray): Boolean; cdecl;
+function Stub_SteamUGC_SetItemContent(Handle: UInt64; Folder: PAnsiChar): Boolean; cdecl;
+function Stub_SteamUGC_SetItemPreview(Handle: UInt64; FileName: PAnsiChar): Boolean; cdecl;
+function Stub_SteamUGC_SubmitItemUpdate(Handle: UInt64; Note: PAnsiChar): UInt64; cdecl;
+function Stub_SteamUGC_GetItemUpdateProgress(Handle: UInt64; var Done, Total: UInt64): Integer; cdecl;
+function Stub_SteamUGC_SubscribeItem(ID: UInt64): UInt64; cdecl;
+function Stub_SteamUGC_UnsubscribeItem(ID: UInt64): UInt64; cdecl;
+
+function Stub_SteamUtils_ShowGamepadTextInput(InputMode: TGamepadTextInputMode;
+  LineInputMode: TGamepadTextInputLineMode; Description: PAnsiChar; CharMax: Integer;
+  ExistingText: PAnsiChar): Boolean; cdecl;
+function Stub_SteamUtils_GetEnteredGamepadTextLength: Integer; cdecl;
+function Stub_SteamUtils_GetEnteredGamepadTextInput(Text: PAnsiChar; CText: Integer): Boolean; cdecl;
+
+function Stub_SteamUser_InitiateGameConnection(AuthBlob: Pointer; MaxAuthBlob: Integer;
+  SteamIDGameServer: Int64; IPServer: Integer; PortServer: Word; Secure: Boolean): Integer; cdecl;
+procedure Stub_SteamUser_TerminateGameConnection(IPServer: Integer; PortServer: Word); cdecl;
+procedure Stub_SteamUser_TrackAppUsageEvent(GameID: Int64; AppUsageEvent: Integer; ExtraInfo: PAnsiChar); cdecl;
+procedure Stub_SteamUser_StartVoiceRecording; cdecl;
+procedure Stub_SteamUser_StopVoiceRecording; cdecl;
+function Stub_SteamUser_GetAvailableVoice(Compressed, CUncompressed: PInteger;
+  UncompressedVoiceDesiredSampleRate: Integer): TVoiceResult; cdecl;
+function Stub_SteamUser_GetVoice(WantComp: Boolean; DstBuf: Pointer; CDstBufSiz: Integer;
+  BWrt: PInteger; WantUncomp: Boolean; UncompDstBuf: Pointer; CUncompDstBufSiz: Integer;
+  NUncompBWrt: PInteger; UncompVceDesSmpRat: Integer): TVoiceResult; cdecl;
+function Stub_SteamUser_DecompressVoice(Compressed: Pointer; CCompressed: Integer;
+  DestBuffer: Pointer; DestBufferSize: Integer; BytesWritten: PInteger;
+  DesiredSampleRate: Integer): TVoiceResult; cdecl;
+function Stub_SteamUser_GetVoiceOptimalSampleRate: Integer; cdecl;
+procedure Stub_SteamUser_AdvertiseGame(SteamIDGameServer: Int64; IPServer: Integer; PortServer: Word); cdecl;
+function Stub_SteamUser_RequestEncryptedAppTicket(DataToInclude: Pointer; CDataToInclude: Integer): Int64; cdecl;
+function Stub_SteamUser_GetEncryptedAppTicket(Ticket: Pointer; MaxTicket: Integer; CTicket: PInteger): Boolean; cdecl;
+
+function Stub_SteamFriends_GetFriendRelationship(FriendID: Int64): Integer; cdecl;
+function Stub_SteamFriends_GetFriendPersonaState(FriendID: Int64): Integer; cdecl;
+function Stub_SteamFriends_GetFriendGamePlayed(FriendID: Int64; Info: Pointer): Boolean; cdecl;
+function Stub_SteamFriends_GetFriendPersonaNameHistory(FriendID: Int64; PersonaNameNum: Integer): PAnsiChar; cdecl;
+function Stub_SteamFriends_GetPlayerNickname(PlayerID: Int64): PAnsiChar; cdecl;
+
+function Stub_SteamUserStats_UpdateAvgRateStat(Name: PAnsiChar; Count: Single; SessionLength: Double): Boolean; cdecl;
+function Stub_SteamUserStats_GetAchievementAndUnlockTime(Name: PAnsiChar; var Achieved: Boolean;
+  var UnlockTime: Integer): Boolean; cdecl;
+function Stub_SteamUserStats_GetAchievementIcon(Name: PAnsiChar): Integer; cdecl;
+function Stub_SteamUserStats_GetAchievementDisplayAttribute(Name, Key: PAnsiChar): PAnsiChar; cdecl;
+function Stub_SteamUserStats_IndicateAchievementProgress(Name: PAnsiChar;
+  CurProgress, MaxProgress: Integer): Boolean; cdecl;
+function Stub_SteamUserStats_RequestUserStats(UserID: Int64): Int64; cdecl;
+function Stub_SteamUserStats_GetUserStatInt32(UserID: Int64; Name: PAnsiChar; Value: PInteger): Boolean; cdecl;
+function Stub_SteamUserStats_GetUserStatFloat(UserID: Int64; Name: PAnsiChar; Value: PSingle): Boolean; cdecl;
+function Stub_SteamUserStats_GetUserAchievement(UserID: Int64; Name: PAnsiChar; Achieved: PBoolean): Boolean; cdecl;
+function Stub_SteamUserStats_GetUserAchievementAndUnlockTime(UserID: Int64; Name: PAnsiChar;
+  Achieved: PBoolean; UnlockTime: PInteger): Boolean; cdecl;
+function Stub_SteamUserStats_ResetAllStats(AchievementsToo: Boolean): Boolean; cdecl;
+function Stub_SteamUserStats_FindOrCreateLeaderboard(LeaderboardName: PAnsiChar;
+  SortMethod: TLeaderboardSortMethod; DisplayType: TLeaderboardDisplayType): Int64; cdecl;
+function Stub_SteamUserStats_FindLeaderboard(LeaderboardName: PAnsiChar): Int64; cdecl;
+function Stub_SteamUserStats_GetLeaderboardName(Board: Int64): PAnsiChar; cdecl;
+function Stub_SteamUserStats_GetLeaderboardEntryCount(Board: Int64): Integer; cdecl;
+function Stub_SteamUserStats_GetLeaderboardSortMethod(Board: Int64): TLeaderboardSortMethod; cdecl;
+function Stub_SteamUserStats_GetLeaderboardDisplayType(Board: Int64): TLeaderboardDisplayType; cdecl;
+function Stub_SteamUserStats_DownloadLeaderboardEntries(Board: Int64; Request: TLeaderboardDataRequest;
+  FirstIndex, LastIndex: Integer): Int64; cdecl;
+function Stub_SteamUserStats_DownloadLeaderboardEntriesForUsers(Board: Int64;
+  var Users: TSteamID; Count: Integer): Int64; cdecl;
+function Stub_SteamUserStats_GetDownloadedLeaderboardEntry(Entries: Int64; Index: Integer;
+  var Entry; Details: PInteger; Capacity: Integer): Boolean; cdecl;
+function Stub_SteamUserStats_UploadLeaderboardScore(Board: Int64; Method: TLeaderboardUploadScoreMethod;
+  Score: Integer; Details: PInteger; Count: Integer): Int64; cdecl;
+function Stub_SteamUserStats_AttachLeaderboardUGC(Board, UGC: Int64): Int64; cdecl;
+function Stub_SteamUserStats_GetNumberOfCurrentPlayers: Int64; cdecl;
+function Stub_SteamUserStats_RequestGlobalAchievementPercentages: Int64; cdecl;
+function Stub_SteamUserStats_GetMostAchievedAchievementInfo(Name: PAnsiChar; NameBufLen: Integer;
+  Percent: PSingle; Achieved: PBoolean): Integer; cdecl;
+function Stub_SteamUserStats_GetAchievementAchievedPercent(Name: PAnsiChar; var Percent: Single): Boolean; cdecl;
+function Stub_SteamUserStats_RequestGlobalStats(HistoryDays: Integer): Int64; cdecl;
+function Stub_SteamUserStats_GetGlobalStatInt64(StatName: PAnsiChar; var Data: Int64): Boolean; cdecl;
+function Stub_SteamUserStats_GetGlobalStatDouble(StatName: PAnsiChar; var Data: Double): Boolean; cdecl;
+function Stub_SteamUserStats_GetGlobalStatHistoryInt64(StatName: PAnsiChar; var Data: Int64;
+  CData: Integer): Integer; cdecl;
+function Stub_SteamUserStats_GetGlobalStatHistoryDouble(StatName: PAnsiChar; var Data: Double;
+  CData: Integer): Integer; cdecl;
+
+procedure Stub_SteamApps_InstallDLC(AppID: Integer); cdecl;
+procedure Stub_SteamApps_UninstallDLC(AppID: Integer); cdecl;
+procedure Stub_SteamApps_RequestAppProofOfPurchaseKey(AppID: Integer); cdecl;
+function Stub_SteamApps_GetCurrentBetaName(Name: PAnsiChar; NameBufSize: Integer): Boolean; cdecl;
+function Stub_SteamApps_MarkContentCorrupt(IsMissingFilesOnly: Boolean): Boolean; cdecl;
+function Stub_SteamApps_GetInstalledDepots(AppID: Integer; Depots: PInteger; MaxDepots: Integer): Integer; cdecl;
+
+function Stub_SteamAppList_GetNumInstalledApps: Integer; cdecl;
+function Stub_SteamAppList_GetInstalledApps(AppID: PInteger; UnMaxAppIDs: Integer): Integer; cdecl;
+function Stub_SteamAppList_GetAppName(NAppID: Integer; Name: PAnsiChar; NameMax: Integer): Integer; cdecl;
+function Stub_SteamAppList_GetAppInstallDir(NAppID: Integer; Directory: PAnsiChar; NameMax: Integer): Integer; cdecl;
+function Stub_SteamAppList_GetAppBuildId(NAppID: Integer): Integer; cdecl;
 
 implementation
 
@@ -458,6 +558,17 @@ type
   TFn_UGC_GetItemState = function(Self: Pointer; ItemID: UInt64): Cardinal; cdecl;
   TFn_UGC_GetItemInstallInfo = function(Self: Pointer; ItemID: UInt64; SizeOnDisk: PSteamUInt64;
     Folder: PAnsiChar; FolderSize: Cardinal; TimeStamp: PSteamCardinal): ByteBool; cdecl;
+  TFn_UGC_RequestUGCDetails = function(Self: Pointer; ItemID: UInt64; MaxAgeSeconds: Cardinal): UInt64; cdecl;
+  TFn_UGC_SubscribeItem = function(Self: Pointer; ItemID: UInt64): UInt64; cdecl;
+  TFn_UGC_UnsubscribeItem = function(Self: Pointer; ItemID: UInt64): UInt64; cdecl;
+  TFn_UGC_GetItemUpdateProgress = function(Self: Pointer; Handle: UInt64;
+    BytesProcessed, BytesTotal: PSteamUInt64): Integer; cdecl;
+  TFn_Friends_GetFriendInt = function(Self: Pointer; FriendID: UInt64): Integer; cdecl;
+  TFn_Friends_GetPlayerNickname = function(Self: Pointer; PlayerID: UInt64): PAnsiChar; cdecl;
+  TFn_Stats_IndicateProgress = function(Self: Pointer; Name: PAnsiChar;
+    CurProgress, MaxProgress: Cardinal): ByteBool; cdecl;
+  TFn_Stats_GetAchAttr = function(Self: Pointer; Name, Key: PAnsiChar): PAnsiChar; cdecl;
+  TFn_Stats_GetAchIcon = function(Self: Pointer; Name: PAnsiChar): Integer; cdecl;
 
 var
   gConfig: TSteamStubConfig;
@@ -595,6 +706,16 @@ var
   pUGC_GetSubscribedItems: TFn_UGC_GetSubscribed = nil;
   pUGC_GetItemState: TFn_UGC_GetItemState = nil;
   pUGC_GetItemInstallInfo: TFn_UGC_GetItemInstallInfo = nil;
+  pUGC_RequestUGCDetails: TFn_UGC_RequestUGCDetails = nil;
+  pUGC_SubscribeItem: TFn_UGC_SubscribeItem = nil;
+  pUGC_UnsubscribeItem: TFn_UGC_UnsubscribeItem = nil;
+  pUGC_GetItemUpdateProgress: TFn_UGC_GetItemUpdateProgress = nil;
+  pFriends_GetFriendRelationship: TFn_Friends_GetFriendInt = nil;
+  pFriends_GetFriendPersonaState: TFn_Friends_GetFriendInt = nil;
+  pFriends_GetPlayerNickname: TFn_Friends_GetPlayerNickname = nil;
+  pStats_IndicateAchievementProgress: TFn_Stats_IndicateProgress = nil;
+  pStats_GetAchievementDisplayAttribute: TFn_Stats_GetAchAttr = nil;
+  pStats_GetAchievementIcon: TFn_Stats_GetAchIcon = nil;
 
   { Dynamic entry points for native steamwrap64.dll }
   pWrap64_Init: TSteamWrap64_InitProc = nil;
@@ -712,12 +833,19 @@ begin
     Exit;
   end;
 
-  { Check next to the executable first (matches Windows default DLL search order) }
+  { Check win64\ side-by-side directory and next to the executable first }
   if ExtractFilePath(FileName) = '' then
   begin
     ExeDir := GetExeDirectory;
     if ExeDir <> '' then
     begin
+      Candidate := ExeDir + 'win64\' + FileName;
+      if FileExists(Candidate) then
+      begin
+        Result := Candidate;
+        Exit;
+      end;
+
       Candidate := ExeDir + FileName;
       if FileExists(Candidate) then
       begin
@@ -1013,6 +1141,16 @@ begin
   pUGC_GetSubscribedItems := nil;
   pUGC_GetItemState := nil;
   pUGC_GetItemInstallInfo := nil;
+  pUGC_RequestUGCDetails := nil;
+  pUGC_SubscribeItem := nil;
+  pUGC_UnsubscribeItem := nil;
+  pUGC_GetItemUpdateProgress := nil;
+  pFriends_GetFriendRelationship := nil;
+  pFriends_GetFriendPersonaState := nil;
+  pFriends_GetPlayerNickname := nil;
+  pStats_IndicateAchievementProgress := nil;
+  pStats_GetAchievementDisplayAttribute := nil;
+  pStats_GetAchievementIcon := nil;
 
   pWrap64_Init := nil;
   pWrap64_Shutdown := nil;
@@ -1303,6 +1441,16 @@ begin
   @pUGC_GetSubscribedItems := GetProcAddress(ModHandle, 'SteamAPI_ISteamUGC_GetSubscribedItems');
   @pUGC_GetItemState := GetProcAddress(ModHandle, 'SteamAPI_ISteamUGC_GetItemState');
   @pUGC_GetItemInstallInfo := GetProcAddress(ModHandle, 'SteamAPI_ISteamUGC_GetItemInstallInfo');
+  @pUGC_RequestUGCDetails := GetProcAddress(ModHandle, 'SteamAPI_ISteamUGC_RequestUGCDetails');
+  @pUGC_SubscribeItem := GetProcAddress(ModHandle, 'SteamAPI_ISteamUGC_SubscribeItem');
+  @pUGC_UnsubscribeItem := GetProcAddress(ModHandle, 'SteamAPI_ISteamUGC_UnsubscribeItem');
+  @pUGC_GetItemUpdateProgress := GetProcAddress(ModHandle, 'SteamAPI_ISteamUGC_GetItemUpdateProgress');
+  @pFriends_GetFriendRelationship := GetProcAddress(ModHandle, 'SteamAPI_ISteamFriends_GetFriendRelationship');
+  @pFriends_GetFriendPersonaState := GetProcAddress(ModHandle, 'SteamAPI_ISteamFriends_GetFriendPersonaState');
+  @pFriends_GetPlayerNickname := GetProcAddress(ModHandle, 'SteamAPI_ISteamFriends_GetPlayerNickname');
+  @pStats_IndicateAchievementProgress := GetProcAddress(ModHandle, 'SteamAPI_ISteamUserStats_IndicateAchievementProgress');
+  @pStats_GetAchievementDisplayAttribute := GetProcAddress(ModHandle, 'SteamAPI_ISteamUserStats_GetAchievementDisplayAttribute');
+  @pStats_GetAchievementIcon := GetProcAddress(ModHandle, 'SteamAPI_ISteamUserStats_GetAchievementIcon');
 end;
 
 function TryLoadNativeSteamWrap(const Candidate: AnsiString): Boolean;
@@ -3488,6 +3636,8 @@ end;
 function Stub_SteamUGC_GetItemInstallInfo(ID: UInt64; var SizeOnDisk: UInt64;
   Folder: PAnsiChar; Capacity: Cardinal; var TimeStamp: Cardinal): Boolean; cdecl;
 begin
+  if (Folder <> nil) and (Capacity > 0) then
+    FillChar(Folder^, Capacity, 0);
   if (gStatus.Mode = sbmSteamApi64) and (gISteamUGC <> nil) and Assigned(pUGC_GetItemInstallInfo) then
   begin
     try
@@ -3500,9 +3650,579 @@ begin
   if ID = 0 then ;
   SizeOnDisk := 0;
   TimeStamp := 0;
-  if (Folder <> nil) and (Capacity > 0) then
-    Folder^ := #0;
   Result := False;
+end;
+
+function Stub_SteamUGC_RequestUGCDetails(ID: UInt64; MaxAgeSeconds: Cardinal): UInt64; cdecl;
+begin
+  if (gStatus.Mode = sbmSteamApi64) and (gISteamUGC <> nil) and Assigned(pUGC_RequestUGCDetails) then
+  begin
+    try
+      Result := pUGC_RequestUGCDetails(gISteamUGC, ID, MaxAgeSeconds);
+      Exit;
+    except
+    end;
+  end;
+  if (ID = 0) and (MaxAgeSeconds = 0) then ;
+  Result := 0;
+end;
+
+function Stub_SteamUGC_CreateItem(ConsumerAppID: Cardinal; FileType: EWorkshopFileType): UInt64; cdecl;
+begin
+  if (ConsumerAppID = 0) and (Ord(FileType) = 0) then ;
+  Result := 0;
+end;
+
+function Stub_SteamUGC_StartItemUpdate(AppID: Cardinal; ID: UInt64): UInt64; cdecl;
+begin
+  if (AppID = 0) and (ID = 0) then ;
+  Result := 0;
+end;
+
+function Stub_SteamUGC_SetItemTitle(Handle: UInt64; Title: PAnsiChar): Boolean; cdecl;
+begin
+  if (Handle = 0) and (Title = nil) then ;
+  Result := False;
+end;
+
+function Stub_SteamUGC_SetItemDescription(Handle: UInt64; Description: PAnsiChar): Boolean; cdecl;
+begin
+  if (Handle = 0) and (Description = nil) then ;
+  Result := False;
+end;
+
+function Stub_SteamUGC_SetItemVisibility(Handle: UInt64; Visibility: Integer): Boolean; cdecl;
+begin
+  if (Handle = 0) and (Visibility = 0) then ;
+  Result := False;
+end;
+
+function Stub_SteamUGC_SetItemTags(Handle: UInt64; Tags: PSteamParamStringArray): Boolean; cdecl;
+begin
+  if (Handle = 0) and (Tags = nil) then ;
+  Result := False;
+end;
+
+function Stub_SteamUGC_SetItemContent(Handle: UInt64; Folder: PAnsiChar): Boolean; cdecl;
+begin
+  if (Handle = 0) and (Folder = nil) then ;
+  Result := False;
+end;
+
+function Stub_SteamUGC_SetItemPreview(Handle: UInt64; FileName: PAnsiChar): Boolean; cdecl;
+begin
+  if (Handle = 0) and (FileName = nil) then ;
+  Result := False;
+end;
+
+function Stub_SteamUGC_SubmitItemUpdate(Handle: UInt64; Note: PAnsiChar): UInt64; cdecl;
+begin
+  if (Handle = 0) and (Note = nil) then ;
+  Result := 0;
+end;
+
+function Stub_SteamUGC_GetItemUpdateProgress(Handle: UInt64; var Done, Total: UInt64): Integer; cdecl;
+begin
+  if (gStatus.Mode = sbmSteamApi64) and (gISteamUGC <> nil) and Assigned(pUGC_GetItemUpdateProgress) then
+  begin
+    try
+      Result := pUGC_GetItemUpdateProgress(gISteamUGC, Handle, @Done, @Total);
+      Exit;
+    except
+    end;
+  end;
+  if Handle = 0 then ;
+  Done := 0;
+  Total := 0;
+  Result := 0;
+end;
+
+function Stub_SteamUGC_SubscribeItem(ID: UInt64): UInt64; cdecl;
+begin
+  if (gStatus.Mode = sbmSteamApi64) and (gISteamUGC <> nil) and Assigned(pUGC_SubscribeItem) then
+  begin
+    try
+      Result := pUGC_SubscribeItem(gISteamUGC, ID);
+      Exit;
+    except
+    end;
+  end;
+  if ID = 0 then ;
+  Result := 0;
+end;
+
+function Stub_SteamUGC_UnsubscribeItem(ID: UInt64): UInt64; cdecl;
+begin
+  if (gStatus.Mode = sbmSteamApi64) and (gISteamUGC <> nil) and Assigned(pUGC_UnsubscribeItem) then
+  begin
+    try
+      Result := pUGC_UnsubscribeItem(gISteamUGC, ID);
+      Exit;
+    except
+    end;
+  end;
+  if ID = 0 then ;
+  Result := 0;
+end;
+
+function Stub_SteamUtils_ShowGamepadTextInput(InputMode: TGamepadTextInputMode;
+  LineInputMode: TGamepadTextInputLineMode; Description: PAnsiChar; CharMax: Integer;
+  ExistingText: PAnsiChar): Boolean; cdecl;
+begin
+  if (Ord(InputMode) = 0) and (Ord(LineInputMode) = 0) and (Description = nil) and
+     (CharMax = 0) and (ExistingText = nil) then ;
+  Result := False;
+end;
+
+function Stub_SteamUtils_GetEnteredGamepadTextLength: Integer; cdecl;
+begin
+  Result := 0;
+end;
+
+function Stub_SteamUtils_GetEnteredGamepadTextInput(Text: PAnsiChar; CText: Integer): Boolean; cdecl;
+begin
+  if (Text <> nil) and (CText > 0) then
+    Text^ := #0;
+  Result := False;
+end;
+
+function Stub_SteamUser_InitiateGameConnection(AuthBlob: Pointer; MaxAuthBlob: Integer;
+  SteamIDGameServer: Int64; IPServer: Integer; PortServer: Word; Secure: Boolean): Integer; cdecl;
+begin
+  if (AuthBlob = nil) and (MaxAuthBlob = 0) and (SteamIDGameServer = 0) and
+     (IPServer = 0) and (PortServer = 0) and (not Secure) then ;
+  Result := 0;
+end;
+
+procedure Stub_SteamUser_TerminateGameConnection(IPServer: Integer; PortServer: Word); cdecl;
+begin
+  if (IPServer = 0) and (PortServer = 0) then ;
+end;
+
+procedure Stub_SteamUser_TrackAppUsageEvent(GameID: Int64; AppUsageEvent: Integer; ExtraInfo: PAnsiChar); cdecl;
+begin
+  if (GameID = 0) and (AppUsageEvent = 0) and (ExtraInfo = nil) then ;
+end;
+
+procedure Stub_SteamUser_StartVoiceRecording; cdecl;
+begin
+end;
+
+procedure Stub_SteamUser_StopVoiceRecording; cdecl;
+begin
+end;
+
+function Stub_SteamUser_GetAvailableVoice(Compressed, CUncompressed: PInteger;
+  UncompressedVoiceDesiredSampleRate: Integer): TVoiceResult; cdecl;
+begin
+  if Compressed <> nil then Compressed^ := 0;
+  if CUncompressed <> nil then CUncompressed^ := 0;
+  if UncompressedVoiceDesiredSampleRate = 0 then ;
+  Result := TVoiceResult(3); { k_EVoiceResultNoData }
+end;
+
+function Stub_SteamUser_GetVoice(WantComp: Boolean; DstBuf: Pointer; CDstBufSiz: Integer;
+  BWrt: PInteger; WantUncomp: Boolean; UncompDstBuf: Pointer; CUncompDstBufSiz: Integer;
+  NUncompBWrt: PInteger; UncompVceDesSmpRat: Integer): TVoiceResult; cdecl;
+begin
+  if BWrt <> nil then BWrt^ := 0;
+  if NUncompBWrt <> nil then NUncompBWrt^ := 0;
+  if (not WantComp) and (DstBuf = nil) and (CDstBufSiz = 0) and (not WantUncomp) and
+     (UncompDstBuf = nil) and (CUncompDstBufSiz = 0) and (UncompVceDesSmpRat = 0) then ;
+  Result := TVoiceResult(3);
+end;
+
+function Stub_SteamUser_DecompressVoice(Compressed: Pointer; CCompressed: Integer;
+  DestBuffer: Pointer; DestBufferSize: Integer; BytesWritten: PInteger;
+  DesiredSampleRate: Integer): TVoiceResult; cdecl;
+begin
+  if BytesWritten <> nil then BytesWritten^ := 0;
+  if (Compressed = nil) and (CCompressed = 0) and (DestBuffer = nil) and
+     (DestBufferSize = 0) and (DesiredSampleRate = 0) then ;
+  Result := TVoiceResult(3);
+end;
+
+function Stub_SteamUser_GetVoiceOptimalSampleRate: Integer; cdecl;
+begin
+  Result := 11025;
+end;
+
+procedure Stub_SteamUser_AdvertiseGame(SteamIDGameServer: Int64; IPServer: Integer; PortServer: Word); cdecl;
+begin
+  if (SteamIDGameServer = 0) and (IPServer = 0) and (PortServer = 0) then ;
+end;
+
+function Stub_SteamUser_RequestEncryptedAppTicket(DataToInclude: Pointer; CDataToInclude: Integer): Int64; cdecl;
+begin
+  if (DataToInclude = nil) and (CDataToInclude = 0) then ;
+  Result := 0;
+end;
+
+function Stub_SteamUser_GetEncryptedAppTicket(Ticket: Pointer; MaxTicket: Integer; CTicket: PInteger): Boolean; cdecl;
+begin
+  if CTicket <> nil then CTicket^ := 0;
+  if (Ticket = nil) and (MaxTicket = 0) then ;
+  Result := False;
+end;
+
+function Stub_SteamFriends_GetFriendRelationship(FriendID: Int64): Integer; cdecl;
+begin
+  if (gStatus.Mode = sbmSteamApi64) and (gISteamFriends <> nil) and Assigned(pFriends_GetFriendRelationship) then
+  begin
+    try
+      Result := pFriends_GetFriendRelationship(gISteamFriends, UInt64(FriendID));
+      Exit;
+    except
+    end;
+  end;
+  if FriendID = 0 then ;
+  Result := 0;
+end;
+
+function Stub_SteamFriends_GetFriendPersonaState(FriendID: Int64): Integer; cdecl;
+begin
+  if (gStatus.Mode = sbmSteamApi64) and (gISteamFriends <> nil) and Assigned(pFriends_GetFriendPersonaState) then
+  begin
+    try
+      Result := pFriends_GetFriendPersonaState(gISteamFriends, UInt64(FriendID));
+      Exit;
+    except
+    end;
+  end;
+  if FriendID = 0 then ;
+  Result := 0;
+end;
+
+function Stub_SteamFriends_GetFriendGamePlayed(FriendID: Int64; Info: Pointer): Boolean; cdecl;
+begin
+  if (FriendID = 0) and (Info = nil) then ;
+  Result := False;
+end;
+
+function Stub_SteamFriends_GetFriendPersonaNameHistory(FriendID: Int64; PersonaNameNum: Integer): PAnsiChar; cdecl;
+begin
+  if (FriendID = 0) and (PersonaNameNum = 0) then ;
+  Result := PAnsiChar(gCachedEmpty);
+end;
+
+function Stub_SteamFriends_GetPlayerNickname(PlayerID: Int64): PAnsiChar; cdecl;
+var
+  P: PAnsiChar;
+begin
+  if (gStatus.Mode = sbmSteamApi64) and (gISteamFriends <> nil) and Assigned(pFriends_GetPlayerNickname) then
+  begin
+    try
+      P := pFriends_GetPlayerNickname(gISteamFriends, UInt64(PlayerID));
+      if P <> nil then
+      begin
+        Result := P;
+        Exit;
+      end;
+    except
+    end;
+  end;
+  if PlayerID = 0 then ;
+  Result := PAnsiChar(gCachedEmpty);
+end;
+
+function Stub_SteamUserStats_UpdateAvgRateStat(Name: PAnsiChar; Count: Single; SessionLength: Double): Boolean; cdecl;
+begin
+  if (Name = nil) and (Count = 0.0) and (SessionLength = 0.0) then ;
+  Result := False;
+end;
+
+function Stub_SteamUserStats_GetAchievementAndUnlockTime(Name: PAnsiChar; var Achieved: Boolean;
+  var UnlockTime: Integer): Boolean; cdecl;
+begin
+  UnlockTime := 0;
+  Result := Stub_SteamUserStats_GetAchievement(Name, Achieved);
+end;
+
+function Stub_SteamUserStats_GetAchievementIcon(Name: PAnsiChar): Integer; cdecl;
+begin
+  if (gStatus.Mode = sbmSteamApi64) and (gISteamUserStats <> nil) and Assigned(pStats_GetAchievementIcon) then
+  begin
+    try
+      Result := pStats_GetAchievementIcon(gISteamUserStats, Name);
+      Exit;
+    except
+    end;
+  end;
+  if Name = nil then ;
+  Result := 0;
+end;
+
+function Stub_SteamUserStats_GetAchievementDisplayAttribute(Name, Key: PAnsiChar): PAnsiChar; cdecl;
+var
+  P: PAnsiChar;
+begin
+  if (gStatus.Mode = sbmSteamApi64) and (gISteamUserStats <> nil) and Assigned(pStats_GetAchievementDisplayAttribute) then
+  begin
+    try
+      P := pStats_GetAchievementDisplayAttribute(gISteamUserStats, Name, Key);
+      if P <> nil then
+      begin
+        Result := P;
+        Exit;
+      end;
+    except
+    end;
+  end;
+  if (Name = nil) and (Key = nil) then ;
+  Result := PAnsiChar(gCachedEmpty);
+end;
+
+function Stub_SteamUserStats_IndicateAchievementProgress(Name: PAnsiChar;
+  CurProgress, MaxProgress: Integer): Boolean; cdecl;
+begin
+  if (gStatus.Mode = sbmSteamApi64) and (gISteamUserStats <> nil) and Assigned(pStats_IndicateAchievementProgress) then
+  begin
+    try
+      Result := pStats_IndicateAchievementProgress(gISteamUserStats, Name,
+        Cardinal(CurProgress), Cardinal(MaxProgress)) <> ByteBool(False);
+      Exit;
+    except
+    end;
+  end;
+  if (Name = nil) and (CurProgress = 0) and (MaxProgress = 0) then ;
+  Result := False;
+end;
+
+function Stub_SteamUserStats_RequestUserStats(UserID: Int64): Int64; cdecl;
+begin
+  if UserID = 0 then ;
+  Result := 0;
+end;
+
+function Stub_SteamUserStats_GetUserStatInt32(UserID: Int64; Name: PAnsiChar; Value: PInteger): Boolean; cdecl;
+begin
+  if Value <> nil then Value^ := 0;
+  if (UserID = 0) and (Name = nil) then ;
+  Result := False;
+end;
+
+function Stub_SteamUserStats_GetUserStatFloat(UserID: Int64; Name: PAnsiChar; Value: PSingle): Boolean; cdecl;
+begin
+  if Value <> nil then Value^ := 0.0;
+  if (UserID = 0) and (Name = nil) then ;
+  Result := False;
+end;
+
+function Stub_SteamUserStats_GetUserAchievement(UserID: Int64; Name: PAnsiChar; Achieved: PBoolean): Boolean; cdecl;
+begin
+  if Achieved <> nil then Achieved^ := False;
+  if (UserID = 0) and (Name = nil) then ;
+  Result := False;
+end;
+
+function Stub_SteamUserStats_GetUserAchievementAndUnlockTime(UserID: Int64; Name: PAnsiChar;
+  Achieved: PBoolean; UnlockTime: PInteger): Boolean; cdecl;
+begin
+  if Achieved <> nil then Achieved^ := False;
+  if UnlockTime <> nil then UnlockTime^ := 0;
+  if (UserID = 0) and (Name = nil) then ;
+  Result := False;
+end;
+
+function Stub_SteamUserStats_ResetAllStats(AchievementsToo: Boolean): Boolean; cdecl;
+begin
+  if not AchievementsToo then ;
+  Result := False;
+end;
+
+function Stub_SteamUserStats_FindOrCreateLeaderboard(LeaderboardName: PAnsiChar;
+  SortMethod: TLeaderboardSortMethod; DisplayType: TLeaderboardDisplayType): Int64; cdecl;
+begin
+  if (LeaderboardName = nil) and (Ord(SortMethod) = 0) and (Ord(DisplayType) = 0) then ;
+  Result := 0;
+end;
+
+function Stub_SteamUserStats_FindLeaderboard(LeaderboardName: PAnsiChar): Int64; cdecl;
+begin
+  if LeaderboardName = nil then ;
+  Result := 0;
+end;
+
+function Stub_SteamUserStats_GetLeaderboardName(Board: Int64): PAnsiChar; cdecl;
+begin
+  if Board = 0 then ;
+  Result := PAnsiChar(gCachedEmpty);
+end;
+
+function Stub_SteamUserStats_GetLeaderboardEntryCount(Board: Int64): Integer; cdecl;
+begin
+  if Board = 0 then ;
+  Result := 0;
+end;
+
+function Stub_SteamUserStats_GetLeaderboardSortMethod(Board: Int64): TLeaderboardSortMethod; cdecl;
+begin
+  if Board = 0 then ;
+  Result := TLeaderboardSortMethod(0);
+end;
+
+function Stub_SteamUserStats_GetLeaderboardDisplayType(Board: Int64): TLeaderboardDisplayType; cdecl;
+begin
+  if Board = 0 then ;
+  Result := TLeaderboardDisplayType(0);
+end;
+
+function Stub_SteamUserStats_DownloadLeaderboardEntries(Board: Int64; Request: TLeaderboardDataRequest;
+  FirstIndex, LastIndex: Integer): Int64; cdecl;
+begin
+  if (Board = 0) and (Ord(Request) = 0) and (FirstIndex = 0) and (LastIndex = 0) then ;
+  Result := 0;
+end;
+
+function Stub_SteamUserStats_DownloadLeaderboardEntriesForUsers(Board: Int64;
+  var Users: TSteamID; Count: Integer): Int64; cdecl;
+begin
+  if (Board = 0) and (@Users = nil) and (Count = 0) then ;
+  Result := 0;
+end;
+
+function Stub_SteamUserStats_GetDownloadedLeaderboardEntry(Entries: Int64; Index: Integer;
+  var Entry; Details: PInteger; Capacity: Integer): Boolean; cdecl;
+begin
+  if (Entries = 0) and (Index = 0) and (@Entry = nil) and (Details = nil) and (Capacity = 0) then ;
+  Result := False;
+end;
+
+function Stub_SteamUserStats_UploadLeaderboardScore(Board: Int64; Method: TLeaderboardUploadScoreMethod;
+  Score: Integer; Details: PInteger; Count: Integer): Int64; cdecl;
+begin
+  if (Board = 0) and (Ord(Method) = 0) and (Score = 0) and (Details = nil) and (Count = 0) then ;
+  Result := 0;
+end;
+
+function Stub_SteamUserStats_AttachLeaderboardUGC(Board, UGC: Int64): Int64; cdecl;
+begin
+  if (Board = 0) and (UGC = 0) then ;
+  Result := 0;
+end;
+
+function Stub_SteamUserStats_GetNumberOfCurrentPlayers: Int64; cdecl;
+begin
+  Result := 0;
+end;
+
+function Stub_SteamUserStats_RequestGlobalAchievementPercentages: Int64; cdecl;
+begin
+  Result := 0;
+end;
+
+function Stub_SteamUserStats_GetMostAchievedAchievementInfo(Name: PAnsiChar; NameBufLen: Integer;
+  Percent: PSingle; Achieved: PBoolean): Integer; cdecl;
+begin
+  if (Name <> nil) and (NameBufLen > 0) then Name^ := #0;
+  if Percent <> nil then Percent^ := 0.0;
+  if Achieved <> nil then Achieved^ := False;
+  Result := -1;
+end;
+
+function Stub_SteamUserStats_GetAchievementAchievedPercent(Name: PAnsiChar; var Percent: Single): Boolean; cdecl;
+begin
+  if Name = nil then ;
+  Percent := 0.0;
+  Result := False;
+end;
+
+function Stub_SteamUserStats_RequestGlobalStats(HistoryDays: Integer): Int64; cdecl;
+begin
+  if HistoryDays = 0 then ;
+  Result := 0;
+end;
+
+function Stub_SteamUserStats_GetGlobalStatInt64(StatName: PAnsiChar; var Data: Int64): Boolean; cdecl;
+begin
+  if StatName = nil then ;
+  Data := 0;
+  Result := False;
+end;
+
+function Stub_SteamUserStats_GetGlobalStatDouble(StatName: PAnsiChar; var Data: Double): Boolean; cdecl;
+begin
+  if StatName = nil then ;
+  Data := 0.0;
+  Result := False;
+end;
+
+function Stub_SteamUserStats_GetGlobalStatHistoryInt64(StatName: PAnsiChar; var Data: Int64;
+  CData: Integer): Integer; cdecl;
+begin
+  if (StatName = nil) and (Data = 0) and (CData = 0) then ;
+  Result := 0;
+end;
+
+function Stub_SteamUserStats_GetGlobalStatHistoryDouble(StatName: PAnsiChar; var Data: Double;
+  CData: Integer): Integer; cdecl;
+begin
+  if (StatName = nil) and (Data = 0.0) and (CData = 0) then ;
+  Result := 0;
+end;
+
+procedure Stub_SteamApps_InstallDLC(AppID: Integer); cdecl;
+begin
+  if AppID = 0 then ;
+end;
+
+procedure Stub_SteamApps_UninstallDLC(AppID: Integer); cdecl;
+begin
+  if AppID = 0 then ;
+end;
+
+procedure Stub_SteamApps_RequestAppProofOfPurchaseKey(AppID: Integer); cdecl;
+begin
+  if AppID = 0 then ;
+end;
+
+function Stub_SteamApps_GetCurrentBetaName(Name: PAnsiChar; NameBufSize: Integer): Boolean; cdecl;
+begin
+  if (Name <> nil) and (NameBufSize > 0) then Name^ := #0;
+  Result := False;
+end;
+
+function Stub_SteamApps_MarkContentCorrupt(IsMissingFilesOnly: Boolean): Boolean; cdecl;
+begin
+  if not IsMissingFilesOnly then ;
+  Result := False;
+end;
+
+function Stub_SteamApps_GetInstalledDepots(AppID: Integer; Depots: PInteger; MaxDepots: Integer): Integer; cdecl;
+begin
+  if (AppID = 0) and (Depots = nil) and (MaxDepots = 0) then ;
+  Result := 0;
+end;
+
+function Stub_SteamAppList_GetNumInstalledApps: Integer; cdecl;
+begin
+  Result := 0;
+end;
+
+function Stub_SteamAppList_GetInstalledApps(AppID: PInteger; UnMaxAppIDs: Integer): Integer; cdecl;
+begin
+  if (AppID = nil) and (UnMaxAppIDs = 0) then ;
+  Result := 0;
+end;
+
+function Stub_SteamAppList_GetAppName(NAppID: Integer; Name: PAnsiChar; NameMax: Integer): Integer; cdecl;
+begin
+  if (Name <> nil) and (NameMax > 0) then Name^ := #0;
+  if NAppID = 0 then ;
+  Result := -1;
+end;
+
+function Stub_SteamAppList_GetAppInstallDir(NAppID: Integer; Directory: PAnsiChar; NameMax: Integer): Integer; cdecl;
+begin
+  if (Directory <> nil) and (NameMax > 0) then Directory^ := #0;
+  if NAppID = 0 then ;
+  Result := -1;
+end;
+
+function Stub_SteamAppList_GetAppBuildId(NAppID: Integer): Integer; cdecl;
+begin
+  if NAppID = 0 then ;
+  Result := 0;
 end;
 
 initialization

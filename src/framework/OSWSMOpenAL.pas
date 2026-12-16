@@ -236,6 +236,13 @@ begin
     ExeDir := OpenAL64GetExeDir;
     if ExeDir <> '' then
     begin
+      Candidate := ExeDir + 'win64\' + FileName;
+      if OpenAL64IsNativePe(Candidate) then
+      begin
+        Result := Candidate;
+        Exit;
+      end;
+
       Candidate := ExeDir + FileName;
       if OpenAL64IsNativePe(Candidate) then
       begin
@@ -441,6 +448,11 @@ begin
     {$IFNDEF LINUX}
     LibPath := OpenAL64FindLibrary;
     if LibPath = '' then Exit;
+    { Ensure OpenAL Soft reads alsoft.ini next to the resolved 64-bit OpenAL DLL
+      (critical when cossacks.exe lives in Steam root with 64-bit DLLs in win64\). }
+    if (GetEnvironmentVariableA('ALSOFT_CONF', nil, 0) = 0) and
+       FileExists(ExtractFilePath(LibPath) + 'alsoft.ini') then
+      SetEnvironmentVariableA('ALSOFT_CONF', PAnsiChar(ExtractFilePath(LibPath) + 'alsoft.ini'));
     PrevErrMode := SetErrorMode(SEM_FAILCRITICALERRORS or SEM_NOOPENFILEERRORBOX);
     try
       InitOk := InitOpenAL(LibPath);
