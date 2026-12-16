@@ -101,9 +101,9 @@ type
     procedure OnEnd(Watcher: TDSWatcher); // @addr $8CC754
   end;
 
-{$IFDEF LINUX}
+{$IF DEFINED(LINUX) OR DEFINED(FPC)}
 function GetOrCreateFormDebugger: TFormDWSDebugger;
-{$ENDIF}
+{$IFEND}
 
 implementation
 
@@ -115,7 +115,7 @@ uses {$IFDEF FPC}LCLType, {$ENDIF}Dialogs, Math, SysUtils, dsBase, frmDMScriptEv
 var
   DebuggerForm: TFormDWSDebugger; // @addr $9059D0
 
-{$IFDEF LINUX}
+{$IF DEFINED(LINUX) OR DEFINED(FPC)}
 function GetOrCreateFormDebugger: TFormDWSDebugger;
 begin
   if DebuggerForm = nil then
@@ -125,7 +125,7 @@ begin
   end;
   Result := DebuggerForm;
 end;
-{$ENDIF}
+{$IFEND}
 
 { @routine $8CA9D8 TFormDWSDebugger_ActionDebugStepOverExecute }
 procedure TFormDWSDebugger.ActionDebugStepOverExecute(Sender: TObject);
@@ -841,7 +841,7 @@ end;
 // @unit-initialization $8CCA58
 // @unit-finalization $8CCA0C
 initialization
-  DebuggerForm := {$IFDEF LINUX}nil{$ELSE}TFormDWSDebugger.Create(nil){$ENDIF};
+  DebuggerForm := {$IF DEFINED(LINUX) OR DEFINED(FPC)}nil{$ELSE}TFormDWSDebugger.Create(nil){$IFEND};
   SetDScriptDebuger(DebuggerForm);
 finalization
   SetDScriptDebuger(nil);

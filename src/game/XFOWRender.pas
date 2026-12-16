@@ -179,6 +179,15 @@ type
     FHasActiveLerps: Boolean;
     FLastAlphaBuildTime: Double;
     FLastStepTime: Double;
+    {$IFDEF FPC}{$IFNDEF LINUX}
+    FVboPos: Cardinal;
+    FVboCol: Cardinal;
+    FVboTex: Cardinal;
+    FIbo: Cardinal;
+    FVboDirty: Boolean;
+    FVboLastCtx: Pointer;
+    procedure ReleaseFowVBOs;
+    {$ENDIF}{$ENDIF}
     procedure InvalidateMesh;
   public
     constructor Create(AOwner: TComponent); override; // @addr $762E58 @slot $2C
@@ -198,6 +207,10 @@ type
 implementation
 
 uses OSWCrossPlatform, XDMScript, XProject, XPlayer, XViewFrustum, OSWOpenGL{$IFDEF CPUX86_64}, XScriptHandleTable{$ENDIF};
+
+{$IFDEF FPC}{$IFNDEF LINUX}
+function FowWglGetCurrentContext: Pointer; stdcall; external 'opengl32.dll' name 'wglGetCurrentContext';
+{$ENDIF}{$ENDIF}
 
 const
   FOW_DIST_LUT_MAX = 64;
@@ -1345,20 +1358,56 @@ begin
   FHasActiveLerps := False;
   FLastAlphaBuildTime := -1e9;
   FLastStepTime := -1e9;
+  {$IFDEF FPC}{$IFNDEF LINUX}
+  FVboPos := 0;
+  FVboCol := 0;
+  FVboTex := 0;
+  FIbo := 0;
+  FVboDirty := True;
+  FVboLastCtx := nil;
+  {$ENDIF}{$ENDIF}
   SetVisible(False);
 end;
 { @end $762E58 }
+
+{$IFDEF FPC}{$IFNDEF LINUX}
+procedure TOSWFOWRender.ReleaseFowVBOs;
+var
+  CurCtx: Pointer;
+begin
+  CurCtx := FowWglGetCurrentContext();
+  if (CurCtx <> nil) and (CurCtx = FVboLastCtx) and Assigned(glDeleteBuffersARB) then
+  begin
+    if FVboPos <> 0 then glDeleteBuffersARB(1, @FVboPos);
+    if FVboCol <> 0 then glDeleteBuffersARB(1, @FVboCol);
+    if FVboTex <> 0 then glDeleteBuffersARB(1, @FVboTex);
+    if FIbo <> 0 then glDeleteBuffersARB(1, @FIbo);
+  end;
+  FVboPos := 0;
+  FVboCol := 0;
+  FVboTex := 0;
+  FIbo := 0;
+  FVboDirty := True;
+  FVboLastCtx := nil;
+end;
+{$ENDIF}{$ENDIF}
 
 procedure TOSWFOWRender.InvalidateMesh;
 begin
   FMeshValid := False;
   FMeshDirty := True;
   FLastAlphaBuildTime := -1e9;
+  {$IFDEF FPC}{$IFNDEF LINUX}
+  FVboDirty := True;
+  {$ENDIF}{$ENDIF}
 end;
 
 { @routine $762F1C TOSWFOWRender_Destroy }
 destructor TOSWFOWRender.Destroy;
 begin
+  {$IFDEF FPC}{$IFNDEF LINUX}
+  ReleaseFowVBOs;
+  {$ENDIF}{$ENDIF}
   FLineOfSight.Free;
   FLerpData.Free;
   FVertices.Free;
@@ -1881,23 +1930,34 @@ begin
   FLastAlphaBuildTime := CurTime;
   FMeshValid := True;
   FMeshDirty := False;
+  {$IFDEF FPC}{$IFNDEF LINUX}
+  FVboDirty := True;
+  {$ENDIF}{$ENDIF}
 end;
 { @end $763080 }
 
 { @routine $764144 TOSWFOWRender_BuildList }
 procedure TOSWFOWRender.BuildList(var RCI: TRenderContextInfo);
 var
+  {$IFNDEF FPC}
   CurrentColor: TVector;
+  {$ENDIF}
   DepthWrite: Boolean;
   Face, Mode: Cardinal;
   BlendSource: TBlendFunction;
   BlendDestination: TDstBlendFunction;
   DepthTestEnabled, Texture2D, LightingEnabled, Blending, AlphaTestEnabled, ColorMaterialEnabled, WasFog: Boolean;
+  {$IFDEF FPC}{$IFNDEF LINUX}
+  UseVBO: Boolean;
+  CurCtx: Pointer;
+  {$ENDIF}{$ENDIF}
 begin
   if not FVisible or RCI.IgnoreMaterials or (FLineOfSight.FCount = 0) then Exit;
   BuildMesh;
   if (FVertices = nil) or (FColors = nil) or (FIndices = nil) or (FIndices.Count = 0) then Exit;
+  {$IFNDEF FPC}
   glGetFloatv($B00, @CurrentColor);
+  {$ENDIF}
   DepthWrite := RCI.States.DepthWriteMask;
   DepthTestEnabled := stDepthTest in RCI.States.EnabledStates;
   Texture2D := stTexture2D in RCI.States.EnabledStates;
@@ -1921,23 +1981,72 @@ begin
   RCI.States.SetGLColorMaterial($408, $1602);
   RCI.States.Enable(stColorMaterial);
   glEnableClientState($8074);
-  glVertexPointer(3, $1406, 0, FVertices.Data);
   glEnableClientState($8076);
-  glColorPointer(4, $1406, 0, FColors.Data);
-  if FFOWTextured then
-  begin
-    glEnableClientState($8078);
-    glTexCoordPointer(2, $1406, 0, FTexCoords.FList);
-  end
+  if FFOWTextured then glEnableClientState($8078)
   else glDisableClientState($8078);
   glDisableClientState($8075);
-  if (FIndices <> nil) and (FIndices.Count > 0) then
+  {$IFDEF FPC}{$IFNDEF LINUX}
+  UseVBO := Assigned(glGenBuffersARB) and Assigned(glBindBufferARB) and Assigned(glBufferDataARB);
+  if UseVBO then
   begin
-    if GL_EXT_compiled_vertex_array and Assigned(glLockArraysEXT) and Assigned(glUnlockArraysEXT) then
-      glLockArraysEXT(0, FVertices.Count);
-    glDrawElements(4, FIndices.Count, $1405, FIndices.Data);
-    if GL_EXT_compiled_vertex_array and Assigned(glLockArraysEXT) and Assigned(glUnlockArraysEXT) then
-      glUnlockArraysEXT();
+    CurCtx := FowWglGetCurrentContext();
+    if (FVboLastCtx <> nil) and (FVboLastCtx <> CurCtx) then
+    begin
+      FVboPos := 0;
+      FVboCol := 0;
+      FVboTex := 0;
+      FIbo := 0;
+      FVboDirty := True;
+    end;
+    FVboLastCtx := CurCtx;
+    if FVboPos = 0 then glGenBuffersARB(1, @FVboPos);
+    if FVboCol = 0 then glGenBuffersARB(1, @FVboCol);
+    if FIbo = 0 then glGenBuffersARB(1, @FIbo);
+    if FFOWTextured and (FVboTex = 0) then glGenBuffersARB(1, @FVboTex);
+    if FVboDirty then
+    begin
+      glBindBufferARB($8892, FVboPos);
+      glBufferDataARB($8892, FVertices.Count * SizeOf(TAffineVector), FVertices.Data, $88E8);
+      glBindBufferARB($8892, FVboCol);
+      glBufferDataARB($8892, FColors.Count * SizeOf(TVector), FColors.Data, $88E8);
+      if FFOWTextured and (FTexCoords <> nil) and (FTexCoords.Count > 0) then
+      begin
+        glBindBufferARB($8892, FVboTex);
+        glBufferDataARB($8892, FTexCoords.Count * SizeOf(TTexPoint), FTexCoords.FList, $88E8);
+      end;
+      glBindBufferARB($8893, FIbo);
+      glBufferDataARB($8893, FIndices.Count * SizeOf(Integer), FIndices.Data, $88E8);
+      FVboDirty := False;
+    end;
+    glBindBufferARB($8892, FVboPos);
+    glVertexPointer(3, $1406, 0, nil);
+    glBindBufferARB($8892, FVboCol);
+    glColorPointer(4, $1406, 0, nil);
+    if FFOWTextured and (FVboTex <> 0) then
+    begin
+      glBindBufferARB($8892, FVboTex);
+      glTexCoordPointer(2, $1406, 0, nil);
+    end;
+    glBindBufferARB($8893, FIbo);
+    glDrawElements(4, FIndices.Count, $1405, nil);
+    glBindBufferARB($8892, 0);
+    glBindBufferARB($8893, 0);
+  end
+  else
+  {$ENDIF}{$ENDIF}
+  begin
+    glVertexPointer(3, $1406, 0, FVertices.Data);
+    glColorPointer(4, $1406, 0, FColors.Data);
+    if FFOWTextured then
+      glTexCoordPointer(2, $1406, 0, FTexCoords.FList);
+    if (FIndices <> nil) and (FIndices.Count > 0) then
+    begin
+      if GL_EXT_compiled_vertex_array and Assigned(glLockArraysEXT) and Assigned(glUnlockArraysEXT) then
+        glLockArraysEXT(0, FVertices.Count);
+      glDrawElements(4, FIndices.Count, $1405, FIndices.Data);
+      if GL_EXT_compiled_vertex_array and Assigned(glLockArraysEXT) and Assigned(glUnlockArraysEXT) then
+        glUnlockArraysEXT();
+    end;
   end;
   if FFOWTextured then glDisableClientState($8078);
   glDisableClientState($8076);
@@ -1952,7 +2061,11 @@ begin
   RCI.States.SetGLState(stTexture2D, Texture2D);
   RCI.States.SetGLState(stDepthTest, DepthTestEnabled);
   RCI.States.SetDepthWriteMask(DepthWrite);
+  {$IFDEF FPC}
+  glColor4f(1, 1, 1, 1);
+  {$ELSE}
   glColor4fv(@CurrentColor);
+  {$ENDIF}
 end;
 { @end $764144 }
 

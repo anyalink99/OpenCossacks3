@@ -465,6 +465,9 @@ procedure _SteamCB_OnFriendsIsFollowing(eResult: TResult; SteamID: TSteamID; IsF
 procedure _SteamCB_OnFriendsEnumerateFollowingList(eResult: TResult; Followers: TFollowers;
   ResultsReturned: Integer; TotalResultCnt: Integer); cdecl; // @addr $703654
 procedure _SteamCB_OnSetPersonaNameResponse(Success: Boolean; LocalSuccess: Boolean; result: Integer); cdecl; // @addr $703770
+{$IFDEF FPC}{$IFNDEF LINUX}
+procedure SteamCallbacksResetForReload;
+{$ENDIF}{$ENDIF}
 
 implementation
 
@@ -473,6 +476,20 @@ uses OSWCrossPlatform, XDMScript, XProject, OSWGeometry, debug, XSteamApp, OSWAp
 var
   SteamInitialized: Boolean = False; // @addr $8FA4F4
   gSteamCallbacksManager: TSteamCallbacksManager; // @addr $90512C
+
+{$IFDEF FPC}{$IFNDEF LINUX}
+procedure SteamCallbacksResetForReload;
+begin
+  if Assigned(gSteamCallbacksManager) then
+  begin
+    gSteamCallbacksManager.SetCadencer(nil);
+    gSteamCallbacksManager.ClearCallbacks;
+    gSteamCallbacksManager.ProgressCallback := nil;
+    gSteamCallbacksManager.CreateItem := nil;
+    gSteamCallbacksManager.UploadItem := nil;
+  end;
+end;
+{$ENDIF}{$ENDIF}
 
 { @routine $6F42E0 RegisterUnit }
 function RegisterUnit(ScriptUnit: TDSUnit): Boolean;

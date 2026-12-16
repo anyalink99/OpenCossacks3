@@ -301,7 +301,15 @@ type
     FDisplayMainMs: Single;
     FDisplayTerrainMs: Single;
     FDisplayPostMs: Single;
+    FDisplayFowMs: Single;
+    FDisplayUiMs: Single;
+    FDisplayHudMs: Single;
+    FDisplaySimMs: Single;
+    FDisplayPresMs: Single;
     FDisplayGuiMs: Single;
+    FDisplayDrawCalls: Integer;
+    FDisplayTriangles: Integer;
+    FDisplayTexBinds: Integer;
     function IsReplayBarActiveAndEnabled: Boolean;
     function IsFpsHudAllowed: Boolean;
     function IsFrameTimeBreakdownActive: Boolean;
@@ -1469,6 +1477,7 @@ end;
 const
   { OpenGL 1.1 / 2.1 constants }
   GL_ALL_ATTRIB_BITS             = $000FFFFF;
+  GL_OVERLAY_FAST_ATTRIB_BITS    = $00046005; { CURRENT | LINE | ENABLE | COLOR_BUFFER | TEXTURE }
   GL_CLIENT_ALL_ATTRIB_BITS      = $FFFFFFFF;
   GL_CLIENT_PIXEL_STORE_BIT      = $00000001;
   GL_MODELVIEW                   = $1700;
@@ -2465,26 +2474,9 @@ begin
 
   FillChar(G2DSave, SizeOf(G2DSave), 0);
 
-  if Assigned(GGL.glGetIntegerv) then
-  begin
-    if Assigned(GGL.glUseProgram) then
-      GGL.glGetIntegerv(GL_CURRENT_PROGRAM, @G2DSave.SavedProg);
-    if Assigned(GGL.glActiveTexture) then
-      GGL.glGetIntegerv(GL_ACTIVE_TEXTURE, @G2DSave.SavedActiveTex);
-    if Assigned(GGL.glBindBuffer) then
-    begin
-      GGL.glGetIntegerv(GL_ARRAY_BUFFER_BINDING, @G2DSave.SavedArrayBuf);
-      GGL.glGetIntegerv(GL_ELEMENT_ARRAY_BUFFER_BINDING, @G2DSave.SavedElemBuf);
-    end;
-    if Assigned(GGL.glBindVertexArray) then
-      GGL.glGetIntegerv(GL_VERTEX_ARRAY_BINDING, @G2DSave.SavedVao);
-  end;
-  if Assigned(GGL.glGetHandleARB) then
-    G2DSave.SavedArbProg := GGL.glGetHandleARB(GL_PROGRAM_OBJECT_ARB);
-
-  GGL.glPushAttrib(GL_ALL_ATTRIB_BITS);
-  if Assigned(GGL.glPushClientAttrib) then
-    GGL.glPushClientAttrib(GL_CLIENT_ALL_ATTRIB_BITS);
+  { Minimal targeted GL state save: avoids GL_ALL_ATTRIB_BITS, GL_CLIENT_ALL_ATTRIB_BITS,
+    and 6 synchronous glGetIntegerv driver stalls every frame (runs right after fixed-function GUI). }
+  GGL.glPushAttrib(GL_OVERLAY_FAST_ATTRIB_BITS);
 
   if Assigned(GGL.glUseProgramObjectARB) then
     GGL.glUseProgramObjectARB(0);
@@ -2556,23 +2548,7 @@ begin
   GGL.glMatrixMode(GL_TEXTURE);
   GGL.glPopMatrix();
 
-  if Assigned(GGL.glPopClientAttrib) then
-    GGL.glPopClientAttrib();
   GGL.glPopAttrib();
-
-  if Assigned(GGL.glActiveTexture) and (G2DSave.SavedActiveTex <> 0) then
-    GGL.glActiveTexture(GLenum(G2DSave.SavedActiveTex));
-  if Assigned(GGL.glBindBuffer) then
-  begin
-    GGL.glBindBuffer(GL_ARRAY_BUFFER, GLuint(G2DSave.SavedArrayBuf));
-    GGL.glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, GLuint(G2DSave.SavedElemBuf));
-  end;
-  if Assigned(GGL.glBindVertexArray) and (G2DSave.SavedVao <> 0) then
-    GGL.glBindVertexArray(GLuint(G2DSave.SavedVao));
-  if Assigned(GGL.glUseProgram) and (G2DSave.SavedProg <> 0) then
-    GGL.glUseProgram(GLuint(G2DSave.SavedProg))
-  else if Assigned(GGL.glUseProgramObjectARB) and (G2DSave.SavedArbProg <> 0) then
-    GGL.glUseProgramObjectARB(G2DSave.SavedArbProg);
 end;
 
 procedure C3UIDrawFilledRect(X, Y, W, H, R, G, B, A: Single);
@@ -3446,13 +3422,26 @@ begin
   FDisplayMainMs    := gFrameStageTimings.MainMs;
   FDisplayTerrainMs := gFrameStageTimings.TerrainMs;
   FDisplayPostMs    := gFrameStageTimings.PostMs;
+  FDisplayFowMs     := gFrameStageTimings.FowMs;
+  FDisplayUiMs      := gFrameStageTimings.UiMs;
+  FDisplayHudMs     := gFrameStageTimings.HudMs;
+  FDisplaySimMs     := gFrameStageTimings.SimMs;
   FDisplayGuiMs     := gFrameStageTimings.GuiMs;
+  FDisplayDrawCalls := gFrameStageTimings.DrawCalls;
+  FDisplayTriangles := gFrameStageTimings.Triangles;
+  FDisplayTexBinds  := gFrameStageTimings.TexBinds;
   if FDisplayCullMs < 0.0 then FDisplayCullMs := 0.0;
   if FDisplayShadowMs < 0.0 then FDisplayShadowMs := 0.0;
   if FDisplayMainMs < 0.0 then FDisplayMainMs := 0.0;
   if FDisplayTerrainMs < 0.0 then FDisplayTerrainMs := 0.0;
   if FDisplayPostMs < 0.0 then FDisplayPostMs := 0.0;
+  if FDisplayFowMs < 0.0 then FDisplayFowMs := 0.0;
+  if FDisplayUiMs < 0.0 then FDisplayUiMs := 0.0;
+  if FDisplayHudMs < 0.0 then FDisplayHudMs := 0.0;
+  if FDisplaySimMs < 0.0 then FDisplaySimMs := 0.0;
   if FDisplayGuiMs < 0.0 then FDisplayGuiMs := 0.0;
+  FDisplayPresMs := FDisplayFrameMs - gFrameStageTimings.TotalMs - FDisplaySimMs;
+  if FDisplayPresMs < 0.0 then FDisplayPresMs := 0.0;
 end;
 
 procedure TReplayLiveOverlay.SetSnapshotPositions(const Positions: array of Double);
@@ -4636,7 +4625,7 @@ begin
     if IsBottom then NextY := FViewportH - MarginX else NextY := TopY;
   end;
 
-  { Compact per-stage Frame-Time Breakdown pill right beneath/above the FPS pill }
+  { Two-line detailed per-stage Frame-Time Breakdown pill right beneath/above the FPS pill }
   if ShowBreakdown then
   begin
     BreakdownStr :=
@@ -4644,11 +4633,20 @@ begin
       ' | Shdw ' + FormatOverlayFloat1(FDisplayShadowMs) +
       ' | Main ' + FormatOverlayFloat1(FDisplayMainMs) +
       ' | Terr ' + FormatOverlayFloat1(FDisplayTerrainMs) +
-      ' | Post ' + FormatOverlayFloat1(FDisplayPostMs) +
-      ' | GUI '  + FormatOverlayFloat1(FDisplayGuiMs) + ' ' + C3UILocalizeMsUnit;
-    BdH := Round(24.0 * S);
+      ' | Post ' + FormatOverlayFloat1(FDisplayPostMs) + ' ' + C3UILocalizeMsUnit;
+    BdH := Round(42.0 * S);
     BdW := C3UIMeasureText(UnitFont, BreakdownStr) + Round(22.0 * S);
-    if BdW < Round(260.0 * S) then BdW := Round(260.0 * S);
+    FpsStr :=
+      'FOW ' + FormatOverlayFloat1(FDisplayFowMs) +
+      ' | UI ' + FormatOverlayFloat1(FDisplayUiMs) +
+      ' | Hud ' + FormatOverlayFloat1(FDisplayHudMs) +
+      ' | Sim ' + FormatOverlayFloat1(FDisplaySimMs) +
+      ' | Pres ' + FormatOverlayFloat1(FDisplayPresMs) +
+      ' | ' + AnsiString(IntToStr(FDisplayDrawCalls)) + 'dc ' +
+      AnsiString(IntToStr(FDisplayTriangles div 1000)) + 'k';
+    ExtraW := C3UIMeasureText(UnitFont, FpsStr) + Round(22.0 * S);
+    if ExtraW > BdW then BdW := ExtraW;
+    if BdW < Round(306.0 * S) then BdW := Round(306.0 * S);
     if BdW > FViewportW - 16.0 then BdW := FViewportW - 16.0;
     if IsLeft then BdX := AnchorEdgeX else BdX := AnchorEdgeX - BdW;
     if BdX < 8.0 then BdX := 8.0;
@@ -4657,8 +4655,10 @@ begin
     if BdY < 8.0 then BdY := 8.0;
     BdRect := MakeOverlayRect(BdX, BdY, BdW, BdH);
     C3UIDrawDarkOakPanel(BdRect, 0.94);
-    C3UIDrawTextCentered(UnitFont, BdRect, BreakdownStr,
-      C3_TEXT_R, C3_TEXT_G, C3_TEXT_B, 1.0, True);
+    C3UIDrawTextCentered(UnitFont, MakeOverlayRect(BdRect.X, BdRect.Y + Round(2.0 * S), BdRect.W, Round(18.0 * S)),
+      BreakdownStr, C3_TEXT_R, C3_TEXT_G, C3_TEXT_B, 1.0, True);
+    C3UIDrawTextCentered(UnitFont, MakeOverlayRect(BdRect.X, BdRect.Y + Round(21.0 * S), BdRect.W, Round(18.0 * S)),
+      FpsStr, C3_GOLD_R, C3_GOLD_G, C3_GOLD_B, 0.95, True);
     if IsBottom then NextY := BdRect.Y - GapY else NextY := BdRect.Y + BdRect.H + GapY;
   end;
 

@@ -96,7 +96,14 @@ type
     TerrainMs: Single;
     PostMs: Single;
     GuiMs: Single;
+    FowMs: Single;
+    UiMs: Single;
+    HudMs: Single;
+    SimMs: Single;
     TotalMs: Single;
+    DrawCalls: Integer;
+    Triangles: Integer;
+    TexBinds: Integer;
   end;
 
 var

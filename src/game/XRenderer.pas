@@ -532,8 +532,8 @@ var
   {$IFDEF CPUX86_64}{$IFNDEF LINUX}
   TrackPerf: Boolean;
   FrameT0, FrameT1, StageT0, StageT1: Int64;
-  QuadCullTicks, PostTicks, GuiTicks, CullTicks, MainTicks: Int64;
-  CullMs, ShadowMs, MainMs, TerrainMs, PostMs, GuiMs, TotalMs: Single;
+  QuadCullTicks, PostTicks, FowTicks, UiTicks, HudTicks, GuiTicks, CullTicks, MainTicks: Int64;
+  CullMs, ShadowMs, MainMs, TerrainMs, PostMs, FowMs, UiMs, HudMs, GuiMs, TotalMs: Single;
   {$ENDIF}{$ENDIF}
 {$ENDIF}
 begin
@@ -542,6 +542,9 @@ begin
   TrackPerf := (RCI.States.DrawState = 0) and (RCI.DrawState <> dsPrinting) and (not RCI.IgnoreMaterials);
   QuadCullTicks := 0;
   PostTicks := 0;
+  FowTicks := 0;
+  UiTicks := 0;
+  HudTicks := 0;
   GuiTicks := 0;
   if TrackPerf then
   begin
@@ -754,6 +757,14 @@ begin
       {$ENDIF}{$ENDIF}{$ENDIF}
       FOverlayRoot.SetVisible(True);
       FOverlayRoot.DoRender(RCI, False, True);
+      {$IFDEF FPC}{$IFDEF CPUX86_64}{$IFNDEF LINUX}
+      if TrackPerf then
+      begin
+        QueryPerformanceCounter(StageT1);
+        FowTicks := StageT1 - StageT0;
+        StageT0 := StageT1;
+      end;
+      {$ENDIF}{$ENDIF}{$ENDIF}
       FGui.FRenderDisabled := False;
       if FRenderGUI and FGui.FVisible then
       begin
@@ -762,6 +773,14 @@ begin
           FSelectionBrush.DoRenderBrush(RCI);
       end;
       {$IFDEF FPC}{$IFNDEF LINUX}
+      {$IFDEF CPUX86_64}
+      if TrackPerf then
+      begin
+        QueryPerformanceCounter(StageT1);
+        UiTicks := StageT1 - StageT0;
+        StageT0 := StageT1;
+      end;
+      {$ENDIF}
       if (not RCI.IgnoreMaterials) and (RCI.ViewportSize.cx > 64) and (RCI.ViewportSize.cy > 64) then
       begin
         GetReplayLiveOverlay.Render(RCI.ViewportSize.cx, RCI.ViewportSize.cy);
@@ -771,7 +790,8 @@ begin
       if TrackPerf then
       begin
         QueryPerformanceCounter(StageT1);
-        GuiTicks := StageT1 - StageT0;
+        HudTicks := StageT1 - StageT0;
+        GuiTicks := FowTicks + UiTicks + HudTicks;
       end;
       {$ENDIF}
       {$ENDIF}{$ENDIF}
@@ -790,7 +810,13 @@ begin
     MainMs := MainTicks * gQpcInvFreqMs;
     TerrainMs := gPerfTerrainTicks * gQpcInvFreqMs;
     PostMs := (PostTicks + gPerfWaterTicks) * gQpcInvFreqMs;
+    FowMs := FowTicks * gQpcInvFreqMs;
+    UiMs := UiTicks * gQpcInvFreqMs;
+    HudMs := HudTicks * gQpcInvFreqMs;
     GuiMs := GuiTicks * gQpcInvFreqMs;
+    gFrameStageTimings.DrawCalls := vMeshesRenderCount;
+    gFrameStageTimings.Triangles := vMeshesTriangleCount;
+    gFrameStageTimings.TexBinds := vBindTextureCount;
     if gFrameStageTimings.TotalMs <= 0.0 then
     begin
       gFrameStageTimings.CullMs := CullMs;
@@ -798,6 +824,9 @@ begin
       gFrameStageTimings.MainMs := MainMs;
       gFrameStageTimings.TerrainMs := TerrainMs;
       gFrameStageTimings.PostMs := PostMs;
+      gFrameStageTimings.FowMs := FowMs;
+      gFrameStageTimings.UiMs := UiMs;
+      gFrameStageTimings.HudMs := HudMs;
       gFrameStageTimings.GuiMs := GuiMs;
       gFrameStageTimings.TotalMs := TotalMs;
     end
@@ -808,6 +837,9 @@ begin
       gFrameStageTimings.MainMs := gFrameStageTimings.MainMs * 0.85 + MainMs * 0.15;
       gFrameStageTimings.TerrainMs := gFrameStageTimings.TerrainMs * 0.85 + TerrainMs * 0.15;
       gFrameStageTimings.PostMs := gFrameStageTimings.PostMs * 0.85 + PostMs * 0.15;
+      gFrameStageTimings.FowMs := gFrameStageTimings.FowMs * 0.85 + FowMs * 0.15;
+      gFrameStageTimings.UiMs := gFrameStageTimings.UiMs * 0.85 + UiMs * 0.15;
+      gFrameStageTimings.HudMs := gFrameStageTimings.HudMs * 0.85 + HudMs * 0.15;
       gFrameStageTimings.GuiMs := gFrameStageTimings.GuiMs * 0.85 + GuiMs * 0.15;
       gFrameStageTimings.TotalMs := gFrameStageTimings.TotalMs * 0.85 + TotalMs * 0.15;
     end;

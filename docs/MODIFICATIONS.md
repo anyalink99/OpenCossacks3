@@ -328,7 +328,10 @@ All modules are written in clean Object Pascal targeting both **FPC 3.2.2 (`x86_
   - 2,048-entry quantized skeletal pose and GPU bone matrix caches (1/32 step) in `XLODActor.pas`, eliminating redundant bone slerps at 200-1000 FPS.
   - Expanded `XGPUInstancer` coverage to `TXSpacePartition.DoRenderMeshPool` (both main and shadow passes) and `DoRenderMatPoolChild`, plus parallel multi-core sector frustum + FoW culling via `FramePoolParallelFor`.
   - Smart shadow cadence (`ShadowUpdateInterval = 2` with automatic immediate refresh on camera/light movement), eliminated 2 per-frame `glGetFloatv` stalls, and zero-cost water reflection skip (`RenderMirrorIfVisible`) when no water quads are visible.
-  - Live `QueryPerformanceCounter` per-stage frame-time breakdown (`Cull | Shdw | Main | Terr | Post | GUI ms`) displayed beneath the FPS badge via `F11` / `Shift+F11`.
+  - Live `QueryPerformanceCounter` two-line per-stage frame-time HUD (`Cull | Shdw | Main | Terr | Post` and `FOW | UI | Hud | Sim | Pres | dc / k-tri`) displayed beneath the FPS badge via `F11` / `Shift+F11`.
+  - Eliminated GUI/FOW OpenGL stalls: removed 6 synchronous `glGetIntegerv`/`glGetHandleARB` calls and `GL_ALL_ATTRIB_BITS`/`GL_CLIENT_ALL_ATTRIB_BITS` snapshots in `XReplayLiveOverlay.C3UIBegin2D`, replaced `glGetFloatv` with `glPushMatrix/glPopMatrix` in `OSWGui.TOSWBaseGui.DoRender`, and moved `TOSWFOWRender.BuildList` onto persistent GPU VBO/IBO buffers.
+  - Lazy-initialized `TFormDWSDebugger` on Win64 (`frmDWSDebugger.pas`) so normal launches never create a hidden Win32 debugger window or stall in `SetWindowPos` when unrelated background installers are hung.
+  - Hardened clean-slate mod hot-reload (`WinMain.WMOc3ReloadMods`, `XDScriptSteamAPP.SteamCallbacksResetForReload`, `XLiveModSwitcher.pas`) with live `[1/7]..[7/7]` stage progress, pending-toggle preservation, in-RAM `.aix`/`.script`/`.inc` mod conflict detection, and safe `SteamCallbacks` / `DMScript` teardown.
 
 ---
 

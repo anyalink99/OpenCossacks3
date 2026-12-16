@@ -1020,8 +1020,15 @@ begin
         begin
           TopLevel := True;
           RCI.GuiRenderDepth := 1;
+          {$IFDEF FPC}
+          glMatrixMode($1701);
+          glPushMatrix;
+          glMatrixMode($1700);
+          glPushMatrix;
+          {$ELSE}
           glGetFloatv($0BA7, @Projection);
           glGetFloatv($0BA6, @ModelView);
+          {$ENDIF}
           RCI.States.UnSetGLState(stDepthTest);
           RCI.States.SetDepthWriteMask(False);
           RCI.States.UnSetGLState(stFog);
@@ -1042,12 +1049,19 @@ begin
             RCI.States.SetDepthWriteMask(True);
             RCI.States.SetGLState(stDepthTest);
             RCI.States.SetGLState(stFog);
+            {$IFDEF FPC}
+            glMatrixMode($1701);
+            glPopMatrix;
+            glMatrixMode($1700);
+            glPopMatrix;
+            {$ELSE}
             glMatrixMode($1701);
             glLoadIdentity;
             glMultMatrixf(@Projection);
             glMatrixMode($1700);
             glLoadIdentity;
             glMultMatrixf(@ModelView);
+            {$ENDIF}
             RCI.States.ResetGLMaterialColors;
           end
           else RCI.GuiRenderDepth := RCI.GuiRenderDepth - 1;

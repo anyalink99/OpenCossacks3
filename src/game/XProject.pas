@@ -1529,10 +1529,17 @@ procedure TXProject.DoProgress(Sender: TObject; const DeltaTime, NewTime: Double
 var
   SoundTimes: TProgressTimes;
   CameraRotation: Boolean;
+  {$IFDEF FPC}{$IFNDEF LINUX}
+  SimT0, SimT1: Int64;
+  SimMs: Single;
+  {$ENDIF}{$ENDIF}
 begin
   {$IFDEF FPC}{$IFNDEF LINUX}
   if IsLiveModReloadInProgress then
     Exit;
+  SimT0 := 0;
+  if gLiveOverlayQpcFreq > 0 then
+    Windows.QueryPerformanceCounter(SimT0);
   EnsureLiveOverlayInitialized(Self);
   ApplyLivePortSettingsForProject(Self);
   HandleReplayProgressForProject(Self, Sender);
@@ -1578,6 +1585,17 @@ begin
   else if FReloadProjectNeeded then
     ReloadProject;
   FMouseMoved := False;
+  {$IFDEF FPC}{$IFNDEF LINUX}
+  if (SimT0 > 0) and (gLiveOverlayQpcFreq > 0) then
+  begin
+    Windows.QueryPerformanceCounter(SimT1);
+    SimMs := (SimT1 - SimT0) * (1000.0 / gLiveOverlayQpcFreq);
+    if gFrameStageTimings.SimMs <= 0.0 then
+      gFrameStageTimings.SimMs := SimMs
+    else
+      gFrameStageTimings.SimMs := gFrameStageTimings.SimMs * 0.85 + SimMs * 0.15;
+  end;
+  {$ENDIF}{$ENDIF}
 end;
 { @end $710E88 }
 

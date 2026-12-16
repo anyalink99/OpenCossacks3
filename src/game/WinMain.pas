@@ -142,7 +142,7 @@ uses XLan, OSWFullScreenViewer, OSWScreen, OSWTexture, OSWCrossPlatform, XViewer
   OSWSerializer, OSWUtils, XRenderer, XProgressBar, frmHelloScreen, XDMScript,
   OSWApplicationFileIO, OSWMod, OSWGeometry, OSWScene, {$IFNDEF LINUX}XWideTable,{$ENDIF}
   Graphics, {$IFNDEF LINUX}ShellAPI,{$ENDIF} XHardwareInfo, {$IFNDEF LINUX}XInternet, XDScriptMisc,{$ENDIF}
-  IniFiles, {$IFDEF FPC}{$IFNDEF LINUX}XDisplayModern, XPortSettings, XNativeSettingsInjector, {$ENDIF}{$IFDEF CPUX86_64}XScriptHandleTable, {$ENDIF}{$ENDIF}frmConfig, debug;
+  IniFiles, {$IFDEF FPC}{$IFNDEF LINUX}XDisplayModern, XPortSettings, XNativeSettingsInjector, XDScriptSteamAPP, {$ENDIF}{$IFDEF CPUX86_64}XScriptHandleTable, {$ENDIF}{$ENDIF}frmConfig, debug;
 
 {$IFNDEF FPC}
 type
@@ -1753,8 +1753,20 @@ procedure TMainForm.WMOc3ReloadMods(var Message: TLMessage);
 var
   WasFullScreen: Boolean;
   CreateMode: TXViewerMode;
+  LastStage: AnsiString;
+  procedure SetReloadStage(const StageMsg: AnsiString);
+  begin
+    LastStage := StageMsg;
+    OutputDebugStringA(PAnsiChar('OC3_RELOAD: ' + StageMsg));
+    Caption := 'Cossacks 3 - ' + StageMsg;
+    if HandleAllocated then
+      SetWindowTextW(Handle, PWideChar(WideString('Cossacks 3 - ' + StageMsg)));
+    PaintReloadSplash(StageMsg);
+    Application.ProcessMessages;
+  end;
 begin
   Message.Result := 0;
+  LastStage := '[0/7]';
   LiveModCancelReloadRequest;
 
   if IsLiveModReloadInProgress then
@@ -1772,6 +1784,7 @@ begin
         Timer.Enabled := False;
       OnPaint := nil;
 
+      SetReloadStage('Reloading mods [1/7]: stopping engine...');
       if Assigned(Project) then
       begin
         if Assigned(Project.FCadencer) then
@@ -1784,40 +1797,27 @@ begin
       SetNativeSettingsManualOpen(False);
       UpdateNativeSettingsInjector(nil);
 
-      Caption := 'Cossacks 3 - Reloading mods...';
-      if HandleAllocated then
-        SetWindowTextW(Handle, PWideChar(WideString('Cossacks 3 - Reloading mods...')));
-      Application.ProcessMessages;
+      SteamCallbacksResetForReload;
 
+      SetReloadStage('Reloading mods [2/7]: freeing old project...');
       { Cleanly destroy old TXProject (frees GL context, FViewer, FRenderer, FMap,
         Resources, FSoundManager, etc. and clears gProject) }
       FreeAndNil(Project);
       gProject := nil;
 
-      PaintReloadSplash('Reloading mods...');
-      Application.ProcessMessages;
-
-      { Cleanly reset and release the global DMScript singleton so CreateInitialized
-        rebuilds scripts from a 100% cold-boot clean slate }
+      SetReloadStage('Reloading mods [3/7]: resetting scripts...');
+      { Cleanly release the global DMScript singleton (TXDMScript.Destroy already
+        handles CleanFramework(False), FFramework, FParserRoot, and global tables
+        in the exact safe order without double-freeing symbols). }
       if IsDMScriptInitialized then
-      begin
-        DMScript.CleanFramework(True);
-        DMScript.CleanGlobal;
-        if DMScript.FParserRoot <> nil then
-        begin
-          DMScript.FParserRoot.Clear;
-          DMScript.FActiveParser := DMScript.FParserRoot;
-        end;
         ReleaseDMScript;
-      end;
 
+      SetReloadStage('Reloading mods [4/7]: reloading VFS & mods.ini...');
       { Apply pending mod states, save mods.ini, flush RAM/GPU/JIT/handle/hook caches,
         reload VFS, and reconcile Steam Workshop entries }
       LiveModApplyPendingAndReloadVFS;
 
-      PaintReloadSplash('Loading project and scripts...');
-      Application.ProcessMessages;
-
+      SetReloadStage('Reloading mods [5/7]: loading project & scripts...');
       { Recreate TXProject using the exact cold-boot sequence (while IsLiveModReloadInProgress
         is True, XDMScript pumps Application.ProcessMessages every 35-40 ms) }
       if WasFullScreen then
@@ -1828,6 +1828,7 @@ begin
         CreateMode, MainForm.Handle, Self);
       Project.FCadencer.SetEnabled(False);
 
+      SetReloadStage('Reloading mods [6/7]: configuring viewer...');
       { Re-verify mod states after LoadFromFileProject / resource.script in case
         SteamPrepareWorkshop touched FMods }
       LiveModReconcileAfterProjectLoad;
@@ -1838,6 +1839,7 @@ begin
       if HandleAllocated then
         LiveModRegisterMainWindow(Handle);
 
+      OutputDebugStringA('OC3_RELOAD: [7/7] starting pmRun via FormPaint');
       { Run exact cold-boot FormPaint startup (SetMode(pmRun) + StartMapFile / GenerateGameMap) }
       FStartedRunMode := False;
       FormPaint(Self);
@@ -1850,11 +1852,15 @@ begin
       LiveModFinalizeReloadStatus;
       if Assigned(Project) and Assigned(Project.FViewer) then
         Project.FViewer.Invalidate;
+      OutputDebugStringA('OC3_RELOAD: DONE');
     except
       on E: Exception do
       begin
-        eLog('OnException: WMOc3ReloadMods: %s: %s', [E.ClassName, E.Message]);
+        OutputDebugStringA(PAnsiChar('OC3_RELOAD_ERROR at ' + LastStage + ' @' +
+          IntToHex(PtrUInt(ExceptAddr), 16) + ': ' + E.ClassName + ': ' + E.Message));
+        eLog('OnException: WMOc3ReloadMods at %s @%p: %s: %s', [LastStage, ExceptAddr, E.ClassName, E.Message]);
         LiveModSetLastStatus(E.ClassName + ': ' + E.Message);
+        SetReloadStage('Reload failed at ' + LastStage + ' @' + IntToHex(PtrUInt(ExceptAddr), 16) + ': ' + E.ClassName);
         if Assigned(Project) then
         begin
           try
