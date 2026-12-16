@@ -165,7 +165,7 @@ function StringToHDRType(Value: AnsiString): TXHDRType; // @addr $5DA9FC
 implementation
 
 uses OSWXOpenGL, OSWOpenGL, OSWGeometry, OSWGui,
-  XLightShader, XBaseActor, XWater, OSWVectorFileObjects, XCover, XMath{$IFDEF FPC}{$IFNDEF LINUX}, XReplayLiveOverlay{$ENDIF}{$ENDIF};
+  XLightShader, XBaseActor, XWater, OSWVectorFileObjects, XCover, XMath{$IFDEF FPC}{$IFNDEF LINUX}, XReplayLiveOverlay, XNativeSettingsInjector{$ENDIF}{$ENDIF};
 
 const
   GLModelView = $1700;
@@ -173,6 +173,35 @@ const
   GLQuads = 7;
   GLProjectionMatrix = $0BA7;
   GLModelViewMatrix = $0BA6;
+
+{$IFDEF FPC}
+type
+  TQuadCacheKey = record
+    Tree: TXRenderTree;
+    TerrainData: Pointer;
+    Projection: TMatrix;
+    ModelView: TMatrix;
+    ViewportW: Integer;
+    ViewportH: Integer;
+    HDepthOfView: Single;
+    VisibilityHeightMargin: Single;
+    VisibilityCulling: TXSpacePartitionRenderMode;
+  end;
+
+var
+  gQuadCacheValid: Boolean = False;
+  gQuadCacheKey: TQuadCacheKey;
+  gQuadCacheFarQuad: TQuad;
+  gQuadCacheVisQuad: TQuad;
+  gQuadCacheMinHeight: Single;
+  gQuadCacheMaxHeight: Single;
+
+procedure InvalidateQuadCache(Tree: TXRenderTree);
+begin
+  if gQuadCacheValid and (gQuadCacheKey.Tree = Tree) then
+    gQuadCacheValid := False;
+end;
+{$ENDIF}
 
 { @routine $5DA9DC HDRTypeToString }
 function HDRTypeToString(Value: TXHDRType): AnsiString;
@@ -338,6 +367,9 @@ end;
 { @routine $5DB24C TXRenderTree_DestroyRenderTree }
 procedure TXRenderTree.DestroyRenderTree;
 begin
+  {$IFDEF FPC}
+  InvalidateQuadCache(Self);
+  {$ENDIF}
   if FCameras <> nil then
   begin
     FCameras.Destroy;
@@ -474,6 +506,11 @@ end;
 
 { @routine $5DB610 TXRenderTree_DoRender }
 procedure TXRenderTree.DoRender(var RCI: TRenderContextInfo; RenderSelf, RenderChildren: Boolean);
+{$IFDEF FPC}
+var
+  ShadowLight, MainLight: TOSWLightSource;
+  LightPos, TargetPos: TVector;
+{$ENDIF}
 begin
   PerfViewRender.BeginPerformance;
   vMeshesRenderCount := 0;
@@ -516,6 +553,31 @@ begin
       FTerrain.FHeightField.CoverManager.TwoSideLightBlend := FEnvironment.FProgressTime;
       if FShadowEnabled then
       begin
+        {$IFDEF FPC}
+        ShadowLight := FEnvironment.LightSourceManager.GetShadowLight;
+        MainLight := FEnvironment.LightSourceManager.GetMainLight;
+        if (ShadowLight <> nil) and
+           (MainLight <> nil) and
+           (FCameras <> nil) and (FCameras.FCamera <> nil) and
+           (FCameras.FCamera.TargetObject <> nil) then
+        begin
+          FShadowMap.FLightDiffuse.SetColorVector(FEnvironment.ColorTableInterface.GetShadowBlendingDiffuse);
+          LightPos := ShadowLight.GetAbsolutePosition;
+          TargetPos := FCameras.FCamera.TargetObject.GetAbsolutePosition;
+          FShadowMap.FLightPosition.FCoords[0] := LightPos[0] + TargetPos[0];
+          FShadowMap.FLightPosition.FCoords[1] := LightPos[1] + TargetPos[1];
+          FShadowMap.FLightPosition.FCoords[2] := LightPos[2] + TargetPos[2];
+          FShadowMap.FLightTarget.AsVector := TargetPos;
+          FShadowMap.FLightUp.AsVector := ShadowLight.GetAbsoluteUp;
+          FShadowMap.SetFrustumMaxWidth(FCameras.FMapWidth);
+          FShadowMap.SetFrustumMaxHeight(FCameras.FMapHeight);
+          FShadowMap.SetFrustumZOffset(0);
+          FShadowMap.FEnabled := MainLight.Shining;
+          FShadowMap.FHeightFactor := FEnvironment.ColorTableInterface.GetSpaceHeightScale;
+        end
+        else
+          FShadowMap.FEnabled := False;
+        {$ELSE}
         if (FEnvironment.LightSourceManager.GetShadowLight <> nil) and
            (FEnvironment.LightSourceManager.GetMainLight <> nil) and
            (FCameras <> nil) and (FCameras.FCamera <> nil) and
@@ -541,6 +603,7 @@ begin
         end
         else
           FShadowMap.FEnabled := False;
+        {$ENDIF}
       end
       else
         FShadowMap.FEnabled := False;
@@ -613,7 +676,10 @@ begin
       end;
       {$IFDEF FPC}{$IFNDEF LINUX}
       if (not RCI.IgnoreMaterials) and (RCI.ViewportSize.cx > 64) and (RCI.ViewportSize.cy > 64) then
+      begin
         GetReplayLiveOverlay.Render(RCI.ViewportSize.cx, RCI.ViewportSize.cy);
+        RenderNativeSettingsPanel(RCI.ViewportSize.cx, RCI.ViewportSize.cy);
+      end;
       {$ENDIF}{$ENDIF}
     end;
   end;
@@ -663,6 +729,9 @@ end;
 { @routine $5DBDC0 TXRenderTree_ResetRenderTree }
 procedure TXRenderTree.ResetRenderTree;
 begin
+  {$IFDEF FPC}
+  InvalidateQuadCache(Self);
+  {$ENDIF}
   FTerrain.ResetTerrain;
   FSpacePartition.ResetSpacePartition;
   FCameras.ResetCameraList;
@@ -680,6 +749,12 @@ var
   GroundQuad, VisibleQuad: TQuad;
   MinimumHeight, MaximumHeight, Height, CornerMinimum, CornerMaximum: Single;
   Projection, ModelView: TMatrix;
+  {$IFDEF FPC}
+  CurProj: TMatrix;
+  FarQuad: TQuad;
+  CacheKey: TQuadCacheKey;
+  CanCache: Boolean;
+  {$ENDIF}
 
   // @nested $5DBE14 CalcFrustum
   procedure CalcFrustum; // @addr $5DBE14
@@ -740,6 +815,99 @@ begin
   MinimumHeight := 0;
   MaximumHeight := 0;
   FillChar(VisibleQuad, SizeOf(VisibleQuad), 0);
+  {$IFDEF FPC}
+  glGetFloatv(GLProjectionMatrix, @CurProj);
+  glGetFloatv(GLModelViewMatrix, @ModelView);
+  CanCache := (not FTerrain.FHeightField.ChangedFlag) and
+    (FSpacePartition.FVisibilityCulling = sprmVisibilityCulling);
+  if CanCache then
+  begin
+    FillChar(CacheKey, SizeOf(CacheKey), 0);
+    CacheKey.Tree := Self;
+    CacheKey.TerrainData := Pointer(FTerrain.TerrainData);
+    CacheKey.Projection := CurProj;
+    CacheKey.ModelView := ModelView;
+    CacheKey.ViewportW := RCI.ViewportSize.cx;
+    CacheKey.ViewportH := RCI.ViewportSize.cy;
+    CacheKey.HDepthOfView := FHorizon.GetHDepthOfView;
+    CacheKey.VisibilityHeightMargin := FSpacePartition.FVisibilityHeightMargin;
+    CacheKey.VisibilityCulling := FSpacePartition.FVisibilityCulling;
+    if gQuadCacheValid and (CompareByte(CacheKey, gQuadCacheKey, SizeOf(CacheKey)) = 0) then
+    begin
+      FTerrain.FHeightField.ClipQuad := gQuadCacheFarQuad;
+      FSpacePartition.FFarQuad := gQuadCacheFarQuad;
+      FHorizon.FFarQuad := gQuadCacheFarQuad;
+      FHorizon.FVisibleQuad := gQuadCacheVisQuad;
+      FMiniMap.FVisibleQuad := gQuadCacheVisQuad;
+      FSpacePartition.FVisibleQuad := gQuadCacheVisQuad;
+      FTerrain.FHeightField.VisibleQuad := gQuadCacheVisQuad;
+      FShadowMap.FMinHeight := gQuadCacheMinHeight;
+      FShadowMap.FMaxHeight := gQuadCacheMaxHeight;
+      FFogOfWar.FVisibleQuad := gQuadCacheVisQuad;
+      Exit;
+    end;
+  end;
+  if FSpacePartition.FVisibilityCulling = sprmVisibilityCulling then
+  begin
+    glMatrixMode(GLProjection);
+    glPushMatrix;
+    glLoadIdentity;
+    FHorizon.ApplyProjectionMatrix(RCI);
+    glGetFloatv(GLProjectionMatrix, @Projection);
+    CalcFrustum;
+    FarQuad := VisibleQuad;
+    FTerrain.FHeightField.ClipQuad := FarQuad;
+    FSpacePartition.FFarQuad := FarQuad;
+    FHorizon.FFarQuad := FarQuad;
+    glPopMatrix;
+    glMatrixMode(GLModelView);
+    Projection := CurProj;
+    CalcFrustum;
+    FHorizon.FVisibleQuad := VisibleQuad;
+    FMiniMap.FVisibleQuad := VisibleQuad;
+    FSpacePartition.FVisibleQuad := VisibleQuad;
+    FTerrain.FHeightField.VisibleQuad := VisibleQuad;
+    FShadowMap.FMinHeight := MinimumHeight;
+    FShadowMap.FMaxHeight := MaximumHeight;
+    FFogOfWar.FVisibleQuad := VisibleQuad;
+    if CanCache then
+    begin
+      gQuadCacheKey := CacheKey;
+      gQuadCacheFarQuad := FarQuad;
+      gQuadCacheVisQuad := VisibleQuad;
+      gQuadCacheMinHeight := MinimumHeight;
+      gQuadCacheMaxHeight := MaximumHeight;
+      gQuadCacheValid := True;
+    end;
+  end
+  else
+  begin
+    Projection := CurProj;
+    CalcFrustum;
+    FShadowMap.FMinHeight := MinimumHeight;
+    FShadowMap.FMaxHeight := MaximumHeight;
+    FFogOfWar.FVisibleQuad := VisibleQuad;
+    VisibleQuad[0][0] := -(FHorizon.GetHWidth * 0.5);
+    VisibleQuad[0][1] := 0;
+    VisibleQuad[0][2] := -(FHorizon.GetHHeight * 0.5);
+    VisibleQuad[1][0] := FHorizon.GetHWidth * 0.5;
+    VisibleQuad[1][1] := 0;
+    VisibleQuad[1][2] := -(FHorizon.GetHHeight * 0.5);
+    VisibleQuad[2][0] := FHorizon.GetHWidth * 0.5;
+    VisibleQuad[2][1] := 0;
+    VisibleQuad[2][2] := FHorizon.GetHHeight * 0.5;
+    VisibleQuad[3][0] := -(FHorizon.GetHWidth * 0.5);
+    VisibleQuad[3][1] := 0;
+    VisibleQuad[3][2] := FHorizon.GetHHeight * 0.5;
+    FTerrain.FHeightField.ClipQuad := VisibleQuad;
+    FSpacePartition.FFarQuad := VisibleQuad;
+    FHorizon.FFarQuad := VisibleQuad;
+    FHorizon.FVisibleQuad := VisibleQuad;
+    FMiniMap.FVisibleQuad := VisibleQuad;
+    FSpacePartition.FVisibleQuad := VisibleQuad;
+    FTerrain.FHeightField.VisibleQuad := VisibleQuad;
+  end;
+  {$ELSE}
   glMatrixMode(GLProjection);
   glPushMatrix;
   glLoadIdentity;
@@ -783,6 +951,7 @@ begin
     FSpacePartition.FVisibleQuad := VisibleQuad;
     FTerrain.FHeightField.VisibleQuad := VisibleQuad;
   end;
+  {$ENDIF}
 end;
 { @end $5DC27C }
 
@@ -840,6 +1009,9 @@ end;
 { @routine $5DC74C TXRenderTree_DoResize }
 procedure TXRenderTree.DoResize;
 begin
+  {$IFDEF FPC}
+  InvalidateQuadCache(Self);
+  {$ENDIF}
   if PHDR <> nil then
   begin
     PHDR.DestroyHandles;

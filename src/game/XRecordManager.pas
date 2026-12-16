@@ -58,7 +58,10 @@ type
     FReplayTotalTime: Double;
     FReplayScrubber: TReplayScrubber;
     FReplayLastSnapTime: Double;
+    FReplayLastSnapWallTick: QWord;
     FReplayInitialSnapDone: Boolean;
+    FReplayManualSnapRequested: Boolean;
+    FReplayFastDynamicSnapshot: Boolean;
     FReplaySeeking: Boolean;
     FReplaySeekTarget: Double;
     FReplaySkipPackagesSave: Boolean;
@@ -143,16 +146,19 @@ type
     function GetReplayTotalTime: Double;
     function GetReplaySnapshotCount: Integer;
     function GetReplaySnapshotMemoryMB: Single;
+    function GetLastReplayStateHash: QWord;
     procedure SetReplaySpeed(NewSpeed: Single);
     procedure ToggleReplayPause;
     procedure StepReplaySpeedUp;
     procedure StepReplaySpeedDown;
     procedure EnsureReplayScrubber;
     procedure ResetReplayScrubberState;
+    procedure RequestManualReplaySnapshot;
     procedure CaptureReplaySnapshotNow(Pinned: Boolean = False);
     function RestoreReplaySnapshotIndex(SnapIndex: Integer): Boolean;
     procedure RequestReplaySeek(TargetSeconds: Double);
     procedure CancelReplaySeek;
+    property ReplayFastDynamicSnapshot: Boolean read FReplayFastDynamicSnapshot;
     {$ENDIF}{$ENDIF}
     property OnTickRecorded: TXRecordTickNotify read FOnTickRecorded write FOnTickRecorded;
     property OnBeforeActionExecute: TXRecordBeforeActionNotify read FOnBeforeActionExecute write FOnBeforeActionExecute;
@@ -223,12 +229,15 @@ begin
   FReplayTotalTime := 0.0;
   FReplayScrubber := nil;
   FReplayLastSnapTime := -1e9;
+  FReplayLastSnapWallTick := 0;
   FReplayInitialSnapDone := False;
+  FReplayManualSnapRequested := False;
+  FReplayFastDynamicSnapshot := False;
   FReplaySeeking := False;
   FReplaySeekTarget := 0.0;
   FReplaySkipPackagesSave := False;
   FReplayRestoringSnapshot := False;
-  FReplaySnapshotIntervalSec := 15.0;
+  FReplaySnapshotIntervalSec := 30.0;
   {$ENDIF}{$ENDIF}
 end;
 { @end $731E9C }
@@ -279,6 +288,10 @@ var
   Space: TXSpacePartition;
   Objects: TPersistentObjectList;
   Breakpoints: TXBreakpoints;
+  {$IFDEF FPC}{$IFNDEF LINUX}
+  PortCfg: PPortSettings;
+  NowWallTick, MinRealMs: QWord;
+  {$ENDIF}{$ENDIF}
 begin
   FRecordedAnimationSeed := AnimationRandomKey;
   if FGameMode = rgmLan then
@@ -441,19 +454,32 @@ begin
   {$IFDEF FPC}{$IFNDEF LINUX}
   if IsReplayActive and not FReplayRestoringSnapshot then
   begin
-    if GetPortSettings^.ReplayScrubberEnabled then
+    PortCfg := GetPortSettings;
+    if (PortCfg <> nil) and PortCfg^.ReplayScrubberEnabled then
     begin
-      if GetPortSettings^.ReplaySnapshotIntervalSec >= 5 then
-        FReplaySnapshotIntervalSec := GetPortSettings^.ReplaySnapshotIntervalSec;
+      if PortCfg^.ReplaySnapshotIntervalSec >= 10 then
+        FReplaySnapshotIntervalSec := PortCfg^.ReplaySnapshotIntervalSec;
       if not FReplayInitialSnapDone then
       begin
+        { Always capture t=0 pinned anchor once so backward seek to start always works }
         FReplayInitialSnapDone := True;
         CaptureReplaySnapshotNow(True);
       end
-      else if not FReplaySeeking then
+      else if FReplayManualSnapRequested then
       begin
-        if (FReplaySnapshotIntervalSec >= 5.0) and
-           ((FRecordedTime - FReplayLastSnapTime) >= FReplaySnapshotIntervalSec) then
+        FReplayManualSnapRequested := False;
+        CaptureReplaySnapshotNow(True);
+      end
+      else if (not FReplaySeeking) and PortCfg^.ReplayAutoSnapshots then
+      begin
+        NowWallTick := SysUtils.GetTickCount64;
+        if PortCfg^.ReplaySnapshotMinRealSec >= 5 then
+          MinRealMs := QWord(PortCfg^.ReplaySnapshotMinRealSec) * 1000
+        else
+          MinRealMs := 5000;
+        if (FReplaySnapshotIntervalSec >= 10.0) and
+           ((FRecordedTime - FReplayLastSnapTime) >= FReplaySnapshotIntervalSec) and
+           ((FReplayLastSnapWallTick = 0) or ((NowWallTick - FReplayLastSnapWallTick) >= MinRealMs)) then
           CaptureReplaySnapshotNow(False);
       end;
     end;
@@ -2613,6 +2639,20 @@ begin
     Result := 0.0;
 end;
 
+function TXRecordManager.GetLastReplayStateHash: QWord;
+var
+  Cnt: Integer;
+  Meta: TKeyframeMetadata;
+begin
+  Result := 0;
+  if FReplayScrubber <> nil then
+  begin
+    Cnt := FReplayScrubber.Keyframes.Count;
+    if (Cnt > 0) and FReplayScrubber.Keyframes.GetMetadata(Cnt - 1, Meta) then
+      Result := Meta.StateHash;
+  end;
+end;
+
 procedure TXRecordManager.SetReplaySpeed(NewSpeed: Single);
 begin
   if NewSpeed < 0.25 then NewSpeed := 0.25;
@@ -2663,9 +2703,9 @@ begin
   if FReplayScrubber = nil then
   begin
     Cfg := DefaultReplayScrubberConfig;
-    if GetPortSettings^.ReplaySnapshotIntervalSec >= 5 then
+    if GetPortSettings^.ReplaySnapshotIntervalSec >= 10 then
       FReplaySnapshotIntervalSec := GetPortSettings^.ReplaySnapshotIntervalSec;
-    if FReplaySnapshotIntervalSec >= 5.0 then
+    if FReplaySnapshotIntervalSec >= 10.0 then
       Cfg.KeyframeIntervalSec := FReplaySnapshotIntervalSec;
     FReplayScrubber := TReplayScrubber.Create(Cfg);
   end;
@@ -2677,11 +2717,20 @@ begin
   FReplaySpeed := 1.0;
   FReplayTotalTime := 0.0;
   FReplayLastSnapTime := -1e9;
+  FReplayLastSnapWallTick := 0;
   FReplayInitialSnapDone := False;
+  FReplayManualSnapRequested := False;
+  FReplayFastDynamicSnapshot := False;
   FReplaySeeking := False;
   FReplaySeekTarget := 0.0;
   if FReplayScrubber <> nil then
     FReplayScrubber.Keyframes.Clear(False);
+end;
+
+procedure TXRecordManager.RequestManualReplaySnapshot;
+begin
+  if IsReplayActive and (not FReplayRestoringSnapshot) then
+    FReplayManualSnapRequested := True;
 end;
 
 procedure TXRecordManager.CaptureReplaySnapshotNow(Pinned: Boolean = False);
@@ -2689,11 +2738,14 @@ var
   MemStream: TMemoryStream;
   Proj: TXProject;
   TickMs: Int64;
+  UseFastDynamic: Boolean;
 begin
   if (not IsReplayActive) or FReplayRestoringSnapshot or (FProject = nil) then
     Exit;
   EnsureReplayScrubber;
   Proj := TXProject(FProject);
+  { Initial t=0 anchor is stored as full snapshot; subsequent snapshots use fast dynamic mode }
+  UseFastDynamic := (FReplayScrubber.Keyframes.Count > 0);
   MemStream := TMemoryStream.Create;
   try
     Proj.DisableProgressThreads;
@@ -2701,9 +2753,11 @@ begin
       Proj.FMap.FWorld.PathDataThreadSuspend;
     try
       FReplaySkipPackagesSave := True;
+      FReplayFastDynamicSnapshot := UseFastDynamic;
       try
         Proj.SaveToStreamGameMap(MemStream);
       finally
+        FReplayFastDynamicSnapshot := False;
         FReplaySkipPackagesSave := False;
       end;
     finally
@@ -2716,10 +2770,14 @@ begin
       MemStream.Position := 0;
       TickMs := Round(FRecordedTime * 1000.0);
       if TickMs < 0 then TickMs := 0;
-      FReplayScrubber.Keyframes.AddKeyframeStream(
-        TickMs, FRecordedTime, MemStream,
-        FRecordPackagesCursor, FRecordedAnimationSeed, 0, Pinned);
-      FReplayLastSnapTime := FRecordedTime;
+      { Zero-copy O(1) handoff to background compression thread (<0.1ms on main thread) }
+      if FReplayScrubber.Keyframes.AddKeyframeOwnedStreamAsync(
+           TickMs, FRecordedTime, MemStream,
+           FRecordPackagesCursor, FRecordedAnimationSeed, 0, Pinned, UseFastDynamic) then
+      begin
+        FReplayLastSnapTime := FRecordedTime;
+        FReplayLastSnapWallTick := SysUtils.GetTickCount64;
+      end;
     end;
   finally
     MemStream.Free;
@@ -2742,6 +2800,7 @@ begin
     SnapStream.Position := 0;
     Proj := TXProject(FProject);
     FReplayRestoringSnapshot := True;
+    FReplayFastDynamicSnapshot := Meta.DynamicOnly;
     try
       Result := Proj.LoadFromStreamGameMap(SnapStream, '', True);
       if Result then
@@ -2754,8 +2813,10 @@ begin
         AnimationSetRandomKey(Meta.AnimationSeed);
         FRecordEnabled := True;
         FReplayLastSnapTime := Meta.TimeSec;
+        FReplayLastSnapWallTick := SysUtils.GetTickCount64;
       end;
     finally
+      FReplayFastDynamicSnapshot := False;
       FReplayRestoringSnapshot := False;
     end;
   finally

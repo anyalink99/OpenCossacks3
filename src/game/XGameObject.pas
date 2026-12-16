@@ -1,4 +1,9 @@
 unit XGameObject;
+{$IFDEF FPC}
+  {$IFNDEF LINUX}
+    {$DEFINE FAST_UNIT_RESPONSE_WIN64}
+  {$ENDIF}
+{$ENDIF}
 
 // TXGameObject and its ancestor are native RTTI identities. Field and method
 // names describe observed behavior unless a retained property name establishes it.
@@ -382,7 +387,7 @@ type
 
 implementation
 
-uses XSeasonType, XPlayer, XGroup, XProject, OSWCadencer, XDScriptMisc, OSWOpenGL, XObjectCollection, XLODActorLibrary, XCliff, XTerrainData, XHeightField, Math, XResource, XMaterialLibraryInterface, XDateTimeManager, OSWGeometryBB, OSWImposter, XPath, XWorld, XParticleFX, OSWCollection, XMisc, XShadowMap, OSWSound, OSWApplicationFileIO{$IFDEF CPUX86_64}, XScriptHandleTable{$ENDIF};
+uses XSeasonType, XPlayer, XGroup, XProject, OSWCadencer, XDScriptMisc, OSWOpenGL, XObjectCollection, XLODActorLibrary, XCliff, XTerrainData, XHeightField, Math, XResource, XMaterialLibraryInterface, XDateTimeManager, OSWGeometryBB, OSWImposter, XPath, XWorld, XParticleFX, OSWCollection, XMisc, XShadowMap, OSWSound, OSWApplicationFileIO{$IFDEF CPUX86_64}, XScriptHandleTable{$ENDIF}{$IFDEF FAST_UNIT_RESPONSE_WIN64}, XRecordManager, XPortSettings{$ENDIF};
 
 function GameObjectToScriptReg(Obj: TObject): PtrInt; {$IFDEF FPC}inline;{$ENDIF}
 begin
@@ -392,6 +397,28 @@ begin
   Result := PtrInt(Obj);
   {$ENDIF}
 end;
+
+{$IFDEF FAST_UNIT_RESPONSE_WIN64}
+procedure WakeGameObjectStateMachineOnOrder(Obj: TXGameObject); inline;
+var
+  S: PPortSettings;
+begin
+  if (Obj = nil) or (not Obj.FActive) or (Obj.FObjectData = nil) or
+     (Obj.FObjectData.FStateMachine = nil) or (not Obj.FObjectData.FStateMachine.FActive) then
+    Exit;
+  if (Obj.FOwnerPlayer = nil) or (TXPlayer(Obj.FOwnerPlayer).FControlModeInt <> cmPlayer) then
+    Exit;
+  if (gProject = nil) or (gProject.FRecordManager = nil) or
+     (gProject.FRecordManager.FGameMode <> rgmSingle) then
+    Exit;
+  S := GetPortSettings;
+  if (S = nil) or S^.FastUnitResponse then
+  begin
+    if Obj.FStateInterval < 1.0 then
+      Obj.FStateInterval := 1.0;
+  end;
+end;
+{$ENDIF}
 
 var
   DefaultGameObject: TXGameObject = nil; // @addr $8FA5D4
@@ -3703,6 +3730,10 @@ begin
   begin
     FStateChanges := FStateChanges + [gotuSTO, gotuNeedToRecord];
     FStateTargetObject := Value;
+    {$IFDEF FAST_UNIT_RESPONSE_WIN64}
+    if Value <> nil then
+      WakeGameObjectStateMachineOnOrder(Self);
+    {$ENDIF}
   end;
 end;
 { @end $7CA548 }
@@ -3716,6 +3747,9 @@ begin
     FStateTargetPosition[0] := Value[0];
     FStateTargetPosition[1] := Value[1];
     FStateTargetPosition[2] := Value[2];
+    {$IFDEF FAST_UNIT_RESPONSE_WIN64}
+    WakeGameObjectStateMachineOnOrder(Self);
+    {$ENDIF}
   end;
 end;
 { @end $7CA574 }
@@ -3728,6 +3762,9 @@ begin
     FStateChanges := FStateChanges + [gotuSTP, gotuNeedToRecord];
     FStateTargetPosition[0] := X;
     FStateTargetPosition[2] := Z;
+    {$IFDEF FAST_UNIT_RESPONSE_WIN64}
+    WakeGameObjectStateMachineOnOrder(Self);
+    {$ENDIF}
   end;
 end;
 { @end $7CA5C0 }

@@ -1,4 +1,9 @@
 unit XWorld;
+{$IFDEF FPC}
+  {$IFNDEF LINUX}
+    {$DEFINE FAST_UNIT_RESPONSE_WIN64}
+  {$ENDIF}
+{$ENDIF}
 interface
 uses Types, OSWScene, OSWGeometry, OSWPersistentClasses, OSWVectorLists, XTopology, XTrackNode, XPathTypes, XCollisionMask;
 type
@@ -88,6 +93,7 @@ type
     procedure SetPathDataThreadSleepStep(const val: Integer); // @addr $7D7610
     procedure PathDataThreadRemove(Collision: TXCollisionInterface); // @addr $7D7630
     function PathDataThreadCount: Integer; // @addr $7D761C
+    procedure FlushCompletedPaths;
     procedure RecalcAllQuadTrees; // @addr $7D9BF4
     procedure SetQuadTreeSize(Level, Rows, Columns: Integer); // @addr $7D9A98
     function AddQuadTree(Priority: Integer; Comparison: TXCollisionTestPriorityOption): TXQuadTree; // @addr $7D9C20
@@ -213,16 +219,26 @@ end;
 { @routine $7D74F4 TXWorld_PathDataThreadSuspend }
 procedure TXWorld.PathDataThreadSuspend;
 begin
+  {$IFDEF FAST_UNIT_RESPONSE_WIN64}
+  if FPathThread <> nil then
+    FPathThread.PauseThread;
+  {$ELSE}
   if (FPathThread <> nil) and not FPathThread.Suspended then
     FPathThread.Suspend;
+  {$ENDIF}
 end;
 { @end $7D74F4 }
 
 { @routine $7D750C TXWorld_PathDataThreadResume }
 procedure TXWorld.PathDataThreadResume;
 begin
+  {$IFDEF FAST_UNIT_RESPONSE_WIN64}
+  if FPathThread <> nil then
+    FPathThread.ResumeThread;
+  {$ELSE}
   if (FPathThread <> nil) and FPathThread.Suspended then
     FPathThread.Resume;
+  {$ENDIF}
 end;
 { @end $7D750C }
 
@@ -246,8 +262,13 @@ end;
 { @routine $7D75A8 TXWorld_PathDataThreadSuspended }
 function TXWorld.PathDataThreadSuspended: Boolean;
 begin
+  {$IFDEF FAST_UNIT_RESPONSE_WIN64}
+  if FPathThread <> nil then Result := FPathThread.IsPaused
+  else Result := True;
+  {$ELSE}
   if FPathThread <> nil then Result := FPathThread.Suspended
   else Result := True;
+  {$ENDIF}
 end;
 { @end $7D75A8 }
 
@@ -321,6 +342,14 @@ begin
   if FPathThread <> nil then FPathThread.Remove(Collision);
 end;
 { @end $7D7630 }
+
+procedure TXWorld.FlushCompletedPaths;
+begin
+  {$IFDEF FAST_UNIT_RESPONSE_WIN64}
+  if FPathThread <> nil then
+    FPathThread.FlushCompletedPaths;
+  {$ENDIF}
+end;
 
 { @routine $7D7640 TXWorld_PrepareCells }
 procedure TXWorld.PrepareCells;

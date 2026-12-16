@@ -1,4 +1,9 @@
 unit XPlayer;
+{$IFDEF FPC}
+  {$IFNDEF LINUX}
+    {$DEFINE FAST_UNIT_RESPONSE_WIN64}
+  {$ENDIF}
+{$ENDIF}
 interface
 uses Classes, OSWPersistentClasses, OSWGeometry, XMath, XStateMachine, OSWMisc, XStretchBrush, XSpacePartition, XDateTimeManager, dsBase, XRace, XProperty, XScenario, XWorld, XGameObject, XGroup, XTypes;
 type
@@ -381,6 +386,9 @@ type
     FPlayers: TXPlayers; // @offset $40
     FTimes: TProgressTimes; // @offset $48
     FPlayerIndex: Integer; // @offset $58
+    {$IFDEF FAST_UNIT_RESPONSE_WIN64}
+    FWakeEvent: THandle;
+    {$ENDIF}
     constructor Create(APlayers: TXPlayers); reintroduce; // @addr $7910C0
     destructor Destroy; override; // @addr $791108
     procedure Execute; override; // @addr $791014 @slot $04
@@ -396,7 +404,7 @@ function StringToProjectMode(const Name: AnsiString): TXProjectMode; // @unbound
 
 implementation
 
-uses XLan, XPath, XManager, XMisc, SysUtils, XProject, XDMScript, XObjectCollection, {$IFNDEF LINUX}Windows, {$ENDIF}OSWApplicationFileIO{$IFDEF CPUX86_64}, XScriptHandleTable{$ENDIF};
+uses XLan, XPath, XManager, XMisc, SysUtils, XProject, XDMScript, XObjectCollection, {$IFNDEF LINUX}Windows, {$ENDIF}OSWApplicationFileIO{$IFDEF CPUX86_64}, XScriptHandleTable{$ENDIF}{$IFDEF FAST_UNIT_RESPONSE_WIN64}, XPortSettings{$ENDIF};
 
 { @routine $789B54 ProjectModeToString }
 function ProjectModeToString(Mode: TXProjectMode): AnsiString;
@@ -3584,6 +3592,10 @@ begin
     if not FProgressThread.Terminated then
     begin
       FProgressThread.Terminate;
+      {$IFDEF FAST_UNIT_RESPONSE_WIN64}
+      if FProgressThread.FWakeEvent <> 0 then
+        Windows.SetEvent(FProgressThread.FWakeEvent);
+      {$ENDIF}
       if FProgressThread.ThreadID <> GetCurrentThreadId then
       begin
         if FProgressThread.Suspended then FProgressThread.Resume;
@@ -3694,12 +3706,23 @@ end;
 procedure TXPlayers.DoProgress(const Times: TProgressTimes);
 var
   I: Integer;
+  {$IFDEF FAST_UNIT_RESPONSE_WIN64}
+  FastResp: Boolean;
+  S: PPortSettings;
+  {$ENDIF}
 begin
   if GetEnabled then
   begin
     FLastProgressTimes := Times;
+    {$IFDEF FAST_UNIT_RESPONSE_WIN64}
+    S := GetPortSettings;
+    FastResp := (S = nil) or S^.FastUnitResponse;
+    if Assigned(Project) and Assigned(TXProject(Project).FMap) and
+       Assigned(TXProject(Project).FMap.FWorld) then
+      TXProject(Project).FMap.FWorld.FlushCompletedPaths;
+    {$ENDIF}
     FScenarios.DoProgress(Times);
-    if not GetProgressPlayersThread then
+    if (not GetProgressPlayersThread){$IFDEF FAST_UNIT_RESPONSE_WIN64} or FastResp{$ENDIF} then
     begin
       FLastDeltaTime := Times.DeltaTime;
       for I := Count - 1 downto 0 do
@@ -3711,6 +3734,11 @@ begin
       for I := Count - 1 downto 0 do
         GetPlayer(I).DoProgressMainThread(Times);
     end;
+    {$IFDEF FAST_UNIT_RESPONSE_WIN64}
+    if FastResp and Assigned(Project) and Assigned(TXProject(Project).FMap) and
+       Assigned(TXProject(Project).FMap.FWorld) then
+      TXProject(Project).FMap.FWorld.FlushCompletedPaths;
+    {$ENDIF}
   end;
 end;
 { @end $78FD64 }
@@ -4299,7 +4327,16 @@ end;
 
 { @routine $790FA0 TXProgressPlayers_Progress }
 procedure TXProgressPlayers.Progress;
+{$IFDEF FAST_UNIT_RESPONSE_WIN64}
+var
+  S: PPortSettings;
+{$ENDIF}
 begin
+  {$IFDEF FAST_UNIT_RESPONSE_WIN64}
+  S := GetPortSettings;
+  if (S = nil) or S^.FastUnitResponse then
+    Exit;
+  {$ENDIF}
   try
     if FPlayers.GetPlayer(FPlayerIndex) <> nil then
       FPlayers.GetPlayer(FPlayerIndex).DoProgressSecondThread(FTimes);
@@ -4313,8 +4350,25 @@ end;
 procedure TXProgressPlayers.Execute;
 var
   I: Integer;
+  {$IFDEF FAST_UNIT_RESPONSE_WIN64}
+  S: PPortSettings;
+  {$ENDIF}
 begin
   while not Terminated do
+  begin
+    {$IFDEF FAST_UNIT_RESPONSE_WIN64}
+    S := GetPortSettings;
+    if (S = nil) or S^.FastUnitResponse then
+    begin
+      if (FPlayers <> nil) and (FPlayers.FLastProgressTimes.NewTime > FTimes.NewTime) then
+        FTimes.NewTime := FPlayers.FLastProgressTimes.NewTime;
+      if FWakeEvent <> 0 then
+        Windows.WaitForSingleObject(FWakeEvent, 50)
+      else
+        Sleep(50);
+      Continue;
+    end;
+    {$ENDIF}
     if (FPlayers <> nil) and (FPlayers.Count > 0) and FPlayers.GetEnabled then
     begin
       if FPlayers.FLastProgressTimes.NewTime > FTimes.NewTime then
@@ -4323,15 +4377,33 @@ begin
         FTimes.NewTime := FPlayers.FLastProgressTimes.NewTime;
         for I := FPlayers.Count - 1 downto 0 do
         begin
+          if Terminated then Break;
           FPlayerIndex := I;
           Synchronize(Progress);
           Sleep(1);
         end;
       end;
+      {$IFDEF FAST_UNIT_RESPONSE_WIN64}
+      if FWakeEvent <> 0 then
+        Windows.WaitForSingleObject(FWakeEvent, 10)
+      else
+        Sleep(10);
+      {$ELSE}
       Sleep(10);
+      {$ENDIF}
     end
     else
+    begin
+      {$IFDEF FAST_UNIT_RESPONSE_WIN64}
+      if FWakeEvent <> 0 then
+        Windows.WaitForSingleObject(FWakeEvent, 100)
+      else
+        Sleep(100);
+      {$ELSE}
       Sleep(100);
+      {$ENDIF}
+    end;
+  end;
 end;
 { @end $791014 }
 
@@ -4339,6 +4411,9 @@ end;
 constructor TXProgressPlayers.Create(APlayers: TXPlayers);
 begin
   FPlayers := APlayers;
+  {$IFDEF FAST_UNIT_RESPONSE_WIN64}
+  FWakeEvent := Windows.CreateEvent(nil, False, False, nil);
+  {$ENDIF}
   FreeOnTerminate := False;
   inherited Create(False);
   Priority := tpHigher;
@@ -4349,6 +4424,13 @@ end;
 destructor TXProgressPlayers.Destroy;
 begin
   FPlayers := nil;
+  {$IFDEF FAST_UNIT_RESPONSE_WIN64}
+  if FWakeEvent <> 0 then
+  begin
+    Windows.CloseHandle(FWakeEvent);
+    FWakeEvent := 0;
+  end;
+  {$ENDIF}
   inherited Destroy;
 end;
 { @end $791108 }

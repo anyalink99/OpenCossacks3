@@ -328,7 +328,7 @@ procedure DoProjectRestart(ExeName: AnsiString);
 
 implementation
 
-uses XLanManager, XLan, XSeasonType, OSWKeyboard, OSWUtils, XHardwareUtils, XPattern, dsBase, XGameObject, Math, StrUtils, OSWOpenGL, OSWState, XMath, XTerrainBorders, XWorld, XButton, XTile, XMiniMap, XPHDR, XHighlight, XLODActor, XLODActorLibrary, XMaterialLibraryInterface, XStateMachine, DDS, OSWFileOSM, OSWTexture, OSWFullScreenViewer, OSWScreen, XWater, XLightShader, XShadowMap, XHorizonRender, XTopology, XParticleFX, OSWApplicationFileIO, SysUtils, OSWFileStream, XHash, XDMScript, XGroupDataViewer, OSWSound, XFont, XProgressBarCollection, XMapCover, debug, XLightPatterns, XArrowBrush, XStretchBrush, OSWCrossPlatform, XMisc{$IFDEF FPC}{$IFNDEF LINUX}, OSWGui, XPortSettings, XReplayLiveOverlay, XScriptJIT64, XReplayScrubber{$ENDIF}{$ENDIF};
+uses XLanManager, XLan, XSeasonType, OSWKeyboard, OSWUtils, XHardwareUtils, XPattern, dsBase, XGameObject, Math, StrUtils, OSWOpenGL, OSWState, XMath, XTerrainBorders, XWorld, XButton, XTile, XMiniMap, XPHDR, XHighlight, XLODActor, XLODActorLibrary, XMaterialLibraryInterface, XStateMachine, DDS, OSWFileOSM, OSWTexture, OSWFullScreenViewer, OSWScreen, XWater, XLightShader, XShadowMap, XHorizonRender, XTopology, XParticleFX, OSWApplicationFileIO, SysUtils, OSWFileStream, XHash, XDMScript, XGroupDataViewer, OSWSound, XFont, XProgressBarCollection, XMapCover, debug, XLightPatterns, XArrowBrush, XStretchBrush, OSWCrossPlatform, XMisc{$IFDEF FPC}{$IFNDEF LINUX}, OSWGui, XPortSettings, XReplayLiveOverlay, XNativeSettingsInjector, XScriptJIT64, XReplayScrubber{$ENDIF}{$ENDIF};
 
 {$IFDEF FPC}{$IFNDEF LINUX}
 var
@@ -489,7 +489,32 @@ var
 begin
   S := GetPortSettings;
   if S <> nil then
-    S^.ShowFpsOverlay := NewValue;
+    SetShowFpsOverlay(S^, NewValue);
+end;
+
+procedure OverlayOnRequestSnapshot;
+begin
+  if (gProject <> nil) and (gProject.FRecordManager <> nil) then
+    gProject.FRecordManager.RequestManualReplaySnapshot;
+end;
+
+procedure OverlayOnToggleCollapsed(NewValue: Boolean);
+var
+  S: PPortSettings;
+begin
+  S := GetPortSettings;
+  if S <> nil then
+    S^.ReplayOverlayCollapsed := NewValue;
+end;
+
+procedure OnNativeSettingsChanged;
+begin
+  ApplyLivePortSettingsForProject(gProject);
+end;
+
+procedure OnNativeSettingsSaved;
+begin
+  ApplyLivePortSettingsForProject(gProject);
 end;
 
 procedure EnsureLiveOverlayInitialized(Proj: TXProject);
@@ -503,6 +528,7 @@ begin
   LoadPortSettings;
   S := GetPortSettings;
   Overlay := GetReplayLiveOverlay;
+  Overlay.SetUseExternalSettingsPanel(True);
   Cbs := EmptyReplayOverlayCallbacks;
   Cbs.OnSeek := OverlayOnSeek;
   Cbs.OnStepSeconds := OverlayOnStepSeconds;
@@ -513,12 +539,18 @@ begin
   Cbs.OnSaveSettings := OverlayOnSaveSettings;
   Cbs.OnToggleReplayBar := OverlayOnToggleReplayBar;
   Cbs.OnToggleFpsHud := OverlayOnToggleFpsHud;
+  Cbs.OnRequestSnapshot := OverlayOnRequestSnapshot;
+  Cbs.OnToggleCollapsed := OverlayOnToggleCollapsed;
   Overlay.SetCallbacks(Cbs);
+  SetNativeSettingsCallbacks(@OnNativeSettingsChanged, @OnNativeSettingsSaved);
   if S <> nil then
   begin
     Overlay.SetSettings(SyncPortSettingsToOverlayView(S^));
     Overlay.SetShowFpsOverlay(S^.ShowFpsOverlay);
+    Overlay.SetFpsOverlayMode(S^.FpsOverlayMode);
+    Overlay.SetFpsOverlayCorner(S^.FpsOverlayCorner);
     Overlay.SetShowReplayBar(S^.ShowReplayHud);
+    Overlay.SetReplayCollapsed(S^.ReplayOverlayCollapsed);
   end;
   ApplyLivePortSettingsForProject(Proj);
 end;
@@ -609,28 +641,16 @@ begin
       Proj.GetScene.CurrentBuffer.Width,
       Proj.GetScene.CurrentBuffer.Height);
 
-  { Detect native in-game Settings ('ShowSettings') menu for auto-docking }
-  NativeOpen := False;
-  AnchorRightX := 0;
-  AnchorTopY := 0;
-  AnchorH := 0;
+  { Update native Cossacks 3 'Settings' panel injector & sync live display preferences }
   GuiRoot := Proj.GetGuiBaseControl;
-  if (GuiRoot <> nil) and GuiRoot.FVisible then
+  UpdateNativeSettingsInjector(GuiRoot);
+  if GetPortSettings <> nil then
   begin
-    SettingsCtrl := FindGuiControlRecursive(GuiRoot, 'ShowSettings');
-    if (SettingsCtrl <> nil) and IsGuiControlTreeVisible(SettingsCtrl) then
-    begin
-      NativeOpen := True;
-      ScaleX := SettingsCtrl.FScreenScaleX;
-      if ScaleX <= 0.01 then ScaleX := 1.0;
-      ScaleY := SettingsCtrl.FScreenScaleY;
-      if ScaleY <= 0.01 then ScaleY := 1.0;
-      AnchorTopY := SettingsCtrl.AlignY;
-      AnchorRightX := SettingsCtrl.AlignX + System.Round(SettingsCtrl.FWidth * ScaleX);
-      AnchorH := System.Round(SettingsCtrl.FHeight * ScaleY);
-    end;
+    Overlay.SetFpsOverlayMode(GetPortSettings^.FpsOverlayMode);
+    Overlay.SetFpsOverlayCorner(GetPortSettings^.FpsOverlayCorner);
+    Overlay.SetShowReplayBar(GetPortSettings^.ShowReplayHud);
   end;
-  Overlay.SetNativeSettingsOpen(NativeOpen, AnchorRightX, AnchorTopY, AnchorH);
+  Overlay.SetNativeSettingsOpen(False, 0, 0, 0);
 
   St := Overlay.GetState;
   if Proj.FRecordManager <> nil then
@@ -722,7 +742,8 @@ begin
       if (not RM.FReplaySeeking) or (RM.FRecordedTime >= RM.FReplaySeekTarget) then
       begin
         RM.FReplaySeeking := False;
-        if (RM.FReplaySnapshotIntervalSec >= 5.0) and
+        if GetPortSettings^.ReplayAutoSnapshots and
+           (RM.FReplaySnapshotIntervalSec >= 10.0) and
            (Abs(RM.FRecordedTime - RM.FReplayLastSnapTime) >= RM.FReplaySnapshotIntervalSec) then
           RM.CaptureReplaySnapshotNow(False);
         Proj.SetProgressPauseMode(RM.FReplayPaused);
@@ -1255,6 +1276,8 @@ begin
     FEditManager.DoProgress(Sender, DeltaTime, NewTime)
   else if FProjectMode = pmRun then
     FGameManager.DoProgress(Sender, DeltaTime, NewTime);
+  if (FMap <> nil) and (FMap.FWorld <> nil) then
+    FMap.FWorld.FlushCompletedPaths;
   GetAmbientSound.DoProgress(Sender, DeltaTime, NewTime);
   FMap.WaterManager.DoProgress(Sender, DeltaTime, NewTime);
   FSoundManager.DoProgress(SoundTimes);
@@ -1541,10 +1564,17 @@ var
   Count, Index: Integer;
   Names: TStringList;
   Player: TXPlayer;
+  {$IFDEF FPC}{$IFNDEF LINUX}
+  FastDyn: Boolean;
+  {$ENDIF}{$ENDIF}
 begin
   if Assigned(Stream) then
   begin
-    TLog('Map saving...');
+    {$IFDEF FPC}{$IFNDEF LINUX}
+    FastDyn := (FRecordManager <> nil) and FRecordManager.FReplayFastDynamicSnapshot;
+    if not FastDyn then
+    {$ENDIF}{$ENDIF}
+      TLog('Map saving...');
     FCoreVersion := 1;
     FVersion := Format('OSWMap13.Map.Ver[%s]Build.Ver[%s]Core.Ver[%d]', ['0.0', cBuildVersion, FCoreVersion]);
     SaveStrStream(Stream, FVersion);
@@ -1553,7 +1583,7 @@ begin
     Stream.Write(FMap.FMapId, (SizeOf(FMap.FMapId) - 1));
     FPlayers.ExecuteBeforeSave;
     SaveStrStream(Stream, 'GameMapSnapShotBegin');
-    if FMapSnapshot.Empty then
+    if FMapSnapshot.Empty {$IFDEF FPC}{$IFNDEF LINUX}or FastDyn{$ENDIF}{$ENDIF} then
     begin
       Index := 0;
       Stream.Write(Index, SizeOf(Index));
@@ -1571,24 +1601,34 @@ begin
     SaveStrStream(Stream, 'GameMapRecordEnd');
     SaveStrStream(Stream, 'GameMapBegin');
     Stream.Write(Time, SizeOf(Time));
-    Names := TStringList.Create;
-    FPlayers.SetPlayersToStrings(Names, cmPlayer);
-    Count := Names.Count;
-    Stream.Write(Count, SizeOf(Count));
-    for Index := 0 to Count - 1 do
-      SaveStrStream(Stream, Names[Index]);
-    Names.Destroy;
-    SaveStrStream(Stream, FProjectName);
-    SaveStrStream(Stream, FProjectFileName);
-    SaveStrStream(Stream, FMapScriptName);
-    SaveStrStream(Stream, FMapScriptState);
-    FillStreamZeroBytes(Stream, 80);
-    DMScript.SaveToBinStream(Stream);
-    Resources.SaveToBinStream(Stream);
+    {$IFDEF FPC}{$IFNDEF LINUX}
+    if not FastDyn then
+    {$ENDIF}{$ENDIF}
+    begin
+      Names := TStringList.Create;
+      FPlayers.SetPlayersToStrings(Names, cmPlayer);
+      Count := Names.Count;
+      Stream.Write(Count, SizeOf(Count));
+      for Index := 0 to Count - 1 do
+        SaveStrStream(Stream, Names[Index]);
+      Names.Destroy;
+      SaveStrStream(Stream, FProjectName);
+      SaveStrStream(Stream, FProjectFileName);
+      SaveStrStream(Stream, FMapScriptName);
+      SaveStrStream(Stream, FMapScriptState);
+      FillStreamZeroBytes(Stream, 80);
+      DMScript.SaveToBinStream(Stream);
+      Resources.SaveToBinStream(Stream);
+    end;
     FMap.SaveToBinStream(Stream);
-    SaveStrStream(Stream, 'EnvironmentBegin');
-    GetEnvironment.SaveToBinStream(Stream);
-    SaveStrStream(Stream, 'EnvironmentEnd');
+    {$IFDEF FPC}{$IFNDEF LINUX}
+    if not FastDyn then
+    {$ENDIF}{$ENDIF}
+    begin
+      SaveStrStream(Stream, 'EnvironmentBegin');
+      GetEnvironment.SaveToBinStream(Stream);
+      SaveStrStream(Stream, 'EnvironmentEnd');
+    end;
     FPlayers.SaveToBinStream(Stream);
     if Assigned(FGameManager.Player) then
       SaveStrStream(Stream, FGameManager.Player.FCurrentPlayerName)
@@ -2411,8 +2451,25 @@ begin
       else
       begin
         FMap.LoadFromBinStream(Stream, PreserveTerrain);
+        {$IFDEF FPC}{$IFNDEF LINUX}
+        if IsStrStream(Stream, 'EnvironmentBegin', True) then
+        begin
+          GetEnvironment.LoadFromBinStream(Stream);
+          SeekToEndOfStrStream(Stream, 'EnvironmentEnd');
+        end
+        else if not (PreserveTerrain and (FRecordManager <> nil) and FRecordManager.FReplayFastDynamicSnapshot) then
+        begin
+          if SeekToEndOfStrStream(Stream, 'EnvironmentBegin') then GetEnvironment.LoadFromBinStream(Stream);
+          SeekToEndOfStrStream(Stream, 'EnvironmentEnd');
+        end;
+        {$ELSE}
         if SeekToEndOfStrStream(Stream, 'EnvironmentBegin') then GetEnvironment.LoadFromBinStream(Stream);
         SeekToEndOfStrStream(Stream, 'EnvironmentEnd');
+        {$ENDIF}
+        {$ELSE}
+        if SeekToEndOfStrStream(Stream, 'EnvironmentBegin') then GetEnvironment.LoadFromBinStream(Stream);
+        SeekToEndOfStrStream(Stream, 'EnvironmentEnd');
+        {$ENDIF}
         ScenarioEnabled := FMap.FScenario.FEnabled;
         FMap.FScenario.FEnabled := False;
         FPlayers.LoadFromBinStream(Stream, PreserveTerrain);
@@ -2886,7 +2943,7 @@ procedure TXProject.MouseMove(Sender: TObject; Shift: TShiftState; X, Y: Integer
 begin
   try
     {$IFDEF FPC}{$IFNDEF LINUX}
-    if GetReplayLiveOverlay.HandleMouseMove(X, Y) then
+    if HandleNativeSettingsMouseMove(X, Y) or GetReplayLiveOverlay.HandleMouseMove(X, Y) then
     begin
       FMouseX := X;
       FMouseY := Y;
@@ -2932,7 +2989,8 @@ begin
     else
       OverlayBtn := OVERLAY_MOUSE_LEFT;
     end;
-    if GetReplayLiveOverlay.HandleMouseDown(X, Y, OverlayBtn) then
+    if HandleNativeSettingsMouseDown(X, Y, OverlayBtn) or
+       GetReplayLiveOverlay.HandleMouseDown(X, Y, OverlayBtn) then
       Exit;
     {$ENDIF}{$ENDIF}
     OSWGetCursorPos(FScreenCursor);
@@ -2972,7 +3030,8 @@ begin
     else
       OverlayBtn := OVERLAY_MOUSE_LEFT;
     end;
-    if GetReplayLiveOverlay.HandleMouseUp(X, Y, OverlayBtn) then
+    if HandleNativeSettingsMouseUp(X, Y, OverlayBtn) or
+       GetReplayLiveOverlay.HandleMouseUp(X, Y, OverlayBtn) then
       Exit;
     {$ENDIF}{$ENDIF}
     FMouseShift := Shift;
@@ -3071,8 +3130,12 @@ begin
     Overlay := GetReplayLiveOverlay;
     HasCtrl := ssCtrl in Shift;
     HasShift := ssShift in Shift;
-    if (Key = OVERLAY_VK_F9) or (Key = OVERLAY_VK_F10) or (Key = OVERLAY_VK_F11) or
-       Overlay.State.ShowSettingsPanel then
+    if HandleNativeSettingsKeyDown(Key) then
+    begin
+      Key := 0;
+      Exit;
+    end;
+    if (Key = OVERLAY_VK_F9) or (Key = OVERLAY_VK_F11) then
     begin
       if Overlay.HandleKeyDown(Key, HasCtrl, HasShift) then
       begin

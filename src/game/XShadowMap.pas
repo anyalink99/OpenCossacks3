@@ -185,6 +185,98 @@ const
   GLTextureUnit3 = $84C3;
   GLGenerateMipmap = $8191;
 
+{$IFDEF FPC}
+type
+  TShadowTSMCacheKey = record
+    Owner: TXShadowMap;
+    CamProjection: TMatrix;
+    CamModelView: TMatrix;
+    LightPos: TVector;
+    LightTarget: TVector;
+    LightDepth: Single;
+    MinHeight: Single;
+    MaxHeight: Single;
+    HeightFactor: Single;
+    HeightOffset: Single;
+    MinimumSpan: Single;
+    ViewportWidth: Integer;
+    ViewportHeight: Integer;
+    PlaneWidth: Integer;
+    PlaneHeight: Integer;
+    CamDown: Boolean;
+  end;
+
+var
+  gShadowTSMCacheValid: Boolean = False;
+  gShadowTSMCacheKey: TShadowTSMCacheKey;
+  gShadowTSMCacheProj: TMatrix;
+  gShadowTSMCacheModelView: TMatrix;
+
+function BuildOrthoMatrix(HalfWidth, HalfHeight, Depth: Single; out M: TMatrix): Boolean;
+begin
+  if (Abs(HalfWidth) <= 1e-12) or (Abs(HalfHeight) <= 1e-12) or (Abs(Depth) <= 1e-12) then
+  begin
+    Result := False;
+    Exit;
+  end;
+  FillChar(M, SizeOf(M), 0);
+  M[0, 0] := 1.0 / HalfWidth;
+  M[1, 1] := 1.0 / HalfHeight;
+  M[2, 2] := -2.0 / Depth;
+  M[3, 2] := -1.0;
+  M[3, 3] := 1.0;
+  Result := True;
+end;
+
+function BuildLookAtMatrix(const Eye, Center, Up: TVector3f; out M: TMatrix): Boolean;
+var
+  fx, fy, fz, flen, invLen: Single;
+  sx, sy, sz, slen: Single;
+  ux, uy, uz: Single;
+begin
+  fx := Center[0] - Eye[0];
+  fy := Center[1] - Eye[1];
+  fz := Center[2] - Eye[2];
+  flen := Sqrt(fx * fx + fy * fy + fz * fz);
+  if flen <= 1e-12 then
+  begin
+    Result := False;
+    Exit;
+  end;
+  invLen := 1.0 / flen;
+  fx := fx * invLen;
+  fy := fy * invLen;
+  fz := fz * invLen;
+
+  sx := fy * Up[2] - fz * Up[1];
+  sy := fz * Up[0] - fx * Up[2];
+  sz := fx * Up[1] - fy * Up[0];
+  slen := Sqrt(sx * sx + sy * sy + sz * sz);
+  if slen <= 1e-12 then
+  begin
+    Result := False;
+    Exit;
+  end;
+  invLen := 1.0 / slen;
+  sx := sx * invLen;
+  sy := sy * invLen;
+  sz := sz * invLen;
+
+  ux := sy * fz - sz * fy;
+  uy := sz * fx - sx * fz;
+  uz := sx * fy - sy * fx;
+
+  M[0, 0] := sx;  M[0, 1] := ux;  M[0, 2] := -fx; M[0, 3] := 0;
+  M[1, 0] := sy;  M[1, 1] := uy;  M[1, 2] := -fy; M[1, 3] := 0;
+  M[2, 0] := sz;  M[2, 1] := uz;  M[2, 2] := -fz; M[2, 3] := 0;
+  M[3, 0] := -(sx * Eye[0] + sy * Eye[1] + sz * Eye[2]);
+  M[3, 1] := -(ux * Eye[0] + uy * Eye[1] + uz * Eye[2]);
+  M[3, 2] :=  (fx * Eye[0] + fy * Eye[1] + fz * Eye[2]);
+  M[3, 3] := 1;
+  Result := True;
+end;
+{$ENDIF}
+
 { @routine $81B72C TXShadowMap_Create }
 constructor TXShadowMap.Create(AOwner: TComponent);
 begin
@@ -211,6 +303,10 @@ end;
 { @routine $81B858 TXShadowMap_Destroy }
 destructor TXShadowMap.Destroy;
 begin
+  {$IFDEF FPC}
+  if gShadowTSMCacheValid and (gShadowTSMCacheKey.Owner = Self) then
+    gShadowTSMCacheValid := False;
+  {$ENDIF}
   DoDestroyDepthTextureHandle;
   FLightDiffuse.Free;
   FLightPosition.Free;
@@ -580,6 +676,10 @@ end;
 { @routine $81C3AC TXShadowMap_DoDestroyDepthTextureHandle }
 procedure TXShadowMap.DoDestroyDepthTextureHandle;
 begin
+  {$IFDEF FPC}
+  if gShadowTSMCacheValid and (gShadowTSMCacheKey.Owner = Self) then
+    gShadowTSMCacheValid := False;
+  {$ENDIF}
   if FDepthTexture <> nil then
   begin
     if FDepthTexture.Handle <> 0 then
@@ -1007,6 +1107,11 @@ var
   Corners: array[0..3] of TVector;
   Warp: TMatrix;
   Midpoint, LeftEdge, RightEdge: TVector;
+  {$IFDEF FPC}
+  CacheKey: TShadowTSMCacheKey;
+  OrthoMat, ViewProj: TMatrix;
+  CamDown: Boolean;
+  {$ENDIF}
 
   // @nested $81D3FC TSMQuadrangle
   function TSMQuadrangle: TQuad; // @addr $81D3FC @ida "void __usercall $name(float *Result@<eax>, void *Frame@<^0>);"
@@ -1015,6 +1120,17 @@ var
     EdgeParallel := VectorAngleCosine(VectorSubtract(Near[0], Near[1]), VectorSubtract(Near[2], Near[3]));
     if (Abs(EdgeAlignment) > 0.9999) and (Abs(EdgeParallel) > 0.99999) then
     begin
+      {$IFDEF FPC}
+      ViewProj := MatrixMultiply(FModelView, FProjection);
+      if VectorLength(Ground[0]) > XMath.Epsilon then
+        ProjectedGround := QuadrangleTransform(Ground, ViewProj);
+      if VectorLength(Height[0]) > XMath.Epsilon then
+        ProjectedHeight := QuadrangleTransform(Height, ViewProj);
+      if VectorLength(Upper[0]) > XMath.Epsilon then
+        ProjectedUpper := QuadrangleTransform(Upper, ViewProj);
+      if VectorLength(Near[0]) > XMath.Epsilon then
+        ProjectedNear := QuadrangleTransform(Near, ViewProj);
+      {$ELSE}
       if VectorLength(Ground[0]) > XMath.Epsilon then
       begin
         ProjectedGround := QuadrangleTransform(Ground, FModelView);
@@ -1035,6 +1151,7 @@ var
         ProjectedNear := QuadrangleTransform(Near, FModelView);
         ProjectedNear := QuadrangleTransform(ProjectedNear, FProjection);
       end;
+      {$ENDIF}
     end;
     ChangeQuadrangleYZ(ProjectedGround);
     ChangeQuadrangleYZ(ProjectedHeight);
@@ -1056,6 +1173,40 @@ var
       Result := QuadrangleHull(Result, ProjectedNear);
   end;
 begin
+  {$IFDEF FPC}
+  CamDown := (Scene <> nil) and (Scene.CurrentCamera <> nil) and
+    (Scene.CurrentCamera.AbsoluteVectorToTarget[1] < 0);
+  FillChar(CacheKey, SizeOf(CacheKey), 0);
+  CacheKey.Owner := Self;
+  CacheKey.CamProjection := FProjection;
+  CacheKey.CamModelView := FModelView;
+  CacheKey.LightPos := FLightPosition.AsVector;
+  CacheKey.LightTarget := FLightTarget.AsVector;
+  CacheKey.LightDepth := FLightDepth;
+  CacheKey.MinHeight := FMinHeight;
+  CacheKey.MaxHeight := FMaxHeight;
+  CacheKey.HeightFactor := FHeightFactor;
+  CacheKey.HeightOffset := FHeightOffset;
+  CacheKey.MinimumSpan := FMinimumSpan;
+  CacheKey.ViewportWidth := FViewportWidth;
+  CacheKey.ViewportHeight := FViewportHeight;
+  CacheKey.PlaneWidth := FFrustum.PlaneWidth;
+  CacheKey.PlaneHeight := FFrustum.PlaneHeight;
+  CacheKey.CamDown := CamDown;
+  if gShadowTSMCacheValid and (CompareByte(CacheKey, gShadowTSMCacheKey, SizeOf(CacheKey)) = 0) then
+  begin
+    FProjection := gShadowTSMCacheProj;
+    FModelView := gShadowTSMCacheModelView;
+    glViewport(0, 0, FViewportWidth, FViewportHeight);
+    glMatrixMode(GLProjection);
+    glPushMatrix;
+    glLoadMatrixf(@FProjection);
+    glMatrixMode(GLModelView);
+    glPushMatrix;
+    glLoadMatrixf(@FModelView);
+    Exit;
+  end;
+  {$ENDIF}
   for I := 0 to 3 do
   begin
     ProjectedGround[I] := NullVector;
@@ -1089,10 +1240,16 @@ begin
   FFrustum.ViewShadowedQuadrangle(Height);
   for I := 0 to 3 do
     if VectorLength(Height[I]) > XMath.Epsilon then Height[I][1] := SliceHeight;
+  {$IFDEF FPC}
+  if CamDown then
+    NearHeight := NearClip[0][1] - XMath.Epsilon
+  else NearHeight := NearClip[1][1] - XMath.Epsilon;
+  {$ELSE}
   if (Scene <> nil) and (Scene.CurrentCamera <> nil) and
      (Scene.CurrentCamera.AbsoluteVectorToTarget[1] < 0) then
     NearHeight := NearClip[0][1] - XMath.Epsilon
   else NearHeight := NearClip[1][1] - XMath.Epsilon;
+  {$ENDIF}
   FFrustum.SliceHeight := NearHeight;
   FFrustum.ViewShadowedQuadrangle(Near);
   for I := 0 to 3 do
@@ -1104,6 +1261,120 @@ begin
   ReshakeTrapezium(Upper, Ground);
   ShakeTrapezium(Near, Ground);
   ReshakeTrapezium(Near, Ground);
+  {$IFDEF FPC}
+  SetVector(LightDirection, VectorSubtract(CacheKey.LightPos, CacheKey.LightTarget));
+  NewBoundingTSMRectBox(LightDirection, NearClip, FarClip, FLightDepth, Eye, Center, Up, HalfWidth, HalfHeight);
+  if (not BuildOrthoMatrix(HalfWidth, HalfHeight, FLightDepth, FProjection)) or
+     (not BuildLookAtMatrix(Eye, Center, Up, FModelView)) then
+  begin
+    glViewport(0, 0, FViewportWidth, FViewportHeight);
+    glMatrixMode(GLProjection);
+    glPushMatrix;
+    glLoadIdentity;
+    glOrtho(-HalfWidth, HalfWidth, -HalfHeight, HalfHeight, 0, FLightDepth);
+    glGetFloatv(GLProjectionMatrix, @FProjection);
+    glMatrixMode(GLModelView);
+    glPushMatrix;
+    glLoadIdentity;
+    gluLookAt(Eye[0], Eye[1], Eye[2], Center[0], Center[1], Center[2], Up[0], Up[1], Up[2]);
+    glGetFloatv(GLModelViewMatrix, @FModelView);
+    Hull := TSMQuadrangle;
+    MakeBounds(Hull, HalfWidth, HalfHeight);
+    glMatrixMode(GLProjection);
+    glLoadIdentity;
+    glOrtho(-HalfWidth, HalfWidth, -HalfHeight, HalfHeight, 0, FLightDepth);
+    glGetFloatv(GLProjectionMatrix, @FProjection);
+    glMatrixMode(GLModelView);
+    Hull := TSMQuadrangle;
+    ChangeTrapeziumBases(Hull[0], Hull[1], Hull[2], Hull[3]);
+    ChangeQuadrangleYZ(Hull);
+    Trapezoid := Hull;
+    for I := 0 to 3 do
+    begin
+      SetVector(Corners[I], Trapezoid[I], 0);
+      Corners[I][2] := -0.4;
+      Corners[I][3] := 1;
+    end;
+    NearWidth := VectorLength(VectorSubtract(Corners[0], Corners[1]));
+    FarWidth := VectorLength(VectorSubtract(Corners[2], Corners[3]));
+    Span := PointLineDistance(Trapezoid[0], Trapezoid[2], VectorSubtract(Trapezoid[2], Trapezoid[3]));
+    if (FarWidth > XMath.Epsilon) and (NearWidth > XMath.Epsilon) and (Span > XMath.Epsilon) and
+       (Span / (NearWidth / FarWidth) < FMinimumSpan) then
+    begin
+      CorrectedWidth := FMinimumSpan * NearWidth / Span;
+      SetVector(Midpoint, VectorCombine(Corners[2], Corners[3], 0.5, 0.5));
+      SetVector(LeftEdge, VectorSubtract(Corners[2], Midpoint));
+      SetVector(RightEdge, VectorSubtract(Corners[3], Midpoint));
+      NormalizeVector(LeftEdge);
+      ScaleVector(LeftEdge, CorrectedWidth / 2);
+      NormalizeVector(RightEdge);
+      ScaleVector(RightEdge, CorrectedWidth / 2);
+      SetVector(Corners[2], VectorAdd(Midpoint, LeftEdge));
+      SetVector(Corners[3], VectorAdd(Midpoint, RightEdge));
+    end;
+    if VectorLength(Trapezoid[0]) > XMath.Epsilon then
+      if VectorLength(VectorSubtract(Trapezoid[0], Trapezoid[1])) -
+        VectorLength(VectorSubtract(Trapezoid[2], Trapezoid[3])) > -0.00001 then
+        TrapezoidTransformationXY(Corners[0], Corners[1], Corners[2], Corners[3], Warp);
+    glMatrixMode(GLProjection);
+    glLoadIdentity;
+    glMultMatrixf(@Warp);
+    glOrtho(-HalfWidth, HalfWidth, -HalfHeight, HalfHeight, 0, FLightDepth);
+    glGetFloatv(GLProjectionMatrix, @FProjection);
+    glMatrixMode(GLModelView);
+  end
+  else
+  begin
+    Hull := TSMQuadrangle;
+    MakeBounds(Hull, HalfWidth, HalfHeight);
+    if not BuildOrthoMatrix(HalfWidth, HalfHeight, FLightDepth, OrthoMat) then
+      OrthoMat := FProjection;
+    FProjection := OrthoMat;
+    Hull := TSMQuadrangle;
+    ChangeTrapeziumBases(Hull[0], Hull[1], Hull[2], Hull[3]);
+    ChangeQuadrangleYZ(Hull);
+    Trapezoid := Hull;
+    for I := 0 to 3 do
+    begin
+      SetVector(Corners[I], Trapezoid[I], 0);
+      Corners[I][2] := -0.4;
+      Corners[I][3] := 1;
+    end;
+    NearWidth := VectorLength(VectorSubtract(Corners[0], Corners[1]));
+    FarWidth := VectorLength(VectorSubtract(Corners[2], Corners[3]));
+    Span := PointLineDistance(Trapezoid[0], Trapezoid[2], VectorSubtract(Trapezoid[2], Trapezoid[3]));
+    if (FarWidth > XMath.Epsilon) and (NearWidth > XMath.Epsilon) and (Span > XMath.Epsilon) and
+       (Span / (NearWidth / FarWidth) < FMinimumSpan) then
+    begin
+      CorrectedWidth := FMinimumSpan * NearWidth / Span;
+      SetVector(Midpoint, VectorCombine(Corners[2], Corners[3], 0.5, 0.5));
+      SetVector(LeftEdge, VectorSubtract(Corners[2], Midpoint));
+      SetVector(RightEdge, VectorSubtract(Corners[3], Midpoint));
+      NormalizeVector(LeftEdge);
+      ScaleVector(LeftEdge, CorrectedWidth / 2);
+      NormalizeVector(RightEdge);
+      ScaleVector(RightEdge, CorrectedWidth / 2);
+      SetVector(Corners[2], VectorAdd(Midpoint, LeftEdge));
+      SetVector(Corners[3], VectorAdd(Midpoint, RightEdge));
+    end;
+    if VectorLength(Trapezoid[0]) > XMath.Epsilon then
+      if VectorLength(VectorSubtract(Trapezoid[0], Trapezoid[1])) -
+        VectorLength(VectorSubtract(Trapezoid[2], Trapezoid[3])) > -0.00001 then
+        TrapezoidTransformationXY(Corners[0], Corners[1], Corners[2], Corners[3], Warp);
+    FProjection := MatrixMultiply(OrthoMat, Warp);
+    glViewport(0, 0, FViewportWidth, FViewportHeight);
+    glMatrixMode(GLProjection);
+    glPushMatrix;
+    glLoadMatrixf(@FProjection);
+    glMatrixMode(GLModelView);
+    glPushMatrix;
+    glLoadMatrixf(@FModelView);
+  end;
+  gShadowTSMCacheKey := CacheKey;
+  gShadowTSMCacheProj := FProjection;
+  gShadowTSMCacheModelView := FModelView;
+  gShadowTSMCacheValid := True;
+  {$ELSE}
   glViewport(0, 0, FViewportWidth, FViewportHeight);
   glMatrixMode($1701);
   glPushMatrix;
@@ -1169,6 +1440,7 @@ begin
   glOrtho(-HalfWidth, HalfWidth, -HalfHeight, HalfHeight, 0, FLightDepth);
   glGetFloatv($0BA7, @FProjection);
   glMatrixMode($1700);
+  {$ENDIF}
 end;
 { @end $81D88C }
 
@@ -1404,7 +1676,12 @@ begin
   if ShaderSuspended then
   begin
     LightShader.ShaderID := ShaderID;
+    {$IFDEF FPC}
+    if LightShader.FShaderType <> ShaderType then
+      LightShader.SetShaderLevel(ShaderType);
+    {$ELSE}
     LightShader.SetShaderLevel(ShaderType);
+    {$ENDIF}
     LightShader.SetShaderTarget(Target);
     RCI.States.ApplyShader(LightShader, @RCI, LightShader.Owner);
   end;

@@ -296,6 +296,423 @@ uses XMisc, OSWXOpenGL, OSWOpenGL, XTypes, debug, OSWApplicationFileIO, OSWConte
 
 var
   PooledMeshData: TXMeshObjectsData = nil; // @addr $8F6328
+{$IFDEF FPC}
+const
+  cPoolBatchFlushVertices = 262144;
+  cPoolSkinCacheSize = 1024;
+  cPoolSkinCacheMask = cPoolSkinCacheSize - 1;
+
+type
+  PPoolSkinCacheEntry = ^TPoolSkinCacheEntry;
+  TPoolSkinCacheEntry = record
+    Mesh: TSkinnedMeshObject;
+    VertData: Pointer;
+    Frame: Integer;
+    VertCount: Integer;
+    BoneCount: Integer;
+    HasNormals: Boolean;
+    Positions: array of TAffineVector;
+    Normals: array of TAffineVector;
+  end;
+
+var
+  gPoolSkinCache: array[0..cPoolSkinCacheSize - 1] of TPoolSkinCacheEntry;
+  gPoolScratchPos: array of TAffineVector;
+  gPoolScratchNorm: array of TAffineVector;
+  gPoolBoneMatPtrs: array of PMatrix;
+
+procedure InvalidatePoolSkinCache;
+var
+  I: Integer;
+begin
+  for I := 0 to cPoolSkinCacheSize - 1 do
+    gPoolSkinCache[I].Mesh := nil;
+end;
+
+function FastPoolSkinnedFrameToDrawArrays(Mesh: TSkinnedMeshObject; Frame: Integer;
+  const Matrix: TMatrix; OutVertices, OutNormals, OutTexCoords: PAffineVectorArray;
+  var VertexIndex: Integer; IgnoreMaterials: Boolean): Boolean;
+var
+  Group: TFGVertexNormalTexIndexList;
+  VertCount, BoneCount, IdxCount, MaxBones, I, J, B, BoneID, OutIdx, VIdx: Integer;
+  Slot: Cardinal;
+  Entry: PPoolSkinCacheEntry;
+  BoneMatrices: PMatrixArray;
+  SrcVerts, SrcNorms, LocalPos, LocalNorm, ScratchPos, ScratchNorm, TexData: PAffineVectorArray;
+  Weights: PVerticesBoneWeights;
+  BW: PVertexBoneWeightArray;
+  BM: PMatrix;
+  VertexMap, NormalMap, TexMap: PListIntegers;
+  W, vx, vy, vz, nx, ny, nz, px, py, pz, rnx, rny, rnz: Single;
+  m00, m01, m02, m10, m11, m12, m20, m21, m22, m30, m31, m32: Single;
+  CacheHit: Boolean;
+begin
+  Result := False;
+  if (Mesh = nil) or (Mesh.FaceGroups.Count = 0) then Exit;
+  if not (TObject(Mesh.FaceGroups.List^[0]) is TFGVertexNormalTexIndexList) then Exit;
+  Group := TFGVertexNormalTexIndexList(Mesh.FaceGroups.List^[0]);
+  VertCount := Mesh.Vertices.Count;
+  BoneCount := Mesh.BoneFrames.Count;
+  if (VertCount <= 0) or (BoneCount <= 0) or (Mesh.VerticesBonesWeights = nil) or (Mesh.BonesPerVertex <= 0) then Exit;
+  if (Mesh.FrameCount > 0) and ((Frame < 0) or (Frame >= Mesh.FrameCount)) then Exit;
+  if (not IgnoreMaterials) and (Mesh.Normals.Count < VertCount) then Exit;
+  IdxCount := Group.VertexIndices.Count;
+  if IdxCount <= 0 then
+  begin
+    Inc(vSkinnedMeshesCount);
+    vBonesCount := vBonesCount + BoneCount;
+    Result := True;
+    Exit;
+  end;
+  VertexMap := Group.VertexIndices.Data;
+  if VertexMap = nil then Exit;
+  NormalMap := nil;
+  TexMap := nil;
+  TexData := nil;
+  if not IgnoreMaterials then
+  begin
+    TexData := Mesh.TexCoords.Data;
+    if TexData = nil then Exit;
+    if Group.NormalIndices.Count > 0 then NormalMap := Group.NormalIndices.Data
+    else NormalMap := VertexMap;
+    if Group.TexCoordIndices.Count > 0 then TexMap := Group.TexCoordIndices.Data
+    else TexMap := VertexMap;
+    if (NormalMap = nil) or (TexMap = nil) then Exit;
+  end;
+
+  Slot := Cardinal(((PtrUInt(Mesh) shr 4) xor (PtrUInt(Cardinal(Frame)) * 2654435761)) and cPoolSkinCacheMask);
+  Entry := @gPoolSkinCache[Slot];
+  CacheHit := (Entry^.Mesh = Mesh) and
+              (Entry^.Frame = Frame) and
+              (Entry^.VertCount = VertCount) and
+              (Entry^.VertData = Mesh.Vertices.Data) and
+              (Entry^.BoneCount = BoneCount) and
+              (IgnoreMaterials or Entry^.HasNormals);
+
+  if not CacheHit then
+  begin
+    if Length(gPoolBoneMatPtrs) < BoneCount then
+      SetLength(gPoolBoneMatPtrs, BoneCount);
+    for B := 0 to BoneCount - 1 do
+    begin
+      BoneMatrices := Mesh.BoneFrames[B].LocalMatrixList;
+      if BoneMatrices = nil then Exit;
+      gPoolBoneMatPtrs[B] := @BoneMatrices^[Frame];
+    end;
+    if Length(Entry^.Positions) < VertCount then
+      SetLength(Entry^.Positions, VertCount);
+    if (not IgnoreMaterials) and (Length(Entry^.Normals) < VertCount) then
+      SetLength(Entry^.Normals, VertCount);
+    SrcVerts := Mesh.Vertices.Data;
+    Weights := Mesh.VerticesBonesWeights;
+    MaxBones := Mesh.BonesPerVertex;
+    LocalPos := @Entry^.Positions[0];
+    if not IgnoreMaterials then
+    begin
+      SrcNorms := Mesh.Normals.Data;
+      LocalNorm := @Entry^.Normals[0];
+      for I := 0 to VertCount - 1 do
+      begin
+        vx := SrcVerts^[I][0]; vy := SrcVerts^[I][1]; vz := SrcVerts^[I][2];
+        nx := SrcNorms^[I][0]; ny := SrcNorms^[I][1]; nz := SrcNorms^[I][2];
+        px := 0; py := 0; pz := 0;
+        rnx := 0; rny := 0; rnz := 0;
+        BW := Weights^[I];
+        for J := 0 to MaxBones - 1 do
+        begin
+          W := BW^[J].Weight;
+          if PInteger(@W)^ = 0 then Break;
+          BoneID := BW^[J].BoneID;
+          if (BoneID >= 0) and (BoneID < BoneCount) then
+          begin
+            BM := gPoolBoneMatPtrs[BoneID];
+            px := px + (vx * BM^[0, 0] + vy * BM^[1, 0] + vz * BM^[2, 0] + BM^[3, 0]) * W;
+            py := py + (vx * BM^[0, 1] + vy * BM^[1, 1] + vz * BM^[2, 1] + BM^[3, 1]) * W;
+            pz := pz + (vx * BM^[0, 2] + vy * BM^[1, 2] + vz * BM^[2, 2] + BM^[3, 2]) * W;
+            rnx := rnx + (nx * BM^[0, 0] + ny * BM^[1, 0] + nz * BM^[2, 0]) * W;
+            rny := rny + (nx * BM^[0, 1] + ny * BM^[1, 1] + nz * BM^[2, 1]) * W;
+            rnz := rnz + (nx * BM^[0, 2] + ny * BM^[1, 2] + nz * BM^[2, 2]) * W;
+          end;
+        end;
+        LocalPos^[I][0] := px; LocalPos^[I][1] := py; LocalPos^[I][2] := pz;
+        LocalNorm^[I][0] := rnx; LocalNorm^[I][1] := rny; LocalNorm^[I][2] := rnz;
+      end;
+      Entry^.HasNormals := True;
+    end
+    else
+    begin
+      for I := 0 to VertCount - 1 do
+      begin
+        vx := SrcVerts^[I][0]; vy := SrcVerts^[I][1]; vz := SrcVerts^[I][2];
+        px := 0; py := 0; pz := 0;
+        BW := Weights^[I];
+        for J := 0 to MaxBones - 1 do
+        begin
+          W := BW^[J].Weight;
+          if PInteger(@W)^ = 0 then Break;
+          BoneID := BW^[J].BoneID;
+          if (BoneID >= 0) and (BoneID < BoneCount) then
+          begin
+            BM := gPoolBoneMatPtrs[BoneID];
+            px := px + (vx * BM^[0, 0] + vy * BM^[1, 0] + vz * BM^[2, 0] + BM^[3, 0]) * W;
+            py := py + (vx * BM^[0, 1] + vy * BM^[1, 1] + vz * BM^[2, 1] + BM^[3, 1]) * W;
+            pz := pz + (vx * BM^[0, 2] + vy * BM^[1, 2] + vz * BM^[2, 2] + BM^[3, 2]) * W;
+          end;
+        end;
+        LocalPos^[I][0] := px; LocalPos^[I][1] := py; LocalPos^[I][2] := pz;
+      end;
+      Entry^.HasNormals := False;
+    end;
+    Entry^.Mesh := Mesh;
+    Entry^.VertData := Mesh.Vertices.Data;
+    Entry^.Frame := Frame;
+    Entry^.VertCount := VertCount;
+    Entry^.BoneCount := BoneCount;
+  end;
+
+  LocalPos := @Entry^.Positions[0];
+  m00 := Matrix[0, 0]; m01 := Matrix[0, 1]; m02 := Matrix[0, 2];
+  m10 := Matrix[1, 0]; m11 := Matrix[1, 1]; m12 := Matrix[1, 2];
+  m20 := Matrix[2, 0]; m21 := Matrix[2, 1]; m22 := Matrix[2, 2];
+  m30 := Matrix[3, 0]; m31 := Matrix[3, 1]; m32 := Matrix[3, 2];
+  OutIdx := VertexIndex;
+
+  if not IgnoreMaterials then
+  begin
+    LocalNorm := @Entry^.Normals[0];
+    if VertCount * 3 < IdxCount * 2 then
+    begin
+      if Length(gPoolScratchPos) < VertCount then SetLength(gPoolScratchPos, VertCount);
+      if Length(gPoolScratchNorm) < VertCount then SetLength(gPoolScratchNorm, VertCount);
+      ScratchPos := @gPoolScratchPos[0];
+      ScratchNorm := @gPoolScratchNorm[0];
+      for I := 0 to VertCount - 1 do
+      begin
+        vx := LocalPos^[I][0]; vy := LocalPos^[I][1]; vz := LocalPos^[I][2];
+        ScratchPos^[I][0] := vx * m00 + vy * m10 + vz * m20 + m30;
+        ScratchPos^[I][1] := vx * m01 + vy * m11 + vz * m21 + m31;
+        ScratchPos^[I][2] := vx * m02 + vy * m12 + vz * m22 + m32;
+        nx := LocalNorm^[I][0]; ny := LocalNorm^[I][1]; nz := LocalNorm^[I][2];
+        ScratchNorm^[I][0] := nx * m00 + ny * m10 + nz * m20;
+        ScratchNorm^[I][1] := nx * m01 + ny * m11 + nz * m21;
+        ScratchNorm^[I][2] := nx * m02 + ny * m12 + nz * m22;
+      end;
+      if (NormalMap = VertexMap) and (TexMap = VertexMap) then
+      begin
+        for I := 0 to IdxCount - 1 do
+        begin
+          VIdx := VertexMap^[I];
+          OutVertices^[OutIdx] := ScratchPos^[VIdx];
+          OutNormals^[OutIdx] := ScratchNorm^[VIdx];
+          OutTexCoords^[OutIdx] := TexData^[VIdx];
+          Inc(OutIdx);
+        end;
+      end
+      else
+      begin
+        for I := 0 to IdxCount - 1 do
+        begin
+          OutVertices^[OutIdx] := ScratchPos^[VertexMap^[I]];
+          OutNormals^[OutIdx] := ScratchNorm^[NormalMap^[I]];
+          OutTexCoords^[OutIdx] := TexData^[TexMap^[I]];
+          Inc(OutIdx);
+        end;
+      end;
+    end
+    else
+    begin
+      for I := 0 to IdxCount - 1 do
+      begin
+        VIdx := VertexMap^[I];
+        vx := LocalPos^[VIdx][0]; vy := LocalPos^[VIdx][1]; vz := LocalPos^[VIdx][2];
+        OutVertices^[OutIdx][0] := vx * m00 + vy * m10 + vz * m20 + m30;
+        OutVertices^[OutIdx][1] := vx * m01 + vy * m11 + vz * m21 + m31;
+        OutVertices^[OutIdx][2] := vx * m02 + vy * m12 + vz * m22 + m32;
+        VIdx := NormalMap^[I];
+        nx := LocalNorm^[VIdx][0]; ny := LocalNorm^[VIdx][1]; nz := LocalNorm^[VIdx][2];
+        OutNormals^[OutIdx][0] := nx * m00 + ny * m10 + nz * m20;
+        OutNormals^[OutIdx][1] := nx * m01 + ny * m11 + nz * m21;
+        OutNormals^[OutIdx][2] := nx * m02 + ny * m12 + nz * m22;
+        OutTexCoords^[OutIdx] := TexData^[TexMap^[I]];
+        Inc(OutIdx);
+      end;
+    end;
+  end
+  else
+  begin
+    if VertCount * 3 < IdxCount * 2 then
+    begin
+      if Length(gPoolScratchPos) < VertCount then SetLength(gPoolScratchPos, VertCount);
+      ScratchPos := @gPoolScratchPos[0];
+      for I := 0 to VertCount - 1 do
+      begin
+        vx := LocalPos^[I][0]; vy := LocalPos^[I][1]; vz := LocalPos^[I][2];
+        ScratchPos^[I][0] := vx * m00 + vy * m10 + vz * m20 + m30;
+        ScratchPos^[I][1] := vx * m01 + vy * m11 + vz * m21 + m31;
+        ScratchPos^[I][2] := vx * m02 + vy * m12 + vz * m22 + m32;
+      end;
+      for I := 0 to IdxCount - 1 do
+      begin
+        OutVertices^[OutIdx] := ScratchPos^[VertexMap^[I]];
+        Inc(OutIdx);
+      end;
+    end
+    else
+    begin
+      for I := 0 to IdxCount - 1 do
+      begin
+        VIdx := VertexMap^[I];
+        vx := LocalPos^[VIdx][0]; vy := LocalPos^[VIdx][1]; vz := LocalPos^[VIdx][2];
+        OutVertices^[OutIdx][0] := vx * m00 + vy * m10 + vz * m20 + m30;
+        OutVertices^[OutIdx][1] := vx * m01 + vy * m11 + vz * m21 + m31;
+        OutVertices^[OutIdx][2] := vx * m02 + vy * m12 + vz * m22 + m32;
+        Inc(OutIdx);
+      end;
+    end;
+  end;
+
+  VertexIndex := OutIdx;
+  Inc(vSkinnedMeshesCount);
+  vBonesCount := vBonesCount + BoneCount;
+  Result := True;
+end;
+
+function FastPoolSkinnedLerpFrameToDrawArrays(Mesh: TSkinnedMeshObject; Frame, Following: Integer;
+  Delta: Single; const Matrix: TMatrix; OutVertices, OutNormals, OutTexCoords: PAffineVectorArray;
+  var VertexIndex: Integer; IgnoreMaterials: Boolean): Boolean;
+var
+  Group: TFGVertexNormalTexIndexList;
+  VertCount, BoneCount, IdxCount, MaxBones, I, J, BoneID, OutIdx, VIdx: Integer;
+  SrcVerts, SrcNorms, ScratchPos, ScratchNorm, TexData: PAffineVectorArray;
+  Weights: PVerticesBoneWeights;
+  BW: PVertexBoneWeightArray;
+  BM: PMatrix;
+  VertexMap, NormalMap, TexMap: PListIntegers;
+  W, vx, vy, vz, nx, ny, nz, px, py, pz, rnx, rny, rnz: Single;
+  m00, m01, m02, m10, m11, m12, m20, m21, m22, m30, m31, m32: Single;
+begin
+  if (Frame = Following) or (Delta <= 0.001) then
+  begin
+    Result := FastPoolSkinnedFrameToDrawArrays(Mesh, Frame, Matrix, OutVertices, OutNormals, OutTexCoords, VertexIndex, IgnoreMaterials);
+    Exit;
+  end;
+  if Delta >= 0.999 then
+  begin
+    Result := FastPoolSkinnedFrameToDrawArrays(Mesh, Following, Matrix, OutVertices, OutNormals, OutTexCoords, VertexIndex, IgnoreMaterials);
+    Exit;
+  end;
+  if IgnoreMaterials then
+  begin
+    if Delta >= 0.5 then
+      Result := FastPoolSkinnedFrameToDrawArrays(Mesh, Following, Matrix, OutVertices, OutNormals, OutTexCoords, VertexIndex, True)
+    else
+      Result := FastPoolSkinnedFrameToDrawArrays(Mesh, Frame, Matrix, OutVertices, OutNormals, OutTexCoords, VertexIndex, True);
+    Exit;
+  end;
+
+  Result := False;
+  if (Mesh = nil) or (Mesh.FaceGroups.Count = 0) then Exit;
+  if not (TObject(Mesh.FaceGroups.List^[0]) is TFGVertexNormalTexIndexList) then Exit;
+  Group := TFGVertexNormalTexIndexList(Mesh.FaceGroups.List^[0]);
+  VertCount := Mesh.Vertices.Count;
+  BoneCount := Mesh.BoneFrames.Count;
+  if (VertCount <= 0) or (BoneCount <= 0) or (Mesh.VerticesBonesWeights = nil) or (Mesh.BonesPerVertex <= 0) then Exit;
+  if Mesh.Normals.Count < VertCount then Exit;
+  IdxCount := Group.VertexIndices.Count;
+  if IdxCount <= 0 then
+  begin
+    Inc(vSkinnedMeshesLerpCount);
+    vBonesCount := vBonesCount + BoneCount;
+    Result := True;
+    Exit;
+  end;
+  VertexMap := Group.VertexIndices.Data;
+  TexData := Mesh.TexCoords.Data;
+  if (VertexMap = nil) or (TexData = nil) then Exit;
+  if Group.NormalIndices.Count > 0 then NormalMap := Group.NormalIndices.Data
+  else NormalMap := VertexMap;
+  if Group.TexCoordIndices.Count > 0 then TexMap := Group.TexCoordIndices.Data
+  else TexMap := VertexMap;
+  if (NormalMap = nil) or (TexMap = nil) then Exit;
+
+  if Mesh.BoneMatrices = nil then
+    Mesh.BoneMatrices := AllocMem(BoneCount * SizeOf(TMatrix));
+  for I := BoneCount - 1 downto 0 do
+    Mesh.BoneFrames.InterpolatedMatrixQ(Mesh.BoneMatrices^[I], I, Frame, Following, Delta);
+
+  if Length(gPoolScratchPos) < VertCount then SetLength(gPoolScratchPos, VertCount);
+  if Length(gPoolScratchNorm) < VertCount then SetLength(gPoolScratchNorm, VertCount);
+  ScratchPos := @gPoolScratchPos[0];
+  ScratchNorm := @gPoolScratchNorm[0];
+  SrcVerts := Mesh.Vertices.Data;
+  SrcNorms := Mesh.Normals.Data;
+  Weights := Mesh.VerticesBonesWeights;
+  MaxBones := Mesh.BonesPerVertex;
+  m00 := Matrix[0, 0]; m01 := Matrix[0, 1]; m02 := Matrix[0, 2];
+  m10 := Matrix[1, 0]; m11 := Matrix[1, 1]; m12 := Matrix[1, 2];
+  m20 := Matrix[2, 0]; m21 := Matrix[2, 1]; m22 := Matrix[2, 2];
+  m30 := Matrix[3, 0]; m31 := Matrix[3, 1]; m32 := Matrix[3, 2];
+
+  for I := 0 to VertCount - 1 do
+  begin
+    vx := SrcVerts^[I][0]; vy := SrcVerts^[I][1]; vz := SrcVerts^[I][2];
+    nx := SrcNorms^[I][0]; ny := SrcNorms^[I][1]; nz := SrcNorms^[I][2];
+    px := 0; py := 0; pz := 0;
+    rnx := 0; rny := 0; rnz := 0;
+    BW := Weights^[I];
+    for J := 0 to MaxBones - 1 do
+    begin
+      W := BW^[J].Weight;
+      if PInteger(@W)^ = 0 then Break;
+      BoneID := BW^[J].BoneID;
+      if (BoneID >= 0) and (BoneID < BoneCount) then
+      begin
+        BM := @Mesh.BoneMatrices^[BoneID];
+        px := px + (vx * BM^[0, 0] + vy * BM^[1, 0] + vz * BM^[2, 0] + BM^[3, 0]) * W;
+        py := py + (vx * BM^[0, 1] + vy * BM^[1, 1] + vz * BM^[2, 1] + BM^[3, 1]) * W;
+        pz := pz + (vx * BM^[0, 2] + vy * BM^[1, 2] + vz * BM^[2, 2] + BM^[3, 2]) * W;
+        rnx := rnx + (nx * BM^[0, 0] + ny * BM^[1, 0] + nz * BM^[2, 0]) * W;
+        rny := rny + (nx * BM^[0, 1] + ny * BM^[1, 1] + nz * BM^[2, 1]) * W;
+        rnz := rnz + (nx * BM^[0, 2] + ny * BM^[1, 2] + nz * BM^[2, 2]) * W;
+      end;
+    end;
+    ScratchPos^[I][0] := px * m00 + py * m10 + pz * m20 + m30;
+    ScratchPos^[I][1] := px * m01 + py * m11 + pz * m21 + m31;
+    ScratchPos^[I][2] := px * m02 + py * m12 + pz * m22 + m32;
+    ScratchNorm^[I][0] := rnx * m00 + rny * m10 + rnz * m20;
+    ScratchNorm^[I][1] := rnx * m01 + rny * m11 + rnz * m21;
+    ScratchNorm^[I][2] := rnx * m02 + rny * m12 + rnz * m22;
+  end;
+
+  OutIdx := VertexIndex;
+  if (NormalMap = VertexMap) and (TexMap = VertexMap) then
+  begin
+    for I := 0 to IdxCount - 1 do
+    begin
+      VIdx := VertexMap^[I];
+      OutVertices^[OutIdx] := ScratchPos^[VIdx];
+      OutNormals^[OutIdx] := ScratchNorm^[VIdx];
+      OutTexCoords^[OutIdx] := TexData^[VIdx];
+      Inc(OutIdx);
+    end;
+  end
+  else
+  begin
+    for I := 0 to IdxCount - 1 do
+    begin
+      OutVertices^[OutIdx] := ScratchPos^[VertexMap^[I]];
+      OutNormals^[OutIdx] := ScratchNorm^[NormalMap^[I]];
+      OutTexCoords^[OutIdx] := TexData^[TexMap^[I]];
+      Inc(OutIdx);
+    end;
+  end;
+
+  VertexIndex := OutIdx;
+  Inc(vSkinnedMeshesLerpCount);
+  vBonesCount := vBonesCount + BoneCount;
+  Result := True;
+end;
+{$ENDIF}
 
 { @routine $560AEC GetCurrentDrawMeshObjectsData }
 function GetCurrentDrawMeshObjectsData: TXMeshObjectsData;
@@ -334,6 +751,11 @@ end;
 { @routine $560BA4 TXLODActorItem_Destroy }
 destructor TXLODActorItem.Destroy;
 begin
+  {$IFDEF FPC}
+  InvalidatePoolSkinCache;
+  if (Owner <> nil) and (Owner.Owner <> nil) and (Owner.Owner.FCurrentItem = Self) then
+    Owner.Owner.FCurrentItem := nil;
+  {$ENDIF}
   MeshData.Release;
   MeshData := nil;
   inherited Destroy;
@@ -747,6 +1169,9 @@ end;
 { @routine $56157C TXLODActorItem_StructureChanged }
 procedure TXLODActorItem.StructureChanged;
 begin
+  {$IFDEF FPC}
+  InvalidatePoolSkinCache;
+  {$ENDIF}
   DestroyHandleList;
   DimensionsValid := False;
   BoundsValid := False;
@@ -1010,6 +1435,9 @@ end;
 procedure TXLODActorCollection.ClearLODList;
 var I: Integer;
 begin
+  {$IFDEF FPC}
+  if Owner <> nil then Owner.FCurrentItem := nil;
+  {$ENDIF}
   DestroyOctree;
   if Assigned(ImposterBuilder) then ImposterBuilder.CleanImposterRegister;
   for I := GetCountLOD - 1 downto 0 do
@@ -1067,8 +1495,30 @@ end;
 
 { @routine $5622DC TXLODActorCollection_GetLowerLOD }
 function TXLODActorCollection.GetLowerLOD(StartIndex, Steps: Integer): TXLODActorItem;
-var I, Last: Integer; Far: Single;
+var
+  I, Last: Integer;
+  Far: Single;
+  {$IFDEF FPC}
+  List: PPointerObjectList;
+  Cand: TXLODActorItem;
+  {$ENDIF}
 begin
+  {$IFDEF FPC}
+  List := Items.List;
+  Result := TXLODActorItem(List^[StartIndex]);
+  Far := Result.DistanceMax2;
+  Last := StartIndex + Steps;
+  if Last >= Items.Count then Last := Items.Count - 1;
+  for I := StartIndex + 1 to Last do
+  begin
+    Cand := TXLODActorItem(List^[I]);
+    if Far <= Cand.DistanceMin2 then
+    begin
+      Result := Cand;
+      Far := Cand.DistanceMax2;
+    end;
+  end;
+  {$ELSE}
   Result := TXLODActorItem(Items.List^[StartIndex]);
   Far := Result.DistanceMax2;
   Last := StartIndex + Steps;
@@ -1079,6 +1529,7 @@ begin
       Result := TXLODActorItem(Items.List^[I]);
       Far := Result.DistanceMax2;
     end;
+  {$ENDIF}
 end;
 { @end $5622DC }
 
@@ -1111,29 +1562,58 @@ end;
 
 { @routine $562358 TXLODActorCollection_GetLODIndexByDistance }
 function TXLODActorCollection.GetLODIndexByDistance(Distance2: Single): Integer;
-var I: Integer;
+var
+  I: Integer;
+  {$IFDEF FPC}
+  List: PPointerObjectList;
+  {$ENDIF}
 begin
   Result := Items.Count - 1;
+  {$IFDEF FPC}
+  List := Items.List;
+  for I := Result downto 0 do
+    if Distance2 >= TXLODActorItem(List^[I]).DistanceMin2 then
+    begin
+      Result := I;
+      Break;
+    end;
+  {$ELSE}
   for I := Items.Count - 1 downto 0 do
     if (Distance2 >= TXLODActorItem(Items.List^[I]).DistanceMin2) then
     begin
       Result := I;
       Break;
     end;
+  {$ENDIF}
 end;
 { @end $562358 }
 
 { @routine $562394 TXLODActorCollection_GetLODIndexMeshPoolByDistance }
 function TXLODActorCollection.GetLODIndexMeshPoolByDistance(Distance2: Single): Integer;
-var I: Integer;
+var
+  I: Integer;
+  {$IFDEF FPC}
+  List: PPointerObjectList;
+  {$ENDIF}
 begin
   Result := Items.Count - 1;
+  {$IFDEF FPC}
+  if Distance2 < Owner.FMeshPoolMinDist2 then Exit;
+  List := Items.List;
+  for I := Result downto 0 do
+    if Distance2 >= TXLODActorItem(List^[I]).DistanceMin2 then
+    begin
+      Result := I;
+      Break;
+    end;
+  {$ELSE}
   for I := Items.Count - 1 downto 0 do
     if (Distance2 >= Owner.MeshPoolMinDist2) and (Distance2 >= TXLODActorItem(Items.List^[I]).DistanceMin2) then
     begin
       Result := I;
       Break;
     end;
+  {$ENDIF}
 end;
 { @end $562394 }
 
@@ -2266,6 +2746,9 @@ procedure TXLODActor.DestroyHandle;
 var
   I: Integer;
 begin
+  {$IFDEF FPC}
+  InvalidatePoolSkinCache;
+  {$ENDIF}
   for I := 0 to GetActorCount - 1 do
     TXLODActorCollection(Actors.Get(I)).DestroyLODHandleList;
   inherited DestroyHandle;
@@ -2441,6 +2924,24 @@ end;
 
 { @routine $565734 TXLODActor_GetCurrentLODActorItem }
 function TXLODActor.GetCurrentLODActorItem: TXLODActorItem;
+{$IFDEF FPC}
+var
+  Col: TXLODActorCollection;
+begin
+  Result := FCurrentItem;
+  if Result <> nil then Exit;
+  if Assigned(Actors) and (FActorIndex >= 0) and (FActorIndex < Actors.Count) then
+  begin
+    Col := TXLODActorCollection(Actors.List^[FActorIndex]);
+    if (FLODIndex >= 0) and (FLODIndex < Col.Items.Count) then
+    begin
+      Result := TXLODActorItem(Col.Items.List^[FLODIndex]);
+      FCurrentItem := Result;
+      ScaleFrames := Result.ScaleFrames;
+    end;
+  end;
+end;
+{$ELSE}
 begin
   if (FCurrentItem = nil) and GetLODExists(ActorIndex, LODIndex) then
   begin
@@ -2449,13 +2950,24 @@ begin
   end;
   Result := FCurrentItem;
 end;
+{$ENDIF}
 { @end $565734 }
 
 { @routine $565788 TXLODActor_GetHandleList }
 function TXLODActor.GetHandleList: TPersistentObjectList;
+{$IFDEF FPC}
+var
+  Item: TXLODActorItem;
+begin
+  Item := FCurrentItem;
+  if Item = nil then Item := GetCurrentLODActorItem;
+  if Item <> nil then Result := Item.MeshData.Handles else Result := inherited GetHandleList;
+end;
+{$ELSE}
 begin
   if (GetCurrentLODActorItem <> nil) then Result := GetCurrentLODActorItem.MeshData.Handles else Result := inherited GetHandleList;
 end;
+{$ENDIF}
 { @end $565788 }
 
 { @routine $5657B0 TXLODActor_GetMeshObjectsByIndex }
@@ -2467,16 +2979,36 @@ end;
 
 { @routine $5657EC TXLODActor_GetMeshObjects }
 function TXLODActor.GetMeshObjects: TMeshObjectList;
+{$IFDEF FPC}
+var
+  Item: TXLODActorItem;
+begin
+  Item := FCurrentItem;
+  if Item = nil then Item := GetCurrentLODActorItem;
+  if Item <> nil then Result := Item.MeshData.MeshObjects else Result := inherited GetMeshObjects;
+end;
+{$ELSE}
 begin
   if (GetCurrentLODActorItem <> nil) then Result := GetCurrentLODActorItem.MeshData.MeshObjects else Result := inherited GetMeshObjects;
 end;
+{$ENDIF}
 { @end $5657EC }
 
 { @routine $565814 TXLODActor_GetMeshObjectsData }
 function TXLODActor.GetMeshObjectsData: TXMeshObjectsData;
+{$IFDEF FPC}
+var
+  Item: TXLODActorItem;
+begin
+  Item := FCurrentItem;
+  if Item = nil then Item := GetCurrentLODActorItem;
+  if Item <> nil then Result := Item.MeshData else Result := nil;
+end;
+{$ELSE}
 begin
   if (GetCurrentLODActorItem <> nil) then Result := GetCurrentLODActorItem.MeshData else Result := nil;
 end;
+{$ENDIF}
 { @end $565814 }
 
 { @routine $565834 TXLODActor_SetDistanceMax }
@@ -2559,6 +3091,23 @@ end;
 
 { @routine $565974 TXLODActor_DoLODRender }
 procedure TXLODActor.DoLODRender(var RCI: TRenderContextInfo);
+{$IFDEF FPC}
+var
+  Item: TXLODActorItem;
+begin
+  if not TXLODActorCollection(Actors.List^[FActorIndex]).Prepared then DoRenderPrepare(RCI);
+  if RCI.IgnoreMaterials and (Tag = 300) and (FSqrDistanceToCamera > FTagFloat) then Exit;
+  if (FSqrDistanceToCamera < FDistanceMax2) or (RCI.DrawState = dsPrinting) then
+  begin
+    if RCI.IgnoreMaterials then LowerCurrentLODActor(1);
+    Item := FCurrentItem;
+    if Item = nil then Item := GetCurrentLODActorItem;
+    if Item <> nil then
+      FrameInterpolation := Item.FrameInterpolation;
+    DoBaseRender(RCI);
+  end;
+end;
+{$ELSE}
 begin
   if not TXLODActorCollection(Actors.List^[ActorIndex]).Prepared then DoRenderPrepare(RCI);
   if RCI.IgnoreMaterials and (Tag = 300) and (SqrDistanceToCamera > FTagFloat) then Exit;
@@ -2570,6 +3119,7 @@ begin
     DoBaseRender(RCI);
   end;
 end;
+{$ENDIF}
 { @end $565974 }
 
 { @routine $565A0C TXLODActor_DoRenderPrepare }
@@ -3020,6 +3570,10 @@ end;
 procedure TXLODActor.BeginPoolRenderDrawArrays(var RCI: TRenderContextInfo; Instances: Integer);
 var
   Count: Integer;
+  {$IFDEF FPC}
+  TriVerts: Integer;
+  EstCount, MaxBatchVerts: Int64;
+  {$ENDIF}
 begin
   SqrDistanceToCamera := MeshPoolMinDist2;
   SetLODIndex(GetActor(ActorIndex).GetLODIndexMeshPoolByDistance(MeshPoolMinDist2));
@@ -3034,7 +3588,19 @@ begin
   if GotColors and not Assigned(PooledMeshData.PooledColors) then
     PooledMeshData.PooledColors := TVectorList.Create;
 
+  {$IFDEF FPC}
+  TriVerts := PooledMeshData.MeshObjects.TriangleCount * 3;
+  EstCount := Int64(Instances) * Int64(TriVerts);
+  MaxBatchVerts := Int64(cPoolBatchFlushVertices) + Int64(TriVerts);
+  if EstCount > MaxBatchVerts then
+    Count := Integer(MaxBatchVerts)
+  else if EstCount < 0 then
+    Count := 0
+  else
+    Count := Integer(EstCount);
+  {$ELSE}
   Count := Instances * (PooledMeshData.MeshObjects.TriangleCount * 3);
+  {$ENDIF}
   if Count > PooledMeshData.PooledPositions.Count then PooledMeshData.PooledPositions.SetCount(Count);
   if Count > PooledMeshData.PooledNormals.Count then PooledMeshData.PooledNormals.SetCount(Count);
   if Count > PooledMeshData.PooledTexCoords.Count then PooledMeshData.PooledTexCoords.SetCount(Count);
@@ -3068,12 +3634,54 @@ var
   { The immediate-mode version transforms normals and positions into these locals. }
   TransformedNormal, TransformedPosition: TAffineVector;
   NormalMatrix, PositionMatrix, FrameMatrix, A, B: TMatrix;
+  {$IFDEF FPC}
+  CurItem: TXLODActorItem;
+  MorphTarget: TMeshMorphTarget;
+  PPosMat, PNormMat: PMatrix;
+  ScratchPos, ScratchNorm: PAffineVectorArray;
+  VertCount, ScaleF: Integer;
+  vx, vy, vz, nx, ny, nz: Single;
+  m00, m01, m02, m10, m11, m12, m20, m21, m22, m30, m31, m32: Single;
+  n00, n01, n02, n10, n11, n12, n20, n21, n22: Single;
+  {$ENDIF}
 begin
+  {$IFDEF FPC}
+  if PooledMeshData.PooledVertexCount >= cPoolBatchFlushVertices then
+  {$ELSE}
   if PooledMeshData.PooledVertexCount >= 65000 then
+  {$ENDIF}
   begin
     EndPoolRenderDrawArrays(RCI);
     PooledMeshData.PooledVertexCount := 0;
   end;
+  {$IFDEF FPC}
+  CurItem := FCurrentItem;
+  if CurItem = nil then CurItem := GetCurrentLODActorItem;
+  if CurItem <> nil then Meshes := CurItem.MeshData.MeshObjects else Meshes := inherited GetMeshObjects;
+  ScaleF := ScaleFrames;
+  if ScaleF = 1 then
+  begin
+    Frame := CurrentFrame;
+    if FActorType <> aarNone then
+    begin
+      First := StartFrame;
+      Last := EndFrame;
+      if Frame > Last then Frame := Last
+      else if Frame < First then Frame := First;
+    end;
+  end
+  else
+  begin
+    Frame := CurrentFrame div ScaleF;
+    if FActorType <> aarNone then
+    begin
+      First := (StartFrame + (ScaleF - 1)) div ScaleF;
+      Last := (EndFrame - (ScaleF - 1)) div ScaleF;
+      if Frame > Last then Frame := Last
+      else if Frame < First then Frame := First;
+    end;
+  end;
+  {$ELSE}
   Meshes := GetMeshObjects;
   Frame := CurrentFrame div ScaleFrames;
   if FActorType <> aarNone then
@@ -3083,10 +3691,15 @@ begin
     if Frame > Last then Frame := Last
     else if Frame < First then Frame := First;
   end;
+  {$ENDIF}
   if Meshes.MeshMode = 2 then
   begin
     Mesh := TMeshObject(Meshes.List^[0]);
+    {$IFDEF FPC}
+    Group := TFaceGroup(Mesh.FaceGroups.List^[0]);
+    {$ELSE}
     Group := Mesh.FaceGroups.GetFaceGroup(0);
+    {$ENDIF}
     IdxCount := TFGVertexIndexList(Group).VertexIndices.Count;
     Required := IdxCount + PooledMeshData.PooledVertexCount;
     if Required > PooledMeshData.PooledPositions.Count then
@@ -3103,13 +3716,32 @@ begin
       if PooledMeshData.PooledColors.Count < PooledMeshData.PooledPositions.Count then
         PooledMeshData.PooledColors.SetCount(PooledMeshData.PooledPositions.Count);
     end;
+    {$IFDEF FPC}
+    case CurItem.FrameInterpolation of
+    {$ELSE}
     case GetCurrentLODActorItem.FrameInterpolation of
+    {$ENDIF}
       afpSkin:
         if CurrentFrameBlend > -1 then
         begin
+          {$IFDEF FPC}
+          if ScaleF = 1 then
+          begin
+            BlendFirst := StartFrameBlend;
+            BlendLast := EndFrameBlend;
+            BlendFrame := CurrentFrameBlend;
+          end
+          else
+          begin
+            BlendFirst := (StartFrameBlend + (ScaleF - 1)) div ScaleF;
+            BlendLast := (EndFrameBlend - (ScaleF - 1)) div ScaleF;
+            BlendFrame := CurrentFrameBlend div ScaleF;
+          end;
+          {$ELSE}
           BlendFirst := (StartFrameBlend + (ScaleFrames - 1)) div ScaleFrames;
           BlendLast := (EndFrameBlend - (ScaleFrames - 1)) div ScaleFrames;
           BlendFrame := CurrentFrameBlend div ScaleFrames;
+          {$ENDIF}
           if BlendFrame > BlendLast then BlendFrame := BlendLast
           else if BlendFrame < BlendFirst then BlendFrame := BlendFirst;
           if BlendLast <> BlendFirst then
@@ -3121,22 +3753,50 @@ begin
             PooledMeshData.PooledVertexCount, RCI);
         end
         else
+        begin
+          {$IFDEF FPC}
+          if not FastPoolSkinnedFrameToDrawArrays(TSkinnedMeshObject(Mesh), Frame, Matrix,
+            PooledMeshData.PooledPositions.Data, PooledMeshData.PooledNormals.Data, PooledMeshData.PooledTexCoords.Data,
+            PooledMeshData.PooledVertexCount, RCI.IgnoreMaterials) then
+          {$ENDIF}
           TSkinnedMeshObject(Mesh).PoolBuildListFrameToDrawArrays(Frame, Matrix,
             PooledMeshData.PooledPositions.Data, PooledMeshData.PooledNormals.Data, PooledMeshData.PooledTexCoords.Data,
             PooledMeshData.PooledVertexCount, RCI);
+        end;
       afpLSkin:
         begin
+          {$IFDEF FPC}
+          if ScaleF = 1 then Following := NextFrameIndex else Following := NextFrameIndex div ScaleF;
+          {$ELSE}
           Following := NextFrameIndex div ScaleFrames;
+          {$ENDIF}
           if Following > Last then Following := Last
           else if Following < First then Following := First;
           if CurrentFrameBlend > -1 then
           begin
+            {$IFDEF FPC}
+            if ScaleF = 1 then
+            begin
+              BlendFirst := StartFrameBlend;
+              BlendLast := EndFrameBlend;
+              BlendFrame := CurrentFrameBlend;
+              NextBlend := NextFrameBlendIndex;
+            end
+            else
+            begin
+              BlendFirst := (StartFrameBlend + (ScaleF - 1)) div ScaleF;
+              BlendLast := (EndFrameBlend - (ScaleF - 1)) div ScaleF;
+              BlendFrame := CurrentFrameBlend div ScaleF;
+              NextBlend := NextFrameBlendIndex div ScaleF;
+            end;
+            {$ELSE}
             BlendFirst := (StartFrameBlend + (ScaleFrames - 1)) div ScaleFrames;
             BlendLast := (EndFrameBlend - (ScaleFrames - 1)) div ScaleFrames;
             BlendFrame := CurrentFrameBlend div ScaleFrames;
+            NextBlend := NextFrameBlendIndex div ScaleFrames;
+            {$ENDIF}
             if BlendFrame > BlendLast then BlendFrame := BlendLast
             else if BlendFrame < BlendFirst then BlendFrame := BlendFirst;
-            NextBlend := NextFrameBlendIndex div ScaleFrames;
             if NextBlend > BlendLast then NextBlend := BlendLast
             else if NextBlend < BlendFirst then NextBlend := BlendFirst;
             if BlendLast <> BlendFirst then
@@ -3153,19 +3813,368 @@ begin
                 PooledMeshData.PooledVertexCount, RCI);
           end
           else if Frame = Following then
+          begin
+            {$IFDEF FPC}
+            if not FastPoolSkinnedFrameToDrawArrays(TSkinnedMeshObject(Mesh), Frame, Matrix,
+              PooledMeshData.PooledPositions.Data, PooledMeshData.PooledNormals.Data, PooledMeshData.PooledTexCoords.Data,
+              PooledMeshData.PooledVertexCount, RCI.IgnoreMaterials) then
+            {$ENDIF}
             TSkinnedMeshObject(Mesh).PoolBuildListFrameToDrawArrays(Frame, Matrix,
               PooledMeshData.PooledPositions.Data, PooledMeshData.PooledNormals.Data, PooledMeshData.PooledTexCoords.Data,
-              PooledMeshData.PooledVertexCount, RCI)
+              PooledMeshData.PooledVertexCount, RCI);
+          end
           else
+          begin
+            {$IFDEF FPC}
+            if not FastPoolSkinnedLerpFrameToDrawArrays(TSkinnedMeshObject(Mesh), Frame, Following, CurrentFrameDelta, Matrix,
+              PooledMeshData.PooledPositions.Data, PooledMeshData.PooledNormals.Data, PooledMeshData.PooledTexCoords.Data,
+              PooledMeshData.PooledVertexCount, RCI.IgnoreMaterials) then
+            {$ENDIF}
             TSkinnedMeshObject(Mesh).PoolBuildListLerpFrameToDrawArrays(Frame, Following, CurrentFrameDelta, Matrix,
               PooledMeshData.PooledPositions.Data, PooledMeshData.PooledNormals.Data, PooledMeshData.PooledTexCoords.Data,
               PooledMeshData.PooledVertexCount, RCI);
+          end;
         end;
     end;
-    vMeshesTriangleCount := vMeshesTriangleCount + TFaceGroup(Mesh.FaceGroups.List^[0]).TriangleCount;
+    vMeshesTriangleCount := vMeshesTriangleCount + Group.TriangleCount;
   end
   else
   begin
+    {$IFDEF FPC}
+    if FActorType = aarTransform then
+    begin
+      if (CurItem.FrameInterpolation = afpNone) or (AnimationMode = aamNone) then
+      begin
+        if CurrentFrameBlend > -1 then
+        begin
+          if ScaleF = 1 then
+          begin
+            BlendFirst := StartFrameBlend;
+            BlendLast := EndFrameBlend;
+            BlendFrame := CurrentFrameBlend;
+          end
+          else
+          begin
+            BlendFirst := (StartFrameBlend + (ScaleF - 1)) div ScaleF;
+            BlendLast := (EndFrameBlend - (ScaleF - 1)) div ScaleF;
+            BlendFrame := CurrentFrameBlend div ScaleF;
+          end;
+          if BlendFrame > BlendLast then BlendFrame := BlendLast
+          else if BlendFrame < BlendFirst then BlendFrame := BlendFirst;
+          if BlendLast <> BlendFirst then
+            Weight := ClampValue((BlendLast - (BlendFrame + CurrentFrameDelta)) / (BlendLast - BlendFirst), 0, 1)
+          else
+            Weight := 0;
+          FirstMatrix := @FRootFrame.LocalMatrixList^[Frame];
+          SecondMatrix := @FRootFrame.LocalMatrixList^[BlendFrame];
+          MatrixLerp(FirstMatrix^, SecondMatrix^, Weight, FrameMatrix);
+          PositionMatrix := MatrixMultiply(FrameMatrix, Matrix);
+          if (not RCI.IgnoreMaterials) and ((FrameMatrix[0, 3] <> 0) or (FrameMatrix[1, 3] <> 0) or (FrameMatrix[2, 3] <> 0)) then
+          begin
+            NormalMatrix := Matrix;
+            NormalMatrix[3] := WHmgVector;
+            NormalMatrix := MatrixMultiply(FrameMatrix, NormalMatrix);
+            PNormMat := @NormalMatrix;
+          end
+          else
+            PNormMat := @PositionMatrix;
+          PPosMat := @PositionMatrix;
+          vTransformMeshesBlendCount := vTransformMeshesBlendCount + 1;
+        end
+        else
+        begin
+          FirstMatrix := @FRootFrame.LocalMatrixList^[Frame];
+          PositionMatrix := MatrixMultiply(FirstMatrix^, Matrix);
+          if (not RCI.IgnoreMaterials) and ((FirstMatrix^[0, 3] <> 0) or (FirstMatrix^[1, 3] <> 0) or (FirstMatrix^[2, 3] <> 0)) then
+          begin
+            NormalMatrix := Matrix;
+            NormalMatrix[3] := WHmgVector;
+            NormalMatrix := MatrixMultiply(FirstMatrix^, NormalMatrix);
+            PNormMat := @NormalMatrix;
+          end
+          else
+            PNormMat := @PositionMatrix;
+          PPosMat := @PositionMatrix;
+        end;
+      end
+      else
+      begin
+        if ScaleF = 1 then Following := NextFrameIndex else Following := NextFrameIndex div ScaleF;
+        if Following > Last then Following := Last
+        else if Following < First then Following := First;
+        if CurrentFrameBlend > -1 then
+        begin
+          if ScaleF = 1 then
+          begin
+            BlendFirst := StartFrameBlend;
+            BlendLast := EndFrameBlend;
+            BlendFrame := CurrentFrameBlend;
+            NextBlend := NextFrameBlendIndex;
+          end
+          else
+          begin
+            BlendFirst := (StartFrameBlend + (ScaleF - 1)) div ScaleF;
+            BlendLast := (EndFrameBlend - (ScaleF - 1)) div ScaleF;
+            BlendFrame := CurrentFrameBlend div ScaleF;
+            NextBlend := NextFrameBlendIndex div ScaleF;
+          end;
+          if BlendFrame > BlendLast then BlendFrame := BlendLast
+          else if BlendFrame < BlendFirst then BlendFrame := BlendFirst;
+          if NextBlend > BlendLast then NextBlend := BlendLast
+          else if NextBlend < BlendFirst then NextBlend := BlendFirst;
+          if BlendLast <> BlendFirst then
+            Weight := ClampValue((BlendLast - (BlendFrame + CurrentFrameDelta)) / (BlendLast - BlendFirst), 0, 1)
+          else
+            Weight := 0;
+          A := GetTransformationFrameListMatrix(Frame, Following, CurrentFrameDelta);
+          B := GetTransformationFrameListMatrix(BlendFrame, NextBlend, CurrentFrameDelta);
+          MatrixLerp(A, B, Weight, FrameMatrix);
+          PositionMatrix := MatrixMultiply(FrameMatrix, Matrix);
+          if (not RCI.IgnoreMaterials) and ((FrameMatrix[0, 3] <> 0) or (FrameMatrix[1, 3] <> 0) or (FrameMatrix[2, 3] <> 0)) then
+          begin
+            NormalMatrix := Matrix;
+            NormalMatrix[3] := WHmgVector;
+            NormalMatrix := MatrixMultiply(FrameMatrix, NormalMatrix);
+            PNormMat := @NormalMatrix;
+          end
+          else
+            PNormMat := @PositionMatrix;
+          PPosMat := @PositionMatrix;
+          vTransformMeshesLerpBlendCount := vTransformMeshesLerpBlendCount + 1;
+        end
+        else
+        begin
+          FrameMatrix := GetTransformationFrameListMatrix(Frame, Following, CurrentFrameDelta);
+          PositionMatrix := MatrixMultiply(FrameMatrix, Matrix);
+          if (not RCI.IgnoreMaterials) and ((FrameMatrix[0, 3] <> 0) or (FrameMatrix[1, 3] <> 0) or (FrameMatrix[2, 3] <> 0)) then
+          begin
+            NormalMatrix := Matrix;
+            NormalMatrix[3] := WHmgVector;
+            NormalMatrix := MatrixMultiply(FrameMatrix, NormalMatrix);
+            PNormMat := @NormalMatrix;
+          end
+          else
+            PNormMat := @PositionMatrix;
+          PPosMat := @PositionMatrix;
+        end;
+      end;
+    end
+    else
+    begin
+      PPosMat := @Matrix;
+      PNormMat := @Matrix;
+    end;
+    Mesh := TMeshObject(Meshes.List^[0]);
+    Colors := Mesh.Colors.Data;
+    if ((Frame = 0) and (TMorphableMeshObject(Mesh).MorphTargets.Count <= 1)) or
+      (TMorphableMeshObject(Mesh).MorphTargets.Count <= Frame) then
+    begin
+      Positions := Mesh.Vertices.Data;
+      Normals := Mesh.Normals.Data;
+      VertCount := Mesh.Vertices.Count;
+      HasNormals := VertCount = Mesh.Normals.Count;
+    end
+    else
+    begin
+      MorphTarget := TMorphableMeshObject(Mesh).MorphTargets.GetMeshMorphTarget(Frame);
+      Positions := MorphTarget.Vertices.Data;
+      Normals := MorphTarget.Normals.Data;
+      VertCount := MorphTarget.Vertices.Count;
+      HasNormals := VertCount = MorphTarget.Normals.Count;
+    end;
+    Group := TFaceGroup(Mesh.FaceGroups.List^[0]);
+    UV := TFGIndexTexCoordList(Group).TexCoords.Data;
+    Indices := TFGVertexIndexList(Group).VertexIndices.Data;
+    IdxCount := TFGVertexIndexList(Group).VertexIndices.Count;
+    Required := IdxCount + PooledMeshData.PooledVertexCount;
+    if Required > PooledMeshData.PooledPositions.Count then
+    begin
+      NewCapacity := Required + IdxCount * 100;
+      PooledMeshData.PooledPositions.SetCount(NewCapacity);
+      PooledMeshData.PooledNormals.SetCount(NewCapacity);
+      PooledMeshData.PooledTexCoords.SetCount(NewCapacity);
+    end;
+    if GotColors then
+    begin
+      if not Assigned(PooledMeshData.PooledColors) then
+        PooledMeshData.PooledColors := TVectorList.Create;
+      if PooledMeshData.PooledColors.Count < PooledMeshData.PooledPositions.Count then
+        PooledMeshData.PooledColors.SetCount(PooledMeshData.PooledPositions.Count);
+    end;
+    DstPos := PooledMeshData.PooledPositions.Data;
+    DstNorm := PooledMeshData.PooledNormals.Data;
+    DstUV := PooledMeshData.PooledTexCoords.Data;
+    if GotColors and Assigned(PooledMeshData.PooledColors) and (Colors <> nil) then
+      DstCol := PooledMeshData.PooledColors.Data
+    else
+      DstCol := nil;
+    OutIdx := PooledMeshData.PooledVertexCount;
+    if IdxCount > 0 then
+    begin
+      if UV <> nil then
+        System.Move(UV^[0], DstUV^[OutIdx], IdxCount * SizeOf(TAffineVector));
+      m00 := PPosMat^[0, 0]; m01 := PPosMat^[0, 1]; m02 := PPosMat^[0, 2];
+      m10 := PPosMat^[1, 0]; m11 := PPosMat^[1, 1]; m12 := PPosMat^[1, 2];
+      m20 := PPosMat^[2, 0]; m21 := PPosMat^[2, 1]; m22 := PPosMat^[2, 2];
+      m30 := PPosMat^[3, 0]; m31 := PPosMat^[3, 1]; m32 := PPosMat^[3, 2];
+      if not RCI.IgnoreMaterials then
+      begin
+        if HasNormals then
+        begin
+          n00 := PNormMat^[0, 0]; n01 := PNormMat^[0, 1]; n02 := PNormMat^[0, 2];
+          n10 := PNormMat^[1, 0]; n11 := PNormMat^[1, 1]; n12 := PNormMat^[1, 2];
+          n20 := PNormMat^[2, 0]; n21 := PNormMat^[2, 1]; n22 := PNormMat^[2, 2];
+          if (VertCount > 0) and (VertCount * 3 < IdxCount * 2) then
+          begin
+            if Length(gPoolScratchPos) < VertCount then SetLength(gPoolScratchPos, VertCount);
+            if Length(gPoolScratchNorm) < VertCount then SetLength(gPoolScratchNorm, VertCount);
+            ScratchPos := @gPoolScratchPos[0];
+            ScratchNorm := @gPoolScratchNorm[0];
+            for I := 0 to VertCount - 1 do
+            begin
+              vx := Positions^[I][0]; vy := Positions^[I][1]; vz := Positions^[I][2];
+              ScratchPos^[I][0] := vx * m00 + vy * m10 + vz * m20 + m30;
+              ScratchPos^[I][1] := vx * m01 + vy * m11 + vz * m21 + m31;
+              ScratchPos^[I][2] := vx * m02 + vy * m12 + vz * m22 + m32;
+              nx := Normals^[I][0]; ny := Normals^[I][1]; nz := Normals^[I][2];
+              ScratchNorm^[I][0] := nx * n00 + ny * n10 + nz * n20;
+              ScratchNorm^[I][1] := nx * n01 + ny * n11 + nz * n21;
+              ScratchNorm^[I][2] := nx * n02 + ny * n12 + nz * n22;
+            end;
+            if DstCol <> nil then
+              for I := 0 to IdxCount - 1 do
+              begin
+                Vertex := Indices^[I];
+                DstPos^[OutIdx] := ScratchPos^[Vertex];
+                DstNorm^[OutIdx] := ScratchNorm^[Vertex];
+                DstCol^[OutIdx] := Colors^[Vertex];
+                Inc(OutIdx);
+              end
+            else
+              for I := 0 to IdxCount - 1 do
+              begin
+                Vertex := Indices^[I];
+                DstPos^[OutIdx] := ScratchPos^[Vertex];
+                DstNorm^[OutIdx] := ScratchNorm^[Vertex];
+                Inc(OutIdx);
+              end;
+          end
+          else
+          begin
+            if DstCol <> nil then
+              for I := 0 to IdxCount - 1 do
+              begin
+                Vertex := Indices^[I];
+                vx := Positions^[Vertex][0]; vy := Positions^[Vertex][1]; vz := Positions^[Vertex][2];
+                DstPos^[OutIdx][0] := vx * m00 + vy * m10 + vz * m20 + m30;
+                DstPos^[OutIdx][1] := vx * m01 + vy * m11 + vz * m21 + m31;
+                DstPos^[OutIdx][2] := vx * m02 + vy * m12 + vz * m22 + m32;
+                nx := Normals^[Vertex][0]; ny := Normals^[Vertex][1]; nz := Normals^[Vertex][2];
+                DstNorm^[OutIdx][0] := nx * n00 + ny * n10 + nz * n20;
+                DstNorm^[OutIdx][1] := nx * n01 + ny * n11 + nz * n21;
+                DstNorm^[OutIdx][2] := nx * n02 + ny * n12 + nz * n22;
+                DstCol^[OutIdx] := Colors^[Vertex];
+                Inc(OutIdx);
+              end
+            else
+              for I := 0 to IdxCount - 1 do
+              begin
+                Vertex := Indices^[I];
+                vx := Positions^[Vertex][0]; vy := Positions^[Vertex][1]; vz := Positions^[Vertex][2];
+                DstPos^[OutIdx][0] := vx * m00 + vy * m10 + vz * m20 + m30;
+                DstPos^[OutIdx][1] := vx * m01 + vy * m11 + vz * m21 + m31;
+                DstPos^[OutIdx][2] := vx * m02 + vy * m12 + vz * m22 + m32;
+                nx := Normals^[Vertex][0]; ny := Normals^[Vertex][1]; nz := Normals^[Vertex][2];
+                DstNorm^[OutIdx][0] := nx * n00 + ny * n10 + nz * n20;
+                DstNorm^[OutIdx][1] := nx * n01 + ny * n11 + nz * n21;
+                DstNorm^[OutIdx][2] := nx * n02 + ny * n12 + nz * n22;
+                Inc(OutIdx);
+              end;
+          end;
+        end
+        else
+        begin
+          if (VertCount > 0) and (VertCount * 3 < IdxCount * 2) then
+          begin
+            if Length(gPoolScratchPos) < VertCount then SetLength(gPoolScratchPos, VertCount);
+            ScratchPos := @gPoolScratchPos[0];
+            for I := 0 to VertCount - 1 do
+            begin
+              vx := Positions^[I][0]; vy := Positions^[I][1]; vz := Positions^[I][2];
+              ScratchPos^[I][0] := vx * m00 + vy * m10 + vz * m20 + m30;
+              ScratchPos^[I][1] := vx * m01 + vy * m11 + vz * m21 + m31;
+              ScratchPos^[I][2] := vx * m02 + vy * m12 + vz * m22 + m32;
+            end;
+            if DstCol <> nil then
+              for I := 0 to IdxCount - 1 do
+              begin
+                Vertex := Indices^[I];
+                DstPos^[OutIdx] := ScratchPos^[Vertex];
+                DstCol^[OutIdx] := Colors^[Vertex];
+                Inc(OutIdx);
+              end
+            else
+              for I := 0 to IdxCount - 1 do
+              begin
+                DstPos^[OutIdx] := ScratchPos^[Indices^[I]];
+                Inc(OutIdx);
+              end;
+          end
+          else if DstCol <> nil then
+            for I := 0 to IdxCount - 1 do
+            begin
+              Vertex := Indices^[I];
+              vx := Positions^[Vertex][0]; vy := Positions^[Vertex][1]; vz := Positions^[Vertex][2];
+              DstPos^[OutIdx][0] := vx * m00 + vy * m10 + vz * m20 + m30;
+              DstPos^[OutIdx][1] := vx * m01 + vy * m11 + vz * m21 + m31;
+              DstPos^[OutIdx][2] := vx * m02 + vy * m12 + vz * m22 + m32;
+              DstCol^[OutIdx] := Colors^[Vertex];
+              Inc(OutIdx);
+            end
+          else
+            for I := 0 to IdxCount - 1 do
+            begin
+              Vertex := Indices^[I];
+              vx := Positions^[Vertex][0]; vy := Positions^[Vertex][1]; vz := Positions^[Vertex][2];
+              DstPos^[OutIdx][0] := vx * m00 + vy * m10 + vz * m20 + m30;
+              DstPos^[OutIdx][1] := vx * m01 + vy * m11 + vz * m21 + m31;
+              DstPos^[OutIdx][2] := vx * m02 + vy * m12 + vz * m22 + m32;
+              Inc(OutIdx);
+            end;
+        end;
+      end
+      else
+      begin
+        if (VertCount > 0) and (VertCount * 3 < IdxCount * 2) then
+        begin
+          if Length(gPoolScratchPos) < VertCount then SetLength(gPoolScratchPos, VertCount);
+          ScratchPos := @gPoolScratchPos[0];
+          for I := 0 to VertCount - 1 do
+          begin
+            vx := Positions^[I][0]; vy := Positions^[I][1]; vz := Positions^[I][2];
+            ScratchPos^[I][0] := vx * m00 + vy * m10 + vz * m20 + m30;
+            ScratchPos^[I][1] := vx * m01 + vy * m11 + vz * m21 + m31;
+            ScratchPos^[I][2] := vx * m02 + vy * m12 + vz * m22 + m32;
+          end;
+          for I := 0 to IdxCount - 1 do
+          begin
+            DstPos^[OutIdx] := ScratchPos^[Indices^[I]];
+            Inc(OutIdx);
+          end;
+        end
+        else
+          for I := 0 to IdxCount - 1 do
+          begin
+            Vertex := Indices^[I];
+            vx := Positions^[Vertex][0]; vy := Positions^[Vertex][1]; vz := Positions^[Vertex][2];
+            DstPos^[OutIdx][0] := vx * m00 + vy * m10 + vz * m20 + m30;
+            DstPos^[OutIdx][1] := vx * m01 + vy * m11 + vz * m21 + m31;
+            DstPos^[OutIdx][2] := vx * m02 + vy * m12 + vz * m22 + m32;
+            Inc(OutIdx);
+          end;
+      end;
+    end;
+    {$ELSE}
     NormalMatrix := Matrix;
     NormalMatrix[3] := WHmgVector;
     if FActorType = aarTransform then
@@ -3327,6 +4336,7 @@ begin
         Inc(OutIdx);
       end;
     end;
+    {$ENDIF}
     PooledMeshData.PooledVertexCount := OutIdx;
     vMeshesTriangleCount := vMeshesTriangleCount + Group.TriangleCount;
   end;
@@ -3339,7 +4349,14 @@ var
   UseColors, UseCVA: Boolean;
 begin
   if (PooledMeshData = nil) or (PooledMeshData.PooledVertexCount <= 0) then Exit;
+  {$IFDEF FPC}
+  { Single-pass glDrawArrays gains nothing from legacy EXT_compiled_vertex_array
+    and avoiding glLockArraysEXT eliminates synchronous driver copy overhead
+    and the 65535-vertex lock ceiling. }
+  UseCVA := False;
+  {$ELSE}
   UseCVA := GL_EXT_compiled_vertex_array and Assigned(glLockArraysEXT) and Assigned(glUnlockArraysEXT);
+  {$ENDIF}
   if not RCI.IgnoreMaterials then
   begin
     UseColors := Assigned(PooledMeshData.PooledColors) and (PooledMeshData.PooledColors.Data <> nil) and
@@ -3486,11 +4503,27 @@ end;
 { @routine $5674DC TXLODActor_ResetCurrentLODActorItem }
 procedure TXLODActor.ResetCurrentLODActorItem;
 begin
+  {$IFDEF FPC}
+  if (FCurrentItem <> nil) and (FCurrentItem.Index = FLODIndex) and
+     (FCurrentItem.Owner <> nil) and (FCurrentItem.Owner.Owner = Self) and
+     (FCurrentItem.Owner.Index = FActorIndex) then
+    ScaleFrames := FCurrentItem.ScaleFrames
+  else
+    FCurrentItem := nil;
+  {$ELSE}
   FCurrentItem := nil;
+  {$ENDIF}
 end;
 { @end $5674DC }
 
 // @unit-initialization $567530
 // @unit-finalization $5674E8
 initialization
+{$IFDEF FPC}
+finalization
+  InvalidatePoolSkinCache;
+  gPoolScratchPos := nil;
+  gPoolScratchNorm := nil;
+  gPoolBoneMatPtrs := nil;
+{$ENDIF}
 end.

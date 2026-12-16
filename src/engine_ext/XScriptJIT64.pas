@@ -117,6 +117,7 @@ type
     Module: TXScriptModule;
     FuncCount: Integer;
     Analyzed: Boolean;
+    HasOuterStrWrite: Boolean;
     CEntries: array of Pointer;     { Win64 C-ABI entry: function(Ctx): Int64 }
     FastEntries: array of Pointer;  { Internal JIT-to-JIT fast entry }
     CodeSizes: array of Integer;
@@ -124,6 +125,7 @@ type
     NeedsFrameRecord: array of Boolean;
     UsesScratchFrame: array of Boolean;
     CompileAttempted: array of Boolean;
+    HostFastKind: array of Byte;    { Precomputed direct typed float/mixed host dispatch kind }
   end;
   PJITModuleCache = ^TJITModuleCache;
   {$ENDIF}
@@ -368,7 +370,7 @@ type
 
   TJITEntryFunc = function(Ctx: PJITContext): Int64; stdcall;
 
-  { Direct zero-FFI typed stdcall function pointers for 0..4 scalar/ptr host callbacks }
+  { Direct zero-FFI typed stdcall function pointers for scalar/ptr & float/mixed host callbacks }
   TJITHostScalarWord = Int64;
   TJITHostFastProc0 = procedure; stdcall;
   TJITHostFastProc1 = procedure(A0: TJITHostScalarWord); stdcall;
@@ -380,6 +382,23 @@ type
   TJITHostFastFunc2 = function(A0, A1: TJITHostScalarWord): TJITHostScalarWord; stdcall;
   TJITHostFastFunc3 = function(A0, A1, A2: TJITHostScalarWord): TJITHostScalarWord; stdcall;
   TJITHostFastFunc4 = function(A0, A1, A2, A3: TJITHostScalarWord): TJITHostScalarWord; stdcall;
+
+  { Direct zero-FFI typed stdcall pointers for hot float/mixed Win64 ABI signatures }
+  TJITHostFastFuncF0 = function: Single; stdcall;
+  TJITHostFastFuncF_F1 = function(A0: Single): Single; stdcall;
+  TJITHostFastFuncF_F2 = function(A0, A1: Single): Single; stdcall;
+  TJITHostFastFuncF_F6 = function(A0, A1, A2, A3, A4, A5: Single): Single; stdcall;
+  TJITHostFastFuncF_I1 = function(A0: TJITHostScalarWord): Single; stdcall;
+  TJITHostFastFuncF_I2 = function(A0, A1: TJITHostScalarWord): Single; stdcall;
+  TJITHostFastFuncI_F1 = function(A0: Single): TJITHostScalarWord; stdcall;
+  TJITHostFastFuncI_F2I1 = function(A0, A1: Single; A2: TJITHostScalarWord): TJITHostScalarWord; stdcall;
+  TJITHostFastFuncI_F2I2 = function(A0, A1: Single; A2, A3: TJITHostScalarWord): TJITHostScalarWord; stdcall;
+  TJITHostFastProc_I2F1 = procedure(A0, A1: TJITHostScalarWord; A2: Single); stdcall;
+  TJITHostFastProc_I1F3 = procedure(A0: TJITHostScalarWord; A1, A2, A3: Single); stdcall;
+  TJITHostFastProc_F2I1F1I1 = procedure(A0, A1: Single; A2: TJITHostScalarWord; A3: Single; A4: TJITHostScalarWord); stdcall;
+  TJITHostFastProc_I3F4 = procedure(A0, A1, A2: TJITHostScalarWord; A3, A4, A5, A6: Single); stdcall;
+  TJITHostFastProc_I3VarF4 = procedure(A0, A1, A2: TJITHostScalarWord; A3, A4, A5, A6: Pointer); stdcall;
+  TJITHostFastProc_VarF3 = procedure(A0, A1, A2: Pointer); stdcall;
 
   { Context struct field offsets computed dynamically once }
   TJITCtxOffsets = record
@@ -1927,17 +1946,120 @@ begin
   Result := 0;
 end;
 
+const
+  hfkNone          = Byte(0);
+  hfkRetF_0        = Byte(1);  { () -> Single: RandomExt, Random }
+  hfkRetF_F1       = Byte(2);  { (Single) -> Single: Exp, Sin, Cos, Ln, Tan }
+  hfkRetF_I2       = Byte(3);  { (Int, Int) -> Single: GetHeightData }
+  hfkVoid_I2F1     = Byte(4);  { (Int, Int, Single) -> Void: SetHeightData }
+  hfkRetI_F2I1     = Byte(5);  { (Single, Single, Int/Bool) -> Int: GetMapCollisionTag }
+  hfkRetI_F2I2     = Byte(6);  { (Single, Single, Int, Bool) -> Int: GetMapCollisionTagInRadius }
+  hfkVoid_F2I1F1I1 = Byte(7);  { (Single, Single, Int, Single, Bool) -> Void: MapDrawCollision }
+  hfkVoid_I3F4     = Byte(8);  { (Int, Int, Int, 4xSingle) -> Void: SetBitmapPixel }
+  hfkVoid_I3VarF4  = Byte(9);  { (Int, Int, Int, 4xVarSingle) -> Void: GetBitmapPixel }
+  hfkVoid_VarF3    = Byte(10); { (3xVarSingle) -> Void: VectorNormalize }
+  hfkRetF_F2       = Byte(11); { (Single, Single) -> Single: Pow }
+  hfkRetF_F6       = Byte(12); { (6xSingle) -> Single: VectorAngle, VectorDot }
+  hfkRetI_F1       = Byte(13); { (Single) -> Int/Bool }
+  hfkRetF_I1       = Byte(14); { (Int) -> Single: GetGameObjectScaleXByHandle }
+  hfkVoid_I1F3     = Byte(15); { (Int, 3xSingle) -> Void: SetGameObjectScale/Pos }
+
+function IsFastIntScalarParam(K: TXScriptHostParamKind): Boolean; inline;
+begin
+  Result := K in [hpkInt32, hpkUInt32, hpkInt64, hpkBoolean, hpkPointer];
+end;
+
+function IsFastIntReturnKind(RK: TFFIReturnKind; RetAsHandle: Boolean): Boolean; inline;
+begin
+  Result := (RK in [frkInt8, frkUInt8, frkInt16, frkUInt16, frkInt32, frkUInt32, frkInt64, frkBoolean]) or
+    ((RK = frkPtrInt) and (not RetAsHandle));
+end;
+
+function ClassifyHostFastKind(const D: TXScriptHostFuncDesc): Byte;
+begin
+  Result := hfkNone;
+  if (D.FastScalarCall <> 0) or D.HasStrParams or (D.ReturnKind = frkAnsiString) then
+    Exit;
+  if D.ReturnKind = frkSingle then
+  begin
+    if D.HasVarParams then Exit;
+    case D.ParamCount of
+      0: Result := hfkRetF_0;
+      1:
+        if D.Params[0] = hpkSingle then Result := hfkRetF_F1
+        else if IsFastIntScalarParam(D.Params[0]) then Result := hfkRetF_I1;
+      2:
+        if (D.Params[0] = hpkSingle) and (D.Params[1] = hpkSingle) then
+          Result := hfkRetF_F2
+        else if IsFastIntScalarParam(D.Params[0]) and IsFastIntScalarParam(D.Params[1]) then
+          Result := hfkRetF_I2;
+      6:
+        if (D.Params[0] = hpkSingle) and (D.Params[1] = hpkSingle) and (D.Params[2] = hpkSingle) and
+           (D.Params[3] = hpkSingle) and (D.Params[4] = hpkSingle) and (D.Params[5] = hpkSingle) then
+          Result := hfkRetF_F6;
+    end;
+    Exit;
+  end;
+  if D.ReturnKind = frkVoid then
+  begin
+    case D.ParamCount of
+      3:
+        if (not D.HasVarParams) and IsFastIntScalarParam(D.Params[0]) and
+           IsFastIntScalarParam(D.Params[1]) and (D.Params[2] = hpkSingle) then
+          Result := hfkVoid_I2F1
+        else if (D.Params[0] = hpkVarSingle) and (D.Params[1] = hpkVarSingle) and (D.Params[2] = hpkVarSingle) then
+          Result := hfkVoid_VarF3;
+      4:
+        if (not D.HasVarParams) and IsFastIntScalarParam(D.Params[0]) and
+           (D.Params[1] = hpkSingle) and (D.Params[2] = hpkSingle) and (D.Params[3] = hpkSingle) then
+          Result := hfkVoid_I1F3;
+      5:
+        if (not D.HasVarParams) and (D.Params[0] = hpkSingle) and (D.Params[1] = hpkSingle) and
+           IsFastIntScalarParam(D.Params[2]) and (D.Params[3] = hpkSingle) and IsFastIntScalarParam(D.Params[4]) then
+          Result := hfkVoid_F2I1F1I1;
+      7:
+        if IsFastIntScalarParam(D.Params[0]) and IsFastIntScalarParam(D.Params[1]) and IsFastIntScalarParam(D.Params[2]) then
+        begin
+          if (not D.HasVarParams) and (D.Params[3] = hpkSingle) and (D.Params[4] = hpkSingle) and
+             (D.Params[5] = hpkSingle) and (D.Params[6] = hpkSingle) then
+            Result := hfkVoid_I3F4
+          else if (D.Params[3] = hpkVarSingle) and (D.Params[4] = hpkVarSingle) and
+                  (D.Params[5] = hpkVarSingle) and (D.Params[6] = hpkVarSingle) then
+            Result := hfkVoid_I3VarF4;
+        end;
+    end;
+    Exit;
+  end;
+  if (not D.HasVarParams) and IsFastIntReturnKind(D.ReturnKind, D.ReturnAsHandle) then
+  begin
+    case D.ParamCount of
+      1:
+        if D.Params[0] = hpkSingle then
+          Result := hfkRetI_F1;
+      3:
+        if (D.Params[0] = hpkSingle) and (D.Params[1] = hpkSingle) and IsFastIntScalarParam(D.Params[2]) then
+          Result := hfkRetI_F2I1;
+      4:
+        if (D.Params[0] = hpkSingle) and (D.Params[1] = hpkSingle) and
+           IsFastIntScalarParam(D.Params[2]) and IsFastIntScalarParam(D.Params[3]) then
+          Result := hfkRetI_F2I2;
+    end;
+  end;
+end;
+
 { Hot-path host call helper: ZERO managed locals! Dispatches 0..4 scalar/ptr
-  callbacks directly via typed stdcall pointers (FastScalarCall = 18M calls/sec). }
+  and hot float/mixed Win64 ABI callbacks directly via typed stdcall pointers
+  (bypasses InvokeWin64HostCallbackRaw FFI trampoline completely). }
 function JITHelper_CallHost(Ctx: PJITContext; PC, HostIdx: Int32): Int32; stdcall;
 var
   V: TXScriptVMMirror;
   M: TXScriptModuleMirror;
   HostDescPtr: PXScriptHostFuncDesc;
-  SP, ParamCount, BaseArgSP: Int32;
-  Addr: Pointer;
-  BMask: Byte;
+  SP, ParamCount, BaseArgSP, ModIdx: Int32;
+  Addr, P0, P1, P2, P3: Pointer;
+  BMask, FKind: Byte;
   A0, A1, A2, A3, RawRet: TJITHostScalarWord;
+  F0, F1, F2, F3, F4, F5, RetF: Single;
 begin
   Inc(Ctx^.JIT.FStats.HelperCalls);
   V := TXScriptVMMirror(Pointer(Ctx^.VM));
@@ -2106,6 +2228,222 @@ begin
     else
       V.FStack[BaseArgSP] := Int64(RawRet);
     end;
+    HelperSetSP(Ctx, BaseArgSP + 1);
+    Result := 0;
+    Exit;
+  end;
+
+  { Fast zero-FFI typed dispatch for hot float/mixed/varSingle host signatures }
+  FKind := hfkNone;
+  ModIdx := Ctx^.ActiveModIdx;
+  if (LongWord(ModIdx) < LongWord(Ctx^.JIT.FModuleCount)) and
+     (LongWord(HostIdx) < LongWord(Length(Ctx^.JIT.FModules[ModIdx].HostFastKind))) then
+    FKind := Ctx^.JIT.FModules[ModIdx].HostFastKind[HostIdx];
+
+  if FKind <> hfkNone then
+  begin
+    Addr := HostDescPtr^.Address;
+    BMask := HostDescPtr^.BoolArgMask;
+    RawRet := 0;
+    RetF := 0;
+    P0 := nil; P1 := nil; P2 := nil; P3 := nil;
+    try
+      case FKind of
+        hfkRetF_0:
+          RetF := TJITHostFastFuncF0(Addr)();
+        hfkRetF_F1:
+          begin
+            F0 := PSingleJIT(@V.FStack[BaseArgSP])^;
+            RetF := TJITHostFastFuncF_F1(Addr)(F0);
+          end;
+        hfkRetF_I2:
+          begin
+            A0 := V.FStack[BaseArgSP];
+            A1 := V.FStack[BaseArgSP + 1];
+            if BMask <> 0 then
+            begin
+              if (BMask and 1) <> 0 then A0 := Ord(A0 <> 0);
+              if (BMask and 2) <> 0 then A1 := Ord(A1 <> 0);
+            end;
+            RetF := TJITHostFastFuncF_I2(Addr)(A0, A1);
+          end;
+        hfkVoid_I2F1:
+          begin
+            A0 := V.FStack[BaseArgSP];
+            A1 := V.FStack[BaseArgSP + 1];
+            if BMask <> 0 then
+            begin
+              if (BMask and 1) <> 0 then A0 := Ord(A0 <> 0);
+              if (BMask and 2) <> 0 then A1 := Ord(A1 <> 0);
+            end;
+            F0 := PSingleJIT(@V.FStack[BaseArgSP + 2])^;
+            TJITHostFastProc_I2F1(Addr)(A0, A1, F0);
+          end;
+        hfkRetI_F2I1:
+          begin
+            F0 := PSingleJIT(@V.FStack[BaseArgSP])^;
+            F1 := PSingleJIT(@V.FStack[BaseArgSP + 1])^;
+            A2 := V.FStack[BaseArgSP + 2];
+            if (BMask and 4) <> 0 then A2 := Ord(A2 <> 0);
+            RawRet := TJITHostFastFuncI_F2I1(Addr)(F0, F1, A2);
+          end;
+        hfkRetI_F2I2:
+          begin
+            F0 := PSingleJIT(@V.FStack[BaseArgSP])^;
+            F1 := PSingleJIT(@V.FStack[BaseArgSP + 1])^;
+            A2 := V.FStack[BaseArgSP + 2];
+            A3 := V.FStack[BaseArgSP + 3];
+            if BMask <> 0 then
+            begin
+              if (BMask and 4) <> 0 then A2 := Ord(A2 <> 0);
+              if (BMask and 8) <> 0 then A3 := Ord(A3 <> 0);
+            end;
+            RawRet := TJITHostFastFuncI_F2I2(Addr)(F0, F1, A2, A3);
+          end;
+        hfkVoid_F2I1F1I1:
+          begin
+            F0 := PSingleJIT(@V.FStack[BaseArgSP])^;
+            F1 := PSingleJIT(@V.FStack[BaseArgSP + 1])^;
+            A2 := V.FStack[BaseArgSP + 2];
+            F2 := PSingleJIT(@V.FStack[BaseArgSP + 3])^;
+            A3 := V.FStack[BaseArgSP + 4];
+            if BMask <> 0 then
+            begin
+              if (BMask and 4) <> 0 then A2 := Ord(A2 <> 0);
+              if (BMask and 16) <> 0 then A3 := Ord(A3 <> 0);
+            end;
+            TJITHostFastProc_F2I1F1I1(Addr)(F0, F1, A2, F2, A3);
+          end;
+        hfkVoid_I3F4:
+          begin
+            A0 := V.FStack[BaseArgSP];
+            A1 := V.FStack[BaseArgSP + 1];
+            A2 := V.FStack[BaseArgSP + 2];
+            if BMask <> 0 then
+            begin
+              if (BMask and 1) <> 0 then A0 := Ord(A0 <> 0);
+              if (BMask and 2) <> 0 then A1 := Ord(A1 <> 0);
+              if (BMask and 4) <> 0 then A2 := Ord(A2 <> 0);
+            end;
+            F0 := PSingleJIT(@V.FStack[BaseArgSP + 3])^;
+            F1 := PSingleJIT(@V.FStack[BaseArgSP + 4])^;
+            F2 := PSingleJIT(@V.FStack[BaseArgSP + 5])^;
+            F3 := PSingleJIT(@V.FStack[BaseArgSP + 6])^;
+            TJITHostFastProc_I3F4(Addr)(A0, A1, A2, F0, F1, F2, F3);
+          end;
+        hfkVoid_I3VarF4:
+          begin
+            A0 := V.FStack[BaseArgSP];
+            A1 := V.FStack[BaseArgSP + 1];
+            A2 := V.FStack[BaseArgSP + 2];
+            if BMask <> 0 then
+            begin
+              if (BMask and 1) <> 0 then A0 := Ord(A0 <> 0);
+              if (BMask and 2) <> 0 then A1 := Ord(A1 <> 0);
+              if (BMask and 4) <> 0 then A2 := Ord(A2 <> 0);
+            end;
+            P0 := Pointer(PtrUInt(V.FStack[BaseArgSP + 3]));
+            P1 := Pointer(PtrUInt(V.FStack[BaseArgSP + 4]));
+            P2 := Pointer(PtrUInt(V.FStack[BaseArgSP + 5]));
+            P3 := Pointer(PtrUInt(V.FStack[BaseArgSP + 6]));
+            TJITHostFastProc_I3VarF4(Addr)(A0, A1, A2, P0, P1, P2, P3);
+          end;
+        hfkVoid_VarF3:
+          begin
+            P0 := Pointer(PtrUInt(V.FStack[BaseArgSP]));
+            P1 := Pointer(PtrUInt(V.FStack[BaseArgSP + 1]));
+            P2 := Pointer(PtrUInt(V.FStack[BaseArgSP + 2]));
+            TJITHostFastProc_VarF3(Addr)(P0, P1, P2);
+          end;
+        hfkRetF_F2:
+          begin
+            F0 := PSingleJIT(@V.FStack[BaseArgSP])^;
+            F1 := PSingleJIT(@V.FStack[BaseArgSP + 1])^;
+            RetF := TJITHostFastFuncF_F2(Addr)(F0, F1);
+          end;
+        hfkRetF_F6:
+          begin
+            F0 := PSingleJIT(@V.FStack[BaseArgSP])^;
+            F1 := PSingleJIT(@V.FStack[BaseArgSP + 1])^;
+            F2 := PSingleJIT(@V.FStack[BaseArgSP + 2])^;
+            F3 := PSingleJIT(@V.FStack[BaseArgSP + 3])^;
+            F4 := PSingleJIT(@V.FStack[BaseArgSP + 4])^;
+            F5 := PSingleJIT(@V.FStack[BaseArgSP + 5])^;
+            RetF := TJITHostFastFuncF_F6(Addr)(F0, F1, F2, F3, F4, F5);
+          end;
+        hfkRetI_F1:
+          begin
+            F0 := PSingleJIT(@V.FStack[BaseArgSP])^;
+            RawRet := TJITHostFastFuncI_F1(Addr)(F0);
+          end;
+        hfkRetF_I1:
+          begin
+            A0 := V.FStack[BaseArgSP];
+            if (BMask and 1) <> 0 then A0 := Ord(A0 <> 0);
+            RetF := TJITHostFastFuncF_I1(Addr)(A0);
+          end;
+        hfkVoid_I1F3:
+          begin
+            A0 := V.FStack[BaseArgSP];
+            if (BMask and 1) <> 0 then A0 := Ord(A0 <> 0);
+            F0 := PSingleJIT(@V.FStack[BaseArgSP + 1])^;
+            F1 := PSingleJIT(@V.FStack[BaseArgSP + 2])^;
+            F2 := PSingleJIT(@V.FStack[BaseArgSP + 3])^;
+            TJITHostFastProc_I1F3(Addr)(A0, F0, F1, F2);
+          end;
+      end;
+    except
+      on E: Exception do
+      begin
+        Result := HelperSetHostExcept(Ctx, PC, HostDescPtr, E);
+        Exit;
+      end;
+    end;
+
+    Inc(Ctx^.HostCalls);
+    if FKind = hfkVoid_I3VarF4 then
+    begin
+      HelperNormalizeVarSlot(Ctx, hpkVarSingle, P0);
+      HelperNormalizeVarSlot(Ctx, hpkVarSingle, P1);
+      HelperNormalizeVarSlot(Ctx, hpkVarSingle, P2);
+      HelperNormalizeVarSlot(Ctx, hpkVarSingle, P3);
+      Result := 0;
+      Exit;
+    end;
+    if FKind = hfkVoid_VarF3 then
+    begin
+      HelperNormalizeVarSlot(Ctx, hpkVarSingle, P0);
+      HelperNormalizeVarSlot(Ctx, hpkVarSingle, P1);
+      HelperNormalizeVarSlot(Ctx, hpkVarSingle, P2);
+      Result := 0;
+      Exit;
+    end;
+    if HostDescPtr^.ReturnKind = frkVoid then
+    begin
+      Result := 0;
+      Exit;
+    end;
+    if BaseArgSP >= V.FConfig.MaxOperandStack then
+    begin
+      Result := HelperSetErr(Ctx, vmErrStackOverflow, PC, 'opCallHost: stack overflow on return');
+      Exit;
+    end;
+    if HostDescPtr^.ReturnKind = frkSingle then
+      V.FStack[BaseArgSP] := Int64(PUInt32JIT(@RetF)^)
+    else
+      case HostDescPtr^.ReturnKind of
+        frkInt32:   V.FStack[BaseArgSP] := Int64(Int32(LongWord(RawRet and $FFFFFFFF)));
+        frkUInt32:  V.FStack[BaseArgSP] := Int64(LongWord(RawRet and $FFFFFFFF));
+        frkBoolean: V.FStack[BaseArgSP] := Ord(Byte(RawRet and $FF) <> 0);
+        frkPtrInt:  V.FStack[BaseArgSP] := Int64(PtrUInt(RawRet));
+        frkInt8:    V.FStack[BaseArgSP] := Int64(ShortInt(Byte(RawRet and $FF)));
+        frkUInt8:   V.FStack[BaseArgSP] := Int64(Byte(RawRet and $FF));
+        frkInt16:   V.FStack[BaseArgSP] := Int64(SmallInt(Word(RawRet and $FFFF)));
+        frkUInt16:  V.FStack[BaseArgSP] := Int64(Word(RawRet and $FFFF));
+        frkInt64:   V.FStack[BaseArgSP] := Int64(RawRet);
+      else
+        V.FStack[BaseArgSP] := Int64(RawRet);
+      end;
     HelperSetSP(Ctx, BaseArgSP + 1);
     Result := 0;
     Exit;
@@ -3172,6 +3510,34 @@ begin
   EmitModRM_RR(E, 0, Reg);
 end;
 
+procedure X64_DecR32(var E: TX64Emitter; Reg: Integer); inline;
+begin
+  EmitREX(E, False, 0, 0, Reg);
+  EmitB(E, $FF);
+  EmitModRM_RR(E, 1, Reg);
+end;
+
+procedure X64_CmpRR32(var E: TX64Emitter; A, B: Integer); inline;
+begin
+  EmitREX(E, False, B, 0, A);
+  EmitB(E, $39);
+  EmitModRM_RR(E, B, A);
+end;
+
+procedure X64_CMovCC_RR32(var E: TX64Emitter; CC: Byte; Dst, Src: Integer); inline;
+begin
+  EmitREX(E, False, Dst, 0, Src);
+  EmitB(E, $0F);
+  EmitB(E, Byte($40 + (CC and $F)));
+  EmitModRM_RR(E, Dst, Src);
+end;
+
+procedure X64_AndEaxImm32(var E: TX64Emitter; Imm: Int32); inline;
+begin
+  EmitB(E, $25);
+  EmitD(E, Imm);
+end;
+
 procedure X64_ShlR64_Imm(var E: TX64Emitter; Dst: Integer; Shift: Byte); inline;
 begin
   EmitREX(E, True, 0, 0, Dst);
@@ -3380,6 +3746,340 @@ begin
   EmitB(E, $0F);
   EmitB(E, $2C);
   EmitModRM_Disp(E, 0, Base, Disp);
+end;
+
+procedure X64_CvtTTSS2SI_Eax_M32(var E: TX64Emitter; Base: Integer; Disp: Int32); inline;
+begin
+  EmitB(E, $F3);
+  EmitREX(E, False, 0, 0, Base);
+  EmitB(E, $0F);
+  EmitB(E, $2C);
+  EmitModRM_Disp(E, 0, Base, Disp);
+end;
+
+procedure X64_CvtTTSS2SI_Eax_Xmm0(var E: TX64Emitter); inline;
+begin
+  EmitB(E, $F3);
+  EmitB(E, $0F);
+  EmitB(E, $2C);
+  EmitB(E, $C0);
+end;
+
+procedure X64_CvtSS2SI_Eax_M32(var E: TX64Emitter; Base: Integer; Disp: Int32); inline;
+begin
+  EmitB(E, $F3);
+  EmitREX(E, False, 0, 0, Base);
+  EmitB(E, $0F);
+  EmitB(E, $2D);
+  EmitModRM_Disp(E, 0, Base, Disp);
+end;
+
+procedure X64_CvtSI2SS_Xmm1_Eax(var E: TX64Emitter); inline;
+begin
+  EmitB(E, $F3);
+  EmitB(E, $0F);
+  EmitB(E, $2A);
+  EmitB(E, $C8);
+end;
+
+{ Pure native x86-64/SSE2 inline intrinsics for hot math host callbacks.
+  Verifies BOTH exact case-insensitive name AND exact parameter/return signature.
+  Zero Pascal helper calls, zero try..except, zero FFI trampoline overhead! }
+function EmitTryInlineMathHost(var E: TX64Emitter; M: TXScriptModuleMirror;
+  HostIdx: Int32): Boolean;
+var
+  D: PXScriptHostFuncDesc;
+  LblSkip, LblDone: Integer;
+begin
+  Result := False;
+  if LongWord(HostIdx) >= LongWord(Length(M.FHostFuncs)) then
+    Exit;
+  D := @M.FHostFuncs[HostIdx];
+  if (D^.Address = nil) or D^.HasStrParams or D^.HasVarParams then
+    Exit;
+
+  { 1-arg Float -> Float: Abs, Sqr, Sqrt }
+  if (D^.ParamCount = 1) and (D^.Params[0] = hpkSingle) and (D^.ReturnKind = frkSingle) then
+  begin
+    if SameText(D^.Name, 'Abs') then
+    begin
+      X64_MovRM32(E, REG_RAX, REG_R14, -8);
+      X64_AndEaxImm32(E, Int32($7FFFFFFF));
+      X64_MovMR64(E, REG_R14, -8, REG_RAX);
+      Result := True;
+      Exit;
+    end;
+    if SameText(D^.Name, 'Sqr') then
+    begin
+      X64_MovSS_XmmM(E, 0, REG_R14, -8);
+      X64_SSE_OpRR(E, $59, 0, 0); { mulss xmm0, xmm0 }
+      X64_MovD_Eax_Xmm0(E);
+      X64_MovMR64(E, REG_R14, -8, REG_RAX);
+      Result := True;
+      Exit;
+    end;
+    if SameText(D^.Name, 'Sqrt') then
+    begin
+      X64_SSE_OpM(E, $51, 0, REG_R14, -8); { sqrtss xmm0, [r14-8] }
+      X64_MovD_Eax_Xmm0(E);
+      X64_MovMR64(E, REG_R14, -8, REG_RAX);
+      Result := True;
+      Exit;
+    end;
+    Exit;
+  end;
+
+  { 1-arg Float -> Int32: Floor, Round, Trunc, Ceil }
+  if (D^.ParamCount = 1) and (D^.Params[0] = hpkSingle) and (D^.ReturnKind = frkInt32) then
+  begin
+    if SameText(D^.Name, 'Trunc') then
+    begin
+      X64_CvtTTSS2SI_Eax_M32(E, REG_R14, -8);
+      X64_MovSXD_R32(E, REG_RAX, REG_RAX);
+      X64_MovMR64(E, REG_R14, -8, REG_RAX);
+      Result := True;
+      Exit;
+    end;
+    if SameText(D^.Name, 'Round') then
+    begin
+      X64_CvtSS2SI_Eax_M32(E, REG_R14, -8);
+      X64_MovSXD_R32(E, REG_RAX, REG_RAX);
+      X64_MovMR64(E, REG_R14, -8, REG_RAX);
+      Result := True;
+      Exit;
+    end;
+    if SameText(D^.Name, 'Floor') then
+    begin
+      LblSkip := EmitAllocLabel(E);
+      X64_MovSS_XmmM(E, 0, REG_R14, -8);
+      X64_CvtTTSS2SI_Eax_Xmm0(E);
+      X64_CvtSI2SS_Xmm1_Eax(E);
+      X64_UcomiSS_RR(E, 1, 0); { trunc(val) > val ? }
+      X64_JccLabel(E, CC_BE, LblSkip);
+      X64_DecR32(E, REG_RAX);
+      EmitBindLabel(E, LblSkip);
+      X64_MovSXD_R32(E, REG_RAX, REG_RAX);
+      X64_MovMR64(E, REG_R14, -8, REG_RAX);
+      Result := True;
+      Exit;
+    end;
+    if SameText(D^.Name, 'Ceil') then
+    begin
+      LblSkip := EmitAllocLabel(E);
+      X64_MovSS_XmmM(E, 0, REG_R14, -8);
+      X64_CvtTTSS2SI_Eax_Xmm0(E);
+      X64_CvtSI2SS_Xmm1_Eax(E);
+      X64_UcomiSS_RR(E, 0, 1); { val > trunc(val) ? }
+      X64_JccLabel(E, CC_BE, LblSkip);
+      X64_IncR32(E, REG_RAX);
+      EmitBindLabel(E, LblSkip);
+      X64_MovSXD_R32(E, REG_RAX, REG_RAX);
+      X64_MovMR64(E, REG_R14, -8, REG_RAX);
+      Result := True;
+      Exit;
+    end;
+    Exit;
+  end;
+
+  { 2-arg Int32 -> Int32: Min, Max }
+  if (D^.ParamCount = 2) and (D^.Params[0] = hpkInt32) and (D^.Params[1] = hpkInt32) and
+     (D^.ReturnKind = frkInt32) then
+  begin
+    if SameText(D^.Name, 'Min') then
+    begin
+      X64_SubRI64(E, REG_R14, 8);
+      X64_MovRM32(E, REG_RAX, REG_R14, -8);
+      X64_MovRM32(E, REG_RCX, REG_R14, 0);
+      X64_CmpRR32(E, REG_RAX, REG_RCX);
+      X64_CMovCC_RR32(E, CC_G, REG_RAX, REG_RCX);
+      X64_MovSXD_R32(E, REG_RAX, REG_RAX);
+      X64_MovMR64(E, REG_R14, -8, REG_RAX);
+      Result := True;
+      Exit;
+    end;
+    if SameText(D^.Name, 'Max') then
+    begin
+      X64_SubRI64(E, REG_R14, 8);
+      X64_MovRM32(E, REG_RAX, REG_R14, -8);
+      X64_MovRM32(E, REG_RCX, REG_R14, 0);
+      X64_CmpRR32(E, REG_RAX, REG_RCX);
+      X64_CMovCC_RR32(E, CC_L, REG_RAX, REG_RCX);
+      X64_MovSXD_R32(E, REG_RAX, REG_RAX);
+      X64_MovMR64(E, REG_R14, -8, REG_RAX);
+      Result := True;
+      Exit;
+    end;
+    Exit;
+  end;
+
+  { 2-arg Float -> Float: MinFloat, MaxFloat }
+  if (D^.ParamCount = 2) and (D^.Params[0] = hpkSingle) and (D^.Params[1] = hpkSingle) and
+     (D^.ReturnKind = frkSingle) then
+  begin
+    if SameText(D^.Name, 'MinFloat') then
+    begin
+      LblSkip := EmitAllocLabel(E);
+      X64_SubRI64(E, REG_R14, 8);
+      X64_MovSS_XmmM(E, 0, REG_R14, -8);
+      X64_MovSS_XmmM(E, 1, REG_R14, 0);
+      X64_UcomiSS_RR(E, 1, 0); { b > a (i.e. a < b) }
+      X64_JccLabel(E, CC_A, LblSkip);
+      X64_SSE_OpRR(E, $10, 0, 1); { movss xmm0, xmm1 }
+      EmitBindLabel(E, LblSkip);
+      X64_MovD_Eax_Xmm0(E);
+      X64_MovMR64(E, REG_R14, -8, REG_RAX);
+      Result := True;
+      Exit;
+    end;
+    if SameText(D^.Name, 'MaxFloat') then
+    begin
+      LblSkip := EmitAllocLabel(E);
+      X64_SubRI64(E, REG_R14, 8);
+      X64_MovSS_XmmM(E, 0, REG_R14, -8);
+      X64_MovSS_XmmM(E, 1, REG_R14, 0);
+      X64_UcomiSS_RR(E, 0, 1); { a > b }
+      X64_JccLabel(E, CC_A, LblSkip);
+      X64_SSE_OpRR(E, $10, 0, 1); { movss xmm0, xmm1 }
+      EmitBindLabel(E, LblSkip);
+      X64_MovD_Eax_Xmm0(E);
+      X64_MovMR64(E, REG_R14, -8, REG_RAX);
+      Result := True;
+      Exit;
+    end;
+    Exit;
+  end;
+
+  { 3-arg Int32 -> Int32/Boolean: ClampInt, IsInRangeInt }
+  if (D^.ParamCount = 3) and (D^.Params[0] = hpkInt32) and (D^.Params[1] = hpkInt32) and
+     (D^.Params[2] = hpkInt32) then
+  begin
+    if (D^.ReturnKind = frkInt32) and SameText(D^.Name, 'ClampInt') then
+    begin
+      LblSkip := EmitAllocLabel(E);
+      LblDone := EmitAllocLabel(E);
+      X64_SubRI64(E, REG_R14, 16);
+      X64_MovRM32(E, REG_RAX, REG_R14, -8); { val }
+      X64_MovRM32(E, REG_RCX, REG_R14, 0);  { min }
+      X64_MovRM32(E, REG_RDX, REG_R14, 8);  { max }
+      X64_CmpRR32(E, REG_RAX, REG_RCX);
+      X64_JccLabel(E, CC_GE, LblSkip);
+      X64_MovRR32(E, REG_RAX, REG_RCX);
+      X64_JmpLabel(E, LblDone);
+      EmitBindLabel(E, LblSkip);
+      X64_CmpRR32(E, REG_RAX, REG_RDX);
+      X64_CMovCC_RR32(E, CC_G, REG_RAX, REG_RDX);
+      EmitBindLabel(E, LblDone);
+      X64_MovSXD_R32(E, REG_RAX, REG_RAX);
+      X64_MovMR64(E, REG_R14, -8, REG_RAX);
+      Result := True;
+      Exit;
+    end;
+    if (D^.ReturnKind = frkBoolean) and SameText(D^.Name, 'IsInRangeInt') then
+    begin
+      LblSkip := EmitAllocLabel(E);
+      LblDone := EmitAllocLabel(E);
+      X64_SubRI64(E, REG_R14, 16);
+      X64_MovRM32(E, REG_RAX, REG_R14, -8);
+      X64_MovRM32(E, REG_RCX, REG_R14, 0);
+      X64_MovRM32(E, REG_RDX, REG_R14, 8);
+      X64_CmpRR32(E, REG_RAX, REG_RCX);
+      X64_JccLabel(E, CC_L, LblSkip);
+      X64_CmpRR32(E, REG_RAX, REG_RDX);
+      X64_SetCC_R8(E, CC_LE, REG_RAX);
+      X64_MovZX_R8(E, REG_RAX, REG_RAX);
+      X64_JmpLabel(E, LblDone);
+      EmitBindLabel(E, LblSkip);
+      X64_XorRR32(E, REG_RAX, REG_RAX);
+      EmitBindLabel(E, LblDone);
+      X64_MovMR64(E, REG_R14, -8, REG_RAX);
+      Result := True;
+      Exit;
+    end;
+    Exit;
+  end;
+
+  { 3-arg Float -> Float: Clamp, Lerp, VectorLength }
+  if (D^.ParamCount = 3) and (D^.Params[0] = hpkSingle) and (D^.Params[1] = hpkSingle) and
+     (D^.Params[2] = hpkSingle) and (D^.ReturnKind = frkSingle) then
+  begin
+    if SameText(D^.Name, 'Clamp') then
+    begin
+      LblSkip := EmitAllocLabel(E);
+      LblDone := EmitAllocLabel(E);
+      X64_SubRI64(E, REG_R14, 16);
+      X64_MovSS_XmmM(E, 0, REG_R14, -8); { val }
+      X64_MovSS_XmmM(E, 1, REG_R14, 0);  { min }
+      X64_MovSS_XmmM(E, 2, REG_R14, 8);  { max }
+      X64_UcomiSS_RR(E, 1, 0); { min > val }
+      X64_JccLabel(E, CC_BE, LblSkip);
+      X64_SSE_OpRR(E, $10, 0, 1);
+      X64_JmpLabel(E, LblDone);
+      EmitBindLabel(E, LblSkip);
+      X64_UcomiSS_RR(E, 0, 2); { val > max }
+      X64_JccLabel(E, CC_BE, LblDone);
+      X64_SSE_OpRR(E, $10, 0, 2);
+      EmitBindLabel(E, LblDone);
+      X64_MovD_Eax_Xmm0(E);
+      X64_MovMR64(E, REG_R14, -8, REG_RAX);
+      Result := True;
+      Exit;
+    end;
+    if SameText(D^.Name, 'Lerp') then
+    begin
+      X64_SubRI64(E, REG_R14, 16);
+      X64_MovSS_XmmM(E, 0, REG_R14, 0);   { b }
+      X64_SSE_OpM(E, $5C, 0, REG_R14, -8); { b - a }
+      X64_SSE_OpM(E, $59, 0, REG_R14, 8);  { (b - a) * t }
+      X64_SSE_OpM(E, $58, 0, REG_R14, -8); { (b - a) * t + a }
+      X64_MovD_Eax_Xmm0(E);
+      X64_MovMR64(E, REG_R14, -8, REG_RAX);
+      Result := True;
+      Exit;
+    end;
+    if SameText(D^.Name, 'VectorLength') then
+    begin
+      X64_SubRI64(E, REG_R14, 16);
+      X64_MovSS_XmmM(E, 0, REG_R14, -8);
+      X64_SSE_OpRR(E, $59, 0, 0);
+      X64_MovSS_XmmM(E, 1, REG_R14, 0);
+      X64_SSE_OpRR(E, $59, 1, 1);
+      X64_SSE_OpRR(E, $58, 0, 1);
+      X64_MovSS_XmmM(E, 1, REG_R14, 8);
+      X64_SSE_OpRR(E, $59, 1, 1);
+      X64_SSE_OpRR(E, $58, 0, 1);
+      X64_SSE_OpRR(E, $51, 0, 0); { sqrtss xmm0, xmm0 }
+      X64_MovD_Eax_Xmm0(E);
+      X64_MovMR64(E, REG_R14, -8, REG_RAX);
+      Result := True;
+      Exit;
+    end;
+    Exit;
+  end;
+
+  { 6-arg Float -> Float: VectorDistance }
+  if (D^.ParamCount = 6) and (D^.ReturnKind = frkSingle) and
+     (D^.Params[0] = hpkSingle) and (D^.Params[1] = hpkSingle) and (D^.Params[2] = hpkSingle) and
+     (D^.Params[3] = hpkSingle) and (D^.Params[4] = hpkSingle) and (D^.Params[5] = hpkSingle) and
+     SameText(D^.Name, 'VectorDistance') then
+  begin
+    X64_SubRI64(E, REG_R14, 40);
+    X64_MovSS_XmmM(E, 0, REG_R14, -8);
+    X64_SSE_OpM(E, $5C, 0, REG_R14, 16);
+    X64_SSE_OpRR(E, $59, 0, 0);
+    X64_MovSS_XmmM(E, 1, REG_R14, 0);
+    X64_SSE_OpM(E, $5C, 1, REG_R14, 24);
+    X64_SSE_OpRR(E, $59, 1, 1);
+    X64_SSE_OpRR(E, $58, 0, 1);
+    X64_MovSS_XmmM(E, 1, REG_R14, 8);
+    X64_SSE_OpM(E, $5C, 1, REG_R14, 32);
+    X64_SSE_OpRR(E, $59, 1, 1);
+    X64_SSE_OpRR(E, $58, 0, 1);
+    X64_SSE_OpRR(E, $51, 0, 0);
+    X64_MovD_Eax_Xmm0(E);
+    X64_MovMR64(E, REG_R14, -8, REG_RAX);
+    Result := True;
+    Exit;
+  end;
 end;
 
 {===============================================================================
@@ -3704,6 +4404,8 @@ begin
   FModules[Result].Module := Module;
   FModules[Result].FuncCount := FnCount;
   FModules[Result].Analyzed := False;
+  FModules[Result].HasOuterStrWrite := False;
+  FModules[Result].HostFastKind := nil;
   SetLength(FModules[Result].CEntries, FnCount);
   SetLength(FModules[Result].FastEntries, FnCount);
   SetLength(FModules[Result].CodeSizes, FnCount);
@@ -3741,6 +4443,7 @@ begin
     begin
       FModules[I].Module := nil;
       FModules[I].Analyzed := False;
+      FModules[I].HasOuterStrWrite := False;
       FModules[I].CEntries := nil;
       FModules[I].FastEntries := nil;
       FModules[I].CodeSizes := nil;
@@ -3748,6 +4451,7 @@ begin
       FModules[I].NeedsFrameRecord := nil;
       FModules[I].UsesScratchFrame := nil;
       FModules[I].CompileAttempted := nil;
+      FModules[I].HostFastKind := nil;
       FModules[I].FuncCount := 0;
       Exit;
     end;
@@ -3762,10 +4466,33 @@ end;
     _country_IsCountryUpgrade, SetUpgStructFoodGoldIron) and nested display
     callers (e.g. InitMap -> CreatePlayers) are 100% accurate while pure
     numeric leaf helpers stay at full native peephole speed! }
+function IsProvablyRawInstr(P: PXScriptInstr; M: TXScriptModuleMirror): Boolean; inline;
+begin
+  case P^.Op of
+    opPushInt32, opPushInt64, opPushPtr, opPushFloat,
+    opAddI, opSubI, opMulI, opDivI, opModI, opNegI,
+    opAnd, opOr, opXor, opNot, opShl, opShr, opCastInt,
+    opAddF, opSubF, opMulF, opDivF, opNegF, opIntToFloat, opFloatToInt,
+    opCmpI, opCmpF, opStrCmp, opStrLen, opStrPos, opStrCharAt,
+    opAddPtrOffset, opBoundsCheck, opHandleFromObj, opObjFromHandle,
+    opLoadAddr:
+      Result := True;
+    opLoadInd:
+      Result := TXScriptIndKind(P^.SubOp) <> indAnsiString;
+    opLoadGlobal:
+      Result := (P^.ArgA = 1) and (TXScriptIndKind(P^.SubOp) <> indAnsiString);
+    opCallHost:
+      Result := (LongWord(P^.Imm32) < LongWord(Length(M.FHostFuncs))) and
+                (M.FHostFuncs[P^.Imm32].ReturnKind <> frkAnsiString);
+  else
+    Result := False;
+  end;
+end;
+
 procedure TXScriptJIT64.AnalyzeModuleOnce(ModCacheIdx: Integer);
 var
   M: TXScriptModuleMirror;
-  FnCount, CodeLen, F, I, EndPC, HostIdx, K, CalleeId: Integer;
+  FnCount, CodeLen, HostCount, F, I, EndPC, HostIdx, K, CalleeId: Integer;
   Instr: PXScriptInstr;
   FD: PXScriptFuncDesc;
   HostDesc: PXScriptHostFuncDesc;
@@ -3783,6 +4510,14 @@ begin
   M := TXScriptModuleMirror(Pointer(FModules[ModCacheIdx].Module));
   FnCount := Length(M.FFunctions);
   CodeLen := Length(M.FCode);
+
+  { Pre-classify all host callbacks for zero-FFI typed float/mixed dispatch }
+  HostCount := Length(M.FHostFuncs);
+  SetLength(FModules[ModCacheIdx].HostFastKind, HostCount);
+  for I := 0 to HostCount - 1 do
+    FModules[ModCacheIdx].HostFastKind[I] := ClassifyHostFastKind(M.FHostFuncs[I]);
+  FModules[ModCacheIdx].HasOuterStrWrite := False;
+
   if FnCount = 0 then
     Exit;
 
@@ -3819,6 +4554,9 @@ begin
           begin
             FModules[ModCacheIdx].NeedsFrameRecord[F] := True;
             FModules[ModCacheIdx].MayUseStrings[F] := True;
+            if (Instr^.Op = opStoreLocal) and
+               ((I = FD^.EntryPC) or (not IsProvablyRawInstr(@M.FCode[I - 1], M))) then
+              FModules[ModCacheIdx].HasOuterStrWrite := True;
           end;
 
         opLoadAddr:
@@ -3826,7 +4564,11 @@ begin
             if (Instr^.SubOp and 1) <> 0 then
               FModules[ModCacheIdx].MayUseStrings[F] := True;
             if (Instr^.ArgA >= 0) and ((Instr^.SubOp shr 1) <> 0) then
+            begin
               FModules[ModCacheIdx].NeedsFrameRecord[F] := True;
+              if (Instr^.SubOp and 1) <> 0 then
+                FModules[ModCacheIdx].HasOuterStrWrite := True;
+            end;
           end;
 
         opLoadInd, opStoreInd:
@@ -4067,11 +4809,12 @@ var
   E: TX64Emitter;
   PCLabels: array of Integer;
   IsJumpTarget: array of Boolean;
-  MayUseStrings, UsesScratchFrame: Boolean;
+  LocalMayBeStr: array of Boolean;
+  MayUseStrings, UsesScratchFrame, Propagated: Boolean;
   LblFastEntry, LblNormalRet, LblTrap, LblSkip, LblSlow, LblAlt, LblDone, LblResume: Integer;
   FastEntryOff: Integer;
   I, K, TargetLocalPC, BlockOps, LocalDisp, LocalDisp2, LocalDisp3: Integer;
-  Instr, Next1, Next2, Next3, Next4, Next5: PXScriptInstr;
+  Instr, PrevInstr, Next1, Next2, Next3, Next4, Next5: PXScriptInstr;
   CC, SSEOp1, SSEOp2: Byte;
   IsU32, CanFuse1, CanFuse2, CanFuse3, CanFuse4, CanFuse5: Boolean;
   ExecBuf: PByte;
@@ -4102,6 +4845,12 @@ var
   function IsSimpleLocalSlot(P: PXScriptInstr; MaxLocalCnt: Integer): Boolean; inline;
   begin
     Result := (P^.SubOp = 0) and (P^.ArgA >= 0) and (P^.ArgA < MaxLocalCnt);
+  end;
+
+  function IsRawLocalSlot(P: PXScriptInstr): Boolean; inline;
+  begin
+    Result := (P^.SubOp = 0) and (P^.ArgA >= 0) and (P^.ArgA < FuncLocalCount) and
+      (not LocalMayBeStr[P^.ArgA]);
   end;
 
   procedure EmitBranchByCmp(CmpByte: Byte; Invert: Boolean; TargetLbl: Integer;
@@ -4193,6 +4942,77 @@ begin
         end;
     else
       ;
+    end;
+  end;
+
+  { Pass 0b: Sound per-local-slot rawness analysis so numeric loop locals inside
+    string-using functions (DoGenerate, GenerateMap, PostProcess, TextureMap,
+    BitmapGaussBlur, etc.) unlock ALL 18 peephole superinstructions & 3-instr
+    opLoadLocal without runtime CurLocalKindsPtr checks! }
+  SetLength(LocalMayBeStr, FuncLocalCount);
+  if FuncLocalCount > 0 then
+  begin
+    if not MayUseStrings then
+      FillChar(LocalMayBeStr[0], FuncLocalCount, 0)
+    else if FModules[ModCacheIdx].HasOuterStrWrite and FModules[ModCacheIdx].NeedsFrameRecord[FuncIdx] then
+      FillChar(LocalMayBeStr[0], FuncLocalCount, 1)
+    else
+    begin
+      FillChar(LocalMayBeStr[0], FuncLocalCount, 0);
+      { Conservatively mark incoming parameter slots when caller may pass strings }
+      K := FD^.ParamCount;
+      if K > FuncLocalCount then K := FuncLocalCount;
+      for I := 0 to K - 1 do
+        LocalMayBeStr[I] := True;
+      for LocalPC := 0 to CodeLen - 1 do
+      begin
+        Instr := @M.FCode[EntryPC + LocalPC];
+        case Instr^.Op of
+          opStrCopy:
+            if (TXScriptStrCopyMode(Instr^.SubOp) = scmToLocal) and
+               (Instr^.ArgA >= 0) and (Instr^.ArgA < FuncLocalCount) then
+              LocalMayBeStr[Instr^.ArgA] := True;
+          opLoadAddr:
+            if (Instr^.ArgA >= 0) and (Instr^.ArgA < FuncLocalCount) and
+               ((Instr^.SubOp and 1) <> 0) and ((Instr^.SubOp shr 1) = 0) then
+              LocalMayBeStr[Instr^.ArgA] := True;
+          opStoreLocal:
+            if IsSimpleLocalSlot(Instr, FuncLocalCount) then
+            begin
+              if (LocalPC = 0) or IsJumpTarget[LocalPC] then
+                LocalMayBeStr[Instr^.ArgA] := True
+              else
+              begin
+                PrevInstr := @M.FCode[EntryPC + LocalPC - 1];
+                if (not IsProvablyRawInstr(PrevInstr, M)) and
+                   (not ((PrevInstr^.Op = opLoadLocal) and IsSimpleLocalSlot(PrevInstr, FuncLocalCount))) then
+                  LocalMayBeStr[Instr^.ArgA] := True;
+              end;
+            end;
+        else
+          ;
+        end;
+      end;
+      { Fixed-point propagation for LoadLocal Src; StoreLocal Dst }
+      repeat
+        Propagated := False;
+        for LocalPC := 1 to CodeLen - 1 do
+        begin
+          if IsJumpTarget[LocalPC] then Continue;
+          Instr := @M.FCode[EntryPC + LocalPC];
+          if (Instr^.Op = opStoreLocal) and IsSimpleLocalSlot(Instr, FuncLocalCount) and
+             (not LocalMayBeStr[Instr^.ArgA]) then
+          begin
+            PrevInstr := @M.FCode[EntryPC + LocalPC - 1];
+            if (PrevInstr^.Op = opLoadLocal) and IsSimpleLocalSlot(PrevInstr, FuncLocalCount) and
+               LocalMayBeStr[PrevInstr^.ArgA] then
+            begin
+              LocalMayBeStr[Instr^.ArgA] := True;
+              Propagated := True;
+            end;
+          end;
+        end;
+      until not Propagated;
     end;
   end;
 
@@ -4301,14 +5121,13 @@ begin
     if CanFuse5 then Next5 := @M.FCode[OrigPC + 5] else Next5 := nil;
 
     {---------------------------------------------------------------------------
-      Peephole Superinstructions (Pure Numeric/Pointer Fast Path)
+      Peephole Superinstructions (Per-Local Proven Raw Fast Path)
     ---------------------------------------------------------------------------}
-    if not MayUseStrings then
     begin
       { P_ArrLoadCmpJmp: LoadLocal Base + LoadLocal Idx + AddPtrOffset + LoadInd + PushInt32 K + JmpIfCmpI
         (6 ops -> direct native array-element test & branch, zero eval stack traffic!) }
-      if CanFuse5 and (Instr^.Op = opLoadLocal) and IsSimpleLocalSlot(Instr, FuncLocalCount) and
-         (Next1^.Op = opLoadLocal) and IsSimpleLocalSlot(Next1, FuncLocalCount) and
+      if CanFuse5 and (Instr^.Op = opLoadLocal) and IsRawLocalSlot(Instr) and
+         (Next1^.Op = opLoadLocal) and IsRawLocalSlot(Next1) and
          (Next2^.Op = opAddPtrOffset) and
          (Next3^.Op = opLoadInd) and (TXScriptIndKind(Next3^.SubOp) <> indAnsiString) and
          (Next4^.Op = opPushInt32) and (Next5^.Op = opJmpIfCmpI) then
@@ -4338,8 +5157,8 @@ begin
 
       { P_ArrIdxShiftLoad: LoadLocal Base + LoadLocal Idx + PushInt32 Sh + Shl + AddPtrOffset + LoadInd
         (6 ops -> direct scaled array load, e.g. Queue[qHead] in BFS!) }
-      if CanFuse5 and (Instr^.Op = opLoadLocal) and IsSimpleLocalSlot(Instr, FuncLocalCount) and
-         (Next1^.Op = opLoadLocal) and IsSimpleLocalSlot(Next1, FuncLocalCount) and
+      if CanFuse5 and (Instr^.Op = opLoadLocal) and IsRawLocalSlot(Instr) and
+         (Next1^.Op = opLoadLocal) and IsRawLocalSlot(Next1) and
          (Next2^.Op = opPushInt32) and (Next3^.Op = opShl) and
          (Next4^.Op = opAddPtrOffset) and
          (Next5^.Op = opLoadInd) and (TXScriptIndKind(Next5^.SubOp) <> indAnsiString) then
@@ -4363,12 +5182,12 @@ begin
 
       { P_FMA: LoadLocal A + LoadLocal B + (AddF/SubF/MulF) + PushFloat F + (AddF/SubF/MulF) + StoreLocal C
         (6 ops -> 7 SSE2 instrs, ZERO eval stack traffic & ZERO store-to-load stalls!) }
-      if CanFuse5 and (Instr^.Op = opLoadLocal) and IsSimpleLocalSlot(Instr, FuncLocalCount) and
-         (Next1^.Op = opLoadLocal) and IsSimpleLocalSlot(Next1, FuncLocalCount) and
+      if CanFuse5 and (Instr^.Op = opLoadLocal) and IsRawLocalSlot(Instr) and
+         (Next1^.Op = opLoadLocal) and IsRawLocalSlot(Next1) and
          (FloatOpToSSE(Next2^.Op) <> 0) and
          (Next3^.Op = opPushFloat) and
          (FloatOpToSSE(Next4^.Op) <> 0) and
-         (Next5^.Op = opStoreLocal) and IsSimpleLocalSlot(Next5, FuncLocalCount) then
+         (Next5^.Op = opStoreLocal) and IsRawLocalSlot(Next5) then
       begin
         SSEOp1 := FloatOpToSSE(Next2^.Op);
         SSEOp2 := FloatOpToSSE(Next4^.Op);
@@ -4387,10 +5206,10 @@ begin
 
       { P_ArrStore: LoadLocal Base + LoadLocal Idx + AddPtrOffset + LoadLocal Val + StoreInd
         (5 ops -> direct native array store, zero eval stack traffic!) }
-      if CanFuse4 and (Instr^.Op = opLoadLocal) and IsSimpleLocalSlot(Instr, FuncLocalCount) and
-         (Next1^.Op = opLoadLocal) and IsSimpleLocalSlot(Next1, FuncLocalCount) and
+      if CanFuse4 and (Instr^.Op = opLoadLocal) and IsRawLocalSlot(Instr) and
+         (Next1^.Op = opLoadLocal) and IsRawLocalSlot(Next1) and
          (Next2^.Op = opAddPtrOffset) and
-         (Next3^.Op = opLoadLocal) and IsSimpleLocalSlot(Next3, FuncLocalCount) and
+         (Next3^.Op = opLoadLocal) and IsRawLocalSlot(Next3) and
          (Next4^.Op = opStoreInd) and (TXScriptIndKind(Next4^.SubOp) <> indAnsiString) then
       begin
         LblTrap := EmitAllocTrap(E, vmErrNullPointer, OrigPC + 4);
@@ -4407,11 +5226,11 @@ begin
       end;
 
       { P_ArrLoadStore: LoadLocal Base + LoadLocal Idx + AddPtrOffset + LoadInd + StoreLocal Dst }
-      if CanFuse4 and (Instr^.Op = opLoadLocal) and IsSimpleLocalSlot(Instr, FuncLocalCount) and
-         (Next1^.Op = opLoadLocal) and IsSimpleLocalSlot(Next1, FuncLocalCount) and
+      if CanFuse4 and (Instr^.Op = opLoadLocal) and IsRawLocalSlot(Instr) and
+         (Next1^.Op = opLoadLocal) and IsRawLocalSlot(Next1) and
          (Next2^.Op = opAddPtrOffset) and
          (Next3^.Op = opLoadInd) and (TXScriptIndKind(Next3^.SubOp) <> indAnsiString) and
-         (Next4^.Op = opStoreLocal) and IsSimpleLocalSlot(Next4, FuncLocalCount) then
+         (Next4^.Op = opStoreLocal) and IsRawLocalSlot(Next4) then
       begin
         LblTrap := EmitAllocTrap(E, vmErrNullPointer, OrigPC + 3);
         X64_MovRM64(E, REG_RAX, REG_R13, Instr^.ArgA * 8);
@@ -4427,10 +5246,10 @@ begin
       end;
 
       { P_F1: LoadLocal A + LoadLocal B + (AddF/SubF/MulF) + StoreLocal C }
-      if CanFuse3 and (Instr^.Op = opLoadLocal) and IsSimpleLocalSlot(Instr, FuncLocalCount) and
-         (Next1^.Op = opLoadLocal) and IsSimpleLocalSlot(Next1, FuncLocalCount) and
+      if CanFuse3 and (Instr^.Op = opLoadLocal) and IsRawLocalSlot(Instr) and
+         (Next1^.Op = opLoadLocal) and IsRawLocalSlot(Next1) and
          (FloatOpToSSE(Next2^.Op) <> 0) and
-         (Next3^.Op = opStoreLocal) and IsSimpleLocalSlot(Next3, FuncLocalCount) then
+         (Next3^.Op = opStoreLocal) and IsRawLocalSlot(Next3) then
       begin
         X64_MovSS_XmmM(E, 0, REG_R13, Instr^.ArgA * 8);
         X64_SSE_OpM(E, FloatOpToSSE(Next2^.Op), 0, REG_R13, Next1^.ArgA * 8);
@@ -4443,9 +5262,9 @@ begin
       end;
 
       { P_F2: LoadLocal A + PushFloat F + (AddF/SubF/MulF) + StoreLocal C }
-      if CanFuse3 and (Instr^.Op = opLoadLocal) and IsSimpleLocalSlot(Instr, FuncLocalCount) and
+      if CanFuse3 and (Instr^.Op = opLoadLocal) and IsRawLocalSlot(Instr) and
          (Next1^.Op = opPushFloat) and (FloatOpToSSE(Next2^.Op) <> 0) and
-         (Next3^.Op = opStoreLocal) and IsSimpleLocalSlot(Next3, FuncLocalCount) then
+         (Next3^.Op = opStoreLocal) and IsRawLocalSlot(Next3) then
       begin
         X64_MovSS_XmmM(E, 0, REG_R13, Instr^.ArgA * 8);
         X64_MovRI32_ZExt(E, REG_RAX, Next1^.Imm32);
@@ -4461,11 +5280,11 @@ begin
 
       { P_BitImmStore: LoadLocal A + PushInt32 K + (And/Or/Xor/Shl/Shr) + StoreLocal B
         (4 ops -> 3 x64 instrs! Hits cx := cur and 255; cy := cur shr 8 in BFS!) }
-      if CanFuse3 and (Instr^.Op = opLoadLocal) and IsSimpleLocalSlot(Instr, FuncLocalCount) and
+      if CanFuse3 and (Instr^.Op = opLoadLocal) and IsRawLocalSlot(Instr) and
          (Next1^.Op = opPushInt32) and
          ((Next2^.Op = opAnd) or (Next2^.Op = opOr) or (Next2^.Op = opXor) or
           (Next2^.Op = opShl) or (Next2^.Op = opShr)) and
-         (Next3^.Op = opStoreLocal) and IsSimpleLocalSlot(Next3, FuncLocalCount) then
+         (Next3^.Op = opStoreLocal) and IsRawLocalSlot(Next3) then
       begin
         X64_MovRM64(E, REG_RAX, REG_R13, Instr^.ArgA * 8);
         case Next2^.Op of
@@ -4492,8 +5311,8 @@ begin
       end;
 
       { P_ArrLoad: LoadLocal Base + LoadLocal Idx + AddPtrOffset + LoadInd }
-      if CanFuse3 and (Instr^.Op = opLoadLocal) and IsSimpleLocalSlot(Instr, FuncLocalCount) and
-         (Next1^.Op = opLoadLocal) and IsSimpleLocalSlot(Next1, FuncLocalCount) and
+      if CanFuse3 and (Instr^.Op = opLoadLocal) and IsRawLocalSlot(Instr) and
+         (Next1^.Op = opLoadLocal) and IsRawLocalSlot(Next1) and
          (Next2^.Op = opAddPtrOffset) and
          (Next3^.Op = opLoadInd) and (TXScriptIndKind(Next3^.SubOp) <> indAnsiString) then
       begin
@@ -4512,7 +5331,7 @@ begin
       end;
 
       { P1: LoadLocal A + PushInt32 K + CmpI cmp + Jz/Jnz target (4 ops -> 2 x64 instrs!) }
-      if CanFuse3 and (Instr^.Op = opLoadLocal) and IsSimpleLocalSlot(Instr, FuncLocalCount) and
+      if CanFuse3 and (Instr^.Op = opLoadLocal) and IsRawLocalSlot(Instr) and
          (Next1^.Op = opPushInt32) and (Next2^.Op = opCmpI) and
          ((Next3^.Op = opJz) or (Next3^.Op = opJnz)) then
       begin
@@ -4527,8 +5346,8 @@ begin
       end;
 
       { P2: LoadLocal A + LoadLocal B + CmpI cmp + Jz/Jnz target (4 ops -> 3 x64 instrs!) }
-      if CanFuse3 and (Instr^.Op = opLoadLocal) and IsSimpleLocalSlot(Instr, FuncLocalCount) and
-         (Next1^.Op = opLoadLocal) and IsSimpleLocalSlot(Next1, FuncLocalCount) and
+      if CanFuse3 and (Instr^.Op = opLoadLocal) and IsRawLocalSlot(Instr) and
+         (Next1^.Op = opLoadLocal) and IsRawLocalSlot(Next1) and
          (Next2^.Op = opCmpI) and ((Next3^.Op = opJz) or (Next3^.Op = opJnz)) then
       begin
         Inc(BlockOps, 4);
@@ -4542,10 +5361,10 @@ begin
       end;
 
       { P3: LoadLocal A + PushInt32 K + AddI/SubI + StoreLocal B (4 ops -> 1..3 x64 instrs!) }
-      if CanFuse3 and (Instr^.Op = opLoadLocal) and IsSimpleLocalSlot(Instr, FuncLocalCount) and
+      if CanFuse3 and (Instr^.Op = opLoadLocal) and IsRawLocalSlot(Instr) and
          (Next1^.Op = opPushInt32) and
          ((Next2^.Op = opAddI) or (Next2^.Op = opSubI)) and
-         (Next3^.Op = opStoreLocal) and IsSimpleLocalSlot(Next3, FuncLocalCount) then
+         (Next3^.Op = opStoreLocal) and IsRawLocalSlot(Next3) then
       begin
         LocalDisp := Instr^.ArgA * 8;
         LocalDisp2 := Next3^.ArgA * 8;
@@ -4572,10 +5391,10 @@ begin
       end;
 
       { P4: LoadLocal A + LoadLocal B + AddI/SubI + StoreLocal C (4 ops -> 3 x64 instrs!) }
-      if CanFuse3 and (Instr^.Op = opLoadLocal) and IsSimpleLocalSlot(Instr, FuncLocalCount) and
-         (Next1^.Op = opLoadLocal) and IsSimpleLocalSlot(Next1, FuncLocalCount) and
+      if CanFuse3 and (Instr^.Op = opLoadLocal) and IsRawLocalSlot(Instr) and
+         (Next1^.Op = opLoadLocal) and IsRawLocalSlot(Next1) and
          ((Next2^.Op = opAddI) or (Next2^.Op = opSubI)) and
-         (Next3^.Op = opStoreLocal) and IsSimpleLocalSlot(Next3, FuncLocalCount) then
+         (Next3^.Op = opStoreLocal) and IsRawLocalSlot(Next3) then
       begin
         LocalDisp := Instr^.ArgA * 8;
         LocalDisp2 := Next1^.ArgA * 8;
@@ -4593,7 +5412,7 @@ begin
       end;
 
       { P5: LoadLocal A + PushInt32 K + JmpIfCmpI (3 ops -> 2 x64 instrs!) }
-      if CanFuse2 and (Instr^.Op = opLoadLocal) and IsSimpleLocalSlot(Instr, FuncLocalCount) and
+      if CanFuse2 and (Instr^.Op = opLoadLocal) and IsRawLocalSlot(Instr) and
          (Next1^.Op = opPushInt32) and (Next2^.Op = opJmpIfCmpI) then
       begin
         Inc(BlockOps, 3);
@@ -4607,8 +5426,8 @@ begin
       end;
 
       { P6: LoadLocal A + LoadLocal B + JmpIfCmpI (3 ops -> 3 x64 instrs!) }
-      if CanFuse2 and (Instr^.Op = opLoadLocal) and IsSimpleLocalSlot(Instr, FuncLocalCount) and
-         (Next1^.Op = opLoadLocal) and IsSimpleLocalSlot(Next1, FuncLocalCount) and
+      if CanFuse2 and (Instr^.Op = opLoadLocal) and IsRawLocalSlot(Instr) and
+         (Next1^.Op = opLoadLocal) and IsRawLocalSlot(Next1) and
          (Next2^.Op = opJmpIfCmpI) then
       begin
         Inc(BlockOps, 3);
@@ -4623,7 +5442,7 @@ begin
 
       { P7: PushInt32 K + StoreLocal A (2 ops -> 1 x64 instr!) }
       if CanFuse1 and (Instr^.Op = opPushInt32) and
-         (Next1^.Op = opStoreLocal) and IsSimpleLocalSlot(Next1, FuncLocalCount) then
+         (Next1^.Op = opStoreLocal) and IsRawLocalSlot(Next1) then
       begin
         X64_MovMI32_64(E, REG_R13, Next1^.ArgA * 8, Instr^.Imm32);
         Inc(BlockOps, 2);
@@ -4633,8 +5452,8 @@ begin
       end;
 
       { P8: LoadLocal A + StoreLocal B (2 ops -> 2 x64 instrs!) }
-      if CanFuse1 and (Instr^.Op = opLoadLocal) and IsSimpleLocalSlot(Instr, FuncLocalCount) and
-         (Next1^.Op = opStoreLocal) and IsSimpleLocalSlot(Next1, FuncLocalCount) then
+      if CanFuse1 and (Instr^.Op = opLoadLocal) and IsRawLocalSlot(Instr) and
+         (Next1^.Op = opStoreLocal) and IsRawLocalSlot(Next1) then
       begin
         if Instr^.ArgA <> Next1^.ArgA then
         begin
@@ -4648,7 +5467,7 @@ begin
       end;
 
       { P10: LoadLocal A + AddI/SubI/AddPtrOffset (2 ops -> 2 x64 instrs!) }
-      if CanFuse1 and (Instr^.Op = opLoadLocal) and IsSimpleLocalSlot(Instr, FuncLocalCount) and
+      if CanFuse1 and (Instr^.Op = opLoadLocal) and IsRawLocalSlot(Instr) and
          ((Next1^.Op = opAddI) or (Next1^.Op = opSubI) or (Next1^.Op = opAddPtrOffset)) then
       begin
         X64_MovRM64(E, REG_RAX, REG_R13, Instr^.ArgA * 8);
@@ -4855,7 +5674,7 @@ begin
         begin
           if IsSimpleLocalSlot(Instr, FuncLocalCount) then
           begin
-            if not MayUseStrings then
+            if not LocalMayBeStr[Instr^.ArgA] then
             begin
               X64_MovRM64(E, REG_RAX, REG_R13, Instr^.ArgA * 8);
               X64_MovMR64(E, REG_R14, 0, REG_RAX);
@@ -4904,9 +5723,12 @@ begin
               X64_AluRM64(E, $03, REG_RDX, REG_R12, gCtxOff.StackKindsPtr);
               X64_CmpMI8(E, REG_RDX, -1, 0);
               X64_JccLabel(E, CC_NE, LblSlow);
-              X64_MovRM64(E, REG_RCX, REG_R12, gCtxOff.CurLocalKindsPtr);
-              X64_CmpMI8(E, REG_RCX, Instr^.ArgA, 0);
-              X64_JccLabel(E, CC_NE, LblSlow);
+              if LocalMayBeStr[Instr^.ArgA] then
+              begin
+                X64_MovRM64(E, REG_RCX, REG_R12, gCtxOff.CurLocalKindsPtr);
+                X64_CmpMI8(E, REG_RCX, Instr^.ArgA, 0);
+                X64_JccLabel(E, CC_NE, LblSlow);
+              end;
               X64_SubRI64(E, REG_R14, 8);
               X64_MovRM64(E, REG_RAX, REG_R14, 0);
               X64_MovMR64(E, REG_R13, Instr^.ArgA * 8, REG_RAX);
@@ -4949,19 +5771,17 @@ begin
             end
             else
             begin
-              { Fast native load when GlobalKinds[idx] = 0; helper fallback for string globals }
-              LblSlow := EmitAllocLabel(E);
-              LblDone := EmitAllocLabel(E);
+              { Fast native load when GlobalKinds[idx] = 0; out-of-line cold helper for strings }
+              LblResume := EmitAllocLabel(E);
+              LblSlow := EmitAllocColdHelper(E, @JITHelper_LoadGlobalSlow, 4,
+                OrigPC, Instr^.Imm32, 0, 0, LblResume);
               X64_MovRM64(E, REG_RCX, REG_R12, gCtxOff.GlobalKindsPtr);
               X64_CmpMI8(E, REG_RCX, Instr^.Imm32, 0);
               X64_JccLabel(E, CC_NE, LblSlow);
               X64_MovRM64(E, REG_RAX, REG_R15, Instr^.Imm32 * 8);
               X64_MovMR64(E, REG_R14, 0, REG_RAX);
               X64_AddRI64(E, REG_R14, 8);
-              X64_JmpLabel(E, LblDone);
-              EmitBindLabel(E, LblSlow);
-              EmitCallHelper(E, @JITHelper_LoadGlobalSlow, 4, OrigPC, Instr^.Imm32, 0);
-              EmitBindLabel(E, LblDone);
+              EmitBindLabel(E, LblResume);
             end;
           end;
         end;
@@ -4996,21 +5816,38 @@ begin
             end
             else if not MayUseStrings then
             begin
-              LblSlow := EmitAllocLabel(E);
-              LblDone := EmitAllocLabel(E);
+              LblResume := EmitAllocLabel(E);
+              LblSlow := EmitAllocColdHelper(E, @JITHelper_StoreGlobalSlow, 4,
+                OrigPC, Instr^.Imm32, 0, 0, LblResume);
               X64_MovRM64(E, REG_RCX, REG_R12, gCtxOff.GlobalKindsPtr);
               X64_CmpMI8(E, REG_RCX, Instr^.Imm32, 0);
               X64_JccLabel(E, CC_NE, LblSlow);
               X64_SubRI64(E, REG_R14, 8);
               X64_MovRM64(E, REG_RAX, REG_R14, 0);
               X64_MovMR64(E, REG_R15, Instr^.Imm32 * 8, REG_RAX);
-              X64_JmpLabel(E, LblDone);
-              EmitBindLabel(E, LblSlow);
-              EmitCallHelper(E, @JITHelper_StoreGlobalSlow, 4, OrigPC, Instr^.Imm32, 0);
-              EmitBindLabel(E, LblDone);
+              EmitBindLabel(E, LblResume);
             end
             else
-              EmitCallHelper(E, @JITHelper_StoreGlobalSlow, 4, OrigPC, Instr^.Imm32, 0);
+            begin
+              { Inline fast path for raw global stores even inside string-using functions! }
+              LblResume := EmitAllocLabel(E);
+              LblSlow := EmitAllocColdHelper(E, @JITHelper_StoreGlobalSlow, 4,
+                OrigPC, Instr^.Imm32, 0, 0, LblResume);
+              X64_MovRR64(E, REG_RDX, REG_R14);
+              X64_AluRR64(E, $29, REG_RDX, REG_RDI);
+              X64_JccLabel(E, CC_E, LblSlow);
+              X64_ShrR64_Imm(E, REG_RDX, 3);
+              X64_AluRM64(E, $03, REG_RDX, REG_R12, gCtxOff.StackKindsPtr);
+              X64_CmpMI8(E, REG_RDX, -1, 0);
+              X64_JccLabel(E, CC_NE, LblSlow);
+              X64_MovRM64(E, REG_RCX, REG_R12, gCtxOff.GlobalKindsPtr);
+              X64_CmpMI8(E, REG_RCX, Instr^.Imm32, 0);
+              X64_JccLabel(E, CC_NE, LblSlow);
+              X64_SubRI64(E, REG_R14, 8);
+              X64_MovRM64(E, REG_RAX, REG_R14, 0);
+              X64_MovMR64(E, REG_R15, Instr^.Imm32 * 8, REG_RAX);
+              EmitBindLabel(E, LblResume);
+            end;
           end;
         end;
 
@@ -5090,7 +5927,7 @@ begin
         begin
           if (Instr^.ArgA >= 0) and (Instr^.ArgA < FuncLocalCount) then
           begin
-            if not MayUseStrings then
+            if not LocalMayBeStr[Instr^.ArgA] then
               X64_MovMI32_64(E, REG_R13, Instr^.ArgA * 8, 0)
             else
             begin
@@ -5706,8 +6543,11 @@ begin
       {--- Host Callback & Cross-Module Calls ---}
       opCallHost:
         begin
-          EmitFlushBudget(E, BlockOps, OrigPC);
-          EmitCallHelper(E, @JITHelper_CallHost, 3, OrigPC, Instr^.Imm32);
+          if not EmitTryInlineMathHost(E, M, Instr^.Imm32) then
+          begin
+            EmitFlushBudget(E, BlockOps, OrigPC);
+            EmitCallHelper(E, @JITHelper_CallHost, 3, OrigPC, Instr^.Imm32);
+          end;
         end;
 
       opCallExternal:

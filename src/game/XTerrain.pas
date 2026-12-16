@@ -256,21 +256,64 @@ end;
 
 { @routine $80D024 TXTerrain_Update }
 procedure TXTerrain.Update;
-var X, Y: Integer; Cell: TXCliffInf;
+var
+  X, Y, W, H: Integer;
+  HasCliffData: Boolean;
+
+  function IsCellEmptyCliff(CX, CY: Integer): Boolean;
+  begin
+    with TerrainData.Cliffs[CX, CY] do
+      Result := (TerrainData.Objects[CX, CY] = nil) and
+        (TerrainData.OtherObjects[CX, CY] = nil) and
+        (EdgeX <= -1) and
+        (Corners[0, 0] = 0) and (Corners[0, 1] = 0) and
+        (Corners[1, 0] = 0) and (Corners[1, 1] = 0) and
+        (not Flags[0, 0]) and (not Flags[0, 1]) and
+        (not Flags[1, 0]) and (not Flags[1, 1]);
+  end;
+
 begin
-  for X := 0 to Width - 1 do
-    for Y := 0 to Height - 1 do
+  W := Width;
+  H := Height;
+  HasCliffData := False;
+  if Assigned(TerrainData) and (W > 0) and (H > 0) then
+  begin
+    for X := 0 to W - 1 do
+      for Y := 0 to H - 1 do
+      begin
+        TerrainData.Cliffs[X, Y].NeedsUpdate := True;
+        if (not HasCliffData) and (not IsCellEmptyCliff(X, Y)) then
+          HasCliffData := True;
+      end;
+    if High(TerrainData.BlockBounds) >= 0 then
+      for X := 0 to High(TerrainData.BlockBounds) do
+        for Y := 0 to High(TerrainData.BlockBounds[X]) do
+          TerrainData.BlockBounds[X, Y].Valid := False;
+    TerrainData.BoundsValid := False;
+    TerrainData.TextureDirty := True;
+    if HasCliffData then
     begin
-      Cell := TerrainData.GetCliffInf(X, Y);
-      Cell.NeedsUpdate := True;
-      TerrainData.SetCliffInf(X, Y, Cell);
-    end;
-  for X := 0 to Width - 1 do
-    for Y := 0 to Height - 1 do
+      for X := 0 to W - 1 do
+        for Y := 0 to H - 1 do
+        begin
+          if not IsCellEmptyCliff(X, Y) then
+          begin
+            UpdateCliffProxy(X, Y);
+            UpdateCliffProxyHeight(X, Y);
+          end
+          else
+            TerrainData.Cliffs[X, Y].NeedsUpdate := False;
+        end;
+    end
+    else
     begin
-      UpdateCliffProxy(X, Y);
-      UpdateCliffProxyHeight(X, Y);
+      for X := 0 to W - 1 do
+        for Y := 0 to H - 1 do
+          TerrainData.Cliffs[X, Y].NeedsUpdate := False;
     end;
+    if Assigned(FHeightField) then
+      FHeightField.DoChangeSectors;
+  end;
   TXTerrainBorders(Borders).NormalizeTerrainData;
   TXTerrainBorders(Borders).ReinitHF;
 end;
@@ -803,130 +846,175 @@ end;
 
 { @routine $80F4A8 TXTerrain_RaiseTerrain }
 procedure TXTerrain.RaiseTerrain(X, Y: Integer; Square: Boolean; Radius: Byte; Delta: Single);
-var I, J, CellX, CellY: Integer;
-  Cell: TXCliffInf;
+var
+  I, J, CellX, CellY, HalfW, HalfH, R1, MinI, MaxI, MinJ, MaxJ: Integer;
 begin
   if Assigned(TerrainData) and Assigned(FHeightField) then
   begin
     TerrainData.RaiseTerrain(X, Y, Square, Radius, Delta);
-    for I := X - Succ(Radius) to X + Succ(Radius) do
-      for J := Y - Succ(Radius) to Y + Succ(Radius) do
-        with TerrainData do
-          if CheckRange(I, J) then
-          begin
-            CellX := I + Width div 2;
-            CellY := -J + Height div 2;
-            Cell := GetCliffInf(CellX, CellY);
-            Cell.NeedsUpdate := True;
-            SetCliffInf(CellX, CellY, Cell);
-            UpdateCliffProxyHeight(CellX, CellY);
-          end;
+    HalfW := TerrainData.Width div 2;
+    HalfH := TerrainData.Height div 2;
+    R1 := Succ(Integer(Radius));
+    MinI := X - R1; if MinI < -HalfW then MinI := -HalfW;
+    MaxI := X + R1; if MaxI > HalfW then MaxI := HalfW;
+    MinJ := Y - R1; if MinJ < -HalfH then MinJ := -HalfH;
+    MaxJ := Y + R1; if MaxJ > HalfH then MaxJ := HalfH;
+    for I := MinI to MaxI do
+    begin
+      CellX := I + HalfW;
+      if (CellX < 0) or (CellX >= TerrainData.Width) then Continue;
+      for J := MinJ to MaxJ do
+      begin
+        CellY := -J + HalfH;
+        if (CellY < 0) or (CellY >= TerrainData.Height) then Continue;
+        TerrainData.Cliffs[CellX, CellY].NeedsUpdate := True;
+        if TerrainData.Objects[CellX, CellY] <> nil then
+          UpdateCliffProxyHeight(CellX, CellY);
+      end;
+    end;
     FHeightField.StructureChanged;
-    TXTerrainBorders(Borders).RaiseTerrain(X, Y, Square, Radius, Delta);
+    if (Abs(X) + Integer(Radius) + 2 >= HalfW) or (Abs(Y) + Integer(Radius) + 2 >= HalfH) then
+      TXTerrainBorders(Borders).RaiseTerrain(X, Y, Square, Radius, Delta);
   end;
 end;
 { @end $80F4A8 }
 
 { @routine $80F5DC TXTerrain_LowerTerrain }
 procedure TXTerrain.LowerTerrain(X, Y: Integer; Square: Boolean; Radius: Byte; Delta: Single);
-var I, J, CellX, CellY: Integer;
-  Cell: TXCliffInf;
+var
+  I, J, CellX, CellY, HalfW, HalfH, R1, MinI, MaxI, MinJ, MaxJ: Integer;
 begin
   if Assigned(TerrainData) and Assigned(FHeightField) then
   begin
     TerrainData.LowerTerrain(X, Y, Square, Radius, Delta);
-    for I := X - Succ(Radius) to X + Succ(Radius) do
-      for J := Y - Succ(Radius) to Y + Succ(Radius) do
-        with TerrainData do
-          if CheckRange(I, J) then
-          begin
-            CellX := I + Width div 2;
-            CellY := -J + Height div 2;
-            Cell := GetCliffInf(CellX, CellY);
-            Cell.NeedsUpdate := True;
-            SetCliffInf(CellX, CellY, Cell);
-            UpdateCliffProxyHeight(CellX, CellY);
-          end;
+    HalfW := TerrainData.Width div 2;
+    HalfH := TerrainData.Height div 2;
+    R1 := Succ(Integer(Radius));
+    MinI := X - R1; if MinI < -HalfW then MinI := -HalfW;
+    MaxI := X + R1; if MaxI > HalfW then MaxI := HalfW;
+    MinJ := Y - R1; if MinJ < -HalfH then MinJ := -HalfH;
+    MaxJ := Y + R1; if MaxJ > HalfH then MaxJ := HalfH;
+    for I := MinI to MaxI do
+    begin
+      CellX := I + HalfW;
+      if (CellX < 0) or (CellX >= TerrainData.Width) then Continue;
+      for J := MinJ to MaxJ do
+      begin
+        CellY := -J + HalfH;
+        if (CellY < 0) or (CellY >= TerrainData.Height) then Continue;
+        TerrainData.Cliffs[CellX, CellY].NeedsUpdate := True;
+        if TerrainData.Objects[CellX, CellY] <> nil then
+          UpdateCliffProxyHeight(CellX, CellY);
+      end;
+    end;
     FHeightField.StructureChanged;
-    TXTerrainBorders(Borders).LowerTerrain(X, Y, Square, Radius, Delta);
+    if (Abs(X) + Integer(Radius) + 2 >= HalfW) or (Abs(Y) + Integer(Radius) + 2 >= HalfH) then
+      TXTerrainBorders(Borders).LowerTerrain(X, Y, Square, Radius, Delta);
   end;
 end;
 { @end $80F5DC }
 
 { @routine $80F710 TXTerrain_Plateau }
 procedure TXTerrain.Plateau(X, Y: Integer; Circular: Boolean; Radius: Byte; Apply: Boolean);
-var I, J, CellX, CellY: Integer;
-  Cell: TXCliffInf;
+var
+  I, J, CellX, CellY, HalfW, HalfH, R1, MinI, MaxI, MinJ, MaxJ: Integer;
 begin
   if Assigned(TerrainData) and Assigned(FHeightField) then
   begin
     TerrainData.Plateau(X, Y, Circular, Radius, Apply);
-    for I := X - Succ(Radius) to X + Succ(Radius) do
-      for J := Y - Succ(Radius) to Y + Succ(Radius) do
-        with TerrainData do
-          if CheckRange(I, J) then
-          begin
-            CellX := I + Width div 2;
-            CellY := -J + Height div 2;
-            Cell := GetCliffInf(CellX, CellY);
-            Cell.NeedsUpdate := True;
-            SetCliffInf(CellX, CellY, Cell);
-            UpdateCliffProxyHeight(CellX, CellY);
-          end;
+    HalfW := TerrainData.Width div 2;
+    HalfH := TerrainData.Height div 2;
+    R1 := Succ(Integer(Radius));
+    MinI := X - R1; if MinI < -HalfW then MinI := -HalfW;
+    MaxI := X + R1; if MaxI > HalfW then MaxI := HalfW;
+    MinJ := Y - R1; if MinJ < -HalfH then MinJ := -HalfH;
+    MaxJ := Y + R1; if MaxJ > HalfH then MaxJ := HalfH;
+    for I := MinI to MaxI do
+    begin
+      CellX := I + HalfW;
+      if (CellX < 0) or (CellX >= TerrainData.Width) then Continue;
+      for J := MinJ to MaxJ do
+      begin
+        CellY := -J + HalfH;
+        if (CellY < 0) or (CellY >= TerrainData.Height) then Continue;
+        TerrainData.Cliffs[CellX, CellY].NeedsUpdate := True;
+        if TerrainData.Objects[CellX, CellY] <> nil then
+          UpdateCliffProxyHeight(CellX, CellY);
+      end;
+    end;
     FHeightField.StructureChanged;
-    TXTerrainBorders(Borders).Plateau(X, Y, Circular, Radius, Apply);
+    if (not Apply) or (Abs(X) + Integer(Radius) + 2 >= HalfW) or (Abs(Y) + Integer(Radius) + 2 >= HalfH) then
+      TXTerrainBorders(Borders).Plateau(X, Y, Circular, Radius, Apply);
   end;
 end;
 { @end $80F710 }
 
 { @routine $80F848 TXTerrain_Smooth }
 procedure TXTerrain.Smooth(X, Y: Integer; Circular: Boolean; Radius: Byte);
-var I, J, CellX, CellY: Integer;
-  Cell: TXCliffInf;
+var
+  I, J, CellX, CellY, HalfW, HalfH, R1, MinI, MaxI, MinJ, MaxJ: Integer;
 begin
   if Assigned(TerrainData) and Assigned(FHeightField) then
   begin
     TerrainData.Smooth(X, Y, Circular, Radius);
-    for I := X - Succ(Radius) to X + Succ(Radius) do
-      for J := Y - Succ(Radius) to Y + Succ(Radius) do
-        with TerrainData do
-          if CheckRange(I, J) then
-          begin
-            CellX := I + Width div 2;
-            CellY := -J + Height div 2;
-            Cell := GetCliffInf(CellX, CellY);
-            Cell.NeedsUpdate := True;
-            SetCliffInf(CellX, CellY, Cell);
-            UpdateCliffProxyHeight(CellX, CellY);
-          end;
+    HalfW := TerrainData.Width div 2;
+    HalfH := TerrainData.Height div 2;
+    R1 := Succ(Integer(Radius));
+    MinI := X - R1; if MinI < -HalfW then MinI := -HalfW;
+    MaxI := X + R1; if MaxI > HalfW then MaxI := HalfW;
+    MinJ := Y - R1; if MinJ < -HalfH then MinJ := -HalfH;
+    MaxJ := Y + R1; if MaxJ > HalfH then MaxJ := HalfH;
+    for I := MinI to MaxI do
+    begin
+      CellX := I + HalfW;
+      if (CellX < 0) or (CellX >= TerrainData.Width) then Continue;
+      for J := MinJ to MaxJ do
+      begin
+        CellY := -J + HalfH;
+        if (CellY < 0) or (CellY >= TerrainData.Height) then Continue;
+        TerrainData.Cliffs[CellX, CellY].NeedsUpdate := True;
+        if TerrainData.Objects[CellX, CellY] <> nil then
+          UpdateCliffProxyHeight(CellX, CellY);
+      end;
+    end;
     FHeightField.StructureChanged;
-    TXTerrainBorders(Borders).Smooth(X, Y, Circular, Radius);
+    if (Abs(X) + Integer(Radius) + 2 >= HalfW) or (Abs(Y) + Integer(Radius) + 2 >= HalfH) then
+      TXTerrainBorders(Borders).Smooth(X, Y, Circular, Radius);
   end;
 end;
 { @end $80F848 }
 
 { @routine $80F978 TXTerrain_RandomHeight }
 procedure TXTerrain.RandomHeight(X, Y: Integer; Circular: Boolean; Radius: Byte; Amplitude: Single);
-var I, J, CellX, CellY: Integer;
-  Cell: TXCliffInf;
+var
+  I, J, CellX, CellY, HalfW, HalfH, R1, MinI, MaxI, MinJ, MaxJ: Integer;
 begin
   if Assigned(TerrainData) and Assigned(FHeightField) then
   begin
     TerrainData.RandomHeight(X, Y, Circular, Radius, Amplitude);
-    for I := X - Succ(Radius) to X + Succ(Radius) do
-      for J := Y - Succ(Radius) to Y + Succ(Radius) do
-        with TerrainData do
-          if CheckRange(I, J) then
-          begin
-            CellX := I + Width div 2;
-            CellY := -J + Height div 2;
-            Cell := GetCliffInf(CellX, CellY);
-            Cell.NeedsUpdate := True;
-            SetCliffInf(CellX, CellY, Cell);
-            UpdateCliffProxyHeight(CellX, CellY);
-          end;
+    HalfW := TerrainData.Width div 2;
+    HalfH := TerrainData.Height div 2;
+    R1 := Succ(Integer(Radius));
+    MinI := X - R1; if MinI < -HalfW then MinI := -HalfW;
+    MaxI := X + R1; if MaxI > HalfW then MaxI := HalfW;
+    MinJ := Y - R1; if MinJ < -HalfH then MinJ := -HalfH;
+    MaxJ := Y + R1; if MaxJ > HalfH then MaxJ := HalfH;
+    for I := MinI to MaxI do
+    begin
+      CellX := I + HalfW;
+      if (CellX < 0) or (CellX >= TerrainData.Width) then Continue;
+      for J := MinJ to MaxJ do
+      begin
+        CellY := -J + HalfH;
+        if (CellY < 0) or (CellY >= TerrainData.Height) then Continue;
+        TerrainData.Cliffs[CellX, CellY].NeedsUpdate := True;
+        if TerrainData.Objects[CellX, CellY] <> nil then
+          UpdateCliffProxyHeight(CellX, CellY);
+      end;
+    end;
     FHeightField.StructureChanged;
-    TXTerrainBorders(Borders).RandomHeight(X, Y, Circular, Radius, Amplitude);
+    if (Abs(X) + Integer(Radius) + 2 >= HalfW) or (Abs(Y) + Integer(Radius) + 2 >= HalfH) then
+      TXTerrainBorders(Borders).RandomHeight(X, Y, Circular, Radius, Amplitude);
   end;
 end;
 { @end $80F978 }

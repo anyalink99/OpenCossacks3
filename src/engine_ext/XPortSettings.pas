@@ -46,24 +46,40 @@ const
   cVSyncOn       = 1;
   cVSyncAdaptive = 2;
 
+  cFpsOverlayOff      = 0;
+  cFpsOverlaySimple   = 1;
+  cFpsOverlayDetailed = 2;
+
+  cCornerTopLeft     = 0;
+  cCornerTopRight    = 1;
+  cCornerBottomLeft  = 2;
+  cCornerBottomRight = 3;
+
 type
   PPortSettings = ^TPortSettings;
   TPortSettings = record
     ScriptJIT64: Boolean;                { default True }
     FastBoot: Boolean;                   { default True }
-    ShowFpsOverlay: Boolean;             { default True }
+    ShowFpsOverlay: Boolean;             { default True; synced with FpsOverlayMode > 0 }
+    FpsOverlayMode: Integer;             { 0 = Off, 1 = FPS, 2 = FPS+ms+RAM; default 1 }
+    FpsOverlayCorner: Integer;           { 0 = TopLeft, 1 = TopRight, 2 = BottomLeft, 3 = BottomRight; default 1 }
     FpsLimit: Integer;                   { 0 = Unlimited, 60, 120, 144, 240; default 0 }
     VSyncMode: Integer;                  { 0 = Off, 1 = On, 2 = Adaptive; default 0 }
     BorderlessFullscreen: Boolean;       { default False }
+    RefreshRateHz: Integer;              { 0 = Auto/Monitor native max; default 0 }
+    FastUnitResponse: Boolean;           { default True }
     AudioDisableHRTF: Boolean;           { default True }
     AudioOutputLimiter: Boolean;         { default True }
     AudioMaxVoices: Integer;             { 64, 128, 256; default 256 }
     ExtendedCameraZoom: Boolean;         { default True }
     CameraZoomSpeed: Single;             { 0.5..3.0; default 1.2 }
     ReplayScrubberEnabled: Boolean;      { default True }
-    ReplaySnapshotIntervalSec: Integer;  { 10, 15, 30, 60; default 15 }
+    ReplayAutoSnapshots: Boolean;        { default True }
+    ReplaySnapshotIntervalSec: Integer;  { 10..300; default 30 }
+    ReplaySnapshotMinRealSec: Integer;   { 5..300; default 25 (min wall-clock sec between auto snapshots) }
     ReplayMaxSnapshots: Integer;         { 16, 32, 48, 64, 120; default 48 }
     ShowReplayHud: Boolean;              { default True }
+    ReplayOverlayCollapsed: Boolean;     { default False }
   end;
 
 var
@@ -78,12 +94,20 @@ function SavePortSettings(const IniPath: AnsiString = cPortSettingsIniFile): Boo
 
 function WriteOpenALSoftConfig(const S: TPortSettings; const AlSoftPath: AnsiString): Boolean;
 
+procedure SetFpsOverlayMode(var S: TPortSettings; Mode: Integer);
+procedure SetShowFpsOverlay(var S: TPortSettings; Show: Boolean);
+
 procedure CycleFpsLimit(var S: TPortSettings);
 procedure CycleVSyncMode(var S: TPortSettings);
+procedure CycleFpsOverlayMode(var S: TPortSettings);
+procedure CycleFpsOverlayCorner(var S: TPortSettings);
 procedure CycleReplaySnapshotInterval(var S: TPortSettings);
 
 function FpsLimitToString(FpsLimit: Integer): AnsiString;
 function VSyncModeToString(VSyncMode: Integer): AnsiString;
+function FpsOverlayModeToString(Mode: Integer): AnsiString;
+function FpsOverlayCornerToString(Corner: Integer): AnsiString;
+function RefreshRateToString(Hz: Integer): AnsiString;
 
 function RunPortSettingsSelfTest: Boolean;
 
@@ -95,24 +119,34 @@ var
   gLastAudioDisableHRTF: Boolean = True;
   gLastAudioOutputLimiter: Boolean = True;
   gLastAudioMaxVoices: Integer = 256;
+  gFpsSyncBaselineValid: Boolean = False;
+  gLastFpsOverlayMode: Integer = cFpsOverlaySimple;
+  gLastShowFpsOverlay: Boolean = True;
 
 function DefaultPortSettings: TPortSettings;
 begin
   Result.ScriptJIT64 := True;
   Result.FastBoot := True;
   Result.ShowFpsOverlay := True;
+  Result.FpsOverlayMode := cFpsOverlaySimple;
+  Result.FpsOverlayCorner := cCornerTopRight;
   Result.FpsLimit := 0;
   Result.VSyncMode := cVSyncOff;
   Result.BorderlessFullscreen := False;
+  Result.RefreshRateHz := 0;
+  Result.FastUnitResponse := True;
   Result.AudioDisableHRTF := True;
   Result.AudioOutputLimiter := True;
   Result.AudioMaxVoices := 256;
   Result.ExtendedCameraZoom := True;
   Result.CameraZoomSpeed := 1.2;
   Result.ReplayScrubberEnabled := True;
-  Result.ReplaySnapshotIntervalSec := 15;
+  Result.ReplayAutoSnapshots := True;
+  Result.ReplaySnapshotIntervalSec := 30;
+  Result.ReplaySnapshotMinRealSec := 25;
   Result.ReplayMaxSnapshots := 48;
   Result.ShowReplayHud := True;
+  Result.ReplayOverlayCollapsed := False;
 end;
 
 function ClampInt(Value, MinVal, MaxVal: Integer): Integer;
@@ -145,6 +179,8 @@ begin
     Result := 120
   else if Value <= 144 then
     Result := 144
+  else if Value <= 165 then
+    Result := 165
   else
     Result := 240;
 end;
@@ -161,14 +197,15 @@ end;
 
 function NormalizeReplayInterval(Value: Integer): Integer;
 begin
-  if Value <= 10 then
-    Result := 10
-  else if Value <= 15 then
-    Result := 15
-  else if Value <= 30 then
-    Result := 30
+  Result := ClampInt(Value, 10, 300);
+end;
+
+function NormalizeRefreshRateHz(Value: Integer): Integer;
+begin
+  if Value <= 0 then
+    Result := 0
   else
-    Result := 60;
+    Result := ClampInt(Value, 24, 1000);
 end;
 
 function NormalizeReplayMaxSnapshots(Value: Integer): Integer;
@@ -187,12 +224,32 @@ end;
 
 procedure NormalizePortSettings(var S: TPortSettings);
 begin
+  S.FpsOverlayMode := ClampInt(S.FpsOverlayMode, cFpsOverlayOff, cFpsOverlayDetailed);
+  S.ShowFpsOverlay := S.FpsOverlayMode > cFpsOverlayOff;
+  S.FpsOverlayCorner := ClampInt(S.FpsOverlayCorner, cCornerTopLeft, cCornerBottomRight);
   S.FpsLimit := NormalizeFpsLimit(S.FpsLimit);
   S.VSyncMode := ClampInt(S.VSyncMode, cVSyncOff, cVSyncAdaptive);
+  S.RefreshRateHz := NormalizeRefreshRateHz(S.RefreshRateHz);
   S.AudioMaxVoices := NormalizeAudioMaxVoices(S.AudioMaxVoices);
   S.CameraZoomSpeed := ClampSingle(S.CameraZoomSpeed, 0.5, 3.0);
   S.ReplaySnapshotIntervalSec := NormalizeReplayInterval(S.ReplaySnapshotIntervalSec);
+  S.ReplaySnapshotMinRealSec := ClampInt(S.ReplaySnapshotMinRealSec, 5, 300);
   S.ReplayMaxSnapshots := NormalizeReplayMaxSnapshots(S.ReplayMaxSnapshots);
+end;
+
+procedure SetFpsOverlayMode(var S: TPortSettings; Mode: Integer);
+begin
+  S.FpsOverlayMode := ClampInt(Mode, cFpsOverlayOff, cFpsOverlayDetailed);
+  S.ShowFpsOverlay := S.FpsOverlayMode > cFpsOverlayOff;
+end;
+
+procedure SetShowFpsOverlay(var S: TPortSettings; Show: Boolean);
+begin
+  S.ShowFpsOverlay := Show;
+  if not Show then
+    S.FpsOverlayMode := cFpsOverlayOff
+  else if S.FpsOverlayMode <= cFpsOverlayOff then
+    S.FpsOverlayMode := cFpsOverlaySimple;
 end;
 
 function FormatSingleInvariant(Value: Single): AnsiString;
@@ -253,6 +310,35 @@ begin
   gAudioBaselineValid := True;
 end;
 
+procedure RecordFpsOverlayBaseline(const S: TPortSettings);
+begin
+  gLastFpsOverlayMode := S.FpsOverlayMode;
+  gLastShowFpsOverlay := S.ShowFpsOverlay;
+  gFpsSyncBaselineValid := True;
+end;
+
+procedure ReconcileFpsOverlayFields(var S: TPortSettings);
+begin
+  { Keep FpsOverlayMode and legacy ShowFpsOverlay synchronized regardless of
+    which field a caller mutated before calling SavePortSettings. }
+  if gFpsSyncBaselineValid then
+  begin
+    if S.FpsOverlayMode <> gLastFpsOverlayMode then
+      SetFpsOverlayMode(S, S.FpsOverlayMode)
+    else if S.ShowFpsOverlay <> gLastShowFpsOverlay then
+      SetShowFpsOverlay(S, S.ShowFpsOverlay)
+    else
+      SetFpsOverlayMode(S, S.FpsOverlayMode);
+  end
+  else
+  begin
+    if (not S.ShowFpsOverlay) and (S.FpsOverlayMode = cFpsOverlaySimple) then
+      S.FpsOverlayMode := cFpsOverlayOff
+    else
+      SetFpsOverlayMode(S, S.FpsOverlayMode);
+  end;
+end;
+
 function AudioSettingsChanged(const S: TPortSettings): Boolean;
 begin
   if not gAudioBaselineValid then
@@ -295,6 +381,7 @@ begin
   if not FileExists(PathToUse) then
   begin
     RecordAudioBaseline(gPortSettings);
+    RecordFpsOverlayBaseline(gPortSettings);
     Exit;
   end;
 
@@ -328,14 +415,33 @@ begin
         gPortSettings.FastBoot := ReadIniBoolFlexible(Ini, cPortSettingsFastBootSec,
           'SkipHelloScreen', gPortSettings.FastBoot);
 
-      gPortSettings.ShowFpsOverlay := ReadIniBoolFlexible(Ini, cPortSettingsSection,
-        'ShowFpsOverlay', gPortSettings.ShowFpsOverlay);
+      if Ini.ValueExists(cPortSettingsSection, 'FpsOverlayMode') then
+      begin
+        gPortSettings.FpsOverlayMode := Ini.ReadInteger(cPortSettingsSection,
+          'FpsOverlayMode', gPortSettings.FpsOverlayMode);
+        gPortSettings.ShowFpsOverlay := gPortSettings.FpsOverlayMode > cFpsOverlayOff;
+      end
+      else if Ini.ValueExists(cPortSettingsSection, 'ShowFpsOverlay') then
+      begin
+        gPortSettings.ShowFpsOverlay := ReadIniBoolFlexible(Ini, cPortSettingsSection,
+          'ShowFpsOverlay', gPortSettings.ShowFpsOverlay);
+        if gPortSettings.ShowFpsOverlay then
+          gPortSettings.FpsOverlayMode := cFpsOverlaySimple
+        else
+          gPortSettings.FpsOverlayMode := cFpsOverlayOff;
+      end;
+      gPortSettings.FpsOverlayCorner := Ini.ReadInteger(cPortSettingsSection,
+        'FpsOverlayCorner', gPortSettings.FpsOverlayCorner);
       gPortSettings.FpsLimit := Ini.ReadInteger(cPortSettingsSection,
         'FpsLimit', gPortSettings.FpsLimit);
       gPortSettings.VSyncMode := Ini.ReadInteger(cPortSettingsSection,
         'VSyncMode', gPortSettings.VSyncMode);
       gPortSettings.BorderlessFullscreen := ReadIniBoolFlexible(Ini, cPortSettingsSection,
         'BorderlessFullscreen', gPortSettings.BorderlessFullscreen);
+      gPortSettings.RefreshRateHz := Ini.ReadInteger(cPortSettingsSection,
+        'RefreshRateHz', gPortSettings.RefreshRateHz);
+      gPortSettings.FastUnitResponse := ReadIniBoolFlexible(Ini, cPortSettingsSection,
+        'FastUnitResponse', gPortSettings.FastUnitResponse);
 
       gPortSettings.AudioDisableHRTF := ReadIniBoolFlexible(Ini, cPortSettingsSection,
         'AudioDisableHRTF', gPortSettings.AudioDisableHRTF);
@@ -352,15 +458,22 @@ begin
 
       gPortSettings.ReplayScrubberEnabled := ReadIniBoolFlexible(Ini, cPortSettingsSection,
         'ReplayScrubberEnabled', gPortSettings.ReplayScrubberEnabled);
+      gPortSettings.ReplayAutoSnapshots := ReadIniBoolFlexible(Ini, cPortSettingsSection,
+        'ReplayAutoSnapshots', gPortSettings.ReplayAutoSnapshots);
       gPortSettings.ReplaySnapshotIntervalSec := Ini.ReadInteger(cPortSettingsSection,
         'ReplaySnapshotIntervalSec', gPortSettings.ReplaySnapshotIntervalSec);
+      gPortSettings.ReplaySnapshotMinRealSec := Ini.ReadInteger(cPortSettingsSection,
+        'ReplaySnapshotMinRealSec', gPortSettings.ReplaySnapshotMinRealSec);
       gPortSettings.ReplayMaxSnapshots := Ini.ReadInteger(cPortSettingsSection,
         'ReplayMaxSnapshots', gPortSettings.ReplayMaxSnapshots);
       gPortSettings.ShowReplayHud := ReadIniBoolFlexible(Ini, cPortSettingsSection,
         'ShowReplayHud', gPortSettings.ShowReplayHud);
+      gPortSettings.ReplayOverlayCollapsed := ReadIniBoolFlexible(Ini, cPortSettingsSection,
+        'ReplayOverlayCollapsed', gPortSettings.ReplayOverlayCollapsed);
 
       NormalizePortSettings(gPortSettings);
       RecordAudioBaseline(gPortSettings);
+      RecordFpsOverlayBaseline(gPortSettings);
       Result := True;
     except
       Result := False;
@@ -431,7 +544,9 @@ begin
     gPortSettings := DefaultPortSettings;
     gPortSettingsLoaded := True;
   end;
+  ReconcileFpsOverlayFields(gPortSettings);
   NormalizePortSettings(gPortSettings);
+  RecordFpsOverlayBaseline(gPortSettings);
 
   PathToUse := Trim(IniPath);
   if PathToUse = '' then
@@ -475,9 +590,13 @@ begin
       Ini.WriteBool(cPortSettingsSection, 'ScriptJIT64', gPortSettings.ScriptJIT64);
       Ini.WriteBool(cPortSettingsSection, 'FastBoot', gPortSettings.FastBoot);
       Ini.WriteBool(cPortSettingsSection, 'ShowFpsOverlay', gPortSettings.ShowFpsOverlay);
+      Ini.WriteInteger(cPortSettingsSection, 'FpsOverlayMode', gPortSettings.FpsOverlayMode);
+      Ini.WriteInteger(cPortSettingsSection, 'FpsOverlayCorner', gPortSettings.FpsOverlayCorner);
       Ini.WriteInteger(cPortSettingsSection, 'FpsLimit', gPortSettings.FpsLimit);
       Ini.WriteInteger(cPortSettingsSection, 'VSyncMode', gPortSettings.VSyncMode);
       Ini.WriteBool(cPortSettingsSection, 'BorderlessFullscreen', gPortSettings.BorderlessFullscreen);
+      Ini.WriteInteger(cPortSettingsSection, 'RefreshRateHz', gPortSettings.RefreshRateHz);
+      Ini.WriteBool(cPortSettingsSection, 'FastUnitResponse', gPortSettings.FastUnitResponse);
 
       Ini.WriteBool(cPortSettingsSection, 'AudioDisableHRTF', gPortSettings.AudioDisableHRTF);
       Ini.WriteBool(cPortSettingsSection, 'AudioOutputLimiter', gPortSettings.AudioOutputLimiter);
@@ -488,9 +607,12 @@ begin
         FormatSingleInvariant(gPortSettings.CameraZoomSpeed));
 
       Ini.WriteBool(cPortSettingsSection, 'ReplayScrubberEnabled', gPortSettings.ReplayScrubberEnabled);
+      Ini.WriteBool(cPortSettingsSection, 'ReplayAutoSnapshots', gPortSettings.ReplayAutoSnapshots);
       Ini.WriteInteger(cPortSettingsSection, 'ReplaySnapshotIntervalSec', gPortSettings.ReplaySnapshotIntervalSec);
+      Ini.WriteInteger(cPortSettingsSection, 'ReplaySnapshotMinRealSec', gPortSettings.ReplaySnapshotMinRealSec);
       Ini.WriteInteger(cPortSettingsSection, 'ReplayMaxSnapshots', gPortSettings.ReplayMaxSnapshots);
       Ini.WriteBool(cPortSettingsSection, 'ShowReplayHud', gPortSettings.ShowReplayHud);
+      Ini.WriteBool(cPortSettingsSection, 'ReplayOverlayCollapsed', gPortSettings.ReplayOverlayCollapsed);
 
       { Keep [FastBoot] SkipHelloScreen synchronized with FastBoot }
       Ini.WriteBool(cPortSettingsFastBootSec, 'SkipHelloScreen', gPortSettings.FastBoot);
@@ -533,7 +655,8 @@ begin
     0:   S.FpsLimit := 60;
     60:  S.FpsLimit := 120;
     120: S.FpsLimit := 144;
-    144: S.FpsLimit := 240;
+    144: S.FpsLimit := 165;
+    165: S.FpsLimit := 240;
   else
     S.FpsLimit := 0;
   end;
@@ -549,15 +672,42 @@ begin
   end;
 end;
 
-procedure CycleReplaySnapshotInterval(var S: TPortSettings);
+procedure CycleFpsOverlayMode(var S: TPortSettings);
 begin
-  case NormalizeReplayInterval(S.ReplaySnapshotIntervalSec) of
-    10: S.ReplaySnapshotIntervalSec := 15;
-    15: S.ReplaySnapshotIntervalSec := 30;
-    30: S.ReplaySnapshotIntervalSec := 60;
+  case ClampInt(S.FpsOverlayMode, cFpsOverlayOff, cFpsOverlayDetailed) of
+    cFpsOverlayOff:    SetFpsOverlayMode(S, cFpsOverlaySimple);
+    cFpsOverlaySimple: SetFpsOverlayMode(S, cFpsOverlayDetailed);
+  else
+    SetFpsOverlayMode(S, cFpsOverlayOff);
+  end;
+end;
+
+procedure CycleFpsOverlayCorner(var S: TPortSettings);
+begin
+  case ClampInt(S.FpsOverlayCorner, cCornerTopLeft, cCornerBottomRight) of
+    cCornerTopLeft:    S.FpsOverlayCorner := cCornerTopRight;
+    cCornerTopRight:   S.FpsOverlayCorner := cCornerBottomLeft;
+    cCornerBottomLeft: S.FpsOverlayCorner := cCornerBottomRight;
+  else
+    S.FpsOverlayCorner := cCornerTopLeft;
+  end;
+end;
+
+procedure CycleReplaySnapshotInterval(var S: TPortSettings);
+var
+  Cur: Integer;
+begin
+  Cur := NormalizeReplayInterval(S.ReplaySnapshotIntervalSec);
+  if Cur < 15 then
+    S.ReplaySnapshotIntervalSec := 15
+  else if Cur < 30 then
+    S.ReplaySnapshotIntervalSec := 30
+  else if Cur < 60 then
+    S.ReplaySnapshotIntervalSec := 60
+  else if Cur < 120 then
+    S.ReplaySnapshotIntervalSec := 120
   else
     S.ReplaySnapshotIntervalSec := 10;
-  end;
 end;
 
 function FpsLimitToString(FpsLimit: Integer): AnsiString;
@@ -578,12 +728,41 @@ begin
   end;
 end;
 
+function FpsOverlayModeToString(Mode: Integer): AnsiString;
+begin
+  case Mode of
+    cFpsOverlaySimple:   Result := 'FPS';
+    cFpsOverlayDetailed: Result := 'FPS+ms+RAM';
+  else
+    Result := 'Off';
+  end;
+end;
+
+function FpsOverlayCornerToString(Corner: Integer): AnsiString;
+begin
+  case Corner of
+    cCornerTopLeft:     Result := 'Top-Left';
+    cCornerBottomLeft:  Result := 'Bottom-Left';
+    cCornerBottomRight: Result := 'Bottom-Right';
+  else
+    Result := 'Top-Right';
+  end;
+end;
+
+function RefreshRateToString(Hz: Integer): AnsiString;
+begin
+  if Hz <= 0 then
+    Result := 'Auto'
+  else
+    Result := IntToStr(Hz) + ' Hz';
+end;
+
 function RunPortSettingsSelfTest: Boolean;
 var
   SavedSettings: TPortSettings;
-  SavedLoaded, SavedAudioValid: Boolean;
-  SavedHRTF, SavedLimiter: Boolean;
-  SavedVoices: Integer;
+  SavedLoaded, SavedAudioValid, SavedFpsValid: Boolean;
+  SavedHRTF, SavedLimiter, SavedShowFps: Boolean;
+  SavedVoices, SavedFpsMode: Integer;
   S: TPortSettings;
   TempBuf: array[0..MAX_PATH] of AnsiChar;
   TempDir, TestDir, IniFile, AlSoftFile, Content: AnsiString;
@@ -598,23 +777,30 @@ begin
   SavedHRTF := gLastAudioDisableHRTF;
   SavedLimiter := gLastAudioOutputLimiter;
   SavedVoices := gLastAudioMaxVoices;
+  SavedFpsValid := gFpsSyncBaselineValid;
+  SavedFpsMode := gLastFpsOverlayMode;
+  SavedShowFps := gLastShowFpsOverlay;
 
   TestDir := '';
   try
     { 1. Verify defaults }
     S := DefaultPortSettings;
     if (not S.ScriptJIT64) or (not S.FastBoot) or (not S.ShowFpsOverlay) or
+       (S.FpsOverlayMode <> cFpsOverlaySimple) or (S.FpsOverlayCorner <> cCornerTopRight) or
        (S.FpsLimit <> 0) or (S.VSyncMode <> 0) or S.BorderlessFullscreen or
+       (S.RefreshRateHz <> 0) or (not S.FastUnitResponse) or
        (not S.AudioDisableHRTF) or (not S.AudioOutputLimiter) or (S.AudioMaxVoices <> 256) or
        (not S.ExtendedCameraZoom) or (Abs(S.CameraZoomSpeed - 1.2) > 0.01) or
-       (not S.ReplayScrubberEnabled) or (S.ReplaySnapshotIntervalSec <> 15) or
-       (S.ReplayMaxSnapshots <> 48) or (not S.ShowReplayHud) then
+       (not S.ReplayScrubberEnabled) or (not S.ReplayAutoSnapshots) or
+       (S.ReplaySnapshotIntervalSec <> 30) or (S.ReplaySnapshotMinRealSec <> 25) or
+       (S.ReplayMaxSnapshots <> 48) or (not S.ShowReplayHud) or S.ReplayOverlayCollapsed then
       Exit;
 
     { 2. Verify cycling helpers }
     CycleFpsLimit(S); if S.FpsLimit <> 60 then Exit;
     CycleFpsLimit(S); if S.FpsLimit <> 120 then Exit;
     CycleFpsLimit(S); if S.FpsLimit <> 144 then Exit;
+    CycleFpsLimit(S); if S.FpsLimit <> 165 then Exit;
     CycleFpsLimit(S); if S.FpsLimit <> 240 then Exit;
     CycleFpsLimit(S); if S.FpsLimit <> 0 then Exit;
 
@@ -622,17 +808,35 @@ begin
     CycleVSyncMode(S); if S.VSyncMode <> 2 then Exit;
     CycleVSyncMode(S); if S.VSyncMode <> 0 then Exit;
 
-    CycleReplaySnapshotInterval(S); if S.ReplaySnapshotIntervalSec <> 30 then Exit;
+    CycleFpsOverlayMode(S); if (S.FpsOverlayMode <> 2) or (not S.ShowFpsOverlay) then Exit;
+    CycleFpsOverlayMode(S); if (S.FpsOverlayMode <> 0) or S.ShowFpsOverlay then Exit;
+    CycleFpsOverlayMode(S); if (S.FpsOverlayMode <> 1) or (not S.ShowFpsOverlay) then Exit;
+
+    CycleFpsOverlayCorner(S); if S.FpsOverlayCorner <> cCornerBottomLeft then Exit;
+    CycleFpsOverlayCorner(S); if S.FpsOverlayCorner <> cCornerBottomRight then Exit;
+    CycleFpsOverlayCorner(S); if S.FpsOverlayCorner <> cCornerTopLeft then Exit;
+    CycleFpsOverlayCorner(S); if S.FpsOverlayCorner <> cCornerTopRight then Exit;
+
     CycleReplaySnapshotInterval(S); if S.ReplaySnapshotIntervalSec <> 60 then Exit;
+    CycleReplaySnapshotInterval(S); if S.ReplaySnapshotIntervalSec <> 120 then Exit;
     CycleReplaySnapshotInterval(S); if S.ReplaySnapshotIntervalSec <> 10 then Exit;
     CycleReplaySnapshotInterval(S); if S.ReplaySnapshotIntervalSec <> 15 then Exit;
+    CycleReplaySnapshotInterval(S); if S.ReplaySnapshotIntervalSec <> 30 then Exit;
 
-    { 3. Verify normalization }
+    { 3. Verify normalization & clamping }
     S.CameraZoomSpeed := 9.9;
     S.VSyncMode := 99;
     S.AudioMaxVoices := 100;
+    S.FpsOverlayMode := 7;
+    S.FpsOverlayCorner := -3;
+    S.RefreshRateHz := -50;
+    S.ReplaySnapshotIntervalSec := 500;
+    S.ReplaySnapshotMinRealSec := 1;
     NormalizePortSettings(S);
-    if (Abs(S.CameraZoomSpeed - 3.0) > 0.01) or (S.VSyncMode <> 2) or (S.AudioMaxVoices <> 128) then
+    if (Abs(S.CameraZoomSpeed - 3.0) > 0.01) or (S.VSyncMode <> 2) or (S.AudioMaxVoices <> 128) or
+       (S.FpsOverlayMode <> 2) or (not S.ShowFpsOverlay) or (S.FpsOverlayCorner <> 0) or
+       (S.RefreshRateHz <> 0) or (S.ReplaySnapshotIntervalSec <> 300) or
+       (S.ReplaySnapshotMinRealSec <> 5) then
       Exit;
 
     { 4. Verify polyglot INI round-trip + section preservation + alsoft.ini regeneration }
@@ -655,6 +859,8 @@ begin
       SL.Add('   LogFileEnabled = true');
       SL.Add('[CustomUserSection]');
       SL.Add('KeepMe=42');
+      SL.Add('[Win64Port]');
+      SL.Add('ShowFpsOverlay=0');
       SL.Add('[FastBoot]');
       SL.Add('SkipHelloScreen=true');
       SL.Add('section.end');
@@ -665,22 +871,31 @@ begin
 
     if not LoadPortSettings(IniFile) then
       Exit;
+    { Legacy ShowFpsOverlay=0 without FpsOverlayMode must yield FpsOverlayMode=0 }
+    if (gPortSettings.FpsOverlayMode <> 0) or gPortSettings.ShowFpsOverlay then
+      Exit;
 
     gPortSettings.ScriptJIT64 := False;
     gPortSettings.FastBoot := False;
-    gPortSettings.ShowFpsOverlay := False;
+    gPortSettings.FpsOverlayMode := cFpsOverlayDetailed;
+    gPortSettings.FpsOverlayCorner := cCornerBottomLeft;
     gPortSettings.FpsLimit := 144;
     gPortSettings.VSyncMode := cVSyncAdaptive;
     gPortSettings.BorderlessFullscreen := True;
+    gPortSettings.RefreshRateHz := 165;
+    gPortSettings.FastUnitResponse := False;
     gPortSettings.AudioDisableHRTF := False;
     gPortSettings.AudioOutputLimiter := False;
     gPortSettings.AudioMaxVoices := 128;
     gPortSettings.ExtendedCameraZoom := False;
     gPortSettings.CameraZoomSpeed := 2.25;
     gPortSettings.ReplayScrubberEnabled := False;
-    gPortSettings.ReplaySnapshotIntervalSec := 30;
+    gPortSettings.ReplayAutoSnapshots := False;
+    gPortSettings.ReplaySnapshotIntervalSec := 45;
+    gPortSettings.ReplaySnapshotMinRealSec := 60;
     gPortSettings.ReplayMaxSnapshots := 64;
     gPortSettings.ShowReplayHud := False;
+    gPortSettings.ReplayOverlayCollapsed := True;
 
     if not SavePortSettings(IniFile) then
       Exit;
@@ -720,14 +935,20 @@ begin
     if not LoadPortSettings(IniFile) then
       Exit;
 
-    if gPortSettings.ScriptJIT64 or gPortSettings.FastBoot or gPortSettings.ShowFpsOverlay or
+    if gPortSettings.ScriptJIT64 or gPortSettings.FastBoot or (not gPortSettings.ShowFpsOverlay) or
+       (gPortSettings.FpsOverlayMode <> cFpsOverlayDetailed) or
+       (gPortSettings.FpsOverlayCorner <> cCornerBottomLeft) or
        (gPortSettings.FpsLimit <> 144) or (gPortSettings.VSyncMode <> cVSyncAdaptive) or
-       (not gPortSettings.BorderlessFullscreen) or
+       (not gPortSettings.BorderlessFullscreen) or (gPortSettings.RefreshRateHz <> 165) or
+       gPortSettings.FastUnitResponse or
        gPortSettings.AudioDisableHRTF or gPortSettings.AudioOutputLimiter or
        (gPortSettings.AudioMaxVoices <> 128) or
        gPortSettings.ExtendedCameraZoom or (Abs(gPortSettings.CameraZoomSpeed - 2.25) > 0.01) or
-       gPortSettings.ReplayScrubberEnabled or (gPortSettings.ReplaySnapshotIntervalSec <> 30) or
-       (gPortSettings.ReplayMaxSnapshots <> 64) or gPortSettings.ShowReplayHud then
+       gPortSettings.ReplayScrubberEnabled or gPortSettings.ReplayAutoSnapshots or
+       (gPortSettings.ReplaySnapshotIntervalSec <> 45) or
+       (gPortSettings.ReplaySnapshotMinRealSec <> 60) or
+       (gPortSettings.ReplayMaxSnapshots <> 64) or gPortSettings.ShowReplayHud or
+       (not gPortSettings.ReplayOverlayCollapsed) then
       Exit;
 
     Result := True;
@@ -744,6 +965,9 @@ begin
     gLastAudioDisableHRTF := SavedHRTF;
     gLastAudioOutputLimiter := SavedLimiter;
     gLastAudioMaxVoices := SavedVoices;
+    gFpsSyncBaselineValid := SavedFpsValid;
+    gLastFpsOverlayMode := SavedFpsMode;
+    gLastShowFpsOverlay := SavedShowFps;
   end;
 end;
 
@@ -751,5 +975,6 @@ initialization
   gPortSettings := DefaultPortSettings;
   gPortSettingsLoaded := False;
   gAudioBaselineValid := False;
+  gFpsSyncBaselineValid := False;
 
 end.

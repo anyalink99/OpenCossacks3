@@ -4096,7 +4096,11 @@ end;
 function DScriptGetAvailableResolutionsToActiveParser(awide: Boolean; aminwidth, aminheight: Integer): Boolean; stdcall;
 var
   I: Integer;
+  IsWide: Boolean;
   Node: TOSWParserStruct;
+  {$IFNDEF LINUX}
+  DefaultIdx, DesktopFreq, BestDefaultFreq: Integer;
+  {$ENDIF}
 begin
   Result := False;
   if DMScript.FActiveParser <> nil then
@@ -4106,29 +4110,44 @@ begin
     {$ENDIF}{$ENDIF}
     DMScript.FActiveParser.Clear;
     ReadVideoModes;
+    {$IFNDEF LINUX}
+    DesktopFreq := OSWGetCurrentRefreshRate;
+    DefaultIdx := -1;
+    BestDefaultFreq := -1;
+    for I := 1 to vNumberVideoModes - 1 do
+    begin
+      if (vVideoModes[I].ColorDepth <> 32) or (vVideoModes[I].Width < aminwidth) or
+        (vVideoModes[I].Height < aminheight) or (vVideoModes[I].Height = 0) then Continue;
+      IsWide := (vVideoModes[I].Width / vVideoModes[I].Height) >= 1.55;
+      if awide <> IsWide then Continue;
+      if (Screen.Width = vVideoModes[I].Width) and (Screen.Height = vVideoModes[I].Height) then
+      begin
+        if (DesktopFreq > 0) and (Integer(vVideoModes[I].MaxFrequency) = DesktopFreq) then
+        begin
+          DefaultIdx := I;
+          Break;
+        end;
+        if Integer(vVideoModes[I].MaxFrequency) > BestDefaultFreq then
+        begin
+          BestDefaultFreq := vVideoModes[I].MaxFrequency;
+          DefaultIdx := I;
+        end;
+      end;
+    end;
+    {$ENDIF}
     for I := {$IFDEF LINUX}0{$ELSE}1{$ENDIF} to vNumberVideoModes - 1 do
     begin
       {$IFDEF LINUX}
       if vVideoModes[I] = nil then Continue;
-      if vVideoModes[I]^.hdisplay < aminwidth then Continue;
-      if vVideoModes[I]^.vdisplay < aminheight then Continue;
-      if awide then
-      begin
-        if (Abs(vVideoModes[I]^.hdisplay / vVideoModes[I]^.vdisplay - 16/9) > 0.01) and
-          (Abs(vVideoModes[I]^.hdisplay / vVideoModes[I]^.vdisplay - 16/10) > 0.01) then Continue;
-      end
-      else if (Abs(vVideoModes[I]^.hdisplay / vVideoModes[I]^.vdisplay - 16/9) < 0.01) or
-        (Abs(vVideoModes[I]^.hdisplay / vVideoModes[I]^.vdisplay - 16/10) < 0.01) then Continue;
+      if (vVideoModes[I]^.hdisplay < aminwidth) or (vVideoModes[I]^.vdisplay < aminheight) or
+        (vVideoModes[I]^.vdisplay = 0) then Continue;
+      IsWide := (vVideoModes[I]^.hdisplay / vVideoModes[I]^.vdisplay) >= 1.55;
+      if awide <> IsWide then Continue;
       {$ELSE}
       if (vVideoModes[I].ColorDepth <> 32) or (vVideoModes[I].Width < aminwidth) or
-        (vVideoModes[I].Height < aminheight) then Continue;
-      if awide then
-      begin
-        if (Abs(vVideoModes[I].Width / vVideoModes[I].Height - 16/9) > 0.01) and
-          (Abs(vVideoModes[I].Width / vVideoModes[I].Height - 16/10) > 0.01) then Continue;
-      end
-      else if (Abs(vVideoModes[I].Width / vVideoModes[I].Height - 16/9) < 0.01) or
-        (Abs(vVideoModes[I].Width / vVideoModes[I].Height - 16/10) < 0.01) then Continue;
+        (vVideoModes[I].Height < aminheight) or (vVideoModes[I].Height = 0) then Continue;
+      IsWide := (vVideoModes[I].Width / vVideoModes[I].Height) >= 1.55;
+      if awide <> IsWide then Continue;
       {$ENDIF}
       Node := DMScript.FActiveParser.AddChild('*');
       Node.WriteAsInteger('index', I);
@@ -4136,15 +4155,16 @@ begin
       Node.WriteAsInteger('Width', vVideoModes[I]^.hdisplay);
       Node.WriteAsInteger('Height', vVideoModes[I]^.vdisplay);
       if (vVideoModes[I]^.hdisplay = Screen.Width) and (vVideoModes[I]^.vdisplay = Screen.Height) then
+        Node.WriteAsBoolean('Default', True);
       {$ELSE}
       Node.WriteAsInteger('Width', vVideoModes[I].Width);
       Node.WriteAsInteger('Height', vVideoModes[I].Height);
       Node.WriteAsInteger('ColorDepth', vVideoModes[I].ColorDepth);
       Node.WriteAsInteger('MaxFrequency', vVideoModes[I].MaxFrequency);
       Node.WriteAsString('Description', vVideoModes[I].Description);
-      if (Screen.Width = vVideoModes[I].Width) and (Screen.Height = vVideoModes[I].Height) then
-      {$ENDIF}
+      if I = DefaultIdx then
         Node.WriteAsBoolean('Default', True);
+      {$ENDIF}
     end;
     Result := True;
   end;

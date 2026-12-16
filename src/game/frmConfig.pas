@@ -113,6 +113,7 @@ type
     FCmbFpsLimit: TComboBox;
     FCmbVSyncMode: TComboBox;
     FChkBorderlessFullscreen: TCheckBox;
+    FCmbRefreshRateHz: TComboBox;
     FChkAudioDisableHRTF: TCheckBox;
     FChkAudioOutputLimiter: TCheckBox;
     FCmbAudioMaxVoices: TComboBox;
@@ -773,7 +774,7 @@ begin
         Selected := 0;
         if Assigned(Current) then Current := Current.GetChild(Option.ReadAsString('Name', ''));
         if (Current = nil) or (Current.ReadAsInteger('Width', 0) = 0) or
-           (Current.ReadAsInteger('Height', 0) = 0) or (Current.ReadAsInteger('Frequency', 0) = 0) then
+           (Current.ReadAsInteger('Height', 0) = 0) then
           {$IFDEF LINUX}
           Mode := GetIndexFromResolution(vVideoModes[0]^.hdisplay, vVideoModes[0]^.vdisplay, 32, 0)
           {$ELSE}
@@ -849,6 +850,9 @@ end;
 procedure TFormConfig.ApplyPage(Container: TWinControl);
 var
   I, J: Integer;
+  {$IFNDEF LINUX}
+  ModeIdx: Integer;
+  {$ENDIF}
   Control: TWinControl;
   Name, Value, Kind, Selected: AnsiString;
   Entry, Settings, Setting: TOSWParserStruct;
@@ -869,12 +873,16 @@ begin
               Config.ApplyEngineProperty(TOSWParserStruct(Control.Tag).ReadAsString('Name', ''),
                 IntToStr(vVideoModes[PtrInt(Items.Objects[ItemIndex])]^.vdisplay), '.Height');
               {$ELSE}
-              Config.ApplyEngineProperty(TOSWParserStruct(Control.Tag).ReadAsString('Name', ''),
-                IntToStr(vVideoModes[PtrInt(Items.Objects[ItemIndex])].Width), '.Width');
-              Config.ApplyEngineProperty(TOSWParserStruct(Control.Tag).ReadAsString('Name', ''),
-                IntToStr(vVideoModes[PtrInt(Items.Objects[ItemIndex])].Height), '.Height');
-              Config.ApplyEngineProperty(TOSWParserStruct(Control.Tag).ReadAsString('Name', ''),
-                IntToStr(vVideoModes[PtrInt(Items.Objects[ItemIndex])].MaxFrequency), '.Frequency');
+              ModeIdx := Integer(PtrInt(Items.Objects[ItemIndex]));
+              if (ModeIdx >= 0) and (ModeIdx < vNumberVideoModes) then
+              begin
+                Config.ApplyEngineProperty(TOSWParserStruct(Control.Tag).ReadAsString('Name', ''),
+                  IntToStr(vVideoModes[ModeIdx].Width), '.Width');
+                Config.ApplyEngineProperty(TOSWParserStruct(Control.Tag).ReadAsString('Name', ''),
+                  IntToStr(vVideoModes[ModeIdx].Height), '.Height');
+                Config.ApplyEngineProperty(TOSWParserStruct(Control.Tag).ReadAsString('Name', ''),
+                  IntToStr(vVideoModes[ModeIdx].MaxFrequency), '.Frequency');
+              end;
               {$ENDIF}
             end;
         end
@@ -1585,7 +1593,9 @@ begin
   FChkScriptJIT64 := AddCheck('Win64Port_ScriptJIT64', 'Enable x64 Script JIT Compiler (ScriptJIT64)');
   FChkFastBoot := AddCheck('Win64Port_FastBoot', 'Enable FastBoot & Skip Intro Splash (FastBoot)');
   FChkShowFpsOverlay := AddCheck('Win64Port_ShowFpsOverlay', 'Show FPS / Frame-Time Overlay');
-  FChkBorderlessFullscreen := AddCheck('Win64Port_BorderlessFullscreen', 'Borderless Fullscreen Window');
+  FChkBorderlessFullscreen := AddCheck('Win64Port_BorderlessFullscreen', 'Borderless Fullscreen Window (Native Desktop Hz)');
+  FCmbRefreshRateHz := AddCombo('Win64Port_RefreshRateHz', 'Refresh Rate (Fullscreen):',
+    ['Auto (Highest)', '60 Hz', '75 Hz', '100 Hz', '120 Hz', '144 Hz', '165 Hz', '240 Hz', '360 Hz']);
   FCmbFpsLimit := AddCombo('Win64Port_FpsLimit', 'FPS Limit:',
     ['Unlimited (0)', '60 FPS', '120 FPS', '144 FPS', '240 FPS']);
   FCmbVSyncMode := AddCombo('Win64Port_VSyncMode', 'VSync Mode:',
@@ -1670,6 +1680,19 @@ begin
     FChkShowFpsOverlay.Checked := S^.ShowFpsOverlay;
     FChkBorderlessFullscreen.Checked := S^.BorderlessFullscreen;
 
+    case S^.RefreshRateHz of
+      60:  FCmbRefreshRateHz.ItemIndex := 1;
+      75:  FCmbRefreshRateHz.ItemIndex := 2;
+      100: FCmbRefreshRateHz.ItemIndex := 3;
+      120: FCmbRefreshRateHz.ItemIndex := 4;
+      144: FCmbRefreshRateHz.ItemIndex := 5;
+      165: FCmbRefreshRateHz.ItemIndex := 6;
+      240: FCmbRefreshRateHz.ItemIndex := 7;
+      360: FCmbRefreshRateHz.ItemIndex := 8;
+    else
+      FCmbRefreshRateHz.ItemIndex := 0;
+    end;
+
     case S^.FpsLimit of
       60:  FCmbFpsLimit.ItemIndex := 1;
       120: FCmbFpsLimit.ItemIndex := 2;
@@ -1738,6 +1761,19 @@ begin
   S^.FastBoot := FChkFastBoot.Checked;
   S^.ShowFpsOverlay := FChkShowFpsOverlay.Checked;
   S^.BorderlessFullscreen := FChkBorderlessFullscreen.Checked;
+
+  case FCmbRefreshRateHz.ItemIndex of
+    1: S^.RefreshRateHz := 60;
+    2: S^.RefreshRateHz := 75;
+    3: S^.RefreshRateHz := 100;
+    4: S^.RefreshRateHz := 120;
+    5: S^.RefreshRateHz := 144;
+    6: S^.RefreshRateHz := 165;
+    7: S^.RefreshRateHz := 240;
+    8: S^.RefreshRateHz := 360;
+  else
+    S^.RefreshRateHz := 0;
+  end;
 
   case FCmbFpsLimit.ItemIndex of
     1: S^.FpsLimit := 60;

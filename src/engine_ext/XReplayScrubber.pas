@@ -101,9 +101,13 @@ type
       {$IF not Declared(PtrInt)}
   PtrInt = LongInt;
       {$IFEND}
+      {$IF not Declared(QWord)}
+  QWord = Int64;
+      {$IFEND}
     {$ELSE}
   PtrUInt = Cardinal;
   PtrInt = LongInt;
+  QWord = Int64;
     {$ENDIF}
   {$ENDIF}
 
@@ -142,19 +146,30 @@ type
     TimeSec: Double;
     PackageCursor: Integer;
     AnimationSeed: Integer;
-    StateHash: LongWord;
+    StateHash: QWord;         { 64-bit FNV-1a state hash for MP desync detection / hot-resync }
     RawSize: Integer;
     CompressedSize: Integer;
     RawCRC32: LongWord;
     Codec: Word;
     Pinned: Boolean;
+    DynamicOnly: Boolean;     { True = dynamic-only replay snapshot (fast restore) }
     ThinningLevel: Byte;
   end;
+
+  { Background compression lifecycle state for a keyframe slot }
+  TKeyframeStorageState = (
+    kfsCompressed,
+    kfsPending,
+    kfsCompressing
+  );
 
   { Internal keyframe storage record }
   TReplayKeyframe = record
     Meta: TKeyframeMetadata;
     Data: TReplayByteArray;
+    PendingStream: TMemoryStream;
+    State: TKeyframeStorageState;
+    JobId: Int64;
   end;
   PReplayKeyframe = ^TReplayKeyframe;
   TReplayKeyframeArray = array of TReplayKeyframe;
@@ -339,10 +354,17 @@ type
   );
 
   {=============================================================================
-    TKeyframeStore - Compressed Keyframe Snapshot Store with Smart Thinning
+    TKeyframeStore - Thread-Safe Compressed Keyframe Store with Async Worker
   =============================================================================}
   TKeyframeStore = class(TObject)
   private
+    FLock: TRTLCriticalSection;
+    FWorker: TThread;
+    FWorkEvent: THandle;
+    FIdleEvent: THandle;
+    FShutdown: Boolean;
+    FNextJobId: Int64;
+
     FItems: TReplayKeyframeArray;
     FCount: Integer;
     FCapacity: Integer;
@@ -362,11 +384,20 @@ type
     FTotalCompressMs: Double;
     FTotalDecompressMs: Double;
 
-    procedure EnsureCapacity(Needed: Integer);
-    procedure RemoveAtIndex(Index: Integer);
-    function InsertOrReplaceItem(const Item: TReplayKeyframe): Integer;
-    function ThinOneKeyframe: Boolean;
-    procedure EnforceMemoryBudget;
+    procedure EnsureCapacityLocked(Needed: Integer);
+    procedure ReleaseItemStreamLocked(var Item: TReplayKeyframe);
+    procedure RemoveAtIndexLocked(Index: Integer);
+    function InsertOrReplaceItemLocked(const Item: TReplayKeyframe): Integer;
+    function ThinOneKeyframeLocked: Boolean;
+    procedure EnforceMemoryBudgetLocked;
+    function FindExactTickLocked(Tick: Int64; out Index: Integer): Boolean;
+    procedure EnsureWorkerStartedLocked;
+    procedure StopWorker;
+    procedure WorkerRunLoop;
+
+    function GetCount: Integer;
+    function GetTotalCompressedBytes: Int64;
+    function GetTotalRawBytes: Int64;
   public
     constructor Create(AMaxMemoryBytes: Int64 = 0);
     destructor Destroy; override;
@@ -382,8 +413,9 @@ type
       RawSize: Integer;
       PackageCursor: Integer = 0;
       AnimationSeed: Integer = 0;
-      StateHash: LongWord = 0;
-      Pinned: Boolean = False
+      StateHash: QWord = 0;
+      Pinned: Boolean = False;
+      DynamicOnly: Boolean = False
     ): Boolean;
 
     function AddKeyframe(
@@ -392,8 +424,9 @@ type
       const RawSnapshot: TReplayByteArray;
       PackageCursor: Integer = 0;
       AnimationSeed: Integer = 0;
-      StateHash: LongWord = 0;
-      Pinned: Boolean = False
+      StateHash: QWord = 0;
+      Pinned: Boolean = False;
+      DynamicOnly: Boolean = False
     ): Boolean;
 
     function AddKeyframeStream(
@@ -402,11 +435,39 @@ type
       Source: TStream;
       PackageCursor: Integer = 0;
       AnimationSeed: Integer = 0;
-      StateHash: LongWord = 0;
-      Pinned: Boolean = False
+      StateHash: QWord = 0;
+      Pinned: Boolean = False;
+      DynamicOnly: Boolean = False
     ): Boolean;
 
-    { O(log K) binary searches }
+    { Non-blocking async capture: copies Source and compresses on background worker }
+    function AddKeyframeStreamAsync(
+      Tick: Int64;
+      TimeSec: Double;
+      Source: TStream;
+      PackageCursor: Integer = 0;
+      AnimationSeed: Integer = 0;
+      StateHash: QWord = 0;
+      Pinned: Boolean = False;
+      DynamicOnly: Boolean = False
+    ): Boolean;
+
+    { Zero-copy O(1) async capture: takes ownership of OwnedStream (sets to nil on success) }
+    function AddKeyframeOwnedStreamAsync(
+      Tick: Int64;
+      TimeSec: Double;
+      var OwnedStream: TMemoryStream;
+      PackageCursor: Integer = 0;
+      AnimationSeed: Integer = 0;
+      StateHash: QWord = 0;
+      Pinned: Boolean = False;
+      DynamicOnly: Boolean = False
+    ): Boolean;
+
+    function GetPendingCompressionCount: Integer;
+    function FlushAsyncCompression(TimeoutMs: DWORD = INFINITE): Boolean;
+
+    { O(log K) binary searches (thread-safe) }
     function FindNearestPreceding(TargetTick: Int64; out Index: Integer): Boolean;
     function FindNearestPrecedingByTime(TargetSec: Double; out Index: Integer): Boolean;
     function FindExactTick(Tick: Int64; out Index: Integer): Boolean;
@@ -426,12 +487,12 @@ type
     function SetPinned(Tick: Int64; Pinned: Boolean): Boolean;
     function GetStats: TKeyframeStoreStats;
 
-    property Count: Integer read FCount;
+    property Count: Integer read GetCount;
     property MaxMemoryBytes: Int64 read FMaxMemoryBytes write SetMaxMemoryBytes;
     property EnableCompression: Boolean read FEnableCompression write FEnableCompression;
     property VerifyCRCOnRestore: Boolean read FVerifyCRCOnRestore write FVerifyCRCOnRestore;
-    property TotalCompressedBytes: Int64 read FTotalCompressedBytes;
-    property TotalRawBytes: Int64 read FTotalRawBytes;
+    property TotalCompressedBytes: Int64 read GetTotalCompressedBytes;
+    property TotalRawBytes: Int64 read GetTotalRawBytes;
   end;
 
   {=============================================================================
@@ -660,8 +721,9 @@ type
       read FOnSeekProgress write FOnSeekProgress;
   end;
 
-{ Pure-Pascal IEEE 802.3 CRC32 & FastLZ-RLE Snapshot Compression API }
+{ Pure-Pascal IEEE 802.3 CRC32, 64-bit FNV-1a StateHash & FastLZ-RLE Snapshot Compression API }
 function ComputeSnapshotCRC32(const Data; Size: Integer): LongWord;
+function ComputeSnapshotHash64(const Data; Size: Integer): QWord;
 function CompressSnapshotBuffer(
   RawPtr: Pointer;
   RawSize: Integer;
@@ -716,6 +778,15 @@ const
   cHashMask = cHashSize - 1;
   cMaxLzOffset = 65535;
   cMinMatchLen = 4;
+
+  {$IFDEF FPC}
+  cSnapshotFNV1a64Offset: QWord = QWord($CBF29CE484222325);
+  cSnapshotFNV1a64Prime: QWord  = QWord($00000100000001B3);
+  {$ELSE}
+  { Exact 64-bit two's-complement bit pattern of $CBF29CE484222325 for Delphi 7 }
+  cSnapshotFNV1a64Offset: Int64 = -3750763034362895579;
+  cSnapshotFNV1a64Prime: Int64  = $00000100000001B3;
+  {$ENDIF}
 
 var
   gCRC32Table: array[0..255] of LongWord;
@@ -870,6 +941,22 @@ begin
   for I := 0 to Size - 1 do
     C := gCRC32Table[(C xor LongWord(P^[I])) and $FF] xor (C shr 8);
   Result := C xor LongWord($FFFFFFFF);
+end;
+
+function ComputeSnapshotHash64(const Data; Size: Integer): QWord;
+var
+  P: PByteArrayLocal;
+  I: Integer;
+  H: QWord;
+begin
+  H := cSnapshotFNV1a64Offset;
+  if Size > 0 then
+  begin
+    P := PByteArrayLocal(@Data);
+    for I := 0 to Size - 1 do
+      H := (H xor QWord(P^[I])) * cSnapshotFNV1a64Prime;
+  end;
+  Result := H;
 end;
 
 {===============================================================================
@@ -1571,12 +1658,44 @@ begin
 end;
 
 {===============================================================================
-  TKeyframeStore Implementation
+  TKeyframeStore Implementation (Thread-Safe + Background Compression Worker)
 ===============================================================================}
+
+type
+  TKeyframeCompressWorker = class(TThread)
+  private
+    FStore: TKeyframeStore;
+  protected
+    procedure Execute; override;
+  public
+    constructor Create(AStore: TKeyframeStore);
+  end;
+
+constructor TKeyframeCompressWorker.Create(AStore: TKeyframeStore);
+begin
+  FStore := AStore;
+  inherited Create(False);
+  FreeOnTerminate := False;
+  Priority := tpLower;
+end;
+
+procedure TKeyframeCompressWorker.Execute;
+begin
+  if FStore <> nil then
+    FStore.WorkerRunLoop;
+end;
 
 constructor TKeyframeStore.Create(AMaxMemoryBytes: Int64);
 begin
   inherited Create;
+  EnsureCRC32Table;
+  EnsureQPCInit;
+  InitializeCriticalSection(FLock);
+  FWorker := nil;
+  FWorkEvent := CreateEvent(nil, False, False, nil);
+  FIdleEvent := CreateEvent(nil, True, True, nil);
+  FShutdown := False;
+  FNextJobId := 1;
   FCount := 0;
   FCapacity := 0;
   if AMaxMemoryBytes > 0 then
@@ -1600,11 +1719,249 @@ end;
 
 destructor TKeyframeStore.Destroy;
 begin
+  StopWorker;
   Clear(False);
+  if FWorkEvent <> 0 then
+  begin
+    CloseHandle(FWorkEvent);
+    FWorkEvent := 0;
+  end;
+  if FIdleEvent <> 0 then
+  begin
+    CloseHandle(FIdleEvent);
+    FIdleEvent := 0;
+  end;
+  DeleteCriticalSection(FLock);
   inherited Destroy;
 end;
 
-procedure TKeyframeStore.EnsureCapacity(Needed: Integer);
+procedure TKeyframeStore.EnsureWorkerStartedLocked;
+begin
+  if (FWorker = nil) and (not FShutdown) then
+    FWorker := TKeyframeCompressWorker.Create(Self);
+end;
+
+procedure TKeyframeStore.StopWorker;
+var
+  WorkerRef: TThread;
+begin
+  EnterCriticalSection(FLock);
+  FShutdown := True;
+  WorkerRef := FWorker;
+  FWorker := nil;
+  LeaveCriticalSection(FLock);
+
+  if WorkerRef <> nil then
+  begin
+    WorkerRef.Terminate;
+    if FWorkEvent <> 0 then
+      SetEvent(FWorkEvent);
+    WorkerRef.WaitFor;
+    WorkerRef.Free;
+  end;
+end;
+
+procedure TKeyframeStore.WorkerRunLoop;
+var
+  I, FoundIdx: Integer;
+  JobId: Int64;
+  RawStream: TMemoryStream;
+  RawSize: Integer;
+  RawPtr: Pointer;
+  DoComp, NeedHash, CompOk: Boolean;
+  Hash64: QWord;
+  Comp: TReplayByteArray;
+  Hdr: TKeyframeCompressionHeader;
+  T0, T1: Int64;
+  ElapsedMs: Double;
+  OldCompSize: Integer;
+begin
+  while True do
+  begin
+    FoundIdx := -1;
+    JobId := 0;
+    RawStream := nil;
+    RawSize := 0;
+    DoComp := True;
+    NeedHash := False;
+
+    EnterCriticalSection(FLock);
+    try
+      if FShutdown then
+        Break;
+      for I := 0 to FCount - 1 do
+      begin
+        if FItems[I].State = kfsPending then
+        begin
+          FoundIdx := I;
+          FItems[I].State := kfsCompressing;
+          JobId := FItems[I].JobId;
+          RawStream := FItems[I].PendingStream;
+          RawSize := FItems[I].Meta.RawSize;
+          DoComp := FEnableCompression;
+          NeedHash := (FItems[I].Meta.StateHash = 0);
+          Break;
+        end;
+      end;
+      if FoundIdx < 0 then
+      begin
+        if FIdleEvent <> 0 then
+          SetEvent(FIdleEvent);
+      end;
+    finally
+      LeaveCriticalSection(FLock);
+    end;
+
+    if FoundIdx < 0 then
+    begin
+      if FWorkEvent <> 0 then
+        WaitForSingleObject(FWorkEvent, 250)
+      else
+        Sleep(10);
+      Continue;
+    end;
+
+    { Perform hashing + FastLZ-RLE compression entirely OUTSIDE FLock }
+    SetLength(Comp, 0);
+    Hash64 := 0;
+    CompOk := False;
+    T0 := QueryNowTicks;
+    try
+      if (RawStream <> nil) and (RawSize > 0) then
+        RawPtr := RawStream.Memory
+      else
+        RawPtr := nil;
+      if NeedHash then
+      begin
+        if (RawPtr <> nil) and (RawSize > 0) then
+          Hash64 := ComputeSnapshotHash64(RawPtr^, RawSize)
+        else
+          Hash64 := cSnapshotFNV1a64Offset;
+      end;
+      CompOk := CompressSnapshotBuffer(RawPtr, RawSize, Comp, DoComp);
+      if (not CompOk) and (RawSize >= 0) then
+      begin
+        if (RawPtr <> nil) and (RawSize > 0) then
+          CompOk := EmitRawSnapshot(RawPtr, RawSize, ComputeSnapshotCRC32(RawPtr^, RawSize), Comp)
+        else
+          CompOk := EmitRawSnapshot(nil, 0, 0, Comp);
+      end;
+    except
+      CompOk := False;
+    end;
+    T1 := QueryNowTicks;
+    ElapsedMs := TicksToMs(T1 - T0);
+
+    { Commit compressed buffer in-place without shifting indices }
+    EnterCriticalSection(FLock);
+    try
+      FoundIdx := -1;
+      for I := 0 to FCount - 1 do
+      begin
+        if FItems[I].JobId = JobId then
+        begin
+          FoundIdx := I;
+          Break;
+        end;
+      end;
+      if (FoundIdx >= 0) and CompOk and (Length(Comp) >= cKeyframeHeaderSize) then
+      begin
+        Move(Comp[0], Hdr, cKeyframeHeaderSize);
+        OldCompSize := FItems[FoundIdx].Meta.CompressedSize;
+        Dec(FTotalCompressedBytes, OldCompSize);
+        FItems[FoundIdx].Data := Comp;
+        FItems[FoundIdx].Meta.CompressedSize := Length(Comp);
+        FItems[FoundIdx].Meta.RawCRC32 := Hdr.RawCRC32;
+        FItems[FoundIdx].Meta.Codec := Hdr.Codec;
+        if NeedHash then
+          FItems[FoundIdx].Meta.StateHash := Hash64;
+        FItems[FoundIdx].PendingStream := nil;
+        FItems[FoundIdx].State := kfsCompressed;
+        Inc(FTotalCompressedBytes, FItems[FoundIdx].Meta.CompressedSize);
+        if FTotalCompressedBytes > FPeakCompressedBytes then
+          FPeakCompressedBytes := FTotalCompressedBytes;
+        Inc(FCompressCalls);
+        FTotalCompressMs := FTotalCompressMs + ElapsedMs;
+      end
+      else if FoundIdx >= 0 then
+      begin
+        { Compression failed unexpectedly; mark slot as empty compressed so it won't dangle }
+        FItems[FoundIdx].PendingStream := nil;
+        FItems[FoundIdx].State := kfsCompressed;
+      end;
+    finally
+      LeaveCriticalSection(FLock);
+    end;
+
+    { Worker always owns freeing RawStream once claimed as kfsCompressing }
+    FreeAndNil(RawStream);
+  end;
+
+  EnterCriticalSection(FLock);
+  try
+    if FIdleEvent <> 0 then
+      SetEvent(FIdleEvent);
+  finally
+    LeaveCriticalSection(FLock);
+  end;
+end;
+
+function TKeyframeStore.GetCount: Integer;
+begin
+  EnterCriticalSection(FLock);
+  try
+    Result := FCount;
+  finally
+    LeaveCriticalSection(FLock);
+  end;
+end;
+
+function TKeyframeStore.GetTotalCompressedBytes: Int64;
+begin
+  EnterCriticalSection(FLock);
+  try
+    Result := FTotalCompressedBytes;
+  finally
+    LeaveCriticalSection(FLock);
+  end;
+end;
+
+function TKeyframeStore.GetTotalRawBytes: Int64;
+begin
+  EnterCriticalSection(FLock);
+  try
+    Result := FTotalRawBytes;
+  finally
+    LeaveCriticalSection(FLock);
+  end;
+end;
+
+function TKeyframeStore.GetPendingCompressionCount: Integer;
+var
+  I: Integer;
+begin
+  Result := 0;
+  EnterCriticalSection(FLock);
+  try
+    for I := 0 to FCount - 1 do
+      if FItems[I].State <> kfsCompressed then
+        Inc(Result);
+  finally
+    LeaveCriticalSection(FLock);
+  end;
+end;
+
+function TKeyframeStore.FlushAsyncCompression(TimeoutMs: DWORD): Boolean;
+begin
+  if FIdleEvent = 0 then
+  begin
+    Result := True;
+    Exit;
+  end;
+  Result := WaitForSingleObject(FIdleEvent, TimeoutMs) = WAIT_OBJECT_0;
+end;
+
+procedure TKeyframeStore.EnsureCapacityLocked(Needed: Integer);
 var
   NewCap: Integer;
 begin
@@ -1619,57 +1976,97 @@ begin
   FCapacity := NewCap;
 end;
 
+procedure TKeyframeStore.ReleaseItemStreamLocked(var Item: TReplayKeyframe);
+begin
+  if Item.State = kfsPending then
+    FreeAndNil(Item.PendingStream)
+  else
+    { If kfsCompressing, worker owns RawStream and will free it on completion }
+    Item.PendingStream := nil;
+  Item.State := kfsCompressed;
+  Item.JobId := 0;
+end;
+
 procedure TKeyframeStore.Clear(KeepPinned: Boolean);
 var
   I, WriteIdx: Integer;
 begin
-  if not KeepPinned then
-  begin
-    for I := 0 to FCount - 1 do
-      SetLength(FItems[I].Data, 0);
-    FCount := 0;
+  EnterCriticalSection(FLock);
+  try
+    if not KeepPinned then
+    begin
+      for I := 0 to FCount - 1 do
+      begin
+        ReleaseItemStreamLocked(FItems[I]);
+        SetLength(FItems[I].Data, 0);
+      end;
+      FCount := 0;
+      FTotalRawBytes := 0;
+      FTotalCompressedBytes := 0;
+      Exit;
+    end;
+
+    WriteIdx := 0;
     FTotalRawBytes := 0;
     FTotalCompressedBytes := 0;
-    Exit;
-  end;
-
-  WriteIdx := 0;
-  FTotalRawBytes := 0;
-  FTotalCompressedBytes := 0;
-  for I := 0 to FCount - 1 do
-  begin
-    if FItems[I].Meta.Pinned then
+    for I := 0 to FCount - 1 do
     begin
-      if WriteIdx <> I then
-        FItems[WriteIdx] := FItems[I];
-      Inc(FTotalRawBytes, FItems[WriteIdx].Meta.RawSize);
-      Inc(FTotalCompressedBytes, FItems[WriteIdx].Meta.CompressedSize);
-      Inc(WriteIdx);
-    end
-    else
+      if FItems[I].Meta.Pinned then
+      begin
+        if WriteIdx <> I then
+          FItems[WriteIdx] := FItems[I];
+        Inc(FTotalRawBytes, FItems[WriteIdx].Meta.RawSize);
+        Inc(FTotalCompressedBytes, FItems[WriteIdx].Meta.CompressedSize);
+        Inc(WriteIdx);
+      end
+      else
+      begin
+        ReleaseItemStreamLocked(FItems[I]);
+        SetLength(FItems[I].Data, 0);
+      end;
+    end;
+    for I := WriteIdx to FCount - 1 do
+    begin
+      FItems[I].PendingStream := nil;
+      FItems[I].State := kfsCompressed;
+      FItems[I].JobId := 0;
       SetLength(FItems[I].Data, 0);
+    end;
+    FCount := WriteIdx;
+  finally
+    LeaveCriticalSection(FLock);
   end;
-  for I := WriteIdx to FCount - 1 do
-    SetLength(FItems[I].Data, 0);
-  FCount := WriteIdx;
 end;
 
 procedure TKeyframeStore.Configure(const Config: TReplayScrubberConfig);
 begin
-  FEnableCompression := Config.EnableCompression;
-  FVerifyCRCOnRestore := Config.VerifyCRCOnRestore;
-  SetMaxMemoryBytes(Int64(Config.MaxKeyframeMemoryMB) * 1024 * 1024);
+  EnterCriticalSection(FLock);
+  try
+    FEnableCompression := Config.EnableCompression;
+    FVerifyCRCOnRestore := Config.VerifyCRCOnRestore;
+    FMaxMemoryBytes := Int64(Config.MaxKeyframeMemoryMB) * 1024 * 1024;
+    if FMaxMemoryBytes < 4096 then
+      FMaxMemoryBytes := 4096;
+    EnforceMemoryBudgetLocked;
+  finally
+    LeaveCriticalSection(FLock);
+  end;
 end;
 
 procedure TKeyframeStore.SetMaxMemoryBytes(NewMaxBytes: Int64);
 begin
-  if NewMaxBytes < 4096 then
-    NewMaxBytes := 4096;
-  FMaxMemoryBytes := NewMaxBytes;
-  EnforceMemoryBudget;
+  EnterCriticalSection(FLock);
+  try
+    if NewMaxBytes < 4096 then
+      NewMaxBytes := 4096;
+    FMaxMemoryBytes := NewMaxBytes;
+    EnforceMemoryBudgetLocked;
+  finally
+    LeaveCriticalSection(FLock);
+  end;
 end;
 
-procedure TKeyframeStore.RemoveAtIndex(Index: Integer);
+procedure TKeyframeStore.RemoveAtIndexLocked(Index: Integer);
 var
   I: Integer;
 begin
@@ -1677,14 +2074,18 @@ begin
     Exit;
   Dec(FTotalRawBytes, FItems[Index].Meta.RawSize);
   Dec(FTotalCompressedBytes, FItems[Index].Meta.CompressedSize);
+  ReleaseItemStreamLocked(FItems[Index]);
   SetLength(FItems[Index].Data, 0);
   for I := Index to FCount - 2 do
     FItems[I] := FItems[I + 1];
+  FItems[FCount - 1].PendingStream := nil;
+  FItems[FCount - 1].State := kfsCompressed;
+  FItems[FCount - 1].JobId := 0;
   SetLength(FItems[FCount - 1].Data, 0);
   Dec(FCount);
 end;
 
-function TKeyframeStore.InsertOrReplaceItem(const Item: TReplayKeyframe): Integer;
+function TKeyframeStore.InsertOrReplaceItemLocked(const Item: TReplayKeyframe): Integer;
 var
   Lo, Hi, Mid, InsertPos, I: Integer;
 begin
@@ -1698,6 +2099,7 @@ begin
     begin
       Dec(FTotalRawBytes, FItems[Mid].Meta.RawSize);
       Dec(FTotalCompressedBytes, FItems[Mid].Meta.CompressedSize);
+      ReleaseItemStreamLocked(FItems[Mid]);
       FItems[Mid] := Item;
       Inc(FTotalRawBytes, Item.Meta.RawSize);
       Inc(FTotalCompressedBytes, Item.Meta.CompressedSize);
@@ -1711,7 +2113,7 @@ begin
   end;
 
   InsertPos := Lo;
-  EnsureCapacity(FCount + 1);
+  EnsureCapacityLocked(FCount + 1);
   for I := FCount downto InsertPos + 1 do
     FItems[I] := FItems[I - 1];
   FItems[InsertPos] := Item;
@@ -1721,7 +2123,7 @@ begin
   Result := InsertPos;
 end;
 
-function TKeyframeStore.ThinOneKeyframe: Boolean;
+function TKeyframeStore.ThinOneKeyframeLocked: Boolean;
 var
   I: Integer;
   MinLevel: Integer;
@@ -1732,7 +2134,7 @@ var
   Gap: Int64;
 begin
   { Smart alternating thinning:
-    - Never evict pinned keyframes (e.g., Tick 0 anchor).
+    - Never evict pinned keyframes (e.g., Tick 0 anchor) or actively compressing items.
     - Protect the latest keyframe (index FCount - 1) so immediate rewind stays instant.
     - Find the lowest ThinningLevel among interior unpinned keyframes, then locate
       the oldest adjacent pair at that level: promote the first to Level+1 and
@@ -1748,19 +2150,21 @@ begin
   MinLevel := 256;
   for I := 0 to LastProtectedIdx - 1 do
   begin
-    if (not FItems[I].Meta.Pinned) and (Integer(FItems[I].Meta.ThinningLevel) < MinLevel) then
+    if (not FItems[I].Meta.Pinned) and (FItems[I].State <> kfsCompressing) and
+       (Integer(FItems[I].Meta.ThinningLevel) < MinLevel) then
       MinLevel := Integer(FItems[I].Meta.ThinningLevel);
   end;
 
   if MinLevel = 256 then
-    Exit; { All remaining interior keyframes are pinned }
+    Exit; { All remaining interior keyframes are pinned or compressing }
 
   { Pass 1: Find oldest pair of unpinned keyframes at MinLevel -> keep first, evict second }
   KeeperIdx := -1;
   VictimIdx := -1;
   for I := 0 to LastProtectedIdx - 1 do
   begin
-    if (not FItems[I].Meta.Pinned) and (Integer(FItems[I].Meta.ThinningLevel) = MinLevel) then
+    if (not FItems[I].Meta.Pinned) and (FItems[I].State <> kfsCompressing) and
+       (Integer(FItems[I].Meta.ThinningLevel) = MinLevel) then
     begin
       if KeeperIdx < 0 then
         KeeperIdx := I
@@ -1778,7 +2182,7 @@ begin
       Inc(FItems[KeeperIdx].Meta.ThinningLevel);
     if Integer(FItems[KeeperIdx].Meta.ThinningLevel) > FMaxThinningLevel then
       FMaxThinningLevel := Integer(FItems[KeeperIdx].Meta.ThinningLevel);
-    RemoveAtIndex(VictimIdx);
+    RemoveAtIndexLocked(VictimIdx);
     Inc(FEvictedByThinning);
     Result := True;
     Exit;
@@ -1790,7 +2194,7 @@ begin
   VictimIdx := -1;
   for I := 1 to LastProtectedIdx - 1 do
   begin
-    if not FItems[I].Meta.Pinned then
+    if (not FItems[I].Meta.Pinned) and (FItems[I].State <> kfsCompressing) then
     begin
       Gap := FItems[I + 1].Meta.Tick - FItems[I - 1].Meta.Tick;
       if Gap < BestGap then
@@ -1802,22 +2206,22 @@ begin
   end;
 
   { Fallback if index 0 is unpinned and no 1..LastProtectedIdx-1 candidate existed }
-  if (VictimIdx < 0) and (not FItems[0].Meta.Pinned) then
+  if (VictimIdx < 0) and (not FItems[0].Meta.Pinned) and (FItems[0].State <> kfsCompressing) then
     VictimIdx := 0;
 
   if VictimIdx >= 0 then
   begin
-    RemoveAtIndex(VictimIdx);
+    RemoveAtIndexLocked(VictimIdx);
     Inc(FEvictedByThinning);
     Result := True;
   end;
 end;
 
-procedure TKeyframeStore.EnforceMemoryBudget;
+procedure TKeyframeStore.EnforceMemoryBudgetLocked;
 begin
   while (FTotalCompressedBytes > FMaxMemoryBytes) and (FCount > 2) do
   begin
-    if not ThinOneKeyframe then
+    if not ThinOneKeyframeLocked then
       Break;
   end;
 end;
@@ -1829,31 +2233,42 @@ function TKeyframeStore.AddKeyframeBuffer(
   RawSize: Integer;
   PackageCursor: Integer;
   AnimationSeed: Integer;
-  StateHash: LongWord;
-  Pinned: Boolean
+  StateHash: QWord;
+  Pinned: Boolean;
+  DynamicOnly: Boolean
 ): Boolean;
 var
   T0, T1: Int64;
   Comp: TReplayByteArray;
   Hdr: TKeyframeCompressionHeader;
   Item: TReplayKeyframe;
+  UseComp: Boolean;
+  Hash64: QWord;
+  ElapsedMs: Double;
 begin
   Result := False;
   if (RawSize < 0) or ((RawSize > 0) and (RawPtr = nil)) then
     Exit;
 
+  EnterCriticalSection(FLock);
+  UseComp := FEnableCompression;
+  LeaveCriticalSection(FLock);
+
+  if StateHash = 0 then
+  begin
+    if (RawSize > 0) and (RawPtr <> nil) then
+      Hash64 := ComputeSnapshotHash64(RawPtr^, RawSize)
+    else
+      Hash64 := cSnapshotFNV1a64Offset;
+  end
+  else
+    Hash64 := StateHash;
+
   T0 := QueryNowTicks;
-  if not CompressSnapshotBuffer(RawPtr, RawSize, Comp, FEnableCompression) then
+  if not CompressSnapshotBuffer(RawPtr, RawSize, Comp, UseComp) then
     Exit;
   T1 := QueryNowTicks;
-  Inc(FCompressCalls);
-  FTotalCompressMs := FTotalCompressMs + TicksToMs(T1 - T0);
-
-  if (not Pinned) and (Int64(Length(Comp)) > FMaxMemoryBytes) then
-  begin
-    Inc(FRejectedOversized);
-    Exit;
-  end;
+  ElapsedMs := TicksToMs(T1 - T0);
 
   Move(Comp[0], Hdr, cKeyframeHeaderSize);
 
@@ -1862,22 +2277,36 @@ begin
   Item.Meta.TimeSec := TimeSec;
   Item.Meta.PackageCursor := PackageCursor;
   Item.Meta.AnimationSeed := AnimationSeed;
-  Item.Meta.StateHash := StateHash;
+  Item.Meta.StateHash := Hash64;
   Item.Meta.RawSize := RawSize;
   Item.Meta.CompressedSize := Length(Comp);
   Item.Meta.RawCRC32 := Hdr.RawCRC32;
   Item.Meta.Codec := Hdr.Codec;
   Item.Meta.Pinned := Pinned;
+  Item.Meta.DynamicOnly := DynamicOnly;
   Item.Meta.ThinningLevel := 0;
   Item.Data := Comp;
+  Item.PendingStream := nil;
+  Item.State := kfsCompressed;
+  Item.JobId := 0;
 
-  InsertOrReplaceItem(Item);
-  EnforceMemoryBudget;
-
-  if FTotalCompressedBytes > FPeakCompressedBytes then
-    FPeakCompressedBytes := FTotalCompressedBytes;
-
-  Result := True;
+  EnterCriticalSection(FLock);
+  try
+    Inc(FCompressCalls);
+    FTotalCompressMs := FTotalCompressMs + ElapsedMs;
+    if (not Pinned) and (Int64(Length(Comp)) > FMaxMemoryBytes) then
+    begin
+      Inc(FRejectedOversized);
+      Exit;
+    end;
+    InsertOrReplaceItemLocked(Item);
+    EnforceMemoryBudgetLocked;
+    if FTotalCompressedBytes > FPeakCompressedBytes then
+      FPeakCompressedBytes := FTotalCompressedBytes;
+    Result := True;
+  finally
+    LeaveCriticalSection(FLock);
+  end;
 end;
 
 function TKeyframeStore.AddKeyframe(
@@ -1886,16 +2315,17 @@ function TKeyframeStore.AddKeyframe(
   const RawSnapshot: TReplayByteArray;
   PackageCursor: Integer;
   AnimationSeed: Integer;
-  StateHash: LongWord;
-  Pinned: Boolean
+  StateHash: QWord;
+  Pinned: Boolean;
+  DynamicOnly: Boolean
 ): Boolean;
 begin
   if Length(RawSnapshot) = 0 then
-    Result := AddKeyframeBuffer(Tick, TimeSec, nil, 0, PackageCursor, AnimationSeed, StateHash, Pinned)
+    Result := AddKeyframeBuffer(Tick, TimeSec, nil, 0, PackageCursor, AnimationSeed, StateHash, Pinned, DynamicOnly)
   else
     Result := AddKeyframeBuffer(
       Tick, TimeSec, @RawSnapshot[0], Length(RawSnapshot),
-      PackageCursor, AnimationSeed, StateHash, Pinned
+      PackageCursor, AnimationSeed, StateHash, Pinned, DynamicOnly
     );
 end;
 
@@ -1905,8 +2335,9 @@ function TKeyframeStore.AddKeyframeStream(
   Source: TStream;
   PackageCursor: Integer;
   AnimationSeed: Integer;
-  StateHash: LongWord;
-  Pinned: Boolean
+  StateHash: QWord;
+  Pinned: Boolean;
+  DynamicOnly: Boolean
 ): Boolean;
 var
   Buf: TReplayByteArray;
@@ -1924,11 +2355,11 @@ begin
     if (Sz < 0) or (Sz > Int64($40000000)) then
       Exit;
     if Sz = 0 then
-      Result := AddKeyframeBuffer(Tick, TimeSec, nil, 0, PackageCursor, AnimationSeed, StateHash, Pinned)
+      Result := AddKeyframeBuffer(Tick, TimeSec, nil, 0, PackageCursor, AnimationSeed, StateHash, Pinned, DynamicOnly)
     else if Source is TCustomMemoryStream then
       Result := AddKeyframeBuffer(
         Tick, TimeSec, TCustomMemoryStream(Source).Memory, Integer(Sz),
-        PackageCursor, AnimationSeed, StateHash, Pinned
+        PackageCursor, AnimationSeed, StateHash, Pinned, DynamicOnly
       )
     else
     begin
@@ -1937,11 +2368,131 @@ begin
         Exit;
       Result := AddKeyframeBuffer(
         Tick, TimeSec, @Buf[0], Integer(Sz),
-        PackageCursor, AnimationSeed, StateHash, Pinned
+        PackageCursor, AnimationSeed, StateHash, Pinned, DynamicOnly
       );
     end;
   finally
     Source.Position := SavedPos;
+  end;
+end;
+
+function TKeyframeStore.AddKeyframeOwnedStreamAsync(
+  Tick: Int64;
+  TimeSec: Double;
+  var OwnedStream: TMemoryStream;
+  PackageCursor: Integer;
+  AnimationSeed: Integer;
+  StateHash: QWord;
+  Pinned: Boolean;
+  DynamicOnly: Boolean
+): Boolean;
+var
+  Sz: Int64;
+  WorstCompSize: Integer;
+  Item: TReplayKeyframe;
+begin
+  Result := False;
+  if OwnedStream = nil then
+    Exit;
+
+  Sz := OwnedStream.Size;
+  if (Sz < 0) or (Sz > Int64($40000000)) then
+    Exit;
+
+  WorstCompSize := Integer(Sz) + cKeyframeHeaderSize;
+
+  EnterCriticalSection(FLock);
+  try
+    if FShutdown then
+      Exit;
+    if (not Pinned) and (Int64(WorstCompSize) > FMaxMemoryBytes) then
+    begin
+      Inc(FRejectedOversized);
+      Exit;
+    end;
+
+    FillChar(Item.Meta, SizeOf(Item.Meta), 0);
+    Item.Meta.Tick := Tick;
+    Item.Meta.TimeSec := TimeSec;
+    Item.Meta.PackageCursor := PackageCursor;
+    Item.Meta.AnimationSeed := AnimationSeed;
+    Item.Meta.StateHash := StateHash;
+    Item.Meta.RawSize := Integer(Sz);
+    Item.Meta.CompressedSize := WorstCompSize;
+    Item.Meta.RawCRC32 := 0;
+    Item.Meta.Codec := cKeyframeCodecRaw;
+    Item.Meta.Pinned := Pinned;
+    Item.Meta.DynamicOnly := DynamicOnly;
+    Item.Meta.ThinningLevel := 0;
+    SetLength(Item.Data, 0);
+    Item.PendingStream := OwnedStream;
+    Item.State := kfsPending;
+    Item.JobId := FNextJobId;
+    Inc(FNextJobId);
+
+    { Transfer ownership in O(1) — caller no longer frees OwnedStream }
+    OwnedStream := nil;
+
+    InsertOrReplaceItemLocked(Item);
+    EnforceMemoryBudgetLocked;
+    if FTotalCompressedBytes > FPeakCompressedBytes then
+      FPeakCompressedBytes := FTotalCompressedBytes;
+
+    if FIdleEvent <> 0 then
+      ResetEvent(FIdleEvent);
+    EnsureWorkerStartedLocked;
+    if FWorkEvent <> 0 then
+      SetEvent(FWorkEvent);
+
+    Result := True;
+  finally
+    LeaveCriticalSection(FLock);
+  end;
+end;
+
+function TKeyframeStore.AddKeyframeStreamAsync(
+  Tick: Int64;
+  TimeSec: Double;
+  Source: TStream;
+  PackageCursor: Integer;
+  AnimationSeed: Integer;
+  StateHash: QWord;
+  Pinned: Boolean;
+  DynamicOnly: Boolean
+): Boolean;
+var
+  OwnedCopy: TMemoryStream;
+  Sz, SavedPos: Int64;
+begin
+  Result := False;
+  if Source = nil then
+    Exit;
+
+  SavedPos := Source.Position;
+  OwnedCopy := TMemoryStream.Create;
+  try
+    try
+      Source.Position := 0;
+      Sz := Source.Size;
+      if (Sz < 0) or (Sz > Int64($40000000)) then
+        Exit;
+      if Sz > 0 then
+      begin
+        OwnedCopy.SetSize(Sz);
+        if Source is TCustomMemoryStream then
+          Move(TCustomMemoryStream(Source).Memory^, OwnedCopy.Memory^, Integer(Sz))
+        else if Source.Read(OwnedCopy.Memory^, Integer(Sz)) <> Integer(Sz) then
+          Exit;
+        OwnedCopy.Position := 0;
+      end;
+      Result := AddKeyframeOwnedStreamAsync(
+        Tick, TimeSec, OwnedCopy, PackageCursor, AnimationSeed, StateHash, Pinned, DynamicOnly
+      );
+    finally
+      Source.Position := SavedPos;
+    end;
+  finally
+    OwnedCopy.Free;
   end;
 end;
 
@@ -1951,28 +2502,33 @@ var
 begin
   Index := -1;
   Result := False;
-  if FCount = 0 then
-    Exit;
+  EnterCriticalSection(FLock);
+  try
+    if FCount = 0 then
+      Exit;
 
-  Lo := 0;
-  Hi := FCount - 1;
-  Best := -1;
-  while Lo <= Hi do
-  begin
-    Mid := Lo + ((Hi - Lo) shr 1);
-    if FItems[Mid].Meta.Tick <= TargetTick then
+    Lo := 0;
+    Hi := FCount - 1;
+    Best := -1;
+    while Lo <= Hi do
     begin
-      Best := Mid;
-      Lo := Mid + 1;
-    end
-    else
-      Hi := Mid - 1;
-  end;
+      Mid := Lo + ((Hi - Lo) shr 1);
+      if FItems[Mid].Meta.Tick <= TargetTick then
+      begin
+        Best := Mid;
+        Lo := Mid + 1;
+      end
+      else
+        Hi := Mid - 1;
+    end;
 
-  if Best >= 0 then
-  begin
-    Index := Best;
-    Result := True;
+    if Best >= 0 then
+    begin
+      Index := Best;
+      Result := True;
+    end;
+  finally
+    LeaveCriticalSection(FLock);
   end;
 end;
 
@@ -1982,32 +2538,37 @@ var
 begin
   Index := -1;
   Result := False;
-  if FCount = 0 then
-    Exit;
+  EnterCriticalSection(FLock);
+  try
+    if FCount = 0 then
+      Exit;
 
-  Lo := 0;
-  Hi := FCount - 1;
-  Best := -1;
-  while Lo <= Hi do
-  begin
-    Mid := Lo + ((Hi - Lo) shr 1);
-    if FItems[Mid].Meta.TimeSec <= TargetSec + 1e-6 then
+    Lo := 0;
+    Hi := FCount - 1;
+    Best := -1;
+    while Lo <= Hi do
     begin
-      Best := Mid;
-      Lo := Mid + 1;
-    end
-    else
-      Hi := Mid - 1;
-  end;
+      Mid := Lo + ((Hi - Lo) shr 1);
+      if FItems[Mid].Meta.TimeSec <= TargetSec + 1e-6 then
+      begin
+        Best := Mid;
+        Lo := Mid + 1;
+      end
+      else
+        Hi := Mid - 1;
+    end;
 
-  if Best >= 0 then
-  begin
-    Index := Best;
-    Result := True;
+    if Best >= 0 then
+    begin
+      Index := Best;
+      Result := True;
+    end;
+  finally
+    LeaveCriticalSection(FLock);
   end;
 end;
 
-function TKeyframeStore.FindExactTick(Tick: Int64; out Index: Integer): Boolean;
+function TKeyframeStore.FindExactTickLocked(Tick: Int64; out Index: Integer): Boolean;
 var
   Lo, Hi, Mid: Integer;
 begin
@@ -2031,16 +2592,31 @@ begin
   end;
 end;
 
+function TKeyframeStore.FindExactTick(Tick: Int64; out Index: Integer): Boolean;
+begin
+  EnterCriticalSection(FLock);
+  try
+    Result := FindExactTickLocked(Tick, Index);
+  finally
+    LeaveCriticalSection(FLock);
+  end;
+end;
+
 function TKeyframeStore.GetMetadata(Index: Integer; out Meta: TKeyframeMetadata): Boolean;
 begin
   FillChar(Meta, SizeOf(Meta), 0);
-  if (Index < 0) or (Index >= FCount) then
-  begin
-    Result := False;
-    Exit;
+  EnterCriticalSection(FLock);
+  try
+    if (Index < 0) or (Index >= FCount) then
+    begin
+      Result := False;
+      Exit;
+    end;
+    Meta := FItems[Index].Meta;
+    Result := True;
+  finally
+    LeaveCriticalSection(FLock);
   end;
-  Meta := FItems[Index].Meta;
-  Result := True;
 end;
 
 function TKeyframeStore.ExtractKeyframe(
@@ -2050,22 +2626,70 @@ function TKeyframeStore.ExtractKeyframe(
 ): Boolean;
 var
   T0, T1: Int64;
+  CompRef: TReplayByteArray;
+  VerifyCRC: Boolean;
+  RawSize: Integer;
+  FromPending: Boolean;
+  ElapsedMs: Double;
 begin
   SetLength(RawSnapshot, 0);
   FillChar(Meta, SizeOf(Meta), 0);
   Result := False;
-  if (Index < 0) or (Index >= FCount) then
+  FromPending := False;
+  VerifyCRC := True;
+  SetLength(CompRef, 0);
+
+  EnterCriticalSection(FLock);
+  try
+    if (Index < 0) or (Index >= FCount) then
+      Exit;
+
+    Meta := FItems[Index].Meta;
+    if FItems[Index].State <> kfsCompressed then
+    begin
+      { Keyframe is still pending/compressing on worker: read raw buffer directly! }
+      RawSize := FItems[Index].Meta.RawSize;
+      if RawSize > 0 then
+      begin
+        if (FItems[Index].PendingStream = nil) or (FItems[Index].PendingStream.Memory = nil) then
+          Exit;
+        SetLength(RawSnapshot, RawSize);
+        Move(FItems[Index].PendingStream.Memory^, RawSnapshot[0], RawSize);
+      end;
+      FromPending := True;
+    end
+    else
+    begin
+      { Ref-counted dynamic array handle copy — safe to decompress outside FLock }
+      CompRef := FItems[Index].Data;
+      VerifyCRC := FVerifyCRCOnRestore;
+    end;
+  finally
+    LeaveCriticalSection(FLock);
+  end;
+
+  if FromPending then
+  begin
+    if (Meta.StateHash = 0) and (Length(RawSnapshot) > 0) then
+      Meta.StateHash := ComputeSnapshotHash64(RawSnapshot[0], Length(RawSnapshot));
+    Result := True;
     Exit;
+  end;
 
-  Meta := FItems[Index].Meta;
   T0 := QueryNowTicks;
-  Result := DecompressSnapshot(FItems[Index].Data, RawSnapshot, FVerifyCRCOnRestore);
+  Result := DecompressSnapshot(CompRef, RawSnapshot, VerifyCRC);
   T1 := QueryNowTicks;
-  Inc(FDecompressCalls);
-  FTotalDecompressMs := FTotalDecompressMs + TicksToMs(T1 - T0);
+  ElapsedMs := TicksToMs(T1 - T0);
 
-  if not Result then
-    Inc(FCRCFailures);
+  EnterCriticalSection(FLock);
+  try
+    Inc(FDecompressCalls);
+    FTotalDecompressMs := FTotalDecompressMs + ElapsedMs;
+    if not Result then
+      Inc(FCRCFailures);
+  finally
+    LeaveCriticalSection(FLock);
+  end;
 end;
 
 function TKeyframeStore.ExtractKeyframeToStream(
@@ -2091,13 +2715,18 @@ function TKeyframeStore.SetPinned(Tick: Int64; Pinned: Boolean): Boolean;
 var
   Idx: Integer;
 begin
-  if not FindExactTick(Tick, Idx) then
-  begin
-    Result := False;
-    Exit;
+  EnterCriticalSection(FLock);
+  try
+    if not FindExactTickLocked(Tick, Idx) then
+    begin
+      Result := False;
+      Exit;
+    end;
+    FItems[Idx].Meta.Pinned := Pinned;
+    Result := True;
+  finally
+    LeaveCriticalSection(FLock);
   end;
-  FItems[Idx].Meta.Pinned := Pinned;
-  Result := True;
 end;
 
 function TKeyframeStore.GetStats: TKeyframeStoreStats;
@@ -2105,43 +2734,48 @@ var
   I, PinCnt: Integer;
 begin
   FillChar(Result, SizeOf(Result), 0);
-  PinCnt := 0;
-  for I := 0 to FCount - 1 do
-    if FItems[I].Meta.Pinned then
-      Inc(PinCnt);
+  EnterCriticalSection(FLock);
+  try
+    PinCnt := 0;
+    for I := 0 to FCount - 1 do
+      if FItems[I].Meta.Pinned then
+        Inc(PinCnt);
 
-  Result.KeyframeCount := FCount;
-  Result.PinnedCount := PinCnt;
-  Result.TotalRawBytes := FTotalRawBytes;
-  Result.TotalCompressedBytes := FTotalCompressedBytes;
-  Result.PeakCompressedBytes := FPeakCompressedBytes;
-  Result.MaxMemoryBytes := FMaxMemoryBytes;
-  if FTotalCompressedBytes > 0 then
-    Result.CompressionRatio := IntToFloat(FTotalRawBytes) / IntToFloat(FTotalCompressedBytes)
-  else
-    Result.CompressionRatio := 1.0;
-  if FTotalRawBytes > 0 then
-    Result.SpaceSavedPercent :=
-      (1.0 - (IntToFloat(FTotalCompressedBytes) / IntToFloat(FTotalRawBytes))) * 100.0
-  else
-    Result.SpaceSavedPercent := 0.0;
-  Result.EvictedByThinning := FEvictedByThinning;
-  Result.RejectedOversized := FRejectedOversized;
-  Result.MaxThinningLevel := FMaxThinningLevel;
-  Result.CRCFailures := FCRCFailures;
-  Result.CompressCalls := FCompressCalls;
-  Result.DecompressCalls := FDecompressCalls;
-  Result.TotalCompressMs := FTotalCompressMs;
-  Result.TotalDecompressMs := FTotalDecompressMs;
-  if FCount > 0 then
-  begin
-    Result.FirstTick := FItems[0].Meta.Tick;
-    Result.LastTick := FItems[FCount - 1].Meta.Tick;
-  end
-  else
-  begin
-    Result.FirstTick := -1;
-    Result.LastTick := -1;
+    Result.KeyframeCount := FCount;
+    Result.PinnedCount := PinCnt;
+    Result.TotalRawBytes := FTotalRawBytes;
+    Result.TotalCompressedBytes := FTotalCompressedBytes;
+    Result.PeakCompressedBytes := FPeakCompressedBytes;
+    Result.MaxMemoryBytes := FMaxMemoryBytes;
+    if FTotalCompressedBytes > 0 then
+      Result.CompressionRatio := IntToFloat(FTotalRawBytes) / IntToFloat(FTotalCompressedBytes)
+    else
+      Result.CompressionRatio := 1.0;
+    if FTotalRawBytes > 0 then
+      Result.SpaceSavedPercent :=
+        (1.0 - (IntToFloat(FTotalCompressedBytes) / IntToFloat(FTotalRawBytes))) * 100.0
+    else
+      Result.SpaceSavedPercent := 0.0;
+    Result.EvictedByThinning := FEvictedByThinning;
+    Result.RejectedOversized := FRejectedOversized;
+    Result.MaxThinningLevel := FMaxThinningLevel;
+    Result.CRCFailures := FCRCFailures;
+    Result.CompressCalls := FCompressCalls;
+    Result.DecompressCalls := FDecompressCalls;
+    Result.TotalCompressMs := FTotalCompressMs;
+    Result.TotalDecompressMs := FTotalDecompressMs;
+    if FCount > 0 then
+    begin
+      Result.FirstTick := FItems[0].Meta.Tick;
+      Result.LastTick := FItems[FCount - 1].Meta.Tick;
+    end
+    else
+    begin
+      Result.FirstTick := -1;
+      Result.LastTick := -1;
+    end;
+  finally
+    LeaveCriticalSection(FLock);
   end;
 end;
 
@@ -3648,6 +4282,13 @@ var
   HasEarly, HasMid, HasLate, HasTick0, HasLast: Boolean;
   OneCompSize: Integer;
   BudgetBytes: Int64;
+
+  { Test 7: Async background compression + 64-bit StateHash + DynamicOnly }
+  AsyncStore: TKeyframeStore;
+  OwnedMS, OutMS: TMemoryStream;
+  AsyncMeta1, AsyncMeta2: TKeyframeMetadata;
+  ExpectedHash64: QWord;
+  AsyncOk: Boolean;
 begin
   AllPassed := True;
   Lines := TStringList.Create;
@@ -4141,6 +4782,63 @@ begin
       );
     finally
       ThinStore.Free;
+    end;
+
+    {---------------------------------------------------------------------------
+      7. Async Background Compression + 64-bit FNV-1a StateHash + DynamicOnly
+    ---------------------------------------------------------------------------}
+    AsyncStore := TKeyframeStore.Create(Int64(64) * 1024 * 1024);
+    OutMS := TMemoryStream.Create;
+    try
+      SetLength(RawBuf, 65536);
+      FillChar(RawBuf[0], Length(RawBuf), 0);
+      for I := 0 to 2047 do
+        RawBuf[I * 8] := Byte((I * 37) and $FF);
+      ExpectedHash64 := ComputeSnapshotHash64(RawBuf[0], Length(RawBuf));
+
+      OwnedMS := TMemoryStream.Create;
+      OwnedMS.WriteBuffer(RawBuf[0], Length(RawBuf));
+      OwnedMS.Position := 0;
+
+      AsyncOk := AsyncStore.AddKeyframeOwnedStreamAsync(
+        900, 30.0, OwnedMS, 42, 777, 0, False, True
+      );
+      AsyncOk := AsyncOk and (OwnedMS = nil) and (AsyncStore.Count = 1);
+      if OwnedMS <> nil then
+        FreeAndNil(OwnedMS);
+
+      { Immediate read BEFORE/DURING background compression }
+      OutMS.Clear;
+      AsyncOk := AsyncOk and
+                 AsyncStore.FindNearestPrecedingByTime(35.0, IdxFound) and
+                 AsyncStore.ExtractKeyframeToStream(IdxFound, OutMS, AsyncMeta1) and
+                 (OutMS.Size = Length(RawBuf)) and
+                 CompareMem(OutMS.Memory, @RawBuf[0], Length(RawBuf)) and
+                 AsyncMeta1.DynamicOnly and
+                 (AsyncMeta1.StateHash = ExpectedHash64);
+
+      { Wait for worker thread to finish compression, then verify compressed read }
+      AsyncOk := AsyncOk and AsyncStore.FlushAsyncCompression(5000);
+      OutMS.Clear;
+      AsyncOk := AsyncOk and
+                 (AsyncStore.GetPendingCompressionCount = 0) and
+                 AsyncStore.ExtractKeyframeToStream(IdxFound, OutMS, AsyncMeta2) and
+                 (OutMS.Size = Length(RawBuf)) and
+                 CompareMem(OutMS.Memory, @RawBuf[0], Length(RawBuf)) and
+                 AsyncMeta2.DynamicOnly and
+                 (AsyncMeta2.StateHash = ExpectedHash64) and
+                 (AsyncMeta2.CompressedSize < AsyncMeta2.RawSize);
+
+      Check(
+        AsyncOk,
+        'Async Background Compression + FNV1a-64 StateHash + DynamicOnly',
+        Format('Raw=%d B -> Comp=%d B, DynamicOnly=%d, Hash=$%s',
+          [AsyncMeta2.RawSize, AsyncMeta2.CompressedSize,
+           Ord(AsyncMeta2.DynamicOnly), IntToHex(Int64(AsyncMeta2.StateHash), 16)])
+      );
+    finally
+      OutMS.Free;
+      AsyncStore.Free;
     end;
 
     if AllPassed then

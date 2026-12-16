@@ -132,12 +132,12 @@ var
 
 implementation
 
-uses XLan, OSWFullScreenViewer, OSWTexture, OSWCrossPlatform, XViewer, OSWMisc, OSWCadencer, StdCtrls,
+uses XLan, OSWFullScreenViewer, OSWScreen, OSWTexture, OSWCrossPlatform, XViewer, OSWMisc, OSWCadencer, StdCtrls,
   {$IFDEF LINUX}LCLIntf,{$ELSE}Windows, XMonitorApi,{$ENDIF}
   OSWSerializer, OSWUtils, XRenderer, XProgressBar, frmHelloScreen, XDMScript,
   OSWApplicationFileIO, OSWMod, OSWGeometry, OSWScene, {$IFNDEF LINUX}XWideTable,{$ENDIF}
   Graphics, {$IFNDEF LINUX}ShellAPI,{$ENDIF} XHardwareInfo, {$IFNDEF LINUX}XInternet, XDScriptMisc,{$ENDIF}
-  IniFiles, {$IFDEF FPC}{$IFNDEF LINUX}XDisplayModern, {$ENDIF}{$IFDEF CPUX86_64}XScriptHandleTable, {$ENDIF}{$ENDIF}frmConfig, debug;
+  IniFiles, {$IFDEF FPC}{$IFNDEF LINUX}XDisplayModern, XPortSettings, {$ENDIF}{$IFDEF CPUX86_64}XScriptHandleTable, {$ENDIF}{$ENDIF}frmConfig, debug;
 
 {$IFNDEF FPC}
 type
@@ -297,8 +297,29 @@ begin
     Mode := vmWindow;
     Top := 0;
     Left := 0;
+    {$IFDEF FPC}
+    {$IFNDEF LINUX}
+    if FBorderlessFullscreen or GetPortSettings^.BorderlessFullscreen then
+    begin
+      FBorderlessFullscreen := True;
+      Width := GetSystemMetrics(SM_CXSCREEN);
+      Height := GetSystemMetrics(SM_CYSCREEN);
+      if Width <= 0 then Width := Screen.Width;
+      if Height <= 0 then Height := Screen.Height;
+    end
+    else
+    begin
+      Width := Screen.Width;
+      Height := Screen.Height;
+    end;
+    {$ELSE}
     Width := Screen.Width;
     Height := Screen.Height;
+    {$ENDIF}
+    {$ELSE}
+    Width := Screen.Width;
+    Height := Screen.Height;
+    {$ENDIF}
     {$IFNDEF LINUX}OnPaint := FormPaint;{$ENDIF}
     BorderStyle := bsNone;
     BorderIcons := [];
@@ -383,8 +404,11 @@ begin
   Visible := True;
 {$IFDEF FPC}
 {$IFNDEF LINUX}
-  if FBorderlessFullscreen then
-    XDisplayModern.ApplyBorderlessFullscreen(Handle, -1);
+  if FBorderlessFullscreen or (DisplayMode = dmWindowFullScreen) then
+  begin
+    if not XDisplayModern.ApplyBorderlessFullscreen(Handle, -1) then
+      SetBounds(0, 0, GetSystemMetrics(SM_CXSCREEN), GetSystemMetrics(SM_CYSCREEN));
+  end;
 {$ENDIF}
 {$ENDIF}
   SetFocus;
@@ -414,6 +438,23 @@ begin
   begin
     Project.FViewer.SetViewerMode(vmFullScreen);
     FullScreenModeIndex := Project.FViewer.FFullScreenViewer.FVideoModeIndex;
+    {$IFDEF FPC}
+    {$IFNDEF LINUX}
+    if GetPortSettings^.RefreshRateHz > 0 then
+    begin
+      ReadVideoModes;
+      if (FullScreenModeIndex >= 0) and (FullScreenModeIndex < vNumberVideoModes) then
+        FullScreenModeIndex := GetIndexFromResolution(
+          vVideoModes[FullScreenModeIndex].Width,
+          vVideoModes[FullScreenModeIndex].Height,
+          32,
+          GetPortSettings^.RefreshRateHz)
+      else
+        FullScreenModeIndex := GetIndexFromResolution(
+          Screen.Width, Screen.Height, 32, GetPortSettings^.RefreshRateHz);
+    end;
+    {$ENDIF}
+    {$ENDIF}
     Project.FViewer.FFullScreenViewer.SetScreenMode(FullScreenModeIndex);
   end;
   Project.FViewer.BeginUpdate;
@@ -430,7 +471,8 @@ begin
   Project.FViewer.GetBuffer.AmbientColor.SetColorVector(clrWhite);
   Project.FViewer.GetBuffer.SetFogEnable(True);
   Project.FViewer.GetBuffer.SetShadeModel(smSmooth);
-  Project.FViewer.SetRefreshRate(0);
+  if Project.FViewer.GetViewerMode = vmWindow then
+    Project.FViewer.SetRefreshRate(0);
   if not (roTwoSideLighting in Project.FViewer.GetBuffer.ContextOptions) then
     Project.FViewer.GetBuffer.SetContextOptions(Project.FViewer.GetBuffer.ContextOptions + [roTwoSideLighting]);
   if Project.FViewer.GetViewerMode = vmWindow then
@@ -611,7 +653,7 @@ var
   VersionLoaded, ShowConfig, SelectProfile, FastBoot: Boolean;
 {$IFDEF FPC}
 {$IFNDEF LINUX}
-  NeedConfigModal: Boolean;
+  NeedConfigModal, CliBorderless: Boolean;
   CheckMode: Byte;
 {$ENDIF}
 {$ENDIF}
@@ -628,6 +670,7 @@ begin
   Timer := nil;
 {$IFDEF FPC}
   FBorderlessFullscreen := False;
+  CliBorderless := False;
   FStartedRunMode := False;
   FLastResizeWidth := 0;
   FLastResizeHeight := 0;
@@ -667,6 +710,8 @@ begin
   FBorderlessFullscreen := ReadCossacksIniBool('ModernDisplay', 'BorderlessFullscreen', FBorderlessFullscreen);
   FBorderlessFullscreen := ReadCossacksIniBool('Display', 'BorderlessFullscreen', FBorderlessFullscreen);
   FBorderlessFullscreen := ReadCossacksIniBool('Win64Port', 'BorderlessFullscreen', FBorderlessFullscreen);
+  if GetPortSettings^.BorderlessFullscreen then
+    FBorderlessFullscreen := True;
   {$ENDIF}
   {$ENDIF}
   if GetAppParamExist then
@@ -680,7 +725,10 @@ begin
     {$IFDEF FPC}
     {$IFNDEF LINUX}
     if GetAppParamCom('borderless', 1) > 0 then
+    begin
+      CliBorderless := True;
       FBorderlessFullscreen := True;
+    end;
     {$ENDIF}
     {$ENDIF}
   end;
@@ -748,6 +796,7 @@ begin
       ConfigResult := mrOk;
     end;
     ReleaseFormConfig;
+    FBorderlessFullscreen := CliBorderless or GetPortSettings^.BorderlessFullscreen;
   end
   else if not VersionLoaded then
   begin
@@ -933,8 +982,11 @@ begin
   else Mode := 3;
 {$IFDEF FPC}
 {$IFNDEF LINUX}
-  if FBorderlessFullscreen then
+  if FBorderlessFullscreen or GetPortSettings^.BorderlessFullscreen then
+  begin
+    FBorderlessFullscreen := True;
     Mode := Ord(dmWindowFullScreen);
+  end;
 {$ENDIF}
 {$ENDIF}
   InitEngine(TXDisplayMode(Mode));

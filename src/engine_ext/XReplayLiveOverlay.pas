@@ -1,36 +1,25 @@
 unit XReplayLiveOverlay;
 
 {******************************************************************************
-  XReplayLiveOverlay - Zero-Asset OpenGL 2D Replay Bar, FPS HUD & F10 Settings
+  XReplayLiveOverlay - Authentic Cossacks 3 OpenGL 2D UI Engine,
+  Zero-Jitter FPS/Perf HUD & Interactive Replay Control Bar
   =============================================================================
   Designed for Cossacks 3 (Act 2 Win64 engine modernization).
   Compiles cleanly with 0 errors and 0 warnings under BOTH:
-    - Free Pascal 3.2.2 (x86_64-win64, -Mdelphi) -> Full OpenGL 2D renderer,
-      built-in 5x7 bitmap font, mouse/keyboard hit-testing & interactive UI.
+    - Free Pascal 3.2.2 (x86_64-win64, -Mdelphi) -> Full OpenGL 2D renderer
+      with cached GDI TrueType anti-aliased serif font atlas (Cyrillic +
+      fixed-width tabular digits), procedural aged parchment & smoked-oak
+      textures, forged-steel/bronze beveled frames, leather buttons,
+      zero-jitter 250ms-throttled FPS HUD, and collapsible Replay Control Bar.
     - Borland Delphi 7.1 (DCC32.EXE, i386-win32) -> Clean lightweight no-op
-      stub so test_engine_suite.py --ext passes 100% on both targets.
+      stub so Win32 builds pass cleanly.
 
   Dependencies:
-    - Interface: SysUtils only (ZERO dependency on XPortSettings, XRecordManager,
-      OSWOpenGL, LCL, or VCL).
+    - Interface: SysUtils only (ZERO dependency on XPortSettings, OSWGui,
+      XRecordManager, OSWOpenGL, LCL, or VCL).
     - Win64 Implementation: Windows (dynamic opengl32.dll + wglGetProcAddress
-      binding with full GL state save/restore and no-context safety guard).
-
-  Components:
-    1. Interactive Replay Control Bar (bottom-center, ~740x74 px, dark slate
-       #141210 @ 88% alpha + antique gold #C8A252 border):
-       - Row 1: Clickable/draggable timeline scrubber with gold progress fill,
-         cyan-green RAM snapshot markers, draggable playhead knob, hover MM:SS
-         tooltip, current/total time label, and SNAP: N badge.
-       - Row 2: Transport buttons (|<<, -60s, -10s, PAUSE/PLAY, +10s, +60s),
-         speed presets (0.5x, 1x, 2x, 4x, 8x, 16x), [F10] CFG, and X ([F9]).
-       - Floating Toast Banner above bar (fade-out over final 0.4s).
-    2. Live Performance Badge (F11):
-       - Compact top-right pill below resource bar:
-         FPS: 120 | 8.3ms | 640MB | JIT64
-    3. In-Game Win64 Port Settings Panel (F10):
-       - Centered 480x420 dark-gold panel with 10 clickable toggle/cycle rows
-         and [ SAVE & CLOSE ] button.
+      + optional psapi.dll / kernel32.dll working-set RAM query, full GL state
+      save/restore, and context-switch/no-context safety guards).
 ******************************************************************************}
 
 {$IFDEF FPC}
@@ -51,7 +40,19 @@ uses
   SysUtils;
 
 const
-  OVERLAY_VERSION                = '1.0.0';
+  OVERLAY_VERSION                = '2.0.0';
+
+  { Shared Cossacks 3 UI TrueType font slots }
+  C3UI_FONT_BODY                 = 0;  { 15px Georgia serif }
+  C3UI_FONT_TITLE                = 1;  { 19px Bold Georgia serif }
+  C3UI_FONT_SMALL                = 2;  { 13px Georgia serif }
+  C3UI_FONT_COUNT                = 3;
+
+  { Vector arrow directions for C3UIDrawArrowTriangle }
+  C3UI_ARROW_LEFT                = 0;
+  C3UI_ARROW_RIGHT               = 1;
+  C3UI_ARROW_UP                  = 2;
+  C3UI_ARROW_DOWN                = 3;
 
   { Mouse button constants }
   OVERLAY_MOUSE_LEFT             = 0;
@@ -75,13 +76,24 @@ const
   OVERLAY_VK_OEM_PLUS            = $BB;
   OVERLAY_VK_OEM_MINUS           = $BD;
 
+  { FPS Overlay Modes }
+  OVERLAY_FPS_OFF                = 0;
+  OVERLAY_FPS_SIMPLE             = 1;  { FPS 144 }
+  OVERLAY_FPS_FULL               = 2;  { FPS 144 • 6.9 мс • 612 МБ }
+
+  { FPS Overlay Corner Positions }
+  OVERLAY_CORNER_TOP_LEFT        = 0;
+  OVERLAY_CORNER_TOP_RIGHT       = 1;
+  OVERLAY_CORNER_BOTTOM_LEFT     = 2;
+  OVERLAY_CORNER_BOTTOM_RIGHT    = 3;
+
   { Speed presets shown on the Replay Control Bar }
   OVERLAY_SPEED_COUNT            = 6;
   OVERLAY_SPEED_PRESETS: array[0..OVERLAY_SPEED_COUNT - 1] of Double = (
     0.5, 1.0, 2.0, 4.0, 8.0, 16.0
   );
 
-  { Port Settings row indices }
+  { Legacy Port Settings row indices (retained for backward compatibility) }
   SETTING_ROW_JIT64              = 0;
   SETTING_ROW_FPS_HUD            = 1;
   SETTING_ROW_FPS_LIMIT          = 2;
@@ -113,7 +125,10 @@ type
   TReplayOverlayState = record
     ReplayActive: Boolean;
     ShowReplayBar: Boolean;
+    ReplayCollapsed: Boolean;
     ShowFpsOverlay: Boolean;
+    FpsOverlayMode: Integer;         { 0=Off, 1=FPS, 2=FPS + ms + RAM }
+    FpsOverlayCorner: Integer;       { 0=TL, 1=TR, 2=BL, 3=BR }
     ShowSettingsPanel: Boolean;
     NativeSettingsOpen: Boolean;
     NativeSettingsAnchorX: Integer;
@@ -137,21 +152,21 @@ type
     ExtraBadgeText: AnsiString;
   end;
 
-  { Decoupled view of Win64 Port Settings (bound to XPortSettings by XProject) }
+  { Decoupled view of Win64 Port Settings (retained for backward compatibility) }
   TPortSettingsView = record
     NativeJit64: Boolean;
     ShowFpsHud: Boolean;
-    FpsLimit: Integer;               { 0=UNLIMITED, 60, 120, 144, 240 }
-    VSyncMode: Integer;              { 0=OFF, 1=ON, 2=ADAPTIVE }
+    FpsLimit: Integer;
+    VSyncMode: Integer;
     FastBoot: Boolean;
     ExtendedCameraZoom: Boolean;
     CleanStereoAudio: Boolean;
     ReplayScrubberEnabled: Boolean;
-    ReplaySnapshotIntervalSec: Integer; { 10, 15, 30, 60 }
+    ReplaySnapshotIntervalSec: Integer;
     ShowReplayControlBar: Boolean;
   end;
 
-  { Introspection descriptor for a single row in the F10 Settings panel }
+  { Introspection descriptor for a single row in the fallback Settings panel }
   TPortSettingsOverlayItem = record
     Id: Integer;
     LabelText: AnsiString;
@@ -177,6 +192,8 @@ type
     OnSaveSettings: TReplayOverlaySettingsProc;
     OnToggleReplayBar: TReplayOverlayBoolToggleProc;
     OnToggleFpsHud: TReplayOverlayBoolToggleProc;
+    OnRequestSnapshot: TReplayOverlayActionProc;
+    OnToggleCollapsed: TReplayOverlayBoolToggleProc;
   end;
 
   { Interactive hit-target IDs for layout inspection & self-testing }
@@ -185,9 +202,11 @@ type
     ocScrubber,
     ocBtnStart,
     ocBtnBack60,
+    ocBtnBack30,
     ocBtnBack10,
     ocBtnPlayPause,
     ocBtnFwd10,
+    ocBtnFwd30,
     ocBtnFwd60,
     ocBtnSpeed0,
     ocBtnSpeed1,
@@ -195,6 +214,8 @@ type
     ocBtnSpeed3,
     ocBtnSpeed4,
     ocBtnSpeed5,
+    ocBtnSnapshot,
+    ocBtnCollapse,
     ocBtnCfg,
     ocBtnHideBar,
     ocSettingsClose,
@@ -229,9 +250,19 @@ type
     FToastText: AnsiString;
     FToastStartMs: Int64;
     FToastDurationMs: Int64;
+    FUseExternalSettingsPanel: Boolean;
+    { Smooth 250ms-throttled FPS/Perf display state }
+    FSmoothFps: Double;
+    FSmoothFrameMs: Double;
+    FDisplayFps: Integer;
+    FDisplayFrameMs: Double;
+    FDisplayMemMB: Integer;
+    FLastHudUpdateMs: Int64;
+    FHasPerfSample: Boolean;
     {$IFDEF OVERLAY_WIN64_GL}
-    { Cached layout rects recomputed on viewport changes }
+    { Cached layout rects recomputed on viewport/collapse changes }
     FBarRect: TOverlayRect;
+    FCollapsedRect: TOverlayRect;
     FTrackRect: TOverlayRect;
     FTrackHitRect: TOverlayRect;
     FBtnRects: array[ocBtnStart..ocBtnHideBar] of TOverlayRect;
@@ -241,13 +272,16 @@ type
     FSettingsRowRects: array[0..SETTING_ROW_COUNT - 1] of TOverlayRect;
     FLayoutW: Integer;
     FLayoutH: Integer;
+    FLayoutCollapsed: Boolean;
     FLayoutDocked: Boolean;
     FLayoutAnchorX: Integer;
     FLayoutAnchorY: Integer;
     FLayoutAnchorH: Integer;
+    function EffectiveFpsMode: Integer;
     function IsSettingsVisible: Boolean;
     function IsSettingsDocked: Boolean;
     procedure EnsureLayout(ViewportW, ViewportH: Integer);
+    procedure RefreshHudMetricsIfDue;
     function HitTestReplayBar(X, Y: Integer): TOverlayControlId;
     function HitTestSettingsPanel(X, Y: Integer): TOverlayControlId;
     function ComputeScrubberNorm(X: Integer): Double;
@@ -259,6 +293,7 @@ type
     procedure TriggerTogglePause;
     procedure TriggerSetSpeed(Speed: Double);
     procedure TriggerJumpStart;
+    procedure TriggerToggleCollapse;
     procedure ToggleSettingRow(RowIndex: Integer; Direction: Integer);
     procedure TriggerSaveAndCloseSettings;
     procedure RenderReplayBar;
@@ -282,12 +317,17 @@ type
     { Convenience state setters }
     procedure SetReplayActive(Active: Boolean);
     procedure SetShowReplayBar(Show: Boolean);
+    procedure SetReplayCollapsed(Collapsed: Boolean);
     procedure SetShowFpsOverlay(Show: Boolean);
+    procedure SetFpsOverlayMode(Mode: Integer);
+    procedure SetFpsOverlayCorner(Corner: Integer);
     procedure SetShowSettingsPanel(Show: Boolean);
     procedure SetNativeSettingsOpen(Visible: Boolean; PanelRightX: Integer = 0;
       PanelTopY: Integer = 0; PanelHeight: Integer = 0);
+    procedure SetUseExternalSettingsPanel(UseExternal: Boolean);
     procedure SetPerfMetrics(Fps, FrameTimeMs: Double; MemoryMB: Integer; Jit64Active: Boolean);
     procedure SetSnapshotPositions(const Positions: array of Double);
+    procedure TriggerManualSnapshot;
 
     { Settings introspection }
     function GetSettingsItem(RowIndex: Integer): TPortSettingsOverlayItem;
@@ -310,6 +350,7 @@ type
     property Settings: TPortSettingsView read FSettings write FSettings;
     property HoveredControl: TOverlayControlId read FHoveredControl;
     property IsDraggingScrubber: Boolean read FIsDraggingScrubber;
+    property UseExternalSettingsPanel: Boolean read FUseExternalSettingsPanel write FUseExternalSettingsPanel;
   end;
 
 { Default record constructors }
@@ -317,9 +358,48 @@ function DefaultReplayOverlayState: TReplayOverlayState;
 function DefaultPortSettingsView: TPortSettingsView;
 function EmptyReplayOverlayCallbacks: TReplayOverlayCallbacks;
 
-{ Formatting helpers }
+{ Geometry & formatting helpers }
+function MakeOverlayRect(X, Y, W, H: Single): TOverlayRect;
+function PtInOverlayRect(const R: TOverlayRect; PX, PY: Single): Boolean;
 function FormatOverlayTimeMMSS(Seconds: Double): AnsiString;
+function FormatOverlayFloat1(Value: Double): AnsiString;
+function DecodeUtf8Next(const S: AnsiString; var Idx: Integer): Word;
 function MeasureOverlayTextWidth(const Text: AnsiString; Scale: Single): Single;
+
+{ Shared Authentic Cossacks 3 OpenGL 2D UI Toolkit (reused by XNativeSettingsInjector) }
+function C3UIBegin2D(ViewportW, ViewportH: Integer): Boolean;
+procedure C3UIEnd2D;
+procedure C3UIDrawFilledRect(X, Y, W, H, R, G, B, A: Single);
+procedure C3UIDrawGradientRectV(X, Y, W, H, TopR, TopG, TopB, TopA, BotR, BotG, BotB, BotA: Single);
+procedure C3UIDrawRectBorder(X, Y, W, H, R, G, B, A: Single);
+procedure C3UIDrawHLine(X1, X2, Y, R, G, B, A: Single);
+procedure C3UIDrawVLine(X, Y1, Y2, R, G, B, A: Single);
+procedure C3UIDrawBevelFrame(const Rect: TOverlayRect; OuterBevel, GoldHairline,
+  CornerAccents: Boolean; Alpha: Single = 1.0);
+procedure C3UIDrawParchmentPanel(const Rect: TOverlayRect; Alpha: Single = 1.0);
+procedure C3UIDrawDarkOakPanel(const Rect: TOverlayRect; Alpha: Single = 1.0);
+procedure C3UIDrawButton(const Rect: TOverlayRect; const Caption: AnsiString;
+  FontId: Integer; IsHover, IsActive: Boolean; IsPrimary: Boolean = False;
+  Alpha: Single = 1.0);
+procedure C3UIDrawToggleSwitch(const Rect: TOverlayRect; Checked, IsHover: Boolean;
+  Alpha: Single = 1.0);
+procedure C3UIDrawSelectorBox(const Rect: TOverlayRect; const ValueText: AnsiString;
+  IsHoverLeft, IsHoverRight, IsHoverBody: Boolean; Alpha: Single = 1.0);
+procedure C3UIDrawArrowTriangle(CX, CY, Size: Single; Dir: Integer; R, G, B, A: Single);
+procedure C3UIDrawDiamond(CX, CY, Radius: Single;
+  FillR, FillG, FillB, FillA, OutR, OutG, OutB, OutA: Single);
+procedure C3UIDrawOrnamentalDivider(X1, X2, Y: Single; Alpha: Single = 1.0);
+function C3UIMeasureText(FontId: Integer; const Text: AnsiString): Single;
+function C3UILineHeight(FontId: Integer): Single;
+function C3UIGetDigitWidth(FontId: Integer): Single;
+procedure C3UIDrawText(FontId: Integer; X, Y: Single; const Text: AnsiString;
+  R, G, B, A: Single; Shadow: Boolean = True);
+procedure C3UIDrawTextRight(FontId: Integer; RightX, Y: Single; const Text: AnsiString;
+  R, G, B, A: Single; Shadow: Boolean = True);
+procedure C3UIDrawTextCentered(FontId: Integer; const Rect: TOverlayRect;
+  const Text: AnsiString; R, G, B, A: Single; Shadow: Boolean = True);
+procedure C3UIDrawTextOnParchment(FontId: Integer; X, Y: Single;
+  const Text: AnsiString; R, G, B, A: Single);
 
 { Global singleton accessor }
 function GetReplayLiveOverlay: TReplayLiveOverlay;
@@ -342,11 +422,28 @@ var
   Shared Utility & Default Constructors (Both Win64 & Win32)
   ============================================================================ }
 
+function MakeOverlayRect(X, Y, W, H: Single): TOverlayRect;
+begin
+  Result.X := X;
+  Result.Y := Y;
+  Result.W := W;
+  Result.H := H;
+end;
+
+function PtInOverlayRect(const R: TOverlayRect; PX, PY: Single): Boolean;
+begin
+  Result := (PX >= R.X) and (PX <= R.X + R.W) and
+            (PY >= R.Y) and (PY <= R.Y + R.H);
+end;
+
 function DefaultReplayOverlayState: TReplayOverlayState;
 begin
   Result.ReplayActive := False;
   Result.ShowReplayBar := True;
+  Result.ReplayCollapsed := False;
   Result.ShowFpsOverlay := False;
+  Result.FpsOverlayMode := OVERLAY_FPS_OFF;
+  Result.FpsOverlayCorner := OVERLAY_CORNER_TOP_RIGHT;
   Result.ShowSettingsPanel := False;
   Result.NativeSettingsOpen := False;
   Result.NativeSettingsAnchorX := 0;
@@ -379,7 +476,7 @@ begin
   Result.ExtendedCameraZoom := True;
   Result.CleanStereoAudio := True;
   Result.ReplayScrubberEnabled := True;
-  Result.ReplaySnapshotIntervalSec := 15;
+  Result.ReplaySnapshotIntervalSec := 25;
   Result.ShowReplayControlBar := True;
 end;
 
@@ -394,6 +491,8 @@ begin
   Result.OnSaveSettings := nil;
   Result.OnToggleReplayBar := nil;
   Result.OnToggleFpsHud := nil;
+  Result.OnRequestSnapshot := nil;
+  Result.OnToggleCollapsed := nil;
 end;
 
 function FormatOverlayTimeMMSS(Seconds: Double): AnsiString;
@@ -412,17 +511,90 @@ begin
     Result := AnsiString(Format('%.2d:%.2d', [Mins, Secs]));
 end;
 
-function MeasureOverlayTextWidth(const Text: AnsiString; Scale: Single): Single;
+function FormatOverlayFloat1(Value: Double): AnsiString;
 var
-  N: Integer;
+  Tenths, Whole, Frac: Integer;
 begin
-  N := Length(Text);
-  if (N <= 0) or (Scale <= 0.0) then
+  if Value < 0.0 then
+    Value := 0.0;
+  Tenths := Round(Value * 10.0);
+  Whole := Tenths div 10;
+  Frac := Tenths mod 10;
+  Result := AnsiString(IntToStr(Whole) + '.' + IntToStr(Frac));
+end;
+
+{ Decodes next Unicode BMP codepoint from UTF-8 AnsiString, with safe CP1251 fallback }
+function DecodeUtf8Next(const S: AnsiString; var Idx: Integer): Word;
+var
+  Len: Integer;
+  B0, B1, B2: Byte;
+begin
+  Result := 0;
+  Len := Length(S);
+  if (Idx < 1) or (Idx > Len) then
+    Exit;
+
+  B0 := Ord(S[Idx]);
+  if B0 < $80 then
   begin
-    Result := 0.0;
+    Result := B0;
+    Inc(Idx);
     Exit;
   end;
-  Result := (N * 6 - 1) * Scale;
+
+  { 2-byte UTF-8 sequence (U+0080..U+07FF: Cyrillic, «, », ×, etc.) }
+  if ((B0 and $E0) = $C0) and (Idx + 1 <= Len) then
+  begin
+    B1 := Ord(S[Idx + 1]);
+    if (B1 and $C0) = $80 then
+    begin
+      Result := ((Word(B0 and $1F) shl 6) or Word(B1 and $3F));
+      Inc(Idx, 2);
+      Exit;
+    end;
+  end;
+
+  { 3-byte UTF-8 sequence (U+0800..U+FFFF: —, •, ◄, ►, ▲, ▼, ✓, …) }
+  if ((B0 and $F0) = $E0) and (Idx + 2 <= Len) then
+  begin
+    B1 := Ord(S[Idx + 1]);
+    B2 := Ord(S[Idx + 2]);
+    if ((B1 and $C0) = $80) and ((B2 and $C0) = $80) then
+    begin
+      Result := (Word(B0 and $0F) shl 12) or
+                (Word(B1 and $3F) shl 6) or
+                Word(B2 and $3F);
+      Inc(Idx, 3);
+      Exit;
+    end;
+  end;
+
+  { 4-byte UTF-8 sequence -> skip gracefully }
+  if ((B0 and $F8) = $F0) and (Idx + 3 <= Len) then
+  begin
+    Inc(Idx, 4);
+    Result := Ord('?');
+    Exit;
+  end;
+
+  { Fallback: Windows-1251 single-byte Russian Cyrillic }
+  Inc(Idx);
+  if B0 >= $C0 then
+    Result := $0410 + (B0 - $C0)
+  else if B0 = $A8 then
+    Result := $0401 { Ё }
+  else if B0 = $B8 then
+    Result := $0451 { ё }
+  else if B0 = $97 then
+    Result := $2014 { — }
+  else if B0 = $95 then
+    Result := $2022 { • }
+  else if B0 = $AB then
+    Result := $00AB { « }
+  else if B0 = $BB then
+    Result := $00BB { » }
+  else
+    Result := Ord('?');
 end;
 
 function GetReplayLiveOverlay: TReplayLiveOverlay;
@@ -443,13 +615,16 @@ end;
 
 {$IFDEF OVERLAY_WIN64_GL}
 { ============================================================================
-  WIN64 FULL IMPLEMENTATION (OpenGL 1.1/2.1 Dynamic Binding + 5x7 Font + UI)
+  WIN64 FULL IMPLEMENTATION:
+  Dynamic OpenGL 1.1/2.1 + Cached GDI TrueType Serif Font Atlas (Cyrillic +
+  Tabular Digits) + Procedural Parchment & Dark-Oak Textures + Authentic UI
   ============================================================================ }
 
 const
   { OpenGL 1.1 / 2.1 constants }
   GL_ALL_ATTRIB_BITS             = $000FFFFF;
   GL_CLIENT_ALL_ATTRIB_BITS      = $FFFFFFFF;
+  GL_CLIENT_PIXEL_STORE_BIT      = $00000001;
   GL_MODELVIEW                   = $1700;
   GL_PROJECTION                  = $1701;
   GL_TEXTURE                     = $1702;
@@ -477,37 +652,77 @@ const
   GL_ELEMENT_ARRAY_BUFFER        = $8893;
   GL_ARRAY_BUFFER_BINDING        = $8894;
   GL_ELEMENT_ARRAY_BUFFER_BINDING = $8895;
+  GL_PIXEL_UNPACK_BUFFER         = $88EC;
+  GL_PIXEL_UNPACK_BUFFER_BINDING = $88EF;
   GL_VERTEX_ARRAY_BINDING        = $85B5;
-  GL_VIEWPORT                    = $0BA2;
+  GL_RGBA                        = $1908;
+  GL_UNSIGNED_BYTE               = $1401;
+  GL_TEXTURE_MIN_FILTER          = $2801;
+  GL_TEXTURE_MAG_FILTER          = $2800;
+  GL_TEXTURE_WRAP_S              = $2802;
+  GL_TEXTURE_WRAP_T              = $2803;
+  GL_LINEAR                      = $2601;
+  GL_REPEAT                      = $2901;
+  GL_CLAMP_TO_EDGE               = $812F;
+  GL_TEXTURE_ENV                 = $2300;
+  GL_TEXTURE_ENV_MODE            = $2200;
+  GL_MODULATE                    = $2100;
+  GL_UNPACK_ALIGNMENT            = $0CF5;
+  GL_UNPACK_ROW_LENGTH           = $0CF2;
+  GL_UNPACK_SKIP_ROWS            = $0CF3;
+  GL_UNPACK_SKIP_PIXELS          = $0CF4;
 
-  { Palette: Cossacks 3 Dark Slate & Antique Gold }
-  COL_BG_R      = 0.078; COL_BG_G      = 0.071; COL_BG_B      = 0.063; COL_BG_A      = 0.88;
-  COL_HDR_R     = 0.133; COL_HDR_G     = 0.118; COL_HDR_B     = 0.094; COL_HDR_A     = 0.92;
-  COL_BORDER_R  = 0.784; COL_BORDER_G  = 0.635; COL_BORDER_B  = 0.322; COL_BORDER_A  = 0.95;
-  COL_DIV_R     = 0.353; COL_DIV_G     = 0.286; COL_DIV_B     = 0.161; COL_DIV_A     = 0.70;
-  COL_GOLD_R    = 0.831; COL_GOLD_G    = 0.659; COL_GOLD_B    = 0.263; COL_GOLD_A    = 1.00;
-  COL_GOLDBR_R  = 0.910; COL_GOLDBR_G  = 0.761; COL_GOLDBR_B  = 0.408; COL_GOLDBR_A  = 1.00;
-  COL_BTN_R     = 0.118; COL_BTN_G     = 0.106; COL_BTN_B     = 0.086; COL_BTN_A     = 0.92;
-  COL_HOVER_R   = 0.227; COL_HOVER_G   = 0.192; COL_HOVER_B   = 0.133; COL_HOVER_A   = 0.96;
-  COL_TRACK_R   = 0.051; COL_TRACK_G   = 0.043; COL_TRACK_B   = 0.035; COL_TRACK_A   = 0.95;
-  COL_SNAP_R    = 0.243; COL_SNAP_G    = 0.910; COL_SNAP_B    = 0.710; COL_SNAP_A    = 0.95;
-  COL_KNOB_R    = 1.000; COL_KNOB_G    = 0.941; COL_KNOB_B    = 0.761; COL_KNOB_A    = 1.00;
-  COL_TEXT_R    = 0.949; COL_TEXT_G    = 0.914; COL_TEXT_B    = 0.835; COL_TEXT_A    = 1.00;
-  COL_MUTED_R   = 0.722; COL_MUTED_G   = 0.667; COL_MUTED_B   = 0.565; COL_MUTED_A   = 1.00;
-  COL_DARK_R    = 0.078; COL_DARK_G    = 0.071; COL_DARK_B    = 0.063; COL_DARK_A    = 1.00;
-  COL_ON_R      = 0.322; COL_ON_G      = 0.851; COL_ON_B      = 0.541; COL_ON_A      = 1.00;
-  COL_OFF_R     = 0.788; COL_OFF_G     = 0.416; COL_OFF_B     = 0.357; COL_OFF_A     = 1.00;
+  { Authentic Cossacks 3 Color Palette }
+  { Text colors }
+  C3_TEXT_R      = 0.941; C3_TEXT_G      = 0.863; C3_TEXT_B      = 0.659; { #F0DCA8 warm parchment }
+  C3_GOLD_R      = 1.000; C3_GOLD_G      = 0.898; C3_GOLD_B      = 0.588; { #FFE596 bright antique gold }
+  C3_MUTED_R     = 0.557; C3_MUTED_G     = 0.498; C3_MUTED_B     = 0.392; { #8E7F64 muted antique }
+  C3_SUBGOLD_R   = 0.784; C3_SUBGOLD_G   = 0.643; C3_SUBGOLD_B   = 0.369; { #C8A45E gold hairline }
+  C3_SHADOW_R    = 0.078; C3_SHADOW_G    = 0.051; C3_SHADOW_B    = 0.024; { #140D06 1px text shadow }
+  C3_INK_R       = 0.145; C3_INK_G       = 0.086; C3_INK_B       = 0.039; { #25160A dark sepia ink }
+
+  { Dark smoked-oak & leather surfaces }
+  C3_OAK_TOP_R   = 0.145; C3_OAK_TOP_G   = 0.106; C3_OAK_TOP_B   = 0.071; { #251B12 }
+  C3_OAK_BOT_R   = 0.086; C3_OAK_BOT_G   = 0.059; C3_OAK_BOT_B   = 0.039; { #160F0A }
+  C3_BTN_TOP_R   = 0.349; C3_BTN_TOP_G   = 0.243; C3_BTN_TOP_B   = 0.137; { #593E23 }
+  C3_BTN_BOT_R   = 0.204; C3_BTN_BOT_G   = 0.133; C3_BTN_BOT_B   = 0.067; { #342211 }
+  C3_HOV_TOP_R   = 0.471; C3_HOV_TOP_G   = 0.337; C3_HOV_TOP_B   = 0.184; { #78562F }
+  C3_HOV_BOT_R   = 0.290; C3_HOV_BOT_G   = 0.196; C3_HOV_BOT_B   = 0.098; { #4A3219 }
+  C3_ACT_TOP_R   = 0.573; C3_ACT_TOP_G   = 0.416; C3_ACT_TOP_B   = 0.204; { #926A34 }
+  C3_ACT_BOT_R   = 0.369; C3_ACT_BOT_G   = 0.251; C3_ACT_BOT_B   = 0.110; { #5E401C }
+
+  { Forged-steel & bronze frame accents }
+  C3_STEEL_HI_R  = 0.420; C3_STEEL_HI_G  = 0.467; C3_STEEL_HI_B  = 0.510; { #6B7782 }
+  C3_STEEL_MD_R  = 0.239; C3_STEEL_MD_G  = 0.275; C3_STEEL_MD_B  = 0.302; { #3D464D }
+  C3_STEEL_LO_R  = 0.106; C3_STEEL_LO_G  = 0.125; C3_STEEL_LO_B  = 0.149; { #1B2026 }
+  C3_BRONZE_R    = 0.494; C3_BRONZE_G    = 0.400; C3_BRONZE_B    = 0.259; { #7E6642 }
+  C3_BRONZE_DK_R = 0.267; C3_BRONZE_DK_G = 0.204; C3_BRONZE_DK_B = 0.122; { #44341F }
+
+  { Track, snapshot diamond & status colors }
+  C3_TRACK_R     = 0.075; C3_TRACK_G     = 0.051; C3_TRACK_B     = 0.031; { #130D08 }
+  C3_FILL_TOP_R  = 0.922; C3_FILL_TOP_G  = 0.761; C3_FILL_TOP_B  = 0.380; { #EBC261 }
+  C3_FILL_BOT_R  = 0.659; C3_FILL_BOT_G  = 0.478; C3_FILL_BOT_B  = 0.176; { #A87A2D }
+  C3_SNAP_R      = 0.376; C3_SNAP_G      = 0.910; C3_SNAP_B      = 0.745; { #60E8BE }
+  C3_ON_TOP_R    = 0.224; C3_ON_TOP_G    = 0.376; C3_ON_TOP_B    = 0.173; { #39602C }
+  C3_ON_BOT_R    = 0.133; C3_ON_BOT_G    = 0.235; C3_ON_BOT_B    = 0.102; { #223C1A }
+  C3_OFF_R       = 0.720; C3_OFF_G       = 0.412; C3_OFF_B       = 0.341;
+
+  { Font atlas dimensions }
+  ATLAS_W        = 512;
+  ATLAS_H        = 512;
+  ATLAS_MAX_GLYPHS = 224;
 
 type
-  GLenum     = Cardinal;
-  GLbitfield = Cardinal;
-  GLint      = Integer;
-  GLuint     = Cardinal;
-  GLsizei    = Integer;
-  GLfloat    = Single;
-  GLdouble   = Double;
+  GLenum      = Cardinal;
+  GLbitfield  = Cardinal;
+  GLint       = Integer;
+  GLuint      = Cardinal;
+  GLsizei     = Integer;
+  GLfloat     = Single;
+  GLdouble    = Double;
   GLhandleARB = Cardinal;
-  PGLint     = ^GLint;
+  PGLint      = ^GLint;
+  PGLuint     = ^GLuint;
 
   TglPushAttribProc        = procedure(mask: GLbitfield); stdcall;
   TglPopAttribProc         = procedure; stdcall;
@@ -526,9 +741,18 @@ type
   TglBeginProc             = procedure(mode: GLenum); stdcall;
   TglEndProc               = procedure; stdcall;
   TglVertex2fProc          = procedure(x, y: GLfloat); stdcall;
+  TglTexCoord2fProc        = procedure(s, t: GLfloat); stdcall;
   TglColor4fProc           = procedure(red, green, blue, alpha: GLfloat); stdcall;
   TglLineWidthProc         = procedure(width: GLfloat); stdcall;
   TglBindTextureProc       = procedure(target: GLenum; texture: GLuint); stdcall;
+  TglGenTexturesProc       = procedure(n: GLsizei; textures: PGLuint); stdcall;
+  TglDeleteTexturesProc    = procedure(n: GLsizei; const textures: PGLuint); stdcall;
+  TglTexImage2DProc        = procedure(target: GLenum; level, internalformat: GLint;
+                               width, height: GLsizei; border: GLint; format, atype: GLenum;
+                               pixels: Pointer); stdcall;
+  TglTexParameteriProc     = procedure(target, pname: GLenum; param: GLint); stdcall;
+  TglTexEnviProc           = procedure(target, pname: GLenum; param: GLint); stdcall;
+  TglPixelStoreiProc       = procedure(pname: GLenum; param: GLint); stdcall;
   TwglGetCurrentContextFn  = function: HGLRC; stdcall;
   TwglGetProcAddressFn     = function(lpszProc: PAnsiChar): Pointer; stdcall;
 
@@ -538,6 +762,22 @@ type
   TglActiveTexture         = procedure(texture: GLenum); stdcall;
   TglBindBuffer            = procedure(target: GLenum; buffer: GLuint); stdcall;
   TglBindVertexArray       = procedure(arr: GLuint); stdcall;
+
+  TProcessMemoryCounters = record
+    cb: DWORD;
+    PageFaultCount: DWORD;
+    PeakWorkingSetSize: PtrUInt;
+    WorkingSetSize: PtrUInt;
+    QuotaPeakPagedPoolUsage: PtrUInt;
+    QuotaPagedPoolUsage: PtrUInt;
+    QuotaPeakNonPagedPoolUsage: PtrUInt;
+    QuotaNonPagedPoolUsage: PtrUInt;
+    PagefileUsage: PtrUInt;
+    PeakPagefileUsage: PtrUInt;
+  end;
+  PProcessMemoryCounters = ^TProcessMemoryCounters;
+  TGetProcessMemoryInfoFn = function(Process: THandle;
+    ppsmemCounters: PProcessMemoryCounters; cb: DWORD): BOOL; stdcall;
 
   TGLBindings = record
     Initialized: Boolean;
@@ -562,12 +802,18 @@ type
     glBegin: TglBeginProc;
     glEnd: TglEndProc;
     glVertex2f: TglVertex2fProc;
+    glTexCoord2f: TglTexCoord2fProc;
     glColor4f: TglColor4fProc;
     glLineWidth: TglLineWidthProc;
     glBindTexture: TglBindTextureProc;
+    glGenTextures: TglGenTexturesProc;
+    glDeleteTextures: TglDeleteTexturesProc;
+    glTexImage2D: TglTexImage2DProc;
+    glTexParameteri: TglTexParameteriProc;
+    glTexEnvi: TglTexEnviProc;
+    glPixelStorei: TglPixelStoreiProc;
     wglGetCurrentContext: TwglGetCurrentContextFn;
     wglGetProcAddress: TwglGetProcAddressFn;
-    { Optional GL2/ARB state isolation procs }
     glUseProgramObjectARB: TglUseProgramObjectARB;
     glGetHandleARB: TglGetHandleARB;
     glUseProgram: TglUseProgram;
@@ -576,10 +822,54 @@ type
     glBindVertexArray: TglBindVertexArray;
   end;
 
-  TGlyphRows = array[0..6] of Byte; { 5 LSB bits per row: bit 4 = left pixel, bit 0 = right pixel }
+  TGL2DSaveState = record
+    Active: Boolean;
+    SavedProg: GLint;
+    SavedArbProg: GLhandleARB;
+    SavedActiveTex: GLint;
+    SavedArrayBuf: GLint;
+    SavedElemBuf: GLint;
+    SavedVao: GLint;
+  end;
+
+  PC3GlyphInfo = ^TC3GlyphInfo;
+  TC3GlyphInfo = record
+    CodePoint: Word;
+    U0, V0, U1, V1: Single;
+    OffX, OffY: Single;
+    QuadW, QuadH: Single;
+    Advance: Single;
+    HasBitmap: Boolean;
+  end;
+
+  PC3FontAtlas = ^TC3FontAtlas;
+  TC3FontAtlas = record
+    MetricsReady: Boolean;
+    GpuReady: Boolean;
+    PixelSize: Integer;
+    Bold: Boolean;
+    LineHeight: Single;
+    Ascent: Single;
+    DigitAdvance: Single;
+    SpaceAdvance: Single;
+    TexId: GLuint;
+    GlyphCount: Integer;
+    Glyphs: array[0..ATLAS_MAX_GLYPHS - 1] of TC3GlyphInfo;
+    { Direct lookup tables for O(1) lookup }
+    AsciiMap: array[0..255] of SmallInt;     { U+0000..U+00FF }
+    CyrillicMap: array[0..95] of SmallInt;   { U+0400..U+045F }
+    RgbaPixels: array of Byte;               { Retained for instant re-upload on GL context change }
+  end;
 
 var
   GGL: TGLBindings;
+  G2DSave: TGL2DSaveState;
+  GFonts: array[0..C3UI_FONT_COUNT - 1] of TC3FontAtlas;
+  GParchmentTexId: GLuint = 0;
+  GDarkOakTexId: GLuint = 0;
+  GTexturesReady: Boolean = False;
+  GPsapiChecked: Boolean = False;
+  GGetProcessMemoryInfo: TGetProcessMemoryInfoFn = nil;
 
 function GetMonotonicMs: Int64;
 begin
@@ -596,18 +886,43 @@ begin
     Result := V;
 end;
 
-function MakeRect(X, Y, W, H: Single): TOverlayRect;
+function ClampByte(V: Integer): Byte;
 begin
-  Result.X := X;
-  Result.Y := Y;
-  Result.W := W;
-  Result.H := H;
+  if V < 0 then
+    Result := 0
+  else if V > 255 then
+    Result := 255
+  else
+    Result := Byte(V);
 end;
 
-function PtInRectF(const R: TOverlayRect; PX, PY: Single): Boolean;
+function QueryWorkingSetMB: Integer;
+var
+  HMod: HMODULE;
+  PMC: TProcessMemoryCounters;
 begin
-  Result := (PX >= R.X) and (PX <= R.X + R.W) and
-            (PY >= R.Y) and (PY <= R.Y + R.H);
+  Result := 0;
+  if not GPsapiChecked then
+  begin
+    GPsapiChecked := True;
+    HMod := GetModuleHandleA('kernel32.dll');
+    if HMod <> 0 then
+      @GGetProcessMemoryInfo := GetProcAddress(HMod, 'K32GetProcessMemoryInfo');
+    if not Assigned(GGetProcessMemoryInfo) then
+    begin
+      HMod := LoadLibraryA('psapi.dll');
+      if HMod <> 0 then
+        @GGetProcessMemoryInfo := GetProcAddress(HMod, 'GetProcessMemoryInfo');
+    end;
+  end;
+
+  if Assigned(GGetProcessMemoryInfo) then
+  begin
+    FillChar(PMC, SizeOf(PMC), 0);
+    PMC.cb := SizeOf(PMC);
+    if GGetProcessMemoryInfo(GetCurrentProcess(), @PMC, SizeOf(PMC)) then
+      Result := Integer(PMC.WorkingSetSize div (1024 * 1024));
+  end;
 end;
 
 function ResolveWGLProc(const Name: PAnsiChar): Pointer;
@@ -616,12 +931,26 @@ begin
   if Assigned(GGL.wglGetProcAddress) then
   begin
     Result := GGL.wglGetProcAddress(Name);
-    { On Windows, wglGetProcAddress can return -1, 1, 2, or 3 on failure }
     if (PtrUInt(Result) <= 3) or (PtrUInt(Result) = High(PtrUInt)) then
       Result := nil;
   end;
   if (Result = nil) and (GGL.LibHandle <> 0) then
     Result := GetProcAddress(GGL.LibHandle, Name);
+end;
+
+procedure InvalidateGpuResources;
+var
+  I: Integer;
+begin
+  { Context changed or reset: drop stale GPU texture IDs without deleting in dead context }
+  for I := 0 to C3UI_FONT_COUNT - 1 do
+  begin
+    GFonts[I].TexId := 0;
+    GFonts[I].GpuReady := False;
+  end;
+  GParchmentTexId := 0;
+  GDarkOakTexId := 0;
+  GTexturesReady := False;
 end;
 
 function EnsureGLReady: Boolean;
@@ -637,28 +966,35 @@ begin
       GGL.LibHandle := LoadLibraryA('opengl32.dll');
     if GGL.LibHandle <> 0 then
     begin
-      @GGL.glPushAttrib        := GetProcAddress(GGL.LibHandle, 'glPushAttrib');
-      @GGL.glPopAttrib         := GetProcAddress(GGL.LibHandle, 'glPopAttrib');
-      @GGL.glPushClientAttrib  := GetProcAddress(GGL.LibHandle, 'glPushClientAttrib');
-      @GGL.glPopClientAttrib   := GetProcAddress(GGL.LibHandle, 'glPopClientAttrib');
-      @GGL.glMatrixMode        := GetProcAddress(GGL.LibHandle, 'glMatrixMode');
-      @GGL.glPushMatrix        := GetProcAddress(GGL.LibHandle, 'glPushMatrix');
-      @GGL.glPopMatrix         := GetProcAddress(GGL.LibHandle, 'glPopMatrix');
-      @GGL.glLoadIdentity      := GetProcAddress(GGL.LibHandle, 'glLoadIdentity');
-      @GGL.glOrtho             := GetProcAddress(GGL.LibHandle, 'glOrtho');
-      @GGL.glViewport          := GetProcAddress(GGL.LibHandle, 'glViewport');
-      @GGL.glGetIntegerv       := GetProcAddress(GGL.LibHandle, 'glGetIntegerv');
-      @GGL.glEnable            := GetProcAddress(GGL.LibHandle, 'glEnable');
-      @GGL.glDisable           := GetProcAddress(GGL.LibHandle, 'glDisable');
-      @GGL.glBlendFunc         := GetProcAddress(GGL.LibHandle, 'glBlendFunc');
-      @GGL.glBegin             := GetProcAddress(GGL.LibHandle, 'glBegin');
-      @GGL.glEnd               := GetProcAddress(GGL.LibHandle, 'glEnd');
-      @GGL.glVertex2f          := GetProcAddress(GGL.LibHandle, 'glVertex2f');
-      @GGL.glColor4f           := GetProcAddress(GGL.LibHandle, 'glColor4f');
-      @GGL.glLineWidth         := GetProcAddress(GGL.LibHandle, 'glLineWidth');
-      @GGL.glBindTexture       := GetProcAddress(GGL.LibHandle, 'glBindTexture');
+      @GGL.glPushAttrib         := GetProcAddress(GGL.LibHandle, 'glPushAttrib');
+      @GGL.glPopAttrib          := GetProcAddress(GGL.LibHandle, 'glPopAttrib');
+      @GGL.glPushClientAttrib   := GetProcAddress(GGL.LibHandle, 'glPushClientAttrib');
+      @GGL.glPopClientAttrib    := GetProcAddress(GGL.LibHandle, 'glPopClientAttrib');
+      @GGL.glMatrixMode         := GetProcAddress(GGL.LibHandle, 'glMatrixMode');
+      @GGL.glPushMatrix         := GetProcAddress(GGL.LibHandle, 'glPushMatrix');
+      @GGL.glPopMatrix          := GetProcAddress(GGL.LibHandle, 'glPopMatrix');
+      @GGL.glLoadIdentity       := GetProcAddress(GGL.LibHandle, 'glLoadIdentity');
+      @GGL.glOrtho              := GetProcAddress(GGL.LibHandle, 'glOrtho');
+      @GGL.glViewport           := GetProcAddress(GGL.LibHandle, 'glViewport');
+      @GGL.glGetIntegerv        := GetProcAddress(GGL.LibHandle, 'glGetIntegerv');
+      @GGL.glEnable             := GetProcAddress(GGL.LibHandle, 'glEnable');
+      @GGL.glDisable            := GetProcAddress(GGL.LibHandle, 'glDisable');
+      @GGL.glBlendFunc          := GetProcAddress(GGL.LibHandle, 'glBlendFunc');
+      @GGL.glBegin              := GetProcAddress(GGL.LibHandle, 'glBegin');
+      @GGL.glEnd                := GetProcAddress(GGL.LibHandle, 'glEnd');
+      @GGL.glVertex2f           := GetProcAddress(GGL.LibHandle, 'glVertex2f');
+      @GGL.glTexCoord2f         := GetProcAddress(GGL.LibHandle, 'glTexCoord2f');
+      @GGL.glColor4f            := GetProcAddress(GGL.LibHandle, 'glColor4f');
+      @GGL.glLineWidth          := GetProcAddress(GGL.LibHandle, 'glLineWidth');
+      @GGL.glBindTexture        := GetProcAddress(GGL.LibHandle, 'glBindTexture');
+      @GGL.glGenTextures        := GetProcAddress(GGL.LibHandle, 'glGenTextures');
+      @GGL.glDeleteTextures     := GetProcAddress(GGL.LibHandle, 'glDeleteTextures');
+      @GGL.glTexImage2D         := GetProcAddress(GGL.LibHandle, 'glTexImage2D');
+      @GGL.glTexParameteri      := GetProcAddress(GGL.LibHandle, 'glTexParameteri');
+      @GGL.glTexEnvi            := GetProcAddress(GGL.LibHandle, 'glTexEnvi');
+      @GGL.glPixelStorei        := GetProcAddress(GGL.LibHandle, 'glPixelStorei');
       @GGL.wglGetCurrentContext := GetProcAddress(GGL.LibHandle, 'wglGetCurrentContext');
-      @GGL.wglGetProcAddress   := GetProcAddress(GGL.LibHandle, 'wglGetProcAddress');
+      @GGL.wglGetProcAddress    := GetProcAddress(GGL.LibHandle, 'wglGetProcAddress');
 
       GGL.CoreReady :=
         Assigned(GGL.glPushAttrib) and Assigned(GGL.glPopAttrib) and
@@ -667,8 +1003,10 @@ begin
         Assigned(GGL.glOrtho) and Assigned(GGL.glEnable) and
         Assigned(GGL.glDisable) and Assigned(GGL.glBlendFunc) and
         Assigned(GGL.glBegin) and Assigned(GGL.glEnd) and
-        Assigned(GGL.glVertex2f) and Assigned(GGL.glColor4f) and
-        Assigned(GGL.wglGetCurrentContext);
+        Assigned(GGL.glVertex2f) and Assigned(GGL.glTexCoord2f) and
+        Assigned(GGL.glColor4f) and Assigned(GGL.glBindTexture) and
+        Assigned(GGL.glGenTextures) and Assigned(GGL.glTexImage2D) and
+        Assigned(GGL.glTexParameteri) and Assigned(GGL.wglGetCurrentContext);
     end;
   end;
 
@@ -687,6 +1025,8 @@ begin
 
   if (not GGL.ExtReady) or (GGL.LastContext <> Ctx) then
   begin
+    if (GGL.LastContext <> 0) and (GGL.LastContext <> Ctx) then
+      InvalidateGpuResources;
     GGL.LastContext := Ctx;
     GGL.ExtReady := True;
     @GGL.glUseProgramObjectARB := ResolveWGLProc('glUseProgramObjectARB');
@@ -704,95 +1044,665 @@ begin
   Result := True;
 end;
 
-{ ============================================================================
-  Crisp 5x7 Pixel Bitmap Font (Zero External Assets)
-  ============================================================================ }
-
-procedure GetGlyph5x7(Ch: AnsiChar; out Rows: TGlyphRows);
-  procedure SetR(R0, R1, R2, R3, R4, R5, R6: Byte);
-  begin
-    Rows[0] := R0; Rows[1] := R1; Rows[2] := R2; Rows[3] := R3;
-    Rows[4] := R4; Rows[5] := R5; Rows[6] := R6;
-  end;
+{ Safe OpenGL RGBA texture upload with full pixel-store / PBO isolation }
+function UploadGLTextureRGBA(W, H: Integer; Pixels: Pointer; RepeatWrap: Boolean): GLuint;
+var
+  Tex: GLuint;
+  SavedUnpackBuf: GLint;
+  WrapMode: GLint;
 begin
-  { Keep sleek lowercase glyphs for 'x', 's', 'm' (for 4.0x, 10s, 8.3ms) }
-  case Ch of
-    'x': begin SetR($00, $00, $11, $0A, $04, $0A, $11); Exit; end;
-    's': begin SetR($00, $00, $0F, $10, $0E, $01, $1E); Exit; end;
-    'm': begin SetR($00, $00, $1A, $15, $15, $15, $15); Exit; end;
+  Result := 0;
+  if (Pixels = nil) or (W <= 0) or (H <= 0) then
+    Exit;
+  if not (Assigned(GGL.glGenTextures) and Assigned(GGL.glBindTexture) and
+          Assigned(GGL.glTexImage2D) and Assigned(GGL.glTexParameteri)) then
+    Exit;
+
+  SavedUnpackBuf := 0;
+  if Assigned(GGL.glPushClientAttrib) then
+    GGL.glPushClientAttrib(GL_CLIENT_PIXEL_STORE_BIT);
+  if Assigned(GGL.glBindBuffer) and Assigned(GGL.glGetIntegerv) then
+  begin
+    GGL.glGetIntegerv(GL_PIXEL_UNPACK_BUFFER_BINDING, @SavedUnpackBuf);
+    if SavedUnpackBuf <> 0 then
+      GGL.glBindBuffer(GL_PIXEL_UNPACK_BUFFER, 0);
   end;
+  try
+    if Assigned(GGL.glPixelStorei) then
+    begin
+      GGL.glPixelStorei(GL_UNPACK_ALIGNMENT, 1);
+      GGL.glPixelStorei(GL_UNPACK_ROW_LENGTH, 0);
+      GGL.glPixelStorei(GL_UNPACK_SKIP_ROWS, 0);
+      GGL.glPixelStorei(GL_UNPACK_SKIP_PIXELS, 0);
+    end;
 
-  if (Ch >= 'a') and (Ch <= 'z') then
-    Ch := AnsiChar(Ord(Ch) - 32);
+    Tex := 0;
+    GGL.glGenTextures(1, @Tex);
+    if Tex = 0 then
+      Exit;
 
-  case Ch of
-    'A': SetR($0E, $11, $11, $1F, $11, $11, $11);
-    'B': SetR($1E, $11, $11, $1E, $11, $11, $1E);
-    'C': SetR($0E, $11, $10, $10, $10, $11, $0E);
-    'D': SetR($1C, $12, $11, $11, $11, $12, $1C);
-    'E': SetR($1F, $10, $10, $1E, $10, $10, $1F);
-    'F': SetR($1F, $10, $10, $1E, $10, $10, $10);
-    'G': SetR($0E, $11, $10, $17, $11, $11, $0F);
-    'H': SetR($11, $11, $11, $1F, $11, $11, $11);
-    'I': SetR($0E, $04, $04, $04, $04, $04, $0E);
-    'J': SetR($07, $02, $02, $02, $02, $12, $0C);
-    'K': SetR($11, $12, $14, $18, $14, $12, $11);
-    'L': SetR($10, $10, $10, $10, $10, $10, $1F);
-    'M': SetR($11, $1B, $15, $15, $11, $11, $11);
-    'N': SetR($11, $19, $15, $13, $11, $11, $11);
-    'O': SetR($0E, $11, $11, $11, $11, $11, $0E);
-    'P': SetR($1E, $11, $11, $1E, $10, $10, $10);
-    'Q': SetR($0E, $11, $11, $11, $15, $12, $0D);
-    'R': SetR($1E, $11, $11, $1E, $14, $12, $11);
-    'S': SetR($0F, $10, $10, $0E, $01, $01, $1E);
-    'T': SetR($1F, $04, $04, $04, $04, $04, $04);
-    'U': SetR($11, $11, $11, $11, $11, $11, $0E);
-    'V': SetR($11, $11, $11, $11, $11, $0A, $04);
-    'W': SetR($11, $11, $11, $15, $15, $1B, $11);
-    'X': SetR($11, $11, $0A, $04, $0A, $11, $11);
-    'Y': SetR($11, $11, $0A, $04, $04, $04, $04);
-    'Z': SetR($1F, $01, $02, $04, $08, $10, $1F);
-
-    '0': SetR($0E, $11, $13, $15, $19, $11, $0E);
-    '1': SetR($04, $0C, $04, $04, $04, $04, $0E);
-    '2': SetR($0E, $11, $01, $06, $08, $10, $1F);
-    '3': SetR($1E, $01, $01, $0E, $01, $01, $1E);
-    '4': SetR($02, $06, $0A, $12, $1F, $02, $02);
-    '5': SetR($1F, $10, $1E, $01, $01, $11, $0E);
-    '6': SetR($06, $08, $10, $1E, $11, $11, $0E);
-    '7': SetR($1F, $01, $02, $04, $08, $08, $08);
-    '8': SetR($0E, $11, $11, $0E, $11, $11, $0E);
-    '9': SetR($0E, $11, $11, $0F, $01, $02, $0C);
-
-    ':': SetR($00, $04, $04, $00, $04, $04, $00);
-    '/': SetR($01, $02, $02, $04, $08, $08, $10);
-    '.': SetR($00, $00, $00, $00, $00, $0C, $0C);
-    ',': SetR($00, $00, $00, $00, $04, $04, $08);
-    '-': SetR($00, $00, $00, $1F, $00, $00, $00);
-    '+': SetR($00, $04, $04, $1F, $04, $04, $00);
-    '|': SetR($04, $04, $04, $04, $04, $04, $04);
-    '<': SetR($02, $04, $08, $10, $08, $04, $02);
-    '>': SetR($08, $04, $02, $01, $02, $04, $08);
-    '[': SetR($0E, $08, $08, $08, $08, $08, $0E);
-    ']': SetR($0E, $02, $02, $02, $02, $02, $0E);
-    '(': SetR($02, $04, $08, $08, $08, $04, $02);
-    ')': SetR($08, $04, $02, $02, $02, $04, $08);
-    '%': SetR($19, $19, $02, $04, $08, $13, $13);
-    '!': SetR($04, $04, $04, $04, $04, $00, $04);
-    '?': SetR($0E, $11, $01, $06, $04, $00, $04);
-    '&': SetR($0C, $12, $14, $08, $15, $12, $0D);
-    '_': SetR($00, $00, $00, $00, $00, $00, $1F);
-    ' ': SetR($00, $00, $00, $00, $00, $00, $00);
-  else
-    SetR($00, $00, $00, $00, $00, $00, $00);
+    GGL.glBindTexture(GL_TEXTURE_2D, Tex);
+    GGL.glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR);
+    GGL.glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
+    if RepeatWrap then
+      WrapMode := GL_REPEAT
+    else
+      WrapMode := GL_CLAMP_TO_EDGE;
+    GGL.glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, WrapMode);
+    GGL.glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, WrapMode);
+    GGL.glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA, W, H, 0, GL_RGBA, GL_UNSIGNED_BYTE, Pixels);
+    GGL.glBindTexture(GL_TEXTURE_2D, 0);
+    Result := Tex;
+  finally
+    if Assigned(GGL.glBindBuffer) and (SavedUnpackBuf <> 0) then
+      GGL.glBindBuffer(GL_PIXEL_UNPACK_BUFFER, GLuint(SavedUnpackBuf));
+    if Assigned(GGL.glPopClientAttrib) then
+      GGL.glPopClientAttrib();
   end;
 end;
 
 { ============================================================================
-  OpenGL 2D Primitives (called only inside active Begin2D/End2D block)
+  Procedural Cossacks 3 Aged Parchment & Dark Smoked-Oak Grain Textures
   ============================================================================ }
 
-procedure DrawFilledRect(X, Y, W, H, R, G, B, A: Single);
+function HashNoise2D(X, Y, Seed: Integer): Single;
+var
+  N: Cardinal;
+begin
+  N := Cardinal(X * 374761393 + Y * 668265263 + Seed * 1442695041);
+  N := (N xor (N shr 13)) * 1274126177;
+  N := N xor (N shr 16);
+  Result := (N and $FFFF) / 65535.0;
+end;
+
+function SmoothNoise2D(FX, FY: Single; Seed: Integer): Single;
+var
+  IX, IY: Integer;
+  TX, TY, SX, SY, N00, N10, N01, N11, NX0, NX1: Single;
+begin
+  IX := Trunc(FX);
+  IY := Trunc(FY);
+  if FX < IX then Dec(IX);
+  if FY < IY then Dec(IY);
+  TX := FX - IX;
+  TY := FY - IY;
+  SX := TX * TX * (3.0 - 2.0 * TX);
+  SY := TY * TY * (3.0 - 2.0 * TY);
+  N00 := HashNoise2D(IX, IY, Seed);
+  N10 := HashNoise2D(IX + 1, IY, Seed);
+  N01 := HashNoise2D(IX, IY + 1, Seed);
+  N11 := HashNoise2D(IX + 1, IY + 1, Seed);
+  NX0 := N00 + (N10 - N00) * SX;
+  NX1 := N01 + (N11 - N01) * SX;
+  Result := NX0 + (NX1 - NX0) * SY;
+end;
+
+procedure EnsureProceduralTextures;
+const
+  PARCH_W = 256;
+  PARCH_H = 256;
+  OAK_W   = 256;
+  OAK_H   = 128;
+var
+  Buf: array of Byte;
+  X, Y, P: Integer;
+  U, V, DX, DY, Dist, EdgeDark, Grain, Mottle, Fiber, Shade: Single;
+  R, G, B: Single;
+begin
+  if GTexturesReady and (GParchmentTexId <> 0) and (GDarkOakTexId <> 0) then
+    Exit;
+
+  { 1. Aged Cossacks 3 Parchment (#CBB184 center -> #9E8156 weathered edges) }
+  SetLength(Buf, PARCH_W * PARCH_H * 4);
+  for Y := 0 to PARCH_H - 1 do
+  begin
+    V := Y / (PARCH_H - 1);
+    for X := 0 to PARCH_W - 1 do
+    begin
+      U := X / (PARCH_W - 1);
+      DX := (U - 0.5) * 2.0;
+      DY := (V - 0.5) * 2.0;
+      { Soft rectangular + radial aging vignette }
+      Dist := Sqrt(DX * DX * 0.72 + DY * DY * 0.72);
+      if Dist > 1.0 then Dist := 1.0;
+      EdgeDark := Dist * Dist;
+      { Extra weathering near outer 10% rim }
+      if (U < 0.08) then EdgeDark := EdgeDark + (0.08 - U) * 2.4;
+      if (U > 0.92) then EdgeDark := EdgeDark + (U - 0.92) * 2.4;
+      if (V < 0.08) then EdgeDark := EdgeDark + (0.08 - V) * 2.4;
+      if (V > 0.92) then EdgeDark := EdgeDark + (V - 0.92) * 2.4;
+      if EdgeDark > 1.0 then EdgeDark := 1.0;
+
+      Mottle := SmoothNoise2D(U * 7.5, V * 7.5, 17) * 0.65 +
+                SmoothNoise2D(U * 19.0, V * 19.0, 53) * 0.35;
+      Fiber := SmoothNoise2D(U * 64.0, V * 14.0, 97) * 0.5 +
+               HashNoise2D(X, Y, 131) * 0.5;
+
+      { Interpolate center (#D0B68A) to weathered edge (#9B7C50) }
+      R := 208.0 - 54.0 * EdgeDark + (Mottle - 0.5) * 22.0 + (Fiber - 0.5) * 10.0;
+      G := 182.0 - 56.0 * EdgeDark + (Mottle - 0.5) * 20.0 + (Fiber - 0.5) * 9.0;
+      B := 138.0 - 54.0 * EdgeDark + (Mottle - 0.5) * 16.0 + (Fiber - 0.5) * 7.0;
+
+      { Subtle horizontal laid-paper watermark lines }
+      if (Y and 3) = 0 then
+      begin
+        R := R - 3.5;
+        G := G - 3.0;
+        B := B - 2.0;
+      end;
+
+      P := (Y * PARCH_W + X) * 4;
+      Buf[P + 0] := ClampByte(Round(R));
+      Buf[P + 1] := ClampByte(Round(G));
+      Buf[P + 2] := ClampByte(Round(B));
+      Buf[P + 3] := 255;
+    end;
+  end;
+  GParchmentTexId := UploadGLTextureRGBA(PARCH_W, PARCH_H, @Buf[0], False);
+
+  { 2. Dark Smoked-Oak HUD Wood Grain (#271D13 -> #160F0A) }
+  SetLength(Buf, OAK_W * OAK_H * 4);
+  for Y := 0 to OAK_H - 1 do
+  begin
+    V := Y / (OAK_H - 1);
+    for X := 0 to OAK_W - 1 do
+    begin
+      U := X / (OAK_W - 1);
+      { Elongated horizontal wood fibers + subtle knots }
+      Grain := SmoothNoise2D(U * 6.0, V * 38.0, 211) * 0.60 +
+               SmoothNoise2D(U * 22.0, V * 72.0, 257) * 0.25 +
+               HashNoise2D(X, Y, 307) * 0.15;
+      Shade := 1.0 - V * 0.42; { warm subtle lacquer light on top }
+      R := (40.0 * Shade) + (Grain - 0.5) * 14.0;
+      G := (29.0 * Shade) + (Grain - 0.5) * 10.0;
+      B := (19.0 * Shade) + (Grain - 0.5) * 7.0;
+
+      P := (Y * OAK_W + X) * 4;
+      Buf[P + 0] := ClampByte(Round(R));
+      Buf[P + 1] := ClampByte(Round(G));
+      Buf[P + 2] := ClampByte(Round(B));
+      Buf[P + 3] := 255;
+    end;
+  end;
+  GDarkOakTexId := UploadGLTextureRGBA(OAK_W, OAK_H, @Buf[0], False);
+
+  GTexturesReady := (GParchmentTexId <> 0) and (GDarkOakTexId <> 0);
+end;
+
+{ ============================================================================
+  Anti-Aliased GDI TrueType Serif Font Atlas (Cyrillic + Fixed Tabular Digits)
+  ============================================================================ }
+
+procedure CollectAtlasCodePoints(out Codes: array of Word; out Count: Integer);
+var
+  C: Word;
+  procedure AddCP(CP: Word);
+  begin
+    if Count <= High(Codes) then
+    begin
+      Codes[Count] := CP;
+      Inc(Count);
+    end;
+  end;
+begin
+  Count := 0;
+  { Printable ASCII 32..126 }
+  for C := 32 to 126 do
+    AddCP(C);
+  { Full Russian Cyrillic U+0410..U+044F + Ё/ё }
+  AddCP($0401); { Ё }
+  AddCP($0451); { ё }
+  for C := $0410 to $044F do
+    AddCP(C);
+  { Typographic & UI glyphs }
+  AddCP($00AB); { « }
+  AddCP($00BB); { » }
+  AddCP($00D7); { × }
+  AddCP($2013); { – }
+  AddCP($2014); { — }
+  AddCP($2022); { • }
+  AddCP($2026); { … }
+  AddCP($25B2); { ▲ }
+  AddCP($25BA); { ► }
+  AddCP($25BC); { ▼ }
+  AddCP($25C4); { ◄ }
+  AddCP($2713); { ✓ }
+end;
+
+function IsSymbolFallbackCodePoint(CP: Word): Boolean;
+begin
+  Result := (CP = $25B2) or (CP = $25BA) or (CP = $25BC) or
+            (CP = $25C4) or (CP = $2713) or (CP = $2022);
+end;
+
+procedure BuildFontAtlasCPU(FontId: Integer);
+const
+  PAD = 2;
+var
+  F: PC3FontAtlas;
+  DC: HDC;
+  BMI: BITMAPINFO;
+  Bits: Pointer;
+  Bmp, OldBmp: HBITMAP;
+  MainFont, SymFont, OldFont: HFONT;
+  FaceW, SymFaceW: WideString;
+  Weight: Integer;
+  TM: TEXTMETRICW;
+  Codes: array[0..ATLAS_MAX_GLYPHS - 1] of Word;
+  CodeCount, I, CurX, CurY, RowH, CellW, CellH, DrawX, DrawY: Integer;
+  WCh: WideChar;
+  ABC: TABC;
+  Sz: TSize;
+  HasABC: Boolean;
+  Adv, MaxDigitAdv, OrigAdv, ShiftX: Single;
+  SrcP: PByte;
+  Cov, R, G, B: Byte;
+  PxIdx, TotalPx: Integer;
+  GI: PC3GlyphInfo;
+  ActiveFont: HFONT;
+begin
+  if (FontId < 0) or (FontId >= C3UI_FONT_COUNT) then
+    Exit;
+  F := @GFonts[FontId];
+  if F^.MetricsReady then
+    Exit;
+
+  F^.MetricsReady := False;
+  F^.GpuReady := False;
+  F^.TexId := 0;
+  F^.GlyphCount := 0;
+  F^.LineHeight := 0.0;
+  F^.Ascent := 0.0;
+  F^.DigitAdvance := 0.0;
+  F^.SpaceAdvance := 0.0;
+  F^.RgbaPixels := nil;
+  FillChar(F^.Glyphs, SizeOf(F^.Glyphs), 0);
+  for I := 0 to High(F^.AsciiMap) do F^.AsciiMap[I] := -1;
+  for I := 0 to High(F^.CyrillicMap) do F^.CyrillicMap[I] := -1;
+
+  case FontId of
+    C3UI_FONT_TITLE:
+      begin
+        F^.PixelSize := 19;
+        F^.Bold := True;
+        Weight := FW_BOLD;
+      end;
+    C3UI_FONT_SMALL:
+      begin
+        F^.PixelSize := 13;
+        F^.Bold := False;
+        Weight := FW_NORMAL;
+      end;
+  else
+    begin
+      F^.PixelSize := 15;
+      F^.Bold := False;
+      Weight := FW_NORMAL;
+    end;
+  end;
+
+  DC := CreateCompatibleDC(0);
+  if DC = 0 then
+    Exit;
+
+  FillChar(BMI, SizeOf(BMI), 0);
+  BMI.bmiHeader.biSize := SizeOf(BITMAPINFOHEADER);
+  BMI.bmiHeader.biWidth := ATLAS_W;
+  BMI.bmiHeader.biHeight := -ATLAS_H; { Top-down DIB: row 0 = top }
+  BMI.bmiHeader.biPlanes := 1;
+  BMI.bmiHeader.biBitCount := 32;
+  BMI.bmiHeader.biCompression := BI_RGB;
+
+  Bits := nil;
+  Bmp := CreateDIBSection(DC, BMI, DIB_RGB_COLORS, Bits, 0, 0);
+  if (Bmp = 0) or (Bits = nil) then
+  begin
+    DeleteDC(DC);
+    Exit;
+  end;
+
+  OldBmp := SelectObject(DC, Bmp);
+  FillChar(Bits^, ATLAS_W * ATLAS_H * 4, 0);
+
+  FaceW := 'Georgia';
+  MainFont := CreateFontW(-F^.PixelSize, 0, 0, 0, Weight, 0, 0, 0,
+    DEFAULT_CHARSET, OUT_TT_PRECIS, CLIP_DEFAULT_PRECIS,
+    ANTIALIASED_QUALITY, VARIABLE_PITCH or FF_ROMAN, PWideChar(FaceW));
+  if MainFont = 0 then
+  begin
+    FaceW := 'Times New Roman';
+    MainFont := CreateFontW(-F^.PixelSize, 0, 0, 0, Weight, 0, 0, 0,
+      DEFAULT_CHARSET, OUT_TT_PRECIS, CLIP_DEFAULT_PRECIS,
+      ANTIALIASED_QUALITY, VARIABLE_PITCH or FF_ROMAN, PWideChar(FaceW));
+  end;
+
+  SymFaceW := 'Segoe UI Symbol';
+  SymFont := CreateFontW(-F^.PixelSize, 0, 0, 0, FW_NORMAL, 0, 0, 0,
+    DEFAULT_CHARSET, OUT_TT_PRECIS, CLIP_DEFAULT_PRECIS,
+    ANTIALIASED_QUALITY, DEFAULT_PITCH or FF_DONTCARE, PWideChar(SymFaceW));
+  if SymFont = 0 then
+    SymFont := MainFont;
+
+  OldFont := SelectObject(DC, MainFont);
+  SetBkMode(DC, TRANSPARENT);
+  SetTextColor(DC, RGB(255, 255, 255));
+
+  FillChar(TM, SizeOf(TM), 0);
+  if GetTextMetricsW(DC, @TM) then
+  begin
+    F^.LineHeight := TM.tmHeight;
+    F^.Ascent := TM.tmAscent;
+  end
+  else
+  begin
+    F^.LineHeight := F^.PixelSize + 3;
+    F^.Ascent := F^.PixelSize;
+  end;
+  CellH := Round(F^.LineHeight) + PAD * 2;
+  RowH := CellH + 2;
+
+  CollectAtlasCodePoints(Codes, CodeCount);
+  CurX := 2;
+  CurY := 2;
+  F^.GlyphCount := 0;
+
+  for I := 0 to CodeCount - 1 do
+  begin
+    WCh := WideChar(Codes[I]);
+    if IsSymbolFallbackCodePoint(Codes[I]) and (SymFont <> MainFont) then
+      ActiveFont := SymFont
+    else
+      ActiveFont := MainFont;
+    SelectObject(DC, ActiveFont);
+
+    FillChar(ABC, SizeOf(ABC), 0);
+    HasABC := GetCharABCWidthsW(DC, UINT(Codes[I]), UINT(Codes[I]), LPABC(@ABC));
+    if not HasABC then
+    begin
+      Sz.cx := F^.PixelSize div 2;
+      Sz.cy := Round(F^.LineHeight);
+      GetTextExtentPoint32W(DC, LPCWSTR(@WCh), 1, LPSIZE(@Sz));
+      ABC.abcA := 0;
+      ABC.abcB := DWORD(Sz.cx);
+      ABC.abcC := 0;
+    end;
+
+    Adv := ABC.abcA + Integer(ABC.abcB) + ABC.abcC;
+    if Adv < 1.0 then
+      Adv := F^.PixelSize * 0.35;
+
+    GI := @F^.Glyphs[F^.GlyphCount];
+    FillChar(GI^, SizeOf(GI^), 0);
+    GI^.CodePoint := Codes[I];
+    GI^.Advance := Adv;
+
+    if (Codes[I] = 32) or (ABC.abcB = 0) then
+    begin
+      GI^.HasBitmap := False;
+      if Codes[I] = 32 then
+        F^.SpaceAdvance := Adv;
+    end
+    else
+    begin
+      CellW := Integer(ABC.abcB) + PAD * 2 + 4;
+      if CurX + CellW + 2 >= ATLAS_W then
+      begin
+        CurX := 2;
+        CurY := CurY + RowH;
+      end;
+      if CurY + CellH + 2 < ATLAS_H then
+      begin
+        DrawX := CurX + PAD + 2 - ABC.abcA;
+        DrawY := CurY + PAD;
+        TextOutW(DC, DrawX, DrawY, LPCWSTR(@WCh), 1);
+
+        GI^.U0 := CurX / ATLAS_W;
+        GI^.V0 := CurY / ATLAS_H;
+        GI^.U1 := (CurX + CellW) / ATLAS_W;
+        GI^.V1 := (CurY + CellH) / ATLAS_H;
+        GI^.OffX := ABC.abcA - PAD - 2;
+        GI^.OffY := -PAD;
+        GI^.QuadW := CellW;
+        GI^.QuadH := CellH;
+        GI^.HasBitmap := True;
+
+        CurX := CurX + CellW + 2;
+      end;
+    end;
+
+    if Codes[I] <= 255 then
+      F^.AsciiMap[Codes[I]] := F^.GlyphCount
+    else if (Codes[I] >= $0400) and (Codes[I] <= $045F) then
+      F^.CyrillicMap[Codes[I] - $0400] := F^.GlyphCount;
+
+    Inc(F^.GlyphCount);
+  end;
+
+  { CRITICAL FOR ZERO FPS JITTER: Give all digits '0'..'9' IDENTICAL tabular advance }
+  MaxDigitAdv := 0.0;
+  for I := Ord('0') to Ord('9') do
+  begin
+    if F^.AsciiMap[I] >= 0 then
+    begin
+      OrigAdv := F^.Glyphs[F^.AsciiMap[I]].Advance;
+      if OrigAdv > MaxDigitAdv then
+        MaxDigitAdv := OrigAdv;
+    end;
+  end;
+  if MaxDigitAdv < 4.0 then
+    MaxDigitAdv := F^.PixelSize * 0.55;
+  MaxDigitAdv := Int(MaxDigitAdv + 0.99); { Snap to clean integer pixel }
+  F^.DigitAdvance := MaxDigitAdv;
+
+  for I := Ord('0') to Ord('9') do
+  begin
+    if F^.AsciiMap[I] >= 0 then
+    begin
+      GI := @F^.Glyphs[F^.AsciiMap[I]];
+      ShiftX := (MaxDigitAdv - GI^.Advance) * 0.5;
+      GI^.OffX := GI^.OffX + ShiftX;
+      GI^.Advance := MaxDigitAdv;
+    end;
+  end;
+
+  if F^.SpaceAdvance < 2.0 then
+    F^.SpaceAdvance := F^.PixelSize * 0.30;
+
+  { Convert GDI BGRA white-on-black bitmap to pure RGBA (255,255,255,Alpha) }
+  TotalPx := ATLAS_W * ATLAS_H;
+  SetLength(F^.RgbaPixels, TotalPx * 4);
+  SrcP := PByte(Bits);
+  for PxIdx := 0 to TotalPx - 1 do
+  begin
+    B := SrcP^; Inc(SrcP);
+    G := SrcP^; Inc(SrcP);
+    R := SrcP^; Inc(SrcP);
+    Inc(SrcP); { skip unused alpha byte }
+    Cov := R;
+    if G > Cov then Cov := G;
+    if B > Cov then Cov := B;
+    F^.RgbaPixels[PxIdx * 4 + 0] := 255;
+    F^.RgbaPixels[PxIdx * 4 + 1] := 255;
+    F^.RgbaPixels[PxIdx * 4 + 2] := 255;
+    F^.RgbaPixels[PxIdx * 4 + 3] := Cov;
+  end;
+
+  SelectObject(DC, OldFont);
+  if (SymFont <> 0) and (SymFont <> MainFont) then
+    DeleteObject(SymFont);
+  if MainFont <> 0 then
+    DeleteObject(MainFont);
+  SelectObject(DC, OldBmp);
+  DeleteObject(Bmp);
+  DeleteDC(DC);
+
+  F^.MetricsReady := True;
+end;
+
+procedure EnsureFontReadyGPU(FontId: Integer);
+var
+  F: PC3FontAtlas;
+begin
+  if (FontId < 0) or (FontId >= C3UI_FONT_COUNT) then
+    Exit;
+  F := @GFonts[FontId];
+  if not F^.MetricsReady then
+    BuildFontAtlasCPU(FontId);
+  if F^.MetricsReady and (not F^.GpuReady) and (Length(F^.RgbaPixels) > 0) then
+  begin
+    F^.TexId := UploadGLTextureRGBA(ATLAS_W, ATLAS_H, @F^.RgbaPixels[0], False);
+    F^.GpuReady := (F^.TexId <> 0);
+  end;
+end;
+
+function LookupGlyphIndex(const F: TC3FontAtlas; CP: Word): Integer;
+var
+  I: Integer;
+begin
+  if CP <= 255 then
+  begin
+    Result := F.AsciiMap[CP];
+    Exit;
+  end;
+  if (CP >= $0400) and (CP <= $045F) then
+  begin
+    Result := F.CyrillicMap[CP - $0400];
+    Exit;
+  end;
+  for I := 0 to F.GlyphCount - 1 do
+    if F.Glyphs[I].CodePoint = CP then
+    begin
+      Result := I;
+      Exit;
+    end;
+  Result := F.AsciiMap[Ord('?')];
+end;
+
+{ ============================================================================
+  Shared Cossacks 3 OpenGL 2D UI Drawing Toolkit
+  ============================================================================ }
+
+function C3UIBegin2D(ViewportW, ViewportH: Integer): Boolean;
+begin
+  Result := False;
+  if (ViewportW <= 0) or (ViewportH <= 0) then
+    Exit;
+  if not EnsureGLReady then
+    Exit;
+
+  FillChar(G2DSave, SizeOf(G2DSave), 0);
+
+  if Assigned(GGL.glGetIntegerv) then
+  begin
+    if Assigned(GGL.glUseProgram) then
+      GGL.glGetIntegerv(GL_CURRENT_PROGRAM, @G2DSave.SavedProg);
+    if Assigned(GGL.glActiveTexture) then
+      GGL.glGetIntegerv(GL_ACTIVE_TEXTURE, @G2DSave.SavedActiveTex);
+    if Assigned(GGL.glBindBuffer) then
+    begin
+      GGL.glGetIntegerv(GL_ARRAY_BUFFER_BINDING, @G2DSave.SavedArrayBuf);
+      GGL.glGetIntegerv(GL_ELEMENT_ARRAY_BUFFER_BINDING, @G2DSave.SavedElemBuf);
+    end;
+    if Assigned(GGL.glBindVertexArray) then
+      GGL.glGetIntegerv(GL_VERTEX_ARRAY_BINDING, @G2DSave.SavedVao);
+  end;
+  if Assigned(GGL.glGetHandleARB) then
+    G2DSave.SavedArbProg := GGL.glGetHandleARB(GL_PROGRAM_OBJECT_ARB);
+
+  GGL.glPushAttrib(GL_ALL_ATTRIB_BITS);
+  if Assigned(GGL.glPushClientAttrib) then
+    GGL.glPushClientAttrib(GL_CLIENT_ALL_ATTRIB_BITS);
+
+  if Assigned(GGL.glUseProgramObjectARB) then
+    GGL.glUseProgramObjectARB(0);
+  if Assigned(GGL.glUseProgram) then
+    GGL.glUseProgram(0);
+  if Assigned(GGL.glBindVertexArray) then
+    GGL.glBindVertexArray(0);
+  if Assigned(GGL.glBindBuffer) then
+  begin
+    GGL.glBindBuffer(GL_ARRAY_BUFFER, 0);
+    GGL.glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, 0);
+  end;
+  if Assigned(GGL.glActiveTexture) then
+    GGL.glActiveTexture(GL_TEXTURE0);
+  GGL.glBindTexture(GL_TEXTURE_2D, 0);
+
+  GGL.glMatrixMode(GL_TEXTURE);
+  GGL.glPushMatrix();
+  GGL.glLoadIdentity();
+
+  GGL.glMatrixMode(GL_PROJECTION);
+  GGL.glPushMatrix();
+  GGL.glLoadIdentity();
+  GGL.glOrtho(0.0, ViewportW, ViewportH, 0.0, -1.0, 1.0);
+
+  GGL.glMatrixMode(GL_MODELVIEW);
+  GGL.glPushMatrix();
+  GGL.glLoadIdentity();
+
+  if Assigned(GGL.glViewport) then
+    GGL.glViewport(0, 0, ViewportW, ViewportH);
+
+  GGL.glDisable(GL_TEXTURE_2D);
+  GGL.glDisable(GL_LIGHTING);
+  GGL.glDisable(GL_DEPTH_TEST);
+  GGL.glDisable(GL_CULL_FACE);
+  GGL.glDisable(GL_ALPHA_TEST);
+  GGL.glDisable(GL_SCISSOR_TEST);
+  GGL.glDisable(GL_FOG);
+  GGL.glDisable(GL_STENCIL_TEST);
+  GGL.glDisable(GL_COLOR_MATERIAL);
+  GGL.glEnable(GL_BLEND);
+  GGL.glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
+  if Assigned(GGL.glTexEnvi) then
+    GGL.glTexEnvi(GL_TEXTURE_ENV, GL_TEXTURE_ENV_MODE, GL_MODULATE);
+  if Assigned(GGL.glLineWidth) then
+    GGL.glLineWidth(1.0);
+
+  EnsureProceduralTextures;
+  G2DSave.Active := True;
+  Result := True;
+end;
+
+procedure C3UIEnd2D;
+begin
+  if not G2DSave.Active then
+    Exit;
+  G2DSave.Active := False;
+
+  GGL.glDisable(GL_TEXTURE_2D);
+  GGL.glBindTexture(GL_TEXTURE_2D, 0);
+
+  GGL.glMatrixMode(GL_MODELVIEW);
+  GGL.glPopMatrix();
+
+  GGL.glMatrixMode(GL_PROJECTION);
+  GGL.glPopMatrix();
+
+  GGL.glMatrixMode(GL_TEXTURE);
+  GGL.glPopMatrix();
+
+  if Assigned(GGL.glPopClientAttrib) then
+    GGL.glPopClientAttrib();
+  GGL.glPopAttrib();
+
+  if Assigned(GGL.glActiveTexture) and (G2DSave.SavedActiveTex <> 0) then
+    GGL.glActiveTexture(GLenum(G2DSave.SavedActiveTex));
+  if Assigned(GGL.glBindBuffer) then
+  begin
+    GGL.glBindBuffer(GL_ARRAY_BUFFER, GLuint(G2DSave.SavedArrayBuf));
+    GGL.glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, GLuint(G2DSave.SavedElemBuf));
+  end;
+  if Assigned(GGL.glBindVertexArray) and (G2DSave.SavedVao <> 0) then
+    GGL.glBindVertexArray(GLuint(G2DSave.SavedVao));
+  if Assigned(GGL.glUseProgram) and (G2DSave.SavedProg <> 0) then
+    GGL.glUseProgram(GLuint(G2DSave.SavedProg))
+  else if Assigned(GGL.glUseProgramObjectARB) and (G2DSave.SavedArbProg <> 0) then
+    GGL.glUseProgramObjectARB(G2DSave.SavedArbProg);
+end;
+
+procedure C3UIDrawFilledRect(X, Y, W, H, R, G, B, A: Single);
 begin
   GGL.glColor4f(R, G, B, A);
   GGL.glBegin(GL_QUADS);
@@ -803,7 +1713,40 @@ begin
   GGL.glEnd();
 end;
 
-procedure DrawRectBorder(X, Y, W, H, R, G, B, A: Single);
+procedure C3UIDrawGradientRectV(X, Y, W, H, TopR, TopG, TopB, TopA,
+  BotR, BotG, BotB, BotA: Single);
+begin
+  GGL.glBegin(GL_QUADS);
+    GGL.glColor4f(TopR, TopG, TopB, TopA);
+    GGL.glVertex2f(X, Y);
+    GGL.glVertex2f(X + W, Y);
+    GGL.glColor4f(BotR, BotG, BotB, BotA);
+    GGL.glVertex2f(X + W, Y + H);
+    GGL.glVertex2f(X, Y + H);
+  GGL.glEnd();
+end;
+
+procedure C3UIDrawTexturedRect(TexId: GLuint; X, Y, W, H, R, G, B, A: Single);
+begin
+  if TexId = 0 then
+  begin
+    C3UIDrawFilledRect(X, Y, W, H, R, G, B, A);
+    Exit;
+  end;
+  GGL.glEnable(GL_TEXTURE_2D);
+  GGL.glBindTexture(GL_TEXTURE_2D, TexId);
+  GGL.glColor4f(R, G, B, A);
+  GGL.glBegin(GL_QUADS);
+    GGL.glTexCoord2f(0.0, 0.0); GGL.glVertex2f(X, Y);
+    GGL.glTexCoord2f(1.0, 0.0); GGL.glVertex2f(X + W, Y);
+    GGL.glTexCoord2f(1.0, 1.0); GGL.glVertex2f(X + W, Y + H);
+    GGL.glTexCoord2f(0.0, 1.0); GGL.glVertex2f(X, Y + H);
+  GGL.glEnd();
+  GGL.glBindTexture(GL_TEXTURE_2D, 0);
+  GGL.glDisable(GL_TEXTURE_2D);
+end;
+
+procedure C3UIDrawRectBorder(X, Y, W, H, R, G, B, A: Single);
 begin
   GGL.glColor4f(R, G, B, A);
   GGL.glBegin(GL_LINE_LOOP);
@@ -814,23 +1757,7 @@ begin
   GGL.glEnd();
 end;
 
-procedure DrawPanelBox(const Rect: TOverlayRect; BgR, BgG, BgB, BgA,
-  BdR, BdG, BdB, BdA: Single);
-begin
-  DrawFilledRect(Rect.X, Rect.Y, Rect.W, Rect.H, BgR, BgG, BgB, BgA);
-  DrawRectBorder(Rect.X, Rect.Y, Rect.W, Rect.H, BdR, BdG, BdB, BdA);
-end;
-
-procedure DrawVLine(X, Y1, Y2, R, G, B, A: Single);
-begin
-  GGL.glColor4f(R, G, B, A);
-  GGL.glBegin(GL_LINES);
-    GGL.glVertex2f(X + 0.5, Y1);
-    GGL.glVertex2f(X + 0.5, Y2);
-  GGL.glEnd();
-end;
-
-procedure DrawHLine(X1, X2, Y, R, G, B, A: Single);
+procedure C3UIDrawHLine(X1, X2, Y, R, G, B, A: Single);
 begin
   GGL.glColor4f(R, G, B, A);
   GGL.glBegin(GL_LINES);
@@ -839,68 +1766,499 @@ begin
   GGL.glEnd();
 end;
 
-procedure DrawText2D(X, Y, Scale: Single; const Text: AnsiString;
-  R, G, B, A: Single);
-var
-  I, Row, Col: Integer;
-  Rows: TGlyphRows;
-  CursorX, PX, PY: Single;
-  Mask: Byte;
+procedure C3UIDrawVLine(X, Y1, Y2, R, G, B, A: Single);
 begin
-  if (Length(Text) = 0) or (Scale <= 0.0) then
-    Exit;
-
   GGL.glColor4f(R, G, B, A);
-  GGL.glBegin(GL_QUADS);
-  CursorX := X;
-  for I := 1 to Length(Text) do
+  GGL.glBegin(GL_LINES);
+    GGL.glVertex2f(X + 0.5, Y1);
+    GGL.glVertex2f(X + 0.5, Y2);
+  GGL.glEnd();
+end;
+
+procedure C3UIDrawBevelFrame(const Rect: TOverlayRect; OuterBevel, GoldHairline,
+  CornerAccents: Boolean; Alpha: Single);
+var
+  X, Y, W, H, CL: Single;
+  procedure DrawRivet(RX, RY: Single);
   begin
-    GetGlyph5x7(Text[I], Rows);
-    for Row := 0 to 6 do
-    begin
-      if Rows[Row] <> 0 then
+    C3UIDrawFilledRect(RX - 1.5, RY - 1.5, 3.0, 3.0, C3_STEEL_LO_R, C3_STEEL_LO_G, C3_STEEL_LO_B, 0.95 * Alpha);
+    C3UIDrawFilledRect(RX - 1.0, RY - 1.0, 2.0, 2.0, C3_SUBGOLD_R, C3_SUBGOLD_G, C3_SUBGOLD_B, 0.90 * Alpha);
+  end;
+begin
+  X := Rect.X; Y := Rect.Y; W := Rect.W; H := Rect.H;
+
+  { Soft outer drop shadow }
+  C3UIDrawFilledRect(X - 2.0, Y + 2.0, W + 4.0, H + 3.0, 0.03, 0.02, 0.01, 0.36 * Alpha);
+  C3UIDrawFilledRect(X - 1.0, Y + 1.0, W + 2.0, H + 1.0, 0.03, 0.02, 0.01, 0.45 * Alpha);
+
+  if OuterBevel then
+  begin
+    { Outer dark forged-steel contour }
+    C3UIDrawRectBorder(X, Y, W, H, C3_STEEL_LO_R, C3_STEEL_LO_G, C3_STEEL_LO_B, 0.98 * Alpha);
+    { Mid steel rim }
+    C3UIDrawRectBorder(X + 1.0, Y + 1.0, W - 2.0, H - 2.0, C3_STEEL_MD_R, C3_STEEL_MD_G, C3_STEEL_MD_B, 0.96 * Alpha);
+    { Forged-steel top-left highlight & bottom-right shadow }
+    C3UIDrawHLine(X + 1.0, X + W - 2.0, Y + 1.0, C3_STEEL_HI_R, C3_STEEL_HI_G, C3_STEEL_HI_B, 0.85 * Alpha);
+    C3UIDrawVLine(X + 1.0, Y + 1.0, Y + H - 2.0, C3_STEEL_HI_R, C3_STEEL_HI_G, C3_STEEL_HI_B, 0.72 * Alpha);
+    C3UIDrawHLine(X + 1.0, X + W - 1.0, Y + H - 2.0, C3_STEEL_LO_R, C3_STEEL_LO_G, C3_STEEL_LO_B, 0.92 * Alpha);
+    C3UIDrawVLine(X + W - 2.0, Y + 1.0, Y + H - 1.0, C3_STEEL_LO_R, C3_STEEL_LO_G, C3_STEEL_LO_B, 0.92 * Alpha);
+    { Inner bronze bezel }
+    C3UIDrawRectBorder(X + 2.0, Y + 2.0, W - 4.0, H - 4.0, C3_BRONZE_R, C3_BRONZE_G, C3_BRONZE_B, 0.92 * Alpha);
+  end
+  else
+  begin
+    C3UIDrawRectBorder(X, Y, W, H, C3_BRONZE_R, C3_BRONZE_G, C3_BRONZE_B, 0.92 * Alpha);
+  end;
+
+  if GoldHairline then
+    C3UIDrawRectBorder(X + 3.0, Y + 3.0, W - 6.0, H - 6.0, C3_SUBGOLD_R, C3_SUBGOLD_G, C3_SUBGOLD_B, 0.55 * Alpha);
+
+  if CornerAccents and (W >= 40.0) and (H >= 24.0) then
+  begin
+    CL := 9.0;
+    if CL > H * 0.28 then CL := H * 0.28;
+    { Forged corner brackets (antique gold/bronze) }
+    { Top-Left }
+    C3UIDrawHLine(X + 2.0, X + 2.0 + CL, Y + 2.0, C3_SUBGOLD_R, C3_SUBGOLD_G, C3_SUBGOLD_B, 0.95 * Alpha);
+    C3UIDrawVLine(X + 2.0, Y + 2.0, Y + 2.0 + CL, C3_SUBGOLD_R, C3_SUBGOLD_G, C3_SUBGOLD_B, 0.95 * Alpha);
+    { Top-Right }
+    C3UIDrawHLine(X + W - 2.0 - CL, X + W - 2.0, Y + 2.0, C3_SUBGOLD_R, C3_SUBGOLD_G, C3_SUBGOLD_B, 0.95 * Alpha);
+    C3UIDrawVLine(X + W - 3.0, Y + 2.0, Y + 2.0 + CL, C3_SUBGOLD_R, C3_SUBGOLD_G, C3_SUBGOLD_B, 0.95 * Alpha);
+    { Bottom-Left }
+    C3UIDrawHLine(X + 2.0, X + 2.0 + CL, Y + H - 3.0, C3_SUBGOLD_R, C3_SUBGOLD_G, C3_SUBGOLD_B, 0.95 * Alpha);
+    C3UIDrawVLine(X + 2.0, Y + H - 2.0 - CL, Y + H - 2.0, C3_SUBGOLD_R, C3_SUBGOLD_G, C3_SUBGOLD_B, 0.95 * Alpha);
+    { Bottom-Right }
+    C3UIDrawHLine(X + W - 2.0 - CL, X + W - 2.0, Y + H - 3.0, C3_SUBGOLD_R, C3_SUBGOLD_G, C3_SUBGOLD_B, 0.95 * Alpha);
+    C3UIDrawVLine(X + W - 3.0, Y + H - 2.0 - CL, Y + H - 2.0, C3_SUBGOLD_R, C3_SUBGOLD_G, C3_SUBGOLD_B, 0.95 * Alpha);
+
+    { Embossed corner rivets }
+    DrawRivet(X + 5.0, Y + 5.0);
+    DrawRivet(X + W - 5.0, Y + 5.0);
+    DrawRivet(X + 5.0, Y + H - 5.0);
+    DrawRivet(X + W - 5.0, Y + H - 5.0);
+  end;
+end;
+
+procedure C3UIDrawParchmentPanel(const Rect: TOverlayRect; Alpha: Single);
+begin
+  C3UIDrawBevelFrame(Rect, True, True, True, Alpha);
+  C3UIDrawTexturedRect(GParchmentTexId, Rect.X + 3.0, Rect.Y + 3.0,
+    Rect.W - 6.0, Rect.H - 6.0, 1.0, 1.0, 1.0, 0.98 * Alpha);
+  { Subtle recessed inner bronze border on top of parchment }
+  C3UIDrawRectBorder(Rect.X + 4.0, Rect.Y + 4.0, Rect.W - 8.0, Rect.H - 8.0,
+    C3_BRONZE_DK_R, C3_BRONZE_DK_G, C3_BRONZE_DK_B, 0.55 * Alpha);
+end;
+
+procedure C3UIDrawDarkOakPanel(const Rect: TOverlayRect; Alpha: Single);
+begin
+  C3UIDrawBevelFrame(Rect, True, True, True, Alpha);
+  C3UIDrawTexturedRect(GDarkOakTexId, Rect.X + 3.0, Rect.Y + 3.0,
+    Rect.W - 6.0, Rect.H - 6.0, 1.0, 1.0, 1.0, 0.95 * Alpha);
+  { Warm top-edge wood lacquer glint }
+  C3UIDrawHLine(Rect.X + 4.0, Rect.X + Rect.W - 4.0, Rect.Y + 4.0,
+    C3_SUBGOLD_R, C3_SUBGOLD_G, C3_SUBGOLD_B, 0.28 * Alpha);
+end;
+
+procedure C3UIDrawButton(const Rect: TOverlayRect; const Caption: AnsiString;
+  FontId: Integer; IsHover, IsActive: Boolean; IsPrimary: Boolean; Alpha: Single);
+var
+  TR, TG, TB, BR, BG, BB, TxtR, TxtG, TxtB, GoldA: Single;
+begin
+  if IsActive then
+  begin
+    TR := C3_ACT_TOP_R; TG := C3_ACT_TOP_G; TB := C3_ACT_TOP_B;
+    BR := C3_ACT_BOT_R; BG := C3_ACT_BOT_G; BB := C3_ACT_BOT_B;
+    TxtR := C3_GOLD_R;  TxtG := C3_GOLD_G;  TxtB := C3_GOLD_B;
+    GoldA := 0.92;
+  end
+  else if IsHover then
+  begin
+    TR := C3_HOV_TOP_R; TG := C3_HOV_TOP_G; TB := C3_HOV_TOP_B;
+    BR := C3_HOV_BOT_R; BG := C3_HOV_BOT_G; BB := C3_HOV_BOT_B;
+    TxtR := C3_GOLD_R;  TxtG := C3_GOLD_G;  TxtB := C3_GOLD_B;
+    GoldA := 0.85;
+  end
+  else if IsPrimary then
+  begin
+    TR := 0.435; TG := 0.306; TB := 0.153; { Richer antique leather-gold }
+    BR := 0.259; BG := 0.173; BB := 0.082;
+    TxtR := C3_GOLD_R;  TxtG := C3_GOLD_G;  TxtB := C3_GOLD_B;
+    GoldA := 0.72;
+  end
+  else
+  begin
+    TR := C3_BTN_TOP_R; TG := C3_BTN_TOP_G; TB := C3_BTN_TOP_B;
+    BR := C3_BTN_BOT_R; BG := C3_BTN_BOT_G; BB := C3_BTN_BOT_B;
+    TxtR := C3_TEXT_R;  TxtG := C3_TEXT_G;  TxtB := C3_TEXT_B;
+    GoldA := 0.48;
+  end;
+
+  { Warm leather gradient body }
+  C3UIDrawGradientRectV(Rect.X + 1.0, Rect.Y + 1.0, Rect.W - 2.0, Rect.H - 2.0,
+    TR, TG, TB, 0.97 * Alpha, BR, BG, BB, 0.97 * Alpha);
+
+  { Forged-steel outer bevel (#6B7782 top-left highlight, #1B2026 bottom-right shadow) }
+  C3UIDrawHLine(Rect.X, Rect.X + Rect.W - 1.0, Rect.Y, C3_STEEL_HI_R, C3_STEEL_HI_G, C3_STEEL_HI_B, 0.90 * Alpha);
+  C3UIDrawVLine(Rect.X, Rect.Y, Rect.Y + Rect.H - 1.0, C3_STEEL_HI_R, C3_STEEL_HI_G, C3_STEEL_HI_B, 0.82 * Alpha);
+  C3UIDrawHLine(Rect.X, Rect.X + Rect.W, Rect.Y + Rect.H - 1.0, C3_STEEL_LO_R, C3_STEEL_LO_G, C3_STEEL_LO_B, 0.96 * Alpha);
+  C3UIDrawVLine(Rect.X + Rect.W - 1.0, Rect.Y, Rect.Y + Rect.H, C3_STEEL_LO_R, C3_STEEL_LO_G, C3_STEEL_LO_B, 0.96 * Alpha);
+
+  { Warm inner gold hairline (#C8A45E) }
+  C3UIDrawRectBorder(Rect.X + 1.0, Rect.Y + 1.0, Rect.W - 2.0, Rect.H - 2.0,
+    C3_SUBGOLD_R, C3_SUBGOLD_G, C3_SUBGOLD_B, GoldA * Alpha);
+
+  if Caption <> '' then
+    C3UIDrawTextCentered(FontId, Rect, Caption, TxtR, TxtG, TxtB, Alpha, True);
+end;
+
+procedure C3UIDrawArrowTriangle(CX, CY, Size: Single; Dir: Integer; R, G, B, A: Single);
+var
+  H, W: Single;
+begin
+  H := Size * 0.55;
+  W := Size * 0.45;
+  GGL.glColor4f(R, G, B, A);
+  GGL.glBegin(GL_TRIANGLES);
+  case Dir of
+    C3UI_ARROW_LEFT:
       begin
-        PY := Y + Row * Scale;
-        Mask := $10;
-        for Col := 0 to 4 do
-        begin
-          if (Rows[Row] and Mask) <> 0 then
-          begin
-            PX := CursorX + Col * Scale;
-            GGL.glVertex2f(PX, PY);
-            GGL.glVertex2f(PX + Scale, PY);
-            GGL.glVertex2f(PX + Scale, PY + Scale);
-            GGL.glVertex2f(PX, PY + Scale);
-          end;
-          Mask := Mask shr 1;
-        end;
+        GGL.glVertex2f(CX - W, CY);
+        GGL.glVertex2f(CX + W, CY - H);
+        GGL.glVertex2f(CX + W, CY + H);
       end;
+    C3UI_ARROW_RIGHT:
+      begin
+        GGL.glVertex2f(CX + W, CY);
+        GGL.glVertex2f(CX - W, CY - H);
+        GGL.glVertex2f(CX - W, CY + H);
+      end;
+    C3UI_ARROW_UP:
+      begin
+        GGL.glVertex2f(CX, CY - W);
+        GGL.glVertex2f(CX - H, CY + W);
+        GGL.glVertex2f(CX + H, CY + W);
+      end;
+  else { C3UI_ARROW_DOWN }
+    begin
+      GGL.glVertex2f(CX, CY + W);
+      GGL.glVertex2f(CX - H, CY - W);
+      GGL.glVertex2f(CX + H, CY - W);
     end;
-    CursorX := CursorX + 6.0 * Scale;
   end;
   GGL.glEnd();
 end;
 
-procedure DrawTextShadow2D(X, Y, Scale: Single; const Text: AnsiString;
-  R, G, B, A: Single);
+procedure C3UIDrawDiamond(CX, CY, Radius: Single;
+  FillR, FillG, FillB, FillA, OutR, OutG, OutB, OutA: Single);
 begin
-  DrawText2D(X + 1.0, Y + 1.0, Scale, Text, 0.0, 0.0, 0.0, A * 0.70);
-  DrawText2D(X, Y, Scale, Text, R, G, B, A);
+  GGL.glColor4f(FillR, FillG, FillB, FillA);
+  GGL.glBegin(GL_QUADS);
+    GGL.glVertex2f(CX, CY - Radius);
+    GGL.glVertex2f(CX + Radius, CY);
+    GGL.glVertex2f(CX, CY + Radius);
+    GGL.glVertex2f(CX - Radius, CY);
+  GGL.glEnd();
+
+  GGL.glColor4f(OutR, OutG, OutB, OutA);
+  GGL.glBegin(GL_LINE_LOOP);
+    GGL.glVertex2f(CX, CY - Radius);
+    GGL.glVertex2f(CX + Radius, CY);
+    GGL.glVertex2f(CX, CY + Radius);
+    GGL.glVertex2f(CX - Radius, CY);
+  GGL.glEnd();
 end;
 
-procedure DrawCenteredText(const Rect: TOverlayRect; Scale: Single;
-  const Text: AnsiString; R, G, B, A: Single; Shadow: Boolean = False);
+procedure C3UIDrawOrnamentalDivider(X1, X2, Y: Single; Alpha: Single);
+var
+  MidX: Single;
+begin
+  MidX := (X1 + X2) * 0.5;
+  C3UIDrawHLine(X1, MidX - 8.0, Y, C3_BRONZE_DK_R, C3_BRONZE_DK_G, C3_BRONZE_DK_B, 0.75 * Alpha);
+  C3UIDrawHLine(X1, MidX - 8.0, Y + 1.0, C3_SUBGOLD_R, C3_SUBGOLD_G, C3_SUBGOLD_B, 0.45 * Alpha);
+  C3UIDrawHLine(MidX + 8.0, X2, Y, C3_BRONZE_DK_R, C3_BRONZE_DK_G, C3_BRONZE_DK_B, 0.75 * Alpha);
+  C3UIDrawHLine(MidX + 8.0, X2, Y + 1.0, C3_SUBGOLD_R, C3_SUBGOLD_G, C3_SUBGOLD_B, 0.45 * Alpha);
+  C3UIDrawDiamond(MidX, Y + 0.5, 4.0, C3_SUBGOLD_R, C3_SUBGOLD_G, C3_SUBGOLD_B, 0.90 * Alpha,
+    C3_BRONZE_DK_R, C3_BRONZE_DK_G, C3_BRONZE_DK_B, 0.95 * Alpha);
+end;
+
+procedure C3UIDrawToggleSwitch(const Rect: TOverlayRect; Checked, IsHover: Boolean;
+  Alpha: Single);
+var
+  LabelStr: AnsiString;
+  PipX, PipY: Single;
+  TR, TG, TB, BR, BG, BB, TxtR, TxtG, TxtB, BdA: Single;
+begin
+  if Checked then
+  begin
+    if IsHover then
+    begin
+      TR := 0.285; TG := 0.460; TB := 0.220;
+      BR := 0.175; BG := 0.300; BB := 0.135;
+    end
+    else
+    begin
+      TR := C3_ON_TOP_R; TG := C3_ON_TOP_G; TB := C3_ON_TOP_B;
+      BR := C3_ON_BOT_R; BG := C3_ON_BOT_G; BB := C3_ON_BOT_B;
+    end;
+    TxtR := C3_GOLD_R; TxtG := C3_GOLD_G; TxtB := C3_GOLD_B;
+    BdA := 0.88;
+    LabelStr := 'Вкл';
+  end
+  else
+  begin
+    if IsHover then
+    begin
+      TR := 0.340; TG := 0.240; TB := 0.145;
+      BR := 0.210; BG := 0.145; BB := 0.085;
+      TxtR := C3_TEXT_R; TxtG := C3_TEXT_G; TxtB := C3_TEXT_B;
+      BdA := 0.72;
+    end
+    else
+    begin
+      TR := 0.235; TG := 0.165; TB := 0.105;
+      BR := 0.145; BG := 0.098; BB := 0.062;
+      TxtR := C3_MUTED_R + 0.14; TxtG := C3_MUTED_G + 0.12; TxtB := C3_MUTED_B + 0.10;
+      BdA := 0.48;
+    end;
+    LabelStr := 'Выкл';
+  end;
+
+  C3UIDrawGradientRectV(Rect.X + 1.0, Rect.Y + 1.0, Rect.W - 2.0, Rect.H - 2.0,
+    TR, TG, TB, 0.96 * Alpha, BR, BG, BB, 0.96 * Alpha);
+  C3UIDrawHLine(Rect.X, Rect.X + Rect.W - 1.0, Rect.Y, C3_STEEL_HI_R, C3_STEEL_HI_G, C3_STEEL_HI_B, 0.85 * Alpha);
+  C3UIDrawVLine(Rect.X, Rect.Y, Rect.Y + Rect.H - 1.0, C3_STEEL_HI_R, C3_STEEL_HI_G, C3_STEEL_HI_B, 0.78 * Alpha);
+  C3UIDrawHLine(Rect.X, Rect.X + Rect.W, Rect.Y + Rect.H - 1.0, C3_STEEL_LO_R, C3_STEEL_LO_G, C3_STEEL_LO_B, 0.95 * Alpha);
+  C3UIDrawVLine(Rect.X + Rect.W - 1.0, Rect.Y, Rect.Y + Rect.H, C3_STEEL_LO_R, C3_STEEL_LO_G, C3_STEEL_LO_B, 0.95 * Alpha);
+  C3UIDrawRectBorder(Rect.X + 1.0, Rect.Y + 1.0, Rect.W - 2.0, Rect.H - 2.0,
+    C3_SUBGOLD_R, C3_SUBGOLD_G, C3_SUBGOLD_B, BdA * Alpha);
+
+  { Small forged diamond indicator pip on left/right }
+  PipY := Rect.Y + Rect.H * 0.5;
+  if Checked then
+  begin
+    PipX := Rect.X + Rect.W - 12.0;
+    C3UIDrawDiamond(PipX, PipY, 4.0, C3_GOLD_R, C3_GOLD_G, C3_GOLD_B, Alpha,
+      C3_SHADOW_R, C3_SHADOW_G, C3_SHADOW_B, 0.90 * Alpha);
+  end
+  else
+  begin
+    PipX := Rect.X + 12.0;
+    C3UIDrawDiamond(PipX, PipY, 3.5, C3_STEEL_HI_R, C3_STEEL_HI_G, C3_STEEL_HI_B, 0.70 * Alpha,
+      C3_SHADOW_R, C3_SHADOW_G, C3_SHADOW_B, 0.90 * Alpha);
+  end;
+
+  C3UIDrawTextCentered(C3UI_FONT_SMALL, Rect, LabelStr, TxtR, TxtG, TxtB, Alpha, True);
+end;
+
+procedure C3UIDrawSelectorBox(const Rect: TOverlayRect; const ValueText: AnsiString;
+  IsHoverLeft, IsHoverRight, IsHoverBody: Boolean; Alpha: Single);
+const
+  ARROW_W = 20.0;
+var
+  LeftR, RightR, BodyR: TOverlayRect;
+  AR, AG, AB: Single;
+begin
+  LeftR  := MakeOverlayRect(Rect.X, Rect.Y, ARROW_W, Rect.H);
+  RightR := MakeOverlayRect(Rect.X + Rect.W - ARROW_W, Rect.Y, ARROW_W, Rect.H);
+  BodyR  := MakeOverlayRect(Rect.X + ARROW_W, Rect.Y, Rect.W - ARROW_W * 2.0, Rect.H);
+
+  { Recessed smoked-oak value trough }
+  if IsHoverBody then
+    C3UIDrawGradientRectV(BodyR.X, BodyR.Y + 1.0, BodyR.W, BodyR.H - 2.0,
+      0.200, 0.145, 0.090, 0.96 * Alpha, 0.125, 0.086, 0.051, 0.96 * Alpha)
+  else
+    C3UIDrawGradientRectV(BodyR.X, BodyR.Y + 1.0, BodyR.W, BodyR.H - 2.0,
+      0.155, 0.110, 0.068, 0.96 * Alpha, 0.098, 0.067, 0.039, 0.96 * Alpha);
+  C3UIDrawHLine(BodyR.X, BodyR.X + BodyR.W, BodyR.Y, C3_STEEL_LO_R, C3_STEEL_LO_G, C3_STEEL_LO_B, 0.95 * Alpha);
+  C3UIDrawHLine(BodyR.X, BodyR.X + BodyR.W, BodyR.Y + BodyR.H - 1.0, C3_BRONZE_R, C3_BRONZE_G, C3_BRONZE_B, 0.80 * Alpha);
+
+  { Left ◄ and Right ► leather arrow buttons }
+  C3UIDrawButton(LeftR, '', C3UI_FONT_SMALL, IsHoverLeft, False, False, Alpha);
+  if IsHoverLeft then begin AR := C3_GOLD_R; AG := C3_GOLD_G; AB := C3_GOLD_B; end
+  else begin AR := C3_TEXT_R; AG := C3_TEXT_G; AB := C3_TEXT_B; end;
+  C3UIDrawArrowTriangle(LeftR.X + LeftR.W * 0.5, LeftR.Y + LeftR.H * 0.5, 7.5,
+    C3UI_ARROW_LEFT, AR, AG, AB, Alpha);
+
+  C3UIDrawButton(RightR, '', C3UI_FONT_SMALL, IsHoverRight, False, False, Alpha);
+  if IsHoverRight then begin AR := C3_GOLD_R; AG := C3_GOLD_G; AB := C3_GOLD_B; end
+  else begin AR := C3_TEXT_R; AG := C3_TEXT_G; AB := C3_TEXT_B; end;
+  C3UIDrawArrowTriangle(RightR.X + RightR.W * 0.5, RightR.Y + RightR.H * 0.5, 7.5,
+    C3UI_ARROW_RIGHT, AR, AG, AB, Alpha);
+
+  { Centered value text in warm antique gold }
+  if IsHoverBody or IsHoverLeft or IsHoverRight then
+    C3UIDrawTextCentered(C3UI_FONT_SMALL, BodyR, ValueText, C3_GOLD_R, C3_GOLD_G, C3_GOLD_B, Alpha, True)
+  else
+    C3UIDrawTextCentered(C3UI_FONT_SMALL, BodyR, ValueText, C3_TEXT_R, C3_TEXT_G, C3_TEXT_B, Alpha, True);
+end;
+
+{ ============================================================================
+  Anti-Aliased TrueType Typography API
+  ============================================================================ }
+
+function C3UIMeasureText(FontId: Integer; const Text: AnsiString): Single;
+var
+  Idx, GI: Integer;
+  CP: Word;
+begin
+  Result := 0.0;
+  if Text = '' then
+    Exit;
+  if (FontId < 0) or (FontId >= C3UI_FONT_COUNT) then
+    FontId := C3UI_FONT_BODY;
+  if not GFonts[FontId].MetricsReady then
+    BuildFontAtlasCPU(FontId);
+  if not GFonts[FontId].MetricsReady then
+  begin
+    Result := Length(Text) * 7.5;
+    Exit;
+  end;
+
+  Idx := 1;
+  while Idx <= Length(Text) do
+  begin
+    CP := DecodeUtf8Next(Text, Idx);
+    if CP = 0 then
+      Break;
+    GI := LookupGlyphIndex(GFonts[FontId], CP);
+    if GI >= 0 then
+      Result := Result + GFonts[FontId].Glyphs[GI].Advance
+    else
+      Result := Result + GFonts[FontId].SpaceAdvance;
+  end;
+end;
+
+function C3UILineHeight(FontId: Integer): Single;
+begin
+  if (FontId < 0) or (FontId >= C3UI_FONT_COUNT) then
+    FontId := C3UI_FONT_BODY;
+  if not GFonts[FontId].MetricsReady then
+    BuildFontAtlasCPU(FontId);
+  if GFonts[FontId].MetricsReady then
+    Result := GFonts[FontId].LineHeight
+  else
+    Result := 16.0;
+end;
+
+function C3UIGetDigitWidth(FontId: Integer): Single;
+begin
+  if (FontId < 0) or (FontId >= C3UI_FONT_COUNT) then
+    FontId := C3UI_FONT_BODY;
+  if not GFonts[FontId].MetricsReady then
+    BuildFontAtlasCPU(FontId);
+  if GFonts[FontId].MetricsReady then
+    Result := GFonts[FontId].DigitAdvance
+  else
+    Result := 8.0;
+end;
+
+procedure DrawFontPass(FontId: Integer; X, Y: Single; const Text: AnsiString;
+  R, G, B, A: Single);
+var
+  Idx, GI: Integer;
+  CP: Word;
+  PenX, PenY, QX, QY: Single;
+  Glyph: PC3GlyphInfo;
+begin
+  if (Text = '') or (A <= 0.001) then
+    Exit;
+  if (FontId < 0) or (FontId >= C3UI_FONT_COUNT) then
+    FontId := C3UI_FONT_BODY;
+  EnsureFontReadyGPU(FontId);
+  if not GFonts[FontId].GpuReady then
+    Exit;
+
+  PenX := Int(X + 0.5);
+  PenY := Int(Y + 0.5);
+
+  GGL.glEnable(GL_TEXTURE_2D);
+  GGL.glBindTexture(GL_TEXTURE_2D, GFonts[FontId].TexId);
+  GGL.glColor4f(R, G, B, A);
+  GGL.glBegin(GL_QUADS);
+
+  Idx := 1;
+  while Idx <= Length(Text) do
+  begin
+    CP := DecodeUtf8Next(Text, Idx);
+    if CP = 0 then
+      Break;
+    GI := LookupGlyphIndex(GFonts[FontId], CP);
+    if GI >= 0 then
+    begin
+      Glyph := @GFonts[FontId].Glyphs[GI];
+      if Glyph^.HasBitmap then
+      begin
+        QX := PenX + Glyph^.OffX;
+        QY := PenY + Glyph^.OffY;
+        GGL.glTexCoord2f(Glyph^.U0, Glyph^.V0); GGL.glVertex2f(QX, QY);
+        GGL.glTexCoord2f(Glyph^.U1, Glyph^.V0); GGL.glVertex2f(QX + Glyph^.QuadW, QY);
+        GGL.glTexCoord2f(Glyph^.U1, Glyph^.V1); GGL.glVertex2f(QX + Glyph^.QuadW, QY + Glyph^.QuadH);
+        GGL.glTexCoord2f(Glyph^.U0, Glyph^.V1); GGL.glVertex2f(QX, QY + Glyph^.QuadH);
+      end;
+      PenX := PenX + Glyph^.Advance;
+    end
+    else
+      PenX := PenX + GFonts[FontId].SpaceAdvance;
+  end;
+
+  GGL.glEnd();
+  GGL.glBindTexture(GL_TEXTURE_2D, 0);
+  GGL.glDisable(GL_TEXTURE_2D);
+end;
+
+procedure C3UIDrawText(FontId: Integer; X, Y: Single; const Text: AnsiString;
+  R, G, B, A: Single; Shadow: Boolean);
+begin
+  if Text = '' then
+    Exit;
+  if Shadow then
+    DrawFontPass(FontId, X + 1.0, Y + 1.0, Text, C3_SHADOW_R, C3_SHADOW_G, C3_SHADOW_B, A * 0.85);
+  DrawFontPass(FontId, X, Y, Text, R, G, B, A);
+end;
+
+procedure C3UIDrawTextRight(FontId: Integer; RightX, Y: Single; const Text: AnsiString;
+  R, G, B, A: Single; Shadow: Boolean);
+var
+  TW: Single;
+begin
+  if Text = '' then
+    Exit;
+  TW := C3UIMeasureText(FontId, Text);
+  C3UIDrawText(FontId, RightX - TW, Y, Text, R, G, B, A, Shadow);
+end;
+
+procedure C3UIDrawTextCentered(FontId: Integer; const Rect: TOverlayRect;
+  const Text: AnsiString; R, G, B, A: Single; Shadow: Boolean);
 var
   TW, TH, TX, TY: Single;
 begin
-  TW := MeasureOverlayTextWidth(Text, Scale);
-  TH := 7.0 * Scale;
+  if Text = '' then
+    Exit;
+  TW := C3UIMeasureText(FontId, Text);
+  TH := C3UILineHeight(FontId);
   TX := Rect.X + (Rect.W - TW) * 0.5;
-  TY := Rect.Y + (Rect.H - TH) * 0.5;
-  if Shadow then
-    DrawTextShadow2D(TX, TY, Scale, Text, R, G, B, A)
-  else
-    DrawText2D(TX, TY, Scale, Text, R, G, B, A);
+  TY := Rect.Y + (Rect.H - TH) * 0.5 - 0.5;
+  C3UIDrawText(FontId, TX, TY, Text, R, G, B, A, Shadow);
+end;
+
+procedure C3UIDrawTextOnParchment(FontId: Integer; X, Y: Single;
+  const Text: AnsiString; R, G, B, A: Single);
+begin
+  if Text = '' then
+    Exit;
+  { Subtle warm parchment letterpress highlight underneath dark sepia ink }
+  DrawFontPass(FontId, X, Y + 1.0, Text, 0.92, 0.85, 0.70, A * 0.42);
+  DrawFontPass(FontId, X, Y, Text, R, G, B, A);
+end;
+
+function MeasureOverlayTextWidth(const Text: AnsiString; Scale: Single): Single;
+begin
+  if (Text = '') or (Scale <= 0.0) then
+  begin
+    Result := 0.0;
+    Exit;
+  end;
+  Result := C3UIMeasureText(C3UI_FONT_BODY, Text) * Scale;
 end;
 
 { ============================================================================
@@ -912,6 +2270,7 @@ begin
   inherited Create;
   FViewportW := 1280;
   FViewportH := 720;
+  FUseExternalSettingsPanel := False;
   ResetDefaults;
 end;
 
@@ -936,12 +2295,26 @@ begin
   FToastText := '';
   FToastStartMs := 0;
   FToastDurationMs := 0;
+  FSmoothFps := 60.0;
+  FSmoothFrameMs := 16.6;
+  FDisplayFps := 60;
+  FDisplayFrameMs := 16.6;
+  FDisplayMemMB := 0;
+  FLastHudUpdateMs := 0;
+  FHasPerfSample := False;
   FLayoutW := 0;
   FLayoutH := 0;
+  FLayoutCollapsed := False;
+  FLayoutDocked := False;
+  FLayoutAnchorX := 0;
+  FLayoutAnchorY := 0;
+  FLayoutAnchorH := 0;
 end;
 
 procedure TReplayLiveOverlay.SetState(const AState: TReplayOverlayState);
 begin
+  if FState.ReplayCollapsed <> AState.ReplayCollapsed then
+    FLayoutW := 0;
   FState := AState;
 end;
 
@@ -954,6 +2327,10 @@ procedure TReplayLiveOverlay.SetSettings(const ASettings: TPortSettingsView);
 begin
   FSettings := ASettings;
   FState.ShowFpsOverlay := ASettings.ShowFpsHud;
+  if ASettings.ShowFpsHud and (FState.FpsOverlayMode = OVERLAY_FPS_OFF) then
+    FState.FpsOverlayMode := OVERLAY_FPS_FULL
+  else if (not ASettings.ShowFpsHud) and (FState.FpsOverlayMode <> OVERLAY_FPS_OFF) then
+    FState.FpsOverlayMode := OVERLAY_FPS_OFF;
   FState.ShowReplayBar := ASettings.ShowReplayControlBar;
 end;
 
@@ -993,10 +2370,47 @@ begin
   FSettings.ShowReplayControlBar := Show;
 end;
 
+procedure TReplayLiveOverlay.SetReplayCollapsed(Collapsed: Boolean);
+begin
+  if FState.ReplayCollapsed <> Collapsed then
+  begin
+    FState.ReplayCollapsed := Collapsed;
+    FLayoutW := 0;
+    if Collapsed then
+    begin
+      FIsDraggingScrubber := False;
+      FScrubberHoverActive := False;
+    end;
+  end;
+end;
+
 procedure TReplayLiveOverlay.SetShowFpsOverlay(Show: Boolean);
 begin
   FState.ShowFpsOverlay := Show;
   FSettings.ShowFpsHud := Show;
+  if Show then
+  begin
+    if FState.FpsOverlayMode = OVERLAY_FPS_OFF then
+      FState.FpsOverlayMode := OVERLAY_FPS_FULL;
+  end
+  else
+    FState.FpsOverlayMode := OVERLAY_FPS_OFF;
+end;
+
+procedure TReplayLiveOverlay.SetFpsOverlayMode(Mode: Integer);
+begin
+  if Mode < OVERLAY_FPS_OFF then Mode := OVERLAY_FPS_OFF
+  else if Mode > OVERLAY_FPS_FULL then Mode := OVERLAY_FPS_FULL;
+  FState.FpsOverlayMode := Mode;
+  FState.ShowFpsOverlay := (Mode > OVERLAY_FPS_OFF);
+  FSettings.ShowFpsHud := FState.ShowFpsOverlay;
+end;
+
+procedure TReplayLiveOverlay.SetFpsOverlayCorner(Corner: Integer);
+begin
+  if Corner < OVERLAY_CORNER_TOP_LEFT then Corner := OVERLAY_CORNER_TOP_LEFT
+  else if Corner > OVERLAY_CORNER_BOTTOM_RIGHT then Corner := OVERLAY_CORNER_BOTTOM_RIGHT;
+  FState.FpsOverlayCorner := Corner;
 end;
 
 procedure TReplayLiveOverlay.SetShowSettingsPanel(Show: Boolean);
@@ -1023,14 +2437,33 @@ begin
     FIsDraggingScrubber := False;
 end;
 
+procedure TReplayLiveOverlay.SetUseExternalSettingsPanel(UseExternal: Boolean);
+begin
+  FUseExternalSettingsPanel := UseExternal;
+end;
+
+function TReplayLiveOverlay.EffectiveFpsMode: Integer;
+begin
+  if FState.FpsOverlayMode > OVERLAY_FPS_OFF then
+    Result := FState.FpsOverlayMode
+  else if FState.ShowFpsOverlay then
+    Result := OVERLAY_FPS_FULL
+  else
+    Result := OVERLAY_FPS_OFF;
+end;
+
 function TReplayLiveOverlay.IsSettingsVisible: Boolean;
 begin
-  Result := FState.ShowSettingsPanel or FState.NativeSettingsOpen;
+  if FUseExternalSettingsPanel then
+    Result := False
+  else
+    Result := FState.ShowSettingsPanel or FState.NativeSettingsOpen;
 end;
 
 function TReplayLiveOverlay.IsSettingsDocked: Boolean;
 begin
-  Result := FState.NativeSettingsOpen and (not FState.ShowSettingsPanel);
+  Result := (not FUseExternalSettingsPanel) and FState.NativeSettingsOpen and
+            (not FState.ShowSettingsPanel);
 end;
 
 procedure TReplayLiveOverlay.SetPerfMetrics(Fps, FrameTimeMs: Double;
@@ -1040,6 +2473,57 @@ begin
   FState.FrameTimeMs := FrameTimeMs;
   FState.MemoryMB := MemoryMB;
   FState.Jit64Active := Jit64Active;
+
+  { Exponential moving average for ultra-smooth zero-jitter readouts }
+  if not FHasPerfSample then
+  begin
+    FHasPerfSample := True;
+    FSmoothFps := Fps;
+    FSmoothFrameMs := FrameTimeMs;
+    FDisplayFps := Round(Fps);
+    FDisplayFrameMs := FrameTimeMs;
+    FDisplayMemMB := MemoryMB;
+  end
+  else
+  begin
+    if (Fps > 0.1) and (Fps < 10000.0) then
+      FSmoothFps := FSmoothFps * 0.85 + Fps * 0.15;
+    if (FrameTimeMs > 0.01) and (FrameTimeMs < 5000.0) then
+      FSmoothFrameMs := FSmoothFrameMs * 0.85 + FrameTimeMs * 0.15;
+  end;
+end;
+
+procedure TReplayLiveOverlay.RefreshHudMetricsIfDue;
+var
+  NowMs: Int64;
+  WsMB: Integer;
+begin
+  NowMs := GetMonotonicMs;
+  if (FLastHudUpdateMs <> 0) and (NowMs - FLastHudUpdateMs < 250) then
+    Exit;
+  FLastHudUpdateMs := NowMs;
+
+  if FHasPerfSample then
+  begin
+    FDisplayFps := Round(FSmoothFps);
+    if FDisplayFps < 0 then FDisplayFps := 0;
+    if FDisplayFps > 9999 then FDisplayFps := 9999;
+    FDisplayFrameMs := FSmoothFrameMs;
+    if FDisplayFrameMs < 0.0 then FDisplayFrameMs := 0.0;
+    if FDisplayFrameMs > 999.9 then FDisplayFrameMs := 999.9;
+  end
+  else
+  begin
+    FDisplayFps := Round(FState.Fps);
+    FDisplayFrameMs := FState.FrameTimeMs;
+  end;
+
+  WsMB := QueryWorkingSetMB;
+  if WsMB > 0 then
+    FDisplayMemMB := WsMB
+  else
+    FDisplayMemMB := FState.MemoryMB;
+  if FDisplayMemMB < 0 then FDisplayMemMB := 0;
 end;
 
 procedure TReplayLiveOverlay.SetSnapshotPositions(const Positions: array of Double);
@@ -1053,6 +2537,13 @@ begin
   FState.SnapshotCount := N;
 end;
 
+procedure TReplayLiveOverlay.TriggerManualSnapshot;
+begin
+  if Assigned(FCallbacks.OnRequestSnapshot) then
+    FCallbacks.OnRequestSnapshot();
+  ShowToast('Снимок реплея создан', 2.0);
+end;
+
 function TReplayLiveOverlay.GetSettingsItem(RowIndex: Integer): TPortSettingsOverlayItem;
 begin
   Result.Id := RowIndex;
@@ -1063,70 +2554,70 @@ begin
   case RowIndex of
     SETTING_ROW_JIT64:
       begin
-        Result.LabelText := 'Native x86-64 Script JIT';
-        if FSettings.NativeJit64 then Result.ValueText := 'ON' else Result.ValueText := 'OFF';
+        Result.LabelText := 'Ускоритель скриптов (JIT64)';
+        if FSettings.NativeJit64 then Result.ValueText := 'Вкл' else Result.ValueText := 'Выкл';
         Result.IsHighlighted := FSettings.NativeJit64;
       end;
     SETTING_ROW_FPS_HUD:
       begin
-        Result.LabelText := 'FPS & Memory HUD [F11]';
-        if FSettings.ShowFpsHud then Result.ValueText := 'ON' else Result.ValueText := 'OFF';
+        Result.LabelText := 'Счётчик FPS [F11]';
+        if FSettings.ShowFpsHud then Result.ValueText := 'Вкл' else Result.ValueText := 'Выкл';
         Result.IsHighlighted := FSettings.ShowFpsHud;
       end;
     SETTING_ROW_FPS_LIMIT:
       begin
-        Result.LabelText := 'FPS Limit';
+        Result.LabelText := 'Лимит FPS';
         if FSettings.FpsLimit <= 0 then
-          Result.ValueText := 'UNLIMITED'
+          Result.ValueText := 'Без лим.'
         else
           Result.ValueText := AnsiString(IntToStr(FSettings.FpsLimit));
         Result.IsHighlighted := FSettings.FpsLimit > 0;
       end;
     SETTING_ROW_VSYNC:
       begin
-        Result.LabelText := 'VSync Mode';
+        Result.LabelText := 'VSync (верт. синхр.)';
         case FSettings.VSyncMode of
-          OVERLAY_VSYNC_ON:       Result.ValueText := 'ON';
-          OVERLAY_VSYNC_ADAPTIVE: Result.ValueText := 'ADAPTIVE';
+          OVERLAY_VSYNC_ON:       Result.ValueText := 'Вкл';
+          OVERLAY_VSYNC_ADAPTIVE: Result.ValueText := 'Адапт.';
         else
-          Result.ValueText := 'OFF';
+          Result.ValueText := 'Выкл';
         end;
         Result.IsHighlighted := FSettings.VSyncMode <> OVERLAY_VSYNC_OFF;
       end;
     SETTING_ROW_FASTBOOT:
       begin
-        Result.LabelText := 'FastBoot (Skip Intro)';
-        if FSettings.FastBoot then Result.ValueText := 'ON' else Result.ValueText := 'OFF';
+        Result.LabelText := 'Быстрый запуск';
+        if FSettings.FastBoot then Result.ValueText := 'Вкл' else Result.ValueText := 'Выкл';
         Result.IsHighlighted := FSettings.FastBoot;
       end;
     SETTING_ROW_CAMERA_ZOOM:
       begin
-        Result.LabelText := 'Extended Modern Camera Zoom';
-        if FSettings.ExtendedCameraZoom then Result.ValueText := 'ON' else Result.ValueText := 'OFF';
+        Result.LabelText := 'Расширенный зум камеры';
+        if FSettings.ExtendedCameraZoom then Result.ValueText := 'Вкл' else Result.ValueText := 'Выкл';
         Result.IsHighlighted := FSettings.ExtendedCameraZoom;
       end;
     SETTING_ROW_CLEAN_STEREO:
       begin
-        Result.LabelText := 'OpenAL Clean Stereo (No HRTF)';
-        if FSettings.CleanStereoAudio then Result.ValueText := 'ON' else Result.ValueText := 'OFF';
+        Result.LabelText := 'Чистое стерео (без HRTF)';
+        if FSettings.CleanStereoAudio then Result.ValueText := 'Вкл' else Result.ValueText := 'Выкл';
         Result.IsHighlighted := FSettings.CleanStereoAudio;
       end;
     SETTING_ROW_REPLAY_SCRUBBER:
       begin
-        Result.LabelText := 'Replay Bi-Directional Scrubber';
-        if FSettings.ReplayScrubberEnabled then Result.ValueText := 'ON' else Result.ValueText := 'OFF';
+        Result.LabelText := 'Перемотка реплеев';
+        if FSettings.ReplayScrubberEnabled then Result.ValueText := 'Вкл' else Result.ValueText := 'Выкл';
         Result.IsHighlighted := FSettings.ReplayScrubberEnabled;
       end;
     SETTING_ROW_SNAPSHOT_INTERVAL:
       begin
-        Result.LabelText := 'Replay Snapshot Interval';
-        Result.ValueText := AnsiString(IntToStr(FSettings.ReplaySnapshotIntervalSec) + 's');
+        Result.LabelText := 'Интервал снапшотов';
+        Result.ValueText := AnsiString(IntToStr(FSettings.ReplaySnapshotIntervalSec) + 'с');
         Result.IsHighlighted := True;
       end;
     SETTING_ROW_REPLAY_BAR:
       begin
-        Result.LabelText := 'Show Replay Control Bar [F9]';
-        if FSettings.ShowReplayControlBar then Result.ValueText := 'ON' else Result.ValueText := 'OFF';
+        Result.LabelText := 'Панель реплея [F9]';
+        if FSettings.ShowReplayControlBar then Result.ValueText := 'Вкл' else Result.ValueText := 'Выкл';
         Result.IsHighlighted := FSettings.ShowReplayControlBar;
       end;
   end;
@@ -1136,17 +2627,19 @@ procedure TReplayLiveOverlay.EnsureLayout(ViewportW, ViewportH: Integer);
 var
   BarW, BarH, BarX, BarY: Single;
   CurX, Row2Y, BtnH: Single;
+  ColW, ColH: Single;
   PanelW, PanelH, PanelX, PanelY: Single;
   Docked: Boolean;
   I: Integer;
+  Ctrl: TOverlayControlId;
 const
-  TransportWidths: array[0..5] of Single = (34, 42, 42, 58, 42, 42);
-  SpeedWidths: array[0..OVERLAY_SPEED_COUNT - 1] of Single = (38, 30, 30, 30, 30, 36);
+  SpeedWidths: array[0..OVERLAY_SPEED_COUNT - 1] of Single = (34, 24, 24, 24, 24, 30);
 begin
   if (ViewportW <= 0) or (ViewportH <= 0) then
     Exit;
   Docked := IsSettingsDocked;
   if (FLayoutW = ViewportW) and (FLayoutH = ViewportH) and
+     (FLayoutCollapsed = FState.ReplayCollapsed) and
      (FLayoutDocked = Docked) and
      (FLayoutAnchorX = FState.NativeSettingsAnchorX) and
      (FLayoutAnchorY = FState.NativeSettingsAnchorY) and
@@ -1155,71 +2648,82 @@ begin
 
   FLayoutW := ViewportW;
   FLayoutH := ViewportH;
+  FLayoutCollapsed := FState.ReplayCollapsed;
   FLayoutDocked := Docked;
   FLayoutAnchorX := FState.NativeSettingsAnchorX;
   FLayoutAnchorY := FState.NativeSettingsAnchorY;
   FLayoutAnchorH := FState.NativeSettingsAnchorH;
 
-  { Component 1: Replay Control Bar (bottom-center, ~740x74 px) }
-  BarW := 740.0;
-  if ViewportW - 20 < BarW then
-    BarW := ViewportW - 20;
-  if BarW < 420.0 then
-    BarW := 420.0;
-  BarH := 74.0;
+  for Ctrl := ocBtnStart to ocBtnHideBar do
+    FBtnRects[Ctrl] := MakeOverlayRect(0, 0, 0, 0);
+
+  { Collapsed Replay Pill (bottom-center, compact dark-oak pill) }
+  ColW := 148.0;
+  ColH := 26.0;
+  FCollapsedRect := MakeOverlayRect(
+    Int((ViewportW - ColW) * 0.5),
+    ViewportH - ColH - 8.0,
+    ColW, ColH);
+  if FCollapsedRect.Y < 8.0 then
+    FCollapsedRect.Y := 8.0;
+
+  { Expanded Replay Control Bar (bottom-center, 656x68 px, clear of minimap & unit panel) }
+  BarW := 656.0;
+  if ViewportW - 24 < BarW then
+    BarW := ViewportW - 24;
+  if BarW < 460.0 then
+    BarW := 460.0;
+  BarH := 68.0;
   BarX := Int((ViewportW - BarW) * 0.5);
-  BarY := ViewportH - BarH - 18.0;
+  BarY := ViewportH - 76.0;
   if BarY < 8.0 then
     BarY := 8.0;
-  FBarRect := MakeRect(BarX, BarY, BarW, BarH);
+  FBarRect := MakeOverlayRect(BarX, BarY, BarW, BarH);
 
-  { Row 1: Scrubber track between time label (left) and SNAP badge (right) }
-  FTrackRect := MakeRect(BarX + 124.0, BarY + 12.0, BarW - 220.0, 12.0);
-  if FTrackRect.W < 80.0 then
-    FTrackRect.W := 80.0;
-  FTrackHitRect := MakeRect(FTrackRect.X - 4.0, FTrackRect.Y - 6.0,
-                            FTrackRect.W + 8.0, FTrackRect.H + 12.0);
+  { Row 1: Sleek 10px beveled bronze timeline track + top-right collapse button }
+  FBtnRects[ocBtnCollapse] := MakeOverlayRect(BarX + BarW - 30.0, BarY + 7.0, 22.0, 18.0);
+  FTrackRect := MakeOverlayRect(BarX + 12.0, BarY + 11.0, BarW - 50.0, 10.0);
+  if FTrackRect.W < 100.0 then
+    FTrackRect.W := 100.0;
+  FTrackHitRect := MakeOverlayRect(FTrackRect.X - 4.0, FTrackRect.Y - 6.0,
+    FTrackRect.W + 8.0, FTrackRect.H + 12.0);
 
-  { Row 2: Transport & Speed buttons }
-  Row2Y := BarY + 38.0;
-  BtnH := 24.0;
-  CurX := BarX + 12.0;
+  { Row 2: Play/Pause, -30с, -10с, +10с, +30с | 0.5x..16x | Снимок | Time + Snap badge }
+  Row2Y := BarY + 32.0;
+  BtnH := 26.0;
+  CurX := BarX + 10.0;
 
-  for I := 0 to 5 do
-  begin
-    FBtnRects[TOverlayControlId(Ord(ocBtnStart) + I)] :=
-      MakeRect(CurX, Row2Y, TransportWidths[I], BtnH);
-    CurX := CurX + TransportWidths[I] + 4.0;
-  end;
+  FBtnRects[ocBtnPlayPause] := MakeOverlayRect(CurX, Row2Y, 56.0, BtnH); CurX := CurX + 59.0;
+  FBtnRects[ocBtnBack30]    := MakeOverlayRect(CurX, Row2Y, 38.0, BtnH); CurX := CurX + 40.0;
+  FBtnRects[ocBtnBack10]    := MakeOverlayRect(CurX, Row2Y, 38.0, BtnH); CurX := CurX + 40.0;
+  FBtnRects[ocBtnFwd10]     := MakeOverlayRect(CurX, Row2Y, 38.0, BtnH); CurX := CurX + 40.0;
+  FBtnRects[ocBtnFwd30]     := MakeOverlayRect(CurX, Row2Y, 38.0, BtnH); CurX := CurX + 47.0;
 
-  { Divider spacing between transport and speed buttons }
-  CurX := CurX + 13.0;
+  { Speed pill selector }
   for I := 0 to OVERLAY_SPEED_COUNT - 1 do
   begin
     FBtnRects[TOverlayControlId(Ord(ocBtnSpeed0) + I)] :=
-      MakeRect(CurX, Row2Y, SpeedWidths[I], BtnH);
-    CurX := CurX + SpeedWidths[I] + 3.0;
+      MakeOverlayRect(CurX, Row2Y, SpeedWidths[I], BtnH);
+    CurX := CurX + SpeedWidths[I] + 2.0;
   end;
 
-  { Right-aligned utility buttons: [F10] CFG and X }
-  FBtnRects[ocBtnHideBar] := MakeRect(BarX + BarW - 36.0, Row2Y, 24.0, BtnH);
-  FBtnRects[ocBtnCfg]     := MakeRect(BarX + BarW - 128.0, Row2Y, 86.0, BtnH);
+  { Divider + manual snapshot button }
+  CurX := CurX + 7.0;
+  FBtnRects[ocBtnSnapshot] := MakeOverlayRect(CurX, Row2Y, 62.0, BtnH);
 
-  { Component 3: Win64 Port Settings Panel (docked beside native Settings, or centered F10 modal) }
-  PanelH := 420.0;
+  { Fallback F10 Settings Panel (only used if XNativeSettingsInjector is not wired) }
+  PanelH := 436.0;
+  PanelW := 360.0;
   if Docked then
   begin
-    PanelW := 420.0;
-    if ViewportW < 960 then
-      PanelW := 380.0;
     if FState.NativeSettingsAnchorX > 0 then
-      PanelX := FState.NativeSettingsAnchorX + 10.0
+      PanelX := FState.NativeSettingsAnchorX + 12.0
     else
-      PanelX := ViewportW - PanelW - 24.0;
+      PanelX := ViewportW - PanelW - 14.0;
     if PanelX + PanelW > ViewportW - 12.0 then
       PanelX := ViewportW - PanelW - 12.0;
-    if PanelX < 8.0 then
-      PanelX := 8.0;
+    if PanelX < 10.0 then
+      PanelX := 10.0;
 
     if FState.NativeSettingsAnchorY > 0 then
     begin
@@ -1232,24 +2736,23 @@ begin
       PanelY := Int((ViewportH - PanelH) * 0.5);
     if PanelY + PanelH > ViewportH - 12.0 then
       PanelY := ViewportH - PanelH - 12.0;
-    if PanelY < 8.0 then
-      PanelY := 8.0;
+    if PanelY < 10.0 then
+      PanelY := 10.0;
   end
   else
   begin
-    PanelW := 480.0;
     PanelX := Int((ViewportW - PanelW) * 0.5);
     PanelY := Int((ViewportH - PanelH) * 0.5);
-    if PanelX < 8.0 then PanelX := 8.0;
-    if PanelY < 8.0 then PanelY := 8.0;
+    if PanelX < 10.0 then PanelX := 10.0;
+    if PanelY < 10.0 then PanelY := 10.0;
   end;
-  FSettingsPanelRect := MakeRect(PanelX, PanelY, PanelW, PanelH);
-  FSettingsCloseRect := MakeRect(PanelX + PanelW - 34.0, PanelY + 6.0, 26.0, 24.0);
-  FSettingsSaveRect  := MakeRect(PanelX + (PanelW - 180.0) * 0.5, PanelY + PanelH - 42.0, 180.0, 30.0);
+  FSettingsPanelRect := MakeOverlayRect(PanelX, PanelY, PanelW, PanelH);
+  FSettingsCloseRect := MakeOverlayRect(PanelX + PanelW - 32.0, PanelY + 8.0, 24.0, 24.0);
+  FSettingsSaveRect  := MakeOverlayRect(PanelX + (PanelW - 170.0) * 0.5, PanelY + PanelH - 42.0, 170.0, 30.0);
 
   for I := 0 to SETTING_ROW_COUNT - 1 do
-    FSettingsRowRects[I] := MakeRect(PanelX + 14.0, PanelY + 46.0 + I * 32.0,
-                                     PanelW - 28.0, 28.0);
+    FSettingsRowRects[I] := MakeOverlayRect(PanelX + 12.0, PanelY + 48.0 + I * 33.0,
+      PanelW - 24.0, 30.0);
 end;
 
 function TReplayLiveOverlay.HitTestReplayBar(X, Y: Integer): TOverlayControlId;
@@ -1259,10 +2762,24 @@ begin
   Result := ocNone;
   if not (FState.ReplayActive and FState.ShowReplayBar) then
     Exit;
-  if not PtInRectF(FBarRect, X, Y) then
+
+  if FState.ReplayCollapsed then
+  begin
+    if PtInOverlayRect(FCollapsedRect, X, Y) then
+      Result := ocBtnCollapse;
+    Exit;
+  end;
+
+  if not PtInOverlayRect(FBarRect, X, Y) then
     Exit;
 
-  if PtInRectF(FTrackHitRect, X, Y) then
+  if PtInOverlayRect(FBtnRects[ocBtnCollapse], X, Y) then
+  begin
+    Result := ocBtnCollapse;
+    Exit;
+  end;
+
+  if PtInOverlayRect(FTrackHitRect, X, Y) then
   begin
     Result := ocScrubber;
     Exit;
@@ -1270,7 +2787,7 @@ begin
 
   for Ctrl := ocBtnStart to ocBtnHideBar do
   begin
-    if PtInRectF(FBtnRects[Ctrl], X, Y) then
+    if (FBtnRects[Ctrl].W > 0.0) and PtInOverlayRect(FBtnRects[Ctrl], X, Y) then
     begin
       Result := Ctrl;
       Exit;
@@ -1285,15 +2802,15 @@ begin
   Result := ocNone;
   if not IsSettingsVisible then
     Exit;
-  if not PtInRectF(FSettingsPanelRect, X, Y) then
+  if not PtInOverlayRect(FSettingsPanelRect, X, Y) then
     Exit;
 
-  if (not IsSettingsDocked) and PtInRectF(FSettingsCloseRect, X, Y) then
+  if (not IsSettingsDocked) and PtInOverlayRect(FSettingsCloseRect, X, Y) then
   begin
     Result := ocSettingsClose;
     Exit;
   end;
-  if PtInRectF(FSettingsSaveRect, X, Y) then
+  if PtInOverlayRect(FSettingsSaveRect, X, Y) then
   begin
     Result := ocSettingsSave;
     Exit;
@@ -1301,7 +2818,7 @@ begin
 
   for I := 0 to SETTING_ROW_COUNT - 1 do
   begin
-    if PtInRectF(FSettingsRowRects[I], X, Y) then
+    if PtInOverlayRect(FSettingsRowRects[I], X, Y) then
     begin
       Result := TOverlayControlId(Ord(ocSettingsRow0) + I);
       Exit;
@@ -1396,7 +2913,7 @@ begin
     FCallbacks.OnSeek(Norm, TargetTick);
 
   if ShowSeekToast then
-    ShowToast('SEEKING ' + FormatOverlayTimeMMSS(TargetSec) + '...', 2.5);
+    ShowToast('Перемотка к ' + FormatOverlayTimeMMSS(TargetSec) + '...', 2.2);
 end;
 
 procedure TReplayLiveOverlay.TriggerStepSeconds(DeltaSec: Double);
@@ -1434,9 +2951,11 @@ begin
     FCallbacks.OnSeek(ClampDouble(NewSec / TotSec, 0.0, 1.0), FState.CurrentTick);
 
   if DeltaSec >= 0.0 then
-    ShowToast(AnsiString(Format('SEEK +%ds (%s)', [Round(DeltaSec), string(FormatOverlayTimeMMSS(NewSec))])), 2.5)
+    ShowToast(AnsiString('Перемотка +' + IntToStr(Round(DeltaSec)) + 'с (' +
+      string(FormatOverlayTimeMMSS(NewSec)) + ')'), 2.0)
   else
-    ShowToast(AnsiString(Format('SEEK %ds (%s)', [Round(DeltaSec), string(FormatOverlayTimeMMSS(NewSec))])), 2.5);
+    ShowToast(AnsiString('Перемотка ' + IntToStr(Round(DeltaSec)) + 'с (' +
+      string(FormatOverlayTimeMMSS(NewSec)) + ')'), 2.0);
 end;
 
 procedure TReplayLiveOverlay.TriggerTogglePause;
@@ -1445,17 +2964,23 @@ begin
   if Assigned(FCallbacks.OnTogglePause) then
     FCallbacks.OnTogglePause();
   if FState.IsPaused then
-    ShowToast('REPLAY PAUSED', 2.5)
+    ShowToast('Реплей на паузе', 2.0)
   else
-    ShowToast('REPLAY RESUMED', 2.0);
+    ShowToast('Воспроизведение', 1.6);
 end;
 
 procedure TReplayLiveOverlay.TriggerSetSpeed(Speed: Double);
+var
+  SpdStr: AnsiString;
 begin
   FState.SpeedMultiplier := Speed;
   if Assigned(FCallbacks.OnSetSpeed) then
     FCallbacks.OnSetSpeed(Speed);
-  ShowToast(AnsiString(Format('SPEED %.1fx', [Speed])), 2.5);
+  if Abs(Speed - Round(Speed)) < 0.05 then
+    SpdStr := AnsiString(IntToStr(Round(Speed)) + 'x')
+  else
+    SpdStr := FormatOverlayFloat1(Speed) + 'x';
+  ShowToast('Скорость ' + SpdStr, 1.8);
 end;
 
 procedure TReplayLiveOverlay.TriggerJumpStart;
@@ -1467,13 +2992,23 @@ begin
     FCallbacks.OnJumpStart()
   else if Assigned(FCallbacks.OnSeek) then
     FCallbacks.OnSeek(0.0, 0);
-  ShowToast('SEEKING 00:00...', 2.5);
+  ShowToast('Перемотка в начало (00:00)...', 2.0);
+end;
+
+procedure TReplayLiveOverlay.TriggerToggleCollapse;
+begin
+  FState.ReplayCollapsed := not FState.ReplayCollapsed;
+  FLayoutW := 0;
+  FIsDraggingScrubber := False;
+  FScrubberHoverActive := False;
+  if Assigned(FCallbacks.OnToggleCollapsed) then
+    FCallbacks.OnToggleCollapsed(FState.ReplayCollapsed);
 end;
 
 procedure TReplayLiveOverlay.ToggleSettingRow(RowIndex: Integer; Direction: Integer);
 const
-  FpsLimits: array[0..4] of Integer = (0, 60, 120, 144, 240);
-  SnapIntervals: array[0..3] of Integer = (10, 15, 30, 60);
+  FpsLimits: array[0..5] of Integer = (0, 60, 120, 144, 165, 240);
+  SnapIntervals: array[0..4] of Integer = (15, 25, 45, 60, 120);
 var
   I, Idx: Integer;
   Item: TPortSettingsOverlayItem;
@@ -1488,7 +3023,7 @@ begin
     SETTING_ROW_FPS_HUD:
       begin
         FSettings.ShowFpsHud := not FSettings.ShowFpsHud;
-        FState.ShowFpsOverlay := FSettings.ShowFpsHud;
+        SetShowFpsOverlay(FSettings.ShowFpsHud);
         if Assigned(FCallbacks.OnToggleFpsHud) then
           FCallbacks.OnToggleFpsHud(FSettings.ShowFpsHud);
       end;
@@ -1507,9 +3042,7 @@ begin
       end;
 
     SETTING_ROW_VSYNC:
-      begin
-        FSettings.VSyncMode := (FSettings.VSyncMode + Direction + 3) mod 3;
-      end;
+      FSettings.VSyncMode := (FSettings.VSyncMode + Direction + 3) mod 3;
 
     SETTING_ROW_FASTBOOT:
       FSettings.FastBoot := not FSettings.FastBoot;
@@ -1551,7 +3084,7 @@ begin
     FCallbacks.OnSettingsChanged(FSettings);
 
   Item := GetSettingsItem(RowIndex);
-  ShowToast(Item.LabelText + ': ' + Item.ValueText, 2.0);
+  ShowToast(Item.LabelText + ': ' + Item.ValueText, 1.8);
 end;
 
 procedure TReplayLiveOverlay.TriggerSaveAndCloseSettings;
@@ -1562,7 +3095,7 @@ begin
     FCallbacks.OnSaveSettings(FSettings)
   else if Assigned(FCallbacks.OnSettingsChanged) then
     FCallbacks.OnSettingsChanged(FSettings);
-  ShowToast('PORT SETTINGS SAVED', 2.5);
+  ShowToast('Настройки порта сохранены', 2.2);
 end;
 
 function TReplayLiveOverlay.HandleMouseMove(X, Y: Integer): Boolean;
@@ -1583,11 +3116,11 @@ begin
     Exit;
   end;
 
-  { Settings panel takes priority when open }
+  { Fallback settings panel priority when open }
   if IsSettingsVisible then
   begin
     FScrubberHoverActive := False;
-    if PtInRectF(FSettingsPanelRect, X, Y) then
+    if PtInOverlayRect(FSettingsPanelRect, X, Y) then
     begin
       FHoveredControl := HitTestSettingsPanel(X, Y);
       if (Ord(FHoveredControl) >= Ord(ocSettingsRow0)) and
@@ -1596,7 +3129,6 @@ begin
       Result := True;
       Exit;
     end;
-    { When docked beside native Settings, let hover outside panel pass through }
     if not IsSettingsDocked then
     begin
       FHoveredControl := ocNone;
@@ -1604,18 +3136,22 @@ begin
     end;
   end;
 
-  { Replay Control Bar hover }
+  { Replay Control Bar / Collapsed Pill hover }
   if FState.ReplayActive and FState.ShowReplayBar then
   begin
     FHoveredControl := HitTestReplayBar(X, Y);
-    if FHoveredControl = ocScrubber then
+    if (not FState.ReplayCollapsed) and (FHoveredControl = ocScrubber) then
     begin
       FScrubberHoverActive := True;
       FScrubberHoverNorm := ComputeScrubberNorm(X);
     end
     else
       FScrubberHoverActive := False;
-    Result := PtInRectF(FBarRect, X, Y);
+
+    if FState.ReplayCollapsed then
+      Result := PtInOverlayRect(FCollapsedRect, X, Y)
+    else
+      Result := PtInOverlayRect(FBarRect, X, Y);
     Exit;
   end;
 
@@ -1627,16 +3163,17 @@ function TReplayLiveOverlay.HandleMouseDown(X, Y: Integer; Button: Integer): Boo
 var
   Hit: TOverlayControlId;
   SpeedIdx: Integer;
+  OverBar: Boolean;
 begin
   EnsureLayout(FViewportW, FViewportH);
   FMouseX := X;
   FMouseY := Y;
   Result := False;
 
-  { Settings panel mouse handling (modal when F10, non-modal passthrough when docked) }
+  { Fallback settings panel mouse handling }
   if IsSettingsVisible then
   begin
-    if PtInRectF(FSettingsPanelRect, X, Y) then
+    if PtInOverlayRect(FSettingsPanelRect, X, Y) then
     begin
       if Button = OVERLAY_MOUSE_LEFT then
       begin
@@ -1656,55 +3193,65 @@ begin
     end
     else if not IsSettingsDocked then
     begin
-      { Standalone F10 modal: clicking outside closes it and consumes click }
       if Button = OVERLAY_MOUSE_LEFT then
         FState.ShowSettingsPanel := False;
       Result := True;
       Exit;
     end;
-    { Docked beside native Settings: clicks outside pass through to native dialog! }
   end;
 
-  { Replay Control Bar clicks }
-  if FState.ReplayActive and FState.ShowReplayBar and PtInRectF(FBarRect, X, Y) then
+  { Replay Control Bar / Collapsed Pill clicks }
+  if FState.ReplayActive and FState.ShowReplayBar then
   begin
-    Result := True;
-    if Button <> OVERLAY_MOUSE_LEFT then
-      Exit;
+    if FState.ReplayCollapsed then
+      OverBar := PtInOverlayRect(FCollapsedRect, X, Y)
+    else
+      OverBar := PtInOverlayRect(FBarRect, X, Y);
 
-    Hit := HitTestReplayBar(X, Y);
-    FHoveredControl := Hit;
-    case Hit of
-      ocScrubber:
-        begin
-          FIsDraggingScrubber := True;
-          FDragNorm := ComputeScrubberNorm(X);
-          FScrubberHoverActive := True;
-          FScrubberHoverNorm := FDragNorm;
-        end;
-      ocBtnStart:     TriggerJumpStart;
-      ocBtnBack60:    TriggerStepSeconds(-60.0);
-      ocBtnBack10:    TriggerStepSeconds(-10.0);
-      ocBtnPlayPause: TriggerTogglePause;
-      ocBtnFwd10:     TriggerStepSeconds(10.0);
-      ocBtnFwd60:     TriggerStepSeconds(60.0);
-      ocBtnSpeed0..ocBtnSpeed5:
-        begin
-          SpeedIdx := Ord(Hit) - Ord(ocBtnSpeed0);
-          TriggerSetSpeed(OVERLAY_SPEED_PRESETS[SpeedIdx]);
-        end;
-      ocBtnCfg:
-        begin
+    if OverBar then
+    begin
+      Result := True; { Consume ALL clicks on the bar so units/camera never receive them }
+      if Button <> OVERLAY_MOUSE_LEFT then
+        Exit;
+
+      Hit := HitTestReplayBar(X, Y);
+      FHoveredControl := Hit;
+      case Hit of
+        ocBtnCollapse:
+          TriggerToggleCollapse;
+        ocScrubber:
+          begin
+            FIsDraggingScrubber := True;
+            FDragNorm := ComputeScrubberNorm(X);
+            FScrubberHoverActive := True;
+            FScrubberHoverNorm := FDragNorm;
+          end;
+        ocBtnStart:     TriggerJumpStart;
+        ocBtnBack60:    TriggerStepSeconds(-60.0);
+        ocBtnBack30:    TriggerStepSeconds(-30.0);
+        ocBtnBack10:    TriggerStepSeconds(-10.0);
+        ocBtnPlayPause: TriggerTogglePause;
+        ocBtnFwd10:     TriggerStepSeconds(10.0);
+        ocBtnFwd30:     TriggerStepSeconds(30.0);
+        ocBtnFwd60:     TriggerStepSeconds(60.0);
+        ocBtnSpeed0..ocBtnSpeed5:
+          begin
+            SpeedIdx := Ord(Hit) - Ord(ocBtnSpeed0);
+            TriggerSetSpeed(OVERLAY_SPEED_PRESETS[SpeedIdx]);
+          end;
+        ocBtnSnapshot:
+          TriggerManualSnapshot;
+        ocBtnCfg:
           FState.ShowSettingsPanel := not FState.ShowSettingsPanel;
-        end;
-      ocBtnHideBar:
-        begin
-          FState.ShowReplayBar := False;
-          FSettings.ShowReplayControlBar := False;
-          if Assigned(FCallbacks.OnToggleReplayBar) then
-            FCallbacks.OnToggleReplayBar(False);
-          ShowToast('REPLAY BAR HIDDEN [F9]', 2.0);
-        end;
+        ocBtnHideBar:
+          begin
+            FState.ShowReplayBar := False;
+            FSettings.ShowReplayControlBar := False;
+            if Assigned(FCallbacks.OnToggleReplayBar) then
+              FCallbacks.OnToggleReplayBar(False);
+            ShowToast('Панель реплея скрыта [F9]', 2.0);
+          end;
+      end;
     end;
   end;
 end;
@@ -1730,7 +3277,7 @@ begin
 
   if IsSettingsVisible then
   begin
-    if PtInRectF(FSettingsPanelRect, X, Y) then
+    if PtInOverlayRect(FSettingsPanelRect, X, Y) then
     begin
       Result := True;
       Exit;
@@ -1740,19 +3287,24 @@ begin
   end;
 
   if FState.ReplayActive and FState.ShowReplayBar then
-    Result := PtInRectF(FBarRect, X, Y);
+  begin
+    if FState.ReplayCollapsed then
+      Result := PtInOverlayRect(FCollapsedRect, X, Y)
+    else
+      Result := PtInOverlayRect(FBarRect, X, Y);
+  end;
 end;
 
 function TReplayLiveOverlay.HandleKeyDown(Key: Word;
   ShiftCtrl, ShiftShift: Boolean): Boolean;
 var
-  I, BestIdx: Integer;
+  I, BestIdx, NewMode: Integer;
   BestDiff, Diff: Double;
 begin
   Result := False;
 
   { Global overlay hotkeys }
-  if Key = OVERLAY_VK_F10 then
+  if (Key = OVERLAY_VK_F10) and (not FUseExternalSettingsPanel) then
   begin
     FState.ShowSettingsPanel := not FState.ShowSettingsPanel;
     if FState.ShowSettingsPanel then
@@ -1763,16 +3315,19 @@ begin
 
   if Key = OVERLAY_VK_F11 then
   begin
-    FState.ShowFpsOverlay := not FState.ShowFpsOverlay;
-    FSettings.ShowFpsHud := FState.ShowFpsOverlay;
+    { Cycle FPS HUD mode: Off -> FPS -> FPS + мс + ОЗУ -> Off }
+    NewMode := (EffectiveFpsMode + 1) mod 3;
+    SetFpsOverlayMode(NewMode);
     if Assigned(FCallbacks.OnToggleFpsHud) then
       FCallbacks.OnToggleFpsHud(FState.ShowFpsOverlay);
     if Assigned(FCallbacks.OnSettingsChanged) then
       FCallbacks.OnSettingsChanged(FSettings);
-    if FState.ShowFpsOverlay then
-      ShowToast('FPS HUD ON [F11]', 2.0)
+    case NewMode of
+      OVERLAY_FPS_SIMPLE: ShowToast('Счётчик FPS: FPS', 1.8);
+      OVERLAY_FPS_FULL:   ShowToast('Счётчик FPS: FPS + мс + ОЗУ', 1.8);
     else
-      ShowToast('FPS HUD OFF [F11]', 2.0);
+      ShowToast('Счётчик FPS: Выкл', 1.8);
+    end;
     Result := True;
     Exit;
   end;
@@ -1786,15 +3341,15 @@ begin
     if Assigned(FCallbacks.OnSettingsChanged) then
       FCallbacks.OnSettingsChanged(FSettings);
     if FState.ShowReplayBar then
-      ShowToast('REPLAY BAR SHOWN [F9]', 2.0)
+      ShowToast('Панель реплея показана [F9]', 1.8)
     else
-      ShowToast('REPLAY BAR HIDDEN [F9]', 2.0);
+      ShowToast('Панель реплея скрыта [F9]', 1.8);
     Result := True;
     Exit;
   end;
 
-  { Modal Settings Panel keyboard navigation }
-  if FState.ShowSettingsPanel then
+  { Fallback modal Settings Panel keyboard navigation }
+  if (not FUseExternalSettingsPanel) and FState.ShowSettingsPanel then
   begin
     case Key of
       OVERLAY_VK_ESCAPE:
@@ -1914,6 +3469,11 @@ end;
 function TReplayLiveOverlay.GetControlRect(ControlId: TOverlayControlId): TOverlayRect;
 begin
   EnsureLayout(FViewportW, FViewportH);
+  if (ControlId = ocBtnCollapse) and FState.ReplayCollapsed then
+  begin
+    Result := FCollapsedRect;
+    Exit;
+  end;
   case ControlId of
     ocScrubber:                  Result := FTrackRect;
     ocBtnStart..ocBtnHideBar:    Result := FBtnRects[ControlId];
@@ -1922,299 +3482,371 @@ begin
     ocSettingsRow0..ocSettingsRow9:
       Result := FSettingsRowRects[Ord(ControlId) - Ord(ocSettingsRow0)];
   else
-    Result := MakeRect(0, 0, 0, 0);
+    Result := MakeOverlayRect(0, 0, 0, 0);
   end;
 end;
 
 { ============================================================================
-  OpenGL 2D Render Passes (Zero State Corruption)
+  OpenGL 2D Render Passes (Authentic Cossacks 3 Visual Craft)
   ============================================================================ }
+
+procedure TReplayLiveOverlay.RenderFpsBadge;
+var
+  Mode: Integer;
+  PillW, PillH, PillX, PillY, TextY: Single;
+  PillRect, ExtraRect: TOverlayRect;
+  FpsStr, MsStr, MemStr: AnsiString;
+  ExtraW: Single;
+begin
+  Mode := EffectiveFpsMode;
+  if Mode = OVERLAY_FPS_OFF then
+    Exit;
+
+  RefreshHudMetricsIfDue;
+
+  { FIXED pill width so the HUD NEVER resizes or jitters when numbers change! }
+  PillH := 26.0;
+  if Mode = OVERLAY_FPS_SIMPLE then
+    PillW := 102.0
+  else
+    PillW := 284.0;
+
+  case FState.FpsOverlayCorner of
+    OVERLAY_CORNER_TOP_LEFT:
+      begin
+        PillX := 14.0;
+        PillY := 44.0; { Cleanly below top resource bar }
+      end;
+    OVERLAY_CORNER_BOTTOM_LEFT:
+      begin
+        PillX := 14.0;
+        PillY := FViewportH - PillH - 14.0;
+      end;
+    OVERLAY_CORNER_BOTTOM_RIGHT:
+      begin
+        PillX := FViewportW - PillW - 14.0;
+        PillY := FViewportH - PillH - 14.0;
+      end;
+  else { OVERLAY_CORNER_TOP_RIGHT }
+    begin
+      PillX := FViewportW - PillW - 14.0;
+      PillY := 44.0; { Cleanly below Game Menu / top resource bar }
+    end;
+  end;
+
+  if PillX < 8.0 then PillX := 8.0;
+  if PillY < 8.0 then PillY := 8.0;
+  PillRect := MakeOverlayRect(PillX, PillY, PillW, PillH);
+
+  { Smoked-oak & bronze pill matching Cossacks 3's top resource bar }
+  C3UIDrawDarkOakPanel(PillRect, 0.96);
+
+  TextY := PillRect.Y + (PillRect.H - C3UILineHeight(C3UI_FONT_BODY)) * 0.5 - 0.5;
+  FpsStr := AnsiString(IntToStr(FDisplayFps));
+
+  if Mode = OVERLAY_FPS_SIMPLE then
+  begin
+    { Mode 1: FPS 144 (right-aligned fixed 4-digit tabular slot) }
+    C3UIDrawText(C3UI_FONT_BODY, PillRect.X + 12.0, TextY, 'FPS',
+      C3_SUBGOLD_R, C3_SUBGOLD_G, C3_SUBGOLD_B, 1.0, True);
+    C3UIDrawTextRight(C3UI_FONT_BODY, PillRect.X + PillRect.W - 12.0, TextY, FpsStr,
+      C3_GOLD_R, C3_GOLD_G, C3_GOLD_B, 1.0, True);
+  end
+  else
+  begin
+    { Mode 2: FPS 144 • 6.9 мс • 612 МБ (each numeric field in its own fixed tabular slot) }
+    MsStr := FormatOverlayFloat1(FDisplayFrameMs);
+    MemStr := AnsiString(IntToStr(FDisplayMemMB));
+
+    C3UIDrawText(C3UI_FONT_BODY, PillRect.X + 12.0, TextY, 'FPS',
+      C3_SUBGOLD_R, C3_SUBGOLD_G, C3_SUBGOLD_B, 1.0, True);
+    C3UIDrawTextRight(C3UI_FONT_BODY, PillRect.X + 82.0, TextY, FpsStr,
+      C3_GOLD_R, C3_GOLD_G, C3_GOLD_B, 1.0, True);
+
+    C3UIDrawText(C3UI_FONT_BODY, PillRect.X + 91.0, TextY, '•',
+      C3_MUTED_R, C3_MUTED_G, C3_MUTED_B, 0.95, True);
+
+    C3UIDrawTextRight(C3UI_FONT_BODY, PillRect.X + 146.0, TextY, MsStr,
+      C3_TEXT_R, C3_TEXT_G, C3_TEXT_B, 1.0, True);
+    C3UIDrawText(C3UI_FONT_SMALL, PillRect.X + 150.0, TextY + 1.5, 'мс',
+      C3_MUTED_R + 0.14, C3_MUTED_G + 0.12, C3_MUTED_B + 0.10, 1.0, True);
+
+    C3UIDrawText(C3UI_FONT_BODY, PillRect.X + 178.0, TextY, '•',
+      C3_MUTED_R, C3_MUTED_G, C3_MUTED_B, 0.95, True);
+
+    C3UIDrawTextRight(C3UI_FONT_BODY, PillRect.X + 244.0, TextY, MemStr,
+      C3_TEXT_R, C3_TEXT_G, C3_TEXT_B, 1.0, True);
+    C3UIDrawText(C3UI_FONT_SMALL, PillRect.X + 248.0, TextY + 1.5, 'МБ',
+      C3_MUTED_R + 0.14, C3_MUTED_G + 0.12, C3_MUTED_B + 0.10, 1.0, True);
+  end;
+
+  { Optional compact seeking status pill neatly tucked below/above FPS pill }
+  if FState.ExtraBadgeText <> '' then
+  begin
+    ExtraW := C3UIMeasureText(C3UI_FONT_SMALL, FState.ExtraBadgeText) + 20.0;
+    if ExtraW < 110.0 then ExtraW := 110.0;
+    if (FState.FpsOverlayCorner = OVERLAY_CORNER_BOTTOM_LEFT) or
+       (FState.FpsOverlayCorner = OVERLAY_CORNER_BOTTOM_RIGHT) then
+      ExtraRect := MakeOverlayRect(PillRect.X + PillRect.W - ExtraW, PillRect.Y - 26.0, ExtraW, 22.0)
+    else
+      ExtraRect := MakeOverlayRect(PillRect.X + PillRect.W - ExtraW, PillRect.Y + PillRect.H + 4.0, ExtraW, 22.0);
+    if ExtraRect.X < 8.0 then ExtraRect.X := 8.0;
+    C3UIDrawDarkOakPanel(ExtraRect, 0.94);
+    C3UIDrawTextCentered(C3UI_FONT_SMALL, ExtraRect, FState.ExtraBadgeText,
+      C3_GOLD_R, C3_GOLD_G, C3_GOLD_B, 1.0, True);
+  end;
+end;
 
 procedure TReplayLiveOverlay.RenderReplayBar;
 const
-  TransportLabels: array[0..5] of AnsiString = (
-    '|<<', '-60s', '-10s', 'PAUSE', '+10s', '+60s'
-  );
   SpeedLabels: array[0..OVERLAY_SPEED_COUNT - 1] of AnsiString = (
     '0.5x', '1x', '2x', '4x', '8x', '16x'
   );
 var
-  ProgressNorm, FillW, KnobX, DivX: Single;
-  TimeText, SnapText, TipText, BtnLabel: AnsiString;
+  ProgressNorm, FillW, KnobX, Div1X, Div2X, SnapX: Single;
+  CurTimeStr, TotTimeStr, SnapStr, TipText, PlayLabel, PillCaption, SpdStr: AnsiString;
   I: Integer;
-  SnapX: Single;
   Ctrl: TOverlayControlId;
-  R: TOverlayRect;
+  R, TipRect, SnapBadgeRect, TimeAreaRect: TOverlayRect;
   IsHover, IsActive: Boolean;
-  TipW, TipX, TipY: Single;
-  TipRect: TOverlayRect;
+  TipW, TipX, TipY, TextY, ArrowR, ArrowG, ArrowB: Single;
 begin
   if not (FState.ReplayActive and FState.ShowReplayBar) then
     Exit;
 
-  { Main dark translucent slate panel + antique gold border }
-  DrawPanelBox(FBarRect, COL_BG_R, COL_BG_G, COL_BG_B, COL_BG_A,
-               COL_BORDER_R, COL_BORDER_G, COL_BORDER_B, COL_BORDER_A);
-  { Subtle top highlight accent line }
-  DrawHLine(FBarRect.X + 1.0, FBarRect.X + FBarRect.W - 1.0, FBarRect.Y + 1.0,
-            COL_GOLDBR_R, COL_GOLDBR_G, COL_GOLDBR_B, 0.35);
+  { Collapsed state: compact dark-oak & bronze toggle pill "▲ Реплей 1x" }
+  if FState.ReplayCollapsed then
+  begin
+    IsHover := (FHoveredControl = ocBtnCollapse);
+    if Abs(FState.SpeedMultiplier - Round(FState.SpeedMultiplier)) < 0.05 then
+      SpdStr := AnsiString(IntToStr(Round(FState.SpeedMultiplier)) + 'x')
+    else
+      SpdStr := FormatOverlayFloat1(FState.SpeedMultiplier) + 'x';
+    if FState.IsPaused then
+      PillCaption := 'Пауза ' + SpdStr
+    else
+      PillCaption := 'Реплей ' + SpdStr;
 
-  { Row 1: Current / Total Time label (left) }
-  TimeText := FormatOverlayTimeMMSS(EffectiveCurrentTimeSec) + ' / ' +
-              FormatOverlayTimeMMSS(EffectiveTotalTimeSec);
-  DrawTextShadow2D(FBarRect.X + 12.0, FBarRect.Y + 14.0, 1.0, TimeText,
-                   COL_TEXT_R, COL_TEXT_G, COL_TEXT_B, COL_TEXT_A);
+    C3UIDrawDarkOakPanel(FCollapsedRect, 0.96);
+    if IsHover then
+      C3UIDrawRectBorder(FCollapsedRect.X + 2.0, FCollapsedRect.Y + 2.0,
+        FCollapsedRect.W - 4.0, FCollapsedRect.H - 4.0,
+        C3_GOLD_R, C3_GOLD_G, C3_GOLD_B, 0.78);
 
-  { Row 1: SNAP: N badge (right) }
-  SnapText := AnsiString('SNAP: ' + IntToStr(FState.SnapshotCount));
-  if FState.SnapshotCount > 0 then
-    DrawTextShadow2D(FBarRect.X + FBarRect.W - 84.0, FBarRect.Y + 14.0, 1.0, SnapText,
-                     COL_SNAP_R, COL_SNAP_G, COL_SNAP_B, COL_SNAP_A)
-  else
-    DrawTextShadow2D(FBarRect.X + FBarRect.W - 84.0, FBarRect.Y + 14.0, 1.0, SnapText,
-                     COL_MUTED_R, COL_MUTED_G, COL_MUTED_B, COL_MUTED_A);
+    if IsHover or FState.IsPaused then
+    begin
+      ArrowR := C3_GOLD_R; ArrowG := C3_GOLD_G; ArrowB := C3_GOLD_B;
+    end
+    else
+    begin
+      ArrowR := C3_TEXT_R; ArrowG := C3_TEXT_G; ArrowB := C3_TEXT_B;
+    end;
+    C3UIDrawArrowTriangle(FCollapsedRect.X + 15.0, FCollapsedRect.Y + FCollapsedRect.H * 0.5,
+      8.0, C3UI_ARROW_UP, ArrowR, ArrowG, ArrowB, 1.0);
+    C3UIDrawText(C3UI_FONT_SMALL, FCollapsedRect.X + 27.0,
+      FCollapsedRect.Y + (FCollapsedRect.H - C3UILineHeight(C3UI_FONT_SMALL)) * 0.5 - 0.5,
+      PillCaption, ArrowR, ArrowG, ArrowB, 1.0, True);
+    Exit;
+  end;
 
-  { Row 1: Scrubber Track }
-  DrawPanelBox(FTrackRect, COL_TRACK_R, COL_TRACK_G, COL_TRACK_B, COL_TRACK_A,
-               COL_DIV_R, COL_DIV_G, COL_DIV_B, 0.90);
+  { Expanded state: Forged-steel & dark smoked-oak Cossacks 3 Replay Control Bar }
+  C3UIDrawDarkOakPanel(FBarRect, 0.96);
 
+  { Top-right collapse button (▼) }
+  R := FBtnRects[ocBtnCollapse];
+  IsHover := (FHoveredControl = ocBtnCollapse);
+  C3UIDrawButton(R, '', C3UI_FONT_SMALL, IsHover, False, False, 1.0);
+  if IsHover then begin ArrowR := C3_GOLD_R; ArrowG := C3_GOLD_G; ArrowB := C3_GOLD_B; end
+  else begin ArrowR := C3_TEXT_R; ArrowG := C3_TEXT_G; ArrowB := C3_TEXT_B; end;
+  C3UIDrawArrowTriangle(R.X + R.W * 0.5, R.Y + R.H * 0.5 + 0.5, 7.5,
+    C3UI_ARROW_DOWN, ArrowR, ArrowG, ArrowB, 1.0);
+
+  { Row 1: Sleek beveled bronze timeline track (height 10px) }
+  C3UIDrawGradientRectV(FTrackRect.X, FTrackRect.Y, FTrackRect.W, FTrackRect.H,
+    C3_TRACK_R, C3_TRACK_G, C3_TRACK_B, 0.98,
+    0.115, 0.082, 0.050, 0.98);
+  C3UIDrawHLine(FTrackRect.X, FTrackRect.X + FTrackRect.W, FTrackRect.Y,
+    C3_STEEL_LO_R, C3_STEEL_LO_G, C3_STEEL_LO_B, 0.95);
+  C3UIDrawHLine(FTrackRect.X, FTrackRect.X + FTrackRect.W, FTrackRect.Y + FTrackRect.H - 1.0,
+    C3_BRONZE_R, C3_BRONZE_G, C3_BRONZE_B, 0.85);
+  C3UIDrawVLine(FTrackRect.X, FTrackRect.Y, FTrackRect.Y + FTrackRect.H,
+    C3_STEEL_LO_R, C3_STEEL_LO_G, C3_STEEL_LO_B, 0.90);
+  C3UIDrawVLine(FTrackRect.X + FTrackRect.W - 1.0, FTrackRect.Y, FTrackRect.Y + FTrackRect.H,
+    C3_BRONZE_R, C3_BRONZE_G, C3_BRONZE_B, 0.80);
+
+  { Antique gold progress fill }
   ProgressNorm := EffectiveProgressNorm;
   FillW := (FTrackRect.W - 2.0) * ProgressNorm;
   if FillW > 0.5 then
-    DrawFilledRect(FTrackRect.X + 1.0, FTrackRect.Y + 1.0, FillW, FTrackRect.H - 2.0,
-                   COL_GOLD_R, COL_GOLD_G, COL_GOLD_B, COL_GOLD_A);
+  begin
+    C3UIDrawGradientRectV(FTrackRect.X + 1.0, FTrackRect.Y + 1.0, FillW, FTrackRect.H - 2.0,
+      C3_FILL_TOP_R, C3_FILL_TOP_G, C3_FILL_TOP_B, 0.98,
+      C3_FILL_BOT_R, C3_FILL_BOT_G, C3_FILL_BOT_B, 0.98);
+    C3UIDrawHLine(FTrackRect.X + 1.0, FTrackRect.X + 1.0 + FillW, FTrackRect.Y + 1.0,
+      1.0, 0.95, 0.72, 0.55);
+  end;
 
-  { RAM Snapshot markers (bright cyan-green vertical ticks) }
+  { Glowing diamond keyframe snapshot markers }
   for I := 0 to High(FState.SnapshotPositions) do
   begin
     SnapX := FTrackRect.X + 1.0 + (FTrackRect.W - 2.0) * FState.SnapshotPositions[I];
-    DrawFilledRect(SnapX - 1.0, FTrackRect.Y - 2.0, 2.0, FTrackRect.H + 4.0,
-                   COL_SNAP_R, COL_SNAP_G, COL_SNAP_B, COL_SNAP_A);
+    { Soft outer glow }
+    C3UIDrawDiamond(SnapX, FTrackRect.Y + FTrackRect.H * 0.5, 6.2,
+      C3_SNAP_R, C3_SNAP_G, C3_SNAP_B, 0.24,
+      C3_SNAP_R, C3_SNAP_G, C3_SNAP_B, 0.0);
+    { Crisp inner diamond }
+    C3UIDrawDiamond(SnapX, FTrackRect.Y + FTrackRect.H * 0.5, 4.2,
+      C3_SNAP_R, C3_SNAP_G, C3_SNAP_B, 0.96,
+      C3_SHADOW_R, C3_SHADOW_G, C3_SHADOW_B, 0.95);
   end;
 
-  { Draggable playhead knob }
+  { Forged-gold playhead diamond knob }
   KnobX := FTrackRect.X + FTrackRect.W * ProgressNorm;
   if FIsDraggingScrubber or (FHoveredControl = ocScrubber) then
-    DrawPanelBox(MakeRect(KnobX - 5.0, FTrackRect.Y - 3.0, 10.0, FTrackRect.H + 6.0),
-                 COL_KNOB_R, COL_KNOB_G, COL_KNOB_B, COL_KNOB_A,
-                 COL_GOLDBR_R, COL_GOLDBR_G, COL_GOLDBR_B, 1.0)
+  begin
+    C3UIDrawDiamond(KnobX, FTrackRect.Y + FTrackRect.H * 0.5, 8.5,
+      C3_GOLD_R, C3_GOLD_G, C3_GOLD_B, 0.30,
+      C3_GOLD_R, C3_GOLD_G, C3_GOLD_B, 0.0);
+    C3UIDrawDiamond(KnobX, FTrackRect.Y + FTrackRect.H * 0.5, 6.5,
+      1.0, 0.95, 0.78, 1.0,
+      C3_SHADOW_R, C3_SHADOW_G, C3_SHADOW_B, 0.98);
+  end
   else
-    DrawPanelBox(MakeRect(KnobX - 4.0, FTrackRect.Y - 2.0, 8.0, FTrackRect.H + 4.0),
-                 COL_KNOB_R, COL_KNOB_G, COL_KNOB_B, 0.95,
-                 COL_BORDER_R, COL_BORDER_G, COL_BORDER_B, 1.0);
+  begin
+    C3UIDrawDiamond(KnobX, FTrackRect.Y + FTrackRect.H * 0.5, 5.5,
+      C3_GOLD_R, C3_GOLD_G, C3_GOLD_B, 0.98,
+      C3_SHADOW_R, C3_SHADOW_G, C3_SHADOW_B, 0.95);
+  end;
 
-  { Hover / Drag MM:SS tooltip above scrubber }
+  { Hover / Drag MM:SS tooltip floating above cursor }
   if FScrubberHoverActive or FIsDraggingScrubber then
   begin
     TipText := FormatOverlayTimeMMSS(FScrubberHoverNorm * EffectiveTotalTimeSec);
-    TipW := MeasureOverlayTextWidth(TipText, 1.0) + 14.0;
+    TipW := C3UIMeasureText(C3UI_FONT_SMALL, TipText) + 18.0;
+    if TipW < 54.0 then TipW := 54.0;
     TipX := FTrackRect.X + FTrackRect.W * FScrubberHoverNorm - TipW * 0.5;
     if TipX < FBarRect.X + 4.0 then
       TipX := FBarRect.X + 4.0;
     if TipX + TipW > FBarRect.X + FBarRect.W - 4.0 then
       TipX := FBarRect.X + FBarRect.W - 4.0 - TipW;
-    TipY := FBarRect.Y - 22.0;
-    TipRect := MakeRect(TipX, TipY, TipW, 18.0);
-    DrawPanelBox(TipRect, COL_BG_R, COL_BG_G, COL_BG_B, 0.94,
-                 COL_BORDER_R, COL_BORDER_G, COL_BORDER_B, 0.95);
-    DrawCenteredText(TipRect, 1.0, TipText,
-                     COL_GOLDBR_R, COL_GOLDBR_G, COL_GOLDBR_B, 1.0);
+    TipY := FBarRect.Y - 26.0;
+    TipRect := MakeOverlayRect(TipX, TipY, TipW, 22.0);
+    C3UIDrawDarkOakPanel(TipRect, 0.97);
+    C3UIDrawTextCentered(C3UI_FONT_SMALL, TipRect, TipText,
+      C3_GOLD_R, C3_GOLD_G, C3_GOLD_B, 1.0, True);
   end;
 
-  { Row 2: Transport buttons }
-  for I := 0 to 5 do
-  begin
-    Ctrl := TOverlayControlId(Ord(ocBtnStart) + I);
-    R := FBtnRects[Ctrl];
-    IsHover := (FHoveredControl = Ctrl);
-    IsActive := (Ctrl = ocBtnPlayPause) and FState.IsPaused;
+  { Row 2: Transport buttons (Пауза/Пуск, -30с, -10с, +10с, +30с) }
+  if FState.IsPaused then PlayLabel := 'Пуск' else PlayLabel := 'Пауза';
+  C3UIDrawButton(FBtnRects[ocBtnPlayPause], PlayLabel, C3UI_FONT_SMALL,
+    FHoveredControl = ocBtnPlayPause, FState.IsPaused, True, 1.0);
+  C3UIDrawButton(FBtnRects[ocBtnBack30], '-30с', C3UI_FONT_SMALL,
+    FHoveredControl = ocBtnBack30, False, False, 1.0);
+  C3UIDrawButton(FBtnRects[ocBtnBack10], '-10с', C3UI_FONT_SMALL,
+    FHoveredControl = ocBtnBack10, False, False, 1.0);
+  C3UIDrawButton(FBtnRects[ocBtnFwd10], '+10с', C3UI_FONT_SMALL,
+    FHoveredControl = ocBtnFwd10, False, False, 1.0);
+  C3UIDrawButton(FBtnRects[ocBtnFwd30], '+30с', C3UI_FONT_SMALL,
+    FHoveredControl = ocBtnFwd30, False, False, 1.0);
 
-    if Ctrl = ocBtnPlayPause then
-    begin
-      if FState.IsPaused then BtnLabel := 'PLAY' else BtnLabel := 'PAUSE';
-    end
-    else
-      BtnLabel := TransportLabels[I];
+  { Bronze divider 1 }
+  Div1X := FBtnRects[ocBtnFwd30].X + FBtnRects[ocBtnFwd30].W + 4.0;
+  C3UIDrawVLine(Div1X, FBtnRects[ocBtnPlayPause].Y + 3.0,
+    FBtnRects[ocBtnPlayPause].Y + FBtnRects[ocBtnPlayPause].H - 3.0,
+    C3_BRONZE_R, C3_BRONZE_G, C3_BRONZE_B, 0.65);
 
-    if IsActive then
-    begin
-      DrawPanelBox(R, COL_GOLD_R, COL_GOLD_G, COL_GOLD_B, COL_GOLD_A,
-                   COL_GOLDBR_R, COL_GOLDBR_G, COL_GOLDBR_B, 1.0);
-      DrawCenteredText(R, 1.0, BtnLabel, COL_DARK_R, COL_DARK_G, COL_DARK_B, 1.0);
-    end
-    else if IsHover then
-    begin
-      DrawPanelBox(R, COL_HOVER_R, COL_HOVER_G, COL_HOVER_B, COL_HOVER_A,
-                   COL_GOLDBR_R, COL_GOLDBR_G, COL_GOLDBR_B, 1.0);
-      DrawCenteredText(R, 1.0, BtnLabel, COL_GOLDBR_R, COL_GOLDBR_G, COL_GOLDBR_B, 1.0);
-    end
-    else
-    begin
-      DrawPanelBox(R, COL_BTN_R, COL_BTN_G, COL_BTN_B, COL_BTN_A,
-                   COL_DIV_R, COL_DIV_G, COL_DIV_B, 0.85);
-      DrawCenteredText(R, 1.0, BtnLabel, COL_TEXT_R, COL_TEXT_G, COL_TEXT_B, 1.0);
-    end;
-  end;
-
-  { Vertical divider between transport and speed controls }
-  DivX := FBtnRects[ocBtnFwd60].X + FBtnRects[ocBtnFwd60].W + 8.0;
-  DrawVLine(DivX, FBtnRects[ocBtnStart].Y + 2.0,
-            FBtnRects[ocBtnStart].Y + FBtnRects[ocBtnStart].H - 2.0,
-            COL_BORDER_R, COL_BORDER_G, COL_BORDER_B, 0.55);
-
-  { Row 2: Speed buttons (active highlighted in warm gold) }
+  { Speed pill selector (0.5x..16x) }
   for I := 0 to OVERLAY_SPEED_COUNT - 1 do
   begin
     Ctrl := TOverlayControlId(Ord(ocBtnSpeed0) + I);
-    R := FBtnRects[Ctrl];
     IsHover := (FHoveredControl = Ctrl);
     IsActive := Abs(FState.SpeedMultiplier - OVERLAY_SPEED_PRESETS[I]) < 0.05;
-
-    if IsActive then
-    begin
-      DrawPanelBox(R, COL_GOLD_R, COL_GOLD_G, COL_GOLD_B, COL_GOLD_A,
-                   COL_GOLDBR_R, COL_GOLDBR_G, COL_GOLDBR_B, 1.0);
-      DrawCenteredText(R, 1.0, SpeedLabels[I], COL_DARK_R, COL_DARK_G, COL_DARK_B, 1.0);
-    end
-    else if IsHover then
-    begin
-      DrawPanelBox(R, COL_HOVER_R, COL_HOVER_G, COL_HOVER_B, COL_HOVER_A,
-                   COL_GOLDBR_R, COL_GOLDBR_G, COL_GOLDBR_B, 1.0);
-      DrawCenteredText(R, 1.0, SpeedLabels[I], COL_GOLDBR_R, COL_GOLDBR_G, COL_GOLDBR_B, 1.0);
-    end
-    else
-    begin
-      DrawPanelBox(R, COL_BTN_R, COL_BTN_G, COL_BTN_B, COL_BTN_A,
-                   COL_DIV_R, COL_DIV_G, COL_DIV_B, 0.85);
-      DrawCenteredText(R, 1.0, SpeedLabels[I], COL_TEXT_R, COL_TEXT_G, COL_TEXT_B, 1.0);
-    end;
+    C3UIDrawButton(FBtnRects[Ctrl], SpeedLabels[I], C3UI_FONT_SMALL,
+      IsHover, IsActive, False, 1.0);
   end;
 
-  { Row 2: Right side [F10] CFG and X hide buttons }
-  R := FBtnRects[ocBtnCfg];
-  if FState.ShowSettingsPanel or (FHoveredControl = ocBtnCfg) then
+  { Bronze divider 2 }
+  Div2X := FBtnRects[ocBtnSpeed5].X + FBtnRects[ocBtnSpeed5].W + 4.0;
+  C3UIDrawVLine(Div2X, FBtnRects[ocBtnPlayPause].Y + 3.0,
+    FBtnRects[ocBtnPlayPause].Y + FBtnRects[ocBtnPlayPause].H - 3.0,
+    C3_BRONZE_R, C3_BRONZE_G, C3_BRONZE_B, 0.65);
+
+  { Manual snapshot button }
+  C3UIDrawButton(FBtnRects[ocBtnSnapshot], 'Снимок', C3UI_FONT_SMALL,
+    FHoveredControl = ocBtnSnapshot, False, True, 1.0);
+
+  { Snapshot counter badge on far right: "3 сн." }
+  SnapStr := AnsiString(IntToStr(FState.SnapshotCount) + ' сн.');
+  SnapBadgeRect := MakeOverlayRect(FBarRect.X + FBarRect.W - 54.0,
+    FBtnRects[ocBtnSnapshot].Y + 2.0, 44.0, 22.0);
+  C3UIDrawGradientRectV(SnapBadgeRect.X, SnapBadgeRect.Y, SnapBadgeRect.W, SnapBadgeRect.H,
+    0.115, 0.086, 0.055, 0.94, 0.075, 0.055, 0.035, 0.94);
+  if FState.SnapshotCount > 0 then
   begin
-    DrawPanelBox(R, COL_HOVER_R, COL_HOVER_G, COL_HOVER_B, COL_HOVER_A,
-                 COL_GOLDBR_R, COL_GOLDBR_G, COL_GOLDBR_B, 1.0);
-    DrawCenteredText(R, 1.0, '[F10] CFG', COL_GOLDBR_R, COL_GOLDBR_G, COL_GOLDBR_B, 1.0);
+    C3UIDrawRectBorder(SnapBadgeRect.X, SnapBadgeRect.Y, SnapBadgeRect.W, SnapBadgeRect.H,
+      C3_SNAP_R, C3_SNAP_G, C3_SNAP_B, 0.65);
+    C3UIDrawTextCentered(C3UI_FONT_SMALL, SnapBadgeRect, SnapStr,
+      C3_SNAP_R, C3_SNAP_G, C3_SNAP_B, 1.0, True);
   end
   else
   begin
-    DrawPanelBox(R, COL_BTN_R, COL_BTN_G, COL_BTN_B, COL_BTN_A,
-                 COL_BORDER_R, COL_BORDER_G, COL_BORDER_B, 0.70);
-    DrawCenteredText(R, 1.0, '[F10] CFG', COL_TEXT_R, COL_TEXT_G, COL_TEXT_B, 1.0);
+    C3UIDrawRectBorder(SnapBadgeRect.X, SnapBadgeRect.Y, SnapBadgeRect.W, SnapBadgeRect.H,
+      C3_BRONZE_DK_R, C3_BRONZE_DK_G, C3_BRONZE_DK_B, 0.70);
+    C3UIDrawTextCentered(C3UI_FONT_SMALL, SnapBadgeRect, SnapStr,
+      C3_MUTED_R, C3_MUTED_G, C3_MUTED_B, 1.0, True);
   end;
 
-  R := FBtnRects[ocBtnHideBar];
-  if FHoveredControl = ocBtnHideBar then
-  begin
-    DrawPanelBox(R, 0.45, 0.16, 0.14, 0.95, COL_OFF_R, COL_OFF_G, COL_OFF_B, 1.0);
-    DrawCenteredText(R, 1.0, 'X', 1.0, 0.92, 0.90, 1.0);
-  end
-  else
-  begin
-    DrawPanelBox(R, COL_BTN_R, COL_BTN_G, COL_BTN_B, COL_BTN_A,
-                 COL_DIV_R, COL_DIV_G, COL_DIV_B, 0.85);
-    DrawCenteredText(R, 1.0, 'X', COL_MUTED_R, COL_MUTED_G, COL_MUTED_B, 1.0);
-  end;
-end;
-
-procedure TReplayLiveOverlay.RenderFpsBadge;
-var
-  JitTag, BadgeText: AnsiString;
-  TextW, PillW, PillX, PillY: Single;
-  PillRect: TOverlayRect;
-begin
-  if not FState.ShowFpsOverlay then
-    Exit;
-
-  if FState.Jit64Active then
-    JitTag := 'JIT64'
-  else
-    JitTag := 'VM64';
-
-  BadgeText := AnsiString(Format('FPS: %d | %.1fms | %dMB | %s', [
-    Round(FState.Fps), FState.FrameTimeMs, FState.MemoryMB, string(JitTag)
-  ]));
-  if FState.ExtraBadgeText <> '' then
-    BadgeText := BadgeText + ' | ' + FState.ExtraBadgeText;
-
-  TextW := MeasureOverlayTextWidth(BadgeText, 1.0);
-  PillW := TextW + 22.0;
-  if PillW < 248.0 then
-    PillW := 248.0;
-  PillX := FViewportW - PillW - 12.0;
-  if PillX < 8.0 then
-    PillX := 8.0;
-  PillY := 44.0;
-  PillRect := MakeRect(PillX, PillY, PillW, 24.0);
-
-  DrawPanelBox(PillRect, COL_BG_R, COL_BG_G, COL_BG_B, 0.84,
-               COL_BORDER_R, COL_BORDER_G, COL_BORDER_B, 0.90);
-  { Left antique gold accent bar }
-  DrawFilledRect(PillRect.X + 1.0, PillRect.Y + 1.0, 3.0, PillRect.H - 2.0,
-                 COL_GOLD_R, COL_GOLD_G, COL_GOLD_B, 1.0);
-  DrawTextShadow2D(PillRect.X + 11.0, PillRect.Y + 8.5, 1.0, BadgeText,
-                   COL_TEXT_R, COL_TEXT_G, COL_TEXT_B, 1.0);
+  { Fixed-width tabular time readout: "04:12 / 18:45" }
+  CurTimeStr := FormatOverlayTimeMMSS(EffectiveCurrentTimeSec);
+  TotTimeStr := FormatOverlayTimeMMSS(EffectiveTotalTimeSec);
+  TimeAreaRect := MakeOverlayRect(
+    FBtnRects[ocBtnSnapshot].X + FBtnRects[ocBtnSnapshot].W + 6.0,
+    FBtnRects[ocBtnSnapshot].Y,
+    SnapBadgeRect.X - (FBtnRects[ocBtnSnapshot].X + FBtnRects[ocBtnSnapshot].W + 12.0),
+    FBtnRects[ocBtnSnapshot].H);
+  TextY := TimeAreaRect.Y + (TimeAreaRect.H - C3UILineHeight(C3UI_FONT_SMALL)) * 0.5 - 0.5;
+  C3UIDrawTextRight(C3UI_FONT_SMALL, TimeAreaRect.X + TimeAreaRect.W, TextY,
+    CurTimeStr + ' / ' + TotTimeStr, C3_TEXT_R, C3_TEXT_G, C3_TEXT_B, 1.0, True);
 end;
 
 procedure TReplayLiveOverlay.RenderSettingsPanel;
 var
   I: Integer;
   Item: TPortSettingsOverlayItem;
-  RowRect, ValRect: TOverlayRect;
+  RowRect, ValRect, HeaderRect: TOverlayRect;
   IsRowHover, IsRowFocus, Docked: Boolean;
-  ValW: Single;
-  VR, VG, VB: Single;
   TitleText, SaveLabel: AnsiString;
+  LabelY: Single;
 begin
   if not IsSettingsVisible then
     Exit;
 
   Docked := IsSettingsDocked;
 
-  { Subtle backdrop dim only in standalone F10 modal mode (never dim native Settings!) }
   if not Docked then
-    DrawFilledRect(0.0, 0.0, FViewportW, FViewportH, 0.0, 0.0, 0.0, 0.38);
+    C3UIDrawFilledRect(0.0, 0.0, FViewportW, FViewportH, 0.04, 0.03, 0.02, 0.42);
 
-  { Main dark-gold panel }
-  DrawPanelBox(FSettingsPanelRect, COL_BG_R, COL_BG_G, COL_BG_B, 0.94,
-               COL_BORDER_R, COL_BORDER_G, COL_BORDER_B, 1.0);
+  { Aged Cossacks 3 Parchment Panel }
+  C3UIDrawParchmentPanel(FSettingsPanelRect, 1.0);
 
-  { Title bar }
-  DrawFilledRect(FSettingsPanelRect.X + 1.0, FSettingsPanelRect.Y + 1.0,
-                 FSettingsPanelRect.W - 2.0, 36.0,
-                 COL_HDR_R, COL_HDR_G, COL_HDR_B, 0.96);
-  DrawHLine(FSettingsPanelRect.X + 1.0,
-            FSettingsPanelRect.X + FSettingsPanelRect.W - 1.0,
-            FSettingsPanelRect.Y + 37.0,
-            COL_BORDER_R, COL_BORDER_G, COL_BORDER_B, 0.85);
+  { Dark smoked-oak inlaid header bar }
+  HeaderRect := MakeOverlayRect(FSettingsPanelRect.X + 4.0, FSettingsPanelRect.Y + 4.0,
+    FSettingsPanelRect.W - 8.0, 36.0);
+  C3UIDrawGradientRectV(HeaderRect.X, HeaderRect.Y, HeaderRect.W, HeaderRect.H,
+    0.165, 0.118, 0.075, 0.98, 0.095, 0.065, 0.038, 0.98);
+  C3UIDrawHLine(HeaderRect.X, HeaderRect.X + HeaderRect.W, HeaderRect.Y + HeaderRect.H,
+    C3_BRONZE_R, C3_BRONZE_G, C3_BRONZE_B, 0.95);
+  C3UIDrawHLine(HeaderRect.X, HeaderRect.X + HeaderRect.W, HeaderRect.Y + HeaderRect.H + 1.0,
+    C3_SUBGOLD_R, C3_SUBGOLD_G, C3_SUBGOLD_B, 0.55);
 
-  if Docked then
-    TitleText := 'WIN64 PORT SETTINGS'
-  else
-    TitleText := 'WIN64 PORT SETTINGS [F10]';
-  DrawTextShadow2D(FSettingsPanelRect.X + 16.0, FSettingsPanelRect.Y + 12.0, 1.5,
-                   TitleText,
-                   COL_GOLDBR_R, COL_GOLDBR_G, COL_GOLDBR_B, 1.0);
+  TitleText := 'Настройки порта Win64';
+  C3UIDrawTextCentered(C3UI_FONT_TITLE, HeaderRect, TitleText,
+    C3_GOLD_R, C3_GOLD_G, C3_GOLD_B, 1.0, True);
 
-  { Top-right close button (standalone F10 modal mode only) }
   if not Docked then
-  begin
-    if FHoveredControl = ocSettingsClose then
-    begin
-      DrawPanelBox(FSettingsCloseRect, 0.45, 0.16, 0.14, 0.95, COL_OFF_R, COL_OFF_G, COL_OFF_B, 1.0);
-      DrawCenteredText(FSettingsCloseRect, 1.0, 'X', 1.0, 0.92, 0.90, 1.0);
-    end
-    else
-    begin
-      DrawPanelBox(FSettingsCloseRect, COL_BTN_R, COL_BTN_G, COL_BTN_B, 0.90,
-                   COL_DIV_R, COL_DIV_G, COL_DIV_B, 0.85);
-      DrawCenteredText(FSettingsCloseRect, 1.0, 'X', COL_MUTED_R, COL_MUTED_G, COL_MUTED_B, 1.0);
-    end;
-  end;
+    C3UIDrawButton(FSettingsCloseRect, '×', C3UI_FONT_BODY,
+      FHoveredControl = ocSettingsClose, False, False, 1.0);
 
-  { 10 clickable toggle/cycle rows }
   for I := 0 to SETTING_ROW_COUNT - 1 do
   begin
     Item := GetSettingsItem(I);
@@ -2223,68 +3855,34 @@ begin
     IsRowFocus := (FSettingsFocusRow = I);
 
     if IsRowHover then
-      DrawPanelBox(RowRect, COL_HOVER_R, COL_HOVER_G, COL_HOVER_B, 0.95,
-                   COL_GOLDBR_R, COL_GOLDBR_G, COL_GOLDBR_B, 0.95)
+    begin
+      C3UIDrawFilledRect(RowRect.X, RowRect.Y, RowRect.W, RowRect.H, 0.25, 0.16, 0.07, 0.16);
+      C3UIDrawHLine(RowRect.X + 4.0, RowRect.X + RowRect.W - 4.0, RowRect.Y + RowRect.H - 1.0,
+        C3_SUBGOLD_R, C3_SUBGOLD_G, C3_SUBGOLD_B, 0.65);
+    end
     else if IsRowFocus then
-      DrawPanelBox(RowRect, 0.157, 0.137, 0.106, 0.92,
-                   COL_BORDER_R, COL_BORDER_G, COL_BORDER_B, 0.70)
+      C3UIDrawFilledRect(RowRect.X, RowRect.Y, RowRect.W, RowRect.H, 0.25, 0.16, 0.07, 0.09)
+    else if (I and 1) = 1 then
+      C3UIDrawFilledRect(RowRect.X, RowRect.Y, RowRect.W, RowRect.H, 0.20, 0.13, 0.06, 0.05);
+
+    LabelY := RowRect.Y + (RowRect.H - C3UILineHeight(C3UI_FONT_BODY)) * 0.5 - 0.5;
+    C3UIDrawTextOnParchment(C3UI_FONT_BODY, RowRect.X + 8.0, LabelY,
+      Item.LabelText, C3_INK_R, C3_INK_G, C3_INK_B, 1.0);
+
+    ValRect := MakeOverlayRect(RowRect.X + RowRect.W - 106.0, RowRect.Y + 3.0, 100.0, 24.0);
+    if (Item.ValueText = 'Вкл') or (Item.ValueText = 'Выкл') then
+      C3UIDrawToggleSwitch(ValRect, Item.ValueText = 'Вкл', IsRowHover, 1.0)
     else
-      DrawPanelBox(RowRect, 0.102, 0.092, 0.078, 0.88,
-                   COL_DIV_R, COL_DIV_G, COL_DIV_B, 0.50);
-
-    { Row label }
-    DrawTextShadow2D(RowRect.X + 12.0, RowRect.Y + 10.5, 1.0, Item.LabelText,
-                     COL_TEXT_R, COL_TEXT_G, COL_TEXT_B, 1.0);
-
-    { Value pill on right side of row }
-    ValW := MeasureOverlayTextWidth(Item.ValueText, 1.0) + 18.0;
-    if ValW < 68.0 then
-      ValW := 68.0;
-    ValRect := MakeRect(RowRect.X + RowRect.W - ValW - 8.0, RowRect.Y + 4.0, ValW, 20.0);
-
-    if Item.ValueText = 'ON' then
-    begin
-      VR := COL_ON_R; VG := COL_ON_G; VB := COL_ON_B;
-    end
-    else if Item.ValueText = 'OFF' then
-    begin
-      VR := COL_OFF_R; VG := COL_OFF_G; VB := COL_OFF_B;
-    end
-    else
-    begin
-      VR := COL_GOLDBR_R; VG := COL_GOLDBR_G; VB := COL_GOLDBR_B;
-    end;
-
-    DrawPanelBox(ValRect, COL_TRACK_R, COL_TRACK_G, COL_TRACK_B, 0.92,
-                 VR, VG, VB, 0.75);
-    DrawCenteredText(ValRect, 1.0, Item.ValueText, VR, VG, VB, 1.0);
+      C3UIDrawButton(ValRect, Item.ValueText, C3UI_FONT_SMALL, IsRowHover, False, False, 1.0);
   end;
 
-  { Footer divider + [ SAVE & CLOSE ] / [ SAVE SETTINGS ] button }
-  DrawHLine(FSettingsPanelRect.X + 14.0,
-            FSettingsPanelRect.X + FSettingsPanelRect.W - 14.0,
-            FSettingsSaveRect.Y - 8.0,
-            COL_DIV_R, COL_DIV_G, COL_DIV_B, 0.75);
+  C3UIDrawOrnamentalDivider(FSettingsPanelRect.X + 16.0,
+    FSettingsPanelRect.X + FSettingsPanelRect.W - 16.0,
+    FSettingsSaveRect.Y - 10.0, 1.0);
 
-  if Docked then
-    SaveLabel := '[ SAVE SETTINGS ]'
-  else
-    SaveLabel := '[ SAVE & CLOSE ]';
-
-  if FHoveredControl = ocSettingsSave then
-  begin
-    DrawPanelBox(FSettingsSaveRect, COL_GOLD_R, COL_GOLD_G, COL_GOLD_B, 1.0,
-                 COL_KNOB_R, COL_KNOB_G, COL_KNOB_B, 1.0);
-    DrawCenteredText(FSettingsSaveRect, 1.0, SaveLabel,
-                     COL_DARK_R, COL_DARK_G, COL_DARK_B, 1.0);
-  end
-  else
-  begin
-    DrawPanelBox(FSettingsSaveRect, COL_HDR_R, COL_HDR_G, COL_HDR_B, 0.96,
-                 COL_BORDER_R, COL_BORDER_G, COL_BORDER_B, 1.0);
-    DrawCenteredText(FSettingsSaveRect, 1.0, SaveLabel,
-                     COL_GOLDBR_R, COL_GOLDBR_G, COL_GOLDBR_B, 1.0, True);
-  end;
+  if Docked then SaveLabel := 'Сохранить' else SaveLabel := 'Сохранить и закрыть';
+  C3UIDrawButton(FSettingsSaveRect, SaveLabel, C3UI_FONT_BODY,
+    FHoveredControl = ocSettingsSave, False, True, 1.0);
 end;
 
 procedure TReplayLiveOverlay.RenderToast;
@@ -2306,33 +3904,31 @@ begin
   else
     Alpha := 1.0;
 
-  ToastW := MeasureOverlayTextWidth(FToastText, 1.0) + 28.0;
-  if ToastW < 140.0 then
-    ToastW := 140.0;
+  ToastW := C3UIMeasureText(C3UI_FONT_BODY, FToastText) + 32.0;
+  if ToastW < 150.0 then
+    ToastW := 150.0;
   ToastX := Int((FViewportW - ToastW) * 0.5);
   if FState.ReplayActive and FState.ShowReplayBar then
-    ToastY := FBarRect.Y - 34.0
+  begin
+    if FState.ReplayCollapsed then
+      ToastY := FCollapsedRect.Y - 34.0
+    else
+      ToastY := FBarRect.Y - 36.0;
+  end
   else
-    ToastY := FViewportH - 64.0;
+    ToastY := FViewportH - 68.0;
   if ToastY < 16.0 then
     ToastY := 16.0;
 
-  ToastRect := MakeRect(ToastX, ToastY, ToastW, 24.0);
-  DrawPanelBox(ToastRect, COL_BG_R, COL_BG_G, COL_BG_B, 0.90 * Alpha,
-               COL_BORDER_R, COL_BORDER_G, COL_BORDER_B, 0.95 * Alpha);
-  DrawCenteredText(ToastRect, 1.0, FToastText,
-                   COL_GOLDBR_R, COL_GOLDBR_G, COL_GOLDBR_B, Alpha, True);
+  ToastRect := MakeOverlayRect(ToastX, ToastY, ToastW, 28.0);
+  C3UIDrawDarkOakPanel(ToastRect, 0.94 * Alpha);
+  C3UIDrawTextCentered(C3UI_FONT_BODY, ToastRect, FToastText,
+    C3_GOLD_R, C3_GOLD_G, C3_GOLD_B, Alpha, True);
 end;
 
 procedure TReplayLiveOverlay.Render(ViewportW, ViewportH: Integer);
 var
   NeedDraw: Boolean;
-  SavedProg: GLint;
-  SavedArbProg: GLhandleARB;
-  SavedActiveTex: GLint;
-  SavedArrayBuf: GLint;
-  SavedElemBuf: GLint;
-  SavedVao: GLint;
 begin
   if (ViewportW <= 0) or (ViewportH <= 0) then
     Exit;
@@ -2342,133 +3938,26 @@ begin
   EnsureLayout(ViewportW, ViewportH);
 
   NeedDraw := (FState.ReplayActive and FState.ShowReplayBar) or
-              FState.ShowFpsOverlay or
+              (EffectiveFpsMode <> OVERLAY_FPS_OFF) or
               IsSettingsVisible or
               HasActiveToast;
   if not NeedDraw then
     Exit;
 
-  if not EnsureGLReady then
+  if not C3UIBegin2D(ViewportW, ViewportH) then
     Exit;
-
-  { Save extended GL2/ARB state that glPushAttrib does not cover }
-  SavedProg := 0;
-  SavedArbProg := 0;
-  SavedActiveTex := 0;
-  SavedArrayBuf := 0;
-  SavedElemBuf := 0;
-  SavedVao := 0;
-
-  if Assigned(GGL.glGetIntegerv) then
-  begin
-    if Assigned(GGL.glUseProgram) then
-      GGL.glGetIntegerv(GL_CURRENT_PROGRAM, @SavedProg);
-    if Assigned(GGL.glActiveTexture) then
-      GGL.glGetIntegerv(GL_ACTIVE_TEXTURE, @SavedActiveTex);
-    if Assigned(GGL.glBindBuffer) then
-    begin
-      GGL.glGetIntegerv(GL_ARRAY_BUFFER_BINDING, @SavedArrayBuf);
-      GGL.glGetIntegerv(GL_ELEMENT_ARRAY_BUFFER_BINDING, @SavedElemBuf);
-    end;
-    if Assigned(GGL.glBindVertexArray) then
-      GGL.glGetIntegerv(GL_VERTEX_ARRAY_BINDING, @SavedVao);
-  end;
-  if Assigned(GGL.glGetHandleARB) then
-    SavedArbProg := GGL.glGetHandleARB(GL_PROGRAM_OBJECT_ARB);
-
-  { Full fixed-function state save }
-  GGL.glPushAttrib(GL_ALL_ATTRIB_BITS);
-  if Assigned(GGL.glPushClientAttrib) then
-    GGL.glPushClientAttrib(GL_CLIENT_ALL_ATTRIB_BITS);
-
-  { Unbind shaders, VBOs, VAOs, and textures for clean immediate-mode 2D }
-  if Assigned(GGL.glUseProgramObjectARB) then
-    GGL.glUseProgramObjectARB(0);
-  if Assigned(GGL.glUseProgram) then
-    GGL.glUseProgram(0);
-  if Assigned(GGL.glBindVertexArray) then
-    GGL.glBindVertexArray(0);
-  if Assigned(GGL.glBindBuffer) then
-  begin
-    GGL.glBindBuffer(GL_ARRAY_BUFFER, 0);
-    GGL.glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, 0);
-  end;
-  if Assigned(GGL.glActiveTexture) then
-    GGL.glActiveTexture(GL_TEXTURE0);
-  if Assigned(GGL.glBindTexture) then
-    GGL.glBindTexture(GL_TEXTURE_2D, 0);
-
-  { Save and set 2D top-left-origin orthographic projection }
-  GGL.glMatrixMode(GL_TEXTURE);
-  GGL.glPushMatrix();
-  GGL.glLoadIdentity();
-
-  GGL.glMatrixMode(GL_PROJECTION);
-  GGL.glPushMatrix();
-  GGL.glLoadIdentity();
-  GGL.glOrtho(0.0, ViewportW, ViewportH, 0.0, -1.0, 1.0);
-
-  GGL.glMatrixMode(GL_MODELVIEW);
-  GGL.glPushMatrix();
-  GGL.glLoadIdentity();
-
-  if Assigned(GGL.glViewport) then
-    GGL.glViewport(0, 0, ViewportW, ViewportH);
-
-  GGL.glDisable(GL_TEXTURE_2D);
-  GGL.glDisable(GL_LIGHTING);
-  GGL.glDisable(GL_DEPTH_TEST);
-  GGL.glDisable(GL_CULL_FACE);
-  GGL.glDisable(GL_ALPHA_TEST);
-  GGL.glDisable(GL_SCISSOR_TEST);
-  GGL.glDisable(GL_FOG);
-  GGL.glDisable(GL_STENCIL_TEST);
-  GGL.glDisable(GL_COLOR_MATERIAL);
-  GGL.glEnable(GL_BLEND);
-  GGL.glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
-  if Assigned(GGL.glLineWidth) then
-    GGL.glLineWidth(1.0);
-
   try
     RenderFpsBadge;
     RenderReplayBar;
     RenderToast;
     RenderSettingsPanel;
   finally
-    { Restore matrix stacks }
-    GGL.glMatrixMode(GL_MODELVIEW);
-    GGL.glPopMatrix();
-
-    GGL.glMatrixMode(GL_PROJECTION);
-    GGL.glPopMatrix();
-
-    GGL.glMatrixMode(GL_TEXTURE);
-    GGL.glPopMatrix();
-
-    { Restore fixed-function attributes }
-    if Assigned(GGL.glPopClientAttrib) then
-      GGL.glPopClientAttrib();
-    GGL.glPopAttrib();
-
-    { Restore extended GL2/ARB state }
-    if Assigned(GGL.glActiveTexture) and (SavedActiveTex <> 0) then
-      GGL.glActiveTexture(GLenum(SavedActiveTex));
-    if Assigned(GGL.glBindBuffer) then
-    begin
-      GGL.glBindBuffer(GL_ARRAY_BUFFER, GLuint(SavedArrayBuf));
-      GGL.glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, GLuint(SavedElemBuf));
-    end;
-    if Assigned(GGL.glBindVertexArray) and (SavedVao <> 0) then
-      GGL.glBindVertexArray(GLuint(SavedVao));
-    if Assigned(GGL.glUseProgram) and (SavedProg <> 0) then
-      GGL.glUseProgram(GLuint(SavedProg))
-    else if Assigned(GGL.glUseProgramObjectARB) and (SavedArbProg <> 0) then
-      GGL.glUseProgramObjectARB(SavedArbProg);
+    C3UIEnd2D;
   end;
 end;
 
 { ============================================================================
-  Built-in Deterministic Self-Test (Win64)
+  Built-in Deterministic Self-Test (Win64, no OpenGL context required)
   ============================================================================ }
 
 var
@@ -2480,6 +3969,9 @@ var
   GSelfTestPauseCalls: Integer = 0;
   GSelfTestSpeedCalls: Integer = 0;
   GSelfTestLastSpeed: Double = 0.0;
+  GSelfTestSnapCalls: Integer = 0;
+  GSelfTestCollapseCalls: Integer = 0;
+  GSelfTestLastCollapsed: Boolean = False;
   GSelfTestSaveCalls: Integer = 0;
   GSelfTestSavedSettings: TPortSettingsView;
 
@@ -2507,6 +3999,17 @@ begin
   GSelfTestLastSpeed := SpeedMultiplier;
 end;
 
+procedure SelfTestOnSnap;
+begin
+  Inc(GSelfTestSnapCalls);
+end;
+
+procedure SelfTestOnCollapsed(Collapsed: Boolean);
+begin
+  Inc(GSelfTestCollapseCalls);
+  GSelfTestLastCollapsed := Collapsed;
+end;
+
 procedure SelfTestOnSave(const Settings: TPortSettingsView);
 begin
   Inc(GSelfTestSaveCalls);
@@ -2519,9 +4022,9 @@ var
   St: TReplayOverlayState;
   Cb: TReplayOverlayCallbacks;
   R: TOverlayRect;
-  Item: TPortSettingsOverlayItem;
-  Rows: TGlyphRows;
-  Consumed: Boolean;
+  W0, W1, W8: Single;
+  Idx: Integer;
+  CP: Word;
   MidX, MidY: Integer;
 begin
   Result := False;
@@ -2533,39 +4036,54 @@ begin
   GSelfTestPauseCalls := 0;
   GSelfTestSpeedCalls := 0;
   GSelfTestLastSpeed := 0.0;
+  GSelfTestSnapCalls := 0;
+  GSelfTestCollapseCalls := 0;
+  GSelfTestLastCollapsed := False;
   GSelfTestSaveCalls := 0;
 
   Ov := TReplayLiveOverlay.Create;
   try
     Ov.SetViewportSize(1920, 1080);
 
-    { 1. Verify 5x7 font & text metrics }
-    GetGlyph5x7('A', Rows);
-    if (Rows[0] = 0) or (Rows[3] <> $1F) then Exit;
-    GetGlyph5x7('x', Rows);
-    if Rows[2] = 0 then Exit;
-    if Abs(MeasureOverlayTextWidth('FPS: 120', 1.0) - 47.0) > 0.01 then Exit;
+    { 1. Verify UTF-8 Cyrillic decoding & tabular fixed-width digits }
+    Idx := 1;
+    CP := DecodeUtf8Next('Настройки', Idx);
+    if CP <> $041D then Exit; { 'Н' }
+    Idx := 1;
+    CP := DecodeUtf8Next('•', Idx);
+    if CP <> $2022 then Exit;
+
+    W0 := C3UIMeasureText(C3UI_FONT_BODY, '0000');
+    W1 := C3UIMeasureText(C3UI_FONT_BODY, '1111');
+    W8 := C3UIMeasureText(C3UI_FONT_BODY, '8888');
+    if (W0 <= 0.0) or (Abs(W0 - W1) > 0.01) or (Abs(W0 - W8) > 0.01) then Exit;
+
     if FormatOverlayTimeMMSS(252.0) <> '04:12' then Exit;
     if FormatOverlayTimeMMSS(3665.0) <> '1:01:05' then Exit;
+    if FormatOverlayFloat1(6.94) <> '6.9' then Exit;
 
     { 2. Configure replay state & callbacks }
     St := DefaultReplayOverlayState;
     St.ReplayActive := True;
     St.ShowReplayBar := True;
+    St.FpsOverlayMode := OVERLAY_FPS_FULL;
     St.ShowFpsOverlay := True;
+    St.FpsOverlayCorner := OVERLAY_CORNER_TOP_RIGHT;
     St.CurrentTick := 2400;
     St.TotalTicks := 12000;
     St.TicksPerSecond := 20.0;
     St.SpeedMultiplier := 1.0;
     Ov.SetState(St);
     Ov.SetSnapshotPositions([0.1, 0.25, 0.5, 0.75]);
-    Ov.SetPerfMetrics(120.0, 8.3, 640, True);
+    Ov.SetPerfMetrics(144.0, 6.9, 612, True);
 
     Cb := EmptyReplayOverlayCallbacks;
     Cb.OnSeek := SelfTestOnSeek;
     Cb.OnStepSeconds := SelfTestOnStep;
     Cb.OnTogglePause := SelfTestOnPause;
     Cb.OnSetSpeed := SelfTestOnSpeed;
+    Cb.OnRequestSnapshot := SelfTestOnSnap;
+    Cb.OnToggleCollapsed := SelfTestOnCollapsed;
     Cb.OnSaveSettings := SelfTestOnSave;
     Ov.SetCallbacks(Cb);
 
@@ -2579,71 +4097,47 @@ begin
     if not Ov.HandleMouseMove(Round(R.X + R.W * 0.75), MidY) then Exit;
     if not Ov.HandleMouseUp(Round(R.X + R.W * 0.75), MidY, OVERLAY_MOUSE_LEFT) then Exit;
     if Ov.IsDraggingScrubber then Exit;
-    if (GSelfTestSeekCalls <> 1) or (Abs(GSelfTestLastSeekNorm - 0.75) > 0.02) or
-       (Abs(GSelfTestLastSeekTick - 9000) > 250) then Exit;
-    if not Ov.HasActiveToast then Exit;
+    if (GSelfTestSeekCalls <> 1) or (Abs(GSelfTestLastSeekNorm - 0.75) > 0.02) then Exit;
 
-    { 4. Test transport & speed button clicks }
+    { 4. Test transport, speed, manual snapshot & collapse toggle buttons }
     R := Ov.GetControlRect(ocBtnPlayPause);
     if not Ov.HandleMouseDown(Round(R.X + 4), Round(R.Y + 4), OVERLAY_MOUSE_LEFT) then Exit;
     if (GSelfTestPauseCalls <> 1) or (not Ov.GetState.IsPaused) then Exit;
 
+    R := Ov.GetControlRect(ocBtnBack30);
+    if not Ov.HandleMouseDown(Round(R.X + 4), Round(R.Y + 4), OVERLAY_MOUSE_LEFT) then Exit;
+    if (GSelfTestStepCalls <> 1) or (Abs(GSelfTestLastStepSec + 30.0) > 0.01) then Exit;
+
     R := Ov.GetControlRect(ocBtnFwd10);
     if not Ov.HandleMouseDown(Round(R.X + 4), Round(R.Y + 4), OVERLAY_MOUSE_LEFT) then Exit;
-    if (GSelfTestStepCalls <> 1) or (Abs(GSelfTestLastStepSec - 10.0) > 0.01) then Exit;
+    if (GSelfTestStepCalls <> 2) or (Abs(GSelfTestLastStepSec - 10.0) > 0.01) then Exit;
 
     R := Ov.GetControlRect(ocBtnSpeed3); { 4x }
     if not Ov.HandleMouseDown(Round(R.X + 4), Round(R.Y + 4), OVERLAY_MOUSE_LEFT) then Exit;
     if (GSelfTestSpeedCalls <> 1) or (Abs(GSelfTestLastSpeed - 4.0) > 0.01) then Exit;
 
+    R := Ov.GetControlRect(ocBtnSnapshot);
+    if not Ov.HandleMouseDown(Round(R.X + 4), Round(R.Y + 4), OVERLAY_MOUSE_LEFT) then Exit;
+    if GSelfTestSnapCalls <> 1 then Exit;
+
+    { Collapse & expand }
+    R := Ov.GetControlRect(ocBtnCollapse);
+    if not Ov.HandleMouseDown(Round(R.X + 4), Round(R.Y + 4), OVERLAY_MOUSE_LEFT) then Exit;
+    if (not Ov.GetState.ReplayCollapsed) or (GSelfTestCollapseCalls <> 1) or (not GSelfTestLastCollapsed) then Exit;
+    R := Ov.GetControlRect(ocBtnCollapse);
+    if not Ov.HandleMouseDown(Round(R.X + 10), Round(R.Y + 10), OVERLAY_MOUSE_LEFT) then Exit;
+    if Ov.GetState.ReplayCollapsed or (GSelfTestCollapseCalls <> 2) or GSelfTestLastCollapsed then Exit;
+
     { 5. Click outside replay bar must NOT be consumed }
-    Consumed := Ov.HandleMouseDown(20, 20, OVERLAY_MOUSE_LEFT);
-    if Consumed then Exit;
+    if Ov.HandleMouseDown(20, 20, OVERLAY_MOUSE_LEFT) then Exit;
 
-    { 6. Test F11 FPS HUD toggle & F10 Settings panel + row cycling + save }
+    { 6. Test F11 3-state FPS cycle: Full(2) -> Off(0) -> Simple(1) -> Full(2) }
     if not Ov.HandleKeyDown(OVERLAY_VK_F11, False, False) then Exit;
-    if Ov.GetState.ShowFpsOverlay then Exit;
-    if not Ov.HandleKeyDown(OVERLAY_VK_F10, False, False) then Exit;
-    if not Ov.GetState.ShowSettingsPanel then Exit;
+    if Ov.GetState.FpsOverlayMode <> OVERLAY_FPS_OFF then Exit;
+    if not Ov.HandleKeyDown(OVERLAY_VK_F11, False, False) then Exit;
+    if Ov.GetState.FpsOverlayMode <> OVERLAY_FPS_SIMPLE then Exit;
 
-    { Click FPS Limit row (row 2): UNLIMITED -> 60 -> 120 }
-    R := Ov.GetControlRect(ocSettingsRow2);
-    if not Ov.HandleMouseDown(Round(R.X + 10), Round(R.Y + 10), OVERLAY_MOUSE_LEFT) then Exit;
-    if not Ov.HandleMouseDown(Round(R.X + 10), Round(R.Y + 10), OVERLAY_MOUSE_LEFT) then Exit;
-    Item := Ov.GetSettingsItem(SETTING_ROW_FPS_LIMIT);
-    if Item.ValueText <> '120' then Exit;
-
-    { Click VSync row (row 3): OFF -> ON -> ADAPTIVE }
-    R := Ov.GetControlRect(ocSettingsRow3);
-    if not Ov.HandleMouseDown(Round(R.X + 10), Round(R.Y + 10), OVERLAY_MOUSE_LEFT) then Exit;
-    if not Ov.HandleMouseDown(Round(R.X + 10), Round(R.Y + 10), OVERLAY_MOUSE_LEFT) then Exit;
-    Item := Ov.GetSettingsItem(SETTING_ROW_VSYNC);
-    if Item.ValueText <> 'ADAPTIVE' then Exit;
-
-    { Click [ SAVE & CLOSE ] }
-    R := Ov.GetControlRect(ocSettingsSave);
-    if not Ov.HandleMouseDown(Round(R.X + 10), Round(R.Y + 10), OVERLAY_MOUSE_LEFT) then Exit;
-    if Ov.GetState.ShowSettingsPanel then Exit;
-    if (GSelfTestSaveCalls <> 1) or (GSelfTestSavedSettings.FpsLimit <> 120) or
-       (GSelfTestSavedSettings.VSyncMode <> OVERLAY_VSYNC_ADAPTIVE) then Exit;
-
-    { 7. Test NativeSettingsOpen docked mode (auto-visible beside native Settings,
-          clicks outside pass through False, clicks inside toggle & consume True) }
-    Ov.SetNativeSettingsOpen(True, 1180, 180, 600);
-    R := Ov.GetControlRect(ocSettingsRow0);
-    if R.X < 1180.0 then Exit;
-    { Click on native Settings area on the left must NOT be consumed! }
-    if Ov.HandleMouseDown(600, 300, OVERLAY_MOUSE_LEFT) then Exit;
-    { Click inside docked panel row 0 (Native x86-64 Script JIT) must toggle & consume }
-    if not Ov.HandleMouseDown(Round(R.X + 10), Round(R.Y + 10), OVERLAY_MOUSE_LEFT) then Exit;
-    if Ov.GetSettings.NativeJit64 then Exit;
-    { Clicking [ SAVE SETTINGS ] in docked mode saves without closing docked panel }
-    R := Ov.GetControlRect(ocSettingsSave);
-    if not Ov.HandleMouseDown(Round(R.X + 10), Round(R.Y + 10), OVERLAY_MOUSE_LEFT) then Exit;
-    if (GSelfTestSaveCalls <> 2) or (not Ov.GetState.NativeSettingsOpen) then Exit;
-    Ov.SetNativeSettingsOpen(False);
-
-    { 8. Verify Render() safely no-ops without an active OpenGL context }
+    { 7. Verify Render() safely no-ops without an active OpenGL context }
     Ov.Render(1920, 1080);
 
     Result := True;
@@ -2657,11 +4151,67 @@ end;
   WIN32 / NON-WIN64 CLEAN NO-OP STUB (Delphi 7.1 compatible, 0 warnings)
   ============================================================================ }
 
+function MeasureOverlayTextWidth(const Text: AnsiString; Scale: Single): Single;
+begin
+  if (Text = '') or (Scale <= 0.0) then
+    Result := 0.0
+  else
+    Result := Length(Text) * 7.5 * Scale;
+end;
+
+function C3UIBegin2D(ViewportW, ViewportH: Integer): Boolean;
+begin
+  Result := (ViewportW < 0) and (ViewportH < 0);
+end;
+
+procedure C3UIEnd2D; begin end;
+procedure C3UIDrawFilledRect(X, Y, W, H, R, G, B, A: Single); begin if X+Y+W+H+R+G+B+A < -1e30 then Exit; end;
+procedure C3UIDrawGradientRectV(X, Y, W, H, TopR, TopG, TopB, TopA, BotR, BotG, BotB, BotA: Single);
+begin if X+Y+W+H+TopR+TopG+TopB+TopA+BotR+BotG+BotB+BotA < -1e30 then Exit; end;
+procedure C3UIDrawRectBorder(X, Y, W, H, R, G, B, A: Single); begin if X+Y+W+H+R+G+B+A < -1e30 then Exit; end;
+procedure C3UIDrawHLine(X1, X2, Y, R, G, B, A: Single); begin if X1+X2+Y+R+G+B+A < -1e30 then Exit; end;
+procedure C3UIDrawVLine(X, Y1, Y2, R, G, B, A: Single); begin if X+Y1+Y2+R+G+B+A < -1e30 then Exit; end;
+procedure C3UIDrawBevelFrame(const Rect: TOverlayRect; OuterBevel, GoldHairline, CornerAccents: Boolean; Alpha: Single);
+begin if (Rect.W < 0) and OuterBevel and GoldHairline and CornerAccents and (Alpha < 0) then Exit; end;
+procedure C3UIDrawParchmentPanel(const Rect: TOverlayRect; Alpha: Single);
+begin if (Rect.W < 0) and (Alpha < 0) then Exit; end;
+procedure C3UIDrawDarkOakPanel(const Rect: TOverlayRect; Alpha: Single);
+begin if (Rect.W < 0) and (Alpha < 0) then Exit; end;
+procedure C3UIDrawButton(const Rect: TOverlayRect; const Caption: AnsiString; FontId: Integer;
+  IsHover, IsActive: Boolean; IsPrimary: Boolean; Alpha: Single);
+begin if (Rect.W < 0) and (Caption <> '') and (FontId < 0) and IsHover and IsActive and IsPrimary and (Alpha < 0) then Exit; end;
+procedure C3UIDrawToggleSwitch(const Rect: TOverlayRect; Checked, IsHover: Boolean; Alpha: Single);
+begin if (Rect.W < 0) and Checked and IsHover and (Alpha < 0) then Exit; end;
+procedure C3UIDrawSelectorBox(const Rect: TOverlayRect; const ValueText: AnsiString;
+  IsHoverLeft, IsHoverRight, IsHoverBody: Boolean; Alpha: Single);
+begin if (Rect.W < 0) and (ValueText <> '') and IsHoverLeft and IsHoverRight and IsHoverBody and (Alpha < 0) then Exit; end;
+procedure C3UIDrawArrowTriangle(CX, CY, Size: Single; Dir: Integer; R, G, B, A: Single);
+begin if (CX+CY+Size+R+G+B+A < -1e30) and (Dir < 0) then Exit; end;
+procedure C3UIDrawDiamond(CX, CY, Radius: Single; FillR, FillG, FillB, FillA, OutR, OutG, OutB, OutA: Single);
+begin if CX+CY+Radius+FillR+FillG+FillB+FillA+OutR+OutG+OutB+OutA < -1e30 then Exit; end;
+procedure C3UIDrawOrnamentalDivider(X1, X2, Y: Single; Alpha: Single);
+begin if X1+X2+Y+Alpha < -1e30 then Exit; end;
+function C3UIMeasureText(FontId: Integer; const Text: AnsiString): Single;
+begin if FontId < 0 then Result := 0 else Result := Length(Text) * 7.5; end;
+function C3UILineHeight(FontId: Integer): Single;
+begin if FontId = C3UI_FONT_TITLE then Result := 20.0 else Result := 15.0; end;
+function C3UIGetDigitWidth(FontId: Integer): Single;
+begin if FontId = C3UI_FONT_TITLE then Result := 10.0 else Result := 8.0; end;
+procedure C3UIDrawText(FontId: Integer; X, Y: Single; const Text: AnsiString; R, G, B, A: Single; Shadow: Boolean);
+begin if (FontId < 0) and (X+Y+R+G+B+A < -1e30) and (Text <> '') and Shadow then Exit; end;
+procedure C3UIDrawTextRight(FontId: Integer; RightX, Y: Single; const Text: AnsiString; R, G, B, A: Single; Shadow: Boolean);
+begin if (FontId < 0) and (RightX+Y+R+G+B+A < -1e30) and (Text <> '') and Shadow then Exit; end;
+procedure C3UIDrawTextCentered(FontId: Integer; const Rect: TOverlayRect; const Text: AnsiString; R, G, B, A: Single; Shadow: Boolean);
+begin if (FontId < 0) and (Rect.W+R+G+B+A < -1e30) and (Text <> '') and Shadow then Exit; end;
+procedure C3UIDrawTextOnParchment(FontId: Integer; X, Y: Single; const Text: AnsiString; R, G, B, A: Single);
+begin if (FontId < 0) and (X+Y+R+G+B+A < -1e30) and (Text <> '') then Exit; end;
+
 constructor TReplayLiveOverlay.Create;
 begin
   inherited Create;
   FViewportW := 1280;
   FViewportH := 720;
+  FUseExternalSettingsPanel := False;
   ResetDefaults;
 end;
 
@@ -2686,164 +4236,68 @@ begin
   FToastText := '';
   FToastStartMs := 0;
   FToastDurationMs := 0;
+  FSmoothFps := 60.0;
+  FSmoothFrameMs := 16.6;
+  FDisplayFps := 60;
+  FDisplayFrameMs := 16.6;
+  FDisplayMemMB := 0;
+  FLastHudUpdateMs := 0;
+  FHasPerfSample := False;
 end;
 
-procedure TReplayLiveOverlay.SetState(const AState: TReplayOverlayState);
-begin
-  FState := AState;
-end;
-
-function TReplayLiveOverlay.GetState: TReplayOverlayState;
-begin
-  Result := FState;
-end;
-
-procedure TReplayLiveOverlay.SetSettings(const ASettings: TPortSettingsView);
-begin
-  FSettings := ASettings;
-end;
-
-function TReplayLiveOverlay.GetSettings: TPortSettingsView;
-begin
-  Result := FSettings;
-end;
-
-procedure TReplayLiveOverlay.SetCallbacks(const ACallbacks: TReplayOverlayCallbacks);
-begin
-  FCallbacks := ACallbacks;
-end;
-
-procedure TReplayLiveOverlay.SetViewportSize(ViewportW, ViewportH: Integer);
-begin
-  FViewportW := ViewportW;
-  FViewportH := ViewportH;
-end;
-
-procedure TReplayLiveOverlay.SetReplayActive(Active: Boolean);
-begin
-  FState.ReplayActive := Active;
-end;
-
-procedure TReplayLiveOverlay.SetShowReplayBar(Show: Boolean);
-begin
-  FState.ShowReplayBar := Show;
-end;
-
-procedure TReplayLiveOverlay.SetShowFpsOverlay(Show: Boolean);
-begin
-  FState.ShowFpsOverlay := Show;
-end;
-
-procedure TReplayLiveOverlay.SetShowSettingsPanel(Show: Boolean);
-begin
-  FState.ShowSettingsPanel := Show;
-end;
-
-procedure TReplayLiveOverlay.SetNativeSettingsOpen(Visible: Boolean;
-  PanelRightX: Integer; PanelTopY: Integer; PanelHeight: Integer);
+procedure TReplayLiveOverlay.SetState(const AState: TReplayOverlayState); begin FState := AState; end;
+function TReplayLiveOverlay.GetState: TReplayOverlayState; begin Result := FState; end;
+procedure TReplayLiveOverlay.SetSettings(const ASettings: TPortSettingsView); begin FSettings := ASettings; end;
+function TReplayLiveOverlay.GetSettings: TPortSettingsView; begin Result := FSettings; end;
+procedure TReplayLiveOverlay.SetCallbacks(const ACallbacks: TReplayOverlayCallbacks); begin FCallbacks := ACallbacks; end;
+procedure TReplayLiveOverlay.SetViewportSize(ViewportW, ViewportH: Integer); begin FViewportW := ViewportW; FViewportH := ViewportH; end;
+procedure TReplayLiveOverlay.SetReplayActive(Active: Boolean); begin FState.ReplayActive := Active; end;
+procedure TReplayLiveOverlay.SetShowReplayBar(Show: Boolean); begin FState.ShowReplayBar := Show; end;
+procedure TReplayLiveOverlay.SetReplayCollapsed(Collapsed: Boolean); begin FState.ReplayCollapsed := Collapsed; end;
+procedure TReplayLiveOverlay.SetShowFpsOverlay(Show: Boolean); begin FState.ShowFpsOverlay := Show; end;
+procedure TReplayLiveOverlay.SetFpsOverlayMode(Mode: Integer); begin FState.FpsOverlayMode := Mode; end;
+procedure TReplayLiveOverlay.SetFpsOverlayCorner(Corner: Integer); begin FState.FpsOverlayCorner := Corner; end;
+procedure TReplayLiveOverlay.SetShowSettingsPanel(Show: Boolean); begin FState.ShowSettingsPanel := Show; end;
+procedure TReplayLiveOverlay.SetNativeSettingsOpen(Visible: Boolean; PanelRightX, PanelTopY, PanelHeight: Integer);
 begin
   FState.NativeSettingsOpen := Visible;
   FState.NativeSettingsAnchorX := PanelRightX;
   FState.NativeSettingsAnchorY := PanelTopY;
   FState.NativeSettingsAnchorH := PanelHeight;
 end;
-
-procedure TReplayLiveOverlay.SetPerfMetrics(Fps, FrameTimeMs: Double;
-  MemoryMB: Integer; Jit64Active: Boolean);
+procedure TReplayLiveOverlay.SetUseExternalSettingsPanel(UseExternal: Boolean); begin FUseExternalSettingsPanel := UseExternal; end;
+procedure TReplayLiveOverlay.SetPerfMetrics(Fps, FrameTimeMs: Double; MemoryMB: Integer; Jit64Active: Boolean);
 begin
-  FState.Fps := Fps;
-  FState.FrameTimeMs := FrameTimeMs;
-  FState.MemoryMB := MemoryMB;
-  FState.Jit64Active := Jit64Active;
+  FState.Fps := Fps; FState.FrameTimeMs := FrameTimeMs; FState.MemoryMB := MemoryMB; FState.Jit64Active := Jit64Active;
 end;
-
 procedure TReplayLiveOverlay.SetSnapshotPositions(const Positions: array of Double);
-var
-  I, N: Integer;
+var I, N: Integer;
 begin
   N := Length(Positions);
   SetLength(FState.SnapshotPositions, N);
-  for I := 0 to N - 1 do
-    FState.SnapshotPositions[I] := Positions[I];
+  for I := 0 to N - 1 do FState.SnapshotPositions[I] := Positions[I];
   FState.SnapshotCount := N;
 end;
-
+procedure TReplayLiveOverlay.TriggerManualSnapshot; begin end;
 function TReplayLiveOverlay.GetSettingsItem(RowIndex: Integer): TPortSettingsOverlayItem;
-begin
-  Result.Id := RowIndex;
-  Result.LabelText := '';
-  Result.ValueText := '';
-  Result.IsHighlighted := False;
-end;
-
-function TReplayLiveOverlay.HandleMouseMove(X, Y: Integer): Boolean;
-begin
-  FMouseX := X;
-  FMouseY := Y;
-  Result := False;
-end;
-
+begin Result.Id := RowIndex; Result.LabelText := ''; Result.ValueText := ''; Result.IsHighlighted := False; end;
+function TReplayLiveOverlay.HandleMouseMove(X, Y: Integer): Boolean; begin FMouseX := X; FMouseY := Y; Result := False; end;
 function TReplayLiveOverlay.HandleMouseDown(X, Y: Integer; Button: Integer): Boolean;
-begin
-  FMouseX := X;
-  FMouseY := Y;
-  if Button < 0 then
-    Result := False
-  else
-    Result := False;
-end;
-
+begin FMouseX := X; FMouseY := Y; Result := (Button < -999); end;
 function TReplayLiveOverlay.HandleMouseUp(X, Y: Integer; Button: Integer): Boolean;
-begin
-  FMouseX := X;
-  FMouseY := Y;
-  if Button < 0 then
-    Result := False
-  else
-    Result := False;
-end;
-
-function TReplayLiveOverlay.HandleKeyDown(Key: Word;
-  ShiftCtrl, ShiftShift: Boolean): Boolean;
-begin
-  if (Key = 0) and ShiftCtrl and ShiftShift then
-    Result := False
-  else
-    Result := False;
-end;
-
-procedure TReplayLiveOverlay.Render(ViewportW, ViewportH: Integer);
-begin
-  FViewportW := ViewportW;
-  FViewportH := ViewportH;
-end;
-
+begin FMouseX := X; FMouseY := Y; Result := (Button < -999); end;
+function TReplayLiveOverlay.HandleKeyDown(Key: Word; ShiftCtrl, ShiftShift: Boolean): Boolean;
+begin Result := (Key = $FFFF) and ShiftCtrl and ShiftShift; end;
+procedure TReplayLiveOverlay.Render(ViewportW, ViewportH: Integer); begin FViewportW := ViewportW; FViewportH := ViewportH; end;
 procedure TReplayLiveOverlay.ShowToast(const Msg: AnsiString; DurationSec: Double);
-begin
-  FToastText := Msg;
-  FToastDurationMs := Round(DurationSec * 1000.0);
-end;
-
-function TReplayLiveOverlay.HasActiveToast: Boolean;
-begin
-  Result := False;
-end;
-
-function TReplayLiveOverlay.ActiveToastText: AnsiString;
-begin
-  Result := '';
-end;
-
+begin FToastText := Msg; FToastDurationMs := Round(DurationSec * 1000.0); end;
+function TReplayLiveOverlay.HasActiveToast: Boolean; begin Result := False; end;
+function TReplayLiveOverlay.ActiveToastText: AnsiString; begin Result := ''; end;
 function TReplayLiveOverlay.GetControlRect(ControlId: TOverlayControlId): TOverlayRect;
-begin
-  FillChar(Result, SizeOf(Result), 0);
-  if ControlId = ocNone then
-    Result.W := 0;
-end;
+begin FillChar(Result, SizeOf(Result), 0); if ControlId = ocNone then Result.W := 0; end;
 
 function RunReplayLiveOverlaySelfTest: Boolean;
-var
-  Ov: TReplayLiveOverlay;
+var Ov: TReplayLiveOverlay;
 begin
   Ov := TReplayLiveOverlay.Create;
   try

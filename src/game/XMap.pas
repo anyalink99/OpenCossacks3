@@ -151,15 +151,17 @@ var
   SP: TXSpacePartition;
   Sector: TXSpaceSector;
   Obj: TObject;
-  I: Integer;
+  I, Cnt: Integer;
 begin
   SP := GetSpacePartition;
-  if SP = nil then Exit;
+  if (SP = nil) or (SP.GetCount = 0) then Exit;
   Sector := SP.GetSpaceSectorByPosition(X, Y);
   if Sector <> nil then
-    for I := 0 to Sector.Count - 1 do
+  begin
+    Cnt := Sector.Count;
+    for I := 0 to Cnt - 1 do
     begin
-      Obj := Sector.GetSpaceChild(I).FSceneObject;
+      Obj := TXSpaceChild(Sector.List^[I]).FSceneObject;
       if Obj is TXGameObject then
       begin
         if TXGameObject(Obj).GetAutoRayCast then
@@ -173,6 +175,7 @@ begin
       else if Obj is TXDecal then
         TXDecal(Obj).TransformationChanged;
     end;
+  end;
 end;
 { @end $7390F0 }
 
@@ -548,14 +551,24 @@ begin
     SaveInt32Stream(Stream, Version);
     FWorld.FTrackNodes.SaveToBinStream(Stream);
     FillStreamZeroBytes(Stream, 4);
-    GetTerrain.SaveAsBinary(Stream);
+    {$IFDEF FPC}{$IFNDEF LINUX}
+    if (FProjectOwner = nil) or (TXProject(FProjectOwner).FRecordManager = nil) or
+       (not TXProject(FProjectOwner).FRecordManager.FReplayFastDynamicSnapshot) then
+    {$ENDIF}{$ENDIF}
+      GetTerrain.SaveAsBinary(Stream);
     SaveStrStream(Stream, 'MergeCameraBegin');
     GetCameraList.SaveToStream(Stream);
     GetCameraList.FCamera.SaveToStream(Stream);
     SaveStrStream(Stream, 'MergeCameraEnd');
-    FSeasonSet.SaveAsBinary(Stream);
-    FDecalManager.SaveToBinStream(Stream);
-    WaterManager.SaveToBinStream(Stream);
+    {$IFDEF FPC}{$IFNDEF LINUX}
+    if (FProjectOwner = nil) or (TXProject(FProjectOwner).FRecordManager = nil) or
+       (not TXProject(FProjectOwner).FRecordManager.FReplayFastDynamicSnapshot) then
+    {$ENDIF}{$ENDIF}
+    begin
+      FSeasonSet.SaveAsBinary(Stream);
+      FDecalManager.SaveToBinStream(Stream);
+      WaterManager.SaveToBinStream(Stream);
+    end;
     SaveStrStream(Stream, 'MergeModulesBegin');
     Stream.Write(FInfoStructStore, SizeOf(FInfoStructStore));
     Stream.Write(FInfoStructReset, SizeOf(FInfoStructReset));

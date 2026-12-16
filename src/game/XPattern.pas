@@ -201,6 +201,15 @@ type
     function GetIndexByName(const Name: AnsiString): Integer; // @unbound
     procedure SaveToFile(const FileName: AnsiString); // @unbound
     procedure SaveToStream(Stream: TStream); // @unbound
+  private
+    FNameHashIdx: array of Integer;
+    FNameHashCap: Integer;
+    FNameHashDirty: Boolean;
+    FLastLookupName: AnsiString;
+    FLastLookupPattern: TXPattern;
+    FTerrainLoadRequested: Boolean;
+    procedure InvalidateNameIndex;
+    procedure RebuildNameIndex;
   end;
 
 implementation
@@ -757,6 +766,7 @@ end;
 { @routine $755B88 TXPattern_GetMaskValue }
 function TXPattern.GetMaskValue(X, Y: Integer): Boolean;
 begin
+  if not TerrainLoaded then LoadBin;
   if (X > -1) and (X <= High(FTileFlags)) and (Y > -1) and (Y <= High(FTileFlags[X])) then
     Result := FTileFlags[X, Y]
   else
@@ -826,22 +836,26 @@ end;
 procedure TXPattern.TerrainSmooth(X, Y, Radius, Strength: Single);
 var
   I, J, MinX, MaxX, MinY, MaxY: Integer;
-  UnusedHeight, Up, Down, Left, Right: Single;
+  RadiusSq, DySq, Up, Down, Left, Right: Single;
 begin
   MinY := OSWGeometry.Round(Y - Radius);
   MaxY := OSWGeometry.Round(Y + Radius);
   MinX := OSWGeometry.Round(X - Radius);
   MaxX := OSWGeometry.Round(X + Radius);
+  RadiusSq := Sqr(Radius);
   for J := MinY to MaxY do
+  begin
+    DySq := Sqr(J - Y);
     for I := MinX to MaxX do
-      if Sqr(J - Y) + Sqr(I - X) < Sqr(Radius) then
+      if DySq + Sqr(I - X) < RadiusSq then
       begin
         Up := GetHeightValue(J - 1, I);
         Down := GetHeightValue(J + 1, I);
         Left := GetHeightValue(J, I - 1);
         Right := GetHeightValue(J, I + 1);
-        SetHeightValue(J, I, (Up + Down + Left + Right) / 4);
+        SetHeightValue(J, I, (Up + Down + Left + Right) * 0.25);
       end;
+  end;
 end;
 { @end $755DB4 }
 
@@ -1026,7 +1040,7 @@ var
   UnreferencedOriginValue: Integer; // Unreferenced local in the Windows frame.
   SkipCell: Boolean;
   HeightValue: Single;
-  Surface: TXTileInf;
+  Surface, NeighborSurface: TXTileInf;
   Cliff: TXCliffInf;
   Priorities: TXCollisionInf;
   Mask: array of array of Boolean;
@@ -1323,162 +1337,94 @@ begin
         begin
           if (Row <> MinY) and not Mask[Row - MinY - 1][Col - MinX] then
           begin
-            TargetY := Floor((Row - 1 - (MinY + MaxY) / 2) * Round(Cos(Angle)) +
-              (Col - (MinX + MaxX) / 2) * Round(Sin(Angle)) + (MinY + MaxY) / 2);
-            TargetX := Floor((Col - (MinX + MaxX) / 2) * Round(Cos(Angle)) -
-              (Row - 1 - (MinY + MaxY) / 2) * Round(Sin(Angle)) + (MinX + MaxX) / 2);
+            TargetY := Floor((Row - 1 - MidY) * CosA + (Col - MidX) * SinA + MidY);
+            TargetX := Floor((Col - MidX) * CosA - (Row - 1 - MidY) * SinA + MidX);
             Surface := TurnTileInf(GetTileInfValue(TargetY, TargetX), -Angle);
-            TargetY := Floor((Row - (MinY + MaxY) / 2) * Round(Cos(Angle)) +
-              (Col - (MinX + MaxX) / 2) * Round(Sin(Angle)) + (MinY + MaxY) / 2);
-            TargetX := Floor((Col - (MinX + MaxX) / 2) * Round(Cos(Angle)) -
-              (Row - (MinY + MaxY) / 2) * Round(Sin(Angle)) + (MinX + MaxX) / 2);
-            Surface.Corners[0, 1] :=
-              TurnTileInf(GetTileInfValue(TargetY, TargetX), -Angle).Corners[0, 0];
-            Surface.Corners[1, 1] :=
-              TurnTileInf(GetTileInfValue(TargetY, TargetX), -Angle).Corners[1, 0];
-            TargetY := Floor((Row - 1 - (MinY + MaxY) / 2) * Round(Cos(Angle)) +
-              (Col - (MinX + MaxX) / 2) * Round(Sin(Angle)) + (MinY + MaxY) / 2);
-            TargetX := Floor((Col - (MinX + MaxX) / 2) * Round(Cos(Angle)) -
-              (Row - 1 - (MinY + MaxY) / 2) * Round(Sin(Angle)) + (MinX + MaxX) / 2);
+            NeighborSurface := TurnTileInf(GetTileInfValue(
+              Floor((Row - MidY) * CosA + (Col - MidX) * SinA + MidY),
+              Floor((Col - MidX) * CosA - (Row - MidY) * SinA + MidX)), -Angle);
+            Surface.Corners[0, 1] := NeighborSurface.Corners[0, 0];
+            Surface.Corners[1, 1] := NeighborSurface.Corners[1, 0];
             SetTileInfValue(TargetY, TargetX, TurnTileInf(Surface, Angle), False);
           end;
           if (Row <> MaxY) and not Mask[Row - MinY + 1][Col - MinX] then
           begin
-            TargetY := Floor((Row + 1 - (MinY + MaxY) / 2) * Round(Cos(Angle)) +
-              (Col - (MinX + MaxX) / 2) * Round(Sin(Angle)) + (MinY + MaxY) / 2);
-            TargetX := Floor((Col - (MinX + MaxX) / 2) * Round(Cos(Angle)) -
-              (Row + 1 - (MinY + MaxY) / 2) * Round(Sin(Angle)) + (MinX + MaxX) / 2);
+            TargetY := Floor((Row + 1 - MidY) * CosA + (Col - MidX) * SinA + MidY);
+            TargetX := Floor((Col - MidX) * CosA - (Row + 1 - MidY) * SinA + MidX);
             Surface := TurnTileInf(GetTileInfValue(TargetY, TargetX), -Angle);
-            TargetY := Floor((Row - (MinY + MaxY) / 2) * Round(Cos(Angle)) +
-              (Col - (MinX + MaxX) / 2) * Round(Sin(Angle)) + (MinY + MaxY) / 2);
-            TargetX := Floor((Col - (MinX + MaxX) / 2) * Round(Cos(Angle)) -
-              (Row - (MinY + MaxY) / 2) * Round(Sin(Angle)) + (MinX + MaxX) / 2);
-            Surface.Corners[0, 0] :=
-              TurnTileInf(GetTileInfValue(TargetY, TargetX), -Angle).Corners[0, 1];
-            Surface.Corners[1, 0] :=
-              TurnTileInf(GetTileInfValue(TargetY, TargetX), -Angle).Corners[1, 1];
-            TargetY := Floor((Row + 1 - (MinY + MaxY) / 2) * Round(Cos(Angle)) +
-              (Col - (MinX + MaxX) / 2) * Round(Sin(Angle)) + (MinY + MaxY) / 2);
-            TargetX := Floor((Col - (MinX + MaxX) / 2) * Round(Cos(Angle)) -
-              (Row + 1 - (MinY + MaxY) / 2) * Round(Sin(Angle)) + (MinX + MaxX) / 2);
+            NeighborSurface := TurnTileInf(GetTileInfValue(
+              Floor((Row - MidY) * CosA + (Col - MidX) * SinA + MidY),
+              Floor((Col - MidX) * CosA - (Row - MidY) * SinA + MidX)), -Angle);
+            Surface.Corners[0, 0] := NeighborSurface.Corners[0, 1];
+            Surface.Corners[1, 0] := NeighborSurface.Corners[1, 1];
             SetTileInfValue(TargetY, TargetX, TurnTileInf(Surface, Angle), False);
           end;
           if (Col <> MinX) and not Mask[Row - MinY][Col - MinX - 1] then
           begin
-            TargetY := Floor((Row - (MinY + MaxY) / 2) * Round(Cos(Angle)) +
-              (Col - 1 - (MinX + MaxX) / 2) * Round(Sin(Angle)) + (MinY + MaxY) / 2);
-            TargetX := Floor((Col - 1 - (MinX + MaxX) / 2) * Round(Cos(Angle)) -
-              (Row - (MinY + MaxY) / 2) * Round(Sin(Angle)) + (MinX + MaxX) / 2);
+            TargetY := Floor((Row - MidY) * CosA + (Col - 1 - MidX) * SinA + MidY);
+            TargetX := Floor((Col - 1 - MidX) * CosA - (Row - MidY) * SinA + MidX);
             Surface := TurnTileInf(GetTileInfValue(TargetY, TargetX), -Angle);
-            TargetY := Floor((Row - (MinY + MaxY) / 2) * Round(Cos(Angle)) +
-              (Col - (MinX + MaxX) / 2) * Round(Sin(Angle)) + (MinY + MaxY) / 2);
-            TargetX := Floor((Col - (MinX + MaxX) / 2) * Round(Cos(Angle)) -
-              (Row - (MinY + MaxY) / 2) * Round(Sin(Angle)) + (MinX + MaxX) / 2);
-            Surface.Corners[1, 0] :=
-              TurnTileInf(GetTileInfValue(TargetY, TargetX), -Angle).Corners[0, 0];
-            Surface.Corners[1, 1] :=
-              TurnTileInf(GetTileInfValue(TargetY, TargetX), -Angle).Corners[0, 1];
-            TargetY := Floor((Row - (MinY + MaxY) / 2) * Round(Cos(Angle)) +
-              (Col - 1 - (MinX + MaxX) / 2) * Round(Sin(Angle)) + (MinY + MaxY) / 2);
-            TargetX := Floor((Col - 1 - (MinX + MaxX) / 2) * Round(Cos(Angle)) -
-              (Row - (MinY + MaxY) / 2) * Round(Sin(Angle)) + (MinX + MaxX) / 2);
+            NeighborSurface := TurnTileInf(GetTileInfValue(
+              Floor((Row - MidY) * CosA + (Col - MidX) * SinA + MidY),
+              Floor((Col - MidX) * CosA - (Row - MidY) * SinA + MidX)), -Angle);
+            Surface.Corners[1, 0] := NeighborSurface.Corners[0, 0];
+            Surface.Corners[1, 1] := NeighborSurface.Corners[0, 1];
             SetTileInfValue(TargetY, TargetX, TurnTileInf(Surface, Angle), False);
           end;
           if (Col <> MaxX) and not Mask[Row - MinY][Col - MinX + 1] then
           begin
-            TargetY := Floor((Row - (MinY + MaxY) / 2) * Round(Cos(Angle)) +
-              (Col + 1 - (MinX + MaxX) / 2) * Round(Sin(Angle)) + (MinY + MaxY) / 2);
-            TargetX := Floor((Col + 1 - (MinX + MaxX) / 2) * Round(Cos(Angle)) -
-              (Row - (MinY + MaxY) / 2) * Round(Sin(Angle)) + (MinX + MaxX) / 2);
+            TargetY := Floor((Row - MidY) * CosA + (Col + 1 - MidX) * SinA + MidY);
+            TargetX := Floor((Col + 1 - MidX) * CosA - (Row - MidY) * SinA + MidX);
             Surface := TurnTileInf(GetTileInfValue(TargetY, TargetX), -Angle);
-            TargetY := Floor((Row - (MinY + MaxY) / 2) * Round(Cos(Angle)) +
-              (Col - (MinX + MaxX) / 2) * Round(Sin(Angle)) + (MinY + MaxY) / 2);
-            TargetX := Floor((Col - (MinX + MaxX) / 2) * Round(Cos(Angle)) -
-              (Row - (MinY + MaxY) / 2) * Round(Sin(Angle)) + (MinX + MaxX) / 2);
-            Surface.Corners[0, 0] :=
-              TurnTileInf(GetTileInfValue(TargetY, TargetX), -Angle).Corners[1, 0];
-            Surface.Corners[0, 1] :=
-              TurnTileInf(GetTileInfValue(TargetY, TargetX), -Angle).Corners[1, 1];
-            TargetY := Floor((Row - (MinY + MaxY) / 2) * Round(Cos(Angle)) +
-              (Col + 1 - (MinX + MaxX) / 2) * Round(Sin(Angle)) + (MinY + MaxY) / 2);
-            TargetX := Floor((Col + 1 - (MinX + MaxX) / 2) * Round(Cos(Angle)) -
-              (Row - (MinY + MaxY) / 2) * Round(Sin(Angle)) + (MinX + MaxX) / 2);
+            NeighborSurface := TurnTileInf(GetTileInfValue(
+              Floor((Row - MidY) * CosA + (Col - MidX) * SinA + MidY),
+              Floor((Col - MidX) * CosA - (Row - MidY) * SinA + MidX)), -Angle);
+            Surface.Corners[0, 0] := NeighborSurface.Corners[1, 0];
+            Surface.Corners[0, 1] := NeighborSurface.Corners[1, 1];
             SetTileInfValue(TargetY, TargetX, TurnTileInf(Surface, Angle), False);
           end;
           if (Row <> MinY) and (Col <> MinX) and not Mask[Row - MinY - 1][Col - MinX - 1] then
           begin
-            TargetY := Floor((Row - 1 - (MinY + MaxY) / 2) * Round(Cos(Angle)) +
-              (Col - 1 - (MinX + MaxX) / 2) * Round(Sin(Angle)) + (MinY + MaxY) / 2);
-            TargetX := Floor((Col - 1 - (MinX + MaxX) / 2) * Round(Cos(Angle)) -
-              (Row - 1 - (MinY + MaxY) / 2) * Round(Sin(Angle)) + (MinX + MaxX) / 2);
+            TargetY := Floor((Row - 1 - MidY) * CosA + (Col - 1 - MidX) * SinA + MidY);
+            TargetX := Floor((Col - 1 - MidX) * CosA - (Row - 1 - MidY) * SinA + MidX);
             Surface := TurnTileInf(GetTileInfValue(TargetY, TargetX), -Angle);
-            TargetY := Floor((Row - (MinY + MaxY) / 2) * Round(Cos(Angle)) +
-              (Col - (MinX + MaxX) / 2) * Round(Sin(Angle)) + (MinY + MaxY) / 2);
-            TargetX := Floor((Col - (MinX + MaxX) / 2) * Round(Cos(Angle)) -
-              (Row - (MinY + MaxY) / 2) * Round(Sin(Angle)) + (MinX + MaxX) / 2);
-            Surface.Corners[1, 1] :=
-              TurnTileInf(GetTileInfValue(TargetY, TargetX), -Angle).Corners[0, 0];
-            TargetY := Floor((Row - 1 - (MinY + MaxY) / 2) * Round(Cos(Angle)) +
-              (Col - 1 - (MinX + MaxX) / 2) * Round(Sin(Angle)) + (MinY + MaxY) / 2);
-            TargetX := Floor((Col - 1 - (MinX + MaxX) / 2) * Round(Cos(Angle)) -
-              (Row - 1 - (MinY + MaxY) / 2) * Round(Sin(Angle)) + (MinX + MaxX) / 2);
+            NeighborSurface := TurnTileInf(GetTileInfValue(
+              Floor((Row - MidY) * CosA + (Col - MidX) * SinA + MidY),
+              Floor((Col - MidX) * CosA - (Row - MidY) * SinA + MidX)), -Angle);
+            Surface.Corners[1, 1] := NeighborSurface.Corners[0, 0];
             SetTileInfValue(TargetY, TargetX, TurnTileInf(Surface, Angle), False);
           end;
           if (Row <> MinY) and (Col <> MaxX) and not Mask[Row - MinY - 1][Col - MinX + 1] then
           begin
-            TargetY := Floor((Row - 1 - (MinY + MaxY) / 2) * Round(Cos(Angle)) +
-              (Col + 1 - (MinX + MaxX) / 2) * Round(Sin(Angle)) + (MinY + MaxY) / 2);
-            TargetX := Floor((Col + 1 - (MinX + MaxX) / 2) * Round(Cos(Angle)) -
-              (Row - 1 - (MinY + MaxY) / 2) * Round(Sin(Angle)) + (MinX + MaxX) / 2);
+            TargetY := Floor((Row - 1 - MidY) * CosA + (Col + 1 - MidX) * SinA + MidY);
+            TargetX := Floor((Col + 1 - MidX) * CosA - (Row - 1 - MidY) * SinA + MidX);
             Surface := TurnTileInf(GetTileInfValue(TargetY, TargetX), -Angle);
-            TargetY := Floor((Row - (MinY + MaxY) / 2) * Round(Cos(Angle)) +
-              (Col - (MinX + MaxX) / 2) * Round(Sin(Angle)) + (MinY + MaxY) / 2);
-            TargetX := Floor((Col - (MinX + MaxX) / 2) * Round(Cos(Angle)) -
-              (Row - (MinY + MaxY) / 2) * Round(Sin(Angle)) + (MinX + MaxX) / 2);
-            Surface.Corners[0, 1] :=
-              TurnTileInf(GetTileInfValue(TargetY, TargetX), -Angle).Corners[1, 0];
-            TargetY := Floor((Row - 1 - (MinY + MaxY) / 2) * Round(Cos(Angle)) +
-              (Col + 1 - (MinX + MaxX) / 2) * Round(Sin(Angle)) + (MinY + MaxY) / 2);
-            TargetX := Floor((Col + 1 - (MinX + MaxX) / 2) * Round(Cos(Angle)) -
-              (Row - 1 - (MinY + MaxY) / 2) * Round(Sin(Angle)) + (MinX + MaxX) / 2);
+            NeighborSurface := TurnTileInf(GetTileInfValue(
+              Floor((Row - MidY) * CosA + (Col - MidX) * SinA + MidY),
+              Floor((Col - MidX) * CosA - (Row - MidY) * SinA + MidX)), -Angle);
+            Surface.Corners[0, 1] := NeighborSurface.Corners[1, 0];
             SetTileInfValue(TargetY, TargetX, TurnTileInf(Surface, Angle), False);
           end;
           if (Row <> MaxY) and (Col <> MinX) and not Mask[Row - MinY + 1][Col - MinX - 1] then
           begin
-            TargetY := Floor((Row + 1 - (MinY + MaxY) / 2) * Round(Cos(Angle)) +
-              (Col - 1 - (MinX + MaxX) / 2) * Round(Sin(Angle)) + (MinY + MaxY) / 2);
-            TargetX := Floor((Col - 1 - (MinX + MaxX) / 2) * Round(Cos(Angle)) -
-              (Row + 1 - (MinY + MaxY) / 2) * Round(Sin(Angle)) + (MinX + MaxX) / 2);
+            TargetY := Floor((Row + 1 - MidY) * CosA + (Col - 1 - MidX) * SinA + MidY);
+            TargetX := Floor((Col - 1 - MidX) * CosA - (Row + 1 - MidY) * SinA + MidX);
             Surface := TurnTileInf(GetTileInfValue(TargetY, TargetX), -Angle);
-            TargetY := Floor((Row - (MinY + MaxY) / 2) * Round(Cos(Angle)) +
-              (Col - (MinX + MaxX) / 2) * Round(Sin(Angle)) + (MinY + MaxY) / 2);
-            TargetX := Floor((Col - (MinX + MaxX) / 2) * Round(Cos(Angle)) -
-              (Row - (MinY + MaxY) / 2) * Round(Sin(Angle)) + (MinX + MaxX) / 2);
-            Surface.Corners[1, 0] :=
-              TurnTileInf(GetTileInfValue(TargetY, TargetX), -Angle).Corners[0, 1];
-            TargetY := Floor((Row + 1 - (MinY + MaxY) / 2) * Round(Cos(Angle)) +
-              (Col - 1 - (MinX + MaxX) / 2) * Round(Sin(Angle)) + (MinY + MaxY) / 2);
-            TargetX := Floor((Col - 1 - (MinX + MaxX) / 2) * Round(Cos(Angle)) -
-              (Row + 1 - (MinY + MaxY) / 2) * Round(Sin(Angle)) + (MinX + MaxX) / 2);
+            NeighborSurface := TurnTileInf(GetTileInfValue(
+              Floor((Row - MidY) * CosA + (Col - MidX) * SinA + MidY),
+              Floor((Col - MidX) * CosA - (Row - MidY) * SinA + MidX)), -Angle);
+            Surface.Corners[1, 0] := NeighborSurface.Corners[0, 1];
             SetTileInfValue(TargetY, TargetX, TurnTileInf(Surface, Angle), False);
           end;
           if (Row <> MaxX) and (Col <> MaxX) and not Mask[Row - MinY + 1][Col - MinX + 1] then
           begin
-            TargetY := Floor((Row + 1 - (MinY + MaxY) / 2) * Round(Cos(Angle)) +
-              (Col + 1 - (MinX + MaxX) / 2) * Round(Sin(Angle)) + (MinY + MaxY) / 2);
-            TargetX := Floor((Col + 1 - (MinX + MaxX) / 2) * Round(Cos(Angle)) -
-              (Row + 1 - (MinY + MaxY) / 2) * Round(Sin(Angle)) + (MinX + MaxX) / 2);
+            TargetY := Floor((Row + 1 - MidY) * CosA + (Col + 1 - MidX) * SinA + MidY);
+            TargetX := Floor((Col + 1 - MidX) * CosA - (Row + 1 - MidY) * SinA + MidX);
             Surface := TurnTileInf(GetTileInfValue(TargetY, TargetX), -Angle);
-            TargetY := Floor((Row - (MinY + MaxY) / 2) * Round(Cos(Angle)) +
-              (Col - (MinX + MaxX) / 2) * Round(Sin(Angle)) + (MinY + MaxY) / 2);
-            TargetX := Floor((Col - (MinX + MaxX) / 2) * Round(Cos(Angle)) -
-              (Row - (MinY + MaxY) / 2) * Round(Sin(Angle)) + (MinX + MaxX) / 2);
-            Surface.Corners[0, 0] :=
-              TurnTileInf(GetTileInfValue(TargetY, TargetX), -Angle).Corners[1, 1];
-            TargetY := Floor((Row + 1 - (MinY + MaxY) / 2) * Round(Cos(Angle)) +
-              (Col + 1 - (MinX + MaxX) / 2) * Round(Sin(Angle)) + (MinY + MaxY) / 2);
-            TargetX := Floor((Col + 1 - (MinX + MaxX) / 2) * Round(Cos(Angle)) -
-              (Row + 1 - (MinY + MaxY) / 2) * Round(Sin(Angle)) + (MinX + MaxX) / 2);
+            NeighborSurface := TurnTileInf(GetTileInfValue(
+              Floor((Row - MidY) * CosA + (Col - MidX) * SinA + MidY),
+              Floor((Col - MidX) * CosA - (Row - MidY) * SinA + MidX)), -Angle);
+            Surface.Corners[0, 0] := NeighborSurface.Corners[1, 1];
             SetTileInfValue(TargetY, TargetX, TurnTileInf(Surface, Angle), False);
           end;
         end;
@@ -1488,45 +1434,27 @@ begin
       Row := MinY;
       if not Mask[Row - MinY][Col - MinX] then
       begin
-        TargetY := Floor((Row - (MinY + MaxY) / 2) * Round(Cos(Angle)) +
-          (Col - (MinX + MaxX) / 2) * Round(Sin(Angle)) + (MinY + MaxY) / 2);
-        TargetX := Floor((Col - (MinX + MaxX) / 2) * Round(Cos(Angle)) -
-          (Row - (MinY + MaxY) / 2) * Round(Sin(Angle)) + (MinX + MaxX) / 2);
+        TargetY := Floor((Row - MidY) * CosA + (Col - MidX) * SinA + MidY);
+        TargetX := Floor((Col - MidX) * CosA - (Row - MidY) * SinA + MidX);
         Surface := TurnTileInf(GetTileInfValue(TargetY, TargetX), -Angle);
-        TargetY := Floor((Row - 1 - (MinY + MaxY) / 2) * Round(Cos(Angle)) +
-          (Col - (MinX + MaxX) / 2) * Round(Sin(Angle)) + (MinY + MaxY) / 2);
-        TargetX := Floor((Col - (MinX + MaxX) / 2) * Round(Cos(Angle)) -
-          (Row - 1 - (MinY + MaxY) / 2) * Round(Sin(Angle)) + (MinX + MaxX) / 2);
-        Surface.Corners[0, 0] :=
-              TurnTileInf(GetTileInfValue(TargetY, TargetX), -Angle).Corners[0, 1];
-        Surface.Corners[1, 0] :=
-              TurnTileInf(GetTileInfValue(TargetY, TargetX), -Angle).Corners[1, 1];
-        TargetY := Floor((Row - (MinY + MaxY) / 2) * Round(Cos(Angle)) +
-          (Col - (MinX + MaxX) / 2) * Round(Sin(Angle)) + (MinY + MaxY) / 2);
-        TargetX := Floor((Col - (MinX + MaxX) / 2) * Round(Cos(Angle)) -
-          (Row - (MinY + MaxY) / 2) * Round(Sin(Angle)) + (MinX + MaxX) / 2);
+        NeighborSurface := TurnTileInf(GetTileInfValue(
+          Floor((Row - 1 - MidY) * CosA + (Col - MidX) * SinA + MidY),
+          Floor((Col - MidX) * CosA - (Row - 1 - MidY) * SinA + MidX)), -Angle);
+        Surface.Corners[0, 0] := NeighborSurface.Corners[0, 1];
+        Surface.Corners[1, 0] := NeighborSurface.Corners[1, 1];
         SetTileInfValue(TargetY, TargetX, TurnTileInf(Surface, Angle), False);
       end;
       Row := MaxY - 1;
       if not Mask[Row - MinY][Col - MinX] then
       begin
-        TargetY := Floor((Row - (MinY + MaxY) / 2) * Round(Cos(Angle)) +
-          (Col - (MinX + MaxX) / 2) * Round(Sin(Angle)) + (MinY + MaxY) / 2);
-        TargetX := Floor((Col - (MinX + MaxX) / 2) * Round(Cos(Angle)) -
-          (Row - (MinY + MaxY) / 2) * Round(Sin(Angle)) + (MinX + MaxX) / 2);
+        TargetY := Floor((Row - MidY) * CosA + (Col - MidX) * SinA + MidY);
+        TargetX := Floor((Col - MidX) * CosA - (Row - MidY) * SinA + MidX);
         Surface := TurnTileInf(GetTileInfValue(TargetY, TargetX), -Angle);
-        TargetY := Floor((Row + 1 - (MinY + MaxY) / 2) * Round(Cos(Angle)) +
-          (Col - (MinX + MaxX) / 2) * Round(Sin(Angle)) + (MinY + MaxY) / 2);
-        TargetX := Floor((Col - (MinX + MaxX) / 2) * Round(Cos(Angle)) -
-          (Row + 1 - (MinY + MaxY) / 2) * Round(Sin(Angle)) + (MinX + MaxX) / 2);
-        Surface.Corners[0, 1] :=
-              TurnTileInf(GetTileInfValue(TargetY, TargetX), -Angle).Corners[0, 0];
-        Surface.Corners[1, 1] :=
-              TurnTileInf(GetTileInfValue(TargetY, TargetX), -Angle).Corners[1, 0];
-        TargetY := Floor((Row - (MinY + MaxY) / 2) * Round(Cos(Angle)) +
-          (Col - (MinX + MaxX) / 2) * Round(Sin(Angle)) + (MinY + MaxY) / 2);
-        TargetX := Floor((Col - (MinX + MaxX) / 2) * Round(Cos(Angle)) -
-          (Row - (MinY + MaxY) / 2) * Round(Sin(Angle)) + (MinX + MaxX) / 2);
+        NeighborSurface := TurnTileInf(GetTileInfValue(
+          Floor((Row + 1 - MidY) * CosA + (Col - MidX) * SinA + MidY),
+          Floor((Col - MidX) * CosA - (Row + 1 - MidY) * SinA + MidX)), -Angle);
+        Surface.Corners[0, 1] := NeighborSurface.Corners[0, 0];
+        Surface.Corners[1, 1] := NeighborSurface.Corners[1, 0];
         SetTileInfValue(TargetY, TargetX, TurnTileInf(Surface, Angle), False);
       end;
     end;
@@ -1536,45 +1464,27 @@ begin
       Col := MinX;
       if not Mask[Row - MinY][Col - MinX] then
       begin
-        TargetY := Floor((Row - (MinY + MaxY) / 2) * Round(Cos(Angle)) +
-          (Col - (MinX + MaxX) / 2) * Round(Sin(Angle)) + (MinY + MaxY) / 2);
-        TargetX := Floor((Col - (MinX + MaxX) / 2) * Round(Cos(Angle)) -
-          (Row - (MinY + MaxY) / 2) * Round(Sin(Angle)) + (MinX + MaxX) / 2);
+        TargetY := Floor((Row - MidY) * CosA + (Col - MidX) * SinA + MidY);
+        TargetX := Floor((Col - MidX) * CosA - (Row - MidY) * SinA + MidX);
         Surface := TurnTileInf(GetTileInfValue(TargetY, TargetX), -Angle);
-        TargetY := Floor((Row - (MinY + MaxY) / 2) * Round(Cos(Angle)) +
-          (Col - 1 - (MinX + MaxX) / 2) * Round(Sin(Angle)) + (MinY + MaxY) / 2);
-        TargetX := Floor((Col - 1 - (MinX + MaxX) / 2) * Round(Cos(Angle)) -
-          (Row - (MinY + MaxY) / 2) * Round(Sin(Angle)) + (MinX + MaxX) / 2);
-        Surface.Corners[0, 0] :=
-              TurnTileInf(GetTileInfValue(TargetY, TargetX), -Angle).Corners[1, 0];
-        Surface.Corners[0, 1] :=
-              TurnTileInf(GetTileInfValue(TargetY, TargetX), -Angle).Corners[1, 1];
-        TargetY := Floor((Row - (MinY + MaxY) / 2) * Round(Cos(Angle)) +
-          (Col - (MinX + MaxX) / 2) * Round(Sin(Angle)) + (MinY + MaxY) / 2);
-        TargetX := Floor((Col - (MinX + MaxX) / 2) * Round(Cos(Angle)) -
-          (Row - (MinY + MaxY) / 2) * Round(Sin(Angle)) + (MinX + MaxX) / 2);
+        NeighborSurface := TurnTileInf(GetTileInfValue(
+          Floor((Row - MidY) * CosA + (Col - 1 - MidX) * SinA + MidY),
+          Floor((Col - 1 - MidX) * CosA - (Row - MidY) * SinA + MidX)), -Angle);
+        Surface.Corners[0, 0] := NeighborSurface.Corners[1, 0];
+        Surface.Corners[0, 1] := NeighborSurface.Corners[1, 1];
         SetTileInfValue(TargetY, TargetX, TurnTileInf(Surface, Angle), False);
       end;
       Col := MaxX - 1;
       if not Mask[Row - MinY][Col - MinX] then
       begin
-        TargetY := Floor((Row - (MinY + MaxY) / 2) * Round(Cos(Angle)) +
-          (Col - (MinX + MaxX) / 2) * Round(Sin(Angle)) + (MinY + MaxY) / 2);
-        TargetX := Floor((Col - (MinX + MaxX) / 2) * Round(Cos(Angle)) -
-          (Row - (MinY + MaxY) / 2) * Round(Sin(Angle)) + (MinX + MaxX) / 2);
+        TargetY := Floor((Row - MidY) * CosA + (Col - MidX) * SinA + MidY);
+        TargetX := Floor((Col - MidX) * CosA - (Row - MidY) * SinA + MidX);
         Surface := TurnTileInf(GetTileInfValue(TargetY, TargetX), -Angle);
-        TargetY := Floor((Row - (MinY + MaxY) / 2) * Round(Cos(Angle)) +
-          (Col + 1 - (MinX + MaxX) / 2) * Round(Sin(Angle)) + (MinY + MaxY) / 2);
-        TargetX := Floor((Col + 1 - (MinX + MaxX) / 2) * Round(Cos(Angle)) -
-          (Row - (MinY + MaxY) / 2) * Round(Sin(Angle)) + (MinX + MaxX) / 2);
-        Surface.Corners[1, 0] :=
-              TurnTileInf(GetTileInfValue(TargetY, TargetX), -Angle).Corners[0, 0];
-        Surface.Corners[1, 1] :=
-              TurnTileInf(GetTileInfValue(TargetY, TargetX), -Angle).Corners[0, 1];
-        TargetY := Floor((Row - (MinY + MaxY) / 2) * Round(Cos(Angle)) +
-          (Col - (MinX + MaxX) / 2) * Round(Sin(Angle)) + (MinY + MaxY) / 2);
-        TargetX := Floor((Col - (MinX + MaxX) / 2) * Round(Cos(Angle)) -
-          (Row - (MinY + MaxY) / 2) * Round(Sin(Angle)) + (MinX + MaxX) / 2);
+        NeighborSurface := TurnTileInf(GetTileInfValue(
+          Floor((Row - MidY) * CosA + (Col + 1 - MidX) * SinA + MidY),
+          Floor((Col + 1 - MidX) * CosA - (Row - MidY) * SinA + MidX)), -Angle);
+        Surface.Corners[1, 0] := NeighborSurface.Corners[0, 0];
+        Surface.Corners[1, 1] := NeighborSurface.Corners[0, 1];
         SetTileInfValue(TargetY, TargetX, TurnTileInf(Surface, Angle), False);
       end;
     end;
@@ -1841,6 +1751,7 @@ begin
     FAutumn := Node.ReadAsBoolean('Autumn', True);
     FWinter := Node.ReadAsBoolean('Winter', True);
     FSpring := Node.ReadAsBoolean('Spring', True);
+    if FOwner <> nil then FOwner.InvalidateNameIndex;
     Result := True;
   end
   else Result := False;
@@ -2102,6 +2013,65 @@ begin
 end;
 { @end $75D024 }
 
+{$IFOPT Q+}{$DEFINE XPATTERN_HAD_Q}{$Q-}{$ENDIF}
+{$IFOPT R+}{$DEFINE XPATTERN_HAD_R}{$R-}{$ENDIF}
+function HashPatternNameCI(const S: AnsiString): Cardinal;
+var
+  I, L: Integer;
+  C: Byte;
+begin
+  Result := Cardinal($811C9DC5);
+  L := Length(S);
+  for I := 1 to L do
+  begin
+    C := Byte(S[I]);
+    if (C >= Ord('A')) and (C <= Ord('Z')) then
+      C := C or $20;
+    Result := (Result xor Cardinal(C)) * Cardinal(16777619);
+  end;
+end;
+{$IFDEF XPATTERN_HAD_R}{$R+}{$UNDEF XPATTERN_HAD_R}{$ENDIF}
+{$IFDEF XPATTERN_HAD_Q}{$Q+}{$UNDEF XPATTERN_HAD_Q}{$ENDIF}
+
+procedure TXPatternCollection.InvalidateNameIndex;
+begin
+  FNameHashDirty := True;
+  FLastLookupName := '';
+  FLastLookupPattern := nil;
+end;
+
+procedure TXPatternCollection.RebuildNameIndex;
+var
+  I, N, Cap, Mask, Slot: Integer;
+  Pat: TXPattern;
+begin
+  N := FPatterns.Count;
+  if N <= 0 then
+  begin
+    FNameHashIdx := nil;
+    FNameHashCap := 0;
+    FNameHashDirty := False;
+    Exit;
+  end;
+  Cap := 16;
+  while Cap < N * 2 do
+    Cap := Cap shl 1;
+  FNameHashCap := Cap;
+  SetLength(FNameHashIdx, Cap);
+  for I := 0 to Cap - 1 do
+    FNameHashIdx[I] := -1;
+  Mask := Cap - 1;
+  for I := 0 to N - 1 do
+  begin
+    Pat := TXPattern(FPatterns.List^[I]);
+    Slot := Integer(HashPatternNameCI(Pat.FName) and Cardinal(Mask));
+    while FNameHashIdx[Slot] >= 0 do
+      Slot := (Slot + 1) and Mask;
+    FNameHashIdx[Slot] := I;
+  end;
+  FNameHashDirty := False;
+end;
+
 { @routine $75D050 TXPatternCollection_Create }
 constructor TXPatternCollection.Create;
 begin
@@ -2109,6 +2079,11 @@ begin
   FPatterns := TPersistentObjectList.Create;
   FRootDir := cSPatternRootDir;
   FRootExt := cSPatternRootExt;
+  FNameHashCap := 0;
+  FNameHashDirty := True;
+  FLastLookupName := '';
+  FLastLookupPattern := nil;
+  FTerrainLoadRequested := False;
 end;
 { @end $75D050 }
 
@@ -2125,6 +2100,7 @@ function TXPatternCollection.Add(Item: TXPattern): Integer; // @identity AddItem
 begin
   Result := FPatterns.Add(Item);
   Item.FOwner := Self;
+  InvalidateNameIndex;
 end;
 
 { @routine $75D0E4 TXPatternCollection_Add }
@@ -2133,6 +2109,7 @@ begin
   Result := TXPattern.Create;
   FPatterns.Add(Result);
   Result.FOwner := Self;
+  InvalidateNameIndex;
 end;
 { @end $75D0E4 }
 
@@ -2146,29 +2123,71 @@ end;
 { @routine $75D11C TXPatternCollection_GetPatternByName }
 function TXPatternCollection.GetPatternByName(const Name: AnsiString): TXPattern;
 var
-  I: Integer;
+  Mask, Slot, Idx: Integer;
+  Pat: TXPattern;
 begin
   Result := nil;
-  for I := 0 to FPatterns.Count - 1 do
-    if SameText(Name, GetPattern(I).FName) then
+  if FPatterns.Count = 0 then Exit;
+  if (not FNameHashDirty) and (FLastLookupPattern <> nil) and
+     (Length(Name) = Length(FLastLookupName)) and SameText(Name, FLastLookupName) then
+  begin
+    Result := FLastLookupPattern;
+    if FTerrainLoadRequested and (not Result.TerrainLoaded) then
+      Result.LoadBin;
+    Exit;
+  end;
+  if FNameHashDirty then
+    RebuildNameIndex;
+  if FNameHashCap > 0 then
+  begin
+    Mask := FNameHashCap - 1;
+    Slot := Integer(HashPatternNameCI(Name) and Cardinal(Mask));
+    while True do
     begin
-      Result := GetPattern(I);
-      Break;
+      Idx := FNameHashIdx[Slot];
+      if Idx < 0 then Break;
+      Pat := TXPattern(FPatterns.List^[Idx]);
+      if SameText(Name, Pat.FName) then
+      begin
+        Result := Pat;
+        FLastLookupName := Name;
+        FLastLookupPattern := Pat;
+        if FTerrainLoadRequested and (not Pat.TerrainLoaded) then
+          Pat.LoadBin;
+        Exit;
+      end;
+      Slot := (Slot + 1) and Mask;
     end;
+  end;
 end;
 { @end $75D11C }
 
 function TXPatternCollection.GetIndexByName(const Name: AnsiString): Integer;
 var
-  I: Integer;
+  Mask, Slot, Idx: Integer;
+  Pat: TXPattern;
 begin
   Result := -1;
-  for I := 0 to FPatterns.Count - 1 do
-    if SameText(Name, GetPattern(I).FName) then
+  if FPatterns.Count = 0 then Exit;
+  if FNameHashDirty then
+    RebuildNameIndex;
+  if FNameHashCap > 0 then
+  begin
+    Mask := FNameHashCap - 1;
+    Slot := Integer(HashPatternNameCI(Name) and Cardinal(Mask));
+    while True do
     begin
-      Result := I;
-      Break;
+      Idx := FNameHashIdx[Slot];
+      if Idx < 0 then Break;
+      Pat := TXPattern(FPatterns.List^[Idx]);
+      if SameText(Name, Pat.FName) then
+      begin
+        Result := Idx;
+        Exit;
+      end;
+      Slot := (Slot + 1) and Mask;
     end;
+  end;
 end;
 
 { @routine $75D16C TXPatternCollection_Delete }
@@ -2178,6 +2197,7 @@ begin
   begin
     TXPattern(FPatterns[Index]).Free;
     FPatterns.Delete(Index);
+    InvalidateNameIndex;
   end;
 end;
 { @end $75D16C }
@@ -2188,6 +2208,8 @@ var
   I: Integer;
 begin
   for I := GetCount - 1 downto 0 do Delete(I);
+  FTerrainLoadRequested := False;
+  InvalidateNameIndex;
 end;
 { @end $75D1A0 }
 
@@ -2220,15 +2242,45 @@ end;
 procedure TXPatternCollection.LoadFromStream(Stream: TStream);
 var
   Parser: TOSWParserEx;
-  I: Integer;
+  I, J: Integer;
+  Section, Child: TOSWParserStruct;
+  Pattern: TXPattern;
 begin
   if Assigned(Stream) then
   begin
     Parser := TOSWParserEx.Create;
-    Parser.LoadFromStream(Stream);
-    for I := 0 to Parser.GetCount - 1 do
-      Add.LoadFromStruct(Parser.GetSection(I));
-    Parser.Free;
+    try
+      Parser.LoadFromStream(Stream);
+      for I := 0 to Parser.GetCount - 1 do
+      begin
+        Section := Parser.GetSection(I);
+        Pattern := Add;
+        Pattern.LoadFromStruct(Section);
+        { Pattern.lib (30 MB) is already parsed here: ingest Objects/Decals/Waters
+          in one pass (~4 MB RAM) so pattern.lib never needs re-parsing during mapgen. }
+        if Assigned(Section) then
+        begin
+          Child := Section.GetChild('Objects');
+          if Assigned(Child) then
+            for J := 0 to Child.GetCount - 1 do
+              Pattern.Add.LoadFromStruct(Child.GetChildByIndex(J));
+          Pattern.ObjectsLoaded := True;
+          Child := Section.GetChild('Decals');
+          if Assigned(Child) then
+            for J := 0 to Child.GetCount - 1 do
+              Pattern.AddDecal.LoadFromStruct(Child.GetChildByIndex(J));
+          Pattern.DecalsLoaded := True;
+          Child := Section.GetChild('Waters');
+          if Assigned(Child) then
+            for J := 0 to Child.GetCount - 1 do
+              Pattern.AddWater.LoadFromStruct(Child.GetChildByIndex(J));
+          Pattern.WatersLoaded := True;
+        end;
+      end;
+    finally
+      Parser.Free;
+    end;
+    InvalidateNameIndex;
   end;
 end;
 { @end $75D23C }
@@ -2420,14 +2472,19 @@ var
     end;
   end;
 begin
+  { Defer binary .pattern disk reads to on-demand LoadBin inside GetMaskValue /
+    Stand / GetPatternByName so only the ~30-60 patterns actually used in a match
+    are read from disk instead of all 680+ files. }
+  if Terrain then
+    FTerrainLoadRequested := True;
+  if not Contents then Exit;
   Stream := nil;
   Parser := nil;
   try
     for I := 0 to FPatterns.Count - 1 do
     begin
       Pattern := TXPattern(FPatterns.List^[I]);
-      if Terrain and not Pattern.TerrainLoaded then Pattern.LoadBin;
-      if Contents and (not Pattern.ObjectsLoaded or not Pattern.DecalsLoaded or not Pattern.WatersLoaded) then
+      if not Pattern.ObjectsLoaded or not Pattern.DecalsLoaded or not Pattern.WatersLoaded then
       begin
         if Parser = nil then LoadStreamToParser;
         Node := nil;
@@ -2485,18 +2542,30 @@ end;
 
 { @routine $75DBC4 TXPatternCollection_UnloadPatterns }
 procedure TXPatternCollection.UnloadPatterns(Terrain, Contents: Boolean);
+{$IFNDEF CPUX86_64}
 var
   I: Integer;
   Pattern: TXPattern;
+{$ENDIF}
 begin
-  for I := 0 to FPatterns.Count - 1 do
+  {$IFDEF CPUX86_64}
+  { Win64 has ample RAM: keep parsed pattern contents (~4 MB) and lazily-loaded
+    binary terrain masks (~3-40 MB) resident across matches so subsequent skirmish
+    generations pay zero disk/parse cost. }
+  {$ELSE}
+  { Win32: keep lightweight Objects/Decals/Waters (~4 MB) to avoid re-parsing the
+    30 MB pattern.lib (which spikes ~120 MB in TOSWParserEx), and only release
+    binary terrain grids when requested. }
+  if Terrain then
   begin
-    Pattern := TXPattern(FPatterns.List^[I]);
-    if Terrain and Pattern.TerrainLoaded then Pattern.UnloadBin;
-    if Contents and Pattern.ObjectsLoaded then Pattern.UnloadObj;
-    if Contents and Pattern.DecalsLoaded then Pattern.UnloadDecals;
-    if Contents and Pattern.WatersLoaded then Pattern.UnloadWaters;
+    FTerrainLoadRequested := False;
+    for I := 0 to FPatterns.Count - 1 do
+    begin
+      Pattern := TXPattern(FPatterns.List^[I]);
+      if Pattern.TerrainLoaded then Pattern.UnloadBin;
+    end;
   end;
+  {$ENDIF}
 end;
 { @end $75DBC4 }
 

@@ -183,12 +183,16 @@ end;
 procedure TOSWFullScreenViewer.DoBufferStructuralChange(Sender: TObject);
 var
   Mode: Word;
+  {$IFNDEF LINUX}
+  CurFreq, TargetFreq: Integer;
+  {$ENDIF}
 begin
   if FActive and (FModeUpdateCount = 0) then
   begin
-    Mode := GetIndexFromResolution(FWidth, FHeight, BitDepth[Ord(FColorDepth)], 0);
+    Mode := GetIndexFromResolution(FWidth, FHeight, BitDepth[Ord(FColorDepth)], FFrequency);
     if Mode = 0 then
       raise Exception.Create('Unsupported video mode');
+    {$IFDEF LINUX}
     if (Screen.Width <> FWidth) or (Screen.Height <> FHeight) or
       (GetCurrentColorDepth <> BitDepth[Ord(FColorDepth)]) then
     begin
@@ -198,6 +202,25 @@ begin
         FWindow.SetBounds(0, 0, FWidth, FHeight);
       FBuffer.Resize(FWidth, FHeight);
     end;
+    {$ELSE}
+    TargetFreq := FFrequency;
+    if TargetFreq <= 0 then
+      TargetFreq := vVideoModes[Mode].MaxFrequency;
+    CurFreq := OSWGetCurrentRefreshRate;
+    if (Screen.Width <> FWidth) or (Screen.Height <> FHeight) or
+      (GetCurrentColorDepth <> BitDepth[Ord(FColorDepth)]) or
+      ((TargetFreq > 0) and (((CurFreq > 0) and (CurFreq <> TargetFreq)) or
+       ((CurFreq <= 0) and (FFrequency <> TargetFreq)))) then
+    begin
+      SetFullscreenMode(Mode, TargetFreq);
+      FDisplayModeChanged := True;
+      if FWindow <> nil then
+        FWindow.SetBounds(0, 0, FWidth, FHeight);
+      FBuffer.Resize(FWidth, FHeight);
+    end;
+    if TargetFreq > 0 then
+      FFrequency := TargetFreq;
+    {$ENDIF}
   end;
 end;
 { @end $57B014 }
@@ -286,7 +309,14 @@ end;
 
 { @routine $57B1C4 TOSWFullScreenViewer_SetScreenMode }
 procedure TOSWFullScreenViewer.SetScreenMode(Index: Integer);
+{$IFNDEF LINUX}
+var
+  TargetFreq, CurFreq: Integer;
+{$ENDIF}
 begin
+  ReadVideoModes;
+  if (Index < 0) or (Index >= vNumberVideoModes) then
+    Index := 0;
   FVideoModeIndex := Index;
   if FActive and (FWindow <> nil) then
   begin
@@ -294,22 +324,28 @@ begin
     {$IFDEF LINUX}
     if (Screen.Width <> vVideoModes[Index]^.hdisplay) or
       (Screen.Height <> vVideoModes[Index]^.vdisplay) or
-    {$ELSE}
-    if (Screen.Width <> vVideoModes[Index].Width) or
-      (Screen.Height <> vVideoModes[Index].Height) or
-    {$ENDIF}
       (GetCurrentColorDepth <> BitDepth[Ord(FColorDepth)]) then
     begin
       SetFullscreenMode(Index, FFrequency);
       FDisplayModeChanged := True;
     end;
-    {$IFDEF LINUX}
     SetWidth(vVideoModes[Index]^.hdisplay);
     SetHeight(vVideoModes[Index]^.vdisplay);
     {$ELSE}
+    TargetFreq := vVideoModes[Index].MaxFrequency;
+    CurFreq := OSWGetCurrentRefreshRate;
+    if (Screen.Width <> vVideoModes[Index].Width) or
+      (Screen.Height <> vVideoModes[Index].Height) or
+      (GetCurrentColorDepth <> BitDepth[Ord(FColorDepth)]) or
+      ((TargetFreq > 0) and (((CurFreq > 0) and (CurFreq <> TargetFreq)) or
+       ((CurFreq <= 0) and (FFrequency <> TargetFreq)))) then
+    begin
+      SetFullscreenMode(Index, TargetFreq);
+      FDisplayModeChanged := True;
+    end;
     SetWidth(vVideoModes[Index].Width);
     SetHeight(vVideoModes[Index].Height);
-    FFrequency := vVideoModes[Index].MaxFrequency;
+    FFrequency := TargetFreq;
     {$ENDIF}
     FWindow.SetBounds(0, 0, FWidth, FHeight);
     FWindow.Show;
@@ -325,17 +361,91 @@ end;
 function TOSWFullScreenViewer.GetScreenMode: Integer;
 var
   Mode: TDisplayVideoMode;
+  {$IFNDEF LINUX}
+  I, TargetFreq, TargetDepth: Integer;
+  BestIdx, BestFreq, BestFreqDiff, CurFreqDiff: Integer;
+  BestDepthMatch, DepthMatch: Boolean;
+  {$ENDIF}
 begin
+  ReadVideoModes;
+  {$IFDEF LINUX}
   for Result := 0 to vNumberVideoModes - 1 do
   begin
     Mode := vVideoModes[Result];
-    {$IFDEF LINUX}
     if (Mode^.hdisplay = FWidth) and (Mode^.vdisplay = FHeight) then Exit;
-    {$ELSE}
-    if (Mode.Width = FWidth) and (Mode.Height = FHeight) then Exit;
-    {$ENDIF}
   end;
   Result := vCurrentVideoMode;
+  {$ELSE}
+  TargetFreq := FFrequency;
+  if TargetFreq <= 0 then
+    TargetFreq := OSWGetCurrentRefreshRate;
+  TargetDepth := BitDepth[Ord(FColorDepth)];
+  BestIdx := -1;
+  BestDepthMatch := False;
+  BestFreq := -1;
+  BestFreqDiff := 99999;
+  for I := 1 to vNumberVideoModes - 1 do
+  begin
+    Mode := vVideoModes[I];
+    if (Mode.Width = FWidth) and (Mode.Height = FHeight) then
+    begin
+      DepthMatch := (Mode.ColorDepth = TargetDepth);
+      if DepthMatch and (TargetFreq > 0) and (Integer(Mode.MaxFrequency) = TargetFreq) then
+      begin
+        Result := I;
+        Exit;
+      end;
+      if BestIdx < 0 then
+      begin
+        BestIdx := I;
+        BestDepthMatch := DepthMatch;
+        BestFreq := Mode.MaxFrequency;
+        if TargetFreq > 0 then
+          BestFreqDiff := Abs(Integer(Mode.MaxFrequency) - TargetFreq)
+        else
+          BestFreqDiff := 0;
+      end
+      else if DepthMatch and not BestDepthMatch then
+      begin
+        BestIdx := I;
+        BestDepthMatch := True;
+        BestFreq := Mode.MaxFrequency;
+        if TargetFreq > 0 then
+          BestFreqDiff := Abs(Integer(Mode.MaxFrequency) - TargetFreq)
+        else
+          BestFreqDiff := 0;
+      end
+      else if DepthMatch = BestDepthMatch then
+      begin
+        if TargetFreq <= 0 then
+        begin
+          if Integer(Mode.MaxFrequency) > BestFreq then
+          begin
+            BestIdx := I;
+            BestFreq := Mode.MaxFrequency;
+          end;
+        end
+        else
+        begin
+          CurFreqDiff := Abs(Integer(Mode.MaxFrequency) - TargetFreq);
+          if (CurFreqDiff < BestFreqDiff) or
+             ((CurFreqDiff = BestFreqDiff) and (Integer(Mode.MaxFrequency) > BestFreq)) then
+          begin
+            BestIdx := I;
+            BestFreqDiff := CurFreqDiff;
+            BestFreq := Mode.MaxFrequency;
+          end;
+        end;
+      end;
+    end;
+  end;
+  if BestIdx >= 0 then
+    Result := BestIdx
+  else if (vNumberVideoModes > 0) and (vVideoModes[0].Width = FWidth) and (vVideoModes[0].Height = FHeight) then
+    Result := 0
+  else
+    Result := vCurrentVideoMode;
+  {$ENDIF}
 end;
 
 { @routine $57B2CC TOSWFullScreenViewer_RestoreDefaultScreenMode }
@@ -353,6 +463,9 @@ begin
   try
     SetWidth(Screen.Width);
     SetHeight(Screen.Height);
+    {$IFNDEF LINUX}
+    FFrequency := OSWGetCurrentRefreshRate;
+    {$ENDIF}
     case GetCurrentColorDepth of
       24: SetScreenDepth(sd24bits);
       16: SetScreenDepth(sd16bits);
@@ -382,6 +495,9 @@ end;
 procedure TOSWFullScreenViewer.Startup;
 var
   Mode: Word;
+  {$IFNDEF LINUX}
+  CurFreq, TargetFreq: Integer;
+  {$ENDIF}
 begin
   if (FWindow <> nil) and not FActive then
   begin
@@ -396,7 +512,7 @@ begin
       Width := FWidth;
       Height := FHeight;
       BindFormEvents;
-      Mode := GetIndexFromResolution(Width, Height, BitDepth[Ord(FColorDepth)], 0);
+      Mode := GetIndexFromResolution(Width, Height, BitDepth[Ord(FColorDepth)], FFrequency);
       if Mode = 0 then
         raise Exception.Create('Unsupported video mode');
       if FKeepOnTop then
@@ -410,12 +526,29 @@ begin
       SetWindowLong(Handle, GWL_STYLE, GetWindowLong(Handle, GWL_STYLE) and not WS_CAPTION);
       {$ENDIF}
       {$ENDIF}
+      {$IFDEF LINUX}
       if (Screen.Width <> Width) or (Screen.Height <> Height) or
         (GetCurrentColorDepth <> BitDepth[Ord(FColorDepth)]) then
       begin
         SetFullscreenMode(Mode, FFrequency);
         FDisplayModeChanged := True;
       end;
+      {$ELSE}
+      TargetFreq := FFrequency;
+      if TargetFreq <= 0 then
+        TargetFreq := vVideoModes[Mode].MaxFrequency;
+      CurFreq := OSWGetCurrentRefreshRate;
+      if (Screen.Width <> Width) or (Screen.Height <> Height) or
+        (GetCurrentColorDepth <> BitDepth[Ord(FColorDepth)]) or
+        ((TargetFreq > 0) and (((CurFreq > 0) and (CurFreq <> TargetFreq)) or
+         ((CurFreq <= 0) and (FFrequency <> TargetFreq)))) then
+      begin
+        SetFullscreenMode(Mode, TargetFreq);
+        FDisplayModeChanged := True;
+      end;
+      if TargetFreq > 0 then
+        FFrequency := TargetFreq;
+      {$ENDIF}
       Show;
     end;
     FBuffer.Resize(FWidth, FHeight);

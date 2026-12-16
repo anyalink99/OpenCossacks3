@@ -1,6 +1,11 @@
 unit XCollisionMask;
+{$IFDEF FPC}
+  {$IFNDEF LINUX}
+    {$DEFINE FAST_UNIT_RESPONSE_WIN64}
+  {$ENDIF}
+{$ENDIF}
 interface
-uses OSWPersistentClasses, XPathTypes, XPath, Classes, OSWGeometry;
+uses {$IFDEF FAST_UNIT_RESPONSE_WIN64}Windows, {$ENDIF}OSWPersistentClasses, XPathTypes, XPath, Classes, OSWGeometry;
 type
   TXCollisionTestState = (ctsNone, ctsEndWorld, ctsCollided); // @size $01
   TXCollisionTransformMaskOption = (tmoScale, tmoRotate, tmoIntervalRotate); // @size $01
@@ -130,6 +135,9 @@ type
     FCurrentIndex: Integer; // @offset $28
     FSkipCount: Integer; // @offset $2C
     FMaxWaveDepth: Integer; // @offset $30
+    {$IFDEF FAST_UNIT_RESPONSE_WIN64}
+    FCalcResult: Integer;
+    {$ENDIF}
   end;
 
   TPathDataThread = class(TThread) // @size $6C
@@ -148,6 +156,20 @@ type
     FSleepLength: Integer; // @offset $60
     FSleepStep: Integer; // @offset $64
     FClosing: Boolean; // @offset $68
+    {$IFDEF FAST_UNIT_RESPONSE_WIN64}
+    FQueueLock: Windows.TCriticalSection;
+    FCompletedQueue: TPersistentObjectList;
+    FCompletedCount: LongInt;
+    FWakeEvent: Windows.THandle;
+    FIdleEvent: Windows.THandle;
+    FPauseCount: Integer;
+    FActiveCancelled: Boolean;
+    function IndexOfLocked(Collision: TXCollisionInterface): Integer;
+    procedure PauseThread;
+    procedure ResumeThread;
+    function IsPaused: Boolean;
+    procedure FlushCompletedPaths;
+    {$ENDIF}
     constructor Create; virtual; // @unbound
     destructor Destroy; override; // @unbound
     procedure Execute; override; // @unbound
@@ -181,7 +203,7 @@ const
 
 implementation
 
-uses OSWVectorTypes, XGameObject, XMath, Types, XWorld, OSWApplicationFileIO, SysUtils;
+uses OSWVectorTypes, XGameObject, XMath, Types, XWorld, OSWApplicationFileIO, SysUtils{$IFDEF FAST_UNIT_RESPONSE_WIN64}, XPortSettings{$ENDIF};
 
 const
   HalfCellSize = 1 / 4;
@@ -2030,8 +2052,12 @@ end;
 { @routine $84DF64 TPathDataThread_SafeClean }
 procedure TPathDataThread.SafeClean;
 begin
+  {$IFDEF FAST_UNIT_RESPONSE_WIN64}
+  Clean;
+  {$ELSE}
   FQueue.Clean;
   if FActive <> nil then TXWorld(FActive.FCollision.World).FPathPending := False;
+  {$ENDIF}
 end;
 { @end $84DF64 }
 
@@ -2039,12 +2065,26 @@ procedure TPathDataThread.SafeFirstDelete;
 var
   Item: TPathData;
 begin
+  {$IFDEF FAST_UNIT_RESPONSE_WIN64}
+  Windows.EnterCriticalSection(FQueueLock);
+  try
+    if FQueue.Count > 0 then
+    begin
+      Item := TPathData(FQueue.List^[0]);
+      FQueue.Delete(0);
+      Item.Free;
+    end;
+  finally
+    Windows.LeaveCriticalSection(FQueueLock);
+  end;
+  {$ELSE}
   if FQueue.Count > 0 then
   begin
     Item := TPathData(FQueue.List^[0]);
     FQueue.Delete(0);
     Item.Free;
   end;
+  {$ENDIF}
 end;
 
 { @routine $84DF84 TPathDataThread_SafeRemove }
@@ -2054,6 +2094,9 @@ var
   I: Integer;
   Item: TPathData;
 begin
+  {$IFDEF FAST_UNIT_RESPONSE_WIN64}
+  Remove(FCancelCollision);
+  {$ELSE}
   Collision := FCancelCollision;
   if not Terminated and not Suspended then Suspend;
   for I := FQueue.Count - 1 downto 0 do
@@ -2066,6 +2109,7 @@ begin
     end;
   end;
   if not Terminated and Suspended then Resume;
+  {$ENDIF}
 end;
 { @end $84DF84 }
 
@@ -2074,6 +2118,9 @@ var
   Index: Integer;
   Item: TPathData;
 begin
+  {$IFDEF FAST_UNIT_RESPONSE_WIN64}
+  Delete(FRequestIndexToDelete);
+  {$ELSE}
   Index := FRequestIndexToDelete;
   if Index < FQueue.Count then
   begin
@@ -2083,20 +2130,46 @@ begin
     Item.Free;
     if not Terminated and Suspended then Resume;
   end;
+  {$ENDIF}
 end;
 
 procedure TPathDataThread.SafeAdd;
 begin
+  {$IFDEF FAST_UNIT_RESPONSE_WIN64}
+  Windows.EnterCriticalSection(FQueueLock);
+  try
+    FAddedRequestIndex := FQueue.Add(FRequestToAdd);
+  finally
+    Windows.LeaveCriticalSection(FQueueLock);
+  end;
+  if FWakeEvent <> 0 then
+    Windows.SetEvent(FWakeEvent);
+  {$ELSE}
   FAddedRequestIndex := FQueue.Add(FRequestToAdd);
+  {$ENDIF}
 end;
 
 procedure TPathDataThread.SafeSwapFirstWithLast;
 var
   Item: TObject;
 begin
+  {$IFDEF FAST_UNIT_RESPONSE_WIN64}
+  Windows.EnterCriticalSection(FQueueLock);
+  try
+    if (FAddedRequestIndex > 0) and (FAddedRequestIndex < FQueue.Count) then
+    begin
+      Item := FQueue.List^[FAddedRequestIndex];
+      FQueue.List^[FAddedRequestIndex] := FQueue.List^[0];
+      FQueue.List^[0] := Item;
+    end;
+  finally
+    Windows.LeaveCriticalSection(FQueueLock);
+  end;
+  {$ELSE}
   Item := FQueue.List^[FAddedRequestIndex];
   FQueue.List^[FAddedRequestIndex] := FQueue.List^[0];
   FQueue.List^[0] := Item;
+  {$ENDIF}
 end;
 
 procedure TPathDataThread.SafeBeginPath;
@@ -2115,7 +2188,264 @@ begin
   FActive := nil;
 end;
 
+{$IFDEF FAST_UNIT_RESPONSE_WIN64}
+function TPathDataThread.IndexOfLocked(Collision: TXCollisionInterface): Integer;
+var
+  I: Integer;
+begin
+  Result := -1;
+  for I := FQueue.Count - 1 downto 0 do
+    if Collision = TPathData(FQueue.List^[I]).FCollision then
+    begin
+      Result := I;
+      Break;
+    end;
+end;
+
+procedure TPathDataThread.PauseThread;
+begin
+  Windows.EnterCriticalSection(FQueueLock);
+  try
+    Inc(FPauseCount);
+  finally
+    Windows.LeaveCriticalSection(FQueueLock);
+  end;
+  if (not Terminated) and (FIdleEvent <> 0) then
+    Windows.WaitForSingleObject(FIdleEvent, Windows.INFINITE);
+end;
+
+procedure TPathDataThread.ResumeThread;
+var
+  ShouldWake: Boolean;
+begin
+  Windows.EnterCriticalSection(FQueueLock);
+  try
+    if FPauseCount > 0 then
+      Dec(FPauseCount);
+    ShouldWake := (FPauseCount = 0);
+  finally
+    Windows.LeaveCriticalSection(FQueueLock);
+  end;
+  if ShouldWake and (FWakeEvent <> 0) then
+    Windows.SetEvent(FWakeEvent);
+end;
+
+function TPathDataThread.IsPaused: Boolean;
+begin
+  Windows.EnterCriticalSection(FQueueLock);
+  try
+    Result := (FPauseCount > 0) or Suspended;
+  finally
+    Windows.LeaveCriticalSection(FQueueLock);
+  end;
+end;
+
+procedure TPathDataThread.FlushCompletedPaths;
+var
+  Req: TPathData;
+  Obj: TXGameObject;
+  WorldObj: TXWorld;
+  StateName: AnsiString;
+  RemainingBudget: Integer;
+begin
+  if System.InterlockedCompareExchange(FCompletedCount, 0, 0) = 0 then
+    Exit;
+  RemainingBudget := 0;
+  while True do
+  begin
+    Req := nil;
+    Windows.EnterCriticalSection(FQueueLock);
+    try
+      if (FCompletedQueue <> nil) and (FCompletedQueue.Count > 0) then
+      begin
+        if RemainingBudget = 0 then
+          RemainingBudget := FCompletedQueue.Count + 64;
+        Req := TPathData(FCompletedQueue.List^[0]);
+        FCompletedQueue.Delete(0);
+        FCompletedCount := FCompletedQueue.Count;
+      end
+      else
+        FCompletedCount := 0;
+    finally
+      Windows.LeaveCriticalSection(FQueueLock);
+    end;
+    if Req = nil then
+      Break;
+    try
+      if (not FClosing) and (Req.FCollision <> nil) then
+      begin
+        WorldObj := TXWorld(Req.FCollision.World);
+        if WorldObj <> nil then
+          WorldObj.FPathPending := False;
+        Obj := TXGameObject(Req.FCollision.FOwner);
+        if Obj <> nil then
+        begin
+          Obj.FTagPathDataThread := Req.FCalcResult;
+          StateName := Req.FOnThreadState;
+          if StateName <> '' then
+            Obj.DirectExecuteState(StateName);
+        end;
+      end;
+    finally
+      Req.Free;
+    end;
+    Dec(RemainingBudget);
+    if RemainingBudget <= 0 then
+      Break;
+  end;
+end;
+{$ENDIF}
+
 procedure TPathDataThread.Execute;
+{$IFDEF FAST_UNIT_RESPONSE_WIN64}
+var
+  Req: TPathData;
+  Obj: TXGameObject;
+  WorldObj: TXWorld;
+  CalcRes: Integer;
+  FastMode: Boolean;
+  IsPausedLocal: Boolean;
+  QueueRemaining: Integer;
+  WasCancelled: Boolean;
+  S: PPortSettings;
+begin
+  while not Terminated do
+  begin
+    S := GetPortSettings;
+    FastMode := (S = nil) or S^.FastUnitResponse;
+
+    Req := nil;
+    IsPausedLocal := False;
+    QueueRemaining := 0;
+
+    Windows.EnterCriticalSection(FQueueLock);
+    try
+      if FClosing then
+      begin
+        if FQueue.Count > 0 then FQueue.Clean;
+        if FCompletedQueue.Count > 0 then FCompletedQueue.Clean;
+        FCompletedCount := 0;
+      end
+      else if FPauseCount > 0 then
+      begin
+        IsPausedLocal := True;
+      end
+      else if FQueue.Count > 0 then
+      begin
+        Req := TPathData(FQueue.List^[0]);
+        FQueue.Delete(0);
+        FActive := Req;
+        FActiveCancelled := False;
+        if FIdleEvent <> 0 then
+          Windows.ResetEvent(FIdleEvent);
+        QueueRemaining := FQueue.Count;
+      end;
+    finally
+      Windows.LeaveCriticalSection(FQueueLock);
+    end;
+
+    if Req <> nil then
+    begin
+      CalcRes := 0;
+      try
+        if (not FClosing) and (Req.FCollision <> nil) then
+        begin
+          WorldObj := TXWorld(Req.FCollision.World);
+          if WorldObj <> nil then
+            WorldObj.FPathPending := True;
+          Obj := TXGameObject(Req.FCollision.FOwner);
+          if Obj <> nil then
+            CalcRes := Obj.CalcPath(Req.FStart, Req.FFinish,
+              Req.FUseClear, Req.FCurrentIndex, Req.FSkipCount, Req.FMaxWaveDepth);
+        end;
+      except
+        CalcRes := 0;
+      end;
+
+      Windows.EnterCriticalSection(FQueueLock);
+      try
+        WasCancelled := FActiveCancelled or FClosing or Terminated;
+        FActive := nil;
+        FActiveCancelled := False;
+        QueueRemaining := FQueue.Count;
+        if WasCancelled then
+        begin
+          if (Req.FCollision <> nil) and (Req.FCollision.World <> nil) then
+            TXWorld(Req.FCollision.World).FPathPending := False;
+          Req.Free;
+          Req := nil;
+        end
+        else
+        begin
+          Req.FCalcResult := CalcRes;
+          FCompletedQueue.Add(Req);
+          FCompletedCount := FCompletedQueue.Count;
+          Req := nil;
+        end;
+        if FIdleEvent <> 0 then
+          Windows.SetEvent(FIdleEvent);
+      finally
+        Windows.LeaveCriticalSection(FQueueLock);
+      end;
+
+      if (not FastMode) and (FSleepLength > 0) and (FSleepStep > 0) and
+         (QueueRemaining mod FSleepStep = 0) then
+      begin
+        if FWakeEvent <> 0 then
+          Windows.WaitForSingleObject(FWakeEvent, Windows.DWORD(FSleepLength))
+        else
+          Sleep(FSleepLength);
+      end;
+    end
+    else
+    begin
+      if IsPausedLocal or FastMode then
+      begin
+        if FWakeEvent <> 0 then
+          Windows.WaitForSingleObject(FWakeEvent, 20)
+        else
+          Sleep(20);
+      end
+      else if FSleepLength >= 0 then
+      begin
+        if FWakeEvent <> 0 then
+          Windows.WaitForSingleObject(FWakeEvent, Windows.DWORD(FSleepLength))
+        else
+          Sleep(FSleepLength);
+      end
+      else if FWakeEvent <> 0 then
+        Windows.WaitForSingleObject(FWakeEvent, 20);
+    end;
+
+    if FastMode then
+    begin
+      if Priority <> FMaxPriority then
+        Priority := FMaxPriority;
+    end
+    else
+      DoPriority;
+  end;
+
+  Windows.EnterCriticalSection(FQueueLock);
+  try
+    if FActive <> nil then
+    begin
+      if (FActive.FCollision <> nil) and (FActive.FCollision.World <> nil) then
+        TXWorld(FActive.FCollision.World).FPathPending := False;
+      FActive.Free;
+      FActive := nil;
+    end;
+    FActiveCancelled := False;
+    FQueue.Clean;
+    FCompletedQueue.Clean;
+    FCompletedCount := 0;
+    if FIdleEvent <> 0 then
+      Windows.SetEvent(FIdleEvent);
+  finally
+    Windows.LeaveCriticalSection(FQueueLock);
+  end;
+end;
+{$ELSE}
 begin
   while not Terminated do
   begin
@@ -2138,14 +2468,32 @@ begin
   end;
   Synchronize(SafeClean);
 end;
+{$ENDIF}
 
 { @routine $84DFE8 TPathDataThread_DoPriority }
 procedure TPathDataThread.DoPriority;
-var Value: Integer;
+var
+  Value: Integer;
+  {$IFDEF FAST_UNIT_RESPONSE_WIN64}
+  QCount: Integer;
+  {$ENDIF}
 begin
   if FDynamicPriority then
   begin
+    {$IFDEF FAST_UNIT_RESPONSE_WIN64}
+    Windows.EnterCriticalSection(FQueueLock);
+    try
+      QCount := FQueue.Count;
+    finally
+      Windows.LeaveCriticalSection(FQueueLock);
+    end;
+    if FDeltaPriority > 0 then
+      Value := ClampValue(QCount div FDeltaPriority, Ord(FMinPriority), Ord(FMaxPriority))
+    else
+      Value := Ord(FMaxPriority);
+    {$ELSE}
     Value := ClampValue(FQueue.Count div FDeltaPriority, Ord(FMinPriority), Ord(FMaxPriority));
+    {$ENDIF}
     if Priority <> TThreadPriority(Value) then Priority := TThreadPriority(Value);
   end
   else if Priority <> FStaticPriority then Priority := FStaticPriority;
@@ -2160,6 +2508,16 @@ begin
   FAddedRequestIndex := -1;
   FQueue := TPersistentObjectList.Create;
   FQueue.ReleaseStorageOnClear := False;
+  {$IFDEF FAST_UNIT_RESPONSE_WIN64}
+  FCompletedQueue := TPersistentObjectList.Create;
+  FCompletedQueue.ReleaseStorageOnClear := False;
+  FCompletedCount := 0;
+  FPauseCount := 0;
+  FActiveCancelled := False;
+  Windows.InitializeCriticalSection(FQueueLock);
+  FWakeEvent := Windows.CreateEvent(nil, False, False, nil);
+  FIdleEvent := Windows.CreateEvent(nil, True, True, nil);
+  {$ENDIF}
   Priority := tpNormal;
   FreeOnTerminate := False;
   FDeltaPriority := 1;
@@ -2175,13 +2533,43 @@ end;
 
 destructor TPathDataThread.Destroy;
 begin
+  {$IFDEF FAST_UNIT_RESPONSE_WIN64}
+  PathDataThreadTerminate;
+  FCompletedQueue.Free;
+  FCompletedQueue := nil;
+  FQueue.Free;
+  FQueue := nil;
+  if FWakeEvent <> 0 then
+  begin
+    Windows.CloseHandle(FWakeEvent);
+    FWakeEvent := 0;
+  end;
+  if FIdleEvent <> 0 then
+  begin
+    Windows.CloseHandle(FIdleEvent);
+    FIdleEvent := 0;
+  end;
+  Windows.DeleteCriticalSection(FQueueLock);
+  inherited Destroy;
+  {$ELSE}
   SafeClean;
   FQueue.Free;
   inherited Destroy;
+  {$ENDIF}
 end;
 
 { @routine $84E044 TPathDataThread_IndexOf }
 function TPathDataThread.IndexOf(Collision: TXCollisionInterface): Integer;
+{$IFDEF FAST_UNIT_RESPONSE_WIN64}
+begin
+  Windows.EnterCriticalSection(FQueueLock);
+  try
+    Result := IndexOfLocked(Collision);
+  finally
+    Windows.LeaveCriticalSection(FQueueLock);
+  end;
+end;
+{$ELSE}
 var I: Integer;
 begin
   Result := -1;
@@ -2192,10 +2580,66 @@ begin
       Break;
     end;
 end;
+{$ENDIF}
 { @end $84E044 }
 
 { @routine $84E074 TPathDataThread_Remove }
 procedure TPathDataThread.Remove(Collision: TXCollisionInterface);
+{$IFDEF FAST_UNIT_RESPONSE_WIN64}
+var
+  I: Integer;
+  Item: TPathData;
+  NeedWait, ShouldWake: Boolean;
+begin
+  if Collision = nil then Exit;
+  NeedWait := False;
+  Windows.EnterCriticalSection(FQueueLock);
+  try
+    for I := FQueue.Count - 1 downto 0 do
+    begin
+      Item := TPathData(FQueue.List^[I]);
+      if Collision = Item.FCollision then
+      begin
+        FQueue.Delete(I);
+        Item.Free;
+      end;
+    end;
+    for I := FCompletedQueue.Count - 1 downto 0 do
+    begin
+      Item := TPathData(FCompletedQueue.List^[I]);
+      if Collision = Item.FCollision then
+      begin
+        FCompletedQueue.Delete(I);
+        Item.Free;
+      end;
+    end;
+    FCompletedCount := FCompletedQueue.Count;
+    if (FActive <> nil) and (FActive.FCollision = Collision) then
+    begin
+      FActiveCancelled := True;
+      Inc(FPauseCount);
+      NeedWait := True;
+    end;
+  finally
+    Windows.LeaveCriticalSection(FQueueLock);
+  end;
+  if NeedWait then
+  begin
+    if FIdleEvent <> 0 then
+      Windows.WaitForSingleObject(FIdleEvent, Windows.INFINITE);
+    Windows.EnterCriticalSection(FQueueLock);
+    try
+      if FPauseCount > 0 then
+        Dec(FPauseCount);
+      ShouldWake := (FPauseCount = 0) and (FQueue.Count > 0);
+    finally
+      Windows.LeaveCriticalSection(FQueueLock);
+    end;
+    if ShouldWake and (FWakeEvent <> 0) then
+      Windows.SetEvent(FWakeEvent);
+  end;
+end;
+{$ELSE}
 begin
   if (FQueue.Count > 0) and (TXGameObject(Collision.FOwner).FTagPathDataThread = 100) then
   begin
@@ -2203,18 +2647,46 @@ begin
     Synchronize(SafeRemove);
   end;
 end;
+{$ENDIF}
 { @end $84E074 }
 
 procedure TPathDataThread.Delete(Index: Integer);
+{$IFDEF FAST_UNIT_RESPONSE_WIN64}
+var
+  Item: TPathData;
+begin
+  Windows.EnterCriticalSection(FQueueLock);
+  try
+    if (Index >= 0) and (Index < FQueue.Count) then
+    begin
+      Item := TPathData(FQueue.List^[Index]);
+      FQueue.Delete(Index);
+      Item.Free;
+    end;
+  finally
+    Windows.LeaveCriticalSection(FQueueLock);
+  end;
+end;
+{$ELSE}
 begin
   FRequestIndexToDelete := Index;
   Synchronize(SafeDelete);
 end;
+{$ENDIF}
 
 { @routine $84E098 TPathDataThread_Count }
 function TPathDataThread.Count: Integer;
 begin
+  {$IFDEF FAST_UNIT_RESPONSE_WIN64}
+  Windows.EnterCriticalSection(FQueueLock);
+  try
+    Result := FQueue.Count + FCompletedQueue.Count + Ord(FActive <> nil);
+  finally
+    Windows.LeaveCriticalSection(FQueueLock);
+  end;
+  {$ELSE}
   Result := FQueue.Count;
+  {$ENDIF}
 end;
 { @end $84E098 }
 
@@ -2224,7 +2696,56 @@ procedure TPathDataThread.Calc(Collision: TXCollisionInterface; const Start, Fin
 var
   Index: Integer;
   Item: TPathData;
+  {$IFDEF FAST_UNIT_RESPONSE_WIN64}
+  I: Integer;
+  ShouldWake: Boolean;
+  {$ENDIF}
 begin
+  {$IFDEF FAST_UNIT_RESPONSE_WIN64}
+  if (Collision = nil) or (Collision.FOwner = nil) then Exit;
+  if Terminated then Exit;
+  ShouldWake := False;
+  Windows.EnterCriticalSection(FQueueLock);
+  try
+    if Terminated or FClosing then Exit;
+    for I := FCompletedQueue.Count - 1 downto 0 do
+    begin
+      Item := TPathData(FCompletedQueue.List^[I]);
+      if Item.FCollision = Collision then
+      begin
+        FCompletedQueue.Delete(I);
+        Item.Free;
+      end;
+    end;
+    FCompletedCount := FCompletedQueue.Count;
+    if (FActive <> nil) and (FActive.FCollision = Collision) then
+      FActiveCancelled := True;
+    Index := IndexOfLocked(Collision);
+    if Index = -1 then Item := TPathData.Create
+    else Item := TPathData(FQueue.List^[Index]);
+    Item.FCollision := Collision;
+    Item.FStart := Start;
+    Item.FFinish := Finish;
+    Item.FOnThreadState := OnThreadState;
+    Item.FUseClear := UseClear;
+    Item.FCurrentIndex := CurrentIndex;
+    Item.FSkipCount := SkipCount;
+    Item.FMaxWaveDepth := MaxWaveDepth;
+    Item.FCalcResult := 0;
+    if Index = -1 then Index := FQueue.Add(Item);
+    if CalculateAsap and (Index > 0) then
+    begin
+      FQueue.List^[Index] := FQueue.List^[0];
+      FQueue.List^[0] := Item;
+    end;
+    TXGameObject(Collision.FOwner).FTagPathDataThread := 100;
+    ShouldWake := (FPauseCount = 0);
+  finally
+    Windows.LeaveCriticalSection(FQueueLock);
+  end;
+  if ShouldWake and (FWakeEvent <> 0) then
+    Windows.SetEvent(FWakeEvent);
+  {$ELSE}
   if not Terminated and not FClosing then
   begin
     if TXGameObject(Collision.FOwner).FTagPathDataThread = 100 then Index := IndexOf(Collision)
@@ -2248,31 +2769,106 @@ begin
     TXGameObject(Collision.FOwner).FTagPathDataThread := 100;
     DoPriority;
   end;
+  {$ENDIF}
 end;
 { @end $84E0A0 }
 
 function TPathDataThread.GetDataListCount: Integer;
 begin
-  Result := FQueue.Count;
+  Result := Count;
 end;
 
 { @routine $84E1D0 TPathDataThread_PathDataThreadTerminate }
 procedure TPathDataThread.PathDataThreadTerminate;
 begin
+  {$IFDEF FAST_UNIT_RESPONSE_WIN64}
+  if not Terminated then
+  begin
+    Windows.EnterCriticalSection(FQueueLock);
+    try
+      FClosing := True;
+      FActiveCancelled := True;
+      FPauseCount := 0;
+    finally
+      Windows.LeaveCriticalSection(FQueueLock);
+    end;
+    Terminate;
+    if FWakeEvent <> 0 then
+      Windows.SetEvent(FWakeEvent);
+    if Suspended then Resume;
+    WaitFor;
+  end;
+  Windows.EnterCriticalSection(FQueueLock);
+  try
+    if FActive <> nil then
+    begin
+      if (FActive.FCollision <> nil) and (FActive.FCollision.World <> nil) then
+        TXWorld(FActive.FCollision.World).FPathPending := False;
+      FActive.Free;
+      FActive := nil;
+    end;
+    FActiveCancelled := False;
+    if FQueue <> nil then FQueue.Clean;
+    if FCompletedQueue <> nil then FCompletedQueue.Clean;
+    FCompletedCount := 0;
+  finally
+    Windows.LeaveCriticalSection(FQueueLock);
+  end;
+  {$ELSE}
   if not Terminated then
   begin
     Terminate;
     if Suspended then Resume;
     WaitFor;
   end;
+  {$ENDIF}
 end;
 { @end $84E1D0 }
 
 { @routine $84E1F8 TPathDataThread_Clean }
 procedure TPathDataThread.Clean;
+{$IFDEF FAST_UNIT_RESPONSE_WIN64}
+var
+  NeedWait, ShouldWake: Boolean;
+begin
+  NeedWait := False;
+  Windows.EnterCriticalSection(FQueueLock);
+  try
+    FQueue.Clean;
+    FCompletedQueue.Clean;
+    FCompletedCount := 0;
+    if FActive <> nil then
+    begin
+      if (FActive.FCollision <> nil) and (FActive.FCollision.World <> nil) then
+        TXWorld(FActive.FCollision.World).FPathPending := False;
+      FActiveCancelled := True;
+      Inc(FPauseCount);
+      NeedWait := True;
+    end;
+  finally
+    Windows.LeaveCriticalSection(FQueueLock);
+  end;
+  if NeedWait then
+  begin
+    if FIdleEvent <> 0 then
+      Windows.WaitForSingleObject(FIdleEvent, Windows.INFINITE);
+    Windows.EnterCriticalSection(FQueueLock);
+    try
+      if FPauseCount > 0 then
+        Dec(FPauseCount);
+      ShouldWake := (FPauseCount = 0) and (FQueue.Count > 0);
+    finally
+      Windows.LeaveCriticalSection(FQueueLock);
+    end;
+    if ShouldWake and (FWakeEvent <> 0) then
+      Windows.SetEvent(FWakeEvent);
+  end;
+end;
+{$ELSE}
 begin
   Synchronize(SafeClean);
 end;
+{$ENDIF}
 { @end $84E1F8 }
 
 procedure TPathDataThread.Setup(SleepLength: Integer; DynamicPriority: Boolean;
@@ -2282,6 +2878,10 @@ begin
   FDynamicPriority := DynamicPriority;
   FStaticPriority := StaticPriority;
   FClosing := Closing;
+  {$IFDEF FAST_UNIT_RESPONSE_WIN64}
+  if FClosing and (FWakeEvent <> 0) then
+    Windows.SetEvent(FWakeEvent);
+  {$ENDIF}
 end;
 
 initialization

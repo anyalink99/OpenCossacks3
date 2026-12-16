@@ -5,7 +5,7 @@ interface
 uses Classes, Types, {$IFDEF LINUX}XLib, XF86VMode{$ELSE}Windows{$ENDIF};
 
 const
-  MaxVideoModes = 1024;
+  MaxVideoModes = 2048;
 
 type
   TResolution = 0..MaxVideoModes;
@@ -28,12 +28,12 @@ type
     property WindowFitting: TWindowFitting read FWindowFitting write FWindowFitting default wfDefault;
   end;
 
-  TVideoMode = packed record // @size $0A
+  TVideoMode = packed record // @size $0B
     Width: Word; // @offset $00
     Height: Word; // @offset $02
     ColorDepth: Byte; // @offset $04
-    MaxFrequency: Byte; // @offset $05
-    Description: AnsiString; // @offset $06
+    MaxFrequency: Word; // @offset $05
+    Description: AnsiString; // @offset $07
   end;
 
   PVideoMode = ^TVideoMode;
@@ -83,6 +83,8 @@ procedure OSWShowCursor(Show: Boolean); // @addr $57A96C
 function OSWGetScreenWidth: Integer; // @addr $57A988
 
 function OSWGetScreenHeight: Integer; // @addr $57A998
+
+function OSWGetCurrentRefreshRate: Integer;
 
 implementation
 
@@ -279,62 +281,143 @@ begin
   end;
 end;
 
+function OSWGetCurrentRefreshRate: Integer;
+begin
+  Result := 0;
+end;
+
 {$ELSE}
+const
+  cEnumCurrentSettings = DWORD(-1);
+
+function OSWGetCurrentRefreshRate: Integer;
+var
+  DeviceMode: TDevMode;
+begin
+  Result := 0;
+  FillChar(DeviceMode, SizeOf(DeviceMode), 0);
+  DeviceMode.dmSize := SizeOf(DeviceMode);
+  if EnumDisplaySettings(nil, cEnumCurrentSettings, DeviceMode) then
+    Result := Integer(DeviceMode.dmDisplayFrequency);
+  if (Result <= 0) and (Length(vVideoModes) > 0) and (vVideoModes[0].MaxFrequency > 0) then
+    Result := vVideoModes[0].MaxFrequency;
+end;
+
 { @routine $57A4BC GetIndexFromResolution }
 function GetIndexFromResolution(RequestedWidth, RequestedHeight, BitDepth, Frequency: Integer): TResolution;
 var
   I, WidthDiff, HeightDiff, DepthDiff: Integer;
+  CurWDiff, CurHDiff, CurDDiff: Integer;
+  BestFreq, BestFreqDiff, CurFreqDiff: Integer;
 begin
   ReadVideoModes;
   Result := 0;
-  WidthDiff := 9999;
-  HeightDiff := 9999;
+  WidthDiff := 99999;
+  HeightDiff := 99999;
   DepthDiff := 99;
+  BestFreq := -1;
+  BestFreqDiff := 99999;
   for I := 1 to vNumberVideoModes - 1 do
     with vVideoModes[I] do
       if (Width >= RequestedWidth) and
-         (Width - RequestedWidth <= WidthDiff) and
          (Height >= RequestedHeight) and
-         (Height - RequestedHeight <= HeightDiff) and
-         (ColorDepth >= BitDepth) and (ColorDepth - BitDepth <= DepthDiff) then
+         (ColorDepth >= BitDepth) then
       begin
-        WidthDiff := Width - RequestedWidth;
-        HeightDiff := Height - RequestedHeight;
-        DepthDiff := ColorDepth - BitDepth;
-        Result := I;
-        if (Frequency <> 0) and (MaxFrequency = Frequency) and
-           (WidthDiff = 0) and (HeightDiff = 0) and (DepthDiff = 0) then
-          Break;
+        CurWDiff := Width - RequestedWidth;
+        CurHDiff := Height - RequestedHeight;
+        CurDDiff := ColorDepth - BitDepth;
+        if (CurWDiff <= WidthDiff) and (CurHDiff <= HeightDiff) and (CurDDiff <= DepthDiff) then
+        begin
+          if (CurWDiff <> WidthDiff) or (CurHDiff <> HeightDiff) or (CurDDiff <> DepthDiff) then
+          begin
+            WidthDiff := CurWDiff;
+            HeightDiff := CurHDiff;
+            DepthDiff := CurDDiff;
+            BestFreq := MaxFrequency;
+            if Frequency > 0 then
+              BestFreqDiff := Abs(Integer(MaxFrequency) - Frequency)
+            else
+              BestFreqDiff := 0;
+            Result := I;
+          end
+          else if Frequency <= 0 then
+          begin
+            if Integer(MaxFrequency) > BestFreq then
+            begin
+              BestFreq := MaxFrequency;
+              Result := I;
+            end;
+          end
+          else
+          begin
+            CurFreqDiff := Abs(Integer(MaxFrequency) - Frequency);
+            if (CurFreqDiff < BestFreqDiff) or
+               ((CurFreqDiff = BestFreqDiff) and (Integer(MaxFrequency) > BestFreq)) then
+            begin
+              BestFreqDiff := CurFreqDiff;
+              BestFreq := MaxFrequency;
+              Result := I;
+            end;
+          end;
+          if (Frequency > 0) and (Integer(MaxFrequency) = Frequency) and
+             (WidthDiff = 0) and (HeightDiff = 0) and (DepthDiff = 0) then
+            Break;
+        end;
       end;
 end;
 { @end $57A4BC }
 
-{ @routine $57A5A4 TryToAddToList }
-procedure TryToAddToList(DeviceMode: TDevMode);
+procedure TryToAddToListEx(const DeviceMode: TDevMode; DriverEnumerated: Boolean);
 var
   I: Integer;
   Mode: PVideoMode;
+  TestMode: TDevMode;
 begin
+  if vNumberVideoModes >= MaxVideoModes then Exit;
+  if (DeviceMode.dmPelsWidth = 0) or (DeviceMode.dmPelsHeight = 0) or
+     (DeviceMode.dmBitsPerPel = 0) then Exit;
+  if (DeviceMode.dmPelsWidth > High(Word)) or (DeviceMode.dmPelsHeight > High(Word)) or
+     (DeviceMode.dmDisplayFrequency > 1000) then Exit;
   for I := 1 to vNumberVideoModes - 1 do
-    with DeviceMode do
-    begin
-      Mode := @vVideoModes[I];
-      if (dmBitsPerPel = Mode.ColorDepth) and (dmPelsWidth = Mode.Width) and
-         (dmPelsHeight = Mode.Height) and (dmDisplayFrequency = Mode.MaxFrequency) then
-        Exit;
-    end;
-  if ChangeDisplaySettings(DeviceMode, CDS_TEST or CDS_FULLSCREEN) <> DISP_CHANGE_SUCCESSFUL then
-    Exit;
-  Mode := @vVideoModes[vNumberVideoModes];
-  with DeviceMode do
   begin
-    Mode.ColorDepth := dmBitsPerPel;
-    Mode.Width := dmPelsWidth;
-    Mode.Height := dmPelsHeight;
-    Mode.MaxFrequency := dmDisplayFrequency;
-    Mode.Description := Format('%d x %d, %d bpp', [dmPelsWidth, dmPelsHeight, dmBitsPerPel]);
+    Mode := @vVideoModes[I];
+    if (DeviceMode.dmBitsPerPel = Mode.ColorDepth) and
+       (DeviceMode.dmPelsWidth = Mode.Width) and
+       (DeviceMode.dmPelsHeight = Mode.Height) and
+       (DeviceMode.dmDisplayFrequency = Mode.MaxFrequency) then
+      Exit;
   end;
+  if not (DriverEnumerated and (DeviceMode.dmBitsPerPel = 32) and
+          (DeviceMode.dmDisplayFrequency >= 50)) then
+  begin
+    FillChar(TestMode, SizeOf(TestMode), 0);
+    TestMode.dmSize := SizeOf(TestMode);
+    TestMode.dmBitsPerPel := DeviceMode.dmBitsPerPel;
+    TestMode.dmPelsWidth := DeviceMode.dmPelsWidth;
+    TestMode.dmPelsHeight := DeviceMode.dmPelsHeight;
+    TestMode.dmFields := DM_BITSPERPEL or DM_PELSWIDTH or DM_PELSHEIGHT;
+    if DeviceMode.dmDisplayFrequency > 0 then
+    begin
+      TestMode.dmDisplayFrequency := DeviceMode.dmDisplayFrequency;
+      TestMode.dmFields := TestMode.dmFields or DM_DISPLAYFREQUENCY;
+    end;
+    if ChangeDisplaySettings(TestMode, CDS_TEST or CDS_FULLSCREEN) <> DISP_CHANGE_SUCCESSFUL then
+      Exit;
+  end;
+  Mode := @vVideoModes[vNumberVideoModes];
+  Mode.ColorDepth := Byte(DeviceMode.dmBitsPerPel);
+  Mode.Width := Word(DeviceMode.dmPelsWidth);
+  Mode.Height := Word(DeviceMode.dmPelsHeight);
+  Mode.MaxFrequency := Word(DeviceMode.dmDisplayFrequency);
+  Mode.Description := Format('%d x %d, %d bpp',
+    [DeviceMode.dmPelsWidth, DeviceMode.dmPelsHeight, DeviceMode.dmBitsPerPel]);
   Inc(vNumberVideoModes);
+end;
+
+{ @routine $57A5A4 TryToAddToList }
+procedure TryToAddToList(DeviceMode: TDevMode);
+begin
+  TryToAddToListEx(DeviceMode, False);
 end;
 { @end $57A5A4 }
 
@@ -355,18 +438,36 @@ begin
       ColorDepth := GetDeviceCaps(DeskDC, BITSPIXEL) * GetDeviceCaps(DeskDC, PLANES);
       Width := Screen.Width;
       Height := Screen.Height;
+      MaxFrequency := 0;
+      FillChar(DeviceMode, SizeOf(DeviceMode), 0);
+      DeviceMode.dmSize := SizeOf(DeviceMode);
+      if EnumDisplaySettings(nil, cEnumCurrentSettings, DeviceMode) then
+      begin
+        if DeviceMode.dmDisplayFrequency <= 1000 then
+          MaxFrequency := Word(DeviceMode.dmDisplayFrequency)
+        else
+          MaxFrequency := 1000;
+      end;
       Description := 'default';
     finally
       ReleaseDC(0, DeskDC);
     end;
   ModeNumber := 0;
   repeat
-    Done := not EnumDisplaySettings(nil, ModeNumber, DeviceMode);
-    TryToAddToList(DeviceMode);
+    FillChar(DeviceMode, SizeOf(DeviceMode), 0);
+    DeviceMode.dmSize := SizeOf(DeviceMode);
+    Done := not EnumDisplaySettings(nil, DWORD(ModeNumber), DeviceMode);
+    if not Done then
+    begin
+      if (DeviceMode.dmBitsPerPel >= 32) or (vNumberVideoModes <= 512) then
+        TryToAddToListEx(DeviceMode, True);
+    end;
     Inc(ModeNumber);
   until Done or (vNumberVideoModes >= MaxVideoModes);
+  FillChar(DeviceMode, SizeOf(DeviceMode), 0);
   with DeviceMode do
   begin
+    dmSize := SizeOf(DeviceMode);
     dmBitsPerPel := 8;
     dmPelsWidth := 42;
     dmPelsHeight := 37;
@@ -374,8 +475,9 @@ begin
     if ChangeDisplaySettings(DeviceMode, CDS_TEST or CDS_FULLSCREEN) <> DISP_CHANGE_SUCCESSFUL then
     begin
       I := 0;
-      while (I < High(LowResModes)) and (vNumberVideoModes < MaxVideoModes) do
+      while (I <= High(LowResModes)) and (vNumberVideoModes < MaxVideoModes) do
       begin
+        FillChar(DeviceMode, SizeOf(DeviceMode), 0);
         dmSize := SizeOf(DeviceMode);
         with LowResModes[I] do
         begin
@@ -384,7 +486,7 @@ begin
           dmPelsHeight := Height;
         end;
         dmFields := DM_BITSPERPEL or DM_PELSWIDTH or DM_PELSHEIGHT;
-        TryToAddToList(DeviceMode);
+        TryToAddToListEx(DeviceMode, False);
         Inc(I);
       end;
     end;
@@ -395,28 +497,41 @@ end;
 { @routine $57A890 SetFullscreenMode }
 function SetFullscreenMode(ModeIndex: TResolution; DisplayFrequency: Integer): Boolean;
 var
-  DeviceMode: TDevMode;
+  TestMode: TDevMode;
+  TargetFreq: Integer;
 begin
+  Result := False;
   ReadVideoModes;
-  FillChar(DeviceMode, SizeOf(DeviceMode), 0);
-  with DeviceMode do
+  if ModeIndex >= vNumberVideoModes then Exit;
+  FillChar(TestMode, SizeOf(TestMode), 0);
+  with TestMode do
   begin
-    dmSize := SizeOf(DeviceMode);
+    dmSize := SizeOf(TestMode);
     dmBitsPerPel := vVideoModes[ModeIndex].ColorDepth;
     dmPelsWidth := vVideoModes[ModeIndex].Width;
     dmPelsHeight := vVideoModes[ModeIndex].Height;
     dmFields := DM_BITSPERPEL or DM_PELSWIDTH or DM_PELSHEIGHT;
-    if DisplayFrequency <= 0 then
-      DisplayFrequency := vVideoModes[ModeIndex].MaxFrequency;
-    if DisplayFrequency > 0 then
+    TargetFreq := DisplayFrequency;
+    if TargetFreq <= 0 then
+      TargetFreq := vVideoModes[ModeIndex].MaxFrequency;
+    if TargetFreq > 1000 then
+      TargetFreq := 1000;
+    if TargetFreq > 0 then
     begin
+      if (vVideoModes[ModeIndex].MaxFrequency > 0) and
+         (TargetFreq > vVideoModes[ModeIndex].MaxFrequency) then
+        TargetFreq := vVideoModes[ModeIndex].MaxFrequency;
       dmFields := dmFields or DM_DISPLAYFREQUENCY;
-      if DisplayFrequency > vVideoModes[ModeIndex].MaxFrequency then
-        DisplayFrequency := vVideoModes[ModeIndex].MaxFrequency;
-      dmDisplayFrequency := DisplayFrequency;
+      dmDisplayFrequency := DWORD(TargetFreq);
     end;
   end;
-  Result := ChangeDisplaySettings(DeviceMode, CDS_FULLSCREEN) = DISP_CHANGE_SUCCESSFUL;
+  Result := ChangeDisplaySettings(TestMode, CDS_FULLSCREEN) = DISP_CHANGE_SUCCESSFUL;
+  if (not Result) and ((TestMode.dmFields and DM_DISPLAYFREQUENCY) <> 0) then
+  begin
+    TestMode.dmFields := DM_BITSPERPEL or DM_PELSWIDTH or DM_PELSHEIGHT;
+    TestMode.dmDisplayFrequency := 0;
+    Result := ChangeDisplaySettings(TestMode, CDS_FULLSCREEN) = DISP_CHANGE_SUCCESSFUL;
+  end;
   if Result then vCurrentVideoMode := ModeIndex;
 end;
 { @end $57A890 }
