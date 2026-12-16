@@ -191,6 +191,8 @@ type
     procedure Assign(Source: TPersistent); override; // @addr $763044 @slot $08
     procedure AssignData(Source: TPersistent); // @addr $762F84
     procedure DoProgress(const Times: TProgressTimes); override; // @addr $76441C @slot $30
+    function CanCullShrouded: Boolean;
+    function IsWorldRectFullyShrouded(MinX, MinZ, MaxX, MaxZ: Single): Boolean;
   end;
 
 implementation
@@ -2029,6 +2031,123 @@ begin
   InvalidateMesh;
 end;
 { @end $7644CC }
+
+function TOSWFOWRender.CanCullShrouded: Boolean;
+var
+  GridW, GridH, TotalCells: Integer;
+begin
+  Result := False;
+  if (not FVisible) or (not FBuildReady) or
+     (FLineOfSight = nil) or (FLerpData = nil) or
+     (FFOWColor[3] < 0.95) or (gProject = nil) then
+    Exit;
+  GridW := FLineOfSight.FWidth;
+  GridH := FLineOfSight.FHeight;
+  if (GridW <= 0) or (GridH <= 0) or
+     (FLerpData.FWidth <> GridW) or (FLerpData.FHeight <> GridH) then
+    Exit;
+  TotalCells := GridW * GridH;
+  if (Length(FLineOfSight.FVis) < TotalCells) or
+     (Length(FLerpData.FCurrentFogs) < TotalCells) then
+    Exit;
+  if (gProject.GetMapWidth <= 0) or (gProject.GetMapHeight <= 0) then
+    Exit;
+  Result := True;
+end;
+
+function TOSWFOWRender.IsWorldRectFullyShrouded(MinX, MinZ, MaxX, MaxZ: Single): Boolean;
+var
+  MapW, MapH, GridW, GridH: Integer;
+  HalfW, HalfH, InvCellW, InvCellH: Single;
+  C0, R0, C1, R1, X, Y, RowBase, Idx: Integer;
+  PVis: PFowIntArray;
+  PCurFog: PFowSingleArray;
+begin
+  Result := False;
+  if not CanCullShrouded then
+    Exit;
+  MapW := gProject.GetMapWidth;
+  MapH := gProject.GetMapHeight;
+  GridW := FLineOfSight.FWidth;
+  GridH := FLineOfSight.FHeight;
+  HalfW := MapW * 0.5;
+  HalfH := MapH * 0.5;
+
+  // Never cull rects that extend outside the FoW plane bounds.
+  if (MinX < -HalfW - 0.01) or (MaxX > HalfW + 0.01) or
+     (MinZ < -HalfH - 0.01) or (MaxZ > HalfH + 0.01) then
+    Exit;
+
+  // Map world XZ -> FoW cell coords (exact match with BuildMesh / GetAbs)
+  // and expand by a conservative +2 cell halo on all 4 sides.
+  if GridW = MapW then
+  begin
+    C0 := OSWGeometry.Floor(HalfW + MinX) - 2;
+    C1 := OSWGeometry.Floor(HalfW + MaxX) + 2;
+  end
+  else
+  begin
+    InvCellW := GridW / MapW;
+    C0 := OSWGeometry.Floor((HalfW + MinX) * InvCellW) - 2;
+    C1 := OSWGeometry.Floor((HalfW + MaxX) * InvCellW) + 2;
+  end;
+  if GridH = MapH then
+  begin
+    R0 := OSWGeometry.Floor(HalfH + MinZ) - 2;
+    R1 := OSWGeometry.Floor(HalfH + MaxZ) + 2;
+  end
+  else
+  begin
+    InvCellH := GridH / MapH;
+    R0 := OSWGeometry.Floor((HalfH + MinZ) * InvCellH) - 2;
+    R1 := OSWGeometry.Floor((HalfH + MaxZ) * InvCellH) + 2;
+  end;
+
+  if C0 < 0 then C0 := 0;
+  if R0 < 0 then R0 := 0;
+  if C1 >= GridW then C1 := GridW - 1;
+  if R1 >= GridH then R1 := GridH - 1;
+  if (C0 > C1) or (R0 > R1) then
+    Exit;
+
+  PVis := PFowIntArray(@FLineOfSight.FVis[0]);
+  PCurFog := PFowSingleArray(@FLerpData.FCurrentFogs[0]);
+
+  // Fast 1-read early-out on center cell (immediately rejects all visible sectors).
+  Idx := ((R0 + R1) shr 1) * GridW + ((C0 + C1) shr 1);
+  if (PVis^[Idx] <> 0) or (PCurFog^[Idx] < 0.995) then
+    Exit;
+
+  // Fast 4-corner early-out (immediately rejects sectors near the fog boundary).
+  RowBase := R0 * GridW;
+  Idx := RowBase + C0;
+  if (PVis^[Idx] <> 0) or (PCurFog^[Idx] < 0.995) then
+    Exit;
+  Idx := RowBase + C1;
+  if (PVis^[Idx] <> 0) or (PCurFog^[Idx] < 0.995) then
+    Exit;
+  RowBase := R1 * GridW;
+  Idx := RowBase + C0;
+  if (PVis^[Idx] <> 0) or (PCurFog^[Idx] < 0.995) then
+    Exit;
+  Idx := RowBase + C1;
+  if (PVis^[Idx] <> 0) or (PCurFog^[Idx] < 0.995) then
+    Exit;
+
+  // Full verification over the entire padded [C0..C1] x [R0..R1] box.
+  for Y := R0 to R1 do
+  begin
+    RowBase := Y * GridW;
+    for X := C0 to C1 do
+    begin
+      Idx := RowBase + X;
+      if (PVis^[Idx] <> 0) or (PCurFog^[Idx] < 0.995) then
+        Exit;
+    end;
+  end;
+
+  Result := True;
+end;
 
 // @unit-initialization $7645B4
 // @unit-finalization $764584

@@ -16,7 +16,9 @@
 
 ---
 
-`cossacks-deep` is an open-source reverse-engineering and engine modernization project for **Cossacks 3** (`cossacks.exe`). Having achieved **100.000000%** source and data ownership over the official DRM-free Windows executable in **Act 1**, the project is now in **Act 2**: evolving the recovered Pascal codebase (`src/`) into a self-contained, fast-building, native **64-bit Windows (`x86_64-win64`)** engine free from the 2 GB memory wall and 2002 Delphi 7 lock-in—complete with modern camera, multithreaded pathfinding, display, crash-guard, and native modding / `c3ai` APIs.
+`cossacks-deep` is an open-source reverse-engineering and engine modernization project for **Cossacks 3** (`cossacks.exe`). Having achieved **100.000000%** source and data ownership over the official DRM-free Windows executable in **Act 1**, the project is now in **Act 2**: evolving the recovered Pascal codebase (`src/`) into a self-contained, fast-building, native **64-bit Windows (`x86_64-win64`)** engine free from the 2 GB memory wall and 2002 Delphi 7 lock-in—complete with native x86-64 Script JIT (`XScriptJIT64`), 360+ Hz / borderless display, instant unit response, bi-directional replay scrubbing, bit-accurate 64-bit OpenAL Soft audio, and modern modding / `c3ai` APIs.
+
+> **Complete Act 2 Changelog & Technical Reference:** See [**`docs/MODIFICATIONS.md`**](docs/MODIFICATIONS.md) for a comprehensive, up-to-date catalog of **every** modification made to the original *Cossacks 3* engine (64-bit port & memory stability, x86-64 JIT & VM, 360+ Hz & input, instant unit responsiveness, live-profiled FPS optimizations, fast map/pattern loading, bit-accurate OpenAL Soft audio, replay scrubber & native Win64 Port Settings UI, tooling, and all 26 `src/engine_ext/` modules).
 
 ---
 
@@ -151,6 +153,7 @@ cossacks-deep/
 
 | Topic | Document |
 | --- | --- |
+| **All Engine Modifications (Act 2 Changelog & Reference)** | [**`docs/MODIFICATIONS.md`**](docs/MODIFICATIONS.md) |
 | **Live Progress & Milestones** | [`PROGRESS.md`](PROGRESS.md) |
 | **Engine & 64-bit Architecture** | [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) |
 | **Building & Running (Win32 & Win64)** | [`docs/BUILDING.md`](docs/BUILDING.md) |

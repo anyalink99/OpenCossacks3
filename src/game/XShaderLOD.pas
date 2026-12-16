@@ -88,6 +88,12 @@ type
     AddIM: TToPoolProc; // @offset $18
     GetNormal: TGetPoolList; // @offset $20
     GetIM: TGetPoolList; // @offset $28
+    {$IFDEF FPC}
+    FFastNormalObjects: TPersistentObjectList;
+    FFastIMObjects: TPersistentObjectList;
+    FFullNormalObjects: array[0..7] of TPersistentObjectList;
+    FFullIMObjects: array[0..7] of TPersistentObjectList;
+    {$ENDIF}
     constructor Create; // @addr $547578
     destructor Destroy; override; // @addr $5475E0
     function GetShaderLOD(Index: Integer): TXShaderLOD; // @addr $547610
@@ -350,82 +356,160 @@ end;
 
 { @routine $546B54 TXShaderLODList_GetIndByID }
 function TXShaderLODList.GetIndByID(ID: Integer): Integer;
-var I: Integer;
+var
+  I: Integer;
+  {$IFDEF FPC}
+  Levels: PPointerObjectList;
+  {$ENDIF}
 begin
   Result := -1;
+  {$IFDEF FPC}
+  Levels := Items.List;
+  for I := Items.Count - 1 downto 0 do
+    if TXShaderLOD(Levels^[I]).ShaderID = ID then
+    begin
+      Result := I;
+      Break;
+    end;
+  {$ELSE}
   for I := Items.Count - 1 downto 0 do
     if TXShaderLOD(Items.List^[I]).ShaderID = ID then
     begin
       Result := I;
       Break;
     end;
+  {$ENDIF}
 end;
 { @end $546B54 }
 
 { @routine $546B84 TXShaderLODList_GetByDist }
 function TXShaderLODList.GetByDist(Distance2: Single): TXShaderLOD;
-var I: Integer;
+var
+  I: Integer;
+  {$IFDEF FPC}
+  Levels: PPointerObjectList;
+  LOD: TXShaderLOD;
+  {$ENDIF}
 begin
   if (Distance2 >= MinDist2) and (Distance2 < MaxDist2) then
   begin
     Result := nil;
+    {$IFDEF FPC}
+    Levels := Items.List;
+    for I := Items.Count - 1 downto 0 do
+    begin
+      LOD := TXShaderLOD(Levels^[I]);
+      if Distance2 >= LOD.MinDist2 then
+      begin
+        Result := LOD;
+        Break;
+      end;
+    end;
+    {$ELSE}
     for I := Items.Count - 1 downto 0 do
       if Distance2 >= TXShaderLOD(Items.List^[I]).MinDist2 then
       begin
         Result := TXShaderLOD(Items.List^[I]);
         Break;
       end;
+    {$ENDIF}
   end
   else Result := nil;
 end;
 { @end $546B84 }
 
 function TXShaderLODList.GetIndByDist(Distance2: Single): Integer;
-var I: Integer;
+var
+  I: Integer;
+  {$IFDEF FPC}
+  Levels: PPointerObjectList;
+  {$ENDIF}
 begin
   if (Distance2 >= MinDist2) and (Distance2 < MaxDist2) then
   begin
     Result := -1;
+    {$IFDEF FPC}
+    Levels := Items.List;
+    for I := Items.Count - 1 downto 0 do
+      if Distance2 >= TXShaderLOD(Levels^[I]).MinDist2 then
+      begin
+        Result := I;
+        Break;
+      end;
+    {$ELSE}
     for I := Items.Count - 1 downto 0 do
       if Distance2 >= TXShaderLOD(Items.List^[I]).MinDist2 then
       begin
         Result := I;
         Break;
       end;
+    {$ENDIF}
   end
   else Result := -1;
 end;
 
 { @routine $546BDC TXShaderLODList_GetByDistIM }
 function TXShaderLODList.GetByDistIM(Distance2: Single): TXShaderLOD;
-var I: Integer;
+var
+  I: Integer;
+  {$IFDEF FPC}
+  Levels: PPointerObjectList;
+  LOD: TXShaderLOD;
+  {$ENDIF}
 begin
   if (Distance2 >= MinDistIM2) and (Distance2 < MaxDistIM2) then
   begin
     Result := nil;
+    {$IFDEF FPC}
+    Levels := Items.List;
+    for I := Items.Count - 1 downto 0 do
+    begin
+      LOD := TXShaderLOD(Levels^[I]);
+      if Distance2 >= LOD.MinDistIM2 then
+      begin
+        Result := LOD;
+        Break;
+      end;
+    end;
+    {$ELSE}
     for I := Items.Count - 1 downto 0 do
       if Distance2 >= TXShaderLOD(Items.List^[I]).MinDistIM2 then
       begin
         Result := TXShaderLOD(Items.List^[I]);
         Break;
       end;
+    {$ENDIF}
   end
   else Result := nil;
 end;
 { @end $546BDC }
 
 function TXShaderLODList.GetIndByDistIM(Distance2: Single): Integer;
-var I: Integer;
+var
+  I: Integer;
+  {$IFDEF FPC}
+  Levels: PPointerObjectList;
+  {$ENDIF}
 begin
   if (Distance2 >= MinDistIM2) and (Distance2 < MaxDistIM2) then
   begin
     Result := -1;
+    {$IFDEF FPC}
+    Levels := Items.List;
+    for I := Items.Count - 1 downto 0 do
+      if Distance2 >= TXShaderLOD(Levels^[I]).MinDistIM2 then
+      begin
+        Result := I;
+        Break;
+      end;
+    {$ELSE}
     for I := Items.Count - 1 downto 0 do
       if Distance2 >= TXShaderLOD(Items.List^[I]).MinDistIM2 then
       begin
         Result := I;
         Break;
       end;
+    {$ENDIF}
   end
   else Result := -1;
 end;
@@ -551,6 +635,12 @@ var
 begin
   ShaderLODs := Value;
   Items.Clean;
+  {$IFDEF FPC}
+  FFastNormalObjects := nil;
+  FFastIMObjects := nil;
+  FillChar(FFullNormalObjects, SizeOf(FFullNormalObjects), 0);
+  FillChar(FFullIMObjects, SizeOf(FFullIMObjects), 0);
+  {$ENDIF}
   if ShaderLODs <> nil then
   begin
     Items.Count := ShaderLODs.Count;
@@ -595,7 +685,38 @@ function TXRenderShaderLODList.ToPoolFull(const Distance2: Single; const Obj: TO
 var
   I: Integer;
   Levels: PPointerObjectList;
+  {$IFDEF FPC}
+  SList: TXShaderLODList;
+  Objs: TPersistentObjectList;
+  {$ENDIF}
 begin
+  {$IFDEF FPC}
+  SList := ShaderLODs;
+  if (Distance2 >= SList.MinDist2) and (Distance2 < SList.MaxDist2) then
+  begin
+    Result := 0;
+    Levels := SList.Items.List;
+    for I := SList.Items.Count - 1 downto 0 do
+      if Distance2 >= TXShaderLOD(Levels^[I]).MinDist2 then
+      begin
+        Result := I;
+        Break;
+      end;
+    if Cardinal(Result) < 8 then
+    begin
+      Objs := FFullNormalObjects[Result];
+      if Objs = nil then
+      begin
+        Objs := TXRenderPoolItem(TXRenderShaderLOD(Items.List^[Result]).NormalPool).Objects;
+        FFullNormalObjects[Result] := Objs;
+      end;
+    end
+    else
+      Objs := TXRenderPoolItem(TXRenderShaderLOD(Items.List^[Result]).NormalPool).Objects;
+    Objs.Add(Obj);
+  end
+  else Result := -1;
+  {$ELSE}
   with ShaderLODs do
     if (Distance2 >= MinDist2) and (Distance2 < MaxDist2) then
     begin
@@ -609,6 +730,7 @@ begin
       TXRenderPoolItem(TXRenderShaderLOD(Self.Items.List^[Result]).NormalPool).Objects.Add(Obj);
     end
     else Result := -1;
+  {$ENDIF}
 end;
 { @end $547138 }
 
@@ -617,7 +739,38 @@ function TXRenderShaderLODList.ToPoolFullIM(const Distance2: Single; const Obj: 
 var
   I: Integer;
   Levels: PPointerObjectList;
+  {$IFDEF FPC}
+  SList: TXShaderLODList;
+  Objs: TPersistentObjectList;
+  {$ENDIF}
 begin
+  {$IFDEF FPC}
+  SList := ShaderLODs;
+  if (Distance2 >= SList.MinDistIM2) and (Distance2 < SList.MaxDistIM2) then
+  begin
+    Result := 0;
+    Levels := SList.Items.List;
+    for I := SList.Items.Count - 1 downto 0 do
+      if Distance2 >= TXShaderLOD(Levels^[I]).MinDistIM2 then
+      begin
+        Result := I;
+        Break;
+      end;
+    if Cardinal(Result) < 8 then
+    begin
+      Objs := FFullIMObjects[Result];
+      if Objs = nil then
+      begin
+        Objs := TXRenderPoolItem(TXRenderShaderLOD(Items.List^[Result]).IMPool).Objects;
+        FFullIMObjects[Result] := Objs;
+      end;
+    end
+    else
+      Objs := TXRenderPoolItem(TXRenderShaderLOD(Items.List^[Result]).IMPool).Objects;
+    Objs.Add(Obj);
+  end
+  else Result := -1;
+  {$ELSE}
   with ShaderLODs do
     if (Distance2 >= MinDistIM2) and (Distance2 < MaxDistIM2) then
     begin
@@ -631,6 +784,7 @@ begin
       TXRenderPoolItem(TXRenderShaderLOD(Self.Items.List^[Result]).IMPool).Objects.Add(Obj);
     end
     else Result := -1;
+  {$ENDIF}
 end;
 { @end $5471B0 }
 
@@ -639,7 +793,43 @@ function TXRenderShaderLODList.ToPoolFullCtrlIM(const Distance2: Single; const O
 var
   I: Integer;
   Levels: PPointerObjectList;
+  {$IFDEF FPC}
+  SList: TXShaderLODList;
+  LOD: TXShaderLOD;
+  Objs: TPersistentObjectList;
+  {$ENDIF}
 begin
+  {$IFDEF FPC}
+  SList := ShaderLODs;
+  if (Distance2 >= SList.MinDistIM2) and (Distance2 < SList.MaxDistIM2) then
+  begin
+    Result := 0;
+    Levels := SList.Items.List;
+    for I := SList.Items.Count - 1 downto 0 do
+    begin
+      LOD := TXShaderLOD(Levels^[I]);
+      if Distance2 >= LOD.MinDistIM2 then
+      begin
+        Result := I;
+        if LOD.NoRenderInIMMode then Exit;
+        Break;
+      end;
+    end;
+    if Cardinal(Result) < 8 then
+    begin
+      Objs := FFullIMObjects[Result];
+      if Objs = nil then
+      begin
+        Objs := TXRenderPoolItem(TXRenderShaderLOD(Items.List^[Result]).IMPool).Objects;
+        FFullIMObjects[Result] := Objs;
+      end;
+    end
+    else
+      Objs := TXRenderPoolItem(TXRenderShaderLOD(Items.List^[Result]).IMPool).Objects;
+    Objs.Add(Obj);
+  end
+  else Result := -1;
+  {$ELSE}
   with ShaderLODs do
     if (Distance2 >= MinDistIM2) and (Distance2 < MaxDistIM2) then
     begin
@@ -654,11 +844,32 @@ begin
       TXRenderPoolItem(TXRenderShaderLOD(Self.Items.List^[Result]).IMPool).Objects.Add(Obj);
     end
     else Result := -1;
+  {$ENDIF}
 end;
 { @end $547228 }
 
 { @routine $5472A8 TXRenderShaderLODList_ToPoolFast }
 function TXRenderShaderLODList.ToPoolFast(const Distance2: Single; const Obj: TObject): Integer;
+{$IFDEF FPC}
+var
+  SList: TXShaderLODList;
+  Objs: TPersistentObjectList;
+begin
+  SList := ShaderLODs;
+  if (Distance2 >= SList.MinDist2) and (Distance2 < SList.MaxDist2) then
+  begin
+    Result := 0;
+    Objs := FFastNormalObjects;
+    if Objs = nil then
+    begin
+      Objs := TXRenderPoolItem(TXRenderShaderLOD(Items.List^[0]).NormalPool).Objects;
+      FFastNormalObjects := Objs;
+    end;
+    Objs.Add(Obj);
+  end
+  else Result := -1;
+end;
+{$ELSE}
 begin
   with ShaderLODs do
     if (Distance2 >= MinDist2) and (Distance2 < MaxDist2) then
@@ -668,10 +879,31 @@ begin
     end
     else Result := -1;
 end;
+{$ENDIF}
 { @end $5472A8 }
 
 { @routine $5472EC TXRenderShaderLODList_ToPoolFastIM }
 function TXRenderShaderLODList.ToPoolFastIM(const Distance2: Single; const Obj: TObject): Integer;
+{$IFDEF FPC}
+var
+  SList: TXShaderLODList;
+  Objs: TPersistentObjectList;
+begin
+  SList := ShaderLODs;
+  if (Distance2 >= SList.MinDistIM2) and (Distance2 < SList.MaxDistIM2) then
+  begin
+    Result := 0;
+    Objs := FFastIMObjects;
+    if Objs = nil then
+    begin
+      Objs := TXRenderPoolItem(TXRenderShaderLOD(Items.List^[0]).IMPool).Objects;
+      FFastIMObjects := Objs;
+    end;
+    Objs.Add(Obj);
+  end
+  else Result := -1;
+end;
+{$ELSE}
 begin
   with ShaderLODs do
     if (Distance2 >= MinDistIM2) and (Distance2 < MaxDistIM2) then
@@ -681,10 +913,34 @@ begin
     end
     else Result := -1;
 end;
+{$ENDIF}
 { @end $5472EC }
 
 { @routine $547330 TXRenderShaderLODList_ToPoolFastCtrlIM }
 function TXRenderShaderLODList.ToPoolFastCtrlIM(const Distance2: Single; const Obj: TObject): Integer;
+{$IFDEF FPC}
+var
+  SList: TXShaderLODList;
+  Objs: TPersistentObjectList;
+begin
+  SList := ShaderLODs;
+  if (Distance2 >= SList.MinDistIM2) and (Distance2 < SList.MaxDistIM2) then
+  begin
+    Result := 0;
+    if not TXShaderLOD(SList.Items.List^[0]).NoRenderInIMMode then
+    begin
+      Objs := FFastIMObjects;
+      if Objs = nil then
+      begin
+        Objs := TXRenderPoolItem(TXRenderShaderLOD(Items.List^[0]).IMPool).Objects;
+        FFastIMObjects := Objs;
+      end;
+      Objs.Add(Obj);
+    end;
+  end
+  else Result := -1;
+end;
+{$ELSE}
 begin
   with ShaderLODs do
     if (Distance2 >= MinDistIM2) and (Distance2 < MaxDistIM2) then
@@ -695,6 +951,7 @@ begin
     end
     else Result := -1;
 end;
+{$ENDIF}
 { @end $547330 }
 
 { @routine $547384 TXRenderShaderLODList_GetPoolListFull }
@@ -702,7 +959,35 @@ function TXRenderShaderLODList.GetPoolListFull(const Distance2: Single): TPersis
 var
   I: Integer;
   Levels: PPointerObjectList;
+  {$IFDEF FPC}
+  SList: TXShaderLODList;
+  {$ENDIF}
 begin
+  {$IFDEF FPC}
+  SList := ShaderLODs;
+  if (Distance2 >= SList.MinDist2) and (Distance2 < SList.MaxDist2) then
+  begin
+    Result := nil;
+    Levels := SList.Items.List;
+    for I := SList.Items.Count - 1 downto 0 do
+      if Distance2 >= TXShaderLOD(Levels^[I]).MinDist2 then
+      begin
+        if Cardinal(I) < 8 then
+        begin
+          Result := FFullNormalObjects[I];
+          if Result = nil then
+          begin
+            Result := TXRenderPoolItem(TXRenderShaderLOD(Items.List^[I]).NormalPool).Objects;
+            FFullNormalObjects[I] := Result;
+          end;
+        end
+        else
+          Result := TXRenderPoolItem(TXRenderShaderLOD(Items.List^[I]).NormalPool).Objects;
+        Break;
+      end;
+  end
+  else Result := nil;
+  {$ELSE}
   with ShaderLODs do
     if (Distance2 >= MinDist2) and (Distance2 < MaxDist2) then
     begin
@@ -715,6 +1000,7 @@ begin
         end;
     end
     else Result := nil;
+  {$ENDIF}
 end;
 { @end $547384 }
 
@@ -723,7 +1009,35 @@ function TXRenderShaderLODList.GetPoolListFullIM(const Distance2: Single): TPers
 var
   I: Integer;
   Levels: PPointerObjectList;
+  {$IFDEF FPC}
+  SList: TXShaderLODList;
+  {$ENDIF}
 begin
+  {$IFDEF FPC}
+  SList := ShaderLODs;
+  if (Distance2 >= SList.MinDistIM2) and (Distance2 < SList.MaxDistIM2) then
+  begin
+    Result := nil;
+    Levels := SList.Items.List;
+    for I := SList.Items.Count - 1 downto 0 do
+      if Distance2 >= TXShaderLOD(Levels^[I]).MinDistIM2 then
+      begin
+        if Cardinal(I) < 8 then
+        begin
+          Result := FFullIMObjects[I];
+          if Result = nil then
+          begin
+            Result := TXRenderPoolItem(TXRenderShaderLOD(Items.List^[I]).IMPool).Objects;
+            FFullIMObjects[I] := Result;
+          end;
+        end
+        else
+          Result := TXRenderPoolItem(TXRenderShaderLOD(Items.List^[I]).IMPool).Objects;
+        Break;
+      end;
+  end
+  else Result := nil;
+  {$ELSE}
   with ShaderLODs do
     if (Distance2 >= MinDistIM2) and (Distance2 < MaxDistIM2) then
     begin
@@ -736,6 +1050,7 @@ begin
         end;
     end
     else Result := nil;
+  {$ENDIF}
 end;
 { @end $5473EC }
 
@@ -744,7 +1059,40 @@ function TXRenderShaderLODList.GetPoolListFullCtrlIM(const Distance2: Single): T
 var
   I: Integer;
   Levels: PPointerObjectList;
+  {$IFDEF FPC}
+  SList: TXShaderLODList;
+  LOD: TXShaderLOD;
+  {$ENDIF}
 begin
+  {$IFDEF FPC}
+  SList := ShaderLODs;
+  if (Distance2 >= SList.MinDistIM2) and (Distance2 < SList.MaxDistIM2) then
+  begin
+    Result := nil;
+    Levels := SList.Items.List;
+    for I := SList.Items.Count - 1 downto 0 do
+    begin
+      LOD := TXShaderLOD(Levels^[I]);
+      if Distance2 >= LOD.MinDistIM2 then
+      begin
+        if LOD.NoRenderInIMMode then Result := nil
+        else if Cardinal(I) < 8 then
+        begin
+          Result := FFullIMObjects[I];
+          if Result = nil then
+          begin
+            Result := TXRenderPoolItem(TXRenderShaderLOD(Items.List^[I]).IMPool).Objects;
+            FFullIMObjects[I] := Result;
+          end;
+        end
+        else
+          Result := TXRenderPoolItem(TXRenderShaderLOD(Items.List^[I]).IMPool).Objects;
+        Break;
+      end;
+    end;
+  end
+  else Result := nil;
+  {$ELSE}
   with ShaderLODs do
     if (Distance2 >= MinDistIM2) and (Distance2 < MaxDistIM2) then
     begin
@@ -758,11 +1106,29 @@ begin
         end;
     end
     else Result := nil;
+  {$ENDIF}
 end;
 { @end $547454 }
 
 { @routine $5474C8 TXRenderShaderLODList_GetPoolListFast }
 function TXRenderShaderLODList.GetPoolListFast(const Distance2: Single): TPersistentObjectList;
+{$IFDEF FPC}
+var
+  SList: TXShaderLODList;
+begin
+  SList := ShaderLODs;
+  if (Distance2 >= SList.MinDist2) and (Distance2 < SList.MaxDist2) then
+  begin
+    Result := FFastNormalObjects;
+    if Result = nil then
+    begin
+      Result := TXRenderPoolItem(TXRenderShaderLOD(Items.List^[0]).NormalPool).Objects;
+      FFastNormalObjects := Result;
+    end;
+  end
+  else Result := nil;
+end;
+{$ELSE}
 begin
   with ShaderLODs do
     if (Distance2 >= MinDist2) and (Distance2 < MaxDist2) then
@@ -771,10 +1137,28 @@ begin
     end
     else Result := nil;
 end;
+{$ENDIF}
 { @end $5474C8 }
 
 { @routine $5474FC TXRenderShaderLODList_GetPoolListFastIM }
 function TXRenderShaderLODList.GetPoolListFastIM(const Distance2: Single): TPersistentObjectList;
+{$IFDEF FPC}
+var
+  SList: TXShaderLODList;
+begin
+  SList := ShaderLODs;
+  if (Distance2 >= SList.MinDistIM2) and (Distance2 < SList.MaxDistIM2) then
+  begin
+    Result := FFastIMObjects;
+    if Result = nil then
+    begin
+      Result := TXRenderPoolItem(TXRenderShaderLOD(Items.List^[0]).IMPool).Objects;
+      FFastIMObjects := Result;
+    end;
+  end
+  else Result := nil;
+end;
+{$ELSE}
 begin
   with ShaderLODs do
     if (Distance2 >= MinDistIM2) and (Distance2 < MaxDistIM2) then
@@ -783,10 +1167,28 @@ begin
     end
     else Result := nil;
 end;
+{$ENDIF}
 { @end $5474FC }
 
 { @routine $547530 TXRenderShaderLODList_GetPoolListFastCtrlIM }
 function TXRenderShaderLODList.GetPoolListFastCtrlIM(const Distance2: Single): TPersistentObjectList;
+{$IFDEF FPC}
+var
+  SList: TXShaderLODList;
+begin
+  SList := ShaderLODs;
+  if (Distance2 >= SList.MinDistIM2) and (Distance2 < SList.MaxDistIM2) and not TXShaderLOD(SList.Items.List^[0]).NoRenderInIMMode then
+  begin
+    Result := FFastIMObjects;
+    if Result = nil then
+    begin
+      Result := TXRenderPoolItem(TXRenderShaderLOD(Items.List^[0]).IMPool).Objects;
+      FFastIMObjects := Result;
+    end;
+  end
+  else Result := nil;
+end;
+{$ELSE}
 begin
   with ShaderLODs do
     if (Distance2 >= MinDistIM2) and (Distance2 < MaxDistIM2) and not TXShaderLOD(ShaderLODs.Items.List^[0]).NoRenderInIMMode then
@@ -795,6 +1197,7 @@ begin
     end
     else Result := nil;
 end;
+{$ENDIF}
 { @end $547530 }
 
 { @routine $547578 TXRenderShaderLODList_Create }
@@ -806,6 +1209,12 @@ begin
   AddIM := ToPoolFastIM;
   GetNormal := GetPoolListFast;
   GetIM := GetPoolListFastIM;
+  {$IFDEF FPC}
+  FFastNormalObjects := nil;
+  FFastIMObjects := nil;
+  FillChar(FFullNormalObjects, SizeOf(FFullNormalObjects), 0);
+  FillChar(FFullIMObjects, SizeOf(FFullIMObjects), 0);
+  {$ENDIF}
 end;
 { @end $547578 }
 
@@ -881,10 +1290,30 @@ end;
 
 { @routine $5476B8 TXRenderShaderLODList_ToPoolLowLOD }
 function TXRenderShaderLODList.ToPoolLowLOD(Obj: TObject): Integer;
+{$IFDEF FPC}
+var
+  Objs: TPersistentObjectList;
+begin
+  Result := ShaderLODs.Items.Count - 1;
+  if Cardinal(Result) < 8 then
+  begin
+    Objs := FFullNormalObjects[Result];
+    if Objs = nil then
+    begin
+      Objs := TXRenderPoolItem(TXRenderShaderLOD(Items.List^[Result]).NormalPool).Objects;
+      FFullNormalObjects[Result] := Objs;
+    end;
+  end
+  else
+    Objs := TXRenderPoolItem(TXRenderShaderLOD(Items.List^[Result]).NormalPool).Objects;
+  Objs.Add(Obj);
+end;
+{$ELSE}
 begin
   Result := ShaderLODs.Items.Count - 1;
   TXRenderPoolItem(TXRenderShaderLOD(Items.List^[Result]).NormalPool).Objects.Add(Obj);
 end;
+{$ENDIF}
 { @end $5476B8 }
 
 // @unit-initialization $547724

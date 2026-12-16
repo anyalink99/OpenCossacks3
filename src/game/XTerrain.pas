@@ -85,6 +85,41 @@ implementation
 uses OSWMisc, XTerrainBorders, XTerrainDataLite, OSWGraph, OSWOpenGL, OSWXOpenGL,
   XWaterField, XSpacePartition, XProject, XRenderPool;
 
+type
+  PXMinMaxQuadInf = ^TXMinMaxQuadInf;
+  PMinMaxQuadCacheSlot = ^TMinMaxQuadCacheSlot;
+  TMinMaxQuadCacheSlot = record
+    Valid: Boolean;
+    Terrain: Pointer;
+    TerrainData: Pointer;
+    BlockBoundsPtr: Pointer;
+    Width: Integer;
+    Height: Integer;
+    BlockSize: Integer;
+    BoundsValidSnap: Boolean;
+    TextureDirtySnap: Boolean;
+    ChangedFlagSnap: Boolean;
+    MinBX: Integer;
+    MaxBX: Integer;
+    MinBY: Integer;
+    MaxBY: Integer;
+    HadOutOfBounds: Boolean;
+    MinHeight: Single;
+    MaxHeight: Single;
+  end;
+
+var
+  gMinMaxQuadCache: array[0..1] of TMinMaxQuadCacheSlot;
+  gMinMaxQuadCacheNext: Integer = 0;
+
+procedure InvalidateMinMaxQuadCache(Terrain: TXTerrain);
+begin
+  if (Terrain = nil) or (gMinMaxQuadCache[0].Terrain = Pointer(Terrain)) then
+    gMinMaxQuadCache[0].Valid := False;
+  if (Terrain = nil) or (gMinMaxQuadCache[1].Terrain = Pointer(Terrain)) then
+    gMinMaxQuadCache[1].Valid := False;
+end;
+
 { @routine $80CD9C TXTerrain_Create }
 constructor TXTerrain.Create(AOwner: TComponent);
 begin
@@ -119,6 +154,7 @@ end;
 { @routine $80CED8 TXTerrain_ResetTerrain }
 procedure TXTerrain.ResetTerrain;
 begin
+  InvalidateMinMaxQuadCache(Self);
   FPosition.SetAsVector(PointMake(0, 0, 0));
   SetSize(0, 0);
   SetTerrainSet(nil);
@@ -136,6 +172,7 @@ end;
 { @routine $80CF20 TXTerrain_Destroy }
 destructor TXTerrain.Destroy;
 begin
+  InvalidateMinMaxQuadCache(Self);
   ShaderLODs.Free;
   TerrainData.Free;
   inherited Destroy;
@@ -154,6 +191,7 @@ end;
 { @routine $80CF5C TXTerrain_SetSize }
 procedure TXTerrain.SetSize(NewWidth, NewHeight: Integer);
 begin
+  InvalidateMinMaxQuadCache(Self);
   FWidth := NewWidth;
   FHeight := NewHeight;
   TerrainData.SetSize(NewWidth, NewHeight);
@@ -189,6 +227,7 @@ end;
 { @routine $80CFE4 TXTerrain_Reset }
 procedure TXTerrain.Reset(Value: Byte);
 begin
+  InvalidateMinMaxQuadCache(Self);
   if Assigned(TerrainData) and Assigned(FHeightField) then
   begin
     TerrainData.ResetTileData(Value);
@@ -200,6 +239,7 @@ end;
 
 procedure TXTerrain.ResetRandomHeight;
 begin
+  InvalidateMinMaxQuadCache(Self);
   if Assigned(TerrainData) and Assigned(FHeightField) then
   begin
     TerrainData.ResetRandomHeight;
@@ -273,6 +313,7 @@ var
   end;
 
 begin
+  InvalidateMinMaxQuadCache(Self);
   W := Width;
   H := Height;
   HasCliffData := False;
@@ -418,6 +459,7 @@ begin
             TerrainData.SetCliffProxy(X, Y, nil);
             Cell.NeedsUpdate := False;
             TerrainData.SetCliffInf(X, Y, Cell);
+            InvalidateMinMaxQuadCache(Self);
             if not IsIDStringNull(Pattern) then
             begin
               TerrainData.SetCliffProxy(X, Y, TXCliffProxy.Create(SpacePartition));
@@ -482,6 +524,7 @@ begin
         Cell := GetCliffInf(X, Y);
         Cell.NeedsUpdate := False;
         SetCliffInf(X, Y, Cell);
+        InvalidateMinMaxQuadCache(Self);
         if GetCliffProxy(X, Y) <> nil then
         begin
           SpacePartition.Remove(GetCliffProxy(X, Y), False);
@@ -743,6 +786,7 @@ begin
             Cell.Flags[I and 1, J and 1] := False;
             Cell.NeedsUpdate := True;
             TerrainData.SetCliffInf(I shr 1, J shr 1, Cell);
+            InvalidateMinMaxQuadCache(Self);
           end;
   end;
 end;
@@ -776,6 +820,7 @@ begin
   CellY := OSWGeometry.Floor(-Y * 2 + Height);
   if Apply then
   begin
+    InvalidateMinMaxQuadCache(Self);
     if Tool.Ramp then
     begin
       Brush.Mode := stRamp; Brush.X := CellX; Brush.Y := CellY; Brush.Apply := True;
@@ -851,6 +896,7 @@ var
 begin
   if Assigned(TerrainData) and Assigned(FHeightField) then
   begin
+    InvalidateMinMaxQuadCache(Self);
     TerrainData.RaiseTerrain(X, Y, Square, Radius, Delta);
     HalfW := TerrainData.Width div 2;
     HalfH := TerrainData.Height div 2;
@@ -886,6 +932,7 @@ var
 begin
   if Assigned(TerrainData) and Assigned(FHeightField) then
   begin
+    InvalidateMinMaxQuadCache(Self);
     TerrainData.LowerTerrain(X, Y, Square, Radius, Delta);
     HalfW := TerrainData.Width div 2;
     HalfH := TerrainData.Height div 2;
@@ -921,6 +968,7 @@ var
 begin
   if Assigned(TerrainData) and Assigned(FHeightField) then
   begin
+    InvalidateMinMaxQuadCache(Self);
     TerrainData.Plateau(X, Y, Circular, Radius, Apply);
     HalfW := TerrainData.Width div 2;
     HalfH := TerrainData.Height div 2;
@@ -956,6 +1004,7 @@ var
 begin
   if Assigned(TerrainData) and Assigned(FHeightField) then
   begin
+    InvalidateMinMaxQuadCache(Self);
     TerrainData.Smooth(X, Y, Circular, Radius);
     HalfW := TerrainData.Width div 2;
     HalfH := TerrainData.Height div 2;
@@ -991,6 +1040,7 @@ var
 begin
   if Assigned(TerrainData) and Assigned(FHeightField) then
   begin
+    InvalidateMinMaxQuadCache(Self);
     TerrainData.RandomHeight(X, Y, Circular, Radius, Amplitude);
     HalfW := TerrainData.Width div 2;
     HalfH := TerrainData.Height div 2;
@@ -1025,6 +1075,7 @@ var HasBorders: Integer;
 begin
   if Assigned(TerrainData) then
   begin
+    InvalidateMinMaxQuadCache(Self);
     Stream.Read(HasBorders, 4);
     TerrainData.LoadAsBinary(Stream, Legacy);
     FWidth := TerrainData.Width;
@@ -1374,35 +1425,166 @@ end;
 { @routine $81096C TXTerrain_GetMinMaxHeightInQuad }
 procedure TXTerrain.GetMinMaxHeightInQuad(var Minimum, Maximum: Single; const Quad: TXQuadrangle);
 var
-  MinX, MaxX, MinY, MaxY, I, J, X, Y: Integer;
+  TD: TXTerrainData;
+  BlockSize, HalfBlocksX, HalfBlocksY, BlocksW, BlocksH: Integer;
+  MinX, MaxX, MinY, MaxY, MinBX, MaxBX, MinBY, MaxBY, I, X, Y, SlotIdx: Integer;
+  InvBlockSize, QMinX, QMaxX, QMinZ, QMaxZ, V, LocalMin, LocalMax: Single;
+  HadOutOfBounds, CurChangedFlag: Boolean;
+  CurBlockBoundsPtr: Pointer;
+  ColPtr: PXMinMaxQuadInf;
+  CacheSlot: PMinMaxQuadCacheSlot;
 begin
-  MaxX := -High(Integer);
-  MaxY := -High(Integer);
-  MinX := High(Integer);
-  MinY := High(Integer);
-  for I := 0 to 3 do
+  TD := TerrainData;
+  if (TD = nil) or (TD.BlockSize <= 0) then
   begin
-    if MinX > OSWGeometry.Floor(Quad[I][0] / TerrainData.BlockSize) then
-      MinX := OSWGeometry.Floor(Quad[I][0] / TerrainData.BlockSize);
-    if MinY > OSWGeometry.Floor(Quad[I][2] / TerrainData.BlockSize) then
-      MinY := OSWGeometry.Floor(Quad[I][2] / TerrainData.BlockSize);
-    if MaxX < OSWGeometry.Ceil(Quad[I][0] / TerrainData.BlockSize) then
-      MaxX := OSWGeometry.Ceil(Quad[I][0] / TerrainData.BlockSize);
-    if MaxY < OSWGeometry.Ceil(Quad[I][2] / TerrainData.BlockSize) then
-      MaxY := OSWGeometry.Ceil(Quad[I][2] / TerrainData.BlockSize);
+    Minimum := 3.4e38;
+    Maximum := -3.4e38;
+    Exit;
   end;
-  Minimum := 3.4e38;
-  Maximum := -3.4e38;
-  for I := MinX to MaxX do
-    for J := MinY to MaxY do
+
+  BlockSize := TD.BlockSize;
+  InvBlockSize := 1.0 / BlockSize;
+
+  QMinX := Quad[0][0];
+  QMaxX := QMinX;
+  QMinZ := Quad[0][2];
+  QMaxZ := QMinZ;
+  for I := 1 to 3 do
+  begin
+    V := Quad[I][0];
+    if V < QMinX then QMinX := V
+    else if V > QMaxX then QMaxX := V;
+    V := Quad[I][2];
+    if V < QMinZ then QMinZ := V
+    else if V > QMaxZ then QMaxZ := V;
+  end;
+
+  MinX := OSWGeometry.Floor(QMinX * InvBlockSize);
+  MaxX := OSWGeometry.Ceil(QMaxX * InvBlockSize);
+  MinY := OSWGeometry.Floor(QMinZ * InvBlockSize);
+  MaxY := OSWGeometry.Ceil(QMaxZ * InvBlockSize);
+
+  HalfBlocksX := (Width div 2) div BlockSize;
+  HalfBlocksY := (Height div 2) div BlockSize;
+  BlocksW := TD.Width div BlockSize + 1;
+  if Length(TD.BlockBounds) < BlocksW then
+    BlocksW := Length(TD.BlockBounds);
+  if BlocksW > 0 then
+  begin
+    BlocksH := TD.Height div BlockSize + 1;
+    if Length(TD.BlockBounds[0]) < BlocksH then
+      BlocksH := Length(TD.BlockBounds[0]);
+  end
+  else
+    BlocksH := 0;
+
+  MinBX := MinX + HalfBlocksX;
+  MaxBX := MaxX + HalfBlocksX;
+  MinBY := HalfBlocksY - MaxY;
+  MaxBY := HalfBlocksY - MinY;
+
+  if (MinBX > MaxBX) or (MinBY > MaxBY) then
+  begin
+    Minimum := 3.4e38;
+    Maximum := -3.4e38;
+    Exit;
+  end;
+
+  HadOutOfBounds := (MinBX < 0) or (MaxBX >= BlocksW) or (MinBY < 0) or (MaxBY >= BlocksH);
+  if MinBX < 0 then MinBX := 0;
+  if MaxBX >= BlocksW then MaxBX := BlocksW - 1;
+  if MinBY < 0 then MinBY := 0;
+  if MaxBY >= BlocksH then MaxBY := BlocksH - 1;
+
+  CurChangedFlag := (FHeightField <> nil) and FHeightField.ChangedFlag;
+  CurBlockBoundsPtr := Pointer(TD.BlockBounds);
+
+  // 2-slot LRU cache (avoids FarQuad/VisibleQuad thrashing inside CalculateQuadrangle)
+  for SlotIdx := 0 to 1 do
+  begin
+    CacheSlot := @gMinMaxQuadCache[SlotIdx];
+    if CacheSlot^.Valid and (CacheSlot^.Terrain = Pointer(Self)) then
     begin
-      X := I + Width div 2 div TerrainData.BlockSize;
-      Y := Height div 2 div TerrainData.BlockSize - J;
-      if TerrainData.GetMinHeightData(X, Y) < Minimum then
-        Minimum := TerrainData.GetMinHeightData(X, Y);
-      if TerrainData.GetMaxHeightData(X, Y) > Maximum then
-        Maximum := TerrainData.GetMaxHeightData(X, Y);
+      if (CacheSlot^.TerrainData <> Pointer(TD)) or
+         (CacheSlot^.BlockBoundsPtr <> CurBlockBoundsPtr) or
+         (CacheSlot^.Width <> Width) or
+         (CacheSlot^.Height <> Height) or
+         (CacheSlot^.BlockSize <> BlockSize) or
+         (CacheSlot^.BoundsValidSnap and (not TD.BoundsValid)) or
+         ((not CacheSlot^.TextureDirtySnap) and TD.TextureDirty) or
+         ((not CacheSlot^.ChangedFlagSnap) and CurChangedFlag) then
+        CacheSlot^.Valid := False
+      else
+      begin
+        if TD.BoundsValid then CacheSlot^.BoundsValidSnap := True;
+        if not TD.TextureDirty then CacheSlot^.TextureDirtySnap := False;
+        if not CurChangedFlag then CacheSlot^.ChangedFlagSnap := False;
+        if (CacheSlot^.MinBX = MinBX) and
+           (CacheSlot^.MaxBX = MaxBX) and
+           (CacheSlot^.MinBY = MinBY) and
+           (CacheSlot^.MaxBY = MaxBY) and
+           (CacheSlot^.HadOutOfBounds = HadOutOfBounds) then
+        begin
+          Minimum := CacheSlot^.MinHeight;
+          Maximum := CacheSlot^.MaxHeight;
+          gMinMaxQuadCacheNext := 1 - SlotIdx;
+          Exit;
+        end;
+      end;
     end;
+  end;
+
+  if HadOutOfBounds then
+  begin
+    LocalMin := 0.0;
+    LocalMax := 0.0;
+  end
+  else
+  begin
+    LocalMin := 3.4e38;
+    LocalMax := -3.4e38;
+  end;
+
+  if (MinBX <= MaxBX) and (MinBY <= MaxBY) then
+  begin
+    for X := MinBX to MaxBX do
+    begin
+      ColPtr := PXMinMaxQuadInf(@TD.BlockBounds[X, MinBY]);
+      for Y := MinBY to MaxBY do
+      begin
+        if not ColPtr^.Valid then
+          TD.UpdateMinMaxHeightData(X, Y);
+        if ColPtr^.MinHeight < LocalMin then
+          LocalMin := ColPtr^.MinHeight;
+        if ColPtr^.MaxHeight > LocalMax then
+          LocalMax := ColPtr^.MaxHeight;
+        Inc(ColPtr);
+      end;
+    end;
+  end;
+
+  SlotIdx := gMinMaxQuadCacheNext;
+  gMinMaxQuadCacheNext := 1 - SlotIdx;
+  gMinMaxQuadCache[SlotIdx].Valid := True;
+  gMinMaxQuadCache[SlotIdx].Terrain := Pointer(Self);
+  gMinMaxQuadCache[SlotIdx].TerrainData := Pointer(TD);
+  gMinMaxQuadCache[SlotIdx].BlockBoundsPtr := CurBlockBoundsPtr;
+  gMinMaxQuadCache[SlotIdx].Width := Width;
+  gMinMaxQuadCache[SlotIdx].Height := Height;
+  gMinMaxQuadCache[SlotIdx].BlockSize := BlockSize;
+  gMinMaxQuadCache[SlotIdx].BoundsValidSnap := TD.BoundsValid;
+  gMinMaxQuadCache[SlotIdx].TextureDirtySnap := TD.TextureDirty;
+  gMinMaxQuadCache[SlotIdx].ChangedFlagSnap := CurChangedFlag;
+  gMinMaxQuadCache[SlotIdx].MinBX := MinBX;
+  gMinMaxQuadCache[SlotIdx].MaxBX := MaxBX;
+  gMinMaxQuadCache[SlotIdx].MinBY := MinBY;
+  gMinMaxQuadCache[SlotIdx].MaxBY := MaxBY;
+  gMinMaxQuadCache[SlotIdx].HadOutOfBounds := HadOutOfBounds;
+  gMinMaxQuadCache[SlotIdx].MinHeight := LocalMin;
+  gMinMaxQuadCache[SlotIdx].MaxHeight := LocalMax;
+
+  Minimum := LocalMin;
+  Maximum := LocalMax;
 end;
 { @end $81096C }
 

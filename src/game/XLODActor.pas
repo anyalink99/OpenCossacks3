@@ -250,6 +250,10 @@ type
     procedure CreateActorList; // @unbound
     procedure SetActorListToStrings(Strings: TStrings); // @unbound
     procedure AddFromFile(const Path: AnsiString); // @unbound
+    {$IFDEF FPC}{$IFNDEF LINUX}
+    function TrySubmitInstancedMesh(var RCI: TRenderContextInfo; const ModelMat: TMatrix;
+      const TeamColor: TVector; TexId: Cardinal; AlphaTest: Single; TwoSided: Boolean): Boolean;
+    {$ENDIF}{$ENDIF}
   published
     property LODCount: Integer read GetLODCount;
     property LODIndex: Integer read FLODIndex write SetLODIndex;
@@ -292,6 +296,7 @@ function GetCurrentDrawMeshObjectsData: TXMeshObjectsData; // @addr $560AEC
 implementation
 
 uses XMisc, OSWXOpenGL, OSWOpenGL, XTypes, debug, OSWApplicationFileIO, OSWContext, OSWFileOSM
+  {$IFDEF FPC}{$IFNDEF LINUX}, XGPUInstancer{$ENDIF}{$ENDIF}
   {$IFDEF EDITOR}, XConst{$ENDIF};
 
 var
@@ -328,6 +333,23 @@ begin
   for I := 0 to cPoolSkinCacheSize - 1 do
     gPoolSkinCache[I].Mesh := nil;
 end;
+
+{$IFNDEF LINUX}
+procedure InvalidateActorItemGpuCache(Item: TXLODActorItem);
+var
+  I: Integer;
+  Meshes: TMeshObjectList;
+begin
+  if (Item = nil) or (Item.MeshData = nil) then Exit;
+  Meshes := Item.MeshData.MeshObjects;
+  if Meshes <> nil then
+    for I := 0 to Meshes.Count - 1 do
+      if Meshes.List^[I] <> nil then
+        GpuInstancerInvalidateMesh(Meshes.List^[I]);
+  GpuInstancerInvalidateMesh(Item.MeshData);
+  GpuInstancerInvalidateMesh(Item);
+end;
+{$ENDIF}
 
 function FastPoolSkinnedFrameToDrawArrays(Mesh: TSkinnedMeshObject; Frame: Integer;
   const Matrix: TMatrix; OutVertices, OutNormals, OutTexCoords: PAffineVectorArray;
@@ -753,6 +775,9 @@ destructor TXLODActorItem.Destroy;
 begin
   {$IFDEF FPC}
   InvalidatePoolSkinCache;
+  {$IFNDEF LINUX}
+  InvalidateActorItemGpuCache(Self);
+  {$ENDIF}
   if (Owner <> nil) and (Owner.Owner <> nil) and (Owner.Owner.FCurrentItem = Self) then
     Owner.Owner.FCurrentItem := nil;
   {$ENDIF}
@@ -822,6 +847,9 @@ end;
 procedure TXLODActorItem.ClearHandleList;
 var I: Integer;
 begin
+  {$IFDEF FPC}{$IFNDEF LINUX}
+  InvalidateActorItemGpuCache(Self);
+  {$ENDIF}{$ENDIF}
   if OwnsHandles then
     for I := MeshData.Handles.Count - 1 downto 0 do
       if Assigned(MeshData.Handles[I]) then TOSWContextHandle(MeshData.Handles[I]).DestroyHandle;
@@ -830,6 +858,9 @@ end;
 { @routine $560C28 TXLODActorItem_DestroyHandleList }
 procedure TXLODActorItem.DestroyHandleList;
 begin
+  {$IFDEF FPC}{$IFNDEF LINUX}
+  InvalidateActorItemGpuCache(Self);
+  {$ENDIF}{$ENDIF}
   if OwnsHandles then MeshData.Handles.Clean;
 end;
 { @end $560C28 }
@@ -1171,6 +1202,9 @@ procedure TXLODActorItem.StructureChanged;
 begin
   {$IFDEF FPC}
   InvalidatePoolSkinCache;
+  {$IFNDEF LINUX}
+  InvalidateActorItemGpuCache(Self);
+  {$ENDIF}
   {$ENDIF}
   DestroyHandleList;
   DimensionsValid := False;
@@ -1989,6 +2023,9 @@ end;
 { @routine $562CB8 TXLODActor_Destroy }
 destructor TXLODActor.Destroy;
 begin
+  {$IFDEF FPC}{$IFNDEF LINUX}
+  GpuInstancerInvalidateMesh(Self);
+  {$ENDIF}{$ENDIF}
   Animations.Destroy;
   DestroyActorList;
   ShaderLODList.Destroy;
@@ -2748,6 +2785,9 @@ var
 begin
   {$IFDEF FPC}
   InvalidatePoolSkinCache;
+  {$IFNDEF LINUX}
+  GpuInstancerInvalidateMesh(Self);
+  {$ENDIF}
   {$ENDIF}
   for I := 0 to GetActorCount - 1 do
     TXLODActorCollection(Actors.Get(I)).DestroyLODHandleList;
@@ -4347,9 +4387,42 @@ end;
 procedure TXLODActor.EndPoolRenderDrawArrays(var RCI: TRenderContextInfo);
 var
   UseColors, UseCVA: Boolean;
+  {$IFDEF FPC}{$IFNDEF LINUX}
+  NormPtr, UVPtr: PAffineVector;
+  ColPtr: PVector;
+  {$ENDIF}{$ENDIF}
 begin
   if (PooledMeshData = nil) or (PooledMeshData.PooledVertexCount <= 0) then Exit;
   {$IFDEF FPC}
+  {$IFNDEF LINUX}
+  if Assigned(PooledMeshData.PooledPositions) and (PooledMeshData.PooledPositions.Data <> nil) then
+  begin
+    UseColors := (not RCI.IgnoreMaterials) and
+      Assigned(PooledMeshData.PooledColors) and (PooledMeshData.PooledColors.Data <> nil) and
+      (GotColors or (PooledMeshData.PooledColors.Count = PooledMeshData.PooledPositions.Count));
+    if (not RCI.IgnoreMaterials) and Assigned(PooledMeshData.PooledNormals) then
+      NormPtr := PAffineVector(PooledMeshData.PooledNormals.Data)
+    else
+      NormPtr := nil;
+    if Assigned(PooledMeshData.PooledTexCoords) then
+      UVPtr := PAffineVector(PooledMeshData.PooledTexCoords.Data)
+    else
+      UVPtr := nil;
+    if UseColors then
+      ColPtr := PVector(PooledMeshData.PooledColors.Data)
+    else
+      ColPtr := nil;
+    if GpuStreamDrawPooledArrays(
+         PooledMeshData.PooledVertexCount,
+         PAffineVector(PooledMeshData.PooledPositions.Data),
+         NormPtr,
+         UVPtr,
+         ColPtr,
+         RCI.IgnoreMaterials,
+         UseColors) then
+      Exit;
+  end;
+  {$ENDIF}
   { Single-pass glDrawArrays gains nothing from legacy EXT_compiled_vertex_array
     and avoiding glLockArraysEXT eliminates synchronous driver copy overhead
     and the 65535-vertex lock ceiling. }
@@ -4516,11 +4589,182 @@ begin
 end;
 { @end $5674DC }
 
+{$IFDEF FPC}{$IFNDEF LINUX}
+function TXLODActor.TrySubmitInstancedMesh(var RCI: TRenderContextInfo; const ModelMat: TMatrix;
+  const TeamColor: TVector; TexId: Cardinal; AlphaTest: Single; TwoSided: Boolean): Boolean;
+var
+  CurItem: TXLODActorItem;
+  Meshes: TMeshObjectList;
+  Mesh: TMeshObject;
+  Group: TFaceGroup;
+  IdxGroup: TFGVertexIndexList;
+  VntGroup: TFGVertexNormalTexIndexList;
+  MorphTarget: TMeshMorphTarget;
+  ScaleF, Frame, First, Last, Following, MeshFrame: Integer;
+  FinalMat, FrameMat: TMatrix;
+  Positions, Normals, TexCoords: PAffineVectorArray;
+  PosCount, NormCount, TexCount, IdxCount: Integer;
+  VertIdxs, NormIdxs, TexIdxs: PIntegerVector;
+  PerIndexUV: Boolean;
+  BuiltVerts: TGpuVertexDynArray;
+  BuiltIdxs: TCardinalDynArray;
+begin
+  Result := False;
+  if not GpuInstancerIsAvailable then Exit;
+  if (NormalsOrientation <> mnoDefault) or GotColors then Exit;
+
+  CurItem := FCurrentItem;
+  if CurItem = nil then CurItem := GetCurrentLODActorItem;
+  if (CurItem = nil) or (CurItem.MeshData = nil) then Exit;
+
+  Meshes := CurItem.MeshData.MeshObjects;
+  if (Meshes = nil) or (Meshes.Count <> 1) or (Meshes.MeshMode = 2) then Exit;
+
+  Mesh := TMeshObject(Meshes.List^[0]);
+  if (Mesh = nil) or (Mesh.FaceGroups = nil) or (Mesh.FaceGroups.Count <> 1) then Exit;
+
+  Group := TFaceGroup(Mesh.FaceGroups.List^[0]);
+  if not (Group is TFGVertexIndexList) then Exit;
+  IdxGroup := TFGVertexIndexList(Group);
+  if IdxGroup.Mode <> fgmmTriangles then Exit;
+  IdxCount := IdxGroup.VertexIndices.Count;
+  if (IdxCount < 3) or ((IdxCount mod 3) <> 0) then Exit;
+
+  First := 0;
+  Last := 0;
+  ScaleF := ScaleFrames;
+  if ScaleF <= 1 then
+  begin
+    Frame := CurrentFrame;
+    if FActorType <> aarNone then
+    begin
+      First := StartFrame;
+      Last := EndFrame;
+      if Frame > Last then Frame := Last
+      else if Frame < First then Frame := First;
+    end;
+  end
+  else
+  begin
+    Frame := CurrentFrame div ScaleF;
+    if FActorType <> aarNone then
+    begin
+      First := (StartFrame + (ScaleF - 1)) div ScaleF;
+      Last := (EndFrame - (ScaleF - 1)) div ScaleF;
+      if Frame > Last then Frame := Last
+      else if Frame < First then Frame := First;
+    end;
+  end;
+
+  if FActorType = aarTransform then
+  begin
+    if (CurrentFrameBlend > -1) or (FRootFrame = nil) or (FRootFrame.LocalMatrixList = nil) or
+       (Frame < 0) or (Frame >= FRootFrame.SkeletonCount) then
+      Exit;
+    if (CurItem.FrameInterpolation = afpNone) or (AnimationMode = aamNone) then
+      FinalMat := MatrixMultiply(FRootFrame.LocalMatrixList^[Frame], ModelMat)
+    else
+    begin
+      if ScaleF <= 1 then Following := NextFrameIndex else Following := NextFrameIndex div ScaleF;
+      if Following > Last then Following := Last
+      else if Following < First then Following := First;
+      FrameMat := GetTransformationFrameListMatrix(Frame, Following, CurrentFrameDelta);
+      FinalMat := MatrixMultiply(FrameMat, ModelMat);
+    end;
+    MeshFrame := 0;
+  end
+  else
+  begin
+    if (FActorType = aarMorph) and (AnimationMode <> aamNone) and
+       (CurItem.FrameInterpolation = afpLinear) and
+       (CurrentFrameDelta > 0.001) and (CurrentFrameDelta < 0.999) then
+      Exit;
+    FinalMat := ModelMat;
+    if (Mesh is TMorphableMeshObject) and
+       (TMorphableMeshObject(Mesh).MorphTargets.Count > 1) and
+       (Frame > 0) and (Frame < TMorphableMeshObject(Mesh).MorphTargets.Count) then
+      MeshFrame := Frame
+    else
+      MeshFrame := 0;
+  end;
+
+  { Hot path: static mesh VBO/IBO is already cached in VRAM -> zero vertex touching }
+  if GpuInstancerHasCachedMesh(Mesh, 0, MeshFrame) then
+  begin
+    Result := GpuInstancerSubmitStaticMesh(
+      Mesh, 0, MeshFrame, RCI.CurrentLibMaterial,
+      TexId, AlphaTest, TwoSided, FinalMat, TeamColor);
+    if Result then
+      vMeshesTriangleCount := vMeshesTriangleCount + Group.TriangleCount;
+    Exit;
+  end;
+
+  { Cold path (once per unique static mesh/LOD/frame): pack interleaved VBO + IBO and upload }
+  if (MeshFrame > 0) and (Mesh is TMorphableMeshObject) and
+     (MeshFrame < TMorphableMeshObject(Mesh).MorphTargets.Count) then
+  begin
+    MorphTarget := TMorphableMeshObject(Mesh).MorphTargets.GetMeshMorphTarget(MeshFrame);
+    Positions := MorphTarget.Vertices.Data;
+    PosCount  := MorphTarget.Vertices.Count;
+    Normals   := MorphTarget.Normals.Data;
+    NormCount := MorphTarget.Normals.Count;
+  end
+  else
+  begin
+    Positions := Mesh.Vertices.Data;
+    PosCount  := Mesh.Vertices.Count;
+    Normals   := Mesh.Normals.Data;
+    NormCount := Mesh.Normals.Count;
+  end;
+
+  VertIdxs := IdxGroup.VertexIndices.Data;
+  NormIdxs := nil;
+  TexIdxs  := nil;
+  PerIndexUV := False;
+  if Group is TFGIndexTexCoordList then
+  begin
+    TexCoords  := TFGIndexTexCoordList(Group).TexCoords.Data;
+    TexCount   := TFGIndexTexCoordList(Group).TexCoords.Count;
+    PerIndexUV := True;
+  end
+  else if Group is TFGVertexNormalTexIndexList then
+  begin
+    VntGroup  := TFGVertexNormalTexIndexList(Group);
+    TexCoords := Mesh.TexCoords.Data;
+    TexCount  := Mesh.TexCoords.Count;
+    if VntGroup.NormalIndices.Count > 0 then NormIdxs := VntGroup.NormalIndices.Data;
+    if VntGroup.TexCoordIndices.Count > 0 then TexIdxs := VntGroup.TexCoordIndices.Data;
+  end
+  else
+  begin
+    TexCoords := Mesh.TexCoords.Data;
+    TexCount  := Mesh.TexCoords.Count;
+  end;
+
+  if not GpuInstancerBuildInterleavedVertices(
+       Positions, PosCount, Normals, NormCount, TexCoords, TexCount,
+       VertIdxs, NormIdxs, TexIdxs, IdxCount, PerIndexUV,
+       BuiltVerts, BuiltIdxs) then
+    Exit;
+  if (Length(BuiltVerts) <= 0) or (Length(BuiltIdxs) <= 0) then Exit;
+
+  Result := GpuInstancerSubmitStaticMesh(
+    Mesh, 0, MeshFrame, RCI.CurrentLibMaterial,
+    TexId, AlphaTest, TwoSided, FinalMat, TeamColor,
+    @BuiltVerts[0], Length(BuiltVerts), @BuiltIdxs[0], Length(BuiltIdxs));
+  if Result then
+    vMeshesTriangleCount := vMeshesTriangleCount + Group.TriangleCount;
+end;
+{$ENDIF}{$ENDIF}
+
 // @unit-initialization $567530
 // @unit-finalization $5674E8
 initialization
 {$IFDEF FPC}
 finalization
+  {$IFNDEF LINUX}
+  GpuInstancerInvalidateAll;
+  {$ENDIF}
   InvalidatePoolSkinCache;
   gPoolScratchPos := nil;
   gPoolScratchNorm := nil;

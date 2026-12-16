@@ -1,5 +1,11 @@
 unit XHeightField;
 
+{$IFDEF FPC}
+  {$IFNDEF LINUX}
+    {$DEFINE HF_USE_VBO}
+  {$ENDIF}
+{$ENDIF}
+
 interface
 
 uses OSWVectorTypes, Classes, XTile, OSWMisc, XCover, XSeason, OSWState, OSWContext, XShadowMap, OSWGraph, XViewFrustum, Math, OSWScene, OSWGeometry, OSWTexture, OSWPersistentClasses, XTerrainData;
@@ -34,6 +40,27 @@ type
     SecondTextureCoords: TTexPointQuad; // @offset $30
   end;
   TMultMaterialQuadDataArray = array of TMultMaterialQuadData;
+{$IFDEF HF_USE_VBO}
+  PMultMaterialVertexData = ^TMultMaterialVertexData;
+  PMultMaterialQuadData = ^TMultMaterialQuadData;
+
+  TXHeightFieldDetailVertex = packed record
+    Pos: TVector3f;       // offset  0, 12 bytes
+    Normal: TVector3f;    // offset 12, 12 bytes
+    Color: TVector4f;     // offset 24, 16 bytes
+    UV0: TTexPoint;       // offset 40,  8 bytes
+    UV1: TTexPoint;       // offset 48,  8 bytes
+  end;                    // total  56 bytes
+  PXHeightFieldDetailVertex = ^TXHeightFieldDetailVertex;
+
+  TXHeightFieldDepthVertex = packed record
+    Pos: TVector3f;       // offset  0, 12 bytes
+    Normal: TVector3f;    // offset 12, 12 bytes
+    Color: TVector4f;     // offset 24, 16 bytes
+    UV0: TTexPoint;       // offset 40,  8 bytes
+  end;                    // total  48 bytes
+  PXHeightFieldDepthVertex = ^TXHeightFieldDepthVertex;
+{$ENDIF}
   TMultMaterialGroupData = record // @size $10
     MaterialIndex: Integer; // @offset $00
     Mode: TMaterialDepth; // @offset $04
@@ -78,6 +105,11 @@ type
     Groups: TMultMaterialGroupDataArray; // @offset $1C0
     GroupCount: Integer; // @offset $1C4
     Owner: TXHeightField; // @offset $1C8
+{$IFDEF HF_USE_VBO}
+    DetailVBOScratch: array of TXHeightFieldDetailVertex;
+    DepthVBOScratch: array of TXHeightFieldDepthVertex;
+    CliffProxyFlags: array of Boolean;
+{$ENDIF}
     constructor Create(AOwner: TXHeightField); // @addr $81A918
     destructor Destroy; override; // @addr $81A978
     procedure AddQuad(Face: TMultMaterialQuadData; MaterialIndex: Integer; Mode: TMaterialDepth); // @addr $81AA3C @ida "void __userpurge $name(void* Self@<eax>, TMultMaterialQuadData* Face@<edx>, int MaterialIndex@<ecx>, unsigned char Mode);"
@@ -97,6 +129,11 @@ type
     MaterialIndex: Integer; // @offset $04
     DisplayList: TOSWListHandle; // @offset $08
     Sector: TXHeightFieldSector; // @offset $0C
+{$IFDEF HF_USE_VBO}
+    VBOFirstVertex: Integer;
+    VBOVertexCount: Integer;
+    IsMultiTex: Boolean;
+{$ENDIF}
   end;
 
   TXHeightFieldSector = class(TObject) // @size $30
@@ -122,6 +159,11 @@ type
     Dirty: Boolean; // @offset $24
     DetailTriangleCount: Integer; // @offset $28
     TriangleCount: Integer; // @offset $2C
+{$IFDEF HF_USE_VBO}
+    DetailVBO: TOSWVBOArrayBufferHandle;
+    DepthVBO: TOSWVBOArrayBufferHandle;
+    DepthVertexCount: Integer;
+{$ENDIF}
   end;
   THeightFieldState = (hfsDataSourceResized); // @size $01
   THeightFieldStates = set of THeightFieldState; // @size $01
@@ -236,6 +278,31 @@ implementation
 
 uses Types, XCliff, OSWXOpenGL, XBaseActor, OSWOpenGL, XMap, XLightShader, XTerrain, XTerrainBorders, XMath;
 
+{$IFDEF HF_USE_VBO}
+const
+  HF_GL_TRIANGLES           = $0004;
+  HF_GL_TRIANGLE_STRIP      = $0005;
+  HF_GL_FLOAT               = $1406;
+  HF_GL_VERTEX_ARRAY        = $8074;
+  HF_GL_NORMAL_ARRAY        = $8075;
+  HF_GL_COLOR_ARRAY         = $8076;
+  HF_GL_TEXTURE_COORD_ARRAY = $8078;
+  HF_GL_TEXTURE0_ARB        = $84C0;
+  HF_GL_TEXTURE1_ARB        = $84C1;
+  HF_GL_ARRAY_BUFFER_ARB    = $8892;
+  HF_GL_STATIC_DRAW_ARB     = $88E4;
+
+function CanUseTerrainVBO: Boolean; inline;
+begin
+  Result := GL_ARB_vertex_buffer_object and
+            Assigned(glGenBuffersARB) and
+            Assigned(glBindBufferARB) and
+            Assigned(glBufferDataARB) and
+            Assigned(glDeleteBuffersARB) and
+            Assigned(glClientActiveTextureARB);
+end;
+{$ENDIF}
+
 { @routine $8127B8 TXHeightField_CreateMultMaterialLibrary }
 procedure TXHeightField.CreateMultMaterialLibrary;
 begin
@@ -343,6 +410,10 @@ var
   CornerX, CornerY, LayerCount: Byte;
   Found: Boolean;
   Tile: TXTileBlock;
+{$IFDEF HF_USE_VBO}
+  TileX, RawY, TileY: Integer;
+  CliffProxy: TXCliffProxy;
+{$ENDIF}
 
   // @nested $812B4C IssueMultMatArElement
   procedure IssueMultMatArElement(Index, Material: Byte; Width, Height, TileSize: Integer; U, V: Single; Rotation: Byte; FlipV, Reverse: Boolean; LayerMode: TMaterialDepth); // @addr $812B4C
@@ -428,6 +499,18 @@ begin
   Count := 0;
   if not Assigned(TerrainData) then Exit;
   if not Assigned(TerrainSet) then Exit;
+{$IFDEF HF_USE_VBO}
+  TileX := OSWGeometry.Round(X) + TerrainData.Width div 2;
+  RawY := OSWGeometry.Round(Y) + TerrainData.Height div 2;
+  TileY := TerrainData.Height - RawY;
+  CliffProxy := TerrainData.GetCliffProxy(TileX, TileY);
+  if Assigned(CliffProxy) and Assigned(CliffProxy.MasterObject) then Exit;
+  Cell := TerrainData.GetTileInf(TileX, TileY);
+  for CornerX := 0 to 1 do
+    for CornerY := 0 to 1 do
+      TerrainData.CliffInNeighbourhood(TileX * 2 + CornerX,
+        (TileY + CornerY) * 2, Cell.Corners[CornerX, CornerY]);
+{$ELSE}
   Cliff := TerrainData.GetCliffInf(OSWGeometry.Round(X) + TerrainData.Width div 2, TerrainData.Height - (OSWGeometry.Round(Y) + TerrainData.Height div 2));
   NormalizeCliffInf(Cliff);
   if Assigned(TerrainData.GetCliffProxy(OSWGeometry.Round(X) + TerrainData.Width div 2, TerrainData.Height - (OSWGeometry.Round(Y) + TerrainData.Height div 2))) and
@@ -439,6 +522,7 @@ begin
     for CornerY := 0 to 1 do
       TerrainData.CliffInNeighbourhood((OSWGeometry.Round(X) + TerrainData.Width div 2) * 2 + CornerX,
         (TerrainData.Height - (OSWGeometry.Round(Y) + TerrainData.Height div 2) + CornerY) * 2, Cell.Corners[CornerX, CornerY]);
+{$ENDIF}
   DistinctCount := 0;
   for I := 0 to 3 do
   begin
@@ -496,8 +580,13 @@ begin
         end;
       tsDouble:
         begin
+{$IFDEF HF_USE_VBO}
+          SrcX := (TileX mod Tile.FRows) * Tile.FTileSize;
+          SrcY := (RawY mod Tile.FRows) * Tile.FTileSize;
+{$ELSE}
           SrcX := ((OSWGeometry.Round(X) + TerrainData.Width div 2) mod Tile.FRows) * Tile.FTileSize;
           SrcY := ((OSWGeometry.Round(Y) + TerrainData.Height div 2) mod Tile.FRows) * Tile.FTileSize;
+{$ENDIF}
           IssueMultMatArElement(LayerCount, Tile.FLibMatIndex, Tile.TileWidth, Tile.TileHeight, Tile.FTileSize, SrcX, SrcY, 0, False, True, tex1);
           if J = 0 then
           begin
@@ -738,10 +827,14 @@ const
 var
   Minimum, Maximum: TAffineVector;
   BoundsFirst, BoundsLast: TPoint;
-  X, Y, I: Integer;
+  X, Y, I, HalfW, HalfH, ActiveCount: Integer;
   Sector: TXHeightFieldSector;
   WasColorMaterial, WasCullFace: Boolean;
   FrontMode, BackMode, OldFace, OldMode: Cardinal;
+  ActiveListPtr: PPointerObjectList;
+{$IFDEF HF_USE_VBO}
+  UseVBO, UseNormalsAndTex, UseColorArray, NeedDepth: Boolean;
+{$ENDIF}
 begin
   if not Assigned(TerrainData) or (TerrainData.Width = 0) or (TerrainData.Height = 0) or not Assigned(MaterialLibrary) then Exit;
   if Assigned(OnGetHeight) then Cache.OnGetHeight := OnGetHeight
@@ -755,21 +848,37 @@ begin
   BoundsLast.X := PositionXToIndexSector(Maximum[0]);
   BoundsLast.Y := PositionYToIndexSector(Maximum[2]);
   Cache.InitializeIgnoreMaterials(StepX, StepY, SectorSize);
+  HalfW := TerrainData.Width div 2;
+  HalfH := TerrainData.Height div 2;
+{$IFDEF HF_USE_VBO}
+  UseVBO := CanUseTerrainVBO;
+{$ENDIF}
   for X := BoundsFirst.X to BoundsLast.X do
   begin
-    Cache.SetColumnInfo(X, X * SectorSize - TerrainData.Width div 2, (X + 1) * SectorSize - TerrainData.Width div 2);
+    Cache.SetColumnInfo(X, X * SectorSize - HalfW, (X + 1) * SectorSize - HalfW);
     for Y := BoundsFirst.Y to BoundsLast.Y do
     begin
       Sector := Sectors[X, Y];
       if Sector.Dirty then
       begin
-        Cache.SetRowInfoAndPrepare(Y, -(Y + 1) * SectorSize + TerrainData.Height div 2, -Y * SectorSize + TerrainData.Height div 2);
+        Cache.SetRowInfoAndPrepare(Y, -(Y + 1) * SectorSize + HalfH, -Y * SectorSize + HalfH);
         Sector.RebuildSector(Cache, CacheMode);
       end
-      else if Sector.GetHandle = 0 then
+      else
       begin
-        Cache.SetRowInfoAndPrepare(Y, -(Y + 1) * SectorSize + TerrainData.Height div 2, -Y * SectorSize + TerrainData.Height div 2);
-        Sector.RebuildSectorDepth(Cache);
+{$IFDEF HF_USE_VBO}
+        if UseVBO then
+          NeedDepth := (not Assigned(Sector.DepthVBO)) or (Sector.DepthVBO.Handle = 0) or (Sector.DepthVertexCount <= 0)
+        else
+          NeedDepth := Sector.GetHandle = 0;
+        if NeedDepth then
+{$ELSE}
+        if Sector.GetHandle = 0 then
+{$ENDIF}
+        begin
+          Cache.SetRowInfoAndPrepare(Y, -(Y + 1) * SectorSize + HalfH, -Y * SectorSize + HalfH);
+          Sector.RebuildSectorDepth(Cache);
+        end;
       end;
       Cache.ActiveList.Add(Sector);
       TriangleCount := TriangleCount + Sector.TriangleCount;
@@ -795,12 +904,63 @@ begin
       RCI.States.ResetGLMaterialColors;
     end;
   end;
-  if (TerrainMode <> tdmHidden) and (Cache.ActiveList.Count > 0) then
+  ActiveCount := Cache.ActiveList.Count;
+  if (TerrainMode <> tdmHidden) and (ActiveCount > 0) then
   begin
     if not RCI.IgnoreMaterials then FieldMaterial.Apply(RCI);
-    for I := 0 to Cache.ActiveList.Count - 1 do
+    ActiveListPtr := Cache.ActiveList.List;
+{$IFDEF HF_USE_VBO}
+    if UseVBO then
     begin
-      Sector := TXHeightFieldSector(Cache.ActiveList[I]);
+      UseNormalsAndTex := not RCI.IgnoreMaterials;
+      UseColorArray := UseNormalsAndTex and (DrawMode <> hfcmNone);
+      glEnableClientState(HF_GL_VERTEX_ARRAY);
+      if UseNormalsAndTex then
+      begin
+        glEnableClientState(HF_GL_NORMAL_ARRAY);
+        glClientActiveTextureARB(HF_GL_TEXTURE0_ARB);
+        glEnableClientState(HF_GL_TEXTURE_COORD_ARRAY);
+      end;
+      if UseColorArray then
+        glEnableClientState(HF_GL_COLOR_ARRAY);
+      try
+        for I := 0 to ActiveCount - 1 do
+        begin
+          Sector := TXHeightFieldSector(ActiveListPtr^[I]);
+          if Assigned(Sector.DepthVBO) and (Sector.DepthVBO.Handle <> 0) and (Sector.DepthVertexCount > 0) then
+          begin
+            glBindBufferARB(HF_GL_ARRAY_BUFFER_ARB, Cardinal(Sector.DepthVBO.Handle));
+            glVertexPointer(3, HF_GL_FLOAT, SizeOf(TXHeightFieldDepthVertex), Pointer(PtrUInt(0)));
+            if UseNormalsAndTex then
+            begin
+              glNormalPointer(HF_GL_FLOAT, SizeOf(TXHeightFieldDepthVertex), Pointer(PtrUInt(12)));
+              glTexCoordPointer(2, HF_GL_FLOAT, SizeOf(TXHeightFieldDepthVertex), Pointer(PtrUInt(40)));
+            end;
+            if UseColorArray then
+              glColorPointer(4, HF_GL_FLOAT, SizeOf(TXHeightFieldDepthVertex), Pointer(PtrUInt(24)));
+            glDrawArrays(HF_GL_TRIANGLE_STRIP, 0, Sector.DepthVertexCount);
+          end;
+          vMeshesRenderCount := vMeshesRenderCount + 1;
+          vMeshesTriangleCount := vMeshesTriangleCount + Sector.TriangleCount;
+        end;
+      finally
+        glBindBufferARB(HF_GL_ARRAY_BUFFER_ARB, 0);
+        if UseColorArray then
+          glDisableClientState(HF_GL_COLOR_ARRAY);
+        if UseNormalsAndTex then
+        begin
+          glClientActiveTextureARB(HF_GL_TEXTURE0_ARB);
+          glDisableClientState(HF_GL_TEXTURE_COORD_ARRAY);
+          glDisableClientState(HF_GL_NORMAL_ARRAY);
+        end;
+        glDisableClientState(HF_GL_VERTEX_ARRAY);
+      end;
+    end
+    else
+{$ENDIF}
+    for I := 0 to ActiveCount - 1 do
+    begin
+      Sector := TXHeightFieldSector(ActiveListPtr^[I]);
       glCallList(Sector.GetHandle);
       vMeshesRenderCount := vMeshesRenderCount + 1;
       vMeshesTriangleCount := vMeshesTriangleCount + Sector.TriangleCount;
@@ -833,12 +993,16 @@ var
   BoundsFirst, BoundsLast: TPoint;
   VisibleMinimum, VisibleMaximum: TAffineVector;
   VisibleBoundsFirst, VisibleBoundsLast: TPoint;
-  X, Y, I: Integer;
+  X, Y, I, HalfW, HalfH, ActiveCount: Integer;
   Sector: TXHeightFieldSector;
   WasColorMaterial, WasCullFace: Boolean;
   FrontMode, BackMode, OldFace, OldMode: Cardinal;
   Center: TAffineVector;
-  Radius: Single;
+  Radius, HalfWf, HalfHf, HalfSector: Single;
+  ActiveListPtr: PPointerObjectList;
+{$IFDEF HF_USE_VBO}
+  UseVBO, UseColorArray, NeedDepth: Boolean;
+{$ENDIF}
 begin
   if not Assigned(TerrainData) or (TerrainData.Width = 0) or (TerrainData.Height = 0) or not Assigned(MaterialLibrary) then Exit;
   if Assigned(OnGetHeight) then Cache.OnGetHeight := OnGetHeight
@@ -857,28 +1021,47 @@ begin
   VisibleBoundsLast.X := PositionXToIndexSector(VisibleMaximum[0]);
   VisibleBoundsLast.Y := PositionYToIndexSector(VisibleMaximum[2]);
   Cache.InitializeIgnoreMaterials(StepX, StepY, SectorSize);
+  HalfW := TerrainData.Width div 2;
+  HalfH := TerrainData.Height div 2;
+  HalfWf := TerrainData.Width * 0.5;
+  HalfHf := TerrainData.Height * 0.5;
+  HalfSector := SectorSize * 0.5;
+  Radius := Sqrt(Sqr(SectorSize) * 0.5);
+  Center[1] := 0;
+{$IFDEF HF_USE_VBO}
+  UseVBO := CanUseTerrainVBO;
+{$ENDIF}
   for X := BoundsFirst.X to BoundsLast.X do
   begin
-    Cache.SetColumnInfo(X, X * SectorSize - TerrainData.Width div 2, (X + 1) * SectorSize - TerrainData.Width div 2);
+    Cache.SetColumnInfo(X, X * SectorSize - HalfW, (X + 1) * SectorSize - HalfW);
+    Center[0] := X * SectorSize - HalfWf + HalfSector;
     for Y := BoundsFirst.Y to BoundsLast.Y do
     begin
-      Center[0] := IndexSectorXToPosition(X);
-      Center[1] := 0;
-      Center[2] := IndexSectorYToPosition(Y);
-      Radius := Sqrt(Sqr(SectorSize) / 2);
+      Center[2] := Y * SectorSize - HalfHf + HalfSector;
       if (X < VisibleBoundsFirst.X) or (X > VisibleBoundsLast.X) or (Y < VisibleBoundsFirst.Y) or (Y > VisibleBoundsLast.Y) or
          (PlaneEvaluatePoint1(RCI.Frustum.Planes.pFar, Center) <= Radius) then
       begin
         Sector := Sectors[X, Y];
         if Sector.Dirty then
         begin
-          Cache.SetRowInfoAndPrepare(Y, -(Y + 1) * SectorSize + TerrainData.Height div 2, -Y * SectorSize + TerrainData.Height div 2);
+          Cache.SetRowInfoAndPrepare(Y, -(Y + 1) * SectorSize + HalfH, -Y * SectorSize + HalfH);
           Sector.RebuildSector(Cache, CacheMode);
         end
-        else if Sector.GetHandle = 0 then
+        else
         begin
-          Cache.SetRowInfoAndPrepare(Y, -(Y + 1) * SectorSize + TerrainData.Height div 2, -Y * SectorSize + TerrainData.Height div 2);
-          Sector.RebuildSectorDepth(Cache);
+{$IFDEF HF_USE_VBO}
+          if UseVBO then
+            NeedDepth := (not Assigned(Sector.DepthVBO)) or (Sector.DepthVBO.Handle = 0) or (Sector.DepthVertexCount <= 0)
+          else
+            NeedDepth := Sector.GetHandle = 0;
+          if NeedDepth then
+{$ELSE}
+          if Sector.GetHandle = 0 then
+{$ENDIF}
+          begin
+            Cache.SetRowInfoAndPrepare(Y, -(Y + 1) * SectorSize + HalfH, -Y * SectorSize + HalfH);
+            Sector.RebuildSectorDepth(Cache);
+          end;
         end;
         Cache.ActiveList.Add(Sector);
         TriangleCount := TriangleCount + Sector.TriangleCount;
@@ -905,12 +1088,53 @@ begin
       RCI.States.ResetGLMaterialColors;
     end;
   end;
-  if (TerrainMode <> tdmHidden) and (Cache.ActiveList.Count > 0) then
+  ActiveCount := Cache.ActiveList.Count;
+  if (TerrainMode <> tdmHidden) and (ActiveCount > 0) then
   begin
     FieldMaterial.Apply(RCI);
-    for I := 0 to Cache.ActiveList.Count - 1 do
+    ActiveListPtr := Cache.ActiveList.List;
+{$IFDEF HF_USE_VBO}
+    if UseVBO then
     begin
-      Sector := TXHeightFieldSector(Cache.ActiveList[I]);
+      UseColorArray := (DrawMode <> hfcmNone);
+      glEnableClientState(HF_GL_VERTEX_ARRAY);
+      glEnableClientState(HF_GL_NORMAL_ARRAY);
+      glClientActiveTextureARB(HF_GL_TEXTURE0_ARB);
+      glEnableClientState(HF_GL_TEXTURE_COORD_ARRAY);
+      if UseColorArray then
+        glEnableClientState(HF_GL_COLOR_ARRAY);
+      try
+        for I := 0 to ActiveCount - 1 do
+        begin
+          Sector := TXHeightFieldSector(ActiveListPtr^[I]);
+          if Assigned(Sector.DepthVBO) and (Sector.DepthVBO.Handle <> 0) and (Sector.DepthVertexCount > 0) then
+          begin
+            glBindBufferARB(HF_GL_ARRAY_BUFFER_ARB, Cardinal(Sector.DepthVBO.Handle));
+            glVertexPointer(3, HF_GL_FLOAT, SizeOf(TXHeightFieldDepthVertex), Pointer(PtrUInt(0)));
+            glNormalPointer(HF_GL_FLOAT, SizeOf(TXHeightFieldDepthVertex), Pointer(PtrUInt(12)));
+            glTexCoordPointer(2, HF_GL_FLOAT, SizeOf(TXHeightFieldDepthVertex), Pointer(PtrUInt(40)));
+            if UseColorArray then
+              glColorPointer(4, HF_GL_FLOAT, SizeOf(TXHeightFieldDepthVertex), Pointer(PtrUInt(24)));
+            glDrawArrays(HF_GL_TRIANGLE_STRIP, 0, Sector.DepthVertexCount);
+          end;
+          vMeshesRenderCount := vMeshesRenderCount + 1;
+          vMeshesTriangleCount := vMeshesTriangleCount + Sector.TriangleCount;
+        end;
+      finally
+        glBindBufferARB(HF_GL_ARRAY_BUFFER_ARB, 0);
+        if UseColorArray then
+          glDisableClientState(HF_GL_COLOR_ARRAY);
+        glClientActiveTextureARB(HF_GL_TEXTURE0_ARB);
+        glDisableClientState(HF_GL_TEXTURE_COORD_ARRAY);
+        glDisableClientState(HF_GL_NORMAL_ARRAY);
+        glDisableClientState(HF_GL_VERTEX_ARRAY);
+      end;
+    end
+    else
+{$ENDIF}
+    for I := 0 to ActiveCount - 1 do
+    begin
+      Sector := TXHeightFieldSector(ActiveListPtr^[I]);
       glCallList(Sector.GetHandle);
       vMeshesRenderCount := vMeshesRenderCount + 1;
       vMeshesTriangleCount := vMeshesTriangleCount + Sector.TriangleCount;
@@ -940,10 +1164,13 @@ const
   DetailColorMaterialModes: array[1..4] of Cardinal = ($1600, $1200, $1201, $1602); // @addr $8FA6A4
 var
   BoundsFirst, BoundsLast: TPoint;
-  X, Y, I, J: Integer;
+  X, Y, I, J, HalfW, HalfH, MatCount, GroupCount: Integer;
   Sector: TXHeightFieldSector;
   Group: TXHeightFieldFaceGroup;
   Groups: TPersistentObjectList;
+  MatLists, SectorGroups, GroupList: PPointerObjectList;
+  SeasonSet: TXSeasonSet;
+  TexMatIdentity: Boolean;
   OldDepth: TComparisonFunction;
   SavedColor: TVector;
   OldWidth: Single;
@@ -953,6 +1180,10 @@ var
   ProgramObject: TObject;
   ShaderID: Integer;
   Target: TXShaderTarget;
+{$IFDEF HF_USE_VBO}
+  UseVBO, UseColorArray, UseTexCoords, IsMultiTex, Tex1ArrayEnabled: Boolean;
+  BoundVBO, VBOHandle: Cardinal;
+{$ENDIF}
   // @nested $8145E4 RenderGrid
   procedure RenderGrid(XStride, YStride: Integer; LineColor: TVector; Lift: Single); // @addr $8145E4 @ida "void __userpurge $name(int XStride@<eax>, int YStride@<edx>, float *LineColor@<ecx>, float Lift);"
   var
@@ -1092,40 +1323,105 @@ begin
   BoundsLast.X := PositionXToIndexSector(VisibleMaximum[0]);
   BoundsLast.Y := PositionYToIndexSector(VisibleMaximum[2]);
   Cache.Initialize(StepX, StepY, SectorSize);
+  HalfW := TerrainData.Width div 2;
+  HalfH := TerrainData.Height div 2;
+  MatLists := Cache.MaterialLists.List;
+  MatCount := Cache.MaterialLists.Count;
+{$IFDEF HF_USE_VBO}
+  UseVBO := CanUseTerrainVBO;
+{$ENDIF}
   if Assigned(Sectors) then
     for X := BoundsFirst.X to BoundsLast.X do
   begin
-    Cache.SetColumnInfo(X, X * SectorSize - TerrainData.Width div 2, (X + 1) * SectorSize - TerrainData.Width div 2);
+    Cache.SetColumnInfo(X, X * SectorSize - HalfW, (X + 1) * SectorSize - HalfW);
     for Y := BoundsFirst.Y to BoundsLast.Y do
     begin
       Sector := Sectors[X, Y];
+{$IFDEF HF_USE_VBO}
+      if UseVBO then
+      begin
+        if (not Sector.Dirty) and (Sector.FaceGroups.Count > 0) and
+           ((not Assigned(Sector.DetailVBO)) or (Sector.DetailVBO.Handle = 0)) then
+          Sector.Dirty := True;
+        if Sector.Dirty then
+        begin
+          Cache.SetRowInfoAndPrepare(Y, -(Y + 1) * SectorSize + HalfH, -Y * SectorSize + HalfH);
+          Sector.RebuildSector(Cache, CacheMode);
+        end;
+        if (Sector.FaceGroups.Count > 0) and Assigned(Sector.DetailVBO) and (Sector.DetailVBO.Handle <> 0) then
+        begin
+          SectorGroups := Sector.FaceGroups.List;
+          for I := Sector.FaceGroups.Count - 1 downto 0 do
+          begin
+            Group := TXHeightFieldFaceGroup(SectorGroups^[I]);
+            if (Group.MaterialIndex >= 0) and (Group.MaterialIndex < MatCount) then
+              TPersistentObjectList(MatLists^[Group.MaterialIndex]).Add(Group);
+          end;
+        end;
+      end
+      else
+      begin
+        if Sector.Dirty then
+        begin
+          Cache.SetRowInfoAndPrepare(Y, -(Y + 1) * SectorSize + HalfH, -Y * SectorSize + HalfH);
+          Sector.RebuildSector(Cache, CacheMode);
+        end;
+        SectorGroups := Sector.FaceGroups.List;
+        for I := Sector.FaceGroups.Count - 1 downto 0 do
+        begin
+          Group := TXHeightFieldFaceGroup(SectorGroups^[I]);
+          if not Assigned(Group.DisplayList) or (Group.DisplayList.Handle = 0) then
+          begin
+            Sector.Dirty := True;
+            Break;
+          end;
+          if (Group.MaterialIndex >= 0) and (Group.MaterialIndex < MatCount) then
+            TPersistentObjectList(MatLists^[Group.MaterialIndex]).Add(Group);
+        end;
+        if Sector.Dirty then
+        begin
+          Cache.SetRowInfoAndPrepare(Y, -(Y + 1) * SectorSize + HalfH, -Y * SectorSize + HalfH);
+          Sector.RebuildSector(Cache, CacheMode);
+          SectorGroups := Sector.FaceGroups.List;
+          for I := Sector.FaceGroups.Count - 1 downto 0 do
+          begin
+            Group := TXHeightFieldFaceGroup(SectorGroups^[I]);
+            if (Group.MaterialIndex >= 0) and (Group.MaterialIndex < MatCount) then
+              TPersistentObjectList(MatLists^[Group.MaterialIndex]).Add(Group);
+          end;
+        end;
+      end;
+{$ELSE}
       if Sector.Dirty then
       begin
-        Cache.SetRowInfoAndPrepare(Y, -(Y + 1) * SectorSize + TerrainData.Height div 2, -Y * SectorSize + TerrainData.Height div 2);
+        Cache.SetRowInfoAndPrepare(Y, -(Y + 1) * SectorSize + HalfH, -Y * SectorSize + HalfH);
         Sector.RebuildSector(Cache, CacheMode);
       end;
-      for I := Sector.GetFaceGroupsCount - 1 downto 0 do
+      SectorGroups := Sector.FaceGroups.List;
+      for I := Sector.FaceGroups.Count - 1 downto 0 do
       begin
-        Group := Sector.GetFaceGroup(I);
+        Group := TXHeightFieldFaceGroup(SectorGroups^[I]);
         if not Assigned(Group.DisplayList) or (Group.DisplayList.Handle = 0) then
         begin
           Sector.Dirty := True;
           Break;
         end;
-        if (Group.MaterialIndex >= 0) and (Group.MaterialIndex < Cache.MaterialLists.Count) then
-          TPersistentObjectList(Cache.MaterialLists[Group.MaterialIndex]).Add(Group);
+        if (Group.MaterialIndex >= 0) and (Group.MaterialIndex < MatCount) then
+          TPersistentObjectList(MatLists^[Group.MaterialIndex]).Add(Group);
       end;
       if Sector.Dirty then
       begin
-        Cache.SetRowInfoAndPrepare(Y, -(Y + 1) * SectorSize + TerrainData.Height div 2, -Y * SectorSize + TerrainData.Height div 2);
+        Cache.SetRowInfoAndPrepare(Y, -(Y + 1) * SectorSize + HalfH, -Y * SectorSize + HalfH);
         Sector.RebuildSector(Cache, CacheMode);
-        for I := Sector.GetFaceGroupsCount - 1 downto 0 do
+        SectorGroups := Sector.FaceGroups.List;
+        for I := Sector.FaceGroups.Count - 1 downto 0 do
         begin
-          Group := Sector.GetFaceGroup(I);
-          if (Group.MaterialIndex >= 0) and (Group.MaterialIndex < Cache.MaterialLists.Count) then
-            TPersistentObjectList(Cache.MaterialLists[Group.MaterialIndex]).Add(Group);
+          Group := TXHeightFieldFaceGroup(SectorGroups^[I]);
+          if (Group.MaterialIndex >= 0) and (Group.MaterialIndex < MatCount) then
+            TPersistentObjectList(MatLists^[Group.MaterialIndex]).Add(Group);
         end;
       end;
+{$ENDIF}
       Cache.ActiveList.Add(Sector);
       TriangleCount := TriangleCount + Sector.DetailTriangleCount;
     end;
@@ -1154,26 +1450,140 @@ begin
   begin
     OldDepth := RCI.States.DepthFunc;
     RCI.States.SetDepthFunc(cfLEqual);
-    for I := 0 to Cache.MaterialLists.Count - 1 do
+    if Assigned(Map) then
     begin
-      Groups := TPersistentObjectList(Cache.MaterialLists[I]);
-      if Groups.Count > 0 then
+      SeasonSet := TXMap(Map).FSeasonSet;
+      TexMatIdentity := SeasonSet.TextureMatrixIdentity;
+    end
+    else
+    begin
+      SeasonSet := nil;
+      TexMatIdentity := True;
+    end;
+{$IFDEF HF_USE_VBO}
+    if UseVBO then
+    begin
+      UseColorArray := (DrawMode <> hfcmNone);
+      UseTexCoords := (hfoTextureCoordinates in Options);
+      Tex1ArrayEnabled := False;
+      BoundVBO := 0;
+      glEnableClientState(HF_GL_VERTEX_ARRAY);
+      glEnableClientState(HF_GL_NORMAL_ARRAY);
+      if UseColorArray then
+        glEnableClientState(HF_GL_COLOR_ARRAY);
+      if UseTexCoords then
+      begin
+        glClientActiveTextureARB(HF_GL_TEXTURE0_ARB);
+        glEnableClientState(HF_GL_TEXTURE_COORD_ARRAY);
+      end;
+      try
+        for I := 0 to MatCount - 1 do
+        begin
+          Groups := TPersistentObjectList(MatLists^[I]);
+          GroupCount := Groups.Count;
+          if GroupCount > 0 then
+          begin
+            Material := MaterialLibrary.Materials.GetItems(I);
+            if TexMatIdentity then Material.Apply(RCI)
+            else Material.ApplyCustTexMatrix(RCI, SeasonSet.TextureMatrix);
+            IsMultiTex := Cache.Texture2Name(I);
+            if not IsMultiTex then
+            begin
+              glTexParameteri($DE1, $2802, $812F);
+              glTexParameteri($DE1, $2803, $812F);
+            end;
+            if TerrainMode = tdmWireframe then RCI.States.SetGLPolygonMode($408, $1B01);
+            if UseTexCoords and (IsMultiTex <> Tex1ArrayEnabled) then
+            begin
+              glClientActiveTextureARB(HF_GL_TEXTURE1_ARB);
+              if IsMultiTex then
+              begin
+                glEnableClientState(HF_GL_TEXTURE_COORD_ARRAY);
+                BoundVBO := 0;
+              end
+              else
+                glDisableClientState(HF_GL_TEXTURE_COORD_ARRAY);
+              glClientActiveTextureARB(HF_GL_TEXTURE0_ARB);
+              Tex1ArrayEnabled := IsMultiTex;
+            end;
+            GroupList := Groups.List;
+            for J := GroupCount - 1 downto 0 do
+            begin
+              Group := TXHeightFieldFaceGroup(GroupList^[J]);
+              if (Group.VBOVertexCount > 0) and Assigned(Group.Sector) and
+                 Assigned(Group.Sector.DetailVBO) and (Group.Sector.DetailVBO.Handle <> 0) then
+              begin
+                VBOHandle := Cardinal(Group.Sector.DetailVBO.Handle);
+                if VBOHandle <> BoundVBO then
+                begin
+                  glBindBufferARB(HF_GL_ARRAY_BUFFER_ARB, VBOHandle);
+                  BoundVBO := VBOHandle;
+                  glVertexPointer(3, HF_GL_FLOAT, SizeOf(TXHeightFieldDetailVertex), Pointer(PtrUInt(0)));
+                  glNormalPointer(HF_GL_FLOAT, SizeOf(TXHeightFieldDetailVertex), Pointer(PtrUInt(12)));
+                  if UseColorArray then
+                    glColorPointer(4, HF_GL_FLOAT, SizeOf(TXHeightFieldDetailVertex), Pointer(PtrUInt(24)));
+                  if UseTexCoords then
+                  begin
+                    glClientActiveTextureARB(HF_GL_TEXTURE0_ARB);
+                    glTexCoordPointer(2, HF_GL_FLOAT, SizeOf(TXHeightFieldDetailVertex), Pointer(PtrUInt(40)));
+                    if IsMultiTex then
+                    begin
+                      glClientActiveTextureARB(HF_GL_TEXTURE1_ARB);
+                      glTexCoordPointer(2, HF_GL_FLOAT, SizeOf(TXHeightFieldDetailVertex), Pointer(PtrUInt(48)));
+                      glClientActiveTextureARB(HF_GL_TEXTURE0_ARB);
+                    end;
+                  end;
+                end;
+                glDrawArrays(HF_GL_TRIANGLES, Group.VBOFirstVertex, Group.VBOVertexCount);
+              end;
+              vMeshesRenderCount := vMeshesRenderCount + 1;
+            end;
+            if TexMatIdentity then Material.UnApply(RCI)
+            else Material.UnApplyCustTexMatrix(RCI);
+          end;
+        end;
+      finally
+        glBindBufferARB(HF_GL_ARRAY_BUFFER_ARB, 0);
+        if UseTexCoords then
+        begin
+          if Tex1ArrayEnabled then
+          begin
+            glClientActiveTextureARB(HF_GL_TEXTURE1_ARB);
+            glDisableClientState(HF_GL_TEXTURE_COORD_ARRAY);
+          end;
+          glClientActiveTextureARB(HF_GL_TEXTURE0_ARB);
+          glDisableClientState(HF_GL_TEXTURE_COORD_ARRAY);
+        end;
+        if UseColorArray then
+          glDisableClientState(HF_GL_COLOR_ARRAY);
+        glDisableClientState(HF_GL_NORMAL_ARRAY);
+        glDisableClientState(HF_GL_VERTEX_ARRAY);
+      end;
+    end
+    else
+{$ENDIF}
+    for I := 0 to MatCount - 1 do
+    begin
+      Groups := TPersistentObjectList(MatLists^[I]);
+      GroupCount := Groups.Count;
+      if GroupCount > 0 then
       begin
         Material := MaterialLibrary.Materials.GetItems(I);
-        if TXMap(Map).FSeasonSet.TextureMatrixIdentity then Material.Apply(RCI)
-        else Material.ApplyCustTexMatrix(RCI, TXMap(Map).FSeasonSet.TextureMatrix);
+        if TexMatIdentity then Material.Apply(RCI)
+        else Material.ApplyCustTexMatrix(RCI, SeasonSet.TextureMatrix);
         if not Cache.Texture2Name(I) then
         begin
           glTexParameteri($DE1, $2802, $812F);
           glTexParameteri($DE1, $2803, $812F);
         end;
         if TerrainMode = tdmWireframe then RCI.States.SetGLPolygonMode($408, $1B01);
-        for J := Groups.Count - 1 downto 0 do
+        GroupList := Groups.List;
+        for J := GroupCount - 1 downto 0 do
         begin
-          glCallList(TXHeightFieldFaceGroup(Groups[J]).GetHandle);
+          glCallList(TXHeightFieldFaceGroup(GroupList^[J]).GetHandle);
           vMeshesRenderCount := vMeshesRenderCount + 1;
         end;
-        if TXMap(Map).FSeasonSet.TextureMatrixIdentity then Material.UnApply(RCI)
+        if TexMatIdentity then Material.UnApply(RCI)
         else Material.UnApplyCustTexMatrix(RCI);
       end;
     end;
@@ -2191,6 +2601,11 @@ begin
   Rows := 0;
   DetailTriangleCount := 0;
   TriangleCount := 0;
+{$IFDEF HF_USE_VBO}
+  DetailVBO := nil;
+  DepthVBO := nil;
+  DepthVertexCount := 0;
+{$ENDIF}
 end;
 { @end $818738 }
 
@@ -2199,6 +2614,10 @@ destructor TXHeightFieldSector.Destroy;
 begin
   FaceGroups.CleanFree;
   DisplayList.Free;
+{$IFDEF HF_USE_VBO}
+  DetailVBO.Free;
+  DepthVBO.Free;
+{$ENDIF}
   inherited Destroy;
 end;
 { @end $8187AC }
@@ -2260,10 +2679,23 @@ var
   Group: TXHeightFieldFaceGroup;
   LastX, LastY, SectorX, SectorY: Integer;
   Previous, Current, Next: TCacheCellsLine;
-  I, J, K, FaceIndex, NX, NY: Integer;
-  SlopeX, SlopeY: Single;
+  I, J, K, FaceIndex, NX, NY, HalfW, HalfH, GX, GYCur, GYNext: Integer;
+  SlopeX, SlopeY, HalfWf, HalfHf, InvStepX, InvStepY: Single;
   X, Y, NormalZ: Single;
   UV: TVector2f;
+  Terrain: TXTerrainData;
+  CliffProxy: TXCliffProxy;
+  HasMasterCL, HasMasterNL, HasMasterCC, HasMasterNC: Boolean;
+{$IFDEF HF_USE_VBO}
+  UseVBO, IsMulti: Boolean;
+  TotalDetailVerts, CurVert, MaxDepthVerts, DepthVerts, VIdx, I0, I1, I2, I3: Integer;
+  HalfSlopeX, InvSlopeX: Single;
+  PVert: PXHeightFieldDetailVertex;
+  PDepthVert: PXHeightFieldDepthVertex;
+  FacePtr: PMultMaterialQuadData;
+  V0, V1, V2, V3: PMultMaterialVertexData;
+  Vert0, Vert1, Vert2, Vert3: TXHeightFieldDetailVertex;
+{$ENDIF}
 begin
   if Dirty and GL_ARB_multitexture then
   begin
@@ -2272,6 +2704,9 @@ begin
     FaceGroups.Clean;
     DisplayList.Free;
     DisplayList := nil;
+{$IFDEF HF_USE_VBO}
+    DepthVertexCount := 0;
+{$ENDIF}
     MinX := Cache.MinX;
     MinY := Cache.MinY;
     MaxX := Cache.MaxX;
@@ -2284,6 +2719,13 @@ begin
     LastY := Rows + 2;
     LastX := Columns + 2;
     if not Cache.Owner.UpwardNormals then NormalZ := -1 else NormalZ := 1;
+    Terrain := Cache.Owner.TerrainData;
+    HalfW := Terrain.Width div 2;
+    HalfH := Terrain.Height div 2;
+    HalfWf := Terrain.Width * 0.5;
+    HalfHf := Terrain.Height * 0.5;
+    InvStepX := Cache.InvStepX;
+    InvStepY := Cache.InvStepY;
     Y := Cache.MinY - Cache.StepY;
     for J := 0 to LastY do
     begin
@@ -2295,13 +2737,13 @@ begin
         Current[I].Y := Y;
         Current[I].TextureCoord.S := X;
         Current[I].TextureCoord.T := Y;
-        if X < -Cache.Owner.TerrainData.Width * 0.5 then
+        if X < -HalfWf then
           Cache.OnGetHeight(Current[I].X + Cache.StepX, Current[I].Y, Current[I].Z, Current[I].Color, Current[I].TextureCoord)
-        else if X > Cache.Owner.TerrainData.Width * 0.5 then
+        else if X > HalfWf then
           Cache.OnGetHeight(Current[I].X - Cache.StepX, Current[I].Y, Current[I].Z, Current[I].Color, Current[I].TextureCoord)
-        else if Y < -Cache.Owner.TerrainData.Height * 0.5 then
+        else if Y < -HalfHf then
           Cache.OnGetHeight(Current[I].X, Current[I].Y + Cache.StepY, Current[I].Z, Current[I].Color, Current[I].TextureCoord)
-        else if Y > Cache.Owner.TerrainData.Height * 0.5 then
+        else if Y > HalfHf then
           Cache.OnGetHeight(Current[I].X, Current[I].Y - Cache.StepY, Current[I].Z, Current[I].Color, Current[I].TextureCoord)
         else Cache.OnGetHeight(Current[I].X, Current[I].Y, Current[I].Z, Current[I].Color, Current[I].TextureCoord);
         X := X + Cache.StepX;
@@ -2315,51 +2757,203 @@ begin
       Previous := Cache.GetRow(J - 1);
       Current := Cache.GetRow(J);
       Next := Cache.GetRow(J + 1);
-      with Cache.Owner.TerrainData do
-        for I := 1 to LastX do
+      GYCur := HalfH - OSWGeometry.Round(Current[0].Y);
+      GYNext := HalfH - OSWGeometry.Round(Next[0].Y);
+      GX := OSWGeometry.Round(Current[0].X) + HalfW;
+      CliffProxy := Terrain.GetCliffProxy(GX, GYCur);
+      HasMasterCL := Assigned(CliffProxy) and Assigned(CliffProxy.MasterObject);
+      CliffProxy := Terrain.GetCliffProxy(GX, GYNext);
+      HasMasterNL := Assigned(CliffProxy) and Assigned(CliffProxy.MasterObject);
+      for I := 1 to LastX do
+      begin
+        NX := 0;
+        NY := 0;
+        SlopeX := 0;
+        SlopeY := 0;
+        GX := OSWGeometry.Round(Current[I].X) + HalfW;
+        CliffProxy := Terrain.GetCliffProxy(GX, GYCur);
+        HasMasterCC := Assigned(CliffProxy) and Assigned(CliffProxy.MasterObject);
+        CliffProxy := Terrain.GetCliffProxy(GX, GYNext);
+        HasMasterNC := Assigned(CliffProxy) and Assigned(CliffProxy.MasterObject);
+        if (not HasMasterCL) or (not HasMasterNL) then
         begin
-          NX := 0;
-          NY := 0;
-          SlopeX := 0;
-          SlopeY := 0;
-          if not Assigned(GetCliffProxy(OSWGeometry.Round(Current[I - 1].X) + Width div 2, Height div 2 - OSWGeometry.Round(Current[I - 1].Y))) or
-             not Assigned(GetCliffProxy(OSWGeometry.Round(Current[I - 1].X) + Width div 2, Height div 2 - OSWGeometry.Round(Current[I - 1].Y)).MasterObject) or
-             not Assigned(GetCliffProxy(OSWGeometry.Round(Next[I - 1].X) + Width div 2, Height div 2 - OSWGeometry.Round(Next[I - 1].Y))) or
-             not Assigned(GetCliffProxy(OSWGeometry.Round(Next[I - 1].X) + Width div 2, Height div 2 - OSWGeometry.Round(Next[I - 1].Y)).MasterObject) then
-          begin
-            SlopeX := (Current[I - 1].Z - Current[I].Z) * Cache.InvStepX;
-            Inc(NX);
-          end;
-          if not Assigned(GetCliffProxy(OSWGeometry.Round(Current[I].X) + Width div 2, Height div 2 - OSWGeometry.Round(Current[I].Y))) or
-             not Assigned(GetCliffProxy(OSWGeometry.Round(Current[I].X) + Width div 2, Height div 2 - OSWGeometry.Round(Current[I].Y)).MasterObject) or
-             not Assigned(GetCliffProxy(OSWGeometry.Round(Next[I].X) + Width div 2, Height div 2 - OSWGeometry.Round(Next[I].Y))) or
-             not Assigned(GetCliffProxy(OSWGeometry.Round(Next[I].X) + Width div 2, Height div 2 - OSWGeometry.Round(Next[I].Y)).MasterObject) then
-          begin
-            SlopeX := SlopeX + (Current[I].Z - Current[I + 1].Z) * Cache.InvStepX;
-            Inc(NX);
-          end;
-          if not Assigned(GetCliffProxy(OSWGeometry.Round(Current[I - 1].X) + Width div 2, Height div 2 - OSWGeometry.Round(Current[I - 1].Y))) or
-             not Assigned(GetCliffProxy(OSWGeometry.Round(Current[I - 1].X) + Width div 2, Height div 2 - OSWGeometry.Round(Current[I - 1].Y)).MasterObject) or
-             not Assigned(GetCliffProxy(OSWGeometry.Round(Current[I].X) + Width div 2, Height div 2 - OSWGeometry.Round(Current[I].Y))) or
-             not Assigned(GetCliffProxy(OSWGeometry.Round(Current[I].X) + Width div 2, Height div 2 - OSWGeometry.Round(Current[I].Y)).MasterObject) then
-          begin
-            SlopeY := (Previous[I].Z - Current[I].Z) * Cache.InvStepY;
-            Inc(NY);
-          end;
-          if not Assigned(GetCliffProxy(OSWGeometry.Round(Next[I - 1].X) + Width div 2, Height div 2 - OSWGeometry.Round(Next[I - 1].Y))) or
-             not Assigned(GetCliffProxy(OSWGeometry.Round(Next[I - 1].X) + Width div 2, Height div 2 - OSWGeometry.Round(Next[I - 1].Y)).MasterObject) or
-             not Assigned(GetCliffProxy(OSWGeometry.Round(Next[I].X) + Width div 2, Height div 2 - OSWGeometry.Round(Next[I].Y))) or
-             not Assigned(GetCliffProxy(OSWGeometry.Round(Next[I].X) + Width div 2, Height div 2 - OSWGeometry.Round(Next[I].Y)).MasterObject) then
-          begin
-            SlopeY := SlopeY + (Current[I].Z - Next[I].Z) * Cache.InvStepY;
-            Inc(NY);
-          end;
-          if (NX > 0) and (NY > 0) then
-            Current[I].Normal := VectorNormalize(AffineVectorMake(SlopeX / NX, SlopeY / NY, NormalZ))
-          else Current[I].Normal := ZVector;
+          SlopeX := (Current[I - 1].Z - Current[I].Z) * InvStepX;
+          Inc(NX);
         end;
+        if (not HasMasterCC) or (not HasMasterNC) then
+        begin
+          SlopeX := SlopeX + (Current[I].Z - Current[I + 1].Z) * InvStepX;
+          Inc(NX);
+        end;
+        if (not HasMasterCL) or (not HasMasterCC) then
+        begin
+          SlopeY := (Previous[I].Z - Current[I].Z) * InvStepY;
+          Inc(NY);
+        end;
+        if (not HasMasterNL) or (not HasMasterNC) then
+        begin
+          SlopeY := SlopeY + (Current[I].Z - Next[I].Z) * InvStepY;
+          Inc(NY);
+        end;
+        if (NX > 0) and (NY > 0) then
+          Current[I].Normal := VectorNormalize(AffineVectorMake(SlopeX / NX, SlopeY / NY, NormalZ))
+        else Current[I].Normal := ZVector;
+        HasMasterCL := HasMasterCC;
+        HasMasterNL := HasMasterNC;
+      end;
       if J > 1 then BuildSectorRow(LastX, Previous, Current, Cache);
     end;
+{$IFDEF HF_USE_VBO}
+    UseVBO := CanUseTerrainVBO;
+    if UseVBO then
+    begin
+      TotalDetailVerts := 0;
+      for K := Cache.GroupCount - 1 downto 0 do
+        if (Cache.Groups[K].Count > 0) and (Cache.Groups[K].Mode = tex1) then
+          Inc(TotalDetailVerts, Cache.Groups[K].Count * 6);
+      if TotalDetailVerts > 0 then
+      begin
+        if Length(Cache.DetailVBOScratch) < TotalDetailVerts then
+          SetLength(Cache.DetailVBOScratch, TotalDetailVerts);
+        if Length(Cache.CliffProxyFlags) < Cache.VertexCount then
+          SetLength(Cache.CliffProxyFlags, Cache.VertexCount);
+        for VIdx := 0 to Cache.VertexCount - 1 do
+        begin
+          GX := OSWGeometry.Trunc(Cache.Vertices[VIdx].Position[0]) + HalfW;
+          GYCur := OSWGeometry.Trunc(-Cache.Vertices[VIdx].Position[1]) + HalfH;
+          Cache.CliffProxyFlags[VIdx] :=
+            Assigned(Terrain.GetCliffProxy(GX, GYCur)) or
+            Assigned(Terrain.GetCliffProxy(GX - 1, GYCur)) or
+            Assigned(Terrain.GetCliffProxy(GX, GYCur - 1)) or
+            Assigned(Terrain.GetCliffProxy(GX - 1, GYCur - 1));
+        end;
+        CurVert := 0;
+        PVert := @Cache.DetailVBOScratch[0];
+        for K := Cache.GroupCount - 1 downto 0 do
+          if (Cache.Groups[K].Count > 0) and (Cache.Groups[K].Mode = tex1) then
+          begin
+            Group := AddNewFaceGroup;
+            Group.MaterialIndex := Cache.Groups[K].MaterialIndex;
+            IsMulti := Cache.Texture2Name(Group.MaterialIndex);
+            Group.IsMultiTex := IsMulti;
+            Group.VBOFirstVertex := CurVert;
+            Group.VBOVertexCount := Cache.Groups[K].Count * 6;
+            DetailTriangleCount := DetailTriangleCount + Cache.Groups[K].Count * 2;
+            if not IsMulti then
+            begin
+              for FaceIndex := 0 to Cache.Groups[K].Count - 1 do
+              begin
+                FacePtr := @Cache.Groups[K].Faces[FaceIndex];
+                I0 := FacePtr^.Vertices[0];
+                I1 := FacePtr^.Vertices[1];
+                I2 := FacePtr^.Vertices[2];
+                I3 := FacePtr^.Vertices[3];
+                V0 := @Cache.Vertices[I0];
+                V1 := @Cache.Vertices[I1];
+                V2 := @Cache.Vertices[I2];
+                V3 := @Cache.Vertices[I3];
+
+                Vert1.Pos[0] := V1^.Position[0]; Vert1.Pos[1] := V1^.Position[1]; Vert1.Pos[2] := V1^.Position[2];
+                if Cache.CliffProxyFlags[I1] then Vert1.Normal := ZVector else Vert1.Normal := V1^.Normal;
+                Vert1.Color := V1^.Color;
+                Vert1.UV0 := FacePtr^.TextureCoords[1];
+                Vert1.UV1 := NullTexPoint;
+
+                Vert0.Pos[0] := V0^.Position[0]; Vert0.Pos[1] := V0^.Position[1]; Vert0.Pos[2] := V0^.Position[2];
+                if Cache.CliffProxyFlags[I0] then Vert0.Normal := ZVector else Vert0.Normal := V0^.Normal;
+                Vert0.Color := V0^.Color;
+                Vert0.UV0 := FacePtr^.TextureCoords[0];
+                Vert0.UV1 := NullTexPoint;
+
+                Vert2.Pos[0] := V2^.Position[0]; Vert2.Pos[1] := V2^.Position[1]; Vert2.Pos[2] := V2^.Position[2];
+                if Cache.CliffProxyFlags[I2] then Vert2.Normal := ZVector else Vert2.Normal := V2^.Normal;
+                Vert2.Color := V2^.Color;
+                Vert2.UV0 := FacePtr^.TextureCoords[2];
+                Vert2.UV1 := NullTexPoint;
+
+                Vert3.Pos[0] := V3^.Position[0]; Vert3.Pos[1] := V3^.Position[1]; Vert3.Pos[2] := V3^.Position[2];
+                if Cache.CliffProxyFlags[I3] then Vert3.Normal := ZVector else Vert3.Normal := V3^.Normal;
+                Vert3.Color := V3^.Color;
+                Vert3.UV0 := FacePtr^.TextureCoords[3];
+                Vert3.UV1 := NullTexPoint;
+
+                PVert^ := Vert1; Inc(PVert);
+                PVert^ := Vert0; Inc(PVert);
+                PVert^ := Vert2; Inc(PVert);
+                PVert^ := Vert2; Inc(PVert);
+                PVert^ := Vert0; Inc(PVert);
+                PVert^ := Vert3; Inc(PVert);
+                Inc(CurVert, 6);
+              end;
+            end
+            else
+            begin
+              for FaceIndex := 0 to Cache.Groups[K].Count - 1 do
+              begin
+                FacePtr := @Cache.Groups[K].Faces[FaceIndex];
+                I0 := FacePtr^.Vertices[0];
+                I1 := FacePtr^.Vertices[1];
+                I2 := FacePtr^.Vertices[2];
+                I3 := FacePtr^.Vertices[3];
+                V0 := @Cache.Vertices[I0];
+                V1 := @Cache.Vertices[I1];
+                V2 := @Cache.Vertices[I2];
+                V3 := @Cache.Vertices[I3];
+
+                Vert1.Pos[0] := V1^.Position[0]; Vert1.Pos[1] := V1^.Position[1]; Vert1.Pos[2] := V1^.Position[2];
+                Vert1.Normal := V1^.Normal;
+                Vert1.Color := V1^.Color;
+                Vert1.UV0 := FacePtr^.TextureCoords[1];
+                Vert1.UV1 := FacePtr^.SecondTextureCoords[1];
+
+                Vert0.Pos[0] := V0^.Position[0]; Vert0.Pos[1] := V0^.Position[1]; Vert0.Pos[2] := V0^.Position[2];
+                Vert0.Normal := V0^.Normal;
+                Vert0.Color := V0^.Color;
+                Vert0.UV0 := FacePtr^.TextureCoords[0];
+                Vert0.UV1 := FacePtr^.SecondTextureCoords[0];
+
+                Vert2.Pos[0] := V2^.Position[0]; Vert2.Pos[1] := V2^.Position[1]; Vert2.Pos[2] := V2^.Position[2];
+                Vert2.Normal := V2^.Normal;
+                Vert2.Color := V2^.Color;
+                Vert2.UV0 := FacePtr^.TextureCoords[2];
+                Vert2.UV1 := FacePtr^.SecondTextureCoords[2];
+
+                Vert3.Pos[0] := V3^.Position[0]; Vert3.Pos[1] := V3^.Position[1]; Vert3.Pos[2] := V3^.Position[2];
+                Vert3.Normal := V3^.Normal;
+                Vert3.Color := V3^.Color;
+                Vert3.UV0 := FacePtr^.TextureCoords[3];
+                Vert3.UV1 := FacePtr^.SecondTextureCoords[3];
+
+                PVert^ := Vert1; Inc(PVert);
+                PVert^ := Vert0; Inc(PVert);
+                PVert^ := Vert2; Inc(PVert);
+                PVert^ := Vert2; Inc(PVert);
+                PVert^ := Vert0; Inc(PVert);
+                PVert^ := Vert3; Inc(PVert);
+                Inc(CurVert, 6);
+              end;
+            end;
+          end;
+        if not Assigned(DetailVBO) then
+          DetailVBO := TOSWVBOArrayBufferHandle.Create;
+        if DetailVBO.Handle = 0 then
+          DetailVBO.AllocateHandle;
+        if DetailVBO.Handle <> 0 then
+        begin
+          glBindBufferARB(HF_GL_ARRAY_BUFFER_ARB, Cardinal(DetailVBO.Handle));
+          glBufferDataARB(HF_GL_ARRAY_BUFFER_ARB, PtrInt(TotalDetailVerts) * SizeOf(TXHeightFieldDetailVertex),
+            @Cache.DetailVBOScratch[0], HF_GL_STATIC_DRAW_ARB);
+          glBindBufferARB(HF_GL_ARRAY_BUFFER_ARB, 0);
+        end;
+      end
+      else if Assigned(DetailVBO) then
+      begin
+        DetailVBO.Free;
+        DetailVBO := nil;
+      end;
+    end
+    else
+{$ENDIF}
     for K := Cache.GroupCount - 1 downto 0 do
       if (Cache.Groups[K].Count > 0) and (Cache.Groups[K].Mode = tex1) then
       begin
@@ -2419,42 +3013,124 @@ begin
       end;
     if Mode then
     begin
-      SlopeX := Max(Cache.Owner.TerrainData.Width, Cache.Owner.TerrainData.Height);
-      DisplayList := TOSWListHandle.Create;
-      DisplayList.AllocateHandle;
-      glNewList(GetHandle, $1300);
-      glBegin(5);
-      for J := 1 to LastY - 1 do
-        if J mod 2 <> 0 then
+      SlopeX := Max(Terrain.Width, Terrain.Height);
+{$IFDEF HF_USE_VBO}
+      if UseVBO then
+      begin
+        HalfSlopeX := SlopeX * 0.5;
+        InvSlopeX := 1.0 / SlopeX;
+        MaxDepthVerts := (LastY div 2) * (((LastX + 1) div 2) * 2 + 2);
+        if MaxDepthVerts > 0 then
         begin
-          Current := Cache.GetRow(J);
-          Next := Cache.GetRow(J + 2);
-          for I := 1 to LastX do
-            if I mod 2 <> 0 then
+          if Length(Cache.DepthVBOScratch) < MaxDepthVerts then
+            SetLength(Cache.DepthVBOScratch, MaxDepthVerts);
+          PDepthVert := @Cache.DepthVBOScratch[0];
+          DepthVerts := 0;
+          for J := 1 to LastY - 1 do
+            if (J and 1) <> 0 then
             begin
-              if Cache.Owner.DrawMode <> hfcmNone then glColor4fv(@Next[I].Color);
-              glNormal3fv(@Next[I].Normal);
-              UV[0] := (Next[I].X + SlopeX / 2) / SlopeX;
-              UV[1] := (Next[I].Y + SlopeX / 2) / SlopeX;
-              xglTexCoord2fv(@UV);
-              glVertex4f(Next[I].X, Next[I].Y, Next[I].Z, 1);
-              if Cache.Owner.DrawMode <> hfcmNone then glColor4fv(@Current[I].Color);
-              glNormal3fv(@Current[I].Normal);
-              UV[0] := (Current[I].X + SlopeX / 2) / SlopeX;
-              UV[1] := (Current[I].Y + SlopeX / 2) / SlopeX;
-              xglTexCoord2fv(@UV);
-              glVertex4f(Current[I].X, Current[I].Y, Current[I].Z, 1);
+              Current := Cache.GetRow(J);
+              Next := Cache.GetRow(J + 2);
+              for I := 1 to LastX do
+                if (I and 1) <> 0 then
+                begin
+                  PDepthVert^.Pos[0] := Next[I].X;
+                  PDepthVert^.Pos[1] := Next[I].Y;
+                  PDepthVert^.Pos[2] := Next[I].Z;
+                  PDepthVert^.Normal := Next[I].Normal;
+                  PDepthVert^.Color := Next[I].Color;
+                  PDepthVert^.UV0.S := (Next[I].X + HalfSlopeX) * InvSlopeX;
+                  PDepthVert^.UV0.T := (Next[I].Y + HalfSlopeX) * InvSlopeX;
+                  Inc(PDepthVert);
+                  PDepthVert^.Pos[0] := Current[I].X;
+                  PDepthVert^.Pos[1] := Current[I].Y;
+                  PDepthVert^.Pos[2] := Current[I].Z;
+                  PDepthVert^.Normal := Current[I].Normal;
+                  PDepthVert^.Color := Current[I].Color;
+                  PDepthVert^.UV0.S := (Current[I].X + HalfSlopeX) * InvSlopeX;
+                  PDepthVert^.UV0.T := (Current[I].Y + HalfSlopeX) * InvSlopeX;
+                  Inc(PDepthVert);
+                  Inc(DepthVerts, 2);
+                end;
+              if J < LastY - 2 then
+              begin
+                PDepthVert^.Pos[0] := Current[LastX].X;
+                PDepthVert^.Pos[1] := Current[LastX].Y;
+                PDepthVert^.Pos[2] := Current[LastX].Z;
+                PDepthVert^.Normal := Current[LastX].Normal;
+                PDepthVert^.Color := Current[LastX].Color;
+                PDepthVert^.UV0.S := (Current[LastX].X + HalfSlopeX) * InvSlopeX;
+                PDepthVert^.UV0.T := (Current[LastX].Y + HalfSlopeX) * InvSlopeX;
+                Inc(PDepthVert);
+                Next := Cache.GetRow(J + 4);
+                PDepthVert^.Pos[0] := Next[1].X;
+                PDepthVert^.Pos[1] := Next[1].Y;
+                PDepthVert^.Pos[2] := Next[1].Z;
+                PDepthVert^.Normal := Next[1].Normal;
+                PDepthVert^.Color := Next[1].Color;
+                PDepthVert^.UV0.S := (Next[1].X + HalfSlopeX) * InvSlopeX;
+                PDepthVert^.UV0.T := (Next[1].Y + HalfSlopeX) * InvSlopeX;
+                Inc(PDepthVert);
+                Inc(DepthVerts, 2);
+              end;
+              TriangleCount := TriangleCount + 2 * LastX;
             end;
-          if J < LastY - 2 then
+          if DepthVerts > 0 then
           begin
-            glVertex4f(Current[LastX].X, Current[LastX].Y, Current[LastX].Z, 1);
-            Next := Cache.GetRow(J + 4);
-            glVertex4f(Next[1].X, Next[1].Y, Next[1].Z, 1);
+            if not Assigned(DepthVBO) then
+              DepthVBO := TOSWVBOArrayBufferHandle.Create;
+            if DepthVBO.Handle = 0 then
+              DepthVBO.AllocateHandle;
+            if DepthVBO.Handle <> 0 then
+            begin
+              glBindBufferARB(HF_GL_ARRAY_BUFFER_ARB, Cardinal(DepthVBO.Handle));
+              glBufferDataARB(HF_GL_ARRAY_BUFFER_ARB, PtrInt(DepthVerts) * SizeOf(TXHeightFieldDepthVertex),
+                @Cache.DepthVBOScratch[0], HF_GL_STATIC_DRAW_ARB);
+              glBindBufferARB(HF_GL_ARRAY_BUFFER_ARB, 0);
+              DepthVertexCount := DepthVerts;
+            end;
           end;
-          TriangleCount := TriangleCount + 2 * LastX;
         end;
-      glEnd;
-      glEndList;
+      end
+      else
+{$ENDIF}
+      begin
+        DisplayList := TOSWListHandle.Create;
+        DisplayList.AllocateHandle;
+        glNewList(GetHandle, $1300);
+        glBegin(5);
+        for J := 1 to LastY - 1 do
+          if J mod 2 <> 0 then
+          begin
+            Current := Cache.GetRow(J);
+            Next := Cache.GetRow(J + 2);
+            for I := 1 to LastX do
+              if I mod 2 <> 0 then
+              begin
+                if Cache.Owner.DrawMode <> hfcmNone then glColor4fv(@Next[I].Color);
+                glNormal3fv(@Next[I].Normal);
+                UV[0] := (Next[I].X + SlopeX / 2) / SlopeX;
+                UV[1] := (Next[I].Y + SlopeX / 2) / SlopeX;
+                xglTexCoord2fv(@UV);
+                glVertex4f(Next[I].X, Next[I].Y, Next[I].Z, 1);
+                if Cache.Owner.DrawMode <> hfcmNone then glColor4fv(@Current[I].Color);
+                glNormal3fv(@Current[I].Normal);
+                UV[0] := (Current[I].X + SlopeX / 2) / SlopeX;
+                UV[1] := (Current[I].Y + SlopeX / 2) / SlopeX;
+                xglTexCoord2fv(@UV);
+                glVertex4f(Current[I].X, Current[I].Y, Current[I].Z, 1);
+              end;
+            if J < LastY - 2 then
+            begin
+              glVertex4f(Current[LastX].X, Current[LastX].Y, Current[LastX].Z, 1);
+              Next := Cache.GetRow(J + 4);
+              glVertex4f(Next[1].X, Next[1].Y, Next[1].Z, 1);
+            end;
+            TriangleCount := TriangleCount + 2 * LastX;
+          end;
+        glEnd;
+        glEndList;
+      end;
     end;
     Dirty := False;
   end;
@@ -2467,13 +3143,24 @@ var
   I, J, LastX, LastY: Integer;
   Current, Next, Previous: TCacheCellsLine;
   SectorX, SectorY: Integer;
-  NX, NY: Integer;
-  SlopeX, SlopeY: Single;
+  NX, NY, HalfW, HalfH, GX, GYCur, GYNext: Integer;
+  SlopeX, SlopeY, InvStepX, InvStepY: Single;
   UV: TVector2f;
   SampleX, SampleY, NormalZ: Single;
+  Terrain: TXTerrainData;
+  CliffProxy: TXCliffProxy;
+  HasMasterCL, HasMasterNL, HasMasterCC, HasMasterNC: Boolean;
+{$IFDEF HF_USE_VBO}
+  MaxDepthVerts, DepthVerts: Integer;
+  HalfSlopeX, InvSlopeX: Single;
+  PDepthVert: PXHeightFieldDepthVertex;
+{$ENDIF}
 begin
   DisplayList.Free;
   DisplayList := nil;
+{$IFDEF HF_USE_VBO}
+  DepthVertexCount := 0;
+{$ENDIF}
   TriangleCount := 0;
   MinX := Cache.MinX;
   MinY := Cache.MinY;
@@ -2484,6 +3171,11 @@ begin
   LastY := Rows + 2;
   LastX := Columns + 2;
   if not Cache.Owner.UpwardNormals then NormalZ := -1 else NormalZ := 1;
+  Terrain := Cache.Owner.TerrainData;
+  HalfW := Terrain.Width div 2;
+  HalfH := Terrain.Height div 2;
+  InvStepX := Cache.InvStepX;
+  InvStepY := Cache.InvStepY;
   SampleY := Cache.MinY - Cache.StepY;
   for J := 0 to LastY do
   begin
@@ -2513,56 +3205,139 @@ begin
     Previous := Cache.GetRow(J - 1);
     Current := Cache.GetRow(J);
     Next := Cache.GetRow(J + 1);
-    with Cache.Owner.TerrainData do
-      for I := 1 to LastX do
+    GYCur := HalfH - OSWGeometry.Round(Current[0].Y);
+    GYNext := HalfH - OSWGeometry.Round(Next[0].Y);
+    GX := OSWGeometry.Round(Current[0].X) + HalfW;
+    CliffProxy := Terrain.GetCliffProxy(GX, GYCur);
+    HasMasterCL := Assigned(CliffProxy) and Assigned(CliffProxy.MasterObject);
+    CliffProxy := Terrain.GetCliffProxy(GX, GYNext);
+    HasMasterNL := Assigned(CliffProxy) and Assigned(CliffProxy.MasterObject);
+    for I := 1 to LastX do
+    begin
+      NX := 0;
+      NY := 0;
+      SlopeX := 0;
+      SlopeY := 0;
+      GX := OSWGeometry.Round(Current[I].X) + HalfW;
+      CliffProxy := Terrain.GetCliffProxy(GX, GYCur);
+      HasMasterCC := Assigned(CliffProxy) and Assigned(CliffProxy.MasterObject);
+      CliffProxy := Terrain.GetCliffProxy(GX, GYNext);
+      HasMasterNC := Assigned(CliffProxy) and Assigned(CliffProxy.MasterObject);
+      if (not HasMasterCL) or (not HasMasterNL) then
       begin
-        NX := 0;
-        NY := 0;
-        SlopeX := 0;
-        SlopeY := 0;
-        if not Assigned(GetCliffProxy(OSWGeometry.Round(Current[I - 1].X) + Width div 2, Height div 2 - OSWGeometry.Round(Current[I - 1].Y))) or
-           not Assigned(GetCliffProxy(OSWGeometry.Round(Current[I - 1].X) + Width div 2, Height div 2 - OSWGeometry.Round(Current[I - 1].Y)).MasterObject) or
-           not Assigned(GetCliffProxy(OSWGeometry.Round(Next[I - 1].X) + Width div 2, Height div 2 - OSWGeometry.Round(Next[I - 1].Y))) or
-           not Assigned(GetCliffProxy(OSWGeometry.Round(Next[I - 1].X) + Width div 2, Height div 2 - OSWGeometry.Round(Next[I - 1].Y)).MasterObject) then
-        begin
-          SlopeX := (Current[I - 1].Z - Current[I].Z) * Cache.InvStepX;
-          Inc(NX);
-        end;
-        if not Assigned(GetCliffProxy(OSWGeometry.Round(Current[I].X) + Width div 2, Height div 2 - OSWGeometry.Round(Current[I].Y))) or
-           not Assigned(GetCliffProxy(OSWGeometry.Round(Current[I].X) + Width div 2, Height div 2 - OSWGeometry.Round(Current[I].Y)).MasterObject) or
-           not Assigned(GetCliffProxy(OSWGeometry.Round(Next[I].X) + Width div 2, Height div 2 - OSWGeometry.Round(Next[I].Y))) or
-           not Assigned(GetCliffProxy(OSWGeometry.Round(Next[I].X) + Width div 2, Height div 2 - OSWGeometry.Round(Next[I].Y)).MasterObject) then
-        begin
-          SlopeX := SlopeX + (Current[I].Z - Current[I + 1].Z) * Cache.InvStepX;
-          Inc(NX);
-        end;
-        if not Assigned(GetCliffProxy(OSWGeometry.Round(Current[I - 1].X) + Width div 2, Height div 2 - OSWGeometry.Round(Current[I - 1].Y))) or
-           not Assigned(GetCliffProxy(OSWGeometry.Round(Current[I - 1].X) + Width div 2, Height div 2 - OSWGeometry.Round(Current[I - 1].Y)).MasterObject) or
-           not Assigned(GetCliffProxy(OSWGeometry.Round(Current[I].X) + Width div 2, Height div 2 - OSWGeometry.Round(Current[I].Y))) or
-           not Assigned(GetCliffProxy(OSWGeometry.Round(Current[I].X) + Width div 2, Height div 2 - OSWGeometry.Round(Current[I].Y)).MasterObject) then
-        begin
-          SlopeY := (Previous[I].Z - Current[I].Z) * Cache.InvStepY;
-          Inc(NY);
-        end;
-        if not Assigned(GetCliffProxy(OSWGeometry.Round(Next[I - 1].X) + Width div 2, Height div 2 - OSWGeometry.Round(Next[I - 1].Y))) or
-           not Assigned(GetCliffProxy(OSWGeometry.Round(Next[I - 1].X) + Width div 2, Height div 2 - OSWGeometry.Round(Next[I - 1].Y)).MasterObject) or
-           not Assigned(GetCliffProxy(OSWGeometry.Round(Next[I].X) + Width div 2, Height div 2 - OSWGeometry.Round(Next[I].Y))) or
-           not Assigned(GetCliffProxy(OSWGeometry.Round(Next[I].X) + Width div 2, Height div 2 - OSWGeometry.Round(Next[I].Y)).MasterObject) then
-        begin
-          SlopeY := SlopeY + (Current[I].Z - Next[I].Z) * Cache.InvStepY;
-          Inc(NY);
-        end;
-        if (NX > 0) and (NY > 0) then
-          Current[I].Normal := VectorNormalize(AffineVectorMake(SlopeX / NX, SlopeY / NY, NormalZ))
-        else Current[I].Normal := ZVector;
+        SlopeX := (Current[I - 1].Z - Current[I].Z) * InvStepX;
+        Inc(NX);
       end;
+      if (not HasMasterCC) or (not HasMasterNC) then
+      begin
+        SlopeX := SlopeX + (Current[I].Z - Current[I + 1].Z) * InvStepX;
+        Inc(NX);
+      end;
+      if (not HasMasterCL) or (not HasMasterCC) then
+      begin
+        SlopeY := (Previous[I].Z - Current[I].Z) * InvStepY;
+        Inc(NY);
+      end;
+      if (not HasMasterNL) or (not HasMasterNC) then
+      begin
+        SlopeY := SlopeY + (Current[I].Z - Next[I].Z) * InvStepY;
+        Inc(NY);
+      end;
+      if (NX > 0) and (NY > 0) then
+        Current[I].Normal := VectorNormalize(AffineVectorMake(SlopeX / NX, SlopeY / NY, NormalZ))
+      else Current[I].Normal := ZVector;
+      HasMasterCL := HasMasterCC;
+      HasMasterNL := HasMasterNC;
+    end;
+{$IFNDEF HF_USE_VBO}
     if J > 1 then BuildSectorRow(LastX, Previous, Current, Cache);
+{$ENDIF}
   end;
+  SlopeX := Max(Terrain.Width, Terrain.Height);
+{$IFDEF HF_USE_VBO}
+  if CanUseTerrainVBO then
+  begin
+    HalfSlopeX := SlopeX * 0.5;
+    InvSlopeX := 1.0 / SlopeX;
+    MaxDepthVerts := (LastY div 2) * (((LastX + 1) div 2) * 2 + 2);
+    if MaxDepthVerts > 0 then
+    begin
+      if Length(Cache.DepthVBOScratch) < MaxDepthVerts then
+        SetLength(Cache.DepthVBOScratch, MaxDepthVerts);
+      PDepthVert := @Cache.DepthVBOScratch[0];
+      DepthVerts := 0;
+      for J := 1 to LastY - 1 do
+      begin
+        if (J and 1) = 0 then Continue;
+        Current := Cache.GetRow(J);
+        Next := Cache.GetRow(J + 2);
+        for I := 1 to LastX do
+        begin
+          if (I and 1) = 0 then Continue;
+          PDepthVert^.Pos[0] := Next[I].X;
+          PDepthVert^.Pos[1] := Next[I].Y;
+          PDepthVert^.Pos[2] := Next[I].Z;
+          PDepthVert^.Normal := Next[I].Normal;
+          PDepthVert^.Color := Next[I].Color;
+          PDepthVert^.UV0.S := (Next[I].X + HalfSlopeX) * InvSlopeX;
+          PDepthVert^.UV0.T := (Next[I].Y + HalfSlopeX) * InvSlopeX;
+          Inc(PDepthVert);
+          PDepthVert^.Pos[0] := Current[I].X;
+          PDepthVert^.Pos[1] := Current[I].Y;
+          PDepthVert^.Pos[2] := Current[I].Z;
+          PDepthVert^.Normal := Current[I].Normal;
+          PDepthVert^.Color := Current[I].Color;
+          PDepthVert^.UV0.S := (Current[I].X + HalfSlopeX) * InvSlopeX;
+          PDepthVert^.UV0.T := (Current[I].Y + HalfSlopeX) * InvSlopeX;
+          Inc(PDepthVert);
+          Inc(DepthVerts, 2);
+        end;
+        if J < LastY - 2 then
+        begin
+          PDepthVert^.Pos[0] := Current[LastX].X;
+          PDepthVert^.Pos[1] := Current[LastX].Y;
+          PDepthVert^.Pos[2] := Current[LastX].Z;
+          PDepthVert^.Normal := Current[LastX].Normal;
+          PDepthVert^.Color := Current[LastX].Color;
+          PDepthVert^.UV0.S := (Current[LastX].X + HalfSlopeX) * InvSlopeX;
+          PDepthVert^.UV0.T := (Current[LastX].Y + HalfSlopeX) * InvSlopeX;
+          Inc(PDepthVert);
+          Next := Cache.GetRow(J + 4);
+          PDepthVert^.Pos[0] := Next[1].X;
+          PDepthVert^.Pos[1] := Next[1].Y;
+          PDepthVert^.Pos[2] := Next[1].Z;
+          PDepthVert^.Normal := Next[1].Normal;
+          PDepthVert^.Color := Next[1].Color;
+          PDepthVert^.UV0.S := (Next[1].X + HalfSlopeX) * InvSlopeX;
+          PDepthVert^.UV0.T := (Next[1].Y + HalfSlopeX) * InvSlopeX;
+          Inc(PDepthVert);
+          Inc(DepthVerts, 2);
+        end;
+        TriangleCount := TriangleCount + 2 * LastX;
+      end;
+      if DepthVerts > 0 then
+      begin
+        if not Assigned(DepthVBO) then
+          DepthVBO := TOSWVBOArrayBufferHandle.Create;
+        if DepthVBO.Handle = 0 then
+          DepthVBO.AllocateHandle;
+        if DepthVBO.Handle <> 0 then
+        begin
+          glBindBufferARB(HF_GL_ARRAY_BUFFER_ARB, Cardinal(DepthVBO.Handle));
+          glBufferDataARB(HF_GL_ARRAY_BUFFER_ARB, PtrInt(DepthVerts) * SizeOf(TXHeightFieldDepthVertex),
+            @Cache.DepthVBOScratch[0], HF_GL_STATIC_DRAW_ARB);
+          glBindBufferARB(HF_GL_ARRAY_BUFFER_ARB, 0);
+          DepthVertexCount := DepthVerts;
+        end;
+      end;
+    end;
+    Exit;
+  end;
+{$ENDIF}
   DisplayList := TOSWListHandle.Create;
   DisplayList.AllocateHandle;
   glNewList(GetHandle, $1300);
   glBegin(5);
-  SlopeX := Max(Cache.Owner.TerrainData.Width, Cache.Owner.TerrainData.Height);
   for J := 1 to LastY - 1 do
     begin
     if J mod 2 = 0 then Continue;
@@ -2609,6 +3384,11 @@ begin
   MaterialIndex := -1;
   DisplayList := nil;
   Sector := nil;
+{$IFDEF HF_USE_VBO}
+  VBOFirstVertex := 0;
+  VBOVertexCount := 0;
+  IsMultiTex := False;
+{$ENDIF}
 end;
 { @end $81A87C }
 
@@ -2655,26 +3435,34 @@ begin
   Vertices := nil;
   for I := 0 to Length(Groups) - 1 do Groups[I].Faces := nil;
   Groups := nil;
+{$IFDEF HF_USE_VBO}
+  DetailVBOScratch := nil;
+  DepthVBOScratch := nil;
+  CliffProxyFlags := nil;
+{$ENDIF}
   inherited Destroy;
 end;
 { @end $81A978 }
 
 { @routine $81AA3C TXHeightFieldCacheInfo_AddQuad }
 procedure TXHeightFieldCacheInfo.AddQuad(Face: TMultMaterialQuadData; MaterialIndex: Integer; Mode: TMaterialDepth);
-var I: Integer;
+var
+  NewCount, CurCap, NewCap: Integer;
 begin
   if MaterialIndex < Owner.MaterialLibrary.Materials.Count then
   begin
-    Inc(Groups[MaterialIndex].Count);
-    if Length(Groups[MaterialIndex].Faces) < Groups[MaterialIndex].Count then
-      SetLength(Groups[MaterialIndex].Faces, Groups[MaterialIndex].Count);
-    Groups[MaterialIndex].Mode := Mode;
-    for I := 0 to 3 do
+    NewCount := Groups[MaterialIndex].Count + 1;
+    Groups[MaterialIndex].Count := NewCount;
+    CurCap := Length(Groups[MaterialIndex].Faces);
+    if CurCap < NewCount then
     begin
-      Groups[MaterialIndex].Faces[Groups[MaterialIndex].Count - 1].Vertices[I] := Face.Vertices[I];
-      Groups[MaterialIndex].Faces[Groups[MaterialIndex].Count - 1].TextureCoords[I] := Face.TextureCoords[I];
-      Groups[MaterialIndex].Faces[Groups[MaterialIndex].Count - 1].SecondTextureCoords[I] := Face.SecondTextureCoords[I];
+      NewCap := CurCap * 2;
+      if NewCap < 64 then NewCap := 64;
+      if NewCap < NewCount then NewCap := NewCount;
+      SetLength(Groups[MaterialIndex].Faces, NewCap);
     end;
+    Groups[MaterialIndex].Mode := Mode;
+    Groups[MaterialIndex].Faces[NewCount - 1] := Face;
   end;
 end;
 { @end $81AA3C }
@@ -2726,12 +3514,12 @@ begin
     for I := 0 to MaterialLists.Count - 1 do MaterialLists[I] := nil;
   end;
   for I := Owner.MaterialLibrary.Materials.Count - 1 downto 0 do
-    if not Assigned(MaterialLists[I]) then
+    if not Assigned(MaterialLists.List^[I]) then
     begin
       MaterialLists[I] := TPersistentObjectList.Create;
-      TPersistentObjectList(MaterialLists[I]).ReleaseStorageOnClear := False;
+      TPersistentObjectList(MaterialLists.List^[I]).ReleaseStorageOnClear := False;
     end
-    else TPersistentObjectList(MaterialLists[I]).Clear;
+    else TPersistentObjectList(MaterialLists.List^[I]).Clear;
   ActiveList.Clear;
 end;
 { @end $81AC98 }

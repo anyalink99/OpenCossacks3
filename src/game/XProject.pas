@@ -343,6 +343,23 @@ var
   gLiveOverlayReplaySpeedActive: Boolean = False;
   gLiveOverlayBaseCamPtr: Pointer = nil;
   gLiveOverlayBaseSphereLen: Single = 0.0;
+  gLiveOverlayBaseDepthOfView: Single = 0.0;
+  gLiveOverlayBaseDynFogStart: Single = 1.0;
+  gLiveOverlayBaseDynFogEnd: Single = 1.0;
+  gLiveOverlayBaseDynFogDensity: Single = 1.0;
+  gLiveOverlayBaseFogStart: Single = 0.0;
+  gLiveOverlayBaseFogEnd: Single = 0.0;
+  gLiveOverlayBaseFogAlpha: Single = 0.0;
+  gLiveOverlayZoomApplied: Boolean = False;
+  gLiveOverlayAppliedSphereLen: Single = 0.0;
+  gLiveOverlayAppliedDepthOfView: Single = 0.0;
+  gLiveOverlayAppliedDynFogStart: Single = 1.0;
+  gLiveOverlayAppliedDynFogEnd: Single = 1.0;
+  gLiveOverlayAppliedDynFogDensity: Single = 1.0;
+  gLiveOverlayFogApplied: Boolean = False;
+  gLiveOverlayAppliedFogStart: Single = 0.0;
+  gLiveOverlayAppliedFogEnd: Single = 0.0;
+  gLiveOverlayAppliedFogAlpha: Single = 0.0;
 
 function SyncPortSettingsToOverlayView(const S: TPortSettings): TPortSettingsView;
 begin
@@ -375,9 +392,22 @@ begin
 end;
 
 procedure ApplyLivePortSettingsForProject(Proj: TXProject);
+  function MaxS(A, B: Single): Single;
+  begin
+    if A > B then Result := A else Result := B;
+  end;
+  function MinS(A, B: Single): Single;
+  begin
+    if A < B then Result := A else Result := B;
+  end;
 var
   S: PPortSettings;
   Cam: TXCamera;
+  FogEnv: TOSWFogEnvironment;
+  TargetSphereLen, TargetDepthOfView, ZoomScale, FogScale: Single;
+  TargetDynFogStart, TargetDynFogEnd, TargetDynFogDensity: Single;
+  TargetFogStart, TargetFogEnd, TargetFogAlpha: Single;
+  HDepth: Single;
 begin
   if Proj = nil then Exit;
   S := GetPortSettings;
@@ -404,16 +434,149 @@ begin
       gLiveOverlayBaseSphereLen := Cam.FRestrictInfo.SphereLength;
       if gLiveOverlayBaseSphereLen <= 0.0 then
         gLiveOverlayBaseSphereLen := 10.0;
-    end;
-    if S^.ExtendedCameraZoom then
+      gLiveOverlayBaseDepthOfView := Cam.DepthOfView;
+      if gLiveOverlayBaseDepthOfView <= 0.0 then
+        gLiveOverlayBaseDepthOfView := 50.0;
+      gLiveOverlayBaseDynFogStart := Cam.FDynFogStart;
+      gLiveOverlayBaseDynFogEnd := Cam.FDynFogEnd;
+      gLiveOverlayBaseDynFogDensity := Cam.FDynFogDensity;
+      gLiveOverlayZoomApplied := False;
+      gLiveOverlayFogApplied := False;
+    end
+    else if gLiveOverlayZoomApplied then
     begin
-      if Cam.FRestrictInfo.SphereLength < gLiveOverlayBaseSphereLen * 2.2 then
-        Cam.FRestrictInfo.SphereLength := Max(gLiveOverlayBaseSphereLen * 2.2, 36.0);
+      // Refresh baselines if map load / camera preset / script updated the camera externally.
+      if (Cam.FRestrictInfo.SphereLength > 0.0) and
+         (Abs(Cam.FRestrictInfo.SphereLength - gLiveOverlayAppliedSphereLen) > 0.01) then
+        gLiveOverlayBaseSphereLen := Cam.FRestrictInfo.SphereLength;
+      if (Cam.DepthOfView > 0.0) and
+         (Abs(Cam.DepthOfView - gLiveOverlayAppliedDepthOfView) > 0.01) then
+        gLiveOverlayBaseDepthOfView := Cam.DepthOfView;
+      if Abs(Cam.FDynFogStart - gLiveOverlayAppliedDynFogStart) > 0.001 then
+        gLiveOverlayBaseDynFogStart := Cam.FDynFogStart;
+      if Abs(Cam.FDynFogEnd - gLiveOverlayAppliedDynFogEnd) > 0.001 then
+        gLiveOverlayBaseDynFogEnd := Cam.FDynFogEnd;
+      if Abs(Cam.FDynFogDensity - gLiveOverlayAppliedDynFogDensity) > 0.001 then
+        gLiveOverlayBaseDynFogDensity := Cam.FDynFogDensity;
     end
     else
     begin
-      if Cam.FRestrictInfo.SphereLength > gLiveOverlayBaseSphereLen + 0.01 then
-        Cam.FRestrictInfo.SphereLength := gLiveOverlayBaseSphereLen;
+      if Cam.FRestrictInfo.SphereLength > 0.0 then
+        gLiveOverlayBaseSphereLen := Cam.FRestrictInfo.SphereLength;
+      if Cam.DepthOfView > 0.0 then
+        gLiveOverlayBaseDepthOfView := Cam.DepthOfView
+      else if gLiveOverlayBaseDepthOfView <= 0.0 then
+        gLiveOverlayBaseDepthOfView := 50.0;
+      gLiveOverlayBaseDynFogStart := Cam.FDynFogStart;
+      gLiveOverlayBaseDynFogEnd := Cam.FDynFogEnd;
+      gLiveOverlayBaseDynFogDensity := Cam.FDynFogDensity;
+    end;
+
+    FogEnv := nil;
+    if (Proj.Scene <> nil) and (Proj.Scene.CurrentBuffer <> nil) then
+      FogEnv := Proj.Scene.CurrentBuffer.FogEnvironment;
+
+    if S^.ExtendedCameraZoom then
+    begin
+      TargetSphereLen := MaxS(gLiveOverlayBaseSphereLen * 2.2, 36.0);
+      ZoomScale := TargetSphereLen / MaxS(gLiveOverlayBaseSphereLen, 1.0);
+      TargetDepthOfView := MaxS(gLiveOverlayBaseDepthOfView * 3.0, 260.0);
+      if TargetDepthOfView < TargetSphereLen * 7.5 then
+        TargetDepthOfView := TargetSphereLen * 7.5;
+      if (Proj.RenderTree <> nil) and (Proj.RenderTree.FHorizon <> nil) then
+      begin
+        HDepth := Proj.RenderTree.FHorizon.GetHDepthOfView;
+        if (HDepth > 0.0) and (not Proj.RenderTree.FHorizon.FEnabled) and
+           (TargetDepthOfView < HDepth) then
+          TargetDepthOfView := MinS(HDepth, MaxS(TargetDepthOfView, 400.0));
+      end;
+
+      if Abs(Cam.FRestrictInfo.SphereLength - TargetSphereLen) > 0.01 then
+        Cam.FRestrictInfo.SphereLength := TargetSphereLen;
+      if Abs(Cam.DepthOfView - TargetDepthOfView) > 0.01 then
+        Cam.SetDepthOfView(TargetDepthOfView);
+
+      FogScale := MaxS(ZoomScale, 2.5);
+      TargetDynFogStart := gLiveOverlayBaseDynFogStart * MaxS(ZoomScale, 2.2);
+      TargetDynFogEnd := gLiveOverlayBaseDynFogEnd * MaxS(ZoomScale, 3.0);
+      if gLiveOverlayBaseDynFogDensity > 0.0 then
+        TargetDynFogDensity := gLiveOverlayBaseDynFogDensity / MaxS(ZoomScale, 2.2)
+      else
+        TargetDynFogDensity := gLiveOverlayBaseDynFogDensity;
+
+      Cam.FDynFogStart := TargetDynFogStart;
+      Cam.FDynFogEnd := TargetDynFogEnd;
+      Cam.FDynFogDensity := TargetDynFogDensity;
+
+      gLiveOverlayAppliedSphereLen := Cam.FRestrictInfo.SphereLength;
+      gLiveOverlayAppliedDepthOfView := Cam.DepthOfView;
+      gLiveOverlayAppliedDynFogStart := Cam.FDynFogStart;
+      gLiveOverlayAppliedDynFogEnd := Cam.FDynFogEnd;
+      gLiveOverlayAppliedDynFogDensity := Cam.FDynFogDensity;
+      gLiveOverlayZoomApplied := True;
+
+      if FogEnv <> nil then
+      begin
+        if (not gLiveOverlayFogApplied) or
+           (Abs(FogEnv.FogStart - gLiveOverlayAppliedFogStart) > 0.01) or
+           (Abs(FogEnv.FogEnd - gLiveOverlayAppliedFogEnd) > 0.01) or
+           (Abs(FogEnv.Color.Channels[3] - gLiveOverlayAppliedFogAlpha) > 0.0001) then
+        begin
+          gLiveOverlayBaseFogStart := FogEnv.FogStart;
+          gLiveOverlayBaseFogEnd := FogEnv.FogEnd;
+          gLiveOverlayBaseFogAlpha := FogEnv.Color.Channels[3];
+        end;
+
+        TargetFogEnd := MaxS(gLiveOverlayBaseFogEnd * FogScale, TargetDepthOfView * 0.90);
+        if gLiveOverlayBaseFogEnd > 0.01 then
+          TargetFogStart := MaxS(gLiveOverlayBaseFogStart * (TargetFogEnd / gLiveOverlayBaseFogEnd), TargetFogEnd * 0.25)
+        else
+          TargetFogStart := MaxS(gLiveOverlayBaseFogStart * FogScale, TargetFogEnd * 0.25);
+        if TargetFogStart > TargetFogEnd * 0.85 then
+          TargetFogStart := TargetFogEnd * 0.85;
+        if FogEnv.FogMode in [fmExp, fmExp2] then
+          TargetFogAlpha := gLiveOverlayBaseFogAlpha / FogScale
+        else
+          TargetFogAlpha := gLiveOverlayBaseFogAlpha;
+
+        FogEnv.SetFogStart(TargetFogStart);
+        FogEnv.SetFogEnd(TargetFogEnd);
+        if FogEnv.FogMode in [fmExp, fmExp2] then
+          FogEnv.Color.SetColorComponent(3, TargetFogAlpha);
+
+        gLiveOverlayAppliedFogStart := FogEnv.FogStart;
+        gLiveOverlayAppliedFogEnd := FogEnv.FogEnd;
+        gLiveOverlayAppliedFogAlpha := FogEnv.Color.Channels[3];
+        gLiveOverlayFogApplied := True;
+      end;
+    end
+    else
+    begin
+      if gLiveOverlayZoomApplied then
+      begin
+        if gLiveOverlayBaseSphereLen > 0.0 then
+          Cam.FRestrictInfo.SphereLength := gLiveOverlayBaseSphereLen;
+        if gLiveOverlayBaseDepthOfView > 0.0 then
+          Cam.SetDepthOfView(gLiveOverlayBaseDepthOfView);
+        Cam.FDynFogStart := gLiveOverlayBaseDynFogStart;
+        Cam.FDynFogEnd := gLiveOverlayBaseDynFogEnd;
+        Cam.FDynFogDensity := gLiveOverlayBaseDynFogDensity;
+        gLiveOverlayZoomApplied := False;
+      end;
+      if gLiveOverlayFogApplied then
+      begin
+        if FogEnv <> nil then
+        begin
+          if Abs(FogEnv.FogStart - gLiveOverlayAppliedFogStart) <= 0.01 then
+            FogEnv.SetFogStart(gLiveOverlayBaseFogStart);
+          if Abs(FogEnv.FogEnd - gLiveOverlayAppliedFogEnd) <= 0.01 then
+            FogEnv.SetFogEnd(gLiveOverlayBaseFogEnd);
+          if (FogEnv.FogMode in [fmExp, fmExp2]) and
+             (Abs(FogEnv.Color.Channels[3] - gLiveOverlayAppliedFogAlpha) <= 0.0001) then
+            FogEnv.Color.SetColorComponent(3, gLiveOverlayBaseFogAlpha);
+        end;
+        gLiveOverlayFogApplied := False;
+      end;
     end;
   end;
 end;

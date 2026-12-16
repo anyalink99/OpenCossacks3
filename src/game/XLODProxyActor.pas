@@ -90,7 +90,7 @@ type
   end;
 implementation
 
-uses XBaseActor, XLODActorLibrary;
+uses XBaseActor, XLODActorLibrary{$IFDEF FPC}, OSWPersistentClasses{$ENDIF};
 
 { @routine $568820 TXLODProxyActor_ResetDeferredFrameBlend }
 procedure TXLODProxyActor.ResetDeferredFrameBlend;
@@ -160,12 +160,12 @@ var
 begin
   Actor := FMasterObject;
   Actor.FSpatialData := nil;
-  FLOD := Actor.ActorIndex;
-  FPreviousLOD := Actor.LODIndex;
-  FCurrentFrame := Actor.CurrentFrame;
-  FFrameDelta := Actor.CurrentFrameDelta;
-  FTransitionFrame := Actor.CurrentFrameBlend;
-  if Actor.AnimationMode = aamNone then
+  FLOD := Actor.FActorIndex;
+  FPreviousLOD := Actor.FLODIndex;
+  FCurrentFrame := Actor.FCurrentFrame;
+  FFrameDelta := Actor.FCurrentFrameDelta;
+  FTransitionFrame := Actor.FCurrentFrameBlend;
+  if Actor.FAnimationMode = aamNone then
   begin
     FTransitionFrame := -1;
     if FLastFrame <> -1 then
@@ -177,9 +177,9 @@ begin
     end;
     FAnimationMode := aamNone;
   end;
-  Actor.OnFrameChanged := nil;
-  Actor.OnEndFrameReached := nil;
-  Actor.OnStartFrameReached := nil;
+  Actor.FOnFrameChanged := nil;
+  Actor.FOnEndFrameReached := nil;
+  Actor.FOnStartFrameReached := nil;
   Actor.FInterval := Actor.FOrignInterval;
   if (FLastFrame <> -1) and (FTransitionFrame = -1) then
   begin
@@ -199,6 +199,45 @@ end;
 
 { @routine $568A78 TXLODProxyActor_SetFieldsToLODActor }
 procedure TXLODProxyActor.SetFieldsToLODActor;
+{$IFDEF FPC}
+var
+  Master: TXLODActor;
+  CurItem: TXLODActorItem;
+begin
+  if (FLastFrame <> -1) and (FTransitionFrame <> -1) and
+    (FCurrentFrame + FMinFrameBlend > AnimationEndFrame) then Dec(FCurrentFrame);
+  Master := FMasterObject;
+  Master.FSpatialData := Self;
+  Master.FActorIndex := FLOD;
+  Master.FLODIndex := FPreviousLOD;
+  CurItem := Master.FCurrentItem;
+  if (CurItem <> nil) and (CurItem.Index = FPreviousLOD) and
+     (CurItem.Owner <> nil) and (CurItem.Owner.Owner = Master) and
+     (CurItem.Owner.Index = FLOD) then
+    Master.FScaleFrames := CurItem.FScaleFrames
+  else
+    Master.FCurrentItem := nil;
+  Master.FStartFrame := AnimationStartFrame;
+  Master.FEndFrame := AnimationEndFrame;
+  if (FCurrentFrame > AnimationEndFrame) or (FCurrentFrame < AnimationStartFrame) then
+    FCurrentFrame := AnimationStartFrame;
+  Master.FCurrentFrame := FCurrentFrame;
+  Master.FCurrentFrameDelta := FFrameDelta;
+  Master.FAnimationMode := FAnimationMode;
+  Master.FCurrentFrameBlend := FTransitionFrame;
+  Master.FStartFrameBlend := FStartFrame;
+  Master.FEndFrameBlend := FEndFrame;
+  Master.FOnFrameChanged := FOnFrameChanged;
+  Master.FOnEndFrameReached := FOnEndFrameReached;
+  Master.FOnStartFrameReached := FOnStartFrameReached;
+  if FIntervalFactor = 1.0 then
+    Master.FInterval := Master.FOrignInterval
+  else if FIntervalFactor > EPSILON then
+    Master.FInterval := OSWGeometry.Round(Master.FOrignInterval / FIntervalFactor)
+  else
+    Master.FInterval := 0;
+end;
+{$ELSE}
 begin
   if (FLastFrame <> -1) and (FTransitionFrame <> -1) and
     (FCurrentFrame + FMinFrameBlend > AnimationEndFrame) then Dec(FCurrentFrame);
@@ -225,6 +264,7 @@ begin
     else FInterval := 0;
   end;
 end;
+{$ENDIF}
 { @end $568A78 }
 
 { @routine $568BDC TXLODProxyActor_GetActorName }
@@ -386,6 +426,9 @@ end;
 { @routine $56905C TXLODProxyActor_DoRender }
 procedure TXLODProxyActor.DoRender(var RCI: TRenderContextInfo; RenderSelf, RenderChildren: Boolean);
 begin
+  {$IFDEF FPC}
+  DoRender(RCI, VectorDistance2(RCI.CameraPosition, AbsolutePositionAsAddress^));
+  {$ELSE}
   FMasterObject.SqrDistanceToCamera := VectorDistance2(RCI.CameraPosition, AbsolutePositionAsAddress^);
   FPreviousLOD := FMasterObject.GetActor(FLOD).GetLODIndexByDistance(FMasterObject.SqrDistanceToCamera);
   SetFieldsToLODActor;
@@ -396,11 +439,137 @@ begin
   end;
   FMasterObject.DoLODRender(RCI);
   GetFieldsFromLODActor;
+  {$ENDIF}
 end;
 { @end $56905C }
 
 { @routine $569104 TXLODProxyActor_RenderAtDistance }
 procedure TXLODProxyActor.DoRender(var RCI: TRenderContextInfo; DistanceSquared: Single); // @identity RenderAtDistance
+{$IFDEF FPC}
+var
+  Master: TXLODActor;
+  Col: TXLODActorCollection;
+  LODItem: TXLODActorItem;
+  LODList: PPointerObjectList;
+  I, LODIdx, IntervalVal: Integer;
+  DidProgress: Boolean;
+begin
+  Master := FMasterObject;
+  Master.FSqrDistanceToCamera := DistanceSquared;
+  Col := TXLODActorCollection(Master.Actors.List^[FLOD]);
+  LODList := Col.Items.List;
+  LODIdx := Col.Items.Count - 1;
+  if LODIdx > 0 then
+  begin
+    for I := LODIdx downto 0 do
+      if DistanceSquared >= TXLODActorItem(LODList^[I]).DistanceMin2 then
+      begin
+        LODIdx := I;
+        Break;
+      end;
+  end;
+  FPreviousLOD := LODIdx;
+
+  if (FLastFrame <> -1) and (FTransitionFrame <> -1) and
+    (FCurrentFrame + FMinFrameBlend > AnimationEndFrame) then Dec(FCurrentFrame);
+  if (FCurrentFrame > AnimationEndFrame) or (FCurrentFrame < AnimationStartFrame) then
+    FCurrentFrame := AnimationStartFrame;
+
+  Master.FSpatialData := Self;
+  Master.FActorIndex := FLOD;
+  Master.FLODIndex := LODIdx;
+  if LODIdx >= 0 then
+  begin
+    LODItem := TXLODActorItem(LODList^[LODIdx]);
+    Master.FCurrentItem := LODItem;
+    Master.FScaleFrames := LODItem.FScaleFrames;
+  end
+  else
+    Master.FCurrentItem := nil;
+  Master.FStartFrame := AnimationStartFrame;
+  Master.FEndFrame := AnimationEndFrame;
+  Master.FCurrentFrame := FCurrentFrame;
+  Master.FCurrentFrameDelta := FFrameDelta;
+  Master.FAnimationMode := FAnimationMode;
+  Master.FCurrentFrameBlend := FTransitionFrame;
+  Master.FStartFrameBlend := FStartFrame;
+  Master.FEndFrameBlend := FEndFrame;
+
+  DidProgress := False;
+  if FProgressTimes.NewTime > FLastProgressTime then
+  begin
+    FLastProgressTime := FProgressTimes.NewTime;
+    if (FAnimationMode <> aamNone) and (AnimationStartFrame <> AnimationEndFrame) then
+    begin
+      if FIntervalFactor = 1.0 then
+        IntervalVal := Master.FOrignInterval
+      else if FIntervalFactor > EPSILON then
+        IntervalVal := OSWGeometry.Round(Master.FOrignInterval / FIntervalFactor)
+      else
+        IntervalVal := 0;
+      if IntervalVal > 0 then
+      begin
+        DidProgress := True;
+        Master.FInterval := IntervalVal;
+        Master.FOnFrameChanged := FOnFrameChanged;
+        Master.FOnEndFrameReached := FOnEndFrameReached;
+        Master.FOnStartFrameReached := FOnStartFrameReached;
+        Master.DoProgressFrameAnimation(FProgressTimes);
+        if FMasterObject <> Master then
+        begin
+          Master.FSpatialData := nil;
+          Master.FOnFrameChanged := nil;
+          Master.FOnEndFrameReached := nil;
+          Master.FOnStartFrameReached := nil;
+          Master.FInterval := Master.FOrignInterval;
+          Master := FMasterObject;
+        end;
+      end;
+    end;
+  end;
+
+  Master.DoLODRender(RCI);
+
+  Master.FSpatialData := nil;
+  FLOD := Master.FActorIndex;
+  FPreviousLOD := Master.FLODIndex;
+  if DidProgress then
+  begin
+    FCurrentFrame := Master.FCurrentFrame;
+    FFrameDelta := Master.FCurrentFrameDelta;
+    FTransitionFrame := Master.FCurrentFrameBlend;
+    Master.FOnFrameChanged := nil;
+    Master.FOnEndFrameReached := nil;
+    Master.FOnStartFrameReached := nil;
+    Master.FInterval := Master.FOrignInterval;
+  end;
+  if Master.FAnimationMode = aamNone then
+  begin
+    FTransitionFrame := -1;
+    if FLastFrame <> -1 then
+    begin
+      FCurrentFrame := FPendingEndFrame;
+      AnimationStartFrame := FPendingStartFrame;
+      AnimationEndFrame := FPendingEndFrame;
+      FLastFrame := -1;
+    end;
+    FAnimationMode := aamNone;
+  end;
+  if (FLastFrame <> -1) and (FTransitionFrame = -1) then
+  begin
+    if (AnimationStartFrame <> FPendingStartFrame) or (FPendingEndFrame <> AnimationEndFrame) or
+      (FCurrentFrame < AnimationStartFrame) or (FCurrentFrame > AnimationEndFrame) then
+    begin
+      DoBlendAnimation;
+      FCurrentFrame := FLastFrame;
+      AnimationStartFrame := FPendingStartFrame;
+      AnimationEndFrame := FPendingEndFrame;
+      DoClampBlendAnimation;
+    end;
+    FLastFrame := -1;
+  end;
+end;
+{$ELSE}
 begin
   FMasterObject.SqrDistanceToCamera := DistanceSquared;
   FPreviousLOD := FMasterObject.GetActor(FLOD).GetLODIndexByDistance(DistanceSquared);
@@ -413,6 +582,7 @@ begin
   FMasterObject.DoLODRender(RCI);
   GetFieldsFromLODActor;
 end;
+{$ENDIF}
 { @end $569104 }
 
 { @routine $569194 TXLODProxyActor_Blended }

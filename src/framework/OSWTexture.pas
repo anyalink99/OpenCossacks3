@@ -3837,9 +3837,124 @@ procedure TOSWTexture.Apply(var RCI: TRenderContextInfo);
 var
   Matrix: TMatrix;
   Lights: TPersistentObjectList;
+  {$IFDEF FPC}
+  Target, TexHandle: Cardinal;
+  {$ENDIF}
 begin
   if not FDisabled then
   begin
+    {$IFDEF FPC}
+    Target := FImage.NativeTextureTarget;
+    if (TextureHandle.Handle <> 0) and (FChanges = []) then
+      TexHandle := TextureHandle.Handle
+    else
+      TexHandle := GetHandle;
+    if Target = GL_TEXTURE_2D then
+    begin
+      RCI.States.SetGLState(stTexture2D);
+      RCI.States.SetGLCurrentTexture(0, GL_TEXTURE_2D, TexHandle);
+      if Assigned(FOnLoadMatrix) then
+      begin
+        glMatrixMode($1702);
+        FOnLoadMatrix;
+        glMatrixMode($1700);
+      end
+      else if FUseTextureMatrix then
+      begin
+        glMatrixMode($1702);
+        glLoadMatrixf(@FTextureMatrix);
+        glMatrixMode($1700);
+      end;
+    end
+    else if Target = $84F5 then
+    begin
+      RCI.States.SetGLState(stTextureRect);
+      RCI.States.SetGLCurrentTexture(0, $84F5, TexHandle);
+      if Assigned(FOnLoadMatrix) then
+      begin
+        glMatrixMode($1702);
+        FOnLoadMatrix;
+        glMatrixMode($1700);
+      end
+      else if FUseTextureMatrix then
+      begin
+        glMatrixMode($1702);
+        glLoadMatrixf(@FTextureMatrix);
+        glMatrixMode($1700);
+      end;
+    end
+    else if GL_ARB_texture_cube_map then
+    begin
+      RCI.States.SetGLState(stTextureCubeMap);
+      RCI.States.SetGLCurrentTexture(0, $8513, TexHandle);
+      glMatrixMode($1702);
+      if Assigned(FOnLoadMatrix) then
+        FOnLoadMatrix
+      else if FUseTextureMatrix then
+        glLoadMatrixf(@FTextureMatrix)
+      else
+        case FMappingMode of
+          tmmCubeMapReflection, tmmCubeMapNormal:
+            begin
+              Matrix := RCI.ViewMatrix^;
+              NormalizeMatrix(Matrix);
+              if GL_ARB_transpose_matrix then
+                glLoadTransposeMatrixfARB(@Matrix)
+              else
+              begin
+                TransposeMatrix(Matrix);
+                glLoadMatrixf(@Matrix);
+              end;
+            end;
+          tmmCubeMapLight0:
+            begin
+              Lights := TOSWScene(RCI.Scene).Lights;
+              if Lights.Count > 0 then
+              begin
+                Matrix := TOSWLightSource(Lights[0]).AbsoluteMatrix;
+                NormalizeMatrix(Matrix);
+                if GL_ARB_transpose_matrix then
+                  glLoadTransposeMatrixfARB(@Matrix)
+                else
+                begin
+                  TransposeMatrix(Matrix);
+                  glLoadMatrixf(@Matrix);
+                end;
+                Matrix := RCI.ViewMatrix^;
+                NormalizeMatrix(Matrix);
+                TransposeMatrix(Matrix);
+                glMultMatrixf(@Matrix);
+              end;
+            end;
+          tmmCubeMapCamera:
+            begin
+              Matrix[0] := VectorCrossProduct(RCI.CameraUp, RCI.CameraDirection);
+              Matrix[1] := VectorNegate(RCI.CameraDirection);
+              Matrix[2] := RCI.CameraUp;
+              Matrix[3] := WHmgPoint;
+              if GL_ARB_transpose_matrix then
+                glLoadTransposeMatrixfARB(@Matrix)
+              else
+              begin
+                TransposeMatrix(Matrix);
+                glLoadMatrixf(@Matrix);
+              end;
+              Matrix := RCI.ViewMatrix^;
+              NormalizeMatrix(Matrix);
+              TransposeMatrix(Matrix);
+              glMultMatrixf(@Matrix);
+            end;
+        end;
+      glMatrixMode($1700);
+    end;
+    if not (stagMultiTextured in RCI.States.ShaderOptions) then
+      glTexEnvi($2300, $2200, TextureEnvironmentModes[Ord(FTextureMode)]);
+    if FTextureMode = tmBlend then
+      glTexEnvfv($2300, $2201, @FEnvColor.Channels);
+    if (RCI.States.FTextureMappingMode <> Ord(FMappingMode)) or Assigned(FOnApplyMapping) or (FMappingMode <> tmmUser) then
+      ApplyMappingMode(RCI, 0);
+    xglMapTexCoordToMain;
+    {$ELSE}
     if FImage.NativeTextureTarget = GL_TEXTURE_2D then
     begin
       RCI.States.SetGLState(stTexture2D);
@@ -3942,6 +4057,7 @@ begin
     glTexEnvfv($2300, $2201, FEnvColor.AsAddress);
     ApplyMappingMode(RCI, 0);
     xglMapTexCoordToMain;
+    {$ENDIF}
   end
   else
   begin
@@ -3977,7 +4093,12 @@ begin
       else
         RCI.States.UnSetGLState(stTextureRect);
     end;
+    {$IFDEF FPC}
+    if (RCI.States.FTextureMappingMode <> 0) or Assigned(FOnUnApplyMapping) or (FMappingMode <> tmmUser) then
+      UnApplyMappingMode(RCI, 0);
+    {$ELSE}
     UnApplyMappingMode(RCI, 0);
+    {$ENDIF}
   end;
 end;
 { @end $4ECB24 }
@@ -4001,9 +4122,137 @@ procedure TOSWTexture.ApplyAsTextureN(Index: Integer; var RCI: TRenderContextInf
 var
   Lights: TPersistentObjectList;
   Matrix: TMatrix;
+  {$IFDEF FPC}
+  Target, TexHandle: Cardinal;
+  {$ENDIF}
 begin
   if not FDisabled then
   begin
+    {$IFDEF FPC}
+    Target := FImage.NativeTextureTarget;
+    glActiveTextureARB($84C0 + Index - 1);
+    if (TextureHandle.Handle <> 0) and (FChanges = []) then
+      TexHandle := TextureHandle.Handle
+    else
+      TexHandle := GetHandle;
+    if Target = GL_TEXTURE_2D then
+    begin
+      glEnable(Target);
+      RCI.States.SetGLCurrentTexture(Index - 1, Target, TexHandle);
+      if Assigned(FOnLoadMatrix) then
+      begin
+        glMatrixMode($1702);
+        FOnLoadMatrix;
+        glMatrixMode($1700);
+      end
+      else if FUseTextureMatrix then
+      begin
+        glMatrixMode($1702);
+        glLoadMatrixf(@FTextureMatrix);
+        glMatrixMode($1700);
+      end
+      else if Assigned(LibMaterial) and not LibMaterial.FTextureMatrixIdentity then
+      begin
+        glMatrixMode($1702);
+        glLoadMatrixf(@LibMaterial.FTextureMatrix);
+        glMatrixMode($1700);
+      end;
+    end
+    else if Target = $84F5 then
+    begin
+      glEnable(Target);
+      RCI.States.SetGLCurrentTexture(Index - 1, Target, TexHandle);
+      if Assigned(FOnLoadMatrix) then
+      begin
+        glMatrixMode($1702);
+        FOnLoadMatrix;
+        glMatrixMode($1700);
+      end
+      else if FUseTextureMatrix then
+      begin
+        glMatrixMode($1702);
+        glLoadMatrixf(@FTextureMatrix);
+        glMatrixMode($1700);
+      end
+      else if Assigned(LibMaterial) and not LibMaterial.FTextureMatrixIdentity then
+      begin
+        glMatrixMode($1702);
+        glLoadMatrixf(@LibMaterial.FTextureMatrix);
+        glMatrixMode($1700);
+      end;
+    end
+    else if GL_ARB_texture_cube_map then
+    begin
+      glEnable(Target);
+      RCI.States.SetGLCurrentTexture(Index - 1, Target, TexHandle);
+      glMatrixMode($1702);
+      if Assigned(FOnLoadMatrix) then
+        FOnLoadMatrix
+      else if FUseTextureMatrix then
+        glLoadMatrixf(@FTextureMatrix)
+      else
+        case FMappingMode of
+          tmmCubeMapReflection, tmmCubeMapNormal:
+            begin
+              Matrix := RCI.ViewMatrix^;
+              NormalizeMatrix(Matrix);
+              if GL_ARB_transpose_matrix then
+                glLoadTransposeMatrixfARB(@Matrix)
+              else
+              begin
+                TransposeMatrix(Matrix);
+                glLoadMatrixf(@Matrix);
+              end;
+            end;
+          tmmCubeMapLight0:
+            begin
+              Lights := TOSWScene(RCI.Scene).Lights;
+              if Lights.Count > 0 then
+              begin
+                Matrix := TOSWLightSource(Lights[0]).AbsoluteMatrix;
+                NormalizeMatrix(Matrix);
+                if GL_ARB_transpose_matrix then
+                  glLoadTransposeMatrixfARB(@Matrix)
+                else
+                begin
+                  TransposeMatrix(Matrix);
+                  glLoadMatrixf(@Matrix);
+                end;
+                Matrix := RCI.ViewMatrix^;
+                NormalizeMatrix(Matrix);
+                TransposeMatrix(Matrix);
+                glMultMatrixf(@Matrix);
+              end;
+            end;
+          tmmCubeMapCamera:
+            begin
+              Matrix[0] := VectorCrossProduct(RCI.CameraUp, RCI.CameraDirection);
+              Matrix[1] := VectorNegate(RCI.CameraDirection);
+              Matrix[2] := RCI.CameraUp;
+              Matrix[3] := WHmgPoint;
+              if GL_ARB_transpose_matrix then
+                glLoadTransposeMatrixfARB(@Matrix)
+              else
+              begin
+                TransposeMatrix(Matrix);
+                glLoadMatrixf(@Matrix);
+              end;
+              Matrix := RCI.ViewMatrix^;
+              NormalizeMatrix(Matrix);
+              TransposeMatrix(Matrix);
+              glMultMatrixf(@Matrix);
+            end;
+        end;
+      glMatrixMode($1700);
+    end;
+    if not (stagMultiTextured in RCI.States.ShaderOptions) then
+      glTexEnvi($2300, $2200, TextureEnvironmentModes[Ord(FTextureMode)]);
+    if FTextureMode = tmBlend then
+      glTexEnvfv($2300, $2201, @FEnvColor.Channels);
+    if Assigned(FOnApplyMapping) or (FMappingMode <> tmmUser) or (Index = 0) then
+      ApplyMappingMode(RCI, Index);
+    glActiveTextureARB($84C0);
+    {$ELSE}
     glActiveTextureARB($84C0 + Index - 1);
     if FImage.NativeTextureTarget = GL_TEXTURE_2D then
     begin
@@ -4119,15 +4368,36 @@ begin
     glTexEnvfv($2300, $2201, FEnvColor.AsAddress);
     ApplyMappingMode(RCI, Index);
     glActiveTextureARB($84C0);
+    {$ENDIF}
   end;
 end;
 { @end $4ECBD8 }
 
 { @routine $4ED028 TOSWTexture_UnApplyAsTextureN }
 procedure TOSWTexture.UnApplyAsTextureN(Index: Integer; var RCI: TRenderContextInfo; LibMaterial: TOSWLibMaterial);
+{$IFDEF FPC}
+var
+  Target: Cardinal;
+{$ENDIF}
 begin
   if not FDisabled then
   begin
+    {$IFDEF FPC}
+    Target := FImage.NativeTextureTarget;
+    glActiveTextureARB($84C0 + Index - 1);
+    if Assigned(FOnUnApplyMapping) or (FMappingMode <> tmmUser) or (Index = 0) then
+      UnApplyMappingMode(RCI, Index);
+    if ((Target <> GL_TEXTURE_2D) and (Target <> $84F5))
+      or (Assigned(LibMaterial) and not LibMaterial.FTextureMatrixIdentity)
+      or Assigned(FOnLoadMatrix) or FUseTextureMatrix then
+    begin
+      glMatrixMode($1702);
+      glLoadIdentity;
+      glMatrixMode($1700);
+    end;
+    glDisable(Target);
+    glActiveTextureARB($84C0);
+    {$ELSE}
     glActiveTextureARB($84C0 + Index - 1);
     UnApplyMappingMode(RCI, Index);
     if (FImage.NativeTextureTarget <> GL_TEXTURE_2D) and (FImage.NativeTextureTarget <> $84F5)
@@ -4140,6 +4410,7 @@ begin
     end;
     glDisable(FImage.NativeTextureTarget);
     glActiveTextureARB($84C0);
+    {$ENDIF}
   end;
 end;
 { @end $4ED028 }
@@ -5030,6 +5301,33 @@ end;
 
 { @routine $4EE9D0 TOSWShaderTexExItem_Apply }
 procedure TOSWShaderTexExItem.Apply(var RCI: TRenderContextInfo);
+{$IFDEF FPC}
+var
+  LibMat: TOSWLibMaterial;
+  Tex: TOSWTexture;
+begin
+  Applied := False;
+  if Assigned(OnApply) then
+    OnApply(Self, RCI)
+  else
+  begin
+    LibMat := FLibMaterial;
+    if LibMat = nil then LibMat := GetLibMat;
+    if LibMat <> nil then
+    begin
+      if LibMat.FMaterial.FLibTexture <> nil then
+        Tex := LibMat.FMaterial.FLibTexture.Texture
+      else
+        Tex := LibMat.FMaterial.FTexture;
+      if (Tex <> nil) and (not Tex.FDisabled) then
+      begin
+        Tex.ApplyAsTextureN(TextureIndex + 1, RCI, LibMat);
+        Applied := True;
+      end;
+    end;
+  end;
+end;
+{$ELSE}
 begin
   Applied := False;
   if Assigned(OnApply) then
@@ -5040,10 +5338,33 @@ begin
     Applied := True;
   end;
 end;
+{$ENDIF}
 { @end $4EE9D0 }
 
 { @routine $4EEA3C TOSWShaderTexExItem_UnApply }
 procedure TOSWShaderTexExItem.UnApply(var RCI: TRenderContextInfo);
+{$IFDEF FPC}
+var
+  LibMat: TOSWLibMaterial;
+  Tex: TOSWTexture;
+begin
+  if Applied then
+  begin
+    LibMat := FLibMaterial;
+    if LibMat = nil then LibMat := GetLibMat;
+    if LibMat <> nil then
+    begin
+      if LibMat.FMaterial.FLibTexture <> nil then
+        Tex := LibMat.FMaterial.FLibTexture.Texture
+      else
+        Tex := LibMat.FMaterial.FTexture;
+      if Tex <> nil then
+        Tex.UnApplyAsTextureN(TextureIndex + 1, RCI, LibMat);
+    end;
+    Applied := False;
+  end;
+end;
+{$ELSE}
 begin
   if Applied then
   begin
@@ -5052,6 +5373,7 @@ begin
     Applied := False;
   end;
 end;
+{$ENDIF}
 { @end $4EEA3C }
 
 { @routine $4EEA74 TOSWShaderTexExItem_LoadFromStruct }
@@ -5160,11 +5482,114 @@ end;
 procedure TOSWShaderTexEx.Apply(var RCI: TRenderContextInfo);
 var
   I: Integer;
+  {$IFDEF FPC}
+  TexIdx: Integer;
+  Item: TOSWShaderTexExItem;
+  LibMat: TOSWLibMaterial;
+  Tex: TOSWTexture;
+  Target, TexHandle: Cardinal;
+  ActiveChanged: Boolean;
+  TexUnits: TOSWTexUnits;
+  List: PPointerObjectList;
+  {$ENDIF}
 begin
+  {$IFDEF FPC}
+  if (not GL_ARB_multitexture) or (FItems.Count = 0) then Exit;
+  TexUnits := RCI.States.ShaderTextureLevels;
+  if TexUnits = [] then Exit;
+  List := FItems.List;
+  if (stagMultiTextured in RCI.States.ShaderOptions) and (RCI.States.ShaderDepth > 0) then
+  begin
+    ActiveChanged := False;
+    for I := 0 to FItems.Count - 1 do
+    begin
+      Item := TOSWShaderTexExItem(List^[I]);
+      TexIdx := Item.TextureIndex;
+      if (TexIdx >= 0) and (TexIdx <= 7) and (TOSWTexUnit(TexIdx) in TexUnits) then
+      begin
+        Item.Applied := False;
+        if Assigned(Item.OnApply) then
+        begin
+          if ActiveChanged then
+          begin
+            glActiveTextureARB($84C0);
+            ActiveChanged := False;
+          end;
+          Item.OnApply(Item, RCI);
+        end
+        else
+        begin
+          LibMat := Item.FLibMaterial;
+          if LibMat = nil then LibMat := Item.GetLibMat;
+          if LibMat <> nil then
+          begin
+            if LibMat.FMaterial.FLibTexture <> nil then
+              Tex := LibMat.FMaterial.FLibTexture.Texture
+            else
+              Tex := LibMat.FMaterial.FTexture;
+            if (Tex <> nil) and (not Tex.FDisabled) then
+            begin
+              Target := Tex.FImage.NativeTextureTarget;
+              if (TexIdx > 0) and
+                 ((Target = GL_TEXTURE_2D) or (Target = $84F5)) and
+                 (Tex.FMappingMode = tmmUser) and
+                 (not Assigned(Tex.FOnApplyMapping)) and
+                 (not Assigned(Tex.FOnUnApplyMapping)) and
+                 (not Assigned(Tex.FOnLoadMatrix)) and
+                 (not Tex.FUseTextureMatrix) and
+                 LibMat.FTextureMatrixIdentity then
+              begin
+                if (Tex.TextureHandle.Handle <> 0) and (Tex.FChanges = []) then
+                begin
+                  TexHandle := Tex.TextureHandle.Handle;
+                  if Integer(TexHandle) <> RCI.States.FBoundTextures[TexIdx] then
+                  begin
+                    glActiveTextureARB($84C0 + TexIdx);
+                    ActiveChanged := True;
+                    RCI.States.SetGLCurrentTexture(TexIdx, Target, TexHandle);
+                  end;
+                end
+                else
+                begin
+                  glActiveTextureARB($84C0 + TexIdx);
+                  ActiveChanged := True;
+                  TexHandle := Tex.GetHandle;
+                  RCI.States.SetGLCurrentTexture(TexIdx, Target, TexHandle);
+                end;
+              end
+              else
+              begin
+                if ActiveChanged then
+                begin
+                  glActiveTextureARB($84C0);
+                  ActiveChanged := False;
+                end;
+                Tex.ApplyAsTextureN(TexIdx + 1, RCI, LibMat);
+                Item.Applied := True;
+              end;
+            end;
+          end;
+        end;
+      end;
+    end;
+    if ActiveChanged then
+      glActiveTextureARB($84C0);
+  end
+  else
+  begin
+    for I := 0 to FItems.Count - 1 do
+    begin
+      Item := TOSWShaderTexExItem(List^[I]);
+      if TOSWTexUnit(Item.TextureIndex) in TexUnits then
+        Item.Apply(RCI);
+    end;
+  end;
+  {$ELSE}
   if GL_ARB_multitexture then
     for I := 0 to Count - 1 do
       if TOSWTexUnit(Get(I).TextureIndex) in RCI.States.ShaderTextureLevels then
         Get(I).Apply(RCI);
+  {$ENDIF}
 end;
 { @end $4EEC6C }
 
@@ -5172,10 +5597,25 @@ end;
 procedure TOSWShaderTexEx.UnApply(var RCI: TRenderContextInfo);
 var
   I: Integer;
+  {$IFDEF FPC}
+  Item: TOSWShaderTexExItem;
+  List: PPointerObjectList;
+  {$ENDIF}
 begin
+  {$IFDEF FPC}
+  if (not GL_ARB_multitexture) or (FItems.Count = 0) then Exit;
+  List := FItems.List;
+  for I := 0 to FItems.Count - 1 do
+  begin
+    Item := TOSWShaderTexExItem(List^[I]);
+    if Item.Applied then
+      Item.UnApply(RCI);
+  end;
+  {$ELSE}
   if GL_ARB_multitexture then
     for I := 0 to Count - 1 do
       Get(I).UnApply(RCI);
+  {$ENDIF}
 end;
 { @end $4EECC8 }
 
@@ -5684,14 +6124,18 @@ begin
         bmAlphaTest50:
           begin
             RCI.States.UnSetGLState(stBlend);
+            {$IFNDEF FPC}
             RCI.States.UnSetGLState(stAlphaTest);
+            {$ENDIF}
             RCI.States.SetGLState(stAlphaTest);
             RCI.States.SetGLAlphaFunction(cfGEqual, 0.5);
           end;
         bmAlphaTest100:
           begin
             RCI.States.UnSetGLState(stBlend);
+            {$IFNDEF FPC}
             RCI.States.UnSetGLState(stAlphaTest);
+            {$ENDIF}
             RCI.States.SetGLState(stAlphaTest);
             RCI.States.SetGLAlphaFunction(cfGEqual, 1);
           end;
@@ -5799,14 +6243,18 @@ begin
         bmAlphaTest50:
           begin
             RCI.States.UnSetGLState(stBlend);
+            {$IFNDEF FPC}
             RCI.States.UnSetGLState(stAlphaTest);
+            {$ENDIF}
             RCI.States.SetGLState(stAlphaTest);
             RCI.States.SetGLAlphaFunction(cfGEqual, 0.5);
           end;
         bmAlphaTest100:
           begin
             RCI.States.UnSetGLState(stBlend);
+            {$IFNDEF FPC}
             RCI.States.UnSetGLState(stAlphaTest);
+            {$ENDIF}
             RCI.States.SetGLState(stAlphaTest);
             RCI.States.SetGLAlphaFunction(cfGEqual, 1);
           end;
@@ -5860,12 +6308,21 @@ begin
       RCI.FogDisabledCount := RCI.FogDisabledCount - 1;
       if RCI.FogDisabledCount = 0 then RCI.States.SetGLState(stFog);
     end;
+    {$IFDEF FPC}
+    if Assigned(FTexture) and (not FTexture.FDisabled) and ((FTextureEx = nil) or (not FTextureEx.IsTextureEnabled(0))) then
+      FTexture.UnApply(RCI)
+    else if Assigned(FTextureEx) then
+      FTextureEx.UnApply(RCI)
+    else if Assigned(FLibTexture) then
+      FLibTexture.Texture.UnApply(RCI);
+    {$ELSE}
     if Assigned(FTexture) and not FTexture.Disabled and not FTextureEx.IsTextureEnabled(0) then
       FTexture.UnApply(RCI)
     else if Assigned(FTextureEx) then
       FTextureEx.UnApply(RCI)
     else if Assigned(FLibTexture) then
       FLibTexture.Texture.UnApply(RCI);
+    {$ENDIF}
     Result := False;
   end;
 end;
@@ -6077,7 +6534,27 @@ end;
 procedure TOSWLibMaterial.Apply(var RCI: TRenderContextInfo);
 var
   MultiTextured: Boolean;
+  {$IFDEF FPC}
+  Tex: TOSWTexture;
+  {$ENDIF}
 begin
+  {$IFDEF FPC}
+  if (FShader = nil) and (FTexture2Name = '') then
+  begin
+    if (FMaterial.FTextureEx = nil) and (FMaterial.CurrentLibMaterial = nil) then
+    begin
+      if not FTextureMatrixIdentity then
+      begin
+        if FMaterial.FLibTexture <> nil then Tex := FMaterial.FLibTexture.Texture
+        else Tex := FMaterial.FTexture;
+        if (Tex <> nil) and (not Tex.FDisabled) then
+          RCI.States.SetGLTextureMatrix(FTextureMatrix);
+      end;
+      FMaterial.Apply(RCI);
+      Exit;
+    end;
+  end;
+  {$ENDIF}
   xglBeginUpdate;
   if Assigned(FShader) then
     case FShader.FShaderStyle of
@@ -6103,7 +6580,7 @@ begin
     MultiTextured := False;
   if not MultiTextured then
   begin
-    if not FMaterial.GetTexture.Disabled and not FTextureMatrixIdentity then
+    if {$IFDEF FPC}(not FTextureMatrixIdentity) and (not FMaterial.GetTexture.Disabled){$ELSE}not FMaterial.GetTexture.Disabled and not FTextureMatrixIdentity{$ENDIF} then
       RCI.States.SetGLTextureMatrix(FTextureMatrix);
     FMaterial.Apply(RCI);
   end
@@ -6149,7 +6626,7 @@ begin
       xglMapTexCoordToMain;
     end;
     FMaterial.UnApply(RCI);
-    if not FMaterial.GetTexture.Disabled and not FTextureMatrixIdentity then
+    if {$IFDEF FPC}(not FTextureMatrixIdentity) and (not FMaterial.GetTexture.Disabled){$ELSE}not FMaterial.GetTexture.Disabled and not FTextureMatrixIdentity{$ENDIF} then
       RCI.States.ResetGLTextureMatrix;
     if Assigned(FShader) then
       case FShader.FShaderStyle of

@@ -64,6 +64,7 @@ type
     {$IFDEF FPC}
     FIsGameObject: Boolean;
     FIsDecal: Boolean;
+    FCachedInsideFrustum: Boolean;
     {$ENDIF}
     function CountOfCollidedObjects: Integer; // @addr $81FBC4
     function GetCollidedObject(Index: Integer): TXSpaceChild; // @addr $81FBCC
@@ -384,7 +385,262 @@ var
 
 implementation
 
-uses XGameObject, XPlayer, XRace, XViewFrustum, XProject, Math, XDecal, SysUtils, OSWXOpenGL, XShadowMap, XLightShader, XLODActor, XMeshObjectsLibrary, XRenderer, XWater, OSWImposter, XBaseActor, XHorizonRender, XTerrainBorders, XCollisionInertia, OSWOpenGL, OSWApplicationFileIO;
+uses XGameObject, XPlayer, XRace, XViewFrustum, XProject, Math, XDecal, SysUtils, OSWXOpenGL, XShadowMap, XLightShader, XLODActor, XMeshObjectsLibrary, XRenderer, XWater, OSWImposter, XBaseActor, XHorizonRender, XTerrainBorders, XCollisionInertia, OSWOpenGL, OSWApplicationFileIO, XFOWRender{$IFDEF FPC}{$IFNDEF LINUX}, OSWVectorFileObjects, XLODProxyActor, XGPUInstancer{$ENDIF}{$ENDIF};
+
+{$IFDEF FPC}
+type
+  TPersistentObjectListAccess = class(TPersistentObjectList);
+  TSpaceSectorArray = array[0..$0FFFFFFF] of TXSpaceSector;
+  PSpaceSectorArray = ^TSpaceSectorArray;
+
+  TFastQuad2D = record
+    Valid: Boolean;
+    MinX, MaxX, MinZ, MaxZ: Single;
+    HX, HZ: Single;
+    NX, NZ, D, Ext, MaxD: array[0..3] of Single;
+  end;
+
+procedure FastListAdd(List: TPersistentObjectList; Item: TObject); inline;
+var
+  Acc: TPersistentObjectListAccess;
+  Cnt: Integer;
+begin
+  Acc := TPersistentObjectListAccess(List);
+  Cnt := Acc.FCount;
+  if Cnt < Acc.FCapacity then
+  begin
+    Acc.FList^[Cnt] := Item;
+    Acc.FCount := Cnt + 1;
+  end
+  else
+    Acc.Add(Item);
+end;
+
+procedure FastAddShaderLODNormal(Callbacks: TXRenderShaderLODList; Dist2: Single; Child: TXSpaceChild); inline;
+var
+  LODs: TXShaderLODList;
+  LODCount, K: Integer;
+  Levels: PPointerObjectList;
+  PoolItem: TXRenderPoolItem;
+begin
+  LODs := Callbacks.ShaderLODs;
+  if (Dist2 >= LODs.MinDist2) and (Dist2 < LODs.MaxDist2) then
+  begin
+    LODCount := TPersistentObjectListAccess(Callbacks.Items).FCount;
+    if LODCount = 1 then
+    begin
+      PoolItem := TXRenderPoolItem(TXRenderShaderLOD(TPersistentObjectListAccess(Callbacks.Items).FList^[0]).NormalPool);
+      FastListAdd(PoolItem.Objects, Child);
+    end
+    else if LODCount > 1 then
+    begin
+      Levels := TPersistentObjectListAccess(LODs.Items).FList;
+      K := TPersistentObjectListAccess(LODs.Items).FCount - 1;
+      while K >= 0 do
+      begin
+        if Dist2 >= TXShaderLOD(Levels^[K]).MinDist2 then
+        begin
+          PoolItem := TXRenderPoolItem(TXRenderShaderLOD(TPersistentObjectListAccess(Callbacks.Items).FList^[K]).NormalPool);
+          FastListAdd(PoolItem.Objects, Child);
+          Break;
+        end;
+        Dec(K);
+      end;
+    end;
+  end;
+end;
+
+procedure FastAddShaderLODIM(Callbacks: TXRenderShaderLODList; Dist2: Single; Child: TXSpaceChild); inline;
+var
+  LODs: TXShaderLODList;
+  LODCount, K: Integer;
+  Levels: PPointerObjectList;
+  PoolItem: TXRenderPoolItem;
+begin
+  LODs := Callbacks.ShaderLODs;
+  if (Dist2 >= LODs.MinDistIM2) and (Dist2 < LODs.MaxDistIM2) then
+  begin
+    LODCount := TPersistentObjectListAccess(Callbacks.Items).FCount;
+    if LODCount = 1 then
+    begin
+      if not TXShaderLOD(TPersistentObjectListAccess(LODs.Items).FList^[0]).NoRenderInIMMode then
+      begin
+        PoolItem := TXRenderPoolItem(TXRenderShaderLOD(TPersistentObjectListAccess(Callbacks.Items).FList^[0]).IMPool);
+        FastListAdd(PoolItem.Objects, Child);
+      end;
+    end
+    else if LODCount > 1 then
+    begin
+      Levels := TPersistentObjectListAccess(LODs.Items).FList;
+      K := TPersistentObjectListAccess(LODs.Items).FCount - 1;
+      while K >= 0 do
+      begin
+        if Dist2 >= TXShaderLOD(Levels^[K]).MinDistIM2 then
+        begin
+          if not TXShaderLOD(Levels^[K]).NoRenderInIMMode then
+          begin
+            PoolItem := TXRenderPoolItem(TXRenderShaderLOD(TPersistentObjectListAccess(Callbacks.Items).FList^[K]).IMPool);
+            FastListAdd(PoolItem.Objects, Child);
+          end;
+          Break;
+        end;
+        Dec(K);
+      end;
+    end;
+  end;
+end;
+
+function HasAnyPoolObjects(Pools: TXRenderPoolCollection): Boolean; inline;
+var
+  I: Integer;
+  ItemsPtr: PPointerObjectList;
+begin
+  ItemsPtr := TPersistentObjectListAccess(Pools.Items).FList;
+  for I := TPersistentObjectListAccess(Pools.Items).FCount - 1 downto 0 do
+    if TPersistentObjectListAccess(TXRenderPoolItem(ItemsPtr^[I]).Objects).FCount > 0 then
+    begin
+      Result := True;
+      Exit;
+    end;
+  Result := False;
+end;
+
+function HasAnyShaderLODObjects(Group: TXShaderPoolCollection): Boolean; inline;
+var
+  J, I: Integer;
+  GroupItems, PoolItems: PPointerObjectList;
+  Pools: TXRenderPoolCollection;
+begin
+  GroupItems := TPersistentObjectListAccess(Group.Items).FList;
+  for J := TPersistentObjectListAccess(Group.Items).FCount - 1 downto 0 do
+  begin
+    Pools := TXShaderPoolItem(GroupItems^[J]).Pools;
+    PoolItems := TPersistentObjectListAccess(Pools.Items).FList;
+    for I := TPersistentObjectListAccess(Pools.Items).FCount - 1 downto 0 do
+      if TPersistentObjectListAccess(TXRenderPoolItem(PoolItems^[I]).Objects).FCount > 0 then
+      begin
+        Result := True;
+        Exit;
+      end;
+  end;
+  Result := False;
+end;
+
+procedure InitFastQuad2D(const Quad: TQuad; HalfCellW, HalfCellH: Single; out FQ: TFastQuad2D);
+var
+  EX, EZ: array[0..3] of Single;
+  K, NextK, J: Integer;
+  Cross, SignDir, Len2, InvLen, NX, NZ, DVal, Proj, MaxProj: Single;
+  QX, QZ: Single;
+begin
+  FQ.Valid := False;
+  FQ.HX := HalfCellW;
+  FQ.HZ := HalfCellH;
+  FQ.MinX := Quad[0][0];
+  FQ.MaxX := Quad[0][0];
+  FQ.MinZ := Quad[0][2];
+  FQ.MaxZ := Quad[0][2];
+  for K := 1 to 3 do
+  begin
+    QX := Quad[K][0];
+    QZ := Quad[K][2];
+    if QX < FQ.MinX then FQ.MinX := QX else if QX > FQ.MaxX then FQ.MaxX := QX;
+    if QZ < FQ.MinZ then FQ.MinZ := QZ else if QZ > FQ.MaxZ then FQ.MaxZ := QZ;
+  end;
+
+  for K := 0 to 3 do
+  begin
+    NextK := (K + 1) and 3;
+    EX[K] := Quad[NextK][0] - Quad[K][0];
+    EZ[K] := Quad[NextK][2] - Quad[K][2];
+  end;
+
+  SignDir := 0.0;
+  for K := 0 to 3 do
+  begin
+    NextK := (K + 1) and 3;
+    Cross := EX[K] * EZ[NextK] - EZ[K] * EX[NextK];
+    if Abs(Cross) < 1e-4 then
+      Exit;
+    if SignDir = 0.0 then
+    begin
+      if Cross > 0.0 then SignDir := 1.0 else SignDir := -1.0;
+    end
+    else if Cross * SignDir < 0.0 then
+      Exit;
+  end;
+
+  for K := 0 to 3 do
+  begin
+    Len2 := EX[K] * EX[K] + EZ[K] * EZ[K];
+    if Len2 < 1e-8 then
+      Exit;
+    InvLen := 1.0 / Sqrt(Len2);
+    if SignDir > 0.0 then
+    begin
+      NX := -EZ[K] * InvLen;
+      NZ := EX[K] * InvLen;
+    end
+    else
+    begin
+      NX := EZ[K] * InvLen;
+      NZ := -EX[K] * InvLen;
+    end;
+    DVal := -(NX * Quad[K][0] + NZ * Quad[K][2]);
+    FQ.NX[K] := NX;
+    FQ.NZ[K] := NZ;
+    FQ.D[K] := DVal;
+    FQ.Ext[K] := Abs(NX) * HalfCellW + Abs(NZ) * HalfCellH;
+    MaxProj := 0.0;
+    for J := 0 to 3 do
+    begin
+      Proj := NX * Quad[J][0] + NZ * Quad[J][2] + DVal;
+      if Proj > MaxProj then MaxProj := Proj;
+    end;
+    FQ.MaxD[K] := MaxProj;
+  end;
+  FQ.Valid := True;
+end;
+
+function FastQuadTestSector(const FQ: TFastQuad2D; CX, CZ: Single; out FullyInside: Boolean): Boolean; inline;
+var
+  Dist, Ext: Single;
+begin
+  Result := False;
+  FullyInside := False;
+  if (CX + FQ.HX < FQ.MinX - 1e-4) or (CX - FQ.HX > FQ.MaxX + 1e-4) or
+     (CZ + FQ.HZ < FQ.MinZ - 1e-4) or (CZ - FQ.HZ > FQ.MaxZ + 1e-4) then
+    Exit;
+
+  FullyInside := True;
+
+  Dist := FQ.NX[0] * CX + FQ.NZ[0] * CZ + FQ.D[0];
+  Ext := FQ.Ext[0];
+  if Dist + Ext < -1e-4 then Exit;
+  if Dist - Ext > FQ.MaxD[0] + 1e-4 then Exit;
+  if Dist - Ext < 1e-3 then FullyInside := False;
+
+  Dist := FQ.NX[1] * CX + FQ.NZ[1] * CZ + FQ.D[1];
+  Ext := FQ.Ext[1];
+  if Dist + Ext < -1e-4 then Exit;
+  if Dist - Ext > FQ.MaxD[1] + 1e-4 then Exit;
+  if Dist - Ext < 1e-3 then FullyInside := False;
+
+  Dist := FQ.NX[2] * CX + FQ.NZ[2] * CZ + FQ.D[2];
+  Ext := FQ.Ext[2];
+  if Dist + Ext < -1e-4 then Exit;
+  if Dist - Ext > FQ.MaxD[2] + 1e-4 then Exit;
+  if Dist - Ext < 1e-3 then FullyInside := False;
+
+  Dist := FQ.NX[3] * CX + FQ.NZ[3] * CZ + FQ.D[3];
+  Ext := FQ.Ext[3];
+  if Dist + Ext < -1e-4 then Exit;
+  if Dist - Ext > FQ.MaxD[3] + 1e-4 then Exit;
+  if Dist - Ext < 1e-3 then FullyInside := False;
+
+  Result := True;
+end;
+{$ENDIF}
 
 
 { @routine $81EF34 CheckAABBvsAABBProj }
@@ -562,6 +818,7 @@ begin
   {$IFDEF FPC}
   FIsGameObject := (SceneObject <> nil) and (SceneObject is TXGameObject);
   FIsDecal := (SceneObject <> nil) and (SceneObject is TXDecal);
+  FCachedInsideFrustum := False;
   {$ENDIF}
   FSceneObject.FOnStructureChanged := StructureChanged;
   FSceneObject.FOnTransformationChanged := TransformationChanged;
@@ -623,6 +880,7 @@ begin
     {$IFDEF FPC}
     FIsGameObject := Source.FIsGameObject;
     FIsDecal := Source.FIsDecal;
+    FCachedInsideFrustum := False;
     {$ENDIF}
     FSceneObject.FOnStructureChanged := StructureChanged;
     FSceneObject.FOnTransformationChanged := TransformationChanged;
@@ -657,6 +915,9 @@ begin
   begin
     FViewDistance := VectorDistance2(RCI.CameraPosition, FSceneObject.AbsolutePositionAsAddress^);
     FRenderStamp := FPartition.FRenderStamp;
+    {$IFDEF FPC}
+    FCachedInsideFrustum := (FSectors.Count > 0) and TXSpaceSector(FSectors.List^[0]).FInsideFrustum;
+    {$ENDIF}
     if (FFarRenderGroup <> nil) and (FViewDistance >= FFarRenderGroup.MinDist2) then
       FFarRenderGroup.Objects.Add(Self)
     else if (FNearRenderGroup <> nil) and (FViewDistance >= FNearRenderGroup.MinDist2) then
@@ -675,6 +936,9 @@ begin
   begin
     FViewDistance := VectorDistance2(RCI.CameraPosition, FSceneObject.AbsolutePositionAsAddress^);
     FRenderStamp := FPartition.FRenderStamp;
+    {$IFDEF FPC}
+    FCachedInsideFrustum := (FSectors.Count > 0) and TXSpaceSector(FSectors.List^[0]).FInsideFrustum;
+    {$ENDIF}
     if (FNearRenderGroup <> nil) and (FViewDistance >= FNearRenderGroup.MinDistIM2) then
     begin
       if FViewDistance < FNearRenderGroup.MaxDistIM2 then FNearRenderGroup.Objects.Add(Self);
@@ -691,6 +955,9 @@ begin
   begin
     FViewDistance := 0;
     FRenderStamp := FPartition.FRenderStamp;
+    {$IFDEF FPC}
+    FCachedInsideFrustum := (FSectors.Count > 0) and TXSpaceSector(FSectors.List^[0]).FInsideFrustum;
+    {$ENDIF}
     if (FFarRenderGroup <> nil) and (FViewDistance >= FFarRenderGroup.MinDist2) then
       FFarRenderGroup.Objects.Add(Self)
     else if (FNearRenderGroup <> nil) and (FViewDistance >= FNearRenderGroup.MinDist2) then
@@ -709,6 +976,9 @@ begin
   begin
     FViewDistance := 65536;
     FRenderStamp := FPartition.FRenderStamp;
+    {$IFDEF FPC}
+    FCachedInsideFrustum := (FSectors.Count > 0) and TXSpaceSector(FSectors.List^[0]).FInsideFrustum;
+    {$ENDIF}
     if FFarRenderGroup <> nil then
     begin
       FViewDistance := FFarRenderGroup.MinDist2;
@@ -1702,9 +1972,12 @@ var
   X, Z: Single;
   {$IFDEF FPC}
   Stamp: Integer;
-  HalfW, HalfH: Single;
+  HalfW, HalfH, CamX, CamY, CamZ, DX, DY, DZ, Dist2: Single;
   Pos: PVector4f;
   ItemsPtr: PPointerObjectList;
+  SceneObj: TOSWBaseSceneObject;
+  FarGroup, NearGroup: TXRenderPoolItem;
+  Callbacks: TXRenderShaderLODList;
   {$ENDIF}
 begin
   {$IFDEF FPC}
@@ -1712,27 +1985,48 @@ begin
   Stamp := FPartition.FRenderStamp;
   HalfW := FPartition.FWidth * 0.5;
   HalfH := FPartition.FHeight * 0.5;
+  CamX := RCI.CameraPosition[0];
+  CamY := RCI.CameraPosition[1];
+  CamZ := RCI.CameraPosition[2];
   ItemsPtr := FList;
   for I := FCount - 1 downto 0 do
   begin
     Child := TXSpaceChild(ItemsPtr^[I]);
-    if (Stamp > Child.FRenderStamp) and Child.FSceneObject.FVisible then
+    if Stamp > Child.FRenderStamp then
     begin
-      Pos := Child.FSceneObject.AbsolutePositionAsAddress;
-      Child.FViewDistance := VectorDistance2(RCI.CameraPosition, Pos^);
-      X := Pos^[0];
-      Z := Pos^[2];
-      if (X < -HalfW) or (X > HalfW) or (Z < -HalfH) or (Z > HalfH) then
-        Child.FRenderStamp := Stamp + 1
-      else
-        Child.FRenderStamp := Stamp;
-      if (Child.FFarRenderGroup <> nil) and (Child.FViewDistance >= Child.FFarRenderGroup.MinDist2) then
-        Child.FFarRenderGroup.Objects.Add(Child)
-      else if (Child.FNearRenderGroup <> nil) and (Child.FViewDistance >= Child.FNearRenderGroup.MinDist2) then
+      SceneObj := Child.FSceneObject;
+      if SceneObj.FVisible then
       begin
-        if Child.FViewDistance < Child.FNearRenderGroup.MaxDist2 then Child.FNearRenderGroup.Objects.Add(Child);
-      end
-      else if Child.FRenderCallbacks <> nil then Child.FRenderCallbacks.AddNormal(Child.FViewDistance, Child);
+        Pos := SceneObj.AbsolutePositionAsAddress;
+        X := Pos^[0];
+        Z := Pos^[2];
+        DX := CamX - X;
+        DY := CamY - Pos^[1];
+        DZ := CamZ - Z;
+        Dist2 := DX * DX + DY * DY + DZ * DZ;
+        Child.FViewDistance := Dist2;
+        if (X < -HalfW) or (X > HalfW) or (Z < -HalfH) or (Z > HalfH) then
+          Child.FRenderStamp := Stamp + 1
+        else
+          Child.FRenderStamp := Stamp;
+        Child.FCachedInsideFrustum := FInsideFrustum and (Child.FCellMinX = Child.FCellMaxX) and (Child.FCellMinY = Child.FCellMaxY);
+        FarGroup := Child.FFarRenderGroup;
+        if (FarGroup <> nil) and (Dist2 >= FarGroup.MinDist2) then
+          FastListAdd(FarGroup.Objects, Child)
+        else
+        begin
+          NearGroup := Child.FNearRenderGroup;
+          if (NearGroup <> nil) and (Dist2 >= NearGroup.MinDist2) then
+          begin
+            if Dist2 < NearGroup.MaxDist2 then FastListAdd(NearGroup.Objects, Child);
+          end
+          else
+          begin
+            Callbacks := Child.FRenderCallbacks;
+            if Callbacks <> nil then FastAddShaderLODNormal(Callbacks, Dist2, Child);
+          end;
+        end;
+      end;
     end;
   end;
   {$ELSE}
@@ -1770,26 +2064,55 @@ var
   {$IFDEF FPC}
   Stamp: Integer;
   ItemsPtr: PPointerObjectList;
+  CamX, CamY, CamZ, DX, DY, DZ, Dist2: Single;
+  Pos: PVector4f;
+  SceneObj: TOSWBaseSceneObject;
+  FarGroup, NearGroup: TXRenderPoolItem;
+  Callbacks: TXRenderShaderLODList;
+  SectorInside: Boolean;
   {$ENDIF}
 begin
   {$IFDEF FPC}
   if FCount = 0 then Exit;
   Stamp := FPartition.FRenderStamp;
+  SectorInside := FInsideFrustum;
+  CamX := RCI.CameraPosition[0];
+  CamY := RCI.CameraPosition[1];
+  CamZ := RCI.CameraPosition[2];
   ItemsPtr := FList;
   for I := FCount - 1 downto 0 do
   begin
     Child := TXSpaceChild(ItemsPtr^[I]);
-    if (Stamp <> Child.FRenderStamp) and Child.FSceneObject.FVisible then
+    if Stamp <> Child.FRenderStamp then
     begin
-      Child.FViewDistance := VectorDistance2(RCI.CameraPosition, Child.FSceneObject.AbsolutePositionAsAddress^);
       Child.FRenderStamp := Stamp;
-      if (Child.FFarRenderGroup <> nil) and (Child.FViewDistance >= Child.FFarRenderGroup.MinDist2) then
-        Child.FFarRenderGroup.Objects.Add(Child)
-      else if (Child.FNearRenderGroup <> nil) and (Child.FViewDistance >= Child.FNearRenderGroup.MinDist2) then
+      SceneObj := Child.FSceneObject;
+      if SceneObj.FVisible then
       begin
-        if Child.FViewDistance < Child.FNearRenderGroup.MaxDist2 then Child.FNearRenderGroup.Objects.Add(Child);
-      end
-      else if Child.FRenderCallbacks <> nil then Child.FRenderCallbacks.AddNormal(Child.FViewDistance, Child);
+        Pos := SceneObj.AbsolutePositionAsAddress;
+        DX := CamX - Pos^[0];
+        DY := CamY - Pos^[1];
+        DZ := CamZ - Pos^[2];
+        Dist2 := DX * DX + DY * DY + DZ * DZ;
+        Child.FViewDistance := Dist2;
+        Child.FCachedInsideFrustum := SectorInside and (Child.FCellMinX = Child.FCellMaxX) and (Child.FCellMinY = Child.FCellMaxY);
+        FarGroup := Child.FFarRenderGroup;
+        if (FarGroup <> nil) and (Dist2 >= FarGroup.MinDist2) then
+          FastListAdd(FarGroup.Objects, Child)
+        else
+        begin
+          NearGroup := Child.FNearRenderGroup;
+          if (NearGroup <> nil) and (Dist2 >= NearGroup.MinDist2) then
+          begin
+            if Dist2 < NearGroup.MaxDist2 then FastListAdd(NearGroup.Objects, Child);
+          end
+          else
+          begin
+            Callbacks := Child.FRenderCallbacks;
+            if Callbacks <> nil then FastAddShaderLODNormal(Callbacks, Dist2, Child);
+          end;
+        end;
+      end;
     end;
   end;
   {$ELSE}
@@ -1822,26 +2145,58 @@ var
   {$IFDEF FPC}
   Stamp: Integer;
   ItemsPtr: PPointerObjectList;
+  CamX, CamY, CamZ, DX, DY, DZ, Dist2: Single;
+  Pos: PVector4f;
+  SceneObj: TOSWBaseSceneObject;
+  FarGroup, NearGroup: TXRenderPoolItem;
+  Callbacks: TXRenderShaderLODList;
+  SectorInside: Boolean;
   {$ENDIF}
 begin
   {$IFDEF FPC}
   if FCount = 0 then Exit;
   Stamp := FPartition.FRenderStamp;
+  SectorInside := FInsideFrustum;
+  CamX := RCI.CameraPosition[0];
+  CamY := RCI.CameraPosition[1];
+  CamZ := RCI.CameraPosition[2];
   ItemsPtr := FList;
   for I := FCount - 1 downto 0 do
   begin
     Child := TXSpaceChild(ItemsPtr^[I]);
-    if (Stamp <> Child.FRenderStamp) and Child.FSceneObject.FVisible and (not Child.FIsGameObject) then
+    if Stamp <> Child.FRenderStamp then
     begin
-      Child.FViewDistance := VectorDistance2(RCI.CameraPosition, Child.FSceneObject.AbsolutePositionAsAddress^);
       Child.FRenderStamp := Stamp;
-      if (Child.FFarRenderGroup <> nil) and (Child.FViewDistance >= Child.FFarRenderGroup.MinDist2) then
-        Child.FFarRenderGroup.Objects.Add(Child)
-      else if (Child.FNearRenderGroup <> nil) and (Child.FViewDistance >= Child.FNearRenderGroup.MinDist2) then
+      if not Child.FIsGameObject then
       begin
-        if Child.FViewDistance < Child.FNearRenderGroup.MaxDist2 then Child.FNearRenderGroup.Objects.Add(Child);
-      end
-      else if Child.FRenderCallbacks <> nil then Child.FRenderCallbacks.AddNormal(Child.FViewDistance, Child);
+        SceneObj := Child.FSceneObject;
+        if SceneObj.FVisible then
+        begin
+          Pos := SceneObj.AbsolutePositionAsAddress;
+          DX := CamX - Pos^[0];
+          DY := CamY - Pos^[1];
+          DZ := CamZ - Pos^[2];
+          Dist2 := DX * DX + DY * DY + DZ * DZ;
+          Child.FViewDistance := Dist2;
+          Child.FCachedInsideFrustum := SectorInside and (Child.FCellMinX = Child.FCellMaxX) and (Child.FCellMinY = Child.FCellMaxY);
+          FarGroup := Child.FFarRenderGroup;
+          if (FarGroup <> nil) and (Dist2 >= FarGroup.MinDist2) then
+            FastListAdd(FarGroup.Objects, Child)
+          else
+          begin
+            NearGroup := Child.FNearRenderGroup;
+            if (NearGroup <> nil) and (Dist2 >= NearGroup.MinDist2) then
+            begin
+              if Dist2 < NearGroup.MaxDist2 then FastListAdd(NearGroup.Objects, Child);
+            end
+            else
+            begin
+              Callbacks := Child.FRenderCallbacks;
+              if Callbacks <> nil then FastAddShaderLODNormal(Callbacks, Dist2, Child);
+            end;
+          end;
+        end;
+      end;
     end;
   end;
   {$ELSE}
@@ -1874,6 +2229,12 @@ var
   {$IFDEF FPC}
   Stamp: Integer;
   ItemsPtr: PPointerObjectList;
+  CamX, CamY, CamZ, DX, DY, DZ, Dist2: Single;
+  Pos: PVector4f;
+  SceneObj: TOSWBaseSceneObject;
+  FarGroup, NearGroup: TXRenderPoolItem;
+  Callbacks: TXRenderShaderLODList;
+  SectorInside: Boolean;
   {$ENDIF}
 begin
   if FCount = 0 then Exit;
@@ -1882,21 +2243,44 @@ begin
       {$IFDEF FPC}
       begin
         Stamp := FPartition.FRenderStamp;
+        SectorInside := FInsideFrustum;
+        CamX := RCI.CameraPosition[0];
+        CamY := RCI.CameraPosition[1];
+        CamZ := RCI.CameraPosition[2];
         ItemsPtr := FList;
         for I := FCount - 1 downto 0 do
         begin
           Child := TXSpaceChild(ItemsPtr^[I]);
-          if (Child.FRenderStamp <> Stamp) and Child.FSceneObject.FVisible then
+          if Child.FRenderStamp <> Stamp then
           begin
-            Child.FViewDistance := VectorDistance2(RCI.CameraPosition, Child.FSceneObject.AbsolutePositionAsAddress^);
             Child.FRenderStamp := Stamp;
-            if (Child.FFarRenderGroup <> nil) and (Child.FViewDistance >= Child.FFarRenderGroup.MinDist2) then
-              Child.FFarRenderGroup.Objects.Add(Child)
-            else if (Child.FNearRenderGroup <> nil) and (Child.FViewDistance >= Child.FNearRenderGroup.MinDist2) then
+            SceneObj := Child.FSceneObject;
+            if SceneObj.FVisible then
             begin
-              if Child.FViewDistance < Child.FNearRenderGroup.MaxDist2 then Child.FNearRenderGroup.Objects.Add(Child);
-            end
-            else if Child.FRenderCallbacks <> nil then Child.FRenderCallbacks.AddNormal(Child.FViewDistance, Child);
+              Pos := SceneObj.AbsolutePositionAsAddress;
+              DX := CamX - Pos^[0];
+              DY := CamY - Pos^[1];
+              DZ := CamZ - Pos^[2];
+              Dist2 := DX * DX + DY * DY + DZ * DZ;
+              Child.FViewDistance := Dist2;
+              Child.FCachedInsideFrustum := SectorInside and (Child.FCellMinX = Child.FCellMaxX) and (Child.FCellMinY = Child.FCellMaxY);
+              FarGroup := Child.FFarRenderGroup;
+              if (FarGroup <> nil) and (Dist2 >= FarGroup.MinDist2) then
+                FastListAdd(FarGroup.Objects, Child)
+              else
+              begin
+                NearGroup := Child.FNearRenderGroup;
+                if (NearGroup <> nil) and (Dist2 >= NearGroup.MinDist2) then
+                begin
+                  if Dist2 < NearGroup.MaxDist2 then FastListAdd(NearGroup.Objects, Child);
+                end
+                else
+                begin
+                  Callbacks := Child.FRenderCallbacks;
+                  if Callbacks <> nil then FastAddShaderLODNormal(Callbacks, Dist2, Child);
+                end;
+              end;
+            end;
           end;
         end;
       end;
@@ -1959,24 +2343,49 @@ var
   Stamp: Integer;
   Child: TXSpaceChild;
   ItemsPtr: PPointerObjectList;
+  CamX, CamY, CamZ, DX, DY, DZ, Dist2: Single;
+  Pos: PVector4f;
+  SceneObj: TOSWBaseSceneObject;
+  NearGroup: TXRenderPoolItem;
+  Callbacks: TXRenderShaderLODList;
+  SectorInside: Boolean;
   {$ENDIF}
 begin
   {$IFDEF FPC}
   if FCount = 0 then Exit;
   Stamp := FPartition.FRenderStamp;
+  SectorInside := FInsideFrustum;
+  CamX := RCI.CameraPosition[0];
+  CamY := RCI.CameraPosition[1];
+  CamZ := RCI.CameraPosition[2];
   ItemsPtr := FList;
   for I := FCount - 1 downto 0 do
   begin
     Child := TXSpaceChild(ItemsPtr^[I]);
-    if (Child.FRenderStamp <> Stamp) and Child.FSceneObject.FVisible then
+    if Child.FRenderStamp <> Stamp then
     begin
-      Child.FViewDistance := VectorDistance2(RCI.CameraPosition, Child.FSceneObject.AbsolutePositionAsAddress^);
       Child.FRenderStamp := Stamp;
-      if (Child.FNearRenderGroup <> nil) and (Child.FViewDistance >= Child.FNearRenderGroup.MinDistIM2) then
+      SceneObj := Child.FSceneObject;
+      if SceneObj.FVisible then
       begin
-        if Child.FViewDistance < Child.FNearRenderGroup.MaxDistIM2 then Child.FNearRenderGroup.Objects.Add(Child);
-      end
-      else if Child.FRenderCallbacks <> nil then Child.FRenderCallbacks.AddIM(Child.FViewDistance, Child);
+        Pos := SceneObj.AbsolutePositionAsAddress;
+        DX := CamX - Pos^[0];
+        DY := CamY - Pos^[1];
+        DZ := CamZ - Pos^[2];
+        Dist2 := DX * DX + DY * DY + DZ * DZ;
+        Child.FViewDistance := Dist2;
+        Child.FCachedInsideFrustum := SectorInside and (Child.FCellMinX = Child.FCellMaxX) and (Child.FCellMinY = Child.FCellMaxY);
+        NearGroup := Child.FNearRenderGroup;
+        if (NearGroup <> nil) and (Dist2 >= NearGroup.MinDistIM2) then
+        begin
+          if Dist2 < NearGroup.MaxDistIM2 then FastListAdd(NearGroup.Objects, Child);
+        end
+        else
+        begin
+          Callbacks := Child.FRenderCallbacks;
+          if Callbacks <> nil then FastAddShaderLODIM(Callbacks, Dist2, Child);
+        end;
+      end;
     end;
   end;
   {$ELSE}
@@ -2222,6 +2631,14 @@ begin
       FSectors[X, Y] := TXSpaceSector.Create(Self);
       FSectors[X, Y].FCellX := X;
       FSectors[X, Y].FCellY := Y;
+      {$IFDEF FPC}
+      FSectors[X, Y].FCachedX := X * FCellWidth + FCellWidth * 0.5 - FHalfWidth;
+      FSectors[X, Y].FCachedY := Y * FCellHeight + FCellHeight * 0.5 - FHalfHeight;
+      FSectors[X, Y].FRect.Left := FSectors[X, Y].FCachedX - FCellWidth * 0.5;
+      FSectors[X, Y].FRect.Right := FSectors[X, Y].FCachedX + FCellWidth * 0.5;
+      FSectors[X, Y].FRect.Top := FSectors[X, Y].FCachedY - FCellHeight * 0.5;
+      FSectors[X, Y].FRect.Bottom := FSectors[X, Y].FCachedY + FCellHeight * 0.5;
+      {$ENDIF}
     end;
   FRenderStamp := 0;
   FUpdateStamp := 0;
@@ -3970,6 +4387,9 @@ begin
     begin
       Child.FViewDistance := VectorDistance2(RCI.CameraPosition, Child.FSceneObject.AbsolutePositionAsAddress^);
       Child.FRenderStamp := FRenderStamp;
+      {$IFDEF FPC}
+      Child.FCachedInsideFrustum := (Child.FSectors.Count > 0) and TXSpaceSector(Child.FSectors.List^[0]).FInsideFrustum;
+      {$ENDIF}
       if (Child.FFarRenderGroup <> nil) and (Child.FViewDistance >= Child.FFarRenderGroup.MinDist2) then
         Child.FFarRenderGroup.Objects.Add(Child)
       else if (Child.FNearRenderGroup <> nil) and (Child.FViewDistance >= Child.FNearRenderGroup.MinDist2) then
@@ -4309,22 +4729,29 @@ var
   AlphaTest: Boolean;
   Ref: Single;
   Func: TComparisonFunction;
+  {$IFDEF FPC}
+  LightShader: TXLightShader;
+  {$ENDIF}
 begin
   if RCI.IgnoreMaterials then Exit;
+  {$IFDEF FPC}
+  if not HasAnyPoolObjects(FFarPools) then Exit;
+  LightShader := TXShadowMap(FParent).LightShader;
+  {$ENDIF}
   AlphaTest := stAlphaTest in RCI.States.EnabledStates;
   Func := RCI.States.AlphaFunction;
   Ref := RCI.States.AlphaReference;
-  SavedShader := TXShadowMap(FParent).LightShader.GetAppliedShader;
-  SavedID := TXShadowMap(FParent).LightShader.ShaderID;
-  SavedTarget := TXShadowMap(FParent).LightShader.ShaderTarget;
-  if SavedShader <> nil then RCI.States.UnApplyShader(TXShadowMap(FParent).LightShader, @RCI);
-  if TXShadowMap(FParent).LightShader.Enabled and TXShadowMap(FParent).LightShader.GetGLSLSupport then
-    Shader := TXShadowMap(FParent).LightShader.GetShaderByID(-7)
+  SavedShader := {$IFDEF FPC}LightShader{$ELSE}TXShadowMap(FParent).LightShader{$ENDIF}.GetAppliedShader;
+  SavedID := {$IFDEF FPC}LightShader{$ELSE}TXShadowMap(FParent).LightShader{$ENDIF}.ShaderID;
+  SavedTarget := {$IFDEF FPC}LightShader{$ELSE}TXShadowMap(FParent).LightShader{$ENDIF}.ShaderTarget;
+  if SavedShader <> nil then RCI.States.UnApplyShader({$IFDEF FPC}LightShader{$ELSE}TXShadowMap(FParent).LightShader{$ENDIF}, @RCI);
+  if {$IFDEF FPC}LightShader{$ELSE}TXShadowMap(FParent).LightShader{$ENDIF}.Enabled and {$IFDEF FPC}LightShader{$ELSE}TXShadowMap(FParent).LightShader{$ENDIF}.GetGLSLSupport then
+    Shader := {$IFDEF FPC}LightShader{$ELSE}TXShadowMap(FParent).LightShader{$ENDIF}.GetShaderByID(-7)
   else Shader := nil;
   if Shader <> nil then
   begin
-    TXShadowMap(FParent).LightShader.PrepareShaderByID(-7);
-    RCI.States.ApplyShader(TXShadowMap(FParent).LightShader, @RCI, Self);
+    {$IFDEF FPC}LightShader{$ELSE}TXShadowMap(FParent).LightShader{$ENDIF}.PrepareShaderByID(-7);
+    RCI.States.ApplyShader({$IFDEF FPC}LightShader{$ELSE}TXShadowMap(FParent).LightShader{$ENDIF}, @RCI, Self);
   end;
   for I := FFarPools.Items.Count - 1 downto 0 do
     if TXRenderPoolItem(FFarPools.Items.List^[I]).Objects.Count > 0 then
@@ -4333,12 +4760,12 @@ begin
       Pool.RenderCallback(RCI, Pool);
       Pool.Objects.Count := 0;
     end;
-  if Shader <> nil then RCI.States.UnApplyShader(TXShadowMap(FParent).LightShader, @RCI);
+  if Shader <> nil then RCI.States.UnApplyShader({$IFDEF FPC}LightShader{$ELSE}TXShadowMap(FParent).LightShader{$ENDIF}, @RCI);
   if SavedShader <> nil then
   begin
-    TXShadowMap(FParent).LightShader.ShaderID := SavedID;
-    TXShadowMap(FParent).LightShader.SetShaderTarget(SavedTarget);
-    RCI.States.ApplyShader(TXShadowMap(FParent).LightShader, @RCI, Self);
+    {$IFDEF FPC}LightShader{$ELSE}TXShadowMap(FParent).LightShader{$ENDIF}.ShaderID := SavedID;
+    {$IFDEF FPC}LightShader{$ELSE}TXShadowMap(FParent).LightShader{$ENDIF}.SetShaderTarget(SavedTarget);
+    RCI.States.ApplyShader({$IFDEF FPC}LightShader{$ELSE}TXShadowMap(FParent).LightShader{$ENDIF}, @RCI, Self);
   end;
   RCI.States.SetGLState(stAlphaTest, AlphaTest);
   RCI.States.SetGLAlphaFunction(Func, Ref);
@@ -4357,6 +4784,13 @@ var
   Mat: TOSWLibMaterial;
   ObjList: PPointerObjectList;
   ObjCount: Integer;
+  {$IFNDEF LINUX}
+  CanInstance, AnyInstanced, TwoSided: Boolean;
+  TexId: Cardinal;
+  AlphaTest: Single;
+  Proxy: TXLODProxyActor;
+  Actor: TXLODActor;
+  {$ENDIF}
   {$ENDIF}
 begin
   {$IFDEF FPC}
@@ -4382,21 +4816,96 @@ begin
   SavedCulling := RCI.VisibilityCulling;
   ObjCount := PoolItem.Objects.Count;
   ObjList := PoolItem.Objects.List;
+  {$IFNDEF LINUX}
+  CanInstance := (ObjCount >= 4) and
+    (RCI.IgnoreMaterials or (RCI.States.AppliedShader = nil)) and
+    GpuInstancerIsAvailable;
+  AnyInstanced := False;
+  TexId := 0;
+  AlphaTest := 0.0;
+  TwoSided := False;
+  if CanInstance then
+  begin
+    if (Mat <> nil) and (Mat.Material <> nil) then
+    begin
+      if (not Mat.Material.Texture.Disabled) and (Mat.Material.Texture.TextureHandle <> nil) then
+        TexId := Mat.Material.Texture.TextureHandle.Handle;
+      if Mat.Material.BlendingMode = bmAlphaTest50 then
+        AlphaTest := 0.5
+      else if Mat.Material.BlendingMode = bmAlphaTest100 then
+        AlphaTest := 0.995;
+      TwoSided := (Mat.Material.FaceCulling = fcNoCull);
+    end;
+  end;
+  {$ENDIF}
   if SavedCulling = vcNone then
   begin
     for I := ObjCount - 1 downto 0 do
-      TXSpaceChild(ObjList^[I]).FSceneObject.Render(RCI);
+    begin
+      Child := TXSpaceChild(ObjList^[I]);
+      {$IFNDEF LINUX}
+      if CanInstance and (Child.FSceneObject <> nil) and
+         (Child.FSceneObject.ClassType = TXLODProxyActor) then
+      begin
+        Proxy := TXLODProxyActor(Child.FSceneObject);
+        Actor := Proxy.FMasterObject;
+        if Proxy.Visible and (Actor <> nil) and (Proxy.FAnimationMode = aamNone) and
+           ((Proxy.FChildren = nil) or (Proxy.FChildren.Count = 0)) then
+        begin
+          Actor.FActorIndex := Proxy.FLOD;
+          Actor.FLODIndex := 0;
+          Actor.FCurrentFrame := Proxy.FCurrentFrame;
+          Actor.FCurrentFrameDelta := 0;
+          Actor.FCurrentItem := nil;
+          if Actor.TrySubmitInstancedMesh(RCI, Proxy.AbsoluteMatrixAsAddress^,
+             XYZWHmgVector, TexId, AlphaTest, TwoSided) then
+          begin
+            AnyInstanced := True;
+            Continue;
+          end;
+        end;
+      end;
+      {$ENDIF}
+      Child.FSceneObject.Render(RCI);
+    end;
   end
   else
   begin
     for I := ObjCount - 1 downto 0 do
     begin
       Child := TXSpaceChild(ObjList^[I]);
-      if TXSpaceSector(Child.FSectors.List^[0]).FInsideFrustum then RCI.VisibilityCulling := vcNone
+      if Child.FCachedInsideFrustum then RCI.VisibilityCulling := vcNone
       else RCI.VisibilityCulling := SavedCulling;
+      {$IFNDEF LINUX}
+      if CanInstance and Child.FCachedInsideFrustum and (Child.FSceneObject <> nil) and
+         (Child.FSceneObject.ClassType = TXLODProxyActor) then
+      begin
+        Proxy := TXLODProxyActor(Child.FSceneObject);
+        Actor := Proxy.FMasterObject;
+        if Proxy.Visible and (Actor <> nil) and (Proxy.FAnimationMode = aamNone) and
+           ((Proxy.FChildren = nil) or (Proxy.FChildren.Count = 0)) then
+        begin
+          Actor.FActorIndex := Proxy.FLOD;
+          Actor.FLODIndex := 0;
+          Actor.FCurrentFrame := Proxy.FCurrentFrame;
+          Actor.FCurrentFrameDelta := 0;
+          Actor.FCurrentItem := nil;
+          if Actor.TrySubmitInstancedMesh(RCI, Proxy.AbsoluteMatrixAsAddress^,
+             XYZWHmgVector, TexId, AlphaTest, TwoSided) then
+          begin
+            AnyInstanced := True;
+            Continue;
+          end;
+        end;
+      end;
+      {$ENDIF}
       Child.FSceneObject.Render(RCI);
     end;
   end;
+  {$IFNDEF LINUX}
+  if AnyInstanced then
+    GpuInstancerFlushBatches(RCI.IgnoreMaterials);
+  {$ENDIF}
   vMatPoolRenderCount := vMatPoolRenderCount + ObjCount;
   RCI.VisibilityCulling := SavedCulling;
   if MaterialApplied then
@@ -4495,23 +5004,37 @@ var
   SavedShader, Shader: TXCustomShader;
   SavedID: Integer;
   SavedTarget: TXShaderTarget;
+  {$IFDEF FPC}
+  LightShader: TXLightShader;
+  PoolList: PPointerObjectList;
+  PoolCount: Integer;
+  {$ENDIF}
 begin
+  if RCI.IgnoreMaterials then Group := FShaderPools.IMPools else Group := FShaderPools.NormalPools;
+  {$IFDEF FPC}
+  if not HasAnyShaderLODObjects(Group) then
+  begin
+    for J := 0 to Group.Items.Count - 1 do
+      vMatPoolTotalCount := vMatPoolTotalCount + TXShaderPoolItem(Group.Items.List^[J]).Pools.Items.Count;
+    Exit;
+  end;
+  LightShader := TXShadowMap(FParent).LightShader;
+  {$ENDIF}
   SavedSort := RCI.ObjectsSorting;
   RCI.ObjectsSorting := osNone;
-  if RCI.IgnoreMaterials then Group := FShaderPools.IMPools else Group := FShaderPools.NormalPools;
   if Mode then
   begin
-    SavedShader := TXShadowMap(FParent).LightShader.GetAppliedShader;
-    SavedID := TXShadowMap(FParent).LightShader.ShaderID;
-    SavedTarget := TXShadowMap(FParent).LightShader.ShaderTarget;
-    if SavedShader <> nil then RCI.States.UnApplyShader(TXShadowMap(FParent).LightShader, @RCI);
+    SavedShader := {$IFDEF FPC}LightShader{$ELSE}TXShadowMap(FParent).LightShader{$ENDIF}.GetAppliedShader;
+    SavedID := {$IFDEF FPC}LightShader{$ELSE}TXShadowMap(FParent).LightShader{$ENDIF}.ShaderID;
+    SavedTarget := {$IFDEF FPC}LightShader{$ELSE}TXShadowMap(FParent).LightShader{$ENDIF}.ShaderTarget;
+    if SavedShader <> nil then RCI.States.UnApplyShader({$IFDEF FPC}LightShader{$ELSE}TXShadowMap(FParent).LightShader{$ENDIF}, @RCI);
     if RCI.IgnoreMaterials then
-      Shader := TXShadowMap(FParent).LightShader.GetShaderByID(-7)
+      Shader := {$IFDEF FPC}LightShader{$ELSE}TXShadowMap(FParent).LightShader{$ENDIF}.GetShaderByID(-7)
     else Shader := nil;
     if Shader <> nil then
     begin
-      TXShadowMap(FParent).LightShader.PrepareShaderByID(-7);
-      RCI.States.ApplyShader(TXShadowMap(FParent).LightShader, @RCI, Self);
+      {$IFDEF FPC}LightShader{$ELSE}TXShadowMap(FParent).LightShader{$ENDIF}.PrepareShaderByID(-7);
+      RCI.States.ApplyShader({$IFDEF FPC}LightShader{$ELSE}TXShadowMap(FParent).LightShader{$ENDIF}, @RCI, Self);
     end;
   end
   else
@@ -4525,6 +5048,50 @@ begin
     Started := False;
     ItemShader := nil;
     Pools := Item.Pools;
+    {$IFDEF FPC}
+    PoolCount := TPersistentObjectListAccess(Pools.Items).FCount;
+    vMatPoolTotalCount := vMatPoolTotalCount + PoolCount;
+    PoolList := TPersistentObjectListAccess(Pools.Items).FList;
+    FVisibleIndices.SetCount(0);
+    FVisibleChildren.Count := 0;
+    if PoolCount > FVisibleIndices.FGrowthDelta then
+    begin
+      FVisibleIndices.FGrowthDelta := PoolCount;
+      FVisibleChildren.GrowthDelta := FVisibleIndices.FGrowthDelta;
+    end;
+    for I := PoolCount - 1 downto 0 do
+    begin
+      Pool := TXRenderPoolItem(PoolList^[I]);
+      if TPersistentObjectListAccess(Pool.Objects).FCount > 0 then
+      begin
+        if not Started then
+        begin
+          ItemShader := nil;
+          Started := True;
+          if Mode then
+          begin
+            ItemShader := LightShader.GetShaderByID(Item.ShaderID);
+            if ItemShader <> nil then
+            begin
+              LightShader.PrepareShaderByID(Item.ShaderID);
+              RCI.States.ApplyShader(LightShader, @RCI, Self);
+            end;
+          end;
+        end;
+        Inc(vMatPoolCount);
+        if Pool.RenderData = 0 then
+        begin
+          Pool.RenderCallback(RCI, Pool);
+          TPersistentObjectListAccess(Pool.Objects).FCount := 0;
+        end
+        else
+        begin
+          FastListAdd(FVisibleChildren, Pool);
+          FVisibleIndices.Add(Pool.RenderData);
+        end;
+      end;
+    end;
+    {$ELSE}
     FVisibleIndices.SetCount(0);
     FVisibleChildren.Count := 0;
     if Pools.Items.Count > FVisibleIndices.FGrowthDelta then
@@ -4563,6 +5130,7 @@ begin
           FVisibleIndices.Add(Pool.RenderData);
         end;
       end;
+    {$ENDIF}
     if FVisibleIndices.Count > 0 then
     begin
       if FVisibleIndices.Count > 1 then
@@ -4582,14 +5150,14 @@ begin
         end;
       end;
     end;
-    if ItemShader <> nil then RCI.States.UnApplyShader(TXShadowMap(FParent).LightShader, @RCI);
+    if ItemShader <> nil then RCI.States.UnApplyShader({$IFDEF FPC}LightShader{$ELSE}TXShadowMap(FParent).LightShader{$ENDIF}, @RCI);
   end;
-  if Shader <> nil then RCI.States.UnApplyShader(TXShadowMap(FParent).LightShader, @RCI);
+  if Shader <> nil then RCI.States.UnApplyShader({$IFDEF FPC}LightShader{$ELSE}TXShadowMap(FParent).LightShader{$ENDIF}, @RCI);
   if SavedShader <> nil then
   begin
-    TXShadowMap(FParent).LightShader.ShaderID := SavedID;
-    TXShadowMap(FParent).LightShader.SetShaderTarget(SavedTarget);
-    RCI.States.ApplyShader(TXShadowMap(FParent).LightShader, @RCI, Self);
+    {$IFDEF FPC}LightShader{$ELSE}TXShadowMap(FParent).LightShader{$ENDIF}.ShaderID := SavedID;
+    {$IFDEF FPC}LightShader{$ELSE}TXShadowMap(FParent).LightShader{$ENDIF}.SetShaderTarget(SavedTarget);
+    RCI.States.ApplyShader({$IFDEF FPC}LightShader{$ELSE}TXShadowMap(FParent).LightShader{$ENDIF}, @RCI, Self);
   end;
   RCI.ObjectsSorting := SavedSort;
 end;
@@ -4837,7 +5405,7 @@ begin
   for I := PoolItem.Objects.Count - 1 downto 0 do
   begin
     Child := TXSpaceChild(ObjList^[I]);
-    if TXSpaceSector(Child.FSectors.List^[0]).FInsideFrustum or
+    if Child.FCachedInsideFrustum or
        IsPointClipped(Child.FSceneObject.AbsolutePositionAsAddress^, Planes) then
       TXGameObject(Child.FSceneObject).DoRenderMeshPool(RCI, Child.FViewDistance);
   end;
@@ -4879,18 +5447,26 @@ var
   SavedShader, Shader: TXCustomShader;
   SavedTarget: TXShaderTarget;
   SavedID: Integer;
+  {$IFDEF FPC}
+  LightShader: TXLightShader;
+  {$ENDIF}
 begin
-  SavedShader := TXShadowMap(FParent).LightShader.GetAppliedShader;
-  SavedID := TXShadowMap(FParent).LightShader.ShaderID;
-  SavedTarget := TXShadowMap(FParent).LightShader.ShaderTarget;
-  if SavedShader <> nil then RCI.States.UnApplyShader(TXShadowMap(FParent).LightShader, @RCI);
-  if TXShadowMap(FParent).LightShader.Enabled and TXShadowMap(FParent).LightShader.GetGLSLSupport then
-    Shader := TXShadowMap(FParent).LightShader.GetShaderByID(-7)
+  vMeshPoolTotalCount := FNearPools.Items.Count;
+  {$IFDEF FPC}
+  if not HasAnyPoolObjects(FNearPools) then Exit;
+  LightShader := TXShadowMap(FParent).LightShader;
+  {$ENDIF}
+  SavedShader := {$IFDEF FPC}LightShader{$ELSE}TXShadowMap(FParent).LightShader{$ENDIF}.GetAppliedShader;
+  SavedID := {$IFDEF FPC}LightShader{$ELSE}TXShadowMap(FParent).LightShader{$ENDIF}.ShaderID;
+  SavedTarget := {$IFDEF FPC}LightShader{$ELSE}TXShadowMap(FParent).LightShader{$ENDIF}.ShaderTarget;
+  if SavedShader <> nil then RCI.States.UnApplyShader({$IFDEF FPC}LightShader{$ELSE}TXShadowMap(FParent).LightShader{$ENDIF}, @RCI);
+  if {$IFDEF FPC}LightShader{$ELSE}TXShadowMap(FParent).LightShader{$ENDIF}.Enabled and {$IFDEF FPC}LightShader{$ELSE}TXShadowMap(FParent).LightShader{$ENDIF}.GetGLSLSupport then
+    Shader := {$IFDEF FPC}LightShader{$ELSE}TXShadowMap(FParent).LightShader{$ENDIF}.GetShaderByID(-7)
   else Shader := nil;
   if Shader <> nil then
   begin
-    TXShadowMap(FParent).LightShader.PrepareShaderByID(-7);
-    RCI.States.ApplyShader(TXShadowMap(FParent).LightShader, @RCI, Self);
+    {$IFDEF FPC}LightShader{$ELSE}TXShadowMap(FParent).LightShader{$ENDIF}.PrepareShaderByID(-7);
+    RCI.States.ApplyShader({$IFDEF FPC}LightShader{$ELSE}TXShadowMap(FParent).LightShader{$ENDIF}, @RCI, Self);
   end;
   FVisibleIndices.SetCount(0);
   FVisibleChildren.Count := 0;
@@ -4899,7 +5475,6 @@ begin
     FVisibleIndices.FGrowthDelta := FNearPools.Items.Count;
     FVisibleChildren.GrowthDelta := FVisibleIndices.FGrowthDelta;
   end;
-  vMeshPoolTotalCount := FNearPools.Items.Count;
   for I := FNearPools.Items.Count - 1 downto 0 do
     if TXRenderPoolItem(FNearPools.Items.List^[I]).Objects.Count > 0 then
     begin
@@ -4932,12 +5507,12 @@ begin
       else if Pool.RenderData = 200 then FReflectionPool := Pool;
     end;
   end;
-  if Shader <> nil then RCI.States.UnApplyShader(TXShadowMap(FParent).LightShader, @RCI);
+  if Shader <> nil then RCI.States.UnApplyShader({$IFDEF FPC}LightShader{$ELSE}TXShadowMap(FParent).LightShader{$ENDIF}, @RCI);
   if SavedShader <> nil then
   begin
-    TXShadowMap(FParent).LightShader.ShaderID := SavedID;
-    TXShadowMap(FParent).LightShader.SetShaderTarget(SavedTarget);
-    RCI.States.ApplyShader(TXShadowMap(FParent).LightShader, @RCI, Self);
+    {$IFDEF FPC}LightShader{$ELSE}TXShadowMap(FParent).LightShader{$ENDIF}.ShaderID := SavedID;
+    {$IFDEF FPC}LightShader{$ELSE}TXShadowMap(FParent).LightShader{$ENDIF}.SetShaderTarget(SavedTarget);
+    RCI.States.ApplyShader({$IFDEF FPC}LightShader{$ELSE}TXShadowMap(FParent).LightShader{$ENDIF}, @RCI, Self);
   end;
 end;
 { @end $826FA0 }
@@ -5029,21 +5604,33 @@ var
   SavedShader, Shader: TXCustomShader;
   SavedID: Integer;
   SavedTarget: TXShaderTarget;
+  {$IFDEF FPC}
+  LightShader: TXLightShader;
+  {$ENDIF}
 begin
   if RCI.IgnoreMaterials then Group := FExtraShaderPools.IMPools else Group := FExtraShaderPools.NormalPools;
+  {$IFDEF FPC}
+  if not HasAnyShaderLODObjects(Group) then
+  begin
+    for J := 0 to Group.Items.Count - 1 do
+      vMatPoolTotalCount := vMatPoolTotalCount + TXShaderPoolItem(Group.Items.List^[J]).Pools.Items.Count;
+    Exit;
+  end;
+  LightShader := TXShadowMap(FParent).LightShader;
+  {$ENDIF}
   if Mode then
   begin
-    SavedShader := TXShadowMap(FParent).LightShader.GetAppliedShader;
-    SavedID := TXShadowMap(FParent).LightShader.ShaderID;
-    SavedTarget := TXShadowMap(FParent).LightShader.ShaderTarget;
-    if SavedShader <> nil then RCI.States.UnApplyShader(TXShadowMap(FParent).LightShader, @RCI);
+    SavedShader := {$IFDEF FPC}LightShader{$ELSE}TXShadowMap(FParent).LightShader{$ENDIF}.GetAppliedShader;
+    SavedID := {$IFDEF FPC}LightShader{$ELSE}TXShadowMap(FParent).LightShader{$ENDIF}.ShaderID;
+    SavedTarget := {$IFDEF FPC}LightShader{$ELSE}TXShadowMap(FParent).LightShader{$ENDIF}.ShaderTarget;
+    if SavedShader <> nil then RCI.States.UnApplyShader({$IFDEF FPC}LightShader{$ELSE}TXShadowMap(FParent).LightShader{$ENDIF}, @RCI);
     if RCI.IgnoreMaterials then
-      Shader := TXShadowMap(FParent).LightShader.GetShaderByID(-7)
+      Shader := {$IFDEF FPC}LightShader{$ELSE}TXShadowMap(FParent).LightShader{$ENDIF}.GetShaderByID(-7)
     else Shader := nil;
     if Shader <> nil then
     begin
-      TXShadowMap(FParent).LightShader.PrepareShaderByID(-7);
-      RCI.States.ApplyShader(TXShadowMap(FParent).LightShader, @RCI, Self);
+      {$IFDEF FPC}LightShader{$ELSE}TXShadowMap(FParent).LightShader{$ENDIF}.PrepareShaderByID(-7);
+      RCI.States.ApplyShader({$IFDEF FPC}LightShader{$ELSE}TXShadowMap(FParent).LightShader{$ENDIF}, @RCI, Self);
     end;
   end
   else
@@ -5067,11 +5654,11 @@ begin
           Started := True;
           if Mode = True then
           begin
-            ItemShader := TXShadowMap(FParent).LightShader.GetShaderByID(Item.ShaderID);
+            ItemShader := {$IFDEF FPC}LightShader{$ELSE}TXShadowMap(FParent).LightShader{$ENDIF}.GetShaderByID(Item.ShaderID);
             if ItemShader <> nil then
             begin
-              TXShadowMap(FParent).LightShader.PrepareShaderByID(Item.ShaderID);
-              RCI.States.ApplyShader(TXShadowMap(FParent).LightShader, @RCI, Self);
+              {$IFDEF FPC}LightShader{$ELSE}TXShadowMap(FParent).LightShader{$ENDIF}.PrepareShaderByID(Item.ShaderID);
+              RCI.States.ApplyShader({$IFDEF FPC}LightShader{$ELSE}TXShadowMap(FParent).LightShader{$ENDIF}, @RCI, Self);
             end;
           end;
         end;
@@ -5088,14 +5675,14 @@ begin
           FVisibleIndices.Add(Pool.RenderData);
         end;
       end;
-    if ItemShader <> nil then RCI.States.UnApplyShader(TXShadowMap(FParent).LightShader, @RCI);
+    if ItemShader <> nil then RCI.States.UnApplyShader({$IFDEF FPC}LightShader{$ELSE}TXShadowMap(FParent).LightShader{$ENDIF}, @RCI);
   end;
-  if Shader <> nil then RCI.States.UnApplyShader(TXShadowMap(FParent).LightShader, @RCI);
+  if Shader <> nil then RCI.States.UnApplyShader({$IFDEF FPC}LightShader{$ELSE}TXShadowMap(FParent).LightShader{$ENDIF}, @RCI);
   if SavedShader <> nil then
   begin
-    TXShadowMap(FParent).LightShader.ShaderID := SavedID;
-    TXShadowMap(FParent).LightShader.SetShaderTarget(SavedTarget);
-    RCI.States.ApplyShader(TXShadowMap(FParent).LightShader, @RCI, Self);
+    {$IFDEF FPC}LightShader{$ELSE}TXShadowMap(FParent).LightShader{$ENDIF}.ShaderID := SavedID;
+    {$IFDEF FPC}LightShader{$ELSE}TXShadowMap(FParent).LightShader{$ENDIF}.SetShaderTarget(SavedTarget);
+    RCI.States.ApplyShader({$IFDEF FPC}LightShader{$ELSE}TXShadowMap(FParent).LightShader{$ENDIF}, @RCI, Self);
   end;
 end;
 { @end $8272E0 }
@@ -5152,20 +5739,27 @@ var
   SavedShader, Shader: TXCustomShader;
   SavedTarget: TXShaderTarget;
   SavedID: Integer;
+  {$IFDEF FPC}
+  LightShader: TXLightShader;
+  {$ENDIF}
 begin
-  SavedShader := TXShadowMap(FParent).LightShader.GetAppliedShader;
-  SavedID := TXShadowMap(FParent).LightShader.ShaderID;
-  SavedTarget := TXShadowMap(FParent).LightShader.ShaderTarget;
-  if SavedShader <> nil then RCI.States.UnApplyShader(TXShadowMap(FParent).LightShader, @RCI);
-  if TXShadowMap(FParent).LightShader.Enabled and TXShadowMap(FParent).LightShader.GetGLSLSupport then
-    Shader := TXShadowMap(FParent).LightShader.GetShaderByID(-7)
+  vMeshPoolTotalCount := vMeshPoolTotalCount + FExtraPools.Items.Count;
+  {$IFDEF FPC}
+  if not HasAnyPoolObjects(FExtraPools) then Exit;
+  LightShader := TXShadowMap(FParent).LightShader;
+  {$ENDIF}
+  SavedShader := {$IFDEF FPC}LightShader{$ELSE}TXShadowMap(FParent).LightShader{$ENDIF}.GetAppliedShader;
+  SavedID := {$IFDEF FPC}LightShader{$ELSE}TXShadowMap(FParent).LightShader{$ENDIF}.ShaderID;
+  SavedTarget := {$IFDEF FPC}LightShader{$ELSE}TXShadowMap(FParent).LightShader{$ENDIF}.ShaderTarget;
+  if SavedShader <> nil then RCI.States.UnApplyShader({$IFDEF FPC}LightShader{$ELSE}TXShadowMap(FParent).LightShader{$ENDIF}, @RCI);
+  if {$IFDEF FPC}LightShader{$ELSE}TXShadowMap(FParent).LightShader{$ENDIF}.Enabled and {$IFDEF FPC}LightShader{$ELSE}TXShadowMap(FParent).LightShader{$ENDIF}.GetGLSLSupport then
+    Shader := {$IFDEF FPC}LightShader{$ELSE}TXShadowMap(FParent).LightShader{$ENDIF}.GetShaderByID(-7)
   else Shader := nil;
   if Shader <> nil then
   begin
-    TXShadowMap(FParent).LightShader.PrepareShaderByID(-7);
-    RCI.States.ApplyShader(TXShadowMap(FParent).LightShader, @RCI, Self);
+    {$IFDEF FPC}LightShader{$ELSE}TXShadowMap(FParent).LightShader{$ENDIF}.PrepareShaderByID(-7);
+    RCI.States.ApplyShader({$IFDEF FPC}LightShader{$ELSE}TXShadowMap(FParent).LightShader{$ENDIF}, @RCI, Self);
   end;
-  vMeshPoolTotalCount := vMeshPoolTotalCount + FExtraPools.Items.Count;
   for I := FExtraPools.Items.Count - 1 downto 0 do
     if TXRenderPoolItem(FExtraPools.Items.List^[I]).Objects.Count > 0 then
     begin
@@ -5174,12 +5768,12 @@ begin
       Pool.RenderCallback(RCI, Pool);
       Pool.Objects.Count := 0;
     end;
-  if Shader <> nil then RCI.States.UnApplyShader(TXShadowMap(FParent).LightShader, @RCI);
+  if Shader <> nil then RCI.States.UnApplyShader({$IFDEF FPC}LightShader{$ELSE}TXShadowMap(FParent).LightShader{$ENDIF}, @RCI);
   if SavedShader <> nil then
   begin
-    TXShadowMap(FParent).LightShader.ShaderID := SavedID;
-    TXShadowMap(FParent).LightShader.SetShaderTarget(SavedTarget);
-    RCI.States.ApplyShader(TXShadowMap(FParent).LightShader, @RCI, Self);
+    {$IFDEF FPC}LightShader{$ELSE}TXShadowMap(FParent).LightShader{$ENDIF}.ShaderID := SavedID;
+    {$IFDEF FPC}LightShader{$ELSE}TXShadowMap(FParent).LightShader{$ENDIF}.SetShaderTarget(SavedTarget);
+    RCI.States.ApplyShader({$IFDEF FPC}LightShader{$ELSE}TXShadowMap(FParent).LightShader{$ENDIF}, @RCI, Self);
   end;
 end;
 { @end $827688 }
@@ -5241,6 +5835,15 @@ var
   ShaderType: TXShaderType;
   Target: TXShaderTarget;
   Cell: TXSpaceSector;
+  FOW: TOSWFOWRender;
+  {$IFDEF FPC}
+  FastQuad: TFastQuad2D;
+  ColPtr: PSpaceSectorArray;
+  Stamp: Integer;
+  HalfCellW, HalfCellH, CX, CZ, StartCZ: Single;
+  UseFastQuad, Intersects, UseGLSL, LSSMApplied: Boolean;
+  ShadowMap: TXShadowMap;
+  {$ENDIF}
 begin
   if FSectors <> nil then
     if (RCI.States.DrawState = 1) and (not FSorting) then
@@ -5267,6 +5870,29 @@ begin
       ObjectsSorting := RCI.ObjectsSorting;
       RCI.ObjectsSorting := osNone;
       FRenderStamp := FRenderStamp + 1;
+
+      FOW := nil;
+      if FVisible and (RCI.DrawState <> dsPrinting) and (FAxisX = 0) and (FAxisY = 2) and
+         (FParent <> nil) and (FParent.FParent <> nil) and (FParent.FParent is TXRenderTree) then
+      begin
+        FOW := TXRenderTree(FParent.FParent).FFogOfWar;
+        if (FOW <> nil) and (not FOW.CanCullShrouded) then
+          FOW := nil;
+      end;
+
+      {$IFDEF FPC}
+      Stamp := FRenderStamp;
+      HalfCellW := FCellWidth * 0.5;
+      HalfCellH := FCellHeight * 0.5;
+      UseFastQuad := False;
+      if (FVisibilityCulling = sprmVisibilityCulling) and (FAxisX = 0) and (FAxisY = 2) then
+      begin
+        InitFastQuad2D(FVisibleQuad, HalfCellW, HalfCellH, FastQuad);
+        UseFastQuad := FastQuad.Valid;
+      end;
+      StartCZ := FMinRow * FCellHeight + HalfCellH - FHalfHeight;
+      {$ENDIF}
+
       if not FVisible then
       begin
         for Row := FMinRow to FMaxRow do
@@ -5330,6 +5956,67 @@ begin
       end
       else if RCI.IgnoreMaterials then
       begin
+        {$IFDEF FPC}
+        if (FColumns > 0) and (FRows > 0) and (FMinColumn <= FMaxColumn) and (FMinRow <= FMaxRow) then
+        begin
+          CX := FMinColumn * FCellWidth + HalfCellW - FHalfWidth;
+          for Column := FMinColumn to FMaxColumn do
+          begin
+            ColPtr := PSpaceSectorArray(@FSectors[Column][0]);
+            CZ := StartCZ;
+            for Row := FMinRow to FMaxRow do
+            begin
+              Cell := ColPtr^[Row];
+              if (Cell.Count > 0) and (Cell.FRenderStamp <> Stamp) then
+              begin
+                Cell.FRenderStamp := Stamp;
+                if FVisibilityCulling = sprmVisibilityCulling then
+                begin
+                  if UseFastQuad then
+                    Intersects := FastQuadTestSector(FastQuad, CX, CZ, FullyInside)
+                  else
+                  begin
+                    Bounds := Cell.GetRectExtents;
+                    Intersects := QuadrangleRectIntersect(FVisibleQuad, Bounds.Left, Bounds.Right, Bounds.Top, Bounds.Bottom, FullyInside);
+                  end;
+                  if Intersects then
+                  begin
+                    if (FOW <> nil) and FOW.IsWorldRectFullyShrouded(CX - HalfCellW - 2.0, CZ - HalfCellH - 2.0, CX + HalfCellW + 2.0, CZ + HalfCellH + 2.0) then
+                    begin
+                      Cell.FProgressEnabled := False;
+                      Cell.FInsideFrustum := False;
+                    end
+                    else
+                    begin
+                      Cell.FProgressEnabled := True;
+                      Cell.FInsideFrustum := FullyInside;
+                      Cell.RenderChildrenIM(RCI);
+                    end;
+                  end
+                  else
+                    Cell.FProgressEnabled := False;
+                end
+                else
+                begin
+                  if (FOW <> nil) and FOW.IsWorldRectFullyShrouded(CX - HalfCellW - 2.0, CZ - HalfCellH - 2.0, CX + HalfCellW + 2.0, CZ + HalfCellH + 2.0) then
+                  begin
+                    Cell.FProgressEnabled := False;
+                    Cell.FInsideFrustum := False;
+                  end
+                  else
+                  begin
+                    Cell.FProgressEnabled := True;
+                    Cell.FInsideFrustum := FVisibilityCulling = sprmNoVisibilityCulling;
+                    Cell.RenderChildrenIM(RCI);
+                  end;
+                end;
+              end;
+              CZ := CZ + FCellHeight;
+            end;
+            CX := CX + FCellWidth;
+          end;
+        end;
+        {$ELSE}
         for Row := FMinRow to FMaxRow do
           for Column := FMinColumn to FMaxColumn do
           begin
@@ -5342,25 +6029,104 @@ begin
                 Bounds := Cell.GetRectExtents;
                 if QuadrangleRectIntersect(FVisibleQuad, Bounds.Left, Bounds.Right, Bounds.Top, Bounds.Bottom, FullyInside) then
                 begin
-                  Cell.FProgressEnabled := True;
-                  Cell.FInsideFrustum := FullyInside;
-                  Cell.RenderChildrenIM(RCI);
+                  if (FOW <> nil) and FOW.IsWorldRectFullyShrouded(Bounds.Left - 2.0, Bounds.Top - 2.0, Bounds.Right + 2.0, Bounds.Bottom + 2.0) then
+                  begin
+                    Cell.FProgressEnabled := False;
+                    Cell.FInsideFrustum := False;
+                  end
+                  else
+                  begin
+                    Cell.FProgressEnabled := True;
+                    Cell.FInsideFrustum := FullyInside;
+                    Cell.RenderChildrenIM(RCI);
+                  end;
                 end
                 else
                   Cell.FProgressEnabled := False;
               end
               else
               begin
-                Cell.FProgressEnabled := True;
-                Cell.FInsideFrustum := FVisibilityCulling = sprmNoVisibilityCulling;
-                Cell.RenderChildrenIM(RCI);
+                Bounds := Cell.GetRectExtents;
+                if (FOW <> nil) and FOW.IsWorldRectFullyShrouded(Bounds.Left - 2.0, Bounds.Top - 2.0, Bounds.Right + 2.0, Bounds.Bottom + 2.0) then
+                begin
+                  Cell.FProgressEnabled := False;
+                  Cell.FInsideFrustum := False;
+                end
+                else
+                begin
+                  Cell.FProgressEnabled := True;
+                  Cell.FInsideFrustum := FVisibilityCulling = sprmNoVisibilityCulling;
+                  Cell.RenderChildrenIM(RCI);
+                end;
               end;
             end;
           end;
+        {$ENDIF}
         RenderDirectChildrenIM(RCI);
       end
       else
       begin
+        {$IFDEF FPC}
+        if (FColumns > 0) and (FRows > 0) and (FMinColumn <= FMaxColumn) and (FMinRow <= FMaxRow) then
+        begin
+          CX := FMinColumn * FCellWidth + HalfCellW - FHalfWidth;
+          for Column := FMinColumn to FMaxColumn do
+          begin
+            ColPtr := PSpaceSectorArray(@FSectors[Column][0]);
+            CZ := StartCZ;
+            for Row := FMinRow to FMaxRow do
+            begin
+              Cell := ColPtr^[Row];
+              if (Cell.Count > 0) and (Cell.FRenderStamp <> Stamp) then
+              begin
+                Cell.FRenderStamp := Stamp;
+                if FVisibilityCulling = sprmVisibilityCulling then
+                begin
+                  if UseFastQuad then
+                    Intersects := FastQuadTestSector(FastQuad, CX, CZ, FullyInside)
+                  else
+                  begin
+                    Bounds := Cell.GetRectExtents;
+                    Intersects := QuadrangleRectIntersect(FVisibleQuad, Bounds.Left, Bounds.Right, Bounds.Top, Bounds.Bottom, FullyInside);
+                  end;
+                  if Intersects then
+                  begin
+                    if (FOW <> nil) and FOW.IsWorldRectFullyShrouded(CX - HalfCellW, CZ - HalfCellH, CX + HalfCellW, CZ + HalfCellH) then
+                    begin
+                      Cell.FProgressEnabled := False;
+                      Cell.FInsideFrustum := False;
+                    end
+                    else
+                    begin
+                      Cell.FProgressEnabled := True;
+                      Cell.FInsideFrustum := FullyInside;
+                      Cell.RenderChildren(RCI);
+                    end;
+                  end
+                  else
+                    Cell.FProgressEnabled := False;
+                end
+                else
+                begin
+                  if (FOW <> nil) and FOW.IsWorldRectFullyShrouded(CX - HalfCellW, CZ - HalfCellH, CX + HalfCellW, CZ + HalfCellH) then
+                  begin
+                    Cell.FProgressEnabled := False;
+                    Cell.FInsideFrustum := False;
+                  end
+                  else
+                  begin
+                    Cell.FProgressEnabled := True;
+                    Cell.FInsideFrustum := FVisibilityCulling = sprmNoVisibilityCulling;
+                    Cell.RenderChildren(RCI);
+                  end;
+                end;
+              end;
+              CZ := CZ + FCellHeight;
+            end;
+            CX := CX + FCellWidth;
+          end;
+        end;
+        {$ELSE}
         for Row := FMinRow to FMaxRow do
           for Column := FMinColumn to FMaxColumn do
           begin
@@ -5373,24 +6139,156 @@ begin
                 Bounds := Cell.GetRectExtents;
                 if QuadrangleRectIntersect(FVisibleQuad, Bounds.Left, Bounds.Right, Bounds.Top, Bounds.Bottom, FullyInside) then
                 begin
-                  Cell.FProgressEnabled := True;
-                  Cell.FInsideFrustum := FullyInside;
-                  Cell.RenderChildren(RCI);
+                  if (FOW <> nil) and FOW.IsWorldRectFullyShrouded(Bounds.Left, Bounds.Top, Bounds.Right, Bounds.Bottom) then
+                  begin
+                    Cell.FProgressEnabled := False;
+                    Cell.FInsideFrustum := False;
+                  end
+                  else
+                  begin
+                    Cell.FProgressEnabled := True;
+                    Cell.FInsideFrustum := FullyInside;
+                    Cell.RenderChildren(RCI);
+                  end;
                 end
                 else
                   Cell.FProgressEnabled := False;
               end
               else
               begin
-                Cell.FProgressEnabled := True;
-                Cell.FInsideFrustum := FVisibilityCulling = sprmNoVisibilityCulling;
-                Cell.RenderChildren(RCI);
+                Bounds := Cell.GetRectExtents;
+                if (FOW <> nil) and FOW.IsWorldRectFullyShrouded(Bounds.Left, Bounds.Top, Bounds.Right, Bounds.Bottom) then
+                begin
+                  Cell.FProgressEnabled := False;
+                  Cell.FInsideFrustum := False;
+                end
+                else
+                begin
+                  Cell.FProgressEnabled := True;
+                  Cell.FInsideFrustum := FVisibilityCulling = sprmNoVisibilityCulling;
+                  Cell.RenderChildren(RCI);
+                end;
               end;
             end;
           end;
+        {$ENDIF}
         RenderDirectChildren(RCI);
       end;
 
+      {$IFDEF FPC}
+      ShadowMap := TXShadowMap(FParent);
+      UseGLSL := ShadowMap.LightShader.Enabled and ShadowMap.LightShader.GetGLSLSupport;
+      if not RCI.IgnoreMaterials then
+      begin
+        LSSMApplied := True;
+        RenderShaderLODPoolCollection(RCI, UseGLSL);
+        vMeshPoolTotalCount := FNearPools.Items.Count;
+        if HasAnyPoolObjects(FNearPools) then
+        begin
+          if LSSMApplied then
+          begin
+            ShadowMap.UnApplyLSSM(RCI, ShaderSuspended, TextureDisabled, ShaderID, ShaderType, Target);
+            LSSMApplied := False;
+          end;
+          RenderMeshPoolCollection(RCI);
+        end;
+        if HasAnyShaderLODObjects(FExtraShaderPools.NormalPools) then
+        begin
+          if not LSSMApplied then
+          begin
+            ShadowMap.ApplyLSSM(RCI, ShaderSuspended, TextureDisabled, ShaderID, ShaderType, Target);
+            LSSMApplied := True;
+          end;
+          RenderShaderLODPoolChildren(RCI, UseGLSL);
+        end;
+        if HasAnyPoolObjects(FExtraPools) then
+        begin
+          if LSSMApplied then
+          begin
+            ShadowMap.UnApplyLSSM(RCI, ShaderSuspended, TextureDisabled, ShaderID, ShaderType, Target);
+            LSSMApplied := False;
+          end;
+          RenderMeshPoolChildren(RCI);
+        end
+        else
+          vMeshPoolTotalCount := vMeshPoolTotalCount + FExtraPools.Items.Count;
+        if HasAnyPoolObjects(FFarPools) then
+        begin
+          if LSSMApplied then
+          begin
+            ShadowMap.UnApplyLSSM(RCI, ShaderSuspended, TextureDisabled, ShaderID, ShaderType, Target);
+            LSSMApplied := False;
+          end;
+          RenderImpPoolCollection(RCI);
+        end;
+        if FOverlayPool <> nil then
+        begin
+          if LSSMApplied then
+          begin
+            ShadowMap.UnApplyLSSM(RCI, ShaderSuspended, TextureDisabled, ShaderID, ShaderType, Target);
+            LSSMApplied := False;
+          end;
+          SavedRenderStamp := FRenderStamp;
+          FOverlayPool.RenderCallback(RCI, FOverlayPool);
+          FOverlayPool.Objects.SetCount(0);
+        end;
+        if FDeferredShaderPool <> nil then
+        begin
+          if not LSSMApplied then
+          begin
+            ShadowMap.ApplyLSSM(RCI, ShaderSuspended, TextureDisabled, ShaderID, ShaderType, Target);
+            LSSMApplied := True;
+          end;
+          RenderShaderLODPool(RCI, FDeferredShader, FDeferredShaderPool, UseGLSL);
+        end;
+        if FReflectionPool <> nil then
+        begin
+          if LSSMApplied then
+          begin
+            ShadowMap.UnApplyLSSM(RCI, ShaderSuspended, TextureDisabled, ShaderID, ShaderType, Target);
+            LSSMApplied := False;
+          end;
+          RenderMeshPool(RCI, FReflectionPool);
+        end;
+        if vWaterQuadsRenderCount > 0 then
+        begin
+          if LSSMApplied then
+          begin
+            ShadowMap.UnApplyLSSM(RCI, ShaderSuspended, TextureDisabled, ShaderID, ShaderType, Target);
+            LSSMApplied := False;
+          end;
+          DoRenderWaterMirrorTexture(RCI);
+        end;
+        if FOverlayPool <> nil then FRenderStamp := SavedRenderStamp;
+        if not LSSMApplied then
+          ShadowMap.ApplyLSSM(RCI, ShaderSuspended, TextureDisabled, ShaderID, ShaderType, Target);
+      end
+      else
+      begin
+        if HasAnyShaderLODObjects(FShaderPools.IMPools) or HasAnyPoolObjects(FNearPools) or
+           HasAnyShaderLODObjects(FExtraShaderPools.IMPools) or HasAnyPoolObjects(FExtraPools) then
+        begin
+          ShadowMap.UnApplyLSSM(RCI, ShaderSuspended, TextureDisabled, ShaderID, ShaderType, Target);
+          RenderShaderLODPoolCollection(RCI, UseGLSL);
+          RenderMeshPoolCollection(RCI);
+          RenderShaderLODPoolChildren(RCI, UseGLSL);
+          RenderMeshPoolChildren(RCI);
+          FFarPools.ClearObjects;
+          if FOverlayPool <> nil then FOverlayPool.Objects.SetCount(0);
+          if FDeferredShaderPool <> nil then FDeferredShaderPool.Objects.SetCount(0);
+          if FReflectionPool <> nil then FReflectionPool.Objects.SetCount(0);
+          ShadowMap.ApplyLSSM(RCI, ShaderSuspended, TextureDisabled, ShaderID, ShaderType, Target);
+        end
+        else
+        begin
+          FFarPools.ClearObjects;
+          if FOverlayPool <> nil then FOverlayPool.Objects.SetCount(0);
+          if FDeferredShaderPool <> nil then FDeferredShaderPool.Objects.SetCount(0);
+          if FReflectionPool <> nil then FReflectionPool.Objects.SetCount(0);
+        end;
+      end;
+      DoRenderSortObjList(RCI, UseGLSL);
+      {$ELSE}
       if not RCI.IgnoreMaterials then
       begin
         RenderShaderLODPoolCollection(RCI, TXShadowMap(FParent).LightShader.Enabled and
@@ -5437,6 +6335,7 @@ begin
         TXShadowMap(FParent).ApplyLSSM(RCI, ShaderSuspended, TextureDisabled, ShaderID, ShaderType, Target);
       end;
       DoRenderSortObjList(RCI, TXShadowMap(FParent).LightShader.Enabled and TXShadowMap(FParent).LightShader.GetGLSLSupport);
+      {$ENDIF}
       FSortedChildren.SetCount(0);
       FSortDistances.SetCount(0);
       Scene.CurrentBuffer.FDeferredObjects := nil;
