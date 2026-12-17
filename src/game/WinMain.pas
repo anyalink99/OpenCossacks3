@@ -951,7 +951,7 @@ begin
     if SaveToGameRoot then FVideoStatusFile := VideoFileName
     else FVideoStatusFile := OSWGetAppSaveDirectoryPath + VideoFileName;
     Parser := TOSWParserEx.Create;
-    if SysUtils.FileExists(FVideoStatusFile) then Parser.LoadFromFile(FVideoStatusFile);
+    if SysUtils.FileExists({$IFDEF FPC}{$IFNDEF LINUX}OSWPathToSystemEncoding{$ENDIF}{$ENDIF}(FVideoStatusFile)) then Parser.LoadFromFile(FVideoStatusFile);
     if Parser.GetCount = 0 then Parser.AddSection(nil, '', '', '');
     FVideoRunMarker := Parser.GetSection(0).ReadAsInteger('Run', 0);
     if GetAppParamExist then
@@ -1193,7 +1193,7 @@ begin
       if FVideoRunMarker = 0 then
       begin
         Settings := TOSWParserEx.Create;
-        if FileExists(FVideoStatusFile) then Settings.LoadFromFile(FVideoStatusFile);
+        if FileExists({$IFDEF FPC}{$IFNDEF LINUX}OSWPathToSystemEncoding{$ENDIF}{$ENDIF}(FVideoStatusFile)) then Settings.LoadFromFile(FVideoStatusFile);
         if Settings.GetCount = 0 then Settings.AddSection(nil, '', '', '');
         Settings.GetSection(0).WriteAsInteger('Run', 0);
         Settings.SaveToFile(FVideoStatusFile);
@@ -1309,7 +1309,12 @@ procedure TMainForm.CNKeyDown(var Message: TWMKeyDown);
 {$ENDIF}
 begin
   if Assigned(Project) and (Project.FProjectMode = pmRun) and Project.FCadencer.Enabled then
-    Project.KeyDown(Self, Message.CharCode, KeyDataToShiftState(Message.KeyData))
+  begin
+    {$IFDEF FPC}{$IFNDEF LINUX}
+    Message.Result := 1;
+    {$ENDIF}{$ENDIF}
+    Project.KeyDown(Self, Message.CharCode, KeyDataToShiftState(Message.KeyData));
+  end
   else
     inherited;
 end;
@@ -1323,7 +1328,12 @@ procedure TMainForm.CNKeyUp(var Message: TWMKeyUp);
 {$ENDIF}
 begin
   if Assigned(Project) and (Project.FProjectMode = pmRun) and Project.FCadencer.Enabled then
-    Project.KeyUp(Self, Message.CharCode, KeyDataToShiftState(Message.KeyData))
+  begin
+    {$IFDEF FPC}{$IFNDEF LINUX}
+    Message.Result := 1;
+    {$ENDIF}{$ENDIF}
+    Project.KeyUp(Self, Message.CharCode, KeyDataToShiftState(Message.KeyData));
+  end
   else
     inherited;
 end;

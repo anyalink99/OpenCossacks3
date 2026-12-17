@@ -41,7 +41,7 @@ type
 
 implementation
 
-uses {$IFDEF LINUX}LCLType, Types{$ELSE}Windows{$ENDIF}, Clipbrd;
+uses {$IFDEF LINUX}LCLType, Types{$ELSE}Windows{$ENDIF}, Clipbrd{$IFDEF FPC}{$IFNDEF LINUX}, OSWApplicationFileIO{$ENDIF}{$ENDIF};
 
 var
   CaretBlinkTime: Single; // @addr $903F94
@@ -70,6 +70,9 @@ procedure TXEditControl.InternalKeyRepeat(var Key: Word; Shift: TShiftState);
 var
   I: Integer;
   Found: Boolean;
+  {$IFDEF FPC}{$IFNDEF LINUX}
+  PasteText: AnsiString;
+  {$ENDIF}{$ENDIF}
 begin
   inherited InternalKeyRepeat(Key, Shift);
   CaretVisible := True;
@@ -131,8 +134,22 @@ begin
     Ord('V'):
       if ssCtrl in Shift then
       begin
+        {$IFDEF FPC}{$IFNDEF LINUX}
+        PasteText := OSWUtf8ToAcp(Clipboard.AsText);
+        if (FMaxTextLength > 0) and (Length(FText) + Length(PasteText) > FMaxTextLength) then
+          SetLength(PasteText, FMaxTextLength - Length(FText));
+        if PasteText <> '' then
+        begin
+          System.Insert(PasteText, FText, FSelStart);
+          FSelStart := FSelStart + Length(PasteText);
+        end;
+        {$ELSE}
         System.Insert(Clipboard.AsText, FText, FSelStart);
         FSelStart := FSelStart + Length(Clipboard.AsText);
+        {$ENDIF}{$ELSE}
+        System.Insert(Clipboard.AsText, FText, FSelStart);
+        FSelStart := FSelStart + Length(Clipboard.AsText);
+        {$ENDIF}
       end;
   end;
   if FSelStart <= 1 then

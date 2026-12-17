@@ -1071,7 +1071,7 @@ begin
   {$IFDEF FPC}
   FillChar(WBuf, SizeOf(WBuf), 0);
   if SHGetSpecialFolderPathW(0, @WBuf[0], CSIDL_PERSONAL, False) then
-    Result := AnsiString(UnicodeString(PWideChar(@WBuf[0])))
+    Result := OSWUtf8ToAcp(AnsiString(UnicodeString(PWideChar(@WBuf[0]))))
   else
   begin
     SetLength(Result, 256);

@@ -1271,6 +1271,9 @@ var
   Variable_: TDSVariable;
   Value: TDSBaseObject;
   Storage: Pointer;
+  {$IFDEF FPC}{$IFNDEF LINUX}
+  AllocSize: Integer;
+  {$ENDIF}{$ENDIF}
 begin
   Result := Tokenizer.TestExecute(tkwGlobal);
   Names := TStringList.Create;
@@ -1295,8 +1298,23 @@ begin
       Variable_ := GetVarByName(Names[I]);
       if Variable_ = nil then
       begin
+        {$IFDEF FPC}{$IFNDEF LINUX}
+        AllocSize := ValueType.GetSize;
+        // Allocate one zeroed trailing guard element for global static arrays so
+        // vanilla script off-by-one loops (e.g. hotkeysettings.inc:170 scanning
+        // gTmpHotkeyArray[0..gc_settings_maxhotkeycount]) read empty slots instead
+        // of dereferencing heap metadata as an AnsiString and raising AV.
+        if IsArrayType(ValueType) and (TDSTypeArray(ValueType).ElementType <> nil) then
+          Inc(AllocSize, TDSTypeArray(ValueType).ElementType.GetSize);
+        GetMem(Storage, AllocSize);
+        FillChar(Storage^, AllocSize, 0);
+        {$ELSE}
         GetMem(Storage, ValueType.GetSize);
         FillChar(Storage^, ValueType.GetSize, 0);
+        {$ENDIF}{$ELSE}
+        GetMem(Storage, ValueType.GetSize);
+        FillChar(Storage^, ValueType.GetSize, 0);
+        {$ENDIF}
         Variable_ := CreateVariable(Names[I], ValueType, Storage);
       end;
       if Variable_ = nil then

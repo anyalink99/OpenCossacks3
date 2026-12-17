@@ -3785,6 +3785,8 @@ procedure TXProject.KeyDown(Sender: TObject; var Key: Word; Shift: TShiftState);
 var
   Overlay: TReplayLiveOverlay;
   HasCtrl, HasShift: Boolean;
+  GuiCtrl: TXBaseControl;
+  IsBindingHotkey, IsEditFocused: Boolean;
 {$ENDIF}{$ENDIF}
 begin
   try
@@ -3797,12 +3799,18 @@ begin
     Overlay := GetReplayLiveOverlay;
     HasCtrl := ssCtrl in Shift;
     HasShift := ssShift in Shift;
+    GuiCtrl := nil;
+    if (FProjectMode = pmRun) and (FGameManager <> nil) then
+      GuiCtrl := FGameManager.GetGuiBaseControl;
+    IsBindingHotkey := (GuiCtrl <> nil) and SameText(GuiCtrl.FStateOnKeyDown, 'HotkeySettings');
+    IsEditFocused := (GetFocusedControl <> nil) and
+      (ceKeyboard in GetFocusedControl.FInputOptions);
     if HandleNativeSettingsKeyDown(Key) then
     begin
       Key := 0;
       Exit;
     end;
-    if Key = OVERLAY_VK_F11 then
+    if (not IsBindingHotkey) and (Key = OVERLAY_VK_F11) then
     begin
       if Overlay.HandleKeyDown(Key, HasCtrl, HasShift) then
       begin
@@ -3819,7 +3827,7 @@ begin
         Exit;
       end;
     end
-    else if Key = OVERLAY_VK_F9 then
+    else if (not IsBindingHotkey) and (Key = OVERLAY_VK_F9) then
     begin
       if Overlay.HandleKeyDown(Key, HasCtrl, HasShift) then
       begin
@@ -3827,7 +3835,8 @@ begin
         Exit;
       end;
     end
-    else if BuiltinModIsEnabled(bmReplayScrubber) and (FRecordManager <> nil) and FRecordManager.IsReplayActive then
+    else if (not IsBindingHotkey) and (not IsEditFocused) and
+            BuiltinModIsEnabled(bmReplayScrubber) and (FRecordManager <> nil) and FRecordManager.IsReplayActive then
     begin
       if Key = $DB then { '[' speed down }
       begin

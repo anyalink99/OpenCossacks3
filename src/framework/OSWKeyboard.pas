@@ -83,7 +83,7 @@ end;
 
 { @routine $5A2204 TOSWKeyboard_VirtualKeyToChar }
 class function TOSWKeyboard.VirtualKeyToChar(Key: Word): Char;
-{$IFDEF FPC}
+{$IFDEF LINUX}
 begin
   Result := Char(Key);
   if Result <> #0 then
@@ -93,6 +93,18 @@ begin
     end
     else if not (ssShift in PressedModifiers) then
       CharLowerBuff(@Result, 1);
+{$ELSE}
+{$IFDEF FPC}
+var
+  State: TKeyboardState;
+  CharBuf: array[0..1] of AnsiChar;
+begin
+  Result := #0;
+  if not Windows.GetKeyboardState(State) then Exit;
+  CharBuf[0] := #0;
+  CharBuf[1] := #0;
+  if Windows.ToAscii(Key, Windows.MapVirtualKey(Key, 0), State, @CharBuf[0], 0) = 1 then
+    Result := CharBuf[0];
 {$ELSE}
 var
   State: TKeyboardState;
@@ -104,6 +116,7 @@ begin
   Text[2] := #0;
   ToAscii(Key, MapVirtualKey(Key, 0), State, @Text[1], 0);
   Result := Text[1];
+{$ENDIF}
 {$ENDIF}
 end;
 { @end $5A2204 }
@@ -169,11 +182,19 @@ begin
   Result := 0;
   if MinKey < 1 then MinKey := 1;
   for I := MinKey to High(PressedKeys) do
+  begin
+    {$IFDEF FPC}{$IFNDEF LINUX}
+    // Skip left/right modifier aliases (VK_LSHIFT..VK_RMENU) when scanning
+    // non-control keys so Shift+OEM/Cyrillic keys (186..222) are not masked.
+    if (MinKey >= 32) and (I >= VK_LSHIFT) and (I <= VK_RMENU) then
+      Continue;
+    {$ENDIF}{$ENDIF}
     if PressedKeys[I] and $80 <> 0 then
     begin
       Result := I;
       Exit;
     end;
+  end;
 end;
 { @end $5A2374 }
 

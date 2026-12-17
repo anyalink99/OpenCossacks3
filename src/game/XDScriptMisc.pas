@@ -2860,7 +2860,13 @@ end;
 { @routine $60EA88 DScriptFileAge }
 function DScriptFileAge(const filename: AnsiString): Integer; stdcall;
 begin
+  {$IFDEF FPC}{$IFNDEF LINUX}
+  Result := FileAge(OSWPathToSystemEncoding(filename));
+  {$ELSE}
   Result := FileAge(filename);
+  {$ENDIF}{$ELSE}
+  Result := FileAge(filename);
+  {$ENDIF}
 end;
 { @end $60EA88 }
 

@@ -6249,7 +6249,7 @@ begin
     end
     else OutputFileName := BaseFileName + '.bmp';
     CreateDirectories(ExtractFilePath(OutputFileName));
-    Bitmap.SaveToFile(OutputFileName);
+    Bitmap.SaveToFile({$IFDEF FPC}{$IFNDEF LINUX}OSWPathToSystemEncoding{$ENDIF}{$ENDIF}(OutputFileName));
     LastSnapshotFileName := OutputFileName;
   finally
     DMScript.FProject.GetGuiBaseControl.SetVisible(Visible);
@@ -6296,7 +6296,7 @@ begin
       Bitmap.Height := h;
     end;
     CreateDirectories(ExtractFilePath(OutputFileName));
-    Bitmap.SaveToFile(OutputFileName);
+    Bitmap.SaveToFile({$IFDEF FPC}{$IFNDEF LINUX}OSWPathToSystemEncoding{$ENDIF}{$ENDIF}(OutputFileName));
     LastSnapshotFileName := OutputFileName;
   finally
     DMScript.FProject.GetGuiBaseControl.SetVisible(Visible);

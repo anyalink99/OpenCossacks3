@@ -91,6 +91,11 @@ procedure ApplicationFileIOFree; // @unbound
 procedure ApplicationFileIOEnable(Files, Mods: Boolean); // @unbound
 procedure ApplicationFileIODisable(Files, Mods: Boolean); // @unbound
 procedure FileExistsCacheInvalidateAll;
+{$IFDEF FPC}{$IFNDEF LINUX}
+function OSWPathToWide(const Path: AnsiString): UnicodeString;
+function OSWPathToSystemEncoding(const Path: AnsiString): AnsiString;
+function OSWUtf8ToAcp(const S: AnsiString): AnsiString;
+{$ENDIF}{$ENDIF}
 
 implementation
 
@@ -117,6 +122,124 @@ const
   cFileExistsCacheMask       = cFileExistsCacheSlots - 1;
   cFileExistsCacheMaxEntries = 10240;
   cInvalidFileAttributes     = DWORD($FFFFFFFF);
+  cMB_ERR_INVALID_CHARS      = $00000008;
+
+function IsPureAsciiStr(const S: AnsiString): Boolean; inline;
+var
+  I, Len: Integer;
+  P: PByte;
+begin
+  Len := Length(S);
+  P := PByte(Pointer(S));
+  for I := 0 to Len - 1 do
+    if PByteArray(P)^[I] >= $80 then
+    begin
+      Result := False;
+      Exit;
+    end;
+  Result := True;
+end;
+
+function OSWPathToWide(const Path: AnsiString): UnicodeString;
+var
+  Len, WLen: Integer;
+begin
+  Len := Length(Path);
+  if Len = 0 then
+  begin
+    Result := '';
+    Exit;
+  end;
+  if IsPureAsciiStr(Path) then
+  begin
+    Result := UnicodeString(Path);
+    Exit;
+  end;
+  // Accept both UTF-8 (Lazarus/LCL) and Windows ACP (CP1251 game scripts/UI).
+  WLen := Windows.MultiByteToWideChar(CP_UTF8, cMB_ERR_INVALID_CHARS, PAnsiChar(Path), Len, nil, 0);
+  if WLen > 0 then
+  begin
+    SetLength(Result, WLen);
+    Windows.MultiByteToWideChar(CP_UTF8, cMB_ERR_INVALID_CHARS, PAnsiChar(Path), Len, PWideChar(Result), WLen);
+    Exit;
+  end;
+  WLen := Windows.MultiByteToWideChar(CP_ACP, 0, PAnsiChar(Path), Len, nil, 0);
+  if WLen > 0 then
+  begin
+    SetLength(Result, WLen);
+    Windows.MultiByteToWideChar(CP_ACP, 0, PAnsiChar(Path), Len, PWideChar(Result), WLen);
+  end
+  else
+    Result := UnicodeString(Path);
+end;
+
+function OSWPathToSystemEncoding(const Path: AnsiString): AnsiString;
+var
+  Len, WLen, U8Len: Integer;
+  WBuf: UnicodeString;
+begin
+  Len := Length(Path);
+  if (Len = 0) or IsPureAsciiStr(Path) then
+  begin
+    Result := Path;
+    Exit;
+  end;
+  // Already valid UTF-8 -> return as-is.
+  if Windows.MultiByteToWideChar(CP_UTF8, cMB_ERR_INVALID_CHARS, PAnsiChar(Path), Len, nil, 0) > 0 then
+  begin
+    Result := Path;
+    Exit;
+  end;
+  // Convert Windows ACP (e.g. CP1251) -> UTF-16 -> UTF-8 for FPC/Lazarus RTL calls.
+  WLen := Windows.MultiByteToWideChar(CP_ACP, 0, PAnsiChar(Path), Len, nil, 0);
+  if WLen <= 0 then
+  begin
+    Result := Path;
+    Exit;
+  end;
+  SetLength(WBuf, WLen);
+  Windows.MultiByteToWideChar(CP_ACP, 0, PAnsiChar(Path), Len, PWideChar(WBuf), WLen);
+  U8Len := Windows.WideCharToMultiByte(CP_UTF8, 0, PWideChar(WBuf), WLen, nil, 0, nil, nil);
+  if U8Len <= 0 then
+  begin
+    Result := Path;
+    Exit;
+  end;
+  SetLength(Result, U8Len);
+  Windows.WideCharToMultiByte(CP_UTF8, 0, PWideChar(WBuf), WLen, PAnsiChar(Result), U8Len, nil, nil);
+end;
+
+function OSWUtf8ToAcp(const S: AnsiString): AnsiString;
+var
+  Len, WLen, AcpLen: Integer;
+  WBuf: UnicodeString;
+  UsedDefault: Windows.BOOL;
+begin
+  Len := Length(S);
+  if (Len = 0) or IsPureAsciiStr(S) then
+  begin
+    Result := S;
+    Exit;
+  end;
+  // Only convert if S is actually valid UTF-8; leave already-ACP strings untouched.
+  WLen := Windows.MultiByteToWideChar(CP_UTF8, cMB_ERR_INVALID_CHARS, PAnsiChar(S), Len, nil, 0);
+  if WLen <= 0 then
+  begin
+    Result := S;
+    Exit;
+  end;
+  SetLength(WBuf, WLen);
+  Windows.MultiByteToWideChar(CP_UTF8, cMB_ERR_INVALID_CHARS, PAnsiChar(S), Len, PWideChar(WBuf), WLen);
+  UsedDefault := False;
+  AcpLen := Windows.WideCharToMultiByte(CP_ACP, 0, PWideChar(WBuf), WLen, nil, 0, nil, @UsedDefault);
+  if (AcpLen <= 0) or UsedDefault then
+  begin
+    Result := S;
+    Exit;
+  end;
+  SetLength(Result, AcpLen);
+  Windows.WideCharToMultiByte(CP_ACP, 0, PWideChar(WBuf), WLen, PAnsiChar(Result), AcpLen, nil, nil);
+end;
 
 type
   TFileExistsCacheSlot = record
@@ -215,7 +338,9 @@ begin
   end;
   if (not gPortSettings.FastParserAndIO) or (not GFileExistsCacheReady) then
   begin
-    Result := FastFileExists(FileName);
+    WPath := OSWPathToWide(FileName);
+    Attrs := Windows.GetFileAttributesW(PWideChar(WPath));
+    Result := (Attrs <> cInvalidFileAttributes) and ((Attrs and FILE_ATTRIBUTE_DIRECTORY) = 0);
     Exit;
   end;
   if not NormalizeFileExistsKey(FileName, NormKey, H) then
@@ -245,7 +370,7 @@ begin
     LeaveCriticalSection(GFileExistsCacheLock);
   end;
 
-  WPath := UnicodeString(FileName);
+  WPath := OSWPathToWide(FileName);
   Attrs := Windows.GetFileAttributesW(PWideChar(WPath));
   Result := (Attrs <> cInvalidFileAttributes) and ((Attrs and FILE_ATTRIBUTE_DIRECTORY) = 0);
 
@@ -487,11 +612,11 @@ function OSWDeleteFile(const FileName: AnsiString): Boolean;
 begin
   {$IFDEF FPC}{$IFNDEF LINUX}
   InvalidateVfsAssetCache(FileName);
+  Result := SysUtils.DeleteFile(OSWPathToSystemEncoding(FileName));
+  FileExistsCacheInvalidateAll;
+  Exit;
   {$ENDIF}{$ENDIF}
   Result := {$IFDEF LINUX}DeleteFileUTF8{$ELSE}SysUtils.DeleteFile{$ENDIF}(FileName);
-  {$IFDEF AFIO_FPC_WIN}
-  FileExistsCacheInvalidateAll;
-  {$ENDIF}
 end;
 
 { @routine $4C3180 OSWRenameFile }
@@ -500,17 +625,21 @@ begin
   {$IFDEF FPC}{$IFNDEF LINUX}
   InvalidateVfsAssetCache(OldName);
   InvalidateVfsAssetCache(NewName);
+  Result := RenameFile(OSWPathToSystemEncoding(OldName), OSWPathToSystemEncoding(NewName));
+  FileExistsCacheInvalidateAll;
+  Exit;
   {$ENDIF}{$ENDIF}
   Result := {$IFDEF LINUX}RenameFileUTF8{$ELSE}RenameFile{$ENDIF}(OldName, NewName);
-  {$IFDEF AFIO_FPC_WIN}
-  FileExistsCacheInvalidateAll;
-  {$ENDIF}
 end;
 { @end $4C3180 }
 
 { @routine $4C3188 OSWDirectoryExists }
 function OSWDirectoryExists(const Path: AnsiString): Boolean;
 begin
+  {$IFDEF AFIO_FPC_WIN}
+  Result := DirectoryExists(OSWPathToSystemEncoding(Path));
+  Exit;
+  {$ENDIF}
   Result := {$IFDEF LINUX}DirectoryExistsUTF8{$ELSE}DirectoryExists{$ENDIF}(Path);
 end;
 { @end $4C3188 }
@@ -518,18 +647,32 @@ end;
 { @routine $4C3190 OSWCreateDir }
 function OSWCreateDir(const Path: AnsiString): Boolean;
 begin
+  {$IFDEF AFIO_FPC_WIN}
+  Result := CreateDir(OSWPathToSystemEncoding(Path));
+  Exit;
+  {$ENDIF}
   Result := {$IFDEF LINUX}CreateDirUTF8{$ELSE}CreateDir{$ENDIF}(Path);
 end;
 { @end $4C3190 }
 
 function OSWForceDirectories(const Path: AnsiString): Boolean;
 begin
+  {$IFDEF AFIO_FPC_WIN}
+  Result := SysUtils.ForceDirectories(OSWPathToSystemEncoding(Path));
+  Exit;
+  {$ENDIF}
   Result := {$IFDEF LINUX}ForceDirectoriesUTF8{$ELSE}SysUtils.ForceDirectories{$ENDIF}(Path);
 end;
 
 { @routine $4C3198 OSWFindFirst }
 function OSWFindFirst(const Path: AnsiString; Attr: Integer; out Search: TSearchRec): Integer;
 begin
+  {$IFDEF AFIO_FPC_WIN}
+  Result := SysUtils.FindFirst(OSWPathToSystemEncoding(Path), Attr, Search);
+  if Result = 0 then
+    Search.Name := OSWUtf8ToAcp(Search.Name);
+  Exit;
+  {$ENDIF}
   Result := {$IFDEF LINUX}FindFirstUTF8{$ELSE}SysUtils.FindFirst{$ENDIF}(Path, Attr, Search);
 end;
 { @end $4C3198 }
@@ -537,6 +680,12 @@ end;
 { @routine $4C31C4 OSWFindNext }
 function OSWFindNext(var Search: TSearchRec): Integer;
 begin
+  {$IFDEF AFIO_FPC_WIN}
+  Result := SysUtils.FindNext(Search);
+  if Result = 0 then
+    Search.Name := OSWUtf8ToAcp(Search.Name);
+  Exit;
+  {$ENDIF}
   Result := {$IFDEF LINUX}FindNextUTF8{$ELSE}SysUtils.FindNext{$ENDIF}(Search);
 end;
 { @end $4C31C4 }
@@ -642,9 +791,9 @@ begin
         if ((Mode and fmOpenWrite) <> 0){$IFDEF FPC} or ((Mode and fmCreate) = fmCreate){$ENDIF} then
           CreateDirectories(ExtractFilePath(FileName));
         if InMemory{$IFDEF FPC}{$IFNDEF LINUX} and (not (IsReadOnly and WillVfsAssetCacheStore(False))){$ENDIF}{$ENDIF} then
-          Result := TOSWDMemoryStream.Create(OSWDirSeparators(FileName), Mode)
+          Result := TOSWDMemoryStream.Create({$IFDEF AFIO_FPC_WIN}OSWPathToSystemEncoding{$ENDIF}(OSWDirSeparators(FileName)), Mode)
         else
-          Result := TFileStream.Create(OSWDirSeparators(FileName), Mode);
+          Result := TFileStream.Create({$IFDEF AFIO_FPC_WIN}OSWPathToSystemEncoding{$ENDIF}(OSWDirSeparators(FileName)), Mode);
       end;
     end;
     {$IFDEF FPC}{$IFNDEF LINUX}
@@ -710,12 +859,12 @@ begin
         if ((Mode and fmOpenWrite) <> 0){$IFDEF FPC} or ((Mode and fmCreate) = fmCreate){$ENDIF} then
         begin
           CreateDirectories(ExtractFilePath(FileName));
-          Result := TOSWZipWriter.Create(OSWDirSeparators(FileName));
+          Result := TOSWZipWriter.Create({$IFDEF AFIO_FPC_WIN}OSWPathToSystemEncoding{$ENDIF}(OSWDirSeparators(FileName)));
         end
         else if InMemory then
-          Result := TOSWDMemoryStream.Create(OSWDirSeparators(FileName), Mode)
+          Result := TOSWDMemoryStream.Create({$IFDEF AFIO_FPC_WIN}OSWPathToSystemEncoding{$ENDIF}(OSWDirSeparators(FileName)), Mode)
         else
-          Result := TFileStream.Create(OSWDirSeparators(FileName), Mode);
+          Result := TFileStream.Create({$IFDEF AFIO_FPC_WIN}OSWPathToSystemEncoding{$ENDIF}(OSWDirSeparators(FileName)), Mode);
       end;
     end;
     if ((Mode and fmOpenWrite) = 0){$IFDEF FPC} and ((Mode and fmCreate) <> fmCreate){$ENDIF} and TZipFile.IsZipStream(Result) then
@@ -781,10 +930,14 @@ begin
           CreateDirectories(ExtractFilePath(FileName));
         {$IFDEF FPC}{$IFNDEF LINUX}
         if IsReadOnly and WillVfsAssetCacheStore(False) then
-          Result := TFileStream.Create(OSWDirSeparators(FileName), Mode)
+          Result := TFileStream.Create(OSWPathToSystemEncoding(OSWDirSeparators(FileName)), Mode)
         else
-        {$ENDIF}{$ENDIF}
+          Result := TOSWMemoryStream.Create(OSWPathToSystemEncoding(OSWDirSeparators(FileName)), Mode);
+        {$ELSE}
           Result := TOSWMemoryStream.Create(OSWDirSeparators(FileName), Mode);
+        {$ENDIF}{$ELSE}
+          Result := TOSWMemoryStream.Create(OSWDirSeparators(FileName), Mode);
+        {$ENDIF}
       end;
     end;
     {$IFDEF FPC}{$IFNDEF LINUX}

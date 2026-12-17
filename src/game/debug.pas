@@ -1190,7 +1190,7 @@ begin
     if gLogFileName = '' then FileName := FormatDateTime('yy.mm.dd.hh.nn.ss', Now) + '.log'
     else FileName := gLogFileName + '_' + FormatDateTime('yymmdd_hhnnss', Now) + '.log';
     FullFileName := Path + FileName;
-    AssignFile(gLogFileHandle, FullFileName);
+    AssignFile(gLogFileHandle, {$IFDEF FPC}{$IFNDEF LINUX}OSWPathToSystemEncoding{$ENDIF}{$ENDIF}(FullFileName));
     {$I-}
     Append(gLogFileHandle);
     if IOResult <> 0 then Rewrite(gLogFileHandle);

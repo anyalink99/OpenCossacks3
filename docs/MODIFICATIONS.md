@@ -120,10 +120,17 @@ The original scripting engine (`dsCompiler` / `dsProgram` / `XDMScript`) drove ~
   - `ExtendedCameraZoom` option (enabled by default) and configurable `CameraZoomSpeed` (`0.5..3.0`, default `1.2`).
   - Unlocks camera zoom altitude while dynamically expanding far clipping planes (`DepthOfView` / `HDepthOfView`) so the map and horizon never clip at high elevation.
 
-### Input (Unicode/Cyrillic Text Entry and Keyboard Polling)
+### Input, Hotkeys, and Non-ASCII File Paths (Win64)
 
+- [`src/framework/OSWKeyboard.pas`](../src/framework/OSWKeyboard.pas):
+  - Replaced the legacy 256-iteration `GetKeyState` loop with a single `Windows.GetKeyboardState` snapshot backed by a **4 ms cache**.
+  - Fixed `TOSWKeyboard.VirtualKeyToChar` on Win64 FPC (it previously ran the Linux `Char(Key)` fallback instead of Win32 `ToAscii`), restoring Shift symbols (`@`, `!`, `_`, etc.), OEM punctuation, Russian/non-Latin keyboard layouts, and preventing non-character keys like `VK_LWIN` from emitting `'['`.
+  - Skipped left/right modifier aliases (`VK_LSHIFT..VK_RMENU`) in `TOSWKeyboard.KeyPressed` when `MinKey >= 32` so holding Shift never masks OEM/Cyrillic virtual keys (`186..222`).
+- [`src/game/XEditControl.pas`](../src/game/XEditControl.pas): converted LCL UTF-8 `Clipboard.AsText` to Windows ACP (`OSWUtf8ToAcp`) on Ctrl+V paste and respected `FMaxTextLength`.
+- [`src/framework/dsManager.pas`](../src/framework/dsManager.pas): allocated one zeroed trailing guard element for global static arrays on Win64 so vanilla off-by-one loops (such as `hotkeysettings.inc:170` iterating `0..gc_settings_maxhotkeycount` over `gTmpHotkeyArray[0..gc_settings_maxhotkeycount-1]`) read empty strings instead of dereferencing heap metadata and raising `EAccessViolation` when binding unused keys.
+- [`src/game/WinMain.pas`](../src/game/WinMain.pas) + [`src/game/XProject.pas`](../src/game/XProject.pas): set `Message.Result := 1` in `CNKeyDown` / `CNKeyUp` during active play so LCL does not swallow `Tab`/`Return`/`Escape`/arrow keys or double-dispatch `WM_KEYDOWN`, and prevented overlay/replay hotkeys (`F9`, `F11`, `[`, `]`, `Space`, `-`, `+`) from hijacking keys during hotkey rebinding (`HotkeySettings`) or text entry.
+- [`src/framework/OSWApplicationFileIO.pas`](../src/framework/OSWApplicationFileIO.pas) + [`src/framework/OSWCrossPlatform.pas`](../src/framework/OSWCrossPlatform.pas) + [`src/game/XDScriptMisc.pas`](../src/game/XDScriptMisc.pas) + [`src/game/XDScriptGUI.pas`](../src/game/XDScriptGUI.pas) + [`src/game/debug.pas`](../src/game/debug.pas): unified Windows ACP / UTF-8 path handling (`OSWPathToWide`, `OSWPathToSystemEncoding`, `OSWUtf8ToAcp`, `SHGetSpecialFolderPathW`) so localized Documents folders (`OneDrive\Документы`), Cyrillic replay/save filenames, timestamps (`DScriptFileAge`), screenshots, and logs render cleanly in the game's CP1251 bitmap font and open/save reliably on Win64.
 - [`src/framework/OSWGui.pas`](../src/framework/OSWGui.pas): fixed non-ASCII / Cyrillic text entry under Lazarus LCL on Windows (proper `CP_ACP` / `WideCharToMultiByte` conversion) and normalized LCL `TShiftState` modifier masks for hotkeys and text fields.
-- [`src/framework/OSWKeyboard.pas`](../src/framework/OSWKeyboard.pas): replaced the legacy 256-iteration `GetKeyState` loop (up to ~512 `win32u.dll` syscalls per frame) with a single `Windows.GetKeyboardState` snapshot backed by a **4 ms cache**.
 
 ---
 
