@@ -1162,7 +1162,8 @@ begin
     end;
     {$IFDEF FPC}
     {$IFNDEF LINUX}
-    CanDecouple := (FMode = cmASAP) and
+    CanDecouple := gPortSettings.RenderSimDecoupling and
+                   (FMode = cmASAP) and
                    (FFixedFrameRate = 0) and
                    (FFixedDeltaTime = 0) and
                    (not FProgressPaused) and

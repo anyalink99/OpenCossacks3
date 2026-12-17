@@ -65,6 +65,15 @@ function ScriptPerfIsCapturing: Boolean; {$IFDEF FPC}inline;{$ENDIF}
 function ScriptPerfStatusText: AnsiString;
 function ScriptPerfNowTicks: Int64; {$IFDEF FPC}inline;{$ENDIF}
 
+{ One-frame main-pass skinned animation audit hooks (zero overhead when idle) }
+function ScriptPerfWantsAnimAudit: Boolean; {$IFDEF FPC}inline;{$ENDIF}
+procedure ScriptPerfBeginAnimAuditFrame;
+procedure ScriptPerfRecordSkinnedAnimSample(
+  UniqueID, AnimStart, AnimEnd, CurrentFrame, AnimMode, StatesTag, MoveMode,
+  LodLevel, KeyFrame, KeyFollowing, KeyQuantStep, PoseRow: Integer;
+  PackedCol0W, PosX, PosZ: Single);
+procedure ScriptPerfEndAnimAuditFrame;
+
 { Capture lifecycle }
 procedure ScriptPerfStartCapture(DurationSec: Double = 1.5);
 procedure ScriptPerfCancelCapture;
@@ -97,7 +106,7 @@ implementation
 
 {$IFDEF SCRIPT_PERF_WIN64}
 uses
-  Windows, Classes, XPortSettings, XReplayLiveOverlay, XScriptJIT64;
+  Windows, Classes, XPortSettings, XReplayLiveOverlay, XScriptJIT64, XGPUInstancer;
 
 const
   cPtrHashSize    = 4096;
@@ -109,6 +118,12 @@ const
 
   cShortNameMax   = 95;
   cShortFileMax   = 159;
+
+  cAnimAuditMaxBuckets      = 32;
+  cAnimAuditMaxSamples      = 16;
+  cAnimAuditMaxStandSamples = 8;
+  cAnimAuditMaxMoveSamples  = 8;
+  cAnimAuditMaxInspectedRow = 16;
 
 type
   TScriptShortName = string[cShortNameMax];
@@ -147,6 +162,56 @@ type
 
   TGetProcessMemoryInfoFn = function(Process: THandle;
     ppsmemCounters: PProcessMemoryCountersEx; cb: DWORD): BOOL; stdcall;
+
+  TAnimAuditBucket = record
+    AnimStart: Integer;
+    AnimEnd: Integer;
+    AnimMode: Integer;
+    UnitCount: Integer;
+    StandCount: Integer;
+    MoveCount: Integer;
+    MinCurFrame: Integer;
+    MaxCurFrame: Integer;
+    MinPoseRow: Integer;
+    MaxPoseRow: Integer;
+    DistinctPoseRows: Integer;
+    FirstPoseRows: array[0..3] of Integer;
+    PoseRowMaskLo: UInt64;
+    PoseRowMaskHi: UInt64;
+    HasSampledStand: Boolean;
+    HasSampledMove: Boolean;
+  end;
+
+  TAnimAuditUnitSample = record
+    UniqueID: Integer;
+    AnimStart: Integer;
+    AnimEnd: Integer;
+    CurrentFrame: Integer;
+    AnimMode: Integer;
+    StatesTag: Integer;
+    MoveMode: Integer;
+    LodLevel: Integer;
+    KeyFrame: Integer;
+    KeyFollowing: Integer;
+    KeyQuantStep: Integer;
+    PoseRow: Integer;
+    PackedCol0W: Single;
+    PosX: Single;
+    PosZ: Single;
+  end;
+
+  TAnimAuditPoseRowInfo = record
+    PoseRow: Integer;
+    Valid: Boolean;
+    AtlasFrame: Integer;
+    AtlasFollowing: Integer;
+    AtlasQuant: Integer;
+    BoneCount: Integer;
+    Bone0Hash: Cardinal;
+    Bone0Tx: Single;
+    Bone0Ty: Single;
+    Bone0Tz: Single;
+  end;
 
 var
   { Flat static tables (zero heap allocations on hot path) }
@@ -233,6 +298,24 @@ var
   { Reentrancy guard for report flush }
   gFinalizing: Boolean = False;
 
+  { One-frame main-pass animation audit state (zero heap allocations) }
+  gAnimAuditCaptured: Boolean = False;
+  gAnimAuditFrameIdx: Integer = -1;
+  gAnimAuditPoolCount: Integer = 0;
+  gAnimAuditTotalUnits: Integer = 0;
+  gAnimAuditStandUnits: Integer = 0;
+  gAnimAuditMoveUnits: Integer = 0;
+  gAnimAuditLodCounts: array[0..3] of Integer;
+  gAnimAuditBuckets: array[0..cAnimAuditMaxBuckets - 1] of TAnimAuditBucket;
+  gAnimAuditBucketCount: Integer = 0;
+  gAnimAuditBucketOverflow: Integer = 0;
+  gAnimAuditSamples: array[0..cAnimAuditMaxSamples - 1] of TAnimAuditUnitSample;
+  gAnimAuditSampleCount: Integer = 0;
+  gAnimAuditStandSamples: Integer = 0;
+  gAnimAuditMoveSamples: Integer = 0;
+  gAnimAuditPoseRows: array[0..cAnimAuditMaxInspectedRow - 1] of TAnimAuditPoseRowInfo;
+  gAnimAuditPoseRowCount: Integer = 0;
+
 {------------------------------------------------------------------------------
   Low-Level Helpers (Zero-Allocation Hot Path)
 ------------------------------------------------------------------------------}
@@ -255,6 +338,346 @@ end;
 function ScriptPerfIsCapturing: Boolean; inline;
 begin
   Result := gScriptPerfCaptureActive;
+end;
+
+function ScriptPerfWantsAnimAudit: Boolean; inline;
+begin
+  Result := gScriptPerfCaptureActive and (not gAnimAuditCaptured) and
+    ((gAnimAuditFrameIdx = gFrameCount) or
+     ((gAnimAuditFrameIdx < 0) and (gFrameCount >= 10)));
+end;
+
+procedure ResetAnimAuditTables;
+begin
+  gAnimAuditPoolCount := 0;
+  gAnimAuditTotalUnits := 0;
+  gAnimAuditStandUnits := 0;
+  gAnimAuditMoveUnits := 0;
+  gAnimAuditBucketCount := 0;
+  gAnimAuditBucketOverflow := 0;
+  gAnimAuditSampleCount := 0;
+  gAnimAuditStandSamples := 0;
+  gAnimAuditMoveSamples := 0;
+  gAnimAuditPoseRowCount := 0;
+  FillChar(gAnimAuditLodCounts, SizeOf(gAnimAuditLodCounts), 0);
+  FillChar(gAnimAuditBuckets, SizeOf(gAnimAuditBuckets), 0);
+  FillChar(gAnimAuditSamples, SizeOf(gAnimAuditSamples), 0);
+  FillChar(gAnimAuditPoseRows, SizeOf(gAnimAuditPoseRows), 0);
+end;
+
+procedure ScriptPerfBeginAnimAuditFrame;
+begin
+  if not gScriptPerfCaptureActive then
+    Exit;
+  if gAnimAuditFrameIdx <> gFrameCount then
+  begin
+    gAnimAuditFrameIdx := gFrameCount;
+    ResetAnimAuditTables;
+  end;
+  Inc(gAnimAuditPoolCount);
+end;
+
+procedure StoreAnimAuditSampleAt(SlotIdx: Integer;
+  UniqueID, AnimStart, AnimEnd, CurrentFrame, AnimMode, StatesTag, MoveMode,
+  LodLevel, KeyFrame, KeyFollowing, KeyQuantStep, PoseRow: Integer;
+  PackedCol0W, PosX, PosZ: Single); inline;
+begin
+  gAnimAuditSamples[SlotIdx].UniqueID := UniqueID;
+  gAnimAuditSamples[SlotIdx].AnimStart := AnimStart;
+  gAnimAuditSamples[SlotIdx].AnimEnd := AnimEnd;
+  gAnimAuditSamples[SlotIdx].CurrentFrame := CurrentFrame;
+  gAnimAuditSamples[SlotIdx].AnimMode := AnimMode;
+  gAnimAuditSamples[SlotIdx].StatesTag := StatesTag;
+  gAnimAuditSamples[SlotIdx].MoveMode := MoveMode;
+  gAnimAuditSamples[SlotIdx].LodLevel := LodLevel;
+  gAnimAuditSamples[SlotIdx].KeyFrame := KeyFrame;
+  gAnimAuditSamples[SlotIdx].KeyFollowing := KeyFollowing;
+  gAnimAuditSamples[SlotIdx].KeyQuantStep := KeyQuantStep;
+  gAnimAuditSamples[SlotIdx].PoseRow := PoseRow;
+  gAnimAuditSamples[SlotIdx].PackedCol0W := PackedCol0W;
+  gAnimAuditSamples[SlotIdx].PosX := PosX;
+  gAnimAuditSamples[SlotIdx].PosZ := PosZ;
+end;
+
+function FindDuplicateBucketSampleSlot(WantMoving: Boolean): Integer;
+var
+  I, J, SameCount: Integer;
+  IsMovI, IsMovJ: Boolean;
+begin
+  Result := -1;
+  for I := gAnimAuditSampleCount - 1 downto 0 do
+  begin
+    IsMovI := gAnimAuditSamples[I].MoveMode <> 0;
+    if IsMovI <> WantMoving then
+      Continue;
+    SameCount := 0;
+    for J := 0 to gAnimAuditSampleCount - 1 do
+    begin
+      IsMovJ := gAnimAuditSamples[J].MoveMode <> 0;
+      if (IsMovJ = WantMoving) and
+         (gAnimAuditSamples[J].AnimStart = gAnimAuditSamples[I].AnimStart) and
+         (gAnimAuditSamples[J].AnimEnd = gAnimAuditSamples[I].AnimEnd) and
+         (gAnimAuditSamples[J].AnimMode = gAnimAuditSamples[I].AnimMode) then
+        Inc(SameCount);
+    end;
+    if SameCount >= 2 then
+    begin
+      Result := I;
+      Exit;
+    end;
+  end;
+end;
+
+procedure ScriptPerfRecordSkinnedAnimSample(
+  UniqueID, AnimStart, AnimEnd, CurrentFrame, AnimMode, StatesTag, MoveMode,
+  LodLevel, KeyFrame, KeyFollowing, KeyQuantStep, PoseRow: Integer;
+  PackedCol0W, PosX, PosZ: Single);
+var
+  I, BIdx, FirstCnt, ReplaceSlot: Integer;
+  BitMask: UInt64;
+  IsNewPoseRow, IsMoving, WantSample: Boolean;
+begin
+  if not gScriptPerfCaptureActive then
+    Exit;
+
+  Inc(gAnimAuditTotalUnits);
+  IsMoving := MoveMode <> 0;
+  if IsMoving then
+    Inc(gAnimAuditMoveUnits)
+  else
+    Inc(gAnimAuditStandUnits);
+
+  if (LodLevel >= 0) and (LodLevel <= 3) then
+    Inc(gAnimAuditLodCounts[LodLevel]);
+
+  { Locate or insert histogram bucket grouped by (AnimStart, AnimEnd, AnimMode) }
+  BIdx := -1;
+  for I := 0 to gAnimAuditBucketCount - 1 do
+  begin
+    if (gAnimAuditBuckets[I].AnimStart = AnimStart) and
+       (gAnimAuditBuckets[I].AnimEnd = AnimEnd) and
+       (gAnimAuditBuckets[I].AnimMode = AnimMode) then
+    begin
+      BIdx := I;
+      Break;
+    end;
+  end;
+
+  if BIdx < 0 then
+  begin
+    if gAnimAuditBucketCount < cAnimAuditMaxBuckets then
+    begin
+      BIdx := gAnimAuditBucketCount;
+      Inc(gAnimAuditBucketCount);
+      gAnimAuditBuckets[BIdx].AnimStart := AnimStart;
+      gAnimAuditBuckets[BIdx].AnimEnd := AnimEnd;
+      gAnimAuditBuckets[BIdx].AnimMode := AnimMode;
+      gAnimAuditBuckets[BIdx].UnitCount := 0;
+      gAnimAuditBuckets[BIdx].StandCount := 0;
+      gAnimAuditBuckets[BIdx].MoveCount := 0;
+      gAnimAuditBuckets[BIdx].MinCurFrame := CurrentFrame;
+      gAnimAuditBuckets[BIdx].MaxCurFrame := CurrentFrame;
+      gAnimAuditBuckets[BIdx].MinPoseRow := PoseRow;
+      gAnimAuditBuckets[BIdx].MaxPoseRow := PoseRow;
+      gAnimAuditBuckets[BIdx].DistinctPoseRows := 0;
+      gAnimAuditBuckets[BIdx].PoseRowMaskLo := 0;
+      gAnimAuditBuckets[BIdx].PoseRowMaskHi := 0;
+      gAnimAuditBuckets[BIdx].HasSampledStand := False;
+      gAnimAuditBuckets[BIdx].HasSampledMove := False;
+    end
+    else
+      Inc(gAnimAuditBucketOverflow);
+  end;
+
+  if BIdx >= 0 then
+  begin
+    Inc(gAnimAuditBuckets[BIdx].UnitCount);
+    if IsMoving then
+      Inc(gAnimAuditBuckets[BIdx].MoveCount)
+    else
+      Inc(gAnimAuditBuckets[BIdx].StandCount);
+    if CurrentFrame < gAnimAuditBuckets[BIdx].MinCurFrame then
+      gAnimAuditBuckets[BIdx].MinCurFrame := CurrentFrame;
+    if CurrentFrame > gAnimAuditBuckets[BIdx].MaxCurFrame then
+      gAnimAuditBuckets[BIdx].MaxCurFrame := CurrentFrame;
+    if PoseRow < gAnimAuditBuckets[BIdx].MinPoseRow then
+      gAnimAuditBuckets[BIdx].MinPoseRow := PoseRow;
+    if PoseRow > gAnimAuditBuckets[BIdx].MaxPoseRow then
+      gAnimAuditBuckets[BIdx].MaxPoseRow := PoseRow;
+
+    if PoseRow >= 0 then
+    begin
+      IsNewPoseRow := False;
+      if PoseRow < 64 then
+      begin
+        BitMask := UInt64(1) shl PoseRow;
+        if (gAnimAuditBuckets[BIdx].PoseRowMaskLo and BitMask) = 0 then
+        begin
+          gAnimAuditBuckets[BIdx].PoseRowMaskLo := gAnimAuditBuckets[BIdx].PoseRowMaskLo or BitMask;
+          IsNewPoseRow := True;
+        end;
+      end
+      else if PoseRow < 128 then
+      begin
+        BitMask := UInt64(1) shl (PoseRow - 64);
+        if (gAnimAuditBuckets[BIdx].PoseRowMaskHi and BitMask) = 0 then
+        begin
+          gAnimAuditBuckets[BIdx].PoseRowMaskHi := gAnimAuditBuckets[BIdx].PoseRowMaskHi or BitMask;
+          IsNewPoseRow := True;
+        end;
+      end
+      else
+      begin
+        IsNewPoseRow := True;
+        FirstCnt := gAnimAuditBuckets[BIdx].DistinctPoseRows;
+        if FirstCnt > 4 then FirstCnt := 4;
+        for I := 0 to FirstCnt - 1 do
+          if gAnimAuditBuckets[BIdx].FirstPoseRows[I] = PoseRow then
+          begin
+            IsNewPoseRow := False;
+            Break;
+          end;
+      end;
+
+      if IsNewPoseRow then
+      begin
+        if gAnimAuditBuckets[BIdx].DistinctPoseRows < 4 then
+          gAnimAuditBuckets[BIdx].FirstPoseRows[gAnimAuditBuckets[BIdx].DistinctPoseRows] := PoseRow;
+        Inc(gAnimAuditBuckets[BIdx].DistinctPoseRows);
+      end;
+    end;
+  end;
+
+  { Capture up to 8 standing + 8 moving concrete unit samples, guaranteeing
+    representation of minority (AnimStart, AnimEnd, AnimMode) buckets. }
+  if not IsMoving then
+  begin
+    if (BIdx >= 0) and (not gAnimAuditBuckets[BIdx].HasSampledStand) then
+    begin
+      if (gAnimAuditStandSamples < cAnimAuditMaxStandSamples) and
+         (gAnimAuditSampleCount < cAnimAuditMaxSamples) then
+      begin
+        StoreAnimAuditSampleAt(gAnimAuditSampleCount,
+          UniqueID, AnimStart, AnimEnd, CurrentFrame, AnimMode, StatesTag, MoveMode,
+          LodLevel, KeyFrame, KeyFollowing, KeyQuantStep, PoseRow, PackedCol0W, PosX, PosZ);
+        Inc(gAnimAuditSampleCount);
+        Inc(gAnimAuditStandSamples);
+        gAnimAuditBuckets[BIdx].HasSampledStand := True;
+      end
+      else
+      begin
+        ReplaceSlot := FindDuplicateBucketSampleSlot(False);
+        if ReplaceSlot >= 0 then
+        begin
+          StoreAnimAuditSampleAt(ReplaceSlot,
+            UniqueID, AnimStart, AnimEnd, CurrentFrame, AnimMode, StatesTag, MoveMode,
+            LodLevel, KeyFrame, KeyFollowing, KeyQuantStep, PoseRow, PackedCol0W, PosX, PosZ);
+          gAnimAuditBuckets[BIdx].HasSampledStand := True;
+        end;
+      end;
+    end
+    else if (gAnimAuditStandSamples < cAnimAuditMaxStandSamples) and
+            (gAnimAuditSampleCount < cAnimAuditMaxSamples) then
+    begin
+      WantSample := (gAnimAuditStandSamples < 4) or
+        ((gAnimAuditStandUnits and 127) = 0);
+      if WantSample then
+      begin
+        StoreAnimAuditSampleAt(gAnimAuditSampleCount,
+          UniqueID, AnimStart, AnimEnd, CurrentFrame, AnimMode, StatesTag, MoveMode,
+          LodLevel, KeyFrame, KeyFollowing, KeyQuantStep, PoseRow, PackedCol0W, PosX, PosZ);
+        Inc(gAnimAuditSampleCount);
+        Inc(gAnimAuditStandSamples);
+      end;
+    end;
+  end
+  else
+  begin
+    if (BIdx >= 0) and (not gAnimAuditBuckets[BIdx].HasSampledMove) then
+    begin
+      if (gAnimAuditMoveSamples < cAnimAuditMaxMoveSamples) and
+         (gAnimAuditSampleCount < cAnimAuditMaxSamples) then
+      begin
+        StoreAnimAuditSampleAt(gAnimAuditSampleCount,
+          UniqueID, AnimStart, AnimEnd, CurrentFrame, AnimMode, StatesTag, MoveMode,
+          LodLevel, KeyFrame, KeyFollowing, KeyQuantStep, PoseRow, PackedCol0W, PosX, PosZ);
+        Inc(gAnimAuditSampleCount);
+        Inc(gAnimAuditMoveSamples);
+        gAnimAuditBuckets[BIdx].HasSampledMove := True;
+      end
+      else
+      begin
+        ReplaceSlot := FindDuplicateBucketSampleSlot(True);
+        if ReplaceSlot >= 0 then
+        begin
+          StoreAnimAuditSampleAt(ReplaceSlot,
+            UniqueID, AnimStart, AnimEnd, CurrentFrame, AnimMode, StatesTag, MoveMode,
+            LodLevel, KeyFrame, KeyFollowing, KeyQuantStep, PoseRow, PackedCol0W, PosX, PosZ);
+          gAnimAuditBuckets[BIdx].HasSampledMove := True;
+        end;
+      end;
+    end
+    else if (gAnimAuditMoveSamples < cAnimAuditMaxMoveSamples) and
+            (gAnimAuditSampleCount < cAnimAuditMaxSamples) then
+    begin
+      WantSample := (gAnimAuditMoveSamples < 4) or
+        ((gAnimAuditMoveUnits and 127) = 0);
+      if WantSample then
+      begin
+        StoreAnimAuditSampleAt(gAnimAuditSampleCount,
+          UniqueID, AnimStart, AnimEnd, CurrentFrame, AnimMode, StatesTag, MoveMode,
+          LodLevel, KeyFrame, KeyFollowing, KeyQuantStep, PoseRow, PackedCol0W, PosX, PosZ);
+        Inc(gAnimAuditSampleCount);
+        Inc(gAnimAuditMoveSamples);
+      end;
+    end;
+  end;
+end;
+
+procedure TryInspectAnimAuditPoseRow(PoseRow: Integer);
+var
+  I, Idx: Integer;
+  F, Fol, Q, BC: Integer;
+  H: Cardinal;
+  Tx, Ty, Tz: Single;
+  Ok: Boolean;
+begin
+  if (PoseRow < 0) or (gAnimAuditPoseRowCount >= cAnimAuditMaxInspectedRow) then
+    Exit;
+  for I := 0 to gAnimAuditPoseRowCount - 1 do
+    if gAnimAuditPoseRows[I].PoseRow = PoseRow then
+      Exit;
+
+  Ok := GpuInstancerInspectBonePoseRow(PoseRow, F, Fol, Q, BC, H, Tx, Ty, Tz);
+  Idx := gAnimAuditPoseRowCount;
+  Inc(gAnimAuditPoseRowCount);
+  gAnimAuditPoseRows[Idx].PoseRow := PoseRow;
+  gAnimAuditPoseRows[Idx].Valid := Ok;
+  gAnimAuditPoseRows[Idx].AtlasFrame := F;
+  gAnimAuditPoseRows[Idx].AtlasFollowing := Fol;
+  gAnimAuditPoseRows[Idx].AtlasQuant := Q;
+  gAnimAuditPoseRows[Idx].BoneCount := BC;
+  gAnimAuditPoseRows[Idx].Bone0Hash := H;
+  gAnimAuditPoseRows[Idx].Bone0Tx := Tx;
+  gAnimAuditPoseRows[Idx].Bone0Ty := Ty;
+  gAnimAuditPoseRows[Idx].Bone0Tz := Tz;
+end;
+
+procedure ScriptPerfEndAnimAuditFrame;
+var
+  I, K, FirstCnt: Integer;
+begin
+  if not gScriptPerfCaptureActive then
+    Exit;
+  for I := 0 to gAnimAuditSampleCount - 1 do
+    TryInspectAnimAuditPoseRow(gAnimAuditSamples[I].PoseRow);
+  for I := 0 to gAnimAuditBucketCount - 1 do
+  begin
+    FirstCnt := gAnimAuditBuckets[I].DistinctPoseRows;
+    if FirstCnt > 4 then FirstCnt := 4;
+    for K := 0 to FirstCnt - 1 do
+      TryInspectAnimAuditPoseRow(gAnimAuditBuckets[I].FirstPoseRows[K]);
+  end;
 end;
 
 function QueryWorkingSetMB: Integer;
@@ -479,6 +902,19 @@ begin
   end;
 end;
 
+function FmtHex32(Value: Cardinal): AnsiString;
+const
+  cHex: array[0..15] of AnsiChar = '0123456789ABCDEF';
+var
+  I: Integer;
+begin
+  SetLength(Result, 10);
+  Result[1] := '0';
+  Result[2] := 'x';
+  for I := 0 to 7 do
+    Result[3 + I] := cHex[(Value shr ((7 - I) * 4)) and $F];
+end;
+
 function ResolveLogsDir: AnsiString;
 var
   BaseDir: AnsiString;
@@ -674,9 +1110,10 @@ var
   Mods: TScriptPerfModInfoArray;
   Txt, Json: TStringList;
   LogsDir, TxtPath, JsonPath, TimestampStr, Line, SrcStr: AnsiString;
-  EIdx: Integer;
+  EIdx, K, FirstCnt: Integer;
   STotalMs, SAvgUs, SMaxMs, SPctSim, SPctFrame, SJitPct: Double;
   JitEnabled: Boolean;
+  RangeStr, RowsStr, KeyStr, PosStr, HexStr: AnsiString;
 begin
   EnsureQpcFreq;
   InvFreqMs := 1000.0 / gQpcFreq;
@@ -913,6 +1350,119 @@ begin
     end;
     Txt.Add('');
 
+    Txt.Add('--- ANIMATION AUDIT (1 SAMPLED MAIN-PASS FRAME) --------------------------------');
+    if gAnimAuditTotalUnits > 0 then
+    begin
+      Txt.Add(
+        'Audited Units: ' + IntToStr(gAnimAuditTotalUnits) +
+        ' (Stand[Move=0]: ' + IntToStr(gAnimAuditStandUnits) +
+        ' | Move[Move<>0]: ' + IntToStr(gAnimAuditMoveUnits) + ')' +
+        ' | FrameIdx: ' + IntToStr(gAnimAuditFrameIdx) +
+        ' | Pools: ' + IntToStr(gAnimAuditPoolCount) +
+        ' | Buckets: ' + IntToStr(gAnimAuditBucketCount) +
+        ' (overflow ' + IntToStr(gAnimAuditBucketOverflow) + ')'
+      );
+      Txt.Add(
+        'LOD Split    : LOD0=' + IntToStr(gAnimAuditLodCounts[0]) +
+        ' | LOD1=' + IntToStr(gAnimAuditLodCounts[1]) +
+        ' | LOD2=' + IntToStr(gAnimAuditLodCounts[2]) +
+        ' | LOD3=' + IntToStr(gAnimAuditLodCounts[3])
+      );
+      Txt.Add('Animation Range Histogram (AnimStart..AnimEnd, AnimMode):');
+      Txt.Add('  Range         Mode   Units   Stand    Move  CurFrm[min..max]  PoseRow[min..max]  DistRows  SampleRows');
+      Txt.Add('  ------------- ---- ------- ------- ------- ----------------- ------------------ --------- --------------------');
+      for I := 0 to gAnimAuditBucketCount - 1 do
+      begin
+        RangeStr := AnsiString(IntToStr(gAnimAuditBuckets[I].AnimStart)) + '..' +
+          AnsiString(IntToStr(gAnimAuditBuckets[I].AnimEnd));
+        RowsStr := '';
+        FirstCnt := gAnimAuditBuckets[I].DistinctPoseRows;
+        if FirstCnt > 4 then FirstCnt := 4;
+        for K := 0 to FirstCnt - 1 do
+        begin
+          if K > 0 then RowsStr := RowsStr + ', ';
+          RowsStr := RowsStr + AnsiString(IntToStr(gAnimAuditBuckets[I].FirstPoseRows[K]));
+        end;
+        Line :=
+          '  ' +
+          PadRight(RangeStr, 13) + ' ' +
+          PadLeft(AnsiString(IntToStr(gAnimAuditBuckets[I].AnimMode)), 4) + ' ' +
+          PadLeft(AnsiString(IntToStr(gAnimAuditBuckets[I].UnitCount)), 7) + ' ' +
+          PadLeft(AnsiString(IntToStr(gAnimAuditBuckets[I].StandCount)), 7) + ' ' +
+          PadLeft(AnsiString(IntToStr(gAnimAuditBuckets[I].MoveCount)), 7) + ' ' +
+          PadRight(
+            AnsiString(IntToStr(gAnimAuditBuckets[I].MinCurFrame)) + '..' +
+            AnsiString(IntToStr(gAnimAuditBuckets[I].MaxCurFrame)), 17) + ' ' +
+          PadRight(
+            AnsiString(IntToStr(gAnimAuditBuckets[I].MinPoseRow)) + '..' +
+            AnsiString(IntToStr(gAnimAuditBuckets[I].MaxPoseRow)), 18) + ' ' +
+          PadLeft(AnsiString(IntToStr(gAnimAuditBuckets[I].DistinctPoseRows)), 9) + ' ' +
+          RowsStr;
+        Txt.Add(string(Line));
+      end;
+      Txt.Add('');
+      Txt.Add('Concrete Unit Samples (' + IntToStr(gAnimAuditSampleCount) +
+        ': ' + IntToStr(gAnimAuditStandSamples) + ' Stand + ' +
+        IntToStr(gAnimAuditMoveSamples) + ' Move):');
+      Txt.Add('  UID       Move AnimRange     CurFrm Mode StatesTag  LOD Key(F/N/Q)      Row    Col0W Pos(X, Z)');
+      Txt.Add('  --------- ---- ------------- ------ ---- ---------- --- -------------- ---- -------- --------------------');
+      for I := 0 to gAnimAuditSampleCount - 1 do
+      begin
+        RangeStr := AnsiString(IntToStr(gAnimAuditSamples[I].AnimStart)) + '..' +
+          AnsiString(IntToStr(gAnimAuditSamples[I].AnimEnd));
+        KeyStr := AnsiString(IntToStr(gAnimAuditSamples[I].KeyFrame)) + '/' +
+          AnsiString(IntToStr(gAnimAuditSamples[I].KeyFollowing)) + '/' +
+          AnsiString(IntToStr(gAnimAuditSamples[I].KeyQuantStep));
+        HexStr := FmtHex32(Cardinal(gAnimAuditSamples[I].StatesTag));
+        PosStr := '(' + FmtFixed(gAnimAuditSamples[I].PosX, 1) + ', ' +
+          FmtFixed(gAnimAuditSamples[I].PosZ, 1) + ')';
+        Line :=
+          '  ' +
+          PadLeft(AnsiString(IntToStr(gAnimAuditSamples[I].UniqueID)), 9) + ' ' +
+          PadLeft(AnsiString(IntToStr(gAnimAuditSamples[I].MoveMode)), 4) + ' ' +
+          PadRight(RangeStr, 13) + ' ' +
+          PadLeft(AnsiString(IntToStr(gAnimAuditSamples[I].CurrentFrame)), 6) + ' ' +
+          PadLeft(AnsiString(IntToStr(gAnimAuditSamples[I].AnimMode)), 4) + ' ' +
+          PadRight(HexStr, 10) + ' ' +
+          PadLeft(AnsiString(IntToStr(gAnimAuditSamples[I].LodLevel)), 3) + ' ' +
+          PadRight(KeyStr, 14) + ' ' +
+          PadLeft(AnsiString(IntToStr(gAnimAuditSamples[I].PoseRow)), 4) + ' ' +
+          PadLeft(FmtFixed(gAnimAuditSamples[I].PackedCol0W, 2), 8) + ' ' +
+          PosStr;
+        Txt.Add(string(Line));
+      end;
+      Txt.Add('');
+      Txt.Add('Bone Pose Atlas Staging Rows (' + IntToStr(gAnimAuditPoseRowCount) + ' inspected):');
+      Txt.Add('  Row  Valid Atlas(F/N/Q)     Bones Bone0Hash  Bone0T(x, y, z)');
+      Txt.Add('  ---- ----- ---------------- ----- ---------- ------------------------------');
+      for I := 0 to gAnimAuditPoseRowCount - 1 do
+      begin
+        KeyStr := AnsiString(IntToStr(gAnimAuditPoseRows[I].AtlasFrame)) + '/' +
+          AnsiString(IntToStr(gAnimAuditPoseRows[I].AtlasFollowing)) + '/' +
+          AnsiString(IntToStr(gAnimAuditPoseRows[I].AtlasQuant));
+        HexStr := FmtHex32(gAnimAuditPoseRows[I].Bone0Hash);
+        PosStr := '(' + FmtFixed(gAnimAuditPoseRows[I].Bone0Tx, 3) + ', ' +
+          FmtFixed(gAnimAuditPoseRows[I].Bone0Ty, 3) + ', ' +
+          FmtFixed(gAnimAuditPoseRows[I].Bone0Tz, 3) + ')';
+        if gAnimAuditPoseRows[I].Valid then
+          RowsStr := 'Yes'
+        else
+          RowsStr := 'No';
+        Line :=
+          '  ' +
+          PadLeft(AnsiString(IntToStr(gAnimAuditPoseRows[I].PoseRow)), 4) + ' ' +
+          PadRight(RowsStr, 5) + ' ' +
+          PadRight(KeyStr, 16) + ' ' +
+          PadLeft(AnsiString(IntToStr(gAnimAuditPoseRows[I].BoneCount)), 5) + ' ' +
+          PadRight(HexStr, 10) + ' ' +
+          PosStr;
+        Txt.Add(string(Line));
+      end;
+    end
+    else
+      Txt.Add('  (No GPU-skinned instanced units recorded on sampled main-pass frame)');
+    Txt.Add('');
+
     Txt.Add('--- TOP ' + IntToStr(TopCount) + ' DWS SCRIPTS (SORTED BY TOTAL TIME, INCLUSIVE) -------------------');
     Txt.Add(
       'Distinct States: ' + IntToStr(gEntryCount) +
@@ -1064,6 +1614,94 @@ begin
     Json.Add('    "avg_skinned_units": ' + string(FmtFixed(AvgGpuSkinnedUnits, 2)) + ',');
     Json.Add('    "avg_unique_poses": ' + string(FmtFixed(AvgGpuUniquePoses, 2)) + ',');
     Json.Add('    "avg_fallback_calls": ' + string(FmtFixed(AvgGpuFallbackCalls, 2)));
+    Json.Add('  },');
+
+    Json.Add('  "animation_audit": {');
+    Json.Add('    "captured": ' + string(AnsiString(LowerCase(BoolToStr(gAnimAuditTotalUnits > 0, True)))) + ',');
+    Json.Add('    "sampled_frame": ' + IntToStr(gAnimAuditFrameIdx) + ',');
+    Json.Add('    "pools": ' + IntToStr(gAnimAuditPoolCount) + ',');
+    Json.Add('    "total_units": ' + IntToStr(gAnimAuditTotalUnits) + ',');
+    Json.Add('    "stand_units": ' + IntToStr(gAnimAuditStandUnits) + ',');
+    Json.Add('    "move_units": ' + IntToStr(gAnimAuditMoveUnits) + ',');
+    Json.Add('    "lod_counts": [' +
+      IntToStr(gAnimAuditLodCounts[0]) + ', ' +
+      IntToStr(gAnimAuditLodCounts[1]) + ', ' +
+      IntToStr(gAnimAuditLodCounts[2]) + ', ' +
+      IntToStr(gAnimAuditLodCounts[3]) + '],');
+    Json.Add('    "bucket_overflow": ' + IntToStr(gAnimAuditBucketOverflow) + ',');
+    Json.Add('    "buckets": [');
+    for I := 0 to gAnimAuditBucketCount - 1 do
+    begin
+      RowsStr := '';
+      FirstCnt := gAnimAuditBuckets[I].DistinctPoseRows;
+      if FirstCnt > 4 then FirstCnt := 4;
+      for K := 0 to FirstCnt - 1 do
+      begin
+        if K > 0 then RowsStr := RowsStr + ', ';
+        RowsStr := RowsStr + AnsiString(IntToStr(gAnimAuditBuckets[I].FirstPoseRows[K]));
+      end;
+      Line :=
+        '      {"anim_start": ' + AnsiString(IntToStr(gAnimAuditBuckets[I].AnimStart)) +
+        ', "anim_end": ' + AnsiString(IntToStr(gAnimAuditBuckets[I].AnimEnd)) +
+        ', "anim_mode": ' + AnsiString(IntToStr(gAnimAuditBuckets[I].AnimMode)) +
+        ', "units": ' + AnsiString(IntToStr(gAnimAuditBuckets[I].UnitCount)) +
+        ', "stand": ' + AnsiString(IntToStr(gAnimAuditBuckets[I].StandCount)) +
+        ', "move": ' + AnsiString(IntToStr(gAnimAuditBuckets[I].MoveCount)) +
+        ', "min_cur_frame": ' + AnsiString(IntToStr(gAnimAuditBuckets[I].MinCurFrame)) +
+        ', "max_cur_frame": ' + AnsiString(IntToStr(gAnimAuditBuckets[I].MaxCurFrame)) +
+        ', "min_pose_row": ' + AnsiString(IntToStr(gAnimAuditBuckets[I].MinPoseRow)) +
+        ', "max_pose_row": ' + AnsiString(IntToStr(gAnimAuditBuckets[I].MaxPoseRow)) +
+        ', "distinct_pose_rows": ' + AnsiString(IntToStr(gAnimAuditBuckets[I].DistinctPoseRows)) +
+        ', "sample_pose_rows": [' + RowsStr + ']}';
+      if I < gAnimAuditBucketCount - 1 then
+        Line := Line + ',';
+      Json.Add(string(Line));
+    end;
+    Json.Add('    ],');
+    Json.Add('    "unit_samples": [');
+    for I := 0 to gAnimAuditSampleCount - 1 do
+    begin
+      Line :=
+        '      {"unique_id": ' + AnsiString(IntToStr(gAnimAuditSamples[I].UniqueID)) +
+        ', "move_mode": ' + AnsiString(IntToStr(gAnimAuditSamples[I].MoveMode)) +
+        ', "anim_start": ' + AnsiString(IntToStr(gAnimAuditSamples[I].AnimStart)) +
+        ', "anim_end": ' + AnsiString(IntToStr(gAnimAuditSamples[I].AnimEnd)) +
+        ', "current_frame": ' + AnsiString(IntToStr(gAnimAuditSamples[I].CurrentFrame)) +
+        ', "anim_mode": ' + AnsiString(IntToStr(gAnimAuditSamples[I].AnimMode)) +
+        ', "states_tag": ' + AnsiString(IntToStr(gAnimAuditSamples[I].StatesTag)) +
+        ', "lod_level": ' + AnsiString(IntToStr(gAnimAuditSamples[I].LodLevel)) +
+        ', "key_frame": ' + AnsiString(IntToStr(gAnimAuditSamples[I].KeyFrame)) +
+        ', "key_following": ' + AnsiString(IntToStr(gAnimAuditSamples[I].KeyFollowing)) +
+        ', "key_quant_step": ' + AnsiString(IntToStr(gAnimAuditSamples[I].KeyQuantStep)) +
+        ', "pose_row": ' + AnsiString(IntToStr(gAnimAuditSamples[I].PoseRow)) +
+        ', "packed_col0_w": ' + FmtFixed(gAnimAuditSamples[I].PackedCol0W, 3) +
+        ', "pos_x": ' + FmtFixed(gAnimAuditSamples[I].PosX, 2) +
+        ', "pos_z": ' + FmtFixed(gAnimAuditSamples[I].PosZ, 2) + '}';
+      if I < gAnimAuditSampleCount - 1 then
+        Line := Line + ',';
+      Json.Add(string(Line));
+    end;
+    Json.Add('    ],');
+    Json.Add('    "pose_rows": [');
+    for I := 0 to gAnimAuditPoseRowCount - 1 do
+    begin
+      HexStr := FmtHex32(gAnimAuditPoseRows[I].Bone0Hash);
+      Line :=
+        '      {"pose_row": ' + AnsiString(IntToStr(gAnimAuditPoseRows[I].PoseRow)) +
+        ', "valid": ' + AnsiString(LowerCase(BoolToStr(gAnimAuditPoseRows[I].Valid, True))) +
+        ', "atlas_frame": ' + AnsiString(IntToStr(gAnimAuditPoseRows[I].AtlasFrame)) +
+        ', "atlas_following": ' + AnsiString(IntToStr(gAnimAuditPoseRows[I].AtlasFollowing)) +
+        ', "atlas_quant": ' + AnsiString(IntToStr(gAnimAuditPoseRows[I].AtlasQuant)) +
+        ', "bone_count": ' + AnsiString(IntToStr(gAnimAuditPoseRows[I].BoneCount)) +
+        ', "bone0_hash": "' + HexStr + '"' +
+        ', "bone0_tx": ' + FmtFixed(gAnimAuditPoseRows[I].Bone0Tx, 4) +
+        ', "bone0_ty": ' + FmtFixed(gAnimAuditPoseRows[I].Bone0Ty, 4) +
+        ', "bone0_tz": ' + FmtFixed(gAnimAuditPoseRows[I].Bone0Tz, 4) + '}';
+      if I < gAnimAuditPoseRowCount - 1 then
+        Line := Line + ',';
+      Json.Add(string(Line));
+    end;
+    Json.Add('    ]');
     Json.Add('  },');
 
     Json.Add('  "scripts_summary": {');
@@ -1263,6 +1901,10 @@ begin
   gSumGpuUniquePoses := 0;
   gSumGpuFallbackCalls := 0;
 
+  gAnimAuditCaptured := False;
+  gAnimAuditFrameIdx := -1;
+  ResetAnimAuditTables;
+
   gSumWorkingSetMB := 0;
   gWorkingSetSamples := 0;
   gPeakWorkingSetMB := 0;
@@ -1394,6 +2036,14 @@ begin
     Dt := 0.05
   else if Dt > 5000.0 then
     Dt := 5000.0;
+
+  if (gAnimAuditFrameIdx >= 0) and (not gAnimAuditCaptured) then
+  begin
+    if gAnimAuditTotalUnits > 0 then
+      gAnimAuditCaptured := True
+    else
+      gAnimAuditFrameIdx := -1;
+  end;
 
   Inc(gFrameCount);
   gSumFrameMs := gSumFrameMs + Dt;
@@ -1574,6 +2224,30 @@ end;
 function ScriptPerfNowTicks: Int64;
 begin
   Result := 0;
+end;
+
+function ScriptPerfWantsAnimAudit: Boolean;
+begin
+  Result := False;
+end;
+
+procedure ScriptPerfBeginAnimAuditFrame;
+begin
+end;
+
+procedure ScriptPerfRecordSkinnedAnimSample(
+  UniqueID, AnimStart, AnimEnd, CurrentFrame, AnimMode, StatesTag, MoveMode,
+  LodLevel, KeyFrame, KeyFollowing, KeyQuantStep, PoseRow: Integer;
+  PackedCol0W, PosX, PosZ: Single);
+begin
+  if (UniqueID = 0) and (AnimStart = 0) and (AnimEnd = 0) and (CurrentFrame = 0) and
+     (AnimMode = 0) and (StatesTag = 0) and (MoveMode = 0) and (LodLevel = 0) and
+     (KeyFrame = 0) and (KeyFollowing = 0) and (KeyQuantStep = 0) and (PoseRow = 0) and
+     (PackedCol0W = 0.0) and (PosX = 0.0) and (PosZ = 0.0) then ;
+end;
+
+procedure ScriptPerfEndAnimAuditFrame;
+begin
 end;
 
 procedure ScriptPerfStartCapture(DurationSec: Double = 1.5);

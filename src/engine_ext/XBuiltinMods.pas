@@ -36,7 +36,13 @@ type
     bmFastUnitResponse,
     bmExtendedZoom,
     bmResidentAssets,
-    bmFastShadows
+    bmFastShadows,
+    bmGpuSkinnedInstancing,
+    bmAutoSkinnedLod,
+    bmMtInstancePrep,
+    bmRenderSimDecoupling,
+    bmIdleMovementFastPath,
+    bmPerfScripts
   );
 
   TBuiltinModInfo = record
@@ -97,6 +103,36 @@ begin
   gBuiltinMods[bmFastShadows].MpSafe := True;
   gBuiltinMods[bmFastShadows].Enabled := False;
 
+  gBuiltinMods[bmGpuSkinnedInstancing].Id := bmGpuSkinnedInstancing;
+  gBuiltinMods[bmGpuSkinnedInstancing].Key := 'gpu_skinned_instancing';
+  gBuiltinMods[bmGpuSkinnedInstancing].MpSafe := True;
+  gBuiltinMods[bmGpuSkinnedInstancing].Enabled := True;
+
+  gBuiltinMods[bmAutoSkinnedLod].Id := bmAutoSkinnedLod;
+  gBuiltinMods[bmAutoSkinnedLod].Key := 'auto_skinned_lod';
+  gBuiltinMods[bmAutoSkinnedLod].MpSafe := True;
+  gBuiltinMods[bmAutoSkinnedLod].Enabled := True;
+
+  gBuiltinMods[bmMtInstancePrep].Id := bmMtInstancePrep;
+  gBuiltinMods[bmMtInstancePrep].Key := 'mt_instance_prep';
+  gBuiltinMods[bmMtInstancePrep].MpSafe := True;
+  gBuiltinMods[bmMtInstancePrep].Enabled := True;
+
+  gBuiltinMods[bmRenderSimDecoupling].Id := bmRenderSimDecoupling;
+  gBuiltinMods[bmRenderSimDecoupling].Key := 'render_sim_decoupling';
+  gBuiltinMods[bmRenderSimDecoupling].MpSafe := True;
+  gBuiltinMods[bmRenderSimDecoupling].Enabled := True;
+
+  gBuiltinMods[bmIdleMovementFastPath].Id := bmIdleMovementFastPath;
+  gBuiltinMods[bmIdleMovementFastPath].Key := 'idle_movement_fastpath';
+  gBuiltinMods[bmIdleMovementFastPath].MpSafe := True;
+  gBuiltinMods[bmIdleMovementFastPath].Enabled := True;
+
+  gBuiltinMods[bmPerfScripts].Id := bmPerfScripts;
+  gBuiltinMods[bmPerfScripts].Key := 'perf_scripts';
+  gBuiltinMods[bmPerfScripts].MpSafe := False;
+  gBuiltinMods[bmPerfScripts].Enabled := True;
+
   gBuiltinModsInitialized := True;
 end;
 
@@ -107,8 +143,14 @@ begin
     bmFpsHud:           Result := S.ModFpsHud;
     bmFastUnitResponse: Result := S.FastUnitResponse;
     bmExtendedZoom:     Result := S.ModExtendedZoom;
-    bmResidentAssets:   Result := S.KeepAssetsResidentWin64;
-    bmFastShadows:      Result := S.ShadowUpdateInterval >= 2;
+    bmResidentAssets:       Result := S.KeepAssetsResidentWin64;
+    bmFastShadows:          Result := S.ShadowUpdateInterval >= 2;
+    bmGpuSkinnedInstancing: Result := S.GpuSkinnedInstancing;
+    bmAutoSkinnedLod:       Result := S.AutoSkinnedLod;
+    bmMtInstancePrep:       Result := S.MtInstancePrep;
+    bmRenderSimDecoupling:  Result := S.RenderSimDecoupling;
+    bmIdleMovementFastPath: Result := S.IdleMovementFastPath;
+    bmPerfScripts:          Result := S.ModPerfScripts;
   else
     Result := False;
   end;
@@ -132,6 +174,18 @@ begin
         S.ShadowUpdateInterval := 2
       else
         S.ShadowUpdateInterval := 1;
+    bmGpuSkinnedInstancing:
+      S.GpuSkinnedInstancing := Enabled;
+    bmAutoSkinnedLod:
+      S.AutoSkinnedLod := Enabled;
+    bmMtInstancePrep:
+      S.MtInstancePrep := Enabled;
+    bmRenderSimDecoupling:
+      S.RenderSimDecoupling := Enabled;
+    bmIdleMovementFastPath:
+      S.IdleMovementFastPath := Enabled;
+    bmPerfScripts:
+      S.ModPerfScripts := Enabled;
   end;
 end;
 

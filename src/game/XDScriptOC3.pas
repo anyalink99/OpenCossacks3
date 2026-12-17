@@ -65,13 +65,22 @@ function DScriptOC3_ModGetConflict(const idx: Integer): AnsiString; stdcall;
 function DScriptOC3_GetFps: Single; stdcall;
 function DScriptOC3_GetStageTimings: AnsiString; stdcall;
 
+{ Performance & Simulation Runtime Helpers }
+function DScriptOC3_GetSimUnitLoad: Integer; stdcall;
+function DScriptOC3_IsSimDecoupleBlocked: Boolean; stdcall;
+function DScriptOC3_GetWallTimeMs: Integer; stdcall;
+function DScriptOC3_GetPickedCount: Integer; stdcall;
+function DScriptOC3_GetPickedHash: Integer; stdcall;
+procedure DScriptOC3_SetObjectStateTickScale(const hnd, scale: Integer); stdcall;
+
 implementation
 
 uses
   SysUtils
   {$IFDEF OC3_SCRIPT_NATIVE}
   , Windows, XPortSettings, XBuiltinMods, XLiveModSwitcher,
-    XReplayLiveOverlay, XScriptJIT64, XProject, OSWContext
+    XReplayLiveOverlay, XScriptJIT64, XProject, OSWContext,
+    XGameObject, XStateMachine, XScriptHandleTable
   {$ENDIF}
   ;
 
@@ -90,7 +99,7 @@ const
   { 11-Language Localization Tables (en, ru, uk, de, fr, pl, es, it, cs, po, tu)
     Stored as raw UTF-8 bytes and converted at runtime to the exact Windows ANSI
     code page expected by Cossacks 3 bitmap fonts (CP1251/1250/1254/1252). }
-  cOC3LocTable: array[0..44] of TOC3LocEntry = (
+  cOC3LocTable: array[0..50] of TOC3LocEntry = (
     (Key: 'tab.engine'; Text: (
       'Engine',    { en }
       'Движок',    { ru }
@@ -665,10 +674,88 @@ const
       'Zjištěn konflikt módů! Vypněte jeden z označených',           { cs }
       'Conflito de mods! Desative um dos mods marcados',             { po }
       'Mod çakışması! İşaretli modlardan birini kapatın'             { tu }
+    )),
+    (Key: 'mod.gpu_skinned_instancing'; Text: (
+      'GPU Skinned Instancing',     { en }
+      'GPU инстансинг юнитов',      { ru }
+      'GPU інстансинг юнітів',      { uk }
+      'GPU-Skinned-Instancing',     { de }
+      'Instancing GPU animé',       { fr }
+      'GPU instancing jednostek',   { pl }
+      'Instanciado GPU animado',    { es }
+      'Instancing GPU animato',     { it }
+      'GPU instancing jednotek',    { cs }
+      'Instancing GPU animado',     { po }
+      'GPU Birim Örnekleme'         { tu }
+    )),
+    (Key: 'mod.auto_skinned_lod'; Text: (
+      'Auto Skinned Mesh LOD',      { en }
+      'Авто-LOD моделей юнитов',    { ru }
+      'Авто-LOD моделей юнітів',    { uk }
+      'Auto-LOD für Einheiten',     { de }
+      'LOD auto des unités',        { fr }
+      'Auto-LOD modeli jednostek',  { pl }
+      'Auto-LOD de unidades',       { es }
+      'Auto-LOD modelli unità',     { it }
+      'Auto-LOD modelů jednotek',   { cs }
+      'Auto-LOD de unidades',       { po }
+      'Oto. Birim Model LOD'        { tu }
+    )),
+    (Key: 'mod.mt_instance_prep'; Text: (
+      'Multithreaded Render Prep',  { en }
+      'Многопоточная подг. кадра',  { ru }
+      'Багатопотокова підг. кадру', { uk }
+      'Multithread-Render-Prep',    { de }
+      'Prép. rendu multithread',    { fr }
+      'Wielowątkowe przyg. klatki', { pl }
+      'Prep. render multihilo',     { es }
+      'Prep. render multithread',   { it }
+      'Vícevláknová přípr. snímku', { cs }
+      'Prep. render multithread',   { po }
+      'Çok İş Parçacıklı Render'    { tu }
+    )),
+    (Key: 'mod.render_sim_decoupling'; Text: (
+      'Render/Sim Decoupling',      { en }
+      'Разделение рендера и сим.',  { ru }
+      'Розділення рендеру й сим.',  { uk }
+      'Render/Sim-Entkopplung',     { de }
+      'Découplage rendu / sim',     { fr }
+      'Rozdzielenie render/sym.',   { pl }
+      'Desacople render / sim',     { es }
+      'Disaccopp. render / sim',    { it }
+      'Oddělení renderu a sim.',    { cs }
+      'Desacopl. render / sim',     { po }
+      'Render/Sim Ayrımı'           { tu }
+    )),
+    (Key: 'mod.idle_movement_fastpath'; Text: (
+      'Idle Movement Fast-Path',    { en }
+      'Быстрый путь простоя',       { ru }
+      'Швидкий шлях простою',       { uk }
+      'Leerlauf-Bewegung Fast-Path',{ de }
+      'Voie rapide unités au repos',{ fr }
+      'Szybka ścieżka bezruchu',    { pl }
+      'Ruta rápida de reposo',      { es }
+      'Percorso rapido inattività', { it }
+      'Rychlá cesta nečinnosti',    { cs }
+      'Via rápida de inatividade',  { po }
+      'Boşta Hızlı Hareket Yolu'    { tu }
+    )),
+    (Key: 'mod.perf_scripts'; Text: (
+      'Script Performance Hooks',   { en }
+      'Оптимизация скриптов',       { ru }
+      'Оптимізація скриптів',       { uk }
+      'Skript-Leistungs-Hooks',     { de }
+      'Optimisation des scripts',   { fr }
+      'Optymalizacja skryptów',     { pl }
+      'Optimización de scripts',    { es }
+      'Ottimizzazione script',      { it }
+      'Optimalizace skriptů',       { cs }
+      'Otimização de scripts',      { po }
+      'Betik Performans İyileştirme'{ tu }
     ))
   );
 
-  cBuiltinModNames: array[TBuiltinModId, TPortUILang] of AnsiString = (
+  cBuiltinModNames: array[bmReplayScrubber..bmFastShadows, TPortUILang] of AnsiString = (
     { bmReplayScrubber }
     (
       'Replay Scrubber & Bar',    { en }
@@ -754,6 +841,9 @@ const
       'Hızlı Gölgeler'            { tu }
     )
   );
+
+var
+  gOC3WallTimeQpcFreq: Int64 = 0;
 
 function GetLangAnsiCodePage(Lang: TPortUILang): Cardinal;
 begin
@@ -941,7 +1031,21 @@ begin
   else if K = 'vsync' then
     Result := S^.VSyncMode <> cVSyncOff
   else if K = 'fpsmode' then
-    Result := S^.FpsOverlayMode > cFpsOverlayOff;
+    Result := S^.FpsOverlayMode > cFpsOverlayOff
+  else if (K = 'gpu_skinned_instancing') or (K = 'gpuskinnedinstancing') then
+    Result := S^.GpuSkinnedInstancing
+  else if (K = 'auto_skinned_lod') or (K = 'autoskinnedlod') then
+    Result := S^.AutoSkinnedLod
+  else if (K = 'mt_instance_prep') or (K = 'mtinstanceprep') then
+    Result := S^.MtInstancePrep
+  else if (K = 'render_sim_decoupling') or (K = 'rendersimdecoupling') then
+    Result := S^.RenderSimDecoupling
+  else if (K = 'idle_movement_fastpath') or (K = 'idlemovementfastpath') then
+    Result := S^.IdleMovementFastPath
+  else if (K = 'perf_scripts') or (K = 'perfscripts') or (K = 'modperfscripts') then
+    Result := S^.ModPerfScripts
+  else
+    Result := PortSettingGetBoolByKey(K, False);
 end;
 
 procedure DScriptOC3_SetPortBool(const key: AnsiString; const val: Boolean); stdcall;
@@ -985,6 +1089,18 @@ begin
   end
   else if K = 'fpsmode' then
     SetShowFpsOverlay(S^, val)
+  else if (K = 'gpu_skinned_instancing') or (K = 'gpuskinnedinstancing') then
+    S^.GpuSkinnedInstancing := val
+  else if (K = 'auto_skinned_lod') or (K = 'autoskinnedlod') then
+    S^.AutoSkinnedLod := val
+  else if (K = 'mt_instance_prep') or (K = 'mtinstanceprep') then
+    S^.MtInstancePrep := val
+  else if (K = 'render_sim_decoupling') or (K = 'rendersimdecoupling') then
+    S^.RenderSimDecoupling := val
+  else if (K = 'idle_movement_fastpath') or (K = 'idlemovementfastpath') then
+    S^.IdleMovementFastPath := val
+  else if (K = 'perf_scripts') or (K = 'perfscripts') or (K = 'modperfscripts') then
+    S^.ModPerfScripts := val
   else
     Changed := False;
 
@@ -1030,7 +1146,19 @@ begin
   else if K = 'replaybar' then
     Result := Ord(S^.ShowReplayHud)
   else if K = 'autosnapshots' then
-    Result := Ord(S^.ReplayAutoSnapshots);
+    Result := Ord(S^.ReplayAutoSnapshots)
+  else if (K = 'gpu_skinned_instancing') or (K = 'gpuskinnedinstancing') then
+    Result := Ord(S^.GpuSkinnedInstancing)
+  else if (K = 'auto_skinned_lod') or (K = 'autoskinnedlod') then
+    Result := Ord(S^.AutoSkinnedLod)
+  else if (K = 'mt_instance_prep') or (K = 'mtinstanceprep') then
+    Result := Ord(S^.MtInstancePrep)
+  else if (K = 'render_sim_decoupling') or (K = 'rendersimdecoupling') then
+    Result := Ord(S^.RenderSimDecoupling)
+  else if (K = 'idle_movement_fastpath') or (K = 'idlemovementfastpath') then
+    Result := Ord(S^.IdleMovementFastPath)
+  else if (K = 'perf_scripts') or (K = 'perfscripts') or (K = 'modperfscripts') then
+    Result := Ord(S^.ModPerfScripts);
 end;
 
 procedure DScriptOC3_SetPortInt(const key: AnsiString; const val: Integer); stdcall;
@@ -1095,6 +1223,18 @@ begin
     S^.ShowReplayHud := val <> 0
   else if K = 'autosnapshots' then
     S^.ReplayAutoSnapshots := val <> 0
+  else if (K = 'gpu_skinned_instancing') or (K = 'gpuskinnedinstancing') then
+    S^.GpuSkinnedInstancing := val <> 0
+  else if (K = 'auto_skinned_lod') or (K = 'autoskinnedlod') then
+    S^.AutoSkinnedLod := val <> 0
+  else if (K = 'mt_instance_prep') or (K = 'mtinstanceprep') then
+    S^.MtInstancePrep := val <> 0
+  else if (K = 'render_sim_decoupling') or (K = 'rendersimdecoupling') then
+    S^.RenderSimDecoupling := val <> 0
+  else if (K = 'idle_movement_fastpath') or (K = 'idlemovementfastpath') then
+    S^.IdleMovementFastPath := val <> 0
+  else if (K = 'perf_scripts') or (K = 'perfscripts') or (K = 'modperfscripts') then
+    S^.ModPerfScripts := val <> 0
   else
     Changed := False;
 
@@ -1166,14 +1306,31 @@ end;
 function DScriptOC3_BuiltinModGetName(const idx: Integer): AnsiString; stdcall;
 var
   Lang: TPortUILang;
+  ModId: TBuiltinModId;
 begin
   if (idx < 0) or (idx >= BuiltinModCount) then
   begin
     Result := '';
     Exit;
   end;
-  Lang := GetCurrentPortLang;
-  Result := Utf8ToNativeGuiAnsi(cBuiltinModNames[TBuiltinModId(idx), Lang], Lang);
+  ModId := TBuiltinModId(idx);
+  case ModId of
+    bmGpuSkinnedInstancing:
+      Result := DScriptOC3_GetLocText('mod.gpu_skinned_instancing');
+    bmAutoSkinnedLod:
+      Result := DScriptOC3_GetLocText('mod.auto_skinned_lod');
+    bmMtInstancePrep:
+      Result := DScriptOC3_GetLocText('mod.mt_instance_prep');
+    bmRenderSimDecoupling:
+      Result := DScriptOC3_GetLocText('mod.render_sim_decoupling');
+    bmIdleMovementFastPath:
+      Result := DScriptOC3_GetLocText('mod.idle_movement_fastpath');
+    bmPerfScripts:
+      Result := DScriptOC3_GetLocText('mod.perf_scripts');
+  else
+    Lang := GetCurrentPortLang;
+    Result := Utf8ToNativeGuiAnsi(cBuiltinModNames[ModId, Lang], Lang);
+  end;
 end;
 
 function DScriptOC3_BuiltinModIsMpSafe(const idx: Integer): Boolean; stdcall;
@@ -1349,6 +1506,71 @@ begin
     'GUI ' + FormatFloat1Invariant(gFrameStageTimings.GuiMs);
 end;
 
+{------------------------------------------------------------------------------
+  6. Performance & Simulation Runtime Helpers
+------------------------------------------------------------------------------}
+
+function DScriptOC3_GetSimUnitLoad: Integer; stdcall;
+begin
+  Result := gActiveSimUnitLoad;
+end;
+
+function DScriptOC3_IsSimDecoupleBlocked: Boolean; stdcall;
+begin
+  Result := gSimDecoupleBlocked;
+end;
+
+function DScriptOC3_GetWallTimeMs: Integer; stdcall;
+var
+  Ticks, Freq: Int64;
+begin
+  Freq := gOC3WallTimeQpcFreq;
+  if Freq <= 0 then
+  begin
+    if QueryPerformanceFrequency(Freq) and (Freq > 0) then
+      gOC3WallTimeQpcFreq := Freq
+    else
+      Freq := 0;
+  end;
+  if (Freq > 0) and QueryPerformanceCounter(Ticks) then
+    Result := Integer(((Ticks div Freq) * 1000 + ((Ticks mod Freq) * 1000) div Freq) and $7FFFFFFF)
+  else
+    Result := Integer(GetTickCount and $7FFFFFFF);
+end;
+
+function DScriptOC3_GetPickedCount: Integer; stdcall;
+var
+  Cnt: Integer;
+  H: PtrUInt;
+begin
+  XStateMachine.GetPickedObjectsSnapshot(Cnt, H);
+  Result := Cnt;
+end;
+
+function DScriptOC3_GetPickedHash: Integer; stdcall;
+var
+  Cnt: Integer;
+  H: PtrUInt;
+begin
+  XStateMachine.GetPickedObjectsSnapshot(Cnt, H);
+  Result := Integer(H and $7FFFFFFF);
+end;
+
+procedure DScriptOC3_SetObjectStateTickScale(const hnd, scale: Integer); stdcall;
+var
+  Obj: TXGameObject;
+begin
+  if hnd <= 0 then
+    Exit;
+  {$IFDEF CPUX86_64}
+  Obj := TXGameObject(ScriptHandleToObj(hnd, TXGameObject));
+  {$ELSE}
+  Obj := nil;
+  {$ENDIF}
+  if Obj <> nil then
+    Obj.SetStateTickScale(scale);
+end;
+
 {$ELSE}
 
 {==============================================================================
@@ -1481,6 +1703,35 @@ begin
   Result := '';
 end;
 
+function DScriptOC3_GetSimUnitLoad: Integer; stdcall;
+begin
+  Result := 0;
+end;
+
+function DScriptOC3_IsSimDecoupleBlocked: Boolean; stdcall;
+begin
+  Result := False;
+end;
+
+function DScriptOC3_GetWallTimeMs: Integer; stdcall;
+begin
+  Result := 0;
+end;
+
+function DScriptOC3_GetPickedCount: Integer; stdcall;
+begin
+  Result := 0;
+end;
+
+function DScriptOC3_GetPickedHash: Integer; stdcall;
+begin
+  Result := 0;
+end;
+
+procedure DScriptOC3_SetObjectStateTickScale(const hnd, scale: Integer); stdcall;
+begin
+end;
+
 {$ENDIF}
 
 {------------------------------------------------------------------------------
@@ -1528,6 +1779,14 @@ begin
   { 5. Telemetry (XPortSettings.gFrameStageTimings) }
   ScriptUnit.CreateFunction(' function OC3_GetFps: Float', @DScriptOC3_GetFps);
   ScriptUnit.CreateFunction(' function OC3_GetStageTimings: String', @DScriptOC3_GetStageTimings);
+
+  { 6. Performance & Simulation Runtime Helpers }
+  ScriptUnit.CreateFunction(' function OC3_GetSimUnitLoad: Integer', @DScriptOC3_GetSimUnitLoad);
+  ScriptUnit.CreateFunction(' function OC3_IsSimDecoupleBlocked: Boolean', @DScriptOC3_IsSimDecoupleBlocked);
+  ScriptUnit.CreateFunction(' function OC3_GetWallTimeMs: Integer', @DScriptOC3_GetWallTimeMs);
+  ScriptUnit.CreateFunction(' function OC3_GetPickedCount: Integer', @DScriptOC3_GetPickedCount);
+  ScriptUnit.CreateFunction(' function OC3_GetPickedHash: Integer', @DScriptOC3_GetPickedHash);
+  ScriptUnit.CreateFunction('procedure OC3_SetObjectStateTickScale(const hnd, scale: Integer)', @DScriptOC3_SetObjectStateTickScale);
 
   Result := True;
 end;

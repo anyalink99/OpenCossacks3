@@ -311,7 +311,7 @@ procedure ComputeSkinnedInstLodAndPoseKey(Skinned: TSkinnedMeshObject;
 implementation
 
 uses XMisc, OSWXOpenGL, OSWOpenGL, XTypes, debug, OSWApplicationFileIO, OSWContext, OSWFileOSM
-  {$IFDEF FPC}{$IFNDEF LINUX}, XGPUInstancer{$ENDIF}{$ENDIF}
+  {$IFDEF FPC}{$IFNDEF LINUX}, XGPUInstancer, XPortSettings{$ENDIF}{$ENDIF}
   {$IFDEF EDITOR}, XConst{$ENDIF};
 
 var
@@ -5109,7 +5109,7 @@ begin
   if (Skinned = nil) or (CurItem = nil) then Exit;
 
   { Compute 1080p-normalized projected pixel diagonal (squared, zero Sqrt) }
-  if IsPrinting then
+  if IsPrinting or (not gPortSettings.AutoSkinnedLod) then
     LodLevel := 0
   else
   begin

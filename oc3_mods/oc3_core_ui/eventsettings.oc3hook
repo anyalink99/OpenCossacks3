@@ -69,7 +69,8 @@ mode = before_line
          end;
          exit;
       end;
-      if (tag>=9200) and (tag<9300) then
+      var oc3BModCnt : Integer = OC3_BuiltinModCount;
+      if (tag>=9200) and (tag<9300) and (tag < 9200 + oc3BModCnt) then
       begin
          var oc3BIdx : Integer = tag - 9200;
          var oc3BChk : Boolean = (not GetGUIElementChecked(elmHnd));

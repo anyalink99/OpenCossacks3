@@ -70,9 +70,10 @@ type
     FTagPathDataThread: Integer; // @offset $1A4
     FSaveFlag: Boolean; // @offset $1A8
     FGroundHeight: TOnRayCast; // @offset $1B0
-    {$IFDEF FPC}{$IFNDEF LINUX}
-    FIdleStaggerSkip: Byte;
-    {$ENDIF}{$ENDIF}
+    {$IFDEF FPC}
+    FStateTickScale: Byte;
+    FStateTickSkip: Byte;
+    {$ENDIF}
     constructor Create(AOwner: TComponent); override; // @addr $7C3458 @slot $2C
     destructor Destroy; override; // @addr $7C3498
     procedure RenderDeferred(var RCI: TRenderContextInfo); override; // @addr $7C3DC0 @slot $94
@@ -386,6 +387,9 @@ type
     procedure ApplyDynamicUniforms(var RCI: TRenderContextInfo); // @unbound
     procedure SetMaterialVariationIndex(Index: Integer); // @unbound
     function GetAbsoluteBoundingSphereRadius: Single; // @unbound
+    {$IFDEF FPC}
+    procedure SetStateTickScale(Scale: Integer);
+    {$ENDIF}
   end;
 
 implementation
@@ -402,19 +406,11 @@ begin
 end;
 
 {$IFDEF FAST_UNIT_RESPONSE_WIN64}
-const
-  { Unit state tag masks matching data/scripts/dmscript.global }
-  cUnitIdleRequiredTags  = (1 shl 3) or (1 shl 6) or (1 shl 10);
-  cUnitActiveExcludeTags = (1 shl 1) or (1 shl 2) or (1 shl 4) or (1 shl 5) or
-                           (1 shl 7) or (1 shl 8) or (1 shl 9) or (1 shl 11);
-  cIdleStaggerUnseeded   = 255;
-
 var
   gLastSimTickTime: Double = -1.0;
   gSimTickUnitCount: Integer = 0;
   gSimWindowPeakUnits: Integer = 0;
   gSimWindowStartTime: Double = -1.0;
-  gActiveSimUnitLoad: Integer = 0;
 
 procedure WakeGameObjectStateMachineOnOrder(Obj: TXGameObject); inline;
 var
@@ -423,9 +419,9 @@ begin
   if (Obj = nil) or (not Obj.FActive) or (Obj.FObjectData = nil) or
      (Obj.FObjectData.FStateMachine = nil) or (not Obj.FObjectData.FStateMachine.FActive) then
     Exit;
-  { Always wake staggered idle units (both player and AI) on a new order in SP/Editor }
-  if not gSimDecoupleBlocked then
-    Obj.FIdleStaggerSkip := 0;
+  { Reset any script-requested tick scaling so new orders wake the object immediately }
+  Obj.FStateTickScale := 1;
+  Obj.FStateTickSkip := 255;
   if (Obj.FOwnerPlayer = nil) or (TXPlayer(Obj.FOwnerPlayer).FControlModeInt <> cmPlayer) then
     Exit;
   if (gProject = nil) or (gProject.FRecordManager = nil) or
@@ -654,8 +650,9 @@ begin
   FOnStateEndFrameReachedIndex := -1;
   FOnStateStartFrameReachedIndex := -1;
   FStateInterval := 0;
-  {$IFDEF FAST_UNIT_RESPONSE_WIN64}
-  FIdleStaggerSkip := cIdleStaggerUnseeded;
+  {$IFDEF FPC}
+  FStateTickScale := 1;
+  FStateTickSkip := 255;
   {$ENDIF}
   FLastStateTime := 0;
   FPicked := False;
@@ -1339,6 +1336,34 @@ begin
 end;
 { @end $7C4BD4 }
 
+{$IFDEF FPC}
+procedure TXGameObject.SetStateTickScale(Scale: Integer);
+begin
+  {$IFDEF FAST_UNIT_RESPONSE_WIN64}
+  if gSimDecoupleBlocked or (Scale <= 1) then
+  begin
+    FStateTickScale := 1;
+    FStateTickSkip := 255;
+    Exit;
+  end;
+  {$ELSE}
+  if Scale <= 1 then
+  begin
+    FStateTickScale := 1;
+    FStateTickSkip := 255;
+    Exit;
+  end;
+  {$ENDIF}
+  if Scale > 8 then
+    Scale := 8;
+  if FStateTickScale <> Byte(Scale) then
+  begin
+    FStateTickScale := Byte(Scale);
+    FStateTickSkip := 255;
+  end;
+end;
+{$ENDIF}
+
 { @routine $7C4CC8 TXGameObject_DoPlayerProgress }
 procedure TXGameObject.DoPlayerProgress(const Times: TProgressTimes);
 var
@@ -1347,16 +1372,13 @@ var
   SMProp: TXStateMachineProperty;
   Machine: TXStateMachine;
   Interval: Integer;
-  {$IFDEF FAST_UNIT_RESPONSE_WIN64}
-  StaggerMult: Integer;
-  {$ENDIF}
   {$ENDIF}
 begin
   if FActive and (Times.NewTime > FLastStateTime) then
   begin
     {$IFDEF FPC}
     {$IFDEF FAST_UNIT_RESPONSE_WIN64}
-    { Track rolling 0.5 s peak unit count per sim tick for adaptive idle staggering }
+    { Track rolling 0.5 s peak active object count per sim tick }
     if Times.NewTime <> gLastSimTickTime then
     begin
       if gSimTickUnitCount > gSimWindowPeakUnits then
@@ -1364,12 +1386,12 @@ begin
       if (Times.NewTime < gSimWindowStartTime) or
          ((Times.NewTime - gSimWindowStartTime) >= 0.5) then
       begin
-        gActiveSimUnitLoad := gSimWindowPeakUnits;
+        XPortSettings.gActiveSimUnitLoad := gSimWindowPeakUnits;
         gSimWindowPeakUnits := 0;
         gSimWindowStartTime := Times.NewTime;
       end
-      else if gSimWindowPeakUnits > gActiveSimUnitLoad then
-        gActiveSimUnitLoad := gSimWindowPeakUnits;
+      else if gSimWindowPeakUnits > XPortSettings.gActiveSimUnitLoad then
+        XPortSettings.gActiveSimUnitLoad := gSimWindowPeakUnits;
       gSimTickUnitCount := 1;
       gLastSimTickTime := Times.NewTime;
     end
@@ -1390,47 +1412,55 @@ begin
           Fraction := Frac(FStateInterval);
         Machine := SMProp.FStateMachine;
         {$IFDEF FAST_UNIT_RESPONSE_WIN64}
-        { Single Player / Editor only: stagger genuinely idle units in Nothing state when >= 1000 units are active }
-        if (not gSimDecoupleBlocked) and (gActiveSimUnitLoad >= 1000) and
-           (Machine.FCurrentState <> nil) and
-           TXDWSState(Machine.FCurrentState).FIsNothingState and
-           (FStateTargetObject = nil) and
-           (not (ocCollision in FChanges)) and
-           ((FStatesTagDirect and cUnitIdleRequiredTags) = cUnitIdleRequiredTags) and
-           ((FStatesTagDirect and cUnitActiveExcludeTags) = 0) and
-           ((FMoveData = DefaultTrackPoint) or
-             ((FMoveData.FMode = mmNone) and
-              (FMoveData.FFacingMode = trmNone) and
-              (not FMoveData.FUseTurnPosition))) then
+        if gSimDecoupleBlocked then
         begin
-          if gActiveSimUnitLoad >= 5000 then
-            StaggerMult := 4
-          else if gActiveSimUnitLoad >= 2500 then
-            StaggerMult := 3
-          else
-            StaggerMult := 2;
-          if FIdleStaggerSkip = cIdleStaggerUnseeded then
-            FIdleStaggerSkip := Byte((LongWord(FUniqueID) xor LongWord(PtrUInt(Self) shr 6)) mod LongWord(StaggerMult));
-          if FIdleStaggerSkip > 0 then
-            Dec(FIdleStaggerSkip)
+          FStateTickScale := 1;
+          FStateTickSkip := 255;
+          Machine.FTagObjectByStateMachine := PtrInt(Self);
+          if Machine.FCurrentState <> nil then
+            Machine.Evaluate;
+        end
+        else if FStateTickScale > 1 then
+        begin
+          if FStateTickSkip = 255 then
+            FStateTickSkip := Byte((LongWord(FUniqueID) xor LongWord(PtrUInt(Self) shr 6)) mod LongWord(FStateTickScale));
+          if FStateTickSkip > 0 then
+            Dec(FStateTickSkip)
           else
           begin
-            FIdleStaggerSkip := Byte(StaggerMult - 1);
+            FStateTickSkip := Byte(FStateTickScale - 1);
             Machine.FTagObjectByStateMachine := PtrInt(Self);
-            Machine.Evaluate;
+            if Machine.FCurrentState <> nil then
+              Machine.Evaluate;
           end;
         end
         else
         begin
-          FIdleStaggerSkip := cIdleStaggerUnseeded;
           Machine.FTagObjectByStateMachine := PtrInt(Self);
           if Machine.FCurrentState <> nil then
             Machine.Evaluate;
         end;
         {$ELSE}
-        Machine.FTagObjectByStateMachine := PtrInt(Self);
-        if Machine.FCurrentState <> nil then
-          Machine.Evaluate;
+        if FStateTickScale > 1 then
+        begin
+          if FStateTickSkip = 255 then
+            FStateTickSkip := Byte((LongWord(FUniqueID) xor LongWord(PtrUInt(Self) shr 6)) mod LongWord(FStateTickScale));
+          if FStateTickSkip > 0 then
+            Dec(FStateTickSkip)
+          else
+          begin
+            FStateTickSkip := Byte(FStateTickScale - 1);
+            Machine.FTagObjectByStateMachine := PtrInt(Self);
+            if Machine.FCurrentState <> nil then
+              Machine.Evaluate;
+          end;
+        end
+        else
+        begin
+          Machine.FTagObjectByStateMachine := PtrInt(Self);
+          if Machine.FCurrentState <> nil then
+            Machine.Evaluate;
+        end;
         {$ENDIF}
         FStateInterval := Fraction;
       end;
@@ -1556,7 +1586,8 @@ begin
     MoveData.FAnimationMode := AnimationMode;
     { Idle fast-path: skip Move/Observation/Arrow when stationary with no collision,
       flagman follow, facing rotation, or arrow flight active. }
-    if (MoveData.FMode = mmNone) and (not (ocCollision in FChanges)) and
+    if {$IFDEF FAST_UNIT_RESPONSE_WIN64}gPortSettings.IdleMovementFastPath and {$ENDIF}
+       (MoveData.FMode = mmNone) and (not (ocCollision in FChanges)) and
        ((FGroup = nil) or (MoveData.FFormationIndex < 0)) then
     begin
       if (MoveData.FPreset <> nil) and MoveData.FPreset.GetIsValid then
@@ -5985,13 +6016,9 @@ begin
   begin
     FStateChanges := FStateChanges + [gotuTagStates, gotuNeedToRecord];
     FStatesTagDirect := Astatestag;
-    {$IFDEF FAST_UNIT_RESPONSE_WIN64}
-    if not gSimDecoupleBlocked then
-    begin
-      FIdleStaggerSkip := 0;
-      if ((Astatestag and cUnitActiveExcludeTags) <> 0) and (FStateInterval < 1.0) then
-        FStateInterval := 1.0;
-    end;
+    {$IFDEF FPC}
+    FStateTickScale := 1;
+    FStateTickSkip := 255;
     {$ENDIF}
   end;
 end;

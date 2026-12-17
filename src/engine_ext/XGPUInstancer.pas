@@ -578,6 +578,13 @@ function GpuInstancerFlushSkinnedWithCustomProgram(
   IgnoreMaterials, BindUV: Boolean; CustColorLoc: Integer;
   out FlushedBatches: Integer): Boolean;
 
+{ Read-only inspection helpers for Ctrl+F11 animation audit (zero overhead when idle) }
+function GpuInstancerGetLastSubmittedPoseRow: Integer;
+function GpuInstancerGetLastSubmittedSkinnedLod: Integer;
+function GpuInstancerInspectBonePoseRow(PoseRow: Integer;
+  out Frame, Following, QuantStep, BoneCount: Integer;
+  out Bone0Hash: Cardinal; out Bone0Tx, Bone0Ty, Bone0Tz: Single): Boolean;
+
 { Builds a simplified vertex-clustered index buffer for a skinned mesh LOD tier.
   Exported for offline self-testing as well as internal GPU upload. }
 function GpuInstancerBuildSkinnedLodIndices(
@@ -854,6 +861,8 @@ var
   gNeedsFrameReset: Boolean = True;
   gFallbackCallsThisFrame: Integer = 0;
   gLastFrameFallbacks: Integer = 0;
+  gLastSubmittedPoseRow: Integer = -1;
+  gLastSubmittedSkinnedLod: Integer = 0;
 
 { --- GLSL 1.30 (Primary) & 1.20 (Fallback) Instanced Shaders --- }
 
@@ -1095,6 +1104,8 @@ begin
   gBonePoseAtlas.ResetFrame;
   gSkinnedBatcher.BeginFrame;
   gFallbackCallsThisFrame := 0;
+  gLastSubmittedPoseRow := -1;
+  gLastSubmittedSkinnedLod := 0;
 end;
 
 function GetExtProc(const Name1: PAnsiChar; const Name2: PAnsiChar = nil;
@@ -5081,7 +5092,11 @@ begin
     Entry^.VboId, Entry^.LodIboIds[ClampedLod], Entry^.LodIndexCounts[ClampedLod],
     ModelMatrix, PoseRow, CustColor);
   if Result then
+  begin
     OutTriCount := Entry^.LodTriCounts[ClampedLod];
+    gLastSubmittedPoseRow := PoseRow;
+    gLastSubmittedSkinnedLod := ClampedLod;
+  end;
 end;
 
 function GpuInstancerFlushSkinnedWithCustomProgram(
@@ -5096,6 +5111,75 @@ begin
       IgnoreMaterials, BindUV, CustColorLoc, FlushedBatches)
   else
     Result := False;
+end;
+
+function GpuInstancerGetLastSubmittedPoseRow: Integer;
+begin
+  Result := gLastSubmittedPoseRow;
+end;
+
+function GpuInstancerGetLastSubmittedSkinnedLod: Integer;
+begin
+  Result := gLastSubmittedSkinnedLod;
+end;
+
+function GpuInstancerInspectBonePoseRow(PoseRow: Integer;
+  out Frame, Following, QuantStep, BoneCount: Integer;
+  out Bone0Hash: Cardinal; out Bone0Tx, Bone0Ty, Bone0Tz: Single): Boolean;
+var
+  Entry: TGpuBonePoseEntry;
+  RowOff, TexelCount, MaxTexels, I, C: Integer;
+  H, Bits: Cardinal;
+  V: TVector;
+begin
+  Result := False;
+  Frame := 0;
+  Following := 0;
+  QuantStep := 0;
+  BoneCount := 0;
+  Bone0Hash := 0;
+  Bone0Tx := 0.0;
+  Bone0Ty := 0.0;
+  Bone0Tz := 0.0;
+  if (gBonePoseAtlas = nil) or (PoseRow < 0) or (PoseRow >= gBonePoseAtlas.FRowCount) then
+    Exit;
+
+  Entry := gBonePoseAtlas.FEntries[PoseRow];
+  Frame := Entry.Key.Frame;
+  Following := Entry.Key.Following;
+  QuantStep := Entry.Key.QuantStep;
+  BoneCount := Entry.BoneCount;
+  if (BoneCount <= 0) or (BoneCount > GPU_BONE_ATLAS_MAX_BONES) then
+    Exit;
+
+  RowOff := PoseRow * GPU_BONE_ATLAS_WIDTH;
+  TexelCount := BoneCount * GPU_BONE_ATLAS_TEXELS_PER_BONE;
+  MaxTexels := Length(gBonePoseAtlas.FStagingData);
+  if (RowOff < 0) or (RowOff + TexelCount > MaxTexels) then
+    Exit;
+
+  H := Cardinal($811C9DC5);
+  for I := 0 to TexelCount - 1 do
+  begin
+    V := gBonePoseAtlas.FStagingData[RowOff + I];
+    for C := 0 to 3 do
+    begin
+      Bits := SingleToBits(V[C]);
+      H := (H xor (Bits and $FF)) * Cardinal(16777619);
+      H := (H xor ((Bits shr 8) and $FF)) * Cardinal(16777619);
+      H := (H xor ((Bits shr 16) and $FF)) * Cardinal(16777619);
+      H := (H xor ((Bits shr 24) and $FF)) * Cardinal(16777619);
+    end;
+  end;
+  Bone0Hash := H;
+
+  if TexelCount >= 3 then
+  begin
+    Bone0Tx := gBonePoseAtlas.FStagingData[RowOff][3];
+    Bone0Ty := gBonePoseAtlas.FStagingData[RowOff + 1][3];
+    Bone0Tz := gBonePoseAtlas.FStagingData[RowOff + 2][3];
+  end;
+  Result := True;
 end;
 
 {===============================================================================

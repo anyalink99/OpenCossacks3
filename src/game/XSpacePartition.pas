@@ -385,7 +385,7 @@ var
 
 implementation
 
-uses XGameObject, XPlayer, XRace, XViewFrustum, XProject, Math, XDecal, SysUtils, OSWXOpenGL, XShadowMap, XLightShader, XLODActor, XMeshObjectsLibrary, XRenderer, XWater, OSWImposter, XBaseActor, XHorizonRender, XTerrainBorders, XCollisionInertia, OSWOpenGL, OSWApplicationFileIO, XFOWRender{$IFDEF FPC}{$IFNDEF LINUX}, Windows, OSWVectorFileObjects, XLODProxyActor, XObjectEffect, XGPUInstancer, XBatchRenderer, XDateTimeManager{$ENDIF}{$ENDIF};
+uses XGameObject, XPlayer, XRace, XViewFrustum, XProject, Math, XDecal, SysUtils, OSWXOpenGL, XShadowMap, XLightShader, XLODActor, XMeshObjectsLibrary, XRenderer, XWater, OSWImposter, XBaseActor, XHorizonRender, XTerrainBorders, XCollisionInertia, OSWOpenGL, OSWApplicationFileIO, XFOWRender{$IFDEF FPC}{$IFNDEF LINUX}, Windows, OSWVectorFileObjects, XLODProxyActor, XObjectEffect, XGPUInstancer, XBatchRenderer, XDateTimeManager, XTrackPoint, XPortSettings, XScriptPerfTelemetry{$ENDIF}{$ENDIF};
 
 {$IFDEF FPC}
 type
@@ -5942,6 +5942,92 @@ begin
   end;
 end;
 
+procedure RecordSubmittedChildAnimAudit(Child: TXSpaceChild);
+var
+  Obj: TXGameObject;
+  Proxy: TXLODProxyActor;
+  MoveMode, PoseRow, LodLevel: Integer;
+  KeyFrame, KeyFollowing, KeyQuant, BoneCnt: Integer;
+  Bone0Hash: Cardinal;
+  Tx, Ty, Tz: Single;
+  PosX, PosZ: Single;
+begin
+  if (Child = nil) or (Child.FSceneObject = nil) then Exit;
+  PoseRow := GpuInstancerGetLastSubmittedPoseRow;
+  LodLevel := GpuInstancerGetLastSubmittedSkinnedLod;
+  KeyFrame := 0;
+  KeyFollowing := 0;
+  KeyQuant := 0;
+  GpuInstancerInspectBonePoseRow(PoseRow, KeyFrame, KeyFollowing, KeyQuant,
+    BoneCnt, Bone0Hash, Tx, Ty, Tz);
+  if Child.FIsGameObject then
+  begin
+    Obj := TXGameObject(Child.FSceneObject);
+    Proxy := Obj.FActor;
+    if Proxy = nil then Exit;
+    if Obj.FMoveData <> nil then
+      MoveMode := Ord(Obj.FMoveData.FMode)
+    else
+      MoveMode := 0;
+    if Obj.FMatrix <> nil then
+    begin
+      PosX := Obj.FMatrix^[3, 0];
+      PosZ := Obj.FMatrix^[3, 2];
+    end
+    else
+    begin
+      PosX := 0.0;
+      PosZ := 0.0;
+    end;
+    ScriptPerfRecordSkinnedAnimSample(
+      Obj.FUniqueID,
+      Proxy.AnimationStartFrame,
+      Proxy.AnimationEndFrame,
+      Proxy.FCurrentFrame,
+      Ord(Proxy.FAnimationMode),
+      Obj.FStatesTagDirect,
+      MoveMode,
+      LodLevel,
+      KeyFrame,
+      KeyFollowing,
+      KeyQuant,
+      PoseRow,
+      Single(PoseRow),
+      PosX,
+      PosZ);
+  end
+  else if Child.FSceneObject.ClassType = TXLODProxyActor then
+  begin
+    Proxy := TXLODProxyActor(Child.FSceneObject);
+    if Proxy.FMatrix <> nil then
+    begin
+      PosX := Proxy.FMatrix^[3, 0];
+      PosZ := Proxy.FMatrix^[3, 2];
+    end
+    else
+    begin
+      PosX := 0.0;
+      PosZ := 0.0;
+    end;
+    ScriptPerfRecordSkinnedAnimSample(
+      -1,
+      Proxy.AnimationStartFrame,
+      Proxy.AnimationEndFrame,
+      Proxy.FCurrentFrame,
+      Ord(Proxy.FAnimationMode),
+      0,
+      0,
+      LodLevel,
+      KeyFrame,
+      KeyFollowing,
+      KeyQuant,
+      PoseRow,
+      Single(PoseRow),
+      PosX,
+      PosZ);
+  end;
+end;
+
 function TrySubmitSpaceChildInstanced(
   var RCI: TRenderContextInfo;
   Child: TXSpaceChild;
@@ -6076,12 +6162,12 @@ var
   ObjList: PPointerObjectList;
   ObjCount: Integer;
   {$IFNDEF LINUX}
-  CanInstance, UseCustomShader, UseSkinnedInstancing, AnyInstanced, AnySkinnedInstanced, AnyFallback, TwoSided, BindUV: Boolean;
+  CanInstance, UseCustomShader, UseSkinnedInstancing, AnyInstanced, AnySkinnedInstanced, AnyFallback, TwoSided, BindUV, DoAnimAudit: Boolean;
   HasDynUniforms, HasDefaultCustColor, DispatchHighlights: Boolean;
   TexId, InstProgram, InstSkinnedProgram: Cardinal;
   AlphaTest, CamProjScale, TimeFactor: Single;
   InstViewLoc, InstProjLoc, InstVertColLoc, InstCustColLoc, InstCustColIdx: Integer;
-  InstBoneTexLoc, InstBoneTexInvSizeLoc, FlushedBatches: Integer;
+  InstBoneTexLoc, InstBoneTexInvSizeLoc, FlushedBatches, AuditPoseRow, AuditMoveMode: Integer;
   ActiveLightShader: TXLightShader;
   ActiveCustomShader: TXCustomShader;
   DefaultShaderU: TXShaderUniform;
@@ -6089,6 +6175,7 @@ var
   SubmitRes: TInstSubmitResult;
   PrepCtx: TMatPoolSkinnedPrepCtx;
   PrepSlot: PPreparedSkinnedInst;
+  AuditObj: TXGameObject;
   {$ENDIF}
   {$ENDIF}
 begin
@@ -6122,6 +6209,7 @@ begin
   AnyInstanced := False;
   AnySkinnedInstanced := False;
   AnyFallback := False;
+  DoAnimAudit := False;
   TexId := 0;
   AlphaTest := 0.0;
   TwoSided := False;
@@ -6148,20 +6236,23 @@ begin
       begin
         if ActiveCustomShader.SupportsSkinning then
         begin
-          InstSkinnedProgram := ActiveCustomShader.GetOrCreateInstancedSkinnedProgram(
-            InstViewLoc, InstProjLoc, InstBoneTexLoc, InstBoneTexInvSizeLoc);
-          if InstSkinnedProgram <> 0 then
+          if gPortSettings.GpuSkinnedInstancing then
           begin
-            UseSkinnedInstancing := True;
-            InstCustColIdx := ActiveCustomShader.FInstSkinnedCustColorUniformIdx;
-            InstCustColLoc := ActiveCustomShader.FInstSkinnedCustColorLoc;
-            if not RCI.IgnoreMaterials then
-              CamProjScale := GpuInstancerGetCameraProjScale(RCI.ViewPortSize.cy)
-            else
-              CamProjScale := GpuInstancerGetCachedCameraProjScale;
-            if (Mat <> nil) and (Mat.Material <> nil) and
-               ((Mat.Material.BlendingMode = bmAlphaTest50) or (Mat.Material.BlendingMode = bmAlphaTest100)) then
-              BindUV := True;
+            InstSkinnedProgram := ActiveCustomShader.GetOrCreateInstancedSkinnedProgram(
+              InstViewLoc, InstProjLoc, InstBoneTexLoc, InstBoneTexInvSizeLoc);
+            if InstSkinnedProgram <> 0 then
+            begin
+              UseSkinnedInstancing := True;
+              InstCustColIdx := ActiveCustomShader.FInstSkinnedCustColorUniformIdx;
+              InstCustColLoc := ActiveCustomShader.FInstSkinnedCustColorLoc;
+              if not RCI.IgnoreMaterials then
+                CamProjScale := GpuInstancerGetCameraProjScale(RCI.ViewPortSize.cy)
+              else
+                CamProjScale := GpuInstancerGetCachedCameraProjScale;
+              if (Mat <> nil) and (Mat.Material <> nil) and
+                 ((Mat.Material.BlendingMode = bmAlphaTest50) or (Mat.Material.BlendingMode = bmAlphaTest100)) then
+                BindUV := True;
+            end;
           end;
         end
         else
@@ -6211,11 +6302,14 @@ begin
   DispatchHighlights := (not RCI.IgnoreMaterials) and (RCI.DrawState <> dsPrinting) and (RCI.States.DrawState = 0);
   if UseSkinnedInstancing then
   begin
+    DoAnimAudit := (not RCI.IgnoreMaterials) and ScriptPerfWantsAnimAudit;
+    if DoAnimAudit then
+      ScriptPerfBeginAnimAuditFrame;
     if ActiveManager <> nil then
       TimeFactor := ActiveManager.GetCurrentIntervalFactor
     else
       TimeFactor := 1.0;
-    if (ObjCount >= 256) and (FramePoolWorkerCount > 0) then
+    if gPortSettings.MtInstancePrep and (ObjCount >= 256) and (FramePoolWorkerCount > 0) then
     begin
       if Length(gMatPoolPrepBuf) < ObjCount then
         SetLength(gMatPoolPrepBuf, ObjCount + (ObjCount shr 2));
@@ -6245,6 +6339,34 @@ begin
                    PrepSlot^.ModelMat, PrepSlot^.HasCustColor, PrepSlot^.CustColor) then
               begin
                 AnySkinnedInstanced := True;
+                if DoAnimAudit then
+                begin
+                  AuditPoseRow := GpuInstancerGetLastSubmittedPoseRow;
+                  AuditObj := PrepSlot^.Obj;
+                  if (AuditObj <> nil) and (AuditObj.FActor <> nil) then
+                  begin
+                    if AuditObj.FMoveData <> nil then
+                      AuditMoveMode := Ord(AuditObj.FMoveData.FMode)
+                    else
+                      AuditMoveMode := 0;
+                    ScriptPerfRecordSkinnedAnimSample(
+                      AuditObj.FUniqueID,
+                      AuditObj.FActor.AnimationStartFrame,
+                      AuditObj.FActor.AnimationEndFrame,
+                      AuditObj.FActor.FCurrentFrame,
+                      Ord(AuditObj.FActor.FAnimationMode),
+                      AuditObj.FStatesTagDirect,
+                      AuditMoveMode,
+                      PrepSlot^.LodLevel,
+                      PrepSlot^.Frame,
+                      PrepSlot^.Following,
+                      PrepSlot^.QuantStep,
+                      AuditPoseRow,
+                      Single(AuditPoseRow),
+                      PrepSlot^.ModelMat[3, 0],
+                      PrepSlot^.ModelMat[3, 2]);
+                  end;
+                end;
                 if DispatchHighlights and PrepSlot^.HasEffects then
                   DispatchInstancedHighlightEffects(PrepSlot^.Obj);
                 if PrepSlot^.HasChildren then
@@ -6291,6 +6413,8 @@ begin
             if SubmitRes = isrSubmitted then
             begin
               AnySkinnedInstanced := True;
+              if DoAnimAudit then
+                RecordSubmittedChildAnimAudit(Child);
               Continue;
             end
             else if SubmitRes = isrSkipped then
@@ -6318,6 +6442,8 @@ begin
         if SubmitRes = isrSubmitted then
         begin
           AnySkinnedInstanced := True;
+          if DoAnimAudit then
+            RecordSubmittedChildAnimAudit(Child);
           Continue;
         end
         else if SubmitRes = isrSkipped then
@@ -6387,6 +6513,8 @@ begin
          InstBoneTexLoc, InstBoneTexInvSizeLoc,
          RCI.IgnoreMaterials, BindUV, InstCustColLoc, FlushedBatches) then
       vMeshesRenderCount := vMeshesRenderCount + FlushedBatches;
+    if DoAnimAudit then
+      ScriptPerfEndAnimAuditFrame;
   end
   else if AnyInstanced then
   begin
@@ -6403,6 +6531,8 @@ begin
       GpuInstancerFlushBatches(RCI.IgnoreMaterials);
     vMeshesRenderCount := vMeshesRenderCount + GpuInstancerGetLastStaticFlushBatches;
   end;
+  if DoAnimAudit and (not AnySkinnedInstanced) then
+    ScriptPerfEndAnimAuditFrame;
   {$ENDIF}
   vMatPoolRenderCount := vMatPoolRenderCount + ObjCount;
   RCI.VisibilityCulling := SavedCulling;
@@ -7290,20 +7420,23 @@ begin
       begin
         if ActiveCustomShader.SupportsSkinning then
         begin
-          InstSkinnedProgram := ActiveCustomShader.GetOrCreateInstancedSkinnedProgram(
-            InstViewLoc, InstProjLoc, InstBoneTexLoc, InstBoneTexInvSizeLoc);
-          if InstSkinnedProgram <> 0 then
+          if gPortSettings.GpuSkinnedInstancing then
           begin
-            UseSkinnedInstancing := True;
-            InstCustColIdx := ActiveCustomShader.FInstSkinnedCustColorUniformIdx;
-            InstCustColLoc := ActiveCustomShader.FInstSkinnedCustColorLoc;
-            if not RCI.IgnoreMaterials then
-              CamProjScale := GpuInstancerGetCameraProjScale(RCI.ViewPortSize.cy)
-            else
-              CamProjScale := GpuInstancerGetCachedCameraProjScale;
-            if (Mat <> nil) and (Mat.Material <> nil) and
-               ((Mat.Material.BlendingMode = bmAlphaTest50) or (Mat.Material.BlendingMode = bmAlphaTest100)) then
-              BindUV := True;
+            InstSkinnedProgram := ActiveCustomShader.GetOrCreateInstancedSkinnedProgram(
+              InstViewLoc, InstProjLoc, InstBoneTexLoc, InstBoneTexInvSizeLoc);
+            if InstSkinnedProgram <> 0 then
+            begin
+              UseSkinnedInstancing := True;
+              InstCustColIdx := ActiveCustomShader.FInstSkinnedCustColorUniformIdx;
+              InstCustColLoc := ActiveCustomShader.FInstSkinnedCustColorLoc;
+              if not RCI.IgnoreMaterials then
+                CamProjScale := GpuInstancerGetCameraProjScale(RCI.ViewPortSize.cy)
+              else
+                CamProjScale := GpuInstancerGetCachedCameraProjScale;
+              if (Mat <> nil) and (Mat.Material <> nil) and
+                 ((Mat.Material.BlendingMode = bmAlphaTest50) or (Mat.Material.BlendingMode = bmAlphaTest100)) then
+                BindUV := True;
+            end;
           end;
         end
         else

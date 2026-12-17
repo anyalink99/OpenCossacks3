@@ -249,10 +249,6 @@ type
     FProgram: TObject; // @offset $24
     FBreakpoints: TXBreakpoints; // @offset $28
     FArgumentIndices: TIntegerList; // @offset $2C
-    {$IFDEF FPC}{$IFNDEF LINUX}
-    FUnitControlRole: Byte;
-    FIsNothingState: Boolean;
-    {$ENDIF}{$ENDIF}
     procedure Assign(Source: TXBaseState); override; // @addr $86489C @slot $04
     constructor Create; override; // @addr $864914 @slot $00
     destructor Destroy; override; // @addr $86498C
@@ -286,8 +282,6 @@ type
     {$IFDEF FPC}
     procedure EvaluateFast;
     {$IFNDEF LINUX}
-    procedure UpdateUnitControlRole;
-    procedure EvaluateShowUnitControl;
     procedure EvaluateProfiled;
     {$ENDIF}
     {$ENDIF}
@@ -300,9 +294,13 @@ const
     ('smpcoHigherPriority', 'smpcoLowerPriority', 'smpcoAnyPriority',
       'smpcoNever'); // @addr $8FACC4
 
+{$IFDEF FPC}{$IFNDEF LINUX}
+procedure GetPickedObjectsSnapshot(out SelCount: Integer; out SelHash: PtrUInt);
+{$ENDIF}{$ENDIF}
+
 implementation
 
-uses OSWUtils, XDMScript, XStateMachineLibrary, XHash, XMisc, SysUtils, StrUtils, debug, XRecordManager, OSWApplicationFileIO{$IFDEF CPUX86_64}{$IFDEF FPC}, XScriptHandleTable, XScriptBytecodeVM, XScriptModHooks{$IFNDEF LINUX}, XScriptJIT64{$ENDIF}{$ENDIF}{$ENDIF}{$IFDEF FPC}{$IFNDEF LINUX}, Windows, XScriptPerfTelemetry, XProject, XManager, XPicked{$ENDIF}{$ENDIF};
+uses OSWUtils, XDMScript, XStateMachineLibrary, XHash, XMisc, SysUtils, StrUtils, debug, XRecordManager, OSWApplicationFileIO{$IFDEF CPUX86_64}{$IFDEF FPC}, XScriptHandleTable, XScriptBytecodeVM, XScriptModHooks{$IFNDEF LINUX}, XScriptJIT64{$ENDIF}{$ENDIF}{$ENDIF}{$IFDEF FPC}{$IFNDEF LINUX}, XScriptPerfTelemetry, XProject, XManager, XPicked{$ENDIF}{$ENDIF};
 
 function FastLowerHash(const S: AnsiString): LongWord; {$IFDEF FPC}inline;{$ENDIF}
 var
@@ -362,45 +360,7 @@ begin
 end;
 
 {$IFDEF FPC}{$IFNDEF LINUX}
-const
-  cUCRoleNormal                    = 0;
-  cUCRoleShowUnitControl           = 1;
-  cUCRoleInvalidates               = 2;
-  cShowUnitControlMinCostMs        = 2.0;
-  cShowUnitControlIntervalMs       = 80;
-  cShowUnitControlActiveIntervalMs = 33;
-
-var
-  gShowUnitControlQpcFreq: Int64 = 0;
-  gShowUnitControlIntervalTicks: Int64 = 0;
-  gShowUnitControlActiveTicks: Int64 = 0;
-  gShowUnitControlPairTicks: Int64 = 0;
-  gShowUnitControlMsPerTick: Double = 0.0;
-  gLastShowUnitControlQpc: Int64 = 0;
-  gLastShowUnitControlCostMs: Double = 0.0;
-  gShowUnitControlForceCalls: Integer = 2;
-  gShowUnitControlPairUsed: Boolean = False;
-  gLastShowUnitControlSelCount: Integer = -1;
-  gLastShowUnitControlSelHash: PtrUInt = 0;
-  gInShowUnitControl: Boolean = False;
-
-procedure EnsureShowUnitControlQpcFreq;
-begin
-  if gShowUnitControlQpcFreq <= 0 then
-  begin
-    if (not Windows.QueryPerformanceFrequency(gShowUnitControlQpcFreq)) or (gShowUnitControlQpcFreq <= 0) then
-      gShowUnitControlQpcFreq := 10000000;
-    gShowUnitControlMsPerTick := 1000.0 / Double(gShowUnitControlQpcFreq);
-    gShowUnitControlIntervalTicks := (gShowUnitControlQpcFreq * cShowUnitControlIntervalMs) div 1000;
-    gShowUnitControlActiveTicks := (gShowUnitControlQpcFreq * cShowUnitControlActiveIntervalMs) div 1000;
-    { 0.5 ms window catches immediate teardown+rebuild pairs in the same script call without matching next frame }
-    gShowUnitControlPairTicks := gShowUnitControlQpcFreq div 2000;
-    if gShowUnitControlPairTicks < 1 then
-      gShowUnitControlPairTicks := 1;
-  end;
-end;
-
-procedure GetPickedSelectionSnapshot(out SelCount: Integer; out SelHash: PtrUInt); inline;
+procedure GetPickedObjectsSnapshot(out SelCount: Integer; out SelHash: PtrUInt);
 var
   Proj: TXProject;
   Items: TPersistentObjectList;
@@ -447,35 +407,6 @@ begin
       SelHash := H;
     end;
   end;
-end;
-
-function FastStartsWithTextASCII(const S, Prefix: AnsiString): Boolean; inline;
-var
-  I, PLen: Integer;
-  CA, CB: Byte;
-begin
-  PLen := Length(Prefix);
-  if Length(S) < PLen then
-  begin
-    Result := False;
-    Exit;
-  end;
-  for I := 1 to PLen do
-  begin
-    CA := Byte(S[I]);
-    CB := Byte(Prefix[I]);
-    if CA <> CB then
-    begin
-      if (CA >= Ord('A')) and (CA <= Ord('Z')) then CA := CA or $20;
-      if (CB >= Ord('A')) and (CB <= Ord('Z')) then CB := CB or $20;
-      if CA <> CB then
-      begin
-        Result := False;
-        Exit;
-      end;
-    end;
-  end;
-  Result := True;
 end;
 {$ENDIF}{$ENDIF}
 
@@ -1730,10 +1661,6 @@ begin
   FOwner := nil;
   FBreakpoints := nil;
   FArgumentIndices := nil;
-  {$IFDEF FPC}{$IFNDEF LINUX}
-  FUnitControlRole := cUCRoleNormal;
-  FIsNothingState := False;
-  {$ENDIF}{$ENDIF}
 end;
 { @end $864914 }
 
@@ -1817,9 +1744,6 @@ begin
   Flush;
   FProgram := Value;
   FCompiled := True;
-  {$IFDEF FPC}{$IFNDEF LINUX}
-  UpdateUnitControlRole;
-  {$ENDIF}{$ENDIF}
   if FProgram <> nil then
   begin
     TDSProgram(FProgram).DebugOwner := Self;
@@ -1829,118 +1753,6 @@ end;
 { @end $864AC4 }
 
 {$IFDEF FPC}{$IFNDEF LINUX}
-procedure TXDWSState.UpdateUnitControlRole;
-begin
-  FIsNothingState := FastSameTextASCII(FName, 'Nothing');
-  if FastSameTextASCII(FName, 'ShowUnitControl') then
-    FUnitControlRole := cUCRoleShowUnitControl
-  else if (Length(FName) >= 5) and (
-    (FastStartsWithTextASCII(FName, 'Event') and
-      (not FastSameTextASCII(FName, 'EventMouseMove')) and
-      (not FastSameTextASCII(FName, 'EventProgress')) and
-      (not FastSameTextASCII(FName, 'EventIdle')) and
-      (not FastSameTextASCII(FName, 'EventTick')) and
-      (not FastSameTextASCII(FName, 'EventFrame')) and
-      (not FastSameTextASCII(FName, 'EventTimer'))) or
-    (FastStartsWithTextASCII(FName, 'OnMouse') and
-      (not FastSameTextASCII(FName, 'OnMouseMove'))) or
-    FastStartsWithTextASCII(FName, 'OnKey') or
-    FastStartsWithTextASCII(FName, 'OnShortcut') or
-    FastStartsWithTextASCII(FName, 'OnClick') or
-    FastSameTextASCII(FName, 'OnClear') or
-    FastStartsWithTextASCII(FName, 'Select')) then
-    FUnitControlRole := cUCRoleInvalidates
-  else
-    FUnitControlRole := cUCRoleNormal;
-end;
-
-procedure TXDWSState.EvaluateShowUnitControl;
-var
-  NowQpc, EndQpc, ElapsedTicks: Int64;
-  CurSelCount: Integer;
-  CurSelHash: PtrUInt;
-  SelChanged, ZeroTransition, IsPairedFollowup: Boolean;
-begin
-  if gInShowUnitControl then
-  begin
-    if ScriptPerfIsCapturing then
-      EvaluateProfiled
-    else
-      EvaluateFast;
-    Exit;
-  end;
-  if gShowUnitControlQpcFreq <= 0 then
-    EnsureShowUnitControlQpcFreq;
-  NowQpc := ScriptPerfNowTicks;
-  GetPickedSelectionSnapshot(CurSelCount, CurSelHash);
-  SelChanged := (CurSelCount <> gLastShowUnitControlSelCount) or
-                (CurSelHash <> gLastShowUnitControlSelHash);
-  ZeroTransition := (gLastShowUnitControlSelCount <= 0) xor (CurSelCount <= 0);
-  if gLastShowUnitControlQpc <> 0 then
-    ElapsedTicks := NowQpc - gLastShowUnitControlQpc
-  else
-    ElapsedTicks := gShowUnitControlIntervalTicks;
-  if ElapsedTicks < 0 then
-    ElapsedTicks := gShowUnitControlIntervalTicks;
-
-  IsPairedFollowup := (not gShowUnitControlPairUsed) and
-                      (gLastShowUnitControlQpc <> 0) and
-                      (ElapsedTicks < gShowUnitControlPairTicks);
-
-  if gShowUnitControlForceCalls > 0 then
-  begin
-    Dec(gShowUnitControlForceCalls);
-    gShowUnitControlPairUsed := (gShowUnitControlForceCalls = 0);
-  end
-  else if ZeroTransition then
-  begin
-    { Instant refresh on 0 -> >0 or >0 -> 0 transition, plus its paired rebuild call }
-    gShowUnitControlForceCalls := 1;
-    gShowUnitControlPairUsed := False;
-  end
-  else if IsPairedFollowup then
-  begin
-    { Allow the immediate rebuild call following a teardown call in the same frame }
-    gShowUnitControlPairUsed := True;
-  end
-  else if SelChanged then
-  begin
-    { Active drag-box selection over many units: cap expensive refreshes at 30 Hz
-      and keep teardown+rebuild paired so the panel never goes blank }
-    if (gLastShowUnitControlCostMs >= cShowUnitControlMinCostMs) and
-       (ElapsedTicks < gShowUnitControlActiveTicks) then
-      Exit;
-    gShowUnitControlForceCalls := 1;
-    gShowUnitControlPairUsed := False;
-  end
-  else
-  begin
-    { Steady-state selection: keep 80 ms throttle when ShowUnitControl is expensive }
-    if (gLastShowUnitControlCostMs >= cShowUnitControlMinCostMs) and
-       (ElapsedTicks < gShowUnitControlIntervalTicks) then
-      Exit;
-    gShowUnitControlPairUsed := False;
-  end;
-
-  gLastShowUnitControlSelCount := CurSelCount;
-  gLastShowUnitControlSelHash := CurSelHash;
-  gInShowUnitControl := True;
-  try
-    if ScriptPerfIsCapturing then
-      EvaluateProfiled
-    else
-      EvaluateFast;
-  finally
-    gInShowUnitControl := False;
-    EndQpc := ScriptPerfNowTicks;
-    gLastShowUnitControlQpc := EndQpc;
-    if EndQpc >= NowQpc then
-      gLastShowUnitControlCostMs := Double(EndQpc - NowQpc) * gShowUnitControlMsPerTick
-    else
-      gLastShowUnitControlCostMs := 0.0;
-  end;
-end;
-
 procedure TXDWSState.EvaluateProfiled;
 var
   EntryPoint: Pointer;
@@ -2127,19 +1939,6 @@ begin
   if FProgram = nil then Exit;
   {$IFDEF FPC}
     {$IFNDEF LINUX}
-    if FUnitControlRole <> cUCRoleNormal then
-    begin
-      if FUnitControlRole = cUCRoleInvalidates then
-      begin
-        if not gInShowUnitControl then
-          gShowUnitControlForceCalls := 2;
-      end
-      else
-      begin
-        EvaluateShowUnitControl;
-        Exit;
-      end;
-    end;
     if ScriptPerfIsCapturing then
     begin
       EvaluateProfiled;
@@ -2303,9 +2102,6 @@ begin
     {$ENDIF}
   end;
   FCompiled := True;
-  {$IFDEF FPC}{$IFNDEF LINUX}
-  UpdateUnitControlRole;
-  {$ENDIF}{$ENDIF}
   if FProgram <> nil then
   begin
     TDSProgram(FProgram).DebugOwner := Self;

@@ -245,8 +245,21 @@ mode = after_line
       oc3Txt := OC3_SanitizeText(OC3_GetLocText('hdr.mods.game'));
       _gui_CreateText('thead', elmCol3HeadHnd, oc3Txt, gc_halParentLeft, gc_valParentMiddle, cPaddingW, 2, GetGUIElementWidth(elmCol3HeadHnd), 0, gc_halMiddle, gc_valMiddle, gc_font_serif_13, btncolor, bupdate);
 
-      // --- Left column: Built-in Engine Mods ---
+      // --- Left column: Built-in Engine Mods (native ScrollLayer + Scroller) ---
+      var oc3Col2H : Integer = GetGUIElementHeight(elmCol2Background);
+      var oc3BScrollH : Integer = oc3Col2H - 18;
+      var oc3BScroll : Integer = _gui_CreateScrollLayer('oc3_bmods_scroll', elmCol2Background, gc_halParentLeft, gc_valParentTop, 0, 4, oc3Col2W, oc3BScrollH, 4, 0, 0, 0, True, bupdate);
+      var oc3BScrollBar : Integer = _gui_AddScroller(oc3BScroll, gc_halParentRight, gc_valParentTop, -18, 21, 0, oc3BScrollH+14, True);
+      var oc3BJ : Integer;
+      for oc3BJ := 0 to 2 do
+      begin
+         var oc3BTmpBtn : Integer = GetGUIElementScrollButtonIndex(oc3BScrollBar, oc3BJ);
+         if (oc3BTmpBtn <> 0) then
+            SetGUIElementEnabled(oc3BTmpBtn, True);
+      end;
+
       oc3Cnt := OC3_BuiltinModCount;
+      oc3Y := 10;
       for oc3Idx := 0 to oc3Cnt - 1 do
       begin
          oc3Txt := OC3_SanitizeText(OC3_BuiltinModGetName(oc3Idx));
@@ -255,13 +268,24 @@ mode = after_line
          else
             oc3TagTxt := '[' + OC3_SanitizeText(OC3_GetLocText('tag.sponly')) + ']';
          oc3Hint := oc3Txt + ' ' + oc3TagTxt;
-         oc3Cb := _gui_CreateCheckBox('oc3_bmod_' + IntToStr(oc3Idx), elmCol2Background, OC3_BuiltinModIsEnabled(oc3Idx), gc_halParentLeft, gc_valParentTop, oc3X+cCheckboxXOffset, oc3Y, eventstate, oc3Hint, 9200+oc3Idx, bupdate);
+         oc3Cb := _gui_CreateCheckBox('oc3_bmod_' + IntToStr(oc3Idx), oc3BScroll, OC3_BuiltinModIsEnabled(oc3Idx), gc_halParentLeft, gc_valParentTop, oc3X+cCheckboxXOffset, oc3Y, eventstate, oc3Hint, 9200+oc3Idx, bupdate);
          SetGUIElementHint(oc3Cb, oc3Hint);
-         SetGUIElementLogicWidth(oc3Cb, oc3Col2W - 24);
-         _gui_CreateText('t', oc3Cb, oc3Txt, gc_halParentLeft, gc_valParentTop, cCheckboxTextOffsetX, cCheckboxTextOffsetY, oc3Col2W-44, 0, gc_halLeft, gc_valTop, gc_font_serif_12, btncolor, bupdate);
-         _gui_CreateText('tb', oc3Cb, oc3TagTxt, gc_halParentLeft, gc_valParentTop, cCheckboxTextOffsetX, cCheckboxTextOffsetY+16, oc3Col2W-44, 0, gc_halLeft, gc_valTop, gc_font_serif_11, tipcolor, bupdate);
-         oc3Y := oc3Y + 42;
+         SetGUIElementLogicWidth(oc3Cb, oc3Col2W - 36);
+         var oc3BDispTitle : String = GetGUIWrappedTextFormatByFont(gUIConst.font[gc_font_serif_12], oc3Txt, oc3Col2W - 64);
+         var oc3BLblHnd : Integer = _gui_CreateText('t', oc3Cb, oc3BDispTitle, gc_halParentLeft, gc_valParentTop, cCheckboxTextOffsetX, cCheckboxTextOffsetY, oc3Col2W-64, 0, gc_halLeft, gc_valTop, gc_font_serif_12, btncolor, bupdate);
+         var oc3BLblH : Integer = GetGUIElementHeight(oc3BLblHnd);
+         if (oc3BLblH < 16) then oc3BLblH := 16;
+         var oc3BDispTag : String = GetGUIWrappedTextFormatByFont(gUIConst.font[gc_font_serif_11], oc3TagTxt, oc3Col2W - 64);
+         var oc3BTagHnd : Integer = _gui_CreateText('tb', oc3Cb, oc3BDispTag, gc_halParentLeft, gc_valParentTop, cCheckboxTextOffsetX, cCheckboxTextOffsetY+oc3BLblH, oc3Col2W-64, 0, gc_halLeft, gc_valTop, gc_font_serif_11, tipcolor, bupdate);
+         var oc3BTagH : Integer = GetGUIElementHeight(oc3BTagHnd);
+         if (oc3BTagH < 14) then oc3BTagH := 14;
+         oc3Y := oc3Y + oc3BLblH + oc3BTagH + 10;
       end;
+
+      SetGUIElementCursorByIndex(oc3BScroll, 1);
+      SetGUIAllowEvents(oc3BScroll, True, False, False);
+      if (oc3Y < oc3BScrollH) then oc3Y := oc3BScrollH;
+      SetGUIElementHeight(oc3BScroll, oc3Y);
 
       // --- Right column: Game & Workshop Mods (native ScrollLayer + Scroller) ---
       var oc3ScrollH : Integer = oc3Col3H - 86;

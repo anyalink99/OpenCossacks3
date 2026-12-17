@@ -87,6 +87,12 @@ type
     ModReplayScrubber: Boolean;          { default True }
     ModFpsHud: Boolean;                  { default True }
     ModExtendedZoom: Boolean;            { default True }
+    GpuSkinnedInstancing: Boolean;       { default True }
+    AutoSkinnedLod: Boolean;             { default True }
+    MtInstancePrep: Boolean;             { default True }
+    RenderSimDecoupling: Boolean;        { default True }
+    IdleMovementFastPath: Boolean;       { default True }
+    ModPerfScripts: Boolean;             { default True }
   end;
 
   TFrameStageTimings = record
@@ -112,6 +118,7 @@ var
   gPortSettings: TPortSettings;
   gFrameStageTimings: TFrameStageTimings;
   gSimDecoupleBlocked: Boolean = False;
+  gActiveSimUnitLoad: Integer = 0;
   {$IFDEF FPC}
   {$IFNDEF LINUX}
   gSimDecoupleActive: Boolean = False;
@@ -122,6 +129,7 @@ var
 function DefaultPortSettings: TPortSettings;
 procedure NormalizePortSettings(var S: TPortSettings);
 function GetPortSettings: PPortSettings;
+function PortSettingGetBoolByKey(const Key: AnsiString; DefaultVal: Boolean = True): Boolean;
 
 function LoadPortSettings(const IniPath: AnsiString = cPortSettingsIniFile): Boolean;
 function SavePortSettings(const IniPath: AnsiString = cPortSettingsIniFile): Boolean;
@@ -187,6 +195,12 @@ begin
   Result.ModReplayScrubber := True;
   Result.ModFpsHud := True;
   Result.ModExtendedZoom := True;
+  Result.GpuSkinnedInstancing := True;
+  Result.AutoSkinnedLod := True;
+  Result.MtInstancePrep := True;
+  Result.RenderSimDecoupling := True;
+  Result.IdleMovementFastPath := True;
+  Result.ModPerfScripts := True;
 end;
 
 function ClampInt(Value, MinVal, MaxVal: Integer): Integer;
@@ -410,6 +424,48 @@ begin
   Result := @gPortSettings;
 end;
 
+function PortSettingGetBoolByKey(const Key: AnsiString; DefaultVal: Boolean): Boolean;
+var
+  S: PPortSettings;
+  K: AnsiString;
+begin
+  Result := DefaultVal;
+  S := GetPortSettings;
+  if S = nil then
+    Exit;
+  K := LowerCase(Trim(Key));
+  if (K = 'gpu_skinned_instancing') or (K = 'gpuskinnedinstancing') then
+    Result := S^.GpuSkinnedInstancing
+  else if (K = 'auto_skinned_lod') or (K = 'autoskinnedlod') then
+    Result := S^.AutoSkinnedLod
+  else if (K = 'mt_instance_prep') or (K = 'mtinstanceprep') then
+    Result := S^.MtInstancePrep
+  else if (K = 'render_sim_decoupling') or (K = 'rendersimdecoupling') then
+    Result := S^.RenderSimDecoupling
+  else if (K = 'idle_movement_fastpath') or (K = 'idlemovementfastpath') then
+    Result := S^.IdleMovementFastPath
+  else if (K = 'perf_scripts') or (K = 'perfscripts') or (K = 'modperfscripts') then
+    Result := S^.ModPerfScripts
+  else if K = 'jit64' then
+    Result := S^.ScriptJIT64
+  else if (K = 'fastunitresponse') or (K = 'fastunit') or (K = 'fast_unit_response') then
+    Result := S^.FastUnitResponse
+  else if (K = 'fastshadows') or (K = 'fast_shadows') then
+    Result := S^.ShadowUpdateInterval >= 2
+  else if (K = 'residentassets') or (K = 'resident_assets') then
+    Result := S^.KeepAssetsResidentWin64
+  else if (K = 'replayscrubber') or (K = 'replay_scrubber') then
+    Result := S^.ModReplayScrubber
+  else if (K = 'fpshud') or (K = 'fps_hud') then
+    Result := S^.ModFpsHud
+  else if (K = 'extendedzoom') or (K = 'extended_zoom') then
+    Result := S^.ModExtendedZoom
+  else if K = 'borderless' then
+    Result := S^.BorderlessFullscreen
+  else if (K = 'frametime') or (K = 'frametimehud') then
+    Result := S^.ShowFrameTimeBreakdown;
+end;
+
 function LoadPortSettings(const IniPath: AnsiString): Boolean;
 var
   PathToUse: AnsiString;
@@ -547,6 +603,48 @@ begin
       else
         gPortSettings.ModExtendedZoom := ReadIniBoolFlexible(Ini, cPortSettingsSection,
           'ModExtendedZoom', gPortSettings.ModExtendedZoom);
+
+      if Ini.ValueExists(cPortSettingsSection, 'GpuSkinnedInstancing') then
+        gPortSettings.GpuSkinnedInstancing := ReadIniBoolFlexible(Ini, cPortSettingsSection,
+          'GpuSkinnedInstancing', gPortSettings.GpuSkinnedInstancing)
+      else
+        gPortSettings.GpuSkinnedInstancing := ReadIniBoolFlexible(Ini, cPortSettingsBuiltinModsSec,
+          'GpuSkinnedInstancing', gPortSettings.GpuSkinnedInstancing);
+
+      if Ini.ValueExists(cPortSettingsSection, 'AutoSkinnedLod') then
+        gPortSettings.AutoSkinnedLod := ReadIniBoolFlexible(Ini, cPortSettingsSection,
+          'AutoSkinnedLod', gPortSettings.AutoSkinnedLod)
+      else
+        gPortSettings.AutoSkinnedLod := ReadIniBoolFlexible(Ini, cPortSettingsBuiltinModsSec,
+          'AutoSkinnedLod', gPortSettings.AutoSkinnedLod);
+
+      if Ini.ValueExists(cPortSettingsSection, 'MtInstancePrep') then
+        gPortSettings.MtInstancePrep := ReadIniBoolFlexible(Ini, cPortSettingsSection,
+          'MtInstancePrep', gPortSettings.MtInstancePrep)
+      else
+        gPortSettings.MtInstancePrep := ReadIniBoolFlexible(Ini, cPortSettingsBuiltinModsSec,
+          'MtInstancePrep', gPortSettings.MtInstancePrep);
+
+      if Ini.ValueExists(cPortSettingsSection, 'RenderSimDecoupling') then
+        gPortSettings.RenderSimDecoupling := ReadIniBoolFlexible(Ini, cPortSettingsSection,
+          'RenderSimDecoupling', gPortSettings.RenderSimDecoupling)
+      else
+        gPortSettings.RenderSimDecoupling := ReadIniBoolFlexible(Ini, cPortSettingsBuiltinModsSec,
+          'RenderSimDecoupling', gPortSettings.RenderSimDecoupling);
+
+      if Ini.ValueExists(cPortSettingsSection, 'IdleMovementFastPath') then
+        gPortSettings.IdleMovementFastPath := ReadIniBoolFlexible(Ini, cPortSettingsSection,
+          'IdleMovementFastPath', gPortSettings.IdleMovementFastPath)
+      else
+        gPortSettings.IdleMovementFastPath := ReadIniBoolFlexible(Ini, cPortSettingsBuiltinModsSec,
+          'IdleMovementFastPath', gPortSettings.IdleMovementFastPath);
+
+      if Ini.ValueExists(cPortSettingsBuiltinModsSec, 'ModPerfScripts') then
+        gPortSettings.ModPerfScripts := ReadIniBoolFlexible(Ini, cPortSettingsBuiltinModsSec,
+          'ModPerfScripts', gPortSettings.ModPerfScripts)
+      else
+        gPortSettings.ModPerfScripts := ReadIniBoolFlexible(Ini, cPortSettingsSection,
+          'ModPerfScripts', gPortSettings.ModPerfScripts);
 
       NormalizePortSettings(gPortSettings);
       RecordAudioBaseline(gPortSettings);
@@ -694,11 +792,17 @@ begin
       Ini.WriteBool(cPortSettingsSection, 'KeepAssetsResidentWin64', gPortSettings.KeepAssetsResidentWin64);
       Ini.WriteInteger(cPortSettingsSection, 'ShadowUpdateInterval', gPortSettings.ShadowUpdateInterval);
       Ini.WriteBool(cPortSettingsSection, 'ShowFrameTimeBreakdown', gPortSettings.ShowFrameTimeBreakdown);
+      Ini.WriteBool(cPortSettingsSection, 'GpuSkinnedInstancing', gPortSettings.GpuSkinnedInstancing);
+      Ini.WriteBool(cPortSettingsSection, 'AutoSkinnedLod', gPortSettings.AutoSkinnedLod);
+      Ini.WriteBool(cPortSettingsSection, 'MtInstancePrep', gPortSettings.MtInstancePrep);
+      Ini.WriteBool(cPortSettingsSection, 'RenderSimDecoupling', gPortSettings.RenderSimDecoupling);
+      Ini.WriteBool(cPortSettingsSection, 'IdleMovementFastPath', gPortSettings.IdleMovementFastPath);
 
       { Persist built-in engine mod toggles under [BuiltinMods] }
       Ini.WriteBool(cPortSettingsBuiltinModsSec, 'ModReplayScrubber', gPortSettings.ModReplayScrubber);
       Ini.WriteBool(cPortSettingsBuiltinModsSec, 'ModFpsHud', gPortSettings.ModFpsHud);
       Ini.WriteBool(cPortSettingsBuiltinModsSec, 'ModExtendedZoom', gPortSettings.ModExtendedZoom);
+      Ini.WriteBool(cPortSettingsBuiltinModsSec, 'ModPerfScripts', gPortSettings.ModPerfScripts);
 
       { Keep [FastBoot] SkipHelloScreen synchronized with FastBoot }
       Ini.WriteBool(cPortSettingsFastBootSec, 'SkipHelloScreen', gPortSettings.FastBoot);
@@ -882,7 +986,10 @@ begin
        (S.ReplayMaxSnapshots <> 48) or (not S.ShowReplayHud) or S.ReplayOverlayCollapsed or
        (not S.KeepAssetsResidentWin64) or (S.ShadowUpdateInterval <> 1) or
        S.ShowFrameTimeBreakdown or (not S.ModReplayScrubber) or
-       (not S.ModFpsHud) or (not S.ModExtendedZoom) then
+       (not S.ModFpsHud) or (not S.ModExtendedZoom) or
+       (not S.GpuSkinnedInstancing) or (not S.AutoSkinnedLod) or
+       (not S.MtInstancePrep) or (not S.RenderSimDecoupling) or
+       (not S.IdleMovementFastPath) or (not S.ModPerfScripts) then
       Exit;
 
     { 2. Verify cycling helpers }
@@ -996,6 +1103,12 @@ begin
     gPortSettings.ModReplayScrubber := False;
     gPortSettings.ModFpsHud := False;
     gPortSettings.ModExtendedZoom := False;
+    gPortSettings.GpuSkinnedInstancing := False;
+    gPortSettings.AutoSkinnedLod := False;
+    gPortSettings.MtInstancePrep := False;
+    gPortSettings.RenderSimDecoupling := False;
+    gPortSettings.IdleMovementFastPath := False;
+    gPortSettings.ModPerfScripts := False;
 
     if not SavePortSettings(IniFile) then
       Exit;
@@ -1054,7 +1167,23 @@ begin
        (gPortSettings.ShadowUpdateInterval <> 2) or
        (not gPortSettings.ShowFrameTimeBreakdown) or
        gPortSettings.ModReplayScrubber or gPortSettings.ModFpsHud or
-       gPortSettings.ModExtendedZoom then
+       gPortSettings.ModExtendedZoom or
+       gPortSettings.GpuSkinnedInstancing or gPortSettings.AutoSkinnedLod or
+       gPortSettings.MtInstancePrep or gPortSettings.RenderSimDecoupling or
+       gPortSettings.IdleMovementFastPath or gPortSettings.ModPerfScripts then
+      Exit;
+
+    if PortSettingGetBoolByKey('gpu_skinned_instancing', True) or
+       PortSettingGetBoolByKey('gpuskinnedinstancing', True) or
+       PortSettingGetBoolByKey('auto_skinned_lod', True) or
+       PortSettingGetBoolByKey('mt_instance_prep', True) or
+       PortSettingGetBoolByKey('render_sim_decoupling', True) or
+       PortSettingGetBoolByKey('idle_movement_fastpath', True) or
+       PortSettingGetBoolByKey('perf_scripts', True) or
+       (not PortSettingGetBoolByKey('borderless', False)) or
+       (not PortSettingGetBoolByKey('fastshadows', False)) or
+       (not PortSettingGetBoolByKey('frametime', False)) or
+       (not PortSettingGetBoolByKey('unknown_key_xyz', True)) then
       Exit;
 
     Result := True;

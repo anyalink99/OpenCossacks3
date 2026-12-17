@@ -60,7 +60,7 @@ implementation
 
 uses
   Windows, Classes
-  {$IFNDEF UTILITY}, debug{$ENDIF};
+  {$IFNDEF UTILITY}, debug, XPortSettings{$ENDIF};
 
 type
   TScriptHookMode = (
@@ -93,6 +93,7 @@ type
     FullPath: AnsiString;
     ModId: AnsiString;
     ModName: AnsiString;
+    SettingKey: AnsiString;
     Priority: Integer;
   end;
 
@@ -316,6 +317,8 @@ begin
       end
       else if Key = 'priority' then
         ModInfo.Priority := StrToIntDef(Val, ModInfo.Priority)
+      else if Key = 'setting_key' then
+        ModInfo.SettingKey := Val
       else if Key = 'enabled' then
         IsEnabled := ParseBoolFlag(Val, True);
     end;
@@ -539,11 +542,22 @@ begin
             ModInfo.FullPath := SubDir;
             ModInfo.ModId := SR.Name;
             ModInfo.ModName := SR.Name;
+            ModInfo.SettingKey := '';
             ModInfo.Priority := 1000;
 
             ParseModIni(SubDir + 'mod.ini', ModInfo, IsEnabled);
             if not IsEnabled then
               Continue;
+            {$IFNDEF UTILITY}
+            if (ModInfo.SettingKey <> '') and
+               (not XPortSettings.PortSettingGetBoolByKey(ModInfo.SettingKey, True)) then
+            begin
+              SeenMods.Add(SubKey);
+              eLog('XScriptModHooks: skipping mod "%s" (setting_key "%s" is disabled)',
+                [ModInfo.ModId, ModInfo.SettingKey]);
+              Continue;
+            end;
+            {$ENDIF}
 
             SeenMods.Add(SubKey);
             SetLength(Mods, ModCount + 1);

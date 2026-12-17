@@ -37,7 +37,7 @@ DEFAULT_STEAM_DIRS = [
 BACKUP_NAME = "cossacks.exe.steam_backup"
 RUNTIME_FILES = ("OpenAL32.dll", "ogg.dll", "vorbis.dll", "vorbisfile.dll", "alsoft.ini")
 OC3_MODS_SUBDIR = "oc3_mods"
-HOOK_FILE_EXTS = {".script", ".inc", ".hook", ".oc3hook", ".patch", ".pas"}
+HOOK_FILE_EXTS = {".script", ".inc", ".hook", ".oc3hook", ".patch", ".pas", ".ini"}
 NON_HOOK_NAMES = {"readme", "readme.txt", "readme.md", "license", "license.txt"}
 SKIP_DIR_NAMES = {".git", "__pycache__"}
 
