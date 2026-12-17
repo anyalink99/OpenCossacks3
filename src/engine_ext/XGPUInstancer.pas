@@ -3572,7 +3572,9 @@ begin
   end;
 
   PackedMat := ModelMatrix;
-  PackedMat[0, 3] := Single(PoseRow);
+  { Numeric Integer-to-Single conversion (NEVER Single(PoseRow), which is a raw
+    32-bit bit-reinterpretation cast in Delphi/FPC producing denormal ~0.0!) }
+  PackedMat[0, 3] := PoseRow;
   PackedMat[1, 3] := 0.0;
   PackedMat[2, 3] := 0.0;
   PackedMat[3, 3] := 1.0;
@@ -5666,7 +5668,7 @@ begin
       SkinKey.WeightsTexUnit := 1;
       SkinKey.BoneIDsTexUnit := 2;
       SkinKey.HasCustColor := 1;
-      Col[0] := Single((I shr 1) and 1); Col[1] := 0.2; Col[2] := 0.8; Col[3] := 1.0;
+      Col[0] := ((I shr 1) and 1) * 1.0; Col[1] := 0.2; Col[2] := 0.8; Col[3] := 1.0;
       SkinKey.CustColorR := SingleToBits(Col[0]);
       SkinKey.CustColorG := SingleToBits(Col[1]);
       SkinKey.CustColorB := SingleToBits(Col[2]);
@@ -5675,6 +5677,8 @@ begin
         Mat, I mod 20, Col) then Exit;
     end;
     if (SkinBatcher.PendingBatchCount <> 4) or (SkinBatcher.PendingInstanceCount <> 1000) then Exit;
+    { Regression guard: verify PoseRow was converted numerically to IEEE-754 float (not bit-cast) }
+    if Abs(SkinBatcher.FSubmitted[15].Data.ModelAndPose[0, 3] - 15.0) > 1e-5 then Exit;
     SkinBatcher.PackSubmittedInstances;
     SumInstances := 0;
     for I := 0 to 3 do

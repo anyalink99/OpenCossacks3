@@ -5992,7 +5992,7 @@ begin
       KeyFollowing,
       KeyQuant,
       PoseRow,
-      Single(PoseRow),
+      PoseRow * 1.0,
       PosX,
       PosZ);
   end
@@ -6022,7 +6022,7 @@ begin
       KeyFollowing,
       KeyQuant,
       PoseRow,
-      Single(PoseRow),
+      PoseRow * 1.0,
       PosX,
       PosZ);
   end;
@@ -6362,7 +6362,7 @@ begin
                       PrepSlot^.Following,
                       PrepSlot^.QuantStep,
                       AuditPoseRow,
-                      Single(AuditPoseRow),
+                      AuditPoseRow * 1.0,
                       PrepSlot^.ModelMat[3, 0],
                       PrepSlot^.ModelMat[3, 2]);
                   end;
