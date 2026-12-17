@@ -11,19 +11,21 @@ begin
    Result := StrReplace(s, '|', '/');
 end;
 
-function OC3_AddSectionHeader(parentHnd : Integer; const id, title : String; posY, lineW : Integer) : Integer;
+function OC3_AddSectionHeader(parentHnd : Integer; const id : String; title : String; posY, lineW : Integer) : Integer;
 begin
-   _gui_CreateText('oc3_sh_' + id, parentHnd, title, gc_halParentLeft, gc_valParentTop, 14, posY, lineW, 0, gc_halLeft, gc_valTop, gc_font_serif_13, headcolor, bupdate);
+   var sTitle : String = title;
+   _gui_CreateText('oc3_sh_' + id, parentHnd, sTitle, gc_halParentLeft, gc_valParentTop, 14, posY, lineW, 0, gc_halLeft, gc_valTop, gc_font_serif_13, headcolor, bupdate);
    _gui_CreateMetalLine('oc3_div_' + id, parentHnd, gc_halParentLeft, gc_valParentTop, 10, posY+20, lineW, 0, False, bupdate);
    Result := posY + 28;
 end;
 
-function OC3_AddCheckBox(parentHnd : Integer; const id, caption : String; bChecked : Boolean; posX, posY, colW, tag : Integer) : Integer;
+function OC3_AddCheckBox(parentHnd : Integer; const id : String; caption : String; bChecked : Boolean; posX, posY, colW, tag : Integer) : Integer;
 begin
-   var cb : Integer = _gui_CreateCheckBox(id, parentHnd, bChecked, gc_halParentLeft, gc_valParentTop, posX+2, posY, eventstate, caption, tag, bupdate);
-   SetGUIElementHint(cb, caption);
+   var sCap : String = caption;
+   var cb : Integer = _gui_CreateCheckBox(id, parentHnd, bChecked, gc_halParentLeft, gc_valParentTop, posX+2, posY, eventstate, sCap, tag, bupdate);
+   SetGUIElementHint(cb, sCap);
    SetGUIElementLogicWidth(cb, colW - 8);
-   _gui_CreateText('t', cb, caption, gc_halParentLeft, gc_valParentTop, 28, 1, colW - 34, 0, gc_halLeft, gc_valTop, gc_font_serif_12, btncolor, bupdate);
+   _gui_CreateText('t', cb, sCap, gc_halParentLeft, gc_valParentTop, 28, 1, colW - 34, 0, gc_halLeft, gc_valTop, gc_font_serif_12, btncolor, bupdate);
    Result := cb;
 end;
 ---end---

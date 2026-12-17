@@ -300,7 +300,7 @@ procedure GetPickedObjectsSnapshot(out SelCount: Integer; out SelHash: PtrUInt);
 
 implementation
 
-uses OSWUtils, XDMScript, XStateMachineLibrary, XHash, XMisc, SysUtils, StrUtils, debug, XRecordManager, OSWApplicationFileIO{$IFDEF CPUX86_64}{$IFDEF FPC}, XScriptHandleTable, XScriptBytecodeVM, XScriptModHooks{$IFNDEF LINUX}, XScriptJIT64{$ENDIF}{$ENDIF}{$ENDIF}{$IFDEF FPC}{$IFNDEF LINUX}, XScriptPerfTelemetry, XProject, XManager, XPicked{$ENDIF}{$ENDIF};
+uses OSWUtils, XDMScript, XStateMachineLibrary, XHash, XMisc, SysUtils, StrUtils, debug, XRecordManager, OSWApplicationFileIO{$IFDEF CPUX86_64}{$IFDEF FPC}, XScriptHandleTable, XScriptBytecodeVM, XScriptModHooks{$IFNDEF LINUX}, XScriptJIT64{$ENDIF}{$ENDIF}{$ENDIF}{$IFDEF FPC}{$IFNDEF LINUX}, XScriptPerfTelemetry, XProject, XManager, XPicked, XDiagnostics{$ENDIF}{$ENDIF};
 
 function FastLowerHash(const S: AnsiString): LongWord; {$IFDEF FPC}inline;{$ENDIF}
 var
@@ -2084,8 +2084,19 @@ begin
       begin
         {$IFNDEF UTILITY}
         eLog('XScriptModHooks: compile failed for hooked state [%s], falling back to unhooked script', [FName]);
+        {$IFNDEF LINUX}
+        DiagLog('HOOKS', Format('Compile failed for hooked state [%s] (falling back to vanilla):', [FName]));
+        {$ENDIF}
         for MsgIdx := 0 to DMScript.Messages.Count - 1 do
+        begin
           eLog('  [%s] %s', [FName, DMScript.Messages[MsgIdx]]);
+          {$IFNDEF LINUX}
+          DiagLog('HOOKS', Format('  [%s] %s', [FName, DMScript.Messages[MsgIdx]]));
+          {$ENDIF}
+        end;
+        {$IFNDEF LINUX}
+        DiagFlushLog;
+        {$ENDIF}
         {$ENDIF}
         if (FProgram <> nil) and (FProgram <> DMScript.FFramework) then
           FProgram.Free;

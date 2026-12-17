@@ -109,6 +109,9 @@ function GetALFormat(Sampling: TOSWSoundSampling): Integer; // @addr $5710D0
 procedure VectorToOpenALVector(const Value: TVector; var Converted: TVector); // @addr $571114
 
 function IsOpenALExists: Boolean; // @addr $570BE8
+{$IFDEF FPC}
+procedure OpenALShutdownForExit;
+{$ENDIF}
 
 implementation
 
@@ -714,6 +717,37 @@ begin
   end;
 end;
 { @end $57119C }
+
+{$IFDEF FPC}
+{ Close the OpenAL context and device before ExitProcess. OpenAL Soft calls
+  abort() while the DLL unloads if its device (and the mixer thread that
+  ExitProcess has already killed) is still open, so every normal exit ended in
+  a WER crash report. Safe to call when sound was never started or was already
+  shut down. }
+procedure OpenALShutdownForExit;
+var
+  Ctx: PALCcontext;
+  Dev: PALCdevice;
+begin
+  try
+    if not Assigned(alcGetCurrentContext) then
+      Exit;
+    Ctx := alcGetCurrentContext();
+    if Ctx = nil then
+      Exit;
+    Dev := nil;
+    if Assigned(alcGetContextsDevice) then
+      Dev := alcGetContextsDevice(Ctx);
+    if Assigned(alcMakeContextCurrent) then
+      alcMakeContextCurrent(nil);
+    if Assigned(alcDestroyContext) then
+      alcDestroyContext(Ctx);
+    if (Dev <> nil) and Assigned(alcCloseDevice) then
+      alcCloseDevice(Dev);
+  except
+  end;
+end;
+{$ENDIF}
 
 { @routine $5712F4 TOSWSMOpenAL_DoDeactivate }
 procedure TOSWSMOpenAL.DoDeactivate;

@@ -47,6 +47,9 @@ type
     procedure DoCreateContext(Device: TOSWDeviceContext); override; // @addr $578704 @slot $0C
     procedure DoCreateMemoryContext(Device: TOSWDeviceContext; Width, Height, BufferCount: Integer); override; // @addr $578C78 @slot $10
     function DoShareLists(Context: TOSWContext): Boolean; override; // @addr $5791AC @slot $14
+    {$IFDEF FPC}
+    function FindShareGroupPeer: TOSWWin32Context;
+    {$ENDIF}
     procedure DoDestroyContext; override; // @addr $579248 @slot $18
     procedure DoActivate; override; // @addr $57930C @slot $1C
     procedure DoDeactivate; override; // @addr $579430 @slot $20
@@ -542,9 +545,27 @@ var
   ShareRC: OSWOpenGLTokens.HGLRC;
   SharedOnCreate: Boolean;
   I: Integer;
+{$IFDEF FPC}
+  Rehome: TOSWWin32Context;
+{$ENDIF}
 begin
   FRenderContext := 0;
   SharedOnCreate := False;
+  {$IFDEF FPC}
+  { Recreating a context (the viewer window is recreated on some resizes):
+    contexts created later shared their objects with the old one, and the
+    VBOs, textures and shaders they own are drawn here. Create the new context
+    in the same share group, otherwise those names are empty objects here and
+    the driver reads vertices from address 0. Sharing at creation also works
+    when the Steam overlay has already put objects into the new context. }
+  if (not FTemporaryContext) and ((FShareContext = nil) or (FShareContext = Self) or
+    (FShareContext.FRenderContext = 0)) then
+  begin
+    Rehome := FindShareGroupPeer;
+    if Rehome <> nil then
+      FShareContext := Rehome;
+  end;
+  {$ENDIF}
   if (not FTemporaryContext) and WGL_ARB_create_context and WGL_ARB_create_context_profile and
     Assigned(wglCreateContextAttribsARB) then
   begin
@@ -934,6 +955,43 @@ begin
   end;
 end;
 { @end $578C78 }
+
+{$IFDEF FPC}
+{ A live context to share objects with when this one is recreated: one that
+  was created sharing with this context, else any other live context (the
+  engine keeps all of its contexts in one share group). }
+function TOSWWin32Context.FindShareGroupPeer: TOSWWin32Context;
+var
+  List: TList;
+  I: Integer;
+  C: TOSWWin32Context;
+begin
+  Result := nil;
+  if Manager = nil then
+    Exit;
+  List := TList.Create;
+  try
+    Manager.GetContexts(List);
+    for I := 0 to List.Count - 1 do
+    begin
+      if (TObject(List[I]) is TOSWWin32Context) and (List[I] <> Pointer(Self)) then
+      begin
+        C := TOSWWin32Context(List[I]);
+        if (C.FRenderContext <> 0) and (not C.FTemporaryContext) and
+          ((C.FShareContext = Self) or (C.FSharedContexts.IndexOf(Self) >= 0)) then
+        begin
+          Result := C;
+          Exit;
+        end;
+        if (Result = nil) and (C.FRenderContext <> 0) and (not C.FTemporaryContext) then
+          Result := C;
+      end;
+    end;
+  finally
+    List.Free;
+  end;
+end;
+{$ENDIF}
 
 { @routine $5791AC TOSWWin32Context_DoShareLists }
 function TOSWWin32Context.DoShareLists(Context: TOSWContext): Boolean;

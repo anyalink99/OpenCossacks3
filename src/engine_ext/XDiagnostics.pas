@@ -44,7 +44,7 @@ type
 {$ENDIF}
 
 const
-  cOpenCossacks3Version = '0.3.0';
+  cOpenCossacks3Version = '0.3.1';
   cOpenCossacks3Repo    = 'anyalink99/OpenCossacks3';
 
 function DiagGetExeDirWide: UnicodeString;
@@ -945,13 +945,34 @@ begin
 end;
 
 procedure DiagSetSaveDir(const SaveDir: AnsiString);
+var
+  Utf8Dir: AnsiString;
+  WLen, U8Len: Integer;
+  WBuf: UnicodeString;
 begin
   try
+    Utf8Dir := SaveDir;
+    if (Length(SaveDir) > 0) and
+       (MultiByteToWideChar(CP_UTF8, $00000008, PAnsiChar(SaveDir), Length(SaveDir), nil, 0) <= 0) then
+    begin
+      WLen := MultiByteToWideChar(CP_ACP, 0, PAnsiChar(SaveDir), Length(SaveDir), nil, 0);
+      if WLen > 0 then
+      begin
+        SetLength(WBuf, WLen);
+        MultiByteToWideChar(CP_ACP, 0, PAnsiChar(SaveDir), Length(SaveDir), PWideChar(WBuf), WLen);
+        U8Len := WideCharToMultiByte(CP_UTF8, 0, PWideChar(WBuf), WLen, nil, 0, nil, nil);
+        if U8Len > 0 then
+        begin
+          SetLength(Utf8Dir, U8Len);
+          WideCharToMultiByte(CP_UTF8, 0, PWideChar(WBuf), WLen, PAnsiChar(Utf8Dir), U8Len, nil, nil);
+        end;
+      end;
+    end;
     EnsureDiagLock;
     EnterCriticalSection(GDiagLock);
     try
-      GDiagSaveDir := SaveDir;
-      AppendTimelineUnlocked('PATHS', 'SaveDir=' + SaveDir);
+      GDiagSaveDir := Utf8Dir;
+      AppendTimelineUnlocked('PATHS', 'SaveDir=' + Utf8Dir);
     finally
       LeaveCriticalSection(GDiagLock);
     end;

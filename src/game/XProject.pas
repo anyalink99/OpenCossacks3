@@ -334,7 +334,7 @@ implementation
   {$ENDIF}
 {$ENDIF}
 
-uses XLanManager, XLan, XSeasonType, OSWKeyboard, OSWUtils, XHardwareUtils, XPattern, dsBase, XGameObject, Math, StrUtils, OSWOpenGL, OSWState, XMath, XTerrainBorders, XWorld, XButton, XTile, XMiniMap, XPHDR, XHighlight, XLODActor, XLODActorLibrary, XMaterialLibraryInterface, XStateMachine, DDS, OSWFileOSM, OSWTexture, OSWFullScreenViewer, OSWScreen, XWater, XLightShader, XShadowMap, XHorizonRender, XTopology, XParticleFX, OSWApplicationFileIO, SysUtils, OSWFileStream, XHash, XDMScript, XGroupDataViewer, OSWSound, XFont, XProgressBarCollection, XMapCover, debug, XLightPatterns, XArrowBrush, XStretchBrush, OSWCrossPlatform, XMisc{$IFDEF FPC}{$IFNDEF LINUX}, OSWGui, OSWVectorFileObjects, XPortSettings, XReplayLiveOverlay, XNativeSettingsInjector, XScriptJIT64, XReplayScrubber, XBuiltinMods, XLiveModSwitcher, XScriptPerfTelemetry, XGPUInstancer, XDiagnostics, XAutoUpdater, XScriptModHooks{$ENDIF}{$ENDIF};
+uses XLanManager, XLan, XSeasonType, OSWKeyboard, OSWUtils, XHardwareUtils, XPattern, dsBase, XGameObject, Math, StrUtils, OSWOpenGL, OSWState, XMath, XTerrainBorders, XWorld, XButton, XTile, XMiniMap, XPHDR, XHighlight, XLODActor, XLODActorLibrary, XMaterialLibraryInterface, XStateMachine, DDS, OSWFileOSM, OSWTexture, OSWFullScreenViewer, OSWScreen, XWater, XLightShader, XShadowMap, XHorizonRender, XTopology, XParticleFX, OSWApplicationFileIO, SysUtils, OSWFileStream, XHash, XDMScript, XGroupDataViewer, OSWSound, XFont, XProgressBarCollection, XMapCover, debug, XLightPatterns, XArrowBrush, XStretchBrush, OSWCrossPlatform, XMisc{$IFDEF FPC}{$IFNDEF LINUX}, OSWGui, OSWVectorFileObjects, XPortSettings, XReplayLiveOverlay, XNativeSettingsInjector, XScriptJIT64, XReplayScrubber, XBuiltinMods, XLiveModSwitcher, XScriptPerfTelemetry, XGPUInstancer, XDiagnostics, XAutoUpdater, XScriptModHooks{$IFDEF CPUX86_64}, XSteamStub64{$ENDIF}{$ENDIF}{$ENDIF};
 
 var
   gLastLoadingProgressPumpMs: {$IFDEF FPC}QWord{$ELSE}DWORD{$ENDIF} = 0;
@@ -880,6 +880,16 @@ begin
     DiagSetGpuInfo(VStr, RStr, VerStr);
   end;
   DiagSetModsStatus(ScriptModHooksCount, ScriptModHooksModCount, LiveModCount, '');
+  {$IFDEF CPUX86_64}
+  begin
+    if Steam64GetStatus.SteamInitialized then
+      DiagSetSteamStatus(True, 'mode=steam_api64, dll=' + Steam64GetStatus.LoadedDllPath)
+    else if Steam64GetStatus.IsOfflineFallback then
+      DiagSetSteamStatus(False, 'offline fallback (' + Steam64GetStatus.LastErrorMessage + ')')
+    else
+      DiagSetSteamStatus(False, 'not initialized');
+  end;
+  {$ENDIF}
   SyncDiagnosticsPerfSummary;
   DiagFlushLog;
   if (S <> nil) and S^.AutoCheckUpdates and (not HasProjectCliSwitch('-noupdate')) then

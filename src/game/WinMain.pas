@@ -421,7 +421,15 @@ begin
       SetBounds(0, 0, GetSystemMetrics(SM_CXSCREEN), GetSystemMetrics(SM_CYSCREEN));
   end;
   if HandleAllocated then
+  begin
     LiveModRegisterMainWindow(Handle);
+    if not IsIconic(Handle) then
+    begin
+      ShowWindow(Handle, SW_SHOWNORMAL);
+      SetWindowPos(Handle, HWND_TOP, 0, 0, 0, 0, SWP_NOMOVE or SWP_NOSIZE or SWP_SHOWWINDOW);
+      Windows.SetForegroundWindow(Handle);
+    end;
+  end;
 {$ENDIF}
 {$ENDIF}
   SetFocus;
@@ -1596,7 +1604,15 @@ end;
 procedure TMainForm.FormShow(Sender: TObject);
 begin
   if HandleAllocated then
+  begin
     LiveModRegisterMainWindow(Handle);
+    if not IsIconic(Handle) then
+    begin
+      ShowWindow(Handle, SW_SHOWNORMAL);
+      SetWindowPos(Handle, HWND_TOP, 0, 0, 0, 0, SWP_NOMOVE or SWP_NOSIZE or SWP_SHOWWINDOW);
+      Windows.SetForegroundWindow(Handle);
+    end;
+  end;
   if (not FStartedRunMode) and Assigned(Project) and (Project.FProjectMode <> pmRun) and HandleAllocated then
     PostMessage(Handle, WM_START_ENGINE, 0, 0);
 end;

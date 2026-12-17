@@ -336,6 +336,9 @@ type
     function ContextCount: Integer; // @addr $4C1C64
     procedure RegisterContext(Context: TOSWContext); // @addr $4C1C80
     procedure UnregisterContext(Context: TOSWContext); // @addr $4C1D38
+    {$IFDEF FPC}
+    procedure GetContexts(List: TList);
+    {$ENDIF}
     procedure ContextCreatedBy(Context: TOSWContext); // @addr $4C1DF0
     procedure DestroyingContextBy(Context: TOSWContext); // @addr $4C1E34
     procedure Terminate; // @addr $4C1EE4
@@ -2042,6 +2045,23 @@ begin
     end;
 end;
 { @end $4C1D38 }
+
+{$IFDEF FPC}
+procedure TOSWContextManager.GetContexts(List: TList);
+var
+  I: Integer;
+  Locked: TList;
+begin
+  List.Clear;
+  Locked := FContexts.LockList;
+  try
+    for I := 0 to Locked.Count - 1 do
+      List.Add(Locked[I]);
+  finally
+    FContexts.UnlockList;
+  end;
+end;
+{$ENDIF}
 
 { @routine $4C1DF0 TOSWContextManager_ContextCreatedBy }
 procedure TOSWContextManager.ContextCreatedBy(Context: TOSWContext);
