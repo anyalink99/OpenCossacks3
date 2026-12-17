@@ -487,11 +487,13 @@ end;
 
 procedure LoadAllHooksLocked;
 var
-  Roots: array[0..3] of AnsiString;
+  Roots: array[0..5] of AnsiString;
   SeenRoots, SeenMods, HookFiles: TStringList;
   Mods: array of TScriptModFolder;
   ModCount, R, I, F: Integer;
   ExeDir, CwdDir, RootPath, NormRoot, SubDir, SubKey: AnsiString;
+  WExeBuf: array[0..MAX_PATH] of WideChar;
+  WExeLen: DWORD;
   SR: TSearchRec;
   ModInfo: TScriptModFolder;
   IsEnabled: Boolean;
@@ -499,13 +501,20 @@ begin
   SetLength(gHooks, 0);
   gModCount := 0;
 
-  ExeDir := IncludeTrailingPathDelimiter(ExtractFilePath(ParamStr(0)));
+  FillChar(WExeBuf, SizeOf(WExeBuf), 0);
+  WExeLen := GetModuleFileNameW(0, @WExeBuf[0], MAX_PATH);
+  if (WExeLen > 0) and (WExeLen < MAX_PATH) then
+    ExeDir := IncludeTrailingPathDelimiter(ExtractFilePath(AnsiString(UnicodeString(PWideChar(@WExeBuf[0])))))
+  else
+    ExeDir := IncludeTrailingPathDelimiter(ExtractFilePath(ParamStr(0)));
   CwdDir := IncludeTrailingPathDelimiter(GetCurrentDir);
 
   Roots[0] := ExeDir + 'win64\oc3_mods\';
   Roots[1] := ExeDir + 'oc3_mods\';
   Roots[2] := CwdDir + 'win64\oc3_mods\';
   Roots[3] := CwdDir + 'oc3_mods\';
+  Roots[4] := 'win64\oc3_mods\';
+  Roots[5] := 'oc3_mods\';
 
   SeenRoots := TStringList.Create;
   SeenMods := TStringList.Create;

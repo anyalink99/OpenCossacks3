@@ -1061,13 +1061,28 @@ end;
 function OSWGetAppSaveDirectoryPath: AnsiString;
 var
   Parser: TOSWParserEx;
+  {$IFDEF FPC}{$IFNDEF LINUX}
+  WBuf: array[0..MAX_PATH] of WideChar;
+  {$ENDIF}{$ENDIF}
 begin
   {$IFDEF LINUX}
   Result := GetUserDir;
   {$ELSE}
+  {$IFDEF FPC}
+  FillChar(WBuf, SizeOf(WBuf), 0);
+  if SHGetSpecialFolderPathW(0, @WBuf[0], CSIDL_PERSONAL, False) then
+    Result := AnsiString(UnicodeString(PWideChar(@WBuf[0])))
+  else
+  begin
+    SetLength(Result, 256);
+    SHGetSpecialFolderPath(0, PChar(Result), CSIDL_PERSONAL, False);
+    SetLength(Result, StrLen(PChar(Result)));
+  end;
+  {$ELSE}
   SetLength(Result, 256);
   SHGetSpecialFolderPath(0, PChar(Result), CSIDL_PERSONAL, False);
   SetLength(Result, StrLen(PChar(Result)));
+  {$ENDIF}
   if not OSWDirectoryExists(Result) then
   begin
     Result := ExtractFilePath(Application.ExeName);

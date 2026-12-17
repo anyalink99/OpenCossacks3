@@ -204,6 +204,7 @@ end;
 function CachedDiskFileExists(const FileName: AnsiString): Boolean;
 var
   NormKey: AnsiString;
+  WPath: UnicodeString;
   H, Slot, StartGen: LongWord;
   Attrs: DWORD;
 begin
@@ -244,7 +245,8 @@ begin
     LeaveCriticalSection(GFileExistsCacheLock);
   end;
 
-  Attrs := Windows.GetFileAttributesA(PAnsiChar(FileName));
+  WPath := UnicodeString(FileName);
+  Attrs := Windows.GetFileAttributesW(PWideChar(WPath));
   Result := (Attrs <> cInvalidFileAttributes) and ((Attrs and FILE_ATTRIBUTE_DIRECTORY) = 0);
 
   if gPortSettings.FastParserAndIO and GFileExistsCacheReady then
