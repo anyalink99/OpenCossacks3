@@ -37,6 +37,7 @@ type
     {$IFDEF FPC}{$IFNDEF LINUX}
     FDecoupleInit: Boolean;
     FHadRenderOnlySinceLastSim: Boolean;
+    FPrevMouseButtonsDown: Boolean;
     FLastRenderTime: Double;
     FLastSimStartQpc: Int64;
     FLastSimEndQpc: Int64;
@@ -855,6 +856,7 @@ begin
   {$IFDEF FPC}{$IFNDEF LINUX}
   FDecoupleInit := False;
   FHadRenderOnlySinceLastSim := False;
+  FPrevMouseButtonsDown := False;
   FLastRenderTime := 0;
   FLastSimStartQpc := 0;
   FLastSimEndQpc := 0;
@@ -1102,9 +1104,10 @@ var
   {$IFDEF FPC}
   {$IFNDEF LINUX}
   TickStart: DWORD;
-  CanDecouple, RunFullSim, UseCamOverride: Boolean;
+  CanDecouple, RunFullSim, UseCamOverride, MouseButtonsDown: Boolean;
   MinSimIntervalSec, MinRenderWindowSec: Double;
   ElapsedSinceSimStart, ElapsedSinceSimEnd: Double;
+  LastSimDurSec, TargetRenderWindowSec, DecoupleAlpha: Double;
   RenderDeltaTime, NowTime: Double;
   NowQpc, SimStartQpc, SimPreEndQpc, PostStartQpc, SimEndQpc: Int64;
   ThisSimMs, FullTickMs: Single;
@@ -1185,29 +1188,63 @@ begin
 
     RunFullSim := True;
     if CanDecouple and FDecoupleInit and (CounterFrequency > 0) and
-       (FLastSimStartQpc > 0) and (FSmoothedFullSimMs > 2.5) then
+       (FLastSimStartQpc > 0) and (FSmoothedFullSimMs > 2.0) then
     begin
-      if FSmoothedFullSimMs <= 8.0 then
+      if FSmoothedFullSimMs <= 6.0 then
       begin
         MinSimIntervalSec := 0.016667;   { 60 Hz sim, unlocked render }
-        MinRenderWindowSec := 0.0;
+        MinRenderWindowSec := 0.008;     { at least 8 ms of render-only frames after sim ends }
       end
       else
       begin
         MinSimIntervalSec := 0.033333;   { 30 Hz sim (native C3 tick rate), unlocked render }
-        if FSmoothedFullSimMs > 16.0 then
-          MinRenderWindowSec := 0.016667 { guarantee smooth render window in mega-battles }
-        else
-          MinRenderWindowSec := 0.0;
+        MinRenderWindowSec := FSmoothedFullSimMs * 0.001 * 2.0;
+        if MinRenderWindowSec < 0.025 then
+          MinRenderWindowSec := 0.025
+        else if MinRenderWindowSec > 0.060 then
+          MinRenderWindowSec := 0.060;
       end;
+      { Keep drag-box selection, orders, and unit-control HUD snappy while mouse buttons are active or just released. }
+      MouseButtonsDown := (Windows.GetAsyncKeyState(VK_LBUTTON) < 0) or
+                          (Windows.GetAsyncKeyState(VK_RBUTTON) < 0);
+      if (MouseButtonsDown or FPrevMouseButtonsDown) and (MinRenderWindowSec > 0.016) then
+        MinRenderWindowSec := 0.016;
+      FPrevMouseButtonsDown := MouseButtonsDown;
+
       OSWCrossPlatform.QueryPerformanceCounter(NowQpc);
       ElapsedSinceSimStart := (NowQpc - FLastSimStartQpc) / CounterFrequency;
       ElapsedSinceSimEnd := (NowQpc - FLastSimEndQpc) / CounterFrequency;
+      gSimDecoupleActive := True;
       if (ElapsedSinceSimStart >= 0.0) and (ElapsedSinceSimEnd >= 0.0) and
          (ElapsedSinceSimStart < 0.25) and
          ((ElapsedSinceSimStart < MinSimIntervalSec) or
           (ElapsedSinceSimEnd < MinRenderWindowSec)) then
+      begin
         RunFullSim := False;
+        LastSimDurSec := (FLastSimEndQpc - FLastSimStartQpc) / CounterFrequency;
+        if LastSimDurSec < 0.0 then
+          LastSimDurSec := 0.0;
+        TargetRenderWindowSec := MinSimIntervalSec - LastSimDurSec;
+        if MinRenderWindowSec > TargetRenderWindowSec then
+          TargetRenderWindowSec := MinRenderWindowSec;
+        if TargetRenderWindowSec > 0.0001 then
+          DecoupleAlpha := ElapsedSinceSimEnd / TargetRenderWindowSec
+        else
+          DecoupleAlpha := 1.0;
+        if DecoupleAlpha < 0.0 then
+          DecoupleAlpha := 0.0
+        else if DecoupleAlpha > 1.0 then
+          DecoupleAlpha := 1.0;
+        gSimDecoupleAlpha := DecoupleAlpha;
+      end
+      else
+        gSimDecoupleAlpha := 1.0;
+    end
+    else
+    begin
+      FPrevMouseButtonsDown := False;
+      gSimDecoupleActive := False;
+      gSimDecoupleAlpha := 1.0;
     end;
 
     if not RunFullSim then
@@ -1273,7 +1310,19 @@ begin
           FProgressTime.NewTime := FLastTime + FProgressTime.DeltaTime;
         end;
         CurrentTime := FProgressTime.NewTime;
-      end;
+      end
+      {$IFDEF FPC}
+      {$IFNDEF LINUX}
+      else if (FMaxDeltaTime <= 0) and FHadRenderOnlySinceLastSim and
+              (not FProgressPaused) and (FProgressTime.DeltaTime > 0.1) then
+      begin
+        FOriginTime := (FProgressTime.DeltaTime - 0.1) / FTimeMultiplier + FOriginTime;
+        FProgressTime.DeltaTime := 0.1;
+        FProgressTime.NewTime := FLastTime + FProgressTime.DeltaTime;
+        CurrentTime := FProgressTime.NewTime;
+      end
+      {$ENDIF}
+      {$ENDIF};
       RemainingTime := FProgressTime.DeltaTime;
       if FFixedDeltaTime > 0 then FProgressTime.DeltaTime := FFixedDeltaTime;
       ProgressEvents := 0;
@@ -1401,8 +1450,11 @@ begin
         begin
           FDecoupleInit := False;
           FHadRenderOnlySinceLastSim := False;
+          FPrevMouseButtonsDown := False;
           FLastSimStartQpc := 0;
           FLastSimEndQpc := 0;
+          gSimDecoupleActive := False;
+          gSimDecoupleAlpha := 1.0;
           if FProgressPaused then
             FSmoothedFullSimMs := 0.0;
         end;
@@ -1478,11 +1530,14 @@ begin
   {$IFDEF FPC}{$IFNDEF LINUX}
   FDecoupleInit := False;
   FHadRenderOnlySinceLastSim := False;
+  FPrevMouseButtonsDown := False;
   FLastRenderTime := 0;
   FLastSimStartQpc := 0;
   FLastSimEndQpc := 0;
   FSmoothedFullSimMs := 0;
   FLastPostSimMs := 0;
+  gSimDecoupleActive := False;
+  gSimDecoupleAlpha := 1.0;
   {$ENDIF}{$ENDIF}
 end;
 { @end $50B6F8 }

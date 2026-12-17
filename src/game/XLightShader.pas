@@ -177,7 +177,6 @@ type
     FInstSkinnedProjLoc: Integer;
     FInstSkinnedBoneTexLoc: Integer;
     FInstSkinnedBoneTexInvSizeLoc: Integer;
-    FInstSkinnedFastFragLoc: Integer;
     FInstSkinnedEnvLocs: array[TXShaderRegister] of Integer;
     FInstSkinnedUniformLocs: array of Integer;
     FInstSkinnedCustColorUniformIdx: Integer;
@@ -340,7 +339,6 @@ function StringToShaderType(Value: AnsiString): TXShaderType; // @addr $858A40
 {$IFDEF FPC}{$IFNDEF LINUX}
 function GenerateInstancedVertexSource(const OrigVS: AnsiString): AnsiString;
 function GenerateInstancedSkinnedVertexSource(const OrigVS: AnsiString): AnsiString;
-function GenerateInstancedSkinnedFragmentSource(const OrigFS: AnsiString): AnsiString;
 {$ENDIF}{$ENDIF}
 
 implementation
@@ -1152,7 +1150,6 @@ begin
   FInstSkinnedProjLoc := -1;
   FInstSkinnedBoneTexLoc := -1;
   FInstSkinnedBoneTexInvSizeLoc := -1;
-  FInstSkinnedFastFragLoc := -1;
   for Reg := Low(TXShaderRegister) to High(TXShaderRegister) do
     FInstSkinnedEnvLocs[Reg] := -1;
   FInstSkinnedUniformLocs := nil;
@@ -2333,305 +2330,6 @@ begin
   Result := OutBuf;
 end;
 
-function GenerateInstancedSkinnedFragmentSource(const OrigFS: AnsiString): AnsiString;
-const
-  cFastFragUniform = #10 + 'uniform int uInstFastFrag;' + #10;
-  cFastShadowPrefix =
-    '{ if(uInstFastFrag!=0){ float sh=shadow2DProj(texShadow, gl_TexCoord[3]).r<0.999?0.0:1.0;' +
-    ' color.xyz*=(sh+shadowColor.xyz*(1.0-sh)).xyz; } else {';
-  cFastShadowSuffix = '} }';
-var
-  Len, P, LineStart, LineEnd, TokStart, HeaderEnd, Look, IdentStart, IdentEnd: Integer;
-  SemiPos, BlockStart, BlockEnd, Depth, ScanPos, ShadowCalls: Integer;
-  OutBuf, BlockStr, ExprStr: AnsiString;
-  OutLen, OutCap: Integer;
-  Ident: AnsiString;
-  AnyModified: Boolean;
-
-  procedure AppendRange(FromIdx, ToIdx: Integer);
-  var
-    AddLen, NeedLen: Integer;
-  begin
-    AddLen := ToIdx - FromIdx + 1;
-    if AddLen <= 0 then Exit;
-    NeedLen := OutLen + AddLen;
-    if NeedLen > OutCap then
-    begin
-      while OutCap < NeedLen do
-        OutCap := OutCap shl 1;
-      SetLength(OutBuf, OutCap);
-    end;
-    Move(OrigFS[FromIdx], OutBuf[OutLen + 1], AddLen);
-    OutLen := NeedLen;
-  end;
-
-  procedure AppendStr(const S: AnsiString);
-  var
-    AddLen, NeedLen: Integer;
-  begin
-    AddLen := Length(S);
-    if AddLen <= 0 then Exit;
-    NeedLen := OutLen + AddLen;
-    if NeedLen > OutCap then
-    begin
-      while OutCap < NeedLen do
-        OutCap := OutCap shl 1;
-      SetLength(OutBuf, OutCap);
-    end;
-    Move(S[1], OutBuf[OutLen + 1], AddLen);
-    OutLen := NeedLen;
-  end;
-
-begin
-  Result := OrigFS;
-  Len := Length(OrigFS);
-  if Len = 0 then Exit;
-
-  { 1. Scan past leading #version, #extension, precision, whitespace, and comments }
-  HeaderEnd := 0;
-  P := 1;
-  while P <= Len do
-  begin
-    LineStart := P;
-    LineEnd := P;
-    while (LineEnd <= Len) and (OrigFS[LineEnd] <> #10) do
-      Inc(LineEnd);
-    if LineEnd <= Len then Inc(LineEnd);
-
-    TokStart := LineStart;
-    while (TokStart < LineEnd) and (OrigFS[TokStart] in [' ', #9, #13, #10]) do
-      Inc(TokStart);
-
-    if TokStart >= LineEnd then
-    begin
-      HeaderEnd := LineEnd - 1;
-      P := LineEnd;
-    end
-    else if (TokStart + 1 < LineEnd) and (OrigFS[TokStart] = '/') and (OrigFS[TokStart + 1] = '/') then
-    begin
-      HeaderEnd := LineEnd - 1;
-      P := LineEnd;
-    end
-    else if (TokStart + 1 <= Len) and (OrigFS[TokStart] = '/') and (OrigFS[TokStart + 1] = '*') then
-    begin
-      P := TokStart + 2;
-      while (P + 1 <= Len) and not ((OrigFS[P] = '*') and (OrigFS[P + 1] = '/')) do
-        Inc(P);
-      if P + 1 <= Len then Inc(P, 2) else P := Len + 1;
-      while (P <= Len) and (OrigFS[P] in [' ', #9, #13, #10]) do
-        Inc(P);
-      HeaderEnd := P - 1;
-    end
-    else if StartsWithToken(OrigFS, TokStart, '#version') or
-            StartsWithToken(OrigFS, TokStart, '#extension') or
-            StartsWithToken(OrigFS, TokStart, 'precision') then
-    begin
-      HeaderEnd := LineEnd - 1;
-      P := LineEnd;
-    end
-    else
-      Break;
-  end;
-
-  { 2. Single-pass token transform adding fast far-LOD paths guarded by uInstFastFrag }
-  OutCap := Len + 512;
-  if OutCap < 1024 then OutCap := 1024;
-  SetLength(OutBuf, OutCap);
-  OutLen := 0;
-
-  if HeaderEnd > 0 then
-    AppendRange(1, HeaderEnd);
-  AppendStr(cFastFragUniform);
-
-  AnyModified := False;
-  P := HeaderEnd + 1;
-  while P <= Len do
-  begin
-    if (P + 1 <= Len) and (OrigFS[P] = '/') and (OrigFS[P + 1] = '/') then
-    begin
-      TokStart := P;
-      while (P <= Len) and (OrigFS[P] <> #10) do
-        Inc(P);
-      if P <= Len then Inc(P);
-      AppendRange(TokStart, P - 1);
-      Continue;
-    end;
-
-    if (P + 1 <= Len) and (OrigFS[P] = '/') and (OrigFS[P + 1] = '*') then
-    begin
-      TokStart := P;
-      Inc(P, 2);
-      while (P + 1 <= Len) and not ((OrigFS[P] = '*') and (OrigFS[P + 1] = '/')) do
-        Inc(P);
-      if P + 1 <= Len then Inc(P, 2) else P := Len + 1;
-      AppendRange(TokStart, P - 1);
-      Continue;
-    end;
-
-    if IsGLSLIdentStart(OrigFS[P]) then
-    begin
-      IdentStart := P;
-      Inc(P);
-      while (P <= Len) and IsGLSLIdentChar(OrigFS[P]) do
-        Inc(P);
-      IdentEnd := P - 1;
-      Ident := Copy(OrigFS, IdentStart, IdentEnd - IdentStart + 1);
-
-      if Ident = 'edgescale' then
-      begin
-        { Skip expensive pow/log2 rim-light bias() when uInstFastFrag != 0 }
-        Look := P;
-        while (Look <= Len) and (OrigFS[Look] in [' ', #9, #13, #10]) do
-          Inc(Look);
-        if (Look <= Len) and (OrigFS[Look] = '=') and
-           ((Look + 1 > Len) or (OrigFS[Look + 1] <> '=')) then
-        begin
-          Inc(Look);
-          while (Look <= Len) and (OrigFS[Look] in [' ', #9, #13, #10]) do
-            Inc(Look);
-          if StartsWithToken(OrigFS, Look, 'max') then
-          begin
-            SemiPos := Look;
-            while (SemiPos <= Len) and not (OrigFS[SemiPos] in [';', '{', '}']) do
-              Inc(SemiPos);
-            if (SemiPos <= Len) and (OrigFS[SemiPos] = ';') then
-            begin
-              ExprStr := Copy(OrigFS, Look, SemiPos - Look);
-              if Pos('bias(', ExprStr) > 0 then
-              begin
-                AppendRange(IdentStart, Look - 1);
-                AppendStr('((uInstFastFrag!=0)?0.0:');
-                AppendRange(Look, SemiPos - 1);
-                AppendStr(')');
-                P := SemiPos;
-                AnyModified := True;
-                Continue;
-              end;
-            end;
-          end;
-        end;
-        AppendRange(IdentStart, IdentEnd);
-      end
-      else if Ident = 'if' then
-      begin
-        { Collapse multi-tap PCF shadow2DProj inside if(shadowed==1) to 1-tap when uInstFastFrag != 0 }
-        Look := P;
-        while (Look <= Len) and (OrigFS[Look] in [' ', #9, #13, #10]) do
-          Inc(Look);
-        if (Look <= Len) and (OrigFS[Look] = '(') then
-        begin
-          Inc(Look);
-          while (Look <= Len) and (OrigFS[Look] in [' ', #9, #13, #10]) do
-            Inc(Look);
-          if StartsWithToken(OrigFS, Look, 'shadowed') then
-          begin
-            Inc(Look, 8);
-            while (Look <= Len) and (OrigFS[Look] in [' ', #9, #13, #10]) do
-              Inc(Look);
-            if (Look + 1 <= Len) and (OrigFS[Look] = '=') and (OrigFS[Look + 1] = '=') then
-            begin
-              Inc(Look, 2);
-              while (Look <= Len) and (OrigFS[Look] in [' ', #9, #13, #10]) do
-                Inc(Look);
-              if (Look <= Len) and (OrigFS[Look] = '1') and
-                 ((Look + 1 > Len) or (not IsGLSLIdentChar(OrigFS[Look + 1]))) then
-              begin
-                Inc(Look);
-                while (Look <= Len) and (OrigFS[Look] in [' ', #9, #13, #10]) do
-                  Inc(Look);
-                if (Look <= Len) and (OrigFS[Look] = ')') then
-                begin
-                  Inc(Look);
-                  while (Look <= Len) and (OrigFS[Look] in [' ', #9, #13, #10]) do
-                    Inc(Look);
-                  if (Look <= Len) and (OrigFS[Look] = '{') then
-                  begin
-                    BlockStart := Look;
-                    ScanPos := Look + 1;
-                    Depth := 1;
-                    while (ScanPos <= Len) and (Depth > 0) do
-                    begin
-                      if (ScanPos + 1 <= Len) and (OrigFS[ScanPos] = '/') and (OrigFS[ScanPos + 1] = '/') then
-                      begin
-                        while (ScanPos <= Len) and (OrigFS[ScanPos] <> #10) do
-                          Inc(ScanPos);
-                      end
-                      else if (ScanPos + 1 <= Len) and (OrigFS[ScanPos] = '/') and (OrigFS[ScanPos + 1] = '*') then
-                      begin
-                        Inc(ScanPos, 2);
-                        while (ScanPos + 1 <= Len) and not ((OrigFS[ScanPos] = '*') and (OrigFS[ScanPos + 1] = '/')) do
-                          Inc(ScanPos);
-                        if ScanPos + 1 <= Len then Inc(ScanPos, 2) else ScanPos := Len + 1;
-                      end
-                      else
-                      begin
-                        if OrigFS[ScanPos] = '{' then Inc(Depth)
-                        else if OrigFS[ScanPos] = '}' then Dec(Depth);
-                        if Depth > 0 then Inc(ScanPos);
-                      end;
-                    end;
-                    if Depth = 0 then
-                    begin
-                      BlockEnd := ScanPos;
-                      BlockStr := Copy(OrigFS, BlockStart + 1, BlockEnd - BlockStart - 1);
-                      ShadowCalls := 0;
-                      ScanPos := 1;
-                      while ScanPos <= Length(BlockStr) do
-                      begin
-                        if StartsWithToken(BlockStr, ScanPos, 'shadow2DProj') then
-                        begin
-                          Inc(ShadowCalls);
-                          Inc(ScanPos, 12);
-                        end
-                        else
-                          Inc(ScanPos);
-                      end;
-                      if (ShadowCalls >= 2) and
-                         (Pos('texShadow', BlockStr) > 0) and
-                         (Pos('gl_TexCoord[3]', BlockStr) > 0) and
-                         (Pos('shadowColor', BlockStr) > 0) and
-                         (Pos('color.xyz', BlockStr) > 0) then
-                      begin
-                        AppendRange(IdentStart, BlockStart - 1);
-                        AppendStr(cFastShadowPrefix);
-                        AppendRange(BlockStart + 1, BlockEnd - 1);
-                        AppendStr(cFastShadowSuffix);
-                        P := BlockEnd + 1;
-                        AnyModified := True;
-                        Continue;
-                      end;
-                    end;
-                  end;
-                end;
-              end;
-            end;
-          end;
-        end;
-        AppendRange(IdentStart, IdentEnd);
-      end
-      else
-        AppendRange(IdentStart, IdentEnd);
-    end
-    else
-    begin
-      TokStart := P;
-      Inc(P);
-      while (P <= Len) and (not IsGLSLIdentStart(OrigFS[P])) and (OrigFS[P] <> '/') do
-        Inc(P);
-      AppendRange(TokStart, P - 1);
-    end;
-  end;
-
-  if not AnyModified then
-  begin
-    Result := OrigFS;
-    Exit;
-  end;
-
-  SetLength(OutBuf, OutLen);
-  Result := OutBuf;
-end;
-
 procedure TXCustomShader.DestroyInstancedProgram;
 var
   Reg: TXShaderRegister;
@@ -2665,7 +2363,6 @@ begin
   FInstSkinnedProjLoc := -1;
   FInstSkinnedBoneTexLoc := -1;
   FInstSkinnedBoneTexInvSizeLoc := -1;
-  FInstSkinnedFastFragLoc := -1;
   for Reg := Low(TXShaderRegister) to High(TXShaderRegister) do
     FInstSkinnedEnvLocs[Reg] := -1;
   FInstSkinnedUniformLocs := nil;
@@ -2862,7 +2559,7 @@ var
   I: Integer;
   U: TXShaderUniform;
   Reg: TXShaderRegister;
-  InstVS, InstFS: AnsiString;
+  InstVS: AnsiString;
   Prog: Cardinal;
 begin
   Result := 0;
@@ -2924,18 +2621,15 @@ begin
   if InstVS = '' then
     Exit;
 
-  InstFS := GenerateInstancedSkinnedFragmentSource(FragmentSource);
-  Prog := GpuInstancerBuildCustomProgram(InstVS, InstFS,
+  { Always compile with the unmodified original fragment shader so lighting and color
+    are 100% identical across all LOD tiers and distances. }
+  Prog := GpuInstancerBuildCustomProgram(InstVS, FragmentSource,
     FInstSkinnedViewLoc, FInstSkinnedProjLoc);
-  if (Prog = 0) and (InstFS <> FragmentSource) then
-    Prog := GpuInstancerBuildCustomProgram(InstVS, FragmentSource,
-      FInstSkinnedViewLoc, FInstSkinnedProjLoc);
   if Prog = 0 then
     Exit;
 
   FInstSkinnedBoneTexLoc := GpuInstancerGetUniformLocation(Prog, 'uBonePoseTex');
   FInstSkinnedBoneTexInvSizeLoc := GpuInstancerGetUniformLocation(Prog, 'uBonePoseTexInvSize');
-  FInstSkinnedFastFragLoc := GpuInstancerGetUniformLocation(Prog, 'uInstFastFrag');
   if (FInstSkinnedBoneTexLoc < 0) or (FInstSkinnedBoneTexInvSizeLoc < 0) then
   begin
     GpuInstancerDeleteProgram(Prog);
@@ -2943,7 +2637,6 @@ begin
     FInstSkinnedProjLoc := -1;
     FInstSkinnedBoneTexLoc := -1;
     FInstSkinnedBoneTexInvSizeLoc := -1;
-    FInstSkinnedFastFragLoc := -1;
     Exit;
   end;
 
@@ -3032,8 +2725,6 @@ begin
     Loc := FInstSkinnedEnvLocs[srPostProc];
     if Loc >= 0 then
       glUniform1fvARB(Loc, 6, @Env.PostProc);
-    if FInstSkinnedFastFragLoc >= 0 then
-      glUniform1iARB(FInstSkinnedFastFragLoc, 0);
 
     for I := 0 to Uniforms.Count - 1 do
     begin

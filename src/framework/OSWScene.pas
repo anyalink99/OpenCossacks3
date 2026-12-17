@@ -8317,10 +8317,19 @@ begin
             else
               gFrameStageTimings.SwapMs := gFrameStageTimings.SwapMs * 0.85 + SwapDurMs * 0.15;
           end;
+          Finished := SwapEnd;
           {$ENDIF}{$ENDIF}
-        end;
+        end
+        {$IFDEF FPC}{$IFNDEF LINUX}
+        else
+          OSWCrossPlatform.QueryPerformanceCounter(Finished)
+        {$ENDIF}{$ENDIF};
         Inc(FFrameCount);
+        {$IFDEF FPC}{$IFDEF LINUX}
         OSWCrossPlatform.QueryPerformanceCounter(Finished);
+        {$ENDIF}{$ELSE}
+        OSWCrossPlatform.QueryPerformanceCounter(Finished);
+        {$ENDIF}
         FLastFrameSeconds := (Finished - Start) / PerformanceCounterFrequency;
         Dec(Finished, FFirstPerformanceCounter);
         if Finished > 0 then

@@ -955,6 +955,14 @@ implementation
 uses OSWSerializer, OSWVectorTypes, OSWVectorFileObjects, XTypes, XMisc, XCastleCollection, XWallConstructor, XCollisionMask, XBehaviours,
   XStateMachineLibrary, OSWCollection, XStateMachine, OSWTexture, XDecal, XSpacePartition, XRenderer, OSWGeometryBB, XLODProxyActor, XRace, XObjectCollection, XLODActor, XBaseActor, OSWPersistentClasses, XPath, XWorld, XPicked, XManager, XTile, OSWBehaviours{$IFDEF CPUX86_64}{$IFDEF FPC}, XScriptHandleTable{$ENDIF}{$ENDIF};
 
+{$IFDEF CPUX86_64}{$IFDEF FPC}
+threadvar
+  gLastGameObjPtr: Pointer;
+  gLastGameObjHandle: Integer;
+  gLastPlayerPtr: Pointer;
+  gLastPlayerHandle: Integer;
+{$ENDIF}{$ENDIF}
+
 function GameObjectObjToScriptHandle(Obj: TObject): Integer; {$IFDEF FPC}inline;{$ENDIF}
 begin
   {$IFDEF CPUX86_64}{$IFDEF FPC}
@@ -966,6 +974,58 @@ begin
   Result := Integer(PtrInt(Obj));
   {$ENDIF}{$ELSE}
   Result := PtrInt(Obj);
+  {$ENDIF}
+end;
+
+{ Verified 1-entry MRU cache for GameObject -> Handle on Win64: validates against the
+  O(1) slot array via ScriptHandleToPtr (2 ns) instead of hashing into FHashBuckets. }
+function GameObjectObjToScriptHandleCached(Obj: TObject): Integer; {$IFDEF FPC}inline;{$ENDIF}
+begin
+  {$IFDEF CPUX86_64}{$IFDEF FPC}
+  if Obj = nil then
+  begin
+    Result := 0;
+    Exit;
+  end;
+  if (Pointer(Obj) = gLastGameObjPtr) and (gLastGameObjHandle > 0) and
+     (ScriptHandleToPtr(gLastGameObjHandle) = Pointer(Obj)) then
+  begin
+    Result := gLastGameObjHandle;
+    Exit;
+  end;
+  Result := ScriptObjToHandle(Obj);
+  gLastGameObjPtr := Pointer(Obj);
+  gLastGameObjHandle := Result;
+  {$ELSE}
+  Result := GameObjectObjToScriptHandle(Obj);
+  {$ENDIF}{$ELSE}
+  Result := GameObjectObjToScriptHandle(Obj);
+  {$ENDIF}
+end;
+
+{ Verified 1-entry MRU cache for TXPlayer -> Handle on Win64: consecutive unit ticks
+  almost always belong to the same player, giving ~99.9% L1 hit rate. }
+function PlayerObjToScriptHandleCached(Obj: TObject): Integer; {$IFDEF FPC}inline;{$ENDIF}
+begin
+  {$IFDEF CPUX86_64}{$IFDEF FPC}
+  if Obj = nil then
+  begin
+    Result := 0;
+    Exit;
+  end;
+  if (Pointer(Obj) = gLastPlayerPtr) and (gLastPlayerHandle > 0) and
+     (ScriptHandleToPtr(gLastPlayerHandle) = Pointer(Obj)) then
+  begin
+    Result := gLastPlayerHandle;
+    Exit;
+  end;
+  Result := ScriptObjToHandle(Obj);
+  gLastPlayerPtr := Pointer(Obj);
+  gLastPlayerHandle := Result;
+  {$ELSE}
+  Result := GameObjectObjToScriptHandle(Obj);
+  {$ENDIF}{$ELSE}
+  Result := GameObjectObjToScriptHandle(Obj);
   {$ENDIF}
 end;
 
@@ -2089,8 +2149,8 @@ var
   TagGameObject: TXGameObject;
 begin
   TagGameObject := GetCurrentMyGameObject;
-  if TagGameObject <> nil then
-    Result := TagGameObject.GetCurrentFrame
+  if (TagGameObject <> nil) and (TagGameObject.FActor <> nil) then
+    Result := TagGameObject.FActor.FCurrentFrame
   else
     Result := 0;
 end;
@@ -2101,9 +2161,9 @@ function DScriptGetGameObjectCurrentFrameByHandle(gohandle: Integer): Integer; s
 var
   GameObject: TXGameObject;
 begin
-  GameObject := DMScript.GetGameObjectByHandle(gohandle);
-  if GameObject <> nil then
-    Result := GameObject.GetCurrentFrame
+  GameObject := ResolveGameObjectByHandleFast(gohandle);
+  if (GameObject <> nil) and (GameObject.FActor <> nil) then
+    Result := GameObject.FActor.FCurrentFrame
   else
     Result := 0;
 end;
@@ -2372,7 +2432,7 @@ var
 begin
   TagGameObject := GetCurrentMyGameObject;
   if TagGameObject <> nil then
-    Result := GameObjectObjToScriptHandle(TagGameObject)
+    Result := GameObjectObjToScriptHandleCached(TagGameObject)
   else
     Result := 0;
 end;
@@ -2384,8 +2444,9 @@ var
   TagGameObject: TXGameObject;
 begin
   TagGameObject := GetCurrentMyGameObject;
-  if TagGameObject <> nil then
-    Result := TagGameObject.GetStateMachineActive
+  if (TagGameObject <> nil) and (TagGameObject.FObjectData <> nil) and
+     (TagGameObject.FObjectData.FStateMachine <> nil) then
+    Result := TagGameObject.FObjectData.FStateMachine.FActive
   else
     Result := False;
 end;
@@ -2397,8 +2458,9 @@ var
   GameObject: TXGameObject;
 begin
   GameObject := ResolveGameObjectByHandleFast(gohandle);
-  if GameObject <> nil then
-    Result := GameObject.GetStateMachineActive
+  if (GameObject <> nil) and (GameObject.FObjectData <> nil) and
+     (GameObject.FObjectData.FStateMachine <> nil) then
+    Result := GameObject.FObjectData.FStateMachine.FActive
   else
     Result := False;
 end;
@@ -2468,7 +2530,7 @@ function DScriptGetGameObjectTrackPointMovementModeIntByHandle(gohandle: Integer
 var
   GameObject: TXGameObject;
 begin
-  GameObject := DMScript.GetGameObjectByHandle(gohandle);
+  GameObject := ResolveGameObjectByHandleFast(gohandle);
   if GameObject <> nil then Result := Integer(GameObject.FMoveData.GetMovementMode)
   else Result := 0;
 end;
@@ -2514,7 +2576,7 @@ function DScriptGetGameObjectTrackPointCurrentPointIndexByHandle(gohandle: Integ
 var
   GameObject: TXGameObject;
 begin
-  GameObject := DMScript.GetGameObjectByHandle(gohandle);
+  GameObject := ResolveGameObjectByHandleFast(gohandle);
   if GameObject <> nil then
     Result := GameObject.FMoveData.FCurrentIndex
   else
@@ -3745,7 +3807,7 @@ function DScriptGetGameObjectTrackPointMoveStepByHandle(gohandle: Integer): Sing
 var
   GameObject: TXGameObject;
 begin
-  GameObject := DMScript.GetGameObjectByHandle(gohandle);
+  GameObject := ResolveGameObjectByHandleFast(gohandle);
   if GameObject <> nil then
     Result := GameObject.FMoveData.FSpeed
   else
@@ -6213,8 +6275,9 @@ var
   GameObject: TXGameObject;
 begin
   GameObject := ResolveGameObjectByHandleFast(gohandle);
-  if GameObject <> nil then
-    Result := GameObject.GetPlayableObject
+  if (GameObject <> nil) and (GameObject.FObjectData <> nil) and
+     (GameObject.FObjectData.FMain <> nil) and GameObject.FObjectData.FMain.FEnabled then
+    Result := GameObject.FObjectData.FMain.FPlayableObject
   else
     Result := False;
 end;
@@ -6225,7 +6288,7 @@ procedure DScriptSetGameObjectPlayableObjectByHandle(gohandle: Integer; playable
 var
   GameObject: TXGameObject;
 begin
-  GameObject := DMScript.GetGameObjectByHandle(gohandle);
+  GameObject := ResolveGameObjectByHandleFast(gohandle);
   if GameObject <> nil then
     GameObject.SetPlayableObject(playableobject);
 end;
@@ -6237,8 +6300,9 @@ var
   TagGameObject: TXGameObject;
 begin
   TagGameObject := GetCurrentMyGameObject;
-  if TagGameObject <> nil then
-    Result := TagGameObject.GetPlayableObject
+  if (TagGameObject <> nil) and (TagGameObject.FObjectData <> nil) and
+     (TagGameObject.FObjectData.FMain <> nil) and TagGameObject.FObjectData.FMain.FEnabled then
+    Result := TagGameObject.FObjectData.FMain.FPlayableObject
   else
     Result := False;
 end;
@@ -6376,7 +6440,7 @@ function DScriptGetGameObjectPickedByHandle(gohandle: Integer): Boolean; stdcall
 var
   GameObject: TXGameObject;
 begin
-  GameObject := DMScript.GetGameObjectByHandle(gohandle);
+  GameObject := ResolveGameObjectByHandleFast(gohandle);
   if GameObject <> nil then
     Result := GameObject.FPicked
   else
@@ -7817,19 +7881,40 @@ end;
 function DScriptGetGameObjectSTOHandleByHandle(gohandle: Integer): Integer; stdcall;
 var
   GameObject: TXGameObject;
+  TargetObj: TObject;
 begin
-  GameObject := DMScript.GetGameObjectByHandle(gohandle);
+  GameObject := ResolveGameObjectByHandleFast(gohandle);
   if GameObject <> nil then
   begin
-    {$IFDEF LINUX}
-    if IsValidObject(GameObject.FStateTargetObject, TXGameObject) then
-    {$ELSE}
-    if GameObject.FStateTargetObject is TXGameObject then
-    {$ENDIF}
-      Result := GameObjectObjToScriptHandle(GameObject.FStateTargetObject)
-    else Result := 0;
+    TargetObj := GameObject.FStateTargetObject;
+    if TargetObj <> nil then
+    begin
+      {$IFDEF CPUX86_64}{$IFDEF FPC}
+      if (PPointer(TargetObj)^ = Pointer(TXGameObject)) or (TargetObj is TXGameObject) then
+        Result := GameObjectObjToScriptHandleCached(TargetObj)
+      else
+        Result := 0;
+      {$ELSE}
+      if TargetObj is TXGameObject then
+        Result := GameObjectObjToScriptHandle(TargetObj)
+      else
+        Result := 0;
+      {$ENDIF}{$ELSE}
+      {$IFDEF LINUX}
+      if IsValidObject(TargetObj, TXGameObject) then
+      {$ELSE}
+      if TargetObj is TXGameObject then
+      {$ENDIF}
+        Result := GameObjectObjToScriptHandle(TargetObj)
+      else
+        Result := 0;
+      {$ENDIF}
+    end
+    else
+      Result := 0;
   end
-  else Result := 0;
+  else
+    Result := 0;
 end;
 { @end $64CAD8 }
 
@@ -8537,7 +8622,7 @@ var
 begin
   GameObject := ResolveGameObjectByHandleFast(gohandle);
   if GameObject <> nil then
-    Result := GameObjectObjToScriptHandle(GameObject.FOwnerPlayer)
+    Result := PlayerObjToScriptHandleCached(GameObject.FOwnerPlayer)
   else
     Result := 0;
 end;
@@ -8550,7 +8635,7 @@ var
 begin
   TagGameObject := GetCurrentMyGameObject;
   if TagGameObject <> nil then
-    Result := GameObjectObjToScriptHandle(TagGameObject.FLastCollisionOther)
+    Result := GameObjectObjToScriptHandleCached(TagGameObject.FLastCollisionOther)
   else
     Result := 0;
 end;
@@ -8563,7 +8648,7 @@ var
 begin
   GameObject := ResolveGameObjectByHandleFast(gohandle);
   if GameObject <> nil then
-    Result := GameObjectObjToScriptHandle(GameObject.FLastCollisionOther)
+    Result := GameObjectObjToScriptHandleCached(GameObject.FLastCollisionOther)
   else
     Result := 0;
 end;
@@ -8600,7 +8685,7 @@ function DScriptGetGameObjectCollisionRadiusByHandle(gohandle: Integer): Single;
 var
   GameObject: TXGameObject;
 begin
-  GameObject := DMScript.GetGameObjectByHandle(gohandle);
+  GameObject := ResolveGameObjectByHandleFast(gohandle);
   if GameObject <> nil then
     Result := GameObject.GetCollisionRadius
   else
@@ -8613,7 +8698,7 @@ function DScriptGetGameObjectVisibleByHandle(gohandle: Integer): Boolean; stdcal
 var
   GameObject: TXGameObject;
 begin
-  GameObject := DMScript.GetGameObjectByHandle(gohandle);
+  GameObject := ResolveGameObjectByHandleFast(gohandle);
   if GameObject <> nil then
     Result := GameObject.FVisible
   else
@@ -9797,7 +9882,7 @@ procedure DScriptGetGameObjectDirectionByHandle(gohandle: Integer; var x: Single
 var
   GameObject: TXGameObject;
 begin
-  GameObject := DMScript.GetGameObjectByHandle(gohandle);
+  GameObject := ResolveGameObjectByHandleFast(gohandle);
   if GameObject <> nil then
   begin
     x := GameObject.FDirection.FCoords[0];
@@ -9886,7 +9971,7 @@ procedure DScriptSetGameObjectCollidedTagByHandle(gohandle: Integer; tag: Intege
 var
   GameObject: TXGameObject;
 begin
-  GameObject := DMScript.GetGameObjectByHandle(gohandle);
+  GameObject := ResolveGameObjectByHandleFast(gohandle);
   if GameObject <> nil then
     GameObject.FCollidedTag := tag;
 end;
@@ -9897,7 +9982,7 @@ function DScriptGetGameObjectCollidedTagByHandle(gohandle: Integer): Integer; st
 var
   GameObject: TXGameObject;
 begin
-  GameObject := DMScript.GetGameObjectByHandle(gohandle);
+  GameObject := ResolveGameObjectByHandleFast(gohandle);
   if GameObject <> nil then
     Result := GameObject.FCollidedTag
   else
@@ -9937,7 +10022,7 @@ function DScriptGetGameObjectUniqueIdByHandle(gohandle: Integer): Integer; stdca
 var
   GameObject: TXGameObject;
 begin
-  GameObject := DMScript.GetGameObjectByHandle(gohandle);
+  GameObject := ResolveGameObjectByHandleFast(gohandle);
   if GameObject <> nil then
     Result := GameObject.FUniqueId
   else
@@ -10001,7 +10086,7 @@ procedure DScriptSetGameObjectStatesTagByHandle(gohandle: Integer; astatestag: I
 var
   GameObject: TXGameObject;
 begin
-  GameObject := DMScript.GetGameObjectByHandle(gohandle);
+  GameObject := ResolveGameObjectByHandleFast(gohandle);
   if GameObject <> nil then
     GameObject.SetTagStates(astatestag);
 end;
@@ -10023,7 +10108,7 @@ procedure DScriptSetGameObjectStatesTagDirectByHandle(gohnd, statestag: Integer)
 var
   GameObject: TXGameObject;
 begin
-  GameObject := DMScript.GetGameObjectByHandle(gohnd);
+  GameObject := ResolveGameObjectByHandleFast(gohnd);
   if GameObject <> nil then
     GameObject.FStatesTagDirect := statestag;
 end;
@@ -16003,13 +16088,15 @@ end;
 procedure DScriptGetGameObjectAbsolutePositionByHandle(const gohnd: Integer; var x: Single; var y: Single; var z: Single); stdcall;
 var
   Obj: TXGameObject;
+  AbsPos: TVector;
 begin
-  Obj := DMScript.GetGameObjectByHandle(gohnd);
+  Obj := ResolveGameObjectByHandleFast(gohnd);
   if Obj <> nil then
   begin
-    x := Obj.GetAbsolutePosition[0];
-    y := Obj.GetAbsolutePosition[1];
-    z := Obj.GetAbsolutePosition[2];
+    AbsPos := Obj.GetAbsolutePosition;
+    x := AbsPos[0];
+    y := AbsPos[1];
+    z := AbsPos[2];
   end;
 end;
 { @end $656E58 }

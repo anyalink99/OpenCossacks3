@@ -69,7 +69,6 @@ const
   GPU_BONE_ATLAS_WIDTH      = GPU_BONE_ATLAS_MAX_BONES * GPU_BONE_ATLAS_TEXELS_PER_BONE; { 192 }
   GPU_BONE_ATLAS_INIT_ROWS  = 256;
   GPU_BONE_ATLAS_MAX_ROWS   = 4096;
-  GPU_FAST_FRAG_CACHE_SIZE  = 16;
 
 type
 {$IFNDEF FPC}
@@ -542,6 +541,10 @@ procedure GpuInstancerGetFrameStats(out InstancedBatches, InstancedObjects,
 
 function GpuInstancerFindSkinnedMesh(MeshPtr: Pointer; GroupIdx: Integer;
   out BoundsDiag: Single): Boolean;
+{ Pure read-only lookup into the skinned mesh VBO cache with zero GL calls or
+  frame-reset side effects. Safe for worker threads while the cache is immutable. }
+function GpuInstancerFindSkinnedMeshFast(MeshPtr: Pointer; GroupIdx: Integer;
+  out BoundsDiag: Single): Boolean;
 
 function GpuInstancerBuildSkinnedVertices(
   Positions: PAffineVectorArray; PosCount: Integer;
@@ -836,11 +839,6 @@ type
     SkinnedInstanceVBOCapBytes: TGLsizeiptr;
     LastCamProjScale: Single;
 
-    { Cached uInstFastFrag uniform locations keyed by InstProgram handle }
-    FastFragCacheProg: array[0..GPU_FAST_FRAG_CACHE_SIZE - 1] of Cardinal;
-    FastFragCacheLoc: array[0..GPU_FAST_FRAG_CACHE_SIZE - 1] of Integer;
-    FastFragCacheCount: Integer;
-
     { 4-slot orphaned GL_STREAM_DRAW ring for pooled DrawArrays }
     StreamRingVBOs: array[0..GPU_STREAM_RING_SLOTS - 1] of Cardinal;
     StreamRingIndex: Integer;
@@ -1124,62 +1122,6 @@ begin
   Result := nil;
 end;
 
-procedure ClearFastFragLocCache;
-var
-  I: Integer;
-begin
-  for I := 0 to GPU_FAST_FRAG_CACHE_SIZE - 1 do
-  begin
-    gGL.FastFragCacheProg[I] := 0;
-    gGL.FastFragCacheLoc[I] := -1;
-  end;
-  gGL.FastFragCacheCount := 0;
-end;
-
-procedure InvalidateFastFragLoc(Prog: Cardinal);
-var
-  I: Integer;
-begin
-  if Prog = 0 then Exit;
-  for I := 0 to gGL.FastFragCacheCount - 1 do
-    if gGL.FastFragCacheProg[I] = Prog then
-    begin
-      gGL.FastFragCacheProg[I] := 0;
-      gGL.FastFragCacheLoc[I] := -1;
-    end;
-end;
-
-function GetCachedFastFragLoc(Prog: Cardinal): Integer;
-var
-  I, FreeSlot: Integer;
-begin
-  Result := -1;
-  if (Prog = 0) or (not Assigned(gGL.glGetUniformLocation)) then Exit;
-  FreeSlot := -1;
-  for I := 0 to gGL.FastFragCacheCount - 1 do
-  begin
-    if gGL.FastFragCacheProg[I] = Prog then
-    begin
-      Result := gGL.FastFragCacheLoc[I];
-      Exit;
-    end;
-    if (gGL.FastFragCacheProg[I] = 0) and (FreeSlot < 0) then
-      FreeSlot := I;
-  end;
-  Result := gGL.glGetUniformLocation(Prog, 'uInstFastFrag');
-  if FreeSlot >= 0 then
-  begin
-    gGL.FastFragCacheProg[FreeSlot] := Prog;
-    gGL.FastFragCacheLoc[FreeSlot] := Result;
-  end
-  else if gGL.FastFragCacheCount < GPU_FAST_FRAG_CACHE_SIZE then
-  begin
-    gGL.FastFragCacheProg[gGL.FastFragCacheCount] := Prog;
-    gGL.FastFragCacheLoc[gGL.FastFragCacheCount] := Result;
-    Inc(gGL.FastFragCacheCount);
-  end;
-end;
-
 procedure DropAllGLHandlesNoGL;
 var
   I: Integer;
@@ -1191,7 +1133,6 @@ begin
   gGL.SkinnedInstanceVBOCapBytes := 0;
   gGL.ShaderAttempted := False;
   gGL.ShaderReady := False;
-  ClearFastFragLocCache;
   for I := 0 to GPU_STREAM_RING_SLOTS - 1 do
     gGL.StreamRingVBOs[I] := 0;
   gGL.StreamRingIndex := 0;
@@ -1244,7 +1185,6 @@ begin
   gGL.SkinnedInstanceVBOCapBytes := 0;
   gGL.ShaderAttempted := False;
   gGL.ShaderReady := False;
-  ClearFastFragLocCache;
   for I := 0 to GPU_STREAM_RING_SLOTS - 1 do
     gGL.StreamRingVBOs[I] := 0;
   gGL.StreamRingIndex := 0;
@@ -2617,6 +2557,8 @@ type
     GX: Integer;
     GY: Integer;
     GZ: Integer;
+    GU: Integer;
+    GV: Integer;
     SumX: Single;
     SumY: Single;
     SumZ: Single;
@@ -2629,7 +2571,7 @@ var
   IArr: PCardinalArray;
   MinX, MinY, MinZ, CellSize, InvCell, CX, CY, CZ, DX, DY, DZ, Dist2: Single;
   I, HashCap, HashMask, Slot, ClusterCount, ClusterCap, CIdx: Integer;
-  BoneKey, GX, GY, GZ, OutCount, SrcTriCount, OutTriCount: Integer;
+  BoneKey, GX, GY, GZ, GU, GV, OutCount, SrcTriCount, OutTriCount: Integer;
   R0, R1, R2: Integer;
   H: Cardinal;
   HashSlots: array of Integer;
@@ -2672,7 +2614,8 @@ begin
   ClusterCount := 0;
   SetLength(VertCluster, VertCount);
 
-  { Pass 1: group vertices into spatial grid cells (optionally partitioned by primary bone) }
+  { Pass 1: group vertices into spatial grid cells partitioned by primary bone and
+    quantized UV region so distinct texture islands never merge across UV seams }
   for I := 0 to VertCount - 1 do
   begin
     if SameBoneOnly then
@@ -2682,11 +2625,17 @@ begin
     GX := Trunc((VArr^[I].Pos[0] - MinX) * InvCell);
     GY := Trunc((VArr^[I].Pos[1] - MinY) * InvCell);
     GZ := Trunc((VArr^[I].Pos[2] - MinZ) * InvCell);
+    GU := Trunc(VArr^[I].UV.S * 6.0);
+    if VArr^[I].UV.S < 0.0 then Dec(GU);
+    GV := Trunc(VArr^[I].UV.T * 6.0);
+    if VArr^[I].UV.T < 0.0 then Dec(GV);
 
     H := Cardinal(BoneKey) * $9E3779B9;
     H := H xor (Cardinal(GX) * $85EBCA6B);
     H := H xor (Cardinal(GY) * $C2B2AE35);
     H := H xor (Cardinal(GZ) * $27D4EB2F);
+    H := H xor (Cardinal(GU) * $165667B1);
+    H := H xor (Cardinal(GV) * $517CC1B7);
     Slot := Integer(MixHash32(H) and Cardinal(HashMask));
 
     CIdx := -1;
@@ -2696,7 +2645,9 @@ begin
       if (Clusters[CIdx].BoneKey = BoneKey) and
          (Clusters[CIdx].GX = GX) and
          (Clusters[CIdx].GY = GY) and
-         (Clusters[CIdx].GZ = GZ) then
+         (Clusters[CIdx].GZ = GZ) and
+         (Clusters[CIdx].GU = GU) and
+         (Clusters[CIdx].GV = GV) then
         Break;
       CIdx := -1;
       Slot := (Slot + 1) and HashMask;
@@ -2710,6 +2661,8 @@ begin
       Clusters[CIdx].GX := GX;
       Clusters[CIdx].GY := GY;
       Clusters[CIdx].GZ := GZ;
+      Clusters[CIdx].GU := GU;
+      Clusters[CIdx].GV := GV;
       Clusters[CIdx].SumX := VArr^[I].Pos[0];
       Clusters[CIdx].SumY := VArr^[I].Pos[1];
       Clusters[CIdx].SumZ := VArr^[I].Pos[2];
@@ -2895,8 +2848,8 @@ function TGpuSkinnedMeshCache.GetOrUpload(MeshPtr: Pointer; GroupIdx: Integer;
   Lod0Indices: PCardinal; Lod0IdxCount: Integer;
   UploadToGL: Boolean): PGpuSkinnedMeshEntry;
 const
-  cLodCellFactors: array[1..GPU_SKINNED_LOD_COUNT - 1] of Single = (0.045, 0.088, 0.155);
-  cLodSameBone: array[1..GPU_SKINNED_LOD_COUNT - 1] of Boolean = (True, True, False);
+  cLodCellFactors: array[1..GPU_SKINNED_LOD_COUNT - 1] of Single = (0.036, 0.065, 0.110);
+  cLodSameBone: array[1..GPU_SKINNED_LOD_COUNT - 1] of Boolean = (True, True, True);
 var
   Slot, L: Integer;
   Found: Boolean;
@@ -3654,7 +3607,7 @@ var
   PrevVertArr, PrevNormArr, PrevColArr, PrevTex0Arr: ByteBool;
   ViewMat, ProjMat: TMatrix;
   TotalBytes, AllocBytes: TGLsizeiptr;
-  I, CurWeightsUnit, CurBoneIDsUnit, FastFragLoc, CurFastFragState, WantFastFrag: Integer;
+  I, CurWeightsUnit, CurBoneIDsUnit: Integer;
   Batch: PGpuSkinnedBatchDesc;
   BaseOff: PtrUInt;
   CurCustColorValid: Boolean;
@@ -3768,8 +3721,6 @@ begin
     CurCustColorValid := False;
     CurCustColor[0] := 0.0; CurCustColor[1] := 0.0;
     CurCustColor[2] := 0.0; CurCustColor[3] := 0.0;
-    FastFragLoc := GetCachedFastFragLoc(InstProgram);
-    CurFastFragState := -1;
 
     for I := 0 to FBatchCount - 1 do
     begin
@@ -3780,16 +3731,6 @@ begin
       if (Batch^.Key.WeightsTexUnit = 0) or (Batch^.Key.WeightsTexUnit > 7) or
          (Batch^.Key.BoneIDsTexUnit = 0) or (Batch^.Key.BoneIDsTexUnit > 7) then
         Continue;
-
-      if FastFragLoc >= 0 then
-      begin
-        if Batch^.Key.LodLevel >= 2 then WantFastFrag := 1 else WantFastFrag := 0;
-        if CurFastFragState <> WantFastFrag then
-        begin
-          gGL.glUniform1i(FastFragLoc, WantFastFrag);
-          CurFastFragState := WantFastFrag;
-        end;
-      end;
 
       if (CustColorLoc >= 0) and (Batch^.Key.HasCustColor <> 0) then
       begin
@@ -4067,7 +4008,6 @@ end;
 procedure GpuInstancerDeleteProgram(Prog: Cardinal);
 begin
   if Prog = 0 then Exit;
-  InvalidateFastFragLoc(Prog);
   if EnsureGLContext and Assigned(gGL.glDeleteProgram) then
     gGL.glDeleteProgram(Prog);
 end;
@@ -4830,6 +4770,23 @@ begin
   end;
 end;
 
+function GpuInstancerFindSkinnedMeshFast(MeshPtr: Pointer; GroupIdx: Integer;
+  out BoundsDiag: Single): Boolean;
+var
+  Entry: PGpuSkinnedMeshEntry;
+begin
+  Result := False;
+  BoundsDiag := 0.0;
+  if (MeshPtr = nil) or (gSkinnedMeshCache = nil) then Exit;
+  Entry := gSkinnedMeshCache.Find(MeshPtr, GroupIdx);
+  if (Entry <> nil) and (Entry^.VboId <> 0) and (Entry^.LodIboIds[0] <> 0) and
+     (Entry^.LodIndexCounts[0] > 0) then
+  begin
+    BoundsDiag := Entry^.BoundsDiag;
+    Result := True;
+  end;
+end;
+
 function GpuInstancerBuildSkinnedVertices(
   Positions: PAffineVectorArray; PosCount: Integer;
   Normals: PAffineVectorArray; NormCount: Integer;
@@ -5526,11 +5483,11 @@ begin
     end;
 
   if not GpuInstancerBuildSkinnedLodIndices(@SkinVerts[0], Length(SkinVerts),
-    @SkinIdxs[0], Length(SkinIdxs), 2.2, 0.045, True, Lod1Idxs) then Exit;
+    @SkinIdxs[0], Length(SkinIdxs), 2.2, 0.036, True, Lod1Idxs) then Exit;
   if not GpuInstancerBuildSkinnedLodIndices(@SkinVerts[0], Length(SkinVerts),
-    @SkinIdxs[0], Length(SkinIdxs), 2.2, 0.088, True, Lod2Idxs) then Exit;
+    @SkinIdxs[0], Length(SkinIdxs), 2.2, 0.065, True, Lod2Idxs) then Exit;
   if not GpuInstancerBuildSkinnedLodIndices(@SkinVerts[0], Length(SkinVerts),
-    @SkinIdxs[0], Length(SkinIdxs), 2.2, 0.155, False, Lod3Idxs) then Exit;
+    @SkinIdxs[0], Length(SkinIdxs), 2.2, 0.110, True, Lod3Idxs) then Exit;
   if (Length(Lod1Idxs) >= Length(SkinIdxs)) or
      (Length(Lod2Idxs) >= Length(Lod1Idxs)) or
      (Length(Lod3Idxs) >= Length(Lod2Idxs)) or

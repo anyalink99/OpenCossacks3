@@ -5216,8 +5216,8 @@ var
   FrameCnt, Steps, Span: Integer;
   NewDelta, Remainder: Single;
   UseFastAnim: Boolean;
-  CurItem: TXLODActorItem;
-  Meshes: TMeshObjectList;
+  AnimItem, CurItem: TXLODActorItem;
+  AnimMeshes, Meshes: TMeshObjectList;
 begin
   Result := isrFallback;
   if (Proxy = nil) or (not Proxy.FVisible) then
@@ -5267,7 +5267,8 @@ begin
         Break;
       end;
   end;
-  CurItem := TXLODActorItem(LODList^[LODIdx]);
+  AnimItem := TXLODActorItem(LODList^[LODIdx]);
+  CurItem := AnimItem;
   if RCI.IgnoreMaterials then
     CurItem := Col.GetLowerLOD(LODIdx, 1);
   if (CurItem = nil) or (CurItem.MeshData = nil) then Exit;
@@ -5303,19 +5304,28 @@ begin
            (not Assigned(Proxy.FOnEndFrameReached)) and
            (not Assigned(Proxy.FOnStartFrameReached)) and
            (Proxy.AnimationStartFrame >= 0) and
-           (Proxy.AnimationStartFrame < Proxy.AnimationEndFrame) then
+           (Proxy.AnimationStartFrame < Proxy.AnimationEndFrame) and
+           (AnimItem <> nil) and (AnimItem.MeshData <> nil) then
         begin
           { Fast inline animation step matching TXBaseActor.DoProgressFrameAnimation }
           case Master.FActorType of
             aarMorph:
               begin
-                if Meshes.FCachedMorphTargetCount >= 0 then
-                  FrameCnt := Meshes.FCachedMorphTargetCount * CurItem.FScaleFrames
+                AnimMeshes := AnimItem.MeshData.MeshObjects;
+                if AnimMeshes = nil then
+                  FrameCnt := 0
+                else if AnimMeshes.FCachedMorphTargetCount >= 0 then
+                  FrameCnt := AnimMeshes.FCachedMorphTargetCount * AnimItem.FScaleFrames
                 else
-                  FrameCnt := Meshes.MorphTargetCount * CurItem.FScaleFrames;
+                  FrameCnt := AnimMeshes.MorphTargetCount * AnimItem.FScaleFrames;
               end;
             aarTransform:
-              FrameCnt := Master.FRootFrame.SkeletonCount;
+              begin
+                if Master.FRootFrame <> nil then
+                  FrameCnt := Master.FRootFrame.SkeletonCount
+                else
+                  FrameCnt := 0;
+              end;
           else
             FrameCnt := 0;
           end;
@@ -5343,8 +5353,9 @@ begin
           Master.FSpatialData := Proxy;
           Master.FActorIndex := Proxy.FLOD;
           Master.FLODIndex := LODIdx;
-          Master.FCurrentItem := CurItem;
-          Master.FScaleFrames := CurItem.FScaleFrames;
+          Master.FCurrentItem := AnimItem;
+          if AnimItem <> nil then
+            Master.FScaleFrames := AnimItem.FScaleFrames;
           Master.FStartFrame := Proxy.AnimationStartFrame;
           Master.FEndFrame := Proxy.AnimationEndFrame;
           Master.FCurrentFrame := Proxy.FCurrentFrame;
@@ -5373,6 +5384,13 @@ begin
           if Master.FAnimationMode = aamNone then
           begin
             Proxy.FTransitionFrame := -1;
+            if Proxy.FLastFrame <> -1 then
+            begin
+              Proxy.FCurrentFrame := Proxy.FPendingEndFrame;
+              Proxy.AnimationStartFrame := Proxy.FPendingStartFrame;
+              Proxy.AnimationEndFrame := Proxy.FPendingEndFrame;
+              Proxy.FLastFrame := -1;
+            end;
             Proxy.FAnimationMode := aamNone;
           end;
           if (Proxy.FTransitionFrame <> -1) or (Proxy.FLastFrame <> -1) then
@@ -5430,6 +5448,384 @@ begin
     HE := TXHighlightEffect(Effs.GetEffect(I));
     if HE.FVisible and (HE.FHighlightRender <> nil) then
       HE.FHighlightRender.AddMaterialInd(Obj, HE.FMaterialIndex);
+  end;
+end;
+
+type
+  TPreparedSkinnedStatus = (psFallback, psSkipped, psReady);
+
+  PPreparedSkinnedInst = ^TPreparedSkinnedInst;
+  TPreparedSkinnedInst = record
+    ModelMat: TMatrix;
+    CustColor: TVector;
+    Master: TXLODActor;
+    Skinned: TSkinnedMeshObject;
+    Obj: TXGameObject;
+    BoneCount: Integer;
+    LodLevel: Integer;
+    Frame: Integer;
+    Following: Integer;
+    QuantStep: Integer;
+    Status: TPreparedSkinnedStatus;
+    HasCustColor: Boolean;
+    HasChildren: Boolean;
+    HasEffects: Boolean;
+  end;
+
+  PPreparedSkinnedInstArray = ^TPreparedSkinnedInstArray;
+  TPreparedSkinnedInstArray = array[0..$00FFFFFF] of TPreparedSkinnedInst;
+
+  PMatPoolSkinnedPrepCtx = ^TMatPoolSkinnedPrepCtx;
+  TMatPoolSkinnedPrepCtx = record
+    ObjList: PPointerObjectList;
+    PrepBuf: PPreparedSkinnedInstArray;
+    Frustum: TRenderContextClippingInfo;
+    SavedCulling: TOSWVisibilityCulling;
+    IgnoreMaterials: Boolean;
+    IsPrinting: Boolean;
+    HasDynUniforms: Boolean;
+    InstCustColIdx: Integer;
+    HasDefaultCustColor: Boolean;
+    DefaultCustColor: TVector;
+    ProjScale: Single;
+    TimeFactor: Single;
+  end;
+
+var
+  gMatPoolPrepBuf: array of TPreparedSkinnedInst;
+
+procedure MatPoolSkinnedPrepWorker(StartIdx, EndIdx, WorkerIdx: Integer; Context: Pointer);
+var
+  Ctx: PMatPoolSkinnedPrepCtx;
+  ObjList: PPointerObjectList;
+  PrepBuf: PPreparedSkinnedInstArray;
+  Slot: PPreparedSkinnedInst;
+  Child: TXSpaceChild;
+  Obj: TXGameObject;
+  Proxy: TXLODProxyActor;
+  Master: TXLODActor;
+  Col: TXLODActorCollection;
+  LODList: PPointerObjectList;
+  Item0, AnimItem, CurItem: TXLODActorItem;
+  AnimMeshes, Meshes: TMeshObjectList;
+  Skinned: TSkinnedMeshObject;
+  DynItems: TPersistentObjectListAccess;
+  DynU: TXDynamicUniform;
+  ParentObj: TOSWBaseSceneObject;
+  Idx, LODIdx, K, BoneCount, IntervalVal, FrameCnt, Steps, Span: Integer;
+  RawNextFrame, LodLevel, Frame, Following, QuantStep: Integer;
+  Dist2, BoundsDiag, SX, SY, SZ, Radius, NewDelta, Remainder: Single;
+  D, CustColor: TVector;
+  ModelMat: TMatrix;
+  RenderSelf, HasCustColor, HasChildren, NeedAnim, DoFastStep, PoseValid: Boolean;
+begin
+  Ctx := PMatPoolSkinnedPrepCtx(Context);
+  ObjList := Ctx^.ObjList;
+  PrepBuf := Ctx^.PrepBuf;
+
+  for Idx := StartIdx to EndIdx - 1 do
+  begin
+    Slot := @PrepBuf^[Idx];
+    Slot^.Status := psFallback;
+    Slot^.HasChildren := False;
+    Slot^.HasEffects := False;
+
+    Child := TXSpaceChild(ObjList^[Idx]);
+    if (Child = nil) or (Child.FSceneObject = nil) or (not Child.FIsGameObject) then
+      Continue;
+
+    Obj := TXGameObject(Child.FSceneObject);
+    if (not Obj.FActive) or Obj.FShowAxes or (not CanInstanceObjEffects(Obj)) then
+      Continue;
+    if (Obj.ObjectStyle * [osIgnoreDepthBuffer, osDoesTemperWithColorsOrFaceWinding]) <> [] then
+      Continue;
+
+    Proxy := Obj.FActor;
+
+    { Visibility culling (pure read-only; falls back if bounds/matrix need lazy init) }
+    if (Ctx^.SavedCulling = vcNone) or Child.FCachedInsideFrustum then
+      RenderSelf := True
+    else if Ctx^.SavedCulling = vcObjectBased then
+    begin
+      if osNoVisibilityCulling in Obj.ObjectStyle then
+        RenderSelf := True
+      else
+      begin
+        if (ocAbsoluteMatrix in Obj.FChanges) or (Obj.FAbsoluteMatrix = nil) then
+          Continue;
+        if (Proxy = nil) or (Proxy.FMasterObject = nil) then
+          Continue;
+        Master := Proxy.FMasterObject;
+        if (Master.Actors = nil) or (Proxy.FLOD < 0) or (Proxy.FLOD >= Master.Actors.Count) then
+          Continue;
+        Col := TXLODActorCollection(Master.Actors.List^[Proxy.FLOD]);
+        if (Col = nil) or (Col.Items = nil) or (Col.Items.Count <= 0) then
+          Continue;
+        Item0 := TXLODActorItem(Col.Items.List^[0]);
+        if (Item0 = nil) or (not Item0.DimensionsValid) then
+          Continue;
+        D := Item0.Dimensions;
+        SX := Obj.FScale.FCoords[0];
+        SY := Obj.FScale.FCoords[1];
+        SZ := Obj.FScale.FCoords[2];
+        ParentObj := Obj.FParent;
+        while (ParentObj <> nil) and (ParentObj.ClassType <> TOSWSceneRootObject) do
+        begin
+          SX := SX * ParentObj.FScale.FCoords[0];
+          SY := SY * ParentObj.FScale.FCoords[1];
+          SZ := SZ * ParentObj.FScale.FCoords[2];
+          ParentObj := ParentObj.FParent;
+        end;
+        D[0] := D[0] * SX;
+        D[1] := D[1] * SY;
+        D[2] := D[2] * SZ;
+        Radius := System.Sqrt(D[0] * D[0] + D[1] * D[1] + D[2] * D[2]);
+        RenderSelf := IsVolumeClipped1(Obj.FAbsoluteMatrix^[3], Radius, Ctx^.Frustum);
+      end;
+    end
+    else
+      Continue;
+
+    if not RenderSelf then
+    begin
+      if (Obj.FChildren = nil) or (Obj.FChildren.Count <= 1) then
+        Slot^.Status := psSkipped;
+      Continue;
+    end;
+
+    Dist2 := Child.FViewDistance;
+    HasChildren :=
+      (Obj.FChildren <> nil) and (Obj.FChildren.Count > 1) and
+      not ((Child.FRenderCallbacks <> nil) and
+           ((Dist2 >= Child.FRenderCallbacks.ShaderLODs.ChildPoolMax2) or
+            (Child.FRenderCallbacks.ShaderLODs.ChildPooled = poNone)));
+
+    if (Proxy = nil) or (not Proxy.FVisible) then
+    begin
+      Slot^.Obj := Obj;
+      Slot^.HasChildren := HasChildren;
+      Slot^.Status := psSkipped;
+      Continue;
+    end;
+
+    Master := Proxy.FMasterObject;
+    if Master = nil then
+      Continue;
+
+    { Fall back cleanly during cross-animation blend transitions }
+    if (Proxy.FTransitionFrame <> -1) or (Proxy.FLastFrame <> -1) then
+      Continue;
+
+    if Ctx^.IgnoreMaterials then
+    begin
+      if (Master.Tag = 100) or ((Master.Tag = 300) and (Dist2 > Master.FTagFloat)) then
+      begin
+        Slot^.Obj := Obj;
+        Slot^.HasChildren := HasChildren;
+        Slot^.Status := psSkipped;
+        Continue;
+      end;
+    end;
+    if (Dist2 >= Master.FDistanceMax2) and (not Ctx^.IsPrinting) then
+    begin
+      Slot^.Obj := Obj;
+      Slot^.HasChildren := HasChildren;
+      Slot^.Status := psSkipped;
+      Continue;
+    end;
+
+    if (Master.NormalsOrientation <> mnoDefault) or Master.GotColors then
+      Continue;
+    if (Master.Actors = nil) or (Proxy.FLOD < 0) or (Proxy.FLOD >= Master.Actors.Count) then
+      Continue;
+    Col := TXLODActorCollection(Master.Actors.List^[Proxy.FLOD]);
+    if (Col = nil) or (Col.Items = nil) or (Col.Items.Count <= 0) then
+      Continue;
+
+    if Ctx^.HasDynUniforms then
+    begin
+      if Obj.DynamicUniforms <> nil then
+      begin
+        DynItems := TPersistentObjectListAccess(Obj.DynamicUniforms.FItems);
+        if DynItems.FCount > 0 then
+        begin
+          if (DynItems.FCount <> 1) or (Ctx^.InstCustColIdx < 0) then
+            Continue;
+          DynU := TXDynamicUniform(DynItems.FList^[0]);
+          if DynU.UniformIndex <> Ctx^.InstCustColIdx then
+            Continue;
+          HasCustColor := True;
+          CustColor := DynU.Components[0];
+        end
+        else
+        begin
+          HasCustColor := Ctx^.HasDefaultCustColor;
+          CustColor := Ctx^.DefaultCustColor;
+        end;
+      end
+      else
+      begin
+        HasCustColor := Ctx^.HasDefaultCustColor;
+        CustColor := Ctx^.DefaultCustColor;
+      end;
+    end
+    else
+    begin
+      HasCustColor := False;
+      CustColor := XYZWHmgVector;
+    end;
+
+    LODList := Col.Items.List;
+    LODIdx := Col.Items.Count - 1;
+    if LODIdx > 0 then
+    begin
+      for K := LODIdx downto 0 do
+        if Dist2 >= TXLODActorItem(LODList^[K]).DistanceMin2 then
+        begin
+          LODIdx := K;
+          Break;
+        end;
+    end;
+    AnimItem := TXLODActorItem(LODList^[LODIdx]);
+    CurItem := AnimItem;
+    if Ctx^.IgnoreMaterials then
+      CurItem := Col.GetLowerLOD(LODIdx, 1);
+    if (CurItem = nil) or (CurItem.MeshData = nil) then
+      Continue;
+    if not (CurItem.FrameInterpolation in [afpSkin, afpLSkin]) then
+      Continue;
+
+    Meshes := CurItem.MeshData.MeshObjects;
+    if (Meshes = nil) or (Meshes.MeshMode <> 2) or (Meshes.Count <> 1) then
+      Continue;
+    if not (TObject(Meshes.List^[0]) is TSkinnedMeshObject) then
+      Continue;
+
+    Skinned := TSkinnedMeshObject(Meshes.List^[0]);
+    if (Skinned.BoneFrames = nil) or (Skinned.FaceGroups = nil) or
+       (Skinned.FaceGroups.Count <> 1) or (Skinned.VerticesBonesWeights = nil) or
+       (Skinned.BonesPerVertex <= 0) then
+      Continue;
+    BoneCount := Skinned.BoneFrames.Count;
+    if (BoneCount <= 0) or (BoneCount > GPU_BONE_ATLAS_MAX_BONES) then
+      Continue;
+    if not (TObject(Skinned.FaceGroups.List^[0]) is TFGVertexNormalTexIndexList) then
+      Continue;
+
+    { Pure read-only GPU mesh cache lookup (cold meshes fall back to main thread on frame 1) }
+    if not GpuInstancerFindSkinnedMeshFast(Skinned, 0, BoundsDiag) then
+      Continue;
+
+    if Obj.FMatrix = nil then
+      Continue;
+    if ocTransformation in Obj.FChanges then
+      Obj.RebuildMatrix;
+    ModelMat := Obj.FMatrix^;
+    if (ModelMat[0, 3] <> 0.0) or (ModelMat[1, 3] <> 0.0) or
+       (ModelMat[2, 3] <> 0.0) or (ModelMat[3, 3] <> 1.0) then
+      Continue;
+
+    { Validate thread-safe fast animation step before mutating Proxy }
+    NeedAnim := Proxy.FProgressTimes.NewTime > Proxy.FLastProgressTime;
+    DoFastStep := False;
+    IntervalVal := 0;
+    if NeedAnim and (Proxy.FAnimationMode <> aamNone) and
+       (Proxy.AnimationStartFrame <> Proxy.AnimationEndFrame) then
+    begin
+      if Proxy.FIntervalFactor = 1.0 then
+        IntervalVal := Master.FOrignInterval
+      else if Proxy.FIntervalFactor > EPSILON then
+        IntervalVal := OSWGeometry.Round(Master.FOrignInterval / Proxy.FIntervalFactor)
+      else
+        IntervalVal := 0;
+      if IntervalVal > 0 then
+      begin
+        if (Proxy.FAnimationMode <> aamLoop) or
+           Assigned(Proxy.FOnFrameChanged) or
+           Assigned(Proxy.FOnEndFrameReached) or
+           Assigned(Proxy.FOnStartFrameReached) or
+           (Proxy.AnimationStartFrame < 0) or
+           (Proxy.AnimationStartFrame >= Proxy.AnimationEndFrame) or
+           (AnimItem = nil) or (AnimItem.MeshData = nil) then
+          Continue;
+
+        case Master.FActorType of
+          aarMorph:
+            begin
+              AnimMeshes := AnimItem.MeshData.MeshObjects;
+              if (AnimMeshes = nil) or (AnimMeshes.FCachedMorphTargetCount < 0) then
+                Continue;
+              FrameCnt := AnimMeshes.FCachedMorphTargetCount * AnimItem.FScaleFrames;
+            end;
+          aarTransform:
+            begin
+              if Master.FRootFrame <> nil then
+                FrameCnt := Master.FRootFrame.SkeletonCount
+              else
+                FrameCnt := 0;
+            end;
+        else
+          FrameCnt := 0;
+        end;
+
+        if FrameCnt > 1 then
+        begin
+          if Proxy.AnimationEndFrame >= FrameCnt then
+            Continue;
+          DoFastStep := True;
+        end;
+      end;
+    end;
+
+    { Apply per-unit animation state updates (strictly isolated to this Proxy) }
+    Proxy.FPreviousLOD := LODIdx;
+    if (Proxy.FCurrentFrame > Proxy.AnimationEndFrame) or
+       (Proxy.FCurrentFrame < Proxy.AnimationStartFrame) then
+      Proxy.FCurrentFrame := Proxy.AnimationStartFrame;
+    if NeedAnim then
+    begin
+      Proxy.FLastProgressTime := Proxy.FProgressTimes.NewTime;
+      if DoFastStep then
+      begin
+        NewDelta := Proxy.FFrameDelta + Proxy.FProgressTimes.DeltaTime * Ctx^.TimeFactor * 1000 / IntervalVal;
+        if NewDelta > 1 then
+        begin
+          Remainder := OSWGeometry.Frac(NewDelta);
+          Steps := OSWGeometry.Trunc(NewDelta);
+          Span := Proxy.AnimationEndFrame - Proxy.AnimationStartFrame + 1;
+          Proxy.FCurrentFrame := Proxy.AnimationStartFrame +
+            ((Proxy.FCurrentFrame - Proxy.AnimationStartFrame + Steps) mod Span);
+          Proxy.FFrameDelta := Remainder;
+        end
+        else
+          Proxy.FFrameDelta := NewDelta;
+      end;
+    end;
+
+    RawNextFrame := ComputeProxyNextFrame(Proxy);
+    ComputeSkinnedInstLodAndPoseKey(
+      Skinned, CurItem, ModelMat, Dist2, BoundsDiag, Ctx^.ProjScale,
+      Proxy.AnimationStartFrame, Proxy.AnimationEndFrame,
+      Proxy.FCurrentFrame, RawNextFrame, Proxy.FFrameDelta,
+      Ctx^.IgnoreMaterials, Ctx^.IsPrinting,
+      LodLevel, Frame, Following, QuantStep, PoseValid);
+    if not PoseValid then
+      Continue;
+
+    Slot^.ModelMat := ModelMat;
+    Slot^.CustColor := CustColor;
+    Slot^.Master := Master;
+    Slot^.Skinned := Skinned;
+    Slot^.Obj := Obj;
+    Slot^.BoneCount := BoneCount;
+    Slot^.LodLevel := LodLevel;
+    Slot^.Frame := Frame;
+    Slot^.Following := Following;
+    Slot^.QuantStep := QuantStep;
+    Slot^.HasCustColor := HasCustColor;
+    Slot^.HasChildren := HasChildren;
+    Slot^.HasEffects := (Obj.FEffects <> nil) and (Obj.FEffects.FCount > 0);
+    Slot^.Status := psReady;
   end;
 end;
 
@@ -5691,6 +6087,8 @@ var
   DefaultShaderU: TXShaderUniform;
   DefaultCustColor: TVector;
   SubmitRes: TInstSubmitResult;
+  PrepCtx: TMatPoolSkinnedPrepCtx;
+  PrepSlot: PPreparedSkinnedInst;
   {$ENDIF}
   {$ENDIF}
 begin
@@ -5810,34 +6208,129 @@ begin
       DefaultCustColor := DefaultShaderU.Value[0];
     end;
   end;
-  DispatchHighlights := (not RCI.IgnoreMaterials) and (RCI.DrawState <> dsPrinting);
+  DispatchHighlights := (not RCI.IgnoreMaterials) and (RCI.DrawState <> dsPrinting) and (RCI.States.DrawState = 0);
   if UseSkinnedInstancing then
   begin
     if ActiveManager <> nil then
       TimeFactor := ActiveManager.GetCurrentIntervalFactor
     else
       TimeFactor := 1.0;
-    for I := ObjCount - 1 downto 0 do
+    if (ObjCount >= 256) and (FramePoolWorkerCount > 0) then
     begin
-      Child := TXSpaceChild(ObjList^[I]);
-      SubmitRes := TrySubmitSpaceChildSkinnedInstanced(
-        RCI, Child, SavedCulling, HasDynUniforms, InstCustColIdx,
-        HasDefaultCustColor, DefaultCustColor, CamProjScale, TimeFactor, DispatchHighlights);
-      if SubmitRes = isrSubmitted then
+      if Length(gMatPoolPrepBuf) < ObjCount then
+        SetLength(gMatPoolPrepBuf, ObjCount + (ObjCount shr 2));
+      PrepCtx.ObjList := ObjList;
+      PrepCtx.PrepBuf := PPreparedSkinnedInstArray(@gMatPoolPrepBuf[0]);
+      PrepCtx.Frustum := RCI.Frustum;
+      PrepCtx.SavedCulling := SavedCulling;
+      PrepCtx.IgnoreMaterials := RCI.IgnoreMaterials;
+      PrepCtx.IsPrinting := (RCI.DrawState = dsPrinting);
+      PrepCtx.HasDynUniforms := HasDynUniforms;
+      PrepCtx.InstCustColIdx := InstCustColIdx;
+      PrepCtx.HasDefaultCustColor := HasDefaultCustColor;
+      PrepCtx.DefaultCustColor := DefaultCustColor;
+      PrepCtx.ProjScale := CamProjScale;
+      PrepCtx.TimeFactor := TimeFactor;
+      FramePoolParallelFor(ObjCount, 64, @MatPoolSkinnedPrepWorker, @PrepCtx);
+
+      for I := ObjCount - 1 downto 0 do
       begin
-        AnySkinnedInstanced := True;
-        Continue;
-      end
-      else if SubmitRes = isrSkipped then
-        Continue;
-      AnyFallback := True;
-      GpuInstancerRecordFallback;
-      if SavedCulling <> vcNone then
-      begin
-        if Child.FCachedInsideFrustum then RCI.VisibilityCulling := vcNone
-        else RCI.VisibilityCulling := SavedCulling;
+        PrepSlot := @gMatPoolPrepBuf[I];
+        case PrepSlot^.Status of
+          psReady:
+            begin
+              if PrepSlot^.Master.SubmitPreparedSkinnedInstanced(
+                   PrepSlot^.Skinned, PrepSlot^.BoneCount, PrepSlot^.LodLevel,
+                   PrepSlot^.Frame, PrepSlot^.Following, PrepSlot^.QuantStep,
+                   PrepSlot^.ModelMat, PrepSlot^.HasCustColor, PrepSlot^.CustColor) then
+              begin
+                AnySkinnedInstanced := True;
+                if DispatchHighlights and PrepSlot^.HasEffects then
+                  DispatchInstancedHighlightEffects(PrepSlot^.Obj);
+                if PrepSlot^.HasChildren then
+                begin
+                  Child := TXSpaceChild(ObjList^[I]);
+                  if SavedCulling <> vcNone then
+                  begin
+                    if Child.FCachedInsideFrustum then RCI.VisibilityCulling := vcNone
+                    else RCI.VisibilityCulling := SavedCulling;
+                  end;
+                  PrepSlot^.Obj.RequestRenderChildren(RCI);
+                end;
+                Continue;
+              end;
+              Child := TXSpaceChild(ObjList^[I]);
+              AnyFallback := True;
+              GpuInstancerRecordFallback;
+              if SavedCulling <> vcNone then
+              begin
+                if Child.FCachedInsideFrustum then RCI.VisibilityCulling := vcNone
+                else RCI.VisibilityCulling := SavedCulling;
+              end;
+              Child.FSceneObject.Render(RCI);
+            end;
+          psSkipped:
+            begin
+              if PrepSlot^.HasChildren then
+              begin
+                Child := TXSpaceChild(ObjList^[I]);
+                if SavedCulling <> vcNone then
+                begin
+                  if Child.FCachedInsideFrustum then RCI.VisibilityCulling := vcNone
+                  else RCI.VisibilityCulling := SavedCulling;
+                end;
+                PrepSlot^.Obj.RequestRenderChildren(RCI);
+              end;
+            end;
+        else
+          begin
+            Child := TXSpaceChild(ObjList^[I]);
+            SubmitRes := TrySubmitSpaceChildSkinnedInstanced(
+              RCI, Child, SavedCulling, HasDynUniforms, InstCustColIdx,
+              HasDefaultCustColor, DefaultCustColor, CamProjScale, TimeFactor, DispatchHighlights);
+            if SubmitRes = isrSubmitted then
+            begin
+              AnySkinnedInstanced := True;
+              Continue;
+            end
+            else if SubmitRes = isrSkipped then
+              Continue;
+            AnyFallback := True;
+            GpuInstancerRecordFallback;
+            if SavedCulling <> vcNone then
+            begin
+              if Child.FCachedInsideFrustum then RCI.VisibilityCulling := vcNone
+              else RCI.VisibilityCulling := SavedCulling;
+            end;
+            Child.FSceneObject.Render(RCI);
+          end;
+        end;
       end;
-      Child.FSceneObject.Render(RCI);
+    end
+    else
+    begin
+      for I := ObjCount - 1 downto 0 do
+      begin
+        Child := TXSpaceChild(ObjList^[I]);
+        SubmitRes := TrySubmitSpaceChildSkinnedInstanced(
+          RCI, Child, SavedCulling, HasDynUniforms, InstCustColIdx,
+          HasDefaultCustColor, DefaultCustColor, CamProjScale, TimeFactor, DispatchHighlights);
+        if SubmitRes = isrSubmitted then
+        begin
+          AnySkinnedInstanced := True;
+          Continue;
+        end
+        else if SubmitRes = isrSkipped then
+          Continue;
+        AnyFallback := True;
+        GpuInstancerRecordFallback;
+        if SavedCulling <> vcNone then
+        begin
+          if Child.FCachedInsideFrustum then RCI.VisibilityCulling := vcNone
+          else RCI.VisibilityCulling := SavedCulling;
+        end;
+        Child.FSceneObject.Render(RCI);
+      end;
     end;
   end
   else if CanInstance then
@@ -6551,8 +7044,6 @@ begin
             UseCustomShader, TexId, AlphaTest, TwoSided, False, XYZWHmgVector, True);
           if SubmitRes = isrSubmitted then
           begin
-            if (not RCI.IgnoreMaterials) and (RCI.DrawState <> dsPrinting) then
-              DispatchInstancedHighlightEffects(Obj);
             AnyInstanced := True;
             Inc(vMeshPoolRenderCount);
             Continue;
@@ -6858,7 +7349,7 @@ begin
       DefaultCustColor := ShaderU.Value[0];
     end;
   end;
-  DispatchHighlights := (not RCI.IgnoreMaterials) and (RCI.DrawState <> dsPrinting);
+  DispatchHighlights := (not RCI.IgnoreMaterials) and (RCI.DrawState <> dsPrinting) and (RCI.States.DrawState = 0);
   if UseSkinnedInstancing and (ActiveManager <> nil) then
     TimeFactor := ActiveManager.GetCurrentIntervalFactor
   else
@@ -8251,4 +8742,9 @@ end;
 // @unit-initialization $82878C
 // @unit-finalization $82875C
 initialization
+{$IFDEF FPC}{$IFNDEF LINUX}
+finalization
+  gSectorCullFlags := nil;
+  gMatPoolPrepBuf := nil;
+{$ENDIF}{$ENDIF}
 end.

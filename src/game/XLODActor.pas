@@ -257,6 +257,9 @@ type
       CurItem: TXLODActorItem; const ModelMat: TMatrix; Dist2: Single;
       AnimStart, AnimEnd, RawFrame, RawNextFrame: Integer; FrameDelta: Single;
       HasCustColor: Boolean; const CustColor: TVector; ProjScale: Single): Boolean;
+    function SubmitPreparedSkinnedInstanced(Skinned: TSkinnedMeshObject;
+      BoneCount, LodLevel, Frame, Following, QuantStep: Integer;
+      const ModelMat: TMatrix; HasCustColor: Boolean; const CustColor: TVector): Boolean;
     {$ENDIF}{$ENDIF}
   published
     property LODCount: Integer read GetLODCount;
@@ -297,6 +300,14 @@ const
   cTImposterOptions: array[TImposterOption] of AnsiString = ('impoBlended', 'impoAlphaTest', 'impoPerspectiveCorrection', 'impoRotated'); // @addr $8F6318
 
 function GetCurrentDrawMeshObjectsData: TXMeshObjectsData; // @addr $560AEC
+{$IFDEF FPC}{$IFNDEF LINUX}
+procedure ComputeSkinnedInstLodAndPoseKey(Skinned: TSkinnedMeshObject;
+  CurItem: TXLODActorItem; const ModelMat: TMatrix;
+  Dist2, BoundsDiag, ProjScale: Single;
+  AnimStart, AnimEnd, RawFrame, RawNextFrame: Integer; FrameDelta: Single;
+  IgnoreMaterials, IsPrinting: Boolean;
+  out LodLevel, Frame, Following, QuantStep: Integer; out Valid: Boolean);
+{$ENDIF}{$ENDIF}
 implementation
 
 uses XMisc, OSWXOpenGL, OSWOpenGL, XTypes, debug, OSWApplicationFileIO, OSWContext, OSWFileOSM
@@ -5080,6 +5091,201 @@ begin
     vMeshesTriangleCount := vMeshesTriangleCount + Group.TriangleCount;
 end;
 
+procedure ComputeSkinnedInstLodAndPoseKey(Skinned: TSkinnedMeshObject;
+  CurItem: TXLODActorItem; const ModelMat: TMatrix;
+  Dist2, BoundsDiag, ProjScale: Single;
+  AnimStart, AnimEnd, RawFrame, RawNextFrame: Integer; FrameDelta: Single;
+  IgnoreMaterials, IsPrinting: Boolean;
+  out LodLevel, Frame, Following, QuantStep: Integer; out Valid: Boolean);
+var
+  ScaleF, First, Last: Integer;
+  Scale2, SafeDist2, ProjPx2: Single;
+begin
+  Valid := False;
+  LodLevel := 0;
+  Frame := 0;
+  Following := 0;
+  QuantStep := 0;
+  if (Skinned = nil) or (CurItem = nil) then Exit;
+
+  { Compute 1080p-normalized projected pixel diagonal (squared, zero Sqrt) }
+  if IsPrinting then
+    LodLevel := 0
+  else
+  begin
+    Scale2 := ModelMat[0, 0] * ModelMat[0, 0] +
+              ModelMat[0, 1] * ModelMat[0, 1] +
+              ModelMat[0, 2] * ModelMat[0, 2];
+    if Scale2 < 1e-6 then Scale2 := 1.0;
+    if Dist2 < 1.0 then SafeDist2 := 1.0 else SafeDist2 := Dist2;
+    ProjPx2 := (BoundsDiag * BoundsDiag * Scale2 * ProjScale * ProjScale) / SafeDist2;
+    if ProjPx2 >= 7225.0 then      { >= 85 px diagonal: full detail LOD0 }
+      LodLevel := 0
+    else if ProjPx2 >= 2500.0 then { 50..85 px: medium-far LOD1 }
+      LodLevel := 1
+    else if ProjPx2 >= 900.0 then  { 30..50 px: far LOD2 }
+      LodLevel := 2
+    else                           { < 30 px: strategic army zoom LOD3 }
+      LodLevel := 3;
+    if IgnoreMaterials and (LodLevel < 3) then
+      Inc(LodLevel);
+  end;
+
+  { Compute scaled & clamped animation frame pair + quantized interpolation step }
+  ScaleF := CurItem.FScaleFrames;
+  if ScaleF <= 1 then
+  begin
+    First := AnimStart;
+    Last := AnimEnd;
+    if Last < First then Last := First;
+    Frame := RawFrame;
+    if Frame > Last then Frame := Last
+    else if Frame < First then Frame := First;
+    if CurItem.FrameInterpolation = afpLSkin then
+    begin
+      Following := RawNextFrame;
+      if Following > Last then Following := Last
+      else if Following < First then Following := First;
+    end
+    else
+      Following := Frame;
+  end
+  else
+  begin
+    First := (AnimStart + (ScaleF - 1)) div ScaleF;
+    Last := (AnimEnd - (ScaleF - 1)) div ScaleF;
+    if Last < First then
+    begin
+      First := AnimStart div ScaleF;
+      Last := AnimEnd div ScaleF;
+      if Last < First then Last := First;
+    end;
+    Frame := RawFrame div ScaleF;
+    if Frame > Last then Frame := Last
+    else if Frame < First then Frame := First;
+    if CurItem.FrameInterpolation = afpLSkin then
+    begin
+      Following := RawNextFrame div ScaleF;
+      if Following > Last then Following := Last
+      else if Following < First then Following := First;
+    end
+    else
+      Following := Frame;
+  end;
+
+  if (Skinned.FrameCount > 0) and
+     ((Frame < 0) or (Frame >= Skinned.FrameCount) or
+      (Following < 0) or (Following >= Skinned.FrameCount)) then
+    Exit;
+
+  if (CurItem.FrameInterpolation = afpLSkin) and (Frame <> Following) then
+  begin
+    if IgnoreMaterials or (LodLevel >= 2) then
+    begin
+      { At far zoom (LOD2/LOD3) or shadow pass, snap to nearest integer frame (zero MatrixLerp) }
+      if FrameDelta >= 0.5 then Frame := Following;
+      Following := Frame;
+      QuantStep := 0;
+    end
+    else
+    begin
+      if FrameDelta <= 0.0 then
+        QuantStep := 0
+      else if FrameDelta >= 1.0 then
+        QuantStep := 32
+      else
+        QuantStep := Trunc(FrameDelta * 32.0 + 0.5);
+
+      if QuantStep <= 0 then
+      begin
+        Following := Frame;
+        QuantStep := 0;
+      end
+      else if QuantStep >= 32 then
+      begin
+        Frame := Following;
+        QuantStep := 0;
+      end;
+    end;
+  end
+  else
+  begin
+    Following := Frame;
+    QuantStep := 0;
+  end;
+
+  if (LodLevel >= 3) and (Frame > First) then
+  begin
+    { At strategic army zoom (LOD3), also snap frame to stride-2 to maximize bone atlas L1/L2 reuse }
+    Frame := First + ((Frame - First) and (not 1));
+    if Frame < First then Frame := First
+    else if Frame > Last then Frame := Last;
+    if Skinned.FrameCount > 0 then
+    begin
+      if Frame < 0 then Frame := 0
+      else if Frame >= Skinned.FrameCount then Frame := Skinned.FrameCount - 1;
+    end;
+    Following := Frame;
+    QuantStep := 0;
+  end;
+
+  Valid := True;
+end;
+
+function TXLODActor.SubmitPreparedSkinnedInstanced(Skinned: TSkinnedMeshObject;
+  BoneCount, LodLevel, Frame, Following, QuantStep: Integer;
+  const ModelMat: TMatrix; HasCustColor: Boolean; const CustColor: TVector): Boolean;
+var
+  B, PoseRow, TriCount: Integer;
+  QDelta: Single;
+  BoneMatrices: PMatrixArray;
+begin
+  Result := False;
+  if (Skinned = nil) or (BoneCount <= 0) then Exit;
+
+  { Fast-path pose atlas lookup: 99% of soldiers hit an existing row with zero bone math }
+  PoseRow := GpuInstancerLookupBonePose(Skinned, Frame, Following, QuantStep);
+  if PoseRow < 0 then
+  begin
+    if Length(gSkinnedInstPoseBuf) < BoneCount then
+      SetLength(gSkinnedInstPoseBuf, BoneCount);
+    if QuantStep <= 0 then
+    begin
+      for B := 0 to BoneCount - 1 do
+      begin
+        BoneMatrices := Skinned.BoneFrames[B].LocalMatrixList;
+        if BoneMatrices = nil then Exit;
+        gSkinnedInstPoseBuf[B] := BoneMatrices^[Frame];
+      end;
+    end
+    else
+    begin
+      QDelta := QuantStep * 0.03125;
+      for B := 0 to BoneCount - 1 do
+      begin
+        BoneMatrices := Skinned.BoneFrames[B].LocalMatrixList;
+        if BoneMatrices = nil then Exit;
+        MatrixLerp(BoneMatrices^[Frame], BoneMatrices^[Following], QDelta, gSkinnedInstPoseBuf[B]);
+      end;
+    end;
+    PoseRow := GpuInstancerAddBonePose(Skinned, Frame, Following, QuantStep,
+      BoneCount, @gSkinnedInstPoseBuf[0]);
+    if PoseRow < 0 then Exit;
+  end;
+
+  Result := GpuInstancerSubmitSkinnedMesh(
+    Skinned, 0, LodLevel, PoseRow, HasCustColor, ModelMat, CustColor, TriCount);
+  if Result then
+  begin
+    vMeshesTriangleCount := vMeshesTriangleCount + TriCount;
+    if QuantStep > 0 then
+      Inc(vGPUSkinnedMeshesLerpCount)
+    else
+      Inc(vGPUSkinnedMeshesCount);
+    vGPUBonesCount := vGPUBonesCount + BoneCount;
+  end;
+end;
+
 function TXLODActor.TrySubmitInstancedSkinnedMesh(var RCI: TRenderContextInfo;
   CurItem: TXLODActorItem; const ModelMat: TMatrix; Dist2: Single;
   AnimStart, AnimEnd, RawFrame, RawNextFrame: Integer; FrameDelta: Single;
@@ -5088,15 +5294,15 @@ var
   Meshes: TMeshObjectList;
   Skinned: TSkinnedMeshObject;
   Group: TFGVertexNormalTexIndexList;
-  VertCount, BoneCount, IdxCount, InfluenceLimit, I, J, B: Integer;
-  ScaleF, First, Last, Frame, Following, QuantStep, LodLevel, PoseRow, TriCount: Integer;
-  BoundsDiag, Scale2, SafeDist2, ProjPx2, QDelta: Single;
-  BoneMatrices: PMatrixArray;
+  VertCount, BoneCount, IdxCount, InfluenceLimit, I, J: Integer;
+  Frame, Following, QuantStep, LodLevel: Integer;
+  BoundsDiag: Single;
   NormIdxs, TexIdxs: PIntegerVector;
   WeightsArr, BoneIDsArr: array of TVector;
   BuiltVerts: TGpuSkinnedVertexDynArray;
   BuiltIdxs: TCardinalDynArray;
   W, IDVal: TVector;
+  PoseValid: Boolean;
 begin
   Result := False;
   if not GpuInstancerHasSkinnedInstancing then Exit;
@@ -5170,154 +5376,16 @@ begin
       Exit;
   end;
 
-  { Compute 1080p-normalized projected pixel diagonal (squared, zero Sqrt) }
-  if RCI.DrawState = dsPrinting then
-    LodLevel := 0
-  else
-  begin
-    Scale2 := ModelMat[0, 0] * ModelMat[0, 0] +
-              ModelMat[0, 1] * ModelMat[0, 1] +
-              ModelMat[0, 2] * ModelMat[0, 2];
-    if Scale2 < 1e-6 then Scale2 := 1.0;
-    if Dist2 < 1.0 then SafeDist2 := 1.0 else SafeDist2 := Dist2;
-    ProjPx2 := (BoundsDiag * BoundsDiag * Scale2 * ProjScale * ProjScale) / SafeDist2;
-    if ProjPx2 >= 7225.0 then      { >= 85 px diagonal: full detail LOD0 }
-      LodLevel := 0
-    else if ProjPx2 >= 2500.0 then { 50..85 px: medium-far LOD1 }
-      LodLevel := 1
-    else if ProjPx2 >= 900.0 then  { 30..50 px: far LOD2 }
-      LodLevel := 2
-    else                           { < 30 px: strategic army zoom LOD3 }
-      LodLevel := 3;
-    if RCI.IgnoreMaterials and (LodLevel < 3) then
-      Inc(LodLevel);
-  end;
+  ComputeSkinnedInstLodAndPoseKey(
+    Skinned, CurItem, ModelMat, Dist2, BoundsDiag, ProjScale,
+    AnimStart, AnimEnd, RawFrame, RawNextFrame, FrameDelta,
+    RCI.IgnoreMaterials, RCI.DrawState = dsPrinting,
+    LodLevel, Frame, Following, QuantStep, PoseValid);
+  if not PoseValid then Exit;
 
-  { Compute scaled & clamped animation frame pair + quantized interpolation step }
-  ScaleF := CurItem.FScaleFrames;
-  if ScaleF <= 1 then
-  begin
-    First := AnimStart;
-    Last := AnimEnd;
-    Frame := RawFrame;
-    if CurItem.FrameInterpolation = afpLSkin then
-      Following := RawNextFrame
-    else
-      Following := Frame;
-  end
-  else
-  begin
-    First := (AnimStart + (ScaleF - 1)) div ScaleF;
-    Last := (AnimEnd - (ScaleF - 1)) div ScaleF;
-    Frame := RawFrame div ScaleF;
-    if Frame > Last then Frame := Last
-    else if Frame < First then Frame := First;
-    if CurItem.FrameInterpolation = afpLSkin then
-    begin
-      Following := RawNextFrame div ScaleF;
-      if Following > Last then Following := Last
-      else if Following < First then Following := First;
-    end
-    else
-      Following := Frame;
-  end;
-
-  if (Skinned.FrameCount > 0) and
-     ((Frame < 0) or (Frame >= Skinned.FrameCount) or
-      (Following < 0) or (Following >= Skinned.FrameCount)) then
-    Exit;
-
-  if (CurItem.FrameInterpolation = afpLSkin) and (Frame <> Following) then
-  begin
-    if RCI.IgnoreMaterials or (LodLevel >= 2) then
-    begin
-      { At far zoom (LOD2/LOD3) or shadow pass, snap to nearest integer frame (zero MatrixLerp) }
-      if FrameDelta >= 0.5 then Frame := Following;
-      Following := Frame;
-      QuantStep := 0;
-    end
-    else
-    begin
-      if FrameDelta <= 0.0 then
-        QuantStep := 0
-      else if FrameDelta >= 1.0 then
-        QuantStep := 32
-      else
-        QuantStep := Trunc(FrameDelta * 32.0 + 0.5);
-
-      if QuantStep <= 0 then
-      begin
-        Following := Frame;
-        QuantStep := 0;
-      end
-      else if QuantStep >= 32 then
-      begin
-        Frame := Following;
-        QuantStep := 0;
-      end;
-    end;
-  end
-  else
-  begin
-    Following := Frame;
-    QuantStep := 0;
-  end;
-
-  if (LodLevel >= 3) and (Frame > First) then
-  begin
-    { At strategic army zoom (LOD3), also snap frame to stride-2 to maximize bone atlas L1/L2 reuse }
-    Frame := First + ((Frame - First) and (not 1));
-    if Frame < First then Frame := First
-    else if (Last >= First) and (Frame > Last) then Frame := Last;
-    if Skinned.FrameCount > 0 then
-    begin
-      if Frame < 0 then Frame := 0
-      else if Frame >= Skinned.FrameCount then Frame := Skinned.FrameCount - 1;
-    end;
-    Following := Frame;
-  end;
-
-  { Fast-path pose atlas lookup: 99% of soldiers hit an existing row with zero bone math }
-  PoseRow := GpuInstancerLookupBonePose(Skinned, Frame, Following, QuantStep);
-  if PoseRow < 0 then
-  begin
-    if Length(gSkinnedInstPoseBuf) < BoneCount then
-      SetLength(gSkinnedInstPoseBuf, BoneCount);
-    if QuantStep <= 0 then
-    begin
-      for B := 0 to BoneCount - 1 do
-      begin
-        BoneMatrices := Skinned.BoneFrames[B].LocalMatrixList;
-        if BoneMatrices = nil then Exit;
-        gSkinnedInstPoseBuf[B] := BoneMatrices^[Frame];
-      end;
-    end
-    else
-    begin
-      QDelta := QuantStep * 0.03125;
-      for B := 0 to BoneCount - 1 do
-      begin
-        BoneMatrices := Skinned.BoneFrames[B].LocalMatrixList;
-        if BoneMatrices = nil then Exit;
-        MatrixLerp(BoneMatrices^[Frame], BoneMatrices^[Following], QDelta, gSkinnedInstPoseBuf[B]);
-      end;
-    end;
-    PoseRow := GpuInstancerAddBonePose(Skinned, Frame, Following, QuantStep,
-      BoneCount, @gSkinnedInstPoseBuf[0]);
-    if PoseRow < 0 then Exit;
-  end;
-
-  Result := GpuInstancerSubmitSkinnedMesh(
-    Skinned, 0, LodLevel, PoseRow, HasCustColor, ModelMat, CustColor, TriCount);
-  if Result then
-  begin
-    vMeshesTriangleCount := vMeshesTriangleCount + TriCount;
-    if QuantStep > 0 then
-      Inc(vGPUSkinnedMeshesLerpCount)
-    else
-      Inc(vGPUSkinnedMeshesCount);
-    vGPUBonesCount := vGPUBonesCount + BoneCount;
-  end;
+  Result := SubmitPreparedSkinnedInstanced(
+    Skinned, BoneCount, LodLevel, Frame, Following, QuantStep,
+    ModelMat, HasCustColor, CustColor);
 end;
 {$ENDIF}{$ENDIF}
 

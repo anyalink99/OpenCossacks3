@@ -112,6 +112,12 @@ var
   gPortSettings: TPortSettings;
   gFrameStageTimings: TFrameStageTimings;
   gSimDecoupleBlocked: Boolean = False;
+  {$IFDEF FPC}
+  {$IFNDEF LINUX}
+  gSimDecoupleActive: Boolean = False;
+  gSimDecoupleAlpha: Single = 1.0;
+  {$ENDIF}
+  {$ENDIF}
 
 function DefaultPortSettings: TPortSettings;
 procedure NormalizePortSettings(var S: TPortSettings);

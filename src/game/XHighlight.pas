@@ -47,9 +47,11 @@ const
   HL_GL_COLOR_ARRAY = $8076;
   HL_GL_TEXTURE_COORD_ARRAY = $8078;
   HL_GL_TEXTURE0 = $84C0;
+  HL_GL_ACTIVE_TEXTURE = $84E0;
   HL_GL_CLIENT_ACTIVE_TEXTURE = $84E1;
   HL_GL_ARRAY_BUFFER = $8892;
   HL_GL_ARRAY_BUFFER_BINDING = $8894;
+  HL_GL_CURRENT_PROGRAM = $8B8D;
 
 type
   TPersistentObjectListAccess = class(TPersistentObjectList);
@@ -117,6 +119,7 @@ var
   Objects: TPersistentObjectList;
   ObjList: PPointerObjectList;
   Obj: TOSWBaseSceneObject;
+  LibMat: TOSWLibMaterial;
   Mat: TOSWMaterial;
   Tex: TOSWTexture;
   BaseAxis, BaseLeft, BaseRight: TAffineVector;
@@ -124,8 +127,9 @@ var
   px, py, pz: Single;
   o0x, o0y, o0z, o1x, o1y, o1z, o2x, o2y, o2z, o3x, o3y, o3z: Single;
   Dst: PHighlightVertex;
-  PrevArrayBuf, PrevClientTex: Integer;
+  PrevArrayBuf, PrevActiveTex, PrevClientTex, PrevProg: Integer;
   PrevVertArr, PrevTexArr, PrevNormArr, PrevColArr: ByteBool;
+  UnboundProg: Boolean;
 begin
   if (FActiveCount = 0) or (FMaterialLibrary = nil) then Exit;
   if RCI.IgnoreMaterials or (RCI.DrawState = dsPrinting) or not FVisible then
@@ -156,7 +160,8 @@ begin
     ObjCount := Objects.Count;
     if ObjCount > 0 then
     begin
-      Mat := FMaterialLibrary.Materials.GetItems(I).Material;
+      LibMat := FMaterialLibrary.Materials.GetItems(I);
+      Mat := LibMat.Material;
       Mat.Apply(RCI);
       Tex := Mat.GetTexture;
       Size := MaxInteger(Tex.Image.GetWidth, Tex.Image.GetHeight);
@@ -228,6 +233,20 @@ begin
       end;
 
       repeat
+        PrevProg := 0;
+        UnboundProg := False;
+        if (LibMat.Shader = nil) and (RCI.States.AppliedShader = nil) and
+           (Assigned(glUseProgram) or Assigned(glUseProgramObjectARB)) then
+        begin
+          glGetIntegerv(HL_GL_CURRENT_PROGRAM, @PrevProg);
+          if PrevProg <> 0 then
+          begin
+            if Assigned(glUseProgram) then glUseProgram(0)
+            else glUseProgramObjectARB(0);
+            UnboundProg := True;
+          end;
+        end;
+
         PrevArrayBuf := 0;
         if Assigned(glBindBuffer) or Assigned(glBindBufferARB) then
         begin
@@ -238,6 +257,10 @@ begin
             else glBindBufferARB(HL_GL_ARRAY_BUFFER, 0);
           end;
         end;
+
+        PrevActiveTex := HL_GL_TEXTURE0;
+        if Assigned(glActiveTexture) or Assigned(glActiveTextureARB) then
+          glGetIntegerv(HL_GL_ACTIVE_TEXTURE, @PrevActiveTex);
 
         PrevClientTex := HL_GL_TEXTURE0;
         if Assigned(glClientActiveTexture) or Assigned(glClientActiveTextureARB) then
@@ -257,6 +280,7 @@ begin
 
         if PrevNormArr then glDisableClientState(HL_GL_NORMAL_ARRAY);
         if PrevColArr then glDisableClientState(HL_GL_COLOR_ARRAY);
+        if PrevTexArr then glDisableClientState(HL_GL_TEXTURE_COORD_ARRAY);
         if not PrevVertArr then glEnableClientState(HL_GL_VERTEX_ARRAY);
         glVertexPointer(3, GL_FLOAT, SizeOf(THighlightVertex), @gHighlightVerts[0].Pos);
         xglEnableClientState(HL_GL_TEXTURE_COORD_ARRAY);
@@ -265,6 +289,10 @@ begin
         glDrawArrays(GL_QUADS, 0, VertCount);
 
         xglDisableClientState(HL_GL_TEXTURE_COORD_ARRAY);
+        { Reset client active texture to unit 0 before restoring PrevTexArr because
+          xglDisableClientState_Arbitrary leaves client active texture on its last unit. }
+        if Assigned(glClientActiveTexture) then glClientActiveTexture(HL_GL_TEXTURE0)
+        else if Assigned(glClientActiveTextureARB) then glClientActiveTextureARB(HL_GL_TEXTURE0);
         if PrevTexArr then glEnableClientState(HL_GL_TEXTURE_COORD_ARRAY);
         if not PrevVertArr then glDisableClientState(HL_GL_VERTEX_ARRAY);
         if PrevNormArr then glEnableClientState(HL_GL_NORMAL_ARRAY);
@@ -276,10 +304,22 @@ begin
           else if Assigned(glClientActiveTextureARB) then glClientActiveTextureARB(Cardinal(PrevClientTex));
         end;
 
+        if PrevActiveTex <> HL_GL_TEXTURE0 then
+        begin
+          if Assigned(glActiveTexture) then glActiveTexture(Cardinal(PrevActiveTex))
+          else if Assigned(glActiveTextureARB) then glActiveTextureARB(Cardinal(PrevActiveTex));
+        end;
+
         if PrevArrayBuf <> 0 then
         begin
           if Assigned(glBindBuffer) then glBindBuffer(HL_GL_ARRAY_BUFFER, Cardinal(PrevArrayBuf))
           else if Assigned(glBindBufferARB) then glBindBufferARB(HL_GL_ARRAY_BUFFER, Cardinal(PrevArrayBuf));
+        end;
+
+        if UnboundProg then
+        begin
+          if Assigned(glUseProgram) then glUseProgram(Cardinal(PrevProg))
+          else if Assigned(glUseProgramObjectARB) then glUseProgramObjectARB(Cardinal(PrevProg));
         end;
       until not Mat.UnApply(RCI);
       Objects.Clear;
