@@ -389,6 +389,11 @@ type
     function GetAbsoluteBoundingSphereRadius: Single; // @unbound
     {$IFDEF FPC}
     procedure SetStateTickScale(Scale: Integer);
+    function TryFastThreadSafeAnimProgress(const Times: TProgressTimes; TimeFactor: Single): Boolean;
+    function CanRunIsolatedSimTail: Boolean;
+    procedure DoIsolatedMovementTail;
+    function DoPlayerProgressPhase1(const Times: TProgressTimes): Boolean;
+    procedure FinishPlayerProgressTailSerial(const Times: TProgressTimes);
     {$ENDIF}
   end;
 
@@ -1362,6 +1367,354 @@ begin
     FStateTickSkip := 255;
   end;
 end;
+
+function TXGameObject.TryFastThreadSafeAnimProgress(const Times: TProgressTimes; TimeFactor: Single): Boolean;
+var
+  Proxy: TXLODProxyActor;
+  Master: TXLODActor;
+  Col: TXLODActorCollection;
+  CurItem: TXLODActorItem;
+  AnimMeshes: TMeshObjectList;
+  StartF, EndF, CurF, IntervalVal, FrameCnt, Steps, Span: Integer;
+  AnimDelta: Double;
+  NewDelta, Remainder: Single;
+  M, MEnd: TMethod;
+  StdEvt: TNotifyEvent;
+begin
+  Result := False;
+  Proxy := FActor;
+  if Proxy = nil then
+    Exit;
+  if Times.NewTime <= Proxy.FLastProgressTime then
+  begin
+    Result := True;
+    Exit;
+  end;
+  Master := Proxy.FMasterObject;
+  if Master = nil then
+    Exit;
+  if (Proxy.FLastFrame <> -1) or (Proxy.FTransitionFrame <> -1) then
+    Exit;
+
+  StartF := Proxy.AnimationStartFrame;
+  EndF := Proxy.AnimationEndFrame;
+  CurF := Proxy.FCurrentFrame;
+  if (CurF > EndF) or (CurF < StartF) then
+    CurF := StartF;
+
+  if (Proxy.FAnimationMode = aamNone) or (StartF = EndF) then
+  begin
+    Proxy.FCurrentFrame := CurF;
+    Proxy.FLastProgressTime := Times.NewTime;
+    Result := True;
+    Exit;
+  end;
+
+  if Proxy.FIntervalFactor = 1.0 then
+    IntervalVal := Master.FOrignInterval
+  else if Proxy.FIntervalFactor > OSWGeometry.EPSILON then
+    IntervalVal := OSWGeometry.Round(Master.FOrignInterval / Proxy.FIntervalFactor)
+  else
+    IntervalVal := 0;
+
+  if IntervalVal <= 0 then
+  begin
+    Proxy.FCurrentFrame := CurF;
+    Proxy.FLastProgressTime := Times.NewTime;
+    Result := True;
+    Exit;
+  end;
+
+  if ((Proxy.FAnimationMode <> aamLoop) and (Proxy.FAnimationMode <> aamPlayOnce)) or
+     (StartF < 0) or (StartF >= EndF) or (TimeFactor < 0) then
+    Exit;
+
+  case Master.FActorType of
+    aarMorph:
+      begin
+        if (Master.Actors = nil) or (Proxy.FLOD < 0) or (Proxy.FLOD >= Master.Actors.Count) then
+          Exit;
+        Col := TXLODActorCollection(Master.Actors.List^[Proxy.FLOD]);
+        if (Col = nil) or (Col.Items = nil) or
+           (Proxy.FPreviousLOD < 0) or (Proxy.FPreviousLOD >= Col.Items.Count) then
+          Exit;
+        CurItem := TXLODActorItem(Col.Items.List^[Proxy.FPreviousLOD]);
+        if (CurItem = nil) or (CurItem.MeshData = nil) then
+          Exit;
+        AnimMeshes := CurItem.MeshData.MeshObjects;
+        if (AnimMeshes = nil) or (AnimMeshes.FCachedMorphTargetCount < 0) then
+          Exit;
+        FrameCnt := AnimMeshes.FCachedMorphTargetCount * CurItem.FScaleFrames;
+      end;
+    aarTransform:
+      begin
+        if Master.FRootFrame <> nil then
+          FrameCnt := Master.FRootFrame.SkeletonCount
+        else
+          FrameCnt := 0;
+      end;
+  else
+    FrameCnt := 0;
+  end;
+
+  if FrameCnt <= 1 then
+  begin
+    Proxy.FCurrentFrame := CurF;
+    Proxy.FLastProgressTime := Times.NewTime;
+    Result := True;
+    Exit;
+  end;
+  if EndF >= FrameCnt then
+    Exit;
+
+  AnimDelta := Times.NewTime - Proxy.FLastProgressTime;
+  NewDelta := Proxy.FFrameDelta + AnimDelta * TimeFactor * 1000 / IntervalVal;
+  if NewDelta <= 1 then
+  begin
+    Proxy.FCurrentFrame := CurF;
+    Proxy.FFrameDelta := NewDelta;
+    Proxy.FLastProgressTime := Times.NewTime;
+    Result := True;
+    Exit;
+  end;
+  if NewDelta > 1000000.0 then
+    Exit;
+
+  Remainder := OSWGeometry.Frac(NewDelta);
+  Steps := OSWGeometry.Trunc(NewDelta);
+  if Steps <= 0 then
+    Exit;
+
+  { FrameChanged is a no-op when no state hook or height-change callback is bound. }
+  M := TMethod(Proxy.FOnFrameChanged);
+  if M.Code <> nil then
+  begin
+    StdEvt := Self.FrameChanged;
+    if (M.Data <> TMethod(StdEvt).Data) or (M.Code <> TMethod(StdEvt).Code) or
+       (Length(FOnStateFrameChanged) > 0) or Assigned(FOnHeightChanged) then
+      Exit;
+  end;
+
+  { If advancing stays strictly before EndF, neither EndFrameReached nor StartFrameReached fires. }
+  if CurF + Steps < EndF then
+  begin
+    Proxy.FCurrentFrame := CurF + Steps;
+    Proxy.FFrameDelta := Remainder;
+    Proxy.FLastProgressTime := Times.NewTime;
+    Result := True;
+    Exit;
+  end;
+
+  { Reaching or wrapping past EndF is only pure per-proxy for aamLoop with no active end/start hooks. }
+  if Proxy.FAnimationMode <> aamLoop then
+    Exit;
+
+  M := TMethod(Proxy.FOnEndFrameReached);
+  if M.Code <> nil then
+  begin
+    StdEvt := Self.EndFrameReached;
+    if (M.Data <> TMethod(StdEvt).Data) or (M.Code <> TMethod(StdEvt).Code) or
+       (Length(FOnStateEndFrameReached) > 0) then
+      Exit;
+    if Assigned(OnAnimationEndFrame) then
+    begin
+      if FAnimationController = nil then
+        Exit;
+      MEnd := TMethod(OnAnimationEndFrame);
+      StdEvt := FAnimationController.DoEndFrameReached;
+      if (MEnd.Data <> TMethod(StdEvt).Data) or
+         (MEnd.Code <> TMethod(StdEvt).Code) or
+         ((acsEnabled in FAnimationController.Flags) and (FAnimationController.CycleMode <> acmNone)) then
+        Exit;
+    end;
+  end;
+
+  if CurF + Steps > EndF then
+  begin
+    M := TMethod(Proxy.FOnStartFrameReached);
+    if M.Code <> nil then
+    begin
+      StdEvt := Self.StartFrameReached;
+      if (M.Data <> TMethod(StdEvt).Data) or (M.Code <> TMethod(StdEvt).Code) or
+         (Length(FOnStateStartFrameReached) > 0) or Assigned(OnAnimationStartFrame) then
+        Exit;
+    end;
+  end;
+
+  Span := EndF - StartF + 1;
+  Proxy.FCurrentFrame := StartF + ((CurF - StartF + Steps) mod Span);
+  Proxy.FFrameDelta := Remainder;
+  Proxy.FLastProgressTime := Times.NewTime;
+  Result := True;
+end;
+
+function TXGameObject.CanRunIsolatedSimTail: Boolean;
+var
+  MoveData: TXTrackPoint;
+  Cnt: Integer;
+begin
+  Result := False;
+  if FActor = nil then
+    Exit;
+  if (FBehaviours <> nil) and (FBehaviours.FCount > 0) then
+    Exit;
+  if FEffects <> nil then
+  begin
+    Cnt := FEffects.FCount;
+    if Cnt > 1 then
+      Exit;
+    if (Cnt = 1) and (TOSWObjectEffect(FEffects.Items.List^[0]).ClassType <> TXHighlightEffect) then
+      Exit;
+  end;
+  MoveData := FMoveData;
+  if MoveData <> DefaultTrackPoint then
+  begin
+    {$IFDEF FAST_UNIT_RESPONSE_WIN64}
+    if not gPortSettings.IdleMovementFastPath then
+      Exit;
+    {$ENDIF}
+    if (MoveData.FMode <> mmNone) or (ocCollision in FChanges) or
+       (MoveData.FFacingMode <> trmNone) or MoveData.FUseTurnPosition then
+      Exit;
+    if FGroup <> nil then
+    begin
+      if (MoveData.FFormationIndex >= 0) or
+         ((MoveData.FPreset <> nil) and MoveData.FPreset.GetIsValid) then
+        Exit;
+    end;
+  end;
+  Result := True;
+end;
+
+procedure TXGameObject.DoIsolatedMovementTail;
+var
+  MoveData: TXTrackPoint;
+begin
+  FHeightUpdated := False;
+  MoveData := FMoveData;
+  if MoveData <> DefaultTrackPoint then
+  begin
+    MoveData.FAnimationMode := True;
+    if (MoveData.FPreset <> nil) and MoveData.FPreset.GetIsValid and MoveData.FSelectBySpeed then
+      FActor.FIntervalFactor := 1;
+    MoveData.FMovementTimeLeft := 0;
+  end;
+end;
+
+procedure TXGameObject.FinishPlayerProgressTailSerial(const Times: TProgressTimes);
+begin
+  FHeightUpdated := False;
+  DoMovementProgress(Times, True);
+  if not TryFastThreadSafeAnimProgress(Times, FastCurrentIntervalFactor) then
+    FActor.DoProgressFrameAnimation(Times);
+  DoFastProgressBehavioursEffects(Self, Times);
+  FLastStateTime := Times.NewTime;
+end;
+
+function TXGameObject.DoPlayerProgressPhase1(const Times: TProgressTimes): Boolean;
+var
+  Fraction: Single;
+  SMProp: TXStateMachineProperty;
+  Machine: TXStateMachine;
+  Interval: Integer;
+begin
+  Result := False;
+  if FActive and (Times.NewTime > FLastStateTime) then
+  begin
+    {$IFDEF FAST_UNIT_RESPONSE_WIN64}
+    { Track rolling 0.5 s peak active object count per sim tick }
+    if Times.NewTime <> gLastSimTickTime then
+    begin
+      if gSimTickUnitCount > gSimWindowPeakUnits then
+        gSimWindowPeakUnits := gSimTickUnitCount;
+      if (Times.NewTime < gSimWindowStartTime) or
+         ((Times.NewTime - gSimWindowStartTime) >= 0.5) then
+      begin
+        XPortSettings.gActiveSimUnitLoad := gSimWindowPeakUnits;
+        gSimWindowPeakUnits := 0;
+        gSimWindowStartTime := Times.NewTime;
+      end
+      else if gSimWindowPeakUnits > XPortSettings.gActiveSimUnitLoad then
+        XPortSettings.gActiveSimUnitLoad := gSimWindowPeakUnits;
+      gSimTickUnitCount := 1;
+      gLastSimTickTime := Times.NewTime;
+    end
+    else
+      Inc(gSimTickUnitCount);
+    {$ENDIF}
+    SMProp := FObjectData.FStateMachine;
+    if SMProp.FActive and (SMProp.FProgressOption <> smpoNever) then
+    begin
+      Interval := SMProp.FInterval;
+      if Interval > 0 then
+        FStateInterval := FastCurrentIntervalFactor * (Times.DeltaTime * 1000) / Interval + FStateInterval;
+      if FStateInterval > 1 then
+      begin
+        if FStateInterval > 1000 then
+          Fraction := 0
+        else
+          Fraction := Frac(FStateInterval);
+        Machine := SMProp.FStateMachine;
+        {$IFDEF FAST_UNIT_RESPONSE_WIN64}
+        if gSimDecoupleBlocked then
+        begin
+          FStateTickScale := 1;
+          FStateTickSkip := 255;
+          Machine.FTagObjectByStateMachine := PtrInt(Self);
+          if Machine.FCurrentState <> nil then
+            Machine.Evaluate;
+        end
+        else if FStateTickScale > 1 then
+        begin
+          if FStateTickSkip = 255 then
+            FStateTickSkip := Byte((LongWord(FUniqueID) xor LongWord(PtrUInt(Self) shr 6)) mod LongWord(FStateTickScale));
+          if FStateTickSkip > 0 then
+            Dec(FStateTickSkip)
+          else
+          begin
+            FStateTickSkip := Byte(FStateTickScale - 1);
+            Machine.FTagObjectByStateMachine := PtrInt(Self);
+            if Machine.FCurrentState <> nil then
+              Machine.Evaluate;
+          end;
+        end
+        else
+        begin
+          Machine.FTagObjectByStateMachine := PtrInt(Self);
+          if Machine.FCurrentState <> nil then
+            Machine.Evaluate;
+        end;
+        {$ELSE}
+        if FStateTickScale > 1 then
+        begin
+          if FStateTickSkip = 255 then
+            FStateTickSkip := Byte((LongWord(FUniqueID) xor LongWord(PtrUInt(Self) shr 6)) mod LongWord(FStateTickScale));
+          if FStateTickSkip > 0 then
+            Dec(FStateTickSkip)
+          else
+          begin
+            FStateTickSkip := Byte(FStateTickScale - 1);
+            Machine.FTagObjectByStateMachine := PtrInt(Self);
+            if Machine.FCurrentState <> nil then
+              Machine.Evaluate;
+          end;
+        end
+        else
+        begin
+          Machine.FTagObjectByStateMachine := PtrInt(Self);
+          if Machine.FCurrentState <> nil then
+            Machine.Evaluate;
+        end;
+        {$ENDIF}
+        FStateInterval := Fraction;
+      end;
+    end;
+    if FActive and (Times.NewTime > FLastStateTime) and CanRunIsolatedSimTail then
+      Result := True
+    else
+      FinishPlayerProgressTailSerial(Times);
+  end;
+end;
 {$ENDIF}
 
 { @routine $7C4CC8 TXGameObject_DoPlayerProgress }
@@ -1467,7 +1820,8 @@ begin
     end;
     FHeightUpdated := False;
     DoMovementProgress(Times, True);
-    FActor.DoProgressFrameAnimation(Times);
+    if not TryFastThreadSafeAnimProgress(Times, FastCurrentIntervalFactor) then
+      FActor.DoProgressFrameAnimation(Times);
     DoFastProgressBehavioursEffects(Self, Times);
     FLastStateTime := Times.NewTime;
     {$ELSE}

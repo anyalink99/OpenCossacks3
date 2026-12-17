@@ -222,15 +222,24 @@ implementation
 // @unit-initialization $89A1E0
 // @unit-finalization $89A194
 
-uses OSWRegExpr, OSWUtils, SysUtils, OSWApplicationFileIO, StrUtils, debug;
+uses OSWRegExpr, OSWUtils, SysUtils, OSWApplicationFileIO, StrUtils, debug{$IFDEF FPC}{$IFNDEF LINUX}, XPortSettings{$ENDIF}{$ENDIF};
 
 const
   BinaryParserSignature: array[0..3] of Byte = ($14, $15, $16, $17); // @addr $8FB2FC
   {$IFDEF FPC}
-  cParserHashThreshold = 8;
+  cParserHashThreshold = 16;
   {$ENDIF}
 
 {$IFDEF FPC}
+function IsFastParserIndexEnabled: Boolean; inline;
+begin
+  {$IFNDEF LINUX}
+  Result := gPortSettings.FastParserAndIO;
+  {$ELSE}
+  Result := True;
+  {$ENDIF}
+end;
+
 function SerializerHashCI(const S: AnsiString): LongWord; inline;
 var
   I, Len: Integer;
@@ -726,7 +735,7 @@ begin
     FChildHashMask := 0;
     Exit;
   end;
-  Cap := 16;
+  Cap := 32;
   while Cap < Cnt * 2 do
     Cap := Cap shl 1;
   SetLength(FChildHashSlots, Cap);
@@ -765,6 +774,11 @@ procedure TOSWParserStruct.OnChildRenamed(Child: TOSWParserStruct; const OldName
 var
   Idx: Integer;
 begin
+  if not IsFastParserIndexEnabled then
+  begin
+    InvalidateChildIndex;
+    Exit;
+  end;
   if (OldName = '') and (FPendingChildIdx >= 0) and (FPendingChildIdx < FChildren.Count) and
      (FChildren.List^[FPendingChildIdx] = Child) then
   begin
@@ -791,7 +805,7 @@ begin
     Exit;
   end;
   Items := FChildren.List;
-  if Cnt < cParserHashThreshold then
+  if (not IsFastParserIndexEnabled) or (Cnt < cParserHashThreshold) then
   begin
     for I := 0 to Cnt - 1 do
     begin
@@ -1079,8 +1093,8 @@ begin
     Child.FParser := FParser;
     if (Length(FChildHashSlots) > 0) and (not FChildHashDirty) then
     begin
-      if Child.FName <> '' then
-        InsertChildIntoHash(Child.FName, NewIdx)
+      if not IsFastParserIndexEnabled then
+        InvalidateChildIndex
       else
       begin
         if FPendingChildIdx >= 0 then
@@ -1090,7 +1104,10 @@ begin
           if PrevIdx < FChildren.Count then
             InsertChildIntoHash(TOSWParserStruct(FChildren.List^[PrevIdx]).FName, PrevIdx);
         end;
-        FPendingChildIdx := NewIdx;
+        if Child.FName <> '' then
+          InsertChildIntoHash(Child.FName, NewIdx)
+        else
+          FPendingChildIdx := NewIdx;
       end;
     end;
     {$ELSE}
@@ -2169,6 +2186,10 @@ begin
   if N > 0 then Stream.Read(Value[1], N);
   N := 0;
   Stream.Read(N, SizeOf(N));
+  {$IFDEF FPC}
+  if IsFastParserIndexEnabled and (N > 0) and (N <= 1048576) and (N > FChildren.Capacity) then
+    FChildren.SetCapacity(N);
+  {$ENDIF}
   for I := 0 to N - 1 do
   begin
     Result := TOSWParserStruct.Create(Self).LoadFromBinStream(Stream);
@@ -2371,7 +2392,7 @@ begin
     FSectionHashMask := 0;
     Exit;
   end;
-  Cap := 16;
+  Cap := 32;
   while Cap < Cnt * 2 do
     Cap := Cap shl 1;
   SetLength(FSectionHashSlots, Cap);
@@ -2410,6 +2431,11 @@ procedure TOSWParserEx.OnSectionRenamed(Section: TOSWParserStruct; const OldName
 var
   Idx: Integer;
 begin
+  if not IsFastParserIndexEnabled then
+  begin
+    InvalidateSectionIndex;
+    Exit;
+  end;
   if (OldName = '') and (FPendingSectionIdx >= 0) and (FPendingSectionIdx < FNodes.Count) and
      (FNodes.List^[FPendingSectionIdx] = Section) then
   begin
@@ -2436,7 +2462,7 @@ begin
     Exit;
   end;
   Items := FNodes.List;
-  if Cnt < cParserHashThreshold then
+  if (not IsFastParserIndexEnabled) or (Cnt < cParserHashThreshold) then
   begin
     for I := 0 to Cnt - 1 do
     begin
@@ -3306,8 +3332,8 @@ begin
     NewIdx := FNodes.Add(Node);
     if (Length(FSectionHashSlots) > 0) and (not FSectionHashDirty) then
     begin
-      if Node.FName <> '' then
-        InsertSectionIntoHash(Node.FName, NewIdx)
+      if not IsFastParserIndexEnabled then
+        InvalidateSectionIndex
       else
       begin
         if FPendingSectionIdx >= 0 then
@@ -3317,7 +3343,10 @@ begin
           if PrevIdx < FNodes.Count then
             InsertSectionIntoHash(TOSWParserStruct(FNodes.List^[PrevIdx]).FName, PrevIdx);
         end;
-        FPendingSectionIdx := NewIdx;
+        if Node.FName <> '' then
+          InsertSectionIntoHash(Node.FName, NewIdx)
+        else
+          FPendingSectionIdx := NewIdx;
       end;
     end;
     {$ELSE}
@@ -3378,6 +3407,10 @@ begin
   {$ENDIF}
   Count := 0;
   Stream.Read(Count, SizeOf(Count));
+  {$IFDEF FPC}
+  if IsFastParserIndexEnabled and (Count > 0) and (Count <= 1048576) and (FNodes.Count + Count > FNodes.Capacity) then
+    FNodes.SetCapacity(FNodes.Count + Count);
+  {$ENDIF}
   for I := 0 to Count - 1 do
   begin
     Result := AddSection(nil, '', '', '').LoadFromBinStream(Stream);

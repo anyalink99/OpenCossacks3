@@ -149,7 +149,13 @@ var
 
 implementation
 
-uses OSWVectorTypes, OSWOpenGL, XTerrain{$IFDEF CPUX86_64}{$IFDEF FPC}, Windows, XPortSettings{$ENDIF}{$ENDIF};
+uses OSWVectorTypes, OSWOpenGL, XTerrain{$IFDEF FPC}{$IFNDEF LINUX}, Windows, XPortSettings{$ENDIF}{$ENDIF};
+
+{$IFDEF FPC}
+{$IFNDEF LINUX}
+  {$DEFINE XSHADOWMAP_WIN_OPT}
+{$ENDIF}
+{$ENDIF}
 
 const
   GLTexture2DTarget = $0DE1;
@@ -223,15 +229,29 @@ var
   gShadowTSMCacheKey: TShadowTSMCacheKey;
   gShadowTSMCacheProj: TMatrix;
   gShadowTSMCacheModelView: TMatrix;
-  {$IFDEF CPUX86_64}
+  {$IFNDEF LINUX}
+const
+  cShadowMegaBattleUnitThreshold = 5000;
+  cShadowMegaBattleInterval = 4;
+
+var
   gShadowMapCacheValid: Boolean = False;
   gShadowMapCacheOwner: TXShadowMap = nil;
   gShadowMapSkipCount: Integer = 0;
   gShadowMapLastTarget: TVector;
   gShadowMapLastCamPos: TVector;
+  gShadowMapLastCamDir: TVector;
   gShadowMapLastLightDir: TVector;
   gShadowMapLastW: Integer = 0;
   gShadowMapLastH: Integer = 0;
+  gShadowTexUnit3InitHandle: Cardinal = 0;
+  gShadowAmbientHandle: Cardinal = 0;
+  gShadowAmbientValue: Single = -1.0;
+  gShadowDrawBuffersFBOHandle: Cardinal = 0;
+  gShadowTexMatValid: Boolean = False;
+  gShadowTexMatProj: TMatrix;
+  gShadowTexMatMV: TMatrix;
+  gShadowTexMat: TMatrix;
 
 procedure InvalidateShadowMapSkipCache(Owner: TXShadowMap);
 begin
@@ -240,6 +260,30 @@ begin
     gShadowMapCacheValid := False;
     gShadowMapCacheOwner := nil;
     gShadowMapSkipCount := 0;
+  end;
+end;
+
+procedure InvalidateShadowGLStateCache;
+begin
+  gShadowTexUnit3InitHandle := 0;
+  gShadowAmbientHandle := 0;
+  gShadowAmbientValue := -1.0;
+  gShadowDrawBuffersFBOHandle := 0;
+  gShadowTexMatValid := False;
+end;
+
+procedure BuildShadowBiasVPMatrix(const MV, Proj: TMatrix; out OutMat: TMatrix);
+var
+  VP: TMatrix;
+  I: Integer;
+begin
+  VP := MatrixMultiply(MV, Proj);
+  for I := 0 to 3 do
+  begin
+    OutMat[I, 0] := 0.5 * (VP[I, 0] + VP[I, 3]);
+    OutMat[I, 1] := 0.5 * (VP[I, 1] + VP[I, 3]);
+    OutMat[I, 2] := 0.5 * (VP[I, 2] + VP[I, 3]);
+    OutMat[I, 3] := VP[I, 3];
   end;
 end;
   {$ENDIF}
@@ -338,8 +382,9 @@ begin
   {$IFDEF FPC}
   if gShadowTSMCacheValid and (gShadowTSMCacheKey.Owner = Self) then
     gShadowTSMCacheValid := False;
-  {$IFDEF CPUX86_64}
+  {$IFNDEF LINUX}
   InvalidateShadowMapSkipCache(Self);
+  InvalidateShadowGLStateCache;
   {$ENDIF}
   {$ENDIF}
   DoDestroyDepthTextureHandle;
@@ -491,6 +536,21 @@ begin
     end;
     if UseLightShader then
       RCI.States.UnApplyShader(LightShader, @RCI);
+    {$IFDEF XSHADOWMAP_WIN_OPT}
+    if (FGroupDataViewer <> nil) or (FHighlightRender <> nil) then
+    begin
+      glActiveTextureARB(GLTextureUnit3);
+      glDisable(GLTexture2DTarget);
+      glActiveTextureARB(GLTextureUnit0);
+      if FGroupDataViewer <> nil then
+        FGroupDataViewer.DoRender(RCI, True, False);
+      if FHighlightRender <> nil then
+        FHighlightRender.DoRender(RCI, True, False);
+      glActiveTextureARB(GLTextureUnit3);
+      glEnable(GLTexture2DTarget);
+      glActiveTextureARB(GLTextureUnit0);
+    end;
+    {$ELSE}
     glActiveTextureARB(GLTextureUnit3);
     glDisable(GLTexture2DTarget);
     glActiveTextureARB(GLTextureUnit0);
@@ -501,6 +561,7 @@ begin
     glActiveTextureARB(GLTextureUnit3);
     glEnable(GLTexture2DTarget);
     glActiveTextureARB(GLTextureUnit0);
+    {$ENDIF}
     if UseLightShader then
     begin
       LightShader.SetShaderTarget(stDef);
@@ -552,6 +613,9 @@ begin
   begin
     {$IFDEF CPUX86_64}{$IFDEF FPC}
     gShadowCamProjValid := False;
+    {$ENDIF}{$ENDIF}
+    {$IFDEF FPC}{$IFNDEF LINUX}
+    InvalidateShadowMapSkipCache(Self);
     {$ENDIF}{$ENDIF}
     if UseLightShader then
     begin
@@ -798,6 +862,21 @@ begin
     end;
     glBindTexture(GLTexture2DTarget, 0);
     glActiveTextureARB(GLTextureUnit0);
+    {$IFDEF FPC}{$IFNDEF LINUX}
+    gShadowTexUnit3InitHandle := FDepthTexture.Handle;
+    if RenderingShadow then
+    begin
+      gShadowAmbientHandle := FDepthTexture.Handle;
+      gShadowAmbientValue :=
+        (FLightDiffuse.Channels[0] + FLightDiffuse.Channels[1] + FLightDiffuse.Channels[2]) / 3;
+    end
+    else
+    begin
+      gShadowAmbientHandle := 0;
+      gShadowAmbientValue := -1.0;
+    end;
+    gShadowDrawBuffersFBOHandle := 0;
+    {$ENDIF}{$ENDIF}
     FTexturesDirty := False;
   end;
 end;
@@ -809,8 +888,9 @@ begin
   {$IFDEF FPC}
   if gShadowTSMCacheValid and (gShadowTSMCacheKey.Owner = Self) then
     gShadowTSMCacheValid := False;
-  {$IFDEF CPUX86_64}
+  {$IFNDEF LINUX}
   InvalidateShadowMapSkipCache(Self);
+  InvalidateShadowGLStateCache;
   {$ENDIF}
   {$ENDIF}
   if FDepthTexture <> nil then
@@ -1595,18 +1675,22 @@ var
   DrawBuffers: array[0..1] of Cardinal;
   SavedFactor, SavedUnits: Single;
   SavedIgnoreMaterials, SavedCullFace, SavedLighting, SavedPolygonOffsetFill: Boolean;
-  {$IFDEF CPUX86_64}{$IFDEF FPC}
+  {$IFDEF FPC}{$IFNDEF LINUX}
   ShadowInterval: Integer;
   LightDir: TVector;
-  DX, DY, DZ, TargetMove2, CamMove2, LightMove2: Single;
+  DX, DY, DZ, TargetMove2, CamMove2, CamDirMove2, LightMove2: Single;
+  UseDepthTerrainShader: Boolean;
   {$ENDIF}{$ENDIF}
 begin
-  {$IFDEF FPC}
-  {$IFDEF CPUX86_64}
+  {$IFDEF FPC}{$IFNDEF LINUX}
   ShadowInterval := GetPortSettings^.ShadowUpdateInterval;
+  if (ShadowInterval >= 2) and (gActiveSimUnitLoad >= cShadowMegaBattleUnitThreshold) and
+     (ShadowInterval < cShadowMegaBattleInterval) then
+    ShadowInterval := cShadowMegaBattleInterval;
   LightDir := VectorSubtract(FLightPosition.AsVector, FLightTarget.AsVector);
   if (ShadowInterval >= 2) and FFramebufferSupported and
-     (RCI.DrawState <> dsPrinting) and (not FTexturesDirty) and
+     (RCI.DrawState <> dsPrinting) and (RCI.States.DrawState = 0) and
+     (not FTexturesDirty) and
      (FDepthTexture <> nil) and (FDepthTexture.Handle <> 0) and
      (FFramebuffer <> nil) and (FFramebuffer.Handle <> 0) and
      gShadowMapCacheValid and (gShadowMapCacheOwner = Self) and
@@ -1621,17 +1705,27 @@ begin
     DY := RCI.CameraPosition[1] - gShadowMapLastCamPos[1];
     DZ := RCI.CameraPosition[2] - gShadowMapLastCamPos[2];
     CamMove2 := DX * DX + DY * DY + DZ * DZ;
+    DX := RCI.CameraDirection[0] - gShadowMapLastCamDir[0];
+    DY := RCI.CameraDirection[1] - gShadowMapLastCamDir[1];
+    DZ := RCI.CameraDirection[2] - gShadowMapLastCamDir[2];
+    CamDirMove2 := DX * DX + DY * DY + DZ * DZ;
     DX := LightDir[0] - gShadowMapLastLightDir[0];
     DY := LightDir[1] - gShadowMapLastLightDir[1];
     DZ := LightDir[2] - gShadowMapLastLightDir[2];
     LightMove2 := DX * DX + DY * DY + DZ * DZ;
-    if (TargetMove2 <= 4.0) and (CamMove2 <= 16.0) and (LightMove2 <= 1e-4) then
+    if (TargetMove2 <= 4.0) and (CamMove2 <= 16.0) and
+       (CamDirMove2 <= 1e-3) and (LightMove2 <= 1e-4) then
     begin
       Inc(gShadowMapSkipCount);
+      {$IFDEF CPUX86_64}
       gShadowCamProjValid := False;
+      {$ENDIF}
       Exit;
     end;
   end;
+  {$ENDIF}{$ENDIF}
+  {$IFDEF FPC}
+  {$IFDEF CPUX86_64}
   if gShadowCamProjValid and (RCI.DrawState <> dsPrinting) and (RCI.States.DrawState = 0) then
   begin
     FProjection := gShadowCamProj;
@@ -1653,7 +1747,9 @@ begin
   {$ENDIF}
   if FFramebufferSupported then
   begin
+    {$IFNDEF XSHADOWMAP_WIN_OPT}
     SetDepthTextureSize(FViewportWidth, FViewportHeight);
+    {$ENDIF}
     if FTexturesDirty or (FDepthTexture = nil) or (FDepthTexture.Handle = 0)
       or (FFramebuffer = nil) or (FFramebuffer.Handle = 0) then
     begin
@@ -1668,11 +1764,20 @@ begin
         FFramebuffer.InitializeDepthColor(GLTexture2DTarget, FDepthTexture.Handle,
           FColorTexture.Handle, FViewportWidth, FViewportHeight, FFramebuffer.DepthBuffer);
       RCI.States.BindFBOHandle(FFramebuffer);
+      {$IFDEF XSHADOWMAP_WIN_OPT}
+      if Assigned(glDrawBuffersARB) and (gShadowDrawBuffersFBOHandle <> FFramebuffer.Handle) then
+      begin
+        DrawBuffers[0] := GLColorAttachment0;
+        FFramebuffer.DrawBuffers(1, @DrawBuffers);
+        gShadowDrawBuffersFBOHandle := FFramebuffer.Handle;
+      end;
+      {$ELSE}
       if Assigned(glDrawBuffersARB) then
       begin
         DrawBuffers[0] := GLColorAttachment0;
         FFramebuffer.DrawBuffers(1, @DrawBuffers);
       end;
+      {$ENDIF}
     end
     else
     begin
@@ -1707,6 +1812,17 @@ begin
   SavedIgnoreMaterials := RCI.IgnoreMaterials;
   RCI.IgnoreMaterials := True;
   FSpacePartition.DoRender(RCI, True, True);
+  {$IFDEF XSHADOWMAP_WIN_OPT}
+  UseDepthTerrainShader := (LightShader <> nil) and LightShader.Enabled and LightShader.GetGLSLSupport;
+  if UseDepthTerrainShader then
+  begin
+    LightShader.SetShaderTarget(stNon);
+    RCI.States.ApplyShader(LightShader, @RCI, Self);
+  end;
+  FTerrain.DoRender(RCI, True, True);
+  if UseDepthTerrainShader then
+    RCI.States.UnApplyShader(LightShader, @RCI);
+  {$ELSE}
   if LightShader.Enabled and LightShader.GetGLSLSupport then
   begin
     LightShader.SetShaderTarget(stNon);
@@ -1715,6 +1831,7 @@ begin
   FTerrain.DoRender(RCI, True, True);
   if LightShader.Enabled and LightShader.GetGLSLSupport then
     RCI.States.UnApplyShader(LightShader, @RCI);
+  {$ENDIF}
   RCI.IgnoreMaterials := SavedIgnoreMaterials;
   if not FFramebufferSupported then
   begin
@@ -1730,15 +1847,18 @@ begin
   DoUnApplyShadowMapMatrices(RCI);
   if FFramebufferSupported then RCI.States.UnbindFBOHandle(FFramebuffer)
   else glClear(GLDepthBufferBit);
-  {$IFDEF CPUX86_64}{$IFDEF FPC}
-  if FFramebufferSupported and (FDepthTexture <> nil) and (FDepthTexture.Handle <> 0) and
-     (FFramebuffer <> nil) and (FFramebuffer.Handle <> 0) then
+  {$IFDEF FPC}{$IFNDEF LINUX}
+  if (RCI.DrawState = dsPrinting) or (RCI.States.DrawState <> 0) then
+    InvalidateShadowMapSkipCache(Self)
+  else if FFramebufferSupported and (FDepthTexture <> nil) and (FDepthTexture.Handle <> 0) and
+          (FFramebuffer <> nil) and (FFramebuffer.Handle <> 0) then
   begin
     gShadowMapCacheOwner := Self;
     gShadowMapCacheValid := True;
     gShadowMapSkipCount := 0;
     gShadowMapLastTarget := FLightTarget.AsVector;
     gShadowMapLastCamPos := RCI.CameraPosition;
+    gShadowMapLastCamDir := RCI.CameraDirection;
     gShadowMapLastLightDir := LightDir;
     gShadowMapLastW := FViewportWidth;
     gShadowMapLastH := FViewportHeight;
@@ -1749,6 +1869,10 @@ end;
 
 { @routine $81E7EC TXShadowMap_DoApplyDepthTexture }
 procedure TXShadowMap.DoApplyDepthTexture(var RCI: TRenderContextInfo);
+{$IFDEF XSHADOWMAP_WIN_OPT}
+var
+  ShadowAmbientVal: Single;
+{$ENDIF}
 begin
   if (FDepthTexture = nil) or (FDepthTexture.Handle = 0) then Exit;
   glActiveTextureARB(GLTextureUnit3);
@@ -1758,14 +1882,54 @@ begin
   glTexGenfv(GLTexCoordT, GLEyePlane, @YHmgVector);
   glTexGenfv(GLTexCoordR, GLEyePlane, @ZHmgVector);
   glTexGenfv(GLTexCoordQ, GLEyePlane, @WHmgVector);
+  {$IFDEF XSHADOWMAP_WIN_OPT}
+  if gShadowTexUnit3InitHandle <> FDepthTexture.Handle then
+  begin
+    glTexGeni(GLTexCoordS, GLTextureGenMode, GLEyeLinear);
+    glTexGeni(GLTexCoordT, GLTextureGenMode, GLEyeLinear);
+    glTexGeni(GLTexCoordR, GLTextureGenMode, GLEyeLinear);
+    glTexGeni(GLTexCoordQ, GLTextureGenMode, GLEyeLinear);
+    gShadowTexUnit3InitHandle := FDepthTexture.Handle;
+  end;
+  {$ELSE}
   glTexGeni(GLTexCoordS, GLTextureGenMode, GLEyeLinear);
   glTexGeni(GLTexCoordT, GLTextureGenMode, GLEyeLinear);
   glTexGeni(GLTexCoordR, GLTextureGenMode, GLEyeLinear);
   glTexGeni(GLTexCoordQ, GLTextureGenMode, GLEyeLinear);
+  {$ENDIF}
   glEnable(GLTextureGenS);
   glEnable(GLTextureGenT);
   glEnable(GLTextureGenR);
   glEnable(GLTextureGenQ);
+  {$IFDEF XSHADOWMAP_WIN_OPT}
+  if (not gShadowTexMatValid) or
+     (CompareByte(FProjection, gShadowTexMatProj, SizeOf(TMatrix)) <> 0) or
+     (CompareByte(FModelView, gShadowTexMatMV, SizeOf(TMatrix)) <> 0) then
+  begin
+    BuildShadowBiasVPMatrix(FModelView, FProjection, gShadowTexMat);
+    gShadowTexMatProj := FProjection;
+    gShadowTexMatMV := FModelView;
+    gShadowTexMatValid := True;
+  end;
+  glMatrixMode(GLTextureMatrix);
+  glPushMatrix;
+  glLoadMatrixf(@gShadowTexMat);
+  glMatrixMode(GLModelView);
+  if RenderingShadow then
+  begin
+    if GetBlendingShadow then
+      ShadowAmbientVal :=
+        (FLightDiffuse.Channels[0] + FLightDiffuse.Channels[1] + FLightDiffuse.Channels[2]) / 3
+    else
+      ShadowAmbientVal := 0.0;
+    if (gShadowAmbientHandle <> FDepthTexture.Handle) or (gShadowAmbientValue <> ShadowAmbientVal) then
+    begin
+      glTexParameterf(GLTexture2DTarget, GLShadowAmbient, ShadowAmbientVal);
+      gShadowAmbientHandle := FDepthTexture.Handle;
+      gShadowAmbientValue := ShadowAmbientVal;
+    end;
+  end;
+  {$ELSE}
   glMatrixMode(GLTextureMatrix);
   glPushMatrix;
   glLoadIdentity;
@@ -1779,6 +1943,7 @@ begin
       (FLightDiffuse.Channels[0] + FLightDiffuse.Channels[1] + FLightDiffuse.Channels[2]) / 3)
   else if not GetBlendingShadow and RenderingShadow then
     glTexParameterf(GLTexture2DTarget, GLShadowAmbient, 0);
+  {$ENDIF}
   glActiveTextureARB(GLTextureUnit0);
 end;
 { @end $81E7EC }

@@ -1,5 +1,14 @@
 unit XDScriptPlayer;
 
+{$IFDEF FPC}
+  {$IFNDEF LINUX}
+    {$DEFINE OC3_WIN64_PLAYER_OPT}
+    {$IFDEF CPUX86_64}
+      {$DEFINE OC3_WIN64_HANDLE_MRU}
+    {$ENDIF}
+  {$ENDIF}
+{$ENDIF}
+
 // Registration strings preserve the spelling and parameter names exposed to game scripts.
 interface
 
@@ -319,12 +328,24 @@ function DScriptGetProgressMaxDisabled: Boolean; stdcall; // @addr $69A6C0
 
 implementation
 
-uses Classes, XTypes, OSWVectorLists, OSWUtils, XCastleCollection, XWallConstructor, OSWScene, XCollisionMask, XPath, XMath, XGameObject, XRace, XObjectCollection, XMisc{$IFDEF CPUX86_64}{$IFDEF FPC}, XScriptHandleTable{$ENDIF}{$ENDIF};
+uses Classes, XTypes, OSWVectorLists, OSWUtils, XCastleCollection, XWallConstructor, OSWScene, XCollisionMask, XPath, XMath, XGameObject, XRace, XObjectCollection, XMisc{$IFDEF OC3_WIN64_PLAYER_OPT}, OSWPersistentClasses, XStateMachine{$ENDIF}{$IFDEF CPUX86_64}{$IFDEF FPC}, XScriptHandleTable{$ENDIF}{$ENDIF};
+
+{$IFDEF OC3_WIN64_HANDLE_MRU}
+threadvar
+  gLastPlayerPtr: Pointer;
+  gLastPlayerHandle: Integer;
+  gLastPlayerIndex: Integer;
+  gLastGameObjPtr: Pointer;
+  gLastGameObjHandle: Integer;
+{$ENDIF}
 
 function PlayerObjToScriptHandle(Obj: TObject): Integer; {$IFDEF FPC}inline;{$ENDIF}
 begin
   {$IFDEF CPUX86_64}{$IFDEF FPC}
-  Result := ScriptObjToHandle(Obj);
+  if Obj = nil then
+    Result := 0
+  else
+    Result := ScriptObjToHandle(Obj);
   {$ELSE}
   Result := Integer(PtrInt(Obj));
   {$ENDIF}{$ELSE}
@@ -332,20 +353,298 @@ begin
   {$ENDIF}
 end;
 
+{ Verified 1-slot thread-local MRU cache for TXPlayer -> Handle on Win64:
+  validates against the O(1) generational slot table via ScriptHandleToPtr
+  instead of hashing into FHashBuckets on repeated player queries. }
+function PlayerObjToScriptHandleCached(Player: TXPlayer): Integer; {$IFDEF FPC}inline;{$ENDIF}
+begin
+  {$IFDEF OC3_WIN64_HANDLE_MRU}
+  if Player = nil then
+  begin
+    Result := 0;
+    Exit;
+  end;
+  if (Pointer(Player) = gLastPlayerPtr) and (gLastPlayerHandle > 0) and
+     (ScriptHandleToPtr(gLastPlayerHandle) = Pointer(Player)) then
+  begin
+    Result := gLastPlayerHandle;
+    Exit;
+  end;
+  Result := ScriptObjToHandle(Player);
+  gLastPlayerPtr := Pointer(Player);
+  gLastPlayerHandle := Result;
+  {$ELSE}
+  Result := PlayerObjToScriptHandle(Player);
+  {$ENDIF}
+end;
+
+{ Verified 1-slot thread-local MRU cache for TXGameObject -> Handle on Win64. }
+function GameObjToScriptHandleCached(Obj: TObject): Integer; {$IFDEF FPC}inline;{$ENDIF}
+begin
+  {$IFDEF OC3_WIN64_HANDLE_MRU}
+  if Obj = nil then
+  begin
+    Result := 0;
+    Exit;
+  end;
+  if (Pointer(Obj) = gLastGameObjPtr) and (gLastGameObjHandle > 0) and
+     (ScriptHandleToPtr(gLastGameObjHandle) = Pointer(Obj)) then
+  begin
+    Result := gLastGameObjHandle;
+    Exit;
+  end;
+  Result := ScriptObjToHandle(Obj);
+  gLastGameObjPtr := Pointer(Obj);
+  gLastGameObjHandle := Result;
+  {$ELSE}
+  Result := PlayerObjToScriptHandle(Obj);
+  {$ENDIF}
+end;
+
+{ Verified 1-slot thread-local MRU cache for Handle -> TXPlayer on Win64:
+  reuses the verified TXPlayer entry across consecutive player/progress/AI calls
+  without cross-unit dispatch or SafeCheckObjectClass SEH overhead. }
+function ResolvePlayerByHandleFast(plhandle: Integer): TXPlayer; {$IFDEF FPC}inline;{$ENDIF}
+begin
+  {$IFDEF OC3_WIN64_HANDLE_MRU}
+  if plhandle <= 0 then
+  begin
+    Result := nil;
+    Exit;
+  end;
+  if (plhandle = gLastPlayerHandle) and (gLastPlayerPtr <> nil) and
+     (ScriptHandleToPtr(plhandle) = gLastPlayerPtr) then
+  begin
+    Result := TXPlayer(gLastPlayerPtr);
+    Exit;
+  end;
+  Result := TXPlayer(ScriptHandleToObj(plhandle, TXPlayer));
+  if Result <> nil then
+  begin
+    gLastPlayerPtr := Pointer(Result);
+    gLastPlayerHandle := plhandle;
+  end;
+  {$ELSE}
+  Result := DMScript.GetPlayerByHandle(plhandle);
+  {$ENDIF}
+end;
+
+function GetPlayersFast: TXPlayers; {$IFDEF FPC}inline;{$ENDIF}
+begin
+  {$IFDEF OC3_WIN64_PLAYER_OPT}
+  if DMScript.FProject <> nil then
+    Result := DMScript.FProject.FPlayers
+  else
+    Result := nil;
+  {$ELSE}
+  Result := DMScript.GetPlayers;
+  {$ENDIF}
+end;
+
+function GetPlayerByIndexFast(Players: TXPlayers; Index: Integer): TXPlayer; {$IFDEF FPC}inline;{$ENDIF}
+{$IFDEF OC3_WIN64_PLAYER_OPT}
+var
+  Items: TPersistentObjectList;
+{$ENDIF}
+begin
+  {$IFDEF OC3_WIN64_PLAYER_OPT}
+  if Players <> nil then
+  begin
+    Items := Players.FItems;
+    if (Index >= 0) and (Index < Items.Count) then
+    begin
+      Result := TXPlayer(Items.List^[Index]);
+      Exit;
+    end;
+  end;
+  Result := nil;
+  {$ELSE}
+  if Players <> nil then
+    Result := Players.GetPlayer(Index)
+  else
+    Result := nil;
+  {$ENDIF}
+end;
+
+function GetPlayerIndexFast(Player: TXPlayer): Integer; {$IFDEF FPC}inline;{$ENDIF}
+{$IFDEF OC3_WIN64_PLAYER_OPT}
+var
+  Owner: TXPlayers;
+  Items: TPersistentObjectList;
+  ListPtr: PPointerObjectList;
+  Idx, Cnt: Integer;
+{$ENDIF}
+begin
+  {$IFDEF OC3_WIN64_PLAYER_OPT}
+  Owner := Player.FOwner;
+  if Owner <> nil then
+  begin
+    Items := Owner.FItems;
+    Cnt := Items.Count;
+    ListPtr := Items.List;
+    {$IFDEF OC3_WIN64_HANDLE_MRU}
+    Idx := gLastPlayerIndex;
+    if (Idx >= 0) and (Idx < Cnt) and (ListPtr^[Idx] = Player) then
+    begin
+      Result := Idx;
+      Exit;
+    end;
+    {$ENDIF}
+    for Idx := 0 to Cnt - 1 do
+      if ListPtr^[Idx] = Player then
+      begin
+        {$IFDEF OC3_WIN64_HANDLE_MRU}
+        gLastPlayerIndex := Idx;
+        {$ENDIF}
+        Result := Idx;
+        Exit;
+      end;
+  end;
+  Result := -1;
+  {$ELSE}
+  Result := Player.GetPlayerIndex;
+  {$ENDIF}
+end;
+
+function FindPlayerByNameFast(Players: TXPlayers; const PlayerName: AnsiString): TXPlayer; {$IFDEF FPC}inline;{$ENDIF}
+{$IFDEF OC3_WIN64_PLAYER_OPT}
+var
+  Items: TPersistentObjectList;
+  ListPtr: PPointerObjectList;
+  I, Cnt: Integer;
+  Candidate: TXPlayer;
+{$ENDIF}
+begin
+  {$IFDEF OC3_WIN64_PLAYER_OPT}
+  if Players <> nil then
+  begin
+    Items := Players.FItems;
+    Cnt := Items.Count;
+    ListPtr := Items.List;
+    for I := 0 to Cnt - 1 do
+    begin
+      Candidate := TXPlayer(ListPtr^[I]);
+      if (Candidate <> nil) and SameText(Candidate.FCurrentPlayerName, PlayerName) then
+      begin
+        {$IFDEF OC3_WIN64_HANDLE_MRU}
+        gLastPlayerIndex := I;
+        {$ENDIF}
+        Result := Candidate;
+        Exit;
+      end;
+    end;
+  end;
+  Result := nil;
+  {$ELSE}
+  if Players <> nil then
+    Result := Players.GetPlayerByName(PlayerName)
+  else
+    Result := nil;
+  {$ENDIF}
+end;
+
+function GetCurrentTagPlayerFast: TXPlayer; {$IFDEF FPC}inline;{$ENDIF}
+{$IFDEF OC3_WIN64_PLAYER_OPT}
+var
+  SM: TXStateMachine;
+  Obj: TObject;
+{$ENDIF}
+begin
+  {$IFDEF OC3_WIN64_PLAYER_OPT}
+  SM := DMScript.StateMachine;
+  if SM <> nil then
+    Obj := TObject(SM.FTagObjectByStateMachine)
+  else
+    Obj := nil;
+  if Obj <> nil then
+  begin
+    if (PPointer(Obj)^ = Pointer(TXPlayer)) or (Obj is TXPlayer) then
+      Result := TXPlayer(Obj)
+    else
+      Result := nil;
+  end
+  else
+    Result := nil;
+  {$ELSE}
+  if DMScript.GetIsPlayerObject then
+    Result := TXPlayer(DMScript.GetTagObject)
+  else
+    Result := nil;
+  {$ENDIF}
+end;
+
+function GetProgressSectionFast(Player: TXPlayer; SectionIndex: Integer): TXProgressSection; {$IFDEF FPC}inline;{$ENDIF}
+{$IFDEF OC3_WIN64_PLAYER_OPT}
+var
+  Sections: TPersistentObjectList;
+{$ENDIF}
+begin
+  {$IFDEF OC3_WIN64_PLAYER_OPT}
+  Sections := Player.FObjectPartition.FSections;
+  if (SectionIndex >= 0) and (SectionIndex < Sections.Count) then
+    Result := TXProgressSection(Sections.List^[SectionIndex])
+  else
+    Result := nil;
+  {$ELSE}
+  Result := Player.FObjectPartition.GetProgressSection(SectionIndex);
+  {$ENDIF}
+end;
+
+{$IFDEF OC3_WIN64_PLAYER_OPT}
+function ListContainsObjectFast(List: TPersistentObjectList; Obj: TObject): Boolean; {$IFDEF FPC}inline;{$ENDIF}
+var
+  ListPtr: PPointerObjectList;
+  I, Cnt: Integer;
+begin
+  Cnt := List.Count;
+  ListPtr := List.List;
+  for I := 0 to Cnt - 1 do
+    if ListPtr^[I] = Obj then
+    begin
+      Result := True;
+      Exit;
+    end;
+  Result := False;
+end;
+{$ENDIF}
+
 {$IFDEF CPUX86_64}
 {$IFDEF FPC}
 procedure UnregisterPlayerGameObjects(Player: TXPlayer);
 var
   I: Integer;
+  {$IFDEF OC3_WIN64_PLAYER_OPT}
+  Objs: TPersistentObjectList;
+  ListPtr: PPointerObjectList;
+  {$ENDIF}
 begin
   if Player = nil then Exit;
+  {$IFDEF OC3_WIN64_HANDLE_MRU}
+  gLastGameObjPtr := nil;
+  gLastGameObjHandle := 0;
+  {$ENDIF}
+  {$IFDEF OC3_WIN64_PLAYER_OPT}
+  Objs := Player.FObjectPartition.FObjects;
+  ListPtr := Objs.List;
+  for I := Objs.Count - 1 downto 0 do
+    ScriptUnregisterObj(ListPtr^[I]);
+  {$ELSE}
   for I := Player.CountOfGameObject - 1 downto 0 do
     ScriptUnregisterObj(Player.GetGameObject(I));
+  {$ENDIF}
 end;
 
 procedure UnregisterPlayerAndObjects(Player: TXPlayer);
 begin
   if Player = nil then Exit;
+  {$IFDEF OC3_WIN64_HANDLE_MRU}
+  if gLastPlayerPtr = Pointer(Player) then
+  begin
+    gLastPlayerPtr := nil;
+    gLastPlayerHandle := 0;
+    gLastPlayerIndex := -1;
+  end;
+  {$ENDIF}
   UnregisterPlayerGameObjects(Player);
   ScriptUnregisterObj(Player.FStateMachine);
   ScriptUnregisterObj(Player);
@@ -673,8 +972,19 @@ end;
 { @routine $694108 DScriptGetPlayerEnabled }
 function DScriptGetPlayerEnabled(const playername: AnsiString): Boolean; stdcall;
 var
+  {$IFDEF OC3_WIN64_PLAYER_OPT}
+  Player: TXPlayer;
+  {$ELSE}
   Index: PtrInt;
+  {$ENDIF}
 begin
+  {$IFDEF OC3_WIN64_PLAYER_OPT}
+  Player := FindPlayerByNameFast(GetPlayersFast, playername);
+  if Player <> nil then
+    Result := Player.GetEnabled
+  else
+    Result := False;
+  {$ELSE}
   if DMScript.GetPlayers <> nil then
     Index := PtrInt(DMScript.GetPlayers.GetPlayerByName(playername))
   else
@@ -683,28 +993,50 @@ begin
     Result := TXPlayer(Index).GetEnabled
   else
     Result := False;
+  {$ENDIF}
 end;
 { @end $694108 }
 
 { @routine $694140 DScriptSetPlayerEnabled }
 procedure DScriptSetPlayerEnabled(const playername: AnsiString; enabled: Boolean); stdcall;
 var
+  {$IFDEF OC3_WIN64_PLAYER_OPT}
+  Player: TXPlayer;
+  {$ELSE}
   Index: PtrInt;
+  {$ENDIF}
 begin
+  {$IFDEF OC3_WIN64_PLAYER_OPT}
+  Player := FindPlayerByNameFast(GetPlayersFast, playername);
+  if Player <> nil then
+    Player.FEnabled := enabled;
+  {$ELSE}
   if DMScript.GetPlayers <> nil then
     Index := PtrInt(DMScript.GetPlayers.GetPlayerByName(playername))
   else
     Index := 0;
   if Index <> 0 then
     TXPlayer(Index).FEnabled := enabled;
+  {$ENDIF}
 end;
 { @end $694140 }
 
 { @routine $694178 DScriptGetPlayerStatic }
 function DScriptGetPlayerStatic(const playername: AnsiString): Boolean; stdcall;
 var
+  {$IFDEF OC3_WIN64_PLAYER_OPT}
+  Player: TXPlayer;
+  {$ELSE}
   Index: PtrInt;
+  {$ENDIF}
 begin
+  {$IFDEF OC3_WIN64_PLAYER_OPT}
+  Player := FindPlayerByNameFast(GetPlayersFast, playername);
+  if Player <> nil then
+    Result := Player.FSkipSave
+  else
+    Result := False;
+  {$ELSE}
   if DMScript.GetPlayers <> nil then
     Index := PtrInt(DMScript.GetPlayers.GetPlayerByName(playername))
   else
@@ -713,20 +1045,31 @@ begin
     Result := TXPlayer(Index).FSkipSave
   else
     Result := False;
+  {$ENDIF}
 end;
 { @end $694178 }
 
 { @routine $6941B0 DScriptSetPlayerStatic }
 procedure DScriptSetPlayerStatic(const playername: AnsiString; Static: Boolean); stdcall;
 var
+  {$IFDEF OC3_WIN64_PLAYER_OPT}
+  Player: TXPlayer;
+  {$ELSE}
   Index: PtrInt;
+  {$ENDIF}
 begin
+  {$IFDEF OC3_WIN64_PLAYER_OPT}
+  Player := FindPlayerByNameFast(GetPlayersFast, playername);
+  if Player <> nil then
+    Player.FSkipSave := static;
+  {$ELSE}
   if DMScript.GetPlayers <> nil then
     Index := PtrInt(DMScript.GetPlayers.GetPlayerByName(playername))
   else
     Index := 0;
   if Index <> 0 then
     TXPlayer(Index).FSkipSave := static;
+  {$ENDIF}
 end;
 { @end $6941B0 }
 
@@ -735,7 +1078,7 @@ procedure DScriptSetPlayerValueByHandle(plhandle: Integer; const key: AnsiString
 var
   Player: TXPlayer;
 begin
-  Player := DMScript.GetPlayerByHandle(plhandle);
+  Player := ResolvePlayerByHandleFast(plhandle);
   if Player <> nil then
     Player.FStateMachine.SetValue(key, value);
 end;
@@ -746,7 +1089,7 @@ function DScriptGetPlayerValueByHandle(plhandle: Integer; const key: AnsiString)
 var
   Player: TXPlayer;
 begin
-  Player := DMScript.GetPlayerByHandle(plhandle);
+  Player := ResolvePlayerByHandleFast(plhandle);
   Result := '';
   if Player <> nil then
     Result := Player.FStateMachine.GetValue(key);
@@ -758,7 +1101,7 @@ procedure DScriptSetPlayerIntValueByHandle(plhandle: Integer; const key: AnsiStr
 var
   Player: TXPlayer;
 begin
-  Player := DMScript.GetPlayerByHandle(plhandle);
+  Player := ResolvePlayerByHandleFast(plhandle);
   if Player <> nil then
     Player.FStateMachine.SetIntValue(key, value);
 end;
@@ -769,7 +1112,7 @@ function DScriptGetPlayerIntValueByHandle(plhandle: Integer; const key: AnsiStri
 var
   Player: TXPlayer;
 begin
-  Player := DMScript.GetPlayerByHandle(plhandle);
+  Player := ResolvePlayerByHandleFast(plhandle);
   if Player <> nil then
     Result := Player.FStateMachine.GetIntValue(key)
   else
@@ -782,7 +1125,7 @@ procedure DScriptSetPlayerFloatValueByHandle(plhandle: Integer; const key: AnsiS
 var
   Player: TXPlayer;
 begin
-  Player := DMScript.GetPlayerByHandle(plhandle);
+  Player := ResolvePlayerByHandleFast(plhandle);
   if Player <> nil then
     Player.FStateMachine.SetFloatValue(key, value);
 end;
@@ -793,7 +1136,7 @@ function DScriptGetPlayerFloatValueByHandle(plhandle: Integer; const key: AnsiSt
 var
   Player: TXPlayer;
 begin
-  Player := DMScript.GetPlayerByHandle(plhandle);
+  Player := ResolvePlayerByHandleFast(plhandle);
   Result := 0.0;
   if Player <> nil then
     Result := Player.FStateMachine.GetFloatValue(key);
@@ -805,7 +1148,7 @@ function DScriptGetPlayerBoolValueByHandle(plhandle: Integer; const key: AnsiStr
 var
   Player: TXPlayer;
 begin
-  Player := DMScript.GetPlayerByHandle(plhandle);
+  Player := ResolvePlayerByHandleFast(plhandle);
   if Player <> nil then
     Result := Player.FStateMachine.GetBoolValue(key)
   else
@@ -818,7 +1161,7 @@ procedure DScriptSetPlayerBoolValueByHandle(plhandle: Integer; const key: AnsiSt
 var
   Player: TXPlayer;
 begin
-  Player := DMScript.GetPlayerByHandle(plhandle);
+  Player := ResolvePlayerByHandleFast(plhandle);
   if Player <> nil then
     Player.FStateMachine.SetBoolValue(key, value);
 end;
@@ -829,7 +1172,7 @@ procedure DScriptSetPlayerValueIndByHandle(plhandle: Integer; index: Integer; co
 var
   Player: TXPlayer;
 begin
-  Player := DMScript.GetPlayerByHandle(plhandle);
+  Player := ResolvePlayerByHandleFast(plhandle);
   if Player <> nil then
     Player.FStateMachine.SetValueByInd(index, value);
 end;
@@ -840,7 +1183,7 @@ function DScriptGetPlayerValueIndByHandle(plhandle: Integer; index: Integer): An
 var
   Player: TXPlayer;
 begin
-  Player := DMScript.GetPlayerByHandle(plhandle);
+  Player := ResolvePlayerByHandleFast(plhandle);
   if Player <> nil then
     Result := Player.FStateMachine.GetValueByInd(index)
   else
@@ -853,7 +1196,7 @@ function DScriptGetPlayerIntValueIndByHandle(plhandle: Integer; index: Integer):
 var
   Player: TXPlayer;
 begin
-  Player := DMScript.GetPlayerByHandle(plhandle);
+  Player := ResolvePlayerByHandleFast(plhandle);
   if Player <> nil then
     Result := Player.FStateMachine.GetIntValueByInd(index)
   else
@@ -866,7 +1209,7 @@ procedure DScriptSetPlayerIntValueIndByHandle(plhandle: Integer; index: Integer;
 var
   Player: TXPlayer;
 begin
-  Player := DMScript.GetPlayerByHandle(plhandle);
+  Player := ResolvePlayerByHandleFast(plhandle);
   if Player <> nil then
     Player.FStateMachine.SetIntValueByInd(index, value);
 end;
@@ -877,7 +1220,7 @@ function DScriptGetPlayerFloatValueIndByHandle(plhandle: Integer; index: Integer
 var
   Player: TXPlayer;
 begin
-  Player := DMScript.GetPlayerByHandle(plhandle);
+  Player := ResolvePlayerByHandleFast(plhandle);
   if Player <> nil then
     Result := Player.FStateMachine.GetFloatValueByInd(index)
   else
@@ -890,7 +1233,7 @@ procedure DScriptSetPlayerFloatValueIndByHandle(plhandle: Integer; index: Intege
 var
   Player: TXPlayer;
 begin
-  Player := DMScript.GetPlayerByHandle(plhandle);
+  Player := ResolvePlayerByHandleFast(plhandle);
   if Player <> nil then
     Player.FStateMachine.SetFloatValueByInd(index, value);
 end;
@@ -901,7 +1244,7 @@ function DScriptGetPlayerBoolValueIndByHandle(plhandle: Integer; index: Integer)
 var
   Player: TXPlayer;
 begin
-  Player := DMScript.GetPlayerByHandle(plhandle);
+  Player := ResolvePlayerByHandleFast(plhandle);
   if Player <> nil then
     Result := Player.FStateMachine.GetBoolValueByInd(index)
   else
@@ -914,7 +1257,7 @@ procedure DScriptSetPlayerBoolValueIndByHandle(plhandle: Integer; index: Integer
 var
   Player: TXPlayer;
 begin
-  Player := DMScript.GetPlayerByHandle(plhandle);
+  Player := ResolvePlayerByHandleFast(plhandle);
   if Player <> nil then
     Player.FStateMachine.SetBoolValueByInd(index, value);
 end;
@@ -923,12 +1266,20 @@ end;
 { @routine $6944A0 DScriptPlayerExecuteStateByHandle }
 procedure DScriptPlayerExecuteStateByHandle(plhandle: Integer; const state: AnsiString); stdcall;
 var
+  {$IFNDEF OC3_WIN64_PLAYER_OPT}
   StateName: AnsiString;
+  {$ENDIF}
   Player: TXPlayer;
 begin
+  {$IFDEF OC3_WIN64_PLAYER_OPT}
+  Player := ResolvePlayerByHandleFast(plhandle);
+  if Player <> nil then
+    Player.FStateMachine.ExecuteState(state);
+  {$ELSE}
   StateName := state;
   Player := DMScript.GetPlayerByHandle(plhandle);
   if Player <> nil then Player.FStateMachine.ExecuteState(StateName);
+  {$ENDIF}
 end;
 { @end $6944A0 }
 
@@ -937,8 +1288,12 @@ function DScriptGetPlayerControlMode(const playername: AnsiString): AnsiString; 
 var
   Player: TXPlayer;
 begin
+  {$IFDEF OC3_WIN64_PLAYER_OPT}
+  Player := FindPlayerByNameFast(GetPlayersFast, playername);
+  {$ELSE}
   if DMScript.GetPlayers <> nil then Player := TXPlayer(DMScript.GetPlayers.GetPlayerByName(playername))
   else Player := nil;
+  {$ENDIF}
   if Player <> nil then Result := ControlModeToString(Player.FControlModeInt)
   else Result := ControlModeToString(cmNone);
 end;
@@ -949,8 +1304,12 @@ procedure DScriptSetPlayerControlMode(const playername: AnsiString; const contro
 var
   Player: TXPlayer;
 begin
+  {$IFDEF OC3_WIN64_PLAYER_OPT}
+  Player := FindPlayerByNameFast(GetPlayersFast, playername);
+  {$ELSE}
   if DMScript.GetPlayers <> nil then Player := TXPlayer(DMScript.GetPlayers.GetPlayerByName(playername))
   else Player := nil;
+  {$ENDIF}
   if Player <> nil then Player.SetControlMode(StringToControlMode(controlmode));
 end;
 { @end $69454C }
@@ -960,7 +1319,7 @@ function DScriptGetPlayerControlModeByHandle(plhandle: Integer): AnsiString; std
 var
   Player: TXPlayer;
 begin
-  Player := DMScript.GetPlayerByHandle(plhandle);
+  Player := ResolvePlayerByHandleFast(plhandle);
   if Player <> nil then Result := ControlModeToString(Player.FControlModeInt)
   else Result := ControlModeToString(cmNone);
 end;
@@ -971,7 +1330,7 @@ procedure DScriptSetPlayerControlModeByHandle(plhandle: Integer; const controlmo
 var
   Player: TXPlayer;
 begin
-  Player := DMScript.GetPlayerByHandle(plhandle);
+  Player := ResolvePlayerByHandleFast(plhandle);
   if Player <> nil then Player.SetControlMode(StringToControlMode(controlmode));
 end;
 { @end $6945C8 }
@@ -981,7 +1340,7 @@ function DScriptGetPlayerControlModeIntByHandle(plhandle: Integer): Integer; std
 var
   Player: TXPlayer;
 begin
-  Player := DMScript.GetPlayerByHandle(plhandle);
+  Player := ResolvePlayerByHandleFast(plhandle);
   if Player <> nil then
     Result := Ord(Player.FControlModeInt)
   else
@@ -994,7 +1353,7 @@ procedure DScriptSetPlayerControlModeIntByHandle(plhandle: Integer; controlmode:
 var
   Player: TXPlayer;
 begin
-  Player := DMScript.GetPlayerByHandle(plhandle);
+  Player := ResolvePlayerByHandleFast(plhandle);
   if Player <> nil then
     Player.SetControlMode(TXControlMode(controlmode));
 end;
@@ -1003,10 +1362,28 @@ end;
 { @routine $694638 DScriptPlayerGameObjectsSwitchToState }
 procedure DScriptPlayerGameObjectsSwitchToState(const playername: AnsiString; const statename: AnsiString); stdcall;
 var
+  {$IFDEF OC3_WIN64_PLAYER_OPT}
+  Player: TXPlayer;
+  Objs: TPersistentObjectList;
+  ListPtr: PPointerObjectList;
+  OtherIndex, Cnt: Integer;
+  {$ELSE}
   Players: TXPlayers;
   Index: PtrInt;
   OtherIndex: Integer;
+  {$ENDIF}
 begin
+  {$IFDEF OC3_WIN64_PLAYER_OPT}
+  Player := FindPlayerByNameFast(GetPlayersFast, playername);
+  if Player <> nil then
+  begin
+    Objs := Player.FObjectPartition.FObjects;
+    Cnt := Objs.Count;
+    ListPtr := Objs.List;
+    for OtherIndex := 0 to Cnt - 1 do
+      TXGameObject(ListPtr^[OtherIndex]).SwitchToState(statename);
+  end;
+  {$ELSE}
   Players := DMScript.GetPlayers;
   if Players <> nil then
     Index := PtrInt(DMScript.GetPlayers.GetPlayerByName(playername))
@@ -1015,16 +1392,40 @@ begin
   if Index <> 0 then
     for OtherIndex := 0 to TXPlayer(Index).CountOfGameObject - 1 do
       TXGameObject(TXPlayer(Index).GetGameObject(OtherIndex)).SwitchToState(statename);
+  {$ENDIF}
 end;
 { @end $694638 }
 
 { @routine $694698 DScriptPlayerGameObjectByBaseNameSwitchToState }
 procedure DScriptPlayerGameObjectByBaseNameSwitchToState(const playername: AnsiString; const basename: AnsiString; const statename: AnsiString); stdcall;
 var
+  {$IFDEF OC3_WIN64_PLAYER_OPT}
+  Player: TXPlayer;
+  Objs: TPersistentObjectList;
+  ListPtr: PPointerObjectList;
+  GameObj: TXGameObject;
+  I, Cnt: Integer;
+  {$ELSE}
   Base: AnsiString;
   Player: TXPlayer;
   I: Integer;
+  {$ENDIF}
 begin
+  {$IFDEF OC3_WIN64_PLAYER_OPT}
+  Player := FindPlayerByNameFast(GetPlayersFast, playername);
+  if Player <> nil then
+  begin
+    Objs := Player.FObjectPartition.FObjects;
+    Cnt := Objs.Count;
+    ListPtr := Objs.List;
+    for I := 0 to Cnt - 1 do
+    begin
+      GameObj := TXGameObject(ListPtr^[I]);
+      if SameText(GameObj.GetBaseName, statename) then
+        GameObj.SwitchToState(statename);
+    end;
+  end;
+  {$ELSE}
   Base := statename;
   if DMScript.GetPlayers <> nil then Player := TXPlayer(DMScript.GetPlayers.GetPlayerByName(playername))
   else Player := nil;
@@ -1032,14 +1433,26 @@ begin
     for I := 0 to Player.CountOfGameObject - 1 do
       if SameText(Player.GetGameObject(I).GetBaseName, Base) then
         Player.GetGameObject(I).SwitchToState(statename);
+  {$ENDIF}
 end;
 { @end $694698 }
 
 { @routine $694758 DScriptGetPlayerCountOfGameObjects }
 function DScriptGetPlayerCountOfGameObjects(const playername: AnsiString): Integer; stdcall;
 var
+  {$IFDEF OC3_WIN64_PLAYER_OPT}
+  Player: TXPlayer;
+  {$ELSE}
   Index: PtrInt;
+  {$ENDIF}
 begin
+  {$IFDEF OC3_WIN64_PLAYER_OPT}
+  Player := FindPlayerByNameFast(GetPlayersFast, playername);
+  if Player <> nil then
+    Result := Player.FObjectPartition.FObjects.Count
+  else
+    Result := 0;
+  {$ELSE}
   if DMScript.GetPlayers <> nil then
     Index := PtrInt(DMScript.GetPlayers.GetPlayerByName(playername))
   else
@@ -1048,6 +1461,7 @@ begin
     Result := TXPlayer(Index).CountOfGameObject
   else
     Result := 0;
+  {$ENDIF}
 end;
 { @end $694758 }
 
@@ -1058,8 +1472,12 @@ var
   Obj: TXGameObject;
   Position: TAffineVector;
 begin
+  {$IFDEF OC3_WIN64_PLAYER_OPT}
+  Player := FindPlayerByNameFast(GetPlayersFast, playername);
+  {$ELSE}
   if DMScript.GetPlayers <> nil then Player := TXPlayer(DMScript.GetPlayers.GetPlayerByName(playername))
   else Player := nil;
+  {$ENDIF}
   Result := '';
   if Player <> nil then
   begin
@@ -1078,10 +1496,14 @@ function DScriptGetPlayerNameByIndex(playerindex: Integer): AnsiString; stdcall;
 var
   Player: TXPlayer;
 begin
+  {$IFDEF OC3_WIN64_PLAYER_OPT}
+  Player := GetPlayerByIndexFast(GetPlayersFast, playerindex);
+  {$ELSE}
   if DMScript.GetPlayers <> nil then
     Player := DMScript.GetPlayers.GetPlayer(playerindex)
   else
     Player := nil;
+  {$ENDIF}
   if Player <> nil then
     Result := Player.FCurrentPlayerName
   else
@@ -1094,10 +1516,14 @@ procedure DScriptSetPlayerNameByIndex(playerindex: Integer; const newplayername:
 var
   Player: TXPlayer;
 begin
+  {$IFDEF OC3_WIN64_PLAYER_OPT}
+  Player := GetPlayerByIndexFast(GetPlayersFast, playerindex);
+  {$ELSE}
   if DMScript.GetPlayers <> nil then
     Player := DMScript.GetPlayers.GetPlayer(playerindex)
   else
     Player := nil;
+  {$ENDIF}
   if Player <> nil then
     Player.FCurrentPlayerName := newplayername;
 end;
@@ -1105,13 +1531,30 @@ end;
 
 { @routine $6948A0 DScriptGetPlayerHandleByIndex }
 function DScriptGetPlayerHandleByIndex(playerindex: Integer): Integer; stdcall;
+{$IFDEF OC3_WIN64_PLAYER_OPT}
+var
+  Player: TXPlayer;
+{$ENDIF}
 begin
+  {$IFDEF OC3_WIN64_PLAYER_OPT}
+  Player := GetPlayerByIndexFast(GetPlayersFast, playerindex);
+  if Player <> nil then
+  begin
+    Result := PlayerObjToScriptHandleCached(Player);
+    {$IFDEF OC3_WIN64_HANDLE_MRU}
+    gLastPlayerIndex := playerindex;
+    {$ENDIF}
+  end
+  else
+    Result := 0;
+  {$ELSE}
   if DMScript.GetPlayers <> nil then
     Result := PlayerObjToScriptHandle(DMScript.GetPlayers.GetPlayer(playerindex))
   else
     Result := 0;
   if Result = 0 then
     Result := 0;
+  {$ENDIF}
 end;
 { @end $6948A0 }
 
@@ -1120,8 +1563,12 @@ function DScriptGetPlayerControlModeByIndex(playerindex: Integer): AnsiString; s
 var
   Player: TXPlayer;
 begin
+  {$IFDEF OC3_WIN64_PLAYER_OPT}
+  Player := GetPlayerByIndexFast(GetPlayersFast, playerindex);
+  {$ELSE}
   if DMScript.GetPlayers <> nil then Player := DMScript.GetPlayers.GetPlayer(playerindex)
   else Player := nil;
+  {$ENDIF}
   if Player <> nil then Result := ControlModeToString(Player.FControlModeInt)
   else Result := '';
 end;
@@ -1129,11 +1576,23 @@ end;
 
 { @routine $694920 DScriptGetCountOfPlayers }
 function DScriptGetCountOfPlayers: Integer; stdcall;
+{$IFDEF OC3_WIN64_PLAYER_OPT}
+var
+  Players: TXPlayers;
+{$ENDIF}
 begin
+  {$IFDEF OC3_WIN64_PLAYER_OPT}
+  Players := GetPlayersFast;
+  if Players <> nil then
+    Result := Players.FItems.Count
+  else
+    Result := 0;
+  {$ELSE}
   if DMScript.GetPlayers <> nil then
     Result := DMScript.GetPlayers.Count
   else
     Result := 0;
+  {$ENDIF}
 end;
 { @end $694920 }
 
@@ -1142,9 +1601,32 @@ function DScriptGetPlayerNameByControlMode(const controlmode: AnsiString): AnsiS
 var
   Mode: TXControlMode;
   Index: Integer;
+  {$IFDEF OC3_WIN64_PLAYER_OPT}
+  Players: TXPlayers;
+  Items: TPersistentObjectList;
+  ListPtr: PPointerObjectList;
+  Player: TXPlayer;
+  {$ENDIF}
 begin
   Result := '';
   Mode := StringToControlMode(controlmode);
+  {$IFDEF OC3_WIN64_PLAYER_OPT}
+  Players := GetPlayersFast;
+  if Players <> nil then
+  begin
+    Items := Players.FItems;
+    ListPtr := Items.List;
+    for Index := 0 to Items.Count - 1 do
+    begin
+      Player := TXPlayer(ListPtr^[Index]);
+      if Player.FControlModeInt = Mode then
+      begin
+        Result := Player.FCurrentPlayerName;
+        Exit;
+      end;
+    end;
+  end;
+  {$ELSE}
   if DMScript.GetPlayers <> nil then
     for Index := 0 to DMScript.GetPlayers.Count - 1 do
       if DMScript.GetPlayers.GetPlayer(Index).FControlModeInt = Mode then
@@ -1152,34 +1634,70 @@ begin
         Result := DMScript.GetPlayers.GetPlayer(Index).FCurrentPlayerName;
         Exit;
       end;
+  {$ENDIF}
 end;
 { @end $694944 }
 
 { @routine $6949C4 DScriptGetPlayerNameInterfaceIO }
 function DScriptGetPlayerNameInterfaceIO: AnsiString; stdcall;
+{$IFDEF OC3_WIN64_PLAYER_OPT}
+var
+  Player: TXPlayer;
+{$ENDIF}
 begin
+  {$IFDEF OC3_WIN64_PLAYER_OPT}
+  Player := DMScript.FProject.FGameManager.FPlayer;
+  if Player <> nil then
+    Result := Player.FCurrentPlayerName
+  else
+    Result := '';
+  {$ELSE}
   if DMScript.FProject.FGameManager.Player <> nil then
     Result := DMScript.FProject.FGameManager.Player.FCurrentPlayerName
   else
     Result := '';
+  {$ENDIF}
 end;
 { @end $6949C4 }
 
 { @routine $694A08 DScriptGetPlayerHandleInterfaceIO }
 function DScriptGetPlayerHandleInterfaceIO: Integer; stdcall;
 begin
+  {$IFDEF OC3_WIN64_PLAYER_OPT}
+  if (DMScript.FProject <> nil) and (DMScript.FProject.FGameManager <> nil) then
+    Result := PlayerObjToScriptHandleCached(DMScript.FProject.FGameManager.FPlayer)
+  else
+    Result := 0;
+  {$ELSE}
   if DMScript.FProject.FGameManager <> nil then
     Result := PlayerObjToScriptHandle(DMScript.FProject.FGameManager.Player)
   else
     Result := 0;
+  {$ENDIF}
 end;
 { @end $694A08 }
 
 { @routine $694A2C DScriptGetPlayerIndexInterfaceIO }
 function DScriptGetPlayerIndexInterfaceIO: Integer; stdcall;
 var
+  {$IFDEF OC3_WIN64_PLAYER_OPT}
+  Player: TXPlayer;
+  {$ELSE}
   Script: TXDMScript;
+  {$ENDIF}
 begin
+  {$IFDEF OC3_WIN64_PLAYER_OPT}
+  if (DMScript.FProject <> nil) and (DMScript.FProject.FGameManager <> nil) then
+  begin
+    Player := DMScript.FProject.FGameManager.FPlayer;
+    if Player <> nil then
+      Result := GetPlayerIndexFast(Player)
+    else
+      Result := -1;
+  end
+  else
+    Result := -1;
+  {$ELSE}
   Script := DMScript;
   if Script.FProject.FGameManager <> nil then
   begin
@@ -1188,6 +1706,7 @@ begin
   end
   else
     Result := -1;
+  {$ENDIF}
 end;
 { @end $694A2C }
 
@@ -1196,7 +1715,7 @@ procedure DScriptSetPlayerHandleInterfaceIO(const plhandle: Integer); stdcall;
 var
   Player: TXPlayer;
 begin
-  Player := DMScript.GetPlayerByHandle(plhandle);
+  Player := ResolvePlayerByHandleFast(plhandle);
   if Player <> nil then
     DMScript.FProject.FGameManager.DirectPlayer := Player;
 end;
@@ -1211,7 +1730,7 @@ begin
   Player.SetPlayerRace(DMScript.FProject.Races.GetRaceByName(racename));
   Player.FCurrentPlayerName := playername;
   Player.SetControlMode(StringToControlMode(controlmode));
-  Result := PlayerObjToScriptHandle(Player);
+  Result := PlayerObjToScriptHandleCached(Player);
 end;
 { @end $694A88 }
 
@@ -1224,7 +1743,7 @@ begin
   Player.SetPlayerRace(DMScript.FProject.Races.GetRaceByName(racename));
   Player.FCurrentPlayerName := playername;
   Player.SetControlMode(StringToControlMode(controlmode));
-  Result := PlayerObjToScriptHandle(Player);
+  Result := PlayerObjToScriptHandleCached(Player);
 end;
 { @end $694AE0 }
 
@@ -1240,7 +1759,7 @@ begin
     Player.FCurrentPlayerName := playername;
     Player.SetControlMode(StringToControlMode(controlmode));
   end;
-  Result := PlayerObjToScriptHandle(Player);
+  Result := PlayerObjToScriptHandleCached(Player);
 end;
 { @end $694B38 }
 
@@ -1258,8 +1777,12 @@ var
   Obj: TXGameObject;
   Position: TAffineVector;
 begin
+  {$IFDEF OC3_WIN64_PLAYER_OPT}
+  Player := FindPlayerByNameFast(GetPlayersFast, playername);
+  {$ELSE}
   if DMScript.GetPlayers <> nil then Player := TXPlayer(DMScript.GetPlayers.GetPlayerByName(playername))
   else Player := nil;
+  {$ENDIF}
   Result := '';
   if Player <> nil then
   begin
@@ -1298,14 +1821,30 @@ end;
 function DScriptGetIsEnemyPlayers(const playername1: AnsiString; const playername2: AnsiString): Boolean; stdcall;
 var
   Player, Other: TXPlayer;
+  {$IFDEF OC3_WIN64_PLAYER_OPT}
+  Players: TXPlayers;
+  {$ENDIF}
 begin
   Result := False;
+  {$IFDEF OC3_WIN64_PLAYER_OPT}
+  Players := GetPlayersFast;
+  if Players <> nil then
+  begin
+    Player := FindPlayerByNameFast(Players, playername1);
+    if Player <> nil then
+    begin
+      Other := FindPlayerByNameFast(Players, playername2);
+      Result := ListContainsObjectFast(Player.FEnemies, Other);
+    end;
+  end;
+  {$ELSE}
   if DMScript.GetPlayers <> nil then
   begin
     Player := TXPlayer(DMScript.GetPlayers.GetPlayerByName(playername1));
     Other := TXPlayer(DMScript.GetPlayers.GetPlayerByName(playername2));
     if Player <> nil then Result := Player.IsEnemyPlayer(Other);
   end;
+  {$ENDIF}
 end;
 { @end $694C64 }
 
@@ -1313,14 +1852,30 @@ end;
 function DScriptGetIsFriendPlayers(const playername1: AnsiString; const playername2: AnsiString): Boolean; stdcall;
 var
   Player, Other: TXPlayer;
+  {$IFDEF OC3_WIN64_PLAYER_OPT}
+  Players: TXPlayers;
+  {$ENDIF}
 begin
   Result := False;
+  {$IFDEF OC3_WIN64_PLAYER_OPT}
+  Players := GetPlayersFast;
+  if Players <> nil then
+  begin
+    Player := FindPlayerByNameFast(Players, playername1);
+    if Player <> nil then
+    begin
+      Other := FindPlayerByNameFast(Players, playername2);
+      Result := ListContainsObjectFast(Player.FAllies, Other);
+    end;
+  end;
+  {$ELSE}
   if DMScript.GetPlayers <> nil then
   begin
     Player := TXPlayer(DMScript.GetPlayers.GetPlayerByName(playername1));
     Other := TXPlayer(DMScript.GetPlayers.GetPlayerByName(playername2));
     if Player <> nil then Result := Player.IsFriendPlayer(Other);
   end;
+  {$ENDIF}
 end;
 { @end $694CB8 }
 
@@ -1331,6 +1886,17 @@ var
   Other: TXPlayer;
 begin
   Result := False;
+  {$IFDEF OC3_WIN64_PLAYER_OPT}
+  if GetPlayersFast <> nil then
+  begin
+    Player := ResolvePlayerByHandleFast(playerhandle1);
+    if Player <> nil then
+    begin
+      Other := ResolvePlayerByHandleFast(playerhandle2);
+      Result := ListContainsObjectFast(Player.FAllies, Other);
+    end;
+  end;
+  {$ELSE}
   if DMScript.GetPlayers <> nil then
     begin
       Player := DMScript.GetPlayerByHandle(playerhandle1);
@@ -1338,6 +1904,7 @@ begin
       if Player <> nil then
       Result := Player.IsFriendPlayer(Other);
     end;
+  {$ENDIF}
 end;
 { @end $694D0C }
 
@@ -1348,6 +1915,17 @@ var
   Other: TXPlayer;
 begin
   Result := False;
+  {$IFDEF OC3_WIN64_PLAYER_OPT}
+  if GetPlayersFast <> nil then
+  begin
+    Player := ResolvePlayerByHandleFast(playerhandle1);
+    if Player <> nil then
+    begin
+      Other := ResolvePlayerByHandleFast(playerhandle2);
+      Result := ListContainsObjectFast(Player.FEnemies, Other);
+    end;
+  end;
+  {$ELSE}
   if DMScript.GetPlayers <> nil then
     begin
       Player := DMScript.GetPlayerByHandle(playerhandle1);
@@ -1355,6 +1933,7 @@ begin
       if Player <> nil then
       Result := Player.IsEnemyPlayer(Other);
     end;
+  {$ENDIF}
 end;
 { @end $694D54 }
 
@@ -1365,8 +1944,12 @@ var
   Obj: TXGameObject;
   Position: TAffineVector;
 begin
+  {$IFDEF OC3_WIN64_PLAYER_OPT}
+  Player := FindPlayerByNameFast(GetPlayersFast, playername);
+  {$ELSE}
   if DMScript.GetPlayers <> nil then Player := DMScript.GetPlayers.GetPlayerByName(playername)
   else Player := nil;
+  {$ENDIF}
   Result := 0;
   if Player <> nil then
   begin
@@ -1375,7 +1958,7 @@ begin
     Position[2] := positionz;
     Obj := Player.AddNewGameObject(racename, basename, Position,
       nil, nil, nil, nil, nil, nil, nil);
-    if Obj <> nil then Result := PlayerObjToScriptHandle(Obj) else Result := 0;
+    if Obj <> nil then Result := GameObjToScriptHandleCached(Obj) else Result := 0;
   end;
 end;
 { @end $694D9C }
@@ -1387,7 +1970,7 @@ var
   Obj: TObject;
   Position: TAffineVector;
 begin
-  Player := DMScript.GetPlayerByHandle(playerhandle);
+  Player := ResolvePlayerByHandleFast(playerhandle);
   Result := 0;
   if Player <> nil then
   begin
@@ -1396,18 +1979,30 @@ begin
     Position[2] := positionz;
     Obj := Player.AddNewGameObject(racename, basename, Position,
       nil, nil, nil, nil, nil, nil, nil);
-    if Obj <> nil then Result := PlayerObjToScriptHandle(Obj);
+    if Obj <> nil then Result := GameObjToScriptHandleCached(Obj);
   end;
 end;
 { @end $694E10 }
 
 { @routine $694E68 DScriptGetCurrentPlayerName }
 function DScriptGetCurrentPlayerName: AnsiString; stdcall;
+{$IFDEF OC3_WIN64_PLAYER_OPT}
+var
+  Player: TXPlayer;
+{$ENDIF}
 begin
+  {$IFDEF OC3_WIN64_PLAYER_OPT}
+  Player := GetCurrentTagPlayerFast;
+  if Player <> nil then
+    Result := Player.FCurrentPlayerName
+  else
+    Result := '';
+  {$ELSE}
   if DMScript.GetIsPlayerObject then
     Result := TXPlayer(DMScript.GetTagObject).FCurrentPlayerName
   else
     Result := '';
+  {$ENDIF}
 end;
 { @end $694E68 }
 
@@ -1416,9 +2011,15 @@ function DScriptGetPlayerCountOfEnemyPlayers(const playername: AnsiString): Inte
 var
   Player: TXPlayer;
 begin
+  {$IFDEF OC3_WIN64_PLAYER_OPT}
+  Player := FindPlayerByNameFast(GetPlayersFast, playername);
+  if Player <> nil then Result := Player.FEnemies.Count
+  else Result := 0;
+  {$ELSE}
   Player := TXPlayer(DMScript.GetPlayers.GetPlayerByName(playername));
   if Player <> nil then Result := Player.CountOfEnemyPlayers
   else Result := 0;
+  {$ENDIF}
 end;
 { @end $694EA0 }
 
@@ -1429,12 +2030,16 @@ var
   Player: TXPlayer;
 begin
   Result := 0;
-  Players := DMScript.GetPlayers;
+  Players := GetPlayersFast;
   if Players <> nil then
   begin
-    Player := DMScript.GetPlayerByHandle(playerhandle);
+    Player := ResolvePlayerByHandleFast(playerhandle);
     if Player <> nil then
+      {$IFDEF OC3_WIN64_PLAYER_OPT}
+      Result := Player.FEnemies.Count;
+      {$ELSE}
       Result := Player.CountOfEnemyPlayers;
+      {$ENDIF}
   end;
 end;
 { @end $694EC8 }
@@ -1443,13 +2048,28 @@ end;
 function DScriptGetEnemyPlayerNameByIndex(const playername: AnsiString; index: Integer): AnsiString; stdcall;
 var
   Player: TXPlayer;
+  {$IFDEF OC3_WIN64_PLAYER_OPT}
+  Enemies: TPersistentObjectList;
+  {$ELSE}
   EnemyIndex: Integer;
+  {$ENDIF}
 begin
+  {$IFDEF OC3_WIN64_PLAYER_OPT}
+  Player := FindPlayerByNameFast(GetPlayersFast, playername);
+  Result := '';
+  if Player <> nil then
+  begin
+    Enemies := Player.FEnemies;
+    if (index >= 0) and (index < Enemies.Count) then
+      Result := TXPlayer(Enemies.List^[index]).FCurrentPlayerName;
+  end;
+  {$ELSE}
   Player := TXPlayer(DMScript.GetPlayers.GetPlayerByName(playername));
   EnemyIndex := index;
   Result := '';
   if (Player <> nil) and (EnemyIndex >= 0) and (EnemyIndex < Player.CountOfEnemyPlayers) then
     Result := Player.GetEnemyPlayer(EnemyIndex).FCurrentPlayerName;
+  {$ENDIF}
 end;
 { @end $694EFC }
 
@@ -1457,9 +2077,25 @@ end;
 function DScriptGetEnemyPlayerHandleByIndex(playerhandle: Integer; index: Integer): Integer; stdcall;
 var
   Player: TXPlayer;
+  {$IFDEF OC3_WIN64_PLAYER_OPT}
+  Enemies: TPersistentObjectList;
+  {$ELSE}
   RelationIndex: Integer;
+  {$ENDIF}
 begin
   Result := 0;
+  {$IFDEF OC3_WIN64_PLAYER_OPT}
+  if GetPlayersFast <> nil then
+  begin
+    Player := ResolvePlayerByHandleFast(playerhandle);
+    if Player <> nil then
+    begin
+      Enemies := Player.FEnemies;
+      if (index >= 0) and (index < Enemies.Count) then
+        Result := PlayerObjToScriptHandleCached(TXPlayer(Enemies.List^[index]));
+    end;
+  end;
+  {$ELSE}
   if DMScript.GetPlayers <> nil then
   begin
     Player := DMScript.GetPlayerByHandle(playerhandle);
@@ -1468,6 +2104,7 @@ begin
       if (RelationIndex >= 0) and (RelationIndex < Player.CountOfEnemyPlayers) then
         Result := PlayerObjToScriptHandle(DMScript.GetPlayers.GetPlayerByName(Player.GetEnemyPlayer(RelationIndex).FCurrentPlayerName));
   end;
+  {$ENDIF}
 end;
 { @end $694F50 }
 
@@ -1476,9 +2113,13 @@ function DScriptGetPlayerCountOfFriendPlayersByHandle(playerhandle: Integer): In
 var
   Player: TXPlayer;
 begin
-  Player := DMScript.GetPlayerByHandle(playerhandle);
+  Player := ResolvePlayerByHandleFast(playerhandle);
   if Player <> nil then
+    {$IFDEF OC3_WIN64_PLAYER_OPT}
+    Result := Player.FAllies.Count
+    {$ELSE}
     Result := Player.CountOfFriendPlayers
+    {$ENDIF}
   else
     Result := 0;
 end;
@@ -1488,9 +2129,25 @@ end;
 function DScriptGetFriendPlayerHandleByIndex(playerhandle: Integer; index: Integer): Integer; stdcall;
 var
   Player: TXPlayer;
+  {$IFDEF OC3_WIN64_PLAYER_OPT}
+  Allies: TPersistentObjectList;
+  {$ELSE}
   RelationIndex: Integer;
+  {$ENDIF}
 begin
   Result := 0;
+  {$IFDEF OC3_WIN64_PLAYER_OPT}
+  if GetPlayersFast <> nil then
+  begin
+    Player := ResolvePlayerByHandleFast(playerhandle);
+    if Player <> nil then
+    begin
+      Allies := Player.FAllies;
+      if (index >= 0) and (index < Allies.Count) then
+        Result := PlayerObjToScriptHandleCached(TXPlayer(Allies.List^[index]));
+    end;
+  end;
+  {$ELSE}
   if DMScript.GetPlayers <> nil then
   begin
     Player := DMScript.GetPlayerByHandle(playerhandle);
@@ -1499,13 +2156,18 @@ begin
       if (RelationIndex >= 0) and (RelationIndex < Player.CountOfFriendPlayers) then
         Result := PlayerObjToScriptHandle(DMScript.GetPlayers.GetPlayerByName(Player.GetFriendPlayer(RelationIndex).FCurrentPlayerName));
   end;
+  {$ENDIF}
 end;
 { @end $694FD8 }
 
 { @routine $69503C DScriptGetPlayerHandleByName }
 function DScriptGetPlayerHandleByName(const playername: AnsiString): Integer; stdcall;
 begin
+  {$IFDEF OC3_WIN64_PLAYER_OPT}
+  Result := PlayerObjToScriptHandleCached(FindPlayerByNameFast(GetPlayersFast, playername));
+  {$ELSE}
   Result := PlayerObjToScriptHandle(DMScript.GetPlayers.GetPlayerByName(playername));
+  {$ENDIF}
 end;
 { @end $69503C }
 
@@ -1514,7 +2176,7 @@ procedure DScriptSetPlayerStretchBrushRowsCount(plhandle: Integer; count: Intege
 var
   Player: TXPlayer;
 begin
-  Player := DMScript.GetPlayerByHandle(plhandle);
+  Player := ResolvePlayerByHandleFast(plhandle);
   if Player <> nil then
     Player.StretchGroups.SetRowsCount(count);
 end;
@@ -1525,7 +2187,7 @@ function DScriptGetPlayerStretchBrushRowsCount(plhandle: Integer): Integer; stdc
 var
   Player: TXPlayer;
 begin
-  Player := DMScript.GetPlayerByHandle(plhandle);
+  Player := ResolvePlayerByHandleFast(plhandle);
   if Player <> nil then
     Result := Player.StretchGroups.GetRowsCount
   else
@@ -1538,7 +2200,7 @@ procedure DScriptSetPlayerStretchBrushRowPriority(plhandle: Integer; row: Intege
 var
   Player: TXPlayer;
 begin
-  Player := DMScript.GetPlayerByHandle(plhandle);
+  Player := ResolvePlayerByHandleFast(plhandle);
   if Player <> nil then
     Player.StretchGroups.SetRowPriority(row, priority);
 end;
@@ -1548,12 +2210,21 @@ end;
 procedure DScriptAddPlayerStretchBrushGroupHandle(grhandle: Integer); stdcall;
 var
   Group: TXGroup;
+  {$IFDEF OC3_WIN64_PLAYER_OPT}
+  StretchGroups: TXStretchGroupCollection;
+  {$ENDIF}
 begin
   Group := DMScript.GetGroupByHandle(grhandle);
   if Group <> nil then
   begin
+    {$IFDEF OC3_WIN64_PLAYER_OPT}
+    StretchGroups := TXPlayer(Group.GetPlayer).StretchGroups;
+    if StretchGroups.IndexOfGroup(Group) < 0 then
+      StretchGroups.AddGroup(Group);
+    {$ELSE}
     if TXPlayer(Group.GetPlayer).StretchGroups.IndexOfGroup(Group) < 0 then
       TXPlayer(Group.GetPlayer).StretchGroups.AddGroup(Group);
+    {$ENDIF}
   end;
 end;
 { @end $6950C8 }
@@ -1562,12 +2233,21 @@ end;
 procedure DScriptSetPlayerStretchBrushGroupHandle(grhandle: Integer); stdcall;
 var
   Group: TXGroup;
+  {$IFDEF OC3_WIN64_PLAYER_OPT}
+  StretchGroups: TXStretchGroupCollection;
+  {$ENDIF}
 begin
   Group := DMScript.GetGroupByHandle(grhandle);
   if Group <> nil then
   begin
+    {$IFDEF OC3_WIN64_PLAYER_OPT}
+    StretchGroups := TXPlayer(Group.GetPlayer).StretchGroups;
+    StretchGroups.ClearGroups;
+    StretchGroups.AddGroup(Group);
+    {$ELSE}
     TXPlayer(Group.GetPlayer).StretchGroups.ClearGroups;
     TXPlayer(Group.GetPlayer).StretchGroups.AddGroup(Group);
+    {$ENDIF}
   end;
 end;
 { @end $69510C }
@@ -1577,7 +2257,7 @@ procedure DScriptClearPlayerStretchBrushGroups(plhandle: Integer); stdcall;
 var
   Player: TXPlayer;
 begin
-  Player := DMScript.GetPlayerByHandle(plhandle);
+  Player := ResolvePlayerByHandleFast(plhandle);
   if Player <> nil then
     Player.StretchGroups.ClearGroups;
 end;
@@ -1589,7 +2269,7 @@ var
   Player: TXPlayer;
   I: Integer;
 begin
-  Player := DMScript.GetPlayerByHandle(plhandle);
+  Player := ResolvePlayerByHandleFast(plhandle);
   if Player <> nil then
     if Player.StretchGroups.Completed then
       for I := Player.StretchGroups.GetGroupsCount - 1 downto 0 do
@@ -1613,7 +2293,7 @@ procedure DScriptSetPlayerStretchBrushCompleted(plhandle: Integer; value: Boolea
 var
   Player: TXPlayer;
 begin
-  Player := DMScript.GetPlayerByHandle(plhandle);
+  Player := ResolvePlayerByHandleFast(plhandle);
   if Player <> nil then
     Player.StretchGroups.Completed := value;
 end;
@@ -1624,7 +2304,7 @@ procedure DScriptPlayerStretchBrushRayTrace(plhandle: Integer); stdcall;
 var
   Player: TXPlayer;
 begin
-  Player := DMScript.GetPlayerByHandle(plhandle);
+  Player := ResolvePlayerByHandleFast(plhandle);
   if Player <> nil then
   begin
     DMScript.FProject.FGameManager.StretchBrushRayTrace(Player.StretchGroups);
@@ -1638,7 +2318,7 @@ var
   Player: TXPlayer;
   GroupIndex: Integer;
 begin
-  Player := DMScript.GetPlayerByHandle(plhandle);
+  Player := ResolvePlayerByHandleFast(plhandle);
   if Player <> nil then
   begin
     GroupIndex := index;
@@ -1663,7 +2343,7 @@ function DScriptGetPlayerStretchBrushCompleted(plhandle: Integer): Boolean; stdc
 var
   Player: TXPlayer;
 begin
-  Player := DMScript.GetPlayerByHandle(plhandle);
+  Player := ResolvePlayerByHandleFast(plhandle);
   if Player <> nil then
     Result := Player.StretchGroups.Completed
   else
@@ -1676,7 +2356,7 @@ function DScriptGetPlayerStretchBrushGroupsCount(plhandle: Integer): Integer; st
 var
   Player: TXPlayer;
 begin
-  Player := DMScript.GetPlayerByHandle(plhandle);
+  Player := ResolvePlayerByHandleFast(plhandle);
   if Player <> nil then
     Result := Player.StretchGroups.GetGroupsCount
   else
@@ -1814,7 +2494,7 @@ procedure DScriptSetPlayerStretchBrushAdditiveMode(plhandle: Integer; aval: Bool
 var
   Player: TXPlayer;
 begin
-  Player := DMScript.GetPlayerByHandle(plhandle);
+  Player := ResolvePlayerByHandleFast(plhandle);
   if Player <> nil then
     Player.StretchGroups.AdditiveMode := aval;
 end;
@@ -1825,7 +2505,7 @@ function DScriptGetPlayerStretchBrushAdditiveMode(plhandle: Integer): Boolean; s
 var
   Player: TXPlayer;
 begin
-  Player := DMScript.GetPlayerByHandle(plhandle);
+  Player := ResolvePlayerByHandleFast(plhandle);
   if Player <> nil then
     Result := Player.StretchGroups.AdditiveMode
   else
@@ -1839,17 +2519,17 @@ var
   Player: TXPlayer;
   SavedDirection: Boolean;
 begin
-  Player := DMScript.GetPlayerByHandle(plhandle);
+  Player := ResolvePlayerByHandleFast(plhandle);
   if Player <> nil then
   begin
     posx := Player.StretchGroups.ClampX(posx);
     posy := Player.StretchGroups.ClampZ(posy);
-    DMScript.GetPlayers.ClassicDefence.Position := AffineVectorMake(posx, 0, posy);
-    DMScript.GetPlayers.ClassicDefence.Direction := AffineVectorMake(dirx, 0, diry);
-    SavedDirection := DMScript.GetPlayers.ClassicDefence.UseDirection;
-    DMScript.GetPlayers.ClassicDefence.UseDirection := usedirection;
-    DMScript.GetPlayers.ClassicDefence.Process(Player.StretchGroups);
-    DMScript.GetPlayers.ClassicDefence.UseDirection := SavedDirection;
+    GetPlayersFast.ClassicDefence.Position := AffineVectorMake(posx, 0, posy);
+    GetPlayersFast.ClassicDefence.Direction := AffineVectorMake(dirx, 0, diry);
+    SavedDirection := GetPlayersFast.ClassicDefence.UseDirection;
+    GetPlayersFast.ClassicDefence.UseDirection := usedirection;
+    GetPlayersFast.ClassicDefence.Process(Player.StretchGroups);
+    GetPlayersFast.ClassicDefence.UseDirection := SavedDirection;
     Result := Player.StretchGroups.Completed;
   end
   else
@@ -1863,17 +2543,17 @@ var
   Player: TXPlayer;
   SavedDirection: Boolean;
 begin
-  Player := DMScript.GetPlayerByHandle(plhandle);
+  Player := ResolvePlayerByHandleFast(plhandle);
   if Player <> nil then
   begin
     posx := Player.StretchGroups.ClampX(posx);
     posy := Player.StretchGroups.ClampZ(posy);
-    DMScript.GetPlayers.ClassicAttack.Position := AffineVectorMake(posx, 0, posy);
-    DMScript.GetPlayers.ClassicAttack.Direction := AffineVectorMake(dirx, 0, diry);
-    SavedDirection := DMScript.GetPlayers.ClassicAttack.UseDirection;
-    DMScript.GetPlayers.ClassicAttack.UseDirection := usedirection;
-    DMScript.GetPlayers.ClassicAttack.Process(Player.StretchGroups);
-    DMScript.GetPlayers.ClassicAttack.UseDirection := SavedDirection;
+    GetPlayersFast.ClassicAttack.Position := AffineVectorMake(posx, 0, posy);
+    GetPlayersFast.ClassicAttack.Direction := AffineVectorMake(dirx, 0, diry);
+    SavedDirection := GetPlayersFast.ClassicAttack.UseDirection;
+    GetPlayersFast.ClassicAttack.UseDirection := usedirection;
+    GetPlayersFast.ClassicAttack.Process(Player.StretchGroups);
+    GetPlayersFast.ClassicAttack.UseDirection := SavedDirection;
     Result := Player.StretchGroups.Completed;
   end
   else
@@ -1887,17 +2567,17 @@ var
   Player: TXPlayer;
   SavedDirection: Boolean;
 begin
-  Player := DMScript.GetPlayerByHandle(plhandle);
+  Player := ResolvePlayerByHandleFast(plhandle);
   if Player <> nil then
   begin
     posx := Player.StretchGroups.ClampX(posx);
     posy := Player.StretchGroups.ClampZ(posy);
-    DMScript.GetPlayers.DeepDefence.Position := AffineVectorMake(posx, 0, posy);
-    DMScript.GetPlayers.DeepDefence.Direction := AffineVectorMake(dirx, 0, diry);
-    SavedDirection := DMScript.GetPlayers.DeepDefence.UseDirection;
-    DMScript.GetPlayers.DeepDefence.UseDirection := usedirection;
-    DMScript.GetPlayers.DeepDefence.Process(Player.StretchGroups);
-    DMScript.GetPlayers.DeepDefence.UseDirection := SavedDirection;
+    GetPlayersFast.DeepDefence.Position := AffineVectorMake(posx, 0, posy);
+    GetPlayersFast.DeepDefence.Direction := AffineVectorMake(dirx, 0, diry);
+    SavedDirection := GetPlayersFast.DeepDefence.UseDirection;
+    GetPlayersFast.DeepDefence.UseDirection := usedirection;
+    GetPlayersFast.DeepDefence.Process(Player.StretchGroups);
+    GetPlayersFast.DeepDefence.UseDirection := SavedDirection;
     Result := Player.StretchGroups.Completed;
   end
   else
@@ -1911,17 +2591,17 @@ var
   Player: TXPlayer;
   SavedDirection: Boolean;
 begin
-  Player := DMScript.GetPlayerByHandle(plhandle);
+  Player := ResolvePlayerByHandleFast(plhandle);
   if Player <> nil then
   begin
     posx := Player.StretchGroups.ClampX(posx);
     posy := Player.StretchGroups.ClampZ(posy);
-    DMScript.GetPlayers.DeepAttack.Position := AffineVectorMake(posx, 0, posy);
-    DMScript.GetPlayers.DeepAttack.Direction := AffineVectorMake(dirx, 0, diry);
-    SavedDirection := DMScript.GetPlayers.DeepAttack.UseDirection;
-    DMScript.GetPlayers.DeepAttack.UseDirection := usedirection;
-    DMScript.GetPlayers.DeepAttack.Process(Player.StretchGroups);
-    DMScript.GetPlayers.DeepAttack.UseDirection := SavedDirection;
+    GetPlayersFast.DeepAttack.Position := AffineVectorMake(posx, 0, posy);
+    GetPlayersFast.DeepAttack.Direction := AffineVectorMake(dirx, 0, diry);
+    SavedDirection := GetPlayersFast.DeepAttack.UseDirection;
+    GetPlayersFast.DeepAttack.UseDirection := usedirection;
+    GetPlayersFast.DeepAttack.Process(Player.StretchGroups);
+    GetPlayersFast.DeepAttack.UseDirection := SavedDirection;
     Result := Player.StretchGroups.Completed;
   end
   else
@@ -1935,17 +2615,17 @@ var
   Player: TXPlayer;
   SavedDirection: Boolean;
 begin
-  Player := DMScript.GetPlayerByHandle(plhandle);
+  Player := ResolvePlayerByHandleFast(plhandle);
   if Player <> nil then
   begin
     posx := Player.StretchGroups.ClampX(posx);
     posy := Player.StretchGroups.ClampZ(posy);
-    DMScript.GetPlayers.RightFlankDefence.Position := AffineVectorMake(posx, 0, posy);
-    DMScript.GetPlayers.RightFlankDefence.Direction := AffineVectorMake(dirx, 0, diry);
-    SavedDirection := DMScript.GetPlayers.RightFlankDefence.UseDirection;
-    DMScript.GetPlayers.RightFlankDefence.UseDirection := usedirection;
-    DMScript.GetPlayers.RightFlankDefence.Process(Player.StretchGroups);
-    DMScript.GetPlayers.RightFlankDefence.UseDirection := SavedDirection;
+    GetPlayersFast.RightFlankDefence.Position := AffineVectorMake(posx, 0, posy);
+    GetPlayersFast.RightFlankDefence.Direction := AffineVectorMake(dirx, 0, diry);
+    SavedDirection := GetPlayersFast.RightFlankDefence.UseDirection;
+    GetPlayersFast.RightFlankDefence.UseDirection := usedirection;
+    GetPlayersFast.RightFlankDefence.Process(Player.StretchGroups);
+    GetPlayersFast.RightFlankDefence.UseDirection := SavedDirection;
     Result := Player.StretchGroups.Completed;
   end
   else
@@ -1959,17 +2639,17 @@ var
   Player: TXPlayer;
   SavedDirection: Boolean;
 begin
-  Player := DMScript.GetPlayerByHandle(plhandle);
+  Player := ResolvePlayerByHandleFast(plhandle);
   if Player <> nil then
   begin
     posx := Player.StretchGroups.ClampX(posx);
     posy := Player.StretchGroups.ClampZ(posy);
-    DMScript.GetPlayers.RightFlankAttack.Position := AffineVectorMake(posx, 0, posy);
-    DMScript.GetPlayers.RightFlankAttack.Direction := AffineVectorMake(dirx, 0, diry);
-    SavedDirection := DMScript.GetPlayers.RightFlankAttack.UseDirection;
-    DMScript.GetPlayers.RightFlankAttack.UseDirection := usedirection;
-    DMScript.GetPlayers.RightFlankAttack.Process(Player.StretchGroups);
-    DMScript.GetPlayers.RightFlankAttack.UseDirection := SavedDirection;
+    GetPlayersFast.RightFlankAttack.Position := AffineVectorMake(posx, 0, posy);
+    GetPlayersFast.RightFlankAttack.Direction := AffineVectorMake(dirx, 0, diry);
+    SavedDirection := GetPlayersFast.RightFlankAttack.UseDirection;
+    GetPlayersFast.RightFlankAttack.UseDirection := usedirection;
+    GetPlayersFast.RightFlankAttack.Process(Player.StretchGroups);
+    GetPlayersFast.RightFlankAttack.UseDirection := SavedDirection;
     Result := Player.StretchGroups.Completed;
   end
   else
@@ -1983,17 +2663,17 @@ var
   Player: TXPlayer;
   SavedDirection: Boolean;
 begin
-  Player := DMScript.GetPlayerByHandle(plhandle);
+  Player := ResolvePlayerByHandleFast(plhandle);
   if Player <> nil then
   begin
     posx := Player.StretchGroups.ClampX(posx);
     posy := Player.StretchGroups.ClampZ(posy);
-    DMScript.GetPlayers.LeftFlankDefence.Position := AffineVectorMake(posx, 0, posy);
-    DMScript.GetPlayers.LeftFlankDefence.Direction := AffineVectorMake(dirx, 0, diry);
-    SavedDirection := DMScript.GetPlayers.LeftFlankDefence.UseDirection;
-    DMScript.GetPlayers.LeftFlankDefence.UseDirection := usedirection;
-    DMScript.GetPlayers.LeftFlankDefence.Process(Player.StretchGroups);
-    DMScript.GetPlayers.LeftFlankDefence.UseDirection := SavedDirection;
+    GetPlayersFast.LeftFlankDefence.Position := AffineVectorMake(posx, 0, posy);
+    GetPlayersFast.LeftFlankDefence.Direction := AffineVectorMake(dirx, 0, diry);
+    SavedDirection := GetPlayersFast.LeftFlankDefence.UseDirection;
+    GetPlayersFast.LeftFlankDefence.UseDirection := usedirection;
+    GetPlayersFast.LeftFlankDefence.Process(Player.StretchGroups);
+    GetPlayersFast.LeftFlankDefence.UseDirection := SavedDirection;
     Result := Player.StretchGroups.Completed;
   end
   else
@@ -2007,17 +2687,17 @@ var
   Player: TXPlayer;
   SavedDirection: Boolean;
 begin
-  Player := DMScript.GetPlayerByHandle(plhandle);
+  Player := ResolvePlayerByHandleFast(plhandle);
   if Player <> nil then
   begin
     posx := Player.StretchGroups.ClampX(posx);
     posy := Player.StretchGroups.ClampZ(posy);
-    DMScript.GetPlayers.LeftFlankAttack.Position := AffineVectorMake(posx, 0, posy);
-    DMScript.GetPlayers.LeftFlankAttack.Direction := AffineVectorMake(dirx, 0, diry);
-    SavedDirection := DMScript.GetPlayers.LeftFlankAttack.UseDirection;
-    DMScript.GetPlayers.LeftFlankAttack.UseDirection := usedirection;
-    DMScript.GetPlayers.LeftFlankAttack.Process(Player.StretchGroups);
-    DMScript.GetPlayers.LeftFlankAttack.UseDirection := SavedDirection;
+    GetPlayersFast.LeftFlankAttack.Position := AffineVectorMake(posx, 0, posy);
+    GetPlayersFast.LeftFlankAttack.Direction := AffineVectorMake(dirx, 0, diry);
+    SavedDirection := GetPlayersFast.LeftFlankAttack.UseDirection;
+    GetPlayersFast.LeftFlankAttack.UseDirection := usedirection;
+    GetPlayersFast.LeftFlankAttack.Process(Player.StretchGroups);
+    GetPlayersFast.LeftFlankAttack.UseDirection := SavedDirection;
     Result := Player.StretchGroups.Completed;
   end
   else
@@ -2031,17 +2711,17 @@ var
   Player: TXPlayer;
   SavedDirection: Boolean;
 begin
-  Player := DMScript.GetPlayerByHandle(plhandle);
+  Player := ResolvePlayerByHandleFast(plhandle);
   if Player <> nil then
   begin
     posx := Player.StretchGroups.ClampX(posx);
     posy := Player.StretchGroups.ClampZ(posy);
-    DMScript.GetPlayers.Line.Position := AffineVectorMake(posx, 0, posy);
-    DMScript.GetPlayers.Line.Direction := AffineVectorMake(dirx, 0, diry);
-    SavedDirection := DMScript.GetPlayers.Line.UseDirection;
-    DMScript.GetPlayers.Line.UseDirection := usedirection;
-    DMScript.GetPlayers.Line.Process(Player.StretchGroups);
-    DMScript.GetPlayers.Line.UseDirection := SavedDirection;
+    GetPlayersFast.Line.Position := AffineVectorMake(posx, 0, posy);
+    GetPlayersFast.Line.Direction := AffineVectorMake(dirx, 0, diry);
+    SavedDirection := GetPlayersFast.Line.UseDirection;
+    GetPlayersFast.Line.UseDirection := usedirection;
+    GetPlayersFast.Line.Process(Player.StretchGroups);
+    GetPlayersFast.Line.UseDirection := SavedDirection;
     Result := Player.StretchGroups.Completed;
   end
   else
@@ -2055,17 +2735,17 @@ var
   Player: TXPlayer;
   SavedDirection: Boolean;
 begin
-  Player := DMScript.GetPlayerByHandle(plhandle);
+  Player := ResolvePlayerByHandleFast(plhandle);
   if Player <> nil then
   begin
     posx := Player.StretchGroups.ClampX(posx);
     posy := Player.StretchGroups.ClampZ(posy);
-    DMScript.GetPlayers.Point.Position := AffineVectorMake(posx, 0, posy);
-    DMScript.GetPlayers.Point.Direction := AffineVectorMake(dirx, 0, diry);
-    SavedDirection := DMScript.GetPlayers.Point.UseDirection;
-    DMScript.GetPlayers.Point.UseDirection := usedirection;
-    DMScript.GetPlayers.Point.Process(Player.StretchGroups);
-    DMScript.GetPlayers.Point.UseDirection := SavedDirection;
+    GetPlayersFast.Point.Position := AffineVectorMake(posx, 0, posy);
+    GetPlayersFast.Point.Direction := AffineVectorMake(dirx, 0, diry);
+    SavedDirection := GetPlayersFast.Point.UseDirection;
+    GetPlayersFast.Point.UseDirection := usedirection;
+    GetPlayersFast.Point.Process(Player.StretchGroups);
+    GetPlayersFast.Point.UseDirection := SavedDirection;
     Result := Player.StretchGroups.Completed;
   end
   else
@@ -2078,13 +2758,13 @@ function DScriptProcessPlayerSLogicFrmPointDot(plhandle: Integer; posx: Single; 
 var
   Player: TXPlayer;
 begin
-  Player := DMScript.GetPlayerByHandle(plhandle);
+  Player := ResolvePlayerByHandleFast(plhandle);
   if Player <> nil then
   begin
     posx := Player.StretchGroups.ClampX(posx);
     posy := Player.StretchGroups.ClampZ(posy);
-    DMScript.GetPlayers.PointDot.Position := AffineVectorMake(posx, 0, posy);
-    DMScript.GetPlayers.PointDot.Process(Player.StretchGroups);
+    GetPlayersFast.PointDot.Position := AffineVectorMake(posx, 0, posy);
+    GetPlayersFast.PointDot.Process(Player.StretchGroups);
     Result := Player.StretchGroups.Completed;
   end
   else
@@ -2097,10 +2777,10 @@ function DScriptProcessPlayerSLogicFrmAntiCover(plhandle: Integer): Boolean; std
 var
   Player: TXPlayer;
 begin
-  Player := DMScript.GetPlayerByHandle(plhandle);
+  Player := ResolvePlayerByHandleFast(plhandle);
   if Player <> nil then
   begin
-    DMScript.GetPlayers.AntiCover.Process(Player.StretchGroups);
+    GetPlayersFast.AntiCover.Process(Player.StretchGroups);
     Result := Player.StretchGroups.Completed;
   end
   else
@@ -2114,10 +2794,10 @@ var
   Player: TXPlayer;
   Logic: TXStretchLogicLinesCollection;
 begin
-  Player := DMScript.GetPlayerByHandle(plhandle);
+  Player := ResolvePlayerByHandleFast(plhandle);
   if Player <> nil then
   begin
-    Logic := DMScript.GetPlayers.FStretchLines;
+    Logic := GetPlayersFast.FStretchLines;
     fromx := Player.StretchGroups.ClampX(fromx);
     fromy := Player.StretchGroups.ClampZ(fromy);
     tox := Player.StretchGroups.ClampX(tox);
@@ -2137,9 +2817,9 @@ procedure DScriptProcessPlayerSLogicFrmRotate(plhandle: Integer; posx: Single; p
 var
   Player: TXPlayer;
 begin
-  Player := DMScript.GetPlayerByHandle(plhandle);
+  Player := ResolvePlayerByHandleFast(plhandle);
   if Player <> nil then
-    with DMScript.GetPlayers.FRotate do
+    with GetPlayersFast.FRotate do
     begin
       Position := AffineVectorMake(posx, 0, posy);
       Direction := AffineVectorMake(dirx, 0, diry);
@@ -2173,10 +2853,10 @@ var
   Players: TXPlayers;
   Player: TXPlayer;
 begin
-  Players := DMScript.GetPlayers;
+  Players := GetPlayersFast;
   if Players <> nil then
   begin
-    Player := DMScript.GetPlayerByHandle(playerhandle);
+    Player := ResolvePlayerByHandleFast(playerhandle);
     if Player <> nil then
       Player.CastCubes2d6;
   end;
@@ -2190,10 +2870,10 @@ var
   Player: TXPlayer;
 begin
   Result := 0;
-  Players := DMScript.GetPlayers;
+  Players := GetPlayersFast;
   if Players <> nil then
   begin
-    Player := DMScript.GetPlayerByHandle(playerhandle);
+    Player := ResolvePlayerByHandleFast(playerhandle);
     if Player <> nil then
       Result := Player.FRandomX;
   end;
@@ -2207,10 +2887,10 @@ var
   Player: TXPlayer;
 begin
   Result := 0;
-  Players := DMScript.GetPlayers;
+  Players := GetPlayersFast;
   if Players <> nil then
   begin
-    Player := DMScript.GetPlayerByHandle(playerhandle);
+    Player := ResolvePlayerByHandleFast(playerhandle);
     if Player <> nil then
       Result := Player.FRandomY;
   end;
@@ -2223,9 +2903,9 @@ var
   Player: TXPlayer;
 begin
   Result := 0.0;
-  if DMScript.GetPlayers <> nil then
+  if GetPlayersFast <> nil then
   begin
-    Player := DMScript.GetPlayerByHandle(playerhandle);
+    Player := ResolvePlayerByHandleFast(playerhandle);
     if (Player <> nil) then
     begin
       Result := Player.GetRandomValue;
@@ -2246,12 +2926,16 @@ var
   Player: TXPlayer;
 begin
   Result := 0;
-  Players := DMScript.GetPlayers;
+  Players := GetPlayersFast;
   if Players <> nil then
   begin
-    Player := DMScript.GetPlayerByHandle(playerhandle);
+    Player := ResolvePlayerByHandleFast(playerhandle);
     if Player <> nil then
+      {$IFDEF OC3_WIN64_PLAYER_OPT}
+      Result := Player.FObjectPartition.FObjects.Count;
+      {$ELSE}
       Result := Player.CountOfGameObject;
+      {$ENDIF}
   end;
 end;
 { @end $696294 }
@@ -2262,7 +2946,7 @@ var
   Player: TXPlayer;
 begin
   Result := '';
-  Player := DMScript.GetPlayerByHandle(plhandle);
+  Player := ResolvePlayerByHandleFast(plhandle);
   if Player <> nil then
     Result := Player.FCurrentPlayerName;
 end;
@@ -2274,9 +2958,9 @@ var
   Player: TXPlayer;
 begin
   Result := -1;
-  Player := DMScript.GetPlayerByHandle(plhandle);
+  Player := ResolvePlayerByHandleFast(plhandle);
   if Player <> nil then
-    Result := Player.GetPlayerIndex;
+    Result := GetPlayerIndexFast(Player);
 end;
 { @end $6962FC }
 
@@ -2285,7 +2969,7 @@ procedure DScriptPlayerCalcGroupsInArmiesByHandle(plhandle: Integer; enemyarmies
 var
   Player: TXPlayer;
 begin
-  Player := DMScript.GetPlayerByHandle(plhandle);
+  Player := ResolvePlayerByHandleFast(plhandle);
   if Player <> nil then
     if not enemyarmies then
       Player.Armies.CalcGroupsInArmies
@@ -2299,7 +2983,7 @@ procedure DScriptPlayerCalcRectanglesInArmiesByHandle(plhandle: Integer; enemyar
 var
   Player: TXPlayer;
 begin
-  Player := DMScript.GetPlayerByHandle(plhandle);
+  Player := ResolvePlayerByHandleFast(plhandle);
   if Player <> nil then
     if not enemyarmies then
       Player.Armies.CalcRectanglesInArmies(False)
@@ -2314,7 +2998,7 @@ var
   Player: TXPlayer;
   ArmyIndexValue: Integer;
 begin
-  Player := DMScript.GetPlayerByHandle(plhandle);
+  Player := ResolvePlayerByHandleFast(plhandle);
   ArmyIndexValue := armyindex;
   if Player <> nil then
     if not enemyarmy then
@@ -2329,7 +3013,7 @@ procedure DScriptPlayerCalcRectanglesInArmiesExtByHandle(plhandle: Integer; enem
 var
   Player: TXPlayer;
 begin
-  Player := DMScript.GetPlayerByHandle(plhandle);
+  Player := ResolvePlayerByHandleFast(plhandle);
   if Player <> nil then
     if not enemyarmies then
       Player.Armies.CalcRectanglesInArmies(usedirection)
@@ -2344,7 +3028,7 @@ var
   Player: TXPlayer;
   ArmyIndexValue: Integer;
 begin
-  Player := DMScript.GetPlayerByHandle(plhandle);
+  Player := ResolvePlayerByHandleFast(plhandle);
   ArmyIndexValue := armyindex;
   if Player <> nil then
     if not enemyarmy then
@@ -2361,9 +3045,9 @@ var
   Other: TXPlayer;
   ArmyIndexValue: Integer;
 begin
-  Player := DMScript.GetPlayerByHandle(plhandle);
+  Player := ResolvePlayerByHandleFast(plhandle);
   ArmyIndexValue := armyindex;
-  Other := DMScript.GetPlayerByHandle(toplhandle);
+  Other := ResolvePlayerByHandleFast(toplhandle);
   if (Player <> nil) and (Other <> nil) then
     Result := Player.Armies.GetArmyDistance(ArmyIndexValue, Other, toarmyindex)
   else
@@ -2378,9 +3062,9 @@ var
   Player: TXPlayer;
   Other: TXPlayer;
 begin
-  Player := DMScript.GetPlayerByHandle(plhandle);
+  Player := ResolvePlayerByHandleFast(plhandle);
   Index := armyindex;
-  Other := DMScript.GetPlayerByHandle(toplhandle);
+  Other := ResolvePlayerByHandleFast(toplhandle);
   if (Player <> nil) and (Other <> nil) then
     Result := Ord(Player.Armies.GetArmyRelativeQuarter(Other, Index, toarmyindex, fov))
   else Result := 0;
@@ -2394,7 +3078,7 @@ var
   Player: TXPlayer;
   TargetGroup: TXGroup;
 begin
-  Player := DMScript.GetPlayerByHandle(plhandle);
+  Player := ResolvePlayerByHandleFast(plhandle);
   Index := armyindex;
   TargetGroup := DMScript.GetGroupByHandle(togrhandle);
   if (Player <> nil) and (TargetGroup <> nil) then
@@ -2414,7 +3098,7 @@ var
   Player: TXPlayer;
   ArmyName: AnsiString;
 begin
-  Player := DMScript.GetPlayerByHandle(plhandle);
+  Player := ResolvePlayerByHandleFast(plhandle);
   ArmyName := name;
   if Player <> nil then
   begin
@@ -2433,7 +3117,7 @@ var
   Index: Integer;
 begin
   Index := armyindex;
-  Player := DMScript.GetPlayerByHandle(plhandle);
+  Player := ResolvePlayerByHandleFast(plhandle);
   if Player <> nil then
   begin
     if not enemyarmy then Army := Player.Armies.GetArmy(Index)
@@ -2449,11 +3133,16 @@ function DScriptGetPlayerArmiesCountByHandle(plhandle: Integer; enemyarmies: Boo
 var
   Player: TXPlayer;
 begin
-  Player := DMScript.GetPlayerByHandle(plhandle);
+  Player := ResolvePlayerByHandleFast(plhandle);
   if Player <> nil then
   begin
+    {$IFDEF OC3_WIN64_PLAYER_OPT}
+    if not enemyarmies then Result := Player.Armies.Items.Count
+    else Result := Player.OpponentArmies.Items.Count;
+    {$ELSE}
     if not enemyarmies then Result := Player.Armies.Count
     else Result := Player.OpponentArmies.Count;
+    {$ENDIF}
   end
   else Result := 0;
 end;
@@ -2465,7 +3154,7 @@ var
   Player: TXPlayer;
   Index: Integer;
 begin
-  Player := DMScript.GetPlayerByHandle(plhandle);
+  Player := ResolvePlayerByHandleFast(plhandle);
   Index := armyindex;
   if Player <> nil then
   begin
@@ -2482,7 +3171,7 @@ var
   Player: TXPlayer;
   ArmyNumber, GroupNumber: Integer;
 begin
-  Player := DMScript.GetPlayerByHandle(plhandle);
+  Player := ResolvePlayerByHandleFast(plhandle);
   ArmyNumber := armyindex;
   GroupNumber := groupindex;
   if Player <> nil then
@@ -2501,7 +3190,7 @@ var
   Player: TXPlayer;
   ArmyIndexValue, GroupIndexValue: Integer;
 begin
-  Player := DMScript.GetPlayerByHandle(plhandle);
+  Player := ResolvePlayerByHandleFast(plhandle);
   ArmyIndexValue := armyindex;
   GroupIndexValue := groupindex;
   if Player <> nil then
@@ -2523,9 +3212,9 @@ var
   Army, OtherArmy: TXArmy;
   Front, TargetPosition, Direction: TAffineVector;
 begin
-  Player := DMScript.GetPlayerByHandle(plhandle);
+  Player := ResolvePlayerByHandleFast(plhandle);
   ArmyIndexValue := armyindex;
-  OtherPlayer := DMScript.GetPlayerByHandle(toplhandle);
+  OtherPlayer := ResolvePlayerByHandleFast(toplhandle);
   dirx := 0;
   diry := 1;
   angle := 0;
@@ -2563,7 +3252,7 @@ var
   Army: TXArmy;
   Front, TargetPosition, Direction: TAffineVector;
 begin
-  Player := DMScript.GetPlayerByHandle(plhandle);
+  Player := ResolvePlayerByHandleFast(plhandle);
   ArmyIndexValue := armyindex;
   Target := DMScript.GetGroupByHandle(togrhandle);
   dirx := 0;
@@ -2606,7 +3295,7 @@ var
   ArmyIndexValue: Integer;
   Point: TAffineVector;
 begin
-  Player := DMScript.GetPlayerByHandle(plhandle);
+  Player := ResolvePlayerByHandleFast(plhandle);
   ArmyIndexValue := armyindex;
   posx := 0;
   posy := 0;
@@ -2633,7 +3322,7 @@ var
   Army: TXArmy;
   ArmyIndexValue: Integer;
 begin
-  Player := DMScript.GetPlayerByHandle(plhandle);
+  Player := ResolvePlayerByHandleFast(plhandle);
   ArmyIndexValue := armyindex;
   if Player <> nil then
     begin
@@ -2658,7 +3347,7 @@ var
   Army: TXArmy;
   ArmyIndexValue: Integer;
 begin
-  Player := DMScript.GetPlayerByHandle(plhandle);
+  Player := ResolvePlayerByHandleFast(plhandle);
   ArmyIndexValue := armyindex;
   if Player <> nil then
     begin
@@ -2683,7 +3372,7 @@ var
   Army: TXArmy;
   ArmyIndexValue: Integer;
 begin
-  Player := DMScript.GetPlayerByHandle(plhandle);
+  Player := ResolvePlayerByHandleFast(plhandle);
   ArmyIndexValue := armyindex;
   dirx := 0;
   diry := 0;
@@ -2710,7 +3399,7 @@ var
   ArmyIndexValue: Integer;
   KeyName: AnsiString;
 begin
-  Player := DMScript.GetPlayerByHandle(plhandle);
+  Player := ResolvePlayerByHandleFast(plhandle);
   ArmyIndexValue := armyindex;
   if not enemyarmy then
     Army := Player.Armies.GetArmy(ArmyIndexValue)
@@ -2735,7 +3424,7 @@ var
   KeyName: AnsiString;
   NewValue: AnsiString;
 begin
-  Player := DMScript.GetPlayerByHandle(plhandle);
+  Player := ResolvePlayerByHandleFast(plhandle);
   ArmyIndexValue := armyindex;
   if not enemyarmy then
     Army := Player.Armies.GetArmy(ArmyIndexValue)
@@ -2758,7 +3447,7 @@ var
   ArmyIndexValue: Integer;
   KeyName: AnsiString;
 begin
-  Player := DMScript.GetPlayerByHandle(plhandle);
+  Player := ResolvePlayerByHandleFast(plhandle);
   ArmyIndexValue := armyindex;
   if not enemyarmy then
     Army := Player.Armies.GetArmy(ArmyIndexValue)
@@ -2783,7 +3472,7 @@ var
   KeyName: AnsiString;
   NewValue: Integer;
 begin
-  Player := DMScript.GetPlayerByHandle(plhandle);
+  Player := ResolvePlayerByHandleFast(plhandle);
   ArmyIndexValue := armyindex;
   if not enemyarmy then
     Army := Player.Armies.GetArmy(ArmyIndexValue)
@@ -2806,7 +3495,7 @@ var
   ArmyIndexValue: Integer;
   KeyName: AnsiString;
 begin
-  Player := DMScript.GetPlayerByHandle(plhandle);
+  Player := ResolvePlayerByHandleFast(plhandle);
   ArmyIndexValue := armyindex;
   if not enemyarmy then
     Army := Player.Armies.GetArmy(ArmyIndexValue)
@@ -2831,7 +3520,7 @@ var
   KeyName: AnsiString;
   NewValue: Single;
 begin
-  Player := DMScript.GetPlayerByHandle(plhandle);
+  Player := ResolvePlayerByHandleFast(plhandle);
   ArmyIndexValue := armyindex;
   if not enemyarmy then
     Army := Player.Armies.GetArmy(ArmyIndexValue)
@@ -2855,7 +3544,7 @@ var
   KeyIndex: Integer;
   NewValue: AnsiString;
 begin
-  Player := DMScript.GetPlayerByHandle(plhandle);
+  Player := ResolvePlayerByHandleFast(plhandle);
   ArmyIndexValue := armyindex;
   if not enemyarmy then
     Army := Player.Armies.GetArmy(ArmyIndexValue)
@@ -2878,7 +3567,7 @@ var
   ArmyIndexValue: Integer;
   KeyIndex: Integer;
 begin
-  Player := DMScript.GetPlayerByHandle(plhandle);
+  Player := ResolvePlayerByHandleFast(plhandle);
   ArmyIndexValue := armyindex;
   if not enemyarmy then
     Army := Player.Armies.GetArmy(ArmyIndexValue)
@@ -2902,7 +3591,7 @@ var
   ArmyIndexValue: Integer;
   KeyIndex: Integer;
 begin
-  Player := DMScript.GetPlayerByHandle(plhandle);
+  Player := ResolvePlayerByHandleFast(plhandle);
   ArmyIndexValue := armyindex;
   if not enemyarmy then
     Army := Player.Armies.GetArmy(ArmyIndexValue)
@@ -2927,7 +3616,7 @@ var
   KeyIndex: Integer;
   NewValue: Integer;
 begin
-  Player := DMScript.GetPlayerByHandle(plhandle);
+  Player := ResolvePlayerByHandleFast(plhandle);
   ArmyIndexValue := armyindex;
   if not enemyarmy then
     Army := Player.Armies.GetArmy(ArmyIndexValue)
@@ -2950,7 +3639,7 @@ var
   ArmyIndexValue: Integer;
   KeyIndex: Integer;
 begin
-  Player := DMScript.GetPlayerByHandle(plhandle);
+  Player := ResolvePlayerByHandleFast(plhandle);
   ArmyIndexValue := armyindex;
   if not enemyarmy then
     Army := Player.Armies.GetArmy(ArmyIndexValue)
@@ -2975,7 +3664,7 @@ var
   KeyIndex: Integer;
   NewValue: Single;
 begin
-  Player := DMScript.GetPlayerByHandle(plhandle);
+  Player := ResolvePlayerByHandleFast(plhandle);
   ArmyIndexValue := armyindex;
   if not enemyarmy then
     Army := Player.Armies.GetArmy(ArmyIndexValue)
@@ -2997,9 +3686,9 @@ var
   Other: TXPlayer;
   ArmyIndexValue: Integer;
 begin
-  Player := DMScript.GetPlayerByHandle(plhandle);
+  Player := ResolvePlayerByHandleFast(plhandle);
   ArmyIndexValue := armyindex;
-  Other := DMScript.GetPlayerByHandle(toplhandle);
+  Other := ResolvePlayerByHandleFast(toplhandle);
   if (Player <> nil) and (Other <> nil) then
     Result := Player.Armies.GetDirectPathToArmy(ArmyIndexValue, Other, toarmyindex)
   else
@@ -3009,11 +3698,23 @@ end;
 
 { @routine $697330 DScriptGetPlayerCurrentPlHandle }
 function DScriptGetPlayerCurrentPlHandle: Integer; stdcall;
+{$IFDEF OC3_WIN64_PLAYER_OPT}
+var
+  Player: TXPlayer;
+{$ENDIF}
 begin
+  {$IFDEF OC3_WIN64_PLAYER_OPT}
+  Player := GetCurrentTagPlayerFast;
+  if Player <> nil then
+    Result := PlayerObjToScriptHandleCached(Player)
+  else
+    Result := 0;
+  {$ELSE}
   if DMScript.GetIsPlayerObject then
     Result := PlayerObjToScriptHandle(TXPlayer(DMScript.GetTagObject))
   else
     Result := 0;
+  {$ENDIF}
 end;
 { @end $697330 }
 
@@ -3022,7 +3723,7 @@ function DScriptGetPlayersInitialArmyDist: Single; stdcall;
 var
   Players: TXPlayers;
 begin
-  Players := DMScript.GetPlayers;
+  Players := GetPlayersFast;
   if Players <> nil then
     Result := Players.FInitialArmyDist
   else
@@ -3035,7 +3736,7 @@ procedure DScriptSetPlayersInitialArmyDist(value: Single); stdcall;
 var
   Players: TXPlayers;
 begin
-  Players := DMScript.GetPlayers;
+  Players := GetPlayersFast;
   if Players <> nil then
     Players.FInitialArmyDist := value;
 end;
@@ -3046,7 +3747,7 @@ function DScriptGetPlayersDistKoef: Single; stdcall;
 var
   Players: TXPlayers;
 begin
-  Players := DMScript.GetPlayers;
+  Players := GetPlayersFast;
   if Players <> nil then
     Result := Players.FDistKoef
   else
@@ -3059,7 +3760,7 @@ procedure DScriptSetPlayersDistKoef(value: Single); stdcall;
 var
   Players: TXPlayers;
 begin
-  Players := DMScript.GetPlayers;
+  Players := GetPlayersFast;
   if Players <> nil then
     Players.FDistKoef := value;
 end;
@@ -3069,9 +3770,33 @@ end;
 function DScriptGetPlayerGrHandle(const playername: AnsiString; const groupname: AnsiString): Integer; stdcall;
 var
   Group: TXGroup;
+  {$IFDEF OC3_WIN64_PLAYER_OPT}
+  Player: TXPlayer;
+  Groups: TXGroups;
+  I: Integer;
+  {$ENDIF}
 begin
+  {$IFDEF OC3_WIN64_PLAYER_OPT}
+  Result := 0;
+  Player := FindPlayerByNameFast(GetPlayersFast, playername);
+  if (Player <> nil) and (Player.FGroups <> nil) then
+  begin
+    Groups := TXGroups(Player.FGroups);
+    for I := 0 to Groups.Count - 1 do
+    begin
+      Group := Groups.GetItems(I);
+      if SameText(Group.GroupName, groupname) then
+      begin
+        TGroupHandle(Result)[ghPlayerIndex] := SmallInt(GetPlayerIndexFast(Player) or $8000);
+        TGroupHandle(Result)[ghGroupIndex] := SmallInt(I or $8000);
+        Exit;
+      end;
+    end;
+  end;
+  {$ELSE}
   Group := DMScript.GetGroupByInfo(playername, groupname);
   if Group <> nil then Result := GetScriptHandleByGroup(Group) else Result := 0;
+  {$ENDIF}
 end;
 { @end $6973D4 }
 
@@ -3079,12 +3804,36 @@ end;
 function DScriptGetPlayerGrHandleByHandle(const playerhandle: Integer; const groupname: AnsiString): Integer; stdcall;
 var
   Player: TXPlayer;
+  {$IFDEF OC3_WIN64_PLAYER_OPT}
+  Groups: TXGroups;
+  Group: TXGroup;
+  I: Integer;
+  {$ENDIF}
 begin
+  {$IFDEF OC3_WIN64_PLAYER_OPT}
+  Result := 0;
+  Player := ResolvePlayerByHandleFast(playerhandle);
+  if (Player <> nil) and (Player.FGroups <> nil) then
+  begin
+    Groups := TXGroups(Player.FGroups);
+    for I := 0 to Groups.Count - 1 do
+    begin
+      Group := Groups.GetItems(I);
+      if SameText(Group.GroupName, groupname) then
+      begin
+        TGroupHandle(Result)[ghPlayerIndex] := SmallInt(GetPlayerIndexFast(Player) or $8000);
+        TGroupHandle(Result)[ghGroupIndex] := SmallInt(I or $8000);
+        Exit;
+      end;
+    end;
+  end;
+  {$ELSE}
   Player := DMScript.GetPlayerByHandle(playerhandle);
   if Player = nil then
     Result := 0
   else
     Result := GetScriptHandleByGroup(TXGroups(Player.FGroups).GetGroupByName(groupname));
+  {$ENDIF}
 end;
 { @end $6973F8 }
 
@@ -3093,7 +3842,7 @@ procedure DScriptPlayerSaveCurrentArmiesRectanglesByHandle(plhandle: Integer; en
 var
   Player: TXPlayer;
 begin
-  Player := DMScript.GetPlayerByHandle(plhandle);
+  Player := ResolvePlayerByHandleFast(plhandle);
   if Player <> nil then
     if not enemyarmies then
       Player.Armies.SaveCurrentRectangles
@@ -3107,7 +3856,7 @@ function DScriptGetPlayerArmiesCalcNeededByHandle(plhandle: Integer; enemyarmies
 var
   Player: TXPlayer;
 begin
-  Player := DMScript.GetPlayerByHandle(plhandle);
+  Player := ResolvePlayerByHandleFast(plhandle);
   if Player <> nil then
   begin
     if not enemyarmies then Result := Player.Armies.ArmiesCalcNeeded
@@ -3124,9 +3873,9 @@ var
   Other: TXPlayer;
   ArmyIndexValue: Integer;
 begin
-  Player := DMScript.GetPlayerByHandle(plhandle);
+  Player := ResolvePlayerByHandleFast(plhandle);
   ArmyIndexValue := armyindex;
-  Other := DMScript.GetPlayerByHandle(toplhandle);
+  Other := ResolvePlayerByHandleFast(toplhandle);
   if (Player <> nil) and (Other <> nil) then
     Result := Player.Armies.GetArmyFrontCenterToArmyPositionDistance(ArmyIndexValue, Other, toarmyindex)
   else
@@ -3142,7 +3891,7 @@ var
 begin
   posx := 0;
   posz := 0;
-  Player := DMScript.GetPlayerByHandle(plhandle);
+  Player := ResolvePlayerByHandleFast(plhandle);
   if Player <> nil then
     begin
       if not enemyarmy then
@@ -3167,9 +3916,9 @@ var
   Army, OtherArmy: TXArmy;
   Front, TargetPosition, Direction: TAffineVector;
 begin
-  Player := DMScript.GetPlayerByHandle(plhandle);
+  Player := ResolvePlayerByHandleFast(plhandle);
   ArmyIndexValue := armyindex;
-  OtherPlayer := DMScript.GetPlayerByHandle(toplhandle);
+  OtherPlayer := ResolvePlayerByHandleFast(toplhandle);
   dirx := 0;
   diry := 1;
   angle := 0;
@@ -3200,7 +3949,7 @@ procedure DScriptPlayerRemoveArmyByHandle(plhandle: Integer; armyindex: Integer;
 var
   Player: TXPlayer;
 begin
-  Player := DMScript.GetPlayerByHandle(plhandle);
+  Player := ResolvePlayerByHandleFast(plhandle);
   if Player <> nil then
     if Player.Armies.Count > armyindex then
       if not enemyarmy then
@@ -3215,7 +3964,7 @@ function DScriptPlayerAddArmyByHandle(plhandle: Integer; enemyarmy: Boolean): In
 var
   Player: TXPlayer;
 begin
-  Player := DMScript.GetPlayerByHandle(plhandle);
+  Player := ResolvePlayerByHandleFast(plhandle);
   if Player <> nil then
     if enemyarmy then
     begin
@@ -3237,7 +3986,7 @@ var
   Army: TXArmy;
   Group: TXGroup;
 begin
-  Player := DMScript.GetPlayerByHandle(plhandle);
+  Player := ResolvePlayerByHandleFast(plhandle);
   Result := -1;
   if Player <> nil then
   begin
@@ -3267,7 +4016,7 @@ var
   Player: TXPlayer;
   Army: TXArmy;
 begin
-  Player := DMScript.GetPlayerByHandle(plhandle);
+  Player := ResolvePlayerByHandleFast(plhandle);
   if Player <> nil then
   begin
     if enemyarmy then
@@ -3287,8 +4036,8 @@ var
   Other: TXPlayer;
   Direction: TAffineVector;
 begin
-  Player := DMScript.GetPlayerByHandle(plhandle);
-  Other := DMScript.GetPlayerByHandle(toplhandle);
+  Player := ResolvePlayerByHandleFast(plhandle);
+  Other := ResolvePlayerByHandleFast(toplhandle);
   if (Player <> nil) and (Other <> nil) then
     begin
       Player.Armies.GetArmyDistanceAndDirection(armyindex, Other, toarmyindex, dist, Direction);
@@ -3311,7 +4060,7 @@ var
   Army: TXArmy;
   EnemyArmy: TXArmy;
 begin
-  Player := DMScript.GetPlayerByHandle(plhandle);
+  Player := ResolvePlayerByHandleFast(plhandle);
   if Player <> nil then
   begin
     Army := Player.Armies.GetArmy(armyindex);
@@ -3337,7 +4086,7 @@ function DScriptGetPlayerArmyRelativeQuarterToEnemyArmyByHandle(plhandle: Intege
 var
   Player: TXPlayer;
 begin
-  Player := DMScript.GetPlayerByHandle(plhandle);
+  Player := ResolvePlayerByHandleFast(plhandle);
   if Player <> nil then
   begin
     Result := Ord(Player.Armies.GetArmyRelativeQuarterToEnemyArmy(armyindex, enemyarmyindex, fov));
@@ -3358,7 +4107,7 @@ var
   Army, OtherArmy: TXArmy;
   Direction: TAffineVector;
 begin
-  Player := DMScript.GetPlayerByHandle(plhandle);
+  Player := ResolvePlayerByHandleFast(plhandle);
   dirx := 0;
   diry := 1;
   angle := 0;
@@ -3387,7 +4136,7 @@ function DScriptGetPlayerArmyDirectPathToEnemyArmy(plhandle: Integer; armyindex:
 var
   Player: TXPlayer;
 begin
-  Player := DMScript.GetPlayerByHandle(plhandle);
+  Player := ResolvePlayerByHandleFast(plhandle);
   if Player <> nil then
     Result := Player.Armies.GetDirectPathToEnemyArmy(armyindex, enemyarmyindex)
   else
@@ -3400,7 +4149,7 @@ function DScriptGetPlayerArmyFrontCenterDistToEnemyArmyByHandle(plhandle: Intege
 var
   Player: TXPlayer;
 begin
-  Player := DMScript.GetPlayerByHandle(plhandle);
+  Player := ResolvePlayerByHandleFast(plhandle);
   if Player <> nil then
     Result := Player.Armies.GetArmyFrontCenterToEnemyArmyPositionDistance(armyindex, enemyarmyindex)
   else
@@ -3415,7 +4164,7 @@ var
   Army, OtherArmy: TXArmy;
   Front, TargetPosition, Direction: TAffineVector;
 begin
-  Player := DMScript.GetPlayerByHandle(plhandle);
+  Player := ResolvePlayerByHandleFast(plhandle);
   dirx := 0;
   diry := 1;
   angle := 0;
@@ -3445,7 +4194,7 @@ var
   Player: TXPlayer;
   Point: TAffineVector;
 begin
-  Player := DMScript.GetPlayerByHandle(plhandle);
+  Player := ResolvePlayerByHandleFast(plhandle);
   if Player <> nil then
   begin
     Player.Armies.GetArmyDistanceAndDirectionToEnemyArmy(armyindex, enemyarmyindex, dist, Point);
@@ -3468,7 +4217,7 @@ var
   Army: TXArmy;
   Point: TAffineVector;
 begin
-  Player := DMScript.GetPlayerByHandle(plhandle);
+  Player := ResolvePlayerByHandleFast(plhandle);
   if Player <> nil then
     begin
       if not enemyarmy then
@@ -3493,7 +4242,7 @@ var
   Army: TXArmy;
   Point: TAffineVector;
 begin
-  Player := DMScript.GetPlayerByHandle(plhandle);
+  Player := ResolvePlayerByHandleFast(plhandle);
   if Player <> nil then
     begin
       if not enemyarmy then
@@ -3517,8 +4266,8 @@ var
   Other: TXPlayer;
   Direction: TAffineVector;
 begin
-  Player := DMScript.GetPlayerByHandle(plhandle);
-  Other := DMScript.GetPlayerByHandle(toplhandle);
+  Player := ResolvePlayerByHandleFast(plhandle);
+  Other := ResolvePlayerByHandleFast(toplhandle);
   if (Player <> nil) and (Other <> nil) then
     begin
       Player.Armies.GetArmyStretchPosDistAndDir(armyindex, Other, toarmyindex, dist, Direction);
@@ -3540,7 +4289,7 @@ var
   Player: TXPlayer;
   Point: TAffineVector;
 begin
-  Player := DMScript.GetPlayerByHandle(plhandle);
+  Player := ResolvePlayerByHandleFast(plhandle);
   if Player <> nil then
   begin
     Player.Armies.GetArmyStretchPosDistAndDirToEnemyArmy(armyindex, enemyarmyindex, dist, Point);
@@ -3559,7 +4308,7 @@ end;
 { @routine $697D50 DScriptGetPlayersLogicPointMaxDistance }
 function DScriptGetPlayersLogicPointMaxDistance: Single; stdcall;
 begin
-  Result := TXFormationLogicPoint(DMScript.GetPlayers.Point).MaxGroupDistance;
+  Result := TXFormationLogicPoint(GetPlayersFast.Point).MaxGroupDistance;
 end;
 { @end $697D50 }
 
@@ -3570,7 +4319,7 @@ var
   Player: TXPlayer;
   Army, Enemy: TXArmy;
 begin
-  Player := DMScript.GetPlayerByHandle(plhandle);
+  Player := ResolvePlayerByHandleFast(plhandle);
   if Player <> nil then
   begin
     Army := Player.Armies.GetArmy(armyindex);
@@ -3595,7 +4344,7 @@ var
   Army: TXArmy;
   Start, Finish: TAffineVector;
 begin
-  Player := DMScript.GetPlayerByHandle(plhandle);
+  Player := ResolvePlayerByHandleFast(plhandle);
   if Player <> nil then
   begin
     Army := Player.Armies.GetArmy(armyindex);
@@ -3621,7 +4370,7 @@ var
   Army: TXArmy;
   Start, Finish: TAffineVector;
 begin
-  Player := DMScript.GetPlayerByHandle(plhandle);
+  Player := ResolvePlayerByHandleFast(plhandle);
   if Player <> nil then
   begin
     Army := Player.Armies.GetArmy(armyindex);
@@ -3649,7 +4398,7 @@ var
   Player: TXPlayer;
   Army, Enemy: TXArmy;
 begin
-  Player := DMScript.GetPlayerByHandle(plhandle);
+  Player := ResolvePlayerByHandleFast(plhandle);
   if Player <> nil then
   begin
     Army := Player.Armies.GetArmy(armyindex);
@@ -3676,7 +4425,7 @@ var
   Player: TXPlayer;
   Army: TXArmy;
 begin
-  Player := DMScript.GetPlayerByHandle(plhandle);
+  Player := ResolvePlayerByHandleFast(plhandle);
   if Player <> nil then
   begin
     Army := Player.Armies.GetArmy(armyindex);
@@ -3703,7 +4452,7 @@ var
   Center, Direction, GroupPosition, Offset, Cross: TAffineVector;
 begin
   Result := 0;
-  Player := DMScript.GetPlayerByHandle(plhandle);
+  Player := ResolvePlayerByHandleFast(plhandle);
   if Player <> nil then
   begin
     Army := Player.Armies.GetArmy(armyindex);
@@ -3734,21 +4483,21 @@ end;
 { @routine $698134 DScriptSetPlayersLogicPointMaxDistance }
 procedure DScriptSetPlayersLogicPointMaxDistance(amaxdistance: Single); stdcall;
 begin
-  TXFormationLogicPoint(DMScript.GetPlayers.Point).MaxGroupDistance := amaxdistance;
+  TXFormationLogicPoint(GetPlayersFast.Point).MaxGroupDistance := amaxdistance;
 end;
 { @end $698134 }
 
 { @routine $698150 DScriptGetPlayersLogicPointMaxAngle }
 function DScriptGetPlayersLogicPointMaxAngle: Single; stdcall;
 begin
-  Result := TXFormationLogicPoint(DMScript.GetPlayers.Point).MaxDirectionSpread;
+  Result := TXFormationLogicPoint(GetPlayersFast.Point).MaxDirectionSpread;
 end;
 { @end $698150 }
 
 { @routine $69816C DScriptSetPlayersLogicPointMaxAngle }
 procedure DScriptSetPlayersLogicPointMaxAngle(amaxangle: Single); stdcall;
 begin
-  TXFormationLogicPoint(DMScript.GetPlayers.Point).MaxDirectionSpread := amaxangle;
+  TXFormationLogicPoint(GetPlayersFast.Point).MaxDirectionSpread := amaxangle;
 end;
 { @end $69816C }
 
@@ -3757,7 +4506,7 @@ procedure DScriptDeletePlayerByHandle(plhandle: Integer); stdcall;
 var
   Player: TXPlayer;
 begin
-  Player := DMScript.GetPlayerByHandle(plhandle);
+  Player := ResolvePlayerByHandleFast(plhandle);
   if Player <> nil then
   begin
     {$IFDEF CPUX86_64}{$IFDEF FPC}
@@ -3775,8 +4524,8 @@ var
   Player: TXPlayer;
   Other: TXPlayer;
 begin
-  Player := DMScript.GetPlayerByHandle(plhandle);
-  Other := DMScript.GetPlayerByHandle(enemyplhandle);
+  Player := ResolvePlayerByHandleFast(plhandle);
+  Other := ResolvePlayerByHandleFast(enemyplhandle);
   if (Player <> nil) and (Other <> nil) then
     Player.IncludeEnemyPlayer(Other);
 end;
@@ -3788,8 +4537,8 @@ var
   Player: TXPlayer;
   Other: TXPlayer;
 begin
-  Player := DMScript.GetPlayerByHandle(plhandle);
-  Other := DMScript.GetPlayerByHandle(friendplhandle);
+  Player := ResolvePlayerByHandleFast(plhandle);
+  Other := ResolvePlayerByHandleFast(friendplhandle);
   if (Player <> nil) and (Other <> nil) then
     Player.IncludeFriendPlayer(Other);
 end;
@@ -3801,8 +4550,8 @@ var
   Player: TXPlayer;
   Other: TXPlayer;
 begin
-  Player := DMScript.GetPlayerByHandle(plhandle);
-  Other := DMScript.GetPlayerByHandle(enemyplhandle);
+  Player := ResolvePlayerByHandleFast(plhandle);
+  Other := ResolvePlayerByHandleFast(enemyplhandle);
   if (Player <> nil) and (Other <> nil) then
     Player.ExcludeEnemyPlayer(Other);
 end;
@@ -3814,8 +4563,8 @@ var
   Player: TXPlayer;
   Other: TXPlayer;
 begin
-  Player := DMScript.GetPlayerByHandle(plhandle);
-  Other := DMScript.GetPlayerByHandle(friendplhandle);
+  Player := ResolvePlayerByHandleFast(plhandle);
+  Other := ResolvePlayerByHandleFast(friendplhandle);
   if (Player <> nil) and (Other <> nil) then
     Player.ExcludeFriendPlayer(Other);
 end;
@@ -3826,7 +4575,7 @@ procedure DScriptClearEnemyPlayersByHandle(plhandle: Integer); stdcall;
 var
   Player: TXPlayer;
 begin
-  Player := DMScript.GetPlayerByHandle(plhandle);
+  Player := ResolvePlayerByHandleFast(plhandle);
   if Player <> nil then
     Player.ClearEnemyPlayers;
 end;
@@ -3837,7 +4586,7 @@ procedure DScriptClearFriendPlayersByHandle(plhandle: Integer); stdcall;
 var
   Player: TXPlayer;
 begin
-  Player := DMScript.GetPlayerByHandle(plhandle);
+  Player := ResolvePlayerByHandleFast(plhandle);
   if Player <> nil then
     Player.ClearFriendPlayers;
 end;
@@ -3848,7 +4597,7 @@ function DScriptGetPlayerRaceNameByHandle(plhandle: Integer): AnsiString; stdcal
 var
   Player: TXPlayer;
 begin
-  Player := DMScript.GetPlayerByHandle(plhandle);
+  Player := ResolvePlayerByHandleFast(plhandle);
   if Player <> nil then
     Result := Player.FRace.FName
   else
@@ -3861,7 +4610,7 @@ function DScriptGetPlayerRaceTagByHandle(plhandle: Integer): Integer; stdcall;
 var
   Player: TXPlayer;
 begin
-  Player := DMScript.GetPlayerByHandle(plhandle);
+  Player := ResolvePlayerByHandleFast(plhandle);
   if Player <> nil then
     Result := Player.FRace.FTag
   else
@@ -3874,7 +4623,7 @@ function DScriptGetPlayerRaceIndexByHandle(plhnd: Integer): Integer; stdcall;
 var
   Player: TXPlayer;
 begin
-  Player := DMScript.GetPlayerByHandle(plhnd);
+  Player := ResolvePlayerByHandleFast(plhnd);
   if Player <> nil then
     Result := Player.FRace.Index
   else
@@ -3888,7 +4637,7 @@ var
   Race: TXRace;
   Player: TXPlayer;
 begin
-  Player := DMScript.GetPlayerByHandle(plhnd);
+  Player := ResolvePlayerByHandleFast(plhnd);
   if Player <> nil then
   begin
     Race := DMScript.FProject.Races.GetRaceByName(racename);
@@ -3905,7 +4654,7 @@ var
   Race: TXRace;
   Player: TXPlayer;
 begin
-  Player := DMScript.GetPlayerByHandle(plhnd);
+  Player := ResolvePlayerByHandleFast(plhnd);
   if Player <> nil then
   begin
     Race := DMScript.FProject.Races.GetRaceByTag(racetag);
@@ -3922,7 +4671,7 @@ var
   Race: TXRace;
   Player: TXPlayer;
 begin
-  Player := DMScript.GetPlayerByHandle(plhnd);
+  Player := ResolvePlayerByHandleFast(plhnd);
   if Player <> nil then
   begin
     if (raceindex >= 0) and (raceindex < DMScript.FProject.Races.Count) then
@@ -3940,7 +4689,7 @@ function DScriptGetPlayersGlobalStateMachineEnabled(plhandle: Integer): Boolean;
 var
   Player: TXPlayer;
 begin
-  Player := DMScript.GetPlayerByHandle(plhandle);
+  Player := ResolvePlayerByHandleFast(plhandle);
   if Player <> nil then
     Result := Player.FsGlobalStateMachineEnabled
   else
@@ -3953,7 +4702,7 @@ procedure DScriptSetPlayersGlobalStateMachineEnabled(plhandle: Integer; enabled:
 var
   Player: TXPlayer;
 begin
-  Player := DMScript.GetPlayerByHandle(plhandle);
+  Player := ResolvePlayerByHandleFast(plhandle);
   if Player <> nil then
     Player.FsGlobalStateMachineEnabled := enabled;
 end;
@@ -3964,7 +4713,7 @@ procedure DScriptSetPlayerStretchBrushRestrictMode(plhandle: Integer; value: Boo
 var
   Player: TXPlayer;
 begin
-  Player := DMScript.GetPlayerByHandle(plhandle);
+  Player := ResolvePlayerByHandleFast(plhandle);
   if Player <> nil then
     Player.StretchGroups.FStretchBrushRestrictMode := value;
 end;
@@ -3975,7 +4724,7 @@ function DScriptGetPlayerStretchBrushRestrictMode(plhandle: Integer): Boolean; s
 var
   Player: TXPlayer;
 begin
-  Player := DMScript.GetPlayerByHandle(plhandle);
+  Player := ResolvePlayerByHandleFast(plhandle);
   if Player <> nil then
     Result := Player.StretchGroups.FStretchBrushRestrictMode
   else
@@ -3989,7 +4738,7 @@ var
   Player: TXPlayer;
   Limit: TAffineVector;
 begin
-  Player := DMScript.GetPlayerByHandle(plhandle);
+  Player := ResolvePlayerByHandleFast(plhandle);
   if Player <> nil then
   begin
     SetVector(Limit, ltpointx, 0, ltpointy);
@@ -4004,7 +4753,7 @@ var
   Player: TXPlayer;
   Limit: TAffineVector;
 begin
-  Player := DMScript.GetPlayerByHandle(plhandle);
+  Player := ResolvePlayerByHandleFast(plhandle);
   if Player <> nil then
   begin
     SetVector(Limit, rbpointx, 0, rbpointy);
@@ -4018,7 +4767,7 @@ procedure DScriptGetPlayerStretchBrushRestrictLTPoint(plhandle: Integer; var ltp
 var
   Player: TXPlayer;
 begin
-  Player := DMScript.GetPlayerByHandle(plhandle);
+  Player := ResolvePlayerByHandleFast(plhandle);
   if Player <> nil then
   begin
     ltpointx := Player.StretchGroups.RestrictMin[0];
@@ -4037,7 +4786,7 @@ procedure DScriptGetPlayerStretchBrushRestrictRBPoint(plhandle: Integer; var rbp
 var
   Player: TXPlayer;
 begin
-  Player := DMScript.GetPlayerByHandle(plhandle);
+  Player := ResolvePlayerByHandleFast(plhandle);
   if Player <> nil then
   begin
     rbpointx := Player.StretchGroups.RestrictMax[0];
@@ -4056,7 +4805,7 @@ function DScriptGetPlayerArmyDistanceToPointByHandle(plhandle: Integer; armyinde
 var
   Player: TXPlayer;
 begin
-  Player := DMScript.GetPlayerByHandle(plhandle);
+  Player := ResolvePlayerByHandleFast(plhandle);
   if Player <> nil then
     Result := Player.Armies.GetArmyDistanceToPoint(armyindex, px, pz)
   else
@@ -4069,7 +4818,7 @@ function DScriptGetPlayerEnemyArmyDistanceToPointByHandle(plhandle: Integer; arm
 var
   Player: TXPlayer;
 begin
-  Player := DMScript.GetPlayerByHandle(plhandle);
+  Player := ResolvePlayerByHandleFast(plhandle);
   if Player <> nil then
     Result := Player.OpponentArmies.GetArmyDistanceToPoint(armyindex, px, pz)
   else
@@ -4082,12 +4831,37 @@ procedure DScriptPlayerMoveToPlayerByHandle(plhandle, toplhandle: Integer); stdc
 var
   I: Integer;
   Player, ToPlayer: TXPlayer;
+  {$IFDEF OC3_WIN64_PLAYER_OPT}
+  Players: TXPlayers;
+  Items: TPersistentObjectList;
+  ListPtr: PPointerObjectList;
+  Other: TXPlayer;
+  {$ENDIF}
 begin
-  Player := DMScript.GetPlayerByHandle(plhandle);
-  ToPlayer := DMScript.GetPlayerByHandle(toplhandle);
+  Player := ResolvePlayerByHandleFast(plhandle);
+  ToPlayer := ResolvePlayerByHandleFast(toplhandle);
   if (Player <> nil) and (ToPlayer <> nil) and (Player <> ToPlayer) then
   begin
     Player.MoveToPlayer(ToPlayer);
+    {$IFDEF OC3_WIN64_PLAYER_OPT}
+    Players := GetPlayersFast;
+    if Players <> nil then
+    begin
+      Items := Players.FItems;
+      ListPtr := Items.List;
+      for I := 0 to Items.Count - 1 do
+      begin
+        Other := TXPlayer(ListPtr^[I]);
+        if ListContainsObjectFast(Other.FEnemies, ToPlayer) or
+           ListContainsObjectFast(Other.FEnemies, Player) then
+        begin
+          Other.OpponentArmies.CalcGroupsInEnemyArmies;
+          Other.OpponentArmies.CalcRectanglesInArmies(False);
+          Other.OpponentArmies.SaveCurrentRectangles;
+        end;
+      end;
+    end;
+    {$ELSE}
     for I := 0 to DMScript.GetPlayers.Count - 1 do
       if DMScript.GetPlayers.GetPlayer(I).IsEnemyPlayer(ToPlayer) or
          DMScript.GetPlayers.GetPlayer(I).IsEnemyPlayer(Player) then
@@ -4096,6 +4870,7 @@ begin
         DMScript.GetPlayers.GetPlayer(I).OpponentArmies.CalcRectanglesInArmies(False);
         DMScript.GetPlayers.GetPlayer(I).OpponentArmies.SaveCurrentRectangles;
       end;
+    {$ENDIF}
   end;
 end;
 { @end $698668 }
@@ -4106,7 +4881,7 @@ var
   Player: TXPlayer;
   Army: TXArmy;
 begin
-  Player := DMScript.GetPlayerByHandle(plhandle);
+  Player := ResolvePlayerByHandleFast(plhandle);
   if not enemyarmy then
     Army := Player.Armies.GetArmy(armyindex)
   else
@@ -4124,7 +4899,7 @@ var
   Player: TXPlayer;
   Army: TXArmy;
 begin
-  Player := DMScript.GetPlayerByHandle(plhandle);
+  Player := ResolvePlayerByHandleFast(plhandle);
   if not enemyarmy then
     Army := Player.Armies.GetArmy(armyindex)
   else
@@ -4139,18 +4914,18 @@ end;
 { @routine $69880C DScriptSetPlayersSLogicFrmPoint }
 procedure DScriptSetPlayersSLogicFrmPoint(mindistance, maxdistance, maxangle: Single); stdcall;
 begin
-  TXFormationLogicPoint(DMScript.GetPlayers.Point).MinGroupDistance := mindistance;
-  TXFormationLogicPoint(DMScript.GetPlayers.Point).MaxGroupDistance := maxdistance;
-  TXFormationLogicPoint(DMScript.GetPlayers.Point).MaxDirectionSpread := maxangle;
+  TXFormationLogicPoint(GetPlayersFast.Point).MinGroupDistance := mindistance;
+  TXFormationLogicPoint(GetPlayersFast.Point).MaxGroupDistance := maxdistance;
+  TXFormationLogicPoint(GetPlayersFast.Point).MaxDirectionSpread := maxangle;
 end;
 { @end $69880C }
 
 { @routine $69884C DScriptGetPlayersSLogicFrmPoint }
 procedure DScriptGetPlayersSLogicFrmPoint(var mindistance: Single; var maxdistance: Single; var maxangle: Single); stdcall;
 begin
-  mindistance := TXFormationLogicPoint(DMScript.GetPlayers.Point).MinGroupDistance;
-  maxdistance := TXFormationLogicPoint(DMScript.GetPlayers.Point).MaxGroupDistance;
-  maxangle := TXFormationLogicPoint(DMScript.GetPlayers.Point).MaxDirectionSpread;
+  mindistance := TXFormationLogicPoint(GetPlayersFast.Point).MinGroupDistance;
+  maxdistance := TXFormationLogicPoint(GetPlayersFast.Point).MaxGroupDistance;
+  maxangle := TXFormationLogicPoint(GetPlayersFast.Point).MaxDirectionSpread;
 end;
 { @end $69884C }
 
@@ -4159,7 +4934,7 @@ procedure DScriptSetPlayerStretchBrushUseOffset(plhandle: Integer; useoffset: Bo
 var
   Player: TXPlayer;
 begin
-  Player := DMScript.GetPlayerByHandle(plhandle);
+  Player := ResolvePlayerByHandleFast(plhandle);
   if Player <> nil then
   begin
     Player.StretchGroups.UseCenter := useoffset;
@@ -4175,7 +4950,7 @@ procedure DScriptGetPlayerStretchBrushUseOffset(plhandle: Integer; var useoffset
 var
   Player: TXPlayer;
 begin
-  Player := DMScript.GetPlayerByHandle(plhandle);
+  Player := ResolvePlayerByHandleFast(plhandle);
   if Player <> nil then
   begin
     useoffset := Player.StretchGroups.UseCenter;
@@ -4189,21 +4964,21 @@ end;
 { @routine $698908 DScriptGetSLogicFrmMaxWidth }
 function DScriptGetSLogicFrmMaxWidth: Single; stdcall;
 begin
-  Result := DMScript.GetPlayers.ClassicDefence.FMaxWidth;
+  Result := GetPlayersFast.ClassicDefence.FMaxWidth;
 end;
 { @end $698908 }
 
 { @routine $698924 DScriptSetAllFormationLogicsMaxWidth }
 procedure DScriptSetAllFormationLogicsMaxWidth(cmaxwidth: Single); stdcall;
 begin
-  DMScript.GetPlayers.ClassicDefence.FMaxWidth := cmaxwidth;
-  DMScript.GetPlayers.ClassicAttack.FMaxWidth := cmaxwidth;
-  DMScript.GetPlayers.DeepDefence.FMaxWidth := cmaxwidth;
-  DMScript.GetPlayers.DeepAttack.FMaxWidth := cmaxwidth;
-  DMScript.GetPlayers.RightFlankDefence.FMaxWidth := cmaxwidth;
-  DMScript.GetPlayers.RightFlankAttack.FMaxWidth := cmaxwidth;
-  DMScript.GetPlayers.LeftFlankDefence.FMaxWidth := cmaxwidth;
-  DMScript.GetPlayers.LeftFlankAttack.FMaxWidth := cmaxwidth;
+  GetPlayersFast.ClassicDefence.FMaxWidth := cmaxwidth;
+  GetPlayersFast.ClassicAttack.FMaxWidth := cmaxwidth;
+  GetPlayersFast.DeepDefence.FMaxWidth := cmaxwidth;
+  GetPlayersFast.DeepAttack.FMaxWidth := cmaxwidth;
+  GetPlayersFast.RightFlankDefence.FMaxWidth := cmaxwidth;
+  GetPlayersFast.RightFlankAttack.FMaxWidth := cmaxwidth;
+  GetPlayersFast.LeftFlankDefence.FMaxWidth := cmaxwidth;
+  GetPlayersFast.LeftFlankAttack.FMaxWidth := cmaxwidth;
 end;
 { @end $698924 }
 
@@ -4216,7 +4991,7 @@ var
   Width, Height: Integer;
   Map: TXMap;
 begin
-  with DMScript.GetPlayers.ClassicAttack.Collision do
+  with GetPlayersFast.ClassicAttack.Collision do
   begin
     if World = nil then
     begin
@@ -4264,7 +5039,7 @@ var
   Found: Boolean;
   Map: TXMap;
 begin
-  Player := DMScript.GetPlayerByHandle(plhandle);
+  Player := ResolvePlayerByHandleFast(plhandle);
   Found := False;
   if Player <> nil then
   begin
@@ -4322,7 +5097,7 @@ var
   Map: TXMap;
   GameObject: TOSWBaseSceneObject;
 begin
-  Player := DMScript.GetPlayerByHandle(plhandle);
+  Player := ResolvePlayerByHandleFast(plhandle);
   Result := 0;
   if Player <> nil then
   begin
@@ -4383,7 +5158,7 @@ begin
                 end;
                 if Distance > BestDistance then
                 begin
-                  Result := PlayerObjToScriptHandle(GameObject);
+                  Result := GameObjToScriptHandleCached(GameObject);
                   BestDistance := Distance;
                 end;
               end;
@@ -4395,8 +5170,8 @@ end;
 { @routine $69929C DScriptGetPlayerStretchLogicLinesGO }
 function DScriptGetPlayerStretchLogicLinesGO(plhandle: Integer): Integer; stdcall;
 begin
-  if DMScript.GetPlayerByHandle(plhandle) <> nil then
-    Result := PlayerObjToScriptHandle(DMScript.GetPlayers.FStretchLines.FWallObject)
+  if ResolvePlayerByHandleFast(plhandle) <> nil then
+    Result := GameObjToScriptHandleCached(GetPlayersFast.FStretchLines.FWallObject)
   else
     Result := 0;
 end;
@@ -4407,10 +5182,10 @@ procedure DScriptSetPlayerStretchLogicLinesGO(plhandle: Integer; gohandle: Integ
 var
   GameObject: TObject;
 begin
-  if DMScript.GetPlayerByHandle(plhandle) <> nil then
+  if ResolvePlayerByHandleFast(plhandle) <> nil then
   begin
     GameObject := DMScript.GetGameObjectByHandle(gohandle);
-    DMScript.GetPlayers.FStretchLines.FWallObject := GameObject;
+    GetPlayersFast.FStretchLines.FWallObject := GameObject;
   end;
 end;
 { @end $6992C8 }
@@ -4418,8 +5193,8 @@ end;
 { @routine $699304 DScriptGetPlayersStretchLogicLinesWallMode }
 function DScriptGetPlayersStretchLogicLinesWallMode: Boolean; stdcall;
 begin
-  if DMScript.GetPlayers <> nil then
-    Result := DMScript.GetPlayers.FStretchLines.FWallMode
+  if GetPlayersFast <> nil then
+    Result := GetPlayersFast.FStretchLines.FWallMode
   else
     Result := False;
 end;
@@ -4428,15 +5203,15 @@ end;
 { @routine $699328 DScriptSetPlayersStretchLogicLinesWallMode }
 procedure DScriptSetPlayersStretchLogicLinesWallMode(awallmode: Boolean); stdcall;
 begin
-  if DMScript.GetPlayers <> nil then
-    DMScript.GetPlayers.FStretchLines.FWallMode := awallmode;
+  if GetPlayersFast <> nil then
+    GetPlayersFast.FStretchLines.FWallMode := awallmode;
 end;
 { @end $699328 }
 
 { @routine $699350 DScriptGetPlayersStretchTransferDist }
 function DScriptGetPlayersStretchTransferDist: Single; stdcall;
 begin
-  if DMScript.GetPlayers <> nil then Result := DMScript.GetPlayers.FStretchLines.GetStretchTransferDist;
+  if GetPlayersFast <> nil then Result := GetPlayersFast.FStretchLines.GetStretchTransferDist;
 end;
 { @end $699350 }
 
@@ -4445,9 +5220,9 @@ procedure DScriptSetPlayersStretchTransferDist(adist: Single); stdcall;
 var
   Players: TXPlayers;
 begin
-  Players := DMScript.GetPlayers;
+  Players := GetPlayersFast;
   if Players <> nil then
-    DMScript.GetPlayers.FStretchLines.SetStretchTransferDist(adist);
+    GetPlayersFast.FStretchLines.SetStretchTransferDist(adist);
 end;
 { @end $69937C }
 
@@ -4458,7 +5233,7 @@ var
   StartPoint, EndPoint: TAffineVector;
 begin
   Result := -1;
-  Player := DMScript.GetPlayerByHandle(plhandle);
+  Player := ResolvePlayerByHandleFast(plhandle);
   if Player <> nil then
     if IsInRange(armyindex, 0, Player.Armies.Count - 1) then
     begin
@@ -4478,9 +5253,9 @@ var
   Waypoints: TAffineVectorList;
   UnusedPosition: TAffineVector;
 begin
-  if DMScript.GetPlayers <> nil then
+  if GetPlayersFast <> nil then
   begin
-    Path := DMScript.GetPlayers.Point.Collision.Path;
+    Path := GetPlayersFast.Point.Collision.Path;
     Cell := DMScript.FProject.FMap.FWorld.PositionToWorld(AffineVectorMake(startx, 0, starty));
     Path.GetNearestCell(Cell.Y, Cell.X, 10, FoundRow, FoundColumn);
     Path.FStartPoint.X := FoundColumn;
@@ -4501,7 +5276,7 @@ end;
 { @routine $699538 DScriptSLogicGetTrackPointsCount }
 function DScriptSLogicGetTrackPointsCount: Integer; stdcall;
 begin
-  if DMScript.GetPlayers <> nil then
+  if GetPlayersFast <> nil then
   begin
     Result := DMScript.FProject.FMap.FWorld.FFormationWaypoints.Count;
     Exit;
@@ -4517,8 +5292,8 @@ var
   UnusedCell: TCellPoint;
   Pos: TAffineVector;
 begin
-  if DMScript.GetPlayers <> nil then
-    with DMScript.GetPlayers.Point.Collision.Path do
+  if GetPlayersFast <> nil then
+    with GetPlayersFast.Point.Collision.Path do
       if IsInRange(ind, 0, DMScript.FProject.FMap.FWorld.FFormationWaypoints.Count - 1) then
       begin
         Pos := DMScript.FProject.FMap.FWorld.FFormationWaypoints.Get(ind);
@@ -4531,8 +5306,8 @@ end;
 { @routine $6995E8 DScriptSLogicFrmRotateGetReactionRadius }
 function DScriptSLogicFrmRotateGetReactionRadius: Single; stdcall;
 begin
-  if DMScript.GetPlayers <> nil then
-    Result := DMScript.GetPlayers.FRotate.FReactionRadius
+  if GetPlayersFast <> nil then
+    Result := GetPlayersFast.FRotate.FReactionRadius
   else
     Result := 0;
 end;
@@ -4541,16 +5316,16 @@ end;
 { @routine $699618 DScriptSLogicFrmRotateSetReactionRadius }
 procedure DScriptSLogicFrmRotateSetReactionRadius(aradius: Single); stdcall;
 begin
-  if DMScript.GetPlayers <> nil then
-    DMScript.GetPlayers.FRotate.FReactionRadius := aradius;
+  if GetPlayersFast <> nil then
+    GetPlayersFast.FRotate.FReactionRadius := aradius;
 end;
 { @end $699618 }
 
 { @routine $699640 DScriptSLogicFrmRotateGetStretchRadius }
 function DScriptSLogicFrmRotateGetStretchRadius: Single; stdcall;
 begin
-  if DMScript.GetPlayers <> nil then
-    Result := DMScript.GetPlayers.FRotate.FStretchRadius
+  if GetPlayersFast <> nil then
+    Result := GetPlayersFast.FRotate.FStretchRadius
   else
     Result := 0;
 end;
@@ -4559,16 +5334,16 @@ end;
 { @routine $699670 DScriptSLogicFrmRotateSetStretchRadius }
 procedure DScriptSLogicFrmRotateSetStretchRadius(aradius: Single); stdcall;
 begin
-  if DMScript.GetPlayers <> nil then
-    DMScript.GetPlayers.FRotate.FStretchRadius := aradius;
+  if GetPlayersFast <> nil then
+    GetPlayersFast.FRotate.FStretchRadius := aradius;
 end;
 { @end $699670 }
 
 { @routine $699698 DScriptSLogicFrmRotateGetUseStretchRadius }
 function DScriptSLogicFrmRotateGetUseStretchRadius: Boolean; stdcall;
 begin
-  if DMScript.GetPlayers <> nil then
-    Result := DMScript.GetPlayers.FRotate.FUseStretchRadius
+  if GetPlayersFast <> nil then
+    Result := GetPlayersFast.FRotate.FUseStretchRadius
   else
     Result := False;
 end;
@@ -4577,16 +5352,16 @@ end;
 { @routine $6996BC DScriptSLogicFrmRotateSetUseStretchRadius }
 procedure DScriptSLogicFrmRotateSetUseStretchRadius(avalue: Boolean); stdcall;
 begin
-  if DMScript.GetPlayers <> nil then
-    DMScript.GetPlayers.FRotate.FUseStretchRadius := avalue;
+  if GetPlayersFast <> nil then
+    GetPlayersFast.FRotate.FUseStretchRadius := avalue;
 end;
 { @end $6996BC }
 
 { @routine $6996E4 DScriptSLogicFrmRotateGetStretchResult }
 function DScriptSLogicFrmRotateGetStretchResult: Integer; stdcall;
 begin
-  if DMScript.GetPlayers <> nil then
-    Result := DMScript.GetPlayers.FRotate.FStretchResult
+  if GetPlayersFast <> nil then
+    Result := GetPlayersFast.FRotate.FStretchResult
   else
     Result := 0;
 end;
@@ -4595,11 +5370,11 @@ end;
 { @routine $699708 DScriptSLogicFrmRotateGetPosition }
 procedure DScriptSLogicFrmRotateGetPosition(var posx: Single; var posy: Single; var posz: Single); stdcall;
 begin
-  if DMScript.GetPlayers <> nil then
+  if GetPlayersFast <> nil then
   begin
-    posx := DMScript.GetPlayers.FRotate.Position[0];
-    posy := DMScript.GetPlayers.FRotate.Position[1];
-    posz := DMScript.GetPlayers.FRotate.Position[2];
+    posx := GetPlayersFast.FRotate.Position[0];
+    posy := GetPlayersFast.FRotate.Position[1];
+    posz := GetPlayersFast.FRotate.Position[2];
   end
   else
   begin
@@ -4613,8 +5388,8 @@ end;
 { @routine $699770 DScriptSLogicFrmRotateGetAlignPosition }
 function DScriptSLogicFrmRotateGetAlignPosition: Boolean; stdcall;
 begin
-  if DMScript.GetPlayers <> nil then
-    Result := DMScript.GetPlayers.FRotate.FAlignPosition
+  if GetPlayersFast <> nil then
+    Result := GetPlayersFast.FRotate.FAlignPosition
   else
     Result := False;
 end;
@@ -4623,16 +5398,16 @@ end;
 { @routine $699794 DScriptSLogicFrmRotateSetAlignPosition }
 procedure DScriptSLogicFrmRotateSetAlignPosition(avalue: Boolean); stdcall;
 begin
-  if DMScript.GetPlayers <> nil then
-    DMScript.GetPlayers.FRotate.FAlignPosition := avalue;
+  if GetPlayersFast <> nil then
+    GetPlayersFast.FRotate.FAlignPosition := avalue;
 end;
 { @end $699794 }
 
 { @routine $6997BC DScriptSLogicFrmRotateGetAlignDefDirection }
 function DScriptSLogicFrmRotateGetAlignDefDirection: Boolean; stdcall;
 begin
-  if DMScript.GetPlayers <> nil then
-    Result := DMScript.GetPlayers.FRotate.FAlignDefDirection
+  if GetPlayersFast <> nil then
+    Result := GetPlayersFast.FRotate.FAlignDefDirection
   else
     Result := False;
 end;
@@ -4641,16 +5416,16 @@ end;
 { @routine $6997E0 DScriptSLogicFrmRotateSetAlignDefDirection }
 procedure DScriptSLogicFrmRotateSetAlignDefDirection(avalue: Boolean); stdcall;
 begin
-  if DMScript.GetPlayers <> nil then
-    DMScript.GetPlayers.FRotate.FAlignDefDirection := avalue;
+  if GetPlayersFast <> nil then
+    GetPlayersFast.FRotate.FAlignDefDirection := avalue;
 end;
 { @end $6997E0 }
 
 { @routine $699808 DScriptSLogicFrmRotateGetBlockRadius }
 function DScriptSLogicFrmRotateGetBlockRadius: Single; stdcall;
 begin
-  if DMScript.GetPlayers <> nil then
-    Result := DMScript.GetPlayers.FRotate.FBlockRadius
+  if GetPlayersFast <> nil then
+    Result := GetPlayersFast.FRotate.FBlockRadius
   else
     Result := 0;
 end;
@@ -4659,16 +5434,16 @@ end;
 { @routine $699838 DScriptSLogicFrmRotateSetBlockRadius }
 procedure DScriptSLogicFrmRotateSetBlockRadius(aradius: Single); stdcall;
 begin
-  if DMScript.GetPlayers <> nil then
-    DMScript.GetPlayers.FRotate.FBlockRadius := aradius;
+  if GetPlayersFast <> nil then
+    GetPlayersFast.FRotate.FBlockRadius := aradius;
 end;
 { @end $699838 }
 
 { @routine $699860 DScriptSLogicFrmRotateGetSamplingDirRadius }
 function DScriptSLogicFrmRotateGetSamplingDirRadius: Single; stdcall;
 begin
-  if DMScript.GetPlayers <> nil then
-    Result := DMScript.GetPlayers.FRotate.FSamplingDirRadius
+  if GetPlayersFast <> nil then
+    Result := GetPlayersFast.FRotate.FSamplingDirRadius
   else
     Result := 0;
 end;
@@ -4677,16 +5452,16 @@ end;
 { @routine $699890 DScriptSLogicFrmRotateSetSamplingDirRadius }
 procedure DScriptSLogicFrmRotateSetSamplingDirRadius(aradius: Single); stdcall;
 begin
-  if DMScript.GetPlayers <> nil then
-    DMScript.GetPlayers.FRotate.FSamplingDirRadius := aradius;
+  if GetPlayersFast <> nil then
+    GetPlayersFast.FRotate.FSamplingDirRadius := aradius;
 end;
 { @end $699890 }
 
 { @routine $6998B8 DScriptSLogicFrmRotateGetDeltaAngle }
 function DScriptSLogicFrmRotateGetDeltaAngle: Single; stdcall;
 begin
-  if DMScript.GetPlayers <> nil then
-    Result := DMScript.GetPlayers.FRotate.FDeltaAngle
+  if GetPlayersFast <> nil then
+    Result := GetPlayersFast.FRotate.FDeltaAngle
   else
     Result := 0;
 end;
@@ -4695,19 +5470,19 @@ end;
 { @routine $6998E8 DScriptSLogicFrmRotateSetDeltaAngle }
 procedure DScriptSLogicFrmRotateSetDeltaAngle(angle: Single); stdcall;
 begin
-  if DMScript.GetPlayers <> nil then
-    DMScript.GetPlayers.FRotate.FDeltaAngle := angle;
+  if GetPlayersFast <> nil then
+    GetPlayersFast.FRotate.FDeltaAngle := angle;
 end;
 { @end $6998E8 }
 
 { @routine $699910 DScriptSLogicFrmRotateGetDirection }
 procedure DScriptSLogicFrmRotateGetDirection(var dirx: Single; var diry: Single; var dirz: Single); stdcall;
 begin
-  if DMScript.GetPlayers <> nil then
+  if GetPlayersFast <> nil then
   begin
-    dirx := DMScript.GetPlayers.FRotate.Direction[0];
-    diry := DMScript.GetPlayers.FRotate.Direction[1];
-    dirz := DMScript.GetPlayers.FRotate.Direction[2];
+    dirx := GetPlayersFast.FRotate.Direction[0];
+    diry := GetPlayersFast.FRotate.Direction[1];
+    dirz := GetPlayersFast.FRotate.Direction[2];
   end
   else
   begin
@@ -4721,8 +5496,8 @@ end;
 { @routine $699978 DScriptSLogicFrmRotateGetFindFreePosition }
 function DScriptSLogicFrmRotateGetFindFreePosition: Boolean; stdcall;
 begin
-  if DMScript.GetPlayers <> nil then
-    Result := DMScript.GetPlayers.FRotate.FFindFreePosition
+  if GetPlayersFast <> nil then
+    Result := GetPlayersFast.FRotate.FFindFreePosition
   else
     Result := False;
 end;
@@ -4731,16 +5506,16 @@ end;
 { @routine $69999C DScriptSLogicFrmRotateSetFindFreePosition }
 procedure DScriptSLogicFrmRotateSetFindFreePosition(avalue: Boolean); stdcall;
 begin
-  if DMScript.GetPlayers <> nil then
-    DMScript.GetPlayers.FRotate.FFindFreePosition := avalue;
+  if GetPlayersFast <> nil then
+    GetPlayersFast.FRotate.FFindFreePosition := avalue;
 end;
 { @end $69999C }
 
 { @routine $6999C4 DScriptSLogicFrmRotateGetShift }
 function DScriptSLogicFrmRotateGetShift: Single; stdcall;
 begin
-  if DMScript.GetPlayers <> nil then
-    Result := DMScript.GetPlayers.FRotate.FShift
+  if GetPlayersFast <> nil then
+    Result := GetPlayersFast.FRotate.FShift
   else
     Result := 0;
 end;
@@ -4749,16 +5524,16 @@ end;
 { @routine $6999F4 DScriptSLogicFrmRotateSetShift }
 procedure DScriptSLogicFrmRotateSetShift(avalue: Single); stdcall;
 begin
-  if DMScript.GetPlayers <> nil then
-    DMScript.GetPlayers.FRotate.FShift := avalue;
+  if GetPlayersFast <> nil then
+    GetPlayersFast.FRotate.FShift := avalue;
 end;
 { @end $6999F4 }
 
 { @routine $699A1C DScriptSLogicFrmRotateGetRowShift }
 function DScriptSLogicFrmRotateGetRowShift: Single; stdcall;
 begin
-  if DMScript.GetPlayers <> nil then
-    Result := DMScript.GetPlayers.FRotate.FRowShift
+  if GetPlayersFast <> nil then
+    Result := GetPlayersFast.FRotate.FRowShift
   else
     Result := 0;
 end;
@@ -4767,16 +5542,16 @@ end;
 { @routine $699A4C DScriptSLogicFrmRotateSetRowShift }
 procedure DScriptSLogicFrmRotateSetRowShift(avalue: Single); stdcall;
 begin
-  if DMScript.GetPlayers <> nil then
-    DMScript.GetPlayers.FRotate.FRowShift := avalue;
+  if GetPlayersFast <> nil then
+    GetPlayersFast.FRotate.FRowShift := avalue;
 end;
 { @end $699A4C }
 
 { @routine $699A74 DScriptSLogicFrmRotateGetMaxWidth }
 function DScriptSLogicFrmRotateGetMaxWidth: Single; stdcall;
 begin
-  if DMScript.GetPlayers <> nil then
-    Result := DMScript.GetPlayers.FRotate.FMaxWidth
+  if GetPlayersFast <> nil then
+    Result := GetPlayersFast.FRotate.FMaxWidth
   else
     Result := 0;
 end;
@@ -4785,16 +5560,16 @@ end;
 { @routine $699AA4 DScriptSLogicFrmRotateSetMaxWidth }
 procedure DScriptSLogicFrmRotateSetMaxWidth(avalue: Single); stdcall;
 begin
-  if DMScript.GetPlayers <> nil then
-    DMScript.GetPlayers.FRotate.FMaxWidth := avalue;
+  if GetPlayersFast <> nil then
+    GetPlayersFast.FRotate.FMaxWidth := avalue;
 end;
 { @end $699AA4 }
 
 { @routine $699ACC DScriptSLogicFrmRotateGetMaxGroupsDist }
 function DScriptSLogicFrmRotateGetMaxGroupsDist: Single; stdcall;
 begin
-  if DMScript.GetPlayers <> nil then
-    Result := DMScript.GetPlayers.FRotate.FMaxGroupsDist
+  if GetPlayersFast <> nil then
+    Result := GetPlayersFast.FRotate.FMaxGroupsDist
   else
     Result := 0;
 end;
@@ -4803,16 +5578,16 @@ end;
 { @routine $699B00 DScriptSLogicFrmRotateSetMaxGroupsDist }
 procedure DScriptSLogicFrmRotateSetMaxGroupsDist(avalue: Single); stdcall;
 begin
-  if DMScript.GetPlayers <> nil then
-    DMScript.GetPlayers.FRotate.FMaxGroupsDist := avalue;
+  if GetPlayersFast <> nil then
+    GetPlayersFast.FRotate.FMaxGroupsDist := avalue;
 end;
 { @end $699B00 }
 
 { @routine $699B2C DScriptSLogicFrmRotateGetMaxGroupsAngle }
 function DScriptSLogicFrmRotateGetMaxGroupsAngle: Single; stdcall;
 begin
-  if DMScript.GetPlayers <> nil then
-    Result := DMScript.GetPlayers.FRotate.FMaxGroupsAngle
+  if GetPlayersFast <> nil then
+    Result := GetPlayersFast.FRotate.FMaxGroupsAngle
   else
     Result := 0;
 end;
@@ -4821,16 +5596,16 @@ end;
 { @routine $699B60 DScriptSLogicFrmRotateSetMaxGroupsAngle }
 procedure DScriptSLogicFrmRotateSetMaxGroupsAngle(avalue: Single); stdcall;
 begin
-  if DMScript.GetPlayers <> nil then
-    DMScript.GetPlayers.FRotate.FMaxGroupsAngle := avalue;
+  if GetPlayersFast <> nil then
+    GetPlayersFast.FRotate.FMaxGroupsAngle := avalue;
 end;
 { @end $699B60 }
 
 { @routine $699B8C DScriptSLogicFrmRotateGetUseReflect }
 function DScriptSLogicFrmRotateGetUseReflect: Boolean; stdcall;
 begin
-  if DMScript.GetPlayers <> nil then
-    Result := DMScript.GetPlayers.FRotate.FUseReflect
+  if GetPlayersFast <> nil then
+    Result := GetPlayersFast.FRotate.FUseReflect
   else
     Result := False;
 end;
@@ -4839,16 +5614,16 @@ end;
 { @routine $699BB4 DScriptSLogicFrmRotateSetUseReflect }
 procedure DScriptSLogicFrmRotateSetUseReflect(avalue: Boolean); stdcall;
 begin
-  if DMScript.GetPlayers <> nil then
-    DMScript.GetPlayers.FRotate.FUseReflect := avalue;
+  if GetPlayersFast <> nil then
+    GetPlayersFast.FRotate.FUseReflect := avalue;
 end;
 { @end $699BB4 }
 
 { @routine $699BE0 DScriptSLogicFrmRotateGetStaticDir }
 function DScriptSLogicFrmRotateGetStaticDir: Boolean; stdcall;
 begin
-  if DMScript.GetPlayers <> nil then
-    Result := DMScript.GetPlayers.FRotate.FStaticDir
+  if GetPlayersFast <> nil then
+    Result := GetPlayersFast.FRotate.FStaticDir
   else
     Result := False;
 end;
@@ -4857,16 +5632,16 @@ end;
 { @routine $699C08 DScriptSLogicFrmRotateSetStaticDir }
 procedure DScriptSLogicFrmRotateSetStaticDir(avalue: Boolean); stdcall;
 begin
-  if DMScript.GetPlayers <> nil then
-    DMScript.GetPlayers.FRotate.FStaticDir := avalue;
+  if GetPlayersFast <> nil then
+    GetPlayersFast.FRotate.FStaticDir := avalue;
 end;
 { @end $699C08 }
 
 { @routine $699C34 DScriptSLogicFrmRotateGetUsePointFormation }
 function DScriptSLogicFrmRotateGetUsePointFormation: Boolean; stdcall;
 begin
-  if DMScript.GetPlayers <> nil then
-    Result := DMScript.GetPlayers.FRotate.FUsePointFormation
+  if GetPlayersFast <> nil then
+    Result := GetPlayersFast.FRotate.FUsePointFormation
   else
     Result := False;
 end;
@@ -4875,16 +5650,16 @@ end;
 { @routine $699C58 DScriptSLogicFrmRotateSetUsePointFormation }
 procedure DScriptSLogicFrmRotateSetUsePointFormation(avalue: Boolean); stdcall;
 begin
-  if DMScript.GetPlayers <> nil then
-    DMScript.GetPlayers.FRotate.FUsePointFormation := avalue;
+  if GetPlayersFast <> nil then
+    GetPlayersFast.FRotate.FUsePointFormation := avalue;
 end;
 { @end $699C58 }
 
 { @routine $699C80 DScriptSLogicFrmRotateGetUseLinesFormation }
 function DScriptSLogicFrmRotateGetUseLinesFormation: Boolean; stdcall;
 begin
-  if DMScript.GetPlayers <> nil then
-    Result := DMScript.GetPlayers.FRotate.FUseLinesFormation
+  if GetPlayersFast <> nil then
+    Result := GetPlayersFast.FRotate.FUseLinesFormation
   else
     Result := False;
 end;
@@ -4893,8 +5668,8 @@ end;
 { @routine $699CA4 DScriptSLogicFrmRotateSetUseLinesFormation }
 procedure DScriptSLogicFrmRotateSetUseLinesFormation(avalue: Boolean); stdcall;
 begin
-  if DMScript.GetPlayers <> nil then
-    DMScript.GetPlayers.FRotate.FUseLinesFormation := avalue;
+  if GetPlayersFast <> nil then
+    GetPlayersFast.FRotate.FUseLinesFormation := avalue;
 end;
 { @end $699CA4 }
 
@@ -4903,7 +5678,7 @@ procedure DScriptClearPlayerGameObjectsByHandle(plhandle: Integer); stdcall;
 var
   Player: TXPlayer;
 begin
-  Player := DMScript.GetPlayerByHandle(plhandle);
+  Player := ResolvePlayerByHandleFast(plhandle);
   if Player <> nil then
   begin
     {$IFDEF CPUX86_64}{$IFDEF FPC}
@@ -4919,12 +5694,17 @@ function DScriptGetPlayerCountOfGroupsByName(plname: AnsiString): Integer; stdca
 var
   Player: TXPlayer;
 begin
+  {$IFDEF OC3_WIN64_PLAYER_OPT}
+  Player := FindPlayerByNameFast(GetPlayersFast, plname);
+  if Player <> nil then Result := Player.FGroups.Count else Result := 0;
+  {$ELSE}
   if DMScript.GetPlayers <> nil then
   begin
     Player := DMScript.GetPlayers.GetPlayerByName(plname);
     if Player <> nil then Result := Player.FGroups.Count else Result := 0;
   end
   else Result := 0;
+  {$ENDIF}
 end;
 { @end $699CEC }
 
@@ -4933,9 +5713,9 @@ function DScriptGetPlayerCountOfGroupsByHandle(plhandle: Integer): Integer; stdc
 var
   Player: TXPlayer;
 begin
-  if DMScript.GetPlayers <> nil then
+  if GetPlayersFast <> nil then
   begin
-    Player := DMScript.GetPlayerByHandle(plhandle);
+    Player := ResolvePlayerByHandleFast(plhandle);
     if Player <> nil then
       Result := Player.FGroups.Count
     else
@@ -4952,7 +5732,7 @@ var
   Player: TXPlayer;
   Army: TXArmy;
 begin
-  Player := DMScript.GetPlayerByHandle(plhandle);
+  Player := ResolvePlayerByHandleFast(plhandle);
   if Player <> nil then
   begin
     if not enemyarmy then
@@ -4970,7 +5750,7 @@ var
   Player: TXPlayer;
   Army: TXArmy;
 begin
-  Player := DMScript.GetPlayerByHandle(plhandle);
+  Player := ResolvePlayerByHandleFast(plhandle);
   if Player <> nil then
   begin
     if not enemyarmy then
@@ -4993,7 +5773,7 @@ var
   Player: TXPlayer;
   Army: TXArmy;
 begin
-  Player := DMScript.GetPlayerByHandle(plhandle);
+  Player := ResolvePlayerByHandleFast(plhandle);
   if Player <> nil then
     begin
       if not enemyarmy then
@@ -5016,7 +5796,7 @@ var
   Player: TXPlayer;
   Army: TXArmy;
 begin
-  Player := DMScript.GetPlayerByHandle(plhandle);
+  Player := ResolvePlayerByHandleFast(plhandle);
   if Player <> nil then
   begin
     if not enemyarmy then
@@ -5059,7 +5839,7 @@ function DScriptGetPlayerProgressOnLanByHandle(plhnd: Integer): Boolean; stdcall
 var
   Player: TXPlayer;
 begin
-  Player := DMScript.GetPlayerByHandle(plhnd);
+  Player := ResolvePlayerByHandleFast(plhnd);
   if Player <> nil then
     Result := Player.FProgressOnLan
   else
@@ -5072,7 +5852,7 @@ procedure DScriptSetPlayerProgressOnLanByHandle(plhnd: Integer; val: Boolean); s
 var
   Player: TXPlayer;
 begin
-  Player := DMScript.GetPlayerByHandle(plhnd);
+  Player := ResolvePlayerByHandleFast(plhnd);
   if Player <> nil then
     Player.FProgressOnLan := val;
 end;
@@ -5083,7 +5863,7 @@ function DScriptGetPlayerProgressOnEditByHandle(plhnd: Integer): Boolean; stdcal
 var
   Player: TXPlayer;
 begin
-  Player := DMScript.GetPlayerByHandle(plhnd);
+  Player := ResolvePlayerByHandleFast(plhnd);
   if Player <> nil then
     Result := Player.FProgressOnEdit
   else
@@ -5096,7 +5876,7 @@ procedure DScriptSetPlayerProgressOnEditByHandle(plhnd: Integer; val: Boolean); 
 var
   Player: TXPlayer;
 begin
-  Player := DMScript.GetPlayerByHandle(plhnd);
+  Player := ResolvePlayerByHandleFast(plhnd);
   if Player <> nil then
     Player.FProgressOnEdit := val;
 end;
@@ -5107,7 +5887,7 @@ function DScriptGetPlayerProgressOnceByHandle(plhnd: Integer): Boolean; stdcall;
 var
   Player: TXPlayer;
 begin
-  Player := DMScript.GetPlayerByHandle(plhnd);
+  Player := ResolvePlayerByHandleFast(plhnd);
   if Player <> nil then
     Result := Player.FProgressOnce
   else
@@ -5120,7 +5900,7 @@ procedure DScriptSetPlayerProgressOnceByHandle(plhnd: Integer; val: Boolean); st
 var
   Player: TXPlayer;
 begin
-  Player := DMScript.GetPlayerByHandle(plhnd);
+  Player := ResolvePlayerByHandleFast(plhnd);
   if Player <> nil then
     Player.FProgressOnce := val;
 end;
@@ -5131,7 +5911,7 @@ function DScriptGetPlayerGlobalBeforeSaveStateName(plhnd: Integer): AnsiString; 
 var
   Player: TXPlayer;
 begin
-  Player := DMScript.GetPlayerByHandle(plhnd);
+  Player := ResolvePlayerByHandleFast(plhnd);
   if Player <> nil then
     Result := Player.FGlobalBeforeSaveStateName
   else
@@ -5144,7 +5924,7 @@ procedure DScriptSetPlayerGlobalBeforeSaveStateName(plhnd: Integer; state: AnsiS
 var
   Player: TXPlayer;
 begin
-  Player := DMScript.GetPlayerByHandle(plhnd);
+  Player := ResolvePlayerByHandleFast(plhnd);
   if Player <> nil then
     Player.FGlobalBeforeSaveStateName := state;
 end;
@@ -5155,7 +5935,7 @@ function DScriptGetPlayerGlobalAfterLoadStateName(plhnd: Integer): AnsiString; s
 var
   Player: TXPlayer;
 begin
-  Player := DMScript.GetPlayerByHandle(plhnd);
+  Player := ResolvePlayerByHandleFast(plhnd);
   if Player <> nil then
     Result := Player.FGlobalAfterLoadStateName
   else
@@ -5168,7 +5948,7 @@ procedure DScriptSetPlayerGlobalAfterLoadStateName(plhnd: Integer; state: AnsiSt
 var
   Player: TXPlayer;
 begin
-  Player := DMScript.GetPlayerByHandle(plhnd);
+  Player := ResolvePlayerByHandleFast(plhnd);
   if Player <> nil then
     Player.FGlobalAfterLoadStateName := state;
 end;
@@ -5179,7 +5959,7 @@ function DScriptGetPlayerGroupsBeforeSaveStateName(plhnd: Integer): AnsiString; 
 var
   Player: TXPlayer;
 begin
-  Player := DMScript.GetPlayerByHandle(plhnd);
+  Player := ResolvePlayerByHandleFast(plhnd);
   if Player <> nil then
     Result := Player.FGroupsBeforeSaveStateName
   else
@@ -5192,7 +5972,7 @@ procedure DScriptSetPlayerGroupsBeforeSaveStateName(plhnd: Integer; state: AnsiS
 var
   Player: TXPlayer;
 begin
-  Player := DMScript.GetPlayerByHandle(plhnd);
+  Player := ResolvePlayerByHandleFast(plhnd);
   if Player <> nil then
     Player.FGroupsBeforeSaveStateName := state;
 end;
@@ -5203,7 +5983,7 @@ function DScriptGetPlayerGroupsAfterLoadStateName(plhnd: Integer): AnsiString; s
 var
   Player: TXPlayer;
 begin
-  Player := DMScript.GetPlayerByHandle(plhnd);
+  Player := ResolvePlayerByHandleFast(plhnd);
   if Player <> nil then
     Result := Player.FGroupsAfterLoadStateName
   else
@@ -5216,7 +5996,7 @@ procedure DScriptSetPlayerGroupsAfterLoadStateName(plhnd: Integer; state: AnsiSt
 var
   Player: TXPlayer;
 begin
-  Player := DMScript.GetPlayerByHandle(plhnd);
+  Player := ResolvePlayerByHandleFast(plhnd);
   if Player <> nil then
     Player.FGroupsAfterLoadStateName := state;
 end;
@@ -5233,9 +6013,25 @@ end;
 procedure DScriptSetPlayerProgressSectionMax(val: Integer); stdcall;
 var
   I: Integer;
+  {$IFDEF OC3_WIN64_PLAYER_OPT}
+  Players: TXPlayers;
+  Items: TPersistentObjectList;
+  ListPtr: PPointerObjectList;
+  {$ENDIF}
 begin
+  {$IFDEF OC3_WIN64_PLAYER_OPT}
+  Players := GetPlayersFast;
+  if Players <> nil then
+  begin
+    Items := Players.FItems;
+    ListPtr := Items.List;
+    for I := 0 to Items.Count - 1 do
+      TXPlayer(ListPtr^[I]).FObjectPartition.FSectionMax := val;
+  end;
+  {$ELSE}
   for I := 0 to DMScript.GetPlayers.Count - 1 do
     DMScript.GetPlayers.GetPlayer(I).FObjectPartition.FSectionMax := val;
+  {$ENDIF}
   gProgressSectionMax := val;
 end;
 { @end $69A2FC }
@@ -5245,7 +6041,7 @@ function DScriptGetPlayerProgressSectionMaxByHandle(plhnd: Integer): Integer; st
 var
   Player: TXPlayer;
 begin
-  Player := DMScript.GetPlayerByHandle(plhnd);
+  Player := ResolvePlayerByHandleFast(plhnd);
   if Assigned(Player) then Result := Player.FObjectPartition.FSectionMax else Result := gProgressSectionMax;
 end;
 { @end $69A348 }
@@ -5255,7 +6051,7 @@ procedure DScriptSetPlayerProgressSectionMaxByHandle(plhnd: Integer; val: Intege
 var
   Player: TXPlayer;
 begin
-  Player := DMScript.GetPlayerByHandle(plhnd);
+  Player := ResolvePlayerByHandleFast(plhnd);
   if Assigned(Player) then Player.FObjectPartition.FSectionMax := val;
 end;
 { @end $69A370 }
@@ -5265,8 +6061,12 @@ function DScriptGetPlayerProgressSectionAutoClear(plhnd: Integer): Boolean; stdc
 var
   Player: TXPlayer;
 begin
-  Player := DMScript.GetPlayerByHandle(plhnd);
+  Player := ResolvePlayerByHandleFast(plhnd);
+  {$IFDEF OC3_WIN64_PLAYER_OPT}
+  Result := Assigned(Player) and Player.FObjectPartition.FAutoClear;
+  {$ELSE}
   Result := Assigned(Player) and Player.GetAutoClearSection;
+  {$ENDIF}
 end;
 { @end $69A394 }
 
@@ -5275,7 +6075,7 @@ procedure DScriptSetPlayerProgressSectionAutoClear(plhnd: Integer; val: Boolean)
 var
   Player: TXPlayer;
 begin
-  Player := DMScript.GetPlayerByHandle(plhnd);
+  Player := ResolvePlayerByHandleFast(plhnd);
   if Player <> nil then
     Player.SetAutoClearSection(val);
 end;
@@ -5286,9 +6086,13 @@ function DScriptGetPlayerProgressSectionAutoClearInterval(plhnd: Integer): Integ
 var
   Player: TXPlayer;
 begin
-  Player := DMScript.GetPlayerByHandle(plhnd);
+  Player := ResolvePlayerByHandleFast(plhnd);
   if Player <> nil then
+    {$IFDEF OC3_WIN64_PLAYER_OPT}
+    Result := Player.FObjectPartition.FAutoClearInterval
+    {$ELSE}
     Result := Player.GetAutoClearInterval
+    {$ENDIF}
   else
     Result := 0;
 end;
@@ -5299,7 +6103,7 @@ procedure DScriptSetPlayerProgressSectionAutoClearInterval(plhnd, val: Integer);
 var
   Player: TXPlayer;
 begin
-  Player := DMScript.GetPlayerByHandle(plhnd);
+  Player := ResolvePlayerByHandleFast(plhnd);
   if Player <> nil then
     Player.SetAutoClearInterval(val);
 end;
@@ -5310,8 +6114,12 @@ function DScriptGetPlayerProgressSectionCount(plhnd: Integer): Integer; stdcall;
 var
   Player: TXPlayer;
 begin
-  Player := DMScript.GetPlayerByHandle(plhnd);
+  Player := ResolvePlayerByHandleFast(plhnd);
+  {$IFDEF OC3_WIN64_PLAYER_OPT}
+  if Assigned(Player) then Result := Player.FObjectPartition.FSections.Count else Result := 0;
+  {$ELSE}
   if Assigned(Player) then Result := Player.FObjectPartition.CountProgressSections else Result := 0;
+  {$ENDIF}
 end;
 { @end $69A428 }
 
@@ -5319,12 +6127,29 @@ end;
 function DScriptGetPlayerProgressSectionIntervalByIndex(plhnd, psindex: Integer): Integer; stdcall;
 var
   Player: TXPlayer;
+  {$IFDEF OC3_WIN64_PLAYER_OPT}
+  Section: TXProgressSection;
+  {$ENDIF}
 begin
+  {$IFDEF OC3_WIN64_PLAYER_OPT}
+  Player := ResolvePlayerByHandleFast(plhnd);
+  if Player <> nil then
+  begin
+    Section := GetProgressSectionFast(Player, psindex);
+    if Section <> nil then
+    begin
+      Result := Section.FInterval;
+      Exit;
+    end;
+  end;
+  Result := 0;
+  {$ELSE}
   Player := DMScript.GetPlayerByHandle(plhnd);
   if Assigned(Player) and Assigned(Player.FObjectPartition.GetProgressSection(psindex)) then
     Result := Player.FObjectPartition.GetProgressSection(psindex).FInterval
   else
     Result := 0;
+  {$ENDIF}
 end;
 { @end $69A44C }
 
@@ -5332,12 +6157,29 @@ end;
 function DScriptGetPlayerProgressSectionCountGOByIndex(plhnd, psindex: Integer): Integer; stdcall;
 var
   Player: TXPlayer;
+  {$IFDEF OC3_WIN64_PLAYER_OPT}
+  Section: TXProgressSection;
+  {$ENDIF}
 begin
+  {$IFDEF OC3_WIN64_PLAYER_OPT}
+  Player := ResolvePlayerByHandleFast(plhnd);
+  if Player <> nil then
+  begin
+    Section := GetProgressSectionFast(Player, psindex);
+    if Section <> nil then
+    begin
+      Result := Section.FObjects.Count;
+      Exit;
+    end;
+  end;
+  Result := 0;
+  {$ELSE}
   Player := DMScript.GetPlayerByHandle(plhnd);
   if Assigned(Player) and Assigned(Player.FObjectPartition.GetProgressSection(psindex)) then
     Result := Player.FObjectPartition.GetProgressSection(psindex).Count
   else
     Result := 0;
+  {$ENDIF}
 end;
 { @end $69A48C }
 
@@ -5345,9 +6187,35 @@ end;
 function DScriptGetPlayerProgressSectionIndexByInterval(plhnd, psinterval: Integer): Integer; stdcall;
 var
   Player: TXPlayer;
+  {$IFDEF OC3_WIN64_PLAYER_OPT}
+  Sections: TPersistentObjectList;
+  ListPtr: PPointerObjectList;
+  Section: TXProgressSection;
+  I, Cnt: Integer;
+  {$ENDIF}
 begin
+  {$IFDEF OC3_WIN64_PLAYER_OPT}
+  Player := ResolvePlayerByHandleFast(plhnd);
+  if Player <> nil then
+  begin
+    Sections := Player.FObjectPartition.FSections;
+    Cnt := Sections.Count;
+    ListPtr := Sections.List;
+    for I := 0 to Cnt - 1 do
+    begin
+      Section := TXProgressSection(ListPtr^[I]);
+      if (Section <> nil) and (Section.FInterval = psinterval) then
+      begin
+        Result := I;
+        Exit;
+      end;
+    end;
+  end;
+  Result := -1;
+  {$ELSE}
   Player := DMScript.GetPlayerByHandle(plhnd);
   if Assigned(Player) then Result := Player.FObjectPartition.GetProgressSectionIndexByInterval(psinterval) else Result := -1;
+  {$ENDIF}
 end;
 { @end $69A4D0 }
 
@@ -5356,7 +6224,7 @@ function DScriptGetOrAddPlayerProgressSectionByInterval(plhnd, psinterval: Integ
 var
   Player: TXPlayer;
 begin
-  Player := DMScript.GetPlayerByHandle(plhnd);
+  Player := ResolvePlayerByHandleFast(plhnd);
   if Assigned(Player) then Result := Player.FObjectPartition.GetOrAddProgressSectionIndexByInterval(psinterval) else Result := -1;
 end;
 { @end $69A4F8 }
@@ -5365,10 +6233,23 @@ end;
 procedure DScriptSetPlayerProgressSectionOnReachedFuncByIndex(plhnd, psindex: Integer; psfunc: AnsiString); stdcall;
 var
   Player: TXPlayer;
+  {$IFDEF OC3_WIN64_PLAYER_OPT}
+  Section: TXProgressSection;
+  {$ENDIF}
 begin
+  {$IFDEF OC3_WIN64_PLAYER_OPT}
+  Player := ResolvePlayerByHandleFast(plhnd);
+  if Player <> nil then
+  begin
+    Section := GetProgressSectionFast(Player, psindex);
+    if Section <> nil then
+      Section.SetOnReachedName(psfunc);
+  end;
+  {$ELSE}
   Player := DMScript.GetPlayerByHandle(plhnd);
   if Assigned(Player) and Assigned(Player.FObjectPartition.GetProgressSection(psindex)) then
     Player.FObjectPartition.GetProgressSection(psindex).SetOnReachedName(psfunc);
+  {$ENDIF}
 end;
 { @end $69A520 }
 
@@ -5376,12 +6257,29 @@ end;
 function DScriptGetPlayerProgressSectionOnReachedFuncByIndex(plhnd, psindex: Integer): AnsiString; stdcall;
 var
   Player: TXPlayer;
+  {$IFDEF OC3_WIN64_PLAYER_OPT}
+  Section: TXProgressSection;
+  {$ENDIF}
 begin
+  {$IFDEF OC3_WIN64_PLAYER_OPT}
+  Player := ResolvePlayerByHandleFast(plhnd);
+  if Player <> nil then
+  begin
+    Section := GetProgressSectionFast(Player, psindex);
+    if Section <> nil then
+    begin
+      Result := Section.GetOnReachedName;
+      Exit;
+    end;
+  end;
+  Result := '';
+  {$ELSE}
   Player := DMScript.GetPlayerByHandle(plhnd);
   if Assigned(Player) and Assigned(Player.FObjectPartition.GetProgressSection(psindex)) then
     Result := Player.FObjectPartition.GetProgressSection(psindex).GetOnReachedName
   else
     Result := '';
+  {$ENDIF}
 end;
 { @end $69A594 }
 
@@ -5389,61 +6287,83 @@ end;
 function DScriptGetPlayerProgressSectionGOHandleByIndex(plhnd, psindex, goindex: Integer): Integer; stdcall;
 var
   Player: TXPlayer;
+  {$IFDEF OC3_WIN64_PLAYER_OPT}
+  Section: TXProgressSection;
+  Objs: TPersistentObjectList;
+  {$ENDIF}
 begin
+  {$IFDEF OC3_WIN64_PLAYER_OPT}
+  Player := ResolvePlayerByHandleFast(plhnd);
+  if Player <> nil then
+  begin
+    Section := GetProgressSectionFast(Player, psindex);
+    if Section <> nil then
+    begin
+      Objs := Section.FObjects;
+      if (goindex >= 0) and (goindex < Objs.Count) then
+      begin
+        Result := GameObjToScriptHandleCached(Objs.List^[goindex]);
+        Exit;
+      end;
+    end;
+  end;
+  Result := 0;
+  {$ELSE}
   Player := DMScript.GetPlayerByHandle(plhnd);
   if Assigned(Player) and Assigned(Player.FObjectPartition.GetProgressSection(psindex)) then
     Result := PlayerObjToScriptHandle(Player.FObjectPartition.GetProgressSection(psindex).GetGameObject(goindex))
   else
     Result := 0;
+  {$ENDIF}
 end;
 { @end $69A5E4 }
 
 { @routine $69A62C DScriptGetProgressPlayersThread }
 function DScriptGetProgressPlayersThread: Boolean; stdcall;
 begin
-  Result := DMScript.GetPlayers.GetProgressPlayersThread;
+  Result := GetPlayersFast.GetProgressPlayersThread;
 end;
 { @end $69A62C }
 
 { @routine $69A63C DScriptSetProgressPlayersThread }
 procedure DScriptSetProgressPlayersThread(const v: Boolean); stdcall;
 begin
-  DMScript.GetPlayers.SetProgressPlayersThread(v);
+  GetPlayersFast.SetProgressPlayersThread(v);
 end;
 { @end $69A63C }
 
 { @routine $69A658 DScriptGetProgressPlayersPriority }
 function DScriptGetProgressPlayersPriority: Integer; stdcall;
 begin
-  Result := Ord(DMScript.GetPlayers.GetProgressPlayersPriority);
+  Result := Ord(GetPlayersFast.GetProgressPlayersPriority);
 end;
 { @end $69A658 }
 
 { @routine $69A66C DScriptSetProgressPlayersPriority }
 procedure DScriptSetProgressPlayersPriority(const v: Integer); stdcall;
 begin
-  DMScript.GetPlayers.SetProgressPlayersPriority(TThreadPriority(v));
+  GetPlayersFast.SetProgressPlayersPriority(TThreadPriority(v));
 end;
 { @end $69A66C }
 
 { @routine $69A688 DScriptGetProgressPlayersPerformance }
 function DScriptGetProgressPlayersPerformance: Single; stdcall;
 begin
-  Result := DMScript.GetPlayers.FLastDeltaTime;
+  Result := GetPlayersFast.FLastDeltaTime;
 end;
 { @end $69A688 }
 
 { @routine $69A6A4 DScriptSetProgressMaxDisabled }
 procedure DScriptSetProgressMaxDisabled(const v: Boolean); stdcall;
 begin
-  DMScript.GetPlayers.FProgressMaxDisabled := v;
+  GetPlayersFast.FProgressMaxDisabled := v;
 end;
 { @end $69A6A4 }
 
 { @routine $69A6C0 DScriptGetProgressMaxDisabled }
 function DScriptGetProgressMaxDisabled: Boolean; stdcall;
 begin
-  Result := DMScript.GetPlayers.FProgressMaxDisabled;
+  Result := GetPlayersFast.FProgressMaxDisabled;
 end;
 { @end $69A6C0 }
 

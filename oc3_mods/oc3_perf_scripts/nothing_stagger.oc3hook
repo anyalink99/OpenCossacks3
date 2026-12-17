@@ -1,8 +1,9 @@
 # OpenCossacks3 Performance Scripts: Idle unit Nothing-state tick staggering
 # Scales tick intervals on genuinely idle units under heavy unit load in
-# singleplayer/editor mode. Automatically disabled in multiplayer and replays
-# (via OC3_IsSimDecoupleBlocked) and auto-reset to scale 1 by the engine on
-# orders or SetTagStates. Compatible with vanilla Cossacks 3 and Workshop mods.
+# singleplayer/editor mode. Live toggle (ModPerfScripts) and MP/replay safety
+# (gSimDecoupleBlocked) are enforced natively inside OC3_SetObjectStateTickScale
+# with zero string allocations in the hot Nothing loop. Auto-reset to scale 1
+# by the engine on orders or SetTagStates. Compatible with vanilla and Workshop mods.
 
 [hook]
 target_state = Nothing
@@ -11,19 +12,19 @@ match_contains = _misc_DoProgressOrders(myHnd, bfindbestpos);
 mode = after_line
 ---code---
          var oc3_scale : Integer = 1;
-         if OC3_GetPortBool('perf_scripts') and (not OC3_IsSimDecoupleBlocked) then
+         var oc3_load : Integer = OC3_GetSimUnitLoad;
+         if (oc3_load >= 1000) and (not OC3_IsSimDecoupleBlocked) then
          begin
-            var oc3_load : Integer = OC3_GetSimUnitLoad;
-            if (oc3_load >= 1000) then
+            if (not arg_obj.bdead) and
+               (not arg_obj.inBattle) and
+               (arg_obj.standtime >= 0.25) and
+               (arg_obj.attackdelay <= 0) and
+               (arg_obj.exitDelay <= 0) and
+               ((arg_obj.orders[0].itype = gc_obj_order_type_none) or
+                (arg_obj.orders[0].itype = gc_obj_order_type_guard)) then
             begin
                var oc3_tag : Integer = GetGameObjectMyStatesTag;
-               if (not arg_obj.bdead) and
-                  (not arg_obj.inBattle) and
-                  (arg_obj.orders[0].itype = gc_obj_order_type_none) and
-                  (arg_obj.attackdelay <= 0) and
-                  (arg_obj.exitDelay <= 0) and
-                  (arg_obj.standtime >= 0.25) and
-                  ((oc3_tag and gc_statetag_essential_none) <> 0) and
+               if ((oc3_tag and gc_statetag_essential_none) <> 0) and
                   ((oc3_tag and gc_statetag_move_idle) <> 0) and
                   ((oc3_tag and gc_statetag_move_walk) = 0) and
                   ((oc3_tag and gc_statetag_move_turn) = 0) and

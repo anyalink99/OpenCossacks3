@@ -95,14 +95,14 @@ type
     FReleaseStorageOnClear: Boolean; // @offset $18
   public
     procedure Error; virtual; // @addr $89DEDC @slot $40
-    function Get(Index: Integer): TObject; // @addr $89DF30
-    procedure Put(Index: Integer; Item: TObject); // @addr $89E030
+    function Get(Index: Integer): TObject; {$IFDEF FPC}inline;{$ENDIF} // @addr $89DF30
+    procedure Put(Index: Integer; Item: TObject); {$IFDEF FPC}inline;{$ENDIF} // @addr $89E030
     procedure SetCapacity(Value: Integer); // @addr $89E0C8
     procedure SetCount(Value: Integer); // @addr $89E0F0
-    function GetFirst: TObject; // @addr $89DED4
-    procedure SetFirst(Item: TObject); // @unbound
-    function GetLast: TObject; // @addr $89DFCC
-    procedure SetLast(Item: TObject); // @unbound
+    function GetFirst: TObject; {$IFDEF FPC}inline;{$ENDIF} // @addr $89DED4
+    procedure SetFirst(Item: TObject); {$IFDEF FPC}inline;{$ENDIF} // @unbound
+    function GetLast: TObject; {$IFDEF FPC}inline;{$ENDIF} // @addr $89DFCC
+    procedure SetLast(Item: TObject); {$IFDEF FPC}inline;{$ENDIF} // @unbound
     procedure AfterObjectCreatedByReader(Sender: TObject); virtual; // @addr $89E554 @slot $44
     procedure DoClean; // @addr $89E17C
     constructor Create; override; // @addr $89DD0C @slot $0C
@@ -111,11 +111,11 @@ type
     procedure WriteToFiler(Writer: TVirtualWriter); override; // @addr $89E228 @slot $20
     procedure ReadFromFiler(Reader: TVirtualReader); override; // @addr $89E544 @slot $24
     procedure ReadFromFilerWithEvent(Reader: TVirtualReader; AfterSenderObjectCreated: TNotifyEvent); // @addr $89E390
-    function Add(const Item: TObject): Integer; // @addr $89DD90
+    function Add(const Item: TObject): Integer; {$IFDEF FPC}inline;{$ENDIF} // @addr $89DD90
     procedure AddNils(Amount: Cardinal); // @addr $89DDBC
-    procedure Delete(Index: Integer); // @addr $89DE54
+    procedure Delete(Index: Integer); {$IFDEF FPC}inline;{$ENDIF} // @addr $89DE54
     procedure DeleteItems(Index: Integer; Amount: Cardinal); // @addr $89DE84
-    procedure Exchange(Index1, Index2: Integer); // @addr $89DEC0
+    procedure Exchange(Index1, Index2: Integer); {$IFDEF FPC}inline;{$ENDIF} // @addr $89DEC0
     procedure Insert(Index: Integer; Item: TObject); // @addr $89DF80
     procedure InsertNils(Index: Integer; Amount: Cardinal); // @unbound
     procedure Move(CurIndex, NewIndex: Integer); // @addr $89DFD8
@@ -130,7 +130,7 @@ type
     property Count: Integer read FCount write SetCount;
     property List: PPointerObjectList read FList;
     property Capacity: Integer read FCapacity write SetCapacity;
-    procedure RequiredCapacity(Value: Integer); // @unbound
+    procedure RequiredCapacity(Value: Integer); {$IFDEF FPC}inline;{$ENDIF} // @unbound
     procedure Pack; // @addr $89E058
     procedure Clear; virtual; // @addr $89DE2C @slot $48
     procedure Clean; virtual; // @addr $89E1A0 @slot $4C
@@ -138,12 +138,16 @@ type
     function IndexOf(Item: TObject): Integer; // @addr $89DF38
     property First: TObject read GetFirst write SetFirst;
     property Last: TObject read GetLast write SetLast;
-    procedure Push(Item: TObject); // @addr $89E558
-    function Pop: TObject; // @addr $89E560
+    procedure Push(Item: TObject); {$IFDEF FPC}inline;{$ENDIF} // @addr $89E558
+    function Pop: TObject; {$IFDEF FPC}inline;{$ENDIF} // @addr $89E560
     procedure PopAndFree; // @unbound
     function AddObjects(const List: TPersistentObjectList): Integer; // @addr $89DDF4
     procedure RemoveObjects(const Other: TPersistentObjectList); // @unbound
     procedure Sort(CompareFunc: TObjectListSortCompare); // @addr $89E600
+    {$IFDEF FPC}
+    procedure Grow;
+    procedure GrowCapacity(MinRequired: Integer);
+    {$ENDIF}
   end;
 
   TBinaryReader = class(TVirtualReader) // @size $08
@@ -624,26 +628,56 @@ begin
 end;
 { @end $89DD4C }
 
+{$IFDEF FPC}
+procedure TPersistentObjectList.Grow;
+var
+  Step, Half: Integer;
+begin
+  Step := FGrowthDelta;
+  if Step <= 0 then
+    Step := 16;
+  Half := FCapacity shr 1;
+  if (FCapacity >= 64) and (Half > Step) then
+    SetCapacity(FCapacity + Half)
+  else
+    SetCapacity(FCapacity + Step);
+end;
+
+procedure TPersistentObjectList.GrowCapacity(MinRequired: Integer);
+var
+  Step, Half, NewCap: Integer;
+begin
+  if MinRequired <= FCapacity then
+    Exit;
+  if FCapacity = 0 then
+  begin
+    SetCapacity(MinRequired);
+    Exit;
+  end;
+  Step := FGrowthDelta;
+  if Step <= 0 then
+    Step := 16;
+  Half := FCapacity shr 1;
+  if (FCapacity >= 64) and (Half > Step) then
+    NewCap := FCapacity + Half
+  else
+    NewCap := FCapacity + Step;
+  if NewCap < MinRequired then
+    NewCap := MinRequired;
+  SetCapacity(NewCap);
+end;
+{$ENDIF}
+
 { @routine $89DD90 TPersistentObjectList_Add }
 function TPersistentObjectList.Add(const Item: TObject): Integer;
-{$IFDEF FPC}
-var
-  Delta: Integer;
-{$ENDIF}
 begin
   Result := FCount;
   if Result = FCapacity then
-  begin
     {$IFDEF FPC}
-    Delta := FCapacity shr 1;
-    if (FCapacity >= 64) and (Delta > FGrowthDelta) then
-      SetCapacity(FCapacity + Delta)
-    else
-      SetCapacity(FCapacity + FGrowthDelta);
+    Grow;
     {$ELSE}
     SetCapacity(FCapacity + FGrowthDelta);
     {$ENDIF}
-  end;
   FList^[Result] := Item;
   Inc(FCount);
 end;
@@ -653,7 +687,11 @@ end;
 procedure TPersistentObjectList.AddNils(Amount: Cardinal);
 begin
   if Integer(Amount) + FCount > FCapacity then
+    {$IFDEF FPC}
+    GrowCapacity(Integer(Amount) + FCount);
+    {$ELSE}
     SetCapacity(Integer(Amount) + FCount);
+    {$ENDIF}
   FillChar(FList^[FCount], Integer(Amount) * SizeOf(Pointer), 0);
   Inc(FCount, Integer(Amount));
 end;
@@ -702,7 +740,8 @@ procedure TPersistentObjectList.Delete(Index: Integer);
 begin
   Dec(FCount);
   if Index < FCount then
-    System.Move(FList^[Index + 1], FList^[Index], (FCount - Index) * SizeOf(Pointer));
+    System.Move(FList^[Index + 1], FList^[Index],
+      {$IFDEF FPC}PtrInt(FCount - Index){$ELSE}(FCount - Index){$ENDIF} * SizeOf(Pointer));
 end;
 { @end $89DE54 }
 
@@ -734,23 +773,13 @@ end;
 
 { @scaffold TPersistentObjectList_Expand }
 function TPersistentObjectList.Expand: TPersistentObjectList;
-{$IFDEF FPC}
-var
-  Delta: Integer;
-{$ENDIF}
 begin
   if FCount = FCapacity then
-  begin
     {$IFDEF FPC}
-    Delta := FCapacity shr 1;
-    if (FCapacity >= 64) and (Delta > FGrowthDelta) then
-      SetCapacity(FCapacity + Delta)
-    else
-      SetCapacity(FCapacity + FGrowthDelta);
+    Grow;
     {$ELSE}
     SetCapacity(FCapacity + FGrowthDelta);
     {$ENDIF}
-  end;
   Result := Self;
 end;
 { @endscaffold TPersistentObjectList_Expand }
@@ -785,17 +814,56 @@ end;
 
 { @routine $89DF38 TPersistentObjectList_IndexOf }
 function TPersistentObjectList.IndexOf(Item: TObject): Integer;
-{$IFDEF CPUX86_64}
+{$IFDEF FPC}
 var
-  I: Integer;
+  P: PPointerObjectList;
+  I, N, Limit: PtrInt;
 begin
-  Result := -1;
-  for I := 0 to FCount - 1 do
-    if FList^[I] = Item then
+  N := FCount;
+  if N <= 0 then
+  begin
+    Result := -1;
+    Exit;
+  end;
+  P := FList;
+  I := 0;
+  Limit := N - 3;
+  while I < Limit do
+  begin
+    if P^[0] = Item then
     begin
-      Result := I;
+      Result := Integer(I);
       Exit;
     end;
+    if P^[1] = Item then
+    begin
+      Result := Integer(I + 1);
+      Exit;
+    end;
+    if P^[2] = Item then
+    begin
+      Result := Integer(I + 2);
+      Exit;
+    end;
+    if P^[3] = Item then
+    begin
+      Result := Integer(I + 3);
+      Exit;
+    end;
+    P := PPointerObjectList(PtrUInt(P) + 4 * SizeOf(Pointer));
+    Inc(I, 4);
+  end;
+  while I < N do
+  begin
+    if P^[0] = Item then
+    begin
+      Result := Integer(I);
+      Exit;
+    end;
+    P := PPointerObjectList(PtrUInt(P) + SizeOf(Pointer));
+    Inc(I);
+  end;
+  Result := -1;
 end;
 {$ELSE}
 var
@@ -832,23 +900,13 @@ end;
 
 { @routine $89DF80 TPersistentObjectList_Insert }
 procedure TPersistentObjectList.Insert(Index: Integer; Item: TObject);
-{$IFDEF FPC}
-var
-  Delta: Integer;
-{$ENDIF}
 begin
   if FCount = FCapacity then
-  begin
     {$IFDEF FPC}
-    Delta := FCapacity shr 1;
-    if (FCapacity >= 64) and (Delta > FGrowthDelta) then
-      SetCapacity(FCapacity + Delta)
-    else
-      SetCapacity(FCapacity + FGrowthDelta);
+    Grow;
     {$ELSE}
     SetCapacity(FCapacity + FGrowthDelta);
     {$ENDIF}
-  end;
   if Index < FCount then
     System.Move(FList^[Index], FList^[Index + 1], (FCount - Index) * SizeOf(Pointer));
   FList^[Index] := Item;
@@ -864,7 +922,8 @@ begin
   if Amount > 0 then
   begin
     NewCount := FCount + Integer(Amount);
-    if NewCount > FCapacity then SetCapacity(NewCount);
+    if NewCount > FCapacity then
+      {$IFDEF FPC}GrowCapacity(NewCount){$ELSE}SetCapacity(NewCount){$ENDIF};
     if Index < FCount then
       System.Move(FList^[Index], FList^[Index + Integer(Amount)], (FCount - Index) * SizeOf(Pointer));
     FillChar(FList^[Index], Integer(Amount) * SizeOf(Pointer), 0);
@@ -922,6 +981,70 @@ end;
 
 { @routine $89E058 TPersistentObjectList_Pack }
 procedure TPersistentObjectList.Pack;
+{$IFDEF FPC}
+var
+  I, WriteIdx, N, Limit: PtrInt;
+  P, Scan: PPointerObjectList;
+  Item: TObject;
+begin
+  N := FCount - 1;
+  if N < 0 then
+    Exit;
+  P := FList;
+  while (N >= 0) and (P^[N] = nil) do
+    Dec(N);
+  if N < 0 then
+  begin
+    FCount := 0;
+    Exit;
+  end;
+  I := 0;
+  Limit := N - 2;
+  Scan := P;
+  while I < Limit do
+  begin
+    if Scan^[0] = nil then
+      Break;
+    if Scan^[1] = nil then
+    begin
+      Inc(I);
+      Break;
+    end;
+    if Scan^[2] = nil then
+    begin
+      Inc(I, 2);
+      Break;
+    end;
+    if Scan^[3] = nil then
+    begin
+      Inc(I, 3);
+      Break;
+    end;
+    Scan := PPointerObjectList(PtrUInt(Scan) + 4 * SizeOf(Pointer));
+    Inc(I, 4);
+  end;
+  while (I <= N) and (P^[I] <> nil) do
+    Inc(I);
+  if I > N then
+  begin
+    FCount := Integer(N + 1);
+    Exit;
+  end;
+  WriteIdx := I;
+  Inc(I);
+  while I <= N do
+  begin
+    Item := P^[I];
+    if Item <> nil then
+    begin
+      P^[WriteIdx] := Item;
+      Inc(WriteIdx);
+    end;
+    Inc(I);
+  end;
+  FCount := Integer(WriteIdx);
+end;
+{$ELSE}
 var
    i, j, n : Integer;
    p : PPointerObjectList;
@@ -945,6 +1068,7 @@ begin
    end;
    SetCount(n+1);
 end;
+{$ENDIF}
 { @end $89E058 }
 
 { @routine $89E0C8 TPersistentObjectList_SetCapacity }
@@ -971,7 +1095,7 @@ end;
 procedure TPersistentObjectList.SetCount(Value: Integer);
 begin
   if Value > FCapacity then
-    SetCapacity(Value);
+    {$IFDEF FPC}GrowCapacity(Value){$ELSE}SetCapacity(Value){$ENDIF};
   if Value > FCount then
     FillChar(FList^[FCount], (Value - FCount) * SizeOf(Pointer), 0);
   FCount := Value;

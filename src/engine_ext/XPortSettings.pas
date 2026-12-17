@@ -93,6 +93,10 @@ type
     RenderSimDecoupling: Boolean;        { default True }
     IdleMovementFastPath: Boolean;       { default True }
     ModPerfScripts: Boolean;             { default True }
+    MtSimPool: Boolean;                  { default True }
+    FastParserAndIO: Boolean;            { default True }
+    FastMinimap: Boolean;                { default True }
+    FastPathAndSpatial: Boolean;         { default True }
   end;
 
   TFrameStageTimings = record
@@ -201,6 +205,10 @@ begin
   Result.RenderSimDecoupling := True;
   Result.IdleMovementFastPath := True;
   Result.ModPerfScripts := True;
+  Result.MtSimPool := True;
+  Result.FastParserAndIO := True;
+  Result.FastMinimap := True;
+  Result.FastPathAndSpatial := True;
 end;
 
 function ClampInt(Value, MinVal, MaxVal: Integer): Integer;
@@ -446,6 +454,14 @@ begin
     Result := S^.IdleMovementFastPath
   else if (K = 'perf_scripts') or (K = 'perfscripts') or (K = 'modperfscripts') then
     Result := S^.ModPerfScripts
+  else if (K = 'mt_sim_pool') or (K = 'mtsimpool') then
+    Result := S^.MtSimPool
+  else if (K = 'fast_parser_io') or (K = 'fastparserio') then
+    Result := S^.FastParserAndIO
+  else if (K = 'fast_minimap') or (K = 'fastminimap') then
+    Result := S^.FastMinimap
+  else if (K = 'fast_path_spatial') or (K = 'fastpathspatial') then
+    Result := S^.FastPathAndSpatial
   else if K = 'jit64' then
     Result := S^.ScriptJIT64
   else if (K = 'fastunitresponse') or (K = 'fastunit') or (K = 'fast_unit_response') then
@@ -646,6 +662,34 @@ begin
         gPortSettings.ModPerfScripts := ReadIniBoolFlexible(Ini, cPortSettingsSection,
           'ModPerfScripts', gPortSettings.ModPerfScripts);
 
+      if Ini.ValueExists(cPortSettingsSection, 'MtSimPool') then
+        gPortSettings.MtSimPool := ReadIniBoolFlexible(Ini, cPortSettingsSection,
+          'MtSimPool', gPortSettings.MtSimPool)
+      else
+        gPortSettings.MtSimPool := ReadIniBoolFlexible(Ini, cPortSettingsBuiltinModsSec,
+          'MtSimPool', gPortSettings.MtSimPool);
+
+      if Ini.ValueExists(cPortSettingsSection, 'FastParserAndIO') then
+        gPortSettings.FastParserAndIO := ReadIniBoolFlexible(Ini, cPortSettingsSection,
+          'FastParserAndIO', gPortSettings.FastParserAndIO)
+      else
+        gPortSettings.FastParserAndIO := ReadIniBoolFlexible(Ini, cPortSettingsBuiltinModsSec,
+          'FastParserAndIO', gPortSettings.FastParserAndIO);
+
+      if Ini.ValueExists(cPortSettingsSection, 'FastMinimap') then
+        gPortSettings.FastMinimap := ReadIniBoolFlexible(Ini, cPortSettingsSection,
+          'FastMinimap', gPortSettings.FastMinimap)
+      else
+        gPortSettings.FastMinimap := ReadIniBoolFlexible(Ini, cPortSettingsBuiltinModsSec,
+          'FastMinimap', gPortSettings.FastMinimap);
+
+      if Ini.ValueExists(cPortSettingsSection, 'FastPathAndSpatial') then
+        gPortSettings.FastPathAndSpatial := ReadIniBoolFlexible(Ini, cPortSettingsSection,
+          'FastPathAndSpatial', gPortSettings.FastPathAndSpatial)
+      else
+        gPortSettings.FastPathAndSpatial := ReadIniBoolFlexible(Ini, cPortSettingsBuiltinModsSec,
+          'FastPathAndSpatial', gPortSettings.FastPathAndSpatial);
+
       NormalizePortSettings(gPortSettings);
       RecordAudioBaseline(gPortSettings);
       RecordFpsOverlayBaseline(gPortSettings);
@@ -797,6 +841,10 @@ begin
       Ini.WriteBool(cPortSettingsSection, 'MtInstancePrep', gPortSettings.MtInstancePrep);
       Ini.WriteBool(cPortSettingsSection, 'RenderSimDecoupling', gPortSettings.RenderSimDecoupling);
       Ini.WriteBool(cPortSettingsSection, 'IdleMovementFastPath', gPortSettings.IdleMovementFastPath);
+      Ini.WriteBool(cPortSettingsSection, 'MtSimPool', gPortSettings.MtSimPool);
+      Ini.WriteBool(cPortSettingsSection, 'FastParserAndIO', gPortSettings.FastParserAndIO);
+      Ini.WriteBool(cPortSettingsSection, 'FastMinimap', gPortSettings.FastMinimap);
+      Ini.WriteBool(cPortSettingsSection, 'FastPathAndSpatial', gPortSettings.FastPathAndSpatial);
 
       { Persist built-in engine mod toggles under [BuiltinMods] }
       Ini.WriteBool(cPortSettingsBuiltinModsSec, 'ModReplayScrubber', gPortSettings.ModReplayScrubber);
@@ -989,7 +1037,9 @@ begin
        (not S.ModFpsHud) or (not S.ModExtendedZoom) or
        (not S.GpuSkinnedInstancing) or (not S.AutoSkinnedLod) or
        (not S.MtInstancePrep) or (not S.RenderSimDecoupling) or
-       (not S.IdleMovementFastPath) or (not S.ModPerfScripts) then
+       (not S.IdleMovementFastPath) or (not S.ModPerfScripts) or
+       (not S.MtSimPool) or (not S.FastParserAndIO) or
+       (not S.FastMinimap) or (not S.FastPathAndSpatial) then
       Exit;
 
     { 2. Verify cycling helpers }
@@ -1109,6 +1159,10 @@ begin
     gPortSettings.RenderSimDecoupling := False;
     gPortSettings.IdleMovementFastPath := False;
     gPortSettings.ModPerfScripts := False;
+    gPortSettings.MtSimPool := False;
+    gPortSettings.FastParserAndIO := False;
+    gPortSettings.FastMinimap := False;
+    gPortSettings.FastPathAndSpatial := False;
 
     if not SavePortSettings(IniFile) then
       Exit;
@@ -1170,7 +1224,9 @@ begin
        gPortSettings.ModExtendedZoom or
        gPortSettings.GpuSkinnedInstancing or gPortSettings.AutoSkinnedLod or
        gPortSettings.MtInstancePrep or gPortSettings.RenderSimDecoupling or
-       gPortSettings.IdleMovementFastPath or gPortSettings.ModPerfScripts then
+       gPortSettings.IdleMovementFastPath or gPortSettings.ModPerfScripts or
+       gPortSettings.MtSimPool or gPortSettings.FastParserAndIO or
+       gPortSettings.FastMinimap or gPortSettings.FastPathAndSpatial then
       Exit;
 
     if PortSettingGetBoolByKey('gpu_skinned_instancing', True) or
@@ -1180,6 +1236,14 @@ begin
        PortSettingGetBoolByKey('render_sim_decoupling', True) or
        PortSettingGetBoolByKey('idle_movement_fastpath', True) or
        PortSettingGetBoolByKey('perf_scripts', True) or
+       PortSettingGetBoolByKey('mt_sim_pool', True) or
+       PortSettingGetBoolByKey('mtsimpool', True) or
+       PortSettingGetBoolByKey('fast_parser_io', True) or
+       PortSettingGetBoolByKey('fastparserio', True) or
+       PortSettingGetBoolByKey('fast_minimap', True) or
+       PortSettingGetBoolByKey('fastminimap', True) or
+       PortSettingGetBoolByKey('fast_path_spatial', True) or
+       PortSettingGetBoolByKey('fastpathspatial', True) or
        (not PortSettingGetBoolByKey('borderless', False)) or
        (not PortSettingGetBoolByKey('fastshadows', False)) or
        (not PortSettingGetBoolByKey('frametime', False)) or

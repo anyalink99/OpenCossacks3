@@ -338,22 +338,45 @@ uses XLanManager, XLan, XSeasonType, OSWKeyboard, OSWUtils, XHardwareUtils, XPat
 
 var
   gLastLoadingProgressPumpMs: {$IFDEF FPC}QWord{$ELSE}DWORD{$ENDIF} = 0;
+  {$IFDEF XPROJECT_FPC_WIN}
+  gProgressStreamEventCounter: LongWord = 0;
+  {$ENDIF}
 
 procedure ResetLoadingProgressPump;
 begin
   gLastLoadingProgressPumpMs := 0;
+  {$IFDEF XPROJECT_FPC_WIN}
+  gProgressStreamEventCounter := 0;
+  {$ENDIF}
+end;
+
+procedure MarkLoadingProgressPumped;
+begin
+  {$IFDEF XPROJECT_FPC_WIN}
+  if gPortSettings.FastParserAndIO then
+    gLastLoadingProgressPumpMs := SysUtils.GetTickCount64;
+  {$ENDIF}
 end;
 
 procedure PumpLoadingProgressUI(Proj: TXProject; PartIndex, Percent: Integer; Force: Boolean = False);
 var
   NowMs: {$IFDEF FPC}QWord{$ELSE}DWORD{$ENDIF};
+  IntervalMs: {$IFDEF FPC}QWord{$ELSE}DWORD{$ENDIF};
 begin
   if (Proj = nil) or (Proj.RenderTree = nil) then Exit;
   if (not Proj.RenderTree.FProgressBar.UpdateProgress(PartIndex, Percent)) and (not Force) then Exit;
   if not Assigned(Proj.RenderTree.Scene.CurrentBuffer) then Exit;
   NowMs := {$IFDEF FPC}SysUtils.GetTickCount64{$ELSE}Windows.GetTickCount{$ENDIF};
+  {$IFDEF XPROJECT_FPC_WIN}
+  if gPortSettings.FastParserAndIO then
+    IntervalMs := 33
+  else
+    IntervalMs := 35;
+  {$ELSE}
+  IntervalMs := 35;
+  {$ENDIF}
   if Force or (gLastLoadingProgressPumpMs = 0) or
-     ({$IFDEF FPC}(NowMs >= gLastLoadingProgressPumpMs) and (NowMs - gLastLoadingProgressPumpMs >= 35){$ELSE}DWORD(NowMs - gLastLoadingProgressPumpMs) >= 35{$ENDIF}) then
+     ({$IFDEF FPC}(NowMs >= gLastLoadingProgressPumpMs) and (NowMs - gLastLoadingProgressPumpMs >= IntervalMs){$ELSE}DWORD(NowMs - gLastLoadingProgressPumpMs) >= IntervalMs{$ENDIF}) then
   begin
     gLastLoadingProgressPumpMs := NowMs;
     Proj.FViewer.Invalidate;
@@ -1347,6 +1370,7 @@ begin
   Height := FMap.FHeight;
   SetMode(pmNone);
   if vApplicationFileIO <> nil then vApplicationFileIO.Reload;
+  FileExistsCacheInvalidateAll;
   LoadFromFileProject(FProjectFileName);
   DMScript.ReloadGlobal(Resources.FDMScriptGlobalFileName);
   NewGameMap(Width, Height, 0, 0);
@@ -1504,7 +1528,10 @@ begin
   FProjectFileName := FileName;
   {$IFDEF FPC}{$IFNDEF LINUX}
   if IsLiveModReloadInProgress then
+  begin
+    FileExistsCacheInvalidateAll;
     LiveModReconcileAfterProjectLoad;
+  end;
   {$ENDIF}{$ENDIF}
   {$IFDEF LINUX}ProcessMessages;{$ENDIF}
   DMScript.LoadGlobal(Resources.FDMScriptGlobalFileName, True);
@@ -1563,6 +1590,7 @@ begin
   OSWCrossPlatform.FreeAndNil(FMapSnapshot);
   if gProject = Self then gProject := nil;
   if IsDMScriptInitialized and (DMScript.FProject = Self) then DMScript.SetProject(nil);
+  FileExistsCacheInvalidateAll;
   {$IFDEF FPC}{$IFNDEF LINUX}
   gLiveOverlayLastVSync := -1;
   gLiveOverlayBaseCamPtr := nil;
@@ -1890,6 +1918,7 @@ begin
     begin
       FViewer.Invalidate;
       ProcessMessages;
+      MarkLoadingProgressPumped;
     end;
 
     if FUseZLib then
@@ -1904,6 +1933,7 @@ begin
     finally
       RenderTree.FProgressBar.FinishProgress;
       Stream.Free;
+      FileExistsCacheInvalidateAll;
       FMap.FWorld.PathDataThreadResume;
       UpdateProgressThreads;
     end;
@@ -2268,6 +2298,7 @@ begin
   KeepResident := {$IFDEF CPUX86_64}ShouldKeepAssetsResidentWin64{$ELSE}False{$ENDIF};
   {$ENDIF}{$ENDIF}
   FRegenerateMapNeeded := False;
+  FileExistsCacheInvalidateAll;
   WaitForPathDataThread;
   DisableProgressThreads;
   PreviousMode := FProjectMode;
@@ -2312,6 +2343,7 @@ begin
   begin
     FViewer.Invalidate;
     ProcessMessages;
+    MarkLoadingProgressPumped;
   end;
   FMapScriptName := '';
   FMapScriptState := '';
@@ -2564,8 +2596,15 @@ begin
   if not Assigned(GetScene.CurrentBuffer) then RenderTree.FMiniMap.RenderToMiniMap
   else
   begin
-    FViewer.Invalidate;
-    ProcessMessages;
+    {$IFDEF XPROJECT_FPC_WIN}
+    if not gPortSettings.FastParserAndIO then
+    begin
+    {$ENDIF}
+      FViewer.Invalidate;
+      ProcessMessages;
+    {$IFDEF XPROJECT_FPC_WIN}
+    end;
+    {$ENDIF}
     Times.DeltaTime := XMath.Epsilon;
     Times.NewTime := Time;
     TXEnvironment(RenderTree.Environment).DoProgress(Times);
@@ -2604,6 +2643,7 @@ var
   FileName: AnsiString;
 begin
   Result := False;
+  FileExistsCacheInvalidateAll;
   FileName := Copy(Name, 1, Length(Name));
   if FileStreamExists(FileName) then
   begin
@@ -2622,6 +2662,7 @@ begin
     begin
       FViewer.Invalidate;
       ProcessMessages;
+      MarkLoadingProgressPumped;
     end;
 
     Stream := CreateFileZipStream(FileName, fmOpenRead or fmShareDenyWrite, True);
@@ -3212,7 +3253,7 @@ begin
     else
     begin
       {$IFDEF FPC}{$IFNDEF LINUX}
-      if not RestoringReplaySnap then
+      if (not RestoringReplaySnap) and (not gPortSettings.FastParserAndIO) then
       begin
       {$ENDIF}{$ENDIF}
         FViewer.Invalidate;
@@ -3255,6 +3296,7 @@ end;
 { @routine $715F14 TXProject_ResetProject }
 procedure TXProject.ResetProject;
 begin
+  FileExistsCacheInvalidateAll;
   RenderTree.FGroupDataViewer.Clear;
   FGameManager.Reset;
   FEditManager.Reset;
@@ -3309,6 +3351,7 @@ var
   {$ENDIF}{$ENDIF}
 begin
   DisableProgressThreads;
+  FileExistsCacheInvalidateAll;
   SavedMode := FProjectMode;
   if FProjectMode = pmRun then FGameManager.GetGuiBaseControl.DoDestroyGUI;
   FProjectMode := pmNone;
@@ -3948,19 +3991,34 @@ end;
 
 { @routine $7174C4 TXProject_DoFileStreamPositionChange }
 procedure TXProject.DoFileStreamPositionChange(Sender: TObject);
+var
+  Pct: Integer;
 begin
-  with TOSWProgressStream(Sender) do
-    if GetPositionPercent > RenderTree.FProgressBar.FPercent then
-      PumpLoadingProgressUI(Self, 0, GetPositionPercent);
+  {$IFDEF XPROJECT_FPC_WIN}
+  if gPortSettings.FastParserAndIO then
+  begin
+    if (gProgressStreamEventCounter and 63) <> 0 then
+    begin
+      Inc(gProgressStreamEventCounter);
+      Exit;
+    end;
+    Inc(gProgressStreamEventCounter);
+  end;
+  {$ENDIF}
+  Pct := TOSWProgressStream(Sender).GetPositionPercent;
+  if Pct > RenderTree.FProgressBar.FPercent then
+    PumpLoadingProgressUI(Self, 0, Pct);
 end;
 { @end $7174C4 }
 
 { @routine $717534 TXProject_DoMapGenProgressBarPositionChange }
 procedure TXProject.DoMapGenProgressBarPositionChange(Sender: TObject);
+var
+  Pct: Integer;
 begin
-  with TXMapGenerator(Sender) do
-    if ProgressPercent > RenderTree.FProgressBar.FPercent then
-      PumpLoadingProgressUI(Self, 0, ProgressPercent);
+  Pct := TXMapGenerator(Sender).ProgressPercent;
+  if Pct > RenderTree.FProgressBar.FPercent then
+    PumpLoadingProgressUI(Self, 0, Pct);
 end;
 { @end $717534 }
 
@@ -4321,10 +4379,15 @@ begin
   if Application <> nil then
   begin
     Application.ProcessMessages;
+    {$IFDEF XPROJECT_FPC_WIN}
+    if not gPortSettings.FastParserAndIO then
+      OSWCrossPlatform.Sleep(0);
+    {$ELSE}
     {$IFDEF FPC}
     OSWCrossPlatform.Sleep(0);
     {$ELSE}
     OSWCrossPlatform.Sleep(1);
+    {$ENDIF}
     {$ENDIF}
   end;
 end;

@@ -79,7 +79,139 @@ procedure SolveMTPathBatchForWorld(WorldObj: TObject; const Requests: TPathReque
 implementation
 
 uses XCollisionMask, XWorld, XGroup, XStretchBrush, XGameObject, XTrackPoint
-  {$IFDEF FPC}, SysUtils, SyncObjs{$ENDIF};
+  {$IFDEF FPC}, SysUtils, SyncObjs{$IFNDEF LINUX}, XPortSettings{$ENDIF}{$ENDIF};
+
+{$IFDEF FPC}
+{$IFNDEF LINUX}
+type
+  TFastCollisionMode = (fcmFallback, fcmAlwaysTrue, fcmInBoundsTrue, fcmAlwaysFalse, fcmSingleCellPrio);
+
+  TFastCollisionCtx = record
+    Mode: TFastCollisionMode;
+    WorldObj: TXWorld;
+    CollisionIntf: TXCollisionInterface;
+    WorldW: Integer;
+    WorldH: Integer;
+    SelfPrio: Integer;
+    PrioCmp: TXCollisionTestPriorityOption;
+  end;
+
+  TXCellRowArray = array[0..$00FFFFFF] of TXCell;
+  PXCellRowArray = ^TXCellRowArray;
+  TXAStarRowArray = array[0..$00FFFFFF] of TXAStarCell;
+  PXAStarRowArray = ^TXAStarRowArray;
+  TPathPointRowArray = array[0..$00FFFFFF] of TPathPoint;
+  PPathPointRowArray = ^TPathPointRowArray;
+
+procedure InitFastCollisionCtx(out Ctx: TFastCollisionCtx; WorldObj: TXWorld; CollisionIntf: TXCollisionInterface);
+begin
+  Ctx.WorldObj := WorldObj;
+  Ctx.CollisionIntf := CollisionIntf;
+  Ctx.WorldW := 0;
+  Ctx.WorldH := 0;
+  Ctx.SelfPrio := 0;
+  Ctx.PrioCmp := ctpoNever;
+  if (WorldObj = nil) or (CollisionIntf = nil) then
+  begin
+    Ctx.Mode := fcmFallback;
+    Exit;
+  end;
+  if not ((coTest in CollisionIntf.FFlags) and (CollisionIntf.FMode <> cttoNone)) then
+  begin
+    Ctx.Mode := fcmAlwaysTrue;
+    Exit;
+  end;
+  if CollisionIntf.FWorld <> WorldObj then
+  begin
+    Ctx.Mode := fcmFallback;
+    Exit;
+  end;
+  Ctx.WorldW := WorldObj.Width;
+  Ctx.WorldH := WorldObj.Height;
+  if (Ctx.WorldW <= 0) or (Ctx.WorldH <= 0) then
+  begin
+    Ctx.Mode := fcmAlwaysFalse;
+    Exit;
+  end;
+  if CollisionIntf.FMode = cttoPriority then
+  begin
+    if CollisionIntf.PriorityComparison = ctpoNever then
+    begin
+      Ctx.Mode := fcmAlwaysFalse;
+      Exit;
+    end;
+    if CollisionIntf.PriorityComparison = ctpoAlways then
+    begin
+      Ctx.Mode := fcmInBoundsTrue;
+      Exit;
+    end;
+    if (CollisionIntf.FMask <> nil) and (CollisionIntf.FMask.FWidth < 2) and (CollisionIntf.FMask.FHeight < 2) then
+    begin
+      Ctx.SelfPrio := CollisionIntf.FPriority;
+      Ctx.PrioCmp := CollisionIntf.PriorityComparison;
+      Ctx.Mode := fcmSingleCellPrio;
+      Exit;
+    end;
+  end;
+  Ctx.Mode := fcmFallback;
+end;
+
+function FastTestCell(const Ctx: TFastCollisionCtx; X, Y: Integer): Boolean; inline;
+var
+  Cell: TXCell;
+  Items: PPointerObjectList;
+  I, Prio, SelfPrio: Integer;
+begin
+  case Ctx.Mode of
+    fcmSingleCellPrio:
+      begin
+        if (Cardinal(X) >= Cardinal(Ctx.WorldW)) or (Cardinal(Y) >= Cardinal(Ctx.WorldH)) then
+        begin
+          Result := False;
+          Exit;
+        end;
+        Cell := Ctx.WorldObj.Cells[Y, X];
+        Prio := Cell.Priority;
+        if Prio = 1 then
+        begin
+          Result := True;
+          Exit;
+        end;
+        SelfPrio := Ctx.SelfPrio;
+        Result := False;
+        case Ctx.PrioCmp of
+          ctpoLess:     if Prio <= SelfPrio then Exit;
+          ctpoLequal:   if Prio < SelfPrio then Exit;
+          ctpoEqual:    if Prio <> SelfPrio then Exit;
+          ctpoGequal:   if Prio > SelfPrio then Exit;
+          ctpoGreater:  if Prio >= SelfPrio then Exit;
+          ctpoNotEqual: if Prio = SelfPrio then Exit;
+        end;
+        Items := Cell.List;
+        for I := Cell.Count - 1 downto 0 do
+          if Items^[I] <> Ctx.CollisionIntf then
+            case Ctx.PrioCmp of
+              ctpoLess:     if TXCollisionInterface(Items^[I]).FPriority <= SelfPrio then Exit;
+              ctpoLequal:   if TXCollisionInterface(Items^[I]).FPriority < SelfPrio then Exit;
+              ctpoEqual:    if TXCollisionInterface(Items^[I]).FPriority <> SelfPrio then Exit;
+              ctpoGequal:   if TXCollisionInterface(Items^[I]).FPriority > SelfPrio then Exit;
+              ctpoGreater:  if TXCollisionInterface(Items^[I]).FPriority >= SelfPrio then Exit;
+              ctpoNotEqual: if TXCollisionInterface(Items^[I]).FPriority = SelfPrio then Exit;
+            end;
+        Result := True;
+      end;
+    fcmAlwaysTrue:
+      Result := True;
+    fcmInBoundsTrue:
+      Result := (Cardinal(X) < Cardinal(Ctx.WorldW)) and (Cardinal(Y) < Cardinal(Ctx.WorldH));
+    fcmAlwaysFalse:
+      Result := False;
+  else
+    Result := Ctx.CollisionIntf.TestMaskWithWorld(X, Y);
+  end;
+end;
+{$ENDIF}
+{$ENDIF}
 
 function TXAStarList.IsFunctionGLess(const First, Second: TXAStarCell; TargetX, TargetY: Integer): Boolean;
 var
@@ -259,6 +391,14 @@ procedure TXAStarList.HeapPush(Item: Pointer; TargetX, TargetY: Integer);
 var
   Pos, Parent, NewCap: Integer;
   ParentItem: TObject;
+{$IFDEF FPC}
+{$IFNDEF LINUX}
+  ListPtr: PPointerObjectList;
+  ItemCell, ParentCell: PXAStarCell;
+  ItemDX, ItemDY, ItemDist, ItemScore, ItemManh: Integer;
+  ParDX, ParDY, ParDist, ParScore, ParManh: Integer;
+{$ENDIF}
+{$ENDIF}
 begin
   if FCount = FCapacity then
   begin
@@ -268,6 +408,42 @@ begin
   end;
   Pos := FCount;
   Inc(FCount);
+{$IFDEF FPC}
+{$IFNDEF LINUX}
+  if gPortSettings.FastPathAndSpatial then
+  begin
+    ListPtr := FList;
+    ItemCell := PXAStarCell(Item);
+    ItemDX := Abs(Integer(ItemCell^.X) - TargetX);
+    ItemDY := Abs(Integer(ItemCell^.Y) - TargetY);
+    if ItemDX > ItemDY then ItemDist := ItemDX else ItemDist := ItemDY;
+    ItemScore := ItemCell^.Cost + ItemDist;
+    ItemManh := ItemDX + ItemDY;
+    while Pos > 0 do
+    begin
+      Parent := (Pos - 1) shr 1;
+      ParentItem := ListPtr^[Parent];
+      ParentCell := PXAStarCell(ParentItem);
+      ParDX := Abs(Integer(ParentCell^.X) - TargetX);
+      ParDY := Abs(Integer(ParentCell^.Y) - TargetY);
+      if ParDX > ParDY then ParDist := ParDX else ParDist := ParDY;
+      ParScore := ParentCell^.Cost + ParDist;
+      if (ItemScore < ParScore) or
+         ((ItemScore = ParScore) and
+          ((ItemDist < ParDist) or
+           ((ItemDist = ParDist) and (ItemManh < ParDX + ParDY)))) then
+      begin
+        ListPtr^[Pos] := ParentItem;
+        Pos := Parent;
+      end
+      else
+        Break;
+    end;
+    ListPtr^[Pos] := TObject(Item);
+    Exit;
+  end;
+{$ENDIF}
+{$ENDIF}
   while Pos > 0 do
   begin
     Parent := (Pos - 1) shr 1;
@@ -287,6 +463,15 @@ function TXAStarList.HeapPop(TargetX, TargetY: Integer): Pointer;
 var
   Pos, Left, Right, Best: Integer;
   LastItem: TObject;
+{$IFDEF FPC}
+{$IFNDEF LINUX}
+  ListPtr: PPointerObjectList;
+  CellPtr: PXAStarCell;
+  LastDX, LastDY, LastDist, LastScore, LastManh: Integer;
+  BestDX, BestDY, BestDist, BestScore, BestManh: Integer;
+  RightDX, RightDY, RightDist, RightScore, RightManh: Integer;
+{$ENDIF}
+{$ENDIF}
 begin
   if FCount <= 0 then
   begin
@@ -297,6 +482,66 @@ begin
   Dec(FCount);
   if FCount > 0 then
   begin
+{$IFDEF FPC}
+{$IFNDEF LINUX}
+    if gPortSettings.FastPathAndSpatial then
+    begin
+      ListPtr := FList;
+      LastItem := ListPtr^[FCount];
+      CellPtr := PXAStarCell(LastItem);
+      LastDX := Abs(Integer(CellPtr^.X) - TargetX);
+      LastDY := Abs(Integer(CellPtr^.Y) - TargetY);
+      if LastDX > LastDY then LastDist := LastDX else LastDist := LastDY;
+      LastScore := CellPtr^.Cost + LastDist;
+      LastManh := LastDX + LastDY;
+      Pos := 0;
+      while True do
+      begin
+        Left := (Pos shl 1) + 1;
+        if Left >= FCount then Break;
+        Best := Left;
+        CellPtr := PXAStarCell(ListPtr^[Left]);
+        BestDX := Abs(Integer(CellPtr^.X) - TargetX);
+        BestDY := Abs(Integer(CellPtr^.Y) - TargetY);
+        if BestDX > BestDY then BestDist := BestDX else BestDist := BestDY;
+        BestScore := CellPtr^.Cost + BestDist;
+        BestManh := BestDX + BestDY;
+        Right := Left + 1;
+        if Right < FCount then
+        begin
+          CellPtr := PXAStarCell(ListPtr^[Right]);
+          RightDX := Abs(Integer(CellPtr^.X) - TargetX);
+          RightDY := Abs(Integer(CellPtr^.Y) - TargetY);
+          if RightDX > RightDY then RightDist := RightDX else RightDist := RightDY;
+          RightScore := CellPtr^.Cost + RightDist;
+          RightManh := RightDX + RightDY;
+          if (RightScore < BestScore) or
+             ((RightScore = BestScore) and
+              ((RightDist < BestDist) or
+               ((RightDist = BestDist) and (RightManh < BestManh)))) then
+          begin
+            Best := Right;
+            BestScore := RightScore;
+            BestDist := RightDist;
+            BestManh := RightManh;
+          end;
+        end;
+        if (BestScore < LastScore) or
+           ((BestScore = LastScore) and
+            ((BestDist < LastDist) or
+             ((BestDist = LastDist) and (BestManh < LastManh)))) then
+        begin
+          ListPtr^[Pos] := ListPtr^[Best];
+          Pos := Best;
+        end
+        else
+          Break;
+      end;
+      ListPtr^[Pos] := LastItem;
+      Exit;
+    end;
+{$ENDIF}
+{$ENDIF}
     LastItem := FList^[FCount];
     Pos := 0;
     while True do
@@ -356,8 +601,24 @@ end;
 procedure TXPath.DeleteLocalTrackPoints(FirstIndex, LastIndex, PointCount: Integer);
 var
   Index, Delta: Integer;
+{$IFDEF FPC}
+{$IFNDEF LINUX}
+  MoveCount: Integer;
+{$ENDIF}
+{$ENDIF}
 begin
   Delta := LastIndex - FirstIndex;
+{$IFDEF FPC}
+{$IFNDEF LINUX}
+  if gPortSettings.FastPathAndSpatial then
+  begin
+    MoveCount := (PointCount - Delta - 2) - FirstIndex + 1;
+    if MoveCount > 0 then
+      Move(FPoints[FirstIndex + Delta + 1], FPoints[FirstIndex], MoveCount * SizeOf(TPathPoint));
+    Exit;
+  end;
+{$ENDIF}
+{$ENDIF}
   for Index := FirstIndex to PointCount - Delta - 2 do
   begin
     FPoints[Index].X := FPoints[Index + Delta + 1].X;
@@ -376,8 +637,129 @@ var
   Clear: Boolean;
   StartPoint, AdjacentPoint, P, Q: TPathPoint;
   TestX, TestY: Integer;
+{$IFDEF FPC}
+{$IFNDEF LINUX}
+  UseFast: Boolean;
+  FastCtx: TFastCollisionCtx;
+  PtsPtr: PPathPointRowArray;
+{$ENDIF}
+{$ENDIF}
 begin
   Result := False;
+{$IFDEF FPC}
+{$IFNDEF LINUX}
+  UseFast := gPortSettings.FastPathAndSpatial and (PointCount > 2) and (Length(FPoints) > 0) and (FCollision <> nil);
+  if UseFast then
+  begin
+    InitFastCollisionCtx(FastCtx, TXWorld(FWorld), TXCollisionInterface(FCollision));
+    PtsPtr := PPathPointRowArray(@FPoints[0]);
+    for I := 0 to PointCount - 2 do
+    begin
+      if I > PointCount - 2 then Break;
+      StartPoint := PtsPtr^[I];
+      AdjacentPoint := PtsPtr^[I + 1];
+      DX1 := AdjacentPoint.X - StartPoint.X;
+      DY1 := AdjacentPoint.Y - StartPoint.Y;
+      DX2 := 2;
+      DY2 := 2;
+      if I > 0 then
+      begin
+        AdjacentPoint := PtsPtr^[I - 1];
+        DX2 := StartPoint.X - AdjacentPoint.X;
+        DY2 := StartPoint.Y - AdjacentPoint.Y;
+      end;
+      if (DX1 <> DX2) or (DY1 <> DY2) then
+      begin
+        J := I;
+        for J := I to PointCount - 2 do
+        begin
+          P := PtsPtr^[J];
+          Q := PtsPtr^[J + 1];
+          if (Q.X - P.X <> DX1) or (Q.Y - P.Y <> DY1) then Break;
+        end;
+        if J >= PointCount - 2 then Exit;
+        P := PtsPtr^[J];
+        Q := PtsPtr^[J + 1];
+        DX2 := Q.X - P.X;
+        DY2 := Q.Y - P.Y;
+        K := J;
+        for K := J to PointCount - 2 do
+        begin
+          P := PtsPtr^[K];
+          Q := PtsPtr^[K + 1];
+          if (Q.X - P.X <> DX2) or (Q.Y - P.Y <> DY2) then Break;
+        end;
+        if K >= PointCount - 2 then Exit;
+        P := PtsPtr^[K];
+        Q := PtsPtr^[K + 1];
+        DX3 := Q.X - P.X;
+        DY3 := Q.Y - P.Y;
+        Clear := False;
+        if (DX3 = DX1) and (DY3 = DY1) then
+        begin
+          L := K + 1;
+          for L := K + 1 to PointCount - 2 do
+          begin
+            P := PtsPtr^[L];
+            Q := PtsPtr^[L + 1];
+            if (Q.X - P.X <> DX1) or (Q.Y - P.Y <> DY1) then Break;
+          end;
+          if L >= PointCount - 2 then Exit;
+          Clear := True;
+          TestX := StartPoint.X;
+          TestY := StartPoint.Y;
+          for Step := 1 to K - J do
+          begin
+            Inc(TestX, DX2);
+            Inc(TestY, DY2);
+            if (TestX < 0) or (TestY < 0) or not FastTestCell(FastCtx, TestX, TestY) then
+            begin
+              Clear := False;
+              Break;
+            end;
+          end;
+          if Clear then
+          begin
+            TestX := StartPoint.X + DX2 * (K - J);
+            TestY := StartPoint.Y + DY2 * (K - J);
+            for Step := 1 to J - I do
+            begin
+              Inc(TestX, DX1);
+              Inc(TestY, DY1);
+              if (TestX < 0) or (TestY < 0) or not FastTestCell(FastCtx, TestX, TestY) then
+              begin
+                Clear := False;
+                Break;
+              end;
+            end;
+          end;
+        end;
+        if Clear then
+        begin
+          Result := True;
+          TestX := StartPoint.X;
+          TestY := StartPoint.Y;
+          for Step := 1 to K - J do
+          begin
+            Inc(TestX, DX2);
+            Inc(TestY, DY2);
+            PtsPtr^[I + Step].X := TestX;
+            PtsPtr^[I + Step].Y := TestY;
+          end;
+          for Step := 1 to J - I do
+          begin
+            Inc(TestX, DX1);
+            Inc(TestY, DY1);
+            PtsPtr^[K - J + I + Step].X := TestX;
+            PtsPtr^[K - J + I + Step].Y := TestY;
+          end;
+        end;
+      end;
+    end;
+    Exit;
+  end;
+{$ENDIF}
+{$ENDIF}
   for I := 0 to PointCount - 2 do
   begin
     if I > PointCount - 2 then Break;
@@ -496,8 +878,121 @@ var
   Clear: Boolean;
   StartPoint, AdjacentPoint, P, Q: TPathPoint;
   TestX, TestY: Integer;
+{$IFDEF FPC}
+{$IFNDEF LINUX}
+  UseFast: Boolean;
+  FastCtx: TFastCollisionCtx;
+  PtsPtr: PPathPointRowArray;
+{$ENDIF}
+{$ENDIF}
 begin
   Result := False;
+{$IFDEF FPC}
+{$IFNDEF LINUX}
+  UseFast := gPortSettings.FastPathAndSpatial and (PointCount > 2) and (Length(FPoints) > 0) and (FCollision <> nil);
+  if UseFast then
+  begin
+    InitFastCollisionCtx(FastCtx, TXWorld(FWorld), TXCollisionInterface(FCollision));
+    PtsPtr := PPathPointRowArray(@FPoints[0]);
+    for I := 0 to PointCount - 2 do
+    begin
+      if I > PointCount - 2 then Break;
+      StartPoint := PtsPtr^[I];
+      AdjacentPoint := PtsPtr^[I + 1];
+      DX1 := AdjacentPoint.X - StartPoint.X;
+      DY1 := AdjacentPoint.Y - StartPoint.Y;
+      DX2 := 2;
+      DY2 := 2;
+      if I > 0 then
+      begin
+        AdjacentPoint := PtsPtr^[I - 1];
+        DX2 := StartPoint.X - AdjacentPoint.X;
+        DY2 := StartPoint.Y - AdjacentPoint.Y;
+      end;
+      if (DX1 <> DX2) or (DY1 <> DY2) then
+      begin
+        J := I;
+        for J := I to PointCount - 2 do
+        begin
+          P := PtsPtr^[J];
+          Q := PtsPtr^[J + 1];
+          if (Q.X - P.X <> DX1) or (Q.Y - P.Y <> DY1) then Break;
+        end;
+        if J >= PointCount - 2 then Exit;
+        P := PtsPtr^[J];
+        Q := PtsPtr^[J + 1];
+        DX2 := Q.X - P.X;
+        DY2 := Q.Y - P.Y;
+        K := J;
+        for K := J to PointCount - 2 do
+        begin
+          P := PtsPtr^[K];
+          Q := PtsPtr^[K + 1];
+          if (Q.X - P.X <> DX2) or (Q.Y - P.Y <> DY2) then Break;
+        end;
+        if K >= PointCount - 2 then Exit;
+        P := PtsPtr^[K];
+        Q := PtsPtr^[K + 1];
+        DX3 := Q.X - P.X;
+        DY3 := Q.Y - P.Y;
+        Clear := False;
+        if Abs(DX2 - DX1) + Abs(DY2 - DY1) = 2 then
+        begin
+          Radius := MinInteger(Integer(K - J), Integer(J - I));
+          StepX := ((Abs(DX2 + DX1) + 1) div 2) * Sign(DX2 + DX1);
+          StepY := ((Abs(DY2 + DY1) + 1) div 2) * Sign(DY2 + DY1);
+          Clear := False;
+          while not Clear and (Radius > 0) do
+          begin
+            BaseX := PtsPtr^[J - Radius].X;
+            BaseY := PtsPtr^[J - Radius].Y;
+            Clear := True;
+            Distance := MaxInteger(Integer(Abs(BaseX - PtsPtr^[J + Radius].X)),
+              Integer(Abs(BaseY - PtsPtr^[J + Radius].Y)));
+            TestX := BaseX;
+            TestY := BaseY;
+            for Step := 0 to Distance do
+            begin
+              if (TestX < 0) or (TestY < 0) or not FastTestCell(FastCtx, TestX, TestY) then
+              begin
+                Clear := False;
+                Break;
+              end;
+              Inc(TestX, StepX);
+              Inc(TestY, StepY);
+            end;
+            Dec(Radius);
+          end;
+          if Clear then
+          begin
+            Result := True;
+            Inc(Radius);
+            BaseX := PtsPtr^[J - Radius].X;
+            BaseY := PtsPtr^[J - Radius].Y;
+            Distance := MaxInteger(Integer(Abs(BaseX - PtsPtr^[J + Radius].X)),
+              Integer(Abs(BaseY - PtsPtr^[J + Radius].Y)));
+            TestX := BaseX;
+            TestY := BaseY;
+            for Step := 0 to Distance do
+            begin
+              PtsPtr^[J - Radius + Step].X := TestX;
+              PtsPtr^[J - Radius + Step].Y := TestY;
+              Inc(TestX, StepX);
+              Inc(TestY, StepY);
+            end;
+            if 2 * Radius > Distance then
+            begin
+              DeleteLocalTrackPoints(J - Radius + Distance + 1, J + Radius, PointCount);
+              PointCount := PointCount - (2 * Radius - Distance);
+            end;
+          end;
+        end;
+      end;
+    end;
+    Exit;
+  end;
+{$ENDIF}
+{$ENDIF}
   for I := 0 to PointCount - 2 do
   begin
     if I > PointCount - 2 then Break;
@@ -597,7 +1092,39 @@ end;
 
 { @routine $85C814 TXPath_SmoothPath }
 procedure TXPath.SmoothPath(var PointCount: Integer);
+{$IFDEF FPC}
+{$IFNDEF LINUX}
+var
+  OuterPasses, FirstPasses, MaxOuterPasses, MaxFirstPasses: Integer;
+{$ENDIF}
+{$ENDIF}
 begin
+{$IFDEF FPC}
+{$IFNDEF LINUX}
+  if gPortSettings.FastPathAndSpatial then
+  begin
+    // Runaway-loop guard for pathological obstacle/crowd staircase oscillations
+    MaxOuterPasses := PointCount;
+    if MaxOuterPasses < 128 then MaxOuterPasses := 128
+    else if MaxOuterPasses > 2048 then MaxOuterPasses := 2048;
+    MaxFirstPasses := PointCount * 2;
+    if MaxFirstPasses < 256 then MaxFirstPasses := 256
+    else if MaxFirstPasses > 4096 then MaxFirstPasses := 4096;
+    OuterPasses := 0;
+    repeat
+      FirstPasses := 0;
+      while FirstPass(PointCount) do
+      begin
+        Inc(FirstPasses);
+        if FirstPasses >= MaxFirstPasses then Break;
+      end;
+      Inc(OuterPasses);
+      if OuterPasses >= MaxOuterPasses then Break;
+    until not SecondPass(PointCount);
+    Exit;
+  end;
+{$ENDIF}
+{$ENDIF}
   repeat
     while FirstPass(PointCount) do ;
   until not SecondPass(PointCount);
@@ -611,6 +1138,13 @@ var
   Grid: PXAStarCellArray;
   CollisionIntf: TXCollisionInterface;
   Row, Column: Integer;
+{$IFDEF FPC}
+{$IFNDEF LINUX}
+  FastCtx: TFastCollisionCtx;
+  RowGridPtr: PXAStarCell;
+  WorldRowPtr: PXCellRowArray;
+{$ENDIF}
+{$ENDIF}
 begin
   if (FWorld = nil) or (FCollision = nil) then Exit;
   Grid := TXWorld(FWorld).GetPathCellsAsAddress;
@@ -620,7 +1154,77 @@ begin
   if MaxRow > MaxR then MaxRow := MaxR;
   if MinColumn < 0 then MinColumn := 0;
   if MaxColumn > MaxC then MaxColumn := MaxC;
+  if (MinRow > MaxRow) or (MinColumn > MaxColumn) then Exit;
   CollisionIntf := TXCollisionInterface(FCollision);
+{$IFDEF FPC}
+{$IFNDEF LINUX}
+  if gPortSettings.FastPathAndSpatial then
+  begin
+    InitFastCollisionCtx(FastCtx, TXWorld(FWorld), CollisionIntf);
+    case FastCtx.Mode of
+      fcmSingleCellPrio:
+        for Row := MinRow to MaxRow do
+        begin
+          RowGridPtr := @Grid^[Row][MinColumn];
+          if Cardinal(Row) < Cardinal(FastCtx.WorldH) then
+          begin
+            WorldRowPtr := PXCellRowArray(@FastCtx.WorldObj.Cells[Row][0]);
+            for Column := MinColumn to MaxColumn do
+            begin
+              if (Cardinal(Column) < Cardinal(FastCtx.WorldW)) and (WorldRowPtr^[Column].Priority = 1) then
+                RowGridPtr^.Cost := $7FFF
+              else if not FastTestCell(FastCtx, Column, Row) then
+                RowGridPtr^.Cost := -2
+              else
+                RowGridPtr^.Cost := $7FFF;
+              Inc(RowGridPtr);
+            end;
+          end
+          else
+          begin
+            for Column := MinColumn to MaxColumn do
+            begin
+              RowGridPtr^.Cost := -2;
+              Inc(RowGridPtr);
+            end;
+          end;
+        end;
+      fcmAlwaysTrue:
+        for Row := MinRow to MaxRow do
+        begin
+          RowGridPtr := @Grid^[Row][MinColumn];
+          for Column := MinColumn to MaxColumn do
+          begin
+            RowGridPtr^.Cost := $7FFF;
+            Inc(RowGridPtr);
+          end;
+        end;
+      fcmAlwaysFalse:
+        for Row := MinRow to MaxRow do
+        begin
+          RowGridPtr := @Grid^[Row][MinColumn];
+          for Column := MinColumn to MaxColumn do
+          begin
+            RowGridPtr^.Cost := -2;
+            Inc(RowGridPtr);
+          end;
+        end;
+    else
+      for Row := MinRow to MaxRow do
+      begin
+        RowGridPtr := @Grid^[Row][MinColumn];
+        for Column := MinColumn to MaxColumn do
+        begin
+          if not FastTestCell(FastCtx, Column, Row) then RowGridPtr^.Cost := -2
+          else RowGridPtr^.Cost := $7FFF;
+          Inc(RowGridPtr);
+        end;
+      end;
+    end;
+    Exit;
+  end;
+{$ENDIF}
+{$ENDIF}
   for Row := MinRow to MaxRow do
     for Column := MinColumn to MaxColumn do
       if not CollisionIntf.TestMaskWithWorld(Column, Row) then Grid^[Row][Column].Cost := -2
@@ -711,6 +1315,27 @@ var
   Grid: PXAStarCellArray;
   R, C: Integer;
   Expanded: Boolean;
+{$IFDEF FPC}
+{$IFNDEF LINUX}
+  CurrWave, NextWave, TmpWave: array of TPathPoint;
+  CurrCount, NextCount, CurrCap, NextCap, WaveIdx, SortIdx, MaxWaveTotal, TotalVisited: Integer;
+  KeyPt: TPathPoint;
+  CellPtr: PXAStarCell;
+
+  procedure PushNextWave(NR, NC: Integer);
+  begin
+    if NextCount >= NextCap then
+    begin
+      NextCap := NextCap * 2;
+      if NextCap < 64 then NextCap := 64;
+      SetLength(NextWave, NextCap);
+    end;
+    NextWave[NextCount].X := NC;
+    NextWave[NextCount].Y := NR;
+    Inc(NextCount);
+  end;
+{$ENDIF}
+{$ENDIF}
 begin
   FoundRow := -1;
   FoundColumn := -1;
@@ -741,6 +1366,127 @@ begin
   Grid^[Row][Column].Cost := 1;
   EnlargeBounds(Row, Column, MinRow, MinColumn, MaxRow, MaxColumn);
   Distance := 1;
+{$IFDEF FPC}
+{$IFNDEF LINUX}
+  if gPortSettings.FastPathAndSpatial then
+  begin
+    // Bit-exact sorted wave-frontier BFS: replaces O(Radius^3) full bounding-box rescans
+    // while preserving exact row-major (R, C) expansion and 4-neighbor tie-breaking order.
+    CurrCap := 64;
+    NextCap := 64;
+    SetLength(CurrWave, CurrCap);
+    SetLength(NextWave, NextCap);
+    CurrWave[0].X := Column;
+    CurrWave[0].Y := Row;
+    CurrCount := 1;
+    MaxWaveTotal := Rows * Columns;
+    TotalVisited := 1;
+    while (Distance < Radius) and (CurrCount > 0) and (TotalVisited <= MaxWaveTotal) do
+    begin
+      NextCount := 0;
+      for WaveIdx := 0 to CurrCount - 1 do
+      begin
+        R := CurrWave[WaveIdx].Y;
+        C := CurrWave[WaveIdx].X;
+        if R < LastRow then
+        begin
+          CellPtr := @Grid^[R + 1][C];
+          if CellPtr^.Cost = $7FFF then
+          begin
+            FoundRow := R + 1;
+            FoundColumn := C;
+            ClearMapCells(MinRow, MinColumn, MaxRow, MaxColumn);
+            Exit;
+          end
+          else if CellPtr^.Cost = -2 then
+          begin
+            CellPtr^.Cost := Distance + 1;
+            EnlargeBounds(R + 1, C, MinRow, MinColumn, MaxRow, MaxColumn);
+            PushNextWave(R + 1, C);
+          end;
+        end;
+        if R > 0 then
+        begin
+          CellPtr := @Grid^[R - 1][C];
+          if CellPtr^.Cost = $7FFF then
+          begin
+            FoundRow := R - 1;
+            FoundColumn := C;
+            ClearMapCells(MinRow, MinColumn, MaxRow, MaxColumn);
+            Exit;
+          end
+          else if CellPtr^.Cost = -2 then
+          begin
+            CellPtr^.Cost := Distance + 1;
+            EnlargeBounds(R - 1, C, MinRow, MinColumn, MaxRow, MaxColumn);
+            PushNextWave(R - 1, C);
+          end;
+        end;
+        if C > 0 then
+        begin
+          CellPtr := @Grid^[R][C - 1];
+          if CellPtr^.Cost = $7FFF then
+          begin
+            FoundRow := R;
+            FoundColumn := C - 1;
+            ClearMapCells(MinRow, MinColumn, MaxRow, MaxColumn);
+            Exit;
+          end
+          else if CellPtr^.Cost = -2 then
+          begin
+            CellPtr^.Cost := Distance + 1;
+            EnlargeBounds(R, C - 1, MinRow, MinColumn, MaxRow, MaxColumn);
+            PushNextWave(R, C - 1);
+          end;
+        end;
+        if C < LastColumn then
+        begin
+          CellPtr := @Grid^[R][C + 1];
+          if CellPtr^.Cost = $7FFF then
+          begin
+            FoundRow := R;
+            FoundColumn := C + 1;
+            ClearMapCells(MinRow, MinColumn, MaxRow, MaxColumn);
+            Exit;
+          end
+          else if CellPtr^.Cost = -2 then
+          begin
+            CellPtr^.Cost := Distance + 1;
+            EnlargeBounds(R, C + 1, MinRow, MinColumn, MaxRow, MaxColumn);
+            PushNextWave(R, C + 1);
+          end;
+        end;
+      end;
+      if NextCount = 0 then Break;
+      Inc(TotalVisited, NextCount);
+      // Insertion sort NextWave by ascending (Y, X); nearly sorted from row-major expansion
+      for WaveIdx := 1 to NextCount - 1 do
+      begin
+        KeyPt := NextWave[WaveIdx];
+        SortIdx := WaveIdx - 1;
+        while (SortIdx >= 0) and
+              ((NextWave[SortIdx].Y > KeyPt.Y) or
+               ((NextWave[SortIdx].Y = KeyPt.Y) and (NextWave[SortIdx].X > KeyPt.X))) do
+        begin
+          NextWave[SortIdx + 1] := NextWave[SortIdx];
+          Dec(SortIdx);
+        end;
+        NextWave[SortIdx + 1] := KeyPt;
+      end;
+      TmpWave := CurrWave;
+      CurrWave := NextWave;
+      NextWave := TmpWave;
+      WaveIdx := CurrCap;
+      CurrCap := NextCap;
+      NextCap := WaveIdx;
+      CurrCount := NextCount;
+      Inc(Distance);
+    end;
+    ClearMapCells(MinRow, MinColumn, MaxRow, MaxColumn);
+    Exit;
+  end;
+{$ENDIF}
+{$ENDIF}
   while Distance < Radius do
   begin
     Expanded := False;
@@ -1150,6 +1896,16 @@ var
   WorldObj: TXWorld;
   CollisionIntf: TXCollisionInterface;
   SearchIndex, PathIndex: Integer;
+{$IFDEF FPC}
+{$IFNDEF LINUX}
+  UseFastPath, IsUnitCellSize, Aborted, Stepped: Boolean;
+  FastCtx: TFastCollisionCtx;
+  BlockShift, TmpShift, SearchSteps, MaxSearchSteps: Integer;
+  CurX, CurY, BestCost, BestX, BestY, CandCost, DirtyR, DirtyC: Integer;
+  RowCurrPtr, RowPlusPtr, RowMinusPtr: PXAStarRowArray;
+  BackRowCurr, BackRowPrev, BackRowNext: PXAStarRowArray;
+{$ENDIF}
+{$ENDIF}
 
   procedure ProcessNeighbor(NR, NC: Integer; Dir: TXRotationDirection);
   var
@@ -1187,6 +1943,86 @@ var
       end;
     end;
   end;
+
+{$IFDEF FPC}
+{$IFNDEF LINUX}
+  procedure ProcessNeighborFast(RowPtr: PXAStarRowArray; NR, NC: Integer; Dir: TXRotationDirection);
+  var
+    Neighbor: PXAStarCell;
+    WX, WY, BR, BC: Integer;
+  begin
+    Neighbor := @RowPtr^[NC];
+    if SearchIndex = 2 then
+    begin
+      // Pure flag check before collision query eliminates redundant TestMaskWithWorld calls
+      if (Neighbor^.Flags and (FLAG_CLOSED2 or FLAG_OPEN2)) <> 0 then Exit;
+      if IsUnitCellSize then
+      begin
+        WX := NC;
+        WY := NR;
+      end
+      else
+      begin
+        WX := NC * CellSize + OffsetX;
+        WY := NR * CellSize + OffsetY;
+      end;
+      if not FastTestCell(FastCtx, WX, WY) then Exit;
+      Neighbor^.Flags := Neighbor^.Flags or FLAG_OPEN2;
+      if BlockShift >= 0 then
+      begin
+        BR := NR shr BlockShift;
+        BC := NC shr BlockShift;
+      end
+      else
+      begin
+        BR := NR div BlockSize;
+        BC := NC div BlockSize;
+      end;
+      if not DirtyGrid^[BR][BC].Dirty then DirtyGrid^[BR][BC].Dirty := True;
+      FOpenLists[2].Add(TObject(Neighbor));
+    end
+    else
+    begin
+      // Pure cost check before collision query skips closed/lower-cost cells and static -2 obstacles
+      if Neighbor^.Cost <= Candidate.Cost then Exit;
+      if IsUnitCellSize then
+      begin
+        WX := NC;
+        WY := NR;
+      end
+      else
+      begin
+        WX := NC * CellSize + OffsetX;
+        WY := NR * CellSize + OffsetY;
+      end;
+      if not FastTestCell(FastCtx, WX, WY) then Exit;
+      NextCost := Costs[1] + 1;
+      if BlockShift >= 0 then
+      begin
+        BR := NR shr BlockShift;
+        BC := NC shr BlockShift;
+      end
+      else
+      begin
+        BR := NR div BlockSize;
+        BC := NC div BlockSize;
+      end;
+      if NextCost < Neighbor^.Cost then
+      begin
+        Neighbor^.Cost := NextCost;
+        if not DirtyGrid^[BR][BC].Dirty then DirtyGrid^[BR][BC].Dirty := True;
+        Neighbor^.Direction := Dir;
+      end;
+      if (Neighbor^.Flags and (FLAG_CLOSED1 or FLAG_OPEN1)) = 0 then
+      begin
+        Neighbor^.Flags := Neighbor^.Flags or FLAG_OPEN1;
+        if not DirtyGrid^[BR][BC].Dirty then DirtyGrid^[BR][BC].Dirty := True;
+        FOpenLists[1].HeapPush(Neighbor, TargetRows[1], TargetColumns[1]);
+      end;
+    end;
+  end;
+{$ENDIF}
+{$ENDIF}
 
 begin
   Result := False;
@@ -1245,6 +2081,108 @@ begin
   Head2 := 0;
 
   SearchIndex := 1;
+{$IFDEF FPC}
+{$IFNDEF LINUX}
+  UseFastPath := gPortSettings.FastPathAndSpatial;
+  Aborted := False;
+  if UseFastPath then
+  begin
+    InitFastCollisionCtx(FastCtx, WorldObj, CollisionIntf);
+    IsUnitCellSize := (CellSize = 1) and (OffsetX = 0) and (OffsetY = 0);
+    BlockShift := -1;
+    if (BlockSize > 0) and ((BlockSize and (BlockSize - 1)) = 0) then
+    begin
+      BlockShift := 0;
+      TmpShift := BlockSize;
+      while TmpShift > 1 do
+      begin
+        TmpShift := TmpShift shr 1;
+        Inc(BlockShift);
+      end;
+    end;
+    MaxSearchSteps := 2 * Integer(Rows) * Integer(Columns);
+    if MaxSearchSteps < 4096 then MaxSearchSteps := 4096;
+    SearchSteps := 0;
+    repeat
+      if SearchIndex = 1 then
+      begin
+        CandidatePtr := PXAStarCell(FOpenLists[1].HeapPop(EndRow, EndColumn));
+        if CandidatePtr = nil then
+        begin
+          Aborted := True;
+          Break;
+        end;
+        Candidate := CandidatePtr^;
+        CandidatePtr^.Flags := (CandidatePtr^.Flags and not FLAG_OPEN1) or FLAG_CLOSED1;
+      end
+      else
+      begin
+        CandidatePtr := PXAStarCell(FOpenLists[2].List^[Head2]);
+        Inc(Head2);
+        if CandidatePtr = nil then
+        begin
+          Aborted := True;
+          Break;
+        end;
+        Candidate := CandidatePtr^;
+        CandidatePtr^.Flags := (CandidatePtr^.Flags and not FLAG_OPEN2) or FLAG_CLOSED2;
+      end;
+      Row := Candidate.X;
+      Column := Candidate.Y;
+      if BlockShift >= 0 then
+      begin
+        DirtyR := Row shr BlockShift;
+        DirtyC := Column shr BlockShift;
+      end
+      else
+      begin
+        DirtyR := Row div BlockSize;
+        DirtyC := Column div BlockSize;
+      end;
+      if not DirtyGrid^[DirtyR][DirtyC].Dirty then
+        DirtyGrid^[DirtyR][DirtyC].Dirty := True;
+      RowPlus := Row + 1;
+      ColumnPlus := Column + 1;
+      RowMinus := Row - 1;
+      ColumnMinus := Column - 1;
+      RowCurrPtr := PXAStarRowArray(@Grid^[Row][0]);
+      if LastRow >= RowPlus then RowPlusPtr := PXAStarRowArray(@Grid^[RowPlus][0])
+      else RowPlusPtr := nil;
+      if RowMinus >= 0 then RowMinusPtr := PXAStarRowArray(@Grid^[RowMinus][0])
+      else RowMinusPtr := nil;
+      Costs[SearchIndex] := Candidate.Cost;
+      if (RowPlusPtr <> nil) and (LastColumn >= ColumnPlus) then
+        ProcessNeighborFast(RowPlusPtr, RowPlus, ColumnPlus, rdSouthEast);
+      if (RowMinusPtr <> nil) and (LastColumn >= ColumnPlus) then
+        ProcessNeighborFast(RowMinusPtr, RowMinus, ColumnPlus, rdNorthEast);
+      if (RowPlusPtr <> nil) and (ColumnMinus >= 0) then
+        ProcessNeighborFast(RowPlusPtr, RowPlus, ColumnMinus, rdSouthWest);
+      if (RowMinusPtr <> nil) and (ColumnMinus >= 0) then
+        ProcessNeighborFast(RowMinusPtr, RowMinus, ColumnMinus, rdNorthWest);
+      if RowPlusPtr <> nil then
+        ProcessNeighborFast(RowPlusPtr, RowPlus, Column, rdSouth);
+      if RowMinusPtr <> nil then
+        ProcessNeighborFast(RowMinusPtr, RowMinus, Column, rdNorth);
+      if LastColumn >= ColumnPlus then
+        ProcessNeighborFast(RowCurrPtr, Row, ColumnPlus, rdEast);
+      if ColumnMinus >= 0 then
+        ProcessNeighborFast(RowCurrPtr, Row, ColumnMinus, rdWest);
+      Costs[SearchIndex] := Costs[SearchIndex] + 1;
+      SearchIndex := 3 - SearchIndex;
+      Inc(SearchSteps);
+      if SearchSteps >= MaxSearchSteps then
+      begin
+        Aborted := True;
+        Break;
+      end;
+    until (Grid^[EndRow][EndColumn].Cost = Costs[1]) or
+          (Costs[SearchIndex] > WorldObj.MaxPathCost) or
+          ((SearchIndex = 1) and (FOpenLists[1].Count = 0)) or
+          ((SearchIndex = 2) and (Head2 >= FOpenLists[2].Count));
+  end
+  else
+{$ENDIF}
+{$ENDIF}
   repeat
     if SearchIndex = 1 then
     begin
@@ -1290,7 +2228,7 @@ begin
         ((SearchIndex = 1) and (FOpenLists[1].Count = 0)) or
         ((SearchIndex = 2) and (Head2 >= FOpenLists[2].Count));
 
-  if Grid^[EndRow][EndColumn].Cost = Costs[1] then
+  if {$IFDEF FPC}{$IFNDEF LINUX}(not Aborted) and {$ENDIF}{$ENDIF}(Grid^[EndRow][EndColumn].Cost = Costs[1]) then
   begin
     Inc(Costs[1]);
     SetLength(FWorldPoints, Costs[1] + 3);
@@ -1299,6 +2237,129 @@ begin
     FPoints[Costs[1] - 1].Y := EndRow;
     PathIndex := Costs[1] - 1;
     Row := Costs[1] - 1;
+{$IFDEF FPC}
+{$IFNDEF LINUX}
+    if UseFastPath then
+    begin
+      while (PathIndex > 0) and (Row > 0) do
+      begin
+        CurX := FPoints[Row].X;
+        CurY := FPoints[Row].Y;
+        BestCost := PathIndex;
+        BestX := CurX;
+        BestY := CurY;
+        Stepped := False;
+        BackRowCurr := PXAStarRowArray(@Grid^[CurY][0]);
+        if CurX - 1 >= 0 then
+        begin
+          CandCost := BackRowCurr^[CurX - 1].Cost;
+          if (CandCost >= 0) and (CandCost < BestCost) then
+          begin
+            BestCost := CandCost;
+            BestX := CurX - 1;
+            BestY := CurY;
+            Stepped := True;
+          end;
+        end;
+        if CurX + 1 < Columns then
+        begin
+          CandCost := BackRowCurr^[CurX + 1].Cost;
+          if (CandCost >= 0) and (CandCost < BestCost) then
+          begin
+            BestCost := CandCost;
+            BestX := CurX + 1;
+            BestY := CurY;
+            Stepped := True;
+          end;
+        end;
+        if CurY - 1 >= 0 then
+        begin
+          BackRowPrev := PXAStarRowArray(@Grid^[CurY - 1][0]);
+          CandCost := BackRowPrev^[CurX].Cost;
+          if (CandCost >= 0) and (CandCost < BestCost) then
+          begin
+            BestCost := CandCost;
+            BestX := CurX;
+            BestY := CurY - 1;
+            Stepped := True;
+          end;
+        end
+        else
+          BackRowPrev := nil;
+        if CurY + 1 < Rows then
+        begin
+          BackRowNext := PXAStarRowArray(@Grid^[CurY + 1][0]);
+          CandCost := BackRowNext^[CurX].Cost;
+          if (CandCost >= 0) and (CandCost < BestCost) then
+          begin
+            BestCost := CandCost;
+            BestX := CurX;
+            BestY := CurY + 1;
+            Stepped := True;
+          end;
+        end
+        else
+          BackRowNext := nil;
+        if (CurX - 1 >= 0) and (BackRowPrev <> nil) then
+        begin
+          CandCost := BackRowPrev^[CurX - 1].Cost;
+          if (CandCost >= 0) and (CandCost < BestCost) then
+          begin
+            BestCost := CandCost;
+            BestX := CurX - 1;
+            BestY := CurY - 1;
+            Stepped := True;
+          end;
+        end;
+        if (CurX + 1 < Columns) and (BackRowPrev <> nil) then
+        begin
+          CandCost := BackRowPrev^[CurX + 1].Cost;
+          if (CandCost >= 0) and (CandCost < BestCost) then
+          begin
+            BestCost := CandCost;
+            BestX := CurX + 1;
+            BestY := CurY - 1;
+            Stepped := True;
+          end;
+        end;
+        if (CurX - 1 >= 0) and (BackRowNext <> nil) then
+        begin
+          CandCost := BackRowNext^[CurX - 1].Cost;
+          if (CandCost >= 0) and (CandCost < BestCost) then
+          begin
+            BestCost := CandCost;
+            BestX := CurX - 1;
+            BestY := CurY + 1;
+            Stepped := True;
+          end;
+        end;
+        if (CurX + 1 < Columns) and (BackRowNext <> nil) then
+        begin
+          CandCost := BackRowNext^[CurX + 1].Cost;
+          if (CandCost >= 0) and (CandCost < BestCost) then
+          begin
+            BestCost := CandCost;
+            BestX := CurX + 1;
+            BestY := CurY + 1;
+            Stepped := True;
+          end;
+        end;
+        if not Stepped then
+        begin
+          WorldObj.ResetPathCells;
+          FCount := 0;
+          Result := False;
+          Exit;
+        end;
+        PathIndex := BestCost;
+        FPoints[Row - 1].X := BestX;
+        FPoints[Row - 1].Y := BestY;
+        Dec(Row);
+      end;
+    end
+    else
+{$ENDIF}
+{$ENDIF}
     while (PathIndex > 0) and (Row > 0) do
     begin
       if FPoints[Row].X - 1 >= 0 then
@@ -1396,6 +2457,12 @@ var
   Track: TXTrackPoint;
   I, Lookahead: Integer;
   Hit: TAffineVector;
+{$IFDEF FPC}
+{$IFNDEF LINUX}
+  CollisionIntf: TXCollisionInterface;
+  StartPos: TAffineVector;
+{$ENDIF}
+{$ENDIF}
 
   // @nested $85F558 GetDirection
   function GetDirection(First, Last: Integer): Byte; // @addr $85F558
@@ -1434,6 +2501,27 @@ begin
     end;
   end;
   Track.AddPoint(TXWorld(FWorld).WorldToPosition(TCellPoint(FEndPoint)));
+{$IFDEF FPC}
+{$IFNDEF LINUX}
+  if gPortSettings.FastPathAndSpatial then
+  begin
+    CollisionIntf := TXCollisionInterface(FCollision);
+    I := 0;
+    while I < Track.GetPointCount - 1 do
+    begin
+      StartPos := Track.GetPointsInfo(I).Position;
+      Lookahead := I + 2;
+      while Lookahead < Track.GetPointCount do
+      begin
+        if CollisionIntf.CheckLine(StartPos, Track.GetPointsInfo(Lookahead).Position, Hit) <> ctsNone then Break;
+        Track.DeletePoint(Lookahead - 1);
+      end;
+      Inc(I);
+    end;
+    Exit;
+  end;
+{$ENDIF}
+{$ENDIF}
   I := 0;
   while I < Track.GetPointCount - 1 do
   begin

@@ -1,9 +1,9 @@
 # OpenCossacks3 Performance Scripts: ShowUnitControl cadence throttle
 # Prevents redundant full-selection GUI rebuilds every GUI tick while keeping
 # 0 ms instant response on 0 <-> >0 transitions, clicks, orders, and button
-# presses, up to 30 Hz (33 ms) during active drag-box selection, and 12.5 Hz
-# (80 ms) steady-state for large selections (>= 32 units). Never skips Call #2
-# after a Call #1 teardown, ensuring zero panel blanking and zero flicker.
+# presses, up to 30 Hz (33 ms) during active drag-box selection, and 5 Hz
+# (200 ms) steady-state for large unchanged selections (>= 32 units). Never
+# skips Call #2 after a Call #1 teardown, ensuring zero panel blanking/flicker.
 
 [hook]
 target_state = ShowUnitControl
@@ -15,23 +15,28 @@ mode = after_line
    begin
       var oc3_c1Cnt : Integer = OC3_GetPickedCount;
       var oc3_c1PrevCnt : Integer = Round(gfloat_gui_update_progress_lasttime);
-      if GameManagerIsSelectionMode and (oc3_c1Cnt > 0) and (oc3_c1PrevCnt > 0) and
+      if (oc3_c1Cnt > 0) and (oc3_c1PrevCnt > 0) and
          (elmHnd <> 0) and (GetGUIElementChildrenCount(elmHnd) > 0) then
       begin
          var oc3_c1Hash : Integer = OC3_GetPickedHash;
          var oc3_c1PrevHash : Integer = GetGUIElementTag(elmHnd);
-         var oc3_c1Now : Integer = OC3_GetWallTimeMs and 16777215;
-         var oc3_c1Last : Integer = Round(gfloat_gui_update_unitcontrol_lasttime);
-         var oc3_c1Elapsed : Integer = oc3_c1Now - oc3_c1Last;
-         if (oc3_c1Elapsed < 0) then
-            oc3_c1Elapsed := oc3_c1Elapsed + 16777216;
-         var oc3_c1MinMs : Integer = 33;
-         if (oc3_c1Cnt = oc3_c1PrevCnt) and (oc3_c1Hash = oc3_c1PrevHash) and (oc3_c1Cnt >= 32) then
-            oc3_c1MinMs := 80;
-         if (oc3_c1Elapsed < oc3_c1MinMs) then
+         var oc3_c1Same : Boolean = (oc3_c1Cnt = oc3_c1PrevCnt) and (oc3_c1Hash = oc3_c1PrevHash);
+         var oc3_c1Drag : Boolean = GameManagerIsSelectionMode;
+         if oc3_c1Drag or (oc3_c1Same and (oc3_c1Cnt >= 32)) then
          begin
-            gbool_gui_update_unitcontrol_skip := False;
-            exit;
+            var oc3_c1Now : Integer = OC3_GetWallTimeMs and 16777215;
+            var oc3_c1Last : Integer = Round(gfloat_gui_update_unitcontrol_lasttime);
+            var oc3_c1Elapsed : Integer = oc3_c1Now - oc3_c1Last;
+            if (oc3_c1Elapsed < 0) then
+               oc3_c1Elapsed := oc3_c1Elapsed + 16777216;
+            var oc3_c1MinMs : Integer = 33;
+            if oc3_c1Same and (oc3_c1Cnt >= 32) then
+               oc3_c1MinMs := 200;
+            if (oc3_c1Elapsed < oc3_c1MinMs) then
+            begin
+               gbool_gui_update_unitcontrol_skip := False;
+               exit;
+            end;
          end;
       end;
       gbool_gui_update_unitcontrol_skip := True;
@@ -79,16 +84,16 @@ begin
          if oc3_changed then
             oc3_minMs := 33
          else if (oc3_curCnt >= 32) then
-            oc3_minMs := 80
+            oc3_minMs := 200
          else
             oc3_minMs := 33;
       end
-      else if (not oc3_deferredTeardown) then
+      else if (not oc3_changed) then
       begin
          if (oc3_curCnt >= 32) then
-            oc3_minMs := 80
-         else if (not oc3_changed) then
-            oc3_minMs := 33;
+            oc3_minMs := 200
+         else if (not oc3_deferredTeardown) then
+            oc3_minMs := 50;
       end;
 
       if (oc3_minMs > 0) and (oc3_elapsedMs < oc3_minMs) then

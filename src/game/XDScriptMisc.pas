@@ -1,13 +1,30 @@
 unit XDScriptMisc;
+{$IFDEF FPC}
+  {$IFNDEF LINUX}
+    {$DEFINE MISC_WIN64_FAST}
+  {$ENDIF}
+{$ENDIF}
 
 // Registration strings preserve the spelling and parameter names exposed to game scripts.
 interface
 
-uses dsUnit, XDMScript, XProject, Math, OSWGeometry, StrUtils, SysUtils, debug, OSWGui, XWideStrUtils, XLocaleTable, XWideTable;
+uses dsUnit, XDMScript, XProject, Math, OSWGeometry, StrUtils, SysUtils, debug, OSWGui, XWideStrUtils, XLocaleTable, XWideTable{$IFDEF MISC_WIN64_FAST}, XSpatialGridFast{$ENDIF};
 
 function RegisterUnit(ScriptUnit: TDSUnit): Boolean; // @addr $608238
 {$IFDEF FPC}
 procedure MiscBmpCacheClear;
+{$ENDIF}
+{$IFDEF MISC_WIN64_FAST}
+procedure MiscInvalidateFastSpatialGrid;
+function MiscSyncFastSpatialGrid(SimTickStamp: Int64): TFastSpatialGrid;
+function MiscFastFindNearestEnemy(CenterX, CenterZ, MinRadius, MaxRadius: Single;
+  SourcePlayer: TObject; KindMask: LongWord; ExcludeObj: TObject;
+  out Res: TSpatialNearestResult): Boolean;
+function MiscFastHasEnemyInRadius(CenterX, CenterZ, Radius: Single;
+  SourcePlayer: TObject; KindMask: LongWord): Boolean;
+function MiscFastQueryObjectsInRadius(CenterX, CenterZ, Radius: Single;
+  TeamMask, RequiredFlags, ExcludedFlags, KindMask: LongWord;
+  UseObjectBounds: Boolean; var OutCount: LongInt): PSpatialLongIntBuf;
 {$ENDIF}
 
 function DScriptExtractFileName(const afile: AnsiString): AnsiString; stdcall; // @addr $60E9F4 @ida "void __stdcall $name(char **a_Result, char * a_afile);"
@@ -318,7 +335,7 @@ implementation
 uses {$IFNDEF LINUX}dsDep, {$ENDIF}XMisc, OSWVectorTypes, {$IFNDEF LINUX}XRegDep, {$ENDIF}Forms,
   {$IFDEF LINUX}DynLibs, FileUtil{$ELSE}Windows{$ENDIF}, OSWRegExpr, OSWUtils, dsBase, OSWMisc, Classes, Graphics, XMath, {$IFDEF LINUX}BMP, {$ENDIF}TGA,
   {$IFNDEF LINUX}XMonitorApi, {$ENDIF}OSWCrossPlatform, Types, XMapCover, XMapGenerator,
-  {$IFNDEF LINUX}ActiveX, ComObj, Variants, TlHelp32, {$ENDIF}dsCommon, dsPasTokenizer, XHardwareUtils, OSWSerializer, OSWApplicationFileIO, OSWFileStream{$IFDEF FPC}, GraphType{$ENDIF}{$IFDEF CPUX86_64}{$IFDEF FPC}, XScriptHandleTable{$ENDIF}{$ENDIF};
+  {$IFNDEF LINUX}ActiveX, ComObj, Variants, TlHelp32, {$ENDIF}dsCommon, dsPasTokenizer, XHardwareUtils, OSWSerializer, OSWApplicationFileIO, OSWFileStream{$IFDEF FPC}, GraphType{$ENDIF}{$IFDEF CPUX86_64}{$IFDEF FPC}, XScriptHandleTable{$ENDIF}{$ENDIF}{$IFDEF MISC_WIN64_FAST}, XPortSettings, OSWPersistentClasses, OSWScene, XGameObject, XPlayer, XSpacePartition{$ENDIF};
 
 function MiscObjToScriptHandle(Obj: TObject): Integer; {$IFDEF FPC}inline;{$ENDIF}
 begin
@@ -774,6 +791,427 @@ end;
 var
   RandomExtKey: Int64; // @addr $9048D4
   gSmallIntStr: array[0..255] of AnsiString;
+  {$IFDEF MISC_WIN64_FAST}
+  gIntStrCache: array[-16..4095] of AnsiString;
+  gBoolStrTrue: AnsiString;
+  gBoolStrFalse: AnsiString;
+  gAsciiLowerLUT: array[0..255] of Byte;
+  gAsciiUpperLUT: array[0..255] of Byte;
+  gIsSingleByteCodePage: Boolean = False;
+  gSpatialSyncInputs: TSpatialUnitInputExArray;
+  gSpatialQueryOut: TSpatialLongIntArray;
+  {$ENDIF}
+
+{$IFDEF MISC_WIN64_FAST}
+procedure MiscFreeSpatialScratch;
+begin
+  gSpatialSyncInputs := nil;
+  gSpatialQueryOut := nil;
+  InvalidateSharedSpatialGrid;
+end;
+
+procedure MiscInvalidateFastSpatialGrid;
+begin
+  InvalidateSharedSpatialGrid;
+end;
+
+function MiscBuildEnemyTeamMask(SourcePlayer: TXPlayer): LongWord; inline;
+var
+  I, EnCount, PIdx: Integer;
+  EnPl: TXPlayer;
+begin
+  Result := 0;
+  if (SourcePlayer = nil) or (SourcePlayer.FEnemies = nil) then
+    Exit;
+  EnCount := SourcePlayer.FEnemies.Count;
+  for I := 0 to EnCount - 1 do
+  begin
+    EnPl := TXPlayer(SourcePlayer.FEnemies.List^[I]);
+    if EnPl <> nil then
+    begin
+      PIdx := EnPl.GetPlayerIndex;
+      if (PIdx >= 0) and (PIdx < SPATIAL_MAX_TEAMS) then
+        Result := Result or (LongWord(1) shl PIdx);
+    end;
+  end;
+end;
+
+function MiscSyncFastSpatialGrid(SimTickStamp: Int64): TFastSpatialGrid;
+var
+  Proj: TXProject;
+  Part: TXSpacePartition;
+  PlayersList: TPersistentObjectList;
+  ObjList: TPersistentObjectList;
+  Pl: TXPlayer;
+  Obj: TXGameObject;
+  WorldW, WorldH, MinX, MinZ, CellSz, PosX, PosZ, BRad: Single;
+  PosPtr: PVector4f;
+  PI, OI, PlCount, ObjCount, TotalCount, NeedCap, TeamIdx, Uid: Integer;
+  WorldTag: PtrUInt;
+  UFlags, UKind: LongWord;
+  Dst: PSpatialUnitInputEx;
+begin
+  Result := nil;
+  if (not gPortSettings.FastPathAndSpatial) or (DMScript = nil) or
+     (DMScript.FProject = nil) then
+    Exit;
+
+  Proj := DMScript.FProject;
+  if (Proj.FPlayers = nil) or (Proj.FPlayers.FItems = nil) then
+    Exit;
+
+  WorldTag := PtrUInt(Proj);
+  if (SimTickStamp >= 0) and IsSharedSpatialGridFresh(SimTickStamp, WorldTag) then
+  begin
+    Result := GetSharedSpatialGrid;
+    Exit;
+  end;
+
+  Part := Proj.GetSpacePartition;
+  if Part <> nil then
+  begin
+    WorldW := Part.FWidth;
+    WorldH := Part.FHeight;
+    if WorldW <= 1.0 then WorldW := 1024.0;
+    if WorldH <= 1.0 then WorldH := 1024.0;
+    MinX := -WorldW * 0.5;
+    MinZ := -WorldH * 0.5;
+    CellSz := Part.FCellWidth;
+    if (CellSz < 4.0) or (CellSz > 32.0) then
+      CellSz := 8.0;
+  end
+  else
+  begin
+    MinX := -512.0;
+    MinZ := -512.0;
+    WorldW := 1024.0;
+    WorldH := 1024.0;
+    CellSz := 8.0;
+  end;
+
+  PlayersList := Proj.FPlayers.FItems;
+  PlCount := PlayersList.Count;
+  TotalCount := 0;
+  for PI := 0 to PlCount - 1 do
+  begin
+    Pl := TXPlayer(PlayersList.List^[PI]);
+    if (Pl <> nil) and (Pl.FObjectPartition <> nil) and
+       (Pl.FObjectPartition.FObjects <> nil) then
+      Inc(TotalCount, Pl.FObjectPartition.FObjects.Count);
+  end;
+
+  NeedCap := TotalCount;
+  if NeedCap < 256 then
+    NeedCap := 256;
+  if Length(gSpatialSyncInputs) < NeedCap then
+    SetLength(gSpatialSyncInputs, NeedCap + (NeedCap shr 2));
+
+  Result := AcquireSharedSpatialGrid(MinX, MinZ, WorldW, WorldH, CellSz, NeedCap);
+
+  TotalCount := 0;
+  for PI := 0 to PlCount - 1 do
+  begin
+    Pl := TXPlayer(PlayersList.List^[PI]);
+    if (Pl = nil) or (Pl.FObjectPartition = nil) or
+       (Pl.FObjectPartition.FObjects = nil) then
+      Continue;
+    TeamIdx := PI;
+    if TeamIdx >= SPATIAL_MAX_TEAMS then
+      TeamIdx := SPATIAL_MAX_TEAMS - 1;
+
+    ObjList := Pl.FObjectPartition.FObjects;
+    ObjCount := ObjList.Count;
+    for OI := 0 to ObjCount - 1 do
+    begin
+      Obj := TXGameObject(ObjList.List^[OI]);
+      if (Obj = nil) or (not Obj.FActive) then
+        Continue;
+
+      { Direct FAbsoluteMatrix^[3] read when clean avoids matrix virtuals }
+      if (not (ocAbsoluteMatrix in Obj.FChanges)) and (Obj.FAbsoluteMatrix <> nil) then
+      begin
+        PosX := Obj.FAbsoluteMatrix^[3][0];
+        PosZ := Obj.FAbsoluteMatrix^[3][2];
+      end
+      else
+      begin
+        PosPtr := Obj.AbsolutePositionAsAddress;
+        PosX := PosPtr^[0];
+        PosZ := PosPtr^[2];
+      end;
+
+      UFlags := UNIT_FLAG_ALIVE;
+      if Obj.FVisible then
+        UFlags := UFlags or UNIT_FLAG_SELECTABLE;
+      if Obj.GetPlayableObject then
+        UFlags := UFlags or UNIT_FLAG_ATTACKABLE;
+      if Obj.FGroup <> nil then
+        UFlags := UFlags or UNIT_FLAG_FORMATION;
+      if Obj.FCollisionParticipation then
+        UFlags := UFlags or UNIT_FLAG_MILITARY;
+
+      UKind := SPATIAL_KIND_OTHER;
+      if Obj.FGroup <> nil then
+        UKind := UKind or SPATIAL_KIND_INFANTRY
+      else if (not Obj.GetPlayableObject) and Obj.FCollisionParticipation then
+        UKind := UKind or SPATIAL_KIND_BUILDING;
+
+      if Obj.FSpatialData <> nil then
+        BRad := TXSpaceChild(Obj.FSpatialData).FRadius
+      else
+        BRad := 0.0;
+
+      Uid := Obj.FUniqueID;
+      if Uid <= 0 then
+        Uid := TotalCount + 1;
+
+      if TotalCount >= Length(gSpatialSyncInputs) then
+        SetLength(gSpatialSyncInputs, Length(gSpatialSyncInputs) * 2);
+
+      Dst := @gSpatialSyncInputs[TotalCount];
+      Dst^.UnitId := Uid;
+      Dst^.PosX := PosX;
+      Dst^.PosY := PosZ;
+      Dst^.BoundRad := BRad;
+      Dst^.Team := Byte(TeamIdx);
+      Dst^.Reserved1 := 0;
+      Dst^.Reserved2 := 0;
+      Dst^.Flags := UFlags;
+      Dst^.KindMask := UKind;
+      Dst^.ObjPtr := Pointer(Obj);
+      Inc(TotalCount);
+    end;
+  end;
+
+  if TotalCount > 0 then
+    Result.RebuildFromUnitsEx(@gSpatialSyncInputs[0], TotalCount)
+  else
+    Result.Clear;
+
+  if SimTickStamp >= 0 then
+    MarkSharedSpatialGridFresh(SimTickStamp, WorldTag);
+end;
+
+function MiscFastFindNearestEnemy(CenterX, CenterZ, MinRadius, MaxRadius: Single;
+  SourcePlayer: TObject; KindMask: LongWord; ExcludeObj: TObject;
+  out Res: TSpatialNearestResult): Boolean;
+var
+  Grid: TFastSpatialGrid;
+  Filter: TSpatialQueryFilter;
+  ExclId: LongInt;
+begin
+  Result := False;
+  Res.Found := False;
+  Res.SlotIndex := SPATIAL_INVALID_INDEX;
+  Res.UnitId := SPATIAL_INVALID_INDEX;
+  Res.ObjPtr := nil;
+  if (not gPortSettings.FastPathAndSpatial) or (SourcePlayer = nil) then
+    Exit;
+  Grid := GetSharedSpatialGrid;
+  if (Grid = nil) or (Grid.UnitCount <= 0) then
+    Exit;
+  Filter.TeamMask := MiscBuildEnemyTeamMask(TXPlayer(SourcePlayer));
+  if Filter.TeamMask = 0 then
+    Exit;
+  Filter.RequiredFlags := UNIT_FLAG_ALIVE or UNIT_FLAG_ATTACKABLE;
+  Filter.ExcludedFlags := UNIT_FLAG_NONE;
+  if (ExcludeObj <> nil) and (TXGameObject(ExcludeObj).FUniqueID > 0) then
+    ExclId := TXGameObject(ExcludeObj).FUniqueID
+  else
+    ExclId := SPATIAL_INVALID_INDEX;
+  Filter.ExcludeUnitId := ExclId;
+  Result := Grid.FindNearestKind(CenterX, CenterZ, MinRadius, MaxRadius,
+    Filter, KindMask, Res);
+end;
+
+function MiscFastHasEnemyInRadius(CenterX, CenterZ, Radius: Single;
+  SourcePlayer: TObject; KindMask: LongWord): Boolean;
+var
+  Grid: TFastSpatialGrid;
+  Filter: TSpatialQueryFilter;
+begin
+  Result := False;
+  if (not gPortSettings.FastPathAndSpatial) or (SourcePlayer = nil) then
+    Exit;
+  Grid := GetSharedSpatialGrid;
+  if (Grid = nil) or (Grid.UnitCount <= 0) then
+    Exit;
+  Filter.TeamMask := MiscBuildEnemyTeamMask(TXPlayer(SourcePlayer));
+  if Filter.TeamMask = 0 then
+    Exit;
+  Filter.RequiredFlags := UNIT_FLAG_ALIVE or UNIT_FLAG_ATTACKABLE;
+  Filter.ExcludedFlags := UNIT_FLAG_NONE;
+  Filter.ExcludeUnitId := SPATIAL_INVALID_INDEX;
+  Result := Grid.HasAnyInRadius(CenterX, CenterZ, Radius, Filter, KindMask);
+end;
+
+function MiscFastQueryObjectsInRadius(CenterX, CenterZ, Radius: Single;
+  TeamMask, RequiredFlags, ExcludedFlags, KindMask: LongWord;
+  UseObjectBounds: Boolean; var OutCount: LongInt): PSpatialLongIntBuf;
+var
+  Grid: TFastSpatialGrid;
+  Filter: TSpatialQueryFilter;
+  Cap: LongInt;
+begin
+  OutCount := 0;
+  Result := nil;
+  if not gPortSettings.FastPathAndSpatial then
+    Exit;
+  Grid := GetSharedSpatialGrid;
+  if (Grid = nil) or (Grid.UnitCount <= 0) then
+    Exit;
+  Cap := Grid.UnitCount;
+  if Length(gSpatialQueryOut) < Cap then
+    SetLength(gSpatialQueryOut, Cap + (Cap shr 2));
+  Filter.TeamMask := TeamMask;
+  Filter.RequiredFlags := RequiredFlags;
+  Filter.ExcludedFlags := ExcludedFlags;
+  Filter.ExcludeUnitId := SPATIAL_INVALID_INDEX;
+  if UseObjectBounds then
+    OutCount := Grid.QueryRadiusWithBounds(CenterX, CenterZ, Radius, Filter,
+      KindMask, gSpatialQueryOut, Length(gSpatialQueryOut), True)
+  else
+    OutCount := Grid.QueryRadiusKind(CenterX, CenterZ, 0.0, Radius, Filter,
+      KindMask, gSpatialQueryOut, Length(gSpatialQueryOut), True, True);
+  if OutCount > 0 then
+    Result := @gSpatialQueryOut[0];
+end;
+
+procedure SkipQuotedTokenSBCS(var P: PByte; QuoteByte: Byte); inline;
+begin
+  Inc(P);
+  while P^ <> 0 do
+  begin
+    if P^ = QuoteByte then
+    begin
+      Inc(P);
+      if P^ <> QuoteByte then
+        Exit;
+    end;
+    Inc(P);
+  end;
+end;
+
+function FastIsDelimiterCharExistsSBCS(const Value: AnsiString; Delim: Char): Boolean; inline;
+var
+  P: PByte;
+  Target: Byte;
+begin
+  Result := False;
+  if Length(Value) = 0 then
+    Exit;
+  P := PByte(Pointer(Value));
+  Target := Byte(Delim);
+  while (P^ >= 1) and (P^ <= 32) do
+    Inc(P);
+  while P^ <> 0 do
+  begin
+    if P^ = Target then
+    begin
+      Result := True;
+      Exit;
+    end;
+    Inc(P);
+  end;
+end;
+
+function FastGetDelimiterStringCountSBCS(const Value: AnsiString;
+  Sep, Quote: Char): Integer; inline;
+var
+  P: PByte;
+  SepByte, QuoteByte: Byte;
+begin
+  Result := 0;
+  if Length(Value) = 0 then
+    Exit;
+  P := PByte(Pointer(Value));
+  SepByte := Byte(Sep);
+  QuoteByte := Byte(Quote);
+  while (P^ >= 1) and (P^ <= 32) do
+    Inc(P);
+  while P^ <> 0 do
+  begin
+    if P^ = QuoteByte then
+      SkipQuotedTokenSBCS(P, QuoteByte)
+    else
+    begin
+      while (P^ > 32) and (P^ <> SepByte) do
+        Inc(P);
+    end;
+    Inc(Result);
+    while (P^ >= 1) and (P^ <= 32) do
+      Inc(P);
+    if P^ = SepByte then
+    begin
+      if (P + 1)^ = 0 then
+        Inc(Result);
+      Inc(P);
+      while (P^ >= 1) and (P^ <= 32) do
+        Inc(P);
+    end;
+  end;
+end;
+
+function FastGetDelimiterStringByIndexSBCS(const Value: AnsiString;
+  Sep, Quote: Char; TargetIndex: Integer): AnsiString;
+var
+  P, StartP: PByte;
+  PC: PChar;
+  SepByte, QuoteByte: Byte;
+  ItemIndex: Integer;
+begin
+  Result := '';
+  if (TargetIndex < 0) or (Length(Value) = 0) then
+    Exit;
+  ItemIndex := 0;
+  P := PByte(Pointer(Value));
+  SepByte := Byte(Sep);
+  QuoteByte := Byte(Quote);
+  while (P^ >= 1) and (P^ <= 32) do
+    Inc(P);
+  while P^ <> 0 do
+  begin
+    if ItemIndex = TargetIndex then
+    begin
+      if P^ = QuoteByte then
+      begin
+        PC := PChar(P);
+        Result := AnsiExtractQuotedStr(PC, Quote);
+      end
+      else
+      begin
+        StartP := P;
+        while (P^ > 32) and (P^ <> SepByte) do
+          Inc(P);
+        SetString(Result, PChar(StartP), Integer(PtrUInt(P) - PtrUInt(StartP)));
+      end;
+      Exit;
+    end;
+    if P^ = QuoteByte then
+      SkipQuotedTokenSBCS(P, QuoteByte)
+    else
+    begin
+      while (P^ > 32) and (P^ <> SepByte) do
+        Inc(P);
+    end;
+    Inc(ItemIndex);
+    while (P^ >= 1) and (P^ <= 32) do
+      Inc(P);
+    if P^ = SepByte then
+    begin
+      if (P + 1)^ = 0 then
+      begin
+        if ItemIndex = TargetIndex then
+          Exit;
+        Inc(ItemIndex);
+      end;
+      Inc(P);
+      while (P^ >= 1) and (P^ <= 32) do
+        Inc(P);
+    end;
+  end;
+end;
+{$ENDIF}
 
 function FastAsciiPosEx(const SubStr, Source: AnsiString; PosFrom: Integer): Integer; {$IFDEF FPC}inline;{$ENDIF}
 var
@@ -789,6 +1227,43 @@ begin
   if PosFrom - 1 > MaxStart then Exit;
   PSub := PByte(Pointer(SubStr));
   PSrc := PByte(Pointer(Source));
+  {$IFDEF MISC_WIN64_FAST}
+  if gPortSettings.FastPathAndSpatial then
+  begin
+    FirstSub := gAsciiLowerLUT[PSub^];
+    if SubLen = 1 then
+    begin
+      for I := PosFrom - 1 to MaxStart do
+        if gAsciiLowerLUT[PByteArray(PSrc)^[I]] = FirstSub then
+        begin
+          Result := I + 1;
+          Exit;
+        end;
+      Exit;
+    end;
+    for I := PosFrom - 1 to MaxStart do
+    begin
+      if gAsciiLowerLUT[PByteArray(PSrc)^[I]] = FirstSub then
+      begin
+        J := 1;
+        while J < SubLen do
+        begin
+          CSrc := PByteArray(PSrc)^[I + J];
+          CSub := PByteArray(PSub)^[J];
+          if (CSrc <> CSub) and (gAsciiLowerLUT[CSrc] <> gAsciiLowerLUT[CSub]) then
+            Break;
+          Inc(J);
+        end;
+        if J = SubLen then
+        begin
+          Result := I + 1;
+          Exit;
+        end;
+      end;
+    end;
+    Exit;
+  end;
+  {$ENDIF}
   FirstSub := PSub^;
   if (FirstSub >= Ord('A')) and (FirstSub <= Ord('Z')) then Inc(FirstSub, 32);
   for I := PosFrom - 1 to MaxStart do
@@ -1354,6 +1829,20 @@ end;
 { @routine $60DDEC DScriptIsGameObjectByHandle }
 function DScriptIsGameObjectByHandle(gohandle: Integer): Boolean; stdcall;
 begin
+  {$IFDEF MISC_WIN64_FAST}
+  if gPortSettings.FastPathAndSpatial then
+  begin
+    if gohandle <= 0 then
+    begin
+      Result := False;
+      Exit;
+    end;
+    {$IFDEF CPUX86_64}
+    Result := ScriptHandleToObj(TScriptHandle(gohandle), TXGameObject) <> nil;
+    Exit;
+    {$ENDIF}
+  end;
+  {$ENDIF}
   Result := DMScript.GetGameObjectByHandle(gohandle) <> nil;
 end;
 { @end $60DDEC }
@@ -1361,6 +1850,16 @@ end;
 { @routine $60DE08 DScriptIsGroupByHandle }
 function DScriptIsGroupByHandle(grhandle: Integer): Boolean; stdcall;
 begin
+  {$IFDEF MISC_WIN64_FAST}
+  if gPortSettings.FastPathAndSpatial then
+  begin
+    if (LongWord(grhandle) and LongWord($80008000)) <> LongWord($80008000) then
+    begin
+      Result := False;
+      Exit;
+    end;
+  end;
+  {$ENDIF}
   Result := DMScript.GetGroupByHandle(grhandle) <> nil;
 end;
 { @end $60DE08 }
@@ -1368,6 +1867,20 @@ end;
 { @routine $60DE24 DScriptIsPlayerByHandle }
 function DScriptIsPlayerByHandle(plhandle: Integer): Boolean; stdcall;
 begin
+  {$IFDEF MISC_WIN64_FAST}
+  if gPortSettings.FastPathAndSpatial then
+  begin
+    if plhandle <= 0 then
+    begin
+      Result := False;
+      Exit;
+    end;
+    {$IFDEF CPUX86_64}
+    Result := ScriptHandleToObj(TScriptHandle(plhandle), TXPlayer) <> nil;
+    Exit;
+    {$ENDIF}
+  end;
+  {$ENDIF}
   Result := DMScript.GetPlayerByHandle(plhandle) <> nil;
 end;
 { @end $60DE24 }
@@ -1414,7 +1927,43 @@ end;
 
 { @routine $60DEA0 DScriptSameText }
 function DScriptSameText(const s1: AnsiString; const s2: AnsiString): Boolean; stdcall;
+{$IFDEF MISC_WIN64_FAST}
+var
+  Len, I: Integer;
+  P1, P2: PByte;
+  B1, B2: Byte;
+{$ENDIF}
 begin
+  {$IFDEF MISC_WIN64_FAST}
+  if gPortSettings.FastPathAndSpatial then
+  begin
+    if Pointer(s1) = Pointer(s2) then
+    begin
+      Result := True;
+      Exit;
+    end;
+    Len := Length(s1);
+    if Len <> Length(s2) then
+    begin
+      Result := False;
+      Exit;
+    end;
+    P1 := PByte(Pointer(s1));
+    P2 := PByte(Pointer(s2));
+    for I := 0 to Len - 1 do
+    begin
+      B1 := PByteArray(P1)^[I];
+      B2 := PByteArray(P2)^[I];
+      if (B1 <> B2) and (gAsciiLowerLUT[B1] <> gAsciiLowerLUT[B2]) then
+      begin
+        Result := False;
+        Exit;
+      end;
+    end;
+    Result := True;
+    Exit;
+  end;
+  {$ENDIF}
   Result := SameText(s1, s2);
 end;
 { @end $60DEA0 }
@@ -1463,14 +2012,58 @@ end;
 
 { @routine $60E044 DScriptStrToUpperCase }
 function DScriptStrToUpperCase(const str: AnsiString): AnsiString; stdcall;
+{$IFDEF MISC_WIN64_FAST}
+var
+  Len, I: Integer;
+  SrcP, DstP: PByte;
+{$ENDIF}
 begin
+  {$IFDEF MISC_WIN64_FAST}
+  if gPortSettings.FastPathAndSpatial then
+  begin
+    Len := Length(str);
+    if Len = 0 then
+    begin
+      Result := '';
+      Exit;
+    end;
+    SetLength(Result, Len);
+    SrcP := PByte(Pointer(str));
+    DstP := PByte(Pointer(Result));
+    for I := 0 to Len - 1 do
+      PByteArray(DstP)^[I] := gAsciiUpperLUT[PByteArray(SrcP)^[I]];
+    Exit;
+  end;
+  {$ENDIF}
   Result := UpperCase(str);
 end;
 { @end $60E044 }
 
 { @routine $60E058 DScriptStrToLowerCase }
 function DScriptStrToLowerCase(const str: AnsiString): AnsiString; stdcall;
+{$IFDEF MISC_WIN64_FAST}
+var
+  Len, I: Integer;
+  SrcP, DstP: PByte;
+{$ENDIF}
 begin
+  {$IFDEF MISC_WIN64_FAST}
+  if gPortSettings.FastPathAndSpatial then
+  begin
+    Len := Length(str);
+    if Len = 0 then
+    begin
+      Result := '';
+      Exit;
+    end;
+    SetLength(Result, Len);
+    SrcP := PByte(Pointer(str));
+    DstP := PByte(Pointer(Result));
+    for I := 0 to Len - 1 do
+      PByteArray(DstP)^[I] := gAsciiLowerLUT[PByteArray(SrcP)^[I]];
+    Exit;
+  end;
+  {$ENDIF}
   Result := LowerCase(str);
 end;
 { @end $60E058 }
@@ -1525,6 +2118,13 @@ end;
 { @routine $60E140 DScriptIntToStr }
 function DScriptIntToStr(val: Integer): AnsiString; stdcall;
 begin
+  {$IFDEF MISC_WIN64_FAST}
+  if gPortSettings.FastPathAndSpatial and (val >= -16) and (val <= 4095) then
+  begin
+    Result := gIntStrCache[val];
+    Exit;
+  end;
+  {$ENDIF}
   if Cardinal(val) <= 255 then
     Result := gSmallIntStr[val]
   else
@@ -1535,6 +2135,16 @@ end;
 { @routine $60E154 DScriptBoolToStr }
 function DScriptBoolToStr(val: Boolean): AnsiString; stdcall;
 begin
+  {$IFDEF MISC_WIN64_FAST}
+  if gPortSettings.FastPathAndSpatial then
+  begin
+    if val then
+      Result := gBoolStrTrue
+    else
+      Result := gBoolStrFalse;
+    Exit;
+  end;
+  {$ENDIF}
   Result := BoolToStr(val, True);
 end;
 { @end $60E154 }
@@ -1548,7 +2158,50 @@ end;
 
 { @routine $60E184 DScriptStrToInt }
 function DScriptStrToInt(const val: AnsiString): Integer; stdcall;
+{$IFDEF MISC_WIN64_FAST}
+var
+  Len, I, StartIdx, Acc: Integer;
+  P: PByte;
+  Neg: Boolean;
+  Ch: Byte;
+{$ENDIF}
 begin
+  {$IFDEF MISC_WIN64_FAST}
+  if gPortSettings.FastPathAndSpatial then
+  begin
+    Len := Length(val);
+    if (Len > 0) and (Len <= 10) then
+    begin
+      P := PByte(Pointer(val));
+      Neg := P^ = Ord('-');
+      if Neg then
+        StartIdx := 1
+      else
+        StartIdx := 0;
+      if (Len > StartIdx) and ((Len - StartIdx) <= 9) then
+      begin
+        Acc := 0;
+        I := StartIdx;
+        while I < Len do
+        begin
+          Ch := PByteArray(P)^[I];
+          if (Ch < Ord('0')) or (Ch > Ord('9')) then
+            Break;
+          Acc := Acc * 10 + Integer(Ch - Ord('0'));
+          Inc(I);
+        end;
+        if I = Len then
+        begin
+          if Neg then
+            Result := -Acc
+          else
+            Result := Acc;
+          Exit;
+        end;
+      end;
+    end;
+  end;
+  {$ENDIF}
   Result := StrToIntDef(val, 0);
 end;
 { @end $60E184 }
@@ -1809,7 +2462,23 @@ function DScriptVectorAngle(x1: Single; y1: Single; z1: Single; x2: Single; y2: 
 var
   A: TVector3f;
   B: TVector3f;
+  {$IFDEF MISC_WIN64_FAST}
+  AX, AY, AZ, BX, BY, BZ: Double;
+  CosVal: Single;
+  {$ENDIF}
 begin
+  {$IFDEF MISC_WIN64_FAST}
+  if gPortSettings.FastPathAndSpatial then
+  begin
+    AX := x1; AY := y1; AZ := z1;
+    BX := x2; BY := y2; BZ := z2;
+    CosVal := (AX * BX + AY * BY + AZ * BZ) /
+      System.Sqrt((AX * AX + AY * AY + AZ * AZ) *
+                  (BX * BX + BY * BY + BZ * BZ));
+    Result := RadToDeg(ArcCos(CosVal));
+    Exit;
+  end;
+  {$ENDIF}
   A := AffineVectorMake(x1, y1, z1);
   B := AffineVectorMake(x2, y2, z2);
   Result := RadToDeg(ArcCos(VectorAngleCosine(A, B)));
@@ -1822,6 +2491,13 @@ var
   A: TVector3f;
   B: TVector3f;
 begin
+  {$IFDEF MISC_WIN64_FAST}
+  if gPortSettings.FastPathAndSpatial then
+  begin
+    Result := x1 * x2 + y1 * y2 + z1 * z2;
+    Exit;
+  end;
+  {$ENDIF}
   A := AffineVectorMake(x1, y1, z1);
   B := AffineVectorMake(x2, y2, z2);
   Result := VectorDotProduct(A, B);
@@ -1833,6 +2509,15 @@ procedure DScriptVectorCross(x1: Single; y1: Single; z1: Single; x2: Single; y2:
 var
   A, B, Cross: TAffineVector;
 begin
+  {$IFDEF MISC_WIN64_FAST}
+  if gPortSettings.FastPathAndSpatial then
+  begin
+    rx := y1 * z2 - z1 * y2;
+    ry := z1 * x2 - x1 * z2;
+    rz := x1 * y2 - y1 * x2;
+    Exit;
+  end;
+  {$ENDIF}
   A := AffineVectorMake(x1, y1, z1);
   B := AffineVectorMake(x2, y2, z2);
   Cross := VectorCrossProduct(A, B);
@@ -1847,7 +2532,20 @@ function DScriptVectorDistance(x1: Single; y1: Single; z1: Single; x2: Single; y
 var
   A: TAffineVector;
   B: TAffineVector;
+  {$IFDEF MISC_WIN64_FAST}
+  DX, DY, DZ: Single;
+  {$ENDIF}
 begin
+  {$IFDEF MISC_WIN64_FAST}
+  if gPortSettings.FastPathAndSpatial then
+  begin
+    DX := x1 - x2;
+    DY := y1 - y2;
+    DZ := z1 - z2;
+    Result := System.Sqrt(DX * DX + DY * DY + DZ * DZ);
+    Exit;
+  end;
+  {$ENDIF}
   A := AffineVectorMake(x1, y1, z1);
   B := AffineVectorMake(x2, y2, z2);
   Result := VectorDistance(A, B);
@@ -1857,6 +2555,13 @@ end;
 { @routine $60E5B8 DScriptVectorLength }
 function DScriptVectorLength(x1, y1, z1: Single): Single; stdcall;
 begin
+  {$IFDEF MISC_WIN64_FAST}
+  if gPortSettings.FastPathAndSpatial then
+  begin
+    Result := System.Sqrt(x1 * x1 + y1 * y1 + z1 * z1);
+    Exit;
+  end;
+  {$ENDIF}
   Result := OSWGeometry.VectorLength(x1, y1, z1);
 end;
 { @end $60E5B8 }
@@ -1865,8 +2570,22 @@ end;
 procedure DScriptVectorRotateX(var x1, y1, z1: Single; angle: Single); stdcall;
 var
   V: TAffineVector;
+  {$IFDEF MISC_WIN64_FAST}
+  S, C, VY, VZ: Single;
+  {$ENDIF}
 begin
   if angle = 0 then Exit;
+  {$IFDEF MISC_WIN64_FAST}
+  if gPortSettings.FastPathAndSpatial then
+  begin
+    OSWGeometry.SinCos(OSWGeometry.DegToRad(angle), S, C);
+    VY := y1;
+    VZ := z1;
+    y1 := C * VY + S * VZ;
+    z1 := C * VZ - S * VY;
+    Exit;
+  end;
+  {$ENDIF}
   V := AffineVectorMake(x1, y1, z1);
   V := VectorRotateAroundX(V, OSWGeometry.DegToRad(angle));
   x1 := V[0];
@@ -1879,8 +2598,22 @@ end;
 procedure DScriptVectorRotateY(var x1, y1, z1: Single; angle: Single); stdcall;
 var
   V: TAffineVector;
+  {$IFDEF MISC_WIN64_FAST}
+  S, C, VX, VZ: Single;
+  {$ENDIF}
 begin
   if angle = 0 then Exit;
+  {$IFDEF MISC_WIN64_FAST}
+  if gPortSettings.FastPathAndSpatial then
+  begin
+    OSWGeometry.SinCos(OSWGeometry.DegToRad(angle), S, C);
+    VX := x1;
+    VZ := z1;
+    x1 := C * VX + S * VZ;
+    z1 := C * VZ - S * VX;
+    Exit;
+  end;
+  {$ENDIF}
   V := AffineVectorMake(x1, y1, z1);
   V := VectorRotateAroundY(V, OSWGeometry.DegToRad(angle));
   x1 := V[0];
@@ -1893,8 +2626,22 @@ end;
 procedure DScriptVectorRotateZ(var x1, y1, z1: Single; angle: Single); stdcall;
 var
   V: TAffineVector;
+  {$IFDEF MISC_WIN64_FAST}
+  S, C, VX, VY: Single;
+  {$ENDIF}
 begin
   if angle = 0 then Exit;
+  {$IFDEF MISC_WIN64_FAST}
+  if gPortSettings.FastPathAndSpatial then
+  begin
+    OSWGeometry.SinCos(OSWGeometry.DegToRad(angle), S, C);
+    VX := x1;
+    VY := y1;
+    x1 := C * VX + S * VY;
+    y1 := C * VY - S * VX;
+    Exit;
+  end;
+  {$ENDIF}
   V := AffineVectorMake(x1, y1, z1);
   V := VectorRotateAroundZ(V, OSWGeometry.DegToRad(angle));
   x1 := V[0];
@@ -1951,7 +2698,20 @@ end;
 procedure DScriptVectorReflect(var vx: Single; var vy: Single; var vz: Single; nx: Single; ny: Single; nz: Single); stdcall;
 var
   Reflected: TAffineVector;
+  {$IFDEF MISC_WIN64_FAST}
+  Scale: Single;
+  {$ENDIF}
 begin
+  {$IFDEF MISC_WIN64_FAST}
+  if gPortSettings.FastPathAndSpatial then
+  begin
+    Scale := -2.0 * (vx * nx + vy * ny + vz * nz);
+    vx := vx + Scale * nx;
+    vy := vy + Scale * ny;
+    vz := vz + Scale * nz;
+    Exit;
+  end;
+  {$ENDIF}
   Reflected := VectorReflect(AffineVectorMake(vx, vy, vz), AffineVectorMake(nx, ny, nz));
   vx := Reflected[0];
   vy := Reflected[1];
@@ -1973,7 +2733,35 @@ end;
 procedure DScriptPointLineClosestPoint(const px, py, pz, lpx, ply, lpz, ldx, ldy, ldz: Single; var x, y, z: Single); stdcall;
 var
   ClosestPoint: TAffineVector;
+  {$IFDEF MISC_WIN64_FAST}
+  C1S, C2S, TS: Single;
+  C1, C2, TVal: Double;
+  {$ENDIF}
 begin
+  {$IFDEF MISC_WIN64_FAST}
+  if gPortSettings.FastPathAndSpatial then
+  begin
+    C1S := (px - lpx) * ldx + (py - ply) * ldy + (pz - lpz) * ldz;
+    C2S := ldx * ldx + ldy * ldy + ldz * ldz;
+    C1 := C1S;
+    C2 := C2S;
+    if C2 = 0.0 then
+    begin
+      x := lpx;
+      y := ply;
+      z := lpz;
+    end
+    else
+    begin
+      TVal := C1 / C2;
+      TS := TVal;
+      x := lpx + ldx * TS;
+      y := ply + ldy * TS;
+      z := lpz + ldz * TS;
+    end;
+    Exit;
+  end;
+  {$ENDIF}
   ClosestPoint := PointLineClosestPoint(AffineVectorMake(px, py, pz),
     AffineVectorMake(lpx, ply, lpz), AffineVectorMake(ldx, ldy, ldz));
   x := ClosestPoint[0];
@@ -1986,7 +2774,41 @@ end;
 function DScriptGetAngleToPosition(const x: Single; const y: Single; const z: Single; const tx: Single; const ty: Single; const tz: Single; const nulldirx: Single; const nulldiry: Single; const nulldirz: Single): Single; stdcall;
 var
   Origin, Target, Direction, Reference: TAffineVector;
+  {$IFDEF MISC_WIN64_FAST}
+  DXS, DYS, DZS, CosVal: Single;
+  DX, DY, DZ, RX, RY, RZ, DirLenSq, RefLenSq, Prod: Double;
+  {$ENDIF}
 begin
+  {$IFDEF MISC_WIN64_FAST}
+  { Single-Sqrt collapse skips intermediate Single normalization rounding (~1 ULP);
+    strictly gated by not gSimDecoupleBlocked so MP/replays remain bit-exact. }
+  if gPortSettings.FastPathAndSpatial and (not gSimDecoupleBlocked) then
+  begin
+    DXS := tx - x;
+    DYS := ty - y;
+    DZS := tz - z;
+    DX := DXS;
+    DY := DYS;
+    DZ := DZS;
+    RX := nulldirx;
+    RY := nulldiry;
+    RZ := nulldirz;
+    DirLenSq := DX * DX + DY * DY + DZ * DZ;
+    RefLenSq := RX * RX + RY * RY + RZ * RZ;
+    Prod := RefLenSq * DirLenSq;
+    if Prod > 0.0 then
+    begin
+      CosVal := (RX * DX + RY * DY + RZ * DZ) / System.Sqrt(Prod);
+      if CosVal > 1.0 then CosVal := 1.0
+      else if CosVal < -1.0 then CosVal := -1.0;
+      Result := ArcCos(CosVal);
+      if (RZ * DX - RX * DZ) < 0.0 then
+        Result := 2 * Pi - Result;
+      Result := RadToDeg(Result);
+      Exit;
+    end;
+  end;
+  {$ENDIF}
   Reference := AffineVectorMake(nulldirx, nulldiry, nulldirz);
   Origin := AffineVectorMake(x, y, z);
   Target := AffineVectorMake(tx, ty, tz);
@@ -2558,6 +3380,13 @@ end;
 { @routine $60F600 DScriptIsDelimiterCharExists }
 function DScriptIsDelimiterCharExists(const value: AnsiString; const delimiter: Char): Boolean; stdcall;
 begin
+  {$IFDEF MISC_WIN64_FAST}
+  if gPortSettings.FastPathAndSpatial and gIsSingleByteCodePage then
+  begin
+    Result := FastIsDelimiterCharExistsSBCS(value, delimiter);
+    Exit;
+  end;
+  {$ENDIF}
   Result := IsDelimiterCharExists(value, delimiter);
 end;
 { @end $60F600 }
@@ -2565,6 +3394,13 @@ end;
 { @routine $60F614 DScriptGetDelimiterStringCount }
 function DScriptGetDelimiterStringCount(const value: AnsiString; const delimiter, quotechar: Char): Integer; stdcall;
 begin
+  {$IFDEF MISC_WIN64_FAST}
+  if gPortSettings.FastPathAndSpatial and gIsSingleByteCodePage then
+  begin
+    Result := FastGetDelimiterStringCountSBCS(value, delimiter, quotechar);
+    Exit;
+  end;
+  {$ENDIF}
   Result := GetDelimiterStringCount(value, delimiter, quotechar);
 end;
 { @end $60F614 }
@@ -2572,6 +3408,13 @@ end;
 { @routine $60F62C DScriptGetDelimiterStringByIndex }
 function DScriptGetDelimiterStringByIndex(const value: AnsiString; const delimiter: Char; const quotechar: Char; index: Integer): AnsiString; stdcall;
 begin
+  {$IFDEF MISC_WIN64_FAST}
+  if gPortSettings.FastPathAndSpatial and gIsSingleByteCodePage then
+  begin
+    Result := FastGetDelimiterStringByIndexSBCS(value, delimiter, quotechar, index);
+    Exit;
+  end;
+  {$ENDIF}
   Result := GetDelimiterStringByIndex(value, delimiter, quotechar, index);
 end;
 { @end $60F62C }
@@ -2746,6 +3589,10 @@ end;
 function DScriptIsPointInHex(const px, py, x0, y0, x1, y1, x2, y2, x3, y3, x4, y4, x5, y5: Single): Boolean; stdcall;
 var
   XCoords, YCoords: array[0..5] of Single;
+  {$IFDEF MISC_WIN64_FAST}
+  I, J: Integer;
+  MinX, MaxX, MinY, MaxY: Single;
+  {$ENDIF}
 begin
   XCoords[0] := x0;
   YCoords[0] := y0;
@@ -2759,6 +3606,37 @@ begin
   YCoords[4] := y4;
   XCoords[5] := x5;
   YCoords[5] := y5;
+  {$IFDEF MISC_WIN64_FAST}
+  if gPortSettings.FastPathAndSpatial then
+  begin
+    MinX := x0; MaxX := x0;
+    MinY := y0; MaxY := y0;
+    for I := 1 to 5 do
+    begin
+      if XCoords[I] < MinX then MinX := XCoords[I]
+      else if XCoords[I] > MaxX then MaxX := XCoords[I];
+      if YCoords[I] < MinY then MinY := YCoords[I]
+      else if YCoords[I] > MaxY then MaxY := YCoords[I];
+    end;
+    if (px < MinX) or (px > MaxX) or (py < MinY) or (py > MaxY) then
+    begin
+      Result := False;
+      Exit;
+    end;
+    Result := False;
+    J := 5;
+    for I := 0 to 5 do
+    begin
+      if (((YCoords[I] <= py) and (py < YCoords[J])) or
+          ((YCoords[J] <= py) and (py < YCoords[I]))) and
+         (px < (XCoords[J] - XCoords[I]) * (py - YCoords[I]) /
+           (YCoords[J] - YCoords[I]) + XCoords[I]) then
+        Result := not Result;
+      J := I;
+    end;
+    Exit;
+  end;
+  {$ENDIF}
   Result := PointInPolygon(XCoords, YCoords, px, py);
 end;
 { @end $60F9E0 }
@@ -2768,6 +3646,15 @@ function DScriptGetTriangleArea(const x0, y0, x1, y1, x2, y2: Single): Single; s
 var
   A, B, C: TAffineVector;
 begin
+  {$IFDEF MISC_WIN64_FAST}
+  if gPortSettings.FastPathAndSpatial then
+  begin
+    { 3D vectors (x, 0, y) have cross product (0, (y1-y0)*(x2-x0) - (x1-x0)*(y2-y0), 0),
+      so 0.5 * VectorLength(Cross) = 0.5 * Abs(CrossY) with zero Sqrt. }
+    Result := 0.5 * Abs((y1 - y0) * (x2 - x0) - (x1 - x0) * (y2 - y0));
+    Exit;
+  end;
+  {$ENDIF}
   A := AffineVectorMake(x0, 0, y0);
   B := AffineVectorMake(x1, 0, y1);
   C := AffineVectorMake(x2, 0, y2);
@@ -4210,6 +5097,9 @@ end;
 procedure InitMiscFastTables;
 var
   I: Integer;
+  {$IFDEF MISC_WIN64_FAST}
+  CPInfo: TCPInfo;
+  {$ENDIF}
 begin
   for I := 0 to 255 do
   begin
@@ -4217,7 +5107,25 @@ begin
     {$IFDEF FPC}
     gByteToUnitSingle[I] := I / 255;
     {$ENDIF}
+    {$IFDEF MISC_WIN64_FAST}
+    if (I >= Ord('A')) and (I <= Ord('Z')) then
+      gAsciiLowerLUT[I] := Byte(I + 32)
+    else
+      gAsciiLowerLUT[I] := Byte(I);
+    if (I >= Ord('a')) and (I <= Ord('z')) then
+      gAsciiUpperLUT[I] := Byte(I - 32)
+    else
+      gAsciiUpperLUT[I] := Byte(I);
+    {$ENDIF}
   end;
+  {$IFDEF MISC_WIN64_FAST}
+  for I := -16 to 4095 do
+    gIntStrCache[I] := IntToStr(I);
+  gBoolStrTrue := BoolToStr(True, True);
+  gBoolStrFalse := BoolToStr(False, True);
+  FillChar(CPInfo, SizeOf(CPInfo), 0);
+  gIsSingleByteCodePage := GetCPInfo(CP_ACP, CPInfo) and (CPInfo.MaxCharSize = 1);
+  {$ENDIF}
   {$IFDEF FPC}
   MiscBmpCacheClear;
   {$ENDIF}
@@ -4229,6 +5137,9 @@ initialization
   RandomExtKey := $AB2A51;
   InitMiscFastTables;
 finalization
+  {$IFDEF MISC_WIN64_FAST}
+  MiscFreeSpatialScratch;
+  {$ENDIF}
   {$IFDEF FPC}
   MiscBmpCacheClear;
   {$ENDIF}

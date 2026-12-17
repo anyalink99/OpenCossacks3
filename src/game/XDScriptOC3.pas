@@ -99,7 +99,7 @@ const
   { 11-Language Localization Tables (en, ru, uk, de, fr, pl, es, it, cs, po, tu)
     Stored as raw UTF-8 bytes and converted at runtime to the exact Windows ANSI
     code page expected by Cossacks 3 bitmap fonts (CP1251/1250/1254/1252). }
-  cOC3LocTable: array[0..50] of TOC3LocEntry = (
+  cOC3LocTable: array[0..54] of TOC3LocEntry = (
     (Key: 'tab.engine'; Text: (
       'Engine',    { en }
       'Движок',    { ru }
@@ -752,6 +752,58 @@ const
       'Optimalizace skriptů',       { cs }
       'Otimização de scripts',      { po }
       'Betik Performans İyileştirme'{ tu }
+    )),
+    (Key: 'mod.mt_sim_pool'; Text: (
+      'Multithreaded Sim Pool',      { en }
+      'Многопоточная симуляция',     { ru }
+      'Багатопотокова симуляція',    { uk }
+      'Multithread-Simulation',      { de }
+      'Simulation multithread',      { fr }
+      'Wielowątkowa symulacja',      { pl }
+      'Simulación multihilo',        { es }
+      'Simulazione multithread',     { it }
+      'Vícevláknová simulace',       { cs }
+      'Simulação multithread',       { po }
+      'Çok İş Parçacıklı Sim.'       { tu }
+    )),
+    (Key: 'mod.fast_parser_io'; Text: (
+      'Fast Asset Parser & I/O',     { en }
+      'Быстрый парсер и ввод-вывод', { ru }
+      'Швидкий парсер та ввід-вивід',{ uk }
+      'Schneller Parser & E/A',      { de }
+      'Parseur et E/S rapides',      { fr }
+      'Szybki parser i we/wy',       { pl }
+      'Analizador y E/S rápidos',    { es }
+      'Parser e I/O veloci',         { it }
+      'Rychlý parser a I/O',         { cs }
+      'Parser e E/S rápidos',        { po }
+      'Hızlı Ayrıştırıcı ve G/Ç'     { tu }
+    )),
+    (Key: 'mod.fast_minimap'; Text: (
+      'Fast Minimap Renderer',       { en }
+      'Быстрая миникарта',           { ru }
+      'Швидка мінікарта',            { uk }
+      'Schnelle Minimap',            { de }
+      'Minicarte rapide',            { fr }
+      'Szybka minimapa',             { pl }
+      'Minimapa rápido',             { es }
+      'Minimappa veloce',            { it }
+      'Rychlá minimapa',             { cs }
+      'Minimapa rápido',             { po }
+      'Hızlı Mini Harita'            { tu }
+    )),
+    (Key: 'mod.fast_path_spatial'; Text: (
+      'Fast Pathing & Spatial Grid', { en }
+      'Быстрый поиск пути и сетка',  { ru }
+      'Швидкий пошук шляху й сітка', { uk }
+      'Schnelle Wegfindung & Grid',  { de }
+      'Pathfinding et grille rapide',{ fr }
+      'Szybkie ścieżki i siatka',    { pl }
+      'Rutas y malla rápida',        { es }
+      'Pathfinding e griglia veloce',{ it }
+      'Rychlé hledání cest a mřížka',{ cs }
+      'Rotas e grelha rápida',       { po }
+      'Hızlı Yol Bulma ve Izgara'    { tu }
     ))
   );
 
@@ -1044,6 +1096,14 @@ begin
     Result := S^.IdleMovementFastPath
   else if (K = 'perf_scripts') or (K = 'perfscripts') or (K = 'modperfscripts') then
     Result := S^.ModPerfScripts
+  else if (K = 'mt_sim_pool') or (K = 'mtsimpool') then
+    Result := S^.MtSimPool
+  else if (K = 'fast_parser_io') or (K = 'fastparserio') then
+    Result := S^.FastParserAndIO
+  else if (K = 'fast_minimap') or (K = 'fastminimap') then
+    Result := S^.FastMinimap
+  else if (K = 'fast_path_spatial') or (K = 'fastpathspatial') then
+    Result := S^.FastPathAndSpatial
   else
     Result := PortSettingGetBoolByKey(K, False);
 end;
@@ -1101,6 +1161,14 @@ begin
     S^.IdleMovementFastPath := val
   else if (K = 'perf_scripts') or (K = 'perfscripts') or (K = 'modperfscripts') then
     S^.ModPerfScripts := val
+  else if (K = 'mt_sim_pool') or (K = 'mtsimpool') then
+    S^.MtSimPool := val
+  else if (K = 'fast_parser_io') or (K = 'fastparserio') then
+    S^.FastParserAndIO := val
+  else if (K = 'fast_minimap') or (K = 'fastminimap') then
+    S^.FastMinimap := val
+  else if (K = 'fast_path_spatial') or (K = 'fastpathspatial') then
+    S^.FastPathAndSpatial := val
   else
     Changed := False;
 
@@ -1158,7 +1226,15 @@ begin
   else if (K = 'idle_movement_fastpath') or (K = 'idlemovementfastpath') then
     Result := Ord(S^.IdleMovementFastPath)
   else if (K = 'perf_scripts') or (K = 'perfscripts') or (K = 'modperfscripts') then
-    Result := Ord(S^.ModPerfScripts);
+    Result := Ord(S^.ModPerfScripts)
+  else if (K = 'mt_sim_pool') or (K = 'mtsimpool') then
+    Result := Ord(S^.MtSimPool)
+  else if (K = 'fast_parser_io') or (K = 'fastparserio') then
+    Result := Ord(S^.FastParserAndIO)
+  else if (K = 'fast_minimap') or (K = 'fastminimap') then
+    Result := Ord(S^.FastMinimap)
+  else if (K = 'fast_path_spatial') or (K = 'fastpathspatial') then
+    Result := Ord(S^.FastPathAndSpatial);
 end;
 
 procedure DScriptOC3_SetPortInt(const key: AnsiString; const val: Integer); stdcall;
@@ -1235,6 +1311,14 @@ begin
     S^.IdleMovementFastPath := val <> 0
   else if (K = 'perf_scripts') or (K = 'perfscripts') or (K = 'modperfscripts') then
     S^.ModPerfScripts := val <> 0
+  else if (K = 'mt_sim_pool') or (K = 'mtsimpool') then
+    S^.MtSimPool := val <> 0
+  else if (K = 'fast_parser_io') or (K = 'fastparserio') then
+    S^.FastParserAndIO := val <> 0
+  else if (K = 'fast_minimap') or (K = 'fastminimap') then
+    S^.FastMinimap := val <> 0
+  else if (K = 'fast_path_spatial') or (K = 'fastpathspatial') then
+    S^.FastPathAndSpatial := val <> 0
   else
     Changed := False;
 
@@ -1327,6 +1411,14 @@ begin
       Result := DScriptOC3_GetLocText('mod.idle_movement_fastpath');
     bmPerfScripts:
       Result := DScriptOC3_GetLocText('mod.perf_scripts');
+    bmMtSimPool:
+      Result := DScriptOC3_GetLocText('mod.mt_sim_pool');
+    bmFastParserAndIO:
+      Result := DScriptOC3_GetLocText('mod.fast_parser_io');
+    bmFastMinimap:
+      Result := DScriptOC3_GetLocText('mod.fast_minimap');
+    bmFastPathAndSpatial:
+      Result := DScriptOC3_GetLocText('mod.fast_path_spatial');
   else
     Lang := GetCurrentPortLang;
     Result := Utf8ToNativeGuiAnsi(cBuiltinModNames[ModId, Lang], Lang);
@@ -1559,6 +1651,7 @@ end;
 procedure DScriptOC3_SetObjectStateTickScale(const hnd, scale: Integer); stdcall;
 var
   Obj: TXGameObject;
+  EffScale: Integer;
 begin
   if hnd <= 0 then
     Exit;
@@ -1568,7 +1661,13 @@ begin
   Obj := nil;
   {$ENDIF}
   if Obj <> nil then
-    Obj.SetStateTickScale(scale);
+  begin
+    if (not gPortSettings.ModPerfScripts) or gSimDecoupleBlocked then
+      EffScale := 1
+    else
+      EffScale := scale;
+    Obj.SetStateTickScale(EffScale);
+  end;
 end;
 
 {$ELSE}

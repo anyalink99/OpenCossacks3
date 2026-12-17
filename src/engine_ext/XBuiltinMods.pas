@@ -42,7 +42,11 @@ type
     bmMtInstancePrep,
     bmRenderSimDecoupling,
     bmIdleMovementFastPath,
-    bmPerfScripts
+    bmPerfScripts,
+    bmMtSimPool,
+    bmFastParserAndIO,
+    bmFastMinimap,
+    bmFastPathAndSpatial
   );
 
   TBuiltinModInfo = record
@@ -133,6 +137,26 @@ begin
   gBuiltinMods[bmPerfScripts].MpSafe := False;
   gBuiltinMods[bmPerfScripts].Enabled := True;
 
+  gBuiltinMods[bmMtSimPool].Id := bmMtSimPool;
+  gBuiltinMods[bmMtSimPool].Key := 'mt_sim_pool';
+  gBuiltinMods[bmMtSimPool].MpSafe := True;
+  gBuiltinMods[bmMtSimPool].Enabled := True;
+
+  gBuiltinMods[bmFastParserAndIO].Id := bmFastParserAndIO;
+  gBuiltinMods[bmFastParserAndIO].Key := 'fast_parser_io';
+  gBuiltinMods[bmFastParserAndIO].MpSafe := True;
+  gBuiltinMods[bmFastParserAndIO].Enabled := True;
+
+  gBuiltinMods[bmFastMinimap].Id := bmFastMinimap;
+  gBuiltinMods[bmFastMinimap].Key := 'fast_minimap';
+  gBuiltinMods[bmFastMinimap].MpSafe := True;
+  gBuiltinMods[bmFastMinimap].Enabled := True;
+
+  gBuiltinMods[bmFastPathAndSpatial].Id := bmFastPathAndSpatial;
+  gBuiltinMods[bmFastPathAndSpatial].Key := 'fast_path_spatial';
+  gBuiltinMods[bmFastPathAndSpatial].MpSafe := True;
+  gBuiltinMods[bmFastPathAndSpatial].Enabled := True;
+
   gBuiltinModsInitialized := True;
 end;
 
@@ -151,6 +175,10 @@ begin
     bmRenderSimDecoupling:  Result := S.RenderSimDecoupling;
     bmIdleMovementFastPath: Result := S.IdleMovementFastPath;
     bmPerfScripts:          Result := S.ModPerfScripts;
+    bmMtSimPool:            Result := S.MtSimPool;
+    bmFastParserAndIO:      Result := S.FastParserAndIO;
+    bmFastMinimap:          Result := S.FastMinimap;
+    bmFastPathAndSpatial:   Result := S.FastPathAndSpatial;
   else
     Result := False;
   end;
@@ -186,6 +214,14 @@ begin
       S.IdleMovementFastPath := Enabled;
     bmPerfScripts:
       S.ModPerfScripts := Enabled;
+    bmMtSimPool:
+      S.MtSimPool := Enabled;
+    bmFastParserAndIO:
+      S.FastParserAndIO := Enabled;
+    bmFastMinimap:
+      S.FastMinimap := Enabled;
+    bmFastPathAndSpatial:
+      S.FastPathAndSpatial := Enabled;
   end;
 end;
 

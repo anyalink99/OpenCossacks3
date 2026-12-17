@@ -51,12 +51,32 @@ uses
   Windows, SysUtils;
 
 const
-  SPATIAL_FAST_VERSION       = '1.0.0';
+  SPATIAL_FAST_VERSION       = '1.1.0';
   SPATIAL_INVALID_INDEX      = -1;
   SPATIAL_MAX_TEAMS          = 32;
   SPATIAL_DEFAULT_CAPACITY   = 24576;
   SPATIAL_DEFAULT_SCRATCH    = 4096;
   SPATIAL_TEAM_MASK_ALL      = LongWord($FFFFFFFF);
+
+  { Reinforced-inspired kindb unit category bitmasks for O(1) cell pruning }
+  SPATIAL_KIND_MASK_NONE     = LongWord($00000000);
+  SPATIAL_KIND_MASK_ALL      = LongWord($FFFFFFFF);
+  SPATIAL_KIND_INFANTRY      = LongWord($00000001);
+  SPATIAL_KIND_CAVALRY       = LongWord($00000002);
+  SPATIAL_KIND_ARTILLERY     = LongWord($00000004);
+  SPATIAL_KIND_PEASANT       = LongWord($00000008);
+  SPATIAL_KIND_SHIP          = LongWord($00000010);
+  SPATIAL_KIND_BUILDING      = LongWord($00000020);
+  SPATIAL_KIND_WALL          = LongWord($00000040);
+  SPATIAL_KIND_MINE          = LongWord($00000080);
+  SPATIAL_KIND_TOWER         = LongWord($00000100);
+  SPATIAL_KIND_PRIEST        = LongWord($00000200);
+  SPATIAL_KIND_OFFICER       = LongWord($00000400);
+  SPATIAL_KIND_DRUMMER       = LongWord($00000800);
+  SPATIAL_KIND_FLAGBEARER    = LongWord($00001000);
+  SPATIAL_KIND_HERO          = LongWord($00002000);
+  SPATIAL_KIND_RESOURCE      = LongWord($00004000);
+  SPATIAL_KIND_OTHER         = LongWord($00008000);
 
   { Unit classification & state flags for fast cache-local filtering }
   UNIT_FLAG_NONE             = LongWord($00000000);
@@ -100,11 +120,14 @@ type
   PSpatialSingleBuf   = ^TSpatialSingleBuf;
   TSpatialByteBuf     = array[0..$0FFFFFFF] of Byte;
   PSpatialByteBuf     = ^TSpatialByteBuf;
+  TSpatialPointerBuf  = array[0..$03FFFFFF] of Pointer;
+  PSpatialPointerBuf  = ^TSpatialPointerBuf;
 
   TSpatialLongIntArray  = array of LongInt;
   TSpatialLongWordArray = array of LongWord;
   TSpatialSingleArray   = array of Single;
   TSpatialByteArray     = array of Byte;
+  TSpatialPointerArray  = array of Pointer;
 
   { Compact fixed-width input record for O(N) bulk grid rebuild }
   TSpatialUnitInput = record
@@ -120,6 +143,24 @@ type
   TSpatialUnitInputBuf = array[0..$01FFFFFF] of TSpatialUnitInput;
   PSpatialUnitInputBuf = ^TSpatialUnitInputBuf;
   TSpatialUnitInputArray = array of TSpatialUnitInput;
+
+  { Extended input record carrying kindb bitmask, bounding radius, and ObjPtr }
+  TSpatialUnitInputEx = record
+    UnitId: LongInt;
+    PosX: Single;
+    PosY: Single;
+    BoundRad: Single;
+    Team: Byte;
+    Reserved1: Byte;
+    Reserved2: Word;
+    Flags: LongWord;
+    KindMask: LongWord;
+    ObjPtr: Pointer;
+  end;
+  PSpatialUnitInputEx = ^TSpatialUnitInputEx;
+  TSpatialUnitInputExBuf = array[0..$01FFFFFF] of TSpatialUnitInputEx;
+  PSpatialUnitInputExBuf = ^TSpatialUnitInputExBuf;
+  TSpatialUnitInputExArray = array of TSpatialUnitInputEx;
 
   { Filter specification shared by QueryRadius, QueryRect, and FindNearest }
   TSpatialQueryFilter = record
@@ -142,6 +183,8 @@ type
     Flags: LongWord;
     CellsVisited: LongInt;
     UnitsChecked: LongInt;
+    KindMask: LongWord;
+    ObjPtr: Pointer;
   end;
 
   { Diagnostic grid occupancy & allocation counters }
@@ -184,18 +227,26 @@ type
 
     FUnitCount: LongInt;
     FCapacity: LongInt;
+    FMaxUnitBoundRad: Single;
 
     { Structure-of-Arrays contiguous storage }
     FCellHead: TSpatialLongIntArray;
+    FCellTeamMask: TSpatialLongWordArray;
+    FCellFlagsOr: TSpatialLongWordArray;
+    FCellKindMask: TSpatialLongWordArray;
     FUnitNext: TSpatialLongIntArray;
     FUnitId: TSpatialLongIntArray;
     FUnitPosX: TSpatialSingleArray;
     FUnitPosY: TSpatialSingleArray;
     FUnitTeam: TSpatialByteArray;
     FUnitFlags: TSpatialLongWordArray;
+    FUnitKindMask: TSpatialLongWordArray;
+    FUnitObjPtr: TSpatialPointerArray;
+    FUnitBoundRad: TSpatialSingleArray;
 
-    { Reusable scratch buffer for deterministic UnitId sorting }
+    { Reusable scratch buffers for deterministic UnitId / slot sorting }
     FQueryScratch: TSpatialLongIntArray;
+    FQueryScratchAux: TSpatialLongIntArray;
     FQueryScratchCap: LongInt;
 
     { Diagnostic counters }
@@ -224,11 +275,18 @@ type
     { O(1) unit insertion into flat intrusive cell list }
     function InsertUnit(AUnitId: LongInt; APosX, APosY: Single;
       ATeam: Byte; AFlags: LongWord): LongInt;
+    function InsertUnitEx(AUnitId: LongInt; APosX, APosY: Single;
+      ATeam: Byte; AFlags, AKindMask: LongWord;
+      AObjPtr: Pointer = nil; ABoundRad: Single = 0.0): LongInt;
 
     { O(N) full-army rebuild from flat TSpatialUnitInput array; zero allocs }
     procedure RebuildFromUnits(const Units: array of TSpatialUnitInput;
       ACount: LongInt); overload;
     procedure RebuildFromUnits(UnitsPtr: PSpatialUnitInput;
+      ACount: LongInt); overload;
+    procedure RebuildFromUnitsEx(const Units: array of TSpatialUnitInputEx;
+      ACount: LongInt); overload;
+    procedure RebuildFromUnitsEx(UnitsPtr: PSpatialUnitInputEx;
       ACount: LongInt); overload;
 
     { Exact circle query with team/flag masks and deterministic UnitId sorting }
@@ -266,13 +324,44 @@ type
       out Res: TSpatialNearestResult;
       ValidTeamsMask: LongWord = SPATIAL_TEAM_MASK_ALL): Boolean;
 
+    { Reinforced kindb spatial queries: O(1) cell bitmask pruning + annulus + early-out }
+    function HasAnyInRadius(CenterX, CenterY, Radius: Single;
+      const Filter: TSpatialQueryFilter;
+      KindMask: LongWord = SPATIAL_KIND_MASK_ALL): Boolean;
+
+    function FindNearestKind(CenterX, CenterY, MinRadius, MaxRadius: Single;
+      const Filter: TSpatialQueryFilter;
+      KindMask: LongWord;
+      out Res: TSpatialNearestResult): Boolean;
+
+    function QueryRadiusKind(CenterX, CenterY, MinRadius, MaxRadius: Single;
+      const Filter: TSpatialQueryFilter;
+      KindMask: LongWord;
+      var OutItems: array of LongInt;
+      MaxResults: LongInt;
+      ReturnSlots: Boolean = False;
+      SortByUnitId: Boolean = True): LongInt;
+
+    function QueryRadiusWithBounds(CenterX, CenterY, Radius: Single;
+      const Filter: TSpatialQueryFilter;
+      KindMask: LongWord;
+      var OutSlots: array of LongInt;
+      MaxResults: LongInt;
+      SortByUnitId: Boolean = True): LongInt;
+
     { Direct slot inspection helpers (read-only access to SoA arrays) }
     function GetUnitId(Slot: LongInt): LongInt;
     function GetUnitPosX(Slot: LongInt): Single;
     function GetUnitPosY(Slot: LongInt): Single;
     function GetUnitTeam(Slot: LongInt): Byte;
     function GetUnitFlags(Slot: LongInt): LongWord;
+    function GetUnitKindMask(Slot: LongInt): LongWord;
+    function GetUnitObjPtr(Slot: LongInt): Pointer;
+    function GetUnitBoundRad(Slot: LongInt): Single;
     function GetCellHead(CellX, CellY: LongInt): LongInt;
+    function GetCellTeamMask(CellX, CellY: LongInt): LongWord;
+    function GetCellFlagsOr(CellX, CellY: LongInt): LongWord;
+    function GetCellKindMask(CellX, CellY: LongInt): LongWord;
     function GetUnitNext(Slot: LongInt): LongInt;
 
     function GetStats: TSpatialGridStats;
@@ -287,6 +376,7 @@ type
     property TotalCells: LongInt read FTotalCells;
     property UnitCount: LongInt read FUnitCount;
     property Capacity: LongInt read FCapacity;
+    property MaxUnitBoundRad: Single read FMaxUnitBoundRad;
     property HeapReallocations: Int64 read FHeapReallocations;
   end;
 
@@ -532,6 +622,15 @@ function MakeSpatialFilter(ATeamMask: LongWord = SPATIAL_TEAM_MASK_ALL;
 function ChecksumToHex(const C: TSpatialChecksum64): string;
 function ChecksumsEqual(const A, B: TSpatialChecksum64): Boolean;
 
+{ Shared zero-allocation spatial grid singleton pool (freed in finalization) }
+function AcquireSharedSpatialGrid(AMinX, AMinY, AWorldWidth, AWorldHeight, ACellSize: Single;
+  AInitialUnitCapacity: LongInt = SPATIAL_DEFAULT_CAPACITY): TFastSpatialGrid;
+function GetSharedSpatialGrid: TFastSpatialGrid;
+procedure ReleaseSharedSpatialGrid;
+function IsSharedSpatialGridFresh(ATickStamp: Int64; AWorldTag: PtrUInt): Boolean;
+procedure MarkSharedSpatialGridFresh(ATickStamp: Int64; AWorldTag: PtrUInt);
+procedure InvalidateSharedSpatialGrid;
+
 { Live 20,000-unit benchmark & full self-test suite }
 function RunSpatialGridFastBenchmark(AUnitCount: LongInt = 20000;
   ANearestQueries: LongInt = 5000;
@@ -755,6 +854,114 @@ begin
   end;
 end;
 
+{ Zero-allocation iterative Quicksort + Insertion Sort for (Key, Aux) pairs }
+procedure SortLongIntPairsAscending(Keys, Aux: PSpatialLongIntBuf; Count: LongInt);
+var
+  StackLo: array[0..63] of LongInt;
+  StackHi: array[0..63] of LongInt;
+  Top, Lo, Hi, I, J, Mid: LongInt;
+  Pivot, TmpKey, TmpAux: LongInt;
+  Ordered: Boolean;
+begin
+  if Count <= 1 then
+    Exit;
+
+  Ordered := True;
+  for I := 1 to Count - 1 do
+  begin
+    if Keys^[I - 1] > Keys^[I] then
+    begin
+      Ordered := False;
+      Break;
+    end;
+  end;
+  if Ordered then
+    Exit;
+
+  Top := 0;
+  StackLo[0] := 0;
+  StackHi[0] := Count - 1;
+
+  while Top >= 0 do
+  begin
+    Lo := StackLo[Top];
+    Hi := StackHi[Top];
+    Dec(Top);
+
+    while (Hi - Lo) > SORT_INSERTION_THRESHOLD do
+    begin
+      Mid := Lo + ((Hi - Lo) shr 1);
+      if Keys^[Mid] < Keys^[Lo] then
+      begin
+        TmpKey := Keys^[Lo]; Keys^[Lo] := Keys^[Mid]; Keys^[Mid] := TmpKey;
+        TmpAux := Aux^[Lo];  Aux^[Lo]  := Aux^[Mid];  Aux^[Mid]  := TmpAux;
+      end;
+      if Keys^[Hi] < Keys^[Lo] then
+      begin
+        TmpKey := Keys^[Lo]; Keys^[Lo] := Keys^[Hi]; Keys^[Hi] := TmpKey;
+        TmpAux := Aux^[Lo];  Aux^[Lo]  := Aux^[Hi];  Aux^[Hi]  := TmpAux;
+      end;
+      if Keys^[Hi] < Keys^[Mid] then
+      begin
+        TmpKey := Keys^[Mid]; Keys^[Mid] := Keys^[Hi]; Keys^[Hi] := TmpKey;
+        TmpAux := Aux^[Mid];  Aux^[Mid]  := Aux^[Hi];  Aux^[Hi]  := TmpAux;
+      end;
+
+      Pivot := Keys^[Mid];
+      I := Lo;
+      J := Hi;
+      while I <= J do
+      begin
+        while Keys^[I] < Pivot do Inc(I);
+        while Keys^[J] > Pivot do Dec(J);
+        if I <= J then
+        begin
+          TmpKey := Keys^[I]; Keys^[I] := Keys^[J]; Keys^[J] := TmpKey;
+          TmpAux := Aux^[I];  Aux^[I]  := Aux^[J];  Aux^[J]  := TmpAux;
+          Inc(I);
+          Dec(J);
+        end;
+      end;
+
+      if (J - Lo) < (Hi - I) then
+      begin
+        if I < Hi then
+        begin
+          Inc(Top);
+          StackLo[Top] := I;
+          StackHi[Top] := Hi;
+        end;
+        Hi := J;
+      end
+      else
+      begin
+        if Lo < J then
+        begin
+          Inc(Top);
+          StackLo[Top] := Lo;
+          StackHi[Top] := J;
+        end;
+        Lo := I;
+      end;
+    end;
+
+    for I := Lo + 1 to Hi do
+    begin
+      TmpKey := Keys^[I];
+      TmpAux := Aux^[I];
+      J := I - 1;
+      while (J >= Lo) and (Keys^[J] > TmpKey) do
+      begin
+        Keys^[J + 1] := Keys^[J];
+        Aux^[J + 1] := Aux^[J];
+        Dec(J);
+      end;
+      Keys^[J + 1] := TmpKey;
+      Aux^[J + 1] := TmpAux;
+    end;
+  end;
+end;
+
 function QueryQpcNow: Int64;
 begin
   if not QueryPerformanceCounter(Result) then
@@ -815,9 +1022,13 @@ begin
 
   FTotalCells := FGridWidth * FGridHeight;
   SetLength(FCellHead, FTotalCells);
+  SetLength(FCellTeamMask, FTotalCells);
+  SetLength(FCellFlagsOr, FTotalCells);
+  SetLength(FCellKindMask, FTotalCells);
 
   FCapacity := 0;
   FUnitCount := 0;
+  FMaxUnitBoundRad := 0.0;
   FQueryScratchCap := 0;
   FHeapReallocations := 0;
   FTotalRebuilds := 0;
@@ -837,13 +1048,20 @@ end;
 destructor TFastSpatialGrid.Destroy;
 begin
   FCellHead := nil;
+  FCellTeamMask := nil;
+  FCellFlagsOr := nil;
+  FCellKindMask := nil;
   FUnitNext := nil;
   FUnitId := nil;
   FUnitPosX := nil;
   FUnitPosY := nil;
   FUnitTeam := nil;
   FUnitFlags := nil;
+  FUnitKindMask := nil;
+  FUnitObjPtr := nil;
+  FUnitBoundRad := nil;
   FQueryScratch := nil;
+  FQueryScratchAux := nil;
   inherited Destroy;
 end;
 
@@ -866,6 +1084,9 @@ begin
   SetLength(FUnitPosY, NewCap);
   SetLength(FUnitTeam, NewCap);
   SetLength(FUnitFlags, NewCap);
+  SetLength(FUnitKindMask, NewCap);
+  SetLength(FUnitObjPtr, NewCap);
+  SetLength(FUnitBoundRad, NewCap);
   FCapacity := NewCap;
   Inc(FHeapReallocations);
 end;
@@ -884,6 +1105,7 @@ begin
     NewCap := NewCap * 2;
 
   SetLength(FQueryScratch, NewCap);
+  SetLength(FQueryScratchAux, NewCap);
   FQueryScratchCap := NewCap;
   Inc(FHeapReallocations);
 end;
@@ -941,12 +1163,26 @@ end;
 procedure TFastSpatialGrid.Clear;
 begin
   FUnitCount := 0;
+  FMaxUnitBoundRad := 0.0;
   if FTotalCells > 0 then
+  begin
     FillChar(FCellHead[0], FTotalCells * SizeOf(LongInt), $FF);
+    FillChar(FCellTeamMask[0], FTotalCells * SizeOf(LongWord), 0);
+    FillChar(FCellFlagsOr[0], FTotalCells * SizeOf(LongWord), 0);
+    FillChar(FCellKindMask[0], FTotalCells * SizeOf(LongWord), 0);
+  end;
 end;
 
 function TFastSpatialGrid.InsertUnit(AUnitId: LongInt; APosX, APosY: Single;
   ATeam: Byte; AFlags: LongWord): LongInt;
+begin
+  Result := InsertUnitEx(AUnitId, APosX, APosY, ATeam, AFlags,
+    SPATIAL_KIND_MASK_ALL, nil, 0.0);
+end;
+
+function TFastSpatialGrid.InsertUnitEx(AUnitId: LongInt; APosX, APosY: Single;
+  ATeam: Byte; AFlags, AKindMask: LongWord; AObjPtr: Pointer;
+  ABoundRad: Single): LongInt;
 var
   Slot, CX, CY, CellIdx: LongInt;
   RelX, RelY: Single;
@@ -983,13 +1219,24 @@ begin
   else
     ClampedTeam := ATeam;
 
+  if ABoundRad < 0.0 then
+    ABoundRad := 0.0;
+  if ABoundRad > FMaxUnitBoundRad then
+    FMaxUnitBoundRad := ABoundRad;
+
   FUnitId[Slot] := AUnitId;
   FUnitPosX[Slot] := APosX;
   FUnitPosY[Slot] := APosY;
   FUnitTeam[Slot] := ClampedTeam;
   FUnitFlags[Slot] := AFlags;
+  FUnitKindMask[Slot] := AKindMask;
+  FUnitObjPtr[Slot] := AObjPtr;
+  FUnitBoundRad[Slot] := ABoundRad;
   FUnitNext[Slot] := FCellHead[CellIdx];
   FCellHead[CellIdx] := Slot;
+  FCellTeamMask[CellIdx] := FCellTeamMask[CellIdx] or (LongWord(1) shl ClampedTeam);
+  FCellFlagsOr[CellIdx] := FCellFlagsOr[CellIdx] or AFlags;
+  FCellKindMask[CellIdx] := FCellKindMask[CellIdx] or AKindMask;
 
   Inc(FUnitCount);
   Result := Slot;
@@ -1020,10 +1267,13 @@ var
   RelX, RelY: Single;
   Src: PSpatialUnitInput;
   pCellHead, pUnitNext, pUnitId: PSpatialLongIntBuf;
-  pPosX, pPosY: PSpatialSingleBuf;
+  pCellTeamMask, pCellFlagsOr, pCellKindMask: PSpatialLongWordBuf;
+  pPosX, pPosY, pBoundRad: PSpatialSingleBuf;
   pTeam: PSpatialByteBuf;
-  pFlags: PSpatialLongWordBuf;
+  pFlags, pKindMask: PSpatialLongWordBuf;
+  pObjPtr: PSpatialPointerBuf;
   T: Byte;
+  FVal: LongWord;
 begin
   Clear;
   Inc(FTotalRebuilds);
@@ -1040,12 +1290,18 @@ begin
   InvCell := FInvCellSize;
 
   pCellHead := @FCellHead[0];
+  pCellTeamMask := @FCellTeamMask[0];
+  pCellFlagsOr := @FCellFlagsOr[0];
+  pCellKindMask := @FCellKindMask[0];
   pUnitNext := @FUnitNext[0];
   pUnitId := @FUnitId[0];
   pPosX := @FUnitPosX[0];
   pPosY := @FUnitPosY[0];
   pTeam := @FUnitTeam[0];
   pFlags := @FUnitFlags[0];
+  pKindMask := @FUnitKindMask[0];
+  pObjPtr := @FUnitObjPtr[0];
+  pBoundRad := @FUnitBoundRad[0];
 
   Src := UnitsPtr;
   for I := 0 to ACount - 1 do
@@ -1076,17 +1332,144 @@ begin
     if T >= SPATIAL_MAX_TEAMS then
       T := SPATIAL_MAX_TEAMS - 1;
 
+    FVal := Src^.Flags;
     pUnitId^[I] := Src^.UnitId;
     pPosX^[I] := Src^.PosX;
     pPosY^[I] := Src^.PosY;
     pTeam^[I] := T;
-    pFlags^[I] := Src^.Flags;
+    pFlags^[I] := FVal;
+    pKindMask^[I] := SPATIAL_KIND_MASK_ALL;
+    pObjPtr^[I] := nil;
+    pBoundRad^[I] := 0.0;
     pUnitNext^[I] := pCellHead^[CellIdx];
     pCellHead^[CellIdx] := I;
+    pCellTeamMask^[CellIdx] := pCellTeamMask^[CellIdx] or (LongWord(1) shl T);
+    pCellFlagsOr^[CellIdx] := pCellFlagsOr^[CellIdx] or FVal;
+    pCellKindMask^[CellIdx] := SPATIAL_KIND_MASK_ALL;
 
     Inc(Src);
   end;
 
+  FUnitCount := ACount;
+end;
+
+procedure TFastSpatialGrid.RebuildFromUnitsEx(
+  const Units: array of TSpatialUnitInputEx; ACount: LongInt);
+var
+  Avail: LongInt;
+begin
+  Avail := Length(Units);
+  if ACount > Avail then
+    ACount := Avail;
+  if ACount <= 0 then
+  begin
+    Clear;
+    Inc(FTotalRebuilds);
+    Exit;
+  end;
+  RebuildFromUnitsEx(@Units[0], ACount);
+end;
+
+procedure TFastSpatialGrid.RebuildFromUnitsEx(UnitsPtr: PSpatialUnitInputEx;
+  ACount: LongInt);
+var
+  I, CX, CY, CellIdx, GW, GH: LongInt;
+  MinXLoc, MinYLoc, InvCell, MaxRad, BRad: Single;
+  RelX, RelY: Single;
+  Src: PSpatialUnitInputEx;
+  pCellHead, pUnitNext, pUnitId: PSpatialLongIntBuf;
+  pCellTeamMask, pCellFlagsOr, pCellKindMask: PSpatialLongWordBuf;
+  pPosX, pPosY, pBoundRad: PSpatialSingleBuf;
+  pTeam: PSpatialByteBuf;
+  pFlags, pKindMask: PSpatialLongWordBuf;
+  pObjPtr: PSpatialPointerBuf;
+  T: Byte;
+  FVal, KVal: LongWord;
+begin
+  Clear;
+  Inc(FTotalRebuilds);
+  if (UnitsPtr = nil) or (ACount <= 0) then
+    Exit;
+
+  if ACount > FCapacity then
+    EnsureUnitCapacity(ACount);
+
+  GW := FGridWidth;
+  GH := FGridHeight;
+  MinXLoc := FMinX;
+  MinYLoc := FMinY;
+  InvCell := FInvCellSize;
+  MaxRad := 0.0;
+
+  pCellHead := @FCellHead[0];
+  pCellTeamMask := @FCellTeamMask[0];
+  pCellFlagsOr := @FCellFlagsOr[0];
+  pCellKindMask := @FCellKindMask[0];
+  pUnitNext := @FUnitNext[0];
+  pUnitId := @FUnitId[0];
+  pPosX := @FUnitPosX[0];
+  pPosY := @FUnitPosY[0];
+  pTeam := @FUnitTeam[0];
+  pFlags := @FUnitFlags[0];
+  pKindMask := @FUnitKindMask[0];
+  pObjPtr := @FUnitObjPtr[0];
+  pBoundRad := @FUnitBoundRad[0];
+
+  Src := UnitsPtr;
+  for I := 0 to ACount - 1 do
+  begin
+    RelX := (Src^.PosX - MinXLoc) * InvCell;
+    if RelX <= 0.0 then
+      CX := 0
+    else
+    begin
+      CX := Trunc(RelX);
+      if CX >= GW then
+        CX := GW - 1;
+    end;
+
+    RelY := (Src^.PosY - MinYLoc) * InvCell;
+    if RelY <= 0.0 then
+      CY := 0
+    else
+    begin
+      CY := Trunc(RelY);
+      if CY >= GH then
+        CY := GH - 1;
+    end;
+
+    CellIdx := CY * GW + CX;
+
+    T := Src^.Team;
+    if T >= SPATIAL_MAX_TEAMS then
+      T := SPATIAL_MAX_TEAMS - 1;
+
+    FVal := Src^.Flags;
+    KVal := Src^.KindMask;
+    BRad := Src^.BoundRad;
+    if BRad < 0.0 then
+      BRad := 0.0;
+    if BRad > MaxRad then
+      MaxRad := BRad;
+
+    pUnitId^[I] := Src^.UnitId;
+    pPosX^[I] := Src^.PosX;
+    pPosY^[I] := Src^.PosY;
+    pTeam^[I] := T;
+    pFlags^[I] := FVal;
+    pKindMask^[I] := KVal;
+    pObjPtr^[I] := Src^.ObjPtr;
+    pBoundRad^[I] := BRad;
+    pUnitNext^[I] := pCellHead^[CellIdx];
+    pCellHead^[CellIdx] := I;
+    pCellTeamMask^[CellIdx] := pCellTeamMask^[CellIdx] or (LongWord(1) shl T);
+    pCellFlagsOr^[CellIdx] := pCellFlagsOr^[CellIdx] or FVal;
+    pCellKindMask^[CellIdx] := pCellKindMask^[CellIdx] or KVal;
+
+    Inc(Src);
+  end;
+
+  FMaxUnitBoundRad := MaxRad;
   FUnitCount := ACount;
 end;
 
@@ -1096,12 +1479,13 @@ function TFastSpatialGrid.QueryRadius(CenterX, CenterY, Radius: Single;
   MaxResults: LongInt;
   SortByUnitId: Boolean): LongInt;
 var
-  Limit, MinCX, MaxCX, MinCY, MaxCY, CX, CY, RowOff, Slot: LongInt;
+  Limit, MinCX, MaxCX, MinCY, MaxCY, CX, CY, RowOff, CellIdx, Slot: LongInt;
   GW: LongInt;
   CenterXD, CenterYD, RadiusSqD, DX, DY: Double;
   TeamMask, ReqFlags, ExclFlags, FlagsVal: LongWord;
   ExclId, Uid, ScratchCount: LongInt;
   pCellHead, pUnitNext, pUnitId: PSpatialLongIntBuf;
+  pCellTeamMask, pCellFlagsOr: PSpatialLongWordBuf;
   pPosX, pPosY: PSpatialSingleBuf;
   pTeam: PSpatialByteBuf;
   pFlags: PSpatialLongWordBuf;
@@ -1133,6 +1517,8 @@ begin
 
   GW := FGridWidth;
   pCellHead := @FCellHead[0];
+  pCellTeamMask := @FCellTeamMask[0];
+  pCellFlagsOr := @FCellFlagsOr[0];
   pUnitNext := @FUnitNext[0];
   pUnitId := @FUnitId[0];
   pPosX := @FUnitPosX[0];
@@ -1148,7 +1534,12 @@ begin
       RowOff := CY * GW;
       for CX := MinCX to MaxCX do
       begin
-        Slot := pCellHead^[RowOff + CX];
+        CellIdx := RowOff + CX;
+        if (pCellTeamMask^[CellIdx] and TeamMask) = 0 then
+          Continue;
+        if (pCellFlagsOr^[CellIdx] and ReqFlags) <> ReqFlags then
+          Continue;
+        Slot := pCellHead^[CellIdx];
         while Slot >= 0 do
         begin
           if (TeamMask and (LongWord(1) shl pTeam^[Slot])) <> 0 then
@@ -1191,7 +1582,12 @@ begin
     RowOff := CY * GW;
     for CX := MinCX to MaxCX do
     begin
-      Slot := pCellHead^[RowOff + CX];
+      CellIdx := RowOff + CX;
+      if (pCellTeamMask^[CellIdx] and TeamMask) = 0 then
+        Continue;
+      if (pCellFlagsOr^[CellIdx] and ReqFlags) <> ReqFlags then
+        Continue;
+      Slot := pCellHead^[CellIdx];
       while Slot >= 0 do
       begin
         if (TeamMask and (LongWord(1) shl pTeam^[Slot])) <> 0 then
@@ -1257,13 +1653,14 @@ function TFastSpatialGrid.QueryRect(MinX, MinY, MaxX, MaxY: Single;
   MaxResults: LongInt;
   SortByUnitId: Boolean): LongInt;
 var
-  Limit, MinCX, MaxCX, MinCY, MaxCY, CX, CY, RowOff, Slot: LongInt;
+  Limit, MinCX, MaxCX, MinCY, MaxCY, CX, CY, RowOff, CellIdx, Slot: LongInt;
   GW: LongInt;
   Tmp: Single;
   UX, UY: Single;
   TeamMask, ReqFlags, ExclFlags, FlagsVal: LongWord;
   ExclId, Uid, ScratchCount: LongInt;
   pCellHead, pUnitNext, pUnitId: PSpatialLongIntBuf;
+  pCellTeamMask, pCellFlagsOr: PSpatialLongWordBuf;
   pPosX, pPosY: PSpatialSingleBuf;
   pTeam: PSpatialByteBuf;
   pFlags: PSpatialLongWordBuf;
@@ -1297,6 +1694,8 @@ begin
 
   GW := FGridWidth;
   pCellHead := @FCellHead[0];
+  pCellTeamMask := @FCellTeamMask[0];
+  pCellFlagsOr := @FCellFlagsOr[0];
   pUnitNext := @FUnitNext[0];
   pUnitId := @FUnitId[0];
   pPosX := @FUnitPosX[0];
@@ -1312,7 +1711,12 @@ begin
       RowOff := CY * GW;
       for CX := MinCX to MaxCX do
       begin
-        Slot := pCellHead^[RowOff + CX];
+        CellIdx := RowOff + CX;
+        if (pCellTeamMask^[CellIdx] and TeamMask) = 0 then
+          Continue;
+        if (pCellFlagsOr^[CellIdx] and ReqFlags) <> ReqFlags then
+          Continue;
+        Slot := pCellHead^[CellIdx];
         while Slot >= 0 do
         begin
           if (TeamMask and (LongWord(1) shl pTeam^[Slot])) <> 0 then
@@ -1354,7 +1758,12 @@ begin
     RowOff := CY * GW;
     for CX := MinCX to MaxCX do
     begin
-      Slot := pCellHead^[RowOff + CX];
+      CellIdx := RowOff + CX;
+      if (pCellTeamMask^[CellIdx] and TeamMask) = 0 then
+        Continue;
+      if (pCellFlagsOr^[CellIdx] and ReqFlags) <> ReqFlags then
+        Continue;
+      Slot := pCellHead^[CellIdx];
       while Slot >= 0 do
       begin
         if (TeamMask and (LongWord(1) shl pTeam^[Slot])) <> 0 then
@@ -1402,7 +1811,7 @@ function TFastSpatialGrid.FindNearest(CenterX, CenterY, MaxRadius: Single;
   const Filter: TSpatialQueryFilter; out Res: TSpatialNearestResult): Boolean;
 var
   OriginCX, OriginCY, MinCX, MaxCX, MinCY, MaxCY: LongInt;
-  MaxRing, R, CX, CY, XStart, XEnd, YStart, YEnd, RowOff: LongInt;
+  MaxRing, R, CX, CY, XStart, XEnd, YStart, YEnd, RowOff, CellIdx: LongInt;
   GW, GH, Slot, Uid: LongInt;
   CenterXD, CenterYD, MinXD, MinYD, CellSizeD: Double;
   BestDistSq, DX, DY, DistSq, CellDx, CellDy, CellDxSq, CellDySq, WallDist, MinWallDist: Double;
@@ -1411,17 +1820,23 @@ var
   TeamMask, ReqFlags, ExclFlags, FlagsVal: LongWord;
   ExclId: LongInt;
   pCellHead, pUnitNext, pUnitId: PSpatialLongIntBuf;
+  pCellTeamMask, pCellFlagsOr: PSpatialLongWordBuf;
   pPosX, pPosY: PSpatialSingleBuf;
   pTeam: PSpatialByteBuf;
   pFlags: PSpatialLongWordBuf;
 
   procedure ScanCell(ACX, ACY: LongInt);
   var
-    CSlot, CUid: LongInt;
+    CIdx, CSlot, CUid: LongInt;
     CF: LongWord;
     LDX, LDY, LDSq: Double;
   begin
-    CSlot := pCellHead^[ACY * GW + ACX];
+    CIdx := ACY * GW + ACX;
+    if (pCellTeamMask^[CIdx] and TeamMask) = 0 then
+      Exit;
+    if (pCellFlagsOr^[CIdx] and ReqFlags) <> ReqFlags then
+      Exit;
+    CSlot := pCellHead^[CIdx];
     if CSlot < 0 then
       Exit;
 
@@ -1478,6 +1893,8 @@ begin
   Res.Flags := 0;
   Res.CellsVisited := 0;
   Res.UnitsChecked := 0;
+  Res.KindMask := 0;
+  Res.ObjPtr := nil;
   Result := False;
 
   if (FUnitCount <= 0) or (Filter.TeamMask = 0) then
@@ -1523,6 +1940,8 @@ begin
   ExclId := Filter.ExcludeUnitId;
 
   pCellHead := @FCellHead[0];
+  pCellTeamMask := @FCellTeamMask[0];
+  pCellFlagsOr := @FCellFlagsOr[0];
   pUnitNext := @FUnitNext[0];
   pUnitId := @FUnitId[0];
   pPosX := @FUnitPosX[0];
@@ -1609,7 +2028,12 @@ begin
         RowOff := CY * GW;
         for CX := XStart to XEnd do
         begin
-          Slot := pCellHead^[RowOff + CX];
+          CellIdx := RowOff + CX;
+          if (pCellTeamMask^[CellIdx] and TeamMask) = 0 then
+            Continue;
+          if (pCellFlagsOr^[CellIdx] and ReqFlags) <> ReqFlags then
+            Continue;
+          Slot := pCellHead^[CellIdx];
           if Slot < 0 then
             Continue;
           if HasBound then
@@ -1685,7 +2109,12 @@ begin
         RowOff := CY * GW;
         for CX := XStart to XEnd do
         begin
-          Slot := pCellHead^[RowOff + CX];
+          CellIdx := RowOff + CX;
+          if (pCellTeamMask^[CellIdx] and TeamMask) = 0 then
+            Continue;
+          if (pCellFlagsOr^[CellIdx] and ReqFlags) <> ReqFlags then
+            Continue;
+          Slot := pCellHead^[CellIdx];
           if Slot < 0 then
             Continue;
           if HasBound then
@@ -1765,7 +2194,12 @@ begin
       begin
         for CY := YStart to YEnd do
         begin
-          Slot := pCellHead^[CY * GW + CX];
+          CellIdx := CY * GW + CX;
+          if (pCellTeamMask^[CellIdx] and TeamMask) = 0 then
+            Continue;
+          if (pCellFlagsOr^[CellIdx] and ReqFlags) <> ReqFlags then
+            Continue;
+          Slot := pCellHead^[CellIdx];
           if Slot < 0 then
             Continue;
           if HasBound then
@@ -1840,7 +2274,12 @@ begin
       begin
         for CY := YStart to YEnd do
         begin
-          Slot := pCellHead^[CY * GW + CX];
+          CellIdx := CY * GW + CX;
+          if (pCellTeamMask^[CellIdx] and TeamMask) = 0 then
+            Continue;
+          if (pCellFlagsOr^[CellIdx] and ReqFlags) <> ReqFlags then
+            Continue;
+          Slot := pCellHead^[CellIdx];
           if Slot < 0 then
             Continue;
           if HasBound then
@@ -1919,6 +2358,8 @@ begin
     Res.PosY := pPosY^[BestSlot];
     Res.Team := pTeam^[BestSlot];
     Res.Flags := pFlags^[BestSlot];
+    Res.KindMask := FUnitKindMask[BestSlot];
+    Res.ObjPtr := FUnitObjPtr[BestSlot];
     Result := True;
   end;
 end;
@@ -1934,6 +2375,1340 @@ begin
   Filter.ExcludedFlags := ExcludedFlags;
   Filter.ExcludeUnitId := SelfUnitId;
   Result := FindNearest(CenterX, CenterY, MaxRadius, Filter, Res);
+end;
+
+function TFastSpatialGrid.HasAnyInRadius(CenterX, CenterY, Radius: Single;
+  const Filter: TSpatialQueryFilter; KindMask: LongWord): Boolean;
+var
+  OriginCX, OriginCY, MinCX, MaxCX, MinCY, MaxCY: LongInt;
+  MaxRing, R, CX, CY, XStart, XEnd, YStart, YEnd, RowOff, CellIdx: LongInt;
+  GW, Slot, Uid, ExclId: LongInt;
+  CenterXD, CenterYD, MinXD, MinYD, CellSizeD, RadiusSqD: Double;
+  DX, DY, CellDx, CellDy, CellDxSq, CellDySq: Double;
+  TeamMask, ReqFlags, ExclFlags, FlagsVal: LongWord;
+  pCellHead, pUnitNext, pUnitId: PSpatialLongIntBuf;
+  pCellTeamMask, pCellFlagsOr, pCellKindMask: PSpatialLongWordBuf;
+  pPosX, pPosY: PSpatialSingleBuf;
+  pTeam: PSpatialByteBuf;
+  pFlags, pKindMask: PSpatialLongWordBuf;
+
+  function CheckCell(ACX, ACY: LongInt): Boolean;
+  var
+    CIdx, CSlot, CUid: LongInt;
+    CF: LongWord;
+    LDX, LDY: Double;
+  begin
+    Result := False;
+    CIdx := ACY * GW + ACX;
+    if (pCellTeamMask^[CIdx] and TeamMask) = 0 then
+      Exit;
+    if (pCellFlagsOr^[CIdx] and ReqFlags) <> ReqFlags then
+      Exit;
+    if (pCellKindMask^[CIdx] and KindMask) = 0 then
+      Exit;
+    CSlot := pCellHead^[CIdx];
+    while CSlot >= 0 do
+    begin
+      if (TeamMask and (LongWord(1) shl pTeam^[CSlot])) <> 0 then
+      begin
+        CF := pFlags^[CSlot];
+        if ((CF and ReqFlags) = ReqFlags) and
+           ((CF and ExclFlags) = 0) and
+           ((pKindMask^[CSlot] and KindMask) <> 0) then
+        begin
+          CUid := pUnitId^[CSlot];
+          if CUid <> ExclId then
+          begin
+            LDX := pPosX^[CSlot] - CenterXD;
+            LDY := pPosY^[CSlot] - CenterYD;
+            if (LDX * LDX + LDY * LDY) <= RadiusSqD then
+            begin
+              Result := True;
+              Exit;
+            end;
+          end;
+        end;
+      end;
+      CSlot := pUnitNext^[CSlot];
+    end;
+  end;
+
+begin
+  Result := False;
+  if (FUnitCount <= 0) or (Radius < 0.0) or (Filter.TeamMask = 0) or (KindMask = 0) then
+    Exit;
+
+  GW := FGridWidth;
+  OriginCX := WorldXToCell(CenterX);
+  OriginCY := WorldYToCell(CenterY);
+  MinCX := WorldXToCell(CenterX - Radius);
+  MaxCX := WorldXToCell(CenterX + Radius);
+  MinCY := WorldYToCell(CenterY - Radius);
+  MaxCY := WorldYToCell(CenterY + Radius);
+
+  MaxRing := OriginCX - MinCX;
+  if (MaxCX - OriginCX) > MaxRing then MaxRing := MaxCX - OriginCX;
+  if (OriginCY - MinCY) > MaxRing then MaxRing := OriginCY - MinCY;
+  if (MaxCY - OriginCY) > MaxRing then MaxRing := MaxCY - OriginCY;
+
+  CenterXD := CenterX;
+  CenterYD := CenterY;
+  MinXD := FMinX;
+  MinYD := FMinY;
+  CellSizeD := FCellSize;
+  RadiusSqD := 1.0 * Radius * Radius;
+
+  TeamMask := Filter.TeamMask;
+  ReqFlags := Filter.RequiredFlags;
+  ExclFlags := Filter.ExcludedFlags;
+  ExclId := Filter.ExcludeUnitId;
+
+  pCellHead := @FCellHead[0];
+  pCellTeamMask := @FCellTeamMask[0];
+  pCellFlagsOr := @FCellFlagsOr[0];
+  pCellKindMask := @FCellKindMask[0];
+  pUnitNext := @FUnitNext[0];
+  pUnitId := @FUnitId[0];
+  pPosX := @FUnitPosX[0];
+  pPosY := @FUnitPosY[0];
+  pTeam := @FUnitTeam[0];
+  pFlags := @FUnitFlags[0];
+  pKindMask := @FUnitKindMask[0];
+
+  if CheckCell(OriginCX, OriginCY) then
+  begin
+    Result := True;
+    Exit;
+  end;
+
+  for R := 1 to MaxRing do
+  begin
+    XStart := OriginCX - R;
+    if XStart < MinCX then XStart := MinCX;
+    XEnd := OriginCX + R;
+    if XEnd > MaxCX then XEnd := MaxCX;
+
+    CY := OriginCY - R;
+    if CY >= MinCY then
+    begin
+      CellDy := CenterYD - (MinYD + (CY + 1) * CellSizeD);
+      if CellDy < 0.0 then CellDy := 0.0;
+      CellDySq := CellDy * CellDy;
+      if CellDySq <= RadiusSqD then
+      begin
+        RowOff := CY * GW;
+        for CX := XStart to XEnd do
+        begin
+          CellIdx := RowOff + CX;
+          if (pCellTeamMask^[CellIdx] and TeamMask) = 0 then Continue;
+          if (pCellFlagsOr^[CellIdx] and ReqFlags) <> ReqFlags then Continue;
+          if (pCellKindMask^[CellIdx] and KindMask) = 0 then Continue;
+          if CX < OriginCX then
+          begin
+            CellDx := CenterXD - (MinXD + (CX + 1) * CellSizeD);
+            if CellDx < 0.0 then CellDx := 0.0;
+          end
+          else if CX > OriginCX then
+          begin
+            CellDx := (MinXD + CX * CellSizeD) - CenterXD;
+            if CellDx < 0.0 then CellDx := 0.0;
+          end
+          else
+            CellDx := 0.0;
+          if (CellDx * CellDx + CellDySq) > RadiusSqD then Continue;
+
+          Slot := pCellHead^[CellIdx];
+          while Slot >= 0 do
+          begin
+            if (TeamMask and (LongWord(1) shl pTeam^[Slot])) <> 0 then
+            begin
+              FlagsVal := pFlags^[Slot];
+              if ((FlagsVal and ReqFlags) = ReqFlags) and
+                 ((FlagsVal and ExclFlags) = 0) and
+                 ((pKindMask^[Slot] and KindMask) <> 0) then
+              begin
+                Uid := pUnitId^[Slot];
+                if Uid <> ExclId then
+                begin
+                  DX := pPosX^[Slot] - CenterXD;
+                  DY := pPosY^[Slot] - CenterYD;
+                  if (DX * DX + DY * DY) <= RadiusSqD then
+                  begin
+                    Result := True;
+                    Exit;
+                  end;
+                end;
+              end;
+            end;
+            Slot := pUnitNext^[Slot];
+          end;
+        end;
+      end;
+    end;
+
+    CY := OriginCY + R;
+    if CY <= MaxCY then
+    begin
+      CellDy := (MinYD + CY * CellSizeD) - CenterYD;
+      if CellDy < 0.0 then CellDy := 0.0;
+      CellDySq := CellDy * CellDy;
+      if CellDySq <= RadiusSqD then
+      begin
+        RowOff := CY * GW;
+        for CX := XStart to XEnd do
+        begin
+          CellIdx := RowOff + CX;
+          if (pCellTeamMask^[CellIdx] and TeamMask) = 0 then Continue;
+          if (pCellFlagsOr^[CellIdx] and ReqFlags) <> ReqFlags then Continue;
+          if (pCellKindMask^[CellIdx] and KindMask) = 0 then Continue;
+          if CX < OriginCX then
+          begin
+            CellDx := CenterXD - (MinXD + (CX + 1) * CellSizeD);
+            if CellDx < 0.0 then CellDx := 0.0;
+          end
+          else if CX > OriginCX then
+          begin
+            CellDx := (MinXD + CX * CellSizeD) - CenterXD;
+            if CellDx < 0.0 then CellDx := 0.0;
+          end
+          else
+            CellDx := 0.0;
+          if (CellDx * CellDx + CellDySq) > RadiusSqD then Continue;
+
+          Slot := pCellHead^[CellIdx];
+          while Slot >= 0 do
+          begin
+            if (TeamMask and (LongWord(1) shl pTeam^[Slot])) <> 0 then
+            begin
+              FlagsVal := pFlags^[Slot];
+              if ((FlagsVal and ReqFlags) = ReqFlags) and
+                 ((FlagsVal and ExclFlags) = 0) and
+                 ((pKindMask^[Slot] and KindMask) <> 0) then
+              begin
+                Uid := pUnitId^[Slot];
+                if Uid <> ExclId then
+                begin
+                  DX := pPosX^[Slot] - CenterXD;
+                  DY := pPosY^[Slot] - CenterYD;
+                  if (DX * DX + DY * DY) <= RadiusSqD then
+                  begin
+                    Result := True;
+                    Exit;
+                  end;
+                end;
+              end;
+            end;
+            Slot := pUnitNext^[Slot];
+          end;
+        end;
+      end;
+    end;
+
+    YStart := OriginCY - R + 1;
+    if YStart < MinCY then YStart := MinCY;
+    YEnd := OriginCY + R - 1;
+    if YEnd > MaxCY then YEnd := MaxCY;
+
+    CX := OriginCX - R;
+    if (CX >= MinCX) and (YStart <= YEnd) then
+    begin
+      CellDx := CenterXD - (MinXD + (CX + 1) * CellSizeD);
+      if CellDx < 0.0 then CellDx := 0.0;
+      CellDxSq := CellDx * CellDx;
+      if CellDxSq <= RadiusSqD then
+      begin
+        for CY := YStart to YEnd do
+        begin
+          CellIdx := CY * GW + CX;
+          if (pCellTeamMask^[CellIdx] and TeamMask) = 0 then Continue;
+          if (pCellFlagsOr^[CellIdx] and ReqFlags) <> ReqFlags then Continue;
+          if (pCellKindMask^[CellIdx] and KindMask) = 0 then Continue;
+          if CY < OriginCY then
+          begin
+            CellDy := CenterYD - (MinYD + (CY + 1) * CellSizeD);
+            if CellDy < 0.0 then CellDy := 0.0;
+          end
+          else if CY > OriginCY then
+          begin
+            CellDy := (MinYD + CY * CellSizeD) - CenterYD;
+            if CellDy < 0.0 then CellDy := 0.0;
+          end
+          else
+            CellDy := 0.0;
+          if (CellDxSq + CellDy * CellDy) > RadiusSqD then Continue;
+
+          Slot := pCellHead^[CellIdx];
+          while Slot >= 0 do
+          begin
+            if (TeamMask and (LongWord(1) shl pTeam^[Slot])) <> 0 then
+            begin
+              FlagsVal := pFlags^[Slot];
+              if ((FlagsVal and ReqFlags) = ReqFlags) and
+                 ((FlagsVal and ExclFlags) = 0) and
+                 ((pKindMask^[Slot] and KindMask) <> 0) then
+              begin
+                Uid := pUnitId^[Slot];
+                if Uid <> ExclId then
+                begin
+                  DX := pPosX^[Slot] - CenterXD;
+                  DY := pPosY^[Slot] - CenterYD;
+                  if (DX * DX + DY * DY) <= RadiusSqD then
+                  begin
+                    Result := True;
+                    Exit;
+                  end;
+                end;
+              end;
+            end;
+            Slot := pUnitNext^[Slot];
+          end;
+        end;
+      end;
+    end;
+
+    CX := OriginCX + R;
+    if (CX <= MaxCX) and (YStart <= YEnd) then
+    begin
+      CellDx := (MinXD + CX * CellSizeD) - CenterXD;
+      if CellDx < 0.0 then CellDx := 0.0;
+      CellDxSq := CellDx * CellDx;
+      if CellDxSq <= RadiusSqD then
+      begin
+        for CY := YStart to YEnd do
+        begin
+          CellIdx := CY * GW + CX;
+          if (pCellTeamMask^[CellIdx] and TeamMask) = 0 then Continue;
+          if (pCellFlagsOr^[CellIdx] and ReqFlags) <> ReqFlags then Continue;
+          if (pCellKindMask^[CellIdx] and KindMask) = 0 then Continue;
+          if CY < OriginCY then
+          begin
+            CellDy := CenterYD - (MinYD + (CY + 1) * CellSizeD);
+            if CellDy < 0.0 then CellDy := 0.0;
+          end
+          else if CY > OriginCY then
+          begin
+            CellDy := (MinYD + CY * CellSizeD) - CenterYD;
+            if CellDy < 0.0 then CellDy := 0.0;
+          end
+          else
+            CellDy := 0.0;
+          if (CellDxSq + CellDy * CellDy) > RadiusSqD then Continue;
+
+          Slot := pCellHead^[CellIdx];
+          while Slot >= 0 do
+          begin
+            if (TeamMask and (LongWord(1) shl pTeam^[Slot])) <> 0 then
+            begin
+              FlagsVal := pFlags^[Slot];
+              if ((FlagsVal and ReqFlags) = ReqFlags) and
+                 ((FlagsVal and ExclFlags) = 0) and
+                 ((pKindMask^[Slot] and KindMask) <> 0) then
+              begin
+                Uid := pUnitId^[Slot];
+                if Uid <> ExclId then
+                begin
+                  DX := pPosX^[Slot] - CenterXD;
+                  DY := pPosY^[Slot] - CenterYD;
+                  if (DX * DX + DY * DY) <= RadiusSqD then
+                  begin
+                    Result := True;
+                    Exit;
+                  end;
+                end;
+              end;
+            end;
+            Slot := pUnitNext^[Slot];
+          end;
+        end;
+      end;
+    end;
+  end;
+end;
+
+function TFastSpatialGrid.FindNearestKind(CenterX, CenterY, MinRadius,
+  MaxRadius: Single; const Filter: TSpatialQueryFilter; KindMask: LongWord;
+  out Res: TSpatialNearestResult): Boolean;
+var
+  OriginCX, OriginCY, MinCX, MaxCX, MinCY, MaxCY: LongInt;
+  MaxRing, R, CX, CY, XStart, XEnd, YStart, YEnd, RowOff, CellIdx: LongInt;
+  GW, GH, Slot, Uid: LongInt;
+  CenterXD, CenterYD, MinXD, MinYD, CellSizeD: Double;
+  BestDistSq, MinRadSq, DX, DY, DistSq: Double;
+  CellDx, CellDy, CellDxSq, CellDySq, WallDist, MinWallDist: Double;
+  FarDxA, FarDxB, FarDyA, FarDyB: Double;
+  HasWall, FoundAny, HasRadiusCap, HasMinCap, HasBound: Boolean;
+  BestSlot, BestUnitId, CellsVis, UnitsChk: LongInt;
+  TeamMask, ReqFlags, ExclFlags, FlagsVal: LongWord;
+  ExclId: LongInt;
+  pCellHead, pUnitNext, pUnitId: PSpatialLongIntBuf;
+  pCellTeamMask, pCellFlagsOr, pCellKindMask: PSpatialLongWordBuf;
+  pPosX, pPosY: PSpatialSingleBuf;
+  pTeam: PSpatialByteBuf;
+  pFlags, pKindMask: PSpatialLongWordBuf;
+
+  function CellStrictlyInsideMinHole(ACX, ACY: LongInt): Boolean;
+  var
+    LX0, LX1, LY0, LY1: Double;
+  begin
+    if (not HasMinCap) or (ACX <= 0) or (ACX >= GW - 1) or
+       (ACY <= 0) or (ACY >= GH - 1) then
+    begin
+      Result := False;
+      Exit;
+    end;
+    LX0 := Abs(CenterXD - (MinXD + ACX * CellSizeD));
+    LX1 := Abs(CenterXD - (MinXD + (ACX + 1) * CellSizeD));
+    if LX1 > LX0 then LX0 := LX1;
+    LY0 := Abs(CenterYD - (MinYD + ACY * CellSizeD));
+    LY1 := Abs(CenterYD - (MinYD + (ACY + 1) * CellSizeD));
+    if LY1 > LY0 then LY0 := LY1;
+    Result := (LX0 * LX0 + LY0 * LY0) < MinRadSq;
+  end;
+
+  procedure ScanCellKind(ACX, ACY: LongInt);
+  var
+    CIdx, CSlot, CUid: LongInt;
+    CF: LongWord;
+    LDX, LDY, LDSq: Double;
+  begin
+    CIdx := ACY * GW + ACX;
+    if (pCellTeamMask^[CIdx] and TeamMask) = 0 then Exit;
+    if (pCellFlagsOr^[CIdx] and ReqFlags) <> ReqFlags then Exit;
+    if (pCellKindMask^[CIdx] and KindMask) = 0 then Exit;
+    if CellStrictlyInsideMinHole(ACX, ACY) then Exit;
+
+    CSlot := pCellHead^[CIdx];
+    if CSlot < 0 then Exit;
+
+    Inc(CellsVis);
+    while CSlot >= 0 do
+    begin
+      Inc(UnitsChk);
+      if (TeamMask and (LongWord(1) shl pTeam^[CSlot])) <> 0 then
+      begin
+        CF := pFlags^[CSlot];
+        if ((CF and ReqFlags) = ReqFlags) and
+           ((CF and ExclFlags) = 0) and
+           ((pKindMask^[CSlot] and KindMask) <> 0) then
+        begin
+          CUid := pUnitId^[CSlot];
+          if CUid <> ExclId then
+          begin
+            LDX := pPosX^[CSlot] - CenterXD;
+            LDY := pPosY^[CSlot] - CenterYD;
+            LDSq := LDX * LDX + LDY * LDY;
+            if (not HasMinCap) or (LDSq >= MinRadSq) then
+            begin
+              if not FoundAny then
+              begin
+                if (not HasRadiusCap) or (LDSq <= BestDistSq) then
+                begin
+                  FoundAny := True;
+                  HasBound := True;
+                  BestDistSq := LDSq;
+                  BestSlot := CSlot;
+                  BestUnitId := CUid;
+                end;
+              end
+              else if (LDSq < BestDistSq) or
+                      ((LDSq = BestDistSq) and (CUid < BestUnitId)) then
+              begin
+                BestDistSq := LDSq;
+                BestSlot := CSlot;
+                BestUnitId := CUid;
+              end;
+            end;
+          end;
+        end;
+      end;
+      CSlot := pUnitNext^[CSlot];
+    end;
+  end;
+
+begin
+  Inc(FTotalNearestQueries);
+
+  Res.Found := False;
+  Res.SlotIndex := SPATIAL_INVALID_INDEX;
+  Res.UnitId := SPATIAL_INVALID_INDEX;
+  Res.DistSq := 0.0;
+  Res.DistSqExact := 0.0;
+  Res.PosX := 0.0;
+  Res.PosY := 0.0;
+  Res.Team := 0;
+  Res.Flags := 0;
+  Res.CellsVisited := 0;
+  Res.UnitsChecked := 0;
+  Res.KindMask := 0;
+  Res.ObjPtr := nil;
+  Result := False;
+
+  if (FUnitCount <= 0) or (Filter.TeamMask = 0) or (KindMask = 0) then
+    Exit;
+
+  HasMinCap := MinRadius > 0.0;
+  HasRadiusCap := MaxRadius > 0.0;
+  if HasMinCap and HasRadiusCap and (MinRadius > MaxRadius) then
+    Exit;
+
+  GW := FGridWidth;
+  GH := FGridHeight;
+  OriginCX := WorldXToCell(CenterX);
+  OriginCY := WorldYToCell(CenterY);
+
+  CenterXD := CenterX;
+  CenterYD := CenterY;
+  MinXD := FMinX;
+  MinYD := FMinY;
+  CellSizeD := FCellSize;
+
+  if HasMinCap then
+    MinRadSq := 1.0 * MinRadius * MinRadius
+  else
+    MinRadSq := 0.0;
+
+  if HasRadiusCap then
+  begin
+    BestDistSq := 1.0 * MaxRadius * MaxRadius;
+    MinCX := WorldXToCell(CenterX - MaxRadius);
+    MaxCX := WorldXToCell(CenterX + MaxRadius);
+    MinCY := WorldYToCell(CenterY - MaxRadius);
+    MaxCY := WorldYToCell(CenterY + MaxRadius);
+  end
+  else
+  begin
+    BestDistSq := 0.0;
+    MinCX := 0;
+    MaxCX := GW - 1;
+    MinCY := 0;
+    MaxCY := GH - 1;
+  end;
+
+  MaxRing := OriginCX - MinCX;
+  if (MaxCX - OriginCX) > MaxRing then MaxRing := MaxCX - OriginCX;
+  if (OriginCY - MinCY) > MaxRing then MaxRing := OriginCY - MinCY;
+  if (MaxCY - OriginCY) > MaxRing then MaxRing := MaxCY - OriginCY;
+
+  TeamMask := Filter.TeamMask;
+  ReqFlags := Filter.RequiredFlags;
+  ExclFlags := Filter.ExcludedFlags;
+  ExclId := Filter.ExcludeUnitId;
+
+  pCellHead := @FCellHead[0];
+  pCellTeamMask := @FCellTeamMask[0];
+  pCellFlagsOr := @FCellFlagsOr[0];
+  pCellKindMask := @FCellKindMask[0];
+  pUnitNext := @FUnitNext[0];
+  pUnitId := @FUnitId[0];
+  pPosX := @FUnitPosX[0];
+  pPosY := @FUnitPosY[0];
+  pTeam := @FUnitTeam[0];
+  pFlags := @FUnitFlags[0];
+  pKindMask := @FUnitKindMask[0];
+
+  FoundAny := False;
+  HasBound := HasRadiusCap;
+  BestSlot := SPATIAL_INVALID_INDEX;
+  BestUnitId := MaxInt;
+  CellsVis := 0;
+  UnitsChk := 0;
+
+  ScanCellKind(OriginCX, OriginCY);
+
+  for R := 1 to MaxRing do
+  begin
+    if HasBound then
+    begin
+      HasWall := False;
+      MinWallDist := 0.0;
+
+      if (OriginCX - R) >= MinCX then
+      begin
+        WallDist := CenterXD - (MinXD + (OriginCX - R + 1) * CellSizeD);
+        if WallDist < 0.0 then WallDist := 0.0;
+        MinWallDist := WallDist;
+        HasWall := True;
+      end;
+      if (OriginCX + R) <= MaxCX then
+      begin
+        WallDist := (MinXD + (OriginCX + R) * CellSizeD) - CenterXD;
+        if WallDist < 0.0 then WallDist := 0.0;
+        if (not HasWall) or (WallDist < MinWallDist) then
+        begin
+          MinWallDist := WallDist;
+          HasWall := True;
+        end;
+      end;
+      if (OriginCY - R) >= MinCY then
+      begin
+        WallDist := CenterYD - (MinYD + (OriginCY - R + 1) * CellSizeD);
+        if WallDist < 0.0 then WallDist := 0.0;
+        if (not HasWall) or (WallDist < MinWallDist) then
+        begin
+          MinWallDist := WallDist;
+          HasWall := True;
+        end;
+      end;
+      if (OriginCY + R) <= MaxCY then
+      begin
+        WallDist := (MinYD + (OriginCY + R) * CellSizeD) - CenterYD;
+        if WallDist < 0.0 then WallDist := 0.0;
+        if (not HasWall) or (WallDist < MinWallDist) then
+        begin
+          MinWallDist := WallDist;
+          HasWall := True;
+        end;
+      end;
+
+      if (not HasWall) or ((MinWallDist * MinWallDist) > BestDistSq) then
+        Break;
+    end;
+
+    XStart := OriginCX - R;
+    if XStart < MinCX then XStart := MinCX;
+    XEnd := OriginCX + R;
+    if XEnd > MaxCX then XEnd := MaxCX;
+
+    { Top edge }
+    CY := OriginCY - R;
+    if CY >= MinCY then
+    begin
+      CellDy := CenterYD - (MinYD + (CY + 1) * CellSizeD);
+      if CellDy < 0.0 then CellDy := 0.0;
+      CellDySq := CellDy * CellDy;
+      if (not HasBound) or (CellDySq <= BestDistSq) then
+      begin
+        RowOff := CY * GW;
+        for CX := XStart to XEnd do
+        begin
+          CellIdx := RowOff + CX;
+          if (pCellTeamMask^[CellIdx] and TeamMask) = 0 then Continue;
+          if (pCellFlagsOr^[CellIdx] and ReqFlags) <> ReqFlags then Continue;
+          if (pCellKindMask^[CellIdx] and KindMask) = 0 then Continue;
+          Slot := pCellHead^[CellIdx];
+          if Slot < 0 then Continue;
+          if HasBound then
+          begin
+            if CX < OriginCX then
+            begin
+              CellDx := CenterXD - (MinXD + (CX + 1) * CellSizeD);
+              if CellDx < 0.0 then CellDx := 0.0;
+            end
+            else if CX > OriginCX then
+            begin
+              CellDx := (MinXD + CX * CellSizeD) - CenterXD;
+              if CellDx < 0.0 then CellDx := 0.0;
+            end
+            else
+              CellDx := 0.0;
+            if (CellDx * CellDx + CellDySq) > BestDistSq then Continue;
+          end;
+          if HasMinCap and (CX > 0) and (CX < GW - 1) and (CY > 0) and (CY < GH - 1) then
+          begin
+            FarDxA := Abs(CenterXD - (MinXD + CX * CellSizeD));
+            FarDxB := Abs(CenterXD - (MinXD + (CX + 1) * CellSizeD));
+            if FarDxB > FarDxA then FarDxA := FarDxB;
+            FarDyA := Abs(CenterYD - (MinYD + CY * CellSizeD));
+            FarDyB := Abs(CenterYD - (MinYD + (CY + 1) * CellSizeD));
+            if FarDyB > FarDyA then FarDyA := FarDyB;
+            if (FarDxA * FarDxA + FarDyA * FarDyA) < MinRadSq then Continue;
+          end;
+
+          Inc(CellsVis);
+          while Slot >= 0 do
+          begin
+            Inc(UnitsChk);
+            if (TeamMask and (LongWord(1) shl pTeam^[Slot])) <> 0 then
+            begin
+              FlagsVal := pFlags^[Slot];
+              if ((FlagsVal and ReqFlags) = ReqFlags) and
+                 ((FlagsVal and ExclFlags) = 0) and
+                 ((pKindMask^[Slot] and KindMask) <> 0) then
+              begin
+                Uid := pUnitId^[Slot];
+                if Uid <> ExclId then
+                begin
+                  DX := pPosX^[Slot] - CenterXD;
+                  DY := pPosY^[Slot] - CenterYD;
+                  DistSq := DX * DX + DY * DY;
+                  if (not HasMinCap) or (DistSq >= MinRadSq) then
+                  begin
+                    if not FoundAny then
+                    begin
+                      if (not HasRadiusCap) or (DistSq <= BestDistSq) then
+                      begin
+                        FoundAny := True;
+                        HasBound := True;
+                        BestDistSq := DistSq;
+                        BestSlot := Slot;
+                        BestUnitId := Uid;
+                      end;
+                    end
+                    else if (DistSq < BestDistSq) or
+                            ((DistSq = BestDistSq) and (Uid < BestUnitId)) then
+                    begin
+                      BestDistSq := DistSq;
+                      BestSlot := Slot;
+                      BestUnitId := Uid;
+                    end;
+                  end;
+                end;
+              end;
+            end;
+            Slot := pUnitNext^[Slot];
+          end;
+        end;
+      end;
+    end;
+
+    { Bottom edge }
+    CY := OriginCY + R;
+    if CY <= MaxCY then
+    begin
+      CellDy := (MinYD + CY * CellSizeD) - CenterYD;
+      if CellDy < 0.0 then CellDy := 0.0;
+      CellDySq := CellDy * CellDy;
+      if (not HasBound) or (CellDySq <= BestDistSq) then
+      begin
+        RowOff := CY * GW;
+        for CX := XStart to XEnd do
+        begin
+          CellIdx := RowOff + CX;
+          if (pCellTeamMask^[CellIdx] and TeamMask) = 0 then Continue;
+          if (pCellFlagsOr^[CellIdx] and ReqFlags) <> ReqFlags then Continue;
+          if (pCellKindMask^[CellIdx] and KindMask) = 0 then Continue;
+          Slot := pCellHead^[CellIdx];
+          if Slot < 0 then Continue;
+          if HasBound then
+          begin
+            if CX < OriginCX then
+            begin
+              CellDx := CenterXD - (MinXD + (CX + 1) * CellSizeD);
+              if CellDx < 0.0 then CellDx := 0.0;
+            end
+            else if CX > OriginCX then
+            begin
+              CellDx := (MinXD + CX * CellSizeD) - CenterXD;
+              if CellDx < 0.0 then CellDx := 0.0;
+            end
+            else
+              CellDx := 0.0;
+            if (CellDx * CellDx + CellDySq) > BestDistSq then Continue;
+          end;
+          if HasMinCap and (CX > 0) and (CX < GW - 1) and (CY > 0) and (CY < GH - 1) then
+          begin
+            FarDxA := Abs(CenterXD - (MinXD + CX * CellSizeD));
+            FarDxB := Abs(CenterXD - (MinXD + (CX + 1) * CellSizeD));
+            if FarDxB > FarDxA then FarDxA := FarDxB;
+            FarDyA := Abs(CenterYD - (MinYD + CY * CellSizeD));
+            FarDyB := Abs(CenterYD - (MinYD + (CY + 1) * CellSizeD));
+            if FarDyB > FarDyA then FarDyA := FarDyB;
+            if (FarDxA * FarDxA + FarDyA * FarDyA) < MinRadSq then Continue;
+          end;
+
+          Inc(CellsVis);
+          while Slot >= 0 do
+          begin
+            Inc(UnitsChk);
+            if (TeamMask and (LongWord(1) shl pTeam^[Slot])) <> 0 then
+            begin
+              FlagsVal := pFlags^[Slot];
+              if ((FlagsVal and ReqFlags) = ReqFlags) and
+                 ((FlagsVal and ExclFlags) = 0) and
+                 ((pKindMask^[Slot] and KindMask) <> 0) then
+              begin
+                Uid := pUnitId^[Slot];
+                if Uid <> ExclId then
+                begin
+                  DX := pPosX^[Slot] - CenterXD;
+                  DY := pPosY^[Slot] - CenterYD;
+                  DistSq := DX * DX + DY * DY;
+                  if (not HasMinCap) or (DistSq >= MinRadSq) then
+                  begin
+                    if not FoundAny then
+                    begin
+                      if (not HasRadiusCap) or (DistSq <= BestDistSq) then
+                      begin
+                        FoundAny := True;
+                        HasBound := True;
+                        BestDistSq := DistSq;
+                        BestSlot := Slot;
+                        BestUnitId := Uid;
+                      end;
+                    end
+                    else if (DistSq < BestDistSq) or
+                            ((DistSq = BestDistSq) and (Uid < BestUnitId)) then
+                    begin
+                      BestDistSq := DistSq;
+                      BestSlot := Slot;
+                      BestUnitId := Uid;
+                    end;
+                  end;
+                end;
+              end;
+            end;
+            Slot := pUnitNext^[Slot];
+          end;
+        end;
+      end;
+    end;
+
+    YStart := OriginCY - R + 1;
+    if YStart < MinCY then YStart := MinCY;
+    YEnd := OriginCY + R - 1;
+    if YEnd > MaxCY then YEnd := MaxCY;
+
+    { Left edge }
+    CX := OriginCX - R;
+    if (CX >= MinCX) and (YStart <= YEnd) then
+    begin
+      CellDx := CenterXD - (MinXD + (CX + 1) * CellSizeD);
+      if CellDx < 0.0 then CellDx := 0.0;
+      CellDxSq := CellDx * CellDx;
+      if (not HasBound) or (CellDxSq <= BestDistSq) then
+      begin
+        for CY := YStart to YEnd do
+        begin
+          CellIdx := CY * GW + CX;
+          if (pCellTeamMask^[CellIdx] and TeamMask) = 0 then Continue;
+          if (pCellFlagsOr^[CellIdx] and ReqFlags) <> ReqFlags then Continue;
+          if (pCellKindMask^[CellIdx] and KindMask) = 0 then Continue;
+          Slot := pCellHead^[CellIdx];
+          if Slot < 0 then Continue;
+          if HasBound then
+          begin
+            if CY < OriginCY then
+            begin
+              CellDy := CenterYD - (MinYD + (CY + 1) * CellSizeD);
+              if CellDy < 0.0 then CellDy := 0.0;
+            end
+            else if CY > OriginCY then
+            begin
+              CellDy := (MinYD + CY * CellSizeD) - CenterYD;
+              if CellDy < 0.0 then CellDy := 0.0;
+            end
+            else
+              CellDy := 0.0;
+            if (CellDxSq + CellDy * CellDy) > BestDistSq then Continue;
+          end;
+          if HasMinCap and (CX > 0) and (CX < GW - 1) and (CY > 0) and (CY < GH - 1) then
+          begin
+            FarDxA := Abs(CenterXD - (MinXD + CX * CellSizeD));
+            FarDxB := Abs(CenterXD - (MinXD + (CX + 1) * CellSizeD));
+            if FarDxB > FarDxA then FarDxA := FarDxB;
+            FarDyA := Abs(CenterYD - (MinYD + CY * CellSizeD));
+            FarDyB := Abs(CenterYD - (MinYD + (CY + 1) * CellSizeD));
+            if FarDyB > FarDyA then FarDyA := FarDyB;
+            if (FarDxA * FarDxA + FarDyA * FarDyA) < MinRadSq then Continue;
+          end;
+
+          Inc(CellsVis);
+          while Slot >= 0 do
+          begin
+            Inc(UnitsChk);
+            if (TeamMask and (LongWord(1) shl pTeam^[Slot])) <> 0 then
+            begin
+              FlagsVal := pFlags^[Slot];
+              if ((FlagsVal and ReqFlags) = ReqFlags) and
+                 ((FlagsVal and ExclFlags) = 0) and
+                 ((pKindMask^[Slot] and KindMask) <> 0) then
+              begin
+                Uid := pUnitId^[Slot];
+                if Uid <> ExclId then
+                begin
+                  DX := pPosX^[Slot] - CenterXD;
+                  DY := pPosY^[Slot] - CenterYD;
+                  DistSq := DX * DX + DY * DY;
+                  if (not HasMinCap) or (DistSq >= MinRadSq) then
+                  begin
+                    if not FoundAny then
+                    begin
+                      if (not HasRadiusCap) or (DistSq <= BestDistSq) then
+                      begin
+                        FoundAny := True;
+                        HasBound := True;
+                        BestDistSq := DistSq;
+                        BestSlot := Slot;
+                        BestUnitId := Uid;
+                      end;
+                    end
+                    else if (DistSq < BestDistSq) or
+                            ((DistSq = BestDistSq) and (Uid < BestUnitId)) then
+                    begin
+                      BestDistSq := DistSq;
+                      BestSlot := Slot;
+                      BestUnitId := Uid;
+                    end;
+                  end;
+                end;
+              end;
+            end;
+            Slot := pUnitNext^[Slot];
+          end;
+        end;
+      end;
+    end;
+
+    { Right edge }
+    CX := OriginCX + R;
+    if (CX <= MaxCX) and (YStart <= YEnd) then
+    begin
+      CellDx := (MinXD + CX * CellSizeD) - CenterXD;
+      if CellDx < 0.0 then CellDx := 0.0;
+      CellDxSq := CellDx * CellDx;
+      if (not HasBound) or (CellDxSq <= BestDistSq) then
+      begin
+        for CY := YStart to YEnd do
+        begin
+          CellIdx := CY * GW + CX;
+          if (pCellTeamMask^[CellIdx] and TeamMask) = 0 then Continue;
+          if (pCellFlagsOr^[CellIdx] and ReqFlags) <> ReqFlags then Continue;
+          if (pCellKindMask^[CellIdx] and KindMask) = 0 then Continue;
+          Slot := pCellHead^[CellIdx];
+          if Slot < 0 then Continue;
+          if HasBound then
+          begin
+            if CY < OriginCY then
+            begin
+              CellDy := CenterYD - (MinYD + (CY + 1) * CellSizeD);
+              if CellDy < 0.0 then CellDy := 0.0;
+            end
+            else if CY > OriginCY then
+            begin
+              CellDy := (MinYD + CY * CellSizeD) - CenterYD;
+              if CellDy < 0.0 then CellDy := 0.0;
+            end
+            else
+              CellDy := 0.0;
+            if (CellDxSq + CellDy * CellDy) > BestDistSq then Continue;
+          end;
+          if HasMinCap and (CX > 0) and (CX < GW - 1) and (CY > 0) and (CY < GH - 1) then
+          begin
+            FarDxA := Abs(CenterXD - (MinXD + CX * CellSizeD));
+            FarDxB := Abs(CenterXD - (MinXD + (CX + 1) * CellSizeD));
+            if FarDxB > FarDxA then FarDxA := FarDxB;
+            FarDyA := Abs(CenterYD - (MinYD + CY * CellSizeD));
+            FarDyB := Abs(CenterYD - (MinYD + (CY + 1) * CellSizeD));
+            if FarDyB > FarDyA then FarDyA := FarDyB;
+            if (FarDxA * FarDxA + FarDyA * FarDyA) < MinRadSq then Continue;
+          end;
+
+          Inc(CellsVis);
+          while Slot >= 0 do
+          begin
+            Inc(UnitsChk);
+            if (TeamMask and (LongWord(1) shl pTeam^[Slot])) <> 0 then
+            begin
+              FlagsVal := pFlags^[Slot];
+              if ((FlagsVal and ReqFlags) = ReqFlags) and
+                 ((FlagsVal and ExclFlags) = 0) and
+                 ((pKindMask^[Slot] and KindMask) <> 0) then
+              begin
+                Uid := pUnitId^[Slot];
+                if Uid <> ExclId then
+                begin
+                  DX := pPosX^[Slot] - CenterXD;
+                  DY := pPosY^[Slot] - CenterYD;
+                  DistSq := DX * DX + DY * DY;
+                  if (not HasMinCap) or (DistSq >= MinRadSq) then
+                  begin
+                    if not FoundAny then
+                    begin
+                      if (not HasRadiusCap) or (DistSq <= BestDistSq) then
+                      begin
+                        FoundAny := True;
+                        HasBound := True;
+                        BestDistSq := DistSq;
+                        BestSlot := Slot;
+                        BestUnitId := Uid;
+                      end;
+                    end
+                    else if (DistSq < BestDistSq) or
+                            ((DistSq = BestDistSq) and (Uid < BestUnitId)) then
+                    begin
+                      BestDistSq := DistSq;
+                      BestSlot := Slot;
+                      BestUnitId := Uid;
+                    end;
+                  end;
+                end;
+              end;
+            end;
+            Slot := pUnitNext^[Slot];
+          end;
+        end;
+      end;
+    end;
+  end;
+
+  Res.CellsVisited := CellsVis;
+  Res.UnitsChecked := UnitsChk;
+
+  if FoundAny and (BestSlot >= 0) then
+  begin
+    Res.Found := True;
+    Res.SlotIndex := BestSlot;
+    Res.UnitId := BestUnitId;
+    Res.DistSqExact := BestDistSq;
+    Res.DistSq := BestDistSq;
+    Res.PosX := pPosX^[BestSlot];
+    Res.PosY := pPosY^[BestSlot];
+    Res.Team := pTeam^[BestSlot];
+    Res.Flags := pFlags^[BestSlot];
+    Res.KindMask := pKindMask^[BestSlot];
+    Res.ObjPtr := FUnitObjPtr[BestSlot];
+    Result := True;
+  end;
+end;
+
+function TFastSpatialGrid.QueryRadiusKind(CenterX, CenterY, MinRadius,
+  MaxRadius: Single; const Filter: TSpatialQueryFilter; KindMask: LongWord;
+  var OutItems: array of LongInt; MaxResults: LongInt; ReturnSlots: Boolean;
+  SortByUnitId: Boolean): LongInt;
+var
+  Limit, MinCX, MaxCX, MinCY, MaxCY, CX, CY, RowOff, CellIdx, Slot: LongInt;
+  GW: LongInt;
+  CenterXD, CenterYD, MinRadSqD, MaxRadSqD, DX, DY, DSq: Double;
+  HasMinCap: Boolean;
+  TeamMask, ReqFlags, ExclFlags, FlagsVal: LongWord;
+  ExclId, Uid, ScratchCount: LongInt;
+  pCellHead, pUnitNext, pUnitId: PSpatialLongIntBuf;
+  pCellTeamMask, pCellFlagsOr, pCellKindMask: PSpatialLongWordBuf;
+  pPosX, pPosY: PSpatialSingleBuf;
+  pTeam: PSpatialByteBuf;
+  pFlags, pKindMask: PSpatialLongWordBuf;
+  OutBuf, ScratchBuf, ScratchAuxBuf: PSpatialLongIntBuf;
+begin
+  Inc(FTotalRadiusQueries);
+  Result := 0;
+
+  Limit := MaxResults;
+  if Limit > Length(OutItems) then
+    Limit := Length(OutItems);
+  if (Limit <= 0) or (FUnitCount <= 0) or (MaxRadius < 0.0) or
+     (Filter.TeamMask = 0) or (KindMask = 0) then
+    Exit;
+
+  HasMinCap := MinRadius > 0.0;
+  if HasMinCap and (MinRadius > MaxRadius) then
+    Exit;
+
+  MinCX := WorldXToCell(CenterX - MaxRadius);
+  MaxCX := WorldXToCell(CenterX + MaxRadius);
+  MinCY := WorldYToCell(CenterY - MaxRadius);
+  MaxCY := WorldYToCell(CenterY + MaxRadius);
+
+  CenterXD := CenterX;
+  CenterYD := CenterY;
+  MaxRadSqD := 1.0 * MaxRadius * MaxRadius;
+  if HasMinCap then
+    MinRadSqD := 1.0 * MinRadius * MinRadius
+  else
+    MinRadSqD := 0.0;
+
+  TeamMask := Filter.TeamMask;
+  ReqFlags := Filter.RequiredFlags;
+  ExclFlags := Filter.ExcludedFlags;
+  ExclId := Filter.ExcludeUnitId;
+
+  GW := FGridWidth;
+  pCellHead := @FCellHead[0];
+  pCellTeamMask := @FCellTeamMask[0];
+  pCellFlagsOr := @FCellFlagsOr[0];
+  pCellKindMask := @FCellKindMask[0];
+  pUnitNext := @FUnitNext[0];
+  pUnitId := @FUnitId[0];
+  pPosX := @FUnitPosX[0];
+  pPosY := @FUnitPosY[0];
+  pTeam := @FUnitTeam[0];
+  pFlags := @FUnitFlags[0];
+  pKindMask := @FUnitKindMask[0];
+  OutBuf := @OutItems[0];
+
+  if not SortByUnitId then
+  begin
+    for CY := MinCY to MaxCY do
+    begin
+      RowOff := CY * GW;
+      for CX := MinCX to MaxCX do
+      begin
+        CellIdx := RowOff + CX;
+        if (pCellTeamMask^[CellIdx] and TeamMask) = 0 then Continue;
+        if (pCellFlagsOr^[CellIdx] and ReqFlags) <> ReqFlags then Continue;
+        if (pCellKindMask^[CellIdx] and KindMask) = 0 then Continue;
+        Slot := pCellHead^[CellIdx];
+        while Slot >= 0 do
+        begin
+          if (TeamMask and (LongWord(1) shl pTeam^[Slot])) <> 0 then
+          begin
+            FlagsVal := pFlags^[Slot];
+            if ((FlagsVal and ReqFlags) = ReqFlags) and
+               ((FlagsVal and ExclFlags) = 0) and
+               ((pKindMask^[Slot] and KindMask) <> 0) then
+            begin
+              Uid := pUnitId^[Slot];
+              if Uid <> ExclId then
+              begin
+                DX := pPosX^[Slot] - CenterXD;
+                DY := pPosY^[Slot] - CenterYD;
+                DSq := DX * DX + DY * DY;
+                if (DSq <= MaxRadSqD) and ((not HasMinCap) or (DSq >= MinRadSqD)) then
+                begin
+                  if ReturnSlots then
+                    OutBuf^[Result] := Slot
+                  else
+                    OutBuf^[Result] := Uid;
+                  Inc(Result);
+                  if Result >= Limit then
+                    Exit;
+                end;
+              end;
+            end;
+          end;
+          Slot := pUnitNext^[Slot];
+        end;
+      end;
+    end;
+    Exit;
+  end;
+
+  ScratchCount := 0;
+  if FQueryScratchCap < 1 then
+    EnsureScratchCapacity(SPATIAL_DEFAULT_SCRATCH);
+  ScratchBuf := @FQueryScratch[0];
+  ScratchAuxBuf := @FQueryScratchAux[0];
+
+  for CY := MinCY to MaxCY do
+  begin
+    RowOff := CY * GW;
+    for CX := MinCX to MaxCX do
+    begin
+      CellIdx := RowOff + CX;
+      if (pCellTeamMask^[CellIdx] and TeamMask) = 0 then Continue;
+      if (pCellFlagsOr^[CellIdx] and ReqFlags) <> ReqFlags then Continue;
+      if (pCellKindMask^[CellIdx] and KindMask) = 0 then Continue;
+      Slot := pCellHead^[CellIdx];
+      while Slot >= 0 do
+      begin
+        if (TeamMask and (LongWord(1) shl pTeam^[Slot])) <> 0 then
+        begin
+          FlagsVal := pFlags^[Slot];
+          if ((FlagsVal and ReqFlags) = ReqFlags) and
+             ((FlagsVal and ExclFlags) = 0) and
+             ((pKindMask^[Slot] and KindMask) <> 0) then
+          begin
+            Uid := pUnitId^[Slot];
+            if Uid <> ExclId then
+            begin
+              DX := pPosX^[Slot] - CenterXD;
+              DY := pPosY^[Slot] - CenterYD;
+              DSq := DX * DX + DY * DY;
+              if (DSq <= MaxRadSqD) and ((not HasMinCap) or (DSq >= MinRadSqD)) then
+              begin
+                if ScratchCount >= FQueryScratchCap then
+                begin
+                  EnsureScratchCapacity(ScratchCount + 1);
+                  ScratchBuf := @FQueryScratch[0];
+                  ScratchAuxBuf := @FQueryScratchAux[0];
+                end;
+                ScratchBuf^[ScratchCount] := Uid;
+                if ReturnSlots then
+                  ScratchAuxBuf^[ScratchCount] := Slot;
+                Inc(ScratchCount);
+              end;
+            end;
+          end;
+        end;
+        Slot := pUnitNext^[Slot];
+      end;
+    end;
+  end;
+
+  if ScratchCount <= 0 then
+    Exit;
+
+  if ReturnSlots then
+  begin
+    SortLongIntPairsAscending(ScratchBuf, ScratchAuxBuf, ScratchCount);
+    if ScratchCount > Limit then
+      Result := Limit
+    else
+      Result := ScratchCount;
+    Move(ScratchAuxBuf^[0], OutBuf^[0], Result * SizeOf(LongInt));
+  end
+  else
+  begin
+    SortLongIntAscending(ScratchBuf, ScratchCount);
+    if ScratchCount > Limit then
+      Result := Limit
+    else
+      Result := ScratchCount;
+    Move(ScratchBuf^[0], OutBuf^[0], Result * SizeOf(LongInt));
+  end;
+end;
+
+function TFastSpatialGrid.QueryRadiusWithBounds(CenterX, CenterY,
+  Radius: Single; const Filter: TSpatialQueryFilter; KindMask: LongWord;
+  var OutSlots: array of LongInt; MaxResults: LongInt;
+  SortByUnitId: Boolean): LongInt;
+var
+  Limit, MinCX, MaxCX, MinCY, MaxCY, CX, CY, RowOff, CellIdx, Slot: LongInt;
+  GW: LongInt;
+  SearchRad: Single;
+  CenterXD, CenterYD, RadiusD, EffRad, DX, DY: Double;
+  TeamMask, ReqFlags, ExclFlags, FlagsVal: LongWord;
+  ExclId, Uid, ScratchCount: LongInt;
+  pCellHead, pUnitNext, pUnitId: PSpatialLongIntBuf;
+  pCellTeamMask, pCellFlagsOr, pCellKindMask: PSpatialLongWordBuf;
+  pPosX, pPosY, pBoundRad: PSpatialSingleBuf;
+  pTeam: PSpatialByteBuf;
+  pFlags, pKindMask: PSpatialLongWordBuf;
+  OutBuf, ScratchBuf, ScratchAuxBuf: PSpatialLongIntBuf;
+begin
+  Inc(FTotalRadiusQueries);
+  Result := 0;
+
+  Limit := MaxResults;
+  if Limit > Length(OutSlots) then
+    Limit := Length(OutSlots);
+  if (Limit <= 0) or (FUnitCount <= 0) or (Radius < 0.0) or
+     (Filter.TeamMask = 0) or (KindMask = 0) then
+    Exit;
+
+  SearchRad := Radius + FMaxUnitBoundRad;
+  MinCX := WorldXToCell(CenterX - SearchRad);
+  MaxCX := WorldXToCell(CenterX + SearchRad);
+  MinCY := WorldYToCell(CenterY - SearchRad);
+  MaxCY := WorldYToCell(CenterY + SearchRad);
+
+  CenterXD := CenterX;
+  CenterYD := CenterY;
+  RadiusD := Radius;
+
+  TeamMask := Filter.TeamMask;
+  ReqFlags := Filter.RequiredFlags;
+  ExclFlags := Filter.ExcludedFlags;
+  ExclId := Filter.ExcludeUnitId;
+
+  GW := FGridWidth;
+  pCellHead := @FCellHead[0];
+  pCellTeamMask := @FCellTeamMask[0];
+  pCellFlagsOr := @FCellFlagsOr[0];
+  pCellKindMask := @FCellKindMask[0];
+  pUnitNext := @FUnitNext[0];
+  pUnitId := @FUnitId[0];
+  pPosX := @FUnitPosX[0];
+  pPosY := @FUnitPosY[0];
+  pBoundRad := @FUnitBoundRad[0];
+  pTeam := @FUnitTeam[0];
+  pFlags := @FUnitFlags[0];
+  pKindMask := @FUnitKindMask[0];
+  OutBuf := @OutSlots[0];
+
+  if not SortByUnitId then
+  begin
+    for CY := MinCY to MaxCY do
+    begin
+      RowOff := CY * GW;
+      for CX := MinCX to MaxCX do
+      begin
+        CellIdx := RowOff + CX;
+        if (pCellTeamMask^[CellIdx] and TeamMask) = 0 then Continue;
+        if (pCellFlagsOr^[CellIdx] and ReqFlags) <> ReqFlags then Continue;
+        if (pCellKindMask^[CellIdx] and KindMask) = 0 then Continue;
+        Slot := pCellHead^[CellIdx];
+        while Slot >= 0 do
+        begin
+          if (TeamMask and (LongWord(1) shl pTeam^[Slot])) <> 0 then
+          begin
+            FlagsVal := pFlags^[Slot];
+            if ((FlagsVal and ReqFlags) = ReqFlags) and
+               ((FlagsVal and ExclFlags) = 0) and
+               ((pKindMask^[Slot] and KindMask) <> 0) then
+            begin
+              Uid := pUnitId^[Slot];
+              if Uid <> ExclId then
+              begin
+                DX := pPosX^[Slot] - CenterXD;
+                DY := pPosY^[Slot] - CenterYD;
+                EffRad := RadiusD + pBoundRad^[Slot];
+                if (DX * DX + DY * DY) <= (EffRad * EffRad) then
+                begin
+                  OutBuf^[Result] := Slot;
+                  Inc(Result);
+                  if Result >= Limit then
+                    Exit;
+                end;
+              end;
+            end;
+          end;
+          Slot := pUnitNext^[Slot];
+        end;
+      end;
+    end;
+    Exit;
+  end;
+
+  ScratchCount := 0;
+  if FQueryScratchCap < 1 then
+    EnsureScratchCapacity(SPATIAL_DEFAULT_SCRATCH);
+  ScratchBuf := @FQueryScratch[0];
+  ScratchAuxBuf := @FQueryScratchAux[0];
+
+  for CY := MinCY to MaxCY do
+  begin
+    RowOff := CY * GW;
+    for CX := MinCX to MaxCX do
+    begin
+      CellIdx := RowOff + CX;
+      if (pCellTeamMask^[CellIdx] and TeamMask) = 0 then Continue;
+      if (pCellFlagsOr^[CellIdx] and ReqFlags) <> ReqFlags then Continue;
+      if (pCellKindMask^[CellIdx] and KindMask) = 0 then Continue;
+      Slot := pCellHead^[CellIdx];
+      while Slot >= 0 do
+      begin
+        if (TeamMask and (LongWord(1) shl pTeam^[Slot])) <> 0 then
+        begin
+          FlagsVal := pFlags^[Slot];
+          if ((FlagsVal and ReqFlags) = ReqFlags) and
+             ((FlagsVal and ExclFlags) = 0) and
+             ((pKindMask^[Slot] and KindMask) <> 0) then
+          begin
+            Uid := pUnitId^[Slot];
+            if Uid <> ExclId then
+            begin
+              DX := pPosX^[Slot] - CenterXD;
+              DY := pPosY^[Slot] - CenterYD;
+              EffRad := RadiusD + pBoundRad^[Slot];
+              if (DX * DX + DY * DY) <= (EffRad * EffRad) then
+              begin
+                if ScratchCount >= FQueryScratchCap then
+                begin
+                  EnsureScratchCapacity(ScratchCount + 1);
+                  ScratchBuf := @FQueryScratch[0];
+                  ScratchAuxBuf := @FQueryScratchAux[0];
+                end;
+                ScratchBuf^[ScratchCount] := Uid;
+                ScratchAuxBuf^[ScratchCount] := Slot;
+                Inc(ScratchCount);
+              end;
+            end;
+          end;
+        end;
+        Slot := pUnitNext^[Slot];
+      end;
+    end;
+  end;
+
+  if ScratchCount <= 0 then
+    Exit;
+
+  SortLongIntPairsAscending(ScratchBuf, ScratchAuxBuf, ScratchCount);
+  if ScratchCount > Limit then
+    Result := Limit
+  else
+    Result := ScratchCount;
+  Move(ScratchAuxBuf^[0], OutBuf^[0], Result * SizeOf(LongInt));
 end;
 
 function TFastSpatialGrid.GetUnitId(Slot: LongInt): LongInt;
@@ -1976,6 +3751,30 @@ begin
     Result := 0;
 end;
 
+function TFastSpatialGrid.GetUnitKindMask(Slot: LongInt): LongWord;
+begin
+  if (Slot >= 0) and (Slot < FUnitCount) then
+    Result := FUnitKindMask[Slot]
+  else
+    Result := 0;
+end;
+
+function TFastSpatialGrid.GetUnitObjPtr(Slot: LongInt): Pointer;
+begin
+  if (Slot >= 0) and (Slot < FUnitCount) then
+    Result := FUnitObjPtr[Slot]
+  else
+    Result := nil;
+end;
+
+function TFastSpatialGrid.GetUnitBoundRad(Slot: LongInt): Single;
+begin
+  if (Slot >= 0) and (Slot < FUnitCount) then
+    Result := FUnitBoundRad[Slot]
+  else
+    Result := 0.0;
+end;
+
 function TFastSpatialGrid.GetCellHead(CellX, CellY: LongInt): LongInt;
 begin
   if (CellX >= 0) and (CellX < FGridWidth) and
@@ -1983,6 +3782,33 @@ begin
     Result := FCellHead[CellY * FGridWidth + CellX]
   else
     Result := SPATIAL_INVALID_INDEX;
+end;
+
+function TFastSpatialGrid.GetCellTeamMask(CellX, CellY: LongInt): LongWord;
+begin
+  if (CellX >= 0) and (CellX < FGridWidth) and
+     (CellY >= 0) and (CellY < FGridHeight) then
+    Result := FCellTeamMask[CellY * FGridWidth + CellX]
+  else
+    Result := 0;
+end;
+
+function TFastSpatialGrid.GetCellFlagsOr(CellX, CellY: LongInt): LongWord;
+begin
+  if (CellX >= 0) and (CellX < FGridWidth) and
+     (CellY >= 0) and (CellY < FGridHeight) then
+    Result := FCellFlagsOr[CellY * FGridWidth + CellX]
+  else
+    Result := 0;
+end;
+
+function TFastSpatialGrid.GetCellKindMask(CellX, CellY: LongInt): LongWord;
+begin
+  if (CellX >= 0) and (CellX < FGridWidth) and
+     (CellY >= 0) and (CellY < FGridHeight) then
+    Result := FCellKindMask[CellY * FGridWidth + CellX]
+  else
+    Result := 0;
 end;
 
 function TFastSpatialGrid.GetUnitNext(Slot: LongInt): LongInt;
@@ -3184,6 +5010,306 @@ begin
   Ctx.WorkUnitsSpent := 10;
 end;
 
+{===============================================================================
+  Shared Reusable Spatial Grid Pool (Zero Per-Call Allocation)
+===============================================================================}
+
+var
+  gSharedSpatialGrid: TFastSpatialGrid = nil;
+  gSharedSpatialStamp: Int64 = -1;
+  gSharedSpatialWorldTag: PtrUInt = 0;
+
+function AcquireSharedSpatialGrid(AMinX, AMinY, AWorldWidth, AWorldHeight,
+  ACellSize: Single; AInitialUnitCapacity: LongInt): TFastSpatialGrid;
+var
+  NeedRecreate: Boolean;
+begin
+  if AWorldWidth <= 1.0 then AWorldWidth := 1.0;
+  if AWorldHeight <= 1.0 then AWorldHeight := 1.0;
+  if ACellSize <= 0.001 then ACellSize := 16.0;
+
+  NeedRecreate := (gSharedSpatialGrid = nil) or
+    (Abs(gSharedSpatialGrid.MinX - AMinX) > 0.01) or
+    (Abs(gSharedSpatialGrid.MinY - AMinY) > 0.01) or
+    (Abs(gSharedSpatialGrid.WorldWidth - AWorldWidth) > 0.01) or
+    (Abs(gSharedSpatialGrid.WorldHeight - AWorldHeight) > 0.01) or
+    (Abs(gSharedSpatialGrid.CellSize - ACellSize) > 0.01);
+
+  if NeedRecreate then
+  begin
+    FreeAndNil(gSharedSpatialGrid);
+    gSharedSpatialGrid := TFastSpatialGrid.Create(AMinX, AMinY,
+      AWorldWidth, AWorldHeight, ACellSize, AInitialUnitCapacity);
+    gSharedSpatialStamp := -1;
+    gSharedSpatialWorldTag := 0;
+  end
+  else if AInitialUnitCapacity > gSharedSpatialGrid.Capacity then
+    gSharedSpatialGrid.ReserveUnits(AInitialUnitCapacity);
+
+  Result := gSharedSpatialGrid;
+end;
+
+function GetSharedSpatialGrid: TFastSpatialGrid;
+begin
+  Result := gSharedSpatialGrid;
+end;
+
+procedure ReleaseSharedSpatialGrid;
+begin
+  FreeAndNil(gSharedSpatialGrid);
+  gSharedSpatialStamp := -1;
+  gSharedSpatialWorldTag := 0;
+end;
+
+function IsSharedSpatialGridFresh(ATickStamp: Int64; AWorldTag: PtrUInt): Boolean;
+begin
+  Result := (gSharedSpatialGrid <> nil) and
+            (gSharedSpatialStamp = ATickStamp) and
+            (gSharedSpatialWorldTag = AWorldTag) and
+            (ATickStamp >= 0);
+end;
+
+procedure MarkSharedSpatialGridFresh(ATickStamp: Int64; AWorldTag: PtrUInt);
+begin
+  gSharedSpatialStamp := ATickStamp;
+  gSharedSpatialWorldTag := AWorldTag;
+end;
+
+procedure InvalidateSharedSpatialGrid;
+begin
+  gSharedSpatialStamp := -1;
+  gSharedSpatialWorldTag := 0;
+end;
+
+{ Helper verifying Reinforced kindb, annulus, early-out, and bounds queries }
+function VerifyKindbSpatialQueries(out ErrMsg: string): Boolean;
+const
+  KINDB_UNITS = 1500;
+  KINDB_QUERIES = 300;
+var
+  UnitsEx: TSpatialUnitInputExArray;
+  GridEx: TFastSpatialGrid;
+  OutSlots, OutUids, RefUids: TSpatialLongIntArray;
+  Filter: TSpatialQueryFilter;
+  NearestRes: TSpatialNearestResult;
+  Rng, KMask, UFlags, UKind: LongWord;
+  I, J, K, CntFast, CntSlots, CntRef, RefUid, TeamIdx: LongInt;
+  CX, CY, MinR, MaxR, BRad: Single;
+  CXD, CYD, MaxRD, DX, DY, DSq, MinRSq, MaxRSq, EffR, RefDistSq: Double;
+  RefFound, FastAny, RefAny: Boolean;
+begin
+  Result := False;
+  ErrMsg := '';
+  SetLength(UnitsEx, KINDB_UNITS);
+  Rng := LongWord($BADC0FFE);
+
+  for I := 0 to KINDB_UNITS - 1 do
+  begin
+    TeamIdx := I mod 8;
+    UFlags := UNIT_FLAG_ALIVE or UNIT_FLAG_ATTACKABLE;
+    case (I mod 6) of
+      0: begin UKind := SPATIAL_KIND_INFANTRY;  BRad := 0.5; end;
+      1: begin UKind := SPATIAL_KIND_CAVALRY;   BRad := 0.9; end;
+      2: begin UKind := SPATIAL_KIND_ARTILLERY; BRad := 1.4; UFlags := UFlags or UNIT_FLAG_ARTILLERY; end;
+      3: begin UKind := SPATIAL_KIND_BUILDING;  BRad := 4.5; UFlags := UFlags or UNIT_FLAG_BUILDING; end;
+      4: begin UKind := SPATIAL_KIND_PEASANT;   BRad := 0.4; UFlags := UFlags or UNIT_FLAG_PEASANT; end;
+    else
+      begin UKind := SPATIAL_KIND_TOWER or SPATIAL_KIND_BUILDING; BRad := 3.0; UFlags := UFlags or UNIT_FLAG_BUILDING; end;
+    end;
+    UnitsEx[I].UnitId := 50000 + I;
+    UnitsEx[I].PosX := -15.0 + XorShiftFloat01(Rng) * 542.0;
+    UnitsEx[I].PosY := -15.0 + XorShiftFloat01(Rng) * 542.0;
+    UnitsEx[I].BoundRad := BRad;
+    UnitsEx[I].Team := Byte(TeamIdx);
+    UnitsEx[I].Reserved1 := 0;
+    UnitsEx[I].Reserved2 := 0;
+    UnitsEx[I].Flags := UFlags;
+    UnitsEx[I].KindMask := UKind;
+    UnitsEx[I].ObjPtr := Pointer(PtrUInt(I + 1));
+  end;
+
+  GridEx := TFastSpatialGrid.Create(0.0, 0.0, 512.0, 512.0, 8.0, KINDB_UNITS);
+  try
+    GridEx.ReserveQueryScratch(KINDB_UNITS);
+    GridEx.ResetDiagnostics;
+    GridEx.RebuildFromUnitsEx(@UnitsEx[0], KINDB_UNITS);
+
+    SetLength(OutSlots, KINDB_UNITS);
+    SetLength(OutUids, KINDB_UNITS);
+    SetLength(RefUids, KINDB_UNITS);
+
+    for I := 0 to KINDB_QUERIES - 1 do
+    begin
+      CX := -10.0 + XorShiftFloat01(Rng) * 532.0;
+      CY := -10.0 + XorShiftFloat01(Rng) * 532.0;
+      if (I mod 3) = 0 then
+        MinR := 0.0
+      else
+        MinR := 4.0 + XorShiftFloat01(Rng) * 24.0;
+      MaxR := MinR + 8.0 + XorShiftFloat01(Rng) * 70.0;
+      CXD := CX;
+      CYD := CY;
+      MaxRD := MaxR;
+
+      case (I mod 5) of
+        0: KMask := SPATIAL_KIND_INFANTRY or SPATIAL_KIND_CAVALRY;
+        1: KMask := SPATIAL_KIND_ARTILLERY;
+        2: KMask := SPATIAL_KIND_BUILDING;
+        3: KMask := SPATIAL_KIND_TOWER;
+      else
+        KMask := SPATIAL_KIND_MASK_ALL;
+      end;
+
+      Filter := MakeSpatialFilter(EnemyMaskForTeam(Byte(I mod 8)),
+        UNIT_FLAG_ALIVE, UNIT_FLAG_NONE, UnitsEx[I mod KINDB_UNITS].UnitId);
+
+      { 1. Verify FindNearestKind (annulus + kindb + ObjPtr) }
+      GridEx.FindNearestKind(CX, CY, MinR, MaxR, Filter, KMask, NearestRes);
+      RefFound := False;
+      RefUid := SPATIAL_INVALID_INDEX;
+      RefDistSq := 0.0;
+      MinRSq := 1.0 * MinR * MinR;
+      MaxRSq := 1.0 * MaxR * MaxR;
+      for J := 0 to KINDB_UNITS - 1 do
+      begin
+        if (Filter.TeamMask and (LongWord(1) shl UnitsEx[J].Team)) = 0 then Continue;
+        if ((UnitsEx[J].Flags and Filter.RequiredFlags) <> Filter.RequiredFlags) or
+           ((UnitsEx[J].Flags and Filter.ExcludedFlags) <> 0) then Continue;
+        if (UnitsEx[J].KindMask and KMask) = 0 then Continue;
+        if UnitsEx[J].UnitId = Filter.ExcludeUnitId then Continue;
+        DX := UnitsEx[J].PosX - CXD;
+        DY := UnitsEx[J].PosY - CYD;
+        DSq := DX * DX + DY * DY;
+        if (MinR > 0.0) and (DSq < MinRSq) then Continue;
+        if DSq > MaxRSq then Continue;
+        if (not RefFound) or (DSq < RefDistSq) or
+           ((DSq = RefDistSq) and (UnitsEx[J].UnitId < RefUid)) then
+        begin
+          RefFound := True;
+          RefDistSq := DSq;
+          RefUid := UnitsEx[J].UnitId;
+        end;
+      end;
+
+      if (NearestRes.Found <> RefFound) or
+         (RefFound and ((NearestRes.UnitId <> RefUid) or
+          (NearestRes.ObjPtr <> Pointer(PtrUInt((RefUid - 50000) + 1))))) then
+      begin
+        ErrMsg := 'FAIL: FindNearestKind mismatch on query #' + IntToStr(I);
+        Exit;
+      end;
+
+      { 2. Verify QueryRadiusKind (both UnitId and ReturnSlots modes) }
+      CntFast := GridEx.QueryRadiusKind(CX, CY, MinR, MaxR, Filter, KMask,
+        OutUids, KINDB_UNITS, False, True);
+      CntSlots := GridEx.QueryRadiusKind(CX, CY, MinR, MaxR, Filter, KMask,
+        OutSlots, KINDB_UNITS, True, True);
+      CntRef := 0;
+      for J := 0 to KINDB_UNITS - 1 do
+      begin
+        if (Filter.TeamMask and (LongWord(1) shl UnitsEx[J].Team)) = 0 then Continue;
+        if ((UnitsEx[J].Flags and Filter.RequiredFlags) <> Filter.RequiredFlags) or
+           ((UnitsEx[J].Flags and Filter.ExcludedFlags) <> 0) then Continue;
+        if (UnitsEx[J].KindMask and KMask) = 0 then Continue;
+        if UnitsEx[J].UnitId = Filter.ExcludeUnitId then Continue;
+        DX := UnitsEx[J].PosX - CXD;
+        DY := UnitsEx[J].PosY - CYD;
+        DSq := DX * DX + DY * DY;
+        if (MinR > 0.0) and (DSq < MinRSq) then Continue;
+        if DSq > MaxRSq then Continue;
+        RefUids[CntRef] := UnitsEx[J].UnitId;
+        Inc(CntRef);
+      end;
+      if CntRef > 1 then
+        SortLongIntAscending(@RefUids[0], CntRef);
+
+      if (CntFast <> CntRef) or (CntSlots <> CntRef) then
+      begin
+        ErrMsg := 'FAIL: QueryRadiusKind count mismatch on query #' + IntToStr(I);
+        Exit;
+      end;
+      for K := 0 to CntRef - 1 do
+      begin
+        if (OutUids[K] <> RefUids[K]) or (GridEx.GetUnitId(OutSlots[K]) <> RefUids[K]) then
+        begin
+          ErrMsg := 'FAIL: QueryRadiusKind order mismatch on query #' + IntToStr(I);
+          Exit;
+        end;
+      end;
+
+      { 3. Verify HasAnyInRadius }
+      FastAny := GridEx.HasAnyInRadius(CX, CY, MaxR, Filter, KMask);
+      RefAny := False;
+      for J := 0 to KINDB_UNITS - 1 do
+      begin
+        if (Filter.TeamMask and (LongWord(1) shl UnitsEx[J].Team)) = 0 then Continue;
+        if ((UnitsEx[J].Flags and Filter.RequiredFlags) <> Filter.RequiredFlags) or
+           ((UnitsEx[J].Flags and Filter.ExcludedFlags) <> 0) then Continue;
+        if (UnitsEx[J].KindMask and KMask) = 0 then Continue;
+        if UnitsEx[J].UnitId = Filter.ExcludeUnitId then Continue;
+        DX := UnitsEx[J].PosX - CXD;
+        DY := UnitsEx[J].PosY - CYD;
+        if (DX * DX + DY * DY) <= MaxRSq then
+        begin
+          RefAny := True;
+          Break;
+        end;
+      end;
+      if FastAny <> RefAny then
+      begin
+        ErrMsg := 'FAIL: HasAnyInRadius mismatch on query #' + IntToStr(I);
+        Exit;
+      end;
+
+      { 4. Verify QueryRadiusWithBounds }
+      CntSlots := GridEx.QueryRadiusWithBounds(CX, CY, MaxR, Filter, KMask,
+        OutSlots, KINDB_UNITS, True);
+      CntRef := 0;
+      for J := 0 to KINDB_UNITS - 1 do
+      begin
+        if (Filter.TeamMask and (LongWord(1) shl UnitsEx[J].Team)) = 0 then Continue;
+        if ((UnitsEx[J].Flags and Filter.RequiredFlags) <> Filter.RequiredFlags) or
+           ((UnitsEx[J].Flags and Filter.ExcludedFlags) <> 0) then Continue;
+        if (UnitsEx[J].KindMask and KMask) = 0 then Continue;
+        if UnitsEx[J].UnitId = Filter.ExcludeUnitId then Continue;
+        DX := UnitsEx[J].PosX - CXD;
+        DY := UnitsEx[J].PosY - CYD;
+        EffR := MaxRD + UnitsEx[J].BoundRad;
+        if (DX * DX + DY * DY) <= (EffR * EffR) then
+        begin
+          RefUids[CntRef] := UnitsEx[J].UnitId;
+          Inc(CntRef);
+        end;
+      end;
+      if CntRef > 1 then
+        SortLongIntAscending(@RefUids[0], CntRef);
+      if CntSlots <> CntRef then
+      begin
+        ErrMsg := 'FAIL: QueryRadiusWithBounds count mismatch on query #' + IntToStr(I);
+        Exit;
+      end;
+      for K := 0 to CntRef - 1 do
+      begin
+        if GridEx.GetUnitId(OutSlots[K]) <> RefUids[K] then
+        begin
+          ErrMsg := 'FAIL: QueryRadiusWithBounds UnitId mismatch on query #' + IntToStr(I);
+          Exit;
+        end;
+      end;
+    end;
+
+    if GridEx.HeapReallocations <> 0 then
+    begin
+      ErrMsg := 'FAIL: Kindb queries triggered heap reallocations (' +
+        IntToStr(GridEx.HeapReallocations) + ')';
+      Exit;
+    end;
+  finally
+    GridEx.Free;
+  end;
+  Result := True;
+end;
+
 function RunSpatialGridFastSelfTest(out Report: string): Boolean;
 const
   TEST_UNITS = 2500;
@@ -3560,6 +5686,12 @@ begin
     Exit;
   end;
 
+  {---------------------------------------------------------------------------
+    Test 6: Reinforced kindb, Annulus, Early-Out HasAny, and Bounds Queries
+  ---------------------------------------------------------------------------}
+  if not VerifyKindbSpatialQueries(Report) then
+    Exit;
+
   Result := True;
   Report :=
     'PASS: All XSpatialGridFast self-tests succeeded!' + NL +
@@ -3570,10 +5702,15 @@ begin
       IntToStr(NEAREST_TESTS) + ' random queries + tie-breaks == O(N) brute-force' + NL +
     '  [OK] QueryRect exact agreement   : ' + IntToStr(RECT_TESTS) + '/' +
       IntToStr(RECT_TESTS) + ' random queries == O(N) brute-force' + NL +
+    '  [OK] Reinforced kindb/annulus    : 300/300 FindNearestKind + QueryRadiusKind + HasAny + Bounds (0 allocs)' + NL +
     '  [OK] TAIBudgetScheduler          : 8-player fairness, budget cap, starvation aging (' +
       IntToStr(TestState.LowPrioExecCount) + ' aged runs), lockstep trace ' +
       ChecksumToHex(DetCkA) + NL + NL +
     FormatSpatialBenchmarkReport(Bench);
 end;
 
+initialization
+
+finalization
+  ReleaseSharedSpatialGrid;
 end.

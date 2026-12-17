@@ -404,7 +404,7 @@ function StringToProjectMode(const Name: AnsiString): TXProjectMode; // @unbound
 
 implementation
 
-uses XLan, XPath, XManager, XMisc, SysUtils, XProject, XDMScript, XObjectCollection, {$IFNDEF LINUX}Windows, {$ENDIF}OSWApplicationFileIO{$IFDEF CPUX86_64}, XScriptHandleTable{$ENDIF}{$IFDEF FAST_UNIT_RESPONSE_WIN64}, XPortSettings{$ENDIF};
+uses XLan, XPath, XManager, XMisc, SysUtils, XProject, XDMScript, XObjectCollection, {$IFNDEF LINUX}Windows, {$ENDIF}OSWApplicationFileIO{$IFDEF CPUX86_64}, XScriptHandleTable{$ENDIF}{$IFDEF FAST_UNIT_RESPONSE_WIN64}, XPortSettings, XBatchRenderer{$ENDIF};
 
 { @routine $789B54 ProjectModeToString }
 function ProjectModeToString(Mode: TXProjectMode): AnsiString;
@@ -1944,12 +1944,80 @@ begin
   end;
 end;
 
+{$IFDEF FAST_UNIT_RESPONSE_WIN64}
+type
+  TSimPoolObjArray = array[0..$0FFFFFFF] of TXGameObject;
+  PSimPoolObjArray = ^TSimPoolObjArray;
+  TSimPoolFlagArray = array[0..$0FFFFFFF] of Byte;
+  PSimPoolFlagArray = ^TSimPoolFlagArray;
+
+  PSimPoolWorkerCtx = ^TSimPoolWorkerCtx;
+  TSimPoolWorkerCtx = record
+    Objs: PSimPoolObjArray;
+    SerialFlags: PSimPoolFlagArray;
+    Times: TProgressTimes;
+    TimeFactor: Single;
+  end;
+
+var
+  gSimPoolTailObjs: array of TXGameObject;
+  gSimPoolSerialFlags: array of Byte;
+  gSimPoolTailCount: Integer = 0;
+  gSimPoolActive: Boolean = False;
+  gSimPoolSection: TXProgressSection = nil;
+
+procedure InvalidateSimPoolTailObject(Obj: TXGameObject); inline;
+var
+  K: Integer;
+begin
+  for K := 0 to gSimPoolTailCount - 1 do
+    if gSimPoolTailObjs[K] = Obj then
+      gSimPoolTailObjs[K] := nil;
+end;
+
+procedure SimPoolTailWorker(StartIdx, EndIdx, WorkerIdx: Integer; Context: Pointer);
+var
+  Ctx: PSimPoolWorkerCtx;
+  I: Integer;
+  Obj: TXGameObject;
+begin
+  Ctx := PSimPoolWorkerCtx(Context);
+  for I := StartIdx to EndIdx - 1 do
+  begin
+    Obj := Ctx^.Objs^[I];
+    if (Obj = nil) or (not Obj.FActive) or (Ctx^.Times.NewTime <= Obj.FLastStateTime) then
+    begin
+      Ctx^.SerialFlags^[I] := 0;
+      Continue;
+    end;
+    if not Obj.CanRunIsolatedSimTail then
+    begin
+      Ctx^.SerialFlags^[I] := 2;
+      Continue;
+    end;
+    Obj.DoIsolatedMovementTail;
+    if Obj.TryFastThreadSafeAnimProgress(Ctx^.Times, Ctx^.TimeFactor) then
+    begin
+      Obj.FLastStateTime := Ctx^.Times.NewTime;
+      Ctx^.SerialFlags^[I] := 0;
+    end
+    else
+      Ctx^.SerialFlags^[I] := 1;
+  end;
+end;
+{$ENDIF}
+
 { @routine $78DA14 TXProgressSection_DoProgress }
 procedure TXProgressSection.DoProgress(const Times: TProgressTimes);
 var
   WholeIntervals, I, First, Interval: Integer;
   Obj: TXGameObject;
   Fraction: Single;
+  {$IFDEF FAST_UNIT_RESPONSE_WIN64}
+  NeedCap: Integer;
+  Flag: Byte;
+  PoolCtx: TSimPoolWorkerCtx;
+  {$ENDIF}
 begin
   if FInterval <= 0 then Exit;
   FElapsed := FElapsed + (Times.DeltaTime * 1000 * GetDateTimeManager.GetCurrentIntervalFactor) / FInterval;
@@ -1985,6 +2053,76 @@ begin
       end;
       if First = 0 then FOwner.FUpdateIntervals := False;
     end
+    {$IFDEF FAST_UNIT_RESPONSE_WIN64}
+    else if gPortSettings.MtSimPool and (not gSimPoolActive) and
+            ((FRemaining - First) >= 256) and (FramePoolWorkerCount > 0) then
+    begin
+      NeedCap := FRemaining - First;
+      if Length(gSimPoolTailObjs) < NeedCap then
+      begin
+        SetLength(gSimPoolTailObjs, NeedCap + (NeedCap shr 2));
+        SetLength(gSimPoolSerialFlags, Length(gSimPoolTailObjs));
+      end;
+      gSimPoolTailCount := 0;
+      gSimPoolSection := Self;
+      gSimPoolActive := True;
+      try
+        { Phase 1 (main thread, exact descending order): run state machines and complete
+          moving/grouped/behaviour/effect units inline; enqueue isolated stationary units. }
+        for I := FRemaining - 1 downto First do
+          if I < FObjects.Count then
+          begin
+            Obj := TXGameObject(FObjects.List^[I]);
+            if Obj.DoPlayerProgressPhase1(FProgressTimes) then
+            begin
+              if gSimPoolTailCount >= Length(gSimPoolTailObjs) then
+              begin
+                SetLength(gSimPoolTailObjs, gSimPoolTailCount + 256);
+                SetLength(gSimPoolSerialFlags, Length(gSimPoolTailObjs));
+              end;
+              gSimPoolTailObjs[gSimPoolTailCount] := Obj;
+              Inc(gSimPoolTailCount);
+            end;
+          end;
+
+        if gSimPoolTailCount > 0 then
+        begin
+          { Phase 2 (parallel across worker pool): isolated stationary movement tail +
+            thread-safe per-proxy animation progress with zero shared Master mutation. }
+          PoolCtx.Objs := PSimPoolObjArray(@gSimPoolTailObjs[0]);
+          PoolCtx.SerialFlags := PSimPoolFlagArray(@gSimPoolSerialFlags[0]);
+          PoolCtx.Times := FProgressTimes;
+          PoolCtx.TimeFactor := GetDateTimeManager.GetCurrentIntervalFactor;
+          if gSimPoolTailCount >= 128 then
+            FramePoolParallelFor(gSimPoolTailCount, 64, @SimPoolTailWorker, @PoolCtx)
+          else
+            SimPoolTailWorker(0, gSimPoolTailCount, 0, @PoolCtx);
+
+          { Phase 3 (main thread, exact descending order): finish units requiring serial
+            animation callbacks, blending, or full movement/effects tail. }
+          for I := 0 to gSimPoolTailCount - 1 do
+          begin
+            Flag := gSimPoolSerialFlags[I];
+            if Flag = 0 then Continue;
+            Obj := gSimPoolTailObjs[I];
+            if (Obj = nil) or (not Obj.FActive) or (FProgressTimes.NewTime <= Obj.FLastStateTime) then
+              Continue;
+            if Flag = 1 then
+            begin
+              Obj.FActor.DoProgressFrameAnimation(FProgressTimes);
+              Obj.FLastStateTime := FProgressTimes.NewTime;
+            end
+            else
+              Obj.FinishPlayerProgressTailSerial(FProgressTimes);
+          end;
+        end;
+      finally
+        gSimPoolTailCount := 0;
+        gSimPoolSection := nil;
+        gSimPoolActive := False;
+      end;
+    end
+    {$ENDIF}
     else
       for I := FRemaining - 1 downto First do
         if I < FObjects.Count then
@@ -2033,8 +2171,19 @@ end;
 
 { @routine $78DC04 TXProgressSection_Delete }
 procedure TXProgressSection.Delete(Index: Integer);
+{$IFDEF FAST_UNIT_RESPONSE_WIN64}
+var
+  Obj: TXGameObject;
+{$ENDIF}
 begin
+  {$IFDEF FAST_UNIT_RESPONSE_WIN64}
+  Obj := TXGameObject(FObjects.List^[Index]);
+  if gSimPoolActive and (gSimPoolSection = Self) then
+    InvalidateSimPoolTailObject(Obj);
+  Obj.FProgressSection := nil;
+  {$ELSE}
   TXGameObject(FObjects.List^[Index]).FProgressSection := nil;
+  {$ENDIF}
   FObjects.Delete(Index);
 end;
 { @end $78DC04 }
@@ -2042,6 +2191,10 @@ end;
 { @routine $78DC24 TXProgressSection_Remove }
 procedure TXProgressSection.Remove(Obj: TXGameObject);
 begin
+  {$IFDEF FAST_UNIT_RESPONSE_WIN64}
+  if gSimPoolActive and (gSimPoolSection = Self) then
+    InvalidateSimPoolTailObject(Obj);
+  {$ENDIF}
   FObjects.Remove(Obj);
   Obj.FProgressSection := nil;
 end;
@@ -4438,4 +4591,9 @@ end;
 // @unit-initialization $79117C
 // @unit-finalization $791134
 initialization
+{$IFDEF FAST_UNIT_RESPONSE_WIN64}
+finalization
+  SetLength(gSimPoolTailObjs, 0);
+  SetLength(gSimPoolSerialFlags, 0);
+{$ENDIF}
 end.

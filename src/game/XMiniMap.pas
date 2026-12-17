@@ -154,10 +154,17 @@ type
 implementation
 
 uses OSWCrossPlatform, SysUtils, OSWOpenGL, OSWSerializer, XRenderer, OSWXOpenGL, Graphics, XHorizonRender, XFOWRender, DDS, XEnvironment, XColorTable, XTerrain, XTerrainData, XTypes, XHeightField,
-  XStretchBrush, XGroupDataViewer, XShadowMap, XSpacePartition, XLightShader, XWater, XWaterShader, XProject, XPlayer, XGameObject, XDecal, XMisc, OSWApplicationFileIO;
+  XStretchBrush, XGroupDataViewer, XShadowMap, XSpacePartition, XLightShader, XWater, XWaterShader, XProject, XPlayer, XGameObject, XDecal, XMisc, OSWApplicationFileIO{$IFDEF FPC}{$IFNDEF LINUX}, XPortSettings{$ENDIF}{$ENDIF};
 
 const
   cFOWUpdateIntervalSec = 0.05; // 20 Hz minimap FoW geometry rebuild throttle
+{$IFDEF FPC}
+{$IFNDEF LINUX}
+  cMinimapDedupMaxDim = 1024;
+  cMinimapSmallDotMaxHalf = 3.0;
+  cMinimapLargeStampMaxRadius = 6;
+{$ENDIF}
+{$ENDIF}
 
 type
   TMMPrimVertex = packed record
@@ -169,6 +176,7 @@ type
 
   TMMPrimItemCache = record
     Valid: Boolean;
+    IsSmallDot: Boolean;
     Left: Single;
     Right: Single;
     VBottom: Single;
@@ -178,6 +186,17 @@ type
   end;
   TMMPrimItemCacheArray = array[0..$000FFFFF] of TMMPrimItemCache;
   PMMPrimItemCacheArray = ^TMMPrimItemCacheArray;
+
+{$IFDEF FPC}
+{$IFNDEF LINUX}
+  TMMPrimDedupCell = packed record
+    Gen: Word;
+    PrimIdx: SmallInt;
+  end;
+  TMMPrimDedupCellArray = array[0..$00FFFFFF] of TMMPrimDedupCell;
+  PMMPrimDedupCellArray = ^TMMPrimDedupCellArray;
+{$ENDIF}
+{$ENDIF}
 
   TFOWCacheState = record
     Valid: Boolean;
@@ -198,6 +217,14 @@ var
   gFOWCache: TFOWCacheState;
   gPrimVerts: array of TMMPrimVertex;
   gPrimItemCache: array of TMMPrimItemCache;
+{$IFDEF FPC}
+{$IFNDEF LINUX}
+  gPrimDedupGrid: array of TMMPrimDedupCell;
+  gPrimDedupW: Integer = 0;
+  gPrimDedupH: Integer = 0;
+  gPrimDedupGen: Word = 0;
+{$ENDIF}
+{$ENDIF}
 
 procedure InvalidateMiniMapFOWCache(Owner: TXMiniMap);
 begin
@@ -1221,6 +1248,11 @@ var
   Row, Col, RowStart, RowEnd, RowLimit: Integer;
   StartCol, StartRowIdx, EndCol, EndRowIdx: Integer;
   OutCount, OutCap, PrevRow, PrevStartCol, PrevEndCol: Integer;
+{$IFDEF FPC}
+{$IFNDEF LINUX}
+  UseFastMinimap: Boolean;
+{$ENDIF}
+{$ENDIF}
 begin
   if (TXRenderTree(FRenderTree) = nil) or not TXRenderTree(FRenderTree).GetFOWEnable or
     (TXRenderTree(FRenderTree).FFogOfWar.FLineOfSight.FCount = 0) or
@@ -1250,23 +1282,33 @@ begin
     InvalidateMiniMapFOWCache(Self);
   end;
 
-  NeedRebuild :=
-    (not gFOWCache.Valid) or
-    (gFOWCache.Owner <> Self) or
-    (gFOWCache.LOSCells <> Pointer(Cells)) or
-    (gFOWCache.LOSCount <> LOSCount) or
-    (gFOWCache.LOSWidth <> LOSW) or
-    (gFOWCache.LOSHeight <> LOSH) or
-    (gFOWCache.MapWidth <> FMapWidth) or
-    (gFOWCache.MapHeight <> FMapHeight) or
-    (gFOWCache.MiniWidth <> FWidth) or
-    (gFOWCache.MiniHeight <> FHeight) or
-    (Fog.FCurrentTime < gFOWCache.LastFogTime);
-
-  if not NeedRebuild then
+{$IFDEF FPC}
+{$IFNDEF LINUX}
+  UseFastMinimap := gPortSettings.FastMinimap;
+  if not UseFastMinimap then
+    NeedRebuild := True
+  else
+{$ENDIF}
+{$ENDIF}
   begin
-    if StopPrecisionTimer(gFOWCache.LastUpdateTick) >= cFOWUpdateIntervalSec then
-      NeedRebuild := True;
+    NeedRebuild :=
+      (not gFOWCache.Valid) or
+      (gFOWCache.Owner <> Self) or
+      (gFOWCache.LOSCells <> Pointer(Cells)) or
+      (gFOWCache.LOSCount <> LOSCount) or
+      (gFOWCache.LOSWidth <> LOSW) or
+      (gFOWCache.LOSHeight <> LOSH) or
+      (gFOWCache.MapWidth <> FMapWidth) or
+      (gFOWCache.MapHeight <> FMapHeight) or
+      (gFOWCache.MiniWidth <> FWidth) or
+      (gFOWCache.MiniHeight <> FHeight) or
+      (Fog.FCurrentTime < gFOWCache.LastFogTime);
+
+    if not NeedRebuild then
+    begin
+      if StopPrecisionTimer(gFOWCache.LastUpdateTick) >= cFOWUpdateIntervalSec then
+        NeedRebuild := True;
+    end;
   end;
 
   if NeedRebuild then
@@ -1432,7 +1474,12 @@ begin
 
   if FOverlayVertices.Count = 0 then Exit;
 
-  glGetFloatv($B00, @CurrentColor);
+{$IFDEF FPC}
+{$IFNDEF LINUX}
+  if not UseFastMinimap then
+{$ENDIF}
+{$ENDIF}
+    glGetFloatv($B00, @CurrentColor);
   TextureEnabled := stTexture2D in RCI.States.EnabledStates;
   LightingEnabled := stLighting in RCI.States.EnabledStates;
   BlendingEnabled := stBlend in RCI.States.EnabledStates;
@@ -1471,7 +1518,14 @@ begin
   RCI.States.SetGLState(stBlend, BlendingEnabled);
   RCI.States.SetGLState(stLighting, LightingEnabled);
   RCI.States.SetGLState(stTexture2D, TextureEnabled);
-  glColor4fv(@CurrentColor);
+{$IFDEF FPC}
+{$IFNDEF LINUX}
+  if UseFastMinimap then
+    glColor4fv(@clrWhite)
+  else
+{$ENDIF}
+{$ENDIF}
+    glColor4fv(@CurrentColor);
 end;
 { @end $774DE8 }
 
@@ -1485,13 +1539,26 @@ var
   ItemCachePtr: PMMPrimItemCacheArray;
   VertPtr: PMMPrimVertexArray;
   Scale, HalfZoom, ZoomScale, ShiftX, ShiftY, DeltaTime: Single;
+  InvMapW, InvMapH: Single;
   CX, CY, WX, WY, HX, HY: Single;
   Left, Right, VBottom, VTop, HalfW, HalfH: Single;
+{$IFDEF FPC}
+{$IFNDEF LINUX}
+  UseFastMinimap, IsBlinking: Boolean;
+  HalfViewW, HalfViewH, CullLimitX, CullLimitY, ExtentX, ExtentY: Single;
+  DedupW, DedupH, DedupTotal, PX, PY, CellIdx: Integer;
+  StampRadX, StampRadY, MinSX, MaxSX, MinSY, MaxSY, SX, SY, RowBase: Integer;
+  CurGen: Word;
+  DedupPtr: PMMPrimDedupCellArray;
+{$ENDIF}
+{$ENDIF}
 begin
   PrimCount := FPrimitives.Count;
   if (PrimCount = 0) or (FMapWidth <= 0) or (FMapHeight <= 0) or (FWidth <= 0) or (FHeight <= 0) then Exit;
 
-  Scale := OSWGeometry.MinFloat(FWidth / FMapWidth, FHeight / FMapHeight);
+  InvMapW := 1.0 / FMapWidth;
+  InvMapH := 1.0 / FMapHeight;
+  Scale := OSWGeometry.MinFloat(FWidth * InvMapW, FHeight * InvMapH);
   HalfZoom := FMiniMapZoom * 0.5;
   ZoomScale := FMiniMapZoom * Scale;
   ShiftX := -(FMapCenterX - 0.5) * FWidth * FMiniMapZoom;
@@ -1524,9 +1591,23 @@ begin
           ItemCachePtr^[I].HalfW := Item.Width * HalfZoom;
           ItemCachePtr^[I].HalfH := Item.Height * HalfZoom;
         end;
+        {$IFDEF FPC}
+        {$IFNDEF LINUX}
+        ItemCachePtr^[I].IsSmallDot :=
+          (ItemCachePtr^[I].HalfW <= cMinimapSmallDotMaxHalf) and
+          (ItemCachePtr^[I].HalfH <= cMinimapSmallDotMaxHalf);
+        {$ELSE}
+        ItemCachePtr^[I].IsSmallDot := False;
+        {$ENDIF}
+        {$ELSE}
+        ItemCachePtr^[I].IsSmallDot := False;
+        {$ENDIF}
       end
       else
+      begin
         ItemCachePtr^[I].Valid := False;
+        ItemCachePtr^[I].IsSmallDot := False;
+      end;
     end;
   end
   else
@@ -1541,6 +1622,50 @@ begin
   end;
   VertPtr := PMMPrimVertexArray(@gPrimVerts[0]);
 
+{$IFDEF FPC}
+{$IFNDEF LINUX}
+  UseFastMinimap := gPortSettings.FastMinimap;
+  DedupPtr := nil;
+  DedupW := 0;
+  DedupH := 0;
+  CurGen := 0;
+  HalfViewW := FWidth * 0.5;
+  HalfViewH := FHeight * 0.5;
+  CullLimitX := HalfViewW + 1.0;
+  CullLimitY := HalfViewH + 1.0;
+
+  if UseFastMinimap then
+  begin
+    DedupW := OSWGeometry.Round(FWidth);
+    DedupH := OSWGeometry.Round(FHeight);
+    if (DedupW > 0) and (DedupH > 0) and
+       (DedupW <= cMinimapDedupMaxDim) and (DedupH <= cMinimapDedupMaxDim) then
+    begin
+      DedupTotal := DedupW * DedupH;
+      if (DedupW <> gPrimDedupW) or (DedupH <> gPrimDedupH) or (Length(gPrimDedupGrid) < DedupTotal) then
+      begin
+        SetLength(gPrimDedupGrid, DedupTotal);
+        FillChar(gPrimDedupGrid[0], DedupTotal * SizeOf(TMMPrimDedupCell), 0);
+        gPrimDedupW := DedupW;
+        gPrimDedupH := DedupH;
+        gPrimDedupGen := 1;
+      end
+      else
+      begin
+        Inc(gPrimDedupGen);
+        if gPrimDedupGen = 0 then
+        begin
+          FillChar(gPrimDedupGrid[0], DedupTotal * SizeOf(TMMPrimDedupCell), 0);
+          gPrimDedupGen := 1;
+        end;
+      end;
+      CurGen := gPrimDedupGen;
+      DedupPtr := PMMPrimDedupCellArray(@gPrimDedupGrid[0]);
+    end;
+  end;
+{$ENDIF}
+{$ENDIF}
+
   PrimList := FPrimitives.List;
   LastIndex := PrimCount - 1;
   for I := PrimCount - 1 downto 0 do
@@ -1553,6 +1678,20 @@ begin
       Continue;
     end;
     if not Primitive.Visible then Continue;
+{$IFDEF FPC}
+{$IFNDEF LINUX}
+    IsBlinking := (Primitive.BlinkCount > 0) and (Primitive.BlinkInterval > 0);
+    if IsBlinking then
+    begin
+      if (Primitive.BlinkCount and 1) <> 0 then Continue;
+      Primitive.BlinkElapsed := Primitive.BlinkElapsed + DeltaTime;
+      if Primitive.BlinkElapsed > Primitive.BlinkInterval then
+      begin
+        Primitive.BlinkElapsed := 0;
+        Dec(Primitive.BlinkCount);
+      end;
+    end;
+{$ELSE}
     if (Primitive.BlinkCount > 0) and (Primitive.BlinkInterval > 0) then
     begin
       if (Primitive.BlinkCount and 1) <> 0 then Continue;
@@ -1563,8 +1702,94 @@ begin
         Dec(Primitive.BlinkCount);
       end;
     end;
+{$ENDIF}
+{$ELSE}
+    if (Primitive.BlinkCount > 0) and (Primitive.BlinkInterval > 0) then
+    begin
+      if (Primitive.BlinkCount and 1) <> 0 then Continue;
+      Primitive.BlinkElapsed := Primitive.BlinkElapsed + DeltaTime;
+      if Primitive.BlinkElapsed > Primitive.BlinkInterval then
+      begin
+        Primitive.BlinkElapsed := 0;
+        Dec(Primitive.BlinkCount);
+      end;
+    end;
+{$ENDIF}
     PrimIdx := Primitive.PrimitiveIndex;
     if (PrimIdx < 0) or (PrimIdx >= ItemCount) or not ItemCachePtr^[PrimIdx].Valid then Continue;
+
+    HalfW := ItemCachePtr^[PrimIdx].HalfW;
+    HalfH := ItemCachePtr^[PrimIdx].HalfH;
+
+    CX := Primitive.X * ZoomScale + ShiftX;
+    CY := -Primitive.Y * ZoomScale + ShiftY;
+    WX := Primitive.DirectionY * HalfW;
+    WY := Primitive.DirectionX * HalfW;
+    HX := -Primitive.DirectionX * HalfH;
+    HY := Primitive.DirectionY * HalfH;
+
+{$IFDEF FPC}
+{$IFNDEF LINUX}
+    if UseFastMinimap then
+    begin
+      // Viewport frustum cull against minimap quad bounds [-HalfViewW..HalfViewW] x [-HalfViewH..HalfViewH]
+      ExtentX := Abs(WX) + Abs(HX);
+      ExtentY := Abs(WY) + Abs(HY);
+      if (CX + ExtentX < -CullLimitX) or (CX - ExtentX > CullLimitX) or
+         (CY + ExtentY < -CullLimitY) or (CY - ExtentY > CullLimitY) then
+        Continue;
+
+      // Generation-stamped pixel deduplication prevents 50x overdraw from dense unit stacks
+      if DedupPtr <> nil then
+      begin
+        if ItemCachePtr^[PrimIdx].IsSmallDot and (not IsBlinking) then
+        begin
+          if (CX + HalfViewW >= 0.0) and (CY + HalfViewH >= 0.0) then
+          begin
+            PX := Trunc(CX + HalfViewW);
+            PY := Trunc(CY + HalfViewH);
+            if (PX < DedupW) and (PY < DedupH) and (PrimIdx <= 32767) then
+            begin
+              CellIdx := PY * DedupW + PX;
+              if (DedupPtr^[CellIdx].Gen = CurGen) and (DedupPtr^[CellIdx].PrimIdx = PrimIdx) then
+                Continue;
+              DedupPtr^[CellIdx].Gen := CurGen;
+              DedupPtr^[CellIdx].PrimIdx := SmallInt(PrimIdx);
+            end;
+          end;
+        end
+        else
+        begin
+          // Larger icons (buildings, ships, alerts) are never skipped; invalidate covered pixels
+          // so subsequent unit dots drawn on top preserve exact painter order.
+          PX := OSWGeometry.Floor(CX + HalfViewW);
+          PY := OSWGeometry.Floor(CY + HalfViewH);
+          StampRadX := Trunc(ExtentX);
+          if StampRadX > cMinimapLargeStampMaxRadius then StampRadX := cMinimapLargeStampMaxRadius;
+          StampRadY := Trunc(ExtentY);
+          if StampRadY > cMinimapLargeStampMaxRadius then StampRadY := cMinimapLargeStampMaxRadius;
+          MinSX := PX - StampRadX;
+          if MinSX < 0 then MinSX := 0;
+          MaxSX := PX + StampRadX;
+          if MaxSX >= DedupW then MaxSX := DedupW - 1;
+          MinSY := PY - StampRadY;
+          if MinSY < 0 then MinSY := 0;
+          MaxSY := PY + StampRadY;
+          if MaxSY >= DedupH then MaxSY := DedupH - 1;
+          for SY := MinSY to MaxSY do
+          begin
+            RowBase := SY * DedupW;
+            for SX := MinSX to MaxSX do
+            begin
+              DedupPtr^[RowBase + SX].Gen := CurGen;
+              DedupPtr^[RowBase + SX].PrimIdx := -1;
+            end;
+          end;
+        end;
+      end;
+    end;
+{$ENDIF}
+{$ENDIF}
 
     if VertCount + 4 > VertCap then
     begin
@@ -1573,19 +1798,10 @@ begin
       VertPtr := PMMPrimVertexArray(@gPrimVerts[0]);
     end;
 
-    HalfW := ItemCachePtr^[PrimIdx].HalfW;
-    HalfH := ItemCachePtr^[PrimIdx].HalfH;
     Left := ItemCachePtr^[PrimIdx].Left;
     Right := ItemCachePtr^[PrimIdx].Right;
     VBottom := ItemCachePtr^[PrimIdx].VBottom;
     VTop := ItemCachePtr^[PrimIdx].VTop;
-
-    CX := Primitive.X * ZoomScale + ShiftX;
-    CY := -Primitive.Y * ZoomScale + ShiftY;
-    WX := Primitive.DirectionY * HalfW;
-    WY := Primitive.DirectionX * HalfW;
-    HX := -Primitive.DirectionX * HalfH;
-    HY := Primitive.DirectionY * HalfH;
 
     VertPtr^[VertCount].X := WX + HX + CX;
     VertPtr^[VertCount].Y := WY + HY + CY;
@@ -1640,6 +1856,17 @@ var
   Quad: TQuad;
   OffsetX, OffsetY, Scale, ZoomScale: Single;
   I: Integer;
+{$IFDEF FPC}
+{$IFNDEF LINUX}
+  LineVerts: array[0..7, 0..1] of Single;
+  SavedLighting, SavedLineStipple, SavedBlend, SavedLineSmooth: Boolean;
+  SavedBlendSrc: TBlendFunction;
+  SavedBlendDst: TDstBlendFunction;
+  SavedStipplePattern: Word;
+  SavedStippleFactor: Integer;
+  SavedLineWidth: Single;
+{$ENDIF}
+{$ENDIF}
 begin
   if (not FFrustumVisible) or (FMapWidth <= 0) or (FMapHeight <= 0) or (FWidth <= 0) or (FHeight <= 0) then Exit;
   Quad := FVisibleQuad;
@@ -1652,6 +1879,81 @@ begin
     Quad[I][0] := Quad[I][0] * ZoomScale - OffsetX;
     Quad[I][2] := -Quad[I][2] * ZoomScale + OffsetY;
   end;
+{$IFDEF FPC}
+{$IFNDEF LINUX}
+  if gPortSettings.FastMinimap then
+  begin
+    // Avoid synchronous glGetFloatv(GL_CURRENT_COLOR) inside FFrustumLine.SetupLineStyle
+    SavedLighting := stLighting in RCI.States.EnabledStates;
+    SavedLineStipple := stLineStipple in RCI.States.EnabledStates;
+    SavedBlend := stBlend in RCI.States.EnabledStates;
+    SavedBlendSrc := RCI.States.BlendSourceAlpha;
+    SavedBlendDst := RCI.States.BlendDestinationAlpha;
+    SavedStipplePattern := RCI.States.LineStipplePattern;
+    SavedStippleFactor := RCI.States.LineStippleFactor;
+    SavedLineSmooth := stLineSmooth in RCI.States.EnabledStates;
+    SavedLineWidth := RCI.States.LineWidth;
+
+    RCI.States.Disable(stLighting);
+    if FFrustumLine.LinePattern <> $FFFF then
+    begin
+      RCI.States.Enable(stLineStipple);
+      RCI.States.Enable(stBlend);
+      RCI.States.SetBlendFunc(bfSrcAlpha, bfOneMinusSrcAlpha);
+      RCI.States.SetLineStippleFactor(1);
+      RCI.States.SetLineStipplePattern(FFrustumLine.LinePattern);
+    end
+    else
+      RCI.States.Disable(stLineStipple);
+
+    if FFrustumLine.AntiAliased then
+    begin
+      RCI.States.Enable(stLineSmooth);
+      RCI.States.Enable(stBlend);
+      RCI.States.SetBlendFunc(bfSrcAlpha, bfOneMinusSrcAlpha);
+    end
+    else
+      RCI.States.Disable(stLineSmooth);
+
+    RCI.States.SetLineWidth(FFrustumLine.LineWidth);
+    if FFrustumLine.LineColor.Channels[3] <> 1 then
+    begin
+      if not FFrustumLine.AntiAliased then
+      begin
+        RCI.States.Enable(stBlend);
+        RCI.States.SetBlendFunc(bfSrcAlpha, bfOneMinusSrcAlpha);
+      end;
+      glColor4fv(FFrustumLine.LineColor.AsAddress);
+    end
+    else
+      glColor3fv(FFrustumLine.LineColor.AsAddress);
+
+    for I := 0 to 3 do
+    begin
+      LineVerts[I * 2, 0] := Quad[I][0];
+      LineVerts[I * 2, 1] := Quad[I][2];
+      LineVerts[I * 2 + 1, 0] := Quad[(I + 1) and 3][0];
+      LineVerts[I * 2 + 1, 1] := Quad[(I + 1) and 3][2];
+    end;
+    glNormal3fv(@YVector);
+    glEnableClientState($8074);
+    glVertexPointer(2, $1406, 0, @LineVerts[0, 0]);
+    glDrawArrays(1, 0, 8);
+    glDisableClientState($8074);
+
+    glColor4fv(@clrWhite);
+    RCI.States.SetLineWidth(SavedLineWidth);
+    RCI.States.SetGLState(stLineSmooth, SavedLineSmooth);
+    RCI.States.SetLineStippleFactor(SavedStippleFactor);
+    RCI.States.SetLineStipplePattern(SavedStipplePattern);
+    RCI.States.SetGLState(stBlend, SavedBlend);
+    RCI.States.SetBlendFunc(SavedBlendSrc, SavedBlendDst);
+    RCI.States.SetGLState(stLineStipple, SavedLineStipple);
+    RCI.States.SetGLState(stLighting, SavedLighting);
+    Exit;
+  end;
+{$ENDIF}
+{$ENDIF}
   FFrustumLine.SetupLineStyle(RCI);
   glBegin(1);
   glNormal3fv(@YVector);
@@ -2091,4 +2393,15 @@ end;
 
 // @unit-finalization $77651C
 initialization
+finalization
+  gPrimVerts := nil;
+  gPrimItemCache := nil;
+{$IFDEF FPC}
+{$IFNDEF LINUX}
+  gPrimDedupGrid := nil;
+  gPrimDedupW := 0;
+  gPrimDedupH := 0;
+  gPrimDedupGen := 0;
+{$ENDIF}
+{$ENDIF}
 end.

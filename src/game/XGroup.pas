@@ -130,23 +130,23 @@ type
     function GetPlayer: TObject; // @addr $7B049C
     procedure CalcEnemyGroupData(Range: Single); // @addr $7B2100
     procedure CalcFriendGroupData(Range: Single); // @addr $7B24BC
-    function GetGameObject(GameObjectIndex: Integer): TXGameObject; // @addr $7B1D58
-    function GetGameObjectIndex(Obj: TXGameObject): Integer; // @addr $7BFD2C
+    function GetGameObject(GameObjectIndex: Integer): TXGameObject; {$IFDEF FPC}inline;{$ENDIF} // @addr $7B1D58
+    function GetGameObjectIndex(Obj: TXGameObject): Integer; {$IFDEF FPC}inline;{$ENDIF} // @addr $7BFD2C
     function GetCountGameObjects: Integer; // @addr $7B1F4C
-    function CountOfEnemyGroup: Integer; // @addr $7B2288
-    function GetEnemyGroupHandle(Index: Integer): TXGroup; // @addr $7B229C
-    function GetEnemyGroupDist(Index: Integer): Single; // @addr $7B22C4
-    function GetEnemyGroupMyRQ(Index: Integer): TXRelativeQuarter; // @addr $7B22FC
-    function GetEnemyGroupHisRQ(Index: Integer): TXRelativeQuarter; // @addr $7B2328
-    function CountOfFriendGroup: Integer; // @addr $7B2568
-    function GetFriendGroupHandle(Index: Integer): TXGroup; // @addr $7B257C
-    function GetFriendGroupDist(Index: Integer): Single; // @addr $7B25AC
-    function GetFriendGroupMyRQ(Index: Integer): TXRelativeQuarter; // @addr $7B25E4
-    function GetFriendGroupHisRQ(Index: Integer): TXRelativeQuarter; // @addr $7B2610
-    function GetMinDistToEnemyGroup: Single; // @addr $7B263C
-    function GetMinDistToFriendGroup: Single; // @addr $7B2670
-    function GetMinDistHandleToEnemyGroup: TXGroup; // @addr $7B26A4
-    function GetMinDistHandleToFriendGroup: TXGroup; // @addr $7B26CC
+    function CountOfEnemyGroup: Integer; {$IFDEF FPC}inline;{$ENDIF} // @addr $7B2288
+    function GetEnemyGroupHandle(Index: Integer): TXGroup; {$IFDEF FPC}inline;{$ENDIF} // @addr $7B229C
+    function GetEnemyGroupDist(Index: Integer): Single; {$IFDEF FPC}inline;{$ENDIF} // @addr $7B22C4
+    function GetEnemyGroupMyRQ(Index: Integer): TXRelativeQuarter; {$IFDEF FPC}inline;{$ENDIF} // @addr $7B22FC
+    function GetEnemyGroupHisRQ(Index: Integer): TXRelativeQuarter; {$IFDEF FPC}inline;{$ENDIF} // @addr $7B2328
+    function CountOfFriendGroup: Integer; {$IFDEF FPC}inline;{$ENDIF} // @addr $7B2568
+    function GetFriendGroupHandle(Index: Integer): TXGroup; {$IFDEF FPC}inline;{$ENDIF} // @addr $7B257C
+    function GetFriendGroupDist(Index: Integer): Single; {$IFDEF FPC}inline;{$ENDIF} // @addr $7B25AC
+    function GetFriendGroupMyRQ(Index: Integer): TXRelativeQuarter; {$IFDEF FPC}inline;{$ENDIF} // @addr $7B25E4
+    function GetFriendGroupHisRQ(Index: Integer): TXRelativeQuarter; {$IFDEF FPC}inline;{$ENDIF} // @addr $7B2610
+    function GetMinDistToEnemyGroup: Single; {$IFDEF FPC}inline;{$ENDIF} // @addr $7B263C
+    function GetMinDistToFriendGroup: Single; {$IFDEF FPC}inline;{$ENDIF} // @addr $7B2670
+    function GetMinDistHandleToEnemyGroup: TXGroup; {$IFDEF FPC}inline;{$ENDIF} // @addr $7B26A4
+    function GetMinDistHandleToFriendGroup: TXGroup; {$IFDEF FPC}inline;{$ENDIF} // @addr $7B26CC
     function GetFriendCountInQuarter(Distance: Single; Facing: TXRelativeQuarter): Integer; // @addr $7B26F4
     function GetEnemyCountInQuarter(Distance: Single; Facing: TXRelativeQuarter): Integer; // @addr $7B274C
     function GetNearestFriendIndexInQuarter(Distance: Single; Facing: TXRelativeQuarter): Integer; // @addr $7B27A4
@@ -165,8 +165,8 @@ type
     function GetTopRightCoordTarget: TAffineVector; // @addr $7BE648 // @ida "void __usercall $name(TXGroup *Self@<eax>, TVector3f *Result@<edx>);"
     function GetBottomLeftCoordTarget: TAffineVector; // @addr $7BE720 // @ida "void __usercall $name(TXGroup *Self@<eax>, TVector3f *Result@<edx>);"
     function GetBottomRightCoordTarget: TAffineVector; // @addr $7BE7F8 // @ida "void __usercall $name(TXGroup *Self@<eax>, TVector3f *Result@<edx>);"
-    function GetAbsoluteHeight: Single; // @addr $7BEAC4
-    function GetAbsoluteWidth: Single; // @addr $7BEAEC
+    function GetAbsoluteHeight: Single; {$IFDEF FPC}inline;{$ENDIF} // @addr $7BEAC4
+    function GetAbsoluteWidth: Single; {$IFDEF FPC}inline;{$ENDIF} // @addr $7BEAEC
     function GetCircularRadius: Single; // @addr $7BED44
     function GetCenterFirstRow: TAffineVector; // @addr $7B40C4 @ida "void __usercall $name(TXGroup *Self@<eax>, TVector3f *Result@<edx>);"
     function GetCenterLastRow: TAffineVector; // @addr $7B4218 @ida "void __usercall $name(TXGroup *Self@<eax>, TVector3f *Result@<edx>);"
@@ -177,7 +177,7 @@ type
     procedure FastCalcCentralPosition; // @addr $7B3C28
     function GetDistanceTarget(Other: TXGroup): Single; // @addr $7BE8D0
     function IsIntersection(Position, OtherPosition, Direction, OtherDirection: TAffineVector; Other: TXGroup): Boolean; // @addr $7BEDC0 @ida "bool __userpurge $name@<al>(TXGroup *Self@<eax>, TAffineVector *Position@<edx>, TAffineVector *OtherPosition@<ecx>, TXGroup *Other, TAffineVector *OtherDirection, TAffineVector *Direction);"
-    function GetFastDistance(Other: TXGroup): Single; // @addr $7BEB14
+    function GetFastDistance(Other: TXGroup): Single; {$IFDEF FPC}inline;{$ENDIF} // @addr $7BEB14
     function GetDistance(Other: TXGroup): Single; // @addr $7BEB40
     function GetFriendGroupBetweenGroupLine(Other: TXGroup): TXGroup; // @addr $7B2EB4
     function GetEnemyGroupBetweenGroupLine(Other: TXGroup): TXGroup; // @addr $7B3334
@@ -196,7 +196,7 @@ type
     procedure DelayExecuteStateByIndex(StateIndex: Integer; Delay: Single); // @unbound
     procedure CalcFullGroupDataInCircle(Range, Radius: Single); // @unbound
     function GetInvertAngleViaCentralDirection: Single; // @unbound
-    function GetObjectsDirection: TAffineVector; // @unbound
+    function GetObjectsDirection: TAffineVector; {$IFDEF FPC}inline;{$ENDIF} // @unbound
     procedure GetNearestObjectsInCircle(X, Y, Radius: Single); // @unbound
     function GetRelativeQuarterExt(Other: TXGroup; Angle: Single): TXRelativeQuarter; // @addr $7BF904
     function GetRetreatVector(EnemyRange, Distance: Single): TAffineVector; // @addr $7BFA38 @ida "void __userpurge $name(TXGroup *Self@<eax>, TAffineVector *Result@<edx>, float Distance, float EnemyRange);"
@@ -217,14 +217,14 @@ type
     function GetAngleViaDirection: Single; // @addr $7B45D0
     function GetAngleViaCentralDirection: Single; // @addr $7B48C8
     procedure ApplyStretchBrush; // @addr $7B50B8
-    function ActionsCount: Integer; // @addr $7B5190
+    function ActionsCount: Integer; {$IFDEF FPC}inline;{$ENDIF} // @addr $7B5190
     procedure DeleteActionByIndex(Aaction: Integer); // @addr $7B51D8
     procedure ClearActions; // @addr $7B5210
     procedure AddTrackPosition; // @addr $7B521C
     procedure ClearTrackPositions; // @addr $7B5274
     procedure DeleteTrackPositions(Aindex: Integer); // @addr $7B529C
     function GetTrackPositionByIndex(Index: Integer; var Position: TAffineVector): Boolean; // @addr $7B52EC
-    function GetTrackPositionsCount: Integer; // @addr $7B5424
+    function GetTrackPositionsCount: Integer; {$IFDEF FPC}inline;{$ENDIF} // @addr $7B5424
     function GetLastTrackPositionOrGrPosition(IncludeTrack: Boolean): TAffineVector; // @addr $7B4F58 @ida "void __usercall $name(TXGroup *Self@<eax>, bool IncludeTrack@<dl>, TAffineVector *Result@<ecx>);"
     function GetLastTrackPositionOrCenterFirstRow(IncludeTrack: Boolean): TAffineVector; // @addr $7B4FA4 @ida "void __usercall $name(TXGroup *Self@<eax>, bool IncludeTrack@<dl>, TAffineVector *Result@<ecx>);"
     procedure SetDesignTime(Designtime: Boolean); // @addr $7B5430
@@ -236,16 +236,16 @@ type
     procedure SetOffsety(Offsety: Single); // @addr $7BDED0
     procedure SetRandomOffset(Randomoffset: Boolean); // @addr $7BDEF8
     procedure SetAngle(Angle: Single); // @addr $7BDF18
-    function CountNearestObjects: Integer; // @addr $7BDF54
-    function GetNearestObject(Index: Integer): TObject; // @addr $7BDF28
-    procedure ClearNearestObjects; // @addr $7BDF60
+    function CountNearestObjects: Integer; {$IFDEF FPC}inline;{$ENDIF} // @addr $7BDF54
+    function GetNearestObject(Index: Integer): TObject; {$IFDEF FPC}inline;{$ENDIF} // @addr $7BDF28
+    procedure ClearNearestObjects; {$IFDEF FPC}inline;{$ENDIF} // @addr $7BDF60
     procedure GetNearestObjectsInArea(X, Y, Width, Height: Single); // @addr $7BDF6C
     procedure RebuildCmds; // @addr $7BE054
     function GetObjectExists(Basename: AnsiString): Boolean; // @addr $7BE0B4
     function GetRadius: Single; // @addr $7BFC9C
     procedure SetStateTargetAngle(Angle: Single); // @addr $7BFD1C
     procedure SetVisible(Visible: Boolean); // @addr $7BFF48
-    procedure ResetLastTimeFastCalcCentralPosition; // @addr $7BFF88
+    procedure ResetLastTimeFastCalcCentralPosition; {$IFDEF FPC}inline;{$ENDIF} // @addr $7BFF88
     procedure SetCollectingIndex(Aindex: Integer); // @addr $7C02D8
     property Position: TAffineVector read FPosition write FPosition;
     property Direction: TAffineVector read FDirection;
@@ -260,15 +260,15 @@ type
     procedure TurnToGroup(Other: TXGroup); // @addr $7B4578
     function GetComeToGroupNoTest(Other: TXGroup; Distance: Single): TAffineVector; // @addr $7B46C8 @ida "void __userpurge $name(TXGroup *Self@<eax>, TXGroup *Other@<edx>, float *Result@<ecx>, float Distance@<^0>);"
     function GetComeToGroup(Other: TXGroup; Distance: Single): TAffineVector; // @addr $7B472C @ida "void __userpurge $name(TXGroup *Self@<eax>, TXGroup *Other@<edx>, TAffineVector *Result@<ecx>, float Distance@<^0.4>);"
-    function ActionByIndex(Index: Integer): TXStateMachineStack; // @addr $7B519C
+    function ActionByIndex(Index: Integer): TXStateMachineStack; {$IFDEF FPC}inline;{$ENDIF} // @addr $7B519C
     function DirectVisibleGroup(Other: TXGroup; Distance: Single; Priority: Integer): Boolean; // @addr $7B63E4
     function CheckLineToGroup(Other: TXGroup; Priority: Integer): Boolean; // @addr $7B658C
     procedure SetPositionTrackPoints(const Position: TAffineVector; Nodes: TXTrackNodeList); // @addr $7BFF98
     procedure SetPosition(Target: TAffineVector); // @addr $7B7D4C @ida "void __usercall $name(TXGroup *Self@<eax>, TAffineVector *Target@<edx>);"
     procedure SetObjectsDirection(const Direction: TAffineVector); // @addr $7BDCFC
-    procedure SetDirectPosDir(const Position, Direction: TAffineVector); // @addr $7BFED8
+    procedure SetDirectPosDir(const Position, Direction: TAffineVector); {$IFDEF FPC}inline;{$ENDIF} // @addr $7BFED8
     function GetInvertAngleViaDirection: Single; // @addr $7B4644
-    function GetStretchBrushRows: Integer; // @addr $7B4F2C
+    function GetStretchBrushRows: Integer; {$IFDEF FPC}inline;{$ENDIF} // @addr $7B4F2C
     function AddNewAction: TXStateMachineStack; // @addr $7B516C
     procedure SaveToBinStream(Stream: TStream; Version: Byte); // @addr $7B0E38
     procedure LoadFromBinStream(Stream: TStream; Version: Byte); // @addr $7B0598
@@ -288,17 +288,17 @@ type
     procedure DoCollectingReached(Step: Integer); // @addr $7BFEC4
     procedure SetDirectCentralPosDir(const Position, Direction: TAffineVector); // @addr $7BFF00
     function GetDisplayName: AnsiString; override; // @addr $7B1CE0
-    function IndexOfGameObject(Obj: TXGameObject): Integer; // @addr $7B1F14
+    function IndexOfGameObject(Obj: TXGameObject): Integer; {$IFDEF FPC}inline;{$ENDIF} // @addr $7B1F14
     procedure GameObjectCollectingTestChanged(Obj: TXGameObject); // @addr $7BFE68
     procedure DeleteGameObjectNoRebuildCmds(Index: Integer); // @addr $7B1DF0
     procedure RemoveGameObject(Obj: TXGameObject); // @addr $7B1DD0
     procedure SetAlignIndex(Value: Integer); // @addr $7B1D38
-    function GetStretchBrushVDir: TAffineVector; // @addr $7B4F3C @ida "void __usercall $name(void *Self@<eax>, float *Result@<edx>);"
+    function GetStretchBrushVDir: TAffineVector; {$IFDEF FPC}inline;{$ENDIF} // @addr $7B4F3C @ida "void __usercall $name(void *Self@<eax>, float *Result@<edx>);"
     function GetLastTrackDirectionOrGrDirection(IncludeTrack: Boolean): TAffineVector; // @addr $7B4FE8 @ida "void __usercall $name(void *Self@<eax>, bool IncludeTrack@<dl>, float *Result@<ecx>);"
     function GetLastTrackDirectionOrCentralDirection(IncludeTrack: Boolean): TAffineVector; // @addr $7B5050 @ida "void __usercall $name(void *Self@<eax>, bool IncludeTrack@<dl>, float *Result@<ecx>);"
     procedure SetMovementMode(Value: TXMovementMode); // @addr $7BDF10
     function GetNearestObjectDistance(Obj: TXGameObject): TXGameObject; // @addr $7BE14C
-    procedure SwitchToState(const Name: AnsiString); overload; // @addr $7B1FA4 @identity SwitchToStateByName
+    procedure SwitchToState(const Name: AnsiString); overload; {$IFDEF FPC}inline;{$ENDIF} // @addr $7B1FA4 @identity SwitchToStateByName
     procedure SetStateMachine(Value: TXStateMachine); // @addr $7B15D8
     constructor Create(ACollection: TCollection); override; // @addr $7B1608
     destructor Destroy; override; // @addr $7B19F4
@@ -501,7 +501,27 @@ end;
 procedure TXGroup.DoProgress(const Times: TProgressTimes);
 var
   Remainder: Single;
+{$IFDEF FPC}
+  DateTimeMgr: TXDateTimeManager;
+{$ENDIF}
 begin
+{$IFDEF FPC}
+  if FEnabled and Assigned(FStateMachine) then
+  begin
+    DateTimeMgr := TXGroups(Collection).GetDateTimeManager;
+    if DateTimeMgr <> nil then
+    begin
+      FDeltaTime := FDeltaTime + (Times.DeltaTime * 1000 * DateTimeMgr.GetCurrentIntervalFactor) / FInterval;
+      if FDeltaTime > 1 then
+      begin
+        Remainder := Frac(FDeltaTime);
+        if FStateMachine.FCurrentState <> nil then
+          StateMachineEvaluate;
+        FDeltaTime := Remainder;
+      end;
+    end;
+  end;
+{$ELSE}
   if FEnabled and (TXGroups(Collection).GetDateTimeManager <> nil) and Assigned(FStateMachine) then
   begin
     FDeltaTime := FDeltaTime + (Times.DeltaTime * 1000 * TXGroups(Collection).GetDateTimeManager.GetCurrentIntervalFactor) / FInterval;
@@ -512,6 +532,7 @@ begin
       FDeltaTime := Remainder;
     end;
   end;
+{$ENDIF}
 end;
 { @end $7B0518 }
 
@@ -1047,14 +1068,31 @@ end;
 function TXGroup.GetGameObjectByCustomName(Name: AnsiString): TXGameObject;
 var
   I: Integer;
+{$IFDEF FPC}
+  ObjList: PPointerObjectList;
+  Obj: TXGameObject;
+{$ENDIF}
 begin
   Result := nil;
+{$IFDEF FPC}
+  ObjList := FGameObjects.List;
+  for I := 0 to FGameObjects.Count - 1 do
+  begin
+    Obj := TXGameObject(ObjList^[I]);
+    if SameText(Obj.GetCustomName, Name) then
+    begin
+      Result := Obj;
+      Break;
+    end;
+  end;
+{$ELSE}
   for I := 0 to GetCountGameObjects - 1 do
     if SameText(GetGameObject(I).GetCustomName, Name) then
     begin
       Result := GetGameObject(I);
       Break;
     end;
+{$ENDIF}
 end;
 
 procedure TXGroup.AddGameObjects(Objects: TList);
@@ -1140,12 +1178,22 @@ end;
 procedure TXGroup.UpdateMovementCounter;
 var
   I, PreviousCount: Integer;
+{$IFDEF FPC}
+  ObjList: PPointerObjectList;
+{$ENDIF}
 begin
   PreviousCount := FMovementGameObjects;
   FMovementGameObjects := 0;
+{$IFDEF FPC}
+  ObjList := FGameObjects.List;
+  for I := FGameObjects.Count - 1 downto 0 do
+    if TXGameObject(ObjList^[I]).FMoveData.FMode <> mmNone then
+      Inc(FMovementGameObjects);
+{$ELSE}
   for I := GetCountGameObjects - 1 downto 0 do
     if TXGameObject(FGameObjects.List^[I]).FMoveData.FMode <> mmNone then
       Inc(FMovementGameObjects);
+{$ENDIF}
   if (PreviousCount > 0) and (FMovementGameObjects = 0) then FLastMovementTime := gProject.Time;
 end;
 
@@ -1298,7 +1346,114 @@ var
   Distance, NearestFriend, NearestEnemy: Single;
   Facing, ReverseFacing: TXRelativeQuarter;
   I: Integer;
+{$IFDEF FPC}
+  CurTime: Double;
+  SelfPlayer, GroupPlayer: TXPlayer;
+  NearList: PPointerObjectList;
+  SelfPosReady: Boolean;
+  SelfBound, OtherBound: Single;
+  MaxCenterDist, DX, DZ: Double;
+{$ENDIF}
 begin
+{$IFDEF FPC}
+  CurTime := gProject.Time;
+  if FFullGroupUpdateTime <> CurTime then
+  begin
+    NearestFriend := 3.4e38;
+    NearestEnemy := 3.4e38;
+    FEnemyGroups.Clear;
+    FFriendGroups.Clear;
+    FNearestObjects.Clear;
+    SelfPlayer := TXPlayer(GetPlayer);
+    SelfPlayer.GetSpacePartition.GetGroupInCircle(FPosition[0], FPosition[2], Radius, FNearestObjects);
+    NearList := FNearestObjects.List;
+    SelfPosReady := False;
+    SelfBound := 0;
+    for I := 0 to FNearestObjects.Count - 1 do
+    begin
+      Group := TXGroup(NearList^[I]);
+      if (Group <> Self) and Group.FEnabled and (Group.FGameObjects.Count > 0) then
+      begin
+        GroupPlayer := TXPlayer(Group.GetPlayer);
+        if SelfPlayer.IsEnemyPlayer(GroupPlayer) then
+        begin
+          if not SelfPosReady then
+          begin
+            FastCalcCentralPosition;
+            SelfBound := Abs(((FGameObjectsGrid.MinX + FGameObjectsGrid.MaxX) * 0.5) * FMinX) +
+              Abs(((FGameObjectsGrid.MinY + FGameObjectsGrid.MaxY) * 0.5) * FMinY) + 0.01;
+            SelfPosReady := True;
+          end;
+          Group.FastCalcCentralPosition;
+          if Range >= 0 then
+          begin
+            OtherBound := Abs(((Group.FGameObjectsGrid.MinX + Group.FGameObjectsGrid.MaxX) * 0.5) * Group.FMinX) +
+              Abs(((Group.FGameObjectsGrid.MinY + Group.FGameObjectsGrid.MaxY) * 0.5) * Group.FMinY) + 0.01;
+            MaxCenterDist := (1.0 * Range) + SelfBound + OtherBound;
+            DX := (1.0 * FPosition[0]) - Group.FPosition[0];
+            DZ := (1.0 * FPosition[2]) - Group.FPosition[2];
+            if DX * DX + DZ * DZ > MaxCenterDist * MaxCenterDist then
+              Continue;
+          end;
+          Distance := GetDistance(Group);
+          if Distance <= Range then
+          begin
+            Facing := GetRelativeQuarterExt(Group, FRQFOV);
+            ReverseFacing := Group.GetRelativeQuarterExt(Self, FRQFOV);
+            FEnemyGroups.Add(Group);
+            FEnemyGroups.Add(Pointer(PtrInt(PInteger(@Distance)^)));
+            FEnemyGroups.Add(Pointer(PtrInt(Ord(Facing))));
+            FEnemyGroups.Add(Pointer(PtrInt(Ord(ReverseFacing))));
+            if Distance < NearestEnemy then
+            begin
+              NearestEnemy := Distance;
+              FMinDistIndexToEnemyGroup := (FEnemyGroups.Count shr 2) - 1;
+            end;
+          end;
+        end
+        else if (SelfPlayer = GroupPlayer) or SelfPlayer.IsFriendPlayer(GroupPlayer) then
+        begin
+          if not SelfPosReady then
+          begin
+            FastCalcCentralPosition;
+            SelfBound := Abs(((FGameObjectsGrid.MinX + FGameObjectsGrid.MaxX) * 0.5) * FMinX) +
+              Abs(((FGameObjectsGrid.MinY + FGameObjectsGrid.MaxY) * 0.5) * FMinY) + 0.01;
+            SelfPosReady := True;
+          end;
+          Group.FastCalcCentralPosition;
+          if Range >= 0 then
+          begin
+            OtherBound := Abs(((Group.FGameObjectsGrid.MinX + Group.FGameObjectsGrid.MaxX) * 0.5) * Group.FMinX) +
+              Abs(((Group.FGameObjectsGrid.MinY + Group.FGameObjectsGrid.MaxY) * 0.5) * Group.FMinY) + 0.01;
+            MaxCenterDist := (1.0 * Range) + SelfBound + OtherBound;
+            DX := (1.0 * FPosition[0]) - Group.FPosition[0];
+            DZ := (1.0 * FPosition[2]) - Group.FPosition[2];
+            if DX * DX + DZ * DZ > MaxCenterDist * MaxCenterDist then
+              Continue;
+          end;
+          Distance := GetDistance(Group);
+          if Distance <= Range then
+          begin
+            Facing := GetRelativeQuarterExt(Group, FRQFOV);
+            ReverseFacing := Group.GetRelativeQuarterExt(Self, FRQFOV);
+            FFriendGroups.Add(Group);
+            FFriendGroups.Add(Pointer(PtrInt(PInteger(@Distance)^)));
+            FFriendGroups.Add(Pointer(PtrInt(Ord(Facing))));
+            FFriendGroups.Add(Pointer(PtrInt(Ord(ReverseFacing))));
+            if Distance < NearestFriend then
+            begin
+              NearestFriend := Distance;
+              FMinDistIndexToFriendGroup := (FFriendGroups.Count shr 2) - 1;
+            end;
+          end;
+        end;
+      end;
+    end;
+    FFullGroupUpdateTime := CurTime;
+    FEnemyUpdateTime := CurTime;
+    FFriendUpdateTime := CurTime;
+  end;
+{$ELSE}
   if FFullGroupUpdateTime <> gProject.Time then
   begin
     NearestFriend := 3.4e38;
@@ -1354,6 +1509,7 @@ begin
     FEnemyUpdateTime := FFullGroupUpdateTime;
     FFriendUpdateTime := FFullGroupUpdateTime;
   end;
+{$ENDIF}
 end;
 
 { @routine $7B2100 TXGroup_CalcEnemyGroupData }
@@ -1365,7 +1521,72 @@ var
   J: Integer;
   Facing, ReverseFacing: TXRelativeQuarter;
   Distance, Nearest: Single;
+{$IFDEF FPC}
+  CurTime: Double;
+  SelfPlayer: TXPlayer;
+  EnemyGroups: TXGroups;
+  SelfPosReady: Boolean;
+  SelfBound, OtherBound: Single;
+  MaxCenterDist, DX, DZ: Double;
+{$ENDIF}
 begin
+{$IFDEF FPC}
+  CurTime := gProject.Time;
+  if FEnemyUpdateTime <> CurTime then
+  begin
+    Nearest := 3.4e38;
+    FEnemyGroups.Clear;
+    SelfPlayer := TXPlayer(GetPlayer);
+    SelfPosReady := False;
+    SelfBound := 0;
+    for I := 0 to SelfPlayer.CountOfEnemyPlayers - 1 do
+    begin
+      Player := SelfPlayer.GetEnemyPlayer(I);
+      EnemyGroups := TXGroups(Player.FGroups);
+      for J := 0 to EnemyGroups.Count - 1 do
+      begin
+        Group := EnemyGroups.GetItems(J);
+        if Group.FEnabled and (Group.FGameObjects.Count > 0) then
+        begin
+          if not SelfPosReady then
+          begin
+            FastCalcCentralPosition;
+            SelfBound := Abs(((FGameObjectsGrid.MinX + FGameObjectsGrid.MaxX) * 0.5) * FMinX) +
+              Abs(((FGameObjectsGrid.MinY + FGameObjectsGrid.MaxY) * 0.5) * FMinY) + 0.01;
+            SelfPosReady := True;
+          end;
+          Group.FastCalcCentralPosition;
+          if Range >= 0 then
+          begin
+            OtherBound := Abs(((Group.FGameObjectsGrid.MinX + Group.FGameObjectsGrid.MaxX) * 0.5) * Group.FMinX) +
+              Abs(((Group.FGameObjectsGrid.MinY + Group.FGameObjectsGrid.MaxY) * 0.5) * Group.FMinY) + 0.01;
+            MaxCenterDist := (1.0 * Range) + SelfBound + OtherBound;
+            DX := (1.0 * FPosition[0]) - Group.FPosition[0];
+            DZ := (1.0 * FPosition[2]) - Group.FPosition[2];
+            if DX * DX + DZ * DZ > MaxCenterDist * MaxCenterDist then
+              Continue;
+          end;
+          Distance := GetDistance(Group);
+          if Distance <= Range then
+          begin
+            Facing := GetRelativeQuarterExt(Group, FRQFOV);
+            ReverseFacing := Group.GetRelativeQuarterExt(Self, FRQFOV);
+            FEnemyGroups.Add(Group);
+            FEnemyGroups.Add(Pointer(PtrInt(PInteger(@Distance)^)));
+            FEnemyGroups.Add(Pointer(PtrInt(Ord(Facing))));
+            FEnemyGroups.Add(Pointer(PtrInt(Ord(ReverseFacing))));
+            if Distance < Nearest then
+            begin
+              Nearest := Distance;
+              FMinDistIndexToEnemyGroup := (FEnemyGroups.Count shr 2) - 1;
+            end;
+          end;
+        end;
+      end;
+    end;
+    FEnemyUpdateTime := CurTime;
+  end;
+{$ELSE}
   if FEnemyUpdateTime <> gProject.Time then
   begin
     Nearest := 3.4e38;
@@ -1398,53 +1619,86 @@ begin
     end;
     FEnemyUpdateTime := gProject.Time;
   end;
+{$ENDIF}
 end;
 { @end $7B2100 }
 
 { @routine $7B2288 TXGroup_CountOfEnemyGroup }
 function TXGroup.CountOfEnemyGroup: Integer;
 begin
+{$IFDEF FPC}
+  Result := FEnemyGroups.Count shr 2;
+{$ELSE}
   Result := FEnemyGroups.Count div 4;
+{$ENDIF}
 end;
 { @end $7B2288 }
 
 { @routine $7B229C TXGroup_GetEnemyGroupHandle }
 function TXGroup.GetEnemyGroupHandle(Index: Integer): TXGroup;
 begin
+{$IFDEF FPC}
+  if Cardinal(Index) < Cardinal(FEnemyGroups.Count shr 2) then
+    Result := TXGroup(FEnemyGroups.List^[Index shl 2])
+  else
+    Result := nil;
+{$ELSE}
   if (Index >= 0) and (Index * 4 <= FEnemyGroups.Count - 4) then
     Result := TXGroup(FEnemyGroups.List^[Index * 4])
   else
     Result := nil;
+{$ENDIF}
 end;
 { @end $7B229C }
 
 { @routine $7B22C4 TXGroup_GetEnemyGroupDist }
 function TXGroup.GetEnemyGroupDist(Index: Integer): Single;
 begin
+{$IFDEF FPC}
+  if Cardinal(Index) < Cardinal(FEnemyGroups.Count shr 2) then
+    Result := PSingle(@FEnemyGroups.List^[(Index shl 2) + 1])^
+  else
+    Result := 3.4e38;
+{$ELSE}
   if (Index >= 0) and (Index * 4 + 1 <= FEnemyGroups.Count - 3) then
     Result := PSingle(@FEnemyGroups.List^[Index * 4 + 1])^
   else
     Result := 3.4e38;
+{$ENDIF}
 end;
 { @end $7B22C4 }
 
 { @routine $7B22FC TXGroup_GetEnemyGroupMyRQ }
 function TXGroup.GetEnemyGroupMyRQ(Index: Integer): TXRelativeQuarter;
 begin
+{$IFDEF FPC}
+  if Cardinal(Index) < Cardinal(FEnemyGroups.Count shr 2) then
+    Result := TXRelativeQuarter(PtrInt(FEnemyGroups.List^[(Index shl 2) + 2]))
+  else
+    Result := rqBack;
+{$ELSE}
   if (Index >= 0) and (Index * 4 + 2 <= FEnemyGroups.Count - 2) then
     Result := TXRelativeQuarter(PtrInt(FEnemyGroups.List^[Index * 4 + 2]))
   else
     Result := rqBack;
+{$ENDIF}
 end;
 { @end $7B22FC }
 
 { @routine $7B2328 TXGroup_GetEnemyGroupHisRQ }
 function TXGroup.GetEnemyGroupHisRQ(Index: Integer): TXRelativeQuarter;
 begin
+{$IFDEF FPC}
+  if Cardinal(Index) < Cardinal(FEnemyGroups.Count shr 2) then
+    Result := TXRelativeQuarter(PtrInt(FEnemyGroups.List^[(Index shl 2) + 3]))
+  else
+    Result := rqBack;
+{$ELSE}
   if (Index >= 0) and (Index * 4 + 3 <= FEnemyGroups.Count - 1) then
     Result := TXRelativeQuarter(PtrInt(FEnemyGroups.List^[Index * 4 + 3]))
   else
     Result := rqBack;
+{$ENDIF}
 end;
 { @end $7B2328 }
 
@@ -1457,10 +1711,64 @@ var
   Facing, ReverseFacing: TXRelativeQuarter;
   Distance, Nearest: Single;
   I: Integer;
+{$IFDEF FPC}
+  CurTime: Double;
+  SelfPlayer: TXPlayer;
+  SelfPosReady: Boolean;
+  SelfBound: Single;
+{$ENDIF}
   procedure CalcPlayer; // @addr $7B2354
   var
     J: Integer;
+  {$IFDEF FPC}
+    FriendGroups: TXGroups;
+    OtherBound: Single;
+    MaxCenterDist, DX, DZ: Double;
+  {$ENDIF}
   begin
+  {$IFDEF FPC}
+    FriendGroups := TXGroups(Player.FGroups);
+    for J := 0 to FriendGroups.Count - 1 do
+    begin
+      Group := FriendGroups.GetItems(J);
+      if (Group <> Self) and Group.FEnabled and (Group.FGameObjects.Count > 0) then
+      begin
+        if not SelfPosReady then
+        begin
+          FastCalcCentralPosition;
+          SelfBound := Abs(((FGameObjectsGrid.MinX + FGameObjectsGrid.MaxX) * 0.5) * FMinX) +
+            Abs(((FGameObjectsGrid.MinY + FGameObjectsGrid.MaxY) * 0.5) * FMinY) + 0.01;
+          SelfPosReady := True;
+        end;
+        Group.FastCalcCentralPosition;
+        if Range >= 0 then
+        begin
+          OtherBound := Abs(((Group.FGameObjectsGrid.MinX + Group.FGameObjectsGrid.MaxX) * 0.5) * Group.FMinX) +
+            Abs(((Group.FGameObjectsGrid.MinY + Group.FGameObjectsGrid.MaxY) * 0.5) * Group.FMinY) + 0.01;
+          MaxCenterDist := (1.0 * Range) + SelfBound + OtherBound;
+          DX := (1.0 * FPosition[0]) - Group.FPosition[0];
+          DZ := (1.0 * FPosition[2]) - Group.FPosition[2];
+          if DX * DX + DZ * DZ > MaxCenterDist * MaxCenterDist then
+            Continue;
+        end;
+        Distance := GetDistance(Group);
+        if Distance <= Range then
+        begin
+          Facing := GetRelativeQuarterExt(Group, FRQFOV);
+          ReverseFacing := Group.GetRelativeQuarterExt(Self, FRQFOV);
+          FFriendGroups.Add(Group);
+          FFriendGroups.Add(Pointer(PtrInt(PInteger(@Distance)^)));
+          FFriendGroups.Add(Pointer(PtrInt(Ord(Facing))));
+          FFriendGroups.Add(Pointer(PtrInt(Ord(ReverseFacing))));
+          if Distance < Nearest then
+          begin
+            Nearest := Distance;
+            FMinDistIndexToFriendGroup := (FFriendGroups.Count shr 2) - 1;
+          end;
+        end;
+      end;
+    end;
+  {$ELSE}
     for J := 0 to Player.FGroups.Count - 1 do
     begin
       Group := TXGroups(Player.FGroups).GetItems(J);
@@ -1483,8 +1791,28 @@ var
         end;
       end;
     end;
+  {$ENDIF}
   end;
 begin
+{$IFDEF FPC}
+  CurTime := gProject.Time;
+  if FFriendUpdateTime <> CurTime then
+  begin
+    Nearest := 3.4e38;
+    FFriendGroups.Clear;
+    SelfPlayer := TXPlayer(GetPlayer);
+    SelfPosReady := False;
+    SelfBound := 0;
+    Player := SelfPlayer;
+    CalcPlayer;
+    for I := 0 to SelfPlayer.CountOfFriendPlayers - 1 do
+    begin
+      Player := SelfPlayer.GetFriendPlayer(I);
+      CalcPlayer;
+    end;
+    FFriendUpdateTime := CurTime;
+  end;
+{$ELSE}
   if FFriendUpdateTime <> gProject.Time then
   begin
     Nearest := 3.4e38;
@@ -1498,53 +1826,86 @@ begin
     end;
     FFriendUpdateTime := gProject.Time;
   end;
+{$ENDIF}
 end;
 { @end $7B24BC }
 
 { @routine $7B2568 TXGroup_CountOfFriendGroup }
 function TXGroup.CountOfFriendGroup: Integer;
 begin
+{$IFDEF FPC}
+  Result := FFriendGroups.Count shr 2;
+{$ELSE}
   Result := FFriendGroups.Count div 4;
+{$ENDIF}
 end;
 { @end $7B2568 }
 
 { @routine $7B257C TXGroup_GetFriendGroupHandle }
 function TXGroup.GetFriendGroupHandle(Index: Integer): TXGroup;
 begin
+{$IFDEF FPC}
+  if Cardinal(Index) < Cardinal(FFriendGroups.Count shr 2) then
+    Result := TXGroup(FFriendGroups.List^[Index shl 2])
+  else
+    Result := nil;
+{$ELSE}
   if (Index >= 0) and (Index * 4 <= FFriendGroups.Count - 4) then
     Result := TXGroup(FFriendGroups.List^[Index * 4])
   else
     Result := nil;
+{$ENDIF}
 end;
 { @end $7B257C }
 
 { @routine $7B25AC TXGroup_GetFriendGroupDist }
 function TXGroup.GetFriendGroupDist(Index: Integer): Single;
 begin
+{$IFDEF FPC}
+  if Cardinal(Index) < Cardinal(FFriendGroups.Count shr 2) then
+    Result := PSingle(@FFriendGroups.List^[(Index shl 2) + 1])^
+  else
+    Result := 3.4e38;
+{$ELSE}
   if (Index >= 0) and (Index * 4 + 1 <= FFriendGroups.Count - 3) then
     Result := PSingle(@FFriendGroups.List^[Index * 4 + 1])^
   else
     Result := 3.4e38;
+{$ENDIF}
 end;
 { @end $7B25AC }
 
 { @routine $7B25E4 TXGroup_GetFriendGroupMyRQ }
 function TXGroup.GetFriendGroupMyRQ(Index: Integer): TXRelativeQuarter;
 begin
+{$IFDEF FPC}
+  if Cardinal(Index) < Cardinal(FFriendGroups.Count shr 2) then
+    Result := TXRelativeQuarter(PtrInt(FFriendGroups.List^[(Index shl 2) + 2]))
+  else
+    Result := rqBack;
+{$ELSE}
   if (Index >= 0) and (Index * 4 + 2 <= FFriendGroups.Count - 2) then
     Result := TXRelativeQuarter(PtrInt(FFriendGroups.List^[Index * 4 + 2]))
   else
     Result := rqBack;
+{$ENDIF}
 end;
 { @end $7B25E4 }
 
 { @routine $7B2610 TXGroup_GetFriendGroupHisRQ }
 function TXGroup.GetFriendGroupHisRQ(Index: Integer): TXRelativeQuarter;
 begin
+{$IFDEF FPC}
+  if Cardinal(Index) < Cardinal(FFriendGroups.Count shr 2) then
+    Result := TXRelativeQuarter(PtrInt(FFriendGroups.List^[(Index shl 2) + 3]))
+  else
+    Result := rqBack;
+{$ELSE}
   if (Index >= 0) and (Index * 4 + 3 <= FFriendGroups.Count - 1) then
     Result := TXRelativeQuarter(PtrInt(FFriendGroups.List^[Index * 4 + 3]))
   else
     Result := rqBack;
+{$ENDIF}
 end;
 { @end $7B2610 }
 
@@ -1592,11 +1953,31 @@ end;
 function TXGroup.GetFriendCountInQuarter(Distance: Single; Facing: TXRelativeQuarter): Integer;
 var
   I: Integer;
+{$IFDEF FPC}
+  Count, Base: Integer;
+  List: PPointerObjectList;
+{$ENDIF}
 begin
   Result := 0;
+{$IFDEF FPC}
+  Count := FFriendGroups.Count shr 2;
+  if Count > 0 then
+  begin
+    List := FFriendGroups.List;
+    Base := 0;
+    for I := 0 to Count - 1 do
+    begin
+      if (PSingle(@List^[Base + 1])^ <= Distance) and
+        (TXRelativeQuarter(PtrInt(List^[Base + 2])) = Facing) then
+        Inc(Result);
+      Inc(Base, 4);
+    end;
+  end;
+{$ELSE}
   for I := 0 to CountOfFriendGroup - 1 do
     if (GetFriendGroupDist(I) <= Distance) and (GetFriendGroupMyRQ(I) = Facing) then
       Result := Result + 1;
+{$ENDIF}
 end;
 { @end $7B26F4 }
 
@@ -1604,11 +1985,31 @@ end;
 function TXGroup.GetEnemyCountInQuarter(Distance: Single; Facing: TXRelativeQuarter): Integer;
 var
   I: Integer;
+{$IFDEF FPC}
+  Count, Base: Integer;
+  List: PPointerObjectList;
+{$ENDIF}
 begin
   Result := 0;
+{$IFDEF FPC}
+  Count := FEnemyGroups.Count shr 2;
+  if Count > 0 then
+  begin
+    List := FEnemyGroups.List;
+    Base := 0;
+    for I := 0 to Count - 1 do
+    begin
+      if (PSingle(@List^[Base + 1])^ <= Distance) and
+        (TXRelativeQuarter(PtrInt(List^[Base + 2])) = Facing) then
+        Inc(Result);
+      Inc(Base, 4);
+    end;
+  end;
+{$ELSE}
   for I := 0 to CountOfEnemyGroup - 1 do
     if (GetEnemyGroupDist(I) <= Distance) and (GetEnemyGroupMyRQ(I) = Facing) then
       Result := Result + 1;
+{$ENDIF}
 end;
 { @end $7B274C }
 
@@ -1617,9 +2018,33 @@ function TXGroup.GetNearestFriendIndexInQuarter(Distance: Single; Facing: TXRela
 var
   I: Integer;
   Nearest: Single;
+{$IFDEF FPC}
+  Count, Base: Integer;
+  List: PPointerObjectList;
+  CurDist: Single;
+{$ENDIF}
 begin
   Result := -1;
   Nearest := 3.4e38;
+{$IFDEF FPC}
+  Count := FFriendGroups.Count shr 2;
+  if Count > 0 then
+  begin
+    List := FFriendGroups.List;
+    Base := 0;
+    for I := 0 to Count - 1 do
+    begin
+      CurDist := PSingle(@List^[Base + 1])^;
+      if (CurDist < Nearest) and (CurDist <= Distance) and
+        (TXRelativeQuarter(PtrInt(List^[Base + 2])) = Facing) then
+      begin
+        Result := I;
+        Nearest := CurDist;
+      end;
+      Inc(Base, 4);
+    end;
+  end;
+{$ELSE}
   for I := 0 to CountOfFriendGroup - 1 do
     if (GetFriendGroupDist(I) < Nearest) and (GetFriendGroupDist(I) <= Distance) and
       (GetFriendGroupMyRQ(I) = Facing) then
@@ -1627,6 +2052,7 @@ begin
       Result := I;
       Nearest := GetFriendGroupDist(I);
     end;
+{$ENDIF}
 end;
 { @end $7B27A4 }
 
@@ -1635,9 +2061,33 @@ function TXGroup.GetNearestEnemyIndexInQuarter(Distance: Single; Facing: TXRelat
 var
   I: Integer;
   Nearest: Single;
+{$IFDEF FPC}
+  Count, Base: Integer;
+  List: PPointerObjectList;
+  CurDist: Single;
+{$ENDIF}
 begin
   Result := -1;
   Nearest := 3.4e38;
+{$IFDEF FPC}
+  Count := FEnemyGroups.Count shr 2;
+  if Count > 0 then
+  begin
+    List := FEnemyGroups.List;
+    Base := 0;
+    for I := 0 to Count - 1 do
+    begin
+      CurDist := PSingle(@List^[Base + 1])^;
+      if (CurDist < Nearest) and (CurDist <= Distance) and
+        (TXRelativeQuarter(PtrInt(List^[Base + 2])) = Facing) then
+      begin
+        Result := I;
+        Nearest := CurDist;
+      end;
+      Inc(Base, 4);
+    end;
+  end;
+{$ELSE}
   for I := 0 to CountOfEnemyGroup - 1 do
     if (GetEnemyGroupDist(I) < Nearest) and (GetEnemyGroupDist(I) <= Distance) and
       (GetEnemyGroupMyRQ(I) = Facing) then
@@ -1645,6 +2095,7 @@ begin
       Result := I;
       Nearest := GetEnemyGroupDist(I);
     end;
+{$ENDIF}
 end;
 { @end $7B2824 }
 
@@ -1653,15 +2104,39 @@ function TXGroup.GetNearestFriendIndexInDist(Distance: Single): Integer;
 var
   I: Integer;
   Nearest: Single;
+{$IFDEF FPC}
+  Count, Base: Integer;
+  List: PPointerObjectList;
+  CurDist: Single;
+{$ENDIF}
 begin
   Result := -1;
   Nearest := 3.4e38;
+{$IFDEF FPC}
+  Count := FFriendGroups.Count shr 2;
+  if Count > 0 then
+  begin
+    List := FFriendGroups.List;
+    Base := 0;
+    for I := 0 to Count - 1 do
+    begin
+      CurDist := PSingle(@List^[Base + 1])^;
+      if (CurDist < Nearest) and (CurDist <= Distance) then
+      begin
+        Result := I;
+        Nearest := CurDist;
+      end;
+      Inc(Base, 4);
+    end;
+  end;
+{$ELSE}
   for I := 0 to CountOfFriendGroup - 1 do
     if (GetFriendGroupDist(I) < Nearest) and (GetFriendGroupDist(I) <= Distance) then
     begin
       Result := I;
       Nearest := GetFriendGroupDist(I);
     end;
+{$ENDIF}
 end;
 { @end $7B28A4 }
 
@@ -1670,15 +2145,39 @@ function TXGroup.GetNearestEnemyIndexInDist(Distance: Single): Integer;
 var
   I: Integer;
   Nearest: Single;
+{$IFDEF FPC}
+  Count, Base: Integer;
+  List: PPointerObjectList;
+  CurDist: Single;
+{$ENDIF}
 begin
   Result := -1;
   Nearest := 3.4e38;
+{$IFDEF FPC}
+  Count := FEnemyGroups.Count shr 2;
+  if Count > 0 then
+  begin
+    List := FEnemyGroups.List;
+    Base := 0;
+    for I := 0 to Count - 1 do
+    begin
+      CurDist := PSingle(@List^[Base + 1])^;
+      if (CurDist < Nearest) and (CurDist <= Distance) then
+      begin
+        Result := I;
+        Nearest := CurDist;
+      end;
+      Inc(Base, 4);
+    end;
+  end;
+{$ELSE}
   for I := 0 to CountOfEnemyGroup - 1 do
     if (GetEnemyGroupDist(I) < Nearest) and (GetEnemyGroupDist(I) <= Distance) then
     begin
       Result := I;
       Nearest := GetEnemyGroupDist(I);
     end;
+{$ENDIF}
 end;
 { @end $7B2910 }
 
@@ -1686,14 +2185,36 @@ end;
 function TXGroup.GetExistFriendInDist(Distance: Single): Boolean;
 var
   I: Integer;
+{$IFDEF FPC}
+  Count, Base: Integer;
+  List: PPointerObjectList;
+{$ENDIF}
 begin
   Result := False;
+{$IFDEF FPC}
+  Count := FFriendGroups.Count shr 2;
+  if Count > 0 then
+  begin
+    List := FFriendGroups.List;
+    Base := 1;
+    for I := 0 to Count - 1 do
+    begin
+      if PSingle(@List^[Base])^ <= Distance then
+      begin
+        Result := True;
+        Break;
+      end;
+      Inc(Base, 4);
+    end;
+  end;
+{$ELSE}
   for I := 0 to CountOfFriendGroup - 1 do
     if GetFriendGroupDist(I) <= Distance then
     begin
       Result := True;
       Break;
     end;
+{$ENDIF}
 end;
 { @end $7B297C }
 
@@ -1701,14 +2222,36 @@ end;
 function TXGroup.GetExistEnemyInDist(Distance: Single): Boolean;
 var
   I: Integer;
+{$IFDEF FPC}
+  Count, Base: Integer;
+  List: PPointerObjectList;
+{$ENDIF}
 begin
   Result := False;
+{$IFDEF FPC}
+  Count := FEnemyGroups.Count shr 2;
+  if Count > 0 then
+  begin
+    List := FEnemyGroups.List;
+    Base := 1;
+    for I := 0 to Count - 1 do
+    begin
+      if PSingle(@List^[Base])^ <= Distance then
+      begin
+        Result := True;
+        Break;
+      end;
+      Inc(Base, 4);
+    end;
+  end;
+{$ELSE}
   for I := 0 to CountOfEnemyGroup - 1 do
     if GetEnemyGroupDist(I) <= Distance then
     begin
       Result := True;
       Break;
     end;
+{$ENDIF}
 end;
 { @end $7B29C0 }
 
@@ -1716,14 +2259,37 @@ end;
 function TXGroup.GetExistFriendInQuarter(Distance: Single; Facing: TXRelativeQuarter): Boolean;
 var
   I: Integer;
+{$IFDEF FPC}
+  Count, Base: Integer;
+  List: PPointerObjectList;
+{$ENDIF}
 begin
   Result := False;
+{$IFDEF FPC}
+  Count := FFriendGroups.Count shr 2;
+  if Count > 0 then
+  begin
+    List := FFriendGroups.List;
+    Base := 0;
+    for I := 0 to Count - 1 do
+    begin
+      if (PSingle(@List^[Base + 1])^ <= Distance) and
+        (TXRelativeQuarter(PtrInt(List^[Base + 2])) = Facing) then
+      begin
+        Result := True;
+        Break;
+      end;
+      Inc(Base, 4);
+    end;
+  end;
+{$ELSE}
   for I := 0 to CountOfFriendGroup - 1 do
     if (GetFriendGroupDist(I) <= Distance) and (GetFriendGroupMyRQ(I) = Facing) then
     begin
       Result := True;
       Break;
     end;
+{$ENDIF}
 end;
 { @end $7B2A04 }
 
@@ -1731,14 +2297,37 @@ end;
 function TXGroup.GetExistEnemyInQuarter(Distance: Single; Facing: TXRelativeQuarter): Boolean;
 var
   I: Integer;
+{$IFDEF FPC}
+  Count, Base: Integer;
+  List: PPointerObjectList;
+{$ENDIF}
 begin
   Result := False;
+{$IFDEF FPC}
+  Count := FEnemyGroups.Count shr 2;
+  if Count > 0 then
+  begin
+    List := FEnemyGroups.List;
+    Base := 0;
+    for I := 0 to Count - 1 do
+    begin
+      if (PSingle(@List^[Base + 1])^ <= Distance) and
+        (TXRelativeQuarter(PtrInt(List^[Base + 2])) = Facing) then
+      begin
+        Result := True;
+        Break;
+      end;
+      Inc(Base, 4);
+    end;
+  end;
+{$ELSE}
   for I := 0 to CountOfEnemyGroup - 1 do
     if (GetEnemyGroupDist(I) <= Distance) and (GetEnemyGroupMyRQ(I) = Facing) then
     begin
       Result := True;
       Break;
     end;
+{$ENDIF}
 end;
 { @end $7B2A5C }
 
@@ -1747,9 +2336,33 @@ function TXGroup.GetNearestEnemyIndexInFront(Dist: Single): Integer;
 var
   I: Integer;
   Nearest: Single;
+{$IFDEF FPC}
+  Count, Base: Integer;
+  List: PPointerObjectList;
+  CurDist: Single;
+{$ENDIF}
 begin
   Result := -1;
   Nearest := 3.4e38;
+{$IFDEF FPC}
+  Count := FEnemyGroups.Count shr 2;
+  if Count > 0 then
+  begin
+    List := FEnemyGroups.List;
+    Base := 0;
+    for I := 0 to Count - 1 do
+    begin
+      CurDist := PSingle(@List^[Base + 1])^;
+      if (CurDist <= Dist) and (CurDist < Nearest) and
+        GetInFrontOfGroup(TXGroup(List^[Base])) then
+      begin
+        Result := I;
+        Nearest := CurDist;
+      end;
+      Inc(Base, 4);
+    end;
+  end;
+{$ELSE}
   for I := 0 to CountOfEnemyGroup - 1 do
     if (GetEnemyGroupDist(I) <= Dist) and (GetEnemyGroupDist(I) < Nearest) and
       GetInFrontOfGroup(GetEnemyGroupHandle(I)) then
@@ -1757,6 +2370,7 @@ begin
       Result := I;
       Nearest := GetEnemyGroupDist(I);
     end;
+{$ENDIF}
 end;
 { @end $7B2AB4 }
 
@@ -1765,9 +2379,33 @@ function TXGroup.GetNearestEnemyIndexInMyFront(Dist: Single): Integer;
 var
   I: Integer;
   Nearest: Single;
+{$IFDEF FPC}
+  Count, Base: Integer;
+  List: PPointerObjectList;
+  CurDist: Single;
+{$ENDIF}
 begin
   Result := -1;
   Nearest := 3.4e38;
+{$IFDEF FPC}
+  Count := FEnemyGroups.Count shr 2;
+  if Count > 0 then
+  begin
+    List := FEnemyGroups.List;
+    Base := 0;
+    for I := 0 to Count - 1 do
+    begin
+      CurDist := PSingle(@List^[Base + 1])^;
+      if (CurDist <= Dist) and (CurDist < Nearest) and
+        TXGroup(List^[Base]).GetInFrontOfGroup(Self) then
+      begin
+        Result := I;
+        Nearest := CurDist;
+      end;
+      Inc(Base, 4);
+    end;
+  end;
+{$ELSE}
   for I := 0 to CountOfEnemyGroup - 1 do
     if (GetEnemyGroupDist(I) <= Dist) and (GetEnemyGroupDist(I) < Nearest) and
       GetEnemyGroupHandle(I).GetInFrontOfGroup(Self) then
@@ -1775,6 +2413,7 @@ begin
       Result := I;
       Nearest := GetEnemyGroupDist(I);
     end;
+{$ENDIF}
 end;
 { @end $7B2B38 }
 
@@ -1784,9 +2423,40 @@ var
   I: Integer;
   Distance, CandidateDistance: Single;
   Candidate: TXGroup;
+{$IFDEF FPC}
+  Count, Base: Integer;
+  List: PPointerObjectList;
+  DistSq: Double;
+  CandDistSq: Single;
+{$ENDIF}
 begin
   Result := nil;
   Distance := GetFastDistance(Other);
+{$IFDEF FPC}
+  Count := FFriendGroups.Count shr 2;
+  if Count > 0 then
+  begin
+    DistSq := (1.0 * Distance) * Distance;
+    List := FFriendGroups.List;
+    Base := 0;
+    for I := 0 to Count - 1 do
+    begin
+      Candidate := TXGroup(List^[Base]);
+      Candidate.FastCalcCentralPosition;
+      CandDistSq := VectorDistance2XZ(Candidate.FPosition, Other.FPosition);
+      if (1.0 * CandDistSq) <= DistSq then
+      begin
+        CandidateDistance := Sqrt(CandDistSq);
+        if (Distance > CandidateDistance) and (Other.GetRelativeQuarterExt(Candidate, FRQFOV) = rqFront) then
+        begin
+          Result := Candidate;
+          Break;
+        end;
+      end;
+      Inc(Base, 4);
+    end;
+  end;
+{$ELSE}
   for I := 0 to CountOfFriendGroup - 1 do
   begin
     Candidate := GetFriendGroupHandle(I);
@@ -1797,6 +2467,7 @@ begin
       Break;
     end;
   end;
+{$ENDIF}
 end;
 { @end $7B2BB8 }
 
@@ -1806,6 +2477,9 @@ var
   Forward, Position, Left, Right: TAffineVector;
   HalfX, HalfY: Single;
   MinX, MaxX, MinY, MaxY: Integer;
+{$IFDEF FPC}
+  FrontPos, BackPos, LeftVec, RightVec: TAffineVector;
+{$ENDIF}
 begin
   Forward := FDirection;
   Position := FPosition;
@@ -1817,6 +2491,16 @@ begin
   MaxY := FGameObjectsGrid.MaxY;
   HalfX := (MinX + MaxX) / 2;
   HalfY := (MinY + MaxY) / 2;
+{$IFDEF FPC}
+  FrontPos := VectorAdd(Position, VectorScale(Forward, (HalfY + 1.1) * FMinY));
+  BackPos := VectorSubtract(Position, VectorScale(Forward, (HalfY + 1) * FMinY));
+  LeftVec := VectorScale(Left, HalfX * FMinX);
+  RightVec := VectorScale(Right, HalfX * FMinX);
+  FrontLeft := VectorAdd(FrontPos, LeftVec);
+  FrontRight := VectorAdd(FrontPos, RightVec);
+  BackRight := VectorAdd(BackPos, RightVec);
+  BackLeft := VectorAdd(BackPos, LeftVec);
+{$ELSE}
   FrontLeft := VectorAdd(VectorAdd(Position,
     VectorScale(Forward, (HalfY + 1.1) * FMinY)),
     VectorScale(Left, HalfX * FMinX));
@@ -1829,6 +2513,7 @@ begin
   BackLeft := VectorAdd(VectorSubtract(Position,
     VectorScale(Forward, (HalfY + 1) * FMinY)),
     VectorScale(Left, HalfX * FMinX));
+{$ENDIF}
 end;
 { @end $7B2C40 }
 
@@ -1839,10 +2524,36 @@ var
   X, Y: Single;
   I: Integer;
   Group: TXGroup;
+{$IFDEF FPC}
+  Count, Base: Integer;
+  List: PPointerObjectList;
+{$ENDIF}
 begin
   Result := nil;
   A := FPosition;
   B := Other.FPosition;
+{$IFDEF FPC}
+  Count := FFriendGroups.Count shr 2;
+  if Count > 0 then
+  begin
+    List := FFriendGroups.List;
+    Base := 0;
+    for I := 0 to Count - 1 do
+    begin
+      Group := TXGroup(List^[Base]);
+      Group.GetGroupQuadrangle(C1, C2, C3, C4);
+      if LineIntersection(A[0], A[2], B[0], B[2], C1[0], C1[2], C2[0], C2[2], X, Y) or
+         LineIntersection(A[0], A[2], B[0], B[2], C2[0], C2[2], C3[0], C3[2], X, Y) or
+         LineIntersection(A[0], A[2], B[0], B[2], C3[0], C3[2], C4[0], C4[2], X, Y) or
+         LineIntersection(A[0], A[2], B[0], B[2], C4[0], C4[2], C1[0], C1[2], X, Y) then
+      begin
+        Result := Group;
+        Break;
+      end;
+      Inc(Base, 4);
+    end;
+  end;
+{$ELSE}
   for I := 0 to CountOfFriendGroup - 1 do
   begin
     Group := GetFriendGroupHandle(I);
@@ -1856,6 +2567,7 @@ begin
       Break;
     end;
   end;
+{$ENDIF}
 end;
 { @end $7B2EB4 }
 
@@ -1866,6 +2578,13 @@ var
   I: Integer;
   Point, Axis, Side, Forward: TAffineVector;
   Group: TXGroup;
+{$IFDEF FPC}
+  Count, Base: Integer;
+  List: PPointerObjectList;
+  LimitSq: Double;
+  DistSq, CosAngle: Single;
+  FwdHeight, SideWidth: TAffineVector;
+{$ENDIF}
 begin
   Result := nil;
   Limit := GetFastDistance(Other);
@@ -1874,6 +2593,66 @@ begin
     NormalizeVector(Axis)
   else
     Axis := XVector;
+{$IFDEF FPC}
+  Count := FFriendGroups.Count shr 2;
+  if Count > 0 then
+  begin
+    LimitSq := (1.0 * Limit) * Limit;
+    CosAngle := Cos(OSWGeometry.DegToRad(Angle));
+    List := FFriendGroups.List;
+    Base := 0;
+    for I := 0 to Count - 1 do
+    begin
+      Group := TXGroup(List^[Base]);
+      Group.FastCalcCentralPosition;
+      DistSq := VectorDistance2XZ(FPosition, Group.FPosition);
+      if (1.0 * DistSq) <= LimitSq then
+      begin
+        Distance := Sqrt(DistSq);
+        if Distance < Limit then
+        begin
+          Forward := Group.FDirection;
+          Side := VectorRotateAroundY(Forward, Pi / 2);
+          Width := (Group.FGameObjectsGrid.MaxX - Group.FGameObjectsGrid.MinX) * Group.FMinX;
+          Height := (Group.FGameObjectsGrid.MinY - Group.FGameObjectsGrid.MaxY) * Group.FMinY;
+          Point := Group.FPosition;
+          if VectorAngleCosine(Axis, VectorSubtract(Point, FPosition)) >= CosAngle then
+          begin
+            Result := Group;
+            Exit;
+          end;
+          FwdHeight := VectorScale(Forward, Height);
+          SideWidth := VectorScale(Side, Width);
+          Point := VectorAdd(VectorAdd(Point, VectorScale(Side, Width / 2)), VectorScale(Forward, Height / 2));
+          if VectorAngleCosine(Axis, VectorSubtract(Point, FPosition)) >= CosAngle then
+          begin
+            Result := Group;
+            Exit;
+          end;
+          Point := VectorSubtract(Point, FwdHeight);
+          if VectorAngleCosine(Axis, VectorSubtract(Point, FPosition)) >= CosAngle then
+          begin
+            Result := Group;
+            Exit;
+          end;
+          Point := VectorSubtract(Point, SideWidth);
+          if VectorAngleCosine(Axis, VectorSubtract(Point, FPosition)) >= CosAngle then
+          begin
+            Result := Group;
+            Exit;
+          end;
+          Point := VectorAdd(Point, FwdHeight);
+          if VectorAngleCosine(Axis, VectorSubtract(Point, FPosition)) >= CosAngle then
+          begin
+            Result := Group;
+            Exit;
+          end;
+        end;
+      end;
+      Inc(Base, 4);
+    end;
+  end;
+{$ELSE}
   for I := 0 to CountOfFriendGroup - 1 do
   begin
     Group := GetFriendGroupHandle(I);
@@ -1916,6 +2695,7 @@ begin
       end;
     end;
   end;
+{$ENDIF}
 end;
 { @end $7B3010 }
 
@@ -1925,9 +2705,40 @@ var
   I: Integer;
   Distance, CandidateDistance: Single;
   Candidate: TXGroup;
+{$IFDEF FPC}
+  Count, Base: Integer;
+  List: PPointerObjectList;
+  DistSq: Double;
+  CandDistSq: Single;
+{$ENDIF}
 begin
   Result := nil;
   Distance := GetFastDistance(Other);
+{$IFDEF FPC}
+  Count := FEnemyGroups.Count shr 2;
+  if Count > 0 then
+  begin
+    DistSq := (1.0 * Distance) * Distance;
+    List := FEnemyGroups.List;
+    Base := 0;
+    for I := 0 to Count - 1 do
+    begin
+      Candidate := TXGroup(List^[Base]);
+      Candidate.FastCalcCentralPosition;
+      CandDistSq := VectorDistance2XZ(Candidate.FPosition, Other.FPosition);
+      if (1.0 * CandDistSq) <= DistSq then
+      begin
+        CandidateDistance := Sqrt(CandDistSq);
+        if (Distance > CandidateDistance) and (Other.GetRelativeQuarterExt(Candidate, FRQFOV) = rqFront) then
+        begin
+          Result := Candidate;
+          Break;
+        end;
+      end;
+      Inc(Base, 4);
+    end;
+  end;
+{$ELSE}
   for I := 0 to CountOfEnemyGroup - 1 do
   begin
     Candidate := GetEnemyGroupHandle(I);
@@ -1938,6 +2749,7 @@ begin
       Break;
     end;
   end;
+{$ENDIF}
 end;
 { @end $7B32AC }
 
@@ -1948,10 +2760,36 @@ var
   X, Y: Single;
   I: Integer;
   Group: TXGroup;
+{$IFDEF FPC}
+  Count, Base: Integer;
+  List: PPointerObjectList;
+{$ENDIF}
 begin
   Result := nil;
   A := FPosition;
   B := Other.FPosition;
+{$IFDEF FPC}
+  Count := FEnemyGroups.Count shr 2;
+  if Count > 0 then
+  begin
+    List := FEnemyGroups.List;
+    Base := 0;
+    for I := 0 to Count - 1 do
+    begin
+      Group := TXGroup(List^[Base]);
+      Group.GetGroupQuadrangle(C1, C2, C3, C4);
+      if LineIntersection(A[0], A[2], B[0], B[2], C1[0], C1[2], C2[0], C2[2], X, Y) or
+         LineIntersection(A[0], A[2], B[0], B[2], C2[0], C2[2], C3[0], C3[2], X, Y) or
+         LineIntersection(A[0], A[2], B[0], B[2], C3[0], C3[2], C4[0], C4[2], X, Y) or
+         LineIntersection(A[0], A[2], B[0], B[2], C4[0], C4[2], C1[0], C1[2], X, Y) then
+      begin
+        Result := Group;
+        Break;
+      end;
+      Inc(Base, 4);
+    end;
+  end;
+{$ELSE}
   for I := 0 to CountOfEnemyGroup - 1 do
   begin
     Group := GetEnemyGroupHandle(I);
@@ -1965,6 +2803,7 @@ begin
       Break;
     end;
   end;
+{$ENDIF}
 end;
 { @end $7B3334 }
 
@@ -1975,6 +2814,13 @@ var
   I: Integer;
   Point, Axis, Side, Forward: TAffineVector;
   Group: TXGroup;
+{$IFDEF FPC}
+  Count, Base: Integer;
+  List: PPointerObjectList;
+  LimitSq: Double;
+  DistSq, CosAngle: Single;
+  FwdHeight, SideWidth: TAffineVector;
+{$ENDIF}
 begin
   Result := nil;
   Limit := GetFastDistance(Other);
@@ -1983,6 +2829,66 @@ begin
     NormalizeVector(Axis)
   else
     Axis := XVector;
+{$IFDEF FPC}
+  Count := FEnemyGroups.Count shr 2;
+  if Count > 0 then
+  begin
+    LimitSq := (1.0 * Limit) * Limit;
+    CosAngle := Cos(OSWGeometry.DegToRad(Angle));
+    List := FEnemyGroups.List;
+    Base := 0;
+    for I := 0 to Count - 1 do
+    begin
+      Group := TXGroup(List^[Base]);
+      Group.FastCalcCentralPosition;
+      DistSq := VectorDistance2XZ(FPosition, Group.FPosition);
+      if (1.0 * DistSq) <= LimitSq then
+      begin
+        Distance := Sqrt(DistSq);
+        if Distance < Limit then
+        begin
+          Forward := Group.FDirection;
+          Side := VectorRotateAroundY(Forward, Pi / 2);
+          Width := (Group.FGameObjectsGrid.MaxX - Group.FGameObjectsGrid.MinX) * Group.FMinX;
+          Height := (Group.FGameObjectsGrid.MinY - Group.FGameObjectsGrid.MaxY) * Group.FMinY;
+          Point := Group.FPosition;
+          if VectorAngleCosine(Axis, VectorSubtract(Point, FPosition)) >= CosAngle then
+          begin
+            Result := Group;
+            Exit;
+          end;
+          FwdHeight := VectorScale(Forward, Height);
+          SideWidth := VectorScale(Side, Width);
+          Point := VectorAdd(VectorAdd(Point, VectorScale(Side, Width / 2)), VectorScale(Forward, Height / 2));
+          if VectorAngleCosine(Axis, VectorSubtract(Point, FPosition)) >= CosAngle then
+          begin
+            Result := Group;
+            Exit;
+          end;
+          Point := VectorSubtract(Point, FwdHeight);
+          if VectorAngleCosine(Axis, VectorSubtract(Point, FPosition)) >= CosAngle then
+          begin
+            Result := Group;
+            Exit;
+          end;
+          Point := VectorSubtract(Point, SideWidth);
+          if VectorAngleCosine(Axis, VectorSubtract(Point, FPosition)) >= CosAngle then
+          begin
+            Result := Group;
+            Exit;
+          end;
+          Point := VectorAdd(Point, FwdHeight);
+          if VectorAngleCosine(Axis, VectorSubtract(Point, FPosition)) >= CosAngle then
+          begin
+            Result := Group;
+            Exit;
+          end;
+        end;
+      end;
+      Inc(Base, 4);
+    end;
+  end;
+{$ELSE}
   for I := 0 to CountOfEnemyGroup - 1 do
   begin
     Group := GetEnemyGroupHandle(I);
@@ -2025,6 +2931,7 @@ begin
       end;
     end;
   end;
+{$ENDIF}
 end;
 { @end $7B3490 }
 
@@ -2035,8 +2942,54 @@ var
   C1, C2, C3, C4: TAffineVector;
   X, Y: Single;
   Group: TXGroup;
+{$IFDEF FPC}
+  Count, Base: Integer;
+  List: PPointerObjectList;
+{$ENDIF}
 begin
   Result := nil;
+{$IFDEF FPC}
+  Count := FEnemyGroups.Count shr 2;
+  if Count > 0 then
+  begin
+    List := FEnemyGroups.List;
+    Base := 0;
+    for I := 0 to Count - 1 do
+    begin
+      Group := TXGroup(List^[Base]);
+      Group.GetGroupQuadrangle(C1, C2, C3, C4);
+      if LineIntersection(A[0], A[2], B[0], B[2], C1[0], C1[2], C2[0], C2[2], X, Y) or
+         LineIntersection(A[0], A[2], B[0], B[2], C2[0], C2[2], C3[0], C3[2], X, Y) or
+         LineIntersection(A[0], A[2], B[0], B[2], C3[0], C3[2], C4[0], C4[2], X, Y) or
+         LineIntersection(A[0], A[2], B[0], B[2], C4[0], C4[2], C1[0], C1[2], X, Y) then
+      begin
+        Result := Group;
+        Exit;
+      end;
+      Inc(Base, 4);
+    end;
+  end;
+  Count := FFriendGroups.Count shr 2;
+  if Count > 0 then
+  begin
+    List := FFriendGroups.List;
+    Base := 0;
+    for I := 0 to Count - 1 do
+    begin
+      Group := TXGroup(List^[Base]);
+      Group.GetGroupQuadrangle(C1, C2, C3, C4);
+      if LineIntersection(A[0], A[2], B[0], B[2], C1[0], C1[2], C2[0], C2[2], X, Y) or
+         LineIntersection(A[0], A[2], B[0], B[2], C2[0], C2[2], C3[0], C3[2], X, Y) or
+         LineIntersection(A[0], A[2], B[0], B[2], C3[0], C3[2], C4[0], C4[2], X, Y) or
+         LineIntersection(A[0], A[2], B[0], B[2], C4[0], C4[2], C1[0], C1[2], X, Y) then
+      begin
+        Result := Group;
+        Exit;
+      end;
+      Inc(Base, 4);
+    end;
+  end;
+{$ELSE}
   for I := 0 to CountOfEnemyGroup - 1 do
   begin
     Group := GetEnemyGroupHandle(I);
@@ -2063,6 +3016,7 @@ begin
       Exit;
     end;
   end;
+{$ENDIF}
 end;
 { @end $7B372C }
 
@@ -2071,7 +3025,34 @@ procedure TXGroup.CalcCentralDirection;
 var
   I: Integer;
   Direction: TAffineVector;
+{$IFDEF FPC}
+  Count: Integer;
+  ObjList: PPointerObjectList;
+  DirX, DirZ: Single;
+{$ENDIF}
 begin
+{$IFDEF FPC}
+  Count := FGameObjects.Count;
+  if Count > 0 then
+  begin
+    ObjList := FGameObjects.List;
+    DirX := 0;
+    DirZ := 0;
+    for I := 0 to Count - 1 do
+    begin
+      Direction := TXGameObject(ObjList^[I]).GetVirtualDirectionFromTrackPoint;
+      DirX := DirX + Direction[0];
+      DirZ := DirZ + Direction[2];
+    end;
+    FDirection[0] := DirX;
+    FDirection[1] := 0;
+    FDirection[2] := DirZ;
+    if VectorEqualsEpsilon(FDirection, NullVector) then
+      FDirection := FTargetDirection
+    else
+      NormalizeVector(FDirection);
+  end;
+{$ELSE}
   if GetCountGameObjects > 0 then
   begin
     FDirection := NullVector;
@@ -2086,6 +3067,7 @@ begin
     else
       NormalizeVector(FDirection);
   end;
+{$ENDIF}
 end;
 { @end $7B3958 }
 
@@ -2093,7 +3075,32 @@ end;
 procedure TXGroup.CalcCentralPosition;
 var
   I: Integer;
+{$IFDEF FPC}
+  Count: Integer;
+  ObjList: PPointerObjectList;
+  Obj: TXGameObject;
+  PosX, PosZ, InvCount: Single;
+{$ENDIF}
 begin
+{$IFDEF FPC}
+  Count := FGameObjects.Count;
+  if Count > 0 then
+  begin
+    ObjList := FGameObjects.List;
+    PosX := 0;
+    PosZ := 0;
+    for I := 0 to Count - 1 do
+    begin
+      Obj := TXGameObject(ObjList^[I]);
+      PosX := PosX + Obj.FPosition.FCoords[0];
+      PosZ := PosZ + Obj.FPosition.FCoords[2];
+    end;
+    InvCount := 1 / Count;
+    FPosition[0] := PosX * InvCount;
+    FPosition[1] := 0;
+    FPosition[2] := PosZ * InvCount;
+  end;
+{$ELSE}
   if GetCountGameObjects > 0 then
   begin
     FPosition := NullVector;
@@ -2104,6 +3111,7 @@ begin
     end;
     ScaleVector(FPosition, 1 / GetCountGameObjects);
   end;
+{$ENDIF}
 end;
 { @end $7B39F0 }
 
@@ -2112,7 +3120,45 @@ procedure TXGroup.CalcCentralPositionAndDirection;
 var
   I: Integer;
   Direction: TAffineVector;
+{$IFDEF FPC}
+  Count: Integer;
+  ObjList: PPointerObjectList;
+  Obj: TXGameObject;
+  PosX, PosZ, DirX, DirZ, InvCount: Single;
+{$ENDIF}
 begin
+{$IFDEF FPC}
+  Count := FGameObjects.Count;
+  if Count > 0 then
+  begin
+    ObjList := FGameObjects.List;
+    PosX := 0;
+    PosZ := 0;
+    DirX := 0;
+    DirZ := 0;
+    for I := 0 to Count - 1 do
+    begin
+      Obj := TXGameObject(ObjList^[I]);
+      PosX := PosX + Obj.FPosition.FCoords[0];
+      PosZ := PosZ + Obj.FPosition.FCoords[2];
+      Direction := Obj.GetVirtualDirectionFromTrackPoint;
+      DirX := DirX + Direction[0];
+      DirZ := DirZ + Direction[2];
+    end;
+    InvCount := 1 / Count;
+    FPosition[0] := PosX * InvCount;
+    FPosition[1] := 0;
+    FPosition[2] := PosZ * InvCount;
+    FDirection[0] := DirX;
+    FDirection[1] := 0;
+    FDirection[2] := DirZ;
+    if VectorEqualsEpsilon(FDirection, NullVector) then
+      FDirection := FTargetDirection
+    else
+      NormalizeVector(FDirection);
+    FPositionUpdateTime := gProject.Time;
+  end;
+{$ELSE}
   if GetCountGameObjects > 0 then
   begin
     FPosition := NullVector;
@@ -2132,6 +3178,7 @@ begin
       NormalizeVector(FDirection);
     FPositionUpdateTime := gProject.Time;
   end;
+{$ENDIF}
 end;
 { @end $7B3A80 }
 
@@ -2144,14 +3191,51 @@ var
   Points: array[1..3] of TAffineVector;
   Rows, Cols: array[1..4] of Integer;
   Width, Height: Integer;
+{$IFDEF FPC}
+  CurTime: Double;
+  Objs: array[1..4] of TXGameObject;
+  Obj: TXGameObject;
+  NextI: Integer;
+  Dist: Single;
+{$ENDIF}
 
   // @nested $7B3BA8 GetXY
   procedure GetXY(StartRow, StartCol, RowStep, ColStep: Integer; var OutRow, OutCol: Integer); // @addr $7B3BA8
   var
     Row, Col: Integer;
+  {$IFDEF FPC}
+    GridH, GridW, GridCols: Integer;
+    GridCells: TXGridGameObjectMap;
+  {$ENDIF}
   begin
     Row := StartRow;
     Col := StartCol;
+  {$IFDEF FPC}
+    GridH := FGameObjectsGrid.Height;
+    GridW := FGameObjectsGrid.Width;
+    GridCols := FGameObjectsGrid.Columns;
+    GridCells := FGameObjectsGrid.Cells;
+    while (Row < GridH) and (Col < GridW) and (Row >= 0) and (Col >= 0) do
+    begin
+      if (Col < GridCols) and (GridCells[Row, Col] <> nil) then
+      begin
+        OutRow := Row;
+        OutCol := Col;
+        Break;
+      end;
+      Inc(Col, ColStep);
+      if Col = -1 then
+      begin
+        Col := GridW - 1;
+        Inc(Row, RowStep);
+      end;
+      if Col = GridW then
+      begin
+        Col := 0;
+        Inc(Row, RowStep);
+      end;
+    end;
+  {$ELSE}
     while (Row < FGameObjectsGrid.Height) and (Col < FGameObjectsGrid.Width) and
       (Row >= 0) and (Col >= 0) do
     begin
@@ -2173,9 +3257,116 @@ var
         Inc(Row, RowStep);
       end;
     end;
+  {$ENDIF}
   end;
 
 begin
+{$IFDEF FPC}
+  CurTime := gProject.Time;
+  if (FGameObjectsGrid.Count > 0) and (FPositionUpdateTime <> CurTime) then
+  begin
+    Width := FGameObjectsGrid.Width;
+    Height := FGameObjectsGrid.Height;
+    SetVector(FPosition, 0, 0, 0);
+    if Height > 2 then
+    begin
+      GetXY(1, 0, 1, 1, Rows[1], Cols[1]);
+      GetXY(Height - 2, 0, -1, 1, Rows[2], Cols[2]);
+      GetXY(1, Width - 1, 1, -1, Rows[3], Cols[3]);
+      GetXY(Height - 2, Width - 1, -1, -1, Rows[4], Cols[4]);
+    end
+    else
+    begin
+      GetXY(0, 0, 1, 1, Rows[1], Cols[1]);
+      GetXY(Height - 1, 0, -1, 1, Rows[2], Cols[2]);
+      GetXY(0, Width - 1, 1, -1, Rows[3], Cols[3]);
+      GetXY(Height - 1, Width - 1, -1, -1, Rows[4], Cols[4]);
+    end;
+    Count := 4;
+    I := 1;
+    while I <= Count do
+    begin
+      Unique := True;
+      for J := 1 to I - 1 do
+        if (Rows[I] = Rows[J]) and (Cols[I] = Cols[J]) then
+        begin
+          Unique := False;
+          Break;
+        end;
+      if not Unique then
+      begin
+        for J := I to 3 do
+        begin
+          Rows[J] := Rows[J + 1];
+          Cols[J] := Cols[J + 1];
+        end;
+        Dec(Count);
+        Dec(I);
+      end;
+      Inc(I);
+      if I > Count then
+        Break;
+    end;
+    FPosition := NullVector;
+    for I := Count downto 1 do
+    begin
+      Obj := FGameObjectsGrid.GetGameObject(Rows[I], Cols[I]);
+      if Obj = nil then
+      begin
+        for J := I to Count - 1 do
+        begin
+          Rows[J] := Rows[J + 1];
+          Cols[J] := Cols[J + 1];
+          Objs[J] := Objs[J + 1];
+        end;
+        Dec(Count);
+      end
+      else
+        Objs[I] := Obj;
+    end;
+    if Count = 3 then
+    begin
+      for I := 1 to 3 do
+        SetVector(Points[I], Objs[I].FPosition.FCoords[0], 0, Objs[I].FPosition.FCoords[2]);
+      MaxDistance := 0;
+      for I := 1 to 3 do
+      begin
+        NextI := I + 1;
+        if NextI > 3 then NextI := 1;
+        Dist := VectorDistance(Points[I], Points[NextI]);
+        if Dist > MaxDistance then
+        begin
+          MaxDistance := Dist;
+          FPosition := VectorCombine(Points[I], Points[NextI], 0.5, 0.5);
+        end;
+      end;
+    end
+    else if Count > 0 then
+    begin
+      for I := 1 to Count do
+      begin
+        FPosition[0] := FPosition[0] + Objs[I].FPosition.FCoords[0];
+        FPosition[2] := FPosition[2] + Objs[I].FPosition.FCoords[2];
+      end;
+      ScaleVector(FPosition, 1 / Count);
+    end
+    else
+    begin
+      CalcCentralPositionAndDirection;
+      FPositionUpdateTime := CurTime;
+      Exit;
+    end;
+    FDirection := NullVector;
+    for I := 1 to Count do
+      AddVector(FDirection, Objs[I].GetVirtualDirectionFromTrackPoint);
+    FDirection[1] := 0;
+    if VectorEqualsEpsilon(FDirection, NullVector) then
+      FDirection := FTargetDirection
+    else
+      NormalizeVector(FDirection);
+    FPositionUpdateTime := CurTime;
+  end;
+{$ELSE}
   if (FGameObjectsGrid.Count > 0) and (FPositionUpdateTime <> gProject.Time) then
   begin
     Width := FGameObjectsGrid.Width;
@@ -2266,6 +3457,7 @@ begin
       NormalizeVector(FDirection);
     FPositionUpdateTime := gProject.Time;
   end;
+{$ENDIF}
 end;
 { @end $7B3C28 }
 
@@ -2277,6 +3469,13 @@ var
   HalfX, HalfY: Single;
   MinX, MaxX, MinY, MaxY: Integer;
 begin
+{$IFDEF FPC}
+  MinY := FGameObjectsGrid.MinY;
+  MaxY := FGameObjectsGrid.MaxY;
+  HalfY := (MinY + MaxY) / 2;
+  Forward := VectorNormalize(FDirection);
+  Result := VectorAdd(FPosition, VectorScale(Forward, HalfY * FMinY));
+{$ELSE}
   MinX := FGameObjectsGrid.MinX;
   MaxX := FGameObjectsGrid.MaxX;
   MinY := FGameObjectsGrid.MinY;
@@ -2291,6 +3490,7 @@ begin
   B := VectorAdd(VectorAdd(FPosition,
     VectorScale(Forward, HalfY * FMinY)), VectorScale(Right, HalfX * FMinX));
   Result := VectorLerp(A, B, 0.5);
+{$ENDIF}
 end;
 { @end $7B40C4 }
 
@@ -2302,6 +3502,13 @@ var
   HalfX, HalfY: Single;
   MinX, MaxX, MinY, MaxY: Integer;
 begin
+{$IFDEF FPC}
+  MinY := FGameObjectsGrid.MinY;
+  MaxY := FGameObjectsGrid.MaxY;
+  HalfY := (MinY + MaxY) / 2;
+  Forward := VectorNormalize(FDirection);
+  Result := VectorSubtract(FPosition, VectorScale(Forward, HalfY * FMinY));
+{$ELSE}
   MinX := FGameObjectsGrid.MinX;
   MaxX := FGameObjectsGrid.MaxX;
   MinY := FGameObjectsGrid.MinY;
@@ -2316,6 +3523,7 @@ begin
   B := VectorAdd(VectorSubtract(FPosition,
     VectorScale(Forward, HalfY * FMinY)), VectorScale(Left, HalfX * FMinX));
   Result := VectorLerp(A, B, 0.5);
+{$ENDIF}
 end;
 { @end $7B4218 }
 
@@ -2326,6 +3534,14 @@ var
   HalfX, HalfY: Single;
   MinX, MaxX, MinY, MaxY: Integer;
 begin
+{$IFDEF FPC}
+  MinX := FGameObjectsGrid.MinX;
+  MaxX := FGameObjectsGrid.MaxX;
+  HalfX := (MinX + MaxX) / 2;
+  Forward := VectorNormalize(FDirection);
+  Right := VectorNormalize(VectorRotateAroundY(Forward, -Pi / 2));
+  Result := VectorAdd(FPosition, VectorScale(Right, HalfX * FMinX));
+{$ELSE}
   MinX := FGameObjectsGrid.MinX;
   MaxX := FGameObjectsGrid.MaxX;
   MinY := FGameObjectsGrid.MinY;
@@ -2336,6 +3552,7 @@ begin
   Left := VectorNormalize(VectorRotateAroundY(Forward, Pi / 2));
   Right := VectorNormalize(VectorRotateAroundY(Forward, -Pi / 2));
   Result := VectorAdd(FPosition, VectorScale(Right, HalfX * FMinX));
+{$ENDIF}
 end;
 { @end $7B436C }
 
@@ -2346,6 +3563,14 @@ var
   HalfX, HalfY: Single;
   MinX, MaxX, MinY, MaxY: Integer;
 begin
+{$IFDEF FPC}
+  MinX := FGameObjectsGrid.MinX;
+  MaxX := FGameObjectsGrid.MaxX;
+  HalfX := (MinX + MaxX) / 2;
+  Forward := VectorNormalize(FDirection);
+  Left := VectorNormalize(VectorRotateAroundY(Forward, Pi / 2));
+  Result := VectorAdd(FPosition, VectorScale(Left, HalfX * FMinX));
+{$ELSE}
   MinX := FGameObjectsGrid.MinX;
   MaxX := FGameObjectsGrid.MaxX;
   MinY := FGameObjectsGrid.MinY;
@@ -2356,6 +3581,7 @@ begin
   Left := VectorNormalize(VectorRotateAroundY(Forward, Pi / 2));
   Right := VectorNormalize(VectorRotateAroundY(Forward, -Pi / 2));
   Result := VectorAdd(FPosition, VectorScale(Left, HalfX * FMinX));
+{$ENDIF}
 end;
 { @end $7B4414 }
 
@@ -2503,6 +3729,9 @@ var
   HalfX, HalfY, CrossSign: Single;
   MinX, MaxX, MinY, MaxY, I: Integer;
   Crossed: Boolean;
+{$IFDEF FPC}
+  FwdVec, LeftVec, RightVec, FrontPos, BackPos: TAffineVector;
+{$ENDIF}
 begin
   Result := False;
   MinX := FGameObjectsGrid.MinX;
@@ -2514,6 +3743,17 @@ begin
   Forward := VectorNormalize(FDirection);
   Left := VectorNormalize(VectorRotateAroundY(Forward, Pi / 2));
   Right := VectorNormalize(VectorRotateAroundY(Forward, -Pi / 2));
+{$IFDEF FPC}
+  FwdVec := VectorScale(Forward, (HalfY + 1) * FMinY);
+  LeftVec := VectorScale(Left, (HalfX + 1) * FMinX);
+  RightVec := VectorScale(Right, (HalfX + 1) * FMinX);
+  FrontPos := VectorAdd(FPosition, FwdVec);
+  BackPos := VectorSubtract(FPosition, FwdVec);
+  Corners[0] := VectorAdd(FrontPos, LeftVec);
+  Corners[1] := VectorAdd(FrontPos, RightVec);
+  Corners[2] := VectorAdd(BackPos, LeftVec);
+  Corners[3] := VectorAdd(BackPos, RightVec);
+{$ELSE}
   Corners[0] := VectorAdd(VectorAdd(FPosition,
     VectorScale(Forward, (HalfY + 1) * FMinY)), VectorScale(Left, (HalfX + 1) * FMinX));
   Corners[1] := VectorAdd(VectorAdd(FPosition,
@@ -2522,6 +3762,7 @@ begin
     VectorScale(Forward, (HalfY + 1) * FMinY)), VectorScale(Left, (HalfX + 1) * FMinX));
   Corners[3] := VectorAdd(VectorSubtract(FPosition,
     VectorScale(Forward, (HalfY + 1) * FMinY)), VectorScale(Right, (HalfX + 1) * FMinX));
+{$ENDIF}
   MinX := Other.FGameObjectsGrid.MinX;
   MaxX := Other.FGameObjectsGrid.MaxX;
   MinY := Other.FGameObjectsGrid.MinY;
@@ -2531,10 +3772,16 @@ begin
   Forward := VectorNormalize(Other.FDirection);
   Left := VectorNormalize(VectorRotateAroundY(Forward, Pi / 2));
   Right := VectorNormalize(VectorRotateAroundY(Forward, -Pi / 2));
+{$IFDEF FPC}
+  FrontPos := VectorAdd(Other.FPosition, VectorScale(Forward, (HalfY + 1) * Other.FMinY));
+  FrontLeft := VectorAdd(FrontPos, VectorScale(Left, (HalfX + 1) * Other.FMinX));
+  FrontRight := VectorAdd(FrontPos, VectorScale(Right, (HalfX + 1) * Other.FMinX));
+{$ELSE}
   FrontLeft := VectorAdd(VectorAdd(Other.FPosition,
     VectorScale(Forward, (HalfY + 1) * Other.FMinY)), VectorScale(Left, (HalfX + 1) * Other.FMinX));
   FrontRight := VectorAdd(VectorAdd(Other.FPosition,
     VectorScale(Forward, (HalfY + 1) * Other.FMinY)), VectorScale(Right, (HalfX + 1) * Other.FMinX));
+{$ENDIF}
   Cross := VectorCrossProduct(VectorSubtract(FrontLeft, Corners[0]), Forward);
   CrossSign := Cross[1];
   Crossed := False;
@@ -2652,11 +3899,27 @@ procedure TXGroup.ApplyStretchBrush;
 var
   CurrentProject: TXProject;
   I: Integer;
+{$IFDEF FPC}
+  ObjList: PPointerObjectList;
+  MoveData: TXTrackPoint;
+{$ENDIF}
 begin
   FStateTargetPosition.AsAffineVector := FStretchBrushGroupTargetPosition;
   FSTArrowAngle := FStretchBrushGroupTargetAngle;
   CurrentProject := gProject;
   if not CurrentProject.FRecordManager.ActionRecordGroupStretchBrush(Self) then Exit;
+{$IFDEF FPC}
+  ObjList := FGameObjects.List;
+  if FStretchBrushGroupWallMode then
+    for I := 0 to FGameObjects.Count - 1 do
+    begin
+      MoveData := TXGameObject(ObjList^[I]).FMoveData;
+      MoveData.SetWantWallCell(MoveData.FTargetWallCell);
+    end
+  else
+    for I := 0 to FGameObjects.Count - 1 do
+      TXGameObject(ObjList^[I]).FMoveData.SetWantWallCell(nil);
+{$ELSE}
   if FStretchBrushGroupWallMode then
     for I := 0 to GetCountGameObjects - 1 do
       TXGameObject(FGameObjects.List^[I]).FMoveData.SetWantWallCell(
@@ -2664,6 +3927,7 @@ begin
   else
     for I := 0 to GetCountGameObjects - 1 do
       TXGameObject(FGameObjects.List^[I]).FMoveData.SetWantWallCell(nil);
+{$ENDIF}
   FGameObjectsGrid.SetGridColsChanged(FStretchBrushGroupCols);
   FGameObjectsGrid.Rebuild;
 end;
@@ -2687,10 +3951,17 @@ end;
 { @routine $7B519C TXGroup_ActionByIndex }
 function TXGroup.ActionByIndex(Index: Integer): TXStateMachineStack;
 begin
+{$IFDEF FPC}
+  if Cardinal(Index) < Cardinal(FActions.Count) then
+    Result := TXStateMachineStack(FActions.List^[Index])
+  else
+    Result := nil;
+{$ELSE}
   if Cardinal(Index) < FActions.Count then
     Result := TXStateMachineStack(FActions.Get(Index))
   else
     Result := nil;
+{$ENDIF}
 end;
 { @end $7B519C }
 
@@ -2817,7 +4088,43 @@ var
   A, B, Point: TAffineVector;
   Cell, Previous: TCellPoint;
   Count: Integer;
+{$IFDEF FPC}
+  NormDir: TAffineVector;
+  World: TXWorld;
+{$ENDIF}
 begin
+{$IFDEF FPC}
+  NormDir := VectorNormalize(Direction);
+  A := VectorAdd(Start, VectorScale(NormDir, Step / 10));
+  B := VectorAdd(A, VectorScale(NormDir, Distance));
+  Count := OSWGeometry.Round(VectorDistance2D(A, B) / Step);
+  Result := Start;
+  World := TXWorld(FCollisionInterface.World);
+  if Count <> 0 then
+  begin
+    Previous.X := -1;
+    Previous.Y := -1;
+    for I := 0 to Count do
+    begin
+      Point := VectorLerp(A, B, I / Count);
+      Cell := World.PositionToWorld(Point);
+      if (Previous.X <> Cell.X) or (Previous.Y <> Cell.Y) then
+      begin
+        if not FCollisionInterface.TestPriorityWithWorld(Cell.X, Cell.Y) then
+          Break;
+        Previous := Cell;
+      end;
+      Result := Point;
+    end;
+  end
+  else
+  begin
+    Point := VectorLerp(A, B, 0.5);
+    Cell := World.PositionToWorld(Point);
+    if FCollisionInterface.TestPriorityWithWorld(Cell.X, Cell.Y) then
+      Result := Point;
+  end;
+{$ELSE}
   A := VectorAdd(Start, VectorScale(VectorNormalize(Direction), Step / 10));
   B := VectorAdd(A, VectorScale(VectorNormalize(Direction), Distance));
   Count := OSWGeometry.Round(VectorDistance2D(A, B) / Step);
@@ -2846,6 +4153,7 @@ begin
     if FCollisionInterface.TestPriorityWithWorld(Cell.X, Cell.Y) then
       Result := Point;
   end;
+{$ENDIF}
 end;
 { @end $7B5434 }
 
@@ -2862,6 +4170,11 @@ var
   Cell: TXCell;
   Items: PPointerObjectList;
   X, Y, ItemIndex: Integer;
+{$IFDEF FPC}
+  NormDir: TAffineVector;
+  WorldWidth, WorldHeight: Integer;
+  ItemPtr: TObject;
+{$ENDIF}
 begin
   Result := False;
   if VectorEqualsEpsilon(Finish, Start) then
@@ -2872,12 +4185,25 @@ begin
     Result := FCollisionInterface.TestPriorityWithWorld(X, Y);
     Exit;
   end;
+{$IFDEF FPC}
+  NormDir := VectorInvDirection(Finish, Start);
+  A := VectorAdd(Start, VectorScale(NormDir, Step / 10));
+  B := VectorAdd(Finish, VectorScale(VectorNegate(NormDir), Step / 10));
+{$ELSE}
   A := VectorAdd(Start, VectorScale(VectorInvDirection(Finish, Start), Step / 10));
   B := VectorAdd(Finish, VectorScale(VectorInvDirection(Start, Finish), Step / 10));
+{$ENDIF}
   Count := OSWGeometry.Round(VectorDistance2D(A, B) / Step);
   World := TXWorld(FCollisionInterface.World);
+{$IFDEF FPC}
+  WorldWidth := World.Width;
+  WorldHeight := World.Height;
+  OffsetX := WorldWidth div 2;
+  OffsetY := WorldHeight div 2;
+{$ELSE}
   OffsetX := World.Width div 2;
   OffsetY := World.Height div 2;
+{$ENDIF}
   Comparison := FCollisionInterface.PriorityComparison;
   PriorityLimit := FCollisionInterface.Priority;
   Cells := World.Cells;
@@ -2889,13 +4215,13 @@ begin
     begin
       Point := VectorLerp(A, B, I / Count);
       X := OSWGeometry.Floor(2 * Point[0]) + OffsetX;
-      if (X < 0) or (X >= World.Width) then
+      if (X < 0) or (X >= {$IFDEF FPC}WorldWidth{$ELSE}World.Width{$ENDIF}) then
       begin
         Result := False;
         Break;
       end;
       Y := OSWGeometry.Floor(2 * Point[2]) + OffsetY;
-      if (Y < 0) or (Y >= World.Height) then
+      if (Y < 0) or (Y >= {$IFDEF FPC}WorldHeight{$ELSE}World.Height{$ENDIF}) then
       begin
         Result := False;
         Break;
@@ -2913,6 +4239,21 @@ begin
           ctpoNotEqual: if Cell.Priority = PriorityLimit then Exit;
         end;
         Items := Cell.List;
+      {$IFDEF FPC}
+        for ItemIndex := Cell.Count - 1 downto 0 do
+        begin
+          ItemPtr := TObject(Items^[ItemIndex]);
+          if ItemPtr <> Self then
+            case Comparison of
+              ctpoLess: if TXCollisionInterface(ItemPtr).Priority <= PriorityLimit then Exit;
+              ctpoLequal: if TXCollisionInterface(ItemPtr).Priority < PriorityLimit then Exit;
+              ctpoEqual: if TXCollisionInterface(ItemPtr).Priority <> PriorityLimit then Exit;
+              ctpoGequal: if TXCollisionInterface(ItemPtr).Priority > PriorityLimit then Exit;
+              ctpoGreater: if TXCollisionInterface(ItemPtr).Priority >= PriorityLimit then Exit;
+              ctpoNotEqual: if TXCollisionInterface(ItemPtr).Priority = PriorityLimit then Exit;
+            end;
+        end;
+      {$ELSE}
         for ItemIndex := Cell.Count - 1 downto 0 do
           if TObject(Items^[ItemIndex]) <> Self then
             case Comparison of
@@ -2923,6 +4264,7 @@ begin
               ctpoGreater: if TXCollisionInterface(Items^[ItemIndex]).Priority >= PriorityLimit then Exit;
               ctpoNotEqual: if TXCollisionInterface(Items^[ItemIndex]).Priority = PriorityLimit then Exit;
             end;
+      {$ENDIF}
       end;
       LastX := X;
       LastY := Y;
@@ -2957,8 +4299,73 @@ var
   I, FirstBlocked, Count: Integer;
   Cell, Previous: TCellPoint;
   A, B: TAffineVector;
+{$IFDEF FPC}
+  NormDir: TAffineVector;
+  World: TXWorld;
+{$ENDIF}
 begin
   Result := True;
+{$IFDEF FPC}
+  World := TXWorld(FCollisionInterface.World);
+  if VectorEqualsEpsilon(Finish, Start) then
+  begin
+    Cell := World.PositionToWorld(Start);
+    Result := FCollisionInterface.TestPriorityWithWorld(Cell.X, Cell.Y);
+    Point := Finish;
+    Exit;
+  end;
+  NormDir := VectorInvDirection(Finish, Start);
+  A := VectorAdd(Start, VectorScale(NormDir, Step / 10));
+  B := VectorAdd(Finish, VectorScale(VectorNegate(NormDir), Step / 10));
+  Count := OSWGeometry.Round(VectorDistance2D(A, B) / Step);
+  if Count <> 0 then
+  begin
+    Previous.X := -1;
+    Previous.Y := -1;
+    FirstBlocked := 0;
+    for I := 0 to Count do
+    begin
+      Point := VectorLerp(A, B, I / Count);
+      Cell := World.PositionToWorld(Point);
+      if (Previous.X <> Cell.X) or (Previous.Y <> Cell.Y) then
+      begin
+        if not FCollisionInterface.TestPriorityWithWorld(Cell.X, Cell.Y) then
+        begin
+          Result := False;
+          Break;
+        end;
+        Previous := Cell;
+      end;
+      FirstBlocked := FirstBlocked + 1;
+    end;
+    Previous.X := -1;
+    Previous.Y := -1;
+    for I := FirstBlocked to Count do
+    begin
+      Point := VectorLerp(A, B, I / Count);
+      Cell := World.PositionToWorld(Point);
+      if (Previous.X <> Cell.X) or (Previous.Y <> Cell.Y) then
+      begin
+        if FCollisionInterface.TestPriorityWithWorld(Cell.X, Cell.Y) then
+        begin
+          Result := True;
+          Break;
+        end;
+        Previous := Cell;
+      end;
+      FirstBlocked := FirstBlocked + 1;
+    end;
+  end
+  else
+  begin
+    Cell := World.PositionToWorld(VectorLerp(A, B, 0.5));
+    if not FCollisionInterface.TestPriorityWithWorld(Cell.X, Cell.Y) then
+    begin
+      Result := False;
+      Point := VectorLerp(A, B, 0.5);
+    end;
+  end;
+{$ELSE}
   if VectorEqualsEpsilon(Finish, Start) then
   begin
     Cell := TXWorld(FCollisionInterface.World).PositionToWorld(Start);
@@ -3016,6 +4423,7 @@ begin
       Point := VectorLerp(A, B, 0.5);
     end;
   end;
+{$ENDIF}
 end;
 { @end $7B59F8 }
 
@@ -3091,6 +4499,7 @@ begin
   ScaleVector2f(BlockCorner2, BlockSize);
   ScaleVector2f(BlockCorner3, BlockSize);
   DistanceSquared := Distance * Distance;
+{$IFNDEF FPC}
   if VectorDistance2D(Start, Finish) < XMath.Epsilon then
   begin
     Point := Start;
@@ -3103,6 +4512,7 @@ begin
       Result := ctsNone;
     Exit;
   end;
+{$ENDIF}
   while True do
   begin
     if VectorDistance2XZ(Last, Start) >= DistanceSquared then
@@ -3186,6 +4596,10 @@ var
   StartHeight, FinishHeight, Height: Single;
   I, Steps: Integer;
   Start, Finish, Sample: TAffineVector;
+{$IFDEF FPC}
+  Terrain: TXTerrain;
+  T: Single;
+{$ENDIF}
 begin
   if Other <> nil then
   begin
@@ -3199,6 +4613,31 @@ begin
       Result := False;
       Exit;
     end;
+  {$IFDEF FPC}
+    Terrain := gProject.FMap.GetTerrain;
+    StartHeight := Terrain.RayCastIntersect(Start[0], -Start[2]);
+    FinishHeight := Terrain.RayCastIntersect(Finish[0], -Finish[2]);
+    StartHeight := StartHeight + Distance;
+    FinishHeight := FinishHeight + Distance;
+    Steps := OSWGeometry.Round(VectorDistance2D(FPosition, Other.FPosition) / VisibilitySampleSpacing);
+    if Steps = 0 then
+    begin
+      Result := True;
+      Exit;
+    end;
+    for I := 0 to Steps do
+    begin
+      T := I / Steps;
+      Sample := VectorLerp(Start, Finish, T);
+      Height := OSWGeometry.Lerp(StartHeight, FinishHeight, T);
+      Sample[1] := Terrain.RayCastIntersectFast(Sample[0], -Sample[2]);
+      if Sample[1] > Height then
+      begin
+        Result := False;
+        Exit;
+      end;
+    end;
+  {$ELSE}
     StartHeight := gProject.FMap.GetTerrain.RayCastIntersect(Start[0], -Start[2]);
     FinishHeight := gProject.FMap.GetTerrain.RayCastIntersect(Finish[0], -Finish[2]);
     StartHeight := StartHeight + Distance;
@@ -3220,6 +4659,7 @@ begin
         Exit;
       end;
     end;
+  {$ENDIF}
   end
   else
     Result := False;
@@ -3258,14 +4698,27 @@ var
   I, J, RingCount, LastCandidateIndex: Integer;
   Point: TAffineVector;
   WallObject: TXGameObject;
+{$IFDEF FPC}
+  ObjList, CandList: PPointerObjectList;
+  Player: TXPlayer;
+  CandCount, PrioI, PrioJ: Integer;
+  SwapObj: TObject;
+{$ENDIF}
 begin
   if not gProject.FRecordManager.ActionRecordGroupApply(Self) then Exit;
   FStateCollectingCounter := 0;
   if FStretchBrushGroupWallMode then
   begin
+  {$IFDEF FPC}
+    ObjList := FGameObjects.List;
+    for RingSize := 0 to FGameObjects.Count - 1 do
+    begin
+      WallObject := TXGameObject(ObjList^[RingSize]);
+  {$ELSE}
     for RingSize := 0 to GetCountGameObjects - 1 do
     begin
       WallObject := TXGameObject(FGameObjects.List^[RingSize]);
+  {$ENDIF}
       Point := TXCastleWallCell(WallObject.FMoveData.FWantWallCell).Position;
       if FDesignTime then
       begin
@@ -3325,18 +4778,36 @@ begin
       MinRow := FGameObjectsGrid.MinY;
       MaxRow := FGameObjectsGrid.MaxY;
       MiddleColumn := (MinColumn + MaxColumn) / 2;
+    {$IFDEF FPC}
+      Player := TXPlayer(TXGroups(Collection).FPlayer);
+    {$ENDIF}
       for I := MinRow to MaxRow do
         for J := MinColumn to MaxColumn do
+        begin
+        {$IFDEF FPC}
+          WallObject := FGameObjectsGrid.GetGameObject(I, J);
+          if WallObject <> nil then
+        {$ELSE}
           if FGameObjectsGrid.GetGameObject(I, J) <> nil then
+        {$ENDIF}
           begin
             X := (J - MiddleColumn) * FMinX;
             Z := I * FMinY;
             if FRandomOffset then
             begin
+            {$IFDEF FPC}
+              X := X + (Player.RandomFunc - 0.5) * 2 * FOffsetX;
+              Z := Z + (Player.RandomFunc - 0.5) * 2 * FOffsetY;
+            {$ELSE}
               X := X + (TXPlayer(TXGroups(Collection).FPlayer).RandomFunc - 0.5) * 2 * FOffsetX;
               Z := Z + (TXPlayer(TXGroups(Collection).FPlayer).RandomFunc - 0.5) * 2 * FOffsetY;
+            {$ENDIF}
             end;
+          {$IFDEF FPC}
+            with WallObject do
+          {$ELSE}
             with FGameObjectsGrid.GetGameObject(I, J) do
+          {$ENDIF}
             begin
               if FDesignTime then
               begin
@@ -3364,11 +4835,42 @@ begin
               end;
             end;
           end;
+        end;
       if FDesignTime then SetObjectsDirection(FTargetDirection);
     end
     else
     begin
       FFormationCandidates.Assign(FGameObjects);
+    {$IFDEF FPC}
+      CandList := FFormationCandidates.List;
+      CandCount := FFormationCandidates.Count;
+      for I := 0 to CandCount - 2 do
+      begin
+        PrioI := TXGameObject(CandList^[I]).GetPriority;
+        for J := I + 1 to CandCount - 1 do
+        begin
+          PrioJ := TXGameObject(CandList^[J]).GetPriority;
+          if PrioI >= 500 then
+          begin
+            if PrioJ < PrioI then
+            begin
+              SwapObj := CandList^[I];
+              CandList^[I] := CandList^[J];
+              CandList^[J] := SwapObj;
+              PrioI := PrioJ;
+            end;
+          end
+          else if (PrioJ < 500) and (PrioJ > PrioI) then
+          begin
+            SwapObj := CandList^[I];
+            CandList^[I] := CandList^[J];
+            CandList^[J] := SwapObj;
+            PrioI := PrioJ;
+          end;
+        end;
+      end;
+      Player := TXPlayer(TXGroups(Collection).FPlayer);
+    {$ELSE}
       for I := 0 to FFormationCandidates.Count - 2 do
         for J := I + 1 to FFormationCandidates.Count - 1 do
           if TXGameObject(FFormationCandidates.List^[I]).GetPriority >= 500 then
@@ -3379,6 +4881,7 @@ begin
           else if (TXGameObject(FFormationCandidates.List^[J]).GetPriority < 500) and
             (TXGameObject(FFormationCandidates.List^[J]).GetPriority > TXGameObject(FFormationCandidates.List^[I]).GetPriority) then
             FFormationCandidates.Exchange(I, J);
+    {$ENDIF}
       LastCandidateIndex := GetCountGameObjects - 1;
       if (LastCandidateIndex >= 1) and (TXGameObject(FFormationCandidates.List^[LastCandidateIndex]).GetPriority >= 500) then
         Dec(LastCandidateIndex);
@@ -3400,10 +4903,10 @@ begin
             RingPoint * (2 * Pi) / RingSize), Radius), FTargetPosition);
           if FRandomOffset then
             SetVector(Point,
-              Point[0] + (TXPlayer(TXGroups(Collection).FPlayer).RandomFunc - 0.5) * 2 * FOffsetX,
+              Point[0] + ({$IFDEF FPC}Player{$ELSE}TXPlayer(TXGroups(Collection).FPlayer){$ENDIF}.RandomFunc - 0.5) * 2 * FOffsetX,
               Point[1],
-              Point[2] + (TXPlayer(TXGroups(Collection).FPlayer).RandomFunc - 0.5) * 2 * FOffsetY);
-          with TXGameObject(FFormationCandidates.List^[I]) do
+              Point[2] + ({$IFDEF FPC}Player{$ELSE}TXPlayer(TXGroups(Collection).FPlayer){$ENDIF}.RandomFunc - 0.5) * 2 * FOffsetY);
+          with TXGameObject({$IFDEF FPC}CandList{$ELSE}FFormationCandidates.List{$ENDIF}^[I]) do
           begin
             if FDesignTime then
             begin
@@ -3437,9 +4940,9 @@ begin
         Point := FTargetPosition;
         if FRandomOffset then
           SetVector(Point,
-            Point[0] + (TXPlayer(TXGroups(Collection).FPlayer).RandomFunc - 0.5) * 2 * FOffsetX,
+            Point[0] + ({$IFDEF FPC}Player{$ELSE}TXPlayer(TXGroups(Collection).FPlayer){$ENDIF}.RandomFunc - 0.5) * 2 * FOffsetX,
             Point[1],
-            Point[2] + (TXPlayer(TXGroups(Collection).FPlayer).RandomFunc - 0.5) * 2 * FOffsetY);
+            Point[2] + ({$IFDEF FPC}Player{$ELSE}TXPlayer(TXGroups(Collection).FPlayer){$ENDIF}.RandomFunc - 0.5) * 2 * FOffsetY);
         if FDesignTime then
         begin
           with TXGameObject(FFormationCandidates.List^[GetCountGameObjects - 1]) do
@@ -3468,14 +4971,22 @@ begin
   end;
   if FDesignTime then
     if Flagman <> nil then
+    begin
+    {$IFDEF FPC}
+      ObjList := FGameObjects.List;
+      for I := 0 to FGameObjects.Count - 1 do
+        with TXGameObject(ObjList^[I]) do
+    {$ELSE}
       for I := 0 to GetCountGameObjects - 1 do
         with TXGameObject(FGameObjects.List^[I]) do
+    {$ENDIF}
           if FMoveData.FFormationIndex >= 0 then
           begin
             FPosition.AsAffineVector := Flagman.FMoveData.GetFollowPoint(FMoveData.FFormationIndex);
             FHeightUpdated := False;
             DoRayCast(True);
           end;
+    end;
   FPositionUpdateTime := 0;
   FastCalcCentralPosition;
 end;
@@ -3496,6 +5007,15 @@ var
   Sine, Cosine: Extended;
   I, J, Ring, RingPoint, RingSize, RingCount, LastCandidateIndex: Integer;
   MinRow, MaxRow: Integer;
+{$IFDEF FPC}
+  CandList: PPointerObjectList;
+  Player: TXPlayer;
+  Obj: TXGameObject;
+  NegTargetDir: TAffineVector;
+  HalfWidth: Single;
+  ColSpan, CandCount, PrioI, PrioJ: Integer;
+  SwapObj: TObject;
+{$ENDIF}
 begin
   if not gProject.FRecordManager.ActionRecordGroupApplyExt(Self) then Exit;
   FStateCollectingCounter := 0;
@@ -3559,6 +5079,49 @@ begin
       FPosCorrected := True;
     end;
     RowSpacing := Height / (MaxRow - MinRow + 1);
+  {$IFDEF FPC}
+    Player := TXPlayer(TXGroups(Collection).FPlayer);
+    NegTargetDir := VectorNegate(FTargetDirection);
+    HalfWidth := MiddleColumn * FMinX;
+    ColSpan := MaxColumn - MinColumn;
+    for I := MinRow to MaxRow do
+    begin
+      RowDistance := I * RowSpacing;
+      RowOrigin := VectorAdd(Origin, VectorScale(NegTargetDir, RowDistance));
+      if HalfWidth > 0.5 then
+      begin
+        LeftPoint := TestLine(RowOrigin, LeftDirection, HalfWidth, FormationTraceStep);
+        RightPoint := TestLine(RowOrigin, RightDirection, HalfWidth, FormationTraceStep);
+      end
+      else
+      begin
+        LeftPoint := VectorAdd(RowOrigin, VectorScale(LeftDirection, HalfWidth));
+        RightPoint := VectorAdd(RowOrigin, VectorScale(RightDirection, HalfWidth));
+      end;
+      for J := MinColumn to MaxColumn do
+      begin
+        Obj := FGameObjectsGrid.GetGameObject(I, J);
+        if Obj <> nil then
+        begin
+          if ColSpan <> 0 then
+            Point := VectorLerp(RightPoint, LeftPoint, (MaxColumn - J) / ColSpan)
+          else Point := VectorLerp(RightPoint, LeftPoint, 0.5);
+          Point[1] := 0;
+          if FRandomOffset then
+          begin
+            Point[0] := Point[0] + (Player.RandomFunc - 0.5) * 2 * FOffsetX;
+            Point[2] := Point[2] + (Player.RandomFunc - 0.5) * 2 * FOffsetY;
+          end;
+          with Obj.FMoveData do
+          begin
+            if GetPointCount > 0 then DeletePoint(GetPointCount - 1);
+            AddPoint(Point);
+            GetCurrentTargetPoint;
+          end;
+        end;
+      end;
+    end;
+  {$ELSE}
     for I := MinRow to MaxRow do
     begin
       RowDistance := I * RowSpacing;
@@ -3593,10 +5156,41 @@ begin
           end;
         end;
     end;
+  {$ENDIF}
   end
   else
   begin
     FFormationCandidates.Assign(FGameObjects);
+  {$IFDEF FPC}
+    CandList := FFormationCandidates.List;
+    CandCount := FFormationCandidates.Count;
+    for I := 0 to CandCount - 2 do
+    begin
+      PrioI := TXGameObject(CandList^[I]).GetPriority;
+      for J := I + 1 to CandCount - 1 do
+      begin
+        PrioJ := TXGameObject(CandList^[J]).GetPriority;
+        if PrioI >= 500 then
+        begin
+          if PrioJ < PrioI then
+          begin
+            SwapObj := CandList^[I];
+            CandList^[I] := CandList^[J];
+            CandList^[J] := SwapObj;
+            PrioI := PrioJ;
+          end;
+        end
+        else if (PrioJ < 500) and (PrioJ > PrioI) then
+        begin
+          SwapObj := CandList^[I];
+          CandList^[I] := CandList^[J];
+          CandList^[J] := SwapObj;
+          PrioI := PrioJ;
+        end;
+      end;
+    end;
+    Player := TXPlayer(TXGroups(Collection).FPlayer);
+  {$ELSE}
     for I := 0 to FFormationCandidates.Count - 2 do
       for J := I + 1 to FFormationCandidates.Count - 1 do
         if TXGameObject(FFormationCandidates.List^[I]).GetPriority >= 500 then
@@ -3607,6 +5201,7 @@ begin
         else if (TXGameObject(FFormationCandidates.List^[J]).GetPriority < 500) and
           (TXGameObject(FFormationCandidates.List^[J]).GetPriority > TXGameObject(FFormationCandidates.List^[I]).GetPriority) then
           FFormationCandidates.Exchange(I, J);
+  {$ENDIF}
     LastCandidateIndex := GetCountGameObjects - 1;
     if (LastCandidateIndex >= 1) and (TXGameObject(FFormationCandidates.List^[LastCandidateIndex]).GetPriority >= 500) then
       Dec(LastCandidateIndex);
@@ -3629,10 +5224,10 @@ begin
         Point[1] := 0;
         if FRandomOffset then
           SetVector(Point,
-            Point[0] + (TXPlayer(TXGroups(Collection).FPlayer).RandomFunc - 0.5) * 2 * FOffsetX,
+            Point[0] + ({$IFDEF FPC}Player{$ELSE}TXPlayer(TXGroups(Collection).FPlayer){$ENDIF}.RandomFunc - 0.5) * 2 * FOffsetX,
             Point[1],
-            Point[2] + (TXPlayer(TXGroups(Collection).FPlayer).RandomFunc - 0.5) * 2 * FOffsetY);
-        with TXGameObject(FFormationCandidates.List^[I]).FMoveData do
+            Point[2] + ({$IFDEF FPC}Player{$ELSE}TXPlayer(TXGroups(Collection).FPlayer){$ENDIF}.RandomFunc - 0.5) * 2 * FOffsetY);
+        with TXGameObject({$IFDEF FPC}CandList{$ELSE}FFormationCandidates.List{$ENDIF}^[I]).FMoveData do
         begin
           if GetPointCount > 0 then DeletePoint(GetPointCount - 1);
           AddPoint(Point);
@@ -3649,9 +5244,9 @@ begin
       Point[1] := 0;
       if FRandomOffset then
         SetVector(Point,
-          Point[0] + (TXPlayer(TXGroups(Collection).FPlayer).RandomFunc - 0.5) * 2 * FOffsetX,
+          Point[0] + ({$IFDEF FPC}Player{$ELSE}TXPlayer(TXGroups(Collection).FPlayer){$ENDIF}.RandomFunc - 0.5) * 2 * FOffsetX,
           Point[1],
-          Point[2] + (TXPlayer(TXGroups(Collection).FPlayer).RandomFunc - 0.5) * 2 * FOffsetY);
+          Point[2] + ({$IFDEF FPC}Player{$ELSE}TXPlayer(TXGroups(Collection).FPlayer){$ENDIF}.RandomFunc - 0.5) * 2 * FOffsetY);
       with TXGameObject(FFormationCandidates.List^[GetCountGameObjects - 1]).FMoveData do
       begin
         if GetPointCount > 0 then DeletePoint(GetPointCount - 1);
@@ -3697,6 +5292,15 @@ var
   SavedPriority: Integer;
   StartKind, EndKind: Integer;
   GameObject: TXGameObject;
+{$IFDEF FPC}
+  ObjList, CandList: PPointerObjectList;
+  ObjCount, CandCount, PrioI, PrioJ, PtCount: Integer;
+  SwapObj: TObject;
+  Player: TXPlayer;
+  MoveData: TXTrackPoint;
+  ObjPos: TAffineVector;
+  PairDist, BestDistSq, CandDistSq, TwoScale: Single;
+{$ENDIF}
 begin
   if FOverrideFormationPath = nil then
   begin
@@ -3796,6 +5400,19 @@ begin
       if not gProject.FRecordManager.ActionRecordGroupPosition(Self, Target) then Exit;
       FTargetPosition := Target;
       if not FAdditingMode then
+      begin
+      {$IFDEF FPC}
+        ObjList := FGameObjects.List;
+        ObjCount := FGameObjects.Count;
+        for Index1 := 0 to ObjCount - 1 do
+        begin
+          MoveData := TXGameObject(ObjList^[Index1]).FMoveData;
+          MoveData.ClearPoints;
+          MoveData.SetCurrentPointIndex(0);
+          MoveData.FPathIndex := 0;
+          MoveData.SetExtPointEnabled(False);
+        end;
+      {$ELSE}
         for Index1 := 0 to GetCountGameObjects - 1 do
         begin
           with TXGameObject(FGameObjects.List^[Index1]).FMoveData do
@@ -3806,10 +5423,21 @@ begin
             SetExtPointEnabled(False);
           end;
         end;
+      {$ENDIF}
+      end;
       ApplyExt;
       if not FAdditingMode then
+      begin
+      {$IFDEF FPC}
+        ObjList := FGameObjects.List;
+        ObjCount := FGameObjects.Count;
+        for Index1 := 0 to ObjCount - 1 do
+          TXGameObject(ObjList^[Index1]).FMoveData.SetCurrentPointIndex(0);
+      {$ELSE}
         for Index1 := 0 to GetCountGameObjects - 1 do
           TXGameObject(FGameObjects.List^[Index1]).FMoveData.SetCurrentPointIndex(0);
+      {$ENDIF}
+      end;
       FStateCollectingCounter := 0;
       FFindPath := True;
       FDirectPath := True;
@@ -3861,6 +5489,19 @@ begin
         if not gProject.FRecordManager.ActionRecordGroupPosition(Self, Target) then Exit;
         FStateCollectingCounter := 0;
         if not FAdditingMode then
+        begin
+        {$IFDEF FPC}
+          ObjList := FGameObjects.List;
+          ObjCount := FGameObjects.Count;
+          for Index1 := 0 to ObjCount - 1 do
+          begin
+            MoveData := TXGameObject(ObjList^[Index1]).FMoveData;
+            MoveData.ClearPoints;
+            MoveData.SetCurrentPointIndex(0);
+            MoveData.FPathIndex := 0;
+            MoveData.SetExtPointEnabled(False);
+          end;
+        {$ELSE}
           for Index1 := 0 to GetCountGameObjects - 1 do
           begin
             with TXGameObject(FGameObjects.List^[Index1]).FMoveData do
@@ -3871,6 +5512,8 @@ begin
               SetExtPointEnabled(False);
             end;
           end;
+        {$ENDIF}
+        end;
         FFindPath := True;
         LeftOffsets := TXWorld(FCollisionInterface.World).FWaypointLists[0];
         RightOffsets := TXWorld(FCollisionInterface.World).FWaypointLists[1];
@@ -4041,7 +5684,11 @@ begin
           if VectorDistance2D(LeftRoute.Data^[Index1], RightRoute.Data^[Index1]) > XMath.Epsilon then
           begin
             LeftDirection := VectorNormalize(VectorSubtract(LeftRoute.Data^[Index1], RightRoute.Data^[Index1]));
+          {$IFDEF FPC}
+            RightDirection := VectorNegate(LeftDirection);
+          {$ELSE}
             RightDirection := VectorNormalize(VectorSubtract(RightRoute.Data^[Index1], LeftRoute.Data^[Index1]));
+          {$ENDIF}
           end
           else
           begin
@@ -4149,7 +5796,11 @@ begin
           if VectorDistance2D(LeftRoute.Data^[Index1], RightRoute.Data^[Index1]) > XMath.Epsilon then
           begin
             LeftDirection := VectorNormalize(VectorSubtract(LeftRoute.Data^[Index1], RightRoute.Data^[Index1]));
+          {$IFDEF FPC}
+            RightDirection := VectorNegate(LeftDirection);
+          {$ELSE}
             RightDirection := VectorNormalize(VectorSubtract(RightRoute.Data^[Index1], LeftRoute.Data^[Index1]));
+          {$ENDIF}
           end
           else
           begin
@@ -4233,10 +5884,35 @@ begin
         if FBaseReflected and FPermitWidthReflection then FGameObjectsGrid.WidthReflect;
         if FBaseReflected and FPermitHeightReflection then FGameObjectsGrid.HeightReflect;
         PathGroupStep := 0;
+      {$IFDEF FPC}
+        Player := TXPlayer(TXGroups(Collection).FPlayer);
+        TwoScale := Scale * 2;
+      {$ENDIF}
         for I := 0 to LeftRoute.Count - 1 do
         begin
           FirstPoint := LeftRoute.Data^[I];
           SecondPoint := RightRoute.Data^[I];
+        {$IFDEF FPC}
+          PairDist := VectorDistance2D(FirstPoint, SecondPoint);
+          if PairDist > TwoScale then
+          begin
+            SegmentLength := (PairDist - TwoScale) / 2 * 0.95;
+            FirstPoint := VectorAdd(FirstPoint, VectorScale(VectorNormalize(VectorSubtract(SecondPoint, FirstPoint)), SegmentLength));
+            SecondPoint := VectorAdd(SecondPoint, VectorScale(VectorNormalize(VectorSubtract(FirstPoint, SecondPoint)), SegmentLength));
+          end;
+          for Index := MaxY downto MinY do
+            for J := MinX to MaxX do
+            begin
+              GameObject := FGameObjectsGrid.GetGameObject(Index, J);
+              if GameObject <> nil then
+              begin
+                if MaxX - MinX <> 0 then LastPoint := VectorLerp(FirstPoint, SecondPoint, (J - MinX) / (MaxX - MinX))
+                else LastPoint := VectorLerp(SecondPoint, SecondPoint, 0.5);
+                LastPoint[1] := 0;
+                GameObject.FMoveData.AddPoint(LastPoint);
+              end;
+            end;
+        {$ELSE}
           if VectorDistance2D(FirstPoint, SecondPoint) > Scale * 2 then
           begin
             SegmentLength := (VectorDistance2D(FirstPoint, SecondPoint) - Scale * 2) / 2 * 0.95;
@@ -4252,6 +5928,7 @@ begin
                 LastPoint[1] := 0;
                 FGameObjectsGrid.GetGameObject(Index, J).FMoveData.AddPoint(LastPoint);
               end;
+        {$ENDIF}
           if FMakeCollectingPoints then
           begin
             WidthValue := VectorDistance2D(LeftRoute.Data^[I], RightRoute.Data^[I]);
@@ -4361,6 +6038,36 @@ begin
                     LeftPoint[0], LeftPoint[2], RightPoint[0], RightPoint[2], SecondPoint[0], SecondPoint[2]);
                   FirstPoint[1] := 0;
                   SecondPoint[1] := 0;
+                {$IFDEF FPC}
+                  PairDist := VectorDistance2D(FirstPoint, SecondPoint);
+                  if PairDist > TwoScale then
+                  begin
+                    SegmentLength := (PairDist - TwoScale) / 2 * 0.95;
+                    FirstPoint := VectorAdd(FirstPoint, VectorScale(VectorNormalize(VectorSubtract(SecondPoint, FirstPoint)), SegmentLength));
+                    SecondPoint := VectorAdd(SecondPoint, VectorScale(VectorNormalize(VectorSubtract(FirstPoint, SecondPoint)), SegmentLength));
+                  end;
+                  for J := MinX to MaxX do
+                  begin
+                    GameObject := FGameObjectsGrid.GetGameObject(Index, J);
+                    if GameObject <> nil then
+                    begin
+                      if MaxX - MinX <> 0 then LastPoint := VectorLerp(FirstPoint, SecondPoint, (J - MinX) / (MaxX - MinX))
+                      else LastPoint := VectorLerp(FirstPoint, SecondPoint, 0.5);
+                      LastPoint[1] := 0;
+                      if FRandomOffset then
+                      begin
+                        if Index = MaxY then
+                          SetVector(LastPoint, Direction[0] * Player.RandomFunc / 2 * FOffsetX + LastPoint[0],
+                            LastPoint[1], Direction[2] * Player.RandomFunc / 2 * FOffsetY + LastPoint[2])
+                        else
+                          SetVector(LastPoint, (Player.RandomFunc - 0.5) * 2 * FOffsetX + LastPoint[0],
+                            LastPoint[1], (Player.RandomFunc - 0.5) * 2 * FOffsetY + LastPoint[2]);
+                      end;
+                      with GameObject.FMoveData.AddPoint(LastPoint) do
+                        GroupStep := PathGroupStep;
+                    end;
+                  end;
+                {$ELSE}
                   if VectorDistance2D(FirstPoint, SecondPoint) > Scale * 2 then
                   begin
                     SegmentLength := (VectorDistance2D(FirstPoint, SecondPoint) - Scale * 2) / 2 * 0.95;
@@ -4385,6 +6092,7 @@ begin
                       with FGameObjectsGrid.GetGameObject(Index, J).FMoveData.AddPoint(LastPoint) do
                         GroupStep := PathGroupStep;
                     end;
+                {$ENDIF}
                 end;
               end;
           end;
@@ -4395,12 +6103,22 @@ begin
         FPosCorrected := False;
         if FStretchBrushGroupWallMode then
         begin
+        {$IFDEF FPC}
+          ObjList := FGameObjects.List;
+          for I := 0 to FGameObjects.Count - 1 do
+          begin
+            HitObject := TXGameObject(ObjList^[I]);
+            LastPoint := TXCastleWallCell(HitObject.FMoveData.FWantWallCell).Position;
+            HitObject.FMoveData.GetPointsInfo(HitObject.FMoveData.GetPointCount - 1).Position := LastPoint;
+          end;
+        {$ELSE}
           for I := 0 to GetCountGameObjects - 1 do
           begin
             HitObject := TXGameObject(FGameObjects.List^[I]);
             LastPoint := TXCastleWallCell(HitObject.FMoveData.FWantWallCell).Position;
             HitObject.FMoveData.GetPointsInfo(HitObject.FMoveData.GetPointCount - 1).Position := LastPoint;
           end;
+        {$ENDIF}
         end
         else if not FCircularBuilded then
         begin
@@ -4409,12 +6127,22 @@ begin
           RightDirection := VectorRotateAroundY(FTargetDirection, -Pi / 2);
           FrontPoint := FTargetPosition;
           BackPoint := TestLine(FTargetPosition, VectorNegate(FTargetDirection), (MaxY - MinY + 1) * FMinY, Step);
+        {$IFDEF FPC}
+          PairDist := VectorDistance2D(BackPoint, FTargetPosition);
+          if PairDist < (MaxY - MinY) * FMinY then
+          begin
+            FrontPoint := TestLine(FTargetPosition, FTargetDirection,
+              (MaxY - MinY + 1) * FMinY - PairDist, Step);
+            FPosCorrected := True;
+          end;
+        {$ELSE}
           if VectorDistance2D(BackPoint, FTargetPosition) < (MaxY - MinY) * FMinY then
           begin
             FrontPoint := TestLine(FTargetPosition, FTargetDirection,
               (MaxY - MinY + 1) * FMinY - VectorDistance2D(BackPoint, FTargetPosition), Step);
             FPosCorrected := True;
           end;
+        {$ENDIF}
           for Index := MinY to MaxY do
           begin
             PositionA := VectorAdd(FrontPoint, VectorScale(VectorNegate(FTargetDirection), (Index - MinY) * FMinY));
@@ -4447,6 +6175,22 @@ begin
             if (Math.Max(FMinX, FMinY) * 2 < Abs(Scale * 2 - VectorDistance2D(FirstPoint, SecondPoint))) or
               (VectorDistance2D(VectorLerp(FirstPoint, SecondPoint, 0.5), PositionA) > Math.Max(FMinX, FMinY) * 2) then
               FPosCorrected := True;
+          {$IFDEF FPC}
+            for J := MinX to MaxX do
+            begin
+              GameObject := FGameObjectsGrid.GetGameObject(Index, J);
+              if GameObject <> nil then
+              begin
+                if MaxX - MinX <> 0 then LastPoint := VectorLerp(FirstPoint, SecondPoint, (J - MinX) / (MaxX - MinX))
+                else LastPoint := VectorLerp(FirstPoint, SecondPoint, 0.5);
+                LastPoint[1] := 0;
+                if FRandomOffset then
+                  SetVector(LastPoint, (Player.RandomFunc - 0.5) * 2 * FOffsetX + LastPoint[0],
+                    LastPoint[1], (Player.RandomFunc - 0.5) * 2 * FOffsetY + LastPoint[2]);
+                GameObject.FMoveData.AddPoint(LastPoint);
+              end;
+            end;
+          {$ELSE}
             for J := MinX to MaxX do
               if FGameObjectsGrid.GetGameObject(Index, J) <> nil then
               begin
@@ -4458,11 +6202,41 @@ begin
                     LastPoint[1], (TXPlayer(TXGroups(Collection).FPlayer).RandomFunc - 0.5) * 2 * FOffsetY + LastPoint[2]);
                 FGameObjectsGrid.GetGameObject(Index, J).FMoveData.AddPoint(LastPoint);
               end;
+          {$ENDIF}
           end;
         end
         else
         begin
           FFormationCandidates.Assign(FGameObjects);
+        {$IFDEF FPC}
+          CandList := FFormationCandidates.List;
+          CandCount := FFormationCandidates.Count;
+          for Index1 := 0 to CandCount - 2 do
+          begin
+            PrioI := TXGameObject(CandList^[Index1]).GetPriority;
+            for Index2 := Index1 + 1 to CandCount - 1 do
+            begin
+              PrioJ := TXGameObject(CandList^[Index2]).GetPriority;
+              if PrioI >= 500 then
+              begin
+                if PrioJ < PrioI then
+                begin
+                  SwapObj := CandList^[Index1];
+                  CandList^[Index1] := CandList^[Index2];
+                  CandList^[Index2] := SwapObj;
+                  PrioI := PrioJ;
+                end;
+              end
+              else if (PrioJ < 500) and (PrioJ > PrioI) then
+              begin
+                SwapObj := CandList^[Index1];
+                CandList^[Index1] := CandList^[Index2];
+                CandList^[Index2] := SwapObj;
+                PrioI := PrioJ;
+              end;
+            end;
+          end;
+        {$ELSE}
           for Index1 := 0 to FFormationCandidates.Count - 2 do
             for Index2 := Index1 + 1 to FFormationCandidates.Count - 1 do
               if TXGameObject(FFormationCandidates.List^[Index1]).GetPriority >= 500 then
@@ -4475,6 +6249,7 @@ begin
                 if TXGameObject(FFormationCandidates.List^[Index2]).GetPriority >
                   TXGameObject(FFormationCandidates.List^[Index1]).GetPriority then
                   FFormationCandidates.Exchange(Index1, Index2);
+        {$ENDIF}
           CandidateIndex := GetCountGameObjects - 1;
           if (CandidateIndex >= 1) and (TXGameObject(FFormationCandidates.List^[CandidateIndex]).GetPriority >= 500) then
             Dec(CandidateIndex);
@@ -4495,9 +6270,9 @@ begin
               LastPoint := VectorAdd(VectorScale(VectorRotateAroundY(FTargetDirection, J * (2 * Pi) / I), Radius), FTargetPosition);
               LastPoint[1] := 0;
               if FRandomOffset then
-                SetVector(LastPoint, (TXPlayer(TXGroups(Collection).FPlayer).RandomFunc - 0.5) * 2 * FOffsetX + LastPoint[0],
-                  LastPoint[1], (TXPlayer(TXGroups(Collection).FPlayer).RandomFunc - 0.5) * 2 * FOffsetY + LastPoint[2]);
-              TXGameObject(FFormationCandidates.List^[Index1]).FMoveData.AddPoint(LastPoint);
+                SetVector(LastPoint, ({$IFDEF FPC}Player{$ELSE}TXPlayer(TXGroups(Collection).FPlayer){$ENDIF}.RandomFunc - 0.5) * 2 * FOffsetX + LastPoint[0],
+                  LastPoint[1], ({$IFDEF FPC}Player{$ELSE}TXPlayer(TXGroups(Collection).FPlayer){$ENDIF}.RandomFunc - 0.5) * 2 * FOffsetY + LastPoint[2]);
+              TXGameObject({$IFDEF FPC}CandList{$ELSE}FFormationCandidates.List{$ENDIF}^[Index1]).FMoveData.AddPoint(LastPoint);
               Dec(Index1);
               if Index1 < 1 then Break;
             end;
@@ -4508,15 +6283,23 @@ begin
             LastPoint := FTargetPosition;
             LastPoint[1] := 0;
             if FRandomOffset then
-              SetVector(LastPoint, (TXPlayer(TXGroups(Collection).FPlayer).RandomFunc - 0.5) * 2 * FOffsetX + LastPoint[0],
-                LastPoint[1], (TXPlayer(TXGroups(Collection).FPlayer).RandomFunc - 0.5) * 2 * FOffsetY + LastPoint[2]);
+              SetVector(LastPoint, ({$IFDEF FPC}Player{$ELSE}TXPlayer(TXGroups(Collection).FPlayer){$ENDIF}.RandomFunc - 0.5) * 2 * FOffsetX + LastPoint[0],
+                LastPoint[1], ({$IFDEF FPC}Player{$ELSE}TXPlayer(TXGroups(Collection).FPlayer){$ENDIF}.RandomFunc - 0.5) * 2 * FOffsetY + LastPoint[2]);
             TXGameObject(FFormationCandidates.List^[GetCountGameObjects - 1]).FMoveData.AddPoint(LastPoint);
           end;
         end;
 
         if FSmoothPointsEnd then
+        begin
+        {$IFDEF FPC}
+          ObjList := FGameObjects.List;
+          ObjCount := FGameObjects.Count;
+          for I := 0 to ObjCount - 1 do
+            with TXGameObject(ObjList^[I]).FMoveData do
+        {$ELSE}
           for I := 0 to GetCountGameObjects - 1 do
             with TXGameObject(FGameObjects.List^[I]).FMoveData do
+        {$ENDIF}
             begin
               Clear := True;
               while (GetPointCount > 2) and Clear do
@@ -4534,8 +6317,40 @@ begin
                 else Clear := False;
               end;
             end;
+        end;
 
         if FSmoothPointsStart then
+        begin
+        {$IFDEF FPC}
+          ObjList := FGameObjects.List;
+          ObjCount := FGameObjects.Count;
+          for Index1 := 0 to ObjCount - 1 do
+          begin
+            GameObject := TXGameObject(ObjList^[Index1]);
+            MoveData := GameObject.FMoveData;
+            PtCount := MoveData.GetPointCount;
+            if PtCount > 1 then
+            begin
+              Index := 0;
+              Point := MoveData.GetPointsInfo(Index + 1).Position;
+              A := GameObject.FPosition.GetAsAffineVector;
+              while (Index < PtCount - 1) and (MoveData.GetPointsInfo(Index).GroupStep = 0) and
+                CheckLine(A, Point, Step) do
+              begin
+                Inc(Index);
+                if Index < PtCount - 1 then Point := MoveData.GetPointsInfo(Index + 1).Position;
+              end;
+              MoveData.SetCurrentPointIndex(Index);
+              MoveData.FPathIndex := Index;
+            end
+            else if PtCount = 1 then
+            begin
+              MoveData.SetCurrentPointIndex(0);
+              MoveData.FPathIndex := 0;
+            end;
+            MoveData.GetCurrentTargetPoint;
+          end;
+        {$ELSE}
           for Index1 := 0 to GetCountGameObjects - 1 do
           begin
             with TXGameObject(FGameObjects.List^[Index1]).FMoveData do
@@ -4565,8 +6380,39 @@ begin
               GetCurrentTargetPoint;
             end;
           end;
+        {$ENDIF}
+        end;
 
         if FNearestPoint then
+        begin
+        {$IFDEF FPC}
+          for Index1 := MinY to MaxY do
+            for Index2 := MinX to MaxX do
+            begin
+              GameObject := FGameObjectsGrid.GetGameObject(Index1, Index2);
+              if GameObject <> nil then
+              begin
+                MoveData := GameObject.FMoveData;
+                PtCount := MoveData.GetPointCount;
+                if Integer(MoveData.FCurrentIndex) + 1 <= PtCount - 1 then
+                begin
+                  ObjPos := GameObject.FPosition.GetAsAffineVector;
+                  BestDistSq := VectorDistance2XZ(ObjPos, MoveData.GetPointsInfo(MoveData.FCurrentIndex).Position);
+                  for PlacementIndex := Integer(MoveData.FCurrentIndex) + 1 to PtCount - 1 do
+                  begin
+                    CandDistSq := VectorDistance2XZ(ObjPos, MoveData.GetPointsInfo(PlacementIndex).Position);
+                    if CandDistSq < BestDistSq then
+                    begin
+                      MoveData.SetCurrentPointIndex(PlacementIndex);
+                      MoveData.FPathIndex := PlacementIndex;
+                      BestDistSq := CandDistSq;
+                    end;
+                  end;
+                end;
+                if not FExtPointsBuild then MoveData.PresetResolve;
+              end;
+            end;
+        {$ELSE}
           for Index1 := MinY to MaxY do
             for Index2 := MinX to MaxX do
               if FGameObjectsGrid.GetGameObject(Index1, Index2) <> nil then
@@ -4582,6 +6428,8 @@ begin
                     end;
                   if not FExtPointsBuild then FMoveData.PresetResolve;
                 end;
+        {$ENDIF}
+        end;
 
         if FExtPointsBuild then
         begin
@@ -4600,12 +6448,12 @@ begin
                   SecondPoint := GameObject.GetVirtualDirectionTransformed;
                   if ArcCos(VectorAngleCosine(FirstPoint, SecondPoint)) > FExtPointsAngle then
                   begin
-                    OverrideDistance := TXPlayer(TXGroups(Collection).FPlayer).RandomFunc * FExtPointsMaxDist - FExtPointsMaxDist / 2 + ExtraDistance;
+                    OverrideDistance := {$IFDEF FPC}Player{$ELSE}TXPlayer(TXGroups(Collection).FPlayer){$ENDIF}.RandomFunc * FExtPointsMaxDist - FExtPointsMaxDist / 2 + ExtraDistance;
                     if FExtPointsMinDist * 0.5 <= OverrideDistance then
                     begin
                       GameObject.FMoveData.SetExtPointEnabled(True);
                       GameObject.FMoveData.SetExtPoint(VectorAdd(GameObject.FPosition.GetAsAffineVector,
-                        VectorScale(GameObject.GetVirtualDirectionTransformed, OverrideDistance)));
+                        VectorScale({$IFDEF FPC}SecondPoint{$ELSE}GameObject.GetVirtualDirectionTransformed{$ENDIF}, OverrideDistance)));
                     end;
                   end;
                   GameObject.FMoveData.PresetResolve;
@@ -4627,12 +6475,12 @@ begin
                   SecondPoint := GameObject.GetVirtualDirectionTransformed;
                   if ArcCos(VectorAngleCosine(FirstPoint, SecondPoint)) > FExtPointsAngle then
                   begin
-                    OverrideDistance := TXPlayer(TXGroups(Collection).FPlayer).RandomFunc * FExtPointsMaxDist - FExtPointsMaxDist / 2 + ExtraDistance;
+                    OverrideDistance := {$IFDEF FPC}Player{$ELSE}TXPlayer(TXGroups(Collection).FPlayer){$ENDIF}.RandomFunc * FExtPointsMaxDist - FExtPointsMaxDist / 2 + ExtraDistance;
                     if FExtPointsMinDist * 0.5 <= OverrideDistance then
                     begin
                       GameObject.FMoveData.SetExtPointEnabled(True);
                       GameObject.FMoveData.SetExtPoint(VectorAdd(GameObject.FPosition.GetAsAffineVector,
-                        VectorScale(GameObject.GetVirtualDirectionTransformed, OverrideDistance)));
+                        VectorScale({$IFDEF FPC}SecondPoint{$ELSE}GameObject.GetVirtualDirectionTransformed{$ENDIF}, OverrideDistance)));
                     end;
                   end;
                   GameObject.FMoveData.PresetResolve;
@@ -4642,8 +6490,16 @@ begin
             end;
         end
         else if not FNearestPoint then
+        begin
+        {$IFDEF FPC}
+          ObjList := FGameObjects.List;
+          for Index1 := 0 to FGameObjects.Count - 1 do
+            TXGameObject(ObjList^[Index1]).FMoveData.PresetResolve;
+        {$ELSE}
           for Index1 := 0 to GetCountGameObjects - 1 do
             TXGameObject(FGameObjects.List^[Index1]).FMoveData.PresetResolve;
+        {$ENDIF}
+        end;
       end
       else
       begin
@@ -4653,9 +6509,17 @@ begin
     end;
 
     if FBVRayCastIntersected > 0 then
+    begin
+    {$IFDEF FPC}
+      ObjList := FGameObjects.List;
+      for Index1 := 0 to FGameObjects.Count - 1 do
+      begin
+        GameObject := TXGameObject(ObjList^[Index1]);
+    {$ELSE}
       for Index1 := 0 to GetCountGameObjects - 1 do
       begin
         GameObject := TXGameObject(FGameObjects.List^[Index1]);
+    {$ENDIF}
         StartPosition := GameObject.FPosition.GetAsAffineVector;
         if Integer(GameObject.FMoveData.FCurrentIndex) > -1 then
           EndPosition := GameObject.FMoveData.GetPointsInfo(GameObject.FMoveData.FCurrentIndex).Position
@@ -4686,6 +6550,7 @@ begin
           end;
         end;
       end;
+    end;
   end;
 end;
 { @end $7B7D4C }
@@ -4696,7 +6561,38 @@ var
   I: Integer;
   HorizontalDirection, WorldDirection, Cross: TAffineVector;
   Angle: Single;
+{$IFDEF FPC}
+  ObjList: PPointerObjectList;
+  Obj: TXGameObject;
+{$ENDIF}
 begin
+{$IFDEF FPC}
+  ObjList := FGameObjects.List;
+  if FDesignTime then
+  begin
+    HorizontalDirection := Direction;
+    HorizontalDirection[1] := 0;
+    for I := 0 to FGameObjects.Count - 1 do
+    begin
+      Obj := TXGameObject(ObjList^[I]);
+      WorldDirection := Obj.GetVirtualDirectionTransformed;
+      Angle := VectorAngleCosine(HorizontalDirection, WorldDirection);
+      Angle := RadToDeg(ArcCos(Angle));
+      SetVector(Cross, VectorCrossProduct(Direction, WorldDirection));
+      if Cross[1] > 0 then
+        Obj.VirtualTurn(Angle)
+      else
+        Obj.VirtualTurn(-Angle);
+    end;
+  end
+  else
+    for I := 0 to FGameObjects.Count - 1 do
+    begin
+      Obj := TXGameObject(ObjList^[I]);
+      Obj.FMoveData.SetObservationRotatingMode(trmToTargetDirectionVector);
+      Obj.FMoveData.FFacingOrigin := Direction;
+    end;
+{$ELSE}
   if FDesignTime then
   begin
     for I := 0 to GetCountGameObjects - 1 do
@@ -4719,6 +6615,7 @@ begin
       TXGameObject(FGameObjects.List^[I]).FMoveData.SetObservationRotatingMode(trmToTargetDirectionVector);
       TXGameObject(FGameObjects.List^[I]).FMoveData.FFacingOrigin := Direction;
     end;
+{$ENDIF}
   FPreviousTargetDirection := Direction;
 end;
 { @end $7BDCFC }
@@ -4790,9 +6687,15 @@ end;
 { @routine $7BDF28 TXGroup_GetNearestObject }
 function TXGroup.GetNearestObject(Index: Integer): TObject;
 begin
+{$IFDEF FPC}
+  if Cardinal(Index) < Cardinal(FNearestObjects.Count) then
+    Result := TObject(FNearestObjects.List^[Index])
+  else Result := nil;
+{$ELSE}
   if (Index >= 0) and (Index < CountNearestObjects) then
     Result := TObject(FNearestObjects.List^[Index])
   else Result := nil;
+{$ENDIF}
 end;
 { @end $7BDF28 }
 
@@ -4837,12 +6740,21 @@ end;
 procedure TXGroup.SetPicked(Value: Boolean);
 var
   Index: Integer;
+{$IFDEF FPC}
+  ObjList: PPointerObjectList;
+{$ENDIF}
 begin
   if FPicked <> Value then
   begin
     FPicked := Value;
+  {$IFDEF FPC}
+    ObjList := FGameObjects.List;
+    for Index := 0 to FGameObjects.Count - 1 do
+      TXGameObject(ObjList^[Index]).FPicked := FPicked;
+  {$ELSE}
     for Index := 0 to GetCountGameObjects - 1 do
       TXGameObject(FGameObjects.List^[Index]).FPicked := FPicked;
+  {$ENDIF}
   end;
 end;
 { @end $7BE014 }
@@ -4851,13 +6763,27 @@ end;
 procedure TXGroup.RebuildCmds;
 var
   I: Integer;
+{$IFDEF FPC}
+  ObjList: PPointerObjectList;
+  ObjCmds: TXCmds;
+{$ENDIF}
 begin
   if not FNoRebuildCmds then
   begin
     FCmds.Clear;
+  {$IFDEF FPC}
+    ObjList := FGameObjects.List;
+    for I := 0 to FGameObjects.Count - 1 do
+    begin
+      ObjCmds := TXGameObject(ObjList^[I]).GetCmds;
+      if ObjCmds <> nil then
+        FCmds.AddUniqueCmd(ObjCmds);
+    end;
+  {$ELSE}
     for I := 0 to GetCountGameObjects - 1 do
       if TXGameObject(FGameObjects.List^[I]).GetCmds <> nil then
         FCmds.AddUniqueCmd(TXGameObject(FGameObjects.List^[I]).GetCmds);
+  {$ENDIF}
   end;
 end;
 { @end $7BE054 }
@@ -4866,14 +6792,27 @@ end;
 function TXGroup.GetObjectExists(Basename: AnsiString): Boolean;
 var
   I: Integer;
+{$IFDEF FPC}
+  ObjList: PPointerObjectList;
+{$ENDIF}
 begin
   Result := False;
+{$IFDEF FPC}
+  ObjList := FGameObjects.List;
+  for I := 0 to FGameObjects.Count - 1 do
+    if SameText(Basename, TXGameObject(ObjList^[I]).GetBaseName) then
+    begin
+      Result := True;
+      Break;
+    end;
+{$ELSE}
   for I := 0 to GetCountGameObjects - 1 do
     if SameText(Basename, TXGameObject(FGameObjects.List^[I]).GetBaseName) then
     begin
       Result := True;
       Break;
     end;
+{$ENDIF}
 end;
 { @end $7BE0B4 }
 
@@ -4882,9 +6821,48 @@ function TXGroup.GetNearestObjectDistance(Obj: TXGameObject): TXGameObject;
 var
   Nearest, Distance: Single;
   I: Integer;
+{$IFDEF FPC}
+  ObjList: PPointerObjectList;
+  Candidate: TXGameObject;
+  ObjPos: TVector4f;
+  DistSq: Single;
+  NearestSq: Double;
+{$ENDIF}
 begin
   Result := nil;
   Nearest := 3.4e38;
+{$IFDEF FPC}
+  if Obj <> nil then
+  begin
+    ObjPos := Obj.AbsolutePositionAsAddress^;
+    ObjList := FGameObjects.List;
+    NearestSq := 1e76;
+    for I := 0 to FGameObjects.Count - 1 do
+    begin
+      Candidate := TXGameObject(ObjList^[I]);
+      if Candidate <> nil then
+      begin
+        DistSq := VectorDistance2(ObjPos, Candidate.AbsolutePositionAsAddress^);
+        if (1.0 * DistSq) <= NearestSq then
+        begin
+          Distance := System.Sqrt(DistSq);
+          if Distance < Nearest then
+          begin
+            Nearest := Distance;
+            NearestSq := (1.0 * Nearest) * Nearest;
+            Result := Candidate;
+          end;
+        end;
+      end
+      else if 0 < Nearest then
+      begin
+        Nearest := 0;
+        NearestSq := 0;
+        Result := nil;
+      end;
+    end;
+  end;
+{$ELSE}
   if Obj <> nil then
     for I := 0 to GetCountGameObjects - 1 do
     begin
@@ -4895,6 +6873,7 @@ begin
         Result := TXGameObject(FGameObjects.List^[I]);
       end;
     end;
+{$ENDIF}
 end;
 { @end $7BE14C }
 
@@ -5076,8 +7055,59 @@ var
   A, B: TQuad;
   Distance: Single;
   I, J: Integer;
+{$IFDEF FPC}
+  Forward, Left, Right, FwdVec, LeftVec, RightVec, FrontPos, BackPos: TAffineVector;
+  HalfX, HalfY: Single;
+{$ENDIF}
 begin
   Result := 3.4e38;
+{$IFDEF FPC}
+  Forward := VectorNormalize(FTargetDirection);
+  Left := VectorNormalize(VectorRotateAroundY(Forward, Pi / 2));
+  Right := VectorNormalize(VectorRotateAroundY(Forward, -Pi / 2));
+  HalfX := (FGameObjectsGrid.MinX + FGameObjectsGrid.MaxX) / 2;
+  HalfY := (FGameObjectsGrid.MinY + FGameObjectsGrid.MaxY) / 2;
+  FwdVec := VectorScale(Forward, HalfY * FMinY);
+  LeftVec := VectorScale(Left, HalfX * FMinX);
+  RightVec := VectorScale(Right, HalfX * FMinX);
+  FrontPos := VectorAdd(FTargetPosition, FwdVec);
+  BackPos := VectorSubtract(FTargetPosition, FwdVec);
+  A[0] := VectorAdd(FrontPos, LeftVec);
+  A[1] := VectorAdd(FrontPos, RightVec);
+  A[2] := VectorAdd(BackPos, RightVec);
+  A[3] := VectorAdd(BackPos, LeftVec);
+
+  Forward := VectorNormalize(Other.FTargetDirection);
+  Left := VectorNormalize(VectorRotateAroundY(Forward, Pi / 2));
+  Right := VectorNormalize(VectorRotateAroundY(Forward, -Pi / 2));
+  HalfX := (Other.FGameObjectsGrid.MinX + Other.FGameObjectsGrid.MaxX) / 2;
+  HalfY := (Other.FGameObjectsGrid.MinY + Other.FGameObjectsGrid.MaxY) / 2;
+  FwdVec := VectorScale(Forward, HalfY * Other.FMinY);
+  LeftVec := VectorScale(Left, HalfX * Other.FMinX);
+  RightVec := VectorScale(Right, HalfX * Other.FMinX);
+  FrontPos := VectorAdd(Other.FTargetPosition, FwdVec);
+  BackPos := VectorSubtract(Other.FTargetPosition, FwdVec);
+  B[0] := VectorAdd(FrontPos, LeftVec);
+  B[1] := VectorAdd(FrontPos, RightVec);
+  B[2] := VectorAdd(BackPos, RightVec);
+  B[3] := VectorAdd(BackPos, LeftVec);
+
+  if IsPointInQuadrangle(A[0], A[1], A[2], A[3], B[0][0], B[0][2]) = 1 then
+    Result := 0
+  else if IsPointInQuadrangle(B[0], B[1], B[2], B[3], A[0][0], A[0][2]) = 1 then
+    Result := 0
+  else
+    for I := 0 to 3 do
+      for J := 0 to 3 do
+      begin
+        Distance := SegmentSegmentDistance(A[I], A[(I + 1) and 3], B[J], B[(J + 1) and 3]);
+        if Distance < Result then
+        begin
+          Result := Distance;
+          if Result = 0 then Exit;
+        end;
+      end;
+{$ELSE}
   A[0] := GetTopLeftCoordTarget;
   A[1] := GetTopRightCoordTarget;
   A[2] := GetBottomRightCoordTarget;
@@ -5098,6 +7128,7 @@ begin
         if Distance < Result then
           Result := Distance;
       end;
+{$ENDIF}
 end;
 { @end $7BE8D0 }
 
@@ -5138,10 +7169,67 @@ var
   A, B: TQuad;
   OtherDistance, Distance: Single;
   I, J: Integer;
+{$IFDEF FPC}
+  Forward, Left, Right, FwdVec, LeftVec, RightVec, FrontPos, BackPos: TAffineVector;
+  HalfX, HalfY: Single;
+{$ENDIF}
 begin
   Result := 3.4e38;
   FastCalcCentralPosition;
   Other.FastCalcCentralPosition;
+{$IFDEF FPC}
+  if FMovementGameObjects > 0 then
+    Forward := VectorNormalize(FDirection)
+  else
+    Forward := VectorNormalize(FTargetDirection);
+  Left := VectorNormalize(VectorRotateAroundY(Forward, Pi / 2));
+  Right := VectorNormalize(VectorRotateAroundY(Forward, -Pi / 2));
+  HalfX := (FGameObjectsGrid.MinX + FGameObjectsGrid.MaxX) / 2;
+  HalfY := (FGameObjectsGrid.MinY + FGameObjectsGrid.MaxY) / 2;
+  FwdVec := VectorScale(Forward, HalfY * FMinY);
+  LeftVec := VectorScale(Left, HalfX * FMinX);
+  RightVec := VectorScale(Right, HalfX * FMinX);
+  FrontPos := VectorAdd(FPosition, FwdVec);
+  BackPos := VectorSubtract(FPosition, FwdVec);
+  A[0] := VectorAdd(FrontPos, LeftVec);
+  A[1] := VectorAdd(FrontPos, RightVec);
+  A[2] := VectorAdd(BackPos, RightVec);
+  A[3] := VectorAdd(BackPos, LeftVec);
+
+  if Other.FMovementGameObjects > 0 then
+    Forward := VectorNormalize(Other.FDirection)
+  else
+    Forward := VectorNormalize(Other.FTargetDirection);
+  Left := VectorNormalize(VectorRotateAroundY(Forward, Pi / 2));
+  Right := VectorNormalize(VectorRotateAroundY(Forward, -Pi / 2));
+  HalfX := (Other.FGameObjectsGrid.MinX + Other.FGameObjectsGrid.MaxX) / 2;
+  HalfY := (Other.FGameObjectsGrid.MinY + Other.FGameObjectsGrid.MaxY) / 2;
+  FwdVec := VectorScale(Forward, HalfY * Other.FMinY);
+  LeftVec := VectorScale(Left, HalfX * Other.FMinX);
+  RightVec := VectorScale(Right, HalfX * Other.FMinX);
+  FrontPos := VectorAdd(Other.FPosition, FwdVec);
+  BackPos := VectorSubtract(Other.FPosition, FwdVec);
+  B[0] := VectorAdd(FrontPos, LeftVec);
+  B[1] := VectorAdd(FrontPos, RightVec);
+  B[2] := VectorAdd(BackPos, RightVec);
+  B[3] := VectorAdd(BackPos, LeftVec);
+
+  if IsPointInQuadrangle(A[0], A[1], A[2], A[3], B[0][0], B[0][2]) = 1 then
+    Result := 0
+  else if IsPointInQuadrangle(B[0], B[1], B[2], B[3], A[0][0], A[0][2]) = 1 then
+    Result := 0
+  else
+    for I := 0 to 3 do
+      for J := 0 to 3 do
+      begin
+        Distance := SegmentSegmentDistance(A[I], A[(I + 1) and 3], B[J], B[(J + 1) and 3]);
+        if Distance < Result then
+        begin
+          Result := Distance;
+          if Result = 0 then Exit;
+        end;
+      end;
+{$ELSE}
   A[0] := GetTopLeftCoord;
   A[1] := GetTopRightCoord;
   A[2] := GetBottomRightCoord;
@@ -5162,6 +7250,7 @@ begin
         if Distance < Result then
           Result := Distance;
       end;
+{$ENDIF}
 end;
 { @end $7BEB40 }
 
@@ -5331,9 +7420,35 @@ var
   RightPoint, LeftPoint, Left, Right, Direction: TAffineVector;
   HalfX, HalfY: Single;
   MinX, MaxX, MinY, MaxY: Integer;
+{$IFDEF FPC}
+  CosAngle, HalfWidth: Single;
+{$ENDIF}
 begin
   if Other <> nil then
   begin
+  {$IFDEF FPC}
+    MinX := FGameObjectsGrid.MinX;
+    MaxX := FGameObjectsGrid.MaxX;
+    HalfX := (MinX + MaxX) / 2;
+    HalfWidth := HalfX * FMinX;
+    CosAngle := Cos(OSWGeometry.DegToRad(Angle));
+    Direction := VectorNormalize(FDirection);
+    Right := VectorNormalize(VectorRotateAroundY(Direction, -Pi / 2));
+    RightPoint := VectorAdd(FPosition, VectorScale(Right, HalfWidth));
+    if VectorAngleCosine(Right, VectorSubtract(Other.FPosition, RightPoint)) >= CosAngle then
+      Result := rqLeft
+    else
+    begin
+      Left := VectorNormalize(VectorRotateAroundY(Direction, Pi / 2));
+      LeftPoint := VectorAdd(FPosition, VectorScale(Left, HalfWidth));
+      if VectorAngleCosine(Left, VectorSubtract(Other.FPosition, LeftPoint)) >= CosAngle then
+        Result := rqRight
+      else if VectorAngleCosine(Direction, VectorSubtract(Other.FPosition, FPosition)) >= 0 then
+        Result := rqFront
+      else
+        Result := rqBack;
+    end;
+  {$ELSE}
     MinX := FGameObjectsGrid.MinX;
     MaxX := FGameObjectsGrid.MaxX;
     MinY := FGameObjectsGrid.MinY;
@@ -5353,6 +7468,7 @@ begin
       Result := rqFront
     else
       Result := rqBack;
+  {$ENDIF}
   end
   else
     Result := rqFront;
@@ -5368,10 +7484,32 @@ var
   ForwardPoint, LeftPoint, RightPoint: TAffineVector;
   I: Integer;
   Group: TXGroup;
+{$IFDEF FPC}
+  EnemyCount, Base: Integer;
+  EnemyList: PPointerObjectList;
+{$ENDIF}
 begin
   Count := 0;
   Result := FPosition;
   Direction := NullVector;
+{$IFDEF FPC}
+  EnemyCount := FEnemyGroups.Count shr 2;
+  if EnemyCount > 0 then
+  begin
+    EnemyList := FEnemyGroups.List;
+    Base := 0;
+    for I := 0 to EnemyCount - 1 do
+    begin
+      Group := TXGroup(EnemyList^[Base]);
+      if (PSingle(@EnemyList^[Base + 1])^ <= EnemyRange) and (Group.FTagControl <> 8) then
+      begin
+        Direction := VectorAdd(VectorInvDirection(FPosition, Group.FPosition), Direction);
+        Inc(Count);
+      end;
+      Inc(Base, 4);
+    end;
+  end;
+{$ELSE}
   for I := 0 to CountOfEnemyGroup - 1 do
   begin
     Group := GetEnemyGroupHandle(I);
@@ -5381,6 +7519,7 @@ begin
       Count := Count + 1;
     end;
   end;
+{$ENDIF}
   if Count <> 0 then
     Direction := VectorNormalize(VectorScale(Direction, 1 / Count))
   else
@@ -5412,10 +7551,31 @@ function TXGroup.GetRadius: Single;
 var
   FrontLeft, FrontRight, BackLeft: TAffineVector;
   HalfWidth, HalfDepth: Single;
+{$IFDEF FPC}
+  Forward, Left, Right, FwdVec, LeftVec, FrontPos: TAffineVector;
+  HalfX, HalfY: Single;
+{$ENDIF}
 begin
+{$IFDEF FPC}
+  if FMovementGameObjects > 0 then
+    Forward := VectorNormalize(FDirection)
+  else
+    Forward := VectorNormalize(FTargetDirection);
+  Left := VectorNormalize(VectorRotateAroundY(Forward, Pi / 2));
+  Right := VectorNormalize(VectorRotateAroundY(Forward, -Pi / 2));
+  HalfX := (FGameObjectsGrid.MinX + FGameObjectsGrid.MaxX) / 2;
+  HalfY := (FGameObjectsGrid.MinY + FGameObjectsGrid.MaxY) / 2;
+  FwdVec := VectorScale(Forward, HalfY * FMinY);
+  LeftVec := VectorScale(Left, HalfX * FMinX);
+  FrontPos := VectorAdd(FPosition, FwdVec);
+  FrontLeft := VectorAdd(FrontPos, LeftVec);
+  FrontRight := VectorAdd(FrontPos, VectorScale(Right, HalfX * FMinX));
+  BackLeft := VectorAdd(VectorSubtract(FPosition, FwdVec), LeftVec);
+{$ELSE}
   FrontLeft := GetTopLeftCoord;
   FrontRight := GetTopRightCoord;
   BackLeft := GetBottomLeftCoord;
+{$ENDIF}
   HalfWidth := VectorDistance(FrontLeft, FrontRight) / 2;
   HalfDepth := VectorDistance(FrontLeft, BackLeft) / 2;
   Result := Sqrt(Sqr(HalfWidth) + Sqr(HalfDepth));
@@ -5473,6 +7633,10 @@ end;
 procedure TXGroup.GameObjectCollectingReached(GameObject: TXGameObject; Step: Integer);
 var
   Index, PointIndex: Integer;
+{$IFDEF FPC}
+  ObjList: PPointerObjectList;
+  MoveData: TXTrackPoint;
+{$ENDIF}
 begin
   if FMakeCollectingPoints then
   begin
@@ -5483,12 +7647,23 @@ begin
       FAlignIndex := FCollectingIndex;
       FUnitMinAlign := nil;
       FUnitMaxAlign := nil;
+    {$IFDEF FPC}
+      ObjList := FGameObjects.List;
+      for Index := 0 to FGameObjects.Count - 1 do
+      begin
+        MoveData := TXGameObject(ObjList^[Index]).FMoveData;
+        PointIndex := MoveData.GetCollectingIndex(Step);
+        if PointIndex >= 0 then
+          MoveData.SetCurrentPointIndexAfter(PointIndex);
+      end;
+    {$ELSE}
       for Index := 0 to FGameObjects.Count - 1 do
       begin
         PointIndex := TXGameObject(FGameObjects.Get(Index)).FMoveData.GetCollectingIndex(Step);
         if PointIndex >= 0 then
           TXGameObject(FGameObjects.List^[Index]).FMoveData.SetCurrentPointIndexAfter(PointIndex);
       end;
+    {$ENDIF}
       DoCollectingReached(Step);
     end;
   end;
@@ -5536,12 +7711,21 @@ end;
 procedure TXGroup.SetVisible(Visible: Boolean);
 var
   I: Integer;
+{$IFDEF FPC}
+  ObjList: PPointerObjectList;
+{$ENDIF}
 begin
   if Visible <> FVisible then
   begin
     FVisible := Visible;
+  {$IFDEF FPC}
+    ObjList := FGameObjects.List;
+    for I := 0 to FGameObjects.Count - 1 do
+      TXGameObject(ObjList^[I]).SetVisible(FVisible);
+  {$ELSE}
     for I := 0 to GetCountGameObjects - 1 do
       TXGameObject(FGameObjects.List^[I]).SetVisible(FVisible);
+  {$ENDIF}
   end;
 end;
 { @end $7BFF48 }
@@ -5638,14 +7822,29 @@ end;
 function TXGroups.GetGroupByName(Name: AnsiString): TXGroup;
 var
   I: Integer;
+{$IFDEF FPC}
+  Group: TXGroup;
+{$ENDIF}
 begin
   Result := nil;
+{$IFDEF FPC}
+  for I := 0 to Count - 1 do
+  begin
+    Group := GetItems(I);
+    if SameText(Group.FGroupName, Name) then
+    begin
+      Result := Group;
+      Break;
+    end;
+  end;
+{$ELSE}
   for I := 0 to Count - 1 do
     if SameText(GetItems(I).FGroupName, Name) then
     begin
       Result := GetItems(I);
       Break;
     end;
+{$ENDIF}
 end;
 { @end $7C0104 }
 
@@ -5665,8 +7864,47 @@ end;
 procedure TXGroups.DoProgress(const Times: TProgressTimes);
 var
   I: Integer;
+{$IFDEF FPC}
+  GroupCount: Integer;
+  DateTimeMgr: TXDateTimeManager;
+  ScaledDeltaMs: Double;
+  Group: TXGroup;
+  Remainder: Single;
+{$ENDIF}
 begin
+{$IFDEF FPC}
+  GroupCount := Count;
+  if GroupCount <= 0 then Exit;
+  DateTimeMgr := GetDateTimeManager;
+  if DateTimeMgr = nil then Exit;
+  ScaledDeltaMs := Times.DeltaTime * 1000 * DateTimeMgr.GetCurrentIntervalFactor;
+  for I := 0 to GroupCount - 1 do
+  begin
+    Group := GetItems(I);
+    if Group.FEnabled and Assigned(Group.FStateMachine) then
+    begin
+      Group.FDeltaTime := Group.FDeltaTime + ScaledDeltaMs / Group.FInterval;
+      if Group.FDeltaTime > 1 then
+      begin
+        Remainder := Frac(Group.FDeltaTime);
+        if Group.FStateMachine.FCurrentState <> nil then
+        begin
+          Group.StateMachineEvaluate;
+          DateTimeMgr := GetDateTimeManager;
+          if DateTimeMgr = nil then
+          begin
+            Group.FDeltaTime := Remainder;
+            Exit;
+          end;
+          ScaledDeltaMs := Times.DeltaTime * 1000 * DateTimeMgr.GetCurrentIntervalFactor;
+        end;
+        Group.FDeltaTime := Remainder;
+      end;
+    end;
+  end;
+{$ELSE}
   for I := 0 to Count - 1 do GetItems(I).DoProgress(Times);
+{$ENDIF}
 end;
 { @end $7C01A8 }
 
@@ -5708,12 +7946,23 @@ end;
 procedure TXGroups.GetGroupList(const Name: AnsiString; Groups: TList);
 var
   I: Integer;
+{$IFDEF FPC}
+  Group: TXGroup;
+{$ENDIF}
 begin
   if Groups <> nil then
   begin
     Groups.Clear;
+  {$IFDEF FPC}
+    for I := 0 to Count - 1 do
+    begin
+      Group := GetItems(I);
+      if CompareText(Group.FGroupName, Name) = 0 then Groups.Add(Group);
+    end;
+  {$ELSE}
     for I := 0 to Count - 1 do
       if CompareText(GetItems(I).GroupName, Name) = 0 then Groups.Add(GetItems(I));
+  {$ENDIF}
   end;
 end;
 

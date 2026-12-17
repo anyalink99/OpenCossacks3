@@ -90,10 +90,17 @@ function ApplicationFileIOCreate(AOwner: TComponent; Path: AnsiString; Recursive
 procedure ApplicationFileIOFree; // @unbound
 procedure ApplicationFileIOEnable(Files, Mods: Boolean); // @unbound
 procedure ApplicationFileIODisable(Files, Mods: Boolean); // @unbound
+procedure FileExistsCacheInvalidateAll;
 
 implementation
 
-uses OSWZipFile, {$IFDEF LINUX}LazFileUtils, {$ENDIF}debug{$IFDEF FPC}{$IFNDEF LINUX}, Windows, SyncObjs, XAssetCache{$ENDIF}{$ENDIF};
+{$IFDEF FPC}
+  {$IFNDEF LINUX}
+    {$DEFINE AFIO_FPC_WIN}
+  {$ENDIF}
+{$ENDIF}
+
+uses OSWZipFile, {$IFDEF LINUX}LazFileUtils, {$ENDIF}debug{$IFDEF AFIO_FPC_WIN}, Windows, SyncObjs, XAssetCache, XPortSettings{$ENDIF};
 
 var
   ActiveFileIO: TOSWApplicationFileIO = nil; // @addr $8F4D48
@@ -104,12 +111,173 @@ var
 {$IFDEF FPC}
 {$IFNDEF LINUX}
 const
-  cVfsAssetCacheIniName = 'cossacks.ini';
-  cVfsZipCachePrefix    = 'zip:';
+  cVfsAssetCacheIniName      = 'cossacks.ini';
+  cVfsZipCachePrefix         = 'zip:';
+  cFileExistsCacheSlots      = 16384;
+  cFileExistsCacheMask       = cFileExistsCacheSlots - 1;
+  cFileExistsCacheMaxEntries = 10240;
+  cInvalidFileAttributes     = DWORD($FFFFFFFF);
+
+type
+  TFileExistsCacheSlot = record
+    Hash: LongWord;
+    Key: AnsiString;
+    Exists: Boolean;
+    Occupied: Boolean;
+  end;
 
 var
   GAssetCacheInitState: LongInt = 0; { 0 = uninit, 1 = initialized, -1 = finalized }
   GAssetCacheInitLock: SyncObjs.TCriticalSection = nil;
+  GFileExistsCacheLock: TRTLCriticalSection;
+  GFileExistsCacheReady: Boolean = False;
+  GFileExistsCacheSlots: array of TFileExistsCacheSlot;
+  GFileExistsCacheCount: Integer = 0;
+  GFileExistsCacheGen: LongWord = 0;
+
+function NormalizeFileExistsKey(const Path: AnsiString; out NormKey: AnsiString;
+  out Hash: LongWord): Boolean;
+var
+  Len, StartIdx, I, OutLen: Integer;
+  Ch: AnsiChar;
+  H: LongWord;
+begin
+  Result := False;
+  NormKey := '';
+  Hash := 0;
+  Len := Length(Path);
+  if Len = 0 then
+    Exit;
+  StartIdx := 1;
+  while (StartIdx + 1 <= Len) and (Path[StartIdx] = '.') and
+        ((Path[StartIdx + 1] = '\') or (Path[StartIdx + 1] = '/')) do
+    Inc(StartIdx, 2);
+  if StartIdx > Len then
+    Exit;
+  SetLength(NormKey, Len - StartIdx + 1);
+  OutLen := 0;
+  H := $811C9DC5;
+  for I := StartIdx to Len do
+  begin
+    Ch := Path[I];
+    if Ch = '/' then
+      Ch := '\'
+    else if (Ch >= 'A') and (Ch <= 'Z') then
+      Ch := AnsiChar(Ord(Ch) + 32);
+    if (Ch = '\') and (OutLen > 1) and (NormKey[OutLen] = '\') then
+      Continue;
+    Inc(OutLen);
+    NormKey[OutLen] := Ch;
+    H := (H xor LongWord(Ord(Ch))) * $01000193;
+  end;
+  if OutLen = 0 then
+  begin
+    NormKey := '';
+    Exit;
+  end;
+  if OutLen <> Length(NormKey) then
+    SetLength(NormKey, OutLen);
+  Hash := H;
+  Result := True;
+end;
+
+procedure ClearFileExistsCacheLocked;
+var
+  I: Integer;
+begin
+  Inc(GFileExistsCacheGen);
+  if GFileExistsCacheCount = 0 then
+    Exit;
+  for I := 0 to High(GFileExistsCacheSlots) do
+  begin
+    if GFileExistsCacheSlots[I].Occupied then
+    begin
+      GFileExistsCacheSlots[I].Occupied := False;
+      GFileExistsCacheSlots[I].Exists := False;
+      GFileExistsCacheSlots[I].Hash := 0;
+      GFileExistsCacheSlots[I].Key := '';
+    end;
+  end;
+  GFileExistsCacheCount := 0;
+end;
+
+function CachedDiskFileExists(const FileName: AnsiString): Boolean;
+var
+  NormKey: AnsiString;
+  H, Slot, StartGen: LongWord;
+  Attrs: DWORD;
+begin
+  if FileName = '' then
+  begin
+    Result := False;
+    Exit;
+  end;
+  if (not gPortSettings.FastParserAndIO) or (not GFileExistsCacheReady) then
+  begin
+    Result := FastFileExists(FileName);
+    Exit;
+  end;
+  if not NormalizeFileExistsKey(FileName, NormKey, H) then
+  begin
+    Result := False;
+    Exit;
+  end;
+
+  EnterCriticalSection(GFileExistsCacheLock);
+  try
+    StartGen := GFileExistsCacheGen;
+    if Length(GFileExistsCacheSlots) > 0 then
+    begin
+      Slot := H and cFileExistsCacheMask;
+      while GFileExistsCacheSlots[Slot].Occupied do
+      begin
+        if (GFileExistsCacheSlots[Slot].Hash = H) and
+           (GFileExistsCacheSlots[Slot].Key = NormKey) then
+        begin
+          Result := GFileExistsCacheSlots[Slot].Exists;
+          Exit;
+        end;
+        Slot := (Slot + 1) and cFileExistsCacheMask;
+      end;
+    end;
+  finally
+    LeaveCriticalSection(GFileExistsCacheLock);
+  end;
+
+  Attrs := Windows.GetFileAttributesA(PAnsiChar(FileName));
+  Result := (Attrs <> cInvalidFileAttributes) and ((Attrs and FILE_ATTRIBUTE_DIRECTORY) = 0);
+
+  if gPortSettings.FastParserAndIO and GFileExistsCacheReady then
+  begin
+    EnterCriticalSection(GFileExistsCacheLock);
+    try
+      if GFileExistsCacheGen <> StartGen then
+        Exit;
+      if Length(GFileExistsCacheSlots) = 0 then
+        SetLength(GFileExistsCacheSlots, cFileExistsCacheSlots);
+      if GFileExistsCacheCount >= cFileExistsCacheMaxEntries then
+        ClearFileExistsCacheLocked;
+      Slot := H and cFileExistsCacheMask;
+      while GFileExistsCacheSlots[Slot].Occupied do
+      begin
+        if (GFileExistsCacheSlots[Slot].Hash = H) and
+           (GFileExistsCacheSlots[Slot].Key = NormKey) then
+        begin
+          GFileExistsCacheSlots[Slot].Exists := Result;
+          Exit;
+        end;
+        Slot := (Slot + 1) and cFileExistsCacheMask;
+      end;
+      GFileExistsCacheSlots[Slot].Hash := H;
+      GFileExistsCacheSlots[Slot].Key := NormKey;
+      GFileExistsCacheSlots[Slot].Exists := Result;
+      GFileExistsCacheSlots[Slot].Occupied := True;
+      Inc(GFileExistsCacheCount);
+    finally
+      LeaveCriticalSection(GFileExistsCacheLock);
+    end;
+  end;
+end;
 
 function IsReadOnlyFileMode(Mode: Word): Boolean;
 begin
@@ -281,6 +449,20 @@ end;
 {$ENDIF}
 {$ENDIF}
 
+procedure FileExistsCacheInvalidateAll;
+begin
+  {$IFDEF AFIO_FPC_WIN}
+  if not GFileExistsCacheReady then
+    Exit;
+  EnterCriticalSection(GFileExistsCacheLock);
+  try
+    ClearFileExistsCacheLocked;
+  finally
+    LeaveCriticalSection(GFileExistsCacheLock);
+  end;
+  {$ENDIF}
+end;
+
 { @routine $4C3128 OSWExtractFileName }
 function OSWExtractFileName(const FileName: AnsiString): AnsiString;
 var
@@ -305,6 +487,9 @@ begin
   InvalidateVfsAssetCache(FileName);
   {$ENDIF}{$ENDIF}
   Result := {$IFDEF LINUX}DeleteFileUTF8{$ELSE}SysUtils.DeleteFile{$ENDIF}(FileName);
+  {$IFDEF AFIO_FPC_WIN}
+  FileExistsCacheInvalidateAll;
+  {$ENDIF}
 end;
 
 { @routine $4C3180 OSWRenameFile }
@@ -315,6 +500,9 @@ begin
   InvalidateVfsAssetCache(NewName);
   {$ENDIF}{$ENDIF}
   Result := {$IFDEF LINUX}RenameFileUTF8{$ELSE}RenameFile{$ENDIF}(OldName, NewName);
+  {$IFDEF AFIO_FPC_WIN}
+  FileExistsCacheInvalidateAll;
+  {$ENDIF}
 end;
 { @end $4C3180 }
 
@@ -418,7 +606,10 @@ begin
   IsReadOnly := IsReadOnlyFileMode(Mode);
   FromPak := False;
   if not IsReadOnly then
-    InvalidateVfsAssetCache(FileName)
+  begin
+    InvalidateVfsAssetCache(FileName);
+    FileExistsCacheInvalidateAll;
+  end
   else
   begin
     Result := TryOpenFromVfsAssetCache(FileName);
@@ -455,7 +646,9 @@ begin
       end;
     end;
     {$IFDEF FPC}{$IFNDEF LINUX}
-    if IsReadOnly and (Result <> nil) then
+    if not IsReadOnly then
+      FileExistsCacheInvalidateAll
+    else if Result <> nil then
       Result := TryStoreInVfsAssetCache(FileName, Result, FromPak);
     {$ENDIF}{$ENDIF}
   except
@@ -481,7 +674,10 @@ begin
   FromPak := False;
   ZipKey := '';
   if not IsReadOnly then
-    InvalidateVfsAssetCache(FileName)
+  begin
+    InvalidateVfsAssetCache(FileName);
+    FileExistsCacheInvalidateAll;
+  end
   else
   begin
     NormKey := NormalizeAssetCacheKey(FileName);
@@ -523,7 +719,9 @@ begin
     if ((Mode and fmOpenWrite) = 0){$IFDEF FPC} and ((Mode and fmCreate) <> fmCreate){$ENDIF} and TZipFile.IsZipStream(Result) then
       Result := TOSWZipReader.Create(Result, True);
     {$IFDEF FPC}{$IFNDEF LINUX}
-    if IsReadOnly and (Result <> nil) and (ZipKey <> '') and
+    if not IsReadOnly then
+      FileExistsCacheInvalidateAll
+    else if (Result <> nil) and (ZipKey <> '') and
        ((not (Result is TOSWZipReader)) or (TOSWZipReader(Result).FData <> nil)) then
       Result := TryStoreInVfsAssetCache(ZipKey, Result, FromPak);
     {$ENDIF}{$ENDIF}
@@ -547,7 +745,10 @@ begin
   IsReadOnly := IsReadOnlyFileMode(Mode);
   FromPak := False;
   if not IsReadOnly then
-    InvalidateVfsAssetCache(FileName)
+  begin
+    InvalidateVfsAssetCache(FileName);
+    FileExistsCacheInvalidateAll;
+  end
   else
   begin
     Result := TryOpenFromVfsAssetCache(FileName);
@@ -585,7 +786,9 @@ begin
       end;
     end;
     {$IFDEF FPC}{$IFNDEF LINUX}
-    if IsReadOnly and (Result <> nil) then
+    if not IsReadOnly then
+      FileExistsCacheInvalidateAll
+    else if Result <> nil then
       Result := TryStoreInVfsAssetCache(FileName, Result, FromPak);
     {$ENDIF}{$ENDIF}
   except
@@ -615,7 +818,7 @@ begin
     if not Result then
     begin
       if Assigned(ActiveFileIO) then Result := ActiveFileIO.GetFileStreamExists(FileName);
-      if not Result then Result := FastFileExists(FileName);
+      if not Result then Result := {$IFDEF AFIO_FPC_WIN}CachedDiskFileExists(FileName){$ELSE}FastFileExists(FileName){$ENDIF};
     end;
     {$IFNDEF UTILITY}if not Result then eLog('FileStreamExists: ' + FileName){$ENDIF};
   end;
@@ -666,6 +869,7 @@ destructor TOSWApplicationFileIO.Destroy;
 begin
   {$IFDEF FPC}{$IFNDEF LINUX}
   ClearVfsAssetCache;
+  FileExistsCacheInvalidateAll;
   {$ENDIF}{$ENDIF}
   if ActiveFileIO = Self then ActiveFileIO := nil;
   FPaks.Free;
@@ -684,6 +888,7 @@ begin
   FMods.Reload;
   {$IFDEF FPC}{$IFNDEF LINUX}
   ClearVfsAssetCache;
+  FileExistsCacheInvalidateAll;
   {$ENDIF}{$ENDIF}
 end;
 { @end $4C3960 }
@@ -706,7 +911,7 @@ end;
 { @routine $4C39A8 TOSWApplicationFileIO_GetFileStreamExists }
 function TOSWApplicationFileIO.GetFileStreamExists(const FileName: AnsiString): Boolean;
 begin
-  Result := FastFileExists(FileName);
+  Result := {$IFDEF AFIO_FPC_WIN}CachedDiskFileExists(FileName){$ELSE}FastFileExists(FileName){$ENDIF};
   if not Result then Result := FPaks.FilePackage(FileName) <> nil;
 end;
 { @end $4C39A8 }
@@ -837,6 +1042,7 @@ begin
     Stream.Free;
     {$IFDEF FPC}{$IFNDEF LINUX}
     InvalidateVfsAssetCache(FileName);
+    FileExistsCacheInvalidateAll;
     {$ENDIF}{$ENDIF}
   end;
 end;
@@ -915,10 +1121,24 @@ initialization
   DecimalSeparator := ',';
   {$IFDEF FPC}{$IFNDEF LINUX}
   GAssetCacheInitLock := SyncObjs.TCriticalSection.Create;
+  InitializeCriticalSection(GFileExistsCacheLock);
+  GFileExistsCacheReady := True;
   {$ENDIF}{$ENDIF}
 // @unit-finalization $4C3FC0
 finalization
   {$IFDEF FPC}{$IFNDEF LINUX}
+  if GFileExistsCacheReady then
+  begin
+    GFileExistsCacheReady := False;
+    EnterCriticalSection(GFileExistsCacheLock);
+    try
+      GFileExistsCacheSlots := nil;
+      GFileExistsCacheCount := 0;
+    finally
+      LeaveCriticalSection(GFileExistsCacheLock);
+    end;
+    DeleteCriticalSection(GFileExistsCacheLock);
+  end;
   InterlockedExchange(GAssetCacheInitState, -1);
   FreeAndNil(GAssetCacheInitLock);
   {$ENDIF}{$ENDIF}
