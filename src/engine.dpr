@@ -22,7 +22,7 @@ program engine;
 uses
   {$IFDEF LINUX}cthreads, Interfaces,{$ELSE}{$IFDEF FPC}Interfaces, {$ENDIF}{$IFNDEF CPUX86_64}FastMM4, FastMove, Fastcode, dsDep, {$ENDIF}Windows,{$ENDIF}
   debug, Forms, OSWGPUExport, OSWApplicationFileIO, SysUtils,
-  {$IFDEF FPC}Math, XLCLFormCompat, {$IFNDEF LINUX}XCrashGuard, XDisplayModern, {$ENDIF}{$ENDIF}
+  {$IFDEF FPC}Math, XLCLFormCompat, {$IFNDEF LINUX}XCrashGuard, XDisplayModern, XDiagnostics, XAutoUpdater, {$ENDIF}{$ENDIF}
   {$IFNDEF LINUX}ShellAPI, {$IFNDEF CPUX86_64}XRegDep, {$ENDIF}{$ENDIF}OSWProduct, XProject, WinMain;
 
 var
@@ -76,6 +76,7 @@ begin
   CrashCfg.CatchFirstChanceFatal := False;
   CrashCfg.WriteMiniDump := True;
   InstallCrashGuard(CrashCfg);
+  DiagRunStartupAudit;
   {$ENDIF}
   {$ENDIF}
   {$IFNDEF LINUX}
@@ -157,6 +158,10 @@ begin
       except
       end;
       gAppMutex := 0;
+    end;
+    try
+      DiagFlushLog;
+    except
     end;
     try
       LogFileClose;

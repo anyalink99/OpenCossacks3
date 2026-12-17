@@ -5672,6 +5672,40 @@ begin
   end;
 end;
 
+procedure ComputeScaledAnimRange(CurItem: TXLODActorItem; AnimStart, AnimEnd: Integer;
+  out First, Last: Integer); inline;
+var
+  ScaleF: Integer;
+begin
+  ScaleF := CurItem.FScaleFrames;
+  if ScaleF <= 1 then
+  begin
+    First := AnimStart;
+    Last := AnimEnd;
+    if Last < First then Last := First;
+  end
+  else
+  begin
+    First := (AnimStart + (ScaleF - 1)) div ScaleF;
+    Last := (AnimEnd - (ScaleF - 1)) div ScaleF;
+    if Last < First then
+    begin
+      First := AnimStart div ScaleF;
+      Last := AnimEnd div ScaleF;
+      if Last < First then Last := First;
+    end;
+  end;
+end;
+
+function IsGameObjectIdleStanding(Obj: TXGameObject; Proxy: TXLODProxyActor): Boolean; inline;
+begin
+  Result :=
+    (Obj <> nil) and (Proxy <> nil) and
+    ((Obj.FMoveData = nil) or ((Obj.FMoveData.FMode = mmNone) and (not Obj.FMoveData.FMoveFlag))) and
+    (Obj.FStateTargetObject = nil) and
+    ((Proxy.FAnimationMode = aamLoop) or (Proxy.FAnimationMode = aamNone));
+end;
+
 function TrySubmitSkinnedProxyForInstancing(
   var RCI: TRenderContextInfo;
   Proxy: TXLODProxyActor;
@@ -5680,17 +5714,23 @@ function TrySubmitSkinnedProxyForInstancing(
   HasCustColor: Boolean;
   const CustColor: TVector;
   ProjScale: Single;
-  TimeFactor: Single): TInstSubmitResult;
+  TimeFactor: Single;
+  TexId: Cardinal;
+  AlphaTest: Single;
+  IsIdleStanding: Boolean;
+  TotalVisibleSkinned: Integer): TInstSubmitResult;
 var
   Master: TXLODActor;
   Col: TXLODActorCollection;
   LODList: PPointerObjectList;
   LODIdx, K, IntervalVal, RawNextFrame: Integer;
   FrameCnt, Steps, Span: Integer;
-  NewDelta, Remainder: Single;
-  UseFastAnim: Boolean;
+  NewDelta, Remainder, BoundsDiag, Scale2: Single;
+  UseFastAnim, PoseValid, UseBillboard, BillOk: Boolean;
+  LodLevel, Frame, Following, QuantStep, First, Last, PoseRow: Integer;
   AnimItem, CurItem: TXLODActorItem;
   AnimMeshes, Meshes: TMeshObjectList;
+  Skinned: TSkinnedMeshObject;
 begin
   Result := isrFallback;
   if (Proxy = nil) or (not Proxy.FVisible) then
@@ -5874,6 +5914,57 @@ begin
   end;
 
   RawNextFrame := ComputeProxyNextFrame(Proxy);
+  if (TObject(Meshes.List^[0]) is TSkinnedMeshObject) then
+  begin
+    Skinned := TSkinnedMeshObject(Meshes.List^[0]);
+    if (Skinned.BoneFrames <> nil) and (Skinned.BoneFrames.Count > 0) and
+       (Skinned.BoneFrames.Count <= GPU_BONE_ATLAS_MAX_BONES) and
+       GpuInstancerFindSkinnedMesh(Skinned, 0, BoundsDiag) then
+    begin
+      ComputeSkinnedInstLodAndPoseKey(
+        Skinned, CurItem, ModelMat, Dist2, BoundsDiag, ProjScale,
+        Proxy.AnimationStartFrame, Proxy.AnimationEndFrame,
+        Proxy.FCurrentFrame, RawNextFrame, Proxy.FFrameDelta,
+        RCI.IgnoreMaterials, RCI.DrawState = dsPrinting,
+        LodLevel, Frame, Following, QuantStep, PoseValid);
+      if not PoseValid then Exit;
+
+      ComputeScaledAnimRange(CurItem, Proxy.AnimationStartFrame, Proxy.AnimationEndFrame, First, Last);
+      Scale2 := ModelMat[0, 0] * ModelMat[0, 0] +
+                ModelMat[0, 1] * ModelMat[0, 1] +
+                ModelMat[0, 2] * ModelMat[0, 2];
+      GpuInstancerAdjustSkinnedLodAndPose(
+        gPortSettings.AnimDetailMode, gPortSettings.UnitLodMode, gPortSettings.FastGraphicsMode,
+        gPortSettings.AutoSkinnedLod, RCI.DrawState = dsPrinting, RCI.IgnoreMaterials,
+        IsIdleStanding, Dist2, BoundsDiag, Scale2, ProjScale,
+        First, Last, Skinned.FrameCount, TotalVisibleSkinned,
+        LodLevel, Frame, Following, QuantStep, UseBillboard);
+
+      if UseBillboard then
+      begin
+        BillOk := GpuInstancerSubmitSkinnedBillboardCached(
+          Skinned, 0, TexId, ModelMat, HasCustColor, CustColor);
+        if not BillOk then
+        begin
+          PoseRow := GpuInstancerLookupBonePose(Skinned, Frame, Following, QuantStep);
+          BillOk := GpuInstancerSubmitSkinnedBillboard(
+            Skinned, 0, TexId, AlphaTest, PoseRow, ModelMat, HasCustColor, CustColor);
+        end;
+        if BillOk then
+        begin
+          Result := isrSubmitted;
+          Exit;
+        end;
+      end;
+
+      if Master.SubmitPreparedSkinnedInstanced(
+           Skinned, Skinned.BoneFrames.Count, LodLevel, Frame, Following, QuantStep,
+           ModelMat, HasCustColor, CustColor) then
+        Result := isrSubmitted;
+      Exit;
+    end;
+  end;
+
   if Master.TrySubmitInstancedSkinnedMesh(
        RCI, CurItem, ModelMat, Dist2,
        Proxy.AnimationStartFrame, Proxy.AnimationEndFrame,
@@ -5947,7 +6038,7 @@ type
     Status: TPreparedSkinnedStatus;
     HasCustColor: Boolean;
     PostFlags: Byte;
-    Pad0: Byte;
+    UseBillboard: Boolean;
   end;
 
   PPreparedSkinnedInstArray = ^TPreparedSkinnedInstArray;
@@ -5980,6 +6071,11 @@ type
     DefaultCustColor: TVector;
     ProjScale: Single;
     TimeFactor: Single;
+    AnimDetailMode: Integer;
+    UnitLodMode: Integer;
+    FastGraphicsMode: Integer;
+    TotalVisibleSkinned: Integer;
+    AutoSkinnedLod: Boolean;
   end;
 
 var
@@ -6012,12 +6108,13 @@ var
   WorldPosPtr: PVector4f;
   Idx, ProxyFLOD, CacheColFLOD, CacheLODMax, CacheMeshFLOD, CacheMeshLODIdx, LODIdx, K: Integer;
   BoneCount, CacheBoneCount, InstCustColIdx, IntervalVal, FrameCnt, CacheFrameCnt, Steps, Span: Integer;
-  RawNextFrame, LodLevel, Frame, Following, QuantStep: Integer;
-  Dist2, BoundsDiag, CacheBoundsDiag, SX, SY, SZ, Radius, NewDelta, Remainder, ProjScale, TimeFactorMs: Single;
+  RawNextFrame, LodLevel, Frame, Following, QuantStep, First, Last: Integer;
+  AnimDetailMode, UnitLodMode, FastGraphicsMode, TotalVisibleSkinned: Integer;
+  Dist2, BoundsDiag, CacheBoundsDiag, SX, SY, SZ, Scale2, Radius, NewDelta, Remainder, ProjScale, TimeFactorMs: Single;
   D, CustColor, DefaultCustColor, CacheDynCust: TVector;
   SavedCulling: TOSWVisibilityCulling;
-  PartIsIdentity, IgnoreMaterials, IsPrinting, HasDynUniforms, HasDefaultCustColor, DispatchHighlights: Boolean;
-  RenderSelf, HasCustColor, HasChildren, HasEffects, NeedAnim, DoFastStep, PoseValid: Boolean;
+  PartIsIdentity, IgnoreMaterials, IsPrinting, HasDynUniforms, HasDefaultCustColor, DispatchHighlights, AutoSkinnedLod: Boolean;
+  RenderSelf, HasCustColor, HasChildren, HasEffects, NeedAnim, DoFastStep, PoseValid, UseBillboard, IsIdle: Boolean;
   CacheColValid, CacheMeshValid, CacheDynValid, CacheDynHasCust: Boolean;
   PostFlags: Byte;
 begin
@@ -6036,6 +6133,11 @@ begin
   DefaultCustColor := Ctx^.DefaultCustColor;
   ProjScale := Ctx^.ProjScale;
   TimeFactorMs := Ctx^.TimeFactor * 1000.0;
+  AnimDetailMode := Ctx^.AnimDetailMode;
+  UnitLodMode := Ctx^.UnitLodMode;
+  FastGraphicsMode := Ctx^.FastGraphicsMode;
+  TotalVisibleSkinned := Ctx^.TotalVisibleSkinned;
+  AutoSkinnedLod := Ctx^.AutoSkinnedLod;
 
   CacheColMaster := nil;
   CacheColFLOD := -1;
@@ -6441,6 +6543,18 @@ begin
     if not PoseValid then
       Continue;
 
+    ComputeScaledAnimRange(CurItem, Proxy.AnimationStartFrame, Proxy.AnimationEndFrame, First, Last);
+    Scale2 := MatPtr^[0, 0] * MatPtr^[0, 0] +
+              MatPtr^[0, 1] * MatPtr^[0, 1] +
+              MatPtr^[0, 2] * MatPtr^[0, 2];
+    IsIdle := IsGameObjectIdleStanding(Obj, Proxy);
+    GpuInstancerAdjustSkinnedLodAndPose(
+      AnimDetailMode, UnitLodMode, FastGraphicsMode, AutoSkinnedLod,
+      IsPrinting, IgnoreMaterials, IsIdle,
+      Dist2, BoundsDiag, Scale2, ProjScale,
+      First, Last, Skinned.FrameCount, TotalVisibleSkinned,
+      LodLevel, Frame, Following, QuantStep, UseBillboard);
+
     Slot^.ModelMat := MatPtr^;
     Slot^.CustColor := CustColor;
     Slot^.Master := Master;
@@ -6456,6 +6570,7 @@ begin
     if HasEffects then PostFlags := PostFlags or PREP_FLAG_EFFECTS;
     if HasChildren then PostFlags := PostFlags or PREP_FLAG_CHILDREN;
     Slot^.PostFlags := PostFlags;
+    Slot^.UseBillboard := UseBillboard;
     Slot^.Status := psReady;
   end;
 end;
@@ -6470,7 +6585,10 @@ function TrySubmitSpaceChildSkinnedInstanced(
   const DefaultCustColor: TVector;
   ProjScale: Single;
   TimeFactor: Single;
-  DispatchHighlights: Boolean): TInstSubmitResult;
+  DispatchHighlights: Boolean;
+  TexId: Cardinal;
+  AlphaTest: Single;
+  TotalVisibleSkinned: Integer): TInstSubmitResult;
 var
   Obj: TXGameObject;
   Proxy: TXLODProxyActor;
@@ -6541,7 +6659,8 @@ begin
       Obj.RebuildMatrix;
     Result := TrySubmitSkinnedProxyForInstancing(
       RCI, Obj.FActor, Obj.FMatrix^, Child.FViewDistance,
-      HasCustColor, CustColor, ProjScale, TimeFactor);
+      HasCustColor, CustColor, ProjScale, TimeFactor,
+      TexId, AlphaTest, IsGameObjectIdleStanding(Obj, Obj.FActor), TotalVisibleSkinned);
 
     if (Result = isrSubmitted) and DispatchHighlights then
       DispatchInstancedHighlightEffects(Obj);
@@ -6569,7 +6688,8 @@ begin
       Proxy.RebuildMatrix;
     Result := TrySubmitSkinnedProxyForInstancing(
       RCI, Proxy, Proxy.FMatrix^, Child.FViewDistance,
-      False, XYZWHmgVector, ProjScale, TimeFactor);
+      False, XYZWHmgVector, ProjScale, TimeFactor,
+      TexId, AlphaTest, False, TotalVisibleSkinned);
   end;
 end;
 
@@ -6810,9 +6930,9 @@ var
   PoseGen, PoseHash: Cardinal;
   PoseEntry: PSkinnedPoseL1Entry;
   SlotSkinned: TSkinnedMeshObject;
-  SlotFrame, SlotFollowing, SlotQuant, PoseRow, TriCount: Integer;
+  SlotFrame, SlotFollowing, SlotQuant, PoseRow, TriCount, TotalVisSkinned: Integer;
   TriSum, BoneSum, LerpCnt, NonLerpCnt: Integer;
-  Submitted: Boolean;
+  Submitted, BillOk: Boolean;
   {$ENDIF}
   {$ENDIF}
 begin
@@ -6913,7 +7033,7 @@ begin
     else if RCI.IgnoreMaterials or (RCI.States.AppliedShader = nil) then
       CanInstance := GpuInstancerIsAvailable;
   end;
-  if CanInstance and (Mat <> nil) and (Mat.Material <> nil) then
+  if (CanInstance or UseSkinnedInstancing) and (Mat <> nil) and (Mat.Material <> nil) then
   begin
     if (not Mat.Material.Texture.Disabled) and (Mat.Material.Texture.TextureHandle <> nil) then
       TexId := Mat.Material.Texture.TextureHandle.Handle;
@@ -6939,6 +7059,9 @@ begin
   DispatchHighlights := (not RCI.IgnoreMaterials) and (RCI.DrawState <> dsPrinting) and (RCI.States.DrawState = 0);
   if UseSkinnedInstancing then
   begin
+    TotalVisSkinned := GpuInstancerGetVisibleSkinnedUnitCount;
+    if ObjCount > TotalVisSkinned then
+      TotalVisSkinned := ObjCount;
     DoAnimAudit := (not RCI.IgnoreMaterials) and ScriptPerfWantsAnimAudit;
     if DoAnimAudit then
       ScriptPerfBeginAnimAuditFrame;
@@ -6965,6 +7088,11 @@ begin
       PrepCtx.DefaultCustColor := DefaultCustColor;
       PrepCtx.ProjScale := CamProjScale;
       PrepCtx.TimeFactor := TimeFactor;
+      PrepCtx.AnimDetailMode := gPortSettings.AnimDetailMode;
+      PrepCtx.UnitLodMode := gPortSettings.UnitLodMode;
+      PrepCtx.FastGraphicsMode := gPortSettings.FastGraphicsMode;
+      PrepCtx.TotalVisibleSkinned := TotalVisSkinned;
+      PrepCtx.AutoSkinnedLod := gPortSettings.AutoSkinnedLod;
       FramePoolParallelFor(ObjCount, 64, @MatPoolSkinnedPrepWorker, @PrepCtx);
 
       if not DoAnimAudit then
@@ -6990,47 +7118,66 @@ begin
                 SlotFrame := PrepSlot^.Frame;
                 SlotFollowing := PrepSlot^.Following;
                 SlotQuant := PrepSlot^.QuantStep;
-                PoseHash := (Cardinal((PtrUInt(SlotSkinned) shr 6) and $FFFF) +
-                  Cardinal(SlotFrame) + (Cardinal(SlotFollowing) shl 5) +
-                  Cardinal(SlotQuant) * 19) and SKINNED_POSE_L1_MASK;
-                PoseEntry := @gSkinnedPoseL1[PoseHash];
-                if (PoseEntry^.Gen = PoseGen) and
-                   (PoseEntry^.Skinned = Pointer(SlotSkinned)) and
-                   (PoseEntry^.Frame = SlotFrame) and
-                   (PoseEntry^.Following = SlotFollowing) and
-                   (PoseEntry^.QuantStep = SlotQuant) then
+                BillOk := False;
+                if PrepSlot^.UseBillboard then
                 begin
-                  Submitted := GpuInstancerSubmitSkinnedMesh(
-                    SlotSkinned, 0, PrepSlot^.LodLevel, PoseEntry^.PoseRow,
-                    PrepSlot^.HasCustColor, PrepSlot^.ModelMat, PrepSlot^.CustColor, TriCount);
-                  if Submitted then
+                  BillOk := GpuInstancerSubmitSkinnedBillboardCached(
+                    SlotSkinned, 0, TexId, PrepSlot^.ModelMat,
+                    PrepSlot^.HasCustColor, PrepSlot^.CustColor);
+                  if not BillOk then
                   begin
-                    TriSum := TriSum + TriCount;
-                    BoneSum := BoneSum + PrepSlot^.BoneCount;
-                    if SlotQuant > 0 then
-                      Inc(LerpCnt)
-                    else
-                      Inc(NonLerpCnt);
+                    PoseRow := GpuInstancerLookupBonePose(SlotSkinned, SlotFrame, SlotFollowing, SlotQuant);
+                    BillOk := GpuInstancerSubmitSkinnedBillboard(
+                      SlotSkinned, 0, TexId, AlphaTest, PoseRow,
+                      PrepSlot^.ModelMat, PrepSlot^.HasCustColor, PrepSlot^.CustColor);
                   end;
-                end
+                end;
+                if BillOk then
+                  Submitted := True
                 else
                 begin
-                  Submitted := PrepSlot^.Master.SubmitPreparedSkinnedInstanced(
-                    SlotSkinned, PrepSlot^.BoneCount, PrepSlot^.LodLevel,
-                    SlotFrame, SlotFollowing, SlotQuant,
-                    PrepSlot^.ModelMat, PrepSlot^.HasCustColor, PrepSlot^.CustColor);
-                  if Submitted then
+                  PoseHash := (Cardinal((PtrUInt(SlotSkinned) shr 6) and $FFFF) +
+                    Cardinal(SlotFrame) + (Cardinal(SlotFollowing) shl 5) +
+                    Cardinal(SlotQuant) * 19) and SKINNED_POSE_L1_MASK;
+                  PoseEntry := @gSkinnedPoseL1[PoseHash];
+                  if (PoseEntry^.Gen = PoseGen) and
+                     (PoseEntry^.Skinned = Pointer(SlotSkinned)) and
+                     (PoseEntry^.Frame = SlotFrame) and
+                     (PoseEntry^.Following = SlotFollowing) and
+                     (PoseEntry^.QuantStep = SlotQuant) then
                   begin
-                    AnySkinnedInstanced := True;
-                    PoseRow := GpuInstancerGetLastSubmittedPoseRow;
-                    if PoseRow >= 0 then
+                    Submitted := GpuInstancerSubmitSkinnedMesh(
+                      SlotSkinned, 0, PrepSlot^.LodLevel, PoseEntry^.PoseRow,
+                      PrepSlot^.HasCustColor, PrepSlot^.ModelMat, PrepSlot^.CustColor, TriCount);
+                    if Submitted then
                     begin
-                      PoseEntry^.Skinned := Pointer(SlotSkinned);
-                      PoseEntry^.Frame := SlotFrame;
-                      PoseEntry^.Following := SlotFollowing;
-                      PoseEntry^.QuantStep := SlotQuant;
-                      PoseEntry^.PoseRow := PoseRow;
-                      PoseEntry^.Gen := PoseGen;
+                      TriSum := TriSum + TriCount;
+                      BoneSum := BoneSum + PrepSlot^.BoneCount;
+                      if SlotQuant > 0 then
+                        Inc(LerpCnt)
+                      else
+                        Inc(NonLerpCnt);
+                    end;
+                  end
+                  else
+                  begin
+                    Submitted := PrepSlot^.Master.SubmitPreparedSkinnedInstanced(
+                      SlotSkinned, PrepSlot^.BoneCount, PrepSlot^.LodLevel,
+                      SlotFrame, SlotFollowing, SlotQuant,
+                      PrepSlot^.ModelMat, PrepSlot^.HasCustColor, PrepSlot^.CustColor);
+                    if Submitted then
+                    begin
+                      AnySkinnedInstanced := True;
+                      PoseRow := GpuInstancerGetLastSubmittedPoseRow;
+                      if PoseRow >= 0 then
+                      begin
+                        PoseEntry^.Skinned := Pointer(SlotSkinned);
+                        PoseEntry^.Frame := SlotFrame;
+                        PoseEntry^.Following := SlotFollowing;
+                        PoseEntry^.QuantStep := SlotQuant;
+                        PoseEntry^.PoseRow := PoseRow;
+                        PoseEntry^.Gen := PoseGen;
+                      end;
                     end;
                   end;
                 end;
@@ -7083,7 +7230,8 @@ begin
               Child := TXSpaceChild(ObjList^[I]);
               SubmitRes := TrySubmitSpaceChildSkinnedInstanced(
                 RCI, Child, SavedCulling, HasDynUniforms, InstCustColIdx,
-                HasDefaultCustColor, DefaultCustColor, CamProjScale, TimeFactor, DispatchHighlights);
+                HasDefaultCustColor, DefaultCustColor, CamProjScale, TimeFactor,
+                DispatchHighlights, TexId, AlphaTest, TotalVisSkinned);
               if SubmitRes = isrSubmitted then
                 AnySkinnedInstanced := True
               else if SubmitRes <> isrSkipped then
@@ -7118,6 +7266,40 @@ begin
           case PrepSlot^.Status of
             psReady:
               begin
+                BillOk := False;
+                if PrepSlot^.UseBillboard then
+                begin
+                  BillOk := GpuInstancerSubmitSkinnedBillboardCached(
+                    PrepSlot^.Skinned, 0, TexId, PrepSlot^.ModelMat,
+                    PrepSlot^.HasCustColor, PrepSlot^.CustColor);
+                  if not BillOk then
+                  begin
+                    PoseRow := GpuInstancerLookupBonePose(
+                      PrepSlot^.Skinned, PrepSlot^.Frame, PrepSlot^.Following, PrepSlot^.QuantStep);
+                    BillOk := GpuInstancerSubmitSkinnedBillboard(
+                      PrepSlot^.Skinned, 0, TexId, AlphaTest, PoseRow,
+                      PrepSlot^.ModelMat, PrepSlot^.HasCustColor, PrepSlot^.CustColor);
+                  end;
+                end;
+                if BillOk then
+                begin
+                  if PrepSlot^.PostFlags <> 0 then
+                  begin
+                    if (PrepSlot^.PostFlags and PREP_FLAG_EFFECTS) <> 0 then
+                      DispatchInstancedHighlightEffects(PrepSlot^.Obj);
+                    if (PrepSlot^.PostFlags and PREP_FLAG_CHILDREN) <> 0 then
+                    begin
+                      Child := TXSpaceChild(ObjList^[I]);
+                      if SavedCulling <> vcNone then
+                      begin
+                        if Child.FCachedInsideFrustum then RCI.VisibilityCulling := vcNone
+                        else RCI.VisibilityCulling := SavedCulling;
+                      end;
+                      PrepSlot^.Obj.RequestRenderChildren(RCI);
+                    end;
+                  end;
+                  Continue;
+                end;
                 if PrepSlot^.Master.SubmitPreparedSkinnedInstanced(
                      PrepSlot^.Skinned, PrepSlot^.BoneCount, PrepSlot^.LodLevel,
                      PrepSlot^.Frame, PrepSlot^.Following, PrepSlot^.QuantStep,
@@ -7194,7 +7376,8 @@ begin
               Child := TXSpaceChild(ObjList^[I]);
               SubmitRes := TrySubmitSpaceChildSkinnedInstanced(
                 RCI, Child, SavedCulling, HasDynUniforms, InstCustColIdx,
-                HasDefaultCustColor, DefaultCustColor, CamProjScale, TimeFactor, DispatchHighlights);
+                HasDefaultCustColor, DefaultCustColor, CamProjScale, TimeFactor,
+                DispatchHighlights, TexId, AlphaTest, TotalVisSkinned);
               if SubmitRes = isrSubmitted then
               begin
                 AnySkinnedInstanced := True;
@@ -7223,7 +7406,8 @@ begin
         Child := TXSpaceChild(ObjList^[I]);
         SubmitRes := TrySubmitSpaceChildSkinnedInstanced(
           RCI, Child, SavedCulling, HasDynUniforms, InstCustColIdx,
-          HasDefaultCustColor, DefaultCustColor, CamProjScale, TimeFactor, DispatchHighlights);
+          HasDefaultCustColor, DefaultCustColor, CamProjScale, TimeFactor,
+          DispatchHighlights, TexId, AlphaTest, TotalVisSkinned);
         if SubmitRes = isrSubmitted then
         begin
           AnySkinnedInstanced := True;
@@ -7248,7 +7432,8 @@ begin
         Child := TXSpaceChild(ObjList^[I]);
         SubmitRes := TrySubmitSpaceChildSkinnedInstanced(
           RCI, Child, SavedCulling, HasDynUniforms, InstCustColIdx,
-          HasDefaultCustColor, DefaultCustColor, CamProjScale, TimeFactor, DispatchHighlights);
+          HasDefaultCustColor, DefaultCustColor, CamProjScale, TimeFactor,
+          DispatchHighlights, TexId, AlphaTest, TotalVisSkinned);
         if SubmitRes = isrSubmitted then
         begin
           AnySkinnedInstanced := True;
@@ -7634,6 +7819,14 @@ var
   Target: TXShaderTarget;
 begin
   Water := TXRenderTree(FParent.FParent).FTerrain.WaterManager;
+  {$IFDEF FPC}{$IFNDEF LINUX}
+  if (GetPortSettings^.FastGraphicsMode >= 1) and (RCI.DrawState <> dsPrinting) then
+  begin
+    if (Water <> nil) and (Water.Shader <> nil) then
+      Water.Shader.ReflectionActive := False;
+    Exit;
+  end;
+  {$ENDIF}{$ENDIF}
   if (RCI.States.DrawState <> 1) or RCI.IgnoreMaterials or (Water = nil) or
     (Water.Quality < wrmHigh) or (RCI.DrawState = dsPrinting) or
     {$IFDEF CPUX86_64}{$IFDEF FPC}(vWaterQuadsRenderCount <= 0) or (FRenderChildren.Count <= 0) or{$ENDIF}{$ENDIF}
@@ -7707,6 +7900,15 @@ var
   {$ENDIF}{$ENDIF}
 begin
   {$IFDEF FPC}
+  {$IFNDEF LINUX}
+  if (GetPortSettings^.FastGraphicsMode >= 1) and (RCI.DrawState <> dsPrinting) then
+  begin
+    Water := TXRenderTree(FParent.FParent).FTerrain.WaterManager;
+    if (Water <> nil) and (Water.Shader <> nil) then
+      Water.Shader.ReflectionActive := False;
+    Exit;
+  end;
+  {$ENDIF}
   {$IFDEF CPUX86_64}
   if vWaterQuadsRenderCount <= 0 then Exit;
   Water := TXRenderTree(FParent.FParent).FTerrain.WaterManager;
@@ -7837,6 +8039,10 @@ var
   ObjList: PPointerObjectList;
   {$ENDIF}
 begin
+  {$IFDEF FPC}{$IFNDEF LINUX}
+  if (GetPortSettings^.FastGraphicsMode >= 2) and (RCI.DrawState <> dsPrinting) then
+    Exit;
+  {$ENDIF}{$ENDIF}
   SavedDepthWrite := RCI.States.DepthWriteMask;
   RCI.States.SetDepthWriteMask(False);
   {$IFDEF FPC}
@@ -8162,7 +8368,7 @@ var
   TexId, InstProgram, InstSkinnedProgram: Cardinal;
   AlphaTest, CamProjScale, TimeFactor, Dist2, DX, DY, DZ: Single;
   InstViewLoc, InstProjLoc, InstVertColLoc, InstCustColLoc, InstCustColIdx: Integer;
-  InstBoneTexLoc, InstBoneTexInvSizeLoc, FlushedBatches: Integer;
+  InstBoneTexLoc, InstBoneTexInvSizeLoc, FlushedBatches, TotalVisSkinned: Integer;
   ActiveLightShader: TXLightShader;
   ActiveCustomShader: TXCustomShader;
   DynItems: TPersistentObjectListAccess;
@@ -8269,7 +8475,7 @@ begin
     else if RCI.IgnoreMaterials or (RCI.States.AppliedShader = nil) then
       CanInstance := GpuInstancerIsAvailable;
   end;
-  if CanInstance and (Mat <> nil) and (Mat.Material <> nil) then
+  if (CanInstance or UseSkinnedInstancing) and (Mat <> nil) and (Mat.Material <> nil) then
   begin
     if (not Mat.Material.Texture.Disabled) and (Mat.Material.Texture.TextureHandle <> nil) then
       TexId := Mat.Material.Texture.TextureHandle.Handle;
@@ -8292,6 +8498,13 @@ begin
     end;
   end;
   DispatchHighlights := (not RCI.IgnoreMaterials) and (RCI.DrawState <> dsPrinting) and (RCI.States.DrawState = 0);
+  TotalVisSkinned := 0;
+  if UseSkinnedInstancing then
+  begin
+    TotalVisSkinned := GpuInstancerGetVisibleSkinnedUnitCount;
+    if ObjCount > TotalVisSkinned then
+      TotalVisSkinned := ObjCount;
+  end;
   if UseSkinnedInstancing and (ActiveManager <> nil) then
     TimeFactor := ActiveManager.GetCurrentIntervalFactor
   else
@@ -8317,7 +8530,8 @@ begin
         Dist2 := DX * DX + DY * DY + DZ * DZ;
         if UseSkinnedInstancing then
           SubmitRes := TrySubmitSkinnedProxyForInstancing(
-            RCI, Obj.FActor, MatPtr^, Dist2, False, CustColor, CamProjScale, TimeFactor)
+            RCI, Obj.FActor, MatPtr^, Dist2, False, CustColor, CamProjScale, TimeFactor,
+            TexId, AlphaTest, IsGameObjectIdleStanding(Obj, Obj.FActor), TotalVisSkinned)
         else
           SubmitRes := TrySubmitProxyForInstancing(
             RCI, Obj.FActor, MatPtr^, Dist2,
@@ -8349,7 +8563,8 @@ begin
               Dist2 := DX * DX + DY * DY + DZ * DZ;
               if UseSkinnedInstancing then
                 SubmitRes := TrySubmitSkinnedProxyForInstancing(
-                  RCI, Obj.FActor, MatPtr^, Dist2, HasCustColor, CustColor, CamProjScale, TimeFactor)
+                  RCI, Obj.FActor, MatPtr^, Dist2, HasCustColor, CustColor, CamProjScale, TimeFactor,
+                  TexId, AlphaTest, IsGameObjectIdleStanding(Obj, Obj.FActor), TotalVisSkinned)
               else
                 SubmitRes := TrySubmitProxyForInstancing(
                   RCI, Obj.FActor, MatPtr^, Dist2,
@@ -8372,7 +8587,8 @@ begin
           Dist2 := DX * DX + DY * DY + DZ * DZ;
           if UseSkinnedInstancing then
             SubmitRes := TrySubmitSkinnedProxyForInstancing(
-              RCI, Obj.FActor, MatPtr^, Dist2, HasCustColor, CustColor, CamProjScale, TimeFactor)
+              RCI, Obj.FActor, MatPtr^, Dist2, HasCustColor, CustColor, CamProjScale, TimeFactor,
+              TexId, AlphaTest, IsGameObjectIdleStanding(Obj, Obj.FActor), TotalVisSkinned)
           else
             SubmitRes := TrySubmitProxyForInstancing(
               RCI, Obj.FActor, MatPtr^, Dist2,
@@ -8714,7 +8930,7 @@ var
   UseFastQuad, Intersects, UseGLSL, LSSMApplied: Boolean;
   ShadowMap: TXShadowMap;
   {$IFNDEF LINUX}
-  ColCount, RowCount, TotalSectors, ColOff, RowOff, BaseIdx, RowFirst, RowLast: Integer;
+  ColCount, RowCount, TotalSectors, ColOff, RowOff, BaseIdx, RowFirst, RowLast, FlushedBillboards: Integer;
   FlagVal: Byte;
   CullCtx: TParallelSectorCullCtx;
   TrackCullPerf, PartIsIdentity: Boolean;
@@ -9318,6 +9534,13 @@ begin
         if FOverlayPool <> nil then FRenderStamp := SavedRenderStamp;
         if not LSSMApplied then
           ShadowMap.ApplyLSSM(RCI, ShaderSuspended, TextureDisabled, ShaderID, ShaderType, Target);
+        {$IFNDEF LINUX}
+        if GpuInstancerFlushBillboards(FlushedBillboards) and (FlushedBillboards > 0) then
+        begin
+          Inc(vMeshesRenderCount);
+          vMeshesTriangleCount := vMeshesTriangleCount + (FlushedBillboards * 2);
+        end;
+        {$ENDIF}
       end
       else
       begin

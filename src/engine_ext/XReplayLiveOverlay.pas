@@ -246,7 +246,12 @@ type
     ocSettingsRow6,
     ocSettingsRow7,
     ocSettingsRow8,
-    ocSettingsRow9
+    ocSettingsRow9,
+    ocInstallWarnOpenDir,
+    ocInstallWarnContinue,
+    ocInstallWarnExit,
+    ocUpdateBannerApply,
+    ocUpdateBannerDismiss
   );
 
   TReplayLiveOverlay = class
@@ -268,6 +273,7 @@ type
     FToastStartMs: Int64;
     FToastDurationMs: Int64;
     FUseExternalSettingsPanel: Boolean;
+    FInstallWarnDismissed: Boolean;
     { Smooth 250ms-throttled FPS/Perf display state }
     FSmoothFps: Double;
     FSmoothFrameMs: Double;
@@ -287,6 +293,13 @@ type
     FSettingsCloseRect: TOverlayRect;
     FSettingsSaveRect: TOverlayRect;
     FSettingsRowRects: array[0..SETTING_ROW_COUNT - 1] of TOverlayRect;
+    FInstallWarnRect: TOverlayRect;
+    FInstallWarnOpenDirRect: TOverlayRect;
+    FInstallWarnContinueRect: TOverlayRect;
+    FInstallWarnExitRect: TOverlayRect;
+    FUpdateBannerRect: TOverlayRect;
+    FUpdateBannerApplyRect: TOverlayRect;
+    FUpdateBannerDismissRect: TOverlayRect;
     FLayoutW: Integer;
     FLayoutH: Integer;
     FLayoutCollapsed: Boolean;
@@ -317,10 +330,13 @@ type
     function ReplayBarFontId: Integer;
     function IsSettingsVisible: Boolean;
     function IsSettingsDocked: Boolean;
+    function IsInstallWarnVisible: Boolean;
     procedure EnsureLayout(ViewportW, ViewportH: Integer);
     procedure RefreshHudMetricsIfDue;
     function HitTestReplayBar(X, Y: Integer): TOverlayControlId;
     function HitTestSettingsPanel(X, Y: Integer): TOverlayControlId;
+    function HitTestInstallWarn(X, Y: Integer): TOverlayControlId;
+    function HitTestUpdateBanner(X, Y: Integer): TOverlayControlId;
     function ComputeScrubberNorm(X: Integer): Double;
     function EffectiveTotalTimeSec: Double;
     function EffectiveCurrentTimeSec: Double;
@@ -337,6 +353,8 @@ type
     procedure RenderFpsBadge;
     procedure RenderSettingsPanel;
     procedure RenderToast;
+    procedure RenderUpdateBanner;
+    procedure RenderInstallWarningOverlay;
     {$ENDIF}
   public
     constructor Create;
@@ -471,7 +489,8 @@ implementation
 
 {$IFDEF OVERLAY_WIN64_GL}
 uses
-  Windows, XPortSettings, XBuiltinMods, XScriptPerfTelemetry;
+  Windows, ShellAPI, XPortSettings, XBuiltinMods, XScriptPerfTelemetry,
+  XDiagnostics, XAutoUpdater;
 {$ENDIF}
 
 var
@@ -3144,6 +3163,7 @@ begin
   FToastText := '';
   FToastStartMs := 0;
   FToastDurationMs := 0;
+  FInstallWarnDismissed := False;
   FSmoothFps := 60.0;
   FSmoothFrameMs := 16.6;
   FDisplayFps := 60;
@@ -3358,6 +3378,11 @@ begin
             (not FState.ShowSettingsPanel);
 end;
 
+function TReplayLiveOverlay.IsInstallWarnVisible: Boolean;
+begin
+  Result := (not FInstallWarnDismissed) and DiagHasCriticalInstallIssues;
+end;
+
 procedure TReplayLiveOverlay.SetPerfMetrics(Fps, FrameTimeMs: Double;
   MemoryMB: Integer; Jit64Active: Boolean);
 begin
@@ -3557,6 +3582,9 @@ var
   PadX, CurX, Row2Y, BtnH, Gap, SpeedGap, DivZone: Single;
   ColW, ColH, CollapseW, CollapseH, TrackH: Single;
   PanelW, PanelH, PanelX, PanelY: Single;
+  WarnW, WarnH, WarnX, WarnY, WarnBtnY, WarnBtnH, WarnGap: Single;
+  WarnOpenW, WarnContW, WarnExitW, WarnRowW, WarnRowX: Single;
+  UpdW, UpdH, UpdX, UpdY, UpdBtnH, UpdApplyW, UpdDismissW, UpdBtnY: Single;
   Docked: Boolean;
   I: Integer;
   Ctrl: TOverlayControlId;
@@ -3719,6 +3747,62 @@ begin
   for I := 0 to SETTING_ROW_COUNT - 1 do
     FSettingsRowRects[I] := MakeOverlayRect(PanelX + 12.0, PanelY + 48.0 + I * 33.0,
       PanelW - 24.0, 30.0);
+
+  { Full-screen Installation Integrity Warning modal layout (~760x480 scaled) }
+  WarnW := Round(760.0 * S);
+  if WarnW > ViewportW - 32.0 then
+    WarnW := ViewportW - 32.0;
+  if WarnW < 460.0 then
+    WarnW := 460.0;
+  WarnH := Round(480.0 * S);
+  if WarnH > ViewportH - 32.0 then
+    WarnH := ViewportH - 32.0;
+  if WarnH < 320.0 then
+    WarnH := 320.0;
+  WarnX := Int((ViewportW - WarnW) * 0.5);
+  WarnY := Int((ViewportH - WarnH) * 0.5);
+  if WarnX < 8.0 then WarnX := 8.0;
+  if WarnY < 8.0 then WarnY := 8.0;
+  FInstallWarnRect := MakeOverlayRect(WarnX, WarnY, WarnW, WarnH);
+
+  WarnBtnH := Round(34.0 * S);
+  WarnGap := Round(14.0 * S);
+  WarnBtnY := WarnY + WarnH - WarnBtnH - Round(18.0 * S);
+  WarnOpenW := Round(236.0 * S);
+  WarnContW := Round(206.0 * S);
+  WarnExitW := Round(132.0 * S);
+  WarnRowW := WarnOpenW + WarnContW + WarnExitW + WarnGap * 2.0;
+  if WarnRowW > WarnW - Round(32.0 * S) then
+  begin
+    WarnRowW := WarnW - Round(32.0 * S);
+    WarnOpenW := Int((WarnRowW - WarnGap * 2.0) * 0.42);
+    WarnContW := Int((WarnRowW - WarnGap * 2.0) * 0.35);
+    WarnExitW := WarnRowW - WarnGap * 2.0 - WarnOpenW - WarnContW;
+  end;
+  WarnRowX := WarnX + Int((WarnW - WarnRowW) * 0.5);
+  FInstallWarnOpenDirRect  := MakeOverlayRect(WarnRowX, WarnBtnY, WarnOpenW, WarnBtnH);
+  FInstallWarnContinueRect := MakeOverlayRect(WarnRowX + WarnOpenW + WarnGap, WarnBtnY, WarnContW, WarnBtnH);
+  FInstallWarnExitRect     := MakeOverlayRect(WarnRowX + WarnOpenW + WarnContW + WarnGap * 2.0, WarnBtnY, WarnExitW, WarnBtnH);
+
+  { Top-center GitHub Auto-Update Banner (~560x54 scaled) }
+  UpdW := Round(560.0 * S);
+  if UpdW > ViewportW - 24.0 then
+    UpdW := ViewportW - 24.0;
+  if UpdW < 340.0 then
+    UpdW := 340.0;
+  UpdH := Round(54.0 * S);
+  UpdX := Int((ViewportW - UpdW) * 0.5);
+  UpdY := Round(10.0 * S);
+  FUpdateBannerRect := MakeOverlayRect(UpdX, UpdY, UpdW, UpdH);
+
+  UpdBtnH := Round(28.0 * S);
+  UpdBtnY := UpdY + Int((UpdH - UpdBtnH) * 0.5);
+  UpdDismissW := Round(86.0 * S);
+  UpdApplyW := Round(106.0 * S);
+  FUpdateBannerDismissRect := MakeOverlayRect(UpdX + UpdW - Round(12.0 * S) - UpdDismissW,
+    UpdBtnY, UpdDismissW, UpdBtnH);
+  FUpdateBannerApplyRect := MakeOverlayRect(FUpdateBannerDismissRect.X - Round(8.0 * S) - UpdApplyW,
+    UpdBtnY, UpdApplyW, UpdBtnH);
 end;
 
 function TReplayLiveOverlay.HitTestReplayBar(X, Y: Integer): TOverlayControlId;
@@ -3790,6 +3874,77 @@ begin
       Exit;
     end;
   end;
+end;
+
+function IsUpdateBannerShown(InstallWarnVisible: Boolean; out Snap: TUpdaterSnapshot): Boolean;
+begin
+  Snap := UpdaterGetSnapshot;
+  Result := (not InstallWarnVisible) and (not Snap.Dismissed) and
+            (Snap.State in [usUpdateAvailable, usDownloading, usReadyToApply, usError]);
+end;
+
+function TruncateOverlayTextUtf8(FontId: Integer; const Text: AnsiString; MaxW: Single): AnsiString;
+var
+  Idx, NextIdx, LastGood: Integer;
+  Cand: AnsiString;
+begin
+  if (Text = '') or (MaxW <= 12.0) then
+  begin
+    Result := '';
+    Exit;
+  end;
+  if C3UIMeasureText(FontId, Text) <= MaxW then
+  begin
+    Result := Text;
+    Exit;
+  end;
+  LastGood := 0;
+  Idx := 1;
+  while Idx <= Length(Text) do
+  begin
+    NextIdx := Idx;
+    DecodeUtf8Next(Text, NextIdx);
+    if NextIdx <= Idx then
+      Break;
+    Cand := Copy(Text, 1, NextIdx - 1) + '...';
+    if C3UIMeasureText(FontId, Cand) > MaxW then
+      Break;
+    LastGood := NextIdx - 1;
+    Idx := NextIdx;
+  end;
+  if LastGood > 0 then
+    Result := Copy(Text, 1, LastGood) + '...'
+  else
+    Result := '...';
+end;
+
+function TReplayLiveOverlay.HitTestInstallWarn(X, Y: Integer): TOverlayControlId;
+begin
+  Result := ocNone;
+  if not IsInstallWarnVisible then
+    Exit;
+  if PtInOverlayRect(FInstallWarnOpenDirRect, X, Y) then
+    Result := ocInstallWarnOpenDir
+  else if PtInOverlayRect(FInstallWarnContinueRect, X, Y) then
+    Result := ocInstallWarnContinue
+  else if PtInOverlayRect(FInstallWarnExitRect, X, Y) then
+    Result := ocInstallWarnExit;
+end;
+
+function TReplayLiveOverlay.HitTestUpdateBanner(X, Y: Integer): TOverlayControlId;
+var
+  Snap: TUpdaterSnapshot;
+begin
+  Result := ocNone;
+  if not IsUpdateBannerShown(IsInstallWarnVisible, Snap) then
+    Exit;
+  if not PtInOverlayRect(FUpdateBannerRect, X, Y) then
+    Exit;
+  if (Snap.State = usUpdateAvailable) and PtInOverlayRect(FUpdateBannerApplyRect, X, Y) then
+    Result := ocUpdateBannerApply
+  else if (Snap.State in [usUpdateAvailable, usError]) and
+          PtInOverlayRect(FUpdateBannerDismissRect, X, Y) then
+    Result := ocUpdateBannerDismiss;
 end;
 
 function TReplayLiveOverlay.ComputeScrubberNorm(X: Integer): Double;
@@ -4065,11 +4220,23 @@ begin
 end;
 
 function TReplayLiveOverlay.HandleMouseMove(X, Y: Integer): Boolean;
+var
+  UpdSnap: TUpdaterSnapshot;
 begin
   EnsureLayout(FViewportW, FViewportH);
   FMouseX := X;
   FMouseY := Y;
   Result := False;
+
+  { Modal Installation Integrity Warning consumes all mouse input while open }
+  if IsInstallWarnVisible then
+  begin
+    FIsDraggingScrubber := False;
+    FScrubberHoverActive := False;
+    FHoveredControl := HitTestInstallWarn(X, Y);
+    Result := True;
+    Exit;
+  end;
 
   { Active scrubber drag consumes all mouse moves }
   if FIsDraggingScrubber then
@@ -4085,6 +4252,15 @@ begin
     FScrubberHoverActive := True;
     FScrubberHoverNorm := FDragNorm;
     FHoveredControl := ocScrubber;
+    Result := True;
+    Exit;
+  end;
+
+  { Top-center GitHub Auto-Update Banner hover }
+  if IsUpdateBannerShown(False, UpdSnap) and PtInOverlayRect(FUpdateBannerRect, X, Y) then
+  begin
+    FScrubberHoverActive := False;
+    FHoveredControl := HitTestUpdateBanner(X, Y);
     Result := True;
     Exit;
   end;
@@ -4137,11 +4313,60 @@ var
   Hit: TOverlayControlId;
   SpeedIdx: Integer;
   OverBar: Boolean;
+  UpdSnap: TUpdaterSnapshot;
+  OpenVerbW, ExeDirW: UnicodeString;
 begin
   EnsureLayout(FViewportW, FViewportH);
   FMouseX := X;
   FMouseY := Y;
   Result := False;
+
+  { Modal Installation Integrity Warning consumes all clicks while open }
+  if IsInstallWarnVisible then
+  begin
+    Result := True;
+    if Button = OVERLAY_MOUSE_LEFT then
+    begin
+      Hit := HitTestInstallWarn(X, Y);
+      FHoveredControl := Hit;
+      case Hit of
+        ocInstallWarnOpenDir:
+          begin
+            OpenVerbW := 'open';
+            ExeDirW := DiagGetExeDirWide;
+            if ExeDirW <> '' then
+              ShellExecuteW(0, PWideChar(OpenVerbW), PWideChar(ExeDirW), nil, nil, SW_SHOWNORMAL);
+          end;
+        ocInstallWarnContinue:
+          begin
+            FInstallWarnDismissed := True;
+            FHoveredControl := ocNone;
+          end;
+        ocInstallWarnExit:
+          begin
+            DiagFlushLog;
+            Windows.ExitProcess(0);
+          end;
+      end;
+    end;
+    Exit;
+  end;
+
+  { Top-center GitHub Auto-Update Banner clicks }
+  if IsUpdateBannerShown(False, UpdSnap) and PtInOverlayRect(FUpdateBannerRect, X, Y) then
+  begin
+    Result := True;
+    if Button = OVERLAY_MOUSE_LEFT then
+    begin
+      Hit := HitTestUpdateBanner(X, Y);
+      FHoveredControl := Hit;
+      if Hit = ocUpdateBannerApply then
+        UpdaterStartDownloadAndApply
+      else if Hit = ocUpdateBannerDismiss then
+        UpdaterDismiss;
+    end;
+    Exit;
+  end;
 
   { Fallback settings panel mouse handling }
   if IsSettingsVisible then
@@ -4232,11 +4457,18 @@ end;
 function TReplayLiveOverlay.HandleMouseUp(X, Y: Integer; Button: Integer): Boolean;
 var
   FinalNorm: Double;
+  UpdSnap: TUpdaterSnapshot;
 begin
   EnsureLayout(FViewportW, FViewportH);
   FMouseX := X;
   FMouseY := Y;
   Result := False;
+
+  if IsInstallWarnVisible then
+  begin
+    Result := True;
+    Exit;
+  end;
 
   if FIsDraggingScrubber and (Button = OVERLAY_MOUSE_LEFT) then
   begin
@@ -4250,6 +4482,12 @@ begin
     FIsDraggingScrubber := False;
     FDragNorm := FinalNorm;
     TriggerSeekNorm(FinalNorm, True);
+    Result := True;
+    Exit;
+  end;
+
+  if IsUpdateBannerShown(False, UpdSnap) and PtInOverlayRect(FUpdateBannerRect, X, Y) then
+  begin
     Result := True;
     Exit;
   end;
@@ -4283,6 +4521,18 @@ var
   WasBreakdown: Boolean;
 begin
   Result := False;
+
+  { Modal Installation Integrity Warning captures Escape and blocks game keys }
+  if IsInstallWarnVisible then
+  begin
+    if Key = OVERLAY_VK_ESCAPE then
+    begin
+      FInstallWarnDismissed := True;
+      FHoveredControl := ocNone;
+    end;
+    Result := True;
+    Exit;
+  end;
 
   { Global overlay hotkeys }
   if (Key = OVERLAY_VK_F10) and (not FUseExternalSettingsPanel) then
@@ -4520,6 +4770,11 @@ begin
     ocSettingsSave:              Result := FSettingsSaveRect;
     ocSettingsRow0..ocSettingsRow9:
       Result := FSettingsRowRects[Ord(ControlId) - Ord(ocSettingsRow0)];
+    ocInstallWarnOpenDir:        Result := FInstallWarnOpenDirRect;
+    ocInstallWarnContinue:       Result := FInstallWarnContinueRect;
+    ocInstallWarnExit:           Result := FInstallWarnExitRect;
+    ocUpdateBannerApply:         Result := FUpdateBannerApplyRect;
+    ocUpdateBannerDismiss:       Result := FUpdateBannerDismissRect;
   else
     Result := MakeOverlayRect(0, 0, 0, 0);
   end;
@@ -5062,9 +5317,320 @@ begin
     C3_GOLD_R, C3_GOLD_G, C3_GOLD_B, Alpha, True);
 end;
 
+procedure TReplayLiveOverlay.RenderUpdateBanner;
+var
+  Snap: TUpdaterSnapshot;
+  IsRu: Boolean;
+  S, PadX, TextY, BarX, BarY, BarW, BarH, FillW, RightLimit, MaxTextW: Single;
+  TitleText, RightText, BtnApplyLbl, BtnDismissLbl, VerStr: AnsiString;
+  DownMB, TotMB: Double;
+  TrackRect: TOverlayRect;
+begin
+  if not IsUpdateBannerShown(IsInstallWarnVisible, Snap) then
+    Exit;
+
+  IsRu := (GetPortUILang = ulRu);
+  S := FUIScale;
+  if S < 1.0 then S := 1.0;
+  PadX := Round(14.0 * S);
+
+  C3UIDrawDarkOakPanel(FUpdateBannerRect, 0.96);
+  C3UIDrawHLine(FUpdateBannerRect.X + 4.0, FUpdateBannerRect.X + FUpdateBannerRect.W - 4.0,
+    FUpdateBannerRect.Y + 3.0, C3_SUBGOLD_R, C3_SUBGOLD_G, C3_SUBGOLD_B, 0.72);
+
+  VerStr := Snap.LatestVersion;
+  if (Length(VerStr) > 0) and ((VerStr[1] = 'v') or (VerStr[1] = 'V')) then
+    Delete(VerStr, 1, 1);
+
+  case Snap.State of
+    usUpdateAvailable:
+      begin
+        if IsRu then
+        begin
+          TitleText := 'Доступно обновление OpenCossacks3 v' + VerStr;
+          BtnApplyLbl := 'Обновить';
+          BtnDismissLbl := 'Позже';
+        end
+        else
+        begin
+          TitleText := 'OpenCossacks3 v' + VerStr + ' available';
+          BtnApplyLbl := 'Update';
+          BtnDismissLbl := 'Later';
+        end;
+        MaxTextW := (FUpdateBannerApplyRect.X - Round(10.0 * S)) - (FUpdateBannerRect.X + PadX);
+        TitleText := TruncateOverlayTextUtf8(C3UI_FONT_BODY, TitleText, MaxTextW);
+        TextY := FUpdateBannerRect.Y + (FUpdateBannerRect.H - C3UILineHeight(C3UI_FONT_BODY)) * 0.5 - 0.5;
+        C3UIDrawText(C3UI_FONT_BODY, FUpdateBannerRect.X + PadX, TextY, TitleText,
+          C3_GOLD_R, C3_GOLD_G, C3_GOLD_B, 1.0, True);
+
+        C3UIDrawButton(FUpdateBannerApplyRect, BtnApplyLbl, C3UI_FONT_SMALL,
+          FHoveredControl = ocUpdateBannerApply, False, True, 1.0);
+        C3UIDrawButton(FUpdateBannerDismissRect, BtnDismissLbl, C3UI_FONT_SMALL,
+          FHoveredControl = ocUpdateBannerDismiss, False, False, 1.0);
+      end;
+
+    usDownloading:
+      begin
+        if IsRu then
+          TitleText := 'Загрузка обновления... ' + AnsiString(IntToStr(Snap.DownloadPercent)) + '%'
+        else
+          TitleText := 'Downloading update... ' + AnsiString(IntToStr(Snap.DownloadPercent)) + '%';
+
+        TextY := FUpdateBannerRect.Y + Round(8.0 * S);
+        C3UIDrawText(C3UI_FONT_BODY, FUpdateBannerRect.X + PadX, TextY, TitleText,
+          C3_GOLD_R, C3_GOLD_G, C3_GOLD_B, 1.0, True);
+
+        if Snap.BytesTotal > 0 then
+        begin
+          DownMB := Snap.BytesDownloaded / (1024.0 * 1024.0);
+          TotMB := Snap.BytesTotal / (1024.0 * 1024.0);
+          RightText := FormatOverlayFloat1(DownMB) + ' / ' + FormatOverlayFloat1(TotMB) +
+            ' ' + C3UILocalizeMBUnit;
+          C3UIDrawTextRight(C3UI_FONT_SMALL, FUpdateBannerRect.X + FUpdateBannerRect.W - PadX,
+            TextY + Round(2.0 * S), RightText, C3_TEXT_R, C3_TEXT_G, C3_TEXT_B, 0.95, True);
+        end;
+
+        BarX := FUpdateBannerRect.X + PadX;
+        BarW := FUpdateBannerRect.W - PadX * 2.0;
+        BarH := Round(10.0 * S);
+        BarY := FUpdateBannerRect.Y + FUpdateBannerRect.H - BarH - Round(10.0 * S);
+        TrackRect := MakeOverlayRect(BarX, BarY, BarW, BarH);
+        C3UIDrawFilledRect(TrackRect.X, TrackRect.Y, TrackRect.W, TrackRect.H,
+          C3_TRACK_R, C3_TRACK_G, C3_TRACK_B, 0.98);
+        C3UIDrawRectBorder(TrackRect.X, TrackRect.Y, TrackRect.W, TrackRect.H,
+          C3_BRONZE_R, C3_BRONZE_G, C3_BRONZE_B, 0.85);
+        FillW := (TrackRect.W - 2.0) * ClampDouble(Snap.DownloadPercent / 100.0, 0.0, 1.0);
+        if FillW > 0.5 then
+          C3UIDrawGradientRectV(TrackRect.X + 1.0, TrackRect.Y + 1.0, FillW, TrackRect.H - 2.0,
+            C3_FILL_TOP_R, C3_FILL_TOP_G, C3_FILL_TOP_B, 0.98,
+            C3_FILL_BOT_R, C3_FILL_BOT_G, C3_FILL_BOT_B, 0.98);
+      end;
+
+    usReadyToApply:
+      begin
+        if IsRu then
+          TitleText := 'Применение обновления и перезапуск...'
+        else
+          TitleText := 'Applying update and restarting...';
+        C3UIDrawTextCentered(C3UI_FONT_BODY, FUpdateBannerRect, TitleText,
+          C3_GOLD_R, C3_GOLD_G, C3_GOLD_B, 1.0, True);
+      end;
+
+    usError:
+      begin
+        if IsRu then
+        begin
+          TitleText := 'Ошибка обновления: ' + Snap.ErrorText;
+          BtnDismissLbl := 'Закрыть';
+        end
+        else
+        begin
+          TitleText := 'Update error: ' + Snap.ErrorText;
+          BtnDismissLbl := 'Close';
+        end;
+        RightLimit := FUpdateBannerDismissRect.X - Round(10.0 * S);
+        MaxTextW := RightLimit - (FUpdateBannerRect.X + PadX);
+        TitleText := TruncateOverlayTextUtf8(C3UI_FONT_SMALL, TitleText, MaxTextW);
+        TextY := FUpdateBannerRect.Y + (FUpdateBannerRect.H - C3UILineHeight(C3UI_FONT_SMALL)) * 0.5 - 0.5;
+        C3UIDrawText(C3UI_FONT_SMALL, FUpdateBannerRect.X + PadX, TextY, TitleText,
+          0.95, 0.48, 0.40, 1.0, True);
+
+        C3UIDrawButton(FUpdateBannerDismissRect, BtnDismissLbl, C3UI_FONT_SMALL,
+          FHoveredControl = ocUpdateBannerDismiss, False, False, 1.0);
+      end;
+  end;
+end;
+
+procedure TReplayLiveOverlay.RenderInstallWarningOverlay;
+var
+  IsRu, IsCrit: Boolean;
+  S, PadX, CurY, ListY, ListH, RowH, PillW, PillH, TextX, MaxTextW: Single;
+  HeaderRect, ListRect, PillRect: TOverlayRect;
+  TitleText, SubText, FixLine1, FixLine2: AnsiString;
+  BtnOpenLbl, BtnContLbl, BtnExitLbl: AnsiString;
+  ItemName, StatusTag, Detail, RowLine, PillText, MoreLine: AnsiString;
+  TotalIssues, ShownCount, MaxRows, Pass, I: Integer;
+  PillBgR, PillBgG, PillBgB, PillBdR, PillBdG, PillBdB, PillTxtR, PillTxtG, PillTxtB: Single;
+begin
+  if not IsInstallWarnVisible then
+    Exit;
+
+  IsRu := (GetPortUILang = ulRu);
+  S := FUIScale;
+  if S < 1.0 then S := 1.0;
+  PadX := Round(22.0 * S);
+
+  { Full-screen translucent dark backdrop rgba(8, 6, 4, 0.86) }
+  C3UIDrawFilledRect(0.0, 0.0, FViewportW, FViewportH, 0.031, 0.024, 0.016, 0.86);
+
+  { Centered Cossacks-styled forged-bronze dark smoked-oak modal panel }
+  C3UIDrawDarkOakPanel(FInstallWarnRect, 0.98);
+
+  { Crimson-bronze warning header bar }
+  HeaderRect := MakeOverlayRect(FInstallWarnRect.X + 4.0, FInstallWarnRect.Y + 4.0,
+    FInstallWarnRect.W - 8.0, Round(42.0 * S));
+  C3UIDrawGradientRectV(HeaderRect.X, HeaderRect.Y, HeaderRect.W, HeaderRect.H,
+    0.34, 0.13, 0.08, 0.96, 0.19, 0.08, 0.05, 0.96);
+  C3UIDrawHLine(HeaderRect.X, HeaderRect.X + HeaderRect.W, HeaderRect.Y + HeaderRect.H,
+    C3_BRONZE_R, C3_BRONZE_G, C3_BRONZE_B, 0.95);
+  C3UIDrawHLine(HeaderRect.X, HeaderRect.X + HeaderRect.W, HeaderRect.Y + HeaderRect.H + 1.0,
+    C3_SUBGOLD_R, C3_SUBGOLD_G, C3_SUBGOLD_B, 0.55);
+
+  if IsRu then
+  begin
+    TitleText  := 'Неполная установка OpenCossacks3 (Win64)';
+    SubText    := 'Похоже, вы заменили только cossacks.exe без папки win64/.';
+    FixLine1   := 'Распакуйте ВЕСЬ архив релиза (включая папку win64/) в папку с игрой.';
+    FixLine2   := 'Подробный диагностический отчет сохранен в oc3_diag.log рядом с cossacks.exe.';
+    BtnOpenLbl := 'Открыть папку игры';
+    BtnContLbl := 'Продолжить (Esc)';
+    BtnExitLbl := 'Выход';
+  end
+  else
+  begin
+    TitleText  := 'Incomplete OpenCossacks3 Installation';
+    SubText    := 'It looks like only cossacks.exe was replaced without the win64/ folder.';
+    FixLine1   := 'Extract the ENTIRE release zip (including the win64/ folder) into your game directory.';
+    FixLine2   := 'A full diagnostic report has been saved to oc3_diag.log next to cossacks.exe.';
+    BtnOpenLbl := 'Open Game Folder';
+    BtnContLbl := 'Continue (Esc)';
+    BtnExitLbl := 'Exit';
+  end;
+
+  C3UIDrawTextCentered(C3UI_FONT_TITLE, HeaderRect, TitleText,
+    C3_GOLD_R, C3_GOLD_G, C3_GOLD_B, 1.0, True);
+
+  { Subtitle }
+  CurY := HeaderRect.Y + HeaderRect.H + Round(14.0 * S);
+  SubText := TruncateOverlayTextUtf8(C3UI_FONT_BODY, SubText, FInstallWarnRect.W - PadX * 2.0);
+  C3UIDrawText(C3UI_FONT_BODY, FInstallWarnRect.X + PadX, CurY, SubText,
+    C3_TEXT_R, C3_TEXT_G, C3_TEXT_B, 1.0, True);
+
+  { Sunken issue list container }
+  ListY := CurY + C3UILineHeight(C3UI_FONT_BODY) + Round(12.0 * S);
+  ListH := (FInstallWarnOpenDirRect.Y - Round(66.0 * S)) - ListY;
+  if ListH < Round(110.0 * S) then
+    ListH := Round(110.0 * S);
+  ListRect := MakeOverlayRect(FInstallWarnRect.X + PadX, ListY,
+    FInstallWarnRect.W - PadX * 2.0, ListH);
+  C3UIDrawFilledRect(ListRect.X, ListRect.Y, ListRect.W, ListRect.H,
+    0.055, 0.039, 0.025, 0.94);
+  C3UIDrawRectBorder(ListRect.X, ListRect.Y, ListRect.W, ListRect.H,
+    C3_BRONZE_R, C3_BRONZE_G, C3_BRONZE_B, 0.80);
+
+  RowH := Round(28.0 * S);
+  MaxRows := Trunc((ListRect.H - Round(12.0 * S)) / RowH);
+  if MaxRows < 1 then
+    MaxRows := 1;
+  PillW := Round(104.0 * S);
+  PillH := Round(20.0 * S);
+
+  TotalIssues := DiagGetInstallIssueCount;
+  ShownCount := 0;
+  CurY := ListRect.Y + Round(6.0 * S);
+
+  { Pass 0: critical issues first; Pass 1: non-critical warnings if room remains }
+  for Pass := 0 to 1 do
+  begin
+    for I := 0 to TotalIssues - 1 do
+    begin
+      if ShownCount >= MaxRows then
+        Break;
+      if not DiagGetInstallIssue(I, ItemName, StatusTag, Detail, IsCrit) then
+        Continue;
+      if (Pass = 0) and (not IsCrit) then
+        Continue;
+      if (Pass = 1) and IsCrit then
+        Continue;
+
+      if (ShownCount and 1) = 1 then
+        C3UIDrawFilledRect(ListRect.X + 2.0, CurY, ListRect.W - 4.0, RowH - 1.0,
+          0.16, 0.11, 0.06, 0.25);
+
+      { Color-coded status pill }
+      if AnsiCompareText(StatusTag, '32-BIT DLL') = 0 then
+      begin
+        PillBgR := 0.42; PillBgG := 0.24; PillBgB := 0.05;
+        PillBdR := 0.92; PillBdG := 0.62; PillBdB := 0.20;
+        PillTxtR := 1.00; PillTxtG := 0.84; PillTxtB := 0.45;
+      end
+      else if IsCrit then
+      begin
+        PillBgR := 0.42; PillBgG := 0.10; PillBgB := 0.08;
+        PillBdR := 0.88; PillBdG := 0.32; PillBdB := 0.26;
+        PillTxtR := 1.00; PillTxtG := 0.68; PillTxtB := 0.62;
+      end
+      else
+      begin
+        PillBgR := 0.24; PillBgG := 0.20; PillBgB := 0.11;
+        PillBdR := 0.65; PillBdG := 0.54; PillBdB := 0.30;
+        PillTxtR := 0.90; PillTxtG := 0.82; PillTxtB := 0.58;
+      end;
+
+      PillRect := MakeOverlayRect(ListRect.X + Round(8.0 * S),
+        CurY + (RowH - PillH) * 0.5, PillW, PillH);
+      C3UIDrawFilledRect(PillRect.X, PillRect.Y, PillRect.W, PillRect.H,
+        PillBgR, PillBgG, PillBgB, 0.92);
+      C3UIDrawRectBorder(PillRect.X, PillRect.Y, PillRect.W, PillRect.H,
+        PillBdR, PillBdG, PillBdB, 0.90);
+      PillText := '[' + StatusTag + ']';
+      C3UIDrawTextCentered(C3UI_FONT_SMALL, PillRect, PillText,
+        PillTxtR, PillTxtG, PillTxtB, 1.0, True);
+
+      TextX := PillRect.X + PillRect.W + Round(10.0 * S);
+      MaxTextW := (ListRect.X + ListRect.W - Round(10.0 * S)) - TextX;
+      if Detail <> '' then
+        RowLine := ItemName + '  -  ' + Detail
+      else
+        RowLine := ItemName;
+      RowLine := TruncateOverlayTextUtf8(C3UI_FONT_SMALL, RowLine, MaxTextW);
+      C3UIDrawText(C3UI_FONT_SMALL, TextX,
+        CurY + (RowH - C3UILineHeight(C3UI_FONT_SMALL)) * 0.5 - 0.5,
+        RowLine, C3_TEXT_R, C3_TEXT_G, C3_TEXT_B, 0.98, True);
+
+      CurY := CurY + RowH;
+      Inc(ShownCount);
+    end;
+  end;
+
+  if TotalIssues > ShownCount then
+  begin
+    if IsRu then
+      MoreLine := '... и еще ' + AnsiString(IntToStr(TotalIssues - ShownCount)) + ' (см. oc3_diag.log)'
+    else
+      MoreLine := '... and ' + AnsiString(IntToStr(TotalIssues - ShownCount)) + ' more (see oc3_diag.log)';
+    C3UIDrawText(C3UI_FONT_SMALL, ListRect.X + Round(10.0 * S),
+      ListRect.Y + ListRect.H - C3UILineHeight(C3UI_FONT_SMALL) - Round(4.0 * S),
+      MoreLine, C3_MUTED_R + 0.12, C3_MUTED_G + 0.10, C3_MUTED_B + 0.08, 1.0, True);
+  end;
+
+  { Two-line fix instruction above bottom action buttons }
+  CurY := ListRect.Y + ListRect.H + Round(12.0 * S);
+  FixLine1 := TruncateOverlayTextUtf8(C3UI_FONT_BODY, FixLine1, FInstallWarnRect.W - PadX * 2.0);
+  FixLine2 := TruncateOverlayTextUtf8(C3UI_FONT_SMALL, FixLine2, FInstallWarnRect.W - PadX * 2.0);
+  C3UIDrawText(C3UI_FONT_BODY, FInstallWarnRect.X + PadX, CurY, FixLine1,
+    C3_GOLD_R, C3_GOLD_G, C3_GOLD_B, 1.0, True);
+  C3UIDrawText(C3UI_FONT_SMALL, FInstallWarnRect.X + PadX,
+    CurY + C3UILineHeight(C3UI_FONT_BODY) + Round(4.0 * S), FixLine2,
+    C3_MUTED_R + 0.18, C3_MUTED_G + 0.15, C3_MUTED_B + 0.12, 1.0, True);
+
+  C3UIDrawOrnamentalDivider(FInstallWarnRect.X + PadX,
+    FInstallWarnRect.X + FInstallWarnRect.W - PadX,
+    FInstallWarnOpenDirRect.Y - Round(10.0 * S), 0.90);
+
+  { Bottom interactive Cossacks-styled buttons }
+  C3UIDrawButton(FInstallWarnOpenDirRect, BtnOpenLbl, C3UI_FONT_BODY,
+    FHoveredControl = ocInstallWarnOpenDir, False, True, 1.0);
+  C3UIDrawButton(FInstallWarnContinueRect, BtnContLbl, C3UI_FONT_BODY,
+    FHoveredControl = ocInstallWarnContinue, False, False, 1.0);
+  C3UIDrawButton(FInstallWarnExitRect, BtnExitLbl, C3UI_FONT_BODY,
+    FHoveredControl = ocInstallWarnExit, False, False, 1.0);
+end;
+
 procedure TReplayLiveOverlay.Render(ViewportW, ViewportH: Integer);
 var
   NeedDraw: Boolean;
+  UpdSnap: TUpdaterSnapshot;
 begin
   if (ViewportW <= 0) or (ViewportH <= 0) then
     Exit;
@@ -5078,7 +5644,9 @@ begin
               IsFrameTimeBreakdownActive or
               ScriptPerfIsCapturing or
               IsSettingsVisible or
-              HasActiveToast;
+              HasActiveToast or
+              IsInstallWarnVisible or
+              IsUpdateBannerShown(IsInstallWarnVisible, UpdSnap);
   if not NeedDraw then
     Exit;
 
@@ -5089,6 +5657,8 @@ begin
     RenderReplayBar;
     RenderToast;
     RenderSettingsPanel;
+    RenderUpdateBanner;
+    RenderInstallWarningOverlay;
   finally
     C3UIEnd2D;
   end;
@@ -5466,6 +6036,7 @@ begin
   FToastText := '';
   FToastStartMs := 0;
   FToastDurationMs := 0;
+  FInstallWarnDismissed := False;
   FSmoothFps := 60.0;
   FSmoothFrameMs := 16.6;
   FDisplayFps := 60;

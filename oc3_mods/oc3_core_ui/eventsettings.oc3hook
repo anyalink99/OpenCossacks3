@@ -6,17 +6,56 @@ target_state = EventSettings
 match_contains = if (config=cProjOptionsResolution) then
 mode = before_line
 ---code---
-   if (config='oc3_vsync') or (config='oc3_fpslimit') or (config='oc3_fpsmode') or (config='oc3_fpscorner') or (config='oc3_snapint') then
+   if (config='oc3_vsync') or (config='oc3_fpslimit') or (config='oc3_fpsmode') or (config='oc3_fpscorner') or (config='oc3_snapint') or (config='oc3_preset') or (config='oc3_animdetail') or (config='oc3_unitlod') or (config='oc3_fastgfx') then
    begin
       var oc3SelIdx : Integer = GetGUIListBoxItemIndex(elmHnd);
       if (oc3SelIdx >= 0) then
       begin
          var oc3SelVal : Integer = GetGUIListBoxItemTag(elmHnd, oc3SelIdx);
-         if (config='oc3_vsync') then OC3_SetPortInt('vsync', oc3SelVal)
-         else if (config='oc3_fpslimit') then OC3_SetPortInt('fpslimit', oc3SelVal)
-         else if (config='oc3_fpsmode') then OC3_SetPortInt('fpsmode', oc3SelVal)
-         else if (config='oc3_fpscorner') then OC3_SetPortInt('fpscorner', oc3SelVal)
-         else if (config='oc3_snapint') then OC3_SetPortInt('snapinterval', oc3SelVal);
+         if (config='oc3_preset') then
+         begin
+            if (oc3SelVal >= 0) and (oc3SelVal <= 3) then
+            begin
+               var oc3PScrollPos : Float = 0;
+               var oc3POldScroll : Integer = GetGUIElementIndexByNameParent(elmname+'.col2.backsettings.oc3_eng_scroll', _gui_GetTop);
+               if (oc3POldScroll <> 0) then
+               begin
+                  var oc3POldVScroll : Integer = GetGUIElementVScroll(oc3POldScroll);
+                  if (oc3POldVScroll <> 0) then
+                     oc3PScrollPos := GetGUIScrollBarPosition(oc3POldVScroll);
+               end;
+               OC3_ApplyPerfPreset(oc3SelVal);
+               ExecuteState(showstate);
+               if (oc3PScrollPos > 0) then
+               begin
+                  var oc3PNewScroll : Integer = GetGUIElementIndexByNameParent(elmname+'.col2.backsettings.oc3_eng_scroll', _gui_GetTop);
+                  if (oc3PNewScroll <> 0) then
+                  begin
+                     var oc3PNewVScroll : Integer = GetGUIElementVScroll(oc3PNewScroll);
+                     if (oc3PNewVScroll <> 0) then
+                        SetGUIScrollBarPosition(oc3PNewVScroll, oc3PScrollPos);
+                  end;
+               end;
+            end;
+         end
+         else
+         begin
+            if (config='oc3_vsync') then OC3_SetPortInt('vsync', oc3SelVal)
+            else if (config='oc3_fpslimit') then OC3_SetPortInt('fpslimit', oc3SelVal)
+            else if (config='oc3_fpsmode') then OC3_SetPortInt('fpsmode', oc3SelVal)
+            else if (config='oc3_fpscorner') then OC3_SetPortInt('fpscorner', oc3SelVal)
+            else if (config='oc3_snapint') then OC3_SetPortInt('snapinterval', oc3SelVal)
+            else if (config='oc3_animdetail') then OC3_SetPortInt('animdetail', oc3SelVal)
+            else if (config='oc3_unitlod') then OC3_SetPortInt('unitlod', oc3SelVal)
+            else if (config='oc3_fastgfx') then OC3_SetPortInt('fastgraphics', oc3SelVal);
+
+            if (config='oc3_animdetail') or (config='oc3_unitlod') or (config='oc3_fastgfx') then
+            begin
+               var oc3PresetCmb : Integer = GetGUIElementIndexByNameParent(elmname+'.col2.backsettings.oc3_eng_scroll.oc3_preset', _gui_GetTop);
+               if (oc3PresetCmb <> 0) then
+                  SetGUIListBoxItemIndexSilent(oc3PresetCmb, OC3_GetPerfPreset);
+            end;
+         end;
       end;
       exit;
    end;
@@ -35,7 +74,7 @@ mode = before_line
       ExecuteState(showstate);
       exit;
    end;
-   if (tag>=9100) and (tag<=9399) then
+   if (tag>=9100) and (tag<=9599) then
    begin
       if (tag=9150) then
       begin
@@ -53,35 +92,79 @@ mode = before_line
             ExecuteState(showstate);
          exit;
       end;
-      if (tag>=9101) and (tag<=9113) then
+      if (tag=9151) or (tag=9153) then
       begin
-         var oc3Chk : Boolean = (not GetGUIElementChecked(elmHnd));
-         SetGUIElementChecked(elmHnd, oc3Chk);
-         case tag of
-            9101 : OC3_SetPortBool('borderless', oc3Chk);
-            9102 : OC3_SetPortBool('jit64', oc3Chk);
-            9103 : OC3_SetPortBool('residentassets', oc3Chk);
-            9104 : OC3_SetPortBool('fastshadows', oc3Chk);
-            9110 : OC3_SetPortBool('frametimehud', oc3Chk);
-            9111 : OC3_SetPortBool('fastunit', oc3Chk);
-            9112 : OC3_SetPortBool('replaybar', oc3Chk);
-            9113 : OC3_SetPortBool('autosnapshots', oc3Chk);
+         OC3_SavePortSettings;
+         exit;
+      end;
+      if (tag=9152) then
+      begin
+         var oc3RScrollPos : Float = 0;
+         var oc3ROldScroll : Integer = GetGUIElementIndexByNameParent(elmname+'.col2.backsettings.oc3_eng_scroll', _gui_GetTop);
+         if (oc3ROldScroll <> 0) then
+         begin
+            var oc3ROldVScroll : Integer = GetGUIElementVScroll(oc3ROldScroll);
+            if (oc3ROldVScroll <> 0) then
+               oc3RScrollPos := GetGUIScrollBarPosition(oc3ROldVScroll);
+         end;
+         OC3_ResetPortSettings;
+         ExecuteState(showstate);
+         if (oc3RScrollPos > 0) then
+         begin
+            var oc3RNewScroll : Integer = GetGUIElementIndexByNameParent(elmname+'.col2.backsettings.oc3_eng_scroll', _gui_GetTop);
+            if (oc3RNewScroll <> 0) then
+            begin
+               var oc3RNewVScroll : Integer = GetGUIElementVScroll(oc3RNewScroll);
+               if (oc3RNewVScroll <> 0) then
+                  SetGUIScrollBarPosition(oc3RNewVScroll, oc3RScrollPos);
+            end;
          end;
          exit;
       end;
-      var oc3BModCnt : Integer = OC3_BuiltinModCount;
-      if (tag>=9200) and (tag<9300) and (tag < 9200 + oc3BModCnt) then
+      if (tag>=9101) and (tag<=9130) then
       begin
-         var oc3BIdx : Integer = tag - 9200;
-         var oc3BChk : Boolean = (not GetGUIElementChecked(elmHnd));
-         OC3_BuiltinModSetEnabled(oc3BIdx, oc3BChk);
-         SetGUIElementChecked(elmHnd, oc3BChk);
+         var oc3Chk : Boolean = (not GetGUIElementChecked(elmHnd));
+         SetGUIElementChecked(elmHnd, oc3Chk);
+         var oc3RefreshPreset : Boolean = False;
+         case tag of
+            9101 : OC3_SetPortBool('borderless', oc3Chk);
+            9102 : begin OC3_SetPortBool('jit64', oc3Chk); oc3RefreshPreset := True; end;
+            9103 : begin OC3_SetPortBool('residentassets', oc3Chk); oc3RefreshPreset := True; end;
+            9104 : begin OC3_SetPortBool('fastshadows', oc3Chk); oc3RefreshPreset := True; end;
+            9110 : OC3_SetPortBool('frametimehud', oc3Chk);
+            9111 : OC3_SetPortBool('fastunit', oc3Chk);
+            9114 : OC3_SetPortBool('extendedzoom', oc3Chk);
+            9115 : OC3_SetPortBool('autocheckupdates', oc3Chk);
+            9116 : OC3_SetPortBool('autoapplyupdates', oc3Chk);
+            9120 : begin OC3_SetPortBool('gpu_skinned_instancing', oc3Chk); oc3RefreshPreset := True; end;
+            9121 : begin OC3_SetPortBool('auto_skinned_lod', oc3Chk); oc3RefreshPreset := True; end;
+            9122 : begin OC3_SetPortBool('mt_instance_prep', oc3Chk); oc3RefreshPreset := True; end;
+            9123 : begin OC3_SetPortBool('mt_sim_pool', oc3Chk); oc3RefreshPreset := True; end;
+            9124 : begin OC3_SetPortBool('render_sim_decoupling', oc3Chk); oc3RefreshPreset := True; end;
+            9125 : begin OC3_SetPortBool('fast_parser_io', oc3Chk); oc3RefreshPreset := True; end;
+            9126 : begin OC3_SetPortBool('fast_minimap', oc3Chk); oc3RefreshPreset := True; end;
+            9127 : begin OC3_SetPortBool('fast_path_spatial', oc3Chk); oc3RefreshPreset := True; end;
+            9128 : begin OC3_SetPortBool('idle_movement_fastpath', oc3Chk); oc3RefreshPreset := True; end;
+            9129 : OC3_SetPortBool('perf_scripts', oc3Chk);
+            9130 : begin
+               OC3_SetPortBool('replayscrubber', oc3Chk);
+               var oc3SnapCmb : Integer = GetGUIElementIndexByNameParent(elmname+'.col2.backsettings.oc3_eng_scroll.oc3_snapint', _gui_GetTop);
+               if (oc3SnapCmb <> 0) then
+                  SetGUIElementEnabled(oc3SnapCmb, oc3Chk);
+            end;
+         end;
+         if oc3RefreshPreset then
+         begin
+            var oc3PresetCmb2 : Integer = GetGUIElementIndexByNameParent(elmname+'.col2.backsettings.oc3_eng_scroll.oc3_preset', _gui_GetTop);
+            if (oc3PresetCmb2 <> 0) then
+               SetGUIListBoxItemIndexSilent(oc3PresetCmb2, OC3_GetPerfPreset);
+         end;
          exit;
       end;
-      if (tag>=9300) and (tag<=9399) then
+      if (tag>=9300) and (tag<=9599) then
       begin
          var oc3ScrollPos : Float = 0;
-         var oc3OldScroll : Integer = GetGUIElementIndexByNameParent(elmname+'.col3.back2.oc3_mods_scroll', _gui_GetTop);
+         var oc3OldScroll : Integer = GetGUIElementIndexByNameParent(elmname+'.col2.backsettings.oc3_mods_scroll', _gui_GetTop);
          if (oc3OldScroll <> 0) then
          begin
             var oc3OldVScroll : Integer = GetGUIElementVScroll(oc3OldScroll);
@@ -93,7 +176,7 @@ mode = before_line
          ExecuteState(showstate);
          if (oc3ScrollPos > 0) then
          begin
-            var oc3NewScroll : Integer = GetGUIElementIndexByNameParent(elmname+'.col3.back2.oc3_mods_scroll', _gui_GetTop);
+            var oc3NewScroll : Integer = GetGUIElementIndexByNameParent(elmname+'.col2.backsettings.oc3_mods_scroll', _gui_GetTop);
             if (oc3NewScroll <> 0) then
             begin
                var oc3NewVScroll : Integer = GetGUIElementVScroll(oc3NewScroll);

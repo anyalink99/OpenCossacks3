@@ -36,6 +36,8 @@ function DScriptOC3_GetPortInt(const key: AnsiString): Integer; stdcall;
 procedure DScriptOC3_SetPortInt(const key: AnsiString; const val: Integer); stdcall;
 function DScriptOC3_SavePortSettings: Boolean; stdcall;
 procedure DScriptOC3_ResetPortSettings; stdcall;
+function DScriptOC3_GetPerfPreset: Integer; stdcall;
+procedure DScriptOC3_ApplyPerfPreset(const preset: Integer); stdcall;
 
 { 11-Language Native Codepage Localization }
 function DScriptOC3_GetLocText(const key: AnsiString): AnsiString; stdcall;
@@ -99,7 +101,7 @@ const
   { 11-Language Localization Tables (en, ru, uk, de, fr, pl, es, it, cs, po, tu)
     Stored as raw UTF-8 bytes and converted at runtime to the exact Windows ANSI
     code page expected by Cossacks 3 bitmap fonts (CP1251/1250/1254/1252). }
-  cOC3LocTable: array[0..54] of TOC3LocEntry = (
+  cOC3LocTable: array[0..81] of TOC3LocEntry = (
     (Key: 'tab.engine'; Text: (
       'Engine',    { en }
       'Движок',    { ru }
@@ -218,17 +220,17 @@ const
       'Çerçevesiz Tam Ekran'      { tu }
     )),
     (Key: 'opt.vsync'; Text: (
-      'VSync (Vertical Sync)',    { en }
-      'VSync (верт. синхр.)',     { ru }
-      'VSync (верт. синхр.)',     { uk }
-      'VSync (Vert. Synchr.)',    { de }
-      'VSync (Synchro vert.)',    { fr }
-      'VSync (Synchr. pion.)',    { pl }
-      'VSync (Sincr. vert.)',     { es }
-      'VSync (Sincr. vert.)',     { it }
-      'VSync (Vert. synchr.)',    { cs }
-      'VSync (Sincr. vert.)',     { po }
-      'VSync (Dikey Eşitleme)'    { tu }
+      'VSync',                    { en }
+      'VSync',                    { ru }
+      'VSync',                    { uk }
+      'VSync',                    { de }
+      'VSync',                    { fr }
+      'VSync',                    { pl }
+      'VSync',                    { es }
+      'VSync',                    { it }
+      'VSync',                    { cs }
+      'VSync',                    { po }
+      'VSync'                     { tu }
     )),
     (Key: 'opt.fpslimit'; Text: (
       'FPS Limit',                { en }
@@ -245,8 +247,8 @@ const
     )),
     (Key: 'opt.jit64'; Text: (
       'Script Accelerator (JIT64)', { en }
-      'Ускоритель (JIT64)',         { ru }
-      'Прискорювач (JIT64)',        { uk }
+      'Скриптовый JIT64',           { ru }
+      'Скриптовий JIT64',           { uk }
       'Skript-Turbo (JIT64)',       { de }
       'Accélérateur (JIT64)',       { fr }
       'Akcelerator (JIT64)',        { pl }
@@ -257,7 +259,7 @@ const
       'Hızlandırıcı (JIT64)'        { tu }
     )),
     (Key: 'opt.resident'; Text: (
-      'Keep Assets in RAM',       { en }
+      'Resident Assets (RAM)',    { en }
       'Ресурсы в памяти (RAM)',   { ru }
       'Ресурси в пам''яті (RAM)', { uk }
       'Assets im RAM halten',     { de }
@@ -270,21 +272,21 @@ const
       'Varlıkları RAM''de Tut'    { tu }
     )),
     (Key: 'opt.fastshadows'; Text: (
-      'Fast Shadows',             { en }
-      'Быстрые тени',             { ru }
-      'Швидкі тіні',              { uk }
-      'Schnelle Schatten',        { de }
-      'Ombres rapides',           { fr }
-      'Szybkie cienie',           { pl }
-      'Sombras rápidas',          { es }
-      'Ombre veloci',             { it }
-      'Rychlé stíny',             { cs }
-      'Sombras rápidas',          { po }
-      'Hızlı Gölgeler'            { tu }
+      'Fast Shadows (2x)',        { en }
+      'Быстрые тени (1/2)',       { ru }
+      'Швидкі тіні (1/2)',        { uk }
+      'Schnelle Schatten (2x)',   { de }
+      'Ombres rapides (2x)',      { fr }
+      'Szybkie cienie (2x)',      { pl }
+      'Sombras rápidas (2x)',     { es }
+      'Ombre veloci (2x)',        { it }
+      'Rychlé stíny (2x)',        { cs }
+      'Sombras rápidas (2x)',     { po }
+      'Hızlı Gölgeler (2x)'       { tu }
     )),
     (Key: 'opt.fpsmode'; Text: (
       'FPS Counter',              { en }
-      'Счётчик FPS',              { ru }
+      'Счетчик FPS',              { ru }
       'Лічильник FPS',            { uk }
       'FPS-Zähler',               { de }
       'Compteur FPS',             { fr }
@@ -309,17 +311,17 @@ const
       'FPS Köşesi'                { tu }
     )),
     (Key: 'opt.frametime'; Text: (
-      'Frame-Time HUD (F11)',     { en }
-      'Время кадра HUD (F11)',    { ru }
-      'Час кадру HUD (F11)',      { uk }
-      'Frame-Time-HUD (F11)',     { de }
-      'HUD temps trame (F11)',    { fr }
-      'HUD czasu klatki (F11)',   { pl }
-      'HUD tiempos (F11)',        { es }
-      'HUD tempo frame (F11)',    { it }
-      'HUD času snímku (F11)',    { cs }
-      'HUD tempos (F11)',         { po }
-      'Kare Süresi HUD (F11)'     { tu }
+      'Frame Breakdown HUD (F11)',{ en }
+      'Детализация кадра (F11)',  { ru }
+      'Деталізація кадру (F11)',  { uk }
+      'Frame-Breakdown (F11)',    { de }
+      'Détails trame (F11)',      { fr }
+      'Szczegóły klatki (F11)',   { pl }
+      'Detalle de cuadro (F11)',  { es }
+      'Dettagli frame (F11)',     { it }
+      'Detail snímku (F11)',      { cs }
+      'Detalhe quadro (F11)',     { po }
+      'Kare Detayı HUD (F11)'     { tu }
     )),
     (Key: 'opt.fastunit'; Text: (
       'Fast Unit Response',       { en }
@@ -507,30 +509,30 @@ const
       'Kaydet'       { tu }
     )),
     (Key: 'btn.defaults'; Text: (
-      'Defaults',     { en }
-      'По умолчанию', { ru }
-      'За замовч.',   { uk }
-      'Standard',     { de }
-      'Par défaut',   { fr }
-      'Domyślne',     { pl }
-      'Por defecto',  { es }
-      'Predefiniti',  { it }
-      'Výchozí',      { cs }
-      'Padrão',       { po }
-      'Varsayılan'    { tu }
+      'Reset Defaults', { en }
+      'По умолчанию',   { ru }
+      'За замовч.',     { uk }
+      'Standard',       { de }
+      'Par défaut',     { fr }
+      'Domyślne',       { pl }
+      'Por defecto',    { es }
+      'Predefiniti',    { it }
+      'Výchozí',        { cs }
+      'Padrão',         { po }
+      'Varsayılan'      { tu }
     )),
     (Key: 'btn.applyreload'; Text: (
-      'Apply & Reload Mods',        { en }
+      'Apply & Reload',             { en }
       'Применить и перезагрузить',  { ru }
-      'Застосувати й оновити моди', { uk }
-      'Mods anwenden & neu laden',  { de }
+      'Застосувати й оновити',      { uk }
+      'Anwenden & neu laden',       { de }
       'Appliquer et recharger',     { fr }
-      'Zastosuj i przeładuj mody',  { pl }
-      'Aplicar y recargar mods',    { es }
-      'Applica e ricarica mod',     { it }
-      'Použít a načíst módy',       { cs }
-      'Aplicar e recarregar mods',  { po }
-      'Modları Uygula ve Yenile'    { tu }
+      'Zastosuj i przeładuj',       { pl }
+      'Aplicar y recargar',         { es }
+      'Applica e ricarica',         { it }
+      'Použít a načíst',            { cs }
+      'Aplicar e recarregar',       { po }
+      'Uygula ve Yenile'            { tu }
     )),
     (Key: 'tag.mpsafe'; Text: (
       'MP Safe',    { en }
@@ -677,8 +679,8 @@ const
     )),
     (Key: 'mod.gpu_skinned_instancing'; Text: (
       'GPU Skinned Instancing',     { en }
-      'GPU инстансинг юнитов',      { ru }
-      'GPU інстансинг юнітів',      { uk }
+      'GPU-инстансинг юнитов',      { ru }
+      'GPU-інстансинг юнітів',      { uk }
       'GPU-Skinned-Instancing',     { de }
       'Instancing GPU animé',       { fr }
       'GPU instancing jednostek',   { pl }
@@ -689,35 +691,35 @@ const
       'GPU Birim Örnekleme'         { tu }
     )),
     (Key: 'mod.auto_skinned_lod'; Text: (
-      'Auto Skinned Mesh LOD',      { en }
-      'Авто-LOD моделей юнитов',    { ru }
-      'Авто-LOD моделей юнітів',    { uk }
+      'Auto Skinned LOD',           { en }
+      'Авто-LOD юнитов',            { ru }
+      'Авто-LOD юнітів',            { uk }
       'Auto-LOD für Einheiten',     { de }
       'LOD auto des unités',        { fr }
-      'Auto-LOD modeli jednostek',  { pl }
+      'Auto-LOD jednostek',         { pl }
       'Auto-LOD de unidades',       { es }
-      'Auto-LOD modelli unità',     { it }
-      'Auto-LOD modelů jednotek',   { cs }
+      'Auto-LOD unità',             { it }
+      'Auto-LOD jednotek',          { cs }
       'Auto-LOD de unidades',       { po }
-      'Oto. Birim Model LOD'        { tu }
+      'Oto. Birim LOD'              { tu }
     )),
     (Key: 'mod.mt_instance_prep'; Text: (
-      'Multithreaded Render Prep',  { en }
-      'Многопоточная подг. кадра',  { ru }
-      'Багатопотокова підг. кадру', { uk }
+      'MT Render Prep',             { en }
+      'Многопоточный рендер',       { ru }
+      'Багатопотоковий рендер',     { uk }
       'Multithread-Render-Prep',    { de }
       'Prép. rendu multithread',    { fr }
-      'Wielowątkowe przyg. klatki', { pl }
+      'Wielowątkowy render',        { pl }
       'Prep. render multihilo',     { es }
       'Prep. render multithread',   { it }
-      'Vícevláknová přípr. snímku', { cs }
+      'Vícevláknový render',        { cs }
       'Prep. render multithread',   { po }
       'Çok İş Parçacıklı Render'    { tu }
     )),
     (Key: 'mod.render_sim_decoupling'; Text: (
       'Render/Sim Decoupling',      { en }
-      'Разделение рендера и сим.',  { ru }
-      'Розділення рендеру й сим.',  { uk }
+      'Независимый рендер/сим',     { ru }
+      'Незалежний рендер/сим',      { uk }
       'Render/Sim-Entkopplung',     { de }
       'Découplage rendu / sim',     { fr }
       'Rozdzielenie render/sym.',   { pl }
@@ -728,33 +730,33 @@ const
       'Render/Sim Ayrımı'           { tu }
     )),
     (Key: 'mod.idle_movement_fastpath'; Text: (
-      'Idle Movement Fast-Path',    { en }
-      'Быстрый путь простоя',       { ru }
-      'Швидкий шлях простою',       { uk }
+      'Idle Movement Fast Path',    { en }
+      'Оптимизация стоящих',        { ru }
+      'Оптимізація стоячих',        { uk }
       'Leerlauf-Bewegung Fast-Path',{ de }
       'Voie rapide unités au repos',{ fr }
-      'Szybka ścieżka bezruchu',    { pl }
+      'Optymalizacja bezruchu',     { pl }
       'Ruta rápida de reposo',      { es }
       'Percorso rapido inattività', { it }
-      'Rychlá cesta nečinnosti',    { cs }
+      'Optimalizace stojících',     { cs }
       'Via rápida de inatividade',  { po }
       'Boşta Hızlı Hareket Yolu'    { tu }
     )),
     (Key: 'mod.perf_scripts'; Text: (
-      'Script Performance Hooks',   { en }
-      'Оптимизация скриптов',       { ru }
-      'Оптимізація скриптів',       { uk }
-      'Skript-Leistungs-Hooks',     { de }
-      'Optimisation des scripts',   { fr }
-      'Optymalizacja skryptów',     { pl }
-      'Optimización de scripts',    { es }
-      'Ottimizzazione script',      { it }
-      'Optimalizace skriptů',       { cs }
-      'Otimização de scripts',      { po }
-      'Betik Performans İyileştirme'{ tu }
+      'Combat Script Optimizations',{ en }
+      'Скрипт-оптимизации боя',     { ru }
+      'Скрипт-оптимізації бою',     { uk }
+      'Kampf-Skript-Optimierung',   { de }
+      'Optim. scripts de combat',   { fr }
+      'Optym. skryptów walki',      { pl }
+      'Optim. scripts de combate',  { es }
+      'Ottim. script di combatt.',  { it }
+      'Optim. bojových skriptů',    { cs }
+      'Otim. scripts de combate',   { po }
+      'Savaş Betik İyileştirme'     { tu }
     )),
     (Key: 'mod.mt_sim_pool'; Text: (
-      'Multithreaded Sim Pool',      { en }
+      'MT Sim Pool',                 { en }
       'Многопоточная симуляция',     { ru }
       'Багатопотокова симуляція',    { uk }
       'Multithread-Simulation',      { de }
@@ -767,12 +769,12 @@ const
       'Çok İş Parçacıklı Sim.'       { tu }
     )),
     (Key: 'mod.fast_parser_io'; Text: (
-      'Fast Asset Parser & I/O',     { en }
-      'Быстрый парсер и ввод-вывод', { ru }
-      'Швидкий парсер та ввід-вивід',{ uk }
+      'Fast Parser & I/O',           { en }
+      'Быстрый парсер и IO',         { ru }
+      'Швидкий парсер та IO',        { uk }
       'Schneller Parser & E/A',      { de }
       'Parseur et E/S rapides',      { fr }
-      'Szybki parser i we/wy',       { pl }
+      'Szybki parser i IO',          { pl }
       'Analizador y E/S rápidos',    { es }
       'Parser e I/O veloci',         { it }
       'Rychlý parser a I/O',         { cs }
@@ -780,7 +782,7 @@ const
       'Hızlı Ayrıştırıcı ve G/Ç'     { tu }
     )),
     (Key: 'mod.fast_minimap'; Text: (
-      'Fast Minimap Renderer',       { en }
+      'Fast Minimap',                { en }
       'Быстрая миникарта',           { ru }
       'Швидка мінікарта',            { uk }
       'Schnelle Minimap',            { de }
@@ -793,17 +795,368 @@ const
       'Hızlı Mini Harita'            { tu }
     )),
     (Key: 'mod.fast_path_spatial'; Text: (
-      'Fast Pathing & Spatial Grid', { en }
-      'Быстрый поиск пути и сетка',  { ru }
-      'Швидкий пошук шляху й сітка', { uk }
+      'Fast Path & Spatial',         { en }
+      'Быстрый путь и сетка',        { ru }
+      'Швидкий шлях та сітка',       { uk }
       'Schnelle Wegfindung & Grid',  { de }
       'Pathfinding et grille rapide',{ fr }
       'Szybkie ścieżki i siatka',    { pl }
       'Rutas y malla rápida',        { es }
       'Pathfinding e griglia veloce',{ it }
-      'Rychlé hledání cest a mřížka',{ cs }
+      'Rychlé cesty a mřížka',       { cs }
       'Rotas e grelha rápida',       { po }
       'Hızlı Yol Bulma ve Izgara'    { tu }
+    )),
+    (Key: 'sec.display'; Text: (
+      'Display & HUD',               { en }
+      'Экран и HUD',                 { ru }
+      'Екран та HUD',                { uk }
+      'Anzeige & HUD',               { de }
+      'Affichage et HUD',            { fr }
+      'Ekran i HUD',                 { pl }
+      'Pantalla y HUD',              { es }
+      'Schermo e HUD',               { it }
+      'Obraz a HUD',                 { cs }
+      'Ecrã e HUD',                  { po }
+      'Ekran ve HUD'                 { tu }
+    )),
+    (Key: 'sec.perf'; Text: (
+      'Performance & Graphics - MP OK',          { en }
+      'Производительность и графика - МП ОК',    { ru }
+      'Продуктивність і графіка - МП ОК',        { uk }
+      'Leistung & Grafik - MP OK',               { de }
+      'Performances et graphismes - MP OK',      { fr }
+      'Wydajność i grafika - MP OK',             { pl }
+      'Rendimiento y gráficos - MP OK',          { es }
+      'Prestazioni e grafica - MP OK',           { it }
+      'Výkon a grafika - MP OK',                 { cs }
+      'Desempenho e gráficos - MP OK',           { po }
+      'Performans ve Grafik - MP OK'             { tu }
+    )),
+    (Key: 'sec.gameplay'; Text: (
+      'Gameplay - Single-Player Only (auto-off in MP)',        { en }
+      'Геймплей - только одиночная игра, авто-выкл в МП',      { ru }
+      'Геймплей - лише одиночна гра, авто-вимк у МП',          { uk }
+      'Gameplay - Nur Einzelspieler (in MP aus)',              { de }
+      'Gameplay - Solo uniquement (off en MP)',                { fr }
+      'Rozgrywka - Tylko dla 1 gracza (wył. w MP)',            { pl }
+      'Jugabilidad - Solo 1 jugador (off en MP)',              { es }
+      'Gioco - Solo giocatore singolo (off in MP)',            { it }
+      'Hratelnost - Pouze pro 1 hráče (vyp. v MP)',            { cs }
+      'Jogabilidade - Apenas 1 jogador (off em MP)',           { po }
+      'Oynanış - Sadece Tek Oyuncu (MP kapalı)'                { tu }
+    )),
+    (Key: 'sec.experimental'; Text: (
+      'Experimental',                { en }
+      'Экспериментальное',           { ru }
+      'Експериментальне',            { uk }
+      'Experimentell',               { de }
+      'Expérimental',                { fr }
+      'Eksperymentalne',             { pl }
+      'Experimental',                { es }
+      'Sperimentale',                { it }
+      'Experimentální',              { cs }
+      'Experimental',                { po }
+      'Deneysel'                     { tu }
+    )),
+    (Key: 'opt.extzoom'; Text: (
+      'Extended Camera Zoom',        { en }
+      'Расширенный зум камеры',      { ru }
+      'Розширений зум камери',       { uk }
+      'Erweiterter Kamera-Zoom',     { de }
+      'Zoom caméra étendu',          { fr }
+      'Rozszerzony zoom kamery',     { pl }
+      'Zoom de cámara ampliado',     { es }
+      'Zoom telecamera esteso',      { it }
+      'Rozšířený zoom kamery',       { cs }
+      'Zoom de câmara ampliado',     { po }
+      'Genişletilmiş Kamera Zoom'    { tu }
+    )),
+    (Key: 'opt.autocheckupd'; Text: (
+      'Auto-check GitHub Updates',   { en }
+      'Проверка обновлений GitHub',  { ru }
+      'Перевірка оновлень GitHub',   { uk }
+      'GitHub-Updates prüfen',       { de }
+      'Vérifier mises à jour GitHub',{ fr }
+      'Sprawdź aktualizacje GitHub', { pl }
+      'Buscar actualizaciones GitHub',{ es }
+      'Controlla aggiorn. GitHub',   { it }
+      'Kontrola aktualizací GitHub', { cs }
+      'Verificar atualiz. GitHub',   { po }
+      'GitHub Güncellemelerini Den.' { tu }
+    )),
+    (Key: 'opt.autoapplyupd'; Text: (
+      'Auto-apply Updates on Launch',{ en }
+      'Авто-обновление при запуске', { ru }
+      'Авто-оновлення при запуску',  { uk }
+      'Updates beim Start anwenden', { de }
+      'Mises à jour auto au lancem.',{ fr }
+      'Auto-aktualizacja przy star.',{ pl }
+      'Auto-actualizar al iniciar',  { es }
+      'Auto-aggiorna all''avvio',    { it }
+      'Auto-aktualizace při startu', { cs }
+      'Auto-atualizar ao iniciar',   { po }
+      'Başlangıçta Oto. Güncelle'    { tu }
+    )),
+    (Key: 'opt.preset'; Text: (
+      'Performance Profile',         { en }
+      'Профиль',                     { ru }
+      'Профіль',                     { uk }
+      'Leistungsprofil',             { de }
+      'Profil de performance',       { fr }
+      'Profil wydajności',           { pl }
+      'Perfil de rendimiento',       { es }
+      'Profilo prestazioni',         { it }
+      'Profil výkonu',               { cs }
+      'Perfil de desempenho',        { po }
+      'Performans Profili'           { tu }
+    )),
+    (Key: 'opt.animdetail'; Text: (
+      'Animation Detail',            { en }
+      'Анимации',                    { ru }
+      'Анімації',                    { uk }
+      'Animationsdetails',           { de }
+      'Détail animations',           { fr }
+      'Szczegóły animacji',          { pl }
+      'Detalle de animaciones',      { es }
+      'Dettaglio animazioni',        { it }
+      'Detail animací',              { cs }
+      'Detalhe de animações',        { po }
+      'Animasyon Detayı'             { tu }
+    )),
+    (Key: 'opt.unitlod'; Text: (
+      'Unit LOD & 2D',               { en }
+      'Детализация / 2D LOD',        { ru }
+      'Деталізація / 2D LOD',        { uk }
+      'Einheiten-LOD & 2D',          { de }
+      'LOD unités et 2D',            { fr }
+      'LOD jednostek i 2D',          { pl }
+      'LOD de unidades y 2D',        { es }
+      'LOD unità e 2D',              { it }
+      'LOD jednotek a 2D',           { cs }
+      'LOD de unidades e 2D',        { po }
+      'Birim LOD ve 2D'              { tu }
+    )),
+    (Key: 'opt.fastgfx'; Text: (
+      'Fast Graphics',               { en }
+      'Быстрая графика',             { ru }
+      'Швидка графіка',              { uk }
+      'Schnelle Grafik',             { de }
+      'Graphismes rapides',          { fr }
+      'Szybka grafika',              { pl }
+      'Gráficos rápidos',            { es }
+      'Grafica veloce',              { it }
+      'Rychlá grafika',              { cs }
+      'Gráficos rápidos',            { po }
+      'Hızlı Grafik'                 { tu }
+    )),
+    (Key: 'opt.replayscrubber'; Text: (
+      'Replay Scrubber & Panel (Unstable)',       { en }
+      'Перемотка и панель реплея (Unstable)',     { ru }
+      'Перемотка й панель реплею (Unstable)',     { uk }
+      'Replay-Timeline & Panel (Unstable)',       { de }
+      'Barre et curseur replay (Unstable)',       { fr }
+      'Przewijanie i panel powtórki (Unstable)',  { pl }
+      'Barra y control de replay (Unstable)',     { es }
+      'Barra e controllo replay (Unstable)',      { it }
+      'Ovládání a panel záznamu (Unstable)',      { cs }
+      'Barra e controlo replay (Unstable)',       { po }
+      'Tekrar Paneli ve Sarma (Unstable)'         { tu }
+    )),
+    (Key: 'val.preset.maxfps'; Text: (
+      'Max FPS',                     { en }
+      'Макс. FPS',                   { ru }
+      'Макс. FPS',                   { uk }
+      'Max. FPS',                    { de }
+      'FPS max',                     { fr }
+      'Maks. FPS',                   { pl }
+      'FPS máx.',                    { es }
+      'FPS max',                     { it }
+      'Max FPS',                     { cs }
+      'FPS máx.',                    { po }
+      'Maks. FPS'                    { tu }
+    )),
+    (Key: 'val.preset.mega'; Text: (
+      'Mega-Battles 10k+',           { en }
+      'Мега-битвы 10k+',             { ru }
+      'Мега-битви 10k+',             { uk }
+      'Mega-Schlachten 10k+',        { de }
+      'Méga-batailles 10k+',         { fr }
+      'Mega-bitwy 10k+',             { pl }
+      'Megabatallas 10k+',           { es }
+      'Mega-battaglie 10k+',         { it }
+      'Mega-bitvy 10k+',             { cs }
+      'Megabatalhas 10k+',           { po }
+      'Mega Savaşlar 10k+'           { tu }
+    )),
+    (Key: 'val.preset.ultra'; Text: (
+      'Ultra Compressed (2D)',       { en }
+      'Ультра-сжатый (2D)',          { ru }
+      'Ультра-стиснутий (2D)',       { uk }
+      'Ultra-Komprimiert (2D)',      { de }
+      'Ultra compressé (2D)',        { fr }
+      'Ultra kompresja (2D)',        { pl }
+      'Ultra comprimido (2D)',       { es }
+      'Ultra compresso (2D)',        { it }
+      'Ultra komprimovaný (2D)',     { cs }
+      'Ultra comprimido (2D)',       { po }
+      'Ultra Sıkıştırılmış (2D)'     { tu }
+    )),
+    (Key: 'val.preset.vanilla'; Text: (
+      'Vanilla',                     { en }
+      'Ванилла',                     { ru }
+      'Ваніла',                      { uk }
+      'Vanilla',                     { de }
+      'Vanilla',                     { fr }
+      'Vanilla',                     { pl }
+      'Vanilla',                     { es }
+      'Vanilla',                     { it }
+      'Vanilla',                     { cs }
+      'Vanilla',                     { po }
+      'Vanilla'                      { tu }
+    )),
+    (Key: 'val.preset.custom'; Text: (
+      'Custom',                      { en }
+      'Свой',                        { ru }
+      'Власний',                     { uk }
+      'Benutzerdef.',                { de }
+      'Personnalisé',                { fr }
+      'Własny',                      { pl }
+      'Personalizado',               { es }
+      'Personalizzato',              { it }
+      'Vlastní',                     { cs }
+      'Personalizado',               { po }
+      'Özel'                         { tu }
+    )),
+    (Key: 'val.anim.full'; Text: (
+      'Full',                        { en }
+      'Полные',                      { ru }
+      'Повні',                       { uk }
+      'Voll',                        { de }
+      'Complètes',                   { fr }
+      'Pełne',                       { pl }
+      'Completas',                   { es }
+      'Complete',                    { it }
+      'Plné',                        { cs }
+      'Completas',                   { po }
+      'Tam'                          { tu }
+    )),
+    (Key: 'val.anim.balanced'; Text: (
+      'Balanced',                    { en }
+      'Экономные',                   { ru }
+      'Економні',                    { uk }
+      'Ausgewogen',                  { de }
+      'Équilibrées',                 { fr }
+      'Oszczędne',                   { pl }
+      'Equilibradas',                { es }
+      'Bilanciate',                  { it }
+      'Úsporné',                     { cs }
+      'Equilibradas',                { po }
+      'Dengeli'                      { tu }
+    )),
+    (Key: 'val.anim.minimal'; Text: (
+      'Minimal',                     { en }
+      'Минимальные',                 { ru }
+      'Мінімальні',                  { uk }
+      'Minimal',                     { de }
+      'Minimales',                   { fr }
+      'Minimalne',                   { pl }
+      'Mínimas',                     { es }
+      'Minime',                      { it }
+      'Minimální',                   { cs }
+      'Mínimas',                     { po }
+      'Minimal'                      { tu }
+    )),
+    (Key: 'val.lod.vanilla'; Text: (
+      'Vanilla',                     { en }
+      'Ванилла',                     { ru }
+      'Ваніла',                      { uk }
+      'Vanilla',                     { de }
+      'Vanilla',                     { fr }
+      'Vanilla',                     { pl }
+      'Vanilla',                     { es }
+      'Vanilla',                     { it }
+      'Vanilla',                     { cs }
+      'Vanilla',                     { po }
+      'Vanilla'                      { tu }
+    )),
+    (Key: 'val.lod.aggressive'; Text: (
+      'Aggressive LOD',              { en }
+      'Агрессивный LOD',             { ru }
+      'Агресивний LOD',              { uk }
+      'Aggressives LOD',             { de }
+      'LOD agressif',                { fr }
+      'Agresywny LOD',               { pl }
+      'LOD agresivo',                { es }
+      'LOD aggressivo',              { it }
+      'Agresivní LOD',               { cs }
+      'LOD agressivo',               { po }
+      'Agresif LOD'                  { tu }
+    )),
+    (Key: 'val.lod.billboards'; Text: (
+      '2D Billboards (Far)',         { en }
+      '2D-спрайты вдали',            { ru }
+      '2D-спрайти вдалині',          { uk }
+      '2D-Sprites (Fern)',           { de }
+      'Sprites 2D (Loin)',           { fr }
+      'Sprite 2D (Daleko)',          { pl }
+      'Sprites 2D (Lejos)',          { es }
+      'Sprite 2D (Lontano)',         { it }
+      '2D sprity v dálce',           { cs }
+      'Sprites 2D (Longe)',          { po }
+      '2D Sprite (Uzak)'             { tu }
+    )),
+    (Key: 'val.gfx.normal'; Text: (
+      'Normal',                      { en }
+      'Обычная',                     { ru }
+      'Звичайна',                    { uk }
+      'Normal',                      { de }
+      'Normale',                     { fr }
+      'Normalna',                    { pl }
+      'Normal',                      { es }
+      'Normale',                     { it }
+      'Normální',                    { cs }
+      'Normal',                      { po }
+      'Normal'                       { tu }
+    )),
+    (Key: 'val.gfx.fast'; Text: (
+      'Fast',                        { en }
+      'Быстрая',                     { ru }
+      'Швидка',                      { uk }
+      'Schnell',                     { de }
+      'Rapide',                      { fr }
+      'Szybka',                      { pl }
+      'Rápida',                      { es }
+      'Veloce',                      { it }
+      'Rychlá',                      { cs }
+      'Rápida',                      { po }
+      'Hızlı'                        { tu }
+    )),
+    (Key: 'val.gfx.ultra'; Text: (
+      'Ultra Compressed',            { en }
+      'Ультра-сжатая',               { ru }
+      'Ультра-стиснута',             { uk }
+      'Ultra-Komprimiert',           { de }
+      'Ultra compressée',            { fr }
+      'Ultra skompresowana',         { pl }
+      'Ultra comprimida',            { es }
+      'Ultra compressa',             { it }
+      'Ultra komprimovaná',          { cs }
+      'Ultra comprimida',            { po }
+      'Ultra Sıkıştırılmış'          { tu }
+    )),
+    (Key: 'lbl.mods.active'; Text: (
+      'Active',                      { en }
+      'Активно',                     { ru }
+      'Активно',                     { uk }
+      'Aktiv',                       { de }
+      'Actifs',                      { fr }
+      'Aktywne',                     { pl }
+      'Activos',                     { es }
+      'Attive',                      { it }
+      'Aktivní',                     { cs }
+      'Ativos',                      { po }
+      'Aktif'                        { tu }
     ))
   );
 
@@ -1046,7 +1399,7 @@ begin
     Ov.SetShowFpsOverlay(S^.ShowFpsOverlay);
     Ov.SetFpsOverlayMode(S^.FpsOverlayMode);
     Ov.SetFpsOverlayCorner(S^.FpsOverlayCorner);
-    Ov.SetShowReplayBar(S^.ShowReplayHud);
+    Ov.SetShowReplayBar(S^.ShowReplayHud and S^.ModReplayScrubber);
   end;
 end;
 
@@ -1076,10 +1429,18 @@ begin
     Result := S^.ShowFrameTimeBreakdown
   else if K = 'fastunit' then
     Result := S^.FastUnitResponse
+  else if (K = 'replayscrubber') or (K = 'replay_scrubber') or (K = 'modreplayscrubber') then
+    Result := S^.ModReplayScrubber
   else if K = 'replaybar' then
     Result := S^.ShowReplayHud
   else if K = 'autosnapshots' then
     Result := S^.ReplayAutoSnapshots
+  else if (K = 'extendedzoom') or (K = 'extended_zoom') or (K = 'extendedcamerazoom') then
+    Result := S^.ExtendedCameraZoom and S^.ModExtendedZoom
+  else if (K = 'autocheckupdates') or (K = 'auto_check_updates') then
+    Result := S^.AutoCheckUpdates
+  else if (K = 'autoapplyupdates') or (K = 'auto_apply_updates') then
+    Result := S^.AutoApplyUpdates
   else if K = 'vsync' then
     Result := S^.VSyncMode <> cVSyncOff
   else if K = 'fpsmode' then
@@ -1136,10 +1497,21 @@ begin
     S^.ShowFrameTimeBreakdown := val
   else if K = 'fastunit' then
     S^.FastUnitResponse := val
+  else if (K = 'replayscrubber') or (K = 'replay_scrubber') or (K = 'modreplayscrubber') then
+    SetReplayScrubberEnabled(S^, val)
   else if K = 'replaybar' then
     S^.ShowReplayHud := val
   else if K = 'autosnapshots' then
     S^.ReplayAutoSnapshots := val
+  else if (K = 'extendedzoom') or (K = 'extended_zoom') or (K = 'extendedcamerazoom') then
+  begin
+    S^.ExtendedCameraZoom := val;
+    S^.ModExtendedZoom := val;
+  end
+  else if (K = 'autocheckupdates') or (K = 'auto_check_updates') then
+    S^.AutoCheckUpdates := val
+  else if (K = 'autoapplyupdates') or (K = 'auto_apply_updates') then
+    S^.AutoApplyUpdates := val
   else if K = 'vsync' then
   begin
     if val then
@@ -1199,6 +1571,22 @@ begin
     Result := S^.FpsOverlayCorner
   else if K = 'snapinterval' then
     Result := S^.ReplaySnapshotMinRealSec
+  else if (K = 'animdetail') or (K = 'anim_detail') or (K = 'animdetailmode') then
+    Result := S^.AnimDetailMode
+  else if (K = 'unitlod') or (K = 'unit_lod') or (K = 'unitlodmode') then
+    Result := S^.UnitLodMode
+  else if (K = 'fastgraphics') or (K = 'fast_graphics') or (K = 'fastgraphicsmode') then
+    Result := S^.FastGraphicsMode
+  else if (K = 'perfpreset') or (K = 'perf_preset') then
+    Result := PortSettingsDetectPreset
+  else if (K = 'replayscrubber') or (K = 'replay_scrubber') or (K = 'modreplayscrubber') then
+    Result := Ord(S^.ModReplayScrubber)
+  else if (K = 'extendedzoom') or (K = 'extended_zoom') or (K = 'extendedcamerazoom') then
+    Result := Ord(S^.ExtendedCameraZoom and S^.ModExtendedZoom)
+  else if (K = 'autocheckupdates') or (K = 'auto_check_updates') then
+    Result := Ord(S^.AutoCheckUpdates)
+  else if (K = 'autoapplyupdates') or (K = 'auto_apply_updates') then
+    Result := Ord(S^.AutoApplyUpdates)
   else if K = 'borderless' then
     Result := Ord(S^.BorderlessFullscreen)
   else if K = 'jit64' then
@@ -1278,6 +1666,40 @@ begin
     else if V > 300 then V := 300;
     S^.ReplaySnapshotMinRealSec := V;
   end
+  else if (K = 'animdetail') or (K = 'anim_detail') or (K = 'animdetailmode') then
+  begin
+    V := val;
+    if V < cAnimDetailFull then V := cAnimDetailFull
+    else if V > cAnimDetailMinimal then V := cAnimDetailMinimal;
+    S^.AnimDetailMode := V;
+  end
+  else if (K = 'unitlod') or (K = 'unit_lod') or (K = 'unitlodmode') then
+  begin
+    V := val;
+    if V < cUnitLodVanilla then V := cUnitLodVanilla
+    else if V > cUnitLodBillboards then V := cUnitLodBillboards;
+    S^.UnitLodMode := V;
+  end
+  else if (K = 'fastgraphics') or (K = 'fast_graphics') or (K = 'fastgraphicsmode') then
+  begin
+    V := val;
+    if V < cFastGraphicsNormal then V := cFastGraphicsNormal
+    else if V > cFastGraphicsUltra then V := cFastGraphicsUltra;
+    S^.FastGraphicsMode := V;
+  end
+  else if (K = 'perfpreset') or (K = 'perf_preset') then
+    PortSettingsApplyPreset(val)
+  else if (K = 'replayscrubber') or (K = 'replay_scrubber') or (K = 'modreplayscrubber') then
+    SetReplayScrubberEnabled(S^, val <> 0)
+  else if (K = 'extendedzoom') or (K = 'extended_zoom') or (K = 'extendedcamerazoom') then
+  begin
+    S^.ExtendedCameraZoom := val <> 0;
+    S^.ModExtendedZoom := val <> 0;
+  end
+  else if (K = 'autocheckupdates') or (K = 'auto_check_updates') then
+    S^.AutoCheckUpdates := val <> 0
+  else if (K = 'autoapplyupdates') or (K = 'auto_apply_updates') then
+    S^.AutoApplyUpdates := val <> 0
   else if K = 'borderless' then
     S^.BorderlessFullscreen := val <> 0
   else if K = 'jit64' then
@@ -1346,6 +1768,18 @@ begin
     S^ := DefaultPortSettings;
     NormalizePortSettings(S^);
   end;
+  SavePortSettings;
+  ApplyLiveSettingsNow;
+end;
+
+function DScriptOC3_GetPerfPreset: Integer; stdcall;
+begin
+  Result := PortSettingsDetectPreset;
+end;
+
+procedure DScriptOC3_ApplyPerfPreset(const preset: Integer); stdcall;
+begin
+  PortSettingsApplyPreset(preset);
   SavePortSettings;
   ApplyLiveSettingsNow;
 end;
@@ -1704,6 +2138,15 @@ procedure DScriptOC3_ResetPortSettings; stdcall;
 begin
 end;
 
+function DScriptOC3_GetPerfPreset: Integer; stdcall;
+begin
+  Result := 0;
+end;
+
+procedure DScriptOC3_ApplyPerfPreset(const preset: Integer); stdcall;
+begin
+end;
+
 function DScriptOC3_GetLocText(const key: AnsiString): AnsiString; stdcall;
 begin
   Result := key;
@@ -1850,6 +2293,8 @@ begin
   ScriptUnit.CreateFunction('procedure OC3_SetPortInt(const key: String; const val: Integer)', @DScriptOC3_SetPortInt);
   ScriptUnit.CreateFunction(' function OC3_SavePortSettings: Boolean', @DScriptOC3_SavePortSettings);
   ScriptUnit.CreateFunction('procedure OC3_ResetPortSettings', @DScriptOC3_ResetPortSettings);
+  ScriptUnit.CreateFunction(' function OC3_GetPerfPreset: Integer', @DScriptOC3_GetPerfPreset);
+  ScriptUnit.CreateFunction('procedure OC3_ApplyPerfPreset(const preset: Integer)', @DScriptOC3_ApplyPerfPreset);
 
   { 2. 11-Language Native Codepage Localization }
   ScriptUnit.CreateFunction(' function OC3_GetLocText(const key: String): String', @DScriptOC3_GetLocText);

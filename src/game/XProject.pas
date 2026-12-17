@@ -334,7 +334,7 @@ implementation
   {$ENDIF}
 {$ENDIF}
 
-uses XLanManager, XLan, XSeasonType, OSWKeyboard, OSWUtils, XHardwareUtils, XPattern, dsBase, XGameObject, Math, StrUtils, OSWOpenGL, OSWState, XMath, XTerrainBorders, XWorld, XButton, XTile, XMiniMap, XPHDR, XHighlight, XLODActor, XLODActorLibrary, XMaterialLibraryInterface, XStateMachine, DDS, OSWFileOSM, OSWTexture, OSWFullScreenViewer, OSWScreen, XWater, XLightShader, XShadowMap, XHorizonRender, XTopology, XParticleFX, OSWApplicationFileIO, SysUtils, OSWFileStream, XHash, XDMScript, XGroupDataViewer, OSWSound, XFont, XProgressBarCollection, XMapCover, debug, XLightPatterns, XArrowBrush, XStretchBrush, OSWCrossPlatform, XMisc{$IFDEF FPC}{$IFNDEF LINUX}, OSWGui, OSWVectorFileObjects, XPortSettings, XReplayLiveOverlay, XNativeSettingsInjector, XScriptJIT64, XReplayScrubber, XBuiltinMods, XLiveModSwitcher, XScriptPerfTelemetry, XGPUInstancer{$ENDIF}{$ENDIF};
+uses XLanManager, XLan, XSeasonType, OSWKeyboard, OSWUtils, XHardwareUtils, XPattern, dsBase, XGameObject, Math, StrUtils, OSWOpenGL, OSWState, XMath, XTerrainBorders, XWorld, XButton, XTile, XMiniMap, XPHDR, XHighlight, XLODActor, XLODActorLibrary, XMaterialLibraryInterface, XStateMachine, DDS, OSWFileOSM, OSWTexture, OSWFullScreenViewer, OSWScreen, XWater, XLightShader, XShadowMap, XHorizonRender, XTopology, XParticleFX, OSWApplicationFileIO, SysUtils, OSWFileStream, XHash, XDMScript, XGroupDataViewer, OSWSound, XFont, XProgressBarCollection, XMapCover, debug, XLightPatterns, XArrowBrush, XStretchBrush, OSWCrossPlatform, XMisc{$IFDEF FPC}{$IFNDEF LINUX}, OSWGui, OSWVectorFileObjects, XPortSettings, XReplayLiveOverlay, XNativeSettingsInjector, XScriptJIT64, XReplayScrubber, XBuiltinMods, XLiveModSwitcher, XScriptPerfTelemetry, XGPUInstancer, XDiagnostics, XAutoUpdater, XScriptModHooks{$ENDIF}{$ENDIF};
 
 var
   gLastLoadingProgressPumpMs: {$IFDEF FPC}QWord{$ELSE}DWORD{$ENDIF} = 0;
@@ -748,14 +748,45 @@ begin
     S^.ReplayOverlayCollapsed := NewValue;
 end;
 
+procedure SyncDiagnosticsPerfSummary;
+var
+  S: PPortSettings;
+begin
+  S := GetPortSettings;
+  if S = nil then Exit;
+  DiagSetPerfSettingsSummary(Format(
+    'Preset=%d VSync=%d FpsLim=%d JIT64=%d Inst=%d AutoLOD=%d AnimDetail=%d UnitLod=%d FastGfx=%d MtPrep=%d MtSim=%d Decouple=%d FastIO=%d FastMap=%d FastPath=%d Replay=%d',
+    [PortSettingsDetectPreset, S^.VSyncMode, S^.FpsLimit, Ord(S^.ScriptJIT64),
+     Ord(S^.GpuSkinnedInstancing), Ord(S^.AutoSkinnedLod), S^.AnimDetailMode,
+     S^.UnitLodMode, S^.FastGraphicsMode, Ord(S^.MtInstancePrep), Ord(S^.MtSimPool),
+     Ord(S^.RenderSimDecoupling), Ord(S^.FastParserAndIO), Ord(S^.FastMinimap),
+     Ord(S^.FastPathAndSpatial), Ord(S^.ModReplayScrubber)]));
+end;
+
+function HasProjectCliSwitch(const SwitchName: AnsiString): Boolean;
+var
+  I: Integer;
+begin
+  Result := False;
+  for I := 1 to ParamCount do
+    if SameText(ParamStr(I), SwitchName) then
+    begin
+      Result := True;
+      Exit;
+    end;
+end;
+
 procedure OnNativeSettingsChanged;
 begin
   ApplyLivePortSettingsForProject(gProject);
+  SyncDiagnosticsPerfSummary;
 end;
 
 procedure OnNativeSettingsSaved;
 begin
   ApplyLivePortSettingsForProject(gProject);
+  SyncDiagnosticsPerfSummary;
+  DiagFlushLog;
 end;
 
 procedure SyncPortUILangFromProject(Proj: TXProject);
@@ -801,6 +832,8 @@ var
   Overlay: TReplayLiveOverlay;
   Cbs: TReplayOverlayCallbacks;
   S: PPortSettings;
+  GlVen, GlRen, GlVer: PAnsiChar;
+  VStr, RStr, VerStr: AnsiString;
 begin
   if gLiveOverlayInit then Exit;
   gLiveOverlayInit := True;
@@ -830,11 +863,27 @@ begin
     Overlay.SetShowFpsOverlay(S^.ShowFpsOverlay);
     Overlay.SetFpsOverlayMode(S^.FpsOverlayMode);
     Overlay.SetFpsOverlayCorner(S^.FpsOverlayCorner);
-    Overlay.SetShowReplayBar(S^.ShowReplayHud);
+    Overlay.SetShowReplayBar(S^.ShowReplayHud and S^.ModReplayScrubber);
     Overlay.SetReplayCollapsed(S^.ReplayOverlayCollapsed);
   end;
   ApplyLivePortSettingsForProject(Proj);
   SyncPortUILangFromProject(Proj);
+  DiagSetSaveDir(OSWGetAppSaveDirectoryPath);
+  if wglGetCurrentContext <> 0 then
+  begin
+    GlVen := PAnsiChar(glGetString($1F00)); // GL_VENDOR
+    GlRen := PAnsiChar(glGetString($1F01)); // GL_RENDERER
+    GlVer := PAnsiChar(glGetString($1F02)); // GL_VERSION
+    if GlVen <> nil then VStr := AnsiString(GlVen) else VStr := '';
+    if GlRen <> nil then RStr := AnsiString(GlRen) else RStr := '';
+    if GlVer <> nil then VerStr := AnsiString(GlVer) else VerStr := '';
+    DiagSetGpuInfo(VStr, RStr, VerStr);
+  end;
+  DiagSetModsStatus(ScriptModHooksCount, ScriptModHooksModCount, LiveModCount, '');
+  SyncDiagnosticsPerfSummary;
+  DiagFlushLog;
+  if (S <> nil) and S^.AutoCheckUpdates and (not HasProjectCliSwitch('-noupdate')) then
+    UpdaterStartCheck(S^.AutoApplyUpdates);
 end;
 
 function FindGuiControlRecursive(Root: TOSWBaseSceneObject; const CtrlName: AnsiString): TOSWBaseGuiControl;
@@ -894,6 +943,11 @@ var
   InstBatches, InstObjects, SkinBatches, SkinUnits, UniqPoses, SkinFallbacks: Integer;
 begin
   if Proj = nil then Exit;
+  if UpdaterShouldExitProcess then
+  begin
+    DiagFlushLog;
+    Windows.ExitProcess(0);
+  end;
   Overlay := GetReplayLiveOverlay;
 
   DtMs := 0.0;
@@ -909,6 +963,21 @@ begin
         InstFps := 1000.0 / DtMs;
         gLiveOverlayFrameMs := gLiveOverlayFrameMs * 0.9 + DtMs * 0.1;
         gLiveOverlayFps := gLiveOverlayFps * 0.9 + InstFps * 0.1;
+        DiagRecordFrameSample(
+          DtMs,
+          gFrameStageTimings.CullMs,
+          gFrameStageTimings.ShadowMs,
+          gFrameStageTimings.MainMs,
+          gFrameStageTimings.TerrainMs,
+          gFrameStageTimings.PostMs,
+          gFrameStageTimings.GuiMs,
+          gFrameStageTimings.FowMs,
+          gFrameStageTimings.UiMs,
+          gFrameStageTimings.SimMs,
+          gFrameStageTimings.SceneSimMs,
+          gFrameStageTimings.SwapMs,
+          gFrameStageTimings.DrawCalls,
+          gFrameStageTimings.Triangles);
       end;
     end;
     gLiveOverlayLastQpc := NowQpc;
@@ -3810,8 +3879,15 @@ begin
       Key := 0;
       Exit;
     end;
+    if (Key = OVERLAY_VK_ESCAPE) and Overlay.HandleKeyDown(Key, HasCtrl, HasShift) then
+    begin
+      Key := 0;
+      Exit;
+    end;
     if (not IsBindingHotkey) and (Key = OVERLAY_VK_F11) then
     begin
+      if HasCtrl then
+        DiagFlushLog;
       if Overlay.HandleKeyDown(Key, HasCtrl, HasShift) then
       begin
         if not HasCtrl then

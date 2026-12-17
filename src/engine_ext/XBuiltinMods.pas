@@ -80,7 +80,7 @@ begin
   gBuiltinMods[bmReplayScrubber].Id := bmReplayScrubber;
   gBuiltinMods[bmReplayScrubber].Key := 'replay_scrubber';
   gBuiltinMods[bmReplayScrubber].MpSafe := True;
-  gBuiltinMods[bmReplayScrubber].Enabled := True;
+  gBuiltinMods[bmReplayScrubber].Enabled := False;
 
   gBuiltinMods[bmFpsHud].Id := bmFpsHud;
   gBuiltinMods[bmFpsHud].Key := 'fps_hud';
@@ -164,9 +164,9 @@ function ReadModStateFromSettings(const S: TPortSettings; Id: TBuiltinModId): Bo
 begin
   case Id of
     bmReplayScrubber:   Result := S.ModReplayScrubber;
-    bmFpsHud:           Result := S.ModFpsHud;
+    bmFpsHud:           Result := True;
     bmFastUnitResponse: Result := S.FastUnitResponse;
-    bmExtendedZoom:     Result := S.ModExtendedZoom;
+    bmExtendedZoom:     Result := S.ModExtendedZoom and S.ExtendedCameraZoom;
     bmResidentAssets:       Result := S.KeepAssetsResidentWin64;
     bmFastShadows:          Result := S.ShadowUpdateInterval >= 2;
     bmGpuSkinnedInstancing: Result := S.GpuSkinnedInstancing;
@@ -188,13 +188,16 @@ procedure WriteModStateToSettings(var S: TPortSettings; Id: TBuiltinModId; Enabl
 begin
   case Id of
     bmReplayScrubber:
-      S.ModReplayScrubber := Enabled;
+      SetReplayScrubberEnabled(S, Enabled);
     bmFpsHud:
-      S.ModFpsHud := Enabled;
+      S.ModFpsHud := True;
     bmFastUnitResponse:
       S.FastUnitResponse := Enabled;
     bmExtendedZoom:
-      S.ModExtendedZoom := Enabled;
+      begin
+        S.ModExtendedZoom := Enabled;
+        S.ExtendedCameraZoom := Enabled;
+      end;
     bmResidentAssets:
       S.KeepAssetsResidentWin64 := Enabled;
     bmFastShadows:
@@ -257,6 +260,12 @@ var
   S: PPortSettings;
 begin
   InitBuiltinModsMeta;
+  if Id = bmFpsHud then
+  begin
+    gBuiltinMods[bmFpsHud].Enabled := True;
+    Result := True;
+    Exit;
+  end;
   S := GetPortSettings;
   if S <> nil then
     gBuiltinMods[Id].Enabled := ReadModStateFromSettings(S^, Id);
@@ -268,6 +277,8 @@ var
   S: PPortSettings;
 begin
   InitBuiltinModsMeta;
+  if Id = bmFpsHud then
+    Enabled := True;
   gBuiltinMods[Id].Enabled := Enabled;
   S := GetPortSettings;
   if S <> nil then

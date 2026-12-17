@@ -173,6 +173,11 @@ const
   GLQuads = 7;
   GLProjectionMatrix = $0BA7;
   GLModelViewMatrix = $0BA6;
+  {$IFDEF FPC}{$IFNDEF LINUX}
+  GLTextureFilterControl = $8500;
+  GLTextureLodBias = $8501;
+  GLTextureUnit0 = $84C0;
+  {$ENDIF}{$ENDIF}
 
 {$IFDEF FPC}
 type
@@ -211,6 +216,25 @@ begin
   end;
 end;
   {$ENDIF}{$ENDIF}
+  {$IFNDEF LINUX}
+procedure SetWorldTextureLodBias(Bias: Single);
+var
+  UnitIdx: Integer;
+begin
+  if not GL_EXT_texture_lod_bias then Exit;
+  if Assigned(glActiveTextureARB) then
+  begin
+    for UnitIdx := 0 to 2 do
+    begin
+      glActiveTextureARB(GLTextureUnit0 + Cardinal(UnitIdx));
+      glTexEnvf(GLTextureFilterControl, GLTextureLodBias, Bias);
+    end;
+    glActiveTextureARB(GLTextureUnit0);
+  end
+  else
+    glTexEnvf(GLTextureFilterControl, GLTextureLodBias, Bias);
+end;
+  {$ENDIF}
 
 procedure InvalidateQuadCache(Tree: TXRenderTree);
 begin
@@ -529,6 +553,11 @@ procedure TXRenderTree.DoRender(var RCI: TRenderContextInfo; RenderSelf, RenderC
 var
   ShadowLight, MainLight: TOSWLightSource;
   LightPos, TargetPos: TVector;
+  {$IFNDEF LINUX}
+  FastGfxMode, UiStartIdx, ChildIdx: Integer;
+  WorldLodBias: Single;
+  SkipPostFX, SkipDecorFX: Boolean;
+  {$ENDIF}
   {$IFDEF CPUX86_64}{$IFNDEF LINUX}
   TrackPerf: Boolean;
   FrameT0, FrameT1, StageT0, StageT1: Int64;
@@ -662,7 +691,28 @@ begin
       else
         FShadowMap.FEnabled := False;
       FGui.FRenderDisabled := True;
-      if FHDRInitialized and (PHDR <> nil) then
+      {$IFDEF FPC}{$IFNDEF LINUX}
+      FastGfxMode := 0;
+      WorldLodBias := 0.0;
+      SkipPostFX := False;
+      SkipDecorFX := False;
+      if (not RCI.IgnoreMaterials) and (RCI.DrawState <> dsPrinting) and (RCI.States.DrawState = 0) then
+      begin
+        FastGfxMode := GetPortSettings^.FastGraphicsMode;
+        if FastGfxMode = 1 then
+        begin
+          WorldLodBias := 1.25;
+          SkipPostFX := True;
+        end
+        else if FastGfxMode >= 2 then
+        begin
+          WorldLodBias := 2.5;
+          SkipPostFX := True;
+          SkipDecorFX := True;
+        end;
+      end;
+      {$ENDIF}{$ENDIF}
+      if {$IFDEF FPC}{$IFNDEF LINUX}(not SkipPostFX) and {$ENDIF}{$ENDIF}FHDRInitialized and (PHDR <> nil) then
         case FHDRType of
           htPseudoHDR:
             begin
@@ -699,36 +749,95 @@ begin
         end;
       if (FShadowMap <> nil) and (FShadowMap.LightShader <> nil) then
       begin
-        if PHDR <> nil then
+        if {$IFDEF FPC}{$IFNDEF LINUX}(not SkipPostFX) and {$ENDIF}{$ENDIF}(PHDR <> nil) then
           FShadowMap.LightShader.SetPostProcess((FHDRType = htPseudoHDR) and PHDR.GetEnabled,
             PHDR.GetDOFEnabled, PHDR.ContrastEnabled, PHDR.GammaEnabled,
             PHDR.GetSSAOEnabled, PHDR.GetFXAAEnabled)
         else
           FShadowMap.LightShader.SetPostProcess(False, False, False, False, False, False);
       end;
+      {$IFDEF FPC}
+      {$IFNDEF LINUX}
+      if WorldLodBias > 0.0 then
+      begin
+        UiStartIdx := GetCount;
+        if FMiniMap <> nil then
+        begin
+          ChildIdx := IndexOfChild(FMiniMap);
+          if (ChildIdx >= 0) and (ChildIdx < UiStartIdx) then
+            UiStartIdx := ChildIdx;
+        end;
+        if FCursorLayer <> nil then
+        begin
+          ChildIdx := IndexOfChild(FCursorLayer);
+          if (ChildIdx >= 0) and (ChildIdx < UiStartIdx) then
+            UiStartIdx := ChildIdx;
+        end;
+        SetWorldTextureLodBias(WorldLodBias);
+        try
+          if UiStartIdx > 0 then
+            Self.RenderChildren(0, UiStartIdx - 1, RCI);
+          {$IFDEF CPUX86_64}
+          if (vWaterQuadsRenderCount = 0) and (FTerrain <> nil) and
+             (FTerrain.WaterManager <> nil) and (FTerrain.WaterManager.Shader <> nil) then
+            FTerrain.WaterManager.Shader.ReflectionActive := False;
+          {$ENDIF}
+          if (not SkipDecorFX) and (FEnvironment.ParticleCubeManager <> nil) then
+            FEnvironment.ParticleCubeManager.DoRender(RCI, RenderSelf, False);
+          if not SkipDecorFX then
+            FEnvironment.DoRenderSec(RCI);
+        finally
+          { Strictly restore GL_TEXTURE_LOD_BIAS = 0.0 before minimap/cursor/GUI/HUD }
+          SetWorldTextureLodBias(0.0);
+        end;
+        if UiStartIdx < GetCount then
+          Self.RenderChildren(UiStartIdx, GetCount - 1, RCI);
+      end
+      else
+      begin
+        Self.RenderChildren(0, GetCount - 1, RCI);
+        {$IFDEF CPUX86_64}
+        if (vWaterQuadsRenderCount = 0) and (FTerrain <> nil) and
+           (FTerrain.WaterManager <> nil) and (FTerrain.WaterManager.Shader <> nil) then
+          FTerrain.WaterManager.Shader.ReflectionActive := False;
+        if TrackPerf then QueryPerformanceCounter(StageT0);
+        {$ENDIF}
+        if (not SkipPostFX) and (GLVendor = dglNVIDIA) and (FHDRType = htPseudoHDR) and (PHDR <> nil) and
+           PHDR.GetEnabled and PHDR.GetSSAOEnabled then
+          DoRenderQuadSSAO(RCI);
+        {$IFDEF CPUX86_64}
+        if TrackPerf then
+        begin
+          QueryPerformanceCounter(StageT1);
+          PostTicks := PostTicks + (StageT1 - StageT0);
+        end;
+        {$ENDIF}
+        if (not SkipDecorFX) and (FEnvironment.ParticleCubeManager <> nil) then
+          FEnvironment.ParticleCubeManager.DoRender(RCI, RenderSelf, False);
+        if not SkipDecorFX then
+          FEnvironment.DoRenderSec(RCI);
+      end;
+      {$ELSE}
       Self.RenderChildren(0, GetCount - 1, RCI);
-      {$IFDEF FPC}{$IFDEF CPUX86_64}{$IFNDEF LINUX}
-      if (vWaterQuadsRenderCount = 0) and (FTerrain <> nil) and
-         (FTerrain.WaterManager <> nil) and (FTerrain.WaterManager.Shader <> nil) then
-        FTerrain.WaterManager.Shader.ReflectionActive := False;
-      if TrackPerf then QueryPerformanceCounter(StageT0);
-      {$ENDIF}{$ENDIF}{$ENDIF}
       if (GLVendor = dglNVIDIA) and (FHDRType = htPseudoHDR) and (PHDR <> nil) and
          PHDR.GetEnabled and PHDR.GetSSAOEnabled then
         DoRenderQuadSSAO(RCI);
-      {$IFDEF FPC}{$IFDEF CPUX86_64}{$IFNDEF LINUX}
-      if TrackPerf then
-      begin
-        QueryPerformanceCounter(StageT1);
-        PostTicks := PostTicks + (StageT1 - StageT0);
-      end;
-      {$ENDIF}{$ENDIF}{$ENDIF}
       if FEnvironment.ParticleCubeManager <> nil then
         FEnvironment.ParticleCubeManager.DoRender(RCI, RenderSelf, False);
       FEnvironment.DoRenderSec(RCI);
+      {$ENDIF}
+      {$ELSE}
+      Self.RenderChildren(0, GetCount - 1, RCI);
+      if (GLVendor = dglNVIDIA) and (FHDRType = htPseudoHDR) and (PHDR <> nil) and
+         PHDR.GetEnabled and PHDR.GetSSAOEnabled then
+        DoRenderQuadSSAO(RCI);
+      if FEnvironment.ParticleCubeManager <> nil then
+        FEnvironment.ParticleCubeManager.DoRender(RCI, RenderSelf, False);
+      FEnvironment.DoRenderSec(RCI);
+      {$ENDIF}
       if FHDRInitialized then
       begin
-        if PHDR <> nil then
+        if {$IFDEF FPC}{$IFNDEF LINUX}(not SkipPostFX) and {$ENDIF}{$ENDIF}(PHDR <> nil) then
           case FHDRType of
             htPseudoHDR:
               begin

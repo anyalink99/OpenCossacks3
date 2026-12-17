@@ -59,6 +59,12 @@ const
   GPU_SKINNED_VERTEX_SIZE   = 64;
   GPU_INSTANCE_DATA_SIZE    = 80;
   GPU_SKINNED_INST_SIZE     = 64;
+  GPU_BILLBOARD_INST_SIZE   = 64;
+  GPU_BILLBOARD_ATLAS_SIZE  = 1024;
+  GPU_BILLBOARD_CELL_SIZE   = 64;
+  GPU_BILLBOARD_GRID_DIM    = 16;
+  GPU_BILLBOARD_MAX_SLOTS   = 256;
+  GPU_BILLBOARD_MAX_BAKES_PER_FRAME = 5;
   GPU_STREAM_RING_SLOTS     = 4;
   GPU_MESH_CACHE_INIT_CAP   = 1024;
   GPU_BATCH_HASH_INIT_CAP   = 512;
@@ -133,6 +139,8 @@ type
     VboId: Cardinal;
     VertexCount: Integer;
     BoundsDiag: Single;
+    BoundsMin: TAffineVector;
+    BoundsMax: TAffineVector;
     LodIboIds: array[0..GPU_SKINNED_LOD_COUNT - 1] of Cardinal;
     LodOwnsIbo: array[0..GPU_SKINNED_LOD_COUNT - 1] of Byte;
     LodIndexCounts: array[0..GPU_SKINNED_LOD_COUNT - 1] of Integer;
@@ -204,6 +212,7 @@ type
     constructor Create;
     destructor Destroy; override;
     procedure ResetFrame;
+    function HasMesh(MeshPtr: Pointer): Boolean;
     function LookupPose(MeshPtr: Pointer; Frame, Following, QuantStep: Integer): Integer;
     function AddPose(MeshPtr: Pointer; Frame, Following, QuantStep, BoneCount: Integer;
       Matrices: PMatrix): Integer;
@@ -244,6 +253,117 @@ type
   TGpuSubmittedSkinnedInstance = record
     BatchIdx: Integer;
     Data: TGpuSkinnedInstanceData;
+  end;
+
+  { 64-byte per-instance GPU 2D billboard payload (4 x vec4 on attribs 4..7, divisor = 1) }
+  PGpuBillboardInstanceData = ^TGpuBillboardInstanceData;
+  TGpuBillboardInstanceData = packed record
+    WorldPosAndScale: TVector; { xyz = world center, w = 1.0 }
+    SizeAndFlip: TVector;      { x = worldW, y = worldH, z = flipX (+1/-1), w = hasTeamColor (0/1) }
+    UVRect: TVector;           { x = uMin, y = vMin, z = uMax, w = vMax }
+    TeamColor: TVector;        { rgb = nation color, a = 1.0 }
+  end;
+  TGpuBillboardInstanceDataDynArray = array of TGpuBillboardInstanceData;
+
+  PGpuBillboardSlot = ^TGpuBillboardSlot;
+  TGpuBillboardSlot = record
+    State: Byte;           { 0 = empty, 1 = occupied }
+    Pad0: Byte;
+    Pad1: Byte;
+    Pad2: Byte;
+    MeshPtr: Pointer;
+    GroupIdx: Integer;
+    TextureId: Cardinal;
+    SlotIndex: Integer;
+    UVMinU: Single;
+    UVMinV: Single;
+    UVMaxU: Single;
+    UVMaxV: Single;
+    BillW: Single;
+    BillH: Single;
+    CenterY: Single;
+  end;
+
+  { Runtime VRAM-only 1024x1024 GL_RGBA8 FBO impostor atlas (16x16 = 256 slots of 64x64) }
+  TGpuBillboardAtlas = class(TObject)
+  private
+    FSlots: array[0..GPU_BILLBOARD_MAX_SLOTS - 1] of TGpuBillboardSlot;
+    FHashSlots: array[0..511] of Integer;
+    FSlotCount: Integer;
+    FBakesThisFrame: Integer;
+    FAtlasTexId: Cardinal;
+    FFboId: Cardinal;
+    FDepthRboId: Cardinal;
+    FFboAttempted: Boolean;
+    FFboReady: Boolean;
+    FBakeProgramId: Cardinal;
+    FBakeUsesBones: Boolean;
+    FLocBakeView: Integer;
+    FLocBakeProj: Integer;
+    FLocBakeTex0: Integer;
+    FLocBakeHasTex: Integer;
+    FLocBakeAlphaTest: Integer;
+    FLocBakeUseBones: Integer;
+    FLocBakePoseRow: Integer;
+    FLocBakeBoneTex: Integer;
+    FLocBakeBoneTexInvSize: Integer;
+    class function HashSlotKey(MeshPtr: Pointer; GroupIdx: Integer; TextureId: Cardinal): Cardinal;
+    procedure RebuildHash;
+    function EnsureFBOAndBakeShader: Boolean;
+  public
+    constructor Create;
+    destructor Destroy; override;
+    procedure BeginFrame;
+    function FindSlot(MeshPtr: Pointer; GroupIdx: Integer; TextureId: Cardinal): PGpuBillboardSlot;
+    function BakeSlot(MeshEntry: PGpuSkinnedMeshEntry; TextureId: Cardinal; AlphaTest: Single;
+      PoseRow: Integer; BoneTexId: Cardinal; BoneTexHeight: Integer): PGpuBillboardSlot;
+    procedure InvalidateMesh(MeshPtr: Pointer);
+    procedure DestroyGL(CanGL: Boolean);
+    procedure DropGLNoGL;
+    property AtlasTexId: Cardinal read FAtlasTexId;
+    property SlotCount: Integer read FSlotCount;
+    property BakesThisFrame: Integer read FBakesThisFrame;
+    property FboReady: Boolean read FFboReady;
+    property FboAttempted: Boolean read FFboAttempted;
+  end;
+
+  { GPU Hardware Instancing Batcher for Distant 2D Unit Billboards }
+  TGpuBillboardBatcher = class(TObject)
+  private
+    FInstances: TGpuBillboardInstanceDataDynArray;
+    FCount: Integer;
+    FQuadVboId: Cardinal;
+    FQuadIboId: Cardinal;
+    FInstVboId: Cardinal;
+    FInstVboCapBytes: TGLsizeiptr;
+    FProgramId: Cardinal;
+    FLocViewMatrix: Integer;
+    FLocProjMatrix: Integer;
+    FLocCamRight: Integer;
+    FLocCamUp: Integer;
+    FLocAtlasTex: Integer;
+    FLocLightTint: Integer;
+    FLocFogMode: Integer;
+    FLocFogColor: Integer;
+    FLocFogParams: Integer;
+    FShaderAttempted: Boolean;
+    FShaderReady: Boolean;
+    FLastFrameBillboards: Integer;
+    FTotalBillboardsThisFrame: Integer;
+    function EnsureResources: Boolean;
+  public
+    constructor Create;
+    destructor Destroy; override;
+    procedure BeginFrame;
+    procedure EndFrame;
+    procedure ClearPending;
+    function Submit(const Inst: TGpuBillboardInstanceData): Boolean;
+    function FlushGL(AtlasTexId: Cardinal; out FlushedCount: Integer): Boolean;
+    procedure DestroyGL(CanGL: Boolean);
+    procedure DropGLNoGL;
+    property PendingCount: Integer read FCount;
+    property LastFrameBillboards: Integer read FLastFrameBillboards;
+    property TotalBillboardsThisFrame: Integer read FTotalBillboardsThisFrame;
   end;
 
   { GPU Hardware Instancing Batcher for Animated Skinned Units }
@@ -585,6 +705,38 @@ function GpuInstancerInspectBonePoseRow(PoseRow: Integer;
   out Frame, Following, QuantStep, BoneCount: Integer;
   out Bone0Hash: Cardinal; out Bone0Tx, Bone0Ty, Bone0Tz: Single): Boolean;
 
+{ --- Simplified Animations, Aggressive LOD & 2D Billboard Impostor API --- }
+
+{ Thread-safe pure helper adjusting skinned LOD tier, animation quantization, and
+  2D billboard eligibility based on AnimDetailMode, UnitLodMode, and FastGraphicsMode. }
+procedure GpuInstancerAdjustSkinnedLodAndPose(
+  AnimDetailMode, UnitLodMode, FastGraphicsMode: Integer;
+  AutoSkinnedLod, IsPrinting, IgnoreMaterials, IsIdleStanding: Boolean;
+  Dist2, BoundsDiag, Scale2, ProjScale: Single;
+  First, Last, FrameCount, TotalVisibleSkinnedUnits: Integer;
+  var LodLevel, Frame, Following, QuantStep: Integer;
+  out UseBillboard: Boolean);
+
+function GpuInstancerGetVisibleSkinnedUnitCount: Integer;
+function GpuInstancerHasBillboardSupport: Boolean;
+
+{ Zero-GL-call fast path: submits a distant unit billboard ONLY if its atlas cell is
+  already baked in VRAM (avoids all bone pose work). Returns False if slot needs baking. }
+function GpuInstancerSubmitSkinnedBillboardCached(
+  MeshPtr: Pointer; GroupIdx: Integer; TextureId: Cardinal;
+  const ModelMatrix: TMatrix; HasCustColor: Boolean; const CustColor: TVector): Boolean;
+
+{ Full billboard submit: bakes the unit's 64x64 atlas cell on first encounter (bounded to
+  GPU_BILLBOARD_MAX_BAKES_PER_FRAME per frame) and queues the billboard instance.
+  Returns False to fall back gracefully to 3D LOD3 when FBO fails or bake budget is full. }
+function GpuInstancerSubmitSkinnedBillboard(
+  MeshPtr: Pointer; GroupIdx: Integer; TextureId: Cardinal; AlphaTest: Single;
+  PoseRow: Integer; const ModelMatrix: TMatrix;
+  HasCustColor: Boolean; const CustColor: TVector): Boolean;
+
+{ Flushes all queued 2D unit billboards in a single glDrawElementsInstanced call. }
+function GpuInstancerFlushBillboards(out FlushedCount: Integer): Boolean;
+
 { Builds a simplified vertex-clustered index buffer for a skinned mesh LOD tier.
   Exported for offline self-testing as well as internal GPU upload. }
 function GpuInstancerBuildSkinnedLodIndices(
@@ -607,7 +759,7 @@ implementation
 {$IFDEF FPC}
 {$IFNDEF LINUX}
 uses
-  OSWXOpenGL;
+  OSWXOpenGL, XPortSettings;
 {$ENDIF}
 {$ENDIF}
 
@@ -616,6 +768,7 @@ const
   GI_GL_FALSE                         = 0;
   GI_GL_TRUE                          = 1;
   GI_GL_TRIANGLES                     = $0004;
+  GI_GL_UNSIGNED_BYTE                 = $1401;
   GI_GL_UNSIGNED_INT                  = $1405;
   GI_GL_FLOAT                         = $1406;
   GI_GL_TEXTURE_2D                    = $0DE1;
@@ -628,20 +781,34 @@ const
   GI_GL_FOG_END                       = $0B64;
   GI_GL_FOG_MODE                      = $0B65;
   GI_GL_FOG_COLOR                     = $0B66;
+  GI_GL_DEPTH_TEST                    = $0B71;
+  GI_GL_DEPTH_WRITEMASK               = $0B72;
+  GI_GL_VIEWPORT                      = $0BA2;
+  GI_GL_MODELVIEW_MATRIX              = $0BA6;
+  GI_GL_PROJECTION_MATRIX             = $0BA7;
+  GI_GL_ALPHA_TEST                    = $0BC0;
+  GI_GL_BLEND                         = $0BE2;
+  GI_GL_SCISSOR_BOX                   = $0C10;
+  GI_GL_SCISSOR_TEST                  = $0C11;
+  GI_GL_COLOR_CLEAR_VALUE             = $0C22;
+  GI_GL_COLOR_WRITEMASK               = $0C23;
+  GI_GL_DEPTH_BUFFER_BIT              = $00000100;
+  GI_GL_COLOR_BUFFER_BIT              = $00004000;
   GI_GL_EXP                           = $0800;
   GI_GL_EXP2                          = $0801;
   GI_GL_LINEAR                        = $2601;
-  GI_GL_MODELVIEW_MATRIX              = $0BA6;
-  GI_GL_PROJECTION_MATRIX             = $0BA7;
   GI_GL_AMBIENT                       = $1200;
   GI_GL_DIFFUSE                       = $1201;
   GI_GL_POSITION                      = $1203;
   GI_GL_LIGHT0                        = $4000;
+  GI_GL_RGBA8                         = $8058;
   GI_GL_TEXTURE_BINDING_2D            = $8069;
   GI_GL_VERTEX_ARRAY                  = $8074;
   GI_GL_NORMAL_ARRAY                  = $8075;
   GI_GL_COLOR_ARRAY                   = $8076;
   GI_GL_TEXTURE_COORD_ARRAY           = $8078;
+  GI_GL_DEPTH_COMPONENT16             = $81A5;
+  GI_GL_DEPTH_COMPONENT24             = $81A6;
   GI_GL_TEXTURE0                      = $84C0;
   GI_GL_TEXTURE6                      = $84C6;
   GI_GL_ACTIVE_TEXTURE                = $84E0;
@@ -658,6 +825,13 @@ const
   GI_GL_COMPILE_STATUS                = $8B81;
   GI_GL_LINK_STATUS                   = $8B82;
   GI_GL_CURRENT_PROGRAM               = $8B8D;
+  GI_GL_FRAMEBUFFER_BINDING           = $8CA6;
+  GI_GL_RENDERBUFFER_BINDING          = $8CA7;
+  GI_GL_FRAMEBUFFER_COMPLETE          = $8CD5;
+  GI_GL_COLOR_ATTACHMENT0             = $8CE0;
+  GI_GL_DEPTH_ATTACHMENT              = $8D00;
+  GI_GL_FRAMEBUFFER                   = $8D40;
+  GI_GL_RENDERBUFFER                  = $8D41;
   GI_GL_TEXTURE_MAG_FILTER            = $2800;
   GI_GL_TEXTURE_MIN_FILTER            = $2801;
   GI_GL_TEXTURE_WRAP_S                = $2802;
@@ -669,17 +843,20 @@ const
   GI_GL_NO_ERROR                      = 0;
 
   { Attribute locations bound via glBindAttribLocation before linking }
-  ATTR_LOC_POS        = 0;
-  ATTR_LOC_NORM       = 1;
-  ATTR_LOC_UV         = 2;
-  ATTR_LOC_INST_COL0  = 4;
-  ATTR_LOC_INST_COL1  = 5;
-  ATTR_LOC_INST_COL2  = 6;
-  ATTR_LOC_INST_COL3  = 7;
-  ATTR_LOC_TEAM_COLOR = 8;
+  ATTR_LOC_POS          = 0;
+  ATTR_LOC_NORM         = 1;
+  ATTR_LOC_UV           = 2;
+  ATTR_LOC_BAKE_WEIGHTS = 3;
+  ATTR_LOC_BAKE_BONEIDS = 4;
+  ATTR_LOC_INST_COL0    = 4;
+  ATTR_LOC_INST_COL1    = 5;
+  ATTR_LOC_INST_COL2    = 6;
+  ATTR_LOC_INST_COL3    = 7;
+  ATTR_LOC_TEAM_COLOR   = 8;
 
 type
   PPAnsiChar = ^PAnsiChar;
+  PByteBool = ^ByteBool;
 
   TwglGetCurrentContext = function: HGLRC; stdcall;
   TwglGetProcAddress = function(ProcName: PAnsiChar): Pointer; stdcall;
@@ -687,10 +864,17 @@ type
   { GL 1.1 core }
   TglGetIntegerv = procedure(pname: Cardinal; params: PInteger); stdcall;
   TglGetFloatv = procedure(pname: Cardinal; params: PSingle); stdcall;
+  TglGetBooleanv = procedure(pname: Cardinal; params: PByteBool); stdcall;
   TglGetLightfv = procedure(light, pname: Cardinal; params: PSingle); stdcall;
   TglIsEnabled = function(cap: Cardinal): ByteBool; stdcall;
   TglEnable = procedure(cap: Cardinal); stdcall;
   TglDisable = procedure(cap: Cardinal); stdcall;
+  TglViewport = procedure(x, y, width, height: Integer); stdcall;
+  TglScissor = procedure(x, y, width, height: Integer); stdcall;
+  TglClearColor = procedure(r, g, b, a: Single); stdcall;
+  TglClear = procedure(mask: Cardinal); stdcall;
+  TglDepthMask = procedure(flag: ByteBool); stdcall;
+  TglColorMask = procedure(r, g, b, a: ByteBool); stdcall;
   TglBindTexture = procedure(target, texture: Cardinal); stdcall;
   TglGenTextures = procedure(n: Integer; textures: PCardinal); stdcall;
   TglDeleteTextures = procedure(n: Integer; const textures: PCardinal); stdcall;
@@ -701,6 +885,8 @@ type
   TglTexParameteri = procedure(target, pname: Cardinal; param: Integer); stdcall;
   TglGetError = function: Cardinal; stdcall;
   TglDrawArrays = procedure(mode: Cardinal; first, count: Integer); stdcall;
+  TglDrawElements = procedure(mode: Cardinal; count: Integer; atype: Cardinal;
+    const indices: Pointer); stdcall;
   TglEnableClientState = procedure(cap: Cardinal); stdcall;
   TglDisableClientState = procedure(cap: Cardinal); stdcall;
   TglVertexPointer = procedure(size: Integer; atype: Cardinal; stride: Integer; ptr: Pointer); stdcall;
@@ -749,6 +935,21 @@ type
     atype: Cardinal; const indices: Pointer; primcount: Integer); stdcall;
   TglVertexAttribDivisor = procedure(index, divisor: Cardinal); stdcall;
 
+  { GL 3.0 / EXT Framebuffer Objects (Runtime Impostor Atlas RTT) }
+  TglGenFramebuffers = procedure(n: Integer; framebuffers: PCardinal); stdcall;
+  TglBindFramebuffer = procedure(target, framebuffer: Cardinal); stdcall;
+  TglFramebufferTexture2D = procedure(target, attachment, textarget, texture: Cardinal;
+    level: Integer); stdcall;
+  TglCheckFramebufferStatus = function(target: Cardinal): Cardinal; stdcall;
+  TglDeleteFramebuffers = procedure(n: Integer; const framebuffers: PCardinal); stdcall;
+  TglGenRenderbuffers = procedure(n: Integer; renderbuffers: PCardinal); stdcall;
+  TglBindRenderbuffer = procedure(target, renderbuffer: Cardinal); stdcall;
+  TglRenderbufferStorage = procedure(target, internalformat: Cardinal;
+    width, height: Integer); stdcall;
+  TglFramebufferRenderbuffer = procedure(target, attachment, renderbuffertarget,
+    renderbuffer: Cardinal); stdcall;
+  TglDeleteRenderbuffers = procedure(n: Integer; const renderbuffers: PCardinal); stdcall;
+
   TGpuGLState = record
     OpenGLModule: HMODULE;
     LastContext: HGLRC;
@@ -756,6 +957,7 @@ type
     HasVBO: Boolean;
     HasInstancingProcs: Boolean;
     HasSkinnedInstancing: Boolean;
+    HasFBO: Boolean;
     ShaderAttempted: Boolean;
     ShaderReady: Boolean;
 
@@ -766,10 +968,17 @@ type
     { GL 1.1 }
     glGetIntegerv: TglGetIntegerv;
     glGetFloatv: TglGetFloatv;
+    glGetBooleanv: TglGetBooleanv;
     glGetLightfv: TglGetLightfv;
     glIsEnabled: TglIsEnabled;
     glEnable: TglEnable;
     glDisable: TglDisable;
+    glViewport: TglViewport;
+    glScissor: TglScissor;
+    glClearColor: TglClearColor;
+    glClear: TglClear;
+    glDepthMask: TglDepthMask;
+    glColorMask: TglColorMask;
     glBindTexture: TglBindTexture;
     glGenTextures: TglGenTextures;
     glDeleteTextures: TglDeleteTextures;
@@ -778,6 +987,7 @@ type
     glTexParameteri: TglTexParameteri;
     glGetError: TglGetError;
     glDrawArrays: TglDrawArrays;
+    glDrawElements: TglDrawElements;
     glEnableClientState: TglEnableClientState;
     glDisableClientState: TglDisableClientState;
     glVertexPointer: TglVertexPointer;
@@ -824,6 +1034,18 @@ type
     glDrawElementsInstanced: TglDrawElementsInstanced;
     glVertexAttribDivisor: TglVertexAttribDivisor;
 
+    { FBO (Runtime Impostor Atlas RTT) }
+    glGenFramebuffers: TglGenFramebuffers;
+    glBindFramebuffer: TglBindFramebuffer;
+    glFramebufferTexture2D: TglFramebufferTexture2D;
+    glCheckFramebufferStatus: TglCheckFramebufferStatus;
+    glDeleteFramebuffers: TglDeleteFramebuffers;
+    glGenRenderbuffers: TglGenRenderbuffers;
+    glBindRenderbuffer: TglBindRenderbuffer;
+    glRenderbufferStorage: TglRenderbufferStorage;
+    glFramebufferRenderbuffer: TglFramebufferRenderbuffer;
+    glDeleteRenderbuffers: TglDeleteRenderbuffers;
+
     { Compiled instanced shader & cached uniform locations }
     ProgramId: Cardinal;
     LocViewMatrix: Integer;
@@ -858,11 +1080,16 @@ var
   gSkinnedMeshCache: TGpuSkinnedMeshCache = nil;
   gBonePoseAtlas: TGpuBonePoseAtlas = nil;
   gSkinnedBatcher: TGpuSkinnedInstanceBatcher = nil;
+  gBillboardAtlas: TGpuBillboardAtlas = nil;
+  gBillboardBatcher: TGpuBillboardBatcher = nil;
   gNeedsFrameReset: Boolean = True;
   gFallbackCallsThisFrame: Integer = 0;
   gLastFrameFallbacks: Integer = 0;
   gLastSubmittedPoseRow: Integer = -1;
   gLastSubmittedSkinnedLod: Integer = 0;
+  gTotalSkinnedUnitsThisFrame: Integer = 0;
+  gLastFrameTotalSkinnedUnits: Integer = 0;
+  gLastAnimDetailMode: Integer = 0;
 
 { --- GLSL 1.30 (Primary) & 1.20 (Fallback) Instanced Shaders --- }
 
@@ -1026,6 +1253,162 @@ const
     '  gl_FragColor = vec4(rgb, tex.a * vTeamColor.a);' + #10 +
     '}' + #10;
 
+  { Runtime VRAM Billboard Atlas Bake Shaders (GLSL 1.20) }
+  cBillBakeVert120 =
+    '#version 120' + #10 +
+    'attribute vec3 aPos;' + #10 +
+    'attribute vec3 aNorm;' + #10 +
+    'attribute vec2 aUV;' + #10 +
+    'attribute vec4 aWeights;' + #10 +
+    'attribute vec4 aBoneIDs;' + #10 +
+    'uniform mat4 uBakeView;' + #10 +
+    'uniform mat4 uBakeProj;' + #10 +
+    'uniform float uBakeUseBones;' + #10 +
+    'uniform float uBakePoseRow;' + #10 +
+    'uniform sampler2D uBakeBoneTex;' + #10 +
+    'uniform vec2 uBakeBoneTexInvSize;' + #10 +
+    'varying vec2 vUV;' + #10 +
+    'varying vec3 vNorm;' + #10 +
+    'mat4 fetchBakeBone(float idx)' + #10 +
+    '{' + #10 +
+    '  float uBase = idx * 3.0 + 0.5;' + #10 +
+    '  float v = (uBakePoseRow + 0.5) * uBakeBoneTexInvSize.y;' + #10 +
+    '  vec4 r0 = texture2DLod(uBakeBoneTex, vec2((uBase + 0.0) * uBakeBoneTexInvSize.x, v), 0.0);' + #10 +
+    '  vec4 r1 = texture2DLod(uBakeBoneTex, vec2((uBase + 1.0) * uBakeBoneTexInvSize.x, v), 0.0);' + #10 +
+    '  vec4 r2 = texture2DLod(uBakeBoneTex, vec2((uBase + 2.0) * uBakeBoneTexInvSize.x, v), 0.0);' + #10 +
+    '  return mat4(' + #10 +
+    '    vec4(r0.x, r1.x, r2.x, 0.0),' + #10 +
+    '    vec4(r0.y, r1.y, r2.y, 0.0),' + #10 +
+    '    vec4(r0.z, r1.z, r2.z, 0.0),' + #10 +
+    '    vec4(r0.w, r1.w, r2.w, 1.0)' + #10 +
+    '  );' + #10 +
+    '}' + #10 +
+    'void main()' + #10 +
+    '{' + #10 +
+    '  vec4 pos = vec4(aPos, 1.0);' + #10 +
+    '  vec3 nrm = aNorm;' + #10 +
+    '  if (uBakeUseBones > 0.5)' + #10 +
+    '  {' + #10 +
+    '    vec4 sp = vec4(0.0);' + #10 +
+    '    vec3 sn = vec3(0.0);' + #10 +
+    '    float wSum = 0.0;' + #10 +
+    '    if (aWeights.x > 0.0001) { mat4 m = fetchBakeBone(aBoneIDs.x); sp += (m * pos) * aWeights.x; sn += (mat3(m) * nrm) * aWeights.x; wSum += aWeights.x; }' + #10 +
+    '    if (aWeights.y > 0.0001) { mat4 m = fetchBakeBone(aBoneIDs.y); sp += (m * pos) * aWeights.y; sn += (mat3(m) * nrm) * aWeights.y; wSum += aWeights.y; }' + #10 +
+    '    if (aWeights.z > 0.0001) { mat4 m = fetchBakeBone(aBoneIDs.z); sp += (m * pos) * aWeights.z; sn += (mat3(m) * nrm) * aWeights.z; wSum += aWeights.z; }' + #10 +
+    '    if (aWeights.w > 0.0001) { mat4 m = fetchBakeBone(aBoneIDs.w); sp += (m * pos) * aWeights.w; sn += (mat3(m) * nrm) * aWeights.w; wSum += aWeights.w; }' + #10 +
+    '    if (wSum > 0.0001) { pos = vec4(sp.xyz / wSum, 1.0); nrm = sn; }' + #10 +
+    '  }' + #10 +
+    '  vUV = aUV;' + #10 +
+    '  vNorm = mat3(uBakeView) * nrm;' + #10 +
+    '  gl_Position = uBakeProj * (uBakeView * pos);' + #10 +
+    '}' + #10;
+
+  cBillBakeVertSimple120 =
+    '#version 120' + #10 +
+    'attribute vec3 aPos;' + #10 +
+    'attribute vec3 aNorm;' + #10 +
+    'attribute vec2 aUV;' + #10 +
+    'uniform mat4 uBakeView;' + #10 +
+    'uniform mat4 uBakeProj;' + #10 +
+    'varying vec2 vUV;' + #10 +
+    'varying vec3 vNorm;' + #10 +
+    'void main()' + #10 +
+    '{' + #10 +
+    '  vUV = aUV;' + #10 +
+    '  vNorm = mat3(uBakeView) * aNorm;' + #10 +
+    '  gl_Position = uBakeProj * (uBakeView * vec4(aPos, 1.0));' + #10 +
+    '}' + #10;
+
+  cBillBakeFrag120 =
+    '#version 120' + #10 +
+    'varying vec2 vUV;' + #10 +
+    'varying vec3 vNorm;' + #10 +
+    'uniform sampler2D uBakeTex0;' + #10 +
+    'uniform float uBakeHasTex;' + #10 +
+    'uniform float uBakeAlphaTest;' + #10 +
+    'void main()' + #10 +
+    '{' + #10 +
+    '  vec4 tex = (uBakeHasTex > 0.5) ? texture2D(uBakeTex0, vUV) : vec4(0.75, 0.72, 0.68, 1.0);' + #10 +
+    '  if (uBakeAlphaTest > 0.0 && tex.a < uBakeAlphaTest) discard;' + #10 +
+    '  float nLen = length(vNorm);' + #10 +
+    '  vec3 N = (nLen > 0.0001) ? (vNorm / nLen) : vec3(0.0, 0.7, 0.7);' + #10 +
+    '  if (!gl_FrontFacing) N = -N;' + #10 +
+    '  float ndotl = max(dot(N, normalize(vec3(0.38, 0.72, 0.58))), 0.0);' + #10 +
+    '  float lit = 0.56 + 0.50 * ndotl;' + #10 +
+    '  vec3 rgb = clamp(tex.rgb * lit, 0.0, 1.0);' + #10 +
+    '  float outA = (uBakeAlphaTest > 0.0) ? 1.0 : (0.55 + 0.45 * clamp(tex.a, 0.0, 1.0));' + #10 +
+    '  gl_FragColor = vec4(rgb, outA);' + #10 +
+    '}' + #10;
+
+  { Instanced 2D Billboard Quad Shaders (GLSL 1.20) }
+  cBillDrawVert120 =
+    '#version 120' + #10 +
+    'attribute vec2 aQuadPos;' + #10 +
+    'attribute vec2 aQuadUV;' + #10 +
+    'attribute vec4 aBillPos;' + #10 +
+    'attribute vec4 aBillSize;' + #10 +
+    'attribute vec4 aBillUV;' + #10 +
+    'attribute vec4 aBillColor;' + #10 +
+    'uniform mat4 uViewMatrix;' + #10 +
+    'uniform mat4 uProjMatrix;' + #10 +
+    'uniform vec3 uCamRight;' + #10 +
+    'uniform vec3 uCamUp;' + #10 +
+    'varying vec2 vUV;' + #10 +
+    'varying vec4 vTeamColor;' + #10 +
+    'varying float vEyeDist;' + #10 +
+    'void main()' + #10 +
+    '{' + #10 +
+    '  vec3 worldPos = aBillPos.xyz' + #10 +
+    '    + uCamRight * (aQuadPos.x * aBillSize.x)' + #10 +
+    '    + uCamUp * (aQuadPos.y * aBillSize.y);' + #10 +
+    '  vec4 eyePos = uViewMatrix * vec4(worldPos, 1.0);' + #10 +
+    '  gl_Position = uProjMatrix * eyePos;' + #10 +
+    '  float u = (aBillSize.z < 0.0) ? (1.0 - aQuadUV.x) : aQuadUV.x;' + #10 +
+    '  vUV = vec2(mix(aBillUV.x, aBillUV.z, u), mix(aBillUV.y, aBillUV.w, aQuadUV.y));' + #10 +
+    '  vTeamColor = vec4(aBillColor.rgb, aBillSize.w);' + #10 +
+    '  vEyeDist = length(eyePos.xyz);' + #10 +
+    '}' + #10;
+
+  cBillDrawFrag120 =
+    '#version 120' + #10 +
+    'varying vec2 vUV;' + #10 +
+    'varying vec4 vTeamColor;' + #10 +
+    'varying float vEyeDist;' + #10 +
+    'uniform sampler2D uAtlasTex;' + #10 +
+    'uniform vec3 uLightTint;' + #10 +
+    'uniform int uFogMode;' + #10 +
+    'uniform vec4 uFogColor;' + #10 +
+    'uniform vec3 uFogParams;' + #10 +
+    'void main()' + #10 +
+    '{' + #10 +
+    '  vec4 tex = texture2D(uAtlasTex, vUV);' + #10 +
+    '  if (tex.a < 0.35) discard;' + #10 +
+    '  vec3 rgb = tex.rgb;' + #10 +
+    '  if (vTeamColor.a > 0.5)' + #10 +
+    '  {' + #10 +
+    '    float mask = clamp((tex.a - 0.55) / 0.45, 0.0, 1.0);' + #10 +
+    '    float tintW = 0.22 + 0.30 * mask;' + #10 +
+    '    rgb = mix(rgb, rgb * vTeamColor.rgb, tintW);' + #10 +
+    '  }' + #10 +
+    '  rgb = rgb * uLightTint;' + #10 +
+    '  if (uFogMode > 0)' + #10 +
+    '  {' + #10 +
+    '    float d = vEyeDist;' + #10 +
+    '    float fogFactor = 1.0;' + #10 +
+    '    if (uFogMode == 1)' + #10 +
+    '      fogFactor = clamp((uFogParams.y - d) / max(uFogParams.y - uFogParams.x, 0.0001), 0.0, 1.0);' + #10 +
+    '    else if (uFogMode == 2)' + #10 +
+    '      fogFactor = clamp(exp(-uFogParams.z * d), 0.0, 1.0);' + #10 +
+    '    else' + #10 +
+    '    {' + #10 +
+    '      float f = uFogParams.z * d;' + #10 +
+    '      fogFactor = clamp(exp(-f * f), 0.0, 1.0);' + #10 +
+    '    }' + #10 +
+    '    rgb = mix(uFogColor.rgb, rgb, fogFactor);' + #10 +
+    '  }' + #10 +
+    '  gl_FragColor = vec4(rgb, 1.0);' + #10 +
+    '}' + #10;
+
 { --- Internal Low-Level Helpers --- }
 
 function IsValidGLProc(P: Pointer): Boolean; {$IFDEF FPC}inline;{$ENDIF}
@@ -1091,19 +1474,40 @@ begin
     gBonePoseAtlas := TGpuBonePoseAtlas.Create;
   if gSkinnedBatcher = nil then
     gSkinnedBatcher := TGpuSkinnedInstanceBatcher.Create;
+  if gBillboardAtlas = nil then
+    gBillboardAtlas := TGpuBillboardAtlas.Create;
+  if gBillboardBatcher = nil then
+    gBillboardBatcher := TGpuBillboardBatcher.Create;
   Result := True;
 end;
 
 procedure EnsureFrameResetIfNeeded;
+var
+  CurAnimMode: Integer;
 begin
   if not gNeedsFrameReset then Exit;
   gNeedsFrameReset := False;
   GetSingletons;
   gMeshCache.NextFrame;
   gBatcher.BeginFrame;
-  gBonePoseAtlas.ResetFrame;
+  CurAnimMode := 0;
+  {$IFDEF FPC}{$IFNDEF LINUX}
+  CurAnimMode := gPortSettings.AnimDetailMode;
+  if (gPortSettings.FastGraphicsMode >= 2) and (CurAnimMode < 2) then
+    CurAnimMode := 2;
+  {$ENDIF}{$ENDIF}
+  { In Balanced/Minimal animation modes, keep already-baked quantized poses resident
+    in uBonePoseTex across frames until near capacity so distant units skip per-frame
+    bone matrix recomputation and VRAM uploads when their quantized bucket is unchanged. }
+  if (CurAnimMode <= 0) or (CurAnimMode <> gLastAnimDetailMode) or
+     (gBonePoseAtlas.RowCount >= (GPU_BONE_ATLAS_MAX_ROWS - 512)) then
+    gBonePoseAtlas.ResetFrame;
+  gLastAnimDetailMode := CurAnimMode;
   gSkinnedBatcher.BeginFrame;
+  gBillboardAtlas.BeginFrame;
+  gBillboardBatcher.BeginFrame;
   gFallbackCallsThisFrame := 0;
+  gTotalSkinnedUnitsThisFrame := 0;
   gLastSubmittedPoseRow := -1;
   gLastSubmittedSkinnedLod := 0;
 end;
@@ -1152,7 +1556,14 @@ begin
   if gSkinnedMeshCache <> nil then
     gSkinnedMeshCache.DropHandlesNoGL;
   if gBonePoseAtlas <> nil then
+  begin
     gBonePoseAtlas.DropGLNoGL;
+    gBonePoseAtlas.ResetFrame;
+  end;
+  if gBillboardAtlas <> nil then
+    gBillboardAtlas.DropGLNoGL;
+  if gBillboardBatcher <> nil then
+    gBillboardBatcher.DropGLNoGL;
 end;
 
 procedure DestroyAllGLHandlesLive;
@@ -1171,7 +1582,14 @@ begin
   if gSkinnedMeshCache <> nil then
     gSkinnedMeshCache.InvalidateAll(CanGL and gGL.HasVBO);
   if gBonePoseAtlas <> nil then
+  begin
     gBonePoseAtlas.DestroyGL(CanGL);
+    gBonePoseAtlas.ResetFrame;
+  end;
+  if gBillboardAtlas <> nil then
+    gBillboardAtlas.DestroyGL(CanGL);
+  if gBillboardBatcher <> nil then
+    gBillboardBatcher.DestroyGL(CanGL);
 
   if CanGL then
   begin
@@ -1215,10 +1633,17 @@ begin
     @gGL.wglGetProcAddress    := GetProcAddress(gGL.OpenGLModule, 'wglGetProcAddress');
     @gGL.glGetIntegerv        := GetProcAddress(gGL.OpenGLModule, 'glGetIntegerv');
     @gGL.glGetFloatv          := GetProcAddress(gGL.OpenGLModule, 'glGetFloatv');
+    @gGL.glGetBooleanv        := GetProcAddress(gGL.OpenGLModule, 'glGetBooleanv');
     @gGL.glGetLightfv         := GetProcAddress(gGL.OpenGLModule, 'glGetLightfv');
     @gGL.glIsEnabled          := GetProcAddress(gGL.OpenGLModule, 'glIsEnabled');
     @gGL.glEnable             := GetProcAddress(gGL.OpenGLModule, 'glEnable');
     @gGL.glDisable            := GetProcAddress(gGL.OpenGLModule, 'glDisable');
+    @gGL.glViewport           := GetProcAddress(gGL.OpenGLModule, 'glViewport');
+    @gGL.glScissor            := GetProcAddress(gGL.OpenGLModule, 'glScissor');
+    @gGL.glClearColor         := GetProcAddress(gGL.OpenGLModule, 'glClearColor');
+    @gGL.glClear              := GetProcAddress(gGL.OpenGLModule, 'glClear');
+    @gGL.glDepthMask          := GetProcAddress(gGL.OpenGLModule, 'glDepthMask');
+    @gGL.glColorMask          := GetProcAddress(gGL.OpenGLModule, 'glColorMask');
     @gGL.glBindTexture        := GetProcAddress(gGL.OpenGLModule, 'glBindTexture');
     @gGL.glGenTextures        := GetProcAddress(gGL.OpenGLModule, 'glGenTextures');
     @gGL.glDeleteTextures     := GetProcAddress(gGL.OpenGLModule, 'glDeleteTextures');
@@ -1227,6 +1652,7 @@ begin
     @gGL.glTexParameteri      := GetProcAddress(gGL.OpenGLModule, 'glTexParameteri');
     @gGL.glGetError           := GetProcAddress(gGL.OpenGLModule, 'glGetError');
     @gGL.glDrawArrays         := GetProcAddress(gGL.OpenGLModule, 'glDrawArrays');
+    @gGL.glDrawElements       := GetProcAddress(gGL.OpenGLModule, 'glDrawElements');
     @gGL.glEnableClientState  := GetProcAddress(gGL.OpenGLModule, 'glEnableClientState');
     @gGL.glDisableClientState := GetProcAddress(gGL.OpenGLModule, 'glDisableClientState');
     @gGL.glVertexPointer      := GetProcAddress(gGL.OpenGLModule, 'glVertexPointer');
@@ -1278,6 +1704,17 @@ begin
     'glDrawElementsInstancedARB', 'glDrawElementsInstancedEXT');
   @gGL.glVertexAttribDivisor := GetExtProc('glVertexAttribDivisor', 'glVertexAttribDivisorARB');
 
+  @gGL.glGenFramebuffers        := GetExtProc('glGenFramebuffers', 'glGenFramebuffersEXT');
+  @gGL.glBindFramebuffer        := GetExtProc('glBindFramebuffer', 'glBindFramebufferEXT');
+  @gGL.glFramebufferTexture2D   := GetExtProc('glFramebufferTexture2D', 'glFramebufferTexture2DEXT');
+  @gGL.glCheckFramebufferStatus := GetExtProc('glCheckFramebufferStatus', 'glCheckFramebufferStatusEXT');
+  @gGL.glDeleteFramebuffers     := GetExtProc('glDeleteFramebuffers', 'glDeleteFramebuffersEXT');
+  @gGL.glGenRenderbuffers       := GetExtProc('glGenRenderbuffers', 'glGenRenderbuffersEXT');
+  @gGL.glBindRenderbuffer       := GetExtProc('glBindRenderbuffer', 'glBindRenderbufferEXT');
+  @gGL.glRenderbufferStorage    := GetExtProc('glRenderbufferStorage', 'glRenderbufferStorageEXT');
+  @gGL.glFramebufferRenderbuffer := GetExtProc('glFramebufferRenderbuffer', 'glFramebufferRenderbufferEXT');
+  @gGL.glDeleteRenderbuffers    := GetExtProc('glDeleteRenderbuffers', 'glDeleteRenderbuffersEXT');
+
   gGL.HasVBO :=
     Assigned(gGL.glGetIntegerv) and Assigned(gGL.glDrawArrays) and
     Assigned(gGL.glEnableClientState) and Assigned(gGL.glDisableClientState) and
@@ -1317,6 +1754,22 @@ begin
     Assigned(gGL.glTexImage2D) and Assigned(gGL.glTexSubImage2D) and
     Assigned(gGL.glTexParameteri) and Assigned(gGL.glGetError) and
     Assigned(gGL.glUniform2f);
+
+  gGL.HasFBO :=
+    gGL.HasInstancingProcs and
+    Assigned(gGL.glViewport) and Assigned(gGL.glScissor) and
+    Assigned(gGL.glClearColor) and Assigned(gGL.glClear) and
+    Assigned(gGL.glDepthMask) and Assigned(gGL.glColorMask) and
+    Assigned(gGL.glGetBooleanv) and Assigned(gGL.glDrawElements) and
+    Assigned(gGL.glActiveTexture) and
+    Assigned(gGL.glGenTextures) and Assigned(gGL.glDeleteTextures) and
+    Assigned(gGL.glTexImage2D) and Assigned(gGL.glTexParameteri) and
+    Assigned(gGL.glGetError) and
+    Assigned(gGL.glGenFramebuffers) and Assigned(gGL.glBindFramebuffer) and
+    Assigned(gGL.glFramebufferTexture2D) and Assigned(gGL.glCheckFramebufferStatus) and
+    Assigned(gGL.glDeleteFramebuffers) and Assigned(gGL.glGenRenderbuffers) and
+    Assigned(gGL.glBindRenderbuffer) and Assigned(gGL.glRenderbufferStorage) and
+    Assigned(gGL.glFramebufferRenderbuffer) and Assigned(gGL.glDeleteRenderbuffers);
 
   gGL.ProcsLoaded := True;
 end;
@@ -2868,6 +3321,9 @@ var
   PrevArrayBuf, PrevElemBuf: Integer;
   Vbo, Ibo: Cardinal;
   VBytes, IBytes, TotalBytes: Int64;
+  VArr: PGpuSkinnedVertexArray;
+  MinX, MinY, MinZ, MaxX, MaxY, MaxZ: Single;
+  VIdx: Integer;
   LodIndices: array[1..GPU_SKINNED_LOD_COUNT - 1] of TCardinalDynArray;
   LodBuilt: array[1..GPU_SKINNED_LOD_COUNT - 1] of Boolean;
   PrevTriCount: Integer;
@@ -2876,6 +3332,20 @@ begin
   if (MeshPtr = nil) or (Vertices = nil) or (Lod0Indices = nil) or
      (VertCount <= 0) or (Lod0IdxCount < 3) then
     Exit;
+
+  VArr := PGpuSkinnedVertexArray(Vertices);
+  MinX := VArr^[0].Pos[0]; MaxX := MinX;
+  MinY := VArr^[0].Pos[1]; MaxY := MinY;
+  MinZ := VArr^[0].Pos[2]; MaxZ := MinZ;
+  for VIdx := 1 to VertCount - 1 do
+  begin
+    if VArr^[VIdx].Pos[0] < MinX then MinX := VArr^[VIdx].Pos[0]
+    else if VArr^[VIdx].Pos[0] > MaxX then MaxX := VArr^[VIdx].Pos[0];
+    if VArr^[VIdx].Pos[1] < MinY then MinY := VArr^[VIdx].Pos[1]
+    else if VArr^[VIdx].Pos[1] > MaxY then MaxY := VArr^[VIdx].Pos[1];
+    if VArr^[VIdx].Pos[2] < MinZ then MinZ := VArr^[VIdx].Pos[2]
+    else if VArr^[VIdx].Pos[2] > MaxZ then MaxZ := VArr^[VIdx].Pos[2];
+  end;
 
   if (FCount + FTombstones) * 10 >= FCapacity * 6 then
   begin
@@ -2939,6 +3409,8 @@ begin
   Entry^.BoneIDsTexUnit := Byte(BoneIDsTexUnit);
   Entry^.VertexCount := VertCount;
   Entry^.BoundsDiag := BoundsDiag;
+  Entry^.BoundsMin[0] := MinX; Entry^.BoundsMin[1] := MinY; Entry^.BoundsMin[2] := MinZ;
+  Entry^.BoundsMax[0] := MaxX; Entry^.BoundsMax[1] := MaxY; Entry^.BoundsMax[2] := MaxZ;
   Entry^.LodIndexCounts[0] := Lod0IdxCount;
   Entry^.LodTriCounts[0] := Lod0IdxCount div 3;
 
@@ -3193,6 +3665,20 @@ begin
   FUsedSlotCount := 0;
   FRowCount := 0;
   FUploadedRows := 0;
+end;
+
+function TGpuBonePoseAtlas.HasMesh(MeshPtr: Pointer): Boolean;
+var
+  I: Integer;
+begin
+  Result := False;
+  if (MeshPtr = nil) or (FRowCount <= 0) then Exit;
+  for I := 0 to FRowCount - 1 do
+    if FEntries[I].Key.MeshPtr = MeshPtr then
+    begin
+      Result := True;
+      Exit;
+    end;
 end;
 
 function TGpuBonePoseAtlas.LookupPose(MeshPtr: Pointer;
@@ -3574,7 +4060,7 @@ begin
   PackedMat := ModelMatrix;
   { Numeric Integer-to-Single conversion (NEVER Single(PoseRow), which is a raw
     32-bit bit-reinterpretation cast in Delphi/FPC producing denormal ~0.0!) }
-  PackedMat[0, 3] := PoseRow;
+  PackedMat[0, 3] := PoseRow * 1.0;
   PackedMat[1, 3] := 0.0;
   PackedMat[2, 3] := 0.0;
   PackedMat[3, 3] := 1.0;
@@ -3893,6 +4379,1061 @@ begin
 end;
 
 {===============================================================================
+  TGpuBillboardAtlas Implementation (Runtime VRAM-Only 1024x1024 FBO Atlas)
+===============================================================================}
+
+class function TGpuBillboardAtlas.HashSlotKey(MeshPtr: Pointer;
+  GroupIdx: Integer; TextureId: Cardinal): Cardinal;
+var
+  H: Cardinal;
+begin
+  H := HashPtr32(MeshPtr);
+  H := H xor (Cardinal(GroupIdx) * $9E3779B9);
+  H := H xor (TextureId * $85EBCA6B);
+  Result := MixHash32(H);
+end;
+
+constructor TGpuBillboardAtlas.Create;
+var
+  I: Integer;
+begin
+  inherited Create;
+  FillChar(FSlots, SizeOf(FSlots), 0);
+  for I := 0 to 511 do
+    FHashSlots[I] := -1;
+  FSlotCount := 0;
+  FBakesThisFrame := 0;
+  FAtlasTexId := 0;
+  FFboId := 0;
+  FDepthRboId := 0;
+  FFboAttempted := False;
+  FFboReady := False;
+  FBakeProgramId := 0;
+  FBakeUsesBones := False;
+  FLocBakeView := -1;
+  FLocBakeProj := -1;
+  FLocBakeTex0 := -1;
+  FLocBakeHasTex := -1;
+  FLocBakeAlphaTest := -1;
+  FLocBakeUseBones := -1;
+  FLocBakePoseRow := -1;
+  FLocBakeBoneTex := -1;
+  FLocBakeBoneTexInvSize := -1;
+end;
+
+destructor TGpuBillboardAtlas.Destroy;
+begin
+  DestroyGL(False);
+  inherited Destroy;
+end;
+
+procedure TGpuBillboardAtlas.BeginFrame;
+begin
+  FBakesThisFrame := 0;
+end;
+
+procedure TGpuBillboardAtlas.RebuildHash;
+var
+  I, Slot: Integer;
+begin
+  for I := 0 to 511 do
+    FHashSlots[I] := -1;
+  for I := 0 to GPU_BILLBOARD_MAX_SLOTS - 1 do
+  begin
+    if FSlots[I].State = 1 then
+    begin
+      Slot := Integer(HashSlotKey(FSlots[I].MeshPtr, FSlots[I].GroupIdx,
+        FSlots[I].TextureId) and 511);
+      while FHashSlots[Slot] >= 0 do
+        Slot := (Slot + 1) and 511;
+      FHashSlots[Slot] := I;
+    end;
+  end;
+end;
+
+function TGpuBillboardAtlas.FindSlot(MeshPtr: Pointer; GroupIdx: Integer;
+  TextureId: Cardinal): PGpuBillboardSlot;
+var
+  Slot, Idx: Integer;
+begin
+  Result := nil;
+  if (MeshPtr = nil) or (FSlotCount <= 0) then Exit;
+  Slot := Integer(HashSlotKey(MeshPtr, GroupIdx, TextureId) and 511);
+  while FHashSlots[Slot] >= 0 do
+  begin
+    Idx := FHashSlots[Slot];
+    if (FSlots[Idx].State = 1) and
+       (FSlots[Idx].MeshPtr = MeshPtr) and
+       (FSlots[Idx].GroupIdx = GroupIdx) and
+       (FSlots[Idx].TextureId = TextureId) then
+    begin
+      Result := @FSlots[Idx];
+      Exit;
+    end;
+    Slot := (Slot + 1) and 511;
+  end;
+end;
+
+function BuildBillboardBakeProgram(const VertSrc, FragSrc: AnsiString;
+  BindBoneAttribs: Boolean): Cardinal;
+var
+  VS, FS, Prog: Cardinal;
+  LinkStatus: Integer;
+begin
+  Result := 0;
+  VS := CompileSingleShader(GI_GL_VERTEX_SHADER, VertSrc);
+  if VS = 0 then Exit;
+  FS := CompileSingleShader(GI_GL_FRAGMENT_SHADER, FragSrc);
+  if FS = 0 then
+  begin
+    gGL.glDeleteShader(VS);
+    Exit;
+  end;
+  Prog := gGL.glCreateProgram();
+  if Prog = 0 then
+  begin
+    gGL.glDeleteShader(VS);
+    gGL.glDeleteShader(FS);
+    Exit;
+  end;
+  gGL.glAttachShader(Prog, VS);
+  gGL.glAttachShader(Prog, FS);
+  gGL.glBindAttribLocation(Prog, ATTR_LOC_POS, 'aPos');
+  gGL.glBindAttribLocation(Prog, ATTR_LOC_NORM, 'aNorm');
+  gGL.glBindAttribLocation(Prog, ATTR_LOC_UV, 'aUV');
+  if BindBoneAttribs then
+  begin
+    gGL.glBindAttribLocation(Prog, ATTR_LOC_BAKE_WEIGHTS, 'aWeights');
+    gGL.glBindAttribLocation(Prog, ATTR_LOC_BAKE_BONEIDS, 'aBoneIDs');
+  end;
+  gGL.glLinkProgram(Prog);
+  gGL.glDeleteShader(VS);
+  gGL.glDeleteShader(FS);
+  LinkStatus := 0;
+  gGL.glGetProgramiv(Prog, GI_GL_LINK_STATUS, @LinkStatus);
+  if LinkStatus = GI_GL_FALSE then
+  begin
+    gGL.glDeleteProgram(Prog);
+    Exit;
+  end;
+  Result := Prog;
+end;
+
+function TGpuBillboardAtlas.EnsureFBOAndBakeShader: Boolean;
+var
+  PrevFBO, PrevRBO, PrevActiveTex, PrevTex2D: Integer;
+  PrevViewport: array[0..3] of Integer;
+  PrevScissorTest: ByteBool;
+  PrevClearCol: array[0..3] of Single;
+  PrevColorMask: array[0..3] of ByteBool;
+  Status: Cardinal;
+begin
+  Result := False;
+  if not EnsureGLContext then Exit;
+  if not gGL.HasFBO then Exit;
+  if FFboAttempted then
+  begin
+    Result := FFboReady and (FAtlasTexId <> 0) and (FFboId <> 0) and (FBakeProgramId <> 0);
+    Exit;
+  end;
+
+  FFboAttempted := True;
+  FFboReady := False;
+
+  { Compile atlas bake shader (skinned pose primary, bind-pose fallback) }
+  FBakeUsesBones := True;
+  FBakeProgramId := BuildBillboardBakeProgram(cBillBakeVert120, cBillBakeFrag120, True);
+  if FBakeProgramId = 0 then
+  begin
+    FBakeUsesBones := False;
+    FBakeProgramId := BuildBillboardBakeProgram(cBillBakeVertSimple120, cBillBakeFrag120, False);
+  end;
+  if FBakeProgramId = 0 then Exit;
+
+  FLocBakeView           := gGL.glGetUniformLocation(FBakeProgramId, 'uBakeView');
+  FLocBakeProj           := gGL.glGetUniformLocation(FBakeProgramId, 'uBakeProj');
+  FLocBakeTex0           := gGL.glGetUniformLocation(FBakeProgramId, 'uBakeTex0');
+  FLocBakeHasTex         := gGL.glGetUniformLocation(FBakeProgramId, 'uBakeHasTex');
+  FLocBakeAlphaTest      := gGL.glGetUniformLocation(FBakeProgramId, 'uBakeAlphaTest');
+  FLocBakeUseBones       := gGL.glGetUniformLocation(FBakeProgramId, 'uBakeUseBones');
+  FLocBakePoseRow        := gGL.glGetUniformLocation(FBakeProgramId, 'uBakePoseRow');
+  FLocBakeBoneTex        := gGL.glGetUniformLocation(FBakeProgramId, 'uBakeBoneTex');
+  FLocBakeBoneTexInvSize := gGL.glGetUniformLocation(FBakeProgramId, 'uBakeBoneTexInvSize');
+
+  PrevFBO := 0;
+  PrevRBO := 0;
+  PrevActiveTex := GI_GL_TEXTURE0;
+  PrevTex2D := 0;
+  FillChar(PrevViewport, SizeOf(PrevViewport), 0);
+  FillChar(PrevClearCol, SizeOf(PrevClearCol), 0);
+  PrevColorMask[0] := True; PrevColorMask[1] := True;
+  PrevColorMask[2] := True; PrevColorMask[3] := True;
+
+  gGL.glGetIntegerv(GI_GL_FRAMEBUFFER_BINDING, @PrevFBO);
+  gGL.glGetIntegerv(GI_GL_RENDERBUFFER_BINDING, @PrevRBO);
+  gGL.glGetIntegerv(GI_GL_ACTIVE_TEXTURE, @PrevActiveTex);
+  gGL.glActiveTexture(GI_GL_TEXTURE0);
+  gGL.glGetIntegerv(GI_GL_TEXTURE_BINDING_2D, @PrevTex2D);
+  gGL.glGetIntegerv(GI_GL_VIEWPORT, @PrevViewport[0]);
+  PrevScissorTest := gGL.glIsEnabled(GI_GL_SCISSOR_TEST);
+  gGL.glGetFloatv(GI_GL_COLOR_CLEAR_VALUE, @PrevClearCol[0]);
+  gGL.glGetBooleanv(GI_GL_COLOR_WRITEMASK, @PrevColorMask[0]);
+
+  try
+    while gGL.glGetError() <> GI_GL_NO_ERROR do ;
+
+    gGL.glGenTextures(1, @FAtlasTexId);
+    if FAtlasTexId = 0 then Exit;
+    gGL.glBindTexture(GI_GL_TEXTURE_2D, FAtlasTexId);
+    gGL.glTexParameteri(GI_GL_TEXTURE_2D, GI_GL_TEXTURE_MIN_FILTER, GI_GL_LINEAR);
+    gGL.glTexParameteri(GI_GL_TEXTURE_2D, GI_GL_TEXTURE_MAG_FILTER, GI_GL_LINEAR);
+    gGL.glTexParameteri(GI_GL_TEXTURE_2D, GI_GL_TEXTURE_WRAP_S, GI_GL_CLAMP_TO_EDGE);
+    gGL.glTexParameteri(GI_GL_TEXTURE_2D, GI_GL_TEXTURE_WRAP_T, GI_GL_CLAMP_TO_EDGE);
+    gGL.glTexImage2D(GI_GL_TEXTURE_2D, 0, GI_GL_RGBA8,
+      GPU_BILLBOARD_ATLAS_SIZE, GPU_BILLBOARD_ATLAS_SIZE, 0,
+      GI_GL_RGBA, GI_GL_UNSIGNED_BYTE, nil);
+    if gGL.glGetError() <> GI_GL_NO_ERROR then Exit;
+
+    gGL.glGenRenderbuffers(1, @FDepthRboId);
+    if FDepthRboId = 0 then Exit;
+    gGL.glBindRenderbuffer(GI_GL_RENDERBUFFER, FDepthRboId);
+    gGL.glRenderbufferStorage(GI_GL_RENDERBUFFER, GI_GL_DEPTH_COMPONENT16,
+      GPU_BILLBOARD_ATLAS_SIZE, GPU_BILLBOARD_ATLAS_SIZE);
+    if gGL.glGetError() <> GI_GL_NO_ERROR then
+    begin
+      gGL.glRenderbufferStorage(GI_GL_RENDERBUFFER, GI_GL_DEPTH_COMPONENT24,
+        GPU_BILLBOARD_ATLAS_SIZE, GPU_BILLBOARD_ATLAS_SIZE);
+      if gGL.glGetError() <> GI_GL_NO_ERROR then Exit;
+    end;
+
+    gGL.glGenFramebuffers(1, @FFboId);
+    if FFboId = 0 then Exit;
+    gGL.glBindFramebuffer(GI_GL_FRAMEBUFFER, FFboId);
+    gGL.glFramebufferTexture2D(GI_GL_FRAMEBUFFER, GI_GL_COLOR_ATTACHMENT0,
+      GI_GL_TEXTURE_2D, FAtlasTexId, 0);
+    gGL.glFramebufferRenderbuffer(GI_GL_FRAMEBUFFER, GI_GL_DEPTH_ATTACHMENT,
+      GI_GL_RENDERBUFFER, FDepthRboId);
+
+    Status := gGL.glCheckFramebufferStatus(GI_GL_FRAMEBUFFER);
+    if Status <> GI_GL_FRAMEBUFFER_COMPLETE then Exit;
+
+    { Clear entire 1024x1024 atlas texture to transparent once on allocation }
+    gGL.glDisable(GI_GL_SCISSOR_TEST);
+    gGL.glViewport(0, 0, GPU_BILLBOARD_ATLAS_SIZE, GPU_BILLBOARD_ATLAS_SIZE);
+    gGL.glColorMask(True, True, True, True);
+    gGL.glClearColor(0.25, 0.25, 0.22, 0.0);
+    gGL.glClear(GI_GL_COLOR_BUFFER_BIT or GI_GL_DEPTH_BUFFER_BIT);
+
+    FFboReady := True;
+    Result := True;
+  finally
+    gGL.glClearColor(PrevClearCol[0], PrevClearCol[1], PrevClearCol[2], PrevClearCol[3]);
+    gGL.glColorMask(PrevColorMask[0], PrevColorMask[1], PrevColorMask[2], PrevColorMask[3]);
+    gGL.glViewport(PrevViewport[0], PrevViewport[1], PrevViewport[2], PrevViewport[3]);
+    if PrevScissorTest then gGL.glEnable(GI_GL_SCISSOR_TEST)
+    else gGL.glDisable(GI_GL_SCISSOR_TEST);
+    gGL.glBindFramebuffer(GI_GL_FRAMEBUFFER, Cardinal(PrevFBO));
+    gGL.glBindRenderbuffer(GI_GL_RENDERBUFFER, Cardinal(PrevRBO));
+    gGL.glBindTexture(GI_GL_TEXTURE_2D, Cardinal(PrevTex2D));
+    gGL.glActiveTexture(Cardinal(PrevActiveTex));
+    if not FFboReady then
+    begin
+      if FFboId <> 0 then gGL.glDeleteFramebuffers(1, @FFboId);
+      if FDepthRboId <> 0 then gGL.glDeleteRenderbuffers(1, @FDepthRboId);
+      if FAtlasTexId <> 0 then gGL.glDeleteTextures(1, @FAtlasTexId);
+      if FBakeProgramId <> 0 then gGL.glDeleteProgram(FBakeProgramId);
+      FFboId := 0;
+      FDepthRboId := 0;
+      FAtlasTexId := 0;
+      FBakeProgramId := 0;
+    end;
+  end;
+end;
+
+function TGpuBillboardAtlas.BakeSlot(MeshEntry: PGpuSkinnedMeshEntry;
+  TextureId: Cardinal; AlphaTest: Single;
+  PoseRow: Integer; BoneTexId: Cardinal; BoneTexHeight: Integer): PGpuBillboardSlot;
+var
+  SlotIdx, I, CellX, CellY, HashPos: Integer;
+  PrevFBO, PrevProg, PrevArrBuf, PrevElemBuf, PrevActiveTex, PrevTex0, PrevTex6: Integer;
+  PrevViewport, PrevScissor: array[0..3] of Integer;
+  PrevClearCol: array[0..3] of Single;
+  PrevColorMask: array[0..3] of ByteBool;
+  PrevDepthMask, PrevDepthTest, PrevBlend, PrevCullFace, PrevAlphaTest, PrevScissorTest: ByteBool;
+  BindTex: Cardinal;
+  UseBonesNow: Boolean;
+  CX, CY, CZ, HalfW, HalfH, HalfD, Len, InvLen: Single;
+  Fwd, Right, Up: TAffineVector;
+  CornerX, CornerY, CornerZ, PR, PU, PF: Single;
+  BakeView, BakeProj: TMatrix;
+  Slot: PGpuBillboardSlot;
+begin
+  Result := nil;
+  if (MeshEntry = nil) or (MeshEntry^.VboId = 0) or
+     (MeshEntry^.LodIboIds[0] = 0) or (MeshEntry^.LodIndexCounts[0] <= 0) then
+    Exit;
+
+  { Enforce per-frame bake budget to guarantee zero frame-time stutter }
+  if (FBakesThisFrame >= GPU_BILLBOARD_MAX_BAKES_PER_FRAME) or
+     (FSlotCount >= GPU_BILLBOARD_MAX_SLOTS) then
+    Exit;
+
+  if not EnsureFBOAndBakeShader then Exit;
+
+  { Find first free slot in 0..255 }
+  SlotIdx := -1;
+  for I := 0 to GPU_BILLBOARD_MAX_SLOTS - 1 do
+    if FSlots[I].State = 0 then
+    begin
+      SlotIdx := I;
+      Break;
+    end;
+  if SlotIdx < 0 then Exit;
+
+  { Build isometric orthographic camera matching Cossacks 3 RTS viewing angle }
+  CX := 0.5 * (MeshEntry^.BoundsMin[0] + MeshEntry^.BoundsMax[0]);
+  CY := 0.5 * (MeshEntry^.BoundsMin[1] + MeshEntry^.BoundsMax[1]);
+  CZ := 0.5 * (MeshEntry^.BoundsMin[2] + MeshEntry^.BoundsMax[2]);
+
+  Fwd[0] := -0.55; Fwd[1] := -0.58; Fwd[2] := -0.60;
+  Len := Sqrt(Fwd[0] * Fwd[0] + Fwd[1] * Fwd[1] + Fwd[2] * Fwd[2]);
+  InvLen := 1.0 / Len;
+  Fwd[0] := Fwd[0] * InvLen; Fwd[1] := Fwd[1] * InvLen; Fwd[2] := Fwd[2] * InvLen;
+
+  { Right = Normalize(Cross(Fwd, WorldUp(0,1,0))) = Normalize((-Fwd.z, 0, Fwd.x)) }
+  Right[0] := -Fwd[2]; Right[1] := 0.0; Right[2] := Fwd[0];
+  Len := Sqrt(Right[0] * Right[0] + Right[2] * Right[2]);
+  if Len < 1e-5 then
+  begin
+    Right[0] := 1.0; Right[1] := 0.0; Right[2] := 0.0;
+  end
+  else
+  begin
+    InvLen := 1.0 / Len;
+    Right[0] := Right[0] * InvLen; Right[2] := Right[2] * InvLen;
+  end;
+
+  { Up = Cross(Right, Fwd) }
+  Up[0] := Right[1] * Fwd[2] - Right[2] * Fwd[1];
+  Up[1] := Right[2] * Fwd[0] - Right[0] * Fwd[2];
+  Up[2] := Right[0] * Fwd[1] - Right[1] * Fwd[0];
+
+  HalfW := 0.1;
+  HalfH := 0.1;
+  HalfD := 0.5;
+  for I := 0 to 7 do
+  begin
+    if (I and 1) <> 0 then CornerX := MeshEntry^.BoundsMax[0] - CX else CornerX := MeshEntry^.BoundsMin[0] - CX;
+    if (I and 2) <> 0 then CornerY := MeshEntry^.BoundsMax[1] - CY else CornerY := MeshEntry^.BoundsMin[1] - CY;
+    if (I and 4) <> 0 then CornerZ := MeshEntry^.BoundsMax[2] - CZ else CornerZ := MeshEntry^.BoundsMin[2] - CZ;
+    PR := Abs(CornerX * Right[0] + CornerY * Right[1] + CornerZ * Right[2]);
+    PU := Abs(CornerX * Up[0] + CornerY * Up[1] + CornerZ * Up[2]);
+    PF := Abs(CornerX * Fwd[0] + CornerY * Fwd[1] + CornerZ * Fwd[2]);
+    if PR > HalfW then HalfW := PR;
+    if PU > HalfH then HalfH := PU;
+    if PF > HalfD then HalfD := PF;
+  end;
+  HalfW := HalfW * 1.18;
+  HalfH := HalfH * 1.18;
+  HalfD := HalfD * 2.0 + 1.0;
+
+  FillChar(BakeView, SizeOf(BakeView), 0);
+  BakeView[0, 0] := Right[0];  BakeView[1, 0] := Right[1];  BakeView[2, 0] := Right[2];
+  BakeView[3, 0] := -(Right[0] * CX + Right[1] * CY + Right[2] * CZ);
+  BakeView[0, 1] := Up[0];     BakeView[1, 1] := Up[1];     BakeView[2, 1] := Up[2];
+  BakeView[3, 1] := -(Up[0] * CX + Up[1] * CY + Up[2] * CZ);
+  BakeView[0, 2] := -Fwd[0];   BakeView[1, 2] := -Fwd[1];   BakeView[2, 2] := -Fwd[2];
+  BakeView[3, 2] := (Fwd[0] * CX + Fwd[1] * CY + Fwd[2] * CZ);
+  BakeView[3, 3] := 1.0;
+
+  FillChar(BakeProj, SizeOf(BakeProj), 0);
+  BakeProj[0, 0] := 1.0 / HalfW;
+  BakeProj[1, 1] := 1.0 / HalfH;
+  BakeProj[2, 2] := -1.0 / HalfD;
+  BakeProj[3, 3] := 1.0;
+
+  { Strictly save ALL OpenGL state touched during offscreen cell bake }
+  PrevFBO := 0; PrevProg := 0; PrevArrBuf := 0; PrevElemBuf := 0;
+  PrevActiveTex := GI_GL_TEXTURE0; PrevTex0 := 0; PrevTex6 := 0;
+  FillChar(PrevViewport, SizeOf(PrevViewport), 0);
+  FillChar(PrevScissor, SizeOf(PrevScissor), 0);
+  FillChar(PrevClearCol, SizeOf(PrevClearCol), 0);
+  PrevColorMask[0] := True; PrevColorMask[1] := True;
+  PrevColorMask[2] := True; PrevColorMask[3] := True;
+  PrevDepthMask := True;
+
+  gGL.glGetIntegerv(GI_GL_FRAMEBUFFER_BINDING, @PrevFBO);
+  gGL.glGetIntegerv(GI_GL_CURRENT_PROGRAM, @PrevProg);
+  gGL.glGetIntegerv(GI_GL_ARRAY_BUFFER_BINDING, @PrevArrBuf);
+  gGL.glGetIntegerv(GI_GL_ELEMENT_ARRAY_BUFFER_BINDING, @PrevElemBuf);
+  gGL.glGetIntegerv(GI_GL_ACTIVE_TEXTURE, @PrevActiveTex);
+  gGL.glActiveTexture(GI_GL_TEXTURE0);
+  gGL.glGetIntegerv(GI_GL_TEXTURE_BINDING_2D, @PrevTex0);
+  gGL.glActiveTexture(GI_GL_TEXTURE6);
+  gGL.glGetIntegerv(GI_GL_TEXTURE_BINDING_2D, @PrevTex6);
+  gGL.glGetIntegerv(GI_GL_VIEWPORT, @PrevViewport[0]);
+  gGL.glGetIntegerv(GI_GL_SCISSOR_BOX, @PrevScissor[0]);
+  PrevScissorTest := gGL.glIsEnabled(GI_GL_SCISSOR_TEST);
+  PrevDepthTest := gGL.glIsEnabled(GI_GL_DEPTH_TEST);
+  PrevBlend := gGL.glIsEnabled(GI_GL_BLEND);
+  PrevCullFace := gGL.glIsEnabled(GI_GL_CULL_FACE);
+  PrevAlphaTest := gGL.glIsEnabled(GI_GL_ALPHA_TEST);
+  gGL.glGetFloatv(GI_GL_COLOR_CLEAR_VALUE, @PrevClearCol[0]);
+  gGL.glGetBooleanv(GI_GL_COLOR_WRITEMASK, @PrevColorMask[0]);
+  gGL.glGetBooleanv(GI_GL_DEPTH_WRITEMASK, @PrevDepthMask);
+
+  CellX := (SlotIdx and (GPU_BILLBOARD_GRID_DIM - 1)) * GPU_BILLBOARD_CELL_SIZE;
+  CellY := (SlotIdx shr 4) * GPU_BILLBOARD_CELL_SIZE;
+
+  BindTex := TextureId;
+  if (BindTex = 0) and (PrevTex0 <> 0) then
+    BindTex := Cardinal(PrevTex0);
+
+  UseBonesNow := FBakeUsesBones and (PoseRow >= 0) and (BoneTexId <> 0) and (BoneTexHeight > 0);
+
+  try
+    gGL.glBindFramebuffer(GI_GL_FRAMEBUFFER, FFboId);
+    gGL.glEnable(GI_GL_SCISSOR_TEST);
+    gGL.glScissor(CellX, CellY, GPU_BILLBOARD_CELL_SIZE, GPU_BILLBOARD_CELL_SIZE);
+    gGL.glViewport(CellX, CellY, GPU_BILLBOARD_CELL_SIZE, GPU_BILLBOARD_CELL_SIZE);
+
+    gGL.glColorMask(True, True, True, True);
+    gGL.glDepthMask(True);
+    gGL.glEnable(GI_GL_DEPTH_TEST);
+    gGL.glDisable(GI_GL_BLEND);
+    gGL.glDisable(GI_GL_ALPHA_TEST);
+    gGL.glDisable(GI_GL_CULL_FACE);
+
+    gGL.glClearColor(0.25, 0.25, 0.22, 0.0);
+    gGL.glClear(GI_GL_COLOR_BUFFER_BIT or GI_GL_DEPTH_BUFFER_BIT);
+
+    gGL.glActiveTexture(GI_GL_TEXTURE0);
+    if BindTex <> 0 then
+      gGL.glBindTexture(GI_GL_TEXTURE_2D, BindTex);
+    if UseBonesNow then
+    begin
+      gGL.glActiveTexture(GI_GL_TEXTURE6);
+      gGL.glBindTexture(GI_GL_TEXTURE_2D, BoneTexId);
+      gGL.glActiveTexture(GI_GL_TEXTURE0);
+    end;
+
+    gGL.glUseProgram(FBakeProgramId);
+    if FLocBakeView >= 0 then
+      gGL.glUniformMatrix4fv(FLocBakeView, 1, False, @BakeView);
+    if FLocBakeProj >= 0 then
+      gGL.glUniformMatrix4fv(FLocBakeProj, 1, False, @BakeProj);
+    if FLocBakeTex0 >= 0 then
+      gGL.glUniform1i(FLocBakeTex0, 0);
+    if FLocBakeHasTex >= 0 then
+    begin
+      if BindTex <> 0 then gGL.glUniform1f(FLocBakeHasTex, 1.0)
+      else gGL.glUniform1f(FLocBakeHasTex, 0.0);
+    end;
+    if FLocBakeAlphaTest >= 0 then
+      gGL.glUniform1f(FLocBakeAlphaTest, AlphaTest);
+    if FLocBakeUseBones >= 0 then
+    begin
+      if UseBonesNow then gGL.glUniform1f(FLocBakeUseBones, 1.0)
+      else gGL.glUniform1f(FLocBakeUseBones, 0.0);
+    end;
+    if UseBonesNow then
+    begin
+      if FLocBakePoseRow >= 0 then
+        gGL.glUniform1f(FLocBakePoseRow, PoseRow * 1.0);
+      if FLocBakeBoneTex >= 0 then
+        gGL.glUniform1i(FLocBakeBoneTex, GPU_BONE_ATLAS_UNIT);
+      if FLocBakeBoneTexInvSize >= 0 then
+        gGL.glUniform2f(FLocBakeBoneTexInvSize,
+          1.0 / GPU_BONE_ATLAS_WIDTH, 1.0 / BoneTexHeight);
+    end;
+
+    gGL.glBindBuffer(GI_GL_ARRAY_BUFFER, MeshEntry^.VboId);
+    gGL.glBindBuffer(GI_GL_ELEMENT_ARRAY_BUFFER, MeshEntry^.LodIboIds[0]);
+
+    gGL.glEnableVertexAttribArray(ATTR_LOC_POS);
+    gGL.glEnableVertexAttribArray(ATTR_LOC_NORM);
+    gGL.glEnableVertexAttribArray(ATTR_LOC_UV);
+    gGL.glVertexAttribDivisor(ATTR_LOC_POS, 0);
+    gGL.glVertexAttribDivisor(ATTR_LOC_NORM, 0);
+    gGL.glVertexAttribDivisor(ATTR_LOC_UV, 0);
+    gGL.glVertexAttribPointer(ATTR_LOC_POS, 3, GI_GL_FLOAT, False,
+      SizeOf(TGpuSkinnedVertex), Pointer(PtrUInt(0)));
+    gGL.glVertexAttribPointer(ATTR_LOC_NORM, 3, GI_GL_FLOAT, False,
+      SizeOf(TGpuSkinnedVertex), Pointer(PtrUInt(12)));
+    gGL.glVertexAttribPointer(ATTR_LOC_UV, 2, GI_GL_FLOAT, False,
+      SizeOf(TGpuSkinnedVertex), Pointer(PtrUInt(24)));
+
+    if FBakeUsesBones then
+    begin
+      gGL.glEnableVertexAttribArray(ATTR_LOC_BAKE_WEIGHTS);
+      gGL.glEnableVertexAttribArray(ATTR_LOC_BAKE_BONEIDS);
+      gGL.glVertexAttribDivisor(ATTR_LOC_BAKE_WEIGHTS, 0);
+      gGL.glVertexAttribDivisor(ATTR_LOC_BAKE_BONEIDS, 0);
+      gGL.glVertexAttribPointer(ATTR_LOC_BAKE_WEIGHTS, 4, GI_GL_FLOAT, False,
+        SizeOf(TGpuSkinnedVertex), Pointer(PtrUInt(32)));
+      gGL.glVertexAttribPointer(ATTR_LOC_BAKE_BONEIDS, 4, GI_GL_FLOAT, False,
+        SizeOf(TGpuSkinnedVertex), Pointer(PtrUInt(48)));
+    end;
+
+    gGL.glDrawElements(GI_GL_TRIANGLES, MeshEntry^.LodIndexCounts[0],
+      GI_GL_UNSIGNED_INT, nil);
+  finally
+    if FBakeUsesBones then
+    begin
+      gGL.glDisableVertexAttribArray(ATTR_LOC_BAKE_BONEIDS);
+      gGL.glDisableVertexAttribArray(ATTR_LOC_BAKE_WEIGHTS);
+    end;
+    gGL.glDisableVertexAttribArray(ATTR_LOC_UV);
+    gGL.glDisableVertexAttribArray(ATTR_LOC_NORM);
+    gGL.glDisableVertexAttribArray(ATTR_LOC_POS);
+
+    gGL.glBindBuffer(GI_GL_ARRAY_BUFFER, Cardinal(PrevArrBuf));
+    gGL.glBindBuffer(GI_GL_ELEMENT_ARRAY_BUFFER, Cardinal(PrevElemBuf));
+    gGL.glUseProgram(Cardinal(PrevProg));
+
+    gGL.glActiveTexture(GI_GL_TEXTURE6);
+    gGL.glBindTexture(GI_GL_TEXTURE_2D, Cardinal(PrevTex6));
+    gGL.glActiveTexture(GI_GL_TEXTURE0);
+    gGL.glBindTexture(GI_GL_TEXTURE_2D, Cardinal(PrevTex0));
+    gGL.glActiveTexture(Cardinal(PrevActiveTex));
+
+    gGL.glClearColor(PrevClearCol[0], PrevClearCol[1], PrevClearCol[2], PrevClearCol[3]);
+    gGL.glColorMask(PrevColorMask[0], PrevColorMask[1], PrevColorMask[2], PrevColorMask[3]);
+    gGL.glDepthMask(PrevDepthMask);
+    if PrevDepthTest then gGL.glEnable(GI_GL_DEPTH_TEST) else gGL.glDisable(GI_GL_DEPTH_TEST);
+    if PrevBlend then gGL.glEnable(GI_GL_BLEND) else gGL.glDisable(GI_GL_BLEND);
+    if PrevCullFace then gGL.glEnable(GI_GL_CULL_FACE) else gGL.glDisable(GI_GL_CULL_FACE);
+    if PrevAlphaTest then gGL.glEnable(GI_GL_ALPHA_TEST) else gGL.glDisable(GI_GL_ALPHA_TEST);
+    gGL.glScissor(PrevScissor[0], PrevScissor[1], PrevScissor[2], PrevScissor[3]);
+    if PrevScissorTest then gGL.glEnable(GI_GL_SCISSOR_TEST) else gGL.glDisable(GI_GL_SCISSOR_TEST);
+    gGL.glViewport(PrevViewport[0], PrevViewport[1], PrevViewport[2], PrevViewport[3]);
+    gGL.glBindFramebuffer(GI_GL_FRAMEBUFFER, Cardinal(PrevFBO));
+  end;
+
+  Slot := @FSlots[SlotIdx];
+  Slot^.State := 1;
+  Slot^.MeshPtr := MeshEntry^.MeshPtr;
+  Slot^.GroupIdx := MeshEntry^.GroupIdx;
+  Slot^.TextureId := TextureId;
+  Slot^.SlotIndex := SlotIdx;
+  Slot^.UVMinU := (CellX + 0.5) / GPU_BILLBOARD_ATLAS_SIZE;
+  Slot^.UVMinV := (CellY + 0.5) / GPU_BILLBOARD_ATLAS_SIZE;
+  Slot^.UVMaxU := (CellX + GPU_BILLBOARD_CELL_SIZE - 0.5) / GPU_BILLBOARD_ATLAS_SIZE;
+  Slot^.UVMaxV := (CellY + GPU_BILLBOARD_CELL_SIZE - 0.5) / GPU_BILLBOARD_ATLAS_SIZE;
+  Slot^.BillW := HalfW * 2.0;
+  Slot^.BillH := HalfH * 2.0;
+  Slot^.CenterY := CY;
+
+  HashPos := Integer(HashSlotKey(Slot^.MeshPtr, Slot^.GroupIdx, Slot^.TextureId) and 511);
+  while FHashSlots[HashPos] >= 0 do
+    HashPos := (HashPos + 1) and 511;
+  FHashSlots[HashPos] := SlotIdx;
+
+  Inc(FSlotCount);
+  Inc(FBakesThisFrame);
+  Result := Slot;
+end;
+
+procedure TGpuBillboardAtlas.InvalidateMesh(MeshPtr: Pointer);
+var
+  I: Integer;
+  Removed: Boolean;
+begin
+  if (MeshPtr = nil) or (FSlotCount <= 0) then Exit;
+  Removed := False;
+  for I := 0 to GPU_BILLBOARD_MAX_SLOTS - 1 do
+  begin
+    if (FSlots[I].State = 1) and (FSlots[I].MeshPtr = MeshPtr) then
+    begin
+      FillChar(FSlots[I], SizeOf(TGpuBillboardSlot), 0);
+      Dec(FSlotCount);
+      Removed := True;
+    end;
+  end;
+  if Removed then
+    RebuildHash;
+end;
+
+procedure TGpuBillboardAtlas.DestroyGL(CanGL: Boolean);
+var
+  I: Integer;
+begin
+  if CanGL then
+  begin
+    if (FFboId <> 0) and Assigned(gGL.glDeleteFramebuffers) then
+      gGL.glDeleteFramebuffers(1, @FFboId);
+    if (FDepthRboId <> 0) and Assigned(gGL.glDeleteRenderbuffers) then
+      gGL.glDeleteRenderbuffers(1, @FDepthRboId);
+    if (FAtlasTexId <> 0) and Assigned(gGL.glDeleteTextures) then
+      gGL.glDeleteTextures(1, @FAtlasTexId);
+    if (FBakeProgramId <> 0) and Assigned(gGL.glDeleteProgram) then
+      gGL.glDeleteProgram(FBakeProgramId);
+  end;
+  FFboId := 0;
+  FDepthRboId := 0;
+  FAtlasTexId := 0;
+  FBakeProgramId := 0;
+  FFboAttempted := False;
+  FFboReady := False;
+  FillChar(FSlots, SizeOf(FSlots), 0);
+  for I := 0 to 511 do
+    FHashSlots[I] := -1;
+  FSlotCount := 0;
+  FBakesThisFrame := 0;
+end;
+
+procedure TGpuBillboardAtlas.DropGLNoGL;
+begin
+  DestroyGL(False);
+end;
+
+{===============================================================================
+  TGpuBillboardBatcher Implementation (Single-Draw-Call Instanced 2D Quads)
+===============================================================================}
+
+constructor TGpuBillboardBatcher.Create;
+begin
+  inherited Create;
+  SetLength(FInstances, 1024);
+  FCount := 0;
+  FQuadVboId := 0;
+  FQuadIboId := 0;
+  FInstVboId := 0;
+  FInstVboCapBytes := 0;
+  FProgramId := 0;
+  FLocViewMatrix := -1;
+  FLocProjMatrix := -1;
+  FLocCamRight := -1;
+  FLocCamUp := -1;
+  FLocAtlasTex := -1;
+  FLocLightTint := -1;
+  FLocFogMode := -1;
+  FLocFogColor := -1;
+  FLocFogParams := -1;
+  FShaderAttempted := False;
+  FShaderReady := False;
+  FLastFrameBillboards := 0;
+  FTotalBillboardsThisFrame := 0;
+end;
+
+destructor TGpuBillboardBatcher.Destroy;
+begin
+  DestroyGL(False);
+  FInstances := nil;
+  inherited Destroy;
+end;
+
+procedure TGpuBillboardBatcher.BeginFrame;
+begin
+  FCount := 0;
+  FTotalBillboardsThisFrame := 0;
+end;
+
+procedure TGpuBillboardBatcher.EndFrame;
+begin
+  FLastFrameBillboards := FTotalBillboardsThisFrame;
+  FCount := 0;
+end;
+
+procedure TGpuBillboardBatcher.ClearPending;
+begin
+  FCount := 0;
+end;
+
+function TGpuBillboardBatcher.Submit(const Inst: TGpuBillboardInstanceData): Boolean;
+var
+  NewCap: Integer;
+begin
+  if FCount >= Length(FInstances) then
+  begin
+    NewCap := Length(FInstances) shl 1;
+    if NewCap < 1024 then NewCap := 1024;
+    SetLength(FInstances, NewCap);
+  end;
+  FInstances[FCount] := Inst;
+  Inc(FCount);
+  Result := True;
+end;
+
+function BuildBillboardDrawProgram(const VertSrc, FragSrc: AnsiString): Cardinal;
+var
+  VS, FS, Prog: Cardinal;
+  LinkStatus: Integer;
+begin
+  Result := 0;
+  VS := CompileSingleShader(GI_GL_VERTEX_SHADER, VertSrc);
+  if VS = 0 then Exit;
+  FS := CompileSingleShader(GI_GL_FRAGMENT_SHADER, FragSrc);
+  if FS = 0 then
+  begin
+    gGL.glDeleteShader(VS);
+    Exit;
+  end;
+  Prog := gGL.glCreateProgram();
+  if Prog = 0 then
+  begin
+    gGL.glDeleteShader(VS);
+    gGL.glDeleteShader(FS);
+    Exit;
+  end;
+  gGL.glAttachShader(Prog, VS);
+  gGL.glAttachShader(Prog, FS);
+  gGL.glBindAttribLocation(Prog, 0, 'aQuadPos');
+  gGL.glBindAttribLocation(Prog, 1, 'aQuadUV');
+  gGL.glBindAttribLocation(Prog, ATTR_LOC_INST_COL0, 'aBillPos');
+  gGL.glBindAttribLocation(Prog, ATTR_LOC_INST_COL1, 'aBillSize');
+  gGL.glBindAttribLocation(Prog, ATTR_LOC_INST_COL2, 'aBillUV');
+  gGL.glBindAttribLocation(Prog, ATTR_LOC_INST_COL3, 'aBillColor');
+  gGL.glLinkProgram(Prog);
+  gGL.glDeleteShader(VS);
+  gGL.glDeleteShader(FS);
+  LinkStatus := 0;
+  gGL.glGetProgramiv(Prog, GI_GL_LINK_STATUS, @LinkStatus);
+  if LinkStatus = GI_GL_FALSE then
+  begin
+    gGL.glDeleteProgram(Prog);
+    Exit;
+  end;
+  Result := Prog;
+end;
+
+function TGpuBillboardBatcher.EnsureResources: Boolean;
+const
+  cQuadVerts: array[0..15] of Single = (
+    -0.5, -0.5, 0.0, 0.0,
+     0.5, -0.5, 1.0, 0.0,
+     0.5,  0.5, 1.0, 1.0,
+    -0.5,  0.5, 0.0, 1.0
+  );
+  cQuadIdxs: array[0..5] of Cardinal = (0, 1, 2, 0, 2, 3);
+var
+  PrevArrBuf, PrevElemBuf: Integer;
+begin
+  Result := False;
+  if not EnsureGLContext then Exit;
+  if not gGL.HasInstancingProcs then Exit;
+  if FShaderAttempted then
+  begin
+    Result := FShaderReady and (FProgramId <> 0) and (FQuadVboId <> 0) and (FQuadIboId <> 0);
+    Exit;
+  end;
+
+  FShaderAttempted := True;
+  FShaderReady := False;
+
+  FProgramId := BuildBillboardDrawProgram(cBillDrawVert120, cBillDrawFrag120);
+  if FProgramId = 0 then Exit;
+
+  FLocViewMatrix := gGL.glGetUniformLocation(FProgramId, 'uViewMatrix');
+  FLocProjMatrix := gGL.glGetUniformLocation(FProgramId, 'uProjMatrix');
+  FLocCamRight   := gGL.glGetUniformLocation(FProgramId, 'uCamRight');
+  FLocCamUp      := gGL.glGetUniformLocation(FProgramId, 'uCamUp');
+  FLocAtlasTex   := gGL.glGetUniformLocation(FProgramId, 'uAtlasTex');
+  FLocLightTint  := gGL.glGetUniformLocation(FProgramId, 'uLightTint');
+  FLocFogMode    := gGL.glGetUniformLocation(FProgramId, 'uFogMode');
+  FLocFogColor   := gGL.glGetUniformLocation(FProgramId, 'uFogColor');
+  FLocFogParams  := gGL.glGetUniformLocation(FProgramId, 'uFogParams');
+
+  PrevArrBuf := 0;
+  PrevElemBuf := 0;
+  gGL.glGetIntegerv(GI_GL_ARRAY_BUFFER_BINDING, @PrevArrBuf);
+  gGL.glGetIntegerv(GI_GL_ELEMENT_ARRAY_BUFFER_BINDING, @PrevElemBuf);
+  try
+    gGL.glGenBuffers(1, @FQuadVboId);
+    gGL.glGenBuffers(1, @FQuadIboId);
+    if (FQuadVboId = 0) or (FQuadIboId = 0) then Exit;
+
+    gGL.glBindBuffer(GI_GL_ARRAY_BUFFER, FQuadVboId);
+    gGL.glBufferData(GI_GL_ARRAY_BUFFER, SizeOf(cQuadVerts), @cQuadVerts[0], GI_GL_STATIC_DRAW);
+
+    gGL.glBindBuffer(GI_GL_ELEMENT_ARRAY_BUFFER, FQuadIboId);
+    gGL.glBufferData(GI_GL_ELEMENT_ARRAY_BUFFER, SizeOf(cQuadIdxs), @cQuadIdxs[0], GI_GL_STATIC_DRAW);
+
+    FShaderReady := True;
+    Result := True;
+  finally
+    gGL.glBindBuffer(GI_GL_ARRAY_BUFFER, Cardinal(PrevArrBuf));
+    gGL.glBindBuffer(GI_GL_ELEMENT_ARRAY_BUFFER, Cardinal(PrevElemBuf));
+    if not FShaderReady then
+    begin
+      if FQuadVboId <> 0 then gGL.glDeleteBuffers(1, @FQuadVboId);
+      if FQuadIboId <> 0 then gGL.glDeleteBuffers(1, @FQuadIboId);
+      if FProgramId <> 0 then gGL.glDeleteProgram(FProgramId);
+      FQuadVboId := 0;
+      FQuadIboId := 0;
+      FProgramId := 0;
+    end;
+  end;
+end;
+
+function TGpuBillboardBatcher.FlushGL(AtlasTexId: Cardinal; out FlushedCount: Integer): Boolean;
+var
+  PrevProg, PrevArrBuf, PrevElemBuf, PrevActiveTex, PrevTex0: Integer;
+  PrevDepthTest, PrevDepthMask, PrevBlend, PrevCullFace, PrevAlphaTest: ByteBool;
+  ViewMat, ProjMat: TMatrix;
+  CamRight, CamUp, LightTint, FogParams: TAffineVector;
+  LightDiff, LightAmb, GlobalAmb, FogColor: TVector;
+  LightingOn, Light0On, FogOn: ByteBool;
+  GLFogMode, ShaderFogMode: Integer;
+  FogStart, FogEnd, FogDensity, Len, InvLen: Single;
+  TotalBytes, AllocBytes: TGLsizeiptr;
+begin
+  Result := False;
+  FlushedCount := 0;
+  if FCount <= 0 then
+  begin
+    Result := True;
+    Exit;
+  end;
+  if (AtlasTexId = 0) or (not EnsureResources) then
+  begin
+    ClearPending;
+    Exit;
+  end;
+
+  PrevProg := 0; PrevArrBuf := 0; PrevElemBuf := 0;
+  PrevActiveTex := GI_GL_TEXTURE0; PrevTex0 := 0;
+  PrevDepthMask := True;
+
+  gGL.glGetIntegerv(GI_GL_CURRENT_PROGRAM, @PrevProg);
+  gGL.glGetIntegerv(GI_GL_ARRAY_BUFFER_BINDING, @PrevArrBuf);
+  gGL.glGetIntegerv(GI_GL_ELEMENT_ARRAY_BUFFER_BINDING, @PrevElemBuf);
+  if Assigned(gGL.glActiveTexture) then
+    gGL.glGetIntegerv(GI_GL_ACTIVE_TEXTURE, @PrevActiveTex);
+  if Assigned(gGL.glActiveTexture) then
+    gGL.glActiveTexture(GI_GL_TEXTURE0);
+  gGL.glGetIntegerv(GI_GL_TEXTURE_BINDING_2D, @PrevTex0);
+  PrevDepthTest := gGL.glIsEnabled(GI_GL_DEPTH_TEST);
+  if Assigned(gGL.glGetBooleanv) then
+    gGL.glGetBooleanv(GI_GL_DEPTH_WRITEMASK, @PrevDepthMask);
+  PrevBlend := gGL.glIsEnabled(GI_GL_BLEND);
+  PrevCullFace := gGL.glIsEnabled(GI_GL_CULL_FACE);
+  PrevAlphaTest := gGL.glIsEnabled(GI_GL_ALPHA_TEST);
+
+  try
+    if FInstVboId = 0 then
+    begin
+      gGL.glGenBuffers(1, @FInstVboId);
+      FInstVboCapBytes := 0;
+      if FInstVboId = 0 then Exit;
+    end;
+
+    TotalBytes := TGLsizeiptr(FCount) * SizeOf(TGpuBillboardInstanceData);
+    AllocBytes := Align64K(TotalBytes);
+    gGL.glBindBuffer(GI_GL_ARRAY_BUFFER, FInstVboId);
+    gGL.glBufferData(GI_GL_ARRAY_BUFFER, AllocBytes, nil, GI_GL_STREAM_DRAW);
+    gGL.glBufferSubData(GI_GL_ARRAY_BUFFER, 0, TotalBytes, @FInstances[0]);
+    FInstVboCapBytes := AllocBytes;
+
+    gGL.glGetFloatv(GI_GL_MODELVIEW_MATRIX, @ViewMat);
+    gGL.glGetFloatv(GI_GL_PROJECTION_MATRIX, @ProjMat);
+
+    { Extract camera right/up from ViewMat rows; blend up with world +Y for RTS stability }
+    CamRight[0] := ViewMat[0, 0];
+    CamRight[1] := ViewMat[1, 0];
+    CamRight[2] := ViewMat[2, 0];
+    Len := Sqrt(CamRight[0] * CamRight[0] + CamRight[1] * CamRight[1] + CamRight[2] * CamRight[2]);
+    if Len > 1e-5 then
+    begin
+      InvLen := 1.0 / Len;
+      CamRight[0] := CamRight[0] * InvLen;
+      CamRight[1] := CamRight[1] * InvLen;
+      CamRight[2] := CamRight[2] * InvLen;
+    end
+    else
+    begin
+      CamRight[0] := 1.0; CamRight[1] := 0.0; CamRight[2] := 0.0;
+    end;
+
+    CamUp[0] := ViewMat[0, 1] * 0.65;
+    CamUp[1] := ViewMat[1, 1] * 0.65 + 0.35;
+    CamUp[2] := ViewMat[2, 1] * 0.65;
+    Len := Sqrt(CamUp[0] * CamUp[0] + CamUp[1] * CamUp[1] + CamUp[2] * CamUp[2]);
+    if Len > 1e-5 then
+    begin
+      InvLen := 1.0 / Len;
+      CamUp[0] := CamUp[0] * InvLen;
+      CamUp[1] := CamUp[1] * InvLen;
+      CamUp[2] := CamUp[2] * InvLen;
+    end
+    else
+    begin
+      CamUp[0] := 0.0; CamUp[1] := 1.0; CamUp[2] := 0.0;
+    end;
+
+    { Match live scene lighting tint so distant billboards blend seamlessly with 3D units }
+    LightTint[0] := 1.0; LightTint[1] := 1.0; LightTint[2] := 1.0;
+    LightingOn := gGL.glIsEnabled(GI_GL_LIGHTING);
+    if LightingOn then
+    begin
+      gGL.glGetFloatv(GI_GL_LIGHT_MODEL_AMBIENT, @GlobalAmb);
+      Light0On := gGL.glIsEnabled(GI_GL_LIGHT0);
+      if Light0On then
+      begin
+        gGL.glGetLightfv(GI_GL_LIGHT0, GI_GL_DIFFUSE, @LightDiff);
+        gGL.glGetLightfv(GI_GL_LIGHT0, GI_GL_AMBIENT, @LightAmb);
+        LightTint[0] := GlobalAmb[0] + LightAmb[0] + LightDiff[0] * 0.68;
+        LightTint[1] := GlobalAmb[1] + LightAmb[1] + LightDiff[1] * 0.68;
+        LightTint[2] := GlobalAmb[2] + LightAmb[2] + LightDiff[2] * 0.68;
+      end
+      else
+      begin
+        LightTint[0] := GlobalAmb[0] + 0.35;
+        LightTint[1] := GlobalAmb[1] + 0.35;
+        LightTint[2] := GlobalAmb[2] + 0.35;
+      end;
+      if LightTint[0] < 0.60 then LightTint[0] := 0.60 else if LightTint[0] > 1.15 then LightTint[0] := 1.15;
+      if LightTint[1] < 0.60 then LightTint[1] := 0.60 else if LightTint[1] > 1.15 then LightTint[1] := 1.15;
+      if LightTint[2] < 0.60 then LightTint[2] := 0.60 else if LightTint[2] > 1.15 then LightTint[2] := 1.15;
+    end;
+
+    FogOn := gGL.glIsEnabled(GI_GL_FOG);
+    ShaderFogMode := 0;
+    FogColor[0] := 0.0; FogColor[1] := 0.0; FogColor[2] := 0.0; FogColor[3] := 1.0;
+    FogParams[0] := 0.0; FogParams[1] := 1.0; FogParams[2] := 0.0;
+    if FogOn then
+    begin
+      GLFogMode := GI_GL_LINEAR;
+      gGL.glGetIntegerv(GI_GL_FOG_MODE, @GLFogMode);
+      gGL.glGetFloatv(GI_GL_FOG_COLOR, @FogColor);
+      FogStart := 0.0; FogEnd := 1.0; FogDensity := 0.0;
+      gGL.glGetFloatv(GI_GL_FOG_START, @FogStart);
+      gGL.glGetFloatv(GI_GL_FOG_END, @FogEnd);
+      gGL.glGetFloatv(GI_GL_FOG_DENSITY, @FogDensity);
+      FogParams[0] := FogStart;
+      FogParams[1] := FogEnd;
+      FogParams[2] := FogDensity;
+      if GLFogMode = GI_GL_LINEAR then ShaderFogMode := 1
+      else if GLFogMode = GI_GL_EXP then ShaderFogMode := 2
+      else ShaderFogMode := 3;
+    end;
+
+    gGL.glEnable(GI_GL_DEPTH_TEST);
+    if Assigned(gGL.glDepthMask) then
+      gGL.glDepthMask(True);
+    gGL.glDisable(GI_GL_CULL_FACE);
+    gGL.glDisable(GI_GL_BLEND);
+    gGL.glDisable(GI_GL_ALPHA_TEST);
+
+    gGL.glBindTexture(GI_GL_TEXTURE_2D, AtlasTexId);
+
+    gGL.glUseProgram(FProgramId);
+    if FLocViewMatrix >= 0 then
+      gGL.glUniformMatrix4fv(FLocViewMatrix, 1, False, @ViewMat);
+    if FLocProjMatrix >= 0 then
+      gGL.glUniformMatrix4fv(FLocProjMatrix, 1, False, @ProjMat);
+    if FLocCamRight >= 0 then
+      gGL.glUniform3fv(FLocCamRight, 1, @CamRight);
+    if FLocCamUp >= 0 then
+      gGL.glUniform3fv(FLocCamUp, 1, @CamUp);
+    if FLocAtlasTex >= 0 then
+      gGL.glUniform1i(FLocAtlasTex, 0);
+    if FLocLightTint >= 0 then
+      gGL.glUniform3fv(FLocLightTint, 1, @LightTint);
+    if FLocFogMode >= 0 then
+      gGL.glUniform1i(FLocFogMode, ShaderFogMode);
+    if FLocFogColor >= 0 then
+      gGL.glUniform4fv(FLocFogColor, 1, @FogColor);
+    if FLocFogParams >= 0 then
+      gGL.glUniform3fv(FLocFogParams, 1, @FogParams);
+
+    gGL.glEnableVertexAttribArray(0);
+    gGL.glEnableVertexAttribArray(1);
+    gGL.glEnableVertexAttribArray(ATTR_LOC_INST_COL0);
+    gGL.glEnableVertexAttribArray(ATTR_LOC_INST_COL1);
+    gGL.glEnableVertexAttribArray(ATTR_LOC_INST_COL2);
+    gGL.glEnableVertexAttribArray(ATTR_LOC_INST_COL3);
+
+    gGL.glVertexAttribDivisor(0, 0);
+    gGL.glVertexAttribDivisor(1, 0);
+    gGL.glVertexAttribDivisor(ATTR_LOC_INST_COL0, 1);
+    gGL.glVertexAttribDivisor(ATTR_LOC_INST_COL1, 1);
+    gGL.glVertexAttribDivisor(ATTR_LOC_INST_COL2, 1);
+    gGL.glVertexAttribDivisor(ATTR_LOC_INST_COL3, 1);
+
+    gGL.glBindBuffer(GI_GL_ARRAY_BUFFER, FQuadVboId);
+    gGL.glVertexAttribPointer(0, 2, GI_GL_FLOAT, False, 16, Pointer(PtrUInt(0)));
+    gGL.glVertexAttribPointer(1, 2, GI_GL_FLOAT, False, 16, Pointer(PtrUInt(8)));
+    gGL.glBindBuffer(GI_GL_ELEMENT_ARRAY_BUFFER, FQuadIboId);
+
+    gGL.glBindBuffer(GI_GL_ARRAY_BUFFER, FInstVboId);
+    gGL.glVertexAttribPointer(ATTR_LOC_INST_COL0, 4, GI_GL_FLOAT, False,
+      SizeOf(TGpuBillboardInstanceData), Pointer(PtrUInt(0)));
+    gGL.glVertexAttribPointer(ATTR_LOC_INST_COL1, 4, GI_GL_FLOAT, False,
+      SizeOf(TGpuBillboardInstanceData), Pointer(PtrUInt(16)));
+    gGL.glVertexAttribPointer(ATTR_LOC_INST_COL2, 4, GI_GL_FLOAT, False,
+      SizeOf(TGpuBillboardInstanceData), Pointer(PtrUInt(32)));
+    gGL.glVertexAttribPointer(ATTR_LOC_INST_COL3, 4, GI_GL_FLOAT, False,
+      SizeOf(TGpuBillboardInstanceData), Pointer(PtrUInt(48)));
+
+    gGL.glDrawElementsInstanced(GI_GL_TRIANGLES, 6, GI_GL_UNSIGNED_INT, nil, FCount);
+
+    FlushedCount := FCount;
+    Inc(FTotalBillboardsThisFrame, FCount);
+    Result := True;
+  finally
+    gGL.glVertexAttribDivisor(ATTR_LOC_INST_COL0, 0);
+    gGL.glVertexAttribDivisor(ATTR_LOC_INST_COL1, 0);
+    gGL.glVertexAttribDivisor(ATTR_LOC_INST_COL2, 0);
+    gGL.glVertexAttribDivisor(ATTR_LOC_INST_COL3, 0);
+
+    gGL.glDisableVertexAttribArray(ATTR_LOC_INST_COL3);
+    gGL.glDisableVertexAttribArray(ATTR_LOC_INST_COL2);
+    gGL.glDisableVertexAttribArray(ATTR_LOC_INST_COL1);
+    gGL.glDisableVertexAttribArray(ATTR_LOC_INST_COL0);
+    gGL.glDisableVertexAttribArray(1);
+    gGL.glDisableVertexAttribArray(0);
+
+    gGL.glBindBuffer(GI_GL_ARRAY_BUFFER, Cardinal(PrevArrBuf));
+    gGL.glBindBuffer(GI_GL_ELEMENT_ARRAY_BUFFER, Cardinal(PrevElemBuf));
+    gGL.glUseProgram(Cardinal(PrevProg));
+
+    if Assigned(gGL.glActiveTexture) then
+      gGL.glActiveTexture(GI_GL_TEXTURE0);
+    gGL.glBindTexture(GI_GL_TEXTURE_2D, Cardinal(PrevTex0));
+    if Assigned(gGL.glActiveTexture) then
+      gGL.glActiveTexture(Cardinal(PrevActiveTex));
+
+    if Assigned(gGL.glDepthMask) then
+      gGL.glDepthMask(PrevDepthMask);
+    if PrevDepthTest then gGL.glEnable(GI_GL_DEPTH_TEST) else gGL.glDisable(GI_GL_DEPTH_TEST);
+    if PrevBlend then gGL.glEnable(GI_GL_BLEND) else gGL.glDisable(GI_GL_BLEND);
+    if PrevCullFace then gGL.glEnable(GI_GL_CULL_FACE) else gGL.glDisable(GI_GL_CULL_FACE);
+    if PrevAlphaTest then gGL.glEnable(GI_GL_ALPHA_TEST) else gGL.glDisable(GI_GL_ALPHA_TEST);
+
+    ClearPending;
+  end;
+end;
+
+procedure TGpuBillboardBatcher.DestroyGL(CanGL: Boolean);
+begin
+  if CanGL then
+  begin
+    if (FProgramId <> 0) and Assigned(gGL.glDeleteProgram) then
+      gGL.glDeleteProgram(FProgramId);
+    if gGL.HasVBO and Assigned(gGL.glDeleteBuffers) then
+    begin
+      if FQuadVboId <> 0 then gGL.glDeleteBuffers(1, @FQuadVboId);
+      if FQuadIboId <> 0 then gGL.glDeleteBuffers(1, @FQuadIboId);
+      if FInstVboId <> 0 then gGL.glDeleteBuffers(1, @FInstVboId);
+    end;
+  end;
+  FProgramId := 0;
+  FQuadVboId := 0;
+  FQuadIboId := 0;
+  FInstVboId := 0;
+  FInstVboCapBytes := 0;
+  FShaderAttempted := False;
+  FShaderReady := False;
+  FCount := 0;
+end;
+
+procedure TGpuBillboardBatcher.DropGLNoGL;
+begin
+  DestroyGL(False);
+end;
+
+{===============================================================================
   Public Procedural API
 ===============================================================================}
 
@@ -4036,6 +5577,7 @@ end;
 procedure GpuInstancerBeginFrame;
 begin
   EnsureFrameResetIfNeeded;
+  gTotalSkinnedUnitsThisFrame := 0;
 end;
 
 procedure GpuInstancerEndFrame;
@@ -4050,6 +5592,9 @@ begin
     PoseCnt := 0;
   if gSkinnedBatcher <> nil then
     gSkinnedBatcher.EndFrame(PoseCnt);
+  if gBillboardBatcher <> nil then
+    gBillboardBatcher.EndFrame;
+  gLastFrameTotalSkinnedUnits := gTotalSkinnedUnitsThisFrame;
   gLastFrameFallbacks := gFallbackCallsThisFrame;
   gNeedsFrameReset := True;
 end;
@@ -4073,6 +5618,10 @@ begin
     gMeshCache.InvalidateMesh(MeshPtr, CanGL);
   if gSkinnedMeshCache <> nil then
     gSkinnedMeshCache.InvalidateMesh(MeshPtr, CanGL);
+  if gBillboardAtlas <> nil then
+    gBillboardAtlas.InvalidateMesh(MeshPtr);
+  if (gBonePoseAtlas <> nil) and gBonePoseAtlas.HasMesh(MeshPtr) then
+    gBonePoseAtlas.ResetFrame;
 end;
 
 function GpuInstancerHasCachedMesh(MeshPtr: Pointer; GroupIdx, FrameIdx: Integer): Boolean;
@@ -5098,6 +6647,7 @@ begin
     OutTriCount := Entry^.LodTriCounts[ClampedLod];
     gLastSubmittedPoseRow := PoseRow;
     gLastSubmittedSkinnedLod := ClampedLod;
+    Inc(gTotalSkinnedUnitsThisFrame);
   end;
 end;
 
@@ -5185,8 +6735,313 @@ begin
 end;
 
 {===============================================================================
-  4-Slot Orphaned GL_STREAM_DRAW VBO Uploader for TXLODActor.EndPoolRenderDrawArrays
+  Simplified Animations, Aggressive LOD & 2D Billboard Impostor API
 ===============================================================================}
+
+procedure GpuInstancerAdjustSkinnedLodAndPose(
+  AnimDetailMode, UnitLodMode, FastGraphicsMode: Integer;
+  AutoSkinnedLod, IsPrinting, IgnoreMaterials, IsIdleStanding: Boolean;
+  Dist2, BoundsDiag, Scale2, ProjScale: Single;
+  First, Last, FrameCount, TotalVisibleSkinnedUnits: Integer;
+  var LodLevel, Frame, Following, QuantStep: Integer;
+  out UseBillboard: Boolean);
+var
+  EffAnimMode, EffUnitLod, Span, Step: Integer;
+  SafeDist2, SafeScale2, ProjPx2, AdjProjPx2, BillDist2: Single;
+begin
+  UseBillboard := False;
+  if IsPrinting then
+  begin
+    LodLevel := 0;
+    Exit;
+  end;
+
+  { 1. Geometric LOD & 2D Billboard tier selection }
+  EffUnitLod := UnitLodMode;
+  if (FastGraphicsMode >= 2) and (EffUnitLod < 2) then
+    EffUnitLod := 2;
+
+  if (EffUnitLod <= 0) and (not AutoSkinnedLod) then
+    LodLevel := 0
+  else if EffUnitLod <= 0 then
+    { UnitLodMode = 0 (Vanilla): disable auto-LOD downshifts }
+    LodLevel := 0
+  else
+  begin
+    { UnitLodMode = 1 (Aggressive LOD) or 2 (2D Billboards):
+      Tighten geometric LOD switch distances by ~40% (0.60^2 = 0.36). }
+    if Scale2 < 1e-6 then SafeScale2 := 1.0 else SafeScale2 := Scale2;
+    if Dist2 < 1.0 then SafeDist2 := 1.0 else SafeDist2 := Dist2;
+    ProjPx2 := (BoundsDiag * BoundsDiag * SafeScale2 * ProjScale * ProjScale) / SafeDist2;
+    AdjProjPx2 := ProjPx2 * 0.36;
+    if AdjProjPx2 >= 7225.0 then
+      LodLevel := 0
+    else if AdjProjPx2 >= 2500.0 then
+      LodLevel := 1
+    else if AdjProjPx2 >= 900.0 then
+      LodLevel := 2
+    else
+      LodLevel := 3;
+    if IgnoreMaterials and (LodLevel < 3) then
+      Inc(LodLevel);
+
+    { 2D Billboard distance cutoff (never during shadow depth pass) }
+    if (EffUnitLod >= 2) and (not IgnoreMaterials) then
+    begin
+      if FastGraphicsMode >= 2 then
+      begin
+        if TotalVisibleSkinnedUnits > 1500 then
+          BillDist2 := 400.0   { 20.0^2 }
+        else
+          BillDist2 := 784.0;  { 28.0^2 }
+      end
+      else
+      begin
+        if TotalVisibleSkinnedUnits > 2500 then
+          BillDist2 := 1024.0  { 32.0^2 }
+        else
+          BillDist2 := 2304.0; { 48.0^2 }
+      end;
+      if Dist2 > BillDist2 then
+      begin
+        UseBillboard := True;
+        LodLevel := 3; { Graceful fallback if FBO unsupported or bake budget full }
+      end;
+    end;
+  end;
+
+  { 2. Simplified Animations (pose bucket quantization & distant idle freeze) }
+  EffAnimMode := AnimDetailMode;
+  if (FastGraphicsMode >= 2) and (EffAnimMode < 2) then
+    EffAnimMode := 2;
+
+  if EffAnimMode <= 0 then
+    Exit;
+
+  if Last < First then Last := First;
+  Span := Last - First + 1;
+
+  if EffAnimMode = 1 then
+  begin
+    { Mode 1 (Balanced): coarse 2-3 frame quantization (max ~22 buckets) beyond Dist > 22 }
+    if Dist2 > 484.0 then
+    begin
+      if Span > 1 then
+      begin
+        if Dist2 > 1225.0 then Step := 3 else Step := 2;
+        if Span > Step * 22 then
+          Step := (Span + 21) div 22;
+        if Frame > First then
+          Frame := First + (((Frame - First) div Step) * Step);
+        if Frame < First then Frame := First
+        else if Frame > Last then Frame := Last;
+        if FrameCount > 0 then
+        begin
+          if Frame < 0 then Frame := 0
+          else if Frame >= FrameCount then Frame := FrameCount - 1;
+        end;
+      end;
+      Following := Frame;
+      QuantStep := 0;
+    end;
+  end
+  else
+  begin
+    { Mode 2 (Minimal / Mega-Battles): freeze idle/standing units beyond Dist > 18,
+      and aggressively quantize moving/combat units (step 4-6 / 8-12 buckets) beyond Dist > 12 }
+    if IsIdleStanding and (Dist2 > 324.0) then
+    begin
+      Frame := First;
+      if FrameCount > 0 then
+      begin
+        if Frame < 0 then Frame := 0
+        else if Frame >= FrameCount then Frame := FrameCount - 1;
+      end;
+      Following := Frame;
+      QuantStep := 0;
+    end
+    else if Dist2 > 144.0 then
+    begin
+      if Span > 1 then
+      begin
+        if Dist2 > 576.0 then Step := 6 else Step := 4;
+        if Span > Step * 10 then
+          Step := (Span + 9) div 10;
+        if Frame > First then
+          Frame := First + (((Frame - First) div Step) * Step);
+        if Frame < First then Frame := First
+        else if Frame > Last then Frame := Last;
+        if FrameCount > 0 then
+        begin
+          if Frame < 0 then Frame := 0
+          else if Frame >= FrameCount then Frame := FrameCount - 1;
+        end;
+      end;
+      Following := Frame;
+      QuantStep := 0;
+    end
+    else if QuantStep > 0 then
+    begin
+      { Close-up in Minimal mode: reduce 32 sub-frame steps to 8 for higher atlas reuse }
+      QuantStep := (QuantStep + 2) and (not 3);
+      if QuantStep <= 0 then
+      begin
+        Following := Frame;
+        QuantStep := 0;
+      end
+      else if QuantStep >= 32 then
+      begin
+        Frame := Following;
+        QuantStep := 0;
+      end;
+    end;
+  end;
+end;
+
+function GpuInstancerGetVisibleSkinnedUnitCount: Integer;
+begin
+  if gTotalSkinnedUnitsThisFrame > gLastFrameTotalSkinnedUnits then
+    Result := gTotalSkinnedUnitsThisFrame
+  else
+    Result := gLastFrameTotalSkinnedUnits;
+end;
+
+function GpuInstancerHasBillboardSupport: Boolean;
+begin
+  Result := EnsureGLContext and gGL.HasFBO and
+    ((gBillboardAtlas = nil) or (not gBillboardAtlas.FboAttempted) or gBillboardAtlas.FboReady);
+end;
+
+procedure BuildBillboardInstanceFromSlot(Slot: PGpuBillboardSlot;
+  const ModelMatrix: TMatrix; HasCustColor: Boolean; const CustColor: TVector;
+  out OutInst: TGpuBillboardInstanceData);
+var
+  SX, SY, FlipX: Single;
+begin
+  SX := Sqrt(ModelMatrix[0, 0] * ModelMatrix[0, 0] +
+             ModelMatrix[0, 1] * ModelMatrix[0, 1] +
+             ModelMatrix[0, 2] * ModelMatrix[0, 2]);
+  SY := Sqrt(ModelMatrix[1, 0] * ModelMatrix[1, 0] +
+             ModelMatrix[1, 1] * ModelMatrix[1, 1] +
+             ModelMatrix[1, 2] * ModelMatrix[1, 2]);
+  if SX < 1e-4 then SX := 1.0;
+  if SY < 1e-4 then SY := 1.0;
+
+  if (ModelMatrix[0, 0] + ModelMatrix[0, 2]) < 0.0 then
+    FlipX := -1.0
+  else
+    FlipX := 1.0;
+
+  OutInst.WorldPosAndScale[0] := ModelMatrix[3, 0];
+  OutInst.WorldPosAndScale[1] := ModelMatrix[3, 1] + Slot^.CenterY * SY;
+  OutInst.WorldPosAndScale[2] := ModelMatrix[3, 2];
+  OutInst.WorldPosAndScale[3] := 1.0;
+
+  OutInst.SizeAndFlip[0] := Slot^.BillW * SX;
+  OutInst.SizeAndFlip[1] := Slot^.BillH * SY;
+  OutInst.SizeAndFlip[2] := FlipX;
+  if HasCustColor then OutInst.SizeAndFlip[3] := 1.0 else OutInst.SizeAndFlip[3] := 0.0;
+
+  OutInst.UVRect[0] := Slot^.UVMinU;
+  OutInst.UVRect[1] := Slot^.UVMinV;
+  OutInst.UVRect[2] := Slot^.UVMaxU;
+  OutInst.UVRect[3] := Slot^.UVMaxV;
+
+  if HasCustColor then
+    OutInst.TeamColor := CustColor
+  else
+  begin
+    OutInst.TeamColor[0] := 1.0;
+    OutInst.TeamColor[1] := 1.0;
+    OutInst.TeamColor[2] := 1.0;
+    OutInst.TeamColor[3] := 1.0;
+  end;
+end;
+
+function GpuInstancerSubmitSkinnedBillboardCached(
+  MeshPtr: Pointer; GroupIdx: Integer; TextureId: Cardinal;
+  const ModelMatrix: TMatrix; HasCustColor: Boolean; const CustColor: TVector): Boolean;
+var
+  Slot: PGpuBillboardSlot;
+  Inst: TGpuBillboardInstanceData;
+begin
+  Result := False;
+  if (MeshPtr = nil) or (gBillboardAtlas = nil) or (gBillboardBatcher = nil) then Exit;
+  if not gBillboardAtlas.FboReady then Exit;
+
+  Slot := gBillboardAtlas.FindSlot(MeshPtr, GroupIdx, TextureId);
+  if Slot = nil then Exit;
+
+  BuildBillboardInstanceFromSlot(Slot, ModelMatrix, HasCustColor, CustColor, Inst);
+  Result := gBillboardBatcher.Submit(Inst);
+  if Result then
+    Inc(gTotalSkinnedUnitsThisFrame);
+end;
+
+function GpuInstancerSubmitSkinnedBillboard(
+  MeshPtr: Pointer; GroupIdx: Integer; TextureId: Cardinal; AlphaTest: Single;
+  PoseRow: Integer; const ModelMatrix: TMatrix;
+  HasCustColor: Boolean; const CustColor: TVector): Boolean;
+var
+  Slot: PGpuBillboardSlot;
+  MeshEntry: PGpuSkinnedMeshEntry;
+  Inst: TGpuBillboardInstanceData;
+  BoneTexId: Cardinal;
+  BoneTexH: Integer;
+begin
+  Result := False;
+  if (MeshPtr = nil) or (not GpuInstancerHasBillboardSupport) then Exit;
+  EnsureFrameResetIfNeeded;
+  if (gSkinnedMeshCache = nil) or (gBillboardAtlas = nil) or (gBillboardBatcher = nil) then Exit;
+
+  Slot := gBillboardAtlas.FindSlot(MeshPtr, GroupIdx, TextureId);
+  if Slot = nil then
+  begin
+    MeshEntry := gSkinnedMeshCache.Find(MeshPtr, GroupIdx);
+    if (MeshEntry = nil) or (MeshEntry^.VboId = 0) or (MeshEntry^.LodIboIds[0] = 0) then
+      Exit;
+
+    BoneTexId := 0;
+    BoneTexH := 0;
+    if (PoseRow >= 0) and (gBonePoseAtlas <> nil) and gBonePoseAtlas.SyncToGL then
+    begin
+      BoneTexId := gBonePoseAtlas.TexId;
+      BoneTexH := gBonePoseAtlas.TexHeight;
+    end;
+
+    Slot := gBillboardAtlas.BakeSlot(MeshEntry, TextureId, AlphaTest,
+      PoseRow, BoneTexId, BoneTexH);
+    if Slot = nil then
+      Exit;
+  end;
+
+  BuildBillboardInstanceFromSlot(Slot, ModelMatrix, HasCustColor, CustColor, Inst);
+  Result := gBillboardBatcher.Submit(Inst);
+  if Result then
+    Inc(gTotalSkinnedUnitsThisFrame);
+end;
+
+function GpuInstancerFlushBillboards(out FlushedCount: Integer): Boolean;
+begin
+  FlushedCount := 0;
+  if (gBillboardBatcher = nil) or (gBillboardAtlas = nil) then
+  begin
+    Result := True;
+    Exit;
+  end;
+  if gBillboardBatcher.PendingCount <= 0 then
+  begin
+    Result := True;
+    Exit;
+  end;
+  if (not gBillboardAtlas.FboReady) or (gBillboardAtlas.AtlasTexId = 0) then
+  begin
+    gBillboardBatcher.ClearPending;
+    Result := False;
+    Exit;
+  end;
+  Result := gBillboardBatcher.FlushGL(gBillboardAtlas.AtlasTexId, FlushedCount);
+end;
 
 function GpuStreamDrawPooledArrays(VertCount: Integer;
   Pos, Norm, UV: PAffineVector; Colors: PVector;
@@ -5332,6 +7187,10 @@ var
   SkinBatcher: TGpuSkinnedInstanceBatcher;
   SkinKey: TGpuSkinnedBatchKey;
   SkinBatch: PGpuSkinnedBatchDesc;
+  BillBatcher: TGpuBillboardBatcher;
+  BillInst: TGpuBillboardInstanceData;
+  AdjLod, AdjFrame, AdjFollowing, AdjQuant: Integer;
+  AdjUseBill: Boolean;
   DummyBones: array[0..3] of TMatrix;
   PoseRow, GX, GY, V0, V1, V2, V3, OutK, TexOff: Integer;
   R0, R1, R2: TVector;
@@ -5693,6 +7552,64 @@ begin
     SkinBatcher.Free;
   end;
 
+  { 8. Verify 2D billboard payload size, batcher, and LOD/AnimDetail/FastGraphics adjustment rules }
+  if SizeOf(TGpuBillboardInstanceData) <> GPU_BILLBOARD_INST_SIZE then Exit;
+
+  { Vanilla UnitLodMode=0 disables auto-LOD downshifts }
+  AdjLod := 2; AdjFrame := 15; AdjFollowing := 16; AdjQuant := 12;
+  GpuInstancerAdjustSkinnedLodAndPose(0, 0, 0, True, False, False, False,
+    900.0, 2.0, 1.0, 1480.0, 0, 60, 100, 100,
+    AdjLod, AdjFrame, AdjFollowing, AdjQuant, AdjUseBill);
+  if (AdjLod <> 0) or AdjUseBill or (AdjFrame <> 15) or (AdjQuant <> 12) then Exit;
+
+  { Balanced AnimDetailMode=1 quantizes distant unit (>22) and zeroes QuantStep }
+  AdjLod := 0; AdjFrame := 17; AdjFollowing := 18; AdjQuant := 16;
+  GpuInstancerAdjustSkinnedLodAndPose(1, 1, 0, True, False, False, False,
+    625.0, 2.0, 1.0, 1480.0, 0, 60, 100, 100,
+    AdjLod, AdjFrame, AdjFollowing, AdjQuant, AdjUseBill);
+  if (AdjQuant <> 0) or (AdjFollowing <> AdjFrame) or AdjUseBill or (AdjLod < 1) then Exit;
+
+  { Minimal AnimDetailMode=2 freezes idle standing unit beyond Dist > 18 to First }
+  AdjLod := 0; AdjFrame := 27; AdjFollowing := 28; AdjQuant := 8;
+  GpuInstancerAdjustSkinnedLodAndPose(2, 1, 0, True, False, False, True,
+    400.0, 2.0, 1.0, 1480.0, 10, 50, 100, 100,
+    AdjLod, AdjFrame, AdjFollowing, AdjQuant, AdjUseBill);
+  if (AdjFrame <> 10) or (AdjFollowing <> 10) or (AdjQuant <> 0) then Exit;
+
+  { UnitLodMode=2 enables billboards beyond Dist > 48 (or > 32 when > 2500 units) }
+  AdjLod := 0; AdjFrame := 5; AdjFollowing := 6; AdjQuant := 4;
+  GpuInstancerAdjustSkinnedLodAndPose(0, 2, 0, True, False, False, False,
+    2500.0, 2.0, 1.0, 1480.0, 0, 60, 100, 500,
+    AdjLod, AdjFrame, AdjFollowing, AdjQuant, AdjUseBill);
+  if (not AdjUseBill) or (AdjLod <> 3) then Exit;
+
+  { FastGraphicsMode=2 auto-enables billboards beyond Dist > 28 (or > 20 when > 1500 units) }
+  AdjLod := 0; AdjFrame := 25; AdjFollowing := 26; AdjQuant := 10;
+  GpuInstancerAdjustSkinnedLodAndPose(0, 0, 2, True, False, False, True,
+    841.0, 2.0, 1.0, 1480.0, 5, 50, 100, 100,
+    AdjLod, AdjFrame, AdjFollowing, AdjQuant, AdjUseBill);
+  if (not AdjUseBill) or (AdjFrame <> 5) or (AdjQuant <> 0) then Exit;
+
+  { Shadow pass (IgnoreMaterials=True) never submits 2D billboards }
+  AdjLod := 0; AdjFrame := 5; AdjFollowing := 5; AdjQuant := 0;
+  GpuInstancerAdjustSkinnedLodAndPose(2, 2, 2, True, False, True, False,
+    2500.0, 2.0, 1.0, 1480.0, 0, 60, 100, 3000,
+    AdjLod, AdjFrame, AdjFollowing, AdjQuant, AdjUseBill);
+  if AdjUseBill then Exit;
+
+  BillBatcher := TGpuBillboardBatcher.Create;
+  try
+    BillBatcher.BeginFrame;
+    FillChar(BillInst, SizeOf(BillInst), 0);
+    for I := 0 to 15 do
+      if not BillBatcher.Submit(BillInst) then Exit;
+    if BillBatcher.PendingCount <> 16 then Exit;
+    BillBatcher.EndFrame;
+    if BillBatcher.PendingCount <> 0 then Exit;
+  finally
+    BillBatcher.Free;
+  end;
+
   Result := True;
 end;
 
@@ -5701,6 +7618,8 @@ initialization
 
 finalization
   DestroyAllGLHandlesLive;
+  FreeAndNil(gBillboardBatcher);
+  FreeAndNil(gBillboardAtlas);
   FreeAndNil(gSkinnedBatcher);
   FreeAndNil(gBonePoseAtlas);
   FreeAndNil(gSkinnedMeshCache);

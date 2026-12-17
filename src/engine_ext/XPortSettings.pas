@@ -56,6 +56,24 @@ const
   cCornerBottomLeft  = 2;
   cCornerBottomRight = 3;
 
+  cAnimDetailFull     = 0;
+  cAnimDetailBalanced = 1;
+  cAnimDetailMinimal  = 2;
+
+  cUnitLodVanilla    = 0;
+  cUnitLodAggressive = 1;
+  cUnitLodBillboards = 2;
+
+  cFastGraphicsNormal = 0;
+  cFastGraphicsFast   = 1;
+  cFastGraphicsUltra  = 2;
+
+  cPerfPresetMaxFps     = 0;
+  cPerfPresetMegaBattle = 1;
+  cPerfPresetUltraFast  = 2;
+  cPerfPresetVanilla    = 3;
+  cPerfPresetCustom     = 4;
+
 type
   PPortSettings = ^TPortSettings;
   TPortSettings = record
@@ -74,18 +92,18 @@ type
     AudioMaxVoices: Integer;             { 64, 128, 256; default 256 }
     ExtendedCameraZoom: Boolean;         { default True }
     CameraZoomSpeed: Single;             { 0.5..3.0; default 1.2 }
-    ReplayScrubberEnabled: Boolean;      { default True }
-    ReplayAutoSnapshots: Boolean;        { default True }
+    ReplayScrubberEnabled: Boolean;      { default False (Experimental/Unstable) }
+    ReplayAutoSnapshots: Boolean;        { default False (synced with ModReplayScrubber) }
     ReplaySnapshotIntervalSec: Integer;  { 10..300; default 30 }
     ReplaySnapshotMinRealSec: Integer;   { 5..300; default 25 (min wall-clock sec between auto snapshots) }
     ReplayMaxSnapshots: Integer;         { 16, 32, 48, 64, 120; default 48 }
-    ShowReplayHud: Boolean;              { default True }
+    ShowReplayHud: Boolean;              { default False (synced with ModReplayScrubber) }
     ReplayOverlayCollapsed: Boolean;     { default False }
     KeepAssetsResidentWin64: Boolean;    { default True; keeps assets resident in Win64 RAM/VRAM across matches }
     ShadowUpdateInterval: Integer;       { 1 or 2; default 1 (2 updates shadow map every 2nd frame) }
     ShowFrameTimeBreakdown: Boolean;     { default False; toggled via F11 or settings }
-    ModReplayScrubber: Boolean;          { default True }
-    ModFpsHud: Boolean;                  { default True }
+    ModReplayScrubber: Boolean;          { default False (Experimental/Unstable) }
+    ModFpsHud: Boolean;                  { always True; FpsOverlayMode is sole FPS HUD toggle }
     ModExtendedZoom: Boolean;            { default True }
     GpuSkinnedInstancing: Boolean;       { default True }
     AutoSkinnedLod: Boolean;             { default True }
@@ -97,6 +115,11 @@ type
     FastParserAndIO: Boolean;            { default True }
     FastMinimap: Boolean;                { default True }
     FastPathAndSpatial: Boolean;         { default True }
+    AnimDetailMode: Integer;             { 0 = Full, 1 = Balanced, 2 = Minimal; default 0 }
+    UnitLodMode: Integer;                { 0 = Vanilla, 1 = Aggressive LOD, 2 = 2D Billboards; default 1 }
+    FastGraphicsMode: Integer;           { 0 = Normal, 1 = Fast, 2 = Ultra Compressed; default 0 }
+    AutoCheckUpdates: Boolean;           { default True }
+    AutoApplyUpdates: Boolean;           { default False }
   end;
 
   TFrameStageTimings = record
@@ -142,6 +165,12 @@ function WriteOpenALSoftConfig(const S: TPortSettings; const AlSoftPath: AnsiStr
 
 procedure SetFpsOverlayMode(var S: TPortSettings; Mode: Integer);
 procedure SetShowFpsOverlay(var S: TPortSettings; Show: Boolean);
+procedure SetReplayScrubberEnabled(var S: TPortSettings; Enabled: Boolean);
+
+procedure ApplyPerfPresetToSettings(var S: TPortSettings; PresetIdx: Integer);
+function DetectPerfPresetForSettings(const S: TPortSettings): Integer;
+procedure PortSettingsApplyPreset(PresetIdx: Integer);
+function PortSettingsDetectPreset: Integer;
 
 procedure CycleFpsLimit(var S: TPortSettings);
 procedure CycleVSyncMode(var S: TPortSettings);
@@ -186,17 +215,17 @@ begin
   Result.AudioMaxVoices := 256;
   Result.ExtendedCameraZoom := True;
   Result.CameraZoomSpeed := 1.2;
-  Result.ReplayScrubberEnabled := True;
-  Result.ReplayAutoSnapshots := True;
+  Result.ReplayScrubberEnabled := False;
+  Result.ReplayAutoSnapshots := False;
   Result.ReplaySnapshotIntervalSec := 30;
   Result.ReplaySnapshotMinRealSec := 25;
   Result.ReplayMaxSnapshots := 48;
-  Result.ShowReplayHud := True;
+  Result.ShowReplayHud := False;
   Result.ReplayOverlayCollapsed := False;
   Result.KeepAssetsResidentWin64 := True;
   Result.ShadowUpdateInterval := 1;
   Result.ShowFrameTimeBreakdown := False;
-  Result.ModReplayScrubber := True;
+  Result.ModReplayScrubber := False;
   Result.ModFpsHud := True;
   Result.ModExtendedZoom := True;
   Result.GpuSkinnedInstancing := True;
@@ -209,6 +238,11 @@ begin
   Result.FastParserAndIO := True;
   Result.FastMinimap := True;
   Result.FastPathAndSpatial := True;
+  Result.AnimDetailMode := cAnimDetailFull;
+  Result.UnitLodMode := cUnitLodAggressive;
+  Result.FastGraphicsMode := cFastGraphicsNormal;
+  Result.AutoCheckUpdates := True;
+  Result.AutoApplyUpdates := False;
 end;
 
 function ClampInt(Value, MinVal, MaxVal: Integer): Integer;
@@ -306,12 +340,17 @@ begin
   S.ReplaySnapshotMinRealSec := ClampInt(S.ReplaySnapshotMinRealSec, 5, 300);
   S.ReplayMaxSnapshots := NormalizeReplayMaxSnapshots(S.ReplayMaxSnapshots);
   S.ShadowUpdateInterval := NormalizeShadowUpdateInterval(S.ShadowUpdateInterval);
+  S.ModFpsHud := True;
+  S.AnimDetailMode := ClampInt(S.AnimDetailMode, cAnimDetailFull, cAnimDetailMinimal);
+  S.UnitLodMode := ClampInt(S.UnitLodMode, cUnitLodVanilla, cUnitLodBillboards);
+  S.FastGraphicsMode := ClampInt(S.FastGraphicsMode, cFastGraphicsNormal, cFastGraphicsUltra);
 end;
 
 procedure SetFpsOverlayMode(var S: TPortSettings; Mode: Integer);
 begin
   S.FpsOverlayMode := ClampInt(Mode, cFpsOverlayOff, cFpsOverlayDetailed);
   S.ShowFpsOverlay := S.FpsOverlayMode > cFpsOverlayOff;
+  S.ModFpsHud := True;
 end;
 
 procedure SetShowFpsOverlay(var S: TPortSettings; Show: Boolean);
@@ -321,6 +360,168 @@ begin
     S.FpsOverlayMode := cFpsOverlayOff
   else if S.FpsOverlayMode <= cFpsOverlayOff then
     S.FpsOverlayMode := cFpsOverlaySimple;
+  S.ModFpsHud := True;
+end;
+
+procedure SetReplayScrubberEnabled(var S: TPortSettings; Enabled: Boolean);
+begin
+  S.ModReplayScrubber := Enabled;
+  S.ReplayScrubberEnabled := Enabled;
+  S.ShowReplayHud := Enabled;
+  S.ReplayAutoSnapshots := Enabled;
+end;
+
+procedure ApplyPerfPresetToSettings(var S: TPortSettings; PresetIdx: Integer);
+begin
+  case PresetIdx of
+    cPerfPresetMaxFps:
+      begin
+        S.ScriptJIT64 := True;
+        S.KeepAssetsResidentWin64 := True;
+        S.GpuSkinnedInstancing := True;
+        S.AutoSkinnedLod := True;
+        S.MtInstancePrep := True;
+        S.MtSimPool := True;
+        S.RenderSimDecoupling := True;
+        S.FastParserAndIO := True;
+        S.FastMinimap := True;
+        S.FastPathAndSpatial := True;
+        S.IdleMovementFastPath := True;
+        S.ShadowUpdateInterval := 1;
+        S.AnimDetailMode := cAnimDetailFull;
+        S.UnitLodMode := cUnitLodAggressive;
+        S.FastGraphicsMode := cFastGraphicsNormal;
+      end;
+    cPerfPresetMegaBattle:
+      begin
+        S.ScriptJIT64 := True;
+        S.KeepAssetsResidentWin64 := True;
+        S.GpuSkinnedInstancing := True;
+        S.AutoSkinnedLod := True;
+        S.MtInstancePrep := True;
+        S.MtSimPool := True;
+        S.RenderSimDecoupling := True;
+        S.FastParserAndIO := True;
+        S.FastMinimap := True;
+        S.FastPathAndSpatial := True;
+        S.IdleMovementFastPath := True;
+        S.ShadowUpdateInterval := 2;
+        S.AnimDetailMode := cAnimDetailBalanced;
+        S.UnitLodMode := cUnitLodBillboards;
+        S.FastGraphicsMode := cFastGraphicsFast;
+      end;
+    cPerfPresetUltraFast:
+      begin
+        S.ScriptJIT64 := True;
+        S.KeepAssetsResidentWin64 := True;
+        S.GpuSkinnedInstancing := True;
+        S.AutoSkinnedLod := True;
+        S.MtInstancePrep := True;
+        S.MtSimPool := True;
+        S.RenderSimDecoupling := True;
+        S.FastParserAndIO := True;
+        S.FastMinimap := True;
+        S.FastPathAndSpatial := True;
+        S.IdleMovementFastPath := True;
+        S.ShadowUpdateInterval := 2;
+        S.AnimDetailMode := cAnimDetailMinimal;
+        S.UnitLodMode := cUnitLodBillboards;
+        S.FastGraphicsMode := cFastGraphicsUltra;
+      end;
+    cPerfPresetVanilla:
+      begin
+        S.ScriptJIT64 := False;
+        S.KeepAssetsResidentWin64 := False;
+        S.GpuSkinnedInstancing := False;
+        S.AutoSkinnedLod := False;
+        S.MtInstancePrep := False;
+        S.MtSimPool := False;
+        S.RenderSimDecoupling := False;
+        S.FastParserAndIO := False;
+        S.FastMinimap := False;
+        S.FastPathAndSpatial := False;
+        S.IdleMovementFastPath := False;
+        S.ShadowUpdateInterval := 1;
+        S.AnimDetailMode := cAnimDetailFull;
+        S.UnitLodMode := cUnitLodVanilla;
+        S.FastGraphicsMode := cFastGraphicsNormal;
+      end;
+  end;
+  NormalizePortSettings(S);
+end;
+
+function DetectPerfPresetForSettings(const S: TPortSettings): Integer;
+var
+  AllPerfOn, AllPerfOff, FastShadowsOn: Boolean;
+begin
+  AllPerfOn := S.ScriptJIT64 and
+               S.KeepAssetsResidentWin64 and
+               S.GpuSkinnedInstancing and
+               S.AutoSkinnedLod and
+               S.MtInstancePrep and
+               S.MtSimPool and
+               S.RenderSimDecoupling and
+               S.FastParserAndIO and
+               S.FastMinimap and
+               S.FastPathAndSpatial and
+               S.IdleMovementFastPath;
+
+  AllPerfOff := (not S.ScriptJIT64) and
+                (not S.KeepAssetsResidentWin64) and
+                (not S.GpuSkinnedInstancing) and
+                (not S.AutoSkinnedLod) and
+                (not S.MtInstancePrep) and
+                (not S.MtSimPool) and
+                (not S.RenderSimDecoupling) and
+                (not S.FastParserAndIO) and
+                (not S.FastMinimap) and
+                (not S.FastPathAndSpatial) and
+                (not S.IdleMovementFastPath);
+
+  FastShadowsOn := S.ShadowUpdateInterval >= 2;
+
+  if AllPerfOn and (not FastShadowsOn) and
+     (S.AnimDetailMode = cAnimDetailFull) and
+     (S.UnitLodMode = cUnitLodAggressive) and
+     (S.FastGraphicsMode = cFastGraphicsNormal) then
+    Result := cPerfPresetMaxFps
+  else if AllPerfOn and FastShadowsOn and
+          (S.AnimDetailMode = cAnimDetailBalanced) and
+          (S.UnitLodMode = cUnitLodBillboards) and
+          (S.FastGraphicsMode = cFastGraphicsFast) then
+    Result := cPerfPresetMegaBattle
+  else if AllPerfOn and FastShadowsOn and
+          (S.AnimDetailMode = cAnimDetailMinimal) and
+          (S.UnitLodMode = cUnitLodBillboards) and
+          (S.FastGraphicsMode = cFastGraphicsUltra) then
+    Result := cPerfPresetUltraFast
+  else if AllPerfOff and (not FastShadowsOn) and
+          (S.AnimDetailMode = cAnimDetailFull) and
+          (S.UnitLodMode = cUnitLodVanilla) and
+          (S.FastGraphicsMode = cFastGraphicsNormal) then
+    Result := cPerfPresetVanilla
+  else
+    Result := cPerfPresetCustom;
+end;
+
+procedure PortSettingsApplyPreset(PresetIdx: Integer);
+var
+  S: PPortSettings;
+begin
+  S := GetPortSettings;
+  if S <> nil then
+    ApplyPerfPresetToSettings(S^, PresetIdx);
+end;
+
+function PortSettingsDetectPreset: Integer;
+var
+  S: PPortSettings;
+begin
+  S := GetPortSettings;
+  if S <> nil then
+    Result := DetectPerfPresetForSettings(S^)
+  else
+    Result := cPerfPresetMaxFps;
 end;
 
 function FormatSingleInvariant(Value: Single): AnsiString;
@@ -473,9 +674,14 @@ begin
   else if (K = 'replayscrubber') or (K = 'replay_scrubber') then
     Result := S^.ModReplayScrubber
   else if (K = 'fpshud') or (K = 'fps_hud') then
-    Result := S^.ModFpsHud
-  else if (K = 'extendedzoom') or (K = 'extended_zoom') then
-    Result := S^.ModExtendedZoom
+    Result := True
+  else if (K = 'extendedzoom') or (K = 'extended_zoom') or
+          (K = 'extendedcamerazoom') or (K = 'extended_camera_zoom') then
+    Result := S^.ExtendedCameraZoom and S^.ModExtendedZoom
+  else if (K = 'autocheckupdates') or (K = 'auto_check_updates') then
+    Result := S^.AutoCheckUpdates
+  else if (K = 'autoapplyupdates') or (K = 'auto_apply_updates') then
+    Result := S^.AutoApplyUpdates
   else if K = 'borderless' then
     Result := S^.BorderlessFullscreen
   else if (K = 'frametime') or (K = 'frametimehud') then
@@ -606,12 +812,8 @@ begin
         gPortSettings.ModReplayScrubber := ReadIniBoolFlexible(Ini, cPortSettingsSection,
           'ModReplayScrubber', gPortSettings.ModReplayScrubber);
 
-      if Ini.ValueExists(cPortSettingsBuiltinModsSec, 'ModFpsHud') then
-        gPortSettings.ModFpsHud := ReadIniBoolFlexible(Ini, cPortSettingsBuiltinModsSec,
-          'ModFpsHud', gPortSettings.ModFpsHud)
-      else
-        gPortSettings.ModFpsHud := ReadIniBoolFlexible(Ini, cPortSettingsSection,
-          'ModFpsHud', gPortSettings.ModFpsHud);
+      { FpsOverlayMode is the single source of truth for FPS HUD }
+      gPortSettings.ModFpsHud := True;
 
       if Ini.ValueExists(cPortSettingsBuiltinModsSec, 'ModExtendedZoom') then
         gPortSettings.ModExtendedZoom := ReadIniBoolFlexible(Ini, cPortSettingsBuiltinModsSec,
@@ -689,6 +891,17 @@ begin
       else
         gPortSettings.FastPathAndSpatial := ReadIniBoolFlexible(Ini, cPortSettingsBuiltinModsSec,
           'FastPathAndSpatial', gPortSettings.FastPathAndSpatial);
+
+      gPortSettings.AnimDetailMode := Ini.ReadInteger(cPortSettingsSection,
+        'AnimDetailMode', gPortSettings.AnimDetailMode);
+      gPortSettings.UnitLodMode := Ini.ReadInteger(cPortSettingsSection,
+        'UnitLodMode', gPortSettings.UnitLodMode);
+      gPortSettings.FastGraphicsMode := Ini.ReadInteger(cPortSettingsSection,
+        'FastGraphicsMode', gPortSettings.FastGraphicsMode);
+      gPortSettings.AutoCheckUpdates := ReadIniBoolFlexible(Ini, cPortSettingsSection,
+        'AutoCheckUpdates', gPortSettings.AutoCheckUpdates);
+      gPortSettings.AutoApplyUpdates := ReadIniBoolFlexible(Ini, cPortSettingsSection,
+        'AutoApplyUpdates', gPortSettings.AutoApplyUpdates);
 
       NormalizePortSettings(gPortSettings);
       RecordAudioBaseline(gPortSettings);
@@ -845,6 +1058,11 @@ begin
       Ini.WriteBool(cPortSettingsSection, 'FastParserAndIO', gPortSettings.FastParserAndIO);
       Ini.WriteBool(cPortSettingsSection, 'FastMinimap', gPortSettings.FastMinimap);
       Ini.WriteBool(cPortSettingsSection, 'FastPathAndSpatial', gPortSettings.FastPathAndSpatial);
+      Ini.WriteInteger(cPortSettingsSection, 'AnimDetailMode', gPortSettings.AnimDetailMode);
+      Ini.WriteInteger(cPortSettingsSection, 'UnitLodMode', gPortSettings.UnitLodMode);
+      Ini.WriteInteger(cPortSettingsSection, 'FastGraphicsMode', gPortSettings.FastGraphicsMode);
+      Ini.WriteBool(cPortSettingsSection, 'AutoCheckUpdates', gPortSettings.AutoCheckUpdates);
+      Ini.WriteBool(cPortSettingsSection, 'AutoApplyUpdates', gPortSettings.AutoApplyUpdates);
 
       { Persist built-in engine mod toggles under [BuiltinMods] }
       Ini.WriteBool(cPortSettingsBuiltinModsSec, 'ModReplayScrubber', gPortSettings.ModReplayScrubber);
@@ -1029,17 +1247,51 @@ begin
        (S.RefreshRateHz <> 0) or (not S.FastUnitResponse) or
        (not S.AudioDisableHRTF) or (not S.AudioOutputLimiter) or (S.AudioMaxVoices <> 256) or
        (not S.ExtendedCameraZoom) or (Abs(S.CameraZoomSpeed - 1.2) > 0.01) or
-       (not S.ReplayScrubberEnabled) or (not S.ReplayAutoSnapshots) or
+       S.ReplayScrubberEnabled or S.ReplayAutoSnapshots or
        (S.ReplaySnapshotIntervalSec <> 30) or (S.ReplaySnapshotMinRealSec <> 25) or
-       (S.ReplayMaxSnapshots <> 48) or (not S.ShowReplayHud) or S.ReplayOverlayCollapsed or
+       (S.ReplayMaxSnapshots <> 48) or S.ShowReplayHud or S.ReplayOverlayCollapsed or
        (not S.KeepAssetsResidentWin64) or (S.ShadowUpdateInterval <> 1) or
-       S.ShowFrameTimeBreakdown or (not S.ModReplayScrubber) or
+       S.ShowFrameTimeBreakdown or S.ModReplayScrubber or
        (not S.ModFpsHud) or (not S.ModExtendedZoom) or
        (not S.GpuSkinnedInstancing) or (not S.AutoSkinnedLod) or
        (not S.MtInstancePrep) or (not S.RenderSimDecoupling) or
        (not S.IdleMovementFastPath) or (not S.ModPerfScripts) or
        (not S.MtSimPool) or (not S.FastParserAndIO) or
-       (not S.FastMinimap) or (not S.FastPathAndSpatial) then
+       (not S.FastMinimap) or (not S.FastPathAndSpatial) or
+       (S.AnimDetailMode <> cAnimDetailFull) or
+       (S.UnitLodMode <> cUnitLodAggressive) or
+       (S.FastGraphicsMode <> cFastGraphicsNormal) or
+       (not S.AutoCheckUpdates) or S.AutoApplyUpdates then
+      Exit;
+
+    { 1b. Verify 1-click performance presets }
+    if DetectPerfPresetForSettings(S) <> cPerfPresetMaxFps then Exit;
+    ApplyPerfPresetToSettings(S, cPerfPresetMegaBattle);
+    if (DetectPerfPresetForSettings(S) <> cPerfPresetMegaBattle) or
+       (S.ShadowUpdateInterval <> 2) or (S.AnimDetailMode <> cAnimDetailBalanced) or
+       (S.UnitLodMode <> cUnitLodBillboards) or (S.FastGraphicsMode <> cFastGraphicsFast) then
+      Exit;
+    ApplyPerfPresetToSettings(S, cPerfPresetUltraFast);
+    if (DetectPerfPresetForSettings(S) <> cPerfPresetUltraFast) or
+       (S.AnimDetailMode <> cAnimDetailMinimal) or (S.FastGraphicsMode <> cFastGraphicsUltra) then
+      Exit;
+    ApplyPerfPresetToSettings(S, cPerfPresetVanilla);
+    if (DetectPerfPresetForSettings(S) <> cPerfPresetVanilla) or
+       S.ScriptJIT64 or S.GpuSkinnedInstancing or (S.UnitLodMode <> cUnitLodVanilla) then
+      Exit;
+    S.ScriptJIT64 := True;
+    if DetectPerfPresetForSettings(S) <> cPerfPresetCustom then Exit;
+    ApplyPerfPresetToSettings(S, cPerfPresetMaxFps);
+    if DetectPerfPresetForSettings(S) <> cPerfPresetMaxFps then Exit;
+
+    { 1c. Verify ReplayScrubber helper sync }
+    SetReplayScrubberEnabled(S, True);
+    if (not S.ModReplayScrubber) or (not S.ReplayScrubberEnabled) or
+       (not S.ShowReplayHud) or (not S.ReplayAutoSnapshots) then
+      Exit;
+    SetReplayScrubberEnabled(S, False);
+    if S.ModReplayScrubber or S.ReplayScrubberEnabled or
+       S.ShowReplayHud or S.ReplayAutoSnapshots then
       Exit;
 
     { 2. Verify cycling helpers }
@@ -1163,6 +1415,11 @@ begin
     gPortSettings.FastParserAndIO := False;
     gPortSettings.FastMinimap := False;
     gPortSettings.FastPathAndSpatial := False;
+    gPortSettings.AnimDetailMode := cAnimDetailMinimal;
+    gPortSettings.UnitLodMode := cUnitLodBillboards;
+    gPortSettings.FastGraphicsMode := cFastGraphicsUltra;
+    gPortSettings.AutoCheckUpdates := False;
+    gPortSettings.AutoApplyUpdates := True;
 
     if not SavePortSettings(IniFile) then
       Exit;
@@ -1220,13 +1477,17 @@ begin
        gPortSettings.KeepAssetsResidentWin64 or
        (gPortSettings.ShadowUpdateInterval <> 2) or
        (not gPortSettings.ShowFrameTimeBreakdown) or
-       gPortSettings.ModReplayScrubber or gPortSettings.ModFpsHud or
+       gPortSettings.ModReplayScrubber or (not gPortSettings.ModFpsHud) or
        gPortSettings.ModExtendedZoom or
        gPortSettings.GpuSkinnedInstancing or gPortSettings.AutoSkinnedLod or
        gPortSettings.MtInstancePrep or gPortSettings.RenderSimDecoupling or
        gPortSettings.IdleMovementFastPath or gPortSettings.ModPerfScripts or
        gPortSettings.MtSimPool or gPortSettings.FastParserAndIO or
-       gPortSettings.FastMinimap or gPortSettings.FastPathAndSpatial then
+       gPortSettings.FastMinimap or gPortSettings.FastPathAndSpatial or
+       (gPortSettings.AnimDetailMode <> cAnimDetailMinimal) or
+       (gPortSettings.UnitLodMode <> cUnitLodBillboards) or
+       (gPortSettings.FastGraphicsMode <> cFastGraphicsUltra) or
+       gPortSettings.AutoCheckUpdates or (not gPortSettings.AutoApplyUpdates) then
       Exit;
 
     if PortSettingGetBoolByKey('gpu_skinned_instancing', True) or

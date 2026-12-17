@@ -112,7 +112,7 @@ function IsOpenALExists: Boolean; // @addr $570BE8
 
 implementation
 
-uses Math, OSWFileStream, OSWScene, SysUtils{$IFNDEF LINUX}{$IFDEF CPUX86_64}, Windows{$ENDIF}{$ENDIF};
+uses Math, OSWFileStream, OSWScene, SysUtils{$IFNDEF LINUX}{$IFDEF CPUX86_64}, Windows, XDiagnostics{$ENDIF}{$ENDIF};
 
 const
   AL_PITCH = $1003;
@@ -148,20 +148,72 @@ const
 const
   OAL64_PE_MACHINE_AMD64 = $8664;
   OAL64_DEFAULT_MAX_CHANNELS = 128;
+  OAL64_LOAD_WITH_ALTERED_SEARCH_PATH = $00000008;
+  OAL64_ALC_DEVICE_SPECIFIER = $1005;
+  OAL64_CP_UTF8 = 65001;
 
-function OpenAL64GetExeDir: AnsiString;
+function OpenAL64WideToUtf8(const S: UnicodeString): AnsiString;
 var
-  Buf: array[0..MAX_PATH] of AnsiChar;
-  Len: DWORD;
+  Need: Integer;
 begin
-  Len := GetModuleFileNameA(0, Buf, MAX_PATH);
-  if Len > 0 then
-    Result := ExtractFilePath(AnsiString(Buf))
-  else
-    Result := '';
+  Result := '';
+  if S = '' then
+    Exit;
+  Need := WideCharToMultiByte(OAL64_CP_UTF8, 0, PWideChar(S), Length(S), nil, 0, nil, nil);
+  if Need <= 0 then
+    Exit;
+  SetLength(Result, Need);
+  WideCharToMultiByte(OAL64_CP_UTF8, 0, PWideChar(S), Length(S), PAnsiChar(Result), Need, nil, nil);
 end;
 
-function OpenAL64IsNativePe(const FullPath: AnsiString): Boolean;
+function OpenAL64FileExistsW(const FullPath: UnicodeString): Boolean;
+var
+  Attr: DWORD;
+begin
+  if FullPath = '' then
+  begin
+    Result := False;
+    Exit;
+  end;
+  Attr := GetFileAttributesW(PWideChar(FullPath));
+  Result := (Attr <> DWORD($FFFFFFFF)) and ((Attr and FILE_ATTRIBUTE_DIRECTORY) = 0);
+end;
+
+function OpenAL64ExtractDirW(const FullPath: UnicodeString): UnicodeString;
+var
+  I: Integer;
+begin
+  for I := Length(FullPath) downto 1 do
+    if (FullPath[I] = '\') or (FullPath[I] = '/') then
+    begin
+      Result := Copy(FullPath, 1, I);
+      Exit;
+    end;
+  Result := '';
+end;
+
+function OpenAL64ExtractBaseNameAscii(const FullPath: UnicodeString): AnsiString;
+var
+  I, StartIdx: Integer;
+  Sub: UnicodeString;
+begin
+  StartIdx := 1;
+  for I := Length(FullPath) downto 1 do
+    if (FullPath[I] = '\') or (FullPath[I] = '/') then
+    begin
+      StartIdx := I + 1;
+      Break;
+    end;
+  Sub := Copy(FullPath, StartIdx, Length(FullPath) - StartIdx + 1);
+  Result := OpenAL64WideToUtf8(Sub);
+end;
+
+function OpenAL64GetExeDirW: UnicodeString;
+begin
+  Result := DiagGetExeDirWide;
+end;
+
+function OpenAL64IsNativePeW(const FullPath: UnicodeString): Boolean;
 var
   hFile: THandle;
   DosHeader: array[0..63] of Byte;
@@ -171,10 +223,10 @@ var
   Machine: Word;
 begin
   Result := False;
-  if (FullPath = '') or (not FileExists(FullPath)) then
+  if not OpenAL64FileExistsW(FullPath) then
     Exit;
-  hFile := CreateFileA(
-    PAnsiChar(FullPath),
+  hFile := CreateFileW(
+    PWideChar(FullPath),
     GENERIC_READ,
     FILE_SHARE_READ or FILE_SHARE_WRITE or FILE_SHARE_DELETE,
     nil,
@@ -210,83 +262,91 @@ begin
   end;
 end;
 
-function OpenAL64ResolveNativeDll(const FileName: AnsiString): AnsiString;
+function OpenAL64ResolveLocalDllW(const FileName: UnicodeString): UnicodeString;
 var
-  ExeDir, Candidate: AnsiString;
-  Buf: array[0..MAX_PATH] of AnsiChar;
-  FilePart: PAnsiChar;
-  FoundLen: DWORD;
+  ExeDirW, CandidateW: UnicodeString;
 begin
   Result := '';
   if FileName = '' then
     Exit;
 
-  if FileExists(FileName) then
+  ExeDirW := OpenAL64GetExeDirW;
+  if ExeDirW <> '' then
   begin
-    Candidate := ExpandFileName(FileName);
-    if OpenAL64IsNativePe(Candidate) then
+    { Always prefer win64\ next to the executable first }
+    CandidateW := ExeDirW + 'win64\' + FileName;
+    if OpenAL64IsNativePeW(CandidateW) then
     begin
-      Result := Candidate;
+      Result := CandidateW;
       Exit;
     end;
-  end;
 
-  if ExtractFilePath(FileName) = '' then
-  begin
-    ExeDir := OpenAL64GetExeDir;
-    if ExeDir <> '' then
+    CandidateW := ExeDirW + FileName;
+    if OpenAL64IsNativePeW(CandidateW) then
     begin
-      Candidate := ExeDir + 'win64\' + FileName;
-      if OpenAL64IsNativePe(Candidate) then
-      begin
-        Result := Candidate;
-        Exit;
-      end;
-
-      Candidate := ExeDir + FileName;
-      if OpenAL64IsNativePe(Candidate) then
-      begin
-        Result := Candidate;
-        Exit;
-      end;
-    end;
-
-    FilePart := nil;
-    FoundLen := SearchPathA(nil, PAnsiChar(FileName), nil, MAX_PATH, Buf, FilePart);
-    if (FoundLen > 0) and (FoundLen < MAX_PATH) then
-    begin
-      Candidate := AnsiString(Buf);
-      if OpenAL64IsNativePe(Candidate) then
-      begin
-        Result := Candidate;
-        Exit;
-      end;
+      Result := CandidateW;
+      Exit;
     end;
   end;
 end;
 
-function OpenAL64FindLibrary: AnsiString;
+function OpenAL64ResolveNativeDllW(const FileName: UnicodeString): UnicodeString;
 var
-  SysDirBuf: array[0..MAX_PATH] of AnsiChar;
-  SysLen: UINT;
-  Candidate: AnsiString;
+  BufW: array[0..1023] of WideChar;
+  FilePartW: PWideChar;
+  FoundLen: DWORD;
+  CandidateW: UnicodeString;
 begin
-  Result := OpenAL64ResolveNativeDll('OpenAL64.dll');
+  Result := OpenAL64ResolveLocalDllW(FileName);
+  if Result <> '' then
+    Exit;
+
+  FillChar(BufW, SizeOf(BufW), 0);
+  FilePartW := nil;
+  FoundLen := SearchPathW(nil, PWideChar(FileName), nil, Length(BufW) - 1, @BufW[0], FilePartW);
+  if (FoundLen > 0) and (FoundLen < DWORD(Length(BufW))) then
+  begin
+    SetString(CandidateW, PWideChar(@BufW[0]), FoundLen);
+    if OpenAL64IsNativePeW(CandidateW) then
+      Result := CandidateW;
+  end;
+end;
+
+function OpenAL64FindLibraryW(out UsedSystemFallback: Boolean): UnicodeString;
+var
+  SysDirBuf: array[0..1023] of WideChar;
+  SysLen: UINT;
+  SysDirW, CandidateW: UnicodeString;
+begin
+  UsedSystemFallback := False;
+
+  { 1. Prefer bundled 64-bit DLLs in win64\ (or exe root) first }
+  Result := OpenAL64ResolveLocalDllW('OpenAL64.dll');
   if Result <> '' then Exit;
-  Result := OpenAL64ResolveNativeDll('soft_oal.dll');
+  Result := OpenAL64ResolveLocalDllW('soft_oal.dll');
   if Result <> '' then Exit;
-  Result := OpenAL64ResolveNativeDll('OpenAL32.dll');
+  Result := OpenAL64ResolveLocalDllW('OpenAL32.dll');
   if Result <> '' then Exit;
 
-  SysLen := GetSystemDirectoryA(SysDirBuf, MAX_PATH);
-  if (SysLen > 0) and (SysLen < MAX_PATH) then
+  { 2. Fallback to PATH or System32, flagged explicitly for diagnostics }
+  UsedSystemFallback := True;
+  Result := OpenAL64ResolveNativeDllW('OpenAL64.dll');
+  if Result <> '' then Exit;
+  Result := OpenAL64ResolveNativeDllW('soft_oal.dll');
+  if Result <> '' then Exit;
+  Result := OpenAL64ResolveNativeDllW('OpenAL32.dll');
+  if Result <> '' then Exit;
+
+  FillChar(SysDirBuf, SizeOf(SysDirBuf), 0);
+  SysLen := GetSystemDirectoryW(@SysDirBuf[0], Length(SysDirBuf) - 1);
+  if (SysLen > 0) and (SysLen < UINT(Length(SysDirBuf))) then
   begin
-    Candidate := IncludeTrailingPathDelimiter(AnsiString(SysDirBuf)) + 'OpenAL32.dll';
-    if OpenAL64IsNativePe(Candidate) then
-    begin
-      Result := Candidate;
-      Exit;
-    end;
+    SetString(SysDirW, PWideChar(@SysDirBuf[0]), SysLen);
+    if (Length(SysDirW) > 0) and (SysDirW[Length(SysDirW)] <> '\') then
+      SysDirW := SysDirW + '\';
+    CandidateW := SysDirW + 'OpenAL32.dll';
+    if OpenAL64IsNativePeW(CandidateW) then
+      Result := CandidateW;
   end;
 end;
 {$ENDIF}
@@ -294,12 +354,16 @@ end;
 
 { @routine $570BE8 IsOpenALExists }
 function IsOpenALExists: Boolean;
+{$IFNDEF LINUX}{$IFDEF CPUX86_64}
+var
+  UsedFallback: Boolean;
+{$ENDIF}{$ENDIF}
 begin
   {$IFDEF LINUX}
   Result := True;
   {$ELSE}
   {$IFDEF CPUX86_64}
-  Result := OpenAL64FindLibrary <> '';
+  Result := OpenAL64FindLibraryW(UsedFallback) <> '';
   {$ELSE}
   Result := FastFileExists('openal32.dll');
   {$ENDIF}
@@ -314,9 +378,9 @@ begin
   Result := True;
   {$ELSE}
   {$IFDEF CPUX86_64}
-  Result := (OpenAL64ResolveNativeDll('ogg.dll') <> '') and
-            (OpenAL64ResolveNativeDll('vorbis.dll') <> '') and
-            (OpenAL64ResolveNativeDll('vorbisfile.dll') <> '');
+  Result := (OpenAL64ResolveNativeDllW('ogg.dll') <> '') and
+            (OpenAL64ResolveNativeDllW('vorbis.dll') <> '') and
+            (OpenAL64ResolveNativeDllW('vorbisfile.dll') <> '');
   {$ELSE}
   Result := FileExists('ogg.dll') and FileExists('vorbis.dll') and FileExists('vorbisfile.dll');
   {$ENDIF}
@@ -431,35 +495,79 @@ var
   Arguments: array[0..0] of PALbyte;
   {$IFDEF CPUX86_64}
   {$IFNDEF LINUX}
-  LibPath: AnsiString;
-  OggPath, VorbisPath, VorbisFilePath: AnsiString;
+  LibPathW, LibDirW, ConfPathW: UnicodeString;
+  OggPathW, VorbisPathW, VorbisFilePathW: UnicodeString;
+  LibPathUtf8, DevName: AnsiString;
+  UsedSystemFallback: Boolean;
+  PreloadAL, hOgg, hVorbis, hVorbisFile: HMODULE;
   PrevErrMode: UINT;
+  LastErr: DWORD;
   InitOk: Boolean;
+  Ctx: PALCcontext;
+  Dev: PALCdevice;
+  DevStrP: PALCchar;
   {$ENDIF}
   TargetChannels, ProbedSources: Integer;
   ProbeList: array of TALuint;
   ProbeSrc: TALuint;
   {$ENDIF}
 begin
+  {$IFDEF CPUX86_64}{$IFNDEF LINUX}
+  LibPathUtf8 := '';
+  DevName := '';
+  {$ENDIF}{$ENDIF}
   try
     Result := False;
     FOpenALActive := False;
     {$IFDEF CPUX86_64}
     {$IFNDEF LINUX}
-    LibPath := OpenAL64FindLibrary;
-    if LibPath = '' then Exit;
+    LibPathW := OpenAL64FindLibraryW(UsedSystemFallback);
+    if LibPathW = '' then
+    begin
+      DiagSetAudioStatus(False, False, '', '',
+        'No 64-bit OpenAL DLL found (check win64\OpenAL32.dll)', 0);
+      DiagLog('AUDIO', 'OpenAL init failed: no 64-bit OpenAL DLL found');
+      Exit;
+    end;
+    LibPathUtf8 := OpenAL64WideToUtf8(LibPathW);
+    if UsedSystemFallback then
+      DiagLog('AUDIO', 'Warning: win64\OpenAL32.dll missing, using fallback DLL: ' + LibPathUtf8);
+
     { Ensure OpenAL Soft reads alsoft.ini next to the resolved 64-bit OpenAL DLL
-      (critical when cossacks.exe lives in Steam root with 64-bit DLLs in win64\). }
-    if (GetEnvironmentVariableA('ALSOFT_CONF', nil, 0) = 0) and
-       FileExists(ExtractFilePath(LibPath) + 'alsoft.ini') then
-      SetEnvironmentVariableA('ALSOFT_CONF', PAnsiChar(ExtractFilePath(LibPath) + 'alsoft.ini'));
+      using Unicode env APIs so Cyrillic install paths work reliably. }
+    LibDirW := OpenAL64ExtractDirW(LibPathW);
+    ConfPathW := LibDirW + 'alsoft.ini';
+    if (GetEnvironmentVariableW(PWideChar(UnicodeString('ALSOFT_CONF')), nil, 0) = 0) and
+       OpenAL64FileExistsW(ConfPathW) then
+      SetEnvironmentVariableW(PWideChar(UnicodeString('ALSOFT_CONF')), PWideChar(ConfPathW));
+
     PrevErrMode := SetErrorMode(SEM_FAILCRITICALERRORS or SEM_NOOPENFILEERRORBOX);
+    PreloadAL := 0;
     try
-      InitOk := InitOpenAL(LibPath);
+      { Preload via Unicode LoadLibraryExW so openal.pas LoadLibraryA binds to the
+        exact loaded module even when the install directory contains non-ASCII characters. }
+      PreloadAL := LoadLibraryExW(PWideChar(LibPathW), 0, OAL64_LOAD_WITH_ALTERED_SEARCH_PATH);
+      if PreloadAL = 0 then
+      begin
+        LastErr := GetLastError;
+        DiagSetAudioStatus(False, False, LibPathUtf8, '',
+          'LoadLibraryExW failed (err=' + AnsiString(IntToStr(LastErr)) + ')', 0);
+        DiagLog('AUDIO', 'LoadLibraryExW failed for ' + LibPathUtf8 +
+          ' (err=' + AnsiString(IntToStr(LastErr)) + ')');
+        Exit;
+      end;
+      InitOk := InitOpenAL(OpenAL64ExtractBaseNameAscii(LibPathW));
     finally
+      if PreloadAL <> 0 then
+        FreeLibrary(PreloadAL);
       SetErrorMode(PrevErrMode);
     end;
-    if not InitOk then Exit;
+    if not InitOk then
+    begin
+      DiagSetAudioStatus(False, False, LibPathUtf8, '', 'InitOpenAL failed', 0);
+      DiagLog('AUDIO', 'InitOpenAL failed for ' + LibPathUtf8);
+      Exit;
+    end;
     {$ELSE}
     if not InitOpenAL(callibname) then Exit;
     {$ENDIF}
@@ -467,14 +575,27 @@ begin
        (not Assigned(alcMakeContextCurrent)) or (not Assigned(alcGetCurrentContext)) or
        (not Assigned(alGenSources)) or (not Assigned(alDeleteSources)) or
        (not Assigned(alGetError)) or (not Assigned(alDistanceModel)) then
+    begin
+      {$IFNDEF LINUX}
+      DiagSetAudioStatus(False, False, LibPathUtf8, '', 'Missing required OpenAL exports', 0);
+      DiagLog('AUDIO', 'OpenAL init failed: missing required AL/ALC exports in ' + LibPathUtf8);
+      {$ENDIF}
       Exit;
+    end;
     {$ELSE}
     if not InitOpenAL({$IFDEF LINUX}callibname{$ELSE}'openal32.dll'{$ENDIF}) then Exit;
     {$ENDIF}
     Arguments[0] := nil;
     alutInit(nil, Arguments);
     {$IFDEF CPUX86_64}
-    if alcGetCurrentContext() = nil then Exit;
+    if alcGetCurrentContext() = nil then
+    begin
+      {$IFNDEF LINUX}
+      DiagSetAudioStatus(False, False, LibPathUtf8, '', 'alcOpenDevice / alcCreateContext failed', 0);
+      DiagLog('AUDIO', 'OpenAL init failed: alcGetCurrentContext returned nil');
+      {$ENDIF}
+      Exit;
+    end;
     {$ENDIF}
     CheckOpenALError;
     alDistanceModel(AL_INVERSE_DISTANCE);
@@ -517,12 +638,33 @@ begin
     if IsOggVorbisExists and not IsOggVorbisLoaded then
     {$IFDEF CPUX86_64}{$IFNDEF LINUX}
     begin
-      OggPath := OpenAL64ResolveNativeDll('ogg.dll');
-      VorbisPath := OpenAL64ResolveNativeDll('vorbis.dll');
-      VorbisFilePath := OpenAL64ResolveNativeDll('vorbisfile.dll');
-      FVorbisDecoder :=
-        (OggPath <> '') and (VorbisPath <> '') and (VorbisFilePath <> '') and
-        InitOgg(OggPath) and InitVorbis(VorbisPath) and InitVorbisFile(VorbisFilePath);
+      OggPathW := OpenAL64ResolveNativeDllW('ogg.dll');
+      VorbisPathW := OpenAL64ResolveNativeDllW('vorbis.dll');
+      VorbisFilePathW := OpenAL64ResolveNativeDllW('vorbisfile.dll');
+      FVorbisDecoder := False;
+      if (OggPathW <> '') and (VorbisPathW <> '') and (VorbisFilePathW <> '') then
+      begin
+        hOgg := 0;
+        hVorbis := 0;
+        hVorbisFile := 0;
+        PrevErrMode := SetErrorMode(SEM_FAILCRITICALERRORS or SEM_NOOPENFILEERRORBOX);
+        try
+          hOgg := LoadLibraryExW(PWideChar(OggPathW), 0, OAL64_LOAD_WITH_ALTERED_SEARCH_PATH);
+          if hOgg <> 0 then
+            hVorbis := LoadLibraryExW(PWideChar(VorbisPathW), 0, OAL64_LOAD_WITH_ALTERED_SEARCH_PATH);
+          if hVorbis <> 0 then
+            hVorbisFile := LoadLibraryExW(PWideChar(VorbisFilePathW), 0, OAL64_LOAD_WITH_ALTERED_SEARCH_PATH);
+          if (hOgg <> 0) and (hVorbis <> 0) and (hVorbisFile <> 0) then
+            FVorbisDecoder := InitOgg('ogg.dll') and InitVorbis('vorbis.dll') and InitVorbisFile('vorbisfile.dll');
+        finally
+          if hVorbisFile <> 0 then FreeLibrary(hVorbisFile);
+          if hVorbis <> 0 then FreeLibrary(hVorbis);
+          if hOgg <> 0 then FreeLibrary(hOgg);
+          SetErrorMode(PrevErrMode);
+        end;
+      end;
+      if not FVorbisDecoder then
+        DiagLog('AUDIO', 'Warning: failed to initialize 64-bit Ogg/Vorbis decoder DLLs');
     end
     {$ELSE}
       FVorbisDecoder := InitOggVorbis
@@ -531,10 +673,44 @@ begin
     {$ENDIF}
     else
       FVorbisDecoder := IsOggVorbisLoaded;
+    {$IFDEF CPUX86_64}{$IFNDEF LINUX}
+    Ctx := alcGetCurrentContext();
+    if (Ctx <> nil) and Assigned(alcGetContextsDevice) and Assigned(alcGetString) then
+    begin
+      Dev := alcGetContextsDevice(Ctx);
+      if Dev <> nil then
+      begin
+        DevStrP := alcGetString(Dev, OAL64_ALC_DEVICE_SPECIFIER);
+        if DevStrP <> nil then
+          DevName := AnsiString(DevStrP);
+      end;
+    end;
+    DiagSetAudioStatus(True, FVorbisDecoder, LibPathUtf8, DevName, '', FMaxChannels);
+    DiagLog('AUDIO', 'OpenAL ready: dll=' + LibPathUtf8 +
+      ', device=' + DevName +
+      ', channels=' + AnsiString(IntToStr(FMaxChannels)) +
+      ', vorbis=' + AnsiString(BoolToStr(FVorbisDecoder, True)));
+    {$ENDIF}{$ENDIF}
     Result := True;
   except
+    {$IFDEF CPUX86_64}
+    {$IFNDEF LINUX}
+    on E: Exception do
+    begin
+      DiagSetAudioStatus(False, False, LibPathUtf8, DevName,
+        'Exception: ' + AnsiString(E.Message), 0);
+      DiagLog('AUDIO', 'OpenAL DoActivate exception: ' + AnsiString(E.Message));
+      Result := False;
+      FOpenALActive := False;
+    end;
+    {$ELSE}
     Result := False;
     FOpenALActive := False;
+    {$ENDIF}
+    {$ELSE}
+    Result := False;
+    FOpenALActive := False;
+    {$ENDIF}
   end;
 end;
 { @end $57119C }

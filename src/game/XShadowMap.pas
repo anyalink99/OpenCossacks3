@@ -486,12 +486,35 @@ var
   TrackPerf: Boolean;
   T0, T1: Int64;
   {$ENDIF}{$ENDIF}
+  {$IFDEF FPC}{$IFNDEF LINUX}
+  FastGfxMode: Integer;
+  SkipShadowsFast, SkipCoverUltra: Boolean;
+  {$ENDIF}{$ENDIF}
 begin
   {$IFDEF CPUX86_64}{$IFDEF FPC}
   TrackPerf := (RCI.States.DrawState = 0) and (RCI.DrawState <> dsPrinting);
   {$ENDIF}{$ENDIF}
+  {$IFDEF FPC}{$IFNDEF LINUX}
+  FastGfxMode := 0;
+  SkipShadowsFast := False;
+  SkipCoverUltra := False;
+  if (RCI.DrawState <> dsPrinting) and (RCI.States.DrawState = 0) then
+  begin
+    FastGfxMode := GetPortSettings^.FastGraphicsMode;
+    if FastGfxMode >= 2 then
+    begin
+      { Mode 2 (Ultra Compressed): skip shadow map rendering completely (0.0 ms)
+        and skip decorative grass cover clutter }
+      SkipShadowsFast := True;
+      SkipCoverUltra := True;
+    end
+    else if (FastGfxMode = 1) and ((RCI.CameraPosition[1] - FMinHeight) > 42.0) then
+      { Mode 1 (Fast): skip shadows when camera altitude is very high / zoomed far out }
+      SkipShadowsFast := True;
+  end;
+  {$ENDIF}{$ENDIF}
   UseLightShader := (LightShader <> nil) and LightShader.Enabled and LightShader.GetGLSLSupport;
-  if (GetShadowed and RenderSelf) and (RenderingShadow or UseLightShader) then
+  if ({$IFDEF FPC}{$IFNDEF LINUX}(not SkipShadowsFast) and {$ENDIF}{$ENDIF}GetShadowed and RenderSelf) and (RenderingShadow or UseLightShader) then
   begin
     if UseLightShader then
     begin
@@ -583,7 +606,7 @@ begin
     end;
     if UseLightShader then
       RCI.States.UnApplyShader(LightShader, @RCI);
-    if (FTerrain <> nil) and (TXTerrain(FTerrain).FHeightField <> nil) and
+    if {$IFDEF FPC}{$IFNDEF LINUX}(not SkipCoverUltra) and {$ENDIF}{$ENDIF}(FTerrain <> nil) and (TXTerrain(FTerrain).FHeightField <> nil) and
        TXTerrain(FTerrain).FHeightField.GetCoverNeeded then
     begin
       if UseLightShader then
@@ -673,7 +696,7 @@ begin
     end;
     if UseLightShader then
       RCI.States.UnApplyShader(LightShader, @RCI);
-    if (FTerrain <> nil) and (TXTerrain(FTerrain).FHeightField <> nil) and
+    if {$IFDEF FPC}{$IFNDEF LINUX}(not SkipCoverUltra) and {$ENDIF}{$ENDIF}(FTerrain <> nil) and (TXTerrain(FTerrain).FHeightField <> nil) and
        TXTerrain(FTerrain).FHeightField.GetCoverNeeded then
     begin
       if UseLightShader then
@@ -1676,17 +1699,38 @@ var
   SavedFactor, SavedUnits: Single;
   SavedIgnoreMaterials, SavedCullFace, SavedLighting, SavedPolygonOffsetFill: Boolean;
   {$IFDEF FPC}{$IFNDEF LINUX}
-  ShadowInterval: Integer;
+  FastGfxMode, ShadowInterval: Integer;
   LightDir: TVector;
   DX, DY, DZ, TargetMove2, CamMove2, CamDirMove2, LightMove2: Single;
+  TargetLim2, CamLim2: Single;
   UseDepthTerrainShader: Boolean;
   {$ENDIF}{$ENDIF}
 begin
   {$IFDEF FPC}{$IFNDEF LINUX}
+  FastGfxMode := GetPortSettings^.FastGraphicsMode;
+  if (FastGfxMode >= 2) and (RCI.DrawState <> dsPrinting) then
+  begin
+    {$IFDEF CPUX86_64}
+    gShadowCamProjValid := False;
+    {$ENDIF}
+    Exit;
+  end;
   ShadowInterval := GetPortSettings^.ShadowUpdateInterval;
+  if (FastGfxMode = 1) and (ShadowInterval < 3) then
+    ShadowInterval := 3;
   if (ShadowInterval >= 2) and (gActiveSimUnitLoad >= cShadowMegaBattleUnitThreshold) and
      (ShadowInterval < cShadowMegaBattleInterval) then
     ShadowInterval := cShadowMegaBattleInterval;
+  if FastGfxMode = 1 then
+  begin
+    TargetLim2 := 16.0;
+    CamLim2 := 64.0;
+  end
+  else
+  begin
+    TargetLim2 := 4.0;
+    CamLim2 := 16.0;
+  end;
   LightDir := VectorSubtract(FLightPosition.AsVector, FLightTarget.AsVector);
   if (ShadowInterval >= 2) and FFramebufferSupported and
      (RCI.DrawState <> dsPrinting) and (RCI.States.DrawState = 0) and
@@ -1713,7 +1757,7 @@ begin
     DY := LightDir[1] - gShadowMapLastLightDir[1];
     DZ := LightDir[2] - gShadowMapLastLightDir[2];
     LightMove2 := DX * DX + DY * DY + DZ * DZ;
-    if (TargetMove2 <= 4.0) and (CamMove2 <= 16.0) and
+    if (TargetMove2 <= TargetLim2) and (CamMove2 <= CamLim2) and
        (CamDirMove2 <= 1e-3) and (LightMove2 <= 1e-4) then
     begin
       Inc(gShadowMapSkipCount);
