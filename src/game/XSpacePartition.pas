@@ -6018,7 +6018,8 @@ end;
 const
   PREP_FLAG_EFFECTS  = 1;
   PREP_FLAG_CHILDREN = 2;
-  SKINNED_POSE_L1_MASK = 255;
+  PENDING_BAKE_HASH_SIZE = 8192;
+  PENDING_BAKE_HASH_MASK = PENDING_BAKE_HASH_SIZE - 1;
 
 type
   TPreparedSkinnedStatus = (psFallback, psSkipped, psReady);
@@ -6035,6 +6036,8 @@ type
     Frame: Integer;
     Following: Integer;
     QuantStep: Integer;
+    PoseRow: Integer;
+    BakeIdx: Integer;
     Status: TPreparedSkinnedStatus;
     HasCustColor: Boolean;
     PostFlags: Byte;
@@ -6044,14 +6047,59 @@ type
   PPreparedSkinnedInstArray = ^TPreparedSkinnedInstArray;
   TPreparedSkinnedInstArray = array[0..$00FFFFFF] of TPreparedSkinnedInst;
 
-  PSkinnedPoseL1Entry = ^TSkinnedPoseL1Entry;
-  TSkinnedPoseL1Entry = record
-    Skinned: Pointer;
+  PPendingBoneBake = ^TPendingBoneBake;
+  TPendingBoneBake = record
+    Skinned: TSkinnedMeshObject;
+    BoneCount: Integer;
     Frame: Integer;
     Following: Integer;
     QuantStep: Integer;
+    MatOffset: Integer;
     PoseRow: Integer;
+    Ok: Boolean;
+  end;
+
+  PPendingBoneBakeArray = ^TPendingBoneBakeArray;
+  TPendingBoneBakeArray = array[0..$00FFFFFF] of TPendingBoneBake;
+
+  TPendingBakeHashSlot = record
     Gen: Cardinal;
+    BakeIdx: Integer;
+  end;
+
+  PSingleFlatArray = ^TSingleFlatArray;
+  TSingleFlatArray = array[0..$0FFFFFFF] of Single;
+
+  PParallelBoneBakeCtx = ^TParallelBoneBakeCtx;
+  TParallelBoneBakeCtx = record
+    Bakes: PPendingBoneBakeArray;
+    BakeMats: PSingleFlatArray;
+  end;
+
+  PPreparedStaticInst = ^TPreparedStaticInst;
+  TPreparedStaticInst = record
+    FinalMat: TMatrix;
+    CustColor: TVector;
+    Mesh: TMeshObject;
+    MeshFrame: Integer;
+    TriCount: Integer;
+    Status: TPreparedSkinnedStatus;
+    WantVertColors: Boolean;
+    HasCustColor: Boolean;
+  end;
+
+  PPreparedStaticInstArray = ^TPreparedStaticInstArray;
+  TPreparedStaticInstArray = array[0..$00FFFFFF] of TPreparedStaticInst;
+
+  PMeshPoolStaticPrepCtx = ^TMeshPoolStaticPrepCtx;
+  TMeshPoolStaticPrepCtx = record
+    Partition: TXSpacePartition;
+    ObjList: PPointerObjectList;
+    PrepBuf: PPreparedStaticInstArray;
+    Planes: TFrustum;
+    PartIsIdentity: Boolean;
+    IgnoreMaterials: Boolean;
+    UseCustomShader: Boolean;
   end;
 
   PMatPoolSkinnedPrepCtx = ^TMatPoolSkinnedPrepCtx;
@@ -6076,12 +6124,311 @@ type
     FastGraphicsMode: Integer;
     TotalVisibleSkinned: Integer;
     AutoSkinnedLod: Boolean;
+    WorkerHasMiss: array[0..FRAME_POOL_MAX_WORKERS] of Byte;
   end;
 
 var
   gMatPoolPrepBuf: array of TPreparedSkinnedInst;
-  gSkinnedPoseL1: array[0..SKINNED_POSE_L1_MASK] of TSkinnedPoseL1Entry;
-  gSkinnedPoseL1Gen: Cardinal = 0;
+  gPendingBoneBakes: array of TPendingBoneBake;
+  gPendingBoneBakeMats: array of Single;
+  gPendingBakeHash: array[0..PENDING_BAKE_HASH_MASK] of TPendingBakeHashSlot;
+  gPendingBakeHashGen: Cardinal = 0;
+  gPreparedStaticInsts: array of TPreparedStaticInst;
+
+procedure ParallelBoneBakeWorker(StartIdx, EndIdx, WorkerIdx: Integer; Context: Pointer);
+var
+  Ctx: PParallelBoneBakeCtx;
+  Bakes: PPendingBoneBakeArray;
+  BakeMats: PSingleFlatArray;
+  Item: PPendingBoneBake;
+  I: Integer;
+begin
+  Ctx := PParallelBoneBakeCtx(Context);
+  Bakes := Ctx^.Bakes;
+  BakeMats := Ctx^.BakeMats;
+  for I := StartIdx to EndIdx - 1 do
+  begin
+    Item := @Bakes^[I];
+    Item^.Ok := ComputeSkinnedPoseMatricesThreadSafe(
+      Item^.Skinned, Item^.Frame, Item^.Following, Item^.QuantStep,
+      @BakeMats^[Item^.MatOffset], Item^.BoneCount);
+  end;
+end;
+
+procedure MeshPoolStaticPrepWorker(StartIdx, EndIdx, WorkerIdx: Integer; Context: Pointer);
+var
+  Ctx: PMeshPoolStaticPrepCtx;
+  PartSelf: TXSpacePartition;
+  ObjList: PPointerObjectList;
+  PrepBuf: PPreparedStaticInstArray;
+  Slot: PPreparedStaticInst;
+  Planes: TFrustum;
+  PartIsIdentity, IgnoreMaterials, UseCustomShader: Boolean;
+  Child: TXSpaceChild;
+  Obj: TXGameObject;
+  Proxy: TXLODProxyActor;
+  Master, CacheMaster: TXLODActor;
+  Col: TXLODActorCollection;
+  CurItem, CacheCurItem: TXLODActorItem;
+  Meshes: TMeshObjectList;
+  Mesh, CacheMesh, CacheGpuMesh: TMeshObject;
+  Group: TFaceGroup;
+  IdxGroup: TFGVertexIndexList;
+  MatPtr: PMatrix;
+  PosPtr: PVector4f;
+  FinalMat: TMatrix;
+  Dist2: Single;
+  Idx, ProxyFLOD, LODIdx, CacheFLOD, CacheLODIdx, IdxCount: Integer;
+  TriCount, CacheTriCount, MorphCnt, CacheMorphCnt: Integer;
+  Frame, First, Last, ScaleF, MeshFrame, CacheGpuFrame: Integer;
+  WantVertColors, CacheWantColors, CacheMeshValid, CacheGpuColors, CacheGpuHit: Boolean;
+begin
+  Ctx := PMeshPoolStaticPrepCtx(Context);
+  PartSelf := Ctx^.Partition;
+  ObjList := Ctx^.ObjList;
+  PrepBuf := Ctx^.PrepBuf;
+  Planes := Ctx^.Planes;
+  PartIsIdentity := Ctx^.PartIsIdentity;
+  IgnoreMaterials := Ctx^.IgnoreMaterials;
+  UseCustomShader := Ctx^.UseCustomShader;
+
+  CacheMaster := nil;
+  CacheFLOD := -1;
+  CacheLODIdx := -1;
+  CacheCurItem := nil;
+  CacheMesh := nil;
+  CacheTriCount := 0;
+  CacheMorphCnt := 0;
+  CacheWantColors := False;
+  CacheMeshValid := False;
+
+  CacheGpuMesh := nil;
+  CacheGpuFrame := -1;
+  CacheGpuColors := False;
+  CacheGpuHit := False;
+
+  for Idx := StartIdx to EndIdx - 1 do
+  begin
+    Slot := @PrepBuf^[Idx];
+    Slot^.Status := psFallback;
+
+    Child := TXSpaceChild(ObjList^[Idx]);
+    if (Child = nil) or (Child.FSceneObject = nil) then
+      Continue;
+
+    if (not (ocAbsoluteMatrix in Child.FSceneObject.FChanges)) and
+       (Child.FSceneObject.FAbsoluteMatrix <> nil) then
+    begin
+      MatPtr := Child.FSceneObject.FAbsoluteMatrix;
+      PosPtr := PVector4f(@MatPtr^[3]);
+    end
+    else if PartIsIdentity and (Child.FSceneObject.FParent = PartSelf) and
+            (not (osIdentityMatrix in Child.FSceneObject.ObjectStyle)) and
+            (Child.FSceneObject.FMatrix <> nil) then
+    begin
+      if ocTransformation in Child.FSceneObject.FChanges then
+        Child.FSceneObject.RebuildMatrix;
+      MatPtr := Child.FSceneObject.FMatrix;
+      PosPtr := PVector4f(@MatPtr^[3]);
+    end
+    else
+      Continue;
+
+    if not (Child.FCachedInsideFrustum or IsPointClipped(PosPtr^, Planes)) then
+    begin
+      Slot^.Status := psSkipped;
+      Continue;
+    end;
+
+    if not Child.FIsGameObject then
+      Continue;
+
+    Obj := TXGameObject(Child.FSceneObject);
+    if (not Obj.FActive) or (not CanInstanceObjEffects(Obj)) then
+      Continue;
+    Proxy := Obj.FActor;
+    if Proxy = nil then
+      Continue;
+
+    Dist2 := Child.FViewDistance;
+    Master := Proxy.FMasterObject;
+    if (Obj.GetCount > 1) and (Master <> nil) and
+       (Dist2 < Master.MeshChildPoolMaxDist2) and
+       (Master.MeshChildPooled <> poNone) then
+      Continue;
+
+    if not Proxy.FVisible then
+    begin
+      Slot^.Status := psSkipped;
+      Continue;
+    end;
+    if Master = nil then
+      Continue;
+
+    if ((Proxy.FAnimationMode <> aamNone) and (Proxy.AnimationStartFrame <> Proxy.AnimationEndFrame)) or
+       (Proxy.FTransitionFrame <> -1) or (Proxy.FLastFrame <> -1) then
+      Continue;
+
+    if IgnoreMaterials then
+    begin
+      if (Master.Tag = 100) or ((Master.Tag = 300) and (Dist2 > Master.FTagFloat)) then
+      begin
+        if Proxy.FProgressTimes.NewTime > Proxy.FLastProgressTime then
+          Proxy.FLastProgressTime := Proxy.FProgressTimes.NewTime;
+        Slot^.Status := psSkipped;
+        Continue;
+      end;
+    end;
+
+    if Master.NormalsOrientation <> mnoDefault then
+      Continue;
+    if (not UseCustomShader) and Master.GotColors then
+      Continue;
+
+    ProxyFLOD := Proxy.FLOD;
+    if (Master.Actors = nil) or (ProxyFLOD < 0) or (ProxyFLOD >= Master.Actors.Count) then
+      Continue;
+    Col := TXLODActorCollection(Master.Actors.List^[ProxyFLOD]);
+    if (Col = nil) or (Col.Items = nil) or (Col.Items.Count <= 0) then
+      Continue;
+
+    if IgnoreMaterials then
+      LODIdx := Col.GetLODIndexMeshPoolByDistance(Master.MeshPoolMinDist2)
+    else
+      LODIdx := Col.GetLODIndexMeshPoolByDistance(Dist2);
+    if (LODIdx < 0) or (LODIdx >= Col.Items.Count) then
+      Continue;
+
+    if (Master = CacheMaster) and (ProxyFLOD = CacheFLOD) and (LODIdx = CacheLODIdx) then
+    begin
+      if not CacheMeshValid then
+        Continue;
+      CurItem := CacheCurItem;
+      Mesh := CacheMesh;
+      TriCount := CacheTriCount;
+      MorphCnt := CacheMorphCnt;
+      WantVertColors := CacheWantColors;
+    end
+    else
+    begin
+      CacheMaster := Master;
+      CacheFLOD := ProxyFLOD;
+      CacheLODIdx := LODIdx;
+      CacheMeshValid := False;
+
+      CurItem := TXLODActorItem(Col.Items.List^[LODIdx]);
+      if (CurItem = nil) or (CurItem.MeshData = nil) then
+        Continue;
+      Meshes := CurItem.MeshData.MeshObjects;
+      if (Meshes = nil) or (Meshes.Count <> 1) or (Meshes.MeshMode = 2) then
+        Continue;
+      Mesh := TMeshObject(Meshes.List^[0]);
+      if (Mesh = nil) or (not Mesh.Visible) or (Mesh.Mode <> momFaceGroups) or
+         (Mesh.Vertices.Count <= 0) or (Mesh.FaceGroups = nil) or
+         (Mesh.FaceGroups.Count <> 1) then
+        Continue;
+      if (Mesh.LightMapTexCoords.Count > 0) or (Mesh.FTexCoordsEx.Count > 0) then
+        Continue;
+      Group := TFaceGroup(Mesh.FaceGroups.List^[0]);
+      if not (Group is TFGVertexIndexList) then
+        Continue;
+      IdxGroup := TFGVertexIndexList(Group);
+      if IdxGroup.Mode <> fgmmTriangles then
+        Continue;
+      IdxCount := IdxGroup.VertexIndices.Count;
+      if (IdxCount < 3) or ((IdxCount mod 3) <> 0) then
+        Continue;
+
+      TriCount := Group.TriangleCount;
+      WantVertColors := (not IgnoreMaterials) and Master.GotColors and
+        (Mesh.Colors <> nil) and (Mesh.Colors.Count = Mesh.Vertices.Count) and
+        (Mesh.Colors.Count > 0);
+      if Mesh is TMorphableMeshObject then
+        MorphCnt := TMorphableMeshObject(Mesh).MorphTargets.Count
+      else
+        MorphCnt := 0;
+
+      CacheCurItem := CurItem;
+      CacheMesh := Mesh;
+      CacheTriCount := TriCount;
+      CacheMorphCnt := MorphCnt;
+      CacheWantColors := WantVertColors;
+      CacheMeshValid := True;
+    end;
+
+    Frame := Proxy.FCurrentFrame;
+    if (Frame > Proxy.AnimationEndFrame) or (Frame < Proxy.AnimationStartFrame) then
+      Frame := Proxy.AnimationStartFrame;
+    ScaleF := CurItem.FScaleFrames;
+    if ScaleF <= 1 then
+    begin
+      if Master.FActorType <> aarNone then
+      begin
+        First := Proxy.AnimationStartFrame;
+        Last := Proxy.AnimationEndFrame;
+        if Frame > Last then Frame := Last
+        else if Frame < First then Frame := First;
+      end;
+    end
+    else
+    begin
+      Frame := Frame div ScaleF;
+      if Master.FActorType <> aarNone then
+      begin
+        First := (Proxy.AnimationStartFrame + (ScaleF - 1)) div ScaleF;
+        Last := (Proxy.AnimationEndFrame - (ScaleF - 1)) div ScaleF;
+        if Frame > Last then Frame := Last
+        else if Frame < First then Frame := First;
+      end;
+    end;
+
+    if Master.FActorType = aarTransform then
+    begin
+      if (Master.FRootFrame = nil) or (Master.FRootFrame.FLocalMatrixList = nil) or
+         (Frame < 0) or (Frame >= Master.FRootFrame.SkeletonCount) then
+        Continue;
+      FinalMat := MatrixMultiply(Master.FRootFrame.FLocalMatrixList^[Frame], MatPtr^);
+      MeshFrame := 0;
+    end
+    else
+    begin
+      FinalMat := MatPtr^;
+      if (MorphCnt > 1) and (Frame > 0) and (Frame < MorphCnt) then
+        MeshFrame := Frame
+      else
+        MeshFrame := 0;
+    end;
+
+    if (Mesh = CacheGpuMesh) and (MeshFrame = CacheGpuFrame) and
+       (WantVertColors = CacheGpuColors) then
+    begin
+      if not CacheGpuHit then
+        Continue;
+    end
+    else
+    begin
+      CacheGpuMesh := Mesh;
+      CacheGpuFrame := MeshFrame;
+      CacheGpuColors := WantVertColors;
+      CacheGpuHit := GpuInstancerHasCachedMeshExFast(Mesh, 0, MeshFrame, WantVertColors);
+      if not CacheGpuHit then
+        Continue;
+    end;
+
+    if Proxy.FProgressTimes.NewTime > Proxy.FLastProgressTime then
+      Proxy.FLastProgressTime := Proxy.FProgressTimes.NewTime;
+    Proxy.FPreviousLOD := LODIdx;
+
+    Slot^.FinalMat := FinalMat;
+    Slot^.CustColor := XYZWHmgVector;
+    Slot^.Mesh := Mesh;
+    Slot^.MeshFrame := MeshFrame;
+    Slot^.TriCount := TriCount;
+    Slot^.WantVertColors := WantVertColors;
+    Slot^.HasCustColor := False;
+    Slot^.Status := psReady;
+  end;
+end;
 
 procedure MatPoolSkinnedPrepWorker(StartIdx, EndIdx, WorkerIdx: Integer; Context: Pointer);
 var
@@ -6100,7 +6447,7 @@ var
   LODList, CacheLODList: PPointerObjectList;
   Item0, AnimItem, CurItem, CacheCurItem: TXLODActorItem;
   AnimMeshes, Meshes: TMeshObjectList;
-  Skinned, CacheSkinned: TSkinnedMeshObject;
+  Skinned, CacheSkinned, CachePoseSkinned: TSkinnedMeshObject;
   DynItems: TPersistentObjectListAccess;
   DynU: TXDynamicUniform;
   ParentObj: TOSWBaseSceneObject;
@@ -6109,13 +6456,14 @@ var
   Idx, ProxyFLOD, CacheColFLOD, CacheLODMax, CacheMeshFLOD, CacheMeshLODIdx, LODIdx, K: Integer;
   BoneCount, CacheBoneCount, InstCustColIdx, IntervalVal, FrameCnt, CacheFrameCnt, Steps, Span: Integer;
   RawNextFrame, LodLevel, Frame, Following, QuantStep, First, Last: Integer;
+  CachePoseFrame, CachePoseFollowing, CachePoseQuant, CachePoseRow, PoseRow: Integer;
   AnimDetailMode, UnitLodMode, FastGraphicsMode, TotalVisibleSkinned: Integer;
   Dist2, BoundsDiag, CacheBoundsDiag, SX, SY, SZ, Scale2, Radius, NewDelta, Remainder, ProjScale, TimeFactorMs: Single;
   D, CustColor, DefaultCustColor, CacheDynCust: TVector;
   SavedCulling: TOSWVisibilityCulling;
   PartIsIdentity, IgnoreMaterials, IsPrinting, HasDynUniforms, HasDefaultCustColor, DispatchHighlights, AutoSkinnedLod: Boolean;
   RenderSelf, HasCustColor, HasChildren, HasEffects, NeedAnim, DoFastStep, PoseValid, UseBillboard, IsIdle: Boolean;
-  CacheColValid, CacheMeshValid, CacheDynValid, CacheDynHasCust: Boolean;
+  CacheColValid, CacheMeshValid, CacheDynValid, CacheDynHasCust, LocalHasMiss: Boolean;
   PostFlags: Byte;
 begin
   Ctx := PMatPoolSkinnedPrepCtx(Context);
@@ -6160,6 +6508,13 @@ begin
   CacheDynValid := False;
   CacheDynHasCust := False;
   CacheDynCust := XYZWHmgVector;
+
+  CachePoseSkinned := nil;
+  CachePoseFrame := -1;
+  CachePoseFollowing := -1;
+  CachePoseQuant := -1;
+  CachePoseRow := -1;
+  LocalHasMiss := False;
 
   for Idx := StartIdx to EndIdx - 1 do
   begin
@@ -6565,6 +6920,27 @@ begin
     Slot^.Frame := Frame;
     Slot^.Following := Following;
     Slot^.QuantStep := QuantStep;
+    if not UseBillboard then
+    begin
+      if (Skinned = CachePoseSkinned) and (Frame = CachePoseFrame) and
+         (Following = CachePoseFollowing) and (QuantStep = CachePoseQuant) then
+        PoseRow := CachePoseRow
+      else
+      begin
+        PoseRow := GpuInstancerLookupBonePoseFast(Skinned, Frame, Following, QuantStep);
+        CachePoseSkinned := Skinned;
+        CachePoseFrame := Frame;
+        CachePoseFollowing := Following;
+        CachePoseQuant := QuantStep;
+        CachePoseRow := PoseRow;
+      end;
+      Slot^.PoseRow := PoseRow;
+      if PoseRow < 0 then
+        LocalHasMiss := True;
+    end
+    else
+      Slot^.PoseRow := -1;
+    Slot^.BakeIdx := -1;
     Slot^.HasCustColor := HasCustColor;
     PostFlags := 0;
     if HasEffects then PostFlags := PostFlags or PREP_FLAG_EFFECTS;
@@ -6573,6 +6949,8 @@ begin
     Slot^.UseBillboard := UseBillboard;
     Slot^.Status := psReady;
   end;
+  if LocalHasMiss then
+    Ctx^.WorkerHasMiss[WorkerIdx] := 1;
 end;
 
 function TrySubmitSpaceChildSkinnedInstanced(
@@ -6925,14 +7303,15 @@ var
   DefaultCustColor: TVector;
   SubmitRes: TInstSubmitResult;
   PrepCtx: TMatPoolSkinnedPrepCtx;
+  BakeCtx: TParallelBoneBakeCtx;
   PrepSlot: PPreparedSkinnedInst;
   AuditObj: TXGameObject;
-  PoseGen, PoseHash: Cardinal;
-  PoseEntry: PSkinnedPoseL1Entry;
-  SlotSkinned: TSkinnedMeshObject;
+  BakeGen, BakeHash: Cardinal;
+  SlotSkinned, LastEnsuredSkinned: TSkinnedMeshObject;
   SlotFrame, SlotFollowing, SlotQuant, PoseRow, TriCount, TotalVisSkinned: Integer;
   TriSum, BoneSum, LerpCnt, NonLerpCnt: Integer;
-  Submitted, BillOk: Boolean;
+  W, PendingBakeCount, TotalBakeFloats, BakeIdx, CandIdx, K: Integer;
+  AnyPoseMiss, Submitted, BillOk: Boolean;
   {$ENDIF}
   {$ENDIF}
 begin
@@ -7085,8 +7464,9 @@ begin
       TimeFactor := ActiveManager.GetCurrentIntervalFactor
     else
       TimeFactor := 1.0;
-    if gPortSettings.MtInstancePrep and (ObjCount >= 256) and (FramePoolWorkerCount > 0) then
+    if gPortSettings.MtInstancePrep and (ObjCount >= 128) and (FramePoolWorkerCount > 0) then
     begin
+      GpuInstancerEnsureFrameReady;
       if Length(gMatPoolPrepBuf) < ObjCount then
         SetLength(gMatPoolPrepBuf, ObjCount + (ObjCount shr 2));
       PrepCtx.Partition := Self;
@@ -7109,17 +7489,115 @@ begin
       PrepCtx.FastGraphicsMode := gPortSettings.FastGraphicsMode;
       PrepCtx.TotalVisibleSkinned := TotalVisSkinned;
       PrepCtx.AutoSkinnedLod := gPortSettings.AutoSkinnedLod;
-      FramePoolParallelFor(ObjCount, 64, @MatPoolSkinnedPrepWorker, @PrepCtx);
+      FillChar(PrepCtx.WorkerHasMiss, SizeOf(PrepCtx.WorkerHasMiss), 0);
+      FramePoolParallelFor(ObjCount, 32, @MatPoolSkinnedPrepWorker, @PrepCtx);
+
+      { Parallel Bone Pose Baker: collect unique missing poses and compute all 3x4
+        bone matrices across worker threads before registering them into TGpuBonePoseAtlas }
+      AnyPoseMiss := False;
+      for W := 0 to FRAME_POOL_MAX_WORKERS do
+        if PrepCtx.WorkerHasMiss[W] <> 0 then
+        begin
+          AnyPoseMiss := True;
+          Break;
+        end;
+
+      if AnyPoseMiss then
+      begin
+        Inc(gPendingBakeHashGen);
+        if gPendingBakeHashGen = 0 then
+        begin
+          FillChar(gPendingBakeHash, SizeOf(gPendingBakeHash), 0);
+          gPendingBakeHashGen := 1;
+        end;
+        BakeGen := gPendingBakeHashGen;
+        PendingBakeCount := 0;
+        TotalBakeFloats := 0;
+        LastEnsuredSkinned := nil;
+
+        PrepSlot := @gMatPoolPrepBuf[0];
+        for I := 0 to ObjCount - 1 do
+        begin
+          if (PrepSlot^.Status = psReady) and (PrepSlot^.PoseRow < 0) and (not PrepSlot^.UseBillboard) then
+          begin
+            SlotSkinned := PrepSlot^.Skinned;
+            SlotFrame := PrepSlot^.Frame;
+            SlotFollowing := PrepSlot^.Following;
+            SlotQuant := PrepSlot^.QuantStep;
+            BakeHash := Cardinal((PtrUInt(SlotSkinned) shr 6) and $FFFF) xor
+              (Cardinal(SlotFrame) * $9E3779B9) xor
+              (Cardinal(SlotFollowing) * $85EBCA6B) xor
+              (Cardinal(SlotQuant) * $C2B2AE35);
+            BakeHash := (BakeHash xor (BakeHash shr 16)) and PENDING_BAKE_HASH_MASK;
+            BakeIdx := -1;
+            while gPendingBakeHash[BakeHash].Gen = BakeGen do
+            begin
+              CandIdx := gPendingBakeHash[BakeHash].BakeIdx;
+              if (gPendingBoneBakes[CandIdx].Skinned = SlotSkinned) and
+                 (gPendingBoneBakes[CandIdx].Frame = SlotFrame) and
+                 (gPendingBoneBakes[CandIdx].Following = SlotFollowing) and
+                 (gPendingBoneBakes[CandIdx].QuantStep = SlotQuant) then
+              begin
+                BakeIdx := CandIdx;
+                Break;
+              end;
+              BakeHash := (BakeHash + 1) and PENDING_BAKE_HASH_MASK;
+            end;
+            if (BakeIdx < 0) and (PendingBakeCount < GPU_BONE_ATLAS_MAX_ROWS) then
+            begin
+              BakeIdx := PendingBakeCount;
+              Inc(PendingBakeCount);
+              if PendingBakeCount > Length(gPendingBoneBakes) then
+                SetLength(gPendingBoneBakes, PendingBakeCount + 256);
+              if SlotSkinned <> LastEnsuredSkinned then
+              begin
+                LastEnsuredSkinned := SlotSkinned;
+                EnsureSkinnedBoneMatricesReady(SlotSkinned);
+              end;
+              gPendingBoneBakes[BakeIdx].Skinned := SlotSkinned;
+              gPendingBoneBakes[BakeIdx].BoneCount := PrepSlot^.BoneCount;
+              gPendingBoneBakes[BakeIdx].Frame := SlotFrame;
+              gPendingBoneBakes[BakeIdx].Following := SlotFollowing;
+              gPendingBoneBakes[BakeIdx].QuantStep := SlotQuant;
+              gPendingBoneBakes[BakeIdx].MatOffset := TotalBakeFloats;
+              gPendingBoneBakes[BakeIdx].PoseRow := -1;
+              gPendingBoneBakes[BakeIdx].Ok := False;
+              TotalBakeFloats := TotalBakeFloats + PrepSlot^.BoneCount * 12;
+              gPendingBakeHash[BakeHash].Gen := BakeGen;
+              gPendingBakeHash[BakeHash].BakeIdx := BakeIdx;
+            end;
+            PrepSlot^.BakeIdx := BakeIdx;
+          end;
+          Inc(PrepSlot);
+        end;
+
+        if PendingBakeCount > 0 then
+        begin
+          if TotalBakeFloats > Length(gPendingBoneBakeMats) then
+            SetLength(gPendingBoneBakeMats, TotalBakeFloats + (TotalBakeFloats shr 2) + 4096);
+          BakeCtx.Bakes := PPendingBoneBakeArray(@gPendingBoneBakes[0]);
+          BakeCtx.BakeMats := PSingleFlatArray(@gPendingBoneBakeMats[0]);
+          if gPortSettings.MtInstancePrep and (PendingBakeCount >= 8) then
+            FramePoolParallelFor(PendingBakeCount, 4, @ParallelBoneBakeWorker, @BakeCtx)
+          else
+            ParallelBoneBakeWorker(0, PendingBakeCount, 0, @BakeCtx);
+
+          for K := 0 to PendingBakeCount - 1 do
+            if gPendingBoneBakes[K].Ok then
+              gPendingBoneBakes[K].PoseRow := GpuInstancerUploadPrecomputedBonePose3x4(
+                gPendingBoneBakes[K].Skinned,
+                gPendingBoneBakes[K].Frame,
+                gPendingBoneBakes[K].Following,
+                gPendingBoneBakes[K].QuantStep,
+                gPendingBoneBakes[K].BoneCount,
+                @gPendingBoneBakeMats[gPendingBoneBakes[K].MatOffset])
+            else
+              gPendingBoneBakes[K].PoseRow := -1;
+        end;
+      end;
 
       if not DoAnimAudit then
       begin
-        Inc(gSkinnedPoseL1Gen);
-        if gSkinnedPoseL1Gen = 0 then
-        begin
-          FillChar(gSkinnedPoseL1, SizeOf(gSkinnedPoseL1), 0);
-          gSkinnedPoseL1Gen := 1;
-        end;
-        PoseGen := gSkinnedPoseL1Gen;
         TriSum := 0;
         BoneSum := 0;
         LerpCnt := 0;
@@ -7152,18 +7630,13 @@ begin
                   Submitted := True
                 else
                 begin
-                  PoseHash := (Cardinal((PtrUInt(SlotSkinned) shr 6) and $FFFF) +
-                    Cardinal(SlotFrame) + (Cardinal(SlotFollowing) shl 5) +
-                    Cardinal(SlotQuant) * 19) and SKINNED_POSE_L1_MASK;
-                  PoseEntry := @gSkinnedPoseL1[PoseHash];
-                  if (PoseEntry^.Gen = PoseGen) and
-                     (PoseEntry^.Skinned = Pointer(SlotSkinned)) and
-                     (PoseEntry^.Frame = SlotFrame) and
-                     (PoseEntry^.Following = SlotFollowing) and
-                     (PoseEntry^.QuantStep = SlotQuant) then
+                  PoseRow := PrepSlot^.PoseRow;
+                  if (PoseRow < 0) and (PrepSlot^.BakeIdx >= 0) then
+                    PoseRow := gPendingBoneBakes[PrepSlot^.BakeIdx].PoseRow;
+                  if PoseRow >= 0 then
                   begin
                     Submitted := GpuInstancerSubmitSkinnedMesh(
-                      SlotSkinned, 0, PrepSlot^.LodLevel, PoseEntry^.PoseRow,
+                      SlotSkinned, 0, PrepSlot^.LodLevel, PoseRow,
                       PrepSlot^.HasCustColor, PrepSlot^.ModelMat, PrepSlot^.CustColor, TriCount);
                     if Submitted then
                     begin
@@ -7182,19 +7655,7 @@ begin
                       SlotFrame, SlotFollowing, SlotQuant,
                       PrepSlot^.ModelMat, PrepSlot^.HasCustColor, PrepSlot^.CustColor);
                     if Submitted then
-                    begin
                       AnySkinnedInstanced := True;
-                      PoseRow := GpuInstancerGetLastSubmittedPoseRow;
-                      if PoseRow >= 0 then
-                      begin
-                        PoseEntry^.Skinned := Pointer(SlotSkinned);
-                        PoseEntry^.Frame := SlotFrame;
-                        PoseEntry^.Following := SlotFollowing;
-                        PoseEntry^.QuantStep := SlotQuant;
-                        PoseEntry^.PoseRow := PoseRow;
-                        PoseEntry^.Gen := PoseGen;
-                      end;
-                    end;
                   end;
                 end;
                 if Submitted then
@@ -8113,6 +8574,9 @@ var
   ActiveLightShader: TXLightShader;
   ActiveCustomShader: TXCustomShader;
   SubmitRes: TInstSubmitResult;
+  StaticPrepCtx: TMeshPoolStaticPrepCtx;
+  StaticSlot: PPreparedStaticInst;
+  TriSum: Integer;
   {$ENDIF}
   {$ENDIF}
 begin
@@ -8179,6 +8643,121 @@ begin
   SavedLibMat := RCI.CurrentLibMaterial;
   if CanInstance then
     RCI.CurrentLibMaterial := Mat;
+  if CanInstance and gPortSettings.MtInstancePrep and (ObjCount >= 128) and (FramePoolWorkerCount > 0) then
+  begin
+    GpuInstancerEnsureFrameReady;
+    if Length(gPreparedStaticInsts) < ObjCount then
+      SetLength(gPreparedStaticInsts, ObjCount + (ObjCount shr 2));
+    StaticPrepCtx.Partition := Self;
+    StaticPrepCtx.ObjList := ObjList;
+    StaticPrepCtx.PrepBuf := PPreparedStaticInstArray(@gPreparedStaticInsts[0]);
+    StaticPrepCtx.Planes := Planes;
+    StaticPrepCtx.PartIsIdentity := IsPartitionIdentityMatrix(Self);
+    StaticPrepCtx.IgnoreMaterials := RCI.IgnoreMaterials;
+    StaticPrepCtx.UseCustomShader := UseCustomShader;
+    FramePoolParallelFor(ObjCount, 32, @MeshPoolStaticPrepWorker, @StaticPrepCtx);
+
+    TriSum := 0;
+    StaticSlot := @gPreparedStaticInsts[ObjCount - 1];
+    for I := ObjCount - 1 downto 0 do
+    begin
+      case StaticSlot^.Status of
+        psReady:
+          begin
+            if GpuInstancerSubmitStaticMeshEx(
+                 StaticSlot^.Mesh, 0, StaticSlot^.MeshFrame, RCI.CurrentLibMaterial,
+                 TexId, AlphaTest, TwoSided, StaticSlot^.WantVertColors,
+                 StaticSlot^.HasCustColor, StaticSlot^.FinalMat, StaticSlot^.CustColor) then
+            begin
+              AnyInstanced := True;
+              Inc(vMeshPoolRenderCount);
+              TriSum := TriSum + StaticSlot^.TriCount;
+            end
+            else
+            begin
+              Child := TXSpaceChild(ObjList^[I]);
+              Obj := TXGameObject(Child.FSceneObject);
+              if (not (ocAbsoluteMatrix in Obj.FChanges)) and (Obj.FAbsoluteMatrix <> nil) then
+                MatPtr := Obj.FAbsoluteMatrix
+              else
+                MatPtr := Obj.AbsoluteMatrixAsAddress;
+              SubmitRes := TrySubmitProxyForInstancing(
+                RCI, Obj.FActor, MatPtr^, Child.FViewDistance,
+                UseCustomShader, TexId, AlphaTest, TwoSided, False, XYZWHmgVector, True);
+              if SubmitRes = isrSubmitted then
+              begin
+                AnyInstanced := True;
+                Inc(vMeshPoolRenderCount);
+              end
+              else if SubmitRes <> isrSkipped then
+              begin
+                AnyFallback := True;
+                if not PoolBegun then
+                begin
+                  PoolBegun := True;
+                  Actor.MeshObjectsLibrary.ClearEffects;
+                  Actor.BeginPoolRenderDrawArrays(RCI, ObjCount);
+                end;
+                Obj.DoRenderMeshPool(RCI, Child.FViewDistance);
+              end;
+            end;
+          end;
+        psSkipped: ;
+      else
+        begin
+          Child := TXSpaceChild(ObjList^[I]);
+          if (not (ocAbsoluteMatrix in Child.FSceneObject.FChanges)) and (Child.FSceneObject.FAbsoluteMatrix <> nil) then
+            PosPtr := @Child.FSceneObject.FAbsoluteMatrix^[3]
+          else
+            PosPtr := Child.FSceneObject.AbsolutePositionAsAddress;
+          if Child.FCachedInsideFrustum or IsPointClipped(PosPtr^, Planes) then
+          begin
+            if Child.FIsGameObject then
+            begin
+              Obj := TXGameObject(Child.FSceneObject);
+              if Obj.FActive and CanInstanceObjEffects(Obj) and (Obj.FActor <> nil) and
+                 ((Obj.GetCount <= 1) or (Obj.FActor.FMasterObject = nil) or
+                  (Child.FViewDistance >= Obj.FActor.FMasterObject.MeshChildPoolMaxDist2) or
+                  (Obj.FActor.FMasterObject.MeshChildPooled = poNone)) then
+              begin
+                if (not (ocAbsoluteMatrix in Obj.FChanges)) and (Obj.FAbsoluteMatrix <> nil) then
+                  MatPtr := Obj.FAbsoluteMatrix
+                else
+                  MatPtr := Obj.AbsoluteMatrixAsAddress;
+                SubmitRes := TrySubmitProxyForInstancing(
+                  RCI, Obj.FActor, MatPtr^, Child.FViewDistance,
+                  UseCustomShader, TexId, AlphaTest, TwoSided, False, XYZWHmgVector, True);
+                if SubmitRes = isrSubmitted then
+                begin
+                  AnyInstanced := True;
+                  Inc(vMeshPoolRenderCount);
+                  Dec(StaticSlot);
+                  Continue;
+                end
+                else if SubmitRes = isrSkipped then
+                begin
+                  Dec(StaticSlot);
+                  Continue;
+                end;
+              end;
+              AnyFallback := True;
+            end;
+            if not PoolBegun then
+            begin
+              PoolBegun := True;
+              Actor.MeshObjectsLibrary.ClearEffects;
+              Actor.BeginPoolRenderDrawArrays(RCI, ObjCount);
+            end;
+            TXGameObject(Child.FSceneObject).DoRenderMeshPool(RCI, Child.FViewDistance);
+          end;
+        end;
+      end;
+      Dec(StaticSlot);
+    end;
+    if TriSum > 0 then
+      vMeshesTriangleCount := vMeshesTriangleCount + TriSum;
+  end
+  else
   for I := ObjCount - 1 downto 0 do
   begin
     Child := TXSpaceChild(ObjList^[I]);
@@ -9964,5 +10543,8 @@ initialization
 finalization
   gSectorCullFlags := nil;
   gMatPoolPrepBuf := nil;
+  gPendingBoneBakes := nil;
+  gPendingBoneBakeMats := nil;
+  gPreparedStaticInsts := nil;
 {$ENDIF}{$ENDIF}
 end.

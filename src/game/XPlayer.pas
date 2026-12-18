@@ -404,7 +404,7 @@ function StringToProjectMode(const Name: AnsiString): TXProjectMode; // @unbound
 
 implementation
 
-uses XLan, XPath, XManager, XMisc, SysUtils, XProject, XDMScript, XObjectCollection, {$IFNDEF LINUX}Windows, {$ENDIF}OSWApplicationFileIO{$IFDEF CPUX86_64}, XScriptHandleTable{$ENDIF}{$IFDEF FAST_UNIT_RESPONSE_WIN64}, XPortSettings, XBatchRenderer{$ENDIF};
+uses XLan, XPath, XManager, XMisc, SysUtils, XProject, XDMScript, XObjectCollection, {$IFNDEF LINUX}Windows, {$ENDIF}OSWApplicationFileIO{$IFDEF CPUX86_64}, XScriptHandleTable{$ENDIF}{$IFDEF FAST_UNIT_RESPONSE_WIN64}, OSWScene, XTrackPoint, XTerrain, XPortSettings, XBatchRenderer{$ENDIF};
 
 { @routine $789B54 ProjectModeToString }
 function ProjectModeToString(Mode: TXProjectMode): AnsiString;
@@ -1950,29 +1950,78 @@ type
   PSimPoolObjArray = ^TSimPoolObjArray;
   TSimPoolFlagArray = array[0..$0FFFFFFF] of Byte;
   PSimPoolFlagArray = ^TSimPoolFlagArray;
+  TSimPoolMovePrepArray = array[0..$0FFFFFFF] of TMovePrepResult;
+  PSimPoolMovePrepArray = ^TSimPoolMovePrepArray;
+
+  PSimPoolMovePrepCtx = ^TSimPoolMovePrepCtx;
+  TSimPoolMovePrepCtx = record
+    Objs: PSimPoolObjArray;
+    Results: PSimPoolMovePrepArray;
+    Times: TProgressTimes;
+    TimeFactor: Single;
+    TerrainObj: TObject;
+    GroundRayCastCode: Pointer;
+    SpacePart: TOSWBaseSceneObject;
+    ParentAbsMat: TMatrix;
+    TerrainGen: Cardinal;
+  end;
 
   PSimPoolWorkerCtx = ^TSimPoolWorkerCtx;
   TSimPoolWorkerCtx = record
     Objs: PSimPoolObjArray;
+    TailModes: PSimPoolFlagArray;
     SerialFlags: PSimPoolFlagArray;
     Times: TProgressTimes;
     TimeFactor: Single;
+    SpacePart: TOSWBaseSceneObject;
+    ParentAbsMat: TMatrix;
   end;
 
 var
   gSimPoolTailObjs: array of TXGameObject;
+  gSimPoolTailModes: array of Byte;
   gSimPoolSerialFlags: array of Byte;
   gSimPoolTailCount: Integer = 0;
+  gMovePrepObjs: array of TXGameObject;
+  gMovePrepResults: array of TMovePrepResult;
+  gMovePrepCount: Integer = 0;
   gSimPoolActive: Boolean = False;
   gSimPoolSection: TXProgressSection = nil;
 
 procedure InvalidateSimPoolTailObject(Obj: TXGameObject); inline;
 var
-  K: Integer;
+  Idx: Integer;
 begin
-  for K := 0 to gSimPoolTailCount - 1 do
-    if gSimPoolTailObjs[K] = Obj then
-      gSimPoolTailObjs[K] := nil;
+  if Obj = nil then Exit;
+  Idx := Obj.FSimPoolTailIdx;
+  if (Idx >= 0) and (Idx < gSimPoolTailCount) and (gSimPoolTailObjs[Idx] = Obj) then
+    gSimPoolTailObjs[Idx] := nil;
+  Obj.FSimPoolTailIdx := -1;
+  Idx := Obj.FSimPoolPrepIdx;
+  if (Idx >= 0) and (Idx < gMovePrepCount) and (gMovePrepObjs[Idx] = Obj) then
+    gMovePrepObjs[Idx] := nil;
+  Obj.FSimPoolPrepIdx := -1;
+end;
+
+procedure SimPoolMovePrepWorker(StartIdx, EndIdx, WorkerIdx: Integer; Context: Pointer);
+var
+  Ctx: PSimPoolMovePrepCtx;
+  I: Integer;
+  Obj: TXGameObject;
+begin
+  Ctx := PSimPoolMovePrepCtx(Context);
+  for I := StartIdx to EndIdx - 1 do
+  begin
+    Obj := Ctx^.Objs^[I];
+    if Obj <> nil then
+      PrepareMoveStepThreadSafe(
+        Obj.FMoveData, Ctx^.Times, Ctx^.TimeFactor,
+        Ctx^.TerrainObj, Ctx^.GroundRayCastCode,
+        Ctx^.SpacePart, Ctx^.ParentAbsMat, Ctx^.TerrainGen,
+        Ctx^.Results^[I])
+    else
+      Ctx^.Results^[I].Kind := MOVE_PREP_NONE;
+  end;
 end;
 
 procedure SimPoolTailWorker(StartIdx, EndIdx, WorkerIdx: Integer; Context: Pointer);
@@ -1980,29 +2029,50 @@ var
   Ctx: PSimPoolWorkerCtx;
   I: Integer;
   Obj: TXGameObject;
+  Mode: Byte;
 begin
   Ctx := PSimPoolWorkerCtx(Context);
   for I := StartIdx to EndIdx - 1 do
   begin
     Obj := Ctx^.Objs^[I];
-    if (Obj = nil) or (not Obj.FActive) or (Ctx^.Times.NewTime <= Obj.FLastStateTime) then
+    if (Obj = nil) or (not Obj.FActive) then
     begin
       Ctx^.SerialFlags^[I] := 0;
       Continue;
     end;
-    if not Obj.CanRunIsolatedSimTail then
+    Mode := Ctx^.TailModes^[I];
+    if Mode = SIMPOOL_TAIL_ISOLATED_IDLE then
     begin
-      Ctx^.SerialFlags^[I] := 2;
-      Continue;
-    end;
-    Obj.DoIsolatedMovementTail;
-    if Obj.TryFastThreadSafeAnimProgress(Ctx^.Times, Ctx^.TimeFactor) then
+      if Ctx^.Times.NewTime <= Obj.FLastStateTime then
+      begin
+        Ctx^.SerialFlags^[I] := 0;
+        Continue;
+      end;
+      if not Obj.CanRunIsolatedSimTail then
+      begin
+        Ctx^.SerialFlags^[I] := 2;
+        Continue;
+      end;
+      Obj.DoIsolatedMovementTail;
+      Obj.RebuildMatricesThreadSafe(Ctx^.SpacePart, Ctx^.ParentAbsMat);
+      if Obj.TryFastThreadSafeAnimProgress(Ctx^.Times, Ctx^.TimeFactor) then
+      begin
+        Obj.FLastStateTime := Ctx^.Times.NewTime;
+        Ctx^.SerialFlags^[I] := 0;
+      end
+      else
+        Ctx^.SerialFlags^[I] := 1;
+    end
+    else if Mode = SIMPOOL_TAIL_ACTIVE_ANIM_MAT then
     begin
-      Obj.FLastStateTime := Ctx^.Times.NewTime;
-      Ctx^.SerialFlags^[I] := 0;
+      Obj.RebuildMatricesThreadSafe(Ctx^.SpacePart, Ctx^.ParentAbsMat);
+      if Obj.TryFastThreadSafeAnimProgress(Ctx^.Times, Ctx^.TimeFactor) then
+        Ctx^.SerialFlags^[I] := 0
+      else
+        Ctx^.SerialFlags^[I] := 3;
     end
     else
-      Ctx^.SerialFlags^[I] := 1;
+      Ctx^.SerialFlags^[I] := 0;
   end;
 end;
 {$ENDIF}
@@ -2014,8 +2084,16 @@ var
   Obj: TXGameObject;
   Fraction: Single;
   {$IFDEF FAST_UNIT_RESPONSE_WIN64}
-  NeedCap: Integer;
-  Flag: Byte;
+  NeedCap, PrepIdx: Integer;
+  Flag, TailMode: Byte;
+  TimeFactor: Single;
+  SpacePart: TOSWBaseSceneObject;
+  ParentAbsMat: TMatrix;
+  TerrainObj: TXTerrain;
+  GroundRC: TOnRayCast;
+  GroundCode: Pointer;
+  PrepPtr: PMovePrepResult;
+  MovePrepCtx: TSimPoolMovePrepCtx;
   PoolCtx: TSimPoolWorkerCtx;
   {$ENDIF}
 begin
@@ -2055,44 +2133,133 @@ begin
     end
     {$IFDEF FAST_UNIT_RESPONSE_WIN64}
     else if gPortSettings.MtSimPool and (not gSimPoolActive) and
-            ((FRemaining - First) >= 256) and (FramePoolWorkerCount > 0) then
+            ((FRemaining - First) >= 128) and (FramePoolWorkerCount > 0) then
     begin
       NeedCap := FRemaining - First;
       if Length(gSimPoolTailObjs) < NeedCap then
       begin
         SetLength(gSimPoolTailObjs, NeedCap + (NeedCap shr 2));
+        SetLength(gSimPoolTailModes, Length(gSimPoolTailObjs));
         SetLength(gSimPoolSerialFlags, Length(gSimPoolTailObjs));
       end;
+      if Length(gMovePrepObjs) < NeedCap then
+      begin
+        SetLength(gMovePrepObjs, NeedCap + (NeedCap shr 2));
+        SetLength(gMovePrepResults, Length(gMovePrepObjs));
+      end;
       gSimPoolTailCount := 0;
+      gMovePrepCount := 0;
       gSimPoolSection := Self;
       gSimPoolActive := True;
       try
-        { Phase 1 (main thread, exact descending order): run state machines and complete
-          moving/grouped/behaviour/effect units inline; enqueue isolated stationary units. }
+        TimeFactor := GetDateTimeManager.GetCurrentIntervalFactor;
+        SpacePart := FOwner.FOwner.GetSpacePartition;
+        if SpacePart <> nil then
+          ParentAbsMat := SpacePart.AbsoluteMatrixAsAddress^
+        else
+          ParentAbsMat := IdentityHmgMatrix;
+
+        { Phase 0 (parallel read-only pre-pass): precompute movement step, terrain height,
+          facing vectors, and Local/Absolute matrices for moving units across all CPU cores. }
         for I := FRemaining - 1 downto First do
           if I < FObjects.Count then
           begin
             Obj := TXGameObject(FObjects.List^[I]);
-            if Obj.DoPlayerProgressPhase1(FProgressTimes) then
+            if Obj.FActive and (FProgressTimes.NewTime > Obj.FLastStateTime) and
+               (Obj.FMoveData <> nil) and (Obj.FMoveData.FOwner = Obj) and
+               (Obj.FMoveData.FMode <> mmNone) and (Obj.FMoveData.FFormationIndex < 0) and
+               (not (ocCollision in Obj.FChanges)) and (Obj.FSimPoolPrepIdx < 0) then
+            begin
+              if gMovePrepCount >= Length(gMovePrepObjs) then
+              begin
+                SetLength(gMovePrepObjs, gMovePrepCount + 256);
+                SetLength(gMovePrepResults, Length(gMovePrepObjs));
+              end;
+              gMovePrepObjs[gMovePrepCount] := Obj;
+              Obj.FSimPoolPrepIdx := gMovePrepCount;
+              Inc(gMovePrepCount);
+            end;
+          end;
+
+        if gMovePrepCount >= 128 then
+        begin
+          TerrainObj := nil;
+          GroundCode := nil;
+          if (gProject <> nil) and (gProject.GetTerrain <> nil) then
+          begin
+            TerrainObj := gProject.GetTerrain;
+            GroundRC := TerrainObj.GetOnRayCastGround;
+            GroundCode := TMethod(GroundRC).Code;
+          end;
+          MovePrepCtx.Objs := PSimPoolObjArray(@gMovePrepObjs[0]);
+          MovePrepCtx.Results := PSimPoolMovePrepArray(@gMovePrepResults[0]);
+          MovePrepCtx.Times := FProgressTimes;
+          MovePrepCtx.TimeFactor := TimeFactor;
+          MovePrepCtx.TerrainObj := TerrainObj;
+          MovePrepCtx.GroundRayCastCode := GroundCode;
+          MovePrepCtx.SpacePart := SpacePart;
+          MovePrepCtx.ParentAbsMat := ParentAbsMat;
+          MovePrepCtx.TerrainGen := gTerrainHeightGen;
+          FramePoolParallelFor(gMovePrepCount, 64, @SimPoolMovePrepWorker, @MovePrepCtx);
+        end
+        else if gMovePrepCount > 0 then
+        begin
+          for I := 0 to gMovePrepCount - 1 do
+          begin
+            if gMovePrepObjs[I] <> nil then
+              gMovePrepObjs[I].FSimPoolPrepIdx := -1;
+            gMovePrepObjs[I] := nil;
+          end;
+          gMovePrepCount := 0;
+        end;
+
+        { Phase 1 (main thread, exact descending order): run state machines and apply
+          movement in exact original order (consuming validated MovePrep results), then
+          enqueue BOTH stationary idle AND moving/fighting units for parallel anim+matrix tail. }
+        for I := FRemaining - 1 downto First do
+          if I < FObjects.Count then
+          begin
+            Obj := TXGameObject(FObjects.List^[I]);
+            PrepIdx := Obj.FSimPoolPrepIdx;
+            if (PrepIdx >= 0) and (PrepIdx < gMovePrepCount) and (gMovePrepObjs[PrepIdx] = Obj) then
+            begin
+              PrepPtr := @gMovePrepResults[PrepIdx];
+              gMovePrepObjs[PrepIdx] := nil;
+            end
+            else
+              PrepPtr := nil;
+            Obj.FSimPoolPrepIdx := -1;
+
+            TailMode := Obj.DoPlayerProgressPhase1(FProgressTimes, TimeFactor, PrepPtr);
+            if (TailMode <> SIMPOOL_TAIL_NONE) and (Obj.FSimPoolTailIdx < 0) then
             begin
               if gSimPoolTailCount >= Length(gSimPoolTailObjs) then
               begin
                 SetLength(gSimPoolTailObjs, gSimPoolTailCount + 256);
+                SetLength(gSimPoolTailModes, Length(gSimPoolTailObjs));
                 SetLength(gSimPoolSerialFlags, Length(gSimPoolTailObjs));
               end;
               gSimPoolTailObjs[gSimPoolTailCount] := Obj;
+              gSimPoolTailModes[gSimPoolTailCount] := TailMode;
+              Obj.FSimPoolTailIdx := gSimPoolTailCount;
               Inc(gSimPoolTailCount);
             end;
           end;
 
         if gSimPoolTailCount > 0 then
         begin
-          { Phase 2 (parallel across worker pool): isolated stationary movement tail +
-            thread-safe per-proxy animation progress with zero shared Master mutation. }
+          { Phase 2 (parallel across worker pool): isolated stationary movement tail,
+            dirty Local/Absolute matrix + direction cache rebuild, and thread-safe
+            per-proxy animation progress for ALL eligible idle, moving, and fighting units. }
+          if SpacePart <> nil then
+            ParentAbsMat := SpacePart.AbsoluteMatrixAsAddress^;
           PoolCtx.Objs := PSimPoolObjArray(@gSimPoolTailObjs[0]);
+          PoolCtx.TailModes := PSimPoolFlagArray(@gSimPoolTailModes[0]);
           PoolCtx.SerialFlags := PSimPoolFlagArray(@gSimPoolSerialFlags[0]);
           PoolCtx.Times := FProgressTimes;
-          PoolCtx.TimeFactor := GetDateTimeManager.GetCurrentIntervalFactor;
+          PoolCtx.TimeFactor := TimeFactor;
+          PoolCtx.SpacePart := SpacePart;
+          PoolCtx.ParentAbsMat := ParentAbsMat;
           if gSimPoolTailCount >= 128 then
             FramePoolParallelFor(gSimPoolTailCount, 64, @SimPoolTailWorker, @PoolCtx)
           else
@@ -2105,19 +2272,37 @@ begin
             Flag := gSimPoolSerialFlags[I];
             if Flag = 0 then Continue;
             Obj := gSimPoolTailObjs[I];
-            if (Obj = nil) or (not Obj.FActive) or (FProgressTimes.NewTime <= Obj.FLastStateTime) then
+            if (Obj = nil) or (not Obj.FActive) then
               Continue;
-            if Flag = 1 then
+            if Flag = 3 then
+              Obj.FActor.DoProgressFrameAnimation(FProgressTimes)
+            else if FProgressTimes.NewTime > Obj.FLastStateTime then
             begin
-              Obj.FActor.DoProgressFrameAnimation(FProgressTimes);
-              Obj.FLastStateTime := FProgressTimes.NewTime;
-            end
-            else
-              Obj.FinishPlayerProgressTailSerial(FProgressTimes);
+              if Flag = 1 then
+              begin
+                Obj.FActor.DoProgressFrameAnimation(FProgressTimes);
+                Obj.FLastStateTime := FProgressTimes.NewTime;
+              end
+              else
+                Obj.FinishPlayerProgressTailSerial(FProgressTimes);
+            end;
           end;
         end;
       finally
+        for I := 0 to gSimPoolTailCount - 1 do
+          if gSimPoolTailObjs[I] <> nil then
+          begin
+            gSimPoolTailObjs[I].FSimPoolTailIdx := -1;
+            gSimPoolTailObjs[I] := nil;
+          end;
+        for I := 0 to gMovePrepCount - 1 do
+          if gMovePrepObjs[I] <> nil then
+          begin
+            gMovePrepObjs[I].FSimPoolPrepIdx := -1;
+            gMovePrepObjs[I] := nil;
+          end;
         gSimPoolTailCount := 0;
+        gMovePrepCount := 0;
         gSimPoolSection := nil;
         gSimPoolActive := False;
       end;
@@ -4594,6 +4779,9 @@ initialization
 {$IFDEF FAST_UNIT_RESPONSE_WIN64}
 finalization
   SetLength(gSimPoolTailObjs, 0);
+  SetLength(gSimPoolTailModes, 0);
   SetLength(gSimPoolSerialFlags, 0);
+  SetLength(gMovePrepObjs, 0);
+  SetLength(gMovePrepResults, 0);
 {$ENDIF}
 end.

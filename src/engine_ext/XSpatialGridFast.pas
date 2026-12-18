@@ -243,6 +243,9 @@ type
     FUnitKindMask: TSpatialLongWordArray;
     FUnitObjPtr: TSpatialPointerArray;
     FUnitBoundRad: TSpatialSingleArray;
+    {$IFDEF FPC}{$IFNDEF LINUX}
+    FUnitCellIdx: TSpatialLongIntArray;
+    {$ENDIF}{$ENDIF}
 
     { Reusable scratch buffers for deterministic UnitId / slot sorting }
     FQueryScratch: TSpatialLongIntArray;
@@ -640,8 +643,286 @@ function RunSpatialGridFastSelfTest(out Report: string): Boolean;
 
 implementation
 
+{$IFDEF FPC}{$IFNDEF LINUX}
+uses
+  XBatchRenderer, XPortSettings;
+{$ENDIF}{$ENDIF}
+
 const
   SORT_INSERTION_THRESHOLD = 24;
+  {$IFDEF FPC}{$IFNDEF LINUX}
+  SPATIAL_PARALLEL_REBUILD_MIN = 1024;
+  {$ENDIF}{$ENDIF}
+
+{$IFDEF FPC}{$IFNDEF LINUX}
+type
+  TSpatialMaxRadSlot = record
+    MaxRad: Single;
+    Pad: array[0..59] of Byte; { 64-byte cache-line isolation per worker }
+  end;
+
+  PSpatialRebuildCtx = ^TSpatialRebuildCtx;
+  TSpatialRebuildCtx = record
+    UnitsBasic: PSpatialUnitInputBuf;
+    UnitsEx: PSpatialUnitInputExBuf;
+    Count: LongInt;
+    GridWidth: LongInt;
+    GridHeight: LongInt;
+    MinX: Single;
+    MinY: Single;
+    InvCell: Single;
+    pCellHead: PSpatialLongIntBuf;
+    pCellTeamMask: PSpatialLongWordBuf;
+    pCellFlagsOr: PSpatialLongWordBuf;
+    pCellKindMask: PSpatialLongWordBuf;
+    pUnitNext: PSpatialLongIntBuf;
+    pUnitId: PSpatialLongIntBuf;
+    pUnitCellIdx: PSpatialLongIntBuf;
+    pPosX: PSpatialSingleBuf;
+    pPosY: PSpatialSingleBuf;
+    pBoundRad: PSpatialSingleBuf;
+    pTeam: PSpatialByteBuf;
+    pFlags: PSpatialLongWordBuf;
+    pKindMask: PSpatialLongWordBuf;
+    pObjPtr: PSpatialPointerBuf;
+    WorkerMaxRad: array[0..FRAME_POOL_MAX_WORKERS] of TSpatialMaxRadSlot;
+  end;
+
+procedure SpatialPrepBasicWorker(StartIdx, EndIdx, WorkerIdx: Integer; Context: Pointer);
+var
+  Ctx: PSpatialRebuildCtx;
+  I, CX, CY, GW, GH: LongInt;
+  MinXLoc, MinYLoc, InvCell, RelX, RelY: Single;
+  Src: PSpatialUnitInput;
+  pUnitId, pUnitCellIdx: PSpatialLongIntBuf;
+  pPosX, pPosY, pBoundRad: PSpatialSingleBuf;
+  pTeam: PSpatialByteBuf;
+  pFlags, pKindMask: PSpatialLongWordBuf;
+  pObjPtr: PSpatialPointerBuf;
+  T: Byte;
+begin
+  Ctx := PSpatialRebuildCtx(Context);
+  GW := Ctx^.GridWidth;
+  GH := Ctx^.GridHeight;
+  MinXLoc := Ctx^.MinX;
+  MinYLoc := Ctx^.MinY;
+  InvCell := Ctx^.InvCell;
+  pUnitId := Ctx^.pUnitId;
+  pUnitCellIdx := Ctx^.pUnitCellIdx;
+  pPosX := Ctx^.pPosX;
+  pPosY := Ctx^.pPosY;
+  pBoundRad := Ctx^.pBoundRad;
+  pTeam := Ctx^.pTeam;
+  pFlags := Ctx^.pFlags;
+  pKindMask := Ctx^.pKindMask;
+  pObjPtr := Ctx^.pObjPtr;
+
+  Src := @Ctx^.UnitsBasic^[StartIdx];
+  for I := StartIdx to EndIdx - 1 do
+  begin
+    RelX := (Src^.PosX - MinXLoc) * InvCell;
+    if RelX <= 0.0 then
+      CX := 0
+    else
+    begin
+      CX := Trunc(RelX);
+      if CX >= GW then
+        CX := GW - 1;
+    end;
+
+    RelY := (Src^.PosY - MinYLoc) * InvCell;
+    if RelY <= 0.0 then
+      CY := 0
+    else
+    begin
+      CY := Trunc(RelY);
+      if CY >= GH then
+        CY := GH - 1;
+    end;
+
+    pUnitCellIdx^[I] := CY * GW + CX;
+
+    T := Src^.Team;
+    if T >= SPATIAL_MAX_TEAMS then
+      T := SPATIAL_MAX_TEAMS - 1;
+
+    pUnitId^[I] := Src^.UnitId;
+    pPosX^[I] := Src^.PosX;
+    pPosY^[I] := Src^.PosY;
+    pTeam^[I] := T;
+    pFlags^[I] := Src^.Flags;
+    pKindMask^[I] := SPATIAL_KIND_MASK_ALL;
+    pObjPtr^[I] := nil;
+    pBoundRad^[I] := 0.0;
+    Inc(Src);
+  end;
+end;
+
+procedure SpatialBinBasicWorker(StartIdx, EndIdx, WorkerIdx: Integer; Context: Pointer);
+var
+  Ctx: PSpatialRebuildCtx;
+  CellStart, CellCount, I, Cnt, CellIdx: LongInt;
+  pCellHead, pUnitNext, pUnitCellIdx: PSpatialLongIntBuf;
+  pCellTeamMask, pCellFlagsOr, pCellKindMask, pFlags: PSpatialLongWordBuf;
+  pTeam: PSpatialByteBuf;
+begin
+  Ctx := PSpatialRebuildCtx(Context);
+  CellStart := StartIdx;
+  CellCount := EndIdx - StartIdx;
+  if CellCount <= 0 then
+    Exit;
+
+  pCellHead := Ctx^.pCellHead;
+  pCellTeamMask := Ctx^.pCellTeamMask;
+  pCellFlagsOr := Ctx^.pCellFlagsOr;
+  pCellKindMask := Ctx^.pCellKindMask;
+  pUnitNext := Ctx^.pUnitNext;
+  pUnitCellIdx := Ctx^.pUnitCellIdx;
+  pTeam := Ctx^.pTeam;
+  pFlags := Ctx^.pFlags;
+  Cnt := Ctx^.Count;
+
+  FillChar(pCellHead^[CellStart], CellCount * SizeOf(LongInt), $FF);
+  FillChar(pCellTeamMask^[CellStart], CellCount * SizeOf(LongWord), 0);
+  FillChar(pCellFlagsOr^[CellStart], CellCount * SizeOf(LongWord), 0);
+  FillChar(pCellKindMask^[CellStart], CellCount * SizeOf(LongWord), 0);
+
+  for I := 0 to Cnt - 1 do
+  begin
+    CellIdx := pUnitCellIdx^[I];
+    if LongWord(CellIdx - CellStart) < LongWord(CellCount) then
+    begin
+      pUnitNext^[I] := pCellHead^[CellIdx];
+      pCellHead^[CellIdx] := I;
+      pCellTeamMask^[CellIdx] := pCellTeamMask^[CellIdx] or (LongWord(1) shl pTeam^[I]);
+      pCellFlagsOr^[CellIdx] := pCellFlagsOr^[CellIdx] or pFlags^[I];
+      pCellKindMask^[CellIdx] := SPATIAL_KIND_MASK_ALL;
+    end;
+  end;
+end;
+
+procedure SpatialPrepExWorker(StartIdx, EndIdx, WorkerIdx: Integer; Context: Pointer);
+var
+  Ctx: PSpatialRebuildCtx;
+  I, CX, CY, GW, GH: LongInt;
+  MinXLoc, MinYLoc, InvCell, RelX, RelY, BRad, LocalMaxRad: Single;
+  Src: PSpatialUnitInputEx;
+  pUnitId, pUnitCellIdx: PSpatialLongIntBuf;
+  pPosX, pPosY, pBoundRad: PSpatialSingleBuf;
+  pTeam: PSpatialByteBuf;
+  pFlags, pKindMask: PSpatialLongWordBuf;
+  pObjPtr: PSpatialPointerBuf;
+  T: Byte;
+begin
+  Ctx := PSpatialRebuildCtx(Context);
+  GW := Ctx^.GridWidth;
+  GH := Ctx^.GridHeight;
+  MinXLoc := Ctx^.MinX;
+  MinYLoc := Ctx^.MinY;
+  InvCell := Ctx^.InvCell;
+  pUnitId := Ctx^.pUnitId;
+  pUnitCellIdx := Ctx^.pUnitCellIdx;
+  pPosX := Ctx^.pPosX;
+  pPosY := Ctx^.pPosY;
+  pBoundRad := Ctx^.pBoundRad;
+  pTeam := Ctx^.pTeam;
+  pFlags := Ctx^.pFlags;
+  pKindMask := Ctx^.pKindMask;
+  pObjPtr := Ctx^.pObjPtr;
+  LocalMaxRad := 0.0;
+
+  Src := @Ctx^.UnitsEx^[StartIdx];
+  for I := StartIdx to EndIdx - 1 do
+  begin
+    RelX := (Src^.PosX - MinXLoc) * InvCell;
+    if RelX <= 0.0 then
+      CX := 0
+    else
+    begin
+      CX := Trunc(RelX);
+      if CX >= GW then
+        CX := GW - 1;
+    end;
+
+    RelY := (Src^.PosY - MinYLoc) * InvCell;
+    if RelY <= 0.0 then
+      CY := 0
+    else
+    begin
+      CY := Trunc(RelY);
+      if CY >= GH then
+        CY := GH - 1;
+    end;
+
+    pUnitCellIdx^[I] := CY * GW + CX;
+
+    T := Src^.Team;
+    if T >= SPATIAL_MAX_TEAMS then
+      T := SPATIAL_MAX_TEAMS - 1;
+
+    BRad := Src^.BoundRad;
+    if BRad < 0.0 then
+      BRad := 0.0;
+    if BRad > LocalMaxRad then
+      LocalMaxRad := BRad;
+
+    pUnitId^[I] := Src^.UnitId;
+    pPosX^[I] := Src^.PosX;
+    pPosY^[I] := Src^.PosY;
+    pTeam^[I] := T;
+    pFlags^[I] := Src^.Flags;
+    pKindMask^[I] := Src^.KindMask;
+    pObjPtr^[I] := Src^.ObjPtr;
+    pBoundRad^[I] := BRad;
+    Inc(Src);
+  end;
+  Ctx^.WorkerMaxRad[WorkerIdx].MaxRad := LocalMaxRad;
+end;
+
+procedure SpatialBinExWorker(StartIdx, EndIdx, WorkerIdx: Integer; Context: Pointer);
+var
+  Ctx: PSpatialRebuildCtx;
+  CellStart, CellCount, I, Cnt, CellIdx: LongInt;
+  pCellHead, pUnitNext, pUnitCellIdx: PSpatialLongIntBuf;
+  pCellTeamMask, pCellFlagsOr, pCellKindMask, pFlags, pKindMask: PSpatialLongWordBuf;
+  pTeam: PSpatialByteBuf;
+begin
+  Ctx := PSpatialRebuildCtx(Context);
+  CellStart := StartIdx;
+  CellCount := EndIdx - StartIdx;
+  if CellCount <= 0 then
+    Exit;
+
+  pCellHead := Ctx^.pCellHead;
+  pCellTeamMask := Ctx^.pCellTeamMask;
+  pCellFlagsOr := Ctx^.pCellFlagsOr;
+  pCellKindMask := Ctx^.pCellKindMask;
+  pUnitNext := Ctx^.pUnitNext;
+  pUnitCellIdx := Ctx^.pUnitCellIdx;
+  pTeam := Ctx^.pTeam;
+  pFlags := Ctx^.pFlags;
+  pKindMask := Ctx^.pKindMask;
+  Cnt := Ctx^.Count;
+
+  FillChar(pCellHead^[CellStart], CellCount * SizeOf(LongInt), $FF);
+  FillChar(pCellTeamMask^[CellStart], CellCount * SizeOf(LongWord), 0);
+  FillChar(pCellFlagsOr^[CellStart], CellCount * SizeOf(LongWord), 0);
+  FillChar(pCellKindMask^[CellStart], CellCount * SizeOf(LongWord), 0);
+
+  for I := 0 to Cnt - 1 do
+  begin
+    CellIdx := pUnitCellIdx^[I];
+    if LongWord(CellIdx - CellStart) < LongWord(CellCount) then
+    begin
+      pUnitNext^[I] := pCellHead^[CellIdx];
+      pCellHead^[CellIdx] := I;
+      pCellTeamMask^[CellIdx] := pCellTeamMask^[CellIdx] or (LongWord(1) shl pTeam^[I]);
+      pCellFlagsOr^[CellIdx] := pCellFlagsOr^[CellIdx] or pFlags^[I];
+      pCellKindMask^[CellIdx] := pCellKindMask^[CellIdx] or pKindMask^[I];
+    end;
+  end;
+end;
+{$ENDIF}{$ENDIF}
 
 {===============================================================================
   Internal Utilities (Locale-Invariant Formatting, Deterministic Sorting & RNG)
@@ -1060,6 +1341,9 @@ begin
   FUnitKindMask := nil;
   FUnitObjPtr := nil;
   FUnitBoundRad := nil;
+  {$IFDEF FPC}{$IFNDEF LINUX}
+  FUnitCellIdx := nil;
+  {$ENDIF}{$ENDIF}
   FQueryScratch := nil;
   FQueryScratchAux := nil;
   inherited Destroy;
@@ -1087,6 +1371,9 @@ begin
   SetLength(FUnitKindMask, NewCap);
   SetLength(FUnitObjPtr, NewCap);
   SetLength(FUnitBoundRad, NewCap);
+  {$IFDEF FPC}{$IFNDEF LINUX}
+  SetLength(FUnitCellIdx, NewCap);
+  {$ENDIF}{$ENDIF}
   FCapacity := NewCap;
   Inc(FHeapReallocations);
 end;
@@ -1274,11 +1561,16 @@ var
   pObjPtr: PSpatialPointerBuf;
   T: Byte;
   FVal: LongWord;
+  {$IFDEF FPC}{$IFNDEF LINUX}
+  Ctx: TSpatialRebuildCtx;
+  {$ENDIF}{$ENDIF}
 begin
-  Clear;
   Inc(FTotalRebuilds);
   if (UnitsPtr = nil) or (ACount <= 0) then
+  begin
+    Clear;
     Exit;
+  end;
 
   if ACount > FCapacity then
     EnsureUnitCapacity(ACount);
@@ -1303,6 +1595,40 @@ begin
   pObjPtr := @FUnitObjPtr[0];
   pBoundRad := @FUnitBoundRad[0];
 
+  {$IFDEF FPC}{$IFNDEF LINUX}
+  if (ACount >= SPATIAL_PARALLEL_REBUILD_MIN) and gPortSettings.MtSimPool then
+  begin
+    Ctx.UnitsBasic := PSpatialUnitInputBuf(UnitsPtr);
+    Ctx.UnitsEx := nil;
+    Ctx.Count := ACount;
+    Ctx.GridWidth := GW;
+    Ctx.GridHeight := GH;
+    Ctx.MinX := MinXLoc;
+    Ctx.MinY := MinYLoc;
+    Ctx.InvCell := InvCell;
+    Ctx.pCellHead := pCellHead;
+    Ctx.pCellTeamMask := pCellTeamMask;
+    Ctx.pCellFlagsOr := pCellFlagsOr;
+    Ctx.pCellKindMask := pCellKindMask;
+    Ctx.pUnitNext := pUnitNext;
+    Ctx.pUnitId := pUnitId;
+    Ctx.pUnitCellIdx := @FUnitCellIdx[0];
+    Ctx.pPosX := pPosX;
+    Ctx.pPosY := pPosY;
+    Ctx.pBoundRad := pBoundRad;
+    Ctx.pTeam := pTeam;
+    Ctx.pFlags := pFlags;
+    Ctx.pKindMask := pKindMask;
+    Ctx.pObjPtr := pObjPtr;
+    FramePoolParallelFor(ACount, 256, @SpatialPrepBasicWorker, @Ctx);
+    FramePoolParallelFor(FTotalCells, 64, @SpatialBinBasicWorker, @Ctx);
+    FMaxUnitBoundRad := 0.0;
+    FUnitCount := ACount;
+    Exit;
+  end;
+  {$ENDIF}{$ENDIF}
+
+  Clear;
   Src := UnitsPtr;
   for I := 0 to ACount - 1 do
   begin
@@ -1385,11 +1711,17 @@ var
   pObjPtr: PSpatialPointerBuf;
   T: Byte;
   FVal, KVal: LongWord;
+  {$IFDEF FPC}{$IFNDEF LINUX}
+  Ctx: TSpatialRebuildCtx;
+  WIdx: Integer;
+  {$ENDIF}{$ENDIF}
 begin
-  Clear;
   Inc(FTotalRebuilds);
   if (UnitsPtr = nil) or (ACount <= 0) then
+  begin
+    Clear;
     Exit;
+  end;
 
   if ACount > FCapacity then
     EnsureUnitCapacity(ACount);
@@ -1415,6 +1747,45 @@ begin
   pObjPtr := @FUnitObjPtr[0];
   pBoundRad := @FUnitBoundRad[0];
 
+  {$IFDEF FPC}{$IFNDEF LINUX}
+  if (ACount >= SPATIAL_PARALLEL_REBUILD_MIN) and gPortSettings.MtSimPool then
+  begin
+    Ctx.UnitsBasic := nil;
+    Ctx.UnitsEx := PSpatialUnitInputExBuf(UnitsPtr);
+    Ctx.Count := ACount;
+    Ctx.GridWidth := GW;
+    Ctx.GridHeight := GH;
+    Ctx.MinX := MinXLoc;
+    Ctx.MinY := MinYLoc;
+    Ctx.InvCell := InvCell;
+    Ctx.pCellHead := pCellHead;
+    Ctx.pCellTeamMask := pCellTeamMask;
+    Ctx.pCellFlagsOr := pCellFlagsOr;
+    Ctx.pCellKindMask := pCellKindMask;
+    Ctx.pUnitNext := pUnitNext;
+    Ctx.pUnitId := pUnitId;
+    Ctx.pUnitCellIdx := @FUnitCellIdx[0];
+    Ctx.pPosX := pPosX;
+    Ctx.pPosY := pPosY;
+    Ctx.pBoundRad := pBoundRad;
+    Ctx.pTeam := pTeam;
+    Ctx.pFlags := pFlags;
+    Ctx.pKindMask := pKindMask;
+    Ctx.pObjPtr := pObjPtr;
+    for WIdx := 0 to FRAME_POOL_MAX_WORKERS do
+      Ctx.WorkerMaxRad[WIdx].MaxRad := 0.0;
+    FramePoolParallelFor(ACount, 256, @SpatialPrepExWorker, @Ctx);
+    FramePoolParallelFor(FTotalCells, 64, @SpatialBinExWorker, @Ctx);
+    for WIdx := 0 to FRAME_POOL_MAX_WORKERS do
+      if Ctx.WorkerMaxRad[WIdx].MaxRad > MaxRad then
+        MaxRad := Ctx.WorkerMaxRad[WIdx].MaxRad;
+    FMaxUnitBoundRad := MaxRad;
+    FUnitCount := ACount;
+    Exit;
+  end;
+  {$ENDIF}{$ENDIF}
+
+  Clear;
   Src := UnitsPtr;
   for I := 0 to ACount - 1 do
   begin
@@ -4515,7 +4886,7 @@ begin
       UX := ClusterX[ClusterIdx] + Cos(Angle) * Dist;
       UY := ClusterY[ClusterIdx] + Sin(Angle) * Dist;
       if (XorShiftNext(Rng) mod 5) = 0 then
-        Flags := UNIT_FLAG_ALIVE or UNIT_FLAG_BUILDING or UNIT_FLAG_ATTACKABLE
+        Flags := UNIT_FLAG_ALIVE or XSpatialGridFast.UNIT_FLAG_BUILDING or UNIT_FLAG_ATTACKABLE
       else
         Flags := UNIT_FLAG_ALIVE or UNIT_FLAG_PEASANT or UNIT_FLAG_ATTACKABLE or
                  UNIT_FLAG_SELECTABLE or UNIT_FLAG_IDLE;
@@ -5111,10 +5482,10 @@ begin
       0: begin UKind := SPATIAL_KIND_INFANTRY;  BRad := 0.5; end;
       1: begin UKind := SPATIAL_KIND_CAVALRY;   BRad := 0.9; end;
       2: begin UKind := SPATIAL_KIND_ARTILLERY; BRad := 1.4; UFlags := UFlags or UNIT_FLAG_ARTILLERY; end;
-      3: begin UKind := SPATIAL_KIND_BUILDING;  BRad := 4.5; UFlags := UFlags or UNIT_FLAG_BUILDING; end;
+      3: begin UKind := SPATIAL_KIND_BUILDING;  BRad := 4.5; UFlags := UFlags or XSpatialGridFast.UNIT_FLAG_BUILDING; end;
       4: begin UKind := SPATIAL_KIND_PEASANT;   BRad := 0.4; UFlags := UFlags or UNIT_FLAG_PEASANT; end;
     else
-      begin UKind := SPATIAL_KIND_TOWER or SPATIAL_KIND_BUILDING; BRad := 3.0; UFlags := UFlags or UNIT_FLAG_BUILDING; end;
+      begin UKind := SPATIAL_KIND_TOWER or SPATIAL_KIND_BUILDING; BRad := 3.0; UFlags := UFlags or XSpatialGridFast.UNIT_FLAG_BUILDING; end;
     end;
     UnitsEx[I].UnitId := 50000 + I;
     UnitsEx[I].PosX := -15.0 + XorShiftFloat01(Rng) * 542.0;
@@ -5405,9 +5776,9 @@ begin
         Filter.RequiredFlags := UNIT_FLAG_ALIVE;
 
       if (I mod 4) = 0 then
-        Filter.ExcludedFlags := UNIT_FLAG_BUILDING
+        Filter.ExcludedFlags := XSpatialGridFast.UNIT_FLAG_BUILDING
       else
-        Filter.ExcludedFlags := UNIT_FLAG_NONE;
+        Filter.ExcludedFlags := XSpatialGridFast.UNIT_FLAG_NONE;
 
       if (I mod 2) = 0 then
         Filter.ExcludeUnitId := Units[XorShiftNext(Rng) mod LongWord(TEST_UNITS)].UnitId

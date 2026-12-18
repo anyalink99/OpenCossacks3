@@ -258,11 +258,355 @@ type
 
 implementation
 
-uses {$IFDEF FPC}GraphType, IntfGraphics,{$ENDIF} XTypes, XProject, XTile, XCliff, SysUtils, Math, OSWGeometry, XTerrainBorders, XTerrainData, XTerrainDataLite, XHeightField, XSpacePartition, XSeasonType, XLightPatterns, XMath, XDecal, XTrackNode, XSchemeObject, XCastleCollection, XWallConstructor, OSWScene, debug, OSWApplicationFileIO, OSWOpenGL, XWorldViewer, XWorld;
+{$IFDEF FPC}
+  {$IFNDEF LINUX}
+    {$DEFINE MAPGEN_FPC_WIN}
+  {$ENDIF}
+{$ENDIF}
+
+uses {$IFDEF FPC}GraphType, IntfGraphics,{$ENDIF} XTypes, XProject, XTile, XCliff, SysUtils, Math, OSWGeometry, XTerrainBorders, XTerrainData, XTerrainDataLite, XHeightField, XSpacePartition, XSeasonType, XLightPatterns, XMath, XDecal, XTrackNode, XSchemeObject, XCastleCollection, XWallConstructor, OSWScene, debug, OSWApplicationFileIO, OSWOpenGL, XWorldViewer, XWorld{$IFDEF MAPGEN_FPC_WIN}, XBatchRenderer, XPortSettings{$ENDIF};
 
 type
   PMapGenSingleArray = ^TMapGenSingleArray;
   TMapGenSingleArray = array[0..MaxInt div SizeOf(Single) - 1] of Single;
+  PMapGenIntArray = ^TMapGenIntArray;
+  TMapGenIntArray = array[0..MaxInt div SizeOf(Integer) - 1] of Integer;
+
+{$IFDEF MAPGEN_FPC_WIN}
+type
+  PMapGenHeightMap = ^TXHeightMap;
+
+  PMapGenHillsCtx = ^TMapGenHillsCtx;
+  TMapGenHillsCtx = record
+    Gen: TXMapGenerator;
+    MapHeight: Integer;
+    PtCount: Integer;
+    PtX: PMapGenSingleArray;
+    PtY: PMapGenSingleArray;
+    PtZ: PMapGenSingleArray;
+  end;
+
+  PMapGenCombineCtx = ^TMapGenCombineCtx;
+  TMapGenCombineCtx = record
+    Gen: TXMapGenerator;
+    MapWidth: Integer;
+    LimY: Integer;
+    FirstCell: Integer;
+    LastCell: Integer;
+    CellCount: Integer;
+    CellYTable: PMapGenIntArray;
+  end;
+
+  PMapGenOffsetCtx = ^TMapGenOffsetCtx;
+  TMapGenOffsetCtx = record
+    Gen: TXMapGenerator;
+    Grid: PMapGenHeightMap;
+    Source: PMapGenHeightMap;
+    MapWidth: Integer;
+    MapHeight: Integer;
+  end;
+
+  PMapGenMinHeightCtx = ^TMapGenMinHeightCtx;
+  TMapGenMinHeightCtx = record
+    Gen: TXMapGenerator;
+    MapHeight: Integer;
+    WorkerMins: array[0..FRAME_POOL_MAX_WORKERS] of Single;
+  end;
+
+  PMapGenAngleCtx = ^TMapGenAngleCtx;
+  TMapGenAngleCtx = record
+    Gen: TXMapGenerator;
+    MapHeight: Integer;
+  end;
+
+  PMapGenCopyHeightCtx = ^TMapGenCopyHeightCtx;
+  TMapGenCopyHeightCtx = record
+    Gen: TXMapGenerator;
+    TD: TXTerrainData;
+    TerrainHeight: Integer;
+    OffsetX: Integer;
+    OffsetY: Integer;
+  end;
+
+  PMapGenCopyTileCtx = ^TMapGenCopyTileCtx;
+  TMapGenCopyTileCtx = record
+    Gen: TXMapGenerator;
+    TD: TXTerrainData;
+    TerrainHeight: Integer;
+    BorderOffset: Integer;
+  end;
+
+function MapGenUseParallel: Boolean; inline;
+begin
+  Result := gPortSettings.FastParserAndIO or gPortSettings.MtSimPool;
+end;
+
+procedure MapGenHillsWorker(StartIdx, EndIdx, WorkerIdx: Integer; Context: Pointer);
+var
+  Ctx: PMapGenHillsCtx;
+  Gen: TXMapGenerator;
+  X, Y, I, PtCount, MapH: Integer;
+  Distance, Closest, SecondClosest, PointHeight, FX, FY, DX, DY, DXSq: Single;
+  PtX, PtY, PtZ, HillCol: PMapGenSingleArray;
+  PtDXSq: array of Single;
+begin
+  if WorkerIdx < 0 then Exit;
+  Ctx := PMapGenHillsCtx(Context);
+  Gen := Ctx^.Gen;
+  PtCount := Ctx^.PtCount;
+  MapH := Ctx^.MapHeight;
+  PtX := Ctx^.PtX;
+  PtY := Ctx^.PtY;
+  PtZ := Ctx^.PtZ;
+  SetLength(PtDXSq, PtCount);
+  PointHeight := 0;
+  for X := StartIdx to EndIdx - 1 do
+  begin
+    FX := X;
+    for I := 0 to PtCount - 1 do
+    begin
+      DX := PtX^[I] - FX;
+      PtDXSq[I] := DX * DX;
+    end;
+    HillCol := @Gen.HillsHeight[X, 0];
+    for Y := 0 to MapH do
+    begin
+      FY := Y;
+      Closest := MaxInt;
+      SecondClosest := MaxInt;
+      for I := PtCount - 1 downto 0 do
+      begin
+        DXSq := PtDXSq[I];
+        if DXSq >= SecondClosest then Continue;
+        DY := PtY^[I] - FY;
+        Distance := DXSq + DY * DY;
+        if Distance < Closest then
+        begin
+          SecondClosest := Closest;
+          Closest := Distance;
+          PointHeight := PtZ^[I];
+        end
+        else if Distance < SecondClosest then
+          SecondClosest := Distance;
+      end;
+      HillCol^[Y] := (SecondClosest - Closest) * PointHeight;
+    end;
+  end;
+end;
+
+procedure MapGenCombineWorker(StartIdx, EndIdx, WorkerIdx: Integer; Context: Pointer);
+var
+  Ctx: PMapGenCombineCtx;
+  Gen: TXMapGenerator;
+  X, Y, CellX, CellY, LimY, FirstCell, LastCell, CellCount, MapW: Integer;
+  BaseWeight, HillWeight: Single;
+  BaseCol, HillCol: PMapGenSingleArray;
+  CellYTable: PMapGenIntArray;
+begin
+  if WorkerIdx < 0 then Exit;
+  Ctx := PMapGenCombineCtx(Context);
+  Gen := Ctx^.Gen;
+  MapW := Ctx^.MapWidth;
+  LimY := Ctx^.LimY;
+  FirstCell := Ctx^.FirstCell;
+  LastCell := Ctx^.LastCell;
+  CellCount := Ctx^.CellCount;
+  CellYTable := Ctx^.CellYTable;
+  for X := StartIdx to EndIdx - 1 do
+  begin
+    CellX := FirstCell + Math.Floor(X / (MapW / CellCount));
+    if CellX > LastCell then CellX := LastCell;
+    BaseCol := @Gen.BaseHeight[X, 0];
+    HillCol := @Gen.HillsHeight[X, 0];
+    for Y := 0 to LimY do
+    begin
+      CellY := CellYTable^[Y];
+      BaseWeight := Gen.TerrainCells[CellX, CellY].GlobalMixFactor;
+      HillWeight := Gen.TerrainCells[CellX, CellY].LocalMixFactor;
+      BaseCol^[Y] := BaseWeight * BaseCol^[Y] + HillWeight * HillCol^[Y];
+    end;
+  end;
+end;
+
+procedure MapGenOffsetWorker(StartIdx, EndIdx, WorkerIdx: Integer; Context: Pointer);
+var
+  Ctx: PMapGenOffsetCtx;
+  Gen: TXMapGenerator;
+  GridPtr, SourcePtr: PMapGenHeightMap;
+  X, Y, MapW, MapH, SourceX, SourceY, NextX, NextY: Integer;
+  PX, PY, SX, SY, RowHeight, ColumnHeight, BlendX, BlendY: Single;
+  GridCol, HillsCol, NoiseCol: PMapGenSingleArray;
+begin
+  if WorkerIdx < 0 then Exit;
+  Ctx := PMapGenOffsetCtx(Context);
+  Gen := Ctx^.Gen;
+  GridPtr := Ctx^.Grid;
+  SourcePtr := Ctx^.Source;
+  MapW := Ctx^.MapWidth;
+  MapH := Ctx^.MapHeight;
+  for X := StartIdx to EndIdx - 1 do
+  begin
+    PX := X;
+    GridCol := @GridPtr^[X, 0];
+    HillsCol := @Gen.Hills[X, 0];
+    NoiseCol := @Gen.Noise[X, 0];
+    for Y := 0 to MapH - 1 do
+    begin
+      PY := Y;
+      SX := PX + HillsCol^[Y];
+      SY := PY + NoiseCol^[Y];
+      if (SX >= 0) and (SY >= 0) and (SX < MapW - 1) and (SY < MapH - 1) then
+      begin
+        SourceX := Math.Floor(SX);
+        SourceY := Math.Floor(SY);
+        NextX := SourceX + 1;
+        NextY := SourceY + 1;
+        BlendX := SX - SourceX;
+        BlendY := SY - SourceY;
+        RowHeight := OSWGeometry.Lerp(SourcePtr^[SourceX, SourceY], SourcePtr^[NextX, SourceY], BlendX);
+        ColumnHeight := OSWGeometry.Lerp(SourcePtr^[SourceX, SourceY], SourcePtr^[SourceX, NextY], BlendY);
+        GridCol^[Y] := OSWGeometry.Lerp(RowHeight, ColumnHeight, 0.5);
+      end;
+    end;
+  end;
+end;
+
+procedure MapGenMinHeightWorker(StartIdx, EndIdx, WorkerIdx: Integer; Context: Pointer);
+var
+  Ctx: PMapGenMinHeightCtx;
+  Gen: TXMapGenerator;
+  X, Y, MapH: Integer;
+  LocalMin, V: Single;
+  ElevCol: PMapGenSingleArray;
+begin
+  Ctx := PMapGenMinHeightCtx(Context);
+  Gen := Ctx^.Gen;
+  MapH := Ctx^.MapHeight;
+  LocalMin := 3.4e38;
+  for X := StartIdx to EndIdx - 1 do
+  begin
+    ElevCol := @Gen.Elevation[X, 0];
+    for Y := 0 to MapH - 1 do
+    begin
+      V := ElevCol^[Y];
+      if V < LocalMin then
+        LocalMin := V;
+    end;
+  end;
+  if (WorkerIdx >= 0) and (WorkerIdx <= FRAME_POOL_MAX_WORKERS) then
+    Ctx^.WorkerMins[WorkerIdx] := LocalMin;
+end;
+
+procedure MapGenAngleWorker(StartIdx, EndIdx, WorkerIdx: Integer; Context: Pointer);
+var
+  Ctx: PMapGenAngleCtx;
+  Gen: TXMapGenerator;
+  X, Y, MapH: Integer;
+  FirstPoint, SecondPoint, ThirdPoint: TVector3f;
+  Sine, Cosine, FirstSlope, SecondSlope, H00, H10, H01, H11: Single;
+  Normal, FirstEdge, SecondEdge: TVector3f;
+  ElevCol0, ElevCol1, WeightCol: PMapGenSingleArray;
+begin
+  if WorkerIdx < 0 then Exit;
+  Ctx := PMapGenAngleCtx(Context);
+  Gen := Ctx^.Gen;
+  MapH := Ctx^.MapHeight;
+  for X := StartIdx to EndIdx - 1 do
+  begin
+    ElevCol0 := @Gen.Elevation[X, 0];
+    ElevCol1 := @Gen.Elevation[X + 1, 0];
+    WeightCol := @Gen.TileWeights[X, 0];
+    for Y := 0 to MapH - 1 do
+    begin
+      H00 := ElevCol0^[Y];
+      H10 := ElevCol1^[Y];
+      H01 := ElevCol0^[Y + 1];
+      H11 := ElevCol1^[Y + 1];
+      if (H00 = H11) and (H00 = H01) and (H00 = H10) then
+      begin
+        WeightCol^[Y] := 0;
+        Continue;
+      end;
+
+      FirstPoint := AffineVectorMake(X, H00, Y);
+      SecondPoint := AffineVectorMake(X + 1, H11, Y + 1);
+      ThirdPoint := AffineVectorMake(X, H01, Y + 1);
+      FirstEdge := VectorNormalize(VectorSubtract(ThirdPoint, FirstPoint));
+      SecondEdge := VectorNormalize(VectorSubtract(ThirdPoint, SecondPoint));
+      Normal := VectorNormalize(VectorCrossProduct(SecondEdge, FirstEdge));
+      Sine := VectorLength(VectorCrossProduct(Normal, YVector));
+      Cosine := VectorDotProduct(Normal, YVector);
+      FirstSlope := Math.RadToDeg(AngleBySinCos(Sine, Cosine));
+      if FirstSlope > 90 then FirstSlope := 180 - FirstSlope;
+
+      FirstPoint := AffineVectorMake(X, H00, Y);
+      SecondPoint := AffineVectorMake(X + 1, H11, Y + 1);
+      ThirdPoint := AffineVectorMake(X + 1, H10, Y);
+      FirstEdge := VectorNormalize(VectorSubtract(ThirdPoint, FirstPoint));
+      SecondEdge := VectorNormalize(VectorSubtract(ThirdPoint, SecondPoint));
+      Normal := VectorNormalize(VectorCrossProduct(SecondEdge, FirstEdge));
+      Sine := VectorLength(VectorCrossProduct(Normal, YVector));
+      Cosine := VectorDotProduct(Normal, YVector);
+      SecondSlope := Math.RadToDeg(AngleBySinCos(Sine, Cosine));
+      if SecondSlope > 90 then SecondSlope := 180 - SecondSlope;
+
+      WeightCol^[Y] := MaxFloat(FirstSlope, SecondSlope);
+      if WeightCol^[Y] < 0 then WeightCol^[Y] := -WeightCol^[Y];
+    end;
+  end;
+end;
+
+procedure MapGenCopyHeightWorker(StartIdx, EndIdx, WorkerIdx: Integer; Context: Pointer);
+var
+  Ctx: PMapGenCopyHeightCtx;
+  Gen: TXMapGenerator;
+  TD: TXTerrainData;
+  X, Y, TerrH, OffX, OffY: Integer;
+  SrcCol, DstCol: PMapGenSingleArray;
+begin
+  if WorkerIdx < 0 then Exit;
+  Ctx := PMapGenCopyHeightCtx(Context);
+  Gen := Ctx^.Gen;
+  TD := Ctx^.TD;
+  TerrH := Ctx^.TerrainHeight;
+  OffX := Ctx^.OffsetX;
+  OffY := Ctx^.OffsetY;
+  for X := StartIdx to EndIdx - 1 do
+  begin
+    SrcCol := @Gen.Elevation[OffX + X, 0];
+    DstCol := @TD.Heights[X, 0];
+    for Y := 0 to TerrH do
+      DstCol^[TerrH - Y] := SrcCol^[OffY + Y];
+  end;
+end;
+
+procedure MapGenCopyTileWorker(StartIdx, EndIdx, WorkerIdx: Integer; Context: Pointer);
+var
+  Ctx: PMapGenCopyTileCtx;
+  Gen: TXMapGenerator;
+  TD: TXTerrainData;
+  TX, TY, TerrH, BOff, OffX, OffY: Integer;
+begin
+  if WorkerIdx < 0 then Exit;
+  Ctx := PMapGenCopyTileCtx(Context);
+  Gen := Ctx^.Gen;
+  TD := Ctx^.TD;
+  TerrH := Ctx^.TerrainHeight;
+  BOff := Ctx^.BorderOffset;
+  for TX := StartIdx to EndIdx - 1 do
+  begin
+    OffX := BOff + TX;
+    for TY := 0 to TerrH - 1 do
+    begin
+      OffY := BOff + TY;
+      TD.Surfaces[TX, TY].Corners[0, 0] := Gen.SurfaceTiles[OffX, OffY];
+      TD.Surfaces[TX, TY].Corners[0, 1] := Gen.SurfaceTiles[OffX, OffY + 1];
+      TD.Surfaces[TX, TY].Corners[1, 0] := Gen.SurfaceTiles[OffX + 1, OffY];
+      TD.Surfaces[TX, TY].Corners[1, 1] := Gen.SurfaceTiles[OffX + 1, OffY + 1];
+    end;
+  end;
+end;
+{$ENDIF}
 
 {$IFDEF FPC}
 type
@@ -1033,6 +1377,9 @@ var
   PtData: PAffineVectorArray;
   PtX, PtY, PtZ, PtDXSq: array of Single;
   HillCol: PMapGenSingleArray;
+  {$IFDEF MAPGEN_FPC_WIN}
+  HillsCtx: TMapGenHillsCtx;
+  {$ENDIF}
 begin
   PointHeight := 0;
   PtCount := Points.Count;
@@ -1047,13 +1394,26 @@ begin
   SetLength(PtX, PtCount);
   SetLength(PtY, PtCount);
   SetLength(PtZ, PtCount);
-  SetLength(PtDXSq, PtCount);
   for I := 0 to PtCount - 1 do
   begin
     PtX[I] := PtData^[I][0];
     PtY[I] := PtData^[I][1];
     PtZ[I] := PtData^[I][2];
   end;
+  {$IFDEF MAPGEN_FPC_WIN}
+  if MapGenUseParallel and (MapWidth >= 16) and (MapHeight >= 0) then
+  begin
+    HillsCtx.Gen := Self;
+    HillsCtx.MapHeight := MapHeight;
+    HillsCtx.PtCount := PtCount;
+    HillsCtx.PtX := @PtX[0];
+    HillsCtx.PtY := @PtY[0];
+    HillsCtx.PtZ := @PtZ[0];
+    FramePoolParallelFor(MapWidth + 1, 8, @MapGenHillsWorker, @HillsCtx);
+    Exit;
+  end;
+  {$ENDIF}
+  SetLength(PtDXSq, PtCount);
   for X := 0 to MapWidth do
   begin
     FX := X;
@@ -1160,7 +1520,35 @@ var
   CellX, CellY: Integer;
   BaseWeight, HillWeight: Single;
   X, Y: Integer;
+  {$IFDEF MAPGEN_FPC_WIN}
+  LimX, LimY: Integer;
+  CellYTable: array of Integer;
+  CombineCtx: TMapGenCombineCtx;
+  {$ENDIF}
 begin
+  {$IFDEF MAPGEN_FPC_WIN}
+  LimX := MinInteger(MapWidth, Width + MapScale);
+  LimY := MinInteger(MapHeight, Height + MapScale);
+  if MapGenUseParallel and (LimX >= 32) and (LimY >= 0) and (MapHeight > 0) and (GlobalParams.CellCount > 0) then
+  begin
+    SetLength(CellYTable, LimY + 1);
+    for Y := 0 to LimY do
+    begin
+      CellY := GlobalParams.FirstCell + Math.Floor(Y / (MapHeight / GlobalParams.CellCount));
+      if CellY > GlobalParams.LastCell then CellY := GlobalParams.LastCell;
+      CellYTable[Y] := CellY;
+    end;
+    CombineCtx.Gen := Self;
+    CombineCtx.MapWidth := MapWidth;
+    CombineCtx.LimY := LimY;
+    CombineCtx.FirstCell := GlobalParams.FirstCell;
+    CombineCtx.LastCell := GlobalParams.LastCell;
+    CombineCtx.CellCount := GlobalParams.CellCount;
+    CombineCtx.CellYTable := @CellYTable[0];
+    FramePoolParallelFor(LimX + 1, 16, @MapGenCombineWorker, @CombineCtx);
+    Exit;
+  end;
+  {$ENDIF}
   for X := 0 to MapWidth do
     for Y := 0 to MapHeight do
       if (X <= Width + MapScale) and (Y <= Height + MapScale) then
@@ -1877,8 +2265,30 @@ var
   X, Y, SourceX, SourceY, NextY, NextX: Integer;
   PX, PY, SX, SY, RowHeight, ColumnHeight, BlendX, BlendY: Single;
   Source: TXHeightMap;
+  {$IFDEF MAPGEN_FPC_WIN}
+  OffsetCtx: TMapGenOffsetCtx;
+  {$ENDIF}
 begin
   SetLength(Source, High(Grid), High(Grid[0]));
+  {$IFDEF MAPGEN_FPC_WIN}
+  if (MapWidth > 0) and (MapHeight > 0) then
+  begin
+    for X := 0 to MapWidth - 1 do
+      Move(Grid[X, 0], Source[X, 0], MapHeight * SizeOf(Single));
+    if MapGenUseParallel and (MapWidth >= 32) then
+    begin
+      OffsetCtx.Gen := Self;
+      OffsetCtx.Grid := @Grid;
+      OffsetCtx.Source := @Source;
+      OffsetCtx.MapWidth := MapWidth;
+      OffsetCtx.MapHeight := MapHeight;
+      FramePoolParallelFor(MapWidth, 16, @MapGenOffsetWorker, @OffsetCtx);
+      Source := nil;
+      Exit;
+    end;
+  end
+  else
+  {$ENDIF}
   for X := 0 to MapWidth - 1 do
     for Y := 0 to MapHeight - 1 do
       Source[X, Y] := Grid[X, Y];
@@ -2147,6 +2557,9 @@ var
   SP: TXSpacePartition;
   Border, X, Y: Integer;
   FastMainWrite: Boolean;
+  {$IFDEF MAPGEN_FPC_WIN}
+  CopyHeightCtx: TMapGenCopyHeightCtx;
+  {$ENDIF}
 
   procedure WriteBorderGridHeights(Grid: TXTerrainDataLite; OffX, OffY, MaxX, MaxY: Integer);
   var
@@ -2172,6 +2585,18 @@ begin
     begin
       if FastMainWrite then
       begin
+        {$IFDEF MAPGEN_FPC_WIN}
+        if MapGenUseParallel and (TerrainWidth >= 64) and (TerrainHeight >= 0) then
+        begin
+          CopyHeightCtx.Gen := Self;
+          CopyHeightCtx.TD := TD;
+          CopyHeightCtx.TerrainHeight := TerrainHeight;
+          CopyHeightCtx.OffsetX := Border + 1;
+          CopyHeightCtx.OffsetY := Border + 1;
+          FramePoolParallelFor(TerrainWidth + 1, 32, @MapGenCopyHeightWorker, @CopyHeightCtx);
+        end
+        else
+        {$ENDIF}
         for X := 0 to TerrainWidth do
           for Y := 0 to TerrainHeight do
             TD.Heights[X, TerrainHeight - Y] := Elevation[Border + 1 + X, Border + 1 + Y];
@@ -2200,6 +2625,18 @@ begin
   begin
     if FastMainWrite then
     begin
+      {$IFDEF MAPGEN_FPC_WIN}
+      if MapGenUseParallel and (TerrainWidth >= 64) and (TerrainHeight >= 0) then
+      begin
+        CopyHeightCtx.Gen := Self;
+        CopyHeightCtx.TD := TD;
+        CopyHeightCtx.TerrainHeight := TerrainHeight;
+        CopyHeightCtx.OffsetX := 0;
+        CopyHeightCtx.OffsetY := 0;
+        FramePoolParallelFor(TerrainWidth + 1, 32, @MapGenCopyHeightWorker, @CopyHeightCtx);
+      end
+      else
+      {$ENDIF}
       for X := 0 to TerrainWidth do
         for Y := 0 to TerrainHeight do
           TD.Heights[X, TerrainHeight - Y] := Elevation[X, Y];
@@ -2226,6 +2663,9 @@ var
   TD: TXTerrainData;
   TerrainWidth, TerrainHeight, Border: Integer;
   TX, TY: Integer;
+  {$IFDEF MAPGEN_FPC_WIN}
+  CopyTileCtx: TMapGenCopyTileCtx;
+  {$ENDIF}
 
   procedure WriteBorderGridTiles(Grid: TXTerrainDataLite; StartTX, EndTX, StartTY, EndTY, BaseRow, BaseCol: Integer);
   var
@@ -2257,6 +2697,17 @@ begin
   if UseBorders then
     with TXTerrainBorders(MapTerrain.Borders) do
     begin
+      {$IFDEF MAPGEN_FPC_WIN}
+      if MapGenUseParallel and (TerrainWidth >= 64) and (TerrainHeight > 0) then
+      begin
+        CopyTileCtx.Gen := Self;
+        CopyTileCtx.TD := TD;
+        CopyTileCtx.TerrainHeight := TerrainHeight;
+        CopyTileCtx.BorderOffset := Border;
+        FramePoolParallelFor(TerrainWidth, 32, @MapGenCopyTileWorker, @CopyTileCtx);
+      end
+      else
+      {$ENDIF}
       for TX := 0 to TerrainWidth - 1 do
         for TY := 0 to TerrainHeight - 1 do
         begin
@@ -2275,6 +2726,18 @@ begin
       WriteBorderGridTiles(Grids[bdSouthEast], Border + TerrainWidth, TerrainWidth + Border * 2 - 1, Border + TerrainHeight, TerrainHeight + Border * 2 - 1, TerrainHeight + Border * 2 - 1, Border + TerrainWidth);
     end
   else
+  begin
+    {$IFDEF MAPGEN_FPC_WIN}
+    if MapGenUseParallel and (TerrainWidth >= 64) and (TerrainHeight > 0) then
+    begin
+      CopyTileCtx.Gen := Self;
+      CopyTileCtx.TD := TD;
+      CopyTileCtx.TerrainHeight := TerrainHeight;
+      CopyTileCtx.BorderOffset := 0;
+      FramePoolParallelFor(TerrainWidth, 32, @MapGenCopyTileWorker, @CopyTileCtx);
+    end
+    else
+    {$ENDIF}
     for TX := 0 to TerrainWidth - 1 do
       for TY := 0 to TerrainHeight - 1 do
       begin
@@ -2283,6 +2746,7 @@ begin
         TD.Surfaces[TX, TY].Corners[1, 0] := SurfaceTiles[TX + 1, TY];
         TD.Surfaces[TX, TY].Corners[1, 1] := SurfaceTiles[TX + 1, TY + 1];
       end;
+  end;
   if MapTerrain.FHeightField <> nil then
     MapTerrain.FHeightField.DoChangeSectors;
 end;
@@ -2339,8 +2803,26 @@ end;
 procedure TXMapGenerator.FindMinHeight(MapWidth, MapHeight: Integer);
 var
   X, Y: Integer;
+  {$IFDEF MAPGEN_FPC_WIN}
+  MinCtx: TMapGenMinHeightCtx;
+  WIdx: Integer;
+  {$ENDIF}
 begin
   LowestElevation := 3.4e38;
+  {$IFDEF MAPGEN_FPC_WIN}
+  if MapGenUseParallel and (MapWidth >= 64) and (MapHeight > 0) then
+  begin
+    MinCtx.Gen := Self;
+    MinCtx.MapHeight := MapHeight;
+    for WIdx := 0 to FRAME_POOL_MAX_WORKERS do
+      MinCtx.WorkerMins[WIdx] := 3.4e38;
+    FramePoolParallelFor(MapWidth, 32, @MapGenMinHeightWorker, @MinCtx);
+    for WIdx := 0 to FRAME_POOL_MAX_WORKERS do
+      if MinCtx.WorkerMins[WIdx] < LowestElevation then
+        LowestElevation := MinCtx.WorkerMins[WIdx];
+    Exit;
+  end;
+  {$ENDIF}
   for X := 0 to MapWidth - 1 do
     for Y := 0 to MapHeight - 1 do
       if Elevation[X, Y] < LowestElevation then
@@ -2362,7 +2844,19 @@ var
   Sine, Cosine, FirstSlope, SecondSlope, H00, H10, H01, H11: Single;
   Normal, FirstEdge, SecondEdge: TVector3f;
   ElevCol0, ElevCol1, WeightCol: PMapGenSingleArray;
+  {$IFDEF MAPGEN_FPC_WIN}
+  AngleCtx: TMapGenAngleCtx;
+  {$ENDIF}
 begin
+  {$IFDEF MAPGEN_FPC_WIN}
+  if MapGenUseParallel and (Width >= 32) and (Height > 0) then
+  begin
+    AngleCtx.Gen := Self;
+    AngleCtx.MapHeight := Height;
+    FramePoolParallelFor(Width, 16, @MapGenAngleWorker, @AngleCtx);
+    Exit;
+  end;
+  {$ENDIF}
   for X := 0 to Width - 1 do
   begin
     ElevCol0 := @Elevation[X, 0];

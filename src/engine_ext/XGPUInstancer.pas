@@ -216,6 +216,8 @@ type
     function LookupPose(MeshPtr: Pointer; Frame, Following, QuantStep: Integer): Integer;
     function AddPose(MeshPtr: Pointer; Frame, Following, QuantStep, BoneCount: Integer;
       Matrices: PMatrix): Integer;
+    function AddPose3x4(MeshPtr: Pointer; Frame, Following, QuantStep, BoneCount: Integer;
+      Precomputed3x4: PSingle): Integer;
     function SyncToGL: Boolean;
     procedure DestroyGL(CanGL: Boolean);
     procedure DropGLNoGL;
@@ -463,6 +465,7 @@ type
     constructor Create(InitialCapacity: Integer = GPU_MESH_CACHE_INIT_CAP);
     destructor Destroy; override;
     function Find(MeshPtr: Pointer; GroupIdx, FrameIdx: Integer): PGpuMeshCacheEntry;
+    function FindReadOnly(MeshPtr: Pointer; GroupIdx, FrameIdx: Integer): PGpuMeshCacheEntry;
     function GetOrUpload(MeshPtr: Pointer; GroupIdx, FrameIdx: Integer;
       Vertices: PGpuVertex; VertCount: Integer; Indices: PCardinal; IdxCount: Integer;
       UploadToGL: Boolean): PGpuMeshCacheEntry;
@@ -579,12 +582,17 @@ procedure GpuInstancerDeleteProgram(Prog: Cardinal);
 function GpuInstancerGetUniformLocation(Prog: Cardinal; const Name: PAnsiChar): Integer;
 
 procedure GpuInstancerBeginFrame;
+procedure GpuInstancerEnsureFrameReady;
 procedure GpuInstancerEndFrame;
 procedure GpuInstancerInvalidateAll;
 procedure GpuInstancerInvalidateMesh(MeshPtr: Pointer);
 
 function GpuInstancerHasCachedMesh(MeshPtr: Pointer; GroupIdx, FrameIdx: Integer): Boolean;
 function GpuInstancerHasCachedMeshEx(MeshPtr: Pointer; GroupIdx, FrameIdx: Integer;
+  NeedColors: Boolean): Boolean;
+{ Pure read-only lookup into the static mesh VBO cache with zero GL calls or
+  state writes. Safe for worker threads while the cache is immutable. }
+function GpuInstancerHasCachedMeshExFast(MeshPtr: Pointer; GroupIdx, FrameIdx: Integer;
   NeedColors: Boolean): Boolean;
 
 function GpuInstancerUploadStaticMesh(MeshPtr: Pointer; GroupIdx, FrameIdx: Integer;
@@ -686,9 +694,17 @@ function GpuInstancerUploadSkinnedMesh(MeshPtr: Pointer; GroupIdx: Integer;
 
 function GpuInstancerLookupBonePose(MeshPtr: Pointer;
   Frame, Following, QuantStep: Integer): Integer;
+{ Pure read-only lookup into TGpuBonePoseAtlas with zero frame-reset side effects.
+  Safe for worker threads after GpuInstancerEnsureFrameReady on the main thread. }
+function GpuInstancerLookupBonePoseFast(MeshPtr: Pointer;
+  Frame, Following, QuantStep: Integer): Integer;
 
 function GpuInstancerAddBonePose(MeshPtr: Pointer;
   Frame, Following, QuantStep, BoneCount: Integer; Matrices: PMatrix): Integer;
+{ Registers precomputed 3x4 affine bone matrices (3 RGBA32F row texels = 12 Singles per bone)
+  directly into TGpuBonePoseAtlas on the main thread. }
+function GpuInstancerUploadPrecomputedBonePose3x4(MeshPtr: Pointer;
+  Frame, Following, QuantStep, BoneCount: Integer; Precomputed3x4: PSingle): Integer;
 
 function GpuInstancerSubmitSkinnedMesh(
   MeshPtr: Pointer; GroupIdx, LodLevel, PoseRow: Integer;
@@ -2026,6 +2042,23 @@ begin
     FEntries[Slot].LastUsedFrame := FFrameCounter;
     Result := @FEntries[Slot];
   end
+  else
+    Result := nil;
+end;
+
+function TGpuMeshCache.FindReadOnly(MeshPtr: Pointer; GroupIdx, FrameIdx: Integer): PGpuMeshCacheEntry;
+var
+  Slot: Integer;
+  Found: Boolean;
+begin
+  if (MeshPtr = nil) or (FCount = 0) then
+  begin
+    Result := nil;
+    Exit;
+  end;
+  Slot := FindSlot(MeshPtr, GroupIdx, FrameIdx, Found);
+  if Found then
+    Result := @FEntries[Slot]
   else
     Result := nil;
 end;
@@ -3779,6 +3812,68 @@ begin
     Dst^[0] := M^[0, 2]; Dst^[1] := M^[1, 2]; Dst^[2] := M^[2, 2]; Dst^[3] := M^[3, 2];
     Inc(Dst);
   end;
+
+  FHashSlots[Slot] := Idx;
+  FUsedSlots[FUsedSlotCount] := Slot;
+  Inc(FUsedSlotCount);
+  Result := Idx;
+end;
+
+function TGpuBonePoseAtlas.AddPose3x4(MeshPtr: Pointer;
+  Frame, Following, QuantStep, BoneCount: Integer; Precomputed3x4: PSingle): Integer;
+var
+  Slot, Idx, NewCap, RowOff: Integer;
+begin
+  Result := -1;
+  if (MeshPtr = nil) or (Precomputed3x4 = nil) or (BoneCount <= 0) or
+     (BoneCount > GPU_BONE_ATLAS_MAX_BONES) then
+    Exit;
+
+  if (FRowCount + 1) * 10 >= Length(FHashSlots) * 6 then
+    RehashEntries(Length(FHashSlots) shl 1);
+
+  Slot := Integer(HashPoseKey(MeshPtr, Frame, Following, QuantStep) and FHashMask);
+  while FHashSlots[Slot] >= 0 do
+  begin
+    Idx := FHashSlots[Slot];
+    if (FEntries[Idx].Key.MeshPtr = MeshPtr) and
+       (FEntries[Idx].Key.Frame = Frame) and
+       (FEntries[Idx].Key.Following = Following) and
+       (FEntries[Idx].Key.QuantStep = QuantStep) then
+    begin
+      Result := FEntries[Idx].RowIndex;
+      Exit;
+    end;
+    Slot := Integer(Cardinal(Slot + 1) and FHashMask);
+  end;
+
+  if FRowCount >= GPU_BONE_ATLAS_MAX_ROWS then
+    Exit;
+
+  if FRowCount >= Length(FEntries) then
+  begin
+    NewCap := Length(FEntries) shl 1;
+    if NewCap < GPU_BONE_ATLAS_INIT_ROWS then NewCap := GPU_BONE_ATLAS_INIT_ROWS;
+    if NewCap > GPU_BONE_ATLAS_MAX_ROWS then NewCap := GPU_BONE_ATLAS_MAX_ROWS;
+    SetLength(FEntries, NewCap);
+  end;
+  if FRowCount >= FStagingRows then
+    EnsureStagingRows(FRowCount + 1);
+  if FUsedSlotCount >= Length(FUsedSlots) then
+    SetLength(FUsedSlots, Length(FUsedSlots) shl 1);
+
+  Idx := FRowCount;
+  Inc(FRowCount);
+  FEntries[Idx].Key.MeshPtr := MeshPtr;
+  FEntries[Idx].Key.Frame := Frame;
+  FEntries[Idx].Key.Following := Following;
+  FEntries[Idx].Key.QuantStep := QuantStep;
+  FEntries[Idx].RowIndex := Idx;
+  FEntries[Idx].BoneCount := BoneCount;
+
+  RowOff := Idx * GPU_BONE_ATLAS_WIDTH;
+  Move(Precomputed3x4^, FStagingData[RowOff],
+    BoneCount * GPU_BONE_ATLAS_TEXELS_PER_BONE * SizeOf(TVector));
 
   FHashSlots[Slot] := Idx;
   FUsedSlots[FUsedSlotCount] := Slot;
@@ -5643,6 +5738,11 @@ begin
   gTotalSkinnedUnitsThisFrame := 0;
 end;
 
+procedure GpuInstancerEnsureFrameReady;
+begin
+  EnsureFrameResetIfNeeded;
+end;
+
 procedure GpuInstancerEndFrame;
 var
   PoseCnt: Integer;
@@ -5701,6 +5801,18 @@ begin
   if (MeshPtr = nil) or (gMeshCache = nil) then Exit;
   if not EnsureGLContext then Exit;
   Entry := gMeshCache.Find(MeshPtr, GroupIdx, FrameIdx);
+  Result := (Entry <> nil) and (Entry^.VboId <> 0) and (Entry^.IboId <> 0) and
+    (Entry^.IndexCount > 0) and ((not NeedColors) or (Entry^.ColorVboId <> 0));
+end;
+
+function GpuInstancerHasCachedMeshExFast(MeshPtr: Pointer; GroupIdx, FrameIdx: Integer;
+  NeedColors: Boolean): Boolean;
+var
+  Entry: PGpuMeshCacheEntry;
+begin
+  Result := False;
+  if (MeshPtr = nil) or (gMeshCache = nil) then Exit;
+  Entry := gMeshCache.FindReadOnly(MeshPtr, GroupIdx, FrameIdx);
   Result := (Entry <> nil) and (Entry^.VboId <> 0) and (Entry^.IboId <> 0) and
     (Entry^.IndexCount > 0) and ((not NeedColors) or (Entry^.ColorVboId <> 0));
 end;
@@ -6647,12 +6759,32 @@ begin
     Result := -1;
 end;
 
+function GpuInstancerLookupBonePoseFast(MeshPtr: Pointer;
+  Frame, Following, QuantStep: Integer): Integer;
+begin
+  if gBonePoseAtlas <> nil then
+    Result := gBonePoseAtlas.LookupPose(MeshPtr, Frame, Following, QuantStep)
+  else
+    Result := -1;
+end;
+
 function GpuInstancerAddBonePose(MeshPtr: Pointer;
   Frame, Following, QuantStep, BoneCount: Integer; Matrices: PMatrix): Integer;
 begin
   EnsureFrameResetIfNeeded;
   if gBonePoseAtlas <> nil then
     Result := gBonePoseAtlas.AddPose(MeshPtr, Frame, Following, QuantStep, BoneCount, Matrices)
+  else
+    Result := -1;
+end;
+
+function GpuInstancerUploadPrecomputedBonePose3x4(MeshPtr: Pointer;
+  Frame, Following, QuantStep, BoneCount: Integer; Precomputed3x4: PSingle): Integer;
+begin
+  EnsureFrameResetIfNeeded;
+  if gBonePoseAtlas <> nil then
+    Result := gBonePoseAtlas.AddPose3x4(MeshPtr, Frame, Following, QuantStep,
+      BoneCount, Precomputed3x4)
   else
     Result := -1;
 end;

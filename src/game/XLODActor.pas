@@ -307,6 +307,12 @@ procedure ComputeSkinnedInstLodAndPoseKey(Skinned: TSkinnedMeshObject;
   AnimStart, AnimEnd, RawFrame, RawNextFrame: Integer; FrameDelta: Single;
   IgnoreMaterials, IsPrinting: Boolean;
   out LodLevel, Frame, Following, QuantStep: Integer; out Valid: Boolean);
+procedure EnsureSkinnedBoneMatricesReady(Skinned: TSkinnedMeshObject);
+function ComputeSkinnedPoseMatricesThreadSafe(
+  Skinned: TSkinnedMeshObject;
+  Frame, Following, QuantStep: Integer;
+  OutBoneMats3x4: PSingle;
+  MaxBones: Integer): Boolean;
 {$ENDIF}{$ENDIF}
 implementation
 
@@ -5230,6 +5236,109 @@ begin
   end;
 
   Valid := True;
+end;
+
+procedure EnsureSkinnedBoneMatricesReady(Skinned: TSkinnedMeshObject);
+var
+  B, BoneCnt: Integer;
+  BoneList: PPointerObjectList;
+  BF: TSkeletonFrame;
+begin
+  if (Skinned = nil) or (Skinned.BoneFrames = nil) then Exit;
+  BoneCnt := Skinned.BoneFrames.Count;
+  if BoneCnt <= 0 then Exit;
+  BoneList := Skinned.BoneFrames.List;
+  if BoneList = nil then Exit;
+  for B := 0 to BoneCnt - 1 do
+  begin
+    BF := TSkeletonFrame(BoneList^[B]);
+    if (BF <> nil) and (BF.FLocalMatrixList = nil) then
+      BF.LocalMatrixList;
+  end;
+end;
+
+function ComputeSkinnedPoseMatricesThreadSafe(
+  Skinned: TSkinnedMeshObject;
+  Frame, Following, QuantStep: Integer;
+  OutBoneMats3x4: PSingle;
+  MaxBones: Integer): Boolean;
+var
+  B, BoneCount, FrameLimit: Integer;
+  BoneList: PPointerObjectList;
+  BF: TSkeletonFrame;
+  BoneMatrices: PMatrixArray;
+  MA, MB: PMatrix;
+  DstV: PVector;
+  QDelta: Single;
+begin
+  Result := False;
+  if (Skinned = nil) or (Skinned.BoneFrames = nil) or (OutBoneMats3x4 = nil) or (Frame < 0) then
+    Exit;
+  BoneCount := Skinned.BoneFrames.Count;
+  if (BoneCount <= 0) or (BoneCount > MaxBones) then
+    Exit;
+  if (QuantStep > 0) and (Following < 0) then
+    Exit;
+
+  BoneList := Skinned.BoneFrames.List;
+  if BoneList = nil then
+    Exit;
+
+  DstV := PVector(OutBoneMats3x4);
+  if QuantStep <= 0 then
+  begin
+    for B := 0 to BoneCount - 1 do
+    begin
+      BF := TSkeletonFrame(BoneList^[B]);
+      if (BF = nil) or (BF.FLocalMatrixList = nil) then
+        Exit;
+      FrameLimit := BF.SkeletonCount;
+      if Frame >= FrameLimit then
+        Exit;
+      BoneMatrices := BF.FLocalMatrixList;
+      MA := @BoneMatrices^[Frame];
+      { Pack column-major affine 4x4 as 3 RGBA32F row texels (12 Singles = 3x4) }
+      DstV^[0] := MA^[0, 0]; DstV^[1] := MA^[1, 0]; DstV^[2] := MA^[2, 0]; DstV^[3] := MA^[3, 0];
+      Inc(DstV);
+      DstV^[0] := MA^[0, 1]; DstV^[1] := MA^[1, 1]; DstV^[2] := MA^[2, 1]; DstV^[3] := MA^[3, 1];
+      Inc(DstV);
+      DstV^[0] := MA^[0, 2]; DstV^[1] := MA^[1, 2]; DstV^[2] := MA^[2, 2]; DstV^[3] := MA^[3, 2];
+      Inc(DstV);
+    end;
+  end
+  else
+  begin
+    QDelta := QuantStep * 0.03125;
+    for B := 0 to BoneCount - 1 do
+    begin
+      BF := TSkeletonFrame(BoneList^[B]);
+      if (BF = nil) or (BF.FLocalMatrixList = nil) then
+        Exit;
+      FrameLimit := BF.SkeletonCount;
+      if (Frame >= FrameLimit) or (Following >= FrameLimit) then
+        Exit;
+      BoneMatrices := BF.FLocalMatrixList;
+      MA := @BoneMatrices^[Frame];
+      MB := @BoneMatrices^[Following];
+      { Bit-for-bit identical to MatrixLerp(MA^, MB^, QDelta) + TGpuBonePoseAtlas 3x4 packing }
+      DstV^[0] := MA^[0, 0] + (MB^[0, 0] - MA^[0, 0]) * QDelta;
+      DstV^[1] := MA^[1, 0] + (MB^[1, 0] - MA^[1, 0]) * QDelta;
+      DstV^[2] := MA^[2, 0] + (MB^[2, 0] - MA^[2, 0]) * QDelta;
+      DstV^[3] := MA^[3, 0] + (MB^[3, 0] - MA^[3, 0]) * QDelta;
+      Inc(DstV);
+      DstV^[0] := MA^[0, 1] + (MB^[0, 1] - MA^[0, 1]) * QDelta;
+      DstV^[1] := MA^[1, 1] + (MB^[1, 1] - MA^[1, 1]) * QDelta;
+      DstV^[2] := MA^[2, 1] + (MB^[2, 1] - MA^[2, 1]) * QDelta;
+      DstV^[3] := MA^[3, 1] + (MB^[3, 1] - MA^[3, 1]) * QDelta;
+      Inc(DstV);
+      DstV^[0] := MA^[0, 2] + (MB^[0, 2] - MA^[0, 2]) * QDelta;
+      DstV^[1] := MA^[1, 2] + (MB^[1, 2] - MA^[1, 2]) * QDelta;
+      DstV^[2] := MA^[2, 2] + (MB^[2, 2] - MA^[2, 2]) * QDelta;
+      DstV^[3] := MA^[3, 2] + (MB^[3, 2] - MA^[3, 2]) * QDelta;
+      Inc(DstV);
+    end;
+  end;
+  Result := True;
 end;
 
 function TXLODActor.SubmitPreparedSkinnedInstanced(Skinned: TSkinnedMeshObject;

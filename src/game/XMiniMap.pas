@@ -154,7 +154,7 @@ type
 implementation
 
 uses OSWCrossPlatform, SysUtils, OSWOpenGL, OSWSerializer, XRenderer, OSWXOpenGL, Graphics, XHorizonRender, XFOWRender, DDS, XEnvironment, XColorTable, XTerrain, XTerrainData, XTypes, XHeightField,
-  XStretchBrush, XGroupDataViewer, XShadowMap, XSpacePartition, XLightShader, XWater, XWaterShader, XProject, XPlayer, XGameObject, XDecal, XMisc, OSWApplicationFileIO{$IFDEF FPC}{$IFNDEF LINUX}, XPortSettings{$ENDIF}{$ENDIF};
+  XStretchBrush, XGroupDataViewer, XShadowMap, XSpacePartition, XLightShader, XWater, XWaterShader, XProject, XPlayer, XGameObject, XDecal, XMisc, OSWApplicationFileIO{$IFDEF FPC}{$IFNDEF LINUX}, XPortSettings, XBatchRenderer{$ENDIF}{$ENDIF};
 
 const
   cFOWUpdateIntervalSec = 0.05; // 20 Hz minimap FoW geometry rebuild throttle
@@ -163,6 +163,8 @@ const
   cMinimapDedupMaxDim = 1024;
   cMinimapSmallDotMaxHalf = 3.0;
   cMinimapLargeStampMaxRadius = 6;
+  cMinimapParallelThreshold = 1024;
+  cMinimapWorkerDedupMaxCells = 131072;
 {$ENDIF}
 {$ENDIF}
 
@@ -193,8 +195,52 @@ type
     Gen: Word;
     PrimIdx: SmallInt;
   end;
+  TMMPrimDedupGrid = array of TMMPrimDedupCell;
   TMMPrimDedupCellArray = array[0..$00FFFFFF] of TMMPrimDedupCell;
   PMMPrimDedupCellArray = ^TMMPrimDedupCellArray;
+
+  TMMPrimWorkRec = packed record
+    CX, CY, WX, WY, HX, HY: Single;
+    PX, PY: SmallInt;
+    PrimIdx: SmallInt;
+    Flags: Byte; { 0 = direct emit, 1 = small dot dedup, 2 = large/blink stamp }
+    StampRadX: Byte;
+    StampRadY: Byte;
+    Pad: Byte;
+  end;
+  PMMPrimWorkRec = ^TMMPrimWorkRec;
+  TMMPrimWorkRecArray = array[0..$00FFFFFF] of TMMPrimWorkRec;
+  PMMPrimWorkRecArray = ^TMMPrimWorkRecArray;
+
+  TMMPrimWorkerSlot = record
+    OutStart: Integer;
+    OutCount: Integer;
+    MaxNilIdx: Integer;
+    MaxNonNilIdx: Integer;
+    Pad: array[0..47] of Byte; { 64-byte cache-line isolation per worker }
+  end;
+
+  PMMPrimPrepCtx = ^TMMPrimPrepCtx;
+  TMMPrimPrepCtx = record
+    PrimList: PPointerObjectList;
+    ItemCachePtr: PMMPrimItemCacheArray;
+    ItemCount: Integer;
+    WorkBuf: PMMPrimWorkRecArray;
+    ZoomScale: Single;
+    ShiftX: Single;
+    ShiftY: Single;
+    DeltaTime: Single;
+    HalfViewW: Single;
+    HalfViewH: Single;
+    CullLimitX: Single;
+    CullLimitY: Single;
+    UseDedup: Boolean;
+    DedupW: Integer;
+    DedupH: Integer;
+    WorkerDedupGen: Word;
+    WorkerDedupPtrs: array[0..FRAME_POOL_MAX_WORKERS] of PMMPrimDedupCellArray;
+    Slots: array[0..FRAME_POOL_MAX_WORKERS] of TMMPrimWorkerSlot;
+  end;
 {$ENDIF}
 {$ENDIF}
 
@@ -223,6 +269,184 @@ var
   gPrimDedupW: Integer = 0;
   gPrimDedupH: Integer = 0;
   gPrimDedupGen: Word = 0;
+  gPrimWorkBuf: array of TMMPrimWorkRec;
+  gPrimWorkerDedupGrids: array[0..FRAME_POOL_MAX_WORKERS] of TMMPrimDedupGrid;
+  gPrimWorkerDedupW: Integer = 0;
+  gPrimWorkerDedupH: Integer = 0;
+  gPrimWorkerDedupGen: Word = 0;
+
+procedure MinimapPrimPrepWorker(StartIdx, EndIdx, WorkerIdx: Integer; Context: Pointer);
+var
+  Ctx: PMMPrimPrepCtx;
+  I, ItemCount, PrimIdx, OutCursor, DedupW, DedupH: Integer;
+  MaxNilIdx, MaxNonNilIdx: Integer;
+  PX, PY, CellIdx, StampRadX, StampRadY: Integer;
+  MinSX, MaxSX, MinSY, MaxSY, SX, SY, RowBase: Integer;
+  PrimList: PPointerObjectList;
+  ItemCachePtr: PMMPrimItemCacheArray;
+  WorkBuf: PMMPrimWorkRecArray;
+  WorkerDedup: PMMPrimDedupCellArray;
+  Rec: PMMPrimWorkRec;
+  Primitive: TXPrimitive;
+  ZoomScale, ShiftX, ShiftY, DeltaTime: Single;
+  HalfViewW, HalfViewH, CullLimitX, CullLimitY: Single;
+  HalfW, HalfH, CX, CY, WX, WY, HX, HY, ExtentX, ExtentY: Single;
+  IsBlinking, UseDedup: Boolean;
+  CurGen: Word;
+begin
+  Ctx := PMMPrimPrepCtx(Context);
+  PrimList := Ctx^.PrimList;
+  ItemCachePtr := Ctx^.ItemCachePtr;
+  ItemCount := Ctx^.ItemCount;
+  WorkBuf := Ctx^.WorkBuf;
+  ZoomScale := Ctx^.ZoomScale;
+  ShiftX := Ctx^.ShiftX;
+  ShiftY := Ctx^.ShiftY;
+  DeltaTime := Ctx^.DeltaTime;
+  HalfViewW := Ctx^.HalfViewW;
+  HalfViewH := Ctx^.HalfViewH;
+  CullLimitX := Ctx^.CullLimitX;
+  CullLimitY := Ctx^.CullLimitY;
+  UseDedup := Ctx^.UseDedup;
+  DedupW := Ctx^.DedupW;
+  DedupH := Ctx^.DedupH;
+  CurGen := Ctx^.WorkerDedupGen;
+  WorkerDedup := Ctx^.WorkerDedupPtrs[WorkerIdx];
+
+  OutCursor := StartIdx;
+  MaxNilIdx := -1;
+  MaxNonNilIdx := -1;
+
+  { Walk slice in descending order to match exact serial painter order }
+  for I := EndIdx - 1 downto StartIdx do
+  begin
+    Primitive := TXPrimitive(PrimList^[I]);
+    if Primitive = nil then
+    begin
+      if MaxNilIdx < 0 then MaxNilIdx := I;
+      Continue;
+    end;
+    if MaxNonNilIdx < 0 then MaxNonNilIdx := I;
+    if not Primitive.Visible then Continue;
+
+    IsBlinking := (Primitive.BlinkCount > 0) and (Primitive.BlinkInterval > 0);
+    if IsBlinking then
+    begin
+      if (Primitive.BlinkCount and 1) <> 0 then Continue;
+      Primitive.BlinkElapsed := Primitive.BlinkElapsed + DeltaTime;
+      if Primitive.BlinkElapsed > Primitive.BlinkInterval then
+      begin
+        Primitive.BlinkElapsed := 0;
+        Dec(Primitive.BlinkCount);
+      end;
+    end;
+
+    PrimIdx := Primitive.PrimitiveIndex;
+    if (PrimIdx < 0) or (PrimIdx >= ItemCount) or (not ItemCachePtr^[PrimIdx].Valid) then Continue;
+
+    HalfW := ItemCachePtr^[PrimIdx].HalfW;
+    HalfH := ItemCachePtr^[PrimIdx].HalfH;
+
+    CX := Primitive.X * ZoomScale + ShiftX;
+    CY := -Primitive.Y * ZoomScale + ShiftY;
+    WX := Primitive.DirectionY * HalfW;
+    WY := Primitive.DirectionX * HalfW;
+    HX := -Primitive.DirectionX * HalfH;
+    HY := Primitive.DirectionY * HalfH;
+
+    ExtentX := Abs(WX) + Abs(HX);
+    ExtentY := Abs(WY) + Abs(HY);
+    if (CX + ExtentX < -CullLimitX) or (CX - ExtentX > CullLimitX) or
+       (CY + ExtentY < -CullLimitY) or (CY - ExtentY > CullLimitY) then
+      Continue;
+
+    Rec := @WorkBuf^[OutCursor];
+    Rec^.CX := CX;
+    Rec^.CY := CY;
+    Rec^.WX := WX;
+    Rec^.WY := WY;
+    Rec^.HX := HX;
+    Rec^.HY := HY;
+    Rec^.PrimIdx := SmallInt(PrimIdx);
+    Rec^.Flags := 0;
+    Rec^.PX := 0;
+    Rec^.PY := 0;
+    Rec^.StampRadX := 0;
+    Rec^.StampRadY := 0;
+    Rec^.Pad := 0;
+
+    if UseDedup then
+    begin
+      if ItemCachePtr^[PrimIdx].IsSmallDot and (not IsBlinking) then
+      begin
+        if (CX + HalfViewW >= 0.0) and (CY + HalfViewH >= 0.0) then
+        begin
+          PX := Trunc(CX + HalfViewW);
+          PY := Trunc(CY + HalfViewH);
+          if (PX < DedupW) and (PY < DedupH) and (PrimIdx <= 32767) then
+          begin
+            if WorkerDedup <> nil then
+            begin
+              CellIdx := PY * DedupW + PX;
+              if (WorkerDedup^[CellIdx].Gen = CurGen) and (WorkerDedup^[CellIdx].PrimIdx = SmallInt(PrimIdx)) then
+                Continue;
+              WorkerDedup^[CellIdx].Gen := CurGen;
+              WorkerDedup^[CellIdx].PrimIdx := SmallInt(PrimIdx);
+            end;
+            Rec^.PX := SmallInt(PX);
+            Rec^.PY := SmallInt(PY);
+            Rec^.Flags := 1;
+          end;
+        end;
+      end
+      else
+      begin
+        PX := OSWGeometry.Floor(CX + HalfViewW);
+        PY := OSWGeometry.Floor(CY + HalfViewH);
+        StampRadX := Trunc(ExtentX);
+        if StampRadX > cMinimapLargeStampMaxRadius then StampRadX := cMinimapLargeStampMaxRadius;
+        StampRadY := Trunc(ExtentY);
+        if StampRadY > cMinimapLargeStampMaxRadius then StampRadY := cMinimapLargeStampMaxRadius;
+        if WorkerDedup <> nil then
+        begin
+          MinSX := PX - StampRadX;
+          if MinSX < 0 then MinSX := 0;
+          MaxSX := PX + StampRadX;
+          if MaxSX >= DedupW then MaxSX := DedupW - 1;
+          MinSY := PY - StampRadY;
+          if MinSY < 0 then MinSY := 0;
+          MaxSY := PY + StampRadY;
+          if MaxSY >= DedupH then MaxSY := DedupH - 1;
+          for SY := MinSY to MaxSY do
+          begin
+            RowBase := SY * DedupW;
+            for SX := MinSX to MaxSX do
+            begin
+              WorkerDedup^[RowBase + SX].Gen := CurGen;
+              WorkerDedup^[RowBase + SX].PrimIdx := -1;
+            end;
+          end;
+        end;
+        if PX < -30000 then PX := -30000
+        else if PX > 30000 then PX := 30000;
+        if PY < -30000 then PY := -30000
+        else if PY > 30000 then PY := 30000;
+        Rec^.PX := SmallInt(PX);
+        Rec^.PY := SmallInt(PY);
+        Rec^.StampRadX := Byte(StampRadX);
+        Rec^.StampRadY := Byte(StampRadY);
+        Rec^.Flags := 2;
+      end;
+    end;
+
+    Inc(OutCursor);
+  end;
+
+  Ctx^.Slots[WorkerIdx].OutStart := StartIdx;
+  Ctx^.Slots[WorkerIdx].OutCount := OutCursor - StartIdx;
+  Ctx^.Slots[WorkerIdx].MaxNilIdx := MaxNilIdx;
+  Ctx^.Slots[WorkerIdx].MaxNonNilIdx := MaxNonNilIdx;
+end;
 {$ENDIF}
 {$ENDIF}
 
@@ -1550,6 +1774,11 @@ var
   StampRadX, StampRadY, MinSX, MaxSX, MinSY, MaxSY, SX, SY, RowBase: Integer;
   CurGen: Word;
   DedupPtr: PMMPrimDedupCellArray;
+  PrepCtx: TMMPrimPrepCtx;
+  WIdx, J, HighestNil, HighestNonNil, SlotStart, SlotCnt: Integer;
+  WorkBufPtr: PMMPrimWorkRecArray;
+  WorkRec: PMMPrimWorkRec;
+  UseWorkerDedup: Boolean;
 {$ENDIF}
 {$ENDIF}
 begin
@@ -1668,6 +1897,183 @@ begin
 
   PrimList := FPrimitives.List;
   LastIndex := PrimCount - 1;
+
+{$IFDEF FPC}
+{$IFNDEF LINUX}
+  if UseFastMinimap and (PrimCount >= cMinimapParallelThreshold) and (ItemCachePtr <> nil) then
+  begin
+    if PrimCount > Length(gPrimWorkBuf) then
+      SetLength(gPrimWorkBuf, PrimCount + (PrimCount shr 2));
+    WorkBufPtr := PMMPrimWorkRecArray(@gPrimWorkBuf[0]);
+
+    UseWorkerDedup := (DedupPtr <> nil) and (DedupW > 0) and (DedupH > 0) and
+                      (DedupW * DedupH <= cMinimapWorkerDedupMaxCells);
+    if UseWorkerDedup then
+    begin
+      DedupTotal := DedupW * DedupH;
+      if (DedupW <> gPrimWorkerDedupW) or (DedupH <> gPrimWorkerDedupH) or
+         (Length(gPrimWorkerDedupGrids[0]) < DedupTotal) then
+      begin
+        for WIdx := 0 to FRAME_POOL_MAX_WORKERS do
+        begin
+          SetLength(gPrimWorkerDedupGrids[WIdx], DedupTotal);
+          FillChar(gPrimWorkerDedupGrids[WIdx][0], DedupTotal * SizeOf(TMMPrimDedupCell), 0);
+        end;
+        gPrimWorkerDedupW := DedupW;
+        gPrimWorkerDedupH := DedupH;
+        gPrimWorkerDedupGen := 1;
+      end
+      else
+      begin
+        Inc(gPrimWorkerDedupGen);
+        if gPrimWorkerDedupGen = 0 then
+        begin
+          for WIdx := 0 to FRAME_POOL_MAX_WORKERS do
+            FillChar(gPrimWorkerDedupGrids[WIdx][0], DedupTotal * SizeOf(TMMPrimDedupCell), 0);
+          gPrimWorkerDedupGen := 1;
+        end;
+      end;
+      for WIdx := 0 to FRAME_POOL_MAX_WORKERS do
+        PrepCtx.WorkerDedupPtrs[WIdx] := PMMPrimDedupCellArray(@gPrimWorkerDedupGrids[WIdx][0]);
+      PrepCtx.WorkerDedupGen := gPrimWorkerDedupGen;
+    end
+    else
+    begin
+      for WIdx := 0 to FRAME_POOL_MAX_WORKERS do
+        PrepCtx.WorkerDedupPtrs[WIdx] := nil;
+      PrepCtx.WorkerDedupGen := 0;
+    end;
+
+    PrepCtx.PrimList := PrimList;
+    PrepCtx.ItemCachePtr := ItemCachePtr;
+    PrepCtx.ItemCount := ItemCount;
+    PrepCtx.WorkBuf := WorkBufPtr;
+    PrepCtx.ZoomScale := ZoomScale;
+    PrepCtx.ShiftX := ShiftX;
+    PrepCtx.ShiftY := ShiftY;
+    PrepCtx.DeltaTime := DeltaTime;
+    PrepCtx.HalfViewW := HalfViewW;
+    PrepCtx.HalfViewH := HalfViewH;
+    PrepCtx.CullLimitX := CullLimitX;
+    PrepCtx.CullLimitY := CullLimitY;
+    PrepCtx.UseDedup := (DedupPtr <> nil);
+    PrepCtx.DedupW := DedupW;
+    PrepCtx.DedupH := DedupH;
+    for WIdx := 0 to FRAME_POOL_MAX_WORKERS do
+    begin
+      PrepCtx.Slots[WIdx].OutStart := 0;
+      PrepCtx.Slots[WIdx].OutCount := 0;
+      PrepCtx.Slots[WIdx].MaxNilIdx := -1;
+      PrepCtx.Slots[WIdx].MaxNonNilIdx := -1;
+    end;
+
+    FramePoolParallelFor(PrimCount, 256, @MinimapPrimPrepWorker, @PrepCtx);
+
+    HighestNil := -1;
+    HighestNonNil := -1;
+    { Merge workers in descending order to preserve exact PrimCount-1..0 painter order }
+    for WIdx := FRAME_POOL_MAX_WORKERS downto 0 do
+    begin
+      if PrepCtx.Slots[WIdx].MaxNilIdx > HighestNil then
+        HighestNil := PrepCtx.Slots[WIdx].MaxNilIdx;
+      if PrepCtx.Slots[WIdx].MaxNonNilIdx > HighestNonNil then
+        HighestNonNil := PrepCtx.Slots[WIdx].MaxNonNilIdx;
+      SlotCnt := PrepCtx.Slots[WIdx].OutCount;
+      if SlotCnt <= 0 then Continue;
+      SlotStart := PrepCtx.Slots[WIdx].OutStart;
+      for J := 0 to SlotCnt - 1 do
+      begin
+        WorkRec := @WorkBufPtr^[SlotStart + J];
+        PrimIdx := WorkRec^.PrimIdx;
+
+        if DedupPtr <> nil then
+        begin
+          if WorkRec^.Flags = 1 then
+          begin
+            CellIdx := Integer(WorkRec^.PY) * DedupW + Integer(WorkRec^.PX);
+            if (DedupPtr^[CellIdx].Gen = CurGen) and (DedupPtr^[CellIdx].PrimIdx = SmallInt(PrimIdx)) then
+              Continue;
+            DedupPtr^[CellIdx].Gen := CurGen;
+            DedupPtr^[CellIdx].PrimIdx := SmallInt(PrimIdx);
+          end
+          else if WorkRec^.Flags = 2 then
+          begin
+            PX := WorkRec^.PX;
+            PY := WorkRec^.PY;
+            StampRadX := WorkRec^.StampRadX;
+            StampRadY := WorkRec^.StampRadY;
+            MinSX := PX - StampRadX;
+            if MinSX < 0 then MinSX := 0;
+            MaxSX := PX + StampRadX;
+            if MaxSX >= DedupW then MaxSX := DedupW - 1;
+            MinSY := PY - StampRadY;
+            if MinSY < 0 then MinSY := 0;
+            MaxSY := PY + StampRadY;
+            if MaxSY >= DedupH then MaxSY := DedupH - 1;
+            for SY := MinSY to MaxSY do
+            begin
+              RowBase := SY * DedupW;
+              for SX := MinSX to MaxSX do
+              begin
+                DedupPtr^[RowBase + SX].Gen := CurGen;
+                DedupPtr^[RowBase + SX].PrimIdx := -1;
+              end;
+            end;
+          end;
+        end;
+
+        if VertCount + 4 > VertCap then
+        begin
+          VertCap := VertCap * 2;
+          SetLength(gPrimVerts, VertCap);
+          VertPtr := PMMPrimVertexArray(@gPrimVerts[0]);
+        end;
+
+        Left := ItemCachePtr^[PrimIdx].Left;
+        Right := ItemCachePtr^[PrimIdx].Right;
+        VBottom := ItemCachePtr^[PrimIdx].VBottom;
+        VTop := ItemCachePtr^[PrimIdx].VTop;
+        CX := WorkRec^.CX;
+        CY := WorkRec^.CY;
+        WX := WorkRec^.WX;
+        WY := WorkRec^.WY;
+        HX := WorkRec^.HX;
+        HY := WorkRec^.HY;
+
+        VertPtr^[VertCount].X := WX + HX + CX;
+        VertPtr^[VertCount].Y := WY + HY + CY;
+        VertPtr^[VertCount].U := Left;
+        VertPtr^[VertCount].V := VBottom;
+
+        VertPtr^[VertCount + 1].X := HX - WX + CX;
+        VertPtr^[VertCount + 1].Y := HY - WY + CY;
+        VertPtr^[VertCount + 1].U := Right;
+        VertPtr^[VertCount + 1].V := VBottom;
+
+        VertPtr^[VertCount + 2].X := -WX - HX + CX;
+        VertPtr^[VertCount + 2].Y := -WY - HY + CY;
+        VertPtr^[VertCount + 2].U := Right;
+        VertPtr^[VertCount + 2].V := VTop;
+
+        VertPtr^[VertCount + 3].X := WX - HX + CX;
+        VertPtr^[VertCount + 3].Y := WY - HY + CY;
+        VertPtr^[VertCount + 3].U := Left;
+        VertPtr^[VertCount + 3].V := VTop;
+
+        Inc(VertCount, 4);
+      end;
+    end;
+
+    if (FAvailablePrimitiveIndices.Count = 0) and (HighestNil >= 0) then
+      PushNullPrimIndex(HighestNil);
+    if HighestNonNil > 0 then
+      LastIndex := HighestNonNil
+    else
+      LastIndex := 0;
+  end
+  else
+{$ENDIF}
+{$ENDIF}
   for I := PrimCount - 1 downto 0 do
   begin
     Primitive := TXPrimitive(PrimList^[I]);
@@ -2391,6 +2797,26 @@ begin
 end;
 { @end $7764FC }
 
+{$IFDEF FPC}
+{$IFNDEF LINUX}
+procedure CleanupMinimapParallelBuffers;
+var
+  I: Integer;
+begin
+  gPrimDedupGrid := nil;
+  gPrimDedupW := 0;
+  gPrimDedupH := 0;
+  gPrimDedupGen := 0;
+  gPrimWorkBuf := nil;
+  gPrimWorkerDedupW := 0;
+  gPrimWorkerDedupH := 0;
+  gPrimWorkerDedupGen := 0;
+  for I := 0 to FRAME_POOL_MAX_WORKERS do
+    gPrimWorkerDedupGrids[I] := nil;
+end;
+{$ENDIF}
+{$ENDIF}
+
 // @unit-finalization $77651C
 initialization
 finalization
@@ -2398,10 +2824,7 @@ finalization
   gPrimItemCache := nil;
 {$IFDEF FPC}
 {$IFNDEF LINUX}
-  gPrimDedupGrid := nil;
-  gPrimDedupW := 0;
-  gPrimDedupH := 0;
-  gPrimDedupGen := 0;
+  CleanupMinimapParallelBuffers;
 {$ENDIF}
 {$ENDIF}
 end.

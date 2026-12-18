@@ -802,17 +802,21 @@ begin
             // Simulation and rendering are already strictly 1:1 via
             // FlushPendingViewerPaints above. Keep the loop hot with PostTick
             // (0ms wait, zero SetTimer/AppWaitMessage overhead) and only yield
-            // to LCL TApplication.Idle once per 100 ms so ReleaseComponents,
-            // ProcessAsyncCallQueue, and external Application.ProcessMessages
-            // run cleanly. OnAppIdle (registered AsFirst=True) forces
-            // Done := False and immediately calls PostTick so AppWaitMessage
-            // never sleeps while an ASAP cadencer is active.
-            if FIdleRegistered and (DWORD(Windows.GetTickCount - FLastIdleTick) >= 100) then
+            // to LCL TApplication.Idle once per 250 ms (when no mouse/key input
+            // is currently queued, or at a 1000 ms hard ceiling) so
+            // ReleaseComponents, ProcessAsyncCallQueue, and external
+            // Application.ProcessMessages run cleanly without 15ms timer
+            // stalls during high-rate mouse movement. OnAppIdle (registered
+            // AsFirst=True) forces Done := False and immediately calls PostTick
+            // so AppWaitMessage never sleeps while an ASAP cadencer is active.
+            if FIdleRegistered and (DWORD(Windows.GetTickCount - FLastIdleTick) >= 250) and
+               (((Windows.GetQueueStatus($0007) shr 16) = 0) or
+                (DWORD(Windows.GetTickCount - FLastIdleTick) >= 1000)) then
             begin
               FYieldingToIdle := True;
               FPostedTicksSinceIdle := 0;
               if FTimer = 0 then
-                FTimer := SetTimer(FWindow, 1, 1, nil);
+                FTimer := SetTimer(FWindow, 1, 15, nil);
             end
             else
               PostTick;
@@ -1116,7 +1120,17 @@ var
 begin
   if FProgressDepth < 0 then Exit;
   if not Enabled then Exit;
+  {$IFDEF FPC}
+  {$IFNDEF LINUX}
+  if (FSleepLength >= 0) and
+     ((FSleepLength > 1) or (gPortSettings.FpsLimit > 0) or (gPortSettings.VSyncMode <> cVSyncOff)) then
+    SysUtils.Sleep(FSleepLength);
+  {$ELSE}
   if FSleepLength >= 0 then SysUtils.Sleep(FSleepLength);
+  {$ENDIF}
+  {$ELSE}
+  if FSleepLength >= 0 then SysUtils.Sleep(FSleepLength);
+  {$ENDIF}
   if FMode = cmASAP then
   begin
     {$IFDEF FPC}
@@ -1189,12 +1203,14 @@ begin
 
     RunFullSim := True;
     if CanDecouple and FDecoupleInit and (CounterFrequency > 0) and
-       (FLastSimStartQpc > 0) and (FSmoothedFullSimMs > 2.0) then
+       (FLastSimStartQpc > 0) and
+       ((FSmoothedFullSimMs > 1.0) or
+        ((gActiveSimUnitLoad >= 512) and (FSmoothedFullSimMs > 0.4))) then
     begin
       if FSmoothedFullSimMs <= 6.0 then
       begin
         MinSimIntervalSec := 0.016667;   { 60 Hz sim, unlocked render }
-        MinRenderWindowSec := 0.008;     { at least 8 ms of render-only frames after sim ends }
+        MinRenderWindowSec := 0.012;     { at least 12 ms of render-only frames after sim ends }
       end
       else
       begin
@@ -1205,11 +1221,16 @@ begin
         else if MinRenderWindowSec > 0.060 then
           MinRenderWindowSec := 0.060;
       end;
-      { Keep drag-box selection, orders, and unit-control HUD snappy while mouse buttons are active or just released. }
+      { Keep drag-box selection, orders, and unit-control HUD snappy (<= 16 ms) while mouse buttons are active or just released. }
       MouseButtonsDown := (Windows.GetAsyncKeyState(VK_LBUTTON) < 0) or
                           (Windows.GetAsyncKeyState(VK_RBUTTON) < 0);
-      if (MouseButtonsDown or FPrevMouseButtonsDown) and (MinRenderWindowSec > 0.016) then
-        MinRenderWindowSec := 0.016;
+      if MouseButtonsDown or FPrevMouseButtonsDown then
+      begin
+        if MinRenderWindowSec > 0.016 then
+          MinRenderWindowSec := 0.016;
+        if MinSimIntervalSec > 0.016 then
+          MinSimIntervalSec := 0.016;
+      end;
       FPrevMouseButtonsDown := MouseButtonsDown;
 
       OSWCrossPlatform.QueryPerformanceCounter(NowQpc);

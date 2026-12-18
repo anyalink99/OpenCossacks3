@@ -334,7 +334,7 @@ implementation
   {$ENDIF}
 {$ENDIF}
 
-uses XLanManager, XLan, XSeasonType, OSWKeyboard, OSWUtils, XHardwareUtils, XPattern, dsBase, XGameObject, Math, StrUtils, OSWOpenGL, OSWState, XMath, XTerrainBorders, XWorld, XButton, XTile, XMiniMap, XPHDR, XHighlight, XLODActor, XLODActorLibrary, XMaterialLibraryInterface, XStateMachine, DDS, OSWFileOSM, OSWTexture, OSWFullScreenViewer, OSWScreen, XWater, XLightShader, XShadowMap, XHorizonRender, XTopology, XParticleFX, OSWApplicationFileIO, SysUtils, OSWFileStream, XHash, XDMScript, XGroupDataViewer, OSWSound, XFont, XProgressBarCollection, XMapCover, debug, XLightPatterns, XArrowBrush, XStretchBrush, OSWCrossPlatform, XMisc{$IFDEF FPC}{$IFNDEF LINUX}, OSWGui, OSWVectorFileObjects, XPortSettings, XReplayLiveOverlay, XNativeSettingsInjector, XScriptJIT64, XReplayScrubber, XBuiltinMods, XLiveModSwitcher, XScriptPerfTelemetry, XGPUInstancer, XDiagnostics, XAutoUpdater, XScriptModHooks{$IFDEF CPUX86_64}, XSteamStub64{$ENDIF}{$ENDIF}{$ENDIF};
+uses XLanManager, XLan, XSeasonType, OSWKeyboard, OSWUtils, XHardwareUtils, XPattern, dsBase, XGameObject, Math, StrUtils, OSWOpenGL, OSWState, XMath, XTerrainBorders, XWorld, XButton, XTile, XMiniMap, XPHDR, XHighlight, XLODActor, XLODActorLibrary, XMaterialLibraryInterface, XStateMachine, DDS, OSWFileOSM, OSWTexture, OSWFullScreenViewer, OSWScreen, XWater, XLightShader, XShadowMap, XHorizonRender, XTopology, XParticleFX, OSWApplicationFileIO, SysUtils, OSWFileStream, XHash, XDMScript, XGroupDataViewer, OSWSound, XFont, XProgressBarCollection, XMapCover, debug, XLightPatterns, XArrowBrush, XStretchBrush, OSWCrossPlatform, XMisc{$IFDEF FPC}{$IFNDEF LINUX}, OSWGui, OSWVectorFileObjects, XAssetCache, XPortSettings, XReplayLiveOverlay, XNativeSettingsInjector, XScriptJIT64, XReplayScrubber, XBuiltinMods, XLiveModSwitcher, XScriptPerfTelemetry, XGPUInstancer, XDiagnostics, XAutoUpdater, XScriptModHooks{$IFDEF CPUX86_64}, XSteamStub64{$ENDIF}{$ENDIF}{$ENDIF};
 
 var
   gLastLoadingProgressPumpMs: {$IFDEF FPC}QWord{$ELSE}DWORD{$ENDIF} = 0;
@@ -436,6 +436,295 @@ begin
   Result := S^.KeepAssetsResidentWin64 and BuiltinModIsEnabled(bmResidentAssets);
 end;
 {$ENDIF}
+
+type
+  TPrefetchPathArray = array of AnsiString;
+
+procedure PrefetchPushPath(var Paths: TPrefetchPathArray; var Count: Integer; const Path: AnsiString);
+var
+  NewCap: Integer;
+begin
+  if Path = '' then Exit;
+  if Count >= Length(Paths) then
+  begin
+    NewCap := Length(Paths) * 2;
+    if NewCap < 64 then NewCap := 64;
+    SetLength(Paths, NewCap);
+  end;
+  Paths[Count] := Path;
+  Inc(Count);
+end;
+
+function PrefetchKeyEqualsAsciiCI(P: PAnsiChar; Len: Integer; const Expected: AnsiString): Boolean;
+var
+  I: Integer;
+  CA, CB: Byte;
+begin
+  if Len <> Length(Expected) then
+  begin
+    Result := False;
+    Exit;
+  end;
+  for I := 0 to Len - 1 do
+  begin
+    CA := Ord(P[I]);
+    CB := Ord(Expected[I + 1]);
+    if CA <> CB then
+    begin
+      if (CA >= Ord('A')) and (CA <= Ord('Z')) then Inc(CA, 32);
+      if (CB >= Ord('A')) and (CB <= Ord('Z')) then Inc(CB, 32);
+      if CA <> CB then
+      begin
+        Result := False;
+        Exit;
+      end;
+    end;
+  end;
+  Result := True;
+end;
+
+procedure CollectCachedAALSubAssetPaths(const AALPath: AnsiString; var Paths: TPrefetchPathArray; var Count: Integer);
+var
+  Cache: TAssetMemoryCache;
+  View: TCustomMemoryStream;
+  Buf, Cur, EndPtr, LineStart, EqPos, KeyStart, KeyEnd, ValStart, ValEnd: PAnsiChar;
+  KeyLen, ValLen: Integer;
+  ValStr: AnsiString;
+begin
+  if AALPath = '' then Exit;
+  Cache := GlobalAssetCache;
+  if Cache = nil then Exit;
+  View := Cache.OpenReadView(AALPath);
+  if View = nil then Exit;
+  try
+    if (View.Memory = nil) or (View.Size <= 0) then Exit;
+    Buf := PAnsiChar(View.Memory);
+    EndPtr := Buf + PtrInt(View.Size);
+    Cur := Buf;
+    while Cur < EndPtr do
+    begin
+      LineStart := Cur;
+      EqPos := nil;
+      while (Cur < EndPtr) and (Cur^ <> #10) and (Cur^ <> #13) do
+      begin
+        if (EqPos = nil) and (Cur^ = '=') then
+          EqPos := Cur;
+        Inc(Cur);
+      end;
+      if EqPos <> nil then
+      begin
+        KeyStart := LineStart;
+        while (KeyStart < EqPos) and (KeyStart^ <= ' ') do Inc(KeyStart);
+        KeyEnd := EqPos;
+        while (KeyEnd > KeyStart) and ((KeyEnd - 1)^ <= ' ') do Dec(KeyEnd);
+        KeyLen := PtrInt(KeyEnd - KeyStart);
+        if (KeyLen >= 20) and (
+             PrefetchKeyEqualsAsciiCI(KeyStart, KeyLen, 'MeshObjects.LoadFromFile') or
+             PrefetchKeyEqualsAsciiCI(KeyStart, KeyLen, 'Animations.LoadFromFile') or
+             PrefetchKeyEqualsAsciiCI(KeyStart, KeyLen, 'TransformationFrameList.LoadFromFile') or
+             PrefetchKeyEqualsAsciiCI(KeyStart, KeyLen, 'TangentSpaceFileName')
+           ) then
+        begin
+          ValStart := EqPos + 1;
+          while (ValStart < Cur) and (ValStart^ <= ' ') do Inc(ValStart);
+          ValEnd := Cur;
+          while (ValEnd > ValStart) and (((ValEnd - 1)^ <= ' ') or ((ValEnd - 1)^ = ';')) do Dec(ValEnd);
+          if (ValEnd > ValStart) and (ValStart^ = '"') and ((ValEnd - 1)^ = '"') then
+          begin
+            Inc(ValStart);
+            Dec(ValEnd);
+          end;
+          ValLen := PtrInt(ValEnd - ValStart);
+          if ValLen > 0 then
+          begin
+            SetString(ValStr, ValStart, ValLen);
+            if (not SameText(ValStr, '[nil]')) and (not SameText(ValStr, 'null')) then
+              PrefetchPushPath(Paths, Count, ValStr);
+          end;
+        end;
+      end;
+      while (Cur < EndPtr) and ((Cur^ = #10) or (Cur^ = #13)) do
+        Inc(Cur);
+    end;
+  finally
+    View.Free;
+  end;
+end;
+
+procedure CollectLibMaterialTexturePaths(LibMat: TOSWLibMaterial; var Paths: TPrefetchPathArray; var Count: Integer);
+var
+  Tex: TOSWTexture;
+  Img: TOSWTextureImage;
+  Side: TOSWCubeMapTarget;
+begin
+  if LibMat = nil then Exit;
+  Tex := LibMat.Material.GetTexture;
+  if (Tex = nil) or Tex.IsHandleAllocated then Exit;
+  Img := Tex.FImage;
+  if Img = nil then Exit;
+  if Img is TOSWDDSImage then
+    PrefetchPushPath(Paths, Count, TOSWDDSImage(Img).FFileName)
+  else if Img is TOSWPicFileImage then
+    PrefetchPushPath(Paths, Count, TOSWPicFileImage(Img).PictureFileName)
+  else if Img is TOSWCubeMapImage then
+  begin
+    for Side := cmtPX to cmtNZ do
+      PrefetchPushPath(Paths, Count, TOSWCubeMapImage(Img).FFileNames[Side]);
+  end;
+end;
+
+procedure CollectMatLibRequestedTexturePaths(MatLibIfc: TXMaterialLibraryInterface;
+  var Paths: TPrefetchPathArray; var Count: Integer);
+var
+  I, J: Integer;
+  LibMat, ShaderMat: TOSWLibMaterial;
+  Tex: TOSWTexture;
+  ShaderItem: TOSWShaderTexExItem;
+begin
+  if (MatLibIfc = nil) or (MatLibIfc.MaterialLibrary = nil) or (MatLibIfc.MaterialLibrary.Materials = nil) then
+    Exit;
+  for I := 0 to MatLibIfc.MaterialLibrary.Materials.Count - 1 do
+  begin
+    LibMat := MatLibIfc.MaterialLibrary.Materials.GetItems(I);
+    if (LibMat <> nil) and LibMat.FRequested then
+    begin
+      CollectLibMaterialTexturePaths(LibMat, Paths, Count);
+      Tex := LibMat.Material.GetTexture;
+      if ((Tex = nil) or (not Tex.IsHandleAllocated)) and
+         (MatLibIfc.FImageNames <> nil) and (I < MatLibIfc.FImageNames.Count) and
+         (MatLibIfc.FImageNames[I] <> '') then
+        PrefetchPushPath(Paths, Count, MatLibIfc.FImageNames[I]);
+      if LibMat.FShaderTextures <> nil then
+      begin
+        for J := 0 to LibMat.FShaderTextures.Count - 1 do
+        begin
+          ShaderItem := LibMat.FShaderTextures.Get(J);
+          if ShaderItem <> nil then
+          begin
+            ShaderMat := ShaderItem.GetLibMat;
+            if (ShaderMat <> nil) and (ShaderMat <> LibMat) then
+              CollectLibMaterialTexturePaths(ShaderMat, Paths, Count);
+          end;
+        end;
+      end;
+    end;
+  end;
+end;
+
+procedure PrefetchMapGenMetaFilesParallel(Proj: TXProject;
+  const InfoFile, TriggerFile, SoundVolumesFile, AmbientSoundsFile, MachineFile, GuiFile: AnsiString);
+var
+  Paths: TPrefetchPathArray;
+  Count: Integer;
+begin
+  if (Proj = nil) or (not gPortSettings.FastParserAndIO) then Exit;
+  Count := 0;
+  PrefetchPushPath(Paths, Count, InfoFile);
+  PrefetchPushPath(Paths, Count, TriggerFile);
+  PrefetchPushPath(Paths, Count, SoundVolumesFile);
+  PrefetchPushPath(Paths, Count, AmbientSoundsFile);
+  PrefetchPushPath(Paths, Count, MachineFile);
+  PrefetchPushPath(Paths, Count, GuiFile);
+  if (Proj.Resources <> nil) and (Proj.Resources.FPatternCollection <> nil) then
+    PrefetchPushPath(Paths, Count, Proj.Resources.FPatternCollection.FFileName);
+  if Count > 0 then
+  begin
+    SetLength(Paths, Count);
+    OSWPrefetchAssetsParallel(Paths);
+  end;
+end;
+
+procedure PrefetchPreloadActorsParallel(Proj: TXProject);
+var
+  Stage1Paths, AALPaths, Stage2Paths: TPrefetchPathArray;
+  Count1, AALCount, Count2, I: Integer;
+  Item: TXLODActorLibItem;
+begin
+  if (Proj = nil) or (Proj.Resources = nil) or (Proj.Resources.FLODActorLibrary = nil) or
+     (not gPortSettings.FastParserAndIO) then
+    Exit;
+
+  Count1 := 0;
+  AALCount := 0;
+  for I := 0 to Proj.Resources.FLODActorLibrary.Count - 1 do
+  begin
+    Item := Proj.Resources.FLODActorLibrary.GetLibItems(I);
+    if (Item <> nil) and Item.FPreload and (not Item.GetLODActorLoaded) then
+    begin
+      if Item.FFileName <> '' then
+      begin
+        PrefetchPushPath(Stage1Paths, Count1, Item.FFileName);
+        PrefetchPushPath(AALPaths, AALCount, Item.FFileName);
+      end;
+      if (Item.FMaterialLibraryItem <> nil) and
+         (not Item.FMaterialLibraryItem.GetMaterialLibraryInterfaceLoaded) and
+         (Item.FMaterialLibraryItem.FFileName <> '') then
+        PrefetchPushPath(Stage1Paths, Count1, Item.FMaterialLibraryItem.FFileName);
+    end;
+  end;
+
+  if Count1 > 0 then
+  begin
+    SetLength(Stage1Paths, Count1);
+    OSWPrefetchAssetsParallel(Stage1Paths);
+  end;
+
+  { Now scan cached .aal headers in RAM to prefetch all referenced .osm/.aaf/.tfl files in parallel }
+  if AALCount > 0 then
+  begin
+    Count2 := 0;
+    for I := 0 to AALCount - 1 do
+      CollectCachedAALSubAssetPaths(AALPaths[I], Stage2Paths, Count2);
+    if Count2 > 0 then
+    begin
+      SetLength(Stage2Paths, Count2);
+      OSWPrefetchAssetsParallel(Stage2Paths);
+    end;
+  end;
+end;
+
+procedure PrefetchRequestedAssetsParallel(Proj: TXProject);
+var
+  Paths: TPrefetchPathArray;
+  Count, I, J: Integer;
+  Samples: TOSWSoundSamples;
+  Sample: TOSWSoundSample;
+begin
+  if (Proj = nil) or (Proj.Resources = nil) or (not gPortSettings.FastParserAndIO) then
+    Exit;
+
+  Count := 0;
+  if Proj.Resources.Decals <> nil then
+    CollectMatLibRequestedTexturePaths(Proj.Resources.Decals.MaterialLibraryInterface, Paths, Count);
+  CollectMatLibRequestedTexturePaths(Proj.Resources.FPFXMaterialLibrary, Paths, Count);
+  if Proj.Resources.FMaterialLibraryInterfaceCollection <> nil then
+  begin
+    for I := 0 to Proj.Resources.FMaterialLibraryInterfaceCollection.Count - 1 do
+      CollectMatLibRequestedTexturePaths(
+        Proj.Resources.FMaterialLibraryInterfaceCollection.GetItems(I).FMaterialLibrary, Paths, Count);
+  end;
+
+  if Proj.Resources.FSoundLibraryCollection <> nil then
+  begin
+    for I := Proj.Resources.FSoundLibraryCollection.Count - 1 downto 0 do
+    begin
+      Samples := Proj.Resources.FSoundLibraryCollection.GetItems(I).FSoundLibrary.FSamples;
+      if Samples = nil then Continue;
+      for J := Samples.Count - 1 downto 0 do
+      begin
+        Sample := Samples.GetItems(J);
+        if (Sample <> nil) and Sample.FRequested and (not Sample.GetLoaded) and (Sample.FPath <> '') then
+          PrefetchPushPath(Paths, Count, Sample.FPath);
+      end;
+    end;
+  end;
+
+  if Count > 0 then
+  begin
+    SetLength(Paths, Count);
+    OSWPrefetchAssetsParallel(Paths);
+  end;
+end;
 
 function SyncPortSettingsToOverlayView(const S: TPortSettings): TPortSettingsView;
 begin
@@ -2481,6 +2770,9 @@ begin
   if CastleType = '' then MapGen.GlobalParams.AddCastles := False
   else MapGen.GlobalParams.AddCastles := True;
   MapGen.Seed := Seed;
+  {$IFDEF XPROJECT_FPC_WIN}
+  PrefetchMapGenMetaFilesParallel(Self, InfoFile, TriggerFile, SoundVolumesFile, AmbientSoundsFile, MachineFile, GuiFile);
+  {$ENDIF}
   MapGen.GenerateCellsInfo;
   MapGen.GenerateMapWithBorders(LightName, False);
   with MapGen.GlobalParams do
@@ -2599,6 +2891,9 @@ begin
     Windows.QueryPerformanceCounter(TPhase0);
     {$ENDIF}{$ENDIF}
     try
+      {$IFDEF XPROJECT_FPC_WIN}
+      PrefetchPreloadActorsParallel(Self);
+      {$ENDIF}
       Count := Resources.FMaterialLibraryInterfaceCollection.Count;
       for Index := 0 to Resources.FLODActorLibrary.Count - 1 do
       begin
@@ -2615,6 +2910,9 @@ begin
           if Count > 0 then
             PumpLoadingProgressUI(Self, 1, Round(Loaded / Count * 100));
         end;
+      {$IFDEF XPROJECT_FPC_WIN}
+      PrefetchRequestedAssetsParallel(Self);
+      {$ENDIF}
       Resources.Decals.MaterialLibraryInterface.LoadRequestedTex;
       Resources.FPFXMaterialLibrary.LoadRequestedTex;
       for Index := 0 to Resources.FMaterialLibraryInterfaceCollection.Count - 1 do
@@ -3263,6 +3561,9 @@ begin
       if not PreserveTerrain and Assigned(GetScene.CurrentBuffer) and GL_ARB_multitexture then
       begin
         try
+          {$IFDEF XPROJECT_FPC_WIN}
+          PrefetchPreloadActorsParallel(Self);
+          {$ENDIF}
           Count := Resources.FMaterialLibraryInterfaceCollection.Count;
           for Index := 0 to Resources.FLODActorLibrary.Count - 1 do
           begin
@@ -3279,6 +3580,9 @@ begin
               if Count > 0 then
                 PumpLoadingProgressUI(Self, 1, Round(Loaded / Count * 100));
             end;
+          {$IFDEF XPROJECT_FPC_WIN}
+          PrefetchRequestedAssetsParallel(Self);
+          {$ENDIF}
           Resources.Decals.MaterialLibraryInterface.LoadRequestedTex;
           Resources.FPFXMaterialLibrary.LoadRequestedTex;
           for Index := 0 to Resources.FMaterialLibraryInterfaceCollection.Count - 1 do

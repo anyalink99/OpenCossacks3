@@ -184,7 +184,12 @@ type
     FVboCol: Cardinal;
     FVboTex: Cardinal;
     FIbo: Cardinal;
-    FVboDirty: Boolean;
+    FVboPosDirty: Boolean;
+    FVboColDirty: Boolean;
+    FVboTexDirty: Boolean;
+    FIboDirty: Boolean;
+    FVboTexUploadedCount: Integer;
+    FIboUploadedCount: Integer;
     FVboLastCtx: Pointer;
     procedure ReleaseFowVBOs;
     {$ENDIF}{$ENDIF}
@@ -206,10 +211,560 @@ type
 
 implementation
 
-uses OSWCrossPlatform, XDMScript, XProject, XPlayer, XViewFrustum, OSWOpenGL{$IFDEF CPUX86_64}, XScriptHandleTable{$ENDIF};
+uses OSWCrossPlatform, XDMScript, XProject, XPlayer, XViewFrustum, OSWOpenGL{$IFDEF CPUX86_64}, XScriptHandleTable{$ENDIF}{$IFDEF FPC}{$IFNDEF LINUX}, XPortSettings, XBatchRenderer{$ENDIF}{$ENDIF};
 
 {$IFDEF FPC}{$IFNDEF LINUX}
 function FowWglGetCurrentContext: Pointer; stdcall; external 'opengl32.dll' name 'wglGetCurrentContext';
+
+const
+  cFowParallelCellThreshold = 4096;
+
+type
+  TFowWorkerFlags = record
+    FlagA: Byte;
+    FlagB: Byte;
+    Pad: array[0..61] of Byte;
+  end;
+
+  PLosFillCommitCtx = ^TLosFillCommitCtx;
+  TLosFillCommitCtx = record
+    PVis: PFowIntArray;
+    PPend: PFowIntArray;
+    PCTime: PFowDoubleArray;
+    Cells: PLOSInfoArray;
+    CurTime: Double;
+    WorkerFlags: array[0..FRAME_POOL_MAX_WORKERS] of TFowWorkerFlags;
+  end;
+
+  PLosRebuildRunsCtx = ^TLosRebuildRunsCtx;
+  TLosRebuildRunsCtx = record
+    W: Integer;
+    PVis: PFowIntArray;
+    Cells: PLOSInfoArray;
+  end;
+
+  PFowIndicesCtx = ^TFowIndicesCtx;
+  TFowIndicesCtx = record
+    PIdx: PListIntegers;
+    BaseTile: Integer;
+  end;
+
+  PFowTexCoordsCtx = ^TFowTexCoordsCtx;
+  TFowTexCoordsCtx = record
+    PTex: PListTexPoints;
+    BaseTile: Integer;
+  end;
+
+  PFowColorRgbCtx = ^TFowColorRgbCtx;
+  TFowColorRgbCtx = record
+    PCols: PVectorArray;
+    BaseVert: Integer;
+    ColR: Single;
+    ColG: Single;
+    ColB: Single;
+  end;
+
+  PFowBuildVertsCtx = ^TFowBuildVertsCtx;
+  TFowBuildVertsCtx = record
+    PVerts: PAffineVectorArray;
+    FirstCol: Integer;
+    LastCol: Integer;
+    FirstRow: Integer;
+    SpanWidth: Integer;
+    CellWidth: Single;
+    CellHeight: Single;
+    HalfCellW: Single;
+    HalfCellH: Single;
+    XMin: Single;
+    ZMin: Single;
+    Elev: Single;
+  end;
+
+  PFowLerpRowsCtx = ^TFowLerpRowsCtx;
+  TFowLerpRowsCtx = record
+    GridW: Integer;
+    HaloFirstCol: Integer;
+    HaloLastCol: Integer;
+    HaloFirstRow: Integer;
+    CurTime: Double;
+    LerpRate: Single;
+    PVis: PFowIntArray;
+    PLOSCTime: PFowDoubleArray;
+    PCurFog: PFowSingleArray;
+    PStartFog: PFowSingleArray;
+    PTargetFog: PFowSingleArray;
+    PLerpCTime: PFowDoubleArray;
+    WorkerFlags: array[0..FRAME_POOL_MAX_WORKERS] of TFowWorkerFlags;
+  end;
+
+  PFowAlphaRowsCtx = ^TFowAlphaRowsCtx;
+  TFowAlphaRowsCtx = record
+    GridW: Integer;
+    GridH: Integer;
+    FirstCol: Integer;
+    LastCol: Integer;
+    FirstRow: Integer;
+    SpanWidth: Integer;
+    PCFSmooth: Boolean;
+    PCFFactor: Single;
+    PCurFog: PFowSingleArray;
+    PCols: PVectorArray;
+  end;
+
+  PFowPrepareCtx = ^TFowPrepareCtx;
+  TFowPrepareCtx = record
+    CurTime: Double;
+    PPend: PFowIntArray;
+    PVis: PFowIntArray;
+    PLOSCTime: PFowDoubleArray;
+    LOSCells: PLOSInfoArray;
+    PLerpCTime: PFowDoubleArray;
+    PCurFog: PFowSingleArray;
+    PStartFog: PFowSingleArray;
+    PTargetFog: PFowSingleArray;
+    LerpCells: PFOWLerpInfoArray;
+  end;
+
+procedure LosFillCommitWorker(StartIdx, EndIdx, WorkerIdx: Integer; Context: Pointer);
+var
+  Ctx: PLosFillCommitCtx;
+  I, OldVis, NewVis: Integer;
+  CurTime: Double;
+  PVis, PPend: PFowIntArray;
+  PCTime: PFowDoubleArray;
+  Cells: PLOSInfoArray;
+  Cell: TLOSInfo;
+  VisChg, BinChg: Byte;
+begin
+  Ctx := PLosFillCommitCtx(Context);
+  PVis := Ctx^.PVis;
+  PPend := Ctx^.PPend;
+  PCTime := Ctx^.PCTime;
+  Cells := Ctx^.Cells;
+  CurTime := Ctx^.CurTime;
+  VisChg := 0;
+  BinChg := 0;
+  for I := StartIdx to EndIdx - 1 do
+  begin
+    NewVis := PPend^[I];
+    OldVis := PVis^[I];
+    if OldVis <> NewVis then
+    begin
+      PVis^[I] := NewVis;
+      PCTime^[I] := CurTime;
+      Cell := Cells^[I];
+      Cell.FVisibility := NewVis;
+      Cell.FChangeTime := CurTime;
+      VisChg := 1;
+      if (OldVis > 0) <> (NewVis > 0) then
+        BinChg := 1;
+    end;
+    if NewVis <> 0 then
+      PPend^[I] := 0;
+  end;
+  Ctx^.WorkerFlags[WorkerIdx].FlagA := VisChg;
+  Ctx^.WorkerFlags[WorkerIdx].FlagB := BinChg;
+end;
+
+procedure LosRebuildRunsWorker(StartIdx, EndIdx, WorkerIdx: Integer; Context: Pointer);
+var
+  Ctx: PLosRebuildRunsCtx;
+  W, Y, X, RowBase, RunStart, Idx: Integer;
+  RunVis, CellVis: Boolean;
+  PVis: PFowIntArray;
+  Cells: PLOSInfoArray;
+begin
+  Ctx := PLosRebuildRunsCtx(Context);
+  W := Ctx^.W;
+  PVis := Ctx^.PVis;
+  Cells := Ctx^.Cells;
+  for Y := StartIdx to EndIdx - 1 do
+  begin
+    RowBase := Y * W;
+    RunStart := RowBase;
+    RunVis := PVis^[RowBase] > 0;
+    for X := 1 to W - 1 do
+    begin
+      Idx := RowBase + X;
+      CellVis := PVis^[Idx] > 0;
+      if CellVis <> RunVis then
+      begin
+        Cells^[RunStart].FEndIndex := Idx - 1;
+        RunStart := Idx;
+        RunVis := CellVis;
+      end;
+    end;
+    Cells^[RunStart].FEndIndex := RowBase + W - 1;
+  end;
+end;
+
+procedure FowBuildIndicesWorker(StartIdx, EndIdx, WorkerIdx: Integer; Context: Pointer);
+var
+  Ctx: PFowIndicesCtx;
+  PIdx: PListIntegers;
+  I, Tile, IndexBase, Vertex: Integer;
+begin
+  Ctx := PFowIndicesCtx(Context);
+  PIdx := Ctx^.PIdx;
+  for I := StartIdx to EndIdx - 1 do
+  begin
+    Tile := Ctx^.BaseTile + I;
+    IndexBase := 24 * Tile;
+    Vertex := 9 * Tile;
+    PIdx^[IndexBase]      := Vertex;
+    PIdx^[IndexBase + 1]  := Vertex + 1;
+    PIdx^[IndexBase + 2]  := Vertex + 2;
+    PIdx^[IndexBase + 3]  := Vertex;
+    PIdx^[IndexBase + 4]  := Vertex + 2;
+    PIdx^[IndexBase + 5]  := Vertex + 3;
+    PIdx^[IndexBase + 6]  := Vertex;
+    PIdx^[IndexBase + 7]  := Vertex + 3;
+    PIdx^[IndexBase + 8]  := Vertex + 4;
+    PIdx^[IndexBase + 9]  := Vertex;
+    PIdx^[IndexBase + 10] := Vertex + 4;
+    PIdx^[IndexBase + 11] := Vertex + 5;
+    PIdx^[IndexBase + 12] := Vertex;
+    PIdx^[IndexBase + 13] := Vertex + 5;
+    PIdx^[IndexBase + 14] := Vertex + 6;
+    PIdx^[IndexBase + 15] := Vertex;
+    PIdx^[IndexBase + 16] := Vertex + 6;
+    PIdx^[IndexBase + 17] := Vertex + 7;
+    PIdx^[IndexBase + 18] := Vertex;
+    PIdx^[IndexBase + 19] := Vertex + 7;
+    PIdx^[IndexBase + 20] := Vertex + 8;
+    PIdx^[IndexBase + 21] := Vertex;
+    PIdx^[IndexBase + 22] := Vertex + 8;
+    PIdx^[IndexBase + 23] := Vertex + 1;
+  end;
+end;
+
+procedure FowBuildTexCoordsWorker(StartIdx, EndIdx, WorkerIdx: Integer; Context: Pointer);
+var
+  Ctx: PFowTexCoordsCtx;
+  PTex: PListTexPoints;
+  I, Vertex: Integer;
+begin
+  Ctx := PFowTexCoordsCtx(Context);
+  PTex := Ctx^.PTex;
+  for I := StartIdx to EndIdx - 1 do
+  begin
+    Vertex := 9 * (Ctx^.BaseTile + I);
+    PTex^[Vertex].S     := 0.5; PTex^[Vertex].T     := 0.5;
+    PTex^[Vertex + 1].S := 0;   PTex^[Vertex + 1].T := 0;
+    PTex^[Vertex + 2].S := 0;   PTex^[Vertex + 2].T := 0.5;
+    PTex^[Vertex + 3].S := 0;   PTex^[Vertex + 3].T := 1;
+    PTex^[Vertex + 4].S := 0.5; PTex^[Vertex + 4].T := 1;
+    PTex^[Vertex + 5].S := 1;   PTex^[Vertex + 5].T := 1;
+    PTex^[Vertex + 6].S := 1;   PTex^[Vertex + 6].T := 0.5;
+    PTex^[Vertex + 7].S := 1;   PTex^[Vertex + 7].T := 0;
+    PTex^[Vertex + 8].S := 0.5; PTex^[Vertex + 8].T := 0;
+  end;
+end;
+
+procedure FowFillColorRgbWorker(StartIdx, EndIdx, WorkerIdx: Integer; Context: Pointer);
+var
+  Ctx: PFowColorRgbCtx;
+  PCols: PVectorArray;
+  I, VertIdx: Integer;
+  ColR, ColG, ColB: Single;
+begin
+  Ctx := PFowColorRgbCtx(Context);
+  PCols := Ctx^.PCols;
+  ColR := Ctx^.ColR;
+  ColG := Ctx^.ColG;
+  ColB := Ctx^.ColB;
+  VertIdx := Ctx^.BaseVert + StartIdx;
+  for I := StartIdx to EndIdx - 1 do
+  begin
+    PCols^[VertIdx][0] := ColR;
+    PCols^[VertIdx][1] := ColG;
+    PCols^[VertIdx][2] := ColB;
+    Inc(VertIdx);
+  end;
+end;
+
+procedure FowBuildVertsWorker(StartIdx, EndIdx, WorkerIdx: Integer; Context: Pointer);
+var
+  Ctx: PFowBuildVertsCtx;
+  PVerts: PAffineVectorArray;
+  RowOff, Y, X, Vertex, FirstCol, LastCol, FirstRow, SpanWidth: Integer;
+  CellW, CellH, HalfW, HalfH, XMin, ZMin, Elev: Single;
+  CZ, ZPlus, ZMinus, CX, XMinus, XPlus: Single;
+begin
+  Ctx := PFowBuildVertsCtx(Context);
+  PVerts := Ctx^.PVerts;
+  FirstCol := Ctx^.FirstCol;
+  LastCol := Ctx^.LastCol;
+  FirstRow := Ctx^.FirstRow;
+  SpanWidth := Ctx^.SpanWidth;
+  CellW := Ctx^.CellWidth;
+  CellH := Ctx^.CellHeight;
+  HalfW := Ctx^.HalfCellW;
+  HalfH := Ctx^.HalfCellH;
+  XMin := Ctx^.XMin;
+  ZMin := Ctx^.ZMin;
+  Elev := Ctx^.Elev;
+  for RowOff := StartIdx to EndIdx - 1 do
+  begin
+    Y := FirstRow + RowOff;
+    CZ := (Y + 0.5) * CellH + ZMin;
+    ZPlus := CZ + HalfH;
+    ZMinus := CZ - HalfH;
+    Vertex := RowOff * SpanWidth * 9;
+    for X := FirstCol to LastCol do
+    begin
+      CX := (X + 0.5) * CellW + XMin;
+      XMinus := CX - HalfW;
+      XPlus := CX + HalfW;
+      PVerts^[Vertex][0]     := CX;     PVerts^[Vertex][1]     := Elev; PVerts^[Vertex][2]     := CZ;
+      PVerts^[Vertex + 1][0] := XMinus; PVerts^[Vertex + 1][1] := Elev; PVerts^[Vertex + 1][2] := ZPlus;
+      PVerts^[Vertex + 2][0] := CX;     PVerts^[Vertex + 2][1] := Elev; PVerts^[Vertex + 2][2] := ZPlus;
+      PVerts^[Vertex + 3][0] := XPlus;  PVerts^[Vertex + 3][1] := Elev; PVerts^[Vertex + 3][2] := ZPlus;
+      PVerts^[Vertex + 4][0] := XPlus;  PVerts^[Vertex + 4][1] := Elev; PVerts^[Vertex + 4][2] := CZ;
+      PVerts^[Vertex + 5][0] := XPlus;  PVerts^[Vertex + 5][1] := Elev; PVerts^[Vertex + 5][2] := ZMinus;
+      PVerts^[Vertex + 6][0] := CX;     PVerts^[Vertex + 6][1] := Elev; PVerts^[Vertex + 6][2] := ZMinus;
+      PVerts^[Vertex + 7][0] := XMinus; PVerts^[Vertex + 7][1] := Elev; PVerts^[Vertex + 7][2] := ZMinus;
+      PVerts^[Vertex + 8][0] := XMinus; PVerts^[Vertex + 8][1] := Elev; PVerts^[Vertex + 8][2] := CZ;
+      Inc(Vertex, 9);
+    end;
+  end;
+end;
+
+procedure FowLerpRowsWorker(StartIdx, EndIdx, WorkerIdx: Integer; Context: Pointer);
+var
+  Ctx: PFowLerpRowsCtx;
+  RowOff, Y, X, GridW, HaloFirstCol, HaloLastCol, HaloFirstRow, RowBase, CellIndex: Integer;
+  CurTime, T: Double;
+  LerpRate, TargetVal, CurFogVal, StartVal, NewFog: Single;
+  PVis: PFowIntArray;
+  PLOSCTime, PLerpCTime: PFowDoubleArray;
+  PCurFog, PStartFog, PTargetFog: PFowSingleArray;
+  AlphaChg, ActiveLerp: Byte;
+begin
+  Ctx := PFowLerpRowsCtx(Context);
+  GridW := Ctx^.GridW;
+  HaloFirstCol := Ctx^.HaloFirstCol;
+  HaloLastCol := Ctx^.HaloLastCol;
+  HaloFirstRow := Ctx^.HaloFirstRow;
+  CurTime := Ctx^.CurTime;
+  LerpRate := Ctx^.LerpRate;
+  PVis := Ctx^.PVis;
+  PLOSCTime := Ctx^.PLOSCTime;
+  PCurFog := Ctx^.PCurFog;
+  PStartFog := Ctx^.PStartFog;
+  PTargetFog := Ctx^.PTargetFog;
+  PLerpCTime := Ctx^.PLerpCTime;
+  AlphaChg := 0;
+  ActiveLerp := 0;
+  for RowOff := StartIdx to EndIdx - 1 do
+  begin
+    Y := HaloFirstRow + RowOff;
+    RowBase := Y * GridW;
+    for X := HaloFirstCol to HaloLastCol do
+    begin
+      CellIndex := RowBase + X;
+      if PVis^[CellIndex] > 0 then
+        TargetVal := 0.0
+      else
+        TargetVal := 1.0;
+
+      if TargetVal <> PTargetFog^[CellIndex] then
+      begin
+        PStartFog^[CellIndex] := PCurFog^[CellIndex];
+        PLerpCTime^[CellIndex] := PLOSCTime^[CellIndex];
+        PTargetFog^[CellIndex] := TargetVal;
+        AlphaChg := 1;
+      end;
+
+      CurFogVal := PCurFog^[CellIndex];
+      TargetVal := PTargetFog^[CellIndex];
+      if CurFogVal <> TargetVal then
+      begin
+        StartVal := PStartFog^[CellIndex];
+        T := (CurTime - PLerpCTime^[CellIndex]) * LerpRate;
+        if T <= 0.0 then
+          NewFog := StartVal
+        else if T >= 1.0 then
+          NewFog := TargetVal
+        else
+          NewFog := StartVal + (TargetVal - StartVal) * T;
+        if NewFog <> CurFogVal then
+        begin
+          PCurFog^[CellIndex] := NewFog;
+          AlphaChg := 1;
+        end;
+        if NewFog <> TargetVal then
+          ActiveLerp := 1;
+      end;
+    end;
+  end;
+  Ctx^.WorkerFlags[WorkerIdx].FlagA := AlphaChg;
+  Ctx^.WorkerFlags[WorkerIdx].FlagB := ActiveLerp;
+end;
+
+procedure FowAlphaRowsWorker(StartIdx, EndIdx, WorkerIdx: Integer; Context: Pointer);
+const
+  Inv9 = 1.0 / 9.0;
+var
+  Ctx: PFowAlphaRowsCtx;
+  RowOff, Y, X, GridW, GridH, FirstCol, LastCol, FirstRow, SpanWidth: Integer;
+  Above, Below, RowN, RowC, RowS, LeftCol, RightCol, Vertex: Integer;
+  PCFSmooth: Boolean;
+  PCFFactor, Average: Single;
+  vNW, vN, vNE, vW, vC, vE, vSW, vS, vSE: Single;
+  a0, a1, a2, a3, a4, a5, a6, a7, a8: Single;
+  PCurFog: PFowSingleArray;
+  PCols: PVectorArray;
+begin
+  Ctx := PFowAlphaRowsCtx(Context);
+  GridW := Ctx^.GridW;
+  GridH := Ctx^.GridH;
+  FirstCol := Ctx^.FirstCol;
+  LastCol := Ctx^.LastCol;
+  FirstRow := Ctx^.FirstRow;
+  SpanWidth := Ctx^.SpanWidth;
+  PCFSmooth := Ctx^.PCFSmooth;
+  PCFFactor := Ctx^.PCFFactor;
+  PCurFog := Ctx^.PCurFog;
+  PCols := Ctx^.PCols;
+
+  for RowOff := StartIdx to EndIdx - 1 do
+  begin
+    Y := FirstRow + RowOff;
+    Above := Y - 1;
+    if Above < 0 then Above := 0;
+    Below := Y + 1;
+    if Below >= GridH then Below := GridH - 1;
+    RowN := Above * GridW;
+    RowC := Y * GridW;
+    RowS := Below * GridW;
+
+    LeftCol := FirstCol - 1;
+    if LeftCol < 0 then LeftCol := 0;
+    vNW := PCurFog^[RowN + LeftCol];
+    vW  := PCurFog^[RowC + LeftCol];
+    vSW := PCurFog^[RowS + LeftCol];
+    vN  := PCurFog^[RowN + FirstCol];
+    vC  := PCurFog^[RowC + FirstCol];
+    vS  := PCurFog^[RowS + FirstCol];
+
+    Vertex := RowOff * SpanWidth * 9;
+    for X := FirstCol to LastCol do
+    begin
+      RightCol := X + 1;
+      if RightCol >= GridW then RightCol := GridW - 1;
+      vNE := PCurFog^[RowN + RightCol];
+      vE  := PCurFog^[RowC + RightCol];
+      vSE := PCurFog^[RowS + RightCol];
+
+      if (vC = vN) and (vC = vS) and (vC = vW) and (vC = vE) and
+         (vC = vNW) and (vC = vNE) and (vC = vSW) and (vC = vSE) then
+      begin
+        a0 := vC;
+        if PCFSmooth and (a0 < 1.0) then
+          a0 := a0 * (a0 * PCFFactor);
+        PCols^[Vertex][3]     := a0;
+        PCols^[Vertex + 1][3] := a0;
+        PCols^[Vertex + 2][3] := a0;
+        PCols^[Vertex + 3][3] := a0;
+        PCols^[Vertex + 4][3] := a0;
+        PCols^[Vertex + 5][3] := a0;
+        PCols^[Vertex + 6][3] := a0;
+        PCols^[Vertex + 7][3] := a0;
+        PCols^[Vertex + 8][3] := a0;
+      end
+      else
+      begin
+        a0 := vC;
+        a1 := (vC + vW + vSW + vS) * 0.25;
+        a2 := (vC + vS) * 0.5;
+        a3 := (vC + vE + vSE + vS) * 0.25;
+        a4 := (vC + vE) * 0.5;
+        a5 := (vC + vE + vNE + vN) * 0.25;
+        a6 := (vC + vN) * 0.5;
+        a7 := (vC + vN + vNW + vW) * 0.25;
+        a8 := (vC + vW) * 0.5;
+        if PCFSmooth then
+        begin
+          Average := (a0 + a1 + a2 + a3 + a4 + a5 + a6 + a7 + a8) * Inv9;
+          if Average < 1.0 then
+          begin
+            Average := Average * PCFFactor;
+            a0 := a0 * Average;
+            a1 := a1 * Average;
+            a2 := a2 * Average;
+            a3 := a3 * Average;
+            a4 := a4 * Average;
+            a5 := a5 * Average;
+            a6 := a6 * Average;
+            a7 := a7 * Average;
+            a8 := a8 * Average;
+          end;
+        end;
+        PCols^[Vertex][3]     := a0;
+        PCols^[Vertex + 1][3] := a1;
+        PCols^[Vertex + 2][3] := a2;
+        PCols^[Vertex + 3][3] := a3;
+        PCols^[Vertex + 4][3] := a4;
+        PCols^[Vertex + 5][3] := a5;
+        PCols^[Vertex + 6][3] := a6;
+        PCols^[Vertex + 7][3] := a7;
+        PCols^[Vertex + 8][3] := a8;
+      end;
+
+      vNW := vN; vW := vC; vSW := vS;
+      vN := vNE; vC := vE; vS := vSE;
+      Inc(Vertex, 9);
+    end;
+  end;
+end;
+
+procedure FowPrepareWorker(StartIdx, EndIdx, WorkerIdx: Integer; Context: Pointer);
+var
+  Ctx: PFowPrepareCtx;
+  I, VisVal: Integer;
+  AlphaVal: Single;
+  CurTime: Double;
+  Cell: TLOSInfo;
+  Lerp: TFOWLerpInfo;
+  PPend, PVis: PFowIntArray;
+  PLOSCTime, PLerpCTime: PFowDoubleArray;
+  PCurFog, PStartFog, PTargetFog: PFowSingleArray;
+  LOSCells: PLOSInfoArray;
+  LerpCells: PFOWLerpInfoArray;
+begin
+  Ctx := PFowPrepareCtx(Context);
+  CurTime := Ctx^.CurTime;
+  PPend := Ctx^.PPend;
+  PVis := Ctx^.PVis;
+  PLOSCTime := Ctx^.PLOSCTime;
+  LOSCells := Ctx^.LOSCells;
+  PLerpCTime := Ctx^.PLerpCTime;
+  PCurFog := Ctx^.PCurFog;
+  PStartFog := Ctx^.PStartFog;
+  PTargetFog := Ctx^.PTargetFog;
+  LerpCells := Ctx^.LerpCells;
+  for I := StartIdx to EndIdx - 1 do
+  begin
+    VisVal := PPend^[I];
+    PVis^[I] := VisVal;
+    PLOSCTime^[I] := CurTime;
+    Cell := LOSCells^[I];
+    Cell.FVisibility := VisVal;
+    Cell.FChangeTime := CurTime;
+    Cell.FEndIndex := I;
+    if VisVal > 0 then AlphaVal := 0.0 else AlphaVal := 1.0;
+    PLerpCTime^[I] := CurTime;
+    PCurFog^[I] := AlphaVal;
+    PStartFog^[I] := AlphaVal;
+    PTargetFog^[I] := AlphaVal;
+    Lerp := LerpCells^[I];
+    Lerp.FChangeTime := CurTime;
+    Lerp.FCurrentFog := AlphaVal;
+    Lerp.FStartFog := AlphaVal;
+    Lerp.FTargetFog := AlphaVal;
+  end;
+end;
 {$ENDIF}{$ENDIF}
 
 const
@@ -519,12 +1074,26 @@ var
   RunVis, CellVis: Boolean;
   PVis: PFowIntArray;
   Cells: PLOSInfoArray;
+  {$IFDEF FPC}{$IFNDEF LINUX}
+  RunsCtx: TLosRebuildRunsCtx;
+  {$ENDIF}{$ENDIF}
 begin
   W := FWidth;
   H := FHeight;
   if (W <= 0) or (H <= 0) or (FCount <= 0) then Exit;
   PVis := PFowIntArray(@FVis[0]);
   Cells := FCells;
+  {$IFDEF FPC}{$IFNDEF LINUX}
+  if (FCount >= cFowParallelCellThreshold) and (H >= 16) and gPortSettings.MtInstancePrep then
+  begin
+    RunsCtx.W := W;
+    RunsCtx.PVis := PVis;
+    RunsCtx.Cells := Cells;
+    FramePoolParallelFor(H, 4, @LosRebuildRunsWorker, @RunsCtx);
+    FRunsValid := True;
+    Exit;
+  end;
+  {$ENDIF}{$ENDIF}
   for Y := 0 to H - 1 do
   begin
     RowBase := Y * W;
@@ -637,6 +1206,10 @@ var
   PSrcX, PSrcY: PFowSmallIntArray;
   PCTime: PFowDoubleArray;
   Cells: PLOSInfoArray;
+  {$IFDEF FPC}{$IFNDEF LINUX}
+  CommitCtx: TLosFillCommitCtx;
+  WIdx: Integer;
+  {$ENDIF}{$ENDIF}
 begin
   if (FSourcePlayerIndex = 0) and (FSourceObjectIndex = 0) and (FCount > 0) then
   begin
@@ -647,6 +1220,28 @@ begin
     CurTime := FCurrentTime;
     AnyVisChanged := False;
     AnyBinaryChanged := False;
+    {$IFDEF FPC}{$IFNDEF LINUX}
+    if (FCount >= cFowParallelCellThreshold) and gPortSettings.MtInstancePrep then
+    begin
+      CommitCtx.PVis := PVis;
+      CommitCtx.PPend := PPend;
+      CommitCtx.PCTime := PCTime;
+      CommitCtx.Cells := Cells;
+      CommitCtx.CurTime := CurTime;
+      for WIdx := 0 to FRAME_POOL_MAX_WORKERS do
+      begin
+        CommitCtx.WorkerFlags[WIdx].FlagA := 0;
+        CommitCtx.WorkerFlags[WIdx].FlagB := 0;
+      end;
+      FramePoolParallelFor(FCount, 512, @LosFillCommitWorker, @CommitCtx);
+      for WIdx := 0 to FRAME_POOL_MAX_WORKERS do
+      begin
+        if CommitCtx.WorkerFlags[WIdx].FlagA <> 0 then AnyVisChanged := True;
+        if CommitCtx.WorkerFlags[WIdx].FlagB <> 0 then AnyBinaryChanged := True;
+      end;
+    end
+    else
+    {$ENDIF}{$ENDIF}
     for I := 0 to FCount - 1 do
     begin
       NewVis := PPend^[I];
@@ -1363,7 +1958,12 @@ begin
   FVboCol := 0;
   FVboTex := 0;
   FIbo := 0;
-  FVboDirty := True;
+  FVboPosDirty := True;
+  FVboColDirty := True;
+  FVboTexDirty := True;
+  FIboDirty := True;
+  FVboTexUploadedCount := 0;
+  FIboUploadedCount := 0;
   FVboLastCtx := nil;
   {$ENDIF}{$ENDIF}
   SetVisible(False);
@@ -1387,7 +1987,12 @@ begin
   FVboCol := 0;
   FVboTex := 0;
   FIbo := 0;
-  FVboDirty := True;
+  FVboPosDirty := True;
+  FVboColDirty := True;
+  FVboTexDirty := True;
+  FIboDirty := True;
+  FVboTexUploadedCount := 0;
+  FIboUploadedCount := 0;
   FVboLastCtx := nil;
 end;
 {$ENDIF}{$ENDIF}
@@ -1398,7 +2003,10 @@ begin
   FMeshDirty := True;
   FLastAlphaBuildTime := -1e9;
   {$IFDEF FPC}{$IFNDEF LINUX}
-  FVboDirty := True;
+  FVboPosDirty := True;
+  FVboColDirty := True;
+  FVboTexDirty := True;
+  FIboDirty := True;
   {$ENDIF}{$ENDIF}
 end;
 
@@ -1489,6 +2097,16 @@ var
   PVis: PFowIntArray;
   PLOSCTime, PLerpCTime: PFowDoubleArray;
   PCurFog, PStartFog, PTargetFog: PFowSingleArray;
+  {$IFDEF FPC}{$IFNDEF LINUX}
+  UseParallel, ColRgbUpdated: Boolean;
+  HaloHeight, HaloWidth, HaloCells, WIdx, NewTiles, NewRgbVerts: Integer;
+  IdxCtx: TFowIndicesCtx;
+  TexCtx: TFowTexCoordsCtx;
+  RgbCtx: TFowColorRgbCtx;
+  VertCtx: TFowBuildVertsCtx;
+  LerpCtx: TFowLerpRowsCtx;
+  AlphaCtx: TFowAlphaRowsCtx;
+  {$ENDIF}{$ENDIF}
 begin
   MapW := gProject.GetMapWidth;
   MapH := gProject.GetMapHeight;
@@ -1577,10 +2195,25 @@ begin
   FColors.SetCount(VertCount);
   FIndices.SetCount(IdxCount);
 
+  {$IFDEF FPC}{$IFNDEF LINUX}
+  UseParallel := gPortSettings.MtInstancePrep;
+  ColRgbUpdated := False;
+  {$ENDIF}{$ENDIF}
+
   // 1. Indices: pure monotonic pattern — only extend high-water mark when tile count grows.
   if TileCount > FIndicesBuiltTiles then
   begin
     PIdx := FIndices.Data;
+    {$IFDEF FPC}{$IFNDEF LINUX}
+    NewTiles := TileCount - FIndicesBuiltTiles;
+    if UseParallel and (NewTiles >= cFowParallelCellThreshold) then
+    begin
+      IdxCtx.PIdx := PIdx;
+      IdxCtx.BaseTile := FIndicesBuiltTiles;
+      FramePoolParallelFor(NewTiles, 512, @FowBuildIndicesWorker, @IdxCtx);
+    end
+    else
+    {$ENDIF}{$ENDIF}
     for Tile := FIndicesBuiltTiles to TileCount - 1 do
     begin
       IndexBase := 24 * Tile;
@@ -1611,12 +2244,25 @@ begin
       PIdx^[IndexBase + 23] := Vertex + 1;
     end;
     FIndicesBuiltTiles := TileCount;
+    {$IFDEF FPC}{$IFNDEF LINUX}
+    FIboDirty := True;
+    {$ENDIF}{$ENDIF}
   end;
 
   // 2. TexCoords: constant per tile — only extend high-water mark when textured.
   if FFOWTextured and (TileCount > FTexCoordsBuiltTiles) then
   begin
     PTex := FTexCoords.FList;
+    {$IFDEF FPC}{$IFNDEF LINUX}
+    NewTiles := TileCount - FTexCoordsBuiltTiles;
+    if UseParallel and (NewTiles >= cFowParallelCellThreshold) then
+    begin
+      TexCtx.PTex := PTex;
+      TexCtx.BaseTile := FTexCoordsBuiltTiles;
+      FramePoolParallelFor(NewTiles, 512, @FowBuildTexCoordsWorker, @TexCtx);
+    end
+    else
+    {$ENDIF}{$ENDIF}
     for Tile := FTexCoordsBuiltTiles to TileCount - 1 do
     begin
       Vertex := 9 * Tile;
@@ -1631,6 +2277,9 @@ begin
       PTex^[Vertex + 8].S := 0.5; PTex^[Vertex + 8].T := 0;
     end;
     FTexCoordsBuiltTiles := TileCount;
+    {$IFDEF FPC}{$IFNDEF LINUX}
+    FVboTexDirty := True;
+    {$ENDIF}{$ENDIF}
   end;
 
   // 3. Color RGB: constant FFOWColor[0..2] — only fill when RGB changed or tile count grew.
@@ -1642,6 +2291,20 @@ begin
     ColR := FFOWColor[0];
     ColG := FFOWColor[1];
     ColB := FFOWColor[2];
+    {$IFDEF FPC}{$IFNDEF LINUX}
+    ColRgbUpdated := True;
+    NewRgbVerts := VertCount - FColorsRGBBuiltTiles * 9;
+    if UseParallel and ((TileCount - FColorsRGBBuiltTiles) >= cFowParallelCellThreshold) and (NewRgbVerts > 0) then
+    begin
+      RgbCtx.PCols := PCols;
+      RgbCtx.BaseVert := FColorsRGBBuiltTiles * 9;
+      RgbCtx.ColR := ColR;
+      RgbCtx.ColG := ColG;
+      RgbCtx.ColB := ColB;
+      FramePoolParallelFor(NewRgbVerts, 4096, @FowFillColorRgbWorker, @RgbCtx);
+    end
+    else
+    {$ENDIF}{$ENDIF}
     for I := FColorsRGBBuiltTiles * 9 to VertCount - 1 do
     begin
       PCols^[I][0] := ColR;
@@ -1658,28 +2321,49 @@ begin
     HalfCellW := CellWidth * 0.5;
     HalfCellH := CellHeight * 0.5;
     Elev := FFOWElevation;
-    Vertex := 0;
-    for Y := FirstRow to LastRow do
+    {$IFDEF FPC}{$IFNDEF LINUX}
+    if UseParallel and (TileCount >= cFowParallelCellThreshold) and (SpanHeight >= 8) then
     begin
-      CZ := (Y + 0.5) * CellHeight + ZMin;
-      ZPlus := CZ + HalfCellH;
-      ZMinus := CZ - HalfCellH;
-      for X := FirstCol to LastCol do
+      VertCtx.PVerts := PVerts;
+      VertCtx.FirstCol := FirstCol;
+      VertCtx.LastCol := LastCol;
+      VertCtx.FirstRow := FirstRow;
+      VertCtx.SpanWidth := SpanWidth;
+      VertCtx.CellWidth := CellWidth;
+      VertCtx.CellHeight := CellHeight;
+      VertCtx.HalfCellW := HalfCellW;
+      VertCtx.HalfCellH := HalfCellH;
+      VertCtx.XMin := XMin;
+      VertCtx.ZMin := ZMin;
+      VertCtx.Elev := Elev;
+      FramePoolParallelFor(SpanHeight, 4, @FowBuildVertsWorker, @VertCtx);
+    end
+    else
+    {$ENDIF}{$ENDIF}
+    begin
+      Vertex := 0;
+      for Y := FirstRow to LastRow do
       begin
-        CX := (X + 0.5) * CellWidth + XMin;
-        XMinus := CX - HalfCellW;
-        XPlus := CX + HalfCellW;
+        CZ := (Y + 0.5) * CellHeight + ZMin;
+        ZPlus := CZ + HalfCellH;
+        ZMinus := CZ - HalfCellH;
+        for X := FirstCol to LastCol do
+        begin
+          CX := (X + 0.5) * CellWidth + XMin;
+          XMinus := CX - HalfCellW;
+          XPlus := CX + HalfCellW;
 
-        PVerts^[Vertex][0]     := CX;     PVerts^[Vertex][1]     := Elev; PVerts^[Vertex][2]     := CZ;
-        PVerts^[Vertex + 1][0] := XMinus; PVerts^[Vertex + 1][1] := Elev; PVerts^[Vertex + 1][2] := ZPlus;
-        PVerts^[Vertex + 2][0] := CX;     PVerts^[Vertex + 2][1] := Elev; PVerts^[Vertex + 2][2] := ZPlus;
-        PVerts^[Vertex + 3][0] := XPlus;  PVerts^[Vertex + 3][1] := Elev; PVerts^[Vertex + 3][2] := ZPlus;
-        PVerts^[Vertex + 4][0] := XPlus;  PVerts^[Vertex + 4][1] := Elev; PVerts^[Vertex + 4][2] := CZ;
-        PVerts^[Vertex + 5][0] := XPlus;  PVerts^[Vertex + 5][1] := Elev; PVerts^[Vertex + 5][2] := ZMinus;
-        PVerts^[Vertex + 6][0] := CX;     PVerts^[Vertex + 6][1] := Elev; PVerts^[Vertex + 6][2] := ZMinus;
-        PVerts^[Vertex + 7][0] := XMinus; PVerts^[Vertex + 7][1] := Elev; PVerts^[Vertex + 7][2] := ZMinus;
-        PVerts^[Vertex + 8][0] := XMinus; PVerts^[Vertex + 8][1] := Elev; PVerts^[Vertex + 8][2] := CZ;
-        Inc(Vertex, 9);
+          PVerts^[Vertex][0]     := CX;     PVerts^[Vertex][1]     := Elev; PVerts^[Vertex][2]     := CZ;
+          PVerts^[Vertex + 1][0] := XMinus; PVerts^[Vertex + 1][1] := Elev; PVerts^[Vertex + 1][2] := ZPlus;
+          PVerts^[Vertex + 2][0] := CX;     PVerts^[Vertex + 2][1] := Elev; PVerts^[Vertex + 2][2] := ZPlus;
+          PVerts^[Vertex + 3][0] := XPlus;  PVerts^[Vertex + 3][1] := Elev; PVerts^[Vertex + 3][2] := ZPlus;
+          PVerts^[Vertex + 4][0] := XPlus;  PVerts^[Vertex + 4][1] := Elev; PVerts^[Vertex + 4][2] := CZ;
+          PVerts^[Vertex + 5][0] := XPlus;  PVerts^[Vertex + 5][1] := Elev; PVerts^[Vertex + 5][2] := ZMinus;
+          PVerts^[Vertex + 6][0] := CX;     PVerts^[Vertex + 6][1] := Elev; PVerts^[Vertex + 6][2] := ZMinus;
+          PVerts^[Vertex + 7][0] := XMinus; PVerts^[Vertex + 7][1] := Elev; PVerts^[Vertex + 7][2] := ZMinus;
+          PVerts^[Vertex + 8][0] := XMinus; PVerts^[Vertex + 8][1] := Elev; PVerts^[Vertex + 8][2] := CZ;
+          Inc(Vertex, 9);
+        end;
       end;
     end;
   end;
@@ -1705,6 +2389,38 @@ begin
   AnyActiveLerp := False;
   AnyAlphaChanged := False;
 
+  {$IFDEF FPC}{$IFNDEF LINUX}
+  HaloHeight := HaloLastRow - HaloFirstRow + 1;
+  HaloWidth := HaloLastCol - HaloFirstCol + 1;
+  HaloCells := HaloHeight * HaloWidth;
+  if UseParallel and ((TileCount >= cFowParallelCellThreshold) or (HaloCells >= cFowParallelCellThreshold)) and (HaloHeight >= 8) then
+  begin
+    LerpCtx.GridW := GridW;
+    LerpCtx.HaloFirstCol := HaloFirstCol;
+    LerpCtx.HaloLastCol := HaloLastCol;
+    LerpCtx.HaloFirstRow := HaloFirstRow;
+    LerpCtx.CurTime := CurTime;
+    LerpCtx.LerpRate := LerpRate;
+    LerpCtx.PVis := PVis;
+    LerpCtx.PLOSCTime := PLOSCTime;
+    LerpCtx.PCurFog := PCurFog;
+    LerpCtx.PStartFog := PStartFog;
+    LerpCtx.PTargetFog := PTargetFog;
+    LerpCtx.PLerpCTime := PLerpCTime;
+    for WIdx := 0 to FRAME_POOL_MAX_WORKERS do
+    begin
+      LerpCtx.WorkerFlags[WIdx].FlagA := 0;
+      LerpCtx.WorkerFlags[WIdx].FlagB := 0;
+    end;
+    FramePoolParallelFor(HaloHeight, 4, @FowLerpRowsWorker, @LerpCtx);
+    for WIdx := 0 to FRAME_POOL_MAX_WORKERS do
+    begin
+      if LerpCtx.WorkerFlags[WIdx].FlagA <> 0 then AnyAlphaChanged := True;
+      if LerpCtx.WorkerFlags[WIdx].FlagB <> 0 then AnyActiveLerp := True;
+    end;
+  end
+  else
+  {$ENDIF}{$ENDIF}
   for Y := HaloFirstRow to HaloLastRow do
   begin
     RowBase := Y * GridW;
@@ -1751,92 +2467,111 @@ begin
   if GeomChanged or SmoothChanged or AnyAlphaChanged then
   begin
     PCFFactor := FPCFFactor;
-    Vertex := 0;
-    for Y := FirstRow to LastRow do
+    {$IFDEF FPC}{$IFNDEF LINUX}
+    if UseParallel and (TileCount >= cFowParallelCellThreshold) and (SpanHeight >= 8) then
     begin
-      Above := Y - 1;
-      if Above < 0 then Above := 0;
-      Below := Y + 1;
-      if Below >= GridH then Below := GridH - 1;
-      RowN := Above * GridW;
-      RowC := Y * GridW;
-      RowS := Below * GridW;
-
-      LeftCol := FirstCol - 1;
-      if LeftCol < 0 then LeftCol := 0;
-      vNW := PCurFog^[RowN + LeftCol];
-      vW  := PCurFog^[RowC + LeftCol];
-      vSW := PCurFog^[RowS + LeftCol];
-      vN  := PCurFog^[RowN + FirstCol];
-      vC  := PCurFog^[RowC + FirstCol];
-      vS  := PCurFog^[RowS + FirstCol];
-
-      for X := FirstCol to LastCol do
+      AlphaCtx.GridW := GridW;
+      AlphaCtx.GridH := GridH;
+      AlphaCtx.FirstCol := FirstCol;
+      AlphaCtx.LastCol := LastCol;
+      AlphaCtx.FirstRow := FirstRow;
+      AlphaCtx.SpanWidth := SpanWidth;
+      AlphaCtx.PCFSmooth := FPCFSmooth;
+      AlphaCtx.PCFFactor := PCFFactor;
+      AlphaCtx.PCurFog := PCurFog;
+      AlphaCtx.PCols := PCols;
+      FramePoolParallelFor(SpanHeight, 4, @FowAlphaRowsWorker, @AlphaCtx);
+    end
+    else
+    {$ENDIF}{$ENDIF}
+    begin
+      Vertex := 0;
+      for Y := FirstRow to LastRow do
       begin
-        RightCol := X + 1;
-        if RightCol >= GridW then RightCol := GridW - 1;
-        vNE := PCurFog^[RowN + RightCol];
-        vE  := PCurFog^[RowC + RightCol];
-        vSE := PCurFog^[RowS + RightCol];
+        Above := Y - 1;
+        if Above < 0 then Above := 0;
+        Below := Y + 1;
+        if Below >= GridH then Below := GridH - 1;
+        RowN := Above * GridW;
+        RowC := Y * GridW;
+        RowS := Below * GridW;
 
-        if (vC = vN) and (vC = vS) and (vC = vW) and (vC = vE) and
-           (vC = vNW) and (vC = vNE) and (vC = vSW) and (vC = vSE) then
+        LeftCol := FirstCol - 1;
+        if LeftCol < 0 then LeftCol := 0;
+        vNW := PCurFog^[RowN + LeftCol];
+        vW  := PCurFog^[RowC + LeftCol];
+        vSW := PCurFog^[RowS + LeftCol];
+        vN  := PCurFog^[RowN + FirstCol];
+        vC  := PCurFog^[RowC + FirstCol];
+        vS  := PCurFog^[RowS + FirstCol];
+
+        for X := FirstCol to LastCol do
         begin
-          a0 := vC;
-          if FPCFSmooth and (a0 < 1.0) then
-            a0 := a0 * (a0 * PCFFactor);
-          PCols^[Vertex][3]     := a0;
-          PCols^[Vertex + 1][3] := a0;
-          PCols^[Vertex + 2][3] := a0;
-          PCols^[Vertex + 3][3] := a0;
-          PCols^[Vertex + 4][3] := a0;
-          PCols^[Vertex + 5][3] := a0;
-          PCols^[Vertex + 6][3] := a0;
-          PCols^[Vertex + 7][3] := a0;
-          PCols^[Vertex + 8][3] := a0;
-        end
-        else
-        begin
-          a0 := vC;
-          a1 := (vC + vW + vSW + vS) * 0.25;
-          a2 := (vC + vS) * 0.5;
-          a3 := (vC + vE + vSE + vS) * 0.25;
-          a4 := (vC + vE) * 0.5;
-          a5 := (vC + vE + vNE + vN) * 0.25;
-          a6 := (vC + vN) * 0.5;
-          a7 := (vC + vN + vNW + vW) * 0.25;
-          a8 := (vC + vW) * 0.5;
-          if FPCFSmooth then
+          RightCol := X + 1;
+          if RightCol >= GridW then RightCol := GridW - 1;
+          vNE := PCurFog^[RowN + RightCol];
+          vE  := PCurFog^[RowC + RightCol];
+          vSE := PCurFog^[RowS + RightCol];
+
+          if (vC = vN) and (vC = vS) and (vC = vW) and (vC = vE) and
+             (vC = vNW) and (vC = vNE) and (vC = vSW) and (vC = vSE) then
           begin
-            Average := (a0 + a1 + a2 + a3 + a4 + a5 + a6 + a7 + a8) * Inv9;
-            if Average < 1.0 then
+            a0 := vC;
+            if FPCFSmooth and (a0 < 1.0) then
+              a0 := a0 * (a0 * PCFFactor);
+            PCols^[Vertex][3]     := a0;
+            PCols^[Vertex + 1][3] := a0;
+            PCols^[Vertex + 2][3] := a0;
+            PCols^[Vertex + 3][3] := a0;
+            PCols^[Vertex + 4][3] := a0;
+            PCols^[Vertex + 5][3] := a0;
+            PCols^[Vertex + 6][3] := a0;
+            PCols^[Vertex + 7][3] := a0;
+            PCols^[Vertex + 8][3] := a0;
+          end
+          else
+          begin
+            a0 := vC;
+            a1 := (vC + vW + vSW + vS) * 0.25;
+            a2 := (vC + vS) * 0.5;
+            a3 := (vC + vE + vSE + vS) * 0.25;
+            a4 := (vC + vE) * 0.5;
+            a5 := (vC + vE + vNE + vN) * 0.25;
+            a6 := (vC + vN) * 0.5;
+            a7 := (vC + vN + vNW + vW) * 0.25;
+            a8 := (vC + vW) * 0.5;
+            if FPCFSmooth then
             begin
-              Average := Average * PCFFactor;
-              a0 := a0 * Average;
-              a1 := a1 * Average;
-              a2 := a2 * Average;
-              a3 := a3 * Average;
-              a4 := a4 * Average;
-              a5 := a5 * Average;
-              a6 := a6 * Average;
-              a7 := a7 * Average;
-              a8 := a8 * Average;
+              Average := (a0 + a1 + a2 + a3 + a4 + a5 + a6 + a7 + a8) * Inv9;
+              if Average < 1.0 then
+              begin
+                Average := Average * PCFFactor;
+                a0 := a0 * Average;
+                a1 := a1 * Average;
+                a2 := a2 * Average;
+                a3 := a3 * Average;
+                a4 := a4 * Average;
+                a5 := a5 * Average;
+                a6 := a6 * Average;
+                a7 := a7 * Average;
+                a8 := a8 * Average;
+              end;
             end;
+            PCols^[Vertex][3]     := a0;
+            PCols^[Vertex + 1][3] := a1;
+            PCols^[Vertex + 2][3] := a2;
+            PCols^[Vertex + 3][3] := a3;
+            PCols^[Vertex + 4][3] := a4;
+            PCols^[Vertex + 5][3] := a5;
+            PCols^[Vertex + 6][3] := a6;
+            PCols^[Vertex + 7][3] := a7;
+            PCols^[Vertex + 8][3] := a8;
           end;
-          PCols^[Vertex][3]     := a0;
-          PCols^[Vertex + 1][3] := a1;
-          PCols^[Vertex + 2][3] := a2;
-          PCols^[Vertex + 3][3] := a3;
-          PCols^[Vertex + 4][3] := a4;
-          PCols^[Vertex + 5][3] := a5;
-          PCols^[Vertex + 6][3] := a6;
-          PCols^[Vertex + 7][3] := a7;
-          PCols^[Vertex + 8][3] := a8;
-        end;
 
-        vNW := vN; vW := vC; vSW := vS;
-        vN := vNE; vC := vE; vS := vSE;
-        Inc(Vertex, 9);
+          vNW := vN; vW := vC; vSW := vS;
+          vN := vNE; vC := vE; vS := vSE;
+          Inc(Vertex, 9);
+        end;
       end;
     end;
 
@@ -1931,7 +2666,12 @@ begin
   FMeshValid := True;
   FMeshDirty := False;
   {$IFDEF FPC}{$IFNDEF LINUX}
-  FVboDirty := True;
+  if GeomChanged then
+    FVboPosDirty := True;
+  if GeomChanged or SmoothChanged or AnyAlphaChanged or ColorRGBChanged or ColRgbUpdated then
+    FVboColDirty := True;
+  if TexChanged and FFOWTextured then
+    FVboTexDirty := True;
   {$ENDIF}{$ENDIF}
 end;
 { @end $763080 }
@@ -1996,27 +2736,62 @@ begin
       FVboCol := 0;
       FVboTex := 0;
       FIbo := 0;
-      FVboDirty := True;
+      FVboPosDirty := True;
+      FVboColDirty := True;
+      FVboTexDirty := True;
+      FIboDirty := True;
+      FVboTexUploadedCount := 0;
+      FIboUploadedCount := 0;
     end;
     FVboLastCtx := CurCtx;
-    if FVboPos = 0 then glGenBuffersARB(1, @FVboPos);
-    if FVboCol = 0 then glGenBuffersARB(1, @FVboCol);
-    if FIbo = 0 then glGenBuffersARB(1, @FIbo);
-    if FFOWTextured and (FVboTex = 0) then glGenBuffersARB(1, @FVboTex);
-    if FVboDirty then
+    if FVboPos = 0 then
+    begin
+      glGenBuffersARB(1, @FVboPos);
+      FVboPosDirty := True;
+    end;
+    if FVboCol = 0 then
+    begin
+      glGenBuffersARB(1, @FVboCol);
+      FVboColDirty := True;
+    end;
+    if FIbo = 0 then
+    begin
+      glGenBuffersARB(1, @FIbo);
+      FIboDirty := True;
+      FIboUploadedCount := 0;
+    end;
+    if FFOWTextured and (FVboTex = 0) then
+    begin
+      glGenBuffersARB(1, @FVboTex);
+      FVboTexDirty := True;
+      FVboTexUploadedCount := 0;
+    end;
+    if FVboPosDirty then
     begin
       glBindBufferARB($8892, FVboPos);
       glBufferDataARB($8892, FVertices.Count * SizeOf(TAffineVector), FVertices.Data, $88E8);
+      FVboPosDirty := False;
+    end;
+    if FVboColDirty then
+    begin
       glBindBufferARB($8892, FVboCol);
       glBufferDataARB($8892, FColors.Count * SizeOf(TVector), FColors.Data, $88E8);
-      if FFOWTextured and (FTexCoords <> nil) and (FTexCoords.Count > 0) then
-      begin
-        glBindBufferARB($8892, FVboTex);
-        glBufferDataARB($8892, FTexCoords.Count * SizeOf(TTexPoint), FTexCoords.FList, $88E8);
-      end;
+      FVboColDirty := False;
+    end;
+    if FFOWTextured and (FTexCoords <> nil) and (FTexCoords.Count > 0) and
+       (FVboTexDirty or (FTexCoords.Count > FVboTexUploadedCount)) then
+    begin
+      glBindBufferARB($8892, FVboTex);
+      glBufferDataARB($8892, FTexCoords.Count * SizeOf(TTexPoint), FTexCoords.FList, $88E4);
+      FVboTexDirty := False;
+      FVboTexUploadedCount := FTexCoords.Count;
+    end;
+    if FIboDirty or (FIndices.Count > FIboUploadedCount) then
+    begin
       glBindBufferARB($8893, FIbo);
-      glBufferDataARB($8893, FIndices.Count * SizeOf(Integer), FIndices.Data, $88E8);
-      FVboDirty := False;
+      glBufferDataARB($8893, FIndices.Count * SizeOf(Integer), FIndices.Data, $88E4);
+      FIboDirty := False;
+      FIboUploadedCount := FIndices.Count;
     end;
     glBindBufferARB($8892, FVboPos);
     glVertexPointer(3, $1406, 0, nil);
@@ -2113,6 +2888,9 @@ var
   CurTime: Double;
   Lerp: TFOWLerpInfo;
   Cell: TLOSInfo;
+  {$IFDEF FPC}{$IFNDEF LINUX}
+  PrepCtx: TFowPrepareCtx;
+  {$ENDIF}{$ENDIF}
 begin
   if not (not FBuildReady and (FLineOfSight.FCount <> 0)) then Exit;
   if FLerpData.FCount <> FLineOfSight.FCount then
@@ -2120,6 +2898,23 @@ begin
   FLineOfSight.FullCalc;
   Cnt := FLineOfSight.FCount;
   CurTime := FCurrentTime;
+  {$IFDEF FPC}{$IFNDEF LINUX}
+  if (Cnt >= cFowParallelCellThreshold) and gPortSettings.MtInstancePrep then
+  begin
+    PrepCtx.CurTime := CurTime;
+    PrepCtx.PPend := PFowIntArray(@FLineOfSight.FPendingVis[0]);
+    PrepCtx.PVis := PFowIntArray(@FLineOfSight.FVis[0]);
+    PrepCtx.PLOSCTime := PFowDoubleArray(@FLineOfSight.FChangeTimes[0]);
+    PrepCtx.LOSCells := FLineOfSight.FCells;
+    PrepCtx.PLerpCTime := PFowDoubleArray(@FLerpData.FChangeTimes[0]);
+    PrepCtx.PCurFog := PFowSingleArray(@FLerpData.FCurrentFogs[0]);
+    PrepCtx.PStartFog := PFowSingleArray(@FLerpData.FStartFogs[0]);
+    PrepCtx.PTargetFog := PFowSingleArray(@FLerpData.FTargetFogs[0]);
+    PrepCtx.LerpCells := FLerpData.FCells;
+    FramePoolParallelFor(Cnt, 512, @FowPrepareWorker, @PrepCtx);
+  end
+  else
+  {$ENDIF}{$ENDIF}
   for I := 0 to Cnt - 1 do
   begin
     VisVal := FLineOfSight.FPendingVis[I];

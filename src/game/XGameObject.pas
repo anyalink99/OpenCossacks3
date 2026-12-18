@@ -73,6 +73,8 @@ type
     {$IFDEF FPC}
     FStateTickScale: Byte;
     FStateTickSkip: Byte;
+    FSimPoolTailIdx: Integer;
+    FSimPoolPrepIdx: Integer;
     {$ENDIF}
     constructor Create(AOwner: TComponent); override; // @addr $7C3458 @slot $2C
     destructor Destroy; override; // @addr $7C3498
@@ -390,12 +392,32 @@ type
     {$IFDEF FPC}
     procedure SetStateTickScale(Scale: Integer);
     function TryFastThreadSafeAnimProgress(const Times: TProgressTimes; TimeFactor: Single): Boolean;
+    function HasNoActiveBehavioursOrEffects: Boolean; inline;
+    function CanDeferAnimProgressToPool(const Times: TProgressTimes; TimeFactor: Single): Boolean;
+    procedure RebuildMatricesThreadSafe(SpacePart: TOSWBaseSceneObject; const ParentAbsMat: TMatrix);
     function CanRunIsolatedSimTail: Boolean;
     procedure DoIsolatedMovementTail;
+    {$IFNDEF LINUX}
+    procedure ApplyPreparedMoveCoordinateChanged(const Prep: TMovePrepResult);
+    procedure DoMovementProgressWithPrep(const Times: TProgressTimes; AnimationMode: Boolean; Prep: PMovePrepResult);
+    function DoPlayerProgressPhase1(const Times: TProgressTimes; TimeFactor: Single; Prep: PMovePrepResult): Byte;
+    {$ELSE}
     function DoPlayerProgressPhase1(const Times: TProgressTimes): Boolean;
+    {$ENDIF}
     procedure FinishPlayerProgressTailSerial(const Times: TProgressTimes);
     {$ENDIF}
   end;
+
+{$IFDEF FPC}
+const
+  SIMPOOL_TAIL_NONE            = 0;
+  SIMPOOL_TAIL_ISOLATED_IDLE   = 1;
+  SIMPOOL_TAIL_ACTIVE_ANIM_MAT = 2;
+{$IFNDEF LINUX}
+var
+  gTerrainHeightGen: Cardinal = 0;
+{$ENDIF}
+{$ENDIF}
 
 implementation
 
@@ -658,6 +680,8 @@ begin
   {$IFDEF FPC}
   FStateTickScale := 1;
   FStateTickSkip := 255;
+  FSimPoolTailIdx := -1;
+  FSimPoolPrepIdx := -1;
   {$ENDIF}
   FLastStateTime := 0;
   FPicked := False;
@@ -1375,7 +1399,7 @@ var
   Col: TXLODActorCollection;
   CurItem: TXLODActorItem;
   AnimMeshes: TMeshObjectList;
-  StartF, EndF, CurF, IntervalVal, FrameCnt, Steps, Span: Integer;
+  StartF, EndF, CurF, IntervalVal, FrameCnt, Steps, Span, NewTrans: Integer;
   AnimDelta: Double;
   NewDelta, Remainder: Single;
   M, MEnd: TMethod;
@@ -1393,7 +1417,7 @@ begin
   Master := Proxy.FMasterObject;
   if Master = nil then
     Exit;
-  if (Proxy.FLastFrame <> -1) or (Proxy.FTransitionFrame <> -1) then
+  if Proxy.FLastFrame <> -1 then
     Exit;
 
   StartF := Proxy.AnimationStartFrame;
@@ -1498,6 +1522,14 @@ begin
   { If advancing stays strictly before EndF, neither EndFrameReached nor StartFrameReached fires. }
   if CurF + Steps < EndF then
   begin
+    if Proxy.FTransitionFrame > -1 then
+    begin
+      NewTrans := Proxy.FTransitionFrame + Steps;
+      if NewTrans > Proxy.FEndFrame then
+        Proxy.FTransitionFrame := -1
+      else
+        Proxy.FTransitionFrame := NewTrans;
+    end;
     Proxy.FCurrentFrame := CurF + Steps;
     Proxy.FFrameDelta := Remainder;
     Proxy.FLastProgressTime := Times.NewTime;
@@ -1505,10 +1537,7 @@ begin
     Exit;
   end;
 
-  { Reaching or wrapping past EndF is only pure per-proxy for aamLoop with no active end/start hooks. }
-  if Proxy.FAnimationMode <> aamLoop then
-    Exit;
-
+  { Check EndFrameReached hook before handling boundary for aamLoop or aamPlayOnce. }
   M := TMethod(Proxy.FOnEndFrameReached);
   if M.Code <> nil then
   begin
@@ -1529,6 +1558,20 @@ begin
     end;
   end;
 
+  if Proxy.FAnimationMode = aamPlayOnce then
+  begin
+    Proxy.FCurrentFrame := EndF;
+    Proxy.FFrameDelta := Remainder;
+    Proxy.FAnimationMode := aamNone;
+    Proxy.FTransitionFrame := -1;
+    Proxy.FLastProgressTime := Times.NewTime;
+    Result := True;
+    Exit;
+  end;
+
+  if Proxy.FAnimationMode <> aamLoop then
+    Exit;
+
   if CurF + Steps > EndF then
   begin
     M := TMethod(Proxy.FOnStartFrameReached);
@@ -1541,11 +1584,204 @@ begin
     end;
   end;
 
+  if Proxy.FTransitionFrame > -1 then
+  begin
+    NewTrans := Proxy.FTransitionFrame + Steps;
+    if NewTrans > Proxy.FEndFrame then
+      Proxy.FTransitionFrame := -1
+    else
+      Proxy.FTransitionFrame := NewTrans;
+  end;
   Span := EndF - StartF + 1;
   Proxy.FCurrentFrame := StartF + ((CurF - StartF + Steps) mod Span);
   Proxy.FFrameDelta := Remainder;
   Proxy.FLastProgressTime := Times.NewTime;
   Result := True;
+end;
+
+function TXGameObject.HasNoActiveBehavioursOrEffects: Boolean; inline;
+var
+  Cnt: Integer;
+begin
+  Result := False;
+  if (FBehaviours <> nil) and (FBehaviours.FCount > 0) then
+    Exit;
+  if FEffects <> nil then
+  begin
+    Cnt := FEffects.FCount;
+    if Cnt > 1 then
+      Exit;
+    if (Cnt = 1) and (TOSWObjectEffect(FEffects.Items.List^[0]).ClassType <> TXHighlightEffect) then
+      Exit;
+  end;
+  Result := True;
+end;
+
+function TXGameObject.CanDeferAnimProgressToPool(const Times: TProgressTimes; TimeFactor: Single): Boolean;
+var
+  Proxy: TXLODProxyActor;
+  Master: TXLODActor;
+  StartF, EndF, CurF, IntervalVal, RemFrames: Integer;
+  AnimDelta: Double;
+  M, MEnd: TMethod;
+  StdEvt: TNotifyEvent;
+  HasEndOrStartCB: Boolean;
+begin
+  Result := False;
+  Proxy := FActor;
+  if Proxy = nil then
+    Exit;
+  if Times.NewTime <= Proxy.FLastProgressTime then
+  begin
+    Result := True;
+    Exit;
+  end;
+  if Proxy.FLastFrame <> -1 then
+    Exit;
+  Master := Proxy.FMasterObject;
+  if Master = nil then
+    Exit;
+
+  StartF := Proxy.AnimationStartFrame;
+  EndF := Proxy.AnimationEndFrame;
+  CurF := Proxy.FCurrentFrame;
+  if (CurF > EndF) or (CurF < StartF) then
+    CurF := StartF;
+
+  if (Proxy.FAnimationMode = aamNone) or (StartF = EndF) then
+  begin
+    Result := True;
+    Exit;
+  end;
+
+  if ((Proxy.FAnimationMode <> aamLoop) and (Proxy.FAnimationMode <> aamPlayOnce)) or
+     (StartF < 0) or (StartF >= EndF) or (TimeFactor < 0) then
+    Exit;
+
+  if Proxy.FIntervalFactor = 1.0 then
+    IntervalVal := Master.FOrignInterval
+  else if Proxy.FIntervalFactor > OSWGeometry.EPSILON then
+    IntervalVal := OSWGeometry.Round(Master.FOrignInterval / Proxy.FIntervalFactor)
+  else
+    IntervalVal := 0;
+
+  if IntervalVal <= 0 then
+  begin
+    Result := True;
+    Exit;
+  end;
+
+  if (Length(FOnStateFrameChanged) > 0) or Assigned(FOnHeightChanged) then
+    Exit;
+  M := TMethod(Proxy.FOnFrameChanged);
+  if M.Code <> nil then
+  begin
+    StdEvt := Self.FrameChanged;
+    if (M.Data <> TMethod(StdEvt).Data) or (M.Code <> TMethod(StdEvt).Code) then
+      Exit;
+  end;
+
+  HasEndOrStartCB := (Length(FOnStateEndFrameReached) > 0) or
+                     (Length(FOnStateStartFrameReached) > 0) or
+                     Assigned(OnAnimationStartFrame);
+  if not HasEndOrStartCB then
+  begin
+    M := TMethod(Proxy.FOnEndFrameReached);
+    if M.Code <> nil then
+    begin
+      StdEvt := Self.EndFrameReached;
+      if (M.Data <> TMethod(StdEvt).Data) or (M.Code <> TMethod(StdEvt).Code) then
+        HasEndOrStartCB := True
+      else if Assigned(OnAnimationEndFrame) then
+      begin
+        if FAnimationController = nil then
+          HasEndOrStartCB := True
+        else
+        begin
+          MEnd := TMethod(OnAnimationEndFrame);
+          StdEvt := FAnimationController.DoEndFrameReached;
+          if (MEnd.Data <> TMethod(StdEvt).Data) or
+             (MEnd.Code <> TMethod(StdEvt).Code) or
+             ((acsEnabled in FAnimationController.Flags) and (FAnimationController.CycleMode <> acmNone)) then
+            HasEndOrStartCB := True;
+        end;
+      end;
+    end;
+  end;
+  if not HasEndOrStartCB then
+  begin
+    M := TMethod(Proxy.FOnStartFrameReached);
+    if M.Code <> nil then
+    begin
+      StdEvt := Self.StartFrameReached;
+      if (M.Data <> TMethod(StdEvt).Data) or (M.Code <> TMethod(StdEvt).Code) then
+        HasEndOrStartCB := True;
+    end;
+  end;
+
+  if not HasEndOrStartCB then
+  begin
+    Result := True;
+    Exit;
+  end;
+
+  RemFrames := EndF - CurF;
+  if RemFrames <= 0 then
+    Exit;
+  AnimDelta := Times.NewTime - Proxy.FLastProgressTime;
+  if (Proxy.FFrameDelta + 0.01) * IntervalVal + AnimDelta * TimeFactor * 1000.0 < RemFrames * IntervalVal then
+    Result := True;
+end;
+
+procedure TXGameObject.RebuildMatricesThreadSafe(SpacePart: TOSWBaseSceneObject; const ParentAbsMat: TMatrix);
+var
+  DirMat: TMatrix;
+  LeftVec: TVector;
+begin
+  if FDirectionCacheDirty then
+  begin
+    SetVector(DirMat[0], VectorCrossProduct(FUp.FCoords, FDirection.FCoords));
+    SetVector(DirMat[1], FUp.FCoords);
+    SetVector(DirMat[2], FDirection.FCoords);
+    SetVector(DirMat[3], 0, 0, 0, 0);
+    DirMat[0][3] := 0;
+    DirMat[1][3] := 0;
+    DirMat[2][3] := 0;
+    DirMat[3][3] := 0;
+    NormalizeVector(DirMat[0]);
+    NormalizeVector(DirMat[1]);
+    NormalizeVector(DirMat[2]);
+    FCachedDirection := VectorTransform(FLocalDirection, DirMat);
+    FCachedUp := VectorTransform(FLocalUp, DirMat);
+    FDirectionCacheDirty := False;
+  end;
+  if ocTransformation in FChanges then
+  begin
+    LeftVec := VectorCrossProduct(FUp.FCoords, FDirection.FCoords);
+    VectorScale(LeftVec, FScale.FCoords[0], FMatrix^[0]);
+    VectorScale(FUp.FCoords, FScale.FCoords[1], FMatrix^[1]);
+    VectorScale(FDirection.FCoords, FScale.FCoords[2], FMatrix^[2]);
+    SetVector(FMatrix^[3], FPosition.FCoords);
+    Exclude(FChanges, ocTransformation);
+    Include(FChanges, ocAbsoluteMatrix);
+    Include(FChanges, ocInvAbsoluteMatrix);
+  end;
+  if (ocAbsoluteMatrix in FChanges) and (FAbsoluteMatrix <> nil) and
+     (not (osIdentityMatrix in ObjectStyle)) then
+  begin
+    if (FParent = nil) or (FParent.ClassType = TOSWSceneRootObject) then
+    begin
+      FAbsoluteMatrix^ := FMatrix^;
+      Exclude(FChanges, ocAbsoluteMatrix);
+      Include(FChanges, ocInvAbsoluteMatrix);
+    end
+    else if (SpacePart <> nil) and (FParent = SpacePart) then
+    begin
+      MatrixMultiply(FMatrix^, ParentAbsMat, FAbsoluteMatrix^);
+      Exclude(FChanges, ocAbsoluteMatrix);
+      Include(FChanges, ocInvAbsoluteMatrix);
+    end;
+  end;
 end;
 
 function TXGameObject.CanRunIsolatedSimTail: Boolean;
@@ -1611,14 +1847,118 @@ begin
   FLastStateTime := Times.NewTime;
 end;
 
-function TXGameObject.DoPlayerProgressPhase1(const Times: TProgressTimes): Boolean;
+{$IFNDEF LINUX}
+procedure TXGameObject.ApplyPreparedMoveCoordinateChanged(const Prep: TMovePrepResult);
+var
+  CanUseBakedMatrix: Boolean;
+  ChildIdx: Integer;
+begin
+  if FCollisionParticipation then
+    FCollisionInertia.PositionChanged;
+
+  CanUseBakedMatrix := False;
+  if FActive then
+  begin
+    if FDecal <> nil then
+      FDecal.FPosition.SetAsAffineVector(FPosition.GetAsAffineVector);
+
+    if Assigned(FGroundHeight) and (not FMoveData.FUseTurnPosition) then
+    begin
+      if (Prep.HasTerrainY = 1) and (gTerrainHeightGen = Prep.SnapTerrainGen) and
+         (not FHeightUpdated) and (FHeightCollisionCount = 0) and
+         ((FGroupValue = 0) or (not GetBVTestEnabled)) then
+      begin
+        FPosition.FCoords[1] := Prep.TerrainY;
+        FHeightUpdated := True;
+        CanUseBakedMatrix := (Prep.HasLocalMatrix = 1);
+      end
+      else
+      begin
+        DoRayCast(False);
+        CanUseBakedMatrix := False;
+      end;
+    end
+    else
+      CanUseBakedMatrix := (Prep.HasLocalMatrix = 1) and (Prep.HasTerrainY = 0);
+
+    if (FObjectData.FOffset <> nil) and FObjectData.FOffset.FAutoExt and
+       FObjectData.GetPropertyEnabled(FObjectData.FOffset) then
+    begin
+      with FObjectData.FOffset do
+      begin
+        if FAutoPlateauTerrain then DoPlateauTerrain(False);
+        if FAutoNormalizeTerrain then DoRayCastNormalize(0, False);
+        if FAutoDirectToCenter then DoDirectToCenter;
+      end;
+      CanUseBakedMatrix := False;
+    end;
+  end;
+
+  if CanUseBakedMatrix and (not FUpdatingTransformation) and (not (ocTransformation in FChanges)) then
+  begin
+    FUpdatingTransformation := True;
+    if FActive then DoCollisionInterfaceChanged;
+    if not (ocTransformation in FChanges) then
+    begin
+      FMatrix^ := Prep.LocalMatrix;
+      if (Prep.HasAbsMatrix = 1) and (FAbsoluteMatrix <> nil) and
+         (not (osIdentityMatrix in ObjectStyle)) then
+      begin
+        FAbsoluteMatrix^ := Prep.AbsMatrix;
+        Exclude(FChanges, ocAbsoluteMatrix);
+        Include(FChanges, ocInvAbsoluteMatrix);
+      end
+      else
+      begin
+        Include(FChanges, ocAbsoluteMatrix);
+        Include(FChanges, ocInvAbsoluteMatrix);
+      end;
+      if Assigned(FChildren) and (not (osNoChildrenRecTransformationChanged in ObjectStyle)) then
+      begin
+        for ChildIdx := 0 to FChildren.Count - 1 do
+          TOSWBaseSceneObject(FChildren.List^[ChildIdx]).RecTransformationChanged;
+      end;
+      if Assigned(FOnTransformationChanged) then
+        FOnTransformationChanged(Self);
+    end;
+    FUpdatingTransformation := False;
+  end
+  else
+    inherited CoordinateChanged(FPosition);
+end;
+
+procedure TXGameObject.DoMovementProgressWithPrep(const Times: TProgressTimes; AnimationMode: Boolean; Prep: PMovePrepResult);
+var
+  Delta: Double;
+  MoveData: TXTrackPoint;
+begin
+  MoveData := FMoveData;
+  if MoveData <> DefaultTrackPoint then
+  begin
+    MoveData.FAnimationMode := AnimationMode;
+    if (Prep <> nil) and AnimationMode and TryApplyPreparedMove(MoveData, Times, Prep^) then
+    begin
+      if (MoveData.FFacingMode = trmNone) and (not MoveData.FUseTurnPosition) then
+        Exit;
+      Delta := Times.NewTime - FLastStateTime;
+      if MoveData.FFacingMode <> trmNone then
+        MoveData.Observation(Delta);
+      if MoveData.FUseTurnPosition then
+        MoveData.Arrow(Delta);
+      Exit;
+    end;
+    DoMovementProgress(Times, AnimationMode);
+  end;
+end;
+
+function TXGameObject.DoPlayerProgressPhase1(const Times: TProgressTimes; TimeFactor: Single; Prep: PMovePrepResult): Byte;
 var
   Fraction: Single;
   SMProp: TXStateMachineProperty;
   Machine: TXStateMachine;
   Interval: Integer;
 begin
-  Result := False;
+  Result := SIMPOOL_TAIL_NONE;
   if FActive and (Times.NewTime > FLastStateTime) then
   begin
     {$IFDEF FAST_UNIT_RESPONSE_WIN64}
@@ -1647,7 +1987,7 @@ begin
     begin
       Interval := SMProp.FInterval;
       if Interval > 0 then
-        FStateInterval := FastCurrentIntervalFactor * (Times.DeltaTime * 1000) / Interval + FStateInterval;
+        FStateInterval := TimeFactor * (Times.DeltaTime * 1000) / Interval + FStateInterval;
       if FStateInterval > 1 then
       begin
         if FStateInterval > 1000 then
@@ -1709,12 +2049,100 @@ begin
         FStateInterval := Fraction;
       end;
     end;
+    if FActive and (Times.NewTime > FLastStateTime) then
+    begin
+      if CanRunIsolatedSimTail then
+        Result := SIMPOOL_TAIL_ISOLATED_IDLE
+      else
+      begin
+        { Moving / fighting / active unit: apply movement on main thread in exact order
+          (using parallel MovePrep results when valid), then offload animation & matrix
+          recomputation to Phase 2 parallel workers whenever no callback crosses on this tick. }
+        FHeightUpdated := False;
+        DoMovementProgressWithPrep(Times, True, Prep);
+        if FActive and (Times.NewTime > FLastStateTime) then
+        begin
+          if HasNoActiveBehavioursOrEffects and (FActor <> nil) then
+          begin
+            if CanDeferAnimProgressToPool(Times, TimeFactor) then
+            begin
+              FLastStateTime := Times.NewTime;
+              Result := SIMPOOL_TAIL_ACTIVE_ANIM_MAT;
+            end
+            else
+            begin
+              FActor.DoProgressFrameAnimation(Times);
+              FLastStateTime := Times.NewTime;
+              if (ocTransformation in FChanges) or (ocAbsoluteMatrix in FChanges) or FDirectionCacheDirty then
+                Result := SIMPOOL_TAIL_ACTIVE_ANIM_MAT;
+            end;
+          end
+          else
+          begin
+            if not TryFastThreadSafeAnimProgress(Times, TimeFactor) then
+              FActor.DoProgressFrameAnimation(Times);
+            DoFastProgressBehavioursEffects(Self, Times);
+            FLastStateTime := Times.NewTime;
+          end;
+        end;
+      end;
+    end;
+  end;
+end;
+{$ELSE}
+function TXGameObject.DoPlayerProgressPhase1(const Times: TProgressTimes): Boolean;
+var
+  Fraction: Single;
+  SMProp: TXStateMachineProperty;
+  Machine: TXStateMachine;
+  Interval: Integer;
+begin
+  Result := False;
+  if FActive and (Times.NewTime > FLastStateTime) then
+  begin
+    SMProp := FObjectData.FStateMachine;
+    if SMProp.FActive and (SMProp.FProgressOption <> smpoNever) then
+    begin
+      Interval := SMProp.FInterval;
+      if Interval > 0 then
+        FStateInterval := FastCurrentIntervalFactor * (Times.DeltaTime * 1000) / Interval + FStateInterval;
+      if FStateInterval > 1 then
+      begin
+        if FStateInterval > 1000 then
+          Fraction := 0
+        else
+          Fraction := Frac(FStateInterval);
+        Machine := SMProp.FStateMachine;
+        if FStateTickScale > 1 then
+        begin
+          if FStateTickSkip = 255 then
+            FStateTickSkip := Byte((LongWord(FUniqueID) xor LongWord(PtrUInt(Self) shr 6)) mod LongWord(FStateTickScale));
+          if FStateTickSkip > 0 then
+            Dec(FStateTickSkip)
+          else
+          begin
+            FStateTickSkip := Byte(FStateTickScale - 1);
+            Machine.FTagObjectByStateMachine := PtrInt(Self);
+            if Machine.FCurrentState <> nil then
+              Machine.Evaluate;
+          end;
+        end
+        else
+        begin
+          Machine.FTagObjectByStateMachine := PtrInt(Self);
+          if Machine.FCurrentState <> nil then
+            Machine.Evaluate;
+        end;
+        FStateInterval := Fraction;
+      end;
+    end;
     if FActive and (Times.NewTime > FLastStateTime) and CanRunIsolatedSimTail then
       Result := True
     else
       FinishPlayerProgressTailSerial(Times);
   end;
 end;
+{$ENDIF}
 {$ENDIF}
 
 { @routine $7C4CC8 TXGameObject_DoPlayerProgress }
@@ -3533,6 +3961,16 @@ begin
   begin
     if FDecal <> nil then FDecal.FPosition.SetAsAffineVector(FPosition.GetAsAffineVector);
     if Assigned(FGroundHeight) and not FMoveData.FUseTurnPosition then DoRayCast(False);
+    {$IFDEF FPC}
+    if (FObjectData.FOffset <> nil) and FObjectData.FOffset.FAutoExt and
+       FObjectData.GetPropertyEnabled(FObjectData.FOffset) then
+      with FObjectData.FOffset do
+      begin
+        if FAutoPlateauTerrain then DoPlateauTerrain(False);
+        if FAutoNormalizeTerrain then DoRayCastNormalize(0, False);
+        if FAutoDirectToCenter then DoDirectToCenter;
+      end;
+    {$ELSE}
     if FObjectData.GetPropertyEnabled(FObjectData.FOffset) then
       with FObjectData.FOffset do
         if FAutoExt then
@@ -3541,6 +3979,7 @@ begin
           if FAutoNormalizeTerrain then DoRayCastNormalize(0, False);
           if FAutoDirectToCenter then DoDirectToCenter;
         end;
+    {$ENDIF}
   end;
 end;
 { @end $7C7F3C }
@@ -4619,6 +5058,11 @@ var
   Radius: Single;
   I: Integer;
 begin
+  {$IFDEF FPC}
+  {$IFNDEF LINUX}
+  Inc(gTerrainHeightGen);
+  {$ENDIF}
+  {$ENDIF}
   Radius := GetAutoPlateauTerrainRadius;
   gProject.GetTerrain.Plateau(OSWGeometry.Round(FPosition.FCoords[0]), -OSWGeometry.Round(FPosition.FCoords[2]), True, OSWGeometry.Round(Radius), False);
   gProject.GetTerrain.Plateau(OSWGeometry.Round(FPosition.FCoords[0]), -OSWGeometry.Round(FPosition.FCoords[2]), True, OSWGeometry.Round(Radius), True);
@@ -4888,7 +5332,7 @@ var
 begin
   if not FHeightUpdated then
   begin
-    if GetBVTestEnabled and (FGroupValue > 0) then
+    if {$IFDEF FPC}(FGroupValue > 0) and GetBVTestEnabled{$ELSE}GetBVTestEnabled and (FGroupValue > 0){$ENDIF} then
     begin
       StartPos := FMatrix^[3];
       EndPos := FPosition.FCoords;
@@ -5142,9 +5586,15 @@ var
 begin
   if FDirectionCacheDirty then
   begin
+    {$IFDEF FPC}
+    SetVector(Matrix[0], VectorCrossProduct(FUp.FCoords, FDirection.FCoords));
+    SetVector(Matrix[1], FUp.FCoords);
+    SetVector(Matrix[2], FDirection.FCoords);
+    {$ELSE}
     SetVector(Matrix[0], VectorCrossProduct(FUp.AsVector, FDirection.AsVector));
     SetVector(Matrix[1], FUp.AsVector);
     SetVector(Matrix[2], FDirection.AsVector);
+    {$ENDIF}
     SetVector(Matrix[3], 0, 0, 0, 0);
     Matrix[0][3] := 0;
     Matrix[1][3] := 0;
@@ -5168,9 +5618,15 @@ var
 begin
   if FDirectionCacheDirty then
   begin
+    {$IFDEF FPC}
+    SetVector(Matrix[0], VectorCrossProduct(FUp.FCoords, FDirection.FCoords));
+    SetVector(Matrix[1], FUp.FCoords);
+    SetVector(Matrix[2], FDirection.FCoords);
+    {$ELSE}
     SetVector(Matrix[0], VectorCrossProduct(FUp.AsVector, FDirection.AsVector));
     SetVector(Matrix[1], FUp.AsVector);
     SetVector(Matrix[2], FDirection.AsVector);
+    {$ENDIF}
     SetVector(Matrix[3], 0, 0, 0, 0);
     Matrix[0][3] := 0;
     Matrix[1][3] := 0;

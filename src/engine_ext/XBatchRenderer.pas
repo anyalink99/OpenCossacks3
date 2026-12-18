@@ -562,14 +562,15 @@ function SelectLodTierHysteresis(DistSq: Single; PrevLodTier: Byte; const Cfg: T
 {-------------------------------------------------------------------------------
   Ultra-Low-Latency Multi-Core Persistent Worker Pool (Zero Per-Frame Allocs)
   - Spawns Min(GetLogicalCpuCount - 1, FRAME_POOL_MAX_WORKERS) persistent OS
-    worker threads woken via atomic per-worker generation counter + adaptive
-    PAUSE spin before Win32 Event sleep (< 10 us dispatch latency).
+    worker threads (up to 15 background workers + main thread = 16 total threads)
+    woken via atomic per-worker generation counter + adaptive PAUSE spin before
+    Win32 Event sleep (< 10 us dispatch latency).
   - Main thread participates as Worker 0; if TotalCount <= MinChunkSize, runs
     directly inline on the main thread with zero synchronization overhead.
   - Clean shutdown in unit finalization (zero zombie threads on ExitProcess).
 -------------------------------------------------------------------------------}
 const
-  FRAME_POOL_MAX_WORKERS = 8;
+  FRAME_POOL_MAX_WORKERS = 15;
 
 type
   TParallelChunkProc = procedure(StartIdx, EndIdx, WorkerIdx: Integer; Context: Pointer);

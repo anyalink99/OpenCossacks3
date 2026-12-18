@@ -1,6 +1,6 @@
 unit XTrackPoint;
 interface
-uses Classes, OSWGeometry, OSWScene, OSWPersistentClasses, OSWVectorLists, XTrackPointPreset, XTypes;
+uses Classes, OSWGeometry, OSWScene, OSWPersistentClasses, OSWVectorLists, XTrackPointPreset, XTypes{$IFDEF FPC}{$IFNDEF LINUX}, OSWMisc{$ENDIF}{$ENDIF};
 type
   TXTrackPointState = (tpsUseTreeCycles, tpsRandomFrame, tpsArrowNotRaycast); // @size $01
   TXTrackPointStates = set of TXTrackPointState; // @size $01
@@ -185,12 +185,92 @@ type
     function BypassCollision(Level: Integer; Start, Finish: TAffineVector; PointIndex: Integer): Boolean; // @addr $7D6460 @ida "bool __userpurge $name@<al>(TXTrackPoint *Self@<eax>, int Level@<edx>, TAffineVector *Start@<ecx>, TAffineVector *Finish@<^4>, int PointIndex@<^0>);"
     procedure Arrow(Delta: Double); // @addr $7D496C
   end;
+
+{$IFDEF FPC}
+{$IFNDEF LINUX}
+const
+  MOVE_PREP_NONE        = 0;
+  MOVE_PREP_NORMAL      = 1;
+  MOVE_PREP_PRESET_MOVE = 2;
+
+type
+  PMovePrepResult = ^TMovePrepResult;
+  TMovePrepResult = record
+    Kind: Byte;
+    HasTerrainY: Byte;
+    HasLocalMatrix: Byte;
+    HasAbsMatrix: Byte;
+    NextPresetPhase: TXTrackPointAction;
+    NextSelectBySpeed: Boolean;
+    HasNewIntervalFactor: Boolean;
+    DidTurn: Boolean;
+    SnapMode: TXMovementMode;
+    SnapUseOverride: Boolean;
+    SnapPresetPhase: TXTrackPointAction;
+    SnapPresetTransition: TXTrackPointActionState;
+    SnapPrevPresetPhase: TXTrackPointAction;
+    SnapSelectBySpeed: Boolean;
+    Pad0: Word;
+    SnapPosX: Single;
+    SnapPosY: Single;
+    SnapPosZ: Single;
+    SnapTargetX: Single;
+    SnapTargetZ: Single;
+    SnapLastStateTime: Double;
+    SnapNewTime: Double;
+    SnapCurrentIndex: Cardinal;
+    SnapPtCount: Integer;
+    SnapCurFrame: Integer;
+    SnapGroupAlignIdx: Integer;
+    SnapGroupCollectIdx: Integer;
+    SnapTerrainGen: Cardinal;
+    SnapPresetPos: Single;
+    SnapMoveSpeed: Single;
+    SnapSpeed: Single;
+    SnapRemainingDist: Single;
+    SnapMovementTimeLeft: Single;
+    SnapCurMove: TXTrackPointMoveInfo;
+    SnapUp: TVector;
+    SnapDir: TVector;
+    SnapScale: TVector;
+    NewPos: TAffineVector;
+    TerrainY: Single;
+    NewUp: TVector;
+    NewRollAngle: Single;
+    NewCachedDir: TAffineVector;
+    NewCachedUp: TAffineVector;
+    NewTimeLeft: Double;
+    NewPresetPos: Single;
+    NewRemainingDist: Single;
+    NewGroupDist: Single;
+    NewIntervalFactor: Single;
+    LocalMatrix: TMatrix;
+    AbsMatrix: TMatrix;
+  end;
+
+procedure PrepareMoveStepThreadSafe(
+  TP: TXTrackPoint;
+  const Times: TProgressTimes;
+  TimeFactor: Single;
+  TerrainObj: TObject;
+  GroundRayCastCode: Pointer;
+  SpacePart: TOSWBaseSceneObject;
+  const ParentAbsMat: TMatrix;
+  TerrainGen: Cardinal;
+  out Prep: TMovePrepResult);
+
+function TryApplyPreparedMove(
+  TP: TXTrackPoint;
+  const Times: TProgressTimes;
+  const Prep: TMovePrepResult): Boolean;
+{$ENDIF}
+{$ENDIF}
 var
   gTPAddTraceDist: Single = 0; // @addr $8FA5E8 @indirect $8FCAF8
 
 implementation
 
-uses XCastleCollection, XGameObject, XGroup, XMisc, XProject, XMath, XDateTimeManager, XAnimation, XRecordManager, XMap, XWorld, XTopology, XCollisionMask, XTerrain, OSWMisc, OSWApplicationFileIO;
+uses XCastleCollection, XGameObject, XGroup, XMisc, XProject, XMath, XDateTimeManager, XAnimation, XRecordManager, XMap, XWorld, XTopology, XCollisionMask, XTerrain{$IFDEF FPC}{$IFNDEF LINUX}, XHeightField, XTerrainData{$ELSE}, OSWMisc{$ENDIF}{$ELSE}, OSWMisc{$ENDIF}, OSWApplicationFileIO;
 
 var
   TurnGravity: Single = 9.8; // @addr $8FA5EC
@@ -198,7 +278,26 @@ var
 var
   RecycledTrackPoints: TPersistentObjectList; // @addr $9051F4
 
+function FastTPIntervalFactor: Single; {$IFDEF FPC}inline;{$ENDIF}
+var
+  Mgr: TXDateTimeManager;
+  Spd, Norm: Single;
+begin
+  Mgr := ActiveManager;
+  Spd := Mgr.FSpeedFactor;
+  Norm := Mgr.FNormalSpeedFactor;
+  if Spd = Norm then
+    Result := 1.0
+  else
+  begin
+    if Spd = 0 then Spd := 200.0;
+    if Norm = 0 then Norm := 200.0;
+    Result := Spd / Norm;
+  end;
+end;
+
 {$IFDEF FPC}
+
 function IsDist2DLessThan(DX, DZ, Radius: Single): Boolean; inline;
 var
   DistSq, RadiusSq: Single;
@@ -315,6 +414,829 @@ begin
   TP.FGroupDistance := GrpDist;
   Result := TargetDist;
 end;
+
+{$IFNDEF LINUX}
+procedure ComputeVirtualDirReadOnly(Obj: TXGameObject; out CachedDir, CachedUp: TAffineVector); inline;
+var
+  Mat: TMatrix;
+begin
+  if not Obj.FDirectionCacheDirty then
+  begin
+    CachedDir := Obj.FCachedDirection;
+    CachedUp := Obj.FCachedUp;
+    Exit;
+  end;
+  SetVector(Mat[0], VectorCrossProduct(Obj.FUp.FCoords, Obj.FDirection.FCoords));
+  SetVector(Mat[1], Obj.FUp.FCoords);
+  SetVector(Mat[2], Obj.FDirection.FCoords);
+  SetVector(Mat[3], 0, 0, 0, 0);
+  Mat[0][3] := 0;
+  Mat[1][3] := 0;
+  Mat[2][3] := 0;
+  Mat[3][3] := 0;
+  NormalizeVector(Mat[0]);
+  NormalizeVector(Mat[1]);
+  NormalizeVector(Mat[2]);
+  CachedDir := VectorTransform(Obj.FLocalDirection, Mat);
+  CachedUp := VectorTransform(Obj.FLocalUp, Mat);
+end;
+
+procedure ComputeVirtualTurnReadOnly(
+  const CurUp, CurDir: TVector;
+  const LocalDir, LocalUp: TAffineVector;
+  AngleDeg: Single;
+  out NewUp: TVector;
+  out NewRollAngle: Single;
+  out NewCachedDir, NewCachedUp: TAffineVector);
+var
+  Rad: Single;
+  RightVec: TVector;
+  Mat: TMatrix;
+begin
+  Rad := DegToRad(AngleDeg);
+  NewUp := VectorRotate(CurUp, CurDir, Rad);
+  RightVec := VectorCrossProduct(CurDir, NewUp);
+  NewRollAngle := -RadToDeg(OSWGeometry.ArcTan2(RightVec[1], VectorLength(RightVec[0], RightVec[2])));
+  if RightVec[0] < 0 then
+    if RightVec[1] < 0 then NewRollAngle := 180 - NewRollAngle
+    else NewRollAngle := -180 - NewRollAngle;
+  SetVector(Mat[0], VectorCrossProduct(NewUp, CurDir));
+  SetVector(Mat[1], NewUp);
+  SetVector(Mat[2], CurDir);
+  SetVector(Mat[3], 0, 0, 0, 0);
+  Mat[0][3] := 0;
+  Mat[1][3] := 0;
+  Mat[2][3] := 0;
+  Mat[3][3] := 0;
+  NormalizeVector(Mat[0]);
+  NormalizeVector(Mat[1]);
+  NormalizeVector(Mat[2]);
+  NewCachedDir := VectorTransform(LocalDir, Mat);
+  NewCachedUp := VectorTransform(LocalUp, Mat);
+end;
+
+function CheckCliffCacheReadOnly(HF: TXHeightField; CX, CY, MaxW2, MaxH2: Integer; out Ramped: Boolean): Boolean; inline;
+var
+  Lvl: ShortInt;
+begin
+  if (CX < 0) or (CY < 0) or (CX >= MaxW2) or (CY >= MaxH2) then
+  begin
+    Ramped := False;
+    Result := True;
+    Exit;
+  end;
+  Lvl := HF.CliffCache[CX, CY];
+  if Lvl > -1 then
+  begin
+    Ramped := Boolean(Lvl);
+    Result := True;
+  end
+  else
+  begin
+    Ramped := False;
+    Result := False;
+  end;
+end;
+
+function SafeReadOnlyRayCastGround(Terrain: TXTerrain; X, Z, Offset: Single; out OutY: Single): Boolean;
+var
+  TD: TXTerrainData;
+  HF: TXHeightField;
+  Y, WorldX, WorldY: Single;
+  W, H, HalfW, HalfH, MaxW2, MaxH2: Integer;
+  FloorX, FloorY, GridX, GridY, SubX, SubY, CornerX, CornerY: Integer;
+  R0, R1, R2, R3, R4: Boolean;
+  A, B, C: TAffineVector;
+  Plane: TVector;
+begin
+  Result := False;
+  if Terrain = nil then Exit;
+  TD := Terrain.FTerrainData;
+  HF := Terrain.FHeightField;
+  if (TD = nil) or (HF = nil) then Exit;
+  W := Terrain.FWidth;
+  H := Terrain.FHeight;
+  Y := Z;
+  if (X < -W * 0.5) or (X > W * 0.5) or (Y < -H * 0.5) or (Y > H * 0.5) then
+    Exit;
+  MaxW2 := TD.Width * 2;
+  MaxH2 := TD.Height * 2;
+  if (Length(HF.CliffCache) < MaxW2) or (MaxW2 <= 0) or (Length(HF.CliffCache[0]) < MaxH2) then
+    Exit;
+
+  SubX := OSWGeometry.Floor(2 * X + W);
+  SubY := OSWGeometry.Floor(2 * Y + H);
+  if not CheckCliffCacheReadOnly(HF, SubX, SubY, MaxW2, MaxH2, R0) then Exit;
+  if R0 then Exit;
+  if not CheckCliffCacheReadOnly(HF, SubX - 2, SubY, MaxW2, MaxH2, R1) then Exit;
+  if R1 then Exit;
+  if not CheckCliffCacheReadOnly(HF, SubX + 2, SubY, MaxW2, MaxH2, R2) then Exit;
+  if R2 then Exit;
+  if not CheckCliffCacheReadOnly(HF, SubX, SubY - 2, MaxW2, MaxH2, R3) then Exit;
+  if R3 then Exit;
+  if not CheckCliffCacheReadOnly(HF, SubX, SubY + 2, MaxW2, MaxH2, R4) then Exit;
+  if R4 then Exit;
+
+  HalfW := W div 2;
+  HalfH := H div 2;
+  FloorX := OSWGeometry.Floor(X);
+  FloorY := OSWGeometry.Floor(Y);
+  GridX := FloorX + HalfW;
+  GridY := OSWGeometry.Floor(-Y) + HalfH;
+  SetVector(A, FloorX + 1, TD.GetHeightData(GridX + 1, GridY), FloorY + 1);
+  SetVector(B, FloorX, TD.GetHeightData(GridX, GridY + 1), FloorY);
+  if X - FloorX > Y - FloorY then
+    SetVector(C, FloorX + 1, TD.GetHeightData(GridX + 1, GridY + 1), FloorY)
+  else
+    SetVector(C, FloorX, TD.GetHeightData(GridX, GridY), FloorY + 1);
+
+  Plane := PlaneMake(A, B, C);
+  if Plane[1] = 0 then Exit;
+  OutY := -(Plane[0] * X + Plane[2] * Y + Plane[3]) / Plane[1];
+
+  WorldX := X + HalfW;
+  WorldY := Y + HalfH;
+  GridX := OSWGeometry.Trunc(WorldX);
+  GridY := OSWGeometry.Trunc(WorldY);
+  if WorldY - GridY > 0.5 then CornerY := 1 else CornerY := 0;
+  if WorldX - GridX > 0.5 then CornerX := 1 else CornerX := 0;
+  OutY := OutY + TD.GetCliffInf(GridX, GridY).Corners[CornerX, CornerY] + Offset;
+  Result := True;
+end;
+
+procedure RecalcMoveDistanceReadOnly(
+  TP: TXTrackPoint;
+  const TestPos: TAffineVector;
+  Group: TXGroup;
+  out OutRemDist, OutGrpDist, OutTargetDist: Single);
+var
+  I, PtCount, AlignIdx, CollectIdx: Integer;
+  PointsList: PPointerObjectList;
+  Point, NextPoint: TXTrackPointPointInfo;
+  Distance, RemDist, GrpDist: Single;
+  CountGroupDistance: Boolean;
+begin
+  CountGroupDistance := True;
+  RemDist := 0;
+  GrpDist := 0;
+  PtCount := TP.FPoints.Count;
+  if (PtCount <= 0) or (TP.FCurrentIndex >= Cardinal(PtCount)) then
+  begin
+    if TP.FUseOverride then
+    begin
+      Distance := VectorDistance2D(TP.FOverridePosition, TestPos);
+      RemDist := Distance;
+      GrpDist := Distance;
+    end;
+    OutTargetDist := VectorDistance2D(TP.FTargetPosition, TestPos);
+  end
+  else
+  begin
+    PointsList := TP.FPoints.List;
+    if Integer(TP.FCurrentIndex) <= PtCount - 2 then
+    begin
+      if Group <> nil then
+      begin
+        AlignIdx := Group.FAlignIndex;
+        CollectIdx := Group.FCollectingIndex;
+      end
+      else
+      begin
+        AlignIdx := 0;
+        CollectIdx := 0;
+      end;
+      Point := TXTrackPointPointInfo(PointsList^[Integer(TP.FCurrentIndex)]);
+      for I := Integer(TP.FCurrentIndex) to PtCount - 2 do
+      begin
+        if (Point.GroupStep > 0) and (Group <> nil) then
+        begin
+          if Point.GroupStep >= AlignIdx then CountGroupDistance := False;
+          if Point.GroupStep >= CollectIdx then
+          begin
+            if Point.GroupStep > CollectIdx then RemDist := 0;
+            Break;
+          end;
+        end;
+        NextPoint := TXTrackPointPointInfo(PointsList^[I + 1]);
+        Distance := VectorDistance2D(NextPoint.Position, Point.Position);
+        RemDist := RemDist + Distance;
+        if CountGroupDistance then GrpDist := GrpDist + Distance;
+        Point := NextPoint;
+      end;
+    end;
+    OutTargetDist := VectorDistance2D(TP.FTargetPosition, TestPos);
+    if TP.FUseOverride then
+      Distance := OutTargetDist + VectorDistance2D(TP.FOverridePosition, TXTrackPointPointInfo(PointsList^[Integer(TP.FCurrentIndex)]).Position)
+    else
+      Distance := OutTargetDist;
+    RemDist := RemDist + Distance;
+    GrpDist := GrpDist + Distance;
+  end;
+  OutRemDist := RemDist;
+  OutGrpDist := GrpDist;
+end;
+
+procedure PrepareMoveStepThreadSafe(
+  TP: TXTrackPoint;
+  const Times: TProgressTimes;
+  TimeFactor: Single;
+  TerrainObj: TObject;
+  GroundRayCastCode: Pointer;
+  SpacePart: TOSWBaseSceneObject;
+  const ParentAbsMat: TMatrix;
+  TerrainGen: Cardinal;
+  out Prep: TMovePrepResult);
+var
+  OwnerObj: TXGameObject;
+  Group: TXGroup;
+  Preset: TXTrackPointPreset;
+  CurMove: TXTrackPointMoveInfo;
+  PtCount, CurGroupStep, StartFrame, EndFrame, FrameSpan, OrignInterval: Integer;
+  Delta, TimeLeft, RateScale, Elapsed, TurnDelta: Double;
+  OwnerPos, TargetDirection, Facing, WorldDirection, TurnOffset, LeftCenter, RightCenter: TAffineVector;
+  CurCachedDir, CurCachedUp, PostPos: TAffineVector;
+  Cosine, TurnRadius, LeftDistance, RightDistance, TurnSign, TurnAngle, TurnStep, Step, DistSq: Single;
+  PreviousSpeed, AccelStart, AccelStop, MoveTime, PeakSpeed, AccelDistance, StopDistance: Single;
+  AccelTime, StopTime, CruiseDistance, CruiseTime, RequiredTime, MoveDistance, Distance: Single;
+  AnimationTime, RemainingAnimation, PostDist, ArrivalRadius, FinalY, OffsetY: Single;
+  DoInstantTurn, IsAtCollectOrEnd, HasAutoExt, HasGroundRC: Boolean;
+  LeftVec: TVector;
+  GroundM: TMethod;
+begin
+  Prep.Kind := MOVE_PREP_NONE;
+  Prep.HasTerrainY := 0;
+  Prep.HasLocalMatrix := 0;
+  Prep.HasAbsMatrix := 0;
+  if (TP = nil) or (TP.FOwner = nil) then Exit;
+  OwnerObj := TXGameObject(TP.FOwner);
+  if (not OwnerObj.FActive) or (Times.NewTime <= OwnerObj.FLastStateTime) then Exit;
+  if (TP.FMode = mmNone) or (TP.FFormationIndex >= 0) then Exit;
+  if ocCollision in OwnerObj.FChanges then Exit;
+  if (TP.FMoveRate <= 0) or (TP.FTurnRate <= 0) then Exit;
+
+  PtCount := TP.FPoints.Count;
+  if not (((PtCount > 0) and (TP.FCurrentIndex < Cardinal(PtCount))) or TP.FUseOverride) then
+    Exit;
+
+  Delta := Times.NewTime - OwnerObj.FLastStateTime;
+  TimeLeft := Delta + TP.FMovementTimeLeft;
+  if TimeLeft <= XMath.Epsilon then Exit;
+
+  OwnerPos := PAffineVector(@OwnerObj.FPosition.FCoords)^;
+  Group := TXGroup(OwnerObj.FGroup);
+
+  { Populate validation snapshot }
+  Prep.SnapMode := TP.FMode;
+  Prep.SnapUseOverride := TP.FUseOverride;
+  Prep.SnapPosX := OwnerPos[0];
+  Prep.SnapPosY := OwnerPos[1];
+  Prep.SnapPosZ := OwnerPos[2];
+  Prep.SnapTargetX := TP.FTargetPosition[0];
+  Prep.SnapTargetZ := TP.FTargetPosition[2];
+  Prep.SnapLastStateTime := OwnerObj.FLastStateTime;
+  Prep.SnapNewTime := Times.NewTime;
+  Prep.SnapCurrentIndex := TP.FCurrentIndex;
+  Prep.SnapPtCount := PtCount;
+  Prep.SnapSpeed := TP.FSpeed;
+  Prep.SnapMovementTimeLeft := TP.FMovementTimeLeft;
+  Prep.SnapUp := OwnerObj.FUp.FCoords;
+  Prep.SnapDir := OwnerObj.FDirection.FCoords;
+  Prep.SnapScale := OwnerObj.FScale.FCoords;
+  Prep.SnapTerrainGen := TerrainGen;
+
+  Preset := TP.FPreset;
+  if (Preset = nil) or (Preset.Moves = nil) or (Preset.Moves.Count <= 0) then
+  begin
+    { --- DoMoveNormal single-step read-only precomputation --- }
+    if TP.FUseSpeedScale or (TP.FTurnSpeed = 0) then Exit;
+
+    TargetDirection[0] := TP.FTargetPosition[0] - OwnerPos[0];
+    TargetDirection[1] := 0;
+    TargetDirection[2] := TP.FTargetPosition[2] - OwnerPos[2];
+    ComputeVirtualDirReadOnly(OwnerObj, CurCachedDir, CurCachedUp);
+    WorldDirection := CurCachedDir;
+    WorldDirection[1] := 0;
+    Facing := WorldDirection;
+    NormalizeVector(Facing);
+    if VectorEqualsEpsilon(TargetDirection, NullVector) then TargetDirection := Facing;
+    Cosine := ClampValue(VectorAngleCosine(TargetDirection, Facing), -1, 1);
+
+    DoInstantTurn := True;
+    if Cosine < TP.FDirectionCosine then
+    begin
+      TurnRadius := (TP.FSpeed / TP.FMoveRate) / (DegToRad(TP.FTurnSpeed) / TP.FTurnRate);
+      TurnOffset := VectorRotateAroundY(WorldDirection, Pi / 2);
+      TurnOffset := VectorScale(TurnOffset, TurnRadius);
+      LeftCenter[0] := OwnerPos[0] + TurnOffset[0];
+      LeftCenter[1] := 0;
+      LeftCenter[2] := OwnerPos[2] + TurnOffset[2];
+      LeftDistance := VectorDistance2D(TP.FTargetPosition, LeftCenter) - TP.FArrivalRadius;
+      if LeftDistance >= TurnRadius then
+      begin
+        RightCenter[0] := OwnerPos[0] - TurnOffset[0];
+        RightCenter[1] := 0;
+        RightCenter[2] := OwnerPos[2] - TurnOffset[2];
+        RightDistance := VectorDistance2D(TP.FTargetPosition, RightCenter) - TP.FArrivalRadius;
+        if RightDistance >= TurnRadius then
+          DoInstantTurn := False;
+      end;
+    end;
+
+    if VectorCrossProduct(TargetDirection, Facing)[1] > 0 then
+      TurnSign := 1
+    else
+      TurnSign := -1;
+
+    TurnAngle := RadToDeg(ArcCos(Cosine));
+    if not DoInstantTurn then
+    begin
+      TurnStep := (TimeLeft * 1000) * TimeFactor * TP.FTurnSpeed / TP.FTurnRate;
+      if TurnStep < TurnAngle then
+        TurnAngle := TurnStep;
+    end;
+
+    if (TurnAngle = 0) and (not OwnerObj.FDirectionCacheDirty) then
+    begin
+      Prep.DidTurn := False;
+      Prep.NewUp := OwnerObj.FUp.FCoords;
+      Prep.NewRollAngle := OwnerObj.FRotation.FCoords[2];
+      Prep.NewCachedDir := CurCachedDir;
+      Prep.NewCachedUp := CurCachedUp;
+    end
+    else
+    begin
+      Prep.DidTurn := True;
+      ComputeVirtualTurnReadOnly(
+        OwnerObj.FUp.FCoords, OwnerObj.FDirection.FCoords,
+        OwnerObj.FLocalDirection, OwnerObj.FLocalUp,
+        TurnAngle * TurnSign,
+        Prep.NewUp, Prep.NewRollAngle, Prep.NewCachedDir, Prep.NewCachedUp);
+    end;
+
+    Step := (TimeLeft * 1000) * TimeFactor * TP.FSpeed / TP.FMoveRate;
+    DistSq := Sqr(OwnerPos[0] - TP.FTargetPosition[0]) + Sqr(OwnerPos[2] - TP.FTargetPosition[2]);
+    if (Step > 0) and (DistSq <= Step * Step * 1.0001) and (System.Sqrt(DistSq) < Step) then
+      Exit; { Waypoint reached: let main thread handle arrival/script }
+
+    Prep.NewTimeLeft := 0;
+    PostPos := VectorCombine(OwnerPos, Prep.NewCachedDir, Step);
+    PostDist := System.Sqrt(Sqr(TP.FTargetPosition[0] - PostPos[0]) + Sqr(TP.FTargetPosition[2] - PostPos[2]));
+    if PostDist <= TP.FArrivalRadius then Exit;
+    if (PostDist <= TP.FStateDistance) and (not TP.FUseOverride) and (TP.FEndScript <> '') then Exit;
+
+    Prep.NewPos := PostPos;
+    Prep.Kind := MOVE_PREP_NORMAL;
+  end
+  else
+  begin
+    { --- DoMovePreset (tpaMove / tpasProgress steady-move) single-step read-only precomputation --- }
+    if (TP.FPresetPhase <> tpaMove) or (TP.FPreviousPresetPhase <> tpaMove) or
+       (TP.FPresetTransition <> tpasProgress) then
+      Exit;
+    if TP.FMoveSpeed <> TP.FSpeed then Exit;
+    CurMove := TP.FCurrentMove;
+    if (CurMove = nil) or (CurMove.AccelStart <= 0) or (CurMove.AccelStop <= 0) or (CurMove.MinSpeed <= 0) then
+      Exit;
+    if (OwnerObj.FActor = nil) or (OwnerObj.FActor.FMasterObject = nil) then
+      Exit;
+    if TP.FMoveSpeed <= 0 then Exit;
+
+    Prep.SnapPresetPhase := TP.FPresetPhase;
+    Prep.SnapPresetTransition := TP.FPresetTransition;
+    Prep.SnapPrevPresetPhase := TP.FPreviousPresetPhase;
+    Prep.SnapSelectBySpeed := TP.FSelectBySpeed;
+    Prep.SnapCurFrame := OwnerObj.FActor.FCurrentFrame;
+    Prep.SnapPresetPos := TP.FPresetPosition;
+    Prep.SnapMoveSpeed := TP.FMoveSpeed;
+    Prep.SnapRemainingDist := TP.FRemainingDistance;
+    Prep.SnapCurMove := CurMove;
+    if Group <> nil then
+    begin
+      Prep.SnapGroupAlignIdx := Group.FAlignIndex;
+      Prep.SnapGroupCollectIdx := Group.FCollectingIndex;
+    end
+    else
+    begin
+      Prep.SnapGroupAlignIdx := 0;
+      Prep.SnapGroupCollectIdx := 0;
+    end;
+
+    PreviousSpeed := TP.FPresetPosition;
+    AccelStart := CurMove.AccelStart;
+    AccelStop := CurMove.AccelStop;
+    RateScale := TimeFactor * 1000 / TP.FMoveRate;
+    MoveTime := RateScale * TimeLeft;
+    PeakSpeed := TP.FMoveSpeed;
+    AccelDistance := (PeakSpeed * PeakSpeed - PreviousSpeed * PreviousSpeed) / (2 * AccelStart);
+    StopDistance := PeakSpeed * PeakSpeed / (2 * AccelStop);
+    if AccelDistance + StopDistance < TP.FRemainingDistance then
+    begin
+      AccelTime := (PeakSpeed - PreviousSpeed) / AccelStart;
+      StopTime := PeakSpeed / AccelStop;
+      CruiseDistance := TP.FRemainingDistance - AccelDistance - StopDistance;
+      CruiseTime := CruiseDistance / PeakSpeed;
+      RequiredTime := AccelTime + CruiseTime + StopTime;
+    end
+    else
+    begin
+      PeakSpeed := Sqrt((TP.FRemainingDistance * 2 * AccelStart * AccelStop +
+        AccelStop * PreviousSpeed * PreviousSpeed) / (AccelStart + AccelStop));
+      AccelTime := (PeakSpeed - PreviousSpeed) / AccelStart;
+      StopTime := PeakSpeed / AccelStop;
+      StopDistance := PeakSpeed * PeakSpeed / (2 * AccelStop);
+      RequiredTime := AccelTime + StopTime;
+    end;
+
+    Prep.NextPresetPhase := TP.FPreviousPresetPhase;
+    if StopDistance >= TP.FRemainingDistance then
+    begin
+      Prep.NewPresetPos := PreviousSpeed - AccelStop * MoveTime;
+      if Prep.NewPresetPos < 0 then
+      begin
+        MoveTime := PreviousSpeed / AccelStop;
+        Prep.NewPresetPos := 0;
+        Prep.NextPresetPhase := tpaSolve;
+      end;
+      MoveDistance := PreviousSpeed * MoveTime - 0.5 * AccelStop * MoveTime * MoveTime;
+    end
+    else if PreviousSpeed < TP.FMoveSpeed then
+    begin
+      Prep.NewPresetPos := AccelStart * MoveTime + PreviousSpeed;
+      if Prep.NewPresetPos > TP.FMoveSpeed then
+      begin
+        MoveTime := (TP.FMoveSpeed - PreviousSpeed) / AccelStart;
+        Prep.NewPresetPos := TP.FMoveSpeed;
+      end;
+      MoveDistance := PreviousSpeed * MoveTime + 0.5 * AccelStart * MoveTime * MoveTime;
+    end
+    else if PreviousSpeed > TP.FMoveSpeed then
+    begin
+      Prep.NewPresetPos := PreviousSpeed - AccelStart * MoveTime;
+      if Prep.NewPresetPos < TP.FMoveSpeed then
+      begin
+        MoveTime := (PreviousSpeed - TP.FMoveSpeed) / AccelStart;
+        Prep.NewPresetPos := TP.FMoveSpeed;
+      end;
+      MoveDistance := PreviousSpeed * MoveTime - 0.5 * AccelStart * MoveTime * MoveTime;
+    end
+    else
+    begin
+      Prep.NewPresetPos := TP.FMoveSpeed;
+      MoveDistance := Prep.NewPresetPos * MoveTime;
+    end;
+
+    Elapsed := MoveTime / RateScale;
+    Prep.NewTimeLeft := TimeLeft - Elapsed;
+    if Prep.NewTimeLeft > XMath.Epsilon then
+      Exit; { Multi-iteration tick: let main thread run full while loop }
+
+    TargetDirection[0] := TP.FTargetPosition[0] - OwnerPos[0];
+    TargetDirection[1] := 0;
+    TargetDirection[2] := TP.FTargetPosition[2] - OwnerPos[2];
+    Distance := VectorLengthXZ(TargetDirection);
+
+    ComputeVirtualDirReadOnly(OwnerObj, CurCachedDir, CurCachedUp);
+    if Distance > CurMove.TurnRadius then
+    begin
+      Facing := CurCachedDir;
+      Facing[1] := 0;
+      NormalizeVector(Facing);
+      if VectorEqualsEpsilon(TargetDirection, NullVector) then TargetDirection := Facing;
+      if VectorCrossProduct(TargetDirection, Facing)[1] > 0 then
+        TurnSign := 1
+      else
+        TurnSign := -1;
+      TurnDelta := (CurMove.TurnRadius / Distance + 1) * Elapsed;
+      TurnAngle := RadToDeg(ArcCos(ClampValue(VectorAngleCosine(TargetDirection, Facing), -1, 1)));
+      TurnStep := (TurnDelta * 1000) * TimeFactor * TP.FTurnSpeed / TP.FTurnRate;
+      if TurnStep < TurnAngle then
+        TurnAngle := TurnStep;
+      if (TurnAngle = 0) and (not OwnerObj.FDirectionCacheDirty) then
+      begin
+        Prep.DidTurn := False;
+        Prep.NewUp := OwnerObj.FUp.FCoords;
+        Prep.NewRollAngle := OwnerObj.FRotation.FCoords[2];
+        Prep.NewCachedDir := CurCachedDir;
+        Prep.NewCachedUp := CurCachedUp;
+      end
+      else
+      begin
+        Prep.DidTurn := True;
+        ComputeVirtualTurnReadOnly(
+          OwnerObj.FUp.FCoords, OwnerObj.FDirection.FCoords,
+          OwnerObj.FLocalDirection, OwnerObj.FLocalUp,
+          TurnAngle * TurnSign,
+          Prep.NewUp, Prep.NewRollAngle, Prep.NewCachedDir, Prep.NewCachedUp);
+      end;
+      { Restore original TargetDirection in case it was replaced with Facing }
+      TargetDirection[0] := TP.FTargetPosition[0] - OwnerPos[0];
+      TargetDirection[1] := 0;
+      TargetDirection[2] := TP.FTargetPosition[2] - OwnerPos[2];
+    end
+    else
+    begin
+      Prep.DidTurn := False;
+      Prep.NewUp := OwnerObj.FUp.FCoords;
+      Prep.NewRollAngle := OwnerObj.FRotation.FCoords[2];
+      Prep.NewCachedDir := CurCachedDir;
+      Prep.NewCachedUp := CurCachedUp;
+    end;
+
+    { Note: DoPlayerProgress calls DoMovementProgress(Times, True), so FAnimationMode = True }
+    if Distance <= MoveDistance then
+      PostPos := TP.FTargetPosition
+    else
+      PostPos := VectorCombine(OwnerPos, TargetDirection, MoveDistance / Distance);
+
+    { Animation speed factor computation }
+    Prep.NextSelectBySpeed := TP.FSelectBySpeed;
+    Prep.HasNewIntervalFactor := TP.FSelectBySpeed;
+    Prep.NewIntervalFactor := 1.0;
+    StartFrame := OwnerObj.FActor.AnimationStartFrame;
+    EndFrame := OwnerObj.FActor.AnimationEndFrame;
+    FrameSpan := EndFrame - StartFrame;
+    OrignInterval := OwnerObj.FActor.FMasterObject.FOrignInterval;
+    AnimationTime := FrameSpan;
+    AnimationTime := (AnimationTime * 2) * OrignInterval / 1000;
+    if AnimationTime <= RequiredTime then
+      Prep.NextSelectBySpeed := True;
+    if Prep.NextSelectBySpeed then
+    begin
+      RemainingAnimation := EndFrame - OwnerObj.FActor.FCurrentFrame;
+      if (FrameSpan div 2) >= RemainingAnimation then
+        RemainingAnimation := EndFrame + RemainingAnimation - StartFrame;
+      RemainingAnimation := RemainingAnimation * OrignInterval / 1000;
+      AnimationTime := FrameSpan;
+      AnimationTime := (1.6 * AnimationTime) * OrignInterval / 1000;
+      if (RemainingAnimation <= RequiredTime) and (AnimationTime >= RequiredTime) then
+      begin
+        if RequiredTime <= 0 then Exit;
+        Prep.NewIntervalFactor := RemainingAnimation / RequiredTime;
+        Prep.NextSelectBySpeed := False;
+        Prep.HasNewIntervalFactor := True;
+      end
+      else
+      begin
+        RemainingAnimation := Prep.NewPresetPos / CurMove.MinSpeed;
+        if RemainingAnimation < CurMove.IntervalMin then
+          RemainingAnimation := CurMove.IntervalMin
+        else if RemainingAnimation > CurMove.IntervalMax then
+          RemainingAnimation := CurMove.IntervalMax;
+        Prep.NewIntervalFactor := RemainingAnimation;
+        Prep.HasNewIntervalFactor := True;
+      end;
+    end;
+
+    RecalcMoveDistanceReadOnly(TP, PostPos, Group, Prep.NewRemainingDist, Prep.NewGroupDist, PostDist);
+    if (Group <> nil) and (PtCount > 0) and (TP.FCurrentIndex < Cardinal(PtCount)) then
+    begin
+      CurGroupStep := TXTrackPointPointInfo(TP.FPoints.List^[Integer(TP.FCurrentIndex)]).GroupStep;
+      IsAtCollectOrEnd := (CurGroupStep = Group.FCollectingIndex) or (Cardinal(PtCount - 1) = TP.FCurrentIndex);
+    end
+    else
+      IsAtCollectOrEnd := True;
+
+    if (Group = nil) or IsAtCollectOrEnd then
+      ArrivalRadius := XMath.Epsilon
+    else
+      ArrivalRadius := TP.FArrivalRadius;
+
+    if (PostDist < ArrivalRadius) and (TP.FUseOverride or (Group = nil) or not IsAtCollectOrEnd) then
+      Exit; { Waypoint switch: let main thread call DoMovePresetSwitchPoint }
+
+    Prep.NewPos := PostPos;
+    Prep.Kind := MOVE_PREP_PRESET_MOVE;
+  end;
+
+  { --- Read-only terrain height & pre-baked Local/Absolute matrix --- }
+  HasAutoExt := (OwnerObj.FObjectData <> nil) and (OwnerObj.FObjectData.FOffset <> nil) and
+                OwnerObj.FObjectData.FOffset.FAutoExt;
+  HasGroundRC := Assigned(OwnerObj.FGroundHeight) and (not TP.FUseTurnPosition);
+  FinalY := Prep.NewPos[1];
+
+  if HasGroundRC then
+  begin
+    GroundM := TMethod(OwnerObj.FGroundHeight);
+    if (not HasAutoExt) and (TerrainObj <> nil) and
+       (GroundM.Code = GroundRayCastCode) and
+       (GroundM.Data = TerrainObj) and
+       (OwnerObj.FHeightCollisionCount = 0) and
+       ((OwnerObj.FGroupValue = 0) or (not OwnerObj.GetBVTestEnabled)) and
+       (OwnerObj.FObjectData <> nil) and (OwnerObj.FObjectData.FOffset <> nil) then
+    begin
+      OffsetY := OwnerObj.FObjectData.FOffset.FOffset[1];
+      if SafeReadOnlyRayCastGround(TXTerrain(TerrainObj), Prep.NewPos[0], Prep.NewPos[2], OffsetY, FinalY) then
+      begin
+        Prep.TerrainY := FinalY;
+        Prep.HasTerrainY := 1;
+      end;
+    end;
+  end;
+
+  if (not HasAutoExt) and ((not HasGroundRC) or (Prep.HasTerrainY = 1)) then
+  begin
+    LeftVec := VectorCrossProduct(Prep.NewUp, OwnerObj.FDirection.FCoords);
+    VectorScale(LeftVec, OwnerObj.FScale.FCoords[0], Prep.LocalMatrix[0]);
+    VectorScale(Prep.NewUp, OwnerObj.FScale.FCoords[1], Prep.LocalMatrix[1]);
+    VectorScale(OwnerObj.FDirection.FCoords, OwnerObj.FScale.FCoords[2], Prep.LocalMatrix[2]);
+    Prep.LocalMatrix[3][0] := Prep.NewPos[0];
+    Prep.LocalMatrix[3][1] := FinalY;
+    Prep.LocalMatrix[3][2] := Prep.NewPos[2];
+    Prep.LocalMatrix[3][3] := 1.0;
+    Prep.HasLocalMatrix := 1;
+
+    if (OwnerObj.FAbsoluteMatrix <> nil) and (not (osIdentityMatrix in OwnerObj.ObjectStyle)) then
+    begin
+      if (OwnerObj.FParent = nil) or (OwnerObj.FParent.ClassType = TOSWSceneRootObject) then
+      begin
+        Prep.AbsMatrix := Prep.LocalMatrix;
+        Prep.HasAbsMatrix := 1;
+      end
+      else if (SpacePart <> nil) and (OwnerObj.FParent = SpacePart) then
+      begin
+        MatrixMultiply(Prep.LocalMatrix, ParentAbsMat, Prep.AbsMatrix);
+        Prep.HasAbsMatrix := 1;
+      end;
+    end;
+  end;
+end;
+
+function TryApplyPreparedMove(
+  TP: TXTrackPoint;
+  const Times: TProgressTimes;
+  const Prep: TMovePrepResult): Boolean;
+var
+  OwnerObj: TXGameObject;
+  Group: TXGroup;
+  Preset: TXTrackPointPreset;
+  Flagman: TXGameObject;
+  FlagmanMove: TXTrackPoint;
+  FlagmanStopped: Boolean;
+begin
+  Result := False;
+  if (Prep.Kind = MOVE_PREP_NONE) or (TP = nil) or (TP.FOwner = nil) then Exit;
+  OwnerObj := TXGameObject(TP.FOwner);
+
+  { O(1) validation against any mutation since Pre-Pass }
+  if (not OwnerObj.FActive) or
+     (OwnerObj.FLastStateTime <> Prep.SnapLastStateTime) or
+     (Times.NewTime <> Prep.SnapNewTime) or
+     (TP.FFormationIndex >= 0) or
+     (TP.FMode <> Prep.SnapMode) or
+     (TP.FUseOverride <> Prep.SnapUseOverride) or
+     (TP.FCurrentIndex <> Prep.SnapCurrentIndex) or
+     (TP.FPoints.Count <> Prep.SnapPtCount) or
+     (TP.FSpeed <> Prep.SnapSpeed) or
+     (TP.FMovementTimeLeft <> Prep.SnapMovementTimeLeft) or
+     (ocCollision in OwnerObj.FChanges) or
+     (OwnerObj.FPosition.FCoords[0] <> Prep.SnapPosX) or
+     (OwnerObj.FPosition.FCoords[1] <> Prep.SnapPosY) or
+     (OwnerObj.FPosition.FCoords[2] <> Prep.SnapPosZ) or
+     (TP.FTargetPosition[0] <> Prep.SnapTargetX) or
+     (TP.FTargetPosition[2] <> Prep.SnapTargetZ) or
+     (OwnerObj.FUp.FCoords[0] <> Prep.SnapUp[0]) or
+     (OwnerObj.FUp.FCoords[1] <> Prep.SnapUp[1]) or
+     (OwnerObj.FUp.FCoords[2] <> Prep.SnapUp[2]) or
+     (OwnerObj.FDirection.FCoords[0] <> Prep.SnapDir[0]) or
+     (OwnerObj.FDirection.FCoords[1] <> Prep.SnapDir[1]) or
+     (OwnerObj.FDirection.FCoords[2] <> Prep.SnapDir[2]) or
+     (OwnerObj.FScale.FCoords[0] <> Prep.SnapScale[0]) or
+     (OwnerObj.FScale.FCoords[1] <> Prep.SnapScale[1]) or
+     (OwnerObj.FScale.FCoords[2] <> Prep.SnapScale[2]) then
+    Exit;
+
+  Group := TXGroup(OwnerObj.FGroup);
+
+  if Prep.Kind = MOVE_PREP_NORMAL then
+  begin
+    if ((TP.FPreset <> nil) and (TP.FPreset.Moves.Count > 0)) or TP.FUseSpeedScale then
+      Exit;
+
+    if Prep.DidTurn then
+    begin
+      OwnerObj.FUp.FCoords := Prep.NewUp;
+      OwnerObj.FRotation.FCoords[2] := Prep.NewRollAngle;
+      OwnerObj.FCachedDirection := Prep.NewCachedDir;
+      OwnerObj.FCachedUp := Prep.NewCachedUp;
+      OwnerObj.FDirectionCacheDirty := False;
+    end;
+    OwnerObj.FPosition.SetDirectAffine(Prep.NewPos);
+    if OwnerObj.FCollisionParticipation then
+      OwnerObj.FCollisionInertia.CollisionChanged;
+    OwnerObj.ApplyPreparedMoveCoordinateChanged(Prep);
+    TP.FMovementTimeLeft := Prep.NewTimeLeft;
+    Result := True;
+  end
+  else if Prep.Kind = MOVE_PREP_PRESET_MOVE then
+  begin
+    Preset := TP.FPreset;
+    if (Preset = nil) or (Preset.Moves.Count <= 0) or
+       (TP.FPresetPhase <> Prep.SnapPresetPhase) or
+       (TP.FPresetTransition <> Prep.SnapPresetTransition) or
+       (TP.FPreviousPresetPhase <> Prep.SnapPrevPresetPhase) or
+       (TP.FSelectBySpeed <> Prep.SnapSelectBySpeed) or
+       (TP.FPresetPosition <> Prep.SnapPresetPos) or
+       (TP.FMoveSpeed <> Prep.SnapMoveSpeed) or
+       (TP.FRemainingDistance <> Prep.SnapRemainingDist) or
+       (TP.FCurrentMove <> Prep.SnapCurMove) or
+       (OwnerObj.FActor = nil) or
+       (OwnerObj.FActor.FCurrentFrame <> Prep.SnapCurFrame) then
+      Exit;
+    if Group <> nil then
+    begin
+      if (Group.FAlignIndex <> Prep.SnapGroupAlignIdx) or
+         (Group.FCollectingIndex <> Prep.SnapGroupCollectIdx) then
+        Exit;
+    end
+    else if (Prep.SnapGroupAlignIdx <> 0) or (Prep.SnapGroupCollectIdx <> 0) then
+      Exit;
+
+    TP.FPresetPosition := Prep.NewPresetPos;
+    TP.FPreviousPresetPhase := Prep.NextPresetPhase;
+    TP.FSelectBySpeed := Prep.NextSelectBySpeed;
+    if Prep.HasNewIntervalFactor then
+      OwnerObj.FActor.FIntervalFactor := Prep.NewIntervalFactor;
+    if Prep.DidTurn then
+    begin
+      OwnerObj.FUp.FCoords := Prep.NewUp;
+      OwnerObj.FRotation.FCoords[2] := Prep.NewRollAngle;
+      OwnerObj.FCachedDirection := Prep.NewCachedDir;
+      OwnerObj.FCachedUp := Prep.NewCachedUp;
+      OwnerObj.FDirectionCacheDirty := False;
+    end;
+    OwnerObj.FPosition.SetDirectAffine(Prep.NewPos);
+    TP.FRemainingDistance := Prep.NewRemainingDist;
+    TP.FGroupDistance := Prep.NewGroupDist;
+    TP.FMovementTimeLeft := Prep.NewTimeLeft;
+
+    { Main-thread Flagman alignment (exact original order) }
+    if Group <> nil then
+    begin
+      Flagman := Group.Flagman;
+      if Flagman = OwnerObj then
+      begin
+        if (Preset.SlowSpeedDist > XMath.Epsilon) and
+          (TP.FRemainingDistance <= Preset.SlowSpeedDist) then
+          TP.SetTargetMoveStep(TXTrackPointMoveInfo(Preset.Moves.List^[0]).MinSpeed)
+        else
+          TP.SetTargetMoveStep(TP.FRequestedSpeed);
+      end
+      else if Flagman <> nil then
+      begin
+        if TP.FAlignmentToFlagman or Group.FAlignmentToFlagman then
+        begin
+          FlagmanMove := Flagman.FMoveData;
+          FlagmanStopped := (FlagmanMove.FMode = mmNone) or
+            (not FlagmanMove.FUseOverride and (FlagmanMove.FFormationIndex < 0) and
+              ((FlagmanMove.FPoints.Count <= 0) or (FlagmanMove.FCurrentIndex >= Cardinal(FlagmanMove.FPoints.Count))));
+          if FlagmanStopped then
+          begin
+            if TP.FGroupDistance > Preset.SlowSpeedDist then
+            begin
+              TP.FUsingFlagmanSpeed := True;
+              TP.SetTargetMoveStep(Preset.MaxSpeed);
+            end
+            else
+            begin
+              TP.FUsingFlagmanSpeed := False;
+              TP.SetTargetMoveStep(TP.FRequestedSpeed);
+            end;
+          end
+          else if TP.FGroupDistance > Group.MinY then
+          begin
+            if (FlagmanMove.FGroupDistance > Group.MinY) and
+              (FlagmanMove.FMoveSpeed > XMath.Epsilon) then
+            begin
+              TP.FUsingFlagmanSpeed := True;
+              TP.SetTargetMoveStep(TP.FGroupDistance * FlagmanMove.FMoveSpeed /
+                FlagmanMove.FGroupDistance);
+            end;
+          end;
+        end
+        else if TP.FUsingFlagmanSpeed then
+        begin
+          TP.SetTargetMoveStep(TP.FRequestedSpeed);
+          TP.FUsingFlagmanSpeed := False;
+        end;
+      end;
+    end;
+
+    if OwnerObj.FCollisionParticipation then
+      OwnerObj.FCollisionInertia.CollisionChanged;
+    OwnerObj.ApplyPreparedMoveCoordinateChanged(Prep);
+
+    if Group <> nil then
+    begin
+      if (Group.FUnitMinAlign = nil) or (Group.FUnitMinAlign.FMoveData.FGroupDistance > TP.FGroupDistance) then
+        Group.FUnitMinAlign := OwnerObj;
+      if (Group.FUnitMaxAlign = nil) or (Group.FUnitMaxAlign.FMoveData.FGroupDistance < TP.FGroupDistance) then
+        Group.FUnitMaxAlign := OwnerObj;
+    end;
+
+    Result := True;
+  end;
+end;
+{$ENDIF}
 {$ENDIF}
 
 { @routine $7D08D0 TXTrackPointPointInfo_Release }
@@ -341,7 +1263,24 @@ procedure TXTrackPoint.VirtualTurn(Angle: Single);
 var
   NewRollAngle: Single;
   RightVector: TVector;
+{$IFDEF FPC}
+  OwnerObj: TXGameObject;
+{$ENDIF}
 begin
+{$IFDEF FPC}
+  OwnerObj := TXGameObject(FOwner);
+  if (Angle = 0) and (not OwnerObj.FDirectionCacheDirty) then
+    Exit;
+  Angle := DegToRad(Angle);
+  OwnerObj.FUp.FCoords := VectorRotate(OwnerObj.FUp.FCoords, OwnerObj.FDirection.FCoords, Angle);
+  RightVector := OwnerObj.Right;
+  NewRollAngle := -RadToDeg(OSWGeometry.ArcTan2(RightVector[1], VectorLength(RightVector[0], RightVector[2])));
+  if RightVector[0] < 0 then
+    if RightVector[1] < 0 then NewRollAngle := 180 - NewRollAngle
+    else NewRollAngle := -180 - NewRollAngle;
+  OwnerObj.FRotation.FCoords[2] := NewRollAngle;
+  OwnerObj.FDirectionCacheDirty := True;
+{$ELSE}
   Angle := DegToRad(Angle);
   with TXGameObject(FOwner) do
   begin
@@ -354,6 +1293,7 @@ begin
     FRotation.FCoords[2] := NewRollAngle;
     FDirectionCacheDirty := True;
   end;
+{$ENDIF}
 end;
 { @end $7D0910 }
 
@@ -370,7 +1310,7 @@ var
 begin
 {$IFDEF FPC}
   OwnerObj := TXGameObject(FOwner);
-  Step := (Delta * 1000) * ActiveManager.GetCurrentIntervalFactor * FSpeed / FMoveRate;
+  Step := (Delta * 1000) * FastTPIntervalFactor * FSpeed / FMoveRate;
   OwnerPos := PAffineVector(@OwnerObj.FPosition.FCoords)^;
   DistSq := Sqr(OwnerPos[0] - FTargetPosition[0]) + Sqr(OwnerPos[2] - FTargetPosition[2]);
   if (Step > 0) and (DistSq <= Step * Step * 1.0001) then
@@ -429,7 +1369,7 @@ begin
   NormalizeVector(Facing);
   if VectorEqualsEpsilon(Target, NullVector) then Target := Facing;
   Angle := RadToDeg(ArcCos(ClampValue(VectorAngleCosine(Target, Facing), -1, 1)));
-  Step := (Delta * 1000) * ActiveManager.GetCurrentIntervalFactor * FTurnSpeed / FTurnRate;
+  Step := (Delta * 1000) * FastTPIntervalFactor * FTurnSpeed / FTurnRate;
   Result := Step < Angle;
   if Result then VirtualTurn(Step * Sign)
   else VirtualTurn(Angle * Sign);
@@ -441,7 +1381,7 @@ begin
   NormalizeVector(Facing);
   if VectorEqualsEpsilon(Target, NullVector) then Target := Facing;
   Angle := RadToDeg(ArcCos(ClampValue(VectorAngleCosine(Target, Facing), -1, 1)));
-  Step := (Delta * 1000) * ActiveManager.GetCurrentIntervalFactor * FTurnSpeed / FTurnRate;
+  Step := (Delta * 1000) * FastTPIntervalFactor * FTurnSpeed / FTurnRate;
   Result := Step < Angle;
   if Result then VirtualTurn(Step * Sign)
   else VirtualTurn(Angle * Sign);
@@ -494,7 +1434,7 @@ begin
   PreviousSpeed := FPresetPosition;
   AccelStart := CurMove.AccelStart;
   AccelStop := CurMove.AccelStop;
-  IntervalFactor := ActiveManager.GetCurrentIntervalFactor;
+  IntervalFactor := FastTPIntervalFactor;
   RateScale := IntervalFactor * 1000 / FMoveRate;
   MoveTime := RateScale * Delta;
   PeakSpeed := FMoveSpeed;
@@ -783,7 +1723,7 @@ begin
   Angle := RadToDeg(ArcCos(ClampValue(VectorAngleCosine(Direction, Facing), -1, 1)));
   if VectorCrossProduct(Direction, Facing)[1] > 0 then Sign := 1
   else Sign := -1;
-  Step := FTurnSpeed * ((Delta * 1000) * ActiveManager.GetCurrentIntervalFactor) / FTurnRate;
+  Step := FTurnSpeed * ((Delta * 1000) * FastTPIntervalFactor) / FTurnRate;
   Turning := Step < Angle;
   if Turning then VirtualTurn(Step * Sign)
   else VirtualTurn(Angle * Sign);
@@ -850,7 +1790,7 @@ var
 begin
 {$IFDEF FPC}
   OwnerObj := TXGameObject(FOwner);
-  RateScale := ActiveManager.GetCurrentIntervalFactor * 1000 / FMoveRate;
+  RateScale := FastTPIntervalFactor * 1000 / FMoveRate;
   StepDelta := RateScale * Delta;
   FPresetPosition := FPreset.StrafeMoveStep;
   MoveDistance := FPresetPosition * StepDelta;
@@ -2264,7 +3204,7 @@ begin
       VirtualTurn(TurnAngle * TurnSign)
     else
     begin
-      TurnStep := (TimeLeft * 1000) * ActiveManager.GetCurrentIntervalFactor * FTurnSpeed / FTurnRate;
+      TurnStep := (TimeLeft * 1000) * FastTPIntervalFactor * FTurnSpeed / FTurnRate;
       if TurnStep < TurnAngle then VirtualTurn(TurnStep * TurnSign)
       else VirtualTurn(TurnAngle * TurnSign);
     end;
@@ -3131,7 +4071,7 @@ begin
   NormalizeVector(Facing);
   if VectorEqualsEpsilon(Target, NullVector) then Target := Facing;
   Angle := RadToDeg(ArcCos(ClampValue(VectorAngleCosine(Target, Facing), -1, 1)));
-  Step := FTurnSpeed * ((Delta * 1000) * ActiveManager.GetCurrentIntervalFactor) / FTurnRate;
+  Step := FTurnSpeed * ((Delta * 1000) * FastTPIntervalFactor) / FTurnRate;
   Turning := Step < Angle;
   if Turning then VirtualTurn(Step * Sign)
   else VirtualTurn(Angle * Sign);

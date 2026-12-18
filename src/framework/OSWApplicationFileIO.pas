@@ -95,6 +95,7 @@ procedure FileExistsCacheInvalidateAll;
 function OSWPathToWide(const Path: AnsiString): UnicodeString;
 function OSWPathToSystemEncoding(const Path: AnsiString): AnsiString;
 function OSWUtf8ToAcp(const S: AnsiString): AnsiString;
+procedure OSWPrefetchAssetsParallel(const Paths: array of AnsiString);
 {$ENDIF}{$ENDIF}
 
 implementation
@@ -105,7 +106,7 @@ implementation
   {$ENDIF}
 {$ENDIF}
 
-uses OSWZipFile, {$IFDEF LINUX}LazFileUtils, {$ENDIF}debug{$IFDEF AFIO_FPC_WIN}, Windows, SyncObjs, XAssetCache, XPortSettings{$ENDIF};
+uses OSWZipFile, {$IFDEF LINUX}LazFileUtils, {$ENDIF}debug{$IFDEF AFIO_FPC_WIN}, Windows, SyncObjs, XAssetCache, XPortSettings, XBatchRenderer{$ENDIF};
 
 var
   ActiveFileIO: TOSWApplicationFileIO = nil; // @addr $8F4D48
@@ -572,6 +573,549 @@ begin
     end;
     Result := Source;
   end;
+end;
+
+type
+  TPrefetchSourceKind = (pskDiskFile, pskPakEntry);
+
+  TPrefetchTask = record
+    OrigPath: AnsiString;
+    SourceKind: TPrefetchSourceKind;
+    DiskPathW: UnicodeString;
+    PakIndex: Integer;
+    Offset: Int64;
+    Size: Int64;
+    Flags: Integer;
+  end;
+
+  TPrefetchTaskArray = array of TPrefetchTask;
+
+  TPrefetchSeenSlot = record
+    Hash: LongWord;
+    Key: AnsiString;
+    Occupied: Boolean;
+  end;
+
+  PPrefetchContext = ^TPrefetchContext;
+  TPrefetchContext = record
+    Cache: TAssetMemoryCache;
+    Tasks: PByte;            { Points to first TPrefetchTask }
+    TaskCount: Integer;
+    PakWidePaths: array of UnicodeString;
+    PakCount: Integer;
+    MaxEntryBytes: Int64;
+    NextTaskIdx: LongInt;    { Atomic work-stealing cursor }
+  end;
+
+function PrefetchSeekFile64(Handle: THandle; Offset: Int64): Boolean;
+const
+  cInvalidSetFilePtr = DWORD($FFFFFFFF);
+var
+  LoPart, HiPart: LongInt;
+  Res: DWORD;
+begin
+  LoPart := LongInt(DWORD(QWord(Offset) and $FFFFFFFF));
+  HiPart := LongInt(DWORD(QWord(Offset) shr 32));
+  Res := Windows.SetFilePointer(Handle, LoPart, @HiPart, FILE_BEGIN);
+  Result := (Res <> cInvalidSetFilePtr) or (Windows.GetLastError = NO_ERROR);
+end;
+
+function PrefetchReadExact(Handle: THandle; Dest: PByte; Size: Int64): Boolean;
+var
+  Remaining: Int64;
+  Chunk, BytesRead: DWORD;
+begin
+  Result := True;
+  Remaining := Size;
+  while Remaining > 0 do
+  begin
+    if Remaining > (16 * 1024 * 1024) then
+      Chunk := 16 * 1024 * 1024
+    else
+      Chunk := DWORD(Remaining);
+    BytesRead := 0;
+    if (not Windows.ReadFile(Handle, Dest^, Chunk, BytesRead, nil)) or (BytesRead = 0) then
+    begin
+      Result := False;
+      Exit;
+    end;
+    Inc(Dest, BytesRead);
+    Dec(Remaining, BytesRead);
+  end;
+end;
+
+function ComparePrefetchTasks(const A, B: TPrefetchTask): Integer; inline;
+begin
+  if Ord(A.SourceKind) <> Ord(B.SourceKind) then
+  begin
+    if Ord(A.SourceKind) < Ord(B.SourceKind) then Result := -1 else Result := 1;
+    Exit;
+  end;
+  if A.SourceKind = pskPakEntry then
+  begin
+    if A.PakIndex <> B.PakIndex then
+    begin
+      if A.PakIndex < B.PakIndex then Result := -1 else Result := 1;
+      Exit;
+    end;
+    if A.Offset < B.Offset then Result := -1
+    else if A.Offset > B.Offset then Result := 1
+    else Result := 0;
+  end
+  else
+    Result := 0;
+end;
+
+procedure SortPrefetchTasks(var Tasks: TPrefetchTaskArray; LowIdx, HighIdx: Integer);
+var
+  I, J: Integer;
+  Pivot, Tmp: TPrefetchTask;
+begin
+  while LowIdx < HighIdx do
+  begin
+    I := LowIdx;
+    J := HighIdx;
+    Pivot := Tasks[(LowIdx + HighIdx) shr 1];
+    repeat
+      while ComparePrefetchTasks(Tasks[I], Pivot) < 0 do Inc(I);
+      while ComparePrefetchTasks(Tasks[J], Pivot) > 0 do Dec(J);
+      if I <= J then
+      begin
+        if I <> J then
+        begin
+          Tmp := Tasks[I];
+          Tasks[I] := Tasks[J];
+          Tasks[J] := Tmp;
+        end;
+        Inc(I);
+        Dec(J);
+      end;
+    until I > J;
+    if (J - LowIdx) < (HighIdx - I) then
+    begin
+      if LowIdx < J then
+        SortPrefetchTasks(Tasks, LowIdx, J);
+      LowIdx := I;
+    end
+    else
+    begin
+      if I < HighIdx then
+        SortPrefetchTasks(Tasks, I, HighIdx);
+      HighIdx := J;
+    end;
+  end;
+end;
+
+procedure PrefetchAssetsWorker(StartIdx, EndIdx, WorkerIdx: Integer; Context: Pointer);
+const
+  cInvalidFileSize = DWORD($FFFFFFFF);
+type
+  PPrefetchTask = ^TPrefetchTask;
+var
+  Ctx: PPrefetchContext;
+  TaskBase: PPrefetchTask;
+  Task: PPrefetchTask;
+  Idx, I, PakIdx: Integer;
+  PakHandles: array of THandle;
+  PakFailed: array of Boolean;
+  Buf: array of Byte;
+  H: THandle;
+  LoSize, HiSize: DWORD;
+  FileSize: Int64;
+  DummyByte: Byte;
+begin
+  Ctx := PPrefetchContext(Context);
+  if (Ctx = nil) or (Ctx^.Cache = nil) or (Ctx^.TaskCount <= 0) then
+    Exit;
+
+  { Suppress unused parameter warnings }
+  if (StartIdx < 0) and (EndIdx < 0) and (WorkerIdx < 0) then
+    Exit;
+
+  TaskBase := PPrefetchTask(Ctx^.Tasks);
+  DummyByte := 0;
+
+  if Ctx^.PakCount > 0 then
+  begin
+    SetLength(PakHandles, Ctx^.PakCount);
+    SetLength(PakFailed, Ctx^.PakCount);
+    for I := 0 to Ctx^.PakCount - 1 do
+    begin
+      PakHandles[I] := INVALID_HANDLE_VALUE;
+      PakFailed[I] := False;
+    end;
+  end;
+
+  try
+    while True do
+    begin
+      Idx := Windows.InterlockedIncrement(Ctx^.NextTaskIdx) - 1;
+      if Idx >= Ctx^.TaskCount then
+        Break;
+
+      Task := TaskBase;
+      Inc(Task, Idx);
+
+      try
+        if Task^.SourceKind = pskPakEntry then
+        begin
+          PakIdx := Task^.PakIndex;
+          if (PakIdx < 0) or (PakIdx >= Ctx^.PakCount) or PakFailed[PakIdx] then
+            Continue;
+
+          H := PakHandles[PakIdx];
+          if H = INVALID_HANDLE_VALUE then
+          begin
+            H := Windows.CreateFileW(
+              PWideChar(Ctx^.PakWidePaths[PakIdx]),
+              GENERIC_READ,
+              FILE_SHARE_READ or FILE_SHARE_WRITE,
+              nil,
+              OPEN_EXISTING,
+              FILE_ATTRIBUTE_NORMAL,
+              0
+            );
+            if H = INVALID_HANDLE_VALUE then
+            begin
+              PakFailed[PakIdx] := True;
+              Continue;
+            end;
+            PakHandles[PakIdx] := H;
+          end;
+
+          FileSize := Task^.Size;
+          if FileSize < 0 then
+            Continue;
+          if (Ctx^.MaxEntryBytes > 0) and (FileSize > Ctx^.MaxEntryBytes) then
+            Continue;
+
+          if FileSize = 0 then
+          begin
+            Ctx^.Cache.Put(Task^.OrigPath, DummyByte, 0);
+            Continue;
+          end;
+
+          if not PrefetchSeekFile64(H, Task^.Offset) then
+            Continue;
+
+          if Int64(Length(Buf)) < FileSize then
+            SetLength(Buf, PtrInt(FileSize));
+
+          if not PrefetchReadExact(H, @Buf[0], FileSize) then
+            Continue;
+
+          if (Task^.Flags and 1) = 1 then
+            EncryptBuffer(Buf[0], 0, FileSize);
+
+          Ctx^.Cache.Put(Task^.OrigPath, Buf[0], FileSize);
+        end
+        else
+        begin
+          if Task^.DiskPathW = '' then
+            Continue;
+          H := Windows.CreateFileW(
+            PWideChar(Task^.DiskPathW),
+            GENERIC_READ,
+            FILE_SHARE_READ or FILE_SHARE_WRITE,
+            nil,
+            OPEN_EXISTING,
+            FILE_ATTRIBUTE_NORMAL or FILE_FLAG_SEQUENTIAL_SCAN,
+            0
+          );
+          if H = INVALID_HANDLE_VALUE then
+            Continue;
+          try
+            HiSize := 0;
+            LoSize := Windows.GetFileSize(H, @HiSize);
+            if (LoSize = cInvalidFileSize) and (Windows.GetLastError <> NO_ERROR) then
+              Continue;
+            FileSize := (Int64(HiSize) shl 32) or Int64(LoSize);
+            if (FileSize < 0) or ((Ctx^.MaxEntryBytes > 0) and (FileSize > Ctx^.MaxEntryBytes)) then
+              Continue;
+
+            if FileSize = 0 then
+            begin
+              Ctx^.Cache.Put(Task^.OrigPath, DummyByte, 0);
+              Continue;
+            end;
+
+            if Int64(Length(Buf)) < FileSize then
+              SetLength(Buf, PtrInt(FileSize));
+
+            if not PrefetchReadExact(H, @Buf[0], FileSize) then
+              Continue;
+
+            Ctx^.Cache.Put(Task^.OrigPath, Buf[0], FileSize);
+          finally
+            Windows.CloseHandle(H);
+          end;
+        end;
+      except
+        { Never let a single bad file abort prefetching or escape a worker thread }
+      end;
+    end;
+  finally
+    Buf := nil;
+    for I := 0 to High(PakHandles) do
+      if (PakHandles[I] <> 0) and (PakHandles[I] <> INVALID_HANDLE_VALUE) then
+        Windows.CloseHandle(PakHandles[I]);
+  end;
+end;
+
+function ResolveModDiskPathMainThread(const OrigPath: AnsiString; out DiskPath: AnsiString): Boolean;
+var
+  ModLib: TOSWModLibrary;
+  I, LibCount: Integer;
+begin
+  Result := False;
+  DiskPath := '';
+  ModLib := GetCurrModLibrary;
+  if ModLib = nil then
+    Exit;
+  if ModLib.FileExists(OrigPath) and (ModLib.FLastMod <> nil) and
+     (ModLib.FLastIndex >= 0) and (ModLib.FLastIndex < ModLib.FLastMod.FFiles.Count) then
+  begin
+    DiskPath := ModLib.FLastMod.FDirectory + PathDelim + ModLib.FLastMod.FFiles[ModLib.FLastIndex];
+    Result := True;
+    Exit;
+  end;
+  LibCount := GetNumbModLibrary;
+  if LibCount > 1 then
+  begin
+    for I := LibCount - 2 downto 0 do
+    begin
+      ModLib := GetListModLibrary(I);
+      if (ModLib <> nil) and ModLib.FileExists(OrigPath) and (ModLib.FLastMod <> nil) and
+         (ModLib.FLastIndex >= 0) and (ModLib.FLastIndex < ModLib.FLastMod.FFiles.Count) then
+      begin
+        DiskPath := ModLib.FLastMod.FDirectory + PathDelim + ModLib.FLastMod.FFiles[ModLib.FLastIndex];
+        Result := True;
+        Exit;
+      end;
+    end;
+  end;
+end;
+
+procedure OSWPrefetchAssetsParallel(const Paths: array of AnsiString);
+var
+  Cache: TAssetMemoryCache;
+  Cfg: TAssetCacheConfig;
+  AllowPak, AllowLoose, HasModHook, IsStdModHook: Boolean;
+  ModHookRef: TAFIOFileStreamCreate;
+  MaxEntryBytes, BudgetBytes, QueuedBytes: Int64;
+  SeenCap, SeenMask, Slot: LongWord;
+  Seen: array of TPrefetchSeenSlot;
+  Tasks: TPrefetchTaskArray;
+  TaskCount, TaskCap: Integer;
+  PakObjs: array of TOSWPak;
+  PakWidePaths: array of UnicodeString;
+  PakCount, PIdx, PakSlot, PakSearchIdx, EntryIdx, I: Integer;
+  Pak: TOSWPak;
+  OrigPath, NormKey, ModDiskPath: AnsiString;
+  KeyHash: LongWord;
+  AlreadySeen: Boolean;
+  EntrySize: Int64;
+  Ctx: TPrefetchContext;
+begin
+  if Length(Paths) = 0 then
+    Exit;
+  if (not gPortSettings.FastParserAndIO) or IsVfsCacheBypassed then
+    Exit;
+
+  Cache := GetVfsAssetCache;
+  if (Cache = nil) or (not Cache.Enabled) then
+    Exit;
+
+  AllowPak := Cache.CachePakReads;
+  AllowLoose := Cache.CacheLooseFiles;
+  if (not AllowPak) and (not AllowLoose) then
+    Exit;
+
+  { Check whether a custom non-mod stream hook is installed }
+  HasModHook := Assigned(vAFIOFileStreamCreate);
+  IsStdModHook := False;
+  if HasModHook then
+  begin
+    ModHookRef := ModsCreateFileStream;
+    IsStdModHook := PPointer(@vAFIOFileStreamCreate)^ = PPointer(@ModHookRef)^;
+    if not IsStdModHook then
+      Exit; { Respect custom third-party VFS hook without bypassing it }
+  end;
+
+  Cfg := Cache.GetConfig;
+  MaxEntryBytes := Cfg.MaxEntryBytes;
+  if (MaxEntryBytes <= 0) or (MaxEntryBytes > Cfg.MaxBytes) then
+    MaxEntryBytes := Cfg.MaxBytes;
+  BudgetBytes := (Cfg.MaxBytes * 7) div 8;
+  QueuedBytes := 0;
+
+  { Power-of-two open-addressing dedup table }
+  SeenCap := 16;
+  while SeenCap < LongWord(Length(Paths)) * 2 do
+    SeenCap := SeenCap shl 1;
+  SetLength(Seen, SeenCap);
+  SeenMask := SeenCap - 1;
+
+  TaskCap := Length(Paths);
+  if TaskCap > 256 then
+    TaskCap := 256;
+  SetLength(Tasks, TaskCap);
+  TaskCount := 0;
+  PakCount := 0;
+
+  { Phase 1 (Main thread): deduplicate, skip cached, resolve exact disk/PAK source }
+  for I := 0 to High(Paths) do
+  begin
+    OrigPath := Paths[I];
+    if OrigPath = '' then
+      Continue;
+
+    NormKey := NormalizeAssetCacheKey(OrigPath);
+    if NormKey = '' then
+      Continue;
+
+    KeyHash := HashAssetCacheKey(NormKey);
+    Slot := KeyHash and SeenMask;
+    AlreadySeen := False;
+    while Seen[Slot].Occupied do
+    begin
+      if (Seen[Slot].Hash = KeyHash) and (Seen[Slot].Key = NormKey) then
+      begin
+        AlreadySeen := True;
+        Break;
+      end;
+      Slot := (Slot + 1) and SeenMask;
+    end;
+    if AlreadySeen then
+      Continue;
+
+    Seen[Slot].Hash := KeyHash;
+    Seen[Slot].Key := NormKey;
+    Seen[Slot].Occupied := True;
+
+    if Cache.Contains(NormKey) then
+      Continue;
+
+    { Match CreateFileStream precedence: 1) Mods/DLC, 2) Loose disk file, 3) PAK archive }
+    if IsStdModHook and ResolveModDiskPathMainThread(OrigPath, ModDiskPath) then
+    begin
+      if AllowLoose then
+      begin
+        if TaskCount >= TaskCap then
+        begin
+          TaskCap := TaskCap * 2;
+          SetLength(Tasks, TaskCap);
+        end;
+        Tasks[TaskCount].OrigPath := OrigPath;
+        Tasks[TaskCount].SourceKind := pskDiskFile;
+        Tasks[TaskCount].DiskPathW := OSWPathToWide(OSWDirSeparators(ModDiskPath));
+        Tasks[TaskCount].PakIndex := -1;
+        Tasks[TaskCount].Offset := 0;
+        Tasks[TaskCount].Size := 0;
+        Tasks[TaskCount].Flags := 0;
+        Inc(TaskCount);
+      end;
+      Continue;
+    end;
+
+    if CachedDiskFileExists(OrigPath) then
+    begin
+      if AllowLoose then
+      begin
+        if TaskCount >= TaskCap then
+        begin
+          TaskCap := TaskCap * 2;
+          SetLength(Tasks, TaskCap);
+        end;
+        Tasks[TaskCount].OrigPath := OrigPath;
+        Tasks[TaskCount].SourceKind := pskDiskFile;
+        Tasks[TaskCount].DiskPathW := OSWPathToWide(OSWDirSeparators(OrigPath));
+        Tasks[TaskCount].PakIndex := -1;
+        Tasks[TaskCount].Offset := 0;
+        Tasks[TaskCount].Size := 0;
+        Tasks[TaskCount].Flags := 0;
+        Inc(TaskCount);
+      end;
+      Continue;
+    end;
+
+    if AllowPak and (ActiveFileIO <> nil) and (ActiveFileIO.FPaks <> nil) then
+    begin
+      for PIdx := ActiveFileIO.FPaks.GetCount - 1 downto 0 do
+      begin
+        Pak := ActiveFileIO.FPaks.GetPakByIndex(PIdx);
+        if (Pak = nil) or (Pak.FFileName = '') then
+          Continue;
+        EntryIdx := Pak.IndexOf(OrigPath);
+        if EntryIdx >= 0 then
+        begin
+          { Only prefetch immutable file-backed PAK entries }
+          if (EntryIdx < Length(Pak.FEntries)) and (Pak.FEntries[EntryIdx].Stream = Pak.FStream) then
+          begin
+            EntrySize := Pak.FEntries[EntryIdx].Size;
+            if (EntrySize >= 0) and
+               ((MaxEntryBytes <= 0) or (EntrySize <= MaxEntryBytes)) and
+               ((BudgetBytes <= 0) or (QueuedBytes + EntrySize <= BudgetBytes)) then
+            begin
+              PakSlot := -1;
+              for PakSearchIdx := 0 to PakCount - 1 do
+              begin
+                if PakObjs[PakSearchIdx] = Pak then
+                begin
+                  PakSlot := PakSearchIdx;
+                  Break;
+                end;
+              end;
+              if PakSlot < 0 then
+              begin
+                PakSlot := PakCount;
+                Inc(PakCount);
+                SetLength(PakObjs, PakCount);
+                SetLength(PakWidePaths, PakCount);
+                PakObjs[PakSlot] := Pak;
+                PakWidePaths[PakSlot] := OSWPathToWide(Pak.FFileName);
+              end;
+
+              if TaskCount >= TaskCap then
+              begin
+                TaskCap := TaskCap * 2;
+                SetLength(Tasks, TaskCap);
+              end;
+              Tasks[TaskCount].OrigPath := OrigPath;
+              Tasks[TaskCount].SourceKind := pskPakEntry;
+              Tasks[TaskCount].DiskPathW := '';
+              Tasks[TaskCount].PakIndex := PakSlot;
+              Tasks[TaskCount].Offset := Pak.FEntries[EntryIdx].Offset;
+              Tasks[TaskCount].Size := EntrySize;
+              Tasks[TaskCount].Flags := Pak.FEntries[EntryIdx].Flags;
+              Inc(TaskCount);
+              Inc(QueuedBytes, EntrySize);
+            end;
+          end;
+          Break;
+        end;
+      end;
+    end;
+  end;
+
+  Seen := nil;
+  if TaskCount <= 0 then
+    Exit;
+
+  { Sort PAK entries by (PakIndex, Offset) for optimal sequential readahead }
+  if TaskCount > 1 then
+    SortPrefetchTasks(Tasks, 0, TaskCount - 1);
+
+  { Phase 2: Multi-core parallel read, decrypt, and RAM XAssetCache population }
+  Ctx.Cache := Cache;
+  Ctx.Tasks := PByte(@Tasks[0]);
+  Ctx.TaskCount := TaskCount;
+  Ctx.PakWidePaths := PakWidePaths;
+  Ctx.PakCount := PakCount;
+  Ctx.MaxEntryBytes := MaxEntryBytes;
+  Ctx.NextTaskIdx := 0;
+
+  FramePoolParallelFor(TaskCount, 1, @PrefetchAssetsWorker, @Ctx);
 end;
 {$ENDIF}
 {$ENDIF}
