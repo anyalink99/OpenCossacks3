@@ -1258,15 +1258,27 @@ begin
         else if DecoupleAlpha > 1.0 then
           DecoupleAlpha := 1.0;
         gSimDecoupleAlpha := DecoupleAlpha;
+        if ElapsedSinceSimEnd > 0.0 then
+        begin
+          gSimDecoupleExtraAnimSec := ElapsedSinceSimEnd * FTimeMultiplier;
+          if gSimDecoupleExtraAnimSec > 0.095 then
+            gSimDecoupleExtraAnimSec := 0.095;
+        end
+        else
+          gSimDecoupleExtraAnimSec := 0.0;
       end
       else
+      begin
         gSimDecoupleAlpha := 1.0;
+        gSimDecoupleExtraAnimSec := 0.0;
+      end;
     end
     else
     begin
       FPrevMouseButtonsDown := False;
       gSimDecoupleActive := False;
       gSimDecoupleAlpha := 1.0;
+      gSimDecoupleExtraAnimSec := 0.0;
     end;
 
     if not RunFullSim then
@@ -1467,6 +1479,21 @@ begin
           FLastSimStartQpc := SimStartQpc;
           FLastSimEndQpc := SimEndQpc;
           FDecoupleInit := True;
+          gSimDecoupleExtraAnimSec := 0.0;
+          if (FSmoothedFullSimMs > 1.0) or
+             ((gActiveSimUnitLoad >= 512) and (FSmoothedFullSimMs > 0.4)) then
+          begin
+            { Start this newly completed sim tick at Alpha = 0.0 (PrevSimPos) so
+              the frame rendered right after sim hands off seamlessly from the
+              previous render window (Alpha -> 1.0) with zero backward snap. }
+            gSimDecoupleActive := True;
+            gSimDecoupleAlpha := 0.0;
+          end
+          else
+          begin
+            gSimDecoupleActive := False;
+            gSimDecoupleAlpha := 1.0;
+          end;
         end
         else
         begin
@@ -1477,6 +1504,7 @@ begin
           FLastSimEndQpc := 0;
           gSimDecoupleActive := False;
           gSimDecoupleAlpha := 1.0;
+          gSimDecoupleExtraAnimSec := 0.0;
           if FProgressPaused then
             FSmoothedFullSimMs := 0.0;
         end;
@@ -1560,6 +1588,7 @@ begin
   FLastPostSimMs := 0;
   gSimDecoupleActive := False;
   gSimDecoupleAlpha := 1.0;
+  gSimDecoupleExtraAnimSec := 0.0;
   {$ENDIF}{$ENDIF}
 end;
 { @end $50B6F8 }

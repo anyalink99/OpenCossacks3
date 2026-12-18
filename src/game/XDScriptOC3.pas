@@ -74,6 +74,9 @@ function DScriptOC3_GetWallTimeMs: Integer; stdcall;
 function DScriptOC3_GetPickedCount: Integer; stdcall;
 function DScriptOC3_GetPickedHash: Integer; stdcall;
 procedure DScriptOC3_SetObjectStateTickScale(const hnd, scale: Integer); stdcall;
+function DScriptOC3_UnitControlAllowTeardown(const hasPanel, inDrag: Boolean): Boolean; stdcall;
+function DScriptOC3_UnitControlCheckRebuild(const panelEmpty, inDrag, sameTick, deferredTeardown: Boolean): Integer; stdcall;
+procedure DScriptOC3_UnitControlInvalidate; stdcall;
 
 implementation
 
@@ -1392,6 +1395,12 @@ const
 
 var
   gOC3WallTimeQpcFreq: Int64 = 0;
+  gUnitControlValid: Boolean = False;
+  gUnitControlDidTeardown: Boolean = False;
+  gUnitControlInvalidated: Boolean = False;
+  gUnitControlLastCnt: Integer = 0;
+  gUnitControlLastHash: Integer = 0;
+  gUnitControlLastMs: Int64 = 0;
 
 function GetLangAnsiCodePage(Lang: TPortUILang): Cardinal;
 begin
@@ -2247,6 +2256,150 @@ begin
   end;
 end;
 
+function GetWallTimeMs64: Int64;
+var
+  Ticks, Freq: Int64;
+begin
+  Freq := gOC3WallTimeQpcFreq;
+  if Freq <= 0 then
+  begin
+    if QueryPerformanceFrequency(Freq) and (Freq > 0) then
+      gOC3WallTimeQpcFreq := Freq
+    else
+      Freq := 0;
+  end;
+  if (Freq > 0) and QueryPerformanceCounter(Ticks) then
+    Result := (Ticks div Freq) * 1000 + ((Ticks mod Freq) * 1000) div Freq
+  else
+    Result := Int64(GetTickCount);
+end;
+
+function DScriptOC3_UnitControlAllowTeardown(const hasPanel, inDrag: Boolean): Boolean; stdcall;
+var
+  CurCnt, CurHash: Integer;
+  H: PtrUInt;
+  NowMs, MinMs: Int64;
+  Same: Boolean;
+begin
+  if not gPortSettings.ModPerfScripts then
+  begin
+    gUnitControlDidTeardown := False;
+    Result := True;
+    Exit;
+  end;
+  if gUnitControlInvalidated then
+  begin
+    gUnitControlDidTeardown := True;
+    Result := True;
+    Exit;
+  end;
+  XStateMachine.GetPickedObjectsSnapshot(CurCnt, H);
+  CurHash := Integer(H and $7FFFFFFF);
+  if (CurCnt > 0) and gUnitControlValid and (gUnitControlLastCnt > 0) and hasPanel then
+  begin
+    Same := (CurCnt = gUnitControlLastCnt) and (CurHash = gUnitControlLastHash);
+    if inDrag or (Same and (CurCnt >= 32)) then
+    begin
+      NowMs := GetWallTimeMs64;
+      MinMs := 33;
+      if Same and (CurCnt >= 256) then
+        MinMs := 400
+      else if Same and (CurCnt >= 32) then
+        MinMs := 200;
+      if (NowMs - gUnitControlLastMs) < MinMs then
+      begin
+        gUnitControlDidTeardown := False;
+        Result := False;
+        Exit;
+      end;
+    end;
+  end;
+  gUnitControlDidTeardown := True;
+  Result := True;
+end;
+
+function DScriptOC3_UnitControlCheckRebuild(const panelEmpty, inDrag, sameTick, deferredTeardown: Boolean): Integer; stdcall;
+var
+  CurCnt, CurHash, Action: Integer;
+  H: PtrUInt;
+  NowMs, MinMs: Int64;
+  MustRebuild, ZeroTrans, Changed: Boolean;
+begin
+  if not gPortSettings.ModPerfScripts then
+  begin
+    gUnitControlDidTeardown := False;
+    Result := 4;
+    Exit;
+  end;
+
+  XStateMachine.GetPickedObjectsSnapshot(CurCnt, H);
+  CurHash := Integer(H and $7FFFFFFF);
+  NowMs := GetWallTimeMs64;
+  MustRebuild := gUnitControlDidTeardown;
+  ZeroTrans := gUnitControlValid and
+    (((gUnitControlLastCnt = 0) and (CurCnt > 0)) or
+     ((gUnitControlLastCnt > 0) and (CurCnt = 0)));
+  Changed := (not gUnitControlValid) or
+    (CurCnt <> gUnitControlLastCnt) or
+    (CurHash <> gUnitControlLastHash);
+
+  if (not MustRebuild) and (not ZeroTrans) and (not panelEmpty) and sameTick and (not gUnitControlInvalidated) then
+  begin
+    Result := 0;
+    Exit;
+  end;
+
+  if (not MustRebuild) and (not ZeroTrans) and (CurCnt > 0) and (not panelEmpty) and (not gUnitControlInvalidated) then
+  begin
+    MinMs := 0;
+    if inDrag then
+    begin
+      if Changed then
+        MinMs := 33
+      else if CurCnt >= 256 then
+        MinMs := 400
+      else if CurCnt >= 32 then
+        MinMs := 200
+      else
+        MinMs := 33;
+    end
+    else if not Changed then
+    begin
+      if CurCnt >= 256 then
+        MinMs := 400
+      else if CurCnt >= 32 then
+        MinMs := 200
+      else if not deferredTeardown then
+        MinMs := 50;
+    end;
+
+    if (MinMs > 0) and ((NowMs - gUnitControlLastMs) < MinMs) then
+    begin
+      Result := 0;
+      Exit;
+    end;
+  end;
+
+  Action := 4;
+  if deferredTeardown and (not MustRebuild) and (not panelEmpty) then
+    Action := Action or 2;
+  if MustRebuild or ZeroTrans or panelEmpty then
+    Action := Action or 1;
+
+  gUnitControlDidTeardown := False;
+  gUnitControlInvalidated := False;
+  gUnitControlValid := True;
+  gUnitControlLastCnt := CurCnt;
+  gUnitControlLastHash := CurHash;
+  gUnitControlLastMs := NowMs;
+  Result := Action;
+end;
+
+procedure DScriptOC3_UnitControlInvalidate; stdcall;
+begin
+  gUnitControlInvalidated := True;
+end;
+
 {$ELSE}
 
 {==============================================================================
@@ -2417,6 +2570,20 @@ procedure DScriptOC3_SetObjectStateTickScale(const hnd, scale: Integer); stdcall
 begin
 end;
 
+function DScriptOC3_UnitControlAllowTeardown(const hasPanel, inDrag: Boolean): Boolean; stdcall;
+begin
+  Result := True;
+end;
+
+function DScriptOC3_UnitControlCheckRebuild(const panelEmpty, inDrag, sameTick, deferredTeardown: Boolean): Integer; stdcall;
+begin
+  Result := 4;
+end;
+
+procedure DScriptOC3_UnitControlInvalidate; stdcall;
+begin
+end;
+
 {$ENDIF}
 
 {------------------------------------------------------------------------------
@@ -2474,6 +2641,9 @@ begin
   ScriptUnit.CreateFunction(' function OC3_GetPickedCount: Integer', @DScriptOC3_GetPickedCount);
   ScriptUnit.CreateFunction(' function OC3_GetPickedHash: Integer', @DScriptOC3_GetPickedHash);
   ScriptUnit.CreateFunction('procedure OC3_SetObjectStateTickScale(const hnd, scale: Integer)', @DScriptOC3_SetObjectStateTickScale);
+  ScriptUnit.CreateFunction(' function OC3_UnitControlAllowTeardown(const hasPanel, inDrag: Boolean): Boolean', @DScriptOC3_UnitControlAllowTeardown);
+  ScriptUnit.CreateFunction(' function OC3_UnitControlCheckRebuild(const panelEmpty, inDrag, sameTick, deferredTeardown: Boolean): Integer', @DScriptOC3_UnitControlCheckRebuild);
+  ScriptUnit.CreateFunction('procedure OC3_UnitControlInvalidate', @DScriptOC3_UnitControlInvalidate);
 
   Result := True;
 end;

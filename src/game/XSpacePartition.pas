@@ -385,7 +385,7 @@ var
 
 implementation
 
-uses XGameObject, XPlayer, XRace, XViewFrustum, XProject, Math, XDecal, SysUtils, OSWXOpenGL, XShadowMap, XLightShader, XLODActor, XMeshObjectsLibrary, XRenderer, XWater, OSWImposter, XBaseActor, XHorizonRender, XTerrainBorders, XCollisionInertia, OSWOpenGL, OSWApplicationFileIO, XFOWRender{$IFDEF FPC}{$IFNDEF LINUX}, Windows, OSWVectorFileObjects, XLODProxyActor, XObjectEffect, XGPUInstancer, XBatchRenderer, XDateTimeManager, XTrackPoint, XPortSettings, XScriptPerfTelemetry{$ENDIF}{$ENDIF};
+uses XGameObject, XPlayer, XRace, XViewFrustum, XProject, Math, XDecal, SysUtils, OSWXOpenGL, XShadowMap, XLightShader, XLODActor, XMeshObjectsLibrary, XRenderer, XWater, OSWImposter, XBaseActor, XHorizonRender, XTerrainBorders, XCollisionInertia, OSWOpenGL, OSWApplicationFileIO, XFOWRender{$IFDEF FPC}{$IFNDEF LINUX}, Windows, OSWVectorFileObjects, XLODProxyActor, XObjectEffect, XGPUInstancer, XBatchRenderer, XDateTimeManager, XTrackPoint, XPortSettings, XScriptPerfTelemetry, OSWCadencer, XProperty{$ENDIF}{$ENDIF};
 
 {$IFDEF FPC}
 type
@@ -5698,12 +5698,92 @@ begin
 end;
 
 function IsGameObjectIdleStanding(Obj: TXGameObject; Proxy: TXLODProxyActor): Boolean; inline;
+var
+  MotionObj: TXGameObject;
 begin
+  if (Obj = nil) or (Proxy = nil) then
+  begin
+    Result := False;
+    Exit;
+  end;
+  MotionObj := Obj;
+  if (not Obj.FActive) and (Obj.FParent <> nil) and (Obj.FParent is TXGameObject) then
+    MotionObj := TXGameObject(Obj.FParent);
   Result :=
-    (Obj <> nil) and (Proxy <> nil) and
-    ((Obj.FMoveData = nil) or ((Obj.FMoveData.FMode = mmNone) and (not Obj.FMoveData.FMoveFlag))) and
-    (Obj.FStateTargetObject = nil) and
+    ((MotionObj.FMoveData = nil) or ((MotionObj.FMoveData.FMode = mmNone) and (not MotionObj.FMoveData.FMoveFlag))) and
+    (MotionObj.FStateTargetObject = nil) and
     ((Proxy.FAnimationMode = aamLoop) or (Proxy.FAnimationMode = aamNone));
+end;
+
+procedure ApplyVisualDecouplePosOffset(Obj: TXGameObject; var ModelMat: TMatrix;
+  DecoupleAlphaMinus1: Single); inline;
+var
+  MotionObj: TXGameObject;
+  DX, DY, DZ, D2: Single;
+begin
+  if (Obj = nil) or (DecoupleAlphaMinus1 = 0.0) then
+    Exit;
+  MotionObj := Obj;
+  if (not Obj.FActive) and (Obj.FParent <> nil) and (Obj.FParent is TXGameObject) then
+    MotionObj := TXGameObject(Obj.FParent);
+  if MotionObj.FPrevSimPosValid then
+  begin
+    DX := MotionObj.FPosition.FCoords[0] - MotionObj.FPrevSimPos[0];
+    DY := MotionObj.FPosition.FCoords[1] - MotionObj.FPrevSimPos[1];
+    DZ := MotionObj.FPosition.FCoords[2] - MotionObj.FPrevSimPos[2];
+    D2 := DX * DX + DY * DY + DZ * DZ;
+    if (D2 > 1e-7) and (D2 < 4.0) then
+    begin
+      ModelMat[3, 0] := ModelMat[3, 0] + DX * DecoupleAlphaMinus1;
+      ModelMat[3, 1] := ModelMat[3, 1] + DY * DecoupleAlphaMinus1;
+      ModelMat[3, 2] := ModelMat[3, 2] + DZ * DecoupleAlphaMinus1;
+    end;
+  end;
+end;
+
+procedure ComputeVisualDecoupleAnimFrame(Proxy: TXLODProxyActor; Master, IntervalOwnerMaster: TXLODActor;
+  ExtraAnimSec, TimeFactorMs: Single; out CurFrame, NextFrame: Integer; out FrameDelta: Single); inline;
+var
+  StartF, EndF, BaseInterval, IntervalVal, ExtraSteps, Span: Integer;
+  ExtraDelta: Single;
+begin
+  CurFrame := Proxy.FCurrentFrame;
+  NextFrame := ComputeProxyNextFrame(Proxy);
+  FrameDelta := Proxy.FFrameDelta;
+  if (ExtraAnimSec > 0.0) and (Proxy.FAnimationMode = aamLoop) then
+  begin
+    StartF := Proxy.AnimationStartFrame;
+    EndF := Proxy.AnimationEndFrame;
+    if (StartF >= 0) and (StartF < EndF) then
+    begin
+      if IntervalOwnerMaster <> nil then
+        BaseInterval := IntervalOwnerMaster.FOrignInterval
+      else
+        BaseInterval := Master.FOrignInterval;
+      if Proxy.FIntervalFactor = 1.0 then
+        IntervalVal := BaseInterval
+      else if Proxy.FIntervalFactor > EPSILON then
+        IntervalVal := OSWGeometry.Round(BaseInterval / Proxy.FIntervalFactor)
+      else
+        IntervalVal := 0;
+      if IntervalVal > 0 then
+      begin
+        ExtraDelta := FrameDelta + ExtraAnimSec * TimeFactorMs / IntervalVal;
+        if ExtraDelta > 1.0 then
+        begin
+          ExtraSteps := OSWGeometry.Trunc(ExtraDelta);
+          Span := EndF - StartF + 1;
+          CurFrame := StartF + ((CurFrame - StartF + ExtraSteps) mod Span);
+          FrameDelta := OSWGeometry.Frac(ExtraDelta);
+          NextFrame := CurFrame + 1;
+          if NextFrame > EndF then
+            NextFrame := StartF;
+        end
+        else
+          FrameDelta := ExtraDelta;
+      end;
+    end;
+  end;
 end;
 
 function TrySubmitSkinnedProxyForInstancing(
@@ -5718,14 +5798,15 @@ function TrySubmitSkinnedProxyForInstancing(
   TexId: Cardinal;
   AlphaTest: Single;
   IsIdleStanding: Boolean;
-  TotalVisibleSkinned: Integer): TInstSubmitResult;
+  TotalVisibleSkinned: Integer;
+  IntervalOwnerMaster: TXLODActor = nil): TInstSubmitResult;
 var
   Master: TXLODActor;
   Col: TXLODActorCollection;
   LODList: PPointerObjectList;
-  LODIdx, K, IntervalVal, RawNextFrame: Integer;
+  LODIdx, K, IntervalVal, RenderCurFrame, RawNextFrame: Integer;
   FrameCnt, Steps, Span: Integer;
-  NewDelta, Remainder, BoundsDiag, Scale2: Single;
+  NewDelta, Remainder, RenderFrameDelta, ExtraAnimSec, BoundsDiag, Scale2: Single;
   UseFastAnim, PoseValid, UseBillboard, BillOk: Boolean;
   LodLevel, Frame, Following, QuantStep, First, Last, PoseRow: Integer;
   AnimItem, CurItem: TXLODActorItem;
@@ -5913,7 +5994,13 @@ begin
     end;
   end;
 
-  RawNextFrame := ComputeProxyNextFrame(Proxy);
+  if gSimDecoupleActive and (not RCI.IgnoreMaterials) and (RCI.DrawState <> dsPrinting) then
+    ExtraAnimSec := gSimDecoupleExtraAnimSec
+  else
+    ExtraAnimSec := 0.0;
+  ComputeVisualDecoupleAnimFrame(
+    Proxy, Master, IntervalOwnerMaster, ExtraAnimSec, TimeFactor * 1000.0,
+    RenderCurFrame, RawNextFrame, RenderFrameDelta);
   if (TObject(Meshes.List^[0]) is TSkinnedMeshObject) then
   begin
     Skinned := TSkinnedMeshObject(Meshes.List^[0]);
@@ -5924,7 +6011,7 @@ begin
       ComputeSkinnedInstLodAndPoseKey(
         Skinned, CurItem, ModelMat, Dist2, BoundsDiag, ProjScale,
         Proxy.AnimationStartFrame, Proxy.AnimationEndFrame,
-        Proxy.FCurrentFrame, RawNextFrame, Proxy.FFrameDelta,
+        RenderCurFrame, RawNextFrame, RenderFrameDelta,
         RCI.IgnoreMaterials, RCI.DrawState = dsPrinting,
         LodLevel, Frame, Following, QuantStep, PoseValid);
       if not PoseValid then Exit;
@@ -6124,6 +6211,11 @@ type
     FastGraphicsMode: Integer;
     TotalVisibleSkinned: Integer;
     AutoSkinnedLod: Boolean;
+    DecoupleActive: Boolean;
+    DecoupleAlphaMinus1: Single;
+    DecoupleExtraAnimSec: Single;
+    ProgressTimes: TProgressTimes;
+    CamPos: TVector;
     WorkerHasMiss: array[0..FRAME_POOL_MAX_WORKERS] of Byte;
   end;
 
@@ -6455,13 +6547,14 @@ var
   WorldPosPtr: PVector4f;
   Idx, ProxyFLOD, CacheColFLOD, CacheLODMax, CacheMeshFLOD, CacheMeshLODIdx, LODIdx, K: Integer;
   BoneCount, CacheBoneCount, InstCustColIdx, IntervalVal, FrameCnt, CacheFrameCnt, Steps, Span: Integer;
-  RawNextFrame, LodLevel, Frame, Following, QuantStep, First, Last: Integer;
+  RawNextFrame, RenderCurFrame, LodLevel, Frame, Following, QuantStep, First, Last: Integer;
   CachePoseFrame, CachePoseFollowing, CachePoseQuant, CachePoseRow, PoseRow: Integer;
   AnimDetailMode, UnitLodMode, FastGraphicsMode, TotalVisibleSkinned: Integer;
-  Dist2, BoundsDiag, CacheBoundsDiag, SX, SY, SZ, Scale2, Radius, NewDelta, Remainder, ProjScale, TimeFactorMs: Single;
+  Dist2, BoundsDiag, CacheBoundsDiag, SX, SY, SZ, Scale2, Radius, NewDelta, Remainder, RenderFrameDelta, ProjScale, TimeFactorMs: Single;
+  DecoupleAlphaMinus1, DecoupleExtraAnimSec: Single;
   D, CustColor, DefaultCustColor, CacheDynCust: TVector;
   SavedCulling: TOSWVisibilityCulling;
-  PartIsIdentity, IgnoreMaterials, IsPrinting, HasDynUniforms, HasDefaultCustColor, DispatchHighlights, AutoSkinnedLod: Boolean;
+  PartIsIdentity, IgnoreMaterials, IsPrinting, HasDynUniforms, HasDefaultCustColor, DispatchHighlights, AutoSkinnedLod, DecoupleActive: Boolean;
   RenderSelf, HasCustColor, HasChildren, HasEffects, NeedAnim, DoFastStep, PoseValid, UseBillboard, IsIdle: Boolean;
   CacheColValid, CacheMeshValid, CacheDynValid, CacheDynHasCust, LocalHasMiss: Boolean;
   PostFlags: Byte;
@@ -6486,6 +6579,9 @@ begin
   FastGraphicsMode := Ctx^.FastGraphicsMode;
   TotalVisibleSkinned := Ctx^.TotalVisibleSkinned;
   AutoSkinnedLod := Ctx^.AutoSkinnedLod;
+  DecoupleActive := Ctx^.DecoupleActive;
+  DecoupleAlphaMinus1 := Ctx^.DecoupleAlphaMinus1;
+  DecoupleExtraAnimSec := Ctx^.DecoupleExtraAnimSec;
 
   CacheColMaster := nil;
   CacheColFLOD := -1;
@@ -6888,11 +6984,13 @@ begin
       end;
     end;
 
-    RawNextFrame := ComputeProxyNextFrame(Proxy);
+    ComputeVisualDecoupleAnimFrame(
+      Proxy, Master, nil, DecoupleExtraAnimSec, TimeFactorMs,
+      RenderCurFrame, RawNextFrame, RenderFrameDelta);
     ComputeSkinnedInstLodAndPoseKey(
       Skinned, CurItem, MatPtr^, Dist2, BoundsDiag, ProjScale,
       Proxy.AnimationStartFrame, Proxy.AnimationEndFrame,
-      Proxy.FCurrentFrame, RawNextFrame, Proxy.FFrameDelta,
+      RenderCurFrame, RawNextFrame, RenderFrameDelta,
       IgnoreMaterials, IsPrinting,
       LodLevel, Frame, Following, QuantStep, PoseValid);
     if not PoseValid then
@@ -6911,6 +7009,8 @@ begin
       LodLevel, Frame, Following, QuantStep, UseBillboard);
 
     Slot^.ModelMat := MatPtr^;
+    if DecoupleActive and (DecoupleAlphaMinus1 <> 0.0) then
+      ApplyVisualDecouplePosOffset(Obj, Slot^.ModelMat, DecoupleAlphaMinus1);
     Slot^.CustColor := CustColor;
     Slot^.Master := Master;
     Slot^.Skinned := Skinned;
@@ -6953,6 +7053,502 @@ begin
     Ctx^.WorkerHasMiss[WorkerIdx] := 1;
 end;
 
+procedure MatPoolChildSkinnedPrepWorker(StartIdx, EndIdx, WorkerIdx: Integer; Context: Pointer);
+var
+  Ctx: PMatPoolSkinnedPrepCtx;
+  PartSelf: TXSpacePartition;
+  ObjList: PPointerObjectList;
+  PrepBuf: PPreparedSkinnedInstArray;
+  Slot: PPreparedSkinnedInst;
+  Obj, ParentGameObj: TXGameObject;
+  Effs: TOSWObjectEffects;
+  ObjDyn, CacheDyn: TXDynamicUniforms;
+  Proxy, ParentProxy: TXLODProxyActor;
+  Master, IntervalOwnerMaster, CacheColMaster, CacheMeshMaster: TXLODActor;
+  Col, CacheCol: TXLODActorCollection;
+  LODList, CacheLODList: PPointerObjectList;
+  AnimItem, CurItem, CacheCurItem: TXLODActorItem;
+  AnimMeshes, Meshes: TMeshObjectList;
+  Skinned, CacheSkinned, CachePoseSkinned: TSkinnedMeshObject;
+  AnimProp: TXFrameAnimationProperty;
+  DynItems: TPersistentObjectListAccess;
+  DynU: TXDynamicUniform;
+  WorkMat: TMatrix;
+  Idx, ProxyFLOD, CacheColFLOD, CacheLODMax, CacheMeshFLOD, CacheMeshLODIdx, LODIdx, K: Integer;
+  BoneCount, CacheBoneCount, InstCustColIdx, IntervalVal, FrameCnt, CacheFrameCnt, Steps, Span: Integer;
+  RawNextFrame, RenderCurFrame, LodLevel, Frame, Following, QuantStep, First, Last: Integer;
+  CachePoseFrame, CachePoseFollowing, CachePoseQuant, CachePoseRow, PoseRow: Integer;
+  AnimDetailMode, UnitLodMode, FastGraphicsMode, TotalVisibleSkinned: Integer;
+  CamX, CamY, CamZ, DX, DY, DZ, Dist2, BoundsDiag, CacheBoundsDiag, Scale2: Single;
+  NewDelta, Remainder, RenderFrameDelta, ProjScale, TimeFactorMs: Single;
+  DecoupleAlphaMinus1, DecoupleExtraAnimSec: Single;
+  CustColor, DefaultCustColor, CacheDynCust: TVector;
+  ProgressTimes: TProgressTimes;
+  PartIsIdentity, IgnoreMaterials, IsPrinting, HasDynUniforms, HasDefaultCustColor, DispatchHighlights, AutoSkinnedLod, DecoupleActive: Boolean;
+  HasCustColor, HasEffects, NeedAnim, DoFastStep, PoseValid, UseBillboard, IsIdle: Boolean;
+  CacheColValid, CacheMeshValid, CacheDynValid, CacheDynHasCust, LocalHasMiss: Boolean;
+begin
+  Ctx := PMatPoolSkinnedPrepCtx(Context);
+  PartSelf := Ctx^.Partition;
+  ObjList := Ctx^.ObjList;
+  PrepBuf := Ctx^.PrepBuf;
+  PartIsIdentity := Ctx^.PartIsIdentity;
+  IgnoreMaterials := Ctx^.IgnoreMaterials;
+  IsPrinting := Ctx^.IsPrinting;
+  HasDynUniforms := Ctx^.HasDynUniforms;
+  InstCustColIdx := Ctx^.InstCustColIdx;
+  HasDefaultCustColor := Ctx^.HasDefaultCustColor;
+  DispatchHighlights := Ctx^.DispatchHighlights;
+  DefaultCustColor := Ctx^.DefaultCustColor;
+  ProjScale := Ctx^.ProjScale;
+  TimeFactorMs := Ctx^.TimeFactor * 1000.0;
+  AnimDetailMode := Ctx^.AnimDetailMode;
+  UnitLodMode := Ctx^.UnitLodMode;
+  FastGraphicsMode := Ctx^.FastGraphicsMode;
+  TotalVisibleSkinned := Ctx^.TotalVisibleSkinned;
+  AutoSkinnedLod := Ctx^.AutoSkinnedLod;
+  DecoupleActive := Ctx^.DecoupleActive;
+  DecoupleAlphaMinus1 := Ctx^.DecoupleAlphaMinus1;
+  DecoupleExtraAnimSec := Ctx^.DecoupleExtraAnimSec;
+  ProgressTimes := Ctx^.ProgressTimes;
+  CamX := Ctx^.CamPos[0];
+  CamY := Ctx^.CamPos[1];
+  CamZ := Ctx^.CamPos[2];
+
+  CacheColMaster := nil;
+  CacheColFLOD := -1;
+  CacheColValid := False;
+  CacheCol := nil;
+  CacheLODList := nil;
+  CacheLODMax := -1;
+
+  CacheMeshMaster := nil;
+  CacheMeshFLOD := -1;
+  CacheMeshLODIdx := -1;
+  CacheMeshValid := False;
+  CacheCurItem := nil;
+  CacheSkinned := nil;
+  CacheBoneCount := 0;
+  CacheBoundsDiag := 0.0;
+  CacheFrameCnt := -1;
+
+  CacheDyn := nil;
+  CacheDynValid := False;
+  CacheDynHasCust := False;
+  CacheDynCust := XYZWHmgVector;
+
+  CachePoseSkinned := nil;
+  CachePoseFrame := -1;
+  CachePoseFollowing := -1;
+  CachePoseQuant := -1;
+  CachePoseRow := -1;
+  LocalHasMiss := False;
+
+  for Idx := StartIdx to EndIdx - 1 do
+  begin
+    Slot := @PrepBuf^[Idx];
+    Slot^.Status := psFallback;
+    Slot^.PostFlags := 0;
+
+    Obj := TXGameObject(ObjList^[Idx]);
+    if Obj = nil then
+      Continue;
+    Proxy := Obj.FActor;
+    if Proxy = nil then
+      Continue;
+
+    Effs := Obj.FEffects;
+    if (Effs = nil) or (Effs.FCount = 0) then
+      HasEffects := False
+    else
+    begin
+      if not CanInstanceObjEffects(Obj) then
+        Continue;
+      HasEffects := DispatchHighlights;
+    end;
+
+    { Inactive child meshes (riders, weapons, flags) sync animation from parent }
+    IntervalOwnerMaster := nil;
+    if not Obj.FActive then
+    begin
+      if not Obj.HasNoActiveBehavioursOrEffects then
+        Continue;
+      if Obj.FObjectData <> nil then
+      begin
+        AnimProp := Obj.FObjectData.FrameAnimationProperty;
+        if Obj.FObjectData.GetPropertyEnabled(AnimProp) then
+        begin
+          if (AnimProp.FMode = fasoInherited) or (AnimProp.FMode = fasoFrame) then
+          begin
+            if (Obj.FParent <> nil) and (Obj.FParent is TXGameObject) then
+            begin
+              ParentGameObj := TXGameObject(Obj.FParent);
+              ParentProxy := ParentGameObj.FActor;
+              if ParentProxy = nil then
+                Continue;
+              Proxy.DoSynchronize(ParentProxy);
+              IntervalOwnerMaster := ParentProxy.FMasterObject;
+            end
+            else
+              Continue;
+          end
+          else
+            Continue;
+        end;
+      end;
+      if ProgressTimes.NewTime > Obj.FLastStateTime then
+        Obj.FLastStateTime := ProgressTimes.NewTime;
+    end;
+
+    { Thread-safe world matrix without mutating parent cached AbsoluteMatrix }
+    if (not (ocAbsoluteMatrix in Obj.FChanges)) and (Obj.FAbsoluteMatrix <> nil) then
+      WorkMat := Obj.FAbsoluteMatrix^
+    else if PartIsIdentity and (Obj.FParent <> nil) and (Obj.FParent.FParent = PartSelf) and
+            (not (osIdentityMatrix in Obj.FParent.ObjectStyle)) and
+            (not (ocTransformation in Obj.FParent.FChanges)) and
+            (Obj.FParent.FMatrix <> nil) then
+    begin
+      if osIdentityMatrix in Obj.ObjectStyle then
+        WorkMat := Obj.FParent.FMatrix^
+      else if Obj.FMatrix <> nil then
+      begin
+        if ocTransformation in Obj.FChanges then
+          Obj.RebuildMatrix;
+        MatrixMultiply(Obj.FMatrix^, Obj.FParent.FMatrix^, WorkMat);
+      end
+      else
+        Continue;
+    end
+    else
+      Continue;
+
+    if (WorkMat[0, 3] <> 0.0) or (WorkMat[1, 3] <> 0.0) or
+       (WorkMat[2, 3] <> 0.0) or (WorkMat[3, 3] <> 1.0) then
+      Continue;
+
+    if not Proxy.FVisible then
+    begin
+      Slot^.Status := psSkipped;
+      Continue;
+    end;
+
+    Master := Proxy.FMasterObject;
+    if Master = nil then
+      Continue;
+
+    if (Proxy.FTransitionFrame <> -1) or (Proxy.FLastFrame <> -1) then
+      Continue;
+
+    DX := CamX - WorkMat[3, 0];
+    DY := CamY - WorkMat[3, 1];
+    DZ := CamZ - WorkMat[3, 2];
+    Dist2 := DX * DX + DY * DY + DZ * DZ;
+
+    if IgnoreMaterials then
+    begin
+      if (Master.Tag = 100) or ((Master.Tag = 300) and (Dist2 > Master.FTagFloat)) then
+      begin
+        Slot^.Status := psSkipped;
+        Continue;
+      end;
+    end;
+    if (Dist2 >= Master.FDistanceMax2) and (not IsPrinting) then
+    begin
+      Slot^.Status := psSkipped;
+      Continue;
+    end;
+
+    ProxyFLOD := Proxy.FLOD;
+    if (Master = CacheColMaster) and (ProxyFLOD = CacheColFLOD) then
+    begin
+      if not CacheColValid then
+        Continue;
+      Col := CacheCol;
+      LODList := CacheLODList;
+      LODIdx := CacheLODMax;
+    end
+    else
+    begin
+      CacheColMaster := Master;
+      CacheColFLOD := ProxyFLOD;
+      CacheColValid := False;
+      if (Master.NormalsOrientation <> mnoDefault) or Master.GotColors then
+        Continue;
+      if (Master.Actors = nil) or (ProxyFLOD < 0) or (ProxyFLOD >= Master.Actors.Count) then
+        Continue;
+      Col := TXLODActorCollection(Master.Actors.List^[ProxyFLOD]);
+      if (Col = nil) or (Col.Items = nil) or (Col.Items.Count <= 0) then
+        Continue;
+      LODList := Col.Items.List;
+      LODIdx := Col.Items.Count - 1;
+      CacheCol := Col;
+      CacheLODList := LODList;
+      CacheLODMax := LODIdx;
+      CacheColValid := True;
+    end;
+
+    if HasDynUniforms then
+    begin
+      ObjDyn := Obj.DynamicUniforms;
+      if ObjDyn <> nil then
+      begin
+        if ObjDyn = CacheDyn then
+        begin
+          if not CacheDynValid then
+            Continue;
+          HasCustColor := CacheDynHasCust;
+          CustColor := CacheDynCust;
+        end
+        else
+        begin
+          CacheDyn := ObjDyn;
+          CacheDynValid := False;
+          DynItems := TPersistentObjectListAccess(ObjDyn.FItems);
+          if DynItems.FCount > 0 then
+          begin
+            if (DynItems.FCount <> 1) or (InstCustColIdx < 0) then
+              Continue;
+            DynU := TXDynamicUniform(DynItems.FList^[0]);
+            if DynU.UniformIndex <> InstCustColIdx then
+              Continue;
+            HasCustColor := True;
+            CustColor := DynU.Components[0];
+          end
+          else
+          begin
+            HasCustColor := HasDefaultCustColor;
+            CustColor := DefaultCustColor;
+          end;
+          CacheDynHasCust := HasCustColor;
+          CacheDynCust := CustColor;
+          CacheDynValid := True;
+        end;
+      end
+      else
+      begin
+        HasCustColor := HasDefaultCustColor;
+        CustColor := DefaultCustColor;
+      end;
+    end
+    else
+    begin
+      HasCustColor := False;
+      CustColor := XYZWHmgVector;
+    end;
+
+    if LODIdx > 0 then
+    begin
+      for K := LODIdx downto 0 do
+        if Dist2 >= TXLODActorItem(LODList^[K]).DistanceMin2 then
+        begin
+          LODIdx := K;
+          Break;
+        end;
+    end;
+
+    if (Master = CacheMeshMaster) and (ProxyFLOD = CacheMeshFLOD) and (LODIdx = CacheMeshLODIdx) then
+    begin
+      if not CacheMeshValid then
+        Continue;
+      CurItem := CacheCurItem;
+      Skinned := CacheSkinned;
+      BoneCount := CacheBoneCount;
+      BoundsDiag := CacheBoundsDiag;
+      FrameCnt := CacheFrameCnt;
+    end
+    else
+    begin
+      CacheMeshMaster := Master;
+      CacheMeshFLOD := ProxyFLOD;
+      CacheMeshLODIdx := LODIdx;
+      CacheMeshValid := False;
+
+      AnimItem := TXLODActorItem(LODList^[LODIdx]);
+      CurItem := AnimItem;
+      if IgnoreMaterials then
+        CurItem := Col.GetLowerLOD(LODIdx, 1);
+      if (CurItem = nil) or (CurItem.MeshData = nil) then
+        Continue;
+      if not (CurItem.FrameInterpolation in [afpSkin, afpLSkin]) then
+        Continue;
+
+      Meshes := CurItem.MeshData.MeshObjects;
+      if (Meshes = nil) or (Meshes.MeshMode <> 2) or (Meshes.Count <> 1) then
+        Continue;
+      if not (TObject(Meshes.List^[0]) is TSkinnedMeshObject) then
+        Continue;
+
+      Skinned := TSkinnedMeshObject(Meshes.List^[0]);
+      if (Skinned.BoneFrames = nil) or (Skinned.FaceGroups = nil) or
+         (Skinned.FaceGroups.Count <> 1) or (Skinned.VerticesBonesWeights = nil) or
+         (Skinned.BonesPerVertex <= 0) then
+        Continue;
+      BoneCount := Skinned.BoneFrames.Count;
+      if (BoneCount <= 0) or (BoneCount > GPU_BONE_ATLAS_MAX_BONES) then
+        Continue;
+      if not (TObject(Skinned.FaceGroups.List^[0]) is TFGVertexNormalTexIndexList) then
+        Continue;
+
+      if not GpuInstancerFindSkinnedMeshFast(Skinned, 0, BoundsDiag) then
+        Continue;
+
+      if (AnimItem = nil) or (AnimItem.MeshData = nil) then
+        FrameCnt := -1
+      else
+      begin
+        case Master.FActorType of
+          aarMorph:
+            begin
+              AnimMeshes := AnimItem.MeshData.MeshObjects;
+              if (AnimMeshes = nil) or (AnimMeshes.FCachedMorphTargetCount < 0) then
+                FrameCnt := -1
+              else
+                FrameCnt := AnimMeshes.FCachedMorphTargetCount * AnimItem.FScaleFrames;
+            end;
+          aarTransform:
+            begin
+              if Master.FRootFrame <> nil then
+                FrameCnt := Master.FRootFrame.SkeletonCount
+              else
+                FrameCnt := 0;
+            end;
+        else
+          FrameCnt := 0;
+        end;
+      end;
+
+      CacheCurItem := CurItem;
+      CacheSkinned := Skinned;
+      CacheBoneCount := BoneCount;
+      CacheBoundsDiag := BoundsDiag;
+      CacheFrameCnt := FrameCnt;
+      CacheMeshValid := True;
+    end;
+
+    NeedAnim := Proxy.FProgressTimes.NewTime > Proxy.FLastProgressTime;
+    DoFastStep := False;
+    IntervalVal := 0;
+    if NeedAnim and (Proxy.FAnimationMode <> aamNone) and
+       (Proxy.AnimationStartFrame <> Proxy.AnimationEndFrame) then
+    begin
+      if Proxy.FIntervalFactor = 1.0 then
+        IntervalVal := Master.FOrignInterval
+      else if Proxy.FIntervalFactor > EPSILON then
+        IntervalVal := OSWGeometry.Round(Master.FOrignInterval / Proxy.FIntervalFactor)
+      else
+        IntervalVal := 0;
+      if IntervalVal > 0 then
+      begin
+        if (Proxy.FAnimationMode <> aamLoop) or
+           Assigned(Proxy.FOnFrameChanged) or
+           Assigned(Proxy.FOnEndFrameReached) or
+           Assigned(Proxy.FOnStartFrameReached) or
+           (Proxy.AnimationStartFrame < 0) or
+           (Proxy.AnimationStartFrame >= Proxy.AnimationEndFrame) or
+           (FrameCnt < 0) then
+          Continue;
+
+        if FrameCnt > 1 then
+        begin
+          if Proxy.AnimationEndFrame >= FrameCnt then
+            Continue;
+          DoFastStep := True;
+        end;
+      end;
+    end;
+
+    Proxy.FPreviousLOD := LODIdx;
+    if (Proxy.FCurrentFrame > Proxy.AnimationEndFrame) or
+       (Proxy.FCurrentFrame < Proxy.AnimationStartFrame) then
+      Proxy.FCurrentFrame := Proxy.AnimationStartFrame;
+    if NeedAnim then
+    begin
+      Proxy.FLastProgressTime := Proxy.FProgressTimes.NewTime;
+      if DoFastStep then
+      begin
+        NewDelta := Proxy.FFrameDelta + Proxy.FProgressTimes.DeltaTime * TimeFactorMs / IntervalVal;
+        if NewDelta > 1 then
+        begin
+          Remainder := OSWGeometry.Frac(NewDelta);
+          Steps := OSWGeometry.Trunc(NewDelta);
+          Span := Proxy.AnimationEndFrame - Proxy.AnimationStartFrame + 1;
+          Proxy.FCurrentFrame := Proxy.AnimationStartFrame +
+            ((Proxy.FCurrentFrame - Proxy.AnimationStartFrame + Steps) mod Span);
+          Proxy.FFrameDelta := Remainder;
+        end
+        else
+          Proxy.FFrameDelta := NewDelta;
+      end;
+    end;
+
+    ComputeVisualDecoupleAnimFrame(
+      Proxy, Master, IntervalOwnerMaster, DecoupleExtraAnimSec, TimeFactorMs,
+      RenderCurFrame, RawNextFrame, RenderFrameDelta);
+    ComputeSkinnedInstLodAndPoseKey(
+      Skinned, CurItem, WorkMat, Dist2, BoundsDiag, ProjScale,
+      Proxy.AnimationStartFrame, Proxy.AnimationEndFrame,
+      RenderCurFrame, RawNextFrame, RenderFrameDelta,
+      IgnoreMaterials, IsPrinting,
+      LodLevel, Frame, Following, QuantStep, PoseValid);
+    if not PoseValid then
+      Continue;
+
+    ComputeScaledAnimRange(CurItem, Proxy.AnimationStartFrame, Proxy.AnimationEndFrame, First, Last);
+    Scale2 := WorkMat[0, 0] * WorkMat[0, 0] +
+              WorkMat[0, 1] * WorkMat[0, 1] +
+              WorkMat[0, 2] * WorkMat[0, 2];
+    IsIdle := IsGameObjectIdleStanding(Obj, Proxy);
+    GpuInstancerAdjustSkinnedLodAndPose(
+      AnimDetailMode, UnitLodMode, FastGraphicsMode, AutoSkinnedLod,
+      IsPrinting, IgnoreMaterials, IsIdle,
+      Dist2, BoundsDiag, Scale2, ProjScale,
+      First, Last, Skinned.FrameCount, TotalVisibleSkinned,
+      LodLevel, Frame, Following, QuantStep, UseBillboard);
+
+    if DecoupleActive and (DecoupleAlphaMinus1 <> 0.0) then
+      ApplyVisualDecouplePosOffset(Obj, WorkMat, DecoupleAlphaMinus1);
+
+    Slot^.ModelMat := WorkMat;
+    Slot^.CustColor := CustColor;
+    Slot^.Master := Master;
+    Slot^.Skinned := Skinned;
+    Slot^.Obj := Obj;
+    Slot^.BoneCount := BoneCount;
+    Slot^.LodLevel := LodLevel;
+    Slot^.Frame := Frame;
+    Slot^.Following := Following;
+    Slot^.QuantStep := QuantStep;
+    if not UseBillboard then
+    begin
+      if (Skinned = CachePoseSkinned) and (Frame = CachePoseFrame) and
+         (Following = CachePoseFollowing) and (QuantStep = CachePoseQuant) then
+        PoseRow := CachePoseRow
+      else
+      begin
+        PoseRow := GpuInstancerLookupBonePoseFast(Skinned, Frame, Following, QuantStep);
+        CachePoseSkinned := Skinned;
+        CachePoseFrame := Frame;
+        CachePoseFollowing := Following;
+        CachePoseQuant := QuantStep;
+        CachePoseRow := PoseRow;
+      end;
+      Slot^.PoseRow := PoseRow;
+      if PoseRow < 0 then
+        LocalHasMiss := True;
+    end
+    else
+      Slot^.PoseRow := -1;
+    Slot^.BakeIdx := -1;
+    Slot^.HasCustColor := HasCustColor;
+    if HasEffects then Slot^.PostFlags := PREP_FLAG_EFFECTS
+    else Slot^.PostFlags := 0;
+    Slot^.UseBillboard := UseBillboard;
+    Slot^.Status := psReady;
+  end;
+  if LocalHasMiss then
+    Ctx^.WorkerHasMiss[WorkerIdx] := 1;
+end;
+
 function TrySubmitSpaceChildSkinnedInstanced(
   var RCI: TRenderContextInfo;
   Child: TXSpaceChild;
@@ -6974,6 +7570,7 @@ var
   DynU: TXDynamicUniform;
   HasCustColor, RenderSelf: Boolean;
   CustColor: TVector;
+  WorkMat: TMatrix;
 begin
   Result := isrFallback;
   if Child.FSceneObject = nil then Exit;
@@ -7035,8 +7632,11 @@ begin
 
     if ocTransformation in Obj.FChanges then
       Obj.RebuildMatrix;
+    WorkMat := Obj.FMatrix^;
+    if gSimDecoupleActive and (not RCI.IgnoreMaterials) and (RCI.DrawState <> dsPrinting) then
+      ApplyVisualDecouplePosOffset(Obj, WorkMat, gSimDecoupleAlpha - 1.0);
     Result := TrySubmitSkinnedProxyForInstancing(
-      RCI, Obj.FActor, Obj.FMatrix^, Child.FViewDistance,
+      RCI, Obj.FActor, WorkMat, Child.FViewDistance,
       HasCustColor, CustColor, ProjScale, TimeFactor,
       TexId, AlphaTest, IsGameObjectIdleStanding(Obj, Obj.FActor), TotalVisibleSkinned);
 
@@ -7178,6 +7778,7 @@ var
   DynU: TXDynamicUniform;
   HasCustColor, RenderSelf: Boolean;
   CustColor: TVector;
+  WorkMat: TMatrix;
 begin
   Result := isrFallback;
   if Child.FSceneObject = nil then Exit;
@@ -7242,8 +7843,11 @@ begin
 
     if ocTransformation in Obj.FChanges then
       Obj.RebuildMatrix;
+    WorkMat := Obj.FMatrix^;
+    if gSimDecoupleActive and (not RCI.IgnoreMaterials) and (RCI.DrawState <> dsPrinting) then
+      ApplyVisualDecouplePosOffset(Obj, WorkMat, gSimDecoupleAlpha - 1.0);
     Result := TrySubmitProxyForInstancing(
-      RCI, Obj.FActor, Obj.FMatrix^, Child.FViewDistance,
+      RCI, Obj.FActor, WorkMat, Child.FViewDistance,
       UseCustomShader, TexId, AlphaTest, TwoSided, HasCustColor, CustColor);
 
     if (Result = isrSubmitted) and DispatchHighlights then
@@ -7489,6 +8093,12 @@ begin
       PrepCtx.FastGraphicsMode := gPortSettings.FastGraphicsMode;
       PrepCtx.TotalVisibleSkinned := TotalVisSkinned;
       PrepCtx.AutoSkinnedLod := gPortSettings.AutoSkinnedLod;
+      PrepCtx.DecoupleActive := gSimDecoupleActive and (not RCI.IgnoreMaterials) and (RCI.DrawState <> dsPrinting);
+      PrepCtx.DecoupleAlphaMinus1 := gSimDecoupleAlpha - 1.0;
+      if PrepCtx.DecoupleActive then
+        PrepCtx.DecoupleExtraAnimSec := gSimDecoupleExtraAnimSec
+      else
+        PrepCtx.DecoupleExtraAnimSec := 0.0;
       FillChar(PrepCtx.WorkerHasMiss, SizeOf(PrepCtx.WorkerHasMiss), 0);
       FramePoolParallelFor(ObjCount, 32, @MatPoolSkinnedPrepWorker, @PrepCtx);
 
@@ -8959,18 +9569,146 @@ var
   MatPtr: PMatrix;
   PosPtr: PVector4f;
   CanInstance, UseCustomShader, UseSkinnedInstancing, AnyInstanced, AnySkinnedInstanced, AnyFallback, TwoSided, HasCustColor, BindUV: Boolean;
-  HasDynUniforms, HasDefaultCustColor, DispatchHighlights: Boolean;
+  HasDynUniforms, HasDefaultCustColor, DispatchHighlights, DecoupleActive: Boolean;
   TexId, InstProgram, InstSkinnedProgram: Cardinal;
-  AlphaTest, CamProjScale, TimeFactor, Dist2, DX, DY, DZ: Single;
+  AlphaTest, CamProjScale, TimeFactor, Dist2, DX, DY, DZ, DecoupleAlphaMinus1: Single;
   InstViewLoc, InstProjLoc, InstVertColLoc, InstCustColLoc, InstCustColIdx: Integer;
   InstBoneTexLoc, InstBoneTexInvSizeLoc, FlushedBatches, TotalVisSkinned: Integer;
   ActiveLightShader: TXLightShader;
   ActiveCustomShader: TXCustomShader;
+  IntervalOwnerMaster: TXLODActor;
   DynItems: TPersistentObjectListAccess;
   DynU: TXDynamicUniform;
   ShaderU: TXShaderUniform;
   CustColor, DefaultCustColor: TVector;
   SubmitRes: TInstSubmitResult;
+  ProgressTimes: TProgressTimes;
+  WorkMat: TMatrix;
+  PrepCtx: TMatPoolSkinnedPrepCtx;
+  BakeCtx: TParallelBoneBakeCtx;
+  PrepSlot: PPreparedSkinnedInst;
+  BakeGen, BakeHash: Cardinal;
+  SlotSkinned, LastEnsuredSkinned: TSkinnedMeshObject;
+  SlotFrame, SlotFollowing, SlotQuant, PoseRow, TriCount: Integer;
+  TriSum, BoneSum, LerpCnt, NonLerpCnt: Integer;
+  W, PendingBakeCount, TotalBakeFloats, BakeIdx, CandIdx, K: Integer;
+  AnyPoseMiss, Submitted, BillOk: Boolean;
+
+  procedure SubmitChildObjSerial(AObj: TXGameObject);
+  begin
+    if (UseSkinnedInstancing or CanInstance) and CanInstanceObjEffects(AObj) and (AObj.FActor <> nil) then
+    begin
+      if not AObj.FActive then
+        AObj.SyncInactiveForMatPool(ProgressTimes);
+      IntervalOwnerMaster := nil;
+      if (not AObj.FActive) and (AObj.FParent <> nil) and (AObj.FParent is TXGameObject) and
+         (TXGameObject(AObj.FParent).FActor <> nil) then
+        IntervalOwnerMaster := TXGameObject(AObj.FParent).FActor.FMasterObject;
+      HasCustColor := False;
+      CustColor := XYZWHmgVector;
+      SubmitRes := isrFallback;
+      if not HasDynUniforms then
+      begin
+        if (not (ocAbsoluteMatrix in AObj.FChanges)) and (AObj.FAbsoluteMatrix <> nil) then
+          MatPtr := AObj.FAbsoluteMatrix
+        else
+          MatPtr := AObj.AbsoluteMatrixAsAddress;
+        WorkMat := MatPtr^;
+        PosPtr := @WorkMat[3];
+        DX := RCI.CameraPosition[0] - PosPtr^[0];
+        DY := RCI.CameraPosition[1] - PosPtr^[1];
+        DZ := RCI.CameraPosition[2] - PosPtr^[2];
+        Dist2 := DX * DX + DY * DY + DZ * DZ;
+        if DecoupleActive and (DecoupleAlphaMinus1 <> 0.0) then
+          ApplyVisualDecouplePosOffset(AObj, WorkMat, DecoupleAlphaMinus1);
+        if UseSkinnedInstancing then
+          SubmitRes := TrySubmitSkinnedProxyForInstancing(
+            RCI, AObj.FActor, WorkMat, Dist2, False, CustColor, CamProjScale, TimeFactor,
+            TexId, AlphaTest, IsGameObjectIdleStanding(AObj, AObj.FActor), TotalVisSkinned, IntervalOwnerMaster)
+        else
+          SubmitRes := TrySubmitProxyForInstancing(
+            RCI, AObj.FActor, WorkMat, Dist2,
+            UseCustomShader, TexId, AlphaTest, TwoSided, False, CustColor);
+      end
+      else if (UseSkinnedInstancing or UseCustomShader) and (ActiveCustomShader <> nil) then
+      begin
+        if AObj.DynamicUniforms <> nil then
+          DynItems := TPersistentObjectListAccess(AObj.DynamicUniforms.FItems)
+        else
+          DynItems := nil;
+        if (DynItems <> nil) and (DynItems.FCount > 0) then
+        begin
+          if (DynItems.FCount = 1) and (InstCustColIdx >= 0) then
+          begin
+            DynU := TXDynamicUniform(DynItems.FList^[0]);
+            if DynU.UniformIndex = InstCustColIdx then
+            begin
+              HasCustColor := True;
+              CustColor := DynU.Components[0];
+              if (not (ocAbsoluteMatrix in AObj.FChanges)) and (AObj.FAbsoluteMatrix <> nil) then
+                MatPtr := AObj.FAbsoluteMatrix
+              else
+                MatPtr := AObj.AbsoluteMatrixAsAddress;
+              WorkMat := MatPtr^;
+              PosPtr := @WorkMat[3];
+              DX := RCI.CameraPosition[0] - PosPtr^[0];
+              DY := RCI.CameraPosition[1] - PosPtr^[1];
+              DZ := RCI.CameraPosition[2] - PosPtr^[2];
+              Dist2 := DX * DX + DY * DY + DZ * DZ;
+              if DecoupleActive and (DecoupleAlphaMinus1 <> 0.0) then
+                ApplyVisualDecouplePosOffset(AObj, WorkMat, DecoupleAlphaMinus1);
+              if UseSkinnedInstancing then
+                SubmitRes := TrySubmitSkinnedProxyForInstancing(
+                  RCI, AObj.FActor, WorkMat, Dist2, HasCustColor, CustColor, CamProjScale, TimeFactor,
+                  TexId, AlphaTest, IsGameObjectIdleStanding(AObj, AObj.FActor), TotalVisSkinned, IntervalOwnerMaster)
+              else
+                SubmitRes := TrySubmitProxyForInstancing(
+                  RCI, AObj.FActor, WorkMat, Dist2,
+                  UseCustomShader, TexId, AlphaTest, TwoSided, HasCustColor, CustColor);
+            end;
+          end;
+        end
+        else if InstCustColIdx >= 0 then
+        begin
+          HasCustColor := HasDefaultCustColor;
+          CustColor := DefaultCustColor;
+          if (not (ocAbsoluteMatrix in AObj.FChanges)) and (AObj.FAbsoluteMatrix <> nil) then
+            MatPtr := AObj.FAbsoluteMatrix
+          else
+            MatPtr := AObj.AbsoluteMatrixAsAddress;
+          WorkMat := MatPtr^;
+          PosPtr := @WorkMat[3];
+          DX := RCI.CameraPosition[0] - PosPtr^[0];
+          DY := RCI.CameraPosition[1] - PosPtr^[1];
+          DZ := RCI.CameraPosition[2] - PosPtr^[2];
+          Dist2 := DX * DX + DY * DY + DZ * DZ;
+          if DecoupleActive and (DecoupleAlphaMinus1 <> 0.0) then
+            ApplyVisualDecouplePosOffset(AObj, WorkMat, DecoupleAlphaMinus1);
+          if UseSkinnedInstancing then
+            SubmitRes := TrySubmitSkinnedProxyForInstancing(
+              RCI, AObj.FActor, WorkMat, Dist2, HasCustColor, CustColor, CamProjScale, TimeFactor,
+              TexId, AlphaTest, IsGameObjectIdleStanding(AObj, AObj.FActor), TotalVisSkinned, IntervalOwnerMaster)
+          else
+            SubmitRes := TrySubmitProxyForInstancing(
+              RCI, AObj.FActor, WorkMat, Dist2,
+              UseCustomShader, TexId, AlphaTest, TwoSided, HasCustColor, CustColor);
+        end;
+      end;
+      if SubmitRes = isrSubmitted then
+      begin
+        if DispatchHighlights then
+          DispatchInstancedHighlightEffects(AObj);
+        if UseSkinnedInstancing then AnySkinnedInstanced := True
+        else AnyInstanced := True;
+        Exit;
+      end
+      else if SubmitRes = isrSkipped then
+        Exit;
+      AnyFallback := True;
+      GpuInstancerRecordFallback;
+    end;
+    AObj.DoRenderMatPool(RCI);
+  end;
   {$ENDIF}
   {$ENDIF}
 begin
@@ -9104,107 +9842,245 @@ begin
     TimeFactor := ActiveManager.GetCurrentIntervalFactor
   else
     TimeFactor := 1.0;
-  for I := ObjCount - 1 downto 0 do
+  if (Scene <> nil) and (Scene.Cadencer <> nil) then
+    ProgressTimes := TOSWCadencer(Scene.Cadencer).GetProgressTimes
+  else
   begin
-    Obj := TXGameObject(ObjList^[I]);
-    if (UseSkinnedInstancing or CanInstance) and Obj.FActive and CanInstanceObjEffects(Obj) and (Obj.FActor <> nil) then
+    ProgressTimes.DeltaTime := 0;
+    ProgressTimes.NewTime := 0;
+  end;
+  DecoupleActive := gSimDecoupleActive and (not RCI.IgnoreMaterials) and (RCI.DrawState <> dsPrinting);
+  DecoupleAlphaMinus1 := gSimDecoupleAlpha - 1.0;
+  if UseSkinnedInstancing and gPortSettings.MtInstancePrep and (ObjCount >= 128) and (FramePoolWorkerCount > 0) then
+  begin
+    GpuInstancerEnsureFrameReady;
+    if Length(gMatPoolPrepBuf) < ObjCount then
+      SetLength(gMatPoolPrepBuf, ObjCount + (ObjCount shr 2));
+    PrepCtx.Partition := Self;
+    PrepCtx.ObjList := ObjList;
+    PrepCtx.PrepBuf := PPreparedSkinnedInstArray(@gMatPoolPrepBuf[0]);
+    PrepCtx.Frustum := RCI.Frustum;
+    PrepCtx.SavedCulling := vcNone;
+    PrepCtx.PartIsIdentity := IsPartitionIdentityMatrix(Self);
+    PrepCtx.IgnoreMaterials := RCI.IgnoreMaterials;
+    PrepCtx.IsPrinting := (RCI.DrawState = dsPrinting);
+    PrepCtx.HasDynUniforms := HasDynUniforms;
+    PrepCtx.InstCustColIdx := InstCustColIdx;
+    PrepCtx.HasDefaultCustColor := HasDefaultCustColor;
+    PrepCtx.DispatchHighlights := DispatchHighlights;
+    PrepCtx.DefaultCustColor := DefaultCustColor;
+    PrepCtx.ProjScale := CamProjScale;
+    PrepCtx.TimeFactor := TimeFactor;
+    PrepCtx.AnimDetailMode := gPortSettings.AnimDetailMode;
+    PrepCtx.UnitLodMode := gPortSettings.UnitLodMode;
+    PrepCtx.FastGraphicsMode := gPortSettings.FastGraphicsMode;
+    PrepCtx.TotalVisibleSkinned := TotalVisSkinned;
+    PrepCtx.AutoSkinnedLod := gPortSettings.AutoSkinnedLod;
+    PrepCtx.DecoupleActive := DecoupleActive;
+    PrepCtx.DecoupleAlphaMinus1 := DecoupleAlphaMinus1;
+    if DecoupleActive then
+      PrepCtx.DecoupleExtraAnimSec := gSimDecoupleExtraAnimSec
+    else
+      PrepCtx.DecoupleExtraAnimSec := 0.0;
+    PrepCtx.ProgressTimes := ProgressTimes;
+    PrepCtx.CamPos := RCI.CameraPosition;
+    FillChar(PrepCtx.WorkerHasMiss, SizeOf(PrepCtx.WorkerHasMiss), 0);
+    FramePoolParallelFor(ObjCount, 32, @MatPoolChildSkinnedPrepWorker, @PrepCtx);
+
+    AnyPoseMiss := False;
+    for W := 0 to FRAME_POOL_MAX_WORKERS do
+      if PrepCtx.WorkerHasMiss[W] <> 0 then
+      begin
+        AnyPoseMiss := True;
+        Break;
+      end;
+
+    if AnyPoseMiss then
     begin
-      HasCustColor := False;
-      CustColor := XYZWHmgVector;
-      SubmitRes := isrFallback;
-      if not HasDynUniforms then
+      Inc(gPendingBakeHashGen);
+      if gPendingBakeHashGen = 0 then
       begin
-        if (not (ocAbsoluteMatrix in Obj.FChanges)) and (Obj.FAbsoluteMatrix <> nil) then
-          MatPtr := Obj.FAbsoluteMatrix
-        else
-          MatPtr := Obj.AbsoluteMatrixAsAddress;
-        PosPtr := @MatPtr^[3];
-        DX := RCI.CameraPosition[0] - PosPtr^[0];
-        DY := RCI.CameraPosition[1] - PosPtr^[1];
-        DZ := RCI.CameraPosition[2] - PosPtr^[2];
-        Dist2 := DX * DX + DY * DY + DZ * DZ;
-        if UseSkinnedInstancing then
-          SubmitRes := TrySubmitSkinnedProxyForInstancing(
-            RCI, Obj.FActor, MatPtr^, Dist2, False, CustColor, CamProjScale, TimeFactor,
-            TexId, AlphaTest, IsGameObjectIdleStanding(Obj, Obj.FActor), TotalVisSkinned)
-        else
-          SubmitRes := TrySubmitProxyForInstancing(
-            RCI, Obj.FActor, MatPtr^, Dist2,
-            UseCustomShader, TexId, AlphaTest, TwoSided, False, CustColor);
-      end
-      else if (UseSkinnedInstancing or UseCustomShader) and (ActiveCustomShader <> nil) then
+        FillChar(gPendingBakeHash, SizeOf(gPendingBakeHash), 0);
+        gPendingBakeHashGen := 1;
+      end;
+      BakeGen := gPendingBakeHashGen;
+      PendingBakeCount := 0;
+      TotalBakeFloats := 0;
+      LastEnsuredSkinned := nil;
+
+      PrepSlot := @gMatPoolPrepBuf[0];
+      for I := 0 to ObjCount - 1 do
       begin
-        if Obj.DynamicUniforms <> nil then
-          DynItems := TPersistentObjectListAccess(Obj.DynamicUniforms.FItems)
-        else
-          DynItems := nil;
-        if (DynItems <> nil) and (DynItems.FCount > 0) then
+        if (PrepSlot^.Status = psReady) and (PrepSlot^.PoseRow < 0) and (not PrepSlot^.UseBillboard) then
         begin
-          if (DynItems.FCount = 1) and (InstCustColIdx >= 0) then
+          SlotSkinned := PrepSlot^.Skinned;
+          SlotFrame := PrepSlot^.Frame;
+          SlotFollowing := PrepSlot^.Following;
+          SlotQuant := PrepSlot^.QuantStep;
+          BakeHash := Cardinal((PtrUInt(SlotSkinned) shr 6) and $FFFF) xor
+            (Cardinal(SlotFrame) * $9E3779B9) xor
+            (Cardinal(SlotFollowing) * $85EBCA6B) xor
+            (Cardinal(SlotQuant) * $C2B2AE35);
+          BakeHash := (BakeHash xor (BakeHash shr 16)) and PENDING_BAKE_HASH_MASK;
+          BakeIdx := -1;
+          while gPendingBakeHash[BakeHash].Gen = BakeGen do
           begin
-            DynU := TXDynamicUniform(DynItems.FList^[0]);
-            if DynU.UniformIndex = InstCustColIdx then
+            CandIdx := gPendingBakeHash[BakeHash].BakeIdx;
+            if (gPendingBoneBakes[CandIdx].Skinned = SlotSkinned) and
+               (gPendingBoneBakes[CandIdx].Frame = SlotFrame) and
+               (gPendingBoneBakes[CandIdx].Following = SlotFollowing) and
+               (gPendingBoneBakes[CandIdx].QuantStep = SlotQuant) then
             begin
-              HasCustColor := True;
-              CustColor := DynU.Components[0];
-              if (not (ocAbsoluteMatrix in Obj.FChanges)) and (Obj.FAbsoluteMatrix <> nil) then
-                MatPtr := Obj.FAbsoluteMatrix
+              BakeIdx := CandIdx;
+              Break;
+            end;
+            BakeHash := (BakeHash + 1) and PENDING_BAKE_HASH_MASK;
+          end;
+          if (BakeIdx < 0) and (PendingBakeCount < GPU_BONE_ATLAS_MAX_ROWS) then
+          begin
+            BakeIdx := PendingBakeCount;
+            Inc(PendingBakeCount);
+            if PendingBakeCount > Length(gPendingBoneBakes) then
+              SetLength(gPendingBoneBakes, PendingBakeCount + 256);
+            if SlotSkinned <> LastEnsuredSkinned then
+            begin
+              LastEnsuredSkinned := SlotSkinned;
+              EnsureSkinnedBoneMatricesReady(SlotSkinned);
+            end;
+            gPendingBoneBakes[BakeIdx].Skinned := SlotSkinned;
+            gPendingBoneBakes[BakeIdx].BoneCount := PrepSlot^.BoneCount;
+            gPendingBoneBakes[BakeIdx].Frame := SlotFrame;
+            gPendingBoneBakes[BakeIdx].Following := SlotFollowing;
+            gPendingBoneBakes[BakeIdx].QuantStep := SlotQuant;
+            gPendingBoneBakes[BakeIdx].MatOffset := TotalBakeFloats;
+            gPendingBoneBakes[BakeIdx].PoseRow := -1;
+            gPendingBoneBakes[BakeIdx].Ok := False;
+            TotalBakeFloats := TotalBakeFloats + PrepSlot^.BoneCount * 12;
+            gPendingBakeHash[BakeHash].Gen := BakeGen;
+            gPendingBakeHash[BakeHash].BakeIdx := BakeIdx;
+          end;
+          PrepSlot^.BakeIdx := BakeIdx;
+        end;
+        Inc(PrepSlot);
+      end;
+
+      if PendingBakeCount > 0 then
+      begin
+        if TotalBakeFloats > Length(gPendingBoneBakeMats) then
+          SetLength(gPendingBoneBakeMats, TotalBakeFloats + (TotalBakeFloats shr 2) + 4096);
+        BakeCtx.Bakes := PPendingBoneBakeArray(@gPendingBoneBakes[0]);
+        BakeCtx.BakeMats := PSingleFlatArray(@gPendingBoneBakeMats[0]);
+        if gPortSettings.MtInstancePrep and (PendingBakeCount >= 8) then
+          FramePoolParallelFor(PendingBakeCount, 4, @ParallelBoneBakeWorker, @BakeCtx)
+        else
+          ParallelBoneBakeWorker(0, PendingBakeCount, 0, @BakeCtx);
+
+        for K := 0 to PendingBakeCount - 1 do
+          if gPendingBoneBakes[K].Ok then
+            gPendingBoneBakes[K].PoseRow := GpuInstancerUploadPrecomputedBonePose3x4(
+              gPendingBoneBakes[K].Skinned,
+              gPendingBoneBakes[K].Frame,
+              gPendingBoneBakes[K].Following,
+              gPendingBoneBakes[K].QuantStep,
+              gPendingBoneBakes[K].BoneCount,
+              @gPendingBoneBakeMats[gPendingBoneBakes[K].MatOffset])
+          else
+            gPendingBoneBakes[K].PoseRow := -1;
+      end;
+    end;
+
+    TriSum := 0;
+    BoneSum := 0;
+    LerpCnt := 0;
+    NonLerpCnt := 0;
+    PrepSlot := @gMatPoolPrepBuf[ObjCount - 1];
+    for I := ObjCount - 1 downto 0 do
+    begin
+      case PrepSlot^.Status of
+        psReady:
+          begin
+            SlotSkinned := PrepSlot^.Skinned;
+            SlotFrame := PrepSlot^.Frame;
+            SlotFollowing := PrepSlot^.Following;
+            SlotQuant := PrepSlot^.QuantStep;
+            BillOk := False;
+            if PrepSlot^.UseBillboard then
+            begin
+              BillOk := GpuInstancerSubmitSkinnedBillboardCached(
+                SlotSkinned, 0, TexId, PrepSlot^.ModelMat,
+                PrepSlot^.HasCustColor, PrepSlot^.CustColor);
+              if not BillOk then
+              begin
+                PoseRow := GpuInstancerLookupBonePose(SlotSkinned, SlotFrame, SlotFollowing, SlotQuant);
+                BillOk := GpuInstancerSubmitSkinnedBillboard(
+                  SlotSkinned, 0, TexId, AlphaTest, PoseRow,
+                  PrepSlot^.ModelMat, PrepSlot^.HasCustColor, PrepSlot^.CustColor);
+              end;
+            end;
+            if BillOk then
+              Submitted := True
+            else
+            begin
+              PoseRow := PrepSlot^.PoseRow;
+              if (PoseRow < 0) and (PrepSlot^.BakeIdx >= 0) then
+                PoseRow := gPendingBoneBakes[PrepSlot^.BakeIdx].PoseRow;
+              if PoseRow >= 0 then
+              begin
+                Submitted := GpuInstancerSubmitSkinnedMesh(
+                  SlotSkinned, 0, PrepSlot^.LodLevel, PoseRow,
+                  PrepSlot^.HasCustColor, PrepSlot^.ModelMat, PrepSlot^.CustColor, TriCount);
+                if Submitted then
+                begin
+                  TriSum := TriSum + TriCount;
+                  BoneSum := BoneSum + PrepSlot^.BoneCount;
+                  if SlotQuant > 0 then
+                    Inc(LerpCnt)
+                  else
+                    Inc(NonLerpCnt);
+                end;
+              end
               else
-                MatPtr := Obj.AbsoluteMatrixAsAddress;
-              PosPtr := @MatPtr^[3];
-              DX := RCI.CameraPosition[0] - PosPtr^[0];
-              DY := RCI.CameraPosition[1] - PosPtr^[1];
-              DZ := RCI.CameraPosition[2] - PosPtr^[2];
-              Dist2 := DX * DX + DY * DY + DZ * DZ;
-              if UseSkinnedInstancing then
-                SubmitRes := TrySubmitSkinnedProxyForInstancing(
-                  RCI, Obj.FActor, MatPtr^, Dist2, HasCustColor, CustColor, CamProjScale, TimeFactor,
-                  TexId, AlphaTest, IsGameObjectIdleStanding(Obj, Obj.FActor), TotalVisSkinned)
-              else
-                SubmitRes := TrySubmitProxyForInstancing(
-                  RCI, Obj.FActor, MatPtr^, Dist2,
-                  UseCustomShader, TexId, AlphaTest, TwoSided, HasCustColor, CustColor);
+              begin
+                Submitted := PrepSlot^.Master.SubmitPreparedSkinnedInstanced(
+                  SlotSkinned, PrepSlot^.BoneCount, PrepSlot^.LodLevel,
+                  SlotFrame, SlotFollowing, SlotQuant,
+                  PrepSlot^.ModelMat, PrepSlot^.HasCustColor, PrepSlot^.CustColor);
+                if Submitted then
+                  AnySkinnedInstanced := True;
+              end;
+            end;
+            if Submitted then
+            begin
+              if (PrepSlot^.PostFlags and PREP_FLAG_EFFECTS) <> 0 then
+                DispatchInstancedHighlightEffects(PrepSlot^.Obj);
+            end
+            else
+            begin
+              Obj := TXGameObject(ObjList^[I]);
+              AnyFallback := True;
+              GpuInstancerRecordFallback;
+              Obj.DoRenderMatPool(RCI);
             end;
           end;
-        end
-        else if InstCustColIdx >= 0 then
-        begin
-          HasCustColor := HasDefaultCustColor;
-          CustColor := DefaultCustColor;
-          if (not (ocAbsoluteMatrix in Obj.FChanges)) and (Obj.FAbsoluteMatrix <> nil) then
-            MatPtr := Obj.FAbsoluteMatrix
-          else
-            MatPtr := Obj.AbsoluteMatrixAsAddress;
-          PosPtr := @MatPtr^[3];
-          DX := RCI.CameraPosition[0] - PosPtr^[0];
-          DY := RCI.CameraPosition[1] - PosPtr^[1];
-          DZ := RCI.CameraPosition[2] - PosPtr^[2];
-          Dist2 := DX * DX + DY * DY + DZ * DZ;
-          if UseSkinnedInstancing then
-            SubmitRes := TrySubmitSkinnedProxyForInstancing(
-              RCI, Obj.FActor, MatPtr^, Dist2, HasCustColor, CustColor, CamProjScale, TimeFactor,
-              TexId, AlphaTest, IsGameObjectIdleStanding(Obj, Obj.FActor), TotalVisSkinned)
-          else
-            SubmitRes := TrySubmitProxyForInstancing(
-              RCI, Obj.FActor, MatPtr^, Dist2,
-              UseCustomShader, TexId, AlphaTest, TwoSided, HasCustColor, CustColor);
-        end;
+        psSkipped:
+          ;
+      else
+        SubmitChildObjSerial(TXGameObject(ObjList^[I]));
       end;
-      if SubmitRes = isrSubmitted then
-      begin
-        if DispatchHighlights then
-          DispatchInstancedHighlightEffects(Obj);
-        if UseSkinnedInstancing then AnySkinnedInstanced := True
-        else AnyInstanced := True;
-        Continue;
-      end
-      else if SubmitRes = isrSkipped then
-        Continue;
-      AnyFallback := True;
-      GpuInstancerRecordFallback;
+      Dec(PrepSlot);
     end;
-    Obj.DoRenderMatPool(RCI);
-  end;
+    if (NonLerpCnt + LerpCnt) > 0 then
+    begin
+      AnySkinnedInstanced := True;
+      vMeshesTriangleCount := vMeshesTriangleCount + TriSum;
+      vGPUSkinnedMeshesLerpCount := vGPUSkinnedMeshesLerpCount + LerpCnt;
+      vGPUSkinnedMeshesCount := vGPUSkinnedMeshesCount + NonLerpCnt;
+      vGPUBonesCount := vGPUBonesCount + BoneSum;
+    end;
+  end
+  else
+  for I := ObjCount - 1 downto 0 do
+    SubmitChildObjSerial(TXGameObject(ObjList^[I]));
   if AnySkinnedInstanced then
   begin
     if AnyFallback and (not RCI.IgnoreMaterials) and (Mat <> nil) and (Mat.Material <> nil) then

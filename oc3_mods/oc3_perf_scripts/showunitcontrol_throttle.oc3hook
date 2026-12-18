@@ -1,9 +1,10 @@
 # OpenCossacks3 Performance Scripts: ShowUnitControl cadence throttle
-# Prevents redundant full-selection GUI rebuilds every GUI tick while keeping
-# 0 ms instant response on 0 <-> >0 transitions, clicks, orders, and button
-# presses, up to 30 Hz (33 ms) during active drag-box selection, and 5 Hz
-# (200 ms) steady-state for large unchanged selections (>= 32 units). Never
-# skips Call #2 after a Call #1 teardown, ensuring zero panel blanking/flicker.
+# Prevents redundant full-selection GUI rebuilds every sim tick using native
+# RAM-cached selection state (never clobbered by GUI rebuilds or vanilla globals).
+# Preserves 0 ms instant response on 0 <-> >0 transitions, clicks, orders, and
+# button presses, 30 Hz (33 ms) during active drag-box selection, 5 Hz (200 ms)
+# for unchanged 32..255 unit selections, and 2.5 Hz (400 ms) for unchanged 256+
+# unit selections. Never skips Call #2 after a Call #1 teardown (zero flicker).
 
 [hook]
 target_state = ShowUnitControl
@@ -11,38 +12,8 @@ target_file = gui/menu.inc/showunitcontrol.inc
 match_contains = var elmHnd : Integer = GetGUIElementIndexByNameParent(elmname, _gui_GetTop);
 mode = after_line
 ---code---
-   if OC3_GetPortBool('perf_scripts') then
-   begin
-      var oc3_c1Cnt : Integer = OC3_GetPickedCount;
-      var oc3_c1PrevCnt : Integer = Round(gfloat_gui_update_progress_lasttime);
-      if (oc3_c1Cnt > 0) and (oc3_c1PrevCnt > 0) and
-         (elmHnd <> 0) and (GetGUIElementChildrenCount(elmHnd) > 0) then
-      begin
-         var oc3_c1Hash : Integer = OC3_GetPickedHash;
-         var oc3_c1PrevHash : Integer = GetGUIElementTag(elmHnd);
-         var oc3_c1Same : Boolean = (oc3_c1Cnt = oc3_c1PrevCnt) and (oc3_c1Hash = oc3_c1PrevHash);
-         var oc3_c1Drag : Boolean = GameManagerIsSelectionMode;
-         if oc3_c1Drag or (oc3_c1Same and (oc3_c1Cnt >= 32)) then
-         begin
-            var oc3_c1Now : Integer = OC3_GetWallTimeMs and 16777215;
-            var oc3_c1Last : Integer = Round(gfloat_gui_update_unitcontrol_lasttime);
-            var oc3_c1Elapsed : Integer = oc3_c1Now - oc3_c1Last;
-            if (oc3_c1Elapsed < 0) then
-               oc3_c1Elapsed := oc3_c1Elapsed + 16777216;
-            var oc3_c1MinMs : Integer = 33;
-            if oc3_c1Same and (oc3_c1Cnt >= 32) then
-               oc3_c1MinMs := 200;
-            if (oc3_c1Elapsed < oc3_c1MinMs) then
-            begin
-               gbool_gui_update_unitcontrol_skip := False;
-               exit;
-            end;
-         end;
-      end;
-      gbool_gui_update_unitcontrol_skip := True;
-   end
-   else
-      gbool_gui_update_unitcontrol_skip := False;
+   if not OC3_UnitControlAllowTeardown((elmHnd <> 0) and (GetGUIElementChildrenCount(elmHnd) > 0), GameManagerIsSelectionMode) then
+      exit;
 ---end---
 
 [hook]
@@ -51,75 +22,22 @@ target_file = gui/menu.inc/showunitcontrol.inc
 match_contains = if (gint_gui_progresstick=gint_gui_update_unitcontrol_progresstick) then
 mode = before_line
 ---code---
-if OC3_GetPortBool('perf_scripts') then
+var oc3_ucRoot : Integer = GetGUIElementIndexByNameParent(elmname, _gui_GetTop);
+var oc3_ucEmpty : Boolean = (oc3_ucRoot = 0) or (GetGUIElementChildrenCount(oc3_ucRoot) = 0);
+var oc3_ucAction : Integer = OC3_UnitControlCheckRebuild(
+   oc3_ucEmpty,
+   GameManagerIsSelectionMode,
+   (gint_gui_progresstick = gint_gui_update_unitcontrol_progresstick),
+   (gint_gui_update_unitcontrol_progresstick = 0));
+if (oc3_ucAction = 0) then
+   exit;
+if ((oc3_ucAction and 2) <> 0) and (not oc3_ucEmpty) and (oc3_ucRoot <> 0) then
 begin
-   var oc3_mustRebuild : Boolean = gbool_gui_update_unitcontrol_skip;
-   var oc3_rootHnd : Integer = GetGUIElementIndexByNameParent(elmname, _gui_GetTop);
-   var oc3_curCnt : Integer = OC3_GetPickedCount;
-   var oc3_curHash : Integer = OC3_GetPickedHash;
-   var oc3_prevCnt : Integer = Round(gfloat_gui_update_progress_lasttime);
-   var oc3_prevHash : Integer = 0;
-   if (oc3_rootHnd <> 0) then
-      oc3_prevHash := GetGUIElementTag(oc3_rootHnd);
-   var oc3_panelEmpty : Boolean = (oc3_rootHnd = 0) or (GetGUIElementChildrenCount(oc3_rootHnd) = 0);
-   var oc3_zeroTrans : Boolean = ((oc3_prevCnt = 0) and (oc3_curCnt > 0)) or ((oc3_prevCnt > 0) and (oc3_curCnt = 0));
-   var oc3_changed : Boolean = (oc3_curCnt <> oc3_prevCnt) or (oc3_curHash <> oc3_prevHash);
-   var oc3_nowMs : Integer = OC3_GetWallTimeMs and 16777215;
-   var oc3_lastMs : Integer = Round(gfloat_gui_update_unitcontrol_lasttime);
-   var oc3_elapsedMs : Integer = oc3_nowMs - oc3_lastMs;
-   if (oc3_elapsedMs < 0) then
-      oc3_elapsedMs := oc3_elapsedMs + 16777216;
-   var oc3_deferredTeardown : Boolean = (gint_gui_update_unitcontrol_progresstick = 0) and (not oc3_mustRebuild);
-   var oc3_inDrag : Boolean = GameManagerIsSelectionMode;
-
-   if (not oc3_mustRebuild) and (not oc3_zeroTrans) and (not oc3_panelEmpty) and
-      (gint_gui_progresstick = gint_gui_update_unitcontrol_progresstick) then
-      exit;
-
-   if (not oc3_mustRebuild) and (not oc3_zeroTrans) and (oc3_curCnt > 0) and (not oc3_panelEmpty) then
-   begin
-      var oc3_minMs : Integer = 0;
-      if oc3_inDrag then
-      begin
-         if oc3_changed then
-            oc3_minMs := 33
-         else if (oc3_curCnt >= 32) then
-            oc3_minMs := 200
-         else
-            oc3_minMs := 33;
-      end
-      else if (not oc3_changed) then
-      begin
-         if (oc3_curCnt >= 32) then
-            oc3_minMs := 200
-         else if (not oc3_deferredTeardown) then
-            oc3_minMs := 50;
-      end;
-
-      if (oc3_minMs > 0) and (oc3_elapsedMs < oc3_minMs) then
-         exit;
-   end;
-
-   if oc3_deferredTeardown and (not oc3_panelEmpty) and (oc3_rootHnd <> 0) then
-   begin
-      RemoveGUIChildren(oc3_rootHnd);
-      SetGUIAllowEvents(oc3_rootHnd, False, False, False);
-   end;
-
-   if oc3_mustRebuild or oc3_zeroTrans or oc3_panelEmpty then
-      gint_gui_update_unitcontrol_progresstick := -1;
-
-   gbool_gui_update_unitcontrol_skip := False;
-   gfloat_gui_update_unitcontrol_lasttime := oc3_nowMs;
-   if (oc3_curCnt > 16777215) then
-      gfloat_gui_update_progress_lasttime := 16777215
-   else
-      gfloat_gui_update_progress_lasttime := oc3_curCnt;
-   if (oc3_rootHnd <> 0) then
-      SetGUIElementTag(oc3_rootHnd, oc3_curHash);
-end
-else
-   gbool_gui_update_unitcontrol_skip := False;
+   RemoveGUIChildren(oc3_ucRoot);
+   SetGUIAllowEvents(oc3_ucRoot, False, False, False);
+end;
+if ((oc3_ucAction and 1) <> 0) then
+   gint_gui_update_unitcontrol_progresstick := -1;
 ---end---
 
 [hook]
@@ -128,8 +46,7 @@ target_file = gui/menu.inc/eventunitcontrol.inc
 match_contains = var elmHnd : Integer = GetIntValueByName('ElementHandle');
 mode = after_line
 ---code---
-if OC3_GetPortBool('perf_scripts') then
-   gfloat_gui_update_unitcontrol_lasttime := (((OC3_GetWallTimeMs and 16777215) + 16776216) and 16777215);
+OC3_UnitControlInvalidate;
 ---end---
 
 [hook]
@@ -138,6 +55,5 @@ target_file = gui/menu.inc/onmousedown.inc
 match_contains = var myPlHnd : Integer = GetPlayerHandleInterfaceIO;
 mode = after_line
 ---code---
-if OC3_GetPortBool('perf_scripts') then
-   gfloat_gui_update_unitcontrol_lasttime := (((OC3_GetWallTimeMs and 16777215) + 16776216) and 16777215);
+OC3_UnitControlInvalidate;
 ---end---

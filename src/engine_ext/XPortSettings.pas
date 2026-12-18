@@ -155,6 +155,7 @@ var
   {$IFNDEF LINUX}
   gSimDecoupleActive: Boolean = False;
   gSimDecoupleAlpha: Single = 1.0;
+  gSimDecoupleExtraAnimSec: Single = 0.0;
   {$ENDIF}
   {$ENDIF}
 

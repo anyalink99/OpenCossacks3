@@ -1,9 +1,10 @@
-# OpenCossacks3 Performance Scripts: Idle unit Nothing-state tick staggering
-# Scales tick intervals on genuinely idle units under heavy unit load in
-# singleplayer/editor mode. Live toggle (ModPerfScripts) and MP/replay safety
-# (gSimDecoupleBlocked) are enforced natively inside OC3_SetObjectStateTickScale
-# with zero string allocations in the hot Nothing loop. Auto-reset to scale 1
-# by the engine on orders or SetTagStates. Compatible with vanilla and Workshop mods.
+# OpenCossacks3 Performance Scripts: Nothing-state tick staggering
+# Scales Nothing-state script tick intervals on idle and non-combat marching
+# units under heavy unit load in singleplayer/editor mode. Physical movement
+# (TXTrackPoint.Move) still runs on every sim tick at full speed. Live toggle
+# (ModPerfScripts) and MP/replay safety (gSimDecoupleBlocked) are enforced
+# natively inside OC3_SetObjectStateTickScale with zero string allocations in
+# the hot loop. Auto-reset to scale 1 by the engine on orders or SetTagStates.
 
 [hook]
 target_state = Nothing
@@ -17,27 +18,35 @@ mode = after_line
          begin
             if (not arg_obj.bdead) and
                (not arg_obj.inBattle) and
-               (arg_obj.standtime >= 0.25) and
                (arg_obj.attackdelay <= 0) and
-               (arg_obj.exitDelay <= 0) and
-               ((arg_obj.orders[0].itype = gc_obj_order_type_none) or
-                (arg_obj.orders[0].itype = gc_obj_order_type_guard)) then
+               (arg_obj.exitDelay <= 0) then
             begin
+               var oc3_ord : Integer = arg_obj.orders[0].itype;
                var oc3_tag : Integer = GetGameObjectMyStatesTag;
                if ((oc3_tag and gc_statetag_essential_none) <> 0) and
-                  ((oc3_tag and gc_statetag_move_idle) <> 0) and
-                  ((oc3_tag and gc_statetag_move_walk) = 0) and
-                  ((oc3_tag and gc_statetag_move_turn) = 0) and
                   ((oc3_tag and gc_statetag_action_none) <> 0) and
                   ((oc3_tag and gc_statetag_execute_none) <> 0) and
                   (GetGameObjectSTOHandleByHandle(myHnd) = 0) then
                begin
-                  if (oc3_load >= 5000) then
-                     oc3_scale := 4
-                  else if (oc3_load >= 2500) then
-                     oc3_scale := 3
-                  else
-                     oc3_scale := 2;
+                  var oc3_canStagger : Boolean = False;
+                  if (arg_obj.standtime >= 0.25) and
+                     ((oc3_ord = gc_obj_order_type_none) or (oc3_ord = gc_obj_order_type_guard)) and
+                     ((oc3_tag and gc_statetag_move_idle) <> 0) and
+                     ((oc3_tag and gc_statetag_move_walk) = 0) and
+                     ((oc3_tag and gc_statetag_move_turn) = 0) then
+                     oc3_canStagger := True
+                  else if (oc3_ord = gc_obj_order_type_move) and
+                     ((oc3_tag and gc_statetag_move_walk) <> 0) then
+                     oc3_canStagger := True;
+                  if oc3_canStagger then
+                  begin
+                     if (oc3_load >= 5000) then
+                        oc3_scale := 4
+                     else if (oc3_load >= 2500) then
+                        oc3_scale := 3
+                     else
+                        oc3_scale := 2;
+                  end;
                end;
             end;
          end;
