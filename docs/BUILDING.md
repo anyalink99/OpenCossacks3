@@ -3,7 +3,7 @@
 This guide covers every build and verification workflow in this repository on Windows x64:
 
 1. Building the **32-bit standalone** `cossacks.exe` from `src/` (Delphi 7.1 `DCC32.EXE`).
-2. Building the **64-bit native** `cossacks64.exe` from `src/` (FPC 3.2.2 + Lazarus 3.8 LCL).
+2. Building the **64-bit native** `cossacks64.exe` from `src/` (FPC 3.2.2 + Lazarus 4.8 LCL).
 3. Running the automated test suite and **Act 1 byte-exact** reference verification.
 4. Running the built executable safely in an **isolated runtime sandbox** without touching Steam installs.
 
@@ -20,7 +20,7 @@ This guide covers every build and verification workflow in this repository on Wi
 | **Python** | Python `>= 3.10` on `PATH` |
 | **Git** | Git for Windows (needed for Act 1 Merkle verification) |
 | **Win32 Compiler** | Pinned Delphi 7.1 toolchain already located at `decomp/recovered/tools/Delphi71/bin/DCC32.EXE` |
-| **Win64 Compiler** | Local **Lazarus 3.8.0 (Win64)** bundling **FPC 3.2.2 (`ppcx64.exe`)** under `.local/fpc64/` (see Section 3) |
+| **Win64 Compiler** | Local **Lazarus 4.8 (Win64)** bundling **FPC 3.2.2 (`ppcx64.exe`)** under `.local/fpc64/` (see Section 3) |
 | **Game Assets** | Your own legal Cossacks 3 installation (`data/` and runtime DLLs) for live runtime testing |
 
 ---
@@ -72,15 +72,16 @@ python tools/build_standalone.py --verbose --verify-pe
 
 ---
 
-## 3. Building 64-bit `cossacks64.exe` (FPC 3.2.2 + Lazarus 3.8 LCL)
+## 3. Building 64-bit `cossacks64.exe` (FPC 3.2.2 + Lazarus 4.8 LCL)
 
 `tools/build_win64.py` is a self-contained wrapper around Free Pascal `ppcx64.exe` (`-Px86_64 -Twin64 -Mdelphi -dLCL -dLCLwin32`) with zero global `PATH` pollution.
 
-### Step 1: Local Lazarus 3.8 / FPC 3.2.2 Setup (`.local/fpc64`)
+### Step 1: Local Lazarus 4.8 / FPC 3.2.2 Setup (`.local/fpc64`)
 
-Install or extract **Lazarus 3.8.0 Windows 64-bit** (which bundles **FPC 3.2.2** and precompiled `x86_64-win64` LCL units) into `.local/fpc64`:
+Install or extract **Lazarus 4.8 Windows 64-bit** (which bundles **FPC 3.2.2** and precompiled `x86_64-win64` LCL units) into `.local/fpc64`:
 
-1. Download `lazarus-3.8-fpc-3.2.2-win64.exe` from the official Lazarus / SourceForge releases.
+1. Download `lazarus-4.8-fpc-3.2.2-win64.exe` from the official Lazarus / SourceForge releases
+   (SHA-256 `ed25ee171d55e23cf14e0633159fdd2325efba56e186f8ab817ad3bf97d267d7`, the same installer CI uses).
 2. Install into `<repo-root>\.local\fpc64` (check **Secondary installation** if you already have Lazarus installed elsewhere so your global environment stays untouched).
 3. Verify the local layout:
 
@@ -141,6 +142,18 @@ python tools/build_win64.py src/engine_ext/XDisplayModern.pas
 Every run also writes:
 - Full raw compiler output: `.local/build_win64/build.log`
 - Structured JSON report (first failing unit, error counts, top error categories): `.local/build_win64/diagnostics.json`
+
+---
+
+### Publishing a Release (GitHub Actions)
+
+Releases are built on GitHub by `.github/workflows/release.yml` (Lazarus 4.8 / FPC 3.2.2 installer pinned by SHA-256, audio DLLs fetched and verified by `tools/fetch_win64_runtime_dlls.py`, ZIP packed by `tools/package_release.py`).
+
+1. Bump `cOpenCossacks3Version` in `src/engine_ext/XDiagnostics.pas` and commit.
+2. Run `RELEASE.bat` (or `python tools/release.py`; `--dry-run` only checks). It warns when not on `main`, offers to create the `vX.Y.Z` tag on the current commit, checks the tag against the source version and pushes it.
+3. The tag push builds the distribution, creates the release and uploads `OpenCossacks3-Win64-vX.Y.Z.zip` and its `.sha256`.
+
+A release published manually in the GitHub UI is built the same way; an existing tag can be rebuilt via *Actions -> Release -> Run workflow*. Only accounts with write access can trigger it, and the workflow re-checks the actor's permission.
 
 ---
 

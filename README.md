@@ -58,7 +58,7 @@ Have questions about multiplayer, Workshop mods, Steam safety, or rollback? Read
 
 ### Prerequisites
 - Windows x64, Python 3.10+, and Git
-- Local Lazarus 3.8 + Free Pascal 3.2.2 (`x86_64-win64`) installed in `.local/fpc64` (see [`docs/BUILDING.md`](docs/BUILDING.md))
+- Local Lazarus 4.8 + Free Pascal 3.2.2 (`x86_64-win64`) installed in `.local/fpc64` (see [`docs/BUILDING.md`](docs/BUILDING.md))
 - A legally owned *Cossacks 3* installation for running the engine (not required to compile)
 
 ### Build, Sandbox Run, and Steam Install

@@ -1,0 +1,152 @@
+# Builds the Win64 player distribution and attaches it to a GitHub release.
+#
+# Triggers (all of them require write access to the repository, so only
+# collaborators can start a release; the first step re-checks it anyway):
+#   - pushing a tag vX.Y.Z           (tools/release.py / RELEASE.bat does this)
+#   - publishing a release in the GitHub UI
+#   - "Run workflow" in the Actions tab with an existing tag (rebuild)
+#
+# The tag must match cOpenCossacks3Version in src/engine_ext/XDiagnostics.pas.
+
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v[0-9]+.[0-9]+.[0-9]+'
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Existing tag to build (vX.Y.Z)'
+        required: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-${{ github.event.release.tag_name || inputs.tag || github.ref_name }}
+  cancel-in-progress: false
+
+env:
+  TAG: ${{ github.event.release.tag_name || inputs.tag || github.ref_name }}
+  LAZARUS_INSTALLER: lazarus-4.8-fpc-3.2.2-win64.exe
+  LAZARUS_URL: https://downloads.sourceforge.net/project/lazarus/Lazarus%20Windows%2064%20bits/Lazarus%204.8/lazarus-4.8-fpc-3.2.2-win64.exe
+  LAZARUS_SHA256: ed25ee171d55e23cf14e0633159fdd2325efba56e186f8ab817ad3bf97d267d7
+  LAZARUS_DIR: C:\lazarus64
+  EXE: .local\build_win64\exe\cossacks64.exe
+
+jobs:
+  build:
+    name: Build and publish ${{ github.event.release.tag_name || inputs.tag || github.ref_name }}
+    runs-on: windows-latest
+    timeout-minutes: 45
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - name: Check that the actor is a collaborator with write access
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $perm = gh api "repos/$env:GITHUB_REPOSITORY/collaborators/$env:GITHUB_ACTOR/permission" --jq .permission
+          if ($LASTEXITCODE -ne 0) { throw "Could not read permission of $env:GITHUB_ACTOR" }
+          Write-Host "$env:GITHUB_ACTOR permission: $perm"
+          if ($perm -notin @('admin', 'maintain', 'write')) {
+            throw "$env:GITHUB_ACTOR is not allowed to publish releases"
+          }
+
+      - name: Validate tag name
+        run: |
+          if ($env:TAG -notmatch '^v\d+\.\d+\.\d+$') { throw "Tag '$env:TAG' is not of the form vX.Y.Z" }
+
+      - name: Checkout tag (sources only)
+        uses: actions/checkout@v4
+        with:
+          ref: refs/tags/${{ env.TAG }}
+          fetch-depth: 1
+          sparse-checkout: |
+            src
+            tools
+            oc3_mods
+
+      - name: Check tag matches cOpenCossacks3Version
+        run: |
+          $line = Select-String -Path src/engine_ext/XDiagnostics.pas -Pattern "cOpenCossacks3Version\s*=\s*'([^']+)'" | Select-Object -First 1
+          if (-not $line) { throw 'cOpenCossacks3Version not found in XDiagnostics.pas' }
+          $ver = $line.Matches[0].Groups[1].Value
+          if ("v$ver" -ne $env:TAG) { throw "Tag $env:TAG does not match source version v$ver" }
+          Write-Host "Version v$ver matches tag"
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Cache Lazarus installer
+        id: lazcache
+        uses: actions/cache@v4
+        with:
+          path: .ci-cache\${{ env.LAZARUS_INSTALLER }}
+          key: lazarus-installer-${{ env.LAZARUS_SHA256 }}
+
+      - name: Download Lazarus installer
+        if: steps.lazcache.outputs.cache-hit != 'true'
+        run: |
+          New-Item -ItemType Directory -Force .ci-cache | Out-Null
+          curl.exe -sSL --fail --retry 5 --retry-delay 10 -o ".ci-cache\$env:LAZARUS_INSTALLER" "$env:LAZARUS_URL"
+          if ($LASTEXITCODE -ne 0) { throw 'Lazarus download failed' }
+
+      - name: Verify and install Lazarus + FPC 3.2.2
+        run: |
+          $inst = ".ci-cache\$env:LAZARUS_INSTALLER"
+          $hash = (Get-FileHash $inst -Algorithm SHA256).Hash.ToLower()
+          if ($hash -ne $env:LAZARUS_SHA256) { throw "Lazarus installer SHA-256 mismatch: $hash" }
+          $p = Start-Process -FilePath $inst -ArgumentList '/VERYSILENT', '/SUPPRESSMSGBOXES', '/NORESTART', '/SP-', '/NOICONS', "/DIR=$env:LAZARUS_DIR" -Wait -PassThru
+          if ($p.ExitCode -ne 0) { throw "Lazarus installer exit code $($p.ExitCode)" }
+          $ppc = Join-Path $env:LAZARUS_DIR 'fpc\3.2.2\bin\x86_64-win64\ppcx64.exe'
+          if (-not (Test-Path $ppc)) { throw "ppcx64.exe not found at $ppc" }
+          $lcl = Join-Path $env:LAZARUS_DIR 'lcl\units\x86_64-win64'
+          if (-not (Test-Path $lcl)) { throw "LCL x86_64-win64 units not found at $lcl" }
+          & $ppc -iV -iTP -iTO
+
+      - name: Build cossacks64.exe
+        run: |
+          python tools/build_win64.py --fpc-root $env:LAZARUS_DIR --output $env:EXE
+          if ($LASTEXITCODE -ne 0) { throw "Build failed (exit $LASTEXITCODE)" }
+          if (-not (Test-Path $env:EXE)) { throw 'cossacks64.exe was not produced' }
+
+      - name: Fetch and verify runtime DLLs
+        run: |
+          python tools/fetch_win64_runtime_dlls.py --out-dir .local/runtime_win64
+          if ($LASTEXITCODE -ne 0) { throw 'DLL download failed' }
+          python tools/fetch_win64_runtime_dlls.py --check --out-dir .local/runtime_win64
+          if ($LASTEXITCODE -ne 0) { throw 'DLL verification failed' }
+
+      - name: Package release ZIP
+        run: |
+          python tools/package_release.py --version $env:TAG --exe $env:EXE --runtime-dir .local/runtime_win64 --out-dir .local/release
+          if ($LASTEXITCODE -ne 0) { throw 'Packaging failed' }
+
+      - name: Create release if needed and upload assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $zip = ".local\release\OpenCossacks3-Win64-$env:TAG.zip"
+          gh release view $env:TAG --repo $env:GITHUB_REPOSITORY *> $null
+          if ($LASTEXITCODE -ne 0) {
+            gh release create $env:TAG --repo $env:GITHUB_REPOSITORY --verify-tag --title "OpenCossacks3 $env:TAG" --generate-notes
+            if ($LASTEXITCODE -ne 0) { throw 'gh release create failed' }
+          }
+          gh release upload $env:TAG $zip "$zip.sha256" --repo $env:GITHUB_REPOSITORY --clobber
+          if ($LASTEXITCODE -ne 0) { throw 'gh release upload failed' }
+
+      - name: Upload build log on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-log-${{ env.TAG }}
+          path: |
+            .local/build_win64/build.log
+            .local/build_win64/diagnostics.json
+          if-no-files-found: ignore
