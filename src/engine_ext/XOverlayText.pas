@@ -116,20 +116,20 @@ const
      'Неповне встановлення OpenCossacks3 (Win64)',
      'Niepełna instalacja OpenCossacks3 (Win64)'),
     { otInstSub }
-    ('It looks like only cossacks.exe was replaced without the win64/ folder.',
-     'Похоже, вы заменили только cossacks.exe без папки win64/.',
-     'Схоже, ви замінили лише cossacks.exe без теки win64/.',
-     'Wygląda na to, że podmieniono tylko cossacks.exe bez folderu win64/.'),
+    ('It looks like only the game exe was copied without the win64/ folder.',
+     'Похоже, вы скопировали только exe игры без папки win64/.',
+     'Схоже, ви скопіювали лише exe гри без теки win64/.',
+     'Wygląda na to, że skopiowano tylko plik exe gry bez folderu win64/.'),
     { otInstFix1 }
     ('Extract the ENTIRE release zip (including the win64/ folder) into your game directory.',
      'Распакуйте ВЕСЬ архив релиза (включая папку win64/) в папку с игрой.',
      'Розпакуйте ВЕСЬ архів релізу (разом із текою win64/) у теку з грою.',
      'Rozpakuj CAŁE archiwum wydania (razem z folderem win64/) do folderu gry.'),
     { otInstFix2 }
-    ('A full diagnostic report has been saved to oc3_diag.log next to cossacks.exe.',
-     'Подробный диагностический отчет сохранен в oc3_diag.log рядом с cossacks.exe.',
-     'Докладний діагностичний звіт збережено в oc3_diag.log поруч із cossacks.exe.',
-     'Pełny raport diagnostyczny zapisano w oc3_diag.log obok cossacks.exe.'),
+    ('A full diagnostic report has been saved to oc3_diag.log in the game folder.',
+     'Подробный диагностический отчет сохранен в oc3_diag.log в папке игры.',
+     'Докладний діагностичний звіт збережено в oc3_diag.log у теці гри.',
+     'Pełny raport diagnostyczny zapisano w oc3_diag.log w folderze gry.'),
     { otInstOpen }
     ('Open Game Folder',
      'Открыть папку игры',

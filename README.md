@@ -29,18 +29,17 @@
 
 You need a legally owned Steam or GOG copy of *Cossacks 3* for the game assets. No Python installation or compiler is required to play a prebuilt release.
 
-**Quick install:** download [`OpenCossacks3Updater.exe`](https://github.com/anyalink99/OpenCossacks3/releases/latest/download/OpenCossacks3Updater.exe), run it and click **Install**. It finds your Steam or GOG copy of *Cossacks 3*, downloads the latest release, backs up the original `cossacks.exe` and installs OpenCossacks3. Run it again to update or to restore the original executable; the game also uses it to install future updates.
+**Quick install:** download [`OpenCossacks3Updater.exe`](https://github.com/anyalink99/OpenCossacks3/releases/latest/download/OpenCossacks3Updater.exe), run it and click **Install**. It finds your Steam or GOG copy of *Cossacks 3*, downloads the latest release and installs OpenCossacks3 as `OpenCossacks3.exe` next to the original `cossacks.exe`, which stays untouched. Start it from the **OpenCossacks3** desktop shortcut; **Play** in Steam or GOG still starts the original game. Run the updater again to update or to uninstall OpenCossacks3; the game also uses it to install future updates.
 
 **Manual install from the ZIP:**
 
 1. Download the **`OpenCossacks3-Win64-vX.Y.Z.zip`** archive from the [Latest GitHub Release](https://github.com/anyalink99/OpenCossacks3/releases/latest) (see [`docs/MODIFICATIONS.md`](docs/MODIFICATIONS.md) for the complete changelog).
 2. Close *Cossacks 3* if it is running and extract the ZIP to a temporary folder.
 3. Double-click **`INSTALL_TO_STEAM.bat`** inside the extracted folder.
-   - Backs up your original 32-bit `cossacks.exe` to `cossacks.exe.steam_backup`.
-   - Installs `cossacks64.exe` as `cossacks.exe` and places 64-bit OpenAL/Ogg/Vorbis DLLs in an isolated `win64\` directory (original 32-bit DLLs, `editor.exe`, `config.exe`, `modman.exe`, `data/`, `dlcs/`, and `mods/` are left untouched).
+   - Installs `cossacks64.exe` as `OpenCossacks3.exe` next to the original `cossacks.exe`, creates an **OpenCossacks3** desktop shortcut and places 64-bit OpenAL/Ogg/Vorbis DLLs in an isolated `win64\` directory (`cossacks.exe`, the original 32-bit DLLs, `editor.exe`, `config.exe`, `modman.exe`, `data/`, `dlcs/`, and `mods/` are left untouched).
    - Copies `steam_api64.dll` into `win64\` from your local Steam library if present; otherwise runs singleplayer cleanly in offline mode.
-4. Click **Play** in Steam as usual. Open the native **Settings** menu (**Video** -> **Quality -> Advanced**, **Engine**, and **Mods** tabs) to configure performance profiles, 5-tier 3D unit LOD, and Workshop mods, or press **`F11`** / **`Ctrl+F11`** for live frame-stage and script profiling. Future updates are detected automatically from the Main Menu banner.
-5. To revert to the original Steam executable at any time, run **`RESTORE_STEAM_ORIGINAL.bat`** from the release folder (or verify game files in Steam).
+4. Start OpenCossacks3 from the desktop shortcut (**Play** in Steam still starts the original game). Open the native **Settings** menu (**Video** -> **Quality -> Advanced**, **Engine**, and **Mods** tabs) to configure performance profiles, 5-tier 3D unit LOD, and Workshop mods, or press **`F11`** / **`Ctrl+F11`** for live frame-stage and script profiling. Future updates are detected automatically from the Main Menu banner.
+5. To uninstall OpenCossacks3 at any time, run **`RESTORE_STEAM_ORIGINAL.bat`** from the release folder: it deletes `OpenCossacks3.exe` and its shortcut.
 
 Have questions about multiplayer, Workshop mods, Steam safety, or rollback? Read [`docs/FAQ.md`](docs/FAQ.md).
 

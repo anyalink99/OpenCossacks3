@@ -44,6 +44,8 @@ const
   FOOTER_Y = 530;
 
   STEAM_APP_ID = '333420';
+  PORT_EXE = 'OpenCossacks3.exe';   { installed next to the untouched original cossacks.exe }
+  PORT_INI = 'OpenCossacks3.ini';   { the engine reads <exe name>.ini }
   URL_STEAM = 'https://store.steampowered.com/app/333420/Cossacks_3/';
   URL_GOG = 'https://www.gog.com/en/game/cossacks_3';
   URL_PROJECT = 'https://github.com/anyalink99/OpenCossacks3';
@@ -85,6 +87,7 @@ const
   ID_LANG = 14;
   ID_UPDATE = 15;
   ID_OPENDIR = 16;
+  ID_LNK = 17;
   ID_LANG_ITEM = 20;   { 20..24: entries of the language menu }
 
   { palette (ARGB) }
@@ -161,6 +164,7 @@ function GdipAddPathBezier(path: Pointer; x1, y1, x2, y2, x3, y3, x4, y4: Single
 function GdipClosePathFigure(path: Pointer): Integer; stdcall; external GDIP;
 function GdipDeletePath(path: Pointer): Integer; stdcall; external GDIP;
 function GdipFillPath(g, brush, path: Pointer): Integer; stdcall; external GDIP;
+function GdipFillPolygon(g, brush: Pointer; pts: Pointer; count, fillMode: Integer): Integer; stdcall; external GDIP;
 function GdipDrawPath(g, pen, path: Pointer): Integer; stdcall; external GDIP;
 function GdipDrawEllipse(g, pen: Pointer; x, y, w, h: Single): Integer; stdcall; external GDIP;
 function GdipFillEllipse(g, brush: Pointer; x, y, w, h: Single): Integer; stdcall; external GDIP;
@@ -229,7 +233,9 @@ var
   GameDir: UnicodeString;
   GameSource: TSource = srcNone;
   GameChosen: Boolean;               { picked by hand, not found by detection }
-  GameValid, HasBackup, AlreadyInstalled: Boolean;
+  GameValid, AlreadyInstalled: Boolean;
+  WantLnk: Boolean;                  { create the desktop shortcut }
+  LnkFor: UnicodeString;             { the game directory WantLnk was set for }
   SteamLibs: array of UnicodeString;
   Owned: Boolean;
 
@@ -239,13 +245,13 @@ var
   InstallErr: UnicodeString;
   InstallNote: UnicodeString;
   LastErrCode: DWORD;
-  DoneAt: QWord;
 
   ArgDir: UnicodeString;
   ArgInstall, ArgRestore, ArgNoDetect: Boolean;
   ArgUpdate: Boolean;                { --update: started by the game, install and restart it }
   ArgNoLaunch: Boolean;              { --no-launch: testing, never start the game }
   ArgNoSteamSearch: Boolean;         { --no-steam-search: testing, take steam_api64.dll from NuGet }
+  ArgShortcutDir: UnicodeString;     { --shortcut-dir: testing, shortcuts go there, not to the desktop }
   ArgLang: UnicodeString;
 
   Lang: TLang = lnEn;
@@ -674,11 +680,20 @@ begin
   Result := '';
 end;
 
+function DesktopLnk: UnicodeString; forward;
+
 procedure CheckGameDir;
 begin
   GameValid := IsGameDir(GameDir);
-  HasBackup := GameValid and FileExistsW(GameDir + '\cossacks.exe.steam_backup');
-  AlreadyInstalled := GameValid and (PeMachine(GameDir + '\cossacks.exe') = $8664);
+  { v0.5.0 replaced cossacks.exe itself; later versions sit next to it }
+  AlreadyInstalled := GameValid and ((PeMachine(GameDir + '\' + PORT_EXE) = $8664) or
+    (PeMachine(GameDir + '\cossacks.exe') = $8664));
+  if not SamePath(LnkFor, GameDir) then
+  begin
+    { a fresh install offers the shortcut, an update keeps what the player has }
+    LnkFor := GameDir;
+    WantLnk := not AlreadyInstalled or FileExistsW(DesktopLnk);
+  end;
 end;
 
 procedure DetectGame;
@@ -1493,15 +1508,89 @@ begin
     MoveFileExW(PWideChar(old), PWideChar(dst), MOVEFILE_REPLACE_EXISTING);
 end;
 
-function DoInstall: Integer;
+{ ============================================ next to the original game }
+
+const
+  CSIDL_DESKTOP_DIR = $0010;
+
+function OcSHGetFolderPathW(wnd: HWND; csidl: Integer; token: THandle; flags: DWORD;
+  path: PWideChar): HRESULT; stdcall; external 'shell32.dll' name 'SHGetFolderPathW';
+
+function DesktopLnk: UnicodeString;
 var
-  exe, bak, win64, mods, dl: UnicodeString;
-  rel: TRelease;
-  i: Integer;
-  m: Word;
+  buf: array[0..MAX_PATH] of WideChar;
 begin
+  Result := '';
+  if ArgShortcutDir <> '' then
+  begin
+    Result := ArgShortcutDir;
+    ForceDirsW(Result);
+  end
+  else if OcSHGetFolderPathW(0, CSIDL_DESKTOP_DIR, 0, 0, @buf[0]) = S_OK then
+    Result := NormPath(PWideChar(@buf[0]));
+  if Result <> '' then
+    Result := Result + '\OpenCossacks3.lnk';
+end;
+
+function MakeShortcut(const lnk, target, dir: UnicodeString): Boolean;
+var
+  sl: IShellLinkW;
+  pf: IPersistFile;
+begin
+  Result := False;
+  if Failed(CoCreateInstance(CLSID_ShellLink, nil, CLSCTX_INPROC_SERVER, IShellLinkW, sl)) then
+    Exit;
+  sl.SetPath(PWideChar(target));
+  sl.SetWorkingDirectory(PWideChar(dir));
+  sl.SetIconLocation(PWideChar(target), 0);
+  if Supports(sl, IPersistFile, pf) then
+    Result := Succeeded(pf.Save(PWideChar(lnk), True));
+end;
+
+{ the desktop shortcut to OpenCossacks3.exe: made or removed as the player chose }
+procedure ApplyDesktopLnk(want: Boolean);
+var
+  lnk: UnicodeString;
+begin
+  lnk := DesktopLnk;
+  if lnk = '' then
+    Exit;
+  if want then
+    MakeShortcut(lnk, GameDir + '\' + PORT_EXE, GameDir)
+  else
+    DeleteFileW(PWideChar(lnk));
+end;
+
+{ v0.5.0 replaced cossacks.exe and kept the original as cossacks.exe.steam_backup:
+  the original goes back, Steam and GOG start it again }
+function PutOriginalBack: Boolean;
+var
+  exe, bak: UnicodeString;
+begin
+  Result := True;
   exe := GameDir + '\cossacks.exe';
   bak := exe + '.steam_backup';
+  if (PeMachine(exe) <> $8664) or (PeMachine(bak) <> $014C) then
+    Exit;
+  Result := CopyOne(bak, exe);
+  if Result then
+    DeleteFileW(PWideChar(bak));
+end;
+
+{ the game started from this directory: OpenCossacks3.exe, or cossacks.exe of v0.5.0 }
+function CheckGameClosed: Integer;
+begin
+  Result := CheckNotRunning(GameDir + '\' + PORT_EXE);
+  if (Result = RC_OK) and (PeMachine(GameDir + '\cossacks.exe') = $8664) then
+    Result := CheckNotRunning(GameDir + '\cossacks.exe');
+end;
+
+function DoInstall: Integer;
+var
+  win64, mods, dl: UnicodeString;
+  rel: TRelease;
+  i: Integer;
+begin
   win64 := GameDir + '\win64';
   PctBase := 0;
   PctSpan := 100;
@@ -1531,7 +1620,7 @@ begin
   end;
 
   Progress(6, L(sStepCheck));
-  Result := CheckNotRunning(exe);
+  Result := CheckGameClosed;
   if (Result = RC_RUNNING) and ArgUpdate then
   begin
     { the game closes itself right after starting us }
@@ -1539,7 +1628,7 @@ begin
     for i := 1 to 120 do
     begin
       Sleep(500);
-      Result := CheckNotRunning(exe);
+      Result := CheckGameClosed;
       if Result <> RC_RUNNING then
         Break;
     end;
@@ -1547,18 +1636,8 @@ begin
   if Result <> RC_OK then
     Exit;
 
-  Progress(16, L(sStepBackup));
-  if not FileExistsW(bak) then
-  begin
-    m := PeMachine(exe);
-    if m = $014C then
-    begin
-      if not CopyOne(exe, bak) then
-        Exit(Fail(InstallErr, LastErrCode));
-    end
-    else if m <> $8664 then
-      Exit(Fail(L(sNotExe) + #13#10 + exe, 0));
-  end;
+  if not PutOriginalBack then
+    Exit(Fail(InstallErr, LastErrCode));
 
   Progress(32, L(sStepAudio));
   if not DirExistsW(win64) and not CreateDirectoryW(PWideChar(win64), nil) then
@@ -1594,8 +1673,11 @@ begin
   end;
 
   Progress(90, L(sStepEngine));
-  if not CopyOne(SrcDir + '\cossacks64.exe', exe) then
+  if not CopyOne(SrcDir + '\cossacks64.exe', GameDir + '\' + PORT_EXE) then
     Exit(Fail(InstallErr, LastErrCode));
+  if not FileExistsW(GameDir + '\' + PORT_INI) and FileExistsW(GameDir + '\cossacks.ini') then
+    CopyFileW(PWideChar(GameDir + '\cossacks.ini'), PWideChar(GameDir + '\' + PORT_INI), True);
+  ApplyDesktopLnk(WantLnk);
 
   Progress(96, L(sStepSelf));
   InstallSelf(win64);
@@ -1635,6 +1717,8 @@ begin
     args := args + ' --no-launch';
   if ArgNoSteamSearch then
     args := args + ' --no-steam-search';
+  if ArgShortcutDir <> '' then
+    args := args + ' --shortcut-dir "' + ArgShortcutDir + '"';
   if ShellExecuteW(MainWnd, 'runas', @self_[0], PWideChar(args), PWideChar(SrcDir), SW_SHOWNORMAL) > 32 then
     DestroyWindow(MainWnd);
 end;
@@ -1662,10 +1746,7 @@ begin
     Ask('(test) The game is not started.', MB_ICONINFORMATION);
     Exit;
   end;
-  if IsSteamPath(GameDir) or (GameSource = srcSteam) then
-    ShellExecuteW(MainWnd, 'open', 'steam://rungameid/' + STEAM_APP_ID, nil, nil, SW_SHOWNORMAL)
-  else
-    ShellExecuteW(MainWnd, 'open', PWideChar(GameDir + '\cossacks.exe'), nil, PWideChar(GameDir), SW_SHOWNORMAL);
+  ShellExecuteW(MainWnd, 'open', PWideChar(GameDir + '\' + PORT_EXE), nil, PWideChar(GameDir), SW_SHOWNORMAL);
   DestroyWindow(MainWnd);
 end;
 
@@ -1681,7 +1762,6 @@ begin
     end;
     Ui := uiDone;
     ShownPct := 100;
-    DoneAt := GetTickCount64;
     InvalidateRect(MainWnd, nil, False);
     Exit;
   end;
@@ -1701,31 +1781,41 @@ begin
     Ask(L(sInstallFailed) + #13#10#13#10 + InstallErr + #13#10#13#10 + L(sNothingBroken), MB_ICONERROR);
 end;
 
+{ uninstall: OpenCossacks3.exe, its ini and the desktop shortcut go; a v0.5.0
+  install gets the original cossacks.exe back; win64 stays }
 procedure DoRestore(confirm: Boolean);
 var
-  exe, bak: UnicodeString;
+  port: UnicodeString;
   e: DWORD;
 begin
-  exe := GameDir + '\cossacks.exe';
-  bak := exe + '.steam_backup';
-  if not FileExistsW(bak) then
+  if not AlreadyInstalled then
     Exit;
   if confirm and (Ask(L(sAskRestore), MB_ICONQUESTION or MB_YESNO) <> IDYES) then
     Exit;
-  if CheckNotRunning(exe) = RC_RUNNING then
+  if CheckGameClosed = RC_RUNNING then
   begin
     Ask(InstallErr, MB_ICONWARNING);
     Exit;
   end;
-  SetFileAttributesW(PWideChar(exe), FILE_ATTRIBUTE_NORMAL);
-  if CopyFileW(PWideChar(bak), PWideChar(exe), False) then
+  port := GameDir + '\' + PORT_EXE;
+  e := 0;
+  if not PutOriginalBack then
+    e := LastErrCode
+  else if FileExistsW(port) then
   begin
+    SetFileAttributesW(PWideChar(port), FILE_ATTRIBUTE_NORMAL);
+    if not DeleteFileW(PWideChar(port)) then
+      e := GetLastError;
+  end;
+  if e = 0 then
+  begin
+    DeleteFileW(PWideChar(GameDir + '\' + PORT_INI));
+    ApplyDesktopLnk(False);
     CheckGameDir;
     InvalidateRect(MainWnd, nil, False);
     Ask(L(sRestored), MB_ICONINFORMATION);
     Exit;
   end;
-  e := GetLastError;
   if (e = ERROR_ACCESS_DENIED) and not IsElevated then
   begin
     if Ask(L(sAskElevate), MB_ICONQUESTION or MB_YESNO) = IDYES then
@@ -1988,6 +2078,15 @@ function Pt(x, y: Single): TGpPointF;
 begin
   Result.X := x;
   Result.Y := y;
+end;
+
+procedure Polygon(const pts: array of TGpPointF; c: DWORD);
+var
+  b: Pointer;
+begin
+  GdipCreateSolidFill(c, b);
+  GdipFillPolygon(G, b, @pts[0], Length(pts), 0);
+  GdipDeleteBrush(b);
 end;
 
 procedure DrawCheck(cx, cy, s: Single; c: DWORD);
@@ -2350,15 +2449,10 @@ begin
 end;
 
 procedure PaintMain;
-const
-  ItemCols: array[0..2, 0..1] of DWORD = (($FFFF4D6D, $FFFF8A5B), ($FFB03CE8, $FFE05CF0), ($FF3D7BFF, $FF22C3EE));
-  Titles: array[0..2] of TStr = (sItem1T, sItem2T, sItem3T);
-  Descs: array[0..2] of TStr = (sItem1D, sItem2D, sItem3D);
 var
   hint, pillText, s: UnicodeString;
   hintCol, pillCol: DWORD;
   y, hintW: Single;
-  i, n: Integer;
   busy, showRestore: Boolean;
 begin
   busy := Ui = uiInstalling;
@@ -2413,7 +2507,7 @@ begin
       srcGog: if not GameChosen then hint := L(sHintGog);
       srcOther: hint := L(sHintOther);
     end;
-  showRestore := HasBackup and AlreadyInstalled and not busy;
+  showRestore := AlreadyInstalled and not busy;
   hintW := BW - 64;
   if showRestore then
     hintW := hintW - TxtW(L(sRestore), 12, FaceSemi) - 14;
@@ -2426,20 +2520,18 @@ begin
   if showRestore then
     Link(ID_RESTORE, L(sRestore), BW - 32, 240, 12, $FFE8455F, True);
 
-  SectionLabel(L(sWhatInstalled), 274);
-  n := 2;
-  if HasMods then
-    n := 3;
-  y := 298;
-  for i := 0 to n - 1 do
+  { the desktop shortcut }
+  y := 284;
+  if not busy and Hot(ID_LNK, 30, y - 3, TxtW(L(sDesktopLnk), 13.5, FaceSemi) + 46, 28) then
+    FillRound(30, y - 3, 30, 28, 8, $FFF0EBFF);
+  if WantLnk then
   begin
-    FillCircleGrad(46, y + 17, 13, [ItemCols[i, 0], ItemCols[i, 1]]);
-    DrawCheck(46, y + 17, 1.0, C_WHITE);
-    Txt(L(Titles[i]), 70, y, 470, 20, 13.5, FaceSemi, C_INK);
-    s := L(Descs[i]);
-    Txt(s, 70, y + 18, BW - 32 - 70, 18, FitSize(s, BW - 32 - 74, 12, FaceReg), FaceReg, C_MUTED);
-    y := y + 40;
-  end;
+    FillRoundGrad(34, y, 22, 22, 6, [$FFFF4D6D, $FFB03CE8]);
+    DrawCheck(45, y + 11, 0.85, C_WHITE);
+  end
+  else
+    StrokeRound(34, y, 22, 22, 6, 1.8, $FFB9B2D8);
+  Txt(L(sDesktopLnk), 66, y - 2, BW - 100, 26, FitSize(L(sDesktopLnk), BW - 104, 13.5, FaceSemi), FaceSemi, C_INK, 0, 1);
   PaintNotice;
 end;
 
@@ -2492,28 +2584,12 @@ begin
 end;
 
 procedure PaintDone;
-const
-  Confetti: array[0..5] of DWORD = ($FFFF4D6D, $FFB03CE8, $FF3D7BFF, $FFFFC93C, $FF20C997, $FF22C3EE);
 var
-  t, x, y, sp, w: Single;
-  i: Integer;
+  w: Single;
   s: UnicodeString;
 begin
   FillRound(32, 166, BW - 64, 346, 18, C_WHITE);
   StrokeRound(32, 166, BW - 64, 346, 18, 1.4, C_LINE);
-  t := (GetTickCount64 - DoneAt) / 1000;
-  GdipSetClipRect(G, 33, 167, BW - 66, 344, 0);
-  for i := 0 to 33 do
-  begin
-    sp := 38 + (i * 37) mod 60;
-    x := 44 + Frac(i * 0.6180339) * (BW - 88) + Sin(t * 1.3 + i) * 8;
-    y := 150 + (t * sp + i * 53) - Trunc((t * sp + i * 53) / 380) * 380;
-    if i mod 3 = 0 then
-      FillRound(x, y, 9, 4, 2, WithAlpha(Confetti[i mod 6], $D0))
-    else
-      FillCircle(x, y, 2.5 + (i mod 4), WithAlpha(Confetti[i mod 6], $C0));
-  end;
-  GdipResetClip(G);
 
   FillCircle(BW / 2, 224, 40, $2620C997);
   FillCircleGrad(BW / 2, 224, 32, [$FF38D98A, $FF0CA678]);
@@ -2699,6 +2775,9 @@ begin
       StartInstall;
     ID_PLAY:
       PlayGame;
+    ID_LNK:
+      if Ui = uiMain then
+        WantLnk := not WantLnk;
   end;
   if IsWindow(MainWnd) then
     InvalidateRect(MainWnd, nil, False);
@@ -2760,8 +2839,6 @@ begin
           ShownPct := ShownPct + (TargetPct - ShownPct) * 0.25;
           InvalidateRect(wnd, nil, False);
         end
-        else if Ui = uiDone then
-          InvalidateRect(wnd, nil, False)
         else
         begin
           headerRect.Left := 0;
@@ -2920,7 +2997,12 @@ begin
     else if a = '--no-detect' then   { testing: behave as if the game is not installed }
       ArgNoDetect := True
     else if a = '--no-steam-search' then   { testing: skip other Steam games, use NuGet }
-      ArgNoSteamSearch := True;
+      ArgNoSteamSearch := True
+    else if (a = '--shortcut-dir') and (i + 1 < argc) then   { testing: not the real desktop }
+    begin
+      Inc(i);
+      ArgShortcutDir := NormPath(argv[i]);
+    end;
     Inc(i);
   end;
   LocalFree(HLOCAL(argv));
