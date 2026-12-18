@@ -1494,12 +1494,35 @@ begin
 end;
 { @end $8F0858 }
 
+{$IFDEF FPC}
+{$IFNDEF LINUX}
+{ LCL queues Application OnActivate/OnDeactivate (QueueAsyncCall from
+  WM_ACTIVATEAPP), so they may run after the activation state has already
+  flipped back. Acting on such a stale Deactivate in fullscreen minimizes the
+  window and restores the desktop mode, which re-triggers activation and makes
+  the window flash on and off when switching window -> fullscreen. }
+function AppOwnsForegroundWindow: Boolean;
+var
+  Wnd: HWND;
+  Pid: DWORD;
+begin
+  Wnd := GetForegroundWindow;
+  Pid := 0;
+  if Wnd <> 0 then
+    GetWindowThreadProcessId(Wnd, @Pid);
+  Result := (Wnd <> 0) and (Pid = GetCurrentProcessId);
+end;
+{$ENDIF}
+{$ENDIF}
+
 { @routine $8F0884 TMainForm_ApplicationEventsActivate }
 procedure TMainForm.ApplicationEventsActivate(Sender: TObject);
 begin
 {$IFDEF FPC}
 {$IFNDEF LINUX}
   if IsLiveModReloadInProgress then
+    Exit;
+  if not AppOwnsForegroundWindow then
     Exit;
 {$ENDIF}
 {$ENDIF}
@@ -1523,6 +1546,8 @@ begin
 {$IFDEF FPC}
 {$IFNDEF LINUX}
   if IsLiveModReloadInProgress then
+    Exit;
+  if AppOwnsForegroundWindow then
     Exit;
 {$ENDIF}
 {$ENDIF}
