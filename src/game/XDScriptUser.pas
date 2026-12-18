@@ -520,11 +520,33 @@ begin
 end;
 { @end $6C81B0 }
 
+{ Original code fed FileAge = -1 (file not found) into FileDateToDateTime, which
+  raises EConvertError and aborts the whole ShowLoadGame script (empty list). }
+function SafeFileDateString(const FileName: AnsiString): AnsiString;
+var
+  Age: LongInt;
+begin
+  Result := '';
+  try
+    {$IFDEF FPC}{$IFNDEF LINUX}
+    Age := FileAge(OSWPathToSystemEncoding(FileName));
+    {$ELSE}
+    Age := FileAge(FileName);
+    {$ENDIF}{$ELSE}
+    Age := FileAge(FileName);
+    {$ENDIF}
+    if Age <> -1 then
+      Result := FormatDateTime('dd/mm/yy hh:nn', FileDateToDateTime(Age));
+  except
+    Result := '';
+  end;
+end;
+
 { @routine $6C821C DScriptUserGetProfileSaveDateByIndex }
 function DScriptUserGetProfileSaveDateByIndex(aindex: Integer): AnsiString; stdcall;
 begin
   with DMScript.FProject.FUserProfile do
-    Result := FormatDateTime('dd/mm/yy hh:nn', FileDateToDateTime(FileAge(GetSaveFileByName(GetSaveNameByIndex(aindex)))));
+    Result := SafeFileDateString(GetSaveFileByName(GetSaveNameByIndex(aindex)));
 end;
 { @end $6C821C }
 
@@ -553,7 +575,7 @@ end;
 function DScriptUserGetProfileReplayDateByIndex(aindex: Integer): AnsiString; stdcall;
 begin
   with DMScript.FProject.FUserProfile do
-    Result := FormatDateTime('dd/mm/yy hh:nn', FileDateToDateTime(FileAge(GetReplayFileByName(GetReplayNameByIndex(aindex)))));
+    Result := SafeFileDateString(GetReplayFileByName(GetReplayNameByIndex(aindex)));
 end;
 { @end $6C835C }
 
@@ -582,7 +604,7 @@ end;
 function DScriptUserGetProfileCustomDateByIndex(aindex: Integer): AnsiString; stdcall;
 begin
   with DMScript.FProject.FUserProfile do
-    Result := FormatDateTime('dd/mm/yy hh:nn', FileDateToDateTime(FileAge(GetCustomFileByName(GetCustomNameByIndex(aindex)))));
+    Result := SafeFileDateString(GetCustomFileByName(GetCustomNameByIndex(aindex)));
 end;
 { @end $6C849C }
 

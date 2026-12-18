@@ -141,9 +141,49 @@ begin
   Result := True;
 end;
 
+{ Decodes one path segment (no separators) to UTF-16: valid UTF-8 first,
+  otherwise the Windows ANSI code page (CP1251 game UI strings). }
+function DecodePathSegmentToWide(P: PAnsiChar; Len: Integer): UnicodeString;
+var
+  WLen, I: Integer;
+  HighByte: Boolean;
+begin
+  Result := '';
+  if Len <= 0 then Exit;
+  HighByte := False;
+  for I := 0 to Len - 1 do
+    if Byte(P[I]) >= $80 then
+    begin
+      HighByte := True;
+      Break;
+    end;
+  if HighByte then
+  begin
+    WLen := Windows.MultiByteToWideChar(CP_UTF8, cMB_ERR_INVALID_CHARS, P, Len, nil, 0);
+    if WLen > 0 then
+    begin
+      SetLength(Result, WLen);
+      Windows.MultiByteToWideChar(CP_UTF8, cMB_ERR_INVALID_CHARS, P, Len, PWideChar(Result), WLen);
+      Exit;
+    end;
+    WLen := Windows.MultiByteToWideChar(CP_ACP, 0, P, Len, nil, 0);
+    if WLen > 0 then
+    begin
+      SetLength(Result, WLen);
+      Windows.MultiByteToWideChar(CP_ACP, 0, P, Len, PWideChar(Result), WLen);
+      Exit;
+    end;
+  end;
+  SetLength(Result, Len);
+  for I := 0 to Len - 1 do
+    Result[I + 1] := WideChar(Byte(P[I]));
+end;
+
+{ Paths are often mixed: a UTF-8 Documents root (localized OneDrive folder) joined
+  with a CP1251 file name from the game UI. Decode each segment separately. }
 function OSWPathToWide(const Path: AnsiString): UnicodeString;
 var
-  Len, WLen: Integer;
+  Len, WLen, I, SegStart: Integer;
 begin
   Len := Length(Path);
   if Len = 0 then
@@ -156,7 +196,6 @@ begin
     Result := UnicodeString(Path);
     Exit;
   end;
-  // Accept both UTF-8 (Lazarus/LCL) and Windows ACP (CP1251 game scripts/UI).
   WLen := Windows.MultiByteToWideChar(CP_UTF8, cMB_ERR_INVALID_CHARS, PAnsiChar(Path), Len, nil, 0);
   if WLen > 0 then
   begin
@@ -164,14 +203,17 @@ begin
     Windows.MultiByteToWideChar(CP_UTF8, cMB_ERR_INVALID_CHARS, PAnsiChar(Path), Len, PWideChar(Result), WLen);
     Exit;
   end;
-  WLen := Windows.MultiByteToWideChar(CP_ACP, 0, PAnsiChar(Path), Len, nil, 0);
-  if WLen > 0 then
-  begin
-    SetLength(Result, WLen);
-    Windows.MultiByteToWideChar(CP_ACP, 0, PAnsiChar(Path), Len, PWideChar(Result), WLen);
-  end
-  else
-    Result := UnicodeString(Path);
+  Result := '';
+  SegStart := 1;
+  for I := 1 to Len + 1 do
+    if (I > Len) or (Path[I] = '\') or (Path[I] = '/') then
+    begin
+      if I > SegStart then
+        Result := Result + DecodePathSegmentToWide(@Path[SegStart], I - SegStart);
+      if I <= Len then
+        Result := Result + WideChar(Path[I]);
+      SegStart := I + 1;
+    end;
 end;
 
 function OSWPathToSystemEncoding(const Path: AnsiString): AnsiString;
@@ -191,15 +233,14 @@ begin
     Result := Path;
     Exit;
   end;
-  // Convert Windows ACP (e.g. CP1251) -> UTF-16 -> UTF-8 for FPC/Lazarus RTL calls.
-  WLen := Windows.MultiByteToWideChar(CP_ACP, 0, PAnsiChar(Path), Len, nil, 0);
+  // Pure ACP or mixed UTF-8 + ACP segments -> UTF-16 (per segment) -> UTF-8.
+  WBuf := OSWPathToWide(Path);
+  WLen := Length(WBuf);
   if WLen <= 0 then
   begin
     Result := Path;
     Exit;
   end;
-  SetLength(WBuf, WLen);
-  Windows.MultiByteToWideChar(CP_ACP, 0, PAnsiChar(Path), Len, PWideChar(WBuf), WLen);
   U8Len := Windows.WideCharToMultiByte(CP_UTF8, 0, PWideChar(WBuf), WLen, nil, 0, nil, nil);
   if U8Len <= 0 then
   begin
