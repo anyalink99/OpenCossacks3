@@ -16,7 +16,7 @@ Yes, by design. OpenCossacks3 preserves the original game's fixed-width network 
 
 Notes for online play:
 - All players in a match must use the same game data and active mods, just like in vanilla *Cossacks 3*.
-- Steam matchmaking and overlay require `win64\steam_api64.dll` (which `INSTALL_TO_STEAM.bat` copies from your own local Steam library if another 64-bit Steam game is installed). If `steam_api64.dll` is not present, singleplayer and local play still work in offline mode.
+- Steam matchmaking and overlay require `win64\steam_api64.dll` (the updater and `INSTALL_TO_STEAM.bat` copy it from another 64-bit Steam game, or download Valve's copy of the Steamworks SDK 1.65 dll from NuGet and check its SHA-256). If `steam_api64.dll` is not present, singleplayer and local play still work in offline mode.
 - If you encounter a multiplayer desync between Win64 and Win32 players, please report it on GitHub with the replay file and logs.
 
 ---

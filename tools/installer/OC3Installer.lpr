@@ -11,7 +11,9 @@
       (same name as INSTALL_TO_STEAM.bat, so both tools understand each other);
     - copies win64\ (audio DLLs, alsoft.ini, oc3_mods) and installs
       cossacks64.exe as cossacks.exe;
-    - for Steam copies a 64-bit steam_api64.dll from another local Steam game,
+    - for Steam copies Valve's steam_api64.dll of the Steamworks SDK 1.65 (by
+      SHA-256) from another local Steam game, else from NuGet; only without
+      both another 64-bit steam_api64.dll from a local Steam game,
       like the batch installer does;
     - can restore the original executable.
 
@@ -243,6 +245,7 @@ var
   ArgInstall, ArgRestore, ArgNoDetect: Boolean;
   ArgUpdate: Boolean;                { --update: started by the game, install and restart it }
   ArgNoLaunch: Boolean;              { --no-launch: testing, never start the game }
+  ArgNoSteamSearch: Boolean;         { --no-steam-search: testing, take steam_api64.dll from NuGet }
   ArgLang: UnicodeString;
 
   Lang: TLang = lnEn;
@@ -901,16 +904,27 @@ begin
   Windows.FindClose(h);
 end;
 
-{ 64-bit steam_api64.dll from another local Steam game (as INSTALL_TO_STEAM.bat) }
-function FindSteamApi(const dir: UnicodeString; depth: Integer; var budget: Integer): UnicodeString;
+function IsKnownSteamApi(const p: UnicodeString): Boolean; forward;
+function FetchSteamApiFromNuGet(const dst: UnicodeString): Boolean; forward;
+
+{ 64-bit steam_api64.dll in local Steam games (as INSTALL_TO_STEAM.bat): stops
+  at Valve's known build (exact), remembers the first other 64-bit one (any) }
+procedure FindSteamApi(const dir: UnicodeString; depth: Integer; var budget: Integer;
+  var exact, any: UnicodeString);
 var
   h: THandle;
   fd: TWin32FindDataW;
-  name: UnicodeString;
+  name, p: UnicodeString;
 begin
-  Result := '';
-  if PeMachine(dir + '\steam_api64.dll') = $8664 then
-    Exit(dir + '\steam_api64.dll');
+  p := dir + '\steam_api64.dll';
+  if PeMachine(p) = $8664 then
+  begin
+    if IsKnownSteamApi(p) then
+      exact := p
+    else if any = '' then
+      any := p;
+    Exit;
+  end;
   if (depth <= 0) or (budget <= 0) then
     Exit;
   h := FindFirstFileW(PWideChar(dir + '\*'), fd);
@@ -922,18 +936,20 @@ begin
     if (name = '.') or (name = '..') or (fd.dwFileAttributes and FILE_ATTRIBUTE_DIRECTORY = 0) or
        (fd.dwFileAttributes and FILE_ATTRIBUTE_REPARSE_POINT <> 0) then
       Continue;
-    Result := FindSteamApi(dir + '\' + name, depth - 1, budget);
-  until (Result <> '') or (budget <= 0) or not FindNextFileW(h, fd);
+    FindSteamApi(dir + '\' + name, depth - 1, budget, exact, any);
+  until (exact <> '') or (budget <= 0) or not FindNextFileW(h, fd);
   Windows.FindClose(h);
 end;
 
+{ Valve's known build first: from a local Steam game, else from NuGet; only
+  without both keep the game's own 64-bit dll or take another local one }
 procedure StageSteamApi;
 var
-  dst, src, lib: UnicodeString;
+  dst, exact, any, lib: UnicodeString;
   i, p, budget: Integer;
 begin
   dst := GameDir + '\win64\steam_api64.dll';
-  if PeMachine(dst) = $8664 then
+  if IsKnownSteamApi(dst) then
     Exit;
   lib := '';
   p := Pos('\STEAMAPPS\', UpW(GameDir) + '\');
@@ -941,16 +957,25 @@ begin
     lib := Copy(GameDir, 1, p - 1);
   if lib <> '' then
     AddLib(lib);
-  src := '';
+  exact := '';
+  any := '';
   budget := 20000;
-  for i := 0 to High(SteamLibs) do
-  begin
-    src := FindSteamApi(SteamLibs[i] + '\steamapps\common', 3, budget);
-    if src <> '' then
-      Break;
-  end;
-  if (src = '') or not CopyOne(src, dst) then
-    InstallNote := L(sSteamApiNote);
+  if not ArgNoSteamSearch then
+    for i := 0 to High(SteamLibs) do
+    begin
+      FindSteamApi(SteamLibs[i] + '\steamapps\common', 3, budget, exact, any);
+      if exact <> '' then
+        Break;
+    end;
+  if (exact <> '') and CopyOne(exact, dst) then
+    Exit;
+  if FetchSteamApiFromNuGet(dst) then
+    Exit;
+  if PeMachine(dst) = $8664 then
+    Exit;
+  if (any <> '') and CopyOne(any, dst) then
+    Exit;
+  InstallNote := L(sSteamApiNote);
 end;
 
 { ======================================================= release download }
@@ -1267,6 +1292,85 @@ begin
     Result := Result + HEX[d[i] shr 4 + 1] + HEX[d[i] and 15 + 1];
 end;
 
+{ Valve's steam_api64.dll (Steamworks SDK 1.65, redistributable_bin\win64)
+  as repackaged on NuGet by Facepunch.Steamworks.Dll 1.65.0. The project does
+  not ship the dll; the package is downloaded on the player's machine and only
+  the dll with exactly this SHA-256 is installed. }
+const
+  STEAM_API_NUGET_URL = 'https://www.nuget.org/api/v2/package/Facepunch.Steamworks.Dll/1.65.0';
+  STEAM_API_NUGET_ENTRY = 'runtimes\win-x64\native\steam_api64.dll';
+  STEAM_API_SHA256 = 'e6d9bafb9a41e42fba7b21553db49f8719027af3f0deb23ff86cfc44d60e776d';
+
+function Sha256Hex(const data: RawByteString): UnicodeString;
+var
+  alg, hash: Pointer;
+  digest: array[0..31] of Byte;
+begin
+  Result := '';
+  alg := nil;
+  hash := nil;
+  if BCryptOpenAlgorithmProvider(alg, 'SHA256', nil, 0) <> 0 then
+    Exit;
+  try
+    if BCryptCreateHash(alg, hash, nil, 0, nil, 0, 0) <> 0 then
+      Exit;
+    if data <> '' then
+      BCryptHashData(hash, @data[1], Length(data), 0);
+    FillChar(digest, SizeOf(digest), 0);
+    BCryptFinishHash(hash, @digest[0], SizeOf(digest), 0);
+    BCryptDestroyHash(hash);
+    Result := HexDigest(digest);
+  finally
+    BCryptCloseAlgorithmProvider(alg, 0);
+  end;
+end;
+
+function IsKnownSteamApi(const p: UnicodeString): Boolean;
+begin
+  Result := (PeMachine(p) = $8664) and (Sha256Hex(ReadFileBytes(p, 16 shl 20)) = STEAM_API_SHA256);
+end;
+
+function FetchSteamApiFromNuGet(const dst: UnicodeString): Boolean;
+var
+  base, pkg, dir, dll: UnicodeString;
+  mem: RawByteString;
+  h: THandle;
+  written: DWORD;
+  tmp: array[0..MAX_PATH] of WideChar;
+begin
+  Result := False;
+  UpdErr := '';
+  GetTempPathW(Length(tmp), @tmp[0]);
+  base := NormPath(PWideChar(@tmp[0])) + '\OpenCossacks3-steamapi';
+  pkg := base + '\steamworks.nupkg';
+  dir := base + '\pkg';
+  if DirExistsW(base) then
+    DeleteTree(base);
+  ForceDirsW(base);
+  try
+    if not HttpGet(STEAM_API_NUGET_URL, '', mem, 0, nil, 0) then
+      Exit;
+    h := CreateFileW(PWideChar(pkg), GENERIC_WRITE, 0, nil, CREATE_ALWAYS, FILE_ATTRIBUTE_NORMAL, 0);
+    if h = INVALID_HANDLE_VALUE then
+      Exit;
+    written := 0;
+    if mem <> '' then
+      WriteFile(h, mem[1], Length(mem), written, nil);
+    CloseHandle(h);
+    if written <> DWORD(Length(mem)) then
+      Exit;
+    ForceDirsW(dir);
+    if not Unzip(pkg, dir) then
+      Exit;
+    dll := dir + '\' + STEAM_API_NUGET_ENTRY;
+    if not IsKnownSteamApi(dll) then
+      Exit;
+    Result := CopyOne(dll, dst);
+  finally
+    DeleteTree(base);
+  end;
+end;
+
 { downloads the release ZIP into %TEMP%\OpenCossacks3-update, checks its SHA-256 and unpacks it;
   returns DL_OK with the unpacked directory, DL_BAD_SHA or DL_ERROR (reason in UpdErr) }
 const
@@ -1529,6 +1633,8 @@ begin
   args := '--dir "' + GameDir + '" --lang ' + LangArg[Lang] + ' ' + extra;
   if ArgNoLaunch then
     args := args + ' --no-launch';
+  if ArgNoSteamSearch then
+    args := args + ' --no-steam-search';
   if ShellExecuteW(MainWnd, 'runas', @self_[0], PWideChar(args), PWideChar(SrcDir), SW_SHOWNORMAL) > 32 then
     DestroyWindow(MainWnd);
 end;
@@ -2812,7 +2918,9 @@ begin
     else if a = '--no-launch' then   { testing: never start the game }
       ArgNoLaunch := True
     else if a = '--no-detect' then   { testing: behave as if the game is not installed }
-      ArgNoDetect := True;
+      ArgNoDetect := True
+    else if a = '--no-steam-search' then   { testing: skip other Steam games, use NuGet }
+      ArgNoSteamSearch := True;
     Inc(i);
   end;
   LocalFree(HLOCAL(argv));

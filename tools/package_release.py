@@ -8,8 +8,9 @@ Bundles:
   - win64/oc3_mods/ bundled native script mods (when <repo-root>/oc3_mods/ exists)
   - Zero-Python INSTALL_TO_STEAM.bat and RESTORE_STEAM_ORIGINAL.bat launchers
     (built-in Windows PowerShell locates Steam, backs up original cossacks.exe,
-    copies steam_api64.dll from the user's own local Steam installation if
-    available, and installs win64/ + cossacks64.exe cleanly and reversibly)
+    copies steam_api64.dll from the user's own local Steam installation or
+    downloads Valve's copy from NuGet (SHA-256 checked), and installs win64/ +
+    cossacks64.exe cleanly and reversibly)
   - OpenCossacks3Updater.exe (optional, --installer): GUI installer that finds
     the Steam or GOG copy of Cossacks 3 (tools/build_installer.py)
   - README.txt and LICENSE
@@ -165,21 +166,63 @@ function Find-Cossacks3Dir([string]$ExplicitDir) {
     throw "Could not find Cossacks 3 Steam installation automatically. Pass -SteamDir ""C:\path\to\Cossacks 3""."
 }
 
-function Find-LocalSteamApi64([string]$TargetSteamDir) {
-    $existing = Join-Path $TargetSteamDir "win64\steam_api64.dll"
-    if ((Test-PeMachine $existing) -eq 0x8664) { return $existing }
+# Valve's steam_api64.dll of the Steamworks SDK 1.65 (the build HITMAN 3 and
+# the NuGet package below carry); preferred over any other 64-bit version.
+$KnownSteamApi64Sha256 = "E6D9BAFB9A41E42FBA7B21553DB49F8719027AF3F0DEB23FF86CFC44D60E776D"
 
+function Test-KnownSteamApi64([string]$FilePath) {
+    if ((Test-PeMachine $FilePath) -ne 0x8664) { return $false }
+    try {
+        return ((Get-FileHash -LiteralPath $FilePath -Algorithm SHA256 -ErrorAction Stop).Hash -eq $KnownSteamApi64Sha256)
+    } catch {
+        return $false
+    }
+}
+
+# 64-bit steam_api64.dll in local Steam games: Exact = Valve's known build,
+# Any = the first other 64-bit one
+function Find-LocalSteamApi64 {
+    $any = ""
     foreach ($lib in (Find-SteamRoots)) {
         $common = Join-Path $lib "steamapps\common"
         if (-not (Test-Path -LiteralPath $common)) { continue }
-        foreach ($dir in (Get-ChildItem -LiteralPath $common -Directory -ErrorAction SilentlyContinue)) {
-            $cand = Join-Path $dir.FullName "steam_api64.dll"
-            if ((Test-PeMachine $cand) -eq 0x8664) { return $cand }
+        foreach ($cand in (Get-ChildItem -LiteralPath $common -Filter "steam_api64.dll" -Recurse -Depth 3 -File -ErrorAction SilentlyContinue)) {
+            if ((Test-PeMachine $cand.FullName) -ne 0x8664) { continue }
+            if (Test-KnownSteamApi64 $cand.FullName) { return @{ Exact = $cand.FullName; Any = $any } }
+            if (-not $any) { $any = $cand.FullName }
         }
-        $deep = Get-ChildItem -LiteralPath $common -Filter "steam_api64.dll" -Recurse -Depth 3 -File -ErrorAction SilentlyContinue | Select-Object -First 1
-        if ($deep -and ((Test-PeMachine $deep.FullName) -eq 0x8664)) { return $deep.FullName }
     }
-    return ""
+    return @{ Exact = ""; Any = $any }
+}
+
+# Valve's steam_api64.dll (Steamworks SDK 1.65) as repackaged on NuGet by
+# Facepunch.Steamworks.Dll 1.65.0; installed only with exactly the known SHA-256.
+function Get-SteamApi64FromNuGet([string]$Destination) {
+    $url = "https://www.nuget.org/api/v2/package/Facepunch.Steamworks.Dll/1.65.0"
+    $tmp = Join-Path ([IO.Path]::GetTempPath()) ("oc3-steamapi-" + [Guid]::NewGuid().ToString("N"))
+    try {
+        New-Item -ItemType Directory -Force -Path $tmp | Out-Null
+        $pkg = Join-Path $tmp "steamworks.nupkg"
+        [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
+        Invoke-WebRequest -Uri $url -OutFile $pkg -UseBasicParsing -ErrorAction Stop
+        Add-Type -AssemblyName System.IO.Compression.FileSystem
+        $zip = [IO.Compression.ZipFile]::OpenRead($pkg)
+        try {
+            $entry = $zip.Entries | Where-Object { $_.FullName -eq "runtimes/win-x64/native/steam_api64.dll" } | Select-Object -First 1
+            if (-not $entry) { return $false }
+            $dll = Join-Path $tmp "steam_api64.dll"
+            [IO.Compression.ZipFileExtensions]::ExtractToFile($entry, $dll, $true)
+        } finally {
+            $zip.Dispose()
+        }
+        if (-not (Test-KnownSteamApi64 $dll)) { return $false }
+        Copy-Item -LiteralPath $dll -Destination $Destination -Force
+        return $true
+    } catch {
+        return $false
+    } finally {
+        Remove-Item -LiteralPath $tmp -Recurse -Force -ErrorAction SilentlyContinue
+    }
 }
 
 $PkgRoot = (Resolve-Path -LiteralPath (Join-Path $PSScriptRoot "..")).Path
@@ -275,13 +318,20 @@ if (Test-Path -LiteralPath $srcMods) {
     Write-Host ("[OK] Installed win64\oc3_mods\ ({0} file(s))" -f $modFiles.Count)
 }
 
-$steamApiSrc = Find-LocalSteamApi64 $GameDir
-if ($steamApiSrc) {
-    $steamApiDst = Join-Path $TargetWin64 "steam_api64.dll"
-    if ($steamApiSrc -ne $steamApiDst) {
-        Copy-Item -LiteralPath $steamApiSrc -Destination $steamApiDst -Force
-    }
-    Write-Host "[OK] Staged win64\steam_api64.dll from local Steam library"
+$steamApiDst = Join-Path $TargetWin64 "steam_api64.dll"
+$steamApi = @{ Exact = ""; Any = "" }
+if (Test-KnownSteamApi64 $steamApiDst) {
+    Write-Host "[OK] win64\steam_api64.dll is already Valve's Steamworks SDK 1.65 build"
+} elseif (($steamApi = Find-LocalSteamApi64).Exact) {
+    Copy-Item -LiteralPath $steamApi.Exact -Destination $steamApiDst -Force
+    Write-Host "[OK] Staged Valve's steam_api64.dll (Steamworks SDK 1.65) from local Steam library"
+} elseif (Get-SteamApi64FromNuGet $steamApiDst) {
+    Write-Host "[OK] Downloaded Valve's steam_api64.dll (Steamworks SDK 1.65) from NuGet, SHA-256 verified"
+} elseif ((Test-PeMachine $steamApiDst) -eq 0x8664) {
+    Write-Host "[OK] Kept the existing 64-bit win64\steam_api64.dll"
+} elseif ($steamApi.Any) {
+    Copy-Item -LiteralPath $steamApi.Any -Destination $steamApiDst -Force
+    Write-Host "[OK] Staged another 64-bit steam_api64.dll from local Steam library"
 } else {
     Write-Host "[INFO] No local 64-bit steam_api64.dll found in other Steam games."
     Write-Host "       Singleplayer and local play will run in clean offline mode."
@@ -348,8 +398,9 @@ Install with the batch file (Steam)
    - Places 64-bit OpenAL / Ogg / Vorbis DLLs and bundled native script hooks
      (win64\\oc3_mods\\) in a separate win64\\ folder (original 32-bit DLLs,
      editor.exe, modman.exe, data/, dlcs/, and mods/ are not modified).
-   - Automatically copies steam_api64.dll from your local Steam library into
-     win64\\ if another 64-bit Steam game is installed.
+   - Puts Valve's steam_api64.dll (Steamworks SDK 1.65, checked by SHA-256)
+     into win64\\: from another Steam game, else downloaded from NuGet; only
+     without both another 64-bit steam_api64.dll from your Steam games.
 4. Click Play in Steam as usual.
 
 Restore Original Steam Build
