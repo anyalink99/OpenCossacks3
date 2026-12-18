@@ -3122,6 +3122,13 @@ begin
       BoneKey := Trunc(VArr^[I].BoneIDs[0] + 0.5)
     else
       BoneKey := 0;
+    { Also split by normal octant: the two faces of thin double-sided parts
+      (flags, banners, cloth) share position and UV, and merging them made one
+      face use the other face's normal, so far LODs were lit from the wrong side. }
+    BoneKey := BoneKey * 8 +
+      Ord(VArr^[I].Norm[0] < 0.0) +
+      Ord(VArr^[I].Norm[1] < 0.0) * 2 +
+      Ord(VArr^[I].Norm[2] < 0.0) * 4;
     GX := Trunc((VArr^[I].Pos[0] - MinX) * InvCell);
     GY := Trunc((VArr^[I].Pos[1] - MinY) * InvCell);
     GZ := Trunc((VArr^[I].Pos[2] - MinZ) * InvCell);
