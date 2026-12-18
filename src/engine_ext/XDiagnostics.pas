@@ -44,7 +44,7 @@ type
 {$ENDIF}
 
 const
-  cOpenCossacks3Version = '0.4.3';
+  cOpenCossacks3Version = '0.4.4';
   cOpenCossacks3Repo    = 'anyalink99/OpenCossacks3';
 
 function DiagGetExeDirWide: UnicodeString;

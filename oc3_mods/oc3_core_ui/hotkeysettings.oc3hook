@@ -1,0 +1,15 @@
+# OpenCossacks3 Core UI: hotkey rebinding fix
+# Vanilla HotkeySettings.IsKeyAlreadySet loops "for i:=0 to gc_settings_maxhotkeycount",
+# one past the end of gTmpHotkeyArray[0..gc_settings_maxhotkeycount-1]. The 32-bit
+# executable silently read the neighbouring global; the Win64 build raises an access
+# violation, the script aborts, and the pressed key is never assigned.
+
+[hook]
+target_state = HotkeySettings
+target_file = gui/menu.inc/hotkeysettings.inc
+match_contains = for i:=0 to gc_settings_maxhotkeycount do
+replace_from = gc_settings_maxhotkeycount do
+mode = replace_substring
+---code---
+gc_settings_maxhotkeycount-1 do
+---end---

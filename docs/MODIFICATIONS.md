@@ -410,6 +410,8 @@ All modules are written in clean Object Pascal targeting both **FPC 3.2.2 (`x86_
   - Fixed the empty Saved Replays and Saved Games windows. File names returned by `OSWFindFirst` are converted to the Windows ANSI code page for the game UI, but they were joined with the UTF-8 Documents root, producing mixed-encoding paths that `FileAge` could not resolve. `FileAge` returned `-1`, `FileDateToDateTime(-1)` raised `EConvertError`, and the exception aborted the whole `ShowLoadGame` script.
   - `OSWPathToWide` and `OSWPathToSystemEncoding` now decode each path segment separately (valid UTF-8 first, Windows ANSI code page otherwise), which also fixes loading, deleting, and renaming replays and saves with Cyrillic names under localized Documents folders.
   - `UserGetProfileSaveDateByIndex`, `UserGetProfileReplayDateByIndex`, and `UserGetProfileCustomDateByIndex` now return an empty date instead of raising an exception when a file cannot be read.
+- **v0.4.4: Hotkey Rebinding Fix (`oc3_mods/oc3_core_ui/hotkeysettings.oc3hook`):**
+  - Vanilla `HotkeySettings.IsKeyAlreadySet` iterates `for i:=0 to gc_settings_maxhotkeycount`, one element past the end of `gTmpHotkeyArray[0..gc_settings_maxhotkeycount-1]`. The 32-bit executable silently read the neighbouring global, while the Win64 build raised an access violation that aborted the script, so pressed keys were never assigned. A new core UI script hook changes the loop bound to `gc_settings_maxhotkeycount-1`.
 
 ---
 
