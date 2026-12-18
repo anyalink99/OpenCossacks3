@@ -138,6 +138,12 @@ jobs:
           if ($LASTEXITCODE -ne 0) { throw "Build failed (exit $LASTEXITCODE)" }
           if (-not (Test-Path $env:EXE)) { throw 'cossacks64.exe was not produced' }
 
+      - name: Build OpenCossacks3Updater.exe
+        if: env.REBUILD == 'true'
+        run: |
+          python tools/build_installer.py --fpc-root $env:LAZARUS_DIR --output .local\build_installer\OpenCossacks3Updater.exe
+          if ($LASTEXITCODE -ne 0) { throw "Installer build failed (exit $LASTEXITCODE)" }
+
       - name: Fetch and verify runtime DLLs
         if: env.REBUILD == 'true'
         run: |
@@ -149,7 +155,7 @@ jobs:
       - name: Package release ZIP
         if: env.REBUILD == 'true'
         run: |
-          python tools/package_release.py --version $env:TAG --exe $env:EXE --runtime-dir .local/runtime_win64 --out-dir .local/release
+          python tools/package_release.py --version $env:TAG --exe $env:EXE --runtime-dir .local/runtime_win64 --installer .local\build_installer\OpenCossacks3Updater.exe --out-dir .local/release
           if ($LASTEXITCODE -ne 0) { throw 'Packaging failed' }
 
       - name: Prepare release text
@@ -175,7 +181,8 @@ jobs:
           }
           if ($env:REBUILD -eq 'true') {
             $zip = ".local\release\OpenCossacks3-Win64-$env:TAG.zip"
-            gh release upload $env:TAG $zip "$zip.sha256" --repo $env:GITHUB_REPOSITORY --clobber
+            $installer = '.local\build_installer\OpenCossacks3Updater.exe'
+            gh release upload $env:TAG $zip "$zip.sha256" $installer --repo $env:GITHUB_REPOSITORY --clobber
             if ($LASTEXITCODE -ne 0) { throw 'gh release upload failed' }
           }
 

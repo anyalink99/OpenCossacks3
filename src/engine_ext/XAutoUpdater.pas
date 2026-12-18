@@ -1029,6 +1029,8 @@ begin
     '  if (-not (Test-Path -LiteralPath $DstParent)) { New-Item -ItemType Directory -Path $DstParent -Force | Out-Null }' + NL +
     '  Copy-Item -LiteralPath $_.FullName -Destination $DstFile -Force' + NL +
     '}' + NL +
+    '$SrcInstaller = Join-Path $PayloadRoot ''OpenCossacks3Updater.exe''' + NL +
+    'if (Test-Path -LiteralPath $SrcInstaller) { Copy-Item -LiteralPath $SrcInstaller -Destination (Join-Path $DstWin64 ''OpenCossacks3Updater.exe'') -Force -ErrorAction SilentlyContinue }' + NL +
     '' + NL +
     'Set-Location -LiteralPath $ExeDir' + NL +
     'Start-Process -FilePath $DstExe -WorkingDirectory $ExeDir' + NL +
@@ -1085,6 +1087,42 @@ begin
     CloseHandle(PI.hProcess);
     Result := True;
   end;
+end;
+
+{ Hands the update over to <ExeDir>\win64\OpenCossacks3Updater.exe when the installer
+  left a copy there: it downloads the release, waits for the game to close, installs it
+  and starts the game again. Without that copy the built-in script below is used. }
+function LaunchInstallerHandoff: Boolean;
+var
+  ExeDirW, DirW, InstallerW, CmdLineW: UnicodeString;
+  SI: TStartupInfoW;
+  PI: TProcessInformation;
+begin
+  Result := False;
+  ExeDirW := DiagGetExeDirWide;
+  if ExeDirW = '' then
+    Exit;
+  InstallerW := ExeDirW + 'win64\OpenCossacks3Updater.exe';
+  if GetFileAttributesW(PWideChar(InstallerW)) = DWORD($FFFFFFFF) then
+    Exit;
+  DirW := ExeDirW;
+  if (DirW <> '') and (DirW[Length(DirW)] = '\') then
+    SetLength(DirW, Length(DirW) - 1);
+  CmdLineW := '"' + InstallerW + '" --update --dir "' + DirW + '"';
+  UniqueString(CmdLineW);
+  FillChar(SI, SizeOf(SI), 0);
+  SI.cb := SizeOf(SI);
+  FillChar(PI, SizeOf(PI), 0);
+  if CreateProcessW(nil, PWideChar(CmdLineW), nil, nil, False, 0, nil,
+       PWideChar(DirW), SI, PI) then
+  begin
+    CloseHandle(PI.hThread);
+    CloseHandle(PI.hProcess);
+    Result := True;
+  end
+  else
+    DiagLog('UPDATER', 'Installer hand-off failed (error ' +
+      AnsiString(IntToStr(GetLastError)) + '), using the built-in updater');
 end;
 
 procedure SetErrorState(const Msg: AnsiString);
@@ -1506,6 +1544,15 @@ begin
       Exit;
     if (GSnap.AssetUrl = '') or (GSnap.State in [usDownloading, usReadyToApply]) then
       Exit;
+    if LaunchInstallerHandoff then
+    begin
+      GSnap.State := usReadyToApply;
+      GSnap.DownloadPercent := 100;
+      GShouldExitProcess := True;
+      DiagLog('UPDATER', 'Update handed over to OpenCossacks3Updater.exe; exiting');
+      DiagFlushLog;
+      Exit;
+    end;
     GDownloadInProgress := True;
     GSnap.State := usDownloading;
     GSnap.DownloadPercent := 0;

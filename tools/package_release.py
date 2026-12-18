@@ -10,6 +10,8 @@ Bundles:
     (built-in Windows PowerShell locates Steam, backs up original cossacks.exe,
     copies steam_api64.dll from the user's own local Steam installation if
     available, and installs win64/ + cossacks64.exe cleanly and reversibly)
+  - OpenCossacks3Updater.exe (optional, --installer): GUI installer that finds
+    the Steam or GOG copy of Cossacks 3 (tools/build_installer.py)
   - README.txt and LICENSE
 
 Proprietary Valve binaries (steam_api64.dll) and Cossacks 3 game assets are
@@ -321,8 +323,24 @@ Native 64-bit Windows build of the OpenCossacks3 Object Pascal engine.
 Requires a legitimate Steam or GOG installation of Cossacks 3.
 No game assets, scripts, music, or Valve binaries are included.
 
-Quick Install (Steam)
----------------------
+Quick Install (Steam or GOG)
+----------------------------
+1. Close Cossacks 3 if it is running.
+2. Extract this ZIP to any temporary folder.
+3. Double-click OpenCossacks3Updater.exe. It finds your Steam or GOG copy of
+   Cossacks 3 (or lets you choose the folder), backs up the original
+   cossacks.exe and installs OpenCossacks3. Run it again to update or to
+   restore the original executable.
+4. Start Cossacks 3 from Steam or GOG as usual.
+
+The installer keeps a copy of itself in the game's win64 directory. When the
+game finds a new release, it starts that copy, which downloads the release,
+installs it and starts the game again. OpenCossacks3Updater.exe is also
+published on its own on the release page: run alone, it downloads this ZIP
+from GitHub and installs it.
+
+Install with the batch file (Steam)
+-----------------------------------
 1. Close Cossacks 3 if it is running.
 2. Extract this ZIP to any temporary folder.
 3. Double-click INSTALL_TO_STEAM.bat.
@@ -336,7 +354,8 @@ Quick Install (Steam)
 
 Restore Original Steam Build
 ----------------------------
-Double-click RESTORE_STEAM_ORIGINAL.bat (or verify game files in Steam).
+Run OpenCossacks3Updater.exe and click "Restore original", or double-click
+RESTORE_STEAM_ORIGINAL.bat (or verify game files in Steam).
 
 In-Game Controls
 ----------------
@@ -361,6 +380,7 @@ def main() -> int:
     parser.add_argument("--runtime-dir", type=Path, default=DEFAULT_RUNTIME_DIR, help="Path to 64-bit audio DLLs")
     parser.add_argument("--oc3-mods-dir", type=Path, default=DEFAULT_OC3_MODS_DIR, help="Path to bundled oc3_mods directory")
     parser.add_argument("--out-dir", type=Path, default=DEFAULT_OUT_DIR, help="Output directory for release ZIP")
+    parser.add_argument("--installer", type=Path, default=None, help="Path to OpenCossacks3Updater.exe (optional)")
     args = parser.parse_args()
 
     if not args.exe.is_file() or pe_machine(args.exe) != 0x8664:
@@ -372,6 +392,10 @@ def main() -> int:
         if not p.is_file() or pe_machine(p) != 0x8664:
             print(f"[ERROR] Missing or non-64-bit runtime DLL: {p}", file=sys.stderr)
             return 1
+
+    if args.installer is not None and (not args.installer.is_file() or pe_machine(args.installer) != 0x8664):
+        print(f"[ERROR] Valid 64-bit installer not found at {args.installer}", file=sys.stderr)
+        return 1
 
     args.out_dir.mkdir(parents=True, exist_ok=True)
     zip_name = f"OpenCossacks3-Win64-{args.version}.zip"
@@ -401,6 +425,11 @@ def main() -> int:
                 zf.write(src_file, arcname)
         else:
             print(f"[INFO] No bundled oc3_mods/ folder at {args.oc3_mods_dir}; packaging without win64/oc3_mods/.")
+        if args.installer is not None:
+            zf.write(args.installer, "OpenCossacks3Updater.exe")
+            # also under win64/: the in-game updater of older versions copies only
+            # cossacks64.exe and win64/, this way the game gets the installer too
+            zf.write(args.installer, "win64/OpenCossacks3Updater.exe")
         zf.writestr("INSTALL_TO_STEAM.bat", INSTALL_BAT_CONTENT)
         zf.writestr("RESTORE_STEAM_ORIGINAL.bat", RESTORE_BAT_CONTENT)
         zf.writestr("README.txt", build_readme_txt(args.version))

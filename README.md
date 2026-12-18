@@ -4,12 +4,18 @@
 
 **Standalone Open-Source Win64 & Win32 Object Pascal Engine for *Cossacks 3***
 
-[![Latest Release](https://img.shields.io/badge/Release-v0.4.4-2ea043?style=flat-square)](https://github.com/anyalink99/OpenCossacks3/releases/latest)
+[![Latest Release](https://img.shields.io/github/v/release/anyalink99/OpenCossacks3?style=flat-square&label=Release&color=2ea043)](https://github.com/anyalink99/OpenCossacks3/releases/latest)
 [![Platform](https://img.shields.io/badge/Platform-Windows%20x64%20%2F%20x86-0078d4?style=flat-square)](#download--play)
 [![Compilers](https://img.shields.io/badge/Compilers-FPC%203.2.2%20%2B%20Lazarus%20%7C%20Delphi%207-8957e5?style=flat-square)](docs/BUILDING.md)
 [![Base Recovery](https://img.shields.io/badge/Base%20Recovery-100.000%25%20byte--exact-2ea043?style=flat-square)](docs/ACT1_ARCHIVE.md)
 [![UI Locales](https://img.shields.io/badge/UI%20Locales-11%20languages-1f6feb?style=flat-square)](docs/FAQ.md)
 [![License](https://img.shields.io/badge/License-MIT-d29922?style=flat-square)](LICENSE)
+
+<br>
+
+[![Download for Windows](https://img.shields.io/github/v/release/anyalink99/OpenCossacks3?style=for-the-badge&label=Download%20for%20Windows&color=2ea043)](https://github.com/anyalink99/OpenCossacks3/releases/latest/download/OpenCossacks3Updater.exe)
+
+**Download, run, click Install.** It finds your Steam or GOG copy of *Cossacks 3* by itself.
 
 </div>
 
@@ -23,7 +29,11 @@
 
 You need a legally owned Steam or GOG copy of *Cossacks 3* for the game assets. No Python installation or compiler is required to play a prebuilt release.
 
-1. Download **`OpenCossacks3-Win64-v0.4.4.zip`** from the [Latest GitHub Release](https://github.com/anyalink99/OpenCossacks3/releases/latest) (see [`docs/MODIFICATIONS.md`](docs/MODIFICATIONS.md) for the complete changelog).
+**Quick install:** download [`OpenCossacks3Updater.exe`](https://github.com/anyalink99/OpenCossacks3/releases/latest/download/OpenCossacks3Updater.exe), run it and click **Install**. It finds your Steam or GOG copy of *Cossacks 3*, downloads the latest release, backs up the original `cossacks.exe` and installs OpenCossacks3. Run it again to update or to restore the original executable; the game also uses it to install future updates.
+
+**Manual install from the ZIP:**
+
+1. Download the **`OpenCossacks3-Win64-vX.Y.Z.zip`** archive from the [Latest GitHub Release](https://github.com/anyalink99/OpenCossacks3/releases/latest) (see [`docs/MODIFICATIONS.md`](docs/MODIFICATIONS.md) for the complete changelog).
 2. Close *Cossacks 3* if it is running and extract the ZIP to a temporary folder.
 3. Double-click **`INSTALL_TO_STEAM.bat`** inside the extracted folder.
    - Backs up your original 32-bit `cossacks.exe` to `cossacks.exe.steam_backup`.
@@ -105,7 +115,7 @@ python tools/bench_engine.py --win64 --quick
 | Topic | Document |
 | --- | --- |
 | **Player FAQ** | [`docs/FAQ.md`](docs/FAQ.md) |
-| **Latest Release Notes (v0.4.0)** | [GitHub Releases](https://github.com/anyalink99/OpenCossacks3/releases/latest) \| [`docs/RELEASE_v0.2.0.md`](docs/RELEASE_v0.2.0.md) \| [`docs/RELEASE_v0.1.0.md`](docs/RELEASE_v0.1.0.md) |
+| **Latest Release Notes** | [GitHub Releases](https://github.com/anyalink99/OpenCossacks3/releases/latest) \| [`docs/RELEASE_v0.2.0.md`](docs/RELEASE_v0.2.0.md) \| [`docs/RELEASE_v0.1.0.md`](docs/RELEASE_v0.1.0.md) |
 | **Building & Sandbox Testing** | [`docs/BUILDING.md`](docs/BUILDING.md) \| [`docs/SANDBOX_TESTING.md`](docs/SANDBOX_TESTING.md) |
 | **Complete Engine Changelog** | [`docs/MODIFICATIONS.md`](docs/MODIFICATIONS.md) |
 | **Engine & 64-bit Architecture** | [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) \| [`docs/PERFORMANCE_AND_FEATURES.md`](docs/PERFORMANCE_AND_FEATURES.md) |
