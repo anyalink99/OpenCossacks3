@@ -76,8 +76,9 @@ type
     FSimPoolTailIdx: Integer;
     FSimPoolPrepIdx: Integer;
     {$IFNDEF LINUX}
-    FPrevSimPos: TAffineVector;
-    FPrevSimPosValid: Boolean;
+    FVisVel: TAffineVector;
+    FVisVelTime: Double;
+    FVisVelMaxDt: Single;
     {$ENDIF}
     {$ENDIF}
     constructor Create(AOwner: TComponent); override; // @addr $7C3458 @slot $2C
@@ -111,6 +112,9 @@ type
     procedure DoRenderMatPool(var RCI: TRenderContextInfo); // @addr $7C4798
     {$IFDEF FPC}
     procedure SyncInactiveForMatPool(const Times: TProgressTimes);
+    {$IFNDEF LINUX}
+    procedure UpdateVisualExtrapolationVelocity(OldX, OldY, OldZ: Single; const OldTime, NewTime: Double); inline;
+    {$ENDIF}
     {$ENDIF}
     procedure DoRenderMeshPool(var RCI: TRenderContextInfo; Distance2: Single); // @addr $7C48B4
     procedure ExecuteStateByIndex(Index: Integer); // @addr $7CA4F8
@@ -690,8 +694,9 @@ begin
   FSimPoolTailIdx := -1;
   FSimPoolPrepIdx := -1;
   {$IFNDEF LINUX}
-  FPrevSimPos := NullVector;
-  FPrevSimPosValid := False;
+  FVisVel := NullVector;
+  FVisVelTime := 0.0;
+  FVisVelMaxDt := 0.0;
   {$ENDIF}
   {$ENDIF}
   FLastStateTime := 0;
@@ -1239,6 +1244,41 @@ begin
     DoSyncAnimation;
   end;
 end;
+
+{$IFNDEF LINUX}
+procedure TXGameObject.UpdateVisualExtrapolationVelocity(OldX, OldY, OldZ: Single; const OldTime, NewTime: Double); inline;
+var
+  Dt, InvDt, DX, DY, DZ, D2, MaxDt: Single;
+begin
+  if (FMoveData = DefaultTrackPoint) or (FMoveData.FMode = mmNone) then
+  begin
+    FVisVelMaxDt := 0.0;
+    Exit;
+  end;
+  Dt := NewTime - OldTime;
+  if (Dt >= 0.004) and (Dt <= 0.25) then
+  begin
+    DX := FPosition.FCoords[0] - OldX;
+    DY := FPosition.FCoords[1] - OldY;
+    DZ := FPosition.FCoords[2] - OldZ;
+    D2 := DX * DX + DY * DY + DZ * DZ;
+    if (D2 > 1e-7) and (D2 < 4.0) then
+    begin
+      InvDt := 1.0 / Dt;
+      FVisVel[0] := DX * InvDt;
+      FVisVel[1] := DY * InvDt;
+      FVisVel[2] := DZ * InvDt;
+      FVisVelTime := NewTime;
+      MaxDt := Dt * 0.90;
+      if MaxDt > 0.075 then
+        MaxDt := 0.075;
+      FVisVelMaxDt := MaxDt;
+      Exit;
+    end;
+  end;
+  FVisVelMaxDt := 0.0;
+end;
+{$ENDIF}
 {$ENDIF}
 
 { @routine $7C48B4 TXGameObject_DoRenderMeshPool }
@@ -1340,6 +1380,10 @@ var
   SMProp: TXStateMachineProperty;
   Machine: TXStateMachine;
   Interval: Integer;
+  {$IFDEF FAST_UNIT_RESPONSE_WIN64}
+  OldX, OldY, OldZ: Single;
+  OldStateTime: Double;
+  {$ENDIF}
   {$ENDIF}
 begin
   if FActive and (Times.NewTime > FLastStateTime) then
@@ -1366,12 +1410,15 @@ begin
     end;
     FHeightUpdated := False;
     {$IFDEF FAST_UNIT_RESPONSE_WIN64}
-    FPrevSimPos[0] := FPosition.FCoords[0];
-    FPrevSimPos[1] := FPosition.FCoords[1];
-    FPrevSimPos[2] := FPosition.FCoords[2];
-    FPrevSimPosValid := True;
+    OldX := FPosition.FCoords[0];
+    OldY := FPosition.FCoords[1];
+    OldZ := FPosition.FCoords[2];
+    OldStateTime := FLastStateTime;
     {$ENDIF}
     DoMovementProgress(Times, False);
+    {$IFDEF FAST_UNIT_RESPONSE_WIN64}
+    UpdateVisualExtrapolationVelocity(OldX, OldY, OldZ, OldStateTime, Times.NewTime);
+    {$ENDIF}
     DoFastProgressBehavioursEffects(Self, Times);
     FLastStateTime := Times.NewTime;
     {$ELSE}
@@ -1388,12 +1435,6 @@ begin
         end;
       end;
     FHeightUpdated := False;
-    {$IFDEF FAST_UNIT_RESPONSE_WIN64}
-    FPrevSimPos[0] := FPosition.FCoords[0];
-    FPrevSimPos[1] := FPosition.FCoords[1];
-    FPrevSimPos[2] := FPosition.FCoords[2];
-    FPrevSimPosValid := True;
-    {$ENDIF}
     DoMovementProgress(Times, False);
     DoProgressBehavioursEffects(Times);
     FLastStateTime := Times.NewTime;
@@ -1995,6 +2036,10 @@ var
   SMProp: TXStateMachineProperty;
   Machine: TXStateMachine;
   Interval: Integer;
+  {$IFDEF FAST_UNIT_RESPONSE_WIN64}
+  OldX, OldY, OldZ: Single;
+  OldStateTime: Double;
+  {$ENDIF}
 begin
   Result := SIMPOOL_TAIL_NONE;
   if FActive and (Times.NewTime > FLastStateTime) then
@@ -2089,21 +2134,29 @@ begin
     end;
     if FActive and (Times.NewTime > FLastStateTime) then
     begin
-      {$IFDEF FAST_UNIT_RESPONSE_WIN64}
-      FPrevSimPos[0] := FPosition.FCoords[0];
-      FPrevSimPos[1] := FPosition.FCoords[1];
-      FPrevSimPos[2] := FPosition.FCoords[2];
-      FPrevSimPosValid := True;
-      {$ENDIF}
       if CanRunIsolatedSimTail then
-        Result := SIMPOOL_TAIL_ISOLATED_IDLE
+      begin
+        {$IFDEF FAST_UNIT_RESPONSE_WIN64}
+        FVisVelMaxDt := 0.0;
+        {$ENDIF}
+        Result := SIMPOOL_TAIL_ISOLATED_IDLE;
+      end
       else
       begin
         { Moving / fighting / active unit: apply movement on main thread in exact order
           (using parallel MovePrep results when valid), then offload animation & matrix
           recomputation to Phase 2 parallel workers whenever no callback crosses on this tick. }
         FHeightUpdated := False;
+        {$IFDEF FAST_UNIT_RESPONSE_WIN64}
+        OldX := FPosition.FCoords[0];
+        OldY := FPosition.FCoords[1];
+        OldZ := FPosition.FCoords[2];
+        OldStateTime := FLastStateTime;
+        {$ENDIF}
         DoMovementProgressWithPrep(Times, True, Prep);
+        {$IFDEF FAST_UNIT_RESPONSE_WIN64}
+        UpdateVisualExtrapolationVelocity(OldX, OldY, OldZ, OldStateTime, Times.NewTime);
+        {$ENDIF}
         if FActive and (Times.NewTime > FLastStateTime) then
         begin
           if HasNoActiveBehavioursOrEffects and (FActor <> nil) then
@@ -2292,10 +2345,7 @@ begin
     end;
     FHeightUpdated := False;
     {$IFDEF FAST_UNIT_RESPONSE_WIN64}
-    FPrevSimPos[0] := FPosition.FCoords[0];
-    FPrevSimPos[1] := FPosition.FCoords[1];
-    FPrevSimPos[2] := FPosition.FCoords[2];
-    FPrevSimPosValid := True;
+    FVisVelMaxDt := 0.0;
     {$ENDIF}
     DoMovementProgress(Times, True);
     if not TryFastThreadSafeAnimProgress(Times, FastCurrentIntervalFactor) then
@@ -2314,12 +2364,6 @@ begin
       end;
     end;
     FHeightUpdated := False;
-    {$IFDEF FAST_UNIT_RESPONSE_WIN64}
-    FPrevSimPos[0] := FPosition.FCoords[0];
-    FPrevSimPos[1] := FPosition.FCoords[1];
-    FPrevSimPos[2] := FPosition.FCoords[2];
-    FPrevSimPosValid := True;
-    {$ENDIF}
     DoMovementProgress(Times, True);
     DoFastFrameAnimationProgress(Times);
     DoProgressBehavioursEffects(Times);
@@ -2363,10 +2407,7 @@ begin
     end;
     FHeightUpdated := False;
     {$IFDEF FAST_UNIT_RESPONSE_WIN64}
-    FPrevSimPos[0] := FPosition.FCoords[0];
-    FPrevSimPos[1] := FPosition.FCoords[1];
-    FPrevSimPos[2] := FPosition.FCoords[2];
-    FPrevSimPosValid := True;
+    FVisVelMaxDt := 0.0;
     {$ENDIF}
     DoMovementProgress(Times, True);
     DoFastProgressBehavioursEffects(Self, Times);
@@ -2383,12 +2424,6 @@ begin
       end;
     end;
     FHeightUpdated := False;
-    {$IFDEF FAST_UNIT_RESPONSE_WIN64}
-    FPrevSimPos[0] := FPosition.FCoords[0];
-    FPrevSimPos[1] := FPosition.FCoords[1];
-    FPrevSimPos[2] := FPosition.FCoords[2];
-    FPrevSimPosValid := True;
-    {$ENDIF}
     DoMovementProgress(Times, True);
     DoProgressBehavioursEffects(Times);
     FLastStateTime := Times.NewTime;

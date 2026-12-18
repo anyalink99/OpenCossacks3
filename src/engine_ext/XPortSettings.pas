@@ -156,6 +156,7 @@ var
   gSimDecoupleActive: Boolean = False;
   gSimDecoupleAlpha: Single = 1.0;
   gSimDecoupleExtraAnimSec: Single = 0.0;
+  gSimDecoupleRenderTime: Double = 0.0;
   {$ENDIF}
   {$ENDIF}
 

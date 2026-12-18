@@ -5716,27 +5716,26 @@ begin
 end;
 
 procedure ApplyVisualDecouplePosOffset(Obj: TXGameObject; var ModelMat: TMatrix;
-  DecoupleAlphaMinus1: Single); inline;
+  const RenderTime: Double); inline;
 var
   MotionObj: TXGameObject;
-  DX, DY, DZ, D2: Single;
+  Elapsed: Single;
 begin
-  if (Obj = nil) or (DecoupleAlphaMinus1 = 0.0) then
+  if Obj = nil then
     Exit;
   MotionObj := Obj;
   if (not Obj.FActive) and (Obj.FParent <> nil) and (Obj.FParent is TXGameObject) then
     MotionObj := TXGameObject(Obj.FParent);
-  if MotionObj.FPrevSimPosValid then
+  if MotionObj.FVisVelMaxDt > 0.0 then
   begin
-    DX := MotionObj.FPosition.FCoords[0] - MotionObj.FPrevSimPos[0];
-    DY := MotionObj.FPosition.FCoords[1] - MotionObj.FPrevSimPos[1];
-    DZ := MotionObj.FPosition.FCoords[2] - MotionObj.FPrevSimPos[2];
-    D2 := DX * DX + DY * DY + DZ * DZ;
-    if (D2 > 1e-7) and (D2 < 4.0) then
+    Elapsed := RenderTime - MotionObj.FVisVelTime;
+    if Elapsed > 0.0 then
     begin
-      ModelMat[3, 0] := ModelMat[3, 0] + DX * DecoupleAlphaMinus1;
-      ModelMat[3, 1] := ModelMat[3, 1] + DY * DecoupleAlphaMinus1;
-      ModelMat[3, 2] := ModelMat[3, 2] + DZ * DecoupleAlphaMinus1;
+      if Elapsed > MotionObj.FVisVelMaxDt then
+        Elapsed := MotionObj.FVisVelMaxDt;
+      ModelMat[3, 0] := ModelMat[3, 0] + MotionObj.FVisVel[0] * Elapsed;
+      ModelMat[3, 1] := ModelMat[3, 1] + MotionObj.FVisVel[1] * Elapsed;
+      ModelMat[3, 2] := ModelMat[3, 2] + MotionObj.FVisVel[2] * Elapsed;
     end;
   end;
 end;
@@ -6212,7 +6211,7 @@ type
     TotalVisibleSkinned: Integer;
     AutoSkinnedLod: Boolean;
     DecoupleActive: Boolean;
-    DecoupleAlphaMinus1: Single;
+    DecoupleRenderTime: Double;
     DecoupleExtraAnimSec: Single;
     ProgressTimes: TProgressTimes;
     CamPos: TVector;
@@ -6551,7 +6550,8 @@ var
   CachePoseFrame, CachePoseFollowing, CachePoseQuant, CachePoseRow, PoseRow: Integer;
   AnimDetailMode, UnitLodMode, FastGraphicsMode, TotalVisibleSkinned: Integer;
   Dist2, BoundsDiag, CacheBoundsDiag, SX, SY, SZ, Scale2, Radius, NewDelta, Remainder, RenderFrameDelta, ProjScale, TimeFactorMs: Single;
-  DecoupleAlphaMinus1, DecoupleExtraAnimSec: Single;
+  DecoupleExtraAnimSec: Single;
+  DecoupleRenderTime: Double;
   D, CustColor, DefaultCustColor, CacheDynCust: TVector;
   SavedCulling: TOSWVisibilityCulling;
   PartIsIdentity, IgnoreMaterials, IsPrinting, HasDynUniforms, HasDefaultCustColor, DispatchHighlights, AutoSkinnedLod, DecoupleActive: Boolean;
@@ -6580,7 +6580,7 @@ begin
   TotalVisibleSkinned := Ctx^.TotalVisibleSkinned;
   AutoSkinnedLod := Ctx^.AutoSkinnedLod;
   DecoupleActive := Ctx^.DecoupleActive;
-  DecoupleAlphaMinus1 := Ctx^.DecoupleAlphaMinus1;
+  DecoupleRenderTime := Ctx^.DecoupleRenderTime;
   DecoupleExtraAnimSec := Ctx^.DecoupleExtraAnimSec;
 
   CacheColMaster := nil;
@@ -7009,8 +7009,8 @@ begin
       LodLevel, Frame, Following, QuantStep, UseBillboard);
 
     Slot^.ModelMat := MatPtr^;
-    if DecoupleActive and (DecoupleAlphaMinus1 <> 0.0) then
-      ApplyVisualDecouplePosOffset(Obj, Slot^.ModelMat, DecoupleAlphaMinus1);
+    if DecoupleActive then
+      ApplyVisualDecouplePosOffset(Obj, Slot^.ModelMat, DecoupleRenderTime);
     Slot^.CustColor := CustColor;
     Slot^.Master := Master;
     Slot^.Skinned := Skinned;
@@ -7081,7 +7081,8 @@ var
   AnimDetailMode, UnitLodMode, FastGraphicsMode, TotalVisibleSkinned: Integer;
   CamX, CamY, CamZ, DX, DY, DZ, Dist2, BoundsDiag, CacheBoundsDiag, Scale2: Single;
   NewDelta, Remainder, RenderFrameDelta, ProjScale, TimeFactorMs: Single;
-  DecoupleAlphaMinus1, DecoupleExtraAnimSec: Single;
+  DecoupleExtraAnimSec: Single;
+  DecoupleRenderTime: Double;
   CustColor, DefaultCustColor, CacheDynCust: TVector;
   ProgressTimes: TProgressTimes;
   PartIsIdentity, IgnoreMaterials, IsPrinting, HasDynUniforms, HasDefaultCustColor, DispatchHighlights, AutoSkinnedLod, DecoupleActive: Boolean;
@@ -7108,7 +7109,7 @@ begin
   TotalVisibleSkinned := Ctx^.TotalVisibleSkinned;
   AutoSkinnedLod := Ctx^.AutoSkinnedLod;
   DecoupleActive := Ctx^.DecoupleActive;
-  DecoupleAlphaMinus1 := Ctx^.DecoupleAlphaMinus1;
+  DecoupleRenderTime := Ctx^.DecoupleRenderTime;
   DecoupleExtraAnimSec := Ctx^.DecoupleExtraAnimSec;
   ProgressTimes := Ctx^.ProgressTimes;
   CamX := Ctx^.CamPos[0];
@@ -7505,8 +7506,8 @@ begin
       First, Last, Skinned.FrameCount, TotalVisibleSkinned,
       LodLevel, Frame, Following, QuantStep, UseBillboard);
 
-    if DecoupleActive and (DecoupleAlphaMinus1 <> 0.0) then
-      ApplyVisualDecouplePosOffset(Obj, WorkMat, DecoupleAlphaMinus1);
+    if DecoupleActive then
+      ApplyVisualDecouplePosOffset(Obj, WorkMat, DecoupleRenderTime);
 
     Slot^.ModelMat := WorkMat;
     Slot^.CustColor := CustColor;
@@ -7634,7 +7635,7 @@ begin
       Obj.RebuildMatrix;
     WorkMat := Obj.FMatrix^;
     if gSimDecoupleActive and (not RCI.IgnoreMaterials) and (RCI.DrawState <> dsPrinting) then
-      ApplyVisualDecouplePosOffset(Obj, WorkMat, gSimDecoupleAlpha - 1.0);
+      ApplyVisualDecouplePosOffset(Obj, WorkMat, gSimDecoupleRenderTime);
     Result := TrySubmitSkinnedProxyForInstancing(
       RCI, Obj.FActor, WorkMat, Child.FViewDistance,
       HasCustColor, CustColor, ProjScale, TimeFactor,
@@ -7845,7 +7846,7 @@ begin
       Obj.RebuildMatrix;
     WorkMat := Obj.FMatrix^;
     if gSimDecoupleActive and (not RCI.IgnoreMaterials) and (RCI.DrawState <> dsPrinting) then
-      ApplyVisualDecouplePosOffset(Obj, WorkMat, gSimDecoupleAlpha - 1.0);
+      ApplyVisualDecouplePosOffset(Obj, WorkMat, gSimDecoupleRenderTime);
     Result := TrySubmitProxyForInstancing(
       RCI, Obj.FActor, WorkMat, Child.FViewDistance,
       UseCustomShader, TexId, AlphaTest, TwoSided, HasCustColor, CustColor);
@@ -8094,7 +8095,7 @@ begin
       PrepCtx.TotalVisibleSkinned := TotalVisSkinned;
       PrepCtx.AutoSkinnedLod := gPortSettings.AutoSkinnedLod;
       PrepCtx.DecoupleActive := gSimDecoupleActive and (not RCI.IgnoreMaterials) and (RCI.DrawState <> dsPrinting);
-      PrepCtx.DecoupleAlphaMinus1 := gSimDecoupleAlpha - 1.0;
+      PrepCtx.DecoupleRenderTime := gSimDecoupleRenderTime;
       if PrepCtx.DecoupleActive then
         PrepCtx.DecoupleExtraAnimSec := gSimDecoupleExtraAnimSec
       else
@@ -9571,7 +9572,8 @@ var
   CanInstance, UseCustomShader, UseSkinnedInstancing, AnyInstanced, AnySkinnedInstanced, AnyFallback, TwoSided, HasCustColor, BindUV: Boolean;
   HasDynUniforms, HasDefaultCustColor, DispatchHighlights, DecoupleActive: Boolean;
   TexId, InstProgram, InstSkinnedProgram: Cardinal;
-  AlphaTest, CamProjScale, TimeFactor, Dist2, DX, DY, DZ, DecoupleAlphaMinus1: Single;
+  AlphaTest, CamProjScale, TimeFactor, Dist2, DX, DY, DZ: Single;
+  DecoupleRenderTime: Double;
   InstViewLoc, InstProjLoc, InstVertColLoc, InstCustColLoc, InstCustColIdx: Integer;
   InstBoneTexLoc, InstBoneTexInvSizeLoc, FlushedBatches, TotalVisSkinned: Integer;
   ActiveLightShader: TXLightShader;
@@ -9619,8 +9621,8 @@ var
         DY := RCI.CameraPosition[1] - PosPtr^[1];
         DZ := RCI.CameraPosition[2] - PosPtr^[2];
         Dist2 := DX * DX + DY * DY + DZ * DZ;
-        if DecoupleActive and (DecoupleAlphaMinus1 <> 0.0) then
-          ApplyVisualDecouplePosOffset(AObj, WorkMat, DecoupleAlphaMinus1);
+        if DecoupleActive then
+          ApplyVisualDecouplePosOffset(AObj, WorkMat, DecoupleRenderTime);
         if UseSkinnedInstancing then
           SubmitRes := TrySubmitSkinnedProxyForInstancing(
             RCI, AObj.FActor, WorkMat, Dist2, False, CustColor, CamProjScale, TimeFactor,
@@ -9655,8 +9657,8 @@ var
               DY := RCI.CameraPosition[1] - PosPtr^[1];
               DZ := RCI.CameraPosition[2] - PosPtr^[2];
               Dist2 := DX * DX + DY * DY + DZ * DZ;
-              if DecoupleActive and (DecoupleAlphaMinus1 <> 0.0) then
-                ApplyVisualDecouplePosOffset(AObj, WorkMat, DecoupleAlphaMinus1);
+              if DecoupleActive then
+                ApplyVisualDecouplePosOffset(AObj, WorkMat, DecoupleRenderTime);
               if UseSkinnedInstancing then
                 SubmitRes := TrySubmitSkinnedProxyForInstancing(
                   RCI, AObj.FActor, WorkMat, Dist2, HasCustColor, CustColor, CamProjScale, TimeFactor,
@@ -9682,8 +9684,8 @@ var
           DY := RCI.CameraPosition[1] - PosPtr^[1];
           DZ := RCI.CameraPosition[2] - PosPtr^[2];
           Dist2 := DX * DX + DY * DY + DZ * DZ;
-          if DecoupleActive and (DecoupleAlphaMinus1 <> 0.0) then
-            ApplyVisualDecouplePosOffset(AObj, WorkMat, DecoupleAlphaMinus1);
+          if DecoupleActive then
+            ApplyVisualDecouplePosOffset(AObj, WorkMat, DecoupleRenderTime);
           if UseSkinnedInstancing then
             SubmitRes := TrySubmitSkinnedProxyForInstancing(
               RCI, AObj.FActor, WorkMat, Dist2, HasCustColor, CustColor, CamProjScale, TimeFactor,
@@ -9850,7 +9852,7 @@ begin
     ProgressTimes.NewTime := 0;
   end;
   DecoupleActive := gSimDecoupleActive and (not RCI.IgnoreMaterials) and (RCI.DrawState <> dsPrinting);
-  DecoupleAlphaMinus1 := gSimDecoupleAlpha - 1.0;
+  DecoupleRenderTime := gSimDecoupleRenderTime;
   if UseSkinnedInstancing and gPortSettings.MtInstancePrep and (ObjCount >= 128) and (FramePoolWorkerCount > 0) then
   begin
     GpuInstancerEnsureFrameReady;
@@ -9877,7 +9879,7 @@ begin
     PrepCtx.TotalVisibleSkinned := TotalVisSkinned;
     PrepCtx.AutoSkinnedLod := gPortSettings.AutoSkinnedLod;
     PrepCtx.DecoupleActive := DecoupleActive;
-    PrepCtx.DecoupleAlphaMinus1 := DecoupleAlphaMinus1;
+    PrepCtx.DecoupleRenderTime := DecoupleRenderTime;
     if DecoupleActive then
       PrepCtx.DecoupleExtraAnimSec := gSimDecoupleExtraAnimSec
     else
