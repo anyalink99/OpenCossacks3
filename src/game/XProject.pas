@@ -334,7 +334,7 @@ implementation
   {$ENDIF}
 {$ENDIF}
 
-uses XLanManager, XLan, XSeasonType, OSWKeyboard, OSWUtils, XHardwareUtils, XPattern, dsBase, XGameObject, Math, StrUtils, OSWOpenGL, OSWState, XMath, XTerrainBorders, XWorld, XButton, XTile, XMiniMap, XPHDR, XHighlight, XLODActor, XLODActorLibrary, XMaterialLibraryInterface, XStateMachine, DDS, OSWFileOSM, OSWTexture, OSWFullScreenViewer, OSWScreen, XWater, XLightShader, XShadowMap, XHorizonRender, XTopology, XParticleFX, OSWApplicationFileIO, SysUtils, OSWFileStream, XHash, XDMScript, XGroupDataViewer, OSWSound, XFont, XProgressBarCollection, XMapCover, debug, XLightPatterns, XArrowBrush, XStretchBrush, OSWCrossPlatform, XMisc{$IFDEF FPC}{$IFNDEF LINUX}, OSWGui, OSWVectorFileObjects, XAssetCache, XPortSettings, XReplayLiveOverlay, XNativeSettingsInjector, XScriptJIT64, XReplayScrubber, XBuiltinMods, XLiveModSwitcher, XScriptPerfTelemetry, XGPUInstancer, XDiagnostics, XAutoUpdater, XScriptModHooks{$IFDEF CPUX86_64}, XSteamStub64{$ENDIF}{$ENDIF}{$ENDIF};
+uses XLanManager, XLan, XSeasonType, OSWKeyboard, OSWUtils, XHardwareUtils, XPattern, dsBase, XGameObject, Math, StrUtils, OSWOpenGL, OSWState, XMath, XTerrainBorders, XWorld, XButton, XTile, XMiniMap, XPHDR, XHighlight, XLODActor, XLODActorLibrary, XMaterialLibraryInterface, XStateMachine, DDS, OSWFileOSM, OSWTexture, OSWFullScreenViewer, OSWScreen, XWater, XLightShader, XShadowMap, XHorizonRender, XTopology, XParticleFX, OSWApplicationFileIO, SysUtils, OSWFileStream, XHash, XDMScript, XGroupDataViewer, OSWSound, XFont, XProgressBarCollection, XMapCover, debug, XLightPatterns, XArrowBrush, XStretchBrush, OSWCrossPlatform, XMisc{$IFDEF FPC}{$IFNDEF LINUX}, OSWGui, OSWVectorFileObjects, XAssetCache, XPortSettings, XReplayLiveOverlay, XNativeSettingsInjector, XScriptJIT64, XReplayScrubber, XBuiltinMods, XLiveModSwitcher, XScriptPerfTelemetry, XGPUInstancer, XDiagnostics, XAutoUpdater, XScriptModHooks, XDisplayModern{$IFDEF CPUX86_64}, XSteamStub64{$ENDIF}{$ENDIF}{$ENDIF};
 
 var
   gLastLoadingProgressPumpMs: {$IFDEF FPC}QWord{$ELSE}DWORD{$ENDIF} = 0;
@@ -4640,6 +4640,34 @@ begin
 end;
 { @end $717B7C }
 
+{$IFDEF FPC}{$IFNDEF LINUX}
+{ Leaving (borderless) fullscreen keeps the form at full screen size, so the
+  newly added caption and frame stuck out past the screen edges. Give it a sane
+  restored size centered in the monitor work area and maximize it, matching the
+  windowed-mode startup state. }
+procedure FitWindowedFormToWorkArea(Form: TForm);
+var
+  Info: TDisplayMonitorInfo;
+  Work: TRect;
+  W, H: Integer;
+begin
+  if (Form = nil) or not Form.HandleAllocated then Exit;
+  if GetMonitorInfoForWindow(Form.Handle, Info) and
+     (Info.WorkArea.Right > Info.WorkArea.Left) and (Info.WorkArea.Bottom > Info.WorkArea.Top) then
+    Work := Info.WorkArea
+  else if not SystemParametersInfo(SPI_GETWORKAREA, 0, @Work, 0) then
+    Work := Rect(0, 0, GetSystemMetrics(SM_CXSCREEN), GetSystemMetrics(SM_CYSCREEN));
+  W := Work.Right - Work.Left;
+  H := Work.Bottom - Work.Top;
+  if W > 1280 then W := 1280;
+  if H > 768 then H := 768;
+  ShowWindow(Form.Handle, SW_RESTORE);
+  Form.SetBounds(Work.Left + ((Work.Right - Work.Left) - W) div 2,
+    Work.Top + ((Work.Bottom - Work.Top) - H) div 2, W, H);
+  ShowWindow(Form.Handle, SW_MAXIMIZE);
+end;
+{$ENDIF}{$ENDIF}
+
 { @routine $717B9C TXProject_SwitchToDisplayMode }
 procedure TXProject.SwitchToDisplayMode(Mode: TXDisplayMode);
 {$IFNDEF EDITOR}
@@ -4666,6 +4694,9 @@ begin
         TForm(FViewer.GetForm).BorderIcons := [biSystemMenu, biMinimize, biMaximize];
         {$IFDEF LINUX}TForm(FViewer.GetForm).WindowState := wsMaximized;{$ENDIF}
         FViewer.SetViewerMode(vmWindow);
+        {$IFDEF FPC}{$IFNDEF LINUX}
+        FitWindowedFormToWorkArea(TForm(FViewer.GetForm));
+        {$ENDIF}{$ENDIF}
       end
       else {$IFNDEF LINUX}if Mode = dmWindowFullScreen then{$ENDIF}
       begin
