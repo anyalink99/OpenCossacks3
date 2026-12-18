@@ -66,7 +66,7 @@ target_state = EventSettings
 match_contains = case tag of
 mode = before_line
 ---code---
-   if (tag=910) or (tag=911) then
+   if (tag=910) or (tag=911) or (tag=912) then
    begin
       gInterface.settings := tag;
       gint_gui_sliderhnd := 0;
@@ -203,7 +203,7 @@ target_state = EventSettings
 match_contains = cTagDefault : begin
 mode = after_line
 ---code---
-         if (gInterface.settings=910) then
+         if (gInterface.settings=910) or (gInterface.settings=912) then
          begin
             OC3_ResetPortSettings;
             ExecuteState(showstate);

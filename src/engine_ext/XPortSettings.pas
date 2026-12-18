@@ -60,9 +60,14 @@ const
   cAnimDetailBalanced = 1;
   cAnimDetailMinimal  = 2;
 
-  cUnitLodVanilla    = 0;
-  cUnitLodAggressive = 1;
-  cUnitLodBillboards = 2;
+  cUnitLodVeryHigh   = 0;
+  cUnitLodHigh       = 1;
+  cUnitLodMedium     = 2;
+  cUnitLodLow        = 3;
+  { Backward-compatible aliases }
+  cUnitLodVanilla    = cUnitLodVeryHigh;
+  cUnitLodAggressive = cUnitLodHigh;
+  cUnitLodBillboards = cUnitLodLow;
 
   cFastGraphicsNormal = 0;
   cFastGraphicsFast   = 1;
@@ -115,9 +120,9 @@ type
     FastParserAndIO: Boolean;            { default True }
     FastMinimap: Boolean;                { default True }
     FastPathAndSpatial: Boolean;         { default True }
-    AnimDetailMode: Integer;             { 0 = Full, 1 = Balanced, 2 = Minimal; default 0 }
-    UnitLodMode: Integer;                { 0 = Vanilla, 1 = Aggressive LOD, 2 = 2D Billboards; default 1 }
-    FastGraphicsMode: Integer;           { 0 = Normal, 1 = Fast, 2 = Ultra Compressed; default 0 }
+    AnimDetailMode: Integer;             { 0 = High, 1 = Medium, 2 = Low; default 0 }
+    UnitLodMode: Integer;                { 0 = Very High, 1 = High, 2 = Medium, 3 = Low (2D Far); default 1 }
+    FastGraphicsMode: Integer;           { 0 = High, 1 = Medium, 2 = Low; default 0 }
     AutoCheckUpdates: Boolean;           { default True }
     AutoApplyUpdates: Boolean;           { default False }
   end;
@@ -342,7 +347,7 @@ begin
   S.ShadowUpdateInterval := NormalizeShadowUpdateInterval(S.ShadowUpdateInterval);
   S.ModFpsHud := True;
   S.AnimDetailMode := ClampInt(S.AnimDetailMode, cAnimDetailFull, cAnimDetailMinimal);
-  S.UnitLodMode := ClampInt(S.UnitLodMode, cUnitLodVanilla, cUnitLodBillboards);
+  S.UnitLodMode := ClampInt(S.UnitLodMode, cUnitLodVeryHigh, cUnitLodLow);
   S.FastGraphicsMode := ClampInt(S.FastGraphicsMode, cFastGraphicsNormal, cFastGraphicsUltra);
 end;
 
@@ -407,7 +412,7 @@ begin
         S.IdleMovementFastPath := True;
         S.ShadowUpdateInterval := 2;
         S.AnimDetailMode := cAnimDetailBalanced;
-        S.UnitLodMode := cUnitLodBillboards;
+        S.UnitLodMode := cUnitLodMedium;
         S.FastGraphicsMode := cFastGraphicsFast;
       end;
     cPerfPresetUltraFast:
@@ -425,7 +430,7 @@ begin
         S.IdleMovementFastPath := True;
         S.ShadowUpdateInterval := 2;
         S.AnimDetailMode := cAnimDetailMinimal;
-        S.UnitLodMode := cUnitLodBillboards;
+        S.UnitLodMode := cUnitLodLow;
         S.FastGraphicsMode := cFastGraphicsUltra;
       end;
     cPerfPresetVanilla:
@@ -482,22 +487,22 @@ begin
 
   if AllPerfOn and (not FastShadowsOn) and
      (S.AnimDetailMode = cAnimDetailFull) and
-     (S.UnitLodMode = cUnitLodAggressive) and
+     (S.UnitLodMode = cUnitLodHigh) and
      (S.FastGraphicsMode = cFastGraphicsNormal) then
     Result := cPerfPresetMaxFps
   else if AllPerfOn and FastShadowsOn and
           (S.AnimDetailMode = cAnimDetailBalanced) and
-          (S.UnitLodMode = cUnitLodBillboards) and
+          (S.UnitLodMode = cUnitLodMedium) and
           (S.FastGraphicsMode = cFastGraphicsFast) then
     Result := cPerfPresetMegaBattle
   else if AllPerfOn and FastShadowsOn and
           (S.AnimDetailMode = cAnimDetailMinimal) and
-          (S.UnitLodMode = cUnitLodBillboards) and
+          (S.UnitLodMode = cUnitLodLow) and
           (S.FastGraphicsMode = cFastGraphicsUltra) then
     Result := cPerfPresetUltraFast
   else if AllPerfOff and (not FastShadowsOn) and
           (S.AnimDetailMode = cAnimDetailFull) and
-          (S.UnitLodMode = cUnitLodVanilla) and
+          (S.UnitLodMode = cUnitLodVeryHigh) and
           (S.FastGraphicsMode = cFastGraphicsNormal) then
     Result := cPerfPresetVanilla
   else

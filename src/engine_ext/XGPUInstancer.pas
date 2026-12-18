@@ -281,7 +281,9 @@ type
     UVMaxV: Single;
     BillW: Single;
     BillH: Single;
+    CenterX: Single;
     CenterY: Single;
+    CenterZ: Single;
   end;
 
   { Runtime VRAM-only 1024x1024 GL_RGBA8 FBO impostor atlas (16x16 = 256 slots of 64x64) }
@@ -316,7 +318,8 @@ type
     procedure BeginFrame;
     function FindSlot(MeshPtr: Pointer; GroupIdx: Integer; TextureId: Cardinal): PGpuBillboardSlot;
     function BakeSlot(MeshEntry: PGpuSkinnedMeshEntry; TextureId: Cardinal; AlphaTest: Single;
-      PoseRow: Integer; BoneTexId: Cardinal; BoneTexHeight: Integer): PGpuBillboardSlot;
+      PoseRow: Integer; BoneTexId: Cardinal; BoneTexHeight: Integer;
+      const SampleModelMatrix: TMatrix): PGpuBillboardSlot;
     procedure InvalidateMesh(MeshPtr: Pointer);
     procedure DestroyGL(CanGL: Boolean);
     procedure DropGLNoGL;
@@ -4652,7 +4655,8 @@ end;
 
 function TGpuBillboardAtlas.BakeSlot(MeshEntry: PGpuSkinnedMeshEntry;
   TextureId: Cardinal; AlphaTest: Single;
-  PoseRow: Integer; BoneTexId: Cardinal; BoneTexHeight: Integer): PGpuBillboardSlot;
+  PoseRow: Integer; BoneTexId: Cardinal; BoneTexHeight: Integer;
+  const SampleModelMatrix: TMatrix): PGpuBillboardSlot;
 var
   SlotIdx, I, CellX, CellY, HashPos: Integer;
   PrevFBO, PrevProg, PrevArrBuf, PrevElemBuf, PrevActiveTex, PrevTex0, PrevTex6: Integer;
@@ -4662,8 +4666,8 @@ var
   PrevDepthMask, PrevDepthTest, PrevBlend, PrevCullFace, PrevAlphaTest, PrevScissorTest: ByteBool;
   BindTex: Cardinal;
   UseBonesNow: Boolean;
-  CX, CY, CZ, HalfW, HalfH, HalfD, Len, InvLen: Single;
-  Fwd, Right, Up: TAffineVector;
+  CX, CY, CZ, HalfW, HalfH, HalfD, Len, InvLen, DotP: Single;
+  LocalUp, HorizA, HorizB, Fwd, Right, Up: TAffineVector;
   CornerX, CornerY, CornerZ, PR, PU, PF: Single;
   BakeView, BakeProj: TMatrix;
   Slot: PGpuBillboardSlot;
@@ -4690,30 +4694,86 @@ begin
     end;
   if SlotIdx < 0 then Exit;
 
-  { Build isometric orthographic camera matching Cossacks 3 RTS viewing angle }
+  { Derive the model's true local Up axis from SampleModelMatrix so Z-up 3dsMax
+    meshes and Y-up meshes BOTH bake strictly upright (never lying flat).
+    World.Y = M[0,1]*x + M[1,1]*y + M[2,1]*z + M[3,1]. }
   CX := 0.5 * (MeshEntry^.BoundsMin[0] + MeshEntry^.BoundsMax[0]);
   CY := 0.5 * (MeshEntry^.BoundsMin[1] + MeshEntry^.BoundsMax[1]);
   CZ := 0.5 * (MeshEntry^.BoundsMin[2] + MeshEntry^.BoundsMax[2]);
 
-  Fwd[0] := -0.55; Fwd[1] := -0.58; Fwd[2] := -0.60;
+  LocalUp[0] := SampleModelMatrix[0, 1];
+  LocalUp[1] := SampleModelMatrix[1, 1];
+  LocalUp[2] := SampleModelMatrix[2, 1];
+  Len := Sqrt(LocalUp[0] * LocalUp[0] + LocalUp[1] * LocalUp[1] + LocalUp[2] * LocalUp[2]);
+  if Len > 1e-5 then
+  begin
+    InvLen := 1.0 / Len;
+    LocalUp[0] := LocalUp[0] * InvLen;
+    LocalUp[1] := LocalUp[1] * InvLen;
+    LocalUp[2] := LocalUp[2] * InvLen;
+  end
+  else
+  begin
+    LocalUp[0] := 0.0; LocalUp[1] := 1.0; LocalUp[2] := 0.0;
+  end;
+
+  { Build orthonormal horizontal basis (HorizA, HorizB) perpendicular to LocalUp }
+  HorizA[0] := SampleModelMatrix[0, 2];
+  HorizA[1] := SampleModelMatrix[1, 2];
+  HorizA[2] := SampleModelMatrix[2, 2];
+  DotP := HorizA[0] * LocalUp[0] + HorizA[1] * LocalUp[1] + HorizA[2] * LocalUp[2];
+  HorizA[0] := HorizA[0] - LocalUp[0] * DotP;
+  HorizA[1] := HorizA[1] - LocalUp[1] * DotP;
+  HorizA[2] := HorizA[2] - LocalUp[2] * DotP;
+  Len := Sqrt(HorizA[0] * HorizA[0] + HorizA[1] * HorizA[1] + HorizA[2] * HorizA[2]);
+  if Len < 1e-5 then
+  begin
+    if Abs(LocalUp[0]) < 0.9 then
+    begin
+      HorizA[0] := 1.0; HorizA[1] := 0.0; HorizA[2] := 0.0;
+    end
+    else
+    begin
+      HorizA[0] := 0.0; HorizA[1] := 0.0; HorizA[2] := 1.0;
+    end;
+    DotP := HorizA[0] * LocalUp[0] + HorizA[1] * LocalUp[1] + HorizA[2] * LocalUp[2];
+    HorizA[0] := HorizA[0] - LocalUp[0] * DotP;
+    HorizA[1] := HorizA[1] - LocalUp[1] * DotP;
+    HorizA[2] := HorizA[2] - LocalUp[2] * DotP;
+    Len := Sqrt(HorizA[0] * HorizA[0] + HorizA[1] * HorizA[1] + HorizA[2] * HorizA[2]);
+  end;
+  InvLen := 1.0 / Len;
+  HorizA[0] := HorizA[0] * InvLen; HorizA[1] := HorizA[1] * InvLen; HorizA[2] := HorizA[2] * InvLen;
+
+  { HorizB = Cross(LocalUp, HorizA) }
+  HorizB[0] := LocalUp[1] * HorizA[2] - LocalUp[2] * HorizA[1];
+  HorizB[1] := LocalUp[2] * HorizA[0] - LocalUp[0] * HorizA[2];
+  HorizB[2] := LocalUp[0] * HorizA[1] - LocalUp[1] * HorizA[0];
+
+  { Canonical 3/4 RTS camera looking slightly down (-LocalUp) and from front-side }
+  Fwd[0] := -0.68 * HorizA[0] - 0.36 * HorizB[0] - 0.63 * LocalUp[0];
+  Fwd[1] := -0.68 * HorizA[1] - 0.36 * HorizB[1] - 0.63 * LocalUp[1];
+  Fwd[2] := -0.68 * HorizA[2] - 0.36 * HorizB[2] - 0.63 * LocalUp[2];
   Len := Sqrt(Fwd[0] * Fwd[0] + Fwd[1] * Fwd[1] + Fwd[2] * Fwd[2]);
   InvLen := 1.0 / Len;
   Fwd[0] := Fwd[0] * InvLen; Fwd[1] := Fwd[1] * InvLen; Fwd[2] := Fwd[2] * InvLen;
 
-  { Right = Normalize(Cross(Fwd, WorldUp(0,1,0))) = Normalize((-Fwd.z, 0, Fwd.x)) }
-  Right[0] := -Fwd[2]; Right[1] := 0.0; Right[2] := Fwd[0];
-  Len := Sqrt(Right[0] * Right[0] + Right[2] * Right[2]);
+  { Right = Normalize(Cross(Fwd, LocalUp)) }
+  Right[0] := Fwd[1] * LocalUp[2] - Fwd[2] * LocalUp[1];
+  Right[1] := Fwd[2] * LocalUp[0] - Fwd[0] * LocalUp[2];
+  Right[2] := Fwd[0] * LocalUp[1] - Fwd[1] * LocalUp[0];
+  Len := Sqrt(Right[0] * Right[0] + Right[1] * Right[1] + Right[2] * Right[2]);
   if Len < 1e-5 then
   begin
-    Right[0] := 1.0; Right[1] := 0.0; Right[2] := 0.0;
+    Right[0] := HorizB[0]; Right[1] := HorizB[1]; Right[2] := HorizB[2];
   end
   else
   begin
     InvLen := 1.0 / Len;
-    Right[0] := Right[0] * InvLen; Right[2] := Right[2] * InvLen;
+    Right[0] := Right[0] * InvLen; Right[1] := Right[1] * InvLen; Right[2] := Right[2] * InvLen;
   end;
 
-  { Up = Cross(Right, Fwd) }
+  { Up = Cross(Right, Fwd) -- aligned with +LocalUp so unit stands upright }
   Up[0] := Right[1] * Fwd[2] - Right[2] * Fwd[1];
   Up[1] := Right[2] * Fwd[0] - Right[0] * Fwd[2];
   Up[2] := Right[0] * Fwd[1] - Right[1] * Fwd[0];
@@ -4922,7 +4982,9 @@ begin
   Slot^.UVMaxV := (CellY + GPU_BILLBOARD_CELL_SIZE - 0.5) / GPU_BILLBOARD_ATLAS_SIZE;
   Slot^.BillW := HalfW * 2.0;
   Slot^.BillH := HalfH * 2.0;
+  Slot^.CenterX := CX;
   Slot^.CenterY := CY;
+  Slot^.CenterZ := CZ;
 
   HashPos := Integer(HashSlotKey(Slot^.MeshPtr, Slot^.GroupIdx, Slot^.TextureId) and 511);
   while FHashSlots[HashPos] >= 0 do
@@ -5228,7 +5290,8 @@ begin
     gGL.glGetFloatv(GI_GL_MODELVIEW_MATRIX, @ViewMat);
     gGL.glGetFloatv(GI_GL_PROJECTION_MATRIX, @ProjMat);
 
-    { Extract camera right/up from ViewMat rows; blend up with world +Y for RTS stability }
+    { Extract screen-aligned camera right/up from ViewMat rows so baked 3/4
+      RTS impostors always face the camera cleanly without flattening into the ground }
     CamRight[0] := ViewMat[0, 0];
     CamRight[1] := ViewMat[1, 0];
     CamRight[2] := ViewMat[2, 0];
@@ -5245,9 +5308,9 @@ begin
       CamRight[0] := 1.0; CamRight[1] := 0.0; CamRight[2] := 0.0;
     end;
 
-    CamUp[0] := ViewMat[0, 1] * 0.65;
-    CamUp[1] := ViewMat[1, 1] * 0.65 + 0.35;
-    CamUp[2] := ViewMat[2, 1] * 0.65;
+    CamUp[0] := ViewMat[0, 1];
+    CamUp[1] := ViewMat[1, 1];
+    CamUp[2] := ViewMat[2, 1];
     Len := Sqrt(CamUp[0] * CamUp[0] + CamUp[1] * CamUp[1] + CamUp[2] * CamUp[2]);
     if Len > 1e-5 then
     begin
@@ -6747,62 +6810,59 @@ procedure GpuInstancerAdjustSkinnedLodAndPose(
   out UseBillboard: Boolean);
 var
   EffAnimMode, EffUnitLod, Span, Step: Integer;
-  SafeDist2, SafeScale2, ProjPx2, AdjProjPx2, BillDist2: Single;
+  SafeDist2, SafeScale2, ProjPx2, AdjProjPx2, BillPx2: Single;
 begin
   UseBillboard := False;
+  if FastGraphicsMode < 0 then ; { kept in signature for ABI compatibility; UnitLod/AnimDetail are independent }
   if IsPrinting then
   begin
     LodLevel := 0;
     Exit;
   end;
 
-  { 1. Geometric LOD & 2D Billboard tier selection }
+  { 1. Geometric LOD & 2D Billboard tier selection (strictly controlled by UnitLodMode,
+       never secretly overridden by FastGraphicsMode):
+       0 = Very High (Full 3D LOD0 always, no billboards)
+       1 = High (Smooth 3D LOD, no billboards)
+       2 = Medium (Earlier 3D LOD, no billboards)
+       3 = Low (Earlier 3D LOD + vertical 2D billboards ONLY when unit is tiny on screen) }
   EffUnitLod := UnitLodMode;
-  if (FastGraphicsMode >= 2) and (EffUnitLod < 2) then
-    EffUnitLod := 2;
+  if EffUnitLod < 0 then EffUnitLod := 0
+  else if EffUnitLod > 3 then EffUnitLod := 3;
 
-  if (EffUnitLod <= 0) and (not AutoSkinnedLod) then
-    LodLevel := 0
-  else if EffUnitLod <= 0 then
-    { UnitLodMode = 0 (Vanilla): disable auto-LOD downshifts }
+  if (EffUnitLod = 0) or (not AutoSkinnedLod) then
     LodLevel := 0
   else
   begin
-    { UnitLodMode = 1 (Aggressive LOD) or 2 (2D Billboards):
-      Tighten geometric LOD switch distances by ~40% (0.60^2 = 0.36). }
     if Scale2 < 1e-6 then SafeScale2 := 1.0 else SafeScale2 := Scale2;
     if Dist2 < 1.0 then SafeDist2 := 1.0 else SafeDist2 := Dist2;
     ProjPx2 := (BoundsDiag * BoundsDiag * SafeScale2 * ProjScale * ProjScale) / SafeDist2;
-    AdjProjPx2 := ProjPx2 * 0.36;
-    if AdjProjPx2 >= 7225.0 then
+
+    if EffUnitLod = 1 then
+      AdjProjPx2 := ProjPx2
+    else
+      AdjProjPx2 := ProjPx2 * 0.45;
+
+    if AdjProjPx2 >= 8100.0 then
       LodLevel := 0
     else if AdjProjPx2 >= 2500.0 then
       LodLevel := 1
-    else if AdjProjPx2 >= 900.0 then
+    else if AdjProjPx2 >= 784.0 then
       LodLevel := 2
     else
       LodLevel := 3;
     if IgnoreMaterials and (LodLevel < 3) then
       Inc(LodLevel);
 
-    { 2D Billboard distance cutoff (never during shadow depth pass) }
-    if (EffUnitLod >= 2) and (not IgnoreMaterials) then
+    { 2D Billboard screen-size cutoff (never on close/normal zoom, never in shadow pass):
+      Only switch when unit's projected screen size drops below ~28px (or ~32px at 2500+ units). }
+    if (EffUnitLod >= 3) and (not IgnoreMaterials) then
     begin
-      if FastGraphicsMode >= 2 then
-      begin
-        if TotalVisibleSkinnedUnits > 1500 then
-          BillDist2 := 400.0   { 20.0^2 }
-        else
-          BillDist2 := 784.0;  { 28.0^2 }
-      end
+      if TotalVisibleSkinnedUnits > 2500 then
+        BillPx2 := 1024.0   { 32px }
       else
-      begin
-        if TotalVisibleSkinnedUnits > 2500 then
-          BillDist2 := 1024.0  { 32.0^2 }
-        else
-          BillDist2 := 2304.0; { 48.0^2 }
-      end;
-      if Dist2 > BillDist2 then
+        BillPx2 := 784.0;   { 28px }
+      if ProjPx2 < BillPx2 then
       begin
         UseBillboard := True;
         LodLevel := 3; { Graceful fallback if FBO unsupported or bake budget full }
@@ -6810,10 +6870,11 @@ begin
     end;
   end;
 
-  { 2. Simplified Animations (pose bucket quantization & distant idle freeze) }
+  { 2. Simplified Animations (strictly controlled by AnimDetailMode):
+       0 = High (Full animations)
+       1 = Medium (Balanced quantization at distance)
+       2 = Low (Minimal quantization + distant idle freeze) }
   EffAnimMode := AnimDetailMode;
-  if (FastGraphicsMode >= 2) and (EffAnimMode < 2) then
-    EffAnimMode := 2;
 
   if EffAnimMode <= 0 then
     Exit;
@@ -6916,29 +6977,33 @@ procedure BuildBillboardInstanceFromSlot(Slot: PGpuBillboardSlot;
   const ModelMatrix: TMatrix; HasCustColor: Boolean; const CustColor: TVector;
   out OutInst: TGpuBillboardInstanceData);
 var
-  SX, SY, FlipX: Single;
+  ScaleU, FlipX: Single;
 begin
-  SX := Sqrt(ModelMatrix[0, 0] * ModelMatrix[0, 0] +
-             ModelMatrix[0, 1] * ModelMatrix[0, 1] +
-             ModelMatrix[0, 2] * ModelMatrix[0, 2]);
-  SY := Sqrt(ModelMatrix[1, 0] * ModelMatrix[1, 0] +
-             ModelMatrix[1, 1] * ModelMatrix[1, 1] +
-             ModelMatrix[1, 2] * ModelMatrix[1, 2]);
-  if SX < 1e-4 then SX := 1.0;
-  if SY < 1e-4 then SY := 1.0;
+  ScaleU := Sqrt(ModelMatrix[0, 0] * ModelMatrix[0, 0] +
+                 ModelMatrix[0, 1] * ModelMatrix[0, 1] +
+                 ModelMatrix[0, 2] * ModelMatrix[0, 2]);
+  if ScaleU < 1e-4 then ScaleU := 1.0;
 
   if (ModelMatrix[0, 0] + ModelMatrix[0, 2]) < 0.0 then
     FlipX := -1.0
   else
     FlipX := 1.0;
 
-  OutInst.WorldPosAndScale[0] := ModelMatrix[3, 0];
-  OutInst.WorldPosAndScale[1] := ModelMatrix[3, 1] + Slot^.CenterY * SY;
-  OutInst.WorldPosAndScale[2] := ModelMatrix[3, 2];
+  { Transform the local mesh AABB center by the full ModelMatrix so billboards
+    sit accurately centered over their ground position / selection circle. }
+  OutInst.WorldPosAndScale[0] :=
+    ModelMatrix[0, 0] * Slot^.CenterX + ModelMatrix[1, 0] * Slot^.CenterY +
+    ModelMatrix[2, 0] * Slot^.CenterZ + ModelMatrix[3, 0];
+  OutInst.WorldPosAndScale[1] :=
+    ModelMatrix[0, 1] * Slot^.CenterX + ModelMatrix[1, 1] * Slot^.CenterY +
+    ModelMatrix[2, 1] * Slot^.CenterZ + ModelMatrix[3, 1];
+  OutInst.WorldPosAndScale[2] :=
+    ModelMatrix[0, 2] * Slot^.CenterX + ModelMatrix[1, 2] * Slot^.CenterY +
+    ModelMatrix[2, 2] * Slot^.CenterZ + ModelMatrix[3, 2];
   OutInst.WorldPosAndScale[3] := 1.0;
 
-  OutInst.SizeAndFlip[0] := Slot^.BillW * SX;
-  OutInst.SizeAndFlip[1] := Slot^.BillH * SY;
+  OutInst.SizeAndFlip[0] := Slot^.BillW * ScaleU;
+  OutInst.SizeAndFlip[1] := Slot^.BillH * ScaleU;
   OutInst.SizeAndFlip[2] := FlipX;
   if HasCustColor then OutInst.SizeAndFlip[3] := 1.0 else OutInst.SizeAndFlip[3] := 0.0;
 
@@ -7010,7 +7075,7 @@ begin
     end;
 
     Slot := gBillboardAtlas.BakeSlot(MeshEntry, TextureId, AlphaTest,
-      PoseRow, BoneTexId, BoneTexH);
+      PoseRow, BoneTexId, BoneTexH, ModelMatrix);
     if Slot = nil then
       Exit;
   end;
@@ -7555,45 +7620,51 @@ begin
   { 8. Verify 2D billboard payload size, batcher, and LOD/AnimDetail/FastGraphics adjustment rules }
   if SizeOf(TGpuBillboardInstanceData) <> GPU_BILLBOARD_INST_SIZE then Exit;
 
-  { Vanilla UnitLodMode=0 disables auto-LOD downshifts }
+  { UnitLodMode=0 (Very High) keeps full 3D LOD0 without billboards }
   AdjLod := 2; AdjFrame := 15; AdjFollowing := 16; AdjQuant := 12;
   GpuInstancerAdjustSkinnedLodAndPose(0, 0, 0, True, False, False, False,
     900.0, 2.0, 1.0, 1480.0, 0, 60, 100, 100,
     AdjLod, AdjFrame, AdjFollowing, AdjQuant, AdjUseBill);
   if (AdjLod <> 0) or AdjUseBill or (AdjFrame <> 15) or (AdjQuant <> 12) then Exit;
 
-  { Balanced AnimDetailMode=1 quantizes distant unit (>22) and zeroes QuantStep }
+  { AnimDetailMode=1 (Medium) quantizes distant unit (>22) and zeroes QuantStep; UnitLodMode=2 (Medium) uses 3D LOD only }
   AdjLod := 0; AdjFrame := 17; AdjFollowing := 18; AdjQuant := 16;
-  GpuInstancerAdjustSkinnedLodAndPose(1, 1, 0, True, False, False, False,
+  GpuInstancerAdjustSkinnedLodAndPose(1, 2, 0, True, False, False, False,
     625.0, 2.0, 1.0, 1480.0, 0, 60, 100, 100,
     AdjLod, AdjFrame, AdjFollowing, AdjQuant, AdjUseBill);
   if (AdjQuant <> 0) or (AdjFollowing <> AdjFrame) or AdjUseBill or (AdjLod < 1) then Exit;
 
-  { Minimal AnimDetailMode=2 freezes idle standing unit beyond Dist > 18 to First }
+  { AnimDetailMode=2 (Low) freezes idle standing unit beyond Dist > 18 to First }
   AdjLod := 0; AdjFrame := 27; AdjFollowing := 28; AdjQuant := 8;
   GpuInstancerAdjustSkinnedLodAndPose(2, 1, 0, True, False, False, True,
     400.0, 2.0, 1.0, 1480.0, 10, 50, 100, 100,
     AdjLod, AdjFrame, AdjFollowing, AdjQuant, AdjUseBill);
   if (AdjFrame <> 10) or (AdjFollowing <> 10) or (AdjQuant <> 0) then Exit;
 
-  { UnitLodMode=2 enables billboards beyond Dist > 48 (or > 32 when > 2500 units) }
+  { UnitLodMode=3 (Low / 2D Far) stays 3D on normal zoom (Dist=55 -> ~54px) and switches to 2D only far out (Dist=120 -> ~24.7px < 28px) }
   AdjLod := 0; AdjFrame := 5; AdjFollowing := 6; AdjQuant := 4;
-  GpuInstancerAdjustSkinnedLodAndPose(0, 2, 0, True, False, False, False,
-    2500.0, 2.0, 1.0, 1480.0, 0, 60, 100, 500,
+  GpuInstancerAdjustSkinnedLodAndPose(0, 3, 0, True, False, False, False,
+    3025.0, 2.0, 1.0, 1480.0, 0, 60, 100, 500,
+    AdjLod, AdjFrame, AdjFollowing, AdjQuant, AdjUseBill);
+  if AdjUseBill then Exit;
+
+  AdjLod := 0; AdjFrame := 5; AdjFollowing := 6; AdjQuant := 4;
+  GpuInstancerAdjustSkinnedLodAndPose(0, 3, 0, True, False, False, False,
+    14400.0, 2.0, 1.0, 1480.0, 0, 60, 100, 500,
     AdjLod, AdjFrame, AdjFollowing, AdjQuant, AdjUseBill);
   if (not AdjUseBill) or (AdjLod <> 3) then Exit;
 
-  { FastGraphicsMode=2 auto-enables billboards beyond Dist > 28 (or > 20 when > 1500 units) }
-  AdjLod := 0; AdjFrame := 25; AdjFollowing := 26; AdjQuant := 10;
+  { FastGraphicsMode=2 never secretly forces billboards when UnitLodMode=0 }
+  AdjLod := 2; AdjFrame := 25; AdjFollowing := 26; AdjQuant := 10;
   GpuInstancerAdjustSkinnedLodAndPose(0, 0, 2, True, False, False, True,
-    841.0, 2.0, 1.0, 1480.0, 5, 50, 100, 100,
+    14400.0, 2.0, 1.0, 1480.0, 5, 50, 100, 100,
     AdjLod, AdjFrame, AdjFollowing, AdjQuant, AdjUseBill);
-  if (not AdjUseBill) or (AdjFrame <> 5) or (AdjQuant <> 0) then Exit;
+  if AdjUseBill or (AdjLod <> 0) or (AdjFrame <> 25) then Exit;
 
   { Shadow pass (IgnoreMaterials=True) never submits 2D billboards }
   AdjLod := 0; AdjFrame := 5; AdjFollowing := 5; AdjQuant := 0;
-  GpuInstancerAdjustSkinnedLodAndPose(2, 2, 2, True, False, True, False,
-    2500.0, 2.0, 1.0, 1480.0, 0, 60, 100, 3000,
+  GpuInstancerAdjustSkinnedLodAndPose(2, 3, 2, True, False, True, False,
+    14400.0, 2.0, 1.0, 1480.0, 0, 60, 100, 3000,
     AdjLod, AdjFrame, AdjFollowing, AdjQuant, AdjUseBill);
   if AdjUseBill then Exit;
 

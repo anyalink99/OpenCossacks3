@@ -101,7 +101,7 @@ const
   { 11-Language Localization Tables (en, ru, uk, de, fr, pl, es, it, cs, po, tu)
     Stored as raw UTF-8 bytes and converted at runtime to the exact Windows ANSI
     code page expected by Cossacks 3 bitmap fonts (CP1251/1250/1254/1252). }
-  cOC3LocTable: array[0..81] of TOC3LocEntry = (
+  cOC3LocTable: array[0..90] of TOC3LocEntry = (
     (Key: 'tab.engine'; Text: (
       'Engine',    { en }
       'Движок',    { ru }
@@ -912,43 +912,43 @@ const
       'Performans Profili'           { tu }
     )),
     (Key: 'opt.animdetail'; Text: (
-      'Animation Detail',            { en }
-      'Анимации',                    { ru }
-      'Анімації',                    { uk }
-      'Animationsdetails',           { de }
-      'Détail animations',           { fr }
-      'Szczegóły animacji',          { pl }
-      'Detalle de animaciones',      { es }
-      'Dettaglio animazioni',        { it }
-      'Detail animací',              { cs }
-      'Detalhe de animações',        { po }
-      'Animasyon Detayı'             { tu }
+      'Animation Quality',           { en }
+      'Качество анимаций',           { ru }
+      'Якість анімацій',             { uk }
+      'Animationsqualität',          { de }
+      'Qualité des animations',      { fr }
+      'Jakość animacji',             { pl }
+      'Calidad de animaciones',      { es }
+      'Qualità animazioni',          { it }
+      'Kvalita animací',             { cs }
+      'Qualidade das animações',     { po }
+      'Animasyon Kalitesi'           { tu }
     )),
     (Key: 'opt.unitlod'; Text: (
-      'Unit LOD & 2D',               { en }
-      'Детализация / 2D LOD',        { ru }
-      'Деталізація / 2D LOD',        { uk }
-      'Einheiten-LOD & 2D',          { de }
-      'LOD unités et 2D',            { fr }
-      'LOD jednostek i 2D',          { pl }
-      'LOD de unidades y 2D',        { es }
-      'LOD unità e 2D',              { it }
-      'LOD jednotek a 2D',           { cs }
-      'LOD de unidades e 2D',        { po }
-      'Birim LOD ve 2D'              { tu }
+      'Unit Detail',                 { en }
+      'Детализация юнитов',          { ru }
+      'Деталізація юнітів',          { uk }
+      'Einheitendetails',            { de }
+      'Détail des unités',           { fr }
+      'Szczegółowość jednostek',     { pl }
+      'Detalle de unidades',         { es }
+      'Dettaglio unità',             { it }
+      'Detail jednotek',             { cs }
+      'Detalhe das unidades',        { po }
+      'Birim Detayı'                 { tu }
     )),
     (Key: 'opt.fastgfx'; Text: (
-      'Fast Graphics',               { en }
-      'Быстрая графика',             { ru }
-      'Швидка графіка',              { uk }
-      'Schnelle Grafik',             { de }
-      'Graphismes rapides',          { fr }
-      'Szybka grafika',              { pl }
-      'Gráficos rápidos',            { es }
-      'Grafica veloce',              { it }
-      'Rychlá grafika',              { cs }
-      'Gráficos rápidos',            { po }
-      'Hızlı Grafik'                 { tu }
+      'Effects & Rendering',         { en }
+      'Эффекты и рендер',            { ru }
+      'Ефекти та рендер',            { uk }
+      'Effekte & Rendering',         { de }
+      'Effets et rendu',             { fr }
+      'Efekty i renderowanie',       { pl }
+      'Efectos y renderizado',       { es }
+      'Effetti e rendering',         { it }
+      'Efekty a vykreslování',       { cs }
+      'Efeitos e renderização',      { po }
+      'Efektler ve İşleme'           { tu }
     )),
     (Key: 'opt.replayscrubber'; Text: (
       'Replay Scrubber & Panel (Unstable)',       { en }
@@ -990,17 +990,17 @@ const
       'Mega Savaşlar 10k+'           { tu }
     )),
     (Key: 'val.preset.ultra'; Text: (
-      'Ultra Compressed (2D)',       { en }
-      'Ультра-сжатый (2D)',          { ru }
-      'Ультра-стиснутий (2D)',       { uk }
-      'Ultra-Komprimiert (2D)',      { de }
-      'Ultra compressé (2D)',        { fr }
-      'Ultra kompresja (2D)',        { pl }
-      'Ultra comprimido (2D)',       { es }
-      'Ultra compresso (2D)',        { it }
-      'Ultra komprimovaný (2D)',     { cs }
-      'Ultra comprimido (2D)',       { po }
-      'Ultra Sıkıştırılmış (2D)'     { tu }
+      'Low / Max Speed',             { en }
+      'Низкие / Макс. скорость',     { ru }
+      'Низькі / Макс. швидкість',    { uk }
+      'Niedrig / Max. Tempo',        { de }
+      'Bas / Vitesse max',           { fr }
+      'Niskie / Maks. szybkość',     { pl }
+      'Bajo / Máx. velocidad',       { es }
+      'Basso / Max velocità',        { it }
+      'Nízké / Max rychlost',        { cs }
+      'Baixo / Máx. velocidade',     { po }
+      'Düşük / Maks. Hız'            { tu }
     )),
     (Key: 'val.preset.vanilla'; Text: (
       'Vanilla',                     { en }
@@ -1157,6 +1157,123 @@ const
       'Aktivní',                     { cs }
       'Ativos',                      { po }
       'Aktif'                        { tu }
+    )),
+    (Key: 'val.qual.veryhigh'; Text: (
+      'Very High',                   { en }
+      'Очень высокое',               { ru }
+      'Дуже високе',                 { uk }
+      'Sehr hoch',                   { de }
+      'Très élevé',                  { fr }
+      'Bardzo wysokie',              { pl }
+      'Muy alto',                    { es }
+      'Molto alto',                  { it }
+      'Velmi vysoké',                { cs }
+      'Muito alto',                  { po }
+      'Çok Yüksek'                   { tu }
+    )),
+    (Key: 'val.qual.high'; Text: (
+      'High',                        { en }
+      'Высокое',                     { ru }
+      'Високе',                      { uk }
+      'Hoch',                        { de }
+      'Élevé',                       { fr }
+      'Wysokie',                     { pl }
+      'Alto',                        { es }
+      'Alto',                        { it }
+      'Vysoké',                      { cs }
+      'Alto',                        { po }
+      'Yüksek'                       { tu }
+    )),
+    (Key: 'val.qual.medium'; Text: (
+      'Medium',                      { en }
+      'Среднее',                     { ru }
+      'Середнє',                     { uk }
+      'Mittel',                      { de }
+      'Moyen',                       { fr }
+      'Średnie',                     { pl }
+      'Medio',                       { es }
+      'Medio',                       { it }
+      'Střední',                     { cs }
+      'Médio',                       { po }
+      'Orta'                         { tu }
+    )),
+    (Key: 'val.qual.low'; Text: (
+      'Low',                         { en }
+      'Низкое',                      { ru }
+      'Низьке',                      { uk }
+      'Niedrig',                     { de }
+      'Bas',                         { fr }
+      'Niskie',                      { pl }
+      'Bajo',                        { es }
+      'Basso',                       { it }
+      'Nízké',                       { cs }
+      'Baixo',                       { po }
+      'Düşük'                        { tu }
+    )),
+    (Key: 'val.qual.low2d'; Text: (
+      'Low (2D Far)',                { en }
+      'Низкое (2D вдали)',           { ru }
+      'Низьке (2D вдалині)',         { uk }
+      'Niedrig (2D fern)',           { de }
+      'Bas (2D loin)',               { fr }
+      'Niskie (2D daleko)',          { pl }
+      'Bajo (2D lejos)',             { es }
+      'Basso (2D lontano)',          { it }
+      'Nízké (2D v dálce)',          { cs }
+      'Baixo (2D longe)',            { po }
+      'Düşük (2D Uzak)'              { tu }
+    )),
+    (Key: 'btn.advanced'; Text: (
+      'Advanced...',                 { en }
+      'Расширенные...',              { ru }
+      'Розширені...',                { uk }
+      'Erweitert...',                { de }
+      'Avancé...',                   { fr }
+      'Zaawansowane...',             { pl }
+      'Avanzado...',                 { es }
+      'Avanzate...',                 { it }
+      'Pokročilé...',                { cs }
+      'Avançado...',                 { po }
+      'Gelişmiş...'                  { tu }
+    )),
+    (Key: 'btn.back'; Text: (
+      'Back',                        { en }
+      'Назад',                       { ru }
+      'Назад',                       { uk }
+      'Zurück',                      { de }
+      'Retour',                      { fr }
+      'Wstecz',                      { pl }
+      'Atrás',                       { es }
+      'Indietro',                    { it }
+      'Zpět',                        { cs }
+      'Voltar',                      { po }
+      'Geri'                         { tu }
+    )),
+    (Key: 'hdr.engine.advanced'; Text: (
+      'Advanced Engine Settings',    { en }
+      'Расширенные настройки движка',{ ru }
+      'Розширені налаштування рушія',{ uk }
+      'Erweiterte Engine-Optionen',  { de }
+      'Paramètres avancés du moteur',{ fr }
+      'Zaawansowane ustawienia silnika',{ pl }
+      'Ajustes avanzados del motor', { es }
+      'Impostazioni avanzate motore',{ it }
+      'Pokročilá nastavení enginu',  { cs }
+      'Opções avançadas do motor',   { po }
+      'Gelişmiş Motor Ayarları'      { tu }
+    )),
+    (Key: 'sec.hud'; Text: (
+      'HUD & Updates',               { en }
+      'HUD и обновления',            { ru }
+      'HUD та оновлення',            { uk }
+      'HUD & Updates',               { de }
+      'HUD et mises à jour',         { fr }
+      'HUD i aktualizacje',          { pl }
+      'HUD y actualizaciones',       { es }
+      'HUD e aggiornamenti',         { it }
+      'HUD a aktualizace',           { cs }
+      'HUD e atualizações',          { po }
+      'HUD ve Güncellemeler'         { tu }
     ))
   );
 

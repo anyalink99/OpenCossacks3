@@ -699,17 +699,12 @@ begin
       if (not RCI.IgnoreMaterials) and (RCI.DrawState <> dsPrinting) and (RCI.States.DrawState = 0) then
       begin
         FastGfxMode := GetPortSettings^.FastGraphicsMode;
-        if FastGfxMode = 1 then
-        begin
-          WorldLodBias := 1.25;
-          SkipPostFX := True;
-        end
-        else if FastGfxMode >= 2 then
-        begin
-          WorldLodBias := 2.5;
-          SkipPostFX := True;
+        { Preserve PHDR tone-mapping/gamma/contrast on ALL modes so lighting stays accurate,
+          and leave texture resolution to the vanilla Texture Quality option (WorldLodBias = 0).
+          Mode 1 (Medium): faster shadows & skip water reflections;
+          Mode 2 (Low): also skip heavy SSAO/DOF and decorative secondary effects/particles. }
+        if FastGfxMode >= 2 then
           SkipDecorFX := True;
-        end;
       end;
       {$ENDIF}{$ENDIF}
       if {$IFDEF FPC}{$IFNDEF LINUX}(not SkipPostFX) and {$ENDIF}{$ENDIF}FHDRInitialized and (PHDR <> nil) then
@@ -719,10 +714,22 @@ begin
               {$IFDEF FPC}{$IFDEF CPUX86_64}{$IFNDEF LINUX}
               if TrackPerf then QueryPerformanceCounter(StageT0);
               {$ENDIF}{$ENDIF}{$ENDIF}
+              {$IFDEF FPC}{$IFNDEF LINUX}
+              if PHDR.GetDOFEnabled <> (FDOFEnable and (FastGfxMode < 2)) then
+                PHDR.SetDOFEnabled(FDOFEnable and (FastGfxMode < 2));
+              if PHDR.GetSSAOEnabled <> (FSSAOEnable and (FastGfxMode < 2)) then
+                PHDR.SetSSAOEnabled(FSSAOEnable and (FastGfxMode < 2));
+              {$ELSE}
               if PHDR.GetDOFEnabled <> FDOFEnable then
                 PHDR.SetDOFEnabled(FDOFEnable);
               if PHDR.GetSSAOEnabled <> FSSAOEnable then
                 PHDR.SetSSAOEnabled(FSSAOEnable);
+              {$ENDIF}{$ELSE}
+              if PHDR.GetDOFEnabled <> FDOFEnable then
+                PHDR.SetDOFEnabled(FDOFEnable);
+              if PHDR.GetSSAOEnabled <> FSSAOEnable then
+                PHDR.SetSSAOEnabled(FSSAOEnable);
+              {$ENDIF}
               if PHDR.GetFXAAEnabled <> FFXAAEnable then
                 PHDR.SetFXAAEnabled(FFXAAEnable);
               if FDOFEnable and (FCameras <> nil) and (FCameras.FCamera <> nil) and
