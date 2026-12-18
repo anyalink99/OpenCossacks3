@@ -1379,6 +1379,115 @@ begin
   Warp[3][1] := -(MaxY + MinY) * 0.5 * SY;
   Result := True;
 end;
+
+function QuadEdgesValid(const Q: TQuad): Boolean;
+begin
+  { "not (x > eps)" also rejects NaN }
+  Result := (VectorLength(VectorSubtract(Q[0], Q[1])) > XMath.Epsilon) and
+            (VectorLength(VectorSubtract(Q[2], Q[3])) > XMath.Epsilon);
+end;
+
+{ The ground slice ends where the view ray hits the ground at the top of the
+  screen, but a building standing just past that line still shows its roof and
+  walls there. At a close zoom the slice is only ~20 units deep, so such a
+  building sat outside the shadow map: its walls lost their shading and its
+  shadow was missing. Push the far edge back by a margin for tall objects
+  (capped to half the slice depth so far zooms barely change). }
+procedure ExtendGroundFarEdge(var G: TQuad; const CamDir: TVector);
+var
+  F: TVector3f;
+  S: array[0..3] of Single;
+  Order: array[0..3] of Integer;
+  I, J, T: Integer;
+  Depth, Margin: Single;
+begin
+  for I := 0 to 3 do
+    if not (VectorLength(G[I]) > XMath.Epsilon) then Exit;
+  F[0] := CamDir[0];
+  F[1] := 0;
+  F[2] := CamDir[2];
+  if not (VectorLength(F) > 1e-4) then Exit;
+  NormalizeVector(F);
+  for I := 0 to 3 do
+  begin
+    S[I] := VectorDotProduct(G[I], F);
+    Order[I] := I;
+  end;
+  for I := 0 to 2 do
+    for J := I + 1 to 3 do
+      if S[Order[J]] > S[Order[I]] then
+      begin
+        T := Order[I]; Order[I] := Order[J]; Order[J] := T;
+      end;
+  Depth := S[Order[0]] - S[Order[3]];
+  if not (Depth > 0) then Exit;
+  Margin := 12.0;
+  if Margin > Depth * 0.5 then Margin := Depth * 0.5;
+  for I := 0 to 1 do
+    G[Order[I]] := VectorAdd(G[Order[I]], VectorScale(F, Margin));
+end;
+
+function WarpKeepsView(const VP: TMatrix; const G, H: TQuad): Boolean;
+
+  function QuadInside(const Q: TQuad): Boolean;
+  var
+    K: Integer;
+    C: TVector;
+  begin
+    Result := True;
+    for K := 0 to 3 do
+    begin
+      if not (VectorLength(Q[K]) > XMath.Epsilon) then Continue;
+      C := VectorTransform(VectorMake(Q[K][0], Q[K][1], Q[K][2], 1), VP);
+      if not (C[3] > 1e-6) then Exit(False);
+      if not ((Abs(C[0] / C[3]) <= 1.05) and (Abs(C[1] / C[3]) <= 1.05)) then Exit(False);
+    end;
+  end;
+
+begin
+  Result := QuadInside(G) and QuadInside(H);
+end;
+
+{ The light box depth is a fixed LightDepth slab placed from one corner of the
+  camera near plane, and the trapezoid warp then divides depth by a varying w.
+  At some camera heights and angles part of the visible ground and its casters
+  fall outside clip depth [-1, 1] and are cut from the shadow map, so their
+  shadows vanish. Widen (never narrow) the depth mapping so every given point
+  lands inside. z' = A*z + B*w keeps the change exact after the divide by w. }
+procedure FitShadowDepthRange(const ModelView: TMatrix; var Proj: TMatrix;
+  const Pts: array of TVector3f; Count: Integer);
+var
+  VP: TMatrix;
+  C: TVector;
+  I: Integer;
+  Z, A, B, Pad, ZLo, ZHi: Single;
+begin
+  ZLo := -1;
+  ZHi := 1;
+  VP := MatrixMultiply(ModelView, Proj);
+  for I := 0 to Count - 1 do
+  begin
+    C := VectorTransform(VectorMake(Pts[I][0], Pts[I][1], Pts[I][2], 1), VP);
+    if not (C[3] > 1e-6) then Continue;
+    Z := C[2] / C[3];
+    if not ((Z > -1e6) and (Z < 1e6)) then Continue;
+    if Z < ZLo then ZLo := Z;
+    if Z > ZHi then ZHi := Z;
+  end;
+  if (ZLo >= -1) and (ZHi <= 1) then Exit;
+  Pad := (ZHi - ZLo) * 0.02;
+  if ZLo < -1 then ZLo := ZLo - Pad;
+  if ZHi > 1 then ZHi := ZHi + Pad;
+  { a far ground corner at a low camera can ask for many times the range;
+    widening that much costs depth precision and loses small shadows, so cap
+    it. Casters still beyond are kept by depth clamp in the depth pass. }
+  if ZLo < -1.5 then ZLo := -1.5;
+  if ZHi > 1.5 then ZHi := 1.5;
+  A := 2 / (ZHi - ZLo);
+  B := -(ZHi + ZLo) / (ZHi - ZLo);
+  for I := 0 to 3 do
+    Proj[I][2] := A * Proj[I][2] + B * Proj[I][3];
+end;
 {$ENDIF}
 
 { @routine $81D88C TXShadowMap_DoApplyPowerTSMMatrices }
@@ -1401,9 +1510,25 @@ var
 
   // @nested $81D3FC TSMQuadrangle
   function TSMQuadrangle: TQuad; // @addr $81D3FC @ida "void __usercall $name(float *Result@<eax>, void *Frame@<^0>);"
+  {$IFDEF FPC}
+  var
+    EdgeA, EdgeB: TQuad;
+  {$ENDIF}
   begin
+    {$IFDEF FPC}
+    { At some camera heights the near (or upper) slice does not cut the view
+      frustum and comes back empty or NaN. Its zero-length edges made both
+      cosines NaN, which sent the frame to the free-camera fallback fit and
+      left about half of the visible objects outside the shadow map. Judge
+      the edge directions on a neighbouring slice that is valid instead. }
+    if QuadEdgesValid(Near) then EdgeA := Near else EdgeA := Ground;
+    if QuadEdgesValid(Upper) then EdgeB := Upper else EdgeB := Height;
+    EdgeAlignment := VectorAngleCosine(VectorSubtract(EdgeA[0], EdgeA[1]), VectorSubtract(EdgeB[0], EdgeB[1]));
+    EdgeParallel := VectorAngleCosine(VectorSubtract(EdgeA[0], EdgeA[1]), VectorSubtract(EdgeA[2], EdgeA[3]));
+    {$ELSE}
     EdgeAlignment := VectorAngleCosine(VectorSubtract(Near[0], Near[1]), VectorSubtract(Upper[0], Upper[1]));
     EdgeParallel := VectorAngleCosine(VectorSubtract(Near[0], Near[1]), VectorSubtract(Near[2], Near[3]));
+    {$ENDIF}
     if (Abs(EdgeAlignment) > 0.9999) and (Abs(EdgeParallel) > 0.99999) then
     begin
       {$IFDEF FPC}
@@ -1458,6 +1583,45 @@ var
     if (SliceHeight - NearHeight) * (GroundHeight - NearHeight) < 0 then
       Result := QuadrangleHull(Result, ProjectedNear);
   end;
+{$IFDEF FPC}
+  procedure FitDepth;
+  var
+    Pts: array[0..39] of TVector3f;
+    Cnt: Integer;
+    L: TVector3f;
+    T, Top: Single;
+    procedure AddQuad(const Q: TQuad; Extrude: Boolean);
+    var
+      K: Integer;
+    begin
+      for K := 0 to 3 do
+      begin
+        if not (VectorLength(Q[K]) > XMath.Epsilon) then Continue;
+        Pts[Cnt] := Q[K];
+        Inc(Cnt);
+        { casters outside the view that still shade it sit up the light ray }
+        if Extrude and (L[1] > 0.05) and (Top > Q[K][1]) then
+        begin
+          T := (Top - Q[K][1]) / L[1];
+          Pts[Cnt] := VectorAdd(Q[K], VectorScale(L, T));
+          Inc(Cnt);
+        end;
+      end;
+    end;
+  begin
+    Cnt := 0;
+    L := VectorSubtract(FLightPosition.AsAffineVector, FLightTarget.AsAffineVector);
+    NormalizeVector(L);
+    Top := FMaxHeight + 30;
+    AddQuad(Ground, True);
+    AddQuad(Height, True);
+    FitShadowDepthRange(FModelView, FProjection, Pts, Cnt);
+    glMatrixMode(GLProjection);
+    glLoadMatrixf(@FProjection);
+    glMatrixMode(GLModelView);
+  end;
+  {$ENDIF}
+
 begin
   {$IFDEF FPC}
   CamDown := (Scene <> nil) and (Scene.CurrentCamera <> nil) and
@@ -1516,6 +1680,9 @@ begin
   FFrustum.ViewShadowedQuadrangle(Ground);
   for I := 0 to 3 do
     if VectorLength(Ground[I]) > XMath.Epsilon then Ground[I][1] := GroundHeight;
+  {$IFDEF FPC}
+  ExtendGroundFarEdge(Ground, RCI.CameraDirection);
+  {$ENDIF}
   UpperHeight := FFrustum.GetBottomHeight - 0.1;
   FFrustum.SliceHeight := UpperHeight;
   FFrustum.ViewShadowedQuadrangle(Upper);
@@ -1550,6 +1717,7 @@ begin
   {$IFDEF FPC}
   SetVector(LightDirection, VectorSubtract(CacheKey.LightPos, CacheKey.LightTarget));
   NewBoundingTSMRectBox(LightDirection, NearClip, FarClip, FLightDepth, Eye, Center, Up, HalfWidth, HalfHeight);
+  EdgeAlignment := 0; EdgeParallel := 0;
   if (not BuildOrthoMatrix(HalfWidth, HalfHeight, FLightDepth, FProjection)) or
      (not BuildLookAtMatrix(Eye, Center, Up, FModelView)) then
   begin
@@ -1635,6 +1803,7 @@ begin
       glMatrixMode(GLModelView);
       glPushMatrix;
       glLoadMatrixf(@FModelView);
+      FitDepth;
       gShadowTSMCacheKey := CacheKey;
       gShadowTSMCacheProj := FProjection;
       gShadowTSMCacheModelView := FModelView;
@@ -1658,6 +1827,12 @@ begin
        (Span / (NearWidth / FarWidth) < FMinimumSpan) then
     begin
       CorrectedWidth := FMinimumSpan * NearWidth / Span;
+      {$IFDEF FPC}
+      { a far base this close to the near one makes the warp singular (its
+        focus point goes to infinity); keep it clearly wider instead }
+      if (CorrectedWidth > NearWidth * 0.9) and (CorrectedWidth < NearWidth * 1.1) then
+        CorrectedWidth := NearWidth * 1.1;
+      {$ENDIF}
       SetVector(Midpoint, VectorCombine(Corners[2], Corners[3], 0.5, 0.5));
       SetVector(LeftEdge, VectorSubtract(Corners[2], Midpoint));
       SetVector(RightEdge, VectorSubtract(Corners[3], Midpoint));
@@ -1672,6 +1847,15 @@ begin
       if VectorLength(VectorSubtract(Trapezoid[0], Trapezoid[1])) -
         VectorLength(VectorSubtract(Trapezoid[2], Trapezoid[3])) > -0.00001 then
         TrapezoidTransformationXY(Corners[0], Corners[1], Corners[2], Corners[3], Warp);
+    {$IFDEF FPC}
+    { When the minimum-span correction makes the far base almost as wide as
+      the near one, the trapezoid is nearly a parallelogram and the warp's
+      focus point runs off to infinity. The result is garbage: at a camera
+      height where that happens the visible ground lands far outside the map
+      and shadows vanish in the middle of the screen. Keep the plain fit then. }
+    if not WarpKeepsView(MatrixMultiply(FModelView, MatrixMultiply(OrthoMat, Warp)), Ground, Height) then
+      Warp := IdentityHmgMatrix;
+    {$ENDIF}
     FProjection := MatrixMultiply(OrthoMat, Warp);
     glViewport(0, 0, FViewportWidth, FViewportHeight);
     glMatrixMode(GLProjection);
@@ -1681,6 +1865,7 @@ begin
     glPushMatrix;
     glLoadMatrixf(@FModelView);
   end;
+  FitDepth;
   gShadowTSMCacheKey := CacheKey;
   gShadowTSMCacheProj := FProjection;
   gShadowTSMCacheModelView := FModelView;
@@ -1930,6 +2115,9 @@ begin
   if FFramebufferSupported then glClear(GLDepthBufferBit);
   SavedIgnoreMaterials := RCI.IgnoreMaterials;
   RCI.IgnoreMaterials := True;
+  {$IFDEF FPC}
+  glEnable($864F); { GL_DEPTH_CLAMP: casters past the depth range still write }
+  {$ENDIF}
   FSpacePartition.DoRender(RCI, True, True);
   {$IFDEF XSHADOWMAP_WIN_OPT}
   UseDepthTerrainShader := (LightShader <> nil) and LightShader.Enabled and LightShader.GetGLSLSupport;
@@ -1950,6 +2138,9 @@ begin
   FTerrain.DoRender(RCI, True, True);
   if LightShader.Enabled and LightShader.GetGLSLSupport then
     RCI.States.UnApplyShader(LightShader, @RCI);
+  {$ENDIF}
+  {$IFDEF FPC}
+  glDisable($864F);
   {$ENDIF}
   RCI.IgnoreMaterials := SavedIgnoreMaterials;
   if not FFramebufferSupported then
