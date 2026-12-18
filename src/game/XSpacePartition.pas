@@ -7033,6 +7033,22 @@ begin
     else if RCI.IgnoreMaterials or (RCI.States.AppliedShader = nil) then
       CanInstance := GpuInstancerIsAvailable;
   end;
+  { Shadow pass: a pool that holds an object which cannot be instanced (the
+    transparent building-placement ghost carries a TXLifeColorEffect) is
+    rendered the original way as a whole. Mixing it with instanced submits
+    lost the shadow of the placed building of the same type. }
+  if CanInstance and RCI.IgnoreMaterials then
+    for I := 0 to ObjCount - 1 do
+    begin
+      Child := TXSpaceChild(ObjList^[I]);
+      if Child.FIsGameObject and (Child.FSceneObject <> nil) and
+         not CanInstanceObjEffects(TXGameObject(Child.FSceneObject)) then
+      begin
+        CanInstance := False;
+        UseCustomShader := False;
+        Break;
+      end;
+    end;
   if (CanInstance or UseSkinnedInstancing) and (Mat <> nil) and (Mat.Material <> nil) then
   begin
     if (not Mat.Material.Texture.Disabled) and (Mat.Material.Texture.TextureHandle <> nil) then

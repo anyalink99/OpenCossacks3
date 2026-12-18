@@ -56,6 +56,9 @@ type
   protected
     procedure CreateParams(var Params: TCreateParams); override; // @addr $8EFFD4 @slot $98
 {$IFDEF FPC}
+{$IFNDEF LINUX}
+    procedure CreateWnd; override;
+{$ENDIF}
     procedure WMSysCommand(var Message: TLMSysCommand); message LM_SYSCOMMAND;
 {$IFNDEF LINUX}
     procedure WMHotKey(var Message: TWMHotKey); message WM_HOTKEY;
@@ -425,7 +428,7 @@ begin
     LiveModRegisterMainWindow(Handle);
     if not IsIconic(Handle) then
     begin
-      ShowWindow(Handle, SW_SHOWNORMAL);
+      ShowWindow(Handle, SW_SHOW);
       SetWindowPos(Handle, HWND_TOP, 0, 0, 0, 0, SWP_NOMOVE or SWP_NOSIZE or SWP_SHOWWINDOW);
       Windows.SetForegroundWindow(Handle);
     end;
@@ -1051,6 +1054,23 @@ begin
 end;
 { @end $8EFFD4 }
 
+{$IFDEF FPC}
+{$IFNDEF LINUX}
+{ The LCL creates the form owned by its hidden application window and drops
+  the WS_EX_APPWINDOW that CreateParams asks for. An owned window without
+  WS_EX_APPWINDOW has no taskbar button of its own, so minimizing it left a
+  small title bar above the taskbar instead of going to the taskbar. Make the
+  main window an unowned application window every time its handle is made. }
+procedure TMainForm.CreateWnd;
+begin
+  inherited CreateWnd;
+  SetWindowLongPtr(Handle, GWL_HWNDPARENT, 0);
+  SetWindowLongPtr(Handle, GWL_EXSTYLE,
+    (GetWindowLongPtr(Handle, GWL_EXSTYLE) and not WS_EX_TOOLWINDOW) or WS_EX_APPWINDOW);
+end;
+{$ENDIF}
+{$ENDIF}
+
 { @routine $8EFFF0 TMainForm_FormCloseQuery }
 procedure TMainForm.FormCloseQuery(Sender: TObject; var CanClose: Boolean);
 begin
@@ -1608,7 +1628,7 @@ begin
     LiveModRegisterMainWindow(Handle);
     if not IsIconic(Handle) then
     begin
-      ShowWindow(Handle, SW_SHOWNORMAL);
+      ShowWindow(Handle, SW_SHOW);
       SetWindowPos(Handle, HWND_TOP, 0, 0, 0, 0, SWP_NOMOVE or SWP_NOSIZE or SWP_SHOWWINDOW);
       Windows.SetForegroundWindow(Handle);
     end;

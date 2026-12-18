@@ -380,6 +380,10 @@ All modules are written in clean Object Pascal targeting both **FPC 3.2.2 (`x86_
   - Integrated FG's Win64 stability fixes: re-attaches recreated OpenGL contexts on window resize to the live share group via `TOSWContextManager.GetContexts` / `TOSWWin32Context.FindShareGroupPeer` ([`OSWContext.pas`](../src/framework/OSWContext.pas), [`OSWWin32Context.pas`](../src/framework/OSWWin32Context.pas)) to fix crashes with the Steam overlay, and cleanly closes OpenAL Soft (`OpenALShutdownForExit` in [`OSWSMOpenAL.pas`](../src/framework/OSWSMOpenAL.pas) called from [`engine.dpr`](../src/engine.dpr)) before `ExitProcess` to eliminate exit `abort()` crashes.
   - Fixed `dmWindowFullScreen` / borderless fullscreen launch activation in [`WinMain.pas`](../src/game/WinMain.pas) (`InitEngine` and `FormShow`) so the game reliably surfaces to the foreground on launch instead of opening behind other windows.
   - Added `oc3_diag.log` hook compile-failure reporting in [`XStateMachine.pas`](../src/game/XStateMachine.pas), UTF-8 `SaveDir` encoding in [`XDiagnostics.pas`](../src/engine_ext/XDiagnostics.pas), and live Steam status reporting (`DiagSetSteamStatus`) in [`XProject.pas`](../src/game/XProject.pas).
+- **v0.3.2: Win64 Window Management and Shadow Instancing Fixes (by FG) (`WinMain.pas`, `XSpacePartition.pas`, `XDiagnostics.pas`):**
+  - Fixed Win64 game window minimizing to a small title bar above the taskbar instead of properly minimizing into the taskbar by overriding `TMainForm.CreateWnd` in [`WinMain.pas`](../src/game/WinMain.pas) to clear `GWL_HWNDPARENT` and enforce `WS_EX_APPWINDOW`.
+  - Fixed windowed-mode game window shrinking and shifting position right after startup by using `ShowWindow(Handle, SW_SHOW)` instead of `SW_SHOWNORMAL` in `TMainForm.InitEngine` and `TMainForm.FormShow` ([`WinMain.pas`](../src/game/WinMain.pas)).
+  - Fixed placed buildings losing their shadow whenever a same-type transparent placement ghost (`TXLifeColorEffect`) is visible by falling back to non-instanced shadow rendering for pools containing non-instanced objects in [`XSpacePartition.pas`](../src/game/XSpacePartition.pas).
 
 ---
 
