@@ -136,6 +136,23 @@ def run(dry_run: bool) -> int:
     if not TAG_RE.match(version_tag):
         raise Abort(f"Version '{version}' is not of the form X.Y.Z.")
 
+    # 3b. Release text (docs/RELEASE_<tag>.md, used by tools/release_notes.py on GitHub)
+    notes_rel = f"docs/RELEASE_{version_tag}.md"
+    if git_ok("cat-file", "-e", f"HEAD:{notes_rel}"):
+        print(f"Release text: {notes_rel}")
+        for line in git("show", f"HEAD:{notes_rel}").splitlines()[:8]:
+            info(line)
+    else:
+        if (REPO_ROOT / notes_rel).is_file():
+            warn(f"{notes_rel} exists but is not committed, so the release will not use it.")
+        else:
+            warn(f"There is no {notes_rel}.")
+        info("The release text will be the list of commits since the previous tag.")
+        info(f"It can be replaced later: commit {notes_rel} to main and run the Release")
+        info("workflow manually with update_notes enabled and rebuild disabled.")
+        if not ask("Continue with the commit list as the release text?"):
+            raise Abort(f"Cancelled. Write and commit {notes_rel}, then run again.")
+
     # 4. Tag on the current commit
     head_tags = [t for t in git("tag", "--points-at", "HEAD").splitlines() if TAG_RE.match(t)]
     created_tag: str | None = None

@@ -149,11 +149,11 @@ Every run also writes:
 
 Releases are built on GitHub by `.github/workflows/release.yml` (Lazarus 4.8 / FPC 3.2.2 installer pinned by SHA-256, audio DLLs fetched and verified by `tools/fetch_win64_runtime_dlls.py`, ZIP packed by `tools/package_release.py`).
 
-1. Bump `cOpenCossacks3Version` in `src/engine_ext/XDiagnostics.pas` and commit.
+1. Bump `cOpenCossacks3Version` in `src/engine_ext/XDiagnostics.pas`, write the release text in `docs/RELEASE_vX.Y.Z.md` and commit both (without the file the release text is the list of commits since the previous tag, see `tools/release_notes.py`).
 2. Run `RELEASE.bat` (or `python tools/release.py`; `--dry-run` only checks). It warns when not on `main`, offers to create the `vX.Y.Z` tag on the current commit, checks the tag against the source version and pushes it.
 3. The tag push builds the distribution, creates the release and uploads `OpenCossacks3-Win64-vX.Y.Z.zip` and its `.sha256`.
 
-A release published manually in the GitHub UI is built the same way; an existing tag can be rebuilt via *Actions -> Release -> Run workflow*. Only accounts with write access can trigger it, and the workflow re-checks the actor's permission.
+A release published manually in the GitHub UI is built the same way; an existing tag can be rebuilt via *Actions -> Release -> Run workflow*, and the same manual run with `update_notes` (and `rebuild` off) replaces the release text with `docs/RELEASE_vX.Y.Z.md` from `main`. Only accounts with write access can trigger it, and the workflow re-checks the actor's permission.
 
 ---
 

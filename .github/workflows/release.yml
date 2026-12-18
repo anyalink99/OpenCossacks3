@@ -4,9 +4,13 @@
 # collaborators can start a release; the first step re-checks it anyway):
 #   - pushing a tag vX.Y.Z           (tools/release.py / RELEASE.bat does this)
 #   - publishing a release in the GitHub UI
-#   - "Run workflow" in the Actions tab with an existing tag (rebuild)
+#   - "Run workflow" in the Actions tab with an existing tag (rebuild and/or
+#     replace the release text)
 #
 # The tag must match cOpenCossacks3Version in src/engine_ext/XDiagnostics.pas.
+# Release text: docs/RELEASE_<tag>.md if present, otherwise the list of commits
+# since the previous tag (tools/release_notes.py). A release that already exists
+# keeps its text unless "update_notes" is set on a manual run.
 
 name: Release
 
@@ -19,8 +23,16 @@ on:
   workflow_dispatch:
     inputs:
       tag:
-        description: 'Existing tag to build (vX.Y.Z)'
+        description: 'Existing tag (vX.Y.Z)'
         required: true
+      rebuild:
+        description: 'Rebuild and re-upload the ZIP'
+        type: boolean
+        default: true
+      update_notes:
+        description: 'Replace the release text with docs/RELEASE_<tag>.md from main (commit list if missing)'
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -31,6 +43,8 @@ concurrency:
 
 env:
   TAG: ${{ github.event.release.tag_name || inputs.tag || github.ref_name }}
+  REBUILD: ${{ github.event_name != 'workflow_dispatch' || inputs.rebuild }}
+  UPDATE_NOTES: ${{ github.event_name == 'workflow_dispatch' && inputs.update_notes }}
   LAZARUS_INSTALLER: lazarus-4.8-fpc-3.2.2-win64.exe
   LAZARUS_URL: https://downloads.sourceforge.net/project/lazarus/Lazarus%20Windows%2064%20bits/Lazarus%204.8/lazarus-4.8-fpc-3.2.2-win64.exe
   LAZARUS_SHA256: ed25ee171d55e23cf14e0633159fdd2325efba56e186f8ab817ad3bf97d267d7
@@ -61,15 +75,20 @@ jobs:
         run: |
           if ($env:TAG -notmatch '^v\d+\.\d+\.\d+$') { throw "Tag '$env:TAG' is not of the form vX.Y.Z" }
 
-      - name: Checkout tag (sources only)
+      # Full commit history without file contents (for the commit-list release
+      # text); only the folders the build needs are checked out.
+      - name: Checkout tag
         uses: actions/checkout@v4
         with:
           ref: refs/tags/${{ env.TAG }}
-          fetch-depth: 1
+          fetch-depth: 0
+          fetch-tags: true
+          filter: tree:0
           sparse-checkout: |
             src
             tools
             oc3_mods
+            docs
 
       - name: Check tag matches cOpenCossacks3Version
         run: |
@@ -84,6 +103,7 @@ jobs:
           python-version: '3.12'
 
       - name: Cache Lazarus installer
+        if: env.REBUILD == 'true'
         id: lazcache
         uses: actions/cache@v4
         with:
@@ -91,13 +111,14 @@ jobs:
           key: lazarus-installer-${{ env.LAZARUS_SHA256 }}
 
       - name: Download Lazarus installer
-        if: steps.lazcache.outputs.cache-hit != 'true'
+        if: env.REBUILD == 'true' && steps.lazcache.outputs.cache-hit != 'true'
         run: |
           New-Item -ItemType Directory -Force .ci-cache | Out-Null
           curl.exe -sSL --fail --retry 5 --retry-delay 10 -o ".ci-cache\$env:LAZARUS_INSTALLER" "$env:LAZARUS_URL"
           if ($LASTEXITCODE -ne 0) { throw 'Lazarus download failed' }
 
       - name: Verify and install Lazarus + FPC 3.2.2
+        if: env.REBUILD == 'true'
         run: |
           $inst = ".ci-cache\$env:LAZARUS_INSTALLER"
           $hash = (Get-FileHash $inst -Algorithm SHA256).Hash.ToLower()
@@ -111,12 +132,14 @@ jobs:
           & $ppc -iV -iTP -iTO
 
       - name: Build cossacks64.exe
+        if: env.REBUILD == 'true'
         run: |
           python tools/build_win64.py --fpc-root $env:LAZARUS_DIR --output $env:EXE
           if ($LASTEXITCODE -ne 0) { throw "Build failed (exit $LASTEXITCODE)" }
           if (-not (Test-Path $env:EXE)) { throw 'cossacks64.exe was not produced' }
 
       - name: Fetch and verify runtime DLLs
+        if: env.REBUILD == 'true'
         run: |
           python tools/fetch_win64_runtime_dlls.py --out-dir .local/runtime_win64
           if ($LASTEXITCODE -ne 0) { throw 'DLL download failed' }
@@ -124,22 +147,37 @@ jobs:
           if ($LASTEXITCODE -ne 0) { throw 'DLL verification failed' }
 
       - name: Package release ZIP
+        if: env.REBUILD == 'true'
         run: |
           python tools/package_release.py --version $env:TAG --exe $env:EXE --runtime-dir .local/runtime_win64 --out-dir .local/release
           if ($LASTEXITCODE -ne 0) { throw 'Packaging failed' }
 
-      - name: Create release if needed and upload assets
+      - name: Prepare release text
+        run: |
+          $ref = if ($env:UPDATE_NOTES -eq 'true') { 'origin/main' } else { "refs/tags/$env:TAG" }
+          python tools/release_notes.py --tag $env:TAG --ref $ref --out .local/release-notes.md
+          if ($LASTEXITCODE -ne 0) { throw 'Release text generation failed' }
+          Get-Content .local/release-notes.md -TotalCount 20
+
+      - name: Create or update release and upload assets
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          $zip = ".local\release\OpenCossacks3-Win64-$env:TAG.zip"
+          $notes = '.local/release-notes.md'
           gh release view $env:TAG --repo $env:GITHUB_REPOSITORY *> $null
           if ($LASTEXITCODE -ne 0) {
-            gh release create $env:TAG --repo $env:GITHUB_REPOSITORY --verify-tag --title "OpenCossacks3 $env:TAG" --generate-notes
+            gh release create $env:TAG --repo $env:GITHUB_REPOSITORY --verify-tag --title "OpenCossacks3 $env:TAG" --notes-file $notes
             if ($LASTEXITCODE -ne 0) { throw 'gh release create failed' }
           }
-          gh release upload $env:TAG $zip "$zip.sha256" --repo $env:GITHUB_REPOSITORY --clobber
-          if ($LASTEXITCODE -ne 0) { throw 'gh release upload failed' }
+          elseif ($env:UPDATE_NOTES -eq 'true') {
+            gh release edit $env:TAG --repo $env:GITHUB_REPOSITORY --notes-file $notes
+            if ($LASTEXITCODE -ne 0) { throw 'gh release edit failed' }
+          }
+          if ($env:REBUILD -eq 'true') {
+            $zip = ".local\release\OpenCossacks3-Win64-$env:TAG.zip"
+            gh release upload $env:TAG $zip "$zip.sha256" --repo $env:GITHUB_REPOSITORY --clobber
+            if ($LASTEXITCODE -ne 0) { throw 'gh release upload failed' }
+          }
 
       - name: Upload build log on failure
         if: failure()
