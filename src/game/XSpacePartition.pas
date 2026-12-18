@@ -382,6 +382,13 @@ var
   vMatPoolCount: Integer = 0; // @addr $8FA708 @indirect $8FBCC8
   vMatPoolTotalCount: Integer = 0; // @addr $8FA70C @indirect $8FC9CC
   vMatPoolRenderCount: Integer = 0; // @addr $8FA710 @indirect $8FC84C
+  {$IFDEF FPC}
+  { Set by the shadow map around its depth pass. Casters there are picked by
+    the sun-stretched view quad alone: testing each one against the camera
+    frustum dropped the shadow of a tree or building as soon as its base left
+    the screen, while the shadow itself still lay well inside it. }
+  gShadowCasterPass: Boolean = False;
+  {$ENDIF}
 
 implementation
 
@@ -999,6 +1006,7 @@ begin
           Child.FViewDistance := Dist2;
           Child.FCachedInsideFrustum :=
             ((Child.FCellMinX xor Child.FCellMaxX) or (Child.FCellMinY xor Child.FCellMaxY)) = 0;
+          if gShadowCasterPass then Child.FCachedInsideFrustum := True;
           NearGroup := Child.FNearRenderGroup;
           if (NearGroup <> nil) and (Dist2 >= NearGroup.MinDistIM2) then
           begin
@@ -1055,6 +1063,7 @@ begin
           Dist2 := DX * DX + DY * DY + DZ * DZ;
           Child.FViewDistance := Dist2;
           Child.FCachedInsideFrustum := False;
+          if gShadowCasterPass then Child.FCachedInsideFrustum := True;
           NearGroup := Child.FNearRenderGroup;
           if (NearGroup <> nil) and (Dist2 >= NearGroup.MinDistIM2) then
           begin
@@ -10455,6 +10464,9 @@ begin
       VisibilityCulling := RCI.VisibilityCulling;
       if FVisibilityCulling = sprmNoVisibilityCulling then RCI.VisibilityCulling := vcNone
       else RCI.VisibilityCulling := vcObjectBased;
+      {$IFDEF FPC}{$IFNDEF LINUX}
+      if RCI.IgnoreMaterials and gShadowCasterPass then RCI.VisibilityCulling := vcNone;
+      {$ENDIF}{$ENDIF}
       ObjectsSorting := RCI.ObjectsSorting;
       RCI.ObjectsSorting := osNone;
       FRenderStamp := FRenderStamp + 1;

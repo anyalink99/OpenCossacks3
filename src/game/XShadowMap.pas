@@ -149,7 +149,7 @@ var
 
 implementation
 
-uses OSWVectorTypes, OSWOpenGL, XTerrain{$IFDEF FPC}{$IFNDEF LINUX}, Windows, XPortSettings{$ENDIF}{$ENDIF};
+uses OSWVectorTypes, OSWOpenGL, XTerrain{$IFDEF FPC}{$IFNDEF LINUX}, Windows, XPortSettings, XSpacePartition{$ENDIF}{$ENDIF};
 
 {$IFDEF FPC}
 {$IFNDEF LINUX}
@@ -1964,6 +1964,33 @@ var
   DX, DY, DZ, TargetMove2, CamMove2, CamDirMove2, LightMove2: Single;
   TargetLim2, CamLim2: Single;
   UseDepthTerrainShader: Boolean;
+  SavedVisibleQuad: TQuad;
+
+  { The shadow pass used the camera's ground quad to pick sectors, so a tree
+    or building just off screen lost its shadow although the shadow still lay
+    in view. Stretch the corners on the sun side by the shadow length of a
+    ~20 unit tall caster. }
+  procedure StretchQuadTowardSun(Part: TXSpacePartition);
+  var
+    L, S, C: TVector3f;
+    I: Integer;
+    Q: TQuad;
+  begin
+    L := VectorSubtract(FLightPosition.AsAffineVector, FLightTarget.AsAffineVector);
+    NormalizeVector(L);
+    if not (L[1] > 0.05) then Exit;
+    S[0] := L[0] / L[1] * 20;
+    S[1] := 0;
+    S[2] := L[2] / L[1] * 20;
+    Q := Part.FVisibleQuad;
+    C := NullVector;
+    for I := 0 to 3 do C := VectorAdd(C, Q[I]);
+    C := VectorScale(C, 0.25);
+    for I := 0 to 3 do
+      if VectorDotProduct(VectorSubtract(Q[I], C), S) > 0 then
+        Q[I] := VectorAdd(Q[I], S);
+    Part.FVisibleQuad := Q;
+  end;
   {$ENDIF}{$ENDIF}
 begin
   {$IFDEF FPC}{$IFNDEF LINUX}
@@ -2118,7 +2145,16 @@ begin
   {$IFDEF FPC}
   glEnable($864F); { GL_DEPTH_CLAMP: casters past the depth range still write }
   {$ENDIF}
+  {$IFDEF FPC}{$IFNDEF LINUX}
+  SavedVisibleQuad := TXSpacePartition(FSpacePartition).FVisibleQuad;
+  StretchQuadTowardSun(TXSpacePartition(FSpacePartition));
+  gShadowCasterPass := True;
+  {$ENDIF}{$ENDIF}
   FSpacePartition.DoRender(RCI, True, True);
+  {$IFDEF FPC}{$IFNDEF LINUX}
+  gShadowCasterPass := False;
+  TXSpacePartition(FSpacePartition).FVisibleQuad := SavedVisibleQuad;
+  {$ENDIF}{$ENDIF}
   {$IFDEF XSHADOWMAP_WIN_OPT}
   UseDepthTerrainShader := (LightShader <> nil) and LightShader.Enabled and LightShader.GetGLSLSupport;
   if UseDepthTerrainShader then
