@@ -39,7 +39,7 @@ unit XReplayLiveOverlay;
 interface
 
 uses
-  SysUtils;
+  SysUtils{$IFDEF OVERLAY_WIN64_GL}, Classes{$ENDIF};
 
 const
   OVERLAY_VERSION                = '2.0.0';
@@ -251,7 +251,16 @@ type
     ocInstallWarnContinue,
     ocInstallWarnExit,
     ocUpdateBannerApply,
-    ocUpdateBannerDismiss
+    ocUpdateBannerDismiss,
+    ocErrCard,
+    ocErrCardClose,
+    ocErrPanel,
+    ocErrPrev,
+    ocErrNext,
+    ocErrCopy,
+    ocErrOpenDir,
+    ocErrShot,
+    ocErrClose
   );
 
   TReplayLiveOverlay = class
@@ -300,6 +309,25 @@ type
     FUpdateBannerRect: TOverlayRect;
     FUpdateBannerApplyRect: TOverlayRect;
     FUpdateBannerDismissRect: TOverlayRect;
+    { In-game error report (XErrorReport) }
+    FErrCardRect: TOverlayRect;
+    FFpsPillRect: TOverlayRect;    { last drawn FPS pill, the error card sits beside it }
+    FFpsPillShown: Boolean;
+    FErrCardCloseRect: TOverlayRect;
+    FErrPanelRect: TOverlayRect;
+    FErrPrevRect: TOverlayRect;
+    FErrNextRect: TOverlayRect;
+    FErrCopyRect: TOverlayRect;
+    FErrOpenDirRect: TOverlayRect;
+    FErrShotRect: TOverlayRect;
+    FErrShotPending: Boolean;
+    FErrShotMs: QWord;
+    FErrCloseRect: TOverlayRect;
+    FErrExpanded: Boolean;
+    FErrAutoShown: Boolean;
+    FErrIndex: Integer;
+    FErrHiddenCount: Integer;
+    FErrCopiedMs: QWord;
     FLayoutW: Integer;
     FLayoutH: Integer;
     FLayoutCollapsed: Boolean;
@@ -355,6 +383,16 @@ type
     procedure RenderToast;
     procedure RenderUpdateBanner;
     procedure RenderInstallWarningOverlay;
+    procedure UpdateErrState;
+    function IsErrCardVisible: Boolean;
+    function IsErrPanelVisible: Boolean;
+    procedure LayoutErrCard;
+    function ErrCardText: AnsiString;
+    procedure LayoutErrPanel(const Title, Explain, Detail: AnsiString; HasDump: Boolean;
+      TitleLines, ExplainLines, DetailLines: TStringList);
+    function HitTestErr(X, Y: Integer): TOverlayControlId;
+    procedure ErrClick(Hit: TOverlayControlId);
+    procedure RenderErrorReport;
     {$ENDIF}
   public
     constructor Create;
@@ -490,7 +528,7 @@ implementation
 {$IFDEF OVERLAY_WIN64_GL}
 uses
   Windows, ShellAPI, XPortSettings, XBuiltinMods, XScriptPerfTelemetry,
-  XDiagnostics, XAutoUpdater;
+  XDiagnostics, XAutoUpdater, XErrorReport, XOverlayText, zcompres, crc;
 {$ENDIF}
 
 var
@@ -1609,6 +1647,8 @@ type
   TglOrthoProc             = procedure(left, right, bottom, top, zNear, zFar: GLdouble); stdcall;
   TglViewportProc          = procedure(x, y: GLint; width, height: GLsizei); stdcall;
   TglGetIntegervProc       = procedure(pname: GLenum; params: PGLint); stdcall;
+  TglReadPixelsProc        = procedure(x, y: GLint; width, height: GLsizei; format, atype: GLenum;
+    pixels: Pointer); stdcall;
   TglEnableProc            = procedure(cap: GLenum); stdcall;
   TglDisableProc           = procedure(cap: GLenum); stdcall;
   TglBlendFuncProc         = procedure(sfactor, dfactor: GLenum); stdcall;
@@ -1670,6 +1710,7 @@ type
     glOrtho: TglOrthoProc;
     glViewport: TglViewportProc;
     glGetIntegerv: TglGetIntegervProc;
+    glReadPixels: TglReadPixelsProc;
     glEnable: TglEnableProc;
     glDisable: TglDisableProc;
     glBlendFunc: TglBlendFuncProc;
@@ -1852,6 +1893,7 @@ begin
       @GGL.glOrtho              := GetProcAddress(GGL.LibHandle, 'glOrtho');
       @GGL.glViewport           := GetProcAddress(GGL.LibHandle, 'glViewport');
       @GGL.glGetIntegerv        := GetProcAddress(GGL.LibHandle, 'glGetIntegerv');
+      @GGL.glReadPixels         := GetProcAddress(GGL.LibHandle, 'glReadPixels');
       @GGL.glEnable             := GetProcAddress(GGL.LibHandle, 'glEnable');
       @GGL.glDisable            := GetProcAddress(GGL.LibHandle, 'glDisable');
       @GGL.glBlendFunc          := GetProcAddress(GGL.LibHandle, 'glBlendFunc');
@@ -4222,6 +4264,7 @@ end;
 function TReplayLiveOverlay.HandleMouseMove(X, Y: Integer): Boolean;
 var
   UpdSnap: TUpdaterSnapshot;
+  ErrHit: TOverlayControlId;
 begin
   EnsureLayout(FViewportW, FViewportH);
   FMouseX := X;
@@ -4237,6 +4280,18 @@ begin
     Result := True;
     Exit;
   end;
+
+  { In-game error card / panel }
+  ErrHit := HitTestErr(X, Y);
+  if ErrHit <> ocNone then
+  begin
+    FScrubberHoverActive := False;
+    FHoveredControl := ErrHit;
+    Result := True;
+    Exit;
+  end;
+  if FHoveredControl in [ocErrCard..ocErrClose] then
+    FHoveredControl := ocNone;
 
   { Active scrubber drag consumes all mouse moves }
   if FIsDraggingScrubber then
@@ -4349,6 +4404,16 @@ begin
           end;
       end;
     end;
+    Exit;
+  end;
+
+  { In-game error card / panel clicks }
+  Hit := HitTestErr(X, Y);
+  if Hit <> ocNone then
+  begin
+    Result := True;
+    if Button = OVERLAY_MOUSE_LEFT then
+      ErrClick(Hit);
     Exit;
   end;
 
@@ -4470,6 +4535,12 @@ begin
     Exit;
   end;
 
+  if HitTestErr(X, Y) <> ocNone then
+  begin
+    Result := True;
+    Exit;
+  end;
+
   if FIsDraggingScrubber and (Button = OVERLAY_MOUSE_LEFT) then
   begin
     if not IsReplayBarActiveAndEnabled then
@@ -4530,6 +4601,15 @@ begin
       FInstallWarnDismissed := True;
       FHoveredControl := ocNone;
     end;
+    Result := True;
+    Exit;
+  end;
+
+  { Esc closes the in-game error panel before the game sees it }
+  if (Key = OVERLAY_VK_ESCAPE) and IsErrPanelVisible then
+  begin
+    FErrExpanded := False;
+    FHoveredControl := ocNone;
     Result := True;
     Exit;
   end;
@@ -4793,6 +4873,7 @@ var
   BdW, BdH, BdX, BdY, RecW, RecH, RecX, RecY, ExtraW, ExtraH, ExtraX, ExtraY, AnchorEdgeX, NextY: Single;
   ShowBreakdown, IsBottom, IsLeft: Boolean;
 begin
+  FFpsPillShown := False;
   Mode := EffectiveFpsMode;
   ShowBreakdown := IsFrameTimeBreakdownActive;
   RecStatus := ScriptPerfStatusText;
@@ -4844,6 +4925,8 @@ begin
     if PillX < 8.0 then PillX := 8.0;
     if PillY < 8.0 then PillY := 8.0;
     PillRect := MakeOverlayRect(PillX, PillY, PillW, PillH);
+    FFpsPillRect := PillRect;
+    FFpsPillShown := not IsBottom;
 
     { Smoked-oak & bronze pill matching Cossacks 3's top resource bar }
     C3UIDrawDarkOakPanel(PillRect, 0.96);
@@ -5317,10 +5400,32 @@ begin
     C3_GOLD_R, C3_GOLD_G, C3_GOLD_B, Alpha, True);
 end;
 
+{ Texts of the engine-drawn panels (XOverlayText): EN, RU, UK, PL; the
+  other game languages get English. }
+function OvlLang: TOvlLang;
+begin
+  case GetPortUILang of
+    ulRu: Result := olRu;
+    ulUk: Result := olUk;
+    ulPl: Result := olPl;
+  else
+    Result := olEn;
+  end;
+end;
+
+function OT(Id: TOvlText): AnsiString;
+begin
+  Result := OvlText(Id, OvlLang);
+end;
+
+function OTF(Id: TOvlText; const Args: array of const): AnsiString;
+begin
+  Result := OvlTextFmt(Id, OvlLang, Args);
+end;
+
 procedure TReplayLiveOverlay.RenderUpdateBanner;
 var
   Snap: TUpdaterSnapshot;
-  IsRu: Boolean;
   S, PadX, TextY, BarX, BarY, BarW, BarH, FillW, RightLimit, MaxTextW: Single;
   TitleText, RightText, BtnApplyLbl, BtnDismissLbl, VerStr: AnsiString;
   DownMB, TotMB: Double;
@@ -5329,7 +5434,6 @@ begin
   if not IsUpdateBannerShown(IsInstallWarnVisible, Snap) then
     Exit;
 
-  IsRu := (GetPortUILang = ulRu);
   S := FUIScale;
   if S < 1.0 then S := 1.0;
   PadX := Round(14.0 * S);
@@ -5345,18 +5449,9 @@ begin
   case Snap.State of
     usUpdateAvailable:
       begin
-        if IsRu then
-        begin
-          TitleText := 'Доступно обновление OpenCossacks3 v' + VerStr;
-          BtnApplyLbl := 'Обновить';
-          BtnDismissLbl := 'Позже';
-        end
-        else
-        begin
-          TitleText := 'OpenCossacks3 v' + VerStr + ' available';
-          BtnApplyLbl := 'Update';
-          BtnDismissLbl := 'Later';
-        end;
+        TitleText := OTF(otUpdAvailable, [VerStr]);
+        BtnApplyLbl := OT(otUpdApply);
+        BtnDismissLbl := OT(otUpdLater);
         MaxTextW := (FUpdateBannerApplyRect.X - Round(10.0 * S)) - (FUpdateBannerRect.X + PadX);
         TitleText := TruncateOverlayTextUtf8(C3UI_FONT_BODY, TitleText, MaxTextW);
         TextY := FUpdateBannerRect.Y + (FUpdateBannerRect.H - C3UILineHeight(C3UI_FONT_BODY)) * 0.5 - 0.5;
@@ -5371,10 +5466,7 @@ begin
 
     usDownloading:
       begin
-        if IsRu then
-          TitleText := 'Загрузка обновления... ' + AnsiString(IntToStr(Snap.DownloadPercent)) + '%'
-        else
-          TitleText := 'Downloading update... ' + AnsiString(IntToStr(Snap.DownloadPercent)) + '%';
+        TitleText := OTF(otUpdDownloading, [Snap.DownloadPercent]);
 
         TextY := FUpdateBannerRect.Y + Round(8.0 * S);
         C3UIDrawText(C3UI_FONT_BODY, FUpdateBannerRect.X + PadX, TextY, TitleText,
@@ -5408,26 +5500,15 @@ begin
 
     usReadyToApply:
       begin
-        if IsRu then
-          TitleText := 'Применение обновления и перезапуск...'
-        else
-          TitleText := 'Applying update and restarting...';
+        TitleText := OT(otUpdApplying);
         C3UIDrawTextCentered(C3UI_FONT_BODY, FUpdateBannerRect, TitleText,
           C3_GOLD_R, C3_GOLD_G, C3_GOLD_B, 1.0, True);
       end;
 
     usError:
       begin
-        if IsRu then
-        begin
-          TitleText := 'Ошибка обновления: ' + Snap.ErrorText;
-          BtnDismissLbl := 'Закрыть';
-        end
-        else
-        begin
-          TitleText := 'Update error: ' + Snap.ErrorText;
-          BtnDismissLbl := 'Close';
-        end;
+        TitleText := OTF(otUpdError, [Snap.ErrorText]);
+        BtnDismissLbl := OT(otClose);
         RightLimit := FUpdateBannerDismissRect.X - Round(10.0 * S);
         MaxTextW := RightLimit - (FUpdateBannerRect.X + PadX);
         TitleText := TruncateOverlayTextUtf8(C3UI_FONT_SMALL, TitleText, MaxTextW);
@@ -5443,7 +5524,7 @@ end;
 
 procedure TReplayLiveOverlay.RenderInstallWarningOverlay;
 var
-  IsRu, IsCrit: Boolean;
+  IsCrit: Boolean;
   S, PadX, CurY, ListY, ListH, RowH, PillW, PillH, TextX, MaxTextW: Single;
   HeaderRect, ListRect, PillRect: TOverlayRect;
   TitleText, SubText, FixLine1, FixLine2: AnsiString;
@@ -5455,7 +5536,6 @@ begin
   if not IsInstallWarnVisible then
     Exit;
 
-  IsRu := (GetPortUILang = ulRu);
   S := FUIScale;
   if S < 1.0 then S := 1.0;
   PadX := Round(22.0 * S);
@@ -5476,26 +5556,13 @@ begin
   C3UIDrawHLine(HeaderRect.X, HeaderRect.X + HeaderRect.W, HeaderRect.Y + HeaderRect.H + 1.0,
     C3_SUBGOLD_R, C3_SUBGOLD_G, C3_SUBGOLD_B, 0.55);
 
-  if IsRu then
-  begin
-    TitleText  := 'Неполная установка OpenCossacks3 (Win64)';
-    SubText    := 'Похоже, вы заменили только cossacks.exe без папки win64/.';
-    FixLine1   := 'Распакуйте ВЕСЬ архив релиза (включая папку win64/) в папку с игрой.';
-    FixLine2   := 'Подробный диагностический отчет сохранен в oc3_diag.log рядом с cossacks.exe.';
-    BtnOpenLbl := 'Открыть папку игры';
-    BtnContLbl := 'Продолжить (Esc)';
-    BtnExitLbl := 'Выход';
-  end
-  else
-  begin
-    TitleText  := 'Incomplete OpenCossacks3 Installation';
-    SubText    := 'It looks like only cossacks.exe was replaced without the win64/ folder.';
-    FixLine1   := 'Extract the ENTIRE release zip (including the win64/ folder) into your game directory.';
-    FixLine2   := 'A full diagnostic report has been saved to oc3_diag.log next to cossacks.exe.';
-    BtnOpenLbl := 'Open Game Folder';
-    BtnContLbl := 'Continue (Esc)';
-    BtnExitLbl := 'Exit';
-  end;
+  TitleText  := OT(otInstTitle);
+  SubText    := OT(otInstSub);
+  FixLine1   := OT(otInstFix1);
+  FixLine2   := OT(otInstFix2);
+  BtnOpenLbl := OT(otInstOpen);
+  BtnContLbl := OT(otInstContinue);
+  BtnExitLbl := OT(otInstExit);
 
   C3UIDrawTextCentered(C3UI_FONT_TITLE, HeaderRect, TitleText,
     C3_GOLD_R, C3_GOLD_G, C3_GOLD_B, 1.0, True);
@@ -5595,10 +5662,7 @@ begin
 
   if TotalIssues > ShownCount then
   begin
-    if IsRu then
-      MoreLine := '... и еще ' + AnsiString(IntToStr(TotalIssues - ShownCount)) + ' (см. oc3_diag.log)'
-    else
-      MoreLine := '... and ' + AnsiString(IntToStr(TotalIssues - ShownCount)) + ' more (see oc3_diag.log)';
+    MoreLine := OTF(otInstMore, [TotalIssues - ShownCount]);
     C3UIDrawText(C3UI_FONT_SMALL, ListRect.X + Round(10.0 * S),
       ListRect.Y + ListRect.H - C3UILineHeight(C3UI_FONT_SMALL) - Round(4.0 * S),
       MoreLine, C3_MUTED_R + 0.12, C3_MUTED_G + 0.10, C3_MUTED_B + 0.08, 1.0, True);
@@ -5627,9 +5691,738 @@ begin
     FHoveredControl = ocInstallWarnExit, False, False, 1.0);
 end;
 
+{ ============================================================================
+  In-game error report (XErrorReport): a card in the top-right corner and a
+  panel with the full text, so a player can screenshot or copy an error.
+  The first error of a session opens the panel by itself; the game goes on.
+  ============================================================================ }
+
+function IfThenSingle(Cond: Boolean; A, B: Single): Single;
+begin
+  if Cond then Result := A else Result := B;
+end;
+
+function ErrSourceLabel(Source: TErrSource): AnsiString;
+begin
+  case Source of
+    esScript:        Result := OT(otErrGame);
+    esScriptCompile: Result := OT(otErrScriptCompile);
+    esModCompile:    Result := OT(otErrModScript);
+    esAssert:        Result := OT(otErrAssert);
+    esEngine:        Result := OT(otErrEngine);
+    esCrash:         Result := OT(otErrCrash);
+  else
+    Result := OT(otErrGame);
+  end;
+end;
+
+{ The entry's one-line title in the game's language where it is ours to
+  word (a stopped script); engine and assert titles are the engine's own
+  English text, the Detail stays English for the developers. }
+function ErrEntryTitle(const Entry: TErrEntry): AnsiString;
+begin
+  Result := Entry.Title;
+  if (Entry.Source = esScript) and (Entry.Subject <> '') then
+    Result := OTF(otErrScriptStopped, [Entry.Subject]);
+end;
+
+{ One or two plain sentences on what the error means, from the detail text. }
+function ErrEntryExplain(const Entry: TErrEntry): AnsiString;
+var
+  D: AnsiString;
+
+  function Has(const S: AnsiString): Boolean;
+  begin
+    Result := Pos(S, D) > 0;
+  end;
+
+begin
+  Result := '';
+  D := Entry.Detail;
+  case Entry.Source of
+    esScriptCompile, esModCompile:
+      Exit;   { the header and the compiler's message say it all }
+    esCrash:
+      Exit;   { the header says it; the box shows where it crashed }
+  end;
+  if Has('nil object') or Has('vmErrNullPointer') then
+    Result := OT(otExNil)
+  else if Has('EAccessViolation') then
+    Result := OT(otExAccess)
+  else if Has('EDivByZero') or Has('EZeroDivide') or Has('vmErrDivByZero') then
+    Result := OT(otExDivZero)
+  else if Has('ERangeError') or Has('vmErrBoundsCheck') or Has('OutOfRange') then
+    Result := OT(otExRange)
+  else if Has('EStackOverflow') or Has('vmErrCallStackOverflow') or Has('vmErrStackOverflow') then
+    Result := OT(otExStack)
+  else if Has('vmErrInstructionLimit') then
+    Result := OT(otExLimit)
+  else if Has('EOutOfMemory') then
+    Result := OT(otExMemory)
+  else if Has('EInvalidOp') or Has('EOverflow') or Has('EUnderflow') then
+    Result := OT(otExFloat)
+  else if Has('EConvertError') then
+    Result := OT(otExConvert)
+  else if Has('EInvalidPointer') then
+    Result := OT(otExPointer);
+end;
+
+{ Splits Text into lines no wider than MaxW (words, then characters for very
+  long words). Stops after MaxLines and marks the last line with '...'. }
+function ErrWrapText(FontId: Integer; const Text: AnsiString; MaxW: Single;
+  MaxLines: Integer; var Lines: TStringList): Boolean;
+var
+  Paras: TStringList;
+  P, Idx, NextIdx: Integer;
+  Para, Word_, Cur, Cand: AnsiString;
+
+  function Full: Boolean;
+  begin
+    Result := Lines.Count >= MaxLines;
+  end;
+
+  procedure Emit(const S: AnsiString);
+  begin
+    if not Full then
+      Lines.Add(S);
+  end;
+
+  procedure AddWord(const W: AnsiString);
+  var
+    Piece: AnsiString;
+  begin
+    if Cur = '' then Cand := W else Cand := Cur + ' ' + W;
+    if C3UIMeasureText(FontId, Cand) <= MaxW then
+    begin
+      Cur := Cand;
+      Exit;
+    end;
+    if Cur <> '' then
+    begin
+      Emit(Cur);
+      Cur := '';
+    end;
+    if C3UIMeasureText(FontId, W) <= MaxW then
+    begin
+      Cur := W;
+      Exit;
+    end;
+    { a word wider than the line: break it by characters }
+    Piece := '';
+    Idx := 1;
+    while Idx <= Length(W) do
+    begin
+      NextIdx := Idx;
+      DecodeUtf8Next(W, NextIdx);
+      if NextIdx <= Idx then NextIdx := Idx + 1;
+      Cand := Piece + Copy(W, Idx, NextIdx - Idx);
+      if (Piece <> '') and (C3UIMeasureText(FontId, Cand) > MaxW) then
+      begin
+        Emit(Piece);
+        Piece := Copy(W, Idx, NextIdx - Idx);
+      end
+      else
+        Piece := Cand;
+      Idx := NextIdx;
+    end;
+    Cur := Piece;
+  end;
+
+begin
+  Lines.Clear;
+  Result := False;
+  Paras := TStringList.Create;
+  try
+    Paras.Text := StringReplace(Text, #9, '  ', [rfReplaceAll]);
+    for P := 0 to Paras.Count - 1 do
+    begin
+      if Full then
+      begin
+        Result := True;
+        Break;
+      end;
+      Para := Paras[P];
+      Cur := '';
+      { keep the indent of indented lines (stack frames) }
+      while (Para <> '') and (Para[1] = ' ') do
+      begin
+        Cur := Cur + ' ';
+        Delete(Para, 1, 1);
+      end;
+      while Para <> '' do
+      begin
+        Idx := Pos(' ', Para);
+        if Idx = 0 then
+        begin
+          Word_ := Para;
+          Para := '';
+        end
+        else
+        begin
+          Word_ := Copy(Para, 1, Idx - 1);
+          Delete(Para, 1, Idx);
+        end;
+        if Word_ <> '' then
+          AddWord(Word_);
+      end;
+      Emit(Cur);
+    end;
+    if (not Result) and Full and (Lines.Count >= MaxLines) then
+      Result := P < Paras.Count - 1;
+  finally
+    Paras.Free;
+  end;
+  if Result and (Lines.Count > 0) then
+    Lines[Lines.Count - 1] := TruncateOverlayTextUtf8(FontId, Lines[Lines.Count - 1] + ' ...', MaxW);
+end;
+
+procedure ErrCopyTextToClipboard(const Utf8Text: AnsiString);
+var
+  WLen: Integer;
+  H: HGLOBAL;
+  P: Pointer;
+begin
+  if Utf8Text = '' then
+    Exit;
+  WLen := MultiByteToWideChar(CP_UTF8, 0, PAnsiChar(Utf8Text), Length(Utf8Text), nil, 0);
+  if WLen <= 0 then
+    Exit;
+  if not OpenClipboard(0) then
+    Exit;
+  try
+    EmptyClipboard;
+    H := GlobalAlloc(GMEM_MOVEABLE, (WLen + 1) * SizeOf(WideChar));
+    if H = 0 then
+      Exit;
+    P := GlobalLock(H);
+    if P = nil then
+    begin
+      GlobalFree(H);
+      Exit;
+    end;
+    MultiByteToWideChar(CP_UTF8, 0, PAnsiChar(Utf8Text), Length(Utf8Text), PWideChar(P), WLen);
+    PWideChar(P)[WLen] := #0;
+    GlobalUnlock(H);
+    if SetClipboardData(CF_UNICODETEXT, H) = 0 then
+      GlobalFree(H);
+  finally
+    CloseClipboard;
+  end;
+end;
+
+{ Saves the current frame (with the error panel on it) as
+  logs\screenshot_<time>.png and returns 'logs\<name>', or '' on failure.
+  Call after everything is drawn, before the buffers swap. }
+function ErrSaveScreenshot(W, H: Integer): AnsiString;
+const
+  GL_PIXEL_PACK_BUFFER = $88EB;
+  GL_PIXEL_PACK_BUFFER_BINDING = $88ED;
+  PngSig: array[0..7] of Byte = (137, 80, 78, 71, 13, 10, 26, 10);
+var
+  Pix, Raw, Zip: array of Byte;
+  ZipLen: Cardinal;
+  Row, X, Src, Dst: Integer;
+  PackBuf: GLint;
+  FS: TFileStream;
+  Name: AnsiString;
+
+  procedure PutBE(V: Cardinal);
+  var
+    B: array[0..3] of Byte;
+  begin
+    B[0] := V shr 24; B[1] := (V shr 16) and $FF; B[2] := (V shr 8) and $FF; B[3] := V and $FF;
+    FS.WriteBuffer(B, 4);
+  end;
+
+  procedure Chunk(const Kind: AnsiString; Data: PByte; Len: Cardinal);
+  var
+    C: Cardinal;
+  begin
+    PutBE(Len);
+    FS.WriteBuffer(Kind[1], 4);
+    if Len > 0 then
+      FS.WriteBuffer(Data^, Len);
+    C := crc32(0, nil, 0);
+    C := crc32(C, PByte(@Kind[1]), 4);
+    if Len > 0 then
+      C := crc32(C, Data, Len);
+    PutBE(C);
+  end;
+
+var
+  Hdr: array[0..12] of Byte;
+begin
+  Result := '';
+  if (W <= 0) or (H <= 0) or not Assigned(GGL.glReadPixels) then
+    Exit;
+  try
+    SetLength(Pix, W * H * 4);
+    PackBuf := 0;
+    if Assigned(GGL.glGetIntegerv) and Assigned(GGL.glBindBuffer) then
+    begin
+      GGL.glGetIntegerv(GL_PIXEL_PACK_BUFFER_BINDING, @PackBuf);
+      if PackBuf <> 0 then
+        GGL.glBindBuffer(GL_PIXEL_PACK_BUFFER, 0);
+    end;
+    GGL.glReadPixels(0, 0, W, H, GL_RGBA, GL_UNSIGNED_BYTE, @Pix[0]);
+    if PackBuf <> 0 then
+      GGL.glBindBuffer(GL_PIXEL_PACK_BUFFER, PackBuf);
+
+    { PNG rows: top first, each with filter byte 0, RGB }
+    SetLength(Raw, H * (1 + W * 3));
+    Dst := 0;
+    for Row := H - 1 downto 0 do
+    begin
+      Raw[Dst] := 0;
+      Inc(Dst);
+      Src := Row * W * 4;
+      for X := 0 to W - 1 do
+      begin
+        Raw[Dst] := Pix[Src];
+        Raw[Dst + 1] := Pix[Src + 1];
+        Raw[Dst + 2] := Pix[Src + 2];
+        Inc(Dst, 3);
+        Inc(Src, 4);
+      end;
+    end;
+    Pix := nil;
+    ZipLen := Length(Raw) + Length(Raw) div 100 + 64;
+    SetLength(Zip, ZipLen);
+    if compress2(@Zip[0], ZipLen, Raw, Length(Raw), 6) <> 0 then
+      Exit;
+    Raw := nil;
+
+    ForceDirectories(ErrLogDir);
+    Name := 'screenshot_' + AnsiString(FormatDateTime('yyyymmdd_hhnnss', Now)) + '.png';
+    FS := TFileStream.Create(string(IncludeTrailingPathDelimiter(ErrLogDir) + Name), fmCreate);
+    try
+      FS.WriteBuffer(PngSig, 8);
+      Hdr[0] := W shr 24; Hdr[1] := (W shr 16) and $FF; Hdr[2] := (W shr 8) and $FF; Hdr[3] := W and $FF;
+      Hdr[4] := H shr 24; Hdr[5] := (H shr 16) and $FF; Hdr[6] := (H shr 8) and $FF; Hdr[7] := H and $FF;
+      Hdr[8] := 8;    { bit depth }
+      Hdr[9] := 2;    { RGB }
+      Hdr[10] := 0; Hdr[11] := 0; Hdr[12] := 0;
+      Chunk('IHDR', @Hdr[0], 13);
+      Chunk('IDAT', @Zip[0], ZipLen);
+      Chunk('IEND', nil, 0);
+    finally
+      FS.Free;
+    end;
+    Result := 'logs\' + Name;
+  except
+    Result := '';
+  end;
+end;
+
+procedure ErrOpenLogFolder;
+var
+  LogPath: AnsiString;
+  Params: UnicodeString;
+begin
+  LogPath := ErrLogFilePath;
+  if (LogPath <> '') and FileExists(LogPath) then
+  begin
+    Params := '/select,"' + UnicodeString(LogPath) + '"';
+    ShellExecuteW(0, 'open', 'explorer.exe', PWideChar(Params), nil, SW_SHOWNORMAL);
+  end
+  else
+  begin
+    ForceDirectories(ErrLogDir);
+    ShellExecuteW(0, 'open', PWideChar(UnicodeString(ErrLogDir)), nil, nil, SW_SHOWNORMAL);
+  end;
+end;
+
+procedure TReplayLiveOverlay.UpdateErrState;
+var
+  N: Integer;
+begin
+  N := ErrEntryCount;
+  if N <= 0 then
+  begin
+    FErrExpanded := False;
+    Exit;
+  end;
+  if not FErrAutoShown then
+  begin
+    { the first error of the session opens the panel by itself }
+    FErrAutoShown := True;
+    FErrExpanded := True;
+    FErrIndex := 0;
+  end;
+  if FErrIndex >= N then
+    FErrIndex := N - 1;
+  if FErrIndex < 0 then
+    FErrIndex := 0;
+end;
+
+function TReplayLiveOverlay.IsErrCardVisible: Boolean;
+var
+  N: Integer;
+begin
+  N := ErrEntryCount;
+  Result := (N > 0) and (not FErrExpanded) and (N > FErrHiddenCount) and
+    (not IsInstallWarnVisible);
+end;
+
+function TReplayLiveOverlay.IsErrPanelVisible: Boolean;
+begin
+  Result := FErrExpanded and (ErrEntryCount > 0) and (not IsInstallWarnVisible);
+end;
+
+procedure TReplayLiveOverlay.LayoutErrCard;
+var
+  S, W, H, Gap, X, Y, CloseW: Single;
+begin
+  S := FUIScale;
+  if S < 1.0 then S := 1.0;
+  CloseW := Round(24.0 * S);
+  W := Round(16.0 * S) + C3UIMeasureText(C3UI_FONT_BODY, ErrCardText) + Round(8.0 * S) + CloseW;
+  Gap := Round(6.0 * S);
+  if FFpsPillShown then
+  begin
+    { same row and height as the FPS pill, on its inner side }
+    H := FFpsPillRect.H;
+    Y := FFpsPillRect.Y;
+    if FFpsPillRect.X + FFpsPillRect.W * 0.5 > FViewportW * 0.5 then
+      X := FFpsPillRect.X - Gap - W
+    else
+      X := FFpsPillRect.X + FFpsPillRect.W + Gap;
+  end
+  else
+  begin
+    H := Round(28.0 * S);
+    Y := Round(44.0 * S);
+    X := FViewportW - W - Round(14.0 * S);
+  end;
+  if X < 8.0 then X := 8.0;
+  FErrCardRect := MakeOverlayRect(X, Y, W, H);
+  FErrCardCloseRect := MakeOverlayRect(X + W - CloseW - Round(2.0 * S), Y, CloseW, H);
+end;
+
+{ The card's one line: how many different errors this session. }
+function TReplayLiveOverlay.ErrCardText: AnsiString;
+begin
+  Result := OTF(otErrCount, [ErrEntryCount]);
+end;
+
+{ Lays out the panel for Entry and returns its wrapped text pieces. }
+procedure TReplayLiveOverlay.LayoutErrPanel(const Title, Explain, Detail: AnsiString; HasDump: Boolean;
+  TitleLines, ExplainLines, DetailLines: TStringList);
+var
+  S, W, H, PadX, InnerW, BtnH, BtnGap, BtnY, ShotW, CopyW, DirW, CloseW, RowW, RowX, NavS: Single;
+  MaxDetail: Integer;
+begin
+  S := FUIScale;
+  if S < 1.0 then S := 1.0;
+  PadX := Round(20.0 * S);
+  W := Round(840.0 * S);
+  if W > FViewportW - 32.0 then W := FViewportW - 32.0;
+  InnerW := W - PadX * 2.0;
+
+  if Title <> '' then
+    ErrWrapText(C3UI_FONT_BODY, Title, InnerW, 2, TitleLines)
+  else
+    TitleLines.Clear;
+  if Explain <> '' then
+    ErrWrapText(C3UI_FONT_SMALL, Explain, InnerW, 3, ExplainLines)
+  else
+    ExplainLines.Clear;
+  MaxDetail := Trunc((FViewportH * 0.85 - Round(250.0 * S)) / C3UILineHeight(C3UI_FONT_SMALL));
+  if MaxDetail > 18 then MaxDetail := 18;
+  if MaxDetail < 3 then MaxDetail := 3;
+  if (Detail <> '') and (Detail <> Title) then
+    ErrWrapText(C3UI_FONT_SMALL, Detail, InnerW - Round(16.0 * S), MaxDetail, DetailLines)
+  else
+    DetailLines.Clear;
+
+  BtnH := Round(32.0 * S);
+  H := Round(42.0 * S) + Round(14.0 * S) +
+    TitleLines.Count * C3UILineHeight(C3UI_FONT_BODY) + Round(6.0 * S) +
+    C3UILineHeight(C3UI_FONT_SMALL) + Round(10.0 * S);
+  if ExplainLines.Count > 0 then
+    H := H + ExplainLines.Count * C3UILineHeight(C3UI_FONT_SMALL) + Round(8.0 * S);
+  if DetailLines.Count > 0 then
+    H := H + DetailLines.Count * C3UILineHeight(C3UI_FONT_SMALL) + Round(16.0 * S) + Round(10.0 * S);
+  H := H + C3UILineHeight(C3UI_FONT_SMALL) * 2.0 + Round(14.0 * S) + BtnH + Round(18.0 * S);
+  if HasDump then
+    H := H + C3UILineHeight(C3UI_FONT_SMALL);
+
+  FErrPanelRect := MakeOverlayRect(Int((FViewportW - W) * 0.5), Int((FViewportH - H) * 0.42), W, H);
+  if FErrPanelRect.Y < 8.0 then FErrPanelRect.Y := 8.0;
+
+  NavS := Round(26.0 * S);
+  FErrNextRect := MakeOverlayRect(FErrPanelRect.X + W - Round(12.0 * S) - NavS,
+    FErrPanelRect.Y + Round(12.0 * S), NavS, NavS);
+  FErrPrevRect := MakeOverlayRect(FErrNextRect.X - Round(64.0 * S) - NavS, FErrNextRect.Y, NavS, NavS);
+
+  BtnGap := Round(10.0 * S);
+  ShotW := Round(170.0 * S);
+  CopyW := Round(190.0 * S);
+  DirW := Round(180.0 * S);
+  CloseW := Round(160.0 * S);
+  RowW := ShotW + CopyW + DirW + CloseW + BtnGap * 3.0;
+  if RowW > InnerW then
+  begin
+    CopyW := Int((InnerW - BtnGap * 3.0) / 4.0);
+    ShotW := CopyW;
+    DirW := CopyW;
+    CloseW := CopyW;
+    RowW := CopyW * 4.0 + BtnGap * 3.0;
+  end;
+  RowX := FErrPanelRect.X + W - PadX - RowW;
+  BtnY := FErrPanelRect.Y + H - BtnH - Round(16.0 * S);
+  FErrShotRect := MakeOverlayRect(RowX, BtnY, ShotW, BtnH);
+  RowX := RowX + ShotW + BtnGap;
+  FErrCopyRect := MakeOverlayRect(RowX, BtnY, CopyW, BtnH);
+  FErrOpenDirRect := MakeOverlayRect(RowX + CopyW + BtnGap, BtnY, DirW, BtnH);
+  FErrCloseRect := MakeOverlayRect(RowX + CopyW + DirW + BtnGap * 2.0, BtnY, CloseW, BtnH);
+end;
+
+function TReplayLiveOverlay.HitTestErr(X, Y: Integer): TOverlayControlId;
+begin
+  Result := ocNone;
+  if IsErrPanelVisible then
+  begin
+    if not PtInOverlayRect(FErrPanelRect, X, Y) then
+      Exit;
+    if PtInOverlayRect(FErrShotRect, X, Y) then Result := ocErrShot
+    else if PtInOverlayRect(FErrCopyRect, X, Y) then Result := ocErrCopy
+    else if PtInOverlayRect(FErrOpenDirRect, X, Y) then Result := ocErrOpenDir
+    else if PtInOverlayRect(FErrCloseRect, X, Y) then Result := ocErrClose
+    else if (ErrEntryCount > 1) and PtInOverlayRect(FErrPrevRect, X, Y) then Result := ocErrPrev
+    else if (ErrEntryCount > 1) and PtInOverlayRect(FErrNextRect, X, Y) then Result := ocErrNext
+    else Result := ocErrPanel;
+  end
+  else if IsErrCardVisible then
+  begin
+    LayoutErrCard;
+    if PtInOverlayRect(FErrCardCloseRect, X, Y) then Result := ocErrCardClose
+    else if PtInOverlayRect(FErrCardRect, X, Y) then Result := ocErrCard;
+  end;
+end;
+
+procedure TReplayLiveOverlay.ErrClick(Hit: TOverlayControlId);
+var
+  Entry: TErrEntry;
+  N: Integer;
+begin
+  N := ErrEntryCount;
+  case Hit of
+    ocErrCard:
+      begin
+        FErrExpanded := True;
+        FErrIndex := N - 1;
+      end;
+    ocErrCardClose:
+      FErrHiddenCount := N;
+    ocErrClose:
+      FErrExpanded := False;
+    ocErrPrev:
+      if N > 0 then FErrIndex := (FErrIndex + N - 1) mod N;
+    ocErrNext:
+      if N > 0 then FErrIndex := (FErrIndex + 1) mod N;
+    ocErrCopy:
+      if ErrGetEntry(FErrIndex, Entry) then
+      begin
+        ErrCopyTextToClipboard(ErrEntryReportText(Entry));
+        FErrCopiedMs := GetTickCount64;
+      end;
+    ocErrOpenDir:
+      ErrOpenLogFolder;
+    ocErrShot:
+      FErrShotPending := True;   { taken at the end of this frame, panel included }
+  end;
+end;
+
+procedure TReplayLiveOverlay.RenderErrorReport;
+var
+  Entry: TErrEntry;
+  S, PadX, CurY, LineH, X0: Single;
+  N, I: Integer;
+  HeaderRect, BoxRect, TextRect: TOverlayRect;
+  TitleLines, ExplainLines, DetailLines: TStringList;
+  Line1, Line2, Meta, CopyLbl, LogPath: AnsiString;
+begin
+  UpdateErrState;
+  N := ErrEntryCount;
+  if N <= 0 then
+    Exit;
+  S := FUIScale;
+  if S < 1.0 then S := 1.0;
+
+  if IsErrCardVisible then
+  begin
+    LayoutErrCard;
+    C3UIDrawDarkOakPanel(FErrCardRect, 0.96);
+    C3UIDrawFilledRect(FErrCardRect.X + 3.0, FErrCardRect.Y + 3.0, Round(4.0 * S),
+      FErrCardRect.H - 6.0, 0.80, 0.18, 0.14, 0.95);
+    C3UIDrawText(C3UI_FONT_BODY, FErrCardRect.X + Round(14.0 * S),
+      FErrCardRect.Y + (FErrCardRect.H - C3UILineHeight(C3UI_FONT_BODY)) * 0.5 - 0.5,
+      ErrCardText, 1.0, 0.62, 0.50, 1.0, True);
+    if FHoveredControl = ocErrCardClose then
+      C3UIDrawFilledRect(FErrCardCloseRect.X, FErrCardCloseRect.Y + 3.0, FErrCardCloseRect.W,
+        FErrCardCloseRect.H - 6.0, 1.0, 1.0, 1.0, 0.12);
+    C3UIDrawTextCentered(C3UI_FONT_BODY, FErrCardCloseRect, '×',
+      C3_TEXT_R, C3_TEXT_G, C3_TEXT_B, 0.9, True);
+    if FHoveredControl = ocErrCard then
+      C3UIDrawRectBorder(FErrCardRect.X, FErrCardRect.Y, FErrCardRect.W, FErrCardRect.H,
+        C3_GOLD_R, C3_GOLD_G, C3_GOLD_B, 0.8);
+    Exit;
+  end;
+
+  if not IsErrPanelVisible then
+    Exit;
+  if not ErrGetEntry(FErrIndex, Entry) then
+    Exit;
+
+  TitleLines := TStringList.Create;
+  ExplainLines := TStringList.Create;
+  DetailLines := TStringList.Create;
+  try
+    { compile errors: the header and the explanation already say it all }
+    if Entry.Source in [esScriptCompile, esModCompile, esCrash] then
+      Line1 := ''
+    else
+      Line1 := ErrEntryTitle(Entry);
+    LayoutErrPanel(Line1, ErrEntryExplain(Entry), Entry.Detail, Entry.DumpPath <> '',
+      TitleLines, ExplainLines, DetailLines);
+    PadX := Round(20.0 * S);
+
+    C3UIDrawFilledRect(FErrPanelRect.X + 6.0, FErrPanelRect.Y + 8.0, FErrPanelRect.W,
+      FErrPanelRect.H, 0.0, 0.0, 0.0, 0.35);
+    C3UIDrawDarkOakPanel(FErrPanelRect, 0.98);
+
+    HeaderRect := MakeOverlayRect(FErrPanelRect.X + 4.0, FErrPanelRect.Y + 4.0,
+      FErrPanelRect.W - 8.0, Round(42.0 * S));
+    C3UIDrawGradientRectV(HeaderRect.X, HeaderRect.Y, HeaderRect.W, HeaderRect.H,
+      0.40, 0.11, 0.08, 0.97, 0.22, 0.06, 0.05, 0.97);
+    C3UIDrawHLine(HeaderRect.X, HeaderRect.X + HeaderRect.W, HeaderRect.Y + HeaderRect.H,
+      C3_BRONZE_R, C3_BRONZE_G, C3_BRONZE_B, 0.95);
+    C3UIDrawText(C3UI_FONT_TITLE, HeaderRect.X + PadX - 4.0,
+      HeaderRect.Y + (HeaderRect.H - C3UILineHeight(C3UI_FONT_TITLE)) * 0.5,
+      ErrSourceLabel(Entry.Source), C3_GOLD_R, C3_GOLD_G, C3_GOLD_B, 1.0, True);
+
+    if N > 1 then
+    begin
+      C3UIDrawArrowTriangle(FErrPrevRect.X + FErrPrevRect.W * 0.5, FErrPrevRect.Y + FErrPrevRect.H * 0.5,
+        Round(7.0 * S), C3UI_ARROW_LEFT, C3_GOLD_R, C3_GOLD_G, C3_GOLD_B,
+        IfThenSingle(FHoveredControl = ocErrPrev, 1.0, 0.7));
+      C3UIDrawArrowTriangle(FErrNextRect.X + FErrNextRect.W * 0.5, FErrNextRect.Y + FErrNextRect.H * 0.5,
+        Round(7.0 * S), C3UI_ARROW_RIGHT, C3_GOLD_R, C3_GOLD_G, C3_GOLD_B,
+        IfThenSingle(FHoveredControl = ocErrNext, 1.0, 0.7));
+      TextRect := MakeOverlayRect(FErrPrevRect.X + FErrPrevRect.W, FErrPrevRect.Y,
+        FErrNextRect.X - FErrPrevRect.X - FErrPrevRect.W, FErrPrevRect.H);
+      C3UIDrawTextCentered(C3UI_FONT_SMALL, TextRect,
+        AnsiString(IntToStr(FErrIndex + 1)) + ' / ' + AnsiString(IntToStr(N)),
+        C3_TEXT_R, C3_TEXT_G, C3_TEXT_B, 1.0, True);
+    end;
+
+    CurY := HeaderRect.Y + HeaderRect.H + Round(14.0 * S);
+    LineH := C3UILineHeight(C3UI_FONT_BODY);
+    for I := 0 to TitleLines.Count - 1 do
+    begin
+      C3UIDrawText(C3UI_FONT_BODY, FErrPanelRect.X + PadX, CurY, TitleLines[I],
+        1.0, 0.86, 0.62, 1.0, True);
+      CurY := CurY + LineH;
+    end;
+    CurY := CurY + Round(6.0 * S);
+
+    Meta := OTF(otErrMeta, [Entry.Count, FormatDateTime('hh:nn:ss', Entry.FirstTime),
+      FormatDateTime('hh:nn:ss', Entry.LastTime), cOpenCossacks3Version]);
+    C3UIDrawText(C3UI_FONT_SMALL, FErrPanelRect.X + PadX, CurY,
+      TruncateOverlayTextUtf8(C3UI_FONT_SMALL, Meta, FErrPanelRect.W - PadX * 2.0),
+      C3_MUTED_R + 0.14, C3_MUTED_G + 0.12, C3_MUTED_B + 0.10, 1.0, True);
+    LineH := C3UILineHeight(C3UI_FONT_SMALL);
+    CurY := CurY + LineH + Round(10.0 * S);
+
+    if ExplainLines.Count > 0 then
+    begin
+      for I := 0 to ExplainLines.Count - 1 do
+      begin
+        C3UIDrawText(C3UI_FONT_SMALL, FErrPanelRect.X + PadX, CurY, ExplainLines[I],
+          C3_TEXT_R, C3_TEXT_G, C3_TEXT_B, 1.0, True);
+        CurY := CurY + LineH;
+      end;
+      CurY := CurY + Round(8.0 * S);
+    end;
+
+    if DetailLines.Count > 0 then
+    begin
+      BoxRect := MakeOverlayRect(FErrPanelRect.X + PadX, CurY, FErrPanelRect.W - PadX * 2.0,
+        DetailLines.Count * LineH + Round(16.0 * S));
+      C3UIDrawFilledRect(BoxRect.X, BoxRect.Y, BoxRect.W, BoxRect.H, 0.055, 0.039, 0.025, 0.94);
+      C3UIDrawRectBorder(BoxRect.X, BoxRect.Y, BoxRect.W, BoxRect.H,
+        C3_BRONZE_R, C3_BRONZE_G, C3_BRONZE_B, 0.80);
+      CurY := BoxRect.Y + Round(8.0 * S);
+      for I := 0 to DetailLines.Count - 1 do
+      begin
+        C3UIDrawText(C3UI_FONT_SMALL, BoxRect.X + Round(8.0 * S), CurY, DetailLines[I],
+          C3_TEXT_R, C3_TEXT_G, C3_TEXT_B, 0.95, False);
+        CurY := CurY + LineH;
+      end;
+      CurY := BoxRect.Y + BoxRect.H + Round(10.0 * S);
+    end;
+
+    if Entry.ReportPath <> '' then
+      LogPath := Entry.ReportPath
+    else
+      LogPath := ErrLogFilePath;
+    if LogPath <> '' then
+    begin
+      LogPath := 'logs\' + AnsiString(ExtractFileName(string(LogPath)));
+      if Entry.ReportPath <> '' then
+        Line1 := OTF(otFileReport, [LogPath])
+      else
+        Line1 := OTF(otFileLog, [LogPath]);
+      C3UIDrawText(C3UI_FONT_SMALL, FErrPanelRect.X + PadX, CurY,
+        TruncateOverlayTextUtf8(C3UI_FONT_SMALL, Line1, FErrPanelRect.W - PadX * 2.0),
+        C3_MUTED_R + 0.14, C3_MUTED_G + 0.12, C3_MUTED_B + 0.10, 1.0, True);
+    end;
+    CurY := CurY + LineH;
+    if Entry.DumpPath <> '' then
+    begin
+      Line2 := 'logs\' + AnsiString(ExtractFileName(string(Entry.DumpPath)));
+      Line1 := OTF(otFileDump, [Line2]);
+      C3UIDrawText(C3UI_FONT_SMALL, FErrPanelRect.X + PadX, CurY,
+        TruncateOverlayTextUtf8(C3UI_FONT_SMALL, Line1, FErrPanelRect.W - PadX * 2.0),
+        C3_MUTED_R + 0.14, C3_MUTED_G + 0.12, C3_MUTED_B + 0.10, 1.0, True);
+      CurY := CurY + LineH;
+    end;
+    if Entry.DumpPath <> '' then
+      Line2 := OT(otSendTwoFiles)
+    else
+      Line2 := OT(otSendOneFile);
+    if Entry.Source <> esCrash then
+      Line2 := OT(otGameRuns) + Line2;
+    C3UIDrawText(C3UI_FONT_SMALL, FErrPanelRect.X + PadX, CurY,
+      TruncateOverlayTextUtf8(C3UI_FONT_SMALL, Line2, FErrPanelRect.W - PadX * 2.0),
+      C3_TEXT_R, C3_TEXT_G, C3_TEXT_B, 1.0, True);
+
+    if (FErrCopiedMs <> 0) and (GetTickCount64 - FErrCopiedMs < 1500) then
+      CopyLbl := OT(otCopied)
+    else
+      CopyLbl := OT(otCopyText);
+    if (FErrShotMs <> 0) and (GetTickCount64 - FErrShotMs < 1500) then
+      Line1 := OT(otSaved)
+    else
+      Line1 := OT(otScreenshot);
+    C3UIDrawButton(FErrShotRect, Line1, C3UI_FONT_SMALL, FHoveredControl = ocErrShot, False, False, 1.0);
+    C3UIDrawButton(FErrCopyRect, CopyLbl, C3UI_FONT_SMALL, FHoveredControl = ocErrCopy, False, True, 1.0);
+    Line1 := OT(otLogsFolder);
+    C3UIDrawButton(FErrOpenDirRect, Line1, C3UI_FONT_SMALL, FHoveredControl = ocErrOpenDir, False, False, 1.0);
+    Line1 := OT(otCloseEsc);
+    C3UIDrawButton(FErrCloseRect, Line1, C3UI_FONT_SMALL, FHoveredControl = ocErrClose, False, False, 1.0);
+  finally
+    TitleLines.Free;
+    ExplainLines.Free;
+    DetailLines.Free;
+  end;
+end;
+
 procedure TReplayLiveOverlay.Render(ViewportW, ViewportH: Integer);
 var
   NeedDraw: Boolean;
+  ShotName: AnsiString;
   UpdSnap: TUpdaterSnapshot;
 begin
   if (ViewportW <= 0) or (ViewportH <= 0) then
@@ -5646,7 +6439,8 @@ begin
               IsSettingsVisible or
               HasActiveToast or
               IsInstallWarnVisible or
-              IsUpdateBannerShown(IsInstallWarnVisible, UpdSnap);
+              IsUpdateBannerShown(IsInstallWarnVisible, UpdSnap) or
+              (ErrEntryCount > 0);
   if not NeedDraw then
     Exit;
 
@@ -5658,7 +6452,18 @@ begin
     RenderToast;
     RenderSettingsPanel;
     RenderUpdateBanner;
+    RenderErrorReport;
     RenderInstallWarningOverlay;
+    if FErrShotPending then
+    begin
+      FErrShotPending := False;
+      ShotName := ErrSaveScreenshot(ViewportW, ViewportH);
+      FErrShotMs := GetTickCount64;
+      if ShotName <> '' then
+        ShowToast(OTF(otShotSaved, [ShotName]), 3.0)
+      else
+        ShowToast(OT(otShotFailed), 3.0);
+    end;
   finally
     C3UIEnd2D;
   end;

@@ -342,6 +342,7 @@ type
     LastError: TXScriptVMError;
     LastErrorPC: Integer;
     LastErrorMessage: AnsiString;
+    LastErrorModule: TObject;   { TXScriptModule that LastErrorPC belongs to, nil if unknown }
   end;
 
   { Structured benchmark output from RunScriptBytecodeVMSelfTest }
@@ -367,6 +368,11 @@ type
     FConstStrings: array of AnsiString;
     FHostFuncs: TXScriptHostFuncDescArray;
     FGlobalCount: Integer;
+    { Source line map for error messages (appended after the fields that
+      XScriptJIT64's TXScriptModuleMirror copies): a line starts at each mark PC. }
+    FLineMarkPCs: array of Integer;
+    FLineMarkLines: array of Integer;
+    FSourceText: AnsiString;
     function GetCodeCount: Integer;
     function GetFunctionCount: Integer;
     function GetConstStringCount: Integer;
@@ -380,6 +386,10 @@ type
     function GetConstString(Index: Integer): AnsiString;
     function GetHostFuncDesc(HostId: Integer): TXScriptHostFuncDesc;
     function Disassemble: AnsiString;
+    { Script source line of the instruction at PC (1-based), 0 if unknown }
+    function SourceLineAt(PC: Integer): Integer;
+    { 'line N: <source text>' for error messages, '' if unknown }
+    function DescribeSourceAt(PC: Integer): AnsiString;
 
     property Magic: Int64 read FMagic;
     property Name: AnsiString read FName;
@@ -415,6 +425,11 @@ type
     FHostFuncs: TXScriptHostFuncDescArray;
     FHostFuncCount: Integer;
     FGlobalCount: Integer;
+    FLineMarkPCs: array of Integer;
+    FLineMarkLines: array of Integer;
+    FLineMarkCount: Integer;
+    FCurLine: Integer;
+    FSourceText: AnsiString;
 
     FLabelTargets: array of Integer; { -1 = unbound, >= 0 = target PC }
     FLabelCount: Integer;
@@ -539,6 +554,10 @@ type
 
     { Finalize & validate }
     function Build: TXScriptModule;
+    { Code emitted from now on comes from this script source line (0 = unknown) }
+    procedure SetSourceLine(Line: Integer);
+    { The script source, kept by the module to quote the failing line }
+    procedure SetSourceText(const Text: AnsiString);
 
     property CurrentPC: Integer read FCodeCount;
   end;
@@ -676,6 +695,15 @@ function IsBytecodeEntryPoint(Ptr: Pointer): Boolean;
 { Opcode name helper }
 function ScriptOpCodeName(Op: TXScriptOpCode): AnsiString;
 function ScriptVMErrorName(Err: TXScriptVMError): AnsiString;
+
+var
+  { Set by the error reporter: describes an exception an engine function
+    raised (class, message, the address it touched, where in the engine).
+    Called from inside the except block. }
+  ScriptExceptionDescriber: function(E: Exception): AnsiString = nil;
+
+{ ScriptExceptionDescriber, or 'Class: message' when none is set }
+function DescribeScriptException(E: Exception): AnsiString;
 
 { Built-in live self-test & throughput benchmark }
 function RunScriptBytecodeVMSelfTest(out SummaryReport: AnsiString): Boolean; overload;
@@ -1109,6 +1137,19 @@ begin
   end;
 end;
 
+function DescribeScriptException(E: Exception): AnsiString;
+begin
+  Result := '';
+  if Assigned(ScriptExceptionDescriber) then
+    try
+      Result := ScriptExceptionDescriber(E);
+    except
+      Result := '';
+    end;
+  if Result = '' then
+    Result := E.ClassName + ': ' + E.Message;
+end;
+
 function ScriptVMErrorName(Err: TXScriptVMError): AnsiString;
 begin
   case Err of
@@ -1206,6 +1247,62 @@ begin
     Result := FConstStrings[Index];
 end;
 
+function TXScriptModule.SourceLineAt(PC: Integer): Integer;
+var
+  Lo, Hi, Mid: Integer;
+begin
+  Result := 0;
+  Lo := 0;
+  Hi := Length(FLineMarkPCs) - 1;
+  { last mark at or before PC }
+  while Lo <= Hi do
+  begin
+    Mid := (Lo + Hi) div 2;
+    if FLineMarkPCs[Mid] <= PC then
+    begin
+      Result := FLineMarkLines[Mid];
+      Lo := Mid + 1;
+    end
+    else
+      Hi := Mid - 1;
+  end;
+end;
+
+function TXScriptModule.DescribeSourceAt(PC: Integer): AnsiString;
+var
+  Line, Cur, I, Start: Integer;
+  Text: AnsiString;
+begin
+  Result := '';
+  Line := SourceLineAt(PC);
+  if Line <= 0 then
+    Exit;
+  Result := 'line ' + IntToStr(Line);
+  { find that line in the source }
+  Cur := 1;
+  Start := 1;
+  I := 1;
+  while (I <= Length(FSourceText)) and (Cur < Line) do
+  begin
+    if FSourceText[I] = #10 then
+    begin
+      Inc(Cur);
+      Start := I + 1;
+    end;
+    Inc(I);
+  end;
+  if Cur <> Line then
+    Exit;
+  I := Start;
+  while (I <= Length(FSourceText)) and not (FSourceText[I] in [#10, #13]) do
+    Inc(I);
+  Text := Trim(Copy(FSourceText, Start, I - Start));
+  if Length(Text) > 200 then
+    Text := Copy(Text, 1, 200) + '...';
+  if Text <> '' then
+    Result := Result + ': ' + Text;
+end;
+
 function TXScriptModule.GetHostFuncDesc(HostId: Integer): TXScriptHostFuncDesc;
 begin
   if (HostId < 0) or (HostId >= Length(FHostFuncs)) then
@@ -1279,6 +1376,36 @@ begin
   FFixupPCs := nil;
   FFixupLabels := nil;
   FFixupCount := 0;
+  FLineMarkPCs := nil;
+  FLineMarkLines := nil;
+  FLineMarkCount := 0;
+  FCurLine := 0;
+  FSourceText := '';
+end;
+
+procedure TXScriptBytecodeBuilder.SetSourceLine(Line: Integer);
+begin
+  if (Line <= 0) or (Line = FCurLine) then
+    Exit;
+  FCurLine := Line;
+  if (FLineMarkCount > 0) and (FLineMarkPCs[FLineMarkCount - 1] = FCodeCount) then
+  begin
+    FLineMarkLines[FLineMarkCount - 1] := Line;
+    Exit;
+  end;
+  if FLineMarkCount >= Length(FLineMarkPCs) then
+  begin
+    SetLength(FLineMarkPCs, FLineMarkCount * 2 + 32);
+    SetLength(FLineMarkLines, FLineMarkCount * 2 + 32);
+  end;
+  FLineMarkPCs[FLineMarkCount] := FCodeCount;
+  FLineMarkLines[FLineMarkCount] := Line;
+  Inc(FLineMarkCount);
+end;
+
+procedure TXScriptBytecodeBuilder.SetSourceText(const Text: AnsiString);
+begin
+  FSourceText := Text;
 end;
 
 function TXScriptBytecodeBuilder.EmitRaw(Op: TXScriptOpCode; SubOp: Byte;
@@ -1996,6 +2123,16 @@ begin
     Result.FHostFuncs[I] := FHostFuncs[I];
 
   Result.FGlobalCount := FGlobalCount;
+
+  SetLength(Result.FLineMarkPCs, FLineMarkCount);
+  SetLength(Result.FLineMarkLines, FLineMarkCount);
+  for I := 0 to FLineMarkCount - 1 do
+  begin
+    Result.FLineMarkPCs[I] := FLineMarkPCs[I];
+    Result.FLineMarkLines[I] := FLineMarkLines[I];
+  end;
+  if FLineMarkCount > 0 then
+    Result.FSourceText := FSourceText;
 end;
 
 {===============================================================================
@@ -2024,6 +2161,7 @@ begin
   FStats.LastError := vmOk;
   FStats.LastErrorPC := -1;
   FStats.LastErrorMessage := '';
+  FStats.LastErrorModule := nil;
 
   AllocateArenas;
 end;
@@ -2526,8 +2664,8 @@ begin
      (ActiveHostIdx < Length(ActiveModule.FHostFuncs)) then
   begin
     SetError(vmErrHostException, ErrPC,
-      Format('Host callback "%s" raised %s: %s',
-        [ActiveModule.FHostFuncs[ActiveHostIdx].Name, E.ClassName, E.Message]));
+      'Engine function "' + ActiveModule.FHostFuncs[ActiveHostIdx].Name + '" failed: ' +
+      DescribeScriptException(E));
   end
   else
   begin
@@ -2541,6 +2679,7 @@ begin
       Format('VM exception in %s @ %s: %s: %s',
         [CurFuncName, ScriptOpCodeName(LastOp), E.ClassName, E.Message]));
   end;
+  FStats.LastErrorModule := ActiveModule;
 end;
 
 procedure TXScriptVM.ClearPinnedStrings(Count: Integer);
@@ -4633,6 +4772,7 @@ begin
   FStats.LastErrorPC := -1;
   if Pointer(FStats.LastErrorMessage) <> nil then
     FStats.LastErrorMessage := '';
+  FStats.LastErrorModule := nil;
 
   if (Module = nil) or (Module.FMagic <> XSCRIPT_BYTECODE_MAGIC) or
      (Length(Module.FCode) = 0) then
@@ -4785,6 +4925,8 @@ begin
       else
         LastOp := opNop;
       AppendErrorContext(FrameTop, LastOp);
+      if FStats.LastErrorModule = nil then
+        FStats.LastErrorModule := FRunActiveModule;
     end;
 
     Result := not Aborted;

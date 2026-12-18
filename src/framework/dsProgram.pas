@@ -106,7 +106,7 @@ function GetCrossModuleCallTrampoline(ArgCount: Integer): Pointer;
 
 implementation
 
-uses dsTypeArray, dsTypeClass, dsDebugger{$IFDEF CPUX86_64}{$IFDEF FPC}, SysUtils, XScriptJIT64{$ENDIF}{$ENDIF};
+uses dsTypeArray, dsTypeClass, dsDebugger{$IFDEF CPUX86_64}{$IFDEF FPC}, SysUtils, XScriptJIT64{$IFNDEF LINUX}, XErrorReport{$ENDIF}{$ENDIF}{$ENDIF};
 
 {$IFDEF CPUX86_64}{$IFDEF FPC}
 const
@@ -435,6 +435,40 @@ begin
     Result := VM.Execute(Module, FuncId, Args, ResultVal);
 end;
 
+{$IFNDEF LINUX}
+{ Where a script failed, for the in-game error panel. Compiled script modules
+  are named unnamed<number>, which tells a player nothing, so those are left out. }
+function ScriptErrorPlace(const CallerTag, ModuleName, FuncName: AnsiString): AnsiString;
+begin
+  Result := CallerTag;
+  if (Copy(ModuleName, 1, 7) <> 'unnamed') and (ModuleName <> '') then
+  begin
+    if Result <> '' then
+      Result := Result + ' -> ';
+    Result := Result + ModuleName + '.' + FuncName;
+  end
+  else if (Result = '') then
+    Result := FuncName;
+end;
+
+{ The error text for the in-game panel and the log: where in the script,
+  the source line, what went wrong. }
+function ScriptErrorDetail(const CallerTag: AnsiString; EP: PXScriptEntryPoint;
+  const FuncName: AnsiString; VM: TXScriptVM): AnsiString;
+var
+  Src: AnsiString;
+begin
+  Result := 'Script: ' + ScriptErrorPlace(CallerTag, EP^.Module.Name, FuncName) + #13#10;
+  Src := '';
+  if VM.Stats.LastErrorModule is TXScriptModule then
+    Src := TXScriptModule(VM.Stats.LastErrorModule).DescribeSourceAt(VM.Stats.LastErrorPC);
+  if Src <> '' then
+    Result := Result + 'At script ' + Src + #13#10;
+  Result := Result + VM.Stats.LastErrorMessage + #13#10 +
+    '(' + ScriptVMErrorName(VM.Stats.LastError) + ' @ PC ' + IntToStr(VM.Stats.LastErrorPC) + ')';
+end;
+{$ENDIF}
+
 function ExecuteBytecodeEntryPointRaw(Entry: Pointer; const RawArgs: array of Pointer;
   out ResultVal: TXScriptValue; const CallerTag: AnsiString): Boolean;
 var
@@ -517,6 +551,10 @@ begin
         ', ops=' + IntToStr(VM.Stats.InstructionsExecuted) + ']: ' +
         VM.Stats.LastErrorMessage
       );
+      {$IFNDEF LINUX}
+      ErrReport(esScript, 'Script "' + CallerTag + '" stopped with an error',
+        ScriptErrorDetail(CallerTag, EP, FuncName, VM), CallerTag);
+      {$ENDIF}
     end
     else if TraceOn then
     begin
@@ -625,6 +663,10 @@ begin
         ScriptVMErrorName(VM.Stats.LastError) + ' @ PC ' +
         IntToStr(VM.Stats.LastErrorPC) + ']: ' + VM.Stats.LastErrorMessage
       );
+      {$IFNDEF LINUX}
+      ErrReport(esScript, 'Script "' + FuncName + '" stopped with an error',
+        ScriptErrorDetail('', EP, FuncName, VM), FuncName);
+      {$ENDIF}
     end;
   finally
     ReleaseScriptVM(VM);

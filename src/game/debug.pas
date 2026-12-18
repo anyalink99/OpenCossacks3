@@ -203,7 +203,7 @@ procedure CatchDolbaniyOptimizator(var Value); // @unbound
 implementation
 
 uses SysUtils, StrUtils, Clipbrd, OSWApplicationFileIO, OSWCrossPlatform, OSWMisc,
-  frmDMScriptEvaluate, frmAIXEditor, XProfiler, dbgctrl;
+  frmDMScriptEvaluate, frmAIXEditor, XProfiler, dbgctrl{$IFDEF FPC}{$IFNDEF LINUX}, XErrorReport{$ENDIF}{$ENDIF};
 
 const
   LogIndents: array[0..14] of AnsiString = ('', '  ', '    ', '      ', '        ', '          ', '            ', '              ', '                ', '                  ', '                    ', '                      ', '                        ', '                          ', '                            '); // @addr $8FB800
@@ -244,6 +244,13 @@ end;
 function _Assert(MessageText: AnsiString): Integer;
 begin
   Result := 0;
+  {$IFDEF FPC}{$IFNDEF LINUX}
+  { Win64: no modal dialog; the in-game error panel shows it and it is logged }
+  ErrReportAssert(MessageText);
+  if gLogFileEnabled then LogFileAdd('ASSERT: ' + MessageText, AssertStyle.Name);
+  Result := mrIgnore;
+  Exit;
+  {$ENDIF}{$ENDIF}
   MessageText := 'ASSERT'#10#13'-----------------------'#10#13 + MessageText +
     #10#13'-----------------------'#10#13'Debug It?';
   if AssertionDisabled then
@@ -265,6 +272,11 @@ end;
 
 procedure Assert(Machine: TObject; Index: Integer; MessageText: AnsiString);
 begin
+  {$IFDEF FPC}{$IFNDEF LINUX}
+  ErrReportAssert(MessageText);
+  if gLogFileEnabled then LogFileAdd('ASSERT: ' + MessageText, AssertStyle.Name);
+  Exit;
+  {$ENDIF}{$ENDIF}
   MessageText := 'ASSERT'#10#13'-----------------------'#10#13 + MessageText +
     #10#13'-----------------------'#10#13'Debug It?';
   if AssertionDisabled then
@@ -286,6 +298,14 @@ end;
 { @routine $8CE250 Assert }
 procedure Assert(Condition: Boolean; MessageText: AnsiString);
 begin
+  {$IFDEF FPC}{$IFNDEF LINUX}
+  if not Condition then
+  begin
+    ErrReportAssert(MessageText);
+    if gLogFileEnabled then LogFileAdd('ASSERT: ' + MessageText, AssertStyle.Name);
+  end;
+  Exit;
+  {$ENDIF}{$ENDIF}
   if not Condition then
   begin
     MessageText := 'ASSERT'#10#13'-----------------------'#10#13 + MessageText +
@@ -712,6 +732,12 @@ begin
     DebugWindow.Log.ItemIndex := DebugWindow.Log.Items.Count - 1;
   end;
   if gLogFileEnabled then LogFileAdd(Message, ErrorStyle.Name);
+  {$IFDEF FPC}{$IFNDEF LINUX}
+  { Every engine handler that swallows an exception logs 'OnException...'
+    from inside its except block: report it to the in-game error panel. }
+  if Copy(Message, 1, 11) = 'OnException' then
+    ErrReportCurrentException(Message);
+  {$ENDIF}{$ENDIF}
   Result := Message;
 end;
 { @end $8CECB0 }

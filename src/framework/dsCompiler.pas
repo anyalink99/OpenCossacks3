@@ -75,6 +75,7 @@ type
     FlagBool: Boolean;
     Int1: Integer;
     Int2: Integer;
+    Line: Integer;   { script source line it was compiled from, 0 = unknown }
   end;
 
   TDSVMCommandsArray = array of TDSVMCommand;
@@ -149,6 +150,7 @@ type
     Programs: TDSList;
     CurrentProgram: TDSVMLinkerProg;
     MainSymbol: TDSTypeCompileBase;
+    SourceText: AnsiString;  { script source, kept in the module for error messages }
     constructor Create; virtual;
     destructor Destroy; override;
     procedure Clean;
@@ -383,6 +385,8 @@ function TDSVMCommands.AddCommand(const Item: TDSVMCommand): Boolean;
 begin
   Grow(Count);
   Items[Count] := Item;
+  if Item.Line = 0 then
+    Items[Count].Line := DSTokenLine;
   Inc(Count);
   Result := True;
 end;
@@ -2108,6 +2112,7 @@ var
     begin
       Cmd := IR.Items[CmdIdx];
       LastWasExit := False;
+      Builder.SetSourceLine(Cmd.Line);
 
       case Cmd.Op of
         vmoNone, vmoBlockBegin, vmoBlockEnd, vmoNewVariable, vmoEnter, vmoBreakpoint:
@@ -2788,6 +2793,7 @@ begin
 
   Builder := TXScriptBytecodeBuilder.Create(ModuleName);
   try
+    Builder.SetSourceText(SourceText);
     ZeroMemHostId := Builder.RegisterHostFunc(
       '_VMZeroMemory', @_VMZeroMemory, [hpkPointer, hpkInt32], frkVoid, False
     );
@@ -3728,6 +3734,10 @@ begin
   if not Symbol.BeginCompile(Info, SourceName) then
     Exit;
   LinkedProgram := Linker.BeginProgram(Symbol);
+  {$IFDEF DS_USE_BYTECODE_VM}
+  if Linker.SourceText = '' then
+    Linker.SourceText := SourceName;
+  {$ENDIF}
   Commands := LinkedProgram;
   if RootAsProgram <> nil then
   begin

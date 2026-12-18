@@ -52,6 +52,13 @@ type
     constructor Create; virtual; // @addr $517364 @slot $08
   end;
 
+{$IFDEF FPC}
+threadvar
+  { 1-based source line of the token the tokenizer last consumed on this
+    thread; the 64-bit compiler tags the code it emits with it so script
+    errors can name the line }
+  DSTokenLine: Integer;
+{$ENDIF}
 
 implementation
 
@@ -412,6 +419,9 @@ begin
   Previous.Copy(Current);
   Current.Copy(Lookahead);
   Result := Current.Kind;
+  {$IFDEF FPC}
+  DSTokenLine := Previous.Coordinates.Y + 1;
+  {$ENDIF}
   Lookahead.Reset;
   InternalExecute;
 end;

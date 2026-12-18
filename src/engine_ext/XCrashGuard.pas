@@ -189,6 +189,10 @@ function WriteDiagnosticSnapshot(const Reason: string;
   out OutFilePath: string): Boolean;
 
 { Utilities & Diagnostics }
+{ For reports players send: the game folder becomes a relative path
+  (C:\...\Cossacks 3\logs\x.txt -> logs\x.txt) and the user profile
+  folder %USERPROFILE%, so no report carries the player's paths or name. }
+function AnonymizePaths(const S: string): string;
 function GetLastCrashReportPath: string;
 function GetLastMiniDumpPath: string;
 function GetProcessUptimeMs: UInt64;
@@ -201,6 +205,13 @@ function RunCrashGuardSelfTest(out SummaryReport: string;
   const TempLogDir: string = ''): Boolean;
 
 implementation
+
+const
+  {$IFDEF OC3_BUILDINFO}
+  {$I oc3_buildinfo.inc}
+  {$ELSE}
+  cOC3BuildId = 'local';
+  {$ENDIF}
 
 const
   cCRLF = #13#10;
@@ -658,6 +669,74 @@ begin
   end;
 
   Result := DirectoryExistsWin(CleanDir);
+end;
+
+var
+  GAnonReady: Boolean = False;
+  GAnonFind: array[0..5] of string;
+  GAnonRepl: array[0..5] of string;
+
+procedure InitAnonymizer;
+var
+  W: array[0..1023] of WideChar;
+  Len, I, N: Integer;
+  Dir, Prof: UnicodeString;
+
+  procedure Add(const F: UnicodeString; const R: string);
+  begin
+    if Length(F) < 4 then
+      Exit;
+    { reports hold both ANSI (GetModuleFileNameA) and UTF-8 text }
+    GAnonFind[N] := string(AnsiString(F));
+    GAnonRepl[N] := R;
+    Inc(N);
+    if UTF8Encode(F) <> AnsiString(F) then
+    begin
+      GAnonFind[N] := string(UTF8Encode(F));
+      GAnonRepl[N] := R;
+      Inc(N);
+    end;
+  end;
+
+begin
+  N := 0;
+  Len := GetModuleFileNameW(0, @W[0], Length(W) - 1);
+  Dir := '';
+  if Len > 0 then
+  begin
+    SetString(Dir, PWideChar(@W[0]), Len);
+    I := Length(Dir);
+    while (I > 0) and (Dir[I] <> '\') do
+      Dec(I);
+    Dir := Copy(Dir, 1, I);          { with the trailing backslash }
+  end;
+  Add(Dir, '');                       { ...\Cossacks 3\logs\x -> logs\x }
+  Add(Copy(Dir, 1, Length(Dir) - 1), '.');
+  Len := GetEnvironmentVariableW('USERPROFILE', @W[0], Length(W) - 1);
+  if (Len > 0) and (Len < Length(W)) then
+  begin
+    SetString(Prof, PWideChar(@W[0]), Len);
+    Add(Prof, '%USERPROFILE%');
+  end;
+  for I := N to High(GAnonFind) do
+    GAnonFind[I] := '';
+  GAnonReady := True;
+end;
+
+function AnonymizePaths(const S: string): string;
+var
+  I: Integer;
+begin
+  Result := S;
+  try
+    if not GAnonReady then
+      InitAnonymizer;
+    for I := 0 to High(GAnonFind) do
+      if GAnonFind[I] <> '' then
+        Result := StringReplace(Result, GAnonFind[I], GAnonRepl[I], [rfReplaceAll, rfIgnoreCase]);
+  except
+    Result := S;
+  end;
 end;
 
 function GetCurrentExePath: string;
@@ -1213,8 +1292,6 @@ begin
     begin
       Result := Result + '  #' + IdxStr + '  ' + HexPtr(F.Address) + '  ' +
         F.ModuleName + ' + ' + HexPtr(F.RvaOffset);
-      if F.ModulePath <> '' then
-        Result := Result + '  [' + F.ModulePath + ']';
       Result := Result + cCRLF;
     end
     else
@@ -1326,6 +1403,7 @@ begin
     'Executable         : ' + GetCurrentExePath + cCRLF +
     'Architecture       : ' + cCrashGuardArch + ' (' + IntToStr(cCrashGuardPointerBits) + '-bit)' + cCRLF +
     'Compiler           : ' + CompilerTag + cCRLF +
+    'Build              : ' + cOC3BuildId + cCRLF +
     'OS Version         : ' + GetOSVersionString + cCRLF +
     'Process ID (PID)   : ' + IntToStr(GetCurrentProcessId) + cCRLF +
     'Thread ID (TID)    : ' + IntToStr(GetCurrentThreadId) + cCRLF +
@@ -1565,7 +1643,7 @@ begin
   Trace := CaptureCurrentStackTrace(1, gConfig.MaxStackFrames);
   Telemetry := GetMemoryTelemetry;
   Report := FormatCrashReport(nil, 'DiagnosticSnapshot: ' + Reason, Trace, Telemetry);
-  Result := WriteCrashReportToFile(Report, OutFilePath);
+  Result := WriteCrashReportToFile(AnonymizePaths(Report), OutFilePath);
 end;
 
 {------------------------------------------------------------------------------
@@ -1665,8 +1743,13 @@ begin
     else
       Report := Report + 'MiniDump           : <disabled by config>' + cCRLF;
 
-    if WriteTextFileWin(ReportPath, Report) then
+    if WriteTextFileWin(ReportPath, AnonymizePaths(Report)) then
+    begin
       gLastCrashReportPath := ReportPath;
+      { the next start reads this marker and shows the crash in game (XErrorReport) }
+      WriteTextFileWin(IncludeTrailingPathDelimiter(gConfig.LogDirectory) + 'last_crash.txt',
+        ExpandFileName(ReportPath));
+    end;
   finally
     AtomicExchange32(gInCrashHandler, 0);
   end;

@@ -47,6 +47,10 @@ const
   cOpenCossacks3Version = '0.5.0';
   cOpenCossacks3Repo    = 'anyalink99/OpenCossacks3';
 
+{ Commit and build time of this exe ('local' when not built by
+  tools/build_win64.py); matches buildid.txt next to the debug symbols. }
+function DiagBuildId: AnsiString;
+
 function DiagGetExeDirWide: UnicodeString;
 function DiagGetExeDirUtf8: AnsiString;
 
@@ -86,7 +90,7 @@ implementation
 
 {$IFDEF DIAG_WIN64}
 uses
-  Windows;
+  Windows, XCrashGuard;
 
 const
   cDiagCodePageUtf8         = 65001;
@@ -710,6 +714,7 @@ begin
   EnsureExePathsUnlocked;
   S := '=== OpenCossacks3 Win64 Diagnostic Log ===' + cDiagCRLF +
        'Version    : ' + cOpenCossacks3Version + ' (' + cOpenCossacks3Repo + ')' + cDiagCRLF +
+       'Build      : ' + DiagBuildId + cDiagCRLF +
        'Timestamp  : ' + DiagFormatTimestampLocal + cDiagCRLF +
        'Executable : ' + GDiagExePathUtf8 + cDiagCRLF +
        'OS         : ' + DiagQueryOsVersionString + cDiagCRLF +
@@ -901,7 +906,7 @@ begin
       if GDiagExeDirW = '' then
         Exit;
       LogPathW := GDiagExeDirW + 'oc3_diag.log';
-      Payload := BuildLogPayloadUnlocked;
+      Payload := AnonymizePaths(BuildLogPayloadUnlocked);
     finally
       LeaveCriticalSection(GDiagLock);
     end;
@@ -1453,6 +1458,19 @@ begin
   end;
 end;
 
+
+const
+  {$IFDEF OC3_BUILDINFO}
+  {$I oc3_buildinfo.inc}
+  {$ELSE}
+  cOC3BuildId = 'local';
+  {$ENDIF}
+
+function DiagBuildId: AnsiString;
+begin
+  Result := cOC3BuildId;
+end;
+
 initialization
   EnsureDiagLock;
 
@@ -1567,6 +1585,11 @@ end;
 
 procedure DiagFlushLog;
 begin
+end;
+
+function DiagBuildId: AnsiString;
+begin
+  Result := 'local';
 end;
 
 {$ENDIF}

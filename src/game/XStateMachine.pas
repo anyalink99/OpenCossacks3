@@ -300,7 +300,7 @@ procedure GetPickedObjectsSnapshot(out SelCount: Integer; out SelHash: PtrUInt);
 
 implementation
 
-uses OSWUtils, XDMScript, XStateMachineLibrary, XHash, XMisc, SysUtils, StrUtils, debug, XRecordManager, OSWApplicationFileIO{$IFDEF CPUX86_64}{$IFDEF FPC}, XScriptHandleTable, XScriptBytecodeVM, XScriptModHooks{$IFNDEF LINUX}, XScriptJIT64{$ENDIF}{$ENDIF}{$ENDIF}{$IFDEF FPC}{$IFNDEF LINUX}, XScriptPerfTelemetry, XProject, XManager, XPicked, XDiagnostics{$ENDIF}{$ENDIF};
+uses OSWUtils, XDMScript, XStateMachineLibrary, XHash, XMisc, SysUtils, StrUtils, debug, XRecordManager, OSWApplicationFileIO{$IFDEF CPUX86_64}{$IFDEF FPC}, XScriptHandleTable, XScriptBytecodeVM, XScriptModHooks{$IFNDEF LINUX}, XScriptJIT64{$ENDIF}{$ENDIF}{$ENDIF}{$IFDEF FPC}{$IFNDEF LINUX}, XScriptPerfTelemetry, XProject, XManager, XPicked, XDiagnostics, XErrorReport{$ENDIF}{$ENDIF};
 
 function FastLowerHash(const S: AnsiString): LongWord; {$IFDEF FPC}inline;{$ENDIF}
 var
@@ -2055,6 +2055,23 @@ end;
 { @end $864C34 }
 
 { @routine $864C6C TXDWSState_Compile }
+{$IFDEF FPC}{$IFNDEF LINUX}{$IFNDEF UTILITY}
+procedure ReportScriptCompileError(Source: TErrSource; const Title, StateName, FileName: AnsiString;
+  Messages: TStrings);
+var
+  Detail: AnsiString;
+  I: Integer;
+begin
+  Detail := 'Script: ' + StateName;
+  if FileName <> '' then
+    Detail := Detail + ' (' + FileName + ')';
+  Detail := Detail + #13#10 + 'Line and column count from the start of the script''s code.';
+  for I := 0 to Messages.Count - 1 do
+    Detail := Detail + #13#10 + Messages[I];
+  ErrReport(Source, Title, Detail, StateName);
+end;
+{$ENDIF}{$ENDIF}{$ENDIF}
+
 procedure TXDWSState.Compile;
 {$IFNDEF UTILITY}
 var
@@ -2096,6 +2113,9 @@ begin
         end;
         {$IFNDEF LINUX}
         DiagFlushLog;
+        ReportScriptCompileError(esModCompile,
+          'A mod change to script "' + FName + '" did not compile; the original script is used',
+          FName, FUsedFileName, DMScript.Messages);
         {$ENDIF}
         {$ENDIF}
         if (FProgram <> nil) and (FProgram <> DMScript.FFramework) then
@@ -2123,6 +2143,9 @@ begin
       eLog('Compile script error: %s', [FName]);
       for MsgIdx := 0 to DMScript.Messages.Count - 1 do
         eLog('  [%s] %s', [FName, DMScript.Messages[MsgIdx]]);
+      {$IFDEF FPC}{$IFNDEF LINUX}
+      ReportScriptCompileError(esScriptCompile, 'Script "' + FName + '" did not compile', FName, FUsedFileName, DMScript.Messages);
+      {$ENDIF}{$ENDIF}
     end;
     {$ENDIF}
   end;

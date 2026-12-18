@@ -692,8 +692,7 @@ function HelperSetHostExcept(Ctx: PJITContext; PC: Int32;
   HostDescPtr: PXScriptHostFuncDesc; E: Exception): Int32;
 begin
   Result := HelperSetErr(Ctx, vmErrHostException, PC,
-    Format('Host callback "%s" raised %s: %s',
-      [HostDescPtr^.Name, E.ClassName, E.Message]));
+    'Engine function "' + HostDescPtr^.Name + '" failed: ' + DescribeScriptException(E));
 end;
 
 function HelperGetHandleTable(V: TXScriptVMMirror): TScriptHandleTable; inline;
@@ -8298,11 +8297,11 @@ begin
       ActiveM := TXScriptModuleMirror(Pointer(Ctx^.ActiveModule));
       if (ActiveM <> nil) and (Ctx^.ActiveHostIdx >= 0) and
          (Ctx^.ActiveHostIdx < Length(ActiveM.FHostFuncs)) then
-        V.FStats.LastErrorMessage := Format('Host callback "%s" raised %s: %s',
-          [ActiveM.FHostFuncs[Ctx^.ActiveHostIdx].Name, E.ClassName, E.Message])
+        V.FStats.LastErrorMessage := 'Engine function "' +
+          ActiveM.FHostFuncs[Ctx^.ActiveHostIdx].Name + '" failed: ' + DescribeScriptException(E)
       else
-        V.FStats.LastErrorMessage := Format('Host callback raised %s: %s',
-          [E.ClassName, E.Message]);
+        V.FStats.LastErrorMessage := 'Engine function failed: ' + DescribeScriptException(E);
+      V.FStats.LastErrorModule := Ctx^.ActiveModule;
       Result := Ord(vmErrHostException);
     end;
   end;
@@ -8342,6 +8341,8 @@ begin
   Err := TXScriptVMError(RetCode);
   V.FStats.LastError := Err;
   V.FStats.LastErrorPC := Ctx^.ErrPC;
+  if V.FStats.LastErrorModule = nil then
+    V.FStats.LastErrorModule := Ctx^.ActiveModule;
   if Pointer(V.FStats.LastErrorMessage) = nil then
     V.FStats.LastErrorMessage := Format('JIT runtime trap: %s at PC %d',
       [ScriptVMErrorName(Err), Ctx^.ErrPC]);
@@ -8602,6 +8603,7 @@ begin
   V.FStats.LastErrorPC := -1;
   if Pointer(V.FStats.LastErrorMessage) <> nil then
     V.FStats.LastErrorMessage := '';
+  V.FStats.LastErrorModule := nil;
 
   { Ensure globals capacity matches module }
   if M.FGlobalCount > Length(V.FGlobals) then

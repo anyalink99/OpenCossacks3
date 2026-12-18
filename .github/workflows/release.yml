@@ -8,6 +8,9 @@
 #     replace the release text)
 #
 # The tag must match cOpenCossacks3Version in src/engine_ext/XDiagnostics.pas.
+# Developer debug symbols (cossacks64.dbg for this exact exe, for
+# tools/resolve_stack.py) go to symbols-<tag>.zip, uploaded last; the name
+# keeps it apart from the player files and the updaters never pick it.
 # Release text: docs/RELEASE_<tag>.md if present, otherwise the list of commits
 # since the previous tag (tools/release_notes.py). A release that already exists
 # keeps its text unless "update_notes" is set on a manual run.
@@ -134,9 +137,11 @@ jobs:
       - name: Build cossacks64.exe
         if: env.REBUILD == 'true'
         run: |
-          python tools/build_win64.py --fpc-root $env:LAZARUS_DIR --output $env:EXE
+          python tools/build_win64.py --fpc-root $env:LAZARUS_DIR --output $env:EXE --symbols
           if ($LASTEXITCODE -ne 0) { throw "Build failed (exit $LASTEXITCODE)" }
           if (-not (Test-Path $env:EXE)) { throw 'cossacks64.exe was not produced' }
+          $dbg = [IO.Path]::ChangeExtension($env:EXE, '.dbg')
+          if (-not (Test-Path $dbg)) { throw 'cossacks64.dbg was not produced' }
 
       - name: Build OpenCossacks3Updater.exe
         if: env.REBUILD == 'true'
@@ -157,6 +162,14 @@ jobs:
         run: |
           python tools/package_release.py --version $env:TAG --exe $env:EXE --runtime-dir .local/runtime_win64 --installer .local\build_installer\OpenCossacks3Updater.exe --out-dir .local/release
           if ($LASTEXITCODE -ne 0) { throw 'Packaging failed' }
+
+      - name: Package debug symbols
+        if: env.REBUILD == 'true'
+        run: |
+          $exeDir = Split-Path $env:EXE
+          $files = @([IO.Path]::ChangeExtension($env:EXE, '.dbg'), (Join-Path $exeDir 'buildid.txt'))
+          Compress-Archive -Path $files -DestinationPath ".local\release\symbols-$env:TAG.zip" -CompressionLevel Optimal -Force
+          Get-Item ".local\release\symbols-$env:TAG.zip" | Format-Table Name, Length
 
       - name: Prepare release text
         run: |
@@ -184,6 +197,9 @@ jobs:
             $installer = '.local\build_installer\OpenCossacks3Updater.exe'
             gh release upload $env:TAG $zip "$zip.sha256" $installer --repo $env:GITHUB_REPOSITORY --clobber
             if ($LASTEXITCODE -ne 0) { throw 'gh release upload failed' }
+            # last, so it sits at the end of the asset list
+            gh release upload $env:TAG ".local\release\symbols-$env:TAG.zip" --repo $env:GITHUB_REPOSITORY --clobber
+            if ($LASTEXITCODE -ne 0) { throw 'gh release upload of symbols failed' }
           }
 
       - name: Upload build log on failure
