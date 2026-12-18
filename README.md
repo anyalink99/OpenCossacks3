@@ -13,7 +13,7 @@
 
 <br>
 
-[![Download for Windows](https://img.shields.io/github/v/release/anyalink99/OpenCossacks3?style=for-the-badge&label=Download%20for%20Windows&color=2ea043)](https://github.com/anyalink99/OpenCossacks3/releases/latest/download/OpenCossacks3Updater.exe)
+<a href="https://github.com/anyalink99/OpenCossacks3/releases/latest/download/OpenCossacks3Updater.exe"><img src="docs/images/download-banner.png" alt="Download OpenCossacks3 for Windows" width="760"></a>
 
 **Download, run, click Install.** It finds your Steam or GOG copy of *Cossacks 3* by itself.
 
