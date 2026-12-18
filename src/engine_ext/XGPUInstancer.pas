@@ -68,7 +68,7 @@ const
   GPU_STREAM_RING_SLOTS     = 4;
   GPU_MESH_CACHE_INIT_CAP   = 1024;
   GPU_BATCH_HASH_INIT_CAP   = 512;
-  GPU_SKINNED_LOD_COUNT     = 4;
+  GPU_SKINNED_LOD_COUNT     = 5;
   GPU_BONE_ATLAS_UNIT       = 6;
   GPU_BONE_ATLAS_MAX_BONES  = 64;
   GPU_BONE_ATLAS_TEXELS_PER_BONE = 3; { 3 RGBA32F rows per 3x4 affine bone matrix }
@@ -3315,8 +3315,8 @@ function TGpuSkinnedMeshCache.GetOrUpload(MeshPtr: Pointer; GroupIdx: Integer;
   Lod0Indices: PCardinal; Lod0IdxCount: Integer;
   UploadToGL: Boolean): PGpuSkinnedMeshEntry;
 const
-  cLodCellFactors: array[1..GPU_SKINNED_LOD_COUNT - 1] of Single = (0.036, 0.065, 0.110);
-  cLodSameBone: array[1..GPU_SKINNED_LOD_COUNT - 1] of Boolean = (True, True, True);
+  cLodCellFactors: array[1..GPU_SKINNED_LOD_COUNT - 1] of Single = (0.036, 0.070, 0.135, 0.220);
+  cLodSameBone: array[1..GPU_SKINNED_LOD_COUNT - 1] of Boolean = (True, True, True, True);
 var
   Slot, L: Integer;
   Found: Boolean;
@@ -6820,12 +6820,12 @@ begin
     Exit;
   end;
 
-  { 1. Geometric LOD & 2D Billboard tier selection (strictly controlled by UnitLodMode,
-       never secretly overridden by FastGraphicsMode):
-       0 = Very High (Full 3D LOD0 always, no billboards)
-       1 = High (Smooth 3D LOD, no billboards)
-       2 = Medium (Earlier 3D LOD, no billboards)
-       3 = Low (Earlier 3D LOD + vertical 2D billboards ONLY when unit is tiny on screen) }
+  { 1. Geometric 3D LOD tier selection (pure 3D across all distances; 2D billboards
+       are disabled so artillery, cavalry, and team colors always remain intact):
+       0 = Standard (Vanilla full 3D LOD0 always)
+       1 = High (Smooth 3D LOD0..LOD3)
+       2 = Medium (Earlier 3D LOD0..LOD4)
+       3 = Low (Aggressive 3D LOD0..LOD4 at far/mid-far zoom) }
   EffUnitLod := UnitLodMode;
   if EffUnitLod < 0 then EffUnitLod := 0
   else if EffUnitLod > 3 then EffUnitLod := 3;
@@ -6840,34 +6840,23 @@ begin
 
     if EffUnitLod = 1 then
       AdjProjPx2 := ProjPx2
+    else if EffUnitLod = 2 then
+      AdjProjPx2 := ProjPx2 * 0.40
     else
-      AdjProjPx2 := ProjPx2 * 0.45;
+      AdjProjPx2 := ProjPx2 * 0.18;
 
     if AdjProjPx2 >= 8100.0 then
       LodLevel := 0
     else if AdjProjPx2 >= 2500.0 then
       LodLevel := 1
-    else if AdjProjPx2 >= 784.0 then
+    else if AdjProjPx2 >= 900.0 then
       LodLevel := 2
+    else if (EffUnitLod >= 2) and (AdjProjPx2 < 324.0) then
+      LodLevel := 4
     else
       LodLevel := 3;
-    if IgnoreMaterials and (LodLevel < 3) then
+    if IgnoreMaterials and (LodLevel < GPU_SKINNED_LOD_COUNT - 1) then
       Inc(LodLevel);
-
-    { 2D Billboard screen-size cutoff (never on close/normal zoom, never in shadow pass):
-      Only switch when unit's projected screen size drops below ~28px (or ~32px at 2500+ units). }
-    if (EffUnitLod >= 3) and (not IgnoreMaterials) then
-    begin
-      if TotalVisibleSkinnedUnits > 2500 then
-        BillPx2 := 1024.0   { 32px }
-      else
-        BillPx2 := 784.0;   { 28px }
-      if ProjPx2 < BillPx2 then
-      begin
-        UseBillboard := True;
-        LodLevel := 3; { Graceful fallback if FBO unsupported or bake budget full }
-      end;
-    end;
   end;
 
   { 2. Simplified Animations (strictly controlled by AnimDetailMode):
@@ -7641,18 +7630,18 @@ begin
     AdjLod, AdjFrame, AdjFollowing, AdjQuant, AdjUseBill);
   if (AdjFrame <> 10) or (AdjFollowing <> 10) or (AdjQuant <> 0) then Exit;
 
-  { UnitLodMode=3 (Low / 2D Far) stays 3D on normal zoom (Dist=55 -> ~54px) and switches to 2D only far out (Dist=120 -> ~24.7px < 28px) }
+  { UnitLodMode=3 (Low) uses aggressive pure-3D LOD4 at far zoom, never 2D billboards }
   AdjLod := 0; AdjFrame := 5; AdjFollowing := 6; AdjQuant := 4;
   GpuInstancerAdjustSkinnedLodAndPose(0, 3, 0, True, False, False, False,
     3025.0, 2.0, 1.0, 1480.0, 0, 60, 100, 500,
     AdjLod, AdjFrame, AdjFollowing, AdjQuant, AdjUseBill);
-  if AdjUseBill then Exit;
+  if AdjUseBill or (AdjLod < 2) then Exit;
 
   AdjLod := 0; AdjFrame := 5; AdjFollowing := 6; AdjQuant := 4;
   GpuInstancerAdjustSkinnedLodAndPose(0, 3, 0, True, False, False, False,
     14400.0, 2.0, 1.0, 1480.0, 0, 60, 100, 500,
     AdjLod, AdjFrame, AdjFollowing, AdjQuant, AdjUseBill);
-  if (not AdjUseBill) or (AdjLod <> 3) then Exit;
+  if AdjUseBill or (AdjLod <> 4) then Exit;
 
   { FastGraphicsMode=2 never secretly forces billboards when UnitLodMode=0 }
   AdjLod := 2; AdjFrame := 25; AdjFollowing := 26; AdjQuant := 10;

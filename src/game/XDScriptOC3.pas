@@ -101,7 +101,7 @@ const
   { 11-Language Localization Tables (en, ru, uk, de, fr, pl, es, it, cs, po, tu)
     Stored as raw UTF-8 bytes and converted at runtime to the exact Windows ANSI
     code page expected by Cossacks 3 bitmap fonts (CP1251/1250/1254/1252). }
-  cOC3LocTable: array[0..90] of TOC3LocEntry = (
+  cOC3LocTable: array[0..92] of TOC3LocEntry = (
     (Key: 'tab.engine'; Text: (
       'Engine',    { en }
       'Движок',    { ru }
@@ -964,56 +964,56 @@ const
       'Tekrar Paneli ve Sarma (Unstable)'         { tu }
     )),
     (Key: 'val.preset.maxfps'; Text: (
-      'Max FPS',                     { en }
-      'Макс. FPS',                   { ru }
-      'Макс. FPS',                   { uk }
-      'Max. FPS',                    { de }
-      'FPS max',                     { fr }
-      'Maks. FPS',                   { pl }
-      'FPS máx.',                    { es }
-      'FPS max',                     { it }
-      'Max FPS',                     { cs }
-      'FPS máx.',                    { po }
-      'Maks. FPS'                    { tu }
+      'Standard',                    { en }
+      'Стандартный',                 { ru }
+      'Стандартний',                 { uk }
+      'Standard',                    { de }
+      'Standard',                    { fr }
+      'Standardowy',                 { pl }
+      'Estándar',                    { es }
+      'Standard',                    { it }
+      'Standardní',                  { cs }
+      'Padrão',                      { po }
+      'Standart'                     { tu }
     )),
     (Key: 'val.preset.mega'; Text: (
-      'Mega-Battles 10k+',           { en }
-      'Мега-битвы 10k+',             { ru }
-      'Мега-битви 10k+',             { uk }
-      'Mega-Schlachten 10k+',        { de }
-      'Méga-batailles 10k+',         { fr }
-      'Mega-bitwy 10k+',             { pl }
-      'Megabatallas 10k+',           { es }
-      'Mega-battaglie 10k+',         { it }
-      'Mega-bitvy 10k+',             { cs }
-      'Megabatalhas 10k+',           { po }
-      'Mega Savaşlar 10k+'           { tu }
+      'Performance',                 { en }
+      'Производительность',          { ru }
+      'Продуктивність',              { uk }
+      'Leistung',                    { de }
+      'Performance',                 { fr }
+      'Wydajność',                   { pl }
+      'Rendimiento',                 { es }
+      'Prestazioni',                 { it }
+      'Výkon',                       { cs }
+      'Desempenho',                  { po }
+      'Performans'                   { tu }
     )),
     (Key: 'val.preset.ultra'; Text: (
-      'Low / Max Speed',             { en }
-      'Низкие / Макс. скорость',     { ru }
-      'Низькі / Макс. швидкість',    { uk }
-      'Niedrig / Max. Tempo',        { de }
-      'Bas / Vitesse max',           { fr }
-      'Niskie / Maks. szybkość',     { pl }
-      'Bajo / Máx. velocidad',       { es }
-      'Basso / Max velocità',        { it }
-      'Nízké / Max rychlost',        { cs }
-      'Baixo / Máx. velocidade',     { po }
-      'Düşük / Maks. Hız'            { tu }
+      'Max Performance',             { en }
+      'Макс. производительность',    { ru }
+      'Макс. продуктивність',        { uk }
+      'Max. Leistung',               { de }
+      'Perf. maximale',              { fr }
+      'Maks. wydajność',             { pl }
+      'Máx. rendimiento',            { es }
+      'Prestazioni max',             { it }
+      'Max. výkon',                  { cs }
+      'Máx. desempenho',             { po }
+      'Maks. Performans'             { tu }
     )),
     (Key: 'val.preset.vanilla'; Text: (
-      'Vanilla',                     { en }
-      'Ванилла',                     { ru }
-      'Ваніла',                      { uk }
-      'Vanilla',                     { de }
-      'Vanilla',                     { fr }
-      'Vanilla',                     { pl }
-      'Vanilla',                     { es }
-      'Vanilla',                     { it }
-      'Vanilla',                     { cs }
-      'Vanilla',                     { po }
-      'Vanilla'                      { tu }
+      'No Optimizations',            { en }
+      'Без оптимизаций',             { ru }
+      'Без оптимізацій',             { uk }
+      'Ohne Optimierungen',          { de }
+      'Sans optimisations',          { fr }
+      'Bez optymalizacji',           { pl }
+      'Sin optimizaciones',          { es }
+      'Senza ottimizzazioni',        { it }
+      'Bez optimalizací',            { cs }
+      'Sem otimizações',             { po }
+      'Optimizasyonsuz'              { tu }
     )),
     (Key: 'val.preset.custom'; Text: (
       'Custom',                      { en }
@@ -1274,6 +1274,32 @@ const
       'HUD a aktualizace',           { cs }
       'HUD e atualizações',          { po }
       'HUD ve Güncellemeler'         { tu }
+    )),
+    (Key: 'val.qual.standard'; Text: (
+      'Standard',                    { en }
+      'Стандартное',                 { ru }
+      'Стандартне',                  { uk }
+      'Standard',                    { de }
+      'Standard',                    { fr }
+      'Standardowe',                 { pl }
+      'Estándar',                    { es }
+      'Standard',                    { it }
+      'Standardní',                  { cs }
+      'Padrão',                      { po }
+      'Standart'                     { tu }
+    )),
+    (Key: 'sec.advanced'; Text: (
+      'Advanced',                    { en }
+      'Расширенные',                 { ru }
+      'Розширені',                   { uk }
+      'Erweitert',                   { de }
+      'Avancé',                      { fr }
+      'Zaawansowane',                { pl }
+      'Avanzado',                    { es }
+      'Avanzate',                    { it }
+      'Pokročilé',                   { cs }
+      'Avançado',                    { po }
+      'Gelişmiş'                     { tu }
     ))
   );
 

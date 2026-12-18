@@ -63,7 +63,7 @@ match_contains = ShowButton('bsetdefault'
 mode = before_line
 ---code---
 var sOc3TabEngine : String = OC3_SanitizeText(OC3_GetLocText('tab.engine'));
-elmHnd := ShowButton('boc3engine', elmHnd, elmCol1, 'btn.medium', sOc3TabEngine, cmargin2, 910, True); SetGUIElementChecked(elmHnd, (gInterface.settings=910) or (gInterface.settings=912));
+elmHnd := ShowButton('boc3engine', elmHnd, elmCol1, 'btn.medium', sOc3TabEngine, cmargin2, 910, True); SetGUIElementChecked(elmHnd, gInterface.settings=910);
 var sOc3TabMods : String = OC3_SanitizeText(OC3_GetLocText('tab.mods'));
 elmHnd := ShowButton('boc3mods', elmHnd, elmCol1, 'btn.medium', sOc3TabMods, cmargin2, 911, True); SetGUIElementChecked(elmHnd, gInterface.settings=911);
 ---end---
@@ -108,23 +108,40 @@ target_state = ShowSettings
 match_contains = FillListBoxWithConfigEngineOption(cProjOptionsAntiAliasing, gSettingsTmp.video.antialiasing, elmList, pConfig);}
 mode = after_line
 ---code---
-      // OpenCossacks3 Graphics & Display Quality options inside the native Video -> Quality column
+      // OpenCossacks3 Advanced graphics & performance options inside native Video -> Quality column
       var oc3VidCmbW : Integer = 248;
       var oc3VidTxt : String;
-      var oc3VidCmb, oc3VidVal, oc3VidSel : Integer;
+      var oc3VidCmb, oc3VidBtn, oc3VidVal, oc3VidSel : Integer;
 
       posY := posY + 34;
-      _gui_CreateMetalLine('oc3_vidq_div', elmCol3Background, gc_halParentLeft, gc_valParentTop, posX, posY, oc3VidCmbW, 0, False, bupdate);
+      oc3VidTxt := OC3_SanitizeText(OC3_GetLocText('sec.advanced'));
+      _gui_CreateText('oc3_vidq_hdr', elmCol3Background, oc3VidTxt, gc_halParentLeft, gc_valParentTop, posX + 2, posY, oc3VidCmbW, 0, gc_halLeft, gc_valTop, gc_font_serif_13, headcolor, bupdate);
+      _gui_CreateMetalLine('oc3_vidq_div', elmCol3Background, gc_halParentLeft, gc_valParentTop, posX, posY + 20, oc3VidCmbW, 0, False, bupdate);
 
-      // Unit Detail (LOD & distant 2D)
-      posY := posY + 34;
+      // Performance Profile
+      posY := posY + 52;
+      oc3VidTxt := OC3_SanitizeText(OC3_GetLocText('opt.preset'));
+      oc3VidCmb := _gui_CreateComboBox('oc3_preset', elmCol3Background, 5, 0, gc_halParentLeft, gc_valParentTop, posX, posY, oc3VidCmbW, gc_halLeft, gc_valMiddle, 5, 0, gc_font_serif_12, True, eventstate, False, bupdate);
+      _gui_CreateText('t', oc3VidCmb, oc3VidTxt, gc_halParentLeft, gc_valParentTop, 4, -22, GetGUIElementWidth(oc3VidCmb), GetGUIElementHeight(oc3VidCmb), gc_halLeft, gc_valTop, gc_font_serif_12, tipcolor, bupdate);
+      GUIListBoxAddItem(oc3VidCmb, OC3_SanitizeText(OC3_GetLocText('val.preset.maxfps')), 0);
+      GUIListBoxAddItem(oc3VidCmb, OC3_SanitizeText(OC3_GetLocText('val.preset.mega')), 1);
+      GUIListBoxAddItem(oc3VidCmb, OC3_SanitizeText(OC3_GetLocText('val.preset.ultra')), 2);
+      GUIListBoxAddItem(oc3VidCmb, OC3_SanitizeText(OC3_GetLocText('val.preset.vanilla')), 3);
+      GUIListBoxAddItem(oc3VidCmb, OC3_SanitizeText(OC3_GetLocText('val.preset.custom')), 4);
+      oc3VidVal := OC3_GetPerfPreset;
+      if (oc3VidVal < 0) then oc3VidVal := 0;
+      if (oc3VidVal > 4) then oc3VidVal := 4;
+      SetGUIListBoxItemIndexSilent(oc3VidCmb, oc3VidVal);
+
+      // Unit Detail (pure 3D LOD tiers; Standard = vanilla full 3D)
+      posY := posY + cOffsetY;
       oc3VidTxt := OC3_SanitizeText(OC3_GetLocText('opt.unitlod'));
       oc3VidCmb := _gui_CreateComboBox('oc3_unitlod', elmCol3Background, 4, 0, gc_halParentLeft, gc_valParentTop, posX, posY, oc3VidCmbW, gc_halLeft, gc_valMiddle, 5, 0, gc_font_serif_12, True, eventstate, False, bupdate);
       _gui_CreateText('t', oc3VidCmb, oc3VidTxt, gc_halParentLeft, gc_valParentTop, 4, -22, GetGUIElementWidth(oc3VidCmb), GetGUIElementHeight(oc3VidCmb), gc_halLeft, gc_valTop, gc_font_serif_12, tipcolor, bupdate);
-      GUIListBoxAddItem(oc3VidCmb, OC3_SanitizeText(OC3_GetLocText('val.qual.low2d')), 3);
+      GUIListBoxAddItem(oc3VidCmb, OC3_SanitizeText(OC3_GetLocText('val.qual.low')), 3);
       GUIListBoxAddItem(oc3VidCmb, OC3_SanitizeText(OC3_GetLocText('val.qual.medium')), 2);
       GUIListBoxAddItem(oc3VidCmb, OC3_SanitizeText(OC3_GetLocText('val.qual.high')), 1);
-      GUIListBoxAddItem(oc3VidCmb, OC3_SanitizeText(OC3_GetLocText('val.qual.veryhigh')), 0);
+      GUIListBoxAddItem(oc3VidCmb, OC3_SanitizeText(OC3_GetLocText('val.qual.standard')), 0);
       oc3VidVal := OC3_GetPortInt('unitlod');
       if (oc3VidVal >= 3) then oc3VidSel := 0
       else if (oc3VidVal = 2) then oc3VidSel := 1
@@ -132,28 +149,28 @@ mode = after_line
       else oc3VidSel := 3;
       SetGUIListBoxItemIndexSilent(oc3VidCmb, oc3VidSel);
 
-      // Animation Quality
+      // Animation Quality (Standard = vanilla full animations)
       posY := posY + cOffsetY;
       oc3VidTxt := OC3_SanitizeText(OC3_GetLocText('opt.animdetail'));
       oc3VidCmb := _gui_CreateComboBox('oc3_animdetail', elmCol3Background, 3, 0, gc_halParentLeft, gc_valParentTop, posX, posY, oc3VidCmbW, gc_halLeft, gc_valMiddle, 5, 0, gc_font_serif_12, True, eventstate, False, bupdate);
       _gui_CreateText('t', oc3VidCmb, oc3VidTxt, gc_halParentLeft, gc_valParentTop, 4, -22, GetGUIElementWidth(oc3VidCmb), GetGUIElementHeight(oc3VidCmb), gc_halLeft, gc_valTop, gc_font_serif_12, tipcolor, bupdate);
       GUIListBoxAddItem(oc3VidCmb, OC3_SanitizeText(OC3_GetLocText('val.qual.low')), 2);
       GUIListBoxAddItem(oc3VidCmb, OC3_SanitizeText(OC3_GetLocText('val.qual.medium')), 1);
-      GUIListBoxAddItem(oc3VidCmb, OC3_SanitizeText(OC3_GetLocText('val.qual.high')), 0);
+      GUIListBoxAddItem(oc3VidCmb, OC3_SanitizeText(OC3_GetLocText('val.qual.standard')), 0);
       oc3VidVal := OC3_GetPortInt('animdetail');
       if (oc3VidVal >= 2) then oc3VidSel := 0
       else if (oc3VidVal = 1) then oc3VidSel := 1
       else oc3VidSel := 2;
       SetGUIListBoxItemIndexSilent(oc3VidCmb, oc3VidSel);
 
-      // Effects & Rendering
+      // Effects & Rendering (Standard = vanilla effects)
       posY := posY + cOffsetY;
       oc3VidTxt := OC3_SanitizeText(OC3_GetLocText('opt.fastgfx'));
       oc3VidCmb := _gui_CreateComboBox('oc3_fastgfx', elmCol3Background, 3, 0, gc_halParentLeft, gc_valParentTop, posX, posY, oc3VidCmbW, gc_halLeft, gc_valMiddle, 5, 0, gc_font_serif_12, True, eventstate, False, bupdate);
       _gui_CreateText('t', oc3VidCmb, oc3VidTxt, gc_halParentLeft, gc_valParentTop, 4, -22, GetGUIElementWidth(oc3VidCmb), GetGUIElementHeight(oc3VidCmb), gc_halLeft, gc_valTop, gc_font_serif_12, tipcolor, bupdate);
       GUIListBoxAddItem(oc3VidCmb, OC3_SanitizeText(OC3_GetLocText('val.qual.low')), 2);
       GUIListBoxAddItem(oc3VidCmb, OC3_SanitizeText(OC3_GetLocText('val.qual.medium')), 1);
-      GUIListBoxAddItem(oc3VidCmb, OC3_SanitizeText(OC3_GetLocText('val.qual.high')), 0);
+      GUIListBoxAddItem(oc3VidCmb, OC3_SanitizeText(OC3_GetLocText('val.qual.standard')), 0);
       oc3VidVal := OC3_GetPortInt('fastgraphics');
       if (oc3VidVal >= 2) then oc3VidSel := 0
       else if (oc3VidVal = 1) then oc3VidSel := 1
@@ -191,7 +208,13 @@ mode = after_line
       if (oc3VidVal > 2) then oc3VidVal := 2;
       SetGUIListBoxItemIndexSilent(oc3VidCmb, oc3VidVal);
 
-      posY := posY + 46;
+      // Advanced... button at bottom of Video -> Quality column (opens technical engine flags page 912)
+      posY := posY + 42;
+      oc3VidTxt := OC3_SanitizeText(OC3_GetLocText('btn.advanced'));
+      oc3VidBtn := _gui_CreateButton('boc3engadv', elmCol3Background, 'btn.medium', gc_halParentLeft, gc_valParentTop, posX + 18, posY, 0, 0, eventstate, nul, 912, bupdate);
+      _gui_CreateText('txtbtn', oc3VidBtn, oc3VidTxt, gc_halParentMiddle, gc_valParentMiddle, 0, 0, 0, 0, gc_halMiddle, gc_valMiddle, gc_font_serif_12, btncolor, bupdate);
+
+      posY := posY + 48;
       SetGUIElementCursorByIndex(oc3VidQScroll, 1);
       SetGUIAllowEvents(oc3VidQScroll, True, False, False);
       if (posY < oc3VidQH) then posY := oc3VidQH;
@@ -238,32 +261,8 @@ mode = after_line
       end;
 
       // ================================================================
-      // Section 1: Performance Profile + Advanced... modal trigger
+      // Section 1: HUD & Updates
       // ================================================================
-      oc3Y := OC3_AddSectionHeader(oc3Scroll, 'perf', OC3_SanitizeText(OC3_GetLocText('sec.perf')), oc3Y, oc3InnerW);
-      oc3Y := oc3Y + 22;
-
-      oc3Txt := OC3_SanitizeText(OC3_GetLocText('opt.preset'));
-      oc3Cmb := _gui_CreateComboBox('oc3_preset', oc3Scroll, 5, 0, gc_halParentLeft, gc_valParentTop, oc3ColA, oc3Y, oc3CmbW, gc_halLeft, gc_valMiddle, 5, 0, gc_font_serif_12, True, eventstate, False, bupdate);
-      _gui_CreateText('t', oc3Cmb, oc3Txt, gc_halParentLeft, gc_valParentTop, 4, -20, GetGUIElementWidth(oc3Cmb), GetGUIElementHeight(oc3Cmb), gc_halLeft, gc_valTop, gc_font_serif_12, tipcolor, bupdate);
-      GUIListBoxAddItem(oc3Cmb, OC3_SanitizeText(OC3_GetLocText('val.preset.maxfps')), 0);
-      GUIListBoxAddItem(oc3Cmb, OC3_SanitizeText(OC3_GetLocText('val.preset.mega')), 1);
-      GUIListBoxAddItem(oc3Cmb, OC3_SanitizeText(OC3_GetLocText('val.preset.ultra')), 2);
-      GUIListBoxAddItem(oc3Cmb, OC3_SanitizeText(OC3_GetLocText('val.preset.vanilla')), 3);
-      GUIListBoxAddItem(oc3Cmb, OC3_SanitizeText(OC3_GetLocText('val.preset.custom')), 4);
-      oc3Val := OC3_GetPerfPreset;
-      if (oc3Val < 0) then oc3Val := 0;
-      if (oc3Val > 4) then oc3Val := 4;
-      SetGUIListBoxItemIndexSilent(oc3Cmb, oc3Val);
-
-      oc3Txt := OC3_SanitizeText(OC3_GetLocText('btn.advanced'));
-      oc3Btn := _gui_CreateButton('boc3engadv', oc3Scroll, 'btn.medium', gc_halParentLeft, gc_valParentTop, oc3ColB, oc3Y - 6, 0, 0, eventstate, nul, 912, bupdate);
-      _gui_CreateText('txtbtn', oc3Btn, oc3Txt, gc_halParentMiddle, gc_valParentMiddle, 0, 0, 0, 0, gc_halMiddle, gc_valMiddle, gc_font_serif_12, btncolor, bupdate);
-
-      // ================================================================
-      // Section 2: HUD & Updates
-      // ================================================================
-      oc3Y := oc3Y + 46;
       oc3Y := OC3_AddSectionHeader(oc3Scroll, 'hud', OC3_SanitizeText(OC3_GetLocText('sec.hud')), oc3Y, oc3InnerW);
       oc3Y := oc3Y + 22;
 
@@ -400,7 +399,7 @@ mode = after_line
       _gui_CreateMetalLine('oc3_adv_bdiv', elmCol2Background, gc_halParentLeft, gc_valParentBottom, 8, -48, oc3AdvW - 16, 0, False, bupdate);
 
       oc3AdvTxt := OC3_SanitizeText(OC3_GetLocText('btn.back'));
-      oc3AdvBtn := _gui_CreateButton('boc3advback', elmCol2Background, 'btn.medium', gc_halParentMiddle, gc_valParentBottomHeight, -120, -6, 0, 0, eventstate, nul, 910, bupdate);
+      oc3AdvBtn := _gui_CreateButton('boc3advback', elmCol2Background, 'btn.medium', gc_halParentMiddle, gc_valParentBottomHeight, -120, -6, 0, 0, eventstate, nul, cTagTabVideo, bupdate);
       _gui_CreateText('txtbtn', oc3AdvBtn, oc3AdvTxt, gc_halParentMiddle, gc_valParentMiddle, 0, 0, 0, 0, gc_halMiddle, gc_valMiddle, gc_font_serif_12, btncolor, bupdate);
 
       oc3AdvTxt := OC3_SanitizeText(OC3_GetLocText('btn.save'));

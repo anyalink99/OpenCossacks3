@@ -714,22 +714,10 @@ begin
               {$IFDEF FPC}{$IFDEF CPUX86_64}{$IFNDEF LINUX}
               if TrackPerf then QueryPerformanceCounter(StageT0);
               {$ENDIF}{$ENDIF}{$ENDIF}
-              {$IFDEF FPC}{$IFNDEF LINUX}
-              if PHDR.GetDOFEnabled <> (FDOFEnable and (FastGfxMode < 2)) then
-                PHDR.SetDOFEnabled(FDOFEnable and (FastGfxMode < 2));
-              if PHDR.GetSSAOEnabled <> (FSSAOEnable and (FastGfxMode < 2)) then
-                PHDR.SetSSAOEnabled(FSSAOEnable and (FastGfxMode < 2));
-              {$ELSE}
               if PHDR.GetDOFEnabled <> FDOFEnable then
                 PHDR.SetDOFEnabled(FDOFEnable);
               if PHDR.GetSSAOEnabled <> FSSAOEnable then
                 PHDR.SetSSAOEnabled(FSSAOEnable);
-              {$ENDIF}{$ELSE}
-              if PHDR.GetDOFEnabled <> FDOFEnable then
-                PHDR.SetDOFEnabled(FDOFEnable);
-              if PHDR.GetSSAOEnabled <> FSSAOEnable then
-                PHDR.SetSSAOEnabled(FSSAOEnable);
-              {$ENDIF}
               if PHDR.GetFXAAEnabled <> FFXAAEnable then
                 PHDR.SetFXAAEnabled(FFXAAEnable);
               if FDOFEnable and (FCameras <> nil) and (FCameras.FCamera <> nil) and

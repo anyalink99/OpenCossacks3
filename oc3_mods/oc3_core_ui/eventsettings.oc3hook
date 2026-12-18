@@ -17,7 +17,7 @@ mode = before_line
             if (oc3SelVal >= 0) and (oc3SelVal <= 3) then
             begin
                var oc3PScrollPos : Float = 0;
-               var oc3POldScroll : Integer = GetGUIElementIndexByNameParent(elmname+'.col2.backsettings.oc3_eng_scroll', _gui_GetTop);
+               var oc3POldScroll : Integer = GetGUIElementIndexByNameParent(elmname+'.col3.back2.oc3_vidq_scroll', _gui_GetTop);
                if (oc3POldScroll <> 0) then
                begin
                   var oc3POldVScroll : Integer = GetGUIElementVScroll(oc3POldScroll);
@@ -28,7 +28,7 @@ mode = before_line
                ExecuteState(showstate);
                if (oc3PScrollPos > 0) then
                begin
-                  var oc3PNewScroll : Integer = GetGUIElementIndexByNameParent(elmname+'.col2.backsettings.oc3_eng_scroll', _gui_GetTop);
+                  var oc3PNewScroll : Integer = GetGUIElementIndexByNameParent(elmname+'.col3.back2.oc3_vidq_scroll', _gui_GetTop);
                   if (oc3PNewScroll <> 0) then
                   begin
                      var oc3PNewVScroll : Integer = GetGUIElementVScroll(oc3PNewScroll);
@@ -51,7 +51,7 @@ mode = before_line
 
             if (config='oc3_animdetail') or (config='oc3_unitlod') or (config='oc3_fastgfx') then
             begin
-               var oc3PresetCmb : Integer = GetGUIElementIndexByNameParent(elmname+'.col2.backsettings.oc3_eng_scroll.oc3_preset', _gui_GetTop);
+               var oc3PresetCmb : Integer = GetGUIElementIndexByNameParent(elmname+'.col3.back2.oc3_vidq_scroll.oc3_preset', _gui_GetTop);
                if (oc3PresetCmb <> 0) then
                   SetGUIListBoxItemIndexSilent(oc3PresetCmb, OC3_GetPerfPreset);
             end;

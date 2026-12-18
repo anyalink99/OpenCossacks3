@@ -501,16 +501,12 @@ begin
   if (RCI.DrawState <> dsPrinting) and (RCI.States.DrawState = 0) then
   begin
     FastGfxMode := GetPortSettings^.FastGraphicsMode;
+    { Never force SkipShadowsFast here because flipping LightShader.Shadowed off
+      alters scene brightness/contrast (shadow toggle belongs to the vanilla
+      Shadow Maps checkbox). On Low effects mode, skip decorative grass clutter
+      and let DoRenderDepthTexture use a coarser shadow update cadence instead. }
     if FastGfxMode >= 2 then
-    begin
-      { Mode 2 (Ultra Compressed): skip shadow map rendering completely (0.0 ms)
-        and skip decorative grass cover clutter }
-      SkipShadowsFast := True;
       SkipCoverUltra := True;
-    end
-    else if (FastGfxMode = 1) and ((RCI.CameraPosition[1] - FMinHeight) > 42.0) then
-      { Mode 1 (Fast): skip shadows when camera altitude is very high / zoomed far out }
-      SkipShadowsFast := True;
   end;
   {$ENDIF}{$ENDIF}
   UseLightShader := (LightShader <> nil) and LightShader.Enabled and LightShader.GetGLSLSupport;
@@ -1331,6 +1327,60 @@ begin
 end;
 { @end $81D2FC }
 
+{$IFDEF FPC}
+{ Scale/translate (row-vector) matrix mapping the light-clip XY bounds of the
+  visible ground/object quads onto the whole shadow map. }
+function FitShadowFocusWarp(const ViewProj: TMatrix; const Ground, Height, Upper, Near: TQuad;
+  UseUpper, UseNear: Boolean; out Warp: TMatrix): Boolean;
+var
+  MinX, MinY, MaxX, MaxY, SX, SY, PadX, PadY: Single;
+  Count: Integer;
+
+  procedure AddQuad(const Q: TQuad);
+  var
+    I: Integer;
+    P: TVector;
+  begin
+    for I := 0 to 3 do
+      if VectorLength(Q[I]) > XMath.Epsilon then
+      begin
+        P := VectorTransform(VectorMake(Q[I][0], Q[I][1], Q[I][2], 1), ViewProj);
+        if Abs(P[3]) < 1e-12 then Continue;
+        P[0] := P[0] / P[3];
+        P[1] := P[1] / P[3];
+        if P[0] < MinX then MinX := P[0];
+        if P[0] > MaxX then MaxX := P[0];
+        if P[1] < MinY then MinY := P[1];
+        if P[1] > MaxY then MaxY := P[1];
+        Inc(Count);
+      end;
+  end;
+
+begin
+  Result := False;
+  Warp := IdentityHmgMatrix;
+  MinX := 3.4e38; MinY := 3.4e38; MaxX := -3.4e38; MaxY := -3.4e38;
+  Count := 0;
+  AddQuad(Ground);
+  AddQuad(Height);
+  if UseUpper then AddQuad(Upper);
+  if UseNear then AddQuad(Near);
+  if Count < 3 then Exit;
+  PadX := (MaxX - MinX) * 0.02;
+  PadY := (MaxY - MinY) * 0.02;
+  MinX := MinX - PadX; MaxX := MaxX + PadX;
+  MinY := MinY - PadY; MaxY := MaxY + PadY;
+  if (MaxX - MinX < 1e-6) or (MaxY - MinY < 1e-6) then Exit;
+  SX := 2 / (MaxX - MinX);
+  SY := 2 / (MaxY - MinY);
+  Warp[0][0] := SX;
+  Warp[1][1] := SY;
+  Warp[3][0] := -(MaxX + MinX) * 0.5 * SX;
+  Warp[3][1] := -(MaxY + MinY) * 0.5 * SY;
+  Result := True;
+end;
+{$ENDIF}
+
 { @routine $81D88C TXShadowMap_DoApplyPowerTSMMatrices }
 procedure TXShadowMap.DoApplyPowerTSMMatrices(var RCI: TRenderContextInfo);
 var
@@ -1567,6 +1617,31 @@ begin
       OrthoMat := FProjection;
     FProjection := OrthoMat;
     Hull := TSMQuadrangle;
+    {$IFDEF FPC}
+    if not ((Abs(EdgeAlignment) > 0.9999) and (Abs(EdgeParallel) > 0.99999)) then
+    begin
+      { Free-camera poses can make the slice quads non-parallel: the original TSM
+        then leaves the trapezoid empty and the visible ground ends up in a few
+        texels in a corner of the huge light box, so shadows vanish. Focus the
+        shadow map on the light-space bounds of the visible region instead. }
+      if FitShadowFocusWarp(MatrixMultiply(FModelView, OrthoMat), Ground, Height,
+           Upper, Near, (SliceHeight - UpperHeight) * (GroundHeight - UpperHeight) < 0,
+           (SliceHeight - NearHeight) * (GroundHeight - NearHeight) < 0, Warp) then
+        FProjection := MatrixMultiply(OrthoMat, Warp);
+      glViewport(0, 0, FViewportWidth, FViewportHeight);
+      glMatrixMode(GLProjection);
+      glPushMatrix;
+      glLoadMatrixf(@FProjection);
+      glMatrixMode(GLModelView);
+      glPushMatrix;
+      glLoadMatrixf(@FModelView);
+      gShadowTSMCacheKey := CacheKey;
+      gShadowTSMCacheProj := FProjection;
+      gShadowTSMCacheModelView := FModelView;
+      gShadowTSMCacheValid := True;
+      Exit;
+    end;
+    {$ENDIF}
     ChangeTrapeziumBases(Hull[0], Hull[1], Hull[2], Hull[3]);
     ChangeQuadrangleYZ(Hull);
     Trapezoid := Hull;
@@ -1708,20 +1783,20 @@ var
 begin
   {$IFDEF FPC}{$IFNDEF LINUX}
   FastGfxMode := GetPortSettings^.FastGraphicsMode;
-  if (FastGfxMode >= 2) and (RCI.DrawState <> dsPrinting) then
-  begin
-    {$IFDEF CPUX86_64}
-    gShadowCamProjValid := False;
-    {$ENDIF}
-    Exit;
-  end;
   ShadowInterval := GetPortSettings^.ShadowUpdateInterval;
-  if (FastGfxMode = 1) and (ShadowInterval < 3) then
+  if (FastGfxMode >= 2) and (ShadowInterval < 4) then
+    ShadowInterval := 4
+  else if (FastGfxMode = 1) and (ShadowInterval < 3) then
     ShadowInterval := 3;
   if (ShadowInterval >= 2) and (gActiveSimUnitLoad >= cShadowMegaBattleUnitThreshold) and
      (ShadowInterval < cShadowMegaBattleInterval) then
     ShadowInterval := cShadowMegaBattleInterval;
-  if FastGfxMode = 1 then
+  if FastGfxMode >= 2 then
+  begin
+    TargetLim2 := 25.0;
+    CamLim2 := 100.0;
+  end
+  else if FastGfxMode = 1 then
   begin
     TargetLim2 := 16.0;
     CamLim2 := 64.0;
