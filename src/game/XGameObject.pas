@@ -2250,6 +2250,10 @@ var
   SMProp: TXStateMachineProperty;
   Machine: TXStateMachine;
   Interval: Integer;
+  {$IFDEF FAST_UNIT_RESPONSE_WIN64}
+  OldX, OldY, OldZ: Single;
+  OldStateTime: Double;
+  {$ENDIF}
   {$ENDIF}
 begin
   if FActive and (Times.NewTime > FLastStateTime) then
@@ -2345,9 +2349,15 @@ begin
     end;
     FHeightUpdated := False;
     {$IFDEF FAST_UNIT_RESPONSE_WIN64}
-    FVisVelMaxDt := 0.0;
+    OldX := FPosition.FCoords[0];
+    OldY := FPosition.FCoords[1];
+    OldZ := FPosition.FCoords[2];
+    OldStateTime := FLastStateTime;
     {$ENDIF}
     DoMovementProgress(Times, True);
+    {$IFDEF FAST_UNIT_RESPONSE_WIN64}
+    UpdateVisualExtrapolationVelocity(OldX, OldY, OldZ, OldStateTime, Times.NewTime);
+    {$ENDIF}
     if not TryFastThreadSafeAnimProgress(Times, FastCurrentIntervalFactor) then
       FActor.DoProgressFrameAnimation(Times);
     DoFastProgressBehavioursEffects(Self, Times);
@@ -2381,6 +2391,10 @@ var
   SMProp: TXStateMachineProperty;
   Machine: TXStateMachine;
   Interval: Integer;
+  {$IFDEF FAST_UNIT_RESPONSE_WIN64}
+  OldX, OldY, OldZ: Single;
+  OldStateTime: Double;
+  {$ENDIF}
   {$ENDIF}
 begin
   if Times.NewTime > FLastStateTime then
@@ -2407,9 +2421,15 @@ begin
     end;
     FHeightUpdated := False;
     {$IFDEF FAST_UNIT_RESPONSE_WIN64}
-    FVisVelMaxDt := 0.0;
+    OldX := FPosition.FCoords[0];
+    OldY := FPosition.FCoords[1];
+    OldZ := FPosition.FCoords[2];
+    OldStateTime := FLastStateTime;
     {$ENDIF}
     DoMovementProgress(Times, True);
+    {$IFDEF FAST_UNIT_RESPONSE_WIN64}
+    UpdateVisualExtrapolationVelocity(OldX, OldY, OldZ, OldStateTime, Times.NewTime);
+    {$ENDIF}
     DoFastProgressBehavioursEffects(Self, Times);
     FLastStateTime := Times.NewTime;
     {$ELSE}

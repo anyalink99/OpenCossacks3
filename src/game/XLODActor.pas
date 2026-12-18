@@ -5186,21 +5186,26 @@ begin
 
   if (CurItem.FrameInterpolation = afpLSkin) and (Frame <> Following) then
   begin
-    if IgnoreMaterials or (LodLevel >= 2) then
+    if IgnoreMaterials then
     begin
-      { At far zoom (LOD2/LOD3) or shadow pass, snap to nearest integer frame (zero MatrixLerp) }
+      { Shadow pass: snap to nearest integer frame (zero MatrixLerp) }
       if FrameDelta >= 0.5 then Frame := Following;
       Following := Frame;
       QuantStep := 0;
     end
     else
     begin
+      { Keep sub-frame interpolation at every zoom level: snapping far LODs to
+        integer frames made unit animation visibly choppy. Far LODs use 8 steps
+        instead of 32 to keep bone atlas reuse high. }
       if FrameDelta <= 0.0 then
         QuantStep := 0
       else if FrameDelta >= 1.0 then
         QuantStep := 32
       else
         QuantStep := Trunc(FrameDelta * 32.0 + 0.5);
+      if LodLevel >= 2 then
+        QuantStep := (QuantStep + 2) and (not 3);
 
       if QuantStep <= 0 then
       begin
@@ -5220,9 +5225,9 @@ begin
     QuantStep := 0;
   end;
 
-  if (LodLevel >= 3) and (Frame > First) then
+  if IgnoreMaterials and (LodLevel >= 3) and (Frame > First) then
   begin
-    { At strategic army zoom (LOD3), also snap frame to stride-2 to maximize bone atlas L1/L2 reuse }
+    { Shadow pass at strategic army zoom (LOD3): also snap frame to stride-2 to maximize bone atlas L1/L2 reuse }
     Frame := First + ((Frame - First) and (not 1));
     if Frame < First then Frame := First
     else if Frame > Last then Frame := Last;

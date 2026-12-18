@@ -1207,20 +1207,16 @@ begin
        ((FSmoothedFullSimMs > 1.0) or
         ((gActiveSimUnitLoad >= 512) and (FSmoothedFullSimMs > 0.4))) then
     begin
+      { Sim cost grows with the simulated DeltaTime, so a longer render window
+        only makes the next tick (and the frozen frame it causes) longer. The
+        old 30 Hz mode with a 2x-sim window fed back on itself up to ~30 ms
+        ticks every ~90 ms, which showed as choppy unit animation. Keep ticks
+        short and frequent instead. }
+      MinSimIntervalSec := 0.016667;   { up to 60 Hz sim, unlocked render }
       if FSmoothedFullSimMs <= 6.0 then
-      begin
-        MinSimIntervalSec := 0.016667;   { 60 Hz sim, unlocked render }
-        MinRenderWindowSec := 0.012;     { at least 12 ms of render-only frames after sim ends }
-      end
+        MinRenderWindowSec := 0.012    { at least 12 ms of render-only frames after sim ends }
       else
-      begin
-        MinSimIntervalSec := 0.033333;   { 30 Hz sim (native C3 tick rate), unlocked render }
-        MinRenderWindowSec := FSmoothedFullSimMs * 0.001 * 2.0;
-        if MinRenderWindowSec < 0.025 then
-          MinRenderWindowSec := 0.025
-        else if MinRenderWindowSec > 0.060 then
-          MinRenderWindowSec := 0.060;
-      end;
+        MinRenderWindowSec := 0.010;
       { Keep drag-box selection, orders, and unit-control HUD snappy (<= 16 ms) while mouse buttons are active or just released. }
       MouseButtonsDown := (Windows.GetAsyncKeyState(VK_LBUTTON) < 0) or
                           (Windows.GetAsyncKeyState(VK_RBUTTON) < 0);
