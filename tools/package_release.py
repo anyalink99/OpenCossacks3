@@ -46,16 +46,15 @@ OPEN_SOURCE_DLLS = (
 )
 
 ALSOFT_INI_DEFAULT = """[general]
-drivers = wasapi,dsound,winmm
+drivers = dsound,wasapi,winmm
 channels = stereo
-sample-type = float32
 frequency = 22050
-periods = 3
+periods = 4
 period_size = 256
 sources = 256
 slots = 64
 hrtf = false
-resampler = bsinc24
+resampler = linear
 """
 
 INSTALL_BAT_CONTENT = r"""@echo off

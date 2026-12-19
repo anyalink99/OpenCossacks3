@@ -97,11 +97,14 @@ CREATE_NEW_PROCESS_GROUP = 0x00000200
 DEFAULT_ALSOFT_INI = (
     "# OpenAL Soft configuration for Cossacks 3 (Win64)\r\n"
     "[general]\r\n"
+    "drivers = dsound,\r\n"
+    "period_size = 256\r\n"
+    "periods = 4\r\n"
     "stereo-mode = speakers\r\n"
     "stereo-encoding = panpot\r\n"
     "cf_level = 0\r\n"
     "frequency = 22050\r\n"
-    "resampler = bsinc24\r\n"
+    "resampler = linear\r\n"
     "sources = 256\r\n"
     "output-limiter = true\r\n"
 )
