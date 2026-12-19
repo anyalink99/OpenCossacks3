@@ -26,7 +26,7 @@ type
 
 implementation
 
-uses SysUtils, {$IFNDEF FPC}JPEG, {$ENDIF}OSWApplicationFileIO;
+uses SysUtils, {$IFDEF FPC}XOC3LogoArt, {$ELSE}JPEG, {$ENDIF}OSWApplicationFileIO;
 
 // @unit-initialization $4E66D4
 // @unit-finalization $4E6698
@@ -171,7 +171,11 @@ begin
   if Graphic = nil then Exit;
   if Stream = nil then
   begin
-    OwnedStream := CreateFileStream(FileName, fmOpenRead, False);
+    {$IFDEF FPC}
+    OwnedStream := TryOpenOC3MainMenuLogoStream(FileName);
+    if OwnedStream = nil then
+    {$ENDIF}
+      OwnedStream := CreateFileStream(FileName, fmOpenRead, False);
     Stream := OwnedStream;
   end
   else

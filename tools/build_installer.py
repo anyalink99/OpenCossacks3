@@ -26,6 +26,8 @@ VERSION_RE = re.compile(r"cOpenCossacks3Version\s*=\s*'([^']+)'")
 
 RC_TEMPLATE = """MAINICON ICON "installer.ico"
 1 24 "installer.manifest"
+HEADERART RCDATA "header_art.jpg"
+LOGOART RCDATA "logo_wordmark.png"
 
 1 VERSIONINFO
 FILEVERSION {n0},{n1},{n2},0
@@ -94,7 +96,7 @@ def main() -> int:
         shutil.rmtree(work)
     work.mkdir(parents=True)
     obj.mkdir(parents=True, exist_ok=True)
-    for name in ("OC3Installer.lpr", "strings.inc", "installer.ico", "installer.manifest"):
+    for name in ("OC3Installer.lpr", "strings.inc", "installer.ico", "installer.manifest", "header_art.jpg", "logo_wordmark.png"):
         shutil.copy2(SRC / name, work / name)
     (work / "version.inc").write_text(f"const cVersion = '{version}';\n", encoding="ascii")
     (work / "installer.rc").write_text(

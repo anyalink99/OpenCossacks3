@@ -39,9 +39,9 @@ uses
 
 const
   BW = 620;            { window size in 96-DPI units }
-  BH = 600;
-  HEADER_H = 150;
-  FOOTER_Y = 530;
+  BH = 588;
+  HEADER_H = 136;
+  FOOTER_Y = 514;
 
   STEAM_APP_ID = '333420';
   PORT_EXE = 'OpenCossacks3.exe';   { installed next to the untouched original cossacks.exe }
@@ -97,16 +97,21 @@ const
   ID_PLAYORIG = 32;
   ID_LANG_ITEM = 20;   { 20..24: entries of the language menu }
 
-  { palette (ARGB) }
-  C_BODY = $FFF7F4FF;
-  C_INK = $FF2B2250;
-  C_MUTED = $FF8A82A8;
-  C_LABEL = $FF7A6FA8;
-  C_ACCENT = $FF6A3DE8;
-  C_LINE = $FFE2DAFA;
-  C_FOOTER = $FF1F1A33;
-  C_RED = $FFE03131;
-  C_WHITE = $FFFFFFFF;
+  { Cossacks 3 dark wrought-iron, aged-leather, antique bronze & ember palette (ARGB) }
+  C_BODY = $FF1B140F;        { deep aged-leather walnut background }
+  C_PANEL = $FF241B14;       { recessed dark leather panel surface }
+  C_PANEL_HI = $FF2E2219;    { hovered panel / subtle warm lift }
+  C_INK = $FFF2E4C8;         { warm parchment-ivory primary text }
+  C_MUTED = $FFB09A7B;       { muted antique parchment secondary text }
+  C_LABEL = $FFD4A868;       { antique gold section headers }
+  C_ACCENT = $FFE8943A;      { ember-gold interactive link & focus accent }
+  C_LINE = $FF624A32;        { aged-bronze recessed border }
+  C_LINE_HI = $FFA87F4B;     { highlighted bronze bezel }
+  C_FRAME = $FF2A2018;       { outer wrought-iron bezel }
+  C_FOOTER = $FF140E0A;      { dark iron footer bar }
+  C_RED = $FFE05246;         { crimson-rust error / warning }
+  C_GREEN = $FF58B86A;       { subtle emerald-sage success }
+  C_WHITE = $FFFFF3DC;       { warm ivory highlight on dark iron }
 
 type
   TSource = (srcNone, srcSteam, srcGog, srcOther, srcCustom);
@@ -194,6 +199,11 @@ function GdipSetStringFormatTrimming(fmt: Pointer; trimming: Integer): Integer; 
 function GdipSetStringFormatFlags(fmt: Pointer; flags: Integer): Integer; stdcall; external GDIP;
 function GdipDrawString(g: Pointer; str: PWideChar; len: Integer; font: Pointer; layout: PGpRectF; fmt, brush: Pointer): Integer; stdcall; external GDIP;
 function GdipMeasureString(g: Pointer; str: PWideChar; len: Integer; font: Pointer; layout: PGpRectF; fmt: Pointer; bbox: PGpRectF; cpFitted, linesFilled: PInteger): Integer; stdcall; external GDIP;
+function GdipLoadImageFromStream(stream: IStream; out image: Pointer): Integer; stdcall; external GDIP;
+function GdipDisposeImage(image: Pointer): Integer; stdcall; external GDIP;
+function GdipDrawImageRect(g, image: Pointer; x, y, w, h: Single): Integer; stdcall; external GDIP;
+function GdipSetInterpolationMode(g: Pointer; mode: Integer): Integer; stdcall; external GDIP;
+function CreateStreamOnHGlobal(hGlobal: HGLOBAL; fDeleteOnRelease: BOOL; out stm: IStream): HRESULT; stdcall; external 'ole32.dll';
 
 { ------------------------------------------------------------ other WinAPI }
 
@@ -219,7 +229,9 @@ const
 var
   GdipToken: ULONG_PTR;
   G: Pointer;                        { graphics of the frame being painted }
-  FaceReg, FaceSemi, FaceBold, FaceBlack: TFace;
+  FaceReg, FaceSemi, FaceBold, FaceSerif, FaceSerifBold: TFace;
+  HeaderArtImg: Pointer = nil;
+  LogoArtImg: Pointer = nil;
   Scale: Single = 1.0;
   MainWnd: HWND;
   AppIcon, AppIconSm: HICON;
@@ -275,20 +287,25 @@ var
   UpdPct: Single;
 
 const
+  { Drifting warm ember sparks across the battlefield header }
   Bubbles: array[0..10] of TBubble = (
-    (X: 70;  Y: 120; R: 38; Amp: 6;  Spd: 0.8; Ph: 0.0; Col: $22FFFFFF),
-    (X: 190; Y: -8;  R: 52; Amp: 8;  Spd: 0.6; Ph: 1.0; Col: $1AFFFFFF),
-    (X: 340; Y: 28;  R: 22; Amp: 10; Spd: 1.1; Ph: 2.0; Col: $2AFFFFFF),
-    (X: 455; Y: 112; R: 58; Amp: 7;  Spd: 0.5; Ph: 3.0; Col: $1EFFFFFF),
-    (X: 570; Y: 70;  R: 30; Amp: 9;  Spd: 0.9; Ph: 4.0; Col: $24FFFFFF),
-    (X: 405; Y: 72;  R: 7;  Amp: 12; Spd: 1.4; Ph: 5.0; Col: $D9FFD43B),
-    (X: 525; Y: 100; R: 6;  Amp: 10; Spd: 1.7; Ph: 6.0; Col: $D963E6BE),
-    (X: 300; Y: 112; R: 5;  Amp: 9;  Spd: 1.9; Ph: 1.0; Col: $CCFFFFFF),
-    (X: 600; Y: 128; R: 9;  Amp: 8;  Spd: 1.2; Ph: 2.0; Col: $B366D9FF),
-    (X: 250; Y: 36;  R: 6;  Amp: 11; Spd: 1.5; Ph: 3.0; Col: $BFFF8FA3),
-    (X: 385; Y: 122; R: 4;  Amp: 9;  Spd: 2.1; Ph: 4.5; Col: $CCFFFFFF));
+    (X: 88;  Y: 126; R: 2.0; Amp: 6;  Spd: 0.9; Ph: 0.0; Col: $CCFF9A36),
+    (X: 168; Y: 118; R: 1.5; Amp: 8;  Spd: 1.2; Ph: 1.2; Col: $AAFFB854),
+    (X: 256; Y: 132; R: 1.8; Amp: 7;  Spd: 1.0; Ph: 2.3; Col: $BBFF7D24),
+    (X: 332; Y: 96;  R: 1.4; Amp: 9;  Spd: 1.4; Ph: 3.1; Col: $AAFFC86B),
+    (X: 412; Y: 124; R: 2.1; Amp: 8;  Spd: 0.8; Ph: 4.0; Col: $CCFF8A28),
+    (X: 472; Y: 74;  R: 1.6; Amp: 10; Spd: 1.5; Ph: 5.2; Col: $B8FFB248),
+    (X: 538; Y: 114; R: 1.8; Amp: 7;  Spd: 1.1; Ph: 0.7; Col: $CCFF7A1A),
+    (X: 584; Y: 92;  R: 1.5; Amp: 6;  Spd: 1.6; Ph: 1.9; Col: $AAFFD078),
+    (X: 214; Y: 48;  R: 1.3; Amp: 5;  Spd: 1.3; Ph: 2.8; Col: $88FFA840),
+    (X: 378; Y: 40;  R: 1.4; Amp: 6;  Spd: 1.4; Ph: 3.7; Col: $99FF9430),
+    (X: 498; Y: 134; R: 1.9; Amp: 7;  Spd: 1.0; Ph: 4.8; Col: $C0FF6E14));
 
-  HeaderGrad: array[0..2] of DWORD = ($FFFF4D6D, $FFB03CE8, $FF3D7BFF);
+  HeaderGrad: array[0..2] of DWORD = ($FFD86B22, $FFA44214, $FF66240B);
+  SteelGrad: array[0..2] of DWORD = ($FF4E3D2E, $FF2F231A, $FF1D1510);
+  GreenIronGrad: array[0..2] of DWORD = ($FF4C9A52, $FF2F6B36, $FF1E4724);
+  SteamIronGrad: array[0..1] of DWORD = ($FF2C6B9E, $FF1B4166);
+  GogIronGrad: array[0..1] of DWORD = ($FF734296, $FF472561);
 
 { ============================================================ small helpers }
 
@@ -2182,7 +2199,44 @@ end;
 
 procedure FillRoundGrad(x, y, w, h, r: Single; const cols: array of DWORD);
 begin
-  FillRoundBrush(x, y, w, h, r, GradBrush(x, y, x + w, y + h, cols));
+  FillRoundBrush(x, y, w, h, r, GradBrush(x, y, x, y + h, cols));
+end;
+
+function LoadGdipImageFromRes(const resName: UnicodeString): Pointer;
+var
+  hr: THandle;
+  hg, hMem: HGLOBAL;
+  sz: DWORD;
+  src, dst: Pointer;
+  stm: IStream;
+begin
+  Result := nil;
+  hr := FindResourceW(HInstance, PWideChar(resName), PWideChar(RT_RCDATA));
+  if hr = 0 then Exit;
+  sz := SizeofResource(HInstance, hr);
+  if sz = 0 then Exit;
+  hg := LoadResource(HInstance, hr);
+  if hg = 0 then Exit;
+  src := LockResource(hg);
+  if src = nil then Exit;
+  hMem := GlobalAlloc(GMEM_MOVEABLE, sz);
+  if hMem = 0 then Exit;
+  dst := GlobalLock(hMem);
+  if dst = nil then
+  begin
+    GlobalFree(hMem);
+    Exit;
+  end;
+  Move(src^, dst^, sz);
+  GlobalUnlock(hMem);
+  if CreateStreamOnHGlobal(hMem, True, stm) = S_OK then
+  begin
+    if GdipLoadImageFromStream(stm, Result) <> 0 then
+      Result := nil;
+    stm := nil;
+  end
+  else
+    GlobalFree(hMem);
 end;
 
 procedure StrokeRound(x, y, w, h, r, width: Single; c: DWORD);
@@ -2244,6 +2298,38 @@ end;
 procedure DrawCheck(cx, cy, s: Single; c: DWORD);
 begin
   Polyline([Pt(cx - 5 * s, cy + 0.3 * s), Pt(cx - 1.6 * s, cy + 3.8 * s), Pt(cx + 5.4 * s, cy - 4 * s)], 2.3 * s, c);
+end;
+
+procedure DrawRivet(cx, cy, r: Single);
+begin
+  FillCircle(cx, cy + 0.8, r, $B0050302);
+  FillCircleGrad(cx, cy, r, [$FFD6B27C, $FF3D2C1E]);
+end;
+
+procedure DrawPanel(x, y, w, h, r: Single; fillCol: DWORD = C_PANEL);
+begin
+  FillRound(x, y + 1.5, w, h, r, $66050302);
+  FillRound(x, y, w, h, r, fillCol);
+  StrokeRound(x + 1, y + 1, w - 2, h - 2, r - 1, 1.0, $28000000);
+  StrokeRound(x, y, w, h, r, 1.2, C_LINE);
+end;
+
+procedure DrawCornerAccent(x, y, dx, dy: Single);
+begin
+  Polyline([Pt(x, y + dy * 13), Pt(x, y + dy * 2.5), Pt(x + dx * 2.5, y), Pt(x + dx * 13, y)], 1.6, $CCB6894F);
+  DrawRivet(x + dx * 17, y + dy * 1.5, 1.9);
+  DrawRivet(x + dx * 1.5, y + dy * 17, 1.9);
+end;
+
+procedure PaintWindowFrame;
+begin
+  { Outer wrought-iron bezel around the entire window }
+  StrokeRound(1, 1, BW - 2, BH - 2, 6, 2.2, $FF7E5F3B);
+  StrokeRound(3.2, 3.2, BW - 6.4, BH - 6.4, 4.5, 1.1, $99120B07);
+  DrawCornerAccent(5, 5, 1, 1);
+  DrawCornerAccent(BW - 5, 5, -1, 1);
+  DrawCornerAccent(5, BH - 5, 1, -1);
+  DrawCornerAccent(BW - 5, BH - 5, -1, -1);
 end;
 
 const
@@ -2325,7 +2411,7 @@ begin
 end;
 
 { a text link; returns its width }
-function Link(id: Integer; const s: UnicodeString; x, y, size: Single; c: DWORD; alignRight: Boolean = False): Single;
+function Link(id: Integer; const s: UnicodeString; x, y, size: Single; c: DWORD; alignRight: Boolean = False; h: Single = 20): Single;
 var
   w: Single;
   hover: Boolean;
@@ -2333,10 +2419,10 @@ begin
   w := TxtW(s, size, FaceSemi);
   if alignRight then
     x := x - w;
-  hover := Hot(id, x, y, w, size + 8);
-  Txt(s, x, y, w + 4, size + 8, size, FaceSemi, c);
+  hover := Hot(id, x, y, w, h);
+  Txt(s, x, y, w + 4, h, size, FaceSemi, c, 0, 1);
   if hover then
-    FillRound(x + 3, y + size + 5, w - 6, 1.6, 0.8, c);
+    FillRound(x + 3, y + h - 2.5, w - 6, 1.5, 0.75, c);
   Result := w;
 end;
 
@@ -2345,29 +2431,42 @@ var
   w: Single;
 begin
   w := TxtW(s, 11.5, FaceSemi) + 26;
-  FillRound(right - w, y, w, 22, 11, WithAlpha(c, $24));
-  FillCircle(right - w + 12, y + 11, 3.5, c);
+  FillRound(right - w, y, w, 22, 6, WithAlpha(c, $2A));
+  StrokeRound(right - w, y, w, 22, 6, 1.0, WithAlpha(c, $88));
+  FillCircle(right - w + 12, y + 11, 3.3, c);
   Txt(s, right - w + 18, y, w - 18, 22, 11.5, FaceSemi, c);
 end;
 
 procedure Button(id: Integer; x, y, w, h: Single; const s: UnicodeString; const cols: array of DWORD;
-  enabled: Boolean; size: Single = 15);
+  enabled: Boolean; size: Single = 14.5);
 var
   hover: Boolean;
 begin
-  size := FitSize(s, w - 20, size, FaceSemi);
+  size := FitSize(s, w - 22, size, FaceSerifBold);
   if not enabled then
   begin
-    FillRound(x, y, w, h, 12, $FF3B3552);
-    Txt(s, x, y, w, h, size, FaceSemi, $FF8F86B8, 1);
+    FillRound(x, y, w, h, 6, $FF261D16);
+    StrokeRound(x, y, w, h, 6, 1.2, $FF4D3B2B);
+    Txt(s, x, y, w, h, size, FaceSerifBold, $FF7A6854, 1);
     Exit;
   end;
   hover := Hot(id, x, y, w, h);
-  FillRound(x, y + 3, w, h, 12, WithAlpha(cols[High(cols)], $40));   { soft glow }
-  FillRoundGrad(x, y, w, h, 12, cols);
+  FillRound(x, y + 2.5, w, h, 6, $99060302);
+  FillRoundGrad(x, y, w, h, 6, cols);
+  { subtle top sheen }
+  FillRound(x + 2, y + 1.5, w - 4, h * 0.42, 4, $1EFFE2AA);
   if hover then
-    FillRound(x, y, w, h, 12, $26FFFFFF);
-  Txt(s, x, y, w, h, size, FaceSemi, C_WHITE, 1);
+    FillRound(x, y, w, h, 6, $22FFD48A);
+  if hover then
+    StrokeRound(x, y, w, h, 6, 1.6, $FFF0C070)
+  else
+    StrokeRound(x, y, w, h, 6, 1.4, $FFC89856);
+  DrawRivet(x + 6, y + 6, 1.5);
+  DrawRivet(x + w - 6, y + 6, 1.5);
+  DrawRivet(x + 6, y + h - 6, 1.5);
+  DrawRivet(x + w - 6, y + h - 6, 1.5);
+  Txt(s, x + 1, y + 1.2, w, h, size, FaceSerifBold, $B0080301, 1);
+  Txt(s, x, y, w, h, size, FaceSerifBold, C_WHITE, 1);
 end;
 
 procedure CloseGlyph(cx, cy: Single; c: DWORD);
@@ -2386,12 +2485,12 @@ begin
 end;
 
 const
-  LANG_X = BW - 166;
-  LANG_Y = 12;
+  LANG_X = BW - 160;
+  LANG_Y = 14;
   LANG_W = 70;
   LANG_H = 30;
   MENU_W = 184;
-  MENU_X = BW - 32 - MENU_W;
+  MENU_X = BW - 18 - MENU_W;
   MENU_Y = LANG_Y + LANG_H + 6;
   MENU_ITEM_H = 36;
   MENU_H = 12 + (Ord(High(TLang)) + 1) * MENU_ITEM_H;
@@ -2405,18 +2504,22 @@ begin
   enabled := Ui <> uiInstalling;
   hover := enabled and Hot(ID_LANG, LANG_X, LANG_Y, LANG_W, LANG_H);
   if LangOpen or hover then
-    FillRound(LANG_X, LANG_Y, LANG_W, LANG_H, 15, $40FFFFFF)
+    FillRound(LANG_X, LANG_Y, LANG_W, LANG_H, 6, $DD3B2A1C)
   else
-    FillRound(LANG_X, LANG_Y, LANG_W, LANG_H, 15, $26FFFFFF);
-  c := C_WHITE;
+    FillRound(LANG_X, LANG_Y, LANG_W, LANG_H, 6, $BB1E150F);
+  if LangOpen or hover then
+    StrokeRound(LANG_X, LANG_Y, LANG_W, LANG_H, 6, 1.2, C_LINE_HI)
+  else
+    StrokeRound(LANG_X, LANG_Y, LANG_W, LANG_H, 6, 1.1, C_LINE);
+  c := C_INK;
   if not enabled then
-    c := $99FFFFFF;
+    c := $88B09A7B;
   gx := LANG_X + 16;
   gy := LANG_Y + LANG_H / 2;
-  StrokeEllipse(gx, gy, 7, 7, 1.4, c);
-  StrokeEllipse(gx, gy, 3, 7, 1.2, c);
-  Polyline([Pt(gx - 7, gy), Pt(gx + 7, gy)], 1.2, c);
-  Txt(LangCode[Lang], LANG_X + 27, LANG_Y, 30, LANG_H, 12, FaceBold, c);
+  StrokeEllipse(gx, gy, 6.8, 6.8, 1.3, c);
+  StrokeEllipse(gx, gy, 2.8, 6.8, 1.1, c);
+  Polyline([Pt(gx - 6.8, gy), Pt(gx + 6.8, gy)], 1.1, c);
+  Txt(LangCode[Lang], LANG_X + 27, LANG_Y, 30, LANG_H, 11.5, FaceBold, c);
   if LangOpen then
     Polyline([Pt(LANG_X + 55, gy + 2), Pt(LANG_X + 59, gy - 2), Pt(LANG_X + 63, gy + 2)], 1.5, c)
   else
@@ -2429,43 +2532,45 @@ var
   iy: Single;
   hover: Boolean;
 begin
-  FillRound(MENU_X - 2, MENU_Y + 2, MENU_W + 4, MENU_H + 6, 16, $14000000);
-  FillRound(MENU_X - 1, MENU_Y + 1, MENU_W + 2, MENU_H + 3, 15, $1A000000);
-  FillRound(MENU_X, MENU_Y, MENU_W, MENU_H, 14, C_WHITE);
+  FillRound(MENU_X - 2, MENU_Y + 3, MENU_W + 4, MENU_H + 5, 9, $99050302);
+  FillRound(MENU_X, MENU_Y, MENU_W, MENU_H, 8, $FF221913);
+  StrokeRound(MENU_X, MENU_Y, MENU_W, MENU_H, 8, 1.3, C_LINE_HI);
   Hot(ID_LANG_ITEM - 1, MENU_X, MENU_Y, MENU_W, MENU_H);   { swallows clicks between the entries }
   for ln := Low(TLang) to High(TLang) do
   begin
     iy := MENU_Y + 6 + Ord(ln) * MENU_ITEM_H;
     hover := Hot(ID_LANG_ITEM + Ord(ln), MENU_X + 6, iy, MENU_W - 12, MENU_ITEM_H - 2);
     if hover then
-      FillRound(MENU_X + 6, iy, MENU_W - 12, MENU_ITEM_H - 2, 9, $FFF0EBFF);
-    FillRound(MENU_X + 14, iy + 8, 32, 18, 9, WithAlpha(C_ACCENT, $1F));
+      FillRound(MENU_X + 6, iy, MENU_W - 12, MENU_ITEM_H - 2, 5, $FF36261B);
+    FillRound(MENU_X + 14, iy + 8, 32, 18, 4, $30E8943A);
+    StrokeRound(MENU_X + 14, iy + 8, 32, 18, 4, 0.9, $88B57B3A);
     Txt(LangCode[ln], MENU_X + 14, iy + 8, 32, 18, 10.5, FaceBold, C_ACCENT, 1);
     if ln = Lang then
     begin
-      Txt(LangName[ln], MENU_X + 54, iy, MENU_W - 90, MENU_ITEM_H - 2, 13.5, FaceSemi, C_INK);
+      Txt(LangName[ln], MENU_X + 54, iy, MENU_W - 90, MENU_ITEM_H - 2, 13, FaceSemi, C_WHITE);
       DrawCheck(MENU_X + MENU_W - 24, iy + 17, 0.8, C_ACCENT);
     end
     else
-      Txt(LangName[ln], MENU_X + 54, iy, MENU_W - 90, MENU_ITEM_H - 2, 13.5, FaceReg, C_INK);
+      Txt(LangName[ln], MENU_X + 54, iy, MENU_W - 90, MENU_ITEM_H - 2, 13, FaceReg, C_INK);
   end;
 end;
 
-{ version badge: the version of this updater; a newer release is announced in
-  the line under the title }
-procedure PaintVersionBadge(x, y: Single);
+{ version badge: antique bronze plaque under wordmark; returns its width }
+function PaintVersionBadge(x, y: Single): Single;
 var
   s: UnicodeString;
   w: Single;
 begin
   s := 'v' + cVersion;
-  w := TxtW(s, 11.5, FaceBold) + 18;
-  FillRound(x, y, w, 22, 11, $33FFFFFF);
-  Txt(s, x, y, w, 22, 11.5, FaceBold, C_WHITE, 1);
+  w := TxtW(s, 11, FaceBold) + 16;
+  FillRound(x, y, w, 20, 4, $D8221710);
+  StrokeRound(x, y, w, 20, 4, 1.1, $CCB5894E);
+  Txt(s, x, y, w, 20, 11, FaceBold, $FFE8C890, 1, 1);
+  Result := w;
 end;
 
-{ the line under the title: "new version" with a download button, or the download progress }
-procedure PaintUpdateLine(t: Single);
+{ the line under the wordmark: version badge + subtitle, or "new version" with download button }
+procedure PaintUpdateLine(startX, y: Single);
 var
   s: UnicodeString;
   w, bw_: Single;
@@ -2474,102 +2579,144 @@ begin
   if UpdState = usAvailable then
   begin
     s := L1(sNewVersion, Copy(UpdTag, 2, MaxInt));
-    w := TxtW(s, 14, FaceSemi);
-    Txt(s, 33, 82, w + 6, 26, 14, FaceSemi, C_WHITE);
-    bw_ := TxtW(L(sDownload), 12, FaceBold) + 24;
-    hover := Hot(ID_UPDATE, 33 + w + 12, 83, bw_, 24);
+    w := TxtW(s, 12.5, FaceSemi);
+    Txt(s, startX + 1, y + 1, w + 6, 20, 12.5, FaceSemi, $FF0A0502, 0, 1);
+    Txt(s, startX, y, w + 6, 20, 12.5, FaceSemi, $FFF2D5A0, 0, 1);
+    bw_ := TxtW(L(sDownload), 11, FaceBold) + 20;
+    hover := Hot(ID_UPDATE, startX + w + 10, y - 1, bw_, 22);
     if hover then
-      FillRound(33 + w + 12, 83, bw_, 24, 12, C_WHITE)
+      FillRoundGrad(startX + w + 10, y - 1, bw_, 22, 5, [$FFE58030, $FFB04916])
     else
-      FillRound(33 + w + 12, 83, bw_, 24, 12, $F2FFFFFF);
-    Txt(L(sDownload), 33 + w + 12, 83, bw_, 24, 12, FaceBold, $FFB03CE8, 1);
+      FillRoundGrad(startX + w + 10, y - 1, bw_, 22, 5, HeaderGrad);
+    StrokeRound(startX + w + 10, y - 1, bw_, 22, 5, 1.1, $FFE3AE62);
+    Txt(L(sDownload), startX + w + 10, y - 1, bw_, 22, 11, FaceBold, C_WHITE, 1, 1);
   end
   else if UpdState = usDownloading then
   begin
     s := L1(sDownloading, Copy(UpdTag, 2, MaxInt)) + '  ' + UnicodeString(IntToStr(Round(UpdPct))) + '%';
-    Txt(s, 33, 78, 360, 22, 13.5, FaceSemi, C_WHITE);
-    FillRound(34, 104, 280, 7, 3.5, $40FFFFFF);
+    Txt(s, startX, y - 3, 280, 18, 12, FaceSemi, $FFF2D5A0, 0, 1);
+    FillRound(startX, y + 16, 220, 6, 3, $CC140D09);
+    StrokeRound(startX, y + 16, 220, 6, 3, 0.9, C_LINE);
     if UpdPct > 1 then
-      FillRound(34, 104, 7 + 273 * UpdPct / 100, 7, 3.5, C_WHITE);
+      FillRoundGrad(startX, y + 16, 6 + 214 * UpdPct / 100, 6, 3, [$FFFFAE42, $FFD95816]);
+  end
+  else
+  begin
+    Txt('Win64 Native Engine', startX + 1, y + 1, 260, 20, 12.5, FaceSerif, $CC080402, 0, 1);
+    Txt('Win64 Native Engine', startX, y, 260, 20, 12.5, FaceSerif, $FFD8BA88, 0, 1);
   end;
 end;
 
 procedure PaintHeader;
 var
-  b, path: Pointer;
-  t, tw: Single;
+  b: Pointer;
+  t, badgeW, ex, ey: Single;
   i: Integer;
+  hoverMin, hoverClose: Boolean;
 begin
-  b := GradBrush(0, 0, BW, HEADER_H, HeaderGrad);
-  GdipFillRectangle(G, b, 0, 0, BW, HEADER_H);
+  { Original 17th-century battlefield artwork fills cleanly right down to the divider bar }
+  if HeaderArtImg <> nil then
+    GdipDrawImageRect(G, HeaderArtImg, 0, 0, BW, HEADER_H - 4)
+  else
+  begin
+    b := GradBrush(0, 0, BW, HEADER_H - 4, [$FF241811, $FF3D2212, $FF1A120D]);
+    GdipFillRectangle(G, b, 0, 0, BW, HEADER_H - 4);
+    GdipDeleteBrush(b);
+  end;
+
+  { Warm dark readability vignette on the left; no bottom fade gap before divider }
+  b := GradBrush(0, 0, BW, 0, [$D6120B07, $9C150D08, $28150D08, $78120B07]);
+  GdipFillRectangle(G, b, 0, 0, BW, HEADER_H - 4);
   GdipDeleteBrush(b);
 
+  { Subtle rising ember sparks animated gently over the dusk sky }
   t := GetTickCount64 / 1000;
   for i := 0 to High(Bubbles) do
     with Bubbles[i] do
-      FillCircle(X + Sin(t * Spd + Ph) * Amp, Y + Cos(t * Spd * 0.8 + Ph) * Amp * 0.7, R, Col);
+    begin
+      ex := X + Sin(t * Spd + Ph) * Amp;
+      ey := Y - (Frac(t * 0.08 * Spd + Ph * 0.17) * 52);
+      if (ey > 8) and (ey < HEADER_H - 12) then
+      begin
+        FillCircle(ex, ey, R * 2.2, WithAlpha(Col, $3A));
+        FillCircle(ex, ey, R * 0.75, Col);
+      end;
+    end;
 
-  { wavy edge into the body }
-  GdipCreatePath(0, path);
-  GdipAddPathBezier(path, 0, 136, BW * 0.3, 166, BW * 0.62, 108, BW, 138);
-  GdipAddPathLine(path, BW, 138, BW, HEADER_H + 20);
-  GdipAddPathLine(path, BW, HEADER_H + 20, 0, HEADER_H + 20);
-  GdipClosePathFigure(path);
-  b := SolidBrush(C_BODY);
-  GdipFillPath(G, b, path);
-  GdipDeleteBrush(b);
-  GdipDeletePath(path);
+  { Bronze riveted divider bar flush against bottom of header art }
+  FillRect_(0, HEADER_H - 4, BW, 4, $FF281D15);
+  FillRect_(0, HEADER_H - 4, BW, 1.2, $D8B88A4E);
+  FillRect_(0, HEADER_H - 1.0, BW, 1.0, $FF0A0604);
+  DrawRivet(20, HEADER_H - 2.0, 1.6);
+  DrawRivet(BW / 2, HEADER_H - 2.0, 1.6);
+  DrawRivet(BW - 20, HEADER_H - 2.0, 1.6);
 
-  Txt('OpenCossacks3', 30, 30, 360, 50, 34, FaceBlack, C_WHITE);
-  tw := TxtW('OpenCossacks3', 34, FaceBlack);
-  PaintVersionBadge(30 + tw + 6, 46);
-  PaintUpdateLine(t);
+  { Forged metallic "OPENCOSSACKS 3" wordmark emblem }
+  if LogoArtImg <> nil then
+    GdipDrawImageRect(G, LogoArtImg, 29, 20, 342, 72)
+  else
+  begin
+    Txt('OpenCossacks3', 33, 33, 340, 44, 30, FaceSerifBold, $E8080402);
+    Txt('OpenCossacks3', 32, 32, 340, 44, 30, FaceSerifBold, $FFF0E2C6);
+  end;
+  badgeW := PaintVersionBadge(32, 99);
+  PaintUpdateLine(32 + badgeW + 10, 99);
 
-  if Hot(ID_MIN, BW - 86, 10, 34, 34) then
-    FillCircle(BW - 69, 27, 17, $33FFFFFF);
-  Polyline([Pt(BW - 75, 27), Pt(BW - 63, 27)], 1.8, C_WHITE);
-  if Hot(ID_CLOSE, BW - 48, 10, 34, 34) then
-    FillCircle(BW - 31, 27, 17, $40FFFFFF);
-  CloseGlyph(BW - 31, 27, C_WHITE);
+  { Forged iron minimize & crimson-ember close buttons (aligned at y=14, right=BW-18) }
+  hoverMin := Hot(ID_MIN, BW - 84, 14, 30, 30);
+  if hoverMin then
+    FillRound(BW - 84, 14, 30, 30, 5, $DD3E2C1E)
+  else
+    FillRound(BW - 84, 14, 30, 30, 5, $BB1E150F);
+  StrokeRound(BW - 84, 14, 30, 30, 5, 1.1, C_LINE);
+  Polyline([Pt(BW - 75, 29), Pt(BW - 63, 29)], 1.8, C_INK);
+
+  hoverClose := Hot(ID_CLOSE, BW - 48, 14, 30, 30);
+  if hoverClose then
+    FillRoundGrad(BW - 48, 14, 30, 30, 5, [$FFD84624, $FF8A2210])
+  else
+    FillRoundGrad(BW - 48, 14, 30, 30, 5, [$FF9E331A, $FF5A190C]);
+  StrokeRound(BW - 48, 14, 30, 30, 5, 1.2, $FFE09C58);
+  CloseGlyph(BW - 33, 29, C_WHITE);
   PaintLangButton;
 end;
 
 procedure SectionLabel(const s: UnicodeString; y: Single);
 begin
-  Txt(s, 32, y, 360, 20, 11, FaceBold, C_LABEL);
+  Txt(s, 32, y, 480, 18, 11.5, FaceSerifBold, C_LABEL, 0, 1);
 end;
 
 const
-  NOTICE_Y = 430;
-  NOTICE_H = 94;
+  NOTICE_Y = 410;
+  NOTICE_H = 86;
 
 procedure PaintNotice;
 var
   y, lw, title: Single;
 begin
   y := NOTICE_Y;
-  FillRound(32, y, BW - 64, NOTICE_H, 14, $FFFFF6DB);
-  StrokeRound(32, y, BW - 64, NOTICE_H, 14, 1.2, $FFFFE08A);
-  FillCircleGrad(60, y + 26, 14, [$FFFFC93C, $FFFF9F1C]);
-  Txt('!', 46, y + 12, 28, 28, 17, FaceBlack, C_WHITE, 1);
-  lw := Link(ID_PROJECT, L(sProjectPage), BW - 48, y + 9, 12, $FFB07800, True);
-  title := BW - 48 - lw - 12 - 86;
-  Txt(L(sNoticeTitle), 86, y + 10, title, 22, FitSize(L(sNoticeTitle), title, 13.5, FaceSemi), FaceSemi, $FF6B4E00);
-  TxtWrap(L(sNoticeBody), 86, y + 32, BW - 64 - 70, NOTICE_H - 36, 11.5, FaceReg, $FF7A6420);
+  FillRound(32, y, BW - 64, NOTICE_H, 8, $FF261C12);
+  StrokeRound(32, y, BW - 64, NOTICE_H, 8, 1.2, $FF7D5C34);
+  FillCircleGrad(60, y + 25, 12, [$FFE69530, $FF8F4510]);
+  StrokeEllipse(60, y + 25, 12, 12, 1.1, $FFE8BE78);
+  Txt('!', 48, y + 13, 24, 24, 15, FaceSerifBold, C_WHITE, 1, 1);
+  lw := Link(ID_PROJECT, L(sProjectPage), BW - 48, y + 12, 12, C_ACCENT, True, 20);
+  title := BW - 48 - lw - 12 - 84;
+  Txt(L(sNoticeTitle), 84, y + 12, title, 20, FitSize(L(sNoticeTitle), title, 13.5, FaceSerifBold), FaceSerifBold, $FFEAC482, 0, 1);
+  TxtWrap(L(sNoticeBody), 84, y + 34, BW - 48 - 84, NOTICE_H - 42, 11.5, FaceReg, C_MUTED);
 end;
 
 procedure PaintFolderIcon(x, y: Single; open: Boolean = False);
 begin
-  FillRound(x, y, 9, 6, 2, $FFFFA41B);
-  FillRound(x, y + 3, 20, 14, 3, $FFFFA41B);
+  FillRound(x, y, 9, 6, 1.8, $FFC47D28);
+  FillRound(x, y + 3, 20, 14, 2.5, $FFC47D28);
   if open then
   begin
-    { a sheet peeks out and the front flap drops a little }
-    FillRound(x + 3, y + 4, 14, 9, 1.5, C_WHITE);
-    FillRound(x + 1, y + 8, 20, 9, 3, $FFFFC94D);
+    FillRound(x + 3, y + 4, 14, 9, 1.5, $FFF2E4C8);
+    FillRound(x + 1, y + 8, 20, 9, 2.5, $FFE4A446);
   end
   else
-    FillRound(x, y + 6, 20, 11, 3, $FFFFC94D);
+    FillRound(x, y + 6, 20, 11, 2.5, $FFE09E40);
 end;
 
 function CanOpenDir: Boolean;
@@ -2588,46 +2735,37 @@ var
   x, w: Single;
   k: Integer;
   sel, hover: Boolean;
-  hint, pillText, s: UnicodeString;
-  hintCol, pillCol: DWORD;
+  hint, s: UnicodeString;
+  hintCol: DWORD;
   y, hintW: Single;
   busy, showRestore: Boolean;
 begin
   busy := Ui = uiInstalling;
-  SectionLabel(L(sGameFolder), 166);
-  if not GameValid then
-  begin
-    pillText := L(sPillNotGame);
-    pillCol := C_RED;
-  end
-  else
-    case GameSource of
-      srcSteam: begin pillText := 'Steam'; pillCol := $FF1A8FFF; end;
-      srcGog: begin pillText := 'GOG'; pillCol := $FF9B3FD6; end;
-      srcOther: begin pillText := L(sPillInstalled); pillCol := $FF12B886; end;
-    else
-      pillText := '';   { a directory the user picked: no label }
-    end;
-  if pillText <> '' then
-    Pill(BW - 32, 164, pillText, pillCol);
+  SectionLabel(L(sGameFolder), 156);
 
-  FillRound(32, 192, BW - 64, 46, 12, C_WHITE);
-  StrokeRound(32, 192, BW - 64, 46, 12, 1.4, C_LINE);
-  if CanOpenDir and Hot(ID_OPENDIR, 40, 199, 36, 32) then
+  DrawPanel(32, 180, BW - 64, 44, 7, C_PANEL);
+  if CanOpenDir and Hot(ID_OPENDIR, 39, 186, 34, 32) then
   begin
-    FillRound(40, 199, 36, 32, 9, $FFF0EBFF);
-    PaintFolderIcon(48, 206, True);
+    FillRound(39, 186, 34, 32, 5, $FF35261A);
+    StrokeRound(39, 186, 34, 32, 5, 1.0, C_LINE);
+    PaintFolderIcon(46, 193.5, True);
   end
   else
-    PaintFolderIcon(48, 206);
-  Txt(GameDir, 78, 192, BW - 64 - 46 - 116, 46, 13, FaceReg, C_INK, 0, 1, TXT_NOWRAP, TRIM_PATH);
+    PaintFolderIcon(46, 193.5);
+  Txt(GameDir, 76, 180, BW - 32 - 7 - 96 - 10 - 76, 44, 13, FaceReg, C_INK, 0, 1, TXT_NOWRAP, TRIM_PATH);
   if not busy then
   begin
-    if Hot(ID_CHANGE, BW - 32 - 106, 200, 98, 30) then
-      FillRound(BW - 32 - 106, 200, 98, 30, 9, $FFE4DBFF)
+    if Hot(ID_CHANGE, BW - 32 - 103, 187, 96, 30) then
+    begin
+      FillRoundGrad(BW - 32 - 103, 187, 96, 30, 5, [$FF5A4430, $FF33251B]);
+      StrokeRound(BW - 32 - 103, 187, 96, 30, 5, 1.2, $FFE0B06A);
+    end
     else
-      FillRound(BW - 32 - 106, 200, 98, 30, 9, $FFF0EBFF);
-    Txt(L(sChange), BW - 32 - 106, 200, 98, 30, FitSize(L(sChange), 86, 12.5, FaceSemi), FaceSemi, C_ACCENT, 1);
+    begin
+      FillRoundGrad(BW - 32 - 103, 187, 96, 30, 5, SteelGrad);
+      StrokeRound(BW - 32 - 103, 187, 96, 30, 5, 1.1, C_LINE_HI);
+    end;
+    Txt(L(sChange), BW - 32 - 103, 187, 96, 30, FitSize(L(sChange), 84, 12.5, FaceSemi), FaceSemi, C_INK, 1, 1);
   end;
 
   hintCol := C_MUTED;
@@ -2654,76 +2792,106 @@ begin
     hint := L(sOpenExplorer);
     hintCol := C_ACCENT;
   end;
-  Txt(hint, 34, 242, hintW, 20, FitSize(hint, hintW - 4, 12, FaceReg), FaceReg, hintCol);
+  Txt(hint, 32, 230, hintW, 20, FitSize(hint, hintW - 4, 12, FaceReg), FaceReg, hintCol, 0, 1);
   if showRestore then
-    Link(ID_RESTORE, L(sRestore), BW - 32, 240, 12, $FFE8455F, True);
+    Link(ID_RESTORE, L(sRestore), BW - 32, 230, 12, $FFE66A56, True, 20);
 
   { what Play in Steam and GOG starts }
-  SectionLabel(L(sDefaultLabel), 272);
-  w := (BW - 64 - 6) / 2;
+  SectionLabel(L(sDefaultLabel), 264);
+  w := (BW - 64 - 10) / 2;
   for k := 0 to 1 do
   begin
     sel := (k = 0) = WantPortDefault;
-    x := 32 + k * (w + 6);
+    x := 32 + k * (w + 10);
     if k = 0 then
       s := L(sDefPort)
     else
       s := L(sDefOrig);
-    hover := not busy and Hot(ID_DEFPORT + k, x, 294, w, 38);
+    hover := not busy and Hot(ID_DEFPORT + k, x, 288, w, 38);
     if sel then
-      FillRoundGrad(x, 294, w, 38, 11, HeaderGrad)
+    begin
+      FillRound(x, 290, w, 38, 6, $80050302);
+      FillRoundGrad(x, 288, w, 38, 6, HeaderGrad);
+      FillRound(x + 2, 289.5, w - 4, 15, 4, $1EFFE2AA);
+      StrokeRound(x, 288, w, 38, 6, 1.4, $FFE3AE62);
+      DrawRivet(x + 6, 294, 1.4);
+      DrawRivet(x + w - 6, 294, 1.4);
+      DrawRivet(x + 6, 320, 1.4);
+      DrawRivet(x + w - 6, 320, 1.4);
+    end
     else
     begin
       if hover then
-        FillRound(x, 294, w, 38, 11, $FFF0EBFF)
+      begin
+        FillRoundGrad(x, 288, w, 38, 6, [$FF3F3024, $FF261C15]);
+        StrokeRound(x, 288, w, 38, 6, 1.3, C_LINE_HI);
+      end
       else
-        FillRound(x, 294, w, 38, 11, C_WHITE);
-      StrokeRound(x, 294, w, 38, 11, 1.4, C_LINE);
+      begin
+        FillRoundGrad(x, 288, w, 38, 6, [$FF2D221A, $FF1F1711]);
+        StrokeRound(x, 288, w, 38, 6, 1.2, C_LINE);
+      end;
     end;
     if sel then
-      Txt(s, x, 294, w, 38, FitSize(s, w - 16, 13.5, FaceSemi), FaceSemi, C_WHITE, 1, 1)
+    begin
+      Txt(s, x + 1, 289, w, 38, FitSize(s, w - 24, 13.5, FaceSerifBold), FaceSerifBold, $B0080301, 1, 1);
+      Txt(s, x, 288, w, 38, FitSize(s, w - 24, 13.5, FaceSerifBold), FaceSerifBold, C_WHITE, 1, 1);
+    end
     else
-      Txt(s, x, 294, w, 38, FitSize(s, w - 16, 13.5, FaceSemi), FaceSemi, C_INK, 1, 1);
+      Txt(s, x, 288, w, 38, FitSize(s, w - 24, 13.5, FaceSerif), FaceSerif, C_MUTED, 1, 1);
   end;
 
-  { the desktop shortcut }
-  y := 346;
-  if not busy and Hot(ID_LNK, 30, y - 3, TxtW(L(sDesktopLnk), 13.5, FaceSemi) + 46, 28) then
-    FillRound(30, y - 3, 30, 28, 8, $FFF0EBFF);
+  { the desktop shortcut: dark iron square checkbox with ember checkmark }
+  y := 340;
+  if not busy and Hot(ID_LNK, 28, y - 3, TxtW(L(sDesktopLnk), 13.5, FaceSemi) + 46, 28) then
+    FillRound(28, y - 3, 28, 28, 5, $FF2D2219);
+  FillRound(32, y, 22, 22, 4, $FF150F0B);
   if WantLnk then
   begin
-    FillRoundGrad(34, y, 22, 22, 6, [$FFFF4D6D, $FFB03CE8]);
-    DrawCheck(45, y + 11, 0.85, C_WHITE);
+    StrokeRound(32, y, 22, 22, 4, 1.5, $FFE09C4A);
+    DrawCheck(43, y + 11, 0.90, $FFFF8C28);
   end
   else
-    StrokeRound(34, y, 22, 22, 6, 1.8, $FFB9B2D8);
-  Txt(L(sDesktopLnk), 66, y - 2, BW - 100, 26, FitSize(L(sDesktopLnk), BW - 104, 13.5, FaceSemi), FaceSemi, C_INK, 0, 1);
+    StrokeRound(32, y, 22, 22, 4, 1.4, C_LINE_HI);
+  Txt(L(sDesktopLnk), 64, y - 1, BW - 96, 24, FitSize(L(sDesktopLnk), BW - 100, 13.5, FaceSemi), FaceSemi, C_INK, 0, 1);
 
-  { an installed game (not v0.5.0, which has no OpenCossacks3.exe yet): start either one right away }
+  { an installed game: start either one right away }
   if AlreadyInstalled and not busy and FileExistsW(GameDir + '\' + PORT_EXE) then
   begin
-    y := 386;
+    y := 373;
     s := L(sRunNow);
     w := TxtW(s, 12.5, FaceReg) + 6;
-    Txt(s, 34, y, w, 30, 12.5, FaceReg, C_MUTED, 0, 1);
-    x := 34 + w + 8;
+    Txt(s, 32, y, w, 28, 12.5, FaceReg, C_MUTED, 0, 1);
+    x := 32 + w + 8;
     s := L(sDefPort) + '  ▶';
-    w := TxtW(s, 12.5, FaceSemi) + 28;
-    if Hot(ID_RUNPORT, x, y, w, 30) then
-      FillRound(x, y, w, 30, 9, $FFE4DBFF)
+    w := TxtW(s, 12.5, FaceSemi) + 26;
+    if Hot(ID_RUNPORT, x, y, w, 28) then
+    begin
+      FillRoundGrad(x, y, w, 28, 5, [$FF5A4330, $FF33241A]);
+      StrokeRound(x, y, w, 28, 5, 1.2, $FFE0B06A);
+    end
     else
-      FillRound(x, y, w, 30, 9, $FFF0EBFF);
-    Txt(s, x, y, w, 30, 12.5, FaceSemi, C_ACCENT, 1, 1);
+    begin
+      FillRoundGrad(x, y, w, 28, 5, SteelGrad);
+      StrokeRound(x, y, w, 28, 5, 1.1, C_LINE);
+    end;
+    Txt(s, x, y, w, 28, 12.5, FaceSemi, $FFF2CA82, 1, 1);
     x := x + w + 8;
     if OriginalToRun <> '' then
     begin
       s := L(sPlayOrig);
-      w := TxtW(s, 12.5, FaceSemi) + 28;
-      if Hot(ID_RUNORIG, x, y, w, 30) then
-        FillRound(x, y, w, 30, 9, $FFE4DBFF)
+      w := TxtW(s, 12.5, FaceSemi) + 26;
+      if Hot(ID_RUNORIG, x, y, w, 28) then
+      begin
+        FillRoundGrad(x, y, w, 28, 5, [$FF5A4330, $FF33241A]);
+        StrokeRound(x, y, w, 28, 5, 1.2, $FFE0B06A);
+      end
       else
-        FillRound(x, y, w, 30, 9, $FFF0EBFF);
-      Txt(s, x, y, w, 30, 12.5, FaceSemi, C_ACCENT, 1, 1);
+      begin
+        FillRoundGrad(x, y, w, 28, 5, SteelGrad);
+        StrokeRound(x, y, w, 28, 5, 1.1, C_LINE);
+      end;
+      Txt(s, x, y, w, 28, 12.5, FaceSemi, C_INK, 1, 1);
     end;
   end;
   PaintNotice;
@@ -2734,29 +2902,28 @@ var
   cx, w1, w2, w3, total: Single;
   s: UnicodeString;
 begin
-  SectionLabel(L(sGameFolder), 166);
-  Pill(BW - 32, 164, L(sPillNotFound), C_RED);
-  FillRound(32, 192, BW - 64, 206, 16, C_WHITE);
-  StrokeRound(32, 192, BW - 64, 206, 16, 1.4, C_LINE);
+  SectionLabel(L(sGameFolder), 156);
+  DrawPanel(32, 180, BW - 64, 192, 8, C_PANEL);
   cx := BW / 2;
-  FillCircleGrad(cx, 232, 26, [$FFFF4D6D, $FFB03CE8]);
-  Txt('?', cx - 26, 206, 52, 52, 30, FaceBlack, C_WHITE, 1);
+  FillCircleGrad(cx, 218, 22, HeaderGrad);
+  StrokeEllipse(cx, 218, 22, 22, 1.5, $FFE3AE62);
+  Txt('?', cx - 22, 196, 44, 44, 26, FaceSerifBold, C_WHITE, 1, 1);
   s := L(sNotFoundTitle);
-  Txt(s, 48, 264, BW - 96, 26, FitSize(s, BW - 100, 17, FaceSemi), FaceSemi, C_INK, 1);
-  TxtWrap(L(sNotFoundBody), 70, 290, BW - 140, 40, 12.5, FaceReg, C_MUTED, 1);
-  Button(ID_STEAM, cx - 212, 338, 200, 44, L(sGetSteam), [$FF06BFFF, $FF2D73FF], True, 14);
-  Button(ID_GOG, cx + 12, 338, 200, 44, L(sGetGog), [$FFD05CE3, $FF6B2FBF], True, 14);
+  Txt(s, 48, 248, BW - 96, 24, FitSize(s, BW - 100, 16.5, FaceSerifBold), FaceSerifBold, C_INK, 1, 1);
+  TxtWrap(L(sNotFoundBody), 70, 274, BW - 140, 38, 12.5, FaceReg, C_MUTED, 1);
+  Button(ID_STEAM, cx - 210, 318, 200, 40, L(sGetSteam), SteamIronGrad, True, 13.5);
+  Button(ID_GOG, cx + 10, 318, 200, 40, L(sGetGog), GogIronGrad, True, 13.5);
 
   w1 := TxtW(L(sAlreadyHave), 12.5, FaceReg);
   w2 := TxtW(L(sChooseFolder), 12.5, FaceSemi);
   w3 := TxtW(L(sSearchAgain), 12.5, FaceSemi);
   total := w1 + 8 + w2 + 22 + w3;
   cx := (BW - total) / 2;
-  Txt(L(sAlreadyHave), cx, 404, w1 + 4, 20, 12.5, FaceReg, C_MUTED);
+  Txt(L(sAlreadyHave), cx, 380, w1 + 4, 20, 12.5, FaceReg, C_MUTED, 0, 1);
   cx := cx + w1 + 8;
-  cx := cx + Link(ID_CHOOSE, L(sChooseFolder), cx, 402, 12.5, C_ACCENT) + 22;
-  Txt('·', cx - 15, 404, 8, 20, 12.5, FaceReg, C_MUTED);
-  Link(ID_RESCAN, L(sSearchAgain), cx, 402, 12.5, C_ACCENT);
+  cx := cx + Link(ID_CHOOSE, L(sChooseFolder), cx, 380, 12.5, C_ACCENT, False, 20) + 22;
+  Txt('·', cx - 15, 380, 8, 20, 12.5, FaceReg, C_MUTED, 1, 1);
+  Link(ID_RESCAN, L(sSearchAgain), cx, 380, 12.5, C_ACCENT, False, 20);
   PaintNotice;
 end;
 
@@ -2764,16 +2931,15 @@ procedure PaintBadPackage;
 var
   s: UnicodeString;
 begin
-  SectionLabel(L(sInstallerFiles), 166);
-  Pill(BW - 32, 164, L(sPillIncomplete), C_RED);
-  FillRound(32, 192, BW - 64, 206, 16, C_WHITE);
-  StrokeRound(32, 192, BW - 64, 206, 16, 1.4, C_LINE);
-  FillCircleGrad(BW / 2, 236, 26, [$FFFF6B6B, $FFE03131]);
-  Txt('!', BW / 2 - 26, 210, 52, 52, 30, FaceBlack, C_WHITE, 1);
+  SectionLabel(L(sInstallerFiles), 156);
+  DrawPanel(32, 180, BW - 64, 212, 8, C_PANEL);
+  FillCircleGrad(BW / 2, 224, 24, [$FFC84232, $FF7A1D14]);
+  StrokeEllipse(BW / 2, 224, 24, 24, 1.5, $FFE08B68);
+  Txt('!', BW / 2 - 24, 200, 48, 48, 28, FaceSerifBold, C_WHITE, 1, 1);
   s := L(sBadTitle);
-  Txt(s, 48, 270, BW - 96, 26, FitSize(s, BW - 100, 17, FaceSemi), FaceSemi, C_INK, 1);
-  TxtWrap(L(sBadBody), 70, 298, BW - 140, 54, 12.5, FaceReg, C_MUTED, 1);
-  Txt(L(sMissing) + MissingFile, 48, 358, BW - 96, 20, 12, FaceSemi, C_RED, 1);
+  Txt(s, 48, 258, BW - 96, 26, FitSize(s, BW - 100, 17, FaceSerifBold), FaceSerifBold, C_INK, 1, 1);
+  TxtWrap(L(sBadBody), 70, 286, BW - 140, 54, 12.5, FaceReg, C_MUTED, 1);
+  Txt(L(sMissing) + MissingFile, 48, 346, BW - 96, 20, 12, FaceSemi, C_RED, 1, 1);
   PaintNotice;
 end;
 
@@ -2782,32 +2948,32 @@ var
   w: Single;
   s: UnicodeString;
 begin
-  FillRound(32, 166, BW - 64, 346, 18, C_WHITE);
-  StrokeRound(32, 166, BW - 64, 346, 18, 1.4, C_LINE);
+  DrawPanel(32, 156, BW - 64, 340, 9, C_PANEL);
 
-  FillCircle(BW / 2, 224, 40, $2620C997);
-  FillCircleGrad(BW / 2, 224, 32, [$FF38D98A, $FF0CA678]);
-  DrawCheck(BW / 2, 224, 2.3, C_WHITE);
+  FillCircle(BW / 2, 214, 38, $2A58B86A);
+  FillCircleGrad(BW / 2, 214, 30, GreenIronGrad);
+  StrokeEllipse(BW / 2, 214, 30, 30, 1.6, $FFC8E8A8);
+  DrawCheck(BW / 2, 214, 2.2, C_WHITE);
   s := L(sDoneTitle);
-  Txt(s, 48, 270, BW - 96, 34, FitSize(s, BW - 100, 24, FaceBlack), FaceBlack, C_INK, 1);
-  Txt(L1(sDoneInstalledIn, InstalledVer), 48, 306, BW - 96, 20, 12.5, FaceReg, C_MUTED, 1);
+  Txt(s, 48, 258, BW - 96, 34, FitSize(s, BW - 100, 24, FaceSerifBold), FaceSerifBold, $FFF4D8A0, 1, 1);
+  Txt(L1(sDoneInstalledIn, InstalledVer), 48, 294, BW - 96, 20, 12.5, FaceReg, C_MUTED, 1, 1);
   { the path opens the directory in Explorer }
   w := TxtW(GameDir, 13, FaceSemi) + 8;
   if w > BW - 120 then
     w := BW - 120;
-  if CanOpenDir and Hot(ID_OPENDIR, (BW - w) / 2, 326, w, 22) then
+  if CanOpenDir and Hot(ID_OPENDIR, (BW - w) / 2, 316, w, 22) then
   begin
-    Txt(GameDir, 60, 326, BW - 120, 22, 13, FaceSemi, C_ACCENT, 1, 1, TXT_NOWRAP, TRIM_PATH);
-    FillRect_((BW - w) / 2 + 4, 346, w - 8, 1.2, C_ACCENT);
+    Txt(GameDir, 60, 316, BW - 120, 22, 13, FaceSemi, C_ACCENT, 1, 1, TXT_NOWRAP, TRIM_PATH);
+    FillRect_((BW - w) / 2 + 4, 336, w - 8, 1.2, C_ACCENT);
   end
   else
-    Txt(GameDir, 60, 326, BW - 120, 22, 13, FaceSemi, C_INK, 1, 1, TXT_NOWRAP, TRIM_PATH);
+    Txt(GameDir, 60, 316, BW - 120, 22, 13, FaceSemi, C_INK, 1, 1, TXT_NOWRAP, TRIM_PATH);
   if PortIsDefault then
-    TxtWrap(L(sDoneBody), 70, 358, BW - 140, 40, 12.5, FaceReg, C_MUTED, 1)
+    TxtWrap(L(sDoneBody), 70, 348, BW - 140, 40, 12.5, FaceReg, C_MUTED, 1)
   else
-    TxtWrap(L(sDoneBodyOrig), 70, 358, BW - 140, 40, 12.5, FaceReg, C_MUTED, 1);
+    TxtWrap(L(sDoneBodyOrig), 70, 348, BW - 140, 40, 12.5, FaceReg, C_MUTED, 1);
   if InstallNote <> '' then
-    TxtWrap(InstallNote, 64, 412, BW - 128, 60, 11.5, FaceReg, $FFB07800, 1);
+    TxtWrap(InstallNote, 64, 402, BW - 128, 60, 11.5, FaceReg, $FFE2A64B, 1);
 end;
 
 { version of the install in GameDir, when this updater (v0.6 and later) put it there }
@@ -2847,13 +3013,15 @@ var
   w, p: Single;
 begin
   FillRound(0, FOOTER_Y, BW, BH - FOOTER_Y, 0, C_FOOTER);
+  FillRect_(0, FOOTER_Y, BW, 1.2, $FF7A5B36);
+  FillRect_(0, FOOTER_Y + 1.2, BW, 1.0, $FF090604);
   if Ui = uiDone then
   begin
-    Link(ID_DONECLOSE, L(sClose), 34, FOOTER_Y + 24, 14, $FFC9C2E8);
+    Link(ID_DONECLOSE, L(sClose), 32, FOOTER_Y + 26, 14, C_MUTED, False, 22);
     if OriginalToRun <> '' then
-      Button(ID_PLAYORIG, BW - 32 - 230 - 12 - 170, FOOTER_Y + 14, 170, 42, L(sPlayOrig),
-        [$FF6B6390, $FF4A4366], True);
-    Button(ID_PLAY, BW - 32 - 230, FOOTER_Y + 14, 230, 42, L(sPlay), [$FF38D98A, $FF0CA678], True);
+      Button(ID_PLAYORIG, BW - 32 - 230 - 12 - 170, FOOTER_Y + 16, 170, 42, L(sPlayOrig),
+        SteelGrad, True);
+    Button(ID_PLAY, BW - 32 - 230, FOOTER_Y + 16, 230, 42, L(sPlay), GreenIronGrad, True);
     Exit;
   end;
 
@@ -2867,74 +3035,75 @@ begin
       s := StepText;
       UniqueString(s);
       LeaveCriticalSection(StepLock);
-      Txt(s, 34, FOOTER_Y + 14, 330, 42, FitSize(s, 326, 12.5, FaceReg), FaceReg, $FFD9D2FF, 0, 1);
+      Txt(s, 32, FOOTER_Y + 16, 330, 42, FitSize(s, 326, 12.5, FaceReg), FaceReg, $FFEBD3A6, 0, 1);
     end
     else if InstalledVersion <> '' then
     begin
       s := L1(sInstalledVer, InstalledVersion);
-      Txt(s, 34, FOOTER_Y + 14, 330, 42, FitSize(s, 326, 13, FaceSemi), FaceSemi, $FFB9B2D8, 0, 1);
+      Txt(s, 32, FOOTER_Y + 16, 330, 42, FitSize(s, 326, 13, FaceSemi), FaceSemi, C_MUTED, 0, 1);
     end;
   end
   else
   if Ui in [uiMain, uiNotFound] then
   begin
-    hover := Hot(ID_CHECK, 30, FOOTER_Y + 12, 330, 28);
+    hover := Hot(ID_CHECK, 30, FOOTER_Y + 14, 330, 28);
+    FillRound(32, FOOTER_Y + 17, 22, 22, 4, $FF1F1610);
     if Owned then
     begin
-      FillRoundGrad(32, FOOTER_Y + 15, 22, 22, 6, [$FFFF4D6D, $FFB03CE8]);
-      DrawCheck(43, FOOTER_Y + 26, 0.85, C_WHITE);
+      StrokeRound(32, FOOTER_Y + 17, 22, 22, 4, 1.5, $FFE09C4A);
+      DrawCheck(43, FOOTER_Y + 28, 0.90, $FFFF8C28);
     end
     else
     begin
       if hover then
-        FillRound(32, FOOTER_Y + 15, 22, 22, 6, $22FFFFFF);
-      StrokeRound(32, FOOTER_Y + 15, 22, 22, 6, 1.8, $FF8F86B8);
+        FillRound(32, FOOTER_Y + 17, 22, 22, 4, $26E8943A);
+      StrokeRound(32, FOOTER_Y + 17, 22, 22, 4, 1.4, C_LINE_HI);
     end;
   end
   else
   begin
+    FillRound(32, FOOTER_Y + 17, 22, 22, 4, $FF1C1510);
+    StrokeRound(32, FOOTER_Y + 17, 22, 22, 4, 1.3, $FF4E3C2C);
     if Owned then
-      FillRound(32, FOOTER_Y + 15, 22, 22, 6, $FF4A4366)
-    else
-      StrokeRound(32, FOOTER_Y + 15, 22, 22, 6, 1.8, $FF5A5378);
-    if Owned then
-      DrawCheck(43, FOOTER_Y + 26, 0.85, $FFB9B2D8);
+      DrawCheck(43, FOOTER_Y + 28, 0.90, $FF9C7B52);
   end;
   if not (AlreadyInstalled and (Ui in [uiMain, uiInstalling])) then
   begin
   s := L(sOwn);
-  Txt(s, 64, FOOTER_Y + 13, 300, 26, FitSize(s, 296, 13.5, FaceSemi), FaceSemi, $F2FFFFFF);
+  Txt(s, 64, FOOTER_Y + 15, 300, 24, FitSize(s, 296, 13.5, FaceSemi), FaceSemi, C_INK, 0, 1);
   if Ui = uiInstalling then
   begin
     EnterCriticalSection(StepLock);
     s := StepText;
     UniqueString(s);
     LeaveCriticalSection(StepLock);
-    Txt(s, 64, FOOTER_Y + 38, 300, 18, FitSize(s, 296, 10.5, FaceReg), FaceReg, $FFD9D2FF);
+    Txt(s, 64, FOOTER_Y + 40, 300, 18, FitSize(s, 296, 10.5, FaceReg), FaceReg, $FFEBD3A6, 0, 1);
   end
   else
   begin
     s := L(sAsIs);
-    Txt(s, 64, FOOTER_Y + 38, 300, 18, FitSize(s, 296, 10.5, FaceReg), FaceReg, $FF8F86B8);
+    Txt(s, 64, FOOTER_Y + 40, 300, 18, FitSize(s, 296, 10.5, FaceReg), FaceReg, C_MUTED, 0, 1);
   end;
   end;
 
   if Ui = uiInstalling then
   begin
     w := 210;
-    FillRound(BW - 32 - w, FOOTER_Y + 14, w, 42, 12, $FF3B3552);
+    FillRound(BW - 32 - w, FOOTER_Y + 16, w, 42, 6, $FF1E1610);
     p := ShownPct / 100;
     if p > 0.02 then
-      FillRoundGrad(BW - 32 - w, FOOTER_Y + 14, 42 + (w - 42) * p, 42, 12, HeaderGrad);
+      FillRoundGrad(BW - 32 - w, FOOTER_Y + 16, 24 + (w - 24) * p, 42, 6, [$FFFFAE42, $FFD95A18, $FF8A2F0C]);
+    StrokeRound(BW - 32 - w, FOOTER_Y + 16, w, 42, 6, 1.4, $FFC89856);
     s := L(sInstalling) + '  ' + IntToStr(Round(ShownPct)) + '%';
-    Txt(s, BW - 32 - w, FOOTER_Y + 14, w, 42, FitSize(s, w - 16, 14, FaceSemi), FaceSemi, C_WHITE, 1);
+    Txt(s, BW - 32 - w + 1, FOOTER_Y + 17, w, 42, FitSize(s, w - 16, 14, FaceSerifBold), FaceSerifBold, $B0080301, 1);
+    Txt(s, BW - 32 - w, FOOTER_Y + 16, w, 42, FitSize(s, w - 16, 14, FaceSerifBold), FaceSerifBold, C_WHITE, 1);
     Exit;
   end;
 
   canInstall := (Ui = uiMain) and GameValid and (Owned or AlreadyInstalled) and (MissingFile = '') and
     (UpdState <> usDownloading);
   label_ := InstallLabel;
-  Button(ID_INSTALL, BW - 32 - 190, FOOTER_Y + 14, 190, 42, label_, HeaderGrad, canInstall);
+  Button(ID_INSTALL, BW - 32 - 190, FOOTER_Y + 16, 190, 42, label_, HeaderGrad, canInstall);
 end;
 
 procedure PaintAll(dc: HDC; bodyToo: Boolean);
@@ -2944,6 +3113,7 @@ begin
   GdipCreateFromHDC(dc, G);
   GdipSetSmoothingMode(G, 4 { AntiAlias });
   GdipSetPixelOffsetMode(G, 4 { Half });
+  GdipSetInterpolationMode(G, 7 { HighQualityBicubic });
   GdipSetTextRenderingHint(G, 5 { ClearTypeGridFit });
   GdipScaleWorldTransform(G, Scale, Scale, 0);
   bodyToo := bodyToo or LangOpen;
@@ -2967,6 +3137,7 @@ begin
     if LangOpen then
       PaintLangMenu;
   end;
+  PaintWindowFrame;
   GdipDeleteGraphics(G);
   G := nil;
 end;
@@ -3078,7 +3249,7 @@ begin
         mem := CreateCompatibleDC(dc);
         bmp := CreateCompatibleBitmap(dc, rc.Right, rc.Bottom);
         old := SelectObject(mem, bmp);
-        PaintAll(mem, ps.rcPaint.Bottom > Round((HEADER_H - 16) * Scale));
+        PaintAll(mem, ps.rcPaint.Bottom > Round((HEADER_H - 6) * Scale));
         BitBlt(dc, ps.rcPaint.Left, ps.rcPaint.Top, ps.rcPaint.Right - ps.rcPaint.Left,
           ps.rcPaint.Bottom - ps.rcPaint.Top, mem, ps.rcPaint.Left, ps.rcPaint.Top, SRCCOPY);
         SelectObject(mem, old);
@@ -3100,7 +3271,7 @@ begin
           headerRect.Left := 0;
           headerRect.Top := 0;
           headerRect.Right := Round(BW * Scale);
-          headerRect.Bottom := Round((HEADER_H - 18) * Scale);
+          headerRect.Bottom := Round((HEADER_H - 6) * Scale);
           InvalidateRect(wnd, @headerRect, False);
         end;
       end;
@@ -3325,7 +3496,10 @@ begin
   FaceBold := regular;
   FaceBold.Style := 1;
   FaceSemi := MakeFace('Segoe UI Semibold', 0, FaceBold);
-  FaceBlack := MakeFace('Segoe UI Black', 0, FaceBold);
+  FaceSerif := MakeFace('Georgia', 0, FaceReg);
+  FaceSerifBold := MakeFace('Georgia', 1, FaceBold);
+  HeaderArtImg := LoadGdipImageFromRes('HEADERART');
+  LogoArtImg := LoadGdipImageFromRes('LOGOART');
 
   dc := GetDC(0);
   Scale := GetDeviceCaps(dc, LOGPIXELSY) / 96;
@@ -3438,5 +3612,9 @@ begin
     TranslateMessage(m);
     DispatchMessageW(m);
   end;
+  if HeaderArtImg <> nil then
+    GdipDisposeImage(HeaderArtImg);
+  if LogoArtImg <> nil then
+    GdipDisposeImage(LogoArtImg);
   GdiplusShutdown(GdipToken);
 end.
