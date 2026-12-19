@@ -49,13 +49,13 @@ ALSOFT_INI_DEFAULT = """[general]
 drivers = wasapi,dsound,winmm
 channels = stereo
 sample-type = float32
-frequency = 48000
+frequency = 22050
 periods = 3
-period_size = 512
+period_size = 256
 sources = 256
 slots = 64
 hrtf = false
-resampler = cubic
+resampler = bsinc24
 """
 
 INSTALL_BAT_CONTENT = r"""@echo off

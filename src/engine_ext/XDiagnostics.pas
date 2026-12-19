@@ -44,7 +44,7 @@ type
 {$ENDIF}
 
 const
-  cOpenCossacks3Version = '0.5.0';
+  cOpenCossacks3Version = '0.5.1';
   cOpenCossacks3Repo    = 'anyalink99/OpenCossacks3';
 
 { Commit and build time of this exe ('local' when not built by

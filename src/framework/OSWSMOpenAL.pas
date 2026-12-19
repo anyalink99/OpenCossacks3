@@ -115,7 +115,7 @@ procedure OpenALShutdownForExit;
 
 implementation
 
-uses Math, OSWFileStream, OSWScene, SysUtils{$IFNDEF LINUX}{$IFDEF CPUX86_64}, Windows, XDiagnostics{$ENDIF}{$ENDIF};
+uses Math, OSWFileStream, OSWScene, SysUtils{$IFNDEF LINUX}{$IFDEF CPUX86_64}, Windows, XDiagnostics, XPortSettings{$ENDIF}{$ENDIF};
 
 const
   AL_PITCH = $1003;
@@ -209,6 +209,41 @@ begin
     end;
   Sub := Copy(FullPath, StartIdx, Length(FullPath) - StartIdx + 1);
   Result := OpenAL64WideToUtf8(Sub);
+end;
+
+{ alsoft.ini from the port settings (XPortSettings.OpenALSoftConfigText), written
+  next to the OpenAL DLL before it loads, so the settings and their defaults
+  hold also after an install puts its own alsoft.ini there }
+procedure OpenAL64WriteConfigW(const ConfPathW: UnicodeString);
+var
+  Text, Old: AnsiString;
+  hFile: THandle;
+  Size, Done: DWORD;
+begin
+  Text := OpenALSoftConfigText(GetPortSettings^);
+  hFile := CreateFileW(PWideChar(ConfPathW), GENERIC_READ, FILE_SHARE_READ, nil, OPEN_EXISTING, 0, 0);
+  if hFile <> INVALID_HANDLE_VALUE then
+  begin
+    Size := GetFileSize(hFile, nil);
+    Old := '';
+    if (Size <> DWORD($FFFFFFFF)) and (Size < 65536) then
+    begin
+      SetLength(Old, Size);
+      if (Size > 0) and not ReadFile(hFile, Old[1], Size, Done, nil) then
+        Old := '';
+    end;
+    CloseHandle(hFile);
+    if Old = Text then
+      Exit;
+  end;
+  hFile := CreateFileW(PWideChar(ConfPathW), GENERIC_WRITE, 0, nil, CREATE_ALWAYS, FILE_ATTRIBUTE_NORMAL, 0);
+  if hFile = INVALID_HANDLE_VALUE then
+  begin
+    DiagLog('AUDIO', 'Warning: cannot write ' + OpenAL64WideToUtf8(ConfPathW));
+    Exit;
+  end;
+  WriteFile(hFile, Text[1], Length(Text), Done, nil);
+  CloseHandle(hFile);
 end;
 
 function OpenAL64GetExeDirW: UnicodeString;
@@ -540,6 +575,8 @@ begin
       using Unicode env APIs so Cyrillic install paths work reliably. }
     LibDirW := OpenAL64ExtractDirW(LibPathW);
     ConfPathW := LibDirW + 'alsoft.ini';
+    if not UsedSystemFallback then
+      OpenAL64WriteConfigW(ConfPathW);
     if (GetEnvironmentVariableW(PWideChar(UnicodeString('ALSOFT_CONF')), nil, 0) = 0) and
        OpenAL64FileExistsW(ConfPathW) then
       SetEnvironmentVariableW(PWideChar(UnicodeString('ALSOFT_CONF')), PWideChar(ConfPathW));

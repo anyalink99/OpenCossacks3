@@ -92,6 +92,19 @@ Key technical notes:
 - **Why static-CRT `ogg.dll` / `vorbis.dll` / `vorbisfile.dll`**: Unlike MSYS2's `libvorbisfile-3.dll` (whose PE import table hard-codes `libvorbis-0.dll`, `libogg-0.dll`, and MinGW runtime DLLs), the staged x64 builds expose the exact filenames checked by `OSWSMOpenAL.pas` (`ogg.dll`, `vorbis.dll`, `vorbisfile.dll`), statically link their CRT (importing only `KERNEL32.dll`), and export 100% of the `vorbis_*` and `ov_*` symbols bound by `oggvorbis.pas`.
 - **Offline / MSYS2 option**: If you prefer locally compiled or MSYS2 UCRT64 DLLs, pass `--from-dir <path>` (with `--allow-custom-hash` for `--check`). The verifier still enforces `AMD64 (0x8664)` headers, resolves all PE imports, and verifies required export symbols.
 
+
+### 4.1 Mixing rate: sounding like the original
+
+Players reported harsh, whistling highs in the port (for example the European house and artillery depot selection sounds, `data/sounds/interface/bldhou.ogg` and `bldart.ogg`). Findings:
+
+- **The original mixes at 22050 Hz.** The Steam game ships Creative's old `openal32.dll` (FileVersion 0.0, device "Generic Software", OpenAL 1.0 era, DirectSound or waveOut output). Its device attributes, read with `alcGetIntegerv(ALC_ALL_ATTRIBUTES)` from a 32-bit probe: `ALC_FREQUENCY 22050`, `ALC_REFRESH 40`, `ALC_SYNC 0`, 255 mono and 1 stereo sources. The game passes no attributes to `alcCreateContext`. This is the implementation OpenAL Soft was forked from: it resamples with linear interpolation and no filter, so a 44.1 kHz sound is played as every second sample and everything above 11 kHz folds back below it.
+- **The sound files carry 11-20 kHz content.** Of the 325 `.ogg` files under `data/sounds`, many are 44.1 kHz stereo (`bldhou.ogg`, `bldart.ogg`: 320 kbit/s) and some 48 kHz (`btnclick.ogg`). In the original those highs were never heard; OpenAL Soft at the device rate (48 kHz) plays them, 3-6 dB more energy above 11 kHz on those two sounds.
+- **OpenAL Soft's own resampling is not the problem.** Rendered offline through the port's OpenAL Soft (wave-writer backend), the 44.1 to 48 kHz conversion matches the source spectrum.
+- **What the port does.** It always writes `frequency = 22050` and `resampler = bsinc24` (no setting): the original's frequency range, with what is above 11 kHz filtered out instead of folded down (the folded part is 20-26 dB below the sound and was not audible in a test). `resampler = linear` would reproduce the original sample for sample. OpenAL Soft's WASAPI backend converts 22050 Hz to the device rate itself (its log: *Created converter ... dst: 48000hz, src: 22050hz*).
+- **Which `alsoft.ini` counts.** OpenAL Soft reads `%AppData%\alsoft.ini`, then `alsoft.ini` next to the executable, then `ALSOFT_CONF`, each overriding the one before. `OSWSMOpenAL.pas` points `ALSOFT_CONF` at `win64\alsoft.ini`, so an `alsoft.ini` in the game root never won. The game now writes `win64\alsoft.ini` from the port settings before OpenAL loads, at every start, so the settings hold after an install puts its own copy there. All executables in one game folder share that file.
+
+To measure without the game: decode with `ffmpeg`, play the PCM through `win64\OpenAL32.dll` with `drivers = wave` (`[wave] file = out.wav`) and the same source setup (`AL_INVERSE_DISTANCE`, pitch 1), and compare `showspectrumpic` images. Load `alcOpenDevice` and `alcCreateContext` with pointer return types in a 64-bit harness.
+
 ---
 
 ## 5. Step-by-Step: Staging DLLs & Running `cossacks64.exe` Against an Owned Install

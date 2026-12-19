@@ -100,7 +100,8 @@ DEFAULT_ALSOFT_INI = (
     "stereo-mode = speakers\r\n"
     "stereo-encoding = panpot\r\n"
     "cf_level = 0\r\n"
-    "resampler = spline\r\n"
+    "frequency = 22050\r\n"
+    "resampler = bsinc24\r\n"
     "sources = 256\r\n"
     "output-limiter = true\r\n"
 )
