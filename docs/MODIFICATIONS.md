@@ -412,6 +412,14 @@ All modules are written in clean Object Pascal targeting both **FPC 3.2.2 (`x86_
   - `UserGetProfileSaveDateByIndex`, `UserGetProfileReplayDateByIndex`, and `UserGetProfileCustomDateByIndex` now return an empty date instead of raising an exception when a file cannot be read.
 - **v0.4.4: Hotkey Rebinding Fix (`oc3_mods/oc3_core_ui/hotkeysettings.oc3hook`):**
   - Vanilla `HotkeySettings.IsKeyAlreadySet` iterates `for i:=0 to gc_settings_maxhotkeycount`, one element past the end of `gTmpHotkeyArray[0..gc_settings_maxhotkeycount-1]`. The 32-bit executable silently read the neighbouring global, while the Win64 build raised an access violation that aborted the script, so pressed keys were never assigned. A new core UI script hook changes the loop bound to `gc_settings_maxhotkeycount-1`.
+- **Out-of-Memory Guard Off for Win64 ([`oc3_mods/oc3_core_fixes/oom_guard_off.oc3hook`](../oc3_mods/oc3_core_fixes/oom_guard_off.oc3hook)):**
+  - Vanilla `gui/menu.inc/doprogress.inc` (state `DoProgress`) checks memory once a minute after 15 game minutes. If `GetProcessMemoryInfo` (working set in KB) is over 2.5 GB, it calls `ClearRecordManager; _net_setRecord(False)`.
+  - That stops the record manager, which carries every network message. A local original-vs-original LAN test with the guard forced showed this:
+    - if it fires on the host, `ReadNew`, `ReadOrder`, `ReadRes` and `ReadLanSyncData` fail with `NET ERROR` (13,148 errors). The client's world freezes, while the host plays on: 393 units ended up in different places, and 2,158 were alive on one side only;
+    - if it fires on a client, that player's `ReadMove`, `ReadConstruct` and `ReadProduce` fail. None of its orders reach the host, and its army stands still on both sides;
+    - in both cases the match goes on with no `leInvalidSynch` and no disconnect, and the replay is lost.
+  - The 32-bit original stays near 1.0-1.25 GB. The Win64 port uses 2.4-3.1 GB in large battles and has no 4 GB address limit, so the guard tripped in most long games.
+  - A new always-on script mod `oc3_core_fixes` replaces the comparison with `(False and (mem>(2.5*1024*1024)))`. This also works on Workshop mods that extend the line. The hook is applied in RAM, so `SMLCodeMD5Checksum` stays vanilla (`3EEB`), and the port still plays against the original.
 
 ---
 
