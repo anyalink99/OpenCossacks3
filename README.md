@@ -114,7 +114,7 @@ python tools/bench_engine.py --win64 --quick
 | Topic | Document |
 | --- | --- |
 | **Player FAQ** | [`docs/FAQ.md`](docs/FAQ.md) |
-| **Latest Release Notes** | [GitHub Releases](https://github.com/anyalink99/OpenCossacks3/releases/latest) \| [`docs/RELEASE_v0.5.2.md`](docs/RELEASE_v0.5.2.md) \| [all `RELEASE_v*.md`](docs/) |
+| **Latest Release Notes** | [GitHub Releases](https://github.com/anyalink99/OpenCossacks3/releases/latest) \| [`docs/RELEASE_v0.5.3.md`](docs/RELEASE_v0.5.3.md) \| [all `RELEASE_v*.md`](docs/) |
 | **Building & Sandbox Testing** | [`docs/BUILDING.md`](docs/BUILDING.md) \| [`docs/SANDBOX_TESTING.md`](docs/SANDBOX_TESTING.md) |
 | **Complete Engine Changelog** | [`docs/MODIFICATIONS.md`](docs/MODIFICATIONS.md) |
 | **Engine & 64-bit Architecture** | [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) \| [`docs/PERFORMANCE_AND_FEATURES.md`](docs/PERFORMANCE_AND_FEATURES.md) |
