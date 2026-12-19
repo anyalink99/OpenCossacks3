@@ -34,7 +34,7 @@ Steam Workshop subscription sync relies on `win64\steam_api64.dll` being staged 
 Yes. OpenCossacks3 is a standalone engine executable built from open-source Object Pascal code.
 - *Cossacks 3* does not use Valve Anti-Cheat (VAC).
 - OpenCossacks3 does not ship or redistribute Valve binaries; it uses Valve's own `steam_api64.dll` from your local Steam installation through standard public Steamworks API calls (AppID `333420`).
-- No game data archives, DLCs, or Steam client files are altered. The original `cossacks.exe` is not replaced: OpenCossacks3 is installed next to it as `OpenCossacks3.exe`.
+- No game data archives, DLCs, or Steam client files are altered. OpenCossacks3 is installed as `OpenCossacks3.exe`; when you let **Play** start it, `cossacks.exe` becomes a copy of it and the original is kept as `cossacks_original.exe`.
 
 ---
 
@@ -42,8 +42,8 @@ Yes. OpenCossacks3 is a standalone engine executable built from open-source Obje
 
 You have two equally clean ways to revert:
 
-1. **One-click uninstall:** Run `OpenCossacks3Updater.exe` and click **Uninstall OpenCossacks3**, or double-click `RESTORE_STEAM_ORIGINAL.bat` from the release ZIP folder. Both delete `OpenCossacks3.exe` and its desktop shortcut; an install of v0.5.0, which replaced `cossacks.exe`, gets the original back from `cossacks.exe.steam_backup`. (`scripts/RESTORE_STEAM_ORIGINAL.bat` in a git clone restores the developer install, which still replaces `cossacks.exe`.) You can also delete the `win64\` subfolder afterward if you no longer need it.
-2. **Steam verification:** In Steam, right-click *Cossacks 3* -> **Properties** -> **Installed Files** -> **Verify integrity of game files**. Steam restores the stock `cossacks.exe` if OpenCossacks3 v0.5.0 replaced it; `OpenCossacks3.exe` itself is left in place.
+1. **One-click uninstall:** Run `OpenCossacks3Updater.exe` and click **Uninstall OpenCossacks3**, or double-click `RESTORE_STEAM_ORIGINAL.bat` from the release ZIP folder. Both put the original `cossacks.exe` back (from `cossacks_original.exe`, or from `cossacks.exe.steam_backup` of v0.5.0) and delete `OpenCossacks3.exe` and its desktop shortcut. (`scripts/RESTORE_STEAM_ORIGINAL.bat` in a git clone restores the developer install, which still replaces `cossacks.exe`.) You can also delete the `win64\` subfolder afterward if you no longer need it.
+2. **Steam verification:** In Steam, right-click *Cossacks 3* -> **Properties** -> **Installed Files** -> **Verify integrity of game files**. Steam restores the stock `cossacks.exe`, so **Play** starts the original again; `OpenCossacks3.exe` and its shortcut are left in place. Run the updater to make **Play** start OpenCossacks3 again.
 
 ---
 

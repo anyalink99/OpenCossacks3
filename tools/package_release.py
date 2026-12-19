@@ -10,8 +10,8 @@ Bundles:
     (built-in Windows PowerShell locates Steam, copies steam_api64.dll from the
     user's own local Steam installation or downloads Valve's copy from NuGet
     (SHA-256 checked), and installs win64/ + cossacks64.exe as
-    OpenCossacks3.exe next to the untouched original cossacks.exe, with a
-    desktop shortcut)
+    OpenCossacks3.exe with a desktop shortcut; -Play port|original says what
+    cossacks.exe, so Play in Steam, starts)
   - OpenCossacks3Updater.exe (optional, --installer): GUI installer that finds
     the Steam or GOG copy of Cossacks 3 (tools/build_installer.py)
   - README.txt and LICENSE
@@ -81,7 +81,10 @@ exit /b %RC%
 INSTALL_PS1_CONTENT = r"""param(
     [ValidateSet("install", "restore", "status")]
     [string]$Action = "install",
-    [string]$SteamDir = ""
+    [string]$SteamDir = "",
+    [ValidateSet("port", "original")]
+    [string]$Play = "port",
+    [switch]$NoShortcut
 )
 
 $ErrorActionPreference = "Stop"
@@ -226,19 +229,43 @@ function Get-SteamApi64FromNuGet([string]$Destination) {
     }
 }
 
-# OpenCossacks3 sits next to the untouched original: OpenCossacks3.exe (the
-# engine reads <exe name>.ini), started from a desktop shortcut; Steam and GOG
-# keep starting the original cossacks.exe.
+# OpenCossacks3.exe (the engine reads <exe name>.ini) is installed next to the
+# original game, with a desktop shortcut. -Play says what Play in Steam and GOG
+# starts: "port" makes cossacks.exe a copy of OpenCossacks3.exe and keeps the
+# original as cossacks_original.exe; "original" leaves cossacks.exe the original.
 function Get-DesktopShortcut {
     return (Join-Path ([Environment]::GetFolderPath("DesktopDirectory")) "OpenCossacks3.lnk")
 }
 
-# v0.5.0 replaced cossacks.exe and kept the original as cossacks.exe.steam_backup
-function Restore-OriginalExe([string]$TargetExe, [string]$BackupExe) {
-    if (((Test-PeMachine $TargetExe) -eq 0x8664) -and ((Test-PeMachine $BackupExe) -eq 0x014C)) {
-        Copy-Item -LiteralPath $BackupExe -Destination $TargetExe -Force
-        Remove-Item -LiteralPath $BackupExe -Force
-        Write-Host "[OK] Put the original cossacks.exe back (it was replaced by OpenCossacks3 v0.5.0)"
+function Set-PlayDefault([bool]$Port) {
+    # v0.5.0 kept the original as cossacks.exe.steam_backup
+    if (((Test-PeMachine $OrigExe) -ne 0x014C) -and ((Test-PeMachine $TargetExe) -ne 0x014C) -and
+        ((Test-PeMachine $BackupExe) -eq 0x014C)) {
+        Copy-Item -LiteralPath $BackupExe -Destination $OrigExe -Force
+    }
+    if ($Port) {
+        # a 32-bit cossacks.exe is the freshest original, also after a Steam update
+        if ((Test-PeMachine $TargetExe) -eq 0x014C) {
+            Copy-Item -LiteralPath $TargetExe -Destination $OrigExe -Force
+        }
+        $mainIni = Join-Path $GameDir "cossacks.ini"
+        if (-not (Test-Path -LiteralPath $OrigIni) -and (Test-Path -LiteralPath $mainIni)) {
+            Copy-Item -LiteralPath $mainIni -Destination $OrigIni
+        }
+        Copy-Item -LiteralPath $PortExe -Destination $TargetExe -Force
+        Write-Host "[OK] Play in Steam and GOG now starts OpenCossacks3; the original is kept as cossacks_original.exe"
+    } else {
+        if ((Test-PeMachine $TargetExe) -ne 0x014C) {
+            if ((Test-PeMachine $OrigExe) -ne 0x014C) {
+                throw "The original cossacks.exe is not found. Verify the integrity of the game files in Steam and run this again."
+            }
+            Copy-Item -LiteralPath $OrigExe -Destination $TargetExe -Force
+        }
+        Remove-Item -LiteralPath $OrigExe, $OrigIni -Force -ErrorAction SilentlyContinue
+        Write-Host "[OK] Play in Steam and GOG starts the original game"
+    }
+    if (((Test-PeMachine $TargetExe) -eq 0x014C) -or ((Test-PeMachine $OrigExe) -eq 0x014C)) {
+        Remove-Item -LiteralPath $BackupExe -Force -ErrorAction SilentlyContinue
     }
 }
 
@@ -251,6 +278,11 @@ $TargetExe = Join-Path $GameDir "cossacks.exe"
 $BackupExe = Join-Path $GameDir "cossacks.exe.steam_backup"
 $PortExe = Join-Path $GameDir "OpenCossacks3.exe"
 $PortIni = Join-Path $GameDir "OpenCossacks3.ini"
+$OrigExe = Join-Path $GameDir "cossacks_original.exe"
+$OrigIni = Join-Path $GameDir "cossacks_original.ini"
+# remembered like OpenCossacks3Updater.exe does: started from anywhere, it opens this install
+$OurKey = "HKCU:\Software\OpenCossacks3"
+$OurVersion = "__OC3_VERSION__"
 $TargetWin64 = Join-Path $GameDir "win64"
 
 Write-Host "Target Cossacks 3 folder: $GameDir"
@@ -258,6 +290,7 @@ Write-Host "Target Cossacks 3 folder: $GameDir"
 if ($Action -eq "status") {
     Write-Host ("  cossacks.exe              : 0x{0:X4}" -f (Test-PeMachine $TargetExe))
     Write-Host ("  OpenCossacks3.exe         : 0x{0:X4}" -f (Test-PeMachine $PortExe))
+    Write-Host ("  cossacks_original.exe     : 0x{0:X4}" -f (Test-PeMachine $OrigExe))
     Write-Host ("  desktop shortcut          : {0}" -f (Test-Path -LiteralPath (Get-DesktopShortcut)))
     foreach ($f in @("OpenAL32.dll", "ogg.dll", "vorbis.dll", "vorbisfile.dll", "alsoft.ini", "steam_api64.dll")) {
         $p = Join-Path $TargetWin64 $f
@@ -273,14 +306,22 @@ if ($Action -eq "status") {
     exit 0
 }
 
-if (Get-Process -Name "OpenCossacks3" -ErrorAction SilentlyContinue) {
-    throw "OpenCossacks3 is currently running. Please close the game first and run this again."
+foreach ($exe in @($PortExe, $TargetExe, $OrigExe)) {
+    $running = Get-Process -Name ([IO.Path]::GetFileNameWithoutExtension($exe)) -ErrorAction SilentlyContinue |
+        Where-Object { $_.Path -and ($_.Path -ieq $exe) }
+    if ($running) {
+        throw "Cossacks 3 is currently running from $GameDir. Please close the game first and run this again."
+    }
 }
 
 if ($Action -eq "restore") {
-    Restore-OriginalExe $TargetExe $BackupExe
+    Set-PlayDefault $false
     Remove-Item -LiteralPath $PortExe, $PortIni, (Get-DesktopShortcut) -Force -ErrorAction SilentlyContinue
-    Write-Host "[OK] Removed OpenCossacks3.exe and its desktop shortcut. The original game is unchanged."
+    $known = Get-ItemProperty -LiteralPath $OurKey -Name InstallDir -ErrorAction SilentlyContinue
+    if ($known -and ($known.InstallDir -ieq $GameDir)) {
+        Remove-ItemProperty -LiteralPath $OurKey -Name InstallDir, Version -ErrorAction SilentlyContinue
+    }
+    Write-Host "[OK] Removed OpenCossacks3.exe and its desktop shortcut. cossacks.exe is the original game."
     Write-Host "     (You may safely delete the win64\ folder if you no longer need it.)"
     exit 0
 }
@@ -289,8 +330,6 @@ if ($Action -eq "restore") {
 if ((Test-PeMachine $SrcExe) -ne 0x8664) {
     throw "cossacks64.exe is missing or not a 64-bit AMD64 binary: $SrcExe"
 }
-
-Restore-OriginalExe $TargetExe $BackupExe
 
 New-Item -ItemType Directory -Force -Path $TargetWin64 | Out-Null
 foreach ($dll in @("OpenAL32.dll", "ogg.dll", "vorbis.dll", "vorbisfile.dll", "alsoft.ini")) {
@@ -346,16 +385,34 @@ $mainIni = Join-Path $GameDir "cossacks.ini"
 if (-not (Test-Path -LiteralPath $PortIni) -and (Test-Path -LiteralPath $mainIni)) {
     Copy-Item -LiteralPath $mainIni -Destination $PortIni
 }
-$shell = New-Object -ComObject WScript.Shell
-$lnk = $shell.CreateShortcut((Get-DesktopShortcut))
-$lnk.TargetPath = $PortExe
-$lnk.WorkingDirectory = $GameDir
-$lnk.IconLocation = "$PortExe,0"
-$lnk.Save()
-Write-Host "[OK] Created the OpenCossacks3 shortcut on the desktop"
+Set-PlayDefault ($Play -eq "port")
+if (-not (Test-Path -LiteralPath $OurKey)) { New-Item -Path $OurKey | Out-Null }
+Set-ItemProperty -LiteralPath $OurKey -Name InstallDir -Value $GameDir
+Set-ItemProperty -LiteralPath $OurKey -Name Version -Value $OurVersion
+if ($NoShortcut) {
+    Remove-Item -LiteralPath (Get-DesktopShortcut) -Force -ErrorAction SilentlyContinue
+} else {
+    $shell = New-Object -ComObject WScript.Shell
+    $lnk = $shell.CreateShortcut((Get-DesktopShortcut))
+    $lnk.TargetPath = $PortExe
+    $lnk.WorkingDirectory = $GameDir
+    $lnk.IconLocation = "$PortExe,0"
+    $lnk.Save()
+    Write-Host "[OK] Created the OpenCossacks3 shortcut on the desktop"
+}
 Write-Host ""
-Write-Host "Done! Start OpenCossacks3 from the desktop shortcut."
-Write-Host "Steam and GOG still start the original game; cossacks.exe, data/, dlcs/ and mods/ were not modified."
+if ($Play -eq "port") {
+    Write-Host "Done! Play in Steam and GOG starts OpenCossacks3."
+    Write-Host "The original game is cossacks_original.exe in the game folder."
+} else {
+    if ($NoShortcut) {
+        Write-Host "Done! Start OpenCossacks3.exe in the game folder."
+    } else {
+        Write-Host "Done! Start OpenCossacks3 from the desktop shortcut or OpenCossacks3.exe in the game folder."
+    }
+    Write-Host "Play in Steam and GOG starts the original game."
+}
+Write-Host "data/, dlcs/ and mods/ were not modified."
 Write-Host "Run RESTORE_STEAM_ORIGINAL.bat at any time to uninstall OpenCossacks3."
 """
 
@@ -392,11 +449,13 @@ Quick Install (Steam or GOG)
 2. Extract this ZIP to any temporary folder.
 3. Double-click OpenCossacks3Updater.exe. It finds your Steam or GOG copy of
    Cossacks 3 (or lets you choose the folder) and installs OpenCossacks3 as
-   OpenCossacks3.exe next to the original cossacks.exe, which stays as it is.
-   Run it again to update or to uninstall OpenCossacks3.
-4. Start OpenCossacks3 from the desktop shortcut (an option in the
-   installer) or OpenCossacks3.exe in the game folder. Play in Steam or GOG
-   still starts the original game.
+   OpenCossacks3.exe. Choose what Play in Steam and GOG starts: OpenCossacks3
+   (the original game is then kept as cossacks_original.exe) or the original.
+   Run it again to update, to change that choice, to start either game or
+   to uninstall OpenCossacks3.
+4. Start OpenCossacks3 with Play in Steam or GOG (if you chose it), from the
+   desktop shortcut (an option in the installer) or OpenCossacks3.exe in the
+   game folder.
 
 The installer keeps a copy of itself in the game's win64 directory. When the
 game finds a new release, it starts that copy, which downloads the release,
@@ -409,22 +468,24 @@ Install with the batch file (Steam)
 1. Close Cossacks 3 if it is running.
 2. Extract this ZIP to any temporary folder.
 3. Double-click INSTALL_TO_STEAM.bat.
-   - Installs OpenCossacks3.exe next to the original cossacks.exe, which is
-     not modified, and creates an OpenCossacks3 shortcut on the desktop.
+   - Installs OpenCossacks3.exe and makes Play in Steam start it: cossacks.exe
+     becomes a copy of it, the original is kept as cossacks_original.exe.
+     To keep Play on the original game, run from a command prompt:
+       INSTALL_TO_STEAM.bat -Play original
+     Add -NoShortcut to skip the desktop shortcut.
    - Places 64-bit OpenAL / Ogg / Vorbis DLLs and bundled native script hooks
      (win64\\oc3_mods\\) in a separate win64\\ folder (original 32-bit DLLs,
      editor.exe, modman.exe, data/, dlcs/, and mods/ are not modified).
    - Puts Valve's steam_api64.dll (Steamworks SDK 1.65, checked by SHA-256)
      into win64\\: from another Steam game, else downloaded from NuGet; only
      without both another 64-bit steam_api64.dll from your Steam games.
-4. Start OpenCossacks3 from the desktop shortcut.
+4. Start OpenCossacks3 with Play in Steam or from the desktop shortcut.
 
 Uninstall
 ---------
 Run OpenCossacks3Updater.exe and click "Uninstall OpenCossacks3", or
-double-click RESTORE_STEAM_ORIGINAL.bat. Both delete OpenCossacks3.exe and its
-desktop shortcut; the original game is not affected. An install of v0.5.0,
-which replaced cossacks.exe, gets the original cossacks.exe back.
+double-click RESTORE_STEAM_ORIGINAL.bat. Both put the original cossacks.exe
+back and delete OpenCossacks3.exe and its desktop shortcut.
 
 In-Game Controls
 ----------------
@@ -479,7 +540,8 @@ def main() -> int:
         for dll in OPEN_SOURCE_DLLS:
             zf.write(args.runtime_dir / dll, f"win64/{dll}")
         zf.writestr("win64/alsoft.ini", alsoft_text)
-        zf.writestr("win64/install_steam.ps1", INSTALL_PS1_CONTENT)
+        zf.writestr("win64/install_steam.ps1",
+                    INSTALL_PS1_CONTENT.replace("__OC3_VERSION__", args.version.lstrip("vV")))
         if args.oc3_mods_dir.is_dir():
             mod_files: list[tuple[str, Path]] = []
             for dirpath, dirnames, filenames in os.walk(args.oc3_mods_dir, topdown=True, followlinks=False):

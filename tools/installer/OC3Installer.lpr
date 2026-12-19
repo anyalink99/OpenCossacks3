@@ -46,6 +46,8 @@ const
   STEAM_APP_ID = '333420';
   PORT_EXE = 'OpenCossacks3.exe';   { installed next to the untouched original cossacks.exe }
   PORT_INI = 'OpenCossacks3.ini';   { the engine reads <exe name>.ini }
+  ORIGINAL_EXE = 'cossacks_original.exe';   { the original while cossacks.exe is OpenCossacks3 }
+  ORIGINAL_INI = 'cossacks_original.ini';
   URL_STEAM = 'https://store.steampowered.com/app/333420/Cossacks_3/';
   URL_GOG = 'https://www.gog.com/en/game/cossacks_3';
   URL_PROJECT = 'https://github.com/anyalink99/OpenCossacks3';
@@ -88,6 +90,11 @@ const
   ID_UPDATE = 15;
   ID_OPENDIR = 16;
   ID_LNK = 17;
+  ID_DEFPORT = 18;
+  ID_DEFORIG = 19;
+  ID_RUNPORT = 30;
+  ID_RUNORIG = 31;
+  ID_PLAYORIG = 32;
   ID_LANG_ITEM = 20;   { 20..24: entries of the language menu }
 
   { palette (ARGB) }
@@ -192,6 +199,9 @@ function GdipMeasureString(g: Pointer; str: PWideChar; len: Integer; font: Point
 
 function RegOpenKeyExW_(key: HKEY; subKey: PWideChar; options, sam: DWORD; out res: HKEY): LONG; stdcall; external 'advapi32.dll' name 'RegOpenKeyExW';
 function RegQueryValueExW_(key: HKEY; name: PWideChar; reserved: Pointer; typ: PDWORD; data: Pointer; size: PDWORD): LONG; stdcall; external 'advapi32.dll' name 'RegQueryValueExW';
+function RegCreateKeyExW_(key: HKEY; subKey: PWideChar; reserved: DWORD; cls: PWideChar; options, sam: DWORD; sec: Pointer; out res: HKEY; disp: PDWORD): LONG; stdcall; external 'advapi32.dll' name 'RegCreateKeyExW';
+function RegSetValueExW_(key: HKEY; name: PWideChar; reserved, typ: DWORD; data: Pointer; size: DWORD): LONG; stdcall; external 'advapi32.dll' name 'RegSetValueExW';
+function RegDeleteValueW_(key: HKEY; name: PWideChar): LONG; stdcall; external 'advapi32.dll' name 'RegDeleteValueW';
 function RegEnumKeyExW_(key: HKEY; index: DWORD; name: PWideChar; nameLen: PDWORD; reserved: Pointer; cls: PWideChar; clsLen: PDWORD; lastWrite: Pointer): LONG; stdcall; external 'advapi32.dll' name 'RegEnumKeyExW';
 function GetTokenInformation_(token: THandle; cls: DWORD; info: Pointer; len: DWORD; out retLen: DWORD): BOOL; stdcall; external 'advapi32.dll' name 'GetTokenInformation';
 function SetProcessDPIAware: BOOL; stdcall; external 'user32.dll';
@@ -235,6 +245,7 @@ var
   GameChosen: Boolean;               { picked by hand, not found by detection }
   GameValid, AlreadyInstalled: Boolean;
   WantLnk: Boolean;                  { create the desktop shortcut }
+  WantPortDefault: Boolean;          { Play in Steam and GOG starts OpenCossacks3 }
   LnkFor: UnicodeString;             { the game directory WantLnk was set for }
   SteamLibs: array of UnicodeString;
   Owned: Boolean;
@@ -252,6 +263,8 @@ var
   ArgNoLaunch: Boolean;              { --no-launch: testing, never start the game }
   ArgNoSteamSearch: Boolean;         { --no-steam-search: testing, take steam_api64.dll from NuGet }
   ArgShortcutDir: UnicodeString;     { --shortcut-dir: testing, shortcuts go there, not to the desktop }
+  ArgRegKey: UnicodeString;          { --reg-key: testing, the install is remembered there }
+  ArgLnk, ArgPlay: UnicodeString;    { --shortcut yes|no, --play port|original: the choices, kept across the elevated relaunch }
   ArgLang: UnicodeString;
 
   Lang: TLang = lnEn;
@@ -414,6 +427,35 @@ begin
   RegCloseKey(k);
 end;
 
+{ the install is remembered in HKCU\Software\OpenCossacks3: InstallDir and
+  Version of the last install, Language picked in the window. Started from
+  anywhere, the updater opens that directory. }
+function OurKey: UnicodeString;
+begin
+  if ArgRegKey <> '' then
+    Result := 'Software\' + ArgRegKey
+  else
+    Result := 'Software\OpenCossacks3';
+end;
+
+function OurReg(const name: UnicodeString): UnicodeString;
+begin
+  Result := RegStr(HKEY_CURRENT_USER, OurKey, name, 0);
+end;
+
+procedure SetOurReg(const name, value: UnicodeString);
+var
+  k: HKEY;
+begin
+  if RegCreateKeyExW_(HKEY_CURRENT_USER, PWideChar(OurKey), 0, nil, 0, KEY_SET_VALUE, nil, k, nil) <> ERROR_SUCCESS then
+    Exit;
+  if value = '' then
+    RegDeleteValueW_(k, PWideChar(name))
+  else
+    RegSetValueExW_(k, PWideChar(name), 0, REG_SZ, PWideChar(value), (Length(value) + 1) * 2);
+  RegCloseKey(k);
+end;
+
 function RegSubKeys(root: HKEY; const path: UnicodeString; view: DWORD): TStringArray;
 var
   k: HKEY;
@@ -507,7 +549,8 @@ end;
 function IsGameDir(const d: UnicodeString): Boolean;
 begin
   Result := (d <> '') and DirExistsW(d + '\data') and
-    (FileExistsW(d + '\cossacks.exe') or FileExistsW(d + '\cossacks.exe.steam_backup'));
+    (FileExistsW(d + '\cossacks.exe') or FileExistsW(d + '\cossacks.exe.steam_backup') or
+     FileExistsW(d + '\cossacks_original.exe'));
 end;
 
 function IsSteamPath(const d: UnicodeString): Boolean;
@@ -685,14 +728,16 @@ function DesktopLnk: UnicodeString; forward;
 procedure CheckGameDir;
 begin
   GameValid := IsGameDir(GameDir);
-  { v0.5.0 replaced cossacks.exe itself; later versions sit next to it }
+  { v0.5.0 had only cossacks.exe; later versions always have OpenCossacks3.exe }
   AlreadyInstalled := GameValid and ((PeMachine(GameDir + '\' + PORT_EXE) = $8664) or
     (PeMachine(GameDir + '\cossacks.exe') = $8664));
   if not SamePath(LnkFor, GameDir) then
   begin
-    { a fresh install offers the shortcut, an update keeps what the player has }
+    { a fresh install offers the shortcut and Play starting OpenCossacks3, an
+      update keeps what the player has }
     LnkFor := GameDir;
     WantLnk := not AlreadyInstalled or FileExistsW(DesktopLnk);
+    WantPortDefault := not AlreadyInstalled or (PeMachine(GameDir + '\cossacks.exe') = $8664);
   end;
 end;
 
@@ -1561,28 +1606,90 @@ begin
     DeleteFileW(PWideChar(lnk));
 end;
 
-{ v0.5.0 replaced cossacks.exe and kept the original as cossacks.exe.steam_backup:
-  the original goes back, Steam and GOG start it again }
-function PutOriginalBack: Boolean;
+{ same size and modification time (CopyFileW keeps the time) }
+function SameFileData(const a, b: UnicodeString): Boolean;
 var
-  exe, bak: UnicodeString;
+  fa, fb: TWin32FileAttributeData;
 begin
-  Result := True;
-  exe := GameDir + '\cossacks.exe';
-  bak := exe + '.steam_backup';
-  if (PeMachine(exe) <> $8664) or (PeMachine(bak) <> $014C) then
-    Exit;
-  Result := CopyOne(bak, exe);
-  if Result then
-    DeleteFileW(PWideChar(bak));
+  Result := GetFileAttributesExW(PWideChar(a), GetFileExInfoStandard, @fa) and
+    GetFileAttributesExW(PWideChar(b), GetFileExInfoStandard, @fb) and
+    (fa.nFileSizeLow = fb.nFileSizeLow) and (fa.nFileSizeHigh = fb.nFileSizeHigh) and
+    (CompareFileTime(@fa.ftLastWriteTime, @fb.ftLastWriteTime) = 0);
 end;
 
-{ the game started from this directory: OpenCossacks3.exe, or cossacks.exe of v0.5.0 }
+function PortIsDefault: Boolean;
+begin
+  Result := PeMachine(GameDir + '\cossacks.exe') = $8664;
+end;
+
+{ the original game to start: cossacks.exe while Play starts it, else its copy }
+function OriginalToRun: UnicodeString;
+begin
+  Result := GameDir + '\cossacks.exe';
+  if PeMachine(Result) = $014C then
+    Exit;
+  Result := GameDir + '\' + ORIGINAL_EXE;
+  if PeMachine(Result) <> $014C then
+    Result := '';
+end;
+
+{ what Play in Steam and GOG starts. OpenCossacks3: cossacks.exe becomes a copy
+  of OpenCossacks3.exe and the original is kept as cossacks_original.exe (its
+  ini seeded from cossacks.ini). The original: it goes back to cossacks.exe.
+  v0.5.0 kept the original as cossacks.exe.steam_backup, which goes away once
+  the original is safe. }
+function ApplyDefault(port: Boolean): Boolean;
+var
+  exe, orig, bak, ini: UnicodeString;
+begin
+  Result := False;
+  exe := GameDir + '\cossacks.exe';
+  orig := GameDir + '\' + ORIGINAL_EXE;
+  bak := exe + '.steam_backup';
+  if (PeMachine(orig) <> $014C) and (PeMachine(exe) <> $014C) and (PeMachine(bak) = $014C) then
+    if not CopyOne(bak, orig) then
+      Exit;
+  if port then
+  begin
+    { a 32-bit cossacks.exe is the freshest original, also after a Steam update }
+    if (PeMachine(exe) = $014C) and not SameFileData(exe, orig) and not CopyOne(exe, orig) then
+      Exit;
+    ini := GameDir + '\' + ORIGINAL_INI;
+    if not FileExistsW(ini) and FileExistsW(GameDir + '\cossacks.ini') then
+      CopyFileW(PWideChar(GameDir + '\cossacks.ini'), PWideChar(ini), True);
+    if not CopyOne(GameDir + '\' + PORT_EXE, exe) then
+      Exit;
+  end
+  else
+  begin
+    if PeMachine(exe) <> $014C then
+    begin
+      if PeMachine(orig) <> $014C then
+      begin
+        InstallErr := L(sNoOriginal);
+        LastErrCode := 0;
+        Exit;
+      end;
+      if not CopyOne(orig, exe) then
+        Exit;
+    end;
+    DeleteFileW(PWideChar(orig));
+    DeleteFileW(PWideChar(GameDir + '\' + ORIGINAL_INI));
+  end;
+  if (PeMachine(exe) = $014C) or (PeMachine(orig) = $014C) then
+    DeleteFileW(PWideChar(bak));
+  Result := True;
+end;
+
+{ nothing started from the files that change: OpenCossacks3.exe, cossacks.exe
+  and cossacks_original.exe }
 function CheckGameClosed: Integer;
 begin
   Result := CheckNotRunning(GameDir + '\' + PORT_EXE);
-  if (Result = RC_OK) and (PeMachine(GameDir + '\cossacks.exe') = $8664) then
+  if Result = RC_OK then
     Result := CheckNotRunning(GameDir + '\cossacks.exe');
+  if Result = RC_OK then
+    Result := CheckNotRunning(GameDir + '\' + ORIGINAL_EXE);
 end;
 
 function DoInstall: Integer;
@@ -1636,9 +1743,6 @@ begin
   if Result <> RC_OK then
     Exit;
 
-  if not PutOriginalBack then
-    Exit(Fail(InstallErr, LastErrCode));
-
   Progress(32, L(sStepAudio));
   if not DirExistsW(win64) and not CreateDirectoryW(PWideChar(win64), nil) then
   begin
@@ -1677,7 +1781,11 @@ begin
     Exit(Fail(InstallErr, LastErrCode));
   if not FileExistsW(GameDir + '\' + PORT_INI) and FileExistsW(GameDir + '\cossacks.ini') then
     CopyFileW(PWideChar(GameDir + '\cossacks.ini'), PWideChar(GameDir + '\' + PORT_INI), True);
+  if not ApplyDefault(WantPortDefault) then
+    Exit(Fail(InstallErr, LastErrCode));
   ApplyDesktopLnk(WantLnk);
+  SetOurReg('InstallDir', GameDir);
+  SetOurReg('Version', InstalledVer);
 
   Progress(96, L(sStepSelf));
   InstallSelf(win64);
@@ -1719,6 +1827,16 @@ begin
     args := args + ' --no-steam-search';
   if ArgShortcutDir <> '' then
     args := args + ' --shortcut-dir "' + ArgShortcutDir + '"';
+  if ArgRegKey <> '' then
+    args := args + ' --reg-key "' + ArgRegKey + '"';
+  if WantLnk then
+    args := args + ' --shortcut yes'
+  else
+    args := args + ' --shortcut no';
+  if WantPortDefault then
+    args := args + ' --play port'
+  else
+    args := args + ' --play original';
   if ShellExecuteW(MainWnd, 'runas', @self_[0], PWideChar(args), PWideChar(SrcDir), SW_SHOWNORMAL) > 32 then
     DestroyWindow(MainWnd);
 end;
@@ -1727,7 +1845,7 @@ procedure StartInstall;
 var
   tid: TThreadID;
 begin
-  if (Ui <> uiMain) or not GameValid or not Owned or (MissingFile <> '') or (UpdState = usDownloading) then
+  if (Ui <> uiMain) or not GameValid or not (Owned or AlreadyInstalled) or (MissingFile <> '') or (UpdState = usDownloading) then
     Exit;
   InstallErr := '';
   InstallNote := '';
@@ -1739,14 +1857,27 @@ begin
   BeginThread(@InstallThread, nil, tid);
 end;
 
-procedure PlayGame;
+{ starts OpenCossacks3 or the original: through Steam when Play starts it there
+  (the overlay needs that), else its exe }
+procedure PlayGame(port: Boolean = True);
+var
+  target: UnicodeString;
 begin
+  if port then
+    target := GameDir + '\' + PORT_EXE
+  else
+    target := OriginalToRun;
   if ArgNoLaunch then
   begin
-    Ask('(test) The game is not started.', MB_ICONINFORMATION);
+    Ask('(test) Not started: ' + target, MB_ICONINFORMATION);
     Exit;
   end;
-  ShellExecuteW(MainWnd, 'open', PWideChar(GameDir + '\' + PORT_EXE), nil, PWideChar(GameDir), SW_SHOWNORMAL);
+  if (port = PortIsDefault) and (IsSteamPath(GameDir) or (GameSource = srcSteam)) then
+    ShellExecuteW(MainWnd, 'open', 'steam://rungameid/' + STEAM_APP_ID, nil, nil, SW_SHOWNORMAL)
+  else if target <> '' then
+    ShellExecuteW(MainWnd, 'open', PWideChar(target), nil, PWideChar(GameDir), SW_SHOWNORMAL)
+  else
+    Exit;
   DestroyWindow(MainWnd);
 end;
 
@@ -1781,8 +1912,8 @@ begin
     Ask(L(sInstallFailed) + #13#10#13#10 + InstallErr + #13#10#13#10 + L(sNothingBroken), MB_ICONERROR);
 end;
 
-{ uninstall: OpenCossacks3.exe, its ini and the desktop shortcut go; a v0.5.0
-  install gets the original cossacks.exe back; win64 stays }
+{ uninstall: the original goes back to cossacks.exe; OpenCossacks3.exe, the
+  copy of the original, their ini files and the desktop shortcut go; win64 stays }
 procedure DoRestore(confirm: Boolean);
 var
   port: UnicodeString;
@@ -1799,8 +1930,15 @@ begin
   end;
   port := GameDir + '\' + PORT_EXE;
   e := 0;
-  if not PutOriginalBack then
-    e := LastErrCode
+  if not ApplyDefault(False) then
+  begin
+    e := LastErrCode;
+    if e = 0 then
+    begin
+      Ask(L(sRestoreFailed) + #13#10 + InstallErr, MB_ICONERROR);
+      Exit;
+    end;
+  end
   else if FileExistsW(port) then
   begin
     SetFileAttributesW(PWideChar(port), FILE_ATTRIBUTE_NORMAL);
@@ -1811,6 +1949,11 @@ begin
   begin
     DeleteFileW(PWideChar(GameDir + '\' + PORT_INI));
     ApplyDesktopLnk(False);
+    if SamePath(NormPath(OurReg('InstallDir')), GameDir) then
+    begin
+      SetOurReg('InstallDir', '');
+      SetOurReg('Version', '');
+    end;
     CheckGameDir;
     InvalidateRect(MainWnd, nil, False);
     Ask(L(sRestored), MB_ICONINFORMATION);
@@ -2450,6 +2593,9 @@ end;
 
 procedure PaintMain;
 var
+  x, w: Single;
+  k: Integer;
+  sel, hover: Boolean;
   hint, pillText, s: UnicodeString;
   hintCol, pillCol: DWORD;
   y, hintW: Single;
@@ -2520,8 +2666,36 @@ begin
   if showRestore then
     Link(ID_RESTORE, L(sRestore), BW - 32, 240, 12, $FFE8455F, True);
 
+  { what Play in Steam and GOG starts }
+  SectionLabel(L(sDefaultLabel), 272);
+  w := (BW - 64 - 6) / 2;
+  for k := 0 to 1 do
+  begin
+    sel := (k = 0) = WantPortDefault;
+    x := 32 + k * (w + 6);
+    if k = 0 then
+      s := L(sDefPort)
+    else
+      s := L(sDefOrig);
+    hover := not busy and Hot(ID_DEFPORT + k, x, 294, w, 38);
+    if sel then
+      FillRoundGrad(x, 294, w, 38, 11, HeaderGrad)
+    else
+    begin
+      if hover then
+        FillRound(x, 294, w, 38, 11, $FFF0EBFF)
+      else
+        FillRound(x, 294, w, 38, 11, C_WHITE);
+      StrokeRound(x, 294, w, 38, 11, 1.4, C_LINE);
+    end;
+    if sel then
+      Txt(s, x, 294, w, 38, FitSize(s, w - 16, 13.5, FaceSemi), FaceSemi, C_WHITE, 1, 1)
+    else
+      Txt(s, x, 294, w, 38, FitSize(s, w - 16, 13.5, FaceSemi), FaceSemi, C_INK, 1, 1);
+  end;
+
   { the desktop shortcut }
-  y := 284;
+  y := 346;
   if not busy and Hot(ID_LNK, 30, y - 3, TxtW(L(sDesktopLnk), 13.5, FaceSemi) + 46, 28) then
     FillRound(30, y - 3, 30, 28, 8, $FFF0EBFF);
   if WantLnk then
@@ -2532,6 +2706,34 @@ begin
   else
     StrokeRound(34, y, 22, 22, 6, 1.8, $FFB9B2D8);
   Txt(L(sDesktopLnk), 66, y - 2, BW - 100, 26, FitSize(L(sDesktopLnk), BW - 104, 13.5, FaceSemi), FaceSemi, C_INK, 0, 1);
+
+  { an installed game (not v0.5.0, which has no OpenCossacks3.exe yet): start either one right away }
+  if AlreadyInstalled and not busy and FileExistsW(GameDir + '\' + PORT_EXE) then
+  begin
+    y := 386;
+    s := L(sRunNow);
+    w := TxtW(s, 12.5, FaceReg) + 6;
+    Txt(s, 34, y, w, 30, 12.5, FaceReg, C_MUTED, 0, 1);
+    x := 34 + w + 8;
+    s := L(sDefPort) + '  ▶';
+    w := TxtW(s, 12.5, FaceSemi) + 28;
+    if Hot(ID_RUNPORT, x, y, w, 30) then
+      FillRound(x, y, w, 30, 9, $FFE4DBFF)
+    else
+      FillRound(x, y, w, 30, 9, $FFF0EBFF);
+    Txt(s, x, y, w, 30, 12.5, FaceSemi, C_ACCENT, 1, 1);
+    x := x + w + 8;
+    if OriginalToRun <> '' then
+    begin
+      s := L(sPlayOrig);
+      w := TxtW(s, 12.5, FaceSemi) + 28;
+      if Hot(ID_RUNORIG, x, y, w, 30) then
+        FillRound(x, y, w, 30, 9, $FFE4DBFF)
+      else
+        FillRound(x, y, w, 30, 9, $FFF0EBFF);
+      Txt(s, x, y, w, 30, 12.5, FaceSemi, C_ACCENT, 1, 1);
+    end;
+  end;
   PaintNotice;
 end;
 
@@ -2608,9 +2810,42 @@ begin
   end
   else
     Txt(GameDir, 60, 326, BW - 120, 22, 13, FaceSemi, C_INK, 1, 1, TXT_NOWRAP, TRIM_PATH);
-  TxtWrap(L(sDoneBody), 70, 358, BW - 140, 40, 12.5, FaceReg, C_MUTED, 1);
+  if PortIsDefault then
+    TxtWrap(L(sDoneBody), 70, 358, BW - 140, 40, 12.5, FaceReg, C_MUTED, 1)
+  else
+    TxtWrap(L(sDoneBodyOrig), 70, 358, BW - 140, 40, 12.5, FaceReg, C_MUTED, 1);
   if InstallNote <> '' then
     TxtWrap(InstallNote, 64, 412, BW - 128, 60, 11.5, FaceReg, $FFB07800, 1);
+end;
+
+{ version of the install in GameDir, when this updater (v0.6 and later) put it there }
+function InstalledVersion: UnicodeString;
+begin
+  Result := '';
+  if AlreadyInstalled and SamePath(NormPath(OurReg('InstallDir')), GameDir) then
+    Result := OurReg('Version');
+end;
+
+{ Install; Update to vX.Y.Z when that is newer than the install; Apply when the
+  install already has it: the files are put in place again and the choices on
+  the screen take effect }
+function InstallLabel: UnicodeString;
+var
+  target, have: UnicodeString;
+begin
+  if not AlreadyInstalled then
+    Exit(L(sInstall));
+  if WebMode then
+    target := LatestVer
+  else
+    target := cVersion;
+  have := InstalledVersion;
+  if (target <> '') and (have <> '') and not IsNewer(target, have) then
+    Result := L(sApply)
+  else if target <> '' then
+    Result := L1(sUpdateTo, target)
+  else
+    Result := L(sUpdate);
 end;
 
 procedure PaintFooter;
@@ -2623,10 +2858,32 @@ begin
   if Ui = uiDone then
   begin
     Link(ID_DONECLOSE, L(sClose), 34, FOOTER_Y + 24, 14, $FFC9C2E8);
+    if OriginalToRun <> '' then
+      Button(ID_PLAYORIG, BW - 32 - 230 - 12 - 170, FOOTER_Y + 14, 170, 42, L(sPlayOrig),
+        [$FF6B6390, $FF4A4366], True);
     Button(ID_PLAY, BW - 32 - 230, FOOTER_Y + 14, 230, 42, L(sPlay), [$FF38D98A, $FF0CA678], True);
     Exit;
   end;
 
+  if AlreadyInstalled and (Ui in [uiMain, uiInstalling]) then
+  begin
+    { an installed game needs no license checkbox: the installed version, or the
+      step of the running install, instead }
+    if Ui = uiInstalling then
+    begin
+      EnterCriticalSection(StepLock);
+      s := StepText;
+      UniqueString(s);
+      LeaveCriticalSection(StepLock);
+      Txt(s, 34, FOOTER_Y + 14, 330, 42, FitSize(s, 326, 12.5, FaceReg), FaceReg, $FFD9D2FF, 0, 1);
+    end
+    else if InstalledVersion <> '' then
+    begin
+      s := L1(sInstalledVer, InstalledVersion);
+      Txt(s, 34, FOOTER_Y + 14, 330, 42, FitSize(s, 326, 13, FaceSemi), FaceSemi, $FFB9B2D8, 0, 1);
+    end;
+  end
+  else
   if Ui in [uiMain, uiNotFound] then
   begin
     hover := Hot(ID_CHECK, 30, FOOTER_Y + 12, 330, 28);
@@ -2651,6 +2908,8 @@ begin
     if Owned then
       DrawCheck(43, FOOTER_Y + 26, 0.85, $FFB9B2D8);
   end;
+  if not (AlreadyInstalled and (Ui in [uiMain, uiInstalling])) then
+  begin
   s := L(sOwn);
   Txt(s, 64, FOOTER_Y + 13, 300, 26, FitSize(s, 296, 13.5, FaceSemi), FaceSemi, $F2FFFFFF);
   if Ui = uiInstalling then
@@ -2666,6 +2925,7 @@ begin
     s := L(sAsIs);
     Txt(s, 64, FOOTER_Y + 38, 300, 18, FitSize(s, 296, 10.5, FaceReg), FaceReg, $FF8F86B8);
   end;
+  end;
 
   if Ui = uiInstalling then
   begin
@@ -2679,11 +2939,9 @@ begin
     Exit;
   end;
 
-  canInstall := (Ui = uiMain) and GameValid and Owned and (MissingFile = '') and (UpdState <> usDownloading);
-  if AlreadyInstalled then
-    label_ := L(sUpdate)
-  else
-    label_ := L(sInstall);
+  canInstall := (Ui = uiMain) and GameValid and (Owned or AlreadyInstalled) and (MissingFile = '') and
+    (UpdState <> usDownloading);
+  label_ := InstallLabel;
   Button(ID_INSTALL, BW - 32 - 190, FOOTER_Y + 14, 190, 42, label_, HeaderGrad, canInstall);
 end;
 
@@ -2743,6 +3001,7 @@ begin
     ID_LANG_ITEM + Ord(lnEn) .. ID_LANG_ITEM + Ord(High(TLang)):
       begin
         Lang := TLang(id - ID_LANG_ITEM);
+        SetOurReg('Language', LangArg[Lang]);
         LangOpen := False;
       end;
     ID_CLOSE, ID_DONECLOSE:
@@ -2773,11 +3032,16 @@ begin
       Owned := not Owned;
     ID_INSTALL:
       StartInstall;
-    ID_PLAY:
-      PlayGame;
     ID_LNK:
       if Ui = uiMain then
         WantLnk := not WantLnk;
+    ID_DEFPORT, ID_DEFORIG:
+      if Ui = uiMain then
+        WantPortDefault := id = ID_DEFPORT;
+    ID_RUNPORT, ID_PLAY:
+      PlayGame(True);
+    ID_RUNORIG, ID_PLAYORIG:
+      PlayGame(False);
   end;
   if IsWindow(MainWnd) then
     InvalidateRect(MainWnd, nil, False);
@@ -2998,6 +3262,21 @@ begin
       ArgNoDetect := True
     else if a = '--no-steam-search' then   { testing: skip other Steam games, use NuGet }
       ArgNoSteamSearch := True
+    else if (a = '--reg-key') and (i + 1 < argc) then   { testing: not the real registry key }
+    begin
+      Inc(i);
+      ArgRegKey := argv[i];
+    end
+    else if (a = '--shortcut') and (i + 1 < argc) then
+    begin
+      Inc(i);
+      ArgLnk := argv[i];
+    end
+    else if (a = '--play') and (i + 1 < argc) then
+    begin
+      Inc(i);
+      ArgPlay := argv[i];
+    end
     else if (a = '--shortcut-dir') and (i + 1 < argc) then   { testing: not the real desktop }
     begin
       Inc(i);
@@ -3080,6 +3359,8 @@ begin
 
   ParseArgs;
   Lang := DetectLang;
+  if ArgLang = '' then
+    ArgLang := OurReg('Language');
   for ln := Low(TLang) to High(TLang) do
     if UpW(ArgLang) = UpW(LangArg[ln]) then
       Lang := ln;
@@ -3101,6 +3382,15 @@ begin
     GameChosen := True;
     CheckGameDir;
   end
+  else if not ArgNoDetect and IsGameDir(NormPath(OurReg('InstallDir'))) then
+  begin
+    { where the last install went }
+    CollectSteamLibs;
+    GameDir := NormPath(OurReg('InstallDir'));
+    GameSource := ClassifyDir(GameDir);
+    GameChosen := False;
+    CheckGameDir;
+  end
   else if not ArgNoDetect then
     DetectGame;
   if ArgUpdate then
@@ -3108,6 +3398,11 @@ begin
     ArgInstall := True;
     Owned := True;
   end;
+
+  if ArgLnk <> '' then
+    WantLnk := ArgLnk = 'yes';
+  if ArgPlay <> '' then
+    WantPortDefault := ArgPlay = 'port';
 
   if MissingFile <> '' then
     Ui := uiBadPackage
