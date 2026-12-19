@@ -1093,7 +1093,7 @@ begin
   begin
     SaveFolderName := 'cossacks';
     Parser := TOSWParserEx.Create;
-    if Parser.LoadFromFile(OSWGetAppIniFileName) and (Parser.GetCount > 0) then
+    if (Parser.LoadFromFile(OSWGetAppIniFileName) or Parser.LoadFromFile('cossacks.ini')) and (Parser.GetCount > 0) then
       SaveFolderName := Trim(Parser.GetSection(0).ReadAsString('GameSaveDirectoryPath', ''));
     Parser.Free;
     if SaveFolderName = '' then SaveFolderName := 'cossacks';

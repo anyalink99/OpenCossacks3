@@ -471,7 +471,7 @@ procedure SteamCallbacksResetForReload;
 
 implementation
 
-uses OSWCrossPlatform, XDMScript, XProject, OSWGeometry, debug, XSteamApp, OSWApplicationFileIO{$IFDEF CPUX86_64}{$IFDEF FPC}, XScriptHandleTable{$ENDIF}{$ENDIF};
+uses OSWCrossPlatform, XDMScript, XProject, OSWGeometry, debug, XSteamApp, OSWApplicationFileIO{$IFDEF CPUX86_64}{$IFDEF FPC}, XScriptHandleTable, XSteamStub64{$ENDIF}{$ENDIF};
 
 var
   SteamInitialized: Boolean = False; // @addr $8FA4F4
@@ -5739,6 +5739,7 @@ begin
     if SteamUGC_GetItemInstallInfo(ID, Size, @Directory[1], 1024, TimeStamp) then
     begin
       if Boolean(State and Ord(k_EItemStateLegacyItem)) then ;
+      Directory := StrPas(PAnsiChar(Directory));
       Result := LoadWorkshopItem(ID, Directory);
       if Result then SteamUGC_RequestUGCDetails(ID, 60);
     end;
@@ -5757,6 +5758,15 @@ var
 begin
   if IsSteamRunning then
   begin
+    {$IFDEF CPUX86_64}{$IFDEF FPC}
+    { Never wipe existing Workshop entries from mods.ini if ISteamUGC did not resolve }
+    if Steam64GetISteamUGC = nil then
+    begin
+      SubscribedCount := 0;
+      Result := 0;
+      Exit;
+    end;
+    {$ENDIF}{$ENDIF}
     LoadedCount := 0;
     SubscribedCount := MinInteger(Integer(SteamUGC_GetNumSubscribedItems), 1024);
     if SubscribedCount > 0 then

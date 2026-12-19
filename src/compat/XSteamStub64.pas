@@ -552,9 +552,11 @@ type
   TFn_Stats_GetNumAch = function(Self: Pointer): Cardinal; cdecl;
   TFn_Stats_GetAchName = function(Self: Pointer; AchIdx: Cardinal): PAnsiChar; cdecl;
 
-  { ISteamUGC }
-  TFn_UGC_GetNumSubscribed = function(Self: Pointer): Cardinal; cdecl;
-  TFn_UGC_GetSubscribed = function(Self: Pointer; Items: Pointer; MaxEntries: Cardinal): Cardinal; cdecl;
+  { ISteamUGC (SDK 1.60+ added bIncludeLocallyDisabled; passing False in the
+    trailing register is ignored by older SDKs and required by v020/v021) }
+  TFn_UGC_GetNumSubscribed = function(Self: Pointer; IncludeLocallyDisabled: ByteBool): Cardinal; cdecl;
+  TFn_UGC_GetSubscribed = function(Self: Pointer; Items: Pointer; MaxEntries: Cardinal;
+    IncludeLocallyDisabled: ByteBool): Cardinal; cdecl;
   TFn_UGC_GetItemState = function(Self: Pointer; ItemID: UInt64): Cardinal; cdecl;
   TFn_UGC_GetItemInstallInfo = function(Self: Pointer; ItemID: UInt64; SizeOnDisk: PSteamUInt64;
     Folder: PAnsiChar; FolderSize: Cardinal; TimeStamp: PSteamCardinal): ByteBool; cdecl;
@@ -1254,13 +1256,14 @@ begin
     end;
   end;
 
-  { 1. Resolve Steamworks interface pointers (works across SDK 1.37 .. 1.60+) }
+  { 1. Resolve Steamworks interface pointers (works across SDK 1.37 .. 1.65+) }
   gISteamClient := QueryInterfaceByExports(ModHandle, [
     'SteamClient'
   ]);
   if gISteamClient = nil then
     gISteamClient := QueryGlobalInterfaceByVersion([
-      'SteamClient021', 'SteamClient020', 'SteamClient019', 'SteamClient018', 'SteamClient017'
+      'SteamClient023', 'SteamClient022', 'SteamClient021', 'SteamClient020',
+      'SteamClient019', 'SteamClient018', 'SteamClient017'
     ]);
 
   gISteamUser := QueryInterfaceByExports(ModHandle, [
@@ -1273,11 +1276,12 @@ begin
     ]);
 
   gISteamFriends := QueryInterfaceByExports(ModHandle, [
-    'SteamAPI_SteamFriends_v017', 'SteamAPI_SteamFriends_v015', 'SteamFriends'
+    'SteamAPI_SteamFriends_v018', 'SteamAPI_SteamFriends_v017', 'SteamAPI_SteamFriends_v015',
+    'SteamFriends'
   ]);
   if gISteamFriends = nil then
     gISteamFriends := QueryUserInterfaceByVersion(HUser, [
-      'SteamFriends017', 'SteamFriends015'
+      'SteamFriends018', 'SteamFriends017', 'SteamFriends015'
     ]);
 
   gISteamMatchmaking := QueryInterfaceByExports(ModHandle, [
@@ -1297,20 +1301,21 @@ begin
     ]);
 
   gISteamUtils := QueryInterfaceByExports(ModHandle, [
-    'SteamAPI_SteamUtils_v010', 'SteamAPI_SteamUtils_v009', 'SteamAPI_SteamUtils_v008',
-    'SteamAPI_SteamUtils_v007', 'SteamUtils'
+    'SteamAPI_SteamUtils_v011', 'SteamAPI_SteamUtils_v010', 'SteamAPI_SteamUtils_v009',
+    'SteamAPI_SteamUtils_v008', 'SteamAPI_SteamUtils_v007', 'SteamUtils'
   ]);
   if gISteamUtils = nil then
     gISteamUtils := QueryUserInterfaceByVersion(HUser, [
-      'SteamUtils010', 'SteamUtils009', 'SteamUtils008', 'SteamUtils007'
+      'SteamUtils011', 'SteamUtils010', 'SteamUtils009', 'SteamUtils008', 'SteamUtils007'
     ]);
 
   gISteamApps := QueryInterfaceByExports(ModHandle, [
-    'SteamAPI_SteamApps_v008', 'SteamAPI_SteamApps_v007', 'SteamApps'
+    'SteamAPI_SteamApps_v009', 'SteamAPI_SteamApps_v008', 'SteamAPI_SteamApps_v007', 'SteamApps'
   ]);
   if gISteamApps = nil then
     gISteamApps := QueryUserInterfaceByVersion(HUser, [
-      'STEAMAPPS_INTERFACE_VERSION008', 'STEAMAPPS_INTERFACE_VERSION007'
+      'STEAMAPPS_INTERFACE_VERSION009', 'STEAMAPPS_INTERFACE_VERSION008',
+      'STEAMAPPS_INTERFACE_VERSION007'
     ]);
 
   gISteamUserStats := QueryInterfaceByExports(ModHandle, [
@@ -1324,16 +1329,17 @@ begin
     ]);
 
   gISteamUGC := QueryInterfaceByExports(ModHandle, [
-    'SteamAPI_SteamUGC_v020', 'SteamAPI_SteamUGC_v018', 'SteamAPI_SteamUGC_v016',
-    'SteamAPI_SteamUGC_v015', 'SteamAPI_SteamUGC_v014', 'SteamAPI_SteamUGC_v012',
-    'SteamAPI_SteamUGC_v010', 'SteamAPI_SteamUGC_v009', 'SteamUGC'
+    'SteamAPI_SteamUGC_v021', 'SteamAPI_SteamUGC_v020', 'SteamAPI_SteamUGC_v018',
+    'SteamAPI_SteamUGC_v016', 'SteamAPI_SteamUGC_v015', 'SteamAPI_SteamUGC_v014',
+    'SteamAPI_SteamUGC_v012', 'SteamAPI_SteamUGC_v010', 'SteamAPI_SteamUGC_v009', 'SteamUGC'
   ]);
   if gISteamUGC = nil then
     gISteamUGC := QueryUserInterfaceByVersion(HUser, [
-      'STEAMUGC_INTERFACE_VERSION020', 'STEAMUGC_INTERFACE_VERSION018',
-      'STEAMUGC_INTERFACE_VERSION016', 'STEAMUGC_INTERFACE_VERSION015',
-      'STEAMUGC_INTERFACE_VERSION014', 'STEAMUGC_INTERFACE_VERSION012',
-      'STEAMUGC_INTERFACE_VERSION010', 'STEAMUGC_INTERFACE_VERSION009'
+      'STEAMUGC_INTERFACE_VERSION021', 'STEAMUGC_INTERFACE_VERSION020',
+      'STEAMUGC_INTERFACE_VERSION018', 'STEAMUGC_INTERFACE_VERSION016',
+      'STEAMUGC_INTERFACE_VERSION015', 'STEAMUGC_INTERFACE_VERSION014',
+      'STEAMUGC_INTERFACE_VERSION012', 'STEAMUGC_INTERFACE_VERSION010',
+      'STEAMUGC_INTERFACE_VERSION009'
     ]);
 
   { 2. Resolve flat C API entry points (steam_api_flat.h) }
@@ -3597,7 +3603,7 @@ begin
   if (gStatus.Mode = sbmSteamApi64) and (gISteamUGC <> nil) and Assigned(pUGC_GetNumSubscribedItems) then
   begin
     try
-      Result := pUGC_GetNumSubscribedItems(gISteamUGC);
+      Result := pUGC_GetNumSubscribedItems(gISteamUGC, ByteBool(False));
       Exit;
     except
     end;
@@ -3610,7 +3616,7 @@ begin
   if (gStatus.Mode = sbmSteamApi64) and (gISteamUGC <> nil) and Assigned(pUGC_GetSubscribedItems) then
   begin
     try
-      Result := pUGC_GetSubscribedItems(gISteamUGC, Items, Capacity);
+      Result := pUGC_GetSubscribedItems(gISteamUGC, Items, Capacity, ByteBool(False));
       Exit;
     except
     end;

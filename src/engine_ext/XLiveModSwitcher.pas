@@ -115,7 +115,7 @@ uses
   XGPUInstancer,
   XScriptJIT64,
   XScriptModHooks,
-  {$IFDEF CPUX86_64}{$IFDEF FPC}XScriptHandleTable,{$ENDIF}{$ENDIF}
+  {$IFDEF CPUX86_64}{$IFDEF FPC}XScriptHandleTable, XSteamStub64,{$ENDIF}{$ENDIF}
   debug;
 
 type
@@ -666,6 +666,141 @@ begin
   Result := LowerCase(ExcludeTrailingPathDelimiter(S));
 end;
 
+function HasModInLibrary(ModLibrary: TOSWModLibrary; const DirPath: AnsiString;
+  WorkshopID: UInt64): Boolean;
+var
+  I: Integer;
+  Item: TOSWModLib;
+  NormTarget, NormItem: AnsiString;
+begin
+  Result := False;
+  if ModLibrary = nil then
+    Exit;
+  NormTarget := NormalizeModDirKey(DirPath);
+  for I := 0 to ModLibrary.GetCount - 1 do
+  begin
+    Item := ModLibrary.GetMod(I);
+    if Item = nil then
+      Continue;
+    if (WorkshopID > 0) and (ExtractWorkshopID(Item) = WorkshopID) then
+    begin
+      Result := True;
+      Exit;
+    end;
+    NormItem := NormalizeModDirKey(Item.FDirectory);
+    if (NormTarget <> '') and (NormItem <> '') and (NormTarget = NormItem) then
+    begin
+      Result := True;
+      Exit;
+    end;
+  end;
+end;
+
+procedure RegisterDiscoveredWorkshopDir(ModLibrary: TOSWModLibrary;
+  const RawDir: AnsiString; WorkshopID: UInt64);
+var
+  CleanDir, RelDir: AnsiString;
+  Added: TOSWModLib;
+begin
+  if (ModLibrary = nil) or (Trim(RawDir) = '') then
+    Exit;
+  CleanDir := ExcludeTrailingPathDelimiter(Trim(RawDir));
+  if not DirectoryExists(CleanDir) then
+    Exit;
+  if HasModInLibrary(ModLibrary, CleanDir, WorkshopID) then
+    Exit;
+  RelDir := ExtractRelativeDir(CleanDir);
+  if RelDir = '' then
+    RelDir := CleanDir;
+  Added := ModLibrary.AddMod(RelDir);
+  if Added <> nil then
+  begin
+    if WorkshopID > 0 then
+      Added.FFileID := WorkshopID;
+    { Newly discovered Workshop mods default to disabled until the user enables them }
+    Added.SetDisabled(True);
+    if ModLibrary.FFileCount >= Added.GetCountOfFiles then
+      ModLibrary.FFileCount := ModLibrary.FFileCount - Added.GetCountOfFiles
+    else
+      ModLibrary.FFileCount := 0;
+  end;
+end;
+
+procedure DiscoverWorkshopMods(ModLibrary: TOSWModLibrary);
+var
+  {$IFDEF CPUX86_64}{$IFDEF FPC}
+  NumSub, GotSub, I, State, TimeStamp: Cardinal;
+  IDs: array[0..1023] of UInt64;
+  SizeOnDisk: UInt64;
+  FolderBuf: array[0..1023] of AnsiChar;
+  {$ENDIF}{$ENDIF}
+  ExeDir, WorkshopRoot, SubDir: AnsiString;
+  SR: TSearchRec;
+  WID: Int64;
+begin
+  if ModLibrary = nil then
+    Exit;
+
+  {$IFDEF CPUX86_64}{$IFDEF FPC}
+  { 1. Query live Steam UGC subscribed items if ISteamUGC is available }
+  if Steam64GetISteamUGC <> nil then
+  begin
+    NumSub := Stub_SteamUGC_GetNumSubscribedItems;
+    if NumSub > 1024 then
+      NumSub := 1024;
+    if NumSub > 0 then
+    begin
+      GotSub := Stub_SteamUGC_GetSubscribedItems(@IDs[0], NumSub);
+      if GotSub > NumSub then
+        GotSub := NumSub;
+      for I := 0 to Integer(GotSub) - 1 do
+      begin
+        State := Stub_SteamUGC_GetItemState(IDs[I]);
+        if (State and 4 { k_EItemStateInstalled }) <> 0 then
+        begin
+          FillChar(FolderBuf, SizeOf(FolderBuf), 0);
+          SizeOnDisk := 0;
+          TimeStamp := 0;
+          if Stub_SteamUGC_GetItemInstallInfo(IDs[I], SizeOnDisk, @FolderBuf[0],
+            SizeOf(FolderBuf), TimeStamp) then
+          begin
+            RegisterDiscoveredWorkshopDir(ModLibrary, StrPas(@FolderBuf[0]), IDs[I]);
+          end;
+        end;
+      end;
+    end;
+  end;
+  {$ENDIF}{$ENDIF}
+
+  { 2. Direct disk scan of Steam Workshop content\333420 relative to the game exe,
+       so downloaded Workshop mods also appear offline or before PrepareWorkshop runs }
+  ExeDir := ExtractFilePath(ParamStr(0));
+  WorkshopRoot := ExpandFileName(ExeDir + '..' + PathDelim + '..' + PathDelim +
+    'workshop' + PathDelim + 'content' + PathDelim + '333420');
+  if DirectoryExists(WorkshopRoot) then
+  begin
+    if FindFirst(WorkshopRoot + PathDelim + '*', faDirectory, SR) = 0 then
+    begin
+      try
+        repeat
+          if ((SR.Attr and faDirectory) <> 0) and (SR.Name <> '.') and (SR.Name <> '..') and
+             IsPureDigits(SR.Name) then
+          begin
+            WID := StrToInt64Def(SR.Name, 0);
+            if WID > 0 then
+            begin
+              SubDir := WorkshopRoot + PathDelim + SR.Name;
+              RegisterDiscoveredWorkshopDir(ModLibrary, SubDir, UInt64(WID));
+            end;
+          end;
+        until FindNext(SR) <> 0;
+      finally
+        SysUtils.FindClose(SR);
+      end;
+    end;
+  end;
+end;
+
 procedure LiveModRefreshList(ResetPending: Boolean = False);
 var
   ModLibrary: TOSWModLibrary;
@@ -688,6 +823,7 @@ begin
     Exit;
 
   ModLibrary := vApplicationFileIO.FMods;
+  DiscoverWorkshopMods(ModLibrary);
   OutCount := 0;
   SetLength(gLiveMods, ModLibrary.GetCount);
 
