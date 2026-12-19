@@ -130,7 +130,7 @@ ALSOFT_INI_CONTENT = (
     "\n"
     "[general]\n"
     "drivers = dsound,\n"
-    "period_size = 256\n"
+    "period_size = 512\n"
     "periods = 4\n"
     "stereo-mode = speakers\n"
     "stereo-encoding = panpot\n"

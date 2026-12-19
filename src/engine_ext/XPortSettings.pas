@@ -933,9 +933,11 @@ end;
   original does, linear at 22050 Hz, and outputs through DirectSound as the
   original does, so Windows converts 22050 Hz to the device rate: flat up to
   11 kHz. OpenAL Soft's own converter (WASAPI) rolls off from 8.5 kHz, which
-  players heard as cut highs; it stays as the fallback. 4 x 256 frames: 3 x 235
-  stuttered through DirectSound. Measured against the original by recording the
-  output of both (docs/WIN64_RUNTIME_DLLS.md). }
+  players heard as cut highs; it stays as the fallback. 4 x 512 frames: 4 x 256
+  dropped out for 5-10 ms several times a second on a player's machine (heard as
+  wooden knocks); 4 x 512 starts a sound as late as the original does, ~120 ms
+  after alSourcePlay. Measured against the original by recording the output of
+  both (docs/WIN64_RUNTIME_DLLS.md). }
 function OpenALSoftConfigText(const S: TPortSettings): AnsiString;
 begin
   Result := '# OpenAL Soft configuration for Cossacks 3 (Win64)'#13#10 +
@@ -945,7 +947,7 @@ begin
     Result := Result + 'stereo-mode = speakers'#13#10 + 'stereo-encoding = panpot'#13#10 + 'hrtf = false'#13#10
   else
     Result := Result + 'stereo-mode = auto'#13#10 + 'hrtf = auto'#13#10;
-  Result := Result + 'drivers = dsound,'#13#10 + 'period_size = 256'#13#10 + 'periods = 4'#13#10 +
+  Result := Result + 'drivers = dsound,'#13#10 + 'period_size = 512'#13#10 + 'periods = 4'#13#10 +
     'cf_level = 0'#13#10 + 'frequency = 22050'#13#10 + 'resampler = linear'#13#10;
   Result := Result + 'sources = ' + AnsiString(IntToStr(NormalizeAudioMaxVoices(S.AudioMaxVoices))) + #13#10;
   if S.AudioOutputLimiter then

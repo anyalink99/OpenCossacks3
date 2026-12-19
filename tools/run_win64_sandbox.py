@@ -98,7 +98,7 @@ DEFAULT_ALSOFT_INI = (
     "# OpenAL Soft configuration for Cossacks 3 (Win64)\r\n"
     "[general]\r\n"
     "drivers = dsound,\r\n"
-    "period_size = 256\r\n"
+    "period_size = 512\r\n"
     "periods = 4\r\n"
     "stereo-mode = speakers\r\n"
     "stereo-encoding = panpot\r\n"
