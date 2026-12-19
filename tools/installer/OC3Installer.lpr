@@ -1841,12 +1841,21 @@ begin
     DestroyWindow(MainWnd);
 end;
 
+procedure StartUpdate; forward;
+
 procedure StartInstall;
 var
   tid: TThreadID;
 begin
   if (Ui <> uiMain) or not GameValid or not (Owned or AlreadyInstalled) or (MissingFile <> '') or (UpdState = usDownloading) then
     Exit;
+  { an outdated updater downloading the newest release would install it the
+    old way: it opens the updater of that release instead }
+  if WebMode and (UpdState = usAvailable) then
+  begin
+    StartUpdate;
+    Exit;
+  end;
   InstallErr := '';
   InstallNote := '';
   TargetPct := 0;
@@ -2442,34 +2451,17 @@ begin
   end;
 end;
 
-{ version badge; turns yellow and pulses when a newer release exists }
-procedure PaintVersionBadge(x, y, t: Single);
+{ version badge: the version of this updater; a newer release is announced in
+  the line under the title }
+procedure PaintVersionBadge(x, y: Single);
 var
   s: UnicodeString;
-  w, pulse: Single;
-  hover: Boolean;
+  w: Single;
 begin
-  if WebMode and (LatestVer <> '') then
-    s := 'v' + LatestVer
-  else
-    s := 'v' + cVersion;
-  if UpdState = usNone then
-  begin
-    w := TxtW(s, 11.5, FaceBold) + 18;
-    FillRound(x, y, w, 22, 11, $33FFFFFF);
-    Txt(s, x, y, w, 22, 11.5, FaceBold, C_WHITE, 1);
-    Exit;
-  end;
-  s := s + '  →  ' + UpdTag;
-  w := TxtW(s, 11.5, FaceBold) + 22;
-  hover := (UpdState = usAvailable) and Hot(ID_UPDATE, x, y, w, 22);
-  pulse := (Sin(t * 4) + 1) / 2;
-  FillRound(x - 3 - pulse * 3, y - 3 - pulse * 3, w + 6 + pulse * 6, 28 + pulse * 6, 17,
-    WithAlpha($FFFFE066, Round(70 - pulse * 50)));
-  FillRoundGrad(x, y, w, 22, 11, [$FFFFE066, $FFFFB020]);
-  if hover then
-    FillRound(x, y, w, 22, 11, $33FFFFFF);
-  Txt(s, x, y, w, 22, 11.5, FaceBold, $FF4A3000, 1);
+  s := 'v' + cVersion;
+  w := TxtW(s, 11.5, FaceBold) + 18;
+  FillRound(x, y, w, 22, 11, $33FFFFFF);
+  Txt(s, x, y, w, 22, 11.5, FaceBold, C_WHITE, 1);
 end;
 
 { the line under the title: "new version" with a download button, or the download progress }
@@ -2530,7 +2522,7 @@ begin
 
   Txt('OpenCossacks3', 30, 30, 360, 50, 34, FaceBlack, C_WHITE);
   tw := TxtW('OpenCossacks3', 34, FaceBlack);
-  PaintVersionBadge(30 + tw + 6, 46, t);
+  PaintVersionBadge(30 + tw + 6, 46);
   PaintUpdateLine(t);
 
   if Hot(ID_MIN, BW - 86, 10, 34, 34) then
@@ -3184,8 +3176,9 @@ begin
     WM_APP_UPD_FOUND:
       begin
         LatestVer := Copy(CheckedRel.Tag, 2, MaxInt);
-        { a web install always takes the newest release, nothing to offer then }
-        if not WebMode and not ArgUpdate and (UpdState = usNone) and IsNewer(CheckedRel.Tag, cVersion) then
+        { a newer updater than this one is offered in the header, also before a
+          web install: the newest release is installed by its own updater }
+        if not ArgUpdate and (UpdState = usNone) and IsNewer(CheckedRel.Tag, cVersion) then
         begin
           UpdRel := CheckedRel;
           UpdTag := UpdRel.Tag;
