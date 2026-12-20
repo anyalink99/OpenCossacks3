@@ -94,6 +94,7 @@ type
     FNameBuckets: array of Integer;
     FNameIndexCount: Integer;
     FNameIndexDirty: Boolean;
+    FVersion: Integer;
     procedure InvalidateNameIndex;
     procedure RebuildNameIndex;
   protected
@@ -198,6 +199,12 @@ type
     procedure SetupEffect(Effect: TOSWObjectEffect); // @addr $76176C
 {$IFDEF CPUX86_64}
     procedure SetupEffectWithItem(Effect: TOSWObjectEffect; Item: TXPFXItem);
+  public
+    FCachedPFXItem: TXPFXItem;
+    FCachedPFXCollection: TXPFXCollection;
+    FCachedPFXVersion: Integer;
+    FCachedPFXName: AnsiString;
+    function GetPFXItemFast: TXPFXItem; inline;
 {$ENDIF}
     function GetOrCreateEffect(Owner: TOSWBaseSceneObject; const Key: AnsiString): TOSWObjectEffect; // @addr $761960
     procedure Assign(Source: TPersistent); override; // @addr $76147C @slot $08
@@ -240,6 +247,7 @@ type
     FNameBuckets: array of Integer;
     FNameIndexCount: Integer;
     FNameIndexDirty: Boolean;
+    FVersion: Integer;
     procedure InvalidateNameIndex;
     procedure RebuildNameIndex;
   protected
@@ -865,12 +873,14 @@ end;
 procedure TXPFXCollection.InvalidateNameIndex;
 begin
   FNameIndexDirty := True;
+  Inc(FVersion);
 end;
 
 procedure TXPFXCollection.Notify(Item: TCollectionItem; Action: TCollectionNotification);
 begin
   inherited Notify(Item, Action);
   FNameIndexDirty := True;
+  Inc(FVersion);
 end;
 
 procedure TXPFXCollection.RebuildNameIndex;
@@ -1881,6 +1891,33 @@ end;
 { @end $761510 }
 
 {$IFDEF CPUX86_64}
+function TXPFXLibSource.GetPFXItemFast: TXPFXItem;
+var
+  Col: TXPFXCollection;
+begin
+  Col := TXPFXSourceLibrary(Collection).PFXCollection;
+  if (Col <> nil) and (FCachedPFXCollection = Col) and
+     (FCachedPFXVersion = Col.FVersion) and (FCachedPFXName = FLibManagerName) then
+  begin
+    Result := FCachedPFXItem;
+    Exit;
+  end;
+  if Col <> nil then
+  begin
+    Result := Col.GetItemsByName(FLibManagerName);
+    FCachedPFXCollection := Col;
+    FCachedPFXVersion := Col.FVersion;
+    FCachedPFXName := FLibManagerName;
+    FCachedPFXItem := Result;
+  end
+  else
+  begin
+    Result := nil;
+    FCachedPFXCollection := nil;
+    FCachedPFXItem := nil;
+  end;
+end;
+
 procedure TXPFXLibSource.SetupEffectWithItem(Effect: TOSWObjectEffect; Item: TXPFXItem);
 begin
   if Assigned(Item) then
@@ -2001,7 +2038,11 @@ begin
     Result := nil;
     Exit;
   end;
+{$IFDEF CPUX86_64}
+  Item := GetPFXItemFast;
+{$ELSE}
   Item := TXPFXSourceLibrary(Collection).PFXCollection.GetItemsByName(LibManagerName);
+{$ENDIF}
   if Assigned(Item) and (Item.PFXType = pfxPerlin) then
     Result := GetOrCreateSourcePFX(Owner, Key)
   else if Assigned(Item) and (Item.PFXType = pfxFire) then

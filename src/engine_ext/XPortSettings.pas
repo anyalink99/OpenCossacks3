@@ -194,7 +194,23 @@ function RefreshRateToString(Hz: Integer): AnsiString;
 
 function RunPortSettingsSelfTest: Boolean;
 
+{$IFDEF FPC}{$IFNDEF LINUX}
+procedure BlockLocalSimulationShortcuts;
+{$ENDIF}{$ENDIF}
+
 implementation
+
+{$IFDEF FPC}{$IFNDEF LINUX}
+procedure BlockLocalSimulationShortcuts;
+begin
+  { A LAN connection can start between two UI updates. Discard any
+    visual extrapolation immediately, before the next scene tick. }
+  gSimDecoupleBlocked := True;
+  gSimDecoupleActive := False;
+  gSimDecoupleExtraAnimSec := 0;
+  gSimDecoupleAlpha := 1;
+end;
+{$ENDIF}{$ENDIF}
 
 var
   gPortSettingsLoaded: Boolean = False;

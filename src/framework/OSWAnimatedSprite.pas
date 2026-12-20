@@ -203,6 +203,10 @@ type
     FAxisAlignedToCamEul: Integer; // @offset $1D0
     FPolygonOffsetFactor: Single; // @offset $1D4
     FPolygonOffsetUnits: Single; // @offset $1D8
+    {$IFDEF FPC}
+    FLastAssignedAnimList: Pointer;
+    FLastAssignedAnimCount: Integer;
+    {$ENDIF}
     constructor Create(AOwner: TComponent); override; // @addr $7ED8B8 @slot $2C
     destructor Destroy; override; // @addr $7EDB7C
     procedure Assign(Source: TPersistent); override; // @addr $7EDF78 @slot $08
@@ -372,6 +376,9 @@ type
     FAnimFadeTime: Single; // @offset $48
     FShaderUniforms: TXDynamicUniforms; // @offset $4C
     FPendingFree: Boolean; // @offset $50
+    {$IFDEF FPC}
+    FClientListIndex: Integer;
+    {$ENDIF}
     destructor Destroy; override; // @addr $7F1AE0
     procedure ClearDynamicUniforms; // @addr $7F83B8
     procedure PrepareUniforms(Shader: TXCustomShader); // @addr $7F83C8
@@ -670,10 +677,58 @@ end;
 
 { @routine $7ED284 TSpriteAnimation_Assign }
 procedure TSpriteAnimation.Assign(Source: TPersistent);
+{$IFDEF FPC}
+var
+  SrcLib, DstLib: TOSWMaterialLibrary;
+{$ENDIF}
 begin
   if Source is TSpriteAnimation then
     with TSpriteAnimation(Source) do
     begin
+      {$IFDEF FPC}
+      Self.FLibMaterialName := FLibMaterialName;
+      if Assigned(FLibMaterialCached) then
+      begin
+        SrcLib := GetMaterialLibrary;
+        DstLib := Self.GetMaterialLibrary;
+        if (SrcLib <> nil) and (SrcLib = DstLib) then
+        begin
+          Self.FLibMaterialCached := FLibMaterialCached;
+          Self.FLibMaterialIndex := FLibMaterialIndex;
+        end
+        else
+        begin
+          Self.FLibMaterialCached := nil;
+          Self.FLibMaterialIndex := -1;
+        end;
+      end
+      else
+      begin
+        Self.FLibMaterialCached := nil;
+        Self.FLibMaterialIndex := -1;
+      end;
+      Self.FFrames.Assign(FFrames);
+      Self.FStartFrame := FStartFrame;
+      Self.FEndFrame := FEndFrame;
+      Self.FCurrentFrame := FCurrentFrame;
+      Self.FFrameWidth := FFrameWidth;
+      Self.FFrameHeight := FFrameHeight;
+      Self.FInterval := FInterval;
+      Self.FDimensions := FDimensions;
+      Self.FImageWidth := FImageWidth;
+      Self.FImageHeight := FImageHeight;
+      Self.FMargins.FLeft := FMargins.FLeft;
+      Self.FMargins.FTop := FMargins.FTop;
+      Self.FMargins.FRight := FMargins.FRight;
+      Self.FMargins.FBottom := FMargins.FBottom;
+      Self.DestroyUniforms;
+      if Assigned(FUniforms) then
+      begin
+        Self.CreateUniforms;
+        Self.FUniforms.Assign(FUniforms);
+      end;
+      Self.DoChanged;
+      {$ELSE}
       Self.SetLibMaterialName(FLibMaterialName);
       Self.FFrames.Assign(FFrames);
       Self.FStartFrame := FStartFrame;
@@ -692,6 +747,7 @@ begin
         Self.CreateUniforms;
         Self.FUniforms.Assign(FUniforms);
       end;
+      {$ENDIF}
     end;
   inherited Assign(Source);
 end;
@@ -1059,11 +1115,43 @@ end;
 
 { @routine $7EDBD0 TOSWAnimatedSprite_AssignData }
 procedure TOSWAnimatedSprite.AssignData(Source: TPersistent);
+{$IFDEF FPC}
+var
+  I: Integer;
+  SrcAnim, DstAnim: TSpriteAnimation;
+  SameAnims: Boolean;
+{$ENDIF}
 begin
   if Source is TOSWAnimatedSprite then
     with TOSWAnimatedSprite(Source) do
     begin
+      {$IFDEF FPC}
+      SameAnims := (Self.FLastAssignedAnimList = Pointer(FAnimations)) and
+                   (Self.FLastAssignedAnimCount = FAnimations.FCount) and
+                   (Self.FAnimations.FCount = FAnimations.FCount);
+      if SameAnims then
+      begin
+        for I := 0 to FAnimations.FCount - 1 do
+        begin
+          SrcAnim := TSpriteAnimation(FAnimations.Items.List^[I]);
+          DstAnim := TSpriteAnimation(Self.FAnimations.Items.List^[I]);
+          if (DstAnim = nil) or (SrcAnim = nil) or (DstAnim.FLibMaterialName <> SrcAnim.FLibMaterialName) then
+          begin
+            SameAnims := False;
+            Break;
+          end;
+          DstAnim.SetCurrentFrame(SrcAnim.FCurrentFrame);
+        end;
+      end;
+      if not SameAnims then
+      begin
+        Self.FAnimations.Assign(FAnimations);
+        Self.FLastAssignedAnimList := Pointer(FAnimations);
+        Self.FLastAssignedAnimCount := FAnimations.FCount;
+      end;
+      {$ELSE}
       Self.FAnimations.Assign(FAnimations);
+      {$ENDIF}
       Self.SetAnimationIndex(FAnimationIndex);
       Self.SetInterval(FInterval);
       Self.SetAnimationMode(FAnimationMode);
@@ -1075,11 +1163,19 @@ begin
       Self.FNoZWrite := FNoZWrite;
       Self.FNoZTest := FNoZTest;
       Self.FUseLifeColor := FUseLifeColor;
+      {$IFDEF FPC}
+      Self.FStartColor.Channels := FStartColor.Channels;
+      Self.FStartTime := FStartTime;
+      Self.FLifeColor.Channels := FLifeColor.Channels;
+      Self.FLifeTime := FLifeTime;
+      Self.FEndColor.Channels := FEndColor.Channels;
+      {$ELSE}
       Self.SetStartColor(FStartColor);
       Self.FStartTime := FStartTime;
       Self.SetLifeColor(FLifeColor);
       Self.FLifeTime := FLifeTime;
       Self.SetEndColor(FEndColor);
+      {$ENDIF}
       Self.FEndTime := FEndTime;
       Self.FBirthTime := FBirthTime;
       Self.FCurrTime := FCurrTime;
@@ -1128,11 +1224,22 @@ begin
       Self.FAxisAlignedToCamEul := FAxisAlignedToCamEul;
       Self.FPolygonOffsetFactor := FPolygonOffsetFactor;
       Self.FPolygonOffsetUnits := FPolygonOffsetUnits;
+      {$IFDEF FPC}
+      Self.FPosition.FCoords := FPosition.FCoords;
+      Self.FScale.FCoords := FScale.FCoords;
+      Self.FDirection.FCoords := FDirection.FCoords;
+      Self.FUp.FCoords := FUp.FCoords;
+      Include(Self.FChanges, ocTransformation);
+      Include(Self.FChanges, ocAbsoluteMatrix);
+      Include(Self.FChanges, ocInvAbsoluteMatrix);
+      Self.FVisible := FVisible;
+      {$ELSE}
       Self.FPosition.Assign(FPosition);
       Self.FScale.Assign(FScale);
       Self.FDirection.Assign(FDirection);
       Self.FUp.Assign(FUp);
       Self.SetVisible(FVisible);
+      {$ENDIF}
     end;
 end;
 { @end $7EDBD0 }
@@ -2004,6 +2111,26 @@ procedure TOSWAnimatedSpriteFXManager.RegisterClient(Effect: TOSWBAnimatedSprite
 var
   I: Integer;
 begin
+  {$IFDEF FPC}
+  if Assigned(Effect) then
+  begin
+    if (Effect.FClientListIndex >= 0) and (Effect.FClientListIndex < FEffects.Count) and
+       (FEffects.List^[Effect.FClientListIndex] = Pointer(Effect)) then
+      Exit;
+    Effect.FClientListIndex := FEffects.Count;
+    FEffects.Add(Effect);
+    Effect.FManager := Self;
+    Effect.FSprite.SetMaterialLibrary(FMaterialLibrary);
+    for I := 0 to Effect.FSprite.FAnimations.FCount - 1 do
+      TSpriteAnimation(Effect.FSprite.FAnimations.GetItems(I)).SetLibMaterialName(
+        TSpriteAnimation(Effect.FSprite.FAnimations.GetItems(I)).FLibMaterialName);
+    Effect.FSprite.FOnEndTimeReached := DoEndTimeReached;
+    Effect.FSprite.FOnFrameChanged := DoFrameChanged;
+    Effect.FSprite.FOnEndFrameReached := DoEndFrameReached;
+    Effect.FSprite.FOnStartFrameReached := DoStartFrameReached;
+    Effect.ClearDynamicUniforms;
+  end;
+  {$ELSE}
   if Assigned(Effect) and (FEffects.IndexOf(Effect) < 0) then
   begin
     FEffects.Add(Effect);
@@ -2018,16 +2145,40 @@ begin
     Effect.FSprite.FOnStartFrameReached := DoStartFrameReached;
     Effect.ClearDynamicUniforms;
   end;
+  {$ENDIF}
 end;
 { @end $7EFCEC }
 
 { @routine $7EFDB8 TOSWAnimatedSpriteFXManager_UnRegisterClient }
 procedure TOSWAnimatedSpriteFXManager.UnRegisterClient(Effect: TOSWBAnimatedSpriteFX);
+{$IFDEF FPC}
+var
+  Idx, LastIdx: Integer;
+  LastEff: TOSWBAnimatedSpriteFX;
+{$ENDIF}
 begin
   if Assigned(Effect) then
   begin
     Effect.FManager := nil;
+    {$IFDEF FPC}
+    Idx := Effect.FClientListIndex;
+    if (Idx < 0) or (Idx >= FEffects.Count) or (FEffects.List^[Idx] <> Pointer(Effect)) then
+      Idx := FEffects.IndexOf(Effect);
+    if Idx >= 0 then
+    begin
+      LastIdx := FEffects.Count - 1;
+      if Idx <> LastIdx then
+      begin
+        LastEff := TOSWBAnimatedSpriteFX(FEffects.List^[LastIdx]);
+        FEffects.List^[Idx] := LastEff;
+        if LastEff <> nil then LastEff.FClientListIndex := Idx;
+      end;
+      FEffects.Delete(LastIdx);
+    end;
+    Effect.FClientListIndex := -1;
+    {$ELSE}
     FEffects.Remove(Effect);
+    {$ENDIF}
     Effect.ClearDynamicUniforms;
   end;
 end;
@@ -2039,7 +2190,12 @@ var
   I: Integer;
 begin
   for I := 0 to FEffects.Count - 1 do
+  begin
     TOSWBAnimatedSpriteFX(FEffects[I]).FManager := nil;
+    {$IFDEF FPC}
+    TOSWBAnimatedSpriteFX(FEffects[I]).FClientListIndex := -1;
+    {$ENDIF}
+  end;
   FEffects.Clear;
 end;
 { @end $7EFDD8 }
@@ -2707,12 +2863,61 @@ begin
 end;
 { @end $7F19D0 }
 
+{$IFDEF FPC}
+const
+  cAnimSpritePoolCap = 64;
+var
+  gAnimSpritePool: array[0..cAnimSpritePoolCap - 1] of TOSWAnimatedSprite;
+  gAnimSpritePoolCount: Integer = 0;
+
+function AcquirePooledAnimatedSprite: TOSWAnimatedSprite; inline;
+begin
+  if gAnimSpritePoolCount > 0 then
+  begin
+    Dec(gAnimSpritePoolCount);
+    Result := gAnimSpritePool[gAnimSpritePoolCount];
+    gAnimSpritePool[gAnimSpritePoolCount] := nil;
+    Result.FAlphaFactor := 1.0;
+  end
+  else
+    Result := TOSWAnimatedSprite.Create(nil);
+end;
+
+procedure ReleasePooledAnimatedSprite(var Sprite: TOSWAnimatedSprite); inline;
+begin
+  if Sprite = nil then Exit;
+  if (gAnimSpritePoolCount < cAnimSpritePoolCap) and
+     (Sprite.FParent = nil) and (Sprite.GetCount = 0) and (Sprite.Owner = nil) then
+  begin
+    Sprite.FSpatialData := nil;
+    Sprite.FOnEndTimeReached := nil;
+    Sprite.FOnFrameChanged := nil;
+    Sprite.FOnEndFrameReached := nil;
+    Sprite.FOnStartFrameReached := nil;
+    Sprite.FAlphaFactor := 1.0;
+    gAnimSpritePool[gAnimSpritePoolCount] := Sprite;
+    Inc(gAnimSpritePoolCount);
+    Sprite := nil;
+  end
+  else
+  begin
+    Sprite.Free;
+    Sprite := nil;
+  end;
+end;
+{$ENDIF}
+
 { @routine $7F1A00 TOSWBAnimatedSpriteFX_Create }
 constructor TOSWBAnimatedSpriteFX.Create(AOwner: TOSWCollection);
 begin
   inherited Create(AOwner);
   FManager := nil;
+  {$IFDEF FPC}
+  FClientListIndex := -1;
+  FSprite := AcquirePooledAnimatedSprite;
+  {$ELSE}
   FSprite := TOSWAnimatedSprite.Create(nil);
+  {$ENDIF}
   FSprite.FSpatialData := Self;
   FOnEndTimeFree := False;
   FOnEndTimeHide := False;
@@ -2745,7 +2950,11 @@ end;
 destructor TOSWBAnimatedSpriteFX.Destroy;
 begin
   SetManager(nil);
+  {$IFDEF FPC}
+  ReleasePooledAnimatedSprite(FSprite);
+  {$ELSE}
   FSprite.Free;
+  {$ENDIF}
   ClearDynamicUniforms;
   inherited Destroy;
 end;
@@ -2753,10 +2962,54 @@ end;
 
 { @routine $7F1B20 TOSWBAnimatedSpriteFX_AssignData }
 procedure TOSWBAnimatedSpriteFX.AssignData(Source: TPersistent);
+{$IFDEF FPC}
+var
+  I: Integer;
+  TargetAnimList: Pointer;
+  MatchSprite, OldSprite: TOSWAnimatedSprite;
+  SavedEndTime, SavedFrame, SavedEndFrame, SavedStartFrame: TNotifyEvent;
+  SavedMatLib: TOSWMaterialLibrary;
+{$ENDIF}
 begin
   if Source is TOSWBAnimatedSpriteFX then
     with TOSWBAnimatedSpriteFX(Source) do
     begin
+      {$IFDEF FPC}
+      TargetAnimList := Pointer(FSprite.FAnimations);
+      if (gAnimSpritePoolCount > 0) and (Self.FSprite <> nil) and
+         (Self.FSprite.FLastAssignedAnimList <> TargetAnimList) and
+         (Self.FSprite.FParent = nil) and (Self.FSprite.GetCount = 0) and (Self.FSprite.Owner = nil) then
+      begin
+        for I := gAnimSpritePoolCount - 1 downto 0 do
+        begin
+          MatchSprite := gAnimSpritePool[I];
+          if (MatchSprite <> nil) and (MatchSprite.FLastAssignedAnimList = TargetAnimList) then
+          begin
+            OldSprite := Self.FSprite;
+            SavedEndTime := OldSprite.FOnEndTimeReached;
+            SavedFrame := OldSprite.FOnFrameChanged;
+            SavedEndFrame := OldSprite.FOnEndFrameReached;
+            SavedStartFrame := OldSprite.FOnStartFrameReached;
+            SavedMatLib := OldSprite.FMaterialLibrary;
+            OldSprite.FSpatialData := nil;
+            OldSprite.FOnEndTimeReached := nil;
+            OldSprite.FOnFrameChanged := nil;
+            OldSprite.FOnEndFrameReached := nil;
+            OldSprite.FOnStartFrameReached := nil;
+            gAnimSpritePool[I] := OldSprite;
+            MatchSprite.FSpatialData := Self;
+            MatchSprite.FOnEndTimeReached := SavedEndTime;
+            MatchSprite.FOnFrameChanged := SavedFrame;
+            MatchSprite.FOnEndFrameReached := SavedEndFrame;
+            MatchSprite.FOnStartFrameReached := SavedStartFrame;
+            if MatchSprite.FMaterialLibrary <> SavedMatLib then
+              MatchSprite.SetMaterialLibrary(SavedMatLib);
+            Self.FSprite := MatchSprite;
+            Break;
+          end;
+        end;
+      end;
+      {$ENDIF}
       Self.FSprite.AssignData(FSprite);
       Self.FOnEndTimeFree := FOnEndTimeFree;
       Self.FOnEndTimeHide := FOnEndTimeHide;
@@ -4199,5 +4452,13 @@ initialization
   RegisterOSWCollectionItemClass(TOSWBAnimatedSpriteFX);
 
 finalization
+  {$IFDEF FPC}
+  while gAnimSpritePoolCount > 0 do
+  begin
+    Dec(gAnimSpritePoolCount);
+    gAnimSpritePool[gAnimSpritePoolCount].Free;
+    gAnimSpritePool[gAnimSpritePoolCount] := nil;
+  end;
+  {$ENDIF}
   UnregisterOSWCollectionItemClass(TOSWBAnimatedSpriteFX);
 end.

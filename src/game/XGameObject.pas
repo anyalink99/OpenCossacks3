@@ -75,6 +75,7 @@ type
     FStateTickSkip: Byte;
     FSimPoolTailIdx: Integer;
     FSimPoolPrepIdx: Integer;
+    FScriptHandleCache: Integer;
     {$IFNDEF LINUX}
     FVisVel: TAffineVector;
     FVisVelTime: Double;
@@ -404,6 +405,7 @@ type
     procedure SetStateTickScale(Scale: Integer);
     function TryFastThreadSafeAnimProgress(const Times: TProgressTimes; TimeFactor: Single): Boolean;
     function HasNoActiveBehavioursOrEffects: Boolean; inline;
+    function TryDoProgressBehavioursThreadSafe(const Times: TProgressTimes; TimeFactor: Single): Boolean;
     function CanDeferAnimProgressToPool(const Times: TProgressTimes; TimeFactor: Single): Boolean;
     procedure RebuildMatricesThreadSafe(SpacePart: TOSWBaseSceneObject; const ParentAbsMat: TMatrix);
     function CanRunIsolatedSimTail: Boolean;
@@ -411,11 +413,13 @@ type
     {$IFNDEF LINUX}
     procedure ApplyPreparedMoveCoordinateChanged(const Prep: TMovePrepResult);
     procedure DoMovementProgressWithPrep(const Times: TProgressTimes; AnimationMode: Boolean; Prep: PMovePrepResult);
+    function DoProgressWithPrep(const Times: TProgressTimes; Prep: PMovePrepResult): Byte;
     function DoPlayerProgressPhase1(const Times: TProgressTimes; TimeFactor: Single; Prep: PMovePrepResult): Byte;
     {$ELSE}
     function DoPlayerProgressPhase1(const Times: TProgressTimes): Boolean;
     {$ENDIF}
     procedure FinishPlayerProgressTailSerial(const Times: TProgressTimes);
+    procedure FinishBehavioursEffectsSerial(const Times: TProgressTimes);
     {$ENDIF}
   end;
 
@@ -424,6 +428,7 @@ const
   SIMPOOL_TAIL_NONE            = 0;
   SIMPOOL_TAIL_ISOLATED_IDLE   = 1;
   SIMPOOL_TAIL_ACTIVE_ANIM_MAT = 2;
+  SIMPOOL_TAIL_SPACE_BEHAV     = 3;
 {$IFNDEF LINUX}
 var
   gTerrainHeightGen: Cardinal = 0;
@@ -432,7 +437,7 @@ var
 
 implementation
 
-uses XSeasonType, XPlayer, XGroup, XProject, OSWCadencer, XDScriptMisc, OSWOpenGL, XObjectCollection, XLODActorLibrary, XCliff, XTerrainData, XHeightField, Math, XResource, XMaterialLibraryInterface, XDateTimeManager, OSWGeometryBB, OSWImposter, XPath, XWorld, XParticleFX, OSWCollection, XMisc, XShadowMap, OSWSound, OSWApplicationFileIO{$IFDEF FPC}, XObjectEffect{$ENDIF}{$IFDEF CPUX86_64}, XScriptHandleTable{$ENDIF}{$IFDEF FAST_UNIT_RESPONSE_WIN64}, XRecordManager, XPortSettings{$ENDIF};
+uses XSeasonType, XPlayer, XGroup, XProject, OSWCadencer, XDScriptMisc, OSWOpenGL, XObjectCollection, XLODActorLibrary, XCliff, XTerrainData, XHeightField, Math, XResource, XMaterialLibraryInterface, XDateTimeManager, OSWGeometryBB, OSWImposter, XPath, XWorld, XParticleFX, OSWCollection, XMisc, XShadowMap, OSWSound, OSWApplicationFileIO{$IFDEF FPC}, XObjectEffect, XBehaviours{$ENDIF}{$IFDEF CPUX86_64}, XScriptHandleTable{$ENDIF}{$IFDEF FAST_UNIT_RESPONSE_WIN64}, XRecordManager, XPortSettings, XScriptPerfTelemetry{$ENDIF};
 
 function GameObjectToScriptReg(Obj: TObject): PtrInt; {$IFDEF FPC}inline;{$ENDIF}
 begin
@@ -693,6 +698,7 @@ begin
   FStateTickSkip := 255;
   FSimPoolTailIdx := -1;
   FSimPoolPrepIdx := -1;
+  FScriptHandleCache := 0;
   {$IFNDEF LINUX}
   FVisVel := NullVector;
   FVisVelTime := 0.0;
@@ -1384,11 +1390,18 @@ var
   OldX, OldY, OldZ: Single;
   OldStateTime: Double;
   {$ENDIF}
+  {$IFNDEF LINUX}
+  SubT0, SubT1: Int64;
+  {$ENDIF}
   {$ENDIF}
 begin
   if FActive and (Times.NewTime > FLastStateTime) then
   begin
     {$IFDEF FPC}
+    {$IFNDEF LINUX}
+    if gScriptPerfCaptureActive then
+      ScriptPerfRecordSimUnitCounters(1, 0, 0, 0, 0);
+    {$ENDIF}
     SMProp := FObjectData.FStateMachine;
     if SMProp.FActive and (SMProp.FProgressOption <> smpoNever) then
     begin
@@ -1403,8 +1416,18 @@ begin
           Fraction := Frac(FStateInterval);
         Machine := SMProp.FStateMachine;
         Machine.FTagObjectByStateMachine := PtrInt(Self);
+        {$IFNDEF LINUX}
+        if gScriptPerfCaptureActive then SubT0 := ScriptPerfNowTicks else SubT0 := 0;
+        {$ENDIF}
         if Machine.FCurrentState <> nil then
           Machine.Evaluate;
+        {$IFNDEF LINUX}
+        if gScriptPerfCaptureActive then
+        begin
+          SubT1 := ScriptPerfNowTicks;
+          ScriptPerfRecordSimSub(SIM_SUB_UNIT_STATEMACHINE, SubT1 - SubT0);
+        end;
+        {$ENDIF}
         FStateInterval := Fraction;
       end;
     end;
@@ -1415,11 +1438,29 @@ begin
     OldZ := FPosition.FCoords[2];
     OldStateTime := FLastStateTime;
     {$ENDIF}
+    {$IFNDEF LINUX}
+    if gScriptPerfCaptureActive then SubT0 := ScriptPerfNowTicks else SubT0 := 0;
+    {$ENDIF}
     DoMovementProgress(Times, False);
     {$IFDEF FAST_UNIT_RESPONSE_WIN64}
     UpdateVisualExtrapolationVelocity(OldX, OldY, OldZ, OldStateTime, Times.NewTime);
     {$ENDIF}
+    {$IFNDEF LINUX}
+    if gScriptPerfCaptureActive then
+    begin
+      SubT1 := ScriptPerfNowTicks;
+      ScriptPerfRecordSimSub(SIM_SUB_UNIT_MOVEMENT, SubT1 - SubT0);
+    end;
+    if gScriptPerfCaptureActive then SubT0 := ScriptPerfNowTicks else SubT0 := 0;
+    {$ENDIF}
     DoFastProgressBehavioursEffects(Self, Times);
+    {$IFNDEF LINUX}
+    if gScriptPerfCaptureActive then
+    begin
+      SubT1 := ScriptPerfNowTicks;
+      ScriptPerfRecordSimSub(SIM_SUB_UNIT_ANIM_BEHAV, SubT1 - SubT0);
+    end;
+    {$ENDIF}
     FLastStateTime := Times.NewTime;
     {$ELSE}
     with FObjectData.FStateMachine do
@@ -1683,8 +1724,14 @@ var
   Cnt: Integer;
 begin
   Result := False;
-  if (FBehaviours <> nil) and (FBehaviours.FCount > 0) then
-    Exit;
+  if FBehaviours <> nil then
+  begin
+    Cnt := FBehaviours.FCount;
+    if Cnt > 1 then
+      Exit;
+    if (Cnt = 1) and (TOSWBehaviour(FBehaviours.Items.List^[0]).ClassType <> TXMiniMapPrimitiveBehaviour) then
+      Exit;
+  end;
   if FEffects <> nil then
   begin
     Cnt := FEffects.FCount;
@@ -1694,6 +1741,29 @@ begin
       Exit;
   end;
   Result := True;
+end;
+
+function TXGameObject.TryDoProgressBehavioursThreadSafe(const Times: TProgressTimes; TimeFactor: Single): Boolean;
+var
+  Cnt: Integer;
+  Behav: TOSWBehaviour;
+begin
+  if (FBehaviours = nil) or (FBehaviours.FCount = 0) then
+  begin
+    Result := True;
+    Exit;
+  end;
+  Cnt := FBehaviours.FCount;
+  if Cnt = 1 then
+  begin
+    Behav := TOSWBehaviour(FBehaviours.Items.List^[0]);
+    if Behav.ClassType = TXMiniMapPrimitiveBehaviour then
+    begin
+      Result := TXMiniMapPrimitiveBehaviour(Behav).TryDoProgressThreadSafe(Times, TimeFactor);
+      Exit;
+    end;
+  end;
+  Result := False;
 end;
 
 function TXGameObject.CanDeferAnimProgressToPool(const Times: TProgressTimes; TimeFactor: Single): Boolean;
@@ -1871,8 +1941,14 @@ begin
   Result := False;
   if FActor = nil then
     Exit;
-  if (FBehaviours <> nil) and (FBehaviours.FCount > 0) then
-    Exit;
+  if FBehaviours <> nil then
+  begin
+    Cnt := FBehaviours.FCount;
+    if Cnt > 1 then
+      Exit;
+    if (Cnt = 1) and (TOSWBehaviour(FBehaviours.Items.List^[0]).ClassType <> TXMiniMapPrimitiveBehaviour) then
+      Exit;
+  end;
   if FEffects <> nil then
   begin
     Cnt := FEffects.FCount;
@@ -1924,6 +2000,11 @@ begin
     FActor.DoProgressFrameAnimation(Times);
   DoFastProgressBehavioursEffects(Self, Times);
   FLastStateTime := Times.NewTime;
+end;
+
+procedure TXGameObject.FinishBehavioursEffectsSerial(const Times: TProgressTimes);
+begin
+  DoFastProgressBehavioursEffects(Self, Times);
 end;
 
 {$IFNDEF LINUX}
@@ -2015,8 +2096,11 @@ begin
   if MoveData <> DefaultTrackPoint then
   begin
     MoveData.FAnimationMode := AnimationMode;
-    if (Prep <> nil) and AnimationMode and TryApplyPreparedMove(MoveData, Times, Prep^) then
+    if (Prep <> nil) and TryApplyPreparedMove(MoveData, Times, Prep^) then
     begin
+      {$IFDEF FAST_UNIT_RESPONSE_WIN64}
+      if gScriptPerfCaptureActive then Inc(gPerfPrepApplied);
+      {$ENDIF}
       if (MoveData.FFacingMode = trmNone) and (not MoveData.FUseTurnPosition) then
         Exit;
       Delta := Times.NewTime - FLastStateTime;
@@ -2026,8 +2110,82 @@ begin
         MoveData.Arrow(Delta);
       Exit;
     end;
+    {$IFDEF FAST_UNIT_RESPONSE_WIN64}
+    if gScriptPerfCaptureActive and (Prep <> nil) and (Prep^.Kind <> MOVE_PREP_NONE) then
+      ScriptPerfRecordMovePrepReject(9);
+    {$ENDIF}
     DoMovementProgress(Times, AnimationMode);
   end;
+end;
+
+function TXGameObject.DoProgressWithPrep(const Times: TProgressTimes; Prep: PMovePrepResult): Byte;
+var
+  Fraction: Single;
+  SMProp: TXStateMachineProperty;
+  Machine: TXStateMachine;
+  Interval: Integer;
+  OldX, OldY, OldZ: Single;
+  OldStateTime: Double;
+  SubT0, SubT1: Int64;
+begin
+  Result := SIMPOOL_TAIL_NONE;
+  if FActive and (Times.NewTime > FLastStateTime) then
+  begin
+    SMProp := FObjectData.FStateMachine;
+    if SMProp.FActive and (SMProp.FProgressOption <> smpoNever) then
+    begin
+      Interval := SMProp.FInterval;
+      if Interval > 0 then
+        FStateInterval := FastCurrentIntervalFactor * (Times.DeltaTime * 1000) / Interval + FStateInterval;
+      if FStateInterval > 1 then
+      begin
+        if FStateInterval > 1000 then
+          Fraction := 0
+        else
+          Fraction := Frac(FStateInterval);
+        Machine := SMProp.FStateMachine;
+        Machine.FTagObjectByStateMachine := PtrInt(Self);
+        if gScriptPerfCaptureActive then SubT0 := ScriptPerfNowTicks else SubT0 := 0;
+        if Machine.FCurrentState <> nil then
+          Machine.Evaluate;
+        if SubT0 <> 0 then
+        begin
+          SubT1 := ScriptPerfNowTicks;
+          ScriptPerfRecordSimSub(SIM_SUB_UNIT_STATEMACHINE, SubT1 - SubT0);
+        end;
+        FStateInterval := Fraction;
+      end;
+    end;
+    FHeightUpdated := False;
+    OldX := FPosition.FCoords[0];
+    OldY := FPosition.FCoords[1];
+    OldZ := FPosition.FCoords[2];
+    OldStateTime := FLastStateTime;
+    if gScriptPerfCaptureActive then SubT0 := ScriptPerfNowTicks else SubT0 := 0;
+    DoMovementProgressWithPrep(Times, False, Prep);
+    UpdateVisualExtrapolationVelocity(OldX, OldY, OldZ, OldStateTime, Times.NewTime);
+    if SubT0 <> 0 then
+    begin
+      SubT1 := ScriptPerfNowTicks;
+      ScriptPerfRecordSimSub(SIM_SUB_UNIT_MOVEMENT, SubT1 - SubT0);
+    end;
+    if HasNoActiveBehavioursOrEffects then
+    begin
+      FLastStateTime := Times.NewTime;
+      Result := SIMPOOL_TAIL_SPACE_BEHAV;
+      Exit;
+    end;
+    if gScriptPerfCaptureActive then SubT0 := ScriptPerfNowTicks else SubT0 := 0;
+    DoFastProgressBehavioursEffects(Self, Times);
+    if SubT0 <> 0 then
+    begin
+      SubT1 := ScriptPerfNowTicks;
+      ScriptPerfRecordSimSub(SIM_SUB_UNIT_ANIM_BEHAV, SubT1 - SubT0);
+    end;
+    FLastStateTime := Times.NewTime;
+  end;
+  if FActor <> nil then
+    FActor.DoProgress(Times);
 end;
 
 function TXGameObject.DoPlayerProgressPhase1(const Times: TProgressTimes; TimeFactor: Single; Prep: PMovePrepResult): Byte;
@@ -2039,6 +2197,7 @@ var
   {$IFDEF FAST_UNIT_RESPONSE_WIN64}
   OldX, OldY, OldZ: Single;
   OldStateTime: Double;
+  SubT0, SubT1: Int64;
   {$ENDIF}
 begin
   Result := SIMPOOL_TAIL_NONE;
@@ -2079,6 +2238,7 @@ begin
           Fraction := Frac(FStateInterval);
         Machine := SMProp.FStateMachine;
         {$IFDEF FAST_UNIT_RESPONSE_WIN64}
+        if gScriptPerfCaptureActive then SubT0 := ScriptPerfNowTicks else SubT0 := 0;
         if gSimDecoupleBlocked then
         begin
           FStateTickScale := 1;
@@ -2090,7 +2250,7 @@ begin
         else if FStateTickScale > 1 then
         begin
           if FStateTickSkip = 255 then
-            FStateTickSkip := Byte((LongWord(FUniqueID) xor LongWord(PtrUInt(Self) shr 6)) mod LongWord(FStateTickScale));
+            FStateTickSkip := Byte(LongWord(FUniqueID) mod LongWord(FStateTickScale));
           if FStateTickSkip > 0 then
             Dec(FStateTickSkip)
           else
@@ -2107,11 +2267,16 @@ begin
           if Machine.FCurrentState <> nil then
             Machine.Evaluate;
         end;
+        if SubT0 <> 0 then
+        begin
+          SubT1 := ScriptPerfNowTicks;
+          ScriptPerfRecordSimSub(SIM_SUB_UNIT_STATEMACHINE, SubT1 - SubT0);
+        end;
         {$ELSE}
         if FStateTickScale > 1 then
         begin
           if FStateTickSkip = 255 then
-            FStateTickSkip := Byte((LongWord(FUniqueID) xor LongWord(PtrUInt(Self) shr 6)) mod LongWord(FStateTickScale));
+            FStateTickSkip := Byte(LongWord(FUniqueID) mod LongWord(FStateTickScale));
           if FStateTickSkip > 0 then
             Dec(FStateTickSkip)
           else
@@ -2148,6 +2313,7 @@ begin
           recomputation to Phase 2 parallel workers whenever no callback crosses on this tick. }
         FHeightUpdated := False;
         {$IFDEF FAST_UNIT_RESPONSE_WIN64}
+        if gScriptPerfCaptureActive then SubT0 := ScriptPerfNowTicks else SubT0 := 0;
         OldX := FPosition.FCoords[0];
         OldY := FPosition.FCoords[1];
         OldZ := FPosition.FCoords[2];
@@ -2156,9 +2322,17 @@ begin
         DoMovementProgressWithPrep(Times, True, Prep);
         {$IFDEF FAST_UNIT_RESPONSE_WIN64}
         UpdateVisualExtrapolationVelocity(OldX, OldY, OldZ, OldStateTime, Times.NewTime);
+        if SubT0 <> 0 then
+        begin
+          SubT1 := ScriptPerfNowTicks;
+          ScriptPerfRecordSimSub(SIM_SUB_UNIT_MOVEMENT, SubT1 - SubT0);
+        end;
         {$ENDIF}
         if FActive and (Times.NewTime > FLastStateTime) then
         begin
+          {$IFDEF FAST_UNIT_RESPONSE_WIN64}
+          if gScriptPerfCaptureActive then SubT0 := ScriptPerfNowTicks else SubT0 := 0;
+          {$ENDIF}
           if HasNoActiveBehavioursOrEffects and (FActor <> nil) then
           begin
             if CanDeferAnimProgressToPool(Times, TimeFactor) then
@@ -2170,8 +2344,7 @@ begin
             begin
               FActor.DoProgressFrameAnimation(Times);
               FLastStateTime := Times.NewTime;
-              if (ocTransformation in FChanges) or (ocAbsoluteMatrix in FChanges) or FDirectionCacheDirty then
-                Result := SIMPOOL_TAIL_ACTIVE_ANIM_MAT;
+              Result := SIMPOOL_TAIL_SPACE_BEHAV;
             end;
           end
           else
@@ -2181,6 +2354,13 @@ begin
             DoFastProgressBehavioursEffects(Self, Times);
             FLastStateTime := Times.NewTime;
           end;
+          {$IFDEF FAST_UNIT_RESPONSE_WIN64}
+          if SubT0 <> 0 then
+          begin
+            SubT1 := ScriptPerfNowTicks;
+            ScriptPerfRecordSimSub(SIM_SUB_UNIT_ANIM_BEHAV, SubT1 - SubT0);
+          end;
+          {$ENDIF}
         end;
       end;
     end;
@@ -2213,7 +2393,7 @@ begin
         if FStateTickScale > 1 then
         begin
           if FStateTickSkip = 255 then
-            FStateTickSkip := Byte((LongWord(FUniqueID) xor LongWord(PtrUInt(Self) shr 6)) mod LongWord(FStateTickScale));
+            FStateTickSkip := Byte(LongWord(FUniqueID) mod LongWord(FStateTickScale));
           if FStateTickSkip > 0 then
             Dec(FStateTickSkip)
           else
@@ -2253,6 +2433,7 @@ var
   {$IFDEF FAST_UNIT_RESPONSE_WIN64}
   OldX, OldY, OldZ: Single;
   OldStateTime: Double;
+  SubT0, SubT1: Int64;
   {$ENDIF}
   {$ENDIF}
 begin
@@ -2294,6 +2475,7 @@ begin
           Fraction := Frac(FStateInterval);
         Machine := SMProp.FStateMachine;
         {$IFDEF FAST_UNIT_RESPONSE_WIN64}
+        if gScriptPerfCaptureActive then SubT0 := ScriptPerfNowTicks else SubT0 := 0;
         if gSimDecoupleBlocked then
         begin
           FStateTickScale := 1;
@@ -2305,7 +2487,7 @@ begin
         else if FStateTickScale > 1 then
         begin
           if FStateTickSkip = 255 then
-            FStateTickSkip := Byte((LongWord(FUniqueID) xor LongWord(PtrUInt(Self) shr 6)) mod LongWord(FStateTickScale));
+            FStateTickSkip := Byte(LongWord(FUniqueID) mod LongWord(FStateTickScale));
           if FStateTickSkip > 0 then
             Dec(FStateTickSkip)
           else
@@ -2322,11 +2504,16 @@ begin
           if Machine.FCurrentState <> nil then
             Machine.Evaluate;
         end;
+        if SubT0 <> 0 then
+        begin
+          SubT1 := ScriptPerfNowTicks;
+          ScriptPerfRecordSimSub(SIM_SUB_UNIT_STATEMACHINE, SubT1 - SubT0);
+        end;
         {$ELSE}
         if FStateTickScale > 1 then
         begin
           if FStateTickSkip = 255 then
-            FStateTickSkip := Byte((LongWord(FUniqueID) xor LongWord(PtrUInt(Self) shr 6)) mod LongWord(FStateTickScale));
+            FStateTickSkip := Byte(LongWord(FUniqueID) mod LongWord(FStateTickScale));
           if FStateTickSkip > 0 then
             Dec(FStateTickSkip)
           else
@@ -2354,8 +2541,12 @@ begin
     OldZ := FPosition.FCoords[2];
     OldStateTime := FLastStateTime;
     {$ENDIF}
+    {$IFDEF FAST_UNIT_RESPONSE_WIN64}
+    if gScriptPerfCaptureActive then SubT0 := ScriptPerfNowTicks else SubT0 := 0;
+    {$ENDIF}
     DoMovementProgress(Times, True);
     {$IFDEF FAST_UNIT_RESPONSE_WIN64}
+    if SubT0 <> 0 then ScriptPerfRecordSimSub(SIM_SUB_UNIT_MOVEMENT, ScriptPerfNowTicks - SubT0);
     UpdateVisualExtrapolationVelocity(OldX, OldY, OldZ, OldStateTime, Times.NewTime);
     {$ENDIF}
     if not TryFastThreadSafeAnimProgress(Times, FastCurrentIntervalFactor) then
@@ -2491,7 +2682,7 @@ begin
     MoveData.FAnimationMode := AnimationMode;
     { Idle fast-path: skip Move/Observation/Arrow when stationary with no collision,
       flagman follow, facing rotation, or arrow flight active. }
-    if {$IFDEF FAST_UNIT_RESPONSE_WIN64}gPortSettings.IdleMovementFastPath and {$ENDIF}
+    if {$IFDEF FAST_UNIT_RESPONSE_WIN64}(not gSimDecoupleBlocked) and gPortSettings.IdleMovementFastPath and {$ENDIF}
        (MoveData.FMode = mmNone) and (not (ocCollision in FChanges)) and
        ((FGroup = nil) or (MoveData.FFormationIndex < 0)) then
     begin
@@ -5507,11 +5698,39 @@ var
   Cell: TCellPoint;
   Direction: TAffineVector;
   Angle: Integer;
+  {$IFDEF FPC}
+  CD: TXCollisionInterface;
+  W: TXWorld;
+  {$ENDIF}
 begin
   if FActive and (FCollisionData <> DefaultCollisionInterface) and
     FCollisionData.IsEnabled then
   begin
+    {$IFDEF FPC}
+    CD := FCollisionData;
+    W := TXWorld(CD.World);
+    Cell := W.PositionToWorld(FPosition.GetAsAffineVector);
+    if CD.FRegistered and (Cell.X = CD.FPreviousX) and (Cell.Y = CD.FPreviousY) and
+       (not (tmoRotate in CD.FTransformFlags)) and
+       (CD.FScale = CD.FPreviousScale) and
+       (CD.FTransformFlags = CD.FPreviousFlags) and
+       (CD.FMaskFlags = CD.FPreviousMaskFlags) and
+       (CD.FFlags = CD.FPreviousOptions) and
+       (CD.FMode = CD.FPreviousMode) and
+       (CD.PriorityComparison = CD.FPreviousPriorityComparison) and
+       (CD.FBackgroundComparison = CD.FPreviousBackgroundComparison) then
+    begin
+      if (not (coTest in CD.FFlags)) or (CD.FMode = cttoNone) then
+        Exit;
+      if (CD.Mask.Width < 2) and (CD.Mask.Height < 2) and
+         (Cardinal(Cell.X) < Cardinal(W.Width)) and (Cardinal(Cell.Y) < Cardinal(W.Height)) and
+         ((CD.FMode <> cttoPriority) or (CD.PriorityComparison <> ctpoNever)) and
+         (W.Cells[Cell.Y, Cell.X].Priority = 1) then
+        Exit;
+    end;
+    {$ELSE}
     Cell := TXWorld(FCollisionData.World).PositionToWorld(FPosition.GetAsAffineVector);
+    {$ENDIF}
     if FCollisionData.TestMaskWithWorld(Cell.X, Cell.Y) then
     begin
       if tmoRotate in FCollisionData.FTransformFlags then

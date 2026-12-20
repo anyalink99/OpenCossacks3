@@ -1,6 +1,6 @@
 unit XTrackPoint;
 interface
-uses Classes, OSWGeometry, OSWScene, OSWPersistentClasses, OSWVectorLists, XTrackPointPreset, XTypes{$IFDEF FPC}{$IFNDEF LINUX}, OSWMisc{$ENDIF}{$ENDIF};
+uses Classes, OSWGeometry, OSWScene, OSWPersistentClasses, OSWVectorLists, XTrackPointPreset, XTypes{$IFDEF FPC}{$IFNDEF LINUX}, OSWMisc, XCollisionMask{$ENDIF}{$ENDIF};
 type
   TXTrackPointState = (tpsUseTreeCycles, tpsRandomFrame, tpsArrowNotRaycast); // @size $01
   TXTrackPointStates = set of TXTrackPointState; // @size $01
@@ -193,6 +193,14 @@ const
   MOVE_PREP_NORMAL      = 1;
   MOVE_PREP_PRESET_MOVE = 2;
 
+  SKIP_PREP_NONE           = 0;
+  SKIP_PREP_FALLBACK       = 1;
+  SKIP_PREP_SET_SPEED1     = 2;
+  SKIP_PREP_SET_SPEED0     = 3;
+  SKIP_PREP_HALF_SPEED     = 4;
+  SKIP_PREP_UPDATE_CUR_POS = 5;
+  SKIP_PREP_SET_INDEX      = 6;
+
 type
   PMovePrepResult = ^TMovePrepResult;
   TMovePrepResult = record
@@ -210,7 +218,22 @@ type
     SnapPresetTransition: TXTrackPointActionState;
     SnapPrevPresetPhase: TXTrackPointAction;
     SnapSelectBySpeed: Boolean;
-    Pad0: Word;
+    SnapAnimationMode: Boolean;
+    SkipKind: Byte;
+    SnapUseSpeedScale: Boolean;
+    SnapSpeedIndex: Integer;
+    SnapSpeedScale: Single;
+    SnapWorldGen: Cardinal;
+    SnapWorld: TObject;
+    SnapWidth, SnapHeight, SnapDepth: Integer;
+    SnapSpeedOffset, SnapTraceDist: Single;
+    SnapPoints: array[0..2] of record
+      Position: TAffineVector;
+      Flag: Byte;
+    end;
+    DirectTrace: TMoveTrace;
+    SkipTargetIndex: Integer;
+    SkipNewCurPos: TAffineVector;
     SnapPosX: Single;
     SnapPosY: Single;
     SnapPosZ: Single;
@@ -226,7 +249,10 @@ type
     SnapTerrainGen: Cardinal;
     SnapPresetPos: Single;
     SnapMoveSpeed: Single;
-    SnapSpeed: Single;
+    SnapSpeed, SnapFactor, SnapTurnSpeed, SnapArrivalRadius: Single;
+    SnapDirectionCosine, SnapStateDistance: Single;
+    SnapMoveRate, SnapTurnRate: Integer;
+    SnapHasEndScript: Boolean;
     SnapRemainingDist: Single;
     SnapMovementTimeLeft: Single;
     SnapCurMove: TXTrackPointMoveInfo;
@@ -257,7 +283,8 @@ procedure PrepareMoveStepThreadSafe(
   SpacePart: TOSWBaseSceneObject;
   const ParentAbsMat: TMatrix;
   TerrainGen: Cardinal;
-  out Prep: TMovePrepResult);
+  out Prep: TMovePrepResult;
+  AnimationMode: Boolean = True);
 
 function TryApplyPreparedMove(
   TP: TXTrackPoint;
@@ -270,7 +297,7 @@ var
 
 implementation
 
-uses XCastleCollection, XGameObject, XGroup, XMisc, XProject, XMath, XDateTimeManager, XAnimation, XRecordManager, XMap, XWorld, XTopology, XCollisionMask, XTerrain{$IFDEF FPC}{$IFNDEF LINUX}, XHeightField, XTerrainData{$ELSE}, OSWMisc{$ENDIF}{$ELSE}, OSWMisc{$ENDIF}, OSWApplicationFileIO;
+uses XCastleCollection, XGameObject, XGroup, XMisc, XProject, XMath, XDateTimeManager, XAnimation, XRecordManager, XMap, XWorld, XTopology, {$IFNDEF FPC}XCollisionMask, {$ELSE}{$IFDEF LINUX}XCollisionMask, {$ENDIF}{$ENDIF}XTerrain{$IFDEF FPC}{$IFNDEF LINUX}, XHeightField, XTerrainData, XScriptPerfTelemetry{$ELSE}, OSWMisc{$ENDIF}{$ELSE}, OSWMisc{$ENDIF}, OSWApplicationFileIO;
 
 var
   TurnGravity: Single = 9.8; // @addr $8FA5EC
@@ -645,7 +672,8 @@ procedure PrepareMoveStepThreadSafe(
   SpacePart: TOSWBaseSceneObject;
   const ParentAbsMat: TMatrix;
   TerrainGen: Cardinal;
-  out Prep: TMovePrepResult);
+  out Prep: TMovePrepResult;
+  AnimationMode: Boolean = True);
 var
   OwnerObj: TXGameObject;
   Group: TXGroup;
@@ -662,25 +690,55 @@ var
   DoInstantTurn, IsAtCollectOrEnd, HasAutoExt, HasGroundRC: Boolean;
   LeftVec: TVector;
   GroundM: TMethod;
+  WorldObj: TXWorld;
+  SkipPrioIdx, SkipI, SkipTargetIdx: Integer;
+  SkipCurPt, SkipNextPt: TXTrackPointPointInfo;
+  SkipPtsList: PPointerObjectList;
+  SkipCurPos, SkipNextPos, SkipDir, SkipA, SkipB: TAffineVector;
+  SkipDist, SkipTotal, SkipInvLen: Single;
+  SkipKeep, SkipBlocked: Boolean;
 begin
   Prep.Kind := MOVE_PREP_NONE;
   Prep.HasTerrainY := 0;
   Prep.HasLocalMatrix := 0;
   Prep.HasAbsMatrix := 0;
+  Prep.SkipKind := SKIP_PREP_NONE;
+  Prep.SnapUseSpeedScale := False;
+  Prep.SnapSpeedIndex := 0;
+  Prep.SnapSpeedScale := 0;
+  Prep.SnapWorldGen := 0;
+  Prep.SnapWorld := nil;
+  Prep.DirectTrace.Count := 0;
+  Prep.SkipTargetIndex := 0;
   if (TP = nil) or (TP.FOwner = nil) then Exit;
   OwnerObj := TXGameObject(TP.FOwner);
-  if (not OwnerObj.FActive) or (Times.NewTime <= OwnerObj.FLastStateTime) then Exit;
-  if (TP.FMode = mmNone) or (TP.FFormationIndex >= 0) then Exit;
-  if ocCollision in OwnerObj.FChanges then Exit;
-  if (TP.FMoveRate <= 0) or (TP.FTurnRate <= 0) then Exit;
+  if (not OwnerObj.FActive) or (Times.NewTime <= OwnerObj.FLastStateTime) or
+     (TP.FMode = mmNone) or (TP.FFormationIndex >= 0) or
+     (ocCollision in OwnerObj.FChanges) then
+  begin
+    if gScriptPerfCaptureActive then ScriptPerfRecordMovePrepReject(0);
+    Exit;
+  end;
+  if (TP.FMoveRate <= 0) or (TP.FTurnRate <= 0) then
+  begin
+    if gScriptPerfCaptureActive then ScriptPerfRecordMovePrepReject(1);
+    Exit;
+  end;
 
   PtCount := TP.FPoints.Count;
   if not (((PtCount > 0) and (TP.FCurrentIndex < Cardinal(PtCount))) or TP.FUseOverride) then
+  begin
+    if gScriptPerfCaptureActive then ScriptPerfRecordMovePrepReject(1);
     Exit;
+  end;
 
   Delta := Times.NewTime - OwnerObj.FLastStateTime;
   TimeLeft := Delta + TP.FMovementTimeLeft;
-  if TimeLeft <= XMath.Epsilon then Exit;
+  if TimeLeft <= XMath.Epsilon then
+  begin
+    if gScriptPerfCaptureActive then ScriptPerfRecordMovePrepReject(1);
+    Exit;
+  end;
 
   OwnerPos := PAffineVector(@OwnerObj.FPosition.FCoords)^;
   Group := TXGroup(OwnerObj.FGroup);
@@ -698,6 +756,14 @@ begin
   Prep.SnapCurrentIndex := TP.FCurrentIndex;
   Prep.SnapPtCount := PtCount;
   Prep.SnapSpeed := TP.FSpeed;
+  Prep.SnapFactor := TimeFactor;
+  Prep.SnapMoveRate := TP.FMoveRate;
+  Prep.SnapTurnRate := TP.FTurnRate;
+  Prep.SnapTurnSpeed := TP.FTurnSpeed;
+  Prep.SnapArrivalRadius := TP.FArrivalRadius;
+  Prep.SnapStateDistance := TP.FStateDistance;
+  Prep.SnapHasEndScript := TP.FEndScript <> '';
+  Prep.SnapDirectionCosine := TP.FDirectionCosine;
   Prep.SnapMovementTimeLeft := TP.FMovementTimeLeft;
   Prep.SnapUp := OwnerObj.FUp.FCoords;
   Prep.SnapDir := OwnerObj.FDirection.FCoords;
@@ -708,7 +774,11 @@ begin
   if (Preset = nil) or (Preset.Moves = nil) or (Preset.Moves.Count <= 0) then
   begin
     { --- DoMoveNormal single-step read-only precomputation --- }
-    if TP.FUseSpeedScale or (TP.FTurnSpeed = 0) then Exit;
+    if TP.FTurnSpeed = 0 then
+    begin
+      if gScriptPerfCaptureActive then ScriptPerfRecordMovePrepReject(3);
+      Exit;
+    end;
 
     TargetDirection[0] := TP.FTargetPosition[0] - OwnerPos[0];
     TargetDirection[1] := 0;
@@ -776,30 +846,202 @@ begin
     Step := (TimeLeft * 1000) * TimeFactor * TP.FSpeed / TP.FMoveRate;
     DistSq := Sqr(OwnerPos[0] - TP.FTargetPosition[0]) + Sqr(OwnerPos[2] - TP.FTargetPosition[2]);
     if (Step > 0) and (DistSq <= Step * Step * 1.0001) and (System.Sqrt(DistSq) < Step) then
+    begin
+      if gScriptPerfCaptureActive then ScriptPerfRecordMovePrepReject(4);
       Exit; { Waypoint reached: let main thread handle arrival/script }
+    end;
 
     Prep.NewTimeLeft := 0;
     PostPos := VectorCombine(OwnerPos, Prep.NewCachedDir, Step);
     PostDist := System.Sqrt(Sqr(TP.FTargetPosition[0] - PostPos[0]) + Sqr(TP.FTargetPosition[2] - PostPos[2]));
-    if PostDist <= TP.FArrivalRadius then Exit;
-    if (PostDist <= TP.FStateDistance) and (not TP.FUseOverride) and (TP.FEndScript <> '') then Exit;
+    if (PostDist <= TP.FArrivalRadius) or
+       ((PostDist <= TP.FStateDistance) and (not TP.FUseOverride) and (TP.FEndScript <> '')) then
+    begin
+      if gScriptPerfCaptureActive then ScriptPerfRecordMovePrepReject(4);
+      Exit;
+    end;
 
     Prep.NewPos := PostPos;
     Prep.Kind := MOVE_PREP_NORMAL;
+
+    { Thread-safe CheckSkipPoints precomputation across worker threads }
+    Prep.SnapUseSpeedScale := TP.FUseSpeedScale;
+    if TP.FUseSpeedScale then
+    begin
+      SkipPrioIdx := TP.FSpeedIndex;
+      Prep.SnapSpeedIndex := SkipPrioIdx;
+      Prep.SnapSpeedScale := TP.FSpeedScale;
+      if (gProject <> nil) and (gProject.FMap <> nil) and (gProject.FMap.FWorld <> nil) then
+      begin
+        WorldObj := gProject.FMap.FWorld;
+        Prep.SnapWorldGen := WorldObj.FWorldMutationGen;
+        Prep.SnapWorld := WorldObj;
+        Prep.SnapWidth := WorldObj.Width;
+        Prep.SnapHeight := WorldObj.Height;
+        Prep.SnapSpeedOffset := TP.FSpeedOffset;
+        Prep.SnapTraceDist := gTPAddTraceDist;
+        Prep.SkipKind := SKIP_PREP_FALLBACK;
+        if (SkipPrioIdx >= 0) and (SkipPrioIdx <= High(WorldObj.FPriorityLevels)) and
+           (TP.FCurrentIndex < Cardinal(PtCount)) and
+           (PtCount - Integer(TP.FCurrentIndex) <= Length(Prep.SnapPoints)) then
+        begin
+          Prep.SnapDepth := Length(WorldObj.FPriorityLevels[SkipPrioIdx].Blocks);
+          SkipPtsList := TP.FPoints.List;
+          for SkipI := 0 to PtCount - 1 - Integer(TP.FCurrentIndex) do
+          begin
+            SkipNextPt := TXTrackPointPointInfo(SkipPtsList^[Integer(TP.FCurrentIndex) + SkipI]);
+            Prep.SnapPoints[SkipI].Flag := SkipNextPt.Flag;
+            Prep.SnapPoints[SkipI].Position := SkipNextPt.Position;
+          end;
+          SkipCurPt := TXTrackPointPointInfo(SkipPtsList^[Integer(TP.FCurrentIndex)]);
+          if SkipCurPt.Flag <> 0 then
+            Prep.SkipKind := SKIP_PREP_NONE
+          else
+          begin
+            SkipCurPos := SkipCurPt.Position;
+            if not TestPositionWithWorldThreadSafe(WorldObj, WorldObj.FPriorityProbe, PostPos,
+              WorldObj.FPriorityLevels[SkipPrioIdx].Priority,
+              WorldObj.FPriorityLevels[SkipPrioIdx].Comparison) then
+            begin
+              Prep.SkipKind := SKIP_PREP_FALLBACK;
+            end
+            else if (TP.FSpeedScale = 0) or (PtCount - 1 = Integer(TP.FCurrentIndex)) then
+            begin
+              if not IsDist2DGreaterThanZero(PostPos[0] - SkipCurPos[0], PostPos[2] - SkipCurPos[2]) then
+                Prep.SkipKind := SKIP_PREP_FALLBACK
+              else if not TraceLineQuadTreeThreadSafe(WorldObj, WorldObj.FPriorityProbe, SkipPrioIdx, PostPos, SkipCurPos, @Prep.DirectTrace) then
+                Prep.SkipKind := SKIP_PREP_FALLBACK
+              else
+              begin
+                SkipBlocked := False;
+                if (gTPAddTraceDist > 0) and (Integer(TP.FCurrentIndex) < PtCount - 1) then
+                begin
+                  SkipTotal := 0;
+                  for SkipI := Integer(TP.FCurrentIndex) to PtCount - 2 do
+                  begin
+                    SkipA := TXTrackPointPointInfo(SkipPtsList^[SkipI]).Position;
+                    SkipB := TXTrackPointPointInfo(SkipPtsList^[SkipI + 1]).Position;
+                    SkipDist := VectorDistance2D(SkipA, SkipB);
+                    if SkipDist + SkipTotal < gTPAddTraceDist then
+                    begin
+                      if (SkipDist > 0) and
+                         (not TraceLineQuadTreeThreadSafe(WorldObj, WorldObj.FPriorityProbe, SkipPrioIdx, SkipA, SkipB)) then
+                      begin
+                        SkipBlocked := True;
+                        Break;
+                      end;
+                      SkipTotal := SkipDist + SkipTotal;
+                    end
+                    else
+                    begin
+                      if SkipDist > 0 then
+                      begin
+                        SkipDir[0] := SkipB[0] - SkipA[0];
+                        SkipDir[1] := 0;
+                        SkipDir[2] := SkipB[2] - SkipA[2];
+                        SkipInvLen := 1.0 / SkipDist;
+                        SkipDir[0] := SkipDir[0] * SkipInvLen;
+                        SkipDir[2] := SkipDir[2] * SkipInvLen;
+                        SkipDist := gTPAddTraceDist - SkipTotal;
+                        if SkipDist > 0 then
+                        begin
+                          SkipB := VectorCombine(SkipA, SkipDir, SkipDist);
+                          if not TraceLineQuadTreeThreadSafe(WorldObj, WorldObj.FPriorityProbe, SkipPrioIdx, SkipA, SkipB) then
+                            SkipBlocked := True;
+                        end;
+                      end;
+                      Break;
+                    end;
+                  end;
+                end;
+                if SkipBlocked then
+                  Prep.SkipKind := SKIP_PREP_FALLBACK
+                else
+                  Prep.SkipKind := SKIP_PREP_SET_SPEED1;
+              end;
+            end
+            else if TP.FSpeedScale < 1 then
+            begin
+              SkipDir := VectorSubtract(TXTrackPointPointInfo(SkipPtsList^[Integer(TP.FCurrentIndex) + 1]).Position, SkipCurPos);
+              ScaleVector(SkipDir, TP.FSpeedScale);
+              if IsDist2DGreaterThan(SkipDir[0], SkipDir[2], TP.FSpeedOffset) then
+              begin
+                SkipNextPos := VectorAdd(SkipCurPos, SkipDir);
+                if TraceLineQuadTreeThreadSafe(WorldObj, WorldObj.FPriorityProbe, SkipPrioIdx, PostPos, SkipNextPos) then
+                begin
+                  Prep.SkipKind := SKIP_PREP_UPDATE_CUR_POS;
+                  Prep.SkipNewCurPos := SkipNextPos;
+                end
+                else
+                  Prep.SkipKind := SKIP_PREP_HALF_SPEED;
+              end
+              else
+                Prep.SkipKind := SKIP_PREP_SET_SPEED0;
+            end
+            else
+            begin
+              SkipKeep := False;
+              SkipTargetIdx := Integer(TP.FCurrentIndex);
+              for SkipI := Integer(TP.FCurrentIndex) + 1 to PtCount - 1 do
+              begin
+                SkipNextPt := TXTrackPointPointInfo(SkipPtsList^[SkipI]);
+                if SkipNextPt.Flag <> 0 then Break;
+                SkipNextPos := SkipNextPt.Position;
+                if not TraceLineQuadTreeThreadSafe(WorldObj, WorldObj.FPriorityProbe, SkipPrioIdx, PostPos, SkipNextPos) then
+                begin
+                  if SkipI = Integer(TP.FCurrentIndex) + 1 then
+                    Prep.SkipKind := SKIP_PREP_HALF_SPEED
+                  else
+                  begin
+                    Prep.SkipKind := SKIP_PREP_SET_INDEX;
+                    Prep.SkipTargetIndex := SkipTargetIdx;
+                  end;
+                  SkipKeep := True;
+                  Break;
+                end;
+                SkipTargetIdx := SkipI;
+              end;
+              if not SkipKeep then
+              begin
+                if SkipTargetIdx > Integer(TP.FCurrentIndex) then
+                begin
+                  Prep.SkipKind := SKIP_PREP_SET_INDEX;
+                  Prep.SkipTargetIndex := SkipTargetIdx;
+                end
+                else
+                  Prep.SkipKind := SKIP_PREP_SET_SPEED0;
+              end;
+            end;
+          end;
+        end;
+      end
+      else
+        Prep.SkipKind := SKIP_PREP_FALLBACK;
+    end;
+
+    if gScriptPerfCaptureActive then ScriptPerfRecordMovePrepReject(10);
   end
   else
   begin
     { --- DoMovePreset (tpaMove / tpasProgress steady-move) single-step read-only precomputation --- }
     if (TP.FPresetPhase <> tpaMove) or (TP.FPreviousPresetPhase <> tpaMove) or
        (TP.FPresetTransition <> tpasProgress) then
+    begin
+      if gScriptPerfCaptureActive then ScriptPerfRecordMovePrepReject(5);
       Exit;
-    if TP.FMoveSpeed <> TP.FSpeed then Exit;
+    end;
+    if TP.FMoveSpeed <> TP.FSpeed then
+    begin
+      if gScriptPerfCaptureActive then ScriptPerfRecordMovePrepReject(6);
+      Exit;
+    end;
     CurMove := TP.FCurrentMove;
-    if (CurMove = nil) or (CurMove.AccelStart <= 0) or (CurMove.AccelStop <= 0) or (CurMove.MinSpeed <= 0) then
+    if (CurMove = nil) or (CurMove.AccelStart <= 0) or (CurMove.AccelStop <= 0) or (CurMove.MinSpeed <= 0) or
+       (OwnerObj.FActor = nil) or (OwnerObj.FActor.FMasterObject = nil) or (TP.FMoveSpeed <= 0) then
+    begin
+      if gScriptPerfCaptureActive then ScriptPerfRecordMovePrepReject(7);
       Exit;
-    if (OwnerObj.FActor = nil) or (OwnerObj.FActor.FMasterObject = nil) then
-      Exit;
-    if TP.FMoveSpeed <= 0 then Exit;
+    end;
 
     Prep.SnapPresetPhase := TP.FPresetPhase;
     Prep.SnapPresetTransition := TP.FPresetTransition;
@@ -942,11 +1184,13 @@ begin
       Prep.NewCachedUp := CurCachedUp;
     end;
 
-    { Note: DoPlayerProgress calls DoMovementProgress(Times, True), so FAnimationMode = True }
+    Prep.SnapAnimationMode := AnimationMode;
     if Distance <= MoveDistance then
       PostPos := TP.FTargetPosition
+    else if AnimationMode or (Distance < CurMove.TurnRadius) then
+      PostPos := VectorCombine(OwnerPos, TargetDirection, MoveDistance / Distance)
     else
-      PostPos := VectorCombine(OwnerPos, TargetDirection, MoveDistance / Distance);
+      PostPos := VectorCombine(OwnerPos, Prep.NewCachedDir, MoveDistance);
 
     { Animation speed factor computation }
     Prep.NextSelectBySpeed := TP.FSelectBySpeed;
@@ -1002,10 +1246,14 @@ begin
       ArrivalRadius := TP.FArrivalRadius;
 
     if (PostDist < ArrivalRadius) and (TP.FUseOverride or (Group = nil) or not IsAtCollectOrEnd) then
+    begin
+      if gScriptPerfCaptureActive then ScriptPerfRecordMovePrepReject(8);
       Exit; { Waypoint switch: let main thread call DoMovePresetSwitchPoint }
+    end;
 
     Prep.NewPos := PostPos;
     Prep.Kind := MOVE_PREP_PRESET_MOVE;
+    if gScriptPerfCaptureActive then ScriptPerfRecordMovePrepReject(11);
   end;
 
   { --- Read-only terrain height & pre-baked Local/Absolute matrix --- }
@@ -1061,6 +1309,40 @@ begin
   end;
 end;
 
+function SkipInputsMatch(TP: TXTrackPoint; Grid: TXWorld; const Prep: TMovePrepResult): Boolean; inline;
+var
+  I, Remaining: Integer;
+  Point: TXTrackPointPointInfo;
+begin
+  Result := False;
+  if (Grid = nil) or (Grid <> Prep.SnapWorld) or (Grid.Width <> Prep.SnapWidth) or
+     (Grid.Height <> Prep.SnapHeight) or
+     (Cardinal(TP.FSpeedIndex) >= Cardinal(Length(Grid.FPriorityLevels))) or
+     (Length(Grid.FPriorityLevels[TP.FSpeedIndex].Blocks) <> Prep.SnapDepth) or
+     (TP.FSpeedOffset <> Prep.SnapSpeedOffset) or (gTPAddTraceDist <> Prep.SnapTraceDist) then Exit;
+  Remaining := TP.FPoints.Count - Integer(TP.FCurrentIndex);
+  if (Remaining <= 0) or (Remaining > Length(Prep.SnapPoints)) then Exit;
+  for I := 0 to Remaining - 1 do
+  begin
+    Point := TXTrackPointPointInfo(TP.FPoints.List^[Integer(TP.FCurrentIndex) + I]);
+    if (Point.Flag <> Prep.SnapPoints[I].Flag) or
+       (not VectorEquals(Point.Position, Prep.SnapPoints[I].Position)) then Exit;
+  end;
+  Result := True;
+end;
+
+function CanReuseDirectTrace(TP: TXTrackPoint; Grid: TXWorld; const Prep: TMovePrepResult): Boolean; inline;
+begin
+  { Only a successful single-segment trace has a complete read set. The
+    initial position probe uses different rounding at cell boundaries. }
+  Result := False;
+  if (Prep.SkipKind <> SKIP_PREP_SET_SPEED1) or (Prep.DirectTrace.Count <= 0) or
+     (Integer(TP.FCurrentIndex) <> TP.FPoints.Count - 1) then Exit;
+  with Grid.FPriorityLevels[TP.FSpeedIndex] do
+    Result := TestPositionWithWorldThreadSafe(Grid, Grid.FPriorityProbe, Prep.NewPos, Priority, Comparison)
+      and MoveTraceStillClear(Grid, TP.FSpeedIndex, Prep.DirectTrace);
+end;
+
 function TryApplyPreparedMove(
   TP: TXTrackPoint;
   const Times: TProgressTimes;
@@ -1072,6 +1354,9 @@ var
   Flagman: TXGameObject;
   FlagmanMove: TXTrackPoint;
   FlagmanStopped: Boolean;
+  PerfStart: Int64;
+  RecalcSlot: Integer;
+  CanReuseSkip, CanReuseTransform: Boolean;
 begin
   Result := False;
   if (Prep.Kind = MOVE_PREP_NONE) or (TP = nil) or (TP.FOwner = nil) then Exit;
@@ -1082,11 +1367,17 @@ begin
      (OwnerObj.FLastStateTime <> Prep.SnapLastStateTime) or
      (Times.NewTime <> Prep.SnapNewTime) or
      (TP.FFormationIndex >= 0) or
+     ((Prep.Kind = MOVE_PREP_PRESET_MOVE) and (TP.FAnimationMode <> Prep.SnapAnimationMode)) or
      (TP.FMode <> Prep.SnapMode) or
      (TP.FUseOverride <> Prep.SnapUseOverride) or
      (TP.FCurrentIndex <> Prep.SnapCurrentIndex) or
      (TP.FPoints.Count <> Prep.SnapPtCount) or
-     (TP.FSpeed <> Prep.SnapSpeed) or
+     (TP.FSpeed <> Prep.SnapSpeed) or (FastTPIntervalFactor <> Prep.SnapFactor) or
+     (TP.FMoveRate <> Prep.SnapMoveRate) or (TP.FTurnRate <> Prep.SnapTurnRate) or
+     (TP.FTurnSpeed <> Prep.SnapTurnSpeed) or (TP.FArrivalRadius <> Prep.SnapArrivalRadius) or
+     (TP.FDirectionCosine <> Prep.SnapDirectionCosine) or
+     (TP.FStateDistance <> Prep.SnapStateDistance) or
+     ((TP.FEndScript <> '') <> Prep.SnapHasEndScript) or
      (TP.FMovementTimeLeft <> Prep.SnapMovementTimeLeft) or
      (ocCollision in OwnerObj.FChanges) or
      (OwnerObj.FPosition.FCoords[0] <> Prep.SnapPosX) or
@@ -1109,7 +1400,7 @@ begin
 
   if Prep.Kind = MOVE_PREP_NORMAL then
   begin
-    if ((TP.FPreset <> nil) and (TP.FPreset.Moves.Count > 0)) or TP.FUseSpeedScale then
+    if (TP.FPreset <> nil) and (TP.FPreset.Moves.Count > 0) then
       Exit;
 
     if Prep.DidTurn then
@@ -1121,9 +1412,75 @@ begin
       OwnerObj.FDirectionCacheDirty := False;
     end;
     OwnerObj.FPosition.SetDirectAffine(Prep.NewPos);
+    { Match DoMoveNormal: CheckSkipPoints observes the old occupancy,
+      then collision registration and transformation callbacks run once. }
+    TP.FMovementTimeLeft := 0;
+    CanReuseTransform := not TP.FUseSpeedScale;
+    if TP.FUseSpeedScale then
+    begin
+      CanReuseSkip := Prep.SnapUseSpeedScale and
+         (TP.FSpeedIndex = Prep.SnapSpeedIndex) and
+         (TP.FSpeedScale = Prep.SnapSpeedScale) and
+         (Prep.SkipKind <> SKIP_PREP_FALLBACK) and
+         (gProject <> nil) and (gProject.FMap <> nil) and SkipInputsMatch(TP, gProject.FMap.FWorld, Prep);
+      if CanReuseSkip and ((gProject.FMap.FWorld.FWorldMutationGen = Prep.SnapWorldGen) or
+          CanReuseDirectTrace(TP, gProject.FMap.FWorld, Prep)) then
+      begin
+        if gScriptPerfCaptureActive then
+        begin
+          Inc(gPerfSkipReused);
+          if gProject.FMap.FWorld.FWorldMutationGen <> Prep.SnapWorldGen then Inc(gPerfSkipLocal);
+        end;
+        CanReuseTransform := Prep.SkipKind <> SKIP_PREP_SET_INDEX;
+        case Prep.SkipKind of
+          SKIP_PREP_SET_SPEED1:
+            begin
+              TP.FSpeedScale := 1;
+              TP.GetCurrentTargetPoint;
+            end;
+          SKIP_PREP_SET_SPEED0:
+            begin
+              TP.FSpeedScale := 0;
+              TP.GetCurrentTargetPoint;
+            end;
+          SKIP_PREP_HALF_SPEED:
+            begin
+              TP.FSpeedScale := TP.FSpeedScale / 2;
+              TP.GetCurrentTargetPoint;
+            end;
+          SKIP_PREP_UPDATE_CUR_POS:
+            begin
+              TXTrackPointPointInfo(TP.FPoints.List^[Integer(TP.FCurrentIndex)]).Position := Prep.SkipNewCurPos;
+              TP.FSpeedScale := 1;
+              TP.GetCurrentTargetPoint;
+            end;
+          SKIP_PREP_SET_INDEX:
+            begin
+              TP.SetCurrentPointIndex(Prep.SkipTargetIndex);
+              TP.GetCurrentTargetPoint;
+            end;
+        end;
+      end
+      else if gScriptPerfCaptureActive then
+      begin
+        { World is the sole failed guard if all other conditions passed. }
+        if CanReuseSkip then RecalcSlot := SIM_SUB_SKIP_WORLD
+        else RecalcSlot := SIM_SUB_SKIP_OTHER;
+        PerfStart := ScriptPerfNowTicks;
+        TP.CheckSkipPoints(TP.FSpeedIndex);
+        ScriptPerfRecordSimSub(RecalcSlot, ScriptPerfNowTicks - PerfStart);
+      end
+      else
+        TP.CheckSkipPoints(TP.FSpeedIndex);
+    end;
     if OwnerObj.FCollisionParticipation then
       OwnerObj.FCollisionInertia.CollisionChanged;
-    OwnerObj.ApplyPreparedMoveCoordinateChanged(Prep);
+    if gScriptPerfCaptureActive then PerfStart := ScriptPerfNowTicks else PerfStart := 0;
+    { Changing point or falling back to CheckSkipPoints can run scripts. }
+    if CanReuseTransform then OwnerObj.ApplyPreparedMoveCoordinateChanged(Prep)
+    else OwnerObj.CoordinateChanged(OwnerObj.FPosition);
+    if PerfStart <> 0 then
+      ScriptPerfRecordSimSub(SIM_SUB_PREP_COORD, ScriptPerfNowTicks - PerfStart);
     TP.FMovementTimeLeft := Prep.NewTimeLeft;
     Result := True;
   end

@@ -201,6 +201,25 @@ const
   cTXCollisionTestPriorityOption: array[TXCollisionTestPriorityOption] of AnsiString = ('ctpoNever', 'ctpoAlways', 'ctpoLess', 'ctpoLequal', 'ctpoEqual', 'ctpoGequal', 'ctpoGreater', 'ctpoNotEqual'); // @addr $8FA820 @indirect $8FBDE0
   cTXCollisionTestUnitOption: array[TXCollisionTestUnitOption] of AnsiString = ('ctuoAlways', 'ctuoNever', 'ctuoAlwaysWithList', 'ctuoNeverWithList'); // @addr $8FA840 @indirect $8FBEA8
 
+{$IFDEF FPC}
+type
+  { Exact observations for a clear segment, including ancestor blocks that
+    extend outside its bounding box. Overflow always requires a fresh trace. }
+  TMoveTrace = record
+    Count: Integer;
+    Probes: array[0..23] of Cardinal;
+  end;
+  PMoveTrace = ^TMoveTrace;
+
+function MoveTraceStillClear(WorldObj: TObject; Level: Integer; const Trace: TMoveTrace): Boolean;
+function TestPriorityWithWorldThreadSafe(WorldObj: TObject; ExcludeSelf: Pointer;
+  X, Y, aPriority: Integer; aComparison: TXCollisionTestPriorityOption): Boolean;
+function TestPositionWithWorldThreadSafe(WorldObj: TObject; ExcludeSelf: Pointer;
+  const Position: TAffineVector; aPriority: Integer; aComparison: TXCollisionTestPriorityOption): Boolean;
+function TraceLineQuadTreeThreadSafe(WorldObj: TObject; ExcludeSelf: Pointer;
+  Level: Integer; const Start, Finish: TAffineVector; Trace: PMoveTrace = nil): Boolean;
+{$ENDIF}
+
 implementation
 
 uses OSWVectorTypes, XGameObject, XMath, Types, XWorld, OSWApplicationFileIO, SysUtils{$IFDEF FAST_UNIT_RESPONSE_WIN64}, XPortSettings{$ENDIF};
@@ -475,6 +494,16 @@ end;
 { @routine $84A548 TXCollisionInterface_StandMaskToWorld }
 procedure TXCollisionInterface.StandMaskToWorld(X, Y: Integer);
 begin
+  {$IFDEF FPC}
+  if FRegistered and (coWrite in FFlags) and
+     (X = FPreviousX) and (Y = FPreviousY) and
+     (FScale = FPreviousScale) and (FAngle = FPreviousAngle) and
+     (FTransformFlags = FPreviousFlags) and (FMaskFlags = FPreviousMaskFlags) and
+     (FFlags = FPreviousOptions) and (FMode = FPreviousMode) and
+     (PriorityComparison = FPreviousPriorityComparison) and
+     (FBackgroundComparison = FPreviousBackgroundComparison) then
+    Exit;
+  {$ENDIF}
   DeleteMaskFromWorld;
   FPreviousX := X;
   FPreviousY := Y;
@@ -1723,6 +1752,286 @@ begin
 end;
 { @end $84D05C }
 
+{$IFDEF FPC}
+function TestPriorityWithWorldThreadSafe(WorldObj: TObject; ExcludeSelf: Pointer;
+  X, Y, aPriority: Integer; aComparison: TXCollisionTestPriorityOption): Boolean;
+var
+  Grid: TXWorld;
+  Cell: TXCell;
+  Items: PPointerObjectList;
+  I: Integer;
+begin
+  Result := False;
+  Grid := TXWorld(WorldObj);
+  if (Grid = nil) or (X < 0) or (X >= Grid.Width) or (Y < 0) or (Y >= Grid.Height) then Exit;
+  Cell := Grid.Cells[Y, X];
+  if Cell.Priority <> 1 then
+  begin
+    case aComparison of
+      ctpoLess: if Cell.Priority <= aPriority then Exit;
+      ctpoLequal: if Cell.Priority < aPriority then Exit;
+      ctpoEqual: if Cell.Priority <> aPriority then Exit;
+      ctpoGequal: if Cell.Priority > aPriority then Exit;
+      ctpoGreater: if Cell.Priority >= aPriority then Exit;
+      ctpoNotEqual: if Cell.Priority = aPriority then Exit;
+    end;
+    Items := Cell.List;
+    for I := Cell.Count - 1 downto 0 do
+      if Items^[I] <> ExcludeSelf then
+        case aComparison of
+          ctpoLess: if TXCollisionInterface(Items^[I]).Priority <= aPriority then Exit;
+          ctpoLequal: if TXCollisionInterface(Items^[I]).Priority < aPriority then Exit;
+          ctpoEqual: if TXCollisionInterface(Items^[I]).Priority <> aPriority then Exit;
+          ctpoGequal: if TXCollisionInterface(Items^[I]).Priority > aPriority then Exit;
+          ctpoGreater: if TXCollisionInterface(Items^[I]).Priority >= aPriority then Exit;
+          ctpoNotEqual: if TXCollisionInterface(Items^[I]).Priority = aPriority then Exit;
+        end;
+  end;
+  Result := True;
+end;
+
+function TestPositionWithWorldThreadSafe(WorldObj: TObject; ExcludeSelf: Pointer;
+  const Position: TAffineVector; aPriority: Integer; aComparison: TXCollisionTestPriorityOption): Boolean;
+var
+  Cell: TCellPoint;
+begin
+  if WorldObj = nil then Exit(False);
+  Cell := TXWorld(WorldObj).PositionToWorld(Position);
+  Result := TestPriorityWithWorldThreadSafe(WorldObj, ExcludeSelf, Cell.X, Cell.Y, aPriority, aComparison);
+end;
+
+procedure RememberProbe(Trace: PMoveTrace; X, Y, Depth: Integer; Blocked: Boolean); inline;
+var
+  Code: Cardinal;
+begin
+  if (Trace = nil) or (Trace^.Count < 0) then Exit;
+  if (Cardinal(X) >= 8192) or (Cardinal(Y) >= 8192) or (Cardinal(Depth) >= 32) or
+     (Trace^.Count >= Length(Trace^.Probes)) then
+  begin
+    Trace^.Count := -1;
+    Exit;
+  end;
+  Code := Cardinal(X) or (Cardinal(Y) shl 13) or (Cardinal(Depth) shl 26) or
+    (Cardinal(Ord(Blocked)) shl 31);
+  if (Trace^.Count > 0) and (Trace^.Probes[Trace^.Count - 1] = Code) then Exit;
+  Trace^.Probes[Trace^.Count] := Code;
+  Inc(Trace^.Count);
+end;
+
+function MoveTraceStillClear(WorldObj: TObject; Level: Integer; const Trace: TMoveTrace): Boolean;
+var
+  Grid: TXWorld;
+  I, X, Y, D: Integer;
+  Code: Cardinal;
+  Blocked: Boolean;
+begin
+  Result := False;
+  Grid := TXWorld(WorldObj);
+  if (Grid = nil) or (Cardinal(Level) >= Cardinal(Length(Grid.FPriorityLevels))) or
+     (Trace.Count <= 0) or (Trace.Count > Length(Trace.Probes)) then Exit;
+  with Grid.FPriorityLevels[Level] do
+    for I := 0 to Trace.Count - 1 do
+    begin
+      Code := Trace.Probes[I];
+      X := Code and 8191;
+      Y := (Code shr 13) and 8191;
+      D := (Code shr 26) and 31;
+      if D = 0 then
+        Blocked := not TestPriorityWithWorldThreadSafe(Grid, Grid.FPriorityProbe, X, Y, Priority, Comparison)
+      else
+      begin
+        if (D > Length(Blocks)) or (Y >= Length(Blocks[D - 1])) or
+           (X >= Length(Blocks[D - 1, Y])) then Exit;
+        Blocked := Blocks[D - 1, Y, X] > 0;
+      end;
+      if Blocked <> ((Code shr 31) <> 0) then Exit;
+    end;
+  Result := True;
+end;
+
+function TraceLineQuadTreeThreadSafe(WorldObj: TObject; ExcludeSelf: Pointer;
+  Level: Integer; const Start, Finish: TAffineVector; Trace: PMoveTrace = nil): Boolean;
+var
+  StartX, EndX, StartZ, EndZ: Single;
+  FirstX, FirstZ, LastX, LastZ: Integer;
+  XPerZ, ZPerX, CurrentX, CurrentZ, CrossZX, CrossXZ, BoundaryX, BoundaryZ: Single;
+  Grid: TXWorld;
+  CellX, CellZ, aPriority: Integer;
+  aComparison: TXCollisionTestPriorityOption;
+  MovesZ, MovesX, Stepped, OnEdge: Boolean;
+  Depth, DepthCount, Size, I, BlockX, BlockZ: Integer;
+
+  function IsCollisionRO(D, X, Z: Integer): Boolean; inline;
+  begin
+    if D = 0 then Result := not TestPriorityWithWorldThreadSafe(Grid, ExcludeSelf, X, Z, aPriority, aComparison)
+    else
+      with Grid.FPriorityLevels[Level] do
+        if (Z >= 0) and (Z <= High(Blocks[D - 1])) and
+           (X >= 0) and (X <= High(Blocks[D - 1, Z])) then
+          Result := Blocks[D - 1, Z, X] > 0
+        else Result := True;
+    RememberProbe(Trace, X, Z, D, Result);
+  end;
+
+begin
+  Grid := TXWorld(WorldObj);
+  if (Grid = nil) or (Level < 0) or (High(Grid.FPriorityLevels) < Level) then
+  begin
+    Result := False;
+    Exit;
+  end;
+  aPriority := Grid.FPriorityLevels[Level].Priority;
+  aComparison := Grid.FPriorityLevels[Level].Comparison;
+  StartX := 2 * Start[0] + Grid.Width / 2;
+  StartZ := 2 * Start[2] + Grid.Height / 2;
+  EndX := 2 * Finish[0] + Grid.Width / 2;
+  EndZ := 2 * Finish[2] + Grid.Height / 2;
+  FirstX := OSWGeometry.FastFloor(StartX);
+  FirstZ := OSWGeometry.FastFloor(StartZ);
+  LastX := OSWGeometry.FastFloor(EndX);
+  LastZ := OSWGeometry.FastFloor(EndZ);
+  if (Abs(StartX - OSWGeometry.Round(StartX)) < 1e-5) and (EndX < StartX) then FirstX := FirstX - 1;
+  if (Abs(EndX - OSWGeometry.Round(EndX)) < 1e-5) and (StartX < EndX) then LastX := LastX - 1;
+  if (Abs(StartZ - OSWGeometry.Round(StartZ)) < 1e-5) and (EndZ < StartZ) then FirstZ := FirstZ - 1;
+  if (Abs(EndZ - OSWGeometry.Round(EndZ)) < 1e-5) and (StartZ < EndZ) then LastZ := LastZ - 1;
+  RememberProbe(Trace, FirstX, FirstZ, 0, False);
+  RememberProbe(Trace, LastX, LastZ, 0, False);
+  if (FirstX = LastX) and (FirstZ = LastZ) then
+  begin
+    Result := TestPriorityWithWorldThreadSafe(Grid, ExcludeSelf, FirstX, FirstZ, aPriority, aComparison);
+    Exit;
+  end;
+  if (not TestPriorityWithWorldThreadSafe(Grid, ExcludeSelf, FirstX, FirstZ, aPriority, aComparison)) or
+     (not TestPriorityWithWorldThreadSafe(Grid, ExcludeSelf, LastX, LastZ, aPriority, aComparison)) then
+  begin
+    Result := False;
+    Exit;
+  end;
+  Result := True;
+  LastX := OSWGeometry.FastFloor(EndX);
+  LastZ := OSWGeometry.FastFloor(EndZ);
+  DepthCount := High(Grid.FPriorityLevels[Level].Blocks) + 2;
+  MovesZ := Abs(EndZ - StartZ) > 1e-6;
+  MovesX := Abs(EndX - StartX) > 1e-6;
+  XPerZ := 0;
+  ZPerX := 0;
+  if MovesZ then XPerZ := (EndX - StartX) / Abs(EndZ - StartZ);
+  if MovesX then ZPerX := (EndZ - StartZ) / Abs(EndX - StartX);
+  CurrentX := StartX;
+  CurrentZ := StartZ;
+  CellX := OSWGeometry.FastFloor(CurrentX);
+  CellZ := OSWGeometry.FastFloor(CurrentZ);
+  if (CurrentX - CellX = 0) and (EndX < StartX) then CellX := CellX - 1;
+  if (CurrentZ - CellZ = 0) and (EndZ < StartZ) then CellZ := CellZ - 1;
+  while Result do
+  begin
+    Depth := -2;
+    Size := 0;
+    for I := 0 to DepthCount - 1 do
+      if IsCollisionRO(I, CellX shr I, CellZ shr I) then
+      begin
+        Depth := I - 1;
+        if I > 0 then Size := 1 shl Depth;
+        Break;
+      end;
+    if Depth < 0 then
+    begin
+      Result := Depth = -2;
+      if Result then Break;
+    end
+    else
+    begin
+      BlockX := CellX shr Depth;
+      BlockZ := CellZ shr Depth;
+      if ((BlockX = LastX shr Depth) or (((BlockX + 1) shl Depth) = EndX)) and
+         ((BlockZ = LastZ shr Depth) or (((BlockZ + 1) shl Depth) = EndZ)) then
+        Break;
+      CellX := BlockX shl Depth;
+      CellZ := BlockZ shl Depth;
+      Stepped := False;
+      if MovesX and not Stepped then
+      begin
+        if EndX > StartX then
+        begin
+          BoundaryX := CellX + Size;
+          CrossXZ := (BoundaryX - StartX) * ZPerX + StartZ;
+        end
+        else
+        begin
+          BoundaryX := CellX;
+          CrossXZ := (StartX - BoundaryX) * ZPerX + StartZ;
+        end;
+        OnEdge := (CellZ <= CrossXZ) and (CellZ + Size >= CrossXZ);
+        if not MovesZ and not OnEdge then
+        begin
+          CrossXZ := OSWGeometry.Round(CrossXZ);
+          OnEdge := (CellZ <= CrossXZ) and (CellZ + Size >= CrossXZ);
+        end;
+        if OnEdge then
+        begin
+          Stepped := True;
+          CurrentX := BoundaryX;
+          CurrentZ := CrossXZ;
+          CellZ := OSWGeometry.Round(CurrentZ);
+          if CellZ > CurrentZ then CellZ := CellZ - 1;
+          if CellZ + 1e-5 > CurrentZ then
+          begin
+            CurrentZ := CellZ;
+            if (EndZ < StartZ) and (CellZ > EndZ) then CellZ := CellZ - 1;
+          end
+          else if CellZ + 1 - 1e-5 < CurrentZ then
+          begin
+            CurrentZ := CellZ + 1;
+            if (EndZ > StartZ) and (CellZ + 1 < EndZ) then CellZ := CellZ + 1;
+          end;
+          if EndX > StartX then CellX := CellX + Size else CellX := CellX - 1;
+          if (CurrentX = EndX) and (CurrentZ = EndZ) then Break;
+        end;
+      end;
+      if MovesZ and not Stepped then
+      begin
+        if EndZ > StartZ then
+        begin
+          BoundaryZ := CellZ + Size;
+          CrossZX := (BoundaryZ - StartZ) * XPerZ + StartX;
+        end
+        else
+        begin
+          BoundaryZ := CellZ;
+          CrossZX := (StartZ - BoundaryZ) * XPerZ + StartX;
+        end;
+        OnEdge := (CellX <= CrossZX) and (CellX + Size >= CrossZX);
+        if not OnEdge then
+        begin
+          CrossZX := OSWGeometry.Round(CrossZX);
+          OnEdge := (CellX <= CrossZX) and (CellX + Size >= CrossZX);
+        end;
+        if OnEdge then
+        begin
+          Stepped := True;
+          CurrentX := CrossZX;
+          CurrentZ := BoundaryZ;
+          CellX := OSWGeometry.Round(CurrentX);
+          if CellX > CurrentX then CellX := CellX - 1;
+          if CellX + 1e-5 > CurrentX then
+          begin
+            CurrentX := CellX;
+            if (EndX < StartX) and (CellX > EndX) then CellX := CellX - 1;
+          end
+          else if CellX + 1 - 1e-5 < CurrentX then
+          begin
+            CurrentX := CellX + 1;
+            if (EndX > StartX) and (CellX + 1 < EndX) then CellX := CellX + 1;
+          end;
+          if EndZ > StartZ then CellZ := CellZ + Size else CellZ := CellZ - 1;
+          if (CurrentX = EndX) and (CurrentZ = EndZ) then Break;
+        end;
+      end;
+    end;
+  end;
+end;
+{$ENDIF}
+
 { @routine $84D080 TXCollisionInterface_DeleteMaskFromWorld }
 procedure TXCollisionInterface.DeleteMaskFromWorld;
 var
@@ -1742,6 +2051,34 @@ var
 begin
   if FRegistered then
   begin
+    {$IFDEF FPC}
+    if World <> nil then Inc(TXWorld(World).FWorldMutationGen);
+    if (Mask.Width = 1) and (Mask.Height = 1) and (BackgroundPriority <= 0) then
+    begin
+      X := FPreviousX;
+      Y := FPreviousY;
+      if (Cardinal(X) < Cardinal(TXWorld(World).Width)) and
+         (Cardinal(Y) < Cardinal(TXWorld(World).Height)) and
+         Mask.GetItem(0, 0) then
+      begin
+        Cell := TXWorld(World).Cells[Y, X];
+        Index := Cell.IndexOf(Self);
+        if Index >= 0 then
+        begin
+          Cell.Delete(Index);
+          if TXWorld(World).FTrackPriorityChanges then
+            TXWorld(World).RecalcCellQuadTreesByColInterface(Y, X, Self, False);
+        end;
+        MinY := Y - 1; if MinY < 0 then MinY := 0;
+        MaxY := Y + 1; if MaxY > TXWorld(World).Height - 1 then MaxY := TXWorld(World).Height - 1;
+        MinX := X - 1; if MinX < 0 then MinX := 0;
+        MaxX := X + 1; if MaxX > TXWorld(World).Width - 1 then MaxX := TXWorld(World).Width - 1;
+        TXWorld(World).UpdateRectPathCellChanged(MinY, MaxY, MinX, MaxX);
+      end;
+      FRegistered := False;
+      Exit;
+    end;
+    {$ENDIF}
     Grid := TXWorld(World).Cells;
     if tmoScale in FPreviousFlags then Scale := FPreviousScale else Scale := 1;
     if tmoRotate in FPreviousFlags then Degrees := FPreviousAngle else Degrees := 90;
@@ -1836,6 +2173,27 @@ var
 begin
   if coWrite in FFlags then
   begin
+    {$IFDEF FPC}
+    if World <> nil then Inc(TXWorld(World).FWorldMutationGen);
+    if (Mask.Width = 1) and (Mask.Height = 1) and (BackgroundPriority <= 0) then
+    begin
+      if (Cardinal(X) < Cardinal(TXWorld(World).Width)) and
+         (Cardinal(Y) < Cardinal(TXWorld(World).Height)) and
+         Mask.GetItem(0, 0) then
+      begin
+        if TXWorld(World).FTrackPriorityChanges then
+          TXWorld(World).RecalcCellQuadTreesByColInterface(Y, X, Self, True);
+        TXWorld(World).Cells[Y, X].Add(Self);
+        if TXWorld(World).Cells[Y, X].Priority <> 1 then
+        begin
+          Dirty := TXWorld(World).GetPathCellChangedAsAddress;
+          Dirty^[Y div TXWorld(World).BlockSize, X div TXWorld(World).BlockSize].HasDetail := True;
+        end;
+      end;
+      FRegistered := True;
+      Exit;
+    end;
+    {$ENDIF}
     Grid := TXWorld(World).Cells;
     if tmoScale in FTransformFlags then Scale := FScale else Scale := 1;
     if tmoRotate in FTransformFlags then Degrees := FAngle else Degrees := 90;

@@ -68,7 +68,7 @@ const
   GPU_STREAM_RING_SLOTS     = 4;
   GPU_MESH_CACHE_INIT_CAP   = 1024;
   GPU_BATCH_HASH_INIT_CAP   = 512;
-  GPU_SKINNED_LOD_COUNT     = 5;
+  GPU_SKINNED_LOD_COUNT     = 6;
   GPU_BONE_ATLAS_UNIT       = 6;
   GPU_BONE_ATLAS_MAX_BONES  = 64;
   GPU_BONE_ATLAS_TEXELS_PER_BONE = 3; { 3 RGBA32F rows per 3x4 affine bone matrix }
@@ -252,11 +252,6 @@ type
     WriteCursor: Integer;
   end;
 
-  TGpuSubmittedSkinnedInstance = record
-    BatchIdx: Integer;
-    Data: TGpuSkinnedInstanceData;
-  end;
-
   { 64-byte per-instance GPU 2D billboard payload (4 x vec4 on attribs 4..7, divisor = 1) }
   PGpuBillboardInstanceData = ^TGpuBillboardInstanceData;
   TGpuBillboardInstanceData = packed record
@@ -378,7 +373,10 @@ type
     FBatchCount: Integer;
     FHashSlots: array of Integer;
     FHashMask: Cardinal;
-    FSubmitted: array of TGpuSubmittedSkinnedInstance;
+    FSubmitted: TGpuSkinnedInstanceDataDynArray;
+    FBatchIndices: array of Integer;
+    FLastBatch: Integer;
+    FNeedsPacking: Boolean;
     FSubmittedCount: Integer;
     FPackedInstances: TGpuSkinnedInstanceDataDynArray;
     FLastFrameBatches: Integer;
@@ -762,7 +760,7 @@ function GpuInstancerBuildSkinnedLodIndices(
   Vertices: PGpuSkinnedVertex; VertCount: Integer;
   SrcIndices: PCardinal; SrcIdxCount: Integer;
   BoundsDiag, CellFactor: Single; SameBoneOnly: Boolean;
-  out OutIndices: TCardinalDynArray): Boolean;
+  out OutIndices: TCardinalDynArray; UVBins: Integer = 6): Boolean;
 
 { 4-slot orphaned GL_STREAM_DRAW VBO uploader for TXLODActor.EndPoolRenderDrawArrays.
   Returns True if rendered via streaming VBO; False to fall back to client arrays. }
@@ -3050,7 +3048,7 @@ function GpuInstancerBuildSkinnedLodIndices(
   Vertices: PGpuSkinnedVertex; VertCount: Integer;
   SrcIndices: PCardinal; SrcIdxCount: Integer;
   BoundsDiag, CellFactor: Single; SameBoneOnly: Boolean;
-  out OutIndices: TCardinalDynArray): Boolean;
+  out OutIndices: TCardinalDynArray; UVBins: Integer): Boolean;
 type
   TClusterEntry = record
     BoneKey: Integer;
@@ -3132,9 +3130,9 @@ begin
     GX := Trunc((VArr^[I].Pos[0] - MinX) * InvCell);
     GY := Trunc((VArr^[I].Pos[1] - MinY) * InvCell);
     GZ := Trunc((VArr^[I].Pos[2] - MinZ) * InvCell);
-    GU := Trunc(VArr^[I].UV.S * 6.0);
+    GU := Trunc(VArr^[I].UV.S * UVBins);
     if VArr^[I].UV.S < 0.0 then Dec(GU);
-    GV := Trunc(VArr^[I].UV.T * 6.0);
+    GV := Trunc(VArr^[I].UV.T * UVBins);
     if VArr^[I].UV.T < 0.0 then Dec(GV);
 
     H := Cardinal(BoneKey) * $9E3779B9;
@@ -3355,8 +3353,10 @@ function TGpuSkinnedMeshCache.GetOrUpload(MeshPtr: Pointer; GroupIdx: Integer;
   Lod0Indices: PCardinal; Lod0IdxCount: Integer;
   UploadToGL: Boolean): PGpuSkinnedMeshEntry;
 const
-  cLodCellFactors: array[1..GPU_SKINNED_LOD_COUNT - 1] of Single = (0.036, 0.070, 0.135, 0.220);
-  cLodSameBone: array[1..GPU_SKINNED_LOD_COUNT - 1] of Boolean = (True, True, True, True);
+  { Keep bone and normal partitions even on very small figures. }
+  cLodUVBins: array[1..GPU_SKINNED_LOD_COUNT - 1] of Integer = (6, 6, 6, 6, 3);
+  cLodCellFactors: array[1..GPU_SKINNED_LOD_COUNT - 1] of Single = (0.036, 0.070, 0.135, 0.220, 0.30);
+  cLodSameBone: array[1..GPU_SKINNED_LOD_COUNT - 1] of Boolean = (True, True, True, True, True);
 var
   Slot, L: Integer;
   Found: Boolean;
@@ -3406,7 +3406,7 @@ begin
     Exit;
   end;
 
-  { Precompute automatic geometric LOD1..LOD3 index buffers on CPU once per unique unit model }
+  { Precompute automatic geometric LOD1..LOD5 index buffers on CPU once per unique unit model }
   PrevTriCount := Lod0IdxCount div 3;
   for L := 1 to GPU_SKINNED_LOD_COUNT - 1 do
   begin
@@ -3416,10 +3416,10 @@ begin
     begin
       if not GpuInstancerBuildSkinnedLodIndices(
            Vertices, VertCount, Lod0Indices, Lod0IdxCount,
-           BoundsDiag, cLodCellFactors[L], cLodSameBone[L], LodIndices[L]) then
+           BoundsDiag, cLodCellFactors[L], cLodSameBone[L], LodIndices[L], cLodUVBins[L]) then
         GpuInstancerBuildSkinnedLodIndices(
           Vertices, VertCount, Lod0Indices, Lod0IdxCount,
-          BoundsDiag, cLodCellFactors[L] * 0.78, cLodSameBone[L], LodIndices[L]);
+          BoundsDiag, cLodCellFactors[L] * 0.78, cLodSameBone[L], LodIndices[L], cLodUVBins[L]);
       if (Length(LodIndices[L]) >= 36) and ((Length(LodIndices[L]) div 3) < PrevTriCount) then
       begin
         LodBuilt[L] := True;
@@ -4045,7 +4045,8 @@ begin
     FHashSlots[I] := -1;
   SetLength(FSubmitted, 4096);
   FSubmittedCount := 0;
-  SetLength(FPackedInstances, 4096);
+  SetLength(FBatchIndices, 4096);
+  FLastBatch := -1;
   FLastFrameBatches := 0;
   FLastFrameUnits := 0;
   FLastFrameUniquePoses := 0;
@@ -4058,6 +4059,7 @@ begin
   FBatches := nil;
   FHashSlots := nil;
   FSubmitted := nil;
+  FBatchIndices := nil;
   FPackedInstances := nil;
   inherited Destroy;
 end;
@@ -4130,6 +4132,8 @@ begin
     FBatchCount := 0;
   end;
   FSubmittedCount := 0;
+  FLastBatch := -1;
+  FNeedsPacking := False;
 end;
 
 procedure TGpuSkinnedInstanceBatcher.BeginFrame;
@@ -4152,26 +4156,32 @@ function TGpuSkinnedInstanceBatcher.SubmitInstance(const Key: TGpuSkinnedBatchKe
   const ModelMatrix: TMatrix; PoseRow: Integer; const CustColor: TVector): Boolean;
 var
   BatchIdx, NewCap: Integer;
-  PackedMat: TMatrix;
 begin
-  BatchIdx := FindOrAddBatch(Key, VboId, IboId, IndexCount, CustColor);
+  BatchIdx := FLastBatch;
+  if (BatchIdx < 0) or not BatchKeysEqual(FBatches[BatchIdx].Key, Key) then
+  begin
+    BatchIdx := FindOrAddBatch(Key, VboId, IboId, IndexCount, CustColor);
+    { A batch reappearing after another one breaks contiguous upload order. }
+    if FBatches[BatchIdx].InstanceCount <> 0 then FNeedsPacking := True;
+    FLastBatch := BatchIdx;
+  end;
   if FSubmittedCount >= Length(FSubmitted) then
   begin
     NewCap := Length(FSubmitted) shl 1;
     if NewCap < 4096 then NewCap := 4096;
     SetLength(FSubmitted, NewCap);
+    SetLength(FBatchIndices, NewCap);
   end;
 
-  PackedMat := ModelMatrix;
-  { Numeric Integer-to-Single conversion (NEVER Single(PoseRow), which is a raw
-    32-bit bit-reinterpretation cast in Delphi/FPC producing denormal ~0.0!) }
-  PackedMat[0, 3] := PoseRow * 1.0;
-  PackedMat[1, 3] := 0.0;
-  PackedMat[2, 3] := 0.0;
-  PackedMat[3, 3] := 1.0;
-
-  FSubmitted[FSubmittedCount].BatchIdx := BatchIdx;
-  FSubmitted[FSubmittedCount].Data.ModelAndPose := PackedMat;
+  FBatchIndices[FSubmittedCount] := BatchIdx;
+  with FSubmitted[FSubmittedCount] do
+  begin
+    ModelAndPose := ModelMatrix;
+    ModelAndPose[0, 3] := PoseRow;
+    ModelAndPose[1, 3] := 0;
+    ModelAndPose[2, 3] := 0;
+    ModelAndPose[3, 3] := 1;
+  end;
   Inc(FSubmittedCount);
   Inc(FBatches[BatchIdx].InstanceCount);
   Result := True;
@@ -4182,8 +4192,7 @@ var
   I, Cursor, BIdx, Dst: Integer;
 begin
   if (FSubmittedCount <= 0) or (FBatchCount <= 0) then Exit;
-  if Length(FPackedInstances) < FSubmittedCount then
-    SetLength(FPackedInstances, FSubmittedCount + (FSubmittedCount shr 1));
+
 
   Cursor := 0;
   for I := 0 to FBatchCount - 1 do
@@ -4193,11 +4202,14 @@ begin
     Inc(Cursor, FBatches[I].InstanceCount);
   end;
 
+  if not FNeedsPacking then Exit;
+  if Length(FPackedInstances) < FSubmittedCount then
+    SetLength(FPackedInstances, FSubmittedCount + (FSubmittedCount shr 1));
   for I := 0 to FSubmittedCount - 1 do
   begin
-    BIdx := FSubmitted[I].BatchIdx;
+    BIdx := FBatchIndices[I];
     Dst := FBatches[BIdx].WriteCursor;
-    FPackedInstances[Dst] := FSubmitted[I].Data;
+    FPackedInstances[Dst] := FSubmitted[I];
     Inc(FBatches[BIdx].WriteCursor);
   end;
 end;
@@ -4277,7 +4289,10 @@ begin
     AllocBytes := Align64K(TotalBytes);
     gGL.glBindBuffer(GI_GL_ARRAY_BUFFER, gGL.SkinnedInstanceVBO);
     gGL.glBufferData(GI_GL_ARRAY_BUFFER, AllocBytes, nil, GI_GL_STREAM_DRAW);
-    gGL.glBufferSubData(GI_GL_ARRAY_BUFFER, 0, TotalBytes, @FPackedInstances[0]);
+    if FNeedsPacking then
+      gGL.glBufferSubData(GI_GL_ARRAY_BUFFER, 0, TotalBytes, @FPackedInstances[0])
+    else
+      gGL.glBufferSubData(GI_GL_ARRAY_BUFFER, 0, TotalBytes, @FSubmitted[0]);
     gGL.SkinnedInstanceVBOCapBytes := AllocBytes;
 
     { Bind per-frame bone pose atlas texture on dedicated unit GL_TEXTURE6 }
@@ -6952,7 +6967,6 @@ var
   SafeDist2, SafeScale2, ProjPx2, AdjProjPx2, BillPx2: Single;
 begin
   UseBillboard := False;
-  if FastGraphicsMode < 0 then ; { kept in signature for ABI compatibility; UnitLod/AnimDetail are independent }
   if IsPrinting then
   begin
     LodLevel := 0;
@@ -6964,7 +6978,7 @@ begin
        0 = Standard (Vanilla full 3D LOD0 always)
        1 = High (Smooth 3D LOD0..LOD3)
        2 = Medium (Earlier 3D LOD0..LOD4)
-       3 = Low (Aggressive 3D LOD0..LOD4 at far/mid-far zoom) }
+       3 = Low (3D LOD0..LOD4 and LOD5 for tiny figures in large battles) }
   EffUnitLod := UnitLodMode;
   if EffUnitLod < 0 then EffUnitLod := 0
   else if EffUnitLod > 3 then EffUnitLod := 3;
@@ -6994,8 +7008,10 @@ begin
       LodLevel := 4
     else
       LodLevel := 3;
-    if IgnoreMaterials and (LodLevel < GPU_SKINNED_LOD_COUNT - 1) then
-      Inc(LodLevel);
+    if IgnoreMaterials and (LodLevel < 4) then Inc(LodLevel);
+    if (EffUnitLod = 3) and (FastGraphicsMode = 2) and
+       (TotalVisibleSkinnedUnits >= 400) and (ProjPx2 > 0) and (ProjPx2 <= 324.0) then
+      LodLevel := 5;
   end;
 
   { 2. Simplified Animations (strictly controlled by AnimDetailMode):
@@ -7020,7 +7036,7 @@ begin
         if Dist2 > 1225.0 then Step := 3 else Step := 2;
         if Span > Step * 22 then
           Step := (Span + 21) div 22;
-        if Frame > First then
+        if (Frame > First) and (Frame < Last) then
           Frame := First + (((Frame - First) div Step) * Step);
         if Frame < First then Frame := First
         else if Frame > Last then Frame := Last;
@@ -7056,7 +7072,7 @@ begin
         if Dist2 > 576.0 then Step := 6 else Step := 4;
         if Span > Step * 10 then
           Step := (Span + 9) div 10;
-        if Frame > First then
+        if (Frame > First) and (Frame < Last) then
           Frame := First + (((Frame - First) div Step) * Step);
         if Frame < First then Frame := First
         else if Frame > Last then Frame := Last;
@@ -7730,7 +7746,7 @@ begin
     end;
     if (SkinBatcher.PendingBatchCount <> 4) or (SkinBatcher.PendingInstanceCount <> 1000) then Exit;
     { Regression guard: verify PoseRow was converted numerically to IEEE-754 float (not bit-cast) }
-    if Abs(SkinBatcher.FSubmitted[15].Data.ModelAndPose[0, 3] - 15.0) > 1e-5 then Exit;
+    if Abs(SkinBatcher.FSubmitted[15].ModelAndPose[0, 3] - 15.0) > 1e-5 then Exit;
     SkinBatcher.PackSubmittedInstances;
     SumInstances := 0;
     for I := 0 to 3 do
@@ -7740,7 +7756,24 @@ begin
       Inc(SumInstances, SkinBatch^.InstanceCount);
     end;
     if SumInstances <> 1000 then Exit;
+    if not SkinBatcher.FNeedsPacking then Exit;
+    for I := 0 to 999 do
+      if SkinBatcher.FPackedInstances[I].ModelAndPose[0, 3] <>
+         (((I mod 250) * 4 + I div 250) mod 20) then Exit;
     SkinBatcher.EndFrame(20);
+    SkinBatcher.BeginFrame;
+    for I := 0 to 8191 do
+    begin
+      SkinKey.LodLevel := I shr 12;
+      if not SkinBatcher.SubmitInstance(SkinKey, 701, 800 + SkinKey.LodLevel, 300,
+        Mat, I, Col) then Exit;
+    end;
+    SkinBatcher.PackSubmittedInstances;
+    if SkinBatcher.FNeedsPacking or (SkinBatcher.PendingBatchCount <> 2) or
+       (SkinBatcher.GetBatch(1)^.BaseInstance <> 4096) then Exit;
+    for I := 0 to 8191 do
+      if SkinBatcher.FSubmitted[I].ModelAndPose[0, 3] <> I then Exit;
+    SkinBatcher.EndFrame(8192);
   finally
     SkinBatcher.Free;
   end;
@@ -7796,6 +7829,18 @@ begin
     AdjLod, AdjFrame, AdjFollowing, AdjQuant, AdjUseBill);
   if AdjUseBill then Exit;
 
+  GpuInstancerAdjustSkinnedLodAndPose(2, 3, 2, True, False, False, False,
+    10000, 1, 1, 1800, 0, 60, 100, 400, AdjLod, AdjFrame, AdjFollowing, AdjQuant, AdjUseBill);
+  if AdjUseBill or (AdjLod <> 5) then Exit;
+  GpuInstancerAdjustSkinnedLodAndPose(2, 3, 2, True, False, False, False,
+    10000, 1, 1, 1801, 0, 60, 100, 400, AdjLod, AdjFrame, AdjFollowing, AdjQuant, AdjUseBill);
+  if AdjUseBill or (AdjLod <> 4) then Exit;
+  GpuInstancerAdjustSkinnedLodAndPose(2, 3, 2, True, False, False, False,
+    10000, 1, 1, 1400, 0, 60, 100, 399, AdjLod, AdjFrame, AdjFollowing, AdjQuant, AdjUseBill);
+  if AdjUseBill or (AdjLod <> 4) then Exit;
+  GpuInstancerAdjustSkinnedLodAndPose(2, 3, 2, True, True, False, False,
+    10000, 1, 1, 1400, 0, 60, 100, 400, AdjLod, AdjFrame, AdjFollowing, AdjQuant, AdjUseBill);
+  if AdjUseBill or (AdjLod <> 0) then Exit;
   BillBatcher := TGpuBillboardBatcher.Create;
   try
     BillBatcher.BeginFrame;

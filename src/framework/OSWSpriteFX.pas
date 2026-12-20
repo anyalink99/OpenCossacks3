@@ -65,6 +65,9 @@ type
     FAnimStartFrame: Integer; // @offset $30
     FAnimEndFrame: Integer; // @offset $34
     FAnimFadeTime: Single; // @offset $38
+    {$IFDEF FPC}
+    FClientListIndex: Integer;
+    {$ENDIF}
     destructor Destroy; override; // @addr $7F9C24
     procedure AssignData(Source: TPersistent); // @addr $7F9C5C
     function IsNeedSprite: Boolean; // @addr $7F9D28
@@ -165,6 +168,20 @@ end;
 { @routine $7F8DA8 TOSWSpriteFXManager_RegisterClient }
 procedure TOSWSpriteFXManager.RegisterClient(Effect: TOSWBSpriteFX);
 begin
+  {$IFDEF FPC}
+  if Assigned(Effect) then
+  begin
+    if (Effect.FClientListIndex >= 0) and (Effect.FClientListIndex < FEffects.Count) and
+       (FEffects.List^[Effect.FClientListIndex] = Pointer(Effect)) then
+      Exit;
+    Effect.FClientListIndex := FEffects.Count;
+    FEffects.Add(Effect);
+    Effect.FManager := Self;
+    Effect.FSprite.Material.SetMaterialLibrary(FMaterialLibrary);
+    Effect.FSprite.Material.SetLibMaterialName(Effect.FSprite.Material.LibMaterialName);
+    Effect.FSprite.FOnEndTimeReached := DoEndTimeReached;
+  end;
+  {$ELSE}
   if Assigned(Effect) and (FEffects.IndexOf(Effect) < 0) then
   begin
     FEffects.Add(Effect);
@@ -173,16 +190,40 @@ begin
     Effect.FSprite.Material.SetLibMaterialName(Effect.FSprite.Material.LibMaterialName);
     Effect.FSprite.FOnEndTimeReached := DoEndTimeReached;
   end;
+  {$ENDIF}
 end;
 { @end $7F8DA8 }
 
 { @routine $7F8E08 TOSWSpriteFXManager_UnRegisterClient }
 procedure TOSWSpriteFXManager.UnRegisterClient(Effect: TOSWBSpriteFX);
+{$IFDEF FPC}
+var
+  Idx, LastIdx: Integer;
+  LastEff: TOSWBSpriteFX;
+{$ENDIF}
 begin
   if Assigned(Effect) then
   begin
     Effect.FManager := nil;
+    {$IFDEF FPC}
+    Idx := Effect.FClientListIndex;
+    if (Idx < 0) or (Idx >= FEffects.Count) or (FEffects.List^[Idx] <> Pointer(Effect)) then
+      Idx := FEffects.IndexOf(Effect);
+    if Idx >= 0 then
+    begin
+      LastIdx := FEffects.Count - 1;
+      if Idx <> LastIdx then
+      begin
+        LastEff := TOSWBSpriteFX(FEffects.List^[LastIdx]);
+        FEffects.List^[Idx] := LastEff;
+        if LastEff <> nil then LastEff.FClientListIndex := Idx;
+      end;
+      FEffects.Delete(LastIdx);
+    end;
+    Effect.FClientListIndex := -1;
+    {$ELSE}
     FEffects.Remove(Effect);
+    {$ENDIF}
   end;
 end;
 { @end $7F8E08 }
@@ -193,7 +234,12 @@ var
   I: Integer;
 begin
   for I := 0 to FEffects.Count - 1 do
+  begin
     TOSWBSpriteFX(FEffects[I]).FManager := nil;
+    {$IFDEF FPC}
+    TOSWBSpriteFX(FEffects[I]).FClientListIndex := -1;
+    {$ENDIF}
+  end;
   FEffects.Clear;
 end;
 { @end $7F8E1C }
@@ -520,6 +566,9 @@ constructor TOSWBSpriteFX.Create(AOwner: TOSWCollection);
 begin
   inherited Create(AOwner);
   FManager := nil;
+  {$IFDEF FPC}
+  FClientListIndex := -1;
+  {$ENDIF}
   FSprite := TOSWSprite.Create(nil);
   FSprite.FSpatialData := Self;
   FOnEndTimeFree := False;

@@ -12,43 +12,46 @@ target_file = units/unit.inc/nothing.inc
 match_contains = _misc_DoProgressOrders(myHnd, bfindbestpos);
 mode = after_line
 ---code---
-         var oc3_scale : Integer = 1;
-         var oc3_load : Integer = OC3_GetSimUnitLoad;
-         if (oc3_load >= 1000) and (not OC3_IsSimDecoupleBlocked) then
+         if not OC3_TryIdleTickScale(myHnd) then
          begin
-            if (not arg_obj.bdead) and
-               (not arg_obj.inBattle) and
-               (arg_obj.attackdelay <= 0) and
-               (arg_obj.exitDelay <= 0) then
+            var oc3_scale : Integer = 1;
+            var oc3_load : Integer = OC3_GetSimUnitLoad;
+            if (oc3_load >= 1000) and (not OC3_IsSimDecoupleBlocked) then
             begin
-               var oc3_ord : Integer = arg_obj.orders[0].itype;
-               var oc3_tag : Integer = GetGameObjectMyStatesTag;
-               if ((oc3_tag and gc_statetag_essential_none) <> 0) and
-                  ((oc3_tag and gc_statetag_action_none) <> 0) and
-                  ((oc3_tag and gc_statetag_execute_none) <> 0) and
-                  (GetGameObjectSTOHandleByHandle(myHnd) = 0) then
+               if (not arg_obj.bdead) and
+                  (not arg_obj.inBattle) and
+                  (arg_obj.attackdelay <= 0) and
+                  (arg_obj.exitDelay <= 0) then
                begin
-                  var oc3_canStagger : Boolean = False;
-                  if (arg_obj.standtime >= 0.25) and
-                     ((oc3_ord = gc_obj_order_type_none) or (oc3_ord = gc_obj_order_type_guard)) and
-                     ((oc3_tag and gc_statetag_move_idle) <> 0) and
-                     ((oc3_tag and gc_statetag_move_walk) = 0) and
-                     ((oc3_tag and gc_statetag_move_turn) = 0) then
-                     oc3_canStagger := True
-                  else if (oc3_ord = gc_obj_order_type_move) and
-                     ((oc3_tag and gc_statetag_move_walk) <> 0) then
-                     oc3_canStagger := True;
-                  if oc3_canStagger then
+                  var oc3_ord : Integer = arg_obj.orders[0].itype;
+                  var oc3_tag : Integer = GetGameObjectMyStatesTag;
+                  if ((oc3_tag and gc_statetag_essential_none) <> 0) and
+                     ((oc3_tag and gc_statetag_action_none) <> 0) and
+                     ((oc3_tag and gc_statetag_execute_none) <> 0) and
+                     (GetGameObjectSTOHandleByHandle(myHnd) = 0) then
                   begin
-                     if (oc3_load >= 5000) then
-                        oc3_scale := 4
-                     else if (oc3_load >= 2500) then
-                        oc3_scale := 3
-                     else
-                        oc3_scale := 2;
+                     var oc3_canStagger : Boolean = False;
+                     if (arg_obj.standtime >= 0.25) and
+                        ((oc3_ord = gc_obj_order_type_none) or (oc3_ord = gc_obj_order_type_guard)) and
+                        ((oc3_tag and gc_statetag_move_idle) <> 0) and
+                        ((oc3_tag and gc_statetag_move_walk) = 0) and
+                        ((oc3_tag and gc_statetag_move_turn) = 0) then
+                        oc3_canStagger := True
+                     else if (oc3_ord = gc_obj_order_type_move) and
+                        ((oc3_tag and gc_statetag_move_walk) <> 0) then
+                        oc3_canStagger := True;
+                     if oc3_canStagger then
+                     begin
+                        if (oc3_load >= 5000) then
+                           oc3_scale := 4
+                        else if (oc3_load >= 2500) then
+                           oc3_scale := 3
+                        else
+                           oc3_scale := 2;
+                     end;
                   end;
                end;
             end;
+            OC3_SetObjectStateTickScale(myHnd, oc3_scale);
          end;
-         OC3_SetObjectStateTickScale(myHnd, oc3_scale);
 ---end---

@@ -144,6 +144,10 @@ type
     FFileScript: AnsiString; // @offset $20
     FLastIndex: Integer; // @offset $24
     FSaveVariables: Boolean; // @offset $28
+    {$IFDEF FPC}
+    FScriptHandleCache: Integer;
+    FLastIndex2: Integer;
+    {$ENDIF}
     constructor Create; // @addr $862740
     procedure Assign(Source: TXStateMachine); // @addr $863EB8
     procedure SaveToBinStream(Stream: TStream); // @addr $863620
@@ -539,6 +543,10 @@ begin
   FStack := TXStateMachineStack.Create;
   FArgs := nil;
   FLastIndex := -1;
+  {$IFDEF FPC}
+  FScriptHandleCache := 0;
+  FLastIndex2 := -1;
+  {$ENDIF}
 end;
 { @end $862740 }
 
@@ -1164,17 +1172,33 @@ begin
       Exit;
     end;
   end;
-  FLastIndex := -1;
+  {$IFDEF FPC}
+  if (FLastIndex2 >= 0) and (FLastIndex2 < Count) then
+  begin
+    State := TXBaseState(FStates.List^[FLastIndex2]);
+    if (State <> nil) and FastSameTextASCII(State.FName, Statename) then
+    begin
+      Result := FLastIndex2;
+      FLastIndex2 := FLastIndex;
+      FLastIndex := Result;
+      Exit;
+    end;
+  end;
+  {$ENDIF}
+  Result := -1;
   for I := 0 to Count - 1 do
   begin
     State := TXBaseState(FStates.List^[I]);
     if (State <> nil) and FastSameTextASCII(State.FName, Statename) then
     begin
+      {$IFDEF FPC}
+      FLastIndex2 := FLastIndex;
+      {$ENDIF}
       FLastIndex := I;
-      Break;
+      Result := I;
+      Exit;
     end;
   end;
-  Result := FLastIndex;
   {$IFNDEF UTILITY}
   if (Result = -1) and (Statename <> '') then
     eLog('error (%s): TXStateMachine.IndexOfState(%s)', [FFileScript, Statename]);

@@ -132,6 +132,9 @@ type
     FCachedY: Single; // @offset $3C
     FRect: TXFloatRect; // @offset $40
     FExtendedRect: TXFloatRect; // @offset $50
+    {$IFDEF FPC}
+    FColliders: TPersistentObjectList;
+    {$ENDIF}
     function GetPositionX: Single; // @addr $8206C0
     function GetPositionY: Single; // @addr $82075C
     function GetRectExtents: TXFloatRect; // @addr $8207F8 @ida "void __usercall $name(void *Self@<eax>, float *Result@<edx>);"
@@ -1876,8 +1879,20 @@ begin
     for I := FSectors.Count - 1 downto 0 do
     begin
       Sector := TXSpaceSector(FSectors.List^[I]);
-      if Value then Inc(Sector.FCollisionCount) else
+      if Value then
+      begin
+        Inc(Sector.FCollisionCount);
+        {$IFDEF FPC}
+        if Sector.FColliders <> nil then Sector.FColliders.Add(Self);
+        {$ENDIF}
+      end
+      else
+      begin
         if Sector.FCollisionCount > 0 then Dec(Sector.FCollisionCount);
+        {$IFDEF FPC}
+        if Sector.FColliders <> nil then Sector.FColliders.Remove(Self);
+        {$ENDIF}
+      end;
     end;
     FCollisionEnabled := Value;
     if FCollisionEnabled then UpdateCollidedObjects;
@@ -1897,8 +1912,20 @@ begin
     for I := FSectors.Count - 1 downto 0 do
     begin
       Sector := TXSpaceSector(FSectors.List^[I]);
-      if Value then Inc(Sector.FCollisionCount) else
+      if Value then
+      begin
+        Inc(Sector.FCollisionCount);
+        {$IFDEF FPC}
+        if Sector.FColliders <> nil then Sector.FColliders.Add(Self);
+        {$ENDIF}
+      end
+      else
+      begin
         if Sector.FCollisionCount > 0 then Dec(Sector.FCollisionCount);
+        {$IFDEF FPC}
+        if Sector.FColliders <> nil then Sector.FColliders.Remove(Self);
+        {$ENDIF}
+      end;
     end;
     FCollisionEnabled := Value;
   end;
@@ -2055,8 +2082,137 @@ var
   Sector: TXSpaceSector;
   Intersects: Boolean;
   Collision: TXCollisionInertia;
+  {$IFDEF FPC}
+  Stamp: Integer;
+  AxisX, AxisY: Byte;
+  IsSphereProj: Boolean;
+  SelfMat, OtherMat: PMatrix;
+  SelfX, SelfY, SelfR, OtherR, DX, DY, RSum: Single;
+  OtherObj: TOSWBaseSceneObject;
+  Colliders: TPersistentObjectList;
+  ColliderList: PPointerObjectList;
+  {$ENDIF}
 begin
   Inc(FPartition.FCollisionStamp);
+  {$IFDEF FPC}
+  Stamp := FPartition.FCollisionStamp;
+  AxisX := FPartition.FAxisX;
+  AxisY := FPartition.FAxisY;
+  IsSphereProj := (FBoundingMode = cbmSphere) and (FBoundingSpace = cbsProj);
+  if IsSphereProj then
+  begin
+    if (not (ocAbsoluteMatrix in FSceneObject.FChanges)) and (FSceneObject.FAbsoluteMatrix <> nil) then
+      SelfMat := FSceneObject.FAbsoluteMatrix
+    else
+      SelfMat := FSceneObject.AbsoluteMatrixAsAddress;
+    SelfX := SelfMat^[3, AxisX];
+    SelfY := SelfMat^[3, AxisY];
+    if FBoundingData <> cbdGeometry then
+      SelfR := FRadius
+    else
+      SelfR := FSceneObject.BoundingSphereRadius;
+  end
+  else
+  begin
+    SelfX := 0;
+    SelfY := 0;
+    SelfR := 0;
+  end;
+  for I := FContacts.Count - 1 downto 0 do
+  begin
+    Other := TXSpaceChild(FContacts.List^[I]);
+    Other.FCollisionStamp := Stamp;
+    if IsSphereProj and (Other.FBoundingMode = cbmSphere) and (Other.FBoundingSpace = cbsProj) then
+    begin
+      OtherObj := Other.FSceneObject;
+      if (not (ocAbsoluteMatrix in OtherObj.FChanges)) and (OtherObj.FAbsoluteMatrix <> nil) then
+        OtherMat := OtherObj.FAbsoluteMatrix
+      else
+        OtherMat := OtherObj.AbsoluteMatrixAsAddress;
+      if Other.FBoundingData <> cbdGeometry then
+        OtherR := Other.FRadius
+      else
+        OtherR := OtherObj.BoundingSphereRadius;
+      DX := OtherMat^[3, AxisX] - SelfX;
+      DY := OtherMat^[3, AxisY] - SelfY;
+      RSum := SelfR + (FCollisionMargin + Other.FCollisionMargin) + OtherR;
+      Intersects := (DX * DX + DY * DY) <= (RSum * RSum);
+    end
+    else if (FBoundingSpace = cbsAbs) or (Other.FBoundingSpace = cbsAbs) then
+      Intersects := cCollisionDeltaCheckerAbs[FBoundingMode, Other.FBoundingMode](Self, Other,
+        FCollisionMargin + Other.FCollisionMargin)
+    else
+      Intersects := cCollisionDeltaCheckerProj[FBoundingMode, Other.FBoundingMode](Self, Other,
+        FCollisionMargin + Other.FCollisionMargin);
+    if not Intersects then
+    begin
+      FContacts.Delete(I);
+      Other.FContacts.Remove(Self);
+      if Other.FPriority > FPriority then
+        FPartition.DoUnCollided(Other.FSceneObject, FSceneObject)
+      else
+        FPartition.DoUnCollided(FSceneObject, Other.FSceneObject);
+    end
+    else
+    begin
+      Collision := TXCollisionInertia(FCollisionObject);
+      if (Collision <> nil) and (Other.FCollisionObject <> nil) then
+        Collision.DoProcessObject(Other.FSceneObject);
+    end;
+  end;
+  for I := FSectors.Count - 1 downto 0 do
+  begin
+    Sector := TXSpaceSector(FSectors.List^[I]);
+    if Sector.FCollisionCount > 1 then
+    begin
+      Colliders := Sector.FColliders;
+      if (Colliders <> nil) and (Colliders.Count > 0) then
+      begin
+        ColliderList := Colliders.List;
+        for J := Colliders.Count - 1 downto 0 do
+        begin
+          Other := TXSpaceChild(ColliderList^[J]);
+          if (Other <> Self) and (Other.FCollisionStamp <> Stamp) and Other.FCollisionEnabled then
+          begin
+            Other.FCollisionStamp := Stamp;
+            if IsSphereProj and (Other.FBoundingMode = cbmSphere) and (Other.FBoundingSpace = cbsProj) then
+            begin
+              OtherObj := Other.FSceneObject;
+              if (not (ocAbsoluteMatrix in OtherObj.FChanges)) and (OtherObj.FAbsoluteMatrix <> nil) then
+                OtherMat := OtherObj.FAbsoluteMatrix
+              else
+                OtherMat := OtherObj.AbsoluteMatrixAsAddress;
+              if Other.FBoundingData <> cbdGeometry then
+                OtherR := Other.FRadius
+              else
+                OtherR := OtherObj.BoundingSphereRadius;
+              DX := OtherMat^[3, AxisX] - SelfX;
+              DY := OtherMat^[3, AxisY] - SelfY;
+              RSum := SelfR + OtherR;
+              Intersects := (DX * DX + DY * DY) <= (RSum * RSum);
+            end
+            else if (FBoundingSpace = cbsAbs) or (Other.FBoundingSpace = cbsAbs) then
+              Intersects := cCollisionCheckerAbs[FBoundingMode, Other.FBoundingMode](Self, Other)
+            else
+              Intersects := cCollisionCheckerProj[FBoundingMode, Other.FBoundingMode](Self, Other);
+            if Intersects then
+            begin
+              FContacts.Add(Other);
+              Other.FContacts.Add(Self);
+              if Other.FPriority > FPriority then
+                FPartition.DoCollided(Other.FSceneObject, FSceneObject)
+              else
+                FPartition.DoCollided(FSceneObject, Other.FSceneObject);
+              Collision := TXCollisionInertia(FCollisionObject);
+              if (Collision <> nil) and (Other.FCollisionObject <> nil) then
+                Collision.DoProcessObject(Other.FSceneObject);
+            end;
+          end;
+        end;
+      end;
+    end;
+  end;
+  {$ELSE}
   for I := FContacts.Count - 1 downto 0 do
   begin
     Other := TXSpaceChild(FContacts.List^[I]);
@@ -2112,6 +2268,7 @@ begin
           end;
         end;
   end;
+  {$ENDIF}
   Collision := TXCollisionInertia(FCollisionObject);
   if (Collision <> nil) and Collision.FProcessing then Collision.DoAfterProcess;
 end;
@@ -2185,7 +2342,13 @@ begin
             InterestCount := Sector.FInterestCount + InterestCount;
             Self.FSectors.Add(Sector);
             Sector.Add(Self);
-            if FCollisionEnabled then Sector.FCollisionCount := Sector.FCollisionCount + 1;
+            if FCollisionEnabled then
+            begin
+              Sector.FCollisionCount := Sector.FCollisionCount + 1;
+              {$IFDEF FPC}
+              if Sector.FColliders <> nil then Sector.FColliders.Add(Self);
+              {$ENDIF}
+            end;
           end;
       if (InterestCount > 0) and Assigned(FPartition.FOnSectorsChanged) then
           FPartition.FOnSectorsChanged(Self, OldMinX, OldMinY, OldMaxX, OldMaxY);
@@ -2203,6 +2366,10 @@ begin
   FCollisionCount := 0;
   FRenderStamp := 0;
   ReleaseStorageOnClear := False;
+  {$IFDEF FPC}
+  FColliders := TPersistentObjectList.Create;
+  FColliders.ReleaseStorageOnClear := False;
+  {$ENDIF}
   FCachedX := 1048576;
   FCachedY := 1048576;
   FRect.Left := 1048576;
@@ -2220,6 +2387,10 @@ end;
 destructor TXSpaceSector.Destroy;
 begin
   ClearSpaceChildren(True);
+  {$IFDEF FPC}
+  FColliders.Free;
+  FColliders := nil;
+  {$ENDIF}
   inherited;
 end;
 { @end $820690 }
@@ -2407,7 +2578,13 @@ begin
   if IndexOfSpaceChild(Child) = -1 then
   begin
     Add(Child);
-    if Child.FCollisionEnabled then Inc(FCollisionCount);
+    if Child.FCollisionEnabled then
+    begin
+      Inc(FCollisionCount);
+      {$IFDEF FPC}
+      if FColliders <> nil then FColliders.Add(Child);
+      {$ENDIF}
+    end;
     if NotifyChild then Child.IncludeToSpaceSector(Self, False);
   end;
 end;
@@ -2415,8 +2592,13 @@ end;
 { @routine $820B94 TXSpaceSector_ExcludeSpaceChild }
 procedure TXSpaceSector.ExcludeSpaceChild(Child: TXSpaceChild; NotifyChild: Boolean);
 begin
-  if (Remove(Child) >= 0) and Child.FCollisionEnabled and (FCollisionCount > 0) then
-    Dec(FCollisionCount);
+  if (Remove(Child) >= 0) and Child.FCollisionEnabled then
+  begin
+    if FCollisionCount > 0 then Dec(FCollisionCount);
+    {$IFDEF FPC}
+    if FColliders <> nil then FColliders.Remove(Child);
+    {$ENDIF}
+  end;
   if NotifyChild then Child.ExcludeFromSpaceSector(Self, False);
 end;
 { @end $820B94 }
@@ -2461,6 +2643,10 @@ begin
     Delete(I);
     if NotifyChildren then Child.ExcludeFromSpaceSector(Self, False);
   end;
+  {$IFDEF FPC}
+  if FColliders <> nil then FColliders.Clear;
+  FCollisionCount := 0;
+  {$ENDIF}
 end;
 { @end $820BD4 }
 
@@ -5721,7 +5907,7 @@ begin
   Result :=
     ((MotionObj.FMoveData = nil) or ((MotionObj.FMoveData.FMode = mmNone) and (not MotionObj.FMoveData.FMoveFlag))) and
     (MotionObj.FStateTargetObject = nil) and
-    ((Proxy.FAnimationMode = aamLoop) or (Proxy.FAnimationMode = aamNone));
+    (Proxy.FAnimationMode = aamLoop);
 end;
 
 procedure ApplyVisualDecouplePosOffset(Obj: TXGameObject; var ModelMat: TMatrix;
@@ -5813,8 +5999,8 @@ var
   Col: TXLODActorCollection;
   LODList: PPointerObjectList;
   LODIdx, K, IntervalVal, RenderCurFrame, RawNextFrame: Integer;
-  FrameCnt, Steps, Span: Integer;
-  NewDelta, Remainder, RenderFrameDelta, ExtraAnimSec, BoundsDiag, Scale2: Single;
+  FrameCnt, Steps, Span, ScaleF, BlendFirst, BlendLast, BlendFrame: Integer;
+  NewDelta, Remainder, RenderFrameDelta, ExtraAnimSec, BoundsDiag, Scale2, BlendWeight: Single;
   UseFastAnim, PoseValid, UseBillboard, BillOk: Boolean;
   LodLevel, Frame, Following, QuantStep, First, Last, PoseRow: Integer;
   AnimItem, CurItem: TXLODActorItem;
@@ -5829,10 +6015,6 @@ begin
   end;
   Master := Proxy.FMasterObject;
   if Master = nil then Exit;
-
-  { Fall back cleanly during brief cross-animation blend transitions }
-  if (Proxy.FTransitionFrame <> -1) or (Proxy.FLastFrame <> -1) then
-    Exit;
 
   if RCI.IgnoreMaterials then
   begin
@@ -5995,8 +6177,6 @@ begin
             end;
             Proxy.FAnimationMode := aamNone;
           end;
-          if (Proxy.FTransitionFrame <> -1) or (Proxy.FLastFrame <> -1) then
-            Exit;
         end;
       end;
     end;
@@ -6035,6 +6215,55 @@ begin
         First, Last, Skinned.FrameCount, TotalVisibleSkinned,
         LodLevel, Frame, Following, QuantStep, UseBillboard);
 
+      { Handle cross-animation transition blends inside GPU Skinned Instancing
+        instead of falling back to individual draw calls.
+        Under large battles (>= 400 visible units), snap to the dominant pose
+        endpoint (aligned to the current frame step) so transitions do not
+        explode unique Bone Pose Atlas bakes per frame. }
+      if (Proxy.FTransitionFrame > -1) and (Skinned.FrameCount > 0) then
+      begin
+        ScaleF := CurItem.FScaleFrames;
+        if ScaleF < 1 then ScaleF := 1;
+        BlendFirst := (Proxy.FStartFrame + (ScaleF - 1)) div ScaleF;
+        BlendLast := (Proxy.FEndFrame - (ScaleF - 1)) div ScaleF;
+        BlendFrame := Proxy.FTransitionFrame div ScaleF;
+        if BlendFrame < 0 then BlendFrame := 0
+        else if BlendFrame >= Skinned.FrameCount then BlendFrame := Skinned.FrameCount - 1;
+        if BlendLast > BlendFirst then
+          BlendWeight := ClampValue((BlendLast - (BlendFrame + Proxy.FFrameDelta)) / (BlendLast - BlendFirst), 0.0, 1.0)
+        else
+          BlendWeight := 0.0;
+        if TotalVisibleSkinned >= 400 then
+        begin
+          if BlendWeight >= 0.5 then
+          begin
+            { Quantize BlendFrame to 4-frame bucket to keep atlas compact }
+            BlendFrame := BlendFrame and (not 3);
+            if BlendFrame >= Skinned.FrameCount then BlendFrame := Skinned.FrameCount - 1;
+            Frame := BlendFrame;
+          end;
+          Following := Frame;
+          QuantStep := 0;
+        end
+        else
+        begin
+          QuantStep := (Trunc(BlendWeight * 32.0 + 0.5) + 2) and (not 3);
+          if (QuantStep <= 0) or (Frame = BlendFrame) then
+          begin
+            Following := Frame;
+            QuantStep := 0;
+          end
+          else if QuantStep >= 32 then
+          begin
+            Frame := BlendFrame;
+            Following := BlendFrame;
+            QuantStep := 0;
+          end
+          else
+            Following := BlendFrame;
+        end;
+      end;
+
       if UseBillboard then
       begin
         BillOk := GpuInstancerSubmitSkinnedBillboardCached(
@@ -6071,6 +6300,7 @@ end;
 function CanInstanceObjEffects(Obj: TXGameObject): Boolean; inline;
 var
   Effs: TOSWObjectEffects;
+  Eff: TOSWObjectEffect;
   I: Integer;
 begin
   Effs := Obj.FEffects;
@@ -6079,17 +6309,26 @@ begin
     Result := True;
     Exit;
   end;
-  if Effs.FDeferredCount > 0 then
+  for I := Effs.FCount - 1 downto 0 do
   begin
+    Eff := Effs.GetEffect(I);
+    if Eff.ClassType = TXHighlightEffect then
+    begin
+      if Eff.FRenderDeferred then
+      begin
+        Result := False;
+        Exit;
+      end;
+      Continue;
+    end;
+    { Allow dying/sinking corpses (TXLifeColorEffect named 'death') to remain in GPU
+      skinned instancing instead of falling back to thousands of per-corpse draw calls
+      and glGetFloatv stalls; building placement ghosts use a different name. }
+    if (Eff.ClassType = TXLifeColorEffect) and SameText(Eff.Name, 'death') then
+      Continue;
     Result := False;
     Exit;
   end;
-  for I := Effs.FCount - 1 downto 0 do
-    if Effs.GetEffect(I).ClassType <> TXHighlightEffect then
-    begin
-      Result := False;
-      Exit;
-    end;
   Result := True;
 end;
 
@@ -11170,11 +11409,21 @@ begin
 end;
 { @end $82825C }
 
+{$IFDEF FPC}{$IFNDEF LINUX}
+var
+  gSpaceProgObjs: array of Pointer;
+{$ENDIF}{$ENDIF}
+
 { @routine $828264 TXSpacePartition_DoProgress }
 procedure TXSpacePartition.DoProgress(const Times: TProgressTimes);
 var
   X, Y: Integer;
   Sector: TXSpaceSector;
+  {$IFDEF FPC}{$IFNDEF LINUX}
+  I, ProgCount, Stamp, Cap: Integer;
+  Child: TXSpaceChild;
+  SceneObj: TOSWBaseSceneObject;
+  {$ENDIF}{$ENDIF}
 begin
   if FSectors <> nil then
   begin
@@ -11182,17 +11431,73 @@ begin
     if (FProgressMode = sppmFullList) or (FVisibilityCulling <> sprmVisibilityCulling) then
     begin
       FUpdateStamp := FUpdateStamp + 1;
-      inherited DoProgress(Times);
+      {$IFDEF FPC}{$IFNDEF LINUX}
+      if (not gSimDecoupleBlocked) and gPortSettings.MtSimPool and Assigned(FChildren) and (FChildren.Count >= 128) and (FramePoolWorkerCount > 0) then
+      begin
+        ProgCount := 0;
+        Cap := FChildren.Count;
+        if Length(gSpaceProgObjs) < Cap then
+          SetLength(gSpaceProgObjs, Cap + (Cap shr 2));
+        for I := FChildren.Count - 1 downto 0 do
+        begin
+          gSpaceProgObjs[ProgCount] := TOSWBaseSceneObject(FChildren.List^[I]);
+          Inc(ProgCount);
+        end;
+        if ProgCount > 0 then
+          SpacePartitionProgressObjectsMT(Self, PPointerObjectList(@gSpaceProgObjs[0]), ProgCount, Times);
+        if Assigned(FBehaviours) and (FBehaviours.FCount > 0) then FBehaviours.DoProgress(Times);
+        if Assigned(FEffects) and (FEffects.FCount > 0) then FEffects.DoProgress(Times);
+        if Assigned(FOnProgress) then FOnProgress(Self, Times.DeltaTime, Times.NewTime);
+      end
+      else
+      {$ENDIF}{$ENDIF}
+        inherited DoProgress(Times);
     end
     else if (FProgressMode = sppmVisibledList) and (FSectors <> nil) then
     begin
       FUpdateStamp := FUpdateStamp + 1;
-      for Y := FMinRow to FMaxRow do
-        for X := FMinColumn to FMaxColumn do
-        begin
-          Sector := FSectors[X, Y];
-          if Sector.FProgressEnabled and (Sector.Count > 0) then Sector.DoProgress(Times);
-        end;
+      {$IFDEF FPC}{$IFNDEF LINUX}
+      if (not gSimDecoupleBlocked) and gPortSettings.MtSimPool and (FramePoolWorkerCount > 0) then
+      begin
+        Stamp := FUpdateStamp;
+        ProgCount := 0;
+        Cap := Length(gSpaceProgObjs);
+        for Y := FMinRow to FMaxRow do
+          for X := FMinColumn to FMaxColumn do
+          begin
+            Sector := FSectors[X, Y];
+            if Sector.FProgressEnabled and (Sector.FCount > 0) then
+            begin
+              for I := Sector.FCount - 1 downto 0 do
+              begin
+                Child := TXSpaceChild(Sector.FList^[I]);
+                if Child.FUpdateStamp <> Stamp then
+                begin
+                  Child.FUpdateStamp := Stamp;
+                  if ProgCount >= Cap then
+                  begin
+                    Cap := ProgCount + 1024 + (ProgCount shr 2);
+                    SetLength(gSpaceProgObjs, Cap);
+                  end;
+                  gSpaceProgObjs[ProgCount] := Child.FSceneObject;
+                  Inc(ProgCount);
+                end;
+              end;
+            end;
+          end;
+        if ProgCount > 0 then
+          SpacePartitionProgressObjectsMT(Self, PPointerObjectList(@gSpaceProgObjs[0]), ProgCount, Times);
+      end
+      else
+      {$ENDIF}{$ENDIF}
+      begin
+        for Y := FMinRow to FMaxRow do
+          for X := FMinColumn to FMaxColumn do
+          begin
+            Sector := FSectors[X, Y];
+            if Sector.FProgressEnabled and (Sector.Count > 0) then Sector.DoProgress(Times);
+          end;
+      end;
       for X := FPending.Count - 1 downto 0 do TXSpaceChild(FPending.List^[X]).Progress(Times);
       if {$IFDEF FPC}Assigned(FBehaviours) and (FBehaviours.FCount > 0){$ELSE}Behaviours <> nil{$ENDIF} then FBehaviours.DoProgress(Times);
       if Assigned(FOnProgress) then FOnProgress(Self, Times.DeltaTime, Times.NewTime);

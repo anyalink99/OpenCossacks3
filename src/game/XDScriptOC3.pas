@@ -85,7 +85,7 @@ uses
   {$IFDEF OC3_SCRIPT_NATIVE}
   , Windows, XPortSettings, XBuiltinMods, XLiveModSwitcher,
     XReplayLiveOverlay, XScriptJIT64, XProject, OSWContext,
-    XGameObject, XStateMachine, XScriptHandleTable
+    XGameObject, XStateMachine, XScriptHandleTable{$IFDEF CPUX86_64}, XEnemySearchAccel{$ENDIF}
   {$ENDIF}
   ;
 
@@ -2188,6 +2188,15 @@ end;
   6. Performance & Simulation Runtime Helpers
 ------------------------------------------------------------------------------}
 
+function DScriptOC3_TryIdleTickScale(const hnd: Integer): Boolean; stdcall;
+begin
+  {$IFDEF CPUX86_64}
+  Result := TryUpdateIdleTickScale(hnd);
+  {$ELSE}
+  Result := False;
+  {$ENDIF}
+end;
+
 function DScriptOC3_GetSimUnitLoad: Integer; stdcall;
 begin
   Result := gActiveSimUnitLoad;
@@ -2541,6 +2550,11 @@ begin
   Result := '';
 end;
 
+function DScriptOC3_TryIdleTickScale(const hnd: Integer): Boolean; stdcall;
+begin
+  Result := False;
+end;
+
 function DScriptOC3_GetSimUnitLoad: Integer; stdcall;
 begin
   Result := 0;
@@ -2635,6 +2649,7 @@ begin
   ScriptUnit.CreateFunction(' function OC3_GetStageTimings: String', @DScriptOC3_GetStageTimings);
 
   { 6. Performance & Simulation Runtime Helpers }
+  ScriptUnit.CreateFunction(' function OC3_TryIdleTickScale(const hnd: Integer): Boolean', @DScriptOC3_TryIdleTickScale);
   ScriptUnit.CreateFunction(' function OC3_GetSimUnitLoad: Integer', @DScriptOC3_GetSimUnitLoad);
   ScriptUnit.CreateFunction(' function OC3_IsSimDecoupleBlocked: Boolean', @DScriptOC3_IsSimDecoupleBlocked);
   ScriptUnit.CreateFunction(' function OC3_GetWallTimeMs: Integer', @DScriptOC3_GetWallTimeMs);

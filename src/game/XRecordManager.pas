@@ -171,7 +171,7 @@ var
 
 implementation
 
-uses {$IFDEF EDITOR}Controls, {$ENDIF}XTypes, XAnimation, XDScriptMisc, XProject, XMath, debug, XGameObjectsGrid, SysUtils, XGui, XDateTimeManager, XWallConstructor, XCastleCollection, OSWMisc, XSpacePartition, OSWApplicationFileIO{$IFDEF FPC}{$IFNDEF LINUX}, XPortSettings{$ENDIF}{$ENDIF};
+uses {$IFDEF OC3_REPLAY_AUDIT}XReplayAudit, {$ENDIF}{$IFDEF EDITOR}Controls, {$ENDIF}XTypes, XAnimation, XDScriptMisc, XProject, XMath, debug, XGameObjectsGrid, SysUtils, XGui, XDateTimeManager, XWallConstructor, XCastleCollection, OSWMisc, XSpacePartition, OSWApplicationFileIO{$IFDEF FPC}{$IFNDEF LINUX}, XPortSettings{$ENDIF}{$ENDIF};
 
 { @routine $731E5C TXRecordManager_RequestToDestroy }
 procedure TXRecordManager.RequestToDestroy(GameObject: TXGameObject);
@@ -428,6 +428,9 @@ begin
       end;
     end;
   end;
+  {$ENDIF}
+  {$IFDEF OC3_REPLAY_AUDIT}
+  if FGameMode = rgmReplay then ReplayAuditTick(Self);
   {$ENDIF}
   if FGameMode = rgmReplay then
   begin
@@ -2226,6 +2229,12 @@ end;
 procedure TXRecordManager.SetGameMode(Value: TXRecordGameMode);
 begin
   FGameMode := Value;
+  {$IFDEF FPC}{$IFNDEF LINUX}
+  if (Value in [rgmLan, rgmReplay]) or (FMode <> lmNone) then
+    BlockLocalSimulationShortcuts
+  else
+    gSimDecoupleBlocked := False;
+  {$ENDIF}{$ENDIF}
 end;
 { @end $735B64 }
 
@@ -2839,7 +2848,7 @@ begin
         if (Proj.FMap <> nil) and (Proj.FMap.FWorld <> nil) then
           Proj.FMap.FWorld.PathDataThreadClean;
         Proj.FCurrentGameMapType := gmtReplay;
-        FGameMode := rgmReplay;
+        SetGameMode(rgmReplay);
         FReplayPass := rmFrameBegin;
         FRecordPackagesCursor := Meta.PackageCursor;
         FRecordedTime := Meta.TimeSec;

@@ -30,6 +30,10 @@ type
   TXRenderPoolCollection = class(TObject) // @size $08
   public
     Items: TPersistentObjectList; // @offset $04
+    {$IFDEF FPC}
+    FLastPool0: TXRenderPoolItem;
+    FLastPool1: TXRenderPoolItem;
+    {$ENDIF}
     destructor Destroy; override; // @addr $545CCC
     constructor Create; virtual; // @addr $545C88 @slot $00
     procedure Clear; // @addr $545CFC
@@ -67,6 +71,10 @@ type
     NormalPools: TXShaderPoolCollection; // @offset $04
     IMPools: TXShaderPoolCollection; // @offset $08
     ShaderLists: TPersistentObjectList; // @offset $0C
+    {$IFDEF FPC}
+    FLastList0: TXRenderShaderLODList;
+    FLastList1: TXRenderShaderLODList;
+    {$ENDIF}
     destructor Destroy; override; // @addr $5460BC
     constructor Create; virtual; // @addr $546058 @slot $00
     procedure ClearObjects; // @unbound
@@ -144,6 +152,10 @@ end;
 { @routine $545CFC TXRenderPoolCollection_Clear }
 procedure TXRenderPoolCollection.Clear;
 begin
+  {$IFDEF FPC}
+  FLastPool0 := nil;
+  FLastPool1 := nil;
+  {$ENDIF}
   Items.Clean;
 end;
 { @end $545CFC }
@@ -163,10 +175,31 @@ function TXRenderPoolCollection.PoolFor(Mesh: TObject; Material: TOSWLibMaterial
 var
   I: Integer;
 begin
+  {$IFDEF FPC}
+  if (FLastPool0 <> nil) and (FLastPool0.Mesh = Mesh) and (FLastPool0.Material = Material) then
+  begin
+    Result := FLastPool0;
+    Exit;
+  end;
+  if (FLastPool1 <> nil) and (FLastPool1.Mesh = Mesh) and (FLastPool1.Material = Material) then
+  begin
+    Result := FLastPool1;
+    FLastPool1 := FLastPool0;
+    FLastPool0 := Result;
+    Exit;
+  end;
+  {$ENDIF}
   for I := Items.Count - 1 downto 0 do
   begin
     Result := TXRenderPoolItem(Items.List^[I]);
-    if (Mesh = Result.Mesh) and (Result.Material = Material) then Exit;
+    if (Mesh = Result.Mesh) and (Result.Material = Material) then
+    begin
+      {$IFDEF FPC}
+      FLastPool1 := FLastPool0;
+      FLastPool0 := Result;
+      {$ENDIF}
+      Exit;
+    end;
   end;
   Result := nil;
 end;
@@ -177,10 +210,33 @@ function TXRenderPoolCollection.PoolFor(Mesh: TObject; Material: TOSWLibMaterial
 var
   I: Integer;
 begin
+  {$IFDEF FPC}
+  if (FLastPool0 <> nil) and (FLastPool0.Mesh = Mesh) and (FLastPool0.Material = Material) and
+     (FLastPool0.MinDist = MinDist) and (FLastPool0.MaxDist = MaxDist) then
+  begin
+    Result := FLastPool0;
+    Exit;
+  end;
+  if (FLastPool1 <> nil) and (FLastPool1.Mesh = Mesh) and (FLastPool1.Material = Material) and
+     (FLastPool1.MinDist = MinDist) and (FLastPool1.MaxDist = MaxDist) then
+  begin
+    Result := FLastPool1;
+    FLastPool1 := FLastPool0;
+    FLastPool0 := Result;
+    Exit;
+  end;
+  {$ENDIF}
   for I := Items.Count - 1 downto 0 do
   begin
     Result := TXRenderPoolItem(Items.List^[I]);
-    if (Mesh = Result.Mesh) and (Result.Material = Material) and (Result.MinDist = MinDist) and (Result.MaxDist = MaxDist) then Exit;
+    if (Mesh = Result.Mesh) and (Result.Material = Material) and (Result.MinDist = MinDist) and (Result.MaxDist = MaxDist) then
+    begin
+      {$IFDEF FPC}
+      FLastPool1 := FLastPool0;
+      FLastPool0 := Result;
+      {$ENDIF}
+      Exit;
+    end;
   end;
   Result := nil;
 end;
@@ -331,6 +387,10 @@ end;
 { @routine $546100 TXRenderShaderLODPoolCollection_Clear }
 procedure TXRenderShaderLODPoolCollection.Clear;
 begin
+  {$IFDEF FPC}
+  FLastList0 := nil;
+  FLastList1 := nil;
+  {$ENDIF}
   NormalPools.Clear;
   IMPools.Clear;
   ShaderLists.Clean;
@@ -349,13 +409,31 @@ var
   I: Integer;
   Item: TXRenderShaderLODList;
 begin
+  {$IFDEF FPC}
+  if (FLastList0 <> nil) and (FLastList0.ShaderLODs = Definition) and (FLastList0.LibMaterial = Material) then
+  begin
+    Result := FLastList0;
+    Exit;
+  end;
+  if (FLastList1 <> nil) and (FLastList1.ShaderLODs = Definition) and (FLastList1.LibMaterial = Material) then
+  begin
+    Result := FLastList1;
+    FLastList1 := FLastList0;
+    FLastList0 := Result;
+    Exit;
+  end;
+  {$ENDIF}
   Result := nil;
   for I := ShaderLists.Count - 1 downto 0 do
   begin
-    Item := TXRenderShaderLODList(ShaderLists.Get(I));
+    Item := TXRenderShaderLODList(ShaderLists.List^[I]);
     if (Definition = Item.ShaderLODs) and (Item.LibMaterial = Material) then
     begin
       Result := Item;
+      {$IFDEF FPC}
+      FLastList1 := FLastList0;
+      FLastList0 := Item;
+      {$ENDIF}
       Break;
     end;
   end;

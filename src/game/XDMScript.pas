@@ -363,7 +363,7 @@ uses debug, XDScriptCamera, XDScriptEnviroment, XDScriptGameObject, XDScriptGrou
   XDScriptPlayer, XDScriptProject, XDScriptSound, XDScriptStateMachine,
   XDScriptTrigger, XDScriptUser, XDScriptBehaviour, XDScriptQueryMachine,
   XDScriptParser, XDScriptEditor, XDScriptDebug, XDScriptSteamAPP, XDScriptOC3, SysUtils, OSWUtils, XMisc,
-  XFOWRender, XRace, XRenderer, OSWRegExpr, {$IFNDEF LINUX}Windows, {$ENDIF}Types, OSWApplicationFileIO, OSWMod, OSWGeometry, XGui, XResource{$IFNDEF FPC}, FastMM4{$ENDIF}{$IFDEF FPC}{$IFNDEF LINUX}, XLiveModSwitcher{$ENDIF}{$ENDIF}{$IFDEF CPUX86_64}{$IFDEF FPC}, XScriptBytecodeVM, XScriptHandleTable{$ENDIF}{$ENDIF};
+  XFOWRender, XRace, XRenderer, OSWRegExpr, {$IFNDEF LINUX}Windows, {$ENDIF}Types, OSWApplicationFileIO, OSWMod, OSWGeometry, XGui, XResource{$IFNDEF FPC}, FastMM4{$ENDIF}{$IFDEF FPC}{$IFNDEF LINUX}, XLiveModSwitcher{$ENDIF}{$ENDIF}{$IFDEF CPUX86_64}{$IFDEF FPC}, XScriptBytecodeVM, XScriptHandleTable, XEnemySearchAccel{$ENDIF}{$ENDIF};
 
 const
   ExactSerializedType: Integer = 1; // @addr $8FA4F8
@@ -2364,6 +2364,9 @@ var
   ValueType: TDSTypeBase;
   Constant: TDSConstant;
 begin
+  {$IFDEF CPUX86_64}{$IFDEF FPC}
+  InvalidateEnemySearchAccel;
+  {$ENDIF}{$ENDIF}
   for Index := 0 to FGlobalVariables.Count - 1 do
   begin
     Variable := TDSVariable(FGlobalVariables.List^[Index]);
@@ -2867,6 +2870,9 @@ end;
 { @routine $709710 TXDMScript_CleanFramework }
 procedure TXDMScript.CleanFramework(DiscardGlobals: Boolean);
 begin
+  {$IFDEF CPUX86_64}{$IFDEF FPC}
+  InvalidateEnemySearchAccel;
+  {$ENDIF}{$ENDIF}
   CleanFrameworkProgram(DiscardGlobals);
   CleanFrameworkCode;
 end;

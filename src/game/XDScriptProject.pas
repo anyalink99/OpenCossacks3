@@ -8804,17 +8804,26 @@ end;
 function DScriptTopologyGetZoneIndex(x, y: Single): Integer; stdcall;
 var
   World: TXWorld;
+  Topology: TXTopology;
   I, J: Integer;
 begin
   World := GetSafeTopologyWorld;
-  if (World <> nil) and (World.FTopology <> nil) then
+  if World <> nil then
   begin
-    I := OSWGeometry.Floor(2 * x + World.Width div 2);
-    J := OSWGeometry.Floor(2 * y + World.Height div 2);
-    Result := World.FTopology.GetTopZonesMap(I, J);
-  end
-  else
-    Result := -1;
+    Topology := World.FTopology;
+    if Topology <> nil then
+    begin
+      I := OSWGeometry.FastFloor(2 * x + World.Width div 2);
+      J := OSWGeometry.FastFloor(2 * y + World.Height div 2);
+      if (Cardinal(I) < Cardinal(Length(Topology.FZoneIndex))) and
+         (Cardinal(J) < Cardinal(Length(Topology.FZoneIndex[I]))) then
+        Result := Topology.FZoneIndex[I, J]
+      else
+        Result := -1;
+      Exit;
+    end;
+  end;
+  Result := -1;
 end;
 { @end $6B6BF4 }
 

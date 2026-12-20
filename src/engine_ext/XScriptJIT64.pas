@@ -123,6 +123,7 @@ type
     CodeSizes: array of Integer;
     MayUseStrings: array of Boolean;
     NeedsFrameRecord: array of Boolean;
+    NeedsDisplay: array of Boolean;
     UsesScratchFrame: array of Boolean;
     UsesActiveModule: array of Boolean;
     CompileAttempted: array of Boolean;
@@ -197,10 +198,25 @@ procedure ShutdownGlobalScriptJIT64;
 
 function RunScriptJIT64SelfTest: Boolean; overload;
 function RunScriptJIT64SelfTest(out SummaryReport: AnsiString): Boolean; overload;
+
+{$IFDEF XSCRIPT_JIT64_NATIVE}
+type
+  TJITNativeAccelFn = function(Locals: PInt64; var OutResult: Int64): Int32; stdcall;
+  TJITNativeAccelResolver = function(const FuncName: AnsiString;
+    ParamCount: Integer; CodePtr: Pointer; CodeLen: Integer): TJITNativeAccelFn;
+
+var
+  gJITNativeAccelResolver: TJITNativeAccelResolver = nil;
+{$ENDIF}
 function RunScriptJIT64SelfTest(out SummaryReport: AnsiString;
   out BenchResult: TXScriptJIT64BenchmarkResult): Boolean; overload;
 
 implementation
+
+{$IFDEF XSCRIPT_JIT64_NATIVE}
+uses
+  XScriptPerfTelemetry;
+{$ENDIF}
 
 const
   cCRLF = #13#10;
@@ -525,8 +541,8 @@ const
     $00, $00            { 4-byte alignment padding }
   );
   cFastEntryUnwind: array[0..11] of Byte = (
-    $01, $08, $03, $05, { Version=1, Flags=0, PrologSize=8, CodeCount=3, FrameReg=RBP(5) }
-    $08, $D2,           { off  8: UWOP_ALLOC_SMALL 112 bytes ((13+1)*8) }
+    $01, $0B, $03, $05, { Version=1, Flags=0, PrologSize=11, CodeCount=3, FrameReg=RBP(5) }
+    $0B, $F2,           { off 11: UWOP_ALLOC_SMALL 128 bytes ((15+1)*8) }
     $04, $03,           { off  4: UWOP_SET_FPREG (RBP) }
     $01, $50,           { off  1: UWOP_PUSH_NONVOL RBP }
     $00, $00            { 4-byte alignment padding }
@@ -2181,7 +2197,7 @@ end;
 { Hot-path host call helper: ZERO managed locals! Dispatches 0..4 scalar/ptr
   and hot float/mixed Win64 ABI callbacks directly via typed stdcall pointers
   (bypasses InvokeWin64HostCallbackRaw FFI trampoline completely). }
-function JITHelper_CallHost(Ctx: PJITContext; PC, HostIdx: Int32): Int32; stdcall;
+function JITHelper_CallHostImpl(Ctx: PJITContext; PC, HostIdx: Int32): Int32; stdcall;
 var
   V: TXScriptVMMirror;
   M: TXScriptModuleMirror;
@@ -2586,6 +2602,28 @@ begin
     Result := JITHelper_CallHostGeneralNoStr(Ctx, PC, HostDescPtr, BaseArgSP);
 end;
 
+function JITHelper_CallHost(Ctx: PJITContext; PC, HostIdx: Int32): Int32; stdcall;
+var
+  T0, T1: Int64;
+  M: TXScriptModuleMirror;
+  HostDescPtr: PXScriptHostFuncDesc;
+begin
+  if not gScriptPerfCaptureActive then
+  begin
+    Result := JITHelper_CallHostImpl(Ctx, PC, HostIdx);
+    Exit;
+  end;
+  T0 := ScriptPerfNowTicks;
+  Result := JITHelper_CallHostImpl(Ctx, PC, HostIdx);
+  T1 := ScriptPerfNowTicks;
+  M := TXScriptModuleMirror(Pointer(Ctx^.ActiveModule));
+  if (M <> nil) and (LongWord(HostIdx) < LongWord(Length(M.FHostFuncs))) then
+  begin
+    HostDescPtr := @M.FHostFuncs[HostIdx];
+    ScriptPerfRecordSlowJitHelper(HostDescPtr^.Address, HostDescPtr^.Name, False, T1 - T0);
+  end;
+end;
+
 function JITHelper_CallScriptSlow(Ctx: PJITContext; PC, CalleeId, ArgCount, SubOp: Int32): Int32; stdcall;
 var
   V: TXScriptVMMirror;
@@ -2782,7 +2820,7 @@ begin
   Result := Int32(RetCode);
 end;
 
-function JITHelper_CallExternal(Ctx: PJITContext; PC: Int32; ExtAddr: Pointer;
+function JITHelper_CallExternalImpl(Ctx: PJITContext; PC: Int32; ExtAddr: Pointer;
   ArgCount, SubOp: Int32): Int32; stdcall;
 var
   V: TXScriptVMMirror;
@@ -3020,6 +3058,30 @@ begin
   Ctx^.ActiveFuncId := OldFuncId;
 
   Result := Int32(RetCode);
+end;
+
+function JITHelper_CallExternal(Ctx: PJITContext; PC: Int32; ExtAddr: Pointer;
+  ArgCount, SubOp: Int32): Int32; stdcall;
+var
+  T0, T1: Int64;
+  CacheSlot: Int32;
+  FuncDescPtr: PXScriptFuncDesc;
+begin
+  if not gScriptPerfCaptureActive then
+  begin
+    Result := JITHelper_CallExternalImpl(Ctx, PC, ExtAddr, ArgCount, SubOp);
+    Exit;
+  end;
+  T0 := ScriptPerfNowTicks;
+  Result := JITHelper_CallExternalImpl(Ctx, PC, ExtAddr, ArgCount, SubOp);
+  T1 := ScriptPerfNowTicks;
+  CacheSlot := Int32((PtrUInt(ExtAddr) shr 4) and 255);
+  if (ExtAddr <> nil) and (Ctx^.JIT.FExtCache[CacheSlot].ExtAddr = ExtAddr) then
+  begin
+    FuncDescPtr := Ctx^.JIT.FExtCache[CacheSlot].FuncDescPtr;
+    if FuncDescPtr <> nil then
+      ScriptPerfRecordSlowJitHelper(ExtAddr, FuncDescPtr^.Name, True, T1 - T0);
+  end;
 end;
 
 {===============================================================================
@@ -3396,6 +3458,15 @@ begin
   EmitREX(E, False, Dst, 0, Base);
   EmitB(E, $0F);
   EmitB(E, $B6);
+  EmitModRM_Disp(E, Dst, Base, Disp);
+end;
+
+{ movsx dst64, byte ptr [base + disp] }
+procedure X64_MovSX_M8(var E: TX64Emitter; Dst, Base: Integer; Disp: Int32); inline;
+begin
+  EmitREX(E, True, Dst, 0, Base);
+  EmitB(E, $0F);
+  EmitB(E, $BE);
   EmitModRM_Disp(E, Dst, Base, Disp);
 end;
 
@@ -4371,8 +4442,10 @@ begin
 end;
 
 { Direct native x86-64 stdcall host call emission (zero Pascal helper, zero FFI).
-  Handles ALL 0..4-arg scalar/pointer/boolean/single host callbacks returning
-  void, integer (8/16/32/64 signed/unsigned), boolean, non-handle pointer, or single.
+  Handles ALL 0..8-arg scalar/pointer/boolean/single/var-scalar host callbacks
+  returning void, integer (8/16/32/64 signed/unsigned), boolean, non-handle
+  pointer, or single. Post-call VM-arena normalization for var params runs inline
+  in native x64 (matching HelperNormalizeVarSlot identically).
   Relies on Win64 SEH unwind tables registered via RtlAddFunctionTable so any
   Pascal exception raised inside the host callback unwinds cleanly to ExecuteJIT. }
 function EmitTryDirectNativeHostCall(var E: TX64Emitter; M: TXScriptModuleMirror;
@@ -4381,9 +4454,10 @@ const
   cIntArgRegs: array[0..3] of Integer = (REG_RCX, REG_RDX, REG_R8, REG_R9);
 var
   D: PXScriptHostFuncDesc;
-  K, ParamCnt, ArgDisp: Integer;
+  K, V, ParamCnt, RegParamCnt, ArgDisp, StackDisp, VarNormCount: Integer;
+  VarNormKinds: array[0..7] of TXScriptHostParamKind;
   HasRet: Boolean;
-  LblTrap: Integer;
+  LblTrap, LblNorm, LblSkip: Integer;
 begin
   Result := False;
   if not gSEHAvailable then
@@ -4391,7 +4465,7 @@ begin
   if LongWord(HostIdx) >= LongWord(Length(M.FHostFuncs)) then
     Exit;
   D := @M.FHostFuncs[HostIdx];
-  if (D^.Address = nil) or D^.HasStrParams or D^.HasVarParams or (D^.ParamCount > 4) then
+  if (D^.Address = nil) or D^.HasStrParams or (D^.ParamCount > 8) then
     Exit;
 
   { Validate return kind }
@@ -4412,11 +4486,15 @@ begin
   if (StoreToLocalDisp >= 0) and (not HasRet) then
     Exit;
 
-  { Validate all parameter kinds (0..4 Microsoft x64 register args: RCX/RDX/R8/R9 or XMM0..XMM3) }
+  { Validate all parameter kinds (0..8 Microsoft x64 register + stack args, including non-string var params) }
   ParamCnt := D^.ParamCount;
   for K := 0 to ParamCnt - 1 do
   begin
-    if not (D^.Params[K] in [hpkInt32, hpkUInt32, hpkInt64, hpkBoolean, hpkPointer, hpkSingle]) then
+    if not (D^.Params[K] in [
+      hpkInt32, hpkUInt32, hpkInt64, hpkBoolean, hpkPointer, hpkSingle,
+      hpkVarInt8, hpkVarUInt8, hpkVarInt16, hpkVarUInt16,
+      hpkVarInt32, hpkVarUInt32, hpkVarInt64, hpkVarBoolean, hpkVarPointer, hpkVarSingle
+    ]) then
       Exit;
   end;
 
@@ -4435,8 +4513,54 @@ begin
     X64_JccLabel(E, CC_AE, LblTrap);
   end;
 
-  { 2. Load 0..4 positional Win64 ABI arguments directly from eval stack [R14 - ...] }
-  for K := 0 to ParamCnt - 1 do
+  VarNormCount := 0;
+
+  { 2a. Store stack arguments 4..ParamCnt-1 into [RSP + 32 + (K-4)*8] BEFORE loading arg regs }
+  for K := 4 to ParamCnt - 1 do
+  begin
+    ArgDisp := -(ParamCnt - K) * 8;
+    StackDisp := 32 + (K - 4) * 8;
+    case D^.Params[K] of
+      hpkSingle, hpkUInt32:
+        begin
+          X64_MovRM32(E, REG_RAX, REG_R14, ArgDisp);
+          X64_MovMR64(E, REG_RSP, StackDisp, REG_RAX);
+        end;
+      hpkInt32:
+        begin
+          X64_MovSXD_M32(E, REG_RAX, REG_R14, ArgDisp);
+          X64_MovMR64(E, REG_RSP, StackDisp, REG_RAX);
+        end;
+      hpkBoolean:
+        begin
+          X64_CmpMI64(E, REG_R14, ArgDisp, 0);
+          X64_SetCC_R8(E, CC_NE, REG_RAX);
+          X64_MovZX_R8(E, REG_RAX, REG_RAX);
+          X64_MovMR64(E, REG_RSP, StackDisp, REG_RAX);
+        end;
+      hpkVarInt8, hpkVarUInt8, hpkVarInt16, hpkVarUInt16,
+      hpkVarInt32, hpkVarUInt32, hpkVarBoolean, hpkVarSingle:
+        begin
+          X64_MovRM64(E, REG_RAX, REG_R14, ArgDisp);
+          X64_MovMR64(E, REG_RSP, StackDisp, REG_RAX);
+          X64_MovMR64(E, REG_RBP, -(VarNormCount + 1) * 8, REG_RAX);
+          VarNormKinds[VarNormCount] := D^.Params[K];
+          Inc(VarNormCount);
+        end;
+    else
+      begin
+        { hpkInt64, hpkPointer, hpkVarInt64, hpkVarPointer }
+        X64_MovRM64(E, REG_RAX, REG_R14, ArgDisp);
+        X64_MovMR64(E, REG_RSP, StackDisp, REG_RAX);
+      end;
+    end;
+  end;
+
+  { 2b. Load 0..3 positional Win64 ABI register arguments directly from eval stack [R14 - ...] }
+  RegParamCnt := ParamCnt;
+  if RegParamCnt > 4 then
+    RegParamCnt := 4;
+  for K := 0 to RegParamCnt - 1 do
   begin
     ArgDisp := -(ParamCnt - K) * 8;
     case D^.Params[K] of
@@ -4451,6 +4575,14 @@ begin
           X64_CmpMI64(E, REG_R14, ArgDisp, 0);
           X64_SetCC_R8(E, CC_NE, cIntArgRegs[K]);
           X64_MovZX_R8(E, cIntArgRegs[K], cIntArgRegs[K]);
+        end;
+      hpkVarInt8, hpkVarUInt8, hpkVarInt16, hpkVarUInt16,
+      hpkVarInt32, hpkVarUInt32, hpkVarBoolean, hpkVarSingle:
+        begin
+          X64_MovRM64(E, cIntArgRegs[K], REG_R14, ArgDisp);
+          X64_MovMR64(E, REG_RBP, -(VarNormCount + 1) * 8, cIntArgRegs[K]);
+          VarNormKinds[VarNormCount] := D^.Params[K];
+          Inc(VarNormCount);
         end;
     else
       X64_MovRM64(E, cIntArgRegs[K], REG_R14, ArgDisp);
@@ -4487,7 +4619,7 @@ begin
   X64_MovMI32_32(E, REG_R12, gCtxOff.ActiveHostIdx, -1);
   X64_IncM64(E, REG_R12, gCtxOff.HostCalls);
 
-  { 5. Normalize return value per Win64 ABI and write to local or eval stack }
+  { 5. Normalize return value per Win64 ABI }
   if HasRet then
   begin
     case D^.ReturnKind of
@@ -4508,7 +4640,55 @@ begin
     else
       ; { frkInt64, frkPtrInt: full 64-bit value already in RAX }
     end;
+  end;
 
+  { 5b. Inline VM-arena normalization for var params (matches HelperNormalizeVarSlot identically) }
+  if VarNormCount > 0 then
+  begin
+    if HasRet then
+      X64_MovRR64(E, REG_R11, REG_RAX);
+    for V := 0 to VarNormCount - 1 do
+    begin
+      LblNorm := EmitAllocLabel(E);
+      LblSkip := EmitAllocLabel(E);
+      X64_MovRM64(E, REG_RAX, REG_RBP, -(V + 1) * 8);
+
+      X64_MovRR64(E, REG_RDX, REG_RAX);
+      X64_AluRM64(E, $2B, REG_RDX, REG_R12, gCtxOff.LocalsArenaStart);
+      X64_AluRM64(E, $3B, REG_RDX, REG_R12, gCtxOff.LocalsArenaBytes);
+      X64_JccLabel(E, CC_B, LblNorm);
+
+      X64_MovRR64(E, REG_RDX, REG_RAX);
+      X64_AluRM64(E, $2B, REG_RDX, REG_R12, gCtxOff.GlobalsPtr);
+      X64_AluRM64(E, $3B, REG_RDX, REG_R12, gCtxOff.GlobalsArenaBytes);
+      X64_JccLabel(E, CC_AE, LblSkip);
+
+      EmitBindLabel(E, LblNorm);
+      case VarNormKinds[V] of
+        hpkVarInt8:    X64_MovSX_M8(E, REG_RCX, REG_RAX, 0);
+        hpkVarUInt8:   X64_MovZX_M8(E, REG_RCX, REG_RAX, 0);
+        hpkVarInt16:   X64_MovSX_M16(E, REG_RCX, REG_RAX, 0);
+        hpkVarUInt16:  X64_MovZX_M16(E, REG_RCX, REG_RAX, 0);
+        hpkVarInt32:   X64_MovSXD_M32(E, REG_RCX, REG_RAX, 0);
+        hpkVarUInt32,
+        hpkVarSingle:  X64_MovRM32(E, REG_RCX, REG_RAX, 0);
+        hpkVarBoolean:
+          begin
+            X64_CmpMI8(E, REG_RAX, 0, 0);
+            X64_SetCC_R8(E, CC_NE, REG_RCX);
+            X64_MovZX_R8(E, REG_RCX, REG_RCX);
+          end;
+      end;
+      X64_MovMR64(E, REG_RAX, 0, REG_RCX);
+      EmitBindLabel(E, LblSkip);
+    end;
+    if HasRet then
+      X64_MovRR64(E, REG_RAX, REG_R11);
+  end;
+
+  { 6. Write normalized return value to local or eval stack }
+  if HasRet then
+  begin
     if StoreToLocalDisp >= 0 then
       X64_MovMR64(E, REG_R13, StoreToLocalDisp, REG_RAX)
     else if ParamCnt = 0 then
@@ -4904,6 +5084,7 @@ begin
   SetLength(FModules[Result].CodeSizes, FnCount);
   SetLength(FModules[Result].MayUseStrings, FnCount);
   SetLength(FModules[Result].NeedsFrameRecord, FnCount);
+  SetLength(FModules[Result].NeedsDisplay, FnCount);
   SetLength(FModules[Result].UsesScratchFrame, FnCount);
   SetLength(FModules[Result].UsesActiveModule, FnCount);
   SetLength(FModules[Result].CompileAttempted, FnCount);
@@ -4914,6 +5095,7 @@ begin
     FModules[Result].CodeSizes[I] := 0;
     FModules[Result].MayUseStrings[I] := False;
     FModules[Result].NeedsFrameRecord[I] := False;
+    FModules[Result].NeedsDisplay[I] := False;
     FModules[Result].UsesScratchFrame[I] := False;
     FModules[Result].UsesActiveModule[I] := False;
     FModules[Result].CompileAttempted[I] := False;
@@ -4944,6 +5126,7 @@ begin
       FModules[I].CodeSizes := nil;
       FModules[I].MayUseStrings := nil;
       FModules[I].NeedsFrameRecord := nil;
+      FModules[I].NeedsDisplay := nil;
       FModules[I].UsesScratchFrame := nil;
       FModules[I].UsesActiveModule := nil;
       FModules[I].CompileAttempted := nil;
@@ -5055,6 +5238,7 @@ begin
           if Instr^.SubOp <> 0 then
           begin
             FModules[ModCacheIdx].NeedsFrameRecord[F] := True;
+            FModules[ModCacheIdx].NeedsDisplay[F] := True;
             FModules[ModCacheIdx].MayUseStrings[F] := True;
             if (Instr^.Op = opStoreLocal) and
                ((I = FD^.EntryPC) or (not IsProvablyRawInstr(@M.FCode[I - 1], M))) then
@@ -5068,6 +5252,7 @@ begin
             if (Instr^.ArgA >= 0) and ((Instr^.SubOp shr 1) <> 0) then
             begin
               FModules[ModCacheIdx].NeedsFrameRecord[F] := True;
+              FModules[ModCacheIdx].NeedsDisplay[F] := True;
               if (Instr^.SubOp and 1) <> 0 then
                 FModules[ModCacheIdx].HasOuterStrWrite := True;
             end;
@@ -5118,7 +5303,10 @@ begin
           begin
             FModules[ModCacheIdx].UsesActiveModule[F] := True;
             if (Instr^.SubOp shr 1) <> 0 then
+            begin
               FModules[ModCacheIdx].NeedsFrameRecord[F] := True;
+              FModules[ModCacheIdx].NeedsDisplay[F] := True;
+            end;
             CalleeId := Instr^.Imm32;
             if (CalleeId >= 0) and (CalleeId < FnCount) and (CalleeId <> F) then
             begin
@@ -5188,6 +5376,33 @@ begin
       if not FModules[ModCacheIdx].NeedsFrameRecord[CallerFn] then
       begin
         FModules[ModCacheIdx].NeedsFrameRecord[CallerFn] := True;
+        Queue[QTail] := CallerFn;
+        Inc(QTail);
+      end;
+      EdgeIdx := RevNext[EdgeIdx];
+    end;
+  end;
+
+  { Pass 4: O(V + E) upward BFS propagation for NeedsDisplay }
+  QHead := 0;
+  QTail := 0;
+  for F := 0 to FnCount - 1 do
+    if FModules[ModCacheIdx].NeedsDisplay[F] then
+    begin
+      Queue[QTail] := F;
+      Inc(QTail);
+    end;
+  while QHead < QTail do
+  begin
+    CurFn := Queue[QHead];
+    Inc(QHead);
+    EdgeIdx := RevHead[CurFn];
+    while EdgeIdx >= 0 do
+    begin
+      CallerFn := RevCaller[EdgeIdx];
+      if not FModules[ModCacheIdx].NeedsDisplay[CallerFn] then
+      begin
+        FModules[ModCacheIdx].NeedsDisplay[CallerFn] := True;
         Queue[QTail] := CallerFn;
         Inc(QTail);
       end;
@@ -5332,6 +5547,8 @@ var
   ExtEntry: PXScriptEntryPoint;
   ExtMod: TXScriptModule;
   ExtModMirror: TXScriptModuleMirror;
+  AccelFn: TJITNativeAccelFn;
+  LblAccelFallback, LblAccelRootRet: Integer;
 
   function FloatOpToSSE(Op: TXScriptOpCode): Byte; inline;
   begin
@@ -5412,6 +5629,32 @@ var
         end;
       end;
     end;
+  end;
+
+  { Guard that none of the top ArgCount operand-stack arguments is an AnsiString.
+    When Ctx^.TouchedStrings = 0 (common case), costs 1 compare + predicted jump.
+    When Ctx^.TouchedStrings <> 0, checks ONLY the ArgCount bytes in StackKinds so
+    all numeric/pointer calls still take the native FastEntry path instead of Slow! }
+  procedure EmitGuardNoStringArgs(ArgCnt, LblSlowId: Integer);
+  var
+    ArgI, LblRaw: Integer;
+  begin
+    if ArgCnt <= 0 then
+      Exit;
+    LblRaw := EmitAllocLabel(E);
+    X64_CmpMI8(E, REG_R12, gCtxOff.TouchedStrings, 0);
+    X64_JccLabel(E, CC_E, LblRaw);
+    X64_MovRR64(E, REG_RAX, REG_R14);
+    X64_AluRR64(E, $29, REG_RAX, REG_RDI);
+    X64_ShrR64_Imm(E, REG_RAX, 3);
+    X64_SubRI64(E, REG_RAX, ArgCnt);
+    X64_AluRM64(E, $03, REG_RAX, REG_R12, gCtxOff.StackKindsPtr);
+    for ArgI := 0 to ArgCnt - 1 do
+    begin
+      X64_CmpMI8(E, REG_RAX, ArgI, 0);
+      X64_JccLabel(E, CC_NE, LblSlowId);
+    end;
+    EmitBindLabel(E, LblRaw);
   end;
 
   { Emit SSE2 float comparison + conditional branch on XMM0 (left) vs XMM1 (right)
@@ -5828,7 +6071,49 @@ begin
   EmitBindLabel(E, LblFastEntry);
   X64_Push(E, REG_RBP);
   X64_MovRR64(E, REG_RBP, REG_RSP);
-  X64_SubRI64(E, REG_RSP, 112);
+  X64_SubRI64(E, REG_RSP, 128);
+
+  { Optional native Pascal accelerator hook (e.g. XEnemySearchAccel):
+    Calls AccelFn(R13=Locals, [RBP-8]=@OutResult): Int32.
+    Returns 1 -> write OutResult (if HasReturnVal) and return immediately; 0 -> fall through to JIT64. }
+  if Assigned(gJITNativeAccelResolver) and (not UsesScratchFrame) then
+  begin
+    AccelFn := gJITNativeAccelResolver(FD^.Name, FD^.ParamCount, @M.FCode[EntryPC], CodeLen);
+    if Assigned(AccelFn) then
+    begin
+      LblAccelFallback := EmitAllocLabel(E);
+      X64_MovRR64(E, REG_RCX, REG_R13);
+      X64_LeaRM64(E, REG_RDX, REG_RBP, -8);
+      X64_MovRI64(E, REG_RAX, Int64(PtrUInt(@AccelFn)));
+      X64_CallReg(E, REG_RAX);
+      X64_TestRR32(E, REG_RAX, REG_RAX);
+      X64_JccLabel(E, CC_E, LblAccelFallback);
+      if FD^.HasReturnVal then
+      begin
+        LblAccelRootRet := EmitAllocLabel(E);
+        X64_MovRM64(E, REG_RAX, REG_RBP, -8);
+        X64_CmpMI32(E, REG_R12, gCtxOff.FrameTop, 0);
+        X64_JccLabel(E, CC_E, LblAccelRootRet);
+        X64_MovRM64(E, REG_RCX, REG_R12, gCtxOff.CurStackBasePtr);
+        X64_MovMR64(E, REG_RCX, 0, REG_RAX);
+        X64_LeaRM64(E, REG_R14, REG_RCX, 8);
+        X64_JmpLabel(E, LblNormalRet);
+        EmitBindLabel(E, LblAccelRootRet);
+        X64_MovMR64(E, REG_R12, gCtxOff.RootRetVal, REG_RAX);
+        X64_MovMI8(E, REG_R12, gCtxOff.HasRootRet, 1);
+        X64_JmpLabel(E, LblNormalRet);
+      end
+      else
+      begin
+        { Void procedure fast return: match opRet(SubOp=0) stack contract }
+        X64_CmpMI32(E, REG_R12, gCtxOff.FrameTop, 0);
+        X64_JccLabel(E, CC_E, LblNormalRet);
+        X64_MovRM64(E, REG_R14, REG_R12, gCtxOff.CurStackBasePtr);
+        X64_JmpLabel(E, LblNormalRet);
+      end;
+      EmitBindLabel(E, LblAccelFallback);
+    end;
+  end;
 
   {=============================================================================
     3. Main Bytecode-to-x86-64 Translation Loop with Peephole Superinstructions
@@ -7723,26 +8008,33 @@ begin
           CalleeId := Instr^.Imm32;
           ArgCount := Instr^.ArgA;
 
-          { Use direct native JIT-to-JIT FastEntry call when DepthDiff=0, valid callee,
-            callee never uses strings or frame records; if caller MayUseStrings and ArgCount > 0,
-            guard on Ctx.TouchedStrings = 0 so string args fall back cleanly to CallScriptSlow. }
+          { Use direct native JIT-to-JIT FastEntry call whenever DepthDiff=0 and callee does
+            not require outer-scope display chain (supports MayUseStrings and UsesScratchFrame
+            natively in x86-64, and inspects StackKinds so TouchedStrings=1 never forces
+            integer/float/pointer calls onto JITHelper_CallScriptSlow!). }
           if (Instr^.SubOp shr 1 = 0) and
              (CalleeId >= 0) and (CalleeId < Length(M.FFunctions)) and
-             (not FModules[ModCacheIdx].MayUseStrings[CalleeId]) and
-             (not FModules[ModCacheIdx].NeedsFrameRecord[CalleeId]) and
+             (not FModules[ModCacheIdx].NeedsDisplay[CalleeId]) and
              (ArgCount >= 0) and (ArgCount <= M.FFunctions[CalleeId].LocalCount) then
           begin
             CalleeFD := @M.FFunctions[CalleeId];
             CalleeLocalCount := CalleeFD^.LocalCount;
             RemLocals := CalleeLocalCount - ArgCount;
+            CalleeMayUseStrings := FModules[ModCacheIdx].MayUseStrings[CalleeId];
+            CalleeNeedsFrame := FModules[ModCacheIdx].NeedsFrameRecord[CalleeId];
+            NeedFrameInit := CalleeMayUseStrings or CalleeNeedsFrame;
 
-            LblSlow := EmitAllocLabel(E);
             LblDone := EmitAllocLabel(E);
+            LblSlow := EmitAllocColdHelper(E, @JITHelper_CallScriptSlow, 5,
+              OrigPC, CalleeId, ArgCount, Instr^.SubOp, LblDone);
 
-            if MayUseStrings and (ArgCount > 0) then
+            if ArgCount > 0 then
             begin
-              X64_CmpMI8(E, REG_R12, gCtxOff.TouchedStrings, 0);
-              X64_JccLabel(E, CC_NE, LblSlow);
+              LblTrap := EmitAllocTrap(E, vmErrStackUnderflow, OrigPC);
+              X64_LeaRM64(E, REG_RAX, REG_RDI, ArgCount * 8);
+              X64_AluRR64(E, $39, REG_R14, REG_RAX);
+              X64_JccLabel(E, CC_B, LblTrap);
+              EmitGuardNoStringArgs(ArgCount, LblSlow);
             end;
 
             if CalleeId <> FuncIdx then
@@ -7756,50 +8048,86 @@ begin
               X64_JccLabel(E, CC_E, LblSlow);
             end;
 
-            { Check FrameTop + 1 < MaxFrames }
+            { Check FrameTop + 1 < MaxFrames (RCX = NewFrameTop) }
             LblTrap := EmitAllocTrap(E, vmErrCallStackOverflow, OrigPC);
             X64_MovRM32(E, REG_RCX, REG_R12, gCtxOff.FrameTop);
             X64_IncR32(E, REG_RCX);
             X64_AluRM32(E, $3B, REG_RCX, REG_R12, gCtxOff.MaxFrames); { cmp ecx, MaxFrames }
             X64_JccLabel(E, CC_GE, LblTrap);
 
-            { Check LocalTop + CalleeLocalCount <= MaxLocals }
-            LblTrap := EmitAllocTrap(E, vmErrLocalOverflow, OrigPC);
-            X64_MovRM32(E, REG_RDX, REG_R12, gCtxOff.LocalTop);
-            X64_MovRR32(E, REG_R8, REG_RDX);
             if CalleeLocalCount > 0 then
-              X64_AddRI64(E, REG_R8, CalleeLocalCount);
-            X64_AluRM32(E, $3B, REG_R8, REG_R12, gCtxOff.MaxLocals); { cmp r8d, MaxLocals }
-            X64_JccLabel(E, CC_G, LblTrap);
-
-            { Compute NewLocalsPtr in R9 = LocalsArenaStart + OldLocalTop * 8 }
-            X64_MovRM64(E, REG_R9, REG_R12, gCtxOff.LocalsArenaStart);
-            X64_MovRR32(E, REG_R10, REG_RDX);
-            X64_ShlR64_Imm(E, REG_R10, 3);
-            X64_AluRR64(E, $01, REG_R9, REG_R10); { add r9, r10 }
-
-            { Transfer ArgCount arguments from eval stack to callee locals 0..ArgCount-1 }
-            if ArgCount > 0 then
             begin
-              X64_SubRI64(E, REG_R14, ArgCount * 8);
-              for K := 0 to ArgCount - 1 do
+              { Check LocalTop + CalleeLocalCount <= MaxLocals (RDX=OldLocalTop, R8=NewLocalTop) }
+              LblTrap := EmitAllocTrap(E, vmErrLocalOverflow, OrigPC);
+              X64_MovRM32(E, REG_RDX, REG_R12, gCtxOff.LocalTop);
+              X64_MovRR32(E, REG_R8, REG_RDX);
+              X64_AddRI64(E, REG_R8, CalleeLocalCount);
+              X64_AluRM32(E, $3B, REG_R8, REG_R12, gCtxOff.MaxLocals); { cmp r8d, MaxLocals }
+              X64_JccLabel(E, CC_G, LblTrap);
+
+              { Compute NewLocalsPtr in R9 = LocalsArenaStart + OldLocalTop * 8 }
+              X64_MovRM64(E, REG_R9, REG_R12, gCtxOff.LocalsArenaStart);
+              X64_MovRR32(E, REG_R10, REG_RDX);
+              X64_ShlR64_Imm(E, REG_R10, 3);
+              X64_AluRR64(E, $01, REG_R9, REG_R10); { add r9, r10 }
+
+              { Transfer ArgCount arguments from eval stack to callee locals 0..ArgCount-1 }
+              if ArgCount > 0 then
               begin
-                X64_MovRM64(E, REG_R10, REG_R14, K * 8);
-                X64_MovMR64(E, REG_R9, K * 8, REG_R10);
+                X64_SubRI64(E, REG_R14, ArgCount * 8);
+                for K := 0 to ArgCount - 1 do
+                begin
+                  X64_MovRM64(E, REG_R10, REG_R14, K * 8);
+                  X64_MovMR64(E, REG_R9, K * 8, REG_R10);
+                end;
               end;
+
+              { Zero remaining non-param locals with SSE2 fast path }
+              EmitZeroQwordsFast(E, REG_R9, ArgCount, RemLocals);
+
+              if CalleeMayUseStrings then
+              begin
+                X64_MovRM64(E, REG_R10, REG_R12, gCtxOff.CurLocalKindsPtr);
+                X64_MovMR64(E, REG_RBP, -8, REG_R10);
+                X64_MovRM64(E, REG_R10, REG_R12, gCtxOff.LocalKindsPtr);
+                X64_AluRR64(E, $01, REG_R10, REG_RDX); { add r10, rdx }
+                X64_MovMR64(E, REG_R12, gCtxOff.CurLocalKindsPtr, REG_R10);
+                EmitZeroBytesFast(E, REG_R10, CalleeLocalCount);
+                X64_AluRM32(E, $3B, REG_R8, REG_R12, gCtxOff.PeakLocalTop);
+                LblSkip := EmitAllocLabel(E);
+                X64_JccLabel(E, CC_LE, LblSkip);
+                X64_MovMR32(E, REG_R12, gCtxOff.PeakLocalTop, REG_R8);
+                EmitBindLabel(E, LblSkip);
+              end;
+
+              X64_MovMR64(E, REG_RBP, -16, REG_R13);
+              X64_MovMR32(E, REG_RBP, -32, REG_RDX); { OldLocalTop }
+              X64_MovMR32(E, REG_R12, gCtxOff.LocalTop, REG_R8);
+              X64_MovRR64(E, REG_R13, REG_R9);
             end;
 
-            { Zero remaining non-param locals with SSE2 fast path }
-            EmitZeroQwordsFast(E, REG_R9, ArgCount, RemLocals);
+            if NeedFrameInit then
+            begin
+              if CalleeLocalCount = 0 then
+                X64_MovRM32(E, REG_RDX, REG_R12, gCtxOff.LocalTop);
+              X64_ImulRRI64(E, REG_R10, REG_RCX, gFrameOff.FrameSize);
+              X64_AluRM64(E, $03, REG_R10, REG_R12, gCtxOff.FramesPtr);
+              X64_MovMR32(E, REG_R10, gFrameOff.LocalBase, REG_RDX);
+              X64_MovMI32_32(E, REG_R10, gFrameOff.LocalCount, CalleeLocalCount);
+              X64_MovMI32_32(E, REG_R10, gFrameOff.DisplayFrame, -1);
+              X64_MovRM32(E, REG_R11, REG_R12, gCtxOff.ScratchTop);
+              X64_MovMR32(E, REG_R10, gFrameOff.ScratchMark, REG_R11);
+              X64_MovRM64(E, REG_R11, REG_R12, gCtxOff.OverflowCountPtr);
+              X64_MovRM32(E, REG_R11, REG_R11, 0);
+              X64_MovMR32(E, REG_R10, gFrameOff.OverflowMark, REG_R11);
+              X64_MovMI8(E, REG_R10, gFrameOff.HasStrings, 0);
+            end;
 
-            { Save caller state on native stack frame & activate callee frame }
-            X64_MovMR64(E, REG_RBP, -16, REG_R13);
+            { Save caller CurStackBasePtr & activate callee frame (RAX holds FastEntry if CalleeId <> FuncIdx!) }
             X64_MovRM64(E, REG_R10, REG_R12, gCtxOff.CurStackBasePtr);
             X64_MovMR64(E, REG_RBP, -24, REG_R10);
-            X64_MovMR32(E, REG_RBP, -32, REG_RDX); { OldLocalTop }
 
             X64_MovMR32(E, REG_R12, gCtxOff.FrameTop, REG_RCX);
-            { PeakFrameTop update: if FrameTop+1 > PeakFrameTop }
             X64_IncR32(E, REG_RCX);
             X64_AluRM32(E, $3B, REG_RCX, REG_R12, gCtxOff.PeakFrameTop);
             LblSkip := EmitAllocLabel(E);
@@ -7807,11 +8135,8 @@ begin
             X64_MovMR32(E, REG_R12, gCtxOff.PeakFrameTop, REG_RCX);
             EmitBindLabel(E, LblSkip);
 
-            X64_MovMR32(E, REG_R12, gCtxOff.LocalTop, REG_R8);
             X64_MovMR64(E, REG_R12, gCtxOff.CurStackBasePtr, REG_R14);
             X64_IncM64(E, REG_R12, gCtxOff.ScriptCalls);
-
-            X64_MovRR64(E, REG_R13, REG_R9);
 
             { Direct native CALL into callee's FastEntry! }
             if CalleeId = FuncIdx then
@@ -7819,28 +8144,28 @@ begin
             else
               X64_CallReg(E, REG_RAX);
 
-            { Restore caller state }
-            X64_MovRM64(E, REG_R13, REG_RBP, -16);
+            { Restore caller state (MUST preserve RAX = callee error code!) }
+            if CalleeMayUseStrings and (CalleeLocalCount > 0) then
+            begin
+              X64_MovRM64(E, REG_R10, REG_RBP, -8);
+              X64_MovMR64(E, REG_R12, gCtxOff.CurLocalKindsPtr, REG_R10);
+            end;
+            if CalleeLocalCount > 0 then
+            begin
+              X64_MovRM64(E, REG_R13, REG_RBP, -16);
+              X64_MovRM32(E, REG_RDX, REG_RBP, -32);
+              X64_MovMR32(E, REG_R12, gCtxOff.LocalTop, REG_RDX);
+            end;
             X64_MovRM64(E, REG_R10, REG_RBP, -24);
             X64_MovMR64(E, REG_R12, gCtxOff.CurStackBasePtr, REG_R10);
-            X64_MovRM32(E, REG_RDX, REG_RBP, -32);
-            X64_MovMR32(E, REG_R12, gCtxOff.LocalTop, REG_RDX);
             X64_DecM32(E, REG_R12, gCtxOff.FrameTop);
 
             { Propagate callee error or Halt immediately }
             X64_TestRR32(E, REG_RAX, REG_RAX);
             X64_JccLabel(E, CC_NE, E.LblEpilogue);
-            X64_CmpMI8(E, REG_R12, gCtxOff.Halted, 0);
-            X64_JccLabel(E, CC_NE, LblNormalRet);
-            X64_JmpLabel(E, LblDone);
-
-            { Slow path (first-time on-demand compilation of callee) }
-            EmitBindLabel(E, LblSlow);
-            EmitCallHelper(E, @JITHelper_CallScriptSlow, 5, OrigPC, CalleeId, ArgCount, Instr^.SubOp);
-            X64_CmpMI8(E, REG_R12, gCtxOff.Halted, 0);
-            X64_JccLabel(E, CC_NE, LblNormalRet);
-
             EmitBindLabel(E, LblDone);
+            X64_CmpMI8(E, REG_R12, gCtxOff.Halted, 0);
+            X64_JccLabel(E, CC_NE, LblNormalRet);
           end
           else
           begin
@@ -7859,8 +8184,25 @@ begin
             begin
               LblSlow := EmitAllocColdHelper(E, @JITHelper_RetSlow, 3,
                 OrigPC, Instr^.SubOp, 0, 0, LblNormalRet);
+              LblSkip := EmitAllocLabel(E);
               X64_CmpMI8(E, REG_R12, gCtxOff.TouchedStrings, 0);
+              X64_JccLabel(E, CC_E, LblSkip);
+              { TouchedStrings <> 0: fast return for nested clean frames (HasStrings=0 and
+                exact return stack depth) without touching JITHelper_RetSlow! }
+              X64_MovRM32(E, REG_RCX, REG_R12, gCtxOff.FrameTop);
+              X64_TestRR32(E, REG_RCX, REG_RCX);
+              X64_JccLabel(E, CC_E, LblSlow);
+              X64_ImulRRI64(E, REG_R10, REG_RCX, gFrameOff.FrameSize);
+              X64_AluRM64(E, $03, REG_R10, REG_R12, gCtxOff.FramesPtr);
+              X64_CmpMI8(E, REG_R10, gFrameOff.HasStrings, 0);
               X64_JccLabel(E, CC_NE, LblSlow);
+              X64_MovRM64(E, REG_RAX, REG_R12, gCtxOff.CurStackBasePtr);
+              if Instr^.SubOp <> 0 then
+                X64_AddRI64(E, REG_RAX, 8);
+              X64_AluRR64(E, $39, REG_R14, REG_RAX);
+              X64_JccLabel(E, CC_NE, LblSlow);
+              X64_JmpLabel(E, LblNormalRet);
+              EmitBindLabel(E, LblSkip);
             end;
             if Instr^.SubOp <> 0 then
             begin
@@ -7998,20 +8340,17 @@ begin
                 ExtModIdx := FindOrAddModuleCache(ExtMod);
                 if not FModules[ExtModIdx].Analyzed then
                   AnalyzeModuleOnce(ExtModIdx);
-                if not FModules[ExtModIdx].UsesScratchFrame[ExtFuncId] then
+                if (FModules[ExtModIdx].FastEntries[ExtFuncId] = nil) and
+                   (not FModules[ExtModIdx].CompileAttempted[ExtFuncId]) then
+                  CompileFunctionByModIdx(ExtModIdx, ExtFuncId);
+                ExtFastEntry := FModules[ExtModIdx].FastEntries[ExtFuncId];
+                if ExtFastEntry <> nil then
                 begin
-                  if (FModules[ExtModIdx].FastEntries[ExtFuncId] = nil) and
-                     (not FModules[ExtModIdx].CompileAttempted[ExtFuncId]) then
-                    CompileFunctionByModIdx(ExtModIdx, ExtFuncId);
-                  ExtFastEntry := FModules[ExtModIdx].FastEntries[ExtFuncId];
-                  if ExtFastEntry <> nil then
-                  begin
-                    CalleeFD := @ExtModMirror.FFunctions[ExtFuncId];
-                    CalleeMayUseStrings := FModules[ExtModIdx].MayUseStrings[ExtFuncId];
-                    CalleeNeedsFrame := FModules[ExtModIdx].NeedsFrameRecord[ExtFuncId];
-                    CalleeUsesMod := FModules[ExtModIdx].UsesActiveModule[ExtFuncId];
-                    ExtDirectOk := True;
-                  end;
+                  CalleeFD := @ExtModMirror.FFunctions[ExtFuncId];
+                  CalleeMayUseStrings := FModules[ExtModIdx].MayUseStrings[ExtFuncId];
+                  CalleeNeedsFrame := FModules[ExtModIdx].NeedsFrameRecord[ExtFuncId];
+                  CalleeUsesMod := FModules[ExtModIdx].UsesActiveModule[ExtFuncId];
+                  ExtDirectOk := True;
                 end;
               end;
             end;
@@ -8026,6 +8365,14 @@ begin
             NeedSlowGuard := (ArgCount > 0) or (ExtModMirror.FGlobalCount > M.FGlobalCount);
             LblDone := EmitAllocLabel(E);
 
+            if ArgCount > 0 then
+            begin
+              LblTrap := EmitAllocTrap(E, vmErrStackUnderflow, OrigPC);
+              X64_LeaRM64(E, REG_RAX, REG_RDI, ArgCount * 8);
+              X64_AluRR64(E, $39, REG_R14, REG_RAX);
+              X64_JccLabel(E, CC_B, LblTrap);
+            end;
+
             if NeedSlowGuard then
             begin
               LblSlow := EmitAllocColdHelper(E, @JITHelper_CallExternal, 5,
@@ -8036,18 +8383,7 @@ begin
                 X64_JccLabel(E, CC_B, LblSlow);
               end;
               if ArgCount > 0 then
-              begin
-                X64_CmpMI8(E, REG_R12, gCtxOff.TouchedStrings, 0);
-                X64_JccLabel(E, CC_NE, LblSlow);
-              end;
-            end;
-
-            if ArgCount > 0 then
-            begin
-              LblTrap := EmitAllocTrap(E, vmErrStackUnderflow, OrigPC);
-              X64_LeaRM64(E, REG_RAX, REG_RDI, ArgCount * 8);
-              X64_AluRR64(E, $39, REG_R14, REG_RAX);
-              X64_JccLabel(E, CC_B, LblTrap);
+                EmitGuardNoStringArgs(ArgCount, LblSlow);
             end;
 
             { Check FrameTop + 1 < MaxFrames (RCX = NewFrameTop) }
@@ -8227,7 +8563,7 @@ begin
   X64_XorRR32(E, REG_RAX, REG_RAX);
 
   EmitBindLabel(E, E.LblEpilogue);
-  X64_AddRI64(E, REG_RSP, 112);
+  X64_AddRI64(E, REG_RSP, 128);
   X64_Pop(E, REG_RBP);
   X64_Ret(E);
 

@@ -47,6 +47,9 @@ type
     FPrioritiesDirty: Boolean; // @offset $64
     FTrackPriorityChanges: Boolean; // @offset $65
     FPriorityLevels: TXQuadTrees; // @offset $68
+    {$IFDEF FPC}
+    FWorldMutationGen: Cardinal;
+    {$ENDIF}
     constructor Create(NewHeight, NewWidth: Integer); // @addr $7D719C
     destructor Destroy; override; // @addr $7D73C0
     procedure PathDataThreadCreate; // @unbound
@@ -365,6 +368,9 @@ begin
   for Row := High(FDirtyGrid) downto 0 do
     for Col := High(FDirtyGrid[Row]) downto 0 do
       FDirtyGrid[Row, Col] := cNullPathCell;
+  {$IFDEF FPC}
+  Inc(FWorldMutationGen);
+  {$ENDIF}
 end;
 { @end $7D7640 }
 
@@ -377,6 +383,9 @@ begin
       Cells[Y, X].Priority := 0;
   UpdatePathCellChanged;
   FPrioritiesDirty := True;
+  {$IFDEF FPC}
+  Inc(FWorldMutationGen);
+  {$ENDIF}
 end;
 { @end $7D76CC }
 
@@ -430,6 +439,9 @@ begin
   BlockX := X div BlockSize;
   if FTrackPriorityChanges then RecalcCellQuadTreesByTag(Y, X, NewPriority);
   Cells[Y, X].Priority := NewPriority;
+  {$IFDEF FPC}
+  Inc(FWorldMutationGen);
+  {$ENDIF}
   if NewPriority = 1 then
   begin
     FPathGrid[Y, X].Cost := 32767;
@@ -570,6 +582,9 @@ begin
     for Col := 0 to High(Cells[Row]) do Cells[Row, Col].Free;
   Width := NewWidth;
   Height := NewHeight;
+  {$IFDEF FPC}
+  Inc(FWorldMutationGen);
+  {$ENDIF}
   SetLength(Cells, Height, Width);
   PathH := GetPathCellsHeight;
   PathW := GetPathCellsWidth;
@@ -1193,6 +1208,9 @@ begin
           PriorityComparison := FPriorityLevels[I].Comparison;
           if not TestPriorityWithWorld(X, Y) then Delta := -1 else Delta := 0;
           Cells[Y, X].Priority := NewPriority;
+  {$IFDEF FPC}
+  Inc(FWorldMutationGen);
+  {$ENDIF}
           if not TestPriorityWithWorld(X, Y) then Delta := Delta + 1;
           if Delta <> 0 then UpdateCellCollisionCounters(I, X, Y, Delta);
           Cells[Y, X].Priority := OldPriority;
@@ -1305,6 +1323,9 @@ begin
       end;
     end;
   FPrioritiesDirty := False;
+  {$IFDEF FPC}
+  Inc(FWorldMutationGen);
+  {$ENDIF}
 end;
 { @end $7D9960 }
 

@@ -40,9 +40,32 @@ uses
   SysUtils;
 
 const
-  SCRIPT_PERF_VERSION    = '1.0.0';
+  SCRIPT_PERF_VERSION    = '1.1.0';
   SCRIPT_PERF_MAX_STATES = 512;
   SCRIPT_PERF_TOP_COUNT  = 30;
+
+  { Simulation sub-stage slots (zero overhead when gScriptPerfCaptureActive = False) }
+  SIM_SUB_BEFORE_PROGRESS    = 0;
+  SIM_SUB_SCENE_PROGRESS     = 1;
+  SIM_SUB_SUBSCRIBERS_ALL    = 2;
+  SIM_SUB_PROJECT_ONPROGRESS = 3;
+  SIM_SUB_AFTER_PROGRESS     = 4;
+  SIM_SUB_PLAYERS_TOTAL      = 5;
+  SIM_SUB_PATH_FLUSH         = 6;
+  SIM_SUB_GLOBAL_SM          = 7;
+  SIM_SUB_GROUPS_SM          = 8;
+  SIM_SUB_DELAY_EXEC         = 9;
+  SIM_SUB_PHASE0_MOVEPREP    = 10;
+  SIM_SUB_UNIT_STATEMACHINE  = 11;
+  SIM_SUB_UNIT_MOVEMENT      = 12;
+  SIM_SUB_UNIT_ANIM_BEHAV    = 13;
+  SIM_SUB_PHASE2_TAIL_MT     = 14;
+  SIM_SUB_PHASE3_TAIL_SER    = 15;
+  { Nested in Unit.Phase1_Movement, only for prepared normal moves. }
+  SIM_SUB_PREP_COORD         = 16;
+  SIM_SUB_SKIP_WORLD         = 17;
+  SIM_SUB_SKIP_OTHER         = 18;
+  SIM_SUB_COUNT              = 19;
 
 type
   TScriptPerfModInfo = record
@@ -55,10 +78,16 @@ type
   TScriptPerfModInfoArray = array of TScriptPerfModInfo;
 
   TScriptPerfGetActiveModsProc = procedure(out Mods: TScriptPerfModInfoArray);
+  TScriptPerfResetExtraProc = procedure;
+  TScriptPerfGetExtraReportFn = function: AnsiString;
 
 var
   { Hot-path capture flag: False when idle so evaluate hook is a single branch }
   gScriptPerfCaptureActive: Boolean = False;
+  { Main-thread counters. Worker results may become stale before application. }
+  gPerfPrepApplied, gPerfSkipReused, gPerfSkipLocal: Int64;
+  gScriptPerfResetExtraProc: TScriptPerfResetExtraProc = nil;
+  gScriptPerfGetExtraReportFn: TScriptPerfGetExtraReportFn = nil;
 
 { Fast query & status helpers }
 function ScriptPerfIsCapturing: Boolean; {$IFDEF FPC}inline;{$ENDIF}
@@ -82,6 +111,15 @@ procedure ScriptPerfCancelCapture;
 procedure ScriptPerfRecordState(StateObj: Pointer;
   const StateName, SourceFile: AnsiString;
   ElapsedTicks: Int64; UsedJit: Boolean);
+
+{ Simulation sub-stage timers & tick/unit counters (guarded by gScriptPerfCaptureActive) }
+procedure ScriptPerfRecordSimSub(Slot: Integer; ElapsedTicks: Int64; Calls: Int64 = 1);
+procedure ScriptPerfRecordSimTick;
+procedure ScriptPerfRecordSimUnitCounters(Units, PrepHit, PrepMiss, TailMt, TailSer: Integer);
+procedure ScriptPerfRecordSlowJitHelper(KeyPtr: Pointer; const Name: AnsiString;
+  IsExternal: Boolean; ElapsedTicks: Int64);
+function ScriptPerfWantsExtSample: Boolean; {$IFDEF FPC}inline;{$ENDIF}
+procedure ScriptPerfRecordMovePrepReject(Reason: Integer);
 
 procedure ScriptPerfOnFrameEnd(FrameMs: Single;
   SkinnedMeshes: Integer = 0;
@@ -125,9 +163,21 @@ const
   cAnimAuditMaxMoveSamples  = 8;
   cAnimAuditMaxInspectedRow = 16;
 
+  cSlowHelperMaxEntries = 256;
+  cSlowHelperHashSize   = 512;
+  cSlowHelperHashMask   = cSlowHelperHashSize - 1;
+
 type
   TScriptShortName = string[cShortNameMax];
   TScriptShortFile = string[cShortFileMax];
+
+  TSlowHelperEntry = record
+    KeyPtr: Pointer;
+    Name: TScriptShortName;
+    IsExternal: Boolean;
+    Calls: Int64;
+    TotalTicks: Int64;
+  end;
 
   { Pure POD entry: zero managed fields, zero heap allocations }
   TScriptPerfEntry = record
@@ -176,8 +226,7 @@ type
     MaxPoseRow: Integer;
     DistinctPoseRows: Integer;
     FirstPoseRows: array[0..3] of Integer;
-    PoseRowMaskLo: UInt64;
-    PoseRowMaskHi: UInt64;
+    PoseRows: array[0..(GPU_BONE_ATLAS_MAX_ROWS - 1) div 64] of UInt64;
     HasSampledStand: Boolean;
     HasSampledMove: Boolean;
   end;
@@ -305,9 +354,66 @@ var
   gAnimAuditTotalUnits: Integer = 0;
   gAnimAuditStandUnits: Integer = 0;
   gAnimAuditMoveUnits: Integer = 0;
-  gAnimAuditLodCounts: array[0..3] of Integer;
+  gAnimAuditLodCounts: array[0..GPU_SKINNED_LOD_COUNT - 1] of Integer;
   gAnimAuditBuckets: array[0..cAnimAuditMaxBuckets - 1] of TAnimAuditBucket;
   gAnimAuditBucketCount: Integer = 0;
+
+  { Simulation sub-stage accumulators (POD, zero heap allocations) }
+  gSimSubTicks: array[0..SIM_SUB_COUNT - 1] of Int64;
+  gSimSubCalls: array[0..SIM_SUB_COUNT - 1] of Int64;
+  gSimSubMaxTicks: array[0..SIM_SUB_COUNT - 1] of Int64;
+  gSimSubTickCount: Int64 = 0;
+  gSimSubUnitsStepped: Int64 = 0;
+  gSimSubMovePrepHit: Int64 = 0;
+  gSimSubMovePrepMiss: Int64 = 0;
+  gSimSubTailMtCount: Int64 = 0;
+  gSimSubTailSerCount: Int64 = 0;
+
+const
+  cSimSubNames: array[0..SIM_SUB_COUNT - 1] of AnsiString = (
+    'Cadencer.BeforeProgress',
+    'Cadencer.SceneProgress',
+    'Cadencer.SubscribersAll',
+    'Cadencer.ProjectOnProgress',
+    'Cadencer.AfterProgress',
+    'Players.DoProgressTotal',
+    'Players.PathFlush',
+    'Player.GlobalStateMachine',
+    'Player.GroupsFormations',
+    'Player.DelayExecutes',
+    'Section.Phase0_MovePrepMT',
+    'Unit.Phase1_StateMachine',
+    'Unit.Phase1_Movement',
+    'Unit.Phase1_AnimBehav',
+    'Section.Phase2_TailMT',
+    'Section.Phase3_TailSerial',
+    'Move.CoordinateChanged',
+    'Move.SkipRecalcWorld',
+    'Move.SkipRecalcOther'
+  );
+  cSimSubKeys: array[0..SIM_SUB_COUNT - 1] of AnsiString = (
+    'cadencer_before_progress',
+    'cadencer_scene_progress',
+    'cadencer_subscribers_all',
+    'cadencer_project_on_progress',
+    'cadencer_after_progress',
+    'players_total',
+    'players_path_flush',
+    'player_global_sm',
+    'player_groups_sm',
+    'player_delay_exec',
+    'section_phase0_moveprep_mt',
+    'unit_phase1_statemachine',
+    'unit_phase1_movement',
+    'unit_phase1_anim_behav',
+    'section_phase2_tail_mt',
+    'section_phase3_tail_serial',
+    'move_coordinate_changed',
+    'move_skip_recalc_world',
+    'move_skip_recalc_other'
+  );
+
+var
   gAnimAuditBucketOverflow: Integer = 0;
   gAnimAuditSamples: array[0..cAnimAuditMaxSamples - 1] of TAnimAuditUnitSample;
   gAnimAuditSampleCount: Integer = 0;
@@ -315,6 +421,12 @@ var
   gAnimAuditMoveSamples: Integer = 0;
   gAnimAuditPoseRows: array[0..cAnimAuditMaxInspectedRow - 1] of TAnimAuditPoseRowInfo;
   gAnimAuditPoseRowCount: Integer = 0;
+
+  gSlowHelpers: array[0..cSlowHelperMaxEntries - 1] of TSlowHelperEntry;
+  gSlowHelperHash: array[0..cSlowHelperHashSize - 1] of SmallInt;
+  gSlowHelperCount: Integer = 0;
+  gSlowHelperOverflow: Int64 = 0;
+  gMovePrepRejects: array[0..11] of LongInt;
 
 {------------------------------------------------------------------------------
   Low-Level Helpers (Zero-Allocation Hot Path)
@@ -433,9 +545,9 @@ procedure ScriptPerfRecordSkinnedAnimSample(
   LodLevel, KeyFrame, KeyFollowing, KeyQuantStep, PoseRow: Integer;
   PackedCol0W, PosX, PosZ: Single);
 var
-  I, BIdx, FirstCnt, ReplaceSlot: Integer;
+  I, BIdx, WordIdx, ReplaceSlot: Integer;
   BitMask: UInt64;
-  IsNewPoseRow, IsMoving, WantSample: Boolean;
+  IsMoving, WantSample: Boolean;
 begin
   if not gScriptPerfCaptureActive then
     Exit;
@@ -447,7 +559,7 @@ begin
   else
     Inc(gAnimAuditStandUnits);
 
-  if (LodLevel >= 0) and (LodLevel <= 3) then
+  if (LodLevel >= 0) and (LodLevel <= High(gAnimAuditLodCounts)) then
     Inc(gAnimAuditLodCounts[LodLevel]);
 
   { Locate or insert histogram bucket grouped by (AnimStart, AnimEnd, AnimMode) }
@@ -480,8 +592,6 @@ begin
       gAnimAuditBuckets[BIdx].MinPoseRow := PoseRow;
       gAnimAuditBuckets[BIdx].MaxPoseRow := PoseRow;
       gAnimAuditBuckets[BIdx].DistinctPoseRows := 0;
-      gAnimAuditBuckets[BIdx].PoseRowMaskLo := 0;
-      gAnimAuditBuckets[BIdx].PoseRowMaskHi := 0;
       gAnimAuditBuckets[BIdx].HasSampledStand := False;
       gAnimAuditBuckets[BIdx].HasSampledMove := False;
     end
@@ -505,42 +615,14 @@ begin
     if PoseRow > gAnimAuditBuckets[BIdx].MaxPoseRow then
       gAnimAuditBuckets[BIdx].MaxPoseRow := PoseRow;
 
-    if PoseRow >= 0 then
+    if (PoseRow >= 0) and (PoseRow < GPU_BONE_ATLAS_MAX_ROWS) then
     begin
-      IsNewPoseRow := False;
-      if PoseRow < 64 then
+      WordIdx := PoseRow shr 6;
+      BitMask := UInt64(1) shl (PoseRow and 63);
+      if (gAnimAuditBuckets[BIdx].PoseRows[WordIdx] and BitMask) = 0 then
       begin
-        BitMask := UInt64(1) shl PoseRow;
-        if (gAnimAuditBuckets[BIdx].PoseRowMaskLo and BitMask) = 0 then
-        begin
-          gAnimAuditBuckets[BIdx].PoseRowMaskLo := gAnimAuditBuckets[BIdx].PoseRowMaskLo or BitMask;
-          IsNewPoseRow := True;
-        end;
-      end
-      else if PoseRow < 128 then
-      begin
-        BitMask := UInt64(1) shl (PoseRow - 64);
-        if (gAnimAuditBuckets[BIdx].PoseRowMaskHi and BitMask) = 0 then
-        begin
-          gAnimAuditBuckets[BIdx].PoseRowMaskHi := gAnimAuditBuckets[BIdx].PoseRowMaskHi or BitMask;
-          IsNewPoseRow := True;
-        end;
-      end
-      else
-      begin
-        IsNewPoseRow := True;
-        FirstCnt := gAnimAuditBuckets[BIdx].DistinctPoseRows;
-        if FirstCnt > 4 then FirstCnt := 4;
-        for I := 0 to FirstCnt - 1 do
-          if gAnimAuditBuckets[BIdx].FirstPoseRows[I] = PoseRow then
-          begin
-            IsNewPoseRow := False;
-            Break;
-          end;
-      end;
-
-      if IsNewPoseRow then
-      begin
+        gAnimAuditBuckets[BIdx].PoseRows[WordIdx] :=
+          gAnimAuditBuckets[BIdx].PoseRows[WordIdx] or BitMask;
         if gAnimAuditBuckets[BIdx].DistinctPoseRows < 4 then
           gAnimAuditBuckets[BIdx].FirstPoseRows[gAnimAuditBuckets[BIdx].DistinctPoseRows] := PoseRow;
         Inc(gAnimAuditBuckets[BIdx].DistinctPoseRows);
@@ -1035,9 +1117,9 @@ begin
     if (AvgSimMs > 0.01) and (AvgScriptMs >= AvgSimMs * 0.45) then
     begin
       PrimaryLabel := 'CPU Script-bound (DWS)';
-      SummaryNote := 'DWS scripts consume ' + FmtFixed(AvgScriptMs, 2) +
-        ' ms/frame of ' + FmtFixed(AvgSimMs, 2) + ' ms Sim (' +
-        FmtFixed(DominantPct, 1) + '% of frame)';
+      SummaryNote := 'Simulation takes ' + FmtFixed(AvgSimMs, 2) +
+        ' ms/frame (' + FmtFixed(DominantPct, 1) + '% of frame). DWS inclusive time is ' +
+        FmtFixed(AvgScriptMs, 2) + ' ms/frame';
       if TopScriptName <> '' then
         SummaryNote := SummaryNote + '; hottest script: ' + TopScriptName +
           ' (' + FmtFixed(TopScriptAvgFrameMs, 2) + ' ms/frame).';
@@ -1313,6 +1395,84 @@ begin
     );
     Txt.Add('');
 
+    Txt.Add('--- SIMULATION TICK BREAKDOWN (PER SIM TICK & PER FRAME) -----------------------');
+    if gSimSubTickCount > 0 then
+    begin
+      STotalMs := (gSimSubTicks[SIM_SUB_BEFORE_PROGRESS] +
+                   gSimSubTicks[SIM_SUB_SCENE_PROGRESS] +
+                   gSimSubTicks[SIM_SUB_SUBSCRIBERS_ALL] +
+                   gSimSubTicks[SIM_SUB_PROJECT_ONPROGRESS] +
+                   gSimSubTicks[SIM_SUB_AFTER_PROGRESS]) * InvFreqMs;
+      if (gSimSubMovePrepHit + gSimSubMovePrepMiss) > 0 then
+        SJitPct := (gSimSubMovePrepHit * 100.0) / (gSimSubMovePrepHit + gSimSubMovePrepMiss)
+      else
+        SJitPct := 0.0;
+      Txt.Add(
+        'Sim Ticks: ' + IntToStr(gSimSubTickCount) +
+        ' | Avg Full Sim Tick: ' + string(FmtFixed(STotalMs / gSimSubTickCount, 2)) + ' ms' +
+        ' | Units/Tick: ' + string(FmtFixed(gSimSubUnitsStepped / gSimSubTickCount, 0))
+      );
+      Txt.Add(
+        'MovePrep Ready: ' + IntToStr(gSimSubMovePrepHit) + ' / ' +
+        IntToStr(gSimSubMovePrepHit + gSimSubMovePrepMiss) +
+        ' (' + string(FmtFixed(SJitPct, 1)) + '%)' +
+        ' | Tail MT: ' + IntToStr(gSimSubTailMtCount) +
+        ' (Serial fallback: ' + IntToStr(gSimSubTailSerCount) + ')'
+      );
+      Txt.Add(
+        'MovePrep Applied: ' + IntToStr(gPerfPrepApplied) +
+        ' | Rejected: ' + IntToStr(gMovePrepRejects[9]) +
+        ' | Skip reused: ' + IntToStr(gPerfSkipReused) +
+        ' (local: ' + IntToStr(gPerfSkipLocal) + ')' +
+        ' | Recalc (world/other): ' + IntToStr(gSimSubCalls[SIM_SUB_SKIP_WORLD]) +
+        '/' + IntToStr(gSimSubCalls[SIM_SUB_SKIP_OTHER])
+      );
+      Txt.Add(
+        'MovePrep Rejects: ' +
+        'guard=' + IntToStr(gMovePrepRejects[0]) +
+        ' pt/dt=' + IntToStr(gMovePrepRejects[1]) +
+        ' spdScl=' + IntToStr(gMovePrepRejects[2]) +
+        ' turn0=' + IntToStr(gMovePrepRejects[3]) +
+        ' normArr=' + IntToStr(gMovePrepRejects[4]) +
+        ' prePhs=' + IntToStr(gMovePrepRejects[5]) +
+        ' preSpd=' + IntToStr(gMovePrepRejects[6]) +
+        ' preCur=' + IntToStr(gMovePrepRejects[7]) +
+        ' preArr=' + IntToStr(gMovePrepRejects[8]) +
+        ' normOk=' + IntToStr(gMovePrepRejects[10]) +
+        ' preOk=' + IntToStr(gMovePrepRejects[11])
+      );
+      Txt.Add('');
+      Txt.Add('Sub-Stage                     Calls  Total ms  ms/Tick  ms/Frm  %Sim   Avg us  Max ms');
+      Txt.Add('-------------------------- -------- --------- -------- ------- ----- -------- -------');
+      for I := 0 to SIM_SUB_COUNT - 1 do
+      begin
+        if (gSimSubCalls[I] = 0) and (gSimSubTicks[I] = 0) then
+          Continue;
+        SMaxMs := gSimSubTicks[I] * InvFreqMs;
+        if gSimSubCalls[I] > 0 then
+          SAvgUs := (gSimSubTicks[I] * InvFreqUs) / gSimSubCalls[I]
+        else
+          SAvgUs := 0.0;
+        if STotalMs > 0.001 then
+          SPctSim := (SMaxMs * 100.0) / STotalMs
+        else
+          SPctSim := 0.0;
+        Line :=
+          PadRight(cSimSubNames[I], 26) + ' ' +
+          PadLeft(AnsiString(IntToStr(gSimSubCalls[I])), 8) + ' ' +
+          PadLeft(FmtFixed(SMaxMs, 2), 9) + ' ' +
+          PadLeft(FmtFixed(SMaxMs / gSimSubTickCount, 2), 8) + ' ' +
+          PadLeft(FmtFixed(SMaxMs / FrameDiv, 2), 7) + ' ' +
+          PadLeft(FmtFixed(SPctSim, 1), 5) + ' ' +
+          PadLeft(FmtFixed(SAvgUs, 1), 8) + ' ' +
+          PadLeft(FmtFixed(gSimSubMaxTicks[I] * InvFreqMs, 2), 7);
+        Txt.Add(string(Line));
+      end;
+    end
+    else
+      Txt.Add('  (No full simulation ticks recorded during capture window)');
+    Txt.Add('');
+
     Txt.Add('--- RENDER & POOL COUNTERS (AVG PER FRAME) -------------------------------------');
     Txt.Add(
       'DrawCalls         : ' + string(PadLeft(FmtFixed(AvgDrawCalls, 1), 8)) +
@@ -1345,7 +1505,7 @@ begin
       );
       Txt.Add(
         'GPU BonePoses     : ' + string(PadLeft(FmtFixed(AvgGpuUniquePoses, 1), 8)) +
-        ' unique/frame | SkinnedFallback: ' + string(FmtFixed(AvgGpuFallbackCalls, 1)) + ' calls'
+        ' atlas rows/frame | SkinnedFallback: ' + string(FmtFixed(AvgGpuFallbackCalls, 1)) + ' calls'
       );
     end;
     Txt.Add('');
@@ -1366,7 +1526,9 @@ begin
         'LOD Split    : LOD0=' + IntToStr(gAnimAuditLodCounts[0]) +
         ' | LOD1=' + IntToStr(gAnimAuditLodCounts[1]) +
         ' | LOD2=' + IntToStr(gAnimAuditLodCounts[2]) +
-        ' | LOD3=' + IntToStr(gAnimAuditLodCounts[3])
+        ' | LOD3=' + IntToStr(gAnimAuditLodCounts[3]) +
+        ' | LOD4=' + IntToStr(gAnimAuditLodCounts[4]) +
+        ' | LOD5=' + IntToStr(gAnimAuditLodCounts[5])
       );
       Txt.Add('Animation Range Histogram (AnimStart..AnimEnd, AnimMode):');
       Txt.Add('  Range         Mode   Units   Stand    Move  CurFrm[min..max]  PoseRow[min..max]  DistRows  SampleRows');
@@ -1527,6 +1689,57 @@ begin
       Txt.Add('  (No DWS state evaluations recorded during capture window)');
     Txt.Add('');
 
+    if gSlowHelperCount > 0 then
+    begin
+      Txt.Add('--- TOP SLOW JIT64 HELPER CALLS (Host & External) ------------------------------');
+      Txt.Add('#  Kind Callee Name                               Calls  Total ms   Avg us');
+      Txt.Add('-- ---- -------------------------------------- -------- --------- --------');
+      for I := 0 to gSlowHelperCount - 1 do
+      begin
+        if I >= 15 then Break;
+        EIdx := I;
+        for K := I + 1 to gSlowHelperCount - 1 do
+          if gSlowHelpers[K].TotalTicks > gSlowHelpers[EIdx].TotalTicks then
+            EIdx := K;
+        if EIdx <> I then
+        begin
+          gSlowHelpers[cSlowHelperMaxEntries - 1] := gSlowHelpers[I];
+          gSlowHelpers[I] := gSlowHelpers[EIdx];
+          gSlowHelpers[EIdx] := gSlowHelpers[cSlowHelperMaxEntries - 1];
+        end;
+        STotalMs := gSlowHelpers[I].TotalTicks * InvFreqMs;
+        if gSlowHelpers[I].Calls > 0 then
+          SAvgUs := (gSlowHelpers[I].TotalTicks * InvFreqUs) / gSlowHelpers[I].Calls
+        else
+          SAvgUs := 0.0;
+        if gSlowHelpers[I].IsExternal then
+          SrcStr := 'Ext '
+        else
+          SrcStr := 'Host';
+        Line :=
+          PadLeft(AnsiString(IntToStr(I + 1)), 2) + ' ' +
+          SrcStr + ' ' +
+          PadRight(gSlowHelpers[I].Name, 38) + ' ' +
+          PadLeft(AnsiString(IntToStr(gSlowHelpers[I].Calls)), 8) + ' ' +
+          PadLeft(FmtFixed(STotalMs, 2), 9) + ' ' +
+          PadLeft(FmtFixed(SAvgUs, 2), 8);
+        Txt.Add(string(Line));
+      end;
+      if gSlowHelperOverflow > 0 then
+        Txt.Add('  (Overflow slow helper calls: ' + IntToStr(gSlowHelperOverflow) + ')');
+      Txt.Add('');
+    end;
+
+    if Assigned(gScriptPerfGetExtraReportFn) then
+    begin
+      Line := gScriptPerfGetExtraReportFn();
+      if Line <> '' then
+      begin
+        Txt.Add(string(Line));
+        Txt.Add('');
+      end;
+    end;
+
     Txt.Add('--- ACTIVE MODS (' + IntToStr(Length(Mods)) + ') -------------------------------------------------------');
     if Length(Mods) = 0 then
       Txt.Add('  (Vanilla / no active mods reported by XLiveModSwitcher)')
@@ -1592,6 +1805,38 @@ begin
     Json.Add('    "render_total": ' + string(FmtFixed(AvgRenderTotalMs, 3)));
     Json.Add('  },');
 
+    Json.Add('  "sim_sub_stages": {');
+    Json.Add('    "sim_ticks": ' + IntToStr(gSimSubTickCount) + ',');
+    Json.Add('    "units_stepped": ' + IntToStr(gSimSubUnitsStepped) + ',');
+    Json.Add('    "moveprep_hit": ' + IntToStr(gSimSubMovePrepHit) + ',');
+    Json.Add('    "moveprep_miss": ' + IntToStr(gSimSubMovePrepMiss) + ',');
+    Json.Add('    "moveprep_applied": ' + IntToStr(gPerfPrepApplied) + ',');
+    Json.Add('    "moveprep_rejected": ' + IntToStr(gMovePrepRejects[9]) + ',');
+    Json.Add('    "moveprep_skip_reused": ' + IntToStr(gPerfSkipReused) + ',');
+    Json.Add('    "moveprep_skip_local": ' + IntToStr(gPerfSkipLocal) + ',');
+    Json.Add('    "tail_mt_count": ' + IntToStr(gSimSubTailMtCount) + ',');
+    Json.Add('    "tail_serial_count": ' + IntToStr(gSimSubTailSerCount) + ',');
+    Json.Add('    "stages": {');
+    for I := 0 to SIM_SUB_COUNT - 1 do
+    begin
+      SMaxMs := gSimSubTicks[I] * InvFreqMs;
+      if gSimSubTickCount > 0 then
+        STotalMs := SMaxMs / gSimSubTickCount
+      else
+        STotalMs := 0.0;
+      Line :=
+        '      "' + cSimSubKeys[I] + '": {"calls": ' + AnsiString(IntToStr(gSimSubCalls[I])) +
+        ', "total_ms": ' + FmtFixed(SMaxMs, 3) +
+        ', "ms_per_tick": ' + FmtFixed(STotalMs, 3) +
+        ', "ms_per_frame": ' + FmtFixed(SMaxMs / FrameDiv, 3) +
+        ', "max_ms": ' + FmtFixed(gSimSubMaxTicks[I] * InvFreqMs, 3) + '}';
+      if I < SIM_SUB_COUNT - 1 then
+        Line := Line + ',';
+      Json.Add(string(Line));
+    end;
+    Json.Add('    }');
+    Json.Add('  },');
+
     Json.Add('  "render_counters": {');
     Json.Add('    "avg_draw_calls": ' + string(FmtFixed(AvgDrawCalls, 2)) + ',');
     Json.Add('    "max_draw_calls": ' + IntToStr(gMaxDrawCalls) + ',');
@@ -1627,7 +1872,9 @@ begin
       IntToStr(gAnimAuditLodCounts[0]) + ', ' +
       IntToStr(gAnimAuditLodCounts[1]) + ', ' +
       IntToStr(gAnimAuditLodCounts[2]) + ', ' +
-      IntToStr(gAnimAuditLodCounts[3]) + '],');
+      IntToStr(gAnimAuditLodCounts[3]) + ', ' +
+      IntToStr(gAnimAuditLodCounts[4]) + ', ' +
+      IntToStr(gAnimAuditLodCounts[5]) + '],');
     Json.Add('    "bucket_overflow": ' + IntToStr(gAnimAuditBucketOverflow) + ',');
     Json.Add('    "buckets": [');
     for I := 0 to gAnimAuditBucketCount - 1 do
@@ -1905,6 +2152,27 @@ begin
   gAnimAuditFrameIdx := -1;
   ResetAnimAuditTables;
 
+  FillChar(gSimSubTicks, SizeOf(gSimSubTicks), 0);
+  FillChar(gSimSubCalls, SizeOf(gSimSubCalls), 0);
+  FillChar(gSimSubMaxTicks, SizeOf(gSimSubMaxTicks), 0);
+  gSimSubTickCount := 0;
+  gSimSubUnitsStepped := 0;
+  gPerfPrepApplied := 0;
+  gPerfSkipReused := 0;
+  gPerfSkipLocal := 0;
+  gSimSubMovePrepHit := 0;
+  gSimSubMovePrepMiss := 0;
+  gSimSubTailMtCount := 0;
+  gSimSubTailSerCount := 0;
+
+  FillChar(gSlowHelpers, SizeOf(gSlowHelpers), 0);
+  FillChar(gSlowHelperHash, SizeOf(gSlowHelperHash), $FF);
+  FillChar(gMovePrepRejects, SizeOf(gMovePrepRejects), 0);
+  gSlowHelperCount := 0;
+  gSlowHelperOverflow := 0;
+  if Assigned(gScriptPerfResetExtraProc) then
+    gScriptPerfResetExtraProc();
+
   gSumWorkingSetMB := 0;
   gWorkingSetSamples := 0;
   gPeakWorkingSetMB := 0;
@@ -1925,6 +2193,94 @@ end;
 procedure ScriptPerfCancelCapture;
 begin
   gScriptPerfCaptureActive := False;
+end;
+
+procedure ScriptPerfRecordSimSub(Slot: Integer; ElapsedTicks: Int64; Calls: Int64 = 1);
+begin
+  if (not gScriptPerfCaptureActive) or (Slot < 0) or (Slot >= SIM_SUB_COUNT) then
+    Exit;
+  if ElapsedTicks < 0 then
+    ElapsedTicks := 0;
+  Inc(gSimSubTicks[Slot], ElapsedTicks);
+  Inc(gSimSubCalls[Slot], Calls);
+  if ElapsedTicks > gSimSubMaxTicks[Slot] then
+    gSimSubMaxTicks[Slot] := ElapsedTicks;
+end;
+
+procedure ScriptPerfRecordSimTick;
+begin
+  if gScriptPerfCaptureActive then
+    Inc(gSimSubTickCount);
+end;
+
+procedure ScriptPerfRecordSimUnitCounters(Units, PrepHit, PrepMiss, TailMt, TailSer: Integer);
+begin
+  if not gScriptPerfCaptureActive then
+    Exit;
+  Inc(gSimSubUnitsStepped, Units);
+  Inc(gSimSubMovePrepHit, PrepHit);
+  Inc(gSimSubMovePrepMiss, PrepMiss);
+  Inc(gSimSubTailMtCount, TailMt);
+  Inc(gSimSubTailSerCount, TailSer);
+end;
+
+procedure ScriptPerfRecordSlowJitHelper(KeyPtr: Pointer; const Name: AnsiString;
+  IsExternal: Boolean; ElapsedTicks: Int64);
+var
+  Slot, Probe, Idx, NLen: Integer;
+  H: PtrUInt;
+begin
+  if (not gScriptPerfCaptureActive) or (KeyPtr = nil) then
+    Exit;
+  if ElapsedTicks < 0 then
+    ElapsedTicks := 0;
+  H := PtrUInt(KeyPtr);
+  Slot := Integer(((H shr 4) xor (H shr 13) xor Ord(IsExternal)) and cSlowHelperHashMask);
+  for Probe := 0 to cSlowHelperHashSize - 1 do
+  begin
+    Idx := gSlowHelperHash[Slot];
+    if Idx < 0 then
+    begin
+      if gSlowHelperCount >= cSlowHelperMaxEntries - 1 then
+      begin
+        Inc(gSlowHelperOverflow);
+        Exit;
+      end;
+      Idx := gSlowHelperCount;
+      Inc(gSlowHelperCount);
+      gSlowHelpers[Idx].KeyPtr := KeyPtr;
+      gSlowHelpers[Idx].IsExternal := IsExternal;
+      NLen := Length(Name);
+      if NLen > cShortNameMax then NLen := cShortNameMax;
+      SetLength(gSlowHelpers[Idx].Name, NLen);
+      if NLen > 0 then
+        Move(Name[1], gSlowHelpers[Idx].Name[1], NLen);
+      gSlowHelpers[Idx].Calls := 1;
+      gSlowHelpers[Idx].TotalTicks := ElapsedTicks;
+      gSlowHelperHash[Slot] := SmallInt(Idx);
+      Exit;
+    end;
+    if (gSlowHelpers[Idx].KeyPtr = KeyPtr) and (gSlowHelpers[Idx].IsExternal = IsExternal) then
+    begin
+      Inc(gSlowHelpers[Idx].Calls);
+      Inc(gSlowHelpers[Idx].TotalTicks, ElapsedTicks);
+      Exit;
+    end;
+    Slot := (Slot + 1) and cSlowHelperHashMask;
+  end;
+  Inc(gSlowHelperOverflow);
+end;
+
+function ScriptPerfWantsExtSample: Boolean; inline;
+begin
+  { Sample direct opCallExternal callees on exactly 1 sim tick (tick #5) of Ctrl+F11 capture }
+  Result := gScriptPerfCaptureActive and (gSimSubTickCount = 5);
+end;
+
+procedure ScriptPerfRecordMovePrepReject(Reason: Integer);
+begin
+  if gScriptPerfCaptureActive and (Reason >= 0) and (Reason <= High(gMovePrepRejects)) then
+    InterlockedIncrement(gMovePrepRejects[Reason]);
 end;
 
 procedure ScriptPerfRecordState(StateObj: Pointer;
@@ -2144,6 +2500,7 @@ end;
 function RunScriptPerfTelemetrySelfTest: Boolean;
 var
   FakeA, FakeB, FakeC: Pointer;
+  Row: Integer;
   PrimaryLabel, DomStage, Summary: AnsiString;
   DomMs, DomPct: Double;
 begin
@@ -2180,6 +2537,13 @@ begin
     if gEntries[0].TotalTicks <> 40000 then Exit;
     if gEntries[0].MaxTicks <> 18000 then Exit;
     if gEntries[1].Calls <> 1 then Exit;
+
+    { The fifth distinct row used to be counted again on every occurrence. }
+    ScriptPerfBeginAnimAuditFrame;
+    for Row := 657 to 661 do
+      ScriptPerfRecordSkinnedAnimSample(1, 26, 49, 26, 2, 0, 1, 4, 26, 26, 0, Row, 0, 0, 0);
+    ScriptPerfRecordSkinnedAnimSample(2, 26, 49, 26, 2, 0, 1, 4, 26, 26, 0, 661, 0, 0, 0);
+    if (gAnimAuditBuckets[0].DistinctPoseRows <> 5) or (gAnimAuditLodCounts[4] <> 6) then Exit;
 
     { 3. Verify bottleneck classification }
     IdentifyPrimaryBottleneck(
@@ -2266,6 +2630,36 @@ procedure ScriptPerfRecordState(StateObj: Pointer;
 begin
   if (StateObj = nil) and (StateName = '') and (SourceFile = '') and
      (ElapsedTicks = 0) and (not UsedJit) then ;
+end;
+
+procedure ScriptPerfRecordSimSub(Slot: Integer; ElapsedTicks: Int64; Calls: Int64 = 1);
+begin
+  if (Slot = 0) and (ElapsedTicks = 0) and (Calls = 0) then ;
+end;
+
+procedure ScriptPerfRecordSimTick;
+begin
+end;
+
+procedure ScriptPerfRecordSimUnitCounters(Units, PrepHit, PrepMiss, TailMt, TailSer: Integer);
+begin
+  if (Units = 0) and (PrepHit = 0) and (PrepMiss = 0) and (TailMt = 0) and (TailSer = 0) then ;
+end;
+
+procedure ScriptPerfRecordSlowJitHelper(KeyPtr: Pointer; const Name: AnsiString;
+  IsExternal: Boolean; ElapsedTicks: Int64);
+begin
+  if (KeyPtr = nil) and (Name = '') and (not IsExternal) and (ElapsedTicks = 0) then ;
+end;
+
+function ScriptPerfWantsExtSample: Boolean;
+begin
+  Result := False;
+end;
+
+procedure ScriptPerfRecordMovePrepReject(Reason: Integer);
+begin
+  if Reason = 0 then ;
 end;
 
 procedure ScriptPerfOnFrameEnd(FrameMs: Single;

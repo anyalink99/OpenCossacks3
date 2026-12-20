@@ -977,14 +977,30 @@ begin
   {$ENDIF}
 end;
 
-{ Verified 1-entry MRU cache for GameObject -> Handle on Win64: validates against the
-  O(1) slot array via ScriptHandleToPtr (2 ns) instead of hashing into FHashBuckets. }
+{ O(1) verified per-object cached handle lookup for TXGameObject -> Handle on Win64:
+  validates against the slot array via ScriptHandleToPtr (~1.5 ns) with zero hash-table probing. }
 function GameObjectObjToScriptHandleCached(Obj: TObject): Integer; {$IFDEF FPC}inline;{$ENDIF}
+{$IFDEF CPUX86_64}{$IFDEF FPC}
+var
+  H: Integer;
+{$ENDIF}{$ENDIF}
 begin
   {$IFDEF CPUX86_64}{$IFDEF FPC}
   if Obj = nil then
   begin
     Result := 0;
+    Exit;
+  end;
+  if PPointer(Obj)^ = Pointer(TXGameObject) then
+  begin
+    H := TXGameObject(Obj).FScriptHandleCache;
+    if (H > 0) and (ScriptHandleToPtr(H) = Pointer(Obj)) then
+    begin
+      Result := H;
+      Exit;
+    end;
+    Result := ScriptObjToHandle(Obj);
+    TXGameObject(Obj).FScriptHandleCache := Result;
     Exit;
   end;
   if (Pointer(Obj) = gLastGameObjPtr) and (gLastGameObjHandle > 0) and
@@ -6163,11 +6179,9 @@ end;
 procedure DScriptGameObjectExecuteStateByHandle(gohandle: Integer; const state: AnsiString); stdcall;
 var
   GameObject: TXGameObject;
-  Name: AnsiString;
 begin
-  GameObject := DMScript.GetGameObjectByHandle(gohandle);
-  Name := state;
-  if GameObject <> nil then GameObject.ExecuteState(Name);
+  GameObject := ResolveGameObjectByHandleFast(gohandle);
+  if GameObject <> nil then GameObject.ExecuteState(state);
 end;
 { @end $64A9CC }
 
@@ -14449,6 +14463,33 @@ begin
 end;
 { @end $654C84 }
 
+{$IFDEF FPC}
+var
+  gCachedPoolPlayers: TXPlayers = nil;
+  gCachedPoolPlayerCount: Integer = -1;
+  gCachedPoolPlayer: TXPlayer = nil;
+
+function GetPoolPlayerFast: TXPlayer; inline;
+var
+  Players: TXPlayers;
+begin
+  Players := DMScript.GetPlayers;
+  if (Players = gCachedPoolPlayers) and (Players.Count = gCachedPoolPlayerCount) and
+     (gCachedPoolPlayer <> nil) then
+  begin
+    Result := gCachedPoolPlayer;
+    Exit;
+  end;
+  Result := Players.GetPlayerByName('@pool');
+  if Result <> nil then
+  begin
+    gCachedPoolPlayers := Players;
+    gCachedPoolPlayerCount := Players.Count;
+    gCachedPoolPlayer := Result;
+  end;
+end;
+{$ENDIF}
+
 { @routine $654E0C DScriptCreatePoolGameObjectHandle }
 function DScriptCreatePoolGameObjectHandle(const racename: AnsiString; const basename: AnsiString; positionx: Single; positiony: Single; positionz: Single): Integer; stdcall;
 var
@@ -14456,9 +14497,16 @@ var
   Group: TXGroup;
   GameObject: TXGameObject;
   Position: TAffineVector;
+  {$IFDEF FPC}
+  LastIdx: Integer;
+  {$ENDIF}
 begin
   Result := 0;
+  {$IFDEF FPC}
+  Player := GetPoolPlayerFast;
+  {$ELSE}
   Player := DMScript.GetPlayers.GetPlayerByName('@pool');
+  {$ENDIF}
   if Player = nil then
   begin
     Player := DMScript.FProject.FPlayers.Add;
@@ -14467,6 +14515,11 @@ begin
     Player.SetControlMode(cmPlayer);
     Player.FEnabled := True;
     Player.FSkipSave := True;
+    {$IFDEF FPC}
+    gCachedPoolPlayers := DMScript.GetPlayers;
+    gCachedPoolPlayerCount := gCachedPoolPlayers.Count;
+    gCachedPoolPlayer := Player;
+    {$ENDIF}
   end;
   Group := TXGroups(Player.FGroups).GetGroupByName(basename);
   Position[0] := positionx;
@@ -14474,8 +14527,16 @@ begin
   Position[2] := positionz;
   if (Group <> nil) and (Group.GetCountGameObjects > 0) then
   begin
+    {$IFDEF FPC}
+    LastIdx := Group.GetCountGameObjects - 1;
+    GameObject := Group.GetGameObject(LastIdx);
+    Group.DeleteGameObjectNoRebuildCmds(LastIdx);
+    if not Group.FNoRebuildCmds then
+      Group.RebuildCmds;
+    {$ELSE}
     GameObject := Group.GetGameObject(Group.GetCountGameObjects - 1);
     Group.RemoveGameObject(GameObject);
+    {$ENDIF}
     GameObject.FPosition.SetAsAffineVector(Position);
   end
   else
@@ -14494,7 +14555,11 @@ var
 begin
   GameObject := DMScript.GetGameObjectByHandle(gohandle);
   if GameObject = nil then Exit;
+  {$IFDEF FPC}
+  Player := GetPoolPlayerFast;
+  {$ELSE}
   Player := TXPlayer(DMScript.GetPlayers.GetPlayerByName('@pool'));
+  {$ENDIF}
   if Player = nil then
   begin
     Player := DMScript.FProject.FPlayers.Add;
@@ -14503,6 +14568,11 @@ begin
     Player.SetControlMode(cmPlayer);
     Player.FEnabled := True;
     Player.FSkipSave := True;
+    {$IFDEF FPC}
+    gCachedPoolPlayers := DMScript.GetPlayers;
+    gCachedPoolPlayerCount := gCachedPoolPlayers.Count;
+    gCachedPoolPlayer := Player;
+    {$ENDIF}
   end;
   Group := TXGroups(Player.FGroups).GetGroupByName(GameObject.GetBaseName);
   if Group = nil then
@@ -15611,7 +15681,7 @@ function DScriptGameObjectGetOrCreateEffectFXSourceByHandle(const gohnd: Integer
 var
   GameObject: TXGameObject;
 begin
-  GameObject := DMScript.GetGameObjectByHandle(gohnd);
+  GameObject := ResolveGameObjectByHandleFast(gohnd);
   if GameObject <> nil then
     Result := GameObjectObjToScriptHandle(DMScript.FProject.Resources.FPFXSourceLibrary.GetOrCreateEffect(GameObject, sourcename, key))
   else
@@ -15624,7 +15694,7 @@ function DScriptGameObjectGetOrCreateEffectFXManagerByHandle(const gohnd: Intege
 var
   GameObject: TXGameObject;
 begin
-  GameObject := DMScript.GetGameObjectByHandle(gohnd);
+  GameObject := ResolveGameObjectByHandleFast(gohnd);
   if GameObject <> nil then
     Result := GameObjectObjToScriptHandle(DMScript.FProject.Resources.FParticleFX.GetOrCreateEffect(GameObject, managername, key))
   else
@@ -16089,10 +16159,48 @@ procedure DScriptGetGameObjectAbsolutePositionByHandle(const gohnd: Integer; var
 var
   Obj: TXGameObject;
   AbsPos: TVector;
+  {$IFDEF FPC}
+  Par: TOSWBaseSceneObject;
+  PM: PMatrix;
+  {$ENDIF}
 begin
   Obj := ResolveGameObjectByHandleFast(gohnd);
   if Obj <> nil then
   begin
+    {$IFDEF FPC}
+    if (not (ocAbsoluteMatrix in Obj.FChanges)) and (Obj.FAbsoluteMatrix <> nil) then
+    begin
+      x := Obj.FAbsoluteMatrix^[3, 0];
+      y := Obj.FAbsoluteMatrix^[3, 1];
+      z := Obj.FAbsoluteMatrix^[3, 2];
+      Exit;
+    end;
+    if not (osIdentityMatrix in Obj.ObjectStyle) then
+    begin
+      Par := Obj.FParent;
+      if (Par = nil) or (Par.ClassType = TOSWSceneRootObject) then
+      begin
+        x := Obj.FPosition.FCoords[0];
+        y := Obj.FPosition.FCoords[1];
+        z := Obj.FPosition.FCoords[2];
+        Exit;
+      end;
+      if (not (ocAbsoluteMatrix in Par.FChanges)) and (Par.FAbsoluteMatrix <> nil) then
+      begin
+        PM := Par.FAbsoluteMatrix;
+        if (PM^[0, 0] = 1.0) and (PM^[0, 1] = 0.0) and (PM^[0, 2] = 0.0) and
+           (PM^[1, 0] = 0.0) and (PM^[1, 1] = 1.0) and (PM^[1, 2] = 0.0) and
+           (PM^[2, 0] = 0.0) and (PM^[2, 1] = 0.0) and (PM^[2, 2] = 1.0) and
+           (PM^[3, 0] = 0.0) and (PM^[3, 1] = 0.0) and (PM^[3, 2] = 0.0) then
+        begin
+          x := Obj.FPosition.FCoords[0];
+          y := Obj.FPosition.FCoords[1];
+          z := Obj.FPosition.FCoords[2];
+          Exit;
+        end;
+      end;
+    end;
+    {$ENDIF}
     AbsPos := Obj.GetAbsolutePosition;
     x := AbsPos[0];
     y := AbsPos[1];

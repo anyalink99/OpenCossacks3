@@ -94,6 +94,10 @@ type
     FileName: AnsiString; // @offset $10
     Name: AnsiString; // @offset $14
     LibraryOwner: TXAnimationsLibrary; // @offset $18
+    {$IFDEF FPC}
+    FNameHashSlots: array of Integer;
+    FNameHashMask: Integer;
+    {$ENDIF}
     function GetAnimationCycles(Index: Integer): TXAnimationCycles; // @addr $86E800
     function GetAnimationSwitches(FromIndex, ToIndex: Integer): TXAnimationCycles; // @addr $86E828
     constructor Create; // @addr $86E860
@@ -793,13 +797,90 @@ end;
 { @end $86EB38 }
 
 { @routine $86EB58 TXAnimationCyclesList_FindIndex }
+{$IFDEF FPC}
+function AnimHashAsciiLower(const S: AnsiString): Cardinal; inline;
+var
+  I, Len: Integer;
+  C: Byte;
+begin
+  Result := 2166136261;
+  Len := Length(S);
+  for I := 1 to Len do
+  begin
+    C := Byte(S[I]);
+    if (C >= Ord('A')) and (C <= Ord('Z')) then
+      C := C or 32;
+    Result := (Result xor C) * 16777619;
+  end;
+end;
+
+function AnimSameAsciiText(const A, B: AnsiString): Boolean; inline;
+var
+  I, Len: Integer;
+  CA, CB: Byte;
+begin
+  Len := Length(A);
+  if Len <> Length(B) then
+  begin
+    Result := False;
+    Exit;
+  end;
+  for I := 1 to Len do
+  begin
+    CA := Byte(A[I]);
+    CB := Byte(B[I]);
+    if CA <> CB then
+    begin
+      if (CA >= Ord('A')) and (CA <= Ord('Z')) then CA := CA or 32;
+      if (CB >= Ord('A')) and (CB <= Ord('Z')) then CB := CB or 32;
+      if CA <> CB then
+      begin
+        Result := False;
+        Exit;
+      end;
+    end;
+  end;
+  Result := True;
+end;
+{$ENDIF}
+
 function TXAnimationCyclesList.FindIndex(const Value: AnsiString): Integer;
-var I: Integer;
+var
+  I: Integer;
+  {$IFDEF FPC}
+  Mask, Slot, Idx, Probe: Integer;
+  Cyc: TXAnimationCycles;
+  {$ENDIF}
 begin
   if Value = '' then Result := -1
   else
   begin
     if NamesDirty then DoRefreshBinTree;
+    {$IFDEF FPC}
+    Mask := FNameHashMask;
+    if Mask > 0 then
+    begin
+      Slot := Integer(AnimHashAsciiLower(Value) and Cardinal(Mask));
+      for Probe := 0 to Mask do
+      begin
+        Idx := FNameHashSlots[Slot];
+        if Idx < 0 then
+        begin
+          Result := -1;
+          Exit;
+        end;
+        Cyc := GetAnimationCycles(Idx);
+        if (Cyc <> nil) and AnimSameAsciiText(Cyc.Name, Value) then
+        begin
+          Result := Idx;
+          Exit;
+        end;
+        Slot := (Slot + 1) and Mask;
+      end;
+      Result := -1;
+      Exit;
+    end;
+    {$ENDIF}
     I := Names.IndexOf(Value);
     if I < 0 then Result := -1 else Result := PtrInt(Names.Objects[I]);
   end;
@@ -885,12 +966,51 @@ end;
 
 { @routine $86EC08 TXAnimationCyclesList_DoRefreshBinTree }
 procedure TXAnimationCyclesList.DoRefreshBinTree;
-var I: Integer;
+var
+  I: Integer;
+  {$IFDEF FPC}
+  Cnt, Cap, Slot, Probe: Integer;
+  Cyc: TXAnimationCycles;
+  {$ENDIF}
 begin
   Names.BeginUpdate;
   Names.Clear;
   for I := Count - 1 downto 0 do Names.AddObject(GetAnimationCycles(I).Name, TObject(PtrInt(I)));
   Names.EndUpdate;
+  {$IFDEF FPC}
+  Cnt := Count;
+  if Cnt <= 0 then
+  begin
+    SetLength(FNameHashSlots, 0);
+    FNameHashMask := 0;
+  end
+  else
+  begin
+    Cap := 16;
+    while Cap < Cnt * 2 do
+      Cap := Cap shl 1;
+    SetLength(FNameHashSlots, Cap);
+    FillChar(FNameHashSlots[0], Cap * SizeOf(Integer), $FF);
+    FNameHashMask := Cap - 1;
+    for I := 0 to Cnt - 1 do
+    begin
+      Cyc := GetAnimationCycles(I);
+      if (Cyc <> nil) and (Cyc.Name <> '') then
+      begin
+        Slot := Integer(AnimHashAsciiLower(Cyc.Name) and Cardinal(FNameHashMask));
+        for Probe := 0 to FNameHashMask do
+        begin
+          if FNameHashSlots[Slot] < 0 then
+          begin
+            FNameHashSlots[Slot] := I;
+            Break;
+          end;
+          Slot := (Slot + 1) and FNameHashMask;
+        end;
+      end;
+    end;
+  end;
+  {$ENDIF}
   NamesDirty := False;
 end;
 { @end $86EC08 }

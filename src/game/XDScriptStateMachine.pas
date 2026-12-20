@@ -222,8 +222,29 @@ implementation
 uses Classes, debug, dsTypeClass, OSWSerializer, XProperty{$IFDEF CPUX86_64}{$IFDEF FPC}, XScriptHandleTable{$ENDIF}{$ENDIF};
 
 function StateMachineObjToScriptHandle(Obj: TObject): Integer; {$IFDEF FPC}inline;{$ENDIF}
+{$IFDEF CPUX86_64}{$IFDEF FPC}
+var
+  H: Integer;
+{$ENDIF}{$ENDIF}
 begin
   {$IFDEF CPUX86_64}{$IFDEF FPC}
+  if Obj = nil then
+  begin
+    Result := 0;
+    Exit;
+  end;
+  if PPointer(Obj)^ = Pointer(TXStateMachine) then
+  begin
+    H := TXStateMachine(Obj).FScriptHandleCache;
+    if (H > 0) and (ScriptHandleToPtr(H) = Pointer(Obj)) then
+    begin
+      Result := H;
+      Exit;
+    end;
+    Result := ScriptObjToHandle(Obj);
+    TXStateMachine(Obj).FScriptHandleCache := Result;
+    Exit;
+  end;
   Result := ScriptObjToHandle(Obj);
   {$ELSE}
   Result := Integer(PtrInt(Obj));
@@ -2388,11 +2409,17 @@ function DScriptStateMachineGetArgDataByInd(const smhnd, argind: Integer): Point
 var
   StateMachine: TXStateMachine;
 begin
+  {$IFDEF CPUX86_64}{$IFDEF FPC}
+  StateMachine := TXStateMachine(ScriptHandleToObj(smhnd, TXStateMachine));
+  {$ELSE}
   StateMachine := DMScript.GetStateMachineByHandle(smhnd);
+  {$ENDIF}{$ELSE}
+  StateMachine := DMScript.GetStateMachineByHandle(smhnd);
+  {$ENDIF}
   if (StateMachine <> nil) and (StateMachine.FArgs <> nil) then
     Result := StateMachine.FArgs.GetDataByInd(argind)
   else
-    Result := 0;
+    Result := nil;
 end;
 { @end $6C4F8C }
 
@@ -2555,11 +2582,26 @@ function DScriptGetGameObjectStateMachineHandle(const gohnd: Integer): Integer; 
 var
   GameObject: TXGameObject;
 begin
+  {$IFDEF CPUX86_64}{$IFDEF FPC}
+  GameObject := TXGameObject(ScriptHandleToObj(gohnd, TXGameObject));
+  if (GameObject <> nil) and (GameObject.FObjectData <> nil) and
+     (GameObject.FObjectData.FStateMachine <> nil) then
+    Result := StateMachineObjToScriptHandle(GameObject.FObjectData.FStateMachine.FStateMachine)
+  else
+    Result := 0;
+  {$ELSE}
   GameObject := DMScript.GetGameObjectByHandle(gohnd);
   if GameObject <> nil then
     Result := StateMachineObjToScriptHandle(GameObject.GetStateMachine)
   else
     Result := 0;
+  {$ENDIF}{$ELSE}
+  GameObject := DMScript.GetGameObjectByHandle(gohnd);
+  if GameObject <> nil then
+    Result := StateMachineObjToScriptHandle(GameObject.GetStateMachine)
+  else
+    Result := 0;
+  {$ENDIF}
 end;
 { @end $6C52DC }
 

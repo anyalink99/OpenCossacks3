@@ -199,6 +199,9 @@ type
     procedure DoMapGenProgressBarPositionChange(Sender: TObject); // @addr $717534
     procedure DoProgressBegin(Sender: TObject; const DeltaTime, NewTime: Double); // @addr $71108C
     procedure DoProgressEnd(Sender: TObject; const DeltaTime, NewTime: Double); // @addr $7110C0
+    {$IFDEF FPC}{$IFNDEF LINUX}
+    procedure DoRenderOnly(Sender: TObject; const DeltaTime, NewTime: Double);
+    {$ENDIF}{$ENDIF}
     procedure DoProgress(Sender: TObject; const DeltaTime, NewTime: Double); // @addr $710E88
     function GetIsMouseNavigationMode: Boolean; // @addr $717594
     procedure GenerateGameMap(KeepRecord: Boolean); overload; // @addr $712FB4
@@ -334,7 +337,7 @@ implementation
   {$ENDIF}
 {$ENDIF}
 
-uses XLanManager, XLan, XSeasonType, OSWKeyboard, OSWUtils, XHardwareUtils, XPattern, dsBase, XGameObject, Math, StrUtils, OSWOpenGL, OSWState, XMath, XTerrainBorders, XWorld, XButton, XTile, XMiniMap, XPHDR, XHighlight, XLODActor, XLODActorLibrary, XMaterialLibraryInterface, XStateMachine, DDS, OSWFileOSM, OSWTexture, OSWFullScreenViewer, OSWScreen, XWater, XLightShader, XShadowMap, XHorizonRender, XTopology, XParticleFX, OSWApplicationFileIO, SysUtils, OSWFileStream, XHash, XDMScript, XGroupDataViewer, OSWSound, XFont, XProgressBarCollection, XMapCover, debug, XLightPatterns, XArrowBrush, XStretchBrush, OSWCrossPlatform, XMisc{$IFDEF FPC}{$IFNDEF LINUX}, OSWGui, OSWVectorFileObjects, XAssetCache, XPortSettings, XReplayLiveOverlay, XNativeSettingsInjector, XScriptJIT64, XReplayScrubber, XBuiltinMods, XLiveModSwitcher, XScriptPerfTelemetry, XGPUInstancer, XDiagnostics, XAutoUpdater, XScriptModHooks, XDisplayModern{$IFDEF CPUX86_64}, XSteamStub64{$ENDIF}{$ENDIF}{$ENDIF};
+uses {$IFDEF OC3_REPLAY_AUDIT}XReplayAudit, {$ENDIF}XLanManager, XLan, XSeasonType, OSWKeyboard, OSWUtils, XHardwareUtils, XPattern, dsBase, XGameObject, Math, StrUtils, OSWOpenGL, OSWState, XMath, XTerrainBorders, XWorld, XButton, XTile, XMiniMap, XPHDR, XHighlight, XLODActor, XLODActorLibrary, XMaterialLibraryInterface, XStateMachine, DDS, OSWFileOSM, OSWTexture, OSWFullScreenViewer, OSWScreen, XWater, XLightShader, XShadowMap, XHorizonRender, XTopology, XParticleFX, OSWApplicationFileIO, SysUtils, OSWFileStream, XHash, XDMScript, XGroupDataViewer, OSWSound, XFont, XProgressBarCollection, XMapCover, debug, XLightPatterns, XArrowBrush, XStretchBrush, OSWCrossPlatform, XMisc{$IFDEF FPC}{$IFNDEF LINUX}, OSWGui, OSWVectorFileObjects, XAssetCache, XPortSettings, XReplayLiveOverlay, XNativeSettingsInjector, XScriptJIT64, XReplayScrubber, XBuiltinMods, XLiveModSwitcher, XScriptPerfTelemetry, XGPUInstancer, XDiagnostics, XAutoUpdater, XScriptModHooks, XDisplayModern{$IFDEF CPUX86_64}, XSteamStub64{$ENDIF}{$ENDIF}{$ENDIF};
 
 var
   gLastLoadingProgressPumpMs: {$IFDEF FPC}QWord{$ELSE}DWORD{$ENDIF} = 0;
@@ -1224,7 +1227,7 @@ begin
   Result := True;
 end;
 
-procedure UpdateLiveOverlayFromProject(Proj: TXProject);
+procedure UpdateLiveOverlayFromProject(Proj: TXProject; RenderOnly: Boolean = False);
 var
   Overlay: TReplayLiveOverlay;
   St: TReplayOverlayState;
@@ -1312,6 +1315,7 @@ begin
       Proj.GetScene.CurrentBuffer.Width,
       Proj.GetScene.CurrentBuffer.Height);
 
+  if RenderOnly then Exit;
   { Update native Cossacks 3 'Settings' panel injector & sync live display preferences }
   SyncPortUILangFromProject(Proj);
   GuiRoot := Proj.GetGuiBaseControl;
@@ -1788,6 +1792,9 @@ begin
   FCadencer.FMaxDeltaTime := 1;
   FCadencer.SetScene(FRenderer.Scene);
   FCadencer.FOnProgress := DoProgress;
+  {$IFDEF FPC}{$IFNDEF LINUX}
+  FCadencer.FOnRenderOnly := DoRenderOnly;
+  {$ENDIF}{$ENDIF}
   FCadencer.FBeforeProgress := DoProgressBegin;
   FCadencer.FAfterProgress := DoProgressEnd;
   FMap.FTriggerManager.SetCadencer(FCadencer);
@@ -1970,6 +1977,17 @@ begin
 end;
 { @end $710D64 }
 
+{$IFDEF FPC}{$IFNDEF LINUX}
+procedure TXProject.DoRenderOnly(Sender: TObject; const DeltaTime, NewTime: Double);
+begin
+  if IsLiveModReloadInProgress or gSimDecoupleBlocked then Exit;
+  { Camera progress is performed by the cadencer. Keep the pending input
+    flags intact until DoProgressBegin/DoProgress/DoProgressEnd run together. }
+  UpdateLiveOverlayFromProject(Self, True);
+  if GetIsMouseNavigationMode then OSWSetCursorPos(FScreenCursor.X, FScreenCursor.Y);
+end;
+{$ENDIF}{$ENDIF}
+
 { @routine $710E88 TXProject_DoProgress }
 procedure TXProject.DoProgress(Sender: TObject; const DeltaTime, NewTime: Double);
 var
@@ -2016,6 +2034,9 @@ begin
     OSWSetCursorPos(FScreenCursor.X, FScreenCursor.Y)
   else
     TXCursorLayer(GetCursorLayer).SetShowCursor(True);
+  {$IFDEF OC3_REPLAY_AUDIT}
+  ReplayAuditProgress(Self);
+  {$ENDIF}
   if FCloseQuery then
   begin
     FCloseQuery := False;

@@ -107,6 +107,9 @@ type
   public
     FManager: TOSWParticleFXManager; // @offset $10
     FEffectScale: Single; // @offset $14
+    {$IFDEF FPC}
+    FUserListIndex: Integer;
+    {$ENDIF}
     procedure SetEffectScale(Value: Single); // @addr $889384
     procedure SetManager(Value: TOSWParticleFXManager); // @addr $88935C
     destructor Destroy; override; // @addr $8892D0
@@ -1032,14 +1035,46 @@ end;
 { @routine $889268 TOSWParticleFXManager_RegisterUser }
 procedure TOSWParticleFXManager.RegisterUser(Effect: TOSWParticleFXEffect);
 begin
+  {$IFDEF FPC}
+  if (Effect.FUserListIndex >= 0) and (Effect.FUserListIndex < FUsers.Count) and
+     (FUsers.List^[Effect.FUserListIndex] = Pointer(Effect)) then
+    Exit;
+  Effect.FUserListIndex := FUsers.Count;
+  FUsers.Add(Effect);
+  {$ELSE}
   if FUsers.IndexOf(Effect) = -1 then FUsers.Add(Effect);
+  {$ENDIF}
 end;
 { @end $889268 }
 
 { @routine $889288 TOSWParticleFXManager_UnregisterUser }
 procedure TOSWParticleFXManager.UnregisterUser(Effect: TOSWParticleFXEffect);
+{$IFDEF FPC}
+var
+  Idx, LastIdx: Integer;
+  LastEff: TOSWParticleFXEffect;
+{$ENDIF}
 begin
+  {$IFDEF FPC}
+  Idx := Effect.FUserListIndex;
+  if (Idx < 0) or (Idx >= FUsers.Count) or (FUsers.List^[Idx] <> Pointer(Effect)) then
+    Idx := FUsers.IndexOf(Effect);
+  if Idx >= 0 then
+  begin
+    LastIdx := FUsers.Count - 1;
+    if Idx <> LastIdx then
+    begin
+      LastEff := TOSWParticleFXEffect(FUsers.List^[LastIdx]);
+      FUsers.List^[Idx] := LastEff;
+      if LastEff <> nil then
+        LastEff.FUserListIndex := Idx;
+    end;
+    FUsers.Delete(LastIdx);
+  end;
+  Effect.FUserListIndex := -1;
+  {$ELSE}
   FUsers.Remove(Effect);
+  {$ENDIF}
 end;
 { @end $889288 }
 
@@ -1047,6 +1082,9 @@ end;
 constructor TOSWParticleFXEffect.Create(AOwner: TOSWCollection);
 begin
   FEffectScale := 1;
+  {$IFDEF FPC}
+  FUserListIndex := -1;
+  {$ENDIF}
   inherited Create(AOwner);
 end;
 { @end $889294 }
@@ -1093,6 +1131,9 @@ end;
 { @routine $88935C TOSWParticleFXEffect_SetManager }
 procedure TOSWParticleFXEffect.SetManager(Value: TOSWParticleFXManager);
 begin
+  {$IFDEF FPC}
+  if FManager = Value then Exit;
+  {$ENDIF}
   if Assigned(FManager) then FManager.UnregisterUser(Self);
   FManager := Value;
   if Assigned(FManager) then FManager.RegisterUser(Self);
@@ -1462,9 +1503,15 @@ begin
   if Source is TOSWSourcePFXEffect then
     with TOSWSourcePFXEffect(Source) do
     begin
+      {$IFDEF FPC}
+      Self.FInitialVelocity.FCoords := FInitialVelocity.FCoords;
+      Self.FInitialPosition.FCoords := FInitialPosition.FCoords;
+      Self.FPositionDispersionRange.FCoords := FPositionDispersionRange.FCoords;
+      {$ELSE}
       Self.FInitialVelocity.SetAsVector(FInitialVelocity.FCoords);
       Self.FInitialPosition.SetAsAffineVector(FInitialPosition.GetAsAffineVector);
       Self.FPositionDispersionRange.SetAsAffineVector(FPositionDispersionRange.GetAsAffineVector);
+      {$ENDIF}
       Self.FVelocityDispersion := FVelocityDispersion;
       Self.FPositionDispersion := FPositionDispersion;
       Self.FParticleInterval := FParticleInterval;

@@ -122,6 +122,9 @@ type
     FOwnerIsGameObject: Boolean; // @offset $38
   public
     procedure DoProgress(const ProgressTime: TProgressTimes); override; // @addr $615E84 @slot $34
+    {$IFDEF FPC}
+    function TryDoProgressThreadSafe(const ProgressTime: TProgressTimes; TimeFactor: Single): Boolean;
+    {$ENDIF}
     procedure SetPrimitiveIndex(Value: Integer); // @addr $615150
     function GetMMPrimitiveItemName: AnsiString; // @addr $615218
     procedure SetMMPrimitiveItemName(const Value: AnsiString); // @addr $615270
@@ -1551,21 +1554,25 @@ end;
 function TXMiniMapPrimitiveBehaviour.GetPrimitive: TXPrimitive;
 var
   MiniMap: TXMiniMap;
+  Prim: TXPrimitive;
 begin
-  MiniMap := gProject.GetGuiBaseControl.FMiniMap;
-  if FPrimitiveIndex = -1 then Result := nil
-  else
+  if FPrimitiveIndex < 0 then
   begin
-    if (FPrimitiveIndex >= 0) and (FPrimitiveIndex < MiniMap.GetPrimitivesCount) then
-      if MiniMap.GetPrimitive(FPrimitiveIndex) <> nil then
-        if MiniMap.GetPrimitive(FPrimitiveIndex).OwnerObject = OwnerBaseSceneObject then
-        begin
-          Result := MiniMap.GetPrimitive(FPrimitiveIndex);
-          Exit;
-        end;
     Result := nil;
-    FPrimitiveIndex := -1;
+    Exit;
   end;
+  MiniMap := gProject.GetGuiBaseControl.FMiniMap;
+  if FPrimitiveIndex < MiniMap.GetPrimitivesCount then
+  begin
+    Prim := MiniMap.GetPrimitive(FPrimitiveIndex);
+    if (Prim <> nil) and (Prim.OwnerObject = OwnerBaseSceneObject) then
+    begin
+      Result := Prim;
+      Exit;
+    end;
+  end;
+  Result := nil;
+  FPrimitiveIndex := -1;
 end;
 { @end $6150DC }
 
@@ -1898,18 +1905,34 @@ procedure TXMiniMapPrimitiveBehaviour.DoTransform(CreateMissing: Boolean);
 var
   Primitive: TXPrimitive;
   Owner: TOSWBaseSceneObject;
+  VDir: TAffineVector;
 begin
   Primitive := GetPrimitive;
   if (Primitive = nil) and CreateMissing then Primitive := GetOrCreatePrimitive;
   if Primitive <> nil then
   begin
     Owner := OwnerBaseSceneObject;
-    Primitive.SetPosition(Owner.FPosition.FCoords[0], Owner.FPosition.FCoords[2]);
+    Primitive.X := Owner.FPosition.FCoords[0];
+    Primitive.Y := Owner.FPosition.FCoords[2];
     if FUpdateDirection then
+    begin
       if FOwnerIsGameObject then
-        Primitive.SetDirection(TXGameObject(Owner).GetVirtualDirectionTransformed[0], TXGameObject(Owner).GetVirtualDirectionTransformed[2])
-      else Primitive.SetDirection(Owner.FDirection.FCoords[0], Owner.FDirection.FCoords[2])
-    else if FUseCustomDir then Primitive.SetDirection(FCustomDir[0], FCustomDir[2]);
+      begin
+        VDir := TXGameObject(Owner).GetVirtualDirectionTransformed;
+        Primitive.DirectionX := VDir[0];
+        Primitive.DirectionY := VDir[2];
+      end
+      else
+      begin
+        Primitive.DirectionX := Owner.FDirection.FCoords[0];
+        Primitive.DirectionY := Owner.FDirection.FCoords[2];
+      end;
+    end
+    else if FUseCustomDir then
+    begin
+      Primitive.DirectionX := FCustomDir[0];
+      Primitive.DirectionY := FCustomDir[2];
+    end;
   end;
 end;
 { @end $615DE0 }
@@ -1932,6 +1955,61 @@ begin
   end;
 end;
 { @end $615E84 }
+
+{$IFDEF FPC}
+function TXMiniMapPrimitiveBehaviour.TryDoProgressThreadSafe(const ProgressTime: TProgressTimes; TimeFactor: Single): Boolean;
+var
+  NextDelta: Single;
+  Primitive: TXPrimitive;
+  Owner: TOSWBaseSceneObject;
+  VDir: TAffineVector;
+begin
+  if (ProgressTime.NewTime <= FProgressLastTime) or (FInterval <= 0) or (not FEnabled) then
+  begin
+    Result := True;
+    Exit;
+  end;
+  NextDelta := TimeFactor * (ProgressTime.DeltaTime * 1000) / FInterval + FDeltaTime;
+  if NextDelta <= 1 then
+  begin
+    FDeltaTime := NextDelta;
+    FProgressLastTime := ProgressTime.NewTime;
+    Result := True;
+    Exit;
+  end;
+  Primitive := GetPrimitive;
+  if Primitive = nil then
+  begin
+    Result := False;
+    Exit;
+  end;
+  Owner := OwnerBaseSceneObject;
+  Primitive.X := Owner.FPosition.FCoords[0];
+  Primitive.Y := Owner.FPosition.FCoords[2];
+  if FUpdateDirection then
+  begin
+    if FOwnerIsGameObject then
+    begin
+      VDir := TXGameObject(Owner).GetVirtualDirectionTransformed;
+      Primitive.DirectionX := VDir[0];
+      Primitive.DirectionY := VDir[2];
+    end
+    else
+    begin
+      Primitive.DirectionX := Owner.FDirection.FCoords[0];
+      Primitive.DirectionY := Owner.FDirection.FCoords[2];
+    end;
+  end
+  else if FUseCustomDir then
+  begin
+    Primitive.DirectionX := FCustomDir[0];
+    Primitive.DirectionY := FCustomDir[2];
+  end;
+  FDeltaTime := Frac(NextDelta);
+  FProgressLastTime := ProgressTime.NewTime;
+  Result := True;
+end;
+{$ENDIF}
 
 { @routine $615F04 TXCondBehavNode_WriteToFiler }
 procedure TXCondBehavNode.WriteToFiler(Writer: TWriter);

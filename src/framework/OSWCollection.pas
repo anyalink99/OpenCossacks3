@@ -592,29 +592,88 @@ begin
 end;
 { @end $4C4BA0 }
 
+{$IFDEF FPC}
+function FastSameAsciiText(const A, B: AnsiString): Boolean; inline;
+var
+  Len, I: Integer;
+  CA, CB: Byte;
+begin
+  Len := Length(A);
+  if Len <> Length(B) then
+  begin
+    Result := False;
+    Exit;
+  end;
+  if Pointer(A) = Pointer(B) then
+  begin
+    Result := True;
+    Exit;
+  end;
+  for I := 1 to Len do
+  begin
+    CA := Byte(A[I]);
+    CB := Byte(B[I]);
+    if CA <> CB then
+    begin
+      if (CA >= Ord('A')) and (CA <= Ord('Z')) then CA := CA or 32;
+      if (CB >= Ord('A')) and (CB <= Ord('Z')) then CB := CB or 32;
+      if CA <> CB then
+      begin
+        Result := False;
+        Exit;
+      end;
+    end;
+  end;
+  Result := True;
+end;
+{$ENDIF}
+
 { @routine $4C4BF0 TOSWCollection_IndexOfName }
 function TOSWCollection.IndexOfName(const Name: AnsiString): Integer;
 var
   I: Integer;
 begin
   Result := -1;
+  {$IFDEF FPC}
+  for I := 0 to Items.Count - 1 do
+    if FastSameAsciiText(TOSWCollectionItem(Items.List^[I]).FName, Name) then
+    begin
+      Result := I;
+      Break;
+    end;
+  {$ELSE}
   for I := 0 to Items.Count - 1 do
     if SameText(TOSWCollectionItem(Items[I]).FName, Name) then
     begin
       Result := I;
       Break;
     end;
+  {$ENDIF}
 end;
 { @end $4C4BF0 }
 
 { @routine $4C4C38 TOSWCollection_IndexOfNameAndClass }
 function TOSWCollection.IndexOfName(const Name: AnsiString;
   ItemClass: TOSWCollectionItemClass): Integer; // @identity IndexOfNameAndClass
+{$IFDEF FPC}
+var
+  Item: TOSWCollectionItem;
+{$ENDIF}
 begin
+  {$IFDEF FPC}
+  for Result := 0 to Items.Count - 1 do
+  begin
+    Item := TOSWCollectionItem(Items.List^[Result]);
+    if FastSameAsciiText(Item.FName, Name) and
+       ((Item.ClassType = TClass(ItemClass)) or Item.InheritsFrom(TClass(ItemClass))) then
+      Exit;
+  end;
+  {$ELSE}
   for Result := 0 to Items.Count - 1 do
     if SameText(TOSWCollectionItem(Items[Result]).FName, Name) and
       TOSWCollectionItem(Items[Result]).InheritsFrom(TClass(ItemClass)) then
       Exit;
+  {$ENDIF}
   Result := -1;
 end;
 { @end $4C4C38 }

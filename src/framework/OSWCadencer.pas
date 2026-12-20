@@ -35,6 +35,7 @@ type
     FProgressTime: TProgressTimes; // @offset $C0
     FFixedFrameRate: Integer; // @offset $D0
     {$IFDEF FPC}{$IFNDEF LINUX}
+    FOnRenderOnly: TOSWProgressEvent;
     FDecoupleInit: Boolean;
     FHadRenderOnlySinceLastSim: Boolean;
     FPrevMouseButtonsDown: Boolean;
@@ -163,7 +164,7 @@ procedure UnregisterPendingPaintFlusher(const Proc: TOSWPendingPaintFlushProc);
 
 implementation
 
-uses OSWCrossPlatform, Forms, SysUtils{$IFNDEF LINUX}, Windows{$IFDEF FPC}, XPortSettings{$ENDIF}{$ENDIF};
+uses OSWCrossPlatform, Forms, SysUtils{$IFNDEF LINUX}, Windows{$IFDEF FPC}, XPortSettings, XScriptPerfTelemetry{$ENDIF}{$ENDIF};
 
 var
   {$IFNDEF LINUX}
@@ -1113,7 +1114,7 @@ var
   ElapsedSinceSimStart, ElapsedSinceSimEnd: Double;
   LastSimDurSec, TargetRenderWindowSec, DecoupleAlpha: Double;
   RenderDeltaTime, NowTime: Double;
-  NowQpc, SimStartQpc, SimPreEndQpc, PostStartQpc, SimEndQpc: Int64;
+  NowQpc, SimStartQpc, SimPreEndQpc, PostStartQpc, SimEndQpc, SubT0, SubT1: Int64;
   ThisSimMs, FullTickMs: Single;
   {$ENDIF}
   {$ENDIF}
@@ -1176,7 +1177,7 @@ begin
     end;
     {$IFDEF FPC}
     {$IFNDEF LINUX}
-    CanDecouple := gPortSettings.RenderSimDecoupling and
+    CanDecouple := Assigned(FOnRenderOnly) and gPortSettings.RenderSimDecoupling and
                    (FMode = cmASAP) and
                    (FFixedFrameRate = 0) and
                    (FFixedDeltaTime = 0) and
@@ -1312,8 +1313,9 @@ begin
         else
           gFrameStageTimings.SceneSimMs := gFrameStageTimings.SceneSimMs * 0.85 + ThisSimMs * 0.15;
       end;
-      if Assigned(FOnProgress) and not (csDesigning in ComponentState) then
-        FOnProgress(Self, RenderDeltaTime, NowTime);
+      { Never run commands, path completion or simulation callbacks twice. }
+      if Assigned(FOnRenderOnly) and not gSimDecoupleBlocked then
+        FOnRenderOnly(Self, RenderDeltaTime, NowTime);
       if (CounterFrequency > 0) and (PostStartQpc > 0) then
       begin
         OSWCrossPlatform.QueryPerformanceCounter(SimEndQpc);
@@ -1371,7 +1373,17 @@ begin
       if (RemainingTime >= FProgressTime.DeltaTime) and Assigned(FBeforeProgress) and
         not (csDesigning in ComponentState) then
       begin
+        {$IFDEF FPC}{$IFNDEF LINUX}
+        if gScriptPerfCaptureActive then SubT0 := ScriptPerfNowTicks else SubT0 := 0;
+        {$ENDIF}{$ENDIF}
         FBeforeProgress(Self, FProgressTime.DeltaTime, FProgressTime.NewTime);
+        {$IFDEF FPC}{$IFNDEF LINUX}
+        if SubT0 <> 0 then
+        begin
+          SubT1 := ScriptPerfNowTicks;
+          ScriptPerfRecordSimSub(SIM_SUB_BEFORE_PROGRESS, SubT1 - SubT0);
+        end;
+        {$ENDIF}{$ENDIF}
         ProgressEvents := 1;
       end;
       {$IFDEF FPC}
@@ -1409,7 +1421,17 @@ begin
           {$ENDIF}
           {$ENDIF}
           try
+            {$IFDEF FPC}{$IFNDEF LINUX}
+            if gScriptPerfCaptureActive then SubT0 := ScriptPerfNowTicks else SubT0 := 0;
+            {$ENDIF}{$ENDIF}
             FScene.Progress(FProgressTime.DeltaTime, FLastTime);
+            {$IFDEF FPC}{$IFNDEF LINUX}
+            if SubT0 <> 0 then
+            begin
+              SubT1 := ScriptPerfNowTicks;
+              ScriptPerfRecordSimSub(SIM_SUB_SCENE_PROGRESS, SubT1 - SubT0);
+            end;
+            {$ENDIF}{$ENDIF}
           finally
             {$IFDEF FPC}
             {$IFNDEF LINUX}
@@ -1423,9 +1445,21 @@ begin
         Times.DeltaTime := FProgressTime.DeltaTime;
         Times.NewTime := FLastTime;
         if not FProgressPaused and Assigned(FSubscribers) then
+        begin
+          {$IFDEF FPC}{$IFNDEF LINUX}
+          if gScriptPerfCaptureActive then SubT0 := ScriptPerfNowTicks else SubT0 := 0;
+          {$ENDIF}{$ENDIF}
           for Index := 0 to FSubscribers.Count - 1 do
             if FSubscribers.List^[Index] <> nil then
               TOSWCadenceAbleComponent(FSubscribers.List^[Index]).DoProgress(Times);
+          {$IFDEF FPC}{$IFNDEF LINUX}
+          if SubT0 <> 0 then
+          begin
+            SubT1 := ScriptPerfNowTicks;
+            ScriptPerfRecordSimSub(SIM_SUB_SUBSCRIBERS_ALL, SubT1 - SubT0);
+          end;
+          {$ENDIF}{$ENDIF}
+        end;
         {$IFDEF FPC}
         {$IFNDEF LINUX}
         if (CounterFrequency > 0) and (SimStartQpc > 0) then
@@ -1441,13 +1475,42 @@ begin
         end;
         {$ENDIF}
         {$ENDIF}
+        { Project.OnProgress may close the current capture. }
+        {$IFDEF FPC}{$IFNDEF LINUX}
+        if gScriptPerfCaptureActive then
+          ScriptPerfRecordSimTick;
+        {$ENDIF}{$ENDIF}
         if Assigned(FOnProgress) and not (csDesigning in ComponentState) then
+        begin
+          {$IFDEF FPC}{$IFNDEF LINUX}
+          if gScriptPerfCaptureActive then SubT0 := ScriptPerfNowTicks else SubT0 := 0;
+          {$ENDIF}{$ENDIF}
           FOnProgress(Self, FProgressTime.DeltaTime, FLastTime);
+          {$IFDEF FPC}{$IFNDEF LINUX}
+          if SubT0 <> 0 then
+          begin
+            SubT1 := ScriptPerfNowTicks;
+            ScriptPerfRecordSimSub(SIM_SUB_PROJECT_ONPROGRESS, SubT1 - SubT0);
+          end;
+          {$ENDIF}{$ENDIF}
+        end;
         if FProgressTime.DeltaTime <= 0 then Break;
         RemainingTime := RemainingTime - FProgressTime.DeltaTime;
       end;
       if (ProgressEvents > 0) and Assigned(FAfterProgress) then
+      begin
+        {$IFDEF FPC}{$IFNDEF LINUX}
+        if gScriptPerfCaptureActive then SubT0 := ScriptPerfNowTicks else SubT0 := 0;
+        {$ENDIF}{$ENDIF}
         FAfterProgress(Self, FProgressTime.DeltaTime, FProgressTime.NewTime);
+        {$IFDEF FPC}{$IFNDEF LINUX}
+        if SubT0 <> 0 then
+        begin
+          SubT1 := ScriptPerfNowTicks;
+          ScriptPerfRecordSimSub(SIM_SUB_AFTER_PROGRESS, SubT1 - SubT0);
+        end;
+        {$ENDIF}{$ENDIF}
+      end;
       {$IFDEF FPC}
       {$IFNDEF LINUX}
       if (CounterFrequency > 0) and (SimStartQpc > 0) then

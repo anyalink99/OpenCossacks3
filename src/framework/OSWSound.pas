@@ -1747,6 +1747,22 @@ begin
     Exit;
   end;
   Length := GetSourceLength(Emitter);
+  {$IFDEF FPC}
+  { For non-looping one-shot SFX still waiting in FPendingEmitters (never played yet),
+    never advance FSampleOffset into the middle/tail of the clip during heavy frame spikes:
+    either drop stale one-shots that missed their playback window (>0.20s late), or play
+    cleanly from the beginning (offset 0) instead of playing only the last 50ms tail! }
+  if (Emitter.FSource.FLoops <= 1) and (Emitter.FSampleOffset = 0) then
+  begin
+    if (FTime - Emitter.FLastTime) > 0.20 then
+    begin
+      DoShutDownSource(Emitter);
+      Exit;
+    end;
+    Emitter.FLastTime := FTime;
+  end
+  else
+  {$ENDIF}
   UpdateSourcePosition(Emitter);
   if Emitter.FSampleOffset > Length then
   begin

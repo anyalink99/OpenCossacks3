@@ -274,7 +274,7 @@ function IPStrToInt(const Address: AnsiString): Integer; // @addr $5B4CB0
 
 implementation
 
-uses SysUtils, {$IFNDEF LINUX}Windows, {$ENDIF}{$IFDEF LINUX}lCommon, lEvents, {$ENDIF}debug;
+uses SysUtils, {$IFDEF FPC}{$IFNDEF LINUX}XPortSettings, {$ENDIF}{$ENDIF}{$IFNDEF LINUX}Windows, {$ENDIF}{$IFDEF LINUX}lCommon, lEvents, {$ENDIF}debug;
 
 {$IFNDEF LINUX}
 const
@@ -530,6 +530,7 @@ var
 begin
   TerminateGame(0);
   FMode := lmClient;
+  {$IFDEF FPC}{$IFNDEF LINUX}BlockLocalSimulationShortcuts;{$ENDIF}{$ENDIF}
   FServerInfo.Password := agamepsw;
   FMyClientInfo.Spectator := bspec;
   Writer := nil;
@@ -575,6 +576,7 @@ begin
   try
     Writer := CreatePackage;
     FMode := lmOpenServer;
+    {$IFDEF FPC}{$IFNDEF LINUX}BlockLocalSimulationShortcuts;{$ENDIF}{$ENDIF}
     FServerInfo.Host := LocalHost;
     FMyClientInfo.Spectator := False;
     FClients.Add(FMyClientInfo);
