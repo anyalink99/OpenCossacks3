@@ -37,8 +37,25 @@ Quirks of the original that ARE deterministic are kept exactly as they are, for 
 | `frmAIXEditor` (4 notes) | LCL SynEdit instead of the Delphi editor component. | Developer editor window only; small differences in look and behaviour. |
 | `OSWGraphicsFormats` | `wmf` / `emf` are not registered: LCL has no metafile graphic class. | Only if the game ever loads a metafile; none is known in the game data. |
 | `XDateTimeManager` | FPC `DateUtils`. | None for dates after 1899-12-30: the arithmetic is the same. |
-| `OSWGeometry` | The 3DNow! detection is not ported (`vSIMD` stays 0). | The plain x87 path runs; modern CPUs have no 3DNow! anyway. |
+| `OSWGeometry` | The 3DNow! detection is not ported (`vSIMD` stays 0). | Identical to the original on every CPU without 3DNow! (all Intel, AMD since Bulldozer/Bobcat, all Zen). Differs only on old AMD K8/K10 (Athlon 64 ... Phenom II, Athlon II), where the original takes 3DNow! paths (see below). |
 | win64 notes (`OSWPersistentClasses`, `OSWUtils`, ...) | On win64 `Extended` is `Double` and there is no x87 path. | win64 is a compile check only; the product target is win32. |
+
+## The 3DNow! paths of the original (why `vSIMD` stays 0)
+
+The original sets `vSIMD` when CPUID 0x80000001 reports 3DNow! (EDX bit 31), at 0x4A8784. About 28 vector routines
+in OSWGeometry then use 3DNow! instead of x87:
+
+- add, subtract and scale give the same results except for denormals, overflow and NaN/Inf;
+- combine, lerp, matrix multiply, transform and clamp round to single precision after every operation, so their
+  results differ in the last bits;
+- normalize and RSqrt use the hardware approximation `PFRSQRT` with one refinement step: differences in the last
+  1-2 bits, and a zero vector becomes (0,0,0) instead of NaN.
+
+These routines are called by game simulation: unit movement and turning, collision, formations, pathing, scripts
+and random map generation. So the original itself can desync between a 3DNow! machine and any other in multiplayer
+or replays. The port always takes the x87 path, which is what the original does on every current CPU. Reproducing
+the 3DNow! results bit-exactly would need a model of the CPU's `PFRSQRT` table, which is not in the binary and may
+differ between CPU families. Not planned. Analysis: `.local/port/handoff/3dnow.md` (local).
 
 ## Why the `Format('%g')` output can differ
 

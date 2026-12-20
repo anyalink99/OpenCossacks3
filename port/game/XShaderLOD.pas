@@ -13,7 +13,7 @@ uses
 
 type
   TXShaderLOD = class(TObject)
-  private
+  public { visibility only: fields read and written by XDScriptProject (0x6B5440 / 0x6B54F4) }
     FShaderID: Integer;                          { 04 }
     FShaderIDNoBones: Integer;                   { 08 }
     FShaderIDIM: Integer;                        { 0C }
@@ -67,7 +67,7 @@ type
   end;
 
   TXShaderLODList = class(TObject)
-  private
+  public { visibility only: FMaxDist read by XDScriptProject (0x6B54F4) }
     FItems: TPersistentObjectList;               { 04 }
     FMinDist: Single;                            { 08 }
     FMinDistSqr: Single;                         { 0C }

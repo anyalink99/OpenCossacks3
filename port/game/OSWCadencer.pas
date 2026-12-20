@@ -107,6 +107,9 @@ type
     property Cadencer;
   end;
 
+{ 0x50A70C: number of cadencers registered for the ASAP mode (0 while the list does not exist) }
+function Sub_0050A70C: Integer;
+
 implementation
 
 type
@@ -600,6 +603,16 @@ begin
     if FCadencer <> nil then
       FCadencer.Sub_0050ABAC(Self);
   end;
+end;
+
+
+{ 0x50A70C }
+function Sub_0050A70C: Integer;
+begin
+  if vASAPCadencerList <> nil then
+    Result := vASAPCadencerList.Count
+  else
+    Result := 0;
 end;
 
 initialization

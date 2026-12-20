@@ -43,6 +43,7 @@ uses
   ValueReader,
   XAIRegion,
   XBaseActor,
+  XCastleCollection,
   OSWContext,
   XSelectionBrush,
   GameUnit352,
@@ -1659,22 +1660,22 @@ end;
 
 { 0x6AC264 }
 procedure GetGeneratorRandomKey(var K0,K1:Integer); stdcall;
-begin Sub_008484D0(K0, K1, Sub_00705944.Project.MapGen.Field18);
+begin Sub_008484D0(K0, K1, Sub_00705944.Project.MapGen.FSeed);
 end;
 
 { 0x6AC28C }
 procedure SetGeneratorRandomKey(K0,K1:Integer); stdcall;
-begin Sub_00705944.Project.MapGen.Field18:=Sub_008484AC(K0, K1);
+begin Sub_00705944.Project.MapGen.FSeed:=Sub_008484AC(K0, K1);
 end;
 
 { 0x6AC2B4 }
 procedure GetGlobalGeneratorRandomKey(var K0,K1:Integer); stdcall;
-begin Sub_008484D0(K0, K1, Sub_00705944.Project.GlobalMapGen.Field108);
+begin Sub_008484D0(K0, K1, Sub_00705944.Project.GlobalMapGen.FRandKey);
 end;
 
 { 0x6AC2E0 }
 procedure SetGlobalGeneratorRandomKey(K0,K1:Integer); stdcall;
-begin Sub_00705944.Project.GlobalMapGen.Field108:=Sub_008484AC(K0, K1);
+begin Sub_00705944.Project.GlobalMapGen.FRandKey:=Sub_008484AC(K0, K1);
 end;
 
 { 0x6AC310 }
@@ -3410,7 +3411,7 @@ function DScriptGetClimaticZoneIndexByParams(tile:Integer):Integer;stdcall;
 label Missing,Branch1;
 begin
  if (Sub_00705944.Project = nil) then goto Missing;
- Result:=Sub_00705944.Project.MapGen.Field4C.Sub_00731C38(tile);
+ Result:=Sub_00705944.Project.MapGen.FClimaticZoneParams.Sub_00731C38(tile);
  goto Branch1;
  Missing:
  Result:=-1;
@@ -3513,10 +3514,10 @@ end;
 { 0x6B1C8C }
 function DScriptGetPresetByParams(zoneindex:Integer;minheight:Single;maxheight:Single;angle:Single):Integer;stdcall;
 label Missing,Branch1,Branch2;
-var Value0: Pointer;
+var Value0: TXClimaticZoneParams;
 begin
  if (Sub_00705944.Project = nil) then goto Branch1;
- Value0 := Sub_00705944.Project.MapGen.Field4C.Sub_00731B48(zoneindex);
+ Value0 := Sub_00705944.Project.MapGen.FClimaticZoneParams.Sub_00731B48(zoneindex);
  if (Value0=nil) then goto Missing;
  Result:=Value0.Sub_007319C0(minheight, maxheight, angle);
  goto Branch2;
@@ -3539,7 +3540,7 @@ end;
 
 { 0x6B1D0C }
 function DScriptGetTileIndex(I,J:Integer):Integer; stdcall;
-begin if Sub_00705944.Project<>nil then Result:=Sub_00705944.Project.GetTerrain.TerrainData.Sub_0082EC5C(I, J).TileIndex else Result:=0;
+begin if Sub_00705944.Project<>nil then Result:=Sub_00705944.Project.GetTerrain.TerrainData.Sub_0082EC5C(I, J).Types[0, 0] else Result:=0;
 end;
 
 { 0x6B1D50 }
@@ -3558,8 +3559,8 @@ end;
 function DScriptGetTileName(I,J:Integer):AnsiString; stdcall;
 var
   TileIndex: Integer;
-begin if Sub_00705944.Project<>nil then begin TileIndex:=Sub_00705944.Project.GetTerrain.TerrainData.Sub_0082EC5C(I, J).TileIndex;
-Result:=Sub_00705944.Project.Map.FSeasonSet.GetDefaultSeason.Sub_0082E2F4(TileIndex).Field18;
+begin if Sub_00705944.Project<>nil then begin TileIndex:=Sub_00705944.Project.GetTerrain.TerrainData.Sub_0082EC5C(I, J).Types[0, 0];
+Result:=Sub_00705944.Project.Map.FSeasonSet.GetDefaultSeason.Sub_0082E2F4(TileIndex).FTileBlockName;
 end else Result:='';
 end;
 
@@ -3568,8 +3569,8 @@ function DScriptGetWater(I,J:Integer):Boolean; stdcall;
 var
   K: Integer;
   Water: TXWaterFields;
-begin if(Sub_00705944.Project<>nil)and(I>-1)and(I<Sub_00705944.Project.Map.FWidth)and(J>-1)and(J<Sub_00705944.Project.Map.FHeight)then begin Water:=Sub_00705944.Project.Map.FWaterFields;
-for K:=0 to Water.Sub_0073B8DC-1 do if (Water.Sub_0073B9F8(K).Field44.X[0]-Water.Sub_0073B9F8(K).FieldA8/2<=I-Sub_00705944.Project.Map.FWidth div 2)and(Water.Sub_0073B9F8(K).Field44.X[0]+Water.Sub_0073B9F8(K).FieldA8/2>=I-Sub_00705944.Project.Map.FWidth div 2)and(Water.Sub_0073B9F8(K).Field44.X[2]-Water.Sub_0073B9F8(K).FieldA4/2<=-J+Sub_00705944.Project.Map.FHeight div 2)and(Water.Sub_0073B9F8(K).Field44.X[2]+Water.Sub_0073B9F8(K).FieldA4/2>=-J+Sub_00705944.Project.Map.FHeight div 2)then begin if Sub_00705944.Project.GetTerrain.TerrainData.Sub_0082EDCC(I, J)<Water.Sub_0073B9F8(K).Sub_0073B660 then Result:=True else Result:=False;
+begin if(Sub_00705944.Project<>nil)and(I>-1)and(I<Sub_00705944.Project.Map.FWidth)and(J>-1)and(J<Sub_00705944.Project.Map.FHeight)then begin Water:=TXWaterFields(Sub_00705944.Project.Map.FWaterFields);
+for K:=0 to Water.Sub_0073B8DC-1 do if (Water.Sub_0073B9F8(K).FPosition.FCoords[0]-Water.Sub_0073B9F8(K).FFieldA8/2<=I-Sub_00705944.Project.Map.FWidth div 2)and(Water.Sub_0073B9F8(K).FPosition.FCoords[0]+Water.Sub_0073B9F8(K).FFieldA8/2>=I-Sub_00705944.Project.Map.FWidth div 2)and(Water.Sub_0073B9F8(K).FPosition.FCoords[2]-Water.Sub_0073B9F8(K).FFieldA4/2<=-J+Sub_00705944.Project.Map.FHeight div 2)and(Water.Sub_0073B9F8(K).FPosition.FCoords[2]+Water.Sub_0073B9F8(K).FFieldA4/2>=-J+Sub_00705944.Project.Map.FHeight div 2)then begin if Sub_00705944.Project.GetTerrain.TerrainData.Sub_0082EDCC(I, J)<Water.Sub_0073B9F8(K).Sub_0073B660 then Result:=True else Result:=False;
 Exit end;
 end;
 Result:=False;
@@ -3583,8 +3584,8 @@ var
   Height: Single;
   Water: TXWaterFields;
 begin Offset:=0;
-if(Sub_00705944.Project<>nil)and(X>-Sub_00705944.Project.Map.FWidth div 2)and(X<Sub_00705944.Project.Map.FWidth div 2)and(Y>-Sub_00705944.Project.Map.FHeight div 2)and(Y<Sub_00705944.Project.Map.FHeight div 2)then begin Water:=Sub_00705944.Project.Map.FWaterFields;
-for K:=0 to Water.Sub_0073B8DC-1 do if (Water.Sub_0073B9F8(K).Field44.X[0]-Water.Sub_0073B9F8(K).FieldA8/2<=X)and(Water.Sub_0073B9F8(K).Field44.X[0]+Water.Sub_0073B9F8(K).FieldA8/2>=X)and(Water.Sub_0073B9F8(K).Field44.X[2]-Water.Sub_0073B9F8(K).FieldA4/2<=Y)and(Water.Sub_0073B9F8(K).Field44.X[2]+Water.Sub_0073B9F8(K).FieldA4/2>=Y)then begin Height:=Sub_00705944.Project.GetTerrain.Sub_0080FFE0(X, -Y);
+if(Sub_00705944.Project<>nil)and(X>-Sub_00705944.Project.Map.FWidth div 2)and(X<Sub_00705944.Project.Map.FWidth div 2)and(Y>-Sub_00705944.Project.Map.FHeight div 2)and(Y<Sub_00705944.Project.Map.FHeight div 2)then begin Water:=TXWaterFields(Sub_00705944.Project.Map.FWaterFields);
+for K:=0 to Water.Sub_0073B8DC-1 do if (Water.Sub_0073B9F8(K).FPosition.FCoords[0]-Water.Sub_0073B9F8(K).FFieldA8/2<=X)and(Water.Sub_0073B9F8(K).FPosition.FCoords[0]+Water.Sub_0073B9F8(K).FFieldA8/2>=X)and(Water.Sub_0073B9F8(K).FPosition.FCoords[2]-Water.Sub_0073B9F8(K).FFieldA4/2<=Y)and(Water.Sub_0073B9F8(K).FPosition.FCoords[2]+Water.Sub_0073B9F8(K).FFieldA4/2>=Y)then begin Height:=Sub_00705944.Project.GetTerrain.Sub_0080FFE0(X, -Y);
 if Water.Sub_0073B9F8(K).Sub_0073B660>Height then begin Result:=True;
 Offset:=Water.Sub_0073B9F8(K).Sub_0073B660;
 end else Result:=False;
@@ -3644,10 +3645,10 @@ RX:=0;
 RZ:=0;
 if Sub_00705944.Project<>nil then begin Manager:=Sub_00705944.Project.WallConstructor;
 if Sub_004A6B30(Index, 0, Manager.Member0045.Count-1)then begin Result:=True;
-LX:=Manager.Member0045.Sub_0089DF30(Index).Field14[0];
-LZ:=Manager.Member0045.Sub_0089DF30(Index).Field14[2];
-RX:=Manager.Member0045.Sub_0089DF30(Index).Field20[0];
-RZ:=Manager.Member0045.Sub_0089DF30(Index).Field20[2];
+LX:=TXCastleWall(Manager.Member0045.Sub_0089DF30(Index)).FStart[0];
+LZ:=TXCastleWall(Manager.Member0045.Sub_0089DF30(Index)).FStart[2];
+RX:=TXCastleWall(Manager.Member0045.Sub_0089DF30(Index)).FEnd[0];
+RZ:=TXCastleWall(Manager.Member0045.Sub_0089DF30(Index)).FEnd[2];
 end;
 end;
 end;
@@ -3684,8 +3685,8 @@ RY:=0;
 Minimum:=3.4E38;
 Point:=MakeAffine3(X, 0, Y);
 Manager:=Sub_00705944.Project.WallConstructor;
-for I:=0 to Manager.Member0045.Count-1 do begin First:=Manager.Member0045.Sub_0089DF30(I).Field14;
-Last:=Manager.Member0045.Sub_0089DF30(I).Field20;
+for I:=0 to Manager.Member0045.Count-1 do begin First:=TXCastleWall(Manager.Member0045.Sub_0089DF30(I)).FStart;
+Last:=TXCastleWall(Manager.Member0045.Sub_0089DF30(I)).FEnd;
 Hit:=Sub_004A5A20(Point, First, Last);
 Distance:=Sub_004A3910(Point, Hit);
 if Distance<Minimum then begin Minimum:=Distance;
@@ -3714,8 +3715,8 @@ Index:=-1;
 Minimum:=3.4E38;
 Point:=MakeAffine3(X, 0, Y);
 Manager:=Sub_00705944.Project.WallConstructor;
-for I:=0 to Manager.Member0045.Count-1 do begin First:=Manager.Member0045.Sub_0089DF30(I).Field14;
-Last:=Manager.Member0045.Sub_0089DF30(I).Field20;
+for I:=0 to Manager.Member0045.Count-1 do begin First:=TXCastleWall(Manager.Member0045.Sub_0089DF30(I)).FStart;
+Last:=TXCastleWall(Manager.Member0045.Sub_0089DF30(I)).FEnd;
 Hit:=Sub_004A5A20(Point, First, Last);
 Distance:=Sub_004A3910(Point, Hit);
 if Distance<Minimum then begin Minimum:=Distance;
@@ -3771,7 +3772,7 @@ var
   Player: TXPlayer;
 begin if Sub_00705944.Project<>nil then begin Pattern:=Sub_00705944.Project.Resource.FPatternCollection.Sub_0075D11C(PatternName);
 Player:=PlayerOf(Handle);
-if(Pattern<>nil)and(Player<>nil)then Pattern.Sub_00755F30(Player, False, X, Z, Angle, MinAngle, MaxAngle);
+if(Pattern<>nil)and(Player<>nil)then Pattern.Sub_00755F30(Player, X, Z, Angle, MinAngle, MaxAngle, False);
 end;
 end;
 
@@ -3785,7 +3786,7 @@ begin
  Value1 := PlayerOf(plhandle);
  if Owner0=nil then goto Missing;
  if (Value1=nil) then goto Missing;
- Owner0.Sub_0075C228(Value1, 0, standx, standz, rotangle);
+ Owner0.Sub_0075C228(Value1, standx, standz, rotangle, False);
  Missing:
  ;
 end;
@@ -3811,8 +3812,8 @@ begin Result:=0;
 if Sub_00705944.Project<>nil then begin Pattern:=Sub_00705944.Project.Resource.FPatternCollection.Sub_0075D11C(PatternName);
 Player:=PlayerOf(Handle);
 if(Pattern<>nil)and(Player<>nil)then begin First:=Player.Sub_0078EDEC;
-Pattern.Sub_0075C228(Player, False, X, Z, Angle);
-if MakeGroup then begin if GroupName=''then Name:='group.'+IntToStr(Player.Field30.GetCount)else Name:=GroupName;
+Pattern.Sub_0075C228(Player, X, Z, Angle, False);
+if MakeGroup then begin if GroupName=''then Name:='group.'+IntToStr(Player.FGroups.Count)else Name:=GroupName;
 Group:=Player.Sub_0078EE04;
 Group.Name:=Name;
 for I:=Player.Sub_0078EDEC-1 downto First do Group.Sub_007B1D74(Player.Sub_0078E3E8(I));
@@ -3855,8 +3856,8 @@ begin Result:=0;
 if Sub_00705944.Project<>nil then begin Pattern:=Sub_00705944.Project.Resource.FPatternCollection.Sub_0075D11C(PatternName);
 Player:=PlayerOf(Handle);
 if(Pattern<>nil)and(Player<>nil)then begin First:=Player.Sub_0078EDEC;
-Pattern.Sub_00755F30(Player, False, X, Z, Angle, MinAngle, MaxAngle);
-if MakeGroup then begin if GroupName=''then Name:='group.'+IntToStr(Player.Field30.GetCount)else Name:=GroupName;
+Pattern.Sub_00755F30(Player, X, Z, Angle, MinAngle, MaxAngle, False);
+if MakeGroup then begin if GroupName=''then Name:='group.'+IntToStr(Player.FGroups.Count)else Name:=GroupName;
 Group:=Player.Sub_0078EE04;
 Group.Name:=Name;
 for I:=Player.Sub_0078EDEC-1 downto First do Group.Sub_007B1D74(Player.Sub_0078E3E8(I));
@@ -4025,7 +4026,7 @@ end;
 function DScriptGetPatternMapValue(i:Integer;j:Integer):Boolean;stdcall;
 begin
 
- if Sub_00705944.Project<>nil then Result:=Sub_00764DD4(Sub_00705944.Project.Resource.FPatternCollection.FField0603, i, j) else Result:=False;
+ if Sub_00705944.Project<>nil then Result:=Sub_00764DD4(TXPatternMask(Sub_00705944.Project.Resource.FPatternCollection.FField0603), i, j) else Result:=False;
 end;
 
 { 0x6B2F9C }
@@ -4034,8 +4035,8 @@ var
   Map: TXPatternMask;
   X: Integer;
   Y: Integer;
-begin if Sub_00705944.Project<>nil then begin Map:=Sub_00705944.Project.Resource.FPatternCollection.FField0603;
-for Y:=0 to Map.FieldA4-1 do for X:=0 to Map.FieldA0-1 do Map.Sub_00764E04(Y, X, Value);
+begin if Sub_00705944.Project<>nil then begin Map:=TXPatternMask(Sub_00705944.Project.Resource.FPatternCollection.FField0603);
+for Y:=0 to Map.FieldA4-1 do for X:=0 to Map.FieldA0-1 do Map.Sub_00764E04(Y, X, Byte(Value));
 end;
 end;
 
@@ -4161,14 +4162,14 @@ end;
 function DScriptGetTerrainColorMode():Integer;stdcall;
 begin
 
- if Sub_00705944.Project<>nil then Result:=Sub_00705944.Project.GetTerrain.HeightField.Field150 else Result:=0;
+ if Sub_00705944.Project<>nil then Result:=Ord(Sub_00705944.Project.GetTerrain.HeightField.FColorMode) else Result:=0;
 end;
 
 { 0x6B3454 }
 procedure DScriptSetTerrainColorMode(mode:Integer);stdcall;
 begin
 
- if Sub_00705944.Project<>nil then Sub_00705944.Project.GetTerrain.HeightField.Sub_00818690(Byte(mode));
+ if Sub_00705944.Project<>nil then Sub_00705944.Project.GetTerrain.HeightField.Sub_00818690(THeightFieldColorMode(mode));
 end;
 
 { 0x6B3484 }
@@ -4197,7 +4198,7 @@ var
   Color: TVector;
 begin if(Sub_00705944.Project<>nil)and(Sub_004A6B30(X, -Sub_00705944.Project.Map.FWidth div 2, Sub_00705944.Project.Map.FWidth div 2)and Sub_004A6B30(Y, -Sub_00705944.Project.Map.FHeight div 2, Sub_00705944.Project.Map.FHeight div 2))then begin CX:=X+Sub_00705944.Project.Map.FWidth div 2;
 CY:=-Y+Sub_00705944.Project.Map.FHeight div 2;
-Color:=Sub_004A225C(R, G, B, A);
+Sub_004A225C(Color, R, G, B, A);
 Sub_00705944.Project.GetTerrain.TerrainData.Sub_0082EC0C(CX, CY, Color);
 end;
 end;
@@ -4212,7 +4213,7 @@ begin
  Missing:
  if (horizontexture=False) then goto Branch1;
  if (Byte(Sub_00705944.Project.GetRenderTree.HorizonRender.Enabled)=0) then goto Branch1;
- Sub_00705944.Project.GetRenderTree.Terrain.HeightField.Field169 := Byte(1);
+ Sub_00705944.Project.GetRenderTree.Terrain.HeightField.FCacheDirty := True;
  Sub_00778268(Sub_00705944.Project.GetRenderTree.HorizonRender);
  Branch1:
  ;
@@ -4222,14 +4223,14 @@ end;
 function DScriptFindUniqIdByGameObject(gohnd:Integer):Integer;stdcall;
 begin
 
- Result:=Sub_00705944.Project.Players.Sub_0078FA0C(gohnd);
+ Result:=Sub_00705944.Project.Players.Sub_0078FA0C(TObject(PtrInt(gohnd)));
 end;
 
 { 0x6B37C8 }
 function DScriptFindGameObjectByUniqId(id:Integer):Integer;stdcall;
 begin
 
- Result:=Sub_00705944.Project.Players.Sub_0078FA24(id);
+ Result:=Integer(PtrInt(Sub_00705944.Project.Players.Sub_0078FA24(id)));
 end;
 
 { 0x6B37E4 }
@@ -4238,7 +4239,7 @@ const Name:AnsiString):Integer; stdcall;
 var
   Decal: TXDecal;
 begin Decal:=Sub_00705944.Project.GetDecalManager.Sub_0080C680(Name);
-if Decal<>nil then Decal.Field44.Sub_00890D00(MakeAffine3(X, 0, Z));
+if Decal<>nil then Decal.Position.Sub_00890D00(MakeAffine3(X, 0, Z));
 Result:=Integer(PtrInt(Decal));
 end;
 
@@ -4255,10 +4256,10 @@ procedure DScriptSetVisibilityCulling(val:Boolean);stdcall;
 label Missing,Branch1;
 begin
  if (val=False) then goto Missing;
- Sub_00705944.Project.GetSpacePartition.Sub_00822024(Byte(1));
+ Sub_00705944.Project.GetSpacePartition.SetSectorCulling(1);
  goto Branch1;
  Missing:
- Sub_00705944.Project.GetSpacePartition.Sub_00822024(0);
+ Sub_00705944.Project.GetSpacePartition.SetSectorCulling(0);
  Branch1:
  ;
 end;
@@ -4267,7 +4268,7 @@ end;
 function DScriptGetVisibilityCulling():Boolean;stdcall;
 begin
 
- Result:=(Sub_00705944.Project.GetSpacePartition.Field149=1);
+ Result:=(Sub_00705944.Project.GetSpacePartition.FSectorCulling=1);
 end;
 
 { 0x6B389C }
@@ -4275,10 +4276,10 @@ procedure DScriptSetObjectBasedVisibilityCulling(val:Boolean);stdcall;
 label Missing,Branch1;
 begin
  if (val=False) then goto Missing;
- Sub_00705944.Project.GetSpacePartition.Sub_00822024(Byte(2));
+ Sub_00705944.Project.GetSpacePartition.SetSectorCulling(2);
  goto Branch1;
  Missing:
- Sub_00705944.Project.GetSpacePartition.Sub_00822024(Byte(1));
+ Sub_00705944.Project.GetSpacePartition.SetSectorCulling(1);
  Branch1:
  ;
 end;
@@ -4287,7 +4288,7 @@ end;
 function DScriptGetObjectBasedVisibilityCulling():Boolean;stdcall;
 begin
 
- Result:=(Sub_00705944.Project.GetSpacePartition.Field149=2);
+ Result:=(Sub_00705944.Project.GetSpacePartition.FSectorCulling=2);
 end;
 
 { 0x6B38EC }
@@ -4309,13 +4310,13 @@ procedure DScriptSetTerrainVisible(val:Boolean);stdcall;
 label Missing,Branch1;
 begin
  if (val=False) then goto Missing;
- Sub_00705944.Project.GetTerrain.HeightField.FieldC9 := Byte(0);
- Sub_00705944.Project.GetTerrain.HeightField.SetVisible(Byte(1));
+ Sub_00705944.Project.GetTerrain.HeightField.FDrawMode := 0;
+ Sub_00705944.Project.GetTerrain.HeightField.SetVisible(True);
  goto Branch1;
  Missing:
- Sub_00705944.Project.GetTerrain.HeightField.Field14C := 0;
- Sub_00705944.Project.GetTerrain.HeightField.FieldC9 := Byte(2);
- Sub_00705944.Project.GetTerrain.HeightField.SetVisible(0);
+ Sub_00705944.Project.GetTerrain.HeightField.FTriangleCount := 0;
+ Sub_00705944.Project.GetTerrain.HeightField.FDrawMode := 2;
+ Sub_00705944.Project.GetTerrain.HeightField.SetVisible(False);
  Branch1:
  ;
 end;
@@ -4324,7 +4325,7 @@ end;
 function DScriptGetTerrainVisible():Boolean;stdcall;
 begin
 
- Result:=Sub_00705944.Project.GetTerrain.HeightField.Field64;
+ Result:=Sub_00705944.Project.GetTerrain.HeightField.Visible;
 end;
 
 { 0x6B39D4 }
@@ -4346,7 +4347,7 @@ procedure DScriptViewerBufferRender; stdcall;
 begin
   try
     if Sub_00705944.Project <> nil then
-      Sub_00705944.Project.Viewer.Sub_0057D3B0(0);
+      Sub_00705944.Project.Viewer.Sub_0057D3B0(nil);
   except
     Sub_00705944.Project.Sub_0071749C;
   end;
@@ -4433,19 +4434,19 @@ end;
 
 { 0x6B3C90 }
 procedure DScriptSetCadencerTimeMultiplier(Value:Single); stdcall;
-begin if Sub_00705944.Project<>nil then Sub_00705944.Project.Cadencer.SetTimeMultiplier(Value);
+begin if Sub_00705944.Project<>nil then Sub_00705944.Project.Cadencer.TimeMultiplier := Value;
 end;
 
 { 0x6B3CBC }
 function DScriptGetCadencerMode:Integer; stdcall;
-begin if Sub_00705944.Project<>nil then Result:=Sub_00705944.Project.Cadencer.Mode else Result:=1;
+begin if Sub_00705944.Project<>nil then Result:=Ord(Sub_00705944.Project.Cadencer.Mode) else Result:=1;
 end;
 
 { 0x6B3CE0 }
 procedure DScriptSetCadencerMode(v:Integer);stdcall;
 begin
 
- if Sub_00705944.Project<>nil then Sub_00705944.Project.Cadencer.SetMode(Byte(v));
+ if Sub_00705944.Project<>nil then Sub_00705944.Project.Cadencer.Mode := TOSWCadencerMode(Byte(v));
 end;
 
 { 0x6B3D08 }
@@ -4484,11 +4485,11 @@ end;
 
 { 0x6B3DAC }
 procedure DScriptGetPerformanceView(var OutTotal,OutRender,OutProgress,OutSend,OutReceive:Boolean); stdcall;
-begin with Sub_00705944.Project.GetRender.RenderTree do begin OutTotal:=Total.Enabled;
-OutRender:=Render.Enabled;
-OutProgress:=Progress.Enabled;
-if Send<>nil then OutSend:=Send.Enabled else OutSend:=False;
-if Receive<>nil then OutReceive:=Receive.Enabled else OutReceive:=False;
+begin with Sub_00705944.Project.GetRender.FRenderTree do begin OutTotal:=FPerfView.Visible;
+OutRender:=FPerfViewRender.Visible;
+OutProgress:=FPerfViewProgress.Visible;
+if FPerfViewLanSend<>nil then OutSend:=FPerfViewLanSend.Visible else OutSend:=False;
+if FPerfViewLanRecv<>nil then OutReceive:=FPerfViewLanRecv.Visible else OutReceive:=False;
 end;
 end;
 
@@ -4503,8 +4504,8 @@ end;
 procedure DScriptDecalSetManagerBuildConnections(Name:AnsiString;
 Switched,ModifyPattern,UpdateHorizon:Boolean;
 Key:Integer); stdcall;
-begin if Sub_00705944.Project<>nil then begin if Key<>0 then Sub_00705944.Project.GlobalMapGen.Field108:=Key;
-Sub_00705944.Project.DecalSetManager.Sub_00808580(Name, Sub_00705944.F58, 0, 0, Switched, ModifyPattern);
+begin if Sub_00705944.Project<>nil then begin if Key<>0 then Sub_00705944.Project.GlobalMapGen.FRandKey:=Key;
+Sub_00705944.Project.DecalSetManager.Sub_00808580(Name, Sub_00705944.F58, nil, nil, Switched, ModifyPattern);
 if UpdateHorizon then Sub_00705944.Project.GetRenderTree.HorizonRender.Sub_00778268;
 end;
 end;
@@ -4513,8 +4514,8 @@ end;
 procedure DScriptDecalSetManagerBuildConnections64(Name:AnsiString;
 Switched,ModifyPattern,UpdateHorizon:Boolean;
 Low,High:Integer); stdcall;
-begin if Sub_00705944.Project<>nil then begin if (Low<>0)and(High<>0) then Sub_00705944.Project.GlobalMapGen.Field108:=Sub_008484AC(Low, High);
-Sub_00705944.Project.DecalSetManager.Sub_00808580(Name, Sub_00705944.F58, 0, 0, Switched, ModifyPattern);
+begin if Sub_00705944.Project<>nil then begin if (Low<>0)and(High<>0) then Sub_00705944.Project.GlobalMapGen.FRandKey:=Sub_008484AC(Low, High);
+Sub_00705944.Project.DecalSetManager.Sub_00808580(Name, Sub_00705944.F58, nil, nil, Switched, ModifyPattern);
 if UpdateHorizon then Sub_00705944.Project.GetRenderTree.HorizonRender.Sub_00778268;
 end;
 end;
@@ -4562,22 +4563,22 @@ var
 begin Decal:=DecalOf(Handle);
 if Decal<>nil then begin W:=Decal.Width;
 H:=Decal.Height;
-begin OutX:=Decal.Field44.X[0];
-OutZ:=Decal.Field44.X[2];
+begin OutX:=Decal.Position.FCoords[0];
+OutZ:=Decal.Position.FCoords[2];
 end;
-OffsetX:=Decal.FieldB8[0];
-OffsetY:=Decal.FieldB8[1];
-ScaleX:=Decal.FieldC4[0];
-ScaleY:=Decal.FieldC4[1];
-TextureX:=Decal.FieldD0[0];
-TextureY:=Decal.FieldD0[1];
+OffsetX:=Decal.FTexOffset[0];
+OffsetY:=Decal.FTexOffset[1];
+ScaleX:=Decal.FScale[0];
+ScaleY:=Decal.FScale[1];
+TextureX:=Decal.FTexScale[0];
+TextureY:=Decal.FTexScale[1];
 Angle:=Decal.GetTexRollAngle;
 Epsilon:=Decal.Epsilon;
 Rotate:=Decal.TexRotateEnable;
 Scaling:=Decal.TexScaleEnable;
 Offset:=Decal.TexOffsetEnable;
 OffsetRotation:=Decal.TexOffsetByRotate;
-MaterialName:=Decal.FieldA0.LibMaterialName;
+MaterialName:=Decal.Material.LibMaterialName;
 Name:=Decal.Name;
 end;
 end;
@@ -4592,18 +4593,18 @@ var
 begin Decal:=DecalOf(Handle);
 if Decal<>nil then begin Decal.SetWidth(W);
 Decal.SetHeight(H);
-Decal.Field44.SetX(0, X);
-Decal.Field44.SetX(2, Z);
-Decal.FieldB8:=MakeAffine3(OffsetX, OffsetY, Decal.FieldB8[2]);
-Decal.Sub_0080B208(MakeAffine3(ScaleX, ScaleY, Decal.FieldC4[2]));
-Decal.FieldD0:=MakeAffine3(TextureX, TextureY, Decal.FieldD0[2]);
+Decal.Position.Sub_00890D34(0, X);
+Decal.Position.Sub_00890D34(2, Z);
+Decal.FTexOffset:=MakeAffine3(OffsetX, OffsetY, Decal.FTexOffset[2]);
+Decal.Sub_0080B208(MakeAffine3(ScaleX, ScaleY, Decal.FScale[2]));
+Decal.FTexScale:=MakeAffine3(TextureX, TextureY, Decal.FTexScale[2]);
 Decal.SetTexRollAngle(Angle);
 Decal.SetEpsilon(Epsilon);
 Decal.TexRotateEnable:=Rotate;
 Decal.TexScaleEnable:=Scaling;
 Decal.TexOffsetEnable:=Offset;
 Decal.TexOffsetByRotate:=OffsetRotation;
-Decal.FieldA0.SetLibMaterialName(MaterialName);
+Decal.Material.SetLibMaterialName(MaterialName);
 Decal.Name:=Name;
 end;
 end;
@@ -4635,8 +4636,8 @@ var OutX,OutZ:Single); stdcall;
 var
   Decal: TXDecal;
 begin Decal:=DecalOf(Handle);
-if Decal<>nil then begin OutX:=Decal.Field44.X[0];
-OutZ:=Decal.Field44.X[2];
+if Decal<>nil then begin OutX:=Decal.Position.FCoords[0];
+OutZ:=Decal.Position.FCoords[2];
 end;
 end;
 
@@ -4646,7 +4647,7 @@ X,Z:Single); stdcall;
 var
   Decal: TXDecal;
 begin Decal:=DecalOf(Handle);
-if Decal<>nil then Decal.Field44.Sub_00890D00(MakeAffine3(X, Decal.Field44.X[1], Z));
+if Decal<>nil then Decal.Position.Sub_00890D00(MakeAffine3(X, Decal.Position.FCoords[1], Z));
 end;
 
 { 0x6B43D0 }
@@ -4699,10 +4700,10 @@ begin Decal:=DecalOf(Handle);
 if Decal<>nil then begin OldParent:=GameObjectOf(Integer(Decal.Tag));
 NewParent:=GameObjectOf(ParentHandle);
 if OldParent<>nil then begin OldParent.FDecal:=nil;
-Decal.Tag:=nil;
+Decal.Tag:=0;
 end;
 if NewParent<>nil then begin NewParent.FDecal:=Decal;
-Decal.Tag:=NewParent;
+Decal.Tag:=PtrInt(NewParent);
 end;
 end;
 end;
@@ -4712,7 +4713,7 @@ procedure DScriptDoDecalPositionChangedByHandle(dechnd:Integer);stdcall;
 var Obj: TXDecal;
 begin
  Obj := DecalOf(dechnd);
- if Obj<>nil then Obj.Sub_004CB948(Obj.Field44);
+ if Obj<>nil then Obj.Sub_004CB948(Obj.Position);
 end;
 
 { 0x6B4504 }
@@ -4742,7 +4743,7 @@ end;
 function DScriptDecalManagerGetDecalHandleByName(decname:AnsiString):Integer;stdcall;
 var Value0:Integer;
 begin
- Value0 := Sub_00705944.Project.GetDecalManager.Sub_0080C874(decname);
+ Value0 := Integer(PtrInt(Sub_00705944.Project.GetDecalManager.Sub_0080C874(decname)));
  Result:=Value0;
  ;
 end;
@@ -4751,7 +4752,7 @@ end;
 function DScriptDecalManagerGetDecalHandleByNameExt(decname:AnsiString;libmatname:AnsiString):Integer;stdcall;
 var Value0:Integer;
 begin
- Value0 := Sub_00705944.Project.GetDecalManager.Sub_0080C904(decname, libmatname);
+ Value0 := Integer(PtrInt(Sub_00705944.Project.GetDecalManager.Sub_0080C904(decname, libmatname)));
  Result:=Value0;
  ;
 end;
@@ -4760,7 +4761,7 @@ end;
 function DScriptDecalManagerGetDecalHandleByIndex(decindex:Integer):Integer;stdcall;
 begin
 
- Result:=Sub_00705944.Project.GetDecalManager.Sub_0080C858(decindex);
+ Result:=Integer(PtrInt(Sub_00705944.Project.GetDecalManager.Sub_0080C858(decindex)));
 end;
 
 { 0x6B4638 }
@@ -4781,7 +4782,7 @@ end;
 procedure DScriptAddObjectToDestroyList(handle:Integer);stdcall;
 begin
 
- Sub_00705944.Project.GetSpacePartition.Sub_00828728(handle);
+ Sub_00705944.Project.GetSpacePartition.QueueFree(TObject(PtrInt(handle)));
 end;
 
 { 0x6B467C }
@@ -4877,7 +4878,7 @@ var
   J: Integer;
   K: Integer;
 begin for I:=0 to Sub_00705944.Project.Players.Sub_0078FFF4-1 do for J:=0 to Sub_00705944.Project.Players.Sub_0078F8E4(I).Sub_0078EDEC-1 do Sub_00705944.Project.Players.Sub_0078F8E4(I).Sub_0078E3E8(J).Sub_007CEDB4;
-for K:=0 to TXLODActorLibrary(Sub_00705944.Project.Resource.FLODActorLibrary).GetCount-1 do if TXLODActorLibrary(Sub_00705944.Project.Resource.FLODActorLibrary).Sub_00567E34(K).GetLODActorLoaded then begin TXLODActorLibrary(Sub_00705944.Project.Resource.FLODActorLibrary).Sub_00567E34(K).Sub_00567E0C;
+for K:=0 to TXLODActorLibrary(Sub_00705944.Project.Resource.FLODActorLibrary).Count-1 do if TXLODActorLibrary(Sub_00705944.Project.Resource.FLODActorLibrary).Sub_00567E34(K).GetLODActorLoaded then begin TXLODActorLibrary(Sub_00705944.Project.Resource.FLODActorLibrary).Sub_00567E34(K).Sub_00567E0C;
 TXLODActorLibrary(Sub_00705944.Project.Resource.FLODActorLibrary).Sub_00567E34(K).Sub_00567DB0;
 end;
 for I:=0 to Sub_00705944.Project.Players.Sub_0078FFF4-1 do for J:=0 to Sub_00705944.Project.Players.Sub_0078F8E4(I).Sub_0078EDEC-1 do Sub_00705944.Project.Players.Sub_0078F8E4(I).Sub_0078E3E8(J).Sub_007CED7C;
@@ -4894,7 +4895,7 @@ end;
 function DScriptGetResourceLODActorLibraryCount():Integer;stdcall;
 begin
 
- Result:=TCollection(TXLODActorLibrary(Sub_00705944.Project.Resource.FLODActorLibrary)).GetCount;
+ Result:=TXLODActorLibrary(Sub_00705944.Project.Resource.FLODActorLibrary).Count;
 end;
 
 { 0x6B4980 }
@@ -4916,7 +4917,7 @@ end;
 { 0x6B49EC }
 procedure DScriptResourceTexturesReload();stdcall;
 begin
- Sub_00705944.Project.Resource.Sub_00754088(Byte(1));
+ Sub_00705944.Project.Resource.Sub_00754088(True);
  ;
 end;
 
@@ -4930,12 +4931,12 @@ var
   Obj: TXGameObject;
   Material: TOSWLibMaterial;
 begin if Handle<>0 then Obj:=GameObjectOf(Handle)else Obj:=nil;
-if Obj<>nil then Material:=Obj.Sub_007CCF9C else Material:=TXMaterialLibraryInterfaceCollection(Sub_00705944.Project.Resource.FMaterialLibraryInterfaceCollection).Sub_00871580(Name, LibraryName);
-if Material<>nil then begin Enabled:=Material.Material.GetTexture.GetMipmapControlEnabled;
-Minimum:=Material.Material.GetTexture.GetMipmapControlMinLOD;
-Maximum:=Material.Material.GetTexture.GetMipmapControlMaxLOD;
-BaseLevel:=Material.Material.GetTexture.GetMipmapControlBaseLevel;
-MaxLevel:=Material.Material.GetTexture.GetMipmapControlMaxLevel;
+if Obj<>nil then Material:=TOSWLibMaterial(Obj.Sub_007CCF9C) else Material:=TXMaterialLibraryInterfaceCollection(Sub_00705944.Project.Resource.FMaterialLibraryInterfaceCollection).Sub_00871580(Name, LibraryName);
+if Material<>nil then begin Enabled:=Material.Material.GetTexture.MipmapControlEnabled;
+Minimum:=Material.Material.GetTexture.MipmapControlMinLOD;
+Maximum:=Material.Material.GetTexture.MipmapControlMaxLOD;
+BaseLevel:=Material.Material.GetTexture.MipmapControlBaseLevel;
+MaxLevel:=Material.Material.GetTexture.MipmapControlMaxLevel;
 end;
 end;
 
@@ -4949,28 +4950,28 @@ var
   Obj: TXGameObject;
   Material: TOSWLibMaterial;
 begin if Handle<>0 then Obj:=GameObjectOf(Handle)else Obj:=nil;
-if Obj<>nil then Material:=Obj.Sub_007CCF9C else Material:=TXMaterialLibraryInterfaceCollection(Sub_00705944.Project.Resource.FMaterialLibraryInterfaceCollection).Sub_00871580(Name, LibraryName);
-if Material<>nil then begin Material.Material.GetTexture.SetMipmapControlEnabled(Enabled);
-Material.Material.GetTexture.SetMipmapControlMinLOD(Minimum);
-Material.Material.GetTexture.SetMipmapControlMaxLOD(Maximum);
-Material.Material.GetTexture.SetMipmapControlBaseLevel(BaseLevel);
-Material.Material.GetTexture.SetMipmapControlMaxLevel(MaxLevel);
+if Obj<>nil then Material:=TOSWLibMaterial(Obj.Sub_007CCF9C) else Material:=TXMaterialLibraryInterfaceCollection(Sub_00705944.Project.Resource.FMaterialLibraryInterfaceCollection).Sub_00871580(Name, LibraryName);
+if Material<>nil then begin Material.Material.GetTexture.MipmapControlEnabled := Enabled;
+Material.Material.GetTexture.MipmapControlMinLOD := Minimum;
+Material.Material.GetTexture.MipmapControlMaxLOD := Maximum;
+Material.Material.GetTexture.MipmapControlBaseLevel := BaseLevel;
+Material.Material.GetTexture.MipmapControlMaxLevel := MaxLevel;
 Material.Material.GetTexture.Sub_004ED22C;
-Material.SetRequested(False);
+Material.Requested := False;
 end;
 end;
 
 { 0x6B4BE4 }
 function DScriptGetOGLTextureLODBias():Single;stdcall;
 begin
- Result:=Var_008F4C90;
+ Result:=G008F4C90;
  ;
 end;
 
 { 0x6B4BF4 }
 procedure DScriptSetOGLTextureLODBias(bias:Single);stdcall;
 begin
- Var_008F4C90 := bias;
+ G008F4C90 := bias;
  ;
 end;
 
@@ -4979,7 +4980,7 @@ function DScriptGetLibActorHandleByLibActorName(Name:AnsiString):Integer; stdcal
 var
   Entry: TXLODActorLibItem;
 begin Entry:=TXLODActorLibrary(Sub_00705944.Project.Resource.FLODActorLibrary).Sub_00567E5C(Name);
-if Entry<>nil then Result:=Entry.LODActor else Result:=0;
+if Entry<>nil then Result:=Integer(PtrInt(Entry.LODActor)) else Result:=0;
 end;
 
 { 0x6B4C6C }
@@ -4990,8 +4991,8 @@ var
   J: Integer;
 begin Actor:=LODActorOf(Handle);
 if Actor<>nil then begin for I:=0 to Sub_00705944.Project.Players.Sub_0078FFF4-1 do for J:=0 to Sub_00705944.Project.Players.Sub_0078F8E4(I).Sub_0078EDEC-1 do Sub_00705944.Project.Players.Sub_0078F8E4(I).Sub_0078E3E8(J).Sub_007CEE34(Actor);
-Actor.LibItemOwner.Sub_00567E0C;
-Actor.LibItemOwner.Sub_00567DB0;
+TXLODActorLibItem(Actor.LibItemOwner).Sub_00567E0C;
+TXLODActorLibItem(Actor.LibItemOwner).Sub_00567DB0;
 for I:=0 to Sub_00705944.Project.Players.Sub_0078FFF4-1 do for J:=0 to Sub_00705944.Project.Players.Sub_0078F8E4(I).Sub_0078EDEC-1 do Sub_00705944.Project.Players.Sub_0078F8E4(I).Sub_0078E3E8(J).Sub_007CEDEC(Actor);
 end;
 end;
@@ -5017,9 +5018,9 @@ var
   J: Integer;
 begin Actor:=LODActorOf(Handle);
 if Actor<>nil then begin for I:=0 to Sub_00705944.Project.Players.Sub_0078FFF4-1 do for J:=0 to Sub_00705944.Project.Players.Sub_0078F8E4(I).Sub_0078EDEC-1 do Sub_00705944.Project.Players.Sub_0078F8E4(I).Sub_0078E3E8(J).Sub_007CEE34(Actor);
-Actor.LibItemOwner.Sub_00567E0C;
-Actor.LibItemOwner.SetLODActorFileName(FileName);
-Actor.LibItemOwner.Sub_00567DB0;
+TXLODActorLibItem(Actor.LibItemOwner).Sub_00567E0C;
+TXLODActorLibItem(Actor.LibItemOwner).LODActorFileName := FileName;
+TXLODActorLibItem(Actor.LibItemOwner).Sub_00567DB0;
 for I:=0 to Sub_00705944.Project.Players.Sub_0078FFF4-1 do for J:=0 to Sub_00705944.Project.Players.Sub_0078F8E4(I).Sub_0078EDEC-1 do Sub_00705944.Project.Players.Sub_0078F8E4(I).Sub_0078E3E8(J).Sub_007CEDEC(Actor);
 end;
 end;
@@ -5093,7 +5094,7 @@ var
   Actor: TXLODActor;
 begin Actor:=LODActorOf(Handle);
 if Actor<>nil then begin Pooled:=Actor.MeshPooled;
-ChildPooled:=Actor.MeshChildPooled;
+ChildPooled:=Ord(Actor.MeshChildPooled);
 MinDistance:=Actor.MeshPoolMinDist;
 MaxDistance:=Actor.MeshPoolMaxDist;
 ChildMaxDistance:=Actor.MeshChildPoolMaxDist;
@@ -5112,7 +5113,7 @@ var
 begin Actor:=LODActorOf(Handle);
 if Actor<>nil then begin for I:=0 to Sub_00705944.Project.Players.Sub_0078FFF4-1 do for J:=0 to Sub_00705944.Project.Players.Sub_0078F8E4(I).Sub_0078EDEC-1 do Sub_00705944.Project.Players.Sub_0078F8E4(I).Sub_0078E3E8(J).Sub_007CEE34(Actor);
 Actor.MeshPooled:=Pooled;
-Actor.MeshChildPooled:=Byte(ChildPooled);
+Actor.MeshChildPooled:=TXPoolOption(Byte(ChildPooled));
 Actor.SetMeshPoolMinDist(MinDistance);
 Actor.SetMeshPoolMaxDist(MaxDistance);
 Actor.SetMeshChildPoolMaxDist(ChildMaxDistance);
@@ -5128,9 +5129,9 @@ var OutChildMaxDistance:Single); stdcall;
 var
   Actor: TXLODActor;
 begin Actor:=LODActorOf(Handle);
-if Actor<>nil then with Actor do begin OutEnabled:=Shaders.Enabled;
-OutChildPooled:=Shaders.ChildPooled;
-OutChildMaxDistance:=Shaders.ChildMaxDistance;
+if Actor<>nil then with Actor do begin OutEnabled:=FShaderLODList.FEnabled;
+OutChildPooled:=FShaderLODList.FChildPooled;
+OutChildMaxDistance:=FShaderLODList.FChildPoolMax;
 end;
 end;
 
@@ -5145,9 +5146,9 @@ var
   J: Integer;
 begin Actor:=LODActorOf(Handle);
 if Actor<>nil then begin for I:=0 to Sub_00705944.Project.Players.Sub_0078FFF4-1 do for J:=0 to Sub_00705944.Project.Players.Sub_0078F8E4(I).Sub_0078EDEC-1 do Sub_00705944.Project.Players.Sub_0078F8E4(I).Sub_0078E3E8(J).Sub_007CEE34(Actor);
-Actor.ShaderLODList.Field28:=Enabled;
-Actor.ShaderLODList.Field29:=Byte(ChildPooled);
-Actor.ShaderLODList.Sub_005469B4(ChildMaxDistance);
+Actor.FShaderLODList.FEnabled:=Enabled;
+Actor.FShaderLODList.FChildPooled:=Byte(ChildPooled);
+Actor.FShaderLODList.Sub_005469B4(ChildMaxDistance);
 for I:=0 to Sub_00705944.Project.Players.Sub_0078FFF4-1 do for J:=0 to Sub_00705944.Project.Players.Sub_0078F8E4(I).Sub_0078EDEC-1 do Sub_00705944.Project.Players.Sub_0078F8E4(I).Sub_0078E3E8(J).Sub_007CEDEC(Actor);
 end;
 end;
@@ -5188,15 +5189,15 @@ var
   Entry: TXShaderLOD;
 begin Actor:=LODActorOf(Handle);
 if(Actor<>nil)and(Index>=0)and(Index<Actor.ShaderLODList.Sub_00546B4C)then begin Entry:=Actor.ShaderLODList.Sub_00546B1C(Index);
-ShaderID:=Entry.Field4;
-ShaderIDNoBones:=Entry.Field8;
-ShaderIDIm:=Entry.FieldC;
-MaterialDisabled:=Entry.Field10;
-NoRender:=Entry.Field11;
-MinDistance:=Entry.Field14;
-MaxDistance:=Entry.Field1C;
-MinImDistance:=Entry.Field24;
-MaxImDistance:=Entry.Field2C;
+ShaderID:=Entry.FShaderID;
+ShaderIDNoBones:=Entry.FShaderIDNoBones;
+ShaderIDIm:=Entry.FShaderIDIM;
+MaterialDisabled:=Entry.FMatDisableInIMMode;
+NoRender:=Entry.FNoRenderInIMMode;
+MinDistance:=Entry.FMinDist;
+MaxDistance:=Entry.FMaxDist;
+MinImDistance:=Entry.FMinDistIM;
+MaxImDistance:=Entry.FMaxDistIM;
 end;
 end;
 
@@ -5213,17 +5214,17 @@ var
 begin Actor:=LODActorOf(Handle);
 if(Actor<>nil)and(Index>=0)and(Index<Actor.ShaderLODList.Sub_00546B4C)then begin for I:=0 to Sub_00705944.Project.Players.Sub_0078FFF4-1 do for J:=0 to Sub_00705944.Project.Players.Sub_0078F8E4(I).Sub_0078EDEC-1 do Sub_00705944.Project.Players.Sub_0078F8E4(I).Sub_0078E3E8(J).Sub_007CEE34(Actor);
 Entry:=Actor.ShaderLODList.Sub_00546B1C(Index);
-Entry.Field4:=ShaderID;
-Entry.Field8:=ShaderIDNoBones;
-Entry.FieldC:=ShaderIDIm;
-Entry.Field10:=MaterialDisabled;
-Entry.Field11:=NoRender;
+Entry.FShaderID:=ShaderID;
+Entry.FShaderIDNoBones:=ShaderIDNoBones;
+Entry.FShaderIDIM:=ShaderIDIm;
+Entry.FMatDisableInIMMode:=MaterialDisabled;
+Entry.FNoRenderInIMMode:=NoRender;
 Entry.Sub_00546540(MinDistance);
 Entry.Sub_00546568(MaxDistance);
 Entry.Sub_00546590(MinImDistance);
 Entry.Sub_005465B8(MaxImDistance);
 Actor.ShaderLODList.Sub_00546C34;
-Actor.SetDistanceMax(Actor.ShaderLODList.Field10);
+Actor.SetDistanceMax(Actor.ShaderLODList.FMaxDist);
 for I:=0 to Sub_00705944.Project.Players.Sub_0078FFF4-1 do for J:=0 to Sub_00705944.Project.Players.Sub_0078F8E4(I).Sub_0078EDEC-1 do Sub_00705944.Project.Players.Sub_0078F8E4(I).Sub_0078E3E8(J).Sub_007CEDEC(Actor);
 end;
 end;
@@ -5233,7 +5234,7 @@ procedure DScriptLibActorDynamicUniformsClearByHandle(Handle:Integer); stdcall;
 var
   Actor: TXLODActor;
 begin Actor:=LODActorOf(Handle);
-if(Actor<>nil)and(Actor.DynamicUniforms<>nil)then begin Actor.DynamicUniforms.Sub_008590D4;
+if(Actor<>nil)and(Actor.DynamicUniforms<>nil)then begin TXDynamicUniforms(Actor.DynamicUniforms).Sub_008590D4;
 end;
 end;
 
@@ -5242,8 +5243,8 @@ function DScriptLibActorDynamicUniformsAddByHandle(Handle:Integer):Integer; stdc
 var
   Actor: TXLODActor;
 begin Actor:=LODActorOf(Handle);
-if(Actor<>nil)and(Actor.DynamicUniforms<>nil)then begin Actor.DynamicUniforms.Sub_008590EC;
-Result:=Actor.DynamicUniforms.Sub_00859110-1;
+if(Actor<>nil)and(Actor.DynamicUniforms<>nil)then begin TXDynamicUniforms(Actor.DynamicUniforms).Sub_008590EC;
+Result:=TXDynamicUniforms(Actor.DynamicUniforms).Sub_00859110-1;
 end else Result:=-1;
 end;
 
@@ -5252,7 +5253,7 @@ function DScriptGetLibActorDynamicUniformsCountByHandle(Handle:Integer):Integer;
 var
   Actor: TXLODActor;
 begin Actor:=LODActorOf(Handle);
-if(Actor<>nil)and(Actor.DynamicUniforms<>nil)then begin Result:=Actor.DynamicUniforms.Sub_00859110;
+if(Actor<>nil)and(Actor.DynamicUniforms<>nil)then begin Result:=TXDynamicUniforms(Actor.DynamicUniforms).Sub_00859110;
 end else Result:=0;
 end;
 
@@ -5264,24 +5265,24 @@ var
   Actor: TXLODActor;
   Entry: TXDynamicUniform;
 begin Actor:=LODActorOf(Handle);
-if(Actor<>nil)and(Actor.DynamicUniforms<>nil)and(Index>=0)and(Index<Actor.DynamicUniforms.Sub_00859110)then begin Entry:=Actor.DynamicUniforms.Sub_008590E0(Index);
-UniformIndex:=Entry.Field4;
-V0X:=Entry.Field8[0].X;
-V0Y:=Entry.Field8[0].Y;
-V0Z:=Entry.Field8[0].Z;
-V0W:=Entry.Field8[0].W;
-V1X:=Entry.Field8[1].X;
-V1Y:=Entry.Field8[1].Y;
-V1Z:=Entry.Field8[1].Z;
-V1W:=Entry.Field8[1].W;
-V2X:=Entry.Field8[2].X;
-V2Y:=Entry.Field8[2].Y;
-V2Z:=Entry.Field8[2].Z;
-V2W:=Entry.Field8[2].W;
-V3X:=Entry.Field8[3].X;
-V3Y:=Entry.Field8[3].Y;
-V3Z:=Entry.Field8[3].Z;
-V3W:=Entry.Field8[3].W;
+if(Actor<>nil)and(Actor.DynamicUniforms<>nil)and(Index>=0)and(Index<TXDynamicUniforms(Actor.DynamicUniforms).Sub_00859110)then begin Entry:=TXDynamicUniforms(Actor.DynamicUniforms).Sub_008590E0(Index);
+UniformIndex:=Entry.FIndex;
+V0X:=Entry.FValue[0][0];
+V0Y:=Entry.FValue[0][1];
+V0Z:=Entry.FValue[0][2];
+V0W:=Entry.FValue[0][3];
+V1X:=Entry.FValue[1][0];
+V1Y:=Entry.FValue[1][1];
+V1Z:=Entry.FValue[1][2];
+V1W:=Entry.FValue[1][3];
+V2X:=Entry.FValue[2][0];
+V2Y:=Entry.FValue[2][1];
+V2Z:=Entry.FValue[2][2];
+V2W:=Entry.FValue[2][3];
+V3X:=Entry.FValue[3][0];
+V3Y:=Entry.FValue[3][1];
+V3Z:=Entry.FValue[3][2];
+V3W:=Entry.FValue[3][3];
 end;
 end;
 
@@ -5291,15 +5292,15 @@ V0X,V0Y,V0Z,V0W,V1X,V1Y,V1Z,V1W,V2X,V2Y,V2Z,V2W,V3X,V3Y,V3Z,V3W:Single); stdcall
 var
   Actor: TXLODActor;
   Entry: TXDynamicUniform;
-  Value: TMapMatrix4;
+  Value: TMatrix;
 begin Actor:=LODActorOf(Handle);
-if(Actor<>nil)and(Actor.DynamicUniforms<>nil)and(Index>=0)and(Index<Actor.DynamicUniforms.Sub_00859110)then begin Entry:=Actor.DynamicUniforms.Sub_008590E0(Index);
-Entry.Field4:=UniformIndex;
-Sub_004A225C(V0X, V0Y, V0Z, V0W, Value[0]);
-Sub_004A225C(V1X, V1Y, V1Z, V1W, Value[1]);
-Sub_004A225C(V2X, V2Y, V2Z, V2W, Value[2]);
-Sub_004A225C(V3X, V3Y, V3Z, V3W, Value[3]);
-Entry.Field8:=Value;
+if(Actor<>nil)and(Actor.DynamicUniforms<>nil)and(Index>=0)and(Index<TXDynamicUniforms(Actor.DynamicUniforms).Sub_00859110)then begin Entry:=TXDynamicUniforms(Actor.DynamicUniforms).Sub_008590E0(Index);
+Entry.FIndex:=UniformIndex;
+Sub_004A225C(Value[0], V0X, V0Y, V0Z, V0W);
+Sub_004A225C(Value[1], V1X, V1Y, V1Z, V1W);
+Sub_004A225C(Value[2], V2X, V2Y, V2Z, V2W);
+Sub_004A225C(Value[3], V3X, V3Y, V3Z, V3W);
+Entry.FValue:=Value;
 end;
 end;
 
@@ -5321,7 +5322,7 @@ begin
  if Owner1<>nil then begin
  if (Input0<0) then goto Missing;
  if (Input0>=Owner1.GetActorCount) then goto Missing;
- Selected2 := Owner1.Sub_005658F4(Input0).Field20;
+ Selected2 := Owner1.Sub_005658F4(Input0).FImpostored;
  Result:=Selected2;
  goto Branch1;
  end;
@@ -5353,33 +5354,40 @@ var OutBlend,OutAlpha,OutPerspective,OutRotation:Boolean;
 var OutSampleRatioBias,OutSampleAlphaScale,OutBackgroundR,OutBackgroundG,OutBackgroundB,OutBackgroundA,OutOffsetX,OutOffsetY,OutOffsetZ,OutAlphaThreshold,OutMinDistance:Single); stdcall;
 var
   Actor: TXLODActor;
-begin Actor:=LODActorOf(Handle);
-if(Actor<>nil)and(Index>=0)and(Index<Actor.GetActorCount)then with Actor.Sub_005658F4(Index)do begin if(Impostored)and(Imposter<>nil)then begin OutFrequency:=Frequency;
-OutSampleSize:=Imposter.SampleSize;
-OutLighting:=Imposter.Lighting;
-OutReflection:=Imposter.Reflection;
-OutCompression:=Imposter.Compression;
-OutMagnification:=Imposter.Magnification;
-OutMinification:=Imposter.Minification;
-OutBlend:=ifBlend in Imposter.Flags;
-OutAlpha:=ifAlpha in Imposter.Flags;
-OutPerspective:=ifPerspective in Imposter.Flags;
-OutRotation:=ifRotation in Imposter.Flags;
-OutSampleRatioBias:=Imposter.SampleRatioBias;
-OutSampleAlphaScale:=Imposter.SampleAlphaScale;
-with Imposter.Background do begin OutBackgroundR:=Value.X;
-OutBackgroundG:=Value.Y;
-OutBackgroundB:=Value.Z;
-OutBackgroundA:=Value.W;
-end;
-with Imposter.Offset do begin OutOffsetX:=Position.X;
-OutOffsetY:=Position.Y;
-OutOffsetZ:=Position.Z;
-end;
-OutAlphaThreshold:=Imposter.AlphaThreshold;
-OutMinDistance:=Imposter.MinDistance;
-end;
-end;
+  Entry: TXLODActorCollection;
+  B: TOSWStaticImposterBuilder;
+begin
+  Actor := LODActorOf(Handle);
+  if (Actor <> nil) and (Index >= 0) and (Index < Actor.GetActorCount) then
+  begin
+    Entry := Actor.Sub_005658F4(Index);
+    if Entry.FImpostored and (Entry.FImposterBuilder <> nil) then
+    begin
+      OutFrequency := Entry.FImposterFrame;
+      B := Entry.FImposterBuilder;
+      OutSampleSize := B.SampleSize;
+      OutLighting := Ord(B.Lighting);
+      OutReflection := Ord(B.ImposterReference);
+      OutCompression := Ord(B.Compression);
+      OutMagnification := Ord(B.MagFilter);
+      OutMinification := Ord(B.MinFilter);
+      OutBlend := impoBlended in Entry.FImposterBuilder.ImposterOptions;
+      OutAlpha := impoAlphaTest in Entry.FImposterBuilder.ImposterOptions;
+      OutPerspective := impoPerspectiveCorrection in Entry.FImposterBuilder.ImposterOptions;
+      OutRotation := impoRotated in Entry.FImposterBuilder.ImposterOptions;
+      OutSampleRatioBias := B.SamplingRatioBias;
+      OutSampleAlphaScale := B.SamplesAlphaScale;
+      OutBackgroundR := B.BackColor.FColor[0];
+      OutBackgroundG := B.BackColor.FColor[1];
+      OutBackgroundB := B.BackColor.FColor[2];
+      OutBackgroundA := B.BackColor.FColor[3];
+      OutOffsetX := B.BuildOffset.FCoords[0];
+      OutOffsetY := B.BuildOffset.FCoords[1];
+      OutOffsetZ := B.BuildOffset.FCoords[2];
+      OutAlphaThreshold := B.AlphaTreshold;
+      OutMinDistance := B.MinDistance;
+    end;
+  end;
 end;
 
 { 0x6B5BAC }
@@ -5389,49 +5397,71 @@ Blend,Alpha,Perspective,Rotation:Boolean;
 SampleRatioBias,SampleAlphaScale,BackgroundR,BackgroundG,BackgroundB,BackgroundA,OffsetX,OffsetY,OffsetZ,AlphaThreshold,MinDistance:Single); stdcall;
 var
   Actor: TXLODActor;
-  Entry: TXLODActorItem;
+  Entry: TXLODActorCollection;
   I: Integer;
   J: Integer;
-begin Actor:=LODActorOf(Handle);
-if(Actor<>nil)and(Index>=0)and(Index<Actor.GetActorCount)then begin Entry:=Actor.Sub_005658F4(Index);
-if(Entry.Field20)and(Entry.Field1C<>nil)then begin for I:=0 to Sub_00705944.Project.Players.Sub_0078FFF4-1 do for J:=0 to Sub_00705944.Project.Players.Sub_0078F8E4(I).Sub_0078EDEC-1 do Sub_00705944.Project.Players.Sub_0078F8E4(I).Sub_0078E3E8(J).Sub_007CEE34(Actor);
-Entry.Field24:=Frequency;
-Entry.Field1C.SetSampleSize(SampleSize);
-Entry.Field1C.SetLighting(Byte(Lighting));
-Entry.Field1C.SetImposterReference(Byte(Reflection));
-Entry.Field1C.Compression:=Byte(InputCompression);
-Entry.Field1C.MagFilter:=Byte(InputMagnification);
-Entry.Field1C.MinFilter:=Byte(InputMinification);
-if Blend and not(ifBlend in Entry.Field1C.ImposterOptions)then Entry.Field1C.ImposterOptions:=Entry.Field1C.ImposterOptions+[ifBlend]else Entry.Field1C.ImposterOptions:=Entry.Field1C.ImposterOptions-[ifBlend];
-if Alpha and not(ifAlpha in Entry.Field1C.ImposterOptions)then Entry.Field1C.ImposterOptions:=Entry.Field1C.ImposterOptions+[ifAlpha]else Entry.Field1C.ImposterOptions:=Entry.Field1C.ImposterOptions-[ifAlpha];
-if Perspective and not(ifPerspective in Entry.Field1C.ImposterOptions)then Entry.Field1C.ImposterOptions:=Entry.Field1C.ImposterOptions+[ifPerspective]else Entry.Field1C.ImposterOptions:=Entry.Field1C.ImposterOptions-[ifPerspective];
-if Rotation and not(ifRotation in Entry.Field1C.ImposterOptions)then Entry.Field1C.ImposterOptions:=Entry.Field1C.ImposterOptions+[ifRotation]else Entry.Field1C.ImposterOptions:=Entry.Field1C.ImposterOptions-[ifRotation];
-Entry.Field1C.SetSamplingRatioBias(SampleRatioBias);
-Entry.Field1C.SetSamplesAlphaScale(SampleAlphaScale);
-Entry.Field1C.BackColor.SetRed(0, BackgroundR);
-Entry.Field1C.BackColor.SetRed(1, BackgroundG);
-Entry.Field1C.BackColor.SetRed(2, BackgroundB);
-Entry.Field1C.BackColor.SetRed(3, BackgroundA);
-Entry.Field1C.BuildOffset.SetX(0, OffsetX);
-Entry.Field1C.BuildOffset.SetX(1, OffsetY);
-Entry.Field1C.BuildOffset.SetX(2, OffsetZ);
-Entry.Field1C.AlphaTreshold:=AlphaThreshold;
-Entry.Field1C.SetMinDistance(MinDistance);
-Entry.Field1C.Sub_0055E0E0(Actor);
-for I:=0 to Sub_00705944.Project.Players.Sub_0078FFF4-1 do for J:=0 to Sub_00705944.Project.Players.Sub_0078F8E4(I).Sub_0078EDEC-1 do Sub_00705944.Project.Players.Sub_0078F8E4(I).Sub_0078E3E8(J).Sub_007CEDEC(Actor);
-end;
-end;
+begin
+  Actor := LODActorOf(Handle);
+  if (Actor <> nil) and (Index >= 0) and (Index < Actor.GetActorCount) then
+  begin
+    Entry := Actor.Sub_005658F4(Index);
+    if Entry.FImpostored and (Entry.FImposterBuilder <> nil) then
+    begin
+      for I := 0 to Sub_00705944.Project.Players.Sub_0078FFF4 - 1 do
+        for J := 0 to Sub_00705944.Project.Players.Sub_0078F8E4(I).Sub_0078EDEC - 1 do
+          Sub_00705944.Project.Players.Sub_0078F8E4(I).Sub_0078E3E8(J).Sub_007CEE34(Actor);
+      Entry.FImposterFrame := Frequency;
+      Entry.FImposterBuilder.SampleSize := SampleSize;
+      Entry.FImposterBuilder.Lighting := TSIBLigthing(Byte(Lighting));
+      Entry.FImposterBuilder.ImposterReference := TImposterReference(Byte(Reflection));
+      Entry.FImposterBuilder.Compression := TOSWTextureCompression(Byte(InputCompression));
+      Entry.FImposterBuilder.MagFilter := TGLMagFilter(Byte(InputMagnification));
+      Entry.FImposterBuilder.MinFilter := TGLMinFilter(Byte(InputMinification));
+      { the native code clears the option when it is requested and already set (kept as in the original) }
+      if Blend and not (impoBlended in Entry.FImposterBuilder.ImposterOptions) then
+        Entry.FImposterBuilder.ImposterOptions := Entry.FImposterBuilder.ImposterOptions + [impoBlended]
+      else
+        Entry.FImposterBuilder.ImposterOptions := Entry.FImposterBuilder.ImposterOptions - [impoBlended];
+      if Alpha and not (impoAlphaTest in Entry.FImposterBuilder.ImposterOptions) then
+        Entry.FImposterBuilder.ImposterOptions := Entry.FImposterBuilder.ImposterOptions + [impoAlphaTest]
+      else
+        Entry.FImposterBuilder.ImposterOptions := Entry.FImposterBuilder.ImposterOptions - [impoAlphaTest];
+      if Perspective and not (impoPerspectiveCorrection in Entry.FImposterBuilder.ImposterOptions) then
+        Entry.FImposterBuilder.ImposterOptions := Entry.FImposterBuilder.ImposterOptions + [impoPerspectiveCorrection]
+      else
+        Entry.FImposterBuilder.ImposterOptions := Entry.FImposterBuilder.ImposterOptions - [impoPerspectiveCorrection];
+      if Rotation and not (impoRotated in Entry.FImposterBuilder.ImposterOptions) then
+        Entry.FImposterBuilder.ImposterOptions := Entry.FImposterBuilder.ImposterOptions + [impoRotated]
+      else
+        Entry.FImposterBuilder.ImposterOptions := Entry.FImposterBuilder.ImposterOptions - [impoRotated];
+      Entry.FImposterBuilder.SamplingRatioBias := SampleRatioBias;
+      Entry.FImposterBuilder.SamplesAlphaScale := SampleAlphaScale;
+      Entry.FImposterBuilder.BackColor.Red := BackgroundR;
+      Entry.FImposterBuilder.BackColor.Green := BackgroundG;
+      Entry.FImposterBuilder.BackColor.Blue := BackgroundB;
+      Entry.FImposterBuilder.BackColor.Alpha := BackgroundA;
+      Entry.FImposterBuilder.BuildOffset.Sub_00890D34(0, OffsetX);
+      Entry.FImposterBuilder.BuildOffset.Sub_00890D34(1, OffsetY);
+      Entry.FImposterBuilder.BuildOffset.Sub_00890D34(2, OffsetZ);
+      Entry.FImposterBuilder.AlphaTreshold := AlphaThreshold;
+      Entry.FImposterBuilder.MinDistance := MinDistance;
+      Entry.FImposterBuilder.Sub_00890854(Actor);
+      for I := 0 to Sub_00705944.Project.Players.Sub_0078FFF4 - 1 do
+        for J := 0 to Sub_00705944.Project.Players.Sub_0078F8E4(I).Sub_0078EDEC - 1 do
+          Sub_00705944.Project.Players.Sub_0078F8E4(I).Sub_0078E3E8(J).Sub_007CEDEC(Actor);
+    end;
+  end;
 end;
 
 { 0x6B5EFC }
 function DScriptGetLibActorImpCoronasAddByHandleByIndex(Handle,Index:Integer):Integer; stdcall;
 var
   Actor: TXLODActor;
-  Entry: TXLODActorItem;
+  Entry: TXLODActorCollection;
 begin Actor:=LODActorOf(Handle);
 if(Actor<>nil)and(Index>=0)and(Index<Actor.GetActorCount)then begin Entry:=Actor.Sub_005658F4(Index);
-if (Entry.Field20)and(Entry.Field1C<>nil)then begin Entry.Field1C.Coronas.Sub_0055E65C;
-Result:=Entry.Field1C.Coronas.GetCount-1;
+if (Entry.FImpostored)and(Entry.FImposterBuilder<>nil)then begin Entry.FImposterBuilder.Coronas.Sub_0055E65C;
+Result:=Entry.FImposterBuilder.Coronas.Count-1;
 end else Result:=-1;
 end else Result:=-1;
 end;
@@ -5440,10 +5470,10 @@ end;
 function DScriptGetLibActorImpCoronasCountByHandleByIndex(Handle,Index:Integer):Integer; stdcall;
 var
   Actor: TXLODActor;
-  Entry: TXLODActorItem;
+  Entry: TXLODActorCollection;
 begin Actor:=LODActorOf(Handle);
 if(Actor<>nil)and(Index>=0)and(Index<Actor.GetActorCount)then begin Entry:=Actor.Sub_005658F4(Index);
-if (Entry.Field20)and(Entry.Field1C<>nil)then begin Result:=Entry.Field1C.Coronas.GetCount;
+if (Entry.FImpostored)and(Entry.FImposterBuilder<>nil)then begin Result:=Entry.FImposterBuilder.Coronas.Count;
 end else Result:=0;
 end else Result:=0;
 end;
@@ -5454,11 +5484,11 @@ var Elevation:Single;
 var Samples:Integer); stdcall;
 var
   Actor: TXLODActor;
-  Entry: TXLODActorItem;
+  Entry: TXLODActorCollection;
 begin Actor:=LODActorOf(Handle);
 if(Actor<>nil)and(Index>=0)and(Index<Actor.GetActorCount)then begin Entry:=Actor.Sub_005658F4(Index);
-if (Entry.Field20)and(Entry.Field1C<>nil)and(CoronaIndex>=0)and(CoronaIndex<Entry.Field1C.Coronas.GetCount)then begin Elevation:=Entry.Field1C.Coronas.Sub_0055E6AC(CoronaIndex).Elevation;
-Samples:=Entry.Field1C.Coronas.Sub_0055E6AC(CoronaIndex).Samples;
+if (Entry.FImpostored)and(Entry.FImposterBuilder<>nil)and(CoronaIndex>=0)and(CoronaIndex<Entry.FImposterBuilder.Coronas.Count)then begin Elevation:=Entry.FImposterBuilder.Coronas.Sub_0055E6AC(CoronaIndex).Elevation;
+Samples:=Entry.FImposterBuilder.Coronas.Sub_0055E6AC(CoronaIndex).Samples;
 end;
 end;
 end;
@@ -5469,11 +5499,11 @@ Elevation:Single;
 Samples:Integer); stdcall;
 var
   Actor: TXLODActor;
-  Entry: TXLODActorItem;
+  Entry: TXLODActorCollection;
 begin Actor:=LODActorOf(Handle);
 if(Actor<>nil)and(Index>=0)and(Index<Actor.GetActorCount)then begin Entry:=Actor.Sub_005658F4(Index);
-if (Entry.Field20)and(Entry.Field1C<>nil)and(CoronaIndex>=0)and(CoronaIndex<Entry.Field1C.Coronas.GetCount)then begin Entry.Field1C.Coronas.Sub_0055E6AC(CoronaIndex).SetElevation(Elevation);
-Entry.Field1C.Coronas.Sub_0055E6AC(CoronaIndex).SetSamples(Samples);
+if (Entry.FImpostored)and(Entry.FImposterBuilder<>nil)and(CoronaIndex>=0)and(CoronaIndex<Entry.FImposterBuilder.Coronas.Count)then begin Entry.FImposterBuilder.Coronas.Sub_0055E6AC(CoronaIndex).Elevation := Elevation;
+Entry.FImposterBuilder.Coronas.Sub_0055E6AC(CoronaIndex).Samples := Samples;
 end;
 end;
 end;
@@ -5482,10 +5512,10 @@ end;
 function DScriptGetLibActorLODActorCollectionImposterTextureFillRatioByHandleByIndex(Handle,Index:Integer):Single; stdcall;
 var
   Actor: TXLODActor;
-  Entry: TXLODActorItem;
+  Entry: TXLODActorCollection;
 begin Actor:=LODActorOf(Handle);
 if(Actor<>nil)and(Index>=0)and(Index<Actor.GetActorCount)then begin Entry:=Actor.Sub_005658F4(Index);
-if (Entry.Field20)and(Entry.Field1C<>nil)then begin Result:=Entry.Field1C.Sub_0055FF18;
+if (Entry.FImpostored)and(Entry.FImposterBuilder<>nil)then begin Result:=Entry.FImposterBuilder.Sub_0055FF18;
 end else Result:=0;
 end else Result:=0;
 end;
@@ -5495,11 +5525,11 @@ procedure DScriptGetLibActorLODActorCollectionImposterTextureSizeByHandleByIndex
 var X,Y:Integer); stdcall;
 var
   Actor: TXLODActor;
-  Entry: TXLODActorItem;
+  Entry: TXLODActorCollection;
 begin Actor:=LODActorOf(Handle);
 if(Actor<>nil)and(Index>=0)and(Index<Actor.GetActorCount)then begin Entry:=Actor.Sub_005658F4(Index);
-if (Entry.Field20)and(Entry.Field1C<>nil)then with Entry do begin X:=Imposter.TextureX;
-Y:=Imposter.TextureY;
+if (Entry.FImpostored)and(Entry.FImposterBuilder<>nil)then with Entry do begin X:=FImposterBuilder.TextureSize.X;
+Y:=FImposterBuilder.TextureSize.Y;
 end;
 end;
 end;
@@ -5509,11 +5539,11 @@ procedure DScriptGetLibActorLODActorCollectionImposterSamplesPerAxisByHandleByIn
 var X,Y:Integer); stdcall;
 var
   Actor: TXLODActor;
-  Entry: TXLODActorItem;
+  Entry: TXLODActorCollection;
 begin Actor:=LODActorOf(Handle);
 if(Actor<>nil)and(Index>=0)and(Index<Actor.GetActorCount)then begin Entry:=Actor.Sub_005658F4(Index);
-if (Entry.Field20)and(Entry.Field1C<>nil)then with Entry do begin X:=Imposter.SamplesX;
-Y:=Imposter.SamplesY;
+if (Entry.FImpostored)and(Entry.FImposterBuilder<>nil)then with Entry do begin X:=FImposterBuilder.SamplesPerAxis.X;
+Y:=FImposterBuilder.SamplesPerAxis.Y;
 end;
 end;
 end;
@@ -5521,7 +5551,7 @@ end;
 { 0x6B61F8 }
 function DScriptGetLibActorLODActorCollectionCountLODByHandleByIndex(libactorhandle:Integer;lodactorcollectionindex:Integer):Integer;stdcall;
 label Missing,Branch1;
-var Input0:Integer;Owner1: TXLODActor;Selected2: Pointer;
+var Input0:Integer;Owner1: TXLODActor;Selected2: Integer;
 begin
  Input0 := lodactorcollectionindex;
  Owner1 := LODActorOf(libactorhandle);
@@ -5529,12 +5559,12 @@ begin
  if (Input0<0) then goto Missing;
  if (Input0>=Owner1.GetActorCount) then goto Missing;
  Selected2 := Owner1.Sub_005658F4(Input0).Sub_00562434;
- Result:=Integer(PtrInt(Selected2));
+ Result:=Selected2;
  goto Branch1;
  end;
  Missing:
- Selected2 := nil;
- Result:=Integer(PtrInt(Selected2));
+ Selected2 := 0;
+ Result:=Selected2;
  Branch1:
  ;
 end;
@@ -5543,10 +5573,10 @@ end;
 function DScriptGetLibActorLODActorCollectionDistanceMinByHandleByIndex(Handle,Index,LODIndex:Integer):Single; stdcall;
 var
   Actor: TXLODActor;
-  Entry: TXLODActorItem;
+  Entry: TXLODActorCollection;
 begin Actor:=LODActorOf(Handle);
 if(Actor<>nil)and(Index>=0)and(Index<Actor.GetActorCount)then begin Entry:=Actor.Sub_005658F4(Index);
-if(LODIndex>=0)and(LODIndex<Entry.Sub_00562434)then Result:=Entry.Sub_0056233C(LODIndex).Field50 else Result:=0;
+if(LODIndex>=0)and(LODIndex<Entry.Sub_00562434)then Result:=Entry.Sub_0056233C(LODIndex).FDistanceMin else Result:=0;
 end else Result:=0;
 end;
 
@@ -5554,10 +5584,10 @@ end;
 function DScriptGetLibActorLODActorCollectionDistanceMaxByHandleByIndex(Handle,Index,LODIndex:Integer):Single; stdcall;
 var
   Actor: TXLODActor;
-  Entry: TXLODActorItem;
+  Entry: TXLODActorCollection;
 begin Actor:=LODActorOf(Handle);
 if(Actor<>nil)and(Index>=0)and(Index<Actor.GetActorCount)then begin Entry:=Actor.Sub_005658F4(Index);
-if(LODIndex>=0)and(LODIndex<Entry.Sub_00562434)then Result:=Entry.Sub_0056233C(LODIndex).Field58 else Result:=0;
+if(LODIndex>=0)and(LODIndex<Entry.Sub_00562434)then Result:=Entry.Sub_0056233C(LODIndex).FDistanceMax else Result:=0;
 end else Result:=0;
 end;
 
@@ -5566,7 +5596,7 @@ procedure DScriptSetLibActorLODActorCollectionDistanceMinMaxByHandleByIndex(Hand
 MinDistance,MaxDistance:Single); stdcall;
 var
   Actor: TXLODActor;
-  Entry: TXLODActorItem;
+  Entry: TXLODActorCollection;
 begin Actor:=LODActorOf(Handle);
 if(Actor<>nil)and(Index>=0)and(Index<Actor.GetActorCount)then begin Entry:=Actor.Sub_005658F4(Index);
 if(LODIndex>=0)and(LODIndex<Entry.Sub_00562434)then begin Entry.Sub_0056233C(LODIndex).SetDistanceMin(MinDistance);
@@ -5580,7 +5610,7 @@ function DScriptGetDecalVisibleByHandle(dechnd:Integer):Boolean;stdcall;
 var Obj: TXDecal;
 begin
  Obj := DecalOf(dechnd);
- if Obj<>nil then Result:=Obj.Field64 else Result:=False;
+ if Obj<>nil then Result:=Obj.Visible else Result:=False;
 end;
 
 { 0x6B63B8 }
@@ -5680,7 +5710,7 @@ begin if Sub_00705944.Project.Map.FWorld.FTopology<>nil then Sub_00705944.Projec
 procedure DScriptTopologyGetPathExt(Mode:Integer;Context:Integer;Name:AnsiString); stdcall;
 var
   Flags: Integer;
-begin if Sub_00705944.Project.Map.FWorld.FTopology<>nil then begin Flags:=Sub_00895358(Var_008FA820, Name, Sub_00705944.Project.Map.FWorld.FTopology.Sub_007DB0C0.FTestPriorityOption);Sub_00705944.Project.Map.FWorld.FTopology.Sub_007E0D8C(Mode, Context, Byte(Flags));end;end;
+begin if Sub_00705944.Project.Map.FWorld.FTopology<>nil then begin Flags:=Sub_00895358(CollisionTestPriorityOptionNames, Name, Ord(Sub_00705944.Project.Map.FWorld.FTopology.Sub_007DB0C0.FTestPriorityOption));Sub_00705944.Project.Map.FWorld.FTopology.Sub_007E0D8C(Mode, Context, TXCollisionTestPriorityOption(Byte(Flags)));end;end;
 
 { 0x6B6670 }
 procedure DScriptTopologyBuild; stdcall;
@@ -5762,7 +5792,7 @@ begin if Sub_00705944.Project.Map.FWorld.FTopology<>nil then begin Zone:=Sub_007
 
 { 0x6B6AE0 }
 function DScriptTopologyGetPathDistance(X0:Single;Y0:Single;X1:Single;Y1:Single;Special:Boolean):Single; stdcall;
-begin if Sub_00705944.Project.Map.FWorld.FTopology<>nil then Result:=Sub_00705944.Project.Map.FWorld.FTopology.Sub_007E3680(Special, X0, Y0, X1, Y1)else Result:=-1;end;
+begin if Sub_00705944.Project.Map.FWorld.FTopology<>nil then Result:=Sub_00705944.Project.Map.FWorld.FTopology.Sub_007E3680(X0, Y0, X1, Y1, Special)else Result:=-1;end;
 
 { 0x6B6B34 }
 function DScriptTopologyGetBufferSize:Integer; stdcall;
@@ -5814,11 +5844,11 @@ begin if Sub_00705944.Project.Map.FWorld.FTopology<>nil then begin Topo:=Sub_007
 
 { 0x6B6F3C }
 function DScriptTopologyGetZoneWeightByIndex(Index:Integer):Single; stdcall;
-begin if (Sub_00705944.Project.Map.FWorld.FTopology<>nil)and Sub_004A6B30(Index, 0, High(Sub_00705944.Project.Map.FWorld.FTopology.FZones))then Result:=TWeightView(Sub_00705944.Project.Map.FWorld.FTopology.FZones[Index]).Weight else Result:=0;end;
+begin if (Sub_00705944.Project.Map.FWorld.FTopology<>nil)and Sub_004A6B30(Index, 0, High(Sub_00705944.Project.Map.FWorld.FTopology.FZones))then Result:=Sub_00705944.Project.Map.FWorld.FTopology.FZones[Index].F34 else Result:=0;end;
 
 { 0x6B6FC8 }
 procedure DScriptTopologySetZoneWeightByIndex(Index:Integer;Value:Single); stdcall;
-begin if (Sub_00705944.Project.Map.FWorld.FTopology<>nil)and Sub_004A6B30(Index, 0, High(Sub_00705944.Project.Map.FWorld.FTopology.FZones))then TWeightView(Sub_00705944.Project.Map.FWorld.FTopology.FZones[Index]).Weight:=Value;end;
+begin if (Sub_00705944.Project.Map.FWorld.FTopology<>nil)and Sub_004A6B30(Index, 0, High(Sub_00705944.Project.Map.FWorld.FTopology.FZones))then Sub_00705944.Project.Map.FWorld.FTopology.FZones[Index].F34:=Value;end;
 
 { 0x6B7048 }
 function DScriptTopologyGetZoneBufferByIndex(Index:Integer):Integer; stdcall;
@@ -5830,11 +5860,11 @@ begin if (Sub_00705944.Project.Map.FWorld.FTopology<>nil)and Sub_004A6B30(Index,
 
 { 0x6B7154 }
 function DScriptTopologyGetZoneConnectionByIndex(Index:Integer;Item:Integer):Integer; stdcall;
-begin if (Sub_00705944.Project.Map.FWorld.FTopology<>nil)and Sub_004A6B30(Index, 0, High(Sub_00705944.Project.Map.FWorld.FTopology.FZones))and Sub_004A6B30(Item, 0, High(Sub_00705944.Project.Map.FWorld.FTopology.FZones[Index].FHops))then Result:=Sub_00705944.Project.Map.FWorld.FTopology.FZones[Index].FHops[Item].Field0 else Result:=-1;end;
+begin if (Sub_00705944.Project.Map.FWorld.FTopology<>nil)and Sub_004A6B30(Index, 0, High(Sub_00705944.Project.Map.FWorld.FTopology.FZones))and Sub_004A6B30(Item, 0, High(Sub_00705944.Project.Map.FWorld.FTopology.FZones[Index].FHops))then Result:=Sub_00705944.Project.Map.FWorld.FTopology.FZones[Index].FHops[Item].Target else Result:=-1;end;
 
 { 0x6B7228 }
 function DScriptTopologyGetZoneConnectionDistByIndex(Index:Integer;Item:Integer):Integer; stdcall;
-begin if (Sub_00705944.Project.Map.FWorld.FTopology<>nil)and Sub_004A6B30(Index, 0, High(Sub_00705944.Project.Map.FWorld.FTopology.FZones))and Sub_004A6B30(Item, 0, High(Sub_00705944.Project.Map.FWorld.FTopology.FZones[Index].FHops))then Result:=Sub_00705944.Project.Map.FWorld.FTopology.FZones[Index].FHops[Item].Field4 else Result:=-1;end;
+begin if (Sub_00705944.Project.Map.FWorld.FTopology<>nil)and Sub_004A6B30(Index, 0, High(Sub_00705944.Project.Map.FWorld.FTopology.FZones))and Sub_004A6B30(Item, 0, High(Sub_00705944.Project.Map.FWorld.FTopology.FZones[Index].FHops))then Result:=Sub_00705944.Project.Map.FWorld.FTopology.FZones[Index].FHops[Item].Cost else Result:=-1;end;
 
 { 0x6B72FC }
 function DScriptTopologyGetZoneNeighboursCountByIndex(Index:Integer):Integer; stdcall;
@@ -5854,7 +5884,7 @@ begin if (Sub_00705944.Project.Map.FWorld.FTopology<>nil)and Sub_004A6B30(Index,
 
 { 0x6B7564 }
 procedure DScriptTopologyGetZoneExtents(Index:Integer;var Left:Integer;var Top:Integer;var Right:Integer;var Bottom:Integer); stdcall;
-begin if (Sub_00705944.Project.Map.FWorld.FTopology<>nil)and Sub_004A6B30(Index, 0, High(Sub_00705944.Project.Map.FWorld.FTopology.FZones))then with Sub_00705944.Project.Map.FWorld.FTopology.FZones[Index]do begin Left:=MinX;Top:=MinY;Right:=MaxX;Bottom:=MaxY;end else begin Left:=-1;Top:=-1;Right:=-1;Bottom:=-1;end;end;
+begin if (Sub_00705944.Project.Map.FWorld.FTopology<>nil)and Sub_004A6B30(Index, 0, High(Sub_00705944.Project.Map.FWorld.FTopology.FZones))then with Sub_00705944.Project.Map.FWorld.FTopology.FZones[Index]do begin Left:=FMinX;Top:=FMinY;Right:=FMaxX;Bottom:=FMaxY;end else begin Left:=-1;Top:=-1;Right:=-1;Bottom:=-1;end;end;
 
 { 0x6B7624 }
 function DScriptTopologyGetZoneCheckedByIndex(Index:Integer):Boolean; stdcall;
@@ -5910,7 +5940,7 @@ begin if Sub_00705944.Project.Map.FWorld.FTopology<>nil then Result:=Sub_0070594
 { 0x6B7BB8 }
 procedure DScriptTopologyGetPathAroundCollision(X0:Single;Y0:Single;X1:Single;Y1:Single); stdcall;
 var
-  Points: TTrackPoints;
+  Points: TXTopTrackPoints;
   Pool: TXWorld;
   Saved: Integer;
 begin if Sub_00705944.Project.Map.FWorld.FTopology<>nil then begin Pool:=Sub_00705944.Project.Map.FWorld;Saved:=Pool.FField0642.FPriority;Pool.FField0642.FPriority:=Pool.FTopology.FOtherValue;Pool.FTopology.Sub_007DFE14(Points, X0, Y0, X1, Y1);Pool.FField0642.FPriority:=Saved;end;end;
@@ -5931,7 +5961,7 @@ begin
   if Sub_00705944.Project.Map.FWorld <> nil then
   begin
     N := Sub_008472FC(testoption);
-    Sub_00705944.Project.Map.FWorld.Sub_007D9C20(prior, N);
+    Sub_00705944.Project.Map.FWorld.Sub_007D9C20(prior, TXCollisionTestPriorityOption(N));
   end;
 end;
 
@@ -5950,12 +5980,12 @@ begin
  Input0 := index;
  Value0 := Sub_00705944.Project.EditManager.Field164.Sub_0075DF14(Input0);
  if (Value0=nil) then goto Missing;
- Value1 := (Sub_00705944.Project.EditManager.Field164.Sub_0075DF14(Input0) is TXGroup);
+ Value1 := Byte(Sub_00705944.Project.EditManager.Field164.Sub_0075DF14(Input0) is TXGroup);
  if (Value1=0) then goto Missing;
- Result:=Sub_00705944.Project.EditManager.Field164.Sub_0075DF14(Input0).Sub_007B03C0;
+ Result:=TXGroup(Sub_00705944.Project.EditManager.Field164.Sub_0075DF14(Input0)).Sub_007B03C0;
  goto Branch1;
  Missing:
- Result:=Sub_00705944.Project.EditManager.Field164.Sub_0075DF14(Input0);
+ Result:=Integer(PtrInt(Sub_00705944.Project.EditManager.Field164.Sub_0075DF14(Input0)));
  Branch1:
  ;
 end;
@@ -5975,12 +6005,12 @@ begin
  Input0 := index;
  Value0 := Sub_00705944.Project.GameManager.FPickedObjects.Sub_0075DF14(Input0);
  if (Value0=nil) then goto Missing;
- Value1 := (Sub_00705944.Project.GameManager.FPickedObjects.Sub_0075DF14(Input0) is TXGroup);
+ Value1 := Byte(Sub_00705944.Project.GameManager.FPickedObjects.Sub_0075DF14(Input0) is TXGroup);
  if (Value1=0) then goto Missing;
- Result:=Sub_00705944.Project.GameManager.FPickedObjects.Sub_0075DF14(Input0).Sub_007B03C0;
+ Result:=TXGroup(Sub_00705944.Project.GameManager.FPickedObjects.Sub_0075DF14(Input0)).Sub_007B03C0;
  goto Branch1;
  Missing:
- Result:=Sub_00705944.Project.GameManager.FPickedObjects.Sub_0075DF14(Input0);
+ Result:=Integer(PtrInt(Sub_00705944.Project.GameManager.FPickedObjects.Sub_0075DF14(Input0)));
  Branch1:
  ;
 end;
@@ -6173,7 +6203,7 @@ end;
 procedure DScriptDelFOWObjects(hnd:Integer);stdcall;
 begin
 
- TLOSData(Sub_00705944.Project.GetRenderTree.FOWRender.FField0426).Field44.Sub_0089E038(hnd);
+ TLOSData(Sub_00705944.Project.GetRenderTree.FOWRender.FField0426).Field44.Sub_0089E038(TObject(PtrInt(hnd)));
 end;
 
 { 0x6B8370 }
@@ -6459,49 +6489,49 @@ end;
 { 0x6B89DC }
 procedure DScriptModLibraryGetParser(parser:Integer;full:Boolean);stdcall;
 begin
- Var_008F4D44.ModLibrary.Sub_00893AA0(parser, full);
+ vAFIO.FMods.Sub_00893AA0(TOSWParserStruct(PtrInt(parser)), full);
  ;
 end;
 
 { 0x6B89F8 }
 function DScriptModLibraryGetIniFile():AnsiString;stdcall;
 begin
- Result:=Var_008F4D44.ModLibrary.FIniFile;
+ Result:=vAFIO.FMods.FIniFile;
  ;
 end;
 
 { 0x6B8A18 }
 function DScriptModLibraryGetRootDir():AnsiString;stdcall;
 begin
- Result:=Var_008F4D44.ModLibrary.FRootDir;
+ Result:=vAFIO.FMods.FRootDir;
  ;
 end;
 
 { 0x6B8A38 }
 function DScriptModLibraryGetDatFile():AnsiString;stdcall;
 begin
- Result:=Var_008F4D44.ModLibrary.FField0207;
+ Result:=vAFIO.FMods.FDatFile;
  ;
 end;
 
 { 0x6B8A58 }
 function DScriptModLibraryGetCountOfFiles():Integer;stdcall;
 begin
- Result:=Var_008F4D44.ModLibrary.FFileCount;
+ Result:=vAFIO.FMods.FFileCount;
  ;
 end;
 
 { 0x6B8A68 }
 function DScriptModLibraryGetFileExists(const f:AnsiString):Boolean;stdcall;
 begin
- Result:=Var_008F4D44.ModLibrary.Sub_008941A4(f);
+ Result:=vAFIO.FMods.Sub_008941A4(f);
  ;
 end;
 
 { 0x6B8A84 }
 function DScriptModLibraryGetCount():Integer;stdcall;
 begin
- Result:=Var_008F4D44.ModLibrary.Sub_0089339C;
+ Result:=vAFIO.FMods.Sub_0089339C;
  ;
 end;
 
@@ -6512,7 +6542,7 @@ var
   Lib: TOSWModLib;
   Dat: TOSWModDat;
 begin
-  Lib := Var_008F4D44.ModLibrary.Sub_008933A4(libind);
+  Lib := vAFIO.FMods.Sub_008933A4(libind);
   if Lib <> nil then
   begin
     tag := IntToStr(PInt64(@Lib.FFileID)^);
@@ -6524,15 +6554,15 @@ begin
     if Lib.FData <> nil then
     begin
       Dat := TOSWModDat(Lib.FData);
-      tit := Dat.Field38;
-      ownid := IntToStr(Dat.Field20);
-      desc := Dat.Field3C;
-      tags := Dat.Field44.CommaText;
-      url := Dat.Field54;
-      note := Dat.Field4;
-      vis := Dat.Field30;
-      acc := Dat.Field5C;
-      ban := Dat.Field34;
+      tit := Dat.Title;
+      ownid := IntToStr(Int64(Dat.OwnerSteamID));
+      desc := Dat.Description;
+      tags := Dat.Tags.CommaText;
+      url := Dat.URL;
+      note := Dat.ChangeNote;
+      vis := Dat.Visibility;
+      acc := Dat.AcceptedForUse;
+      ban := Dat.Banned;
     end;
   end;
 end;
@@ -6540,16 +6570,16 @@ end;
 { 0x6B8BF8 }
 function DScriptModLibGetFileExist(libind:Integer;const f:AnsiString):Boolean;stdcall;
 label Missing,Branch1;
-var Value0: Pointer;Selected1: Pointer;
+var Value0: TOSWModLib;Selected1: Boolean;
 begin
- Value0 := Var_008F4D44.ModLibrary.Sub_008933A4(libind);
+ Value0 := vAFIO.FMods.Sub_008933A4(libind);
  if (Value0=nil) then goto Missing;
  Selected1 := Value0.Sub_00892A9C(f);
- Result:=(Selected1 <> nil);
+ Result:=Selected1;
  goto Branch1;
  Missing:
- Selected1 := nil;
- Result:=(Selected1 <> nil);
+ Selected1 := False;
+ Result:=Selected1;
  Branch1:
  ;
 end;
@@ -6557,49 +6587,49 @@ end;
 { 0x6B8C24 }
 procedure DScriptDlcLibraryGetParser(parser:Integer;full:Boolean);stdcall;
 begin
- Var_008F4D44.DlcLibrary.Sub_00893AA0(parser, full);
+ vAFIO.FDlcs.Sub_00893AA0(TOSWParserStruct(PtrInt(parser)), full);
  ;
 end;
 
 { 0x6B8C40 }
 function DScriptDlcLibraryGetIniFile():AnsiString;stdcall;
 begin
- Result:=Var_008F4D44.DlcLibrary.FIniFile;
+ Result:=vAFIO.FDlcs.FIniFile;
  ;
 end;
 
 { 0x6B8C60 }
 function DScriptDlcLibraryGetRootDir():AnsiString;stdcall;
 begin
- Result:=Var_008F4D44.DlcLibrary.FRootDir;
+ Result:=vAFIO.FDlcs.FRootDir;
  ;
 end;
 
 { 0x6B8C80 }
 function DScriptDlcLibraryGetDatFile():AnsiString;stdcall;
 begin
- Result:=Var_008F4D44.DlcLibrary.FField0207;
+ Result:=vAFIO.FDlcs.FDatFile;
  ;
 end;
 
 { 0x6B8CA0 }
 function DScriptDlcLibraryGetCountOfFiles():Integer;stdcall;
 begin
- Result:=Var_008F4D44.DlcLibrary.FFileCount;
+ Result:=vAFIO.FDlcs.FFileCount;
  ;
 end;
 
 { 0x6B8CB0 }
 function DScriptDlcLibraryGetFileExists(const f:AnsiString):Boolean;stdcall;
 begin
- Result:=Var_008F4D44.DlcLibrary.Sub_008941A4(f);
+ Result:=vAFIO.FDlcs.Sub_008941A4(f);
  ;
 end;
 
 { 0x6B8CCC }
 function DScriptDlcLibraryGetCount():Integer;stdcall;
 begin
- Result:=Var_008F4D44.DlcLibrary.Sub_0089339C;
+ Result:=vAFIO.FDlcs.Sub_0089339C;
  ;
 end;
 
@@ -6610,7 +6640,7 @@ var
   Lib: TOSWModLib;
   Dat: TOSWModDat;
 begin
-  Lib := Var_008F4D44.DlcLibrary.Sub_008933A4(libind);
+  Lib := vAFIO.FDlcs.Sub_008933A4(libind);
   if Lib <> nil then
   begin
     tag := IntToStr(PInt64(@Lib.FFileID)^);
@@ -6622,15 +6652,15 @@ begin
     if Lib.FData <> nil then
     begin
       Dat := TOSWModDat(Lib.FData);
-      tit := Dat.Field38;
-      ownid := IntToStr(Dat.Field20);
-      desc := Dat.Field3C;
-      tags := Dat.Field44.CommaText;
-      url := Dat.Field54;
-      note := Dat.Field4;
-      vis := Dat.Field30;
-      acc := Dat.Field5C;
-      ban := Dat.Field34;
+      tit := Dat.Title;
+      ownid := IntToStr(Int64(Dat.OwnerSteamID));
+      desc := Dat.Description;
+      tags := Dat.Tags.CommaText;
+      url := Dat.URL;
+      note := Dat.ChangeNote;
+      vis := Dat.Visibility;
+      acc := Dat.AcceptedForUse;
+      ban := Dat.Banned;
     end;
   end;
 end;
@@ -6638,16 +6668,16 @@ end;
 { 0x6B8E40 }
 function DScriptDlcLibGetFileExist(libind:Integer;const f:AnsiString):Boolean;stdcall;
 label Missing,Branch1;
-var Value0: Pointer;Selected1: Pointer;
+var Value0: TOSWModLib;Selected1: Boolean;
 begin
- Value0 := Var_008F4D44.DlcLibrary.Sub_008933A4(libind);
+ Value0 := vAFIO.FDlcs.Sub_008933A4(libind);
  if (Value0=nil) then goto Missing;
  Selected1 := Value0.Sub_00892A9C(f);
- Result:=(Selected1 <> nil);
+ Result:=Selected1;
  goto Branch1;
  Missing:
- Selected1 := nil;
- Result:=(Selected1 <> nil);
+ Selected1 := False;
+ Result:=Selected1;
  Branch1:
  ;
 end;

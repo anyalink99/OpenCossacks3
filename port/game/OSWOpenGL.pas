@@ -3498,6 +3498,8 @@ procedure gluTessVertex(tess:PGLUtesselator; location:PGLdouble; data:PGLvoid); 
 function gluUnProject(winX:GLdouble; winY:GLdouble; winZ:GLdouble; model:PGLdouble; proj:PGLdouble; view:PGLint; objX:PGLdouble; objY:PGLdouble; objZ:PGLdouble):GLint; stdcall; external glu32;
 
 var
+  { 0x8F4C90: texture LOD bias of the script API (initial 0.0; read/written only by XDScriptProject 0x6B4BE4/0x6B4BF4) }
+  G008F4C90: Single = 0.0;
   { Extension entry points: filled by ReadExtensions / ReadWGLExtensions. }
   glBlendColor: procedure(red: GLclampf; green: GLclampf; blue: GLclampf; alpha: GLclampf); stdcall;
   glBlendEquation: procedure(mode: GLenum); stdcall;
