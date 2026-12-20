@@ -18,11 +18,18 @@ OUT = ROOT / '.local/port'
 SEARCH = ['port/compat', 'port/game', 'port/decl']
 
 
+TARGETS = {'win64': ('win64', 'x86_64', 'x86_64-win64'), 'win32': ('win32', 'i386', 'i386-win32')}
+TARGET = 'win64'
+
+
 def fpc_args(target, unit_out, exe_out=None):
-    args = [str(FPC), '-Twin64', '-Px86_64', '-Mdelphi', '-Sh', '-Se100', '-vewn', '-l-', '-Xs', '-O1',
+    os_, cpu, lib = TARGETS[TARGET]
+    args = [str(FPC), f'-T{os_}', f'-P{cpu}', '-Mdelphi', '-Sh', '-Se100', '-vewn', '-l-', '-Xs', '-O1',
             f'-FU{unit_out}', '-dOC3PORT',
-            f'-Fu{FPCROOT / "lcl/units/x86_64-win64"}', f'-Fu{FPCROOT / "lcl/units/x86_64-win64/win32"}',
-            f'-Fu{FPCROOT / "components/lazutils/lib/x86_64-win64"}', f'-Fi{PORT / "inc"}']
+            f'-Fu{FPCROOT / "lcl/units" / lib}', f'-Fu{FPCROOT / "lcl/units" / lib / "win32"}',
+            f'-Fu{FPCROOT / "components/synedit/units" / lib / "win32"}',
+            f'-Fu{FPCROOT / "components/lazedit/lib" / lib}',
+            f'-Fu{FPCROOT / "components/lazutils/lib" / lib}', f'-Fi{PORT / "inc"}']
     for s in SEARCH:
         args.append(f'-Fu{ROOT / s}')
         args.append(f'-Fi{ROOT / s}')
@@ -48,11 +55,15 @@ def main():
     ap.add_argument('--program', default='OC3Port.lpr')
     ap.add_argument('--decl-only', action='store_true', help='ignore port/game (type skeleton only)')
     ap.add_argument('--out', default=None, help='unit output directory name under .local/port')
+    ap.add_argument('--target', choices=sorted(TARGETS), default='win64')
     a = ap.parse_args()
-    global SEARCH
+    global SEARCH, TARGET
+    TARGET = a.target
     if a.decl_only:
         SEARCH = [x for x in SEARCH if x != 'port/game']
     unit_out = OUT / (a.out or ('units-decl' if a.decl_only else 'units'))
+    if TARGET != 'win64':
+        unit_out = unit_out.with_name(unit_out.name + '-' + TARGET)
     unit_out.mkdir(parents=True, exist_ok=True)
     if a.unit:
         cand = [p for s in SEARCH for p in (ROOT / s).glob(a.unit + '.pas')]
@@ -60,7 +71,7 @@ def main():
             sys.exit('unit not found: ' + a.unit)
         target, exe = cand[0], None
     else:
-        target, exe = PORT / a.program, OUT / 'bin'
+        target, exe = PORT / a.program, OUT / ('bin' if TARGET == 'win64' else 'bin-' + TARGET)
         exe.mkdir(parents=True, exist_ok=True)
     p = subprocess.run(fpc_args(target, unit_out, exe), capture_output=True, text=True, cwd=ROOT,
                        encoding='utf-8', errors='replace')

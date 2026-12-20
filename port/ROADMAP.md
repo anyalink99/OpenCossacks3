@@ -1,11 +1,24 @@
 # FPC port roadmap
 
 Goal: a working `Cossacks.exe` built with Free Pascal from this project's own Act 1 recovery (`decomp/`), behaving
-like the original game. First target `x86_64-win64`; `i386-win32` and Linux follow from the same sources.
+exactly like the original game. Main target `i386-win32`; `x86_64-win64` is kept compiling, and Linux follows
+from the same sources.
 
 ## Hard requirement: full compatibility with the original game
 
-The port must be interchangeable with the original `cossacks.exe`:
+The port must be interchangeable with the original `cossacks.exe`. A player who swaps the executable must not
+notice any change; better performance is the only allowed difference.
+
+- **Behaviour:** world simulation, unit and combat logic, AI, path finding, economy, morale, formations, weather
+  and day/night, scripts and missions, triggers, timings, and the random event order all match the original.
+- **Visuals:** the same frames: rendering order, shaders, lighting, shadows, water, terrain, effects, particles,
+  animation, camera, fog of war, the minimap, the interface layout, fonts, cursors and the video player.
+- **Audio:** the same sounds, music, voices, 3D positioning, volume, the events that trigger them, and their
+  timing.
+- **Interface and input:** the same menus, dialogs, hotkeys, mouse behaviour, selection, tooltips, localisation
+  and text rendering.
+- **Installation:** the same game folder, data files, mods, config and registry or profile locations, command
+  line, Steam integration (achievements, lobbies), and the same third-party DLLs where the original uses them.
 
 - **Data formats:** it reads and writes the same files byte for byte. That covers archives, maps, scenarios,
   config, profiles, saves and replays, and its own files must load in the original.
@@ -26,11 +39,15 @@ Consequences for every unit:
   `WideString`/UTF-16. Nothing is converted to UTF-8 there.
 - `Random` comes from `port/compat/OC3Random`: the Delphi 7 generator, checked against the game executable.
 - Floating point: the original simulation runs on the x87 FPU with 80-bit `Extended` and the Delphi control word
-  `$1332`. Bit-identical results therefore need an x87 target: **`i386-win32` is the compatibility build.**
-  `x86_64-win64` uses SSE2 and a 64-bit `Extended`, so it is a development and single-player build until the
-  simulation is shown to stay in sync there. All code must compile for both targets.
+  `$1332`. Bit-identical results therefore need an x87 target. **`i386-win32` is the main build**: it has
+  the same FPU, 4-byte pointers (so the data layouts match without extra work) and loads the same 32-bit DLLs
+  as the game folder (Steam API, OpenAL, Ogg Vorbis, FMOD). `x86_64-win64` uses SSE2 and a 64-bit
+  `Extended` and needs 64-bit DLLs. Until stage 8 it is a compile check only.
+- No "improvements": changing behaviour, rendering or timing to fix bugs or clean up code is out of scope. Keep
+  the original quirks. Performance work is allowed only when the output stays identical.
 - Compatibility gets its own tests (stage 6): round trips of the original files, playback of replays recorded
-  by the original, and simulation hashes per tick compared with the original.
+  by the original, simulation hashes per tick compared with the original, and frame and audio captures compared
+  side by side with the original on the same input (stage 7).
 
 Status legend: **done**, **in progress**, **next**, **later**.
 
