@@ -363,7 +363,7 @@ uses Math, OC3Random, OSWFileStream, OSWGeometry, OSWUtils, OSWApplicationFileIO
   XArrowBrush, XGroupDataViewer, XHighlight, OSWParticleFX, OSWFireFX, XTracerFX, OSWThorFX, OSWFountainFX, OSWTrail,
   OSWAtmosphere, OSWSpriteFX, OSWAnimatedSprite, XMiniMap, OSWGui, XPHDR, XHorizonRender, XLightPatterns, XStretchBrush,
   XProgressBarCollection, OSWMisc, OSWTexture, XSeason, XScenario, XMath, XLODActorLibrary, XLODActor,
-  XSkyDome, OSWLensFlare, OSWFileOSM, OSWOpenGL, XWaterField, XTopology, XPerformanceView;
+  XSkyDome, OSWLensFlare, OSWFileOSM, OSWOpenGL, XWaterField, XTopology, XPerformanceView, XTypes;
 
 const
   cXMathEpsilon: Single = 1e-5;   { XMath EPSILON 0x8F5CC4 (read through 0x8FC428; implementation-only there) }
@@ -874,7 +874,7 @@ begin
   D := FDeltaTime;
   N := FNewTime;
   FPrevMouseX := FMouseX;
-  FPrevMouseY := FMouseY; { PORT: the native code copies the 8 bytes at +$94 to +$9C }
+  FPrevMouseY := FMouseY; { native: one 8-byte copy +$94 -> +$9C }
   if FInvokeMouseMove or not OSWGeometry.Sub_004A3830(GetCamera.Sub_004CA428, FCameraPosition) then
   begin
     FInvokeMouseMove := True;
@@ -1855,6 +1855,7 @@ var
   rci: TRenderContextInfo;
   Samples: TOSWSoundSamples;
   J, Total: Integer;
+  SavedTime: Double;
   B: Boolean;
 begin
   Result := False;
@@ -1949,7 +1950,7 @@ begin
     end;
     if not ValueReader.Sub_00846C40(Stream, 'GameMapBegin') then
       Exit;
-    Stream.Read(FNewTime, 8); { PORT: native reads into a local at [ebp-$10]; NewTime is not changed }
+    Stream.Read(SavedTime, 8);   { native reads the saved time into a local ([ebp-$10]); NewTime is kept }
     FGameManager.SetPlayer(nil);
     FGameManager.Sub_00741258;
     FEditManager.Sub_0073D864;

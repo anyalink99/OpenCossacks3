@@ -145,7 +145,7 @@ type
   end;
 
   TXDecalCollection = class(TCollection)
-  private
+  public { read by XResource }
     FFileName: AnsiString;                                    { 18 }
     FMaterialLibraryInterface: TXMaterialLibraryInterface;    { 1C }
     FHeightField: TXHeightField;                              { 20 }

@@ -16,9 +16,8 @@ unit OSWAnimatedSprite;
   Streamed data: TSpriteAnimFrame / TSpriteAnimation / TOSWBAnimatedSpriteFX filer data (WriteToFiler /
   ReadFromFiler, versions 0 / 3 / 5) and the 'SpriteAnimations' binary property keep the game's order and types.
 
-  PORT notes:
-  - TOSWAnimatedSprite.Sub_004C9A0C (BuildList, 0x7EE0FC with the nested 0x7EE04C) is not ported yet: see the
-    stub. Everything else follows the game code. }
+  TOSWAnimatedSprite.Sub_004C9A0C (BuildList, 0x7EE0FC with the nested 0x7EE04C) is written from the disassembly
+  (the bundle body for it is not usable). }
 
 interface
 
@@ -1160,11 +1159,322 @@ begin
     (TSpriteAnimation(Sub_004C49A8(FAnimations, FAnimationIndex)).FCurrentFrame >= 0);
 end;
 
+{ 0x7EE0FC BuildList: one quad of the current animation frame; the nested routine 0x7EE04C maps an angle through
+  the AxisAlignedToCamAng ranges (x..y -> lerp z..w) }
 procedure TOSWAnimatedSprite.Sub_004C9A0C(var rci: TRenderContextInfo);
+
+  function MapAngle(Angle: Single): Single;
+  var
+    I: Integer;
+    V: TVector;
+    F: Single;
+  begin
+    Result := Angle;
+    if FField0122 = nil then
+      Exit;
+    for I := 0 to FField0122.Count - 1 do
+    begin
+      V := TVectorList(FField0122).Sub_004AA220(I);
+      if (Result >= V[0]) and (Result < V[1]) then
+      begin
+        if V[1] = V[0] then
+          F := 1
+        else
+          F := (Result - V[0]) / (V[1] - V[0]);
+        Result := Sub_004A2B6C(V[2], V[3], F);
+        Exit;
+      end;
+    end;
+  end;
+
+var
+  Anim: TSpriteAnimation;
+  Frame: TSpriteAnimFrame;
+  LibMat: TOSWLibMaterial;
+  HalfW, HalfH, U0, V0, U1, V1, Rot, Angle, T, A, Tmp: Single;
+  W, H, X0, Y0, X1, Y1, Cols: Integer;
+  Color, OldColor: TVector;
+  MV, M: TMatrix;
+  VX, VY, P1, P2, P3, P4, N, RelStart, RelEnd, Pos, D, Dir: TAffineVector;
+  Eul: TAffineVector;
+  OldFactor, OldUnits: Single;
+  OldOffsetFill, OldDepthTest, OldDepthWrite: Boolean;
 begin
-  // PORT: body missing (0x7EE0FC, 4146 bytes, with the nested routine 0x7EE04C): the quad of the current
-  // animation frame (texture rectangle from the frame or the FrameWidth/FrameHeight grid and the margins, size from
-  // PixelRatio, life colors, axis alignment, AxisAlignedToCamAng/Eul, polygon offset). Port it from the disassembly.
+  if (FAnimationIndex < 0) or (FAnimationIndex >= FAnimations.Count) then
+    Exit;
+  Anim := TSpriteAnimation(Sub_004C49A8(FAnimations, FAnimationIndex));
+  if Anim.FCurrentFrame < 0 then
+    Exit;
+  if (Anim.FDimensions = sfdManual) and (Anim.FFrames.Count > Anim.FCurrentFrame) then
+    Frame := TSpriteAnimFrame(Sub_004C49A8(Anim.FFrames, Anim.FCurrentFrame))
+  else
+    Frame := nil;
+  if not (((Anim.FCurrentFrame <= Anim.FEndFrame) and (Anim.FCurrentFrame >= Anim.FStartFrame) and
+    (Anim.FDimensions = sfdAuto)) or (Frame <> nil)) then
+    Exit;
+  LibMat := Anim.Sub_007ED758;
+  HalfH := 0.5;
+  HalfW := 0.5;
+  U0 := 0;
+  V0 := 0;
+  U1 := 0;
+  V1 := 0;
+  Rot := FRotation;
+  Angle := 0;
+  if LibMat <> nil then
+  begin
+    W := LibMat.FMaterial.Texture.FImage.GetWidth;
+    H := LibMat.FMaterial.Texture.FImage.GetHeight;
+    if W = 0 then
+      W := Anim.FImageWidth;
+    if H = 0 then
+      H := Anim.FImageHeight;
+    if Anim.FDimensions = sfdManual then
+    begin
+      X0 := Frame.FOffsetX;
+      Y0 := Frame.FOffsetY;
+      X1 := Frame.FWidth + X0 - 1;
+      Y1 := Frame.FHeight + Y0 - 1;
+    end
+    else
+    begin
+      if (W > 0) and (Anim.FFrameWidth > 0) and (H > 0) and (Anim.FFrameHeight > 0) then
+      begin
+        Cols := W div Anim.FFrameWidth;
+        X0 := (Anim.FCurrentFrame mod Cols) * Anim.FFrameWidth;
+        Y0 := (Anim.FCurrentFrame div Cols) * Anim.FFrameHeight;
+      end
+      else
+      begin
+        X0 := 0;
+        Y0 := 0;
+      end;
+      X1 := X0 + Anim.FFrameWidth - 1;
+      Y1 := Anim.FFrameHeight + Y0 - 1;
+      Inc(X0, Anim.FMargins.FLeft);
+      Inc(Y0, Anim.FMargins.FTop);
+      Dec(X1, Anim.FMargins.FRight);
+      Dec(Y1, Anim.FMargins.FBottom);
+    end;
+    if (W > 0) and (H > 0) and (X0 <> X1) and (Y0 <> Y1) then
+    begin
+      U0 := X0 / W;
+      V0 := 1 - Y1 / H;
+      U1 := X1 / W;
+      V1 := 1 - Y0 / H;
+      HalfW := (X1 - X0) * 0.5 / FPixelRatio;
+      HalfH := (Y1 - Y0) * 0.5 / FPixelRatio;
+    end;
+  end;
+  if FUseLifeColor then
+    Color := FLifeColor.FColor
+  else if LibMat <> nil then
+    Color := LibMat.FMaterial.FFrontProperties.FDiffuse.FColor;
+  if FLerpPosition then
+  begin
+    Sub_004A2504(FStartPosition, Position.AsAffineVector, RelStart);
+    Sub_004A2504(FEndPosition, Position.AsAffineVector, RelEnd);
+    Pos := NullVector;
+  end;
+  if (FStartTime > 0) and (FCurrTime - FBirthTime < FStartTime) then
+  begin
+    T := Sub_004A6410((FCurrTime - FBirthTime) / FStartTime, FStartPower);
+    Color := Sub_004A2DB0(FStartColor.FColor, Color, T);
+    if FLerpScale and (FStartScale <> 1) then
+    begin
+      HalfW := Sub_004A2B6C(HalfW * FStartScale, HalfW, T);
+      HalfH := Sub_004A2B6C(HalfH * FStartScale, HalfH, T);
+    end;
+    if FLerpRotation and (FStartRotation <> Rot) then
+      Rot := Sub_004A2B6C(FStartRotation, Rot, T);
+    if FLerpPosition then
+      Pos := Sub_004A2C00(RelStart, Pos, T);
+  end
+  else if (FEndTime > 0) and (FCurrTime - FBirthTime > FStartTime + FLifeTime) then
+  begin
+    T := Sub_004A6410((FCurrTime - (FBirthTime + FStartTime + FLifeTime)) / FEndTime, FEndPower);
+    Color := Sub_004A2DB0(Color, FEndColor.FColor, T);
+    if FLerpScale and (FEndScale <> 1) then
+    begin
+      HalfW := Sub_004A2B6C(HalfW, HalfW * FEndScale, T);
+      HalfH := Sub_004A2B6C(HalfH, HalfH * FEndScale, T);
+    end;
+    if FLerpRotation and (FEndRotation <> Rot) then
+      Rot := Sub_004A2B6C(Rot, FEndRotation, T);
+    if FLerpPosition then
+      Pos := Sub_004A2C00(Pos, RelEnd, T);
+  end;
+  if FAlphaTime > 0 then
+  begin
+    A := Sub_004A2B6C(FAlphaStartFactor, FAlphaEndFactor,
+      Sub_004A6410(Sub_004A6E64(FAlphaDelta, 0, 1), FAlphaPower));
+    Color[3] := Color[3] * A;
+  end;
+  Color[3] := Color[3] * FField0103;
+  glGetFloatv(GL_MODELVIEW_MATRIX, @MV);
+  if FAxisAligned then
+  begin
+    VX := NullVector;
+    VY := NullVector;
+    VX[FAxisAlignedX] := -HalfH * Scale.FCoords[1];
+    VX[FAxisAlignedY] := -HalfW * Scale.FCoords[2];
+    VY[FAxisAlignedX] := HalfH * Scale.FCoords[1];
+    VY[FAxisAlignedY] := HalfW * Scale.FCoords[2];
+    Sub_004A3648(VX, Scale.AsAffineVector);
+    Sub_004A3648(VY, Scale.AsAffineVector);
+    if FAxisAlignedToCamera then
+    begin
+      if FAxisAlignedToCamEul >= 0 then
+      begin
+        if Parent = nil then
+          M := FField0123
+        else
+          M := Sub_004CA154^;
+        Sub_004A5048(M);
+        Sub_004A70FC(M, Eul, TEulerOrder(Byte(FAxisAlignedToCamEul)));
+        Angle := MapAngle(Sub_004A6520(Eul[FAxisAlignedToCamDir]));
+      end
+      else
+      begin
+        Sub_004A2520(PAffineVector(@rci.cameraPosition)^, Sub_004A215C(FField0123[3]), D);
+        if Parent = nil then
+          Dir := Sub_004A215C(Sub_004A34A0(FField0123[FAxisAlignedToCamDir]))
+        else
+          Dir := Sub_004A215C(Sub_004A34A0(Sub_004CA154^[FAxisAlignedToCamDir]));
+        if Sub_004A3858(D, NullVector) then
+          D := Dir;
+        Angle := Sub_004A6520(Sub_004A67B8(Sub_004A6E64(Sub_004A3528(D, Dir), -1, 1)));
+        Angle := MapAngle(Angle);
+      end;
+    end;
+  end
+  else
+  begin
+    VX[0] := MV[0][0];
+    VY[0] := MV[0][1];
+    VX[1] := MV[1][0];
+    VY[1] := MV[1][1];
+    VX[2] := MV[2][0];
+    VY[2] := MV[2][1];
+    Sub_004A35D4(VX, Sub_004A31FC(VX) * HalfW);
+    Sub_004A35D4(VY, Sub_004A31FC(VY) * HalfH);
+  end;
+  if FMirrorU then
+  begin
+    Tmp := U0;
+    U0 := U1;
+    U1 := Tmp;
+  end;
+  if FMirrorV then
+  begin
+    Tmp := V0;
+    V0 := V1;
+    V1 := Tmp;
+  end;
+  if (LibMat <> nil) and not rci.ignoreMaterials then
+  begin
+    LibMat.Sub_004F00DC(rci);
+    if 2 in rci.GLStates.SpecialTags then
+      LibMat.FShaderTexEx.Sub_004EEC6C(rci);
+  end;
+  if FNoZWrite then
+  begin
+    OldDepthWrite := rci.GLStates.DepthWriteMask;
+    rci.GLStates.Sub_0088FAF8(False);
+  end;
+  if FNoZTest then
+  begin
+    OldDepthTest := stDepthTest in rci.GLStates.States;
+    rci.GLStates.Sub_0088F148(stDepthTest);
+  end;
+  glGetFloatv(GL_CURRENT_COLOR, @OldColor);
+  if stLighting in rci.GLStates.States then
+  begin
+    rci.GLStates.Sub_0088F650(GL_FRONT_AND_BACK, Color);
+    rci.GLStates.Sub_0088F5C0(GL_FRONT_AND_BACK, Color);
+  end
+  else
+    glColor4fv(@Color);
+  if (Rot <> 0) or (Angle <> 0) or FLerpPosition then
+  begin
+    glMatrixMode(GL_MODELVIEW);
+    glPushMatrix;
+  end;
+  if FLerpAround then
+  begin
+    if Rot <> 0 then
+      glRotatef(Rot, MV[0][2], MV[1][2], MV[2][2]);
+    if FLerpPosition then
+      glTranslatef(Pos[0], Pos[1], Pos[2]);
+  end
+  else
+  begin
+    if FLerpPosition then
+      glTranslatef(Pos[0], Pos[1], Pos[2]);
+    if Rot <> 0 then
+      glRotatef(Rot, MV[0][2], MV[1][2], MV[2][2]);
+  end;
+  if Angle <> 0 then
+    glRotatef(Angle, FAxisAlignedToCamRot[0], FAxisAlignedToCamRot[1], FAxisAlignedToCamRot[2]);
+  if FAxisAligned then
+  begin
+    Sub_004A2144(P1, VX[0], VY[1], VY[2]);
+    Sub_004A2144(P2, VX[0], VX[1], VX[2]);
+    Sub_004A2144(P3, VY[0], VX[1], VX[2]);
+    Sub_004A2144(P4, VY[0], VY[1], VY[2]);
+  end
+  else
+  begin
+    Sub_004A2144(P1, VX[0] + VY[0], VX[1] + VY[1], VX[2] + VY[2]);
+    Sub_004A2144(P2, -VX[0] + VY[0], -VX[1] + VY[1], -VX[2] + VY[2]);
+    Sub_004A2144(P3, -VX[0] - VY[0], -VX[1] - VY[1], -VX[2] - VY[2]);
+    Sub_004A2144(P4, VX[0] - VY[0], VX[1] - VY[1], VX[2] - VY[2]);
+  end;
+  Sub_004A569C(P1, P2, P3, N);
+  if FPolygonOffsetFactor + FPolygonOffsetUnits <> 0 then
+  begin
+    OldFactor := rci.GLStates.FPolygonOffsetFactor;
+    OldUnits := rci.GLStates.FPolygonOffsetUnits;
+    OldOffsetFill := stPolygonOffsetFill in rci.GLStates.States;
+    rci.GLStates.Sub_0088EF90(stPolygonOffsetFill);
+    rci.GLStates.Sub_0088FC48(FPolygonOffsetFactor, FPolygonOffsetUnits);
+  end;
+  glBegin(GL_QUADS);
+  glTexCoord2f(U1, V1);
+  glNormal3fv(@N);
+  glVertex3fv(@P1);
+  glTexCoord2f(U0, V1);
+  glNormal3fv(@N);
+  glVertex3fv(@P2);
+  glTexCoord2f(U0, V0);
+  glNormal3fv(@N);
+  glVertex3fv(@P3);
+  glTexCoord2f(U1, V0);
+  glNormal3fv(@N);
+  glVertex3fv(@P4);
+  glEnd;
+  if FPolygonOffsetFactor + FPolygonOffsetUnits <> 0 then
+  begin
+    rci.GLStates.Sub_0088FC48(OldFactor, OldUnits);
+    rci.GLStates.Sub_0088F0E0(stPolygonOffsetFill, OldOffsetFill);
+  end;
+  if (Rot <> 0) or (Angle <> 0) or FLerpPosition then
+    glPopMatrix;
+  glColor4fv(@OldColor);
+  if FNoZTest then
+    rci.GLStates.Sub_0088F0E0(stDepthTest, OldDepthTest);
+  if FNoZWrite then
+    rci.GLStates.Sub_0088FAF8(OldDepthWrite);
+  if LibMat <> nil then
+  begin
+    if not rci.ignoreMaterials then
+    begin
+      if 2 in rci.GLStates.SpecialTags then
+        LibMat.FShaderTexEx.Sub_004EECC8(rci);
+      LibMat.Sub_004F025C(rci);
+    end;
+    glTexEnvi(GL_TEXTURE_ENV, GL_TEXTURE_ENV_MODE, GL_MODULATE);
+  end;
 end;
 
 procedure TOSWAnimatedSprite.Sub_00890850(const ProgressTime: TProgressTimes);

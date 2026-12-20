@@ -162,24 +162,22 @@ implementation
 uses
   Math, Graphics, OSWXOpenGL, OSWCrossPlatform, OSWState, OSWGraphics, OSWApplicationFileIO, OSWSerializer, DDS,
   XRenderer, XTerrain, XHeightField, XSpacePartition, XHorizonRender, XShadowMap, XColorTable, XFOWRender,
-  XProject, XPlayer, XGameObject;
+  XProject, XPlayer, XGameObject, XEnvironment, XWater, XWaterShader;
 
 type
   { The native routines index the shared 32-bit view quads of the height field and the space partition. }
   PXMiniMapQuad = ^TXMiniMapQuad;
 
-{ PORT: TXRenderTree.FEnvironment is a TXEnvironment (not ported yet, XMiniMap.needs.json); its colour table is the
-  field at +$A8 of the native object. }
+{ the colour table of the render tree's environment (TXEnvironment +A8) }
 function EnvironmentColorTable(Env: TObject): TXColorTableInterface;
 begin
-  Result := TXColorTableInterface(PPointer(PtrUInt(Env) + $A8)^);   // PORT: 32-bit native offset
+  Result := TXEnvironment(Env).FColorTableInterface;
 end;
 
-{ PORT: TXTerrain.FE0 is the TXWaterManager (not ported yet, XMiniMap.needs.json); the routines set the Boolean
-  at +$170 of the object at +$10 of the water manager. }
+{ the water shader of the terrain's water manager must recreate its reflection texture (+170) }
 procedure SetWaterFlag(Terrain: TXTerrain);
 begin
-  PBoolean(PtrUInt(PPointer(PtrUInt(Terrain.FE0) + $10)^) + $170)^ := True;   // PORT: 32-bit native offsets
+  TXWaterShader(TXWaterManager(Terrain.FE0).Shader).Member1117 := True;
 end;
 
 function RenderTreeOf(M: TXMiniMap): TXRenderTree; inline;

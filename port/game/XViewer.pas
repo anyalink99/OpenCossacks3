@@ -2,7 +2,7 @@ unit XViewer;
 {$I oc3.inc}
 
 { r22: TXViewer (native size >= $BC, ancestor TComponent). Translated from this repository's decomp/ recovery and the
-  game binary. OSWFullScreenViewer / OSWWin32Viewer are still PORT: TODO stubs. }
+  game binary. }
 
 interface
 
@@ -14,7 +14,7 @@ type
   TXViewerMode = (vmNone, vmWindow, vmFullScreen, vmMemory);
 
   TXViewer = class(TComponent)
-  public   { PORT: fields read by other units }
+  public   { fields read by other units }
     FFullScreen: TOSWFullScreenViewer;           { 30 }
     FSceneViewer: TOSWSceneViewer;               { 34 }
     FMemoryViewer: TOSWMemoryViewer;             { 38 }
@@ -151,9 +151,6 @@ type
     property OnMouseLeave: TNotifyEvent read GetOnMouseLeave write SetOnMouseLeave;
     property OnMouseEnter: TNotifyEvent read GetOnMouseEnter write SetOnMouseEnter;
   end;
-
-var
-  GTextureFilteringQuality: Byte;  { native slot 0x8FC60C target; PORT: TODO owner per data_owners.md }
 
 implementation
 
@@ -423,7 +420,7 @@ end;
 
 procedure TXViewer.SetAfterRender(const Value: TNotifyEvent);
 begin
-  FSceneViewer.SetAfterRender(Value);  { PORT: TODO verify targets of 0x57CB24 }
+  FSceneViewer.SetAfterRender(Value);
   FFullScreen.AfterRender := Value;
 end;
 
@@ -550,7 +547,7 @@ end;
 procedure TXViewer.Sub_0057D060;
 begin
   if FMode = 1 then
-    FSceneViewer.Invalidate   { PORT: native virtual +7C of TWinControl (Invalidate) }
+    FSceneViewer.Invalidate   { native virtual +7C of TWinControl }
   else if FMode = 2 then
     FFullScreen.Sub_0057AFFC;
 end;
@@ -638,7 +635,7 @@ end;
 
 procedure TXViewer.SetTextureFilteringQuality(A: Byte);
 begin
-  GTextureFilteringQuality := A;
+  OSWTexture.Var_008F5AAC := A;   { through the slot 0x8FC60C }
 end;
 
 procedure TXViewer.Sub_0057D330(A: TOSWAntiAliasing);
@@ -655,7 +652,7 @@ begin
   FAntiAliasing := Byte(A);
 end;
 
-function TXViewer.GetTextureFilteringQuality: Byte; begin Result := GTextureFilteringQuality; end;
+function TXViewer.GetTextureFilteringQuality: Byte; begin Result := OSWTexture.Var_008F5AAC; end;
 function TXViewer.Sub_0057D3A8: Byte; begin Result := FAntiAliasing; end;
 
 procedure TXViewer.Sub_0057D3B0(P: TOSWBaseSceneObject);

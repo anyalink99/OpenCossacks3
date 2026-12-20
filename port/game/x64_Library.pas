@@ -31,6 +31,7 @@ type
     Registers: Byte;
   end;
 
+{$A-}  { native layout: FPrefixes at +09, InstanceSize $19 (X64_Command/X64_InstrStream read these offsets) }
   TX64_Mnemonic = class(TObject)
   public
     FParent: TX64_LibMnemonics;                  { 04 }
@@ -44,6 +45,7 @@ type
     destructor Destroy; override;                                       { 0x522228 }
     function Sub_00522250(const Text: AnsiString): Boolean;             { parse the description }
   end;
+{$A+}
 
   TX64_LibMnemonics = class(TObject)
   public

@@ -76,9 +76,7 @@ begin
   FRefCount := 0;
   FOwner := AOwner;
   FItems := TPersistentObjectList.Create;
-  FMeshObjects := TMeshObjectList.Create;        { PORT: 0x4FAC98 CreateOwned(AMeshOwner) }
-  FMeshObjects.FOwner := AMeshOwner;
-  FMeshObjects.FCachedMorphCount := -1;
+  FMeshObjects := TMeshObjectList.CreateOwned(TOSWBaseMesh(AMeshOwner));   { 0x4FAC98: the owner need not be a mesh }
   FName := AName;
   FVertices := nil;
   FNormals := nil;
@@ -204,14 +202,21 @@ begin
 end;
 
 procedure TXMeshObjectsLibrary.Sub_0055B954(var rci: TRenderContextInfo);
+var
+  I: Integer;
 begin
-  { PORT: TODO 0x55B954: for every pass call its VMT slot 0x9C(rci); the pass class is not identified yet
-    (no ported unit adds passes). }
+  { 0x55B954: VMT slot 39 (DoApplyDrawArrays) of every pass }
+  for I := 0 to FPasses.Count - 1 do
+    TOSWObjectEffect(FPasses.List^[I]).Sub_004CCB60(rci);
 end;
 
 procedure TXMeshObjectsLibrary.Sub_0055B988(var rci: TRenderContextInfo);
+var
+  I: Integer;
 begin
-  { PORT: TODO 0x55B988: for every pass call its VMT slot 0xA0(rci) (see 0x55B954). }
+  { 0x55B988: VMT slot 40 (DoUnApplyDrawArrays) of every pass }
+  for I := 0 to FPasses.Count - 1 do
+    TOSWObjectEffect(FPasses.List^[I]).Sub_004CCB64(rci);
 end;
 
 initialization

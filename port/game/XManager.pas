@@ -12,6 +12,7 @@ uses Classes, Types, Controls, OSWMisc, OSWPersistentClasses, OSWVectorTypes, XC
 
 type
   TXManagerVector2 = array[0..1] of Single;   { X, Z pair passed by address (0x7414A8, 0x7414D4, 0x74209C) }
+  PXManagerVector2 = ^TXManagerVector2;
 
   TXEditManager = class(TObject)
   public { t5: FField0164 read by XDScriptGameObject }
@@ -66,7 +67,9 @@ type
     FField0098: Integer; { 98 }
     FField009C: Integer; { 9C }
     FField00A0: Integer; { A0 }
-    FField00A4: array[0..8] of Integer; { A4 }
+    FField00A4: TAffineVector; { A4 }
+    FField00B0: TAffineVector; { B0 }
+    FField00BC: TAffineVector; { BC }
     FField00C8: TAffineVector; { C8 }
     FField00D4: Byte; { D4 stretch-brush state }
     FField0261: TAffineVector; { D8 }
@@ -127,16 +130,17 @@ type
     procedure SetPlayer(Value: TObject);                                       { 0x740878 }
     procedure SetDirectPlayer(Value: TObject);                                 { 0x7408E4 }
     function GetGroups: TObject;                                               { 0x74093C }
-    function Sub_0073EFCC: TObject;                                            { PORT: not yet ported }
+    procedure Sub_0073EFCC(var Value: Single; X, Y: Single);                   { height callback of the brushes }
     procedure Sub_0073EFF0;
     procedure Sub_0073F45C;
     procedure Sub_0073F868;
-    procedure Sub_0073F8F8;
-    function Sub_0073FA38(AMode: Integer; const AFrom, ATo: TAffineVector; var AObject: TObject;
-      var AHit: TAffineVector): Boolean;
-    procedure Sub_0073FC60(AGroups: TObject);
+    function Sub_0073FA38(AList: TPersistentObjectList; const AFrom, ATo: TAffineVector; var AObject: TObject;
+      var AHit: TAffineVector): Boolean; overload;                              { ray pick (nested 0x73F8F8) }
+    function Sub_0073FA38(AList: PtrInt; const AFrom, ATo: TAffineVector; var AObject: TObject;
+      var AHit: TAffineVector): Boolean; overload;                              { AList = 0 (nil) callers }
+    procedure Sub_0073FC60(AGroups: TXStretchGroupCollection);
     procedure Sub_0073FD54;
-    function Sub_00740AB8(Sender: TObject; const DeltaTime, NewTime: Double): Integer; { progress }
+    procedure Sub_00740AB8(Sender: TObject; const DeltaTime, NewTime: Double); { progress }
     procedure Sub_00741258;                                                    { reset }
     function Sub_007413D0: Byte;
     procedure Sub_007413D4(Value: Byte);
@@ -168,14 +172,14 @@ type
     function GetStretchBrush: TXStretchBrush;                                  { 0x742070 render tree +138 }
     function Sub_00742094: Byte;
     procedure Sub_0074209C(const P: TXManagerVector2; A, B: Integer);
-    procedure Sub_007420D8;
+    procedure Sub_007420D8(const P: TXManagerVector2; X, Y: Integer);           { P unused (as native) }
     procedure Sub_007422B8(Value: Byte);
     procedure Sub_007422CC;
     procedure Sub_007422D0;
     function Sub_007424B8: Boolean;                                            { GetIsMouseNavigationMode }
     procedure SetCameraControlMode(Value: Byte);                               { 0x7424C0 }
     procedure SetFormationSLogic(Value: TXFormationLogicBase);                 { 0x7424FC }
-    procedure Sub_00742518;
+    procedure Sub_00742518(Value: Byte);                                       { begin the selection rectangle (mode) }
     procedure Sub_007425E0;                                                    { begin update }
     procedure Sub_00742600;                                                    { end update }
     procedure Sub_00742628(Clear: Boolean);
@@ -192,9 +196,18 @@ type
     property FField108: TObject read FPlayer;
   end;
 
+{ standalone form used by the script layer (XDScriptProject 0x6AE538) }
+procedure Sub_00742518(GM: TXGameManager; Value: Byte);
+
 implementation
 
-uses OSWGeometry, OSWScene, XProject, XPlayer, XRenderer, XCamera, XSelectionBrush, GameUnit214;
+uses OSWGeometry, OSWScene, XProject, XPlayer, XRenderer, XCamera, XSelectionBrush, GameUnit214, XTerrain,
+  XArrowBrush, GameUnit245, XButton;
+
+procedure Sub_00742518(GM: TXGameManager; Value: Byte);
+begin
+  GM.Sub_00742518(Value);
+end;
 
 { TXEditManager }
 
@@ -459,10 +472,9 @@ begin
     Result := nil;
 end;
 
-function TXGameManager.Sub_0073EFCC: TObject;
+procedure TXGameManager.Sub_0073EFCC(var Value: Single; X, Y: Single);
 begin
-  // PORT: not yet ported (0x73EFCC: height callback of the brushes)
-  Result := nil;
+  Value := TXTerrain(GetTerrain).Sub_0080FFE0(X, Y);
 end;
 
 procedure TXGameManager.Sub_0073EFF0;
@@ -476,8 +488,17 @@ begin
 end;
 
 procedure TXGameManager.Sub_0073F868;
+var
+  V: TAffineVector;
 begin
-  // PORT: not yet ported (0x73F868: update the arrow brush)
+  if GetArrowBrush = nil then
+    Exit;
+  TXArrowBrush(GetArrowBrush).FStartPoint.Sub_00890D00(FField0078);
+  TXArrowBrush(GetArrowBrush).FEndPoint.Sub_00890D00(FField0084);
+  GameUnit245.Sub_005F2C64(FPickedObjects.FObjects, V);
+  TXArrowBrush(GetArrowBrush).FField0757.Sub_00890D00(V);
+  V := TXArrowBrush(GetArrowBrush).FStartPoint.Sub_00890D28;
+  TXArrowBrush(GetArrowBrush).FField0763.Sub_00890D00(V);
 end;
 
 procedure TXGameManager.Sub_0073F8F8;
@@ -712,7 +733,10 @@ end;
 
 procedure TXGameManager.Sub_00742010(A: TObject);
 begin
-  // PORT: not yet ported (0x742010: class test against 0x57D4EC, then SetGUICommand(A +$0C))
+  TXProject(FProject).GetScene.Sub_004CFEDC;
+  if (A is TXButton) and (TXButton(A).Tag <> 0) then
+    SetGUICommand(TXCmd(TXButton(A).Tag));   { button +0C (Tag) holds its command }
+  TXProject(FProject).GetScene.Sub_004CFEE0;
 end;
 
 procedure TXGameManager.Sub_00742054(Node: TObject);
@@ -793,9 +817,30 @@ begin
   FField0829 := Value;
 end;
 
-procedure TXGameManager.Sub_00742518;
+procedure TXGameManager.Sub_00742518(Value: Byte);
+var
+  P: TXProject;
 begin
-  // PORT: not yet ported (0x742518)
+  if Sub_007415A0(3) then
+    Exit;
+  Sub_00742890(True);
+  if Value = 0 then
+    Exit;
+  SetGUICommand(nil);
+  Sub_007425E0;
+  FField0600 := Value;
+  Sub_007413D4(1);
+  Sub_007413E8;
+  P := TXProject(FProject);
+  FField000C := P.FMouse.DownPos.X;
+  FField0010 := P.FMouse.DownPos.Y;
+  FField0014 := P.FMouse.DownPos.X;
+  FField0018 := P.FMouse.DownPos.Y;
+  if not FRestrictSelection then
+  begin
+    FField001C := P.Sub_00716420(P.FMouse.DownPos.X, P.FMouse.DownPos.Y);
+    FField0028 := P.Sub_00716420(P.FMouse.DownPos.X, P.FMouse.DownPos.Y);
+  end;
 end;
 
 procedure TXGameManager.Sub_007425E0;
@@ -831,7 +876,7 @@ end;
 
 procedure TXGameManager.Sub_00742674;
 begin
-  // PORT: not yet ported (0x742674)
+  GetGuiBaseControl.Sub_0076FECC;
 end;
 
 procedure TXGameManager.Sub_00742688;
@@ -841,7 +886,24 @@ end;
 
 procedure TXGameManager.Sub_00742890(Clear: Boolean);
 begin
-  // PORT: not yet ported (0x742890)
+  if Sub_007415A0(2) then
+  begin
+    FField00D4 := 0;
+    GetStretchBrush.Sub_00795CCC(False);
+    Sub_0074155C(2);
+    FCommandMode := 0;
+    if Clear then
+      FActiveCommand := nil;
+  end;
+  if Sub_007415A0(1) then
+  begin
+    FField00D4 := 0;
+    TOSWBaseSceneObject(GetArrowBrush).SetVisible(False);   { VMT +38 }
+    Sub_0074155C(1);
+    FCommandMode := 0;
+    if Clear then
+      FActiveCommand := nil;
+  end;
 end;
 
 procedure TXGameManager.Sub_00742918;

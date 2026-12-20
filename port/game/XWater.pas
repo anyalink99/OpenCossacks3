@@ -8,8 +8,7 @@ unit XWater;
   shader, collects the reflection render objects of the render tree by quality and renders through the GL state
   cache. No RTTI exists for these classes: the layout follows the installed code of decomp/game-g/cossacks.exe;
   bodies are from this repository's decomp/ recovery carriers, checked against the disassembly. Native 32-bit
-  offsets are comments. The render tree of the map is not ported: its fields are read through native offsets
-  (valid for the i386 build only, marked PORT).
+  offsets are comments.
   Saves: Sub_0085203C / Sub_00852068 write/read the index of the current water kind (32-bit). }
 
 interface
@@ -111,7 +110,7 @@ type
 
   { 0x851A40, size 0x20: the water of a map }
   TXWaterManager = class(TObject)
-  public   { PORT: fields read by other units }
+  public   { fields read by other units }
     FField04: Byte;                              { 04 Quality (TXWaterReflectionMode) }
     Collection: TXWaterCollection;               { 08 }
     Current: TXWaterItem;                        { 0C }
@@ -155,22 +154,17 @@ var
 
 implementation
 
-uses OSWState, OSWScene, OSWApplicationFileIO, XMap, XTerrainData, XHorizonRender, XRenderPool, XShadowMap;
+uses OSWState, OSWScene, OSWApplicationFileIO, XMap, XTerrainData, XHorizonRender, XRenderPool, XShadowMap,
+  XRenderer, XTerrain;
 
-{ PORT: native i386 offsets inside the not ported render tree / terrain of the map }
-function FObj(O: TObject; Ofs: Integer): TObject; inline;
+function RenderTree(AMap: TObject): TXRenderTree; inline;
 begin
-  Result := TObject(PPointer(PByte(O) + Ofs)^);
-end;
-
-function RenderTree(AMap: TObject): TObject; inline;
-begin
-  Result := XMap.TXMap(AMap).Sub_00739BD8;
+  Result := TXRenderTree(XMap.TXMap(AMap).Sub_00739BD8);
 end;
 
 function TerrainData(AMap: TObject): TXTerrainData; inline;
 begin
-  Result := TXTerrainData(FObj(XMap.TXMap(AMap).Sub_00739BF8, $C8));   // PORT: TXTerrain +$C8
+  Result := TXTerrain(XMap.TXMap(AMap).Sub_00739BF8).FC8;
 end;
 
 { ---------------------------------------------------------------- TXWaterItem }
@@ -567,32 +561,45 @@ procedure TXWaterManager.Sub_00851D44(AMap: TObject);
 begin
   Map := AMap;
   if Map <> nil then
-    Shader.LightShader := TOSWShader(FObj(FObj(RenderTree(Map), $C4), $190))  // PORT: render tree +$C4 -> +$190
+    Shader.LightShader := TOSWShader(RenderTree(Map).FShadowMap.FLightShader)
   else
     Shader.LightShader := nil;
   Sub_00851D84;
 end;
 
 procedure TXWaterManager.Sub_00851D84;
-const
-  { PORT: render tree offsets of the reflection objects, by quality }
-  cHigh: array[0..2] of Integer = ($B8, $B4, $B0);
-  cUltra: array[0..11] of Integer = ($B8, $B4, $B0, $FC, $100, $104, $F8, $108, $10C, $F4, $110, $114);
 var
-  I: Integer;
+  RT: TXRenderTree;
 begin
   if Map = nil then
     Exit;
   Shader.Sub_00857870;
+  RT := RenderTree(Map);
+  { the reflected objects of the render tree, by quality }
   case FField04 of
     0, 1:
-      Shader.Sub_00857864(FObj(RenderTree(Map), $B8));
+      Shader.Sub_00857864(RT.FEnvironment);
     2:
-      for I := 0 to High(cHigh) do
-        Shader.Sub_00857864(FObj(RenderTree(Map), cHigh[I]));
+      begin
+        Shader.Sub_00857864(RT.FEnvironment);
+        Shader.Sub_00857864(RT.FTerrain);
+        Shader.Sub_00857864(RT.FSpacePartition);
+      end;
     3:
-      for I := 0 to High(cUltra) do
-        Shader.Sub_00857864(FObj(RenderTree(Map), cUltra[I]));
+      begin
+        Shader.Sub_00857864(RT.FEnvironment);
+        Shader.Sub_00857864(RT.FTerrain);
+        Shader.Sub_00857864(RT.FSpacePartition);
+        Shader.Sub_00857864(RT.FTracerFXRenderer);
+        Shader.Sub_00857864(RT.FThorFXRenderer);
+        Shader.Sub_00857864(RT.FFountainFXRenderer);
+        Shader.Sub_00857864(RT.FFireFXRenderer);
+        Shader.Sub_00857864(RT.FTrailFXRenderer);
+        Shader.Sub_00857864(RT.FAtmosphereFXRenderer);
+        Shader.Sub_00857864(RT.FPerlinFXRenderer);
+        Shader.Sub_00857864(RT.FSpriteFXRenderer);
+        Shader.Sub_00857864(RT.FAnimatedSpriteFXRenderer);
+      end;
   end;
 end;
 
@@ -641,15 +648,15 @@ end;
 
 procedure TXWaterManager.Sub_008520A8(Sender: TObject; var rci: TRenderContextInfo);
 var
-  RT: TObject;
+  RT: TXRenderTree;
 begin
   if Shader.FShaderActive then
     Exit;
   if Map <> nil then
     G008FAB90.Plane[1] := TerrainData(Map).Sub_0082F060;
   Shader.Member1118 := G008FAB90;
-  if (Map <> nil) and PBoolean(PByte(FObj(RenderTree(Map), $144)) + $104)^ then  // PORT: render tree +$144 horizon
-    Shader.Member1119 := TXHorizonRender(FObj(RenderTree(Map), $144)).Sub_00777CD0
+  if (Map <> nil) and RenderTree(Map).FHorizonRender.FEnabled then
+    Shader.Member1119 := RenderTree(Map).FHorizonRender.Sub_00777CD0
   else
     Shader.Member1119 := TOSWScene(rci.scene).FCurrentGLCamera.FDepthOfView;
   if (Map <> nil) and (Current <> nil) and Current.FHeightMapEnable then
@@ -666,7 +673,7 @@ begin
   if (Map <> nil) and (Current <> nil) and Current.FShadowMapEnable then
   begin
     RT := RenderTree(Map);
-    Shader.ShadowMap := TXShadowMap(FObj(RT, $C4));                      // PORT: render tree +$C4
+    Shader.ShadowMap := RT.FShadowMap;
   end
   else
     Shader.ShadowMap := nil;

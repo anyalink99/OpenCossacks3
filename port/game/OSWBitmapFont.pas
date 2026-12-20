@@ -4,8 +4,7 @@ unit OSWBitmapFont;
 { Bitmap fonts with %tag(arg)% markup (style, color, href/h links) and the flat text scene object. Ported from this
   repository's decomp/ recovery (port/decl layout of TFontFamily / TFontFamilyMember) and the disassembly of the
   game binary (image base $400000): class layouts from the native VMTs/RTTI (TOSWCustomBitmapFont $54,
-  TOSWFlatText $BC), every routine checked against its code.
-  PORT: TODO not yet compile-checked (save point); see .local/port/handoff/q3.md. }
+  TOSWFlatText $BC), every routine checked against its code. }
 
 interface
 

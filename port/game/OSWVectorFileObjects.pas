@@ -425,15 +425,15 @@ type
     procedure Sub_004FC21C(BlendFrame, Frame: Integer; T: Single; var rci: TRenderContextInfo);
     procedure Sub_004FC2E4(BlendFrame1, BlendFrame2, Frame1, Frame2: Integer; Delta, T: Single;
       var rci: TRenderContextInfo);
-    procedure Sub_004FC3E0(BlendFrame, Frame: Integer; T: Single; M: PMatrix; AVertices, ANormals, ATexCoords: Pointer;
-      ACount: Integer; var rci: TRenderContextInfo);
+    procedure Sub_004FC3E0(BlendFrame, Frame: Integer; T: Single; M: PMatrix; AVertices, ANormals, ATexCoords: PAffineVectorArray;
+      var ACount: Integer; var rci: TRenderContextInfo);
     procedure Sub_004FC468(BlendFrame1, BlendFrame2, Frame1, Frame2: Integer; Delta, T: Single; M: PMatrix;
-      AVertices, ANormals, ATexCoords: Pointer; ACount: Integer; var rci: TRenderContextInfo);
+      AVertices, ANormals, ATexCoords: PAffineVectorArray; var ACount: Integer; var rci: TRenderContextInfo);
     procedure Sub_004FC528(var rci: TRenderContextInfo);                  { render with FBoneMatrices }
     procedure Sub_004FCAB0(var rci: TRenderContextInfo);
     procedure Sub_004FD314(var rci: TRenderContextInfo);
     procedure Sub_004FE168(var rci: TRenderContextInfo);
-    procedure Sub_004FF2F0(M: PMatrix; AVertices, ANormals, ATexCoords: Pointer; ACount: Integer;
+    procedure Sub_004FF2F0(M: PMatrix; AVertices, ANormals, ATexCoords: PAffineVectorArray; var ACount: Integer;
       var rci: TRenderContextInfo);
     procedure Sub_004FF680(Frame: Integer; var rci: TRenderContextInfo);
     procedure Sub_004FFC78(Frame: Integer; var rci: TRenderContextInfo);
@@ -443,10 +443,10 @@ type
     procedure Sub_005022EC(Frame: Integer; var rci: TRenderContextInfo; Compile: Boolean);
     procedure Sub_005034D8(Frame1, Frame2: Integer; Delta: Single; var rci: TRenderContextInfo);
     procedure Sub_00504308(Frame1, Frame2: Integer; Delta: Single; var rci: TRenderContextInfo);
-    procedure Sub_00505458(Frame: Integer; M: PMatrix; AVertices, ANormals, ATexCoords: Pointer; ACount: Integer;
+    procedure Sub_00505458(Frame: Integer; M: PMatrix; AVertices, ANormals, ATexCoords: PAffineVectorArray; var ACount: Integer;
       var rci: TRenderContextInfo);
     procedure Sub_00505828(Frame1, Frame2: Integer; Delta: Single; M: PMatrix; AVertices, ANormals,
-      ATexCoords: Pointer; ACount: Integer; var rci: TRenderContextInfo);
+      ATexCoords: PAffineVectorArray; var ACount: Integer; var rci: TRenderContextInfo);
     procedure Sub_00505CFC;                                               { free FBoneMatrices }
     procedure Sub_00505D18;                                               { free the GetMem blocks }
     procedure Sub_00505D7C(VertexID, WeightIndex, BoneID: Integer; Weight: Single); { AddWeightedBone }
@@ -651,6 +651,10 @@ var
   { 0x8F5C74 / 0x8F5C78: counters of the blended skinned renders }
   G008F5C74: Integer;
   G008F5C78: Integer;
+  { 0x8F5C70 / 0x8F5C7C: counters of the pooled skinned renders and their bones }
+  G008F5C70: Integer;
+  G008F5C6C: Integer;
+  G008F5C7C: Integer;
   { 0x8F5C8C: the render group id of BuildList (initial 1) }
   vNextRenderGroupID: Integer = 1;
   { 0x902EE8 }
@@ -4476,8 +4480,8 @@ begin
     GetMem(NewVBW, FVerticeBoneWeightCapacity * SizeOf(Pointer));
     NewVBW^[0] := AllocMem(N * SizeOf(TVertexBoneWeight));
     for I := 1 to FVerticeBoneWeightCapacity - 1 do
-      NewVBW^[I] := PVertexBoneWeightArray(PtrInt(NewVBW^[0]) +
-        PtrInt(I * SizeOf(TVertexBoneWeight) * FBonesPerVertex));
+      NewVBW^[I] := PVertexBoneWeightArray(PtrUInt(NewVBW^[0]) +
+        PtrUInt(I * SizeOf(TVertexBoneWeight) * FBonesPerVertex));
     N := FLastVerticeBoneWeightCount;
     if FVerticeBoneWeightCount < N then
       N := FVerticeBoneWeightCount;
@@ -4810,7 +4814,7 @@ end;
 
 { 0x4FC3E0 }
 procedure TSkinnedMeshObject.Sub_004FC3E0(BlendFrame, Frame: Integer; T: Single; M: PMatrix; AVertices, ANormals,
-  ATexCoords: Pointer; ACount: Integer; var rci: TRenderContextInfo);
+  ATexCoords: PAffineVectorArray; var ACount: Integer; var rci: TRenderContextInfo);
 var
   I: Integer;
 begin
@@ -4824,7 +4828,7 @@ end;
 
 { 0x4FC468 }
 procedure TSkinnedMeshObject.Sub_004FC468(BlendFrame1, BlendFrame2, Frame1, Frame2: Integer; Delta, T: Single;
-  M: PMatrix; AVertices, ANormals, ATexCoords: Pointer; ACount: Integer; var rci: TRenderContextInfo);
+  M: PMatrix; AVertices, ANormals, ATexCoords: PAffineVectorArray; var ACount: Integer; var rci: TRenderContextInfo);
 var
   T1, T2: TMatrix;
   I: Integer;
@@ -4841,8 +4845,8 @@ begin
   Inc(G008F5C78);
 end;
 
-{ The skinned render core. PORT: body missing for the routines below (0x4FC528..0x505828, about 39 KB of native
-  code: software and shader skinning with vertex buffers); they render nothing yet. }
+{ The skinned render core. PORT: body missing for the routines marked below (0x4FC528..0x504308, about 35 KB of
+  native code: software and shader skinning with vertex buffers); they render nothing yet. }
 
 { 0x4FC528 }
 procedure TSkinnedMeshObject.Sub_004FC528(var rci: TRenderContextInfo);
@@ -4868,11 +4872,94 @@ begin
   { PORT: body missing }
 end;
 
-{ 0x4FF2F0 }
-procedure TSkinnedMeshObject.Sub_004FF2F0(M: PMatrix; AVertices, ANormals, ATexCoords: Pointer; ACount: Integer;
-  var rci: TRenderContextInfo);
+{ 0x4FF2F0: software skinning with FBoneMatrices into FList80/FList84 (vertices/normals), then the face group 0
+  corners transformed by M appended to the caller's pools at Count }
+procedure TSkinnedMeshObject.Sub_004FF2F0(M: PMatrix; AVertices, ANormals, ATexCoords: PAffineVectorArray;
+  var ACount: Integer; var rci: TRenderContextInfo);
+var
+  NM: TMatrix;
+  FG: TFGVertexNormalTexIndexList;
+  I, J: Integer;
+  SV, SN, V, N: PAffineVector;
+  VL, NL, TL: PAffineVectorArray;
+  VIdx, NIdx, TIdx: PIntegerArray;
 begin
-  { PORT: body missing }
+  NM := M^;
+  NM[3] := NullHmgPoint;
+  FG := TFGVertexNormalTexIndexList(FFaceGroups.Sub_00509074(0));
+  if FVertices.Count <> FList80.Count then
+  begin
+    FList80.Sub_004A95B4(FVertices.Count);
+    FList84.Sub_004A95B4(FNormals.Count);
+    FFieldF0 := -1;
+  end;
+  if rci.ignoreMaterials <> FFieldF4 then
+    FLastFrame := -1;
+  if not rci.ignoreMaterials then
+  begin
+    for I := FVertices.Count - 1 downto 0 do
+    begin
+      SV := @FList80.List^[I];
+      SN := @FList84.List^[I];
+      SV^ := NullVector;
+      SN^ := NullVector;
+      V := @FVertices.List^[I];
+      N := @FNormals.List^[I];
+      for J := 0 to FBonesPerVertex - 1 do
+        with FVerticesBonesWeights^[I]^[J] do
+        begin
+          if PInteger(@Weight)^ = 0 then
+            Break;
+          Sub_004A2718(SV^, V^, FBoneMatrices^[BoneID], Weight);
+          Sub_004A26B4(SN^, N^, FBoneMatrices^[BoneID], Weight);
+        end;
+    end;
+  end
+  else
+    for I := FVertices.Count - 1 downto 0 do
+    begin
+      SV := @FList80.List^[I];
+      SV^ := NullVector;
+      V := @FVertices.List^[I];
+      for J := 0 to FBonesPerVertex - 1 do
+        with FVerticesBonesWeights^[I]^[J] do
+        begin
+          if PInteger(@Weight)^ = 0 then
+            Break;
+          Sub_004A2718(SV^, V^, FBoneMatrices^[BoneID], Weight);
+        end;
+    end;
+  VL := FList80.List;
+  NL := FList84.List;
+  TL := FTexCoords.List;
+  VIdx := FG.FVertexIndices.List;
+  if FG.FNormalIndices.Count > 0 then
+    NIdx := FG.FNormalIndices.List
+  else
+    NIdx := VIdx;
+  if FG.FTexCoordIndices.Count > 0 then
+    TIdx := FG.FTexCoordIndices.List
+  else
+    TIdx := VIdx;
+  if not rci.ignoreMaterials then
+    for I := 0 to FG.FVertexIndices.Count - 1 do
+    begin
+      Sub_004A4A04(ANormals^[ACount], NL^[NIdx^[I]], NM);
+      Sub_004A4964(AVertices^[ACount], VL^[VIdx^[I]], M^);
+      ATexCoords^[ACount] := TL^[TIdx^[I]];
+      Inc(ACount);
+    end
+  else
+    for I := 0 to FG.FVertexIndices.Count - 1 do
+    begin
+      Sub_004A4964(AVertices^[ACount], VL^[VIdx^[I]], M^);
+      Inc(ACount);
+    end;
+  FLastFrame := -1;
+  FFieldF0 := -1;
+  FFieldF4 := rci.ignoreMaterials;
+  Inc(G008F5C70);
+  Inc(G008F5C7C, FSkeletonFrames.Count);
 end;
 
 { 0x4FF680 }
@@ -4923,18 +5010,113 @@ begin
   { PORT: body missing }
 end;
 
-{ 0x505458 }
-procedure TSkinnedMeshObject.Sub_00505458(Frame: Integer; M: PMatrix; AVertices, ANormals, ATexCoords: Pointer;
-  ACount: Integer; var rci: TRenderContextInfo);
+{ 0x505458: as 0x4FF2F0 with the matrices of one skeleton frame; the skinned vertices are kept while the frame
+  stays the same }
+procedure TSkinnedMeshObject.Sub_00505458(Frame: Integer; M: PMatrix; AVertices, ANormals,
+  ATexCoords: PAffineVectorArray; var ACount: Integer; var rci: TRenderContextInfo);
+var
+  NM: TMatrix;
+  FG: TFGVertexNormalTexIndexList;
+  I, J: Integer;
+  SV, SN, V, N: PAffineVector;
+  BM: PMatrixArray;
+  VL, NL, TL: PAffineVectorArray;
+  VIdx, NIdx, TIdx: PIntegerArray;
 begin
-  { PORT: body missing }
+  NM := M^;
+  NM[3] := NullHmgPoint;
+  FG := TFGVertexNormalTexIndexList(FFaceGroups.Sub_00509074(0));
+  if FVertices.Count <> FList80.Count then
+  begin
+    FList80.Sub_004A95B4(FVertices.Count);
+    FList84.Sub_004A95B4(FNormals.Count);
+    FFieldF0 := -1;
+  end;
+  if rci.ignoreMaterials <> FFieldF4 then
+    FLastFrame := -1;
+  if FFieldF0 <> Frame then
+  begin
+    if not rci.ignoreMaterials then
+    begin
+      for I := FVertices.Count - 1 downto 0 do
+      begin
+        SV := @FList80.List^[I];
+        SN := @FList84.List^[I];
+        SV^ := NullVector;
+        SN^ := NullVector;
+        V := @FVertices.List^[I];
+        N := @FNormals.List^[I];
+        for J := 0 to FBonesPerVertex - 1 do
+          with FVerticesBonesWeights^[I]^[J] do
+          begin
+            if PInteger(@Weight)^ = 0 then
+              Break;
+            BM := FSkeletonFrames.Sub_004F8404(BoneID).Sub_004F7CC8;
+            Sub_004A2718(SV^, V^, BM^[Frame], Weight);
+            Sub_004A26B4(SN^, N^, BM^[Frame], Weight);
+          end;
+      end;
+    end
+    else
+      for I := FVertices.Count - 1 downto 0 do
+      begin
+        SV := @FList80.List^[I];
+        SV^ := NullVector;
+        V := @FVertices.List^[I];
+        for J := 0 to FBonesPerVertex - 1 do
+          with FVerticesBonesWeights^[I]^[J] do
+          begin
+            if PInteger(@Weight)^ = 0 then
+              Break;
+            BM := FSkeletonFrames.Sub_004F8404(BoneID).Sub_004F7CC8;
+            Sub_004A2718(SV^, V^, BM^[Frame], Weight);
+          end;
+      end;
+  end;
+  VL := FList80.List;
+  NL := FList84.List;
+  TL := FTexCoords.List;
+  VIdx := FG.FVertexIndices.List;
+  if FG.FNormalIndices.Count > 0 then
+    NIdx := FG.FNormalIndices.List
+  else
+    NIdx := VIdx;
+  if FG.FTexCoordIndices.Count > 0 then
+    TIdx := FG.FTexCoordIndices.List
+  else
+    TIdx := VIdx;
+  if not rci.ignoreMaterials then
+    for I := 0 to FG.FVertexIndices.Count - 1 do
+    begin
+      Sub_004A4A04(ANormals^[ACount], NL^[NIdx^[I]], NM);
+      Sub_004A4964(AVertices^[ACount], VL^[VIdx^[I]], M^);
+      ATexCoords^[ACount] := TL^[TIdx^[I]];
+      Inc(ACount);
+    end
+  else
+    for I := 0 to FG.FVertexIndices.Count - 1 do
+    begin
+      Sub_004A4964(AVertices^[ACount], VL^[VIdx^[I]], M^);
+      Inc(ACount);
+    end;
+  FLastFrame := -1;
+  FFieldF0 := Frame;
+  FFieldF4 := rci.ignoreMaterials;
+  Inc(G008F5C6C);
+  Inc(G008F5C7C, FSkeletonFrames.Count);
 end;
 
-{ 0x505828 }
+{ 0x505828: the bone matrices lerped between two frames, then the body of 0x4FF2F0 (inlined in the game) }
 procedure TSkinnedMeshObject.Sub_00505828(Frame1, Frame2: Integer; Delta: Single; M: PMatrix; AVertices, ANormals,
-  ATexCoords: Pointer; ACount: Integer; var rci: TRenderContextInfo);
+  ATexCoords: PAffineVectorArray; var ACount: Integer; var rci: TRenderContextInfo);
+var
+  I: Integer;
 begin
-  { PORT: body missing }
+  if FBoneMatrices = nil then
+    FBoneMatrices := AllocMem(FSkeletonFrames.Count shl 6);
+  for I := FSkeletonFrames.Count - 1 downto 0 do
+    FSkeletonFrames.Sub_004F83CC(@FBoneMatrices^[I], I, Frame1, Frame2, Delta);
+  Sub_004FF2F0(M, AVertices, ANormals, ATexCoords, ACount, rci);
 end;
 
 

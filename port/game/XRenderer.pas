@@ -169,7 +169,7 @@ procedure Sub_005DBDC0(RenderTree: TObject);
 implementation
 
 uses
-  OSWSerializer, XMiniMap;
+  OSWSerializer, XMiniMap, XPerformanceView, XSedimentInterface, XEnvironment, XWaterShader, XWater;
 
 { HDR type names (native constant table at 0x8F5E88, reached through slot 0x8FBE30). }
 const
@@ -314,8 +314,33 @@ end;
 { 0x5DBCB4 }
 procedure TXRenderTree.Sub_00890850(const ProgressTime: TProgressTimes);
 begin
-  // PORT: body missing (267 bytes; carrier calls the XPerformanceView/XSedimentInterface routines Sub_005BB6A8,
-  // Sub_005BB6D4, Sub_00596D24, none declared yet)
+  { the progress of the children is timed by the progress view; in pause mode only the always running children
+    progress, else the tree itself and the particle cubes of the environment }
+  FScene.Sub_004CFEF4;
+  TXPerfView(FPerfViewProgress).Sub_005BB6A8;
+  if FProgressEnable then
+    if FProgressPauseMode then
+    begin
+      FSceneCamerasCollection.Sub_00890850(ProgressTime);
+      FSelectionBrush.Sub_00890850(ProgressTime);
+      FGuiBaseControl.Sub_00890850(ProgressTime);
+      FProgressBar.Sub_00890850(ProgressTime);
+      FArrowBrush.Sub_00890850(ProgressTime);
+      FStretchBrush.Sub_00890850(ProgressTime);
+      FPerfView.Sub_00890850(ProgressTime);
+      FPerfViewRender.Sub_00890850(ProgressTime);
+      FPerfViewProgress.Sub_00890850(ProgressTime);
+      FFOWRender.Sub_00890850(ProgressTime);
+      TXMiniMap(FMiniMap).FCamera.Sub_00890850(ProgressTime);
+      FCursorLayer.Sub_00890850(ProgressTime);
+    end
+    else
+    begin
+      inherited Sub_00890850(ProgressTime);
+      TXEnvironment(FEnvironment).FParticleCubeManager.Sub_00596D24(ProgressTime);
+    end;
+  TXPerfView(FPerfViewProgress).Sub_005BB6D4;
+  FScene.Sub_004CFEF8;
 end;
 
 { 0x5DBDC0 }
@@ -349,15 +374,55 @@ end;
 
 { 0x5DC5A4 (384 bytes) }
 procedure TXRenderTree.Sub_005DC5A4;
+
+var
+  V: TXPerfView;
 begin
-  // PORT: body missing (creates the 'Lan Send' / 'Lan Receive' TXPerfView children; XPerformanceView not ported)
+  { the network views below the progress view, created once }
+  if FPerfViewLanSend = nil then
+  begin
+    FPerfViewLanSend := FOutShaderRender.Sub_004C9EE4(TXPerfView);
+    V := TXPerfView(FPerfViewLanSend);
+    V.Sub_005BB784(True);
+    V.FScale := 1 / 15;
+    V.Sub_008687C0(400);
+    V.FPositionX := -10;
+    V.FPositionY := 10;
+    V.Sub_0086BF48('Lan Send');
+    TOSWLineBase(V.FLine).FLineColor.Sub_004E9BF0(1, 1, 1, 0.6);
+    V.FHAlign := TOSWHAlign(3);
+    V.FVAlign := TOSWVAlign(0);
+  end;
+  if FPerfViewLanRecv = nil then
+  begin
+    FPerfViewLanRecv := FOutShaderRender.Sub_004C9EE4(TXPerfView);
+    V := TXPerfView(FPerfViewLanRecv);
+    V.Sub_005BB784(True);
+    V.FScale := 1 / 15;
+    V.Sub_008687C0(400);
+    V.FPositionX := -10;
+    V.FPositionY := TXPerfView(FPerfViewLanSend).FPositionY + 10 + TXPerfView(FPerfViewLanSend).FLogicHeight;
+    V.Sub_0086BF48('Lan Receive');
+    TOSWLineBase(V.FLine).FLineColor.Sub_004E9BF0(1, 1, 1, 0.6);
+    V.FHAlign := TOSWHAlign(3);
+    V.FVAlign := TOSWVAlign(0);
+  end;
 end;
 
 { 0x5DC74C }
 procedure TXRenderTree.Sub_005DC74C;
 begin
-  // PORT: body missing (78 bytes: XPHDR Sub_005D1B2C / Sub_005D3D80, then FTerrain.FC8.F4C := 1,
-  // FTerrain.FCC cache dirty := True, FTerrain.FE0.F10.Sub_00855F44(FTerrain.FCC))
+  if FPHDR <> nil then
+  begin
+    FPHDR.Sub_005D1B2C;
+    FPHDR.Sub_005D3D80;
+  end;
+  if FTerrain <> nil then
+  begin
+    FTerrain.FC8.FTextureChanged := True;
+    FTerrain.FCC.FCacheDirty := True;
+    TXWaterShader(TXWaterManager(FTerrain.FE0).Shader).Sub_00855F44;
+  end;
 end;
 
 end.
