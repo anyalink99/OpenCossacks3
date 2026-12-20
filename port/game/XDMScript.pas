@@ -278,12 +278,7 @@ uses
   XDScriptTrigger, XDScriptUser, XDScriptBehaviour, XDScriptQueryMachine, XDScriptParser, XDScriptEditor,
   XDScriptDebug, XDScriptSteamAPP, OSWUtils, OSWScene, XDateTimeManager, XPlayer, XGroup, XGameObject, XAIRegion, XDecal,
   XTrackNode, XLODActor, OSWGui, OSWTexture, debug, OSWApplicationFileIO, OSWMod, XRace, XFOWRender, OSWRegExpr,
-  OSWGeometry;
-
-function FObj(O: TObject; Ofs: Integer): TObject; inline;
-begin
-  Result := TObject(PPointer(PByte(O) + Ofs)^);
-end;
+  OSWGeometry, XGui, XLocaleTable;
 
 { ------------------------------------------------------------------------------------------------ TScriptThread }
 
@@ -454,8 +449,8 @@ begin
   begin
     FA8 := TXStateMachine.Create;
     FAC := FA8.Sub_00863B8C;
-    PAnsiString(PByte(FAC) + 8)^ := '';                          // PORT: TXBaseState +8 name
-    PBoolean(PByte(FAC) + $18)^ := False;                        // PORT: TXBaseState +$18
+    FAC.FName := '';                                             { TXBaseState +8 name }
+    FAC.FChanged := False;                                       { +18 }
   end;
   Result := FA8;
 end;
@@ -471,8 +466,8 @@ begin
     else
     begin
       FAC := FA8.Sub_00863B8C;
-      PAnsiString(PByte(FAC) + 8)^ := '';
-      PBoolean(PByte(FAC) + $18)^ := False;
+      FAC.FName := '';
+      FAC.FChanged := False;
     end;
   end;
   Result := FAC;
@@ -566,7 +561,7 @@ begin
   if F7C = nil then
   begin
     F7C := TXQueryMachine.Create(F4C);
-    PPointer(PByte(F7C) + $50)^ := PPointer(PByte(FObj(F4C, $50)) + $13C)^;  // PORT: TXProject +$50 -> +$13C
+    F7C.F50 := TXLocaleTableList(F4C.FResource.FLocaleTableList);  { query machine +50 := project +50 -> +13C }
   end;
   Result := F7C;
 end;
@@ -660,11 +655,11 @@ begin
     if Handle = 0 then
       Result := nil
     else if Handle = -1 then
-      Result := FObj(F4C.GetGuiBaseControl, $2B0)                  // PORT: base control +$2B0/+$2B4/+$2B8
+      Result := TXBaseControl(F4C.GetGuiBaseControl).FLayer2B0     { base control +2B0/+2B4/+2B8 }
     else if Handle = -2 then
-      Result := FObj(F4C.GetGuiBaseControl, $2B4)
+      Result := TXBaseControl(F4C.GetGuiBaseControl).FLayer2B4
     else if Handle = -3 then
-      Result := FObj(F4C.GetGuiBaseControl, $2B8)
+      Result := TXBaseControl(F4C.GetGuiBaseControl).FLayer2B8
     else if Handle = -4 then
       Result := F4C.GetGuiBaseControl
     else if TObject(PtrInt(Handle)) is TOSWBaseGuiControl then
@@ -697,11 +692,11 @@ begin
     if P = 0 then
       P := 0
     else if P = -1 then
-      P := PtrInt(FObj(F4C.GetGuiBaseControl, $2B0))
+      P := PtrInt(TXBaseControl(F4C.GetGuiBaseControl).FLayer2B0)
     else if P = -2 then
-      P := PtrInt(FObj(F4C.GetGuiBaseControl, $2B4))
+      P := PtrInt(TXBaseControl(F4C.GetGuiBaseControl).FLayer2B4)
     else if P = -3 then
-      P := PtrInt(FObj(F4C.GetGuiBaseControl, $2B8))
+      P := PtrInt(TXBaseControl(F4C.GetGuiBaseControl).FLayer2B8)
     else if P = -4 then
       P := PtrInt(F4C.GetGuiBaseControl)
     else if (ValidObjectClass(Pointer(P)) = nil) or not (TObject(P) is TOSWBaseGuiControl) then
@@ -1670,7 +1665,7 @@ begin
       Sub_00709C28;
       Sub_0070DB4C;
       if (F4C <> nil) and (F4C.GetAIRegionManager <> nil) then
-        XAIRegion.Sub_00768E58(FObj(F4C.GetAIRegionManager, $34));                       // PORT: TXAIRegionManager +$34
+        XAIRegion.Sub_00768E58(TXAIRegionManager(F4C.GetAIRegionManager).FAIRegions);  { AI region manager +34 }
       if (F4C <> nil) and (F4C.GetRenderTree <> nil) and (F4C.GetRenderTree.FFOWRender <> nil) and (FOW <> '') then
         XFOWRender.Sub_007620EC(F4C.GetRenderTree.FFOWRender.FField0426, FOW);
       if (F4C <> nil) and (F4C.FPlayers <> nil) then

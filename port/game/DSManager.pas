@@ -1162,6 +1162,7 @@ begin
     C.Free;
   end;
   List.Sub_0089E1B4;
+  Result := Ok;                                  { native: the result is the same local as Ok ([ebp-1]) }
 end;
 
 { 0x537844: function|procedure|constructor|destructor name [(arguments)] [: type]; begin .. end }

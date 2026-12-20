@@ -52,3 +52,25 @@
   risk data corruption"), before anything is shown.
 - Next: build with line info and a stack trace on exceptions (`-gl`, exception backtrace) to locate the crash, then
   fix startup order by order of the original (unit initialization, WinMain); finish the remaining notes.
+
+## Start-up reaches the main menu
+
+- `Cossacks.exe` (win32) starts from a local copy of the game data without Steam libraries, compiles and runs the
+  game scripts, and shows the main menu; the frame loop runs.
+- Fixed on the way (each class may still occur elsewhere):
+  - Native field offsets used on classes derived from `TComponent` (`XMap`, `XDMScript`, `XCollisionMask`,
+    `XWorld`): the FPC `TComponent` is 52 bytes against 48 in Delphi 7, so every field after it moves by 4. These
+    fields are now accessed by name; virtual calls by VMT offset were replaced by the named methods (the slots were
+    read from the native VMTs).
+  - Script parser (`dsUnit`): after a token check advanced the tokenizer, several routines read the token after
+    the one they wanted (current instead of previous, next instead of current). Every global constant failed.
+  - `TDSManager.Sub_00536C4C` (type declarations) never set its result, so every script class failed.
+  - Stack: the native PE header commits $F00000 of the $1000000 stack; the script code generator emits frames of
+    over 100 KB without stack probes. `Cossacks.lpr` now sets the same sizes.
+- Tests: `port/tests` (fpcunit), `python tools/port/build.py --tests`; first suite: script constants.
+- Test runs: `python tools/port/run.py` copies the exe into `.local/port/game`, runs it under gdb and records the
+  windows, error boxes (as PNG), the new log lines and gdb's stack (`--segv-log` lists every access violation,
+  handled ones included; `--pass` lets the game handle them).
+- To check: the 8 "Function result does not seem to be set" warnings of the full build (`XDScriptGameObject`,
+  `XDScriptProject`, `OSWRegExpr`), the remaining native-offset accesses (`DSDebugger`, `frmStateMachines`,
+  `OSWSound`, `XCliff`), and the order of token reads in `DSManager` against the native code.

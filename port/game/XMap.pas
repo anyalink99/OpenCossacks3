@@ -11,9 +11,9 @@ unit XMap;
   terrain, cameras, season set, decals, water, parser, triggers, AI regions, camera tracks, sound volumes,
   ambient sounds, state machine, GUI, colour table index + 1, PHDR, PHDR count, 1, water fields, 'TerrainMapEnd'.
 
-  Fields of classes that are not ported yet (render tree, terrain, camera list, resource) are read at their
-  native offsets through the helpers below (each marked // PORT: with the owner class); the methods of those
-  classes are called by their native Sub_<VA8> names (listed in XMap.needs.json). }
+  Fields of the render tree, terrain, camera list, resource and the other classes this unit reaches into are
+  accessed by name (the comments give the native offsets): the FPC field and VMT layouts differ from Delphi 7's
+  (TComponent alone is 4 bytes larger), so native offsets must not be used. }
 
 interface
 
@@ -98,27 +98,34 @@ implementation
 uses
   SysUtils, OSWCrossPlatform, OSWApplicationFileIO, OSWSerializer, OSWScene, ValueReader, XProject, XRenderer,
   XSpacePartition, XTerrain, XTerrainData, XTile, XCliff, XCamera, XResource, XGui, XWorldViewer, XWaterField,
-  XAIRegion, XGameObject, XPatternMask, XFOWRender, XColorTable, XStateMachineLibrary, XTrackNode;
-
-{ Native field access of classes not ported yet (offsets proved by the disassembly of this unit). }
-function FObj(O: TObject; Ofs: Integer): TObject; inline;
-begin
-  Result := TObject(PPointer(PByte(O) + Ofs)^);
-end;
-
-function FInt(O: TObject; Ofs: Integer): PInteger; inline;
-begin
-  Result := PInteger(PByte(O) + Ofs);
-end;
-
-function FBool(O: TObject; Ofs: Integer): PBoolean; inline;
-begin
-  Result := PBoolean(PByte(O) + Ofs);
-end;
+  XAIRegion, XGameObject, XPatternMask, XFOWRender, XColorTable, XStateMachineLibrary, XTrackNode, XMiniMap,
+  XEnvironment, XAIRegionViewer, XShadowMap, XHeightField;
 
 function Prj(M: TXMap): TXProject; inline;
 begin
   Result := TXProject(M.FField0657);
+end;
+
+{ Typed views of the render tree, terrain and camera list (the native code reads their fields directly; the
+  FPC field layout differs from Delphi 7's, so the port names the fields instead of using native offsets). }
+function RT(M: TXMap): TXRenderTree; inline;
+begin
+  Result := TXRenderTree(M.Sub_00739BD8);
+end;
+
+function Ter(M: TXMap): TXTerrain; inline;
+begin
+  Result := TXTerrain(M.Sub_00739BF8);
+end;
+
+function Cams(M: TXMap): TXCameraList; inline;
+begin
+  Result := TXCameraList(M.Sub_00739C0C);
+end;
+
+function AIM(M: TXMap): TXAIRegionManager; inline;
+begin
+  Result := TXAIRegionManager(M.FScenario);
 end;
 
 { ------------------------------------------------------------------------------------------------------ TXMap }
@@ -142,22 +149,20 @@ begin
   Member0046 := 4;
   FCellSize := G008FA500;
   FWorld := TXWorld.Create(FHeight * Member0046, FWidth * Member0046);
-  TXWorldViewer(FObj(Sub_00739BD8, $D8)).SetWorld(FWorld);   // PORT: TXRenderTree +$D8 (world viewer)
-  TXWorldViewer(FObj(Sub_00739BD8, $D8)).SetMap(Self);
+  TXWorldViewer(RT(Self).FWorldViewer).SetWorld(FWorld);      { render tree +D8 }
+  TXWorldViewer(RT(Self).FWorldViewer).SetMap(Self);
   FDecalManager := TXDecalManager.Create;
   FWaterManager := TXWaterManager.Create;
   FWaterManager.Sub_00851D44(Self);
   FCoverManager := TXCoverManager.Create;
-  T := Prj(Self).Sub_00710238;
-  PPointer(PByte(T) + $17C)^ := FWaterManager;                // PORT: TXSpacePartition +$178/+$17C (event)
-  PPointer(PByte(T) + $178)^ := Pointer(@TXWaterManager.Sub_0085224C);
+  Prj(Self).Sub_00710238.FOnRender := FWaterManager.Sub_0085224C;  { space partition +178/+17C }
   WT := TXWaterFields.Create;
   FWaterFields := WT;
-  PPointer(PByte(WT) + 8)^ := Sub_00739BE4;                   // PORT: TXWaterFields +8 space partition
-  PPointer(PByte(WT) + $C)^ := FWaterManager;                 // PORT: TXWaterFields +$C water manager
+  WT.FSpacePartition := TXSpacePartition(Sub_00739BE4);        { +8 }
+  WT.FWaterManager := FWaterManager;                           { +C }
   FPHDRCollection := TXPHDRCollection.Create;
-  FPHDRCollection.SetHDR(FObj(Sub_00739BD8, $148));           // PORT: TXRenderTree +$148
-  FPHDRCollection.SetLightShader(FObj(FObj(Sub_00739BD8, $C4), $190));  // PORT: TXRenderTree +$C4 -> +$190
+  FPHDRCollection.SetHDR(RT(Self).FPHDR);                      { render tree +148 }
+  FPHDRCollection.SetLightShader(RT(Self).FShadowMap.FLightShader);  { render tree +C4 -> shadow map +190 }
   FTriggerManager := TXTriggerManager.Create(TComponent(FField0657));
   FTriggerManager.SetCadencer(Prj(Self).FCadencer);         // PORT: TXProject +$70 cadencer
   FTriggerManager.SetEnabled(False);
@@ -165,15 +170,15 @@ begin
   AI := TXAIRegionManager.Create(TComponent(FField0657));
   FScenario := TOSWUpdateAbleComponent(AI);
   AI.SetCadencer(Prj(Self).FCadencer);
-  FBool(AI, $30)^ := False;                                   // PORT: TXAIRegionManager +$30
-  PPointer(PByte(AI) + $3C)^ := FObj(FField0657, $60);        // PORT: TXAIRegionManager +$3C = TXProject +$60
+  AI.FEnabled := False;                                        { +30 }
+  AI.FPlayers := Prj(Self).FPlayers;                           { +3C := project +60 }
   AI.SetSpacePartition(Prj(Self).Sub_00710238);
-  PPointer(PByte(FObj(Sub_00739BD8, $E4)) + $A0)^ := FObj(AI, $34);  // PORT: TXRenderTree +$E4 -> +$A0
+  TXAIRegionViewer(RT(Self).FAIRegionViewer).FAIRegions := AI.FAIRegions;  { render tree +E4 -> +A0 := +34 }
   FCameraTracks := TXCameraTrackList.Create;
-  FCameraTracks.SetCadencer(FObj(FField0657, $70));
+  FCameraTracks.SetCadencer(Prj(Self).FCadencer);               { project +70 }
   FCameraTracks.SetEnable(False);
   FCameraTracks.SetDateTimeManager(Prj(Self).GetDateTimeManager);
-  FCameraTracks.SetCamera(FObj(Sub_00739C0C, $11C));          // PORT: camera list +$11C
+  FCameraTracks.SetCamera(Cams(Self).FMainCamera);             { camera list +11C }
   if Sub_00739BE4 <> nil then
   begin
     TXSpacePartition(Sub_00739BE4).Reset;
@@ -184,31 +189,29 @@ begin
     TXTerrain(Sub_00739BF8).Sub_0080CF5C(FWidth, FHeight);
     TXTerrain(Sub_00739BF8).SetTerrainSet(nil);
     if Sub_00739C20 <> nil then
-      PPointer(PByte(FObj(Sub_00739C20, $5C)) + $20)^ := FObj(Sub_00739BF8, $CC);  // PORT: resource +$5C -> +$20
-    PPointer(PByte(Sub_00739BF8) + $E0)^ := FWaterManager;    // PORT: TXTerrain +$E0
-    T := FObj(Sub_00739BF8, $CC);                             // PORT: TXTerrain +$CC terrain data
-    PPointer(PByte(T) + $164)^ := Self;                       // PORT: event OnChange (+$160 code, +$164 data)
-    PPointer(PByte(T) + $160)^ := Pointer(@TXMap.Sub_007390F0);
-    PPointer(PByte(FObj(Sub_00739BF8, $CC)) + $17C)^ := FCoverManager;
+      TXResource(Sub_00739C20).FDecalCollection.FHeightField := Ter(Self).FCC;  { resource +5C -> +20 := terrain +CC }
+    Ter(Self).FE0 := FWaterManager;                            { terrain +E0 }
+    Ter(Self).FCC.FOnCellChanged := Sub_007390F0;              { height field +160/+164 }
+    Ter(Self).FCC.FCoverManager := FCoverManager;              { height field +17C }
   end;
   if Sub_00739C0C <> nil then
   begin
-    FInt(Sub_00739C0C, $104)^ := FWidth;                      // PORT: camera list +$104/+$108
-    FInt(Sub_00739C0C, $108)^ := FHeight;
+    Cams(Self).FMapW := FWidth;                                { camera list +104/+108 }
+    Cams(Self).FMapH := FHeight;
   end;
   FSeasonSet := nil;
-  FDecalManager.SetParent(TOSWBaseSceneObject(FObj(Sub_00739BD8, $B0)));
+  FDecalManager.SetParent(RT(Self).FSpacePartition);           { render tree +B0 }
   FDecalManager.FMap := Self;
   if Sub_00739C20 <> nil then
-    FDecalManager.SetDecalCollection(TXDecalCollection(FObj(Sub_00739C20, $5C)));
+    FDecalManager.SetDecalCollection(TXResource(Sub_00739C20).FDecalCollection);  { resource +5C }
   if (Sub_00739C28 <> nil) and (Sub_00739C20 <> nil) then
     TXSoundVolumes(Sub_00739C28).SetSoundLibrary(TXResource(Sub_00739C20).GetSoundLibraryVolumes);
   FField0105 := TXAmbientThreadCollection.Create;
   if Sub_00739C20 <> nil then
     FField0105.Sub_00836364(TXResource(Sub_00739C20).GetSoundLibraryAmbient);
-  PPointer(PByte(FField0105) + 4)^ := FField0657;             // PORT: TXAmbientThreadCollection +4 project
-  FStateMachine := TXStateMachineLibrary(FObj(FField0657, $4C)).Sub_0056A8F8;  // PORT: TXProject +$4C
-  PPointer(PByte(FStateMachine) + $10)^ := Self;              // PORT: TXStateMachine +$10 owner
+  FField0105.FProject := FField0657;                           { ambient collection +4 }
+  FStateMachine := Prj(Self).FMachineLibrary.Sub_0056A8F8;      { project +4C }
+  FStateMachine.FField0842 := Self;                            { state machine +10 owner }
   FInitState := '';
   FSaveState := '';
   FLoadState := '';
@@ -253,18 +256,10 @@ begin
   end;
 end;
 
-{ Virtual call by VMT offset (slot of a class whose method is not named yet). }
-procedure CallVirt(O: TObject; Ofs: Integer);
-type
-  TProc0 = procedure(Self: TObject); register;
-begin
-  TProc0(PPointer(PByte(PPointer(O)^) + Ofs)^)(O);
-end;
-
 { Scene object of a space sector child (TXSpaceChild +$0C). }
 function SectorObj(L: TXSpaceSector; I: Integer): TObject; inline;
 begin
-  Result := FObj(L.Child(I), $C);
+  Result := TXSpaceChild(L.Child(I)).FSceneObject;
 end;
 
 procedure TXMap.Sub_007390F0(A, B: Single);
@@ -282,14 +277,14 @@ begin
         O := SectorObj(L, I);
         if TXGameObject(O).Sub_007CA824 then
         begin
-          FBool(SectorObj(L, I), $15C)^ := False;              // PORT: TXGameObject +$15C
+          TXGameObject(SectorObj(L, I)).FField0379 := False;   { +15C }
           TXGameObject(SectorObj(L, I)).Sub_007CBA68(True);
         end;
       end
       else if SectorObj(L, I) is TXWaterProxy then
-        FBool(SectorObj(L, I), $A4)^ := False                  // PORT: TXWaterProxy +$A4
+        TXWaterProxy(SectorObj(L, I)).FFlagA4 := False         { +A4 }
       else if SectorObj(L, I) is TXDecal then
-        CallVirt(SectorObj(L, I), $A8);                        // PORT: TXDecal virtual +$A8
+        TXDecal(SectorObj(L, I)).Sub_004CB8DC;                 { virtual +A8 TransformationChanged }
     end;
 end;
 
@@ -300,7 +295,7 @@ begin
   for I := 0 to TOSWBaseSceneObject(Sub_00739BE4).Sub_004C9D90 - 1 do
     if TOSWBaseSceneObject(Sub_00739BE4).Sub_004C9D70(I) is TXGameObject then
       TXGameObject(TOSWBaseSceneObject(Sub_00739BE4).Sub_004C9D70(I)).Sub_007CA8D8;
-  FBool(FObj(Prj(Self).Sub_007101F0, $11C), $190)^ := False;  // PORT: TXRenderTree +$11C -> +$190
+  TXMiniMap(Prj(Self).Sub_007101F0.FMiniMap).FChanged := False;  { render tree +11C -> +190 }
   FDecalManager.Sub_0080C9E8;
 end;
 
@@ -315,7 +310,7 @@ begin
   if FSeasonSet <> nil then
     if FSeasonSet.FTerrainSetLibrary <> nil then
       if Sub_00739BF8 <> nil then
-        if (Value <> FSeasonSet) or (FObj(Sub_00739BF8, $D0) <> FSeasonSet.GetDefaultSeason) then  // PORT: TXTerrain +$D0
+        if (Value <> FSeasonSet) or (Ter(Self).FD0 <> FSeasonSet.GetDefaultSeason) then  { terrain +D0 }
         begin
           if FSeasonSet.FTerrainSetLibrary.FTileBlockLibrary <> nil then
             FSeasonSet.FTerrainSetLibrary.FTileBlockLibrary.Sub_0054446C;
@@ -330,7 +325,7 @@ begin
   if Sub_00739BF8 <> nil then
   begin
     TXTerrain(Sub_00739BF8).SetTerrainSet(FSeasonSet.GetDefaultSeason);
-    PByte(PByte(FObj(Sub_00739BF8, $CC)) + $182)^ := FSeasonSet.FSeasonIndex;  // PORT: terrain data +$182
+    PByte(@Ter(Self).FCC.FFlag182)^ := FSeasonSet.FSeasonIndex;  { height field +182 (byte) }
   end;
   Sub_007391F8;
 end;
@@ -350,16 +345,14 @@ end;
 { Render tree dimensions shared by 0x73988C and 0x739A04. }
 procedure SetRenderDims(M: TXMap);
 var
-  F: TObject;
+  MM: TXMiniMap;
 begin
-  FInt(FObj(Prj(M).Sub_007101F0, $11C), $204)^ := M.FWidth;   // PORT: TXRenderTree +$11C -> +$204/+$208/+$190
-  FInt(FObj(Prj(M).Sub_007101F0, $11C), $208)^ := M.FHeight;
-  FBool(FObj(Prj(M).Sub_007101F0, $11C), $190)^ := False;
-  if FBool(FObj(Prj(M).Sub_007101F0, $118), $64)^ then        // PORT: TXRenderTree +$118 (fog of war) +$64
-  begin
-    F := FObj(Prj(M).Sub_007101F0, $118);
-    TXFOWRender(F).Sub_00764498(M.FWidth, M.FHeight);
-  end;
+  MM := TXMiniMap(Prj(M).Sub_007101F0.FMiniMap);              { render tree +11C -> +204/+208/+190 }
+  MM.FMapWidth := M.FWidth;
+  MM.FMapHeight := M.FHeight;
+  MM.FChanged := False;
+  if Prj(M).Sub_007101F0.FFOWRender.FVisible then            { render tree +118 (fog of war) +64 }
+    TXFOWRender(Prj(M).Sub_007101F0.FFOWRender).Sub_00764498(M.FWidth, M.FHeight);
 end;
 
 procedure TXMap.Sub_0073988C(AWidth, AHeight: Integer; ARes: Byte; ACellSize: Single);
@@ -377,11 +370,11 @@ begin
   if Sub_00739BF8 <> nil then
     TXTerrain(Sub_00739BF8).Sub_0080CF5C(FWidth, FHeight);
   if Sub_00739BD8 <> nil then
-    TXPatternMask(FObj(Sub_00739BD8, $DC)).Sub_007650B0(FHeight, FWidth);  // PORT: TXRenderTree +$DC
+    TXPatternMask(RT(Self).FPatternMask).Sub_007650B0(FHeight, FWidth);  { render tree +DC }
   if Sub_00739C0C <> nil then
   begin
-    FInt(Sub_00739C0C, $104)^ := FWidth;
-    FInt(Sub_00739C0C, $108)^ := FHeight;
+    Cams(Self).FMapW := FWidth;
+    Cams(Self).FMapH := FHeight;
   end;
   SetRenderDims(Self);
 end;
@@ -402,10 +395,10 @@ begin
     TXSpacePartition(Sub_00739BE4).SetDimensions(FWidth, FHeight, FCellSize, FCellSize);
   if Sub_00739C0C <> nil then
   begin
-    FInt(Sub_00739C0C, $104)^ := FWidth;
-    FInt(Sub_00739C0C, $108)^ := FHeight;
+    Cams(Self).FMapW := FWidth;
+    Cams(Self).FMapH := FHeight;
   end;
-  TXPatternMask(FObj(Prj(Self).Sub_007101F0, $DC)).Sub_007650B0(AHeight, AWidth);
+  TXPatternMask(Prj(Self).Sub_007101F0.FPatternMask).Sub_007650B0(AHeight, AWidth);
   SetRenderDims(Self);
 end;
 
@@ -429,39 +422,37 @@ end;
 
 function TXMap.Sub_00739BE4: TObject;
 begin
-  Result := FObj(Sub_00739BD8, $B0);                          // PORT: TXRenderTree +$B0 space partition
+  Result := RT(Self).FSpacePartition;                         { render tree +B0 }
 end;
 
 function TXMap.Sub_00739BF8: TObject;
 begin
-  Result := FObj(Sub_00739BD8, $B4);                          // PORT: TXRenderTree +$B4 terrain
+  Result := RT(Self).FTerrain;                                { render tree +B4 }
 end;
 
 function TXMap.Sub_00739C0C: TObject;
 begin
-  Result := FObj(Sub_00739BD8, $BC);                          // PORT: TXRenderTree +$BC camera list
+  Result := RT(Self).FCameraList;                             { render tree +BC }
 end;
 
 function TXMap.Sub_00739C20: TObject;
 begin
-  Result := FObj(FField0657, $50);                            // PORT: TXProject +$50 resource
+  Result := Prj(Self).FResource;                              { project +50 }
 end;
 
 function TXMap.Sub_00739C28: TObject;
 begin
-  Result := FObj(Sub_00739BD8, $D4);                          // PORT: TXRenderTree +$D4 sound volumes
+  Result := RT(Self).FSoundVolumes;                           { render tree +D4 }
 end;
 
 procedure TXMap.Sub_00739C3C(Value: TObject);
-type
-  TSlot0 = procedure(Self: TObject; Value: TObject); register;
 begin
-  TSlot0(PPointer(PPointer(FField0105)^)^)(FField0105, Value);  // virtual slot 0 of the ambient collection
+  FField0105.Sub_00836398(Value);                              { virtual slot 0 of the ambient collection }
 end;
 
 function TXMap.Sub_00739C44: TObject;
 begin
-  Result := FObj(Sub_00739BD8, $CC);                          // PORT: TXRenderTree +$CC base control
+  Result := RT(Self).FGuiBaseControl;                         { render tree +CC }
 end;
 
 procedure TXMap.Sub_00739C58;
@@ -480,8 +471,8 @@ begin
   end;
   FTriggerManager.Sub_00861204;
   FTriggerManager.SetEnabled(False);
-  TCollection(FObj(FScenario, $34)).Clear;                    // PORT: TXAIRegionManager +$34 regions
-  FBool(FScenario, $30)^ := False;
+  AIM(Self).FAIRegions.Clear;                                  { AI region manager +34 }
+  AIM(Self).FEnabled := False;                                 { +30 }
   FCameraTracks.Sub_00599ACC;
   FCameraTracks.SetEnable(False);
   FField0105.Sub_0083616C;
@@ -494,7 +485,7 @@ begin
     if FStateMachine <> nil then
     begin
       FStateMachine.Sub_008628BC;
-      PPointer(PByte(FStateMachine) + $10)^ := Self;
+      FStateMachine.FField0842 := Self;
     end;
   end;
   if FInfoStructReset then
@@ -526,7 +517,7 @@ begin
   TXTerrain(Sub_00739BF8).Sub_0080FB2C(Stream);
   Sub_00846A88(Stream, 'MergeCameraBegin');
   TXCameraList(Sub_00739C0C).Sub_007AA644(Stream);
-  TXCamera(FObj(Sub_00739C0C, $11C)).Sub_007A9B4C(Stream);
+  Cams(Self).FMainCamera.Sub_007A9B4C(Stream);
   Sub_00846A88(Stream, 'MergeCameraEnd');
   FSeasonSet.Sub_00576E40(Stream);
   FDecalManager.Sub_0080CA70(Stream);
@@ -557,10 +548,10 @@ begin
     FStateMachine.FStack.Sub_008658DC(Stream, nil);
   TXBaseControl(Sub_00739C44).Sub_0076F7F4(Stream);
   Sub_00846A88(Stream, 'MergeModulesEnd');
-  V := FInt(FObj(FObj(Sub_00739BD8, $B8), $A8), $40)^ + 1;    // PORT: TXRenderTree +$B8 -> +$A8 colour table index
+  V := TXEnvironment(RT(Self).FEnvironment).FColorTableInterface.CurrTableInd + 1;  { render tree +B8 -> +A8 -> +40 }
   Stream.Write(V, 4);
   FPHDRCollection.Sub_005D62D0(Stream);
-  V := FInt(FPHDRCollection, 8)^;                             // PORT: TXPHDRCollection +8 count
+  V := FPHDRCollection.FCurrentHDRIndex;                       { +8 }
   Sub_00846C28(Stream, V);
   Sub_00846C28(Stream, 1);
   TXWaterFields(FWaterFields).Sub_0073BA20(Stream);
@@ -583,13 +574,13 @@ begin
     if Sub_00846C40(Stream, 'TerrainMapBegin') then
     begin
       if Sub_00739BD8 <> nil then
-        if FObj(Sub_00739BD8, $5C) <> nil then                // PORT: TXRenderTree +$5C scene
-          TOSWScene(FObj(Sub_00739BD8, $5C)).Sub_004CFEF4;
-      TCollection(FObj(FScenario, $34)).Clear;
+        if RT(Self).FScene <> nil then                         { render tree +5C scene }
+          RT(Self).FScene.Sub_004CFEF4;
+      AIM(Self).FAIRegions.Clear;
       if not AFast then
       begin
         TXWaterFields(FWaterFields).Sub_0073B8AC;
-        CallVirt(Sub_00739BE4, $78);                          // PORT: TXSpacePartition virtual +$78
+        TXSpacePartition(Sub_00739BE4).Sub_004C9A64;           { virtual +78 DeleteChildren }
         FDecalManager.Sub_0080C5C4;
         TXTerrain(Sub_00739BF8).Sub_0080CED8;
       end;
@@ -622,7 +613,7 @@ begin
         FWorld.FTrackNodes.Sub_007E5FB4(Stream);
         Stream.Seek(Int64(4), soCurrent);
         if Version = 4 then
-          Legacy := not FBool(FObj(Sub_00739BF8, $CC), $150)^    // PORT: terrain data +$150
+          Legacy := Ord(Ter(Self).FCC.FColorMode) = 0            { height field +150 (byte) }
         else if Version > 4 then
           Legacy := False;
       end;
@@ -632,7 +623,7 @@ begin
       if Sub_00846C40(Stream, 'MergeCameraBegin') then
       begin
         TXCameraList(Sub_00739C0C).Sub_007AA8AC(Stream, True);
-        TXCamera(FObj(Sub_00739C0C, $11C)).Sub_007A9710(Stream);
+        Cams(Self).FMainCamera.Sub_007A9710(Stream);
         Sub_00846C40(Stream, 'MergeCameraEnd');
       end;
       if not AFast then
@@ -690,7 +681,7 @@ begin
             if FStateMachine <> nil then
             begin
               FStateMachine.Sub_008628BC;
-              PPointer(PByte(FStateMachine) + $10)^ := Self;
+              FStateMachine.FField0842 := Self;
             end;
           end;
         end
@@ -705,13 +696,13 @@ begin
         Sub_00846C40(Stream, 'MergeModulesEnd');
       end;
       if Sub_00739BD8 <> nil then
-        if FObj(Sub_00739BD8, $5C) <> nil then
-          TOSWScene(FObj(Sub_00739BD8, $5C)).Sub_004CFEF8;
+        if RT(Self).FScene <> nil then
+          RT(Self).FScene.Sub_004CFEF8;
     end
     else
       Exit;
     Stream.Read(I, 4);
-    TXColorTableInterface(FObj(FObj(Sub_00739BD8, $B8), $A8)).SetCurrTableInd(I - 1);
+    TXEnvironment(RT(Self).FEnvironment).FColorTableInterface.SetCurrTableInd(I - 1);
     FPHDRCollection.Sub_005D62E8(Stream);
     I := Sub_00846C08(Stream);
     Version := Sub_00846C08(Stream);

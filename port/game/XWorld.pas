@@ -126,7 +126,7 @@ var
 implementation
 
 uses
-  Math, OSWGeometry;
+  Math, OSWGeometry, XTerrain, XTerrainData;
 
 { ----------------------------------------------------------------------------------------------------- TXCell }
 
@@ -539,11 +539,11 @@ end;
 { Terrain size of a map: TXMap.GetTerrain (0x739BF8) +$C8 -> object with Width (+4) and Height (+8). }
 procedure MapTerrainSize(Map: TObject; out W, H: Integer);
 var
-  T: PByte;
+  T: TXTerrainData;
 begin
-  T := PPointer(PByte(GXMapGetTerrain(Map)) + $C8)^;  // PORT: terrain data object +$C8 (XTerrain not used here)
-  W := PInteger(T + 4)^;
-  H := PInteger(T + 8)^;
+  T := TXTerrain(GXMapGetTerrain(Map)).FC8;          { terrain +C8 (named: FPC layouts differ from Delphi 7) }
+  W := T.FWidth;                                     { +4 }
+  H := T.FHeight;                                    { +8 }
 end;
 
 function InR(V, A, B: Integer): Boolean; inline;

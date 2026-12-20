@@ -51,7 +51,7 @@ type
   end;
 
   TXWaterFields = class(TObject)
-  private
+  public   { PORT: fields set by XMap (TXMap.Create) }
     FList: TPersistentObjectList;                { 04 }
     FSpacePartition: TXSpacePartition;           { 08 }
     FWaterManager: TXWaterManager;               { 0C }

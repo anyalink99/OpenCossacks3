@@ -179,7 +179,7 @@ begin
   if Context = nil then Context := Self;
   Result := nil;
   if Parser.Sub_00517DB4(5) then
-    Result := Context.Sub_0051FCB0(Parser.FPasToken.FText)
+    Result := Context.Sub_0051FCB0(Parser.FPasPrevToken.FText)
   else if GameUnit177.Sub_00519134(Parser, $1C) and Parser.Sub_00517DB4($10) and
     Sub_00519638(Parser, Context, T, V) and dsBase.Sub_0051F2C8(T) then
   begin
@@ -224,8 +224,8 @@ var
   L20: Variant;
 begin
   Result := Sub_00519CE4(Parser, Context, L10, L20);
-  Op1 := Parser.FPasNextToken.FKind;
-  Op2 := Parser.FPasNextToken.FOperator;
+  Op1 := Parser.FPasToken.FKind;
+  Op2 := Parser.FPasToken.FOperator;
   while Result and ((Op1 in [$19, $1A]) or ((Op2 in [$1E, $1F]) and dsBase.Sub_0051F2C8(L10))) do
   begin
     Parser.Sub_00517C98;
@@ -259,8 +259,8 @@ begin
     else
       Break;
     end;
-    Op1 := Parser.FPasNextToken.FKind;
-    Op2 := Parser.FPasNextToken.FOperator;
+    Op1 := Parser.FPasToken.FKind;
+    Op2 := Parser.FPasToken.FOperator;
     Result := True;
   end;
   Value := L20;
@@ -276,7 +276,7 @@ var
   L20: Variant;
 begin
   Result := Sub_005199B4(Parser, Context, L10, L20);
-  Op := Parser.FPasNextToken.FOperator;
+  Op := Parser.FPasToken.FOperator;
   while Result and (Op = $1D) and dsBase.Sub_0051F30C(L10) do
   begin
     Parser.Sub_00517C98;
@@ -284,7 +284,7 @@ begin
     if not Sub_005199B4(Parser, Context, DataType, Value) then Break;
     if not dsBase.Sub_0051F30C(DataType) then Break;
     L20 := Boolean(L20) and Boolean(Value);
-    Op := Parser.FPasNextToken.FOperator;
+    Op := Parser.FPasToken.FOperator;
     Result := True;
   end;
   Value := L20;
@@ -300,7 +300,7 @@ var
   L20: Variant;
 begin
   Result := Sub_005196AC(Parser, Context, L10, L20);
-  Op := Parser.FPasNextToken.FKind;
+  Op := Parser.FPasToken.FKind;
   while Result and (Op in [8..13]) do
   begin
     Parser.Sub_00517C98;
@@ -325,7 +325,7 @@ begin
       13: L20 := L20 >= Value;
     end;
     L10 := dsBase.Sub_0051F578;
-    Op := Parser.FPasNextToken.FKind;
+    Op := Parser.FPasToken.FKind;
     Result := True;
   end;
   Value := L20;
@@ -341,7 +341,7 @@ var
   L20: Variant;
 begin
   Result := Sub_005198B8(Parser, Context, L10, L20);
-  Op := Parser.FPasNextToken.FOperator;
+  Op := Parser.FPasToken.FOperator;
   while Result and (Op in [$1E, $1F]) and dsBase.Sub_0051F30C(L10) do
   begin
     Parser.Sub_00517C98;
@@ -352,7 +352,7 @@ begin
       $1E: L20 := Boolean(L20) or Boolean(Value);
       $1F: L20 := Boolean(L20) xor Boolean(Value);
     end;
-    Op := Parser.FPasNextToken.FOperator;
+    Op := Parser.FPasToken.FOperator;
     Result := True;
   end;
   Value := L20;
@@ -368,8 +368,8 @@ var
   L20: Variant;
 begin
   Result := Sub_00519F94(Parser, Context, L10, L20);
-  Op1 := Parser.FPasNextToken.FKind;
-  Op2 := Parser.FPasNextToken.FOperator;
+  Op1 := Parser.FPasToken.FKind;
+  Op2 := Parser.FPasToken.FOperator;
   while Result and ((Op1 in [$17, $18]) or (Op2 in [$21, $22]) or
     ((Op2 in [$1D, $23, $24]) and dsBase.Sub_0051F2C8(L10))) do
   begin
@@ -394,8 +394,8 @@ begin
     end;
     if dsBase.Sub_0051F34C(L10) or dsBase.Sub_0051F34C(DataType) then
       L10 := dsBase.Sub_0051F580;
-    Op1 := Parser.FPasNextToken.FKind;
-    Op2 := Parser.FPasNextToken.FOperator;
+    Op1 := Parser.FPasToken.FKind;
+    Op2 := Parser.FPasToken.FOperator;
     Result := True;
   end;
   Value := L20;
@@ -426,29 +426,29 @@ begin
       end;
     5:
       begin
-        Item := TDSConstant(Context.Sub_0051FC74(Parser.FPasToken.FText));
+        Item := TDSConstant(Context.Sub_0051FC74(Parser.FPasPrevToken.FText));
         if Item = nil then Exit;
         Value := Item.FValue;
         DataType := TDSTypeBase(Item.FDataType);
       end;
     3:
       begin
-        Value := Parser.FPasToken.FIntValue;
+        Value := Parser.FPasPrevToken.FIntValue;
         DataType := dsBase.Sub_0051F560;
       end;
     4:
       begin
-        Value := Parser.FPasToken.FFloatValue;
+        Value := Parser.FPasPrevToken.FFloatValue;
         DataType := dsBase.Sub_0051F580;
       end;
     2:
       begin
-        Value := Parser.FPasToken.FText;
+        Value := Parser.FPasPrevToken.FText;
         DataType := dsBase.Sub_0051F570;
       end;
     6:
       begin
-        Token := Parser.FPasToken;
+        Token := Parser.FPasPrevToken;
         if Token.FOperator in [$18, $19] then
         begin
           Value := Token.FOperator = $18;
@@ -485,7 +485,7 @@ var
   Default: Variant;
 begin
   Result := True;
-  while not (Parser.FPasNextToken.FOperator in EndTokens) and not (Parser.FPasNextToken.FKind in EndTypes) do
+  while not (Parser.FPasToken.FOperator in EndTokens) and not (Parser.FPasToken.FKind in EndTypes) do
   begin
     Flags := [];
     if GameUnit177.Sub_00519134(Parser, $16) then
@@ -497,9 +497,9 @@ begin
     repeat
       if not Parser.Sub_00517DB4(5) then Exit;
       Info := TDSVariableInfo.Create;
-      Info.FName := Parser.FPasToken.FText;
+      Info.FName := Parser.FPasPrevToken.FText;
       Info.FFlags := Flags;
-      Info.FCaret := Parser.FPasToken.FCaret;
+      Info.FCaret := Parser.FPasPrevToken.FCaret;
       List.Sub_0089DD90(Info);
     until not Parser.Sub_00517DB4($16);
     ParamType := nil;
@@ -592,7 +592,7 @@ begin
     Parser.Sub_00517C98;
     if Parser.Sub_00517DB4(5) then
     begin
-      S := Parser.FPasToken.FText;
+      S := Parser.FPasPrevToken.FText;
       if SameText(S, Constant.FName) then
         if Parser.Sub_00517DB4(8) then
           if Sub_00519638(Parser, Self, T, V) then
@@ -619,7 +619,7 @@ begin
   Result := nil;
   if Parser.Sub_00517DB4(5) then
   begin
-    S := Parser.FPasToken.FText;
+    S := Parser.FPasPrevToken.FText;
     if Parser.Sub_00517DB4(8) then
       if Sub_00519638(Parser, Self, T, V) then
         Result := Sub_0051A6E8(S, T, V);
@@ -671,7 +671,7 @@ begin
     else
       Break;
     if not Parser.Sub_00517DB4(5) then Break;
-    Name := Parser.FPasToken.FText;
+    Name := Parser.FPasPrevToken.FText;
     if Sub_0051FC68(Name) <> nil then Break;
     if Parser.Sub_00517DB4($E) and not Parser.Sub_00517DB4($F) then
     begin

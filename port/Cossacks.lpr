@@ -4,6 +4,10 @@ program Cossacks;
 
 {$I oc3.inc}
 {$apptype gui}
+{ stack as in the native PE header: reserve $1000000, commit $F00000. The script code generator emits
+  frames of 100 KB and more without stack probes, which only work with the stack committed in advance. }
+{$MAXSTACKSIZE $01000000}
+{$MINSTACKSIZE $00F00000}
 
 uses
   Interfaces, // LCL widgetset first

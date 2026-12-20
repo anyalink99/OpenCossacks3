@@ -172,7 +172,7 @@ var
 implementation
 
 uses
-  Types, OSWGeometry, XMath, XWorld;
+  Types, OSWGeometry, XMath, XWorld, XGameObject;
 
 const
   C1E6: Extended = 1E-6;
@@ -1561,7 +1561,7 @@ end;
 { Status word of the game object of a collision interface (TXGameObject +$1A4; 100 = path request queued). }
 function PathStatus(C: TXCollisionInterface): PInteger; inline;
 begin
-  Result := PInteger(PByte(C.FGameObject) + $1A4);  // PORT: TXGameObject field +$1A4 (XGameObject not used here)
+  Result := @TXGameObject(C.FGameObject).FField0843;  { TXGameObject +1A4 (named: FPC layouts differ from Delphi 7) }
 end;
 
 procedure TPathDataThread.Sub_0084DF64;
