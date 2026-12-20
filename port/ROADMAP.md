@@ -3,6 +3,35 @@
 Goal: a working `Cossacks.exe` built with Free Pascal from this project's own Act 1 recovery (`decomp/`), behaving
 like the original game. First target `x86_64-win64`; `i386-win32` and Linux follow from the same sources.
 
+## Hard requirement: full compatibility with the original game
+
+The port must be interchangeable with the original `cossacks.exe`:
+
+- **Data formats:** it reads and writes the same files byte for byte. That covers archives, maps, scenarios,
+  config, profiles, saves and replays, and its own files must load in the original.
+- **Network:** it plays LAN and online games against the original. Message layouts, the lockstep turn order and
+  the simulation results must be identical, so games never fall out of sync.
+- **Replays and saves:** replays recorded by the original play back identically in the port, and the other way
+  round. Saves load in both directions.
+
+Consequences for every unit:
+
+- Each record or class that reaches a stream, file, save, replay or network packet keeps its original binary layout.
+  Use fixed-size types (`LongInt`, `Cardinal`, `Word`, `Byte`, `Single`, `Double`) and never pointers or
+  `NativeInt`. Keep the original field order, alignment and read/write order. Write `packed` only where the
+  original was packed.
+- Enumerations and sets keep the Delphi sizes; `port/inc/oc3.inc` sets `PACKENUM 1`, `PACKSET 1` and
+  `PACKRECORDS 8`. Every unit includes it.
+- Strings in files and packets keep their original byte encoding: `AnsiString` in the system code page, or
+  `WideString`/UTF-16. Nothing is converted to UTF-8 there.
+- `Random` comes from `port/compat/OC3Random`: the Delphi 7 generator, checked against the game executable.
+- Floating point: the original simulation runs on the x87 FPU with 80-bit `Extended` and the Delphi control word
+  `$1332`. Bit-identical results therefore need an x87 target: **`i386-win32` is the compatibility build.**
+  `x86_64-win64` uses SSE2 and a 64-bit `Extended`, so it is a development and single-player build until the
+  simulation is shown to stay in sync there. All code must compile for both targets.
+- Compatibility gets its own tests (stage 6): round trips of the original files, playback of replays recorded
+  by the original, and simulation hashes per tick compared with the original.
+
 Status legend: **done**, **in progress**, **next**, **later**.
 
 ## Stage 0. Scaffolding (done)
@@ -97,8 +126,9 @@ Exit criterion: `Cossacks.lpr` compiles and links into an executable.
 
 ## Stage 8. More targets (later)
 
-`i386-win32`, which keeps the original data layouts and is the easiest way to get multiplayer compatibility,
-then `x86_64-linux` (GTK2/Qt LCL widgetset, OpenGL, OpenAL).
+`i386-win32` is the compatibility build (see the hard requirement) and is built alongside win64 as soon as the
+i386 compiler is installed. After that comes `x86_64-linux` (GTK2/Qt LCL widgetset, OpenGL, OpenAL).
+Network and replay compatibility on 64-bit targets needs a proof that floating-point results match.
 
 ## Rules
 
