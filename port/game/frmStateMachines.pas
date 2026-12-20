@@ -162,10 +162,10 @@ end;
 
 procedure TFormStateMachines.ButtonReloadGlobalClick(Sender: TObject);
 begin
-  { PORT: the original reloads the scripts with Sub_00705944.Sub_00707DDC(<FField32C +50>.<+148 path>, False);
-    nothing in the game stores FField32C, so the test below always fails and the handler does nothing. }
+  { native: reload the scripts from <FField32C +$50>.<+$148 path> (raw offsets: the object stored at +32C is never
+    written by the game, so its class is unknown) }
   if FField32C <> nil then
-    ;
+    Sub_00705944.Sub_00707DDC(PAnsiString(PByte(PPointer(PByte(FField32C) + $50)^) + $148)^, False);
 end;
 
 procedure TFormStateMachines.DoApplyVariables(Sender: TObject);

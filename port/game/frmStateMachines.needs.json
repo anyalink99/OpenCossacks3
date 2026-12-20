@@ -1,6 +1,1 @@
-[{"unit": "frmAIXEditor", "decl": "function Sub_008C39D0: TAIXEditor;", "why": "0x8C39D0 the shared editor window (G009059BC, created on first use); frmStateMachines.Sub_008C17C4"},
- {"unit": "frmAIXEditor", "decl": "procedure Sub_008C3A10(Editor: TAIXEditor);", "why": "0x8C3A10 make Editor the shared window (old one kept in the list 0x8C3A98)"},
- {"unit": "frmAIXEditor", "decl": "function Sub_008C3AB8(AObject: TObject; ALibrary: TObject): TAIXEditor;", "why": "0x8C3AB8 editor for a machine (EDX = TFormStateMachines+330 library)"},
- {"unit": "frmAIXEditor", "decl": "function Sub_008C3B18(AObject: TObject; ALibrary: TObject): TAIXEditor;", "why": "0x8C3B18 editor for a machine in a separate window"},
- {"unit": "frmAIXEditor", "decl": "procedure Sub_008C3C0C(Editor: TAIXEditor);", "why": "0x8C3C0C close the other editors (EAX = editor)"},
- {"unit": "frmAIXEditor", "decl": "procedure Sub_008C3CD4(Editor: TAIXEditor);", "why": "0x8C3CD4 close the other modal editors (EAX = editor)"}]
+[]

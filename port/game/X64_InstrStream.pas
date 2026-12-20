@@ -90,61 +90,42 @@ procedure Sub_0052D9FC(var Arg: TX64Argument);                                 {
 
 implementation
 
-{ PORT: local copies of tiny routines of units not ported yet (same behaviour as the game):
-  X64_Types 0x517EC0, X64_Instruction 0x521388, X64_SIB 0x52D7B8/0x52D7D0, X64_Prefixes 0x52D820. }
+uses
+  X64_Types, X64_Instruction, X64_SIB, X64_Prefixes;
+
+{ thin adapters to the X64_Types / X64_Instruction / X64_SIB / X64_Prefixes routines (the local record types
+  of this unit have the same layout as theirs) }
 
 { X64_Types 0x517EC0: width code -> byte count }
-function WidthBytes(W: Cardinal): Integer;
+function WidthBytes(W: Cardinal): Integer; inline;
 begin
-  case W and $7F of
-    1: Result := 1;
-    2: Result := 2;
-    3: Result := 4;
-    4: Result := 8;
-    5: Result := 10;
-    6: Result := 16;
-  else
-    Result := 0;
-  end;
+  Result := X64_Types.Sub_00517EC0(Integer(W));
 end;
 
 { X64_Instruction 0x521388 }
-function PackModRM(const M: TX64ModRM): Byte;
+function PackModRM(const M: TX64ModRM): Byte; inline;
 begin
-  Result := Byte((M.Mode shl 6) or (M.Reg shl 3) or M.RM);
+  Result := Sub_00521388(X64_Instruction.PX64ModRM(@M)^);
 end;
 
 { X64_SIB 0x52D7D0 }
-function PackSIB(const S: TX64SIB): Byte;
+function PackSIB(const S: TX64SIB): Byte; inline;
 begin
-  Result := Byte((S.Scale shl 6) or (S.Index shl 3) or S.Base);
+  Result := Sub_0052D7D0(X64_SIB.PX64SIB(@S)^);
 end;
 
 { X64_SIB 0x52D7B8 }
-function ScaleCode(A: Integer): Integer;
+function ScaleCode(A: Integer): Integer; inline;
 begin
-  if (A < 0) or (A > 3) then
-    Result := 0
-  else
-    Result := A;
+  Result := Sub_0052D7B8(A);
 end;
 
 { X64_Prefixes 0x52D820 }
-procedure ClearEncodeState(var S: TX64EncodeState);
+procedure ClearEncodeState(var S: TX64EncodeState); inline;
+type
+  PState = ^X64_Prefixes.TX64EncodeState;
 begin
-  S.Flags := 0;
-  S.Prefixes := 0;
-  S.PrefixByte := 0;
-  S.Opcode := 0;
-  S.ModRM.Mode := 0; S.ModRM.Reg := 0; S.ModRM.RM := 0;
-  S.SIB.Scale := 0; S.SIB.Index := 0; S.SIB.Base := 0;
-  Sub_0051B4CC(S.Displacement);
-  Sub_0051B4CC(S.Immediate);
-  S.Flags := 0;
-  S.DispFixup := 0;
-  S.DispSymbol := nil;
-  S.ImmFixup := 0;
-  S.ImmSymbol := nil;
+  Sub_0052D820(PState(@S)^);
 end;
 
 function SymFlags(Obj: TDSBaseObject): Byte; inline;

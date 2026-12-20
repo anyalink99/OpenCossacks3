@@ -19,6 +19,130 @@ implementation
 
 uses OSWAnimatedSprite, OSWAtmosphere, OSWCadencer, OSWCollection, OSWFireFX, OSWFountainFX, OSWGeometry, OSWMisc, OSWParticleFX, OSWScene, OSWSerializer, OSWSpriteFX, OSWTexture, OSWThorFX, OSWTrail, ValueReader, XAnimation, XBehaviours, XCastleCollection, XCollisionMask, XDMScript, XDecal, XGameObject, XGroup, XLODProxyActor, XLightShader, XParticleFX, XPlayer, XProject, XProperty, XRecordManager, XSpacePartition, XStateMachine, XTracerFX, XTrackPoint, XTrackPointPreset, XWallConstructor, XWorld;
 
+{ ---- helpers: the script handle of a game object is the object pointer, validated by TXDMScript ---- }
+
+{ 0x706090 on the handle: the game object or nil }
+function ScriptGO(Handle: Integer): TXGameObject; overload; inline;
+begin
+  Result := TXGameObject(Sub_00705944.Sub_00706090(TObject(PtrInt(Handle))));
+end;
+
+function ScriptGO(Obj: TObject): TXGameObject; overload; inline;
+begin
+  Result := TXGameObject(Sub_00705944.Sub_00706090(Obj));
+end;
+
+{ 0x705D38: the owner of the running state machine (a game object when 0x705D48 is True) }
+function ScriptCurGO: TXGameObject; inline;
+begin
+  Result := TXGameObject(Sub_00705944.Sub_00705D38);
+end;
+
+{ 0x7CE6A4 (XGameObject): the terrain tile block under the object's position }
+function GameObjectTileBlock(Obj: TXGameObject): TXTileBlock;
+begin
+  Result := GProject.GetTerrain.FCC.Sub_00815868(Obj.FPosition.FCoords[0], Obj.FPosition.FCoords[2]);
+end;
+
+{ shared body of GameObjectPFXScaleByHandle (0x64E788) and MyGameObjectPFXScale (0x64E8A4) }
+procedure ScalePFXEffect(E: TOSWSourcePFXEffect; X, Y, Z: Single);
+var
+  SX, SY, SZ: Single;
+begin
+  SX := X;
+  SY := Y;
+  SZ := Z;
+  E.FInitialPosition.FCoords[0] := E.FInitialPosition.FCoords[0] * SX;
+  E.FInitialPosition.FCoords[1] := E.FInitialPosition.FCoords[1] * SY;
+  E.FInitialPosition.Sub_00890D34(2, E.FInitialPosition.FCoords[2] * SZ);
+  E.FPositionDispersionRange.FCoords[0] := E.FPositionDispersionRange.FCoords[0] * SX;
+  E.FPositionDispersionRange.FCoords[1] := E.FPositionDispersionRange.FCoords[1] * SY;
+  E.FPositionDispersionRange.Sub_00890D34(2, E.FPositionDispersionRange.FCoords[2] * SZ);
+  E.FInitialVelocity.FCoords[0] := E.FInitialVelocity.FCoords[0] * SX;
+  E.FInitialVelocity.FCoords[1] := E.FInitialVelocity.FCoords[1] * SY;
+  E.FInitialVelocity.Sub_00890D34(2, E.FInitialVelocity.FCoords[2] * SZ);
+  E.FVelocityDispersion := (SX + SY + SZ) * E.FVelocityDispersion / 3;
+end;
+
+{ MyGameObjectPFXIsCreated (0x64EB18): the effect of the manager's kind with the key exists on the object }
+function PFXEffectExists(Item: TXPFXItem; Obj: TXGameObject; const Key: AnsiString): Boolean;
+begin
+  Result := False;
+  case Ord(Item.GetPFXType) of
+    1: Result := Sub_00888A38(Obj, Key) <> nil;
+    2: Result := Sub_00885498(Obj, Key) <> nil;
+    3: Result := Sub_008819AC(Obj, Key) <> nil;
+    4: Result := Sub_008813AC(Obj, Key) <> nil;
+    5: Result := Sub_00879928(Obj, Key) <> nil;
+    6: Result := Sub_00805484(Obj, Key) <> nil;
+    7: Result := Sub_0080184C(Obj, Key) <> nil;
+    8: Result := Sub_007FE3A8(Obj, Key) <> nil;
+    9: Result := Sub_007F8710(Obj, Key) <> nil;
+  end;
+end;
+
+{ the hidden '@pool' player (CreatePoolGameObjectHandle 0x654E0C, FreeToPoolGameObjectHandle 0x654F24) }
+function CreatePoolPlayer: TXPlayer;
+begin
+  Result := Sub_00705944.F4C.FPlayers.Sub_0078FE38;
+  Result.Sub_0078E320(Sub_00705944.F4C.Sub_00710068.Sub_00572DF0('misc'));
+  Result.FName := '@pool';
+  Result.Sub_0078E444(2);
+  Result.FEnabled := True;
+  Result.FStatic := True;
+end;
+
+{ shared body of GameObjectChildToParent (0x651230) and GameObjectMyChildToParent (0x651370) }
+procedure GameObjectChildToParentDo(Obj: TXGameObject);
+begin
+  Obj.Sub_007CED58;
+  Obj.FPosition.FCoords := Obj.FParent.FPosition.FCoords;
+  Obj.FDirection.FCoords := Obj.FParent.FDirection.FCoords;
+  Obj.FUp.FCoords := Obj.FParent.FUp.FCoords;
+  Obj.FScaling.FCoords := Obj.FParent.FScaling.FCoords;
+  Obj.Sub_004C9DF0(False);
+  Obj.Sub_004CB90C(Sub_00705944.F4C.GetRender.FRenderTree.FSpacePartition);
+  Obj.FActive := True;
+  Obj.FField0226 := True;
+  Obj.Sub_004CB948(Obj.FPosition);
+  if Obj.Sub_007C3328 then
+  begin
+    if Obj.Sub_007C32EC <> nil then Obj.Sub_007C32EC.Sub_00863A64;
+    if Length(Obj.FObjectData.FStateMachineProperty.FInitStateName) > 0 then
+      Obj.Sub_007CA310(Obj.FObjectData.FStateMachineProperty.FInitStateName);
+  end;
+  if Obj.FOwnerPlayer <> nil then TXPlayer(Obj.FOwnerPlayer).Sub_0078EC30(Obj);
+  Obj.Sub_007CED34;
+  if Obj.FTagObject is TXSpaceChild then
+    TXSpaceChild(Obj.FTagObject).FOnDestroy := Obj.Sub_007CEF24;
+end;
+
+{ shared body of GameObjectParentToChild (0x652DD0) and GameObjectMyParentToChild (0x652EDC) }
+procedure GameObjectParentToChildDo(Obj, Parent: TXGameObject);
+var
+  Idx: Integer;
+  L: TPersistentObjectList;
+begin
+  Obj.Sub_007CED58;
+  Idx := Obj.FUniqueID;
+  Obj.Sub_004CB90C(Parent);
+  L := Sub_00705944.F4C.GetRender.FRenderTree.FSpacePartition.FGameObjects;
+  if (Idx > 0) and (Idx < L.FCount) and (L.Sub_0089DF30(Idx) = nil) then
+  begin
+    L.Sub_0089E030(Idx, Obj);
+    Obj.FUniqueID := Idx;
+  end;
+  Obj.FActive := False;
+  Obj.FField0226 := True;
+  if Obj.FOwnerPlayer <> nil then TXPlayer(Obj.FOwnerPlayer).Sub_0078ED30(Obj);
+  Obj.FTagObject := nil;
+  Obj.Sub_007CED34;
+  if Parent.FActor.FMasterObject.FLODLevel <> Obj.FActor.FMasterObject.FLODLevel then
+    Obj.FActor.Sub_0056A364(Parent.FActor.FMasterObject.FLODLevel);
+  Obj.Sub_004C9DF0(True);
+  Parent.Sub_007CFDA0;
+end;
+
 { $00645BA8 }
 function GetGameObjectFrameAnimationNameByHandle(gohandle:Integer):AnsiString;stdcall;
 var
@@ -87,14 +211,27 @@ end;
 procedure SetGameObjectMyCurrentFrame(CurrentFrame:Integer);
 stdcall;
 begin
-  // PORT: not ported yet: field +$F0 beyond the instance size of TOSWBaseMesh
+  if Sub_00705944.Sub_00705D48 then
+  begin
+    ScriptCurGO.Sub_007C773C(CurrentFrame);
+    if Pointer(TXBaseActor(ScriptCurGO.Sub_007C76A8).FTagObject) = Pointer(ScriptCurGO.FActor) then
+      TXBaseActor(ScriptCurGO.Sub_007C76A8).FCurrentFrame := CurrentFrame;
+  end;
 end;
 
 { $00645D70 }
 procedure SetGameObjectCurrentFrameByHandle(Handle,CurrentFrame:Integer);
 stdcall;
+var
+  Obj: TXGameObject;
 begin
-  // PORT: not ported yet: field +$F0 beyond the instance size of TOSWBaseMesh
+  Obj := ScriptGO(Handle);
+  if Obj <> nil then
+  begin
+    Obj.Sub_007C773C(CurrentFrame);
+    if Pointer(TXBaseActor(Obj.Sub_007C76A8).FTagObject) = Pointer(Obj.FActor) then
+      TXBaseActor(Obj.Sub_007C76A8).FCurrentFrame := CurrentFrame;
+  end;
 end;
 
 { $00645DBC }
@@ -667,8 +804,17 @@ end;
 procedure GameObjectTrackPointSetByHandle(Handle,Index:Integer;
 X,Y,Z:Single);
 stdcall;
+var
+  Obj: TXGameObject;
+  V: TAffineVector;
 begin
-  // PORT: not ported yet: field +$4 on untyped (Obj.Field0495.Sub_007D5A2C(Index))
+  Obj := ScriptGO(Handle);
+  if (Obj <> nil) and (Index >= 0) and (Index < TXTrackPoint(Obj.FField0495).Sub_007D1E20) then
+  begin
+    V := Sub_004A2144(X, Y, Z);
+    TXTrackPoint(Obj.FField0495).Sub_007D5A2C(Index).FPosition := V;
+    TXTrackPoint(Obj.FField0495).Sub_007D223C;
+  end;
 end;
 
 { $006469F4 }
@@ -732,24 +878,87 @@ end;
 procedure GetGameObjectTLFTransformedPositionZByHandle(Handle:Integer;
 var X,Y,Z:Single);
 stdcall;
+var
+  Obj: TXGameObject;
+  V: TVector;
 begin
-  // PORT: not ported yet: field +$EC beyond the instance size of TOSWBaseMesh
+  Obj := ScriptGO(Handle);
+  if Obj <> nil then
+  begin
+    if Ord(Obj.FActor.FMasterObject.FReference) = 3 then
+    begin
+      V := Obj.FActor.FMasterObject.Sub_00553104(Obj.FActor.FCurrentFrame);
+      V := Sub_004A4814(V, Obj.Sub_004CA134);
+    end
+    else
+      V := Obj.Sub_004CA428;
+    X := V[0];
+    Y := V[1];
+    Z := V[2];
+  end
+  else
+  begin
+    X := 0;
+    Y := 0;
+    Z := 0;
+  end;
 end;
 
 { $00646C04 }
 procedure GetGameObjectTLFTransformedPositionLocalByHandle(Handle:Integer;
 var X,Y,Z:Single);
 stdcall;
+var
+  Obj: TXGameObject;
+  V: TVector;
 begin
-  // PORT: not ported yet: field +$EC beyond the instance size of TOSWBaseMesh
+  Obj := ScriptGO(Handle);
+  if Obj <> nil then
+  begin
+    if Ord(Obj.FActor.FMasterObject.FReference) = 3 then
+    begin
+      V := Obj.FActor.FMasterObject.Sub_00553104(Obj.FActor.FCurrentFrame);
+      V := Sub_004A4814(V, Obj.Sub_004CC268);
+    end
+    else
+      V := Obj.FPosition.FCoords;
+    X := V[0];
+    Y := V[1];
+    Z := V[2];
+  end
+  else
+  begin
+    X := 0;
+    Y := 0;
+    Z := 0;
+  end;
 end;
 
 { $00646CC4 }
 procedure GetGameObjectTLFPositionByHandle(Handle:Integer;
 var X,Y,Z:Single);
 stdcall;
+var
+  Obj: TXGameObject;
+  V: TVector;
 begin
-  // PORT: not ported yet: field +$EC beyond the instance size of TOSWBaseMesh
+  Obj := ScriptGO(Handle);
+  if Obj <> nil then
+  begin
+    if Ord(Obj.FActor.FMasterObject.FReference) = 3 then
+      V := Obj.FActor.FMasterObject.Sub_00553104(Obj.FActor.FCurrentFrame)
+    else
+      V := Obj.FPosition.FCoords;
+    X := V[0];
+    Y := V[1];
+    Z := V[2];
+  end
+  else
+  begin
+    X := 0;
+    Y := 0;
+    Z := 0;
+  end;
 end;
 
 { $00646D5C }
@@ -1700,14 +1909,68 @@ end;
 procedure ReloadGameObjectProperties(Handle:Integer;
 const RaceName,NewBase:AnsiString);
 stdcall;
+var
+  Obj: TXGameObject;
+  Race: TXRace;
+  Coll: TXObjectCollection;
+  Item: TXObjectItem;
 begin
-  // PORT: not ported yet: field +$34 on untyped (Race)
+  Obj := ScriptGO(Handle);
+  if Obj = nil then Exit;
+  if RaceName = '' then
+    Race := TXRace(Obj.Sub_007C73FC)
+  else
+    Race := Sub_00705944.F4C.Sub_00710068.Sub_00572DF0(RaceName);
+  if Race <> nil then Coll := Race.FObjectCollection else Coll := nil;
+  if Coll <> nil then Item := Coll.Sub_00573F58(NewBase) else Item := nil;
+  if Item <> nil then
+  begin
+    if Obj.Sub_004CC40C then Sub_004C4B00(Obj.GetBehaviours);
+    if Obj.Sub_004CC458 then Sub_004C4B00(Obj.GetEffects);
+    Obj.Sub_007C65A4(Item.GetProperties.FActorProperty);
+    Obj.Sub_007C65A4(Item.GetProperties.FAutoChildrenProperty);
+    Obj.Sub_007C65A4(Item.GetProperties.FScaleProperty);
+    Obj.FField0741 := True;
+    Obj.Sub_007C8170;
+  end;
 end;
 
 { $0064826C }
-procedure Sub_0064826C(P8, PC, P10: Integer); stdcall;
+{ ReloadGameObjectBaseName }
+procedure Sub_0064826C(Handle: Integer; const RaceName, BaseName: AnsiString); stdcall;
+var
+  Obj: TXGameObject;
+  Race: TXRace;
+  Coll: TXObjectCollection;
+  Item: TXObjectItem;
+  Dir, Up: TAffineVector;
+  Pos: TAffineVector;
+  PT: TProgressTimes;
 begin
-  // PORT: not ported yet: field +$34 on untyped (E:)
+  Obj := ScriptGO(Handle);
+  if Obj = nil then Exit;
+  if RaceName = '' then
+    Race := TXRace(Obj.Sub_007C73FC)
+  else
+    Race := Sub_00705944.F4C.Sub_00710068.Sub_00572DF0(RaceName);
+  if Race <> nil then Coll := Race.FObjectCollection else Coll := nil;
+  if Coll <> nil then Item := Coll.Sub_00573F58(BaseName) else Item := nil;
+  if Item <> nil then
+  begin
+    if Obj.Sub_004CC40C then Sub_004C4B00(Obj.GetBehaviours);
+    if Obj.Sub_004CC458 then Sub_004C4B00(Obj.GetEffects);
+    Obj.Sub_007C76B8(Item.GetLODActor);
+    Dir := Obj.FDirection.Sub_00890D28;
+    Up := Obj.FUp.Sub_00890D28;
+    Pos := Obj.FPosition.Sub_00890D28;
+    Obj.Sub_007C6E28(Item.GetProperties, Pos, nil, nil, nil, nil, nil, nil, nil);
+    Obj.Sub_007C8170;
+    Obj.FDirection.Sub_00890C7C(Dir);
+    Obj.FUp.Sub_00890D00(Up);
+  end;
+  PT.newTime := Sub_00705944.F4C.FNewTime;
+  PT.deltaTime := 0.001;
+  Obj.Sub_00890850(PT);
 end;
 
 { $006483B0 }
@@ -1923,15 +2186,65 @@ begin
 end;
 
 { $00648834 }
+{ GameObjectMyCreatePath }
 procedure Sub_00648834(X1, Y1, Z1, X2, Y2, Z2: Single); stdcall;
+var
+  V: TAffineVector;
+  P: TPoint;
+  Path: TXPath;
 begin
-  // PORT: not ported yet: field +$10 on TObject (Sub_00705944.Sub_00705D38.CollisionData.FPath.FCollision)
+  if Sub_00705944.Sub_00705D48 then
+  begin
+    ScriptCurGO.FCollisionData.FPath.FWorld := TXPlayer(ScriptCurGO.FOwnerPlayer).Sub_0078E2D4;
+    TXCollisionInterface(ScriptCurGO.FCollisionData.FPath.FCollision).SetWorld(TXPlayer(ScriptCurGO.FOwnerPlayer).Sub_0078E2D4);
+    TXCollisionInterface(ScriptCurGO.FCollisionData.FPath.FCollision).FGameObject := ScriptCurGO;
+    Sub_004A2188(V, X1, 0, Z1);
+    P := TXWorld(ScriptCurGO.FCollisionData.FWorld).Sub_007D9374(V);
+    Path := ScriptCurGO.FCollisionData.FPath;
+    Path.FStart.X := P.X;
+    Path.FStart.Y := P.Y;
+    Sub_004A2188(V, X2, 0, Z2);
+    P := TXWorld(ScriptCurGO.FCollisionData.FWorld).Sub_007D9374(V);
+    Path := ScriptCurGO.FCollisionData.FPath;
+    Path.FGoal.X := P.X;
+    Path.FGoal.Y := P.Y;
+    if ScriptCurGO.FCollisionData.FPath.Sub_0085DDF0 then
+      ScriptCurGO.FCollisionData.FPath.Sub_0085F618;
+  end;
 end;
 
 { $006489A8 }
+{ GameObjectMyAddPath }
 procedure Sub_006489A8(EndX,EndY,EndZ:Single); stdcall;
+var
+  Count: Integer;
+  V: TAffineVector;
+  P: TPoint;
+  Path: TXPath;
 begin
-  // PORT: not ported yet: member Vec4 of untyped Node:^
+  if Sub_00705944.Sub_00705D48 then
+  begin
+    ScriptCurGO.FCollisionData.FPath.FWorld := TXPlayer(ScriptCurGO.FOwnerPlayer).Sub_0078E2D4;
+    TXCollisionInterface(ScriptCurGO.FCollisionData.FPath.FCollision).SetWorld(TXPlayer(ScriptCurGO.FOwnerPlayer).Sub_0078E2D4);
+    TXCollisionInterface(ScriptCurGO.FCollisionData.FPath.FCollision).FGameObject := ScriptCurGO;
+    Count := TXTrackPoint(ScriptCurGO.FField0495).Sub_007D1E20;
+    if Count > 0 then
+      V := TXTrackPoint(ScriptCurGO.FField0495).Sub_007D5A2C(Count - 1).FPosition
+    else
+      V := ScriptCurGO.FPosition.Sub_00890D28;
+    V[1] := 0;
+    P := TXWorld(ScriptCurGO.FCollisionData.FWorld).Sub_007D9374(V);
+    Path := ScriptCurGO.FCollisionData.FPath;
+    Path.FStart.X := P.X;
+    Path.FStart.Y := P.Y;
+    Sub_004A2188(V, EndX, 0, EndZ);
+    P := TXWorld(ScriptCurGO.FCollisionData.FWorld).Sub_007D9374(V);
+    Path := ScriptCurGO.FCollisionData.FPath;
+    Path.FGoal.X := P.X;
+    Path.FGoal.Y := P.Y;
+    if ScriptCurGO.FCollisionData.FPath.Sub_0085DDF0 then
+      ScriptCurGO.FCollisionData.FPath.Sub_0085F618;
+  end;
 end;
 
 { $00648B6C }
@@ -2636,13 +2949,17 @@ end;
 { $00649D20 }
 function GetGameObjectMyInterval():Integer;stdcall;
 begin
-  // PORT: not ported yet: field +$FC beyond the instance size of TOSWBaseMesh
+  if Sub_00705944.Sub_00705D48 then
+    Result := TXBaseActor(ScriptCurGO.Sub_007C76A8).FInterval
+  else
+    Result := 0;
 end;
 
 { $00649D48 }
 procedure SetGameObjectMyInterval(interval:Integer);stdcall;
 begin
-  // PORT: not ported yet: field +$FC beyond the instance size of TOSWBaseMesh
+  if Sub_00705944.Sub_00705D48 then
+    TXBaseActor(ScriptCurGO.Sub_007C76A8).FInterval := interval;
 end;
 
 { $00649D78 }
@@ -3142,8 +3459,11 @@ end;
 
 { $0064A9A0 }
 procedure GameObjectClearVariablesByHandle(gohandle:Integer);stdcall;
+var
+  Obj: TXGameObject;
 begin
-  // PORT: not ported yet: field +$18 on untyped (Sub_007C32EC(Obj:TXGameObject))
+  Obj := ScriptGO(gohandle);
+  if Obj <> nil then Obj.Sub_007C32EC.FStack.Sub_00865314;
 end;
 
 { $0064A9CC }
@@ -3332,15 +3652,48 @@ end;
 procedure SetGameObjectPickedByHandle(Handle:Integer;
 Picked:Boolean);
 stdcall;
+var
+  Obj: TXGameObject;
 begin
-  // PORT: not ported yet: virtual Add on UNK:TXEditManager+164
+  Obj := ScriptGO(Handle);
+  if Obj = nil then Exit;
+  Obj.FPicked := Picked;
+  if Picked then
+  begin
+    if Sub_00705944.F4C.FEditManager <> nil then
+      Sub_00705944.F4C.FEditManager.FField0164.Sub_0075DFE4(Obj);
+    if Sub_00705944.F4C.FGameManager <> nil then
+      Sub_00705944.F4C.FGameManager.FPickedObjects.Sub_0075DFE4(Obj);
+  end
+  else
+  begin
+    if Sub_00705944.F4C.FEditManager <> nil then
+      Sub_00705944.F4C.FEditManager.FField0164.Sub_0075E054(Obj);
+    if Sub_00705944.F4C.FGameManager <> nil then
+      Sub_00705944.F4C.FGameManager.FPickedObjects.Sub_0075E054(Obj);
+  end;
 end;
 
 { $0064AF0C }
 procedure SetGameObjectMyPicked(Picked:Boolean);
 stdcall;
 begin
-  // PORT: not ported yet: virtual Add on UNK:TXEditManager+164
+  if not Sub_00705944.Sub_00705D48 then Exit;
+  ScriptCurGO.FPicked := Picked;
+  if Picked then
+  begin
+    if Sub_00705944.F4C.FEditManager <> nil then
+      Sub_00705944.F4C.FEditManager.FField0164.Sub_0075DFE4(ScriptCurGO);
+    if Sub_00705944.F4C.FGameManager <> nil then
+      Sub_00705944.F4C.FGameManager.FPickedObjects.Sub_0075DFE4(ScriptCurGO);
+  end
+  else
+  begin
+    if Sub_00705944.F4C.FEditManager <> nil then
+      Sub_00705944.F4C.FEditManager.FField0164.Sub_0075E054(ScriptCurGO);
+    if Sub_00705944.F4C.FGameManager <> nil then
+      Sub_00705944.F4C.FGameManager.FPickedObjects.Sub_0075E054(ScriptCurGO);
+  end;
 end;
 
 { $0064B004 }
@@ -3650,32 +4003,63 @@ end;
 
 { $0064B5D4 }
 procedure MyGameObjectPFXInitialVelocity(const managername:AnsiString;const key:AnsiString;initialvelocityx:Single;initialvelocityy:Single;initialvelocityz:Single);stdcall;
+var
+  Effect: TObject;
 begin
-  // PORT: not ported yet: field +$18 on untyped (Owner3:)
+  if not Sub_00705944.Sub_00705D48 then Exit;
+  Effect := Sub_007609A4(Sub_00705944.F4C.FResource.FPFXCollection, ScriptCurGO, managername, key);
+  if not (Effect is TOSWSourcePFXEffect) then Exit;
+  TOSWSourcePFXEffect(Effect).FInitialVelocity.Sub_00890D34(0, initialvelocityx);
+  TOSWSourcePFXEffect(Effect).FInitialVelocity.Sub_00890D34(1, initialvelocityy);
+  TOSWSourcePFXEffect(Effect).FInitialVelocity.Sub_00890D34(2, initialvelocityz);
 end;
 
 { $0064B658 }
 procedure MyGameObjectPFXVelocityDispersion(const managername:AnsiString;const key:AnsiString;velocitydispersion:Single);stdcall;
+var
+  Effect: TObject;
 begin
-  // PORT: not ported yet: field +$24 on untyped (Owner1:)
+  if not Sub_00705944.Sub_00705D48 then Exit;
+  Effect := Sub_007609A4(Sub_00705944.F4C.FResource.FPFXCollection, ScriptCurGO, managername, key);
+  if Effect is TOSWSourcePFXEffect then
+    TOSWSourcePFXEffect(Effect).FVelocityDispersion := velocitydispersion;
 end;
 
 { $0064B6B4 }
 procedure MyGameObjectPFXInitialPosition(const managername:AnsiString;const key:AnsiString;initialpositionx:Single;initialpositiony:Single;initialpositionz:Single);stdcall;
+var
+  Effect: TObject;
 begin
-  // PORT: not ported yet: field +$1C on untyped (Owner3:)
+  if not Sub_00705944.Sub_00705D48 then Exit;
+  Effect := Sub_007609A4(Sub_00705944.F4C.FResource.FPFXCollection, ScriptCurGO, managername, key);
+  if not (Effect is TOSWSourcePFXEffect) then Exit;
+  TOSWSourcePFXEffect(Effect).FInitialPosition.Sub_00890D34(0, initialpositionx);
+  TOSWSourcePFXEffect(Effect).FInitialPosition.Sub_00890D34(1, initialpositiony);
+  TOSWSourcePFXEffect(Effect).FInitialPosition.Sub_00890D34(2, initialpositionz);
 end;
 
 { $0064B738 }
 procedure MyGameObjectPFXPositionDispersion(const managername:AnsiString;const key:AnsiString;positiondispersion:Single);stdcall;
+var
+  Effect: TObject;
 begin
-  // PORT: not ported yet: field +$28 on untyped (Owner1:)
+  if not Sub_00705944.Sub_00705D48 then Exit;
+  Effect := Sub_007609A4(Sub_00705944.F4C.FResource.FPFXCollection, ScriptCurGO, managername, key);
+  if Effect is TOSWSourcePFXEffect then
+    TOSWSourcePFXEffect(Effect).FPositionDispersion := positiondispersion;
 end;
 
 { $0064B794 }
 procedure MyGameObjectPFXPositionDispersionRange(const managername:AnsiString;const key:AnsiString;positiondispersionrangex:Single;positiondispersionrangey:Single;positiondispersionrangez:Single);stdcall;
+var
+  Effect: TObject;
 begin
-  // PORT: not ported yet: field +$20 on untyped (Owner3:)
+  if not Sub_00705944.Sub_00705D48 then Exit;
+  Effect := Sub_007609A4(Sub_00705944.F4C.FResource.FPFXCollection, ScriptCurGO, managername, key);
+  if not (Effect is TOSWSourcePFXEffect) then Exit;
+  TOSWSourcePFXEffect(Effect).FPositionDispersionRange.Sub_00890D34(0, positiondispersionrangex);
+  TOSWSourcePFXEffect(Effect).FPositionDispersionRange.Sub_00890D34(1, positiondispersionrangey);
+  TOSWSourcePFXEffect(Effect).FPositionDispersionRange.Sub_00890D34(2, positiondispersionrangez);
 end;
 
 { $0064B818 }
@@ -3723,8 +4107,13 @@ end;
 
 { $0064B938 }
 procedure MyGameObjectPFXEnabled(const managername:AnsiString;const key:AnsiString;enabled:Boolean);stdcall;
+var
+  Effect: TObject;
 begin
-  // PORT: not ported yet: field +$33 on untyped (Owner1:)
+  if not Sub_00705944.Sub_00705D48 then Exit;
+  Effect := Sub_007609A4(Sub_00705944.F4C.FResource.FPFXCollection, ScriptCurGO, managername, key);
+  if Effect is TOSWSourcePFXEffect then
+    TOSWSourcePFXEffect(Effect).FEnabled := enabled;
 end;
 
 { $0064B994 }
@@ -3803,15 +4192,24 @@ begin
 end;
 
 { $0064BB60 }
-procedure Sub_0064BB60; stdcall;
+{ nested routine of 0x64BC24: renames the actor of a game object and of its children (recursively, only below a
+  match); FromStr/ToStr are the parameters of the outer routine }
+procedure Sub_0064BB60(Obj: TXGameObject; const FromStr, ToStr: AnsiString);
+var
+  I: Integer;
 begin
-  // PORT: body missing (no carrier body)
+  if Obj = nil then Exit;
+  if not Sub_0064BAF4(Obj.Sub_007C74C8, FromStr) then Exit;
+  Obj.Sub_007C74E8(StringReplace(Obj.Sub_007C74C8, FromStr, ToStr, [rfReplaceAll, rfIgnoreCase]));
+  for I := Obj.Sub_007CCC18 - 1 downto 0 do
+    Sub_0064BB60(Obj.Sub_007CCE00(I), FromStr, ToStr);
 end;
 
 { $0064BC24 }
-procedure Sub_0064BC24(A, B, C: Integer); stdcall;
+{ ReloadGameObjectLodActorByHandle }
+procedure Sub_0064BC24(Handle: Integer; const FromStr, ToStr: AnsiString); stdcall;
 begin
-  // PORT: not ported yet: nested routine
+  Sub_0064BB60(ScriptGO(Handle), FromStr, ToStr);
 end;
 
 { $0064BC40 }
@@ -3825,8 +4223,25 @@ end;
 function GetGameObjectAllChildByCustomNameToArrayByHandle(Handle:Integer;
 const Name:AnsiString):Integer;
 stdcall;
+var
+  Obj: TXGameObject;
+  Child: TOSWBaseSceneObject;
+  I, N: Integer;
 begin
-  // PORT: not ported yet: virtual Clear on UNK:TXDMScript+54
+  Sub_00705944.F54.Clear;
+  Obj := ScriptGO(Handle);
+  if Obj <> nil then
+  begin
+    N := Obj.Sub_004C9D90;
+    for I := 0 to N - 1 do
+    begin
+      Child := Obj.Sub_004C9D70(I);
+      if Child is TXGameObject then
+        if SameText(TXGameObject(Child).Sub_007C7D48, Name) then
+          Sub_00705944.F54.Sub_0089E558(Child);
+    end;
+  end;
+  Result := Sub_00705944.F54.FCount;
 end;
 
 { $0064BD34 }
@@ -5116,7 +5531,10 @@ end;
 { $0064D84C }
 function GetGameObjectMyCollisionDetection():Boolean;stdcall;
 begin
-  // PORT: not ported yet: field +$28 on TObject (Sub_00705944.Sub_00705D38.TagObject)
+  if Sub_00705944.Sub_00705D48 then
+    Result := TXSpaceChild(ScriptCurGO.FTagObject).FField0162
+  else
+    Result := False;
 end;
 
 { $0064D874 }
@@ -5128,8 +5546,14 @@ end;
 
 { $0064D8A4 }
 function GetGameObjectCollisionDetectionByHandle(gohandle:Integer):Boolean;stdcall;
+var
+  Obj: TXGameObject;
 begin
-  // PORT: not ported yet: field +$28 on TObject (Obj:TXGameObject.TagObject)
+  Obj := ScriptGO(gohandle);
+  if Obj <> nil then
+    Result := TXSpaceChild(Obj.FTagObject).FField0162
+  else
+    Result := False;
 end;
 
 { $0064D8CC }
@@ -5202,16 +5626,35 @@ procedure GetGameObjectTrackPointCoordsByIndexByHandle(Handle:Integer;
 Index:Integer;
 var X,Y,Z:Single);
 stdcall;
+var
+  Obj: TXGameObject;
+  V: TAffineVector;
 begin
-  // PORT: not ported yet: field +$4 on untyped (Obj.Field0495.Sub_007D5A2C(Input))
+  Obj := ScriptGO(Handle);
+  if (Obj <> nil) and (Index > -1) and (Index < TXTrackPoint(Obj.FField0495).Sub_007D1E20) then
+  begin
+    V := TXTrackPoint(Obj.FField0495).Sub_007D5A2C(Index).FPosition;
+    X := V[0];
+    Y := V[1];
+    Z := V[2];
+  end;
 end;
 
 { $0064DA78 }
 procedure GetGameObjectMyTrackPointCoordsByIndex(Index:Integer;
 var X,Y,Z:Single);
 stdcall;
+var
+  V: TAffineVector;
 begin
-  // PORT: not ported yet: field +$4 on untyped (Sub_00705944.Sub_00705D38.Field0495.Sub_007D5A2C(Input))
+  if Sub_00705944.Sub_00705D48 then
+    if (Index > -1) and (Index < TXTrackPoint(ScriptCurGO.FField0495).Sub_007D1E20) then
+    begin
+      V := TXTrackPoint(ScriptCurGO.FField0495).Sub_007D5A2C(Index).FPosition;
+      X := V[0];
+      Y := V[1];
+      Z := V[2];
+    end;
 end;
 
 { $0064DAF8 }
@@ -5672,8 +6115,13 @@ end;
 
 { $0064E570 }
 procedure MyGameObjectPFXDisabledIfOwnerInvisible(const managername:AnsiString;const key:AnsiString;disabledifownerinvisible:Boolean);stdcall;
+var
+  Effect: TObject;
 begin
-  // PORT: not ported yet: field +$34 on untyped (Owner1:)
+  if not Sub_00705944.Sub_00705D48 then Exit;
+  Effect := Sub_007609A4(Sub_00705944.F4C.FResource.FPFXCollection, ScriptCurGO, managername, key);
+  if Effect is TOSWSourcePFXEffect then
+    TOSWSourcePFXEffect(Effect).FDisabledIfOwnerInvisible := disabledifownerinvisible;
 end;
 
 { $0064E5CC }
@@ -5697,8 +6145,13 @@ end;
 
 { $0064E62C }
 procedure MyGameObjectPFXRotationDispersion(const managername:AnsiString;const key:AnsiString;rotationdispersion:Single);stdcall;
+var
+  Effect: TObject;
 begin
-  // PORT: not ported yet: field +$40 on untyped (Owner1:)
+  if not Sub_00705944.Sub_00705D48 then Exit;
+  Effect := Sub_007609A4(Sub_00705944.F4C.FResource.FPFXCollection, ScriptCurGO, managername, key);
+  if Effect is TOSWSourcePFXEffect then
+    TOSWSourcePFXEffect(Effect).FRotationDispersion := rotationdispersion;
 end;
 
 { $0064E688 }
@@ -5767,14 +6220,26 @@ end;
 
 { $0064E788 }
 procedure GameObjectPFXScaleByHandle(Handle:Integer;const ManagerName,Key:AnsiString;X,Y,Z:Single);stdcall;
+var
+  Obj: TXGameObject;
+  Effect: TObject;
 begin
-  // PORT: not ported yet: no body
+  Obj := ScriptGO(Handle);
+  if Obj = nil then Exit;
+  Effect := Sub_007609A4(Sub_00705944.F4C.FResource.FPFXCollection, Obj, ManagerName, Key);
+  if Effect is TOSWSourcePFXEffect then
+    ScalePFXEffect(TOSWSourcePFXEffect(Effect), X, Y, Z);
 end;
 
 { $0064E8A4 }
 procedure MyGameObjectPFXScale(const ManagerName,Key:AnsiString;X,Y,Z:Single);stdcall;
+var
+  Effect: TObject;
 begin
-  // PORT: not ported yet: no body
+  if not Sub_00705944.Sub_00705D48 then Exit;
+  Effect := Sub_007609A4(Sub_00705944.F4C.FResource.FPFXCollection, ScriptCurGO, ManagerName, Key);
+  if Effect is TOSWSourcePFXEffect then
+    ScalePFXEffect(TOSWSourcePFXEffect(Effect), X, Y, Z);
 end;
 
 { $0064E9C4 }
@@ -5850,20 +6315,39 @@ end;
 
 { $0064EB18 }
 function MyGameObjectPFXIsCreated(const ManagerName,Key:AnsiString):Boolean;stdcall;
+var
+  Item: TXPFXItem;
 begin
-  // PORT: not ported yet: no body
+  Result := False;
+  if not Sub_00705944.Sub_00705D48 then Exit;
+  Item := Sub_00705944.F4C.FResource.FPFXCollection.Sub_0076046C(ManagerName);
+  if Item = nil then Exit;
+  Result := PFXEffectExists(Item, ScriptCurGO, Key);
 end;
 
 { $0064ECB0 }
 procedure GetGameObjectDirectionByHandle(Handle:Integer;var X,Y,Z:Single);stdcall;
+var
+  Obj: TXGameObject;
 begin
-  // PORT: not ported yet: no body
+  Obj := ScriptGO(Handle);
+  if Obj <> nil then
+  begin
+    X := Obj.FDirection.FCoords[0];
+    Y := Obj.FDirection.FCoords[1];
+    Z := Obj.FDirection.FCoords[2];
+  end;
 end;
 
 { $0064ECE8 }
 procedure MyGameObjectPFXSetLifeTime(const managername:AnsiString;const key:AnsiString;lifetime:Single);stdcall;
+var
+  Effect: TObject;
 begin
-  // PORT: not ported yet: field +$44 on untyped (Owner1:)
+  if not Sub_00705944.Sub_00705D48 then Exit;
+  Effect := Sub_007609A4(Sub_00705944.F4C.FResource.FPFXCollection, ScriptCurGO, managername, key);
+  if Effect is TOSWSourcePFXEffect then
+    TOSWSourcePFXEffect(Effect).FLifeTime := lifetime;
 end;
 
 { $0064ED44 }
@@ -5886,14 +6370,32 @@ end;
 
 { $0064ED98 }
 function GetGameObjectMyTileInPosition():Integer;stdcall;
+var
+  B: TXTileBlock;
 begin
-  // PORT: not ported yet: field +$8 on untyped (Value1:)
+  if Sub_00705944.Sub_00705D48 then
+  begin
+    B := GameObjectTileBlock(ScriptCurGO);
+    if B <> nil then Result := B.FLibMatIndex else Result := 0;
+  end
+  else
+    Result := 0;
 end;
 
 { $0064EDC4 }
 function GetGameObjectTileInPositionByHandle(gohandle:Integer):Integer;stdcall;
+var
+  Obj: TXGameObject;
+  B: TXTileBlock;
 begin
-  // PORT: not ported yet: field +$8 on untyped (Value1:)
+  Obj := ScriptGO(gohandle);
+  if Obj <> nil then
+  begin
+    B := GameObjectTileBlock(Obj);
+    if B <> nil then Result := B.FLibMatIndex else Result := 0;
+  end
+  else
+    Result := 0;
 end;
 
 { $0064EDF0 }
@@ -5933,8 +6435,15 @@ end;
 
 { $0064EE68 }
 function GetGameObjectAnimationCycleNameByIndex(gohandle:Integer;animindex:Integer):AnsiString;stdcall;
+var
+  Obj: TXGameObject;
 begin
-  // PORT: not ported yet: field +$38 on untyped (Owner1:TXGameObject.Sub_007CBE5C.Sub_0086E800(Input0))
+  Obj := ScriptGO(gohandle);
+  if (Obj <> nil) and (Obj.Sub_007CBE5C <> nil) and (animindex >= 0) and
+    (animindex < TXAnimationCyclesList(Obj.Sub_007CBE5C).Sub_0086EAD0) then
+    Result := TXAnimationCyclesList(Obj.Sub_007CBE5C).Sub_0086E800(animindex).FName
+  else
+    Result := '';
 end;
 
 { $0064EED0 }
@@ -6080,14 +6589,23 @@ end;
 
 { $0064F100 }
 procedure SetGameObjectMyStatesTagForceUpdate;stdcall;
+var
+  B: Byte;
 begin
-  // PORT: not ported yet: no body
+  if Sub_00705944.Sub_00705D48 then
+  begin
+    B := ScriptCurGO.FField0799 or $08;
+    ScriptCurGO.FField0799 := B;
+  end;
 end;
 
 { $0064F13C }
 procedure SetGameObjectStatesTagForceUpdateByHandle(gohandle:Integer);stdcall;
+var
+  Obj: TXGameObject;
 begin
-  // PORT: not ported yet: no body
+  Obj := ScriptGO(gohandle);
+  if Obj <> nil then Obj.FField0799 := Obj.FField0799 or $08;
 end;
 
 { $0064F170 }
@@ -6126,8 +6644,13 @@ end;
 
 { $0064F1B8 }
 procedure SetGameObjectStatesTagUpdateSTOByHandle(gohnd:Integer;val:Boolean);stdcall;
+var
+  Obj: TXGameObject;
 begin
-  // PORT: not ported yet: no body
+  Obj := ScriptGO(gohnd);
+  if Obj <> nil then
+    if val then Obj.FField0799 := Obj.FField0799 or $01
+    else Obj.FField0799 := Obj.FField0799 and not Byte($01);
 end;
 
 { $0064F204 }
@@ -6152,8 +6675,13 @@ end;
 
 { $0064F22C }
 procedure SetGameObjectStatesTagUpdateSTPByHandle(gohnd:Integer;val:Boolean);stdcall;
+var
+  Obj: TXGameObject;
 begin
-  // PORT: not ported yet: no body
+  Obj := ScriptGO(gohnd);
+  if Obj <> nil then
+    if val then Obj.FField0799 := Obj.FField0799 or $02
+    else Obj.FField0799 := Obj.FField0799 and not Byte($02);
 end;
 
 { $0064F278 }
@@ -6178,8 +6706,13 @@ end;
 
 { $0064F2A0 }
 procedure SetGameObjectStatesTagUpdateSTAByHandle(gohnd:Integer;val:Boolean);stdcall;
+var
+  Obj: TXGameObject;
 begin
-  // PORT: not ported yet: no body
+  Obj := ScriptGO(gohnd);
+  if Obj <> nil then
+    if val then Obj.FField0799 := Obj.FField0799 or $04
+    else Obj.FField0799 := Obj.FField0799 and not Byte($04);
 end;
 
 { $0064F2EC }
@@ -6204,8 +6737,13 @@ end;
 
 { $0064F314 }
 procedure SetGameObjectStatesTagUpdateTSByHandle(gohnd:Integer;val:Boolean);stdcall;
+var
+  Obj: TXGameObject;
 begin
-  // PORT: not ported yet: no body
+  Obj := ScriptGO(gohnd);
+  if Obj <> nil then
+    if val then Obj.FField0799 := Obj.FField0799 or $08
+    else Obj.FField0799 := Obj.FField0799 and not Byte($08);
 end;
 
 { $0064F360 }
@@ -6230,8 +6768,13 @@ end;
 
 { $0064F388 }
 procedure SetGameObjectStatesTagUpdateRECByHandle(gohnd:Integer;val:Boolean);stdcall;
+var
+  Obj: TXGameObject;
 begin
-  // PORT: not ported yet: no body
+  Obj := ScriptGO(gohnd);
+  if Obj <> nil then
+    if val then Obj.FField0799 := Obj.FField0799 or $10
+    else Obj.FField0799 := Obj.FField0799 and not Byte($10);
 end;
 
 { $0064F3D4 }
@@ -6886,15 +7429,28 @@ end;
 function GetGameObjectStringPropertyClassificationValueByIndex(Handle:Integer;
 const Index:Integer):AnsiString;
 stdcall;
+var
+  Obj: TXGameObject;
 begin
-  // PORT: not ported yet: view member TClassificationListView.Count
+  Obj := ScriptGO(Handle);
+  if (Obj <> nil) and (Obj.FObjectData.FStringProperty <> nil) and
+    (Int64(Cardinal(Index)) < Int64(Obj.FObjectData.FStringProperty.FClassification.Count)) then
+    Result := Obj.FObjectData.FStringProperty.FClassification.ValueFromIndex[Index]
+  else
+    Result := '';
 end;
 
 { $006501E0 }
 function GetGameObjectStringPropertyClassificationsCount(Handle:Integer):Integer;
 stdcall;
+var
+  Obj: TXGameObject;
 begin
-  // PORT: not ported yet: view member TClassificationListView.Count
+  Obj := ScriptGO(Handle);
+  if (Obj <> nil) and (Obj.FObjectData.FStringProperty <> nil) then
+    Result := Obj.FObjectData.FStringProperty.FClassification.Count
+  else
+    Result := 0;
 end;
 
 { $0065021C }
@@ -7101,8 +7657,16 @@ end;
 
 { $006506A8 }
 procedure GetGameObjectTrackPointExtPoint(Handle:Integer;var OutX,OutY,OutZ:Single);stdcall;
+var
+  Obj: TXGameObject;
 begin
-  // PORT: not ported yet: no body
+  Obj := ScriptGO(Handle);
+  if Obj <> nil then
+  begin
+    OutX := TXTrackPoint(Obj.FField0495).F10[0];
+    OutY := TXTrackPoint(Obj.FField0495).F10[1];
+    OutZ := TXTrackPoint(Obj.FField0495).F10[2];
+  end;
 end;
 
 { $006506E0 }
@@ -7158,34 +7722,101 @@ end;
 end;
 
 { $00650864 }
-procedure Sub_00650864(P: TObject; Kind: Integer; const S: AnsiString); stdcall;
+{ (script: game objects of the same category and an allied owner, children of the object: set their state by name) }
+procedure Sub_00650864(Handle: Integer; Kind: Integer; const S: AnsiString); stdcall;
+var
+  Idx, I: Integer;
+  O, It: TXGameObject;
+  A, B: TObject;
 begin
-  // PORT: not ported yet: field +$A8 on untyped (It:)
+  Idx := -1;
+  O := ScriptGO(Handle);
+  if O = nil then Exit;
+  A := O.FOwnerPlayer;
+  for I := O.Sub_007CE3C0 - 1 downto 0 do
+  begin
+    It := O.Sub_007CE3CC(I);
+    B := It.FOwnerPlayer;
+    if It.Sub_007C7EAC and (It.FCollidedTag = Kind) and ((A = B) or TXPlayer(A).Sub_0078EB78(TXPlayer(B))) then
+    begin
+      if SameText(It.FObjectData.FStateMachineProperty.FStateMachine.Sub_00863E74(Idx), S) then
+        It.Sub_007CA4F8(Idx)
+      else
+      begin
+        Idx := It.FObjectData.FStateMachineProperty.FStateMachine.Sub_00863C3C(S);
+        It.Sub_007CA4F8(Idx);
+      end;
+    end;
+  end;
 end;
 
 { $00650980 }
-procedure Sub_00650980; stdcall;
+{ nested routine of 0x6509C0: the first active game object up the parent chain (stops below a non-game-object parent) }
+function Sub_00650980(X: TXGameObject): TXGameObject;
+var
+  P: TOSWBaseSceneObject;
 begin
-  // PORT: body missing (no carrier body)
+  P := X.FParent;
+  if (P <> nil) and (P is TXGameObject) then
+  begin
+    if X.FActive then
+      Result := X
+    else
+      Result := Sub_00650980(TXGameObject(P));
+  end
+  else
+    Result := X;
 end;
 
 { $006509C0 }
-function Sub_006509C0(A, B, C, D: Integer): TObject;
-  
+{ GetGameObjectRootHandleByHandle }
+function Sub_006509C0(Handle: Integer): Integer; stdcall;
+var
+  X: TXGameObject;
 begin
-  // PORT: not ported yet: nested routine
+  X := ScriptGO(Handle);
+  if X <> nil then
+    Result := Integer(PtrInt(Sub_00650980(X)))
+  else
+    Result := 0;
 end;
 
 { $006509E8 }
 procedure SetGameObjectRayCastNormalizeFrameChangedByHandle(Handle: Integer; Mode: Boolean); stdcall;
+var
+  Obj: TXGameObject;
 begin
-  // PORT: not ported yet: no body
+  Obj := ScriptGO(Handle);
+  if Obj = nil then Exit;
+  if Mode then
+  begin
+    TMethod(Obj.FField0544).Data := Obj;
+    TMethod(Obj.FField0544).Code := @TXGameObject.Sub_007CF4DC;
+  end
+  else
+  begin
+    TMethod(Obj.FField0544).Code := nil;
+    TMethod(Obj.FField0544).Data := nil;
+  end;
 end;
 
 { $00650A28 }
 procedure SetGameObjectMyRayCastNormalizeFrameChanged(Mode: Boolean); stdcall;
+var
+  Owner: TXGameObject;
 begin
-  // PORT: not ported yet: no body
+  if not Sub_00705944.Sub_00705D48 then Exit;
+  if Mode then
+  begin
+    Owner := ScriptCurGO;
+    TMethod(ScriptCurGO.FField0544).Data := Owner;
+    TMethod(ScriptCurGO.FField0544).Code := @TXGameObject.Sub_007CF4DC;
+  end
+  else
+  begin
+    TMethod(ScriptCurGO.FField0544).Code := nil;
+    TMethod(ScriptCurGO.FField0544).Data := nil;
+  end;
 end;
 
 { $00650A88 }
@@ -7600,21 +8231,34 @@ end;
 
 { $00651230 }
 procedure GameObjectChildToParent(Handle:Integer);stdcall;
+var
+  Obj: TXGameObject;
 begin
-  // PORT: not ported yet: no body
+  Obj := ScriptGO(Handle);
+  if Obj <> nil then GameObjectChildToParentDo(Obj);
 end;
 
 { $00651370 }
 procedure GameObjectMyChildToParent;stdcall;
 begin
-  // PORT: not ported yet: no body
+  if Sub_00705944.Sub_00705D48 then GameObjectChildToParentDo(ScriptCurGO);
 end;
 
 { $006514B0 }
 function IsGameObjectWithTLF(Handle:Integer):Boolean;
 stdcall;
+var
+  Obj: TXGameObject;
+  A: TXBaseActor;
 begin
-  // PORT: not ported yet: field +$EC on untyped (Animation)
+  Obj := ScriptGO(Handle);
+  if Obj <> nil then
+  begin
+    A := TXBaseActor(Obj.Sub_007C76A8);
+    Result := (Ord(A.FReference) = 3) and (A.FTransformationFrameList.Sub_004F8010 > 0);
+  end
+  else
+    Result := False;
 end;
 
 { $006514F4 }
@@ -8063,8 +8707,30 @@ end;
 procedure GetGameObjectCustomBoundingAABBByHandle(const Handle:Integer;
 var MinX,MinY,MinZ,MaxX,MaxY,MaxZ:Single);
 stdcall;
+var
+  Obj: TXGameObject;
+  C: TXSpaceChild;
 begin
-  // PORT: not ported yet: no body
+  Obj := ScriptGO(Handle);
+  if (Obj <> nil) and (Obj.FTagObject is TXSpaceChild) then
+  begin
+    C := TXSpaceChild(Obj.FTagObject);
+    MinX := C.FBoundsMin[0];
+    MinY := C.FBoundsMin[1];
+    MinZ := C.FBoundsMin[2];
+    MaxX := C.FBoundsMax[0];
+    MaxY := C.FBoundsMax[1];
+    MaxZ := C.FBoundsMax[2];
+  end
+  else
+  begin
+    MinX := 0;
+    MinY := 0;
+    MinZ := 0;
+    MaxX := 0;
+    MaxY := 0;
+    MaxZ := 0;
+  end;
 end;
 
 { $006521D0 }
@@ -8088,8 +8754,34 @@ end;
 
 { $00652244 }
 function GetGameObjectRayCastAABBByHandle(Handle: Integer; X1, Y1, Z1, X2, Y2, Z2: Single): Boolean; stdcall;
+var
+  Obj: TXGameObject;
+  RayStart, RayVector: TAffineVector;
+  AABB: TAABB;
+  BB: THmgBoundingBox;
+  C: TXSpaceChild;
+  Proxy: TXLODProxyActor;
 begin
-  // PORT: not ported yet: member min of untyped AABB:
+  Result := False;
+  Obj := ScriptGO(Handle);
+  if (Obj = nil) or not (Obj.FTagObject is TXSpaceChild) then Exit;
+  RayStart := Sub_004A2144(X1, Y1, Z1);
+  RayVector := Sub_004A2144(X2, Y2, Z2);
+  C := TXSpaceChild(Obj.FTagObject);
+  if C.FBoundingData = 1 then
+    BB := THmgBoundingBox(C.Cube)
+  else
+  begin
+    Proxy := Obj.FActor;
+    if (Ord(Proxy.FMasterObject.FReference) = 2) or
+      ((Ord(Proxy.FMasterObject.FReference) = 0) and (Proxy.Sub_0056A530 - 1 <= 0)) then
+      AABB := Obj.Sub_004CA740
+    else
+      Proxy.FMasterObject.Sub_005658F4(Proxy.FLOD).Sub_005624F4(Obj.Sub_007C772C, AABB.Min, AABB.Max);
+    BB := Sub_004C5390(AABB);
+    Sub_004C4F10(BB, Obj.Sub_004CA134);
+  end;
+  Result := Sub_004C5798(BB, RayStart, RayVector);
 end;
 
 { $0065236C }
@@ -8119,8 +8811,14 @@ end;
 
 { $0065241C }
 function GetGameObjectCustomBoundingSphereByHandle(gohnd:Integer):Single;stdcall;
+var
+  Obj: TXGameObject;
 begin
-  // PORT: not ported yet: field +$4C on TObject (Owner0:TXGameObject.TagObject)
+  Obj := ScriptGO(gohnd);
+  if (Obj <> nil) and (Obj.FTagObject is TXSpaceChild) then
+    Result := TXSpaceChild(Obj.FTagObject).FRadius
+  else
+    Result := 0;
 end;
 
 { $00652468 }
@@ -8183,14 +8881,24 @@ end;
 
 { $00652534 }
 function GetGameObjectUseCameraCollisionByHandle(Handle: Integer): Boolean; stdcall;
+var
+  Obj: TXGameObject;
 begin
-  // PORT: not ported yet: no body
+  Obj := ScriptGO(Handle);
+  if (Obj <> nil) and (Obj.FTagObject is TXSpaceChild) then
+    Result := TXSpaceChild(Obj.FTagObject).CameraCollision
+  else
+    Result := False;
 end;
 
 { $00652574 }
 procedure SetGameObjectUseCameraCollisionByHandle(Handle: Integer; Value: Boolean); stdcall;
+var
+  Obj: TXGameObject;
 begin
-  // PORT: not ported yet: no body
+  Obj := ScriptGO(Handle);
+  if (Obj <> nil) and (Obj.FTagObject is TXSpaceChild) then
+    TXSpaceChild(Obj.FTagObject).SetCameraCollision(Value);
 end;
 
 { $006525B4 }
@@ -8275,14 +8983,24 @@ end;
 
 { $006526B4 }
 function GetGameObjectUncollideDeltaByHandle(gohnd:Integer):Single;stdcall;
+var
+  Obj: TXGameObject;
 begin
-  // PORT: not ported yet: field +$50 on TObject (Owner0:TXGameObject.TagObject)
+  Obj := ScriptGO(gohnd);
+  if (Obj <> nil) and (Obj.FTagObject is TXSpaceChild) then
+    Result := TXSpaceChild(Obj.FTagObject).FField0167
+  else
+    Result := 0;
 end;
 
 { $00652700 }
 procedure SetGameObjectUncollideDeltaByHandle(gohnd:Integer;val:Single);stdcall;
+var
+  Obj: TXGameObject;
 begin
-  // PORT: not ported yet: field +$50 on TObject (Owner0:TXGameObject.TagObject)
+  Obj := ScriptGO(gohnd);
+  if (Obj <> nil) and (Obj.FTagObject is TXSpaceChild) then
+    TXSpaceChild(Obj.FTagObject).FField0167 := val;
 end;
 
 { $00652740 }
@@ -8296,8 +9014,25 @@ end;
 
 { $00652784 }
 procedure SetGameObjectRayCastUsingTLFByHandle(Handle: Integer; Value: Boolean); stdcall;
+var
+  Obj: TXGameObject;
+  P: TXCollisionMeshProperty;
 begin
-  // PORT: not ported yet: no body
+  Obj := ScriptGO(Handle);
+  if Obj = nil then Exit;
+  if not Obj.FObjectData.Sub_00846754(Obj.FObjectData.FCollisionMeshProperty) then Exit;
+  Obj.FObjectData.FCollisionMeshProperty.FRayCastUsingTLF := Value;
+  P := Obj.FObjectData.FCollisionMeshProperty;
+  if P.FDetection and P.FRayCastIntersect and P.FRayCastUsingTLF then
+  begin
+    TMethod(Obj.FField0544).Data := Obj;
+    TMethod(Obj.FField0544).Code := @TXGameObject.Sub_007CF4F4;
+  end
+  else
+  begin
+    TMethod(Obj.FField0544).Code := nil;
+    TMethod(Obj.FField0544).Data := nil;
+  end;
 end;
 
 { $00652800 }
@@ -8498,14 +9233,38 @@ end;
 
 { $00652CD8 }
 function GetGameObjectMyIsVolumeClipped: Boolean; stdcall;
+var
+  Obj: TXGameObject;
 begin
-  // PORT: not ported yet: no body
+  if Sub_00705944.Sub_00705D48 then
+  begin
+    Obj := ScriptCurGO;
+    if Obj.FActive then
+      Result := Sub_00705944.F4C.GetRender.FRenderTree.FSpacePartition.FRenderStamp <=
+        TXSpaceChild(Obj.FTagObject).FRenderStamp
+    else
+      Result := False;
+  end
+  else
+    Result := False;
 end;
 
 { $00652D30 }
 function GetGameObjectIsVolumeClippedByHandle(Handle: Integer): Boolean; stdcall;
+var
+  Obj: TXGameObject;
 begin
-  // PORT: not ported yet: no body
+  Obj := ScriptGO(Handle);
+  if Obj <> nil then
+  begin
+    if Obj.FActive then
+      Result := Sub_00705944.F4C.GetRender.FRenderTree.FSpacePartition.FRenderStamp <=
+        TXSpaceChild(Obj.FTagObject).FRenderStamp
+    else
+      Result := False;
+  end
+  else
+    Result := False;
 end;
 
 { $00652D88 }
@@ -8529,14 +9288,23 @@ end;
 
 { $00652DD0 }
 procedure GameObjectParentToChild(Handle,ParentHandle:Integer);stdcall;
+var
+  Obj, Parent: TXGameObject;
 begin
-  // PORT: not ported yet: no body
+  Obj := ScriptGO(Handle);
+  Parent := ScriptGO(ParentHandle);
+  if (Obj <> nil) and (Parent <> nil) then GameObjectParentToChildDo(Obj, Parent);
 end;
 
 { $00652EDC }
 procedure GameObjectMyParentToChild(ParentHandle:Integer);stdcall;
+var
+  Obj, Parent: TXGameObject;
 begin
-  // PORT: not ported yet: no body
+  if not Sub_00705944.Sub_00705D48 then Exit;
+  Obj := ScriptCurGO;
+  Parent := ScriptGO(ParentHandle);
+  if (Obj <> nil) and (Parent <> nil) then GameObjectParentToChildDo(Obj, Parent);
 end;
 
 { $00652FF8 }
@@ -8671,8 +9439,33 @@ end;
 { $00653390 }
 function GameObjectCreateTLFAnimationChildrenBehaviour(const Handle,BehaviourHandle,TLFHandle:Integer):Integer;
 stdcall;
+var
+  Obj, BObj, TLF: TXGameObject;
+  C: TOSWBehaviours;
+  Found: TXTLFAnimationChildrenBehaviour;
+  I: Integer;
 begin
-  // PORT: not ported yet: no body
+  Result := 0;
+  Obj := ScriptGO(Handle);
+  BObj := ScriptGO(BehaviourHandle);
+  TLF := ScriptGO(TLFHandle);
+  if (Obj = nil) or (BObj = nil) or (TLF = nil) then Exit;
+  Found := nil;
+  C := Obj.GetBehaviours;
+  for I := C.FCount - 1 downto 0 do
+    if (Sub_004C49A8(C, I) is TXTLFAnimationChildrenBehaviour) and
+      (TXTLFAnimationChildrenBehaviour(Sub_004C49A8(C, I)).FTLFObject = TLF) then
+    begin
+      Found := TXTLFAnimationChildrenBehaviour(Sub_004C49A8(C, I));
+      Break;
+    end;
+  if Found = nil then
+  begin
+    Found := TXTLFAnimationChildrenBehaviour.Create(Obj.GetBehaviours);
+    Found.FTLFObject := TLF;
+  end;
+  Found.Sub_0062504C(BObj);
+  Result := Integer(PtrInt(Found));
 end;
 
 { $00653474 }
@@ -8725,16 +9518,65 @@ end;
 { $00653548 }
 function GameObjectCreateTLFAnimationBehaviour(const Handle,BehaviourHandle,TLFHandle:Integer):Integer;
 stdcall;
+var
+  Obj, BObj, TLF: TXGameObject;
+  C: TOSWBehaviours;
+  Found: TXTLFAnimationBehaviour;
+  I: Integer;
 begin
-  // PORT: not ported yet: no body
+  Result := 0;
+  Obj := ScriptGO(Handle);
+  BObj := ScriptGO(BehaviourHandle);
+  TLF := ScriptGO(TLFHandle);
+  if (Obj = nil) or (BObj = nil) or (TLF = nil) then Exit;
+  Found := nil;
+  C := Obj.GetBehaviours;
+  for I := C.FCount - 1 downto 0 do
+    if (Sub_004C49A8(C, I) is TXTLFAnimationBehaviour) and
+      (TXTLFAnimationBehaviour(Sub_004C49A8(C, I)).FTLFObject = TLF) then
+    begin
+      Found := TXTLFAnimationBehaviour(Sub_004C49A8(C, I));
+      Break;
+    end;
+  if Found = nil then
+  begin
+    Found := TXTLFAnimationBehaviour.Create(Obj.GetBehaviours);
+    Found.FTLFObject := TLF;
+  end;
+  Found.Sub_00622194(BObj);
+  Result := Integer(PtrInt(Found));
 end;
 
 { $0065362C }
 procedure SetGameObjectMatrixByHandle(const Handle:Integer;
 X,Y,Z,DirX,DirY,DirZ,UpX,UpY,UpZ:Single);
 stdcall;
+var
+  Obj: TXGameObject;
 begin
-  // PORT: not ported yet: no body
+  Obj := ScriptGO(Handle);
+  if Obj = nil then Exit;
+  Obj.FPosition.FCoords[0] := X;
+  Obj.FPosition.FCoords[1] := Y;
+  Obj.FPosition.FCoords[2] := Z;
+  Obj.FDirection.FCoords[0] := DirX;
+  Obj.FDirection.FCoords[1] := DirY;
+  Obj.FDirection.FCoords[2] := DirZ;
+  Obj.FUp.FCoords[0] := UpX;
+  Obj.FUp.FCoords[1] := UpY;
+  Obj.FUp.FCoords[2] := UpZ;
+  Obj.Sub_007CFD08;
+  if Sub_004A3858(Obj.FPosition.Sub_00890C98, NullVector) and
+    Sub_004A3858(Obj.FDirection.Sub_00890C98, ZVector) and
+    Sub_004A3858(Obj.FUp.Sub_00890C98, YVector) and
+    Sub_004A3858(Obj.FScaling.Sub_00890C98, XYZVector) then
+  begin
+    Obj.Sub_004C9DF0(True);
+    Obj.Sub_007CFDA0;
+  end
+  else
+    Obj.Sub_004C9DF0(False);
+  Obj.Sub_004CB948(Obj.FUp);
 end;
 
 { $00653734 }
@@ -8824,8 +9666,11 @@ end;
 { $00653898 }
 procedure GameObjectDestroyByHandle(const Handle:Integer);
 stdcall;
+var
+  Obj: TXGameObject;
 begin
-  // PORT: not ported yet: view member TGameObjectView.Destroy
+  Obj := ScriptGO(Handle);
+  if Obj <> nil then Obj.Destroy;
 end;
 
 { $006538B8 }
@@ -8838,22 +9683,68 @@ begin
 end;
 
 { $006538E8 }
-function Sub_006538E8(R1, R2, R3: Integer; K, N: Integer): Integer;
-
+{ GameObjectGetUseableSeasonMaterialCount }
+function Sub_006538E8(const Handle, Season: Integer): Integer; stdcall;
+var
+  O: TXGameObject;
+  E: TXMeshMaterialProperty;
 begin
-  // PORT: not ported yet: field +$18 on untyped (E:)
+  Result := 0;
+  O := ScriptGO(Handle);
+  if (O <> nil) and O.FObjectData.Sub_00846754(O.FObjectData.FMaterialProperty) and (O.Sub_007C7CD4 >= 0) then
+  begin
+    E := O.FObjectData.FMaterialProperty.Sub_0083F060(O.Sub_007C749C);
+    if (E <> nil) and E.FUseSeasonMaterial then
+      case Season of
+        0: Result := E.FUseableSummerMaterials.Count;
+        1: Result := E.FUseableAutumnMaterials.Count;
+        2: Result := E.FUseableWinterMaterials.Count;
+        3: Result := E.FUseableSpringMaterials.Count;
+      end;
+  end;
 end;
 
 { $00653990 }
-function Sub_00653990(A, K: Integer): Boolean; stdcall;
+{ GameObjectIsSeasonMaterialCompatible }
+function Sub_00653990(const Handle, Season: Integer): Boolean; stdcall;
+var
+  O: TXGameObject;
+  D: TXMeshMaterialProperty;
 begin
-  // PORT: not ported yet: field +$18 on untyped (D:)
+  Result := False;
+  O := ScriptGO(Handle);
+  if O = nil then Exit;
+  if not O.FObjectData.Sub_00846754(O.FObjectData.FMaterialProperty) then Exit;
+  if O.Sub_007C7CD4 < 0 then Exit;
+  D := O.FObjectData.FMaterialProperty.Sub_0083F060(O.Sub_007C749C);
+  if (D = nil) or not D.FUseSeasonMaterial then Exit;
+  case Season of
+    0: Result := D.FUseableSummerMaterials.IndexOf(O.Sub_007C7CA4) + 1 > 0;
+    1: Result := D.FUseableAutumnMaterials.IndexOf(O.Sub_007C7CA4) + 1 > 0;
+    2: Result := D.FUseableWinterMaterials.IndexOf(O.Sub_007C7CA4) + 1 > 0;
+    3: Result := D.FUseableSpringMaterials.IndexOf(O.Sub_007C7CA4) + 1 > 0;
+  end;
 end;
 
 { $00653ABC }
-function Sub_00653ABC(A: Integer): Boolean; stdcall;
+{ GameObjectIsSeasonMaterialSame }
+function Sub_00653ABC(const Handle: Integer): Boolean; stdcall;
+var
+  O: TXGameObject;
+  D: TXMeshMaterialProperty;
 begin
-  // PORT: not ported yet: field +$18 on untyped (D:)
+  Result := False;
+  O := ScriptGO(Handle);
+  if O = nil then Exit;
+  if not O.FObjectData.Sub_00846754(O.FObjectData.FMaterialProperty) then Exit;
+  if O.Sub_007C7CD4 < 0 then Exit;
+  D := O.FObjectData.FMaterialProperty.Sub_0083F060(O.Sub_007C749C);
+  if (D <> nil) and D.FUseSeasonMaterial and (D.FUseableSummerMaterials.Count > 0) and
+    (D.FUseableAutumnMaterials.Count > 0) and (D.FUseableWinterMaterials.Count > 0) and
+    (D.FUseableSpringMaterials.Count > 0) and SameText(D.FUseableSummerMaterials[0], O.Sub_007C7CA4) and
+    SameText(D.FUseableAutumnMaterials[0], O.Sub_007C7CA4) and SameText(D.FUseableWinterMaterials[0], O.Sub_007C7CA4) and
+    SameText(D.FUseableSpringMaterials[0], O.Sub_007C7CA4) then
+    Result := True;
 end;
 
 { $00653C5C }
@@ -8995,21 +9886,146 @@ end;
 end;
 
 { $0065405C }
-procedure Sub_0065405C(P1, P2, P3, P4: Integer; const P5: AnsiString; P6: Integer; const P7: AnsiString; P8, P9: Integer); stdcall;
+{ GameObjectDoProcessFriendsStateLogic1 }
+procedure Sub_0065405C(const Handle, FFov, ColTagEqual, CountGreater, StackIndex, ColTagToSet: Integer;
+  const ExecuteState: AnsiString; HisRelQuartEqual, MyRelQuartEqual: Integer); stdcall;
+var
+  U, V: TXGameObject;
+  G, H: TObject;
+  T: TXGroup;
+  K, J: Integer;
 begin
-  // PORT: not ported yet: virtual V18 on UNK:TXDMScript+54
+  U := ScriptGO(Handle);
+  if (U = nil) or not U.Sub_007C7EAC or (U.FCollidedTag <> ColTagEqual) or (U.Sub_007CE3C0 <= CountGreater) then Exit;
+  T := TXGroup(U.FGroup);
+  if T <> nil then
+    T.FStateMachine.Sub_00864350(StackIndex, T.FStateMachine.Sub_008642F8(StackIndex) + 1);
+  U.FCollidedTag := ColTagToSet;
+  K := U.FObjectData.FStateMachineProperty.FStateMachine.Sub_00863C3C(ExecuteState);
+  if K <> -1 then U.Sub_007C32EC.Sub_00863934(K);
+  Sub_00705944.F54.Clear;
+  while U <> nil do
+  begin
+    G := U.FOwnerPlayer;
+    for J := U.Sub_007CE3C0 - 1 downto 0 do
+    begin
+      V := U.Sub_007CE3CC(J);
+      if V.Sub_007C7EAC and (V.FCollidedTag = ColTagEqual) and (V.Sub_007CE3C0 > CountGreater) then
+      begin
+        H := V.FOwnerPlayer;
+        if ((G = H) or TXPlayer(G).Sub_0078EB78(TXPlayer(H))) and
+          ((V.Sub_007CC808(U, FFov) and $7F) = HisRelQuartEqual) and
+          ((U.Sub_007CC808(V, FFov) and $7F) = MyRelQuartEqual) then
+        begin
+          Sub_00705944.F54.Sub_0089E558(V);
+          T := TXGroup(V.FGroup);
+          if T <> nil then
+            T.FStateMachine.Sub_00864350(StackIndex, T.FStateMachine.Sub_008642F8(StackIndex) + 1);
+          V.FCollidedTag := ColTagToSet;
+          if SameText(V.FObjectData.FStateMachineProperty.FStateMachine.Sub_00863E74(K), ExecuteState) then
+            V.Sub_007CA4F8(K)
+          else
+          begin
+            K := V.FObjectData.FStateMachineProperty.FStateMachine.Sub_00863C3C(ExecuteState);
+            if K <> -1 then V.Sub_007CA4F8(K);
+          end;
+        end;
+      end;
+    end;
+    U := TXGameObject(Sub_00705944.F54.Sub_0089E560);
+  end;
 end;
 
 { $006542CC }
-procedure Sub_006542CC; stdcall;
-begin
-  // PORT: body missing (no carrier body)
-end;
+{ 0x6542CC is the nested routine of 0x6543D8 (Sub_006543D8.Friendly) }
 
 { $006543D8 }
-procedure Sub_006543D8(P1, P2, P3: Integer; P4: Boolean; P5, P6: Integer; const P7: AnsiString; P8: Integer; P9, P10: AnsiString); stdcall;
+{ GObjDoProcFrndsStLog2 }
+procedure Sub_006543D8(const Handle: Integer; FFov, ColTagEqual: Integer; IsEndPIndEqual: Boolean;
+  CountGreater, RelQuartNotEqual, StackIndexToDec, ColTagToSet: Integer;
+  ExecEndPIndTrue, ExecEndPIndFalse: AnsiString); stdcall;
+
+  { 0x6542CC: False if a friendly collided object with the same end-point state sees A in the same quarter and is
+    seen from another quarter than RelQuartNotEqual }
+  function Friendly(A: TXGameObject; B: TObject; C: TXGameObject): Boolean;
+  var
+    Q, I: Integer;
+    It: TXGameObject;
+    P: TObject;
+  begin
+    Result := True;
+    if (TXTrackPoint(A.FField0495).Sub_007D1824 = IsEndPIndEqual) and (A.Sub_007CE3C0 > CountGreater) then
+    begin
+      Q := TXTrackPoint(A.FField0495).Sub_007D5D0C and $7F;
+      for I := A.Sub_007CE3C0 - 1 downto 0 do
+      begin
+        It := A.Sub_007CE3CC(I);
+        P := It.FOwnerPlayer;
+        if (It <> C) and It.Sub_007C7EAC and ((P = B) or TXPlayer(B).Sub_0078EB78(TXPlayer(P))) and
+          (TXTrackPoint(It.FField0495).Sub_007D1824 = IsEndPIndEqual) and
+          ((A.Sub_007CC808(It, FFov) and $7F) = Q) and
+          ((It.Sub_007CC808(A, FFov) and $7F) <> RelQuartNotEqual) then
+        begin
+          Result := False;
+          Exit;
+        end;
+      end;
+    end;
+  end;
+
+var
+  U, V: TXGameObject;
+  G, H: TObject;
+  T: TXGroup;
+  K, K2, J: Integer;
 begin
-  // PORT: not ported yet: nested routine
+  U := ScriptGO(Handle);
+  if U = nil then Exit;
+  K := -1;
+  K2 := -1; { PORT: the original leaves this index uninitialised when the first branch is not taken }
+  G := U.FOwnerPlayer;
+  if U.Sub_007C7EAC and (U.FCollidedTag = ColTagEqual) and Friendly(U, G, nil) then
+  begin
+    T := TXGroup(U.FGroup);
+    if T <> nil then
+      T.FStateMachine.Sub_00864350(StackIndexToDec, T.FStateMachine.Sub_008642F8(StackIndexToDec) - 1);
+    U.FCollidedTag := ColTagToSet;
+    K2 := U.FObjectData.FStateMachineProperty.FStateMachine.Sub_00863C3C(ExecEndPIndFalse);
+    if K2 <> -1 then U.Sub_007C32EC.Sub_00863934(K2);
+  end;
+  for J := U.Sub_007CE3C0 - 1 downto 0 do
+  begin
+    V := U.Sub_007CE3CC(J);
+    H := V.FOwnerPlayer;
+    if V.Sub_007C7EAC and (V.FCollidedTag = ColTagEqual) and ((G = H) or TXPlayer(G).Sub_0078EB78(TXPlayer(H))) and
+      (V.Sub_007CC808(U, FFov) = TXTrackPoint(V.FField0495).Sub_007D5D0C) and Friendly(V, H, U) then
+    begin
+      T := TXGroup(V.FGroup);
+      if T <> nil then
+        T.FStateMachine.Sub_00864350(StackIndexToDec, T.FStateMachine.Sub_008642F8(StackIndexToDec) - 1);
+      V.FCollidedTag := ColTagToSet;
+      if TXTrackPoint(V.FField0495).Sub_007D1824 then
+      begin
+        if SameText(V.FObjectData.FStateMachineProperty.FStateMachine.Sub_00863E74(K), ExecEndPIndTrue) then
+          V.Sub_007CA4F8(K)
+        else
+        begin
+          K := V.FObjectData.FStateMachineProperty.FStateMachine.Sub_00863C3C(ExecEndPIndTrue);
+          if K <> -1 then V.Sub_007CA4F8(K);
+        end;
+      end
+      else
+      begin
+        if SameText(V.FObjectData.FStateMachineProperty.FStateMachine.Sub_00863E74(K2), ExecEndPIndFalse) then
+          V.Sub_007CA4F8(K2)
+        else
+        begin
+          K2 := V.FObjectData.FStateMachineProperty.FStateMachine.Sub_00863C3C(ExecEndPIndFalse);
+          if K2 <> -1 then V.Sub_007CA4F8(K2);
+        end;
+      end;
+    end;
+  end;
 end;
 
 { $00654690 }
@@ -9042,10 +10058,38 @@ end;
 end;
 
 { $006547AC }
-function Sub_006547AC(R1, R2, R3: Integer; A, B, C, D, E, N: Integer): TIt;
-
+{ GetGameObjectDoFindEnemyStateLogic0 }
+function Sub_006547AC(const Handle: Integer; StackIndex, StackValNotEqual, StackValEqual, StateTagAnd,
+  MoveWalkLEqual: Integer): Integer; stdcall;
+var
+  O, It, Found: TXGameObject;
+  I, V: Integer;
+  LC, L8: TObject;
 begin
-  // PORT: not ported yet: field +$A8 on untyped (It:)
+  O := ScriptGO(Handle);
+  Found := nil;
+  if O <> nil then
+  begin
+    LC := O.FOwnerPlayer;
+    for I := O.Sub_007CE3C0 - 1 downto 0 do
+    begin
+      It := O.Sub_007CE3CC(I);
+      if It.Sub_007C7EAC then
+      begin
+        L8 := It.FOwnerPlayer;
+        if TXPlayer(LC).Sub_0078EBD8(TXPlayer(L8)) then
+        begin
+          V := It.Sub_007C32EC.Sub_008642F8(StackIndex);
+          if (V <> StackValNotEqual) or ((V = StackValEqual) and ((It.FField0808 and StateTagAnd) <= MoveWalkLEqual)) then
+          begin
+            Found := It;
+            Break;
+          end;
+        end;
+      end;
+    end;
+  end;
+  Result := Integer(PtrInt(Found));
 end;
 
 { $00654854 }
@@ -9243,39 +10287,113 @@ end;
 function CreatePoolGameObjectHandle(const Race,Base:AnsiString;
 X,Y,Z:Single):Integer;
 stdcall;
+var
+  Pl: TXPlayer;
+  Group: TXGroup;
+  Obj: TXGameObject;
+  Position: TAffineVector;
 begin
-  // PORT: not ported yet: field +$C on untyped (Player)
+  Pl := TXPlayers(Sub_00705944.Sub_00705DBC).Sub_0078F90C('@pool');
+  if Pl = nil then Pl := CreatePoolPlayer;
+  Group := TXGroups(Pl.FGroups).Sub_007C0104(Base);
+  Position[0] := X;
+  Position[1] := Y;
+  Position[2] := Z;
+  if (Group <> nil) and (Group.Sub_007B1F4C > 0) then
+  begin
+    Obj := Group.Sub_007B1D58(Group.Sub_007B1F4C - 1);
+    Group.Sub_007B1DD0(Obj);
+    Obj.FPosition.Sub_00890D00(Position);
+  end
+  else
+    Obj := Pl.Sub_0078EC3C(Race, Base, Position, 0, 0, 0, 0, 0, 0, 0);
+  Result := Integer(PtrInt(Obj));
 end;
 
 { $00654F24 }
-procedure Sub_00654F24(P: TObject); stdcall;
+{ FreeToPoolGameObjectHandle }
+procedure Sub_00654F24(Handle: Integer); stdcall;
+var
+  O: TXGameObject;
+  Q: TXGroup;
+  Pl: TXPlayer;
 begin
-  // PORT: not ported yet: field +$C on untyped (Pl:)
+  O := ScriptGO(Handle);
+  if O = nil then Exit;
+  Pl := TXPlayers(Sub_00705944.Sub_00705DBC).Sub_0078F90C('@pool');
+  if Pl = nil then Pl := CreatePoolPlayer;
+  Q := TXGroups(Pl.FGroups).Sub_007C0104(O.Sub_007C7DB8);
+  if Q = nil then
+  begin
+    Q := Pl.Sub_0078EE04;
+    Q.FName := O.Sub_007C7DB8;
+    Q.FEnabled := False;
+    Q.FNoRebuildCmds := True;
+  end;
+  Q.Sub_007B1D74(O);
 end;
 
 { $00655058 }
 procedure FreeToPoolGameObjectTimeoutHandle(gohandle:Integer;Timeout:Single);stdcall;
+var
+  Obj: TXGameObject;
 begin
-  // PORT: not ported yet: field +$C on untyped (Sub_004C4A80(Obj:TXGameObject.GetBehaviours, NativeClass_00611BB0))
+  Obj := ScriptGO(gohandle);
+  if Obj <> nil then
+    TXPoolBehaviour(Sub_004C4A80(Obj.GetBehaviours, TXPoolBehaviour)).FTimeOut := Timeout;
 end;
 
 { $0065508C }
 function GetGameObjectRaceTag(gohandle:Integer):Integer;stdcall;
+var
+  Obj: TXGameObject;
 begin
-  // PORT: not ported yet: field +$C on untyped (Obj:TXGameObject.Sub_007C73FC)
+  Obj := ScriptGO(gohandle);
+  if Obj <> nil then Result := TXRace(Obj.Sub_007C73FC).FTag else Result := 0;
 end;
 
 { $006550B8 }
-function Sub_006550B8(R1, R2, R3: Integer; var V1, V2, V3, V4, V5, V6: Single; F1, F2, F3, F4, F5, F6: Single; N: Integer): Integer;
-
+{ OctreeRayCastIntersect }
+function Sub_006550B8(Handle: Integer; RSX, RSY, RSZ, DirX, DirY, DirZ: Single; var PX, PY, PZ: Single;
+  var NX, NY, NZ: Single): Boolean; stdcall;
+var
+  O: TXGameObject;
+  P, N: TVector;
 begin
-  // PORT: not ported yet: member X of untyped A:
+  Result := False;
+  O := ScriptGO(Handle);
+  if O <> nil then
+  begin
+    Result := O.Sub_007CD1E0(Sub_004A21E8(RSX, RSY, RSZ, 1), Sub_004A21E8(DirX, DirY, DirZ, 0), @P, @N);
+    PX := P[0];
+    PY := P[1];
+    PZ := P[2];
+    NX := N[0];
+    NY := N[1];
+    NZ := N[2];
+  end;
 end;
 
 { $00655150 }
-function Sub_00655150(D: Integer; X1, Y1, Z1, X2, Y2, Z2: Single; var NX, NY, NZ, PX, PY, PZ: Single): Integer; stdcall;
+{ OctreeRayCastIntersectChildren }
+function Sub_00655150(Handle: Integer; RSX, RSY, RSZ, DirX, DirY, DirZ: Single; var PX, PY, PZ: Single;
+  var NX, NY, NZ: Single): Boolean; stdcall;
+var
+  O: TXGameObject;
+  P, N: TVector;
 begin
-  // PORT: not ported yet: member X of untyped N:
+  Result := False;
+  O := ScriptGO(Handle);
+  if O <> nil then
+  begin
+    Result := O.Sub_007CD1FC(Sub_004A21E8(RSX, RSY, RSZ, 1), Sub_004A21E8(DirX, DirY, DirZ, 0), P, N);
+    PX := P[0];
+    PY := P[1];
+    PZ := P[2];
+    NX := N[0];
+    NY := N[1];
+    NZ := N[2];
+  end;
 end;
 
 { $006551E8 }
@@ -9300,8 +10418,28 @@ end;
 procedure GetGameObjectOrientationByHandle(Handle:Integer;
 var UpX,UpY,UpZ,DirX,DirY,DirZ:Single);
 stdcall;
+var
+  Obj: TXGameObject;
 begin
-  // PORT: not ported yet: no body
+  Obj := ScriptGO(Handle);
+  if Obj <> nil then
+  begin
+    DirX := Obj.FDirection.FCoords[0];
+    DirY := Obj.FDirection.FCoords[1];
+    DirZ := Obj.FDirection.FCoords[2];
+    UpX := Obj.FUp.FCoords[0];
+    UpY := Obj.FUp.FCoords[1];
+    UpZ := Obj.FUp.FCoords[2];
+  end
+  else
+  begin
+    DirX := 1;
+    DirY := 0;
+    DirZ := 0;
+    UpX := 0;
+    UpY := 1;
+    UpZ := 0;
+  end;
 end;
 
 { $006552C8 }
@@ -9383,9 +10521,21 @@ Z := Hit[2];
 end;
 
 { $00655450 }
-function Sub_00655450(A: Integer): Integer; stdcall;
+{ GetWallCollidedCount }
+function Sub_00655450(Handle: Integer): Integer; stdcall;
+var
+  B: TXGameObject;
+  Q: TXMainWallBlockItem;
+  R: TXCastleWall;
 begin
-  // PORT: not ported yet: field +$2C on untyped (R:)
+  Result := 0;
+  B := ScriptGO(Handle);
+  if B = nil then Exit;
+  Q := Sub_00705944.F4C.FWallConstructor.Sub_00747558(B.Sub_007C7D48);
+  if Q = nil then Exit;
+  R := Sub_00705944.F4C.FWallConstructor.Sub_007481E0(Q);
+  if R = nil then Exit;
+  Result := R.FOccupiedCount;
 end;
 
 { $006554E4 }
@@ -9448,9 +10598,50 @@ end;
 end;
 
 { $00655694 }
-procedure Sub_00655694(A, B, C: Integer); stdcall;
+{ SetGameObjectVisualPropertiesByHandle }
+procedure Sub_00655694(const Handle: Integer; const NewRace, NewBase: AnsiString); stdcall;
+var
+  O: TXGameObject;
+  Race: TXRace;
+  Coll: TXObjectCollection;
+  Z: TXObjectItem;
+  V1, V2: TAffineVector;
+  PT: TProgressTimes;
 begin
-  // PORT: not ported yet: field +$34 on untyped (T:)
+  O := ScriptGO(Handle);
+  if O = nil then Exit;
+  if NewRace = '' then
+    Race := TXRace(O.Sub_007C73FC)
+  else
+    Race := Sub_00705944.F4C.Sub_00710068.Sub_00572DF0(NewRace);
+  if Race <> nil then Coll := Race.FObjectCollection else Coll := nil;
+  if Coll <> nil then Z := Coll.Sub_00573F58(NewBase) else Z := nil;
+  if Z = nil then Exit;
+  V1 := O.FDirection.Sub_00890D28;
+  V2 := O.FUp.Sub_00890D28;
+  if O.Sub_004CC40C then Sub_004C4B00(O.GetBehaviours);
+  if O.Sub_004CC458 then Sub_004C4B00(O.GetEffects);
+  O.Sub_007C39A0;
+  O.Sub_007CED58;
+  O.Sub_007C76B8(Z.GetLODActor);
+  O.Sub_007C5368(Z.GetProperties.FActorProperty);
+  O.Sub_007C5444(Z.GetProperties.FMaterialProperty);
+  O.Sub_007C5958(Z.GetProperties.FAutoChildrenProperty);
+  O.Sub_007C5594(Z.GetProperties.FScaleProperty);
+  O.Sub_007C6464(Z.GetProperties.FCollisionMeshProperty);
+  O.Sub_007C6368(Z.GetProperties.FFrameAnimationProperty);
+  O.Sub_007C5640(Z.GetProperties.FDirectionUpProperty);
+  O.Sub_007C5E44(Z.GetProperties.FMoveProperty);
+  O.Sub_007C5EC8(Z.GetProperties.FRotateProperty);
+  O.Sub_007C5F54(Z.GetProperties.FSoundProperty);
+  O.Sub_007C5FE8(Z.GetProperties.FPFXProperty);
+  O.Sub_007C63F0(Z.GetProperties.FSelectionProperty);
+  O.Sub_007CED34;
+  O.FDirection.Sub_00890C7C(V1);
+  O.FUp.Sub_00890D00(V2);
+  PT.newTime := Sub_00705944.F4C.FNewTime;
+  PT.deltaTime := 0.001;
+  O.Sub_00890850(PT);
 end;
 
 { $00655884 }
@@ -9576,8 +10767,21 @@ end;
 
 { $00655B28 }
 function GetGameObjectWantWallHandleByHandle(gohandle:Integer):Integer;stdcall;
+var
+  Obj: TXGameObject;
+  Cell: TObject;
 begin
-  // PORT: not ported yet: field +$1C on UNK:TXTrackPoint+160 (Value0:TXGameObject.Field0495.F160)
+  Obj := ScriptGO(gohandle);
+  if Obj <> nil then
+  begin
+    Cell := TXTrackPoint(Obj.FField0495).F160;
+    if Cell <> nil then
+      Result := Integer(PtrInt(TXCastleWallCell(Cell).FWall))
+    else
+      Result := 0;
+  end
+  else
+    Result := 0;
 end;
 
 { $00655B5C }
@@ -9622,8 +10826,40 @@ const FileName,StateName:AnsiString;
 Static,Enabled:Boolean;
 Interval:Integer):Integer;
 stdcall;
+var
+  Obj: TXGameObject;
+  C: TOSWBehaviours;
+  Item: TXProgressStateMachineBehaviour;
+  SM: TXStateMachine;
+  I: Integer;
 begin
-  // PORT: not ported yet: field +$C on untyped (Collection)
+  Result := 0;
+  Obj := ScriptGO(Handle);
+  if Obj = nil then Exit;
+  Item := nil;
+  C := Obj.GetBehaviours;
+  for I := C.FCount - 1 downto 0 do
+    if Sub_004C49A8(C, I) is TXProgressStateMachineBehaviour then
+    begin
+      Item := TXProgressStateMachineBehaviour(Sub_004C49A8(C, I));
+      Break;
+    end;
+  if Item = nil then
+  begin
+    Item := TXProgressStateMachineBehaviour.Create(Obj.GetBehaviours);
+    if (FileName = '') and (Obj.Sub_007C32EC <> nil) then
+      SM := Obj.Sub_007C32EC
+    else
+      SM := Obj.Sub_007D0280.Sub_0056A838(FileName);
+    if Static then
+      Item.Sub_00618C1C(SM)
+    else
+      Item.Sub_00618C34(SM);
+    Item.Sub_00618CA8(StateName);
+    Item.FInterval := Interval;
+    Item.FEnabled := Enabled;
+  end;
+  Result := Integer(PtrInt(Item));
 end;
 
 { $00655D20 }
@@ -9734,8 +10970,14 @@ end;
 { $00655F48 }
 procedure SetGameObjectStartFrameByHandle(const Handle,Value:Integer);
 stdcall;
+var
+  Obj: TXGameObject;
 begin
-  // PORT: not ported yet: field +$E4 beyond the instance size of TOSWBaseMesh
+  Obj := ScriptGO(Handle);
+  if Obj = nil then Exit;
+  Obj.Sub_007C76FC(Value);
+  if Pointer(TXBaseActor(Obj.Sub_007C76A8).FTagObject) = Pointer(Obj.FActor) then
+    TXBaseActor(Obj.Sub_007C76A8).FStartFrame := Value;
 end;
 
 { $00655F94 }
@@ -9750,8 +10992,14 @@ end;
 { $00655FB8 }
 procedure SetGameObjectEndFrameByHandle(const Handle,Value:Integer);
 stdcall;
+var
+  Obj: TXGameObject;
 begin
-  // PORT: not ported yet: field +$E8 beyond the instance size of TOSWBaseMesh
+  Obj := ScriptGO(Handle);
+  if Obj = nil then Exit;
+  Obj.Sub_007C771C(Value);
+  if Pointer(TXBaseActor(Obj.Sub_007C76A8).FTagObject) = Pointer(Obj.FActor) then
+    TXBaseActor(Obj.Sub_007C76A8).FEndFrame := Value;
 end;
 
 { $00656004 }
@@ -9766,8 +11014,14 @@ end;
 { $00656028 }
 procedure SetGameObjectCurrentFrameBlendByHandle(const Handle,Value:Integer);
 stdcall;
+var
+  Obj: TXGameObject;
 begin
-  // PORT: not ported yet: field +$124 beyond the instance size of TOSWBaseMesh
+  Obj := ScriptGO(Handle);
+  if Obj = nil then Exit;
+  Obj.Sub_007C775C(Value);
+  if Pointer(TXBaseActor(Obj.Sub_007C76A8).FTagObject) = Pointer(Obj.FActor) then
+    TXBaseActor(Obj.Sub_007C76A8).FCurrentFrameBlend := Value;
 end;
 
 { $00656074 }
@@ -9819,8 +11073,14 @@ end;
 procedure SetGameObjectStartFrameBlendByHandle(const Handle:Integer;
 const Value:Integer);
 stdcall;
+var
+  Obj: TXGameObject;
 begin
-  // PORT: not ported yet: field +$128 beyond the instance size of TOSWBaseMesh
+  Obj := ScriptGO(Handle);
+  if Obj = nil then Exit;
+  Obj.FActor.FStartFrame := Value;
+  if Pointer(TXBaseActor(Obj.Sub_007C76A8).FTagObject) = Pointer(Obj.FActor) then
+    TXBaseActor(Obj.Sub_007C76A8).FStartFrameBlend := Value;
 end;
 
 { $0065618C }
@@ -9836,28 +11096,46 @@ end;
 procedure SetGameObjectEndFrameBlendByHandle(const Handle:Integer;
 const Value:Integer);
 stdcall;
+var
+  Obj: TXGameObject;
 begin
-  // PORT: not ported yet: field +$12C beyond the instance size of TOSWBaseMesh
+  Obj := ScriptGO(Handle);
+  if Obj = nil then Exit;
+  Obj.FActor.FEndFrame := Value;
+  if Pointer(TXBaseActor(Obj.Sub_007C76A8).FTagObject) = Pointer(Obj.FActor) then
+    TXBaseActor(Obj.Sub_007C76A8).FEndFrameBlend := Value;
 end;
 
 { $00656204 }
 function GetGameObjectOrignIntervalByHandle(gohandle:Integer):Integer;stdcall;
+var
+  Obj: TXGameObject;
 begin
-  // PORT: not ported yet: field +$100 beyond the instance size of TOSWBaseMesh
+  Obj := ScriptGO(gohandle);
+  if Obj <> nil then Result := TXBaseActor(Obj.Sub_007C76A8).FOrignInterval else Result := 0;
 end;
 
 { $00656234 }
 procedure SetGameObjectOrignIntervalByHandle(gohandle:Integer;origninterval:Integer);stdcall;
+var
+  Obj: TXGameObject;
 begin
-  // PORT: not ported yet: field +$100 beyond the instance size of TOSWBaseMesh
+  Obj := ScriptGO(gohandle);
+  if Obj <> nil then TXBaseActor(Obj.Sub_007C76A8).FOrignInterval := origninterval;
 end;
 
 { $00656260 }
 procedure SetGameObjectCurrentFrameDeltaByHandle(const Handle:Integer;
 const Value:Single);
 stdcall;
+var
+  Obj: TXGameObject;
 begin
-  // PORT: not ported yet: field +$F4 beyond the instance size of TOSWBaseMesh
+  Obj := ScriptGO(Handle);
+  if Obj = nil then Exit;
+  Obj.FActor.FFrameDelta := Value;
+  if Pointer(TXBaseActor(Obj.Sub_007C76A8).FTagObject) = Pointer(Obj.FActor) then
+    TXBaseActor(Obj.Sub_007C76A8).FCurrentFrameDelta := Value;
 end;
 
 { $006562B0 }
@@ -9865,22 +11143,82 @@ function GetGameObjectFrameAnimationDataByHandle(const Handle:Integer;
 const Name:AnsiString;
 var First,Last:Integer):Boolean;
 stdcall;
+var
+  Obj: TXGameObject;
+  A: TXAnimation;
 begin
-  // PORT: not ported yet: field +$120 beyond the instance size of TOSWBaseMesh
+  Obj := ScriptGO(Handle);
+  if (Obj <> nil) and (Obj.Sub_007C76A8 <> nil) and (TXBaseActor(Obj.Sub_007C76A8).FAnimations <> nil) then
+  begin
+    A := TXBaseActor(Obj.Sub_007C76A8).FAnimations.Sub_005515A8(Name);
+    if A <> nil then
+    begin
+      Result := True;
+      First := A.FStartFrame;
+      Last := A.FEndFrame;
+    end
+    else
+    begin
+      Result := False;
+      First := 0;
+      Last := 0;
+    end;
+  end
+  else
+  begin
+    Result := False;
+    First := 0;
+    Last := 0;
+  end;
 end;
 
 { $00656330 }
 function GetGameObjectAnimationCycleCountFrameByHandle(const Handle:Integer;
 const Name:AnsiString):Integer;
 stdcall;
+var
+  Obj: TXGameObject;
+  Cycles: TXAnimationCycles;
+  A: TXAnimation;
+  I: Integer;
 begin
-  // PORT: not ported yet: field +$120 beyond the instance size of TOSWBaseMesh
+  Result := 0;
+  Obj := ScriptGO(Handle);
+  if (Obj = nil) or (Obj.FAnimationController = nil) then Exit;
+  Cycles := Obj.FAnimationController.Member0064.Sub_0086EB38(Name);
+  if Cycles = nil then Exit;
+  for I := 0 to Cycles.Sub_0086E5E4 - 1 do
+  begin
+    A := TXBaseActor(Obj.Sub_007C76A8).FAnimations.Sub_005515A8(Cycles.Sub_0086E560(I).FAnimationName);
+    if A <> nil then
+      Result := Result + Cycles.Sub_0086E560(I).FNumberCycle * Abs(A.FEndFrame - A.FStartFrame);
+  end;
 end;
 
 { $006563E8 }
-function Sub_006563E8(A: Integer): Integer; stdcall;
+{ (script: remaining frames of the running animation cycle) }
+function Sub_006563E8(Handle: Integer): Integer; stdcall;
+var
+  O: TXGameObject;
+  L: TXAnimationCycles;
+  W, I: Integer;
+  P: TXAnimation;
 begin
-  // PORT: not ported yet: field +$C on untyped (TXAnimation(L:).Sub_0086E560(O:TXGameObject.AnimationController.Sub_0086F750))
+  Result := 0;
+  O := ScriptGO(Handle);
+  if (O = nil) or (O.FAnimationController = nil) then Exit;
+  L := O.FAnimationController.Sub_0086F740;
+  if L = nil then Exit;
+  W := Abs(O.Sub_007C770C - O.Sub_007C76EC) *
+    (L.Sub_0086E560(O.FAnimationController.Sub_0086F750).FNumberCycle - O.FAnimationController.Sub_0086F760 + 1);
+  W := W - Abs(O.Sub_007C772C - O.Sub_007C76EC);
+  Inc(Result, W);
+  for I := O.FAnimationController.Sub_0086F750 + 1 to L.Sub_0086E5E4 - 1 do
+  begin
+    P := TXBaseActor(O.Sub_007C76A8).FAnimations.Sub_005515A8(L.Sub_0086E560(I).FAnimationName);
+    if P <> nil then
+      Inc(Result, L.Sub_0086E560(I).FNumberCycle * Abs(P.FEndFrame - P.FStartFrame));
+  end;
 end;
 
 { $0065650C }
@@ -9903,8 +11241,22 @@ end;
 
 { $0065655C }
 procedure GetGameObjectDeferredFramesByHandle(const Handle:Integer;var Current,First,Last:Integer);stdcall;
+var
+  Obj: TXGameObject;
 begin
-  // PORT: not ported yet: no body
+  Obj := ScriptGO(Handle);
+  if Obj <> nil then
+  begin
+    Current := Obj.FActor.FLastFrame;
+    First := Obj.FActor.FField0597;
+    Last := Obj.FActor.FField0589;
+  end
+  else
+  begin
+    Current := -1;
+    First := -1;
+    Last := -1;
+  end;
 end;
 
 { $006565B8 }
@@ -9958,74 +11310,193 @@ end;
 
 { $00656674 }
 function GameObjectThorFXTargetByHandle(gohnd:Integer;const managername:AnsiString;const key:AnsiString;x:Single;y:Single;z:Single):Integer;stdcall;
+var
+  Obj: TXGameObject;
+  Effect: TObject;
 begin
-  // PORT: not ported yet: field +$14 on Integer (Result)
+  Result := 0;
+  Obj := ScriptGO(gohnd);
+  if Obj = nil then Exit;
+  Effect := Sub_007609A4(Sub_00705944.F4C.FResource.FPFXCollection, Obj, managername, key);
+  Result := Integer(PtrInt(Effect));
+  if not (Effect is TOSWBThorFX) then Exit;
+  TOSWBThorFX(Effect).FTarget.Sub_00890D34(0, x);
+  TOSWBThorFX(Effect).FTarget.Sub_00890D34(1, y);
+  TOSWBThorFX(Effect).FTarget.Sub_00890D34(2, z);
 end;
 
 { $006566F8 }
 function GameObjectThorFXGlowSizeByHandle(gohnd:Integer;const managername:AnsiString;const key:AnsiString;glowsize:Single):Integer;stdcall;
+var
+  Obj: TXGameObject;
+  Effect: TObject;
 begin
-  // PORT: not ported yet: field +$20 on Integer (Result)
+  Result := 0;
+  Obj := ScriptGO(gohnd);
+  if Obj = nil then Exit;
+  Effect := Sub_007609A4(Sub_00705944.F4C.FResource.FPFXCollection, Obj, managername, key);
+  Result := Integer(PtrInt(Effect));
+  if not (Effect is TOSWBThorFX) then Exit;
+  TOSWBThorFX(Effect).FGlowSize := glowsize;
 end;
 
 { $00656754 }
 function GameObjectThorFXVibrate(gohnd:Integer;const managername:AnsiString;const key:AnsiString;vibrate:Single):Integer;stdcall;
+var
+  Obj: TXGameObject;
+  Effect: TObject;
 begin
-  // PORT: not ported yet: field +$28 on Integer (Result)
+  Result := 0;
+  Obj := ScriptGO(gohnd);
+  if Obj = nil then Exit;
+  Effect := Sub_007609A4(Sub_00705944.F4C.FResource.FPFXCollection, Obj, managername, key);
+  Result := Integer(PtrInt(Effect));
+  if not (Effect is TOSWBThorFX) then Exit;
+  TOSWBThorFX(Effect).FVibrate := vibrate;
 end;
 
 { $006567B0 }
 function GameObjectThorFXInnerColor(gohnd:Integer;const managername:AnsiString;const key:AnsiString;r:Single;g:Single;b:Single;a:Single):Integer;stdcall;
+var
+  Obj: TXGameObject;
+  Effect: TObject;
 begin
-  // PORT: not ported yet: field +$30 on Integer (Result)
+  Result := 0;
+  Obj := ScriptGO(gohnd);
+  if Obj = nil then Exit;
+  Effect := Sub_007609A4(Sub_00705944.F4C.FResource.FPFXCollection, Obj, managername, key);
+  Result := Integer(PtrInt(Effect));
+  if not (Effect is TOSWBThorFX) then Exit;
+  TOSWBThorFX(Effect).FInnerColor.dep_004E9A9C(0, r);
+  TOSWBThorFX(Effect).FInnerColor.dep_004E9A9C(1, g);
+  TOSWBThorFX(Effect).FInnerColor.dep_004E9A9C(2, b);
+  TOSWBThorFX(Effect).FInnerColor.dep_004E9A9C(3, a);
 end;
 
 { $00656844 }
 function GameObjectThorFXOuterColor(gohnd:Integer;const managername:AnsiString;const key:AnsiString;r:Single;g:Single;b:Single;a:Single):Integer;stdcall;
+var
+  Obj: TXGameObject;
+  Effect: TObject;
 begin
-  // PORT: not ported yet: field +$34 on Integer (Result)
+  Result := 0;
+  Obj := ScriptGO(gohnd);
+  if Obj = nil then Exit;
+  Effect := Sub_007609A4(Sub_00705944.F4C.FResource.FPFXCollection, Obj, managername, key);
+  Result := Integer(PtrInt(Effect));
+  if not (Effect is TOSWBThorFX) then Exit;
+  TOSWBThorFX(Effect).FOuterColor.dep_004E9A9C(0, r);
+  TOSWBThorFX(Effect).FOuterColor.dep_004E9A9C(1, g);
+  TOSWBThorFX(Effect).FOuterColor.dep_004E9A9C(2, b);
+  TOSWBThorFX(Effect).FOuterColor.dep_004E9A9C(3, a);
 end;
 
 { $006568D8 }
 function GameObjectThorFXCoreColor(gohnd:Integer;const managername:AnsiString;const key:AnsiString;r:Single;g:Single;b:Single;a:Single):Integer;stdcall;
+var
+  Obj: TXGameObject;
+  Effect: TObject;
 begin
-  // PORT: not ported yet: field +$38 on Integer (Result)
+  Result := 0;
+  Obj := ScriptGO(gohnd);
+  if Obj = nil then Exit;
+  Effect := Sub_007609A4(Sub_00705944.F4C.FResource.FPFXCollection, Obj, managername, key);
+  Result := Integer(PtrInt(Effect));
+  if not (Effect is TOSWBThorFX) then Exit;
+  TOSWBThorFX(Effect).FCoreColor.dep_004E9A9C(0, r);
+  TOSWBThorFX(Effect).FCoreColor.dep_004E9A9C(1, g);
+  TOSWBThorFX(Effect).FCoreColor.dep_004E9A9C(2, b);
+  TOSWBThorFX(Effect).FCoreColor.dep_004E9A9C(3, a);
 end;
 
 { $0065696C }
 function GameObjectThorFXCore(gohnd:Integer;const managername:AnsiString;const key:AnsiString;core:Boolean):Integer;stdcall;
+var
+  Obj: TXGameObject;
+  Effect: TObject;
 begin
-  // PORT: not ported yet: field +$3C on Integer (Result)
+  Result := 0;
+  Obj := ScriptGO(gohnd);
+  if Obj = nil then Exit;
+  Effect := Sub_007609A4(Sub_00705944.F4C.FResource.FPFXCollection, Obj, managername, key);
+  Result := Integer(PtrInt(Effect));
+  if not (Effect is TOSWBThorFX) then Exit;
+  TOSWBThorFX(Effect).FCore := core;
 end;
 
 { $006569C8 }
 function GameObjectThorFXGlow(gohnd:Integer;const managername:AnsiString;const key:AnsiString;glow:Boolean):Integer;stdcall;
+var
+  Obj: TXGameObject;
+  Effect: TObject;
 begin
-  // PORT: not ported yet: field +$3D on Integer (Result)
+  Result := 0;
+  Obj := ScriptGO(gohnd);
+  if Obj = nil then Exit;
+  Effect := Sub_007609A4(Sub_00705944.F4C.FResource.FPFXCollection, Obj, managername, key);
+  Result := Integer(PtrInt(Effect));
+  if not (Effect is TOSWBThorFX) then Exit;
+  TOSWBThorFX(Effect).FGlow := glow;
 end;
 
 { $00656A24 }
 function GameObjectThorFXWildness(gohnd:Integer;const managername:AnsiString;const key:AnsiString;wildness:Single):Integer;stdcall;
+var
+  Obj: TXGameObject;
+  Effect: TObject;
 begin
-  // PORT: not ported yet: field +$2C on Integer (Result)
+  Result := 0;
+  Obj := ScriptGO(gohnd);
+  if Obj = nil then Exit;
+  Effect := Sub_007609A4(Sub_00705944.F4C.FResource.FPFXCollection, Obj, managername, key);
+  Result := Integer(PtrInt(Effect));
+  if not (Effect is TOSWBThorFX) then Exit;
+  TOSWBThorFX(Effect).FWildness := wildness;
 end;
 
 { $00656A80 }
 function GameObjectThorFXZWrite(gohnd:Integer;const managername:AnsiString;const key:AnsiString;zwrite:Boolean):Integer;stdcall;
+var
+  Obj: TXGameObject;
+  Effect: TObject;
 begin
-  // PORT: not ported yet: field +$3E on Integer (Result)
+  Result := 0;
+  Obj := ScriptGO(gohnd);
+  if Obj = nil then Exit;
+  Effect := Sub_007609A4(Sub_00705944.F4C.FResource.FPFXCollection, Obj, managername, key);
+  Result := Integer(PtrInt(Effect));
+  if not (Effect is TOSWBThorFX) then Exit;
+  TOSWBThorFX(Effect).FZWrite := zwrite;
 end;
 
 { $00656ADC }
 function GameObjectThorFXZTest(gohnd:Integer;const managername:AnsiString;const key:AnsiString;ztest:Boolean):Integer;stdcall;
+var
+  Obj: TXGameObject;
+  Effect: TObject;
 begin
-  // PORT: not ported yet: field +$3F on Integer (Result)
+  Result := 0;
+  Obj := ScriptGO(gohnd);
+  if Obj = nil then Exit;
+  Effect := Sub_007609A4(Sub_00705944.F4C.FResource.FPFXCollection, Obj, managername, key);
+  Result := Integer(PtrInt(Effect));
+  if not (Effect is TOSWBThorFX) then Exit;
+  TOSWBThorFX(Effect).FZTest := ztest;
 end;
 
 { $00656B38 }
 function GameObjectThorFXOnCalcPointState(gohnd:Integer;const managername:AnsiString;const key:AnsiString;const oncalcpointstate:AnsiString):Integer;stdcall;
+var
+  Obj: TXGameObject;
+  Effect: TObject;
 begin
-  // PORT: not ported yet: field +$4C on Integer (Result)
+  Result := 0;
+  Obj := ScriptGO(gohnd);
+  if Obj = nil then Exit;
+  Effect := Sub_007609A4(Sub_00705944.F4C.FResource.FPFXCollection, Obj, managername, key);
+  Result := Integer(PtrInt(Effect));
+  if not (Effect is TOSWBThorFX) then Exit;
+  TOSWBThorFX(Effect).FOnCalcPointState := oncalcpointstate;
 end;
 
 { $00656B98 }
@@ -10059,16 +11530,33 @@ Result := Integer(PtrInt(Effect));
 end;
 
 { $00656C80 }
-procedure Sub_00656C80(A, B: Integer); stdcall;
+{ SetGameObjectAnimationCyclesListByHandle }
+procedure Sub_00656C80(const Handle: Integer; const Name: AnsiString); stdcall;
+var
+  X: TXGameObject;
+  L: TXAnimationCyclesList;
 begin
-  // PORT: not ported yet: field +$C on UNK:TXResource+154 (Sub_00705944.F4C.Resource.F154)
+  X := ScriptGO(Handle);
+  if (X <> nil) and (X.FAnimationController <> nil) then
+  begin
+    L := TXAnimationsLibrary(Sub_00705944.F4C.FResource.FAnimationsLibrary).Sub_00870094(Name);
+    X.FAnimationController.Member0064 := L;
+    if L = nil then
+      X.FAnimationController.Member0064 := TXAnimationsLibrary(Sub_00705944.F4C.FResource.FAnimationsLibrary).FCyclesList;
+  end;
 end;
 
 { $00656CEC }
 function GetGameObjectAnimationCyclesListByHandle(const Handle:Integer):AnsiString;
 stdcall;
+var
+  Obj: TXGameObject;
 begin
-  // PORT: not ported yet: field +$14 on TObject (Obj.AnimationController.Member0064Value)
+  Obj := ScriptGO(Handle);
+  if (Obj <> nil) and (Obj.FAnimationController <> nil) and (Obj.FAnimationController.Member0064 <> nil) then
+    Result := Obj.FAnimationController.Member0064.FName
+  else
+    Result := '';
 end;
 
 { $00656D40 }
@@ -10187,8 +11675,14 @@ end;
 
 { $00656FD8 }
 function GetGameObjectD2ToCamByHandle(hnd:Integer):Single;stdcall;
+var
+  Obj: TXGameObject;
 begin
-  // PORT: not ported yet: field +$60 on TObject (Obj:TXGameObject.TagObject)
+  Obj := ScriptGO(hnd);
+  if (Obj <> nil) and Obj.FActive then
+    Result := TXSpaceChild(Obj.FTagObject).FField1002
+  else
+    Result := 0.0;
 end;
 
 { $00657014 }
@@ -10232,10 +11726,20 @@ begin
 end;
 
 { $006570C0 }
-procedure ScriptObjectProgressDelta(Obj: TObject; Delta: Single);
-
+{ GameObjectDoProgressDeltaByHandle }
+procedure ScriptObjectProgressDelta(Obj: Integer; Delta: Single); stdcall;
+var
+  GameObject: TXGameObject;
+  PT: TProgressTimes;
 begin
-  // PORT: not ported yet: member newTime of untyped pt:
+  GameObject := ScriptGO(Obj);
+  if GameObject <> nil then
+  begin
+    PT := Sub_00705944.F4C.FCadencer.Sub_0050B6D4;
+    GameObject.FField0418 := PT.newTime - Delta;
+    PT.deltaTime := Delta;
+    GameObject.Sub_00890850(PT);
+  end;
 end;
 
 { $00657114 }
@@ -10268,8 +11772,21 @@ end;
 { $006571C8 }
 function GetGameObjectCollisionMaskValueByHandle(const Handle,Row,Col:Integer):Boolean;
 stdcall;
+var
+  Obj: TXGameObject;
+  Mask: TXCollisionMask;
 begin
-  // PORT: not ported yet: field +$10 on untyped (Mask)
+  Obj := ScriptGO(Handle);
+  if (Obj <> nil) and (Obj.FCollisionData <> nil) and (Obj.FCollisionData.FMask <> nil) then
+  begin
+    Mask := Obj.FCollisionData.FMask;
+    if not Mask.FReflect then
+      Result := Mask.Sub_0084A130(Row, Col)
+    else
+      Result := Mask.Sub_0084A130(Row, Mask.FWidth - Col);
+  end
+  else
+    Result := False;
 end;
 
 { $00657224 }
@@ -10439,52 +11956,71 @@ end;
 
 { $006575BC }
 function GetGameObjectTrackPointTagByIndexByHandle(gohnd:Integer;index:Integer):Byte;stdcall;
+var
+  Obj: TXGameObject;
 begin
-  // PORT: not ported yet: field +$14 on untyped (Owner1:TXGameObject.Field0495.Sub_007D5A2C(Input0))
+  Obj := ScriptGO(gohnd);
+  if (Obj <> nil) and (index >= 0) and (index < TXTrackPoint(Obj.FField0495).Sub_007D1E20) then
+    Result := PByte(@TXTrackPoint(Obj.FField0495).Sub_007D5A2C(index).F14)^
+  else
+    Result := 0;
 end;
 
 { $00657604 }
 procedure SetGameObjectTrackPointTagByIndexByHandle(const Handle,Index:Integer;
 const Value:Byte);
 stdcall;
+var
+  Obj: TXGameObject;
 begin
-  // PORT: not ported yet: field +$14 on untyped (Obj.Field0495.Sub_007D5A2C(InputIndex))
+  Obj := ScriptGO(Handle);
+  if (Obj <> nil) and (Index >= 0) and (Index < TXTrackPoint(Obj.FField0495).Sub_007D1E20) then
+    PByte(@TXTrackPoint(Obj.FField0495).Sub_007D5A2C(Index).F14)^ := Value;
 end;
 
 { $0065764C }
 function GetTrackPointAddTraceDist():Single;stdcall;
 begin
-  // PORT: not ported yet: field +$0 on untyped (G008FCAF8)
+  Result := G_008FA5E8;
 end;
 
 { $0065765C }
 procedure SetTrackPointAddTraceDist(dist:Single);stdcall;
 begin
-  // PORT: not ported yet: field +$0 on untyped (G008FCAF8)
+  G_008FA5E8 := dist;
 end;
 
 { $00657670 }
 procedure SetGameObjectRotationDampingByHandle(Handle:Integer;
 A,B,C:Single);
 stdcall;
+var
+  Obj: TXGameObject;
 begin
-  // PORT: not ported yet: no body
+  Obj := ScriptGO(Handle);
+  if Obj <> nil then Sub_005F1648(Obj).FRotationDamping.Sub_005F1868(A, B, C);
 end;
 
 { $006576A0 }
 procedure SetGameObjectTranslationDampingByHandle(Handle:Integer;
 A,B,C:Single);
 stdcall;
+var
+  Obj: TXGameObject;
 begin
-  // PORT: not ported yet: no body
+  Obj := ScriptGO(Handle);
+  if Obj <> nil then Sub_005F1648(Obj).FTranslationDamping.Sub_005F1868(A, B, C);
 end;
 
 { $006576D0 }
 procedure SetGameObjectTurnSpeedByHandle(Handle:Integer;
 Speed:Single);
 stdcall;
+var
+  Obj: TXGameObject;
 begin
-  // PORT: not ported yet: no body
+  Obj := ScriptGO(Handle);
+  if Obj <> nil then Sub_005F1648(Obj).FTurnSpeed := Speed;
 end;
 
 { $006576F4 }
@@ -10547,8 +12083,14 @@ end;
 
 { $00657804 }
 function GetLibMaterialTextureFormat(mathnd:Integer):Integer;stdcall;
+var
+  Obj: TOSWLibMaterial;
 begin
-  // PORT: not ported yet: field +$1F on untyped (Obj:TOSWLibMaterial.Material.GetTexture)
+  Obj := TOSWLibMaterial(Sub_00705944.Sub_00706484(TObject(PtrInt(mathnd))));
+  if Obj <> nil then
+    Result := Ord(Obj.FMaterial.dep_004EF158.FTextureFormat)
+  else
+    Result := 0;
 end;
 
 { $00657830 }

@@ -1,0 +1,7 @@
+[
+ {"unit": "OSWVectorFileObjects", "decl": "function TVectorFile.Sub_005091FC: TOSWBaseMesh (Owner; needs a forward TOSWBaseMesh = class before TVectorFile)", "why": "OSWFileLWO.AddLayr 0x5571BB, AddSurf ETexture handler 0x557D1E (same as OSWFile3DS/MD2/OSM need)"},
+ {"unit": "OSWVectorFileObjects", "decl": "TMeshObject: constructor CreateOwned(AOwner: TMeshObjectList) (0x4F8E8C); FTexCoords: TAffineVectorList {34}; FMode: TMeshObjectMode {44}", "why": "OSWFileLWO.AddLayr/AddPnts/AddVMap"},
+ {"unit": "OSWVectorFileObjects", "decl": "TFGVertexIndexList: constructor CreateOwned(AOwner: TFaceGroups) (0x5060A0, virtual slot 0x40)", "why": "OSWFileLWO.AddPols creates TFGVertexNormalTexIndexList (class 0x4F6818)"},
+ {"unit": "OSWVectorFileObjects", "decl": "procedure TFGVertexNormalTexIndexList.Sub_00507BE8(VertexIdx, NormalIdx, TexCoordIdx: Integer) (Add)", "why": "OSWFileLWO.AddPols 0x557526"},
+ {"unit": "OSWVectorFileObjects", "decl": "TVectorFileClass = class of TVectorFile; procedure Sub_004F70B4(const AExtension, ADescription: String; AClass: TVectorFileClass) (RegisterVectorFileFormat)", "why": "OSWFileLWO initialization 0x557FE8 ('lwo', 'Lightwave3D object file (6.0 or above)')"}
+]

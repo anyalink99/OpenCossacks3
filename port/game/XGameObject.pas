@@ -12,7 +12,7 @@ interface
 
 uses
   Classes, SysUtils, OC3Random, OSWVectorTypes, OSWMisc, OSWTexture, OSWScene, XCollisionMask, XLODProxyActor, XProperty,
-  XShaderLOD, XAnimation, XStateMachine, XStateMachineLibrary;
+  XShaderLOD, XAnimation, XStateMachine, XStateMachineLibrary, XLODActor;
 
 type
   { the height probe at +$1B0: terrain height at (X, Y, Z) plus Offset (set from TXTerrain, 0x7CA724) }
@@ -322,7 +322,7 @@ type
     procedure Sub_007CF89C;
     procedure Sub_007CF914;
     procedure Sub_007CFA24(Value: Boolean);
-    procedure Sub_007CFA9C(Sender: TObject);
+    procedure Sub_007CFA9C(Sender: TObject; OldMaster: TXLODActor);
     function Sub_007CFAFC(const First, Last: TAffineVector; AClear: Boolean; Current, Skip, MaxDepth: Integer): Integer;
     function Sub_007CFD08: TXGameObject;
     procedure Sub_007CFD1C(const V: TAffineVector);
@@ -460,7 +460,7 @@ implementation
 
 uses
   Math, OSWGeometry, OSWCadencer, ValueReader, XPlayer, XGroup, XProject, XSpacePartition, XDecal, XRace, XTrackPoint,
-  XLightShader, XObjectCollection, XLODActor, XDateTimeManager, XLODActorLibrary, XBaseActor, XResource, OSWVectorFileObjects, XTerrain, XMaterialLibraryInterface, OSWSound, XTerrainData, XCliff, XCollisionInertia;
+  XLightShader, XObjectCollection, XDateTimeManager, XLODActorLibrary, XBaseActor, XResource, OSWVectorFileObjects, XTerrain, XMaterialLibraryInterface, OSWSound, XTerrainData, XCliff, XCollisionInertia, XWorld, XRenderPool, OSWState, OSWOpenGL, OSWPersistentClasses, OSWImposter, XShadowMap, XSeason, OSWCollection, OSWSerializer, XParticleFX, Types, XMath;
 
 function Sub_007C32EC(A0: TXGameObject): TXStateMachine; begin Result := A0.Sub_007C32EC; end;
 function Sub_007C3328(A0: TXGameObject): Boolean; begin Result := A0.Sub_007C3328; end;
@@ -627,8 +627,9 @@ begin
     FActor.FOnFrameChanged := Sub_007CCE70;
     FActor.FOnEndFrameReached := Sub_007CCED4;
     FActor.FOnStartFrameReached := Sub_007CCF38;
-    // PORT: 0x7C3540: FActor.FField0545 := Sub_007CFA9C (master-changed event, signature differs in XLODProxyActor)
-    // PORT: 0x7C3548: if Project.Cadencer <> nil then FActor.Sub_0056A690(Cadencer progress times)
+    FActor.FField0545 := Sub_007CFA9C;
+    if (G_008FA508 <> nil) and (G_008FA508.Cadencer <> nil) then
+      FActor.Sub_0056A690(G_008FA508.Cadencer.Sub_0050B6D4);
   end;
   FField0544 := nil;
   OnEvent1081 := nil;
@@ -642,7 +643,8 @@ begin
   FObjectData := nil;
   FField0495 := G_008FA5D8;
   FCollisionData := G_008FA5DC;
-  FAnimationController := nil;  // PORT: TXAnimationController.Create (0x86F530) + Sub_0086EDB8(Self); XAnimation not ported
+  FAnimationController := TXAnimationController.Create;
+  FAnimationController.Sub_0086EDB8(Self);
   FDecal := nil;
   FField0433 := YVector;
   FField0432 := XVector;
@@ -676,7 +678,8 @@ end;
 
 procedure TXGameObject.Sub_007C37B4(ARemoveFromParent: Boolean);
 begin
-  // PORT: 0x7C37B4 first removes Self from its world sector (XWorld.Sub_007D7630) — XWorld not ported
+  if FCollisionData.FWorld <> nil then
+    TXWorld(FCollisionData.FWorld).Sub_007D7630(FCollisionData);
   Sub_007C39A0;
   if (FObjectData <> nil) and Sub_007C330C and Sub_007C3328 and
     (Length(FObjectData.StateMachineProperty.DestroyStateName) > 0) then
@@ -764,7 +767,17 @@ begin
     FField0408 := S.FField0408;
     FStateTargetPosition := S.FStateTargetPosition;
     FField0794 := S.FField0794;
-    // PORT: 0x7C3A90: track point copy (XTrackPoint.Create/Sub_007D2E38) not ported
+    if S.FField0495 <> G_008FA5D8 then
+    begin
+      if FField0495 = G_008FA5D8 then
+        FField0495 := TXTrackPoint.Create(Self);
+      TXTrackPoint(FField0495).Sub_007D2E38(TXTrackPoint(S.FField0495));
+    end
+    else if FField0495 <> G_008FA5D8 then
+    begin
+      FField0495.Free;
+      FField0495 := G_008FA5D8;
+    end;
     if S.FCollisionData <> G_008FA5DC then
     begin
       if FCollisionData = G_008FA5DC then
@@ -776,7 +789,9 @@ begin
       FCollisionData.Free;
       FCollisionData := G_008FA5DC;
     end;
-    // PORT: animation controller copy (XAnimation Sub_0086F5F4/Sub_0086EDB8) not ported
+    FAnimationController.Sub_0086F5F4(S.FAnimationController);
+    FAnimationController.Sub_0086EDB8(Self);
+    FAnimationController.Member0064 := TXAnimationCyclesList(Sub_007CBE5C);
     FField0433 := S.FField0433;
     FField0432 := S.FField0432;
     FField0146 := S.FField0146;
@@ -803,9 +818,11 @@ begin
     FCollidedTag := S.FCollidedTag;
     FField0694 := S.FField0694;
     FField0771 := S.FField0771;
-    // PORT: DynamicUniforms copy (XLightShader.Sub_00858E88) not ported
+    if DynamicUniforms <> nil then
+      TXDynamicUniforms(DynamicUniforms).Sub_00858E88(TXDynamicUniforms(S.DynamicUniforms));
     Sub_007CFA24(S.FField0169);
-    // PORT: collision inertia copy (XCollisionInertia.Sub_0082BB94) not ported
+    if FCollisionInertia <> nil then
+      TXCollisionInertia(FCollisionInertia).Sub_0082BB94(TXCollisionInertia(S.FCollisionInertia));
     FField0337 := S.FField0337;
   end;
 end;
@@ -816,9 +833,211 @@ begin
 end;
 
 procedure TXGameObject.Sub_007C3DC0(var rci: TRenderContextInfo);
+var
+  Dist: Single;
+  LM: Integer;
+  Old: TXLODActor;
+  Flag, Flag2, R: Boolean;
+  L10, LP: TXRenderPoolItem;
+  L14: TXRenderShaderLODList;
+  S18: TXLODProxyActor;
+  R20: TProgressTimes;
+  V30: TVector;
+  X: TOSWBaseSceneObject;
+  St: TXLightShader;
+  E: TXShaderLOD;
+  Cache: TOSWStateCache;
+  Owner: TXLODActor;
+  I, N: Integer;
 begin
-  // PORT: body pending — 0x7C3DC0 (1718 bytes): LOD / imposter / shader-LOD render (XLightShader, OSWImposter,
-  // XMeshObjectsLibrary, XLODActor, OSWState)
+  if FActive then
+  begin
+    X := FParent;
+    L10 := TXRenderPoolItem(TXSpaceChild(TagObject).FarPoolItem);
+    LP := TXRenderPoolItem(TXSpaceChild(TagObject).NearPoolItem);
+    L14 := TXSpaceChild(TagObject).ShaderLODList;
+  end
+  else
+  begin
+    X := Sub_007CFD08.FParent;
+    L10 := nil;
+    LP := TXRenderPoolItem(FField0694);
+    L14 := FField0771;
+  end;
+  St := TXShadowMap(X.FParent).FLightShader;
+  Flag := St.F30 and St.GetGLSLSupport;
+  Cache := TOSWStateCache(rci.GLStates);
+  Dist := Sub_004A396C(rci.cameraPosition, Sub_004CA480^);
+  if (L10 <> nil) and not rci.ignoreMaterials and (Dist >= L10.MinDistance) then
+  begin
+    if Flag then
+    begin
+      St.Sub_0085B184(-7);
+      Cache.Sub_0088F1B8(St, rci, Self);
+    end;
+    Sub_004A257C(rci.cameraPosition, Sub_004CA480^, V30);
+    TImposter(L10.Owner).Sub_0055DC74(rci, Sub_004CA480^, V30, Scale.Sub_00890BF0);
+    if Flag then
+      Cache.Sub_0088F244(St, rci);
+  end
+  else if (LP <> nil) and ((not rci.ignoreMaterials and (Dist >= LP.MinDistance)) or
+    (rci.ignoreMaterials and (Dist >= LP.SimpleMinDistance))) then
+  begin
+    if (not rci.ignoreMaterials and (Dist < LP.MaxDistance)) or (rci.ignoreMaterials and (Dist < LP.SimpleMaxDistance)) then
+    begin
+      if Flag then
+      begin
+        St.Sub_0085B184(-7);
+        Cache.Sub_0088F1B8(St, rci, Self);
+      end;
+      LP.LibMaterial.Sub_004F00DC(rci);
+      Owner := TXLODActor(LP.Owner);
+      Owner.FMeshObjectsLibrary.Sub_0055B948;
+      Owner.Sub_00566078(rci, 1);
+      S18 := FActor;
+      if not rci.ignoreMaterials then
+      begin
+        S18.FMasterObject.FDistance2 := Dist;
+        S18.FField0627 := S18.FMasterObject.Sub_005658F4(S18.FLOD).Sub_00562394(Dist);
+      end
+      else
+      begin
+        S18.FMasterObject.FDistance2 := S18.FMasterObject.FMeshPoolMinDist2;
+        S18.FField0627 := S18.FMasterObject.Sub_005658F4(S18.FLOD).Sub_00562394(S18.FMasterObject.FMeshPoolMinDist2);
+      end;
+      Old := S18.FMasterObject;
+      if not FActive then
+        Sub_007CBFE4;
+      S18.Sub_00568A78;
+      if (S18.FProgressTimes.newTime > S18.FLastProgressTime) and
+        (FActive or (Ord(FObjectData.FrameAnimationProperty.FrameAnimationSynchronizeOption) = 2)) then
+      begin
+        S18.FMasterObject.Sub_005524C0(S18.FProgressTimes);
+        S18.FLastProgressTime := S18.FProgressTimes.newTime;
+      end;
+      if S18.FMasterObject = Old then
+      begin
+        if Sub_004CC458 then
+        begin
+          GetEffects.Sub_004CCF70(rci);
+          S18.FMasterObject.Sub_005661A0(rci, Sub_004CA154^);
+          GetEffects.Sub_004CCFBC(rci);
+        end
+        else
+          S18.FMasterObject.Sub_005661A0(rci, Sub_004CA154^);
+      end;
+      S18.Sub_00568920;
+      Owner.FMeshObjectsLibrary.Sub_0055B954(rci);
+      Owner.Sub_00566E78(rci);
+      Owner.FMeshObjectsLibrary.Sub_0055B988(rci);
+      LP.LibMaterial.Sub_004F025C(rci);
+      if Flag then
+        Cache.Sub_0088F244(St, rci);
+    end;
+  end
+  else if L14 <> nil then
+  begin
+    if not rci.ignoreMaterials then
+      E := L14.Sub_0054762C(Dist)
+    else
+      E := L14.Sub_00547640(Dist);
+    if E = nil then Exit;
+    LM := 0;
+    if rci.ignoreMaterials then
+    begin
+      if E.NoRenderInIMMode then
+        R := False
+      else
+      begin
+        LM := E.ShaderIDIM;
+        R := St.Sub_0085AF74(LM) <> nil;
+      end;
+    end
+    else
+    begin
+      LM := E.ShaderID;
+      R := St.Sub_0085AF74(LM) <> nil;
+    end;
+    if Flag then
+      if R then
+      begin
+        St.Sub_0085B184(LM);
+        Cache.Sub_0088F1B8(St, rci, Self);
+      end
+      else
+      begin
+        St.Sub_0085B184(-7);
+        Cache.Sub_0088F1B8(St, rci, Self);
+      end;
+    rci.currentLibMaterial := TOSWLibMaterial(L14.Sub_00547668);
+    if rci.currentLibMaterial <> nil then
+    begin
+      if rci.ignoreMaterials then
+      begin
+        if (Ord(rci.currentLibMaterial.Material.FBlendingMode) = 3) or
+          (Ord(rci.currentLibMaterial.Material.FBlendingMode) = 4) then
+        begin
+          Flag2 := True;
+          rci.currentLibMaterial.Sub_004F00DC(rci);
+        end
+        else
+        begin
+          Flag2 := False;
+          Cache.Sub_0088F148(TOSWState(0));
+        end;
+      end
+      else
+      begin
+        Flag2 := True;
+        rci.currentLibMaterial.Sub_004F00DC(rci);
+        if 2 in Cache.FSpecialTags then
+          rci.currentLibMaterial.ShaderTexEx.Sub_004EEC6C(rci);
+      end;
+    end
+    else
+      Flag2 := False;
+    if not FActive then
+    begin
+      R20 := TOSWCadencer(FScene.Cadencer).Sub_0050B6D4;
+      if R20.newTime > FField0418 then
+      begin
+        Sub_004CBB74(R20);
+        FField0418 := R20.newTime;
+      end;
+      Sub_007CBFE4;
+    end;
+    glPushMatrix;
+    glMultMatrixf(PGLfloat(Sub_004CA154));
+    if (DynamicUniforms <> nil) and (3 in Cache.FSpecialTags) then
+      TXLightShader(Cache.Sub_0088F1A0).F90.Sub_0085A694(TXDynamicUniforms(DynamicUniforms));
+    if Sub_004CC458 then
+      GetEffects.Sub_004CCD2C(FScene.CurrentBuffer, rci);
+    if TOSWObjectStyle(2) in FObjectStyle then
+      Cache.Sub_0088F148(TOSWState(5));
+    FActor.Sub_00569104(rci, Dist);
+    if TOSWObjectStyle(2) in FObjectStyle then
+      Cache.Sub_0088F0F0(TOSWState(5));
+    if TOSWObjectStyle(1) in FObjectStyle then
+      Cache.Sub_0088F9FC;
+    if Sub_004CC458 then
+      GetEffects.Sub_004CCD80(FScene.CurrentBuffer, rci);
+    glPopMatrix;
+    if Flag2 then
+    begin
+      if 2 in Cache.FSpecialTags then
+        rci.currentLibMaterial.ShaderTexEx.Sub_004EECC8(rci);
+      rci.currentLibMaterial.Sub_004F025C(rci);
+    end;
+    rci.currentLibMaterial := nil;
+    if Flag then
+      Cache.Sub_0088F244(St, rci);
+    if (Count - 1 > 0) and ((L14 = nil) or ((Dist < L14.LODList.Field30) and (L14.LODList.Field29 <> 0))) then
+    begin
+      N := Count - 1;
+      for I := 1 to N do
+        Children[I].Sub_004CBD30(rci);
+    end;
+  end;
 end;
 
 procedure TXGameObject.Sub_004CBF58(var rci: TRenderContextInfo; ARenderSelf, ARenderChildren: Boolean);
@@ -827,36 +1046,209 @@ begin
 end;
 
 procedure TXGameObject.Sub_007C4478(var rci: TRenderContextInfo; ARenderSelf, ARenderChildren: Boolean);
+var
+  R: TXSpaceChild;
 begin
-  // PORT: body pending — 0x7C4478: renders FActor at the sector distance, then the children (0x7C46B8)
+  if not ARenderSelf or not FActive then Exit;
+  R := TXSpaceChild(TagObject);
+  if (DynamicUniforms <> nil) and (3 in TOSWStateCache(rci.GLStates).FSpecialTags) then
+    TXLightShader(TOSWStateCache(rci.GLStates).Sub_0088F1A0).F90.Sub_0085A694(TXDynamicUniforms(DynamicUniforms));
+  FActor.Sub_00569104(rci, R.Distance);
+  if Count - 1 <= 0 then Exit;
+  if not ARenderChildren then Exit;
+  if (R.ShaderLODList = nil) or ((R.Distance < R.ShaderLODList.LODList.Field30) and
+    (R.ShaderLODList.LODList.Field29 <> 0)) then
+    Sub_007C46B8(rci);
 end;
 
 procedure TXGameObject.Sub_007C4520(var rci: TRenderContextInfo; var ARenderSelf, ARenderChildren: Boolean);
+var
+  Box: TAABB;
 begin
-  // PORT: body pending — 0x7C4520: frustum test of a child object
-  ARenderSelf := True;
-  ARenderChildren := Count > 1;
+  if Ord(rci.visibilityCulling) in [2, 3] then
+  begin
+    if Ord(rci.visibilityCulling) = 2 then
+    begin
+      ARenderSelf := (TOSWObjectStyle(3) in FObjectStyle) or
+        Sub_004A7E28(PAffineVector(Sub_004CA480)^, rci.rcci, Sub_004CA7DC);
+      ARenderChildren := Count > 1;
+    end
+    else
+    begin
+      Box := Sub_004CA740;
+      ARenderSelf := (TOSWObjectStyle(3) in FObjectStyle) or Sub_004A8448(Box.Min, Box.Max, rci.rcci);
+      ARenderChildren := ARenderSelf and (Count > 1);
+    end;
+  end
+  else
+  begin
+    ARenderSelf := True;
+    ARenderChildren := Count > 1;
+  end;
 end;
 
 function TXGameObject.Sub_007C45E4(var rci: TRenderContextInfo): Integer;
+var
+  D: Single;
+  F: TXRenderPoolItem;
+  L: TXRenderShaderLODList;
 begin
-  // PORT: body pending — 0x7C45E4: render pool / shader LOD selection of a child object
   Result := -1;
+  F := TXRenderPoolItem(FField0694);
+  L := FField0771;
+  if (F = nil) and (L = nil) then Exit;
+  D := Sub_004A396C(rci.cameraPosition, Sub_004CA480^);
+  if rci.ignoreMaterials then
+  begin
+    if (F <> nil) and (D >= F.SimpleMinDistance) then
+    begin
+      if D < F.SimpleMaxDistance then F.List.Sub_0089DD90(Self);
+    end
+    else if L <> nil then
+      Result := L.OnRenderSimple(Self, D);
+  end
+  else
+  begin
+    if (F <> nil) and (D >= F.MinDistance) then
+    begin
+      if D < F.MaxDistance then F.List.Sub_0089DD90(Self);
+    end
+    else if L <> nil then
+      Result := L.OnRender(Self, D);
+  end;
 end;
 
 procedure TXGameObject.Sub_007C46B8(var rci: TRenderContextInfo);
+var
+  Saved: TOSWVisibilityCulling;
+  B1, B2: Boolean;
+  I, N: Integer;
+  C: TXGameObject;
 begin
-  // PORT: body pending — 0x7C46B8: renders the child objects
+  Saved := rci.visibilityCulling;
+  if Ord(FVisibilityCulling) <> 0 then rci.visibilityCulling := FVisibilityCulling;
+  N := Count - 1;
+  for I := 1 to N do
+  begin
+    C := TXGameObject(FChildren.List^[I]);
+    if C.FVisible then
+    begin
+      C.Sub_007C4520(rci, B1, B2);
+      if B1 then
+        if Sub_004CC458 then
+        begin
+          if GetEffects.Sub_004CCE00(FScene.CurrentBuffer, rci) then
+            if (C.Sub_007C45E4(rci) <> -1) and B2 then
+              C.Sub_007C46B8(rci);
+        end
+        else if (C.Sub_007C45E4(rci) <> -1) and B2 then
+          C.Sub_007C46B8(rci);
+    end;
+  end;
+  rci.visibilityCulling := Saved;
 end;
 
 procedure TXGameObject.Sub_007C4798(var rci: TRenderContextInfo);
+var
+  R: TProgressTimes;
 begin
-  // PORT: body pending — 0x7C4798
+  if not FActive then
+  begin
+    R := TOSWCadencer(FScene.Cadencer).Sub_0050B6D4;
+    if R.newTime > FField0418 then
+    begin
+      Sub_004CBB74(R);
+      FField0418 := R.newTime;
+    end;
+    Sub_007CBFE4;
+  end;
+  glPushMatrix;
+  glMultMatrixf(PGLfloat(Sub_004CA154));
+  if (DynamicUniforms <> nil) and (3 in TOSWStateCache(rci.GLStates).FSpecialTags) then
+    TXLightShader(TOSWStateCache(rci.GLStates).Sub_0088F1A0).F90.Sub_0085A694(TXDynamicUniforms(DynamicUniforms));
+  if Sub_004CC458 then
+  begin
+    GetEffects.Sub_004CCD2C(FScene.CurrentBuffer, rci);
+    FActor.Sub_00569104(rci, Sub_004A396C(rci.cameraPosition, Sub_004CA480^));
+    GetEffects.Sub_004CCD80(FScene.CurrentBuffer, rci);
+  end
+  else
+    FActor.Sub_00569104(rci, Sub_004A396C(rci.cameraPosition, Sub_004CA480^));
+  glPopMatrix;
 end;
 
 procedure TXGameObject.Sub_007C48B4(var rci: TRenderContextInfo; Distance2: Single);
+var
+  M: TXLODActor;
+  K: TObject;
+  I, N: Integer;
+  C: TXGameObject;
+  W: TXLODProxyActor;
 begin
-  // PORT: body pending — 0x7C48B4 (751 bytes): LOD selection and render of the actor and the children
+  W := FActor;
+  if not rci.ignoreMaterials then
+  begin
+    M := W.FMasterObject;
+    M.FDistance2 := Distance2;
+    W.FField0627 := M.Sub_005658F4(W.FLOD).Sub_00562394(Distance2);
+  end
+  else
+  begin
+    M := W.FMasterObject;
+    if (M.Tag = 300) and (Distance2 > M.TagFloat) then Exit;
+    M.FDistance2 := M.FMeshPoolMinDist2;
+    W.FField0627 := M.Sub_005658F4(W.FLOD).Sub_00562394(W.FMasterObject.FMeshPoolMinDist2);
+  end;
+  M := W.FMasterObject;
+  if not FActive then Sub_007CBFE4;
+  W.Sub_00568A78;
+  if (W.FProgressTimes.newTime > W.FLastProgressTime) and
+    (FActive or (Ord(FObjectData.FrameAnimationProperty.FrameAnimationSynchronizeOption) = 2)) then
+  begin
+    W.FMasterObject.Sub_005524C0(W.FProgressTimes);
+    W.FLastProgressTime := W.FProgressTimes.newTime;
+  end;
+  if M = W.FMasterObject then
+  begin
+    if Sub_004CC458 then
+    begin
+      GetEffects.Sub_004CCF70(rci);
+      W.FMasterObject.Sub_005661A0(rci, Sub_004CA154^);
+      GetEffects.Sub_004CCFBC(rci);
+    end
+    else
+      W.FMasterObject.Sub_005661A0(rci, Sub_004CA154^);
+  end;
+  W.Sub_00568920;
+  if FActive and (Distance2 < FActor.FMasterObject.FMeshChildPoolMaxDist2) and
+    (Ord(FActor.FMasterObject.FMeshChildPooled) <> 0) then
+  begin
+    K := Sub_007CCF9C;
+    N := Count - 1;
+    if not rci.ignoreMaterials then
+    begin
+      for I := 1 to N do
+      begin
+        C := TXGameObject(Children[I]);
+        if C.FVisible and (C.FField0694 <> nil) and (Distance2 >= TXRenderPoolItem(C.FField0694).MinDistance) and
+          (Distance2 < TXRenderPoolItem(C.FField0694).MaxDistance) then
+          if TXRenderPoolItem(C.FField0694).LibMaterial = K then C.Sub_007C48B4(rci, Distance2)
+          else if Ord(FActor.FMasterObject.FMeshChildPooled) = 2 then
+            TXRenderPoolItem(C.FField0694).List.Sub_0089DD90(C);
+      end;
+    end
+    else
+    begin
+      for I := 1 to N do
+      begin
+        C := TXGameObject(Children[I]);
+        if C.FVisible and (C.FField0694 <> nil) and (Distance2 < TXRenderPoolItem(C.FField0694).SimpleMaxDistance) then
+          if TXRenderPoolItem(C.FField0694).LibMaterial = K then C.Sub_007C48B4(rci, Distance2)
+          else if Ord(FActor.FMasterObject.FMeshChildPooled) = 2 then
+            TXRenderPoolItem(C.FField0694).List.Sub_0089DD90(C);
+      end;
+    end;
+  end;
   Inc(G_008FA704);
 end;
 
@@ -974,11 +1366,18 @@ begin
 end;
 
 procedure TXGameObject.Sub_007C4EEC(const ProgressTime: TProgressTimes; AFlag: Boolean);
+var
+  D: Double;
+  L: TXTrackPoint;
 begin
-  if FField0495 <> G_008FA5D8 then
+  L := TXTrackPoint(FField0495);
+  if TObject(L) <> G_008FA5D8 then
   begin
-    // PORT: body pending — 0x7C4EEC: track point progress (XTrackPoint Sub_007D316C/007D47A8/007D496C) with
-    // D := ProgressTime.newTime - FField0418 (Double)
+    L.FFF := AFlag;
+    D := ProgressTime.newTime - FField0418;
+    L.Sub_007D316C(D);
+    TXTrackPoint(FField0495).Sub_007D47A8(D);
+    TXTrackPoint(FField0495).Sub_007D496C(D);
   end;
 end;
 
@@ -1151,9 +1550,38 @@ begin
 end;
 
 procedure TXGameObject.Sub_007C5444(P: TXMaterialProperty);
+var
+  L: TStrings;
+  S: TXProperties;
+  E: TXMeshMaterialProperty;
 begin
-  // PORT: body pending — 0x7C5444 (335 bytes): mesh material by season (TXMeshMaterialProperty lists,
-  // season index at Project.FMap(+5C).F18.F18)
+  L := nil;
+  if P <> nil then
+  begin
+    S := FObjectData;
+    if S.Sub_00846754(S.MaterialProperty) then
+    begin
+      Sub_007C7CE4(0);
+      E := P.Sub_0083F060(FActor.FLOD);
+      if E <> nil then
+      begin
+        FActor.Sub_00568CB4(E.DefaultMaterialName);
+        if E.UseSeasonMaterial and (G_008FA508.FMap.FSeasonSet <> nil) then
+        begin
+          if G_008FA508.FMap.FSeasonSet.FSeasonIndex = 0 then L := E.UseableSummerMaterials
+          else if G_008FA508.FMap.FSeasonSet.FSeasonIndex = 1 then L := E.UseableAutumnMaterials
+          else if G_008FA508.FMap.FSeasonSet.FSeasonIndex = 2 then L := E.UseableWinterMaterials
+          else if G_008FA508.FMap.FSeasonSet.FSeasonIndex = 3 then L := E.UseableSpringMaterials;
+        end
+        else
+          L := E.GetUseableMaterials;
+        if E.RandomMaterialName and (L.Count > 0) then
+          Sub_007C7CBC(L[Random(L.Count)])
+        else if E.UseSeasonMaterial then
+          Sub_007CA8D8;
+      end;
+    end;
+  end;
 end;
 
 procedure TXGameObject.Sub_007C5594(P: TXScaleProperty);
@@ -1237,10 +1665,74 @@ begin
 end;
 
 procedure TXGameObject.Sub_007C5958(P: TXAutoChildrenProperty);
+var
+  I, N: Integer;
+  Saved: TObjectChanges;
+  X: TXGameObject;
+  D: TXObjectItem;
+  S1, S2: AnsiString;
+  R: TXMaterialProperty;
+  T: TXLODActorCollection;
+  L: TXMeshChildrenProperty;
+  C: TXChildProperty;
+  Y: TXRace;
 begin
-  // PORT: body pending — 0x7C5958 (779 bytes): creates the auto children (needs XObjectCollection, XLODActor)
+  L := nil;
   if (P <> nil) and FObjectData.Sub_00846754(FObjectData.AutoChildrenProperty) then
+  begin
+    L := P.Sub_00844258(Sub_007C749C);
     FField0741 := P.Custom;
+  end;
+  if (L <> nil) and (L.Sub_00843E5C > 0) then
+  begin
+    Sub_007C39A0;
+    N := L.Sub_00843E5C - 1;
+    for I := 0 to N do
+    begin
+      C := L.Sub_00843E04(I);
+      if (C <> nil) and ((C.Option = 0) or (Random(2) = 1)) and (C.Option <> 2) then
+      begin
+        Y := G_008FA508.Sub_00710068.Sub_00572DF0(C.RaceName);
+        if Y <> nil then
+        begin
+          D := Y.Sub_00572B04(C.BaseName);
+          if D <> nil then
+          begin
+            Saved := FChanges;
+            FChanges := FChanges + [TObjectChange(0)];
+            X := TXGameObject(Sub_004C9EE4(TXGameObject));
+            FChanges := Saved;
+            X.Sub_007C76B8(D.GetLODActor);
+            X.Sub_007C7300(FOwnerPlayer);
+            if C.RandomMeshName and (C.Mesh.Count > 0) then S1 := C.Mesh[Random(C.Mesh.Count)]
+            else S1 := C.DefaultMeshName;
+            G_009051E8.Assign(D.GetProperties.ActorProperty);
+            G_009051E8.RandomMeshName := False;
+            G_009051E8.DefaultMeshName := S1;
+            R := nil;
+            if (Length(C.DefaultMaterialName) > 0) or (C.RandomMaterialName and (C.Materials.Count > 0)) then
+            begin
+              T := TXLODActor(X.Sub_007C76A8).Sub_00565904(S1);
+              if T <> nil then
+              begin
+                if C.RandomMaterialName and (C.Materials.Count > 0) then S2 := C.Materials[Random(C.Materials.Count)]
+                else S2 := C.DefaultMaterialName;
+                if (T.FIndex >= 0) and (T.FIndex < D.GetProperties.MaterialProperty.GetMeshMaterialsCount) then
+                begin
+                  R := G_009051EC;
+                  R.Assign(D.GetProperties.MaterialProperty);
+                  R.Sub_0083F060(T.FIndex).RandomMaterialName := False;
+                  R.Sub_0083F060(T.FIndex).DefaultMaterialName := S2;
+                end;
+              end;
+            end;
+            X.Sub_007C6E28(D.GetProperties, NullVector, G_009051E8, R, nil, nil, nil, nil, nil);
+            if Length(C.StartStateName) > 0 then X.Sub_007CA310(C.StartStateName);
+          end;
+        end;
+      end;
+    end;
+  end;
 end;
 
 procedure TXGameObject.Sub_007C5C68(P: TXDecalProperty);
@@ -1275,7 +1767,7 @@ begin
       FCollisionData := TXCollisionInterface.Create
     else
       T.Sub_0084D080;
-    // PORT: 0x7C5DA4: FCollisionData.SetWorld(Project.FMap(+5C).F4)
+    FCollisionData.SetWorld(G_008FA508.FMap.FWorld);
     T := FCollisionData;
     T.FGameObject := Self;
     T.SetMask(P.Mask);
@@ -1302,7 +1794,11 @@ procedure TXGameObject.Sub_007C5E44(P: TXMoveProperty);
 begin
   if FActive then
   begin
-    // PORT: 0x7C5E44: track point move step / interval / epsilon (XTrackPoint) not ported
+    if FField0495 = G_008FA5D8 then
+      FField0495 := TXTrackPoint.Create(Self);
+    TXTrackPoint(FField0495).F2C := P.MoveStepInterval;
+    TXTrackPoint(FField0495).Sub_007D5CF4(P.MoveStep);
+    TXTrackPoint(FField0495).F3C := P.EpsilonDistance;
     Sub_007CC138(P.VirtualDirection);
   end
   else if FField0495 <> G_008FA5D8 then
@@ -1316,7 +1812,11 @@ procedure TXGameObject.Sub_007C5EC8(P: TXRotateProperty);
 begin
   if FActive then
   begin
-    // PORT: 0x7C5EC8: track point turn step / interval / epsilon (XTrackPoint) not ported
+    if FField0495 = G_008FA5D8 then
+      FField0495 := TXTrackPoint.Create(Self);
+    TXTrackPoint(FField0495).F34 := P.TurnStepInterval;
+    TXTrackPoint(FField0495).F38 := P.TurnStep;
+    TXTrackPoint(FField0495).F40 := P.EpsilonAngle;
     FField0433 := P.VirtualUp;
   end
   else if FField0495 <> G_008FA5D8 then
@@ -1348,15 +1848,101 @@ begin
 end;
 
 procedure TXGameObject.Sub_007C5FE8(P: TXPFXProperty);
+var
+  I, N: Integer;
+  L: TStringList;
+  C: TOSWCollectionItemClass;
+  O: TOSWBaseBehaviour;
+  St: TOSWParserStruct;
 begin
-  // PORT: body pending — 0x7C5FE8 (874 bytes): PFX sources, behaviours and effects (XParticleFX, OSWSerializer)
+  if Length(Trim(P.LibSourceName)) > 0 then
+  begin
+    L := TStringList.Create;
+    L.CommaText := P.LibSourceName;
+    N := L.Count - 1;
+    for I := 0 to N do
+      if Length(L[I]) > 0 then
+        Sub_00761BF8(G_008FA508.Resource.F90, Self, L[I], L[I]);
+    L.Free;
+  end;
+  if Length(Trim(P.BehaviourClass)) > 0 then
+  begin
+    C := Sub_004C4254(P.BehaviourClass);
+    if (C <> nil) and C.InheritsFrom(TOSWBaseBehaviour) then
+    begin
+      O := TOSWBaseBehaviour(Sub_004C4A80(GetBehaviours, C));
+      if O <> nil then
+      begin
+        O.Sub_004CC720;
+        if TOSWParserStruct(P.BehaviourStruct).Sub_008959B0 > 0 then
+          O.Sub_004CC5FC(TOSWParserStruct(P.BehaviourStruct));
+      end;
+    end;
+  end;
+  if Length(Trim(P.EffectClass)) > 0 then
+  begin
+    C := Sub_004C4254(P.EffectClass);
+    if (C <> nil) and C.InheritsFrom(TOSWBaseBehaviour) then
+    begin
+      O := TOSWBaseBehaviour(Sub_004C4A80(GetEffects, C));
+      if O <> nil then
+      begin
+        O.Sub_004CC720;
+        if TOSWParserStruct(P.EffectStruct).Sub_008959B0 > 0 then
+          O.Sub_004CC5FC(TOSWParserStruct(P.EffectStruct));
+      end;
+    end;
+  end;
+  St := TOSWParserStruct(P.Effects);
+  if (St <> nil) and (St.Sub_008959B0 > 0) then
+  begin
+    N := St.Sub_008959B0 - 1;
+    for I := 0 to N do
+    begin
+      C := Sub_004C4254(St.Sub_00895D5C(I).Sub_00896BAC('ClassName', ''));
+      if (C <> nil) and C.InheritsFrom(TOSWBaseBehaviour) then
+      begin
+        O := TOSWBaseBehaviour(Sub_004C4A80(GetEffects, C));
+        if O <> nil then
+        begin
+          O.Sub_004CC720;
+          if St.Sub_00895D5C(I).Sub_008959B0 > 0 then O.Sub_004CC5FC(St.Sub_00895D5C(I));
+        end;
+      end;
+    end;
+  end;
+  St := TOSWParserStruct(P.Behaviours);
+  if (St <> nil) and (St.Sub_008959B0 > 0) then
+  begin
+    N := St.Sub_008959B0 - 1;
+    for I := 0 to N do
+    begin
+      C := Sub_004C4254(St.Sub_00895D5C(I).Sub_00896BAC('ClassName', ''));
+      if (C <> nil) and C.InheritsFrom(TOSWBaseBehaviour) then
+      begin
+        O := TOSWBaseBehaviour(Sub_004C4A80(GetBehaviours, C));
+        if O <> nil then
+        begin
+          O.Sub_004CC720;
+          if St.Sub_00895D5C(I).Sub_008959B0 > 0 then O.Sub_004CC5FC(St.Sub_00895D5C(I));
+        end;
+      end;
+    end;
+  end;
+  if Length(Trim(P.RunCode)) > 0 then P.Sub_00841568(Self);
 end;
 
 procedure TXGameObject.Sub_007C6368(P: TXFrameAnimationProperty);
 begin
   Sub_007C7794(Ord(P.DefaultFrameAnimationMode));
   Sub_007C804C(P.DefaultFrameAnimationName, Ord(P.RandomOffsetFrameAnimation) = 2, True);
-  // PORT: 0x7C6390: animation controller cycles (XAnimation Sub_00870094/Sub_0086FB08) not ported
+  FAnimationController.Member0064 :=
+    TXAnimationsLibrary(G_008FA508.Resource.FAnimationsLibrary).Sub_00870094(P.FrameAnimationCyclesLibName);
+  if FAnimationController.Member0064 = nil then
+    FAnimationController.Member0064 := TXAnimationsLibrary(G_008FA508.Resource.FAnimationsLibrary).FCyclesList;
+  if Length(P.DefaultFrameAnimationCycles) > 0 then
+    FAnimationController.Sub_0086FB08(P.DefaultFrameAnimationCycles, Ord(P.RandomOffsetFrameAnimationCycles),
+      Ord(P.RandomOffsetFrameAnimation));
 end;
 
 procedure TXGameObject.Sub_007C63F0(P: TXSelectionProperty);
@@ -1382,6 +1968,7 @@ end;
 procedure TXGameObject.Sub_007C6464(P: TXCollisionMeshProperty);
 var
   X: TXSpaceChild;
+  B: TXSpaceAABB;
 begin
   X := TXSpaceChild(TagObject);
   if TObject(X) is TXSpaceChild then
@@ -1389,7 +1976,9 @@ begin
     X.SetBoundingMode(P.BoundingMode);
     X.SetBoundingData(P.BoundingData);
     X.SetBoundingSpace(P.BoundingSpace);
-    // PORT: 0x81FEE4 SetBox(CustomBoundingAABBMin/Max) not ported (TXSpaceAABB conversion)
+    B.Min := P.CustomBoundingAABBMin;
+    B.Max := P.CustomBoundingAABBMax;
+    X.SetBox(B);
     X.SetRadius(P.CustomBoundingSphere);
     X.SetEnabled(P.Detection);
     X.ContactMargin := P.UncollideDelta;
@@ -1400,7 +1989,23 @@ begin
     if P.Detection and P.CIEnabled then
     begin
       Sub_007CFA24(True);
-      // PORT: 0x7C64F0: collision inertia parameters (XCollisionInertia) not ported
+      with TXCollisionInertia(FCollisionInertia) do
+      begin
+        F8 := P.CIMovable;
+        FC := P.CIMass;
+        F10 := P.CIIntersectRadius;
+        F14 := P.CIMaxDistKoef;
+        F18 := P.CIDeltaStep;
+        F1C := P.CIRotationSpeed;
+        F20 := P.CIStuckAngle;
+        F24 := P.CIEpsilonAngle;
+        F28 := P.CIEpsilonShift;
+        F2C := P.CIEpsilonMove;
+        F30 := P.CIDistExtPointEpsilon;
+        F34 := P.CIAvoidPointMaxAngle;
+        F38 := P.CIMaxCollideCounter;
+        F40 := P.CIMaxProcessObject;
+      end;
     end
     else
       Sub_007CFA24(False);
@@ -1412,33 +2017,155 @@ begin
 end;
 
 procedure TXGameObject.Sub_007C65A4(P: TXBaseProperty);
+var
+  L4: TXPlayer;
+  M: TXMainProperty;
+  D: TXProperties;
 begin
-  // PORT: body partly pending — 0x7C65A4 (2165 bytes): the main, debug, string, collision mask, material, state
-  // machine, move, rotate, sound, PFX, frame animation, offset, auto children, selection, decal and cmds branches
   if P = nil then Exit;
-  if (P is TXActorProperty) and FObjectData.Sub_00846754(FObjectData.ActorProperty) then
+  D := FObjectData;
+  if (P is TXMainProperty) and not D.Sub_00846764(D.MainProperty) then
   begin
-    FObjectData.ActorProperty.Assign(P);
+    M := TXMainProperty(P);
+    if D.MainProperty <> M then
+    begin
+      D.MainProperty.BaseName := M.BaseName;
+      D.MainProperty.Priority := M.Priority;
+      D.MainProperty.PlayableObject := M.PlayableObject;
+      D.MainProperty.TargetObject := M.TargetObject;
+      D.MainProperty.CustomName := M.CustomName;
+      L4 := Player(Self).FPlayers.Sub_0078F90C(M.PlayerName);
+      if L4 = nil then Exit;
+      D.MainProperty.RaceName := M.RaceName;
+      D.MainProperty.PlayerID := M.PlayerID;
+      D.MainProperty.PlayerName := M.PlayerName;
+      Sub_007C7300(L4);
+    end
+    else if FOwnerPlayer <> nil then
+    begin
+      D.MainProperty.CustomName := D.MainProperty.BaseName + IntToStr(Player(Self).Sub_0078E2B0) + '.' +
+        IntToStr(G_008FA508.GetSpacePartition.FAddedCount);
+      D.MainProperty.PlayerID := Player(Self).Sub_0078E2B0;
+      D.MainProperty.PlayerName := Player(Self).FName;
+    end;
+  end
+  else if (P is TXDebugProperty) and D.Sub_00846754(D.DebugProperty) then
+  begin
+    D.DebugProperty.AssignDynamic(P);
+    Sub_004CB6C4(TXDebugProperty(P).DebugShowAxes);
+  end
+  else if (P is TXStringProperty) and D.Sub_00846754(D.StringProperty) then
+    D.StringProperty.AssignDynamic(P)
+  else if (P is TXCollisionMaskProperty) and D.Sub_00846754(D.CollisionMaskProperty) then
+  begin
+    D.CollisionMaskProperty.AssignDynamic(P);
+    Sub_007C5D70(TXCollisionMaskProperty(P));
+  end
+  else if (P is TXActorProperty) and D.Sub_00846754(D.ActorProperty) then
+  begin
+    D.ActorProperty.AssignDynamic(P);
     Sub_007C5368(TXActorProperty(P));
   end
-  else if (P is TXScaleProperty) and FObjectData.Sub_00846754(FObjectData.ScaleProperty) then
+  else if (P is TXMaterialProperty) and D.Sub_00846754(D.MaterialProperty) then
   begin
-    FObjectData.ScaleProperty.Assign(P);
+    D.MaterialProperty.AssignDynamic(P);
+    Sub_007C5444(TXMaterialProperty(P));
+  end
+  else if (P is TXStateMachineProperty) and D.Sub_00846754(D.StateMachineProperty) then
+  begin
+    D.StateMachineProperty.AssignDynamic(P);
+    D.StateMachineProperty.StateMachine.FField0842 := Self;
+    if FActive and (FOwnerPlayer <> nil) and (FField0651 <> nil) then
+      Player(Self).Sub_0078EC24(Self);
+  end
+  else if (P is TXMoveProperty) and D.Sub_00846754(D.MoveProperty) then
+  begin
+    D.MoveProperty.AssignDynamic(P);
+    Sub_007C5E44(TXMoveProperty(P));
+  end
+  else if (P is TXRotateProperty) and D.Sub_00846754(D.RotateProperty) then
+  begin
+    D.RotateProperty.AssignDynamic(P);
+    Sub_007C5EC8(TXRotateProperty(P));
+  end
+  else if (P is TXSoundProperty) and D.Sub_00846754(D.SoundProperty) then
+  begin
+    D.SoundProperty.AssignDynamic(P);
+    Sub_007C5F54(TXSoundProperty(P));
+  end
+  else if (P is TXPFXProperty) and D.Sub_00846754(D.PFXProperty) then
+  begin
+    D.PFXProperty.AssignDynamic(P);
+    Sub_007C5FE8(TXPFXProperty(P));
+  end
+  else if (P is TXFrameAnimationProperty) and D.Sub_00846754(D.FrameAnimationProperty) then
+  begin
+    D.FrameAnimationProperty.AssignDynamic(P);
+    Sub_007C6368(TXFrameAnimationProperty(P));
+  end
+  else if (P is TXScaleProperty) and D.Sub_00846754(D.ScaleProperty) then
+  begin
+    D.ScaleProperty.AssignDynamic(P);
     Sub_007C5594(TXScaleProperty(P));
   end
-  else if (P is TXDirectionUpProperty) and FObjectData.Sub_00846754(FObjectData.DirectionUpProperty) then
+  else if (P is TXDirectionUpProperty) and D.Sub_00846754(D.DirectionUpProperty) then
   begin
-    FObjectData.DirectionUpProperty.Assign(P);
+    D.DirectionUpProperty.AssignDynamic(P);
     Sub_007C5640(TXDirectionUpProperty(P));
   end
-  else if (P is TXDispersitionProperty) and FObjectData.Sub_00846754(FObjectData.DispersitionProperty) then
+  else if (P is TXDispersitionProperty) and D.Sub_00846754(D.DispersitionProperty) then
   begin
-    FObjectData.DispersitionProperty.Assign(P);
+    D.DispersitionProperty.AssignDynamic(P);
     Sub_007C57C4(TXDispersitionProperty(P));
   end
-  else if (P is TXCollisionMeshProperty) and FObjectData.Sub_00846754(FObjectData.CollisionMeshProperty) then
+  else if (P is TXOffsetProperty) and D.Sub_00846754(D.OffsetProperty) then
   begin
-    FObjectData.CollisionMeshProperty.Assign(P);
+    D.OffsetProperty.AssignDynamic(P);
+    if D.OffsetProperty.AutoOffset then
+    begin
+      if FActive then
+        case D.OffsetProperty.OffsetCollideOption of
+          0: FField0337 := G_008FA508.GetTerrain.Sub_00811F38;
+          1: FField0337 := G_008FA508.GetTerrain.Sub_00811F68;
+          2: FField0337 := G_008FA508.GetTerrain.Sub_008120E8;
+          3: FField0337 := nil;
+        end
+      else
+      begin
+        FField0337 := nil;
+        Position.FCoords[0] := Position.FCoords[0] + D.OffsetProperty.Offset[0];
+        Position.FCoords[1] := Position.FCoords[1] + D.OffsetProperty.Offset[1];
+        Position.FCoords[2] := Position.FCoords[2] + D.OffsetProperty.Offset[2];
+        if not Sub_004A3858(D.OffsetProperty.Offset, NullVector) then
+        begin
+          Sub_007CFD08.Sub_004C9E38(False);
+          Sub_004C9DF0(False);
+        end;
+      end;
+    end
+    else
+      FField0337 := nil;
+  end
+  else if (P is TXAutoChildrenProperty) and D.Sub_00846754(D.AutoChildrenProperty) then
+  begin
+    D.AutoChildrenProperty.AssignDynamic(P);
+    Sub_007C5958(TXAutoChildrenProperty(P));
+  end
+  else if (P is TXSelectionProperty) and D.Sub_00846754(D.SelectionProperty) then
+  begin
+    D.SelectionProperty.AssignDynamic(P);
+    Sub_007C63F0(TXSelectionProperty(P));
+  end
+  else if (P is TXDecalProperty) and D.Sub_00846754(D.DecalProperty) then
+  begin
+    D.DecalProperty.AssignDynamic(P);
+    Sub_007C5C68(TXDecalProperty(P));
+  end
+  else if (P is TXCmdsProperty) and D.Sub_00846754(D.CmdsProperty) then
+    D.CmdsProperty.AssignDynamic(P)
+  else if (P is TXCollisionMeshProperty) and D.Sub_00846754(D.CollisionMeshProperty) then
+  begin
+    D.CollisionMeshProperty.AssignDynamic(P);
     Sub_007C6464(TXCollisionMeshProperty(P));
   end;
 end;
@@ -1446,7 +2173,6 @@ end;
 procedure TXGameObject.Sub_007C6E28(AProperties: TXProperties; const APosition: TAffineVector;
   A1, A2, A3, A4, A5, A6, A7: TXBaseProperty);
 begin
-  // PORT: animation controller part (0x7C6F80..0x7C6FF0, XAnimation) not ported
   if FOwnerPlayer <> nil then
   begin
     FField0418 := G_008FA508.FNewTime;
@@ -1480,7 +2206,17 @@ begin
       Sub_007C7794(Ord(FObjectData.FrameAnimationProperty.DefaultFrameAnimationMode));
       Sub_007C804C(FObjectData.FrameAnimationProperty.DefaultFrameAnimationName,
         Ord(FObjectData.FrameAnimationProperty.RandomOffsetFrameAnimation) = 2, True);
+      FAnimationController.Member0064 := TXAnimationsLibrary(G_008FA508.Resource.FAnimationsLibrary).Sub_00870094(
+        FObjectData.FrameAnimationProperty.FrameAnimationCyclesLibName);
+      if FAnimationController.Member0064 = nil then
+        FAnimationController.Member0064 := TXAnimationsLibrary(G_008FA508.Resource.FAnimationsLibrary).FCyclesList;
+      if Length(FObjectData.FrameAnimationProperty.DefaultFrameAnimationCycles) > 0 then
+        FAnimationController.Sub_0086FB08(FObjectData.FrameAnimationProperty.DefaultFrameAnimationCycles,
+          Ord(FObjectData.FrameAnimationProperty.RandomOffsetFrameAnimationCycles),
+          Ord(FObjectData.FrameAnimationProperty.RandomOffsetFrameAnimation));
     end;
+    if FAnimationController.Member0064 = nil then
+      FAnimationController.Member0064 := TXAnimationsLibrary(G_008FA508.Resource.FAnimationsLibrary).FCyclesList;
     if Sub_007C3328 then
     begin
       if Sub_007C32EC <> nil then Sub_007C32EC.Sub_00863A64;
@@ -1662,7 +2398,7 @@ end;
 procedure TXGameObject.Sub_007C76B8(AActor: TObject);
 begin
   FActor.FMasterObject := TXLODActor(AActor);
-  // PORT: 0x7C76C4 tests bit 2 of the actor's object style (+3C) and includes/excludes it in Self
+  // 0x7C76C4: tests bit 2 of the actor's object style (+3C) and includes/excludes it in Self
   if TOSWObjectStyle(2) in TXLODActor(AActor).ObjectStyle then
     Sub_004CC4E4(TOSWObjectStyle(2))
   else
@@ -1742,7 +2478,8 @@ begin
       if (C = 0) or (C = 1) then
       begin
         FActor.Sub_0056A0B0(TXGameObject(Parent).FActor);
-        // PORT: 0x7C7948 compares the LOD level (+1B8) of the two master actors, then Sub_0056A364
+        if TXGameObject(Parent).FActor.FMasterObject.FLODLevel <> FActor.FMasterObject.FLODLevel then
+          FActor.Sub_0056A364(TXGameObject(Parent).FActor.FMasterObject.FLODLevel);
       end
       else if C = 2 then
       begin
@@ -1789,7 +2526,8 @@ begin
   else if (Ord(P.FrameAnimationSynchronizeOption) = 0) or (Ord(P.FrameAnimationSynchronizeOption) = 1) then
   begin
     FActor.Sub_0056A0B0(TXGameObject(Parent).FActor);
-    // PORT: 0x7C7B48 LOD level compare of the master actors, then Sub_0056A364
+    if TXGameObject(Parent).FActor.FMasterObject.FLODLevel <> FActor.FMasterObject.FLODLevel then
+      FActor.Sub_0056A364(TXGameObject(Parent).FActor.FMasterObject.FLODLevel);
   end
   else if Ord(P.FrameAnimationSynchronizeOption) = 2 then
   begin
@@ -1939,8 +2677,7 @@ begin
     V := Position.Sub_00890D28;
     FDecal.Position.Sub_00890D00(V);
   end;
-  // PORT: 0x7C7F7A also requires the track point's +9C flag to be 0 (XTrackPoint) — taken as 0
-  if Assigned(FField0337) then Sub_007CBA68(False);
+  if Assigned(FField0337) and not TXTrackPoint(FField0495).F9C then Sub_007CBA68(False);
   if not FObjectData.Sub_00846754(FObjectData.OffsetProperty) then Exit;
   L4 := FObjectData.OffsetProperty;
   if not L4.AutoExt then Exit;
@@ -1960,7 +2697,7 @@ begin
   begin
     if FField0169 then
     begin
-      // PORT: 0x7C7FF8 collision inertia position changed (XCollisionInertia.Sub_0082BBF0) not ported
+      TXCollisionInertia(FCollisionInertia).Sub_0082BBF0;
     end;
     Sub_007C7F3C;
   end
@@ -1984,14 +2721,14 @@ procedure TXGameObject.Sub_007C804C(const AName: AnsiString; ARandom, ABlend: Bo
 begin
   if ABlend then FActor.Sub_00569EB0;
   Sub_007C78B0(AName);
-  if ARandom then Sub_007CBEB4(Random);  // PORT: 0x86DFD4 (XAnimation random offset) taken as OC3Random.Random
+  if ARandom then Sub_007CBEB4(XAnimation.Sub_0086DFD4);
 end;
 
 procedure TXGameObject.Sub_007C8090(Index: Integer; ARandom, ABlend: Boolean);
 begin
   if ABlend then FActor.Sub_00569EB0;
   Sub_007C7AB0(Index, True);
-  if ARandom then Sub_007CBEB4(Random);  // PORT: 0x86DFD4 (XAnimation random offset) taken as OC3Random.Random
+  if ARandom then Sub_007CBEB4(XAnimation.Sub_0086DFD4);
 end;
 
 procedure TXGameObject.Sub_007C80D8(Value: Single);
@@ -2834,9 +3571,15 @@ begin
   begin
     if not FObjectData.Sub_00846764(FObjectData.OffsetProperty) then
       FObjectData.OffsetProperty.AutoOffset := Value;
-    // PORT: 0x7CA770: probe from TXTerrain (Sub_00811F38/Sub_00811F68/Sub_008120E8 by OffsetCollideOption 0/1/2,
-    // nil for 3) when Value; XTerrain not ported, so the probe stays nil
-    FField0337 := nil;
+    if Value then
+      case FObjectData.OffsetProperty.OffsetCollideOption of
+        0: FField0337 := G_008FA508.GetTerrain.Sub_00811F38;
+        1: FField0337 := G_008FA508.GetTerrain.Sub_00811F68;
+        2: FField0337 := G_008FA508.GetTerrain.Sub_008120E8;
+        3: FField0337 := nil;
+      end
+    else
+      FField0337 := nil;
   end
   else
     FField0337 := nil;
@@ -2844,8 +3587,7 @@ end;
 
 function TXGameObject.Sub_007CA824: Boolean;
 begin
-  // PORT: 0x7CA824 also requires the track point's +9C flag to be 0 (XTrackPoint) — taken as 0
-  if not Assigned(FField0337) then
+  if not Assigned(FField0337) or TXTrackPoint(FField0495).F9C then
   begin
     Result := False;
     Exit;
@@ -2876,8 +3618,36 @@ begin
 end;
 
 procedure TXGameObject.Sub_007CA8D8;
+var
+  L: TStringList;
+  D: TXMeshMaterialProperty;
+  Idx, N: Integer;
 begin
-  // PORT: body pending — 0x7CA8D8 (422 bytes): seasonal material switch (TXMeshMaterialProperty lists)
+  L := nil;
+  if FObjectData.Sub_00846754(FObjectData.MaterialProperty) then
+    if Sub_007C7CD4 >= 0 then
+    begin
+      D := FObjectData.MaterialProperty.Sub_0083F060(Sub_007C749C);
+      if (D <> nil) and D.UseSeasonMaterial then
+      begin
+        Idx := D.UseableSummerMaterials.IndexOf(Sub_007C7CA4);
+        if Idx = -1 then Idx := D.UseableAutumnMaterials.IndexOf(Sub_007C7CA4);
+        if Idx = -1 then Idx := D.UseableWinterMaterials.IndexOf(Sub_007C7CA4);
+        if Idx = -1 then Idx := D.UseableSpringMaterials.IndexOf(Sub_007C7CA4);
+        if Idx >= 0 then
+        begin
+          if G_008FA508.FMap.FSeasonSet.FSeasonIndex = 0 then L := D.UseableSummerMaterials
+          else if G_008FA508.FMap.FSeasonSet.FSeasonIndex = 1 then L := D.UseableAutumnMaterials
+          else if G_008FA508.FMap.FSeasonSet.FSeasonIndex = 2 then L := D.UseableWinterMaterials
+          else if G_008FA508.FMap.FSeasonSet.FSeasonIndex = 3 then L := D.UseableSpringMaterials;
+          if (L <> nil) and (Idx < L.Count) then
+            Sub_007C7CBC(L[Idx]);
+        end;
+      end;
+      N := Count - 1;
+      for Idx := 1 to N do
+        TXGameObject(Children[Idx]).Sub_007CA8D8;
+    end;
 end;
 
 procedure TXGameObject.Sub_007CAA80(ANotify: Boolean);
@@ -2918,13 +3688,44 @@ end;
 
 procedure TXGameObject.Sub_007CBA68(ANotify: Boolean);
 var
-  H: Single;
+  H, L: Single;
+  VA, VB, T, O2, O1, P, Q, R: TVector;
+  R1, R2: Boolean;
   C: TVector;
 begin
   if FField0379 then Exit;
   if Sub_007CD0D0 and (FField0370 > 0) then
   begin
-    // PORT: body pending — 0x7CBA90..0x7CBC80 bounding-volume path (Sub_007CB194/Sub_007CD6E8, XTrackPoint)
+    VA := FLocalMatrix^[3];
+    VB := Position.FCoords;
+    VB[1] := VA[1];
+    R1 := Sub_007CB194(VA, VB, O1, O2);
+    if R1 then
+      TXTrackPoint(FField0495).Sub_007D6348(PAffineVector(@VA)^, PAffineVector(@VB)^, PAffineVector(@O1)^,
+        PAffineVector(@O2)^);
+    Sub_004A227C(T, FField0433, 0);
+    L := Sub_007CD104;
+    VA := Sub_004A238C(O1, Sub_004A36CC(T, L));
+    VA[3] := 1;
+    O1[1] := FField0337(O1[0], O1[1], O1[2], FObjectData.OffsetProperty.Offset[1]);
+    O1[0] := 0.001 + O1[0];
+    O1 := Sub_004A238C(O1, Sub_004A36CC(T, L));
+    O1[3] := 1;
+    R2 := Sub_007CD6E8(VA, O1, L, P, Q, R);
+    if R2 then
+      O1 := P
+    else
+      O1 := VA;
+    if not R1 and not R2 then
+      Position.FCoords[1] := FField0337(Position.FCoords[0], Position.FCoords[1], Position.FCoords[2],
+        FObjectData.OffsetProperty.Offset[1])
+    else
+    begin
+      O1 := Sub_004A238C(O1, Sub_004A36CC(T, -L));
+      O1[3] := 1;
+      Position.FCoords := O1;
+    end;
+    if ANotify then Sub_004CB8DC;
   end
   else
   begin
@@ -2935,25 +3736,44 @@ begin
     if H <> Position.FCoords[1] then
     begin
       Position.FCoords[1] := H;
-      if ANotify then Sub_004CB948(Position);
+      if ANotify then Sub_004CB8DC;
     end;
   end;
   FField0379 := True;
 end;
 
 procedure TXGameObject.Sub_007CBD3C;
+var
+  P: TPoint;
+  V1: TAffineVector;
+  A: Integer;
 begin
   if not FActive then Exit;
   if FCollisionData = G_008FA5DC then Exit;
   if not FCollisionData.Sub_0084DF38 then Exit;
-  // PORT: body pending — 0x7CBD5C: world cell of the position (XWorld.Sub_007D9374), mask rotation from the
-  // transformed direction, Sub_0084A958/Sub_0084A548, else Sub_007CA720
+  P := TXWorld(FCollisionData.FWorld).Sub_007D9374(Position.Sub_00890D28);
+  if FCollisionData.Sub_0084A958(P.X, P.Y) then
+  begin
+    if tmoRotate in FCollisionData.FTransformMaskOptions then
+    begin
+      V1 := Sub_007CC45C;
+      A := Sub_004A6A5C(Sub_004A6520(Sub_004A67B8(Sub_004A3528(V1, XVector))));
+      if Sub_004A2A60(V1, XVector)[1] < 0 then
+        A := 360 - A;
+      FCollisionData.FRotate := A;
+    end;
+    FCollisionData.Sub_0084A548(P.X, P.Y);
+  end
+  else
+    Sub_007CA720(Self);
 end;
 
 function TXGameObject.Sub_007CBE5C: TObject;
 begin
-  // PORT: 0x7CBE5C returns the animation controller's +0C object when the frame animation property is enabled
-  Result := nil;
+  if FObjectData.Sub_00846754(FObjectData.FrameAnimationProperty) then
+    Result := FAnimationController.Member0064
+  else
+    Result := nil;
 end;
 
 function TXGameObject.Sub_007CBE88: Byte;
@@ -3031,7 +3851,8 @@ begin
     end
     else
     begin
-      // PORT: 0x7CC0F0: if FActor.FAnimationMode <> 0 then FActor.DoProgress(Scene cadencer progress times)
+      if FActor.FAnimationMode <> 0 then
+        FActor.Sub_00890850(TOSWCadencer(FScene.Cadencer).Sub_0050B6D4);
     end;
   end;
 end;
@@ -3043,15 +3864,46 @@ begin
 end;
 
 function TXGameObject.Sub_007CC15C: TAffineVector;
+var
+  Delta: TAffineVector;
 begin
   Result := Sub_007CC45C;
-  // PORT: 0x7CC17C: with a group, the normalized (position - group circle centre) replaces the result (XGroup field)
+  if FGroup <> nil then
+  begin
+    Delta := Sub_004A2504(Position.Sub_00890D28, TXGroup(FGroup).FTargetPosition);
+    if not Sub_0050FD4C(Delta, NullVector) then
+      Result := Sub_004A3308(Delta);
+  end;
 end;
 
 function TXGameObject.Sub_007CC1B8: TAffineVector;
+var
+  C: TXTrackPoint;
+  K: Integer;
 begin
-  // PORT: body pending — 0x7CC1B8 (379 bytes): direction to the next track node (XTrackPoint)
-  Result := Sub_007CC45C;
+  C := TXTrackPoint(FField0495);
+  if C.Sub_007D1E20 > 1 then
+  begin
+    if C.Sub_007D1824 then
+      Result := Sub_007CC45C
+    else
+    begin
+      K := C.FE8;
+      if K >= C.F44 then
+        Result := Sub_004A2504(C.Sub_007D5A2C(K).FPosition, C.Sub_007D5A2C(C.FE8 - 1).FPosition)
+      else if K < C.F44 then
+        Result := Sub_004A2504(C.Sub_007D5A2C(C.F44).FPosition, C.Sub_007D5A2C(C.F44 - 1).FPosition)
+      else
+        Result := Sub_004A2504(C.Sub_007D5A2C(C.Sub_007D1E20 - 1).FPosition, Position.Sub_00890C98);
+      Result[1] := 0;
+      if 0.1 > Sub_004A31FC(Result) then
+        Result := Sub_007CC45C
+      else
+        Sub_004A328C(Result);
+    end;
+  end
+  else
+    Result := Sub_007CC45C;
 end;
 
 function TXGameObject.Sub_007CC340: TAffineVector;
@@ -4097,10 +4949,16 @@ begin
   end;
 end;
 
-procedure TXGameObject.Sub_007CFA9C(Sender: TObject);
+procedure TXGameObject.Sub_007CFA9C(Sender: TObject; OldMaster: TXLODActor);
+var
+  L, N, I: Integer;
 begin
   Sub_007CED34;
-  // PORT: 0x7CFAA8: switches the children's actors to the LOD level (+1B8) of this master (XLODActor)
+  L := FActor.FMasterObject.FLODLevel;
+  N := Count - 1;
+  for I := 1 to N do
+    if TXGameObject(Children[I]).FActor.FMasterObject.FLODLevel >= 0 then
+      TXGameObject(Children[I]).FActor.Sub_0056A364(L);
 end;
 
 function TXGameObject.Sub_007CFAFC(const First, Last: TAffineVector; AClear: Boolean; Current, Skip, MaxDepth: Integer): Integer;

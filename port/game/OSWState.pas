@@ -62,6 +62,7 @@ type
     FShaderLevel: LongInt;                               { E4 }
     FShaders: array[1..8] of TOSWUpdateAbleComponent;    { E8 TOSWShader }
     FSpecialTags: TOSWSpecialTags;                       { 108 }
+  public { t7: written by XLightShader (0x85A1E0, 0x85A228) }
     FTexUnits: TOSWTexUnits;                             { 109 }
     F10C: LongInt;                                       { 10C }
   public { s4d: written by XWaterShader (0x8577A5) }
