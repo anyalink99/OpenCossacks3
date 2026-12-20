@@ -1,0 +1,80 @@
+"""Compile the FPC port (x86_64-win64, mode Delphi) and summarise errors per unit.
+
+    python tools/port/build.py              # compile port/OC3Port.lpr (all units), write .local/port/build-log.txt
+    python tools/port/build.py --unit X     # compile one unit only
+Only the units under port/ and the FPC RTL/FCL/LCL are on the search path."""
+import argparse
+import re
+import subprocess
+import sys
+from collections import Counter, defaultdict
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+FPCROOT = ROOT / '.local/fpc64'
+FPC = FPCROOT / 'fpc/3.2.2/bin/x86_64-win64/fpc.exe'
+PORT = ROOT / 'port'
+OUT = ROOT / '.local/port'
+SEARCH = ['port/compat', 'port/game', 'port/decl']
+
+
+def fpc_args(target, unit_out, exe_out=None):
+    args = [str(FPC), '-Twin64', '-Px86_64', '-Mdelphi', '-Sh', '-Se100', '-vewn', '-l-', '-Xs', '-O1',
+            f'-FU{unit_out}', '-dOC3PORT',
+            f'-Fu{FPCROOT / "lcl/units/x86_64-win64"}', f'-Fu{FPCROOT / "lcl/units/x86_64-win64/win32"}',
+            f'-Fu{FPCROOT / "components/lazutils/lib/x86_64-win64"}', f'-Fi{PORT / "inc"}']
+    for s in SEARCH:
+        args.append(f'-Fu{ROOT / s}')
+        args.append(f'-Fi{ROOT / s}')
+    if exe_out:
+        args.append(f'-FE{exe_out}')
+    args.append(str(target))
+    return args
+
+
+def summarise(log):
+    errs = defaultdict(list)
+    rx = re.compile(r'^(.*?\.(?:pas|lpr|inc|pp))\((\d+),(\d+)\) (Error|Fatal): (.*)$', re.I)
+    for line in log.splitlines():
+        m = rx.match(line.strip())
+        if m:
+            errs[Path(m.group(1)).name].append((int(m.group(2)), m.group(5)))
+    return errs
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--unit')
+    ap.add_argument('--program', default='OC3Port.lpr')
+    ap.add_argument('--decl-only', action='store_true', help='ignore port/game (type skeleton only)')
+    ap.add_argument('--out', default=None, help='unit output directory name under .local/port')
+    a = ap.parse_args()
+    global SEARCH
+    if a.decl_only:
+        SEARCH = [x for x in SEARCH if x != 'port/game']
+    unit_out = OUT / (a.out or ('units-decl' if a.decl_only else 'units'))
+    unit_out.mkdir(parents=True, exist_ok=True)
+    if a.unit:
+        cand = [p for s in SEARCH for p in (ROOT / s).glob(a.unit + '.pas')]
+        if not cand:
+            sys.exit('unit not found: ' + a.unit)
+        target, exe = cand[0], None
+    else:
+        target, exe = PORT / a.program, OUT / 'bin'
+        exe.mkdir(parents=True, exist_ok=True)
+    p = subprocess.run(fpc_args(target, unit_out, exe), capture_output=True, text=True, cwd=ROOT,
+                       encoding='utf-8', errors='replace')
+    log = p.stdout + p.stderr
+    (OUT / ('build-log.txt' if not a.unit else f'unit-{a.unit}.txt')).write_text(log, encoding='utf-8')
+    errs = summarise(log)
+    print('exit', p.returncode, '| files with errors:', len(errs), '| errors:', sum(len(v) for v in errs.values()))
+    for f, v in sorted(errs.items(), key=lambda x: -len(x[1]))[:15]:
+        print(f'  {f}: {len(v)}  first: line {v[0][0]}: {v[0][1][:150]}')
+    tail = [l for l in log.splitlines() if 'Fatal' in l or 'Compilation aborted' in l]
+    for l in tail[:5]:
+        print(' ', l[:200])
+    sys.exit(p.returncode)
+
+
+if __name__ == '__main__':
+    main()
