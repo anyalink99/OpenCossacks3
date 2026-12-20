@@ -30,6 +30,7 @@ uses
   OSWMovement,
   OSWObjects,
   OSWOctree,
+  OSWPak,
   OSWParticleFX,
   OSWPersistentClasses,
   OSWSMOpenAL,
