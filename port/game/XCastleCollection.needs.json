@@ -1,0 +1,6 @@
+[
+ {"unit": "XWallConstructor", "decl": "TXWallConstructor.FCastles: TCollection { 30 } visible to other units", "why": "TXCastleWall.Sub_0074B1A8 loops over the castles (0x74B1C1)"},
+ {"unit": "XWallConstructor", "decl": "function TXWallConstructor.Sub_00745528(Index: Integer): TXPlayer;", "why": "0x74B1D8, result is used with XPlayer.Sub_0078E3F4"},
+ {"unit": "XTrackPoint", "decl": "TXTrackPoint fields F15C, F160, F164 (wall cells, native offsets 0x15C/0x160/0x164; TObject or TXCastleWallCell)", "why": "TXCastleWallCell.Sub_0074B7A8 and TXCastleWall.Sub_0074B468"},
+ {"unit": "XTrackPoint", "decl": "procedure TXTrackPoint.Sub_007D6E70(Cell: TObject);", "why": "0x74B7D5 calls it with nil"}
+]

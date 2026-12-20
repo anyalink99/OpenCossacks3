@@ -1,0 +1,4 @@
+﻿[
+ {"unit": "XViewFrustum", "decl": "procedure Sub_00828E3C(const Quad: array of TAffineVector; var Min, Max: TAffineVector);", "why": "bounds of the 4-corner view quad (0x828E3C); XFOWRender passes its +E0 quad (array[0..3] of TAffineVector); an open array accepts every caller's quad type"},
+ {"unit": "XDMScript", "decl": "function TXDMScript.Sub_0070E9FC(const AName: AnsiString): TObject;", "why": "script function lookup by name (0x7620EC SetScriptName; XPlayer and XDScriptSteamAPP call it too)"}
+]
