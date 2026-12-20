@@ -1201,7 +1201,7 @@ procedure TXLan.Sub_005B7674(Sender: TObject; Socket: TCustomWinSocket);
 var
   M: TXPackage;
   N: Integer;
-  G: TObject;
+  G: TXLanPublicServerSession;
 begin
   debug.Sub_008CE250(Socket.Data <> nil, '');
   M := TXPackage(Socket.Data);
@@ -1223,8 +1223,8 @@ begin
       else
       begin
         G := FPublicServer.Sub_005B366C(FField0678);
-        if (G <> nil) and (FPublicServer.Sub_005B3980(G) <> nil) then
-          Sub_005B5254('', IntToStr(FPublicServer.Sub_005B3980(G).FID), 0);
+        if (G <> nil) and (G.Sub_005B3980 <> nil) then
+          Sub_005B5254('', IntToStr(G.Sub_005B3980.FID), 0);
       end;
     end;
     Sub_005B5CC8;
@@ -1461,9 +1461,645 @@ begin
   end;
 end;
 
-procedure TXLan.Sub_005B7F58(P: TXPackage; AClient: TObject);
+{ Public-server answers (kinds 400..487). Reads are in the original order; notifications go to VMT slot 8. }
+
+procedure ReadClientInfo(P: TXPackage; C: TXLanPublicServerClient);
+var
+  B: Byte;
+  D: Double;
 begin
-  // PORT: body missing (public-server protocol dispatcher, kinds 400..487, 8004 bytes at $5B7F58)
+  P.Sub_005B3E84(B, 1);
+  C.FStates.Value := TServerClientStates(B);
+  C.FNick := P.Sub_005B419C;
+  C.FCountry := P.Sub_005B419C;
+  C.FInfo := P.Sub_005B419C;
+  C.FScore := P.Sub_005B415C;
+  C.FGamesPlayed := P.Sub_005B415C;
+  C.FGamesWin := P.Sub_005B415C;
+  P.Sub_005B3E84(D, 8);
+  C.FLastGame := D;
+  P.Sub_005B3E84(D, 8);
+  C.FPingTime := D;
+end;
+
+procedure ReadSessionInfo(P: TXPackage; S: TXLanPublicServerSession);
+begin
+  S.FMaxPlayers := P.Sub_005B415C;
+  S.FGameName := P.Sub_005B419C;
+  S.FMapName := P.Sub_005B419C;
+  S.FMoney := P.Sub_005B415C;
+  S.FFogOfWar := P.Sub_005B40A8;
+  S.FBattleField := P.Sub_005B40BC;
+end;
+
+{ full state after login (411) or registration (409) }
+procedure ReadLoginState(Self: TXLan; P: TXPackage);
+var
+  I, ID: Integer;
+  C: TXLanPublicServerClient;
+  S: TXLanPublicServerSession;
+begin
+  with Self do
+  begin
+    Sub_005B72C8(P.Sub_005B419C);
+    FField0518 := P.Sub_005B419C;
+    FField0665 := P.Sub_005B415C;
+    FField0662 := P.Sub_005B415C;
+    FField0663 := P.Sub_005B415C;
+    P.Sub_005B3E84(FField0664, 8);
+    FField0523 := P.Sub_005B419C;
+    ID := P.Sub_005B415C;
+    while ID <> 0 do
+    begin
+      C := FPublicServer.Sub_005B3408(ID);
+      ReadClientInfo(P, C);
+      ID := P.Sub_005B415C;
+    end;
+    ID := P.Sub_005B415C;
+    while ID <> 0 do
+    begin
+      S := FPublicServer.Sub_005B344C(FPublicServer.Sub_005B3408(ID));
+      ReadSessionInfo(P, S);
+      for I := 0 to P.Sub_005B415C - 1 do
+        S.Sub_005B3994(FPublicServer.Sub_005B3408(P.Sub_005B415C));
+      ID := P.Sub_005B415C;
+    end;
+  end;
+end;
+
+procedure TXLan.Sub_005B7F58(P: TXPackage; AClient: TObject);
+var
+  B5, B2D, B55: Byte;
+  B6: Boolean;
+  LC: TMemoryStream;
+  S10, S14, S3C, S40, S44, S48: AnsiString;
+  N18, N60: TOSWParserStruct;
+  D20, D28: Double;
+  I, I2C, I30, I34, I38, X: Integer;
+  P4C, P50: TXLanPublicServerClient;
+  P54: TXLanPublicServerSession;
+  P5C: TXLanClientInfoBase;
+  Kind: Integer;
+begin
+  try
+    Kind := P.Sub_005B3DE8;
+    if Kind = 411 then
+    begin
+      FField0520 := Integer(P.Sub_005B3DF8);
+      B55 := 0;
+      P.Sub_005B3E84(B55, 1);
+      if (FField0520 <> 0) and (B55 = 0) then
+      begin
+        ReadLoginState(Self, P);
+        Sub_005BA714(14);
+      end
+      else if B55 = 2 then begin Sub_005B5CC8; Sub_005BA714(18); end
+      else if B55 = 3 then begin Sub_005B5CC8; Sub_005BA714(19); end
+      else if B55 = 4 then begin Sub_005B5CC8; Sub_005BA714(15); end
+      else if B55 = 5 then begin Sub_005B5CC8; Sub_005BA714(16); end
+      else begin Sub_005B5CC8; Sub_005BA714(17); end;
+      Exit;
+    end;
+    if Kind = 409 then
+    begin
+      FField0520 := Integer(P.Sub_005B3DF8);
+      B55 := 0;
+      P.Sub_005B3E84(B55, 1);
+      if (FField0520 <> 0) and (B55 = 0) then
+      begin
+        ReadLoginState(Self, P);
+        Sub_005BA714(14);
+      end
+      else if B55 = 6 then Sub_005BA714(22)
+      else if B55 = 3 then Sub_005BA714(21)
+      else if B55 = 4 then Sub_005BA714(15)
+      else if B55 = 5 then Sub_005BA714(16)
+      else Sub_005BA714(20);
+      Exit;
+    end;
+    if Kind = 413 then
+    begin
+      FField0658 := Integer(P.Sub_005B3DF8);
+      P4C := FPublicServer.Sub_005B3408(FField0658);
+      P54 := FPublicServer.Sub_005B344C(P4C);
+      B2D := 0;
+      P.Sub_005B3E84(B2D, 1);
+      P4C.FStates.Value := TServerClientStates(B2D);
+      ReadSessionInfo(P, P54);
+      Sub_005BA714(25);
+      Exit;
+    end;
+    if Kind = 417 then
+    begin
+      I30 := Integer(P.Sub_005B3DF8);
+      FField0658 := I30;
+      FField0659 := I30;
+      P4C := FPublicServer.Sub_005B35D8(FField0658);
+      if P4C <> nil then
+      begin
+        if (P4C.FSession <> nil) and (P4C.FSession.Sub_005B3980 <> nil) then
+          FField0659 := P4C.FSession.Sub_005B3980.FID
+        else
+          FField0659 := 0;
+        B6 := P.Sub_005B40A8;
+        if B6 then
+        begin
+          I30 := FPublicServer.Sub_005B35B8(FField0520);
+          if (I30 >= 0) and (FPublicServer.Sub_005B3634(Cardinal(I30)) = P4C.FSession) then
+            Sub_005B58A4(nil);
+          FPublicServer.Sub_005B3508(P4C.FSession);
+        end
+        else
+        begin
+          FPublicServer.Sub_005B34BC(P4C);
+          if FField0659 = FField0520 then
+          begin
+            P5C := Sub_005BAB04(FField0658);
+            if P5C <> nil then
+            begin
+              FClients.Sub_0089E038(P5C);
+              P5C.Free;
+            end;
+          end;
+        end;
+        for I := 0 to P.Sub_005B415C - 1 do
+        begin
+          P4C := FPublicServer.Sub_005B35D8(P.Sub_005B415C);
+          B2D := 0;
+          P.Sub_005B3E84(B2D, 1);
+          if P4C <> nil then P4C.FStates.Value := TServerClientStates(B2D);
+        end;
+        Sub_005BA714(29);
+      end;
+      Exit;
+    end;
+    if Kind = 438 then
+    begin
+      FField0658 := Integer(P.Sub_005B3DF8);
+      if FField0658 <> FField0520 then Exit;
+      FField0659 := P.Sub_005B415C;
+      P4C := FPublicServer.Sub_005B35D8(FField0659);
+      if (P4C <> nil) and (P4C.FSession <> nil) and (P4C.FSession.Sub_005B3980 <> nil) and
+        (P4C.FSession.Sub_005B3980.FID = FField0520) then
+      begin
+        P5C := Sub_005BAB04(FField0659);
+        if P5C <> nil then
+        begin
+          FClients.Sub_0089E038(P5C);
+          P5C.Free;
+        end;
+      end;
+      Exit;
+    end;
+    if Kind = 415 then
+    begin
+      FField0658 := Integer(P.Sub_005B3DF8);
+      P4C := FPublicServer.Sub_005B35D8(FField0658);
+      if P4C <> nil then
+      begin
+        FPublicServer.Sub_005B34BC(P4C);
+        FField0659 := P.Sub_005B415C;
+        P50 := FPublicServer.Sub_005B35D8(FField0659);
+        if (P50 <> nil) and (P50.FSession <> nil) then
+          P50.FSession.Sub_005B3994(P4C);
+        B2D := 0;
+        P.Sub_005B3E84(B2D, 1);
+        P4C.FStates.Value := TServerClientStates(B2D);
+        Sub_005BA714(26);
+      end;
+      Exit;
+    end;
+    if Kind = 419 then
+    begin
+      FField0658 := Integer(P.Sub_005B3DF8);
+      P50 := FPublicServer.Sub_005B35D8(FField0658);
+      if P50 <> nil then
+      begin
+        if P50.FSession <> nil then P50.FSession.FLocked := True;
+        for I := 0 to P.Sub_005B415C - 1 do
+        begin
+          I2C := P.Sub_005B415C;
+          if I2C > 0 then
+          begin
+            P4C := FPublicServer.Sub_005B35D8(I2C);
+            B2D := 0;
+            P.Sub_005B3E84(B2D, 1);
+            if P4C <> nil then P4C.FStates.Value := TServerClientStates(B2D);
+          end
+          else if P50.FSession <> nil then
+            P50.FSession.FSessionID := P.Sub_005B415C
+          else
+            P.Sub_005B415C;
+        end;
+        Sub_005BA714(27);
+      end;
+      Exit;
+    end;
+    if Kind = 421 then
+    begin
+      FField0658 := Integer(P.Sub_005B3DF8);
+      P50 := FPublicServer.Sub_005B3408(FField0658);
+      if P50.FSession = nil then FPublicServer.Sub_005B344C(P50);
+      ReadSessionInfo(P, P50.FSession);
+      for I := 0 to P.Sub_005B415C - 1 do
+      begin
+        X := P.Sub_005B415C;
+        P4C := FPublicServer.Sub_005B35D8(X);
+        B2D := 0;
+        P.Sub_005B3E84(B2D, 1);
+        if P4C <> nil then
+        begin
+          P4C.FStates.Value := TServerClientStates(B2D);
+          P50.FSession.Sub_005B3994(P4C);
+        end;
+      end;
+      Sub_005BA714(30);
+      Exit;
+    end;
+    if Kind = 428 then
+    begin
+      FField0658 := Integer(P.Sub_005B3DF8);
+      if AClient <> nil then TXLanClientInfoBase(AClient).FField14 := P.Sub_005B40D0;
+      Exit;
+    end;
+    if Kind = 430 then
+    begin
+      S10 := P.Sub_005B419C;
+      S14 := P.Sub_005B419C;
+      LC := TMemoryStream.Create;
+      try
+        I30 := P.Sub_005B415C;
+        if I30 > 0 then
+        begin
+          LC.WriteBuffer(PByte(PtrUInt(P.Sub_005B3E40) + PtrUInt(P.FReadPosition))^, I30);
+          LC.Position := 0;
+          FField0765.Sub_008983A4(LC);
+        end
+        else
+          FField0765.Sub_00895878;
+        FField0765.Sub_008971C4('core', S10);
+        FField0765.Sub_008971C4('data', S14);
+        Sub_005BA714(38);
+      finally
+        LC.Free;
+      end;
+      Exit;
+    end;
+    if Kind = 403 then
+    begin
+      FField0658 := P.Sub_005B415C;
+      P4C := FPublicServer.Sub_005B35D8(FField0658);
+      if P4C <> nil then
+      begin
+        B2D := 0;
+        P.Sub_005B3E84(B2D, 1);
+        P4C.FStates.Value := TServerClientStates(B2D);
+        P4C.FNick := P.Sub_005B419C;
+        P4C.FCountry := P.Sub_005B419C;
+        P4C.FScore := P.Sub_005B415C;
+        P4C.FGamesPlayed := P.Sub_005B415C;
+        P4C.FGamesWin := P.Sub_005B415C;
+        P.Sub_005B3E84(D20, 8);
+        P4C.FLastGame := D20;
+        P4C.FInfo := P.Sub_005B419C;
+        P.Sub_005B3E84(D28, 8);
+        P4C.FPingTime := D28;
+        if P4C.FID = FField0520 then
+        begin
+          Sub_005B72C8(P4C.FNick);
+          FField0518 := P4C.FCountry;
+          FField0665 := P4C.FScore;
+          FField0662 := P4C.FGamesPlayed;
+          FField0663 := P4C.FGamesWin;
+          FField0664.Value := P4C.FLastGame;
+          FField0523 := P4C.FInfo;
+        end;
+        Sub_005BA714(32);
+      end;
+      Exit;
+    end;
+    if (Kind = 422) or (Kind = 436) then
+    begin
+      FField0658 := Integer(P.Sub_005B3DF8);
+      S3C := P.Sub_005B419C;
+      S40 := P.Sub_005B419C;
+      S44 := P.Sub_005B419C;
+      B2D := 0;
+      P.Sub_005B3E84(B2D, 1);
+      I30 := P.Sub_005B415C;
+      I34 := P.Sub_005B415C;
+      I38 := P.Sub_005B415C;
+      P.Sub_005B3E84(D20, 8);
+      P.Sub_005B3E84(D28, 8);
+      P4C := FPublicServer.Sub_005B3408(FField0658);
+      P4C.FNick := S3C;
+      P4C.FCountry := S40;
+      P4C.FInfo := S44;
+      if Kind = 422 then P4C.FID := FField0658;
+      P4C.FStates.Value := TServerClientStates(B2D);
+      P4C.FScore := I30;
+      P4C.FGamesPlayed := I34;
+      P4C.FGamesWin := I38;
+      P4C.FLastGame := D20;
+      P4C.FPingTime := D28;
+      if Kind = 422 then
+      begin
+        if FField0661 then
+          if (FField0677 = 0) and (FField0678 = 0) then
+            Sub_005B5CC8
+          else
+            FField0596 := 422;
+        Sub_005BA714(33);
+      end
+      else
+        Sub_005BA714(35);
+      Exit;
+    end;
+    if Kind = 423 then
+    begin
+      FField0658 := Integer(P.Sub_005B3DF8);
+      P4C := FPublicServer.Sub_005B35D8(FField0658);
+      Sub_005BA714(34);
+      FPublicServer.Sub_005B3494(P4C);
+      Exit;
+    end;
+    if (Kind = 407) or (Kind = 405) then
+    begin
+      FField0658 := Integer(P.Sub_005B3DF8);
+      FField0659 := Integer(P.Sub_005B3E14);
+      FField0660 := P.Sub_005B419C;
+      if FField0658 <> FField0520 then
+        if Kind = 407 then Sub_005BA714(23) else Sub_005BA714(24);
+      Exit;
+    end;
+    if Kind = 444 then
+    begin
+      FField0658 := Integer(P.Sub_005B3DF8);
+      FField0659 := Integer(P.Sub_005B3E14);
+      LC := TMemoryStream.Create;
+      try
+        FField0579 := P.Sub_005B415C;
+        LC.WriteBuffer(PByte(PtrUInt(P.Sub_005B3E40) + PtrUInt(P.FReadPosition))^, P.Sub_005B3E30);
+        LC.Position := 0;
+        FField0765.Sub_008983A4(LC);
+        if FField0658 <> FField0520 then Sub_005BA714(37);
+      finally
+        LC.Free;
+      end;
+      Exit;
+    end;
+    if Kind = 425 then
+    begin
+      S48 := P.Sub_005B419C;
+      if P.Sub_005B40A8 then Sub_005BA714(12) else Sub_005BA714(13);
+      Exit;
+    end;
+    if Kind = 432 then
+    begin
+      FField0658 := Integer(P.Sub_005B3DF8);
+      P50 := FPublicServer.Sub_005B35D8(FField0658);
+      if (P50 <> nil) and (P50.FSession <> nil) then
+      begin
+        P50.FSession.FClosed := True;
+        P.Sub_005B3E84(D20, 8);
+        for I := 0 to P.Sub_005B415C - 1 do
+        begin
+          P4C := FPublicServer.Sub_005B35D8(P.Sub_005B415C);
+          if P4C <> nil then P4C.FScore := P.Sub_005B415C;
+        end;
+        Sub_005BA714(28);
+      end;
+      Exit;
+    end;
+    if Kind = 434 then
+    begin
+      FField0765.Sub_00895878;
+      B5 := P.Sub_005B40BC;
+      while B5 > 0 do
+      begin
+        N60 := FField0765.Sub_00895430('*');
+        N60.Sub_008971C4('nick', P.Sub_005B419C);
+        N60.Sub_008971C4('country', P.Sub_005B419C);
+        N60.Sub_008970B0('score', P.Sub_005B415C);
+        N60.Sub_008970B0('games', P.Sub_005B415C);
+        N60.Sub_008970B0('wins', P.Sub_005B415C);
+        P.Sub_005B3E84(D20, 8);
+        N60.Sub_008971C4('lasttime', AnsiString(DateToStr(D20)));
+        if B5 > 1 then N60.Sub_008970B0('lanid', P.Sub_005B415C);
+        B5 := P.Sub_005B40BC;
+      end;
+      Sub_005BA714(36);
+      Exit;
+    end;
+    if Kind = 445 then
+    begin
+      LC := TMemoryStream.Create;
+      try
+        FField0658 := Integer(P.Sub_005B3DF8);
+        FField0659 := Integer(P.Sub_005B3E14);
+        I30 := P.Sub_005B415C;
+        if I30 > 0 then
+        begin
+          LC.WriteBuffer(PByte(PtrUInt(P.Sub_005B3E40) + PtrUInt(P.FReadPosition))^, I30);
+          LC.Position := 0;
+          FField0765.Sub_008983A4(LC);
+        end
+        else
+          FField0765.Sub_00895878;
+        Sub_005BA714(42);
+      finally
+        LC.Free;
+      end;
+      Exit;
+    end;
+    if Kind = 446 then
+    begin
+      FField0658 := Integer(P.Sub_005B3DF8);
+      FField0659 := Integer(P.Sub_005B3E14);
+      Sub_005BA714(43);
+      Exit;
+    end;
+    if Kind = 448 then
+    begin
+      FField0596 := 448;
+      Exit;
+    end;
+    if Kind = 401 then
+    begin
+      FField0658 := Integer(P.Sub_005B3DF8);
+      FField0659 := Integer(P.Sub_005B3E14);
+      if FField0658 <> 0 then
+      begin
+        P.Sub_005B3E84(D28, 8);
+        P4C := FPublicServer.Sub_005B35D8(FField0658);
+        if P4C <> nil then P4C.FPingTime := D28;
+      end
+      else
+        for I := 0 to P.Sub_005B415C - 1 do
+        begin
+          P4C := FPublicServer.Sub_005B35D8(P.Sub_005B415C);
+          P.Sub_005B3E84(D28, 8);
+          if P4C <> nil then P4C.FPingTime := D28;
+        end;
+      Sub_005BA714(44);
+      Exit;
+    end;
+    if Kind = 451 then
+    begin
+      FField0765.Sub_00895878;
+      N18 := FField0765.Sub_00895430('friends');
+      N18.Sub_008970B0('total', P.Sub_005B415C);
+      N18 := N18.Sub_00895430('rows');
+      B5 := P.Sub_005B40BC;
+      while B5 > 0 do
+      begin
+        N60 := N18.Sub_00895430('*');
+        N60.Sub_008970B0('friend', P.Sub_005B415C);
+        N60.Sub_008970B0('status', P.Sub_005B415C);
+        N60.Sub_008971C4('nick', P.Sub_005B419C);
+        B5 := P.Sub_005B40BC;
+      end;
+      Sub_005BA714(45);
+      Exit;
+    end;
+    if Kind = 455 then
+    begin
+      FField0765.Sub_00895878;
+      N18 := FField0765.Sub_00895430('chats');
+      I30 := P.Sub_005B415C;
+      if I30 = 0 then
+      begin
+        B5 := P.Sub_005B40BC;
+        while B5 > 0 do
+        begin
+          N60 := N18.Sub_00895430('*');
+          N60.Sub_008970B0('senid', P.Sub_005B415C);
+          N60.Sub_008971C4('nick', P.Sub_005B419C);
+          N60.Sub_008970B0('count', P.Sub_005B415C);
+          B5 := P.Sub_005B40BC;
+        end;
+      end
+      else
+      begin
+        N18.Sub_008970B0('total', P.Sub_005B415C);
+        N18 := N18.Sub_00895430('rows');
+        B5 := P.Sub_005B40BC;
+        while B5 > 0 do
+        begin
+          N60 := N18.Sub_00895430('*');
+          N60.Sub_008970B0('id', P.Sub_005B415C);
+          N60.Sub_008970B0('senid', P.Sub_005B415C);
+          N60.Sub_008970B0('recid', P.Sub_005B415C);
+          N60.Sub_008971C4('mess', P.Sub_005B4194);
+          P.Sub_005B3E84(D20, 8);
+          N60.Sub_008971C4('sent', AnsiString(DateTimeToStr(D20)));
+          N60.Sub_008970B0('stat', P.Sub_005B415C);
+          B5 := P.Sub_005B40BC;
+        end;
+      end;
+      Sub_005BA714(46);
+      Exit;
+    end;
+    if Kind = 460 then
+    begin
+      FField0765.Sub_00895878;
+      N18 := FField0765.Sub_00895430('clans');
+      N18.Sub_008970B0('total', P.Sub_005B415C);
+      N18 := N18.Sub_00895430('rows');
+      B5 := P.Sub_005B40BC;
+      while B5 > 0 do
+      begin
+        N60 := N18.Sub_00895430('*');
+        N60.Sub_008970B0('id', P.Sub_005B415C);
+        N60.Sub_008970B0('userid', P.Sub_005B415C);
+        N60.Sub_008971C4('clname', P.Sub_005B419C);
+        N60.Sub_008970B0('status', P.Sub_005B415C);
+        N60.Sub_008970B0('score', P.Sub_005B415C);
+        P.Sub_005B3E84(D20, 8);
+        N60.Sub_008971C4('owned', AnsiString(DateTimeToStr(D20)));
+        B5 := P.Sub_005B40BC;
+      end;
+      Sub_005BA714(47);
+      Exit;
+    end;
+    if Kind = 465 then
+    begin
+      FField0765.Sub_00895878;
+      N18 := FField0765.Sub_00895430('members');
+      I30 := P.Sub_005B415C;
+      N18.Sub_008970B0('total', I30);
+      N18 := N18.Sub_00895430('rows');
+      B5 := P.Sub_005B40BC;
+      while B5 > 0 do
+      begin
+        N60 := N18.Sub_00895430('*');
+        N60.Sub_008970B0('id', P.Sub_005B415C);
+        N60.Sub_008970B0('clanid', P.Sub_005B415C);
+        N60.Sub_008970B0('userid', P.Sub_005B415C);
+        P.Sub_005B3E84(D20, 8);
+        N60.Sub_008971C4('accept', AnsiString(DateTimeToStr(D20)));
+        if I30 > 0 then
+        begin
+          N60.Sub_008971C4('clname', P.Sub_005B419C);
+          N60.Sub_008971C4('nick', P.Sub_005B419C);
+        end;
+        B5 := P.Sub_005B40BC;
+      end;
+      Sub_005BA714(48);
+      Exit;
+    end;
+    if Kind = 469 then
+    begin
+      FField0765.Sub_00895878;
+      B5 := P.Sub_005B40BC;
+      if B5 > 0 then
+      begin
+        N18 := FField0765.Sub_00895430('admins');
+        N18.Sub_008970B0('id', P.Sub_005B415C);
+        N18.Sub_008970B0('userid', P.Sub_005B415C);
+        N18.Sub_008970B0('status', P.Sub_005B415C);
+      end;
+      Sub_005BA714(49);
+      Exit;
+    end;
+    if Kind = 477 then
+    begin
+      FField0765.Sub_00895878;
+      N18 := FField0765.Sub_00895430('stats');
+      B5 := P.Sub_005B40BC;
+      for I := 0 to Integer(B5) - 1 do
+        N18.Sub_00895430('*').Sub_008957BC(P.Sub_005B415C);
+      Sub_005BA714(50);
+      Exit;
+    end;
+    if Kind = 481 then
+    begin
+      for I := FPublicServer.Sub_005B36B4 - 1 downto 0 do
+        FPublicServer.Sub_005B3508(FPublicServer.Sub_005B3634(Cardinal(I)));
+      I2C := P.Sub_005B415C;
+      while I2C <> 0 do
+      begin
+        P54 := FPublicServer.Sub_005B344C(FPublicServer.Sub_005B3408(I2C));
+        ReadSessionInfo(P, P54);
+        for I := 0 to P.Sub_005B415C - 1 do
+          P54.Sub_005B3994(FPublicServer.Sub_005B3408(P.Sub_005B415C));
+        I2C := P.Sub_005B415C;
+      end;
+      Sub_005BA714(51);
+      Exit;
+    end;
+    if Kind = 485 then
+    begin
+      FField0596 := 485;
+      Exit;
+    end;
+    if Kind = 486 then
+    begin
+      Sub_005BA714(52);
+      Exit;
+    end;
+  except
+  end;
 end;
 
 procedure TXLan.Sub_005BA098(Value: Boolean);

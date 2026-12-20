@@ -27,6 +27,55 @@ type
     procedure Execute; override;                 { 0x7058B8 }
   end;
 
+  TXSerialPostInfo = class(TObject)              { VMT 0x705670, size $10 }
+  public
+    FData: Pointer;                              { 04 }
+    FName: AnsiString;                           { 08 }
+    FMachine: TXStateMachine;                    { 0C }
+  end;
+
+  { script (un)serialization procedures of a type ('serialproc' of the script framework) }
+  TXSerialProcInfo = class(TObject)              { VMT 0x70572C, size $3C }
+  public
+    FPostList: TPersistentObjectList;            { 04 }
+    FTypeName: AnsiString;                       { 08 'type' }
+    FType: TDSTypeBase;                          { 0C }
+    FSerProcName: AnsiString;                    { 10 'serproc' }
+    FUnsProcName: AnsiString;                    { 14 'unsproc' }
+    FSizProcName: AnsiString;                    { 18 'sizproc' }
+    FPostProcName: AnsiString;                   { 1C 'postproc' }
+    FSeekProcName: AnsiString;                   { 20 'seekproc' }
+    FSerProc: TDSFunction;                       { 24 }
+    FUnsProc: TDSFunction;                       { 28 }
+    FSizProc: TDSFunction;                       { 2C }
+    FPostProc: TDSFunction;                      { 30 }
+    FSeekProc: TDSFunction;                      { 34 }
+    FOverride: Boolean;                          { 38 'over' }
+    constructor Create;                                                         { 0x70EAD0 }
+    destructor Destroy; override;                                               { 0x70EB14 }
+    procedure Sub_0070EA30(Func: TDSFunction; Data, A1, A2, A3, A4, A5, A6: Pointer); { call a script proc }
+    procedure Sub_0070EB44(Stream, Data, Name, Machine, AType: Pointer);        { serialize }
+    procedure Sub_0070EB94(Stream, Data, Name, Machine, AType, SrcType, Mode: Pointer); { unserialize }
+    function Sub_0070EC10(Data, Name, Machine, AType: Pointer): Integer;        { serialized size }
+    procedure Sub_0070EC68(Stream, Name, Machine, AType: Pointer);              { seek }
+    procedure Sub_0070ECB8(Index: Integer);                                      { call a post proc }
+    procedure Sub_0070ED14;                                                      { call the post procs }
+    procedure Sub_0070ED40;                                                      { clear the post list }
+    procedure Sub_0070ED4C(Data: Pointer; const AName: AnsiString; Machine: TXStateMachine); { add a post }
+  end;
+
+  TXSerialProcList = class(TPersistentObjectList) { VMT 0x7057C4 }
+  public
+    constructor Create; override;                                               { 0x70ED90 }
+    destructor Destroy; override;                                               { 0x70EDCC }
+    function Sub_0070EDF8: TXSerialProcInfo;                                    { add }
+    function Sub_0070EE18(Index: Integer): TXSerialProcInfo;                    { item or nil }
+    function Sub_0070EE2C(const AName: AnsiString): TXSerialProcInfo;           { by type name }
+    function Sub_0070EE48(AType: TDSTypeBase): TXSerialProcInfo;                { by type }
+    function Sub_0070EE64(const AName: AnsiString): Integer;
+    function Sub_0070EEA8(AType: TDSTypeBase): Integer;
+    procedure Sub_0070EED4;                                                      { call all post procs }
+  end;
   TXDMScript = class(TDSManager)                 { VMT 0x7055C8, size $100 }
   public
     F4C: TXProject;  F50: TXStateMachine;  F54: TPersistentObjectList;  F58: TAffineVectorList;
@@ -35,7 +84,7 @@ type
     F84, F88, F8C: TPersistentObjectList;        { 84 global vars, 88 global types, 8C global constants }
     F90: AnsiString;  F94: TDSProgram;
     F98, F9C, FA0, FA4: TStringList;             { files, private, protected, serialized }
-    FA8: TXStateMachine;  FAC: TXBaseState;  FB0: AnsiString;  FB4: TDSTypeClass;  FB8: TPersistentObjectList;
+    FA8: TXStateMachine;  FAC: TXBaseState;  FB0: AnsiString;  FB4: TDSTypeClass;  FB8: TXSerialProcList;
     FBC, FC0, FC4, FC8, FCC, FD0: AnsiString;    { serial/unserial before/after/final proc names }
     FD4, FD8, FDC, FE0, FE4, FE8: TDSFunction;
     FEC, FF0, FF4: Integer;  FF8, FF9, FFA: Boolean;  FFC: TCriticalSection;
@@ -79,6 +128,44 @@ type
     function Sub_007064CC(P: Pointer): Pointer;                  { class of a valid object or nil }
     function Sub_00706508(ADebug, ARange: Boolean): Cardinal;    { compile options }
     function Sub_0070653C(const Code: AnsiString; Options: Cardinal): TDSProgram;  { compile }
+    constructor Create(const AName: string; AFlags: TDSFlags; AOwner: TDSBaseObject); override; { 0x706550 }
+    destructor Destroy; override;                                { 0x7066F8 }
+    procedure Sub_00706880;                                      { register the script library }
+    procedure Sub_00706A80(S: AnsiString);                       { reload the scripts (S = '' : FB0) }
+    function Sub_00706C9C(const S: AnsiString; var AName: AnsiString; var R: AnsiString;
+      var First: Integer): Integer;                              { parse 'name[a..b,c]' }
+    function Sub_0070715C(A, B: Integer): Integer;               { element count of A..B }
+    function Sub_0070716C(A, B: Integer): Integer;
+    function Sub_00707178(A, B: Integer): Integer;
+    function Sub_00707184(const S: AnsiString): Boolean;         { indexed name }
+    function Sub_007071F0(const AName: string; Context: TDSTypeBase): TDSTypeBase; { type by name }
+    function Sub_00707220(const AName: AnsiString; Context: TDSTypeCompileBase): TDSTypeBase; { GetOrCreateTypeBase }
+    procedure Sub_0070746C(A, B, C: Boolean);                    { load the scripts of the mods }
+    procedure Sub_007075F4(Parser: TOSWParserEx; Reload, A, B, C, D: Boolean);  { load a script file pass }
+    procedure Sub_00707DDC(const Path: AnsiString; Reload: Boolean);  { load the scripts }
+    procedure Sub_0070816C(const Framework: AnsiString; Node: TOSWParserStruct);
+    procedure Sub_007089B8(Node: TOSWParserStruct; Reload: Boolean);
+    procedure Sub_00707FD4;                                      { free the global variables/types/constants }
+    procedure Sub_00709000(Reload, A, ADebug, ARange: Boolean);  { compile the script }
+    procedure Sub_00709460(Full: Boolean);                       { release the compiled program F94 }
+    procedure Sub_00709C28;                                      { drop unknown framework names }
+    procedure Sub_00709724(const Value: AnsiString);             { set the merged source, rebuild the file list }
+    function Sub_0070A28C(T: TDSTypeBase): Boolean;              { take over an array type chain }
+    function Sub_0070ABB4(const AName: AnsiString): Boolean;     { protected name }
+    function Sub_0070AAF0(const VarName, MemberName: AnsiString): Pointer;  { data of a global or of its member }
+    function Sub_0070AB9C(const VarName, MemberName: AnsiString): Pointer;
+    procedure Sub_0070DB4C;
+    procedure Sub_00709638;                                      { clear the script lists }
+    procedure Sub_00709710(Full: Boolean);
+    function Sub_0070A220(T: TDSTypeBase): Boolean;              { a variable has type T }
+    procedure Sub_0070A260(T: TDSTypeBase);                      { take over an array type chain from F94 }
+    procedure Sub_0070AE88;                                      { free the serial class }
+    procedure Sub_0070AEA0;                                      { clean the serial class }
+    procedure Sub_0070DB20;                                      { free the serial procedures }
+    procedure Sub_0070DB38;                                      { clean the serial procedures }
+    procedure Sub_0070EA28;
+    function Sub_0070DAF8: TXSerialProcList;                     { serial procedures (created on demand) }
+    procedure RegisterProc(const Decl: AnsiString; Handler: Pointer);  { slot $30 as a method pointer (XDScriptSteamAPP) }
     property Project: TXProject read F4C write F4C;
   end;
 
@@ -94,6 +181,10 @@ procedure Sub_00705AF8(var S: AnsiString); stdcall;
 procedure Sub_00705B1C(var S: AnsiString); stdcall;
 procedure Sub_00705B68; stdcall;
 procedure Sub_00705BC4(S: AnsiString); stdcall;
+function Sub_00706B88(const S: AnsiString; var A, B: AnsiString): Boolean;  { split 'a..b' }
+function Sub_007080A8(L: TOSWParserStruct; const S: AnsiString): Boolean;   { a child has value S }
+function Sub_007080FC(L: TOSWParserStruct; const AName, AValue: AnsiString): Boolean;  { a child has name and value }
+function Sub_00709800(const Line: AnsiString): AnsiString;  { included file name of a source line }
 
 var
   gDMScriptInit: Integer = 0;                    { 0x905130 }
@@ -103,8 +194,11 @@ var
 implementation
 
 uses
-  Windows, OSWUtils, OSWScene, XDateTimeManager, XPlayer, XGroup, XGameObject, XQuery, XAIRegion, XDecal,
-  XTrackNode, XLODActor, OSWGui, OSWMaterial;
+  Windows, Types, ValueReader, XDScriptCamera, XDScriptEnviroment, XDScriptGameObject, XDScriptGroup, XDScriptGui,
+  XDScriptLan, XDScriptMap, XDScriptMisc, XDScriptPlayer, XDScriptProject, XDScriptSound, XDScriptStateMachine,
+  XDScriptTrigger, XDScriptUser, XDScriptBehaviour, XDScriptQueryMachine, XDScriptParser, XDScriptEditor,
+  XDScriptDebug, XDScriptSteamAPP, OSWUtils, OSWScene, XDateTimeManager, XPlayer, XGroup, XGameObject, XQuery, XAIRegion, XDecal,
+  XTrackNode, XLODActor, OSWGui, OSWMaterial, debug, OSWApplicationFileIO, OSWMod, XRace, XFOWRender, OSWRegExpr;
 
 function FObj(O: TObject; Ofs: Integer): TObject; inline;
 begin
@@ -562,6 +656,1442 @@ begin
   Result := Sub_00534F30(Code, Options, '');
 end;
 
+{ $00706550 }
+constructor TXDMScript.Create(const AName: string; AFlags: TDSFlags; AOwner: TDSBaseObject);
+begin
+  inherited Create(AName, AFlags, AOwner);
+  F70 := TOSWParserStruct.Create(TOSWParserStruct(nil));
+  F74 := F70;
+  F54 := TPersistentObjectList.Create;
+  F54.FOwnsItems := False;
+  F58 := TAffineVectorList.Create;
+  F58.FClearReleasesMemory := False;
+  F5C := TPersistentObjectList.Create;
+  F5C.FOwnsItems := False;
+  F60 := TPersistentObjectList.Create;
+  F60.FOwnsItems := False;
+  F64 := TPersistentObjectList.Create;
+  F64.FOwnsItems := False;
+  F68 := TStringList.Create;
+  F6C := False;
+  F78 := nil;
+  FFC := nil;
+  F7C := nil;
+  F80 := TXStateMachine.Create;
+  Sub_00706880;
+  F94 := nil;
+  F8C := TPersistentObjectList.Create;
+  F88 := TPersistentObjectList.Create;
+  F84 := TPersistentObjectList.Create;
+  F90 := '';
+  F98 := TStringList.Create;
+  FA0 := TStringList.Create;
+  F9C := TStringList.Create;
+  FA4 := TStringList.Create;
+  FA8 := nil;
+  FAC := nil;
+end;
+
+{ $007066F8 }
+destructor TXDMScript.Destroy;
+begin
+  F74 := nil;
+  if F7C <> nil then FreeAndNil(F7C);
+  Sub_0070AE88;
+  Sub_0070DB20;
+  Sub_00709710(False);
+  if F70 <> nil then FreeAndNil(F70);
+  if F54 <> nil then FreeAndNil(F54);
+  if F58 <> nil then FreeAndNil(F58);
+  if F5C <> nil then FreeAndNil(F5C);
+  if F60 <> nil then FreeAndNil(F60);
+  if F64 <> nil then FreeAndNil(F64);
+  if F78 <> nil then FreeAndNil(F78);
+  if F68 <> nil then FreeAndNil(F68);
+  if F94 <> nil then FreeAndNil(F94);
+  if F98 <> nil then FreeAndNil(F98);
+  if FA0 <> nil then FreeAndNil(FA0);
+  if F9C <> nil then FreeAndNil(F9C);
+  if FA4 <> nil then FreeAndNil(FA4);
+  if F84 <> nil then FreeAndNil(F84);
+  if F88 <> nil then FreeAndNil(F88);
+  if F8C <> nil then FreeAndNil(F8C);
+  if F80 <> nil then FreeAndNil(F80);
+  Sub_00705D10;
+  Sub_00705C3C;
+  inherited Destroy;
+  gDMScript := nil;
+end;
+
+{ $00706880 }
+procedure TXDMScript.Sub_00706880;
+begin
+  Sub_0051A78C('procedure ConsoleWrite(val: String)', @Sub_00705A24);
+  Sub_0051A78C('procedure ConsoleWriteln(val: String)', @Sub_00705A80);
+  Sub_0051A78C(' function ConsoleRead: String', @Sub_00705AF8);
+  Sub_0051A78C(' function ConsoleReadln: String', @Sub_00705B1C);
+  Sub_0051A78C('procedure ConsoleClear', @Sub_00705B68);
+  Sub_0051A78C('procedure ConsoleWriteToFile(filename: String)', @Sub_00705BC4);
+  XDScriptCamera.Sub_005FB8C8(Self);
+  XDScriptEnviroment.Sub_00601140(Self);
+  XDScriptGameObject.Sub_00633498(Self);
+  XDScriptGroup.Sub_0065791C(Self);
+  XDScriptGui.Sub_00665CC8(Self);
+  XDScriptLan.Sub_0067E420(Self);
+  XDScriptMap.Sub_00686CBC(Self);
+  XDScriptMisc.Sub_00608238(Self);
+  XDScriptPlayer.Sub_0068B7D8(Self);
+  XDScriptProject.Sub_0069A70C(Self);
+  XDScriptSound.Sub_006B8EB4(Self);
+  XDScriptStateMachine.Sub_006BE510(Self);
+  XDScriptTrigger.Sub_006C5804(Self);
+  XDScriptUser.Sub_006C60AC(Self);
+  XDScriptBehaviour.Sub_006D8954(Self);
+  XDScriptQueryMachine.Sub_006E0900(Self);
+  XDScriptParser.Sub_006E7CEC(Self);
+  XDScriptEditor.Sub_005F84B8(Self);
+  XDScriptDebug.Sub_006EB640(Self);
+  XDScriptSteamAPP.Sub_006F42E0(RegisterProc);
+end;
+
+{ $00706A80 }
+procedure TXDMScript.Sub_00706A80(S: AnsiString);
+var
+  L: AnsiString;
+begin
+  try
+    Sub_00709710(True);
+    Sub_00707FD4;
+    Sub_0070AEA0;
+    Sub_0051AA28;
+    Sub_005203E8;
+    Sub_005203F4;
+    Sub_00520400;
+    Sub_0052040C;
+    Sub_00706880;
+    if S = '' then
+      L := FB0
+    else
+      L := S;
+    Sub_00707DDC(L, True);
+  except
+  end;
+end;
+
+{ $00706B88 }
+function Sub_00706B88(const S: AnsiString; var A, B: AnsiString): Boolean;
+var
+  P: Integer;
+begin
+  P := Pos('..', S);
+  if P > 1 then
+  begin
+    A := Trim(Copy(S, 1, P - 1));
+    B := Trim(Copy(S, P + 2, Length(S) - P + 1));
+    Result := True;
+  end
+  else
+  begin
+    A := S;
+    B := S;
+    Result := False;
+  end;
+end;
+
+{ $00706C9C (nested 0x706C68) }
+function TXDMScript.Sub_00706C9C(const S: AnsiString; var AName: AnsiString; var R: AnsiString;
+  var First: Integer): Integer;
+var
+  A1, A2: array of Integer;
+  T, U, P, Q: AnsiString;
+  C, I, J, K, M, B, E: Integer;
+
+  procedure Sub_00706C68(var V: AnsiString);
+  var
+    O: TDSBaseObject;
+  begin
+    if not Sub_00848484(V) then
+    begin
+      O := Sub_0051FC74(V);
+      if O <> nil then
+        V := TDSConstant(O).FText;
+    end;
+  end;
+
+begin
+  if Sub_0089AF80(S, '[') and (Sub_0089AFC0(S, '[', '"') - 1 > 0) then
+  begin
+    AName := Sub_0089B0B8(S, '[', '"', 0);
+    C := Sub_0089AFC0(S, '[', '"');
+    SetLength(A1, C - 1);
+    SetLength(A2, C - 1);
+    K := 0;
+    for I := 1 to C - 1 do
+    begin
+      T := Sub_0089B0B8(S, '[', '"', I);
+      T := StringReplace(T, ']', '', [rfReplaceAll]);
+      T := Trim(T);
+      if Sub_0089AF80(T, ',') then
+      begin
+        M := Sub_0089AFC0(T, ',', '"');
+        if M > 1 then
+        begin
+          SetLength(A1, Length(A1) + M - 1);
+          SetLength(A2, Length(A2) + M - 1);
+        end;
+        for J := 0 to M - 1 do
+        begin
+          U := Sub_0089B0B8(T, ',', '"', J);
+          U := Trim(U);
+          if not Sub_00848484(U) then
+          begin
+            Sub_00706B88(U, P, Q);
+            Sub_00706C68(P);
+            Sub_00706C68(Q);
+          end
+          else
+          begin
+            P := U;
+            Q := U;
+          end;
+          A1[K] := StrToIntDef(P, 0);
+          A2[K] := StrToIntDef(Q, 0);
+          Inc(K);
+        end;
+      end
+      else
+      begin
+        if not Sub_00848484(T) then
+        begin
+          Sub_00706B88(T, P, Q);
+          Sub_00706C68(P);
+          Sub_00706C68(Q);
+        end
+        else
+        begin
+          P := T;
+          Q := T;
+        end;
+        A1[K] := StrToIntDef(P, 0);
+        A2[K] := StrToIntDef(Q, 0);
+        Inc(K);
+      end;
+    end;
+  end
+  else
+  begin
+    AName := S;
+    SetLength(A1, 1);
+    SetLength(A2, 1);
+    A1[0] := 0;
+    A2[0] := 0;
+  end;
+  if Length(A2) - 1 > 0 then
+  begin
+    R := '';
+    for I := 1 to Length(A2) - 1 do
+    begin
+      B := A2[I];
+      E := A1[I];
+      if B = E then
+      begin
+        if R = '' then
+          R := IntToStr(B)
+        else
+          R := R + ',' + IntToStr(B);
+      end
+      else if R = '' then
+        R := IntToStr(E) + '..' + IntToStr(A2[I])
+      else
+        R := R + ',' + IntToStr(E) + '..' + IntToStr(A2[I]);
+    end;
+    R := AName + '[' + R + ']';
+  end
+  else
+    R := AName;
+  First := A1[0];
+  Result := A2[0];
+  A1 := nil;
+  A2 := nil;
+end;
+
+{ $0070715C }
+function TXDMScript.Sub_0070715C(A, B: Integer): Integer;
+begin
+  if B = A then
+    Result := B
+  else
+    Result := B - A + 1;
+end;
+
+{ $0070716C }
+function TXDMScript.Sub_0070716C(A, B: Integer): Integer;
+begin
+  if B = A then
+    Result := 0
+  else
+    Result := A;
+end;
+
+{ $00707178 }
+function TXDMScript.Sub_00707178(A, B: Integer): Integer;
+begin
+  if B = A then
+    Result := B - 1
+  else
+    Result := B;
+end;
+
+{ $00707184 }
+function TXDMScript.Sub_00707184(const S: AnsiString): Boolean;
+var
+  N, R: AnsiString;
+  First, Last: Integer;
+begin
+  Last := Sub_00706C9C(S, N, R, First);
+  Result := Sub_0070715C(First, Last) > 0;
+end;
+
+{ $007071F0 }
+function TXDMScript.Sub_007071F0(const AName: string; Context: TDSTypeBase): TDSTypeBase;
+begin
+  Result := Sub_0051F588(AName);
+  if Result = nil then
+    if Context = nil then
+      Result := Sub_0051FCB0(AName)
+    else
+      Result := Context.Sub_0051FCB0(AName);
+end;
+
+{ $00707220: type by name; 'name[a..b,...]' creates the array types (globals go to F88) }
+function TXDMScript.Sub_00707220(const AName: AnsiString; Context: TDSTypeCompileBase): TDSTypeBase;
+var
+  N, R, S: AnsiString;
+  First, Last: Integer;
+  X: TDSTypeBase;
+begin
+  Last := Sub_00706C9C(AName, N, R, First);
+  Result := Sub_0051F588(R);
+  if Result = nil then
+    if Context = nil then
+      Result := Sub_0051FCB0(Sub_00518340(R))
+    else
+      Result := Context.Sub_0051FCB0(Sub_00518340(R));
+  if (Result = nil) and (Sub_0070715C(First, Last) > 0) then
+    Result := Sub_00707220(R, Context);
+  if (Result <> nil) and (Sub_0070715C(First, Last) > 0) then
+  begin
+    S := Sub_00517FF0(Sub_0070716C(First, Last), Sub_00707178(First, Last), Result, '');
+    if Context = nil then
+    begin
+      X := Sub_0051FCB0(S);
+      if X = nil then
+      begin
+        X := Sub_0051A468(S, Sub_0070716C(First, Last), Sub_00707178(First, Last), Result);
+        if X <> nil then
+          F88.Sub_0089DD90(X)
+        else
+          Sub_008CECB0('GetOrCreateTypeBase() - failed to create array: ' + S);
+      end;
+    end
+    else
+    begin
+      X := Context.Sub_0051FCB0(S);
+      if X = nil then
+      begin
+        X := Context.Sub_0051F890(S, 0, Sub_0070716C(First, Last), Sub_00707178(First, Last), Result);
+        if X = nil then
+          Sub_008CECB0('GetOrCreateTypeBase() - failed to create array: ' + S);
+      end;
+    end;
+    Result := X;
+  end;
+end;
+{ $0070746C }
+procedure TXDMScript.Sub_0070746C(A, B, C: Boolean);
+var
+  I: Integer;
+  Stream: TStream;
+  P: TOSWParserEx;
+begin
+  if Sub_004C3FAC then
+    for I := 0 to Sub_004C3FB8.FMods.Sub_0089339C - 1 do
+      if not Sub_004C3FB8.FMods.Sub_008933A4(I).FDisabled then
+        if Sub_004C3FB8.FMods.Sub_008933A4(I).Sub_00892A9C(Sub_004C3FB8.FMods.Sub_008940FC(FB0)) then
+        begin
+          Stream := Sub_004C3FB8.FMods.Sub_008933A4(I).Sub_00892B44(Sub_004C3FB8.FMods.Sub_008940FC(FB0), $40,
+            True);
+          if Stream <> nil then
+          begin
+            try
+              P := TOSWParserEx.Create;
+              P.Sub_0089917C(Stream);
+              Sub_007075F4(P, False, A, B, C, False);
+            finally
+              P.Free;
+              Stream.Free;
+            end;
+          end;
+        end;
+end;
+
+{ $007075F4 }
+procedure TXDMScript.Sub_007075F4(Parser: TOSWParserEx; Reload, A, B, C, D: Boolean);
+const
+  cMemberFlags: TDSFlags = [7, 12];              { 0x707C80 }
+var
+  List, It, Ch: TOSWParserStruct;
+  I, J: Integer;
+  E: TDSBaseObject;
+  Owner: TDSTypeBase;
+  X: TDSTypeBase;
+  Comp: TDSBaseObject;
+  P: Pointer;
+begin
+  if (Parser <> nil) and (Parser.Sub_0089909C > 0) then
+  begin
+    if Reload then
+      Sub_00707FD4;
+    List := Parser.Sub_008990A4(0);
+    if A then
+      for I := 0 to List.Sub_008959B0 - 1 do
+      begin
+        It := List.Sub_00895D5C(I);
+        E := Sub_0051FC74(It.FName);
+        if E = nil then
+        begin
+          E := Sub_0051A620(It.FName + '=' + It.FValue);
+          if E <> nil then
+            F8C.Sub_0089DD90(E)
+          else
+            Sub_008CECB0('LoadGlobal() - failed to create constant: ' + It.FName + '=' + It.FValue);
+        end
+        else if not Reload then
+          Sub_0051A538(It.FName + '=' + It.FValue, TDSConstant(E))
+        else
+          Sub_008CECB0('LoadGlobal() - already existed constant: ' + It.FName + '=' + It.FValue);
+      end;
+    if (B or C) and (Parser.Sub_0089909C - 1 > 0) then
+    begin
+      List := Parser.Sub_008990A4(1);
+      for I := 0 to List.Sub_008959B0 - 1 do
+      begin
+        It := List.Sub_00895D5C(I);
+        if It.Sub_008959B0 > 0 then
+        begin
+          if B then
+          begin
+            Owner := Sub_0051FCB0(It.FName);
+            if Owner = nil then
+              Owner := Sub_0051A9CC(It.FName, 3, 0, 1);
+            if Owner <> nil then
+            begin
+              for J := 0 to It.Sub_008959B0 - 1 do
+              begin
+                X := Sub_00707220(It.Sub_00895D5C(J).FValue, TDSTypeCompileBase(Owner));
+                if X <> nil then
+                begin
+                  Comp := Owner.Sub_0051FCC8(It.Sub_00895D5C(J).FName);
+                  if Comp = nil then
+                  begin
+                    Comp := TDSFunction(Owner).Sub_00520F9C(It.Sub_00895D5C(J).FName, cMemberFlags, X, 0, Point(0, 0));
+                    if Comp = nil then
+                    begin
+                      Ch := It.Sub_00895D5C(J);
+                      Sub_008CECB0('LoadGlobal() - failed to create member of class: ' + It.FName + '::' + Ch.FName +
+                        '=' + It.Sub_00895D5C(J).FValue);
+                    end;
+                  end
+                  else if Reload then
+                    Sub_008CECB0('LoadGlobal() - already existed member of class: ' + It.FName + '::' +
+                      It.Sub_00895D5C(J).FName + '=' + It.Sub_00895D5C(J).FValue)
+                  else if (TDSBaseDataObject(Comp).FDataType <> X) and not (2 in Owner.FFlags) then
+                  begin
+                    Sub_008CECB0('LoadGlobal() - recreate existed member of class: ' + It.FName + '::' +
+                      It.Sub_00895D5C(J).FName + '=' + It.Sub_00895D5C(J).FValue);
+                    TDSTypeCompileBase(Owner).Sub_0051F938(Comp);
+                    FreeAndNil(Comp);
+                    Comp := TDSFunction(Owner).Sub_00520F9C(It.Sub_00895D5C(J).FName, cMemberFlags, X, 0, Point(0, 0));
+                    if Comp = nil then
+                      Sub_008CECB0('LoadGlobal() - failed to create member of class: ' + It.FName + '::' +
+                        It.Sub_00895D5C(J).FName + '=' + It.Sub_00895D5C(J).FValue);
+                  end;
+                end
+                else
+                  Sub_008CECB0('LoadGlobal() - failed to create member of class: ' + It.FName + '::' +
+                    It.Sub_00895D5C(J).FName + '=' + It.Sub_00895D5C(J).FValue);
+              end;
+              if D then
+                Owner.Sub_0051FBA8;
+              if F88.Sub_0089DF38(Owner) = -1 then
+                F88.Sub_0089DD90(Owner);
+            end
+            else
+              Sub_008CECB0('LoadGlobal() - failed to create class: ' + It.FName);
+          end;
+        end
+        else if C then
+        begin
+          Comp := Sub_0051FCC8(It.FName);
+          if Comp <> nil then
+          begin
+            if Reload then
+              Sub_008CECB0('LoadGlobal() - already existed variable: ' + It.FName + '=' + It.FValue);
+          end
+          else
+          begin
+            X := Sub_00707220(It.FValue, nil);
+            if X <> nil then
+            begin
+              GetMem(P, X.Sub_0051FBD0);
+              FillChar(P^, X.Sub_0051FBD0, 0);
+              Comp := Sub_0051A444(It.FName, X, P);
+              if Comp = nil then
+              begin
+                FreeMem(P);
+                Sub_008CECB0('LoadGlobal() - failed to create variable: ' + It.FName + '=' + It.FValue);
+              end
+              else
+                F84.Sub_0089DD90(Comp);
+            end;
+          end;
+        end;
+      end;
+    end;
+  end;
+end;
+
+{ $00707DDC }
+procedure TXDMScript.Sub_00707DDC(const Path: AnsiString; Reload: Boolean);
+var
+  Parser, Included: TOSWParserEx;
+  SavedDisabled: Boolean;
+  I: Integer;
+  Node: TOSWParserStruct;
+  Framework: AnsiString;
+begin
+  SavedDisabled := False;
+  Parser := TOSWParserEx.Create;
+  if Sub_004C3FAC then
+  begin
+    SavedDisabled := Sub_004C3FB8.FMods.FDisabled;
+    Sub_004C3FB8.FMods.FDisabled := True;
+  end;
+  if Parser.Sub_008990CC(Path) and (Parser.Sub_0089909C > 0) then
+  begin
+    FB0 := Path;
+    Sub_007075F4(Parser, Reload, True, True, False, False);
+    Sub_0070746C(True, True, False);
+    for I := 0 to F88.Count - 1 do
+      TDSBaseObject(F88.Sub_0089DF30(I)).Sub_0051FBA8;
+    Sub_007075F4(Parser, False, False, False, True, False);
+    Sub_0070746C(False, False, True);
+    Included := nil;
+    Node := Parser.Sub_008990A4(2);
+    if Node <> nil then
+    begin
+      Framework := Node.Sub_00896BAC('framework', '');
+      if Framework <> '' then
+      begin
+        Included := TOSWParserEx.Create;
+        if Included.Sub_008990CC(Framework) and (Included.Sub_0089909C > 0) then
+          Node := Included.Sub_008990A4(0)
+        else
+          FreeAndNil(Included);
+      end;
+    end;
+    Sub_0070816C(Framework, Node);
+    if Sub_004C3FAC then
+      Sub_004C3FB8.FMods.FDisabled := SavedDisabled;
+    Sub_007089B8(Node, Reload);
+    if Included <> nil then
+      Included.Free;
+  end
+  else if Sub_004C3FAC then
+    Sub_004C3FB8.FMods.FDisabled := SavedDisabled;
+  Parser.Free;
+end;
+
+{ $0070816C }
+procedure TXDMScript.Sub_0070816C(const Framework: AnsiString; Node: TOSWParserStruct);
+
+  { merge the values of the list Name of E into the list L of Node (created on demand) }
+  procedure MergeList(E: TOSWParserStruct; const Name: AnsiString; var L: TOSWParserStruct);
+  var
+    Nd: TOSWParserStruct;
+    J: Integer;
+  begin
+    Nd := E.Sub_008959F8(Name);
+    if Nd <> nil then
+      for J := 0 to Nd.Sub_008959B0 - 1 do
+        if not Sub_007080A8(L, Nd.Sub_00895D5C(J).FValue) then
+        begin
+          if L = nil then
+            L := Node.Sub_00895430(Name);
+          L.Sub_00895430('*').FValue := Nd.Sub_00895D5C(J).FValue;
+        end;
+  end;
+
+var
+  NFiles, NProtected, NPrivate, NSerialized, NSerialProc: TOSWParserStruct;
+  I, J: Integer;
+  A, B: TStream;
+  C, D: TOSWParserEx;
+  E, Nd, G, F: TOSWParserStruct;
+  S: AnsiString;
+begin
+  if not Sub_004C3FAC then
+    Exit;
+  if Node = nil then
+    Exit;
+  NFiles := Node.Sub_008959F8('files');
+  NProtected := Node.Sub_008959F8('protected');
+  NPrivate := Node.Sub_008959F8('private');
+  NSerialized := Node.Sub_008959F8('serialized');
+  NSerialProc := Node.Sub_008959F8('serialproc');
+  for I := 0 to Sub_004C3FB8.FMods.Sub_0089339C - 1 do
+  begin
+    if Sub_004C3FB8.FMods.Sub_008933A4(I).FDisabled then
+      Continue;
+    if not Sub_004C3FB8.FMods.Sub_008933A4(I).Sub_00892A9C(Sub_004C3FB8.FMods.Sub_008940FC(FB0)) then
+    begin
+      if Framework = '' then
+        Continue;
+      if not Sub_004C3FB8.FMods.Sub_008933A4(I).Sub_00892A9C(Sub_004C3FB8.FMods.Sub_008940FC(Framework)) then
+        Continue;
+    end;
+    C := nil;
+    A := nil;
+    D := nil;
+    E := nil;
+    try
+      A := Sub_004C3FB8.FMods.Sub_008933A4(I).Sub_00892B44(Sub_004C3FB8.FMods.Sub_008940FC(FB0), $40, True);
+      if A <> nil then
+      begin
+        C := TOSWParserEx.Create;
+        C.Sub_0089917C(A);
+        E := C.Sub_008990A4(2);
+        if E <> nil then
+        begin
+          S := E.Sub_00896BAC('framework', '');
+          if (S <> '') and Sub_004C3FB8.FMods.Sub_008933A4(I).Sub_00892A9C(Sub_004C3FB8.FMods.Sub_008940FC(S)) then
+          begin
+            B := Sub_004C3FB8.FMods.Sub_008933A4(I).Sub_00892B44(Sub_004C3FB8.FMods.Sub_008940FC(S), $40, True);
+            D := TOSWParserEx.Create;
+            D.Sub_0089917C(B);
+            if D.Sub_0089909C > 0 then
+              E := D.Sub_008990A4(0)
+            else
+              FreeAndNil(D);
+            if B <> nil then
+              FreeAndNil(B);
+          end;
+        end
+        else if C <> nil then
+          FreeAndNil(C);
+        if A <> nil then
+          FreeAndNil(A);
+      end
+      else if Framework <> '' then
+      begin
+        A := Sub_004C3FB8.FMods.Sub_008933A4(I).Sub_00892B44(Sub_004C3FB8.FMods.Sub_008940FC(Framework), $40, True);
+        C := TOSWParserEx.Create;
+        C.Sub_0089917C(A);
+        if C.Sub_0089909C > 0 then
+          E := C.Sub_008990A4(0)
+        else
+          FreeAndNil(C);
+        if A <> nil then
+          FreeAndNil(A);
+      end;
+      if E <> nil then
+      begin
+        MergeList(E, 'files', NFiles);
+        MergeList(E, 'protected', NProtected);
+        MergeList(E, 'private', NPrivate);
+        MergeList(E, 'serialized', NSerialized);
+        Nd := E.Sub_008959F8('serialproc');
+        if Nd <> nil then
+          for J := 0 to Nd.Sub_008959B0 - 1 do
+          begin
+            G := Nd.Sub_00895D5C(J);
+            if not Sub_007080FC(NSerialProc, 'type', G.Sub_00896BAC('type', '')) then
+            begin
+              if NSerialProc = nil then
+                NSerialProc := Node.Sub_00895430('serialproc');
+              F := NSerialProc.Sub_00895430('*');
+              F.Sub_008971C4('type', G.Sub_00896BAC('type', ''));
+              F.Sub_008971C4('serproc', G.Sub_00896BAC('serproc', ''));
+              F.Sub_008971C4('unsproc', G.Sub_00896BAC('unsproc', ''));
+              F.Sub_008971C4('sizproc', G.Sub_00896BAC('sizproc', ''));
+              F.Sub_008971C4('postproc', G.Sub_00896BAC('postproc', ''));
+              F.Sub_008971C4('seekproc', G.Sub_00896BAC('seekproc', ''));
+              F.Sub_008971C4('over', G.Sub_00896BAC('over', ''));
+            end;
+          end;
+      end;
+    finally
+      if A <> nil then
+        FreeAndNil(A);
+      if C <> nil then
+        FreeAndNil(C);
+      if D <> nil then
+        FreeAndNil(D);
+    end;
+  end;
+end;
+
+{ $0070DAF8 }
+function TXDMScript.Sub_0070DAF8: TXSerialProcList;
+begin
+  if FB8 = nil then
+    FB8 := TXSerialProcList.Create;
+  Result := FB8;
+end;
+
+{ $007089B8 }
+procedure TXDMScript.Sub_007089B8(Node: TOSWParserStruct; Reload: Boolean);
+var
+  I: Integer;
+  L, P: TOSWParserStruct;
+  Q: TXSerialProcInfo;
+begin
+  if Node <> nil then
+  begin
+    Sub_00709638;
+    F90 := Node.Sub_00897A90('code', F90, True);
+    L := Node.Sub_008959F8('files');
+    if L <> nil then
+      for I := 0 to L.Sub_008959B0 - 1 do
+      begin
+        F98.Add(L.Sub_00895D5C(I).FValue);
+        F90 := F90 + #13#10 + '//#include<' + L.Sub_00895D5C(I).FValue + '>' + #13#10 +
+          Sub_0089A764(L.Sub_00895D5C(I).FValue);
+      end;
+    L := Node.Sub_008959F8('protected');
+    if L <> nil then
+      for I := 0 to L.Sub_008959B0 - 1 do
+        FA0.Add(L.Sub_00895D5C(I).FValue);
+    L := Node.Sub_008959F8('private');
+    if L <> nil then
+      for I := 0 to L.Sub_008959B0 - 1 do
+        F9C.Add(L.Sub_00895D5C(I).FValue);
+    L := Node.Sub_008959F8('serialized');
+    if L <> nil then
+      for I := 0 to L.Sub_008959B0 - 1 do
+        FA4.Add(L.Sub_00895D5C(I).FValue);
+    L := Node.Sub_008959F8('serialproc');
+    if L <> nil then
+    begin
+      if FB8 = nil then
+        Sub_0070DAF8;
+      for I := 0 to L.Sub_008959B0 - 1 do
+      begin
+        P := L.Sub_00895D5C(I);
+        Q := FB8.Sub_0070EDF8;
+        Q.FTypeName := P.Sub_00896BAC('type', '');
+        Q.FSerProcName := P.Sub_00896BAC('serproc', '');
+        Q.FUnsProcName := P.Sub_00896BAC('unsproc', '');
+        Q.FSizProcName := P.Sub_00896BAC('sizproc', '');
+        Q.FPostProcName := P.Sub_00896BAC('postproc', '');
+        Q.FSeekProcName := P.Sub_00896BAC('seekproc', '');
+        Q.FOverride := P.Sub_008967B4('over', False);
+      end;
+    end;
+    FBC := Node.Sub_00896BAC('serialbeforeproc', '');
+    FC0 := Node.Sub_00896BAC('serialafterproc', '');
+    FC4 := Node.Sub_00896BAC('serialfinalproc', '');
+    FC8 := Node.Sub_00896BAC('unserialbeforeproc', '');
+    FCC := Node.Sub_00896BAC('unserialafterproc', '');
+    FD0 := Node.Sub_00896BAC('unserialfinalproc', '');
+    FF8 := Node.Sub_008967B4('optdebugenabled', FF8);
+    FF9 := Node.Sub_008967B4('optrangechecking', FF9);
+    Sub_00709000(Reload, True, FF8, FF9);
+    Sub_0070EA28;
+  end
+  else
+    Sub_00709710(Reload);
+end;
+
+{ $00709000: CompileFramework }
+procedure TXDMScript.Sub_00709000(Reload, A, ADebug, ARange: Boolean);
+var
+  I: Integer;
+  FOW, Steam: AnsiString;
+  E: TDSBaseObject;
+  T: TDSTypeBase;
+begin
+  if F4C <> nil then
+  begin
+    if (F4C.GetRenderTree <> nil) and (FObj(F4C.GetRenderTree, $118) <> nil) then      // PORT: TXRenderTree +$118
+      FOW := XFOWRender.Sub_007620C4(FObj(FObj(F4C.GetRenderTree, $118), $C8))         // PORT: +$118 -> +$C8
+    else
+      FOW := '';
+    if F4C.GetRaces <> nil then
+      F4C.GetRaces.Sub_00573420;
+    if FObj(F4C, $60) <> nil then                                                      // PORT: TXProject +$60 players
+    begin
+      TXPlayers(FObj(F4C, $60)).Sub_00790E90;
+      TXPlayers(FObj(F4C, $60)).Sub_00790EF0;
+    end;
+  end
+  else
+    FOW := '';
+  Steam := XDScriptSteamAPP.Sub_00703C74;
+  Sub_00709460(Reload);
+  if Length(Trim(F90)) > 0 then
+  begin
+    if not Reload then
+      F49 := True;
+    F94 := Sub_0070653C(F90, Sub_00706508(ADebug, ARange));
+    F49 := False;
+    if A and Reload then
+      F94.Sub_0051D464;
+  end;
+  if F94 <> nil then
+  begin
+    if F48 then
+      for I := 0 to F44.Count - 1 do
+        Sub_008CECB0('CompileFramework() - compile global script error: ' + F44[I]);
+    for I := 0 to F94.Sub_005200F0 - 1 do
+    begin
+      E := F94.Sub_005200C8(I);
+      if not (9 in E.FFlags) and not Sub_0070ABB4(E.FName) then
+        if Reload then
+          Sub_005203D0(E)
+        else if Sub_005200BC(E) = -1 then
+          Sub_005203D0(E);
+    end;
+    for I := 0 to F94.Sub_0052012C - 1 do
+    begin
+      T := TDSTypeBase(F94.Sub_00520104(I));
+      if T.FField2D and not Sub_0070ABB4(T.FName) then
+        if Reload then
+          Sub_005203DC(T)
+        else if Sub_005200F8(T) = -1 then
+          Sub_005203DC(T);
+    end;
+    for I := 0 to F94.Sub_0051F980 - 1 do
+    begin
+      E := F94.Sub_0051F958(I);
+      if not (9 in E.FFlags) and not Sub_0070ABB4(E.FName) then
+        if Reload then
+          Sub_00519380(E)
+        else if Sub_00519418(E) = -1 then
+          Sub_00519380(E);
+    end;
+    for I := 0 to F94.Sub_005200B4 - 1 do
+    begin
+      E := F94.Sub_0052008C(I);
+      if not Sub_0070ABB4(E.FName) then
+        if Reload then
+          Sub_005203B8(E)
+        else if Sub_00520080(E) = -1 then
+          Sub_005203B8(E);
+    end;
+    for I := 0 to Sub_0051944C - 1 do
+    begin
+      T := TDSBaseDataObject(Sub_00519424(I)).FDataType;
+      if T.FKind = 6 then
+        Sub_0070A28C(T);
+    end;
+    if not F48 then
+    begin
+      Sub_00709C28;
+      Sub_0070DB4C;
+      if (F4C <> nil) and (F4C.GetAIRegionManager <> nil) then
+        XAIRegion.Sub_00768E58(FObj(F4C.GetAIRegionManager, $34));                       // PORT: TXAIRegionManager +$34
+      if (F4C <> nil) and (F4C.GetRenderTree <> nil) and (FObj(F4C.GetRenderTree, $118) <> nil) and (FOW <> '') then
+        XFOWRender.Sub_007620EC(FObj(FObj(F4C.GetRenderTree, $118), $C8), FOW);
+      if (F4C <> nil) and (FObj(F4C, $60) <> nil) then
+        TXPlayers(FObj(F4C, $60)).Sub_00790EC0;
+      if Steam <> '' then
+        XDScriptSteamAPP.Sub_00703C90(Steam);
+    end;
+  end;
+end;
+
+{ $00709724 }
+procedure TXDMScript.Sub_00709724(const Value: AnsiString);
+var
+  R: TRegExpr;
+begin
+  F90 := Value;
+  if F98 <> nil then
+  begin
+    F98.Clear;
+    R := TRegExpr.Create;
+    R.Expression := #13#10'//#include<(.*?)>'#13#10;
+    if R.Exec(F90) then
+      repeat
+        F98.Add(R.Match[1]);
+      until not R.ExecNext;
+    R.Free;
+  end;
+  Sub_0070EA28;
+end;
+
+{ $00709800 }
+function Sub_00709800(const Line: AnsiString): AnsiString;
+var
+  R: TRegExpr;
+begin
+  R := TRegExpr.Create;
+  R.Expression := '//#include<(.*?)>';
+  if R.Exec(Line) then
+    Result := R.Match[1]
+  else
+    Result := '';
+  R.Free;
+end;
+{ $00709C28 }
+procedure TXDMScript.Sub_00709C28;
+
+  function Unknown(const S: AnsiString): Boolean;
+  begin
+    Result := (Sub_0051FCA4(S) = nil) and (F94.Sub_0051FCA4(S) = nil);
+  end;
+
+  procedure CheckFunc(const S, Msg: AnsiString);
+  begin
+    if (S <> '') and (Sub_0051FC8C(S) = nil) and (F94.Sub_0051FC8C(S) = nil) then
+      Sub_008CECB0(Msg + S);
+  end;
+
+var
+  I: Integer;
+  S: AnsiString;
+  It: TXSerialProcInfo;
+begin
+  for I := FA0.Count - 1 downto 0 do
+  begin
+    S := FA0[I];
+    if Unknown(S) then
+    begin
+      Sub_008CECB0('CleanFrameworkInvalidObjects() - unknown protected object: ' + S);
+      FA0.Delete(I);
+    end;
+  end;
+  for I := F9C.Count - 1 downto 0 do
+  begin
+    S := F9C[I];
+    if Unknown(S) then
+    begin
+      Sub_008CECB0('CleanFrameworkInvalidObjects() - unknown private object: ' + S);
+      F9C.Delete(I);
+    end;
+  end;
+  for I := FA4.Count - 1 downto 0 do
+  begin
+    S := FA4[I];
+    if Unknown(S) then
+    begin
+      Sub_008CECB0('CleanFrameworkInvalidObjects() - unknown serialized object: ' + S);
+      FA4.Delete(I);
+    end;
+  end;
+  if FB8 <> nil then
+    for I := FB8.Count - 1 downto 0 do
+    begin
+      It := FB8.Sub_0070EE18(I);
+      if (Sub_0051FCB0(It.FTypeName) = nil) and (F94.Sub_0051FCB0(It.FTypeName) = nil) then
+      begin
+        Sub_008CECB0('CleanFrameworkInvalidObjects() - unknown serialized type: ' + It.FTypeName);
+        FB8.Sub_0089E128(I);
+      end
+      else
+      begin
+        CheckFunc(It.FSerProcName, 'CleanFrameworkInvalidObjects() - unknown serialize function: ');
+        CheckFunc(It.FUnsProcName, 'CleanFrameworkInvalidObjects() - unknown unserialize function: ');
+        CheckFunc(It.FSizProcName, 'CleanFrameworkInvalidObjects() - unknown serialize size function: ');
+        CheckFunc(It.FPostProcName, 'CleanFrameworkInvalidObjects() - unknown unserialize post function: ');
+        CheckFunc(It.FSeekProcName, 'CleanFrameworkInvalidObjects() - unknown unserialize seek function: ');
+      end;
+    end;
+end;
+
+{ $0070A28C }
+function TXDMScript.Sub_0070A28C(T: TDSTypeBase): Boolean;
+begin
+  Result := False;  { the native returns the last compare; callers ignore it }
+  if T.FKind = 6 then
+    if Sub_005200F8(T) = -1 then
+    begin
+      Sub_005203DC(T);
+      Sub_0070A28C(TDSTypeArray(T).FElemType);
+    end;
+end;
+
+{ $0070AAF0 }
+function TXDMScript.Sub_0070AAF0(const VarName, MemberName: AnsiString): Pointer;
+var
+  V: TDSTypeCompileBase;
+  Base: Pointer;
+  M: TDSBaseObject;
+  I, N: Integer;
+begin
+  Result := nil;
+  V := nil;
+  Base := nil;
+  if VarName <> '' then
+  begin
+    M := Sub_0051FCC8(VarName);
+    if M <> nil then
+    begin
+      V := TDSTypeCompileBase(TDSBaseDataObject(M).FDataType);
+      Base := M.FAddress;
+    end;
+  end;
+  if V <> nil then
+    N := V.Sub_0051F980
+  else
+    N := Sub_0051944C;
+  for I := 0 to N - 1 do
+  begin
+    if V <> nil then
+      M := V.Sub_0051F958(I)
+    else
+      M := Sub_00519424(I);
+    if (MemberName = '') or SameText(M.FName, MemberName) then
+    begin
+      Result := Pointer(PtrUInt(M.FAddress) + PtrUInt(Base));
+      Break;
+    end;
+  end;
+end;
+
+{ $0070AB9C }
+function TXDMScript.Sub_0070AB9C(const VarName, MemberName: AnsiString): Pointer;
+begin
+  Result := Sub_0070AAF0(VarName, MemberName);
+end;
+{ $0070ABB4 }
+function TXDMScript.Sub_0070ABB4(const AName: AnsiString): Boolean;
+begin
+  Result := FA0.IndexOf(AName) > -1;
+end;
+
+{ $0070DB4C }
+procedure TXDMScript.Sub_0070DB4C;
+begin
+  { PORT: body pending (0x70DB4C, 2113 bytes; carrier in .local/port/bundles/XDMScript.json) }
+end;
+
+{ TXSerialProcInfo }
+
+constructor TXSerialProcInfo.Create;
+begin
+  FPostList := TPersistentObjectList.Create;
+  FPostList.FOwnsItems := False;
+end;
+
+destructor TXSerialProcInfo.Destroy;
+begin
+  FPostList.Sub_0089E1B4;
+  inherited Destroy;
+end;
+
+{ $0070EA30: stdcall Code(nil, Data, A1..A(n-1)), n = parameter count of the script routine (< 8) }
+procedure TXSerialProcInfo.Sub_0070EA30(Func: TDSFunction; Data, A1, A2, A3, A4, A5, A6: Pointer);
+var
+  Args: array of Pointer;
+  N, I: Integer;
+  Src: array[0..6] of Pointer;
+begin
+  if (Func <> nil) and (Func.FAddress <> nil) and (Func.Sub_00520F94 < 8) then
+  begin
+    N := Func.Sub_00520F94;
+    Src[0] := Data; Src[1] := A1; Src[2] := A2; Src[3] := A3; Src[4] := A4; Src[5] := A5; Src[6] := A6;
+    SetLength(Args, N + 1);
+    Args[0] := nil;
+    for I := 0 to N - 1 do
+      Args[I + 1] := Src[I];
+    CallStd(Func.FAddress, Args);
+  end;
+end;
+
+procedure TXSerialProcInfo.Sub_0070EB44(Stream, Data, Name, Machine, AType: Pointer);
+begin
+  if (FSerProc <> nil) and (FSerProc.FAddress <> nil) and (FSerProc.Sub_00520F94 < 6) then
+    Sub_0070EA30(FSerProc, Stream, Data, Name, Machine, AType, nil, nil);
+end;
+
+procedure TXSerialProcInfo.Sub_0070EB94(Stream, Data, Name, Machine, AType, SrcType, Mode: Pointer);
+begin
+  if (FUnsProc <> nil) and (FUnsProc.FAddress <> nil) and (FUnsProc.Sub_00520F94 < 8) then
+    Sub_0070EA30(FUnsProc, Stream, Data, Name, Machine, AType, SrcType, Mode);
+  if (FPostProc <> nil) and (FPostProc.FAddress <> nil) and (FPostProc.Sub_00520F94 < 4) then
+    Sub_0070ED4C(Data, PAnsiString(Name)^, TXStateMachine(Machine));
+end;
+
+function TXSerialProcInfo.Sub_0070EC10(Data, Name, Machine, AType: Pointer): Integer;
+var
+  R: Integer;
+begin
+  if (FSizProc <> nil) and (FSizProc.FAddress <> nil) and (FSizProc.Sub_00520F94 < 6) then
+  begin
+    R := 0;  { PORT: the native leaves the result slot uninitialised; the script routine sets it }
+    Sub_0070EA30(FSizProc, @R, Data, Name, Machine, AType, nil, nil);
+    Result := R;
+  end
+  else
+    Result := 0;
+end;
+
+procedure TXSerialProcInfo.Sub_0070EC68(Stream, Name, Machine, AType: Pointer);
+begin
+  if (FSeekProc <> nil) and (FSeekProc.FAddress <> nil) and (FSeekProc.Sub_00520F94 < 5) then
+    Sub_0070EA30(FSeekProc, Stream, Name, Machine, AType, nil, nil, nil);
+end;
+
+procedure TXSerialProcInfo.Sub_0070ECB8(Index: Integer);
+var
+  P: TXSerialPostInfo;
+begin
+  if (Index >= 0) and (Index < FPostList.Count) and (FPostProc <> nil) and (FPostProc.FAddress <> nil) and
+    (FPostProc.Sub_00520F94 < 4) then
+  begin
+    P := TXSerialPostInfo(FPostList.Sub_0089DF30(Index));
+    Sub_0070EA30(FPostProc, P.FData, @P.FName, P.FMachine, nil, nil, nil, nil);
+  end;
+end;
+
+procedure TXSerialProcInfo.Sub_0070ED14;
+var
+  I: Integer;
+begin
+  for I := 0 to FPostList.Count - 1 do
+    Sub_0070ECB8(I);
+  Sub_0070ED40;
+end;
+
+procedure TXSerialProcInfo.Sub_0070ED40;
+begin
+  FPostList.Clean;
+end;
+
+procedure TXSerialProcInfo.Sub_0070ED4C(Data: Pointer; const AName: AnsiString; Machine: TXStateMachine);
+var
+  P: TXSerialPostInfo;
+begin
+  P := TXSerialPostInfo.Create;
+  P.FData := Data;
+  P.FName := AName;
+  P.FMachine := Machine;
+  FPostList.Sub_0089DD90(P);
+end;
+
+{ TXSerialProcList }
+
+constructor TXSerialProcList.Create;
+begin
+  inherited Create;
+  FOwnsItems := False;
+end;
+
+destructor TXSerialProcList.Destroy;
+begin
+  Clean;
+  inherited Destroy;
+end;
+
+function TXSerialProcList.Sub_0070EDF8: TXSerialProcInfo;
+begin
+  Result := TXSerialProcInfo.Create;
+  Sub_0089DD90(Result);
+end;
+
+function TXSerialProcList.Sub_0070EE18(Index: Integer): TXSerialProcInfo;
+begin
+  if (Index >= 0) and (Index < Count) then
+    Result := TXSerialProcInfo(Sub_0089DF30(Index))
+  else
+    Result := nil;
+end;
+
+function TXSerialProcList.Sub_0070EE2C(const AName: AnsiString): TXSerialProcInfo;
+var
+  I: Integer;
+begin
+  I := Sub_0070EE64(AName);
+  if I = -1 then
+    Result := nil
+  else
+    Result := TXSerialProcInfo(Sub_0089DF30(I));
+end;
+
+function TXSerialProcList.Sub_0070EE48(AType: TDSTypeBase): TXSerialProcInfo;
+var
+  I: Integer;
+begin
+  I := Sub_0070EEA8(AType);
+  if I = -1 then
+    Result := nil
+  else
+    Result := TXSerialProcInfo(Sub_0089DF30(I));
+end;
+
+function TXSerialProcList.Sub_0070EE64(const AName: AnsiString): Integer;
+var
+  I: Integer;
+begin
+  Result := -1;
+  for I := 0 to Count - 1 do
+    if SameText(AName, TXSerialProcInfo(Sub_0089DF30(I)).FTypeName) then
+    begin
+      Result := I;
+      Break;
+    end;
+end;
+
+function TXSerialProcList.Sub_0070EEA8(AType: TDSTypeBase): Integer;
+var
+  I: Integer;
+begin
+  Result := -1;
+  for I := 0 to Count - 1 do
+    if TXSerialProcInfo(Sub_0089DF30(I)).FType = AType then
+    begin
+      Result := I;
+      Break;
+    end;
+end;
+
+procedure TXSerialProcList.Sub_0070EED4;
+var
+  I: Integer;
+begin
+  for I := 0 to Count - 1 do
+    Sub_0070EE18(I).Sub_0070ED14;
+end;
+
+
+{ $00707FD4 }
+procedure TXDMScript.Sub_00707FD4;
+var
+  I: Integer;
+  V: TDSBaseObject;
+begin
+  for I := 0 to F84.Count - 1 do
+  begin
+    V := TDSBaseObject(F84.Sub_0089DF30(I));
+    Sub_0051AA34(V);
+    if V.FAddress <> nil then
+      FreeMem(V.FAddress);
+    V.Free;
+  end;
+  F84.Clean;
+  for I := 0 to F88.Count - 1 do
+  begin
+    V := TDSBaseObject(F88.Sub_0089DF30(I));
+    Sub_00520418(V);
+    V.Free;
+  end;
+  F88.Clean;
+  for I := 0 to F8C.Count - 1 do
+  begin
+    V := TDSBaseObject(F8C.Sub_0089DF30(I));
+    Sub_00520424(V);
+    V.Free;
+  end;
+  F8C.Clean;
+end;
+
+{ $007080A8 }
+function Sub_007080A8(L: TOSWParserStruct; const S: AnsiString): Boolean;
+var
+  I: Integer;
+begin
+  Result := False;
+  if L <> nil then
+    for I := 0 to L.Sub_008959B0 - 1 do
+      if SameText(S, L.Sub_00895D5C(I).FValue) then
+      begin
+        Result := True;
+        Break;
+      end;
+end;
+
+{ $007080FC }
+function Sub_007080FC(L: TOSWParserStruct; const AName, AValue: AnsiString): Boolean;
+var
+  I: Integer;
+begin
+  Result := False;
+  if L <> nil then
+    for I := 0 to L.Sub_008959B0 - 1 do
+      if SameText(AName, L.Sub_00895D5C(I).FName) and SameText(AValue, L.Sub_00895D5C(I).FValue) then
+      begin
+        Result := True;
+        Break;
+      end;
+end;
+{ $00709460 }
+procedure TXDMScript.Sub_00709460(Full: Boolean);
+var
+  I: Integer;
+  E: TDSBaseObject;
+  T: TDSTypeBase;
+begin
+  if Sub_00705E7C <> nil then
+    for I := 0 to Sub_00705E7C.Sub_0056A934 - 1 do
+      Sub_00705E7C.Sub_0056A8A0(I).Sub_008639FC;
+  if FAC <> nil then
+    FAC.Sub_00864AC4(nil);
+  if F94 <> nil then
+  begin
+    for I := F94.Sub_0051F980 - 1 downto 0 do
+    begin
+      E := F94.Sub_0051F958(I);
+      if not (9 in E.FFlags) then
+        if Full then
+          Sub_0051AA34(E)
+        else
+        begin
+          F94.Sub_0051F938(E);
+          E.FOwner := Self;
+        end;
+    end;
+    for I := F94.Sub_0052012C - 1 downto 0 do
+    begin
+      T := TDSTypeBase(F94.Sub_00520104(I));
+      if T <> nil then
+        if T.FField2D then
+        begin
+          if Full then
+            Sub_00520418(T)
+          else
+          begin
+            F94.Sub_00520418(T);
+            T.FOwner := Self;
+          end;
+        end
+        else if not Full and (T.FKind = 6) and Sub_0070A220(T) then
+          Sub_0070A260(T);
+    end;
+    for I := F94.Sub_005200F0 - 1 downto 0 do
+    begin
+      E := F94.Sub_005200C8(I);
+      if not (9 in E.FFlags) then
+        if Full then
+          Sub_00520424(E)
+        else
+        begin
+          F94.Sub_00520424(E);
+          E.FOwner := Self;
+        end;
+    end;
+    for I := F94.Sub_005200B4 - 1 downto 0 do
+      Sub_00520430(F94.Sub_0052008C(I));
+  end;
+  FreeAndNil(F94);
+  FD4 := nil;
+  FD8 := nil;
+  FDC := nil;
+  FE0 := nil;
+  FE4 := nil;
+  FE8 := nil;
+end;
+
+{ $00709638 }
+procedure TXDMScript.Sub_00709638;
+begin
+  if F98 <> nil then F98.Clear;
+  if FA0 <> nil then FA0.Clear;
+  if F9C <> nil then F9C.Clear;
+  if FA4 <> nil then FA4.Clear;
+  Sub_0070DB38;
+  FBC := '';
+  FC0 := '';
+  FC4 := '';
+  FC8 := '';
+  FCC := '';
+  FD0 := '';
+  FD4 := nil;
+  FD8 := nil;
+  FDC := nil;
+  FE0 := nil;
+  FE4 := nil;
+  FE8 := nil;
+  F90 := '';
+  Sub_0070EA28;
+end;
+
+{ $00709710 }
+procedure TXDMScript.Sub_00709710(Full: Boolean);
+begin
+  Sub_00709460(Full);
+  Sub_00709638;
+end;
+
+{ $0070A220 }
+function TXDMScript.Sub_0070A220(T: TDSTypeBase): Boolean;
+var
+  I: Integer;
+begin
+  Result := False;
+  for I := 0 to Sub_0051944C - 1 do
+    if TDSBaseDataObject(Sub_00519424(I)).FDataType = T then
+    begin
+      Result := True;
+      Break;
+    end;
+end;
+
+{ $0070A260 }
+procedure TXDMScript.Sub_0070A260(T: TDSTypeBase);
+begin
+  if T.FKind = 6 then
+  begin
+    F94.Sub_00520418(T);
+    T.FOwner := Self;
+    Sub_0070A260(TDSTypeArray(T).FElemType);
+  end;
+end;
+
+{ $0070AE88 }
+procedure TXDMScript.Sub_0070AE88;
+begin
+  Sub_0070AEA0;
+  FreeAndNil(FB4);
+end;
+
+{ $0070AEA0 }
+procedure TXDMScript.Sub_0070AEA0;
+begin
+  if FB4 <> nil then
+  begin
+    FB4.Sub_005203E8;
+    FB4.Sub_005203F4;
+    FB4.Sub_00520400;
+    FB4.Sub_0052040C;
+  end;
+end;
+
+{ $0070DB20 }
+procedure TXDMScript.Sub_0070DB20;
+begin
+  Sub_0070DB38;
+  FreeAndNil(FB8);
+end;
+
+{ $0070DB38 }
+procedure TXDMScript.Sub_0070DB38;
+begin
+  if FB8 <> nil then
+    FB8.Clean;
+end;
+
+procedure TXDMScript.RegisterProc(const Decl: AnsiString; Handler: Pointer);
+begin
+  Sub_0051A78C(Decl, Handler);
+end;
+
+{ $0070EA28 }
+procedure TXDMScript.Sub_0070EA28;
+begin
+  FFA := True;
+end;
 initialization
   Dec(gDMScriptInit);
 finalization

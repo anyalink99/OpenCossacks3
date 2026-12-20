@@ -10,7 +10,7 @@ interface
 uses
   Classes, SysUtils, OSWPersistentClasses, OSWVectorTypes, OSWVectorLists, OSWGeometry, OSWOpenGL, OSWXOpenGL, OSWState,
   OSWContext, OSWMisc, OSWScene, OSWTexture, OSWObjects, OSWSerializer, XMath, XMaterialLibraryInterface,
-  XArrowBrush, XGroup, XGameObject, XGameObjectsGrid, XCollisionMask, XPath, XWorld, XPlayer,
+  XArrowBrush, XGroup, XGameObject, XGameObjectsGrid, XCollisionMask, XPath, XWorld,
   XWallConstructor;
 
 type
@@ -359,9 +359,9 @@ type
   public
     constructor Create(AOwner: TComponent); override;                           { 0x79252C }
     destructor Destroy; override;                                               { 0x792690 }
-    procedure DoProgress(const progressTime: TProgressTimes); override;         { slot 12, 0x79993C }
+    procedure Sub_00890850(const progressTime: TProgressTimes); override;         { slot 12, 0x79993C }
     function Sub_004C99EC: Boolean; override;                                   { slot 18, 0x7926CC }
-    procedure BuildList(var P1: TRenderContextInfo); override;                  { slot 36, 0x793204 }
+    procedure Sub_004C9A0C(var P1: TRenderContextInfo); override;                  { slot 36, 0x793204 }
     procedure Sub_004CBF58(var rci: TRenderContextInfo; RenderSelf, RenderChildren: Boolean); override; { slot 38, 0x79992C }
     procedure Sub_007926D0(var P1: TRenderContextInfo; P2: TXGroup; V: TAffineVector; A, B, C, D: Single);
     procedure Sub_00795CC0(X: Single; var Y: Single; Z: Single);
@@ -388,6 +388,9 @@ function Sub_007979E0(A: TPersistentObjectList; P: TXGroup; var Best: Single): I
 function Sub_00797A5C(A, L: TPersistentObjectList; var Best: Single): Integer;
 
 implementation
+
+uses
+  XPlayer;   { in the implementation: XPlayer's interface uses this unit }
 
 const
   { native object style [0, 2, 3] of the brush and its border (bit 3 is a style the declaration does not name) }
@@ -807,7 +810,7 @@ begin
   L4C := Sub_004A368C(AngleDirection(A + 180), FArrowLength + FArrowOffset);
   Arrow.FStartPoint.Sub_00890D00(Sub_004A2338(V, L58));
   Arrow.FEndPoint.Sub_00890D00(Sub_004A2338(V, L4C));
-  Arrow.BuildList(P1);
+  Arrow.Sub_004C9A0C(P1);
 end;
 
 function TXStretchBrush.Sub_GetQuad(G: TXGroup; J: Integer): TObject;
@@ -823,7 +826,7 @@ begin
     Result := GO.FField0495.Field_15C;
 end;
 
-procedure TXStretchBrush.BuildList(var P1: TRenderContextInfo);
+procedure TXStretchBrush.Sub_004C9A0C(var P1: TRenderContextInfo);
 var
   O: TOSWLibMaterial;
   M: TXGetLineNodeEvent;
@@ -1211,7 +1214,7 @@ begin
           Arrow.FEndPoint.Sub_00890D00(Sub_004A2338(GI.Target, V60));
           Arrow.FField0291 := GI.Member1033;
           Arrow.FField0239 := GI.Member1261;
-          Arrow.BuildList(P1);
+          Arrow.Sub_004C9A0C(P1);
         end;
       end;
     end;
@@ -1240,7 +1243,7 @@ begin
         V60 := Sub_004A368C(V60, -(FTargetArrowLength + FTargetArrowOffset));
         TArrow.FStartPoint.Sub_00890D00(Sub_004A2338(FField0364.Sub_0079AC88(I).Target, V60));
         TArrow.FEndPoint.Sub_00890D00(Sub_004A2338(FField0364.Sub_0079AC88(I).Target, V6C));
-        TArrow.BuildList(P1);
+        TArrow.Sub_004C9A0C(P1);
       end;
     end;
   end;
@@ -2280,7 +2283,7 @@ begin
   inherited Sub_004CBF58(rci, True, False);
 end;
 
-procedure TXStretchBrush.DoProgress(const progressTime: TProgressTimes);
+procedure TXStretchBrush.Sub_00890850(const progressTime: TProgressTimes);
 begin
   if FVisible then
   begin
@@ -2303,7 +2306,7 @@ begin
       end;
     end;
   end;
-  inherited DoProgress(progressTime);
+  inherited Sub_00890850(progressTime);
 end;
 
 { ---- TXStretchLogicLinesCollection ---- }

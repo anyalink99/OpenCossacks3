@@ -90,7 +90,6 @@ type
     function Sub_00546B1C(Index: Integer): TXShaderLOD;          { Item }
     function Sub_00546B28: TXShaderLOD;                          { Add }
     function Sub_00546B4C: Integer;                              { Count }
-    property MaxDist: Single read FMaxDist;                      { +10, read by XLODActor 0x567430 }
     function Sub_00546B54(AShaderID: Integer): Integer;          { IndexOfShaderID }
     function Sub_00546B84(DistanceSqr: Single): TXShaderLOD;     { LOD of a squared distance }
     function Sub_00546BDC(DistanceSqr: Single): TXShaderLOD;     { simple-mode LOD of a squared distance }

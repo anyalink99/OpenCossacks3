@@ -1,0 +1,5 @@
+[
+ {"unit": "GameUnit205", "decl": "function Sub_005A3D98: Integer;", "why": "local network id (returns global 0x903DD8); XLan Create/Host/Join"},
+ {"unit": "GameUnit205", "decl": "function Sub_005A3DA0: AnsiString;", "why": "local host address string for TXLanServerInfoBase.FHost"},
+ {"unit": "XRecordManager", "decl": "add override to Sub_00735E74/735F44/7360EC/7361B4/736018 (slots 0..4 = TXLan.Sub_005BA600/5BA670/5BA718/5BA784/5BA7F4), 736284 (slot 6 Sub_005BA6FC), 736350 (slot 7 Sub_005BA710(AClient)), 73667C (slot 8 Sub_005BA714(Code: Integer)), 736748 (slot 13 Sub_005BA188: AnsiString), 7367D8 (slot 15 Sub_005B6320), 736424/7364E8/7365B0 (slots 16..18 Sub_007370E4/Sub_007370E8/Sub_007370EC(AClient)), 735E68 (slot 19 Sub_00736BE4(P: TObject)); constructor Create(AOwner: TObject) override", "why": "virtual methods are named after the TXLan/TXLanManager slot; overrides must use those names"}
+]

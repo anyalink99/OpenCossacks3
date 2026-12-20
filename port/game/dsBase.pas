@@ -241,7 +241,7 @@ type
       ElemType: TDSTypeBase): TDSTypeBase; virtual;                              { $3C  array type }
     function Sub_0051F89C(const AName: string; AFlags: TDSFlags; AKind: Byte;
       AAncestor: Integer): TDSTypeBase; virtual;                                 { $40  class type }
-    function Sub_0051F830(A, B, C: Integer): Boolean; virtual;                   { $44 }
+    function Sub_0051F830(const AName: string; AResult: TDSTypeBase; AKind: Byte): TDSBaseObject; virtual; { $44 }
     function Sub_0051F804(Info: Pointer; const Text: string): Boolean; virtual;  { $48  attach source }
     procedure Sub_0051F828; virtual;                                             { $4C  detach compile info }
     procedure Sub_0051F904; virtual;                                             { $50  reset compilation }
@@ -1454,9 +1454,9 @@ begin
   Result := nil;
 end;
 
-function TDSTypeCompileBase.Sub_0051F830(A, B, C: Integer): Boolean;
+function TDSTypeCompileBase.Sub_0051F830(const AName: string; AResult: TDSTypeBase; AKind: Byte): TDSBaseObject;
 begin
-  Result := False;
+  Result := nil;                                { xor eax, eax; ret 4 }
 end;
 
 function TDSTypeCompileBase.Sub_0051F804(Info: Pointer; const Text: string): Boolean;

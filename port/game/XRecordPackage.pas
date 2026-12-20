@@ -125,7 +125,7 @@ const
   cHeaderSize = 14;
 
 var
-  G00904358: Integer;  { unit init counter }
+  G00904358: Integer = 0;  { unit init counter }
 
 function Sub_005B3D08: TXPackageWriter;
 begin

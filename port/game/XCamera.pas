@@ -188,10 +188,10 @@ type
   public
     constructor Create(AOwner: TComponent); override;                    { 7A5244 }
     destructor Destroy; override;                                         { 7A5884 }
-    { virtual slot 12 (DoProgress; inherited 0x4CBB04): one camera step }
-    procedure Sub_004CBB04(const progressTime: TProgressTimes); override; { 7A6430 }
+    { virtual slot 12 (DoProgress, OSWScene name Sub_00890850; inherited 0x4CBB04): one camera step }
+    procedure Sub_00890850(const progressTime: TProgressTimes); override; { 7A6430 }
     { virtual slot 41 (inherited 0x4CB948): transformation changed }
-    procedure Sub_004CB948; override;                                     { 7AB558 }
+    procedure Sub_004CB948(Sender: TOSWCoordinates); override;                                     { 7AB558 }
     procedure Sub_007A5728;                                  { reset to the default view }
     procedure Sub_007A58B4;                                  { reset the motion state }
     procedure Sub_007A5AB0;                                  { keep the camera above the ground }
@@ -673,10 +673,10 @@ begin
   end;
 end;
 
-procedure TXCamera.Sub_004CBB04(const progressTime: TProgressTimes);
+procedure TXCamera.Sub_00890850(const progressTime: TProgressTimes);
 var Times: TProgressTimes;
 begin
-  inherited Sub_004CBB04(progressTime);
+  inherited Sub_00890850(progressTime);
   Times := progressTime;
   if FProgressEnabled then
   begin
@@ -1579,9 +1579,9 @@ begin
 end;
 
 
-procedure TXCamera.Sub_004CB948;
+procedure TXCamera.Sub_004CB948(Sender: TOSWCoordinates);
 begin
-  inherited Sub_004CB948;
+  inherited Sub_004CB948(Sender);
   Sub_007A8FDC;
 end;
 

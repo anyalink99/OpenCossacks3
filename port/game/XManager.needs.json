@@ -1,0 +1,9 @@
+[
+ {"unit": "XGui", "decl": "TXBaseControl = class: procedure Sub_0076FD10; procedure Sub_0076FEFC; procedure Sub_007704C8; procedure Sub_0076BF8C(Sender: TObject; Shift: TShiftState; WheelDelta: Integer; MousePos: TPoint); procedure Sub_0076E864(var Key: Word; Shift: TShiftState); procedure Sub_0076EABC(var Key: Word; Shift: TShiftState);", "why": "TXGameManager reset (0x741258), update count (0x7425E0), wheel (0x741B50), key down/up (0x741C18/0x741C54)"},
+ {"unit": "XRenderer", "decl": "TXRenderTree public fields FTerrain (+B4), FCameras (+BC), FSelectionBrush: TXSelectionBrush (+C8), FArrowBrush (+F0), FStretchBrush: TXStretchBrush (+138)", "why": "TXGameManager getters 0x7406DC..0x742070"},
+ {"unit": "XRenderer (or the selection brush unit)", "decl": "TXSelectionBrush: procedure Sub_00511668; virtual slot +$38 named Sub_VMT38(A: Boolean)", "why": "0x741258 and 0x742628"},
+ {"unit": "XPicked", "decl": "constructor TXPickedObjects.Create(AProject: TObject) (0x75DF3C; TXPickedGameObjects 0x75E52C); procedure Sub_0075E0FC (clear); FEnableEvent (+13) public", "why": "TXEditManager/TXGameManager Create and reset"},
+ {"unit": "XCamera", "decl": "TXCamera fields FField0100 (+26C), FElasticDistance (+294), FField0230 (+31D), FField0139 (+330) public", "why": "SetPlayer, SetCameraControlMode, wheel zoom"},
+ {"unit": "XProject", "decl": "TXProject: FPlayers (+60), FMouseX (+94), FMouseY (+98) public; Sub_00716420 public", "why": "0x7413E8/0x741438, GetPlayers"},
+ {"unit": "GameUnit214", "decl": "procedure Sub_005A2464(Key: Word); procedure Sub_005A24B4(Key: Word); (methods of the object at 0x5A2184: key down/up state)", "why": "0x741C18/0x741C54 (called with EAX = the global at 0x5A2184; adapt if it is a class method)"}
+]

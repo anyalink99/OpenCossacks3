@@ -40,7 +40,7 @@ type
     constructor Create(AOwner: TComponent); override;                            { 0x5A6ECC }
     destructor Destroy; override;                                                { 0x5A6F30 }
     procedure Assign(Source: TPersistent); override;                             { 0x5A7524 }
-    procedure DoProgress(const progressTime: TProgressTimes); override;          { 0x5A7A74 }
+    procedure Sub_00890850(const progressTime: TProgressTimes); override;          { 0x5A7A74 }
     procedure Sub_00869254(var rci: TRenderContextInfo); override;               { 0x5A730C render }
     procedure Sub_008688B8(Stream: TStream); override;                           { 0x5A75C4 load from stream }
     procedure Sub_00868D54(Stream: TStream); override;                           { 0x5A780C save to stream }
@@ -379,7 +379,7 @@ begin
 end;
 
 { 0x5A7A74: the caret blinks every 0.5 s while the control is focused }
-procedure TXEditControl.DoProgress(const progressTime: TProgressTimes);
+procedure TXEditControl.Sub_00890850(const progressTime: TProgressTimes);
 begin
   if Sub_0086A1CC then
   begin
@@ -390,7 +390,7 @@ begin
       G00903F94 := 0.5;
     end;
   end;
-  inherited DoProgress(progressTime);
+  inherited Sub_00890850(progressTime);
 end;
 
 { 0x5A7ACC }

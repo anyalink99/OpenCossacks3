@@ -10227,7 +10227,7 @@ begin
   if GameObject <> nil then
   begin
     pt := Sub_00705944.Project.Cadencer.dep_0050B6D4;
-    GameObject.DoProgress(pt);
+    GameObject.Sub_00890850(pt);   { slot 12 }
   end;
 end;
 

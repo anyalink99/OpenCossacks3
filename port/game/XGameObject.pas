@@ -11,7 +11,7 @@ unit XGameObject;
 interface
 
 uses
-  Classes, SysUtils, OC3Random, OSWVectorTypes, OSWMisc, OSWScene, XCollisionMask, XLODProxyActor, XProperty,
+  Classes, SysUtils, OC3Random, OSWVectorTypes, OSWMisc, OSWTexture, OSWScene, XCollisionMask, XLODProxyActor, XProperty,
   XShaderLOD, XAnimation, XStateMachine, XStateMachineLibrary;
 
 type
@@ -159,6 +159,7 @@ type
     procedure Sub_007C74AC(Index: Integer);
     function Sub_007C74C8: AnsiString;
     procedure Sub_007C74E8(const AName: AnsiString);
+    procedure Sub_007C74E8_Apply(AItem: TObject);
     procedure Sub_007C75C8(Index: Integer);
     function Sub_007C76A8: TObject;
     procedure Sub_007C76B8(AActor: TObject);
@@ -458,7 +459,8 @@ var
 implementation
 
 uses
-  Math, OSWGeometry, XPlayer, XGroup, XProject, XSpacePartition, XDecal, XRace;
+  Math, OSWGeometry, OSWCadencer, ValueReader, XPlayer, XGroup, XProject, XSpacePartition, XDecal, XRace, XTrackPoint,
+  XLightShader, XObjectCollection, XLODActor, XDateTimeManager, XLODActorLibrary, XBaseActor, XResource, OSWVectorFileObjects, XTerrain, XMaterialLibraryInterface, OSWSound, XTerrainData, XCliff, XCollisionInertia;
 
 function Sub_007C32EC(A0: TXGameObject): TXStateMachine; begin Result := A0.Sub_007C32EC; end;
 function Sub_007C3328(A0: TXGameObject): Boolean; begin Result := A0.Sub_007C3328; end;
@@ -863,7 +865,7 @@ var
   SM: TXStateMachine;
 begin
   SM := FObjectData.StateMachineProperty.StateMachine;
-  SM.FOwner := Self;
+  SM.FField0842 := Self;
   SM.Sub_00863984;
 end;
 
@@ -872,7 +874,7 @@ var
   SM: TXStateMachine;
 begin
   SM := FObjectData.StateMachineProperty.StateMachine;
-  SM.FOwner := Self;
+  SM.FField0842 := Self;
   SM.Sub_008639CC;
 end;
 
@@ -882,8 +884,29 @@ begin
 end;
 
 procedure TXGameObject.Sub_007C4BD4(const ProgressTime: TProgressTimes);
+var
+  L: Single;
 begin
-  // PORT: body missing — 0x7C4BD4 (234 bytes, DoProgress) is absent from the recovery; disassemble
+  { written from the disassembly (the recovery has no body) }
+  if FActive and (ProgressTime.newTime > FField0418) then
+  begin
+    if FObjectData.StateMachineProperty.Active and (Ord(FObjectData.StateMachineProperty.ProgressOption) <> 3) then
+    begin
+      // 0x872CE4/0x872DBC: interval factor (Single) * (deltaTime * 1000), x87 extended, / interval + accumulator
+      FField0801 := Sub_00872CE4.GetCurrentIntervalFactor * (ProgressTime.deltaTime * 1000) / Sub_007C3384 + FField0801;
+      if FField0801 > 1 then
+      begin
+        L := Sub_004A69FC(FField0801);
+        Sub_007C4F50(ProgressTime);
+        FField0801 := L;
+      end;
+    end;
+    FField0379 := False;
+    Sub_007C4EEC(ProgressTime, False);
+    Sub_004CBB74(ProgressTime);
+    FField0418 := ProgressTime.newTime;
+    FActor.Sub_00890850(ProgressTime);
+  end;
 end;
 
 procedure TXGameObject.Sub_007C4CC8(const ProgressTime: TProgressTimes);
@@ -894,8 +917,8 @@ begin
   begin
     if FObjectData.StateMachineProperty.Active then
     begin
-      // PORT: factor 1 stands for XDateTimeManager.Sub_00872CE4.GetCurrentIntervalFactor (0x872DBC)
-      FField0801 := 1 * (ProgressTime.deltaTime * 1000) / Sub_007C3384 + FField0801;
+      // 0x872CE4/0x872DBC: interval factor (Single) * (deltaTime * 1000), x87 extended, / interval + accumulator
+      FField0801 := Sub_00872CE4.GetCurrentIntervalFactor * (ProgressTime.deltaTime * 1000) / Sub_007C3384 + FField0801;
       if FField0801 > 1 then
       begin
         L := Sub_004A69FC(FField0801);
@@ -919,8 +942,8 @@ begin
   begin
     if FObjectData.StateMachineProperty.Active and (Ord(FObjectData.StateMachineProperty.ProgressOption) <> 3) then
     begin
-      // PORT: factor 1 stands for XDateTimeManager.Sub_00872CE4.GetCurrentIntervalFactor (0x872DBC)
-      FField0801 := 1 * (ProgressTime.deltaTime * 1000) / Sub_007C3384 + FField0801;
+      // 0x872CE4/0x872DBC: interval factor (Single) * (deltaTime * 1000), x87 extended, / interval + accumulator
+      FField0801 := Sub_00872CE4.GetCurrentIntervalFactor * (ProgressTime.deltaTime * 1000) / Sub_007C3384 + FField0801;
       if FField0801 > 1 then
       begin
         L := Sub_004A69FC(FField0801);
@@ -977,15 +1000,34 @@ begin
 end;
 
 function TXGameObject.Sub_004CA6AC: TAABB;
+{ 0x7C4F98: the actor box merged with the children boxes (each in its parent space), then through the own matrix }
+var
+  I: Integer;
+  B: TAABB;
 begin
-  // PORT: body pending — 0x7C4F98: actor box (Sub_00569BAC) merged with the children boxes
-  Result := inherited Sub_004CA6AC;
+  FActor.Sub_00569BAC(Result.Min, Result.Max);
+  for I := 1 to Sub_004C9D90 - 1 do
+  begin
+    B := Sub_004C9D70(I).Sub_004CA740;
+    Sub_004C4F4C(B, Sub_004C9D70(I).Sub_004CC288^);
+    Sub_004C4DD8(Result, B);
+  end;
+  Sub_004C50E8(Result, Sub_004CC288^);
 end;
 
 function TXGameObject.Sub_004CA740: TAABB;
+{ 0x7C501C: as Sub_004CA6AC without the final transform }
+var
+  I: Integer;
+  B: TAABB;
 begin
-  // PORT: body pending — 0x7C501C
-  Result := inherited Sub_004CA740;
+  FActor.Sub_00569BAC(Result.Min, Result.Max);
+  for I := 1 to Sub_004C9D90 - 1 do
+  begin
+    B := Sub_004C9D70(I).Sub_004CA740;
+    Sub_004C4F4C(B, Sub_004C9D70(I).Sub_004CC288^);
+    Sub_004C4DD8(Result, B);
+  end;
 end;
 
 function TXGameObject.Sub_004C99EC: Boolean;
@@ -1044,15 +1086,39 @@ begin
 end;
 
 function TXGameObject.Sub_007C5238(const AName, ARace: AnsiString; A1, A2, A3, A4, A5, A6, A7: TXBaseProperty): TXGameObject;
+{ 0x7C5238: new child object from race ARace / object item AName, owned by this object's player }
+var
+  Race: TXRace;
+  Item: TXObjectItem;
 begin
-  // PORT: body pending — 0x7C5238: child object from race ARace / object AName (needs XObjectCollection)
   Result := nil;
+  if not Sub_007C32D4 then Exit;
+  Race := Project.GetRaces.Sub_00572DF0(ARace);
+  if Race = nil then Exit;
+  Item := Race.Sub_00572B04(AName);
+  if Item = nil then Exit;
+  Result := TXGameObject(Sub_004C9EE4(TXGameObject));
+  Result.Sub_007C76B8(Item.GetLODActor);
+  Result.Sub_007C7300(FOwnerPlayer);
+  Result.Sub_007C6E28(Item.GetProperties, NullVector, A1, A2, A3, A4, A5, A6, A7);
 end;
 
 function TXGameObject.Sub_007C52E4(const AName, ARace: AnsiString): TXGameObject;
+{ 0x7C52E4: as Sub_007C5238 without the check and the properties; the player field is copied directly.
+  PORT: when race or item is missing the native result is the caller's EDI (uninitialised); nil here }
+var
+  Race: TXRace;
+  Item: TXObjectItem;
 begin
-  // PORT: body pending — 0x7C52E4 (needs XObjectCollection TXObjectItem.GetLODActor/GetProperties)
   Result := nil;
+  Race := Project.GetRaces.Sub_00572DF0(ARace);
+  if Race = nil then Exit;
+  Item := Race.Sub_00572B04(AName);
+  if Item = nil then Exit;
+  Result := TXGameObject(Sub_004C9EE4(TXGameObject));
+  Result.Sub_007C76B8(Item.GetLODActor);
+  Result.FOwnerPlayer := FOwnerPlayer;
+  Result.Sub_007C6E28(Item.GetProperties, NullVector, nil, nil, nil, nil, nil, nil, nil);
 end;
 
 procedure TXGameObject.Sub_007C5368(P: TXActorProperty);
@@ -1194,7 +1260,7 @@ begin
   else
     S := P.DefaultDecalName;
   FDecal := G_008FA508.GetDecalManager.Sub_0080C728(G_008FA508.GetSpacePartition, S);
-  // PORT: 0x7C5D50: FDecal +$0C := Self (owner object of the decal)
+  FDecal.Tag := PtrInt(Self);  // 0x7C5D50: owner object of the decal (TComponent +$0C)
   Sub_004CB948(Position);
 end;
 
@@ -1261,8 +1327,24 @@ begin
 end;
 
 procedure TXGameObject.Sub_007C5F54(P: TXSoundProperty);
+{ 0x7C5F54: the sound emitter of the object (id -1) set from the sound property and started }
+var
+  Lib: TObject;
+  E: TOSWBSoundEmitter;
 begin
-  // PORT: body pending — 0x7C5F54: sound source (OSWSound Sub_005149B0, XSoundLibrary)
+  if (Length(P.SoundLibraryName) > 0) and (Length(P.SoundSourceName) > 0) then
+  begin
+    Lib := Sub_007CCE28;
+    if Lib = nil then Exit;
+    E := Sub_005149B0(-1, Self);
+    E.FSource.SoundLibrary := TOSWSoundLibrary(Lib);
+    E.FSource.SoundName := P.SoundSourceName;
+    if E.FSource.Sub_005151E8 <> nil then
+      E.FSource.Assign(E.FSource.Sub_005151E8);   // virtual +$08 (TPersistent.Assign)
+    E.FSource.VolumeRadius := P.SoundRadius;
+    E.FSource.Volume := P.SoundVolume;
+    E.Sub_00516B70(True, False, 0);
+  end;
 end;
 
 procedure TXGameObject.Sub_007C5FE8(P: TXPFXProperty);
@@ -1278,8 +1360,23 @@ begin
 end;
 
 procedure TXGameObject.Sub_007C63F0(P: TXSelectionProperty);
+{ 0x7C63F0: links the selection material to the material library interface named by the property (once) }
+var
+  Item: TXMaterialLibraryInterfaceItem;
 begin
-  // PORT: body pending — 0x7C63F0: selection material (XMaterialLibraryInterface)
+  if (P.Material.MaterialLibrary = nil) and (Length(P.MaterialLibraryName) > 0) and (Length(P.MaterialName) > 0) then
+  begin
+    // Project.Resource (+50) .FMaterialLibraryInterfaceCollection (+98)
+    Item := TXMaterialLibraryInterfaceCollection(Project.Resource.FMaterialLibraryInterfaceCollection).Sub_008714F4(
+      P.MaterialLibraryName);
+    if Item <> nil then
+    begin
+      if not Item.MaterialLibraryInterfaceLoaded then
+        Item.MaterialLibraryInterfaceLoaded := True;
+      P.Material.MaterialLibrary := Item.FMaterialLibraryInterface.MaterialLibrary;
+      P.Material.LibMaterialName := P.MaterialName;
+    end;
+  end;
 end;
 
 procedure TXGameObject.Sub_007C6464(P: TXCollisionMeshProperty);
@@ -1510,19 +1607,51 @@ end;
 
 function TXGameObject.Sub_007C74C8: AnsiString;
 begin
-  // PORT: 0x7C74C8 reads the AnsiString at +$174 of the master LOD actor (XLODActor)
-  Result := '';
+  Result := FActor.FMasterObject.FLibActorName;
+end;
+
+{ 0x7C74E8 / 0x7C75C8 share the tail: switch the master actor to the library item's LOD actor and carry the proxy
+  state (material index, current frame, blend frame, frame delta, animation mode) over to it }
+procedure TXGameObject.Sub_007C74E8_Apply(AItem: TObject);
+var
+  Item: TXLODActorLibItem;
+begin
+  Item := TXLODActorLibItem(AItem);
+  if not Item.LODActorLoaded then
+    Item.LODActorLoaded := True;
+  FActor.Sub_00568820;
+  Sub_007C76B8(Item.LODActor);
+  TXLODActor(Sub_007C76A8).MaterialIndex := FActor.FMaterialIndex;
+  TXLODActor(Sub_007C76A8).CurrentFrame := FActor.FCurrentFrame;
+  TXLODActor(Sub_007C76A8).CurrentFrameBlend := FActor.FField0959;
+  TXLODActor(Sub_007C76A8).CurrentFrameDelta := FActor.FFrameDelta;
+  TXLODActor(Sub_007C76A8).AnimationMode := TActorAnimationMode(FActor.FAnimationMode);
+  Sub_007CED34;
 end;
 
 procedure TXGameObject.Sub_007C74E8(const AName: AnsiString);
+var
+  Lib: TXLODActorLibrary;
+  Item: TXLODActorLibItem;
 begin
-  // PORT: body pending — 0x7C74E8: LOD actor by name from the project's library (XLODActorLibrary Sub_00567E5C,
-  // XBaseActor SetMaterialIndex/SetCurrentFrame)
+  // Project.Resource (+50) .FLODActorLibrary (+A0)
+  Lib := TXLODActorLibrary(Project.Resource.FLODActorLibrary);
+  if Lib = nil then Exit;
+  Item := Lib.Sub_00567E5C(AName);
+  if Item = nil then Exit;
+  Sub_007C74E8_Apply(Item);
 end;
 
 procedure TXGameObject.Sub_007C75C8(Index: Integer);
+var
+  Lib: TXLODActorLibrary;
+  Item: TXLODActorLibItem;
 begin
-  // PORT: body pending — 0x7C75C8: as Sub_007C74E8 by index (XLODActorLibrary Sub_00567E34)
+  Lib := TXLODActorLibrary(Project.Resource.FLODActorLibrary);
+  if Lib = nil then Exit;
+  Item := Lib.Sub_00567E34(Index);
+  if Item = nil then Exit;
+  Sub_007C74E8_Apply(Item);
 end;
 
 function TXGameObject.Sub_007C76A8: TObject;
@@ -1534,7 +1663,7 @@ procedure TXGameObject.Sub_007C76B8(AActor: TObject);
 begin
   FActor.FMasterObject := TXLODActor(AActor);
   // PORT: 0x7C76C4 tests bit 2 of the actor's object style (+3C) and includes/excludes it in Self
-  if 2 in TXLODActor(AActor).ObjectStyle then
+  if TOSWObjectStyle(2) in TXLODActor(AActor).ObjectStyle then
     Sub_004CC4E4(TOSWObjectStyle(2))
   else
     Sub_004CC4FC(TOSWObjectStyle(2));
@@ -1888,15 +2017,640 @@ begin
 end;
 
 function TXGameObject.Sub_007C81A4(Stream: TStream): Boolean;
+{ 0x7C81A4: load of a saved game object (save-game format; the writer is Sub_007C965C). Reads in the native order;
+  locals start at 0 like the native frame (49 zeroed dword pairs), the six state bytes start at 4. }
+var
+  SName, SRace, SBase, S14, Kind, R20, R24, R28, R2C, R30, StateName, ActionName, SlotName, Alt, DecalName: AnsiString;
+  CRace, CBase, CName, Discard1, Discard2, S1, S2: AnsiString;
+  B19, B55, B56, B61, B6D, Loop, SubMode, ShowAx, Vis, BExt: Byte;
+  Discard8: Double;
+  I90, I94, Anim, Frame, OldFirst, OldLast, OldFrame, I74, I40, I48, Subtype, I7C, I80, I84, TimeIdx: Integer;
+  Count, I, Version, N, D: Integer;
+  Rate, Time: Single;
+  VDir, VPos, VScale, VUp, VDC, VF4: TAffineVector;
+  A9, B1, B2, B9, BA, C1, C2, C9, CA, CB, D1, D2, D9: Byte;
+  B0, B8, C0, C8, D0, D8: Single;
+  LoadedDU: TObject;
+  OldMaster: TXLODActor;
+  Obj, Child: TXGameObject;
+  Race: TXRace;
+  Item: TXObjectItem;
+  T, E1, E2: Extended;
+  Box: TXSpaceAABB;
+  CMP: TXCollisionMeshProperty;
 begin
-  // PORT: body pending — 0x7C81A4 (5284 bytes): load of a saved game object (save-file format); port field by
-  // field from the disassembly (the writer order is 0x7C965C)
-  Result := False;
+  Result := True;
+  if Stream = nil then Exit;
+  SName := ''; SRace := ''; SBase := ''; S14 := ''; Kind := ''; R20 := ''; R24 := ''; R28 := ''; R2C := ''; R30 := '';
+  B19 := 0; B55 := 0; B56 := 0; B61 := 0; B6D := 0; Loop := 0; SubMode := 0; ShowAx := 0; Vis := 0; BExt := 0;
+  Discard8 := 0; I90 := 0; I94 := 0; Anim := 0; Frame := 0; OldFirst := 0; OldLast := 0; OldFrame := 0; I74 := 0;
+  I40 := 0; I48 := 0; Subtype := 0; I7C := 0; I80 := 0; I84 := 0; TimeIdx := 0; Count := 0; Version := 0; N := 0;
+  Rate := 0; Time := 0;
+  FillChar(VDir, SizeOf(VDir), 0); VPos := VDir; VScale := VDir; VUp := VDir; VDC := VDir; VF4 := VDir;
+  B1 := 0; B9 := 0; C1 := 0; C9 := 0; CA := 0; D1 := 0; D9 := 0;
+  B0 := 0; B8 := 0; C0 := 0; C8 := 0; D0 := 0; D8 := 0;
+  Result := True;
+  A9 := 4; B2 := 4; BA := 4; C2 := 4; CB := 4; D2 := 4;
+  FField0165 := -1;
+  FField0166 := -1;
+  SName := Sub_00846A44(Stream);
+  SRace := Sub_00846A44(Stream);
+  SBase := Sub_00846A44(Stream);
+  S14 := Sub_00846A44(Stream);
+  Stream.Read(B19, 1);
+  if Sub_007C32EC <> nil then
+    Sub_007C32EC.Sub_00863780(Stream);
+  if FObjectData.Sub_00846754(FObjectData.CollisionMaskProperty) then
+    FCollisionData.SetMask(FObjectData.CollisionMaskProperty.Mask)
+  else
+    FCollisionData.SetMask(nil);
+  Stream.Read(Discard8, 8);                       // saved time delta: read and dropped
+  FField0418 := TOSWCadencer(FScene.FCadencer).CurrentTime;
+  Kind := Sub_00846A44(Stream);
+  FStateTargetObject := nil;
+  FField0408 := nil;
+  if SameText(Kind, PlayerObjectNames[0]) then
+  begin
+    R20 := Sub_00846A44(Stream);
+    R24 := Sub_00846A44(Stream);
+    R28 := Sub_00846A44(Stream);
+    R2C := Sub_00846A44(Stream);
+    if FOwnerPlayer <> nil then
+      TXPlayer(FOwnerPlayer).FPlayers.Sub_00790CB4(Self, 0, 0, 0, R20, R2C);
+  end
+  else if SameText(Kind, PlayerObjectNames[1]) then
+  begin
+    R30 := Sub_00846A44(Stream);
+    if FOwnerPlayer <> nil then
+      TXPlayer(FOwnerPlayer).FPlayers.Sub_00790CB4(Self, 1, 0, 0, R30, '');
+  end
+  else if SameText(Kind, PlayerObjectNames[2]) then
+  begin
+    R20 := Sub_00846A44(Stream);
+    if FOwnerPlayer <> nil then
+      TXPlayer(FOwnerPlayer).FPlayers.Sub_00790CB4(Self, 2, 0, 0, R20, '');
+  end
+  else if SameText(Kind, PlayerObjectNames[3]) then
+  begin
+    Stream.Read(I90, 4);
+    Stream.Read(I94, 4);
+    if FOwnerPlayer <> nil then
+      TXPlayer(FOwnerPlayer).FPlayers.Sub_00790CB4(Self, 3, I90, I94, '', '');
+  end
+  else if SameText(Kind, PlayerObjectNames[4]) then
+  begin
+    Stream.Read(I90, 4);
+    if FOwnerPlayer <> nil then
+      TXPlayer(FOwnerPlayer).FPlayers.Sub_00790CB4(Self, 4, I90, 0, '', '');
+  end
+  else if SameText(Kind, PlayerObjectNames[5]) then
+  begin
+    Stream.Read(I90, 4);
+    if FOwnerPlayer <> nil then
+      TXPlayer(FOwnerPlayer).FPlayers.Sub_00790CB4(Self, 5, I90, 0, '', '');
+  end
+  else if SameText(Kind, PlayerObjectNames[6]) then
+  begin
+    Stream.Read(I90, 4);
+    if FOwnerPlayer <> nil then
+      TXPlayer(FOwnerPlayer).FPlayers.Sub_00790CB4(Self, 6, I90, 0, '', '');
+  end;
+
+  Stream.Read(FStateTargetPosition, 12);
+  Stream.Read(FField0801, 4);
+  Stream.Read(FPicked, 1);
+  FPicked := False;
+  StateName := Sub_00846A44(Stream);
+  Stream.Read(Anim, 4);
+  Stream.Read(Frame, 4);
+  Stream.Read(B55, 1);
+  Stream.Read(B56, 1);
+  Stream.Read(OldFirst, 4);
+  Stream.Read(OldLast, 4);
+  Stream.Read(B61, 1);
+  Stream.Read(OldFrame, 4);
+  Stream.Read(Rate, 4);
+  Stream.Read(B6D, 1);
+  Stream.Read(I74, 4);
+  Stream.Read(Loop, 1);
+  ActionName := Sub_00846A44(Stream);
+  Stream.Read(I40, 4);
+  SlotName := Sub_00846A44(Stream);
+  Stream.Read(I48, 4);
+  Stream.Read(SubMode, 1);
+  Stream.Read(Subtype, 4);
+  Stream.Read(I7C, 4);
+  Stream.Read(I80, 4);
+  Stream.Read(I84, 4);
+  Alt := Sub_00846A44(Stream);
+  Stream.Read(VDir, 12);
+  Stream.Read(I90, 4);
+  if (Project.GetSpacePartition <> nil) and (I90 <> FUniqueID) then
+    Project.GetSpacePartition.MoveGameObject(Self, I90);
+  Stream.Read(VPos, 12);
+  Stream.Read(Time, 4);
+  Stream.Read(VScale, 12);
+  Stream.Read(ShowAx, 1);
+  Stream.Read(TimeIdx, 4);
+  Stream.Read(VUp, 12);
+  Stream.Read(Vis, 1);
+  Stream.Read(VDC, 12);
+  Stream.Read(VF4, 12);
+  FAnimationController.Sub_0086FD34(Stream);
+  DecalName := Sub_00846A44(Stream);
+  if (DecalName <> '') and (DecalName <> 'null') then
+  begin
+    if FDecal = nil then
+    begin
+      FDecal := Project.GetDecalManager.Sub_0080C728(Project.GetSpacePartition, DecalName);
+      FDecal.Tag := PtrInt(Self);                  // owner object of the decal (TComponent +$0C)
+      DecalName := TXDecal(FDecal).Name;
+    end;
+    TXDecal(FDecal).Sub_0080B358(Stream);
+    TXDecal(FDecal).Name := DecalName;
+  end;
+  FCollisionData.Sub_0084DC1C(Stream);
+  TXTrackPoint(FField0495).Sub_007D4DD4(Stream);
+  Stream.Read(A9, 1); Stream.Read(B0, 4); Stream.Read(B1, 1); Stream.Read(B2, 1);
+  Stream.Read(B8, 4); Stream.Read(B9, 1); Stream.Read(BA, 1); Stream.Read(C0, 4);
+  Stream.Read(C1, 1); Stream.Read(C2, 1); Stream.Read(C8, 4); Stream.Read(CA, 1);
+  Stream.Read(C9, 1); Stream.Read(CB, 1); Stream.Read(D0, 4); Stream.Read(D1, 1);
+  Stream.Read(D2, 1); Stream.Read(D8, 4); Stream.Read(D9, 1);
+  if not FObjectData.Sub_00846754(FObjectData.CollisionMeshProperty) then
+  begin
+    Discard1 := Sub_00846A44(Stream);
+    Discard2 := Sub_00846A44(Stream);
+  end
+  else
+  begin
+    S1 := Sub_00846A44(Stream);
+    Sub_007CE44C(S1);
+    S2 := Sub_00846A44(Stream);
+    Sub_007CE4CC(S2);
+  end;
+  if FTagObject is TXSpaceChild then
+  begin
+    TXSpaceChild(FTagObject).LoadFromStream(Stream);
+    CMP := FObjectData.CollisionMeshProperty;
+    if FObjectData.Sub_00846754(CMP) and CMP.Detection and CMP.CIEnabled and not CMP.CIMovable and FField0169 then
+    begin
+      TXSpaceChild(FTagObject).SetBoundingMode(FObjectData.CollisionMeshProperty.BoundingMode);
+      TXSpaceChild(FTagObject).SetBoundingData(FObjectData.CollisionMeshProperty.BoundingData);
+      TXSpaceChild(FTagObject).SetBoundingSpace(FObjectData.CollisionMeshProperty.BoundingSpace);
+      Box.Min := FObjectData.CollisionMeshProperty.CustomBoundingAABBMin;   // native passes the address of +$18
+      Box.Max := FObjectData.CollisionMeshProperty.CustomBoundingAABBMax;
+      TXSpaceChild(FTagObject).SetBox(Box);
+      TXSpaceChild(FTagObject).SetRadius(FObjectData.CollisionMeshProperty.CustomBoundingSphere);
+      TXSpaceChild(FTagObject).SetEnabled(FObjectData.CollisionMeshProperty.Detection);
+      TXSpaceChild(FTagObject).ContactMargin := FObjectData.CollisionMeshProperty.UncollideDelta;
+      TXSpaceChild(FTagObject).SetCustomBoxAndRefresh(FObjectData.CollisionMeshProperty.UseCustAABBinSP);
+      TXSpaceChild(FTagObject).SetCameraCollision(FObjectData.CollisionMeshProperty.UseCameraCollision);
+      TXSpaceChild(FTagObject).SetBypassCull(FObjectData.CollisionMeshProperty.UseNoSPCull);
+      TXSpaceChild(FTagObject).SetCustomTransform(FObjectData.CollisionMeshProperty.UseCustTransformed);
+    end;
+  end;
+  Stream.Read(FField0808, 4);
+  Stream.Read(FField0638, 4);
+  Stream.Read(FField0799, 1);
+  Stream.Read(FCollidedTag, 4);
+  LoadedDU := nil;
+  Stream.Read(I90, 4);
+  if I90 = 1 then
+  begin
+    LoadedDU := TXDynamicUniforms.Create(True);
+    TXDynamicUniforms(LoadedDU).Sub_00859004(Stream);
+  end;
+  Stream.Read(Version, 4);
+  if Version >= 1 then
+  begin
+    Stream.Read(FField0741, 1);
+    if FField0741 then
+      Sub_007C39A0;
+  end;
+  if Version >= 2 then
+  begin
+    Stream.Read(BExt, 1);
+    Sub_004C9DF0(Boolean(BExt));
+    Stream.Read(BExt, 1);
+    Sub_004C9E38(Boolean(BExt));
+  end;
+  if Version >= 4 then
+    Stream.Read(FField0794, 4);
+
+  Sub_007C7D84(SName);
+  Sub_007C7ED8(Boolean(B19));
+  if (Alt <> '') and not SameText(Sub_007C74C8, Alt) then
+  begin
+    OldMaster := FActor.FMasterObject;
+    Sub_007C74E8(Alt);
+    if FActor.FMasterObject.FLODLevel <> OldMaster.FLODLevel then
+      Sub_007CFA9C(FActor);
+  end;
+  if FActor.FMasterObject.GetActorCount - 1 < Anim then
+    Anim := 0;
+  Sub_007C74AC(Anim);
+  if FActor.FMasterObject.Sub_005658F4(Anim).Sub_00562434 - 1 < Frame then
+    Frame := 0;
+  Sub_007C76DC(Frame);
+  Sub_007C776C(Rate);
+  Sub_007C7794(Loop);
+  FActor.FField0959 := -1;
+  FActor.FLastFrame := -1;
+  if FActive and (Sub_007C32EC <> nil) then
+  begin
+    I94 := FObjectData.StateMachineProperty.InLoadStateIndex;
+    if I94 >= 0 then
+    begin
+      I90 := Sub_007C32EC.FField0198;
+      Sub_007CA374(I94);
+      Sub_007C32EC.Sub_00863AF4(I90);
+    end;
+  end;
+
+  Stream.Read(Count, 4);
+  for I := 0 to Count - 1 do
+  begin
+    CRace := Sub_00846A44(Stream);
+    CBase := Sub_00846A44(Stream);
+    CName := Sub_00846A44(Stream);
+    if not FField0741 then
+      Obj := Sub_007CCC28(CRace, CBase, False)
+    else
+      Obj := nil;
+    if Obj <> nil then
+      Result := Obj.Sub_007C81A4(Stream)
+    else
+    begin
+      Race := Project.GetRaces.Sub_00572DF0(CRace);
+      if Race <> nil then
+      begin
+        Item := Race.Sub_00572B04(CBase);
+        if Item <> nil then
+        begin
+          Obj := TXGameObject(Sub_004C9EE4(TXGameObject));
+          Obj.Sub_007C76B8(Item.GetLODActor);
+          Obj.Sub_007C7300(FOwnerPlayer);
+          Obj.Sub_007C6E28(Item.GetProperties, NullVector, nil, nil, nil, nil, nil, nil, nil);
+          Result := Obj.Sub_007C81A4(Stream);
+        end;
+      end;
+      if Obj = nil then
+        Result := False;
+      if not Result then
+        Break;
+    end;
+  end;
+
+  if (Version >= 2) and FObjectData.Sub_00846754(FObjectData.PFXProperty) then
+  begin
+    if FObjectData.PFXProperty.BehavioursStored then
+    begin
+      Stream.Read(I90, 4);
+      if I90 > 0 then Sub_004C9BD8(Stream);
+    end;
+    if FObjectData.PFXProperty.EffectsStored then
+    begin
+      Stream.Read(I90, 4);
+      if I90 > 0 then Sub_004C9C90(Stream);
+    end;
+  end;
+  if Time > 0 then
+    TXPlayer(FOwnerPlayer).Sub_0078F698(Self, TimeIdx - 1, Time);
+  Sub_007C804C(ActionName, Sub_007CBE88 = 2, False);
+  if FActor.FMasterObject.GetActorCount - 1 < Anim then
+  begin
+    Anim := 0;
+    Sub_007C74AC(Anim);
+  end;
+  if FActor.FMasterObject.Sub_005658F4(Anim).Sub_00562434 - 1 < Frame then
+    Frame := 0;
+  Sub_007C76DC(Frame);
+  if OldLast > OldFirst then
+  begin
+    // x87: fild (Last-First); fild (OldFrame-OldFirst); fild (OldLast-OldFirst); fdivp; fmulp -> Extended
+    N := Sub_007C770C - Sub_007C76EC;
+    D := OldFrame - OldFirst;
+    E1 := N;
+    E2 := D;
+    T := OldLast - OldFirst;
+    T := E1 * (E2 / T);
+    Sub_007C773C(Sub_004A698C(Sub_007C76EC + T));
+  end
+  else
+    Sub_007C773C(OldFrame);
+  if FActive and (Sub_007C770C - Sub_007C76EC > 0) and (FActor.FAnimationMode = 0) then
+    for I := 0 to Sub_004C9D90 - 1 do
+      if Sub_004C9D70(I) is TXGameObject then
+      begin
+        Child := TXGameObject(Sub_004C9D70(I));
+        if Child.FObjectData.MainProperty.StaticObject and
+           Child.FObjectData.Sub_00846754(Child.FObjectData.FrameAnimationProperty) and
+           (Ord(Child.FObjectData.FrameAnimationProperty.FrameAnimationSynchronizeOption) = 2) and
+           (Child.Sub_007C770C - Child.Sub_007C76EC > 0) then
+        begin
+          E1 := Child.Sub_007C770C - Child.Sub_007C76EC;
+          E2 := Sub_007C772C - Sub_007C76EC;
+          T := Sub_007C770C - Sub_007C76EC;
+          Child.Sub_007C773C(Sub_004A698C(E1 * (E2 / T)) + Child.Sub_007C76EC);
+        end;
+      end;
+  if FActor.Sub_00568C70 <> nil then
+  begin
+    I90 := FActor.Sub_00568C70.Materials.Sub_004F0DB4(SlotName);
+    if (I90 >= 0) and (FActor.Sub_00568C70.Materials.Count > I90) then
+      Sub_007C7CE4(I90);
+  end;
+  SetShowAxes(Boolean(ShowAx));
+  SetVisible(Boolean(Vis));
+  FDirection.Sub_00890C7C(VDir);
+  FUp.Sub_00890C7C(VUp);
+  FPosition.Sub_00890C7C(VPos);
+  FScaling.Sub_00890C7C(VScale);
+  FField0432[0] := VF4[0];
+  FField0432[1] := VF4[1];
+  FField0432[2] := VF4[2];
+  FField0433[0] := VDC[0];
+  FField0433[1] := VDC[1];
+  FField0433[2] := VDC[2];
+  if SubMode > 0 then
+  begin
+    Sub_007C3394(Subtype);
+    Sub_007C3338(SubMode = 1);
+  end;
+  if FActive then
+    Sub_007CA8D8;
+  Sub_004CB948(FDirection);                       // virtual slot +$A4 (CoordinateChanged)
+  Sub_004CB948(FPosition);
+  Sub_007CED34;
+  if (DynamicUniforms <> nil) and (LoadedDU <> nil) then
+  begin
+    TXDynamicUniforms(DynamicUniforms).Sub_00858ECC(TXDynamicUniforms(LoadedDU));
+    LoadedDU.Free;
+  end
+  else if LoadedDU <> nil then
+    LoadedDU.Free;
+  if FActive then
+    Sub_007CE88C;
+  if FObjectData.Sub_00846754(FObjectData.CollisionMeshProperty) and
+     not FObjectData.Sub_00846764(FObjectData.CollisionMeshProperty) then
+  begin
+    Sub_007D02A8(A9); Sub_007D02D0(B0); Sub_007D02FC(Boolean(B1)); Sub_007D031C(B2);
+    Sub_007D0344(B8); Sub_007D0370(Boolean(B9)); Sub_007D0390(BA); Sub_007D03B8(C0);
+    Sub_007D03E4(Boolean(C1)); Sub_007D0404(C2); Sub_007D042C(C8); Sub_007D0458(Boolean(CA));
+    Sub_007D0478(Boolean(C9)); Sub_007D0498(CB); Sub_007D04C0(D0); Sub_007D04EC(Boolean(D1));
+    Sub_007D050C(D2); Sub_007D0534(D8); Sub_007D0560(Boolean(D9));
+  end;
 end;
 
 procedure TXGameObject.Sub_007C965C(Stream: TStream);
+{ 0x7C965C: save of the game object (save-game format; the reader is Sub_007C81A4). All locals start at 0 like the
+  native frame (21 zeroed dwords). The two bytes after FLOD/FField0627 repeat the byte written after the four names. }
+var
+  TimeDelta: Double;
+  B, B1, Mode: Byte;
+  N, K, Count, Version, I: Integer;
+  X, Y, Z: Single;
+  Obj: TXGameObject;
+  Ref: TObject;
+  A31, A39, A3A, A41, A42, A49, A4A, A52, A51, A53, A59, A5A, A61: Byte;
+  F38, F40, F48, F50, F58, F60: Single;
 begin
-  // PORT: body pending — 0x7C965C (3195 bytes): save of the game object (save-file format, version 4)
+  if Stream = nil then Exit;
+  TimeDelta := 0; B := 0; Mode := 0; N := 0; K := 0; Count := 0; X := 0; Y := 0; Z := 0;
+  A31 := 0; A39 := 0; A3A := 0; A41 := 0; A42 := 0; A49 := 0; A4A := 0; A52 := 0; A51 := 0; A53 := 0; A59 := 0;
+  A5A := 0; A61 := 0; F38 := 0; F40 := 0; F48 := 0; F50 := 0; F58 := 0; F60 := 0;
+
+  Sub_00846A88(Stream, Sub_007C7D48);
+  Sub_00846A88(Stream, Sub_007C7DB8);
+  Sub_00846A88(Stream, Sub_007C7DF4);
+  Sub_00846A88(Stream, Sub_007C7E58);
+  B := Byte(Sub_007C7EAC);
+  Stream.Write(B, 1);
+  if Sub_007C32EC <> nil then
+    Sub_007C32EC.Sub_00863620(Stream);
+  // scene cadencer (+$68) current time (+$50) minus the last progress time
+  TimeDelta := TOSWCadencer(FScene.FCadencer).CurrentTime - FField0418;
+  Stream.Write(TimeDelta, 8);
+
+  Ref := FStateTargetObject;
+  if Ref is TXGameObject then
+  begin
+    if TXGameObject(Ref).FUniqueID > 0 then
+    begin
+      Sub_00846A88(Stream, PlayerObjectNames[4]);
+      Stream.Write(TXGameObject(Ref).FUniqueID, 4);
+    end
+    else if TXGameObject(Ref).FOwnerPlayer <> nil then
+    begin
+      Sub_00846A88(Stream, PlayerObjectNames[3]);
+      N := TXPlayer(TXGameObject(FStateTargetObject).FOwnerPlayer).Sub_0078E2B0;
+      Stream.Write(N, 4);
+      Ref := FStateTargetObject;
+      N := TXPlayer(TXGameObject(Ref).FOwnerPlayer).Sub_0078EDF8(TXGameObject(Ref));
+      Stream.Write(N, 4);
+    end
+    else
+    begin
+      Sub_00846A88(Stream, PlayerObjectNames[0]);
+      Sub_00846A88(Stream, TXGameObject(FStateTargetObject).Sub_007C7E58);
+      Sub_00846A88(Stream, TXGameObject(FStateTargetObject).Sub_007C7DB8);
+      Sub_00846A88(Stream, TXGameObject(FStateTargetObject).Sub_007C7DF4);
+      Sub_00846A88(Stream, TXGameObject(FStateTargetObject).Sub_007C7D48);
+    end;
+  end
+  else if Ref is TXGroup then
+  begin
+    Sub_00846A88(Stream, PlayerObjectNames[5]);
+    N := TXGroup(FStateTargetObject).Sub_007B03C0;
+    Stream.Write(N, 4);
+  end
+  else if Ref is TXPlayer then
+  begin
+    Sub_00846A88(Stream, PlayerObjectNames[6]);
+    N := TXPlayer(FStateTargetObject).Sub_0078E2B0;
+    Stream.Write(N, 4);
+  end
+  else
+    Sub_00846A88(Stream, '');
+
+  Stream.Write(FStateTargetPosition, 12);
+  Stream.Write(FField0801, 4);
+  Stream.Write(FPicked, 1);
+  Sub_00846A88(Stream, Sub_007C7458);
+  Stream.Write(FActor.FLOD, 4);
+  Stream.Write(FActor.FField0627, 4);
+  Stream.Write(B, 1);
+  Stream.Write(B, 1);
+  Stream.Write(FActor.Member0012, 4);
+  Stream.Write(FActor.Member0011, 4);
+  B1 := Ord(FActor.FMasterObject.Reference);
+  Stream.Write(B1, 1);
+  Stream.Write(FActor.FCurrentFrame, 4);
+  Stream.Write(FActor.FFrameDelta, 4);
+  B1 := Ord(FActor.FMasterObject.FrameInterpolation);
+  Stream.Write(B1, 1);
+  K := FActor.FMasterObject.Interval;
+  Stream.Write(K, 4);
+  Stream.Write(FActor.FAnimationMode, 1);
+  Sub_00846A88(Stream, Sub_007C7898);
+  N := Sub_007C7AA0;
+  Stream.Write(N, 4);
+  if (FActor.Sub_00568C70 <> nil) and (FActor.FMaterialIndex >= 0) and
+     (FActor.Sub_00568C70.Materials.Count > FActor.FMaterialIndex) then
+    Sub_00846A88(Stream, Sub_007C7CA4)
+  else
+    Sub_00846A88(Stream, '');
+  N := Sub_007C7CD4;
+  Stream.Write(N, 4);
+
+  X := 0; Y := 0; Z := 0;
+  if FObjectData.StateMachineProperty <> nil then
+  begin
+    K := FObjectData.StateMachineProperty.Interval;
+    if FObjectData.StateMachineProperty.Active then Mode := 1 else Mode := 2;
+  end
+  else
+  begin
+    K := 0;
+    Mode := 0;
+  end;
+  Stream.Write(Mode, 1);
+  Stream.Write(K, 4);
+  Stream.Write(X, 4);
+  Stream.Write(Y, 4);
+  Stream.Write(Z, 4);
+  Sub_00846A88(Stream, Sub_007C74C8);
+
+  Stream.Write(FDirection.FCoords[0], 4);
+  Stream.Write(FDirection.FCoords[1], 4);
+  Stream.Write(FDirection.FCoords[2], 4);
+  Stream.Write(FUniqueID, 4);
+  Stream.Write(FPosition.FCoords[0], 4);
+  Stream.Write(FPosition.FCoords[1], 4);
+  Stream.Write(FPosition.FCoords[2], 4);
+  Stream.Write(FField0743, 4);
+  Stream.Write(FScaling.FCoords[0], 4);
+  Stream.Write(FScaling.FCoords[1], 4);
+  Stream.Write(FScaling.FCoords[2], 4);
+  B := Byte(FShowAxes);
+  Stream.Write(B, 1);
+  Stream.Write(FField0746, 4);
+  Stream.Write(FUp.FCoords[0], 4);
+  Stream.Write(FUp.FCoords[1], 4);
+  Stream.Write(FUp.FCoords[2], 4);
+  B := Byte(FVisible);
+  Stream.Write(B, 1);
+  Stream.Write(FField0433, 12);
+  Stream.Write(FField0432, 12);
+
+  FAnimationController.Sub_0086FE70(Stream);
+  if FDecal <> nil then
+  begin
+    Sub_00846A88(Stream, TXDecal(FDecal).Name);
+    TXDecal(FDecal).Sub_0080B5C0(Stream);
+  end
+  else
+    Sub_00846A88(Stream, '');
+  FCollisionData.Sub_0084DE08(Stream);
+  TXTrackPoint(FField0495).Sub_007D5494(Stream);
+
+  if FObjectData.Sub_00846754(FObjectData.CollisionMeshProperty) then
+  begin
+    A31 := Sub_007D0298;
+    F38 := Sub_007D02B8;
+    A39 := Byte(Sub_007D02EC);
+    A3A := Byte(Sub_007D030C);
+    F40 := Sub_007D032C;
+    A41 := Byte(Sub_007D0360);
+    A42 := Byte(Sub_007D0380);
+    F48 := Sub_007D03A0;
+    A49 := Byte(Sub_007D03D4);
+    A4A := Byte(Sub_007D03F4);
+    F50 := Sub_007D0414;
+    A52 := Byte(Sub_007D0448);
+    A51 := Byte(Sub_007D0468);
+    A53 := Byte(Sub_007D0488);
+    F58 := Sub_007D04A8;
+    A59 := Byte(Sub_007D04DC);
+    A5A := Byte(Sub_007D04FC);
+    F60 := Sub_007D051C;
+    A61 := Byte(Sub_007D0550);
+  end;
+  Stream.Write(A31, 1); Stream.Write(F38, 4); Stream.Write(A39, 1); Stream.Write(A3A, 1);
+  Stream.Write(F40, 4); Stream.Write(A41, 1); Stream.Write(A42, 1); Stream.Write(F48, 4);
+  Stream.Write(A49, 1); Stream.Write(A4A, 1); Stream.Write(F50, 4); Stream.Write(A52, 1);
+  Stream.Write(A51, 1); Stream.Write(A53, 1); Stream.Write(F58, 4); Stream.Write(A59, 1);
+  Stream.Write(A5A, 1); Stream.Write(F60, 4); Stream.Write(A61, 1);
+  if not FObjectData.Sub_00846754(FObjectData.CollisionMeshProperty) then
+  begin
+    Sub_00846A88(Stream, '');
+    Sub_00846A88(Stream, '');
+  end
+  else
+  begin
+    Sub_00846A88(Stream, Sub_007CE430);
+    Sub_00846A88(Stream, Sub_007CE4B0);
+  end;
+
+  if FTagObject is TXSpaceChild then
+    TXSpaceChild(FTagObject).SaveToStream(Stream);
+  Stream.Write(FField0808, 4);
+  Stream.Write(FField0638, 4);
+  Stream.Write(FField0799, 1);
+  Stream.Write(FCollidedTag, 4);
+  if DynamicUniforms <> nil then
+  begin
+    N := 1;
+    Stream.Write(N, 4);
+    TXDynamicUniforms(DynamicUniforms).Sub_00858FB0(Stream);
+  end
+  else
+  begin
+    N := 0;
+    Stream.Write(N, 4);
+  end;
+  Version := 4;
+  Stream.Write(Version, 4);
+  Stream.Write(FField0741, 1);
+  B := Byte(Sub_004C9DE8);
+  Stream.Write(B, 1);
+  B := Byte(Sub_004C9E30);
+  Stream.Write(B, 1);
+  Stream.Write(FField0794, 4);
+
+  Count := 0;
+  for I := 0 to Sub_004C9D90 - 1 do
+    if (Sub_004C9D70(I) is TXGameObject) and
+       not TXGameObject(Sub_004C9D70(I)).FObjectData.MainProperty.StaticObject then
+      Inc(Count);
+  Stream.Write(Count, 4);
+  if Count > 0 then
+    for I := 0 to Sub_004C9D90 - 1 do
+      if (Sub_004C9D70(I) is TXGameObject) and
+         not TXGameObject(Sub_004C9D70(I)).FObjectData.MainProperty.StaticObject then
+      begin
+        Obj := TXGameObject(Sub_004C9D70(I));
+        Sub_00846A88(Stream, Obj.Sub_007C7DF4);
+        Sub_00846A88(Stream, Obj.Sub_007C7DB8);
+        Sub_00846A88(Stream, Obj.Sub_007C7D48);
+        Obj.Sub_007C965C(Stream);
+      end;
+
+  if FObjectData.Sub_00846754(FObjectData.PFXProperty) then
+  begin
+    if FObjectData.PFXProperty.BehavioursStored then
+    begin
+      if Sub_004CC40C then Count := GetBehaviours.Count else Count := 0;
+      Stream.Write(Count, 4);
+      if Count > 0 then Sub_004C9B7C(Stream);
+    end;
+    if FObjectData.PFXProperty.EffectsStored then
+    begin
+      if Sub_004CC458 then Count := GetEffects.Count else Count := 0;
+      Stream.Write(Count, 4);
+      if Count > 0 then Sub_004C9C34(Stream);
+    end;
+  end;
 end;
 
 procedure TXGameObject.Sub_007CA2D8;
@@ -1943,7 +2697,7 @@ begin
     L0 := FField0746;
     Player(Self).Sub_0078F6D0(Self);
     FObjectData.StateMachineProperty.StateMachine.Sub_00863A54(L0 - 1);
-    FObjectData.StateMachineProperty.StateMachine.FOwner := Self;
+    FObjectData.StateMachineProperty.StateMachine.FField0842 := Self;
     FObjectData.StateMachineProperty.StateMachine.Sub_00863984;
   end;
   if Index < 0 then Exit;
@@ -1962,7 +2716,7 @@ begin
     Index := FField0746;
     Player(Self).Sub_0078F6D0(Self);
     FObjectData.StateMachineProperty.StateMachine.Sub_00863A54(Index - 1);
-    FObjectData.StateMachineProperty.StateMachine.FOwner := Self;
+    FObjectData.StateMachineProperty.StateMachine.FField0842 := Self;
     FObjectData.StateMachineProperty.StateMachine.Sub_00863984;
   end;
   Index := FObjectData.StateMachineProperty.StateMachine.Sub_00863C3C(AState);
@@ -2127,8 +2881,19 @@ begin
 end;
 
 procedure TXGameObject.Sub_007CAA80(ANotify: Boolean);
+{ 0x7CAA80: plateaus the terrain under the object (two plateau passes, ten smoothing passes); from the disassembly }
+var
+  S: Single;
+  I: Integer;
 begin
-  // PORT: body pending — 0x7CAA80: plateaus the terrain under the object (XTerrain Sub_0080F710/Sub_0080F848)
+  S := Sub_007CA8AC;
+  Project.GetTerrain.Sub_0080F710(Sub_004A6A5C(FPosition.FCoords[0]), -Sub_004A6A5C(FPosition.FCoords[2]), True,
+    Byte(Sub_004A6A5C(S)), False);
+  Project.GetTerrain.Sub_0080F710(Sub_004A6A5C(FPosition.FCoords[0]), -Sub_004A6A5C(FPosition.FCoords[2]), True,
+    Byte(Sub_004A6A5C(S)), True);
+  for I := 1 to 10 do
+    Project.GetTerrain.Sub_0080F848(Sub_004A6A5C(FPosition.FCoords[0]), -Sub_004A6A5C(FPosition.FCoords[2]), True,
+      Byte(Sub_004A6A5C(S) * 2));
   if Sub_007CA824 then Sub_007CBA68(ANotify);
 end;
 
@@ -2481,8 +3246,41 @@ begin
 end;
 
 procedure TXGameObject.Sub_007CCA84(const Pivot: TVector; Vertical, Horizontal: Single);
+{ 0x7CCA84: orbit of the object around Pivot (pitch Vertical, turn Horizontal, degrees); from the disassembly }
+const
+  { the native constants: Extended 0.001 at 0x7CCC0C, Single bits 0x3CCCCCCD (0.025) and 0x40477641 (Pi - 0.025) }
+  KMinAxis: Extended = 0.001;
+  KMinBits: Cardinal = $3CCCCCCD;
+  KMaxBits: Cardinal = $40477641;
+var
+  P: TVector;
+  Delta, Dir, Axis, T, R, U: TVector;
+  Radius, Angle, A: Single;
 begin
-  // PORT: body pending — 0x7CCA84 (391 bytes): orbit around Pivot (MoveAround)
+  P := Pivot;
+  Delta := Sub_004A257C(Sub_004CA480^, P);
+  Sub_004A229C(Dir, Delta);
+  Radius := Sub_004A3224(Dir);
+  Sub_004A3418(Dir);
+  Axis := Sub_004A2A94(Sub_004CA3B8, Dir);
+  if Sub_004A3224(Axis) < KMinAxis then
+    Sub_004A227C(Axis, XVector, 0)
+  else
+    Sub_004A3418(Axis);
+  Angle := Sub_004A67B8(Sub_004A29E8(Sub_004CA3B8, Dir));
+  A := Sub_004A64E4(Vertical) + Angle;
+  Angle := Sub_004A6E64(A, PSingle(@KMinBits)^, PSingle(@KMaxBits)^);
+  Sub_004A229C(Dir, Sub_004CA3B8);
+  Sub_004A3AC4(Dir, PAffineVector(@Axis)^, -Angle);
+  A := -Sub_004A64E4(Horizontal);
+  U := Sub_004CA3B8;
+  Sub_004A3AC4(Dir, PAffineVector(@U)^, A);
+  Sub_004A35F4(Dir, Radius);
+  R := Sub_004A257C(Dir, Delta);
+  T := Sub_004A238C(Sub_004CA480^, R);
+  if Parent <> nil then
+    T := Parent.Sub_004CA4D8(T);
+  FPosition.Sub_00890CD0(T);
 end;
 
 function TXGameObject.Sub_007CCC18: Integer;
@@ -2731,22 +3529,138 @@ begin
 end;
 
 procedure TXGameObject.Sub_007CDB2C(Sender: TObject; AObject: TXGameObject);
+{ 0x7CDB2C: collided notification, from the disassembly: standing/bounding counters, group ray-cast counter,
+  collision inertia, then the collided state by relation (friend / enemy / neutral) and relative quarter }
+var
+  W: TXCollisionMeshProperty;
+
+  procedure Exec(Mode: Byte; Fov: Single);
+  begin
+    case Mode of
+      5: W.Sub_0083DEEC(Self);
+      0: if Sub_007CC808(AObject, Fov) = 0 then W.Sub_0083DEEC(Self);
+      1: if Sub_007CC808(AObject, Fov) = 1 then W.Sub_0083DEEC(Self);
+      2: if Sub_007CC808(AObject, Fov) = 2 then W.Sub_0083DEEC(Self);
+      3: if Sub_007CC808(AObject, Fov) = 3 then W.Sub_0083DEEC(Self);
+    end;
+  end;
+
 begin
-  // PORT: body pending — 0x7CDB2C (1088 bytes): collided notification (counters, collision inertia, collided state by
-  // relative quarter via TXCollisionMeshProperty.Sub_0083DEEC)
   FField0165 := -1;
   FField0166 := -1;
   AObject.FField0165 := -1;
   AObject.FField0166 := -1;
+  if Sub_007CCFF8 then
+  begin
+    if not AObject.Sub_007CCFF8 then Inc(AObject.FField0378);
+  end
+  else if AObject.Sub_007CCFF8 then
+    Inc(FField0378);
+  if Sub_007CD02C then
+  begin
+    if not AObject.Sub_007CD02C then
+    begin
+      Inc(AObject.FField0370);
+      if (AObject.FGroup <> nil) and FObjectData.CollisionMeshProperty.BVUseTrackNode then
+        TXGroup(AObject.FGroup).BVRayCastIntersected := TXGroup(AObject.FGroup).BVRayCastIntersected + 1;
+    end;
+  end
+  else if AObject.Sub_007CD02C then
+  begin
+    Inc(FField0370);
+    if (FGroup <> nil) and AObject.FObjectData.CollisionMeshProperty.BVUseTrackNode then
+      TXGroup(FGroup).BVRayCastIntersected := TXGroup(FGroup).BVRayCastIntersected + 1;
+  end;
+  if FField0169 and TXTrackPoint(FField0495).FField48 and AObject.FField0169 then
+    TXCollisionInertia(FCollisionInertia).Sub_0082BC98(AObject);
+  W := FObjectData.CollisionMeshProperty;
+  if W.CollidedStateName = EmptyStr then Exit;     // 0x8FC930 -> SysUtils.EmptyStr
+  FField0408 := AObject;
+  if (W.CollidedExecRQFr <> 4) and ((AObject.FOwnerPlayer = FOwnerPlayer) or
+     TXPlayer(FOwnerPlayer).Sub_0078EB78(TXPlayer(AObject.FOwnerPlayer))) then
+  begin
+    if W.CollidedExecMMNoneFr and TXTrackPoint(AObject.FField0495).FField48 then Exit;
+    Exec(W.CollidedExecRQFr, W.CollidedExecRQFOVFr);
+  end
+  else if (W.CollidedExecRQEn <> 4) and (AObject.FOwnerPlayer <> FOwnerPlayer) and
+     TXPlayer(FOwnerPlayer).Sub_0078EBD8(TXPlayer(AObject.FOwnerPlayer)) then
+  begin
+    if W.CollidedExecMMNoneEn and TXTrackPoint(AObject.FField0495).FField48 then Exit;
+    Exec(W.CollidedExecRQEn, W.CollidedExecRQFOVEn);
+  end
+  else if W.CollidedExecRQNl <> 4 then
+  begin
+    if W.CollidedExecMMNoneNl and TXTrackPoint(AObject.FField0495).FField48 then Exit;
+    Exec(W.CollidedExecRQNl, W.CollidedExecRQFOVNl);
+  end;
 end;
 
 procedure TXGameObject.Sub_007CDF6C(Sender: TObject; AObject: TXGameObject);
+{ 0x7CDF6C: uncollided notification, from the disassembly (mirror of Sub_007CDB2C with decrements guarded by > 0;
+  the friend branch has the TestAllFront shortcut) }
+var
+  W: TXCollisionMeshProperty;
+
+  procedure Exec(Mode: Byte; Fov: Single);
+  begin
+    case Mode of
+      5: W.Sub_0083DF44(Self);
+      0: if Sub_007CC808(AObject, Fov) = 0 then W.Sub_0083DF44(Self);
+      1: if Sub_007CC808(AObject, Fov) = 1 then W.Sub_0083DF44(Self);
+      2: if Sub_007CC808(AObject, Fov) = 2 then W.Sub_0083DF44(Self);
+      3: if Sub_007CC808(AObject, Fov) = 3 then W.Sub_0083DF44(Self);
+    end;
+  end;
+
 begin
-  // PORT: body pending — 0x7CDF6C (1108 bytes): uncollided notification (TXCollisionMeshProperty.Sub_0083DF44)
   FField0165 := -1;
   FField0166 := -1;
   AObject.FField0165 := -1;
   AObject.FField0166 := -1;
+  if Sub_007CCFF8 then
+  begin
+    if not AObject.Sub_007CCFF8 and (AObject.FField0378 > 0) then Dec(AObject.FField0378);
+  end
+  else if AObject.Sub_007CCFF8 and (FField0378 > 0) then
+    Dec(FField0378);
+  if Sub_007CD02C then
+  begin
+    if not AObject.Sub_007CD02C and (AObject.FField0370 > 0) then
+    begin
+      Dec(AObject.FField0370);
+      if (AObject.FGroup <> nil) and FObjectData.CollisionMeshProperty.BVUseTrackNode then
+        TXGroup(AObject.FGroup).BVRayCastIntersected := TXGroup(AObject.FGroup).BVRayCastIntersected - 1;
+    end;
+  end
+  else if AObject.Sub_007CD02C and (FField0370 > 0) then
+  begin
+    Dec(FField0370);
+    if (FGroup <> nil) and AObject.FObjectData.CollisionMeshProperty.BVUseTrackNode then
+      TXGroup(FGroup).BVRayCastIntersected := TXGroup(FGroup).BVRayCastIntersected - 1;
+  end;
+  W := FObjectData.CollisionMeshProperty;
+  if W.UncollidedStateName = EmptyStr then Exit;   // 0x8FC930 -> SysUtils.EmptyStr
+  FField0408 := AObject;
+  if (W.UnCollidedExecRQFr <> 4) and ((AObject.FOwnerPlayer = FOwnerPlayer) or
+     TXPlayer(FOwnerPlayer).Sub_0078EB78(TXPlayer(AObject.FOwnerPlayer))) then
+  begin
+    if W.UnCollidedExecMMNoneFr and TXTrackPoint(AObject.FField0495).FField48 then Exit;
+    if W.UnCollidedExecRQTestAllFrontFr then
+      W.Sub_0083DF44(Self)
+    else
+      Exec(W.UnCollidedExecRQFr, W.UnCollidedExecRQFOVFr);
+  end
+  else if (W.UnCollidedExecRQEn <> 4) and (AObject.FOwnerPlayer <> FOwnerPlayer) and
+     TXPlayer(FOwnerPlayer).Sub_0078EBD8(TXPlayer(AObject.FOwnerPlayer)) then
+  begin
+    if W.UnCollidedExecMMNoneEn and TXTrackPoint(AObject.FField0495).FField48 then Exit;
+    Exec(W.UnCollidedExecRQEn, W.UnCollidedExecRQFOVEn);
+  end
+  else if W.UnCollidedExecRQNl <> 4 then
+  begin
+    if W.UnCollidedExecMMNoneNl and TXTrackPoint(AObject.FField0495).FField48 then Exit;
+    Exec(W.UnCollidedExecRQNl, W.UnCollidedExecRQFOVNl);
+  end;
 end;
 
 function TXGameObject.Sub_007CE3C0: Integer;
@@ -2829,20 +3743,36 @@ begin
 end;
 
 function TXGameObject.Sub_007CE56C: Single;
+{ 0x7CE56C: depth of the water cell above the object (-1 without water); cell indices = Trunc + half size (div 2) }
+var
+  Z, X: Integer;
+  W: TXWaterProxy;
 begin
-  // PORT: body pending — 0x7CE56C: water level above the object (XTerrain, XTerrainData Sub_0082F214, XCliff)
-  Result := -1;
+  Z := Sub_004A6AA0(FPosition.FCoords[2]) + Project.GetTerrain.Height div 2;
+  X := Sub_004A6AA0(FPosition.FCoords[0]) + Project.GetTerrain.Width div 2;
+  W := TXWaterProxy(Project.GetTerrain.TerrainData.Sub_0082F214(X, Z));
+  if W <> nil then
+    Result := W.GetWaterOffset + W.FPosition.FCoords[1] - FPosition.FCoords[1]
+  else
+    Result := -1;
 end;
 
 function TXGameObject.Sub_007CE60C: Boolean;
+{ 0x7CE60C: the water surface of the cell is above the object }
+var
+  Z, X: Integer;
+  W: TXWaterProxy;
 begin
-  // PORT: body pending — 0x7CE60C: object under water (XTerrain, XTerrainData, XCliff)
-  Result := False;
+  Z := Sub_004A6AA0(FPosition.FCoords[2]) + Project.GetTerrain.Height div 2;
+  X := Sub_004A6AA0(FPosition.FCoords[0]) + Project.GetTerrain.Width div 2;
+  W := TXWaterProxy(Project.GetTerrain.TerrainData.Sub_0082F214(X, Z));
+  Result := (W <> nil) and (W.GetWaterOffset + W.FPosition.FCoords[1] > FPosition.FCoords[1]);
 end;
 
 procedure TXGameObject.Sub_007CE6A4;
 begin
-  // PORT: body pending — 0x7CE6A4: height field update at the position (XTerrain, XHeightField.Sub_00815868)
+  // 0x7CE6A4: the height field block under the position (result unused)
+  Project.GetTerrain.HeightField.Sub_00815868(FPosition.FCoords[0], FPosition.FCoords[2]);
 end;
 
 function TXGameObject.Sub_007CE6CC: Integer;
@@ -2906,13 +3836,44 @@ begin
 end;
 
 procedure TXGameObject.Sub_007CE7F4;
+{ 0x7CE7F4: takes over the master actor's dynamic uniforms (+1B4) into DynamicUniforms (+194), owner +08 := Self }
+var
+  DU: TXDynamicUniforms;
 begin
-  // PORT: body pending — 0x7CE7F4: dynamic uniforms of the actor's shader (XLightShader TXDynamicUniforms)
+  if TXDynamicUniforms(TXLODActor(Sub_007C76A8).FDynamicUniforms).Sub_00859110 <= 0 then Exit;
+  if DynamicUniforms = nil then
+  begin
+    DU := TXDynamicUniforms.Create(True);
+    DynamicUniforms := DU;
+    DU.Sub_00858E88(TXDynamicUniforms(TXLODActor(Sub_007C76A8).FDynamicUniforms));
+    TXDynamicUniforms(DynamicUniforms).FOwner := Self;
+  end
+  else if not TXDynamicUniforms(TXLODActor(Sub_007C76A8).FDynamicUniforms).Sub_00858F40(
+    TXDynamicUniforms(DynamicUniforms)) then
+  begin
+    TXDynamicUniforms(DynamicUniforms).Sub_00858E88(TXDynamicUniforms(TXLODActor(Sub_007C76A8).FDynamicUniforms));
+    TXDynamicUniforms(DynamicUniforms).FOwner := Self;
+  end;
 end;
 
 procedure TXGameObject.Sub_007CE88C;
+{ 0x7CE88C: copies the dynamic uniforms into the children whose uniform count matches (recursively); the native
+  code reads +$194 of every child without a class test }
+var
+  I: Integer;
+  C: TXGameObject;
 begin
-  // PORT: body pending — 0x7CE88C: copies the dynamic uniforms into the children (XLightShader)
+  if (DynamicUniforms = nil) or (TXDynamicUniforms(DynamicUniforms).Sub_00859110 <= 0) then Exit;
+  for I := 1 to Sub_004C9D90 - 1 do
+  begin
+    C := TXGameObject(Sub_004C9D70(I));
+    if (C.DynamicUniforms <> nil) and
+       (TXDynamicUniforms(C.DynamicUniforms).Sub_00859110 = TXDynamicUniforms(DynamicUniforms).Sub_00859110) then
+    begin
+      TXDynamicUniforms(C.DynamicUniforms).Sub_00858E88(TXDynamicUniforms(DynamicUniforms));
+      C.Sub_007CE88C;
+    end;
+  end;
 end;
 
 function TXGameObject.Sub_007CE90C: TObject;
@@ -3071,8 +4032,18 @@ begin
 end;
 
 procedure TXGameObject.Sub_007CF808;
+{ 0x7CF808: with transformation frames, stops the animation and sets start, end and current frame to the identity
+  TLF frame of the master actor; clears the pending and blend frames }
 begin
-  // PORT: body pending — 0x7CF808: identity TLF frame (XBaseActor.GetIdentityTLFFrame)
+  if FActor.FMasterObject.TransformationFrameList.Sub_004F8010 > 0 then
+  begin
+    Sub_007C7794(0);
+    Sub_007C76FC(FActor.FMasterObject.IdentityTLFFrame);
+    Sub_007C771C(FActor.FMasterObject.IdentityTLFFrame);
+    Sub_007C773C(FActor.FMasterObject.IdentityTLFFrame);
+    FActor.FLastFrame := -1;
+    FActor.FField0959 := -1;
+  end;
 end;
 
 procedure TXGameObject.Sub_007CF89C;

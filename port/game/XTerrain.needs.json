@@ -1,0 +1,7 @@
+[
+ {"unit": "OSWObjects", "decl": "TOSWDummyCube (VMT 0x8739A4, Create 0x8753B8, Destroy 0x875450)", "why": "TXTerrain parent; the port derives from TOSWCameraInvariantObject meanwhile"},
+ {"unit": "XTerrainBorders", "decl": "does not compile alone (DoRender override, TXTerrainLitePaint vs TXTerrainDataLitePaint, Sub_00789224 missing, ...)", "why": "TXTerrain.FE8 calls Sub_00779344/779370/7793EC/779C48/779ED0/77A158/77A3E8/77A658/77AA2C/77B6E4/789260/789330/7790E4, SamplingStep, Enabled"},
+ {"unit": "XCliff, XCliffLibrary, XWater, XWaterField", "decl": "cliff / water proxies, GetWaterOffset (0x85135C), TXWaterField Sub_0073B5E8/0073B660/0073B8DC/0073B9F8", "why": "pending bodies 0x80D0E0, 0x80D62C, 0x80DDD8, 0x80FB80, 0x80FC44, 0x811F68, 0x8120E8"},
+ {"unit": "XPattern", "decl": "calls TXTerrain.Sub_0080F848(X, Y, 1, ...): the third parameter is Boolean (Round)", "why": "integer literal for a Boolean parameter"},
+ {"unit": "XDScriptProject", "decl": "use FieldE8.Enabled / SamplingStep (the fields FEnabled / FSamplingStep are private in XTerrainBorders)", "why": "lines 2883, 2911"}
+]

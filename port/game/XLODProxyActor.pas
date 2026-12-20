@@ -200,8 +200,8 @@ var
 begin
   P := FMasterObject;
   P.TagObject := nil;
-  FLOD := P.FActiveIndex;
-  FField0627 := P.FActiveLevel;
+  FLOD := P.FActorIndex;
+  FField0627 := P.FLODIndex;
   FCurrentFrame := P.DirectCurrentFrame;
   FFrameDelta := P.CurrentFrameDelta;
   FField0959 := P.CurrentFrameBlend;
@@ -246,8 +246,8 @@ begin
       FCurrentFrame := FCurrentFrame - 1;
   L0 := FMasterObject;
   L0.TagObject := Self;
-  L0.FActiveIndex := FLOD;
-  L0.FActiveLevel := FField0627;
+  L0.FActorIndex := FLOD;
+  L0.FLODIndex := FField0627;
   L0.Sub_005674DC;
   L0.DirectStartFrame := Member0012;
   L0.DirectEndFrame := Member0011;
@@ -541,8 +541,8 @@ begin
       if Triangle <> nil then
         for I := 0 to 2 do
         begin
-          Sub_004A21B4(Triangle^.Vertices[I], FMasterObject.Sub_004CA4F8(Triangle^.Vertices[I]));
-          Sub_004A21B4(Triangle^.Vertices[I], Parent.Sub_004CA538(Triangle^.Vertices[I]));
+          Sub_004A21B4(Triangle^.Vertex[I], FMasterObject.Sub_004CA4F8(Triangle^.Vertex[I]));
+          Sub_004A21B4(Triangle^.Vertex[I], Parent.Sub_004CA538(Triangle^.Vertex[I]));
         end;
     end;
   end

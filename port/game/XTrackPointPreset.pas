@@ -224,49 +224,49 @@ end;
 function TXTrackPointMoveInfo.Sub_00871EE8(Actor: TXGameObject): Integer;
 begin
   if (FAnimCycleIndex < 0) and (FAnimCycle <> '') then
-    FAnimCycleIndex := TXBaseActor(Actor.Sub_007C76A8).FAnimations.Sub_005515FC(FAnimCycle);
+    FAnimCycleIndex := TXBaseActor(Actor.Sub_007C76A8).Animations.Sub_005515FC(FAnimCycle);
   Result := FAnimCycleIndex;
 end;
 
 function TXTrackPointMoveInfo.Sub_00871F18(Actor: TXGameObject): Integer;
 begin
   if (FAnimDecIndex < 0) and (FAnimDec <> '') then
-    FAnimDecIndex := TXBaseActor(Actor.Sub_007C76A8).FAnimations.Sub_005515FC(FAnimDec);
+    FAnimDecIndex := TXBaseActor(Actor.Sub_007C76A8).Animations.Sub_005515FC(FAnimDec);
   Result := FAnimDecIndex;
 end;
 
 function TXTrackPointMoveInfo.Sub_00871F48(Actor: TXGameObject): Integer;
 begin
   if (FAnimIncIndex < 0) and (FAnimInc <> '') then
-    FAnimIncIndex := TXBaseActor(Actor.Sub_007C76A8).FAnimations.Sub_005515FC(FAnimInc);
+    FAnimIncIndex := TXBaseActor(Actor.Sub_007C76A8).Animations.Sub_005515FC(FAnimInc);
   Result := FAnimIncIndex;
 end;
 
 function TXTrackPointMoveInfo.Sub_00871F78(Actor: TXGameObject): Integer;
 begin
   if (FAnimStartIndex < 0) and (FAnimStart <> '') then
-    FAnimStartIndex := TXBaseActor(Actor.Sub_007C76A8).FAnimations.Sub_005515FC(FAnimStart);
+    FAnimStartIndex := TXBaseActor(Actor.Sub_007C76A8).Animations.Sub_005515FC(FAnimStart);
   Result := FAnimStartIndex;
 end;
 
 function TXTrackPointMoveInfo.Sub_00871FA8(Actor: TXGameObject): Integer;
 begin
   if (FAnimStopIndex < 0) and (FAnimStop <> '') then
-    FAnimStopIndex := TXBaseActor(Actor.Sub_007C76A8).FAnimations.Sub_005515FC(FAnimStop);
+    FAnimStopIndex := TXBaseActor(Actor.Sub_007C76A8).Animations.Sub_005515FC(FAnimStop);
   Result := FAnimStopIndex;
 end;
 
 function TXTrackPointMoveInfo.Sub_00871FD8(Actor: TXGameObject): Integer;
 begin
   if (FAnimTLeftIndex < 0) and (FAnimTLeft <> '') then
-    FAnimTLeftIndex := TXBaseActor(Actor.Sub_007C76A8).FAnimations.Sub_005515FC(FAnimTLeft);
+    FAnimTLeftIndex := TXBaseActor(Actor.Sub_007C76A8).Animations.Sub_005515FC(FAnimTLeft);
   Result := FAnimTLeftIndex;
 end;
 
 function TXTrackPointMoveInfo.Sub_00872008(Actor: TXGameObject): Integer;
 begin
   if (FAnimTRightIndex < 0) and (FAnimTRight <> '') then
-    FAnimTRightIndex := TXBaseActor(Actor.Sub_007C76A8).FAnimations.Sub_005515FC(FAnimTRight);
+    FAnimTRightIndex := TXBaseActor(Actor.Sub_007C76A8).Animations.Sub_005515FC(FAnimTRight);
   Result := FAnimTRightIndex;
 end;
 
@@ -326,8 +326,8 @@ end;
 
 function TXTrackPointPreset.Sub_00872130(Index: Cardinal): TXTrackPointMoveInfo;
 begin
-  if Int64(FItems.FCount) > Int64(Index) then
-    Result := TXTrackPointMoveInfo(FItems.FList^[Index])
+  if Int64(FItems.Count) > Int64(Index) then
+    Result := TXTrackPointMoveInfo(FItems.List^[Index])
   else
     Result := nil;
 end;
@@ -344,10 +344,10 @@ var
 begin
   for I := Sub_00872228 - 1 downto 1 do
   begin
-    Current := TXTrackPointMoveInfo(FItems.FList^[I]);
+    Current := TXTrackPointMoveInfo(FItems.List^[I]);
     for J := I - 1 downto 0 do
     begin
-      Prior := TXTrackPointMoveInfo(FItems.FList^[J]);
+      Prior := TXTrackPointMoveInfo(FItems.List^[J]);
       { original: fcomp + jae, so an unordered compare also exchanges }
       if not (Current.FMoveStep >= Prior.FMoveStep) then
       begin
@@ -359,8 +359,8 @@ begin
   N := Sub_00872228 - 2;
   for I := 0 to N do
   begin
-    Current := TXTrackPointMoveInfo(FItems.FList^[I]);
-    Prior := TXTrackPointMoveInfo(FItems.FList^[I + 1]);
+    Current := TXTrackPointMoveInfo(FItems.List^[I]);
+    Prior := TXTrackPointMoveInfo(FItems.List^[I + 1]);
     Current.FNextMoveStep := Prior.FMoveStep;
     Current.FIndex := I;
   end;
@@ -373,12 +373,12 @@ end;
 
 function TXTrackPointPreset.Sub_00872228: Integer;
 begin
-  Result := FItems.FCount;
+  Result := FItems.Count;
 end;
 
 function TXTrackPointPreset.Sub_00872230: Boolean;
 begin
-  Result := FItems.FCount > 0;
+  Result := FItems.Count > 0;
 end;
 
 procedure TXTrackPointPreset.Sub_00872284(Node: TOSWParserStruct);
@@ -464,56 +464,56 @@ end;
 function TXTrackPointPreset.Sub_008728B4(Actor: TXGameObject): Integer;
 begin
   if (FAnimIdleIndex < 0) and (FAnimIdle <> '') then
-    FAnimIdleIndex := TXBaseActor(Actor.Sub_007C76A8).FAnimations.Sub_005515FC(FAnimIdle);
+    FAnimIdleIndex := TXBaseActor(Actor.Sub_007C76A8).Animations.Sub_005515FC(FAnimIdle);
   Result := FAnimIdleIndex;
 end;
 
 function TXTrackPointPreset.Sub_008728E4(Actor: TXGameObject): Integer;
 begin
   if (FAnimIdleStopIndex < 0) and (FAnimIdleStop <> '') then
-    FAnimIdleStopIndex := TXBaseActor(Actor.Sub_007C76A8).FAnimations.Sub_005515FC(FAnimIdleStop);
+    FAnimIdleStopIndex := TXBaseActor(Actor.Sub_007C76A8).Animations.Sub_005515FC(FAnimIdleStop);
   Result := FAnimIdleStopIndex;
 end;
 
 function TXTrackPointPreset.Sub_00872914(Actor: TXGameObject): Integer;
 begin
   if (FAnimIdleTurnLeftIndex < 0) and (FAnimIdleTurnLeft <> '') then
-    FAnimIdleTurnLeftIndex := TXBaseActor(Actor.Sub_007C76A8).FAnimations.Sub_005515FC(FAnimIdleTurnLeft);
+    FAnimIdleTurnLeftIndex := TXBaseActor(Actor.Sub_007C76A8).Animations.Sub_005515FC(FAnimIdleTurnLeft);
   Result := FAnimIdleTurnLeftIndex;
 end;
 
 function TXTrackPointPreset.Sub_00872944(Actor: TXGameObject): Integer;
 begin
   if (FAnimIdleTurnRightIndex < 0) and (FAnimIdleTurnRight <> '') then
-    FAnimIdleTurnRightIndex := TXBaseActor(Actor.Sub_007C76A8).FAnimations.Sub_005515FC(FAnimIdleTurnRight);
+    FAnimIdleTurnRightIndex := TXBaseActor(Actor.Sub_007C76A8).Animations.Sub_005515FC(FAnimIdleTurnRight);
   Result := FAnimIdleTurnRightIndex;
 end;
 
 function TXTrackPointPreset.Sub_00872974(Actor: TXGameObject): Integer;
 begin
   if (FAnimForwardIndex < 0) and (FAnimForward <> '') then
-    FAnimForwardIndex := TXBaseActor(Actor.Sub_007C76A8).FAnimations.Sub_005515FC(FAnimForward);
+    FAnimForwardIndex := TXBaseActor(Actor.Sub_007C76A8).Animations.Sub_005515FC(FAnimForward);
   Result := FAnimForwardIndex;
 end;
 
 function TXTrackPointPreset.Sub_008729A4(Actor: TXGameObject): Integer;
 begin
   if (FAnimBackwardIndex < 0) and (FAnimBackward <> '') then
-    FAnimBackwardIndex := TXBaseActor(Actor.Sub_007C76A8).FAnimations.Sub_005515FC(FAnimBackward);
+    FAnimBackwardIndex := TXBaseActor(Actor.Sub_007C76A8).Animations.Sub_005515FC(FAnimBackward);
   Result := FAnimBackwardIndex;
 end;
 
 function TXTrackPointPreset.Sub_008729D4(Actor: TXGameObject): Integer;
 begin
   if (FAnimLeftIndex < 0) and (FAnimLeft <> '') then
-    FAnimLeftIndex := TXBaseActor(Actor.Sub_007C76A8).FAnimations.Sub_005515FC(FAnimLeft);
+    FAnimLeftIndex := TXBaseActor(Actor.Sub_007C76A8).Animations.Sub_005515FC(FAnimLeft);
   Result := FAnimLeftIndex;
 end;
 
 function TXTrackPointPreset.Sub_00872A04(Actor: TXGameObject): Integer;
 begin
   if (FAnimRightIndex < 0) and (FAnimRight <> '') then
-    FAnimRightIndex := TXBaseActor(Actor.Sub_007C76A8).FAnimations.Sub_005515FC(FAnimRight);
+    FAnimRightIndex := TXBaseActor(Actor.Sub_007C76A8).Animations.Sub_005515FC(FAnimRight);
   Result := FAnimRightIndex;
 end;
 
@@ -545,13 +545,13 @@ end;
 
 function TXTrackPointLibrary.Sub_008726CC: Integer;
 begin
-  Result := FItems.FCount;
+  Result := FItems.Count;
 end;
 
 function TXTrackPointLibrary.Sub_008726D4(Index: Cardinal): TXTrackPointPreset;
 begin
-  if Int64(FItems.FCount) > Int64(Index) then
-    Result := TXTrackPointPreset(FItems.FList^[Index])
+  if Int64(FItems.Count) > Int64(Index) then
+    Result := TXTrackPointPreset(FItems.List^[Index])
   else
     Result := nil;
 end;

@@ -11,7 +11,7 @@ unit dsUnit;
 interface
 
 uses
-  Classes, SysUtils, Variants, OSWPersistentClasses, dsCommon, dsBase, DSTypeArray, DSTypeClass;
+  Classes, SysUtils, Variants, OSWPersistentClasses, dsCommon, dsBase, DSTypeArray, DSTypeClass, GameUnit177;
 
 type
   TDSFlags = set of 0..31;                       { the 4-byte flag sets of the script objects }
@@ -76,8 +76,6 @@ type
 
 implementation
 
-uses
-  GameUnit177;
 
 const
   cDSFlags78: TDSFlags = [7, 8];                 { 0x51A440 / 0x51A534 / 0x51A788 / 0x51A9C4 / 0x51AA24 }
@@ -134,7 +132,7 @@ procedure TDSUnit.Sub_0051FBA8;
 var
   I: Integer;
 begin
-  if (FFlags and 4) <> 0 then Exit;
+  if 2 in FFlags then Exit;                     { test [+10], 4 }
   inherited Sub_0051FBA8;
   for I := Sub_0051944C - 1 downto 0 do
     Sub_00519424(I).Sub_0051FBA8;

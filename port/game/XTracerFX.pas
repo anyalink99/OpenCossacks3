@@ -1257,8 +1257,8 @@ begin
   SavedDepthMask := Cache.DepthWriteMask;
   SavedAlphaTest := stAlphaTest in Cache.States;
   SavedBlend := stBlend in Cache.States;
-  SavedSrc := Cache.BlendSrc;
-  SavedDst := Cache.BlendDst;
+  SavedSrc := Byte(Cache.BlendSrc);
+  SavedDst := Byte(Cache.BlendDst);
   SavedState8 := stLighting in Cache.States;
   SavedLineWidth := Cache.LineWidth;
   glGetFloatv(GL_CURRENT_COLOR, @SavedColor);

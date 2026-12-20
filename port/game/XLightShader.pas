@@ -1,0 +1,721 @@
+unit XLightShader;
+{$I oc3.inc}
+{ GLSL light shaders of the native unit XLightShader. PARTIAL PORT (see .local/port/handoff/r18.md):
+  only the TXLightShader core, the shader library and the name tables are translated; the uniform classes
+  (TXDynamicUniform 0x857CEC, TXDynamicUniforms 0x857D4C, TXShaderUniform 0x857DDC) and the TXCustomShader
+  program build/apply routines (0x858A98..0x85A714, 0x85AD44..) are not yet translated.
+  Classes (VMT, size): TXCustomShaderEnv 0x857C5C 0x94, TXCustomShader 0x857E4C 0x60,
+  TXCustomShaderLibrary 0x8582B0 0x08, TXLightShader 0x858348 0xC4 (parent OSWTexture.TOSWShader).
+  Layout from the constructors and the published RTTI of the game binary; field comments give native offsets.
+  Regions no translated routine touches yet are kept as Integer placeholders (FUnknownXX) so that the native
+  offsets stay readable; they are not streamed. }
+
+interface
+
+uses
+  Classes, SysUtils, OSWMisc, OSWVectorTypes, OSWGeometry, OSWPersistentClasses, OSWVectorLists, OSWContext,
+  OSWSerializer, OSWTexture;
+
+type
+  TXShaderType = (stNone, stSM20, stSM30);
+  TXShaderTarget = (stHF, stDef, stNon, stGrass, stDecal, stDecalCubeMap, stCustom);
+  TXShaderUniformType = (sut1i, sut1f, sut2f, sut3f, sut4f, sutMat4f);
+
+  TXCustomShader = class;
+
+  { dynamic uniform (native size 0x48): streamed by Sub_00858B44 / Sub_00858B74 as UIndex (4 bytes) + value (64 bytes) }
+  TXDynamicUniform = class(TObject)
+  public
+    FIndex: Integer;                             { 04 UIndex }
+    FValue: TMatrix;                             { 08 UValue.0..3 }
+    constructor Create;                                                        { 0x858AF0 }
+    procedure Sub_00858B2C(Source: TXDynamicUniform);                          { Assign }
+    procedure Sub_00858B44(Stream: TStream);                                   { SaveToStream }
+    procedure Sub_00858B74(Stream: TStream);                                   { LoadFromStream }
+    procedure Sub_00858BA4(Node: TOSWParserStruct);                            { LoadFromNode }
+    procedure Sub_00858CC4(Node: TOSWParserStruct);                            { SaveToNode }
+    procedure Sub_00858D84;                                                    { randomize the value }
+  end;
+
+  { list of dynamic uniforms (native size 0x0C) }
+  TXDynamicUniforms = class(TObject)
+  public
+    FItems: TPersistentObjectList;               { 04 }
+    F8: Integer;                                 { 08 }
+    constructor Create;                                                        { 0x858E14 }
+    destructor Destroy; override;                                              { 0x858E54 }
+    procedure Sub_00858E88(Source: TXDynamicUniforms);                         { Assign }
+    procedure Sub_00858ECC(Source: TXDynamicUniforms);                         { copy values of matching indices }
+    function Sub_00858F40(Other: TXDynamicUniforms): Boolean;                  { same index layout }
+    procedure Sub_00858FB0(Stream: TStream);                                   { SaveToStream }
+    procedure Sub_00859004(Stream: TStream);                                   { LoadFromStream }
+    procedure Sub_00859044(Node: TOSWParserStruct);                            { LoadFromNode }
+    procedure Sub_00859088(Node: TOSWParserStruct);                            { SaveToNode }
+    procedure Sub_008590D4;                                                    { Clean }
+    function Sub_008590E0(I: Integer): TXDynamicUniform;                       { Items }
+    function Sub_008590EC: TXDynamicUniform;                                   { Add }
+    function Sub_00859110: Integer;                                            { Count }
+    function Sub_00859118(AIndex: Integer): Integer;                           { IndexOf UIndex }
+    function Sub_00859148(AIndex: Integer): TXDynamicUniform;                  { Find by UIndex }
+  end;
+
+  TXCustomShaderEnv = class(TObject)
+  public
+    FColor: TVector;                             { 04 }
+    FUnknown14: array[0..20] of Integer;         { 14..67 placeholder; F66 is a Boolean inside it (see FFlag66) }
+    FUnknown68: Integer;                         { 68 }
+    FUnknown6C: Integer;                         { 6C }
+    F70: Integer;                                { 70 }
+    FUnknown74: Integer;                         { 74 }
+    F78: Integer;                                { 78 }
+    FUnknown7C: array[0..5] of Integer;          { 7C..93 }
+    procedure SetFlag66(Value: Boolean);
+    function GetFlag66: Boolean;
+    property FFlag66: Boolean read GetFlag66 write SetFlag66;  { byte at native +66 }
+  end;
+
+  TXCustomShader = class(TObject)
+  public
+    FProgram: TOSWProgramHandle;                 { 04 }
+    FVertexProgram: AnsiString;                  { 08 }
+    FFragmentProgram: AnsiString;                { 0C }
+    FFlags: Word;                                { 10 set (2 bytes), cleared by Create }
+    FUniforms: TPersistentObjectList;            { 14 }
+    FIntegers: TIntegerList;                     { 18 }
+    F1C: Boolean;                                { 1C }
+    F1D: Boolean;                                { 1D program in use }
+    FUnknown20: Integer;                         { 20 }
+    FUnknown24: Integer;                         { 24 }
+    F28: Boolean;                                { 28 }
+    F29: Boolean;                                { 29 }
+    F2C: Integer;                                { 2C }
+    F30: Boolean;                                { 30 }
+    F31: Boolean;                                { 31 applied }
+    FLocations: array[0..10] of Integer;         { 34..5C uniform locations, -1 = none }
+    constructor Create;                                                        { 0x859958 }
+  end;
+
+  { shader uniform (native size 0x5C) }
+  TXShaderUniform = class(TObject)
+  public
+    FShader: TXCustomShader;                     { 04 owner }
+    FUniformType: TXShaderUniformType;           { 08 }
+    FName: AnsiString;                           { 0C }
+    FValue: TMatrix;                             { 10 }
+    F50: Boolean;                                { 50 }
+    F51: Boolean;                                { 51 }
+    FLocation: Integer;                          { 54 -1 = not resolved }
+    F58: Boolean;                                { 58 }
+    F59: Boolean;                                { 59 }
+    F5A: Boolean;                                { 5A }
+    constructor Create(AShader: TXCustomShader);                               { 0x8591D0 }
+    function Sub_00859170: Integer;                                            { GetLocation }
+    procedure Sub_008591A8(const Value: AnsiString);                           { SetName }
+  end;
+
+  TXCustomShaderLibrary = class(TObject)
+  private
+    FItems: TPersistentObjectList;               { 04 }
+  public
+    constructor Create;                                                        { 0x85A798 }
+    destructor Destroy; override;                                              { 0x85A7D4 }
+    function Sub_0085A834(I: Integer): TXCustomShader;                         { GetItem }
+    procedure Sub_0085A858;                                                    { Clean }
+    function Sub_0085A864: Integer;                                            { Count }
+  end;
+
+  TXLightShader = class(TOSWShader)
+  public
+    FHFCustomShader20: TXCustomShader;           { 48 }
+    FDefCustomShader20: TXCustomShader;          { 4C }
+    FNoneCustomShader20: TXCustomShader;         { 50 }
+    FGrassCustomShader20: TXCustomShader;        { 54 }
+    FDecalCustomShader20: TXCustomShader;        { 58 }
+    FDecalCubeMapCustomShader20: TXCustomShader; { 5C }
+    FCustomShaderLib20: TXCustomShaderLibrary;   { 60 }
+    FHFCustomShader30: TXCustomShader;           { 64 }
+    FDefCustomShader30: TXCustomShader;          { 68 }
+    FNoneCustomShader30: TXCustomShader;         { 6C }
+    FGrassCustomShader30: TXCustomShader;        { 70 }
+    FDecalCustomShader30: TXCustomShader;        { 74 }
+    FDecalCubeMapCustomShader30: TXCustomShader; { 78 }
+    FCustomShaderLib30: TXCustomShaderLibrary;   { 7C }
+    FShaderLevel: TXShaderType;                  { 80 }
+    FShaderTarget: TXShaderTarget;               { 81 }
+    FShaderID: Integer;                          { 84 }
+    FFileName: AnsiString;                       { 88 }
+    F8C: Boolean;                                { 8C }
+    FDirectShaderApplied: TXCustomShader;        { 90 }
+    FUnknown94: Integer;                         { 94 }
+    FUnknown98: Integer;                         { 98 }
+    F9C: Integer;                                { 9C }
+    FUnknownA0: array[0..7] of Integer;          { A0..BF }
+    FCondition: TXCustomShaderEnv;               { C0 }
+    constructor Create(AOwner: TComponent); override;                          { 0x85A8CC }
+    destructor Destroy; override;                                              { 0x85AA44 }
+    function GetGLSLSupport: Boolean;                                          { 0x85AAE4 }
+    procedure SetShaderLevel(Value: TXShaderType);                             { 0x85AB08 }
+    procedure Sub_0085AB7C(Value: TXShaderTarget);                             { 0x85AB7C SetShaderTarget (property writer) }
+    procedure SetShaderTarget(Value: TXShaderTarget); overload; inline;
+    procedure SetShaderTarget(Value: Byte); overload; inline;                  { callers pass the ordinal }
+    function GetAppliedShader: TXCustomShader;                                 { 0x85ABF8 }
+    function GetCurrentShader: TXCustomShader;                                 { 0x85AC30 }
+    property F30: Boolean read FEnabled;            { TOSWShader.FEnabled, name used by callers }
+    property F80: TXShaderType read FShaderLevel;
+    property F90: TXCustomShader read FDirectShaderApplied;
+  published
+    property ShaderLevel: TXShaderType read FShaderLevel write SetShaderLevel;
+    property ShaderTarget: TXShaderTarget read FShaderTarget write Sub_0085AB7C;
+    property ShaderID: Integer read FShaderID write FShaderID;
+    property CurrentShader: TXCustomShader read GetCurrentShader;
+    property AppliedShader: TXCustomShader read GetAppliedShader;
+    property DirectShaderApplied: TXCustomShader read FDirectShaderApplied;
+    property GLSLSupport: Boolean read GetGLSLSupport;
+    property HFCustomShader20: TXCustomShader read FHFCustomShader20;
+    property DefCustomShader20: TXCustomShader read FDefCustomShader20;
+    property NoneCustomShader20: TXCustomShader read FNoneCustomShader20;
+    property GrassCustomShader20: TXCustomShader read FGrassCustomShader20;
+    property DecalCustomShader20: TXCustomShader read FDecalCustomShader20;
+    property DecalCubeMapCustomShader20: TXCustomShader read FDecalCubeMapCustomShader20;
+    property CustomShaderLib20: TXCustomShaderLibrary read FCustomShaderLib20;
+    property HFCustomShader30: TXCustomShader read FHFCustomShader30;
+    property DefCustomShader30: TXCustomShader read FDefCustomShader30;
+    property NoneCustomShader30: TXCustomShader read FNoneCustomShader30;
+    property GrassCustomShader30: TXCustomShader read FGrassCustomShader30;
+    property DecalCustomShader30: TXCustomShader read FDecalCustomShader30;
+    property DecalCubeMapCustomShader30: TXCustomShader read FDecalCubeMapCustomShader30;
+    property CustomShaderLib30: TXCustomShaderLibrary read FCustomShaderLib30;
+    property Condition: TXCustomShaderEnv read FCondition;
+    property FileName: AnsiString read FFileName;
+  end;
+
+const
+  { native constant tables 0x8FAC80 / 0x8FAC8C }
+  cTXShaderTypeNames: array[0..2] of AnsiString = ('stNone', 'stSM20', 'stSM30');
+  cTXShaderUniformTypeNames: array[0..5] of AnsiString = ('sut1i', 'sut1f', 'sut2f', 'sut3f', 'sut4f', 'sutMat4f');
+
+function Sub_00858A24(V: TXShaderType): AnsiString;
+function Sub_00858A40(S: AnsiString): TXShaderType;
+function Sub_00858A98(S: AnsiString): Integer;
+
+implementation
+
+uses
+  OSWOpenGL, OC3Random;
+
+{ 0x858A24 }
+function Sub_00858A24(V: TXShaderType): AnsiString;
+begin
+  Result := cTXShaderTypeNames[Ord(V)];
+end;
+
+{ 0x858A40 }
+function Sub_00858A40(S: AnsiString): TXShaderType;
+begin
+  Result := TXShaderType(Sub_00895358(cTXShaderTypeNames, S, 0));
+end;
+
+{ 0x858A98 }
+function Sub_00858A98(S: AnsiString): Integer;
+begin
+  Result := Sub_00895358(cTXShaderUniformTypeNames, S, 0);
+end;
+
+{ TXDynamicUniform }
+
+{ 0x858AF0 }
+constructor TXDynamicUniform.Create;
+begin
+  inherited Create;
+  FIndex := 0;
+  FValue := EmptyHmgMatrix;
+end;
+
+{ 0x858B2C }
+procedure TXDynamicUniform.Sub_00858B2C(Source: TXDynamicUniform);
+begin
+  FIndex := Source.FIndex;
+  FValue := Source.FValue;
+end;
+
+{ 0x858B44 }
+procedure TXDynamicUniform.Sub_00858B44(Stream: TStream);
+begin
+  if Stream = nil then Exit;
+  Stream.Write(FIndex, 4);
+  Stream.Write(FValue, 64);
+end;
+
+{ 0x858B74 }
+procedure TXDynamicUniform.Sub_00858B74(Stream: TStream);
+begin
+  if Stream = nil then Exit;
+  Stream.Read(FIndex, 4);
+  Stream.Read(FValue, 64);
+end;
+
+{ 0x858BA4 }
+procedure TXDynamicUniform.Sub_00858BA4(Node: TOSWParserStruct);
+begin
+  if Node <> nil then
+  begin
+    FIndex := Node.Sub_00896A8C('UIndex', 0);
+    FValue[0] := Node.Sub_00896CD4('UValue.0', @NullHmgVector, 4);
+    FValue[1] := Node.Sub_00896CD4('UValue.1', @NullHmgVector, 4);
+    FValue[2] := Node.Sub_00896CD4('UValue.2', @NullHmgVector, 4);
+    FValue[3] := Node.Sub_00896CD4('UValue.3', @NullHmgVector, 4);
+  end;
+end;
+
+{ 0x858CC4 }
+procedure TXDynamicUniform.Sub_00858CC4(Node: TOSWParserStruct);
+begin
+  if Node = nil then Exit;
+  Node.Sub_008970B0('UIndex', FIndex);
+  Node.Sub_008972DC('UValue.0', FValue[0], 4);
+  Node.Sub_008972DC('UValue.1', FValue[1], 4);
+  Node.Sub_008972DC('UValue.2', FValue[2], 4);
+  Node.Sub_008972DC('UValue.3', FValue[3], 4);
+end;
+
+{ 0x858D84: row-major, Random (Extended) stored as Single }
+procedure TXDynamicUniform.Sub_00858D84;
+var
+  I, J: Integer;
+begin
+  for I := 0 to 3 do
+    for J := 0 to 3 do
+      FValue[I][J] := Random;
+end;
+
+{ TXDynamicUniforms }
+
+{ 0x858E14 }
+constructor TXDynamicUniforms.Create;
+begin
+  inherited Create;
+  FItems := TPersistentObjectList.Create;
+  F8 := 0;
+end;
+
+{ 0x858E54 }
+destructor TXDynamicUniforms.Destroy;
+begin
+  FItems.Free;
+  inherited Destroy;
+end;
+
+{ 0x858E88 }
+procedure TXDynamicUniforms.Sub_00858E88(Source: TXDynamicUniforms);
+var
+  N, I: Integer;
+begin
+  if Source = nil then Exit;
+  Sub_008590D4;
+  N := Source.Sub_00859110;
+  for I := 0 to N - 1 do
+    Sub_008590EC.Sub_00858B2C(Source.Sub_008590E0(I));
+end;
+
+{ 0x858ECC }
+procedure TXDynamicUniforms.Sub_00858ECC(Source: TXDynamicUniforms);
+var
+  I: Integer;
+begin
+  if Source <> nil then
+    for I := 0 to Source.Sub_00859110 - 1 do
+      if (I < Sub_00859110) and (Sub_008590E0(I).FIndex = Source.Sub_008590E0(I).FIndex) then
+        Sub_008590E0(I).FValue := Source.Sub_008590E0(I).FValue;
+end;
+
+{ 0x858F40 }
+function TXDynamicUniforms.Sub_00858F40(Other: TXDynamicUniforms): Boolean;
+var
+  I: Integer;
+begin
+  Result := (Other <> nil) and (Other.Sub_00859110 = Sub_00859110);
+  if Result then
+    for I := 0 to Sub_00859110 - 1 do
+      if Sub_008590E0(I).FIndex <> Other.Sub_008590E0(I).FIndex then
+      begin
+        Result := False;
+        Break;
+      end;
+end;
+
+{ 0x858FB0 }
+procedure TXDynamicUniforms.Sub_00858FB0(Stream: TStream);
+var
+  N, I: Integer;
+begin
+  if Stream = nil then Exit;
+  N := FItems.Count;
+  Stream.Write(N, 4);
+  for I := 0 to N - 1 do
+    Sub_008590E0(I).Sub_00858B44(Stream);
+end;
+
+{ 0x859004 }
+procedure TXDynamicUniforms.Sub_00859004(Stream: TStream);
+var
+  N, I: Integer;
+begin
+  Sub_008590D4;
+  if Stream <> nil then
+  begin
+    Stream.Read(N, 4);
+    for I := 0 to N - 1 do
+      Sub_008590EC.Sub_00858B74(Stream);
+  end;
+end;
+
+{ 0x859044 }
+procedure TXDynamicUniforms.Sub_00859044(Node: TOSWParserStruct);
+var
+  N, I: Integer;
+begin
+  Sub_008590D4;
+  if Node = nil then Exit;
+  N := Node.Sub_008959B0;
+  for I := 0 to N - 1 do
+    Sub_008590EC.Sub_00858BA4(Node.Sub_00895D5C(I));
+end;
+
+{ 0x859088 }
+procedure TXDynamicUniforms.Sub_00859088(Node: TOSWParserStruct);
+var
+  I: Integer;
+begin
+  if Node = nil then Exit;
+  for I := 0 to FItems.Count - 1 do
+    Sub_008590E0(I).Sub_00858CC4(Node.Sub_00895430('*'));
+end;
+
+{ 0x8590D4: virtual slot $4C of the list = Clean }
+procedure TXDynamicUniforms.Sub_008590D4;
+begin
+  FItems.Clean;
+end;
+
+{ 0x8590E0 }
+function TXDynamicUniforms.Sub_008590E0(I: Integer): TXDynamicUniform;
+begin
+  Result := TXDynamicUniform(FItems.List^[I]);
+end;
+
+{ 0x8590EC }
+function TXDynamicUniforms.Sub_008590EC: TXDynamicUniform;
+begin
+  Result := TXDynamicUniform.Create;
+  FItems.Sub_0089DD90(Result);
+end;
+
+{ 0x859110 }
+function TXDynamicUniforms.Sub_00859110: Integer;
+begin
+  Result := FItems.Count;
+end;
+
+{ 0x859118 }
+function TXDynamicUniforms.Sub_00859118(AIndex: Integer): Integer;
+var
+  I: Integer;
+begin
+  Result := -1;
+  for I := 0 to FItems.Count - 1 do
+    if TXDynamicUniform(FItems.List^[I]).FIndex = AIndex then
+    begin
+      Result := I;
+      Break;
+    end;
+end;
+
+{ 0x859148 }
+function TXDynamicUniforms.Sub_00859148(AIndex: Integer): TXDynamicUniform;
+var
+  I: Integer;
+begin
+  I := Sub_00859118(AIndex);
+  if (I >= 0) and (I < FItems.Count) then
+    Result := TXDynamicUniform(FItems.List^[I])
+  else
+    Result := nil;
+end;
+
+{ TXCustomShaderEnv }
+
+procedure TXCustomShaderEnv.SetFlag66(Value: Boolean);
+begin
+  PByte(PAnsiChar(@FUnknown14[0]) + ($66 - $14))^ := Ord(Value);
+end;
+
+function TXCustomShaderEnv.GetFlag66: Boolean;
+begin
+  Result := PByte(PAnsiChar(@FUnknown14[0]) + ($66 - $14))^ <> 0;
+end;
+
+{ TXCustomShader }
+
+{ 0x859958 }
+constructor TXCustomShader.Create;
+begin
+  inherited Create;
+  FProgram := TOSWProgramHandle.Create;
+  FVertexProgram := '';
+  FFragmentProgram := '';
+  FFlags := 0;
+  FUniforms := TPersistentObjectList.Create;
+  FIntegers := TIntegerList.Create;
+  F1C := False;
+  F1D := False;
+  F31 := False;
+  F28 := False;
+  F29 := False;
+  F2C := 0;
+  F30 := False;
+  FLocations[0] := -1;
+  FLocations[1] := -1;
+  FLocations[2] := -1;
+  FLocations[3] := -1;
+  FLocations[4] := -1;
+  FLocations[5] := -1;
+  FLocations[6] := -1;
+  FLocations[7] := -1;
+  FLocations[8] := -1;
+  FLocations[9] := -1;
+  FLocations[10] := -1;
+end;
+
+{ TXShaderUniform }
+
+{ 0x8591D0 (the destructor 0x85923C only calls the inherited one) }
+constructor TXShaderUniform.Create(AShader: TXCustomShader);
+begin
+  inherited Create;
+  FShader := AShader;
+  FUniformType := sut4f;
+  FName := '';
+  FValue := EmptyHmgMatrix;
+  F50 := True;
+  F51 := False;
+  F59 := True;
+  FLocation := -1;
+  F5A := False;
+  F58 := False;
+end;
+
+{ 0x859170 }
+function TXShaderUniform.Sub_00859170: Integer;
+begin
+  if (FName <> '') and (FLocation < 0) then
+  begin
+    FLocation := FShader.FProgram.Sub_004C0F3C(FName);
+    if FLocation < 0 then
+      FName := '';
+  end;
+  Result := FLocation;
+end;
+
+{ 0x8591A8 }
+procedure TXShaderUniform.Sub_008591A8(const Value: AnsiString);
+begin
+  if Value <> FName then
+  begin
+    FName := Value;
+    FLocation := -1;
+  end;
+end;
+
+{ TXCustomShaderLibrary }
+
+{ 0x85A798 }
+constructor TXCustomShaderLibrary.Create;
+begin
+  inherited Create;
+  FItems := TPersistentObjectList.Create;
+end;
+
+{ 0x85A7D4 }
+destructor TXCustomShaderLibrary.Destroy;
+begin
+  FItems.Free;
+  inherited Destroy;
+end;
+
+{ 0x85A834 }
+function TXCustomShaderLibrary.Sub_0085A834(I: Integer): TXCustomShader;
+begin
+  if (I >= 0) and (I < FItems.Count) then
+    Result := TXCustomShader(FItems.Sub_0089DF30(I))
+  else
+    Result := nil;
+end;
+
+{ 0x85A858: virtual slot $4C of the list = Clean (0x89E1A0) }
+procedure TXCustomShaderLibrary.Sub_0085A858;
+begin
+  FItems.Clean;
+end;
+
+{ 0x85A864 }
+function TXCustomShaderLibrary.Sub_0085A864: Integer;
+begin
+  Result := FItems.Count;
+end;
+
+{ TXLightShader }
+
+{ 0x85A8CC }
+constructor TXLightShader.Create(AOwner: TComponent);
+begin
+  inherited Create(AOwner);
+  FCondition := TXCustomShaderEnv.Create;
+  FCondition.F70 := 0;
+  FCondition.FFlag66 := True;
+  FCondition.F78 := $400;
+  FCondition.FColor := clrWhite;
+  FHFCustomShader20 := TXCustomShader.Create;
+  FDefCustomShader20 := TXCustomShader.Create;
+  FNoneCustomShader20 := TXCustomShader.Create;
+  FGrassCustomShader20 := TXCustomShader.Create;
+  FDecalCustomShader20 := TXCustomShader.Create;
+  FDecalCubeMapCustomShader20 := TXCustomShader.Create;
+  FCustomShaderLib20 := TXCustomShaderLibrary.Create;
+  FHFCustomShader30 := TXCustomShader.Create;
+  FDefCustomShader30 := TXCustomShader.Create;
+  FNoneCustomShader30 := TXCustomShader.Create;
+  FGrassCustomShader30 := TXCustomShader.Create;
+  FDecalCustomShader30 := TXCustomShader.Create;
+  FDecalCubeMapCustomShader30 := TXCustomShader.Create;
+  FCustomShaderLib30 := TXCustomShaderLibrary.Create;
+  SetShaderLevel(stNone);
+  FShaderTarget := stDef;
+  FShaderID := 0;
+  FFileName := '';
+  F8C := False;
+  F9C := 0;
+end;
+
+{ 0x85AA44 }
+destructor TXLightShader.Destroy;
+begin
+  FHFCustomShader20.Free;
+  FDefCustomShader20.Free;
+  FNoneCustomShader20.Free;
+  FGrassCustomShader20.Free;
+  FDecalCustomShader20.Free;
+  FDecalCubeMapCustomShader20.Free;
+  FCustomShaderLib20.Free;
+  FHFCustomShader30.Free;
+  FDefCustomShader30.Free;
+  FNoneCustomShader30.Free;
+  FGrassCustomShader30.Free;
+  FDecalCustomShader30.Free;
+  FDecalCubeMapCustomShader30.Free;
+  FCustomShaderLib30.Free;
+  FCondition.Free;
+  inherited Destroy;
+end;
+
+{ 0x85AAE4: native flags 0x901B49 / 0x901B27 / 0x901B6C }
+function TXLightShader.GetGLSLSupport: Boolean;
+begin
+  if (not GL_ARB_shader_objects) or (not GL_ARB_fragment_shader) or (not GL_ARB_vertex_shader) then
+  begin
+    Result := False;
+    Exit;
+  end;
+  Result := True;
+end;
+
+{ 0x85AB08 }
+procedure TXLightShader.SetShaderLevel(Value: TXShaderType);
+begin
+  if GetAppliedShader <> nil then
+  begin
+    if GetAppliedShader.F1D then
+      GetAppliedShader.FProgram.Sub_004C0F6C;
+    GetAppliedShader.F31 := False;
+  end;
+  FShaderLevel := Value;
+  if (FShaderLevel = stNone) and FEnabled then
+    dep_004EB804(False)
+  else if (FShaderLevel <> stNone) and not FEnabled then
+    dep_004EB804(True);
+end;
+
+{ 0x85AB7C }
+procedure TXLightShader.Sub_0085AB7C(Value: TXShaderTarget);
+begin
+  FShaderTarget := Value;
+  if FShaderTarget <> stCustom then
+    case FShaderTarget of
+      stHF: FShaderID := -3;
+      stDef: FShaderID := -1;
+      stNon: FShaderID := -7;
+      stGrass: FShaderID := -4;
+      stDecal: FShaderID := -5;
+      stDecalCubeMap: FShaderID := -6;
+    end;
+end;
+
+procedure TXLightShader.SetShaderTarget(Value: TXShaderTarget);
+begin
+  Sub_0085AB7C(Value);
+end;
+
+procedure TXLightShader.SetShaderTarget(Value: Byte);
+begin
+  Sub_0085AB7C(TXShaderTarget(Value));
+end;
+
+{ 0x85ABF8 }
+function TXLightShader.GetAppliedShader: TXCustomShader;
+begin
+  if GetGLSLSupport and FEnabled and (FDirectShaderApplied <> nil) and FDirectShaderApplied.F31 then
+  begin
+    Result := FDirectShaderApplied;
+    Exit;
+  end;
+  Result := nil;
+end;
+
+{ 0x85AC30 }
+function TXLightShader.GetCurrentShader: TXCustomShader;
+begin
+  Result := nil;
+  if FShaderLevel = stSM20 then
+  begin
+    case FShaderTarget of
+      stHF: Result := FHFCustomShader20;
+      stDef: Result := FDefCustomShader20;
+      stNon: Result := FNoneCustomShader20;
+      stGrass: Result := FGrassCustomShader20;
+      stDecal: Result := FDecalCustomShader20;
+      stDecalCubeMap: Result := FDecalCubeMapCustomShader20;
+      stCustom:
+        if (FShaderID >= 0) and (FShaderID < FCustomShaderLib20.Sub_0085A864) then
+          Result := FCustomShaderLib20.Sub_0085A834(FShaderID)
+        else
+          Result := nil;
+    end;
+  end
+  else if FShaderLevel = stSM30 then
+  begin
+    case FShaderTarget of
+      stHF: Result := FHFCustomShader30;
+      stDef: Result := FDefCustomShader30;
+      stNon: Result := FNoneCustomShader30;
+      stGrass: Result := FGrassCustomShader30;
+      stDecal: Result := FDecalCustomShader30;
+      stDecalCubeMap: Result := FDecalCubeMapCustomShader30;
+      stCustom:
+        if (FShaderID >= 0) and (FShaderID < FCustomShaderLib30.Sub_0085A864) then
+          Result := FCustomShaderLib30.Sub_0085A834(FShaderID)
+        else
+          Result := nil;
+    end;
+  end;
+end;
+
+end.

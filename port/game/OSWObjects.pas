@@ -387,7 +387,7 @@ procedure DodecahedronBuildList; inline;
 implementation
 
 uses
-  SysUtils;
+  XDateTimeManager;
 
 type
   { access to the protected TPersistent.GetOwner of a collection (a dynamic method in the game's VCL) }
@@ -989,7 +989,7 @@ begin
   if FTurn <> 0 then
   begin
     if FTurnTime > 0 then
-      FTurnDelta := 1.0 * ProgressTime.deltaTime / FTurnTime + FTurnDelta
+      FTurnDelta := Sub_00872CE4.GetCurrentIntervalFactor * ProgressTime.deltaTime / FTurnTime + FTurnDelta
     else
       FTurnDelta := 1;
     if FTurnDelta >= 1 then
@@ -1001,7 +1001,7 @@ begin
   if not Sub_004A3858(NullVector, FTexScroll) then
   begin
     if FScrollTime > 0 then
-      FScrollDelta := 1.0 * ProgressTime.deltaTime / FScrollTime + FScrollDelta
+      FScrollDelta := Sub_00872CE4.GetCurrentIntervalFactor * ProgressTime.deltaTime / FScrollTime + FScrollDelta
     else
       FScrollDelta := 1;
     if FScrollDelta >= 1 then
@@ -1013,7 +1013,7 @@ begin
   end;
   if FAlphaTime > 0 then
   begin
-    FAlphaDelta := 1.0 * ProgressTime.deltaTime / FAlphaTime + FAlphaDelta;
+    FAlphaDelta := Sub_00872CE4.GetCurrentIntervalFactor * ProgressTime.deltaTime / FAlphaTime + FAlphaDelta;
     if FAlphaDelta > 1 then
     begin
       if FAlphaReset then
@@ -1261,7 +1261,7 @@ begin
   inherited Create(ACollection);
   FColor := TOSWColor.Create(Self);
   FColor.Sub_004E9A58((TCollectionAccess(ACollection).GetOwner as TOSWLines).FNodeColor.Color);
-  FColor.FOnNotifyChange := OnColorChange;
+  FColor.OnNotifyChange := OnColorChange;
 end;
 
 destructor TOSWLinesNode.Destroy;
@@ -1476,7 +1476,7 @@ begin
   FNodes := TOSWLinesNodes.Create(Self);
   FNodeColor := TOSWColor.Create(Self);
   FNodeColor.Sub_004E9A58(clrBlue);
-  FNodeColor.FOnNotifyChange := OnNodeColorChanged;
+  FNodeColor.OnNotifyChange := OnNodeColorChanged;
   FOldNodeColor := clrBlue;
   FNodesAspect := lnaAxes;
   FNodeSize := 1;

@@ -117,7 +117,7 @@ type
     procedure Assign(Source: TPersistent); override;
     procedure Sub_00890850(const ProgressTime: TProgressTimes); override;   { slot 30 }
     procedure Sub_004C99A8; override;                                       { slot 40 }
-    function Sub_004C9928(var rci: TRenderContextInfo): Integer; override;  { slot 4C }
+    function Sub_004C9928(var rci: TRenderContextInfo): Cardinal; override;  { slot 4C }
     procedure Sub_004C9A0C(var rci: TRenderContextInfo); override;          { slot 90 }
     procedure Sub_004CBF58(var rci: TRenderContextInfo; renderSelf, renderChildren: Boolean); override; { slot 98 }
     procedure Sub_00509C08; override;                                       { slot B4 }
@@ -212,15 +212,16 @@ var
 { 0x00553A60: reads the Boolean flag 0x008F6210 of OSWFileOSM (its setter is OSWFileOSM 0x00553A68) }
 function Sub_00553A60: Boolean;
 
+var
+  { 0x008F6210: Boolean of OSWFileOSM (setter 0x553A68). PORT: move to OSWFileOSM once that unit is ported }
+  G008F6210: Boolean;
+
 implementation
 
 uses StrUtils, OSWOpenGL, OSWGeometry, OSWVectorLists, OSWContext, OSWState, OSWApplicationFileIO,
   OSWUtils, XDateTimeManager, OSWFileOSM;
 
 const
-  { state ordinals of the state cache }
-  stColorMaterial = 3;
-  stTexture2D = $14;
   cNullAffineVector: TAffineVector = (0, 0, 0);                  { 0x008F4A98 }
   cIdentityQuaternion: TQuaternion = (ImagPart: (0, 0, 0); RealPart: 1); { 0x008F4BC4 }
   cIdentityHmgMatrix: TMatrix = ((1, 0, 0, 0), (0, 1, 0, 0), (0, 0, 1, 0), (0, 0, 0, 1)); { 0x008F4B44 }
@@ -851,7 +852,7 @@ begin
     Result := 0;
 end;
 
-function TXBaseActor.Sub_004C9928(var rci: TRenderContextInfo): Integer;
+function TXBaseActor.Sub_004C9928(var rci: TRenderContextInfo): Cardinal;
 var
   HL: TPersistentObjectList;
   Frame: Integer;
@@ -1325,7 +1326,7 @@ end;
 
 function Sub_00553A60: Boolean;
 begin
-  Result := OSWFileOSM.G008F6210;
+  Result := G008F6210;
 end;
 
 { The unit initialization and finalization of the game only count the unit init counter (and finalize

@@ -995,15 +995,15 @@ end;
 { XLODActor / XMeshObjectsLibrary: batch begin/end of a LOD actor pool item's owner (+8) }
 procedure LODActorBegin(Owner: TObject; var rci: TRenderContextInfo; Count: Integer);
 begin
-  TXMeshObjectsLibrary(TXLODActor(Owner).Prop17C).Sub_0055B948;
+  TXLODActor(Owner).FMeshObjectsLibrary.Sub_0055B948;
   TXLODActor(Owner).Sub_00566078(rci, Count);
 end;
 
 procedure LODActorEnd(Owner: TObject; var rci: TRenderContextInfo);
 begin
-  TXMeshObjectsLibrary(TXLODActor(Owner).Prop17C).Sub_0055B954(rci);
+  TXLODActor(Owner).FMeshObjectsLibrary.Sub_0055B954(rci);
   TXLODActor(Owner).Sub_00566E78(rci);
-  TXMeshObjectsLibrary(TXLODActor(Owner).Prop17C).Sub_0055B988(rci);
+  TXLODActor(Owner).FMeshObjectsLibrary.Sub_0055B988(rci);
 end;
 
 procedure WriteStreamZeros(Stream: TStream; Count: Integer);                 { 0x4C31D4 }

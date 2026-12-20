@@ -12,7 +12,7 @@ unit XTerrain;
 interface
 
 uses
-  Classes, SysUtils, Math, OSWVectorTypes, OSWMisc, OSWScene, XShaderLOD, XTerrainData, XHeightField,
+  Classes, SysUtils, Math, OSWVectorTypes, OSWMisc, OSWTexture, OSWScene, XShaderLOD, XTerrainData, XHeightField,
   XTerrainBorders, XTile;
 
 type
@@ -285,7 +285,7 @@ begin
   // PORT: verify — 0x80EE48 (183 bytes): paints the borders, then the terrain data at the node of (X, Y), then
   // refreshes the height field; the argument order of TXTerrainData.Sub_0083171C is taken from the recovery
   FE8.Sub_007793EC(B1, B2, X, Y, C, B3, B4, P);
-  FC8.Sub_0083171C(Sub_004A6AA0(2 * X + FD4), Sub_004A6AA0(-Y * 2 + FD8), B3, B4 <> 0, B1, C, B2, P);
+  FC8.Sub_0083171C(Sub_004A6AA0(2 * X + FD4), Sub_004A6AA0(-Y * 2 + FD8), B3, B4 <> 0, B1, C, B2 <> 0, P);
   FCC.Sub_004CB85C;
 end;
 

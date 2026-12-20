@@ -111,7 +111,7 @@ type
   public
     constructor Create(AOwner: TComponent); override;
     destructor Destroy; override;
-    procedure DoProgress(const progressTime: TProgressTimes); override;  { slot 12, 0x861064 }
+    procedure Sub_00890850(const progressTime: TProgressTimes); override;  { slot 12, 0x861064 }
     function Sub_00860FB4(Index: Integer): TXTrigger;             { trigger or nil }
     procedure Sub_008610A4;                                       { apply all event states }
     function Sub_008610E0: TXTrigger;                             { add a trigger 'Trigger<n>' }
@@ -529,7 +529,7 @@ begin
     Result := nil;
 end;
 
-procedure TXTriggerManager.DoProgress(const progressTime: TProgressTimes);
+procedure TXTriggerManager.Sub_00890850(const progressTime: TProgressTimes);
 var
   I: Integer;
 begin

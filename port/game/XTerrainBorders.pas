@@ -110,7 +110,7 @@ type
   public
     constructor Create(AOwner: TComponent); override;              { 0x7792A4 }
     destructor Destroy; override;                                  { 0x779318 }
-    procedure DoRender(var P1: TRenderContextInfo; DrawSelf, DrawChildren: Boolean); override; { 0x77CC40, VMT+$98 }
+    procedure Sub_004CBF58(var P1: TRenderContextInfo; DrawSelf, DrawChildren: Boolean); override; { 0x77CC40, VMT+$98 }
     procedure Sub_007829A4(var P1: TRenderContextInfo);            { 0x7829A4: all eight fields, no culling }
     procedure SetStep(Value: Single);                              { 0x7790BC }
     procedure SetEnabled(Value: Boolean);                          { 0x7790E4 }
@@ -1113,7 +1113,7 @@ begin
 end;
 
 { 0x77CC40 }
-procedure TXTerrainBorders.DoRender(var P1: TRenderContextInfo; DrawSelf, DrawChildren: Boolean);
+procedure TXTerrainBorders.Sub_004CBF58(var P1: TRenderContextInfo; DrawSelf, DrawChildren: Boolean);
 var
   LC: Integer;
   L14, L18: Single;
@@ -1135,7 +1135,7 @@ var
       begin
         if List.Handle = 0 then List.AllocateHandle;
         glNewList(List.Handle, GL_COMPILE);
-        Field.BuildList(P1);
+        Field.Sub_004C9A0C(P1);
         glEndList;
         Dirty := Dirty and $FE;
       end;
@@ -1148,7 +1148,7 @@ var
         if (List <> nil) and (List.Handle <> 0) then List.DestroyHandle;
         Dirty := Dirty and $FE;
       end;
-      Field.BuildList(P1);
+      Field.Sub_004C9A0C(P1);
     end;
   end;
 
@@ -1164,7 +1164,7 @@ var
         if A.Handle = 0 then A.AllocateHandle;
         if B.Handle = 0 then B.AllocateHandle;
         glNewList(A.Handle, GL_COMPILE);
-        Field.BuildList(P1);
+        Field.Sub_004C9A0C(P1);
         glEndList;
         Dirty := Dirty and $FE;
         Result := True;
@@ -1179,7 +1179,7 @@ var
         if (B <> nil) and (B.Handle <> 0) then B.DestroyHandle;
         Dirty := Dirty and $FE;
       end;
-      Field.BuildList(P1);
+      Field.Sub_004C9A0C(P1);
     end;
   end;
 
@@ -1718,7 +1718,7 @@ var
       begin
         if List.Handle = 0 then List.AllocateHandle;
         glNewList(List.Handle, GL_COMPILE);
-        Field.BuildList(P1);
+        Field.Sub_004C9A0C(P1);
         glEndList;
         Dirty := Dirty and $FE;
       end;
@@ -1731,7 +1731,7 @@ var
         if (List <> nil) and (List.Handle <> 0) then List.DestroyHandle;
         Dirty := Dirty and $FE;
       end;
-      Field.BuildList(P1);
+      Field.Sub_004C9A0C(P1);
     end;
   end;
 
@@ -1747,7 +1747,7 @@ var
         if A.Handle = 0 then A.AllocateHandle;
         if B.Handle = 0 then B.AllocateHandle;
         glNewList(A.Handle, GL_COMPILE);
-        Field.BuildList(P1);
+        Field.Sub_004C9A0C(P1);
         glEndList;
         Dirty := Dirty and $FE;
         Result := True;
@@ -1762,7 +1762,7 @@ var
         if (B <> nil) and (B.Handle <> 0) then B.DestroyHandle;
         Dirty := Dirty and $FE;
       end;
-      Field.BuildList(P1);
+      Field.Sub_004C9A0C(P1);
     end;
   end;
 

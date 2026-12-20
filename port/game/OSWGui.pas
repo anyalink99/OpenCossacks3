@@ -91,7 +91,7 @@ type
     constructor Create(AOwner: TComponent); override;                                    { 0x868038 }
     destructor Destroy; override;                                                        { 0x868104 }
     procedure Assign(Source: TPersistent); override;                                     { 0x8687D0 }
-    procedure DoProgress(const progressTime: TProgressTimes); override;                  { slot 12, 0x869674 }
+    procedure Sub_00890850(const progressTime: TProgressTimes); override;                  { slot 12, 0x869674 }
     procedure Sub_004CBF58(var rci: TRenderContextInfo; RenderSelf, RenderChildren: Boolean); override; { slot 38, 0x869330 }
     procedure Sub_008687C0(Value: Integer); virtual;                                     { slot 44: logic width }
     procedure Sub_008687C8(Value: Integer); virtual;                                     { slot 45: logic height }
@@ -295,7 +295,7 @@ type
     constructor Create(AOwner: TComponent); override;                                    { 0x86BF8C }
     destructor Destroy; override;                                                        { 0x86C080 }
     procedure Assign(Source: TPersistent); override;                                     { 0x86C0B0 }
-    procedure DoProgress(const progressTime: TProgressTimes); override;                  { 0x86C8DC }
+    procedure Sub_00890850(const progressTime: TProgressTimes); override;                  { 0x86C8DC }
     procedure Sub_00869258(var rci: TRenderContextInfo); override;                       { 0x86CBD8 }
     procedure Sub_0086925C(var rci: TRenderContextInfo); override;                       { 0x86CC80 }
     procedure Sub_00869260(var rci: TRenderContextInfo); override;                       { 0x86CF18 }
@@ -1022,9 +1022,9 @@ begin
   end;
 end;
 
-procedure TOSWBaseGui.DoProgress(const progressTime: TProgressTimes);
+procedure TOSWBaseGui.Sub_00890850(const progressTime: TProgressTimes);
 begin
-  inherited DoProgress(progressTime);
+  inherited Sub_00890850(progressTime);
   if FBlinkCount <> 0 then
   begin
     FBlinkTime := FBlinkTime - progressTime.deltaTime;
@@ -2200,9 +2200,9 @@ begin
   FMaterial.LibMaterial := Value;
 end;
 
-procedure TOSWImageGuiControl.DoProgress(const progressTime: TProgressTimes);
+procedure TOSWImageGuiControl.Sub_00890850(const progressTime: TProgressTimes);
 begin
-  inherited DoProgress(progressTime);
+  inherited Sub_00890850(progressTime);
   if FFadeStarted then
   begin
     case FFadePhase of

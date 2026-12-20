@@ -20,7 +20,7 @@ interface
 
 uses
   Classes, SysUtils, OSWVectorTypes, OSWGeometry, OSWMisc, OSWPersistentClasses, OSWVectorLists, OSWScene,
-  OSWTexture, OSWVectorFileObjects, OSWOctree, OSWImposter, XBaseActor, XShaderLOD, XLightShader,
+  OSWTexture, OSWVectorFileObjects, OSWOctree, OSWImposter, OSWSerializer, XBaseActor, XShaderLOD,
   XMeshObjectsLibrary;
 
 type
@@ -153,7 +153,7 @@ type
     FMeshChildPoolMaxDist2: Single;              { 1A8 }
     FShaderLODList: TXShaderLODList;             { 1AC }
     FShaderLODChecked: Boolean;                  { 1B0 }
-    FDynamicUniforms: TXDynamicUniforms;         { 1B4 }
+    FDynamicUniforms: TObject;                   { 1B4 TXDynamicUniforms (XLightShader, not ported: stays nil) }
     FLODLevel: Integer;                          { 1B8 AAGroup }
     FLODLinks: TPersistentObjectList;            { 1BC AAGroups: the actors of the other LOD levels }
     FLibItem: TObject;                           { 1C0 LibItemOwner (TXLODActorLibItem) }
@@ -170,13 +170,15 @@ type
     function Sub_004CAB0C: AnsiString; override;                                { slot 44, 0x567350 }
     function Sub_004CA690: TVector; override;                                   { slot 54, 0x56507C }
     procedure Sub_004CBF58(var rci: TRenderContextInfo; renderSelf, renderChildren: Boolean); override; { slot 98, 0x56596C }
-    function Sub_00509C98: TPersistentObjectList; override;                     { slot BC, 0x5657EC mesh objects }
+    function Sub_00509C98: TMeshObjectList; override;                     { slot BC, 0x5657EC mesh objects }
     procedure Sub_00509ABC; override;                                           { slot C4, 0x5650AC auto centering }
     procedure Sub_00509B78; override;                                           { slot C8, 0x565208 auto scaling }
     procedure Sub_00509408(const AFileName: String); override;                  { slot CC, 0x562EC0 LoadFromFile }
     procedure Sub_00509468(const AFileName: String; AStream: TStream); override; { slot D0, 0x562F24 LoadFromStream }
     procedure Sub_0050956C(const AFileName: String); override;                  { slot D4, 0x564518 SaveToFile }
     procedure Sub_005095CC(const AFileName: String; AStream: TStream); override; { slot D8, 0x56457C SaveToStream }
+    procedure Sub_00562EC0(const AFileName: String);                            { = slot CC (own VA) }
+    procedure Sub_00564518(const AFileName: String);                            { = slot D4 (own VA) }
     procedure Sub_00562BA8;                                                     { defaults }
     procedure Sub_00562C8C;                                                     { free the actor collections }
     procedure Sub_005644B0(const AFileName: AnsiString);                        { load the transformation frames }
@@ -194,7 +196,7 @@ type
     function GetCurrentLODActorCollection: TXLODActorCollection;                { 0x5656C0 }
     procedure Sub_005656E8(Range: Integer);                                     { select the widest LOD }
     function GetCurrentLODActorItem: TXLODActorItem;                            { 0x565734 }
-    function Sub_005657B0(Actor, LOD: Integer): TPersistentObjectList;          { mesh objects of a LOD }
+    function Sub_005657B0(Actor, LOD: Integer): TMeshObjectList;          { mesh objects of a LOD }
     function Sub_00565814: TXMeshObjectsData;                                   { mesh data of the current LOD }
     procedure SetDistanceMax(const Value: Single);                              { 0x565834 }
     procedure SetMeshPoolMinDist(const Value: Single);                          { 0x565864 }
@@ -224,10 +226,11 @@ type
     procedure Sub_00567298(AShader: TObject);                                   { check the shader LODs }
     procedure Sub_005673D0;                                                     { release the imposters }
     procedure Sub_00567430;                                                     { maximum distance }
+    procedure Sub_005674DC;                                                     { forget the current item }
     property Actors: TPersistentObjectList read FActors;
     property CurrentItem: TXLODActorItem read GetCurrentLODActorItem;
     property ShaderLODList: TXShaderLODList read FShaderLODList;
-    property DynamicUniforms: TXDynamicUniforms read FDynamicUniforms;
+    property DynamicUniforms: TObject read FDynamicUniforms;
     property LibItemOwner: TObject read FLibItem write FLibItem;
   published
     property ActorIndex: Integer read FActorIndex write SetActorIndex;
@@ -257,7 +260,7 @@ function Sub_00560AEC: TXMeshObjectsData;
 implementation
 
 uses
-  OSWApplicationFileIO, OSWSerializer, debug, GameUnit352;
+  OSWApplicationFileIO, debug, GameUnit352;
 
 function Sub_00560AEC: TXMeshObjectsData;
 begin
@@ -844,9 +847,8 @@ begin
   if FShaderLODList = nil then
     FShaderLODList := TXShaderLODList.Create;
   FShaderLODList.Sub_00546B10;
-  if FDynamicUniforms = nil then
-    FDynamicUniforms := TXDynamicUniforms.Create;
-  FDynamicUniforms.Sub_008590D4;
+  { PORT: TODO XLightShader: if FDynamicUniforms = nil then FDynamicUniforms := TXDynamicUniforms.Create (0x858E14);
+    FDynamicUniforms.Sub_008590D4 (clear) }
   FShaderLODChecked := False;
 end;
 
@@ -863,7 +865,7 @@ begin
   Animations.Destroy;
   Sub_00562C8C;
   FShaderLODList.Destroy;
-  FDynamicUniforms.Destroy;
+  FDynamicUniforms.Free;          { PORT: Destroy in the game; nil until XLightShader is ported }
   FLODLinks.Free;
   inherited Destroy;
 end;
@@ -896,7 +898,7 @@ begin
     FMeshChildPoolMaxDist := Src.FMeshChildPoolMaxDist;
     FMeshChildPoolMaxDist2 := Src.FMeshChildPoolMaxDist2;
     FShaderLODList.Sub_00546A88(Src.FShaderLODList);
-    FDynamicUniforms.Sub_00858E88(Src.FDynamicUniforms);
+    { PORT: TODO XLightShader: FDynamicUniforms.Sub_00858E88(Src.FDynamicUniforms) (assign) }
     FShaderLODChecked := Src.FShaderLODChecked;
     FLODLevel := Src.FLODLevel;
     FCustomExtents := Src.FCustomExtents;
@@ -916,6 +918,16 @@ begin
   finally
     S.Free;
   end;
+end;
+
+procedure TXLODActor.Sub_00562EC0(const AFileName: String);
+begin
+  Sub_00509408(AFileName);
+end;
+
+procedure TXLODActor.Sub_00564518(const AFileName: String);
+begin
+  Sub_0050956C(AFileName);
 end;
 
 procedure TXLODActor.Sub_00509468(const AFileName: String; AStream: TStream);
@@ -1110,7 +1122,7 @@ begin
     Result := inherited GetHandleList;
 end;
 
-function TXLODActor.Sub_005657B0(Actor, LOD: Integer): TPersistentObjectList;
+function TXLODActor.Sub_005657B0(Actor, LOD: Integer): TMeshObjectList;
 begin
   if Sub_00565688(Actor, LOD) then
     Result := Sub_00565958(Actor, LOD).FMeshData.FMeshObjects
@@ -1118,7 +1130,7 @@ begin
     Result := Sub_00509C98;
 end;
 
-function TXLODActor.Sub_00509C98: TPersistentObjectList;
+function TXLODActor.Sub_00509C98: TMeshObjectList;
 begin
   if GetCurrentLODActorItem <> nil then
     Result := GetCurrentLODActorItem.FMeshData.FMeshObjects
@@ -1385,15 +1397,11 @@ begin
   SetDistanceMax(FShaderLODList.MaxDist);
 end;
 
-{ 0x5674DC: finalization helper }
-procedure Sub_005674DC;
+procedure TXLODActor.Sub_005674DC;
 begin
-  G008F6328 := nil;
+  FCurrentItem := nil;
 end;
 
-initialization
-
-finalization
-  Sub_005674DC;
+{ 0x5674E8 / 0x567530: the unit finalization/initialization only count the unit init counter }
 
 end.

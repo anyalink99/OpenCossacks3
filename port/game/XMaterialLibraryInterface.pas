@@ -91,7 +91,7 @@ type
 
 implementation
 
-uses OSWApplicationFileIO, OSWGeometry, OSWMisc;
+uses OSWApplicationFileIO, OSWGeometry, OSWMisc, OSWVectorTypes;
 
 { TXMaterialLibraryInterface }
 

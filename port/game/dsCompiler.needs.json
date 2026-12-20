@@ -1,0 +1,12 @@
+[
+ {
+  "unit": "X64_Command",
+  "decl": "TX64_Commands (VMT 0x528F74) with Create 0x5290E0 and Sub_0052AD2C(Prog: TDSProgram; Skip: Boolean; Column: Integer): Boolean, plus the instruction emitters used by the dsCompiler code generators 0x52F6A4..0x534CB4",
+  "why": "TDSCompilerFuncCall.Sub_0052F42C, TDSCompiler.Sub_00534988 and 44 stubbed emitters; F20 is typed TObject until then"
+ },
+ {
+  "unit": "X64_Linker",
+  "decl": "TX64_Linker (VMT 0x52E6A8) with Create 0x52E6B8 (Alloc=True) and the link routines called by 0x530098, 0x5300B8, 0x5301BC, 0x530440",
+  "why": "TDSCompiler.F18 (created in Create 0x52F470; nil until ported)"
+ }
+]

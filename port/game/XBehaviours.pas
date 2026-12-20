@@ -39,7 +39,7 @@ type
     function GetPropString(const AName: string): string; override;
     function LoadFromStruct(AStruct: TOSWParserStruct): Boolean; override;
     function SaveToStruct(AStruct: TOSWParserStruct): Boolean; override;
-    procedure DoProgress(const progressTime: TProgressTimes); override;
+    procedure Sub_004CC5F8(const progressTime: TProgressTimes); override;
   end;
 
   TXThrowUpBehaviour = class(TOSWBehaviour)
@@ -54,7 +54,7 @@ type
     constructor Create(AOwner: TOSWCollection); override;
     destructor Destroy; override;
     procedure Assign(Source: TPersistent); override;
-    procedure DoProgress(const progressTime: TProgressTimes); override;
+    procedure Sub_004CC5F8(const progressTime: TProgressTimes); override;
     class function FriendlyDescription: AnsiString; override;
     class function FriendlyName: AnsiString; override;
     procedure SetPropVector3(const AName: string; X, Y, Z: Single); override;
@@ -83,7 +83,7 @@ type
     function GetPropSingle(const AName: string): Single; override;
     function LoadFromStruct(AStruct: TOSWParserStruct): Boolean; override;
     function SaveToStruct(AStruct: TOSWParserStruct): Boolean; override;
-    procedure DoProgress(const progressTime: TProgressTimes); override;
+    procedure Sub_004CC5F8(const progressTime: TProgressTimes); override;
   end;
 
   TXTurnObjectBehaviour = class(TOSWBehaviour)
@@ -110,7 +110,7 @@ type
     function GetPropString(const AName: string): string; override;
     function LoadFromStruct(AStruct: TOSWParserStruct): Boolean; override;
     function SaveToStruct(AStruct: TOSWParserStruct): Boolean; override;
-    procedure DoProgress(const progressTime: TProgressTimes); override;
+    procedure Sub_004CC5F8(const progressTime: TProgressTimes); override;
   published
     property TurnAngle: Single read FTurnAngle write FTurnAngle;
     property CurrentAngle: Single read FCurrentAngle write FCurrentAngle;
@@ -144,7 +144,7 @@ type
     procedure Sub_00614EC4;
     function Sub_00614ED0: Integer;
     function Sub_00614ED8(AObject: TObject): Integer;
-    procedure DoProgress(const progressTime: TProgressTimes); override;
+    procedure Sub_004CC5F8(const progressTime: TProgressTimes); override;
   end;
 
   TXDecalChild = class(TObject)
@@ -178,7 +178,7 @@ type
     procedure GetPropVector3(const AName: string; out X, Y, Z: Single); override;
     function LoadFromStruct(AStruct: TOSWParserStruct): Boolean; override;
     function SaveToStruct(AStruct: TOSWParserStruct): Boolean; override;
-    procedure DoProgress(const progressTime: TProgressTimes); override;
+    procedure Sub_004CC5F8(const progressTime: TProgressTimes); override;
     function Sub_00629C20: TXDecalChild;
     function Sub_00629C44(ADecal: TOSWCustomSceneObject): TXDecalChild;
     function Sub_00629C6C(ADecal: TOSWCustomSceneObject; const APosition: TAffineVector): TXDecalChild;
@@ -224,7 +224,7 @@ type
     function GetPropSingle(const AName: string): Single; override;
     function LoadFromStruct(AStruct: TOSWParserStruct): Boolean; override;
     function SaveToStruct(AStruct: TOSWParserStruct): Boolean; override;
-    procedure DoProgress(const progressTime: TProgressTimes); override;
+    procedure Sub_004CC5F8(const progressTime: TProgressTimes); override;
     function Sub_0062B5B8: TXDelayDestroyObject;
     function Sub_0062B5DC(AObject: TObject): TXDelayDestroyObject;
     procedure Sub_0062B604(AObject: TObject);
@@ -260,7 +260,7 @@ type
     destructor Destroy; override;
     procedure Assign(Source: TPersistent); override;
     function Sub_0061DCB4(const ADir: TAffineVector): TAffineVector;
-    procedure DoProgress(const progressTime: TProgressTimes); override;
+    procedure Sub_004CC5F8(const progressTime: TProgressTimes); override;
     class function FriendlyDescription: AnsiString; override;
     class function FriendlyName: AnsiString; override;
     function LoadFromStruct(AStruct: TOSWParserStruct): Boolean; override;
@@ -318,7 +318,7 @@ type
     function GetPropString(const AName: string): string; override;
     function LoadFromStruct(AStruct: TOSWParserStruct): Boolean; override;
     function SaveToStruct(AStruct: TOSWParserStruct): Boolean; override;
-    procedure DoProgress(const progressTime: TProgressTimes); override;
+    procedure Sub_004CC5F8(const progressTime: TProgressTimes); override;
   end;
 
   TXPhysicalFallBehaviour = class(TOSWBehaviour)
@@ -364,7 +364,7 @@ type
     procedure GetPropVector3(const AName: string; out X, Y, Z: Single); override;
     function LoadFromStruct(AStruct: TOSWParserStruct): Boolean; override;
     function SaveToStruct(AStruct: TOSWParserStruct): Boolean; override;
-    procedure DoProgress(const progressTime: TProgressTimes); override;
+    procedure Sub_004CC5F8(const progressTime: TProgressTimes); override;
   published
     property Speed: Single read FSpeed write FSpeed;
     property Deceleration: Single read FDeceleration write FDeceleration;
@@ -418,7 +418,7 @@ type
     procedure Sub_0062415C;
     function Sub_006241E8: Boolean;
     function Sub_00624398: Boolean;
-    procedure DoProgress(const progressTime: TProgressTimes); override;
+    procedure Sub_004CC5F8(const progressTime: TProgressTimes); override;
   published
     property HSpeed: Single read FHSpeed write FHSpeed;
     property HDeceleration: Single read FHDeceleration write FHDeceleration;
@@ -464,7 +464,7 @@ type
     function GetPropString(const AName: string): string; override;
     function LoadFromStruct(AStruct: TOSWParserStruct): Boolean; override;
     function SaveToStruct(AStruct: TOSWParserStruct): Boolean; override;
-    procedure DoProgress(const progressTime: TProgressTimes); override;
+    procedure Sub_004CC5F8(const progressTime: TProgressTimes); override;
   published
     property DeltaTime: Single read FDeltaTime write FDeltaTime;
     property MaxAngle: Single read FMaxAngle write FMaxAngle;
@@ -520,7 +520,7 @@ type
     constructor Create(AOwner: TOSWCollection); override;
     destructor Destroy; override;
     procedure Assign(Source: TPersistent); override;
-    procedure DoProgress(const progressTime: TProgressTimes); override;
+    procedure Sub_004CC5F8(const progressTime: TProgressTimes); override;
     class function FriendlyDescription: AnsiString; override;
     class function FriendlyName: AnsiString; override;
     class function UniqueItem: Boolean; override;
@@ -578,7 +578,7 @@ type
     function LoadFromStruct(AStruct: TOSWParserStruct): Boolean; override;
     function SaveToStruct(AStruct: TOSWParserStruct): Boolean; override;
     procedure Sub_00615DE0(ACreate: Boolean);
-    procedure DoProgress(const progressTime: TProgressTimes); override;
+    procedure Sub_004CC5F8(const progressTime: TProgressTimes); override;
   end;
 
   TXCondBehavNode = class(TObject)
@@ -684,7 +684,7 @@ type
     function LoadFromStruct(AStruct: TOSWParserStruct): Boolean; override;
     function SaveToStruct(AStruct: TOSWParserStruct): Boolean; override;
     function Sub_0061899C: Boolean;
-    procedure DoProgress(const progressTime: TProgressTimes); override;
+    procedure Sub_004CC5F8(const progressTime: TProgressTimes); override;
   end;
 
   TXProgressStateMachineBehaviour = class(TOSWBehaviour)
@@ -719,7 +719,7 @@ type
     function GetPropString(const AName: string): string; override;
     function LoadFromStruct(AStruct: TOSWParserStruct): Boolean; override;
     function SaveToStruct(AStruct: TOSWParserStruct): Boolean; override;
-    procedure DoProgress(const progressTime: TProgressTimes); override;
+    procedure Sub_004CC5F8(const progressTime: TProgressTimes); override;
   end;
 
   TXMoveRotateWaveBehaviour = class(TOSWMovement)
@@ -770,7 +770,7 @@ type
     function GetPropString(const AName: string): string; override;
     function LoadFromStruct(AStruct: TOSWParserStruct): Boolean; override;
     function SaveToStruct(AStruct: TOSWParserStruct): Boolean; override;
-    procedure DoProgress(const progressTime: TProgressTimes); override;
+    procedure Sub_004CC5F8(const progressTime: TProgressTimes); override;
   end;
 
   TXTLFAnimationBehaviour = class(TOSWBehaviour)
@@ -792,7 +792,7 @@ type
     procedure Assign(Source: TPersistent); override;
     constructor Create(AOwner: TOSWCollection); override;
     destructor Destroy; override;
-    procedure DoProgress(const progressTime: TProgressTimes); override;
+    procedure Sub_004CC5F8(const progressTime: TProgressTimes); override;
     class function FriendlyDescription: AnsiString; override;
     class function FriendlyName: AnsiString; override;
     class function UniqueItem: Boolean; override;
@@ -826,7 +826,7 @@ type
     procedure Assign(Source: TPersistent); override;
     constructor Create(AOwner: TOSWCollection); override;
     destructor Destroy; override;
-    procedure DoProgress(const progressTime: TProgressTimes); override;
+    procedure Sub_004CC5F8(const progressTime: TProgressTimes); override;
     class function FriendlyDescription: AnsiString; override;
     class function FriendlyName: AnsiString; override;
     class function UniqueItem: Boolean; override;
@@ -855,7 +855,7 @@ type
     constructor Create(AOwner: TOSWCollection); override;
     destructor Destroy; override;
     procedure Assign(Source: TPersistent); override;
-    procedure DoProgress(const progressTime: TProgressTimes); override;
+    procedure Sub_004CC5F8(const progressTime: TProgressTimes); override;
     class function FriendlyDescription: AnsiString; override;
     class function FriendlyName: AnsiString; override;
     class function UniqueItem: Boolean; override;
@@ -1034,7 +1034,7 @@ end;
 
 { 0x6141A0: when the time-out runs out, the owner game object joins the group named like itself of the player
   FPlayerName (created with race FPlayerRace if missing), then the behaviour frees itself. }
-procedure TXPoolBehaviour.DoProgress(const progressTime: TProgressTimes);
+procedure TXPoolBehaviour.Sub_004CC5F8(const progressTime: TProgressTimes);
 var
   GO: TXGameObject;
   Players: TXPlayers;
@@ -1306,7 +1306,7 @@ end;
 
 { 0x614F44 (with the nested routine 0x614EE4, written from the disassembly): with FFullProgress every game object
   below the owner (depth first, last child first) progresses, else only the listed objects. }
-procedure TXProgressChildrenBehaviour.DoProgress(const progressTime: TProgressTimes);
+procedure TXProgressChildrenBehaviour.Sub_004CC5F8(const progressTime: TProgressTimes);
 
   procedure ProgressChildren(AObject: TOSWBaseSceneObject);
   var
@@ -1713,7 +1713,7 @@ begin
 end;
 
 { 0x615E84 }
-procedure TXMiniMapPrimitiveBehaviour.DoProgress(const progressTime: TProgressTimes);
+procedure TXMiniMapPrimitiveBehaviour.Sub_004CC5F8(const progressTime: TProgressTimes);
 var
   T: Single;
 begin
@@ -2728,7 +2728,7 @@ end;
 
 { 0x6189A8 (written from the disassembly): every Interval milliseconds of game time, when the conditions hold, the
   state FStateIndex of the state machine runs for the owner. }
-procedure TXConditionMachineBehaviour.DoProgress(const progressTime: TProgressTimes);
+procedure TXConditionMachineBehaviour.Sub_004CC5F8(const progressTime: TProgressTimes);
 var
   T: Single;
   M: TXStateMachine;
@@ -3039,7 +3039,7 @@ begin
 end;
 
 { 0x6195DC }
-procedure TXProgressStateMachineBehaviour.DoProgress(const progressTime: TProgressTimes);
+procedure TXProgressStateMachineBehaviour.Sub_004CC5F8(const progressTime: TProgressTimes);
 var
   T: Single;
   M: TXStateMachine;
@@ -3234,7 +3234,7 @@ begin
 end;
 
 { 0x619768: places the owner on the four wheels (position = mean of the wheel points, up/direction from the axes). }
-procedure TXRayCastBehaviour.DoProgress(const progressTime: TProgressTimes);
+procedure TXRayCastBehaviour.Sub_004CC5F8(const progressTime: TProgressTimes);
 var
   A, B, C, D, E: TAffineVector;
 begin
@@ -4034,7 +4034,7 @@ end;
 
 { 0x61D878: travels the active path (position/scale/rotation after the Movement* modes), adds the waving offsets
   and the constant rotations, then sets the owner's matrix. }
-procedure TXMoveRotateWaveBehaviour.DoProgress(const progressTime: TProgressTimes);
+procedure TXMoveRotateWaveBehaviour.Sub_004CC5F8(const progressTime: TProgressTimes);
 var
   T: Single;
   M: TMatrix;
@@ -4178,7 +4178,7 @@ end;
 { 0x61DD68: turns the owner around FUpVector: rbmLoop continuously, the other modes towards the target direction
   (direction / position / object) within the left/right angle limits; fires ReachedEvent on ReachedObject when the
   remaining angle is below ReachedEpsilon degrees. }
-procedure TXRotationBehaviour.DoProgress(const progressTime: TProgressTimes);
+procedure TXRotationBehaviour.Sub_004CC5F8(const progressTime: TProgressTimes);
 var
   S0, S4, S8, SC: Single;
   V10: TVector;
@@ -4808,7 +4808,7 @@ end;
 
 { 0x61FF48: tilts the owner game object after its track (heading change times TiltKoef, limited by MaxAngle) and,
   with ReachHeight, moves its height towards Height by ReachHeightSpeed per second. }
-procedure TXTiltBehaviour.DoProgress(const progressTime: TProgressTimes);
+procedure TXTiltBehaviour.Sub_004CC5F8(const progressTime: TProgressTimes);
 var
   S8, SC, S10, S14: Single;
   V20, V2C, V38, V44, V50, V5C: TAffineVector;
@@ -5199,7 +5199,7 @@ end;
 
 { 0x6212B8: ballistic fall over the terrain in fixed ProgressDeltaTime steps (energy kept across bounces minus the
   EnergyLoss share of the terrain normal), optional rolling; frees itself when at rest with FreeWhenDone. }
-procedure TXPhysicalFallBehaviour.DoProgress(const progressTime: TProgressTimes);
+procedure TXPhysicalFallBehaviour.Sub_004CC5F8(const progressTime: TProgressTimes);
 var
   Ang, H, Bv, C, K, E, A, L, D1, D2, T, Fr: Single;
   V2, Ax, P, Nrm: TAffineVector;
@@ -5453,7 +5453,7 @@ begin
 end;
 
 { 0x621D00: turns the owner's up vector around its direction by TurnAngle degrees over TimeInterval seconds. }
-procedure TXTurnObjectBehaviour.DoProgress(const progressTime: TProgressTimes);
+procedure TXTurnObjectBehaviour.Sub_004CC5F8(const progressTime: TProgressTimes);
 var
   D: Single;
   R: TAffineVector;
@@ -5667,7 +5667,7 @@ end;
 
 { 0x6223E4: when the TLF object's actor changed frame, moves the objects with the interpolated bone matrix of the
   current frame. }
-procedure TXTLFAnimationBehaviour.DoProgress(const progressTime: TProgressTimes);
+procedure TXTLFAnimationBehaviour.Sub_004CC5F8(const progressTime: TProgressTimes);
 var
   T: Single;
   A, B, C: TMatrix;
@@ -6050,7 +6050,7 @@ end;
 
 { 0x62529C: when the TLF object's actor changed frame, moves the objects with the interpolated bone matrix of the
   current frame. }
-procedure TXTLFAnimationChildrenBehaviour.DoProgress(const progressTime: TProgressTimes);
+procedure TXTLFAnimationChildrenBehaviour.Sub_004CC5F8(const progressTime: TProgressTimes);
 var
   T: Single;
   A, B, C: TMatrix;
@@ -6629,7 +6629,7 @@ end;
 
 { 0x624480: the throw in fixed ProgressDeltaTime steps: ballistic flight, terrain (and with RayCastWater the water)
   collision with energy loss, the collide/stop events, rolling or tangent orientation. }
-procedure TXThrowBehaviour.DoProgress(const progressTime: TProgressTimes);
+procedure TXThrowBehaviour.Sub_004CC5F8(const progressTime: TProgressTimes);
 var
   L00, L04, L08, L0C, L10, L14, L18, L1C, L20, L24, L28, L2C, L30, L34, L38: Single;
   B3C: Boolean;
@@ -6870,7 +6870,7 @@ begin
 end;
 
 { 0x626018 (checked against the disassembly): rolls the owner by the distance moved along the move direction. }
-procedure TXRollBehaviour.DoProgress(const progressTime: TProgressTimes);
+procedure TXRollBehaviour.Sub_004CC5F8(const progressTime: TProgressTimes);
 var
   Old, D, V: TAffineVector;
   Q: TVector;
@@ -7094,7 +7094,7 @@ begin
 end;
 
 { 0x626A90: flies the owner with Velocity under Gravity until it reaches the terrain, then frees itself. }
-procedure TXThrowUpBehaviour.DoProgress(const progressTime: TProgressTimes);
+procedure TXThrowUpBehaviour.Sub_004CC5F8(const progressTime: TProgressTimes);
 var
   H, N: Single;
   V: TAffineVector;
@@ -7544,7 +7544,7 @@ begin
 end;
 
 { 0x62850C: start -> life -> end interpolation of the owner decal's scale, size and texture roll. }
-procedure TXDecalTransformBehaviour.DoProgress(const progressTime: TProgressTimes);
+procedure TXDecalTransformBehaviour.Sub_004CC5F8(const progressTime: TProgressTimes);
 var
   O: TXDecal;
   V: TAffineVector;
@@ -7989,7 +7989,7 @@ begin
 end;
 
 { 0x629BE4 (written from the disassembly) }
-procedure TXDecalChildrenBehaviour.DoProgress(const progressTime: TProgressTimes);
+procedure TXDecalChildrenBehaviour.Sub_004CC5F8(const progressTime: TProgressTimes);
 var
   O: TOSWBaseSceneObject;
   I: Integer;
@@ -8252,7 +8252,7 @@ begin
 end;
 
 { 0x62A220: removes the owner from the space partition when the delay ran out, then frees itself. }
-procedure TXDelayDestroyBehaviour.DoProgress(const progressTime: TProgressTimes);
+procedure TXDelayDestroyBehaviour.Sub_004CC5F8(const progressTime: TProgressTimes);
 var
   S0: Single;
 begin
@@ -8667,7 +8667,7 @@ begin
 end;
 
 { 0x62B52C: counts the delays down and removes the objects whose delay ran out from the space partition. }
-procedure TXDelayDestroyListBehaviour.DoProgress(const progressTime: TProgressTimes);
+procedure TXDelayDestroyListBehaviour.Sub_004CC5F8(const progressTime: TProgressTimes);
 var
   S: Single;
   I: Integer;

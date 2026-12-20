@@ -36,9 +36,7 @@ type
       ElemType: TDSTypeBase): TDSTypeBase; override;                             { $3C 0x51CD40 }
     function Sub_0051F89C(const AName: string; AFlags: TDSFlags; AKind: Byte;
       AAncestor: Integer): TDSTypeBase; override;                                { $40 0x51CE0C }
-    { $44 0x51CF08: slot $44 of TDSTypeCompileBase is declared (A, B, C: Integer): Boolean in dsBase; the native
-      signature is this one (see DSProgram.needs.json). PORT: make it the override when dsBase is changed. }
-    function Sub_0051F830(const AName: string; AResult: TDSTypeBase; AKind: Byte): TDSBaseObject; overload;
+    function Sub_0051F830(const AName: string; AResult: TDSTypeBase; AKind: Byte): TDSBaseObject; override; { $44 0x51CF08 }
     function Sub_0051CC68(Item: TDSBaseObject): Integer; virtual;               { $58  add symbol }
     constructor Create(AOwner: TDSBaseObject; AProgram: TDSProgram); overload;  { 0x51CBE4 }
     destructor Destroy; override;                                                { 0x51CC38 }
@@ -71,7 +69,7 @@ type
       ElemType: TDSTypeBase): TDSTypeBase; override;                             { $3C 0x51D594 }
     function Sub_0051F89C(const AName: string; AFlags: TDSFlags; AKind: Byte;
       AAncestor: Integer): TDSTypeBase; override;                                { $40 0x51D65C }
-    function Sub_0051F830(const AName: string; AResult: TDSTypeBase; AKind: Byte): TDSBaseObject; overload; { $44 0x51D4BC, see above }
+    function Sub_0051F830(const AName: string; AResult: TDSTypeBase; AKind: Byte): TDSBaseObject; override; { $44 0x51D4BC }
     constructor Create(const AName: string; AFlags: TDSFlags; AOwner: TDSBaseObject; AResult: TDSTypeBase;
       AKind: Byte; AParent: TDSProgram); overload;                               { 0x51D350 }
     destructor Destroy; override;                                                { 0x51D3BC }

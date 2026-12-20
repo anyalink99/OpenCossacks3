@@ -1,0 +1,6 @@
+﻿[
+ {"unit": "XLightShader", "decl": "TXDynamicUniforms = class(TObject): constructor Create (0x858E14); procedure Sub_008590D4 (clear); procedure Sub_00858E88(Source: TXDynamicUniforms) (assign); procedure Sub_00859044(Node: TOSWParserStruct) (load); procedure Sub_00859088(Node: TOSWParserStruct) (save)", "why": "TXLODActor.FDynamicUniforms (+1B4) is TObject/nil until then"},
+ {"unit": "OSWVectorFileObjects", "decl": "full port of the bundle (replaces the r12 skeleton): TMeshObjectList Field20 render mode, 0x4FB3F0 triangles, 0x4FB3C4 translate, 0x4FBF94 compile, 0x4FB258 bone count, 0x505D98 morph extents, 0x4FC3E0/0x4FC468/0x505458/0x505828 skinned batch, TSkeletonFrame 0x4F8024 loader", "why": "XLODActor PORT: TODO stubs"},
+ {"unit": "OSWImposter", "decl": "TImposter: the event fields +20 (radius) and +28 (render) set by XLODActor 0x565DBC", "why": "imposters of LOD actors"},
+ {"unit": "XBaseActor", "decl": "write access to FIdentityTLFFrame (+150) and FTransformationFrameList", "why": "XLODActor 0x5644B0 sets FIdentityTLFFrame := -1"}
+]
