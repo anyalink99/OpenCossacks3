@@ -873,7 +873,7 @@ procedure TXCamera.Sub_007A6E28(DeltaTime: Double);
 var Y: Single; Unused, P: TAffineVector;
 begin
   if (FElasticTargetObject <> nil) and (FElasticTargetObject.Sub_007C7EAC or
-    FElasticTargetObject.FObjectData.FMainProperty.FTargetObject) then
+    FElasticTargetObject.FObjectData.MainProperty.TargetObject) then
   begin
     Y := 0; DeltaTime := DeltaTime * 1000 / FElasticInfo.IntervalTime; if DeltaTime > 1 then DeltaTime := 1;
     if FField0100 then Y := FTargetPosition[1];
@@ -1093,7 +1093,7 @@ begin
         end;
         Rotation := OldAngle - NewAngle;
         Rotation := Sub_004A6530(-Rotation); C := Cos(Rotation); S := Sin(Rotation);
-        Absolute := Sub_004A225C(
+        Sub_004A225C(Absolute,
           (Sub_004CA428[0] - FTargetPosition[0]) * C + TargetObject.Position.X + (Sub_004CA428[2] - FTargetPosition[2]) * S,
           Sub_004CA428[1],
           (Sub_004CA428[2] - FTargetPosition[2]) * C + TargetObject.Position.Z - (Sub_004CA428[0] - FTargetPosition[0]) * S,
@@ -1118,7 +1118,7 @@ begin
         end;
         Rotation := Sub_004A2B88(NewAngle, OldAngle, FMoveTime * FField0496) - NewAngle;
         Rotation := Sub_004A6530(-Rotation); C := Cos(Rotation); S := Sin(Rotation);
-        Absolute := Sub_004A225C(
+        Sub_004A225C(Absolute,
           (Sub_004CA428[0] - FTargetPosition[0]) * C + FTargetPosition[0] + (Sub_004CA428[2] - FTargetPosition[2]) * S,
           Sub_004CA428[1],
           (Sub_004CA428[2] - FTargetPosition[2]) * C + FTargetPosition[2] - (Sub_004CA428[0] - FTargetPosition[0]) * S,
@@ -1137,7 +1137,7 @@ procedure TXCamera.Sub_007A8124(DeltaTime: Double);
 var Y: Single; V: TAffineVector;
 begin
   if (FElasticTargetObject <> nil) and (FElasticTargetObject.Sub_007C7EAC or
-    FElasticTargetObject.FObjectData.FMainProperty.FTargetObject) then
+    FElasticTargetObject.FObjectData.MainProperty.TargetObject) then
   begin
     V := FCameraPosition;
     V[1] := 0;
@@ -1878,7 +1878,7 @@ end;
 
 function GroupAt(Groups: TCollection; Index: Integer): TXGroup;
 begin
-  Result := XGroup.Sub_007C00F0(Groups, Index);
+  Result := TXGroups(Groups).Sub_007C00F0(Index);
 end;
 
 procedure TXCamera.Sub_007AC700;
@@ -2037,7 +2037,7 @@ begin
       for I := 0 to N - 1 do
       begin
         Start := FBoundary.Sub_004A9D98(I); Finish := FBoundary.Sub_004A9D98((I + 1) mod N);
-        Sub_004A5A20(GroundPoint, Start, Finish, Closest);
+        Closest := Sub_004A5A20(GroundPoint, Start, Finish);
         if Sub_005103E0(GroundPoint, Closest) < MinDistance then
         begin
           MinDistance := Sub_005103E0(GroundPoint, Closest); Nearest := Closest; Dir := Sub_004A2504(Start, Finish);
@@ -2564,13 +2564,13 @@ begin
   Found := False;
   Height := -3.4E38;
   List := TPersistentObjectList.Create;
-  TXSpacePartition(TXProject(CameraList.FProject).GetSpacePartition).Sub_008238CC(List, X, Z, 0.5);
+  TXSpacePartition(TXProject(CameraList.FProject).GetSpacePartition).FilterDecalsAt(List, X, Z, 0.5);
   for I := 0 to List.Count - 1 do
   begin
     Child := TXSpaceChild(List.Sub_0089DF30(I));
-    if Child.Sub_0081FFE0 then
+    if Child.CameraCollision then
     begin
-      Obj := TXGameObject(Child.FObject); // PORT: TXSpaceChild field at +$0C (the scene object)
+      Obj := TXGameObject(Child.SceneObject);
       Probe(Obj);
       Sub_007AF270(Obj);
     end;

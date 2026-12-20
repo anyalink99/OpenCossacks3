@@ -3,11 +3,10 @@ unit XDMScript;
 { Native unit XDMScript (code 0x7058B8..0x70EF3C): the game's DMScript host (TXDMScript, a TDSManager), its
   script thread, console natives and the serial procedure lists.
 
-  PARTIAL PORT (queue r9, 2026-12-20): interface after .local/port/handoff/XDMScript.draft.pas (field layout
-  checked there) and the bodies 0x7058B8..0x70653C (thread, singleton, call helpers, console natives, handle and
-  class-check accessors, compile options). The routines 0x706550..0x70EF3C (constructor, destructor, register,
-  compile/load, serialization) are still to be ported: see .local/port/handoff/r9.md. The unit needs the
-  script units DSManager, DSProgram, DSTypeClass, DSTypeArray (not ported yet). }
+  Complete port (queues r9, r14, f4): every routine of 0x7058B8..0x70EF3C, from this repository's decomp/
+  recovery and the disassembly of decomp/game-g/cossacks.exe. The script value serialization (0x70B220 size,
+  0x70B3B4 write, 0x70B54C read/convert, 0x70BB04, 0x70C8D0/0x70CC0C globals, 0x70D1F8/0x70D2A4 state) follows
+  the disassembly field by field: the stream layout is the original one. }
 
 interface
 
@@ -149,6 +148,58 @@ type
       var Info: TXSerialProcInfo): Boolean;
     function Sub_0070BD8C(const AName: AnsiString; UseCallback: Boolean; var Over: Boolean;
       var Info: TXSerialProcInfo): Boolean;
+    procedure Sub_007098A8(S: AnsiString);                                       { split F90 into the script files }
+    procedure Sub_0070A2BC(Node: TOSWParserStruct; const AName: AnsiString; T: TDSTypeBase; Data: Pointer;
+      Expand, MakeChild: Boolean);                                              { value to a parser node }
+    procedure Sub_0070A50C(Node: TOSWParserStruct; const Filter: AnsiString; Expand, SkipPrivate,
+      MakeChild: Boolean);                                                      { globals to a parser node }
+    procedure Sub_0070A59C(Node: TOSWParserStruct; T: TDSTypeBase; Data: Pointer); { value from a parser node }
+    procedure Sub_0070A708(Node: TOSWParserStruct; const Key: AnsiString; SkipPrivate, FindChild: Boolean);
+    procedure Sub_0070A7F0(Stack: TXStateMachineStack; const ClassVar, Key: AnsiString);
+    procedure Sub_0070A970(Stack: TXStateMachineStack; const ClassVar, Filter: AnsiString);
+    function Sub_0070ABD0(const AName: AnsiString): Boolean;                     { private name }
+    procedure Sub_0070ABEC(Node: TOSWParserStruct; const Filter: AnsiString);    { constants to a parser node }
+    procedure Sub_0070AC7C(const Code: AnsiString);                              { compile, run, free }
+    function Sub_0070ACA0(const FileName: AnsiString): Boolean;                  { run a script file }
+    function Sub_0070AD40(const FileName: AnsiString): Boolean;                  { run a script file in a thread }
+    function Sub_0070ADA0(const Path: AnsiString): Integer;
+    function Sub_0070ADAC(const Path: AnsiString; List: TStrings): Integer;
+    function Sub_0070ADB8(const Decl: AnsiString; Handler: Pointer): TDSBaseObject; { CreateFunction }
+    function Sub_0070AE50: TDSTypeClass;                                         { serial types (created on demand) }
+    function Sub_0070AED8(T: TDSTypeBase): Integer;
+    function Sub_0070AF38(T: TDSTypeBase): Integer;
+    function Sub_0070AF50(const AName: AnsiString): Integer;
+    function Sub_0070AF68(const AName: AnsiString): TDSBaseObject;
+    function Sub_0070AFF0(T: TDSTypeBase): Integer;
+    function Sub_0070B024(const AName: AnsiString): TDSTypeBase;
+    function Sub_0070B058(const AName: AnsiString): TDSTypeBase;                 { GetOrAddNewSerialTypesBase }
+    procedure Sub_0070BB04(Stream: TStream; T: TDSTypeBase; Data: Pointer; const Name: AnsiString;
+      Owner: TObject; UseCallback: Boolean);                                    { read a value of the same type }
+    function Sub_0070BDD4(T: TDSTypeBase): Integer;                              { collect a serial type }
+    function Sub_0070BE60(M: TXStateMachine): Integer;
+    function Sub_0070BEF0(Clean: Boolean): Integer;
+    procedure Sub_0070BF48(Clean: Boolean);
+    procedure Sub_0070BFE8(AClass: TDSTypeClass; Struct: TOSWParserStruct);
+    procedure Sub_0070C2B4(T: TDSTypeBase; Node: TOSWParserStruct);
+    function Sub_0070C374(Node: TOSWParserStruct): TDSTypeBase;
+    procedure Sub_0070C444(T: TDSTypeBase; Node: TOSWParserStruct);
+    procedure Sub_0070C4B4(Node: TOSWParserStruct; Clean: Boolean);              { LoadSerialFromParser }
+    procedure Sub_0070C6B4(Node: TOSWParserStruct; Clean: Boolean);              { SaveSerialToParser }
+    procedure Sub_0070C77C(Stream: TStream; Clean: Boolean);
+    procedure Sub_0070C7F0(Stream: TStream);
+    function Sub_0070C834: Integer;
+    procedure Sub_0070C8D0(Stream: TStream);                                     { load serialized globals }
+    procedure Sub_0070CC0C(Stream: TStream);                                     { save serialized globals }
+    procedure Sub_0070CDF0(Stream: TStream);
+    procedure Sub_0070CEA0(Stream: TStream);
+    procedure Sub_0070CF50(Stream: TStream);
+    procedure Sub_0070D000(Stream: TStream);
+    procedure Sub_0070D0B0(Stream: TStream);
+    procedure Sub_0070D160(Stream: TStream);
+    procedure Sub_0070D1F8(Stream: TStream);                                     { load the script state }
+    procedure Sub_0070D2A4(Stream: TStream);                                     { save the script state }
+    procedure Sub_0070D384;
+    procedure Sub_0070D4D4(Src, Dst: TDSTypeBase; SrcData, DstData: Pointer; Compat: Boolean); { copy a value }
     procedure Sub_0070D704(T: TDSTypeBase; Data: Pointer);                       { run the constructors of a value }
     procedure Sub_0070D8D4(T: TDSTypeBase; Data: Pointer);                       { run the destructors of a value }
     procedure Sub_0070DA80(T: TDSTypeBase; var P: Pointer; Zero, Init: Boolean); { allocate a value }
@@ -226,7 +277,8 @@ uses
   XDScriptLan, XDScriptMap, XDScriptMisc, XDScriptPlayer, XDScriptProject, XDScriptSound, XDScriptStateMachine,
   XDScriptTrigger, XDScriptUser, XDScriptBehaviour, XDScriptQueryMachine, XDScriptParser, XDScriptEditor,
   XDScriptDebug, XDScriptSteamAPP, OSWUtils, OSWScene, XDateTimeManager, XPlayer, XGroup, XGameObject, XAIRegion, XDecal,
-  XTrackNode, XLODActor, OSWGui, OSWTexture, debug, OSWApplicationFileIO, OSWMod, XRace, XFOWRender, OSWRegExpr;
+  XTrackNode, XLODActor, OSWGui, OSWTexture, debug, OSWApplicationFileIO, OSWMod, XRace, XFOWRender, OSWRegExpr,
+  OSWGeometry;
 
 function FObj(O: TObject; Ofs: Integer): TObject; inline;
 begin
@@ -1790,10 +1842,6 @@ begin
 end;
 
 { $0070DB4C }
-procedure TXDMScript.Sub_0070DB4C;
-begin
-  { PORT: body pending (0x70DB4C, 2113 bytes; carrier in .local/port/bundles/XDMScript.json) }
-end;
 
 { TXSerialProcInfo }
 
@@ -2634,6 +2682,1153 @@ begin
   if P <> nil then
     FreeMem(P);
   P := nil;
+end;
+
+
+{ $007098A8: split the merged source F90 back into the script files of the project file S (FB0 if empty) }
+procedure TXDMScript.Sub_007098A8(S: AnsiString);
+var
+  X, D2: TOSWParserEx;
+  N, N2: TOSWParserStruct;
+  L: TStringList;
+  S1, S2, S3, S4: AnsiString;
+  I, J, K: Integer;
+begin
+  if S = '' then
+    S := FB0;
+  X := TOSWParserEx.Create;
+  if X.Sub_008990CC(S) and (X.Sub_0089909C > 2) then
+  begin
+    D2 := nil;
+    N := X.Sub_008990A4(2);
+    if N <> nil then
+    begin
+      S4 := N.Sub_00896BAC('framework', '');
+      if S4 <> '' then
+      begin
+        D2 := TOSWParserEx.Create;
+        if D2.Sub_008990CC(S4) and (D2.Sub_0089909C > 0) then
+          N := D2.Sub_008990A4(0)
+        else
+          FreeAndNil(D2);
+      end;
+    end;
+    N2 := N.Sub_008959F8('files');
+    N2.Sub_00895878;
+    L := TStringList.Create;
+    L.Text := F90;
+    S2 := '';
+    J := 0;
+    for I := 0 to L.Count - 1 do
+    begin
+      S1 := Sub_00709800(L[I]);
+      if S1 <> '' then
+      begin
+        S3 := '';
+        for K := J to I - 1 do
+          if K < I - 1 then
+            S3 := S3 + L[K] + #13#10
+          else
+            S3 := S3 + L[K];
+        if S2 = '' then
+          N.Sub_00897C50('code', S3, True)
+        else
+        begin
+          N2.Sub_00895430('*').FValue := S2;
+          OSWUtils.Sub_0089A704(S2, S3);
+        end;
+        S2 := S1;
+        J := I + 1;
+      end;
+    end;
+    S3 := '';
+    for K := J to L.Count - 1 do
+      if K < L.Count - 1 then
+        S3 := S3 + L[K] + #13#10
+      else
+        S3 := S3 + L[K];
+    if S2 = '' then
+      N.Sub_00897C50('code', S3, True)
+    else
+    begin
+      N2.Sub_00895430('*').FValue := S2;
+      OSWUtils.Sub_0089A704(S2, S3);
+    end;
+    L.Free;
+    if D2 = nil then
+      X.Sub_0089940C(S)
+    else
+    begin
+      D2.Sub_0089940C(S4);
+      FreeAndNil(D2);
+    end;
+  end;
+  X.Free;
+end;
+
+{ $0070A2BC: store a script value in a parser node (MakeChild: as a new child named AName) }
+procedure TXDMScript.Sub_0070A2BC(Node: TOSWParserStruct; const AName: AnsiString; T: TDSTypeBase; Data: Pointer;
+  Expand, MakeChild: Boolean);
+var
+  N: TOSWParserStruct;
+  I, Count: Integer;
+  M: TDSBaseObject;
+  E: TDSTypeBase;
+begin
+  if (Node = nil) or (T = nil) then
+    Exit;
+  if not (T.FKind in [1..7]) then
+    Exit;
+  if MakeChild then
+    N := Node.Sub_00895430(AName)
+  else
+    N := Node;
+  case T.FKind of
+    1, 2:
+      if T.Sub_0051FBD0 = 1 then
+        N.Sub_008957BC(PByte(Data)^)
+      else if T.Sub_0051FBD0 = 2 then
+        N.Sub_008957BC(PSmallInt(Data)^)
+      else
+        N.Sub_008957BC(PInteger(Data)^);
+    3:
+      N.Sub_0089580C(PSingle(Data)^);
+    4:
+      N.FValue := PAnsiString(Data)^;
+    5:
+      N.Sub_00895774(PBoolean(Data)^);
+    6:
+      if Expand then
+      begin
+        Count := TDSTypeArray(T).FHigh - TDSTypeArray(T).FLow;
+        if Count >= 0 then
+          for I := 0 to Count do
+          begin
+            E := TDSTypeArray(T).FElemType;
+            Sub_0070A2BC(N, '*', E, Pointer(PByte(Data) + E.Sub_0051FBD0 * I), Expand, True);
+          end;
+      end
+      else
+        N.FValue := T.Sub_0051FB9C;
+    7:
+      for I := 0 to TDSTypeCompileBase(T).Sub_0051F980 - 1 do
+      begin
+        M := TDSTypeCompileBase(T).Sub_0051F958(I);
+        Sub_0070A2BC(N, M.FName, TDSBaseDataObject(M).FDataType, DataAt(Data, M.FAddress), Expand, True);
+      end;
+  end;
+end;
+
+{ $0070A50C: store the global script variables (Filter: only that name) in a parser node }
+procedure TXDMScript.Sub_0070A50C(Node: TOSWParserStruct; const Filter: AnsiString; Expand, SkipPrivate,
+  MakeChild: Boolean);
+var
+  I: Integer;
+  V: TDSBaseObject;
+begin
+  if Node = nil then
+    Exit;
+  for I := 0 to Sub_0051944C - 1 do
+  begin
+    V := Sub_00519424(I);
+    if SkipPrivate and Sub_0070ABD0(V.FName) then
+      Continue;
+    if (Filter = '') or SameText(Filter, V.FName) then
+      Sub_0070A2BC(Node, V.FName, TDSBaseDataObject(V).FDataType, V.FAddress, Expand, MakeChild);
+  end;
+end;
+
+{ $0070A59C: load a script value from a parser node }
+procedure TXDMScript.Sub_0070A59C(Node: TOSWParserStruct; T: TDSTypeBase; Data: Pointer);
+var
+  I, Count: Integer;
+  C: TOSWParserStruct;
+  V: TDSBaseObject;
+begin
+  case T.FKind of
+    1, 2:
+      if T.Sub_0051FBD0 = 1 then
+        PByte(Data)^ := Byte(Node.Sub_00895594)
+      else if T.Sub_0051FBD0 = 2 then
+        PSmallInt(Data)^ := SmallInt(Node.Sub_00895594)
+      else
+        PInteger(Data)^ := Node.Sub_00895594;
+    3:
+      PSingle(Data)^ := Node.Sub_008955A0;
+    4:
+      PAnsiString(Data)^ := Node.FValue;
+    5:
+      PBoolean(Data)^ := Node.Sub_0089554C;
+    6:
+      begin
+        Count := Node.Sub_008959B0;
+        for I := 0 to Count - 1 do
+        begin
+          C := Node.Sub_00895D5C(I);
+          if I <= TDSTypeArray(T).FHigh - TDSTypeArray(T).FLow then
+            Sub_0070A59C(C, TDSTypeArray(T).FElemType,
+              Pointer(PByte(Data) + TDSTypeArray(T).FElemType.Sub_0051FBD0 * I));
+        end;
+      end;
+    7:
+      begin
+        Count := Node.Sub_008959B0;
+        for I := 0 to Count - 1 do
+        begin
+          C := Node.Sub_00895D5C(I);
+          V := T.Sub_0051FCC8(C.FName);
+          if V <> nil then
+            Sub_0070A59C(C, TDSBaseDataObject(V).FDataType, DataAt(Data, V.FAddress));
+        end;
+      end;
+  end;
+end;
+
+{ $0070A708: load the global script variables from a parser node (Key: only that variable) }
+procedure TXDMScript.Sub_0070A708(Node: TOSWParserStruct; const Key: AnsiString; SkipPrivate, FindChild: Boolean);
+var
+  I, Count: Integer;
+  N: TOSWParserStruct;
+  V: TDSBaseObject;
+begin
+  if Node = nil then
+    Exit;
+  if Key <> '' then
+  begin
+    if FindChild then
+      N := Node.Sub_008959F8(Key)
+    else
+      N := Node;
+    V := Sub_0051FCC8(Key);
+    if (N <> nil) and (V <> nil) and not (SkipPrivate and Sub_0070ABD0(Key)) then
+      Sub_0070A59C(N, TDSBaseDataObject(V).FDataType, V.FAddress);
+  end
+  else
+  begin
+    Count := Node.Sub_008959B0;
+    for I := 0 to Count - 1 do
+    begin
+      N := Node.Sub_00895D5C(I);
+      if SkipPrivate and Sub_0070ABD0(N.FName) then
+        Continue;
+      V := Sub_0051FCC8(N.FName);
+      if V <> nil then
+        Sub_0070A59C(N, TDSBaseDataObject(V).FDataType, V.FAddress);
+    end;
+  end;
+end;
+
+{ $0070A7F0: load simple global variables (or members of the global ClassVar) from a state machine stack }
+procedure TXDMScript.Sub_0070A7F0(Stack: TXStateMachineStack; const ClassVar, Key: AnsiString);
+var
+  V: TDSBaseObject;
+  Base: TDSTypeBase;
+  Off: Pointer;
+  First, Last, I: Integer;
+  S1, S2: AnsiString;
+  P: Pointer;
+begin
+  if Stack = nil then
+    Exit;
+  Base := nil;
+  Off := nil;
+  if ClassVar <> '' then
+  begin
+    V := Sub_0051FCC8(ClassVar);
+    if V <> nil then
+    begin
+      Base := TDSBaseDataObject(V).FDataType;
+      Off := V.FAddress;
+    end;
+  end;
+  if Key = '' then
+  begin
+    First := 0;
+    Last := Stack.Sub_00865328;
+  end
+  else
+  begin
+    First := Stack.Sub_00865338(Key);
+    Last := First + 1;
+  end;
+  if First < 0 then
+    Exit;
+  for I := First to Last - 1 do
+  begin
+    S1 := Stack.Sub_00865374(I);
+    S2 := Stack.Sub_008653AC(I);
+    if Base <> nil then
+      V := Base.Sub_0051FCC8(S1)
+    else
+      V := Sub_0051FCC8(S1);
+    if V = nil then
+      Continue;
+    P := DataAt(Off, V.FAddress);
+    case TDSBaseDataObject(V).FDataType.FKind of
+      1, 2: PInteger(P)^ := StrToIntDef(S2, PInteger(P)^);
+      3: PSingle(P)^ := OSWUtils.Sub_0089A5D4(S2, PSingle(P)^);
+      4: PAnsiString(P)^ := S2;
+      5: PBoolean(P)^ := StrToBoolDef(S2, PBoolean(P)^);
+    end;
+  end;
+end;
+
+{ $0070A970: store simple global variables (or members of the global ClassVar) in a state machine stack }
+procedure TXDMScript.Sub_0070A970(Stack: TXStateMachineStack; const ClassVar, Filter: AnsiString);
+var
+  V: TDSBaseObject;
+  Base: TDSTypeBase;
+  Off, P: Pointer;
+  N, I: Integer;
+begin
+  if Stack = nil then
+    Exit;
+  Base := nil;
+  Off := nil;
+  if ClassVar <> '' then
+  begin
+    V := Sub_0051FCC8(ClassVar);
+    if V <> nil then
+    begin
+      Base := TDSBaseDataObject(V).FDataType;
+      Off := V.FAddress;
+    end;
+  end;
+  if Base <> nil then
+    N := TDSTypeCompileBase(Base).Sub_0051F980
+  else
+    N := Sub_0051944C;
+  for I := 0 to N - 1 do
+  begin
+    if Base <> nil then
+      V := TDSTypeCompileBase(Base).Sub_0051F958(I)
+    else
+      V := Sub_00519424(I);
+    if (Filter <> '') and not SameText(V.FName, Filter) then
+      Continue;
+    P := DataAt(Off, V.FAddress);
+    case TDSBaseDataObject(V).FDataType.FKind of
+      1, 2: Stack.Sub_00865458(V.FName, IntToStr(PInteger(P)^));
+      3: Stack.Sub_00865458(V.FName, FloatToStr(PSingle(P)^));
+      4: Stack.Sub_00865458(V.FName, PAnsiString(P)^);
+      5: Stack.Sub_00865458(V.FName, BoolToStr(PBoolean(P)^, False));
+    end;
+  end;
+end;
+
+{ $0070ABD0: name is in the private list }
+function TXDMScript.Sub_0070ABD0(const AName: AnsiString): Boolean;
+begin
+  Result := F9C.IndexOf(AName) > -1;
+end;
+
+{ $0070ABEC: store the global constants (Filter: only that name) in a parser node }
+procedure TXDMScript.Sub_0070ABEC(Node: TOSWParserStruct; const Filter: AnsiString);
+var
+  I: Integer;
+  C: TDSBaseObject;
+begin
+  for I := 0 to Sub_005200F0 - 1 do
+  begin
+    C := Sub_005200C8(I);
+    if (Filter = '') or SameText(Filter, C.FName) then
+      Node.Sub_008971C4(C.FName, TDSConstant(C).FText);
+  end;
+end;
+
+{ $0070AC7C: compile (options $80), run and free a code snippet }
+procedure TXDMScript.Sub_0070AC7C(const Code: AnsiString);
+var
+  P: TDSProgram;
+begin
+  P := Sub_0070653C(Code, $80);
+  P.Sub_0051D464;
+  P.Free;
+end;
+
+{ $0070ACA0: run a script file }
+function TXDMScript.Sub_0070ACA0(const FileName: AnsiString): Boolean;
+var
+  S: AnsiString;
+begin
+  S := OSWUtils.Sub_0089A764(FileName);
+  if S <> '' then
+  begin
+    Sub_0070AC7C(S);
+    Result := True;
+  end
+  else
+    Result := False;
+end;
+
+{ $0070AD40: run a script file in a thread }
+function TXDMScript.Sub_0070AD40(const FileName: AnsiString): Boolean;
+var
+  S: AnsiString;
+begin
+  S := OSWUtils.Sub_0089A764(FileName);
+  if S <> '' then
+    Result := Sub_0070AD00(S)
+  else
+    Result := False;
+end;
+
+{ $0070ADA0: list the files of Path into F68 }
+function TXDMScript.Sub_0070ADA0(const Path: AnsiString): Integer;
+begin
+  Result := OSWApplicationFileIO.Sub_004C36D8(Path, F68);
+end;
+
+{ $0070ADAC }
+function TXDMScript.Sub_0070ADAC(const Path: AnsiString; List: TStrings): Integer;
+begin
+  Result := OSWApplicationFileIO.Sub_004C36D8(Path, List);
+end;
+
+{ $0070ADB8: register a native routine, log a failure }
+function TXDMScript.Sub_0070ADB8(const Decl: AnsiString; Handler: Pointer): TDSBaseObject;
+begin
+  Result := Sub_0051A78C(Decl, Handler);
+  if Result = nil then
+    debug.Sub_008CEC54('TXDMScript.CreateFunction(%s)', [Decl]);
+end;
+
+{ $0070AE50: serial types class (created on first use) }
+function TXDMScript.Sub_0070AE50: TDSTypeClass;
+begin
+  if FB4 = nil then
+    FB4 := TDSTypeClass.Create('', [], nil, 1, 0);
+  Result := FB4;
+end;
+
+{ $0070AED8: index of a serial type with the same layout as T, -1 }
+function TXDMScript.Sub_0070AED8(T: TDSTypeBase): Integer;
+var
+  I: Integer;
+begin
+  Result := -1;
+  for I := 0 to FB4.Sub_0052012C - 1 do
+    if Sub_0070D3C4(T, TDSTypeBase(FB4.Sub_00520104(I)), False) then
+    begin
+      Result := I;
+      Break;
+    end;
+end;
+
+{ $0070AF38 }
+function TXDMScript.Sub_0070AF38(T: TDSTypeBase): Integer;
+begin
+  if FB4 <> nil then
+    Result := FB4.Sub_005200F8(T)
+  else
+    Result := -1;
+end;
+
+{ $0070AF50 }
+function TXDMScript.Sub_0070AF50(const AName: AnsiString): Integer;
+begin
+  if FB4 <> nil then
+    Result := FB4.Sub_00520134(AName)
+  else
+    Result := -1;
+end;
+
+{ $0070AF68 }
+function TXDMScript.Sub_0070AF68(const AName: AnsiString): TDSBaseObject;
+var
+  I: Integer;
+begin
+  I := Sub_0070AF50(AName);
+  if (I >= 0) and (I < FB4.Sub_0052012C) then
+    Result := FB4.Sub_00520104(I)
+  else
+    Result := nil;
+end;
+
+{ $0070AFF0: add a serial type, its index }
+function TXDMScript.Sub_0070AFF0(T: TDSTypeBase): Integer;
+begin
+  if FB4 = nil then
+    Sub_0070AE50;
+  FB4.Sub_005203DC(T);
+  Result := FB4.Sub_0052012C - 1;
+end;
+
+{ $0070B024: new serial class type }
+function TXDMScript.Sub_0070B024(const AName: AnsiString): TDSTypeBase;
+begin
+  if FB4 = nil then
+    Sub_0070AE50;
+  Result := FB4.Sub_0051F89C(AName, [7, 8], 3, 0);
+end;
+
+{ $0070B058: GetOrAddNewSerialTypesBase }
+function TXDMScript.Sub_0070B058(const AName: AnsiString): TDSTypeBase;
+var
+  N, R, S: AnsiString;
+  First, Last: Integer;
+  X: TDSTypeBase;
+begin
+  if FB4 = nil then
+    Sub_0070AE50;
+  Last := Sub_00706C9C(AName, N, R, First);
+  Result := TDSTypeBase(Sub_0051F588(R));
+  if Result = nil then
+    Result := FB4.Sub_0051FCB0(Sub_00518340(R));
+  if (Result = nil) and (Sub_0070715C(First, Last) > 0) then
+    Result := Sub_0070B058(R);
+  if (Result <> nil) and (Sub_0070715C(First, Last) > 0) then
+  begin
+    S := Sub_00517FF0(Sub_0070716C(First, Last), Sub_00707178(First, Last), Result, 0);
+    X := FB4.Sub_0051FCB0(S);
+    if X = nil then
+    begin
+      X := FB4.Sub_0051F890(S, 0, Sub_0070716C(First, Last), Sub_00707178(First, Last), Result);
+      if X = nil then
+        debug.Sub_008CECB0('GetOrAddNewSerialTypesBase() - failed to create array: ' + S);
+    end;
+    Result := X;
+  end;
+end;
+
+{ $0070BB04: read a script value saved with the same type T }
+procedure TXDMScript.Sub_0070BB04(Stream: TStream; T: TDSTypeBase; Data: Pointer; const Name: AnsiString;
+  Owner: TObject; UseCallback: Boolean);
+var
+  S: AnsiString;
+  Count, I: Integer;
+  Info: TXSerialProcInfo;
+  Over: Boolean;
+  M: TDSBaseObject;
+  E: TDSTypeBase;
+begin
+  case T.FKind of
+    1:
+      Stream.Seek(Int64(T.Sub_0051FBD0), soCurrent);
+    2, 3, 5:
+      Stream.Read(Data^, T.Sub_0051FBD0);
+    4:
+      begin
+        S := ValueReader.Sub_00846A44(Stream);
+        PAnsiString(Data)^ := S;
+      end;
+    6:
+      case Sub_0070B20C(T).FKind of
+        1:
+          Stream.Seek(Int64(T.Sub_0051FBD0), soCurrent);
+        2, 3, 5:
+          Stream.Read(Data^, T.Sub_0051FBD0);
+        4, 7:
+          begin
+            Count := TDSTypeArray(T).FHigh - TDSTypeArray(T).FLow;
+            if Count >= 0 then
+              for I := 0 to Count do
+              begin
+                E := TDSTypeArray(T).FElemType;
+                Sub_0070BB04(Stream, E, Pointer(PByte(Data) + E.Sub_0051FBD0 * I), Name, Owner, True);
+              end;
+          end;
+      end;
+    7:
+      begin
+        Sub_0070BD8C(T.FName, UseCallback, Over, Info);
+        if not Over then
+          for I := 0 to TDSTypeCompileBase(T).Sub_0051F980 - 1 do
+          begin
+            M := TDSTypeCompileBase(T).Sub_0051F958(I);
+            Sub_0070BB04(Stream, TDSBaseDataObject(M).FDataType, DataAt(Data, M.FAddress), M.FName, Owner, True);
+          end;
+        if Info <> nil then
+          Info.Sub_0070EB94(Stream, Data, @Name, Owner, T, nil, @G008FA4F8);
+      end;
+  end;
+end;
+
+{ $0070BDD4: add a class/array type (and the types it uses) to the serial types, its index (-1: not a class/array) }
+function TXDMScript.Sub_0070BDD4(T: TDSTypeBase): Integer;
+var
+  I: Integer;
+begin
+  if (T.FKind <> 7) and (T.FKind <> 6) then
+  begin
+    Result := -1;
+    Exit;
+  end;
+  if T.FKind = 7 then
+    Result := Sub_0070AF38(T)
+  else
+    Result := Sub_0070AED8(T);
+  if Result <> -1 then
+    Exit;
+  Sub_0070AE50;
+  if T.FKind = 7 then
+  begin
+    for I := 0 to TDSTypeCompileBase(T).Sub_0051F980 - 1 do
+      Sub_0070BDD4(TDSBaseDataObject(TDSTypeCompileBase(T).Sub_0051F958(I)).FDataType);
+  end
+  else if T.FKind = 6 then
+    Sub_0070BDD4(TDSTypeArray(T).FElemType);
+  Result := Sub_0070AFF0(T);
+end;
+
+{ $0070BE60: add the argument types of a state machine to the serial types, the number of active arguments }
+function TXDMScript.Sub_0070BE60(M: TXStateMachine): Integer;
+var
+  I: Integer;
+  Info: TXArgInfo;
+  X: TDSBaseObject;
+begin
+  Result := 0;
+  if M.FArgs = nil then
+    Exit;
+  for I := 0 to M.FArgs.Sub_00866CF0 - 1 do
+  begin
+    Info := M.FArgs.Sub_00866D3C(I);
+    if Info.FActive then
+    begin
+      X := M.FArgs.Sub_00866E6C(I);
+      if X <> nil then
+      begin
+        Info.FIndex := Sub_0070BDD4(TDSTypeBase(X));
+        if (Info.FIndex = -1) and dsBase.Sub_0051F52C(X) then
+          Info.FIndex := -2;
+      end;
+      Inc(Result);
+    end;
+  end;
+end;
+
+{ $0070BEF0: serial types of all library machines }
+function TXDMScript.Sub_0070BEF0(Clean: Boolean): Integer;
+var
+  I: Integer;
+begin
+  Result := 0;
+  if Clean then
+    Sub_0070AEA0;
+  if Sub_00705E7C <> nil then
+    for I := 0 to Sub_00705E7C.Sub_0056A934 - 1 do
+      Inc(Result, Sub_0070BE60(Sub_00705E7C.Sub_0056A8A0(I)));
+end;
+
+{ $0070BF48: serial types of the serialized global variables (FA4) }
+procedure TXDMScript.Sub_0070BF48(Clean: Boolean);
+var
+  I: Integer;
+  V: TDSBaseObject;
+begin
+  if Clean then
+    Sub_0070AEA0;
+  if FA4 = nil then
+    Exit;
+  for I := 0 to FA4.Count - 1 do
+  begin
+    V := Sub_0051FCC8(FA4[I]);
+    if V <> nil then
+      Sub_0070BDD4(TDSBaseDataObject(V).FDataType);
+  end;
+end;
+
+{ $0070BFE8: LoadSerialTypeClassFromStruct }
+procedure TXDMScript.Sub_0070BFE8(AClass: TDSTypeClass; Struct: TOSWParserStruct);
+var
+  Success: Boolean;
+  I: Integer;
+  MT: TDSTypeBase;
+begin
+  Success := Struct.Sub_008959B0 > 0;
+  for I := 0 to Struct.Sub_008959B0 - 1 do
+  begin
+    MT := dsBase.Sub_0051F588(Struct.Sub_00895D5C(I).FValue);
+    if MT = nil then
+      MT := FB4.Sub_0051FCB0(Sub_00518340(Struct.Sub_00895D5C(I).FValue));
+    if MT <> nil then
+    begin
+      if not (2 in MT.FFlags) then
+        Success := False;
+      if AClass.Sub_0051FCC8(Struct.Sub_00895D5C(I).FName) = nil then
+      begin
+        if AClass.Sub_00520F9C(Struct.Sub_00895D5C(I).FName, [7, 12], MT, 0, Point(0, 0)) = nil then
+        begin
+          debug.Sub_008CECB0('LoadSerialTypeClassFromStruct() - failed to create member of class: ' + Struct.FName +
+            '::' + Struct.Sub_00895D5C(I).FName + '=' + Struct.Sub_00895D5C(I).FValue);
+          Success := False;
+        end;
+      end
+      else
+      begin
+        debug.Sub_008CECB0('LoadSerialTypeClassFromStruct() - already existed member of class: ' + Struct.FName +
+          '::' + Struct.Sub_00895D5C(I).FName + '=' + Struct.Sub_00895D5C(I).FValue);
+        Success := False;
+      end;
+    end
+    else
+    begin
+      debug.Sub_008CECB0('LoadSerialTypeClassFromStruct() - failed to create member of class: ' + Struct.FName +
+        '::' + Struct.Sub_00895D5C(I).FName + '=' + Struct.Sub_00895D5C(I).FValue);
+      Success := False;
+    end;
+  end;
+  if Success then
+    AClass.Sub_0051FBA8;
+end;
+
+{ $0070C2B4: store the members of a serial class in a node (name = type name, arrays as type text) }
+procedure TXDMScript.Sub_0070C2B4(T: TDSTypeBase; Node: TOSWParserStruct);
+var
+  I: Integer;
+  M: TDSBaseObject;
+begin
+  for I := 0 to TDSTypeCompileBase(T).Sub_0051F980 - 1 do
+  begin
+    M := TDSTypeCompileBase(T).Sub_0051F958(I);
+    if TDSBaseDataObject(M).FDataType.FKind = 6 then
+      Node.Sub_008971C4(M.FName, TDSTypeArray(TDSBaseDataObject(M).FDataType).Sub_00518184)
+    else
+      Node.Sub_008971C4(M.FName, TDSBaseDataObject(M).FDataType.FName);
+  end;
+end;
+
+{ $0070C374: LoadSerialTypeArrayFromStruct }
+function TXDMScript.Sub_0070C374(Node: TOSWParserStruct): TDSTypeBase;
+begin
+  Result := Sub_0070B058(Node.FValue);
+  if Result = nil then
+    debug.Sub_008CECB0('LoadSerialTypeArrayFromStruct() - failed to create array: ' + Node.FName + '=' + Node.FValue);
+end;
+
+{ $0070C444: store a serial array type in a node }
+procedure TXDMScript.Sub_0070C444(T: TDSTypeBase; Node: TOSWParserStruct);
+begin
+  Node.FName := TDSTypeArray(T).Sub_00517FD4;
+  Node.FValue := TDSTypeArray(T).Sub_00518184;
+end;
+
+{ $0070C4B4: LoadSerialFromParser }
+procedure TXDMScript.Sub_0070C4B4(Node: TOSWParserStruct; Clean: Boolean);
+var
+  I: Integer;
+  Item: TOSWParserStruct;
+  C: TDSBaseObject;
+begin
+  if FB4 = nil then
+    Sub_0070AE50;
+  if Clean then
+    Sub_0070AEA0;
+  for I := 0 to Node.Sub_008959B0 - 1 do
+  begin
+    Item := Node.Sub_00895D5C(I);
+    if Item.Sub_008959B0 > 0 then
+    begin
+      C := Sub_0070AF68(Item.FName);
+      if C = nil then
+        C := Sub_0070B024(Item.FName);
+      if C <> nil then
+        Sub_0070BFE8(TDSTypeClass(C), Item)
+      else
+        debug.Sub_008CECB0('LoadSerialFromParser() - failed to create class: ' + Item.FName);
+    end
+    else if Sub_00707184(Item.FValue) then
+    begin
+      if Sub_0070C374(Item) = nil then
+        debug.Sub_008CECB0('LoadSerialFromParser() - failed to create array: ' + Item.FName);
+    end
+    else
+      debug.Sub_008CECB0('LoadSerialFromParser() - invalid format of array: ' + Item.FName);
+  end;
+  Sub_0070D384;
+end;
+
+{ $0070C6B4: SaveSerialToParser }
+procedure TXDMScript.Sub_0070C6B4(Node: TOSWParserStruct; Clean: Boolean);
+var
+  I: Integer;
+  T: TDSBaseObject;
+begin
+  if Clean then
+    Node.Sub_00895878;
+  if FB4 = nil then
+    Exit;
+  for I := 0 to FB4.Sub_0052012C - 1 do
+  begin
+    T := Sub_0070AFA0(I);
+    if TDSTypeBase(T).FKind = 7 then
+      Sub_0070C2B4(TDSTypeBase(T), Node.Sub_00895430(T.FName))
+    else if TDSTypeBase(T).FKind = 6 then
+      Sub_0070C444(TDSTypeBase(T), Node.Sub_00895430(TDSTypeArray(T).Sub_00517FD4));
+  end;
+end;
+
+{ $0070C77C: load the serial types from a binary parser stream }
+procedure TXDMScript.Sub_0070C77C(Stream: TStream; Clean: Boolean);
+var
+  P: TOSWParserEx;
+  I: Integer;
+begin
+  if FB4 = nil then
+    Sub_0070AE50;
+  if Clean then
+    Sub_0070AEA0;
+  P := TOSWParserEx.Create;
+  P.Sub_00899EFC(Stream);
+  for I := 0 to P.Sub_0089909C - 1 do
+    Sub_0070C4B4(P.Sub_008990A4(I), False);
+  P.Free;
+end;
+
+{ $0070C7F0: save the serial types as a binary parser stream }
+procedure TXDMScript.Sub_0070C7F0(Stream: TStream);
+var
+  P: TOSWParserEx;
+begin
+  P := TOSWParserEx.Create;
+  Sub_0070C6B4(P.Sub_00899DBC(nil, '', '', ''), False);
+  P.Sub_00899E8C(Stream);
+  P.Free;
+end;
+
+{ $0070C834: number of serialized global variables that exist }
+function TXDMScript.Sub_0070C834: Integer;
+var
+  I: Integer;
+begin
+  Result := 0;
+  if FA4 = nil then
+    Exit;
+  for I := 0 to FA4.Count - 1 do
+    if Sub_0051FCC8(FA4[I]) <> nil then
+      Inc(Result);
+end;
+
+{ $0070C8D0: LoadSerializedFromBinStream (serialized global variables) }
+procedure TXDMScript.Sub_0070C8D0(Stream: TStream);
+var
+  Count, I, Index, Size, Bytes: Integer;
+  Name, TypeName: AnsiString;
+  V: TDSBaseObject;
+  Saved, Dest: TDSTypeBase;
+  Data: Pointer;
+begin
+  Stream.Read(Count, 4);
+  for I := 1 to Count do
+  begin
+    Name := ValueReader.Sub_00846A44(Stream);
+    TypeName := ValueReader.Sub_00846A44(Stream);
+    Stream.Read(Index, 4);
+    Stream.Read(Size, 4);
+    Stream.Read(Bytes, 4);
+    V := Sub_0051FCC8(Name);
+    if V <> nil then
+    begin
+      if Index = -2 then
+        Saved := dsBase.Sub_0051F588(TypeName)
+      else if (Index >= 0) and (Sub_0070AFD8 > Index) and
+        (TDSTypeBase(Sub_0070AFA0(Index)).FKind = TDSBaseDataObject(V).FDataType.FKind) then
+        Saved := TDSTypeBase(Sub_0070AFA0(Index))
+      else if FB4 <> nil then
+        Saved := FB4.Sub_0051FCB0(TypeName)
+      else
+        Saved := nil;
+      if (Saved = nil) or (Saved.Sub_0051FBD0 <> Size) then
+      begin
+        Stream.Seek(Int64(Bytes), soCurrent);
+        debug.Sub_008CECB0('LoadSerializedFromBinStream() - serialized type not found: ' + Name + '=' + TypeName);
+      end
+      else
+      begin
+        Dest := TDSBaseDataObject(V).FDataType;
+        Data := V.FAddress;
+        if Sub_0070D3C4(Saved, Dest, False) then
+          Sub_0070B54C(Stream, nil, Dest, Data, Name, nil, True, True)
+        else if Saved.FKind = Dest.FKind then
+          Sub_0070B54C(Stream, Saved, Dest, Data, Name, nil, True, False)
+        else
+        begin
+          Stream.Seek(Int64(Bytes), soCurrent);
+          debug.Sub_008CECB0('LoadSerializedFromBinStream() - invalid serialized type: ' + Name + '=' + TypeName);
+        end;
+      end;
+    end
+    else
+    begin
+      Stream.Seek(Int64(Bytes), soCurrent);
+      debug.Sub_008CECB0('LoadSerializedFromBinStream() - unknown serialized variable: ' + Name + '=' + TypeName);
+    end;
+  end;
+end;
+
+{ $0070CC0C: SaveSerializedToBinStream (serialized global variables) }
+procedure TXDMScript.Sub_0070CC0C(Stream: TStream);
+var
+  Count, I, Index, Size, Bytes: Integer;
+  V: TDSBaseObject;
+  T: TDSTypeBase;
+begin
+  Count := 0;
+  if FA4 <> nil then
+    for I := 0 to FA4.Count - 1 do
+      if Sub_0051FCC8(FA4[I]) <> nil then
+        Inc(Count);
+  Stream.Write(Count, 4);
+  if Count <= 0 then
+    Exit;
+  for I := 0 to FA4.Count - 1 do
+  begin
+    V := Sub_0051FCC8(FA4[I]);
+    if V = nil then
+      Continue;
+    T := TDSBaseDataObject(V).FDataType;
+    Index := Sub_0070BDD4(T);
+    if (Index = -1) and dsBase.Sub_0051F52C(T) then
+      Index := -2;
+    Size := T.Sub_0051FBD0;
+    Bytes := Sub_0070B220(T, V.FAddress, V.FName, nil, True);
+    ValueReader.Sub_00846A88(Stream, V.FName);
+    ValueReader.Sub_00846A88(Stream, T.FName);
+    Stream.Write(Index, 4);
+    Stream.Write(Size, 4);
+    Stream.Write(Bytes, 4);
+    Sub_0070B3B4(Stream, T, V.FAddress, V.FName, nil, True);
+  end;
+end;
+
+{ call a serial hook routine F (stdcall F(nil, Stream)) }
+procedure CallSerialHook(F: TDSFunction; Stream: TStream);
+var
+  Args: array of Pointer;
+begin
+  if (F <> nil) and (F.FAddress <> nil) then
+  begin
+    SetLength(Args, 1);
+    Args[0] := Stream;
+    Sub_007059F0(F.FAddress, Args);
+  end;
+end;
+
+{ $0070CDF0 } procedure TXDMScript.Sub_0070CDF0(Stream: TStream); begin CallSerialHook(FD4, Stream); end;
+{ $0070CEA0 } procedure TXDMScript.Sub_0070CEA0(Stream: TStream); begin CallSerialHook(FD8, Stream); end;
+{ $0070CF50 } procedure TXDMScript.Sub_0070CF50(Stream: TStream); begin CallSerialHook(FDC, Stream); end;
+{ $0070D000 } procedure TXDMScript.Sub_0070D000(Stream: TStream); begin CallSerialHook(FE0, Stream); end;
+{ $0070D0B0 } procedure TXDMScript.Sub_0070D0B0(Stream: TStream); begin CallSerialHook(FE4, Stream); end;
+
+{ $0070D160 }
+procedure TXDMScript.Sub_0070D160(Stream: TStream);
+begin
+  if FB8 <> nil then
+    FB8.Sub_0070EED4;
+  CallSerialHook(FE8, Stream);
+end;
+
+{ $0070D1F8: load the serialized script state (types, library arguments, globals) }
+procedure TXDMScript.Sub_0070D1F8(Stream: TStream);
+begin
+  if FB4 = nil then
+    Sub_0070AE50;
+  Sub_0070AEA0;
+  Stream.Read(FEC, 4);
+  Stream.Read(FF0, 4);
+  Stream.Read(FF4, 4);
+  Sub_0070D000(Stream);
+  if FEC > 0 then
+    Sub_0070C77C(Stream, False);
+  if FF0 > 0 then
+    Sub_00705E7C.Sub_0056ABDC(Stream, True);
+  if FF4 > 0 then
+    Sub_0070C8D0(Stream);
+  Sub_0070D0B0(Stream);
+end;
+
+{ $0070D2A4: save the serialized script state }
+procedure TXDMScript.Sub_0070D2A4(Stream: TStream);
+begin
+  if FB4 = nil then
+    Sub_0070AE50;
+  Sub_0070AEA0;
+  Sub_0070BF48(False);
+  FF0 := Sub_0070BEF0(False);
+  FEC := FB4.Sub_0052012C;
+  FF4 := Sub_0070C834;
+  Stream.Write(FEC, 4);
+  Stream.Write(FF0, 4);
+  Stream.Write(FF4, 4);
+  Sub_0070CDF0(Stream);
+  if FEC > 0 then
+    Sub_0070C7F0(Stream);
+  if FF0 > 0 then
+    Sub_00705E7C.Sub_0056AD00(Stream, True);
+  if FF4 > 0 then
+    Sub_0070CC0C(Stream);
+  Sub_0070CEA0(Stream);
+end;
+
+{ $0070D384: complete the serial types (last first) }
+procedure TXDMScript.Sub_0070D384;
+var
+  I: Integer;
+  T: TDSBaseObject;
+begin
+  if FB4 = nil then
+    Exit;
+  for I := FB4.Sub_0052012C - 1 downto 0 do
+  begin
+    T := Sub_0070AFA0(I);
+    if not (2 in T.FFlags) then
+      T.Sub_0051FBA8;
+  end;
+end;
+
+{ $0070D4D4: copy a script value between two (compatible) types }
+procedure TXDMScript.Sub_0070D4D4(Src, Dst: TDSTypeBase; SrcData, DstData: Pointer; Compat: Boolean);
+var
+  I, Count: Integer;
+  MS, MD: TDSBaseObject;
+  ES, ED: TDSTypeBase;
+begin
+  if (Src = nil) or (Dst = nil) or (SrcData = nil) or (DstData = nil) then
+    Exit;
+  if Sub_0070D3C4(Src, Dst, Compat) then
+  begin
+    case Dst.FKind of
+      4:
+        PAnsiString(DstData)^ := PAnsiString(SrcData)^;
+      7:
+        for I := 0 to TDSTypeCompileBase(Dst).Sub_0051F980 - 1 do
+        begin
+          MD := TDSTypeCompileBase(Dst).Sub_0051F958(I);
+          MS := TDSTypeCompileBase(Src).Sub_0051F958(I);
+          Sub_0070D4D4(TDSBaseDataObject(MS).FDataType, TDSBaseDataObject(MD).FDataType, DataAt(SrcData, MS.FAddress),
+            DataAt(DstData, MD.FAddress), True);
+        end;
+      6:
+        begin
+          Count := TDSTypeArray(Dst).FHigh - TDSTypeArray(Dst).FLow;
+          if Count >= 0 then
+            for I := 0 to Count do
+            begin
+              ES := TDSTypeArray(Src).FElemType;
+              ED := TDSTypeArray(Dst).FElemType;
+              Sub_0070D4D4(ES, ED, Pointer(PByte(SrcData) + ES.Sub_0051FBD0 * I),
+                Pointer(PByte(DstData) + ED.Sub_0051FBD0 * I), True);
+            end;
+        end;
+    else
+      Move(SrcData^, DstData^, Dst.Sub_0051FBD0);
+    end;
+  end
+  else if Dst.FKind = Src.FKind then
+  begin
+    if Dst.FKind = 7 then
+    begin
+      for I := 0 to TDSTypeCompileBase(Dst).Sub_0051F980 - 1 do
+      begin
+        MD := TDSTypeCompileBase(Dst).Sub_0051F958(I);
+        MS := Src.Sub_0051FCC8(MD.FName);
+        if MS <> nil then
+          Sub_0070D4D4(TDSBaseDataObject(MS).FDataType, TDSBaseDataObject(MD).FDataType, DataAt(SrcData, MS.FAddress),
+            DataAt(DstData, MD.FAddress), False);
+      end;
+    end
+    else if Dst.FKind = 6 then
+    begin
+      if TDSTypeArray(Src).FElemType.FKind <> TDSTypeArray(Dst).FElemType.FKind then
+        Exit;
+      Count := OSWGeometry.Sub_004A6D10(TDSTypeArray(Dst).FHigh - TDSTypeArray(Dst).FLow,
+        TDSTypeArray(Src).FHigh - TDSTypeArray(Src).FLow);
+      if Count >= 0 then
+        for I := 0 to Count do
+        begin
+          ES := TDSTypeArray(Src).FElemType;
+          ED := TDSTypeArray(Dst).FElemType;
+          Sub_0070D4D4(ES, ED, Pointer(PByte(SrcData) + ES.Sub_0051FBD0 * I),
+            Pointer(PByte(DstData) + ED.Sub_0051FBD0 * I), False);
+        end;
+    end;
+  end;
+end;
+
+{ $0070DB4C: PrepareSerialProcList (resolve the serial types and procedures by name, own first, then program F94) }
+function FindSerialFunc(S: TXDMScript; const AName: AnsiString): TDSFunction;
+begin
+  Result := TDSFunction(S.Sub_0051FC8C(AName));
+  if (Result = nil) and (S.F94 <> nil) then
+    Result := TDSFunction(S.F94.Sub_0051FC8C(AName));
+end;
+
+function FirstArgIsInteger(F: TDSFunction): Boolean;
+begin
+  Result := TDSBaseDataObject(F.Sub_00520F58(0)).FDataType.FKind = 2;
+end;
+
+procedure TXDMScript.Sub_0070DB4C;
+const
+  P = 'PrepareSerialProcList() - ';
+
+  procedure Proc(const AName: AnsiString; var F: TDSFunction; MaxArgs: Integer; const What: AnsiString);
+  begin
+    if AName = '' then
+    begin
+      F := nil;
+      Exit;
+    end;
+    F := FindSerialFunc(Self, AName);
+    if F = nil then
+      debug.Sub_008CECB0(P + 'unknown ' + What + ' function: ' + AName)
+    else if F.Sub_00520F94 > MaxArgs then
+      debug.Sub_008CECB0(P + 'incorrect ' + What + ' arguments: ' + AName);
+  end;
+
+  procedure Hook(const AName: AnsiString; var F: TDSFunction; const What: AnsiString);
+  begin
+    if AName = '' then
+    begin
+      F := nil;
+      Exit;
+    end;
+    F := FindSerialFunc(Self, AName);
+    if F = nil then
+      debug.Sub_008CECB0(P + 'unknown ' + What + ' function: ' + AName)
+    else if (F.Sub_00520F94 <> 1) or not FirstArgIsInteger(F) then
+      debug.Sub_008CECB0(P + 'incorrect ' + What + ' arguments: ' + AName);
+  end;
+
+var
+  I: Integer;
+  C: TXSerialProcInfo;
+begin
+  if FB8 <> nil then
+    for I := 0 to FB8.Count - 1 do
+    begin
+      C := FB8.Sub_0070EE18(I);
+      C.FType := Sub_0051FCB0(C.FTypeName);
+      if (C.FType = nil) and (F94 <> nil) then
+        C.FType := F94.Sub_0051FCB0(C.FTypeName);
+      if C.FType = nil then
+      begin
+        debug.Sub_008CECB0(P + 'unknown serialized type: ' + C.FTypeName);
+        Continue;
+      end;
+      Proc(C.FSerProcName, C.FSerProc, 5, 'serialize');
+      Proc(C.FUnsProcName, C.FUnsProc, 7, 'unserialize');
+      Proc(C.FSizProcName, C.FSizProc, 5, 'serialize size');
+      Proc(C.FPostProcName, C.FPostProc, 3, 'unserialize post');
+      { seek: at most 4 arguments, the first an integer }
+      if C.FSeekProcName = '' then
+        C.FSeekProc := nil
+      else
+      begin
+        C.FSeekProc := FindSerialFunc(Self, C.FSeekProcName);
+        if C.FSeekProc = nil then
+          debug.Sub_008CECB0(P + 'unknown unserialize seek function: ' + C.FSeekProcName)
+        else if (C.FSeekProc.Sub_00520F94 > 4) or not FirstArgIsInteger(C.FSeekProc) then
+          debug.Sub_008CECB0(P + 'incorrect unserialize seek arguments: ' + C.FSeekProcName);
+      end;
+    end;
+  Hook(FBC, FD4, 'before serialize');
+  Hook(FC0, FD8, 'after serialize');
+  Hook(FC4, FDC, 'final serialize');
+  Hook(FC8, FE0, 'before unserialize');
+  Hook(FCC, FE4, 'after unserialize');
+  Hook(FD0, FE8, 'final unserialize');
 end;
 
 

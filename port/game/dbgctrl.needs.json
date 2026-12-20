@@ -1,0 +1,3 @@
+[
+ {"unit": "GameUnit429", "decl": "TXFrmTools = class (class at 0x8C1F54): class function Sub_008C1F60(Control: TObject; Def: Double): Double; class procedure Sub_008C2440(Control: TObject; const Fmt: AnsiString; X: Double);", "why": "float from an edit control with default (0x8C1F60) and Format(Fmt, [X]) into a control (0x8C2440); called with EAX = class, EDX = control"}
+]

@@ -547,7 +547,7 @@ begin
     if L = nil then
       L := FManager.FShaderLOD0;
     E := TXSpacePartition(Parent);
-    TXSpaceChild(TagObject).FField0691 := TXRenderShaderLODPoolCollection(E.SortedShaderPool).Sub_00546174(L,
+    TXSpaceChild(TagObject).ShaderLODList := TXRenderShaderLODPoolCollection(E.SortedShaderPool).Sub_00546174(L,
       Material.FLibMaterial, E.PoolRenderClampedObjects, 0, 0, 1);
   end;
 end;
@@ -934,18 +934,18 @@ begin
   FShaderLOD0 := TXShaderLODList.Create;
   LOD := FShaderLOD0.Sub_00546B28;
   LOD.ShaderID := -5;
-  LOD.F0C := -2;
-  LOD.F10 := True;
-  LOD.F11 := True;
+  LOD.ShaderIDIM := -2;
+  LOD.MatDisableInIMMode := True;
+  LOD.NoRenderInIMMode := True;
   LOD.Sub_00546540(0);
   LOD.Sub_00546568(50);
   FShaderLOD0.Sub_00546C34;
   FShaderLOD1 := TXShaderLODList.Create;
   LOD := FShaderLOD1.Sub_00546B28;
   LOD.ShaderID := -6;
-  LOD.F0C := -2;
-  LOD.F10 := True;
-  LOD.F11 := True;
+  LOD.ShaderIDIM := -2;
+  LOD.MatDisableInIMMode := True;
+  LOD.NoRenderInIMMode := True;
   LOD.Sub_00546540(0);
   LOD.Sub_00546568(50);
   FShaderLOD1.Sub_00546C34;
@@ -1015,9 +1015,9 @@ begin
     Result := TXShaderLODList.Create;
     LOD := Result.Sub_00546B28;
     LOD.ShaderID := ShaderID;
-    LOD.F0C := -2;
-    LOD.F10 := True;
-    LOD.F11 := True;
+    LOD.ShaderIDIM := -2;
+    LOD.MatDisableInIMMode := True;
+    LOD.NoRenderInIMMode := True;
     LOD.Sub_00546540(0);
     LOD.Sub_00546568(Sub_0080C370);
     Result.Sub_00546C34;
@@ -1045,11 +1045,11 @@ begin
     if MaxTag < Collection.FMaterialLibraryInterface.Sub_00870B2C(I).FTag then
       MaxTag := Collection.FMaterialLibraryInterface.Sub_00870B2C(I).FTag;
   for I := 0 to FShaderLOD0.Sub_00546B4C - 1 do
-    if MaxTag > FShaderLOD0.Sub_00546B1C(I).FMaxDistance then
+    if MaxTag > FShaderLOD0.Sub_00546B1C(I).MaxDist then
       FShaderLOD0.Sub_00546B1C(I).Sub_00546568(MaxTag);
   FShaderLOD0.Sub_00546C34;
   for I := 0 to FShaderLOD1.Sub_00546B4C - 1 do
-    if MaxTag > FShaderLOD1.Sub_00546B1C(I).FMaxDistance then
+    if MaxTag > FShaderLOD1.Sub_00546B1C(I).MaxDist then
       FShaderLOD1.Sub_00546B1C(I).Sub_00546568(MaxTag);
   FShaderLOD1.Sub_00546C34;
 end;
@@ -1061,11 +1061,11 @@ var
 begin
   Result := 0;
   for I := 0 to FShaderLOD0.Sub_00546B4C - 1 do
-    if FShaderLOD0.Sub_00546B1C(I).FMaxDistance > Result then
-      Result := FShaderLOD0.Sub_00546B1C(I).FMaxDistance;
+    if FShaderLOD0.Sub_00546B1C(I).MaxDist > Result then
+      Result := FShaderLOD0.Sub_00546B1C(I).MaxDist;
   for I := 0 to FShaderLOD1.Sub_00546B4C - 1 do
-    if FShaderLOD1.Sub_00546B1C(I).FMaxDistance > Result then
-      Result := FShaderLOD1.Sub_00546B1C(I).FMaxDistance;
+    if FShaderLOD1.Sub_00546B1C(I).MaxDist > Result then
+      Result := FShaderLOD1.Sub_00546B1C(I).MaxDist;
 end;
 
 { 0x80C3FC }

@@ -131,7 +131,9 @@ const
 var
   gDbgInt0, gDbgInt1, gDbgInt2, gDbgInt3, gDbgInt4: Integer;          { 0x9059DC..0x9059EC (script debug cells) }
   gDbgFloat0, gDbgFloat1, gDbgFloat2, gDbgFloat3, gDbgFloat4: Single;  { 0x9059F0..0x905A00 }
+  gDbgFloat5, gDbgFloat6, gDbgFloat7: Single;                           { 0x905A04..0x905A0C (s9b: used by dbgctrl) }
   gDbgBool0, gDbgBool1, gDbgBool2, gDbgBool3, gDbgBool4: Boolean;      { 0x905A10..0x905A14 }
+  gDbgBool5, gDbgBool6, gDbgBool7: Boolean;                             { 0x905A15..0x905A17 (s9b: used by dbgctrl) }
   gDbgString0, gDbgString1, gDbgString2, gDbgString3,
   gDbgString4, gDbgString5, gDbgString6, gDbgString7: AnsiString;   { 0x905A18..0x905A34 }
   gLogFileHandle: TextFile;                       { 0x905A38 }

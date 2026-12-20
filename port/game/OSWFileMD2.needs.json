@@ -1,0 +1,22 @@
+[
+ {
+  "unit": "OSWVectorFileObjects",
+  "decl": "TFGIndexTexCoordList = class(TFGVertexIndexList) (class 0x4F68EC, CreateOwned 0x5060A0, FTexCoords at +24, procedure Sub_00508954(Index: Integer; U, V: Single))",
+  "why": "OSWFileMD2.LoadFromStream 0x550064 (same API as OSWFileOSM uses)"
+ },
+ {
+  "unit": "OSWVectorFileObjects",
+  "decl": "constructor TMorphableMeshObject.CreateOwned(AOwner: TMeshObjectList) (0x4F8E8C); FMode at +44, FFaceGroups at +40, FMorphTargets at +60; procedure Sub_004FB848(Index: Integer) MorphTo",
+  "why": "OSWFileMD2.LoadFromStream 0x550064 (same API as OSWFileOSM uses)"
+ },
+ {
+  "unit": "OSWVectorFileObjects",
+  "decl": "constructor TMeshMorphTarget.CreateOwned(AOwner: TMeshMorphTargetList) (0x4FB588); FName +08, FVertices +0C; procedure Sub_004F75BC(Indices: TIntegerList; Mode: TMeshObjectMode; NormalIndices: TIntegerList) BuildNormals",
+  "why": "OSWFileMD2.LoadFromStream 0x550064 (same API as OSWFileOSM uses)"
+ },
+ {
+  "unit": "OSWVectorFileObjects",
+  "decl": "function TVectorFile.Sub_005091FC: TOSWBaseMesh (Owner)",
+  "why": "OSWFileMD2.LoadFromStream 0x550064 (same API as OSWFileOSM uses)"
+ }
+]

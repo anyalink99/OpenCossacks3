@@ -1,0 +1,4 @@
+[
+  {"unit": "OSWSerializer", "decl": "function TOSWParserStruct.Sub_00898470(Child: TOSWParserStruct): Integer;", "why": "0x898470 is FChildren.IndexOf(Child) (mov eax,[eax+0C]; call 0x89DF38 with edx passed through), not the children capacity; XDScriptParser.ParserGetIndexOf calls FParent.FChildren.Sub_0089DF38 directly meanwhile"},
+  {"unit": "XDMScript", "decl": "procedure TXDMScript.Sub_0070ADAC(const Path: AnsiString; List: TStrings);", "why": "0x70ADAC = OSWApplicationFileIO.Sub_004C36D8(Path, List); XDScriptParser.ParserGetFilesInRoot calls Sub_004C36D8 directly meanwhile"}
+]

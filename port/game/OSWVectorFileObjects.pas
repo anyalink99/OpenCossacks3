@@ -72,6 +72,7 @@ type
   end;
 
   TMeshObjectList = class;
+  TFaceGroups = class;                           { s11a: added (face groups of a mesh object) }
 
   { base mesh object: IPersistentObject at +4, so the fields start at +8 (0x4FADDC reads Visible at +14) }
   TBaseMeshObject = class(TPersistentObject)
@@ -89,6 +90,7 @@ type
 
   TMeshObject = class(TBaseMeshObject)
   public
+    FFaceGroups: TFaceGroups;                    { native +40; s11a: added, read by OSWBaseMeshSilhouette }
     function Sub_004FB5E0: Integer; virtual;                { TriangleCount; PORT: TODO }
   end;
 
@@ -184,12 +186,20 @@ type
     FMaterialCache: TOSWLibMaterial;             { 10 }
     FLightMapIndex: Integer;                     { 14 }
     FRenderGroupID: Integer;                     { 18 }
+    function Sub_00506734: Integer; virtual; abstract; { slot $4C TriangleCount; s11a: added }
   end;
 
   TFGVertexIndexList = class(TFaceGroup)
   public
     FVertexIndices: TIntegerList;                { 1C }
     FMode: TFaceGroupMeshMode;                   { 20 }
+    function Sub_00506734: Integer; override;    { 0x506734 TriangleCount; s11a: added }
+  end;
+
+  { the face groups of a mesh object; s11a: added }
+  TFaceGroups = class(TPersistentObjectList)
+  public
+    function Sub_00509074(Index: Integer): TFaceGroup; { 0x509074 GetFaceGroup }
   end;
 
   TFGVertexNormalTexIndexList = class(TFGVertexIndexList)
@@ -257,6 +267,31 @@ end;
 procedure TBaseMeshObject.Sub_004F74E0;
 begin
   { PORT: TODO 0x4F74E0: computes the cached extents when they are both null. }
+end;
+
+{ TFGVertexIndexList / TFaceGroups (s11a) }
+
+{ 0x506734: mode 4 (quads) is not in TFaceGroupMeshMode here, hence Ord }
+function TFGVertexIndexList.Sub_00506734: Integer;
+begin
+  case Ord(FMode) of
+    0, 2: Result := FVertexIndices.Count div 3;
+    1, 3:
+      begin
+        Result := FVertexIndices.Count - 2;
+        if Result < 0 then
+          Result := 0;
+      end;
+    4: Result := FVertexIndices.Count div 2;
+  else
+    Result := 0;
+  end;
+end;
+
+{ 0x509074 }
+function TFaceGroups.Sub_00509074(Index: Integer): TFaceGroup;
+begin
+  Result := TFaceGroup(FList^[Index]);
 end;
 
 { TMeshObject }

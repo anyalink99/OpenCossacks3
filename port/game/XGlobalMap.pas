@@ -415,7 +415,7 @@ var
   P: TXProject;
 begin
   FProject := AProject;
-  FTileSmoothList.FProject := AProject;
+  FTileSmoothList.Project := AProject;
   FTownTypes.Project := AProject;
   FFractions.Project := AProject;
   FGlobalCover.Project := AProject;

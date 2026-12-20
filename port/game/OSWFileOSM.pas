@@ -29,7 +29,7 @@ procedure Sub_00553A70;                      { free the shared loader }
 
 implementation
 
-uses OSWGeometry, FileOSM, XBaseActor;
+uses OSWGeometry, FileOSM;
 
 type
   { MD2 records written by SaveToStream (sizes as in the binary: 0x44, 8, 0x18, 0x10) }
@@ -114,8 +114,8 @@ begin
   try
     M := TMorphableMeshObject.CreateOwned(Sub_005091FC.Sub_00509C98);
     M.SetColors(L.FColors);
-    if Sub_005091FC is TXBaseActor then
-      Sub_005091FC;   { PORT: the original calls Owner again and drops the result }
+    { PORT: the original tests Owner is TXBaseActor and then calls Owner again, dropping the result }
+    Sub_005091FC;
     M.FMode := momFaceGroups;
     G := TFGIndexTexCoordList.CreateOwned(M.FFaceGroups);
     G.FMaterialName := '';
@@ -222,7 +222,7 @@ begin
   header.num_skins := 1;
   header.num_xyz := mt.FVertices.Count;
   header.num_st := fg.FTexCoords.Count;
-  header.num_tris := fg.Sub_004FB5E0;   { virtual TriangleCount (slot $4C) }
+  header.num_tris := fg.Sub_00506734;   { virtual TriangleCount (slot $4C) }
   header.num_glcmds := 0;
   header.num_frames := mo.FMorphTargets.Count * FDefaultModeValue;
   header.ofs_skins := SizeOf(TMD2Header);

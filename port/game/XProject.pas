@@ -193,6 +193,7 @@ type
       var Handled: Boolean);
     procedure Sub_007171E4(Sender: TObject; var Key: Word; Shift: TShiftState); { key down }
     procedure Sub_007172B0(Sender: TObject; var Key: Word; Shift: TShiftState); { key up }
+    procedure Sub_00717378(Sender: TObject; var Key: Char);                    { f4: key press (0x717378) }
     procedure Sub_00717384(Sender: TObject);                                   { resize }
     procedure Sub_007174C4(Sender: TObject);                                   { stream progress }
     procedure Sub_0071749C;                                                    { exception: unlock the scene }
@@ -210,8 +211,8 @@ type
     procedure Sub_00717B9C(Value: Byte);                                       { screen mode }
     procedure Sub_00717D8C(A, B, C, D, E: Boolean);                            { info panels }
     procedure Sub_00717F94;
-    procedure Sub_0071801C(Value: Integer);
-    procedure Sub_00718030(Value: Integer);
+    procedure Sub_0071801C(const FileName: AnsiString);                        { f4: run a script file (0x70ACA0) }
+    procedure Sub_00718030(const FileName: AnsiString);                        { f4: run a script file in a thread }
     procedure Sub_00718044;                                                    { process messages }
     function Sub_00718068: AnsiString;                                         { program hash }
     function Sub_00718138: AnsiString;                                         { code hash }
@@ -348,6 +349,7 @@ var
   G_008FA510: AnsiString = '';
   G_00905140: AnsiString = '';
   GProject: TXProject absolute G_008FA508;
+  G009038C4: Char = #0;                          { f4: last key press character (0x9038C4) }
   GlobalProject: TXProject absolute G_008FA508;
   Project: TXProject absolute G_008FA508;
 
@@ -2330,6 +2332,12 @@ begin
   end;
 end;
 
+{ $00717378: remember the last pressed character (0x9038C4; written only) }
+procedure TXProject.Sub_00717378(Sender: TObject; var Key: Char);
+begin
+  G009038C4 := Key;
+end;
+
 procedure TXProject.Sub_00717384(Sender: TObject);
 begin
   try
@@ -2577,14 +2585,14 @@ begin
   FRecordManager.FField60 := 0;
 end;
 
-procedure TXProject.Sub_0071801C(Value: Integer);
+procedure TXProject.Sub_0071801C(const FileName: AnsiString);
 begin
-  XDMScript.Sub_00705944.Sub_0070ACA0(Value);
+  XDMScript.Sub_00705944.Sub_0070ACA0(FileName);
 end;
 
-procedure TXProject.Sub_00718030(Value: Integer);
+procedure TXProject.Sub_00718030(const FileName: AnsiString);
 begin
-  XDMScript.Sub_00705944.Sub_0070AD40(Value);
+  XDMScript.Sub_00705944.Sub_0070AD40(FileName);
 end;
 
 procedure TXProject.Sub_00718044;

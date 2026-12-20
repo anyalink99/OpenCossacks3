@@ -6,7 +6,7 @@ unit GameUnit245;
 
 interface
 
-uses OSWGeometry, OSWPersistentClasses;
+uses OSWVectorTypes, OSWGeometry, OSWPersistentClasses;
 
 procedure Sub_005F2A70(L: TPersistentObjectList; P: PAffineVector);
 procedure Sub_005F2C64(L: TPersistentObjectList; var V: TAffineVector);

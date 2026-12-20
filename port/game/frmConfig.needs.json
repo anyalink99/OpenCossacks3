@@ -1,0 +1,3 @@
+[
+ {"unit": "XDScriptParser", "decl": "function DScriptParserCreate(const aparser: AnsiString): Integer; stdcall; procedure DScriptParserFreeByHandle(const aparser: Integer); stdcall; function DScriptParserSelectByHandle(const aparser: Integer): Integer; stdcall; function DScriptParserSelectByHandleByIndex(const aparser: Integer; index: Integer): Integer; stdcall; function DScriptParserGetValueByKey(const akey: AnsiString): AnsiString; stdcall; function DScriptParserGetIntValueByKey(const akey: AnsiString): Integer; stdcall; function DScriptParserGetCountByHandle(handle: Integer): Integer; stdcall;", "why": "export in the interface: frmConfig 0x8EB1F0 (screenres list) calls 0x6E9C60/0x6E9D0C/0x6EA0E8/0x6EA174/0x6EA9A8/0x6EAA78/0x6EB028 directly"}
+]

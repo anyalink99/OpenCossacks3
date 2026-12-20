@@ -268,7 +268,7 @@ type
   public
     procedure CullSectors(var rci: TRenderContextInfo);                        { 825714, XHorizonRender calls it }
     function Sub_00828528(AUID: Integer): TObject;                             { 828528 game object by unique id }
-  protected
+  public { f4: pool callbacks read by XDecal, XWaterField (was protected) }
     procedure RenderSortedPools(var rci: TRenderContextInfo);
     procedure RenderShaderPools(var rci: TRenderContextInfo; UseShader: Boolean);
     procedure RenderActorLODPools(var rci: TRenderContextInfo; UseShader: Byte);

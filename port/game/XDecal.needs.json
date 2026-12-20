@@ -68,5 +68,10 @@
   "unit": "XSeason",
   "decl": "TXSeasonSet.FSeasonIndex (+18) readable",
   "why": "TXDecalManager.GetSeasonType"
+ },
+ {
+  "unit": "XLightShader",
+  "decl": "procedure TXCustomShader.Sub_0085A714(var rci: TRenderContextInfo; Obj: TObject); procedure TXShaderUniform.Sub_008594F0(var rci: TRenderContextInfo); unit-level procedure Sub_0085A714(Shader: TXCustomShader; var rci: TRenderContextInfo; Obj: TObject)",
+  "why": "f4: last XDecal error (decal lighting uniforms). 0x85A714: for each FUniforms item U with not U.F50: if U.F58 then U.FValue := TOSWBaseSceneObject(Obj).Sub_004CA134; U.Sub_008594F0(rci). 0x8594F0 = Sub_008593C8 with the own FValue, then if F5A: TOSWStateCache(rci.GLStates).F10C := Sub_00859170; if not F50: GLStates.Sub_0088FA48(TOSWSpecialTag(3)) (checked in the image). Not written by f4: XLightShader is being edited by s4d."
  }
 ]

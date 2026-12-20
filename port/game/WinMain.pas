@@ -94,7 +94,7 @@ implementation
 uses OC3Random, Graphics, OSWApplicationFileIO, OSWCrossPlatform, OSWGeometry, OSWSerializer, OSWUtils,
   OSWScene, OSWTexture, OSWVectorTypes, OSWFullScreenViewer, OSWCadencer, XProject, XViewer, XTypes, XResource,
   XLocaleTable, XWideTable, XHardwareInfo, XDMScript, XLan, XRecordManager, GameUnit296, DPIAwareness, frmConfig,
-  frmHelloScreen, debug, XDScriptMisc;
+  frmHelloScreen, debug, XDScriptMisc, GameUnit352;
 
 const
   { the colour constant passed for the ambient colour (0x8F590C, white) }
@@ -519,7 +519,7 @@ begin
   else
     Doc.Sub_008990CC(ResourceFile);
   if Doc.Sub_0089909C > 0 then
-    Mode := OSWSerializer.Sub_00895358(XTypes.XDisplayModeNames, Doc.Sub_008990A4(0).Sub_00896BAC('DisplayMode', ''), 3)
+    Mode := OSWSerializer.Sub_00895358(GameUnit352.G008F5E90, Doc.Sub_008990A4(0).Sub_00896BAC('DisplayMode', ''), 3)
   else
     Mode := 3;
   Sub_008EE5B8(Mode);
@@ -614,14 +614,14 @@ begin
       OnPaint := nil;
     P.Viewer.FullScreenViewer.OnPaint := nil;
     P.Viewer.FullScreenViewer.NoRender := False;
-    P.Viewer.Sub_0057D3B0(P.RenderTree.FField13C);
+    P.Viewer.Sub_0057D3B0(P.RenderTree.FProgressBar);
     P.Mode := TXProjectMode(2);
     if OSWUtils.Sub_0089B514 then
       P.StartMapFile := OSWUtils.Sub_0089B5FC('startmapfile', P.StartMapFile);
     if (P.StartMapFile <> '') and OSWApplicationFileIO.Sub_004C3618(P.StartMapFile) then
-      P.Sub_00714270(P.StartMapFile, 0, 0)
+      P.Sub_00714270(P.StartMapFile, '', False)
     else if P.NeededGenMap then
-      P.Sub_00712FB4(0);
+      P.Sub_00712FB4(False);
     if OSWUtils.Sub_0089B514 then
     begin
       if OSWUtils.Sub_0089B520(SStartScript, 1) > 0 then
@@ -780,8 +780,8 @@ end;
 
 constructor TMainForm.Create(AOwner: TComponent);
 begin
-  DPIAwareness.Sub_00607E30(1);
-  DPIAwareness.Sub_00607E5C(1);
+  DPIAwareness.Sub_00607E30(True);
+  DPIAwareness.Sub_00607E5C(True);
   inherited Create(AOwner);
   Sub_008F07B0;
 end;

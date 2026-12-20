@@ -15,6 +15,8 @@ uses
   dsUnit;
 
 function RegisterUnit(AUnit: TDSUnit): Boolean;
+{ s9a: also called directly by frmConfig (0x8EB7B2) }
+function DScriptGetAvailableResolutionsToActiveParser(Widescreen: Boolean; MinWidth, MinHeight: Integer): Boolean; stdcall;
 
 implementation
 

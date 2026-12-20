@@ -1940,25 +1940,25 @@ end;
 { 0x006C5578 }
 procedure DScriptSaveStreamTypeBase(const fs: Integer; const typ, addr: Pointer; const nam: AnsiString; const sm: Integer; useproc: Boolean); stdcall;
 begin
-  Script.Sub_0070B3B4(Obj(fs), TDSTypeBase(typ), addr, nam, Obj(sm), useproc);
+  Script.Sub_0070B3B4(TStream(Obj(fs)), TDSTypeBase(typ), addr, nam, Obj(sm), useproc);
 end;
 
 { 0x006C55A0 }
 procedure DScriptLoadStreamTypeBase(const fs: Integer; const typ, addr: Pointer; const nam: AnsiString; const sm: Integer; useproc: Boolean); stdcall;
 begin
-  Script.Sub_0070BB04(Obj(fs), TDSTypeBase(typ), addr, nam, Obj(sm), useproc);
+  Script.Sub_0070BB04(TStream(Obj(fs)), TDSTypeBase(typ), addr, nam, Obj(sm), useproc);
 end;
 
 { 0x006C55C8 }
 procedure DScriptMergeStreamTypeBase(const fs: Integer; const typdst, addr: Pointer; const nam: AnsiString; const sm: Integer; useproc: Boolean; const typsrc: Pointer; const compared: Boolean); stdcall;
 begin
-  Script.Sub_0070B54C(Obj(fs), TDSTypeBase(typsrc), TDSTypeBase(typdst), addr, nam, Obj(sm), useproc, compared);
+  Script.Sub_0070B54C(TStream(Obj(fs)), TDSTypeBase(typsrc), TDSTypeBase(typdst), addr, nam, Obj(sm), useproc, compared);
 end;
 
 { 0x006C55F8 }
 procedure DScriptSeekStreamTypeBase(const fs: Integer; const typ: Pointer; const nam: AnsiString; const sm: Integer; useproc: Boolean); stdcall;
 begin
-  Script.Sub_0070B52C(Obj(fs), TDSTypeBase(typ), nam, Obj(sm), useproc);
+  Script.Sub_0070B52C(TStream(Obj(fs)), TDSTypeBase(typ), nam, Obj(sm), useproc);
 end;
 
 { 0x006C561C }
