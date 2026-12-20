@@ -19,7 +19,7 @@ function RegisterUnit(AUnit: TDSUnit): Boolean;
 implementation
 
 uses
-  SysUtils, Classes, Math, OSWVectorTypes,
+  Windows, ShellApi, SysUtils, Classes, Math, Forms, Graphics, OSWVectorTypes,
   DDS,
   GameUnit245,
   OSWApplicationFileIO,
@@ -84,10 +84,12 @@ uses
   XTerrain,
   XTerrainBorders,
   XTerrainData,
+  XTopology,
   XViewer,
   XWallConstructor,
   XWaterField,
-  XWorld;
+  XWorld,
+  OC3Random;
 
 const
   XAxis: TAffineVector = (1, 0, 0);
@@ -357,9 +359,23 @@ begin
 end;
 
 { 0x6A9E84 }
-function DScriptGetAIRegionPlayerNameByIndex(const Name:AnsiString; stdcall;
+function DScriptGetAIRegionPlayerNameByIndex(const name: AnsiString; index: Integer): AnsiString; stdcall;
+var
+  Region: TXAIRegion;
+  Item: TXGameObject;
 begin
-  // PORT: body not translated yet (carrier pascal-script-state-80)
+  if Sub_00705944.Sub_00705DE0 <> nil then
+    Region := Sub_00705944.Sub_00705DE0.AIRegions.Sub_00768E04(name)
+  else
+    Region := nil;
+  if Region <> nil then
+    Item := Sub_00766CE0(Region, index)
+  else
+    Item := nil;
+  if Item <> nil then
+    Result := Item.Sub_007C7E58
+  else
+    Result := '';
 end;
 
 { 0x6A9EE4 }
@@ -455,15 +471,43 @@ begin
 end;
 
 { 0x6AA050 }
-function DScriptGetAIRegionPlayerNameByGroupIndex(const Name:AnsiString; stdcall;
+function DScriptGetAIRegionPlayerNameByGroupIndex(const name: AnsiString; index: Integer): AnsiString; stdcall;
+var
+  Region: TXAIRegion;
+  Item: TXGroup;
 begin
-  // PORT: body not translated yet (carrier pascal-script-state-80)
+  if Sub_00705944.Sub_00705DE0 <> nil then
+    Region := Sub_00705944.Sub_00705DE0.AIRegions.Sub_00768E04(name)
+  else
+    Region := nil;
+  if Region <> nil then
+    Item := Sub_00766CFC(Region, index)
+  else
+    Item := nil;
+  if Item <> nil then
+    Result := Item.GetPlayerName
+  else
+    Result := '';
 end;
 
 { 0x6AA0B0 }
-function DScriptGetAIRegionGroupNameByGroupIndex(const Name:AnsiString; stdcall;
+function DScriptGetAIRegionGroupNameByGroupIndex(const name: AnsiString; index: Integer): AnsiString; stdcall;
+var
+  Region: TXAIRegion;
+  Item: TXGroup;
 begin
-  // PORT: body not translated yet (carrier pascal-script-state-80)
+  if Sub_00705944.Sub_00705DE0 <> nil then
+    Region := Sub_00705944.Sub_00705DE0.AIRegions.Sub_00768E04(name)
+  else
+    Region := nil;
+  if Region <> nil then
+    Item := Sub_00766CFC(Region, index)
+  else
+    Item := nil;
+  if Item <> nil then
+    Result := Item.Name
+  else
+    Result := '';
 end;
 
 { 0x6AA110 }
@@ -961,9 +1005,12 @@ begin Sub_00705944.Project.GetSpacePartition.Sub_008216CC(Sub_00705944.Field5C, 
 end;
 
 { 0x6AAD74 }
-function DScriptGetGameObjectRayCastByIndex(Index:Integer):Integer; stdcall;
+function DScriptGetGameObjectRayCastByIndex(index: Integer): Integer; stdcall;
 begin
-  // PORT: body not translated yet (carrier pascal-script-state-80)
+  if (index < 0) or (index >= Sub_00705944.Field5C.Count) then
+    Result := 0
+  else
+    Result := Integer(PtrInt(Sub_00705944.Field5C.Sub_0089DF30(index)));
 end;
 
 { 0x6AADA4 }
@@ -991,7 +1038,7 @@ begin if Sub_00705944.Project.GameManager<>nil then begin Position:=Sub_004A215C
 Last:=Sub_004D1B94(Sub_00705944.Project.Viewer.GetBuffer, Sub_00705944.Project.Field94, Sub_00705944.Project.Field98);
 Last:=Sub_004A27A4(Position, Sub_00510528(Position, Last), Sub_00705944.Project.GetCamera.DirectDepthOfView);
 Sub_00705944.Project.GameManager.Sub_0073FA38(Sub_00705944.Field5C, Position, Last, Obj, Hit);
-if Obj<>nil then Result:=Integer(Obj)else Result:=0;
+if Obj<>nil then Result:=Integer(PtrInt(Obj))else Result:=0;
 end else Result:=0;
 end;
 
@@ -1014,7 +1061,7 @@ Sub_00705944.Project.GameManager.Sub_0073FA38(Sub_00705944.Field5C, First, Last,
 HitX:=Hit[0];
 HitY:=Hit[1];
 HitZ:=Hit[2];
-if Obj<>nil then Result:=Integer(Obj)else Result:=0;
+if Obj<>nil then Result:=Integer(PtrInt(Obj))else Result:=0;
 end else Result:=0;
 end;
 
@@ -1022,12 +1069,11 @@ end;
 function DScriptGetStretchGameObject():Integer;stdcall;
 begin
 
- if Sub_00705944.Project.GameManager.FStretchGameObject<>nil then Result:=Sub_00705944.Project.GameManager.FStretchGameObject else Result:=0;
+ if Sub_00705944.Project.GameManager.FStretchGameObject<>nil then Result:=Integer(PtrInt(Pointer(Sub_00705944.Project.GameManager.FStretchGameObject))) else Result:=0;
 end;
 
 { 0x6AAFAC }
 procedure DScriptGetStretchCoord(var x:Single;var y:Single;var z:Single);stdcall;
-var 
 begin
  x := Sub_00705944.Project.GameManager.FField0833[0];
  y := Sub_00705944.Project.GameManager.FField0833[1];
@@ -1156,15 +1202,48 @@ begin if Sub_00705944.Project.GameManager.FField0829<>nil then with Sub_00705944
 end;
 
 { 0x6AB320 }
-function DScriptGetStretchGridValueByGroupHandle(Handle,Row,Col:Integer):Boolean; stdcall;
+function DScriptGetStretchGridValueByGroupHandle(grhandle, row, col: Integer): Boolean; stdcall;
+var
+  Group: TXGroup;
+  Brush: TXStretchBrush;
+  I: Integer;
 begin
-  // PORT: body not translated yet (carrier pascal-script-state-80)
+  Result := False;
+  Group := Sub_00705944.Sub_007060D8(grhandle);
+  if Group <> nil then
+  begin
+    Brush := Sub_00705944.Project.GameManager.GetStretchBrush;
+    for I := 0 to Brush.FField0364.Count do
+      if Brush.FField0364.Sub_0079AC88(I).Group = Group then
+      begin
+        if (row > -1) and (High(Brush.FField0364.Sub_0079AC88(I).Values) >= row) and
+           (col > -1) and (High(Brush.FField0364.Sub_0079AC88(I).Values[row]) >= col) then
+          Result := Brush.FField0364.Sub_0079AC88(I).Values[row][col];
+        Break;
+      end;
+  end;
 end;
 
 { 0x6AB3FC }
-procedure DScriptSetStretchGridValueByGroupHandle(Handle,Row,Col:Integer; stdcall;
+procedure DScriptSetStretchGridValueByGroupHandle(grhandle, row, col: Integer; value: Boolean); stdcall;
+var
+  Group: TXGroup;
+  Brush: TXStretchBrush;
+  I: Integer;
 begin
-  // PORT: body not translated yet (carrier pascal-script-state-80)
+  Group := Sub_00705944.Sub_007060D8(grhandle);
+  if Group <> nil then
+  begin
+    Brush := Sub_00705944.Project.GameManager.GetStretchBrush;
+    for I := 0 to Brush.FField0364.Count do
+      if Brush.FField0364.Sub_0079AC88(I).Group = Group then
+      begin
+        if (row > -1) and (High(Brush.FField0364.Sub_0079AC88(I).Values) >= row) and
+           (col > -1) and (High(Brush.FField0364.Sub_0079AC88(I).Values[row]) >= col) then
+          Brush.FField0364.Sub_0079AC88(I).Values[row][col] := value;
+        Break;
+      end;
+  end;
 end;
 
 { 0x6AB4CC }
@@ -1283,9 +1362,19 @@ begin
 end;
 
 { 0x6AB734 }
-procedure DScriptDeleteUserStretchGroupByGroupHandle(Handle:Integer); stdcall;
+procedure DScriptDeleteUserStretchGroupByGroupHandle(grhandle: Integer); stdcall;
+var
+  Group: TXGroup;
+  I: Integer;
 begin
-  // PORT: body not translated yet (carrier pascal-script-state-80)
+  Group := Sub_00705944.Sub_007060D8(grhandle);
+  if Group <> nil then
+    for I := 0 to Sub_00705944.Project.GameManager.FField0827.Sub_0079AF6C - 1 do
+      if Pointer(Group) = Pointer(Sub_00705944.Project.GameManager.FField0827.Sub_0079AF38(I)) then
+      begin
+        Sub_00705944.Project.GameManager.FField0827.Sub_0079AEBC(I);
+        Break;
+      end;
 end;
 
 { 0x6AB7B0 }
@@ -1511,9 +1600,10 @@ begin
 end;
 
 { 0x6AC320 }
-procedure sub_006AC320(const A, B: AnsiString); stdcall;
+procedure DScriptSwitchApplication(const app, params: AnsiString); stdcall;
 begin
-  // PORT: body not translated yet (carrier pascal-game-template-bodies-82-20261123)
+  ShellExecuteA(0, 'open', PAnsiChar(app), PAnsiChar(params), nil, 1);
+  Sub_00705944.Project.NeededClose := True;
 end;
 
 { 0x6AC360 }
@@ -1525,15 +1615,17 @@ begin
 end;
 
 { 0x6AC378 }
-procedure sub_006AC378(const S: AnsiString); stdcall;
+procedure DScriptRestartApplicationParam(const param: AnsiString); stdcall;
 begin
-  // PORT: body not translated yet (carrier pascal-game-template-bodies-89-20261123)
+  RestartRequested := True;
+  RestartArguments := param;
+  Sub_00705944.Project.NeededClose := True;
 end;
 
 { 0x6AC3A4 }
-procedure sub_006AC3A4(A: Integer); stdcall;
+function DScriptGetCurrentMapFileName: AnsiString; stdcall;
 begin
-  // PORT: body not translated yet (carrier pascal-game-template-bodies-81-20261123)
+  Result := Sub_00846868(Application.ExeName, Sub_00705944.Project.FileNameGameMap);
 end;
 
 { 0x6AC400 }
@@ -1609,7 +1701,6 @@ end;
 
 { 0x6AC580 }
 procedure DScriptGetShadowMapPolygonOffset(var scale:Single;var bias:Single);stdcall;
-var 
 begin
  scale := Sub_00705944.Project.GetRenderTree.ShadowMap.PolygonOffsetScale;
  bias := Sub_00705944.Project.GetRenderTree.ShadowMap.PolygonOffsetBias;
@@ -1618,7 +1709,6 @@ end;
 
 { 0x6AC5C4 }
 procedure DScriptSetShadowMapPolygonOffset(scale:Single;bias:Single);stdcall;
-var 
 begin
  Sub_00705944.Project.GetRenderTree.ShadowMap.PolygonOffsetScale := scale;
  Sub_00705944.Project.GetRenderTree.ShadowMap.PolygonOffsetBias := bias;
@@ -1639,7 +1729,6 @@ end;
 
 { 0x6AC65C }
 procedure DScriptGetPickPosition(var x:Single;var y:Single;var z:Single);stdcall;
-var 
 begin
  x := Sub_00705944.Project.MouseRayX;
  y := Sub_00705944.Project.MouseRayY;
@@ -1798,9 +1887,12 @@ begin
 end;
 
 { 0x6ACC04 }
-procedure sub_006ACC04; stdcall;
+procedure DScriptPlayCurrentScenarioImmediately; stdcall;
 begin
-  // PORT: body not translated yet (carrier pascal-game-template-bodies-82-20261123)
+  Sub_00705944.Field6C := True;
+  if (Sub_00705944.Sub_00705DBC <> nil) and (Sub_007A4B94(Sub_00705944.Sub_00705DBC.Field44) <> nil) then
+    Sub_007A4A90(Sub_007A4B94(Sub_00705944.Sub_00705DBC.Field44));
+  Sub_00705944.Field6C := False;
 end;
 
 { 0x6ACC54 }
@@ -1852,34 +1944,46 @@ end;
 function DScriptSetProjectOptionAsBoolean(const aoption:AnsiString;avalue:Boolean):Boolean;stdcall;
 var Text1:AnsiString;Value1:Boolean;
 begin
- Text1 := BoolToStr(avalue, 0);
+ Text1 := BoolToStr(avalue, False);
  Value1 := Sub_006ACECC(aoption, Text1);
  Result:=Value1;
  ;
 end;
 
 { 0x6ACD64 }
-function DScriptSetProjectOptionAsFloat(const Name: AnsiString; stdcall;
+function DScriptSetProjectOptionAsFloat(const aoption: AnsiString; const avalue: Single): Boolean; stdcall;
+var
+  S: AnsiString;
 begin
-  // PORT: body not translated yet (carrier pascal-project-options-66)
+  S := Sub_0089A60C(avalue);
+  Result := DScriptSetProjectOptionAsString(aoption, S);
 end;
 
 { 0x6ACDC0 }
-function DScriptGetProjectOptionAsInteger(const Name: AnsiString): Integer; stdcall;
+function DScriptGetProjectOptionAsInteger(const aoption: AnsiString): Integer; stdcall;
+var
+  S: AnsiString;
 begin
-  // PORT: body not translated yet (carrier pascal-project-options-66)
+  S := DScriptGetProjectOptionAsString(aoption);
+  Result := StrToIntDef(S, -1);
 end;
 
 { 0x6ACE14 }
-function DScriptGetProjectOptionAsBoolean(const Name: AnsiString): Boolean; stdcall;
+function DScriptGetProjectOptionAsBoolean(const aoption: AnsiString): Boolean; stdcall;
+var
+  S: AnsiString;
 begin
-  // PORT: body not translated yet (carrier pascal-project-options-66)
+  S := DScriptGetProjectOptionAsString(aoption);
+  Result := StrToBoolDef(S, False);
 end;
 
 { 0x6ACE68 }
-function DScriptGetProjectOptionAsFloat(const Name: AnsiString): Single; stdcall;
+function DScriptGetProjectOptionAsFloat(const aoption: AnsiString): Single; stdcall;
+var
+  S: AnsiString;
 begin
-  // PORT: body not translated yet (carrier pascal-project-options-66)
+  S := DScriptGetProjectOptionAsString(aoption);
+  Result := Sub_0089A5D4(S, -1.0);
 end;
 
 { 0x6ACECC }
@@ -1902,9 +2006,11 @@ begin
 end;
 
 { 0x6AE460 }
-procedure sub_006AE460.sub_006AE460; stdcall;
+procedure DScriptGameManagerCancelBrush; stdcall;
 begin
-  // PORT: body not translated yet (carrier pascal-game-template-bodies-33-20261123)
+  if DScriptGameManagerIsBrushMode then
+    Sub_00795CCC(Sub_00705944.Project.GameManager.GetStretchBrush, True);
+  Sub_00742890(Sub_00705944.Project.GameManager, True);
 end;
 
 { 0x6AE494 }
@@ -2154,19 +2260,30 @@ begin
 end;
 
 { 0x6AE9E4 }
-procedure sub_006AE9E4.sub_006AE9E4(A: Integer; stdcall;
+procedure DScriptImportSnapShotToCurrentMap(const sfile: AnsiString); stdcall;
 begin
-  // PORT: body not translated yet (carrier pascal-game-template-bodies-38-20261123)
+  try
+    if Sub_004C3618(sfile) then
+      Sub_00705944.Project.SnapShotBitmap.LoadFromFile(sfile);
+  except
+  end;
 end;
 
 { 0x6AEA38 }
-procedure sub_006AEA38(A: Integer); stdcall;
+procedure DScriptExprotSnapShotFromCurrentMap(const sfile: AnsiString); stdcall;
+var
+  Dir: AnsiString;
 begin
-  // PORT: body not translated yet (carrier pascal-game-template-bodies-98-20261123)
+  try
+    Dir := ExtractFilePath(sfile);
+    Sub_004C322C(Dir);
+    Sub_00705944.Project.SnapShotBitmap.SaveToFile(sfile);
+  except
+  end;
 end;
 
 { 0x6AEAC0 }
-function DScriptGetAvailableResolutionsToActiveParser(Widescreen: Boolean; stdcall;
+function DScriptGetAvailableResolutionsToActiveParser(Widescreen: Boolean; MinWidth, MinHeight: Integer): Boolean; stdcall;
 begin
   // PORT: body not translated yet (carrier pascal-game-template-bodies-236-20261123)
 end;
@@ -2399,7 +2516,7 @@ procedure DScriptAIRegionDoUpdateObject(reghnd:Integer;gohnd:Integer;notify:Bool
 label Missing,Branch1;
 var Input0:Integer;Owner1: TXGameObject;Value1: TXAIRegion;
 begin
- Input0 := notify;
+ Input0 := Ord(notify);
  Owner1 := Sub_00705944.Sub_00706090(gohnd);
  Value1 := Sub_00705944.Sub_0070631C(reghnd);
  if (Value1=nil) then goto Missing;
@@ -2517,7 +2634,7 @@ function DScriptGetAIRegionStateMachineHandle(reghnd:Integer):Integer;stdcall;
 var Obj: TXAIRegion;
 begin
  Obj := Sub_00705944.Sub_0070631C(reghnd);
- if Obj<>nil then Result:=Obj.StateMachine else Result:=0;
+ if Obj<>nil then Result:=Integer(PtrInt(Pointer(Obj.StateMachine))) else Result:=0;
 end;
 
 { 0x6AF42C }
@@ -2525,7 +2642,7 @@ function DScriptGetAIRegionStateMachineHandleByName(const regname:AnsiString):In
 var Obj: TXAIRegion;
 begin
  Obj := Sub_00705944.Sub_00705DE0.AIRegions.Sub_00768E04(regname);
- if Obj<>nil then Result:=Obj.StateMachine else Result:=0;
+ if Obj<>nil then Result:=Integer(PtrInt(Pointer(Obj.StateMachine))) else Result:=0;
 end;
 
 { 0x6AF454 }
@@ -2581,7 +2698,7 @@ function DScriptGetAIRegionScanPlayerByHandle(reghnd:Integer):Integer;stdcall;
 var Obj: TXAIRegion;
 begin
  Obj := Sub_00705944.Sub_0070631C(reghnd);
- if Obj<>nil then Result:=Obj.ScanPlayer else Result:=0;
+ if Obj<>nil then Result:=Integer(PtrInt(Pointer(Obj.ScanPlayer))) else Result:=0;
 end;
 
 { 0x6AF548 }
@@ -2833,27 +2950,47 @@ begin Result:=Sub_00872CE4.FEnabled;
 end;
 
 { 0x6AF9C0 }
-procedure sub_006AF9C0.sub_006AF9C0(A: Integer; stdcall;
+procedure DScriptImportCameras(const filename: AnsiString; clear: Boolean); stdcall;
+var
+  Stream: TStream;
 begin
-  // PORT: body not translated yet (carrier pascal-game-template-bodies-36-20261123)
+  Stream := Sub_004C32FC(filename, 0, 0);
+  try
+    Sub_007AA8AC(Sub_00705944.Project.GetCameraList, Stream, clear);
+  finally
+    Stream.Free;
+  end;
 end;
 
 { 0x6AFA1C }
-procedure sub_006AFA1C.sub_006AFA1C(A: Integer; stdcall;
+procedure DScriptExportCameras(const filename: AnsiString); stdcall;
+var
+  Stream: TStream;
 begin
-  // PORT: body not translated yet (carrier pascal-game-template-bodies-36-20261123)
+  Stream := Sub_004C32FC(filename, $FFFF, 0);
+  try
+    Sub_007AA644(Sub_00705944.Project.GetCameraList, Stream);
+  finally
+    Stream.Free;
+  end;
 end;
 
 { 0x6AFA78 }
-procedure sub_006AFA78(A: Integer; stdcall;
+procedure DScriptImportTextCameras(const filename: AnsiString; clear: Boolean); stdcall;
 begin
-  // PORT: body not translated yet (carrier pascal-game-template-bodies-82-20261123)
+  try
+    Sub_007AA9D0(Sub_00705944.Project.GetCameraList, filename, clear);
+  finally
+  end;
 end;
 
 { 0x6AFABC }
-procedure sub_006AFABC(A:Pointer); stdcall;
+procedure DScriptExportTextCameras(const filename: AnsiString); stdcall;
 begin
-  // PORT: body not translated yet (carrier pascal-pilot-bodies-20261122)
+  try
+    Sub_007AA988(Sub_00705944.Project.GetCameraList, filename);
+  finally
+  end;
 end;
 
 { 0x6AFAFC }
@@ -2974,7 +3111,8 @@ end;
 end;
 
 { 0x6AFEF4 }
-function DScriptGetMapMostFrequentTile(X,Y:Integer; stdcall;
+function DScriptGetMapMostFrequentTile(X,Y:Integer;
+Radius:Single):AnsiString; stdcall;
 begin
   // PORT: body not translated yet (carrier pascal-game-template-bodies-XDScriptProject-20261206)
 end;
@@ -3246,9 +3384,12 @@ begin
 end;
 
 { 0x6B1AE0 }
-function DScriptGetGameObjectListByIndex(Index:Integer):Integer; stdcall;
+function DScriptGetGameObjectListByIndex(index: Integer): Integer; stdcall;
 begin
-  // PORT: body not translated yet (carrier pascal-script-state-80)
+  if (index >= 0) and (index < Sub_00705944.Field64.Count) then
+    Result := Integer(PtrInt(Sub_00705944.Field64.Sub_0089DF30(index)))
+  else
+    Result := 0;
 end;
 
 { 0x6B1B10 }
@@ -3374,15 +3515,22 @@ end else Result:=True;
 end;
 
 { 0x6B22F0 }
-function DScriptGetPointDecalDistance(Handle:Integer; stdcall;
+function DScriptGetPointDecalDistance(Handle:Integer;X,Z:Single):Single; stdcall;
 begin
   // PORT: body not translated yet (carrier pascal-script-services-91)
 end;
 
 { 0x6B23EC }
-procedure sub_006B23EC.sub_006B23EC(A: Integer; stdcall;
+procedure DScriptBreakWallByGOHandle(const gohandle: Integer); stdcall;
+var
+  Obj: TXGameObject;
+  S: AnsiString;
 begin
-  // PORT: body not translated yet (carrier pascal-game-template-bodies-66-20261123)
+  if Sub_00705944.Project = nil then Exit;
+  Obj := Sub_00705944.Sub_00706090(gohandle);
+  if Obj = nil then Exit;
+  S := Obj.Sub_007C7D48;
+  Sub_00705944.Project.WallConstructor.Sub_00747A50(S);
 end;
 
 { 0x6B2464 }
@@ -3583,7 +3731,7 @@ if MakeGroup then begin if GroupName=''then Name:='group.'+IntToStr(Player.Field
 Group:=Player.Sub_0078EE04;
 Group.Name:=Name;
 for I:=Player.Sub_0078EDEC-1 downto First do Group.Sub_007B1D74(Player.Sub_0078E3E8(I));
-Result:=Integer(Group);
+Result:=Integer(PtrInt(Group));
 end;
 if MoveToParent then begin Parent:=nil;
 if ParentBase<>''then for I:=Player.Sub_0078EDEC-1 downto First do if SameText(Player.Sub_0078E3E8(I).Sub_007C7DB8, ParentBase)then begin Parent:=Player.Sub_0078E3E8(I);
@@ -3595,7 +3743,7 @@ if Parent<>nil then begin for I:=Player.Sub_0078EDEC-1 downto First do begin Chi
 if Child<>Parent then Child.Sub_007CFED0(Parent);
 end;
 end;
-Result:=Integer(Parent);
+Result:=Integer(PtrInt(Parent));
 end;
 end;
 end;
@@ -3627,7 +3775,7 @@ if MakeGroup then begin if GroupName=''then Name:='group.'+IntToStr(Player.Field
 Group:=Player.Sub_0078EE04;
 Group.Name:=Name;
 for I:=Player.Sub_0078EDEC-1 downto First do Group.Sub_007B1D74(Player.Sub_0078E3E8(I));
-Result:=Integer(Group);
+Result:=Integer(PtrInt(Group));
 end;
 if MoveToParent then begin Parent:=nil;
 if ParentBase<>''then for I:=Player.Sub_0078EDEC-1 downto First do if SameText(Player.Sub_0078E3E8(I).Sub_007C7DB8, ParentBase)then begin Parent:=Player.Sub_0078E3E8(I);
@@ -3639,7 +3787,7 @@ if Parent<>nil then begin for I:=Player.Sub_0078EDEC-1 downto First do begin Chi
 if Child<>Parent then Child.Sub_007CFED0(Parent);
 end;
 end;
-Result:=Integer(Parent);
+Result:=Integer(PtrInt(Parent));
 end;
 end;
 end;
@@ -3884,14 +4032,14 @@ CliffApply,Level,Size:Integer;
 Round,Reproduce:Boolean); stdcall;
 var
   Settings: TMapTerrainPaint;
-begin if Sub_00705944.Project<>nil then begin Settings.Tile:=Tile;
-Settings.Cliff:=Cliff;
-Settings.Water:=Water;
-Settings.Ramp:=Ramp;
-Settings.CliffApply:=CliffApply;
-Settings.Level:=Level;
-Settings.Size:=Size;
-Settings.Round:=Round;
+begin if Sub_00705944.Project<>nil then begin Settings.Field0:=Tile;
+Settings.Field2:=Cliff;
+Settings.Field4:=Water;
+Settings.Field6:=Ramp;
+Settings.Field7:=CliffApply;
+Settings.Field8:=Level;
+Settings.Field9:=Size;
+Settings.FieldA:=Round;
 Sub_00705944.Project.GetTerrain.Sub_0080EF04(Settings, Reproduce, X, Y);
 end;
 end;
@@ -3910,9 +4058,18 @@ end;
 end;
 
 { 0x6B3300 }
-procedure sub_006B3300(X, Y: Integer; stdcall;
+procedure DScriptSetHeightData(const x, y: Integer; const cheightvalue: Single); stdcall;
+var
+  A, B: Integer;
 begin
-  // PORT: body not translated yet (carrier pascal-game-template-bodies-78-20261123)
+  if Sub_00705944.Project = nil then Exit;
+  if Sub_004A6B30(x, -Sub_00705944.Project.Map.FWidth div 2, Sub_00705944.Project.Map.FWidth div 2) and
+     Sub_004A6B30(y, -Sub_00705944.Project.Map.FHeight div 2, Sub_00705944.Project.Map.FHeight div 2) then
+  begin
+    A := Sub_00705944.Project.Map.FWidth div 2 + x;
+    B := Sub_00705944.Project.Map.FHeight div 2 + -y;
+    Sub_00705944.Project.GetTerrain.TerrainData.Sub_0082EE04(A, B, cheightvalue);
+  end;
 end;
 
 { 0x6B3428 }
@@ -3997,7 +4154,7 @@ var
   Decal: TXDecal;
 begin Decal:=Sub_00705944.Project.GetDecalManager.Sub_0080C680(Name);
 if Decal<>nil then Decal.Field44.Sub_00890D00(MakeAffine3(X, 0, Z));
-Result:=Integer(Decal);
+Result:=Integer(PtrInt(Decal));
 end;
 
 { 0x6B382C }
@@ -4100,39 +4257,69 @@ begin
 end;
 
 { 0x6B3A10 }
-procedure sub_006B3A10.sub_006B3A10(A: Integer; stdcall;
+procedure DScriptViewerBufferRender; stdcall;
 begin
-  // PORT: body not translated yet (carrier pascal-game-template-bodies-38-20261123)
+  try
+    if Sub_00705944.Project <> nil then
+      Sub_00705944.Project.Viewer.Sub_0057D3B0(0);
+  except
+    Sub_00705944.Project.Sub_0071749C;
+  end;
 end;
 
 { 0x6B3A68 }
-procedure sub_006B3A68.sub_006B3A68(A: Integer; stdcall;
+procedure DScriptViewerBufferInvalidate; stdcall;
 begin
-  // PORT: body not translated yet (carrier pascal-game-template-bodies-38-20261123)
+  try
+    if Sub_00705944.Project <> nil then
+      Sub_00705944.Project.Viewer.Sub_0057D060;
+  except
+    Sub_00705944.Project.Sub_0071749C;
+  end;
 end;
 
 { 0x6B3AC0 }
-procedure sub_006B3AC0.sub_006B3AC0(A: Integer; stdcall;
+procedure DScriptViewerBufferUpdate; stdcall;
 begin
-  // PORT: body not translated yet (carrier pascal-game-template-bodies-38-20261123)
+  try
+    if Sub_00705944.Project <> nil then
+      Sub_00705944.Project.Viewer.Sub_0057D2F4;
+  except
+    Sub_00705944.Project.Sub_0071749C;
+  end;
 end;
 
 { 0x6B3B18 }
-procedure sub_006B3B18.sub_006B3B18(A: Integer; stdcall;
+procedure DScriptCadencerProgressDeltaTime; stdcall;
 begin
-  // PORT: body not translated yet (carrier pascal-game-template-bodies-38-20261123)
+  try
+    if Sub_00705944.Project <> nil then
+      Sub_00705944.Project.Cadencer.Sub_0050AE4C;
+  except
+    Sub_00705944.Project.Sub_0071749C;
+  end;
 end;
 
 { 0x6B3B70 }
-procedure sub_006B3B70.sub_006B3B70(A: Integer; stdcall;
+procedure DScriptCadencerReset; stdcall;
 begin
-  // PORT: body not translated yet (carrier pascal-game-template-bodies-38-20261123)
+  try
+    if Sub_00705944.Project <> nil then
+      Sub_00705944.Project.Cadencer.Sub_0050B6F8;
+  except
+    Sub_00705944.Project.Sub_0071749C;
+  end;
 end;
 
 { 0x6B3BC8 }
-procedure sub_006B3BC8.sub_006B3BC8(A: Integer; stdcall;
+procedure DScriptCadencerProgress; stdcall;
 begin
-  // PORT: body not translated yet (carrier pascal-game-template-bodies-38-20261123)
+  try
+    if Sub_00705944.Project <> nil then
+      Sub_00705944.Project.Cadencer.Sub_0050B090;
+  except
+    Sub_00705944.Project.Sub_0071749C;
+  end;
 end;
 
 { 0x6B3C20 }
@@ -4248,9 +4435,36 @@ end;
 end;
 
 { 0x6B3FC0 }
-function sub_006B3FC0(A1, A2, A3: Integer; stdcall;
+function DScriptAddNewDecalByLibName(const parenthnd: Integer; const x, z, texrollangle: Single;
+  const libdecalname, decalname: AnsiString): Integer; stdcall;
+var
+  Decal: TXDecal;
+  Obj: TXGameObject;
+  V: TAffineVector;
 begin
-  // PORT: body not translated yet (carrier pascal-game-template-bodies-133-20261123)
+  if libdecalname <> '' then
+    Decal := Sub_00705944.Project.GetDecalManager.Sub_0080C680(libdecalname)
+  else
+    Decal := Sub_00705944.Project.GetDecalManager.Sub_0080C5D0;
+  if Decal <> nil then
+  begin
+    if decalname <> '' then
+      Decal.Name := decalname;
+    Decal.SetTexRollAngle(texrollangle);
+    V := MakeAffine3(x, 0, z);
+    Decal.Position.Sub_00890D00(V);
+    if parenthnd <> 0 then
+    begin
+      Obj := Sub_00705944.Sub_00706090(parenthnd);
+      if Obj <> nil then
+      begin
+        Obj.FDecal := Decal;
+        Decal.Tag := Integer(PtrInt(Obj));
+        Obj.Sub_007C7FE8(Obj.Position);
+      end;
+    end;
+  end;
+  Result := Integer(PtrInt(Decal));
 end;
 
 { 0x6B406C }
@@ -4486,21 +4700,21 @@ begin
 end;
 
 { 0x6B467C }
-function sub_006B467C: Cardinal; stdcall;
+function DScriptIsEditor: Boolean; stdcall;
 begin
-  // PORT: body not translated yet (carrier pascal-primitives)
+  Result := False;
 end;
 
 { 0x6B4680 }
-function sub_006B4680: Byte; stdcall;
+function DScriptIsEngine: Boolean; stdcall;
 begin
-  // PORT: body not translated yet (carrier pascal-primitives)
+  Result := True;
 end;
 
 { 0x6B4684 }
-function sub_006B4684: Cardinal; stdcall;
+function DScriptIsEditorAIX: Boolean; stdcall;
 begin
-  // PORT: body not translated yet (carrier pascal-primitives)
+  Result := False;
 end;
 
 { 0x6B4688 }
@@ -4611,7 +4825,7 @@ function DScriptGetResourceLODActorLibraryLibActorHandleByIndex(index:Integer):I
 var Obj: TXLODActorLibItem;
 begin
  Obj := TXLODActorLibrary(Sub_00705944.Project.Resource.FLODActorLibrary).Sub_00567E34(index);
- if Obj<>nil then Result:=Obj.LODActor else Result:=0;
+ if Obj<>nil then Result:=Integer(PtrInt(Pointer(Obj.LODActor))) else Result:=0;
 end;
 
 { 0x6B49EC }
@@ -4670,7 +4884,6 @@ end;
 
 { 0x6B4BF4 }
 procedure DScriptSetOGLTextureLODBias(bias:Single);stdcall;
-var 
 begin
  Var_008F4C90 := bias;
  ;
@@ -5337,381 +5550,304 @@ end;
 
 { 0x6B6460 }
 procedure DScriptTopologyCreate; stdcall;
+var
+  Pool: TXWorld;
 begin
-  // PORT: body not translated yet (carrier pascal-topology-api)
+  if Sub_00705944.Project.Map.FWorld <> nil then
+  begin
+    Pool := Sub_00705944.Project.Map.FWorld;
+    Pool.FTopology := TXTopology.Create(Sub_00705944.Project.Map.FWorld, Pool.FWidth, Pool.FHeight);
+  end;
 end;
 
 { 0x6B64A8 }
 function DScriptIsTopologyExist():Boolean;stdcall;
 begin
 
- Result:=(Sub_00705944.Project.Map.FWorld.FTopology<>0);
+ Result:=(Integer(PtrInt(Pointer(Sub_00705944.Project.Map.FWorld.FTopology)))<>0);
 end;
 
 { 0x6B64C0 }
 procedure DScriptTopologyAddPathGameObjectByHandle(Handle:Integer); stdcall;
-begin
-  // PORT: body not translated yet (carrier pascal-topology-api)
-end;
+var
+  Item: Pointer;
+begin Item:=Sub_00705944.Sub_00706090(Handle);if(Item<>nil)and(Sub_00705944.Project.Map.FWorld.FTopology<>nil)then Sub_00705944.Project.Map.FWorld.FTopology.Sub_007DC60C(Item);end;
 
 { 0x6B6508 }
 procedure DScriptTopologyClearPathGameObjects; stdcall;
-begin
-  // PORT: body not translated yet (carrier pascal-topology-api)
-end;
+begin if Sub_00705944.Project.Map.FWorld.FTopology<>nil then Sub_00705944.Project.Map.FWorld.FTopology.Sub_007DC630;end;
 
 { 0x6B6534 }
 procedure DScriptTopologyAddPathGroupByHandle(Handle:Integer); stdcall;
-begin
-  // PORT: body not translated yet (carrier pascal-topology-api)
-end;
+var
+  Item: Pointer;
+begin Item:=Sub_00705944.Sub_007060D8(Handle);if(Item<>nil)and(Sub_00705944.Project.Map.FWorld.FTopology<>nil)then Sub_00705944.Project.Map.FWorld.FTopology.Sub_007DC63C(Item);end;
 
 { 0x6B657C }
 procedure DScriptTopologyClearPathGroups; stdcall;
-begin
-  // PORT: body not translated yet (carrier pascal-topology-api)
-end;
+begin if Sub_00705944.Project.Map.FWorld.FTopology<>nil then Sub_00705944.Project.Map.FWorld.FTopology.Sub_007DC660;end;
 
 { 0x6B65A8 }
 procedure DScriptTopologyGetPath; stdcall;
-begin
-  // PORT: body not translated yet (carrier pascal-topology-api)
-end;
+begin if Sub_00705944.Project.Map.FWorld.FTopology<>nil then Sub_00705944.Project.Map.FWorld.FTopology.Sub_007E0D7C;end;
 
 { 0x6B65D4 }
-procedure DScriptTopologyGetPathExt(Mode:Integer; stdcall;
-begin
-  // PORT: body not translated yet (carrier pascal-topology-api)
-end;
+procedure DScriptTopologyGetPathExt(Mode:Integer;Context:Integer;Name:AnsiString); stdcall;
+var
+  Flags: Integer;
+begin if Sub_00705944.Project.Map.FWorld.FTopology<>nil then begin Flags:=Sub_00895358(Var_008FA820, Name, Sub_00705944.Project.Map.FWorld.FTopology.Sub_007DB0C0.FTestPriorityOption);Sub_00705944.Project.Map.FWorld.FTopology.Sub_007E0D8C(Mode, Context, Byte(Flags));end;end;
 
 { 0x6B6670 }
 procedure DScriptTopologyBuild; stdcall;
-begin
-  // PORT: body not translated yet (carrier pascal-topology-api)
-end;
+begin if Sub_00705944.Project.Map.FWorld.FTopology<>nil then Sub_00705944.Project.Map.FWorld.FTopology.Sub_007DCBC0;end;
 
 { 0x6B669C }
 procedure DScriptTopologyRecalcAllQuadTrees; stdcall;
-begin
-  // PORT: body not translated yet (carrier pascal-topology-api)
-end;
+begin if Sub_00705944.Project.Map.FWorld<>nil then begin Sub_00705944.Project.Map.FWorld.FField0954:=True;Sub_00705944.Project.Map.FWorld.Sub_007D9BF4;end;end;
 
 { 0x6B66D4 }
-procedure DScriptTopologyUpdate(X0:Single; stdcall;
-begin
-  // PORT: body not translated yet (carrier pascal-topology-api)
-end;
+procedure DScriptTopologyUpdate(X0:Single;Y0:Single;X1:Single;Y1:Single); stdcall;
+var
+  Topo: TXTopology;
+  A: Integer;
+  B: Integer;
+  C: Integer;
+  D: Integer;
+begin if Sub_00705944.Project.Map.FWorld.FTopology<>nil then begin Topo:=Sub_00705944.Project.Map.FWorld.FTopology;A:=Sub_004A6AA0(2*X0+Topo.FWidth/2);B:=Sub_004A6AA0(2*Y0+Topo.FHeight/2);C:=Sub_004A6AA0(2*X1+Topo.FWidth/2);D:=Sub_004A6AA0(2*Y1+Topo.FHeight/2);Sub_00705944.Project.Map.FWorld.FTopology.Sub_007DE2C0(A, B, C, D);end;end;
 
 { 0x6B67B8 }
 function DScriptTopologyGetZoneSize:Integer; stdcall;
-begin
-  // PORT: body not translated yet (carrier pascal-topology-api)
-end;
+begin if Sub_00705944.Project.Map.FWorld.FTopology<>nil then Result:=Sub_00705944.Project.Map.FWorld.FTopology.FZoneSize else Result:=0;end;
 
 { 0x6B67E4 }
 procedure DScriptTopologySetZoneSize(Value:Integer); stdcall;
-begin
-  // PORT: body not translated yet (carrier pascal-topology-api)
-end;
+begin if Sub_00705944.Project.Map.FWorld.FTopology<>nil then Sub_00705944.Project.Map.FWorld.FTopology.FZoneSize:=Value;end;
 
 { 0x6B6818 }
 function DScriptTopologyGetMaxZoneSize:Integer; stdcall;
-begin
-  // PORT: body not translated yet (carrier pascal-topology-api)
-end;
+begin if Sub_00705944.Project.Map.FWorld.FTopology<>nil then Result:=Sub_00705944.Project.Map.FWorld.FTopology.FMaxRadius else Result:=0;end;
 
 { 0x6B6844 }
 procedure DScriptTopologySetMaxZoneSize(Value:Integer); stdcall;
-begin
-  // PORT: body not translated yet (carrier pascal-topology-api)
-end;
+begin if Sub_00705944.Project.Map.FWorld.FTopology<>nil then Sub_00705944.Project.Map.FWorld.FTopology.FMaxRadius:=Value;end;
 
 { 0x6B6878 }
 function DScriptTopologyGetTopologyQuadTree:Integer; stdcall;
-begin
-  // PORT: body not translated yet (carrier pascal-topology-api)
-end;
+begin if Sub_00705944.Project.Map.FWorld.FTopology<>nil then Result:=Sub_00705944.Project.Map.FWorld.FTopology.FMode else Result:=-1;end;
 
 { 0x6B68A8 }
 procedure DScriptTopologySetTopologyQuadTree(Value:Integer); stdcall;
-begin
-  // PORT: body not translated yet (carrier pascal-topology-api)
-end;
+begin if Sub_00705944.Project.Map.FWorld.FTopology<>nil then Sub_00705944.Project.Map.FWorld.FTopology.FMode:=Value;end;
 
 { 0x6B68DC }
 function DScriptTopologyGetPathQuadTree:Integer; stdcall;
-begin
-  // PORT: body not translated yet (carrier pascal-topology-api)
-end;
+begin if Sub_00705944.Project.Map.FWorld.FTopology<>nil then Result:=Sub_00705944.Project.Map.FWorld.FTopology.FOtherIndex else Result:=-1;end;
 
 { 0x6B690C }
 procedure DScriptTopologySetPathQuadTree(Value:Integer); stdcall;
-begin
-  // PORT: body not translated yet (carrier pascal-topology-api)
-end;
+begin if Sub_00705944.Project.Map.FWorld.FTopology<>nil then Sub_00705944.Project.Map.FWorld.FTopology.FOtherIndex:=Value;end;
 
 { 0x6B6940 }
 function DScriptTopologyGetTopologyPriority:Integer; stdcall;
-begin
-  // PORT: body not translated yet (carrier pascal-topology-api)
-end;
+begin if Sub_00705944.Project.Map.FWorld.FTopology<>nil then Result:=Integer(Sub_00705944.Project.Map.FWorld.FTopology.FOwner) else Result:=0;end;
 
 { 0x6B696C }
 procedure DScriptTopologySetTopologyPriority(Value:Integer); stdcall;
-begin
-  // PORT: body not translated yet (carrier pascal-topology-api)
-end;
+begin if Sub_00705944.Project.Map.FWorld.FTopology<>nil then Sub_00705944.Project.Map.FWorld.FTopology.Sub_007DB0D0(Value);end;
 
 { 0x6B69A0 }
 function DScriptTopologyGetPathPriority:Integer; stdcall;
-begin
-  // PORT: body not translated yet (carrier pascal-topology-api)
-end;
+begin if Sub_00705944.Project.Map.FWorld.FTopology<>nil then Result:=Sub_00705944.Project.Map.FWorld.FTopology.FOtherValue else Result:=-1;end;
 
 { 0x6B69D0 }
 procedure DScriptTopologySetPathPriority(Value:Integer); stdcall;
-begin
-  // PORT: body not translated yet (carrier pascal-topology-api)
-end;
+begin if Sub_00705944.Project.Map.FWorld.FTopology<>nil then Sub_00705944.Project.Map.FWorld.FTopology.Sub_007DB0F8(Value);end;
 
 { 0x6B6A04 }
 function DScriptTopologyGetPosSearchRadius:Integer; stdcall;
-begin
-  // PORT: body not translated yet (carrier pascal-topology-api)
-end;
+begin if Sub_00705944.Project.Map.FWorld.FTopology<>nil then Result:=Sub_00705944.Project.Map.FWorld.FTopology.FMaskMode else Result:=-1;end;
 
 { 0x6B6A34 }
 procedure DScriptTopologySetPosSearchRadius(Value:Integer); stdcall;
-begin
-  // PORT: body not translated yet (carrier pascal-topology-api)
-end;
+begin if Sub_00705944.Project.Map.FWorld.FTopology<>nil then Sub_00705944.Project.Map.FWorld.FTopology.FMaskMode:=Value;end;
 
 { 0x6B6A68 }
-procedure DScriptTopologyGetBypassMap(Y:Integer; stdcall;
-begin
-  // PORT: body not translated yet (carrier pascal-topology-api)
-end;
+procedure DScriptTopologyGetBypassMap(Y:Integer;X:Integer;var Zone:Integer;var Path:Integer); stdcall;
+begin if Sub_00705944.Project.Map.FWorld.FTopology<>nil then begin Zone:=Sub_00705944.Project.Map.FWorld.FTopology.FCells[Y,X].ZoneIndex;Path:=Sub_00705944.Project.Map.FWorld.FTopology.FCells[Y,X].PathIndex;end else begin Zone:=-1;Path:=-1;end;end;
 
 { 0x6B6AE0 }
-function DScriptTopologyGetPathDistance(X0:Single; stdcall;
-begin
-  // PORT: body not translated yet (carrier pascal-topology-api)
-end;
+function DScriptTopologyGetPathDistance(X0:Single;Y0:Single;X1:Single;Y1:Single;Special:Boolean):Single; stdcall;
+begin if Sub_00705944.Project.Map.FWorld.FTopology<>nil then Result:=Sub_00705944.Project.Map.FWorld.FTopology.Sub_007E3680(Special, X0, Y0, X1, Y1)else Result:=-1;end;
 
 { 0x6B6B34 }
 function DScriptTopologyGetBufferSize:Integer; stdcall;
-begin
-  // PORT: body not translated yet (carrier pascal-topology-api)
-end;
+begin if Sub_00705944.Project.Map.FWorld.FTopology<>nil then Result:=Sub_00705944.Project.Map.FWorld.FTopology.FMaskCount else Result:=0;end;
 
 { 0x6B6B60 }
 procedure DScriptTopologySetBufferSize(Value:Integer); stdcall;
-begin
-  // PORT: body not translated yet (carrier pascal-topology-api)
-end;
+begin if Sub_00705944.Project.Map.FWorld.FTopology<>nil then Sub_00705944.Project.Map.FWorld.FTopology.Sub_007DB120(Value);end;
 
 { 0x6B6B94 }
 function DScriptTopologyGetConnectionRadius:Integer; stdcall;
-begin
-  // PORT: body not translated yet (carrier pascal-topology-api)
-end;
+begin if Sub_00705944.Project.Map.FWorld.FTopology<>nil then Result:=Sub_00705944.Project.Map.FWorld.FTopology.FHopRadius else Result:=0;end;
 
 { 0x6B6BC0 }
 procedure DScriptTopologySetConnectionRadius(Value:Integer); stdcall;
-begin
-  // PORT: body not translated yet (carrier pascal-topology-api)
-end;
+begin if Sub_00705944.Project.Map.FWorld.FTopology<>nil then Sub_00705944.Project.Map.FWorld.FTopology.Sub_007DB17C(Value);end;
 
 { 0x6B6BF4 }
-function DScriptTopologyGetZoneIndex(X:Single; stdcall;
-begin
-  // PORT: body not translated yet (carrier pascal-topology-api)
-end;
+function DScriptTopologyGetZoneIndex(X:Single;Y:Single):Integer; stdcall;
+var
+  Obj: TXWorld;
+  A: Integer;
+  B: Integer;
+begin if Sub_00705944.Project.Map.FWorld.FTopology<>nil then begin Obj:=Sub_00705944.Project.Map.FWorld;A:=Sub_004A6AA0(2*X+Obj.FWidth div 2);B:=Sub_004A6AA0(2*Y+Obj.FHeight div 2);Result:=Obj.FTopology.Sub_007DAFB8(A, B);end else Result:=-1;end;
 
 { 0x6B6C88 }
-function DScriptTopologyGetZoneIndexByArrayIndices(X:Integer; stdcall;
-begin
-  // PORT: body not translated yet (carrier pascal-topology-api)
-end;
+function DScriptTopologyGetZoneIndexByArrayIndices(X:Integer;Y:Integer):Integer; stdcall;
+var
+  Topo: TXTopology;
+begin if Sub_00705944.Project.Map.FWorld.FTopology<>nil then begin Topo:=Sub_00705944.Project.Map.FWorld.FTopology;if(X>=0)and(X<Topo.FWidth)and(Y>=0)and(Y<Topo.FHeight)then Result:=Topo.Sub_007DAFB8(X, Y)else Result:=-1;end;end;
 
 { 0x6B6CE4 }
 function DScriptTopologyGetZonesCount:Integer; stdcall;
-begin
-  // PORT: body not translated yet (carrier pascal-topology-api)
-end;
+begin if Sub_00705944.Project.Map.FWorld.FTopology<>nil then Result:=(High(Sub_00705944.Project.Map.FWorld.FTopology.FZones)+1)else Result:=0;end;
 
 { 0x6B6D18 }
-procedure DScriptTopologyGetZoneCenterByIndex(Index:Integer; stdcall;
-begin
-  // PORT: body not translated yet (carrier pascal-topology-api)
-end;
+procedure DScriptTopologyGetZoneCenterByIndex(Index:Integer;var X:Single;var Y:Single); stdcall;
+begin if (Sub_00705944.Project.Map.FWorld.FTopology<>nil)and Sub_004A6B30(Index, 0, High(Sub_00705944.Project.Map.FWorld.FTopology.FZones)) then begin X:=Sub_00705944.Project.Map.FWorld.FTopology.FZones[Index].FCenterX;Y:=Sub_00705944.Project.Map.FWorld.FTopology.FZones[Index].FCenterY;end else begin X:=0;Y:=0;end;end;
 
 { 0x6B6DC8 }
 function DScriptTopologyGetZoneTrackPointsCountByIndex(Index:Integer):Integer; stdcall;
-begin
-  // PORT: body not translated yet (carrier pascal-topology-api)
-end;
+begin if (Sub_00705944.Project.Map.FWorld.FTopology<>nil)and Sub_004A6B30(Index, 0, High(Sub_00705944.Project.Map.FWorld.FTopology.FZones))then Result:=(High(Sub_00705944.Project.Map.FWorld.FTopology.FZones[Index].FRoute)+1)else Result:=0;end;
 
 { 0x6B6E50 }
-procedure DScriptTopologyGetZoneTrackPointCoordsByIndex(Index:Integer; stdcall;
-begin
-  // PORT: body not translated yet (carrier pascal-topology-api)
-end;
+procedure DScriptTopologyGetZoneTrackPointCoordsByIndex(Index:Integer;PointIndex:Integer;var X:Single;var Y:Single); stdcall;
+var
+  Topo: TXTopology;
+begin if Sub_00705944.Project.Map.FWorld.FTopology<>nil then begin Topo:=Sub_00705944.Project.Map.FWorld.FTopology;if Sub_004A6B30(Index, 0, High(Topo.FZones))and Sub_004A6B30(PointIndex, 0, High(Topo.FZones[Index].FRoute))then begin X:=Topo.FZones[Index].FRoute[PointIndex].X;Y:=Topo.FZones[Index].FRoute[PointIndex].Y;end else begin X:=0;Y:=0;end;end else begin X:=0;Y:=0;end;end;
 
 { 0x6B6F3C }
 function DScriptTopologyGetZoneWeightByIndex(Index:Integer):Single; stdcall;
-begin
-  // PORT: body not translated yet (carrier pascal-topology-api)
-end;
+begin if (Sub_00705944.Project.Map.FWorld.FTopology<>nil)and Sub_004A6B30(Index, 0, High(Sub_00705944.Project.Map.FWorld.FTopology.FZones))then Result:=TWeightView(Sub_00705944.Project.Map.FWorld.FTopology.FZones[Index]).Weight else Result:=0;end;
 
 { 0x6B6FC8 }
-procedure DScriptTopologySetZoneWeightByIndex(Index:Integer; stdcall;
-begin
-  // PORT: body not translated yet (carrier pascal-topology-api)
-end;
+procedure DScriptTopologySetZoneWeightByIndex(Index:Integer;Value:Single); stdcall;
+begin if (Sub_00705944.Project.Map.FWorld.FTopology<>nil)and Sub_004A6B30(Index, 0, High(Sub_00705944.Project.Map.FWorld.FTopology.FZones))then TWeightView(Sub_00705944.Project.Map.FWorld.FTopology.FZones[Index]).Weight:=Value;end;
 
 { 0x6B7048 }
 function DScriptTopologyGetZoneBufferByIndex(Index:Integer):Integer; stdcall;
-begin
-  // PORT: body not translated yet (carrier pascal-topology-api)
-end;
+begin if (Sub_00705944.Project.Map.FWorld.FTopology<>nil)and Sub_004A6B30(Index, 0, High(Sub_00705944.Project.Map.FWorld.FTopology.FZones))then Result:=Integer(Sub_00705944.Project.Map.FWorld.FTopology.FZones[Index].FMasks)else Result:=0;end;
 
 { 0x6B70CC }
 function DScriptTopologyGetZoneConnectionsCountByIndex(Index:Integer):Integer; stdcall;
-begin
-  // PORT: body not translated yet (carrier pascal-topology-api)
-end;
+begin if (Sub_00705944.Project.Map.FWorld.FTopology<>nil)and Sub_004A6B30(Index, 0, High(Sub_00705944.Project.Map.FWorld.FTopology.FZones))then Result:=(High(Sub_00705944.Project.Map.FWorld.FTopology.FZones[Index].FHops)+1)else Result:=0;end;
 
 { 0x6B7154 }
-function DScriptTopologyGetZoneConnectionByIndex(Index:Integer; stdcall;
-begin
-  // PORT: body not translated yet (carrier pascal-topology-api)
-end;
+function DScriptTopologyGetZoneConnectionByIndex(Index:Integer;Item:Integer):Integer; stdcall;
+begin if (Sub_00705944.Project.Map.FWorld.FTopology<>nil)and Sub_004A6B30(Index, 0, High(Sub_00705944.Project.Map.FWorld.FTopology.FZones))and Sub_004A6B30(Item, 0, High(Sub_00705944.Project.Map.FWorld.FTopology.FZones[Index].FHops))then Result:=Sub_00705944.Project.Map.FWorld.FTopology.FZones[Index].FHops[Item].Field0 else Result:=-1;end;
 
 { 0x6B7228 }
-function DScriptTopologyGetZoneConnectionDistByIndex(Index:Integer; stdcall;
-begin
-  // PORT: body not translated yet (carrier pascal-topology-api)
-end;
+function DScriptTopologyGetZoneConnectionDistByIndex(Index:Integer;Item:Integer):Integer; stdcall;
+begin if (Sub_00705944.Project.Map.FWorld.FTopology<>nil)and Sub_004A6B30(Index, 0, High(Sub_00705944.Project.Map.FWorld.FTopology.FZones))and Sub_004A6B30(Item, 0, High(Sub_00705944.Project.Map.FWorld.FTopology.FZones[Index].FHops))then Result:=Sub_00705944.Project.Map.FWorld.FTopology.FZones[Index].FHops[Item].Field4 else Result:=-1;end;
 
 { 0x6B72FC }
 function DScriptTopologyGetZoneNeighboursCountByIndex(Index:Integer):Integer; stdcall;
-begin
-  // PORT: body not translated yet (carrier pascal-topology-api)
-end;
+begin if (Sub_00705944.Project.Map.FWorld.FTopology<>nil)and Sub_004A6B30(Index, 0, High(Sub_00705944.Project.Map.FWorld.FTopology.FZones))then Result:=(High(Sub_00705944.Project.Map.FWorld.FTopology.FZones[Index].FNeighbours)+1)else Result:=0;end;
 
 { 0x6B7384 }
-function DScriptTopologyGetZoneNeighbourByIndex(Index:Integer; stdcall;
-begin
-  // PORT: body not translated yet (carrier pascal-topology-api)
-end;
+function DScriptTopologyGetZoneNeighbourByIndex(Index:Integer;Item:Integer):Integer; stdcall;
+begin if (Sub_00705944.Project.Map.FWorld.FTopology<>nil)and Sub_004A6B30(Index, 0, High(Sub_00705944.Project.Map.FWorld.FTopology.FZones))and Sub_004A6B30(Item, 0, High(Sub_00705944.Project.Map.FWorld.FTopology.FZones[Index].FNeighbours))then Result:=Sub_00705944.Project.Map.FWorld.FTopology.FZones[Index].FNeighbours[Item].Target else Result:=-1;end;
 
 { 0x6B7460 }
 function DScriptTopologyGetZoneNeedPathByIndex(Index:Integer):Boolean; stdcall;
-begin
-  // PORT: body not translated yet (carrier pascal-topology-api)
-end;
+begin if (Sub_00705944.Project.Map.FWorld.FTopology<>nil)and Sub_004A6B30(Index, 0, High(Sub_00705944.Project.Map.FWorld.FTopology.FZones))then Result:=Sub_00705944.Project.Map.FWorld.FTopology.FZones[Index].F2D else Result:=False;end;
 
 { 0x6B74E4 }
-procedure DScriptTopologySetZoneNeedPathByIndex(Index:Integer; stdcall;
-begin
-  // PORT: body not translated yet (carrier pascal-topology-api)
-end;
+procedure DScriptTopologySetZoneNeedPathByIndex(Index:Integer;Value:Boolean); stdcall;
+begin if (Sub_00705944.Project.Map.FWorld.FTopology<>nil)and Sub_004A6B30(Index, 0, High(Sub_00705944.Project.Map.FWorld.FTopology.FZones))then Sub_00705944.Project.Map.FWorld.FTopology.FZones[Index].F2D:=Value;end;
 
 { 0x6B7564 }
-procedure DScriptTopologyGetZoneExtents(Index:Integer; stdcall;
-begin
-  // PORT: body not translated yet (carrier pascal-topology-api)
-end;
+procedure DScriptTopologyGetZoneExtents(Index:Integer;var Left:Integer;var Top:Integer;var Right:Integer;var Bottom:Integer); stdcall;
+begin if (Sub_00705944.Project.Map.FWorld.FTopology<>nil)and Sub_004A6B30(Index, 0, High(Sub_00705944.Project.Map.FWorld.FTopology.FZones))then with Sub_00705944.Project.Map.FWorld.FTopology.FZones[Index]do begin Left:=MinX;Top:=MinY;Right:=MaxX;Bottom:=MaxY;end else begin Left:=-1;Top:=-1;Right:=-1;Bottom:=-1;end;end;
 
 { 0x6B7624 }
 function DScriptTopologyGetZoneCheckedByIndex(Index:Integer):Boolean; stdcall;
-begin
-  // PORT: body not translated yet (carrier pascal-topology-api)
-end;
+begin if (Sub_00705944.Project.Map.FWorld.FTopology<>nil)and Sub_004A6B30(Index, 0, High(Sub_00705944.Project.Map.FWorld.FTopology.FZones))then Result:=Sub_00705944.Project.Map.FWorld.FTopology.FZones[Index].FVisited else Result:=False;end;
 
 { 0x6B76A8 }
-procedure DScriptTopologySetZoneCheckedByIndex(Index:Integer; stdcall;
-begin
-  // PORT: body not translated yet (carrier pascal-topology-api)
-end;
+procedure DScriptTopologySetZoneCheckedByIndex(Index:Integer;Value:Boolean); stdcall;
+begin if (Sub_00705944.Project.Map.FWorld.FTopology<>nil)and Sub_004A6B30(Index, 0, High(Sub_00705944.Project.Map.FWorld.FTopology.FZones))then Sub_00705944.Project.Map.FWorld.FTopology.FZones[Index].FVisited:=Value;end;
 
 { 0x6B7728 }
 function DScriptTopologyGetZoneRegionByIndex(Index:Integer):Integer; stdcall;
-begin
-  // PORT: body not translated yet (carrier pascal-topology-api)
-end;
+begin if (Sub_00705944.Project.Map.FWorld.FTopology<>nil)and Sub_004A6B30(Index, 0, High(Sub_00705944.Project.Map.FWorld.FTopology.FZones))then Result:=Sub_00705944.Project.Map.FWorld.FTopology.FZones[Index].FComponent else Result:=-1;end;
 
 { 0x6B77AC }
-procedure DScriptTopologySetZoneRegionByIndex(Index:Integer; stdcall;
-begin
-  // PORT: body not translated yet (carrier pascal-topology-api)
-end;
+procedure DScriptTopologySetZoneRegionByIndex(Index:Integer;Value:Integer); stdcall;
+begin if (Sub_00705944.Project.Map.FWorld.FTopology<>nil)and Sub_004A6B30(Index, 0, High(Sub_00705944.Project.Map.FWorld.FTopology.FZones))then Sub_00705944.Project.Map.FWorld.FTopology.FZones[Index].FComponent:=Value;end;
 
 { 0x6B782C }
-function DScriptTopologyGetPositionInRegion(X:Single; stdcall;
-begin
-  // PORT: body not translated yet (carrier pascal-topology-api)
-end;
+function DScriptTopologyGetPositionInRegion(X:Single;Y:Single;Region:Integer;Radius:Integer;var AX:Single;var AY:Single):Boolean; stdcall;
+begin if Sub_00705944.Project.Map.FWorld.FTopology<>nil then Result:=Sub_00705944.Project.Map.FWorld.FTopology.Sub_007DC8E0(Region, Radius, X, Y, AX, AY)else begin Result:=False;AX:=0;AY:=0;end;end;
 
 { 0x6B7884 }
-function DScriptTopologyGetDistValue(X:Single; stdcall;
-begin
-  // PORT: body not translated yet (carrier pascal-topology-api)
-end;
+function DScriptTopologyGetDistValue(X:Single;Y:Single):Integer; stdcall;
+var
+  Obj: TXTopology;
+  A: Integer;
+  B: Integer;
+begin if Sub_00705944.Project.Map.FWorld.FTopology<>nil then begin Obj:=Sub_00705944.Project.Map.FWorld.FTopology;A:=Sub_004A6AA0(2*X+Obj.FWidth div 2);B:=Sub_004A6AA0(2*Y+Obj.FHeight div 2);Result:=Obj.Sub_007DB03C(A, B);end else Result:=-1;end;
 
 { 0x6B791C }
-function DScriptTopologyGetZonesPath(Start:Integer; stdcall;
-begin
-  // PORT: body not translated yet (carrier pascal-topology-api)
-end;
+function DScriptTopologyGetZonesPath(Start:Integer;Goal:Integer):Boolean; stdcall;
+var
+  Topo: TXTopology;
+  I: Integer;
+begin if Sub_00705944.Project.Map.FWorld.FTopology<>nil then begin Topo:=Sub_00705944.Project.Map.FWorld.FTopology;if Sub_004A6B30(Start, 0, High(Topo.FZones))and Sub_004A6B30(Goal, 0, High(Topo.FZones))then begin for I:=0 to High(Topo.FZones)-1 do Topo.FZones[I].F2D:=False;Topo.FZones[Goal].F2D:=True;Topo.Sub_007E0854(Start, False);Result:=High(Topo.FZones[Goal].FRoute)>=0;end else Result:=False;end;end;
 
 { 0x6B79FC }
 procedure DScriptTopologyGetPathToZone(Index:Integer); stdcall;
-begin
-  // PORT: body not translated yet (carrier pascal-topology-api)
-end;
+begin if (Sub_00705944.Project.Map.FWorld.FTopology<>nil)and Sub_004A6B30(Index, 0, High(Sub_00705944.Project.Map.FWorld.FTopology.FZones))then Sub_00705944.Project.Map.FWorld.FTopology.Sub_007E0854(Index, False);end;
 
 { 0x6B7A7C }
-function DScriptTopologyGetZonesWeightPath(Start:Integer; stdcall;
-begin
-  // PORT: body not translated yet (carrier pascal-topology-api)
-end;
+function DScriptTopologyGetZonesWeightPath(Start:Integer;Goal:Integer):Boolean; stdcall;
+begin if(Sub_00705944.Project.Map.FWorld.FTopology<>nil)and Sub_0050FBA0(Start, 0, High(Sub_00705944.Project.Map.FWorld.FTopology.FZones))and Sub_0050FBA0(Goal, 0, High(Sub_00705944.Project.Map.FWorld.FTopology.FZones))then Result:=Sub_00705944.Project.Map.FWorld.FTopology.Sub_007E0810(Start, Goal)else Result:=False;end;
 
 { 0x6B7B10 }
-function DScriptTopologyGetWeightPathFromZone(Start:Integer; stdcall;
-begin
-  // PORT: body not translated yet (carrier pascal-topology-api)
-end;
+function DScriptTopologyGetWeightPathFromZone(Start:Integer;Expand:Boolean):Integer; stdcall;
+begin if(Sub_00705944.Project.Map.FWorld.FTopology<>nil)and Sub_0050FBA0(Start, 0, High(Sub_00705944.Project.Map.FWorld.FTopology.FZones))then Result:=Sub_00705944.Project.Map.FWorld.FTopology.Sub_007E04C4(Start, Expand)else Result:=-1;end;
 
 { 0x6B7B78 }
-function DScriptTopologyGetZonesGraphDist(Start:Integer; stdcall;
-begin
-  // PORT: body not translated yet (carrier pascal-topology-api)
-end;
+function DScriptTopologyGetZonesGraphDist(Start:Integer;Goal:Integer;Limit:Integer):Integer; stdcall;
+begin if Sub_00705944.Project.Map.FWorld.FTopology<>nil then Result:=Sub_00705944.Project.Map.FWorld.FTopology.Sub_007E34DC(Start, Goal, Limit)else Result:=-1;end;
 
 { 0x6B7BB8 }
-procedure DScriptTopologyGetPathAroundCollision(X0:Single; stdcall;
-begin
-  // PORT: body not translated yet (carrier pascal-topology-api)
-end;
+procedure DScriptTopologyGetPathAroundCollision(X0:Single;Y0:Single;X1:Single;Y1:Single); stdcall;
+var
+  Points: TTrackPoints;
+  Pool: TXWorld;
+  Saved: Integer;
+begin if Sub_00705944.Project.Map.FWorld.FTopology<>nil then begin Pool:=Sub_00705944.Project.Map.FWorld;Saved:=Pool.FField0642.FPriority;Pool.FField0642.FPriority:=Pool.FTopology.FOtherValue;Pool.FTopology.Sub_007DFE14(Points, X0, Y0, X1, Y1);Pool.FField0642.FPriority:=Saved;end;end;
 
 { 0x6B7C48 }
 procedure DScriptTopologySaveToFile(const Name:AnsiString); stdcall;
-begin
-  // PORT: body not translated yet (carrier pascal-topology-api)
-end;
+begin if Sub_00705944.Project.Map.FWorld.FTopology<>nil then Sub_00705944.Project.Map.FWorld.FTopology.Sub_007E3920(Name);end;
 
 { 0x6B7C7C }
 procedure DScriptTopologyLoadFromFile(const Name:AnsiString); stdcall;
-begin
-  // PORT: body not translated yet (carrier pascal-topology-api)
-end;
+begin if Sub_00705944.Project.Map.FWorld.FTopology<>nil then Sub_00705944.Project.Map.FWorld.FTopology.Sub_007E3C94(Name);end;
 
 { 0x6B7CB0 }
-procedure sub_006B7CB0(S: AnsiString; stdcall;
+procedure DScriptWorldAddQuadTree(prior: Integer; testoption: AnsiString); stdcall;
+var
+  N: Integer;
 begin
-  // PORT: body not translated yet (carrier pascal-game-template-bodies-136-20261123)
+  if Sub_00705944.Project.Map.FWorld <> nil then
+  begin
+    N := Sub_008472FC(testoption);
+    Sub_00705944.Project.Map.FWorld.Sub_007D9C20(prior, N);
+  end;
 end;
 
 { 0x6B7D3C }
@@ -5806,15 +5942,56 @@ begin
 end;
 
 { 0x6B7F88 }
-function sub_006B7F88(StartX,StartZ,EndX,EndZ:Single; stdcall;
+function DScriptTraceLineQuadTree(stx, stz, endx, endz: Single; prior, quadtree: Integer): Boolean; stdcall;
+var
+  World: TXWorld;
+  Saved: Integer;
+  V1, V2: TAffineVector;
 begin
-  // PORT: body not translated yet (carrier pascal-pilot-bodies-20261122)
+  World := Sub_00705944.Project.Map.FWorld;
+  if Sub_0050FBA0(quadtree, 0, High(World.FField0641)) then
+  begin
+    Saved := World.FField0642.FPriority;
+    World.FField0642.FPriority := prior;
+    V1 := MakeAffine3(stx, 0, stz);
+    V2 := MakeAffine3(endx, 0, endz);
+    Result := World.FField0642.Sub_0084D05C(quadtree, V1, V2);
+    World.FField0642.FPriority := Saved;
+  end
+  else
+    Result := False;
 end;
 
 { 0x6B8010 }
-function DScriptTraceLineQuadTreeExt(StartX,StartZ,EndX,EndZ:Single; stdcall;
+function DScriptTraceLineQuadTreeExt(stx, stz, endx, endz: Single; prior, quadtree: Integer;
+  var resnearx, resnearz, resfarx, resfarz: Single): Boolean; stdcall;
+var
+  World: TXWorld;
+  Saved: Integer;
+  V1, V2, NearPoint, FarPoint: TAffineVector;
 begin
-  // PORT: body not translated yet (carrier pascal-script-services-91)
+  World := Sub_00705944.Project.Map.FWorld;
+  if Sub_0050FBA0(quadtree, 0, High(World.FField0641)) then
+  begin
+    Saved := World.FField0642.FPriority;
+    World.FField0642.FPriority := prior;
+    V1 := MakeAffine3(stx, 0, stz);
+    V2 := MakeAffine3(endx, 0, endz);
+    Result := World.FField0642.Sub_0084C63C(quadtree, V1, V2, True, NearPoint, FarPoint);
+    resnearx := NearPoint[0];
+    resnearz := NearPoint[2];
+    resfarx := FarPoint[0];
+    resfarz := FarPoint[2];
+    World.FField0642.FPriority := Saved;
+  end
+  else
+  begin
+    Result := False;
+    resnearx := 0;
+    resnearz := 0;
+    resfarx := 0;
+    resfarz := 0;
+  end;
 end;
 
 { 0x6B80DC }
@@ -5951,7 +6128,6 @@ end;
 
 { 0x6B8460 }
 procedure DScriptGetFOWColor(var r:Single;var g:Single;var b:Single;var a:Single);stdcall;
-var 
 begin
  r := Sub_00705944.Project.GetRenderTree.FOWRender.FField0311[0];
  g := Sub_00705944.Project.GetRenderTree.FOWRender.FField0311[1];
@@ -6019,7 +6195,6 @@ end;
 
 { 0x6B8600 }
 procedure DScriptGetFOWSmooth(var pcfsmooth:Boolean;var pcffactor:Single;var aasmooth:Boolean;var aafactor:Single);stdcall;
-var 
 begin
  pcfsmooth:=Sub_00705944.Project.GetRenderTree.FOWRender.FPCFSmooth;
  pcffactor := Sub_00705944.Project.GetRenderTree.FOWRender.FPCFFactor;
@@ -6030,7 +6205,6 @@ end;
 
 { 0x6B8680 }
 procedure DScriptSetFOWSmooth(pcfsmooth:Boolean;pcffactor:Single;aasmooth:Boolean;aafactor:Single);stdcall;
-var 
 begin
  Sub_00705944.Project.GetRenderTree.FOWRender.FPCFSmooth := pcfsmooth;
  Sub_00705944.Project.GetRenderTree.FOWRender.FPCFFactor := pcffactor;
@@ -6070,9 +6244,11 @@ begin
 end;
 
 { 0x6B8730 }
-function sub_006B8730(S: AnsiString; stdcall;
+function DScriptGetAppParamCom(cmd: AnsiString; first: Integer): Integer; stdcall;
 begin
-  // PORT: body not translated yet (carrier pascal-game-template-bodies-82-20261123)
+  if first < 1 then
+    first := 1;
+  Result := Sub_0089B520(cmd, first);
 end;
 
 { 0x6B8788 }
@@ -6110,9 +6286,12 @@ begin
 end;
 
 { 0x6B882C }
-procedure sub_006B882C(const S: AnsiString); stdcall;
+procedure DScriptOpenURL(const url: AnsiString); stdcall;
 begin
-  // PORT: body not translated yet (carrier pascal-game-template-bodies-207-20261123)
+  try
+    ShellExecuteA(Application.Handle, 'open', PAnsiChar(url), nil, nil, 1);
+  except
+  end;
 end;
 
 { 0x6B8888 }
@@ -6242,9 +6421,35 @@ begin
 end;
 
 { 0x6B8A94 }
-procedure sub_006B8A94(Id: Integer; stdcall;
+procedure DScriptModLibraryGetData(libind: Integer; var tag, dir, last, tit, ownid, desc, tags, url, note: AnsiString;
+  var numf, vis: Integer; var dis, acc, ban, root: Boolean); stdcall;
+var
+  Lib: TOSWModLib;
+  Dat: TOSWModDat;
 begin
-  // PORT: body not translated yet (carrier pascal-game-template-bodies-133-20261123)
+  Lib := Var_008F4D44.ModLibrary.Sub_008933A4(libind);
+  if Lib <> nil then
+  begin
+    tag := IntToStr(PInt64(@Lib.FFileID)^);
+    dir := Lib.FDirectory;
+    last := Lib.Sub_00892900;
+    numf := Lib.Sub_00892978;
+    dis := Lib.FDisabled;
+    root := Lib.Sub_00893154;
+    if Lib.FData <> nil then
+    begin
+      Dat := TOSWModDat(Lib.FData);
+      tit := Dat.Field38;
+      ownid := IntToStr(Dat.Field20);
+      desc := Dat.Field3C;
+      tags := Dat.Field44.CommaText;
+      url := Dat.Field54;
+      note := Dat.Field4;
+      vis := Dat.Field30;
+      acc := Dat.Field5C;
+      ban := Dat.Field34;
+    end;
+  end;
 end;
 
 { 0x6B8BF8 }
@@ -6314,9 +6519,35 @@ begin
 end;
 
 { 0x6B8CDC }
-procedure sub_006B8CDC(Id: Integer; stdcall;
+procedure DScriptDlcLibraryGetData(libind: Integer; var tag, dir, last, tit, ownid, desc, tags, url, note: AnsiString;
+  var numf, vis: Integer; var dis, acc, ban, root: Boolean); stdcall;
+var
+  Lib: TOSWModLib;
+  Dat: TOSWModDat;
 begin
-  // PORT: body not translated yet (carrier pascal-game-template-bodies-91-20261123)
+  Lib := Var_008F4D44.DlcLibrary.Sub_008933A4(libind);
+  if Lib <> nil then
+  begin
+    tag := IntToStr(PInt64(@Lib.FFileID)^);
+    dir := Lib.FDirectory;
+    last := Lib.Sub_00892900;
+    numf := Lib.Sub_00892978;
+    dis := Lib.FDisabled;
+    root := Lib.Sub_00893154;
+    if Lib.FData <> nil then
+    begin
+      Dat := TOSWModDat(Lib.FData);
+      tit := Dat.Field38;
+      ownid := IntToStr(Dat.Field20);
+      desc := Dat.Field3C;
+      tags := Dat.Field44.CommaText;
+      url := Dat.Field54;
+      note := Dat.Field4;
+      vis := Dat.Field30;
+      acc := Dat.Field5C;
+      ban := Dat.Field34;
+    end;
+  end;
 end;
 
 { 0x6B8E40 }
@@ -6468,10 +6699,10 @@ begin
   AUnit.CreateFunction('procedure GetGlobalMapGeneratorRandomKey(var randkey0: Integer; var randkey1: Integer)', @GetGlobalGeneratorRandomKey);
   AUnit.CreateFunction('procedure SetGlobalMapGeneratorRandomKey(const randkey0, randkey1: Integer)', @SetGlobalGeneratorRandomKey);
   AUnit.CreateFunction('procedure CloseQuery()', @DScriptCloseQuery);
-  AUnit.CreateFunction('procedure SwitchApplication(const app: String; const params: String)', @sub_006AC320);
+  AUnit.CreateFunction('procedure SwitchApplication(const app: String; const params: String)', @DScriptSwitchApplication);
   AUnit.CreateFunction('procedure RestartApplication', @DScriptRestartApplication);
-  AUnit.CreateFunction('procedure RestartApplicationParam(const param: string)', @sub_006AC378);
-  AUnit.CreateFunction(' function GetCurrentMapFileName(): String', @sub_006AC3A4);
+  AUnit.CreateFunction('procedure RestartApplicationParam(const param: string)', @DScriptRestartApplicationParam);
+  AUnit.CreateFunction(' function GetCurrentMapFileName(): String', @DScriptGetCurrentMapFileName);
   AUnit.CreateFunction(' function GetShadowEnabled(): Boolean', @DScriptGetShadowEnabled);
   AUnit.CreateFunction('procedure SetShadowEnabled(enabled: Boolean)', @DScriptSetShadowEnabled);
   AUnit.CreateFunction(' function GetShadowMapSize(): Integer', @DScriptGetShadowMapSize);
@@ -6504,7 +6735,7 @@ begin
   AUnit.CreateFunction('procedure SetCurrentScenarioIndex(index: Integer)', @DScriptSetCurrentScenarioIndex);
   AUnit.CreateFunction('procedure BeginPlayingCurrentScenario()', @DScriptBeginPlayingCurrentScenario);
   AUnit.CreateFunction('procedure EndPlayingCurrentScenario()', @DScriptEndPlayingCurrentScenario);
-  AUnit.CreateFunction('procedure PlayCurrentScenarioImmediately()', @sub_006ACC04);
+  AUnit.CreateFunction('procedure PlayCurrentScenarioImmediately()', @DScriptPlayCurrentScenarioImmediately);
   AUnit.CreateFunction(' function IsPlayingCurrentScenarioImmediately(): Boolean', @DScriptIsPlayingCurrentScenarioImmediately);
   AUnit.CreateFunction('procedure DestroyEditManagerPickedObjects()', @DScriptDestroyEditManagerPickedObjects);
   AUnit.CreateFunction('procedure DestroyGameManagerPickedObjects()', @DScriptDestroyGameManagerPickedObjects);
@@ -6521,7 +6752,7 @@ begin
   AUnit.CreateFunction('procedure ProjectSaveOptions', @DScriptProjectSaveOptions);
   AUnit.CreateFunction('procedure GameManagerStartBrush', @DScriptGameManagerStartBrush);
   AUnit.CreateFunction('procedure SetGameManagerStretchTargetMode(btargetmode: Boolean)', @DScriptSetGameManagerStretchTargetMode);
-  AUnit.CreateFunction('procedure GameManagerCancelBrush', @sub_006AE460);
+  AUnit.CreateFunction('procedure GameManagerCancelBrush', @DScriptGameManagerCancelBrush);
   AUnit.CreateFunction(' function GameManagerIsBrushMode:Boolean', @DScriptGameManagerIsBrushMode);
   AUnit.CreateFunction(' function GameManagerIsStretchBrushMode:Boolean', @DScriptGameManagerIsStretchBrushMode);
   AUnit.CreateFunction('procedure GameManagerStartSelection(const smode: String)', @DScriptGameManagerStartSelection);
@@ -6551,8 +6782,8 @@ begin
   AUnit.CreateFunction('procedure SaveLocaleTableList(const ind: Integer; const filename: String)', @DScriptSaveLocaleTableList);
   AUnit.CreateFunction(' function GetCurrentGameMapType: Integer', @DScriptGetCurrentGameMapType);
   AUnit.CreateFunction('procedure SetCurrentGameMapType(const val: Integer)', @DScriptSetCurrentGameMapType);
-  AUnit.CreateFunction('procedure ImportSnapShotToCurrentMap(const sfile: String)', @sub_006AE9E4);
-  AUnit.CreateFunction('procedure ExprotSnapShotFromCurrentMap(const sfile: String)', @sub_006AEA38);
+  AUnit.CreateFunction('procedure ImportSnapShotToCurrentMap(const sfile: String)', @DScriptImportSnapShotToCurrentMap);
+  AUnit.CreateFunction('procedure ExprotSnapShotFromCurrentMap(const sfile: String)', @DScriptExprotSnapShotFromCurrentMap);
   AUnit.CreateFunction(' function GetAvailableResolutionsToActiveParser(awide: Boolean; aminwidth, aminheight: Integer): Boolean', @DScriptGetAvailableResolutionsToActiveParser);
   AUnit.CreateFunction(' procedure SetFullScreenMode(const amode: integer);', @DScriptSetFullScreenMode);
   AUnit.CreateFunction(' function GetCurrentResolutionMode: Integer', @DScriptGetCurrentResolutionMode);
@@ -6633,10 +6864,10 @@ begin
   AUnit.CreateFunction(' function GetCurrentPHDRIndex: Integer', @DScriptGetCurrentPHDRIndex);
   AUnit.CreateFunction('procedure SetDateTimeManagerEnabled(enabled: Boolean)', @DScriptSetDateTimeManagerEnabled);
   AUnit.CreateFunction(' function GetDateTimeManagerEnabled: Boolean', @DScriptGetDateTimeManagerEnabled);
-  AUnit.CreateFunction('procedure ImportCameras(const filename: String; clear: Boolean)', @sub_006AF9C0);
-  AUnit.CreateFunction('procedure ExportCameras(const filename: String)', @sub_006AFA1C);
-  AUnit.CreateFunction('procedure ImportTextCameras(const filename: String; clear: Boolean)', @sub_006AFA78);
-  AUnit.CreateFunction('procedure ExportTextCameras(const filename: String)', @sub_006AFABC);
+  AUnit.CreateFunction('procedure ImportCameras(const filename: String; clear: Boolean)', @DScriptImportCameras);
+  AUnit.CreateFunction('procedure ExportCameras(const filename: String)', @DScriptExportCameras);
+  AUnit.CreateFunction('procedure ImportTextCameras(const filename: String; clear: Boolean)', @DScriptImportTextCameras);
+  AUnit.CreateFunction('procedure ExportTextCameras(const filename: String)', @DScriptExportTextCameras);
   AUnit.CreateFunction(' function GetDOFEnable(): Boolean', @DScriptGetDOFEnable);
   AUnit.CreateFunction('procedure SetDOFEnable(const val: Boolean)', @DScriptSetDOFEnable);
   AUnit.CreateFunction(' function GetSSAOEnable(): Boolean', @DScriptGetSSAOEnable);
@@ -6681,7 +6912,7 @@ begin
   AUnit.CreateFunction(' function GetWaterExt(const x, y: Float; var woffset: Float): Boolean', @DScriptGetWaterExt);
   AUnit.CreateFunction(' function GetRiverMapValue(const i, j: Integer): Boolean', @DScriptGetRiverMapValue);
   AUnit.CreateFunction(' function GetPointDecalDistance(const dhandle: Integer; const x, y: Float): Float', @DScriptGetPointDecalDistance);
-  AUnit.CreateFunction('procedure BreakWallByGOHandle(const gohandle: Integer)', @sub_006B23EC);
+  AUnit.CreateFunction('procedure BreakWallByGOHandle(const gohandle: Integer)', @DScriptBreakWallByGOHandle);
   AUnit.CreateFunction('procedure PrepareSpaceChildren', @DScriptPrepareSpaceChildren);
   AUnit.CreateFunction(' function GetWallCount: Integer', @DScriptGetWallCount);
   AUnit.CreateFunction(' function GetWallExtentsByIndex(wallindex: Integer; var leftx, leftz, rightx, rightz: Float): Boolean', @DScriptGetWallExtentsByIndex);
@@ -6713,7 +6944,7 @@ begin
   AUnit.CreateFunction('procedure RandomHeightTerrain(const x, y: Integer; const round: Boolean; const mb: Integer; const delta: Float)', @DScriptRandomHeightTerrain);
   AUnit.CreateFunction('procedure PaintTerrain(const x, y: Float; const tilebrush, cliffbrush, waterbrush: Integer; const ramp: Boolean; const cliffapply, level, size: Integer; const round, reproduce: Boolean)', @DScriptPaintTerrain);
   AUnit.CreateFunction(' function GetHeightData(const x, y: Integer): Float', @DScriptGetHeightData);
-  AUnit.CreateFunction('procedure SetHeightData(const x, y: Integer; const cheightvalue: Float)', @sub_006B3300);
+  AUnit.CreateFunction('procedure SetHeightData(const x, y: Integer; const cheightvalue: Float)', @DScriptSetHeightData);
   AUnit.CreateFunction(' function GetTerrainColorMode: Integer', @DScriptGetTerrainColorMode);
   AUnit.CreateFunction('procedure SetTerrainColorMode(const mode: Integer)', @DScriptSetTerrainColorMode);
   AUnit.CreateFunction('procedure GetTerrainColorData(const x, y: Integer; var r: Float; var g: Float; var b: Float; var a: Float)', @DScriptGetTerrainColorData);
@@ -6733,12 +6964,12 @@ begin
   AUnit.CreateFunction(' function GetTerrainVisible: Boolean', @DScriptGetTerrainVisible);
   AUnit.CreateFunction('procedure SetTerrainRayCastPrecison(const val: Float)', @DScriptSetTerrainRayCastPrecison);
   AUnit.CreateFunction(' function GetTerrainRayCastPrecison: Float', @DScriptGetTerrainRayCastPrecison);
-  AUnit.CreateFunction('procedure ViewerBufferRender', @sub_006B3A10);
-  AUnit.CreateFunction('procedure ViewerBufferInvalidate', @sub_006B3A68);
-  AUnit.CreateFunction('procedure ViewerBufferUpdate', @sub_006B3AC0);
-  AUnit.CreateFunction('procedure CadencerProgressDeltaTime', @sub_006B3B18);
-  AUnit.CreateFunction('procedure CadencerReset', @sub_006B3B70);
-  AUnit.CreateFunction('procedure CadencerProgress', @sub_006B3BC8);
+  AUnit.CreateFunction('procedure ViewerBufferRender', @DScriptViewerBufferRender);
+  AUnit.CreateFunction('procedure ViewerBufferInvalidate', @DScriptViewerBufferInvalidate);
+  AUnit.CreateFunction('procedure ViewerBufferUpdate', @DScriptViewerBufferUpdate);
+  AUnit.CreateFunction('procedure CadencerProgressDeltaTime', @DScriptCadencerProgressDeltaTime);
+  AUnit.CreateFunction('procedure CadencerReset', @DScriptCadencerReset);
+  AUnit.CreateFunction('procedure CadencerProgress', @DScriptCadencerProgress);
   AUnit.CreateFunction(' function GetCadencerSleepLength: Integer', @DScriptGetCadencerSleepLength);
   AUnit.CreateFunction('procedure SetCadencerSleepLength(v: Integer)', @DScriptSetCadencerSleepLength);
   AUnit.CreateFunction(' function GetCadencerTimeMultiplier: Float', @DScriptGetCadencerTimeMultiplier);
@@ -6754,7 +6985,7 @@ begin
   AUnit.CreateFunction('procedure SetPerformanceView(atotal, arender, aprogress, alansend, alanrecv: Boolean)', @DScriptSetPerformanceView);
   AUnit.CreateFunction('procedure DecalSetManagerBuildConnections(decalsetname: String; switched, modifypatternmap, updatehorizontexture: Boolean; randkey: Integer)', @DScriptDecalSetManagerBuildConnections);
   AUnit.CreateFunction('procedure DecalSetManagerBuildConnections64(decalsetname: String; switched, modifypatternmap, updatehorizontexture: Boolean; randkey0, randkey1: Integer)', @DScriptDecalSetManagerBuildConnections64);
-  AUnit.CreateFunction(' function AddNewDecalByLibName(const parenthnd: Integer; const x, z, texrollangle: Float; const libdecalname, decalname: String): Integer', @sub_006B3FC0);
+  AUnit.CreateFunction(' function AddNewDecalByLibName(const parenthnd: Integer; const x, z, texrollangle: Float; const libdecalname, decalname: String): Integer', @DScriptAddNewDecalByLibName);
   AUnit.CreateFunction('procedure GetDecalDataByHandle(dechnd: Integer; var w, h, x, z, texoff0, texoff1, scale0, scale1, texscale0, texscale1, texang, eps: Float; var texrot, texscale, texoff, texoffrot: Boolean; var libmat, decname: String)', @DScriptGetDecalDataByHandle);
   AUnit.CreateFunction('procedure SetDecalDataByHandle(dechnd: Integer; w, h, x, z, texoff0, texoff1, scale0, scale1, texscale0, texscale1, texang, eps: Float; texrot, texscale, texoff, texoffrot: Boolean; libmat, decname: String)', @DScriptSetDecalDataByHandle);
   AUnit.CreateFunction(' function GetDecalNameByHandle(dechnd: Integer): String', @DScriptGetDecalNameByHandle);
@@ -6776,9 +7007,9 @@ begin
   AUnit.CreateFunction(' function DecalManagerGetDecalCount: Integer', @DScriptDecalManagerGetDecalCount);
   AUnit.CreateFunction('procedure DecalManagerClear', @DScriptDecalManagerClear);
   AUnit.CreateFunction('procedure AddObjectToDestroyList(handle: Integer)', @DScriptAddObjectToDestroyList);
-  AUnit.CreateFunction(' function IsEditor: Boolean', @sub_006B467C);
-  AUnit.CreateFunction(' function IsEngine: Boolean', @sub_006B4680);
-  AUnit.CreateFunction(' function IsEditorAIX: Boolean', @sub_006B4684);
+  AUnit.CreateFunction(' function IsEditor: Boolean', @DScriptIsEditor);
+  AUnit.CreateFunction(' function IsEngine: Boolean', @DScriptIsEngine);
+  AUnit.CreateFunction(' function IsEditorAIX: Boolean', @DScriptIsEditorAIX);
   AUnit.CreateFunction(' function ApplicationInvalidate(const framespersecond: Float): Boolean', @DScriptApplicationInvalidate);
   AUnit.CreateFunction('procedure ApplicationProcessMessages', @DScriptApplicationProcessMessages);
   AUnit.CreateFunction(' function FrameCount: Integer', @DScriptFrameCount);
@@ -6909,7 +7140,7 @@ begin
   AUnit.CreateFunction('procedure TopologyGetPathAroundCollision(xStart, yStart, xEnd, yEnd: Float)', @DScriptTopologyGetPathAroundCollision);
   AUnit.CreateFunction('procedure TopologySaveToFile(const filename: String)', @DScriptTopologySaveToFile);
   AUnit.CreateFunction('procedure TopologyLoadFromFile(const filename: String)', @DScriptTopologyLoadFromFile);
-  AUnit.CreateFunction('procedure WorldAddQuadTree(prior : Integer; testoption : String)', @sub_006B7CB0);
+  AUnit.CreateFunction('procedure WorldAddQuadTree(prior : Integer; testoption : String)', @DScriptWorldAddQuadTree);
   AUnit.CreateFunction(' function GetCountEditManagerPickedObjects(): Integer', @DScriptGetCountEditManagerPickedObjects);
   AUnit.CreateFunction(' function GetHandleEditManagerPickedObjects(const index: Integer): Integer', @DScriptGetHandleEditManagerPickedObjects);
   AUnit.CreateFunction(' function GetCountGameManagerPickedObjects(): Integer', @DScriptGetCountGameManagerPickedObjects);
@@ -6919,7 +7150,7 @@ begin
   AUnit.CreateFunction('procedure SetGameManagerSelectionRebuildGUICommands(const rebuild: Boolean)', @DScriptSetGameManagerSelectionRebuildGUICommands);
   AUnit.CreateFunction(' function GetGameManagerSelectionRebuildGUICommands(): Boolean', @DScriptGetGameManagerSelectionRebuildGUICommands);
   AUnit.CreateFunction('procedure DoGameManagerSelectionRebuildGUI()', @DScriptDoGameManagerSelectionRebuildGUI);
-  AUnit.CreateFunction(' function TraceLineQuadTree(stx, stz, endx, endz: Float; prior, quadtree: Integer): Boolean', @sub_006B7F88);
+  AUnit.CreateFunction(' function TraceLineQuadTree(stx, stz, endx, endz: Float; prior, quadtree: Integer): Boolean', @DScriptTraceLineQuadTree);
   AUnit.CreateFunction(' function TraceLineQuadTreeExt(stx, stz, endx, endz: Float; prior, quadtree: Integer; var resnearx, resnearz, resfarx, resfarz: Float): Boolean', @DScriptTraceLineQuadTreeExt);
   AUnit.CreateFunction(' function GetPatternPlayerName: String', @DScriptGetPatternPlayerName);
   AUnit.CreateFunction('procedure SetPatternPlayerName(name: String)', @DScriptSetPatternPlayerName);
@@ -6955,12 +7186,12 @@ begin
   AUnit.CreateFunction(' function GetResourceExtOSMFileEnable: Boolean', @DScriptGetResourceExtOSMFileEnable);
   AUnit.CreateFunction('procedure SetResourceExtOSMFileEnable(const val: Boolean)', @DScriptSetResourceExtOSMFileEnable);
   AUnit.CreateFunction(' function GetAppParamExist: Boolean', @DScriptGetAppParamExist);
-  AUnit.CreateFunction(' function GetAppParamCom(cmd: String; first: Integer): Integer', @sub_006B8730);
+  AUnit.CreateFunction(' function GetAppParamCom(cmd: String; first: Integer): Integer', @DScriptGetAppParamCom);
   AUnit.CreateFunction(' function GetAppParamVal(ind: Integer; offset: Integer): String', @DScriptGetAppParamVal);
   AUnit.CreateFunction(' function GetAppParamDef(cmd, def: String): String', @DScriptGetAppParamDef);
   AUnit.CreateFunction('procedure SetClipCursor(const val: boolean)', @DScriptSetClipCursor);
   AUnit.CreateFunction(' function GetClipCursor: boolean', @DScriptGetClipCursor);
-  AUnit.CreateFunction('procedure OpenURL(const url: string)', @sub_006B882C);
+  AUnit.CreateFunction('procedure OpenURL(const url: string)', @DScriptOpenURL);
   AUnit.CreateFunction('procedure SetUseProgressPlayersThread(const val: boolean)', @DScriptSetUseProgressPlayersThread);
   AUnit.CreateFunction(' function GetUseProgressPlayersThread: boolean', @DScriptGetUseProgressPlayersThread);
   AUnit.CreateFunction('procedure SetUseProgressControlThread(const val: boolean)', @DScriptSetUseProgressControlThread);
@@ -6979,7 +7210,7 @@ begin
   AUnit.CreateFunction(' function ModLibraryGetCountOfFiles: integer', @DScriptModLibraryGetCountOfFiles);
   AUnit.CreateFunction(' function ModLibraryGetFileExists(const f: string): boolean', @DScriptModLibraryGetFileExists);
   AUnit.CreateFunction(' function ModLibraryGetCount: integer', @DScriptModLibraryGetCount);
-  AUnit.CreateFunction('procedure ModLibraryGetData(libind: integer; var tag, dir, last, tit, ownid, desc, tags, url, note: string; var numf, vis: integer; var dis, acc, ban, root: boolean)', @sub_006B8A94);
+  AUnit.CreateFunction('procedure ModLibraryGetData(libind: integer; var tag, dir, last, tit, ownid, desc, tags, url, note: string; var numf, vis: integer; var dis, acc, ban, root: boolean)', @DScriptModLibraryGetData);
   AUnit.CreateFunction(' function ModLibGetFileExist(libind: integer; const f: string): boolean', @DScriptModLibGetFileExist);
   AUnit.CreateFunction('procedure DlcLibraryGetParser(const parser: integer; full: boolean)', @DScriptDlcLibraryGetParser);
   AUnit.CreateFunction(' function DlcLibraryGetIniFile: string', @DScriptDlcLibraryGetIniFile);
@@ -6988,7 +7219,7 @@ begin
   AUnit.CreateFunction(' function DlcLibraryGetCountOfFiles: integer', @DScriptDlcLibraryGetCountOfFiles);
   AUnit.CreateFunction(' function DlcLibraryGetFileExists(const f: string): boolean', @DScriptDlcLibraryGetFileExists);
   AUnit.CreateFunction(' function DlcLibraryGetCount: integer', @DScriptDlcLibraryGetCount);
-  AUnit.CreateFunction('procedure DlcLibraryGetData(libind: integer; var tag, dir, last, tit, ownid, desc, tags, url, note: string; var numf, vis: integer; var dis, acc, ban, root: boolean)', @sub_006B8CDC);
+  AUnit.CreateFunction('procedure DlcLibraryGetData(libind: integer; var tag, dir, last, tit, ownid, desc, tags, url, note: string; var numf, vis: integer; var dis, acc, ban, root: boolean)', @DScriptDlcLibraryGetData);
   AUnit.CreateFunction(' function DlcLibGetFileExist(libind: integer; const f: string): boolean', @DScriptDlcLibGetFileExist);
   AUnit.CreateFunction('procedure ReloadProjectNeeded()', @DScriptReloadProjectNeeded);
   Result := True;

@@ -1,0 +1,27 @@
+[
+ {
+  "unit": "OSWTexture",
+  "decl": "TOSWShader: function IsEqual(Shader: TOSWShader): Boolean; virtual; (VMT +$48, body 0x4EB7B8)  procedure PushUniform; virtual; (+$4C)  procedure PopUniform; virtual; (+$50)  procedure SetGLState(State: TOSWState); virtual; (+$54, body 0x4EB7C0)  procedure UnSetGLState(State: TOSWState); virtual; (+$58, body 0x4EB7D4)  procedure MappingModeChanged(Mode: Integer); virtual; (+$5C, body 0x4EB7E8)",
+  "why": "TOSWStateCache enable/disable 0x88EF90.., ApplyShader 0x88F1B8, UnApplyShader 0x88F244, SetTextureMappingMode 0x88FACC call these VMT slots (names of the Linux build; +$4C/+$50 by position)"
+ },
+ {
+  "unit": "OSWTexture",
+  "decl": "TOSWShader: procedure Sub_004EB760(var rci: TRenderContextInfo; Sender: TObject); (Apply)  function Sub_004EB794(var rci: TRenderContextInfo): Boolean; (UnApply)  property ShaderActive: Boolean read FShaderActive; (+$44)",
+  "why": "ApplyShader / UnApplyShader of the state cache"
+ },
+ {
+  "unit": "OSWTexture",
+  "decl": "const clrWhite: TVector (0x8F590C, (1,1,1,1))",
+  "why": "ResetGLMaterialColors 0x88F7BC glColor4fv"
+ },
+ {
+  "unit": "OSWContext",
+  "decl": "TOSWFBOHandle: procedure Sub_004C1564; (Bind)  procedure Sub_004C1580; (UnBind)",
+  "why": "BindFBOHandle 0x88F2D0 / UnBindFBOHandle 0x88F318"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "procedure Sub_004A229C(var V: TVector; const Src: TVector); function Sub_004A389C(const V1, V2: TAffineVector): Boolean; function Sub_004A3830(const V1, V2: TVector): Boolean; function Sub_004A3878(const V1, V2: TVector): Boolean;",
+  "why": "material colour copy and compares (3-component for emission/ambient/specular, 4 for diffuse; 0x4A3878 dword compare used for the integer scissor box)"
+ }
+]

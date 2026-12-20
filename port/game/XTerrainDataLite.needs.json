@@ -1,0 +1,6 @@
+[
+ {"unit": "XMath", "decl": "function Sub_0050FBA0(V, Lo, Hi: Integer): Boolean; function Sub_0050FBE4(A, B: Integer; S1, S2: Single): Single;", "why": "range test; A*A*S1 + B*B*S2"},
+ {"unit": "XTerrainData", "decl": "procedure Sub_0082DFF4(V, B: Integer; var Lo, Hi: Integer); function Sub_0082E02C(V: Integer): Single;", "why": "half-cell extents and coordinate for the paint brushes"},
+ {"unit": "OSWGeometry", "decl": "const XYZWHmgVector (0x8F4AF4), NullHmgVector (0x8F4B04): TVector; procedure Sub_004A257C(const V1, V2: TVector; var R: TVector); procedure Sub_004A3740(const V1, V2: TVector; var R: TVector); procedure Sub_004A280C(var V: TVector; const V2: TVector; var F: Single); procedure Sub_004A2DB0(const V1, V2: TVector; T: Single; var R: TVector); procedure Sub_004A6DF0(const V, AMin, AMax: TVector; var R: TVector); function Sub_004A6410(Base, Exponent: Single): Single; function Sub_004A64B8(Deg: Extended): Extended; function Sub_004A6914(X: Extended): Extended; function Sub_004A698C(V: Single): Integer;", "why": "colour paint modes, cone brush, noise smoothing count"},
+ {"unit": "XTerrainBorders", "decl": "call FGrids[i].Sub_0059C704(IX, IY, B3, B4 <> 0, B1, C, B2 <> 0, P)", "why": "the current call passes the stack arguments in reverse order (see push order at 0x779477)"}
+]

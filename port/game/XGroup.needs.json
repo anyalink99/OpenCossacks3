@@ -1,0 +1,182 @@
+[
+ {
+  "unit": "XPlayer",
+  "decl": "TXPlayer = class(TOSWBaseSceneObject?) with fields F0C: AnsiString (Name, +$0C), F28: TXStateMachine (+$28), F30: TXGroups (+$30), F38: Integer (Interval, +$38) readable",
+  "why": "XGroup/TXGroups read the player's name, state machine, groups and interval"
+ },
+ {
+  "unit": "XPlayer",
+  "decl": "function TXPlayer.Sub_0078E2B0: Integer;",
+  "why": "player index (group handle)"
+ },
+ {
+  "unit": "XPlayer",
+  "decl": "function TXPlayer.Sub_0078E3A8 / Sub_0078E380 (state-machine helpers used by TXGroup.UpdateStateMachine/Sub_007B0518)",
+  "why": "see port/game/XGroup.pas p1 section"
+ },
+ {
+  "unit": "XPlayer",
+  "decl": "function TXPlayer.Sub_0078E3D0: TObject; // the player's TXSpacePartition",
+  "why": "QueryArea / Load by id"
+ },
+ {
+  "unit": "XPlayer",
+  "decl": "function TXPlayer.Sub_0078E3DC: TXDateTimeManager;",
+  "why": "TXGroups.DateTimeManager"
+ },
+ {
+  "unit": "XPlayer",
+  "decl": "function TXPlayer.Sub_0078E3F4(const AName: AnsiString): TObject; // find game object by name",
+  "why": "TXGroup.Load"
+ },
+ {
+  "unit": "XPlayer",
+  "decl": "function TXPlayer.Sub_0078E4B4: Byte; function TXPlayer.Sub_0078E4A8: Byte;",
+  "why": "ExecuteState / ExecuteStateIndex"
+ },
+ {
+  "unit": "XPlayer",
+  "decl": "function TXPlayer.Sub_0078EE24: Single; // player random 0..1",
+  "why": "formation random offsets (lockstep)"
+ },
+ {
+  "unit": "XPlayer",
+  "decl": "procedure TXPlayer.Sub_0078F704(AGroup: TObject; AKey: Integer; ADelay: Single); procedure TXPlayer.Sub_0078F73C(...)",
+  "why": "DelayState / CancelDelay / Load"
+ },
+ {
+  "unit": "XPlayer",
+  "decl": "Sub_0078EBD0, Sub_0078EB70, Sub_0078E2D4 (enemy/friend relation tests used by RebuildEnemies/RebuildFriends)",
+  "why": "p3 section of XGroup"
+ },
+ {
+  "unit": "XPlayer",
+  "decl": "function TXPlayers.Sub_0078F8E4(Index: Integer): TXPlayer; // TXPlayers class",
+  "why": "DecodeGroupHandle"
+ },
+ {
+  "unit": "XProject",
+  "decl": "var G_008FA508: TXProject; // native global $008FA508 (the project); fields/methods: GameManager (+$68): TXGameManager, Map (+$5C): TXMap, RecordManager (+$6C): TXRecordManager, NewTime (+$E0): Double, GetAIRegionManager, procedure Sub_007175F0(var AHeight: Single; X, Z: Single)",
+  "why": "group timing, record manager checks, terrain height"
+ },
+ {
+  "unit": "XManager",
+  "decl": "TXGameManager.F130 (stretch-brush object) with Sub_0079AEE8(AGroup); GetStretchBrush; function Sub_0073FA38(AMode: Integer; const AFrom, ATo: TAffineVector; var AObject: TObject; var AHit: TAffineVector): Boolean;",
+  "why": "Create/Destroy, Run ray pick"
+ },
+ {
+  "unit": "XStretchBrush",
+  "decl": "TXStretchBrush.FField0364.Sub_0079AC5C",
+  "why": "Destroy"
+ },
+ {
+  "unit": "XStateMachine",
+  "decl": "TXStateMachine.FField0842 must hold an object (TObject, not Integer: the owner group); methods Sub_00863984, Sub_00863EB8(Value), Sub_00863A38(const S: AnsiString), Sub_00863A54(Index), Sub_00863C3C, Sub_00863780(Stream) (Load), Sub_00863620(Stream) (Save); TXStateMachineStack.Sub_00865A2C(Stream; P: TObject) (Load), Sub_008658DC(Stream; P: TObject) (Save)",
+  "why": "group state machine"
+ },
+ {
+  "unit": "OSWPersistentClasses",
+  "decl": "TPersistentObjectList public methods: Add, Delete(Index), IndexOf, Clear, Get(Index), Push, DeleteAndFree, Clean (virtual $4C), Exchange(I, J) ($0089DEC0), Assign (VMT+8); fields FList/FCount readable",
+  "why": "lists of game objects / enemies / areas"
+ },
+ {
+  "unit": "XGameObjectsGrid",
+  "decl": "TXGameObjectsGrid: public fields Width, Height, MinX, MaxX, MinY, MaxY, Member1095 (owner), FHasLocked; methods Sub_007C1608, Sub_007C04F0, Sub_007C126C(Row, Col): TXGameObject, Sub_007C2238, Sub_007C2544, Sub_007C0540, Sub_007C258C(Stream) (Load), Sub_007C2708(Stream) (Save), Sub_007C1EDC, Sub_007C1F90",
+  "why": "formation grid"
+ },
+ {
+  "unit": "XCollisionMask",
+  "decl": "TXCollisionInterface: public FWorld, FMask, FPath, FPriority, FOptions, FTestTypeOption, FTestPriorityOption; SetMask, SetWorld, Sub_0084A7D8, Sub_0084B10C, Sub_0084DC1C(Stream), Sub_0084DE08(Stream); TXCollisionMask.Create(W, H: Integer), Sub_0084A1C8, Sub_0084A150, Sub_0084A298(Stream), Sub_0084A348(Stream)",
+  "why": "collision tests and streaming"
+ },
+ {
+  "unit": "XGameObject",
+  "decl": "TXGameObject public fields FGroup (+$AC), FField0495 (+$CC, track point), FField0370, FPicked, FField0226, FField0379, FUniqueID; methods Sub_007CC1B8, Sub_007CC45C: TAffineVector, Sub_007CCA74(A: Single), Sub_007C73D0: TObject, Sub_007C7DB8: AnsiString, Sub_007C7D48: AnsiString, Sub_007C7E80: Integer, Sub_007C7FE8(P: TOSWCoordinates) (virtual $A4), Sub_007CFD1C(const P), Sub_007CBA68(B: Boolean); Visible property",
+  "why": "group members"
+ },
+ {
+  "unit": "XTrackPoint",
+  "decl": "TXTrackPoint (class of TXGameObject.FField0495): fields F44 (Integer), F48 (Boolean), F80 (TAffineVector), F12C (Integer), F160 (object with F10: TAffineVector), FE8 (Integer); methods Sub_007D6E70, Sub_007D2788(Mode), Sub_007D3118(ATrack): Integer, Sub_007D1DAC(K), Sub_007D1968: Boolean, Sub_007D5A2C(Index) (node with F4: TAffineVector, F10: Integer), Sub_007D5AC0, Sub_007D1D34(I), Sub_007D1AA0(I), Sub_007D5A40(const V) (node), Sub_007D223C, Sub_007D1E20: Integer, Sub_007D5A8C(Index), Sub_007D1CF8: Boolean, Sub_007D5D78(I): TAffineVector, Sub_007D23CC, Sub_007D23D8, Sub_007D5A50, Sub_007D5C00",
+  "why": "track points of game objects"
+ },
+ {
+  "unit": "XWorld",
+  "decl": "TXWorld public fields FWidth, FHeight, FCells, FBlockSize and the ones used by Run; methods Sub_007D9374(const V; out X, Y: Integer), Sub_007D7CA8, Sub_007D9440",
+  "why": "collision world"
+ },
+ {
+  "unit": "XTerrain",
+  "decl": "TXTerrain.Sub_0080FFE0, Sub_0081118C",
+  "why": "heights"
+ },
+ {
+  "unit": "XMap",
+  "decl": "TXMap.GetTerrain: TXTerrain; fields FWidth, FHeight, Member0046",
+  "why": "map bounds"
+ },
+ {
+  "unit": "XRecordManager",
+  "decl": "TXRecordManager.Sub_00732EF8, Sub_00732850, Sub_007328E4, Sub_00732978, Sub_00732A2C(AGroup): Boolean, Sub_00732BDC(AGroup): Boolean, Sub_007324DC(AGroup; const ATarget): Boolean",
+  "why": "replay record of group orders"
+ },
+ {
+  "unit": "XCmd",
+  "decl": "TXCmds.Create (no parameters, as the native constructor); Sub_00849518(Cmd); Sub_00849440(Stream) (Save, VMT+$28), Sub_008494A4(Stream) (Load, VMT+$2C)",
+  "why": "group commands"
+ },
+ {
+  "unit": "OSWMisc",
+  "decl": "TOSWCoordinates.Create(AOwner: TPersistent); Sub_00890D00(const V: TAffineVector); Sub_00890D28: TAffineVector",
+  "why": "state target position"
+ },
+ {
+  "unit": "OSWScene",
+  "decl": "TOSWBaseSceneObject.Sub_004CA604(AObj): Single (distance); published Position",
+  "why": "Nearest"
+ },
+ {
+  "unit": "XSpacePartition",
+  "decl": "TXSpacePartition.Sub_00822F50(AList; X1, Z1, X2, Z2: Single); Sub_00828528(ID: Integer): TObject",
+  "why": "QueryArea, Load"
+ },
+ {
+  "unit": "XAIRegion",
+  "decl": "TXAIRegion.Sub_0076935C",
+  "why": "p8 section"
+ },
+ {
+  "unit": "XTrackNode",
+  "decl": "TXTrackNodeSet.F1C: TAffineVectorList; Sub_007E5AA4(AGroup; const AFrom, ATo); Sub_007E5FA8 (track list with Sub_007E580C)",
+  "why": "SetPath, Run"
+ },
+ {
+  "unit": "OSWVectorLists",
+  "decl": "TVectorList = class(TBaseVectorList) of TVector (16 bytes; data pointer at +$24): Create, Add, Get, Clear, Delete, FList; TBaseList.SetCount ($004A95B4), Clear, Delete; TAffineVectorList Add/Get/Translate/Assign; TIntegerList.Add; TSingleList.FList (own queue q5 ports OSWVectorLists)",
+  "why": "track list of the group (streamed 16 bytes per entry)"
+ },
+ {
+  "unit": "ValueReader",
+  "decl": "procedure ReadNativeString(Stream: TStream; out S: AnsiString); procedure WriteNativeString(Stream: TStream; const S: AnsiString); function ReadStreamInteger(Stream: TStream): LongInt; procedure WriteInteger(Stream: TStream; V: LongInt);",
+  "why": "group streaming"
+ },
+ {
+  "unit": "XMath",
+  "decl": "function Sub_0050EF78(const A, B, C, D: TAffineVector; X, Z: Single): Integer; function Sub_00510088(const Q1, Q2: array of TAffineVector): Single; function Sub_0050E24C(X1, Z1, X2, Z2, X3, Z3, X4, Z4: Single; out HX, HZ: Single): Boolean;",
+  "why": "quad tests"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "function Sub_004A5D98(const A1, A2, B1, B2: TAffineVector): Single; function Sub_004A5AD4(const P, A, B: TAffineVector): Single; procedure Sub_004A3A84(var V: TAffineVector; const Axis: TAffineVector; Angle: Single); function Sub_004A59E8(const P, AOrigin, ADir: TAffineVector): Single;",
+  "why": "segment distances, rotation"
+ },
+ {
+  "unit": "XPath",
+  "decl": "TXPath fields FCollision, FStart, FGoal; Sub_0085D154, Sub_0085DDF0, Sub_0085F800 (see Run)",
+  "why": "path search in Run"
+ },
+ {
+  "unit": "GameUnit318",
+  "decl": "procedure Sub_00596FE0(A: TAffineVectorList; const ADir: TAffineVector; AOut: TAffineVectorList); function Sub_00597308(A, B: TAffineVectorList; out P: TAffineVector; Y: Single; out Q: TAffineVector): Single; procedure Sub_005974E8(A, B: TAffineVectorList; AOut: TSingleList); procedure Sub_00597658(A, B: TAffineVectorList; AAngle: Single);",
+  "why": "formation corridor in Run"
+ }
+]

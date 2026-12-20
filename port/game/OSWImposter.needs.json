@@ -1,0 +1,52 @@
+[
+ {
+  "unit": "OSWGeometry",
+  "decl": "routines (x87 semantics of the game): Sub_004A257C(const V1, V2: TVector): TVector (subtract); Sub_004A2888(const V1, V2: TVector; F1, F2: Single): TVector (combine); Sub_004A2968(const V1, V2: TVector; F2: Single): TVector (V1 + V2 * F2); Sub_004A29E8(const V1, V2: TVector): Single (dot); Sub_004A2DB0(const V1, V2: TVector; T: Single): TVector (lerp); Sub_004A2D38(const V1, V2: TAffineVector; T: Single; var R: TAffineVector) (lerp); Sub_004A3418(var V: TVector) (normalize); Sub_004A328C(var V: TAffineVector) (normalize); Sub_004A359C(var V: TAffineVector) (negate); Sub_004A3224(const V: TVector): Single (length); Sub_004A31FC(const V: TAffineVector): Single (length); Sub_004A31C8(X, Y: Single): Single (2D length); Sub_004A34A0(const V: TVector): TVector (normalized); Sub_004A21A0(var R: TAffineVector; const V: TVector); Sub_004A2504(const V1, V2: TAffineVector): TAffineVector (subtract); Sub_004A35F4(var V: TVector; F: Single) (scale); Sub_004A3AC4(var V: TVector; const Axis: TAffineVector; Angle: Single) (rotate); Sub_004A56E4(const P1, P2, P3: TVector; var N: TAffineVector) (plane normal); Sub_004A6848(Y, X: Single): Single (arctan2); Sub_004A6914(X: Single): Single (tan); Sub_004A6C5C(A, B, C: Single): Single (max); Sub_004A6D18(A, B: Integer): Integer (max); Sub_004A6E64(V, Min, Max: Single): Single (clamp); Sub_004A6F88(Dividend: Integer; Divisor: Word; var Quotient, Remainder: Word) (divmod)",
+  "why": "imposter quads and sampling"
+ },
+ {
+  "unit": "OSWScene",
+  "decl": "TOSWRenderPoint (Sub_004CEF34 register / Sub_004CEFB0 unregister callback) and TOSWCadenceAbleComponent.Sub_00890844(AComponent) (notification removal): as in port/game/OSWScene.pas; TOSWSceneBuffer.Rendering writable (field +$1C) for the pixel buffer path of 0x55F5B0",
+  "why": "render point of the builder"
+ },
+ {
+  "unit": "OSWMisc",
+  "decl": "TOSWUpdateAbleComponent: virtual procedure Sub_00890854(Sender: TObject) (slot $34 NotifyChange); TOSWCoordinates: constructor Create(AOwner: TPersistent; const Value: TVector; Style: TOSWCoordinatesStyle), AsVector: TVector, Sub_00890D28: TAffineVector, X/Y/Z",
+  "why": "builder constructor and offsets"
+ },
+ {
+  "unit": "OSWTexture",
+  "decl": "TOSWColor: constructor Create(AOwner: TPersistent; const Color: TVector; ChangeEvent: TNotifyEvent), property Color: TVector, Sub_004E9A90(const V: TVector) (set), Sub_004E9BEC: PGLfloat (address); TOSWLibMaterial: Material, Sub_004F00C0(var rci) / Sub_004F00CC(var rci) (apply/unapply); TOSWFaceProperties: Ambient, Diffuse, Specular, Emission, Shininess; globals Var_008F5AAC: Byte (anisotropy level, 0 = none) and Var_008F5AA8: TOSWTextureCompression (default compression)",
+  "why": "texture setup and local lighting"
+ },
+ {
+  "unit": "OSWContext",
+  "decl": "TOSWContextHandle: Handle, Sub_004C06C0 (allocate), Sub_004C0710 (destroy handle); TOSWFBOHandle: Sub_004C18C0(Target, Texture: Cardinal; W, H: Integer; DepthBuffer, Level: Cardinal), DepthBuffer; TOSWContext: Sub_004C00DC: Boolean (active), Sub_004C00E4(Value: Boolean) (activate / deactivate), IsValid (slot $10); unit routine Sub_004BFA1C: TOSWContext (current context)",
+  "why": "imposter textures and frame buffers"
+ },
+ {
+  "unit": "OSWVectorLists",
+  "decl": "TAffineVectorList: Count, List: PAffineVectorArray, Sub_004A95B4(N) (capacity / count)",
+  "why": "batched imposter quads"
+ },
+ {
+  "unit": "OSWPersistentClasses",
+  "decl": "TPersistentObjectList: Add, Get, Count, Clean, CleanAndDestroy, Sub_0089E038(Item) (remove)",
+  "why": "imposter register"
+ },
+ {
+  "unit": "OSWGraphics",
+  "decl": "class TOSWBitmap32 (VMT 0x4C1FF8): Width (+8), Height (+$C), Sub_004C2960(Target: Cardinal; MinFilter: TGLMinFilter; InternalFormat: Cardinal) (register as texture)",
+  "why": "imposters loaded from bitmaps"
+ },
+ {
+  "unit": "OSWUtils",
+  "decl": "Sub_0089A218(V: Integer): Integer (round up to a power of two)",
+  "why": "sample size and texture size"
+ },
+ {
+  "unit": "OSWOpenGL",
+  "decl": "uses GL_EXT_texture_edge_clamp, GL_EXT_texture_filter_anisotropic, MaxAnisotropy, GL_EXT_framebuffer_object, GL_EXT_compiled_vertex_array, GL_ARB_texture_compression, GL_SGIS_generate_mipmap, WGL_ARB_pbuffer, WGL_ARB_pixel_format, GetGLVendor, CheckOpenGLError, glGenerateMipmapEXT, glLockArraysEXT/glUnlockArraysEXT, gluBuild2DMipmaps (present in port/game/OSWOpenGL.pas)",
+  "why": "no action expected"
+ }
+]

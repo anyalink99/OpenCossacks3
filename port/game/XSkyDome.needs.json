@@ -1,0 +1,57 @@
+[
+ {
+  "unit": "OSWScene",
+  "decl": "TOSWCameraInvariantObject: constructor Create(AOwner: TComponent); override; property CamInvarianceMode: TOSWCameraInvarianceMode read FCamInvarianceMode write <0x004CED44>;",
+  "why": "TXSkyDome creation, Assign and parser loading"
+ },
+ {
+  "unit": "OSWScene",
+  "decl": "TOSWCamera: property NearPlane: Single read FNearPlane; procedure Sub_004CD798(const Viewport: TRectangle; Width, Height, DPI: Integer; FocalLength, SceneScaleX, SceneScaleY: Single); TOSWScene: property CurrentGLCamera: TOSWCamera read FCurrentGLCamera;",
+  "why": "own perspective and scaling of the sky dome"
+ },
+ {
+  "unit": "OSWScene",
+  "decl": "TOSWBaseSceneObject: procedure Sub_00890850 override, procedure Sub_004C9A0C(var rci: TRenderContextInfo) virtual, properties Scene and ObjectStyle (see OSWLensFlare.needs.json)",
+  "why": "TXSkyDome"
+ },
+ {
+  "unit": "OSWMisc",
+  "decl": "TOSWCoordinates: procedure Sub_00890D00(const V: TAffineVector); function Sub_00890D28: TAffineVector; TOSWUpdateAbleObject: constructor Create(AOwner: TPersistent); virtual;",
+  "why": "ScaleFactor of TXSkyDome (affine get/set of the coordinates)"
+ },
+ {
+  "unit": "OSWTexture",
+  "decl": "TOSWMaterial: procedure Sub_004EF810(var rci: TRenderContextInfo); procedure Sub_004EFAFC(var rci: TRenderContextInfo); TOSWLibMaterial: procedure Sub_004F00DC(var rci: TRenderContextInfo); procedure Sub_004F025C(var rci: TRenderContextInfo); TOSWMaterialLibrary: constructor Create(AOwner: TComponent); procedure Sub_004F1A78(const AFileName: String); TOSWColor: procedure Initialize(const V: TVector) (0x004E9A58); procedure SetColor(const V: TVector) (0x004E9A90); property Color: TVector read FColor; TOSWLibMaterial.Material, TOSWFaceProperties.Diffuse readable",
+  "why": "apply / unapply of the sky materials, material library file"
+ },
+ {
+  "unit": "OSWState",
+  "decl": "TOSWStateCache: function Prop150: Cardinal; function Prop154: Cardinal; (the two values stored by Sub_0088FC8C, colour material face and mode) plus Sub_StateEnabled, Sub_0088EF90, Sub_0088EFE8, Sub_0088F0E0, Sub_0088FAF8, Sub_0088FB78, Sub_0088FC8C, DepthWriteMask, BlendSrc, BlendDst",
+  "why": "state save / restore of the sky dome rendering"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "function Sub_004A64E4(const Degrees: Single): Single; procedure Sub_004A6634(const Theta: Single; out Sine, Cosine: Single); procedure Sub_004A6644(const Theta, Radius: Single; out Sine, Cosine: Single); function Sub_004A2B6C(const Start, Stop, T: Single): Single; function Sub_004A2DB0(const V1, V2: TVector; T: Single): TVector; function Sub_004A2144(const X, Y, Z: Single): TAffineVector; function Sub_004A6E64(const AValue, AMin, AMax: Single): Single;",
+  "why": "band geometry (0x004A6644: eax = sine * radius, edx = cosine * radius)"
+ },
+ {
+  "unit": "OSWSerializer",
+  "decl": "TOSWParserStruct.Sub_008959F8 / Sub_00895DFC / Sub_00895E58 / Sub_00895F10 / Sub_00895F6C / Sub_0089667C / Sub_00896BAC / Sub_008977B8, TOSWParserEx.Create / Sub_008990A4 / Sub_0089917C, Sub_00895358 (as declared in port/game/OSWSerializer.pas)",
+  "why": "sky dome description loading (compiled against those signatures)"
+ },
+ {
+  "unit": "XStars",
+  "decl": "TXStars: constructor Create; procedure Sub_0058B3D4 (defaults); procedure Sub_0058B434(const ProgressTime: TProgressTimes); procedure Sub_0058B4A8(var rci: TRenderContextInfo); procedure Sub_0058B820(const AFileName: String); procedure Sub_0058BA1C(Stream: TStream) (read); procedure Sub_0058BB1C(Stream: TStream) (write);",
+  "why": "stars of the sky dome"
+ },
+ {
+  "unit": "ValueReader",
+  "decl": "function Sub_00846A44(Stream: TStream): AnsiString; procedure Sub_00846A88(Stream: TStream; const S: AnsiString); (32-bit length + characters)",
+  "why": "library material name of the binary sky dome state"
+ },
+ {
+  "unit": "OSWApplicationFileIO",
+  "decl": "Sub_004C32FC / Sub_004C3618 (declared in port/game/OSWApplicationFileIO.pas)",
+  "why": "sky dome description file"
+ }
+]

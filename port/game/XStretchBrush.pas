@@ -8,7 +8,7 @@ unit XStretchBrush;
 interface
 
 uses
-  Classes, SysUtils, OSWPersistentClasses, OSWVectorTypes, OSWVectorLists, OSWGeometry, OSWOpenGL, OSWState,
+  Classes, SysUtils, OSWPersistentClasses, OSWVectorTypes, OSWVectorLists, OSWGeometry, OSWOpenGL, OSWXOpenGL, OSWState,
   OSWContext, OSWMisc, OSWScene, OSWTexture, OSWObjects, OSWSerializer, XMath, XMaterialLibraryInterface,
   XArrowBrush, XGroup, XGameObject, XGameObjectsGrid, XCollisionMask, XPath, XWorld, XPlayer,
   XWallConstructor;
@@ -362,7 +362,7 @@ type
     procedure DoProgress(const progressTime: TProgressTimes); override;         { slot 12, 0x79993C }
     function Sub_004C99EC: Boolean; override;                                   { slot 18, 0x7926CC }
     procedure BuildList(var P1: TRenderContextInfo); override;                  { slot 36, 0x793204 }
-    procedure Sub_004CBF58(A: Integer; B: Boolean; C: Integer); override;       { slot 38, 0x79992C }
+    procedure Sub_004CBF58(var rci: TRenderContextInfo; RenderSelf, RenderChildren: Boolean); override; { slot 38, 0x79992C }
     procedure Sub_007926D0(var P1: TRenderContextInfo; P2: TXGroup; V: TAffineVector; A, B, C, D: Single);
     procedure Sub_00795CC0(X: Single; var Y: Single; Z: Single);
     procedure Sub_00795CCC(B: Boolean);
@@ -716,9 +716,9 @@ begin
       M(L70[0], L70[1], -L70[2]);
       glBegin(5);
       glNormal3fv(@YVector);
-      glTexCoord2f((I + 1) / 10, 0);
+      xglTexCoord2f((I + 1) / 10, 0);
       glVertex3fv(@L70);
-      glTexCoord2f(I / 10, 0);
+      xglTexCoord2f(I / 10, 0);
       glVertex3fv(@L64);
       for J := 0 to 9 do
       begin
@@ -726,9 +726,9 @@ begin
         L88 := Sub_004A2338(L64, Sub_004A368C(L40, 0.1));
         M(L7C[0], L7C[1], -L7C[2]);
         M(L88[0], L88[1], -L88[2]);
-        glTexCoord2f((I + 1) / 10, (J + 1) / 10);
+        xglTexCoord2f((I + 1) / 10, (J + 1) / 10);
         glVertex3fv(@L7C);
-        glTexCoord2f(I / 10, (J + 1) / 10);
+        xglTexCoord2f(I / 10, (J + 1) / 10);
         glVertex3fv(@L88);
         L64 := L88;
         L70 := L7C;
@@ -866,10 +866,10 @@ var
       M(V90[0], V90[1], -V90[2]);
       M(V9C[0], V9C[1], -V9C[2]);
     end;
-    glTexCoord2f(0, 1); glVertex3fv(@V84);
-    glTexCoord2f(0, 0); glVertex3fv(@V78);
-    glTexCoord2f(1, 1); glVertex3fv(@V90);
-    glTexCoord2f(1, 0); glVertex3fv(@V9C);
+    xglTexCoord2f(0, 1); glVertex3fv(@V84);
+    xglTexCoord2f(0, 0); glVertex3fv(@V78);
+    xglTexCoord2f(1, 1); glVertex3fv(@V90);
+    xglTexCoord2f(1, 0); glVertex3fv(@V9C);
     glEnd;
   end;
 
@@ -944,8 +944,8 @@ begin
               glNormal3fv(@YVector);
               if not FField0982 then
               begin
-                glTexCoord2f((K + 1) / Cnt, 0); glVertex3fv(@V84);
-                glTexCoord2f(K / Cnt, 0); glVertex3fv(@V78);
+                xglTexCoord2f((K + 1) / Cnt, 0); glVertex3fv(@V84);
+                xglTexCoord2f(K / Cnt, 0); glVertex3fv(@V78);
               end;
               for L := 0 to C - 1 do
               begin
@@ -963,17 +963,17 @@ begin
                 end;
                 if not FField0982 then
                 begin
-                  glTexCoord2f((K + 1) / Cnt, (L + 1) / C); glVertex3fv(@V90);
-                  glTexCoord2f(K / Cnt, (L + 1) / C); glVertex3fv(@V9C);
+                  xglTexCoord2f((K + 1) / Cnt, (L + 1) / C); glVertex3fv(@V90);
+                  xglTexCoord2f(K / Cnt, (L + 1) / C); glVertex3fv(@V9C);
                 end
                 else if GI.Occupied[L][K] then
                 begin
-                  glTexCoord2f((K + 1) / Cnt, L / C); glVertex3fv(@V84);
-                  glTexCoord2f((K + 1) / Cnt, (L + 1) / C); glVertex3fv(@V90);
-                  glTexCoord2f(K / Cnt, L / C); glVertex3fv(@V78);
-                  glTexCoord2f(K / Cnt, (L + 1) / C); glVertex3fv(@V9C);
-                  glTexCoord2f((K + 1) / Cnt, (L + 1) / C); glVertex3fv(@V90);
-                  glTexCoord2f(K / Cnt, L / C); glVertex3fv(@V78);
+                  xglTexCoord2f((K + 1) / Cnt, L / C); glVertex3fv(@V84);
+                  xglTexCoord2f((K + 1) / Cnt, (L + 1) / C); glVertex3fv(@V90);
+                  xglTexCoord2f(K / Cnt, L / C); glVertex3fv(@V78);
+                  xglTexCoord2f(K / Cnt, (L + 1) / C); glVertex3fv(@V9C);
+                  xglTexCoord2f((K + 1) / Cnt, (L + 1) / C); glVertex3fv(@V90);
+                  xglTexCoord2f(K / Cnt, L / C); glVertex3fv(@V78);
                 end;
                 V78 := V9C;
                 V84 := V90;
@@ -1030,8 +1030,8 @@ begin
                 glNormal3fv(@YVector);
                 if not FField0982 then
                 begin
-                  glTexCoord2f(GI.Columns * ((K + 1) / Cnt), 0); glVertex3fv(@V84);
-                  glTexCoord2f(GI.Columns * (K / Cnt), 0); glVertex3fv(@V78);
+                  xglTexCoord2f(GI.Columns * ((K + 1) / Cnt), 0); glVertex3fv(@V84);
+                  xglTexCoord2f(GI.Columns * (K / Cnt), 0); glVertex3fv(@V78);
                 end;
                 for L := 0 to C - 1 do
                 begin
@@ -1059,17 +1059,17 @@ begin
                   end;
                   if not FField0982 then
                   begin
-                    glTexCoord2f((K + 1) / Cnt * S2C, (L + 1) / C * S30); glVertex3fv(@V90);
-                    glTexCoord2f(K / Cnt * S2C, (L + 1) / C * S30); glVertex3fv(@V9C);
+                    xglTexCoord2f((K + 1) / Cnt * S2C, (L + 1) / C * S30); glVertex3fv(@V90);
+                    xglTexCoord2f(K / Cnt * S2C, (L + 1) / C * S30); glVertex3fv(@V9C);
                   end
                   else if GI.Occupied[L][K] then
                   begin
-                    glTexCoord2f(1, 0); glVertex3fv(@V84);
-                    glTexCoord2f(0, 0); glVertex3fv(@V78);
-                    glTexCoord2f(1, 1); glVertex3fv(@V90);
-                    glTexCoord2f(0, 1); glVertex3fv(@V9C);
-                    glTexCoord2f(0, 0); glVertex3fv(@V78);
-                    glTexCoord2f(1, 1); glVertex3fv(@V90);
+                    xglTexCoord2f(1, 0); glVertex3fv(@V84);
+                    xglTexCoord2f(0, 0); glVertex3fv(@V78);
+                    xglTexCoord2f(1, 1); glVertex3fv(@V90);
+                    xglTexCoord2f(0, 1); glVertex3fv(@V9C);
+                    xglTexCoord2f(0, 0); glVertex3fv(@V78);
+                    xglTexCoord2f(1, 1); glVertex3fv(@V90);
                   end;
                   V78 := V9C;
                   V84 := V90;
@@ -2275,9 +2275,9 @@ begin
   end;
 end;
 
-procedure TXStretchBrush.Sub_004CBF58(A: Integer; B: Boolean; C: Integer);
+procedure TXStretchBrush.Sub_004CBF58(var rci: TRenderContextInfo; RenderSelf, RenderChildren: Boolean);
 begin
-  inherited Sub_004CBF58(A, True, 0);
+  inherited Sub_004CBF58(rci, True, False);
 end;
 
 procedure TXStretchBrush.DoProgress(const progressTime: TProgressTimes);

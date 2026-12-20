@@ -1,0 +1,127 @@
+[
+ {
+  "unit": "OSWMisc",
+  "decl": "TOSWCadenceAbleComponent.Sub_00890850(const ProgressTime: TProgressTimes); virtual (slot 12 DoProgress) and TOSWUpdateAbleComponent.Sub_00890854(Sender: TObject); virtual (slot 13 NotifyChange), public",
+  "why": "managers override DoProgress / NotifyChange"
+ },
+ {
+  "unit": "OSWMisc",
+  "decl": "constructor TOSWCoordinates.Create(AOwner: TPersistent; const Value: TVector; AStyle: TOSWCoordinatesStyle) (0x890888); property DirectVector: TVector (FCoords, +1C)",
+  "why": "source effect / dynamic manager coordinates (styles passed as ordinals 1 and 0)"
+ },
+ {
+  "unit": "OSWMisc",
+  "decl": "TOSWCoordinates.Sub_00890CD0(const V: TVector) (AsVector write), Sub_00890D00(const V: TAffineVector) (AsAffineVector write), function Sub_00890D28: TAffineVector (AsAffineVector), Sub_00890980(Writer: TWriter) (WriteToFiler), Sub_008909D0(Reader: TReader) (ReadFromFiler)",
+  "why": "TOSWSourcePFXEffect assign/filer/serializer"
+ },
+ {
+  "unit": "OSWMisc",
+  "decl": "procedure Sub_0089072C(AManager: TComponent) (RegisterManager); procedure Sub_00890768(AManager: TComponent) (DeRegisterManager)",
+  "why": "TOSWParticleFXManager.Create/Destroy"
+ },
+ {
+  "unit": "OSWMisc",
+  "decl": "type TGLMinFilter with miLinearMipmapLinear = 5",
+  "why": "TOSWBitmap32.Sub_004C29A4 argument"
+ },
+ {
+  "unit": "OSWCadencer",
+  "decl": "TOSWCadencer.CurrentTime: Double (+50); TOSWCadencedComponent published Cadencer",
+  "why": "CreateParticle stamps the creation time"
+ },
+ {
+  "unit": "OSWPersistentClasses",
+  "decl": "TPersistentObject: constructor Create; virtual; procedure WriteToFiler(Writer: TVirtualWriter); virtual (+20); procedure ReadFromFiler(Reader: TVirtualReader); virtual (+24); procedure RaiseFilerException(const ArchiveVersion: Integer) (0x89D870)",
+  "why": "particle and particle list filer methods"
+ },
+ {
+  "unit": "OSWPersistentClasses",
+  "decl": "TVirtualWriter.Write(const Buffer; Count: Longint) (+4), WriteInteger(Integer) (+8), WriteFloat(const Extended) (+14, writes 10-byte Extended on disk); TVirtualReader.Read(var Buf; Count) , ReadInteger (+C), ReadFloat: Extended",
+  "why": "particle filer format (archive version 0)"
+ },
+ {
+  "unit": "OSWPersistentClasses",
+  "decl": "TPersistentObjectList: property GrowthDelta, Count, List: PPointerObjectList; Add(const Item: TObject): Integer (0x89DD90); Pack (0x89E058); CleanFree; ReadFromFilerWithEvent(Reader: TVirtualReader; AfterSenderObjectCreated: TNotifyEvent) (0x89E390); function Sub_0089DED4: TObject (First); WriteToFiler virtual",
+  "why": "TOSWParticleList; first light of the scene"
+ },
+ {
+  "unit": "OSWCollection",
+  "decl": "RegisterOSWCollectionItemClass / UnregisterOSWCollectionItemClass; TOSWCollection.IndexOfClass, IndexOfNameAndClass, Items (as in port/decl/OSWCollection.pas)",
+  "why": "GetOrCreateSourcePFX, initialization/finalization"
+ },
+ {
+  "unit": "OSWScene",
+  "decl": "TOSWBaseBehaviour.Sub_004CC5C8: TOSWBaseSceneObject (OwnerBaseSceneObject) and the virtual slots 13..27 Sub_004CC5F8, Sub_004CC784, Sub_004CC790, Sub_004CC788, Sub_004CC794, Sub_004CC7BC, Sub_004CC7C4, Sub_004CC728, Sub_004CC738, Sub_004CC72C, Sub_004CC73C, Sub_004CC748, Sub_004CC768, Sub_004CC5FC, Sub_004CC670 (as in port/game/OSWScene.pas)",
+  "why": "TOSWSourcePFXEffect overrides"
+ },
+ {
+  "unit": "OSWScene",
+  "decl": "TOSWObjectPostEffect (constructor Create(AOwner: TOSWCollection); override; Assign override); TOSWObjectEffects",
+  "why": "base class of TOSWParticleFXEffect"
+ },
+ {
+  "unit": "OSWScene",
+  "decl": "TOSWBaseSceneObject: constructor Create(AOwner) override; Sub_004C9A0C(var rci) virtual (BuildList); Sub_004CB85C virtual (StructureChanged); Sub_004CA538 (LocalToAbsolute affine), Sub_004CA428 (AbsolutePosition), Sub_004CA3B8 (AbsoluteUp), Sub_004CA360 (AbsoluteDirection); properties ObjectStyle (with osDirectDraw, osNoVisibilityCulling = ordinal 3), Scene, Effects, Visible",
+  "why": "renderer and source effect"
+ },
+ {
+  "unit": "OSWScene",
+  "decl": "TOSWScene: properties CurrentGLCamera, CurrentBuffer, Lights, Cadencer; TOSWCamera.NearPlane; TOSWSceneBuffer.ModelViewMatrix; TOSWLightSource.Diffuse",
+  "why": "renderer region bounds, modelview matrix, light tint of the life-coloured managers"
+ },
+ {
+  "unit": "OSWState",
+  "decl": "TOSWStateCache with States (+8C), DepthWriteMask (+114), DepthFunc: TComparisonFunction (+115), BlendSrc (+131), BlendDst (+133); Sub_0088EF90, Sub_0088EFE8, Sub_0088F0E0, Sub_0088F148, Sub_0088F8A8, Sub_0088FAF8, Sub_0088FB14, Sub_0088FB78, Sub_0088FD34 (as in port/game/OSWState.pas)",
+  "why": "renderer and sprite managers' GL state handling"
+ },
+ {
+  "unit": "OSWTexture",
+  "decl": "TRenderContextInfo (cameraPosition, cameraDirection, fogDisabledCounter, GLStates, rcci.farClippingDistance, ignoreMaterials); TBlendingMode",
+  "why": "renderer / managers"
+ },
+ {
+  "unit": "OSWTexture",
+  "decl": "constructor TOSWColor.Create(AOwner: TPersistent; const Color: TVector; ChangeEvent: TNotifyEvent) (0x4E99CC); property Color: TVector (FColor +18); Red/Green/Blue/Alpha",
+  "why": "life colours and manager colours"
+ },
+ {
+  "unit": "OSWTexture",
+  "decl": "TOSWMaterialLibrary.Sub_004F20B4(const AName: String): TOSWLibMaterial (LibMaterialByName); TOSWLibMaterial.Name (+10) and Material (+18); TOSWMaterial.Texture (0x4EF158); TOSWTexture.Handle (virtual +14)",
+  "why": "shared sprite material"
+ },
+ {
+  "unit": "OSWContext",
+  "decl": "TOSWTextureHandle: constructor Create; property Handle; Sub_004C06C0 (AllocateHandle); Sub_004C0710 (DestroyHandle)",
+  "why": "sprite texture handle"
+ },
+ {
+  "unit": "OSWGraphics",
+  "decl": "TOSWBitmap32: constructor Create; Width (+8), Height (+C); Sub_004C29A4(Target: Cardinal; MinFilter: TGLMinFilter; TexFormat: Integer; var Width, Height: Integer) (RegisterAsOpenGLTexture)",
+  "why": "sprite texture upload"
+ },
+ {
+  "unit": "OSWVectorLists",
+  "decl": "TAffineVectorList: Create; Count; List: PAffineVectorArray; Sub_004A9D98(Index): TAffineVector (Get); Sub_004A9C10(const V): Integer (Add); Sub_004A95B4(Count) (SetCount); Sub_004A9F20(const M: TMatrix) (TransformAsPoints); Sub_004A9F74(const M: TMatrix) (TransformAsVectors); Translate(const Delta: TAffineVector) virtual (+54); type PAffineVectorArray",
+  "why": "sprite vertices"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "Sub_004A2144(X,Y,Z): TAffineVector; Sub_004A2188(out V: TAffineVector; X,Y,Z); Sub_004A215C(const V: TVector): TAffineVector; Sub_004A21A0(out V: TAffineVector; const Src: TVector); Sub_004A21E8(out V: TVector; X,Y,Z,W); Sub_004A2370(const V1, V2: TAffineVector; VR: PAffineVector); Sub_004A23F8(var V1; const V2: TAffineVector); Sub_004A2414(var V1: TAffineVector; const V2: TVector); Sub_004A2504(V1, V2): TAffineVector; Sub_004A2694(var VR; const V: TAffineVector; var F: Single); Sub_004A27D0(V1, V2; F1, F2): TAffineVector; Sub_004A2A20(P, Origin, Direction): Single; Sub_004A2A60(V1, V2): TAffineVector; Sub_004A2B6C(Start, Stop, T): Single; Sub_004A2DF4(const Start, Stop: TVector; var VR: TVector; T: Single); Sub_004A3264(V): Single; Sub_004A328C(var V); Sub_004A35D4(var V; Factor); Sub_004A368C(V; Factor): TAffineVector; Sub_004A36CC(const V: TVector; Factor): TVector; Sub_004A3F34(Axis; Angle): TMatrix; Sub_004A6410(Base, Exponent): Single; Sub_004A64E4(Deg): Single; Sub_004A6634(Theta; var S, C); Sub_004A6970(X, Y): Single; Sub_004A698C(V: Single): Integer; Sub_004A6E64(V, Min, Max): Single; type PAffineVector",
+  "why": "vector maths (GLScene VectorGeometry routines)"
+ },
+ {
+  "unit": "OSWCrossPlatform",
+  "decl": "function Sub_0089164C: Int64 (StartPrecisionTimer); function Sub_00891660(const Start: Int64): Double (StopPrecisionTimer, seconds)",
+  "why": "renderer sort timing"
+ },
+ {
+  "unit": "OSWSerializer",
+  "decl": "TOSWParserStruct.Sub_008959F8, Sub_008967B4, Sub_00896A8C, Sub_00896B1C, Sub_00896BAC, Sub_00896CD4, Sub_00896E90, Sub_008970B0, Sub_0089713C, Sub_008971C4, Sub_008972DC, Sub_008974F4, Sub_00897600 (as in port/game/OSWSerializer.pas)",
+  "why": "source effect node load/save"
+ },
+ {
+  "unit": "XParticleFX",
+  "decl": "TXPFXItem: public property Manager (FManager +10) and function GetPFXType: TXPFXType (0x75F3C0); TXPFXCollection.Sub_0076046C(const AName: String): TXPFXItem (find by name); var G008F4D4C: TXPFXCollection (the global effect collection, 0x8F4D4C)",
+  "why": "source effect reattaches to a named library manager"
+ }
+]

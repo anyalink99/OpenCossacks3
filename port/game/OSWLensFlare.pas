@@ -459,6 +459,13 @@ end;
 
 { ---- state cache access (the cache class of _Unit104) ---- }
 
+{ ors the low byte of an object style set with Bits (the game sets style bits by their byte value) }
+function StyleOr(const Styles: TOSWObjectStyles; Bits: Byte): TOSWObjectStyles;
+begin
+  Result := Styles;
+  PByte(@Result)^ := PByte(@Result)^ or Bits;
+end;
+
 function StateCache(var rci: TRenderContextInfo): TOSWStateCache; inline;
 begin
   Result := TOSWStateCache(rci.GLStates);
@@ -555,7 +562,7 @@ var
 begin
   inherited Create(AOwner);
   { the game ors the style byte with 9: osDirectDraw and the fourth style (no visibility culling) }
-  ObjectStyle := ObjectStyle + [osDirectDraw, osNoVisibilityCulling];
+  ObjectStyle := StyleOr(ObjectStyle, 9); { osDirectDraw and the style of ordinal 3 }
   FSize := 50;
   FSeed := 1465;
   FSqueeze := 1;
@@ -1294,7 +1301,7 @@ begin
   Randomize;
   FSeed := Random(2000) + 465;
   { the game ors the style byte with 9: osDirectDraw and the fourth style (no visibility culling) }
-  ObjectStyle := ObjectStyle + [osDirectDraw, osNoVisibilityCulling];
+  ObjectStyle := StyleOr(ObjectStyle, 9); { osDirectDraw and the style of ordinal 3 }
   FSize := 50;
   FCurrSize := FSize;
   FNumSecs := 8;

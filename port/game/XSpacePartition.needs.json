@@ -1,0 +1,112 @@
+[
+ {
+  "unit": "OSWPersistentClasses",
+  "decl": "TPersistentObjectList: properties Count, Capacity, GrowthDelta, OwnsItems (+18), List (PPointerObjectList); methods Sub_0089DD90 Add, Sub_0089DDF4 AddObjects(list), Sub_0089DE2C Clear (virtual +48), Sub_0089DE54 Delete, Sub_0089DEC0 Exchange(I,J), Sub_0089DF30 Get, Sub_0089DF38 IndexOf, Sub_0089DF80 Insert(I,Item), Sub_0089E030 Put, Sub_0089E038 Remove: Integer, Sub_0089E0C8 SetCapacity, Sub_0089E0F0 SetCount, Sub_0089E1A0 Clean (virtual +4C), Sub_0089E558 Push",
+  "why": "sector lists, space children, game object slots"
+ },
+ {
+  "unit": "OSWVectorLists",
+  "decl": "TBaseList: Count, GrowthDelta (+10), ClearReleasesMemory: Boolean (+19); Sub_004A95B4 SetCount; TSingleList.Sub_004AA7AC Add; TIntegerList.Sub_004AA56C Add; procedure Sub_004A9348(First, Last: Integer; Keys: TIntegerList; Objects: TPersistentObjectList); procedure Sub_004A9254(First, Last: Integer; Keys: TSingleList; Objects: TPersistentObjectList)",
+  "why": "depth sort and pool order sort"
+ },
+ {
+  "unit": "OSWScene",
+  "decl": "type TOSWSceneObjectClass = class of TOSWBaseSceneObject; TOSWBaseSceneObject: virtuals Sub_00890850 (+30 DoProgress), Sub_004C99EC (+48), Sub_004C9EE4 (+6C), Sub_004C9F04 (+70), Sub_004C9E8C (+74), Sub_004C9A64 (+78), Sub_004CBBA0 (+7C), Sub_004CBC20 (+80), Sub_004C9A0C (+90), Sub_004CBD30 (+94), Sub_004CBF58 (+98), Sub_004CBFB4 (+9C); statics Sub_004CA480: PVector, Sub_004CA154: PMatrix, Sub_004CA428: TVector, Sub_004CA5E0(TVector): Single, Sub_004CA638(TVector): Single, Sub_004CA6AC: TAABB, Sub_004CA7B8(var THmgBoundingBox), Sub_004CA7DC: Single, Sub_004CA804: Single, Sub_004CA664(var TVector), Sub_004CB730: Integer (Index), Sub_004C9D70(I), Sub_004C9D90: Integer, Sub_004C9E6C, Sub_004CBD38(var rci); properties Parent, Scene, Children (+60), ObjectStyle, TagObject (+98), TagFloat (+9C), OnAddedToParent (+80), OnPicked (+88), Behaviours, OnProgress; TOSWBehaviours.Sub_004CC900(progressTime); TOSWScene.CurrentBuffer (+50); TOSWSceneBuffer: Sub_004D1B94(X,Y): TAffineVector, Sub_004D1BE8(const V: TAffineVector; var R: TAffineVector), Sub_004D1868: Integer, DepthObjects (+1A4), DepthDistances (+1A8), ViewMatrixAddress (+68), Prop140 (+140)",
+  "why": "scene graph calls of the partition"
+ },
+ {
+  "unit": "OSWMisc",
+  "decl": "TOSWCoordinates.Sub_00890D28(var V: TAffineVector)",
+  "why": "scale of a scene object"
+ },
+ {
+  "unit": "OSWState",
+  "decl": "TOSWStateCache with TGLState/TGLStates; Sub_0088EF90, Sub_0088EFE8, Sub_0088F0E0, Sub_0088F148(Integer), Sub_0088F1B8(Shader; var rci; Sender), Sub_0088F244(Shader; var rci), Sub_0088F7BC, Sub_0088FAF8(Byte), Sub_0088FB34(Func: Byte; Ref: Single), Sub_0088FC8C(Integer, Integer); readable States (+8C), Prop108, Prop110, DepthWriteMask (+114), AlphaFunc (+128), AlphaRef (+12C), Prop150, Prop154",
+  "why": "render state of the pooled passes"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "function Sub_004A7E38(const P: TVector; const F: TFrustum): Integer",
+  "why": "point/frustum test in LOD actor pool"
+ },
+ {
+  "unit": "XRenderPool",
+  "decl": "TXRenderPoolCollection.Items, Sub_00545CFC, Sub_00545D08; TXRenderShaderLODPoolCollection.ShaderPool0/ShaderPool1, Sub_00546100; TXShaderPoolCollection.Items; TXShaderPoolItem: Pool (+4 TXRenderPoolCollection), ShaderIndex (+8); TXRenderPoolItem: List (+4), Owner (+8), LibMaterial (+C TOSWLibMaterial), MinDistance (+14), MaxDistance (+1C), SimpleMinDistance (+20), SimpleMaxDistance (+24), OnRender (+28: procedure(var rci: TRenderContextInfo; Item: TObject) of object), Order (+30 Integer)",
+  "why": "pool queueing and pooled passes"
+ },
+ {
+  "unit": "XShaderLOD",
+  "decl": "TXRenderShaderLODList: OnRender (+10: procedure(Child: TObject; Distance: Single) of object), OnRenderSimple (+18), Sub_0054769C: Single, Sub_005476B8(Child)",
+  "why": "shader LOD of a child"
+ },
+ {
+  "unit": "XGameObject",
+  "decl": "TXGameObject: Active (+A0), OwnerPlayer (+A8), Group (+AC Pointer), UniqueID (+174), Sub_ShapeKind (FObjectData +1C .+14), Sub_007C7EAC: Boolean, Sub_007C7DB8: string, Sub_007C73FC: Integer, Sub_007C48B4(var rci; Distance: Single), Sub_007C4798(var rci), Sub_007CDB2C, Sub_007CDF6C",
+  "why": "queries and actor render"
+ },
+ {
+  "unit": "XPlayer",
+  "decl": "TXPlayer.Sub_0078EBD8/Sub_0078EB78/Sub_0078EBF8(Player: TObject): Boolean",
+  "why": "relation filters of QueryActors"
+ },
+ {
+  "unit": "XDecal",
+  "decl": "TXDecal.GetSeasonLibMaterialName: string",
+  "why": "HasDecalNear"
+ },
+ {
+  "unit": "XShadowMap",
+  "decl": "TXShadowMap.LightShader (+190 TXLightShader); Sub_0081EAA8 / Sub_0081EBA4(var rci; var A, B: Byte; var C: Integer; var D, E: Byte)",
+  "why": "shadow pass around the pooled passes"
+ },
+ {
+  "unit": "XLightShader",
+  "decl": "TXLightShader: Enabled (+30), ShaderTarget (+81 Byte), ShaderID (+84 Integer), GetAppliedShader: TObject, GetGLSLSupport: Boolean, SetShaderTarget(Byte), Sub_0085AF74(Index): TObject, Sub_0085B184(Index)",
+  "why": "shader programs of the pools"
+ },
+ {
+  "unit": "XViewFrustum",
+  "decl": "Sub_00828E3C(const Q: TXSpaceQuad-like array[0..3] of TAffineVector; var Min, Max: TAffineVector); Sub_00828FC0(A,B,C,D: TAffineVector; X, Z: Single): Boolean; Sub_00829120(const Q; var Inside: Boolean; L, R, T, B: Single): Boolean; Sub_00829FC0(const A, B; var R)",
+  "why": "visible sector culling"
+ },
+ {
+  "unit": "XWaterShader",
+  "decl": "TXWaterShader: Sub_0085600C, Sub_00855FE0: Boolean; Sub_008564A0(var rci); Prop170 (+170 Integer)",
+  "why": "water reflection"
+ },
+ {
+  "unit": "XWater",
+  "decl": "procedure Sub_008520A8(Water, Sender: TObject; var rci); procedure Sub_0085224C(Water, Sender: TObject; var rci); the water manager object reached as Parent.Parent +B4 .+E0 and the global at 0x8FAB8C (reflection count) are not identified",
+  "why": "water pool render"
+ },
+ {
+  "unit": "XCollisionInertia",
+  "decl": "TXCollisionInertia: Sub_0082C86C(Other: TOSWBaseSceneObject), Sub_0082CF18, Prop8D: Boolean",
+  "why": "contacts"
+ },
+ {
+  "unit": "XProject",
+  "decl": "TXProject.Sub_00716420(X, Y: Integer): TAffineVector (class at partition +A0)",
+  "why": "QueryScreenRect"
+ },
+ {
+  "unit": "XLODActor",
+  "decl": "TXLODActor: Prop17C (mesh library), Sub_00566078(var rci; Count: Integer), Sub_00566E78(var rci)",
+  "why": "LOD actor batches"
+ },
+ {
+  "unit": "XMeshObjectsLibrary",
+  "decl": "Sub_0055B948, Sub_0055B954(var rci), Sub_0055B988(var rci)",
+  "why": "LOD actor batches"
+ },
+ {
+  "unit": "OSWTexture",
+  "decl": "TOSWLibMaterial: Sub_004F00DC(var rci), Sub_004F025C(var rci): Boolean, ShaderTexEx (+80) with Sub_004EEC6C/Sub_004EECC8(var rci); TOSWMaterial.BlendingMode (+20)",
+  "why": "pooled material passes (own queue)"
+ },
+ {
+  "unit": "OSWImposter",
+  "decl": "0x825E34 imposter pool body depends on OSWImposter 0x55DCAC/0x55DD98/0x55D070/0x55DAF4 (left as PORT stub)",
+  "why": "imposter pool"
+ }
+]

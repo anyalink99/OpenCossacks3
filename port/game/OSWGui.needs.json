@@ -1,0 +1,147 @@
+[
+ {
+  "unit": "OSWScene",
+  "decl": "TOSWBaseSceneObject: virtual DoProgress(const progressTime: TProgressTimes) (slot 12), SetVisible(Value: Boolean) (slot 14, 0x4CC3A4), Sub_004CBBA0(Index: Integer; Child: TOSWBaseSceneObject) (slot 31), Sub_004CBF58(var rci: TRenderContextInfo; RenderSelf, RenderChildren: Boolean) (slot 38, DoRender), Sub_004CBFB4(First, Last: Integer; var rci: TRenderContextInfo) (slot 39, render children); Sub_004C9D90: Integer (child count); Sub_004C9D70(I): TOSWBaseSceneObject (child); fields FObjectStyle, FPosition, FScaling, FParent, FScene, FVisible visible to descendants; TOSWScene.FCurrentBuffer and TOSWSceneBuffer.FGLStates visible; TOSWSceneBuffer.Sub_004D1860/Sub_004D1868: Integer (viewport width/height)",
+  "why": "OSWGui overrides and reads these as the native code does"
+ },
+ {
+  "unit": "OSWMisc",
+  "decl": "TOSWCoordinates.FCoords writable (the native gui code stores X/Y directly into FCoords[0]/[1])",
+  "why": "position of gui objects"
+ },
+ {
+  "unit": "OSWPersistentClasses",
+  "decl": "TPersistentObjectList: Count, Get(I), Sub_0089DED4: TObject (first), Sub_0089DFCC: TObject (last), Sub_0089E0F0(Count: Integer)",
+  "why": "instance pool render loop in 0x869330"
+ },
+ {
+  "unit": "OSWInstancePool",
+  "decl": "TOSWInstancePoolCollection (class ref 0x5414E4): constructor Create(...) (0x5415D8, called with dl=1), Field_04: TPersistentObjectList of TOSWInstancePool, Field_08: Byte (mode), Sub_0054170C, Sub_0054171C, Sub_005416EC(LibMaterial: TOSWLibMaterial; Obj: TObject); TOSWInstancePool.Field_04: TPersistentObjectList",
+  "why": "global G009052AC of OSWGui"
+ },
+ {
+  "unit": "OSWState",
+  "decl": "TOSWStateCache: Sub_StateEnabled(State): Boolean, Sub_0088EF90, Sub_0088F0E0(State; Enabled: Boolean), Sub_0088F0F0, Sub_0088F148, Sub_0088F7BC, Sub_0088FAF8(Mask: Byte), Sub_0088FB78(Src, Dst: Byte), Sub_0088FC8C(Face, Mode: Cardinal), Sub_0088FCB0(const Scissor: TVector4i)",
+  "why": "gui render states"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "Sub_004A6A5C(Value: Single): Integer (round); Sub_004A2208(X, Y, W, H: Integer): TVector4i",
+  "why": "screen rects / scissor"
+ },
+ {
+  "unit": "OSWTexture",
+  "decl": "TOSWColor.Color property; TOSWMaterial constructor Create(AOwner: TPersistent), Sub_004EF810(var rci) apply, Sub_004EFAFC(var rci): Boolean unapply; TOSWLibMaterial.Sub_004F00DC(var rci), Sub_004F025C(var rci); TOSWTexture.FDisabled visible, Sub_004ED14C (slot 5)",
+  "why": "image control"
+ },
+ {
+  "unit": "OSWSpaceText",
+  "decl": "TOSWTextAdjust.SetHorz(TOSWTextHorz)/SetVert(TOSWTextVert) with enums TOSWTextHorz=(left,center,right), TOSWTextVert=(top,center,bottom,baseline); TOSWSpaceText.FAdjust, FTextColor visible; Sub_0053F068(const Text: AnsiString; var W, H: Single); Sub_00541270(var rci; const Text: AnsiString; const Pos: TVector); Sub_00541310(var rci; const Text: WideString; const Pos: TVector)",
+  "why": "text controls"
+ },
+ {
+  "unit": "OSWBitmapFont",
+  "decl": "class TOSWCustomBitmapFont with Sub_0053C558(const Text: AnsiString; var W, H: Integer; Formatted: Boolean) and Sub_0053D3B8(var rci; const Text: AnsiString; Align, Layout: Integer; const Color: TVector; Formatted: Boolean; const C1, C2, C3, C4: TVector; const Pos: TVector; A, B: Single)",
+  "why": "text controls"
+ },
+ {
+  "unit": "OSWApplicationFileIO",
+  "decl": "function Sub_004C3618(const FileName: AnsiString): Boolean (file exists); function Sub_004C32FC(const FileName: AnsiString; Mode, Flags: Integer): TStream",
+  "why": "hit masks"
+ },
+ {
+  "unit": "OSWApplicationFileIO",
+  "decl": "Sub_004C3618",
+  "why": "native OSWApplicationFileIO.sub_004C3618_004C3618; called as: else if Sub_004C3618(FileName) then"
+ },
+ {
+  "unit": "?",
+  "decl": "TOSWStateCache",
+  "why": "used as: Cache: TOSWStateCache;"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "Sub_004A2208",
+  "why": "native OSWGeometry.sub_004A2208_004A2208; called as: Cache.Sub_0088FCB0(Sub_004A2208(G0090528C.Left, Scene.FCurrentBuffer.Sub_004D1868 - Bottom,"
+ },
+ {
+  "unit": "OSWApplicationFileIO",
+  "decl": "Sub_004C32FC",
+  "why": "native OSWApplicationFileIO.sub_004C32FC_004C32FC; called as: S := Sub_004C32FC(FileName, 0, 0);"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "Sub_004A6A5C",
+  "why": "native OSWGeometry.sub_004A6A5C_004A6A5C; called as: 2: Result := Sub_004A6A5C((FScene.FCurrentBuffer.Sub_004D1860 div 2 + FPositionX) -"
+ },
+ {
+  "unit": "OSWSpaceText",
+  "decl": "Sub_0053F068",
+  "why": "native OSWSpaceText.sub_0053F068_0053F068; called as: FSpaceText.Sub_0053F068(Text, FW, FH);"
+ },
+ {
+  "unit": "?",
+  "decl": "TOSWCustomBitmapFont",
+  "why": "used as: TOSWCustomBitmapFont(FBitmapFont).Sub_0053C558(Text, W, H, FFormatted)"
+ },
+ {
+  "unit": "?",
+  "decl": "SetVert",
+  "why": "used as: 0: begin FSpaceText.FAdjust.SetVert(TOSWTextVert(0)); P[1] := FTextOffsetY + Y; end;"
+ },
+ {
+  "unit": "?",
+  "decl": "TOSWTextVert",
+  "why": "used as: 0: begin FSpaceText.FAdjust.SetVert(TOSWTextVert(0)); P[1] := FTextOffsetY + Y; end;"
+ },
+ {
+  "unit": "?",
+  "decl": "SetHorz",
+  "why": "used as: 0: begin FSpaceText.FAdjust.SetHorz(TOSWTextHorz(0)); P[0] := FTextOffsetX + X; end;"
+ },
+ {
+  "unit": "?",
+  "decl": "TOSWTextHorz",
+  "why": "used as: 0: begin FSpaceText.FAdjust.SetHorz(TOSWTextHorz(0)); P[0] := FTextOffsetX + X; end;"
+ },
+ {
+  "unit": "OSWSpaceText",
+  "decl": "Sub_00541270",
+  "why": "native OSWSpaceText.sub_00541270_00541270; called as: FSpaceText.Sub_00541270(rci, Text, P);"
+ },
+ {
+  "unit": "OSWSpaceText",
+  "decl": "Sub_00541310",
+  "why": "native OSWSpaceText.sub_00541310_00541310; called as: FSpaceText.Sub_00541310(rci, Text, P);"
+ },
+ {
+  "unit": "OSWTexture",
+  "decl": "Sub_004ED14C",
+  "why": "native OSWTexture.sub_004ED14C_004ED14C; called as: FMaterial.LibMaterial.Material.Texture.Sub_004ED14C;"
+ },
+ {
+  "unit": "OSWTexture",
+  "decl": "Sub_004F00DC",
+  "why": "native OSWTexture.sub_004F00DC_004F00DC; called as: LibMaterial.Sub_004F00DC(rci);"
+ },
+ {
+  "unit": "?",
+  "decl": "Color",
+  "why": "used as: C := LibMaterial.Material.FrontProperties.Diffuse.Color;"
+ },
+ {
+  "unit": "OSWTexture",
+  "decl": "Sub_004F025C",
+  "why": "native OSWTexture.sub_004F025C_004F025C; called as: LibMaterial.Sub_004F025C(rci);"
+ },
+ {
+  "unit": "OSWTexture",
+  "decl": "Sub_004EF810",
+  "why": "native OSWTexture.sub_004EF810_004EF810; called as: FMaterial.Sub_004EF810(rci);"
+ },
+ {
+  "unit": "OSWTexture",
+  "decl": "Sub_004EFAFC",
+  "why": "native OSWTexture.sub_004EFAFC_004EFAFC; called as: FMaterial.Sub_004EFAFC(rci);"
+ }
+]

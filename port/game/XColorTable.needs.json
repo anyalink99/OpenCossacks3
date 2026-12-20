@@ -1,0 +1,37 @@
+[
+ {
+  "unit": "XDateTimeManager",
+  "decl": "function TXDateTimeManager.GetMonth: Word; function GetHour: Word; function GetMinute: Word; (public)",
+  "why": "0x872EC8 / 0x872EE0 / 0x872EEC, used by every colour sampler"
+ },
+ {
+  "unit": "OSWPersistentClasses",
+  "decl": "TPersistentObjectList: procedure Clean; virtual; (VMT slot $4C), function Add(Item): Integer, property Count, property Items[Index]: TObject",
+  "why": "TXStaticColorTables.Clear 0x5859E4 calls slot $4C; Add 0x89DD90; Get reads FList^[I]"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "function Sub_004A2DB0(const A, B: TVector; T: Single): TVector; procedure Sub_004A21E8(var V: TVector; X, Y, Z, W: Single); function Sub_004A2B6C(Start, Stop, T: Single): Single;",
+  "why": "VectorLerp 0x4A2DB0 (result in ECX, T on the stack), VectorMake 0x4A21E8, Lerp 0x4A2B6C"
+ },
+ {
+  "unit": "OSWUtils",
+  "decl": "function Sub_0089A5D4(const Text: AnsiString; Default: Extended): Extended;",
+  "why": "text to float with default, TXColorTable.LoadFromFile 0x587618"
+ },
+ {
+  "unit": "XLightPatterns",
+  "decl": "TXLightPatterns.BlendToPattern (0x7EB6F0), BlendToPatternLerp (+$28); TXLightPattern.ColorTableIndex (+$14), DateTimeMonth (+$C8), DateTimeHour (+$D0), DateTimeMinute (+$D4) - already public/published in port/game/XLightPatterns.pas",
+  "why": "blend target of every sampler"
+ },
+ {
+  "unit": "OSWSerializer",
+  "decl": "TOSWParserStruct.Sub_008959B0/Sub_008959F8/Sub_00895D5C/Sub_00896A8C/Sub_00896B1C/Sub_00896BAC/Sub_00896E00, FName/FValue; TOSWParserEx.Create/Sub_0089909C/Sub_008990A4/Sub_0089917C - present in port/game/OSWSerializer.pas",
+  "why": "LoadFromStruct 0x584C14 / LoadFromStream 0x58A8C8"
+ },
+ {
+  "unit": "OSWApplicationFileIO",
+  "decl": "Sub_004C32FC / Sub_004C3618 - present in port/game/OSWApplicationFileIO.pas",
+  "why": "file open / exists"
+ }
+]

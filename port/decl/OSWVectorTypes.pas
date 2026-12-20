@@ -25,6 +25,16 @@ TMatrix = array[0..3] of TVector;
 
 TAffineMatrix = array[0..2] of TAffineVector;
 
+TColorVector = TVector;
+
+THmgPlane = TVector;
+
+TTexPoint = record
+  S, T: Single;
+end;
+
+PTexPoint = ^TTexPoint;
+
 TQuaternion = record
   ImagPart: TAffineVector;
   RealPart: Single;

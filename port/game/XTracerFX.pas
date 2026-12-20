@@ -189,7 +189,8 @@ type
     property LibManagerName: String read FLibManagerName write FLibManagerName;
   end;
 
-  { Thirty-sixth route: the tracer effect renderer (descriptive names of its camera axes). }
+  { The tracer effect renderer; FRightVector/FUpVector/FViewVector are the camera axes taken from the model-view
+    matrix at render time. }
   TXTracerFXRenderer = class(TOSWBaseSceneObject)
   private
     FManagerList: TPersistentObjectList;         { A0 }
@@ -209,26 +210,31 @@ type
     procedure Sub_00884430(Manager: TXTracerFXManager);
   end;
 
-  { Wave 1 (class-metadata-witness-201-20261214): RTTI unit name. }
+  { The tracer effect of a scene object (VMT 0x8814AC). }
   TXTracerFX = class(TOSWObjectPostEffect)
   private
     FParticle: TXTracerParticle;                 { 10 }
     FSceneObject: TOSWBaseSceneObject;           { 14 }
     FReserved18: Cardinal;                       { 18 }
-  protected
+  public
     procedure WriteToFiler(Writer: TWriter); override;
     procedure ReadFromFiler(Reader: TReader); override;
-  public
     constructor Create(AOwner: TOSWCollection); override;
     destructor Destroy; override;
     class function FriendlyName: AnsiString; override;
     class function FriendlyDescription: AnsiString; override;
+    { VMT slot 13 (introduced at 0x4CC5F8): empty override (0x884890) }
     procedure Sub_004CC5F8(const ProgressTime: TProgressTimes); override;
+    { VMT slot 18 (introduced at 0x4CC7BC): set a named parameter (0x8848E8) }
     procedure Sub_004CC7BC(const Name: AnsiString; X, Y, Z, W: Single); override;
+    { VMT slot 24 (introduced at 0x4CC748): get a named parameter (0x884934) }
     procedure Sub_004CC748(const Name: AnsiString; var X, Y, Z, W: Single); override;
+    { VMT slot 26 (introduced at 0x4CC5FC): load (0x8849A0) }
     function Sub_004CC5FC(Struct: TOSWParserStruct): Boolean; override;
+    { VMT slot 27 (introduced at 0x4CC670): save (0x884AAC) }
     function Sub_004CC670(Struct: TOSWParserStruct): Boolean; override;
-    procedure Sub_004CCB4C; override;
+    { VMT slot 34 (introduced at 0x4CCB4C): empty override (0x8848E4) }
+    procedure Sub_004CCB4C(SceneBuffer: TOSWSceneBuffer; var rci: TRenderContextInfo); override;
     { 0x884BC0: manager of the particle }
     function Sub_00884BC0: TXTracerFXManager;
     { 0x884BD0: attach to a manager }
@@ -241,7 +247,8 @@ function Sub_00881908(Obj: TOSWBaseSceneObject; const Name: String): TXTracerFX;
 function Sub_008819AC(Obj: TOSWBaseSceneObject; const Name: String): TXTracerFX;
 
 var
-  { Render mode names (data 0x8FAF70, finalized by the unit). }
+  { Render mode names (data 0x8FAF70; the unit finalization 0x884CFC releases them, initialization 0x884D44 only
+    counts the unit in). }
   XTracerFXRenderModeNames: array[TXTracerFXRenderMode] of AnsiString = ('tfxLineMode', 'tfxBillboardMode',
     'tfxQuadMode');
 
@@ -257,6 +264,10 @@ const
   cNullHmgVector: TVector = (0, 0, 0, 0);            { 0x8F4B04 }
   { Default colour of a life preset (data 0x8FAF60). }
   cLifePresetColor: TVector = (1, 1, 1, 1);
+  { 2*Pi (extended data 0x882C40) }
+  c2Pi: Extended = 2 * Pi;
+  { Key time of a point whose key has no life time: the Single $3F800054 (1.00001) stored by 0x882009. }
+  cKeyTimeOverRaw: Cardinal = $3F800054;
 
 { Private copies of tiny vector routines of the geometry unit (x87 code path of the game). }
 
@@ -374,6 +385,17 @@ begin
   else Result := V;
 end;
 
+{ Single -> Extended (an x87 fld of the Single; FPC refuses a value typecast between float sizes). }
+function Ext(const X: Single): Extended; inline;
+begin
+  Result := X;
+end;
+
+function ExtD(const X: Double): Extended; inline;
+begin
+  Result := X;
+end;
+
 function CameraPos(var rci: TRenderContextInfo): TAffineVector;
 begin
   Result := V3FromV4(rci.cameraPosition);
@@ -439,6 +461,7 @@ end;
 
 { TXTracerFXLifePreset }
 
+{ 0x88443C }
 constructor TXTracerFXLifePreset.Create;
 begin
   FLifeTime := 1;
@@ -515,6 +538,7 @@ end;
 
 { TXTracerParticle }
 
+{ 0x881A10 }
 constructor TXTracerParticle.Create(AManager: TXTracerFXManager);
 begin
   FManager := AManager;
@@ -528,6 +552,7 @@ begin
   inherited Create;
 end;
 
+{ 0x881AA0 }
 destructor TXTracerParticle.Destroy;
 begin
   if FManager <> nil then
@@ -588,8 +613,8 @@ var
   A, B, C, KeyTime: Single;
   I, N: Integer;
 begin
-  FPhase := FracE(ProgressTime.deltaTime * FFrequency + FPhase);
-  FMatOffset := FracE(ProgressTime.deltaTime * FMatScrollSpeed + FMatOffset);
+  FPhase := FracE(ExtD(ProgressTime.deltaTime) * FFrequency + FPhase);
+  FMatOffset := FracE(ExtD(ProgressTime.deltaTime) * FMatScrollSpeed + FMatOffset);
   if FTracerFX <> nil then
   begin
     if FManager.FLifePresets.Count = 0 then
@@ -612,10 +637,10 @@ begin
         Prev.FDirection := V3Scale(Prev.FDirection, 1 / A);
       C := FManager.Sub_00883180(0).FMatTileLength;
       if C <> 0 then
-        FMatOffset := FMatOffset - (A - B) / C;
+        FMatOffset := FMatOffset - (Ext(A) - B) / C;
       C := FManager.Sub_00883180(0).FWaveLength;
       if C <> 0 then
-        FPhase := FPhase - (A - B) / C;
+        FPhase := FPhase - (Ext(A) - B) / C;
       if A > FMinStep then
       begin
         if FManager.FAutoDivide then
@@ -661,9 +686,9 @@ begin
     P := PointOf(FPoints, I);
     Q := FManager.Sub_00883180(P.FKeyIndex mod FManager.FLifePresets.Count);
     if Q.FLifeTime > 0 then
-      P.FKeyTime := ProgressTime.deltaTime / (Q.FLifeTime + FLifePreset.FLifeTime) + P.FKeyTime
+      P.FKeyTime := ExtD(ProgressTime.deltaTime) / (Ext(Q.FLifeTime) + FLifePreset.FLifeTime) + P.FKeyTime
     else
-      P.FKeyTime := 1.00001;
+      P.FKeyTime := PSingle(@cKeyTimeOverRaw)^;
     if P.FKeyTime > 1 then
     begin
       P.FKeyIndex := (P.FKeyIndex + 1) mod FManager.FLifePresets.Count;
@@ -686,13 +711,14 @@ begin
   FCameraDistance := V3Distance(FCenter, CameraPos(rci));
 end;
 
+{ 0x8820E4 (VMT slot 0) }
 procedure TXTracerParticle.Sub_008820E4(var rci: TRenderContextInfo; Renderer: TXTracerFXRenderer);
 var
   KeyCount, I, J, N: Integer;
   Cur, Nxt: TXTracerFXLifePreset;
   It: TXTracerFXPoint;
-  S14, Len, S1C, S20, S24, SinPart, CosPart: Single;
-  Amp, Rot: Extended;
+  S14, Len, S1C, S20, S24: Single;
+  Amp, Rot, SinV: Extended;
   Flip: Boolean;
   List: TPersistentObjectList;
   Col, Col2: TVector;
@@ -717,7 +743,7 @@ begin
   end;
   S14 := 0;
   S20 := FMatOffset;
-  S24 := FPhase * 2 * Pi;
+  S24 := Ext(FPhase * 2) * Pi;
   V90 := Sub_00510528(TXTracerFXPoint(FPoints.Sub_0089DFCC).FPosition, PointOf(FPoints, FPoints.Count - 2).FPosition);
   Flip := True;
   for I := FPoints.Count - 1 downto 0 do
@@ -742,10 +768,10 @@ begin
     S1C := LerpS(Cur.FWaveLength, Nxt.FWaveLength, It.FKeyTime) + FLifePreset.FWaveLength;
     if S1C <> 0 then
     begin
-      S24 := 2 * Pi * It.FLength / S1C + S24;
-      Amp := LerpS(Cur.FAmplitude, Nxt.FAmplitude, It.FKeyTime) + FLifePreset.FAmplitude;
-      SinPart := 0; CosPart := 0;
-      VB4 := V3Add(It.FPosition, V3Scale(VA8, Cos(S24) * Sin(S14 / Len * Pi) * Amp));
+      S24 := c2Pi * It.FLength / S1C + S24;
+      Amp := Ext(LerpS(Cur.FAmplitude, Nxt.FAmplitude, It.FKeyTime)) + FLifePreset.FAmplitude;
+      SinV := Sin(Ext(S14) / Len * Pi);
+      VB4 := V3Add(It.FPosition, V3Scale(VA8, Cos(Ext(S24)) * SinV * Amp));
     end
     else
       VB4 := It.FPosition;
@@ -831,7 +857,7 @@ begin
       V9C := Renderer.FUpVector;
       V3ScaleInPlace(VA8, (LerpS(Cur.FTraceSize, Nxt.FTraceSize, It.FKeyTime) + FLifePreset.FTraceSize) * 0.5);
       V3ScaleInPlace(V9C, (LerpS(Cur.FTraceSize, Nxt.FTraceSize, It.FKeyTime) + FLifePreset.FTraceSize) * 0.5);
-      Rot := LerpS(Cur.FScaleRotation, Nxt.FScaleRotation, It.FKeyTime) * It.FWidthScale;
+      Rot := Ext(LerpS(Cur.FScaleRotation, Nxt.FScaleRotation, It.FKeyTime)) * It.FWidthScale;
       S1C := LerpS(Cur.FRotation, Nxt.FRotation, It.FKeyTime) + Rot;
       M := Sub_004A3F34(Renderer.FViewVector, S1C);
       VA8 := Sub_004A4910(VA8, M);
@@ -862,6 +888,7 @@ end;
 
 { TXTracerFXManager }
 
+{ 0x882C50 }
 constructor TXTracerFXManager.Create(AOwner: TComponent);
 begin
   inherited Create(AOwner);
@@ -891,6 +918,7 @@ begin
   FLibManagerName := '';
 end;
 
+{ 0x882DA4 }
 destructor TXTracerFXManager.Destroy;
 begin
   Sub_00883128(nil);
@@ -906,6 +934,7 @@ begin
   inherited Destroy;
 end;
 
+{ 0x882E1C }
 procedure TXTracerFXManager.Assign(Source: TPersistent);
 var
   S: TXTracerFXManager;
@@ -965,6 +994,7 @@ begin
   FUpVectorCameraFactor := ClampS(Value, 0, 1);
 end;
 
+{ 0x8830EC (VMT slot 12) }
 procedure TXTracerFXManager.Sub_00890850(const ProgressTime: TProgressTimes);
 var
   I: Integer;
@@ -1192,15 +1222,16 @@ end;
 
 { TXTracerFXRenderer }
 
+{ 0x883F14 }
 constructor TXTracerFXRenderer.Create(AOwner: TComponent);
 begin
   inherited Create(AOwner);
-  { PORT: the game ORs the set byte 9 (bits 0 and 3) into ObjectStyle; bit 3 is a style the OSWScene skeleton
-    does not name yet. }
-  ObjectStyle := TOSWObjectStyles(Byte(ObjectStyle) or 9);
+  { the game ORs the set byte 9 into the ObjectStyle field (+$3C) }
+  ObjectStyle := ObjectStyle + [osDirectDraw, osNoVisibilityCulling];
   FManagerList := TPersistentObjectList.Create;
 end;
 
+{ 0x883F6C }
 destructor TXTracerFXRenderer.Destroy;
 begin
   Sub_00884404;
@@ -1208,6 +1239,7 @@ begin
   inherited Destroy;
 end;
 
+{ 0x883FA4 (VMT slot 36) }
 procedure TXTracerFXRenderer.Sub_004C9A0C(var rci: TRenderContextInfo);
 var
   Cache: TOSWStateCache;
@@ -1220,20 +1252,14 @@ var
   M: TXTracerFXManager;
   It, E: TXTracerParticle;
   I, J: Integer;
-
-  procedure RenderParticle(P: TXTracerParticle; Mgr: TXTracerFXManager);
-  begin
-    P.Sub_008820E4(rci, Self);
-  end;
-
 begin
   Cache := TOSWStateCache(rci.GLStates);
   SavedDepthMask := Cache.DepthWriteMask;
-  SavedAlphaTest := TGLState(0) in Cache.States;
-  SavedBlend := TGLState(2) in Cache.States;
+  SavedAlphaTest := stAlphaTest in Cache.States;
+  SavedBlend := stBlend in Cache.States;
   SavedSrc := Cache.BlendSrc;
   SavedDst := Cache.BlendDst;
-  SavedState8 := TGLState(8) in Cache.States;
+  SavedState8 := stLighting in Cache.States;
   SavedLineWidth := Cache.LineWidth;
   glGetFloatv(GL_CURRENT_COLOR, @SavedColor);
   for I := 0 to 2 do
@@ -1327,9 +1353,9 @@ begin
   SortList.Free;
   glColor4fv(@SavedColor);
   Cache.Sub_0088FBC0(SavedLineWidth);
-  Cache.Sub_0088F0E0(TGLState(8), SavedState8);
-  Cache.Sub_0088F0E0(TGLState(2), SavedBlend);
-  Cache.Sub_0088F0E0(TGLState(0), SavedAlphaTest);
+  Cache.Sub_0088F0E0(stLighting, SavedState8);
+  Cache.Sub_0088F0E0(stBlend, SavedBlend);
+  Cache.Sub_0088F0E0(stAlphaTest, SavedAlphaTest);
   Cache.Sub_0088FB78(SavedSrc, SavedDst);
   Cache.Sub_0088FAF8(SavedDepthMask);
 end;
@@ -1352,36 +1378,40 @@ end;
 
 { TXTracerFX }
 
+{ 0x884810 (VMT slot 7) }
 constructor TXTracerFX.Create(AOwner: TOSWCollection);
 begin
   inherited Create(AOwner);
   if AOwner <> nil then
-    FSceneObject := OwnerBaseSceneObject
+    FSceneObject := Sub_004CC5C8
   else
     FSceneObject := nil;
 end;
 
+{ 0x884860 }
 destructor TXTracerFX.Destroy;
 begin
   Sub_00884BD0(nil);
   inherited Destroy;
 end;
 
+{ VMT slot 8 (0x8848BC) }
 class function TXTracerFX.FriendlyName: AnsiString;
 begin
-  Result := 'Tracer FX';
+  Result := 'TracerFX';
 end;
 
+{ VMT slot 9 (0x884894) }
 class function TXTracerFX.FriendlyDescription: AnsiString;
 begin
-  Result := 'TracerFX';
+  Result := 'Tracer FX';
 end;
 
 procedure TXTracerFX.Sub_004CC5F8(const ProgressTime: TProgressTimes);
 begin
 end;
 
-procedure TXTracerFX.Sub_004CCB4C;
+procedure TXTracerFX.Sub_004CCB4C(SceneBuffer: TOSWSceneBuffer; var rci: TRenderContextInfo);
 begin
 end;
 
@@ -1411,15 +1441,18 @@ begin
   end;
 end;
 
-procedure TXTracerFX.Sub_00884BD0Attach(const LibManagerName: String);
+{ PORT: shared tail of 0x8849A0 and 0x884C50 (inlined twice in the game): attach the effect to the tracer manager
+  of the particle library item named LibManagerName. }
+procedure AttachToLibManager(FX: TXTracerFX; const LibManagerName: String);
 var
   Item: TXPFXItem;
 begin
-  if (LibManagerName <> '') and (OwnerBaseSceneObject <> nil) and (G008F4D4C <> nil) then
+  if (LibManagerName <> '') and (FX.Sub_004CC5C8 <> nil) and (G008F4D4C <> nil) then
   begin
     Item := G008F4D4C.Sub_0076046C(LibManagerName);
-    if (Item <> nil) and (Item.Manager <> nil) and (Item.Manager <> Sub_00884BC0) and (Ord(Item.PFXType) = 3) then
-      Sub_00884BD0(TXTracerFXManager(Item.Manager));
+    if (Item <> nil) and (Item.Manager <> nil) and (TObject(Item.Manager) <> FX.Sub_00884BC0) and
+      (Ord(Item.PFXType) = 3) then
+      FX.Sub_00884BD0(TXTracerFXManager(Item.Manager));
   end;
 end;
 
@@ -1428,7 +1461,7 @@ begin
   if Struct <> nil then
   begin
     SetName(Struct.Sub_00896BAC('LibSourceName', Name));
-    Sub_00884BD0Attach(Struct.Sub_00896BAC('LibManagerName', ''));
+    AttachToLibManager(Self, Struct.Sub_00896BAC('LibManagerName', ''));
     Result := True;
   end
   else
@@ -1469,6 +1502,7 @@ begin
     FParticle := nil;
 end;
 
+{ 0x884C08 (VMT slot 4) }
 procedure TXTracerFX.WriteToFiler(Writer: TWriter);
 begin
   inherited WriteToFiler(Writer);
@@ -1479,6 +1513,7 @@ begin
     Writer.WriteString('');
 end;
 
+{ 0x884C50 (VMT slot 5) }
 procedure TXTracerFX.ReadFromFiler(Reader: TReader);
 var
   S: String;
@@ -1486,7 +1521,7 @@ begin
   inherited ReadFromFiler(Reader);
   Reader.ReadInteger;
   S := Reader.ReadString;
-  Sub_00884BD0Attach(S);
+  AttachToLibManager(Self, S);
 end;
 
 end.

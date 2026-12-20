@@ -1,0 +1,442 @@
+[
+ {
+  "unit": "OSWApplicationFileIO",
+  "decl": "function Sub_004C4254(A0: AnsiString): Pointer;",
+  "why": "native $004C4254"
+ },
+ {
+  "unit": "XDScriptBehaviour",
+  "decl": "function Sub_006D890C(A0: TObject): TOSWBaseSceneObject;",
+  "why": "native $006D890C"
+ },
+ {
+  "unit": "OSWScene",
+  "decl": "function TOSWImmaterialSceneObject.GetBehaviours: TOSWBehaviours;",
+  "why": "native $004CC3E4"
+ },
+ {
+  "unit": "OSWScene",
+  "decl": "function TOSWScene.Sub_004CC8D0(A1: Pointer): Pointer;",
+  "why": "native $004CC8D0 (virtual slot +$18 of TOSWBehaviours)"
+ },
+ {
+  "unit": "OSWScene",
+  "decl": "function TOSWImmaterialSceneObject.GetEffects: TOSWObjectEffects;",
+  "why": "native $004CC430"
+ },
+ {
+  "unit": "OSWScene",
+  "decl": "function TOSWScene.Sub_004CCCD0(A1: Pointer): Pointer;",
+  "why": "native $004CCCD0 (virtual slot +$18 of TOSWObjectEffects)"
+ },
+ {
+  "unit": "XDMScript",
+  "decl": "function Sub_00705944: TXDMScript;",
+  "why": "native $00705944"
+ },
+ {
+  "unit": "XDMScript",
+  "decl": "function TXDMScript.Sub_00706090(A1: Integer): TXGameObject;",
+  "why": "native $00706090"
+ },
+ {
+  "unit": "OSWScene",
+  "decl": "function Sub_004CC40C(A0: TXGameObject): Boolean;",
+  "why": "native $004CC40C"
+ },
+ {
+  "unit": "OSWCollection",
+  "decl": "procedure Sub_004C4B00(A0: TOSWBehaviours);",
+  "why": "native $004C4B00"
+ },
+ {
+  "unit": "OSWCollection",
+  "decl": "function Sub_004C4BA0(A0: TOSWBehaviours; A1: Pointer): Integer;",
+  "why": "native $004C4BA0"
+ },
+ {
+  "unit": "OSWCollection",
+  "decl": "field TOSWCollection.FC: Integer; { C }",
+  "why": "native field +$C of TOSWCollection (no declared field at this offset; name from the 32-bit offset)"
+ },
+ {
+  "unit": "OSWScene",
+  "decl": "function Sub_004CC40C(A0: TOSWBaseSceneObject): Boolean;",
+  "why": "native $004CC40C"
+ },
+ {
+  "unit": "OSWCollection",
+  "decl": "procedure Sub_004C46BC(A0: TOSWBehaviours; A1: TOSWBehaviours);",
+  "why": "native $004C46BC (virtual slot +$8 of TOSWBehaviours)"
+ },
+ {
+  "unit": "OSWCollection",
+  "decl": "procedure Sub_004C46BC(A0: TOSWObjectEffects; A1: TOSWObjectEffects);",
+  "why": "native $004C46BC (virtual slot +$8 of TOSWObjectEffects)"
+ },
+ {
+  "unit": "OSWScene",
+  "decl": "function Sub_004CC40C(A0: TOSWBaseSceneObject): Pointer;",
+  "why": "native $004CC40C"
+ },
+ {
+  "unit": "OSWCollection",
+  "decl": "function Sub_004C4BF0(A0: TOSWBehaviours; A1: Pointer): Pointer;",
+  "why": "native $004C4BF0"
+ },
+ {
+  "unit": "OSWCollection",
+  "decl": "field TOSWCollection.FC: Pointer; { C }",
+  "why": "native field +$C of TOSWCollection (no declared field at this offset; name from the 32-bit offset)"
+ },
+ {
+  "unit": "OSWScene",
+  "decl": "function TOSWScene.Sub_004CC8BC(A1: Pointer): Pointer;",
+  "why": "native $004CC8BC"
+ },
+ {
+  "unit": "OSWScene",
+  "decl": "function TOSWScene.Sub_004CC458: Boolean;",
+  "why": "native $004CC458"
+ },
+ {
+  "unit": "OSWCollection",
+  "decl": "procedure Sub_004C4B00(A0: TOSWObjectEffects);",
+  "why": "native $004C4B00"
+ },
+ {
+  "unit": "OSWCollection",
+  "decl": "function Sub_004C4BA0(A0: TOSWObjectEffects; A1: Pointer): Integer;",
+  "why": "native $004C4BA0"
+ },
+ {
+  "unit": "OSWScene",
+  "decl": "function TOSWScene.Sub_004CC458: Pointer;",
+  "why": "native $004CC458"
+ },
+ {
+  "unit": "OSWCollection",
+  "decl": "function Sub_004C4BF0(A0: TOSWObjectEffects; A1: Pointer): Pointer;",
+  "why": "native $004C4BF0"
+ },
+ {
+  "unit": "OSWScene",
+  "decl": "function TOSWScene.Sub_004CCCA0(A1: Pointer): Pointer;",
+  "why": "native $004CCCA0"
+ },
+ {
+  "unit": "XDScriptBehaviour",
+  "decl": "function Sub_006D87EC(A0: TObject): TOSWBaseBehaviour;",
+  "why": "native $006D87EC"
+ },
+ {
+  "unit": "OSWCollection",
+  "decl": "function Sub_004C45E8(A0: TOSWBaseBehaviour): Pointer;",
+  "why": "native $004C45E8"
+ },
+ {
+  "unit": "OSWCollection",
+  "decl": "procedure TOSWCollection.Sub_004C458C(A1: Integer);",
+  "why": "native $004C458C"
+ },
+ {
+  "unit": "OSWScene",
+  "decl": "procedure TOSWScene.Sub_004CC578(A1: AnsiString);",
+  "why": "native $004CC578 (virtual slot +$C of TOSWBaseBehaviour)"
+ },
+ {
+  "unit": "XDScriptBehaviour",
+  "decl": "function Sub_006D87EC(A0: Pointer): TOSWBaseBehaviour;",
+  "why": "native $006D87EC"
+ },
+ {
+  "unit": "OSWScene",
+  "decl": "function Sub_004CC5C8(A0: TOSWBaseBehaviour): Pointer;",
+  "why": "native $004CC5C8"
+ },
+ {
+  "unit": "dsUnit",
+  "decl": "field TXDMScript.F74: Cardinal; { 74 }",
+  "why": "native field +$74 of TXDMScript (no declared field at this offset; name from the 32-bit offset)"
+ },
+ {
+  "unit": "dsUnit",
+  "decl": "field TXDMScript.F74: Pointer; { 74 }",
+  "why": "native field +$74 of TXDMScript (no declared field at this offset; name from the 32-bit offset)"
+ },
+ {
+  "unit": "OSWSerializer",
+  "decl": "procedure Sub_00895878(A0: Pointer);",
+  "why": "native $00895878"
+ },
+ {
+  "unit": "OSWScene",
+  "decl": "procedure TOSWScene.Sub_004CC670(A1: Pointer);",
+  "why": "native $004CC670 (virtual slot +$6C of TOSWBaseBehaviour)"
+ },
+ {
+  "unit": "OSWScene",
+  "decl": "procedure TOSWScene.Sub_004CC5FC(A1: Pointer);",
+  "why": "native $004CC5FC (virtual slot +$68 of TOSWBaseBehaviour)"
+ },
+ {
+  "unit": "XDScriptBehaviour",
+  "decl": "function Sub_006D88C4(A0: TObject): TOSWParserStruct;",
+  "why": "native $006D88C4"
+ },
+ {
+  "unit": "OSWSerializer",
+  "decl": "procedure Sub_00895878(A0: TOSWParserStruct);",
+  "why": "native $00895878"
+ },
+ {
+  "unit": "OSWScene",
+  "decl": "procedure TOSWScene.Sub_004CC670(A1: TOSWParserStruct);",
+  "why": "native $004CC670 (virtual slot +$6C of TOSWBaseBehaviour)"
+ },
+ {
+  "unit": "OSWScene",
+  "decl": "procedure Sub_004CC784(A0: TOSWBaseBehaviour; A1: AnsiString; A2: Boolean);",
+  "why": "native $004CC784 (virtual slot +$38 of TOSWBaseBehaviour)"
+ },
+ {
+  "unit": "OSWScene",
+  "decl": "procedure Sub_004CC790(A0: TOSWBaseBehaviour; A1: AnsiString; A2: Integer);",
+  "why": "native $004CC790 (virtual slot +$3C of TOSWBaseBehaviour)"
+ },
+ {
+  "unit": "OSWScene",
+  "decl": "procedure Sub_004CC788(A0: TOSWBaseBehaviour; A1: AnsiString; A2: Single);",
+  "why": "native $004CC788 (virtual slot +$40 of TOSWBaseBehaviour)"
+ },
+ {
+  "unit": "OSWScene",
+  "decl": "procedure Sub_004CC794(A0: TOSWBaseBehaviour; A1: AnsiString; A2: AnsiString);",
+  "why": "native $004CC794 (virtual slot +$44 of TOSWBaseBehaviour)"
+ },
+ {
+  "unit": "OSWScene",
+  "decl": "procedure TOSWScene.Sub_004CC7C4(A1: AnsiString; A2: Single; A3: Single; A4: Single);",
+  "why": "native $004CC7C4 (virtual slot +$4C of TOSWBaseBehaviour)"
+ },
+ {
+  "unit": "OSWScene",
+  "decl": "function Sub_004CC728(A0: TOSWBaseBehaviour; A1: AnsiString): Pointer;",
+  "why": "native $004CC728 (virtual slot +$50 of TOSWBaseBehaviour)"
+ },
+ {
+  "unit": "OSWScene",
+  "decl": "function Sub_004CC738(A0: TOSWBaseBehaviour; A1: AnsiString): Pointer;",
+  "why": "native $004CC738 (virtual slot +$54 of TOSWBaseBehaviour)"
+ },
+ {
+  "unit": "OSWScene",
+  "decl": "function Sub_004CC72C(A0: TOSWBaseBehaviour; A1: AnsiString): Single;",
+  "why": "native $004CC72C (virtual slot +$58 of TOSWBaseBehaviour)"
+ },
+ {
+  "unit": "OSWScene",
+  "decl": "procedure TOSWScene.Sub_004CC73C(A1: Pointer);",
+  "why": "native $004CC73C (virtual slot +$5C of TOSWBaseBehaviour)"
+ },
+ {
+  "unit": "XBehaviours",
+  "decl": "procedure Sub_0062415C(A0: Integer);",
+  "why": "native $0062415C"
+ },
+ {
+  "unit": "OSWBehaviours",
+  "decl": "function Sub_005F1648(A0: TXGameObject): Integer;",
+  "why": "native $005F1648"
+ },
+ {
+  "unit": "XDScriptBehaviour",
+  "decl": "function Sub_006D87A4(A0: TObject): TOSWBInertia;",
+  "why": "native $006D87A4"
+ },
+ {
+  "unit": "dsUnit",
+  "decl": "field TXDMScript.F4C: TXProject; { 4C }",
+  "why": "native field +$4C of TXDMScript (no declared field at this offset; name from the 32-bit offset)"
+ },
+ {
+  "unit": "OSWCadencer",
+  "decl": "function TOSWCadencer.Sub_0050B6D4: Pointer;",
+  "why": "native $0050B6D4"
+ },
+ {
+  "unit": "OSWBehaviours",
+  "decl": "procedure TOSWBehaviours.Sub_005F295C(A1: Pointer; A2: Pointer; A3: Pointer; A4: Pointer);",
+  "why": "native $005F295C"
+ },
+ {
+  "unit": "OSWBehaviours",
+  "decl": "procedure Sub_005F29B0(A0: TOSWBInertia);",
+  "why": "native $005F29B0"
+ },
+ {
+  "unit": "XResource",
+  "decl": "property TXResource.PFXCollection: TXPFXCollection read FPFXCollection write FPFXCollection;",
+  "why": "native field +$88 (FPFXCollection) read/written by script handlers"
+ },
+ {
+  "unit": "XParticleFX",
+  "decl": "function Sub_0076046C(A0: TXPFXCollection; A1: AnsiString): TXPFXItem;",
+  "why": "native $0076046C"
+ },
+ {
+  "unit": "XParticleFX",
+  "decl": "procedure Sub_00760124(A0: TXPFXItem; A1: TOSWParserStruct);",
+  "why": "native $00760124"
+ },
+ {
+  "unit": "XParticleFX",
+  "decl": "procedure Sub_0075FEE0(A0: TXPFXItem; A1: TOSWParserStruct);",
+  "why": "native $0075FEE0"
+ },
+ {
+  "unit": "XParticleFX",
+  "decl": "function TXPFXItem.GetPFXType: Byte;",
+  "why": "native $0075F3C0"
+ },
+ {
+  "unit": "OSWParticleFX",
+  "decl": "function Sub_008890E4(A0: TOSWPerlinPFXManager): Integer;",
+  "why": "native $008890E4 (virtual slot +$50 of TOSWPerlinPFXManager)"
+ },
+ {
+  "unit": "OSWMisc",
+  "decl": "TOSWCoordinates: property DirectX: Single index 0 read GetCoordinate write SetDirectCoordinate; (raw FCoords[0], no notification)",
+  "why": "native field +$1C of TOSWCoordinates"
+ },
+ {
+  "unit": "OSWMisc",
+  "decl": "TOSWCoordinates: property DirectY: Single index 1 read GetCoordinate write SetDirectCoordinate; (raw FCoords[1], no notification)",
+  "why": "native field +$20 of TOSWCoordinates"
+ },
+ {
+  "unit": "OSWMisc",
+  "decl": "TOSWCoordinates: property DirectZ: Single index 2 read GetCoordinate write SetDirectCoordinate; (raw FCoords[2], no notification)",
+  "why": "native field +$24 of TOSWCoordinates"
+ },
+ {
+  "unit": "OSWMisc",
+  "decl": "procedure TOSWCoordinates.SetX(A1: Integer; A2: Single);",
+  "why": "native $00890D34"
+ },
+ {
+  "unit": "OSWParticleFX",
+  "decl": "field TOSWLifeColoredPFXManager.FA4: Single; { A4 }",
+  "why": "native field +$A4 of TOSWLifeColoredPFXManager (no declared field at this offset; name from the 32-bit offset)"
+ },
+ {
+  "unit": "OSWParticleFX",
+  "decl": "field TOSWLifeColoredPFXManager.FA0: Boolean; { A0 }",
+  "why": "native field +$A0 of TOSWLifeColoredPFXManager (no declared field at this offset; name from the 32-bit offset)"
+ },
+ {
+  "unit": "OSWParticleFX",
+  "decl": "procedure TOSWBaseSpritePFXManager.SetShareLibMaterialName(A1: AnsiString);",
+  "why": "native $0088CFCC"
+ },
+ {
+  "unit": "OSWParticleFX",
+  "decl": "procedure TOSWBaseSpritePFXManager.SetRotation(A1: Single);",
+  "why": "native $0088CF7C"
+ },
+ {
+  "unit": "OSWParticleFX",
+  "decl": "procedure TOSWBaseSpritePFXManager.SetAspectRatio(A1: Single);",
+  "why": "native $0088CF24"
+ },
+ {
+  "unit": "OSWPerlinPFX",
+  "decl": "procedure TOSWPerlinPFXManager.SetTexMapSize(A1: Integer);",
+  "why": "native $0050C0E4"
+ },
+ {
+  "unit": "OSWPerlinPFX",
+  "decl": "procedure TOSWPerlinPFXManager.SetSmoothness(A1: Single);",
+  "why": "native $0050C19C"
+ },
+ {
+  "unit": "OSWPerlinPFX",
+  "decl": "procedure TOSWPerlinPFXManager.SetBrightness(A1: Single);",
+  "why": "native $0050C1D8"
+ },
+ {
+  "unit": "OSWPerlinPFX",
+  "decl": "procedure TOSWPerlinPFXManager.SetGamma(A1: Single);",
+  "why": "native $0050C214"
+ },
+ {
+  "unit": "OSWPerlinPFX",
+  "decl": "procedure TOSWPerlinPFXManager.SetNoiseSeed(A1: Integer);",
+  "why": "native $0050C124"
+ },
+ {
+  "unit": "OSWPerlinPFX",
+  "decl": "procedure TOSWPerlinPFXManager.SetNoiseScale(A1: Integer);",
+  "why": "native $0050C140"
+ },
+ {
+  "unit": "OSWPerlinPFX",
+  "decl": "procedure TOSWPerlinPFXManager.SetNoiseAmplitude(A1: Integer);",
+  "why": "native $0050C15C"
+ },
+ {
+  "unit": "XParticleFX",
+  "decl": "function Sub_007608C4(A0: TXPFXCollection; A1: AnsiString): Boolean;",
+  "why": "native $007608C4"
+ },
+ {
+  "unit": "XParticleFX",
+  "decl": "function Sub_00760904(A0: TXPFXCollection; A1: AnsiString): Boolean;",
+  "why": "native $00760904"
+ },
+ {
+  "unit": "XParticleFX",
+  "decl": "function Sub_00760924(A0: TXPFXCollection; A1: AnsiString): Boolean;",
+  "why": "native $00760924"
+ },
+ {
+  "unit": "XParticleFX",
+  "decl": "function Sub_00760944(A0: TXPFXCollection; A1: AnsiString): Boolean;",
+  "why": "native $00760944"
+ },
+ {
+  "unit": "XParticleFX",
+  "decl": "function Sub_00760964(A0: TXPFXCollection; A1: AnsiString): Boolean;",
+  "why": "native $00760964"
+ },
+ {
+  "unit": "XParticleFX",
+  "decl": "function Sub_00760984(A0: TXPFXCollection; A1: AnsiString): Boolean;",
+  "why": "native $00760984"
+ },
+ {
+  "unit": "XParticleFX",
+  "decl": "function Sub_007608E4(A0: TXPFXCollection; A1: AnsiString): Boolean;",
+  "why": "native $007608E4"
+ },
+ {
+  "unit": "OSWThorFX",
+  "decl": "procedure TOSWThorFXManager.SetMaxPoints(A1: Integer);",
+  "why": "native $0087E6A4"
+ },
+ {
+  "unit": "XParticleFX",
+  "decl": "function Sub_007608A4(A0: TXPFXCollection; A1: AnsiString): Boolean;",
+  "why": "native $007608A4"
+ },
+ {
+  "unit": "OSWFireFX",
+  "decl": "procedure TOSWFireFXManager.SetMaxParticles(A1: Integer);",
+  "why": "native $008858C0"
+ },
+ {
+  "unit": "dsUnit",
+  "decl": "function TDSUnit.AddFunction(const Declaration: AnsiString; Proc: Pointer): TDSFunction; virtual;",
+  "why": "VMT slot $30 (0x51A78C), the script function registration used by RegisterBehaviours"
+ }
+]

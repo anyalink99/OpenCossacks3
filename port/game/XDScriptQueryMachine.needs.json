@@ -1,0 +1,642 @@
+[
+ {
+  "unit": "XDMScript",
+  "decl": "function Sub_00705944: TXDMScript;",
+  "why": "native $00705944"
+ },
+ {
+  "unit": "XDMScript",
+  "decl": "function TXDMScript.Sub_00705E48: Pointer;",
+  "why": "native $00705E48"
+ },
+ {
+  "unit": "XQueryMachine",
+  "decl": "procedure TXQueryMachine.Sub_005E40E8(A1: AnsiString; A2: Boolean; A3: Boolean; A4: Boolean; A5: Boolean; A6: Boolean);",
+  "why": "native $005E40E8"
+ },
+ {
+  "unit": "XDMScript",
+  "decl": "procedure TXDMScript.Sub_00705E8C;",
+  "why": "native $00705E8C"
+ },
+ {
+  "unit": "XQueryMachine",
+  "decl": "procedure TXQueryMachine.Sub_005E3518(A1: AnsiString);",
+  "why": "native $005E3518"
+ },
+ {
+  "unit": "XQueryMachine",
+  "decl": "procedure TXQueryMachine.Sub_005E3574(A1: AnsiString);",
+  "why": "native $005E3574"
+ },
+ {
+  "unit": "XQueryMachine",
+  "decl": "procedure TXQueryMachine.Sub_005E36E4(A1: AnsiString);",
+  "why": "native $005E36E4"
+ },
+ {
+  "unit": "XQueryMachine",
+  "decl": "procedure Sub_005E37F8(A0: Pointer; A1: AnsiString);",
+  "why": "native $005E37F8"
+ },
+ {
+  "unit": "XQueryMachine",
+  "decl": "function TXQueryMachine.Sub_005E3620: Integer;",
+  "why": "native $005E3620"
+ },
+ {
+  "unit": "XQueryMachine",
+  "decl": "function Sub_005E3640(A0: Pointer; A1: AnsiString): Integer;",
+  "why": "native $005E3640"
+ },
+ {
+  "unit": "XQueryMachine",
+  "decl": "procedure TXQueryMachine.Sub_005E364C(A1: AnsiString);",
+  "why": "native $005E364C"
+ },
+ {
+  "unit": "XQueryMachine",
+  "decl": "procedure TXQueryMachine.Sub_005E366C;",
+  "why": "native $005E366C"
+ },
+ {
+  "unit": "XQueryMachine",
+  "decl": "function TXQueryMachine.Sub_005E3694(A1: AnsiString): Integer;",
+  "why": "native $005E3694"
+ },
+ {
+  "unit": "XQueryMachine",
+  "decl": "procedure Sub_005E36CC(A0: Pointer);",
+  "why": "native $005E36CC"
+ },
+ {
+  "unit": "XQueryMachine",
+  "decl": "function Sub_005E36D8(A0: Pointer): Integer;",
+  "why": "native $005E36D8"
+ },
+ {
+  "unit": "XQueryMachine",
+  "decl": "var G008F792C (data at $008F792C)",
+  "why": "native data reached through pointer slot dep_008FCB94"
+ },
+ {
+  "unit": "OSWSerializer",
+  "decl": "function Sub_00895358(A0: Pointer; A1: Pointer; A2: Pointer; A3: Pointer): Pointer;",
+  "why": "native $00895358"
+ },
+ {
+  "unit": "XDMScript",
+  "decl": "function TXDMScript.Sub_00705FB8(A1: Pointer): TXQuery;",
+  "why": "native $00705FB8"
+ },
+ {
+  "unit": "XQueryMachine",
+  "decl": "procedure TXQueryMachine.Sub_005E2AE0(A1: Pointer; A2: Pointer; A3: Pointer);",
+  "why": "native $005E2AE0"
+ },
+ {
+  "unit": "XDMScript",
+  "decl": "function TXDMScript.Sub_00705F70(A1: Pointer): TXResult;",
+  "why": "native $00705F70"
+ },
+ {
+  "unit": "XDMScript",
+  "decl": "function TXDMScript.Sub_00705F70(A1: Integer): TXResult;",
+  "why": "native $00705F70"
+ },
+ {
+  "unit": "XDMScript",
+  "decl": "function TXDMScript.Sub_00705FB8(A1: Integer): TXQuery;",
+  "why": "native $00705FB8"
+ },
+ {
+  "unit": "XDMScript",
+  "decl": "function TXDMScript.Sub_00705F28(A1: Pointer): TXQueries;",
+  "why": "native $00705F28"
+ },
+ {
+  "unit": "XQueryMachine",
+  "decl": "function TXQueryMachine.Sub_005E25BC: Pointer;",
+  "why": "native $005E25BC"
+ },
+ {
+  "unit": "XDMScript",
+  "decl": "function TXDMScript.Sub_00705F28(A1: Integer): TXQueries;",
+  "why": "native $00705F28"
+ },
+ {
+  "unit": "XQueryMachine",
+  "decl": "procedure Sub_005E263C(A0: TXQueries; A1: Integer);",
+  "why": "native $005E263C"
+ },
+ {
+  "unit": "XQueryMachine",
+  "decl": "function TXQueryMachine.Sub_005E2654(A1: Pointer): Pointer;",
+  "why": "native $005E2654"
+ },
+ {
+  "unit": "XQueryMachine",
+  "decl": "function Sub_005E26DC(A0: TXQueries; A1: TXQuery): Integer;",
+  "why": "native $005E26DC"
+ },
+ {
+  "unit": "XQueryMachine",
+  "decl": "function Sub_005E26E8(A0: TXQueries): Integer;",
+  "why": "native $005E26E8"
+ },
+ {
+  "unit": "XQueryMachine",
+  "decl": "procedure TXQueryMachine.Sub_005E26F0;",
+  "why": "native $005E26F0"
+ },
+ {
+  "unit": "XQueryMachine",
+  "decl": "function Sub_005E26FC(A0: TXQueries; A1: TXQuery): Integer;",
+  "why": "native $005E26FC"
+ },
+ {
+  "unit": "XQueryMachine",
+  "decl": "function TXQueryMachine.Sub_005E2708(A1: AnsiString): Integer;",
+  "why": "native $005E2708"
+ },
+ {
+  "unit": "XQueryMachine",
+  "decl": "function TXQueryMachine.Sub_005E2750(A1: Pointer): Pointer;",
+  "why": "native $005E2750"
+ },
+ {
+  "unit": "XQueryMachine",
+  "decl": "function TXQueryMachine.Sub_005E2774(A1: Pointer): Pointer;",
+  "why": "native $005E2774"
+ },
+ {
+  "unit": "XQueryMachine",
+  "decl": "function TXQueryMachine.Sub_005E27C4(A1: Pointer): Pointer;",
+  "why": "native $005E27C4"
+ },
+ {
+  "unit": "XQueryMachine",
+  "decl": "field TXQuery.F4: Integer; { 4 }",
+  "why": "native field +$4 of TXQuery (no declared field at this offset; name from the 32-bit offset)"
+ },
+ {
+  "unit": "XQueryMachine",
+  "decl": "procedure TXQueryMachine.Sub_005E1CE0(A1: TXQuery);",
+  "why": "native $005E1CE0"
+ },
+ {
+  "unit": "XQueryMachine",
+  "decl": "procedure TXQueryMachine.Sub_005E2470(A1: Pointer; A2: Pointer);",
+  "why": "native $005E2470"
+ },
+ {
+  "unit": "XQueryMachine",
+  "decl": "procedure TXQueryMachine.Sub_005E2494;",
+  "why": "native $005E2494"
+ },
+ {
+  "unit": "XQueryMachine",
+  "decl": "procedure TXQueryMachine.Sub_005E24D4;",
+  "why": "native $005E24D4"
+ },
+ {
+  "unit": "XQueryMachine",
+  "decl": "procedure TXQueryMachine.Sub_005E2514;",
+  "why": "native $005E2514"
+ },
+ {
+  "unit": "XQueryMachine",
+  "decl": "procedure TXQueryMachine.Sub_005E252C;",
+  "why": "native $005E252C"
+ },
+ {
+  "unit": "XQueryMachine",
+  "decl": "field TXQuery.F8: Integer; { 8 }",
+  "why": "native field +$8 of TXQuery (no declared field at this offset; name from the 32-bit offset)"
+ },
+ {
+  "unit": "XQueryMachine",
+  "decl": "field TXQuery.FC: AnsiString; { C }",
+  "why": "native field +$C of TXQuery (no declared field at this offset; name from the 32-bit offset)"
+ },
+ {
+  "unit": "XQueryMachine",
+  "decl": "field TXQuery.F10: AnsiString; { 10 }",
+  "why": "native field +$10 of TXQuery (no declared field at this offset; name from the 32-bit offset)"
+ },
+ {
+  "unit": "XQueryMachine",
+  "decl": "field TXQuery.F14: AnsiString; { 14 }",
+  "why": "native field +$14 of TXQuery (no declared field at this offset; name from the 32-bit offset)"
+ },
+ {
+  "unit": "XQueryMachine",
+  "decl": "function TXQueryMachine.Sub_005E23F0: AnsiString;",
+  "why": "native $005E23F0"
+ },
+ {
+  "unit": "XQueryMachine",
+  "decl": "field TXQuery.F18: Boolean; { 18 }",
+  "why": "native field +$18 of TXQuery (no declared field at this offset; name from the 32-bit offset)"
+ },
+ {
+  "unit": "XQueryMachine",
+  "decl": "field TXQuery.F19: Boolean; { 19 }",
+  "why": "native field +$19 of TXQuery (no declared field at this offset; name from the 32-bit offset)"
+ },
+ {
+  "unit": "XQueryMachine",
+  "decl": "field TXQuery.F1C: AnsiString; { 1C }",
+  "why": "native field +$1C of TXQuery (no declared field at this offset; name from the 32-bit offset)"
+ },
+ {
+  "unit": "XQueryMachine",
+  "decl": "field TXQuery.F20: AnsiString; { 20 }",
+  "why": "native field +$20 of TXQuery (no declared field at this offset; name from the 32-bit offset)"
+ },
+ {
+  "unit": "XQueryMachine",
+  "decl": "field TXQuery.F24: AnsiString; { 24 }",
+  "why": "native field +$24 of TXQuery (no declared field at this offset; name from the 32-bit offset)"
+ },
+ {
+  "unit": "XQueryMachine",
+  "decl": "function TXQueryMachine.Sub_005E2430: AnsiString;",
+  "why": "native $005E2430"
+ },
+ {
+  "unit": "XQueryMachine",
+  "decl": "field TXQuery.F28: AnsiString; { 28 }",
+  "why": "native field +$28 of TXQuery (no declared field at this offset; name from the 32-bit offset)"
+ },
+ {
+  "unit": "XQueryMachine",
+  "decl": "field TXQuery.F2C: Integer; { 2C }",
+  "why": "native field +$2C of TXQuery (no declared field at this offset; name from the 32-bit offset)"
+ },
+ {
+  "unit": "XQueryMachine",
+  "decl": "field TXQuery.F30: AnsiString; { 30 }",
+  "why": "native field +$30 of TXQuery (no declared field at this offset; name from the 32-bit offset)"
+ },
+ {
+  "unit": "XQueryMachine",
+  "decl": "field TXQuery.F34: AnsiString; { 34 }",
+  "why": "native field +$34 of TXQuery (no declared field at this offset; name from the 32-bit offset)"
+ },
+ {
+  "unit": "XQueryMachine",
+  "decl": "field TXQuery.F38: AnsiString; { 38 }",
+  "why": "native field +$38 of TXQuery (no declared field at this offset; name from the 32-bit offset)"
+ },
+ {
+  "unit": "XQueryMachine",
+  "decl": "field TXQuery.F3C: AnsiString; { 3C }",
+  "why": "native field +$3C of TXQuery (no declared field at this offset; name from the 32-bit offset)"
+ },
+ {
+  "unit": "XQueryMachine",
+  "decl": "field TXQuery.F40: Boolean; { 40 }",
+  "why": "native field +$40 of TXQuery (no declared field at this offset; name from the 32-bit offset)"
+ },
+ {
+  "unit": "XQueryMachine",
+  "decl": "field TXQuery.F41: Boolean; { 41 }",
+  "why": "native field +$41 of TXQuery (no declared field at this offset; name from the 32-bit offset)"
+ },
+ {
+  "unit": "XQueryMachine",
+  "decl": "field TXQuery.F42: Boolean; { 42 }",
+  "why": "native field +$42 of TXQuery (no declared field at this offset; name from the 32-bit offset)"
+ },
+ {
+  "unit": "XQueryMachine",
+  "decl": "field TXQuery.F43: Boolean; { 43 }",
+  "why": "native field +$43 of TXQuery (no declared field at this offset; name from the 32-bit offset)"
+ },
+ {
+  "unit": "XQueryMachine",
+  "decl": "field TXQuery.F44: Integer; { 44 }",
+  "why": "native field +$44 of TXQuery (no declared field at this offset; name from the 32-bit offset)"
+ },
+ {
+  "unit": "XDMScript",
+  "decl": "function TXDMScript.Sub_00705EE0(A1: Integer): TXResults;",
+  "why": "native $00705EE0"
+ },
+ {
+  "unit": "XQueryMachine",
+  "decl": "field TXResults.F8: Integer; { 8 }",
+  "why": "native field +$8 of TXResults (no declared field at this offset; name from the 32-bit offset)"
+ },
+ {
+  "unit": "XQueryMachine",
+  "decl": "procedure TXQueryMachine.Sub_005E1808(A1: TXResults);",
+  "why": "native $005E1808"
+ },
+ {
+  "unit": "XDMScript",
+  "decl": "function TXDMScript.Sub_00705EE0(A1: Pointer): TXResults;",
+  "why": "native $00705EE0"
+ },
+ {
+  "unit": "XQueryMachine",
+  "decl": "function TXQueryMachine.Sub_005E184C: Pointer;",
+  "why": "native $005E184C"
+ },
+ {
+  "unit": "XQueryMachine",
+  "decl": "procedure Sub_005E18E8(A0: TXResults; A1: Integer);",
+  "why": "native $005E18E8"
+ },
+ {
+  "unit": "XQueryMachine",
+  "decl": "function TXQueryMachine.Sub_005E1900(A1: Pointer): Pointer;",
+  "why": "native $005E1900"
+ },
+ {
+  "unit": "XQueryMachine",
+  "decl": "function Sub_005E19A4(A0: TXResults; A1: TXResult): Integer;",
+  "why": "native $005E19A4"
+ },
+ {
+  "unit": "XQueryMachine",
+  "decl": "function Sub_005E19B0(A0: TXResults): Integer;",
+  "why": "native $005E19B0"
+ },
+ {
+  "unit": "XQueryMachine",
+  "decl": "procedure TXQueryMachine.Sub_005E19B8;",
+  "why": "native $005E19B8"
+ },
+ {
+  "unit": "XQueryMachine",
+  "decl": "function Sub_005E19C4(A0: TXResults; A1: TXResult): Integer;",
+  "why": "native $005E19C4"
+ },
+ {
+  "unit": "XQueryMachine",
+  "decl": "function TXQueryMachine.Sub_005E19D0(A1: AnsiString): Integer;",
+  "why": "native $005E19D0"
+ },
+ {
+  "unit": "XQueryMachine",
+  "decl": "function TXQueryMachine.Sub_005E1A18(A1: Pointer): Pointer;",
+  "why": "native $005E1A18"
+ },
+ {
+  "unit": "XQueryMachine",
+  "decl": "function TXQueryMachine.Sub_005E1A3C(A1: Pointer): Pointer;",
+  "why": "native $005E1A3C"
+ },
+ {
+  "unit": "XQueryMachine",
+  "decl": "function TXQueryMachine.Sub_005E1A8C(A1: Pointer): Pointer;",
+  "why": "native $005E1A8C"
+ },
+ {
+  "unit": "XQueryMachine",
+  "decl": "field TXResult.F4: Integer; { 4 }",
+  "why": "native field +$4 of TXResult (no declared field at this offset; name from the 32-bit offset)"
+ },
+ {
+  "unit": "XQueryMachine",
+  "decl": "function TXQueryMachine.Sub_005E16A4: Pointer;",
+  "why": "native $005E16A4"
+ },
+ {
+  "unit": "XQueryMachine",
+  "decl": "procedure TXQueryMachine.Sub_005E0BA4(A1: TXResult);",
+  "why": "native $005E0BA4"
+ },
+ {
+  "unit": "XQueryMachine",
+  "decl": "procedure TXQueryMachine.Sub_005E16F4(A1: Pointer; A2: TObject);",
+  "why": "native $005E16F4"
+ },
+ {
+  "unit": "XQueryMachine",
+  "decl": "procedure TXQueryMachine.Sub_005E1718;",
+  "why": "native $005E1718"
+ },
+ {
+  "unit": "XQueryMachine",
+  "decl": "procedure TXQueryMachine.Sub_005E1730;",
+  "why": "native $005E1730"
+ },
+ {
+  "unit": "XQueryMachine",
+  "decl": "procedure TXQueryMachine.Sub_005E1748;",
+  "why": "native $005E1748"
+ },
+ {
+  "unit": "XQueryMachine",
+  "decl": "procedure TXQueryMachine.Sub_005E1760;",
+  "why": "native $005E1760"
+ },
+ {
+  "unit": "XQueryMachine",
+  "decl": "procedure TXQueryMachine.Sub_005E1778;",
+  "why": "native $005E1778"
+ },
+ {
+  "unit": "XQueryMachine",
+  "decl": "field TXResult.F8: AnsiString; { 8 }",
+  "why": "native field +$8 of TXResult (no declared field at this offset; name from the 32-bit offset)"
+ },
+ {
+  "unit": "XQueryMachine",
+  "decl": "field TXResult.FC: AnsiString; { C }",
+  "why": "native field +$C of TXResult (no declared field at this offset; name from the 32-bit offset)"
+ },
+ {
+  "unit": "XQueryMachine",
+  "decl": "field TXResult.F10: AnsiString; { 10 }",
+  "why": "native field +$10 of TXResult (no declared field at this offset; name from the 32-bit offset)"
+ },
+ {
+  "unit": "XQueryMachine",
+  "decl": "function TXQueryMachine.Sub_005E16B4: AnsiString;",
+  "why": "native $005E16B4"
+ },
+ {
+  "unit": "XQueryMachine",
+  "decl": "field TXResult.F14: Boolean; { 14 }",
+  "why": "native field +$14 of TXResult (no declared field at this offset; name from the 32-bit offset)"
+ },
+ {
+  "unit": "XQueryMachine",
+  "decl": "field TXResult.F15: Boolean; { 15 }",
+  "why": "native field +$15 of TXResult (no declared field at this offset; name from the 32-bit offset)"
+ },
+ {
+  "unit": "XQueryMachine",
+  "decl": "field TXResult.F18: AnsiString; { 18 }",
+  "why": "native field +$18 of TXResult (no declared field at this offset; name from the 32-bit offset)"
+ },
+ {
+  "unit": "XQueryMachine",
+  "decl": "field TXResult.F1C: AnsiString; { 1C }",
+  "why": "native field +$1C of TXResult (no declared field at this offset; name from the 32-bit offset)"
+ },
+ {
+  "unit": "XQueryMachine",
+  "decl": "field TXResult.F20: AnsiString; { 20 }",
+  "why": "native field +$20 of TXResult (no declared field at this offset; name from the 32-bit offset)"
+ },
+ {
+  "unit": "XQueryMachine",
+  "decl": "field TXResult.F24: AnsiString; { 24 }",
+  "why": "native field +$24 of TXResult (no declared field at this offset; name from the 32-bit offset)"
+ },
+ {
+  "unit": "XQueryMachine",
+  "decl": "field TXResult.F28: AnsiString; { 28 }",
+  "why": "native field +$28 of TXResult (no declared field at this offset; name from the 32-bit offset)"
+ },
+ {
+  "unit": "XQueryMachine",
+  "decl": "field TXResult.F2C: AnsiString; { 2C }",
+  "why": "native field +$2C of TXResult (no declared field at this offset; name from the 32-bit offset)"
+ },
+ {
+  "unit": "XQueryMachine",
+  "decl": "field TXResult.F30: Integer; { 30 }",
+  "why": "native field +$30 of TXResult (no declared field at this offset; name from the 32-bit offset)"
+ },
+ {
+  "unit": "XQueryMachine",
+  "decl": "field TXResult.F34: AnsiString; { 34 }",
+  "why": "native field +$34 of TXResult (no declared field at this offset; name from the 32-bit offset)"
+ },
+ {
+  "unit": "XQueryMachine",
+  "decl": "field TXResult.F38: Single; { 38 }",
+  "why": "native field +$38 of TXResult (no declared field at this offset; name from the 32-bit offset)"
+ },
+ {
+  "unit": "XQueryMachine",
+  "decl": "field TXResult.F3C: AnsiString; { 3C }",
+  "why": "native field +$3C of TXResult (no declared field at this offset; name from the 32-bit offset)"
+ },
+ {
+  "unit": "XQueryMachine",
+  "decl": "field TXResult.F40: Integer; { 40 }",
+  "why": "native field +$40 of TXResult (no declared field at this offset; name from the 32-bit offset)"
+ },
+ {
+  "unit": "XQueryMachine",
+  "decl": "field TXResult.F44: AnsiString; { 44 }",
+  "why": "native field +$44 of TXResult (no declared field at this offset; name from the 32-bit offset)"
+ },
+ {
+  "unit": "XQueryMachine",
+  "decl": "field TXResult.F48: AnsiString; { 48 }",
+  "why": "native field +$48 of TXResult (no declared field at this offset; name from the 32-bit offset)"
+ },
+ {
+  "unit": "XQueryMachine",
+  "decl": "field TXResult.F4C: AnsiString; { 4C }",
+  "why": "native field +$4C of TXResult (no declared field at this offset; name from the 32-bit offset)"
+ },
+ {
+  "unit": "XQueryMachine",
+  "decl": "field TXResult.F50: Integer; { 50 }",
+  "why": "native field +$50 of TXResult (no declared field at this offset; name from the 32-bit offset)"
+ },
+ {
+  "unit": "XQueryMachine",
+  "decl": "field TXResult.F54: Boolean; { 54 }",
+  "why": "native field +$54 of TXResult (no declared field at this offset; name from the 32-bit offset)"
+ },
+ {
+  "unit": "XQueryMachine",
+  "decl": "field TXResult.F55: Boolean; { 55 }",
+  "why": "native field +$55 of TXResult (no declared field at this offset; name from the 32-bit offset)"
+ },
+ {
+  "unit": "XQueryMachine",
+  "decl": "field TXResult.F58: AnsiString; { 58 }",
+  "why": "native field +$58 of TXResult (no declared field at this offset; name from the 32-bit offset)"
+ },
+ {
+  "unit": "XQueryMachine",
+  "decl": "field TXResult.F5C: AnsiString; { 5C }",
+  "why": "native field +$5C of TXResult (no declared field at this offset; name from the 32-bit offset)"
+ },
+ {
+  "unit": "XQueryMachine",
+  "decl": "field TXResult.F60: AnsiString; { 60 }",
+  "why": "native field +$60 of TXResult (no declared field at this offset; name from the 32-bit offset)"
+ },
+ {
+  "unit": "XQueryMachine",
+  "decl": "field TXResult.F64: AnsiString; { 64 }",
+  "why": "native field +$64 of TXResult (no declared field at this offset; name from the 32-bit offset)"
+ },
+ {
+  "unit": "XQueryMachine",
+  "decl": "field TXResult.F68: AnsiString; { 68 }",
+  "why": "native field +$68 of TXResult (no declared field at this offset; name from the 32-bit offset)"
+ },
+ {
+  "unit": "XQueryMachine",
+  "decl": "field TXResult.F6C: Integer; { 6C }",
+  "why": "native field +$6C of TXResult (no declared field at this offset; name from the 32-bit offset)"
+ },
+ {
+  "unit": "XQueryMachine",
+  "decl": "procedure TXQueryMachine.Sub_005E3A6C(A1: AnsiString);",
+  "why": "native $005E3A6C"
+ },
+ {
+  "unit": "XQueryMachine",
+  "decl": "procedure TXQueryMachine.Sub_005E3D34(A1: AnsiString);",
+  "why": "native $005E3D34"
+ },
+ {
+  "unit": "XQueryMachine",
+  "decl": "function TXQueryMachine.Sub_005E3978: Integer;",
+  "why": "native $005E3978"
+ },
+ {
+  "unit": "XQueryMachine",
+  "decl": "function Sub_005E3998(A0: Pointer; A1: AnsiString): Integer;",
+  "why": "native $005E3998"
+ },
+ {
+  "unit": "XQueryMachine",
+  "decl": "procedure TXQueryMachine.Sub_005E39A4(A1: AnsiString);",
+  "why": "native $005E39A4"
+ },
+ {
+  "unit": "XQueryMachine",
+  "decl": "procedure TXQueryMachine.Sub_005E39C4;",
+  "why": "native $005E39C4"
+ },
+ {
+  "unit": "XQueryMachine",
+  "decl": "function TXQueryMachine.Sub_005E39EC(A1: AnsiString): Integer;",
+  "why": "native $005E39EC"
+ },
+ {
+  "unit": "XQueryMachine",
+  "decl": "function TXQueryMachine.Sub_005E3A24(A1: AnsiString): Integer;",
+  "why": "native $005E3A24"
+ },
+ {
+  "unit": "XQueryMachine",
+  "decl": "procedure Sub_005E3A54(A0: Pointer);",
+  "why": "native $005E3A54"
+ },
+ {
+  "unit": "XQueryMachine",
+  "decl": "function Sub_005E3A60(A0: Pointer): Integer;",
+  "why": "native $005E3A60"
+ },
+ {
+  "unit": "dsUnit",
+  "decl": "function TDSUnit.AddFunction(const Declaration: AnsiString; Proc: Pointer): TDSFunction; virtual;",
+  "why": "VMT slot $30 (0x51A78C), the script function registration used by RegisterQueryMachine"
+ }
+]

@@ -1,0 +1,879 @@
+unit WinMain;
+{$I oc3.inc}
+
+{ The game's main form (native unit WinMain, RTTI unit name), ported to the LCL. Field order and types as in
+  port/decl/WinMain.pas (ApplicationEvents 0x2F8, FProject 0x2FC .. FVideoInfoFileName 0x31C). The form data is
+  WinMain.lfm, converted from the recovered DFM of TMainForm. The project field keeps its declared type
+  (TComponent); the implementation reads it as TXProject. }
+
+interface
+
+uses Windows, Messages, Classes, SysUtils, Types, Controls, Forms, ExtCtrls, Dialogs, StdCtrls, LMessages, LCLType,
+  AppEvnts, OSWMisc, XVideoPlayer;
+
+const
+  { the hot key identifiers registered on the main window }
+  HotKeyPrintScreen = 101;
+  HotKeyAltPrintScreen = 102;
+  HotKeyAltF4 = 103;
+
+type
+  TMainForm = class(TForm)
+    ApplicationEvents: TApplicationEvents;
+    procedure FormResize(Sender: TObject);                                          { 0x8EED3C }
+    procedure FormDestroy(Sender: TObject);                                         { 0x8EEE1C }
+    procedure FormCreate(Sender: TObject);                                          { 0x8EEE74 }
+    procedure FormCloseQuery(Sender: TObject; var CanClose: Boolean);               { 0x8EFFF0 }
+    procedure MouseDown(Sender: TObject; Button: TMouseButton; Shift: TShiftState; X, Y: Integer); reintroduce; { 0x8F001C }
+    procedure MouseMove(Sender: TObject; Shift: TShiftState; X, Y: Integer); reintroduce;        { 0x8F0068 }
+    procedure MouseUp(Sender: TObject; Button: TMouseButton; Shift: TShiftState; X, Y: Integer); reintroduce; { 0x8F00B0 }
+    procedure MouseWheel(Sender: TObject; Shift: TShiftState; WheelDelta: Integer; MousePos: TPoint;
+      var Handled: Boolean);                                                        { 0x8F00FC }
+    procedure MouseWheelUp(Sender: TObject; Shift: TShiftState; MousePos: TPoint; var Handled: Boolean); { 0x8F0150 }
+    procedure MouseWheelDown(Sender: TObject; Shift: TShiftState; MousePos: TPoint; var Handled: Boolean); { 0x8F0188 }
+    procedure KeyDown(Sender: TObject; var Key: Word; Shift: TShiftState); reintroduce;          { 0x8F01C0 }
+    procedure KeyUp(Sender: TObject; var Key: Word; Shift: TShiftState); reintroduce;            { 0x8F01E0 }
+    procedure KeyPress(Sender: TObject; var Key: Char); reintroduce;                             { 0x8F0200 }
+    procedure FormPaint(Sender: TObject);                                           { 0x8F0214 }
+    procedure ApplicationEventsActivate(Sender: TObject);                           { 0x8F0884 }
+    procedure ApplicationEventsDeactivate(Sender: TObject);                         { 0x8F0918 }
+  private
+    FProject: TComponent;                        { 2FC TXProject }
+    FResolution: Integer;                        { 300 }
+    FActivating: Boolean;                        { 304 }
+    FHideHelloScreen: Boolean;                   { 305 }
+    FPaintTimer: TTimer;                         { 308 }
+    FVideoForm: TForm;                           { 30C }
+    FVideoTimer: TTimer;                         { 310 }
+    FVideoPlayList: TXVideoPlayList;             { 314 }
+    FVideoRunned: Integer;                       { 318 }
+    FVideoInfoFileName: String;                  { 31C }
+    procedure WMSysCommand(var Msg: TLMSysCommand); message LM_SYSCOMMAND;         { 0x8F0548 }
+    procedure WMHotKey(var Msg: TLMessage); message WM_HOTKEY;                        { 0x8F05B0 }
+    procedure CNChar(var Msg: TLMKeyUp); message CN_CHAR;                           { 0x8F0630 }
+    procedure CNKeyDown(var Msg: TLMKeyDown); message CN_KEYDOWN;                   { 0x8F0658 }
+    procedure CNKeyUp(var Msg: TLMKeyUp); message CN_KEYUP;                         { 0x8F069C }
+    procedure CNSysChar(var Msg: TLMKeyUp); message CN_SYSCHAR;                     { 0x8F06E0 }
+    procedure CNSysKeyDown(var Msg: TLMKeyDown); message CN_SYSKEYDOWN;             { 0x8F0708 }
+    procedure CNSysKeyUp(var Msg: TLMKeyUp); message CN_SYSKEYUP;                   { 0x8F0758 }
+    { video intro handlers }
+    procedure VideoPlayListEnd(Sender: TObject);                                    { 0x8F0A08 }
+    procedure VideoTimer(Sender: TObject);                                          { 0x8F0A1C }
+    procedure VideoFormKeyPress(Sender: TObject; var Key: Char);                    { 0x8F0A50 }
+    procedure VideoFormClick(Sender: TObject);                                      { 0x8F0A64 }
+    procedure PaintTimer(Sender: TObject);                                          { 0x8F0A78 }
+  protected
+    procedure CreateParams(var Params: TCreateParams); override;                    { 0x8EFFD4 }
+  public
+    constructor Create(AOwner: TComponent); override;                               { 0x8F0808 }
+    destructor Destroy; override;                                                   { 0x8F0858 }
+    function IsShortcut(var Message: TLMKey): Boolean; override;                    { 0x8F07A8 }
+    { localized text: the table entry Key when ID is empty, else the list entry ID/Key; line breaks become blanks }
+    function Sub_008EE3A0(const ID, Key: AnsiString; Table: TObject; List: TObject): AnsiString;
+    { message box with localized button captions; returns the modal result }
+    function Sub_008EE490(const Msg, Title, Yes, No, OK, Cancel: AnsiString; DlgType: TMsgDlgType;
+      Buttons: TMsgDlgButtons): Integer;
+    { applies the display mode and creates the project }
+    procedure Sub_008EE5B8(Mode: Byte);
+    procedure Sub_008F07B0;                      { register the print screen hot keys }
+    procedure Sub_008F07E4;                      { unregister them }
+    property Project: TComponent read FProject;
+  end;
+
+var
+  MainForm: TMainForm;                           { 906068 }
+
+{ Application.Title := S (0x8F0AD4) }
+procedure SetApplicationTitle(App: TApplication; const S: string);
+procedure Sub_008F0AD4(App: TApplication; const S: string);
+
+implementation
+
+{$R *.lfm}
+
+uses OC3Random, Graphics, OSWApplicationFileIO, OSWCrossPlatform, OSWGeometry, OSWSerializer, OSWUtils,
+  OSWScene, OSWTexture, OSWVectorTypes, OSWFullScreenViewer, OSWCadencer, XProject, XViewer, XTypes, XResource,
+  XLocaleTable, XWideTable, XHardwareInfo, XDMScript, XLan, XRecordManager, GameUnit296, DPIAwareness, frmConfig,
+  frmHelloScreen, debug, XDScriptMisc;
+
+const
+  { the colour constant passed for the ambient colour (0x8F590C, white) }
+  cAmbientWhite: TVector = (1, 1, 1, 1);
+
+function Prj(O: TComponent): TXProject; inline;
+begin
+  Result := TXProject(O);
+end;
+
+{ ---------------------------------------------------------------------------------------------------------------- }
+
+procedure SetApplicationTitle(App: TApplication; const S: string);
+begin
+  App.Title := S;
+end;
+
+procedure Sub_008F0AD4(App: TApplication; const S: string);
+begin
+  SetApplicationTitle(App, S);
+end;
+
+{ ---------------------------------------------------------------------------------------------------------------- }
+
+function TMainForm.Sub_008EE3A0(const ID, Key: AnsiString; Table: TObject; List: TObject): AnsiString;
+begin
+  if ID = '' then
+    Result := TXLocaleTable(Table).Sub_005DDBE8(Key)
+  else
+    Result := TXLocaleTableList(List).Sub_005DE22C(ID, Key, TXLocaleTableList(List).FField10);
+  if Result = '' then Result := Key;
+  Result := StringReplace(Result, #13#10, ' ', [rfReplaceAll, rfIgnoreCase]);
+  Result := StringReplace(Result, #10#13, ' ', [rfReplaceAll, rfIgnoreCase]);
+end;
+
+function TMainForm.Sub_008EE490(const Msg, Title, Yes, No, OK, Cancel: AnsiString; DlgType: TMsgDlgType;
+  Buttons: TMsgDlgButtons): Integer;
+var
+  Dlg: TForm;
+  I: Integer;
+  B: TCustomButton;
+begin
+  Dlg := CreateMessageDialog(Msg, DlgType, Buttons);
+  Dlg.HelpContext := 0;
+  Dlg.HelpFile := '';
+  Dlg.Position := poScreenCenter;
+  Dlg.Caption := Title;
+  for I := 0 to Dlg.ComponentCount - 1 do
+    if Dlg.Components[I] is TCustomButton then
+    begin
+      B := TCustomButton(Dlg.Components[I]);
+      if B.ModalResult = mrYes then B.Caption := Yes
+      else if B.ModalResult = mrNo then B.Caption := No
+      else if B.ModalResult = mrOk then B.Caption := OK
+      else if B.ModalResult = mrCancel then B.Caption := Cancel;
+    end;
+  Result := Dlg.ShowModal;
+  Dlg.Free;
+end;
+
+procedure TMainForm.Sub_008EE5B8(Mode: Byte);
+var
+  Windowed: Boolean;
+  P: TXProject;
+  V: TXViewer;
+  W: WideString;
+begin
+  if Mode = 1 then
+  begin
+    Windowed := True;
+    Top := 0;
+    Left := 0;
+    Width := OSWGeometry.Sub_004A6E54(1280, 0, Screen.Width);
+    Height := OSWGeometry.Sub_004A6E54(768, 0, Screen.Height);
+    OnPaint := FormPaint;
+    BorderStyle := bsSizeable;
+    BorderIcons := [biSystemMenu, biMinimize, biMaximize];
+  end
+  else if Mode = 2 then
+  begin
+    Windowed := True;
+    Top := 0;
+    Left := 0;
+    Width := Screen.Width;
+    Height := Screen.Height;
+    OnPaint := FormPaint;
+    BorderStyle := bsNone;
+    BorderIcons := [];
+  end
+  else
+  begin
+    Windowed := False;
+    Top := 0;
+    Left := 0;
+    { PORT: Delphi TControl.FWidth/FHeight (0x48/0x4C), the form's streamed size }
+    Width := OSWGeometry.Sub_004A6E54(Width, 0, Screen.Width);
+    Height := OSWGeometry.Sub_004A6E54(Height, 0, Screen.Height);
+    OnPaint := nil;
+    BorderStyle := bsNone;
+    BorderIcons := [];
+  end;
+  if not FHideHelloScreen then
+    frmHelloScreen.Sub_008D34BC.Show;
+  Application.ProcessMessages;
+  OC3Random.Randomize;
+  FProject := TXProject.Create(MainForm, 'data\projects\project.main.prj', Windowed, MainForm.Handle, Self);
+  P := Prj(FProject);
+  P.Cadencer.Enabled := False;
+  if XDMScript.Sub_00705944.F48 and (OSWApplicationFileIO.vAFIO <> nil) and
+    (OSWApplicationFileIO.vAFIO.FMods.Count > 0) then
+    ShowMessage('Warning. Error compiling scripts. Try to disable some mods via Mod Manager or verify steam cache.')
+  else if XDMScript.Sub_00705944.F48 then
+    ShowMessage('Warning. Error compiling scripts. Try to verify steam cache.');
+  Application.Title := P.Resource.LocaleTable.Sub_005DDBE8('CORE.APP.TITLE');
+  if Application.Title = '' then
+  begin
+    Application.Title := Application.ExeName;
+    if P.Resource.WideTable.Sub_005DED98('CORE.APP.TITLE') <> '' then
+    begin
+      W := P.Resource.WideTable.Sub_005DED98('CORE.APP.TITLE');
+      SetWindowTextW(Application.Handle, PWideChar(W));
+    end;
+  end;
+  if FVideoPlayList <> nil then
+  begin
+    FVideoPlayList.Sub_008D242C(P.Resource.PreviewVideoLibraryFileName);
+    FVideoPlayList.Sub_008D240C;
+    if FVideoTimer <> nil then
+      FVideoTimer.Enabled := True;
+  end;
+  frmHelloScreen.Sub_008D34E0;
+  if FVideoForm <> nil then
+  begin
+    FVideoForm.Cursor := crNone;
+    FVideoForm.ShowModal;
+  end;
+  Visible := True;
+  SetFocus;
+  BringToFront;
+  ShowWindow(Application.Handle, SW_HIDE);
+  SetWindowLong(Application.Handle, GWL_EXSTYLE,
+    GetWindowLong(Application.Handle, GWL_EXSTYLE) and not WS_EX_APPWINDOW or WS_EX_TOOLWINDOW);
+  ShowWindow(Application.Handle, SW_SHOW);
+  FActivating := False;
+  ApplicationEvents.OnActivate := ApplicationEventsActivate;
+  ApplicationEvents.OnDeactivate := ApplicationEventsDeactivate;
+  V := P.Viewer;
+  if Windowed then
+  begin
+    V.ViewerMode := vmWindow;
+    FResolution := V.FullScreenViewer.ScreenMode;
+  end
+  else
+  begin
+    V.ViewerMode := vmFullScreen;
+    FResolution := V.FullScreenViewer.ScreenMode;
+    V.FullScreenViewer.Sub_0057B1C4(FResolution);
+  end;
+  V.Sub_0057D2C0;
+  V.FullScreenViewer.OnPaint := FormPaint;
+  V.Left := 0;
+  V.Top := 0;
+  V.Buffer.FogEnvironment.FogStart := 25;
+  V.Buffer.FogEnvironment.FogEnd := 50;
+  V.Buffer.FogEnvironment.FogDistance := fdEyeRadial;
+  V.Buffer.BackgroundColor := clBlack;
+  V.Buffer.AmbientColor.Sub_004E9A90(cAmbientWhite);
+  V.Buffer.FogEnable := True;
+  V.Buffer.ShadeModel := smSmooth;
+  V.RefreshRate := 0;
+  if not (roTwoSideLighting in V.Buffer.ContextOptions) then
+    V.Buffer.ContextOptions := V.Buffer.ContextOptions + [roTwoSideLighting];
+  if V.ViewerMode = vmWindow then
+  begin
+    V.Align := alClient;
+    V.Sub_0057D3E4(ClientWidth, ClientHeight);
+  end;
+  V.OnMouseUp := MouseUp;
+  V.OnMouseDown := MouseDown;
+  V.OnMouseMove := MouseMove;
+  V.OnMouseWheel := MouseWheel;
+  V.FullScreenViewer.ScreenDepth := sd32bits;
+  V.Sub_0057D2F4;
+  P.Cadencer.Enabled := True;
+end;
+
+procedure TMainForm.FormResize(Sender: TObject);
+var
+  P: TXProject;
+begin
+  P := Prj(FProject);
+  if P <> nil then
+  begin
+    if (P.Viewer <> nil) and (P.Viewer.ViewerMode = vmWindow) then
+    begin
+      P.Viewer.Sub_0057D2C0;
+      P.Viewer.Sub_0057D3E4(ClientWidth, ClientHeight);
+      P.Viewer.Sub_0057D2F4;
+      P.Sub_00717384(Sender);
+    end;
+    UnregisterHotKey(Handle, HotKeyPrintScreen);
+    UnregisterHotKey(Handle, HotKeyAltPrintScreen);
+    UnregisterHotKey(Handle, HotKeyAltF4);
+    RegisterHotKey(Handle, HotKeyPrintScreen, 0, VK_SNAPSHOT);
+    RegisterHotKey(Handle, HotKeyAltPrintScreen, MOD_ALT, VK_SNAPSHOT);
+    RegisterHotKey(Handle, HotKeyAltF4, MOD_ALT, VK_F4);
+  end;
+end;
+
+procedure TMainForm.FormDestroy(Sender: TObject);
+begin
+  if FProject = nil then Exit;
+  if FPaintTimer <> nil then
+  begin
+    FPaintTimer.Enabled := False;
+    FPaintTimer.OnTimer := nil;
+    FPaintTimer.Free;
+    FPaintTimer := nil;
+  end;
+  FProject.Destroy;
+  FProject := nil;
+end;
+
+procedure TMainForm.FormCreate(Sender: TObject);
+const
+  SHardwareInfo = 'hardware.info';
+  SVideoInfo = 'video.info';
+var
+  HardwareInfoFile, RemoteVersion, Answer, ResourceFile: string;
+  SaveToGameRoot: Boolean;
+  BuildVersion, SockDataFile, HttpDataFile, VerHost, UpdHost, Sock, KeyHost: string;
+  OutHost, MaxHost: Integer;
+  DisableHost: Boolean;
+  Table: TXLocaleTable;
+  List: TXLocaleTableList;
+  MsgID, MsgKey, CapID, CapKey, YesID, YesKey, NoID, NoKey, OkID, OkKey, CancelID, CancelKey: string;
+  HardwareOk, ShowConfig, ConfigParams: Boolean;
+  Doc: TOSWParserEx;
+  ModalResult_: Integer;
+  Mode: Byte;
+  HW: TXHardwareInfo;
+begin
+  FVideoForm := nil;
+  FVideoTimer := nil;
+  FVideoPlayList := nil;
+  FPaintTimer := nil;
+  FProject := nil;
+  { PORT: OutHost, MaxHost and DisableHost are read with their own (uninitialized in the image) value as default }
+  OutHost := 0;
+  MaxHost := 0;
+  DisableHost := False;
+  ModalResult_ := mrOk;
+  Doc := TOSWParserEx.Create;
+  if Doc.Sub_008990CC('cossacks.ini') and (Doc.Sub_0089909C > 0) then
+  begin
+    debug.LogFileEnabled := Doc.Sub_008990A4(0).Sub_008967B4('LogFileEnabled', debug.LogFileEnabled);
+    debug.LogFileRoot := Doc.Sub_008990A4(0).Sub_008967B4('LogFileRoot', debug.LogFileRoot);
+    debug.LogFileName := Doc.Sub_008990A4(0).Sub_00896BAC('LogFileName', debug.LogFileName);
+    FHideHelloScreen := Doc.Sub_008990A4(0).Sub_008967B4('HideHelloScreen', False);
+  end;
+  Doc.Free;
+  if OSWUtils.Sub_0089B514 then
+  begin
+    debug.LogFileEnabled := OSWUtils.Sub_0089B680('logfileenabled', debug.LogFileEnabled);
+    debug.LogFileRoot := OSWUtils.Sub_0089B680('logfileroot', debug.LogFileRoot);
+    debug.LogFileName := OSWUtils.Sub_0089B5FC('logfilename', debug.LogFileName);
+    FHideHelloScreen := OSWUtils.Sub_0089B680('hidehello', FHideHelloScreen);
+  end;
+  Doc := TOSWParserEx.Create;
+  Doc.Sub_008990CC('data\projects\project.main.prj');
+  if Doc.Sub_0089909C = 0 then Doc.Sub_00899DBC(nil, '', '', '');
+  ResourceFile := Doc.Sub_008990A4(0).Sub_00896BAC('Resource.LoadFromFile', '');
+  SaveToGameRoot := Doc.Sub_008990A4(0).Sub_008967B4('SaveToGameRoot', False);
+  BuildVersion := Trim(Doc.Sub_008990A4(0).Sub_00896BAC('BuildVersion', ''));
+  SockDataFile := Trim(Doc.Sub_008990A4(0).Sub_00896BAC('SockDataFile', ''));
+  HttpDataFile := Trim(Doc.Sub_008990A4(0).Sub_00896BAC('HttpDataFile', ''));
+  Doc.Free;
+  if SaveToGameRoot then HardwareInfoFile := SHardwareInfo
+  else HardwareInfoFile := OSWCrossPlatform.Sub_00891EE0 + SHardwareInfo;
+  HW := TXHardwareInfo.Create;
+  if not HW.FHardwareAcceleration then
+    ShowMessage('Your video card does not support hardware acceleration. Try to update your video card drivers.');
+  HardwareOk := HW.Sub_008D2F14(HardwareInfoFile);
+  ShowConfig := OSWUtils.Sub_0089B520('showconfig', 1) > 0;
+  ConfigParams := (OSWUtils.Sub_0089B520('res', 1) > 0) or (OSWUtils.Sub_0089B520('eng', 1) > 0) or
+    (OSWUtils.Sub_0089B520('var', 1) > 0);
+  if (not HardwareOk) or ShowConfig or ConfigParams then
+  begin
+    frmConfig.Sub_008E9950;
+    if not ConfigParams then
+      ModalResult_ := frmConfig.ConfigForm.ShowModal
+    else
+    begin
+      frmConfig.ConfigForm.Sub_008ED038;
+      frmConfig.ConfigForm.Sub_008EB0B8;
+      ModalResult_ := mrOk;
+    end;
+  end;
+  HW.Destroy;
+  if ModalResult_ <> mrOk then
+  begin
+    frmConfig.Sub_008E9970;
+    Exit;
+  end;
+  if FileExists('update.bin') then
+  begin
+    MoveFileExA('update.bin', 'update.exe', MOVEFILE_REPLACE_EXISTING or MOVEFILE_COPY_ALLOWED);
+    OSWCrossPlatform.Sub_00891628(100);
+  end;
+  if FileExists('update.exe') then
+  begin
+    Doc := TOSWParserEx.Create;
+    Doc.Sub_008990CC(HttpDataFile);
+    if Doc.Sub_0089909C > 0 then
+    begin
+      VerHost := Trim(Doc.Sub_008990A4(0).Sub_00896BAC('verh', ''));
+      UpdHost := Trim(Doc.Sub_008990A4(0).Sub_00896BAC('updh', ''));
+      Sock := Trim(Doc.Sub_008990A4(0).Sub_00896BAC('sock', ''));
+      KeyHost := Trim(Doc.Sub_008990A4(0).Sub_00896BAC('keyh', KeyHost));
+      OutHost := Doc.Sub_008990A4(0).Sub_00896A8C('outh', OutHost);
+      MaxHost := Doc.Sub_008990A4(0).Sub_00896A8C('maxh', MaxHost);
+      DisableHost := Doc.Sub_008990A4(0).Sub_008967B4('dish', DisableHost);
+      if not DisableHost and (VerHost <> '') and (BuildVersion <> '') then
+      begin
+        Answer := GameUnit296.Sub_0067E180(VerHost, OutHost, OutHost, OutHost, MaxHost);
+        if (Answer <> '') and ((KeyHost = '') or (Pos(KeyHost, Answer) = 1)) then
+        begin
+          if KeyHost = '' then RemoteVersion := Answer
+          else if Pos(KeyHost, Answer) = 1 then RemoteVersion := Copy(Answer, Length(KeyHost) + 1, Length(Answer));
+          if RemoteVersion <> BuildVersion then
+          begin
+            MsgID := Doc.Sub_008990A4(0).Sub_00896BAC('msgid', '');
+            MsgKey := Doc.Sub_008990A4(0).Sub_00896BAC('msgkey', '');
+            CapID := Doc.Sub_008990A4(0).Sub_00896BAC('capid', '');
+            CapKey := Doc.Sub_008990A4(0).Sub_00896BAC('capkey', '');
+            YesID := Doc.Sub_008990A4(0).Sub_00896BAC('yesid', '');
+            YesKey := Doc.Sub_008990A4(0).Sub_00896BAC('yeskey', '');
+            NoID := Doc.Sub_008990A4(0).Sub_00896BAC('noid', '');
+            NoKey := Doc.Sub_008990A4(0).Sub_00896BAC('nokey', '');
+            OkID := Doc.Sub_008990A4(0).Sub_00896BAC('okid', '');
+            OkKey := Doc.Sub_008990A4(0).Sub_00896BAC('okkey', '');
+            CancelID := Doc.Sub_008990A4(0).Sub_00896BAC('cancelid', '');
+            CancelKey := Doc.Sub_008990A4(0).Sub_00896BAC('cancelkey', '');
+            Table := TXLocaleTable.Create;
+            List := TXLocaleTableList.Create;
+            List.FLocaleTable := Table;
+            List.FField10 := True;
+            Doc.Sub_00898698;
+            if not SaveToGameRoot and
+              OSWApplicationFileIO.Sub_004C3618(OSWCrossPlatform.Sub_00891EE0 + ExtractFileName(ResourceFile)) then
+              Doc.Sub_008990CC(OSWCrossPlatform.Sub_00891EE0 + ExtractFileName(ResourceFile))
+            else
+              Doc.Sub_008990CC(ResourceFile);
+            if Doc.Sub_0089909C > 0 then
+            begin
+              XDScriptMisc.G00904464 := Doc.Sub_008990A4(0);
+              XDMScript.Sub_00705944.Sub_0070ACA0(Doc.Sub_008990A4(0).Sub_00896BAC('OnLoadScriptFileName', ''));
+              XDScriptMisc.G00904464 := nil;
+              Table.Sub_005DDA5C(Doc.Sub_008990A4(0).Sub_00896BAC('LocaleTableFileName', ''));
+              List.Sub_005DE590(Doc.Sub_008990A4(0).Sub_00896BAC('LocaleTableListFileName', ''));
+            end;
+            if Sub_008EE490(Sub_008EE3A0(MsgID, MsgKey, Table, List), Sub_008EE3A0(CapID, CapKey, Table, List),
+              Sub_008EE3A0(YesID, YesKey, Table, List), Sub_008EE3A0(NoID, NoKey, Table, List),
+              Sub_008EE3A0(OkID, OkKey, Table, List), Sub_008EE3A0(CancelID, CancelKey, Table, List),
+              mtConfirmation, [mbYes, mbNo]) = mrYes then
+            begin
+              Doc.Free;
+              Table.Free;
+              List.Free;
+              ShellExecuteA(0, 'open', 'update.exe', nil, nil, SW_SHOWNORMAL);
+              Exit;
+            end;
+            Table.Free;
+            List.Free;
+          end;
+        end;
+      end;
+    end;
+    Doc.Free;
+  end;
+  if SaveToGameRoot then FVideoInfoFileName := SVideoInfo
+  else FVideoInfoFileName := OSWCrossPlatform.Sub_00891EE0 + SVideoInfo;
+  Doc := TOSWParserEx.Create;
+  if FileExists(FVideoInfoFileName) then Doc.Sub_008990CC(FVideoInfoFileName);
+  if Doc.Sub_0089909C = 0 then Doc.Sub_00899DBC(nil, '', '', '');
+  FVideoRunned := Doc.Sub_008990A4(0).Sub_00896A8C('Run', 0);
+  if OSWUtils.Sub_0089B514 then FVideoRunned := OSWUtils.Sub_0089B700('videorunned', FVideoRunned);
+  Doc.Sub_008990A4(0).Sub_008970B0('Run', 1);
+  Doc.Sub_0089940C(FVideoInfoFileName);
+  Doc.Free;
+  Color := clBlack;
+  if FVideoRunned = 0 then
+  begin
+    FVideoForm := TForm.CreateNew(Self);
+    FVideoForm.Visible := False;
+    FVideoForm.BorderStyle := bsNone;
+    FVideoForm.FormStyle := fsStayOnTop;
+    FVideoForm.Width := Screen.Width;
+    FVideoForm.Height := Screen.Height;
+    FVideoForm.OnKeyPress := VideoFormKeyPress;
+    FVideoForm.OnClick := VideoFormClick;
+    FVideoForm.Color := clBlack;
+    FVideoTimer := TTimer.Create(FVideoForm);
+    FVideoTimer.Interval := 55;
+    FVideoTimer.OnTimer := VideoTimer;
+    FVideoTimer.Enabled := False;
+    FVideoPlayList := TXVideoPlayList.Create;
+    FVideoPlayList.VideoPlayer.Handle := FVideoForm.Handle;
+    FVideoPlayList.VideoPlayer.Sub_008D1CF8(FVideoForm.ClientWidth, FVideoForm.ClientHeight);
+    FVideoPlayList.OnPlayListEnd := VideoPlayListEnd;
+  end
+  else
+  begin
+    FVideoForm := nil;
+    FVideoTimer := nil;
+    FVideoPlayList := nil;
+  end;
+  Doc := TOSWParserEx.Create;
+  if not SaveToGameRoot and
+    OSWApplicationFileIO.Sub_004C3618(OSWCrossPlatform.Sub_00891EE0 + ExtractFileName(ResourceFile)) then
+    Doc.Sub_008990CC(OSWCrossPlatform.Sub_00891EE0 + ExtractFileName(ResourceFile))
+  else
+    Doc.Sub_008990CC(ResourceFile);
+  if Doc.Sub_0089909C > 0 then
+    Mode := OSWSerializer.Sub_00895358(XTypes.XDisplayModeNames, Doc.Sub_008990A4(0).Sub_00896BAC('DisplayMode', ''), 3)
+  else
+    Mode := 3;
+  Sub_008EE5B8(Mode);
+  Doc.Free;
+  if FVideoPlayList <> nil then begin FVideoPlayList.Free; FVideoPlayList := nil; end;
+  if FVideoTimer <> nil then begin FVideoTimer.Free; FVideoTimer := nil; end;
+  if FVideoForm <> nil then begin FVideoForm.Free; FVideoForm := nil; end;
+  frmConfig.Sub_008E9970;
+end;
+
+procedure TMainForm.CreateParams(var Params: TCreateParams);
+begin
+  inherited CreateParams(Params);
+  Params.ExStyle := (Params.ExStyle and not WS_EX_TOOLWINDOW) or WS_EX_APPWINDOW;
+end;
+
+procedure TMainForm.FormCloseQuery(Sender: TObject; var CanClose: Boolean);
+begin
+  if FPaintTimer <> nil then
+  begin
+    FPaintTimer.Enabled := False;
+    FPaintTimer.OnTimer := nil;
+  end;
+  CanClose := True;
+end;
+
+procedure TMainForm.MouseDown(Sender: TObject; Button: TMouseButton; Shift: TShiftState; X, Y: Integer);
+begin
+  if (FProject <> nil) and (Prj(FProject).Scene.CurrentBuffer <> nil) then
+    Prj(FProject).Sub_00716B80(Sender, Button, Shift, X, Y);
+end;
+
+procedure TMainForm.MouseMove(Sender: TObject; Shift: TShiftState; X, Y: Integer);
+begin
+  if (FProject <> nil) and (Prj(FProject).Scene.CurrentBuffer <> nil) then
+    Prj(FProject).Sub_00716A2C(Sender, Shift, X, Y);
+end;
+
+procedure TMainForm.MouseUp(Sender: TObject; Button: TMouseButton; Shift: TShiftState; X, Y: Integer);
+begin
+  if (FProject <> nil) and (Prj(FProject).Scene.CurrentBuffer <> nil) then
+    Prj(FProject).Sub_00716CE0(Sender, Button, Shift, X, Y);
+end;
+
+procedure TMainForm.MouseWheel(Sender: TObject; Shift: TShiftState; WheelDelta: Integer; MousePos: TPoint;
+  var Handled: Boolean);
+begin
+  if (FProject <> nil) and (Prj(FProject).Scene.CurrentBuffer <> nil) then
+    Prj(FProject).Sub_007170A4(Sender, Shift, WheelDelta, MousePos, Handled);
+end;
+
+procedure TMainForm.MouseWheelUp(Sender: TObject; Shift: TShiftState; MousePos: TPoint; var Handled: Boolean);
+begin
+  if FProject <> nil then
+    Prj(FProject).Sub_00716E2C(Sender, Shift, MousePos, Handled);
+end;
+
+procedure TMainForm.MouseWheelDown(Sender: TObject; Shift: TShiftState; MousePos: TPoint; var Handled: Boolean);
+begin
+  if FProject <> nil then
+    Prj(FProject).Sub_00716F68(Sender, Shift, MousePos, Handled);
+end;
+
+procedure TMainForm.KeyDown(Sender: TObject; var Key: Word; Shift: TShiftState);
+begin
+  if FProject <> nil then Prj(FProject).Sub_007171E4(Sender, Key, Shift);
+end;
+
+procedure TMainForm.KeyUp(Sender: TObject; var Key: Word; Shift: TShiftState);
+begin
+  if FProject <> nil then Prj(FProject).Sub_007172B0(Sender, Key, Shift);
+end;
+
+procedure TMainForm.KeyPress(Sender: TObject; var Key: Char);
+begin
+  if FProject <> nil then Prj(FProject).Sub_00717378(Sender, Key);
+end;
+
+procedure TMainForm.FormPaint(Sender: TObject);
+const
+  SStartScript = 'startscript';
+  SStartThread = 'startthread';
+var
+  P: TXProject;
+  Doc: TOSWParserEx;
+begin
+  P := Prj(FProject);
+  if (P <> nil) and (P.Viewer <> nil) and (P.Render <> nil) and (P.Scene <> nil) and
+    (P.Scene.CurrentBuffer = nil) then
+  begin
+    if P.Viewer.ViewerMode = vmWindow then
+      OnPaint := nil;
+    P.Viewer.FullScreenViewer.OnPaint := nil;
+    P.Viewer.FullScreenViewer.NoRender := False;
+    P.Viewer.Sub_0057D3B0(P.RenderTree.FField13C);
+    P.Mode := TXProjectMode(2);
+    if OSWUtils.Sub_0089B514 then
+      P.StartMapFile := OSWUtils.Sub_0089B5FC('startmapfile', P.StartMapFile);
+    if (P.StartMapFile <> '') and OSWApplicationFileIO.Sub_004C3618(P.StartMapFile) then
+      P.Sub_00714270(P.StartMapFile, 0, 0)
+    else if P.NeededGenMap then
+      P.Sub_00712FB4(0);
+    if OSWUtils.Sub_0089B514 then
+    begin
+      if OSWUtils.Sub_0089B520(SStartScript, 1) > 0 then
+        P.Sub_0071801C(OSWUtils.Sub_0089B5FC(SStartScript, ''));
+      if OSWUtils.Sub_0089B520(SStartThread, 1) > 0 then
+        P.Sub_00718030(OSWUtils.Sub_0089B5FC(SStartThread, ''));
+    end;
+    if FVideoRunned = 0 then
+    begin
+      Doc := TOSWParserEx.Create;
+      if FileExists(FVideoInfoFileName) then
+        Doc.Sub_008990CC(FVideoInfoFileName);
+      if Doc.Sub_0089909C = 0 then
+        Doc.Sub_00899DBC(nil, '', '', '');
+      Doc.Sub_008990A4(0).Sub_008970B0('Run', 0);
+      Doc.Sub_0089940C(FVideoInfoFileName);
+      Doc.Free;
+    end;
+    if FPaintTimer = nil then
+    begin
+      FPaintTimer := TTimer.Create(Self);
+      FPaintTimer.Interval := 1000;
+      FPaintTimer.OnTimer := PaintTimer;
+      FPaintTimer.Enabled := True;
+    end;
+    if P.Viewer.ViewerMode = vmFullScreen then
+    begin
+      ShowWindow(P.Viewer.FullScreenViewer.Sub_0057BBD4, SW_RESTORE);
+      ShowWindow(P.Viewer.FullScreenViewer.Sub_0057BBD4, SW_SHOWMAXIMIZED);
+    end;
+  end;
+end;
+
+procedure TMainForm.WMSysCommand(var Msg: TLMSysCommand);
+begin
+  case Msg.CmdType and $FFF0 of
+    SC_SCREENSAVE, SC_MONITORPOWER:
+      Msg.Result := 0;
+    SC_MINIMIZE:
+      begin
+        ShowWindow(Handle, SW_MINIMIZE);
+        Msg.Result := 0;
+      end;
+    SC_RESTORE:
+      begin
+        ShowWindow(Handle, SW_RESTORE);
+        Msg.Result := 0;
+      end;
+  else
+    inherited;
+  end;
+end;
+
+function GameKeys(P: TXProject): Boolean; inline;
+begin
+  Result := (P <> nil) and (Byte(P.Mode) = 2) and P.Cadencer.Enabled;
+end;
+
+procedure TMainForm.WMHotKey(var Msg: TLMessage);
+var
+  K: Word;
+begin
+  Msg.Result := 0;
+  if GameKeys(Prj(FProject)) then
+  begin
+    if (Msg.WParam >= HotKeyPrintScreen) and (Msg.WParam <= HotKeyAltPrintScreen) then
+    begin
+      K := VK_SNAPSHOT;
+      Prj(FProject).Sub_007171E4(Self, K, KeyboardStateToShiftState);
+    end
+    else if Msg.WParam = HotKeyAltF4 then
+    begin
+      K := VK_F4;
+      Prj(FProject).Sub_007171E4(Self, K, KeyboardStateToShiftState);
+    end;
+  end
+  else
+    inherited;
+end;
+
+procedure TMainForm.CNChar(var Msg: TLMKeyUp);
+begin
+  if GameKeys(Prj(FProject)) then
+  begin
+    Msg.Result := 1;
+    Exit;
+  end;
+  inherited;
+end;
+
+procedure TMainForm.CNKeyDown(var Msg: TLMKeyDown);
+begin
+  if GameKeys(Prj(FProject)) then
+    Prj(FProject).Sub_007171E4(Self, Msg.CharCode, KeyDataToShiftState(Msg.KeyData))
+  else
+    inherited;
+end;
+
+procedure TMainForm.CNKeyUp(var Msg: TLMKeyUp);
+begin
+  if GameKeys(Prj(FProject)) then
+    Prj(FProject).Sub_007172B0(Self, Msg.CharCode, KeyDataToShiftState(Msg.KeyData))
+  else
+    inherited;
+end;
+
+procedure TMainForm.CNSysChar(var Msg: TLMKeyUp);
+begin
+  if GameKeys(Prj(FProject)) then
+  begin
+    Msg.Result := 1;
+    Exit;
+  end;
+  inherited;
+end;
+
+procedure TMainForm.CNSysKeyDown(var Msg: TLMKeyDown);
+begin
+  if GameKeys(Prj(FProject)) then
+  begin
+    Msg.Result := 1;
+    Prj(FProject).Sub_007171E4(Self, Msg.CharCode, KeyDataToShiftState(Msg.KeyData));
+  end
+  else
+    inherited;
+end;
+
+procedure TMainForm.CNSysKeyUp(var Msg: TLMKeyUp);
+begin
+  if GameKeys(Prj(FProject)) then
+  begin
+    Msg.Result := 1;
+    Prj(FProject).Sub_007172B0(Self, Msg.CharCode, KeyDataToShiftState(Msg.KeyData));
+  end
+  else
+    DefaultHandler(Msg);
+end;
+
+function TMainForm.IsShortcut(var Message: TLMKey): Boolean;
+begin
+  Result := inherited IsShortcut(Message);
+end;
+
+procedure TMainForm.Sub_008F07B0;
+begin
+  Sub_008F07E4;
+  RegisterHotKey(Handle, HotKeyPrintScreen, 0, VK_SNAPSHOT);
+  RegisterHotKey(Handle, HotKeyAltPrintScreen, MOD_ALT, VK_SNAPSHOT);
+end;
+
+procedure TMainForm.Sub_008F07E4;
+begin
+  UnregisterHotKey(Handle, HotKeyPrintScreen);
+  UnregisterHotKey(Handle, HotKeyAltPrintScreen);
+end;
+
+constructor TMainForm.Create(AOwner: TComponent);
+begin
+  DPIAwareness.Sub_00607E30(1);
+  DPIAwareness.Sub_00607E5C(1);
+  inherited Create(AOwner);
+  Sub_008F07B0;
+end;
+
+destructor TMainForm.Destroy;
+begin
+  Sub_008F07E4;
+  inherited Destroy;
+end;
+
+procedure TMainForm.ApplicationEventsActivate(Sender: TObject);
+var
+  P: TXProject;
+begin
+  P := Prj(FProject);
+  if (P <> nil) and (P.Viewer <> nil) and (Byte(P.Mode) = 2) and (FVideoForm = nil) and not FActivating then
+  begin
+    FActivating := True;
+    if P.Viewer.ViewerMode = vmFullScreen then
+      P.Viewer.FullScreenViewer.Sub_0057B1C4(FResolution);
+    if P.Cadencer.Enabled then
+      P.Sub_007179A4(P.ClipCursor);
+    P.Sub_0071777C;
+    FActivating := False;
+    Sub_008F07B0;
+  end;
+end;
+
+procedure TMainForm.ApplicationEventsDeactivate(Sender: TObject);
+var
+  P: TXProject;
+  RM: TXRecordManager;
+begin
+  P := Prj(FProject);
+  if (P <> nil) and (P.Viewer <> nil) and (Byte(P.Mode) = 2) and (FVideoForm = nil) and not FActivating then
+  begin
+    FActivating := True;
+    RM := P.RecordManager;
+    if (TXLan(RM).FMode = 0) and not TXLan(RM).Sub_005B72C0 then
+      P.Sub_00717840
+    else
+      P.Sub_007179A4(False);
+    if P.Viewer.ViewerMode = vmFullScreen then
+    begin
+      FResolution := P.Viewer.FullScreenViewer.ScreenMode;
+      if P.Viewer.FullScreenViewer.SwitchedResolution then
+        P.Viewer.FullScreenViewer.Sub_0057B2CC;
+      ShowWindow(Handle, SW_MINIMIZE);
+      Width := 0;
+      Height := 0;
+    end;
+    FActivating := False;
+    Sub_008F07E4;
+  end;
+end;
+
+procedure TMainForm.VideoPlayListEnd(Sender: TObject);
+begin
+  if FVideoForm <> nil then FVideoForm.Close;
+end;
+
+procedure TMainForm.VideoTimer(Sender: TObject);
+var
+  T: TProgressTimes;
+begin
+  if FVideoPlayList <> nil then
+  begin
+    T.deltaTime := 55;
+    T.newTime := 0;
+    FVideoPlayList.Sub_00890850(T);
+  end;
+end;
+
+procedure TMainForm.VideoFormKeyPress(Sender: TObject; var Key: Char);
+begin
+  if FVideoPlayList <> nil then FVideoPlayList.Sub_008D23C0;
+end;
+
+procedure TMainForm.VideoFormClick(Sender: TObject);
+begin
+  if FVideoPlayList <> nil then FVideoPlayList.Sub_008D23C0;
+end;
+
+procedure TMainForm.PaintTimer(Sender: TObject);
+begin
+  if FProject <> nil then
+  begin
+    Prj(FProject).Sub_00717F94;
+    Prj(FProject).Viewer.Sub_0057D1B8;
+  end;
+end;
+
+initialization
+  { 0x8F0ACC: unit reference counter only }
+end.

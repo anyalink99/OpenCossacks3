@@ -1,0 +1,97 @@
+[
+ {
+  "unit": "OSWVectorFileObjects",
+  "decl": "TActorAnimationReference = (aarMorph, aarSkeleton, aarNone, aarTransform); TActorFrameInterpolation = (afpNone, afpLinear, afpSkin, afpLSkin); TMeshAutoCentering = (macCenterX, macCenterY, macCenterZ, macUseBarycenter); TMeshAutoCenterings = set of TMeshAutoCentering;",
+  "why": "enumeration TypeInfo of the unit (RTTI of TXBaseActor published properties); TOSWBaseMesh.FAutoCentering (C7) is TMeshAutoCenterings"
+ },
+ {
+  "unit": "OSWVectorFileObjects",
+  "decl": "TOSWBaseMesh: constructor Create(AOwner: TComponent); override; destructor Destroy; override; procedure Assign(Source: TPersistent); override; procedure Sub_004C99A8; override; procedure Sub_004C9A0C(var rci: TRenderContextInfo); override;",
+  "why": "TXBaseActor calls the inherited 0x00509214 / 0x005092D0 / 0x00509328 / 0x00509A80 (slot 40) / 0x00509CE0 (slot 90)"
+ },
+ {
+  "unit": "OSWVectorFileObjects",
+  "decl": "TOSWBaseMesh: procedure Sub_00509C08; virtual; procedure Sub_00509C6C; virtual; procedure Sub_00509468(const AFileName: String; B: Integer); virtual; function Sub_00509C98: TMeshObjectList; virtual;",
+  "why": "slots B4, B8, D0 (load from file; ecx parameter type unproved), BC (returns FMeshObjects) introduced by TOSWBaseMesh"
+ },
+ {
+  "unit": "OSWVectorFileObjects",
+  "decl": "TOSWBaseMesh properties (protected or public): MaterialLibrary: TOSWMaterialLibrary read FMaterialLibrary write <0x005098C4>; LightmapLibrary write <0x00509920>; UseMeshMaterials: Boolean read FUseMeshMaterials write <0x00509CAC> default True; NormalsOrientation write <0x00509968> default mnoDefault; AutoCentering: TMeshAutoCenterings read FAutoCentering write FAutoCentering default [];",
+  "why": "republished by TXBaseActor (RTTI)"
+ },
+ {
+  "unit": "OSWVectorFileObjects",
+  "decl": "TSkeletonFrame = class(TPersistentObject): constructor Create (0x004F7B1C); property Position: TAffineVectorList (10); property Rotation: TAffineVectorList (14); property Quaternion: TQuaternionList (18); property TransformMode: TSkeletonFrameTransform (20, byte; type (sftRotation, sftQuaternion) or the proved name); function Sub_004F7CC8: PMatrixArray; function Sub_004F8010: Integer; procedure Sub_004F7FD4;",
+  "why": "TXBaseActor transformation frames"
+ },
+ {
+  "unit": "OSWVectorFileObjects",
+  "decl": "TMeshObjectList: procedure Sub_004FADDC(var rci: TRenderContextInfo); virtual; (slot 54) procedure Sub_004FAE10(var rci: TRenderContextInfo; Frame: Integer); procedure Sub_004FB024(Frame: Integer); procedure Sub_004FB068(Frame1, Frame2: Integer; Lerp: Single); function Sub_004FB0C0: Integer; function Sub_004FB2F0(Index: Integer): TMeshObject; function Sub_004FB530: Integer; Count; property Field20: Integer (the Integer at offset 20, name unproved)",
+  "why": "mesh object list of TXBaseActor"
+ },
+ {
+  "unit": "OSWVectorFileObjects",
+  "decl": "TBaseMeshObject: procedure Sub_004F74BC; virtual; (slot 48) procedure Sub_004F74E0; virtual; (slot 50); TMeshMorphTargetList.Sub_004FB73C(Index: Integer): TMeshMorphTarget; TMorphableMeshObject.MorphTargets: TMeshMorphTargetList (60)",
+  "why": "per-frame display list compilation of morph targets"
+ },
+ {
+  "unit": "OSWVectorFileObjects",
+  "decl": "TSkinnedMeshObject: procedure Sub_004FC164(Frame: Integer; var rci: TRenderContextInfo); procedure Sub_004FC1B4(Frame1, Frame2: Integer; Lerp: Single; var rci: TRenderContextInfo); procedure Sub_004FC21C(Frame1, Frame2: Integer; Lerp: Single; var rci: TRenderContextInfo); procedure Sub_004FC2E4(A, B, C, D: Integer; Lerp1, Lerp2: Single; var rci: TRenderContextInfo);",
+  "why": "skin interpolation of TXBaseActor.BuildList"
+ },
+ {
+  "unit": "OSWPersistentClasses",
+  "decl": "TPersistentObjectList: constructor Create; function Sub_0089DF30(Index: Integer): TObject; procedure Sub_0089E030(Index: Integer; Item: TObject); procedure Sub_0089E0F0(Value: Integer); property Count: Integer read FCount;",
+  "why": "handle list of TXBaseActor"
+ },
+ {
+  "unit": "OSWVectorLists",
+  "decl": "TAffineVectorList: function Sub_004A9D98(Index: Integer): TAffineVector; function Sub_004A9C10(const Item: TAffineVector): Integer; TQuaternionList = class(TBaseVectorList): function Sub_004AA9D0(Index: Integer): TQuaternion; function Sub_004AA958(const Item: TQuaternion): Integer;",
+  "why": "skeleton frame lists"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "function Sub_004A6E64(const AValue, AMin, AMax: Single): Single; function Sub_004A2C00(const V1, V2: TAffineVector; T: Single): TAffineVector; function Sub_004A2E78(const V1, V2: TAffineVector; T: Single): TAffineVector; procedure Sub_004A6634(const Theta: Single; out Sine, Cosine: Single); function Sub_004A3E68/Sub_004A3EAC/Sub_004A3EF0(const Sine, Cosine: Single): TMatrix; function Sub_004A405C(const M1, M2: TMatrix): TMatrix; function Sub_004A6FA4(const Q1, Q2: TQuaternion; T: Single): TQuaternion; function Sub_004A5F08(const Q: TQuaternion): TMatrix; function Sub_004A2C34(const M1, M2: TMatrix; T: Single): TMatrix;",
+  "why": "vector geometry routines (0x004A6634: eax = sine out, edx = cosine out)"
+ },
+ {
+  "unit": "OSWScene",
+  "decl": "TOSWBaseSceneObject: procedure Sub_004C99A8; virtual; (slot 40) function Sub_004C9928(var rci: TRenderContextInfo): Integer; virtual; (slot 4C, the list handle) procedure Sub_004CBF58(var rci: TRenderContextInfo; renderSelf, renderChildren: Boolean); virtual; (slot 98)",
+  "why": "overridden by TXBaseActor"
+ },
+ {
+  "unit": "OSWScene",
+  "decl": "TOSWBaseSceneObject: procedure Sub_00890850 override, Sub_004C9A0C virtual, Sub_004CB85C virtual, ObjectStyle property (see OSWLensFlare.needs.json)",
+  "why": "TXBaseActor"
+ },
+ {
+  "unit": "OSWContext",
+  "decl": "TOSWContextHandle: constructor Create; procedure AllocateHandle; property Handle: Integer read FHandle;",
+  "why": "TOSWListHandle of the per-frame display lists"
+ },
+ {
+  "unit": "OSWState",
+  "decl": "TOSWStateCache: procedure Sub_0088FC8C(Face, Mode: Cardinal); procedure Sub_0088F7BC; (plus Sub_StateEnabled, Sub_0088F0F0, Sub_0088F148 of OSWLensFlare.needs.json)",
+  "why": "colour material state of TXBaseActor.Sub_00553610"
+ },
+ {
+  "unit": "OSWTexture",
+  "decl": "TOSWLibMaterials: function Sub_004F0DB4(const AName: String): Integer; function Sub_004F0BE4(Index: Integer): TOSWLibMaterial; TOSWMaterial: procedure Sub_004EF468(var rci: TRenderContextInfo); (TRenderContextInfo must be declared before TOSWMaterial)",
+  "why": "material name / index of TXBaseActor"
+ },
+ {
+  "unit": "OSWUtils",
+  "decl": "function Sub_0089A22C(Stream: TStream): String;",
+  "why": "reads one text line of an 'AAF' file"
+ },
+ {
+  "unit": "XDateTimeManager",
+  "decl": "function Sub_00872CE4: TXDateTimeManager; function TXDateTimeManager.GetCurrentIntervalFactor: Single;",
+  "why": "animation time step of TXBaseActor"
+ },
+ {
+  "unit": "OSWFileOSM",
+  "decl": "var G008F6210: Boolean; (interface)",
+  "why": "read by XBaseActor.Sub_00553A60 (the getter bundled with XBaseActor; its setter is OSWFileOSM 0x00553A68)"
+ }
+]

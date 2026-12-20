@@ -1,7 +1,7 @@
 [
  {
   "unit": "OSWScene",
-  "decl": "TOSWBaseSceneObject: virtual DoProgress(const progressTime: TProgressTimes) (slot 12), function Sub_004C99EC: Boolean virtual (slot 18), procedure BuildList(var rci: TRenderContextInfo) virtual (slot 36), procedure Sub_004CBF58(A: Integer; B: Boolean; C: Integer) virtual (slot 38), function Sub_004C9EE4(AClass: TClass): TOSWBaseSceneObject (add child); fields FObjectStyle/FPosition/FDirection visible to descendants",
+  "decl": "TOSWBaseSceneObject: virtual DoProgress(const progressTime: TProgressTimes) (slot 12), function Sub_004C99EC: Boolean virtual (slot 18), procedure BuildList(var rci: TRenderContextInfo) virtual (slot 36), procedure Sub_004CBF58(var rci: TRenderContextInfo; RenderSelf, RenderChildren: Boolean) virtual (slot 38, DoRender), function Sub_004C9EE4(AClass: TClass): TOSWBaseSceneObject (add child); fields FObjectStyle/FPosition/FDirection visible to descendants",
   "why": "TXStretchBrush overrides these (VMT 0x791510) and sets FObjectStyle/FPosition/FDirection"
  },
  {
@@ -583,5 +583,10 @@
   "unit": "XCollisionMask",
   "decl": "Sub_0084A5A4",
   "why": "native XCollisionMask.sub_0084A5A4_0084A5A4; called as: if FCollisionInterface.Sub_0084A5A4(FPosition, V38, -1) then"
+ },
+ {
+  "unit": "OSWXOpenGL",
+  "decl": "var xglTexCoord2f: procedure(s, t: Single); stdcall (native 0x902E08)",
+  "why": "the brush draws through the multitexture wrapper"
  }
 ]

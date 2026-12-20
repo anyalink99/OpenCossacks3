@@ -1,0 +1,1317 @@
+[
+ {
+  "unit": "dsUnit",
+  "decl": "TDSUnit = class(...) with function CreateFunction(const Decl: AnsiString; Proc: Pointer): TDSFunction; virtual; (VMT slot $30)",
+  "why": "RegisterUnit (0x68B7D8) registers every script function through slot $30"
+ },
+ {
+  "unit": "XDMScript",
+  "decl": "TXDMScript = class(TDSUnit) (the script unit; RegisterUnit of each script API unit receives it)",
+  "why": "XDMScript calls XDScriptPlayer.Sub_0068B7D8 / RegisterUnit"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "function Sub_004A2144(X, Y, Z: Single): TAffineVector;",
+  "why": "called by XDScriptPlayer"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "function Sub_004A2188(X, Y, Z: Single): TAffineVector;",
+  "why": "called by XDScriptPlayer"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "function Sub_004A2504(const A, B: TAffineVector): TAffineVector;",
+  "why": "called by XDScriptPlayer"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "function Sub_004A31FC(const V: TAffineVector): Single;",
+  "why": "called by XDScriptPlayer"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "procedure Sub_004A328C(var V: TAffineVector);",
+  "why": "called by XDScriptPlayer"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "function Sub_004A6520(Radians: Single): Single;",
+  "why": "called by XDScriptPlayer"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "procedure Sub_004A23F8(var V: TAffineVector; const B: TAffineVector);",
+  "why": "called by XDScriptPlayer"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "procedure Sub_004A35D4(var V: TAffineVector; Factor: Single);",
+  "why": "called by XDScriptPlayer"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "function Sub_004A2A60(const A, B: TAffineVector): TAffineVector;",
+  "why": "called by XDScriptPlayer"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "function Sub_004A2338(const A, B: TAffineVector): TAffineVector;",
+  "why": "called by XDScriptPlayer"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "function Sub_004A368C(const V: TAffineVector; Factor: Single): TAffineVector;",
+  "why": "called by XDScriptPlayer"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "procedure Sub_004A359C(var V: TAffineVector);",
+  "why": "called by XDScriptPlayer"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "function Sub_004A215C(const V: TVector): TAffineVector;",
+  "why": "called by XDScriptPlayer"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "function Sub_004A6BEC(A, B: Single): Single;",
+  "why": "called by XDScriptPlayer"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "function Sub_004A6B30(Value, AMin, AMax: Single): Boolean;",
+  "why": "called by XDScriptPlayer"
+ },
+ {
+  "unit": "OSWMisc",
+  "decl": "TOSWCoordinates member: function Sub_00890D28: TAffineVector;",
+  "why": "called by XDScriptPlayer"
+ },
+ {
+  "unit": "OSWPersistentClasses",
+  "decl": "TPersistentObjectList member: function Sub_0089DF30(Index: Integer): Pointer;",
+  "why": "called by XDScriptPlayer"
+ },
+ {
+  "unit": "OSWPersistentClasses",
+  "decl": "TPersistentObjectList member: procedure Sub_0089DE54(Index: Integer);",
+  "why": "called by XDScriptPlayer"
+ },
+ {
+  "unit": "OSWPersistentClasses",
+  "decl": "TPersistentObjectList member: function Sub_0089DF38(Item: Pointer): Integer;",
+  "why": "called by XDScriptPlayer"
+ },
+ {
+  "unit": "OSWPersistentClasses",
+  "decl": "TPersistentObjectList member: function Sub_0089DD90(Item: Pointer): Integer;",
+  "why": "called by XDScriptPlayer"
+ },
+ {
+  "unit": "OSWScene",
+  "decl": "TOSWBaseSceneObject member: function Sub_004CA7DC: Single;",
+  "why": "called by XDScriptPlayer"
+ },
+ {
+  "unit": "OSWScene",
+  "decl": "TOSWBaseSceneObject member: function Sub_004CA3B8: TVector;",
+  "why": "called by XDScriptPlayer"
+ },
+ {
+  "unit": "OSWVectorLists",
+  "decl": "TAffineVectorList member: function Sub_004A9D98(Index: Integer): TAffineVector;",
+  "why": "called by XDScriptPlayer"
+ },
+ {
+  "unit": "ValueReader",
+  "decl": "function Sub_00846DC4(Mode: Byte): AnsiString;",
+  "why": "player control mode -> name"
+ },
+ {
+  "unit": "ValueReader",
+  "decl": "function Sub_00846DE4(const S: AnsiString): Byte;",
+  "why": "name -> player control mode"
+ },
+ {
+  "unit": "XCastleCollection",
+  "decl": "TXMainWallBlockItem member: FObjectName: AnsiString; { 2C }",
+  "why": "called by XDScriptPlayer"
+ },
+ {
+  "unit": "XCastleCollection",
+  "decl": "TXMainWallBlockItem member: FKind: Byte; { 30 }",
+  "why": "called by XDScriptPlayer"
+ },
+ {
+  "unit": "XCastleCollection",
+  "decl": "TXMainWallBlockItem member: FPosition: TAffineVector; { 54 }",
+  "why": "called by XDScriptPlayer"
+ },
+ {
+  "unit": "XCastleCollection",
+  "decl": "TXCastleItem member: FPlayerName: AnsiString; { 14 }",
+  "why": "called by XDScriptPlayer"
+ },
+ {
+  "unit": "XCastleCollection",
+  "decl": "TXCastleItem member: FMainWallBlocks: TXMainWallBlockCollection; { 1C }",
+  "why": "called by XDScriptPlayer"
+ },
+ {
+  "unit": "XCastleCollection",
+  "decl": "TXCastleWall member: FStart: TAffineVector; { 14 }",
+  "why": "called by XDScriptPlayer"
+ },
+ {
+  "unit": "XCastleCollection",
+  "decl": "TXCastleWall member: FEnd: TAffineVector; { 20 }",
+  "why": "called by XDScriptPlayer"
+ },
+ {
+  "unit": "XCastleCollection",
+  "decl": "TXCastleCollection member: function Sub_0074A2B8(Index: Integer): TXCastleItem;",
+  "why": "called by XDScriptPlayer"
+ },
+ {
+  "unit": "XCastleCollection",
+  "decl": "TXMainWallBlockCollection member: function Sub_00749CEC(Index: Integer): TXMainWallBlockItem;",
+  "why": "called by XDScriptPlayer"
+ },
+ {
+  "unit": "XCollisionMask",
+  "decl": "TXCollisionInterface member: procedure SetWorld(World: TObject);",
+  "why": "called by XDScriptPlayer"
+ },
+ {
+  "unit": "XCollisionMask",
+  "decl": "TXCollisionInterface member: procedure Sub_0084B10C(const P, Dir: TAffineVector; Dist: Single; var NearP, FarP: TAffineVector);",
+  "why": "called by XDScriptPlayer"
+ },
+ {
+  "unit": "XCollisionMask",
+  "decl": "TXCollisionInterface member: function Sub_0084A958(X, Y: Integer): Boolean;",
+  "why": "called by XDScriptPlayer"
+ },
+ {
+  "unit": "XDMScript",
+  "decl": "TXDMScript member: FProject: TObject; { 4C TXProject }",
+  "why": "project of the script (0x4C), read by every script API unit"
+ },
+ {
+  "unit": "XDMScript",
+  "decl": "TXDMScript member: function Sub_00705DBC: TXPlayers;",
+  "why": "players of the project (FProject.0x60), nil when there is no project"
+ },
+ {
+  "unit": "XDMScript",
+  "decl": "TXDMScript member: function Sub_00706180(Handle: Integer): TXPlayer;",
+  "why": "script handle -> player (nil unless the object is a TXPlayer)"
+ },
+ {
+  "unit": "XDMScript",
+  "decl": "TXDMScript member: function Sub_007060D8(Handle: Integer): TXGroup;",
+  "why": "script handle -> group"
+ },
+ {
+  "unit": "XDMScript",
+  "decl": "TXDMScript member: function Sub_00706090(Handle: Integer): TXGameObject;",
+  "why": "script handle -> game object"
+ },
+ {
+  "unit": "XDMScript",
+  "decl": "TXDMScript member: function Sub_00705D90: Boolean;",
+  "why": "a current player is set"
+ },
+ {
+  "unit": "XDMScript",
+  "decl": "TXDMScript member: function Sub_00705D38: TXPlayer;",
+  "why": "current player"
+ },
+ {
+  "unit": "XDMScript",
+  "decl": "TXDMScript member: function Sub_00705EA4(const PlayerName, GroupName: AnsiString): TXGroup;",
+  "why": "group of a player by names"
+ },
+ {
+  "unit": "XDMScript",
+  "decl": "function Sub_00705944: TXDMScript;",
+  "why": "the script singleton (global 0x905134, created on first use)"
+ },
+ {
+  "unit": "XGameObject",
+  "decl": "TXGameObject member: procedure Sub_007CA2FC(const State: AnsiString);",
+  "why": "called by XDScriptPlayer"
+ },
+ {
+  "unit": "XGameObject",
+  "decl": "TXGameObject member: function Sub_007C7DB8: AnsiString;",
+  "why": "called by XDScriptPlayer"
+ },
+ {
+  "unit": "XGameObject",
+  "decl": "TXGameObject member: function Sub_007C7D48: AnsiString;",
+  "why": "called by XDScriptPlayer"
+ },
+ {
+  "unit": "XGameObject",
+  "decl": "TXGameObject member: procedure Sub_007C7470(const MeshName: AnsiString);",
+  "why": "called by XDScriptPlayer"
+ },
+ {
+  "unit": "XGameObject",
+  "decl": "TXGameObject member: procedure Sub_007C7CBC(const MaterialName: AnsiString);",
+  "why": "called by XDScriptPlayer"
+ },
+ {
+  "unit": "XGroup",
+  "decl": "TXGroup member: function GetPlayer: TObject;",
+  "why": "called by XDScriptPlayer"
+ },
+ {
+  "unit": "XGroup",
+  "decl": "TXGroup member: function Sub_007B03C0: Integer;",
+  "why": "called by XDScriptPlayer"
+ },
+ {
+  "unit": "XGroup",
+  "decl": "TXGroup member: function Sub_007B4F2C: Integer;",
+  "why": "called by XDScriptPlayer"
+ },
+ {
+  "unit": "XGroup",
+  "decl": "TXGroup member: procedure Sub_007B50B8;",
+  "why": "called by XDScriptPlayer"
+ },
+ {
+  "unit": "XGroup",
+  "decl": "TXGroup member: procedure Sub_007B3C28;",
+  "why": "called by XDScriptPlayer"
+ },
+ {
+  "unit": "XGroup",
+  "decl": "TXGroup member: function Sub_007B40C4: TAffineVector;",
+  "why": "called by XDScriptPlayer"
+ },
+ {
+  "unit": "XGroup",
+  "decl": "TXGroup member: function Sub_007B55D0(const A, B: TAffineVector; Radius: Single): Boolean;",
+  "why": "called by XDScriptPlayer"
+ },
+ {
+  "unit": "XGroup",
+  "decl": "TXGroup member: function Sub_007B59F8(const A, B: TAffineVector; Radius: Single; var Res: TAffineVector): Boolean;",
+  "why": "called by XDScriptPlayer"
+ },
+ {
+  "unit": "XGroup",
+  "decl": "TXGroups member: function Sub_007C0104(const Name: AnsiString): TXGroup;",
+  "why": "called by XDScriptPlayer"
+ },
+ {
+  "unit": "XGroupDataViewer",
+  "decl": "TXGroupDataViewer member: procedure Sub_005D8460;",
+  "why": "called by XDScriptPlayer"
+ },
+ {
+  "unit": "XMath",
+  "decl": "function Sub_00510464(Angle: Single): TAffineVector;",
+  "why": "called by XDScriptPlayer"
+ },
+ {
+  "unit": "XMath",
+  "decl": "function Sub_0050DBF0(X, Z: Single): Single;",
+  "why": "called by XDScriptPlayer"
+ },
+ {
+  "unit": "XMath",
+  "decl": "function Sub_005103E0(const A, B: TAffineVector): Single;",
+  "why": "called by XDScriptPlayer"
+ },
+ {
+  "unit": "XMath",
+  "decl": "function Sub_00510324(const Rect; const A, B: TAffineVector): Single;",
+  "why": "Rect: the four corner vectors of an army rectangle (TXArmy+0x0C)"
+ },
+ {
+  "unit": "XMath",
+  "decl": "function Sub_0050DFF8(var X, Y: Single; X1, Y1, X2, Y2, X3, Y3, X4, Y4: Single): Boolean;",
+  "why": "called by XDScriptPlayer"
+ },
+ {
+  "unit": "XObjectCollection",
+  "decl": "TXObjectCollection member: function Sub_00573F58(const BaseName: AnsiString): TObject;",
+  "why": "called by XDScriptPlayer"
+ },
+ {
+  "unit": "XPath",
+  "decl": "TXPath member: procedure Sub_0085C838(A, B, C, D: Integer);",
+  "why": "called by XDScriptPlayer"
+ },
+ {
+  "unit": "XPath",
+  "decl": "TXPath member: procedure Sub_0085D154(A, B, Radius: Integer; var OutY, OutX: Integer);",
+  "why": "called by XDScriptPlayer"
+ },
+ {
+  "unit": "XPath",
+  "decl": "TXPath member: function Sub_0085DDF0: Boolean;",
+  "why": "called by XDScriptPlayer"
+ },
+ {
+  "unit": "XPath",
+  "decl": "TXPath member: procedure Sub_0085F800(List: TAffineVectorList);",
+  "why": "called by XDScriptPlayer"
+ },
+ {
+  "unit": "XPlayer",
+  "decl": "TXArmy member: FName: AnsiString; { 04 }",
+  "why": "called by XDScriptPlayer"
+ },
+ {
+  "unit": "XPlayer",
+  "decl": "TXArmy member: FGroups: TPersistentObjectList; { 08 }",
+  "why": "called by XDScriptPlayer"
+ },
+ {
+  "unit": "XPlayer",
+  "decl": "TXArmy member: FRect: TXStretchQuad; { 0C, four corners }",
+  "why": "called by XDScriptPlayer"
+ },
+ {
+  "unit": "XPlayer",
+  "decl": "TXArmy member: FDirection: TAffineVector; { 6C }",
+  "why": "called by XDScriptPlayer"
+ },
+ {
+  "unit": "XPlayer",
+  "decl": "TXArmy member: FFrontCenter: TAffineVector; { 84 }",
+  "why": "called by XDScriptPlayer"
+ },
+ {
+  "unit": "XPlayer",
+  "decl": "TXArmy member: FStretchPos: TAffineVector; { 90 }",
+  "why": "called by XDScriptPlayer"
+ },
+ {
+  "unit": "XPlayer",
+  "decl": "TXArmy member: FValues: TXStateMachineStack; { 9C }",
+  "why": "called by XDScriptPlayer"
+ },
+ {
+  "unit": "XPlayer",
+  "decl": "TXArmy member: FTag: AnsiString; { A4 }",
+  "why": "called by XDScriptPlayer"
+ },
+ {
+  "unit": "XPlayer",
+  "decl": "TXArmy member: function Sub_00789CDC: TAffineVector;",
+  "why": "army position"
+ },
+ {
+  "unit": "XPlayer",
+  "decl": "TXArmies member: function Sub_0078A03C(Index: Integer): TXArmy;",
+  "why": "called by XDScriptPlayer"
+ },
+ {
+  "unit": "XPlayer",
+  "decl": "TXArmies member: function Sub_0078A374: Integer;",
+  "why": "called by XDScriptPlayer"
+ },
+ {
+  "unit": "XPlayer",
+  "decl": "TXArmies member: function Sub_0078A3C8(ArmyIndex: Integer): Integer;",
+  "why": "called by XDScriptPlayer"
+ },
+ {
+  "unit": "XPlayer",
+  "decl": "TXArmies member: function Sub_0078A3F4(ArmyIndex, GroupIndex: Integer): TXGroup;",
+  "why": "called by XDScriptPlayer"
+ },
+ {
+  "unit": "XPlayer",
+  "decl": "TXArmies member: procedure Sub_0078A43C;",
+  "why": "called by XDScriptPlayer"
+ },
+ {
+  "unit": "XPlayer",
+  "decl": "TXArmies member: procedure Sub_0078AC34;",
+  "why": "called by XDScriptPlayer"
+ },
+ {
+  "unit": "XPlayer",
+  "decl": "TXArmies member: procedure Sub_0078AC04(UseDirection: Boolean);",
+  "why": "called by XDScriptPlayer"
+ },
+ {
+  "unit": "XPlayer",
+  "decl": "TXArmies member: procedure Sub_0078B8A8(ArmyIndex: Integer; UseDirection: Boolean);",
+  "why": "called by XDScriptPlayer"
+ },
+ {
+  "unit": "XPlayer",
+  "decl": "TXArmies member: function Sub_0078C578(ArmyIndex: Integer; ToPlayer: TXPlayer; ToArmyIndex: Integer): Single;",
+  "why": "called by XDScriptPlayer"
+ },
+ {
+  "unit": "XPlayer",
+  "decl": "TXArmies member: function Sub_0078CF48(ToPlayer: TXPlayer; ArmyIndex, ToArmyIndex: Integer; Fov: Single): Byte;",
+  "why": "called by XDScriptPlayer"
+ },
+ {
+  "unit": "XPlayer",
+  "decl": "TXArmies member: function Sub_0078D138(ArmyIndex: Integer; Group: TXGroup; Fov: Single): Byte;",
+  "why": "called by XDScriptPlayer"
+ },
+ {
+  "unit": "XPlayer",
+  "decl": "TXArmies member: function Sub_0078A37C(const Name: AnsiString): Integer;",
+  "why": "called by XDScriptPlayer"
+ },
+ {
+  "unit": "XPlayer",
+  "decl": "TXArmies member: function Sub_0078D494(ArmyIndex: Integer; ToPlayer: TXPlayer; ToArmyIndex: Integer): Boolean;",
+  "why": "called by XDScriptPlayer"
+ },
+ {
+  "unit": "XPlayer",
+  "decl": "TXArmies member: procedure Sub_0078D5C8;",
+  "why": "called by XDScriptPlayer"
+ },
+ {
+  "unit": "XPlayer",
+  "decl": "TXArmies member: function Sub_0078D808: Boolean;",
+  "why": "called by XDScriptPlayer"
+ },
+ {
+  "unit": "XPlayer",
+  "decl": "TXArmies member: function Sub_0078CE5C(ArmyIndex: Integer; ToPlayer: TXPlayer; ToArmyIndex: Integer): Single;",
+  "why": "called by XDScriptPlayer"
+ },
+ {
+  "unit": "XPlayer",
+  "decl": "TXArmies member: procedure Sub_0078A304(Index: Integer);",
+  "why": "called by XDScriptPlayer"
+ },
+ {
+  "unit": "XPlayer",
+  "decl": "TXArmies member: procedure Sub_0078A27C;",
+  "why": "called by XDScriptPlayer"
+ },
+ {
+  "unit": "XPlayer",
+  "decl": "TXArmies member: procedure Sub_0078C694(ArmyIndex: Integer; ToPlayer: TXPlayer; ToArmyIndex: Integer; var Dist: Single; var Dir: TAffineVector);",
+  "why": "called by XDScriptPlayer"
+ },
+ {
+  "unit": "XPlayer",
+  "decl": "TXArmies member: function Sub_0078C60C(ArmyIndex, EnemyArmyIndex: Integer): Single;",
+  "why": "called by XDScriptPlayer"
+ },
+ {
+  "unit": "XPlayer",
+  "decl": "TXArmies member: function Sub_0078D2A4(ArmyIndex, EnemyArmyIndex: Integer; Fov: Single): Byte;",
+  "why": "called by XDScriptPlayer"
+ },
+ {
+  "unit": "XPlayer",
+  "decl": "TXArmies member: function Sub_0078D52C(ArmyIndex, EnemyArmyIndex: Integer): Boolean;",
+  "why": "called by XDScriptPlayer"
+ },
+ {
+  "unit": "XPlayer",
+  "decl": "TXArmies member: function Sub_0078CED4(ArmyIndex, EnemyArmyIndex: Integer): Single;",
+  "why": "called by XDScriptPlayer"
+ },
+ {
+  "unit": "XPlayer",
+  "decl": "TXArmies member: procedure Sub_0078C888(ArmyIndex, EnemyArmyIndex: Integer; var Dist: Single; var Dir: TAffineVector);",
+  "why": "called by XDScriptPlayer"
+ },
+ {
+  "unit": "XPlayer",
+  "decl": "TXArmies member: procedure Sub_0078CA78(ArmyIndex: Integer; ToPlayer: TXPlayer; ToArmyIndex: Integer; var Dist: Single; var Dir: TAffineVector);",
+  "why": "called by XDScriptPlayer"
+ },
+ {
+  "unit": "XPlayer",
+  "decl": "TXArmies member: procedure Sub_0078CC6C(ArmyIndex, EnemyArmyIndex: Integer; var Dist: Single; var Dir: TAffineVector);",
+  "why": "called by XDScriptPlayer"
+ },
+ {
+  "unit": "XPlayer",
+  "decl": "TXArmies member: function Sub_0078C510(ArmyIndex: Integer; X, Z: Single): Single;",
+  "why": "called by XDScriptPlayer"
+ },
+ {
+  "unit": "XPlayer",
+  "decl": "TXProgressSection member: FInterval: Integer; { 04 }",
+  "why": "called by XDScriptPlayer"
+ },
+ {
+  "unit": "XPlayer",
+  "decl": "TXProgressSection member: function Sub_0078DBD4: Integer;",
+  "why": "called by XDScriptPlayer"
+ },
+ {
+  "unit": "XPlayer",
+  "decl": "TXProgressSection member: procedure Sub_0078D890(const FuncName: AnsiString);",
+  "why": "called by XDScriptPlayer"
+ },
+ {
+  "unit": "XPlayer",
+  "decl": "TXProgressSection member: function Sub_0078D868: AnsiString;",
+  "why": "called by XDScriptPlayer"
+ },
+ {
+  "unit": "XPlayer",
+  "decl": "TXProgressSection member: function Sub_0078D830(Index: Integer): TObject;",
+  "why": "called by XDScriptPlayer"
+ },
+ {
+  "unit": "XPlayer",
+  "decl": "TXProgressPartition member: FSectionMax: Integer; { 20 }",
+  "why": "called by XDScriptPlayer"
+ },
+ {
+  "unit": "XPlayer",
+  "decl": "TXProgressPartition member: function Sub_0078DEF8: Integer;",
+  "why": "called by XDScriptPlayer"
+ },
+ {
+  "unit": "XPlayer",
+  "decl": "TXProgressPartition member: function Sub_0078DDFC(Index: Integer): TXProgressSection;",
+  "why": "called by XDScriptPlayer"
+ },
+ {
+  "unit": "XPlayer",
+  "decl": "TXProgressPartition member: function Sub_0078DE6C(Interval: Integer): Integer;",
+  "why": "called by XDScriptPlayer"
+ },
+ {
+  "unit": "XPlayer",
+  "decl": "TXProgressPartition member: function Sub_0078DD40(Interval: Integer): Integer;",
+  "why": "called by XDScriptPlayer"
+ },
+ {
+  "unit": "XPlayer",
+  "decl": "TXPlayer member: FRace: TXRace; { 08 }",
+  "why": "called by XDScriptPlayer"
+ },
+ {
+  "unit": "XPlayer",
+  "decl": "TXPlayer member: FName: AnsiString; { 0C }",
+  "why": "called by XDScriptPlayer"
+ },
+ {
+  "unit": "XPlayer",
+  "decl": "TXPlayer member: FProgress: TXProgressPartition; { 18 }",
+  "why": "called by XDScriptPlayer"
+ },
+ {
+  "unit": "XPlayer",
+  "decl": "TXPlayer member: FControlMode: Byte; { 1C }",
+  "why": "called by XDScriptPlayer"
+ },
+ {
+  "unit": "XPlayer",
+  "decl": "TXPlayer member: FStateMachine: TXStateMachine; { 24 }",
+  "why": "called by XDScriptPlayer"
+ },
+ {
+  "unit": "XPlayer",
+  "decl": "TXPlayer member: FGlobalStateMachineEnabled: Boolean; { 2C }",
+  "why": "called by XDScriptPlayer"
+ },
+ {
+  "unit": "XPlayer",
+  "decl": "TXPlayer member: FGroups: TXGroups; { 30 }",
+  "why": "called by XDScriptPlayer"
+ },
+ {
+  "unit": "XPlayer",
+  "decl": "TXPlayer member: FEnabled: Boolean; { 44 }",
+  "why": "called by XDScriptPlayer"
+ },
+ {
+  "unit": "XPlayer",
+  "decl": "TXPlayer member: FStretchGroups: TXStretchGroupCollection; { 48 }",
+  "why": "called by XDScriptPlayer"
+ },
+ {
+  "unit": "XPlayer",
+  "decl": "TXPlayer member: FFirstCube: Integer; { 50 }",
+  "why": "called by XDScriptPlayer"
+ },
+ {
+  "unit": "XPlayer",
+  "decl": "TXPlayer member: FSecondCube: Integer; { 54 }",
+  "why": "called by XDScriptPlayer"
+ },
+ {
+  "unit": "XPlayer",
+  "decl": "TXPlayer member: FGlobalBeforeSaveState: AnsiString; { 58 }",
+  "why": "called by XDScriptPlayer"
+ },
+ {
+  "unit": "XPlayer",
+  "decl": "TXPlayer member: FGlobalAfterLoadState: AnsiString; { 5C }",
+  "why": "called by XDScriptPlayer"
+ },
+ {
+  "unit": "XPlayer",
+  "decl": "TXPlayer member: FGroupsBeforeSaveState: AnsiString; { 60 }",
+  "why": "called by XDScriptPlayer"
+ },
+ {
+  "unit": "XPlayer",
+  "decl": "TXPlayer member: FGroupsAfterLoadState: AnsiString; { 64 }",
+  "why": "called by XDScriptPlayer"
+ },
+ {
+  "unit": "XPlayer",
+  "decl": "TXPlayer member: FArmies: TXArmies; { 68 }",
+  "why": "called by XDScriptPlayer"
+ },
+ {
+  "unit": "XPlayer",
+  "decl": "TXPlayer member: FEnemyArmies: TXArmies; { 6C }",
+  "why": "called by XDScriptPlayer"
+ },
+ {
+  "unit": "XPlayer",
+  "decl": "TXPlayer member: FStatic: Boolean; { 7C }",
+  "why": "called by XDScriptPlayer"
+ },
+ {
+  "unit": "XPlayer",
+  "decl": "TXPlayer member: FProgressOnLan: Boolean; { 7D }",
+  "why": "called by XDScriptPlayer"
+ },
+ {
+  "unit": "XPlayer",
+  "decl": "TXPlayer member: FProgressOnEdit: Boolean; { 7E }",
+  "why": "called by XDScriptPlayer"
+ },
+ {
+  "unit": "XPlayer",
+  "decl": "TXPlayer member: FProgressOnce: Boolean; { 7F }",
+  "why": "called by XDScriptPlayer"
+ },
+ {
+  "unit": "XPlayer",
+  "decl": "TXPlayer member: function Sub_0078E2F8: Boolean;",
+  "why": "called by XDScriptPlayer"
+ },
+ {
+  "unit": "XPlayer",
+  "decl": "TXPlayer member: procedure Sub_0078E444(Mode: Byte);",
+  "why": "called by XDScriptPlayer"
+ },
+ {
+  "unit": "XPlayer",
+  "decl": "TXPlayer member: function Sub_0078EDEC: Integer;",
+  "why": "called by XDScriptPlayer"
+ },
+ {
+  "unit": "XPlayer",
+  "decl": "TXPlayer member: function Sub_0078E3E8(Index: Integer): TXGameObject;",
+  "why": "called by XDScriptPlayer"
+ },
+ {
+  "unit": "XPlayer",
+  "decl": "TXPlayer member: function Sub_0078EC3C(const RaceName, BaseName: AnsiString; const Position: TAffineVector; A5, A6, A7, A8, A9, A10, A11: Integer): TXGameObject;",
+  "why": "called by XDScriptPlayer"
+ },
+ {
+  "unit": "XPlayer",
+  "decl": "TXPlayer member: function Sub_0078E2B0: Integer;",
+  "why": "called by XDScriptPlayer"
+ },
+ {
+  "unit": "XPlayer",
+  "decl": "TXPlayer member: procedure Sub_0078E320(Race: TXRace);",
+  "why": "called by XDScriptPlayer"
+ },
+ {
+  "unit": "XPlayer",
+  "decl": "TXPlayer member: function Sub_0078EBD8(Other: TXPlayer): Boolean;",
+  "why": "called by XDScriptPlayer"
+ },
+ {
+  "unit": "XPlayer",
+  "decl": "TXPlayer member: function Sub_0078EB78(Other: TXPlayer): Boolean;",
+  "why": "called by XDScriptPlayer"
+ },
+ {
+  "unit": "XPlayer",
+  "decl": "TXPlayer member: function Sub_0078EBD0: Integer;",
+  "why": "called by XDScriptPlayer"
+ },
+ {
+  "unit": "XPlayer",
+  "decl": "TXPlayer member: function Sub_0078E3A8(Index: Integer): TXPlayer;",
+  "why": "called by XDScriptPlayer"
+ },
+ {
+  "unit": "XPlayer",
+  "decl": "TXPlayer member: function Sub_0078EB70: Integer;",
+  "why": "called by XDScriptPlayer"
+ },
+ {
+  "unit": "XPlayer",
+  "decl": "TXPlayer member: function Sub_0078E380(Index: Integer): TXPlayer;",
+  "why": "called by XDScriptPlayer"
+ },
+ {
+  "unit": "XPlayer",
+  "decl": "TXPlayer member: procedure Sub_0078EE74;",
+  "why": "called by XDScriptPlayer"
+ },
+ {
+  "unit": "XPlayer",
+  "decl": "TXPlayer member: function Sub_0078E2BC: Single;",
+  "why": "called by XDScriptPlayer"
+ },
+ {
+  "unit": "XPlayer",
+  "decl": "TXPlayer member: procedure Sub_0078F770(ToPlayer: TXPlayer);",
+  "why": "called by XDScriptPlayer"
+ },
+ {
+  "unit": "XPlayer",
+  "decl": "TXPlayer member: procedure Sub_0078EBA4(Enemy: TXPlayer);",
+  "why": "called by XDScriptPlayer"
+ },
+ {
+  "unit": "XPlayer",
+  "decl": "TXPlayer member: procedure Sub_0078EB44(Friend: TXPlayer);",
+  "why": "called by XDScriptPlayer"
+ },
+ {
+  "unit": "XPlayer",
+  "decl": "TXPlayer member: procedure Sub_0078EBC4(Enemy: TXPlayer);",
+  "why": "called by XDScriptPlayer"
+ },
+ {
+  "unit": "XPlayer",
+  "decl": "TXPlayer member: procedure Sub_0078EB64(Friend: TXPlayer);",
+  "why": "called by XDScriptPlayer"
+ },
+ {
+  "unit": "XPlayer",
+  "decl": "TXPlayer member: procedure Sub_0078EB98;",
+  "why": "called by XDScriptPlayer"
+ },
+ {
+  "unit": "XPlayer",
+  "decl": "TXPlayer member: procedure Sub_0078EB38;",
+  "why": "called by XDScriptPlayer"
+ },
+ {
+  "unit": "XPlayer",
+  "decl": "TXPlayer member: function Sub_0078E3F4(const Name: AnsiString): TXGameObject;",
+  "why": "called by XDScriptPlayer"
+ },
+ {
+  "unit": "XPlayer",
+  "decl": "TXPlayer member: procedure Sub_0078EDBC;",
+  "why": "called by XDScriptPlayer"
+ },
+ {
+  "unit": "XPlayer",
+  "decl": "TXPlayer member: function Sub_0078E460: Boolean;",
+  "why": "called by XDScriptPlayer"
+ },
+ {
+  "unit": "XPlayer",
+  "decl": "TXPlayer member: procedure Sub_0078E450(Value: Boolean);",
+  "why": "called by XDScriptPlayer"
+ },
+ {
+  "unit": "XPlayer",
+  "decl": "TXPlayer member: function Sub_0078E468: Integer;",
+  "why": "called by XDScriptPlayer"
+ },
+ {
+  "unit": "XPlayer",
+  "decl": "TXPlayer member: procedure Sub_0078E458(Value: Integer);",
+  "why": "called by XDScriptPlayer"
+ },
+ {
+  "unit": "XPlayer",
+  "decl": "TXPlayers member: FLogicLines: TXStretchLogicLinesCollection; { 48 }",
+  "why": "called by XDScriptPlayer"
+ },
+ {
+  "unit": "XPlayer",
+  "decl": "TXPlayers member: FFrmClassicDefence: TXFormationLogicBase; { 4C }",
+  "why": "called by XDScriptPlayer"
+ },
+ {
+  "unit": "XPlayer",
+  "decl": "TXPlayers member: FFrmClassicAttack: TXFormationLogicBase; { 50 }",
+  "why": "called by XDScriptPlayer"
+ },
+ {
+  "unit": "XPlayer",
+  "decl": "TXPlayers member: FFrmDeepDefence: TXFormationLogicBase; { 54 }",
+  "why": "called by XDScriptPlayer"
+ },
+ {
+  "unit": "XPlayer",
+  "decl": "TXPlayers member: FFrmDeepAttack: TXFormationLogicBase; { 58 }",
+  "why": "called by XDScriptPlayer"
+ },
+ {
+  "unit": "XPlayer",
+  "decl": "TXPlayers member: FFrmRightFlankDefence: TXFormationLogicBase; { 5C }",
+  "why": "called by XDScriptPlayer"
+ },
+ {
+  "unit": "XPlayer",
+  "decl": "TXPlayers member: FFrmRightFlankAttack: TXFormationLogicBase; { 60 }",
+  "why": "called by XDScriptPlayer"
+ },
+ {
+  "unit": "XPlayer",
+  "decl": "TXPlayers member: FFrmLeftFlankDefence: TXFormationLogicBase; { 64 }",
+  "why": "called by XDScriptPlayer"
+ },
+ {
+  "unit": "XPlayer",
+  "decl": "TXPlayers member: FFrmLeftFlankAttack: TXFormationLogicBase; { 68 }",
+  "why": "called by XDScriptPlayer"
+ },
+ {
+  "unit": "XPlayer",
+  "decl": "TXPlayers member: FFrmAntiCover: TXFormationLogicBase; { 6C }",
+  "why": "called by XDScriptPlayer"
+ },
+ {
+  "unit": "XPlayer",
+  "decl": "TXPlayers member: FFrmLine: TXFormationLogicBase; { 70 }",
+  "why": "called by XDScriptPlayer"
+ },
+ {
+  "unit": "XPlayer",
+  "decl": "TXPlayers member: FFrmPoint: TXFormationLogicPoint; { 74 }",
+  "why": "called by XDScriptPlayer"
+ },
+ {
+  "unit": "XPlayer",
+  "decl": "TXPlayers member: FFrmPointDot: TXFormationLogicBase; { 78 }",
+  "why": "called by XDScriptPlayer"
+ },
+ {
+  "unit": "XPlayer",
+  "decl": "TXPlayers member: FFrmRotate: TXFormationLogicRotate; { 7C }",
+  "why": "called by XDScriptPlayer"
+ },
+ {
+  "unit": "XPlayer",
+  "decl": "TXPlayers member: FInitialArmyDist: Single; { 80 }",
+  "why": "called by XDScriptPlayer"
+ },
+ {
+  "unit": "XPlayer",
+  "decl": "TXPlayers member: FDistKoef: Single; { 84 }",
+  "why": "called by XDScriptPlayer"
+ },
+ {
+  "unit": "XPlayer",
+  "decl": "TXPlayers member: FPerformance: Double; { 90 }",
+  "why": "called by XDScriptPlayer"
+ },
+ {
+  "unit": "XPlayer",
+  "decl": "TXPlayers member: FProgressMaxDisabled: Boolean; { AC }",
+  "why": "called by XDScriptPlayer"
+ },
+ {
+  "unit": "XPlayer",
+  "decl": "TXPlayers member: function Sub_0078F90C(const Name: AnsiString): TXPlayer;",
+  "why": "called by XDScriptPlayer"
+ },
+ {
+  "unit": "XPlayer",
+  "decl": "TXPlayers member: function Sub_0078F8E4(Index: Integer): TXPlayer;",
+  "why": "called by XDScriptPlayer"
+ },
+ {
+  "unit": "XPlayer",
+  "decl": "TXPlayers member: function Sub_0078FFF4: Integer;",
+  "why": "called by XDScriptPlayer"
+ },
+ {
+  "unit": "XPlayer",
+  "decl": "TXPlayers member: function Sub_0078FE38: TXPlayer;",
+  "why": "called by XDScriptPlayer"
+ },
+ {
+  "unit": "XPlayer",
+  "decl": "TXPlayers member: function Sub_0078FE5C: TXPlayer;",
+  "why": "called by XDScriptPlayer"
+ },
+ {
+  "unit": "XPlayer",
+  "decl": "TXPlayers member: function Sub_0078FE84(Index: Integer): TXPlayer;",
+  "why": "called by XDScriptPlayer"
+ },
+ {
+  "unit": "XPlayer",
+  "decl": "TXPlayers member: procedure Sub_0078FE14(Index1, Index2: Integer);",
+  "why": "called by XDScriptPlayer"
+ },
+ {
+  "unit": "XPlayer",
+  "decl": "TXPlayers member: procedure Sub_0078FFB0;",
+  "why": "called by XDScriptPlayer"
+ },
+ {
+  "unit": "XPlayer",
+  "decl": "TXPlayers member: procedure Sub_0078FF98(Player: TXPlayer);",
+  "why": "called by XDScriptPlayer"
+ },
+ {
+  "unit": "XPlayer",
+  "decl": "TXPlayers member: function Sub_0078FAC8: Boolean;",
+  "why": "called by XDScriptPlayer"
+ },
+ {
+  "unit": "XPlayer",
+  "decl": "TXPlayers member: procedure Sub_0078FAB8(Value: Boolean);",
+  "why": "called by XDScriptPlayer"
+ },
+ {
+  "unit": "XPlayer",
+  "decl": "TXPlayers member: function Sub_0078FAD4: TThreadPriority;",
+  "why": "called by XDScriptPlayer"
+ },
+ {
+  "unit": "XPlayer",
+  "decl": "TXPlayers member: procedure Sub_0078FAEC(Value: TThreadPriority);",
+  "why": "called by XDScriptPlayer"
+ },
+ {
+  "unit": "XPlayer",
+  "decl": "var ProgressSectionMax: Integer;",
+  "why": "initialized global 0x8FA5A0 (reached through 0x8FC5EC): default progress section maximum"
+ },
+ {
+  "unit": "XProject",
+  "decl": "TXRenderTree member: FGroupDataViewer: TObject; { E8 TXGroupDataViewer }",
+  "why": "called by XDScriptPlayer"
+ },
+ {
+  "unit": "XProject",
+  "decl": "TXProject member: FMap: TXMap; { 5C }",
+  "why": "called by XDScriptPlayer"
+ },
+ {
+  "unit": "XProject",
+  "decl": "TXProject member: FPlayers: TXPlayers; { 60 }",
+  "why": "called by XDScriptPlayer"
+ },
+ {
+  "unit": "XProject",
+  "decl": "TXProject member: FGameManager: TXGameManager; { 68 }",
+  "why": "called by XDScriptPlayer"
+ },
+ {
+  "unit": "XProject",
+  "decl": "TXProject member: FWallConstructor: TXWallConstructor; { 168 }",
+  "why": "called by XDScriptPlayer"
+ },
+ {
+  "unit": "XProject",
+  "decl": "TXProject member: function GetRaces: TXRaces;",
+  "why": "called by XDScriptPlayer"
+ },
+ {
+  "unit": "XProject",
+  "decl": "TXProject member: function GetRenderTree: TXRenderTree;",
+  "why": "called by XDScriptPlayer"
+ },
+ {
+  "unit": "XRace",
+  "decl": "TXRace member: FTag: Integer; { 0C }",
+  "why": "called by XDScriptPlayer"
+ },
+ {
+  "unit": "XRace",
+  "decl": "TXRace member: FName: AnsiString; { 10 }",
+  "why": "called by XDScriptPlayer"
+ },
+ {
+  "unit": "XRace",
+  "decl": "TXRace member: FObjects: TXObjectCollection; { 34 }",
+  "why": "called by XDScriptPlayer"
+ },
+ {
+  "unit": "XRace",
+  "decl": "TXRaces member: function Sub_00572DF0(const Name: AnsiString): TXRace;",
+  "why": "called by XDScriptPlayer"
+ },
+ {
+  "unit": "XRace",
+  "decl": "TXRaces member: function Sub_00572DD4(Tag: Integer): TXRace;",
+  "why": "called by XDScriptPlayer"
+ },
+ {
+  "unit": "XRace",
+  "decl": "TXRaces member: function Sub_00572DDC(Index: Integer): TXRace;",
+  "why": "called by XDScriptPlayer"
+ },
+ {
+  "unit": "XStateMachine",
+  "decl": "TXStateMachine member: procedure Sub_00863FD0(const Key, Value: AnsiString);",
+  "why": "called by XDScriptPlayer"
+ },
+ {
+  "unit": "XStateMachine",
+  "decl": "TXStateMachine member: function Sub_00863FB4(const Key: AnsiString): AnsiString;",
+  "why": "called by XDScriptPlayer"
+ },
+ {
+  "unit": "XStateMachine",
+  "decl": "TXStateMachine member: procedure Sub_008640F4(const Key: AnsiString; Value: Integer);",
+  "why": "called by XDScriptPlayer"
+ },
+ {
+  "unit": "XStateMachine",
+  "decl": "TXStateMachine member: function Sub_0086409C(const Key: AnsiString): Integer;",
+  "why": "called by XDScriptPlayer"
+ },
+ {
+  "unit": "XStateMachine",
+  "decl": "TXStateMachine member: procedure Sub_00864040(const Key: AnsiString; Value: Single);",
+  "why": "called by XDScriptPlayer"
+ },
+ {
+  "unit": "XStateMachine",
+  "decl": "TXStateMachine member: function Sub_00863FDC(const Key: AnsiString): Single;",
+  "why": "called by XDScriptPlayer"
+ },
+ {
+  "unit": "XStateMachine",
+  "decl": "TXStateMachine member: function Sub_0086414C(const Key: AnsiString): Boolean;",
+  "why": "called by XDScriptPlayer"
+ },
+ {
+  "unit": "XStateMachine",
+  "decl": "TXStateMachine member: procedure Sub_008641D8(const Key: AnsiString; Value: Boolean);",
+  "why": "called by XDScriptPlayer"
+ },
+ {
+  "unit": "XStateMachine",
+  "decl": "TXStateMachine member: procedure Sub_0086422C(Index: Integer; const Value: AnsiString);",
+  "why": "called by XDScriptPlayer"
+ },
+ {
+  "unit": "XStateMachine",
+  "decl": "TXStateMachine member: function Sub_00864210(Index: Integer): AnsiString;",
+  "why": "called by XDScriptPlayer"
+ },
+ {
+  "unit": "XStateMachine",
+  "decl": "TXStateMachine member: function Sub_008642F8(Index: Integer): Integer;",
+  "why": "called by XDScriptPlayer"
+ },
+ {
+  "unit": "XStateMachine",
+  "decl": "TXStateMachine member: procedure Sub_00864350(Index: Integer; Value: Integer);",
+  "why": "called by XDScriptPlayer"
+ },
+ {
+  "unit": "XStateMachine",
+  "decl": "TXStateMachine member: function Sub_00864238(Index: Integer): Single;",
+  "why": "called by XDScriptPlayer"
+ },
+ {
+  "unit": "XStateMachine",
+  "decl": "TXStateMachine member: procedure Sub_0086429C(Index: Integer; Value: Single);",
+  "why": "called by XDScriptPlayer"
+ },
+ {
+  "unit": "XStateMachine",
+  "decl": "TXStateMachine member: function Sub_008643A8(Index: Integer): Boolean;",
+  "why": "called by XDScriptPlayer"
+ },
+ {
+  "unit": "XStateMachine",
+  "decl": "TXStateMachine member: procedure Sub_0086444C(Index: Integer; Value: Boolean);",
+  "why": "called by XDScriptPlayer"
+ },
+ {
+  "unit": "XStateMachine",
+  "decl": "TXStateMachine member: procedure Sub_008638E0(const State: AnsiString);",
+  "why": "called by XDScriptPlayer"
+ },
+ {
+  "unit": "XStateMachine",
+  "decl": "TXStateMachineStack member: function Sub_008653E4(const Key: AnsiString): AnsiString;",
+  "why": "called by XDScriptPlayer"
+ },
+ {
+  "unit": "XStateMachine",
+  "decl": "TXStateMachineStack member: procedure Sub_00865458(const Key, Value: AnsiString);",
+  "why": "called by XDScriptPlayer"
+ },
+ {
+  "unit": "XStateMachine",
+  "decl": "TXStateMachineStack member: procedure Sub_00865418(Index: Integer; const Value: AnsiString);",
+  "why": "called by XDScriptPlayer"
+ },
+ {
+  "unit": "XStateMachine",
+  "decl": "TXStateMachineStack member: function Sub_008653AC(Index: Integer): AnsiString;",
+  "why": "called by XDScriptPlayer"
+ },
+ {
+  "unit": "XStateMachine",
+  "decl": "TXStateMachineStack member: function Sub_00866100(Index: Integer): Boolean;",
+  "why": "called by XDScriptPlayer"
+ },
+ {
+  "unit": "XStateMachine",
+  "decl": "TXStateMachineStack member: function Sub_008660E8(const Key: AnsiString): Boolean;",
+  "why": "called by XDScriptPlayer"
+ },
+ {
+  "unit": "XStateMachine",
+  "decl": "TXStateMachineStack member: function Sub_00865328: Integer;",
+  "why": "called by XDScriptPlayer"
+ },
+ {
+  "unit": "XStateMachine",
+  "decl": "TXStateMachineStack member: function Sub_00865374(Index: Integer): AnsiString;",
+  "why": "called by XDScriptPlayer"
+ },
+ {
+  "unit": "XStretchBrush",
+  "decl": "TXStretchLogicBase member: procedure Process(G: TXStretchGroupCollection);",
+  "why": "called by XDScriptPlayer"
+ },
+ {
+  "unit": "XStretchBrush",
+  "decl": "TXStretchGroupCollection member: procedure Sub_0079ADDC(A: TXGroup);",
+  "why": "called by XDScriptPlayer"
+ },
+ {
+  "unit": "XStretchBrush",
+  "decl": "TXStretchGroupCollection member: procedure Sub_0079AEA8;",
+  "why": "called by XDScriptPlayer"
+ },
+ {
+  "unit": "XStretchBrush",
+  "decl": "TXStretchGroupCollection member: function Sub_0079AF38(A: Integer): TXGroup;",
+  "why": "called by XDScriptPlayer"
+ },
+ {
+  "unit": "XStretchBrush",
+  "decl": "TXStretchGroupCollection member: function Sub_0079AF6C: Integer;",
+  "why": "called by XDScriptPlayer"
+ },
+ {
+  "unit": "XStretchBrush",
+  "decl": "TXStretchGroupCollection member: function Sub_0079AFAC: Integer;",
+  "why": "called by XDScriptPlayer"
+ },
+ {
+  "unit": "XStretchBrush",
+  "decl": "TXStretchGroupCollection member: procedure Sub_0079AFBC(Count: Integer);",
+  "why": "called by XDScriptPlayer"
+ },
+ {
+  "unit": "XStretchBrush",
+  "decl": "TXStretchGroupCollection member: procedure Sub_0079AFF4(A: Integer; B: Integer);",
+  "why": "called by XDScriptPlayer"
+ },
+ {
+  "unit": "XStretchBrush",
+  "decl": "TXStretchGroupCollection member: function Sub_0079B014(X: TXGroup): Integer;",
+  "why": "called by XDScriptPlayer"
+ },
+ {
+  "unit": "XStretchBrush",
+  "decl": "TXStretchGroupCollection member: function Sub_0079B1E0(V: Single): Single;",
+  "why": "called by XDScriptPlayer"
+ },
+ {
+  "unit": "XStretchBrush",
+  "decl": "TXStretchGroupCollection member: function Sub_0079B24C(V: Single): Single;",
+  "why": "called by XDScriptPlayer"
+ },
+ {
+  "unit": "XStretchBrush",
+  "decl": "TXStretchLogicLinesCollection member: function Sub_0079ABD4: Single;",
+  "why": "called by XDScriptPlayer"
+ },
+ {
+  "unit": "XStretchBrush",
+  "decl": "TXStretchLogicLinesCollection member: procedure Sub_0079ABE4(V: Single);",
+  "why": "called by XDScriptPlayer"
+ },
+ {
+  "unit": "XStretchBrush",
+  "decl": "TXFormationLogicRotate member: procedure Sub_007A1BB0(P: TXStretchGroupCollection; B: Boolean);",
+  "why": "called by XDScriptPlayer"
+ },
+ {
+  "unit": "XWorld",
+  "decl": "TXWorld member: procedure Sub_007D9374(const V: TAffineVector; var Cell: TPoint);",
+  "why": "called by XDScriptPlayer"
+ },
+ {
+  "unit": "XWorld",
+  "decl": "TXWorld member: procedure Sub_007D75B8;",
+  "why": "called by XDScriptPlayer"
+ },
+ {
+  "unit": "XGroup",
+  "decl": "TXGroup fields FPosition, FField0819 (E4), FField0820 (F4), FField0821 (F8), FField0822 (E8), FStretchWallMode, FArmyIndex public",
+  "why": "read/written directly by XDScriptPlayer"
+ },
+ {
+  "unit": "XStretchBrush",
+  "decl": "TXStretchGroupCollection fields Completed, Member0004, FField0824, Member1138, Member1139, Member1241, Center; TXStretchLogicBase/TXFormationLogicBase fields FMinDistance, FDirection, FUseDirection, FPosition, FCollisionInterface, FMaxWidth; TXFormationLogicPoint FMinDistance/FMaxDistance/FMaxAngle; TXFormationLogicRotate fields; TXStretchLogicLinesCollection FStartPoint, FEndPoint, FField1014, FField1015 public (as in port/game/XStretchBrush.pas)",
+  "why": "read/written directly by XDScriptPlayer"
+ },
+ {
+  "unit": "XMap",
+  "decl": "TXMap fields FWorld, FWidth, FHeight public",
+  "why": "read/written directly by XDScriptPlayer"
+ },
+ {
+  "unit": "XWorld",
+  "decl": "TXWorld fields FField0309 (24, track points), FPathGridDirty public",
+  "why": "read/written directly by XDScriptPlayer"
+ },
+ {
+  "unit": "XPath",
+  "decl": "TXPath fields FStart, FGoal public",
+  "why": "read/written directly by XDScriptPlayer"
+ },
+ {
+  "unit": "XCollisionMask",
+  "decl": "TXCollisionInterface fields FWorld, FPath public",
+  "why": "read/written directly by XDScriptPlayer"
+ },
+ {
+  "unit": "OSWPersistentClasses",
+  "decl": "TPersistentObjectList.FCount public (read directly at +0x0C by the game)",
+  "why": "read/written directly by XDScriptPlayer"
+ },
+ {
+  "unit": "OSWVectorLists",
+  "decl": "TBaseList.FCount public (read directly at +0x08 by the game)",
+  "why": "read/written directly by XDScriptPlayer"
+ },
+ {
+  "unit": "OSWScene",
+  "decl": "TOSWBaseSceneObject.FPosition public (TXGameObject+0x44)",
+  "why": "read/written directly by XDScriptPlayer"
+ }
+]

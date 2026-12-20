@@ -1,0 +1,27 @@
+[
+ {
+  "unit": "OSWMisc",
+  "decl": "procedure Sub_00890844(AComponent, ACadencer: TComponent);",
+  "why": "cadence removal notice 0x890844: calls AComponent.Notification(ACadencer, opRemove) through VMT+$10; used by TOSWCadencer.Sub_0050ABEC (unsubscribe) and SetScene"
+ },
+ {
+  "unit": "OSWMisc",
+  "decl": "procedure TOSWCadenceAbleComponent.Sub_00890850(const ProgressTime: TProgressTimes); virtual;",
+  "why": "VMT slot 12 (+$30, progress) called for every subscribed component by TOSWCadencer.Sub_0050B090; must be public (called from another unit); the decl has it as protected dep_00890850 without the parameter"
+ },
+ {
+  "unit": "OSWMisc",
+  "decl": "procedure TOSWCadenceAbleComponent.Notification(AComponent: TComponent; Operation: TOperation); override;",
+  "why": "0x890834 (opRemove and AComponent <> nil -> 0x42E6C0); TOSWCustomCadencedComponent.Notification (0x50B778) calls it as inherited"
+ },
+ {
+  "unit": "OSWCrossPlatform",
+  "decl": "procedure Sub_00891630(var Q: Int64);",
+  "why": "0x891630, QueryPerformanceCounter wrapper; TOSWCadencer.Sub_0050B644 (cmPerformanceCounter time)"
+ },
+ {
+  "unit": "OSWCrossPlatform",
+  "decl": "function Sub_00891638(var Q: Int64): Boolean;",
+  "why": "0x891638, QueryPerformanceFrequency wrapper (result <> 0); OSWCadencer initialization"
+ }
+]

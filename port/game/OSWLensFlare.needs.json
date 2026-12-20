@@ -51,11 +51,6 @@
  },
  {
   "unit": "OSWScene",
-  "decl": "TOSWObjectStyle needs 4 values: the game ors the style byte with 9 (osDirectDraw and ordinal 3 = no visibility culling)",
-  "why": "decl enum has only 3 values"
- },
- {
-  "unit": "OSWScene",
   "decl": "property TOSWScene.CurrentBuffer: TOSWSceneBuffer read FCurrentBuffer;",
   "why": "+$50"
  },

@@ -1,0 +1,162 @@
+[
+ {
+  "unit": "OSWGeometry",
+  "decl": "function Sub_004A6E64(V, Min, Max: Single): Single;",
+  "why": "ClampValue"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "function Sub_004A67B8(X: Single): Single;",
+  "why": "ArcCos"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "function Sub_004A6530(X: Single): Single;",
+  "why": "angle normalisation used by AngleBySinCos"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "function Sub_004A2188(X, Y, Z: Single): TAffineVector;",
+  "why": "AffineVectorMake"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "function Sub_004A2144(X, Y, Z: Single): TAffineVector;",
+  "why": "AffineVectorMake"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "function Sub_004A3858(const A, B: TAffineVector): Boolean;",
+  "why": "VectorEquals"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "procedure Sub_004A21B4(var V: TAffineVector; const W: TAffineVector);",
+  "why": "SetVector (copy)"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "function Sub_004A3528(const A, B: TAffineVector): Single;",
+  "why": "VectorAngleCosine"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "function Sub_004A2504(const A, B: TAffineVector): TAffineVector;",
+  "why": "VectorSubtract"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "function Sub_004A29D0(const A, B: TAffineVector): Single;",
+  "why": "VectorDotProduct"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "function Sub_004A368C(const V: TAffineVector; Factor: Single): TAffineVector;",
+  "why": "VectorScale"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "function Sub_004A2338(const A, B: TAffineVector): TAffineVector;",
+  "why": "VectorAdd"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "procedure Sub_004A35D4(var V: TAffineVector; Factor: Single);",
+  "why": "ScaleVector"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "function Sub_004A31FC(const V: TAffineVector): Single;",
+  "why": "VectorLength"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "function Sub_004A2A60(const A, B: TAffineVector): TAffineVector;",
+  "why": "VectorCrossProduct"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "function Sub_004A597C(const P, Origin, Direction: TAffineVector): TAffineVector;",
+  "why": "point projected on a line (ShakeTrapezium)"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "function Sub_004A59E8(const P, Origin, Direction: TAffineVector): Single;",
+  "why": "point-line distance (ReshakeTrapezium)"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "function Sub_004A6D20(const A, B, C: TAffineVector): Single;",
+  "why": "triangle area"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "function Sub_004A5AD4(const P, A, B: TAffineVector): Single;",
+  "why": "point-segment distance"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "function Sub_004A5D98(const A, B, C, D: TAffineVector): Single;",
+  "why": "segment-segment distance"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "function Sub_004A64E4(X: Single): Single;",
+  "why": "DegToRad"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "function Sub_004A64B8(X: Extended): Extended;",
+  "why": "DegToRad (Extended)"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "function Sub_004A6934(X: Single): Single;",
+  "why": "RSqrt"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "function Sub_004A6520(X: Single): Single;",
+  "why": "RadToDeg"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "function Sub_004A6AA0(X: Single): Integer;",
+  "why": "Trunc/Floor"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "function Sub_004A27D0(const A, B: TAffineVector; F1, F2: Single): TAffineVector;",
+  "why": "VectorCombine"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "procedure Sub_004A328C(var V: TAffineVector);",
+  "why": "NormalizeVector"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "procedure Sub_004A3B9C(var V: TAffineVector; Angle: Single);",
+  "why": "RotateVectorAroundY"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "function Sub_004A3308(const V: TAffineVector): TAffineVector;",
+  "why": "VectorNormalize"
+ },
+ {
+  "unit": "OSWVectorLists",
+  "decl": "TBaseList: FCount public (or property Count)",
+  "why": "IsPointInPolygon reads the count"
+ },
+ {
+  "unit": "OSWVectorLists",
+  "decl": "function TAffineVectorList.Sub_004A9D98(Index: Integer): TAffineVector;",
+  "why": "Get"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "typed const at 0x008F4A80 (slot 0x008FC358, value (0,0,1)) and 0x008F4A98 (slot 0x008FC308, null point) exported by name",
+  "why": "XMath keeps local copies ZVector/NullHmgPoint until the owner names exist"
+ }
+]

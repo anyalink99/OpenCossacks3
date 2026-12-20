@@ -40,31 +40,6 @@
   "why": "native $007C772C"
  },
  {
-  "unit": "XDMScript",
-  "decl": "function TXDMScript.Sub_00705D48: Pointer;",
-  "why": "native $00705D48"
- },
- {
-  "unit": "XGameObject",
-  "decl": "procedure Sub_007C773C(A0: TXGameObject; A1: Integer);",
-  "why": "native $007C773C"
- },
- {
-  "unit": "XGameObject",
-  "decl": "function Sub_007C76A8(A0: TXGameObject): TOSWBaseMesh;",
-  "why": "native $007C76A8"
- },
- {
-  "unit": "XGameObject",
-  "decl": "property TXGameObject.Actor: TXLODProxyActor read FActor write FActor;",
-  "why": "native field +$A4 (FActor) read/written by script handlers"
- },
- {
-  "unit": "OSWVectorFileObjects",
-  "decl": "field TOSWBaseMesh.FF0: Integer; { F0 }",
-  "why": "native field +$F0 of TOSWBaseMesh (no declared field at this offset; name from the 32-bit offset)"
- },
- {
   "unit": "XGameObject",
   "decl": "function Sub_007C7784(A0: TXGameObject): Pointer;",
   "why": "native $007C7784"
@@ -93,6 +68,11 @@
   "unit": "XGameObject",
   "decl": "procedure TXGameObject.Sub_007C7794(A1: Byte);",
   "why": "native $007C7794"
+ },
+ {
+  "unit": "XGameObject",
+  "decl": "property TXGameObject.Actor: TXLODProxyActor read FActor write FActor;",
+  "why": "native field +$A4 (FActor) read/written by script handlers"
  },
  {
   "unit": "XLODProxyActor",
@@ -168,6 +148,11 @@
   "unit": "ValueReader",
   "decl": "function Sub_0084707C(A0: Integer): AnsiString;",
   "why": "native $0084707C"
+ },
+ {
+  "unit": "XDMScript",
+  "decl": "function TXDMScript.Sub_00705D48: TXGameObject;",
+  "why": "native $00705D48"
  },
  {
   "unit": "ValueReader",
@@ -295,39 +280,9 @@
   "why": "native $004CA7DC"
  },
  {
-  "unit": "XLODProxyActor",
-  "decl": "property TXLODProxyActor.MasterObject: TOSWBaseMesh read FMasterObject write FMasterObject;",
-  "why": "native field +$A0 (FMasterObject) read/written by script handlers"
- },
- {
-  "unit": "OSWVectorFileObjects",
-  "decl": "field TOSWBaseMesh.FEC: Byte; { EC }",
-  "why": "native field +$EC of TOSWBaseMesh (no declared field at this offset; name from the 32-bit offset)"
- },
- {
-  "unit": "XLODProxyActor",
-  "decl": "property TXLODProxyActor.CurrentFrame: Integer read FCurrentFrame write FCurrentFrame;",
-  "why": "native field +$B4 (FCurrentFrame) read/written by script handlers"
- },
- {
-  "unit": "XBaseActor",
-  "decl": "function TXBaseActor.Sub_00553104(A1: Integer): TVector;",
-  "why": "native $00553104"
- },
- {
-  "unit": "OSWScene",
-  "decl": "function TOSWScene.Sub_004CA134: TMatrix;",
-  "why": "native $004CA134"
- },
- {
   "unit": "OSWGeometry",
-  "decl": "function Sub_004A4814(A0: Pointer; A1: Pointer): TVector;",
-  "why": "native $004A4814"
- },
- {
-  "unit": "OSWScene",
-  "decl": "function Sub_004CA428(A0: TXGameObject): TVector;",
-  "why": "native $004CA428"
+  "decl": "function Sub_004A2188(A0: Pointer; A1: Pointer; A2: Pointer): TAffineVector;",
+  "why": "native $004A2188"
  },
  {
   "unit": "OSWScene",
@@ -336,13 +291,13 @@
  },
  {
   "unit": "OSWGeometry",
-  "decl": "function Sub_004A2188(A0: Pointer; A1: Pointer; A2: Pointer): TAffineVector;",
-  "why": "native $004A2188"
- },
- {
-  "unit": "OSWGeometry",
   "decl": "function Sub_004A4910(A0: Pointer; A1: Pointer): TAffineVector;",
   "why": "native $004A4910"
+ },
+ {
+  "unit": "OSWScene",
+  "decl": "function TOSWScene.Sub_004CA134: TMatrix;",
+  "why": "native $004CA134"
  },
  {
   "unit": "XGameObject",
@@ -360,16 +315,6 @@
   "why": "native $007C7FE8"
  },
  {
-  "unit": "XDMScript",
-  "decl": "function TXDMScript.Sub_00705D38(A1: Single): TXGameObject;",
-  "why": "native $00705D38"
- },
- {
-  "unit": "XGameObject",
-  "decl": "procedure TXGameObject.Sub_007CCA4C;",
-  "why": "native $007CCA4C"
- },
- {
   "unit": "XGameObject",
   "decl": "procedure TXGameObject.Sub_007CCA4C(A1: Single);",
   "why": "native $007CCA4C"
@@ -380,39 +325,14 @@
   "why": "native $007CCA74"
  },
  {
-  "unit": "XGameObject",
-  "decl": "procedure Sub_007CCA74(A0: TXGameObject);",
-  "why": "native $007CCA74"
- },
- {
-  "unit": "OSWScene",
-  "decl": "procedure TOSWScene.Sub_004CACAC;",
-  "why": "native $004CACAC"
- },
- {
   "unit": "OSWScene",
   "decl": "procedure TOSWScene.Sub_004CACAC(A1: Single);",
   "why": "native $004CACAC"
  },
  {
   "unit": "OSWScene",
-  "decl": "procedure TOSWScene.Sub_004CACD4;",
-  "why": "native $004CACD4"
- },
- {
-  "unit": "OSWScene",
   "decl": "procedure TOSWScene.Sub_004CACD4(A1: Single);",
   "why": "native $004CACD4"
- },
- {
-  "unit": "XDMScript",
-  "decl": "function TXDMScript.Sub_00705D38(A1: Single; A2: Single; A3: Single): TXGameObject;",
-  "why": "native $00705D38"
- },
- {
-  "unit": "OSWScene",
-  "decl": "procedure TOSWScene.Sub_004CC4B8;",
-  "why": "native $004CC4B8"
  },
  {
   "unit": "OSWScene",
@@ -431,28 +351,13 @@
  },
  {
   "unit": "OSWScene",
-  "decl": "procedure TOSWScene.Sub_004CB0C8;",
-  "why": "native $004CB0C8"
- },
- {
-  "unit": "OSWScene",
   "decl": "procedure TOSWScene.Sub_004CB0C8(A1: Single);",
   "why": "native $004CB0C8"
  },
  {
   "unit": "OSWScene",
-  "decl": "procedure TOSWScene.Sub_004CB27C;",
-  "why": "native $004CB27C"
- },
- {
-  "unit": "OSWScene",
   "decl": "procedure TOSWScene.Sub_004CB27C(A1: Single);",
   "why": "native $004CB27C"
- },
- {
-  "unit": "OSWScene",
-  "decl": "procedure TOSWScene.Sub_004CB434;",
-  "why": "native $004CB434"
  },
  {
   "unit": "OSWScene",
@@ -466,28 +371,13 @@
  },
  {
   "unit": "OSWScene",
-  "decl": "procedure TOSWScene.Sub_004CADB4;",
-  "why": "native $004CADB4"
- },
- {
-  "unit": "OSWScene",
   "decl": "procedure TOSWScene.Sub_004CADB4(A1: Single; A2: Single; A3: Single);",
   "why": "native $004CADB4"
  },
  {
   "unit": "OSWScene",
-  "decl": "procedure TOSWScene.Sub_004CAF54;",
-  "why": "native $004CAF54"
- },
- {
-  "unit": "OSWScene",
   "decl": "procedure TOSWScene.Sub_004CAF54(A1: Single; A2: Single; A3: Single);",
   "why": "native $004CAF54"
- },
- {
-  "unit": "OSWScene",
-  "decl": "procedure TOSWScene.Sub_004CACFC;",
-  "why": "native $004CACFC"
  },
  {
   "unit": "OSWScene",
@@ -506,11 +396,6 @@
  },
  {
   "unit": "OSWScene",
-  "decl": "procedure TOSWImmaterialSceneObject.SetPitchAngle;",
-  "why": "native $004CB1B4"
- },
- {
-  "unit": "OSWScene",
   "decl": "procedure TOSWImmaterialSceneObject.SetPitchAngle(A1: Single);",
   "why": "native $004CB1B4"
  },
@@ -518,11 +403,6 @@
   "unit": "OSWScene",
   "decl": "function TOSWImmaterialSceneObject.GetRollAngle: Single;",
   "why": "native $004CB604"
- },
- {
-  "unit": "OSWScene",
-  "decl": "procedure TOSWImmaterialSceneObject.SetRollAngle;",
-  "why": "native $004CB374"
  },
  {
   "unit": "OSWScene",
@@ -536,18 +416,8 @@
  },
  {
   "unit": "OSWScene",
-  "decl": "procedure TOSWImmaterialSceneObject.SetTurnAngle;",
-  "why": "native $004CB524"
- },
- {
-  "unit": "OSWScene",
   "decl": "procedure TOSWImmaterialSceneObject.SetTurnAngle(A1: Single);",
   "why": "native $004CB524"
- },
- {
-  "unit": "OSWMisc",
-  "decl": "procedure Sub_00890C10(A0: TOSWCoordinates);",
-  "why": "native $00890C10"
  },
  {
   "unit": "OSWMisc",
@@ -563,11 +433,6 @@
   "unit": "XTrackPoint",
   "decl": "field TXTrackPoint.F30: Single; { 30 }",
   "why": "native field +$30 of TXTrackPoint (no declared field at this offset; name from the 32-bit offset)"
- },
- {
-  "unit": "XTrackPoint",
-  "decl": "procedure TXTrackPoint.Sub_007D5CF4;",
-  "why": "native $007D5CF4"
  },
  {
   "unit": "XTrackPoint",
@@ -811,7 +676,12 @@
  },
  {
   "unit": "XTrackPoint",
-  "decl": "function TXTrackPoint.Sub_007D2570: Pointer;",
+  "decl": "field TXTrackPoint.F80: Pointer; { 80 }",
+  "why": "native field +$80 of TXTrackPoint (no declared field at this offset; name from the 32-bit offset)"
+ },
+ {
+  "unit": "XTrackPoint",
+  "decl": "function TXTrackPoint.Sub_007D2570(A1: Pointer): Pointer;",
   "why": "native $007D2570"
  },
  {
@@ -820,9 +690,9 @@
   "why": "native $004A67B8"
  },
  {
-  "unit": "cossacks",
-  "decl": "function Sub_008FCB40: Pointer;",
-  "why": "native $008FCB40"
+  "unit": "OSWGeometry",
+  "decl": "var G008F4BE4 (data at $008F4BE4)",
+  "why": "native global"
  },
  {
   "unit": "XTrackPoint",
@@ -840,19 +710,14 @@
   "why": "native field +$50 of TXTrackPoint (no declared field at this offset; name from the 32-bit offset)"
  },
  {
+  "unit": "XTrackPoint",
+  "decl": "field TXTrackPoint.F49: Pointer; { 49 }",
+  "why": "native field +$49 of TXTrackPoint (no declared field at this offset; name from the 32-bit offset)"
+ },
+ {
   "unit": "OSWGeometry",
   "decl": "function Sub_004A6A6C(A0: Pointer): Pointer;",
   "why": "native $004A6A6C"
- },
- {
-  "unit": "XTrackPoint",
-  "decl": "procedure TXTrackPoint.Sub_007D2788;",
-  "why": "native $007D2788"
- },
- {
-  "unit": "cossacks",
-  "decl": "function Sub_008F4BE4: Pointer;",
-  "why": "native $008F4BE4"
  },
  {
   "unit": "XTrackPoint",
@@ -870,29 +735,14 @@
   "why": "native field +$128 of TXTrackPoint (no declared field at this offset; name from the 32-bit offset)"
  },
  {
-  "unit": "XDMScript",
-  "decl": "function TXDMScript.Sub_00706090(A1: Pointer): TXGameObject;",
-  "why": "native $00706090"
- },
- {
-  "unit": "XTrackPoint",
-  "decl": "field TXTrackPoint.F80: Pointer; { 80 }",
-  "why": "native field +$80 of TXTrackPoint (no declared field at this offset; name from the 32-bit offset)"
- },
- {
-  "unit": "XTrackPoint",
-  "decl": "function TXTrackPoint.Sub_007D2570(A1: Pointer): Pointer;",
-  "why": "native $007D2570"
- },
- {
-  "unit": "XTrackPoint",
-  "decl": "field TXTrackPoint.F49: Pointer; { 49 }",
-  "why": "native field +$49 of TXTrackPoint (no declared field at this offset; name from the 32-bit offset)"
- },
- {
   "unit": "XTrackPoint",
   "decl": "field TXTrackPoint.F8C: Pointer; { 8C }",
   "why": "native field +$8C of TXTrackPoint (no declared field at this offset; name from the 32-bit offset)"
+ },
+ {
+  "unit": "XDMScript",
+  "decl": "function TXDMScript.Sub_00706090(A1: Pointer): TXGameObject;",
+  "why": "native $00706090"
  },
  {
   "unit": "XTrackPoint",
@@ -985,6 +835,16 @@
   "why": "native field +$60 of TXTrackPoint (no declared field at this offset; name from the 32-bit offset)"
  },
  {
+  "unit": "XGameObject",
+  "decl": "function TXGameObject.Sub_007CFE74: TXTrackPoint;",
+  "why": "native $007CFE74"
+ },
+ {
+  "unit": "XTrackPoint",
+  "decl": "field TXTrackPoint.F9C: Boolean; { 9C }",
+  "why": "native field +$9C of TXTrackPoint (no declared field at this offset; name from the 32-bit offset)"
+ },
+ {
   "unit": "XTrackPoint",
   "decl": "field TXTrackPoint.FA0: TAffineVector; { A0 }",
   "why": "native field +$A0 of TXTrackPoint (no declared field at this offset; name from the 32-bit offset)"
@@ -1068,11 +928,6 @@
   "unit": "XGameObject",
   "decl": "function TXGameObject.Sub_007CC45C: TAffineVector;",
   "why": "native $007CC45C"
- },
- {
-  "unit": "OSWVectorFileObjects",
-  "decl": "field TOSWBaseMesh.FFC: Integer; { FC }",
-  "why": "native field +$FC of TOSWBaseMesh (no declared field at this offset; name from the 32-bit offset)"
  },
  {
   "unit": "XAnimation",
@@ -1395,13 +1250,8 @@
   "why": "native $0086409C"
  },
  {
-  "unit": "XGameObject",
-  "decl": "function Sub_007C32EC(A0: TXGameObject; A1: Single): Pointer;",
-  "why": "native $007C32EC"
- },
- {
   "unit": "XStateMachine",
-  "decl": "procedure TXStateMachine.Sub_00864040(A1: AnsiString);",
+  "decl": "procedure TXStateMachine.Sub_00864040(A1: AnsiString; A2: Single);",
   "why": "native $00864040"
  },
  {
@@ -1413,6 +1263,11 @@
   "unit": "XGameObject",
   "decl": "function TXGameObject.Sub_007CC928(A1: Single; A2: Single; A3: Single; A4: Single): Pointer;",
   "why": "native $007CC928"
+ },
+ {
+  "unit": "OSWScene",
+  "decl": "function Sub_004CA428(A0: TXGameObject): TVector;",
+  "why": "native $004CA428"
  },
  {
   "unit": "OSWScene",
@@ -1581,7 +1436,7 @@
  },
  {
   "unit": "XStateMachine",
-  "decl": "procedure TXStateMachine.Sub_0086429C(A1: Integer);",
+  "decl": "procedure TXStateMachine.Sub_0086429C(A1: Integer; A2: Single);",
   "why": "native $0086429C"
  },
  {
@@ -1751,7 +1606,7 @@
  },
  {
   "unit": "XGameObject",
-  "decl": "procedure Sub_007D02D0(A0: TXGameObject);",
+  "decl": "procedure Sub_007D02D0(A0: TXGameObject; A1: Single);",
   "why": "native $007D02D0"
  },
  {
@@ -1766,7 +1621,7 @@
  },
  {
   "unit": "XGameObject",
-  "decl": "procedure Sub_007D0344(A0: TXGameObject);",
+  "decl": "procedure Sub_007D0344(A0: TXGameObject; A1: Single);",
   "why": "native $007D0344"
  },
  {
@@ -1781,7 +1636,7 @@
  },
  {
   "unit": "XGameObject",
-  "decl": "procedure Sub_007D03B8(A0: TXGameObject);",
+  "decl": "procedure Sub_007D03B8(A0: TXGameObject; A1: Single);",
   "why": "native $007D03B8"
  },
  {
@@ -1791,27 +1646,12 @@
  },
  {
   "unit": "XGameObject",
-  "decl": "procedure Sub_007D02D0(A0: TXGameObject; A1: Single);",
-  "why": "native $007D02D0"
- },
- {
-  "unit": "XGameObject",
-  "decl": "procedure Sub_007D0344(A0: TXGameObject; A1: Single);",
-  "why": "native $007D0344"
- },
- {
-  "unit": "XGameObject",
-  "decl": "procedure Sub_007D03B8(A0: TXGameObject; A1: Single);",
-  "why": "native $007D03B8"
- },
- {
-  "unit": "XGameObject",
   "decl": "procedure Sub_007D0404(A0: TXGameObject; A1: Byte);",
   "why": "native $007D0404"
  },
  {
   "unit": "XGameObject",
-  "decl": "procedure Sub_007D042C(A0: TXGameObject);",
+  "decl": "procedure Sub_007D042C(A0: TXGameObject; A1: Single);",
   "why": "native $007D042C"
  },
  {
@@ -1826,7 +1666,7 @@
  },
  {
   "unit": "XGameObject",
-  "decl": "procedure Sub_007D04C0(A0: TXGameObject);",
+  "decl": "procedure Sub_007D04C0(A0: TXGameObject; A1: Single);",
   "why": "native $007D04C0"
  },
  {
@@ -1841,28 +1681,13 @@
  },
  {
   "unit": "XGameObject",
-  "decl": "procedure Sub_007D0534(A0: TXGameObject);",
+  "decl": "procedure Sub_007D0534(A0: TXGameObject; A1: Single);",
   "why": "native $007D0534"
  },
  {
   "unit": "XGameObject",
   "decl": "procedure Sub_007D0560(A0: TXGameObject; A1: Boolean);",
   "why": "native $007D0560"
- },
- {
-  "unit": "XGameObject",
-  "decl": "procedure Sub_007D042C(A0: TXGameObject; A1: Single);",
-  "why": "native $007D042C"
- },
- {
-  "unit": "XGameObject",
-  "decl": "procedure Sub_007D04C0(A0: TXGameObject; A1: Single);",
-  "why": "native $007D04C0"
- },
- {
-  "unit": "XGameObject",
-  "decl": "procedure Sub_007D0534(A0: TXGameObject; A1: Single);",
-  "why": "native $007D0534"
  },
  {
   "unit": "XGameObject",
@@ -1941,7 +1766,7 @@
  },
  {
   "unit": "XDMScript",
-  "decl": "function TXDMScript.Sub_00706180(A1: Integer): TObject;",
+  "decl": "function TXDMScript.Sub_00706180(A1: Integer): TXPlayer;",
   "why": "native $00706180"
  },
  {
@@ -1966,7 +1791,7 @@
  },
  {
   "unit": "XParticleFX",
-  "decl": "function Sub_0076046C(A0: TXPFXCollection; A1: AnsiString): Pointer;",
+  "decl": "function Sub_0076046C(A0: TXPFXCollection; A1: AnsiString): TXPFXItem;",
   "why": "native $0076046C"
  },
  {
@@ -1976,47 +1801,47 @@
  },
  {
   "unit": "OSWParticleFX",
-  "decl": "function Sub_00888A38(A0: TXGameObject; A1: AnsiString): Pointer;",
+  "decl": "function Sub_00888A38(A0: TXGameObject; A1: AnsiString): TOSWSourcePFXEffect;",
   "why": "native $00888A38"
  },
  {
   "unit": "OSWFireFX",
-  "decl": "function Sub_00885498(A0: TXGameObject; A1: AnsiString): Pointer;",
+  "decl": "function Sub_00885498(A0: TXGameObject; A1: AnsiString): TOSWBFireFX;",
   "why": "native $00885498"
  },
  {
   "unit": "XTracerFX",
-  "decl": "function TXTracerFX.Sub_008819AC(A1: AnsiString): Pointer;",
+  "decl": "function TXTracerFX.Sub_008819AC(A1: AnsiString): TXTracerFX;",
   "why": "native $008819AC"
  },
  {
   "unit": "OSWThorFX",
-  "decl": "function Sub_008813AC(A0: TXGameObject; A1: AnsiString): TObject;",
+  "decl": "function Sub_008813AC(A0: TXGameObject; A1: AnsiString): TOSWBThorFX;",
   "why": "native $008813AC"
  },
  {
   "unit": "OSWFountainFX",
-  "decl": "function Sub_00879928(A0: TXGameObject; A1: AnsiString): Pointer;",
+  "decl": "function Sub_00879928(A0: TXGameObject; A1: AnsiString): TOSWBFountainFX;",
   "why": "native $00879928"
  },
  {
   "unit": "OSWTrail",
-  "decl": "function Sub_00805484(A0: TXGameObject; A1: AnsiString): Pointer;",
+  "decl": "function Sub_00805484(A0: TXGameObject; A1: AnsiString): TOSWBTrailFX;",
   "why": "native $00805484"
  },
  {
   "unit": "OSWAtmosphere",
-  "decl": "function Sub_0080184C(A0: TXGameObject; A1: AnsiString): Pointer;",
+  "decl": "function Sub_0080184C(A0: TXGameObject; A1: AnsiString): TOSWBAtmosphereFX;",
   "why": "native $0080184C"
  },
  {
   "unit": "OSWSpriteFX",
-  "decl": "function Sub_007FE3A8(A0: TXGameObject; A1: AnsiString): Pointer;",
+  "decl": "function Sub_007FE3A8(A0: TXGameObject; A1: AnsiString): TOSWBSpriteFX;",
   "why": "native $007FE3A8"
  },
  {
   "unit": "OSWAnimatedSprite",
-  "decl": "function Sub_007F8710(A0: TXGameObject; A1: AnsiString): Pointer;",
+  "decl": "function Sub_007F8710(A0: TXGameObject; A1: AnsiString): TOSWBAnimatedSpriteFX;",
   "why": "native $007F8710"
  },
  {
@@ -2710,11 +2535,6 @@
   "why": "native $004CC40C"
  },
  {
-  "unit": "?",
-  "decl": "var G006130A0 (global at $006130A0)",
-  "why": "native global read by script handlers"
- },
- {
   "unit": "OSWCollection",
   "decl": "function Sub_004C4BA0(A0: TOSWBehaviours; A1: Pointer): Pointer;",
   "why": "native $004C4BA0"
@@ -2758,11 +2578,6 @@
   "unit": "OSWScene",
   "decl": "function TOSWScene.Sub_004C9E30: Boolean;",
   "why": "native $004C9E30"
- },
- {
-  "unit": "?",
-  "decl": "var G00612D48 (global at $00612D48)",
-  "why": "native global read by script handlers"
  },
  {
   "unit": "XBehaviours",
@@ -2956,7 +2771,7 @@
  },
  {
   "unit": "XDMScript",
-  "decl": "function TXDMScript.Sub_00706180(A1: Pointer): TObject;",
+  "decl": "function TXDMScript.Sub_00706180(A1: Pointer): TXPlayer;",
   "why": "native $00706180"
  },
  {
@@ -3046,28 +2861,8 @@
  },
  {
   "unit": "XGameObject",
-  "decl": "procedure Sub_007C76FC(A0: TXGameObject; A1: Integer);",
-  "why": "native $007C76FC"
- },
- {
-  "unit": "OSWVectorFileObjects",
-  "decl": "field TOSWBaseMesh.FE4: Integer; { E4 }",
-  "why": "native field +$E4 of TOSWBaseMesh (no declared field at this offset; name from the 32-bit offset)"
- },
- {
-  "unit": "XGameObject",
   "decl": "function Sub_007C770C(A0: TXGameObject): Integer;",
   "why": "native $007C770C"
- },
- {
-  "unit": "XGameObject",
-  "decl": "procedure Sub_007C771C(A0: TXGameObject; A1: Integer);",
-  "why": "native $007C771C"
- },
- {
-  "unit": "OSWVectorFileObjects",
-  "decl": "field TOSWBaseMesh.FE8: Integer; { E8 }",
-  "why": "native field +$E8 of TOSWBaseMesh (no declared field at this offset; name from the 32-bit offset)"
  },
  {
   "unit": "XGameObject",
@@ -3075,49 +2870,14 @@
   "why": "native $007C774C"
  },
  {
-  "unit": "XGameObject",
-  "decl": "procedure Sub_007C775C(A0: TXGameObject; A1: Integer);",
-  "why": "native $007C775C"
- },
- {
-  "unit": "OSWVectorFileObjects",
-  "decl": "field TOSWBaseMesh.F124: Integer; { 124 }",
-  "why": "native field +$124 of TOSWBaseMesh (no declared field at this offset; name from the 32-bit offset)"
- },
- {
   "unit": "XLODProxyActor",
   "decl": "property TXLODProxyActor.StartFrame: Integer read FStartFrame write FStartFrame;",
   "why": "native field +$C8 (FStartFrame) read/written by script handlers"
  },
  {
-  "unit": "OSWVectorFileObjects",
-  "decl": "field TOSWBaseMesh.F128: Integer; { 128 }",
-  "why": "native field +$128 of TOSWBaseMesh (no declared field at this offset; name from the 32-bit offset)"
- },
- {
   "unit": "XLODProxyActor",
   "decl": "property TXLODProxyActor.EndFrame: Integer read FEndFrame write FEndFrame;",
   "why": "native field +$CC (FEndFrame) read/written by script handlers"
- },
- {
-  "unit": "OSWVectorFileObjects",
-  "decl": "field TOSWBaseMesh.F12C: Integer; { 12C }",
-  "why": "native field +$12C of TOSWBaseMesh (no declared field at this offset; name from the 32-bit offset)"
- },
- {
-  "unit": "OSWVectorFileObjects",
-  "decl": "field TOSWBaseMesh.F100: Integer; { 100 }",
-  "why": "native field +$100 of TOSWBaseMesh (no declared field at this offset; name from the 32-bit offset)"
- },
- {
-  "unit": "XLODProxyActor",
-  "decl": "property TXLODProxyActor.FrameDelta: Single read FFrameDelta write FFrameDelta;",
-  "why": "native field +$B8 (FFrameDelta) read/written by script handlers"
- },
- {
-  "unit": "OSWVectorFileObjects",
-  "decl": "field TOSWBaseMesh.FF4: Single; { F4 }",
-  "why": "native field +$F4 of TOSWBaseMesh (no declared field at this offset; name from the 32-bit offset)"
  },
  {
   "unit": "XLODProxyActor",
@@ -3190,6 +2950,11 @@
   "why": "native field +$50 (FCurrentTime) read/written by script handlers"
  },
  {
+  "unit": "XDMScript",
+  "decl": "function TXDMScript.Sub_00706090(A1: TObject): TXGameObject;",
+  "why": "native $00706090"
+ },
+ {
   "unit": "XSpacePartition",
   "decl": "procedure TXSpacePartition.Sub_00828694(A1: TXGameObject; A2: Integer);",
   "why": "native $00828694"
@@ -3238,6 +3003,16 @@
   "unit": "XGameObject",
   "decl": "function TXGameObject.Sub_007CCF9C: Pointer;",
   "why": "native $007CCF9C"
+ },
+ {
+  "unit": "XDMScript",
+  "decl": "function TXDMScript.Sub_00706484(A1: Pointer): TOSWLibMaterial;",
+  "why": "native $00706484"
+ },
+ {
+  "unit": "OSWTexture",
+  "decl": "function Sub_004EEC64(A0: TOSWShaderTexEx): Pointer;",
+  "why": "native $004EEC64"
  },
  {
   "unit": "XProperty",

@@ -1,0 +1,182 @@
+[
+ {
+  "unit": "dsUnit",
+  "decl": "TDSUnit = class with function CreateFunction(const Decl: AnsiString; Proc: Pointer): TDSFunction; virtual; (VMT slot $30, 0x51A78C)",
+  "why": "RegisterUnit (0x665CC8) registers the 636 GUI script functions"
+ },
+ {
+  "unit": "XDMScript",
+  "decl": "TXDMScript members: FProject: TObject {4C TXProject}; FActiveParser: TOSWParserStruct {74}; Sub_00705944: TXDMScript (singleton); Sub_007061C8(Handle: Integer): TObject (GUI element by handle, 0/-1..-4 special); Sub_007060D8(Handle): TObject (group); Sub_00706180(Handle): TObject (player); Sub_00705DBC: TXPlayers",
+  "why": "every GUI script function resolves its handles through the script manager"
+ },
+ {
+  "unit": "XDScriptMisc",
+  "decl": "var Var_009044D0: array[0..255] of WideString (the wide script arguments, slot 0x8FC6D8)",
+  "why": "wide-string script functions read/write the wide argument table"
+ },
+ {
+  "unit": "XProject",
+  "decl": "TXProject published/public: Resource TXResource{50}, Viewer TXViewer{54}, Map TXMap{5C}, Players{60}, GameManager TXGameManager{68}, MouseRayX/Y/Z{C4..CC}, DeltaTime Double{D8}, InvokeMouseMove Boolean{17D}, SaveToGameRoot Boolean{1A5}, GuiBaseControl: TXBaseControl (0x710248), RenderTree: TXRenderTree (0x7101F0), CursorLayer: TXCursorLayer (0x7174B4), Scene: TOSWScene (0x710070); function Sub_007144C0(Stream: TStream; Bmp: TBitmap): Boolean (map snapshot)",
+  "why": "GUI functions reach the project's GUI, resources, viewer and renderer"
+ },
+ {
+  "unit": "XGui",
+  "decl": "TXBaseControl(TXGuiLayer) public fields: FKeyRepeatDelay/FKeyDoubleDelay/FHintWaitDelay: Single{288/28C/290}; FCameraControl{2AC}; FLayer2B0/FLayer2B4/FLayer2B8: TXGuiLayer; FMiniMap: TXMiniMap{2BC}; FStateMachine: TXStateMachine{2C0}; AnsiString FStateOnCreateGUI{2C4} FStateOnDestroyGUI{2C8} FStateOnUpdateGUI{2CC} FStateOnPressGUI{2D0} FStateOnUnPressGUI{2D4} FStateOnClickGUI{2D8} FStateOnProgressGUI{2DC} FStateOnPressMiniMap{2E0} FStateOnResizeGUI{2E4} FStateOnMouseEnterGUI{2E8} FStateOnMouseLeaveGUI{2EC} FStateOnMouseMove{2F0} FStateOnMouseDown{2F4} FStateOnMouseUp{2F8} FStateOnHintGUI{2FC} FStateOnProcessSelection{304} FStateOnBeginSelection{308} FStateOnEndSelection{30C} FStateOnCameraRotate{310} FStateOnCameraDistance{314} FStateOnCmdExecute{318} FStateOnBeforeCmdExecute{31C} FStateOnKeyDown{324} FStateOnChange{328} FStateOnLanChange{32C} FStateOnGUIHookEvent{330} FStateOnBeforeLoadMap{334} FStateOnAfterLoadMap{338} FStateOnAfterFullLoadMap{33C} FStateOnBeforeSaveMap{340} FStateOnAfterSaveMap{344}; FProgressInterval: Integer{348}; FPrevMouseX/FPrevMouseY{360/364}; FMouseX/FMouseY: Integer{368/36C}; FEventInfo: Byte{390}; FEventSender: TObject{398}; FStateOnMouseWheel: AnsiString{3A0}; FMouseWheelDelta: Integer{3A4}",
+  "why": "script getters/setters of the GUI base control fields"
+ },
+ {
+  "unit": "XGui",
+  "decl": "TXBaseControl methods used: Sub_0076B884(Boolean) Sub_0076B894:Boolean Sub_0076B8A0:Byte Sub_0076B8B8(Byte) Sub_0076C710 Sub_0076C728(Boolean) Sub_0076C7F0 Sub_0076DACC Sub_0076F8FC Sub_0076F918 Sub_0076F9FC Sub_0076FA18 Sub_0076FC88 Sub_0076FD10 Sub_0076FD50 Sub_0076FE78 Sub_0076FEA0/Sub_0076FEB4:TObject Sub_007701F0 Sub_00770330 Sub_007703D4 Sub_007703E8 Sub_00770440:TXShortcutItem Sub_007704C8 Sub_007707D0 Sub_00770834 Sub_007708B8 Sub_007708E8 Sub_00770A50(Material: AnsiString; G: TGraphic):Boolean Sub_00770AF0(AnsiString) Sub_00770BB8 Sub_00770C04(TObject; Single) Sub_00770CB4(TObject):Boolean Sub_00770D00(TObject) Sub_00770D44(S; Unique, First: Boolean) Sub_00770D94(S) Sub_00770DD0 Sub_00770DDC:Integer Sub_00770DE8(S):Integer Sub_00770DF4 Sub_00770ED4/Sub_00770F4C/Sub_00770FD4(TObject):Boolean Sub_00770FF0(TObject) Sub_00770FF8(S; Uniq: Boolean; Time: Single):Integer Sub_00771064(Integer; Boolean) Sub_00771098(Boolean) Sub_007710B4:Integer Sub_007710C0(S):Integer Sub_0077110C(Integer) Sub_00771258:Integer Sub_007712AC:AnsiString Sub_007712D4:Single Sub_007712F0(Integer):TXGuiDelayTimeExec (record object: FTime Single {4}, FState AnsiString {8}); XGui.Sub_0076B750 (press type)",
+  "why": "GUI script functions call the base control (signatures from the call sites)"
+ },
+ {
+  "unit": "XGui",
+  "decl": "TXShortcutItem: FShortcut {8}, FPressed {20}",
+  "why": "shortcut script functions"
+ },
+ {
+  "unit": "OSWGui",
+  "decl": "public access to the private fields of TOSWBaseGui/TOSWBaseGuiControl/TOSWBaseGuiTextControl/TOSWImageGuiControl used by the script API (FWidth..FIgnoreParentScale, FEvents, FMouseButtons, FGuiName, FHint, FTextColor, FFontName, FCaption, FCaptionW, FFormatted, FFormatColAtt/Inf/Ext/War, FTextBlinkColor, FFade*, FTile*, FMatOffset*); TOSWBaseGuiTextControl.FBitmapFont: TOSWCustomBitmapFont {194}; Sub_0086AC1C, Sub_0086AC38 (text control values passed to the format routines); Sub_<VA> methods of the controls called by the script (0x868138..0x86D31C, VMT +124 = Sub_0086A8DC(Sender; Shift; X, Y), Sub_0086AA58(Shift; X, Y), +E4 = Sub_00869ACC, Sub_00867DA4(Msg), Sub_00867F24); var Var_008FAD30: array of AnsiString (event info names, slot 0x8FBAE0)",
+  "why": "script access to GUI element fields and methods"
+ },
+ {
+  "unit": "OSWScene",
+  "decl": "TOSWBaseSceneObject.FParent {58} visible; Sub_004C9A64 (delete children, VMT +78), Sub_004CBBA0, Sub_004CB730:Integer, Sub_004CB748(Integer), Sub_004CB90C, Sub_004C9EE4, Sub_004C9D70, Sub_004C9D90; TOSWSceneBuffer.Sub_004D24D8(Integer), Sub_004D15B8: TBitmap; TOSWScene.FCurrentBuffer {50}, TOSWSceneBuffer.FRenderingContext {20} public",
+  "why": "z-order/children functions and snapshots"
+ },
+ {
+  "unit": "OSWMisc",
+  "decl": "TOSWCoordinates.FCoords visible",
+  "why": "position/scale script functions"
+ },
+ {
+  "unit": "XButton",
+  "decl": "public TXButton fields (FDownProperty..FChecked, FEnable, FHoverEnabled, FButtonStyle, FCurrentProperty) and TXButtonVisibleProperties fields; Sub_0057E218, Sub_0057EFC4, Sub_0057DC54, Sub_0057E6A0, Sub_0057E844, XButton.Sub_0057D950/Sub_0057D968; TXButtonCollection.FMaterialLibrary: TXMaterialLibraryInterface {1C}",
+  "why": "button script functions; GUI texture load/unload"
+ },
+ {
+  "unit": "XGuiScroll",
+  "decl": "public FThumb/FIncButton/FDecButton/FScrollSpeed; Sub_005A8A1C Sub_005A8AC4 Sub_005A8B6C Sub_005A8C14 Sub_005A8C70",
+  "why": "scroll script functions"
+ },
+ {
+  "unit": "XGuiComboBox",
+  "decl": "TXGuiComboBox.FListBox: TOSWBaseGuiControl {268}; Sub_005F629C Sub_005F62C0 Sub_005F6390:Boolean; XGuiComboBox.Sub_005F486C: TObject (current combo); TXGuiListBox public: FField0761 TOSWMaterial{268}, FField0387 TOSWMaterial{26C}, FField1010 Integer{274} (visible rows), FTopIndex{278}, FRowHeight Integer{27C}, FItemIndex{280}, FOnChange TNotifyEvent{288}, FField0489 Byte{290} (mouse track), FField0385 TVector{298}, FScrollBar{2A8}, FComboBox{2AC}, FField1018 Boolean{2B4}; methods Sub_005F5608..Sub_005F6178 (see call sites); TXGuiListTab (FColor TVector {4}, FWidth Integer {14}); var Var_008F7964: array[0..1] of AnsiString (tab style names)",
+  "why": "list/combo box script functions"
+ },
+ {
+  "unit": "XGuiPageControl",
+  "decl": "TXGuiPageControl Sub_005F6A30(Name):TXGuiPageControlItem Sub_005F6AB0(Name) Sub_005F6AE4:Integer Sub_005F6AF0(Item) Sub_005F6B10(Name)",
+  "why": "page control script functions"
+ },
+ {
+  "unit": "XGroupGUI",
+  "decl": "TXGroupHUDCollection/TXGroupHUDItem public fields FField0352..FField0362 (+188..+1B8, see call sites) and Sub_005F3178, Sub_005F391C..Sub_005F3D64",
+  "why": "group HUD script functions"
+ },
+ {
+  "unit": "XGroupDataViewer",
+  "decl": "TXGroupDataViewer published props (GroupDataViewerCollection, GroupDataViewerCollectionRenderFix, GroupZonesCollection, MaterialLibrary, Current*), FPlayerZonesCollection: TXPlayerZonesCollection {B8}; Sub_005D8460 Sub_005D84A8 Sub_005D84B4(TXPlayer); TXGroupDataViewerCollection Sub_005D7064 (item with FGroup {C}) Sub_005D715C(G):Integer; TXGroupZonesCollection Sub_005D77D0(G) Sub_005D7808(G):TObject, fields FRayCastEnabled{1C} FColorInside{20} FColorOutside{30} FBorderSize{40} FBorderOffset{44} FTouchLength{48} FTouchEmptyLength{4C} FTouchEnabled{50} FAngleStep{54}; selection viewer (+F8) FEnabled{10} Sub_005D8970/89A0/89AC/89B8/89C4; TXPlayerZonesCollection FRayCastEnabled{1C} FSize{20} FOffset{24} FStep{28}, Sub_005D8FD8(P) Sub_005D9008(I) Sub_005D909C(P) Sub_005D90BC Sub_005D957C returning TXPlayerZoneItem (FColorInside{10} FColorOutside{20} FPoints: TAffineVectorList{30} FSizeScale Single{34})",
+  "why": "data viewer script functions"
+ },
+ {
+  "unit": "XRenderer",
+  "decl": "TXRenderTree: GroupDataViewer{E8}, MiniMap: TXMiniMap{11C}, ProgressBar{13C}, StretchBrush{138}",
+  "why": "renderer parts used by the GUI script"
+ },
+ {
+  "unit": "XMiniMap",
+  "decl": "TXMiniMap: FExcludePlayers: TStrings{23C}, FIncludePlayers: TStrings{240}, Zoom, Sub_00773FD0 Sub_007744CC Sub_00774594 Sub_007745B0 Sub_007745D0 Sub_007745DC Sub_00775CB0 Sub_00775D28; TXPrimitive (XMMPrimitives) fields visible and Sub_00776464/0077648C/007764B8/00776478",
+  "why": "mini map script functions"
+ },
+ {
+  "unit": "XResource",
+  "decl": "TXResource public: FButtonCollection{68}, FFontCollectionFileName{FC}, SetFontCollectionFileName (0x753914), CursorsCollection{F0}, WideFontCollection{100}, ProgressBarCollection{108}",
+  "why": "resources used by the GUI script (owned by this queue; XResource port adds the properties)"
+ },
+ {
+  "unit": "XEditControl",
+  "decl": "TXEditControl: FNormalMaterialName{268} FHoverMaterialName{26C} FPasswordChar{27C} FFilter{284} FMultiLine{28C}; Sub_005A7A04 Sub_005A7ACC Sub_005A7C14 Sub_005A7C44",
+  "why": "edit control script functions"
+ },
+ {
+  "unit": "OSWBitmapFont",
+  "decl": "TOSWCustomBitmapFont: FCharHeight{48}, FFamily{4C} (Sub_0053C20C count), Sub_0053C318/32C/340/354/558/BAC, Sub_0053CFF8/D040/D0F0/D13C; globals Sub_0053B2C0..Sub_0053B464 (format syntax get/set), Sub_0053B478, Sub_0053B524, Sub_0053B598, Sub_0053B674, Sub_0053B7D8, Sub_0053B874, Sub_0053BA0C, Sub_0053BAAC, Sub_0053BBA4, Sub_0053BD54, Sub_0053BD60, Sub_0053BD6C (signatures from the call sites)",
+  "why": "font and format-text script functions"
+ },
+ {
+  "unit": "OSWSpaceText",
+  "decl": "TOSWSpaceText: FFontHeight, FField0156 public; Sub_0053EEDC Sub_0053F068 Sub_0053F200 Sub_0053F3DC Sub_0053F5B8 Sub_00540464",
+  "why": "wide font script functions"
+ },
+ {
+  "unit": "OSWTexture",
+  "decl": "TOSWLibMaterials.Sub_004F0D48(Name): TOSWLibMaterial; TOSWTexture.Sub_004ED140: Boolean, Sub_004ED14C (VMT +14), FTexWidth/FTexHeight public; TOSWMaterial.GetTexture, Sub_004EF2C0(Name); TOSWMaterialLibrary.FMaterials public, Sub_004F1A18",
+  "why": "GUI texture size/reload"
+ },
+ {
+  "unit": "OSWContext",
+  "decl": "function Sub_004BFA1C: TOSWContext; TOSWContext.Sub_004C0464 / Sub_004C04C8 (activate/deactivate)",
+  "why": "texture preparation outside the render loop"
+ },
+ {
+  "unit": "OSWScreen",
+  "decl": "Sub_0057A96C(Boolean) Sub_0057A978(X, Y) Sub_0057A980(var P: TPoint) Sub_0057A988/Sub_0057A998: Integer",
+  "why": "cursor/screen script functions"
+ },
+ {
+  "unit": "OSWUtils",
+  "decl": "Sub_0089A8E8(S):Boolean Sub_0089AA14(TVector):AnsiString Sub_0089AB14(S; TAffineVector):TAffineVector Sub_0089ACB0(S; TVector):TVector",
+  "why": "hex colour script functions"
+ },
+ {
+  "unit": "OSWApplicationFileIO",
+  "decl": "Sub_004C3618(Name):Boolean (file exists), Sub_004C322C(Dir), Sub_004C32FC(Name; Mode: Word; X): TStream",
+  "why": "snapshots and map snapshot loading"
+ },
+ {
+  "unit": "OSWCrossPlatform",
+  "decl": "procedure Sub_00891EE0(var Dir: AnsiString) (user directory)",
+  "why": "snapshot directory"
+ },
+ {
+  "unit": "OSWGraphicsFormats",
+  "decl": "class function TOSWGraphicFormats.Sub_004E659C(const FileName: AnsiString; Pic: TPicture; X: Integer): Boolean",
+  "why": "LoadImageToMaterial"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "Sub_004A21E8(r,g,b,a): TVector, Sub_004A2144(x,y,z): TAffineVector, Sub_004A2130 (TVector2f), Sub_004A225C, Sub_004A6A5C(Single): Integer, Sub_004A6E54(V, Lo, Hi): Integer",
+  "why": "vector helpers"
+ },
+ {
+  "unit": "OSWVectorLists",
+  "decl": "TAffineVectorList.Sub_004A96C4 (clear), Sub_004A9D04(x, y, z) (add)",
+  "why": "zone point lists"
+ },
+ {
+  "unit": "XViewer",
+  "decl": "TXViewer.GetBuffer: TOSWSceneBuffer (0x57C968)",
+  "why": "snapshots"
+ },
+ {
+  "unit": "XManager",
+  "decl": "TXGameManager: FCommands{F4}, FField0487, FField1011 public, SetPlayer(TXPlayer) (0x740878), GetStretchBrush, SetUseTargetBrush, SetFormationSLogic, Sub_007415A0",
+  "why": "player/stretch brush script functions"
+ },
+ {
+  "unit": "XStateMachine",
+  "decl": "TXStateMachine Sub_008638E0..Sub_0086444C (see call sites)",
+  "why": "GUI state machine values"
+ },
+ {
+  "unit": "XCursor",
+  "decl": "TXCursorsCollection Sub_005A68C0, Sub_005A6908(Name): TXCursorItem (FCursorIndex{C}, FName{10}); TXCursorLayer.FCursorIndex{188}",
+  "why": "cursor script functions"
+ },
+ {
+  "unit": "XPlayer",
+  "decl": "TXPlayers FLogic4C..FLogic7C public; TXPlayer.FField48",
+  "why": "stretch logic by index"
+ }
+]

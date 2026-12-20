@@ -15,10 +15,10 @@ uses
   OSWPak,
   OSWVectorLists,
   { OSWUtils: not ported yet }
-  { OSWConversions: not ported yet }
+  OSWConversions,
   { OSWRegExpr: not ported yet }
   OSWSerializer,
-  { OSWSpline: not ported yet }
+  OSWSpline,
   OSWOpenGL,
   OSWXOpenGL,
   OSWCollection,
@@ -37,7 +37,7 @@ uses
   { OSWPerlinNoise: not ported yet }
   { OSWPerlinPFX: not ported yet }
   OSWFireFX,
-  { XMath: not ported yet }
+  XMath,
   XTracerFX,
   { GameUnit119: not ported yet }
   OSWSoundFileObjects,
@@ -57,10 +57,11 @@ uses
   OSWFileOSS,
   OSWFileObj,
   { XMeshObjectsLibrary: not ported yet }
-  { OSWImposter: not ported yet }
+  OSWImposter,
   XRenderPool,
   XShaderLOD,
   OSWGraphicsFormats,
+  tga,
   XMaterialLibraryContainer,
   XTile,
   { GameUnit154: not ported yet }
@@ -71,10 +72,10 @@ uses
   XSeason,
   OSWBitmapFont,
   OSWSpaceText,
-  { OSWInstancePool: not ported yet }
+  OSWInstancePool,
   OSWGui,
   XSoundLibrary,
-  { OSWSMFMOD: not ported yet }
+  OSWSMFMOD,
   OSWSMOpenAL,
   XLODActorLibrary,
   { DSTypeArray: not ported yet }
@@ -83,7 +84,7 @@ uses
   { dsUnit: not ported yet }
   { X64_Types: not ported yet }
   { GameUnit181: not ported yet }
-  { X64_Immediate: not ported yet }
+  X64_Immediate,
   { X64_Memory: not ported yet }
   { X64_Argument: not ported yet }
   { DSDebugger: not ported yet }
@@ -203,7 +204,7 @@ uses
   { XDScriptMisc: not ported yet }
   XRecordManager,
   XGameObjectsGrid,
-  { GameUnit318: not ported yet }
+  GameUnit318,
   XScenario,
   XGroup,
   XLanManager,
@@ -238,12 +239,12 @@ uses
   OSWParticleFX,
   { GameUnit352: not ported yet }
   XAnimation,
-  { ValueReader: not ported yet }
+  ValueReader,
   { DDS: not ported yet }
-  { GameUnit356: not ported yet }
+  GameUnit356,
   OSWTexture,
   { GameUnit358: not ported yet }
-  { OSWCrossPlatform: not ported yet }
+  OSWCrossPlatform,
   OSWMod,
   OSWApplicationFileIO,
   OSWPersistentClasses,
@@ -267,21 +268,21 @@ uses
   { XDScriptEnviroment: not ported yet }
   OSWMovement,
   XBehaviours,
-  { XDScriptGameObject: not ported yet }
+  XDScriptGameObject,
   { XDScriptGroup: not ported yet }
-  { XDScriptGui: not ported yet }
+  XDScriptGui,
   { XDScriptMap: not ported yet }
-  { XDScriptPlayer: not ported yet }
-  { XDScriptProject: not ported yet }
+  XDScriptPlayer,
+  XDScriptProject,
   { XDScriptSound: not ported yet }
   { XDScriptStateMachine: not ported yet }
   { XDScriptTrigger: not ported yet }
   { XDScriptUser: not ported yet }
   XObjectEffect,
-  { XDScriptBehaviour: not ported yet }
-  { XDScriptQueryMachine: not ported yet }
+  XDScriptBehaviour,
+  XDScriptQueryMachine,
   { XDScriptParser: not ported yet }
-  { GameUnit402: not ported yet }
+  GameUnit402,
   { XSteamApp: not ported yet }
   { GameUnit404: not ported yet }
   XDScriptSteamAPP,
@@ -293,7 +294,7 @@ uses
   { frmStateMachines: not ported yet }
   { GameUnit429: not ported yet }
   { frmAIXEditor: not ported yet }
-  { frmDWSDebugger: not ported yet }
+  frmDWSDebugger,
   frmDMScriptEvaluate,
   { dbgctrl: not ported yet }
   debug,

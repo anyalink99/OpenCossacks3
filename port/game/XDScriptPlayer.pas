@@ -3280,7 +3280,7 @@ var P: TXPlayer; U, R: TXGameObject; M: TXMap; Castles: TXCastleCollection; Bloc
   V40, P4C, P58, P64, P70: TAffineVector; C: array[0..3] of TAffineVector; T: Extended;
 begin
   P := PlayerOf(plhandle);
-  R := TXGameObject(P); { the original starts with the player pointer as its result }
+  R := TXGameObject(TObject(P)); { the original starts with the player pointer as its result }
   if P <> nil then
   begin
     M := Project.FMap;

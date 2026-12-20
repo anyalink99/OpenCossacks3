@@ -1,0 +1,912 @@
+[
+ {
+  "unit": "OSWScene",
+  "decl": "TOSWBaseBehaviour.function OwnerBaseSceneObject: TOSWBaseSceneObject;",
+  "why": "TOSWBaseBehaviour virtual slots 13..29 (VMT +$34..+$74; base bodies 0x4CC5F8..0x4CC7C4) overridden by every XBehaviours class; scene object routines called by the behaviours"
+ },
+ {
+  "unit": "OSWScene",
+  "decl": "TOSWBaseBehaviour.procedure DoProgress(const progressTime: TProgressTimes); virtual;",
+  "why": "TOSWBaseBehaviour virtual slots 13..29 (VMT +$34..+$74; base bodies 0x4CC5F8..0x4CC7C4) overridden by every XBehaviours class; scene object routines called by the behaviours"
+ },
+ {
+  "unit": "OSWScene",
+  "decl": "TOSWBaseBehaviour.procedure SetPropBoolean(const AName: string; AValue: Boolean); virtual;",
+  "why": "TOSWBaseBehaviour virtual slots 13..29 (VMT +$34..+$74; base bodies 0x4CC5F8..0x4CC7C4) overridden by every XBehaviours class; scene object routines called by the behaviours"
+ },
+ {
+  "unit": "OSWScene",
+  "decl": "TOSWBaseBehaviour.procedure SetPropInteger(const AName: string; AValue: PtrInt); virtual;",
+  "why": "TOSWBaseBehaviour virtual slots 13..29 (VMT +$34..+$74; base bodies 0x4CC5F8..0x4CC7C4) overridden by every XBehaviours class; scene object routines called by the behaviours"
+ },
+ {
+  "unit": "OSWScene",
+  "decl": "TOSWBaseBehaviour.procedure SetPropSingle(const AName: string; AValue: Single); virtual;",
+  "why": "TOSWBaseBehaviour virtual slots 13..29 (VMT +$34..+$74; base bodies 0x4CC5F8..0x4CC7C4) overridden by every XBehaviours class; scene object routines called by the behaviours"
+ },
+ {
+  "unit": "OSWScene",
+  "decl": "TOSWBaseBehaviour.procedure SetPropString(const AName: string; const AValue: string); virtual;",
+  "why": "TOSWBaseBehaviour virtual slots 13..29 (VMT +$34..+$74; base bodies 0x4CC5F8..0x4CC7C4) overridden by every XBehaviours class; scene object routines called by the behaviours"
+ },
+ {
+  "unit": "OSWScene",
+  "decl": "TOSWBaseBehaviour.procedure SetPropVector4(const AName: string; X, Y, Z, W: Single); virtual;",
+  "why": "TOSWBaseBehaviour virtual slots 13..29 (VMT +$34..+$74; base bodies 0x4CC5F8..0x4CC7C4) overridden by every XBehaviours class; scene object routines called by the behaviours"
+ },
+ {
+  "unit": "OSWScene",
+  "decl": "TOSWBaseBehaviour.procedure SetPropVector3(const AName: string; X, Y, Z: Single); virtual;",
+  "why": "TOSWBaseBehaviour virtual slots 13..29 (VMT +$34..+$74; base bodies 0x4CC5F8..0x4CC7C4) overridden by every XBehaviours class; scene object routines called by the behaviours"
+ },
+ {
+  "unit": "OSWScene",
+  "decl": "TOSWBaseBehaviour.function GetPropBoolean(const AName: string): Boolean; virtual;",
+  "why": "TOSWBaseBehaviour virtual slots 13..29 (VMT +$34..+$74; base bodies 0x4CC5F8..0x4CC7C4) overridden by every XBehaviours class; scene object routines called by the behaviours"
+ },
+ {
+  "unit": "OSWScene",
+  "decl": "TOSWBaseBehaviour.function GetPropInteger(const AName: string): PtrInt; virtual;",
+  "why": "TOSWBaseBehaviour virtual slots 13..29 (VMT +$34..+$74; base bodies 0x4CC5F8..0x4CC7C4) overridden by every XBehaviours class; scene object routines called by the behaviours"
+ },
+ {
+  "unit": "OSWScene",
+  "decl": "TOSWBaseBehaviour.function GetPropSingle(const AName: string): Single; virtual;",
+  "why": "TOSWBaseBehaviour virtual slots 13..29 (VMT +$34..+$74; base bodies 0x4CC5F8..0x4CC7C4) overridden by every XBehaviours class; scene object routines called by the behaviours"
+ },
+ {
+  "unit": "OSWScene",
+  "decl": "TOSWBaseBehaviour.function GetPropString(const AName: string): string; virtual;",
+  "why": "TOSWBaseBehaviour virtual slots 13..29 (VMT +$34..+$74; base bodies 0x4CC5F8..0x4CC7C4) overridden by every XBehaviours class; scene object routines called by the behaviours"
+ },
+ {
+  "unit": "OSWScene",
+  "decl": "TOSWBaseBehaviour.procedure GetPropVector4(const AName: string; out X, Y, Z, W: Single); virtual;",
+  "why": "TOSWBaseBehaviour virtual slots 13..29 (VMT +$34..+$74; base bodies 0x4CC5F8..0x4CC7C4) overridden by every XBehaviours class; scene object routines called by the behaviours"
+ },
+ {
+  "unit": "OSWScene",
+  "decl": "TOSWBaseBehaviour.procedure GetPropVector3(const AName: string; out X, Y, Z: Single); virtual;",
+  "why": "TOSWBaseBehaviour virtual slots 13..29 (VMT +$34..+$74; base bodies 0x4CC5F8..0x4CC7C4) overridden by every XBehaviours class; scene object routines called by the behaviours"
+ },
+ {
+  "unit": "OSWScene",
+  "decl": "TOSWBaseBehaviour.function LoadFromStruct(AStruct: TOSWParserStruct): Boolean; virtual;",
+  "why": "TOSWBaseBehaviour virtual slots 13..29 (VMT +$34..+$74; base bodies 0x4CC5F8..0x4CC7C4) overridden by every XBehaviours class; scene object routines called by the behaviours"
+ },
+ {
+  "unit": "OSWScene",
+  "decl": "TOSWBaseBehaviour.function SaveToStruct(AStruct: TOSWParserStruct): Boolean; virtual;",
+  "why": "TOSWBaseBehaviour virtual slots 13..29 (VMT +$34..+$74; base bodies 0x4CC5F8..0x4CC7C4) overridden by every XBehaviours class; scene object routines called by the behaviours"
+ },
+ {
+  "unit": "OSWScene",
+  "decl": "TOSWBaseBehaviour.procedure ResetDefaults; virtual;",
+  "why": "TOSWBaseBehaviour virtual slots 13..29 (VMT +$34..+$74; base bodies 0x4CC5F8..0x4CC7C4) overridden by every XBehaviours class; scene object routines called by the behaviours"
+ },
+ {
+  "unit": "OSWScene",
+  "decl": "TOSWBaseBehaviour.procedure Sub_004CC724; virtual;",
+  "why": "TOSWBaseBehaviour virtual slots 13..29 (VMT +$34..+$74; base bodies 0x4CC5F8..0x4CC7C4) overridden by every XBehaviours class; scene object routines called by the behaviours"
+ },
+ {
+  "unit": "OSWScene",
+  "decl": "TOSWBaseSceneObject.function Sub_004CC268: TMatrix;",
+  "why": "TOSWBaseBehaviour virtual slots 13..29 (VMT +$34..+$74; base bodies 0x4CC5F8..0x4CC7C4) overridden by every XBehaviours class; scene object routines called by the behaviours"
+ },
+ {
+  "unit": "OSWScene",
+  "decl": "TOSWBaseSceneObject.procedure Sub_004CC298(const AMatrix: TMatrix);",
+  "why": "TOSWBaseBehaviour virtual slots 13..29 (VMT +$34..+$74; base bodies 0x4CC5F8..0x4CC7C4) overridden by every XBehaviours class; scene object routines called by the behaviours"
+ },
+ {
+  "unit": "OSWScene",
+  "decl": "TOSWBaseSceneObject.procedure Sub_004CA110(const AMatrix: TMatrix);",
+  "why": "TOSWBaseBehaviour virtual slots 13..29 (VMT +$34..+$74; base bodies 0x4CC5F8..0x4CC7C4) overridden by every XBehaviours class; scene object routines called by the behaviours"
+ },
+ {
+  "unit": "OSWScene",
+  "decl": "TOSWBaseSceneObject.function Sub_004CA538(const V: TAffineVector): TAffineVector;",
+  "why": "TOSWBaseBehaviour virtual slots 13..29 (VMT +$34..+$74; base bodies 0x4CC5F8..0x4CC7C4) overridden by every XBehaviours class; scene object routines called by the behaviours"
+ },
+ {
+  "unit": "OSWScene",
+  "decl": "TOSWBaseSceneObject.function Sub_004CA4F8(const V: TAffineVector): TAffineVector;",
+  "why": "TOSWBaseBehaviour virtual slots 13..29 (VMT +$34..+$74; base bodies 0x4CC5F8..0x4CC7C4) overridden by every XBehaviours class; scene object routines called by the behaviours"
+ },
+ {
+  "unit": "OSWScene",
+  "decl": "TOSWBaseSceneObject.function Sub_004CA4D8(const V: TVector): TVector;",
+  "why": "TOSWBaseBehaviour virtual slots 13..29 (VMT +$34..+$74; base bodies 0x4CC5F8..0x4CC7C4) overridden by every XBehaviours class; scene object routines called by the behaviours"
+ },
+ {
+  "unit": "OSWScene",
+  "decl": "TOSWBaseSceneObject.function Sub_004CA428: TVector;",
+  "why": "TOSWBaseBehaviour virtual slots 13..29 (VMT +$34..+$74; base bodies 0x4CC5F8..0x4CC7C4) overridden by every XBehaviours class; scene object routines called by the behaviours"
+ },
+ {
+  "unit": "OSWScene",
+  "decl": "TOSWBaseSceneObject.function Sub_004CA3B8: TVector;",
+  "why": "TOSWBaseBehaviour virtual slots 13..29 (VMT +$34..+$74; base bodies 0x4CC5F8..0x4CC7C4) overridden by every XBehaviours class; scene object routines called by the behaviours"
+ },
+ {
+  "unit": "OSWScene",
+  "decl": "TOSWBaseSceneObject.procedure Sub_004CA37C(const V: TVector);",
+  "why": "TOSWBaseBehaviour virtual slots 13..29 (VMT +$34..+$74; base bodies 0x4CC5F8..0x4CC7C4) overridden by every XBehaviours class; scene object routines called by the behaviours"
+ },
+ {
+  "unit": "OSWScene",
+  "decl": "TOSWBaseSceneObject.procedure Sub_004C9E38(AValue: Boolean);",
+  "why": "TOSWBaseBehaviour virtual slots 13..29 (VMT +$34..+$74; base bodies 0x4CC5F8..0x4CC7C4) overridden by every XBehaviours class; scene object routines called by the behaviours"
+ },
+ {
+  "unit": "OSWScene",
+  "decl": "TOSWBaseSceneObject.procedure Sub_004C9DF0(AValue: Boolean);",
+  "why": "TOSWBaseBehaviour virtual slots 13..29 (VMT +$34..+$74; base bodies 0x4CC5F8..0x4CC7C4) overridden by every XBehaviours class; scene object routines called by the behaviours"
+ },
+ {
+  "unit": "OSWScene",
+  "decl": "TOSWBaseSceneObject.function Sub_004C9D90: Integer;",
+  "why": "TOSWBaseBehaviour virtual slots 13..29 (VMT +$34..+$74; base bodies 0x4CC5F8..0x4CC7C4) overridden by every XBehaviours class; scene object routines called by the behaviours"
+ },
+ {
+  "unit": "OSWScene",
+  "decl": "TOSWBaseSceneObject.function Sub_004C9D70(AIndex: Integer): TOSWBaseSceneObject;",
+  "why": "TOSWBaseBehaviour virtual slots 13..29 (VMT +$34..+$74; base bodies 0x4CC5F8..0x4CC7C4) overridden by every XBehaviours class; scene object routines called by the behaviours"
+ },
+ {
+  "unit": "OSWScene",
+  "decl": "TOSWBaseSceneObject.property Children[AIndex: Integer]: TOSWBaseSceneObject read Sub_004C9D70; default;",
+  "why": "TOSWBaseBehaviour virtual slots 13..29 (VMT +$34..+$74; base bodies 0x4CC5F8..0x4CC7C4) overridden by every XBehaviours class; scene object routines called by the behaviours"
+ },
+ {
+  "unit": "OSWScene",
+  "decl": "TOSWBaseSceneObject.property Count: Integer read Sub_004C9D90;",
+  "why": "TOSWBaseBehaviour virtual slots 13..29 (VMT +$34..+$74; base bodies 0x4CC5F8..0x4CC7C4) overridden by every XBehaviours class; scene object routines called by the behaviours"
+ },
+ {
+  "unit": "OSWScene",
+  "decl": "TOSWBaseSceneObject.procedure CoordinateChanged(Sender: TOSWCoordinates); virtual;",
+  "why": "TOSWBaseBehaviour virtual slots 13..29 (VMT +$34..+$74; base bodies 0x4CC5F8..0x4CC7C4) overridden by every XBehaviours class; scene object routines called by the behaviours"
+ },
+ {
+  "unit": "OSWScene",
+  "decl": "TOSWBaseSceneObject.property Parent: TOSWBaseSceneObject read FParent;",
+  "why": "TOSWBaseBehaviour virtual slots 13..29 (VMT +$34..+$74; base bodies 0x4CC5F8..0x4CC7C4) overridden by every XBehaviours class; scene object routines called by the behaviours"
+ },
+ {
+  "unit": "OSWScene",
+  "decl": "TOSWBaseSceneObject.property LocalMatrix: PMatrix read FLocalMatrix;",
+  "why": "TOSWBaseBehaviour virtual slots 13..29 (VMT +$34..+$74; base bodies 0x4CC5F8..0x4CC7C4) overridden by every XBehaviours class; scene object routines called by the behaviours"
+ },
+ {
+  "unit": "OSWMisc",
+  "decl": "TOSWCoordinates.function Sub_00890D28: TAffineVector;",
+  "why": "TOSWCoordinates routines called by the behaviours (0x890D28 get, 0x890D00 set affine, 0x890CD0 set vector, 0x890ACC translate, 0x890C7C set)"
+ },
+ {
+  "unit": "OSWMisc",
+  "decl": "TOSWCoordinates.procedure Sub_00890D00(const V: TAffineVector);",
+  "why": "TOSWCoordinates routines called by the behaviours (0x890D28 get, 0x890D00 set affine, 0x890CD0 set vector, 0x890ACC translate, 0x890C7C set)"
+ },
+ {
+  "unit": "OSWMisc",
+  "decl": "TOSWCoordinates.procedure Sub_00890CD0(const V: TVector);",
+  "why": "TOSWCoordinates routines called by the behaviours (0x890D28 get, 0x890D00 set affine, 0x890CD0 set vector, 0x890ACC translate, 0x890C7C set)"
+ },
+ {
+  "unit": "OSWMisc",
+  "decl": "TOSWCoordinates.procedure Sub_00890ACC(const V: TVector);",
+  "why": "TOSWCoordinates routines called by the behaviours (0x890D28 get, 0x890D00 set affine, 0x890CD0 set vector, 0x890ACC translate, 0x890C7C set)"
+ },
+ {
+  "unit": "OSWMisc",
+  "decl": "TOSWCoordinates.procedure Sub_00890C7C(const V: TAffineVector);",
+  "why": "TOSWCoordinates routines called by the behaviours (0x890D28 get, 0x890D00 set affine, 0x890CD0 set vector, 0x890ACC translate, 0x890C7C set)"
+ },
+ {
+  "unit": "OSWMisc",
+  "decl": "TOSWCoordinates.property AsVector: TVector read FCoords;",
+  "why": "TOSWCoordinates routines called by the behaviours (0x890D28 get, 0x890D00 set affine, 0x890CD0 set vector, 0x890ACC translate, 0x890C7C set)"
+ },
+ {
+  "unit": "OSWPersistentClasses",
+  "decl": "TPersistentObjectList.function Add(AItem: TObject): Integer;",
+  "why": "TPersistentObjectList methods (0x89DD90 Add, 0x89DE54 Delete, 0x89DF38 IndexOf, 0x89E128 DeleteAndFree, 0x89E1B4 CleanAndDestroy, VMT slots 18 Clear / 19 Clean) and Count/List/OwnsItems (+$C, +$8, +$18)"
+ },
+ {
+  "unit": "OSWPersistentClasses",
+  "decl": "TPersistentObjectList.procedure Delete(AIndex: Integer);",
+  "why": "TPersistentObjectList methods (0x89DD90 Add, 0x89DE54 Delete, 0x89DF38 IndexOf, 0x89E128 DeleteAndFree, 0x89E1B4 CleanAndDestroy, VMT slots 18 Clear / 19 Clean) and Count/List/OwnsItems (+$C, +$8, +$18)"
+ },
+ {
+  "unit": "OSWPersistentClasses",
+  "decl": "TPersistentObjectList.function IndexOf(AItem: TObject): Integer;",
+  "why": "TPersistentObjectList methods (0x89DD90 Add, 0x89DE54 Delete, 0x89DF38 IndexOf, 0x89E128 DeleteAndFree, 0x89E1B4 CleanAndDestroy, VMT slots 18 Clear / 19 Clean) and Count/List/OwnsItems (+$C, +$8, +$18)"
+ },
+ {
+  "unit": "OSWPersistentClasses",
+  "decl": "TPersistentObjectList.function Remove(AItem: TObject): Integer;",
+  "why": "TPersistentObjectList methods (0x89DD90 Add, 0x89DE54 Delete, 0x89DF38 IndexOf, 0x89E128 DeleteAndFree, 0x89E1B4 CleanAndDestroy, VMT slots 18 Clear / 19 Clean) and Count/List/OwnsItems (+$C, +$8, +$18)"
+ },
+ {
+  "unit": "OSWPersistentClasses",
+  "decl": "TPersistentObjectList.procedure DeleteAndFree(AIndex: Integer);",
+  "why": "TPersistentObjectList methods (0x89DD90 Add, 0x89DE54 Delete, 0x89DF38 IndexOf, 0x89E128 DeleteAndFree, 0x89E1B4 CleanAndDestroy, VMT slots 18 Clear / 19 Clean) and Count/List/OwnsItems (+$C, +$8, +$18)"
+ },
+ {
+  "unit": "OSWPersistentClasses",
+  "decl": "TPersistentObjectList.procedure Clear; virtual;",
+  "why": "TPersistentObjectList methods (0x89DD90 Add, 0x89DE54 Delete, 0x89DF38 IndexOf, 0x89E128 DeleteAndFree, 0x89E1B4 CleanAndDestroy, VMT slots 18 Clear / 19 Clean) and Count/List/OwnsItems (+$C, +$8, +$18)"
+ },
+ {
+  "unit": "OSWPersistentClasses",
+  "decl": "TPersistentObjectList.procedure Clean; virtual;",
+  "why": "TPersistentObjectList methods (0x89DD90 Add, 0x89DE54 Delete, 0x89DF38 IndexOf, 0x89E128 DeleteAndFree, 0x89E1B4 CleanAndDestroy, VMT slots 18 Clear / 19 Clean) and Count/List/OwnsItems (+$C, +$8, +$18)"
+ },
+ {
+  "unit": "OSWPersistentClasses",
+  "decl": "TPersistentObjectList.procedure CleanAndDestroy;",
+  "why": "TPersistentObjectList methods (0x89DD90 Add, 0x89DE54 Delete, 0x89DF38 IndexOf, 0x89E128 DeleteAndFree, 0x89E1B4 CleanAndDestroy, VMT slots 18 Clear / 19 Clean) and Count/List/OwnsItems (+$C, +$8, +$18)"
+ },
+ {
+  "unit": "OSWPersistentClasses",
+  "decl": "TPersistentObjectList.procedure Assign(Source: TPersistent); override;",
+  "why": "TPersistentObjectList methods (0x89DD90 Add, 0x89DE54 Delete, 0x89DF38 IndexOf, 0x89E128 DeleteAndFree, 0x89E1B4 CleanAndDestroy, VMT slots 18 Clear / 19 Clean) and Count/List/OwnsItems (+$C, +$8, +$18)"
+ },
+ {
+  "unit": "OSWPersistentClasses",
+  "decl": "TPersistentObjectList.property Count: Integer read FCount;",
+  "why": "TPersistentObjectList methods (0x89DD90 Add, 0x89DE54 Delete, 0x89DF38 IndexOf, 0x89E128 DeleteAndFree, 0x89E1B4 CleanAndDestroy, VMT slots 18 Clear / 19 Clean) and Count/List/OwnsItems (+$C, +$8, +$18)"
+ },
+ {
+  "unit": "OSWPersistentClasses",
+  "decl": "TPersistentObjectList.property List: PPointerObjectList read FList;",
+  "why": "TPersistentObjectList methods (0x89DD90 Add, 0x89DE54 Delete, 0x89DF38 IndexOf, 0x89E128 DeleteAndFree, 0x89E1B4 CleanAndDestroy, VMT slots 18 Clear / 19 Clean) and Count/List/OwnsItems (+$C, +$8, +$18)"
+ },
+ {
+  "unit": "OSWPersistentClasses",
+  "decl": "TPersistentObjectList.function Get(AIndex: Integer): TObject;",
+  "why": "TPersistentObjectList methods (0x89DD90 Add, 0x89DE54 Delete, 0x89DF38 IndexOf, 0x89E128 DeleteAndFree, 0x89E1B4 CleanAndDestroy, VMT slots 18 Clear / 19 Clean) and Count/List/OwnsItems (+$C, +$8, +$18)"
+ },
+ {
+  "unit": "OSWPersistentClasses",
+  "decl": "TPersistentObjectList.property Items[AIndex: Integer]: TObject read Get; default;",
+  "why": "TPersistentObjectList methods (0x89DD90 Add, 0x89DE54 Delete, 0x89DF38 IndexOf, 0x89E128 DeleteAndFree, 0x89E1B4 CleanAndDestroy, VMT slots 18 Clear / 19 Clean) and Count/List/OwnsItems (+$C, +$8, +$18)"
+ },
+ {
+  "unit": "OSWPersistentClasses",
+  "decl": "TPersistentObjectList.property OwnsItems: Boolean read FOwnsItems write FOwnsItems;",
+  "why": "TPersistentObjectList methods (0x89DD90 Add, 0x89DE54 Delete, 0x89DF38 IndexOf, 0x89E128 DeleteAndFree, 0x89E1B4 CleanAndDestroy, VMT slots 18 Clear / 19 Clean) and Count/List/OwnsItems (+$C, +$8, +$18)"
+ },
+ {
+  "unit": "OSWVectorLists",
+  "decl": "TBaseList.property ClearReleasesMemory: Boolean read FClearReleasesMemory write FClearReleasesMemory;",
+  "why": "TBaseList/TMatrixList routines and the +$19 Boolean (written False by the TLF animation constructors 0x622338/0x6251F0)"
+ },
+ {
+  "unit": "OSWVectorLists",
+  "decl": "TBaseList.procedure Sub_004A96C4;",
+  "why": "TBaseList/TMatrixList routines and the +$19 Boolean (written False by the TLF animation constructors 0x622338/0x6251F0)"
+ },
+ {
+  "unit": "OSWVectorLists",
+  "decl": "TBaseList.procedure Sub_004A96E8(AIndex: Integer);",
+  "why": "TBaseList/TMatrixList routines and the +$19 Boolean (written False by the TLF animation constructors 0x622338/0x6251F0)"
+ },
+ {
+  "unit": "OSWVectorLists",
+  "decl": "TBaseList.procedure Assign(Source: TPersistent); override;",
+  "why": "TBaseList/TMatrixList routines and the +$19 Boolean (written False by the TLF animation constructors 0x622338/0x6251F0)"
+ },
+ {
+  "unit": "OSWVectorLists",
+  "decl": "TMatrixList.procedure Sub_004AA38C(const M: TMatrix);",
+  "why": "TBaseList/TMatrixList routines and the +$19 Boolean (written False by the TLF animation constructors 0x622338/0x6251F0)"
+ },
+ {
+  "unit": "OSWVectorLists",
+  "decl": "TMatrixList.function Sub_004AA3C8(AIndex: Integer): TMatrix;",
+  "why": "TBaseList/TMatrixList routines and the +$19 Boolean (written False by the TLF animation constructors 0x622338/0x6251F0)"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "XVector: TAffineVector = (1, 0, 0);",
+  "why": "vector routines called by XBehaviours (the unnamed ones by VA, signatures from the call sites) and the typed constants XVector/YVector/ZVector/NullHmgPoint/cPIdiv180 (slots 0x8FC834/0x8FC6BC/0x8FC358/0x8FC308/0x8FCB48)"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "YVector: TAffineVector = (0, 1, 0);",
+  "why": "vector routines called by XBehaviours (the unnamed ones by VA, signatures from the call sites) and the typed constants XVector/YVector/ZVector/NullHmgPoint/cPIdiv180 (slots 0x8FC834/0x8FC6BC/0x8FC358/0x8FC308/0x8FCB48)"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "ZVector: TAffineVector = (0, 0, 1);",
+  "why": "vector routines called by XBehaviours (the unnamed ones by VA, signatures from the call sites) and the typed constants XVector/YVector/ZVector/NullHmgPoint/cPIdiv180 (slots 0x8FC834/0x8FC6BC/0x8FC358/0x8FC308/0x8FCB48)"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "NullHmgPoint: TVector = (0, 0, 0, 1);",
+  "why": "vector routines called by XBehaviours (the unnamed ones by VA, signatures from the call sites) and the typed constants XVector/YVector/ZVector/NullHmgPoint/cPIdiv180 (slots 0x8FC834/0x8FC6BC/0x8FC358/0x8FC308/0x8FCB48)"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "cPIdiv180: Single = 0.017453292519943295;",
+  "why": "vector routines called by XBehaviours (the unnamed ones by VA, signatures from the call sites) and the typed constants XVector/YVector/ZVector/NullHmgPoint/cPIdiv180 (slots 0x8FC834/0x8FC6BC/0x8FC358/0x8FC308/0x8FCB48)"
+ },
+ {
+  "unit": "OSWMovement",
+  "decl": "TOSWPathNode: fields visible to other units (not private)",
+  "why": "TOSWMovement (base class of TXMoveRotateWaveBehaviour, size $30) and TOSWMovementPath with the fields/routines XBehaviours uses (0x604B34..0x605EB0)"
+ },
+ {
+  "unit": "OSWMovement",
+  "decl": "TOSWPathNodes.function Sub_00604B34(I: Integer): TOSWPathNode;",
+  "why": "TOSWMovement (base class of TXMoveRotateWaveBehaviour, size $30) and TOSWMovementPath with the fields/routines XBehaviours uses (0x604B34..0x605EB0)"
+ },
+ {
+  "unit": "OSWMovement",
+  "decl": "TOSWMovementPaths.function Sub_0060590C(I: Integer): TOSWMovementPath;",
+  "why": "TOSWMovement (base class of TXMoveRotateWaveBehaviour, size $30) and TOSWMovementPath with the fields/routines XBehaviours uses (0x604B34..0x605EB0)"
+ },
+ {
+  "unit": "XMiniMap",
+  "decl": "TXPrimitive: fields visible to other units (not private)",
+  "why": "mini-map primitive (TXPrimitive fields +$08 owner object, +$38 PrimitiveIndex, +$44 ListIndex must be visible) and TXMiniMap routines used by TXMiniMapPrimitiveBehaviour"
+ },
+ {
+  "unit": "XMiniMap",
+  "decl": "TXPrimitive.procedure Sub_00776464(X, Z: Single);",
+  "why": "mini-map primitive (TXPrimitive fields +$08 owner object, +$38 PrimitiveIndex, +$44 ListIndex must be visible) and TXMiniMap routines used by TXMiniMapPrimitiveBehaviour"
+ },
+ {
+  "unit": "XMiniMap",
+  "decl": "TXPrimitive.procedure Sub_00776478(X, Z: Single);",
+  "why": "mini-map primitive (TXPrimitive fields +$08 owner object, +$38 PrimitiveIndex, +$44 ListIndex must be visible) and TXMiniMap routines used by TXMiniMapPrimitiveBehaviour"
+ },
+ {
+  "unit": "XMMPrimitives",
+  "decl": "TXMMPrimitiveItem: fields visible to other units (not private)",
+  "why": "TXMMPrimitiveCollection lookups and TXMMPrimitiveItem.Name visible"
+ },
+ {
+  "unit": "XMMPrimitives",
+  "decl": "TXMMPrimitiveCollection.function Sub_005A1F60(I: Integer): TXMMPrimitiveItem;",
+  "why": "TXMMPrimitiveCollection lookups and TXMMPrimitiveItem.Name visible"
+ },
+ {
+  "unit": "XMMPrimitives",
+  "decl": "TXMMPrimitiveCollection.function Sub_005A1F74(const AName: AnsiString): TXMMPrimitiveItem;",
+  "why": "TXMMPrimitiveCollection lookups and TXMMPrimitiveItem.Name visible"
+ },
+ {
+  "unit": "XStateMachine",
+  "decl": "TXStateMachine: fields visible to other units (not private)",
+  "why": "TXStateMachine/TXBaseState/TXStateMachineStack fields visible (FField0842 at +$10 holds the owner scene object: TObject, not Integer) and the routines used by the state/condition machine behaviours"
+ },
+ {
+  "unit": "XStateMachine",
+  "decl": "TXBaseState: fields visible to other units (not private)",
+  "why": "TXStateMachine/TXBaseState/TXStateMachineStack fields visible (FField0842 at +$10 holds the owner scene object: TObject, not Integer) and the routines used by the state/condition machine behaviours"
+ },
+ {
+  "unit": "XStateMachine",
+  "decl": "TXStateMachineStack: fields visible to other units (not private)",
+  "why": "TXStateMachine/TXBaseState/TXStateMachineStack fields visible (FField0842 at +$10 holds the owner scene object: TObject, not Integer) and the routines used by the state/condition machine behaviours"
+ },
+ {
+  "unit": "XStateMachine",
+  "decl": "FField0842: TObject; instead of FField0842: Integer;",
+  "why": "TXStateMachine/TXBaseState/TXStateMachineStack fields visible (FField0842 at +$10 holds the owner scene object: TObject, not Integer) and the routines used by the state/condition machine behaviours"
+ },
+ {
+  "unit": "XStateMachine",
+  "decl": "TXStateMachine.function Sub_00863B54: Integer;",
+  "why": "TXStateMachine/TXBaseState/TXStateMachineStack fields visible (FField0842 at +$10 holds the owner scene object: TObject, not Integer) and the routines used by the state/condition machine behaviours"
+ },
+ {
+  "unit": "XStateMachine",
+  "decl": "TXStateMachine.function Sub_00863AA0(I: Integer): TXBaseState;",
+  "why": "TXStateMachine/TXBaseState/TXStateMachineStack fields visible (FField0842 at +$10 holds the owner scene object: TObject, not Integer) and the routines used by the state/condition machine behaviours"
+ },
+ {
+  "unit": "XStateMachine",
+  "decl": "TXStateMachine.function Sub_00863C3C(const AName: AnsiString): Integer;",
+  "why": "TXStateMachine/TXBaseState/TXStateMachineStack fields visible (FField0842 at +$10 holds the owner scene object: TObject, not Integer) and the routines used by the state/condition machine behaviours"
+ },
+ {
+  "unit": "XStateMachine",
+  "decl": "TXStateMachine.function Sub_00863E74(I: Integer): AnsiString;",
+  "why": "TXStateMachine/TXBaseState/TXStateMachineStack fields visible (FField0842 at +$10 holds the owner scene object: TObject, not Integer) and the routines used by the state/condition machine behaviours"
+ },
+ {
+  "unit": "XStateMachine",
+  "decl": "TXStateMachine.procedure Sub_00863AF4(I: Integer);",
+  "why": "TXStateMachine/TXBaseState/TXStateMachineStack fields visible (FField0842 at +$10 holds the owner scene object: TObject, not Integer) and the routines used by the state/condition machine behaviours"
+ },
+ {
+  "unit": "XStateMachine",
+  "decl": "TXStateMachine.procedure Sub_008639CC;",
+  "why": "TXStateMachine/TXBaseState/TXStateMachineStack fields visible (FField0842 at +$10 holds the owner scene object: TObject, not Integer) and the routines used by the state/condition machine behaviours"
+ },
+ {
+  "unit": "XStateMachine",
+  "decl": "TXStateMachine.procedure Sub_00863EB8(ASource: TXStateMachine);",
+  "why": "TXStateMachine/TXBaseState/TXStateMachineStack fields visible (FField0842 at +$10 holds the owner scene object: TObject, not Integer) and the routines used by the state/condition machine behaviours"
+ },
+ {
+  "unit": "XStateMachine",
+  "decl": "TXStateMachine.function Sub_008642F8(I: Integer): Integer;",
+  "why": "TXStateMachine/TXBaseState/TXStateMachineStack fields visible (FField0842 at +$10 holds the owner scene object: TObject, not Integer) and the routines used by the state/condition machine behaviours"
+ },
+ {
+  "unit": "XStateMachine",
+  "decl": "TXStateMachine.function Sub_00864238(I: Integer): Single;",
+  "why": "TXStateMachine/TXBaseState/TXStateMachineStack fields visible (FField0842 at +$10 holds the owner scene object: TObject, not Integer) and the routines used by the state/condition machine behaviours"
+ },
+ {
+  "unit": "XStateMachine",
+  "decl": "TXStateMachine.function Sub_008643A8(I: Integer): Byte;",
+  "why": "TXStateMachine/TXBaseState/TXStateMachineStack fields visible (FField0842 at +$10 holds the owner scene object: TObject, not Integer) and the routines used by the state/condition machine behaviours"
+ },
+ {
+  "unit": "XStateMachine",
+  "decl": "TXStateMachine.function Sub_00864210(I: Integer): AnsiString;",
+  "why": "TXStateMachine/TXBaseState/TXStateMachineStack fields visible (FField0842 at +$10 holds the owner scene object: TObject, not Integer) and the routines used by the state/condition machine behaviours"
+ },
+ {
+  "unit": "XStateMachine",
+  "decl": "TXStateMachineStack.function Sub_00865338(const AKey: AnsiString): Integer;",
+  "why": "TXStateMachine/TXBaseState/TXStateMachineStack fields visible (FField0842 at +$10 holds the owner scene object: TObject, not Integer) and the routines used by the state/condition machine behaviours"
+ },
+ {
+  "unit": "XStateMachine",
+  "decl": "TXStateMachineStack.function Sub_00865374(I: Integer): AnsiString;",
+  "why": "TXStateMachine/TXBaseState/TXStateMachineStack fields visible (FField0842 at +$10 holds the owner scene object: TObject, not Integer) and the routines used by the state/condition machine behaviours"
+ },
+ {
+  "unit": "XStateMachineLibrary",
+  "decl": "TXStateMachineLibrary.function Sub_0056A838(const AName: AnsiString): TXStateMachine;",
+  "why": "library lookup 0x56A838"
+ },
+ {
+  "unit": "XGameObject",
+  "decl": "TXGameObject: fields visible to other units (not private)",
+  "why": "TXGameObject fields visible (FActive A0, FActor A4, FOwnerPlayer A8, FStateTargetObject B0, FField0495 CC, FField0226 10C, FUniqueID 174) and routines called by the behaviours"
+ },
+ {
+  "unit": "XGameObject",
+  "decl": "TXGameObject.function Sub_007C7D48: AnsiString;",
+  "why": "TXGameObject fields visible (FActive A0, FActor A4, FOwnerPlayer A8, FStateTargetObject B0, FField0495 CC, FField0226 10C, FUniqueID 174) and routines called by the behaviours"
+ },
+ {
+  "unit": "XGameObject",
+  "decl": "TXGameObject.function Sub_007C7E58: AnsiString;",
+  "why": "TXGameObject fields visible (FActive A0, FActor A4, FOwnerPlayer A8, FStateTargetObject B0, FField0495 CC, FField0226 10C, FUniqueID 174) and routines called by the behaviours"
+ },
+ {
+  "unit": "XGameObject",
+  "decl": "TXGameObject.function Sub_007C7DB8: AnsiString;",
+  "why": "TXGameObject fields visible (FActive A0, FActor A4, FOwnerPlayer A8, FStateTargetObject B0, FField0495 CC, FField0226 10C, FUniqueID 174) and routines called by the behaviours"
+ },
+ {
+  "unit": "XGameObject",
+  "decl": "TXGameObject.function Sub_007CCD38(const AName: AnsiString; ARecursive: Boolean): TXGameObject;",
+  "why": "TXGameObject fields visible (FActive A0, FActor A4, FOwnerPlayer A8, FStateTargetObject B0, FField0495 CC, FField0226 10C, FUniqueID 174) and routines called by the behaviours"
+ },
+ {
+  "unit": "XGameObject",
+  "decl": "TXGameObject.function Sub_007CFD08: TXGameObject;",
+  "why": "TXGameObject fields visible (FActive A0, FActor A4, FOwnerPlayer A8, FStateTargetObject B0, FField0495 CC, FField0226 10C, FUniqueID 174) and routines called by the behaviours"
+ },
+ {
+  "unit": "XGameObject",
+  "decl": "TXGameObject.procedure Sub_007CA310(const AState: AnsiString);",
+  "why": "TXGameObject fields visible (FActive A0, FActor A4, FOwnerPlayer A8, FStateTargetObject B0, FField0495 CC, FField0226 10C, FUniqueID 174) and routines called by the behaviours"
+ },
+ {
+  "unit": "XGameObject",
+  "decl": "TXGameObject.procedure Sub_007CBA68(AValue: Boolean);",
+  "why": "TXGameObject fields visible (FActive A0, FActor A4, FOwnerPlayer A8, FStateTargetObject B0, FField0495 CC, FField0226 10C, FUniqueID 174) and routines called by the behaviours"
+ },
+ {
+  "unit": "XGameObject",
+  "decl": "TXGameObject.function Sub_007C772C: Integer;",
+  "why": "TXGameObject fields visible (FActive A0, FActor A4, FOwnerPlayer A8, FStateTargetObject B0, FField0495 CC, FField0226 10C, FUniqueID 174) and routines called by the behaviours"
+ },
+ {
+  "unit": "XGameObject",
+  "decl": "TXGameObject.function Sub_007CC45C: TAffineVector;",
+  "why": "TXGameObject fields visible (FActive A0, FActor A4, FOwnerPlayer A8, FStateTargetObject B0, FField0495 CC, FField0226 10C, FUniqueID 174) and routines called by the behaviours"
+ },
+ {
+  "unit": "XGameObject",
+  "decl": "TXGameObject.procedure Sub_007C4DB0(const progressTime: TProgressTimes);",
+  "why": "TXGameObject fields visible (FActive A0, FActor A4, FOwnerPlayer A8, FStateTargetObject B0, FField0495 CC, FField0226 10C, FUniqueID 174) and routines called by the behaviours"
+ },
+ {
+  "unit": "XGameObject",
+  "decl": "TXGameObject.function Sub_007C32EC: TXStateMachine;",
+  "why": "TXGameObject fields visible (FActive A0, FActor A4, FOwnerPlayer A8, FStateTargetObject B0, FField0495 CC, FField0226 10C, FUniqueID 174) and routines called by the behaviours"
+ },
+ {
+  "unit": "XGameObject",
+  "decl": "TXGameObject.function Sub_007D0280: TXStateMachineLibrary;",
+  "why": "TXGameObject fields visible (FActive A0, FActor A4, FOwnerPlayer A8, FStateTargetObject B0, FField0495 CC, FField0226 10C, FUniqueID 174) and routines called by the behaviours"
+ },
+ {
+  "unit": "XLODProxyActor",
+  "decl": "TXLODProxyActor: fields visible to other units (not private)",
+  "why": "TXLODProxyActor fields visible (FMasterObject A0, FCurrentFrame B4, FFrameDelta B8, FField0959 BC, FStartFrame C8, FEndFrame CC) for the TLF animation behaviours"
+ },
+ {
+  "unit": "XGroup",
+  "decl": "TXGroup: fields visible to other units (not private)",
+  "why": "TXGroup fields visible (FName, FEnabled) and Sub_007B1D74 (add object)"
+ },
+ {
+  "unit": "XGroup",
+  "decl": "TXGroup.procedure Sub_007B1D74(AObject: TObject);",
+  "why": "TXGroup fields visible (FName, FEnabled) and Sub_007B1D74 (add object)"
+ },
+ {
+  "unit": "XDateTimeManager",
+  "decl": "TXDateTimeManager.function GetCurrentIntervalFactor: Single;",
+  "why": "interval factor of the date/time manager instance"
+ },
+ {
+  "unit": "XDateTimeManager",
+  "decl": "function Sub_00872CE4: TXDateTimeManager;",
+  "why": "interval factor of the date/time manager instance"
+ },
+ {
+  "unit": "XDecal",
+  "decl": "TXDecalManager.function Sub_0080C874(const AName: AnsiString): TOSWCustomSceneObject;",
+  "why": "TXDecal (class 0x80973C) with the fields at +$A0 material, +$A8 name, +$B0 width, +$B4 height, +$B8 tex offset, +$C4 scale factor, +$D0 tex scale, +$10C epsilon, +$110..+$113 flags, and the manager lookups"
+ },
+ {
+  "unit": "XDecal",
+  "decl": "TXDecalManager.function Sub_0080C728(ASpacePartition: TObject; const ALibName: AnsiString): TOSWCustomSceneObject;",
+  "why": "TXDecal (class 0x80973C) with the fields at +$A0 material, +$A8 name, +$B0 width, +$B4 height, +$B8 tex offset, +$C4 scale factor, +$D0 tex scale, +$10C epsilon, +$110..+$113 flags, and the manager lookups"
+ },
+ {
+  "unit": "XDMScript",
+  "decl": "function Sub_00705944: TObject;",
+  "why": "script object handle -> object (0x706090 on the script instance 0x705944)"
+ },
+ {
+  "unit": "XDMScript",
+  "decl": "function Sub_00706090(AScript: TObject; AHandle: PtrInt): TObject;",
+  "why": "script object handle -> object (0x706090 on the script instance 0x705944)"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "function AffineVectorFromVector(const Source: TVector): TAffineVector;",
+  "why": "vector routines called by XBehaviours (the unnamed ones by VA, signatures from the call sites) and the typed constants XVector/YVector/ZVector/NullHmgPoint/cPIdiv180 (slots 0x8FC834/0x8FC6BC/0x8FC358/0x8FC308/0x8FCB48)"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "function AffineVectorMake(X, Y, Z: Single): TAffineVector;",
+  "why": "vector routines called by XBehaviours (the unnamed ones by VA, signatures from the call sites) and the typed constants XVector/YVector/ZVector/NullHmgPoint/cPIdiv180 (slots 0x8FC834/0x8FC6BC/0x8FC358/0x8FC308/0x8FCB48)"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "function VectorMake(const Source: TAffineVector; W: Single = 0): TVector;",
+  "why": "vector routines called by XBehaviours (the unnamed ones by VA, signatures from the call sites) and the typed constants XVector/YVector/ZVector/NullHmgPoint/cPIdiv180 (slots 0x8FC834/0x8FC6BC/0x8FC358/0x8FC308/0x8FCB48)"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "function VectorSubtract3(const A, B: TAffineVector): TAffineVector;",
+  "why": "vector routines called by XBehaviours (the unnamed ones by VA, signatures from the call sites) and the typed constants XVector/YVector/ZVector/NullHmgPoint/cPIdiv180 (slots 0x8FC834/0x8FC6BC/0x8FC358/0x8FC308/0x8FCB48)"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "function VectorAdd3(const A, B: TAffineVector): TAffineVector;",
+  "why": "vector routines called by XBehaviours (the unnamed ones by VA, signatures from the call sites) and the typed constants XVector/YVector/ZVector/NullHmgPoint/cPIdiv180 (slots 0x8FC834/0x8FC6BC/0x8FC358/0x8FC308/0x8FCB48)"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "function VectorScale3(const Vector: TAffineVector; Factor: Single): TAffineVector;",
+  "why": "vector routines called by XBehaviours (the unnamed ones by VA, signatures from the call sites) and the typed constants XVector/YVector/ZVector/NullHmgPoint/cPIdiv180 (slots 0x8FC834/0x8FC6BC/0x8FC358/0x8FC308/0x8FCB48)"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "function VectorDot3(const A, B: TAffineVector): Single;",
+  "why": "vector routines called by XBehaviours (the unnamed ones by VA, signatures from the call sites) and the typed constants XVector/YVector/ZVector/NullHmgPoint/cPIdiv180 (slots 0x8FC834/0x8FC6BC/0x8FC358/0x8FC308/0x8FCB48)"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "function VectorCross4(const A, B: TVector): TVector;",
+  "why": "vector routines called by XBehaviours (the unnamed ones by VA, signatures from the call sites) and the typed constants XVector/YVector/ZVector/NullHmgPoint/cPIdiv180 (slots 0x8FC834/0x8FC6BC/0x8FC358/0x8FC308/0x8FCB48)"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "function VectorNorm3(const Vector: TAffineVector): Single;",
+  "why": "vector routines called by XBehaviours (the unnamed ones by VA, signatures from the call sites) and the typed constants XVector/YVector/ZVector/NullHmgPoint/cPIdiv180 (slots 0x8FC834/0x8FC6BC/0x8FC358/0x8FC308/0x8FCB48)"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "function VectorTransform3(const Vector: TAffineVector; const Matrix: TMatrix): TAffineVector;",
+  "why": "vector routines called by XBehaviours (the unnamed ones by VA, signatures from the call sites) and the typed constants XVector/YVector/ZVector/NullHmgPoint/cPIdiv180 (slots 0x8FC834/0x8FC6BC/0x8FC358/0x8FC308/0x8FCB48)"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "procedure NormalizeVector3(var Vector: TAffineVector);",
+  "why": "vector routines called by XBehaviours (the unnamed ones by VA, signatures from the call sites) and the typed constants XVector/YVector/ZVector/NullHmgPoint/cPIdiv180 (slots 0x8FC834/0x8FC6BC/0x8FC358/0x8FC308/0x8FCB48)"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "procedure NormalizeVector4(var Vector: TVector);",
+  "why": "vector routines called by XBehaviours (the unnamed ones by VA, signatures from the call sites) and the typed constants XVector/YVector/ZVector/NullHmgPoint/cPIdiv180 (slots 0x8FC834/0x8FC6BC/0x8FC358/0x8FC308/0x8FCB48)"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "procedure ScaleVectorScalar(var Vector: TAffineVector; const Factor: Single);",
+  "why": "vector routines called by XBehaviours (the unnamed ones by VA, signatures from the call sites) and the typed constants XVector/YVector/ZVector/NullHmgPoint/cPIdiv180 (slots 0x8FC834/0x8FC6BC/0x8FC358/0x8FC308/0x8FCB48)"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "procedure TranslateMatrix(var Matrix: TMatrix; const Delta: TAffineVector);",
+  "why": "vector routines called by XBehaviours (the unnamed ones by VA, signatures from the call sites) and the typed constants XVector/YVector/ZVector/NullHmgPoint/cPIdiv180 (slots 0x8FC834/0x8FC6BC/0x8FC358/0x8FC308/0x8FCB48)"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "function Sub_004A2A60(const A, B: TAffineVector): TAffineVector;",
+  "why": "vector routines called by XBehaviours (the unnamed ones by VA, signatures from the call sites) and the typed constants XVector/YVector/ZVector/NullHmgPoint/cPIdiv180 (slots 0x8FC834/0x8FC6BC/0x8FC358/0x8FC308/0x8FCB48)"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "procedure Sub_004A2188(var V: TAffineVector; X, Y, Z: Single);",
+  "why": "vector routines called by XBehaviours (the unnamed ones by VA, signatures from the call sites) and the typed constants XVector/YVector/ZVector/NullHmgPoint/cPIdiv180 (slots 0x8FC834/0x8FC6BC/0x8FC358/0x8FC308/0x8FCB48)"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "procedure Sub_004A2170(var V: TAffineVector; X, Y, Z: Single);",
+  "why": "vector routines called by XBehaviours (the unnamed ones by VA, signatures from the call sites) and the typed constants XVector/YVector/ZVector/NullHmgPoint/cPIdiv180 (slots 0x8FC834/0x8FC6BC/0x8FC358/0x8FC308/0x8FCB48)"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "procedure Sub_004A225C(var V: TVector; X, Y, Z, W: Single);",
+  "why": "vector routines called by XBehaviours (the unnamed ones by VA, signatures from the call sites) and the typed constants XVector/YVector/ZVector/NullHmgPoint/cPIdiv180 (slots 0x8FC834/0x8FC6BC/0x8FC358/0x8FC308/0x8FCB48)"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "procedure Sub_004A229C(var Dest: TVector; const Source: TVector);",
+  "why": "vector routines called by XBehaviours (the unnamed ones by VA, signatures from the call sites) and the typed constants XVector/YVector/ZVector/NullHmgPoint/cPIdiv180 (slots 0x8FC834/0x8FC6BC/0x8FC358/0x8FC308/0x8FCB48)"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "function Sub_004A27A4(const A, B: TAffineVector; F: Single): TAffineVector;",
+  "why": "vector routines called by XBehaviours (the unnamed ones by VA, signatures from the call sites) and the typed constants XVector/YVector/ZVector/NullHmgPoint/cPIdiv180 (slots 0x8FC834/0x8FC6BC/0x8FC358/0x8FC308/0x8FCB48)"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "function Sub_004A2B6C(A, B, T: Single): Single;",
+  "why": "vector routines called by XBehaviours (the unnamed ones by VA, signatures from the call sites) and the typed constants XVector/YVector/ZVector/NullHmgPoint/cPIdiv180 (slots 0x8FC834/0x8FC6BC/0x8FC358/0x8FC308/0x8FCB48)"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "function Sub_004A2C00(const A, B: TAffineVector; T: Single): TAffineVector;",
+  "why": "vector routines called by XBehaviours (the unnamed ones by VA, signatures from the call sites) and the typed constants XVector/YVector/ZVector/NullHmgPoint/cPIdiv180 (slots 0x8FC834/0x8FC6BC/0x8FC358/0x8FC308/0x8FCB48)"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "function Sub_004A2C34(const A, B: TMatrix; T: Single): TMatrix;",
+  "why": "vector routines called by XBehaviours (the unnamed ones by VA, signatures from the call sites) and the typed constants XVector/YVector/ZVector/NullHmgPoint/cPIdiv180 (slots 0x8FC834/0x8FC6BC/0x8FC358/0x8FC308/0x8FCB48)"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "function Sub_004A31FC(const V: TAffineVector): Single;",
+  "why": "vector routines called by XBehaviours (the unnamed ones by VA, signatures from the call sites) and the typed constants XVector/YVector/ZVector/NullHmgPoint/cPIdiv180 (slots 0x8FC834/0x8FC6BC/0x8FC358/0x8FC308/0x8FCB48)"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "function Sub_004A3214(const V: TAffineVector): Single;",
+  "why": "vector routines called by XBehaviours (the unnamed ones by VA, signatures from the call sites) and the typed constants XVector/YVector/ZVector/NullHmgPoint/cPIdiv180 (slots 0x8FC834/0x8FC6BC/0x8FC358/0x8FC308/0x8FCB48)"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "function Sub_004A3308(const V: TAffineVector): TAffineVector;",
+  "why": "vector routines called by XBehaviours (the unnamed ones by VA, signatures from the call sites) and the typed constants XVector/YVector/ZVector/NullHmgPoint/cPIdiv180 (slots 0x8FC834/0x8FC6BC/0x8FC358/0x8FC308/0x8FCB48)"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "function Sub_004A3528(const A, B: TAffineVector): Single;",
+  "why": "vector routines called by XBehaviours (the unnamed ones by VA, signatures from the call sites) and the typed constants XVector/YVector/ZVector/NullHmgPoint/cPIdiv180 (slots 0x8FC834/0x8FC6BC/0x8FC358/0x8FC308/0x8FCB48)"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "function Sub_004A3740(const A, B: TVector): TVector;",
+  "why": "vector routines called by XBehaviours (the unnamed ones by VA, signatures from the call sites) and the typed constants XVector/YVector/ZVector/NullHmgPoint/cPIdiv180 (slots 0x8FC834/0x8FC6BC/0x8FC358/0x8FC308/0x8FCB48)"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "procedure Sub_004A3A84(var V: TAffineVector; const Axis: TAffineVector; Angle: Single);",
+  "why": "vector routines called by XBehaviours (the unnamed ones by VA, signatures from the call sites) and the typed constants XVector/YVector/ZVector/NullHmgPoint/cPIdiv180 (slots 0x8FC834/0x8FC6BC/0x8FC358/0x8FC308/0x8FCB48)"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "function Sub_004A3B00(const V: TVector; const Axis: TAffineVector; Angle: Single): TVector;",
+  "why": "vector routines called by XBehaviours (the unnamed ones by VA, signatures from the call sites) and the typed constants XVector/YVector/ZVector/NullHmgPoint/cPIdiv180 (slots 0x8FC834/0x8FC6BC/0x8FC358/0x8FC308/0x8FCB48)"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "function Sub_004A3F34(const Axis: TAffineVector; Angle: Single): TMatrix;",
+  "why": "vector routines called by XBehaviours (the unnamed ones by VA, signatures from the call sites) and the typed constants XVector/YVector/ZVector/NullHmgPoint/cPIdiv180 (slots 0x8FC834/0x8FC6BC/0x8FC358/0x8FC308/0x8FCB48)"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "function Sub_004A405C(const A, B: TMatrix): TMatrix;",
+  "why": "vector routines called by XBehaviours (the unnamed ones by VA, signatures from the call sites) and the typed constants XVector/YVector/ZVector/NullHmgPoint/cPIdiv180 (slots 0x8FC834/0x8FC6BC/0x8FC358/0x8FC308/0x8FCB48)"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "function Sub_004A572C(const P: TVector; const N: TAffineVector): TVector;",
+  "why": "vector routines called by XBehaviours (the unnamed ones by VA, signatures from the call sites) and the typed constants XVector/YVector/ZVector/NullHmgPoint/cPIdiv180 (slots 0x8FC834/0x8FC6BC/0x8FC358/0x8FC308/0x8FCB48)"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "procedure Sub_004A7C6C(const V, N: TAffineVector; const Plane: TVector; var R: TAffineVector);",
+  "why": "vector routines called by XBehaviours (the unnamed ones by VA, signatures from the call sites) and the typed constants XVector/YVector/ZVector/NullHmgPoint/cPIdiv180 (slots 0x8FC834/0x8FC6BC/0x8FC358/0x8FC308/0x8FCB48)"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "function Sub_004A64B8(A: Single): Single;",
+  "why": "vector routines called by XBehaviours (the unnamed ones by VA, signatures from the call sites) and the typed constants XVector/YVector/ZVector/NullHmgPoint/cPIdiv180 (slots 0x8FC834/0x8FC6BC/0x8FC358/0x8FC308/0x8FCB48)"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "function Sub_004A64E4(A: Single): Single;",
+  "why": "vector routines called by XBehaviours (the unnamed ones by VA, signatures from the call sites) and the typed constants XVector/YVector/ZVector/NullHmgPoint/cPIdiv180 (slots 0x8FC834/0x8FC6BC/0x8FC358/0x8FC308/0x8FCB48)"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "function Sub_004A6520(A: Single): Single;",
+  "why": "vector routines called by XBehaviours (the unnamed ones by VA, signatures from the call sites) and the typed constants XVector/YVector/ZVector/NullHmgPoint/cPIdiv180 (slots 0x8FC834/0x8FC6BC/0x8FC358/0x8FC308/0x8FCB48)"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "function Sub_004A6530(A: Single): Single;",
+  "why": "vector routines called by XBehaviours (the unnamed ones by VA, signatures from the call sites) and the typed constants XVector/YVector/ZVector/NullHmgPoint/cPIdiv180 (slots 0x8FC834/0x8FC6BC/0x8FC358/0x8FC308/0x8FCB48)"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "function Sub_004A67B8(A: Single): Single;",
+  "why": "vector routines called by XBehaviours (the unnamed ones by VA, signatures from the call sites) and the typed constants XVector/YVector/ZVector/NullHmgPoint/cPIdiv180 (slots 0x8FC834/0x8FC6BC/0x8FC358/0x8FC308/0x8FCB48)"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "function Sub_004A6924(A: Single): Single;",
+  "why": "vector routines called by XBehaviours (the unnamed ones by VA, signatures from the call sites) and the typed constants XVector/YVector/ZVector/NullHmgPoint/cPIdiv180 (slots 0x8FC834/0x8FC6BC/0x8FC358/0x8FC308/0x8FCB48)"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "function Sub_004A698C(A: Single): Single;",
+  "why": "vector routines called by XBehaviours (the unnamed ones by VA, signatures from the call sites) and the typed constants XVector/YVector/ZVector/NullHmgPoint/cPIdiv180 (slots 0x8FC834/0x8FC6BC/0x8FC358/0x8FC308/0x8FCB48)"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "function Sub_004A69FC(A: Single): Single;",
+  "why": "vector routines called by XBehaviours (the unnamed ones by VA, signatures from the call sites) and the typed constants XVector/YVector/ZVector/NullHmgPoint/cPIdiv180 (slots 0x8FC834/0x8FC6BC/0x8FC358/0x8FC308/0x8FCB48)"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "function Sub_004A6AF8(A: Single): Single;",
+  "why": "vector routines called by XBehaviours (the unnamed ones by VA, signatures from the call sites) and the typed constants XVector/YVector/ZVector/NullHmgPoint/cPIdiv180 (slots 0x8FC834/0x8FC6BC/0x8FC358/0x8FC308/0x8FCB48)"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "function Sub_004A6E64(A, AMin, AMax: Single): Single;",
+  "why": "vector routines called by XBehaviours (the unnamed ones by VA, signatures from the call sites) and the typed constants XVector/YVector/ZVector/NullHmgPoint/cPIdiv180 (slots 0x8FC834/0x8FC6BC/0x8FC358/0x8FC308/0x8FCB48)"
+ },
+ {
+  "unit": "OSWScene",
+  "decl": "TOSWImmaterialSceneObject.procedure SetPitchAngle(V: Single);",
+  "why": "TOSWBaseBehaviour virtual slots 13..29 (VMT +$34..+$74; base bodies 0x4CC5F8..0x4CC7C4) overridden by every XBehaviours class; scene object routines called by the behaviours"
+ },
+ {
+  "unit": "OSWScene",
+  "decl": "TOSWImmaterialSceneObject.procedure SetTurnAngle(V: Single);",
+  "why": "TOSWBaseBehaviour virtual slots 13..29 (VMT +$34..+$74; base bodies 0x4CC5F8..0x4CC7C4) overridden by every XBehaviours class; scene object routines called by the behaviours"
+ },
+ {
+  "unit": "OSWScene",
+  "decl": "TOSWImmaterialSceneObject.procedure SetRollAngle(V: Single);",
+  "why": "TOSWBaseBehaviour virtual slots 13..29 (VMT +$34..+$74; base bodies 0x4CC5F8..0x4CC7C4) overridden by every XBehaviours class; scene object routines called by the behaviours"
+ },
+ {
+  "unit": "OSWScene",
+  "decl": "TOSWImmaterialSceneObject.function GetPitchAngle: Single;",
+  "why": "TOSWBaseBehaviour virtual slots 13..29 (VMT +$34..+$74; base bodies 0x4CC5F8..0x4CC7C4) overridden by every XBehaviours class; scene object routines called by the behaviours"
+ },
+ {
+  "unit": "OSWScene",
+  "decl": "TOSWImmaterialSceneObject.function GetTurnAngle: Single;",
+  "why": "TOSWBaseBehaviour virtual slots 13..29 (VMT +$34..+$74; base bodies 0x4CC5F8..0x4CC7C4) overridden by every XBehaviours class; scene object routines called by the behaviours"
+ },
+ {
+  "unit": "OSWScene",
+  "decl": "TOSWImmaterialSceneObject.function GetRollAngle: Single;",
+  "why": "TOSWBaseBehaviour virtual slots 13..29 (VMT +$34..+$74; base bodies 0x4CC5F8..0x4CC7C4) overridden by every XBehaviours class; scene object routines called by the behaviours"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "const",
+  "why": "vector routines called by XBehaviours (the unnamed ones by VA, signatures from the call sites) and the typed constants XVector/YVector/ZVector/NullHmgPoint/cPIdiv180 (slots 0x8FC834/0x8FC6BC/0x8FC358/0x8FC308/0x8FCB48)"
+ },
+ {
+  "unit": "OSWMovement",
+  "decl": "TLineSplineMode = (lsmLines, lsmCubicSpline, lsmBezierSpline, lsmNURBSCurve, lsmSegments, lsmLoop); TPathTravelStartEvent = procedure(Sender: TObject; Path: TOSWMovementPath) of object; TPathTravelStopEvent = procedure(Sender: TObject; Path: TOSWMovementPath; var Looped: Boolean) of object; TOSWMovementPath = class(TCollectionItem) public ShowPath: Boolean; PathSplineMode: TLineSplineMode; Nodes: TOSWPathNodes; StartTime: Double; EstimateTime: Double; CurrentNode: TOSWPathNode; InTravel: Boolean; Looped: Boolean; Name: string; CurrentNodeIndex: Integer; procedure SetShowPath(Value: Boolean); procedure SetStartTime(Value: Double); procedure SetPathSplineMode(Value: TLineSplineMode); function Sub_006057E8: Integer; function Sub_0060588C: TOSWPathNode; procedure Sub_00604FD4; procedure Sub_00605074(I: Integer); function Sub_006050F0: Integer; function Sub_00605128: Integer; procedure Sub_0060500C(I: Integer); procedure Sub_0060529C(const ATime: Double); end; TOSWMovement = class(TOSWBehaviour) public Paths: TOSWMovementPaths; AutoStartNextPath: Boolean; ActivePathIndex: Integer; OnAllPathTravelledOver: TNotifyEvent; OnPathTravelStart: TPathTravelStartEvent; OnPathTravelStop: TPathTravelStopEvent; procedure SetActivePathIndex(Value: Integer); function Sub_00605D68: Integer; function Sub_00605B94: TOSWMovementPath; procedure Sub_00605B08; procedure Sub_00605BB8; procedure Sub_00605BC4(I: Integer); function Sub_00605C8C: Integer; function Sub_00605CA0: Integer; function Sub_00605CCC: Integer; function Sub_00605CE8: Integer; procedure Sub_00605E48(const ATime: Double); procedure Sub_00605E80; procedure Sub_00605EB0; end;",
+  "why": "TOSWMovement (base class of TXMoveRotateWaveBehaviour, size $30) and TOSWMovementPath with the fields/routines XBehaviours uses (0x604B34..0x605EB0)"
+ },
+ {
+  "unit": "XMiniMap",
+  "decl": "TXMiniMap = class(TObject) public FPrimitives: TXMMPrimitiveCollection; function Sub_007744CC(const AName: AnsiString): TXPrimitive; function Sub_007745B0(I: Integer): TXPrimitive; function Sub_007745D0: Integer; procedure Sub_00774644(I: Integer); end;",
+  "why": "mini-map primitive (TXPrimitive fields +$08 owner object, +$38 PrimitiveIndex, +$44 ListIndex must be visible) and TXMiniMap routines used by TXMiniMapPrimitiveBehaviour"
+ },
+ {
+  "unit": "XDecal",
+  "decl": "TXDecal = class(TOSWCustomSceneObject) public FDecalName: AnsiString; FWidth, FHeight: Single; FTexOffset, FScaleFactor, FTexScale: TAffineVector; FEpsilon: Single; FTexRotateEnable, FTexScaleEnable, FTexOffsetEnable, FTexOffsetByRotate: Boolean; function Material: TOSWMaterialStub; procedure SetWidth(V: Single); procedure SetHeight(V: Single); procedure SetTexRollAngle(V: Single); function GetTexRollAngle: Single; procedure SetEpsilon(V: Single); procedure Sub_0080B208(const V: TAffineVector); end;",
+  "why": "TXDecal (class 0x80973C) with the fields at +$A0 material, +$A8 name, +$B0 width, +$B4 height, +$B8 tex offset, +$C4 scale factor, +$D0 tex scale, +$10C epsilon, +$110..+$113 flags, and the manager lookups"
+ },
+ {
+  "unit": "XSpacePartition",
+  "decl": "TXSpacePartition = class(TObject) public function Sub_00828528(AUID: Integer): TObject; procedure Sub_00828728(AObject: TObject); end;",
+  "why": "TXSpacePartition lookup by unique id (0x828528) and removal (0x828728)"
+ },
+ {
+  "unit": "XBaseActor",
+  "decl": "TXFrameList = class(TPersistentObjectList) public function Sub_004F8010: Integer; end; TXBaseActor = class(TOSWBaseMesh) public FField144: TXFrameList; function Sub_005530DC(AFrame: Integer): TMatrix; function Sub_00553104(ABone: Integer): TVector; function Sub_00553138(ABone: Integer): TMatrix; end;",
+  "why": "TXBaseActor (master mesh of TXLODProxyActor): bone matrix/position routines and the list at +$144 with its count routine 0x4F8010 (OSWVectorFileObjects)"
+ },
+ {
+  "unit": "XPlayer",
+  "decl": "TXPlayers = class; TXGroups = class(TObject) public function Sub_007C0104(const AName: AnsiString): TXGroup; end; TXPlayer = class(TObject) public FOwner: TXPlayers; FName: AnsiString; FGroups: TXGroups; FField_44, FField_7C: Boolean; procedure Sub_0078E320(ARace: TObject); procedure Sub_0078E444(A: Integer); function Sub_0078EE04: TXGroup; end; TXPlayers = class(TObject) public function Sub_0078F90C(const AName: AnsiString): TXPlayer; function Sub_0078FE38: TXPlayer; function Sub_0078F8BC: TXRaces; function Sub_0078F998(const APlayerName, ACustomName: AnsiString): TObject; end;",
+  "why": "TXPlayers/TXPlayer/TXGroups as used by TXPoolBehaviour (0x6141A0) and the object lookups (0x78F998)"
+ },
+ {
+  "unit": "XProject",
+  "decl": "var GProject (0x8FA508); TXProject.GetSpacePartition: TXSpacePartition; GetTerrain: TXTerrain; GetDecalManager: TXDecalManager; GetGuiBaseControl (result with field FMiniMap: TXMiniMap); field FPlayers: TXPlayers (+$60)",
+  "why": "project singleton used by every XBehaviours object lookup and terrain query"
+ },
+ {
+  "unit": "XTerrain",
+  "decl": "TXTerrain.Sub_0080FFE0(X, Z: Single): Single; Sub_00811284(X, Z: Single): TAffineVector; Sub_00811F68(X, Y, Z, Radius: Single): Single",
+  "why": "terrain height, normal and water ray cast used by the fall/throw behaviours"
+ },
+ {
+  "unit": "XTrackPoint",
+  "decl": "TXTrackPoint field at +$44 (current point index) visible; Sub_007D1E20: Integer; Sub_007D5A2C(I): point with FPosition: TAffineVector",
+  "why": "tilt behaviour 0x61FF48 (track of the game object, TXGameObject.FField0495)"
+ },
+ {
+  "unit": "XMath",
+  "decl": "function Sub_00510528(const A, B: TAffineVector): TAffineVector; function Sub_005103E0(const A, B: TAffineVector): Single; function Sub_00510BBC(const A, B: TAffineVector): Single; function Sub_0050FD4C(const A, B: TAffineVector): Boolean",
+  "why": "direction/distance/angle helpers called by the ray cast, rotation, tilt and throw behaviours"
+ },
+ {
+  "unit": "OSWUtils",
+  "decl": "function Sub_0089B208(const S: AnsiString; out AName, ARest: AnsiString): Integer",
+  "why": "indexed property names (Name[i]) of the behaviours SetProp*/GetProp*"
+ },
+ {
+  "unit": "XDScriptMisc",
+  "decl": "var G00904464: TObject; var G00904484: Boolean",
+  "why": "script globals set by TXThrowBehaviour.DoProgress before OnTerrainCollideEvent (the behaviour and Fallen)"
+ },
+ {
+  "unit": "XRace",
+  "decl": "TXRaces.Sub_00572DF0(const AName: AnsiString): TXRace (race list returned by TXPlayers.Sub_0078F8BC)",
+  "why": "TXPoolBehaviour.DoProgress 0x6141A0"
+ },
+ {
+  "unit": "OSWSerializer",
+  "decl": "(present) TOSWParserStruct readers/writers and Sub_00895358",
+  "why": "all LoadFromStruct/SaveToStruct"
+ },
+ {
+  "unit": "XDecal",
+  "decl": "TXDecal.Material (field +$A0) of the material class with LibMaterialName (+$3C) and SetLibMaterialName",
+  "why": "TXDecalChildrenBehaviour.LoadFromStruct 0x629234"
+ }
+]

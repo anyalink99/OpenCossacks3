@@ -1,0 +1,57 @@
+[
+ {
+  "unit": "OSWPersistentClasses",
+  "decl": "TPersistentObjectList: constructor Create; property Count: Integer; property OwnsItems: Boolean (+$18); procedure Clear (VMT slot 18); procedure Sub_0089E1A0 (slot 19, Clean); function Sub_0089DD90(Item: TObject): Integer (Add); procedure Sub_0089DDF4(List: TPersistentObjectList) (AddList); procedure Sub_0089DE54(Index: Integer) (Delete); procedure Sub_0089DEC0(I, J: Integer) (Exchange); function Sub_0089DF30(Index: Integer): TObject (Get); procedure Sub_0089DF80(Index: Integer; Item: TObject) (Insert); function Sub_0089DFCC: TObject (Last); function Sub_0089E038(Item: TObject): Integer (Remove); procedure Sub_0089E0C8(Value: Integer) (SetCapacity); procedure Sub_0089E1B4 (CleanAndDestroy); procedure Sub_0089E558(Item: TObject) (Push); function Sub_0089E560: TObject (Pop)",
+  "why": "point pool, particle, preset and sort lists"
+ },
+ {
+  "unit": "OSWSerializer",
+  "decl": "TOSWParserStruct.Sub_00895430, Sub_008959B0, Sub_008959F8, Sub_00895D5C, Sub_008967B4, Sub_008968D4, Sub_00896A8C, Sub_00896B1C, Sub_00896BAC, Sub_00896E90, Sub_00896F1C, Sub_008970B0, Sub_0089713C, Sub_008971C4, Sub_008974F4, Sub_00897600; function Sub_00895358(const Names: array of AnsiString; const Key: AnsiString; Default: Integer): Integer",
+  "why": "load/save of managers, presets and effects (already in port/game/OSWSerializer.pas with these signatures)"
+ },
+ {
+  "unit": "OSWMisc",
+  "decl": "TOSWCadenceAbleComponent: procedure Sub_00890850(const ProgressTime: TProgressTimes); virtual; (VMT slot 12, DoProgress)",
+  "why": "TXTracerFXManager progresses its particles (0x8830EC); same name as port/game/OSWLensFlare.pas"
+ },
+ {
+  "unit": "OSWCadencer",
+  "decl": "TOSWCadencer: procedure Sub_0050ABAC(AComponent: TComponent) (subscribe); procedure Sub_0050ABEC(AComponent: TComponent) (unsubscribe)",
+  "why": "TXTracerFXManager.Sub_00883128 (set cadencer)"
+ },
+ {
+  "unit": "OSWTexture",
+  "decl": "TOSWMaterial: constructor Create(AOwner: TPersistent) (0x4EED98, called with nil); procedure Sub_004EF810(var rci: TRenderContextInfo) (apply); procedure Sub_004EFAFC(var rci: TRenderContextInfo) (unapply); TRenderContextInfo.GLStates (+$64)",
+  "why": "renderer 0x883FA4 and manager create 0x882C50"
+ },
+ {
+  "unit": "OSWScene",
+  "decl": "TOSWBaseSceneObject: function Sub_004CA428: TVector (absolute position); virtual slot 36 procedure Sub_004C9A0C(var rci: TRenderContextInfo) (render); property ObjectStyle (osDirectDraw, osNoVisibilityCulling)",
+  "why": "particle progress 0x881C40, renderer"
+ },
+ {
+  "unit": "OSWScene",
+  "decl": "TOSWBaseBehaviour / TOSWObjectEffect virtuals: slot 13 Sub_004CC5F8(const ProgressTime: TProgressTimes); slot 18 Sub_004CC7BC(const Name: AnsiString; X, Y, Z, W: Single); slot 24 Sub_004CC748(const Name: AnsiString; var X, Y, Z, W: Single); slot 26 function Sub_004CC5FC(Struct: TOSWParserStruct): Boolean (load; TOSWObjectEffect overrides it at 0x4CCAB4); slot 27 function Sub_004CC670(Struct: TOSWParserStruct): Boolean (save; overridden at 0x4CCAFC); slot 34 Sub_004CCB4C(SceneBuffer: TOSWSceneBuffer; var rci: TRenderContextInfo); TOSWCollectionItem.WriteToFiler/ReadFromFiler public virtual; function Sub_004CC5C8: TOSWBaseSceneObject (owner scene object of an effect)",
+  "why": "TXTracerFX overrides; slot numbers from VMT 0x8814AC (as declared in port/game/OSWScene.pas)"
+ },
+ {
+  "unit": "OSWState",
+  "decl": "type TGLState = (stAlphaTest, stAutoNormal, stBlend, stColorMaterial, stCullFace, stDepthTest, stDither, stFog, stLighting, ...); TGLStates = set of TGLState (+$8C); TOSWStateCache: property States; property DepthWriteMask: Boolean (+$114); property BlendSrc, BlendDst: Byte (+$131, +$133); property LineWidth: Single (+$134); procedure Sub_0088F0E0(State: TGLState; Value: Boolean); procedure Sub_0088F0F0(State: TGLState) (enable); procedure Sub_0088F148(State: TGLState) (disable); procedure Sub_0088FAF8(Value: Boolean) (depth mask); procedure Sub_0088FB78(Src, Dst: Byte) (blend function); procedure Sub_0088FBC0(Value: Single) (line width)",
+  "why": "renderer 0x883FA4 saves/restores the GL state"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "function Sub_004A3F34(const Axis: TAffineVector; Angle: Single): TMatrix (rotation matrix about an axis); function Sub_004A4910(const V: TAffineVector; const M: TMatrix): TAffineVector (vector transform)",
+  "why": "quad mode of 0x8820E4"
+ },
+ {
+  "unit": "XMath",
+  "decl": "function Sub_0050FD4C(const A, B: TAffineVector): Boolean (same position); function Sub_00510528(const A, B: TAffineVector): TAffineVector (direction from A to B)",
+  "why": "0x883060 and 0x8820E4"
+ },
+ {
+  "unit": "XParticleFX",
+  "decl": "var G008F4D4C: TXPFXCollection (the particle library, read through the pointer 0x8FBFA0); function TXPFXCollection.Sub_0076046C(const Name: AnsiString): TXPFXItem (item by name); TXPFXItem.Manager, TXPFXItem.PFXType (public read)",
+  "why": "TXTracerFX load 0x8849A0 / ReadFromFiler 0x884C50 attach to a library manager"
+ }
+]

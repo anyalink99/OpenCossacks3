@@ -9,7 +9,7 @@ unit XHeightField;
 
   Virtual slots of TXHeightField (VMT offset: own implementation / introducing implementation):
     $2C Create 0x8127E0                 $30 progress     0x817A50 / OSWMisc 0x890850
-    $48 0x81868C / OSWScene 0x4C99EC    $90 build list   0x8139A0 / OSWScene 0x4C9A0C
+    $48 0x81868C / OSWScene 0x4C99EC (Blended)    $90 build list   0x8139A0 / OSWScene 0x4C9A0C
     $98 render 0x8179C4 / OSWScene 0x4CBF58
   Overrides take the name of the introducing method (Sub_<VA of the introducer>). }
 
@@ -214,7 +214,7 @@ type
     destructor Destroy; override;
     procedure Assign(Source: TPersistent); override;
     procedure Sub_00890850(const ProgressTime: TProgressTimes); override;
-    function Sub_004C99EC: Cardinal; override;
+    function Sub_004C99EC: Boolean; override;
     procedure Sub_004C9A0C(var rci: TRenderContextInfo); override;
     procedure Sub_004CBF58(var rci: TRenderContextInfo; ARenderSelf, ARenderChildren: Boolean); override;
     { non-virtual }
@@ -401,8 +401,7 @@ var
 begin
   inherited Create(AOwner);
   VisibilityCulling := vcNone;
-  { native: FObjectStyle := [bit 0, bit 3] (code constant); bit 3 has no element in TOSWObjectStyle }
-  ObjectStyle := [osDirectDraw, osObjectStyle3];
+  ObjectStyle := [osDirectDraw, osNoVisibilityCulling];
   Sub_008127B8;
   FData := nil;
   FTerrainSet := nil;
@@ -781,7 +780,7 @@ begin
     glTexImage2D(Target, 0, Format, T.Image.GetWidth, T.Image.GetHeight, 0, GL_RGBA, GL_UNSIGNED_BYTE, nil);
     if T.Sub_004ED284 then
       glGenerateMipmapEXT(Target);
-    OSWContext.Sub_004C0710(FFBOHandle);
+    FFBOHandle.Sub_004C0710;
     FFBOHandle.Sub_004C18C0(Target, T.Sub_004ED14C, T.Image.GetWidth, T.Image.GetHeight,
       FFBOHandle.DepthBuffer, 0);
   end;
@@ -836,7 +835,7 @@ begin
   if (FData <> nil) and (FData.Width <> 0) and (FData.Height <> 0) and (FMaterialLibrary <> nil) then
     if not rci.ignoreMaterials then
     begin
-      if TOSWStateCache(rci.GLStates).F110 = 1 then
+      if TOSWStateCache(rci.GLStates).Prop110 = 1 then
       begin
         Shader := FShadowMap.LightShader;
         if Shader.Enabled and Shader.GetGLSLSupport then
@@ -918,17 +917,17 @@ begin
   begin
     if hfoTwoSided in FOptions then
     begin
-      SavedCull := 4 in States.F8C;
-      SavedFrontPolygonMode := States.FB0;
-      SavedBackPolygonMode := States.FB4;
+      SavedCull := stCullFace in States.States;
+      SavedFrontPolygonMode := States.PolygonMode;
+      SavedBackPolygonMode := States.PolygonBackMode;
       States.Sub_0088EFE8(4);
       States.Sub_0088F35C($408, $1B02);
     end;
     if FColorMode <> hfcmNone then
     begin
-      SavedColorMaterial := 3 in States.F8C;
-      SavedColorFace := States.F150;
-      SavedColorMode := States.F154;
+      SavedColorMaterial := stColorMaterial in States.States;
+      SavedColorFace := States.ColorMaterialFace;
+      SavedColorMode := States.ColorMaterialMode;
       States.Sub_0088EF90(3);
       States.Sub_0088FC8C($408, cColorMaterialModes[FColorMode]);
       States.Sub_0088F7BC;
@@ -1033,17 +1032,17 @@ begin
   begin
     if hfoTwoSided in FOptions then
     begin
-      SavedCull := 4 in States.F8C;
-      SavedFrontPolygonMode := States.FB0;
-      SavedBackPolygonMode := States.FB4;
+      SavedCull := stCullFace in States.States;
+      SavedFrontPolygonMode := States.PolygonMode;
+      SavedBackPolygonMode := States.PolygonBackMode;
       States.Sub_0088EFE8(4);
       States.Sub_0088F35C($408, $1B02);
     end;
     if FColorMode <> hfcmNone then
     begin
-      SavedColorMaterial := 3 in States.F8C;
-      SavedColorFace := States.F150;
-      SavedColorMode := States.F154;
+      SavedColorMaterial := stColorMaterial in States.States;
+      SavedColorFace := States.ColorMaterialFace;
+      SavedColorMode := States.ColorMaterialMode;
       States.Sub_0088EF90(3);
       States.Sub_0088FC8C($408, cColorMaterialModes[FColorMode]);
       States.Sub_0088F7BC;
@@ -1081,9 +1080,9 @@ end;
 procedure TXHeightField.Sub_00814EF8(var rci: TRenderContextInfo);
 var
   X0, Y0, X1, Y1, I, J, K, K2, K3: Integer;
-  SavedPolygonMode: Byte;
+  SavedDepthFunc: Byte;
   SavedLineWidth: Single;
-  SavedColorMaterial, SavedCull, SavedLineSmooth: Boolean;
+  SavedColorMaterial, SavedCull, SavedLighting: Boolean;
   SavedFrontPolygonMode, SavedBackPolygonMode: Cardinal;
   SavedColorFace, SavedColorMode: Integer;
   LibMat: TOSWLibMaterial;
@@ -1215,17 +1214,17 @@ begin
   begin
     if hfoTwoSided in FOptions then
     begin
-      SavedCull := 4 in States.F8C;
-      SavedFrontPolygonMode := States.FB0;
-      SavedBackPolygonMode := States.FB4;
+      SavedCull := stCullFace in States.States;
+      SavedFrontPolygonMode := States.PolygonMode;
+      SavedBackPolygonMode := States.PolygonBackMode;
       States.Sub_0088EFE8(4);
       States.Sub_0088F35C($408, $1B02);
     end;
     if FColorMode <> hfcmNone then
     begin
-      SavedColorMaterial := 3 in States.F8C;
-      SavedColorFace := States.F150;
-      SavedColorMode := States.F154;
+      SavedColorMaterial := stColorMaterial in States.States;
+      SavedColorFace := States.ColorMaterialFace;
+      SavedColorMode := States.ColorMaterialMode;
       States.Sub_0088EF90(3);
       States.Sub_0088FC8C($408, cColorMaterialModes[FColorMode]);
       States.Sub_0088F7BC;
@@ -1233,7 +1232,7 @@ begin
   end;
   if FDrawMode <> 2 then
   begin
-    SavedPolygonMode := States.F115;
+    SavedDepthFunc := Ord(States.DepthFunc);
     States.Sub_0088FB14(3);
     for K2 := 0 to FCacheInfo.FGroupLists.Count - 1 do
     begin
@@ -1264,7 +1263,7 @@ begin
           LibMat.Sub_004F047C(rci);
       end;
     end;
-    States.Sub_0088FB14(SavedPolygonMode);
+    States.Sub_0088FB14(SavedDepthFunc);
     Inc(XBaseActor.Var_008F61FC, FTriangleCount);
   end;
   if not (hgNone in FGrids) and (FGrids <> []) then
@@ -1275,9 +1274,9 @@ begin
     SavedShaderTarget := Shader.F81;
     if Applied <> 0 then
       States.Sub_0088F244(Shader, rci);
-    SavedLineSmooth := 0 in States.F8D;
-    SavedLineWidth := States.F134;
-    SavedPolygonMode := States.F115;
+    SavedLighting := stLighting in States.States;
+    SavedLineWidth := States.LineWidth;
+    SavedDepthFunc := Ord(States.DepthFunc);
     glGetFloatv(GL_CURRENT_COLOR, @SavedColor);
     States.Sub_0088EFE8(8);
     States.Sub_0088FBC0(1);
@@ -1288,9 +1287,9 @@ begin
     if hgStep in FGrids then DrawGrid(FStep, FStep, cColorRed, 0.05);
     if hgOverlay in FGrids then DrawOverlay(cColorBlack, 1.5);
     glColor4fv(@SavedColor);
-    States.Sub_0088FB14(SavedPolygonMode);
+    States.Sub_0088FB14(SavedDepthFunc);
     States.Sub_0088FBC0(SavedLineWidth);
-    States.Sub_0088F0E0(8, SavedLineSmooth);
+    States.Sub_0088F0E0(8, SavedLighting);
     if Applied <> 0 then
     begin
       Shader.F84 := SavedShaderValue;
@@ -1664,23 +1663,23 @@ end;
 { 0x8179C4: render }
 procedure TXHeightField.Sub_004CBF58(var rci: TRenderContextInfo; ARenderSelf, ARenderChildren: Boolean);
 var
-  LineSmooth: Boolean;
+  Lighting: Boolean;
 begin
   FTriangleCount := 0;
-  LineSmooth := False;
+  Lighting := False;
   if GL_ARB_multitexture then
   begin
     if FFlag183 then
     begin
-      LineSmooth := (TOSWStateCache(rci.GLStates).F8D and 1) <> 0;
-      if LineSmooth then
+      Lighting := stLighting in TOSWStateCache(rci.GLStates).States;
+      if Lighting then
         TOSWStateCache(rci.GLStates).Sub_0088F088(8);
     end;
     if not Sub_0081364C then
       inherited Sub_004CBF58(rci, ARenderSelf, ARenderChildren)
     else if ARenderSelf then
       Sub_004C9A0C(rci);
-    if FFlag183 and LineSmooth then
+    if FFlag183 and Lighting then
       TOSWStateCache(rci.GLStates).Sub_0088F040(8);
   end;
 end;
@@ -1997,9 +1996,9 @@ begin
 end;
 
 { 0x81868C }
-function TXHeightField.Sub_004C99EC: Cardinal;
+function TXHeightField.Sub_004C99EC: Boolean;
 begin
-  Result := 0;
+  Result := False;
 end;
 
 { 0x818690: ColorMode setter }

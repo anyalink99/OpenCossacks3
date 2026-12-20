@@ -541,7 +541,7 @@ type
   private
     FEnabled: Boolean;                           { 0C }
     FAutoDestroy: Boolean;                       { 0D }
-    FInterval: Single;                           { 10 }
+    FInterval: Integer;                          { 10 }
     FMMPrimitiveItemIndex: Integer;              { 14 }
     FPrimitiveIndex: Integer;                    { 18 }
     FProgress: Single;                           { 1C }
@@ -553,14 +553,14 @@ type
   public
     procedure WriteToFiler(Writer: TWriter); override;
     procedure ReadFromFiler(Reader: TReader); override;
-    function Sub_006150DC: TXMiniMapPrimitiveItem;
+    function Sub_006150DC: TXPrimitive;
     procedure Sub_00615150(AIndex: Integer);
     procedure Sub_006151E4(AItem: TCollectionItem);
     function Sub_00615218: AnsiString;
     procedure Sub_00615270(const AName: AnsiString);
     procedure Sub_006152A4;
-    function Sub_006152D8(const AName: AnsiString): TXMiniMapPrimitiveItem;
-    function Sub_0061535C: TXMiniMapPrimitiveItem;
+    function Sub_006152D8(const AName: AnsiString): TXPrimitive;
+    function Sub_0061535C: TXPrimitive;
     constructor Create(AOwner: TOSWCollection); override;
     destructor Destroy; override;
     procedure Assign(Source: TPersistent); override;
@@ -655,7 +655,7 @@ type
   private
     FCustomMachine: TXStateMachine;              { 0C }
     FStateIndex: Integer;                        { 10 }
-    FInterval: Single;                           { 14 }
+    FInterval: Integer;                          { 14 }
     FDeltaTime: Single;                          { 18 }
     FEnabled: Boolean;                           { 1C }
     FConditions: TXCondBehavList;                { 20 }
@@ -691,7 +691,7 @@ type
   private
     FStateMachine: TXStateMachine;               { 0C }
     FStateIndex: Integer;                        { 10 }
-    FInterval: Single;                           { 14 }
+    FInterval: Integer;                          { 14 }
     FProgress: Single;                           { 18 }
     FStatic: Boolean;                            { 1C }
     FEnabled: Boolean;                           { 1D }
@@ -895,14 +895,8 @@ uses
   XStateMachineLibrary, XDateTimeManager, XSpacePartition, XTerrain, XTrackPoint, XDecal, XBaseActor, XDMScript,
   XLODProxyActor, XDScriptMisc;
 
-const
-  { the game's constant vectors (XVector 0x8F4A68, YVector 0x8F4A74, ZVector 0x8F4A80, NullHmgPoint 0x8F4A98) and
-    Pi/180 (0x8F4BE0) }
-  cXVector: TAffineVector = (1, 0, 0);
-  cYVector: TAffineVector = (0, 1, 0);
-  cZVector: TAffineVector = (0, 0, 1);
-  cNullHmgPoint: TVector = (0, 0, 0, 1);
-  cPIdiv180: Single = 0.017453292519943295;
+type
+  PAffineVector = ^TAffineVector;
 
 function XBehavioursFindTLFObject(AOwner: TXGameObject; AIsChild: Boolean; AUID: Integer;
   const ACustomName, APlayerName: AnsiString): TXGameObject; forward;
@@ -1058,7 +1052,7 @@ begin
       if Player = nil then
       begin
         Player := Players.Sub_0078FE38;
-        Player.Sub_0078E320(Players.Sub_0078F8BC.Sub_00572DF0(FPlayerName));
+        Player.Sub_0078E320(Players.Sub_0078F8BC.Sub_00572DF0(FPlayerRace));
         Player.FName := FPlayerName;
         Player.Sub_0078E444(2);
         Player.FField_44 := True;
@@ -1371,7 +1365,7 @@ end;
 
 { 0x6150DC: the mini-map primitive item this behaviour owns, or nil (FPrimitiveIndex is reset when the item does
   not belong to the owner any more). }
-function TXMiniMapPrimitiveBehaviour.Sub_006150DC: TXMiniMapPrimitiveItem;
+function TXMiniMapPrimitiveBehaviour.Sub_006150DC: TXPrimitive;
 var
   L: TXMiniMap;
 begin
@@ -1382,7 +1376,7 @@ begin
     Exit;
   end;
   if (FPrimitiveIndex >= 0) and (FPrimitiveIndex < L.Sub_007745D0) and (L.Sub_007745B0(FPrimitiveIndex) <> nil) and
-     (L.Sub_007745B0(FPrimitiveIndex).FOwnerObject = OwnerBaseSceneObject) then
+     (L.Sub_007745B0(FPrimitiveIndex).Member1097 = OwnerBaseSceneObject) then
     Result := L.Sub_007745B0(FPrimitiveIndex)
   else
   begin
@@ -1395,7 +1389,7 @@ end;
 procedure TXMiniMapPrimitiveBehaviour.Sub_00615150(AIndex: Integer);
 var
   L: TXMiniMap;
-  It: TXMiniMapPrimitiveItem;
+  It: TXPrimitive;
 begin
   L := TXMiniMap(TXProject(GProject).GetGuiBaseControl.FMiniMap);
   It := Sub_006150DC;
@@ -1407,11 +1401,11 @@ begin
     It := L.Sub_007745B0(FPrimitiveIndex);
     if It <> nil then
     begin
-      It.FOwnerObject := OwnerBaseSceneObject;
+      It.Member1097 := OwnerBaseSceneObject;
       if (FMMPrimitiveItemIndex >= 0) and (FMMPrimitiveItemIndex < L.FPrimitives.Count) then
-        It.FPrimitiveIndex := FMMPrimitiveItemIndex
+        It.PrimitiveIndex := FMMPrimitiveItemIndex
       else
-        FMMPrimitiveItemIndex := It.FPrimitiveIndex;
+        FMMPrimitiveItemIndex := It.PrimitiveIndex;
       FEnabled := True;
     end;
   end
@@ -1422,14 +1416,14 @@ end;
 { 0x6151E4 }
 procedure TXMiniMapPrimitiveBehaviour.Sub_006151E4(AItem: TCollectionItem);
 var
-  It: TXMiniMapPrimitiveItem;
+  It: TXPrimitive;
 begin
   TXProject(GProject).GetGuiBaseControl;
   if AItem = nil then Exit;
   FMMPrimitiveItemIndex := AItem.Index;
   It := Sub_006150DC;
   if It = nil then Exit;
-  It.FPrimitiveIndex := FMMPrimitiveItemIndex;
+  It.PrimitiveIndex := FMMPrimitiveItemIndex;
 end;
 
 { 0x615218 }
@@ -1439,7 +1433,7 @@ var
 begin
   L := TXMiniMap(TXProject(GProject).GetGuiBaseControl.FMiniMap);
   if (FMMPrimitiveItemIndex >= 0) and (FMMPrimitiveItemIndex < L.FPrimitives.Count) then
-    Result := L.FPrimitives.Sub_005A1F60(FMMPrimitiveItemIndex).FName
+    Result := L.FPrimitives.Sub_005A1F60(FMMPrimitiveItemIndex).Name
   else
     Result := '';
 end;
@@ -1459,7 +1453,7 @@ begin
 end;
 
 { 0x6152D8 }
-function TXMiniMapPrimitiveBehaviour.Sub_006152D8(const AName: AnsiString): TXMiniMapPrimitiveItem;
+function TXMiniMapPrimitiveBehaviour.Sub_006152D8(const AName: AnsiString): TXPrimitive;
 var
   L: TXMiniMap;
   P: TCollectionItem;
@@ -1472,9 +1466,9 @@ begin
     Result := L.Sub_007744CC(AName);
     if Result <> nil then
     begin
-      FMMPrimitiveItemIndex := Result.FPrimitiveIndex;
-      FPrimitiveIndex := Result.FIndex;
-      Result.FOwnerObject := OwnerBaseSceneObject;
+      FMMPrimitiveItemIndex := Result.PrimitiveIndex;
+      FPrimitiveIndex := Result.ListIndex;
+      Result.Member1097 := OwnerBaseSceneObject;
       FEnabled := True;
       Sub_00615DE0(False);
     end;
@@ -1486,13 +1480,13 @@ begin
     begin
       I := P.Index;
       FMMPrimitiveItemIndex := I;
-      Result.FPrimitiveIndex := I;
+      Result.PrimitiveIndex := I;
     end;
   end;
 end;
 
 { 0x61535C }
-function TXMiniMapPrimitiveBehaviour.Sub_0061535C: TXMiniMapPrimitiveItem;
+function TXMiniMapPrimitiveBehaviour.Sub_0061535C: TXPrimitive;
 begin
   Result := Sub_006152D8(Sub_00615218);
 end;
@@ -1510,7 +1504,7 @@ begin
   FAutoDestroy := True;
   FUpdateDirection := True;
   FUseCustomDir := False;
-  FCustomDir := cXVector;
+  FCustomDir := XVector;
   FIsGameObject := OwnerBaseSceneObject is TXGameObject;
 end;
 
@@ -1696,7 +1690,7 @@ end;
   custom direction). }
 procedure TXMiniMapPrimitiveBehaviour.Sub_00615DE0(ACreate: Boolean);
 var
-  It: TXMiniMapPrimitiveItem;
+  It: TXPrimitive;
   O: TOSWBaseSceneObject;
 begin
   It := Sub_006150DC;
@@ -3135,7 +3129,7 @@ constructor TXRayCastBehaviourAxis.Create(AOwner: TXRayCastBehaviour);
 begin
   inherited Create;
   FOwner := AOwner;
-  FDir := cZVector;
+  FDir := ZVector;
   FWheelLeft := TXRayCastBehaviourWheel.Create;
   FWheelRight := TXRayCastBehaviourWheel.Create;
 end;
@@ -4116,7 +4110,7 @@ begin
     TOSWImmaterialSceneObject(Obj).SetRollAngle((progressTime.newTime + FOffsetTime) * FRollAngle);
   if FPitchAngle <> 0 then
     TOSWImmaterialSceneObject(Obj).SetPitchAngle((progressTime.newTime + FOffsetTime) * FPitchAngle);
-  M := Obj.FLocalMatrix^;
+  M := Obj.LocalMatrix^;
   Sub_004A229C(M[3], V);
   Obj.Sub_004CA110(M);
 end;
@@ -4128,8 +4122,8 @@ end;
 { 0x61DB88 (written from the disassembly) }
 constructor TXRotationBehaviour.Create(AOwner: TOSWCollection);
 begin
-  FUpVector := cZVector;
-  FDirVector := cYVector;
+  FUpVector := ZVector;
+  FDirVector := YVector;
   FLeftAngle := Pi;
   FRightAngle := Pi;
   FSpeed := 0.005;
@@ -4205,19 +4199,19 @@ begin
       rbmToDirection:
         V20 := FTargetDir;
       rbmToPosition:
-        V20 := Sub_00510528(OwnerBaseSceneObject.Sub_004CA4F8(FTargetPos), AffineVectorFromVector(cNullHmgPoint));
+        V20 := Sub_00510528(OwnerBaseSceneObject.Sub_004CA4F8(FTargetPos), AffineVectorFromVector(NullHmgPoint));
       rbmTargetObject:
         begin
           if FTargetObject = nil then Exit;
           V20 := Sub_00510528(AffineVectorFromVector(OwnerBaseSceneObject.Sub_004CA4D8(FTargetObject.Sub_004CA428)),
-            AffineVectorFromVector(cNullHmgPoint));
+            AffineVectorFromVector(NullHmgPoint));
         end;
     else
       Exit;
     end;
     if FMode <> rbmToDirection then
     begin
-      V10 := Sub_004A572C(cNullHmgPoint, FUpVector);
+      V10 := Sub_004A572C(NullHmgPoint, FUpVector);
       Sub_004A7C6C(V20, FUpVector, V10, V20);
       SC := VectorNorm3(V20);
       if SC < 0.0001 then Exit;
@@ -4591,12 +4585,12 @@ begin
   FProgressTime := 1;
   FDeltaTime := 0;
   FMaxAngle := 0;
-  FPreviousDirection := AffineVectorFromVector(cNullHmgPoint);
+  FPreviousDirection := AffineVectorFromVector(NullHmgPoint);
   FTiltKoef := 0.4;
   FReachHeight := False;
   FHeight := 0;
-  FLeftBorder := AffineVectorFromVector(cNullHmgPoint);
-  FRightBorder := AffineVectorFromVector(cNullHmgPoint);
+  FLeftBorder := AffineVectorFromVector(NullHmgPoint);
+  FRightBorder := AffineVectorFromVector(NullHmgPoint);
   FCalculatedBorders := False;
   FSpeedDir := 1;
   FReachHeightSpeed := 0;
@@ -4825,7 +4819,7 @@ begin
   Track := TXTrackPoint(O.FField0495);
   if Track.FField_44 < Track.Sub_007D1E20 then
   begin
-    V44 := cYVector;
+    V44 := YVector;
     V2C := AffineVectorFromVector(O.Sub_004CA428);
     V20 := Track.Sub_007D5A2C(Track.FField_44).FPosition;
     V50 := AffineVectorFromVector(O.Sub_004CA3B8);
@@ -4843,7 +4837,7 @@ begin
       O.Sub_004CA37C(VectorMake(V44, 0));
     end
     else
-      O.Sub_004CA37C(VectorMake(cYVector, 0));
+      O.Sub_004CA37C(VectorMake(YVector, 0));
     FPreviousDirection := AffineVectorFromVector(O.Sub_004CA3B8);
   end;
   if FReachHeight then
@@ -5240,7 +5234,7 @@ begin
         FVSpeed := FVSpeed + FHSign * FGravity * T;
         Nrm := TXProject(GProject).GetTerrain.Sub_00811284(P[0], -P[2]);
         D1 := VectorDot3(FDirection, Nrm);
-        D2 := VectorDot3(cYVector, Nrm);
+        D2 := VectorDot3(YVector, Nrm);
         D1 := Abs(D1);
         D2 := Abs(D2);
         if FHeight < H then
@@ -5273,7 +5267,7 @@ begin
       if FRotate and (FSpeed > 0) then
       begin
         B := False;
-        Ax := Sub_004A2A60(FDirection, cYVector);
+        Ax := Sub_004A2A60(FDirection, YVector);
         NormalizeVector3(Ax);
         Ang := FRotationSpeed * T;
         V2 := OwnerBaseSceneObject.Direction.Sub_00890D28;
@@ -5657,9 +5651,9 @@ begin
   inherited Create(AOwner);
   FTLFObject := nil;
   FObjects := TPersistentObjectList.Create;
-  FObjects.FOwnsItems := False;
+  FObjects.OwnsItems := False;
   FMatrices := TMatrixList.Create;
-  FMatrices.FField19 := False;
+  FMatrices.ClearReleasesMemory := False;
   FLastFrame := -1;
 end;
 
@@ -6040,9 +6034,9 @@ begin
   inherited Create(AOwner);
   FTLFObject := nil;
   FObjects := TPersistentObjectList.Create;
-  FObjects.FOwnsItems := False;
+  FObjects.OwnsItems := False;
   FMatrices := TMatrixList.Create;
-  FMatrices.FField19 := False;
+  FMatrices.ClearReleasesMemory := False;
   FLastFrame := -1;
 end;
 
@@ -6521,7 +6515,7 @@ procedure TXThrowBehaviour.Sub_0062404C;
     D := VectorSubtract3(FTargetPosition, P);
     D[1] := 0;
     NormalizeVector3(D);
-    Axis := Sub_004A2A60(D, cYVector);
+    Axis := Sub_004A2A60(D, YVector);
     Sub_004A3A84(D, Axis, -Angle);
     FDirection := D;
     FHSpeed := Cos(Angle) * FSpeed;
@@ -6562,7 +6556,7 @@ var
   V: TAffineVector;
 begin
   V := Sub_004A3308(FDirection);
-  A := Sub_004A67B8(VectorDot3(cYVector, V));
+  A := Sub_004A67B8(VectorDot3(YVector, V));
   A := Pi / 2 - A;
   FHSpeed := Cos(A) * FSpeed;
   FVSpeed := Sin(A) * FSpeed;
@@ -6587,7 +6581,7 @@ begin
       Q[1] := 0;
       if Abs(Sub_004A3528(D, Q) - 1) < 1E-6 then
       begin
-        A := Sub_00510BBC(cYVector, FDirection);
+        A := Sub_00510BBC(YVector, FDirection);
         A := Sub_004A64B8(90 - A);
         Dist := Sub_005103E0(P, FTargetPosition);
         H1 := P[1];
@@ -6770,7 +6764,7 @@ begin
     if not FRotateToTangent then
     begin
       B3C := False;
-      V60 := Sub_004A2A60(FDirection, cYVector);
+      V60 := Sub_004A2A60(FDirection, YVector);
       NormalizeVector3(V60);
       L10 := FRotationSpeed * L20;
       V54 := O.Direction.Sub_00890D28;
@@ -6788,7 +6782,7 @@ begin
       begin
         NormalizeVector3(V54);
         O.Up.Sub_00890D00(V54);
-        V60 := Sub_004A2A60(FDirection, cYVector);
+        V60 := Sub_004A2A60(FDirection, YVector);
         NormalizeVector3(V60);
         O.Direction.Sub_00890D00(Sub_004A2A60(V54, V60));
         Flag := False;
@@ -6888,7 +6882,7 @@ begin
   FLastPosition := AffineVectorFromVector(OwnerBaseSceneObject.Sub_004CA428);
   D := VectorSubtract3(FLastPosition, Old);
   if FOverrideTLFAnimation and (OwnerBaseSceneObject <> nil) and
-    (TXBaseActor(TXGameObject(OwnerBaseSceneObject).FActor.FMasterObject).FMeshObjects.Sub_004F8010 > 0) then
+    (TXBaseActor(TXGameObject(OwnerBaseSceneObject).FActor.FMasterObject).FField144.Sub_004F8010 > 0) then
   begin
     O := OwnerBaseSceneObject;
     Master := TXBaseActor(TXGameObject(O).FActor.FMasterObject);
@@ -6897,7 +6891,7 @@ begin
     V := AffineVectorFromVector(O.Parent.Sub_004CA3B8);
     FAngle := Sub_004A6530(VectorDot3(D, V) / FRadius + FAngle);
     M := Sub_004A405C(Sub_004A3F34(FRollDir, FAngle), M);
-    Sub_004A4FC8(M, Q);
+    TranslateMatrix(M, PAffineVector(@Q)^);
     OwnerBaseSceneObject.Sub_004CC298(M);
   end
   else
@@ -7071,7 +7065,7 @@ end;
 constructor TXThrowUpBehaviour.Create(AOwner: TOSWCollection);
 begin
   inherited Create(AOwner);
-  FVelocity := AffineVectorFromVector(cNullHmgPoint);
+  FVelocity := AffineVectorFromVector(NullHmgPoint);
   FGravity := AffineVectorMake(0, -1, 0);
   FTime := 0;
   FSpeedFactor := 10;
@@ -7746,7 +7740,7 @@ var
   O: TXDecalChild;
 begin
   if SameText(AName, 'AddNewDecal') then
-    Sub_00629C8C(AValue, AffineVectorFromVector(cNullHmgPoint))
+    Sub_00629C8C(AValue, AffineVectorFromVector(NullHmgPoint))
   else if SameText(AName, 'Remove') or SameText(AName, 'Delete') then
     Sub_00629D00(Sub_00629DF8(AValue))
   else if SameText(AName, 'RemoveAndDestroy') or SameText(AName, 'DeleteAndDestroy') then
@@ -7912,7 +7906,7 @@ begin
             end;
           end;
           if New and (D = nil) then
-            D := Sub_00629C8C(LibS, AffineVectorFromVector(cNullHmgPoint));
+            D := Sub_00629C8C(LibS, AffineVectorFromVector(NullHmgPoint));
           if (D <> nil) and (D.FDecal <> nil) then
           begin
             Dc := TXDecal(D.FDecal);
