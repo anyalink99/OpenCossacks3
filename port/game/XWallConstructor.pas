@@ -7,12 +7,12 @@ unit XWallConstructor;
 
 interface
 
-uses Classes, OSWMisc, OSWPersistentClasses, OSWVectorTypes, XCastleCollection;
+uses Classes, OSWMisc, OSWPersistentClasses, OSWVectorTypes, XCastleCollection, XGameObject, XPlayer;
 
 type
   TXWallConstructor = class(TObject)
   public
-    FProject: TObject;                           { 04 TXProject }
+    FProject: TObject;                           { 04 TXProject (XProject's interface reaches this unit) }
     Member0398: TAffineVector;                   { 08 previous picked point }
     Member1047: TAffineVector;                   { 14 current picked point }
     Member0397: String;                          { 20 previous object name }
@@ -49,14 +49,14 @@ type
     function Sub_007452D0(const Name: AnsiString): TXCastleItem;                      { 0x7452D0 add castle }
     function Sub_00745340: Boolean;                                                   { 0x745340 }
     function Sub_00745378(Apply: Boolean): Boolean;                                   { 0x745378 }
-    function Sub_00745528(Index: Integer): TObject;                                  { 0x745528 }
-    function Sub_00745560(const Name: AnsiString): TObject;                          { 0x745560 }
-    function Sub_00745584(Block: TXMainWallBlockItem): TObject;                  { 0x745584 }
+    function Sub_00745528(Index: Integer): TXPlayer;                                  { 0x745528 }
+    function Sub_00745560(const Name: AnsiString): TXPlayer;                          { 0x745560 }
+    function Sub_00745584(Block: TXMainWallBlockItem): TXGameObject;                  { 0x745584 }
     function Sub_007455B0: TXCastleItem;                                              { 0x7455B0 }
-    function Sub_007455CC(Player: TObject; RaceName, BaseName: AnsiString;
-      Position: TAffineVector): TObject;                                         { 0x7455CC }
-    function Sub_00745654(Player: TObject; RaceName, BaseName: AnsiString;
-      Position: TAffineVector; Up: TVector): TObject;                            { 0x745654 }
+    function Sub_007455CC(Player: TXPlayer; RaceName, BaseName: AnsiString;
+      Position: TAffineVector): TXGameObject;                                         { 0x7455CC }
+    function Sub_00745654(Player: TXPlayer; RaceName, BaseName: AnsiString;
+      Position: TAffineVector; Up: TVector): TXGameObject;                            { 0x745654 }
     procedure Sub_007456E4(var Block: TXMainWallBlockItem; Variation: TXBlockVariationItem); { 0x7456E4 }
     procedure Sub_00745A98(var Block: TXMainWallBlockItem; Index: Integer);           { 0x745A98 }
     procedure Sub_00745AE0;                                                           { 0x745AE0 }
@@ -89,7 +89,7 @@ function Sub_00747558(WC: TXWallConstructor; const Name: AnsiString): TXMainWall
 
 implementation
 
-uses SysUtils, Math, XPlayer, XGameObject, OSWGeometry, OSWScene, XMath, ValueReader, XProject, XRace, XManager, XPicked,
+uses SysUtils, Math, OSWGeometry, OSWScene, XMath, ValueReader, XProject, XRace, XManager, XPicked,
   XResource, XMap, XTerrain;
 
 const
@@ -236,14 +236,14 @@ begin
   end;
 end;
 
-function TXWallConstructor.Sub_00745528(Index: Integer): TObject;
+function TXWallConstructor.Sub_00745528(Index: Integer): TXPlayer;
 begin
   Result := nil;
   if (Index > -1) and (Index < FCastles.Count) then
     Result := TXPlayers(FPlayers).Sub_0078F90C(FCastles.Sub_0074A2B8(Index).playername);
 end;
 
-function TXWallConstructor.Sub_00745560(const Name: AnsiString): TObject;
+function TXWallConstructor.Sub_00745560(const Name: AnsiString): TXPlayer;
 var
   C: TXCastleItem;
 begin
@@ -253,7 +253,7 @@ begin
     Result := TXPlayers(FPlayers).Sub_0078F90C(C.playername);
 end;
 
-function TXWallConstructor.Sub_00745584(Block: TXMainWallBlockItem): TObject;
+function TXWallConstructor.Sub_00745584(Block: TXMainWallBlockItem): TXGameObject;
 var
   P: TXPlayer;
 begin
@@ -276,17 +276,17 @@ begin
     Result := FCastleTypes.Sub_0074A2E4(FCurrentCastle.Name);
 end;
 
-function TXWallConstructor.Sub_007455CC(Player: TObject; RaceName, BaseName: AnsiString;
-  Position: TAffineVector): TObject;
+function TXWallConstructor.Sub_007455CC(Player: TXPlayer; RaceName, BaseName: AnsiString;
+  Position: TAffineVector): TXGameObject;
 begin
-  Result := TXPlayer(Player).Sub_0078EC3C(RaceName, BaseName, Position, 0, 0, 0, 0, 0, 0, 0);
+  Result := Player.Sub_0078EC3C(RaceName, BaseName, Position, 0, 0, 0, 0, 0, 0, 0);
 end;
 
 { The TVector parameter is copied by the game and never read. }
-function TXWallConstructor.Sub_00745654(Player: TObject; RaceName, BaseName: AnsiString;
-  Position: TAffineVector; Up: TVector): TObject;
+function TXWallConstructor.Sub_00745654(Player: TXPlayer; RaceName, BaseName: AnsiString;
+  Position: TAffineVector; Up: TVector): TXGameObject;
 begin
-  Result := TXPlayer(Player).Sub_0078EC3C(RaceName, BaseName, Position, 0, 0, 0, 0, 0, 0, 0);
+  Result := Player.Sub_0078EC3C(RaceName, BaseName, Position, 0, 0, 0, 0, 0, 0, 0);
 end;
 
 procedure TXWallConstructor.Sub_007456E4(var Block: TXMainWallBlockItem; Variation: TXBlockVariationItem);

@@ -10,8 +10,7 @@ interface
 uses
   Classes, SysUtils, OSWPersistentClasses, OSWVectorTypes, OSWVectorLists, OSWGeometry, OSWOpenGL, OSWXOpenGL, OSWState,
   OSWContext, OSWMisc, OSWScene, OSWTexture, OSWObjects, OSWSerializer, XMath, XMaterialLibraryInterface,
-  XArrowBrush, XGroup, XGameObject, XGameObjectsGrid, XCollisionMask, XPath, XWorld,
-  XWallConstructor;
+  XArrowBrush, XGroup, XGameObject, XGameObjectsGrid, XCollisionMask, XPath, XWorld, XCastleCollection;
 
 type
   TXStretchGroupCollection = class;
@@ -244,7 +243,7 @@ type
     procedure Sub_0079AE00(A: TXStretchGroupCollection); virtual;       { slot 3 }
     procedure Sub_0079AEBC(A: Integer); virtual;                        { slot 4 }
     procedure Sub_0079AEA8; virtual;                                    { slot 5 }
-    procedure Sub_0079AEE8(A: TXGroup; B: Integer);
+    procedure Sub_0079AEE8(A: TXGroup);
     procedure Sub_0079AF04(A, B: Integer);
     function Sub_0079AF38(A: Integer): TXGroup;
     function Sub_0079AF6C: Integer;
@@ -323,7 +322,9 @@ type
   { Wave 2 (class-metadata witness): RTTI unit name. }
   TXStretchBrush = class(TOSWBaseSceneObject)
   private
+  public { f3: read by XGroup }
     FField0364: TXStretchGroupInfoList; { A0 }
+  private
     FField0368: Boolean; { A4 }
     FField0985: Boolean; { A5 }
     FDefaultMaterialName: String; { A8 }
@@ -355,7 +356,7 @@ type
     FAddMode: Boolean; { 10C }
     FField0982: Boolean; { 10D }
     function HeightProc: TXGetLineNodeEvent;
-    function Sub_GetQuad(G: TXGroup; J: Integer): TObject;
+    function Sub_GetQuad(G: TXGroup; J: Integer): TXCastleWallCell;
   public
     constructor Create(AOwner: TComponent); override;                           { 0x79252C }
     destructor Destroy; override;                                               { 0x792690 }
@@ -364,7 +365,7 @@ type
     procedure Sub_004C9A0C(var P1: TRenderContextInfo); override;                  { slot 36, 0x793204 }
     procedure Sub_004CBF58(var rci: TRenderContextInfo; RenderSelf, RenderChildren: Boolean); override; { slot 38, 0x79992C }
     procedure Sub_007926D0(var P1: TRenderContextInfo; P2: TXGroup; V: TAffineVector; A, B, C, D: Single);
-    procedure Sub_00795CC0(X: Single; var Y: Single; Z: Single);
+    procedure Sub_00795CC0(var Value: Single; X, Z: Single);  { 0x795CC0: writes [EDX] }
     procedure Sub_00795CCC(B: Boolean);
     procedure Sub_00795D20;
     procedure Sub_00795D64(V: Single);
@@ -390,7 +391,8 @@ function Sub_00797A5C(A, L: TPersistentObjectList; var Best: Single): Integer;
 implementation
 
 uses
-  XPlayer;   { in the implementation: XPlayer's interface uses this unit }
+  XPlayer,   { in the implementation: XPlayer's interface uses this unit }
+  XWallConstructor, XProject, XMap, XTrackPoint;
 
 const
   { native object style [0, 2, 3] of the brush and its border (bit 3 is a style the declaration does not name) }
@@ -470,8 +472,8 @@ begin
   Rows := FGroup.FGameObjectsGrid.Sub_007C2238(Columns);
   Across := Sub_004A3C30(Direction, -Pi / 2);
   Position := FGroup.FPosition;
-  if Member1263 and TXPlayer(FGroup.GetPlayer).Field_04.Field_34.Sub_00716634(0,
-    Sub_004A2144(Target[0], Target[1] + 100, Target[2]), Target, Member1264, Member1262) then
+  if Member1263 and TXProject(TXPlayer(FGroup.GetPlayer).FPlayers.FProject).Sub_00716634(nil,
+    Sub_004A2144(Target[0], Target[1] + 100, Target[2]), Target, TObject(Member1264), Member1262) then
   begin
     Member1033 := True;
     Member1261 := Member1262[1];
@@ -652,9 +654,9 @@ begin
   Result := True;
 end;
 
-procedure TXStretchBrush.Sub_00795CC0(X: Single; var Y: Single; Z: Single);
+procedure TXStretchBrush.Sub_00795CC0(var Value: Single; X, Z: Single);
 begin
-  Y := 0;
+  Value := 0;
 end;
 
 function TXStretchBrush.HeightProc: TXGetLineNodeEvent;
@@ -796,9 +798,9 @@ begin
     P2.Sub_007BDF6C(V[0], V[2], FArrowTestWidth, FArrowTestHeight);
     for K := 0 to P2.Sub_007BDF54 - 1 do
     begin
-      GO := P2.Sub_007BDF28(K);
+      GO := TXGameObject(P2.Sub_007BDF28(K));
       if (GO is TXGameObject) and (GO.FGroup <> nil) and
-        TXPlayer(P2.GetPlayer).Sub_0078EBD8(GO.FOwnerPlayer) then
+        TXPlayer(P2.GetPlayer).Sub_0078EBD8(TXPlayer(GO.FOwnerPlayer)) then
       begin
         Found := True;
         Break;
@@ -813,17 +815,17 @@ begin
   Arrow.Sub_004C9A0C(P1);
 end;
 
-function TXStretchBrush.Sub_GetQuad(G: TXGroup; J: Integer): TObject;
+function TXStretchBrush.Sub_GetQuad(G: TXGroup; J: Integer): TXCastleWallCell;
 var GO: TXGameObject;
 begin
   { native chain: game object J of the group -> its +CC object -> +164 / +160 / +15C }
   GO := G.Sub_007B1D58(J);
   if FField0985 then
-    Result := GO.FField0495.Field_164
-  else if GO.FField0495.Field_160 <> nil then
-    Result := GO.FField0495.Field_160
+    Result := TXCastleWallCell(TXTrackPoint(GO.FField0495).F164)
+  else if TXTrackPoint(GO.FField0495).F160 <> nil then
+    Result := TXCastleWallCell(TXTrackPoint(GO.FField0495).F160)
   else
-    Result := GO.FField0495.Field_15C;
+    Result := TXCastleWallCell(TXTrackPoint(GO.FField0495).F15C);
 end;
 
 procedure TXStretchBrush.Sub_004C9A0C(var P1: TRenderContextInfo);
@@ -840,7 +842,7 @@ var
   VCC: TAffineVector;
   C4: TVector;
   I, C, JJ: Integer;
-  Q: TObject;
+  Q: TXCastleWallCell;
   GI: TXStretchGroupInfo;
   Arrow, TArrow: TXArrowBrush;
   GO: TXGameObject;
@@ -850,11 +852,11 @@ var
     VCC := Q.Field_10;
     glBegin(5);
     glNormal3fv(@YVector);
-    V78 := Sub_004A2338(Q.Field_10, Sub_004A368C(Q.Field_1C.Sub_0074B74C, Q.Field_1C.Field_04 * 0.5));
-    V78 := Sub_004A2504(V78, Sub_004A368C(Q.Field_1C.Sub_0074B764, Q.Field_1C.Field_08 * 0.5));
-    V84 := Sub_004A2504(V78, Sub_004A368C(Q.Field_1C.Sub_0074B764, Q.Field_1C.Field_08));
-    V90 := Sub_004A2504(V84, Sub_004A368C(Q.Field_1C.Sub_0074B74C, Q.Field_1C.Field_04));
-    V9C := Sub_004A2338(V90, Sub_004A368C(Q.Field_1C.Sub_0074B764, Q.Field_1C.Field_08));
+    V78 := Sub_004A2338(Q.Field_10, Sub_004A368C(Q.Field_1C.Sub_0074B74C, Q.FWall.FCellWidth * 0.5));
+    V78 := Sub_004A2504(V78, Sub_004A368C(Q.Field_1C.Sub_0074B764, Q.FWall.FCellHeight * 0.5));
+    V84 := Sub_004A2504(V78, Sub_004A368C(Q.Field_1C.Sub_0074B764, Q.FWall.FCellHeight));
+    V90 := Sub_004A2504(V84, Sub_004A368C(Q.Field_1C.Sub_0074B74C, Q.FWall.FCellWidth));
+    V9C := Sub_004A2338(V90, Sub_004A368C(Q.Field_1C.Sub_0074B764, Q.FWall.FCellHeight));
     if GI.Member1033 then
     begin
       V78[1] := GI.Member1261;
@@ -1199,8 +1201,8 @@ begin
             GI.FGroup.Sub_007BDF6C(GI.Target[0], GI.Target[2], FArrowTestWidth, FArrowTestHeight);
             for J := 0 to GI.FGroup.Sub_007BDF54 - 1 do
             begin
-              GO := GI.FGroup.Sub_007BDF28(J);
-              if (GO is TXGameObject) and (GO.FGroup <> nil) and TXPlayer(GI.FGroup.GetPlayer).Sub_0078EBD8(GO.FOwnerPlayer) then
+              GO := TXGameObject(GI.FGroup.Sub_007BDF28(J));
+              if (GO is TXGameObject) and (GO.FGroup <> nil) and TXPlayer(GI.FGroup.GetPlayer).Sub_0078EBD8(TXPlayer(GO.FOwnerPlayer)) then
               begin
                 B := True;
                 Break;
@@ -1734,7 +1736,7 @@ end;
 function Sub_GridDensity(L: TXStretchGroupCollection): Byte;
 begin
   { native chain: Owner (player) +04 -> +34 -> +5C -> byte at +14 }
-  Result := TXPlayer(L.Owner).Field_04.Field_34.Field_5C.Field_14;
+  Result := TXProject(TXPlayer(L.Owner).FPlayers.FProject).FMap.Member0046;
 end;
 
 { ---- TXFormationLogicPoint ---- }
@@ -2114,7 +2116,7 @@ begin
     I := Path.Count - 2;
     while I > 0 do
     begin
-      if L.Sub_0079AF38(0).Sub_007B5D74(Path.Sub_004A9D98(Path.Count - 1), Path.Sub_004A9D98(I - 1), V108) then Break;
+      if L.Sub_0079AF38(0).Sub_007B5D74(Path.Sub_004A9D98(Path.Count - 1), Path.Sub_004A9D98(I - 1), V108) <> 0 then Break;
       Dec(I);
     end;
     V84 := Sub_004A2504(Path.Sub_004A9D98(Path.Count - 1), Path.Sub_004A9D98(I));
@@ -2476,18 +2478,18 @@ end;
 
 procedure TXStretchLogicLinesCollection.Sub_0079A2A4(P1: TXStretchGroupCollection);
 var
-  L4: TObject;
+  L4: TXCastleWall;
   L8, LC, L14, L18: Integer;
   L1C, L20, L24, L28: Single;
   I30, I34: Integer;
-  L38: TObject;
+  L38: TXCastleItem;
   L3C, L40, L44: Single;
-  L48: TObject;
+  L48: TXProject;
   L4C: Integer;
-  L50, L54: TObject;
+  L50, L54: TXMainWallBlockItem;
   L58: TXGameObject;
   V64, V70, V7C, V88, V94: TAffineVector;
-  It: TObject;
+  It: TXMainWallBlockItem;
   K, R: Integer;
 
   { PORT: body missing (native 0x799FEC, 686 bytes, nested routine that places the rows into the wall cells);
@@ -2499,7 +2501,7 @@ var
 
 begin
   if P1.Sub_0079AF6C = 0 then Exit;
-  L48 := TXPlayer(P1.Owner).Field_04.Field_34;
+  L48 := TXProject(TXPlayer(P1.Owner).FPlayers.FProject);
   L1C := 3.4E38;
   L24 := 3.4E38;
   L20 := -3.4E38;
@@ -2518,15 +2520,15 @@ begin
   if Sub_004A3950(V7C, V88) > 1E-6 then
   begin
     V94 := Sub_00510528(V7C, V88);
-    for I30 := 0 to TXWallConstructor(L48.Field_168).Field_30.Count - 1 do
+    for I30 := 0 to L48.FWallConstructor.Field_30.Count - 1 do
     begin
-      L38 := TXWallConstructor(L48.Field_168).Field_30.Sub_0074A2B8(I30);
+      L38 := L48.FWallConstructor.Field_30.Sub_0074A2B8(I30);
       for I34 := 0 to L38.Field_1C.Count - 1 do
       begin
         It := L38.Field_1C.Sub_00749CEC(I34);
-        if not It.Field_30 then
+        if It.BlockType = btWall then
         begin
-          L58 := TXWallConstructor(L48.Field_168).Sub_00745584(It);
+          L58 := L48.FWallConstructor.Sub_00745584(It);
           if Abs(Sub_004A29D0(L58.Sub_007CC45C, V94)) >= 0.86 then
           begin
             V64 := L58.FPosition.Sub_00890D28;
@@ -2561,10 +2563,10 @@ begin
   else
   begin
     if FField1015 = nil then Exit;
-    L50 := TXWallConstructor(L48.Field_168).Sub_00747558(TXGameObject(FField1015).Sub_007C7D48);
+    L50 := L48.FWallConstructor.Sub_00747558(TXGameObject(FField1015).Sub_007C7D48);
   end;
-  L4 := TXWallConstructor(L48.Field_168).Sub_007481E0(L50);
-  if L4 = nil then L4 := TXWallConstructor(L48.Field_168).Sub_007481E0(L54);
+  L4 := L48.FWallConstructor.Sub_007481E0(L50);
+  if L4 = nil then L4 := L48.FWallConstructor.Sub_007481E0(L54);
   if L4 = nil then Exit;
   if L4.Sub_0074B068 = 0 then Exit;
   if L4.Sub_0074B05C = 0 then Exit;
@@ -2843,7 +2845,7 @@ begin
   Infos.DeleteAndFree(A);
 end;
 
-procedure TXStretchGroupCollection.Sub_0079AEE8(A: TXGroup; B: Integer);
+procedure TXStretchGroupCollection.Sub_0079AEE8(A: TXGroup);
 var T0: Integer;
 begin
   T0 := Sub_0079B014(A);
@@ -2942,7 +2944,7 @@ begin
   for I := Sub_0079AF6C - 1 downto 0 do
   begin
     E := Sub_0079AF38(I);
-    P := E.Sub_007B4F58(1);
+    P := E.Sub_007B4F58(True);
     A := LineProject(P, NullVector, D);
     E.FTagFloat := Sub_004A29D0(Sub_004A2504(A, NullVector), D);
   end;
@@ -2974,8 +2976,8 @@ begin
   end
   else
   begin
-    A := -TXPlayer(Owner).Field_04.Field_34.Field_5C.Field_08 div 2;
-    B := TXPlayer(Owner).Field_04.Field_34.Field_5C.Field_08 div 2;
+    A := -TXProject(TXPlayer(Owner).FPlayers.FProject).FMap.FWidth div 2;
+    B := TXProject(TXPlayer(Owner).FPlayers.FProject).FMap.FWidth div 2;
   end;
   Result := Sub_004A6E64(V, A, B);
 end;
@@ -2990,8 +2992,8 @@ begin
   end
   else
   begin
-    A := -TXPlayer(Owner).Field_04.Field_34.Field_5C.Field_0C div 2;
-    B := TXPlayer(Owner).Field_04.Field_34.Field_5C.Field_0C div 2;
+    A := -TXProject(TXPlayer(Owner).FPlayers.FProject).FMap.FHeight div 2;
+    B := TXProject(TXPlayer(Owner).FPlayers.FProject).FMap.FHeight div 2;
   end;
   Result := Sub_004A6E64(V, A, B);
 end;
@@ -3006,7 +3008,7 @@ begin
   Q := TXCollisionInterface.Create;
   FCollisionInterface := Q;
   Q.SetMask(TXCollisionMask.Create(1, 1));
-  FCollisionInterface.FMask.Sub_0084A150(0, 0, 1);
+  FCollisionInterface.FMask.Sub_0084A150(0, 0, True);
   with FCollisionInterface do
   begin
     FOptions := [Low(TXCollisionOption)];
@@ -3642,7 +3644,7 @@ begin
         I := Path.Count - 2;
         while I > 0 do
         begin
-          if FGroups.Sub_0079AF38(0).Sub_007B5D74(Path.Sub_004A9D98(Path.Count - 1), Path.Sub_004A9D98(I - 1), V68) then Break;
+          if FGroups.Sub_0079AF38(0).Sub_007B5D74(Path.Sub_004A9D98(Path.Count - 1), Path.Sub_004A9D98(I - 1), V68) <> 0 then Break;
           Dec(I);
         end;
         D := Sub_004A2504(Path.Sub_004A9D98(Path.Count - 1), Path.Sub_004A9D98(I));
@@ -4182,7 +4184,7 @@ var
   O18: TObject;
   V3C, V48, V54, V60, V6C: TAffineVector;
   N, I: Integer;
-  G: TObject;
+  G: TXWallConstructor;
 begin
   Result := True;
   I := TXWorld(FCollisionInterface.FWorld).FWidth;
@@ -4215,20 +4217,20 @@ begin
       end;
   V54 := A;
   V54[1] := V54[1] + 100;
-  if TXPlayer(U.GetPlayer).Field_04.Field_34.Sub_00716634(0, V54, A, O18, V60) and Sub_007CD02C(O18) then
+  if TXProject(TXPlayer(U.GetPlayer).FPlayers.FProject).Sub_00716634(nil, V54, A, O18, V60) and TXGameObject(O18).Sub_007CD02C then
   begin
     Out := nil;
     Result := False;
     Exit;
   end;
-  G := TXPlayer(U.GetPlayer).Field_04.Field_34.Field_168;
-  for I := 0 to G.Field_7C.Count - 1 do
+  G := TXProject(TXPlayer(U.GetPlayer).FPlayers.FProject).FWallConstructor;
+  for I := 0 to G.Member0045.Count - 1 do
   begin
-    V54 := G.Field_7C.Get(I).Field_14;
-    V60 := G.Field_7C.Get(I).Field_20;
+    V54 := TXCastleWall(G.Member0045[I]).FStart;
+    V60 := TXCastleWall(G.Member0045[I]).FEnd;
     V6C := Sub_004A2504(V60, V54);
     Sub_004A328C(V6C);
-    S := G.Field_7C.Get(I).Field_10.Field_34;
+    S := TXCastleWall(G.Member0045[I]).FBlock.Size;
     S := 2 * S;
     V54 := Sub_004A2504(V54, Sub_004A368C(V6C, S));
     V60 := Sub_004A2338(V60, Sub_004A368C(V6C, S));

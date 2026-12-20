@@ -1,0 +1,6 @@
+[
+ {"unit": "XDScriptMisc", "decl": "var G00904464 (pointer-sized script handle, slot 0x8FCB10); G009044AC: AnsiString (region name, slot 0x8FC410)", "why": "XAIRegion 0x7681BC publishes the handled object/group handle and the region name to the script"},
+ {"unit": "XSpacePartition", "decl": "TXSpaceChild.FField0154/FField0155/FField0152/FField0153 made public (visibility only)", "why": "XAIRegion 0x76857C/0x76867C/0x768824 read the cell rectangle +18..+24"},
+ {"unit": "XMap", "decl": "use TXAIRegionManager.Enabled/Players/AIRegions instead of raw offsets +$30/+$3C/+$34", "why": "FPC TComponent is larger than Delphi's $30 bytes, the raw native offsets of XMap.pas:168/169/483 hit other fields"},
+ {"unit": "XDScriptProject", "decl": "XAIRegion.Sub_00768AB4(Region; Name): Boolean; Sub_00766CFC(Region; Index): TXGroup; Sub_00768824(Region; Reset, Notify: Byte)", "why": "script handlers call these in procedure form"}
+]

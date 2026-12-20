@@ -14,20 +14,30 @@ type
 
   TXGroup = class(TCollectionItem)
   private
+  public { s3d: read by XScenario }
     FName: String; { C }
+  private
     FGameObjects: TPersistentObjectList; { 10 }
   public { f2: read by XStretchBrush }
     FGameObjectsGrid: TXGameObjectsGrid; { 14 }
   private
+  public { s3d: read by XScenario }
     FStateMachine: TXStateMachine; { 18 }
+  private
   public { f2: read by XStretchBrush }
     Fpriority: Integer; { 1C }
   private
     FInterval: Integer; { 20 }
     FDeltaTime: Double; { 28 }
+  public { s3d: read by XScenario }
     FEnabled: Boolean; { 30 }
+  private
+  public { s3d: read by XScenario }
     FStateTargetObject: TObject; { 34 }
+  private
+  public { s3d: read by XScenario }
     FStateTargetPosition: TOSWCoordinates; { 38 }
+  private
   public { f2: read by XPlayer }
     FTagControl: Integer; { 3C }
   private
@@ -36,7 +46,9 @@ type
   public { f2: read by XPlayer }
     FPosition: TAffineVector; { 48 }
   private
+  public { f3: read by XStretchBrush }
     FDirection: TAffineVector; { 54 }
+  private
     FNearestPoint: Boolean; { 60 }
     FDesignTime: Boolean; { 61 }
   public { f2: read by XStretchBrush }
@@ -52,9 +64,15 @@ type
   public { f2: read by XStretchBrush }
     FMinY: Single; { 8C }
   private
+  public { s3d: read by XScenario }
     FOffsetX: Single; { 90 }
+  private
+  public { s3d: read by XScenario }
     FOffsetY: Single; { 94 }
+  private
+  public { s3d: read by XScenario }
     FRandomOffset: Boolean; { 98 }
+  private
     FMovementMode: TXMovementMode; { 99 }
   public { f2: read by XStretchBrush }
     FAngle: Single; { 9C }
@@ -63,27 +81,49 @@ type
     FDirectPath: Boolean; { A1 }
     FDirectPathColPointCancel: Boolean; { A2 }
     FCircular: Boolean; { A3 }
+  public { f3: read by XStretchBrush }
     FCircularBuilded: Boolean; { A4 }
+  private
     FBaseReflect: Boolean; { A5 }
     FFinalReflect: Boolean; { A6 }
     FCollectingCount: Integer; { A8 }
     FCollectingIndex: Integer; { AC }
     FAlignCount: Integer; { B0 }
     FAlignIndex: Integer; { B4 }
+  public { s3d: read by XScenario }
     FPermitWidthReflection: Boolean; { B8 }
+  private
+  public { s3d: read by XScenario }
     FPermitHeightReflection: Boolean; { B9 }
+  private
+  public { s3d: read by XScenario }
     FMakeCollectingPoints: Boolean; { BA }
+  private
+  public { s3d: read by XScenario }
     FSmoothPointsStart: Boolean; { BB }
+  private
+  public { s3d: read by XScenario }
     FSmoothPointsEnd: Boolean; { BC }
+  private
+  public { s3d: read by XScenario }
     FUseArrowAngle: Boolean; { BD }
+  private
+  public { s3d: read by XScenario }
     FStretchFactor: Single; { C0 }
+  private
     FCollectingPointsMinAngle: Single; { C4 }
+  public { f3: read by XStretchBrush }
     FPosCorrected: Boolean; { C8 }
+  private
     FPicked: Boolean; { C9 }
     FCmds: TXCmds; { CC }
     FField0526: TPersistentObjectList; { D0 }
+  public { s3d: read by XScenario }
     FStateTargetAngle: Single; { D4 }
+  private
+  public { f3: read by XStretchBrush }
     FTag: Integer; { D8 }
+  private
   public { f2: read by XStretchBrush }
     FTagFloat: Single; { DC }
   private
@@ -121,7 +161,9 @@ type
     FAdditingMode: Boolean; { 144 }
     FCCDirToPos: Boolean; { 145 }
     FMovementGameObjects: Integer; { 148 }
+  public { f3: read by XStretchBrush }
     FLastMovementTime: Single; { 14C }
+  private
   public { f2: read by XStretchBrush }
     FPositionChanged: Boolean; { 150 }
   private
@@ -245,7 +287,8 @@ type
     procedure WalkablePoint(const Origin, Heading: TAffineVector; ADistance, AStep: Single; out Output: TAffineVector);
     function Sub_007B493C(P: TXGroup): Boolean;
     function GetFormationRows: Integer;
-    procedure Sub_007B4F3C(out R: TAffineVector);
+    procedure Sub_007B4F3C(out R: TAffineVector); overload;
+    function Sub_007B4F3C: TAffineVector; overload; inline; // f3: function form (same native ABI)
     procedure GetTargetPosition(ATrack: Boolean; out R: TAffineVector);
     procedure GetCurrentCentralPosition(ATrack: Boolean; out R: TAffineVector);
     procedure GetDirectDirection(ATrack: Boolean; out R: TAffineVector);
@@ -317,7 +360,7 @@ type
     procedure SetCentral(const APosition, ADirection: TAffineVector);
     procedure SetVisible(Value: Boolean);
     procedure ResetLastTimeFastCalcCentralPosition;
-    procedure SetPath(const ATarget: TAffineVector; ANodes: TXTrackNodeSet);
+    procedure SetPath(const ATarget: TAffineVector; ANodes: TXTrackNodeList);   { f3: the active node list (+1C points) }
     procedure SetCollectingIndex(Value: Integer);
     procedure Load(Stream: TStream; ALegacy: Byte);
     procedure Save(Stream: TStream; ALegacy: Byte);
@@ -407,10 +450,14 @@ type
     function Sub_007B48C8: Single; inline;
     procedure Sub_007B5434(const Origin, Heading: TAffineVector; ADistance, AStep: Single; out Output: TAffineVector); inline;
     function Sub_007B4F2C: Integer; inline;
-    procedure Sub_007B4F58(ATrack: Boolean; out R: TAffineVector); inline;
-    procedure Sub_007B4FA4(ATrack: Boolean; out R: TAffineVector); inline;
-    procedure Sub_007B4FE8(ATrack: Boolean; out R: TAffineVector); inline;
-    procedure Sub_007B5050(ATrack: Boolean; out R: TAffineVector); inline;
+    procedure Sub_007B4F58(ATrack: Boolean; out R: TAffineVector); overload; inline;
+    function Sub_007B4F58(ATrack: Boolean): TAffineVector; overload; inline; // f3: function form
+    procedure Sub_007B4FA4(ATrack: Boolean; out R: TAffineVector); overload; inline;
+    function Sub_007B4FA4(ATrack: Boolean): TAffineVector; overload; inline; // f3: function form
+    procedure Sub_007B4FE8(ATrack: Boolean; out R: TAffineVector); overload; inline;
+    function Sub_007B4FE8(ATrack: Boolean): TAffineVector; overload; inline; // f3: function form
+    procedure Sub_007B5050(ATrack: Boolean; out R: TAffineVector); overload; inline;
+    function Sub_007B5050(ATrack: Boolean): TAffineVector; overload; inline; // f3: function form
     function Sub_007B516C: TXStateMachineStack; inline;
     function Sub_007B5190: Integer; inline;
     function Sub_007B519C(Index: Integer): TXStateMachineStack; inline;
@@ -470,7 +517,7 @@ type
     procedure Sub_007BFF00(const APosition, ADirection: TAffineVector); inline;
     procedure Sub_007BFF48(Value: Boolean); inline;
     procedure Sub_007BFF88; inline;
-    procedure Sub_007BFF98(const ATarget: TAffineVector; ANodes: TXTrackNodeSet); inline;
+    procedure Sub_007BFF98(const ATarget: TAffineVector; ANodes: TXTrackNodeList); inline;
     procedure Sub_007C02D8(Value: Integer); inline;
     procedure Sub_007B0598(Stream: TStream; ALegacy: Byte); inline;
     procedure Sub_007B0E38(Stream: TStream; ALegacy: Byte); inline;
@@ -594,7 +641,7 @@ function Sub_007B5CB0(V: Single): Single; inline;
 implementation
 
 uses XPlayer, XProject, XManager, XStretchBrush, XWorld, XTrackPoint, XRecordManager, XMap, XTerrain, XScenario,
-  XSpacePartition, XAIRegion, XMath, OSWGeometry, ValueReader, XPath;
+  XSpacePartition, XAIRegion, XMath, OSWGeometry, ValueReader, XPath, XCastleCollection, GameUnit318;
 
 const
   cPI_Single: Single = 3.14159274101257;   { the Single variable read at native $008F4BDC }
@@ -876,8 +923,8 @@ begin
       H.P := H.P and $7FFF;
       H.I := H.I and $7FFF;
       Player := TXPlayers(Players).Sub_0078F8E4(H.P);
-      if (Player <> nil) and (H.I >= 0) and (TXGroups(Player.F30).Count > H.I) then
-        Result := TXGroups(Player.F30).GroupAt(H.I)
+      if (Player <> nil) and (H.I >= 0) and (TXGroups(Player.FGroups).Count > H.I) then
+        Result := TXGroups(Player.FGroups).GroupAt(H.I)
       else
         Result := nil;
     end
@@ -982,7 +1029,7 @@ begin
   FCollisionInterface := CI;
   CI.SetMask(TXCollisionMask.Create(1, 1));
   FCollisionInterface.FMask.Sub_0084A1C8(1, 1);
-  FCollisionInterface.FMask.Sub_0084A150(0, 0, 1);
+  FCollisionInterface.FMask.Sub_0084A150(0, 0, True);
   CI := FCollisionInterface;
   CI.FOptions := [coTest];
   CI.FPriority := 90;
@@ -1262,12 +1309,12 @@ var
   B: Boolean;
 begin
   FStateMachine.Sub_00863A38(AState);
-  B := TXPlayer(GetPlayer).Sub_0078E4B4 = True;
+  B := TXPlayer(GetPlayer).Sub_0078E4B4 = 1;   { Boolean result compared with True }
   if B then
-    TXPlayer(GetPlayer).Sub_0078E4A8.Sub_007A4A00(Self);
+    TXScenario(TXPlayer(GetPlayer).Sub_0078E4A8).Sub_007A4A00(Self);   { current scenario (0x7A4B94) }
   UpdateStateMachine;
   if B then
-    TXPlayer(GetPlayer).Sub_0078E4A8.Sub_007A4A6C;
+    TXScenario(TXPlayer(GetPlayer).Sub_0078E4A8).Sub_007A4A6C;
 end;
 
 procedure TXGroup.ExecuteStateIndex(AIndex: Integer);
@@ -1275,12 +1322,12 @@ var
   B: Boolean;
 begin
   FStateMachine.Sub_00863A54(AIndex);
-  B := TXPlayer(GetPlayer).Sub_0078E4B4 = True;
+  B := TXPlayer(GetPlayer).Sub_0078E4B4 = 1;   { Boolean result compared with True }
   if B then
-    TXPlayer(GetPlayer).Sub_0078E4A8.Sub_007A4A00(Self);
+    TXScenario(TXPlayer(GetPlayer).Sub_0078E4A8).Sub_007A4A00(Self);   { current scenario (0x7A4B94) }
   UpdateStateMachine;
   if B then
-    TXPlayer(GetPlayer).Sub_0078E4A8.Sub_007A4A6C;
+    TXScenario(TXPlayer(GetPlayer).Sub_0078E4A8).Sub_007A4A6C;
 end;
 
 procedure TXGroup.DelayState(const AState: String; ADelay: Single);
@@ -1336,9 +1383,9 @@ begin
     for I := 0 to TXPlayer(GetPlayer).Sub_0078EBD0 - 1 do
     begin
       P := TXPlayer(GetPlayer).Sub_0078E3A8(I);
-      for J := 0 to TXGroups(P.F30).Count - 1 do
+      for J := 0 to TXGroups(P.FGroups).Count - 1 do
       begin
-        Other := TXGroups(P.F30).GroupAt(J);
+        Other := TXGroups(P.FGroups).GroupAt(J);
         if (Other.GetCountGameObjects > 0) and Other.FEnabled then
         begin
           D := Distance(Other);
@@ -1417,9 +1464,9 @@ var
     D: Single;
     QMine, QOther: Byte;
   begin
-    for J := 0 to TXGroups(P.F30).Count - 1 do
+    for J := 0 to TXGroups(P.FGroups).Count - 1 do
     begin
-      Other := TXGroups(P.F30).GroupAt(J);
+      Other := TXGroups(P.FGroups).GroupAt(J);
       if (Other.GetCountGameObjects > 0) and Other.FEnabled and (Other <> Self) then
       begin
         D := Distance(Other);
@@ -2285,6 +2332,11 @@ begin
   R := RotateY3(FField0821, -Pi / 2);
 end;
 
+function TXGroup.Sub_007B4F3C: TAffineVector;
+begin
+  Sub_007B4F3C(Result);
+end;
+
 procedure TXGroup.GetTargetPosition(ATrack: Boolean; out R: TAffineVector);
 var N: Integer;
 begin
@@ -2739,7 +2791,7 @@ begin
     begin
       Pt2X := (PtX div CellSize) * CellSize + CellSize div 2;
       Pt2Y := (PtY div CellSize) * CellSize + CellSize div 2;
-      Cells.Sub_007D9440(Pt2X, Pt2Y, C);
+      C := Cells.Sub_007D9440(Point(Pt2X, Pt2Y));
       C[0] := C[0] - 0.25;
       C[2] := C[2] - 0.25;
       V1.X := C[0] + E1.X; V1.Y := C[2] + E1.Y;
@@ -2748,7 +2800,7 @@ begin
     end
     else
     begin
-      Cells.Sub_007D9440(PtX, PtY, C);
+      C := Cells.Sub_007D9440(Point(PtX, PtY));
       V1.X := C[0] + D1.X; V1.Y := C[2] + D1.Y;
       V2.X := C[0] + D2.X; V2.Y := C[2] + D2.Y;
       V3.X := C[0] + D3.X; V3.Y := C[2] + D3.Y;
@@ -2786,8 +2838,8 @@ begin
       Result := False
     else
     begin
-      HA := G_008FA508.Map.GetTerrain.Sub_0080FFE0(A[0], -A[2]);
-      HB := G_008FA508.Map.GetTerrain.Sub_0080FFE0(B[0], -B[2]);
+      HA := TXTerrain(G_008FA508.Map.GetTerrain).Sub_0080FFE0(A[0], -A[2]);
+      HB := TXTerrain(G_008FA508.Map.GetTerrain).Sub_0080FFE0(B[0], -B[2]);
       HA := HA + S;
       HB := HB + S;
       N := RoundS(Distance2D(FPosition, O.FPosition) / cOneSingle);
@@ -2798,7 +2850,7 @@ begin
         begin
           C := Lerp3(A, B, I / N);
           T := LerpS(HA, HB, I / N);
-          C[1] := G_008FA508.Map.GetTerrain.Sub_0081118C(C[0], -C[2]);
+          C[1] := TXTerrain(G_008FA508.Map.GetTerrain).Sub_0081118C(C[0], -C[2]);
           if C[1] > T then
           begin
             Result := False;
@@ -2924,7 +2976,8 @@ procedure TXGroup.QueryArea(CX, CZ, W, H: Single);
 var I: Integer;
 begin
   AreaClear;
-  TXSpacePartition(TXPlayer(GetPlayer).Sub_0078E3D0).Sub_00822F50(FField0526, CX - W / 2, CZ - H / 2, CX + W / 2, CZ + H / 2);
+  TXSpacePartition(TXPlayer(GetPlayer).Sub_0078E3D0).QueryDecalsRect(   { 0x822F50 }
+    FField0526, CX - W / 2, CZ - H / 2, CX + W / 2, CZ + H / 2);
   for I := FField0526.FCount - 1 downto 0 do
     if Pointer(FField0526.FList^[I]) = Pointer(Self) then
       FField0526.Delete(I);
@@ -2949,7 +3002,7 @@ begin
     FCmds.Clear;
     for I := 0 to GetCountGameObjects - 1 do
       if TXGameObject(FGameObjects.FList^[I]).Sub_007C73D0 <> nil then
-        FCmds.Sub_00849518(TXGameObject(FGameObjects.FList^[I]).Sub_007C73D0);
+        FCmds.Sub_00849518(TXCmds(TXGameObject(FGameObjects.FList^[I]).Sub_007C73D0));
   end;
 end;
 
@@ -3409,11 +3462,11 @@ begin
   FField0611 := 0;
 end;
 
-procedure TXGroup.SetPath(const ATarget: TAffineVector; ANodes: TXTrackNodeSet);
+procedure TXGroup.SetPath(const ATarget: TAffineVector; ANodes: TXTrackNodeList);
 begin
   FFindPath := False;
   FDirectPath := False;
-  FField0568 := ANodes.F1C;
+  FField0568 := ANodes.TrackPoints;
   if CanPass(FPosition, ATarget, 0.5) then
   begin
     FField0568.Clear;
@@ -3460,7 +3513,7 @@ end;
 function TXGroups.GetDateTimeManager: TXDateTimeManager;
 begin
   if FPlayer <> nil then
-    Result := TXPlayer(FPlayer).Sub_0078E3DC
+    Result := TXDateTimeManager(TXPlayer(FPlayer).Sub_0078E3DC)
   else
     Result := nil;
 end;
@@ -3751,9 +3804,9 @@ begin
   Stream.Write(FOffsetY, 4);
   Stream.Write(FMovementMode, 1);
   FGameObjectsGrid.Sub_007C2708(Stream);
-  Stream.Write(FStateTargetPosition.X, 4);
-  Stream.Write(FStateTargetPosition.Y, 4);
-  Stream.Write(FStateTargetPosition.Z, 4);
+  F := FStateTargetPosition.X; Stream.Write(F, 4);
+  F := FStateTargetPosition.Y; Stream.Write(F, 4);
+  F := FStateTargetPosition.Z; Stream.Write(F, 4);
   Stream.Write(FPosition[0], 4);
   Stream.Write(FPosition[1], 4);
   Stream.Write(FPosition[2], 4);
@@ -3871,7 +3924,7 @@ begin
       for N := 0 to GetCountGameObjects - 1 do
       begin
         G := TXGameObject(FGameObjects.FList^[N]);
-        P := TP(G).F160.F10;
+        P := TXCastleWallCell(TP(G).F160).FPosition;
         if FDesignTime then
         begin
           G.Sub_007CFD1C(P);
@@ -3886,7 +3939,7 @@ begin
         else
         begin
           Q1 := TP(G);
-          Q1.Sub_007D5A2C(Q1.Sub_007D1E20 - 1).F4 := P;
+          Q1.Sub_007D5A2C(Q1.Sub_007D1E20 - 1).FPosition := P;
         end;
         TP(G).Sub_007D223C;
         G.FField0226 := True;
@@ -4370,7 +4423,7 @@ begin
         begin
           LF0 := TOSWBaseSceneObject(Hit).Up.Sub_00890D28;
           NegateV(LF0);
-          L18C := FCollisionInterface.Sub_0084B10C(L204, LF0, 100, L180);
+          FCollisionInterface.Sub_0084B10C(L204, LF0, 100, L180, L18C);   { 0x7B83F6: NearP = L180, FarP = L18C }
           L204 := L18C;
         end;
       end
@@ -5001,8 +5054,8 @@ begin
         for L60 := 0 to GetCountGameObjects - 1 do
         begin
           GM := TXGameObject(FGameObjects.FList^[L60]);
-          L174 := TP(GM).F160.F10;
-          TP(GM).Sub_007D5A2C(TP(GM).Sub_007D1E20 - 1).F4 := L174;
+          L174 := TXCastleWallCell(TP(GM).F160).FPosition;
+          TP(GM).Sub_007D5A2C(TP(GM).Sub_007D1E20 - 1).FPosition := L174;
         end;
       end
       else if not FCircularBuilded then
@@ -5124,8 +5177,8 @@ begin
           L8C := True;
           while (U.Sub_007D1E20 > 2) and L8C do
           begin
-            L180 := U.Sub_007D5A2C(U.Sub_007D1E20 - 1).F4;
-            L18C := U.Sub_007D5A2C(U.Sub_007D1E20 - 3).F4;
+            L180 := U.Sub_007D5A2C(U.Sub_007D1E20 - 1).FPosition;
+            L18C := U.Sub_007D5A2C(U.Sub_007D1E20 - 3).FPosition;
             L180[1] := 0;
             L18C[1] := 0;
             if CanPass(L180, L18C, L98) then
@@ -5147,13 +5200,13 @@ begin
           if U.Sub_007D1E20 > 1 then
           begin
             L70 := 0;
-            L1BC := U.Sub_007D5A2C(L70 + 1).F4;
+            L1BC := U.Sub_007D5A2C(L70 + 1).FPosition;
             L1B0 := GM.Position.Sub_00890D28;
             while (U.Sub_007D1E20 - 1 > L70) and (U.Sub_007D5A2C(L70).F10 = 0) and CanPass(L1B0, L1BC, L98) do
             begin
               Inc(L70);
               if U.Sub_007D1E20 - 1 > L70 then
-                L1BC := U.Sub_007D5A2C(L70 + 1).F4;
+                L1BC := U.Sub_007D5A2C(L70 + 1).FPosition;
             end;
             U.Sub_007D1D34(L70);
             U.FE8 := L70;
@@ -5172,8 +5225,8 @@ begin
             begin
               U2 := TXGameObject(FGameObjectsGrid.Sub_007C126C(L68, L6C));
               for I2 := TP(U2).F44 + 1 to TP(U2).Sub_007D1E20 - 1 do
-                if VDist2XZ(U2.Position.Sub_00890D28, TP(U2).Sub_007D5A2C(I2).F4) <
-                  VDist2XZ(U2.Position.Sub_00890D28, TP(U2).Sub_007D5A2C(TP(U2).F44).F4) then
+                if VDist2XZ(U2.Position.Sub_00890D28, TP(U2).Sub_007D5A2C(I2).FPosition) <
+                  VDist2XZ(U2.Position.Sub_00890D28, TP(U2).Sub_007D5A2C(TP(U2).F44).FPosition) then
                 begin
                   TP(U2).Sub_007D1D34(I2);
                   TP(U2).FE8 := I2;
@@ -5253,9 +5306,9 @@ begin
       U2 := TXGameObject(FGameObjects.FList^[L68]);
       L204 := U2.Position.Sub_00890D28;
       if TP(U2).F44 > -1 then
-        L210 := TP(U2).Sub_007D5A2C(TP(U2).F44).F4
+        L210 := TP(U2).Sub_007D5A2C(TP(U2).F44).FPosition
       else
-        L210 := TP(U2).Sub_007D5A2C(0).F4;
+        L210 := TP(U2).Sub_007D5A2C(0).FPosition;
       if Sub_007B5D74(L204, L210, L114) <> 0 then
       begin
         G_008FA508.Sub_007175F0(L7C, L204[0], L204[2]);
@@ -5269,12 +5322,12 @@ begin
           LC0 := 1
         else
           LC0 := 0;
-        if World.FTrackNodes.Sub_007E5FA8.Sub_007E580C(L204, L210, 1, LBC, LC0) then
+        if World.FTrackNodes.Sub_007E5FA8.Sub_007E580C(L204, L210, True, LBC, LC0) then
         begin
           for L6C := TP(U2).F44 - 1 downto 0 do
             TP(U2).Sub_007D5A8C(L6C);
-          for L6C := 0 to World.FTrackNodes.Sub_007E5FA8.F1C.FCount - 1 do
-            TP(U2).Sub_007D5A50(L6C, World.FTrackNodes.Sub_007E5FA8.F1C.Get(L6C));
+          for L6C := 0 to World.FTrackNodes.Sub_007E5FA8.TrackPoints.FCount - 1 do
+            TP(U2).Sub_007D5A50(L6C, World.FTrackNodes.Sub_007E5FA8.TrackPoints.Get(L6C));
           TP(U2).Sub_007D1D34(0);
           TP(U2).Sub_007D223C;
         end
@@ -5708,9 +5761,19 @@ begin
   GetTargetPosition(ATrack, R);
 end;
 
+function TXGroup.Sub_007B4F58(ATrack: Boolean): TAffineVector;
+begin
+  Sub_007B4F58(ATrack, Result);
+end;
+
 procedure TXGroup.Sub_007B4FA4(ATrack: Boolean; out R: TAffineVector);
 begin
   GetCurrentCentralPosition(ATrack, R);
+end;
+
+function TXGroup.Sub_007B4FA4(ATrack: Boolean): TAffineVector;
+begin
+  Sub_007B4FA4(ATrack, Result);
 end;
 
 procedure TXGroup.Sub_007B4FE8(ATrack: Boolean; out R: TAffineVector);
@@ -5718,9 +5781,19 @@ begin
   GetDirectDirection(ATrack, R);
 end;
 
+function TXGroup.Sub_007B4FE8(ATrack: Boolean): TAffineVector;
+begin
+  Sub_007B4FE8(ATrack, Result);
+end;
+
 procedure TXGroup.Sub_007B5050(ATrack: Boolean; out R: TAffineVector);
 begin
   GetDirection(ATrack, R);
+end;
+
+function TXGroup.Sub_007B5050(ATrack: Boolean): TAffineVector;
+begin
+  Sub_007B5050(ATrack, Result);
 end;
 
 function TXGroup.Sub_007B516C: TXStateMachineStack;
@@ -6018,7 +6091,7 @@ begin
   ResetLastTimeFastCalcCentralPosition;
 end;
 
-procedure TXGroup.Sub_007BFF98(const ATarget: TAffineVector; ANodes: TXTrackNodeSet);
+procedure TXGroup.Sub_007BFF98(const ATarget: TAffineVector; ANodes: TXTrackNodeList);
 begin
   SetPath(ATarget, ANodes);
 end;

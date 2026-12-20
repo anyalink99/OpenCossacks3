@@ -41,7 +41,7 @@ type
   TXDynamicUniforms = class(TObject)
   public
     FItems: TPersistentObjectList;               { 04 }
-    F8: Integer;                                 { 08 }
+    FOwner: TObject;                             { 08 owner game object (f3: set by XGameObject 0x7CE845) }
     constructor Create;                                                        { 0x858E14 }
     destructor Destroy; override;                                              { 0x858E54 }
     procedure Sub_00858E88(Source: TXDynamicUniforms);                         { Assign }
@@ -304,7 +304,7 @@ constructor TXDynamicUniforms.Create;
 begin
   inherited Create;
   FItems := TPersistentObjectList.Create;
-  F8 := 0;
+  FOwner := nil;
 end;
 
 { 0x858E54 }

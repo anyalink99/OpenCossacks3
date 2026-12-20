@@ -1,0 +1,17 @@
+[
+ {
+  "unit": "XCollisionTags",
+  "decl": "TXAngleCollisionTag = class(TCollectionItem): FStartAngle: Single { 0C }; FEndAngle: Single { 10 }; FTag: Integer { 14 } (public)",
+  "why": "0x68B348/0x68B3AC write/read the item fields directly"
+ },
+ {
+  "unit": "XCollisionTags",
+  "decl": "TXAngleCollisionTagCollection = class(TCollection): function Sub_005DD4FC: TXAngleCollisionTag; procedure Sub_005DD508(Index: Integer); function Sub_005DD52C(Index: Integer): TXAngleCollisionTag; function Sub_005DD554(Tag: Integer): Boolean; function Sub_005DD594(Angle: Single): Integer; procedure Sub_005DD5FC(const FileName: AnsiString); procedure Sub_005DD730(const FileName: AnsiString); (public)",
+  "why": "MapAngleCollisionTag* script functions (TXResource.FAngleCollisionTagCollection is cast to this class)"
+ },
+ {
+  "unit": "XSpacePartition",
+  "decl": "(added by s7) property ScriptGameObjects: TPersistentObjectList read FGameObjects; property ScriptFreeSlot: Integer read FFreeSlot;",
+  "why": "MapUniq* script functions read the private fields; members added only"
+ }
+]

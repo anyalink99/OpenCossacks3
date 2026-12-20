@@ -2217,7 +2217,7 @@ begin
   Stream.Read(I90, 4);
   if I90 = 1 then
   begin
-    LoadedDU := TXDynamicUniforms.Create(True);
+    LoadedDU := TXDynamicUniforms.Create;
     TXDynamicUniforms(LoadedDU).Sub_00859004(Stream);
   end;
   Stream.Read(Version, 4);
@@ -3843,7 +3843,7 @@ begin
   if TXDynamicUniforms(TXLODActor(Sub_007C76A8).FDynamicUniforms).Sub_00859110 <= 0 then Exit;
   if DynamicUniforms = nil then
   begin
-    DU := TXDynamicUniforms.Create(True);
+    DU := TXDynamicUniforms.Create;
     DynamicUniforms := DU;
     DU.Sub_00858E88(TXDynamicUniforms(TXLODActor(Sub_007C76A8).FDynamicUniforms));
     TXDynamicUniforms(DynamicUniforms).FOwner := Self;

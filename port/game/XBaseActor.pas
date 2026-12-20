@@ -69,6 +69,7 @@ type
   private
     FFieldDC: Pointer;                           { DC not used by this unit }
     FHandleList: TPersistentObjectList;          { E0 }
+  public { XAnimation copies the frame ranges of the proxy (0x86F030) }
     FStartFrame: Integer;                        { E4 }
     FEndFrame: Integer;                          { E8 }
     FReference: TActorAnimationReference;        { EC }
@@ -85,6 +86,7 @@ type
     FCurrentFrameBlend: Integer;                 { 124 }
     FStartFrameBlend: Integer;                   { 128 }
     FEndFrameBlend: Integer;                     { 12C }
+  private
     FOptions: TXActorOptions;                    { 130 }
     FMaterialIndex: Integer;                     { 134 }
     FOnMaterialChanged: TNotifyEvent;            { 138 }

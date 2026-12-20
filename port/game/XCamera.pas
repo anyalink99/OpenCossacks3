@@ -190,6 +190,47 @@ type
     property DynFogStart: Single read FDynFogStart;
     property DynFogEnd: Single read FDynFogEnd;
     property DynFogDensity: Single read FDynFogDensity;
+    { s7: fields read/written by the script API (XDScriptCamera) }
+    property ScriptProgressEnabled: Boolean read FProgressEnabled write FProgressEnabled;
+    property ScriptMoveDirection: TAffineVector read FMoveDirection write FMoveDirection;
+    property ScriptField0302: Boolean read FField0302 write FField0302;
+    property ScriptField0497: Single read FField0497 write FField0497;
+    property ScriptField0498: Single read FField0498 write FField0498;
+    property ScriptField0506: Boolean read FField0506;
+    property ScriptField0496: Single read FField0496 write FField0496;
+    property ScriptField0384: TAffineVector read FField0384;
+    property ScriptField0383: TAffineVector read FField0383;
+    property ScriptElasticDistance: Single read FElasticDistance;
+    property ScriptElasticRotateFactor: Single read FElasticRotateFactor write FElasticRotateFactor;
+    property ScriptElasticVRotateFactor: Single read FElasticVRotateFactor write FElasticVRotateFactor;
+    property ScriptElasticMoveFactor: Single read FElasticMoveFactor write FElasticMoveFactor;
+    property ScriptElasticTargetObject: TXGameObject read FElasticTargetObject;
+    property ScriptField0501: Single read FField0501 write FField0501;
+    property ScriptField0712: Single read FField0712 write FField0712;
+    property ScriptRelativeMarkQuarter: Byte read FRelativeMarkQuarter;
+    property ScriptMoveToMarkObject: Boolean read FMoveToMarkObject;
+    property ScriptTurnToMarkObject: Boolean read FTurnToMarkObject;
+    property ScriptTracking: Boolean read FTracking;
+    property ScriptField0295: Boolean read FField0295 write FField0295;
+    property ScriptField0848: TAffineVector read FField0848 write FField0848;
+    property ScriptField0151: TAffineVector read FField0151 write FField0151;
+    property ScriptRestrictInfo: TXCameraRestrictInfo read FRestrictInfo;
+    property ScriptFreeRotationInfo: TXCameraFreeRotationInfo read FFreeRotationInfo write FFreeRotationInfo;
+    property ScriptField0957: Boolean read FField0957;
+    property ScriptBounded: Boolean read FBounded;
+    property ScriptHeightTarget: Single read FHeightTarget;
+    property ScriptField0322: Boolean read FField0322;
+    property ScriptDynamicFocalLength: Boolean read FDynamicFocalLength write FDynamicFocalLength;
+    property ScriptDynamicDOF: Boolean read FDynamicDOF write FDynamicDOF;
+    property ScriptDynFogDepth: Boolean read FField0241 write FField0241;
+    property ScriptDynFogStart: Single read FDynFogStart write FDynFogStart;
+    property ScriptDynFogEnd: Single read FDynFogEnd write FDynFogEnd;
+    property ScriptDynFogDensity: Single read FDynFogDensity write FDynFogDensity;
+    property ScriptDynFogPower: Single read FDynFogPower write FDynFogPower;
+    property ScriptDynFogOffset: Single read FDynFogOffset write FDynFogOffset;
+    property ScriptMinFocalLength: Single read FMinFocalLength write FMinFocalLength;
+    property ScriptMaxFocalLength: Single read FMaxFocalLength write FMaxFocalLength;
+    property ScriptFocalLengthPower: Single read FFocalLengthPower write FFocalLengthPower;
     constructor Create(AOwner: TComponent); override;                    { 7A5244 }
     destructor Destroy; override;                                         { 7A5884 }
     { virtual slot 12 (DoProgress, OSWScene name Sub_00890850; inherited 0x4CBB04): one camera step }
@@ -315,6 +356,10 @@ type
     property SceneObject: TOSWBaseSceneObject read FSceneObject;
     property MainCamera: TXCamera read FMainCamera;
     property Project: TObject read FProject write FProject;
+    { s7: fields read/written by the script API (XDScriptCamera) }
+    property ScriptSmoothingChange: Boolean read FSmoothingChange write FSmoothingChange;
+    property ScriptSmoothingTime: Single read FSmoothingTime write FSmoothingTime;
+    property ScriptDistToGroups: Single read FDistToGroups write FDistToGroups;
   end;
 
 function Sub_007A7864(A, B: Single): Single;

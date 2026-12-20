@@ -129,6 +129,9 @@ const
   cMsgStyleTime: TMsgStyle = (FontColor: TColor($C0DCC0); BackColor: TColor($800000); Name: 'TIM');        { 0x8FB89C }
 
 var
+  gDbgInt0, gDbgInt1, gDbgInt2, gDbgInt3, gDbgInt4: Integer;          { 0x9059DC..0x9059EC (script debug cells) }
+  gDbgFloat0, gDbgFloat1, gDbgFloat2, gDbgFloat3, gDbgFloat4: Single;  { 0x9059F0..0x905A00 }
+  gDbgBool0, gDbgBool1, gDbgBool2, gDbgBool3, gDbgBool4: Boolean;      { 0x905A10..0x905A14 }
   gDbgString0, gDbgString1, gDbgString2, gDbgString3,
   gDbgString4, gDbgString5, gDbgString6, gDbgString7: AnsiString;   { 0x905A18..0x905A34 }
   gLogFileHandle: TextFile;                       { 0x905A38 }

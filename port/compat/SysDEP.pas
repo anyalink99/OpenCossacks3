@@ -19,6 +19,7 @@ type
   TGetSystemDEPPolicy = function: Integer; stdcall;
 
 var
+  NXLayerSet: Boolean;                            { 0x008FA2E8: NX layer flag of the program (script IsAppInDEPExceptionList) }
   GetProcessDEPPolicyProc: TGetProcessDEPPolicy;  { 0x008FFC44 }
   SetProcessDEPPolicyProc: TSetProcessDEPPolicy;  { 0x008FFC48 }
   GetSystemDEPPolicyProc: TGetSystemDEPPolicy;    { 0x008FFC4C }

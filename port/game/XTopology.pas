@@ -159,7 +159,7 @@ implementation
 
 uses
   SysUtils, Math, OC3Random, OSWGeometry, XMath, OSWMisc, OSWScene, OSWApplicationFileIO, XWorld, XGameObject,
-  XGroup, XPlayer, XTrackPoint;
+  XGroup, XPlayer, XTrackPoint, XProject, XMap;
 
 { ---- helpers ------------------------------------------------------------------------------------------------- }
 
@@ -168,16 +168,15 @@ begin
   Result := TXWorld(T.FWorld);
 end;
 
-{ The game object at 0x8FC414: +$5C settings (byte +$14: distribution), +$60 the players (TXPlayers).
-  PORT: owner unit of the global G008FC414 not known yet; accessed by its native offsets. }
+{ Slot 0x8FC414 points to the project global (XProject G_008FA508): +$5C the map (byte +$14), +$60 the players. }
 function GameSettingsDistribution: Byte;
 begin
-  Result := PByte(PPointer(PByte(PPointer(G008FC414)^) + $5C)^ + $14)^;
+  Result := G_008FA508.FMap.Member0046;
 end;
 
 function GamePlayers: TXPlayers;
 begin
-  Result := TXPlayers(PPointer(PByte(PPointer(G008FC414)^) + $60)^);
+  Result := G_008FA508.FPlayers;
 end;
 
 function ObjAt(L: TPersistentObjectList; I: LongInt): TXGameObject; inline;
@@ -1571,8 +1570,8 @@ begin
   begin
     Obj := ObjAt(FWorkA, I);
     Move := MoveOf(Obj);
-    if Move.FUsePosition then
-      Point := Move.FPosition
+    if Move.F1C then
+      Point := Move.F10
     else
       Point := Obj.Position.Sub_00890D28;
     if not IsNan(Sub_004A31FC(Point)) then
@@ -2705,15 +2704,15 @@ begin
         begin
           Obj := Work(J);
           Move := MoveOf(Obj);
-          if not Move.FUsePosition then
+          if not Move.F1C then
           begin
             SX := Obj.Position.X;
             SY := Obj.Position.Z;
           end
           else
           begin
-            SX := Move.FPosition[0];
-            SY := Move.FPosition[2];
+            SX := Move.F10[0];
+            SY := Move.F10[2];
           end;
           X := ZoneCell(SX, FWidth);
           Y := ZoneCell(SY, FHeight);
@@ -2729,10 +2728,10 @@ begin
         begin
           Obj := Work(J);
           Move := MoveOf(Obj);
-          if not Move.FUsePosition then
+          if not Move.F1C then
             CurrentPoint := Sub_004A2144(Obj.Position.X, 0, Obj.Position.Z)
           else
-            CurrentPoint := Move.FPosition;
+            CurrentPoint := Move.F10;
           Point := Obj.StateTargetPosition;
           SX := CurrentPoint[0];
           SY := CurrentPoint[2];
@@ -3435,7 +3434,7 @@ begin
       if (PlayerID >= 0) and (PlayerID < Players.Sub_0078FFF4) then
       begin
         {$IFDEF CPU32}
-        Group := TXGroup(Players.Sub_0078F8E4(PlayerID).FGroups.Sub_007C0104(PAnsiString(@NameBits)^));
+        Group := TXGroup(TXGroups(Players.Sub_0078F8E4(PlayerID).FGroups).Sub_007C0104(PAnsiString(@NameBits)^));
         {$ELSE}
         Group := nil;   { PORT: a 32-bit string pointer cannot be followed in a 64-bit process }
         {$ENDIF}

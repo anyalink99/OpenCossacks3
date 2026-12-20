@@ -1,0 +1,1 @@
+[{"unit": "XRenderer", "decl": "FGroupDataViewer: TXGroupDataViewer; property GroupDataViewer: TXGroupDataViewer read FGroupDataViewer;", "why": "XDScriptGui uses Proj.RenderTree.GroupDataViewer as TXGroupDataViewer (CurrentLibMaterialIndex, collections); XRenderer declares it TOSWBaseSceneObject (would need XGroupDataViewer in uses)"}]

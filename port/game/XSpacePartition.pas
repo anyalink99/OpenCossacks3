@@ -58,10 +58,12 @@ type
     FSceneObject: TOSWBaseSceneObject;           { 0C }
     FRenderStamp: Integer;                       { 10 partition render stamp of the last pass }
     FField0976: Integer;                         { 14 partition progress stamp of the last progress }
+  public { XAIRegion reads the cell rectangle }
     FField0154: Integer;                         { 18 cell rectangle left }
     FField0155: Integer;                         { 1C top }
     FField0152: Integer;                         { 20 right }
     FField0153: Integer;                         { 24 bottom }
+  private
     FField0162: Boolean;                         { 28 enabled (contact tracking) }
     FContacts: TPersistentObjectList;            { 2C }
     FBoundingMode: Byte;                         { 30 0 box, 1 sphere }
@@ -380,6 +382,9 @@ type
     property Singles: TSingleList read FSingles;
     property SectorCulling: Byte read FSectorCulling write SetSectorCulling;
     property ReuseFreeSlot: Boolean read FReuseFreeSlot write SetReuseFreeSlot;
+    { s7: read by the script API (XDScriptMap) }
+    property ScriptGameObjects: TPersistentObjectList read FGameObjects;
+    property ScriptFreeSlot: Integer read FFreeSlot;
     property ViewQuad: TXSpaceQuad read FViewQuad write FViewQuad;
     property GroundQuad: TXSpaceQuad read FGroundQuad write FGroundQuad;
     property Projector: TObject read FProjector write FProjector;

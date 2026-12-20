@@ -128,6 +128,8 @@ type
     function Sub_007064CC(P: Pointer): Pointer;                  { class of a valid object or nil }
     function Sub_00706508(ADebug, ARange: Boolean): Cardinal;    { compile options }
     function Sub_0070653C(const Code: AnsiString; Options: Cardinal): TDSProgram;  { compile }
+    function Sub_0070AC48(const Code: AnsiString): TDSProgram;                  { f3: compile with options $80 }
+    procedure Sub_0070AC58(Prog: TDSProgram; Owner: TObject);                   { f3: run Prog with F80 as machine, owner Owner }
     constructor Create(const AName: string; AFlags: TDSFlags; AOwner: TDSBaseObject); override; { 0x706550 }
     destructor Destroy; override;                                { 0x7066F8 }
     procedure Sub_00706880;                                      { register the script library }
@@ -652,6 +654,25 @@ begin
     Result := $180;                                              { [7, 8] }
   if ARange then
     Result := Result or $10000;                                  { + [16] }
+end;
+
+{ 0x70AC48 }
+function TXDMScript.Sub_0070AC48(const Code: AnsiString): TDSProgram;
+begin
+  Result := Sub_0070653C(Code, $80);
+end;
+
+{ 0x70AC58: the running machine F50 is replaced by F80 (its owner +$10 := Owner) while Prog runs }
+procedure TXDMScript.Sub_0070AC58(Prog: TDSProgram; Owner: TObject);
+var
+  Saved: TXStateMachine;
+begin
+  if Prog = nil then Exit;
+  Saved := F50;
+  F80.FField0842 := Owner;
+  F50 := F80;
+  Prog.Sub_0051D464;
+  F50 := Saved;
 end;
 
 function TXDMScript.Sub_0070653C(const Code: AnsiString; Options: Cardinal): TDSProgram;

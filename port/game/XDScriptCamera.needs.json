@@ -1,0 +1,27 @@
+[
+ {
+  "unit": "XCameraTrack",
+  "decl": "TXCameraTrackPoint = class: FTarget: TOSWCoordinates { 10 }; FEye: TOSWCoordinates { 14 }",
+  "why": "0x5FF884/0x5FF910 Add/InsertCameraTrackPoint write [point+$14] (eye) then [point+$10] (target) through TOSWCoordinates.Sub_00890D34"
+ },
+ {
+  "unit": "XCameraTrack",
+  "decl": "TXCameraTrack = class: FName: AnsiString { 04 }; FSmooth: Boolean { 20 }; FSmoothMoveStepInterval: Integer { 24 }; FSmoothMoveStep: Single { 28 }; FSmoothLocalMoveStepInterval: Integer { 2C }; FSmoothLocalMoveStep: Single { 30 }; FAccelerationFactor: Single { 3C } (public)",
+  "why": "XDScriptCamera writes/reads these fields directly (0x5FF254, 0x5FF9A0..0x5FFB30)"
+ },
+ {
+  "unit": "XCameraTrack",
+  "decl": "function TXCameraTrack.Sub_00597F88: Byte; procedure Sub_00597F8C(Mode: Byte); procedure Sub_00597FA4(Value: Boolean); procedure Sub_005986D8(Time: Single); function Sub_00598740: Single; procedure Sub_0059879C(Time: Single); function Sub_00598804: Single; function Sub_00599494: TXCameraTrackPoint; procedure Sub_005994E0(Index: Integer); procedure Sub_00599514; function Sub_0059954C(Index: Integer): TXCameraTrackPoint;",
+  "why": "movement mode get/set, smooth, smooth (local) move time get/set, add point, delete point, clear, insert point (XDScriptCamera)"
+ },
+ {
+  "unit": "XCameraTrack",
+  "decl": "procedure TXCameraTrackList.Sub_00599930; procedure Sub_00599954(Index: Integer); function Sub_00599988(Index: Integer): TXCameraTrack; function Sub_005999B0(const Name: AnsiString): TXCameraTrack; function Sub_00599AC0(Track: TXCameraTrack): Integer; procedure Sub_00599ACC; function Sub_00599B04: Integer; (public)",
+  "why": "add track, delete, track by index, by name, index of, clear, count (XDScriptCamera); properties Enable/CurrentTrackIndex used as declared"
+ },
+ {
+  "unit": "XCamera",
+  "decl": "(added by s7) public Script* properties of TXCamera/TXCameraList over private fields",
+  "why": "XDScriptCamera reads/writes these fields; only members were added, no declaration changed"
+ }
+]

@@ -87,7 +87,7 @@ type
   TObjectListSortCompare = function(Item1, Item2: TObject): Integer;
 
   TPersistentObjectList = class(TPersistentObject)
-  private
+  public { f3: the original reached these fields from other units (XGroup) }
     FList: PPointerObjectList;                                     { 08 }
     FCount: Integer;                                               { 0C }
     FCapacity: Integer;                                            { 10 }

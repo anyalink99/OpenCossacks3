@@ -39,7 +39,50 @@ type
     property NULLCliffBlockSet: TObject read FNULLCliffBlockSet;
   end;
 
+  { native VMT 0x84EB18 (parent TOSWBaseSceneObject, InstanceSize $B8): the water cell proxy of the terrain data.
+    f3: Create, GetWaterManager and GetWaterOffset from the disassembly (0x851378, 0x851348, 0x85135C);
+    PORT: the other virtual overrides of the native VMT are not ported yet. }
+  TXWaterProxy = class(TOSWBaseSceneObject)
+  public
+    FTerrain: TObject;                           { A0 TXTerrain }
+    FFlagA4: Boolean;                            { A4 }
+    FValueA8: Pointer;                           { A8 }
+    FValueAC: Pointer;                           { AC }
+    FValueB0: Pointer;                           { B0 }
+    FValueB4: Pointer;                           { B4 }
+    constructor Create(AOwner: TComponent); override;                { 0x851378 }
+    function GetWaterManager: TObject;                               { 0x851348 terrain +E0 }
+    function GetWaterOffset: Single;                                 { 0x85135C }
+  end;
+
 implementation
+
+uses XTerrain, XWater;
+
+constructor TXWaterProxy.Create(AOwner: TComponent);
+begin
+  inherited Create(AOwner);
+  FObjectStyle := [osDirectDraw];   { byte 0x8513E4 = 1 }
+  FTerrain := nil;
+  FFlagA4 := False;
+  FValueA8 := nil;
+  FValueAC := nil;
+  FValueB0 := nil;
+  FValueB4 := nil;
+end;
+
+function TXWaterProxy.GetWaterManager: TObject;
+begin
+  if FTerrain <> nil then
+    Result := TXTerrain(FTerrain).FE0
+  else
+    Result := nil;
+end;
+
+function TXWaterProxy.GetWaterOffset: Single;
+begin
+  Result := TXWaterManager(GetWaterManager).Sub_00851CB8;
+end;
 
 procedure TXCliffBlockSet.SetMaterialLibrary(Value: TOSWMaterialLibrary);
 begin

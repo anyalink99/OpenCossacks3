@@ -1006,10 +1006,10 @@ var
 
 implementation
 
-{ name tables cTXCollidedExecRQ, cTXStateMachineProgressOption, cTXStateMachineProgressChildrenOption,
-  cActorAnimationMode, cTXFrameAnimationSynchronizeOption, cTXChildOption, cTXSelectionOption: GameUnit352;
+{ name tables (GameUnit352): G008F5EA0 TXCollidedExecRQ, G008F5E4C/G008F5E5C state machine progress options,
+  G008F5D44 TActorAnimationMode, G008F5E2C TXFrameAnimationSynchronizeOption, G008F5E20 child option, G008F5E14 selection option;
   vector constants XVector, YVector, XYZVector, NullVector, YHmgVector, ZHmgVector, NullHmgVector: OSWGeometry }
-uses OSWApplicationFileIO, XDMScript, XGameObject, ValueReader, GameUnit352, OSWGeometry;
+uses OSWApplicationFileIO, XDMScript, XGameObject, ValueReader, GameUnit352, OSWGeometry, DSProgram;
 
 function AffineVectorMake(X, Y, Z: Single): TAffineVector; inline;
 begin
@@ -1523,47 +1523,47 @@ begin
     begin
       S := '';
       for J := 0 to FMask.Width - 1 do
-        if FMask.GetItem(I, J) then S := S + '1' else S := S + '0';
+        if FMask.Sub_0084A130(I, J) then S := S + '1' else S := S + '0';
       N.Sub_00895F6C(S, IntToStr(I));
     end;
     N := AStruct.Sub_00895430('TransformMaskOptions');
     for E1 := Low(TXCollisionTransformMaskOption) to High(TXCollisionTransformMaskOption) do
     begin
       B := E1 in FTransformMaskOptions;
-      N.Sub_00895DFC(B, cTXCollisionTransformMaskOption[E1]);
+      N.Sub_00895DFC(B, CollisionTransformMaskOptionNames[E1]);
     end;
     N := AStruct.Sub_00895430('TransformChildrenMaskOptions');
     for E1 := Low(TXCollisionTransformMaskOption) to High(TXCollisionTransformMaskOption) do
     begin
       B := E1 in FTransformChildrenMaskOptions;
-      N.Sub_00895DFC(B, cTXCollisionTransformMaskOption[E1]);
+      N.Sub_00895DFC(B, CollisionTransformMaskOptionNames[E1]);
     end;
     N := AStruct.Sub_00895430('LayerOptions');
     for E2 := Low(TXCollisionLayerOption) to High(TXCollisionLayerOption) do
     begin
       B := E2 in FLayerOptions;
-      N.Sub_00895DFC(B, cTXCollisionLayerOption[E2]);
+      N.Sub_00895DFC(B, CollisionLayerOptionNames[E2]);
     end;
     N := AStruct.Sub_00895430('Options');
     for E3 := Low(TXCollisionOption) to High(TXCollisionOption) do
     begin
       B := E3 in FOptions;
-      N.Sub_00895DFC(B, cTXCollisionOption[E3]);
+      N.Sub_00895DFC(B, CollisionOptionNames[E3]);
     end;
     N := AStruct.Sub_00895430('ChildrenOptions');
     for E3 := Low(TXCollisionOption) to High(TXCollisionOption) do
     begin
       B := E3 in FChildrenOptions;
-      N.Sub_00895DFC(B, cTXCollisionOption[E3]);
+      N.Sub_00895DFC(B, CollisionOptionNames[E3]);
     end;
-    S := cTXCollisionTestTypeOption[FTestTypeOption];
+    S := CollisionTestTypeOptionNames[FTestTypeOption];
     AStruct.Sub_00895F6C(S, 'TestTypeOption');
-    S := cTXCollisionTestPriorityOption[FTestPriorityOption];
+    S := CollisionTestPriorityOptionNames[FTestPriorityOption];
     AStruct.Sub_00895F6C(S, 'TestPriorityOption');
-    S := cTXCollisionTestUnitOption[FTestClassificationUnitOption];
+    S := CollisionTestUnitOptionNames[FTestClassificationUnitOption];
     AStruct.Sub_00895F6C(S, 'TestClassificationUnitOption');
     AStruct.Sub_008960F4(FTestClassificationUnitList, 'TestClassificationUnitList', False);
-    S := cTXCollisionTestUnitOption[FTestBaseNameUnitOption];
+    S := CollisionTestUnitOptionNames[FTestBaseNameUnitOption];
     AStruct.Sub_00895F6C(S, 'TestBaseNameUnitOption');
     AStruct.Sub_008960F4(FTestBaseNameUnitList, 'TestBaseNameUnitList', False);
     Result := True;
@@ -1587,8 +1587,8 @@ begin
     FLayerOptions := [];
     FOptions := [];
     FChildrenOptions := [];
-    FMask.Clear;
-    FMask.SetSize(0, 0);
+    FMask.Sub_0084A188;
+    FMask.Sub_0084A1C8(0, 0);
     AStruct.Sub_00895E58(FPriority, 'Priority');
     AStruct.Sub_00895E58(FNullPriority, 'NullPriority');
     AStruct.Sub_00895E58(FRotate, 'Rotate');
@@ -1602,7 +1602,7 @@ begin
       begin
         S := N.Sub_00895D5C(I).Value;
         for J := 0 to FMask.Width - 1 do
-          FMask.SetItem(I, J, S[J + 1] = '1');
+          FMask.Sub_0084A150(I, J, S[J + 1] = '1');
       end;
     end;
     B := False;  { PORT: the original passes a never-initialised local here when 'Reflect' is missing }
@@ -1611,39 +1611,39 @@ begin
     N := AStruct.Sub_008959F8('TransformMaskOptions');
     if N <> nil then
       for I := 0 to N.Sub_008959B0 - 1 do
-        if Sub_00895398(cTXCollisionTransformMaskOption, N.Sub_00895D5C(I), Index) then
+        if Sub_00895398(CollisionTransformMaskOptionNames, N.Sub_00895D5C(I), Index) then
           Include(FTransformMaskOptions, TXCollisionTransformMaskOption(Index));
     N := AStruct.Sub_008959F8('TransformChildrenMaskOptions');
     if N <> nil then
       for I := 0 to N.Sub_008959B0 - 1 do
-        if Sub_00895398(cTXCollisionTransformMaskOption, N.Sub_00895D5C(I), Index) then
+        if Sub_00895398(CollisionTransformMaskOptionNames, N.Sub_00895D5C(I), Index) then
           Include(FTransformChildrenMaskOptions, TXCollisionTransformMaskOption(Index));
     N := AStruct.Sub_008959F8('LayerOptions');
     if N <> nil then
       for I := 0 to N.Sub_008959B0 - 1 do
-        if Sub_00895398(cTXCollisionLayerOption, N.Sub_00895D5C(I), Index) then
+        if Sub_00895398(CollisionLayerOptionNames, N.Sub_00895D5C(I), Index) then
           Include(FLayerOptions, TXCollisionLayerOption(Index));
     N := AStruct.Sub_008959F8('Options');
     if N <> nil then
       for I := 0 to N.Sub_008959B0 - 1 do
-        if Sub_00895398(cTXCollisionOption, N.Sub_00895D5C(I), Index) then
+        if Sub_00895398(CollisionOptionNames, N.Sub_00895D5C(I), Index) then
           Include(FOptions, TXCollisionOption(Index));
     N := AStruct.Sub_008959F8('ChildrenOptions');
     if N <> nil then
       for I := 0 to N.Sub_008959B0 - 1 do
-        if Sub_00895398(cTXCollisionOption, N.Sub_00895D5C(I), Index) then
+        if Sub_00895398(CollisionOptionNames, N.Sub_00895D5C(I), Index) then
           Include(FChildrenOptions, TXCollisionOption(Index));
     if AStruct.Sub_00895F6C(S, 'TestTypeOption') then
-      FTestTypeOption := TXCollisionTestTypeOption(Sub_00895358(cTXCollisionTestTypeOption, S, Ord(FTestTypeOption)));
+      FTestTypeOption := TXCollisionTestTypeOption(Sub_00895358(CollisionTestTypeOptionNames, S, Ord(FTestTypeOption)));
     if AStruct.Sub_00895F6C(S, 'TestPriorityOption') then
-      FTestPriorityOption := TXCollisionTestPriorityOption(Sub_00895358(cTXCollisionTestPriorityOption, S,
+      FTestPriorityOption := TXCollisionTestPriorityOption(Sub_00895358(CollisionTestPriorityOptionNames, S,
         Ord(FTestPriorityOption)));
     if AStruct.Sub_00895F6C(S, 'TestClassificationUnitOption') then
-      FTestClassificationUnitOption := TXCollisionTestUnitOption(Sub_00895358(cTXCollisionTestUnitOption, S,
+      FTestClassificationUnitOption := TXCollisionTestUnitOption(Sub_00895358(CollisionTestUnitOptionNames, S,
         Ord(FTestClassificationUnitOption)));
     AStruct.Sub_008960F4(FTestClassificationUnitList, 'TestClassificationUnitList', False);
     if AStruct.Sub_00895F6C(S, 'TestBaseNameUnitOption') then
-      FTestBaseNameUnitOption := TXCollisionTestUnitOption(Sub_00895358(cTXCollisionTestUnitOption, S,
+      FTestBaseNameUnitOption := TXCollisionTestUnitOption(Sub_00895358(CollisionTestUnitOptionNames, S,
         Ord(FTestBaseNameUnitOption)));
     AStruct.Sub_008960F4(FTestBaseNameUnitList, 'TestBaseNameUnitList', False);
     Result := True;
@@ -1652,7 +1652,7 @@ end;
 
 procedure TXCollisionMaskProperty.SetMask(Value: TXCollisionMask);
 begin
-  FMask.Assign(Value);
+  FMask.Sub_0084A05C(Value);
 end;
 
 function TXCollisionMaskProperty.GetTestClassificationUnitList: TStrings;
@@ -1711,7 +1711,7 @@ begin
   FRotate := Src.FRotate;
   FScaleFactor := Src.FScaleFactor;
   FReflect := Src.FReflect;
-  FMask.Assign(Src.FMask);
+  FMask.Sub_0084A05C(Src.FMask);
   FTransformMaskOptions := Src.FTransformMaskOptions;
   FTransformChildrenMaskOptions := Src.FTransformChildrenMaskOptions;
   FLayerOptions := Src.FLayerOptions;
@@ -1737,7 +1737,7 @@ begin
     FRotate := Src.FRotate;
     FScaleFactor := Src.FScaleFactor;
     FReflect := Src.FReflect;
-    FMask.Assign(Src.FMask);
+    FMask.Sub_0084A05C(Src.FMask);
     FTransformMaskOptions := Src.FTransformMaskOptions;
     FTransformChildrenMaskOptions := Src.FTransformChildrenMaskOptions;
     FLayerOptions := Src.FLayerOptions;
@@ -1770,7 +1770,7 @@ begin
     Stream.Write(FRotate, 4);
     Stream.Write(FScaleFactor, 4);
     Stream.Write(FReflect, 1);
-    FMask.SaveToBinStream(Stream);
+    FMask.Sub_0084A348(Stream);
     { one byte per flag; the original writes two of the three transform flags }
     WriteFlag(Stream, tmoScale in FTransformMaskOptions);
     WriteFlag(Stream, tmoRotate in FTransformMaskOptions);
@@ -1802,7 +1802,7 @@ begin
     Stream.Read(FRotate, 4);
     Stream.Read(FScaleFactor, 4);
     Stream.Read(FReflect, 1);
-    FMask.LoadFromBinStream(Stream);
+    FMask.Sub_0084A298(Stream);
     FTransformMaskOptions := [];
     if ReadFlag(Stream) then Include(FTransformMaskOptions, tmoScale);
     if ReadFlag(Stream) then Include(FTransformMaskOptions, tmoRotate);
@@ -1886,23 +1886,23 @@ begin
     AStruct.Sub_0089713C('BVTestShpereRadius', FBVTestShpereRadius);
     AStruct.Sub_00896E90('BVRayCastIntersect', FBVRayCastIntersect);
     AStruct.Sub_00896E90('BVUseTrackNode', FBVUseTrackNode);
-    AStruct.Sub_008971C4('CollidedExecRQFr', cTXCollidedExecRQ[FCollidedExecRQFr]);
+    AStruct.Sub_008971C4('CollidedExecRQFr', G008F5EA0[Ord(FCollidedExecRQFr)]);
     AStruct.Sub_0089713C('CollidedExecRQFOVFr', FCollidedExecRQFOVFr);
     AStruct.Sub_00896E90('CollidedExecMMNoneFr', FCollidedExecMMNoneFr);
-    AStruct.Sub_008971C4('CollidedExecRQEn', cTXCollidedExecRQ[FCollidedExecRQEn]);
+    AStruct.Sub_008971C4('CollidedExecRQEn', G008F5EA0[Ord(FCollidedExecRQEn)]);
     AStruct.Sub_0089713C('CollidedExecRQFOVEn', FCollidedExecRQFOVEn);
     AStruct.Sub_00896E90('CollidedExecMMNoneEn', FCollidedExecMMNoneEn);
-    AStruct.Sub_008971C4('CollidedExecRQNl', cTXCollidedExecRQ[FCollidedExecRQNl]);
+    AStruct.Sub_008971C4('CollidedExecRQNl', G008F5EA0[Ord(FCollidedExecRQNl)]);
     AStruct.Sub_0089713C('CollidedExecRQFOVNl', FCollidedExecRQFOVNl);
     AStruct.Sub_00896E90('CollidedExecMMNoneNl', FCollidedExecMMNoneNl);
-    AStruct.Sub_008971C4('UnCollidedExecRQFr', cTXCollidedExecRQ[FUnCollidedExecRQFr]);
+    AStruct.Sub_008971C4('UnCollidedExecRQFr', G008F5EA0[Ord(FUnCollidedExecRQFr)]);
     AStruct.Sub_0089713C('UnCollidedExecRQFOVFr', FUnCollidedExecRQFOVFr);
     AStruct.Sub_00896E90('UnCollidedExecRQTestAllFrontFr', FUnCollidedExecRQTestAllFrontFr);
     AStruct.Sub_00896E90('UnCollidedExecMMNoneFr', FUnCollidedExecMMNoneFr);
-    AStruct.Sub_008971C4('UnCollidedExecRQEn', cTXCollidedExecRQ[FUnCollidedExecRQEn]);
+    AStruct.Sub_008971C4('UnCollidedExecRQEn', G008F5EA0[Ord(FUnCollidedExecRQEn)]);
     AStruct.Sub_0089713C('UnCollidedExecRQFOVEn', FUnCollidedExecRQFOVEn);
     AStruct.Sub_00896E90('UnCollidedExecMMNoneEn', FUnCollidedExecMMNoneEn);
-    AStruct.Sub_008971C4('UnCollidedExecRQNl', cTXCollidedExecRQ[FUnCollidedExecRQNl]);
+    AStruct.Sub_008971C4('UnCollidedExecRQNl', G008F5EA0[Ord(FUnCollidedExecRQNl)]);
     AStruct.Sub_0089713C('UnCollidedExecRQFOVNl', FUnCollidedExecRQFOVNl);
     AStruct.Sub_00896E90('UnCollidedExecMMNoneNl', FUnCollidedExecMMNoneNl);
     AStruct.Sub_00896E90('ExecStateAsFunc', FExecStateAsFunc);
@@ -1912,7 +1912,7 @@ end;
 
 function RQ(AStruct: TOSWParserStruct; const Name: AnsiString; Current: Byte): Byte;
 begin
-  Result := Sub_00895358(cTXCollidedExecRQ, AStruct.Sub_00896BAC(Name, ''), Current);
+  Result := Sub_00895358(G008F5EA0, AStruct.Sub_00896BAC(Name, ''), Current);
 end;
 
 function TXCollisionMeshProperty.LoadFromStruct(AStruct: TOSWParserStruct): Boolean;
@@ -2818,8 +2818,8 @@ begin
     AStruct.Sub_008971C4('BeforeSaveStateName', FBeforeSaveStateName);
     AStruct.Sub_008971C4('InLoadStateName', FInLoadStateName);
     AStruct.Sub_008971C4('TagChangedStateName', FTagChangedStateName);
-    AStruct.Sub_008971C4('ProgressOption', cTXStateMachineProgressOption[FProgressOption]);
-    AStruct.Sub_008971C4('ProgressChildOption', cTXStateMachineProgressChildrenOption[FProgressChildOption]);
+    AStruct.Sub_008971C4('ProgressOption', G008F5E4C[Ord(FProgressOption)]);
+    AStruct.Sub_008971C4('ProgressChildOption', G008F5E5C[Ord(FProgressChildOption)]);
     AStruct.Sub_008970B0('Interval', FInterval);
     Result := True;
   end;
@@ -2852,17 +2852,17 @@ begin
     else
       SetTagChangedStateName(AStruct.Sub_00896BAC('TagChangedStateName', FTagChangedStateName));
     if AStruct.Sub_0089847C('StateMachineProgressOption') then
-      S := AStruct.Sub_00896BAC('StateMachineProgressOption', cTXStateMachineProgressOption[FProgressOption])
+      S := AStruct.Sub_00896BAC('StateMachineProgressOption', G008F5E4C[Ord(FProgressOption)])
     else
-      S := AStruct.Sub_00896BAC('ProgressOption', cTXStateMachineProgressOption[FProgressOption]);
-    FProgressOption := TXStateMachineProgressOption(Sub_00895358(cTXStateMachineProgressOption, S,
+      S := AStruct.Sub_00896BAC('ProgressOption', G008F5E4C[Ord(FProgressOption)]);
+    FProgressOption := TXStateMachineProgressOption(Sub_00895358(G008F5E4C, S,
       Ord(FProgressOption)));
     if AStruct.Sub_0089847C('StateMachineProgressChildrenOption') then
       S := AStruct.Sub_00896BAC('StateMachineProgressChildrenOption',
-        cTXStateMachineProgressChildrenOption[FProgressChildOption])
+        G008F5E5C[Ord(FProgressChildOption)])
     else
-      S := AStruct.Sub_00896BAC('ProgressChildOption', cTXStateMachineProgressChildrenOption[FProgressChildOption]);
-    FProgressChildOption := TXStateMachineProgressChildrenOption(Sub_00895358(cTXStateMachineProgressChildrenOption,
+      S := AStruct.Sub_00896BAC('ProgressChildOption', G008F5E5C[Ord(FProgressChildOption)]);
+    FProgressChildOption := TXStateMachineProgressChildrenOption(Sub_00895358(G008F5E5C,
       S, Ord(FProgressChildOption)));
     if AStruct.Sub_0089847C('StateMachineInterval') then
       FInterval := AStruct.Sub_00896A8C('StateMachineInterval', FInterval)
@@ -3553,9 +3553,9 @@ procedure TXPFXProperty.DoRunCode(Sender: TObject);
 begin
   if FRunCode = '' then Exit;
   if FRunProg = nil then
-    FRunProg := Sub_0070AC48(Sub_00705944, FRunCode);
+    FRunProg := Sub_00705944.Sub_0070AC48(FRunCode);
   if FRunProg <> nil then
-    Sub_0070AC58(Sub_00705944, FRunProg, Sender);
+    Sub_00705944.Sub_0070AC58(TDSProgram(FRunProg), Sender);
 end;
 
 procedure TXPFXProperty.Sub_00841568(Sender: TObject);
@@ -3573,9 +3573,9 @@ begin
   if inherited SaveToStruct(AStruct) then
   begin
     AStruct.Sub_00895F6C(FDefaultFrameAnimationName, 'DefaultFrameAnimationName');
-    S := cActorAnimationMode[FDefaultFrameAnimationMode];
+    S := G008F5D44[Ord(FDefaultFrameAnimationMode)];
     AStruct.Sub_00895F6C(S, 'DefaultFrameAnimationMode');
-    S := cTXFrameAnimationSynchronizeOption[FFrameAnimationSynchronizeOption];
+    S := G008F5E2C[Ord(FFrameAnimationSynchronizeOption)];
     AStruct.Sub_00895F6C(S, 'FrameAnimationSynchronizeOption');
     AStruct.Sub_00895DFC(FFrameAnimationSwitchChildren, 'FrameAnimationSwitchChildren');
     AStruct.Sub_00895F6C(FDefaultFrameAnimationCycles, 'DefaultFrameAnimationCycles');
@@ -3597,11 +3597,11 @@ begin
   begin
     AStruct.Sub_00895F6C(FDefaultFrameAnimationName, 'DefaultFrameAnimationName');
     if AStruct.Sub_00895F6C(S, 'DefaultFrameAnimationMode') then
-      FDefaultFrameAnimationMode := TActorAnimationMode(Sub_00895358(cActorAnimationMode, S,
+      FDefaultFrameAnimationMode := TActorAnimationMode(Sub_00895358(G008F5D44, S,
         Ord(FDefaultFrameAnimationMode)));
     if AStruct.Sub_00895F6C(S, 'FrameAnimationSynchronizeOption') then
       FFrameAnimationSynchronizeOption := TXFrameAnimationSynchronizeOption(Sub_00895358(
-        cTXFrameAnimationSynchronizeOption, S, Ord(FFrameAnimationSynchronizeOption)));
+        G008F5E2C, S, Ord(FFrameAnimationSynchronizeOption)));
     AStruct.Sub_00895DFC(FFrameAnimationSwitchChildren, 'FrameAnimationSwitchChildren');
     AStruct.Sub_00895F6C(FDefaultFrameAnimationCycles, 'DefaultFrameAnimationCycles');
     FFrameAnimationCyclesLibName := AStruct.Sub_00896BAC('FrameAnimationCyclesLibName', FFrameAnimationCyclesLibName);
@@ -4145,7 +4145,7 @@ begin
     AStruct.Sub_00895F6C(FDefaultMaterialName, 'DefaultMaterialName');
     AStruct.Sub_00895DFC(FRandomMaterialName, 'RandomMaterialName');
     AStruct.Sub_008960F4(FMaterials, 'Materials', False);
-    S := cTXChildOption[FOption];
+    S := G008F5E20[Ord(FOption)];
     AStruct.Sub_00895F6C(S, 'Option');
     AStruct.Sub_00895F6C(FStartStateName, 'StartStateName');
     AStruct.Sub_00895DFC(FUseable, 'Useable');
@@ -4170,7 +4170,7 @@ begin
     if AStruct.Sub_00895DFC(B, 'RandomMaterialName') then FRandomMaterialName := B else FRandomMaterialName := False;
     AStruct.Sub_008960F4(FMaterials, 'Materials', False);
     if AStruct.Sub_00895F6C(S, 'Option') then
-      FOption := Sub_00895358(cTXChildOption, S, FOption);
+      FOption := Sub_00895358(G008F5E20, S, FOption);
     if AStruct.Sub_00895F6C(S, 'StartStateName') then FStartStateName := S;
     if AStruct.Sub_00895DFC(B, 'Useable') then FUseable := B;
     Result := True;
@@ -4611,7 +4611,7 @@ begin
   Result := False;
   if inherited SaveToStruct(AStruct) then
   begin
-    S := cTXSelectionOption[FSelectionOption];
+    S := G008F5E14[Ord(FSelectionOption)];
     AStruct.Sub_00895F6C(S, 'SelectionOption');
     AStruct.Sub_00895F10(FSelectionSize, 'SelectionSize');
     AStruct.Sub_00895F10(FSelectionOffsetY, 'SelectionOffsetY');
@@ -4634,7 +4634,7 @@ begin
   if inherited LoadFromStruct(AStruct) then
   begin
     if AStruct.Sub_00895F6C(S, 'SelectionOption') then
-      FSelectionOption := TXSelectionOption(Sub_00895358(cTXSelectionOption, S, Ord(FSelectionOption)));
+      FSelectionOption := TXSelectionOption(Sub_00895358(G008F5E14, S, Ord(FSelectionOption)));
     AStruct.Sub_00895F10(FSelectionSize, 'SelectionSize');
     AStruct.Sub_00895F10(FSelectionOffsetY, 'SelectionOffsetY');
     AStruct.Sub_00895DFC(FSelectionAutoScale, 'SelectionAutoScale');
@@ -4986,14 +4986,14 @@ procedure TXCmdsProperty.SaveToBinStream(Stream: TStream);
 begin
   if Stream = nil then Exit;
   inherited SaveToBinStream(Stream);
-  FCmds.SaveToBinStream(Stream);
+  FCmds.Sub_00849440(Stream);
 end;
 
 procedure TXCmdsProperty.LoadFromBinStream(Stream: TStream);
 begin
   if Stream = nil then Exit;
   inherited LoadFromBinStream(Stream);
-  FCmds.LoadFromBinStream(Stream);
+  FCmds.Sub_008494A4(Stream);
 end;
 
 { ---------------------------------------------------------------- TXProperties }

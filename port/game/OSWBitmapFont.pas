@@ -107,6 +107,9 @@ type
     property VSpace: Integer read FVSpace write Sub_0053CF60 default 1;
     property GlyphCount: Integer read FGlyphCount write Sub_0053CF08;
     property CharHeight: Integer read FCharHeight write FCharHeight;
+    { added for XFont (0x5A4140/0x5A4270 write +50, 0x5A4270/0x5A48D4 use the family at +4C) }
+    property Field50: AnsiString read F50 write F50;
+    property FamilyList: TFontFamily read FFamily;
     property Family: TFontFamily read FFamily;
     property Glyphs: TBitmapFontGlyphs read FGlyphs;
   end;

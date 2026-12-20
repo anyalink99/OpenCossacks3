@@ -497,7 +497,7 @@ begin
  Vector1[0] := x;
  Vector1[1] := y;
  Vector1[2] := z;
- Owner0.Sub_007BFF98(Vector1, TXTrackNodeSet(Sub_00705944.FProject.FMap.FWorld.FTrackNodes.Sub_007E5FA8));
+ Owner0.Sub_007BFF98(Vector1, Sub_00705944.FProject.FMap.FWorld.FTrackNodes.Sub_007E5FA8);
  Missing:
  ;
 end;

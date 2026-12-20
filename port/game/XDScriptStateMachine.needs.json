@@ -1,0 +1,137 @@
+[
+ {
+  "unit": "XDMScript",
+  "decl": "TXDMScript.procedure Sub_0070A50C(Parser: TOSWParserStruct; const JustKey: AnsiString; A: Boolean; ExcludePrivate, AddChild: Boolean);",
+  "why": "0x6C42E0 StateMachineGlobalVariablesSaveToParser: EDX parser, ECX key, pushes 1, excludeprivate, addchild"
+ },
+ {
+  "unit": "XDMScript",
+  "decl": "TXDMScript.procedure Sub_0070A708(Parser: TOSWParserStruct; const JustKey: AnsiString; ExcludePrivate, FindKey: Boolean);",
+  "why": "0x6C4318 StateMachineGlobalVariablesLoadFromParser"
+ },
+ {
+  "unit": "XDMScript",
+  "decl": "TXDMScript.procedure Sub_0070A7F0(Stack: TXStateMachineStack; const KeyClass, KeyVar: AnsiString);",
+  "why": "0x6C434C StateMachineGlobalVariablesLoadFromStack (EDX = machine +$18)"
+ },
+ {
+  "unit": "XDMScript",
+  "decl": "TXDMScript.procedure Sub_0070A970(Stack: TXStateMachineStack; const KeyClass, KeyVar: AnsiString);",
+  "why": "0x6C437C StateMachineGlobalVariablesSaveToStack"
+ },
+ {
+  "unit": "XDMScript",
+  "decl": "TXDMScript.procedure Sub_0070AC7C(const Code: AnsiString);",
+  "why": "0x6C4A0C EvaluateCode"
+ },
+ {
+  "unit": "XDMScript",
+  "decl": "TXDMScript.function Sub_0070ACA0(const FileName: AnsiString): Boolean;",
+  "why": "0x6C4A20 EvaluateFile"
+ },
+ {
+  "unit": "XDMScript",
+  "decl": "TXDMScript.function Sub_0070AD00(const Code: AnsiString): Boolean;",
+  "why": "0x6C4A34 EvaluateCodeThread"
+ },
+ {
+  "unit": "XDMScript",
+  "decl": "TXDMScript.function Sub_0070AD40(const FileName: AnsiString): Boolean;",
+  "why": "0x6C4A48 EvaluateFileThread"
+ },
+ {
+  "unit": "XDMScript",
+  "decl": "TXDMScript.function Sub_0070ADA0(const Path: AnsiString): Integer;",
+  "why": "0x6C4A9C RefreshFileList (fills F68)"
+ },
+ {
+  "unit": "XDMScript",
+  "decl": "TXDMScript.procedure Sub_0070DA80(T: TDSTypeBase; var Addr: Pointer; A, B: Boolean);",
+  "why": "0x6C547C CreateTypeBase: EDX type, ECX @local, pushes 1, 1"
+ },
+ {
+  "unit": "XDMScript",
+  "decl": "TXDMScript.procedure Sub_0070DAD0(T: TDSTypeBase; var Addr: Pointer; A: Boolean);",
+  "why": "0x6C549C DestroyTypeBase: pushes 1"
+ },
+ {
+  "unit": "XDMScript",
+  "decl": "TXDMScript.procedure Sub_0070D704(T: TDSTypeBase; Addr: Pointer);",
+  "why": "0x6C54B8 ConstructorTypeBase"
+ },
+ {
+  "unit": "XDMScript",
+  "decl": "TXDMScript.procedure Sub_0070D8D4(T: TDSTypeBase; Addr: Pointer);",
+  "why": "0x6C54D0 DestructorTypeBase"
+ },
+ {
+  "unit": "XDMScript",
+  "decl": "TXDMScript.function Sub_0070B220(T: TDSTypeBase; Addr: Pointer; const Name: AnsiString; Machine: TObject; UseProc: Boolean): Integer;",
+  "why": "0x6C5554 GetStreamSizeTypeBase"
+ },
+ {
+  "unit": "XDMScript",
+  "decl": "TXDMScript.procedure Sub_0070B3B4(Stream: TObject; T: TDSTypeBase; Addr: Pointer; const Name: AnsiString; Machine: TObject; UseProc: Boolean);",
+  "why": "0x6C5578 SaveStreamTypeBase"
+ },
+ {
+  "unit": "XDMScript",
+  "decl": "TXDMScript.procedure Sub_0070BB04(Stream: TObject; T: TDSTypeBase; Addr: Pointer; const Name: AnsiString; Machine: TObject; UseProc: Boolean);",
+  "why": "0x6C55A0 LoadStreamTypeBase"
+ },
+ {
+  "unit": "XDMScript",
+  "decl": "TXDMScript.procedure Sub_0070B54C(Stream: TObject; SrcType, DstType: TDSTypeBase; Addr: Pointer; const Name: AnsiString; Machine: TObject; UseProc, Compared: Boolean);",
+  "why": "0x6C55C8 MergeStreamTypeBase: EDX stream, ECX typsrc, pushes typdst, addr, nam, sm, useproc, compared"
+ },
+ {
+  "unit": "XDMScript",
+  "decl": "TXDMScript.procedure Sub_0070B52C(Stream: TObject; T: TDSTypeBase; const Name: AnsiString; Machine: TObject; UseProc: Boolean);",
+  "why": "0x6C55F8 SeekStreamTypeBase"
+ },
+ {
+  "unit": "XDMScript",
+  "decl": "TXDMScript.function Sub_0070D3C4(T1, T2: TDSTypeBase; Compared: Boolean): Boolean;",
+  "why": "0x6C561C DScriptIsSameTypeBase"
+ },
+ {
+  "unit": "XDMScript",
+  "decl": "TXDMScript.procedure Sub_0070D4D4(SrcType, DstType: TDSTypeBase; SrcAddr, DstAddr: Pointer; Compared: Boolean);",
+  "why": "0x6C5638 DScriptAssignDataTypeBase"
+ },
+ {
+  "unit": "XDMScript",
+  "decl": "TXDMScript.procedure Sub_0070C2B4(T: TDSTypeBase; Node: TOSWParserStruct);",
+  "why": "0x6C565C SaveClassToFile: class description into a parser node"
+ },
+ {
+  "unit": "XDMScript",
+  "decl": "TXDMScript.procedure Sub_0070BEF0(Clean: Boolean);",
+  "why": "0x6C56DC MachineLibraryToSerialTypes"
+ },
+ {
+  "unit": "XDMScript",
+  "decl": "TXDMScript.procedure Sub_0070BF48(Clean: Boolean);",
+  "why": "0x6C56F0 SerializedToSerialTypes"
+ },
+ {
+  "unit": "XDMScript",
+  "decl": "TXDMScript.procedure Sub_0070BE60(Machine: TXStateMachine);",
+  "why": "0x6C5710 ArgumentsToSerialTypes"
+ },
+ {
+  "unit": "XDMScript",
+  "decl": "TXDMScript.procedure Sub_0070C6B4(Parser: TOSWParserStruct; Clean: Boolean);",
+  "why": "0x6C5738 SaveSerialToParser"
+ },
+ {
+  "unit": "XDMScript",
+  "decl": "TXDMScript.procedure Sub_0070C4B4(Parser: TOSWParserStruct; Clean: Boolean);",
+  "why": "0x6C5764 LoadSerialFromParser"
+ },
+ {
+  "unit": "XDMScript",
+  "decl": "TXDMScript.function Sub_0070AFA0(Index: Integer): TDSTypeBase;",
+  "why": "0x6C5790 SizeOfSerialTypes: serial type at index (virtual +8 = data size)"
+ }
+]
