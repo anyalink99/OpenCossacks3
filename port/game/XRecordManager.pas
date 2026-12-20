@@ -1557,7 +1557,7 @@ begin
     Id := Sub_007341E4(R, O);
     if O = nil then
     begin
-      if Prj(Self).FMode = 2 then
+      if Ord(Prj(Self).FMode) = 2 then
         Prj(Self).GetGuiBaseControl.Sub_0076D5A8(Self, Id)
       else
         debug.Sub_008CE250(False, Format('Invalid synch package: unknown gameobject %d', [Id]));
@@ -1712,7 +1712,7 @@ begin
         W := R.Sub_005B4180;
       case K15 of
         1: TXGroup(L10).Sub_007B2004(W);
-        3: TXPlayer(L1C).Sub_0078F670(W);
+        3: TXPlayer(L1C).Sub_0078F670;   { the game passes W in EDX; 0x78F670 ignores it }
         2: TXGameObject(LC).Sub_007CA4F8(W);
         4: Prj(Self).GetGuiBaseControl.Sub_0076C98C(W);
       end;

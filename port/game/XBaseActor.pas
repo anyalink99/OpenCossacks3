@@ -122,7 +122,7 @@ type
     procedure Sub_004CBF58(var rci: TRenderContextInfo; renderSelf, renderChildren: Boolean); override; { slot 98 }
     procedure Sub_00509C08; override;                                       { slot B4 }
     procedure Sub_00509C6C; override;                                       { slot B8 }
-    procedure Sub_00509468(const AFileName: String; B: Integer); override;  { slot D0 }
+    procedure Sub_00509468(const AFileName: String; AStream: TStream); override;  { slot D0 LoadFromStream }
     { 0x00551BA0: the next frame of the blend range }
     function Sub_00551BA0: Integer;
     { 0x00551BD8: the next frame of the play range for the animation mode }
@@ -777,13 +777,13 @@ begin
   Sub_005524C0(ProgressTime);
 end;
 
-procedure TXBaseActor.Sub_00509468(const AFileName: String; B: Integer);
+procedure TXBaseActor.Sub_00509468(const AFileName: String; AStream: TStream);
 begin
   if OSWApplicationFileIO.Sub_004C3618(AFileName) then
   begin
     if FAnimations <> nil then
       FAnimations.Clear;
-    inherited Sub_00509468(AFileName, B);
+    inherited Sub_00509468(AFileName, AStream);
   end;
 end;
 

@@ -1,0 +1,4 @@
+[
+ {"unit": "dsBase", "decl": "TDSTypeCompileBase: function Sub_0051F830(const AName: string; AResult: TDSTypeBase; AKind: Byte): TDSBaseObject; virtual; {slot $44, add routine; base 0x51F830 returns nil}", "why": "native signature of slot $44 (TDSProgram 0x51D4BC, TDSProgramBlock 0x51CF08, TDSTypeClass 0x51D97C override it); DSProgram/DSTypeClass declare it as a non-virtual overload until then"},
+ {"unit": "DSDebugger", "decl": "function Sub_0051B6E8: IDSDebugger; {GetDebugger} constructor TDSWatcher.Create(ABlock, AFrame: Pointer; ALine, AColumn: Integer); {0x51B6FC: Block +8, Frame +4, Line +C, Column +10} IDSDebugger slots EnterProgram (+0C), SourcePoint (+10), LeaveProgram (+14)", "why": "debugger hooks 0x51D010/0x51D0C4/0x51D174"}
+]

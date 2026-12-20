@@ -592,7 +592,7 @@ begin
     if Light <> nil then
     begin
       LightPos := Light.Sub_004CA428;
-      CamDir := TOSWScene(rci.scene).CurrentGLCamera.Sub_FB8;
+      CamDir := TOSWScene(rci.scene).CurrentGLCamera.FLastDirection;   { camera +B8 (0x55CE67) }
       FNormal[0] := CamDir[0];
       FNormal[1] := CamDir[1];
       FNormal[2] := CamDir[2];
@@ -1021,7 +1021,7 @@ begin
   begin
     if FRenderPoint <> nil then
     begin
-      FRenderPoint.Sub_00890844(Self);
+      OSWMisc.Sub_00890844(FRenderPoint, Self);
       FRenderPoint.Sub_004CEFB0(Sub_0055DF64);
     end;
     FRenderPoint := Value;
@@ -1080,7 +1080,7 @@ begin
       glGenerateMipmapEXT(GL_TEXTURE_2D);
     Imposter.FFrameBuffer.Sub_004C0710;
     Imposter.FFrameBuffer.Sub_004C18C0(GL_TEXTURE_2D, Imposter.FTexture.Handle, Size.X, Size.Y,
-      Imposter.FFrameBuffer.DepthBuffer, 0);
+      Imposter.FFrameBuffer.DepthBuffer, False);
   end
   else
   begin
@@ -1753,7 +1753,8 @@ begin
         Imposter.FOnRender(rci, Imposter)
       else
         Imposter.FImpostoredObject.Sub_004CBD38(rci);
-      CheckOpenGLError(States.Sub_0088F9FC);
+      States.Sub_0088F9FC;   { 0x55FC1E }
+      CheckOpenGLError;
       if Imposter.FFrameBuffer = nil then
       begin
         glBindTexture(GL_TEXTURE_2D, Imposter.FTexture.Handle);

@@ -1043,7 +1043,7 @@ begin
     Sub_004A96C4;
 end;
 
-{ 0x4AA168: the original returns the address after the copied item (ESI after MOVSD), not the index }
+{ 0x4AA168: returns the index of the added item (old count: push esi/pop esi around the MOVSDs) }
 function TVectorList.Sub_004AA168(const Item: TVector): Integer;
 var
   N: Integer;
@@ -1053,7 +1053,7 @@ begin
     SetCapacity(FCapacity + FGrowthDelta);
   FList^[N] := Item;
   Inc(FCount);
-  Result := Integer(PtrUInt(@Item) + SizeOf(TVector));   // PORT: quirk of the original kept
+  Result := N;
 end;
 
 { 0x4AA1A0 }

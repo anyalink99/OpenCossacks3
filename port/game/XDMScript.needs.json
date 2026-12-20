@@ -1,0 +1,52 @@
+[
+ {
+  "unit": "DSManager",
+  "decl": "unit DSManager: TDSManager (TDSUnit descendant) with Sub_00534F30(const Code: AnsiString; Options: Cardinal; const Name: AnsiString): TDSProgram",
+  "why": "base class of TXDMScript"
+ },
+ {
+  "unit": "DSProgram",
+  "decl": "unit DSProgram: TDSProgram.Sub_0051D464 (run)",
+  "why": "script thread"
+ },
+ {
+  "unit": "DSTypeClass/DSTypeArray",
+  "decl": "units DSTypeClass (TDSTypeClass), DSTypeArray",
+  "why": "field types"
+ },
+ {
+  "unit": "XStateMachine",
+  "decl": "TXStateMachine.Sub_00863B8C: TXBaseState (add a state)",
+  "why": "temporary state"
+ },
+ {
+  "unit": "XPlayer",
+  "decl": "TXPlayers.Sub_0078F90C(const Name: AnsiString): TObject; Sub_0078F8E4(Index: Integer): TObject",
+  "why": "handles"
+ },
+ {
+  "unit": "XGroup",
+  "decl": "TXGroups (TXPlayer +$30, TCollection): Sub_007C0104(const Name: AnsiString): TObject; Sub_007C00F0(Index: Integer): TObject",
+  "why": "handles"
+ },
+ {
+  "unit": "XDateTimeManager",
+  "decl": "function Sub_00872CE4: TObject",
+  "why": "date/time manager"
+ },
+ {
+  "unit": "XProject",
+  "decl": "TXProject.GetTriggerManager/GetAIRegionManager/GetCameraTrackList/GetGuiBaseControl/GetRenderTree",
+  "why": "accessors"
+ },
+ {
+  "unit": "XQuery",
+  "decl": "TXResults, TXQueries, TXResult, TXQuery classes",
+  "why": "class checks"
+ },
+ {
+  "unit": "OSWMaterial",
+  "decl": "TOSWLibMaterial class (unit to confirm)",
+  "why": "class check 0x706484"
+ }
+]

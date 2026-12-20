@@ -591,7 +591,7 @@ type
     var ViewPortRadius: Single) of object;
 
   TOSWCamera = class(TOSWBaseSceneObject)
-  private
+  public                                                                         { fields read by OSWImposter }
     FFocalLength: Single;                                                        { A0 }
     FDepthOfView: Single;                                                        { A4 }
     FNearPlane: Single;                                                          { A8 }
@@ -778,7 +778,7 @@ type
     procedure Sub_004D2958(const AnObject: TOSWBaseSceneObject; Distance: Single; CheckUnique: Boolean); { AddToDeferredList }
     property GLStates: TOSWStateCache read FGLStates;
     property RenderingContext: TOSWContext read FRenderingContext;
-    property Rendering: Boolean read FRendering;
+    property Rendering: Boolean read FRendering write FRendering;   { written directly by OSWImposter 0x55F5B0 }
     property AfterRenderEffects: TPersistentObjectList read FAfterRenderEffects;
     property ProjectionMatrix: TMatrix read FProjectionMatrix;
     property ModelViewMatrix: TMatrix read FModelViewMatrix;

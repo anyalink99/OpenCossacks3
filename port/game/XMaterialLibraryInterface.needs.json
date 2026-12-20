@@ -1,0 +1,12 @@
+[
+ {
+  "unit": "OSWTexture",
+  "decl": "TOSWLibMaterial: FName, FTextureOffset, FTextureScale, FTag, FRequested, FShaderTexEx public (already); TOSWTexture.Sub_004ED14C virtual (VMT +$14), Sub_004ED140, Sub_004ED22C public; TOSWMaterialLibrary.FMaterials/FTextureLibrary public",
+  "why": "material library interface"
+ },
+ {
+  "unit": "OSWApplicationFileIO",
+  "decl": "function Sub_004C3618(const FileName: AnsiString): Boolean; function Sub_004C32FC(const FileName: AnsiString; Mode: Word; InMemory: Boolean): TStream;",
+  "why": "resource files"
+ }
+]

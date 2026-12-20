@@ -157,6 +157,7 @@ procedure Sub_004A2868(var VR: TAffineVector; const V: TAffineVector; var F: Sin
 function Sub_004A2888(const V1, V2: TVector; const F1, F2: Single): TVector; overload;
 procedure Sub_004A28D4(const V1, V2: TVector; const F1, F2: Single; var VR: TVector); overload;
 procedure Sub_004A2968(const V1, V2: TVector; const F: Single; var VR: TVector); overload;
+function Sub_004A2968(const V1, V2: TVector; const F: Single): TVector; overload; { function form of 0x4A2968 (VR = Result) }
 function Sub_004A29D0(const V1, V2: TAffineVector): Extended; overload;
 function Sub_004A29E8(const V1, V2: TVector): Extended; overload;
 function Sub_004A2A08(const V1: TVector; const V2: TAffineVector): Extended; overload;
@@ -997,6 +998,11 @@ begin
   VR[1] := V1[1] * F1 + V2[1] * F2;
   VR[2] := V1[2] * F1 + V2[2] * F2;
   VR[3] := V1[3] * F1 + V2[3] * F2;
+end;
+
+function Sub_004A2968(const V1, V2: TVector; const F: Single): TVector;
+begin
+  Sub_004A2968(V1, V2, F, Result);
 end;
 
 procedure Sub_004A2968(const V1, V2: TVector; const F: Single; var VR: TVector);

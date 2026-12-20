@@ -1,0 +1,127 @@
+[
+ {
+  "unit": "XProject",
+  "decl": "function TXProject.Sub_007101F0: TXRenderTree; Sub_00710218: TObject; Sub_00710238: TXSpacePartition",
+  "why": "render tree / date-time manager / space partition (exist in XProject)"
+ },
+ {
+  "unit": "XWorldViewer",
+  "decl": "TXWorldViewer.SetWorld(TXWorld) 0x7775DC; SetMap(TObject) 0x7775EC",
+  "why": "Create"
+ },
+ {
+  "unit": "XWater",
+  "decl": "TXWaterManager.Create; Sub_00851D44(Map: TObject); Sub_0085224C (method, event code); Sub_0085208C; Sub_0085203C(Stream); Sub_00852068(Stream)",
+  "why": "Create/Reset/Save/Load"
+ },
+ {
+  "unit": "XWaterField",
+  "decl": "TXWaterFields.Create 0x73B828; Destroy 0x73B878; Sub_0073B8AC; Sub_0073BA20(Stream); Sub_0073BA74(Stream)",
+  "why": "fields +8 space partition, +$C water manager"
+ },
+ {
+  "unit": "XWater",
+  "decl": "class TXWaterProxy (VMT 0x84EB18), field +$A4 Boolean",
+  "why": "DoTerrainDataChange"
+ },
+ {
+  "unit": "XPHDR",
+  "decl": "TXPHDRCollection.Create; SetHDR(TObject); SetLightShader(TObject); Sub_005D62D0(Stream); Sub_005D62E8(Stream); +8 count",
+  "why": "Create/Save/Load"
+ },
+ {
+  "unit": "XTrigger",
+  "decl": "TXTriggerManager.Create(AOwner: TObject); SetCadencer(TObject); SetEnabled(Boolean); SetDateTimeManager(TObject); Sub_00861204; Sub_00861234/Sub_00861290(Stream)",
+  "why": "Create/Reset/Save/Load"
+ },
+ {
+  "unit": "XAIRegion",
+  "decl": "TXAIRegionManager.Create(AOwner); SetCadencer; SetSpacePartition; Sub_00769128(Stream; Version: Integer); Sub_00769158(Stream; Version: Integer); class TXAIRegion",
+  "why": "FScenario +$30 Boolean, +$34 TCollection, +$3C"
+ },
+ {
+  "unit": "XCameraTrack",
+  "decl": "TXCameraTrackList.Create; SetCadencer; SetEnable(Boolean); SetDateTimeManager; SetCamera(TObject); Sub_00599ACC; Sub_00599B94(Stream); Sub_00599B3C(Stream)",
+  "why": "Create/Reset/Save/Load"
+ },
+ {
+  "unit": "XSpacePartition",
+  "decl": "TXSpacePartition.Reset/Clear/SetDimensions/SectorAt public; TXSpaceSector.Child public",
+  "why": "exists (public needed)"
+ },
+ {
+  "unit": "XTerrain",
+  "decl": "TXTerrain.Sub_0080CF5C(W, H: Integer); SetTerrainSet(TXTerrainSet); Sub_0080CFE4(Byte); Sub_0080CED8; Sub_0080D024; Sub_0080FB2C(Stream); Sub_0080FAAC(Stream; Legacy: Boolean)",
+  "why": "unit missing"
+ },
+ {
+  "unit": "XCamera",
+  "decl": "TXCameraList.Sub_007AA644(Stream); Sub_007AA8AC(Stream; B: Boolean); TXCamera.Sub_007A9B4C(Stream); Sub_007A9710(Stream)",
+  "why": "camera list +$11C camera"
+ },
+ {
+  "unit": "XResource",
+  "decl": "TXResource.Sub_00753160(Boolean); GetSoundLibraryVolumes; GetSoundLibraryAmbient",
+  "why": "SetSeasonSet/Create"
+ },
+ {
+  "unit": "XSound",
+  "decl": "TXSoundVolumes.SetSoundLibrary; Sub_008348D8(Stream); Sub_008349BC(Stream); TXAmbientThreadCollection.Create; Sub_00836364(TObject); Sub_0083616C; Sub_0083643C(Stream); Sub_008363A8(Stream)",
+  "why": "Create/Save/Load"
+ },
+ {
+  "unit": "XGui",
+  "decl": "TXBaseControl.Sub_0076F7F4(Stream) save; Sub_0076F784(Stream) load",
+  "why": "Save/Load"
+ },
+ {
+  "unit": "XRenderer",
+  "decl": "procedure Sub_005DBDC0(RenderTree: TObject)",
+  "why": "Reset"
+ },
+ {
+  "unit": "XPatternMask",
+  "decl": "TXPatternMask.Sub_007650B0(AHeight, AWidth: Integer)",
+  "why": "SetSize (render tree +$DC)"
+ },
+ {
+  "unit": "XFOWRender",
+  "decl": "TXFOWRender.Sub_00764498(AWidth, AHeight: Integer)",
+  "why": "SetSize (render tree +$118)"
+ },
+ {
+  "unit": "XColorTable",
+  "decl": "TXColorTableInterface.SetCurrTableInd(Integer)",
+  "why": "Load"
+ },
+ {
+  "unit": "XGameObject",
+  "decl": "TXGameObject.Sub_007CA824: Boolean; Sub_007CBA68(Boolean); Sub_007CA8D8",
+  "why": "DoTerrainDataChange/DoSeasonSetChanged"
+ },
+ {
+  "unit": "XDecal",
+  "decl": "TXDecalManager.Create; SetParent; SetDecalCollection; FMap public; Sub_0080C9E8; Sub_0080C5C4; Sub_0080CA1C(Stream)",
+  "why": "exists?"
+ },
+ {
+  "unit": "XStateMachine",
+  "decl": "TXStateMachine.FStack public (TXStateMachineStack with Sub_008658DC/Sub_00865A2C(Stream; Machine))",
+  "why": "Save/Load"
+ },
+ {
+  "unit": "OSWScene",
+  "decl": "TOSWScene.Sub_004CFEF4 / Sub_004CFEF8 (begin/end update)",
+  "why": "Load"
+ },
+ {
+  "unit": "OSWSerializer",
+  "decl": "TOSWParserStruct.Create(AOwner); Sub_00895878; Sub_008982D4(Stream); Sub_008983A4(Stream)",
+  "why": "parser of the map"
+ },
+ {
+  "unit": "XGroup/XDecal/XPattern",
+  "decl": "TXMap.GetTerrain / Sub_00739BD8.. return TObject (cast to TXTerrain etc.): XProject uses XMap in its interface",
+  "why": "interface types kept TObject to avoid unit cycles"
+ }
+]

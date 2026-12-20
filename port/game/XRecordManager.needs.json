@@ -1,0 +1,62 @@
+[
+ {
+  "unit": "XLan",
+  "decl": "TXLan: FMode (1C), FProject (70) public; constructor Create(AOwner: TObject) virtual (VMT slot 14); procedures Sub_005B5190, Sub_005BA6FC, Sub_005B6320, Sub_005BA7F4(C: TObject), Sub_005BA710(C: TObject), Sub_005BA714(C: TObject); virtual slots 0..4,6..8,13,15..18 so TXRecordManager can override them (its Sub_00735E74.. are the overrides, VMT $731DB8)",
+  "why": "base class of TXRecordManager"
+ },
+ {
+  "unit": "XLanManager",
+  "decl": "TXLanManager: FField0329: Byte (E8) public; procedure Sub_00737100(P: TXPackage); procedure Sub_00737134(P: TXPackage); Sub_00736B0C(C: TObject); Sub_00736B14(C: TObject); Sub_00736BAC(C: TObject); Sub_00736BB4(C: TObject); Sub_007370E4; Sub_007370E8; Sub_007370EC(C: TObject)",
+  "why": "inherited LAN handlers / package send"
+ },
+ {
+  "unit": "XRecordPackage",
+  "decl": "TXPackage: FTag: Cardinal and FPosition: Integer public; methods Sub_005B3E84(var Data; Count: Integer): Boolean, Sub_005B3E6C/Sub_005B3E78: Boolean, Sub_005B4084(Value: Integer), Sub_005B40A8: Boolean, Sub_005B40BC: Byte, Sub_005B40E4: Boolean, Sub_005B4110(const Min, Max: Single): Single, Sub_005B412C: TAffineVector, Sub_005B4134(const Min, Max: Single): TAffineVector, Sub_005B4148: Single, Sub_005B415C: Integer, Sub_005B4170: Integer, Sub_005B4180: SmallInt, Sub_005B4194/Sub_005B419C: AnsiString, Sub_005B41A4: Word, Sub_005B4368(Stream): Boolean, Sub_005B42F4(Stream): Boolean, Sub_005B4544(Value: Integer), Sub_005B4568/Sub_005B4574: Boolean, Sub_005B4594(const Data; const Count: Integer; Position: Integer): Boolean, Sub_005B4620(const Data; const Count: Integer): Boolean, Sub_005B468C(const Single), Sub_005B46A0(const TAffineVector), Sub_005B46AC(const V: TAffineVector; const Min, Max: Single), Sub_005B46E0(const V, Min, Max: Single), Sub_005B4760(const Boolean), Sub_005B4774(const Integer), Sub_005B4788(const Integer), Sub_005B479C(const SmallInt), Sub_005B47B0/Sub_005B47F4(const AnsiString), Sub_005B4838(const Byte), Sub_005B4874(const Boolean), Sub_005B4948(Source: TXPackage): Boolean, Sub_005B3E30: Integer; standalone function Sub_005B3D08: TXPackageWriter; procedure Sub_005B3D2C(P: TXPackage)",
+  "why": "replay/action packages"
+ },
+ {
+  "unit": "XGroup",
+  "decl": "TXGroup fields public: FGameObjectsGrid, FStateMachine, FStateTargetObject, FStateTargetPosition, FPosition, FDirection, FNearestPoint, FDesignTime, FTargetPosition, FTargetDirection, FMinX, FMinY, FOffsetX, FOffsetY, FRandomOffset, FAngle, FCircular, FCircularBuilded, FPermitWidthReflection, FPermitHeightReflection, FMakeCollectingPoints, FSmoothPointsStart, FSmoothPointsEnd, FUseArrowAngle, FStateTargetAngle, FField0819, FField0820, FField0822, FField0825, FAdditingMode, FCCDirToPos, FFormationChanged, FExtPointsBuild, FExtPointsMinDist, FExtPointsMaxDist, FExtPointsAngle, FStretchWallMode",
+  "why": "replay group actions read/write these fields"
+ },
+ {
+  "unit": "XGameObject",
+  "decl": "TXGameObject fields public: FGroup, FStateTargetObject, FStateTargetPosition, FField0794, FField0495, FField0226, FField0379, FUniqueID, FField0808, FField0638, FField0799; methods Sub_007CA2D8, Sub_007C32EC: TXStateMachine, Sub_007CFD1C(const V: TAffineVector), Sub_007CA4F8(Index: Integer), Sub_007CEE7C(Value: Integer), Sub_007CA548(Other: TObject), Sub_007CA5C0(X, Z: Single), Sub_007CA610(Height: Single)",
+  "why": "synch packages"
+ },
+ {
+  "unit": "XGameObjectsGrid",
+  "decl": "TXGameObjectsGrid fields public (Width, Member0564, Member1135, Member1072, Member1062, FField0529, Member1190, Member1049); procedure Sub_007C2544(Value: Integer); Sub_007C255C(Value: Byte); Sub_007C2834(Value: Boolean); Sub_007C0540",
+  "why": "group formation action 5"
+ },
+ {
+  "unit": "XSpacePartition",
+  "decl": "function TXSpacePartition.Sub_00828528(AUID: Integer): TObject;",
+  "why": "game object by unique id"
+ },
+ {
+  "unit": "XAnimation",
+  "decl": "function Sub_0086E054: Integer; procedure Sub_0086E040(Value: Integer);",
+  "why": "animation tick"
+ },
+ {
+  "unit": "XGui",
+  "decl": "TXBaseControl: FStateMachine (2C0); Sub_0076C98C(Index: Integer); Sub_0076D5A8(Sender: TObject; Id: Integer); Sub_0076D394/Sub_0076D418/Sub_0076D208/Sub_0076D310/Sub_0076D49C/Sub_0076D28C/Sub_0076D624/Sub_0076D56C(Sender, Client: TObject); Sub_0076D1D0/Sub_0076D534/Sub_0076D5EC(Sender: TObject)",
+  "why": "LAN GUI events"
+ },
+ {
+  "unit": "XTrackPoint",
+  "decl": "procedure TXTrackPoint.Sub_007D1D34(Value: Integer); (TXGameObject.FField0495 is a TXTrackPoint; +$44 byte and +$164 section pointer are read raw)",
+  "why": "action 7"
+ },
+ {
+  "unit": "XWallConstructor",
+  "decl": "function TXWallConstructor.Sub_00747558(const Name: AnsiString): Integer; function Sub_007481E0(Index: Integer): TObject; standalone function Sub_0074B088(Section: TObject; A, B: Integer): TObject (method 0x74B088 of the object returned by 0x7481E0)",
+  "why": "stretch wall action 6"
+ },
+ {
+  "unit": "XDScriptMisc",
+  "decl": "globals G00904464..G00904480 (32-bit), G0090448C..G009044A8 (Single), G009044AC..G009044C8 (AnsiString)",
+  "why": "synch actions 5/6/7"
+ }
+]

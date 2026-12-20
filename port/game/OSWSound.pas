@@ -352,6 +352,10 @@ function Sub_005167B8(Manager: TOSWSoundManager; Group, Mode: Byte): Boolean;
 procedure Sub_005167D8(Manager: TOSWSoundManager; Group, Mode: Byte; Value: Boolean); overload;
 procedure Sub_005167D8(Manager: TOSWSoundManager; Group, Mode: Byte; Value: Integer); overload;
 
+function Sub_00517064(List: TPersistentObjectList; Item: TObject): Integer;             { list Add wrapper }
+function Sub_0051706C(List: TPersistentObjectList; Index: Integer): TObject;            { list Get wrapper }
+procedure Sub_0051603C(Obj: Pointer; Value: LongWord);                                  { sets the dword at +0x0C }
+
 implementation
 
 uses
@@ -363,6 +367,21 @@ const
 
 { ---------------------------------------------------------------------------------------------------------------- }
 { standalone routines }
+
+function Sub_00517064(List: TPersistentObjectList; Item: TObject): Integer;
+begin
+  Result := List.Sub_0089DD90(Item);
+end;
+
+function Sub_0051706C(List: TPersistentObjectList; Index: Integer): TObject;
+begin
+  Result := List.Sub_0089DF30(Index);
+end;
+
+procedure Sub_0051603C(Obj: Pointer; Value: LongWord);
+begin
+  PLongWord(PByte(Obj) + $0C)^ := Value;
+end;
 
 function Sub_00514920: TOSWSoundManager;
 begin
@@ -918,9 +937,9 @@ begin
   R.Owner := nil;  { PORT: the original leaves the owner of this stack record uninitialised }
   Sub_00515E40(0, R);
   FSources := TOSWSoundEmittersList.Create;
-  FSources.FOwnsItems := False;
+  FSources.OwnsItems := False;
   FPlayingSources := TOSWSoundEmittersList.Create;
-  FPlayingSources.FOwnsItems := False;
+  FPlayingSources.OwnsItems := False;
   FMasterVolume := 1.0;
   FOutputFrequency := 44100;
   FMaxChannels := 8;

@@ -192,10 +192,11 @@ begin
       FTable[I].Stream := FStream;
       FTable[I].Flags := Disk.Flags;
       SetLength(FTable[I].FileName, Disk.NameLength);
+      UniqueString(FTable[I].FileName);
       if Disk.NameLength > 0 then
-        FStream.Read(PAnsiChar(UniqueString(FTable[I].FileName))^, Disk.NameLength);
+        FStream.Read(PAnsiChar(FTable[I].FileName)^, Disk.NameLength);
       if Sub_0089C720 > 0 then
-        Sub_0089C208(PAnsiChar(UniqueString(FTable[I].FileName)), Offset, Disk.NameLength);
+        Sub_0089C208(PAnsiChar(FTable[I].FileName), Offset, Disk.NameLength);
       Inc(Offset, Disk.NameLength);
     end;
   end;

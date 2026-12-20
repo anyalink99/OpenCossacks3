@@ -8,7 +8,7 @@ unit XWorld;
 interface
 
 uses
-  Classes, Types, OSWVectorTypes, OSWPersistentClasses, OSWVectorLists, XPathTypes, XCollisionMask, XTrackNode,
+  Classes, Types, OSWVectorTypes, OSWPersistentClasses, OSWVectorLists, XPathTypes, XPath, XCollisionMask, XTrackNode,
   XTopology;
 
 type
@@ -89,6 +89,7 @@ type
     function Sub_007D9374(const V: TAffineVector): TPoint; overload;  { PositionToWorld }
     procedure Sub_007D9374(const V: TAffineVector; var Cell: TPoint); overload;
     procedure Sub_007D9374(const V: TAffineVector; out X, Y: Integer); overload;
+    procedure Sub_007D9374(const V: TAffineVector; var Cell: TXPathCell); overload;
     function Sub_007D93CC(Y, X: Integer): TAffineVector;              { WorldToPosition(Row, Col) }
     function Sub_007D9440(const P: TPoint): TAffineVector;            { WorldToPosition(TPoint) }
     function Sub_007D94A0: PXAStarCellArray;                          { GetPathCellsAsAddress }
@@ -710,6 +711,15 @@ begin
   P := Sub_007D9374(V);
   X := P.X;
   Y := P.Y;
+end;
+
+procedure TXWorld.Sub_007D9374(const V: TAffineVector; var Cell: TXPathCell);
+var
+  P: TPoint;
+begin
+  P := Sub_007D9374(V);
+  Cell.X := P.X;
+  Cell.Y := P.Y;
 end;
 
 function TXWorld.Sub_007D93CC(Y, X: Integer): TAffineVector;
