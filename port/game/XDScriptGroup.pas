@@ -41,6 +41,33 @@ begin
   Result := Obj.FObjectData.FStateMachineProperty.FStateMachine;
 end;
 
+{ typed forms of the TXDMScript handle lookups (XDMScript returns TObject) }
+function GroupOf(Handle: Integer): TXGroup; inline;
+begin
+  Result := TXGroup(Sub_00705944.Sub_007060D8(Handle));
+end;
+
+function PlayerOf(Handle: Integer): TXPlayer; inline;
+begin
+  Result := TXPlayer(Sub_00705944.Sub_00706180(TObject(PtrInt(Handle))));
+end;
+
+function GameObjectOf(Handle: Integer): TXGameObject; inline;
+begin
+  Result := TXGameObject(Sub_00705944.Sub_00706090(TObject(PtrInt(Handle))));
+end;
+
+function PlayersOf: TXPlayers; inline;
+begin
+  Result := TXPlayers(Sub_00705944.Sub_00705DBC);
+end;
+
+{ the running machine's owner; callers check Sub_00705D6C (owner is a TXGroup) first }
+function OwnerGroup: TXGroup; inline;
+begin
+  Result := TXGroup(Sub_00705944.Sub_00705D38);
+end;
+
 { grid defragmentation mode bits (byte at TXGameObjectsGrid+$3A; masks are typed constants of the original) }
 const
   DefragHoleH = $04;    { (0x0066457C) }
@@ -52,7 +79,7 @@ procedure SetDefragMode(grhandle: Integer; mode: Boolean; Mask: Byte);
 var
   Group: TXGroup;
 begin
-  Group := Sub_00705944.Sub_007060D8(grhandle);
+  Group := GroupOf(grhandle);
   if Group <> nil then
     if mode = True then
       Group.FGameObjectsGrid.FField3A := Group.FGameObjectsGrid.FField3A or Mask
@@ -65,7 +92,7 @@ function DScriptGetGroupEnabledByHandle(grhandle: Integer):Boolean; stdcall;
 var
   Obj: TXGroup;
 begin
- Obj := Sub_00705944.Sub_007060D8(grhandle);
+ Obj := GroupOf(grhandle);
  if Obj <> nil then Result := Obj.FEnabled else Result := False;
 end;
 
@@ -74,7 +101,7 @@ procedure DScriptSetGroupEnabledByHandle(grhandle: Integer;Enabled: Boolean); st
 var
   Obj: TXGroup;
 begin
- Obj := Sub_00705944.Sub_007060D8(grhandle);
+ Obj := GroupOf(grhandle);
  if Obj <> nil then Obj.FEnabled := Enabled;
 end;
 
@@ -83,7 +110,7 @@ function DScriptGetGroupCurrentStateByHandle(grhandle: Integer): AnsiString; std
 var
   Obj: TXGroup;
 begin
- Obj := Sub_00705944.Sub_007060D8(grhandle);
+ Obj := GroupOf(grhandle);
  if Obj <> nil then Result := Obj.FStateMachine.Sub_00863B2C else Result := '';
 end;
 
@@ -92,7 +119,7 @@ procedure DScriptGroupSwitchToByHandle(grhandle: Integer;const state: AnsiString
 var
   Obj: TXGroup;
 begin
- Obj := Sub_00705944.Sub_007060D8(grhandle);
+ Obj := GroupOf(grhandle);
  if Obj <> nil then Obj.FStateMachine.Sub_00863A38(state);
 end;
 
@@ -105,9 +132,9 @@ var
   Selected1: TXPlayer;
 begin
  Result := 0;
- Value0 := Sub_00705944.Sub_00705DBC;
+ Value0 := PlayersOf;
  if (Value0 = nil) then goto Missing;
- Selected1 := Sub_00705944.Sub_00705DBC.Sub_0078F90C(playername);
+ Selected1 := PlayersOf.Sub_0078F90C(playername);
  goto Branch1;
  Missing:
  Selected1 := nil;
@@ -128,7 +155,7 @@ var
   Value0: TXPlayer;
 begin
  Result := 0;
- Value0 := Sub_00705944.Sub_00706180(playerhandle);
+ Value0 := PlayerOf(playerhandle);
  if (Value0 = nil) then goto Missing;
  NewGroup := Value0.Sub_0078EE04;
  NewGroup.FName := groupname;
@@ -144,8 +171,8 @@ var
   Owner0: TXGroup;
   Value1: TXGameObject;
 begin
- Owner0 := Sub_00705944.Sub_007060D8(grhandle);
- Value1 := Sub_00705944.Sub_00706090(gohandle);
+ Owner0 := GroupOf(grhandle);
+ Value1 := GameObjectOf(gohandle);
  if Owner0 = nil then goto Missing;
  if (Value1 = nil) then goto Missing;
  Owner0.Sub_007B1D74(Value1);
@@ -160,8 +187,8 @@ var
   Owner0: TXGroup;
   Value1: TXGameObject;
 begin
- Owner0 := Sub_00705944.Sub_007060D8(grhandle);
- Value1 := Sub_00705944.Sub_00706090(gohandle);
+ Owner0 := GroupOf(grhandle);
+ Value1 := GameObjectOf(gohandle);
  if Owner0 = nil then goto Missing;
  if (Value1 = nil) then goto Missing;
  Owner0.Sub_007B1ED0(Value1);
@@ -174,7 +201,7 @@ procedure DScriptGroupClearGameObjectsByHandle(grhandle: Integer); stdcall;
 var
   Obj: TXGroup;
 begin
- Obj := Sub_00705944.Sub_007060D8(grhandle);
+ Obj := GroupOf(grhandle);
  if Obj <> nil then Obj.Sub_007B1F20;
 end;
 
@@ -183,7 +210,7 @@ function DScriptGetGroupCountGameObjectsByHandle(grhandle: Integer):Integer; std
 var
   Obj: TXGroup;
 begin
- Obj := Sub_00705944.Sub_007060D8(grhandle);
+ Obj := GroupOf(grhandle);
  if Obj <> nil then Result := Obj.Sub_007B1F4C else Result := 0;
 end;
 
@@ -193,7 +220,7 @@ var
   Group: TXGroup;
   Obj: TXGameObject;
 begin
-  Group := Sub_00705944.Sub_007060D8(grhandle);
+  Group := GroupOf(grhandle);
   if Group <> nil then Obj := Group.Sub_007B1D58(gameobjectindex) else Obj := nil;
   if Obj <> nil then Result := HandleOf(Obj) else Result := 0;
 end;
@@ -203,7 +230,7 @@ procedure DScriptRemoveGroupByHandle(grhandle: Integer); stdcall;
 var
   Group: TXGroup;
 begin
-  Group := Sub_00705944.Sub_007060D8(grhandle);
+  Group := GroupOf(grhandle);
   if Group <> nil then Group.Destroy;
 end;
 
@@ -215,9 +242,9 @@ var
   Selected1: TXPlayer;
   Selected2: Integer;
 begin
- Value0 := Sub_00705944.Sub_00705DBC;
+ Value0 := PlayersOf;
  if (Value0 = nil) then goto Missing;
- Selected1 := Sub_00705944.Sub_00705DBC.Sub_0078F90C(playername);
+ Selected1 := PlayersOf.Sub_0078F90C(playername);
  goto Branch1;
  Missing:
  Selected1 := nil;
@@ -241,9 +268,9 @@ var
   Selected1: TXPlayer;
   Selected2: Integer;
 begin
- Value0 := Sub_00705944.Sub_00705DBC;
+ Value0 := PlayersOf;
  if (Value0 = nil) then goto Missing;
- Selected1 := Sub_00705944.Sub_00706180(playerhandle);
+ Selected1 := PlayerOf(playerhandle);
  goto Branch1;
  Missing:
  Selected1 := nil;
@@ -265,7 +292,7 @@ var
   Player: TXPlayer;
   Group: TXGroup;
 begin
-  if Sub_00705944.Sub_00705DBC <> nil then Player := Sub_00705944.Sub_00705DBC.Sub_0078F90C(playername) else Player := nil;
+  if PlayersOf <> nil then Player := PlayersOf.Sub_0078F90C(playername) else Player := nil;
   if Player <> nil then Group := TXGroups(Player.FGroups).Sub_007C00F0(groupindex) else Group := nil;
   if Group <> nil then Result := Group.FName else Result := '';
 end;
@@ -276,7 +303,7 @@ var
   Player: TXPlayer;
   Group: TXGroup;
 begin
-  if Sub_00705944.Sub_00705DBC <> nil then Player := Sub_00705944.Sub_00705DBC.Sub_0078F90C(playername) else Player := nil;
+  if PlayersOf <> nil then Player := PlayersOf.Sub_0078F90C(playername) else Player := nil;
   if Player <> nil then Group := TXGroups(Player.FGroups).Sub_007C00F0(groupindex) else Group := nil;
   if Group <> nil then Result := Group.Sub_007B03C0 else Result := 0;
 end;
@@ -287,7 +314,7 @@ var
   Player: TXPlayer;
   Group: TXGroup;
 begin
-  if Sub_00705944.Sub_00705DBC <> nil then Player := Sub_00705944.Sub_00706180(playerhandle) else Player := nil;
+  if PlayersOf <> nil then Player := PlayerOf(playerhandle) else Player := nil;
   if Player <> nil then Group := TXGroups(Player.FGroups).Sub_007C00F0(groupindex) else Group := nil;
   if Group <> nil then Result := Group.Sub_007B03C0 else Result := 0;
 end;
@@ -297,7 +324,7 @@ procedure DScriptGroupSetMovementModeByHandle(grhandle: Integer;const movementmo
 var
   Obj: TXGroup;
 begin
- Obj := Sub_00705944.Sub_007060D8(grhandle);
+ Obj := GroupOf(grhandle);
  if Obj <> nil then Obj.Sub_007BDF10(TXMovementMode(Sub_0084709C(movementmode)));
 end;
 
@@ -306,7 +333,7 @@ function DScriptGroupGetMinXByHandle(grhandle: Integer):Single; stdcall;
 var
   Obj: TXGroup;
 begin
- Obj := Sub_00705944.Sub_007060D8(grhandle);
+ Obj := GroupOf(grhandle);
  if Obj <> nil then Result := Obj.FMinX;
 end;
 
@@ -315,7 +342,7 @@ function DScriptGroupGetMinYByHandle(grhandle: Integer):Single; stdcall;
 var
   Obj: TXGroup;
 begin
- Obj := Sub_00705944.Sub_007060D8(grhandle);
+ Obj := GroupOf(grhandle);
  if Obj <> nil then Result := Obj.FMinY;
 end;
 
@@ -324,7 +351,7 @@ function DScriptGroupGetOffsetXByHandle(grhandle: Integer):Single; stdcall;
 var
   Obj: TXGroup;
 begin
- Obj := Sub_00705944.Sub_007060D8(grhandle);
+ Obj := GroupOf(grhandle);
  if Obj <> nil then Result := Obj.FOffsetX;
 end;
 
@@ -333,7 +360,7 @@ function DScriptGroupGetOffsetYByHandle(grhandle: Integer):Single; stdcall;
 var
   Obj: TXGroup;
 begin
- Obj := Sub_00705944.Sub_007060D8(grhandle);
+ Obj := GroupOf(grhandle);
  if Obj <> nil then Result := Obj.FOffsetY;
 end;
 
@@ -343,7 +370,7 @@ label Missing;
 var
   Owner0: TXGroup;
 begin
- Owner0 := Sub_00705944.Sub_007060D8(grhandle);
+ Owner0 := GroupOf(grhandle);
  if Owner0 = nil then goto Missing;
  Result := Sub_0084707C(Byte(Owner0.FMovementMode));
  Missing:
@@ -353,19 +380,19 @@ end;
 { $00661078 }
 function DScriptGetGroupCurrentPlayerName(): AnsiString; stdcall;
 begin
- if Sub_00705944.Sub_00705D6C then Result := TXPlayer(Sub_00705944.Sub_00705D38.Sub_007B049C).FName else Result := '';
+ if Sub_00705944.Sub_00705D6C then Result := TXPlayer(OwnerGroup.Sub_007B049C).FName else Result := '';
 end;
 
 { $006610B4 }
 function DScriptGetGroupCurrentGroupName(): AnsiString; stdcall;
 begin
- if Sub_00705944.Sub_00705D6C then Result := Sub_00705944.Sub_00705D38.FName else Result := '';
+ if Sub_00705944.Sub_00705D6C then Result := OwnerGroup.FName else Result := '';
 end;
 
 { $006610EC }
 function DScriptGetGroupCurrentGRHandle():Integer; stdcall;
 begin
- if Sub_00705944.Sub_00705D6C then Result := Sub_00705944.Sub_00705D38.Sub_007B03C0 else Result := 0;
+ if Sub_00705944.Sub_00705D6C then Result := OwnerGroup.Sub_007B03C0 else Result := 0;
 end;
 
 { $00661110 }
@@ -373,7 +400,7 @@ function DScriptGetGroupStateTargetPositionXByHandle(grhandle: Integer):Single; 
 var
   Obj: TXGroup;
 begin
- Obj := Sub_00705944.Sub_007060D8(grhandle);
+ Obj := GroupOf(grhandle);
  if Obj <> nil then Result := Obj.FStateTargetPosition.FCoords[0];
 end;
 
@@ -382,7 +409,7 @@ function DScriptGetGroupStateTargetPositionYByHandle(grhandle: Integer):Single; 
 var
   Obj: TXGroup;
 begin
- Obj := Sub_00705944.Sub_007060D8(grhandle);
+ Obj := GroupOf(grhandle);
  if Obj <> nil then Result := Obj.FStateTargetPosition.FCoords[1];
 end;
 
@@ -391,7 +418,7 @@ function DScriptGetGroupStateTargetPositionZByHandle(grhandle: Integer):Single; 
 var
   Obj: TXGroup;
 begin
- Obj := Sub_00705944.Sub_007060D8(grhandle);
+ Obj := GroupOf(grhandle);
  if Obj <> nil then Result := Obj.FStateTargetPosition.FCoords[2];
 end;
 
@@ -400,7 +427,7 @@ procedure DScriptSetGroupValueByHandle(grhandle: Integer;const key: AnsiString;c
 var
   Obj: TXGroup;
 begin
- Obj := Sub_00705944.Sub_007060D8(grhandle);
+ Obj := GroupOf(grhandle);
  if Obj <> nil then Obj.FStateMachine.Sub_00863FD0(key, value);
 end;
 
@@ -409,7 +436,7 @@ function DScriptGetGroupValueByHandle(grhandle: Integer;const key: AnsiString): 
 var
   Obj: TXGroup;
 begin
- Obj := Sub_00705944.Sub_007060D8(grhandle);
+ Obj := GroupOf(grhandle);
  if Obj <> nil then Result := Obj.FStateMachine.Sub_00863FB4(key) else Result := '';
 end;
 
@@ -418,7 +445,7 @@ function DScriptGetGroupGameObjectExistsByHandle(grhandle: Integer;const basenam
 var
   Obj: TXGroup;
 begin
- Obj := Sub_00705944.Sub_007060D8(grhandle);
+ Obj := GroupOf(grhandle);
  if Obj <> nil then Result := Obj.Sub_007BE0B4(basename) else Result := False;
 end;
 
@@ -428,8 +455,8 @@ var
   Obj, Nearest: TXGameObject;
   Group: TXGroup;
 begin
-  Obj := Sub_00705944.Sub_00706090(gohandle);
-  Group := Sub_00705944.Sub_007060D8(resgrhandle);
+  Obj := GameObjectOf(gohandle);
+  Group := GroupOf(resgrhandle);
   if (Group <> nil) and (Obj <> nil) then Nearest := Group.Sub_007BE14C(Obj) else Nearest := nil;
   if Nearest <> nil then Result := HandleOf(Nearest) else Result := 0;
 end;
@@ -441,7 +468,7 @@ var
   Text1: AnsiString;
   Owner1: TXGroup;
 begin
- Owner1 := Sub_00705944.Sub_007060D8(grhandle);
+ Owner1 := GroupOf(grhandle);
  Text1 := state;
  if Owner1 <> nil then begin
  Owner1.Sub_007B1FB0(Text1);
@@ -455,7 +482,7 @@ procedure DScriptGroupSetDesignTimeByHandle(grhandle: Integer;designtime: Boolea
 var
   Obj: TXGroup;
 begin
- Obj := Sub_00705944.Sub_007060D8(grhandle);
+ Obj := GroupOf(grhandle);
  if Obj <> nil then Obj.Sub_007B5430(designtime);
 end;
 
@@ -464,7 +491,7 @@ function DScriptGroupGetDesignTimeByHandle(grhandle: Integer):Boolean; stdcall;
 var
   Obj: TXGroup;
 begin
- Obj := Sub_00705944.Sub_007060D8(grhandle);
+ Obj := GroupOf(grhandle);
  if Obj <> nil then Result := Obj.FDesignTime;
 end;
 
@@ -475,7 +502,7 @@ var
   Value0: TXGroup;
   Vector1: TAffineVector;
 begin
- Value0 := Sub_00705944.Sub_007060D8(grhandle);
+ Value0 := GroupOf(grhandle);
  if (Value0 = nil) then goto Missing;
  Vector1[0] := x;
  Vector1[1] := y;
@@ -492,12 +519,12 @@ var
   Owner0: TXGroup;
   Vector1: TAffineVector;
 begin
- Owner0 := Sub_00705944.Sub_007060D8(grhandle);
+ Owner0 := GroupOf(grhandle);
  if Owner0 = nil then goto Missing;
  Vector1[0] := x;
  Vector1[1] := y;
  Vector1[2] := z;
- Owner0.Sub_007BFF98(Vector1, Sub_00705944.FProject.FMap.FWorld.FTrackNodes.Sub_007E5FA8);
+ Owner0.Sub_007BFF98(Vector1, Sub_00705944.F4C.FMap.FWorld.FTrackNodes.Sub_007E5FA8);
  Missing:
  ;
 end;
@@ -509,7 +536,7 @@ var
   FrameVector0: TAffineVector;
   Data1: TXGroup;
 begin
- Data1 := Sub_00705944.Sub_007060D8(grhandle);
+ Data1 := GroupOf(grhandle);
  if (Data1 = nil) then goto Missing;
  FrameVector0[0] := x;
  FrameVector0[1] := y;
@@ -529,7 +556,7 @@ var
   Vector1: TAffineVector;
   Vector2: TAffineVector;
 begin
- Owner0 := Sub_00705944.Sub_007060D8(grhandle);
+ Owner0 := GroupOf(grhandle);
  if Owner0 = nil then goto Missing;
  Vector1 := Sub_004A2144(x, y, z);
  Vector2 := Sub_004A2144(dirx, diry, dirz);
@@ -545,7 +572,7 @@ var
   Value0: TXGroup;
   Vector1: TAffineVector;
 begin
- Value0 := Sub_00705944.Sub_007060D8(grhandle);
+ Value0 := GroupOf(grhandle);
  if (Value0 = nil) then goto Missing;
  Vector1[0] := x;
  Vector1[1] := y;
@@ -560,7 +587,7 @@ procedure DScriptGroupSetMinXByHandle(grhandle: Integer;minx: Single); stdcall;
 var
   Obj: TXGroup;
 begin
- Obj := Sub_00705944.Sub_007060D8(grhandle);
+ Obj := GroupOf(grhandle);
  if Obj <> nil then Obj.Sub_007BDE58(minx);
 end;
 
@@ -569,7 +596,7 @@ procedure DScriptGroupSetMinYByHandle(grhandle: Integer;miny: Single); stdcall;
 var
   Obj: TXGroup;
 begin
- Obj := Sub_00705944.Sub_007060D8(grhandle);
+ Obj := GroupOf(grhandle);
  if Obj <> nil then Obj.Sub_007BDE80(miny);
 end;
 
@@ -578,7 +605,7 @@ function DScriptGroupGetCentralPositionXByHandle(grhandle: Integer):Single; stdc
 var
   Obj: TXGroup;
 begin
- Obj := Sub_00705944.Sub_007060D8(grhandle);
+ Obj := GroupOf(grhandle);
  if Obj <> nil then Result := Obj.FPosition[0];
 end;
 
@@ -587,7 +614,7 @@ function DScriptGroupGetCentralPositionYByHandle(grhandle: Integer):Single; stdc
 var
   Obj: TXGroup;
 begin
- Obj := Sub_00705944.Sub_007060D8(grhandle);
+ Obj := GroupOf(grhandle);
  if Obj <> nil then Result := Obj.FPosition[1];
 end;
 
@@ -596,7 +623,7 @@ function DScriptGroupGetCentralPositionZByHandle(grhandle: Integer):Single; stdc
 var
   Obj: TXGroup;
 begin
- Obj := Sub_00705944.Sub_007060D8(grhandle);
+ Obj := GroupOf(grhandle);
  if Obj <> nil then Result := Obj.FPosition[2];
 end;
 
@@ -605,7 +632,7 @@ procedure DScriptGroupSetRandomOffsetByHandle(grhandle: Integer;randomoffset: Bo
 var
   Obj: TXGroup;
 begin
- Obj := Sub_00705944.Sub_007060D8(grhandle);
+ Obj := GroupOf(grhandle);
  if Obj <> nil then Obj.Sub_007BDEF8(randomoffset);
 end;
 
@@ -614,7 +641,7 @@ function DScriptGroupGetRandomOffsetByHandle(grhandle: Integer):Boolean; stdcall
 var
   Obj: TXGroup;
 begin
- Obj := Sub_00705944.Sub_007060D8(grhandle);
+ Obj := GroupOf(grhandle);
  if Obj <> nil then Result := Obj.FRandomOffset;
 end;
 
@@ -623,7 +650,7 @@ procedure DScriptGroupGameObjectsGridSetColumnsByHandle(grhandle: Integer;column
 var
   Obj: TXGroup;
 begin
- Obj := Sub_00705944.Sub_007060D8(grhandle);
+ Obj := GroupOf(grhandle);
  if Obj <> nil then Obj.FGameObjectsGrid.Sub_007C2544(columns);
 end;
 
@@ -633,7 +660,7 @@ label Missing,Branch1;
 var
   Value0: TXGroup;
 begin
- Value0 := Sub_00705944.Sub_007060D8(grhandle);
+ Value0 := GroupOf(grhandle);
  if (Value0 = nil) then goto Missing;
  Result := Value0.FGameObjectsGrid.FField10;
  goto Branch1;
@@ -649,7 +676,7 @@ label Missing,Branch1;
 var
   Value0: TXGroup;
 begin
- Value0 := Sub_00705944.Sub_007060D8(grhandle);
+ Value0 := GroupOf(grhandle);
  if (Value0 = nil) then goto Missing;
  Result := Value0.FGameObjectsGrid.FField18;
  goto Branch1;
@@ -664,7 +691,7 @@ procedure DScriptGroupGameObjectsGridSetGridFormatByHandle(grhandle: Integer;con
 var
   Obj: TXGroup;
 begin
- Obj := Sub_00705944.Sub_007060D8(grhandle);
+ Obj := GroupOf(grhandle);
  if Obj <> nil then Obj.FGameObjectsGrid.Sub_007C255C(Sub_0084710C(gridformat));
 end;
 
@@ -674,7 +701,7 @@ label Missing;
 var
   Owner0: TXGroup;
 begin
- Owner0 := Sub_00705944.Sub_007060D8(grhandle);
+ Owner0 := GroupOf(grhandle);
  if Owner0 = nil then goto Missing;
  Result := Sub_00847144(Owner0.FGameObjectsGrid.FField1C);
  Missing:
@@ -686,7 +713,7 @@ procedure DScriptGroupApplyByHandle(grhandle: Integer); stdcall;
 var
   Obj: TXGroup;
 begin
- Obj := Sub_00705944.Sub_007060D8(grhandle);
+ Obj := GroupOf(grhandle);
  if Obj <> nil then Obj.Sub_007B65FC;
 end;
 
@@ -695,7 +722,7 @@ procedure DScriptGroupGameObjectsGridRebuildByHandle(grhandle: Integer); stdcall
 var
   Obj: TXGroup;
 begin
- Obj := Sub_00705944.Sub_007060D8(grhandle);
+ Obj := GroupOf(grhandle);
  if Obj <> nil then Obj.FGameObjectsGrid.Sub_007C0540;
 end;
 
@@ -704,7 +731,7 @@ procedure DScriptGroupGameObjectsGridRebuildExtByHandle(grhandle: Integer;x: Sin
 var
   Obj: TXGroup;
 begin
- Obj := Sub_00705944.Sub_007060D8(grhandle);
+ Obj := GroupOf(grhandle);
  if Obj <> nil then Obj.FGameObjectsGrid.Sub_007C0FF8(x, y, dirx, diry);
 end;
 
@@ -713,7 +740,7 @@ procedure DScriptGroupGameObjectsGridRebuildExtDefaultByHandle(grhandle: Integer
 var
   Group: TXGroup;
 begin
-  Group := Sub_00705944.Sub_007060D8(grhandle);
+  Group := GroupOf(grhandle);
   if Group <> nil then Group.FGameObjectsGrid.Sub_007C0FF8(0, 0, 0, 0);
 end;
 
@@ -722,7 +749,7 @@ procedure DScriptGroupSetOffsetXByHandle(grhandle: Integer;offsetx: Single); std
 var
   Obj: TXGroup;
 begin
- Obj := Sub_00705944.Sub_007060D8(grhandle);
+ Obj := GroupOf(grhandle);
  if Obj <> nil then Obj.Sub_007BDEA8(offsetx);
 end;
 
@@ -731,7 +758,7 @@ procedure DScriptGroupSetOffsetyByHandle(grhandle: Integer;offsety: Single); std
 var
   Obj: TXGroup;
 begin
- Obj := Sub_00705944.Sub_007060D8(grhandle);
+ Obj := GroupOf(grhandle);
  if Obj <> nil then Obj.Sub_007BDED0(offsety);
 end;
 
@@ -740,7 +767,7 @@ procedure DScriptGroupSetAngleByHandle(grhandle: Integer;angle: Single); stdcall
 var
   Obj: TXGroup;
 begin
- Obj := Sub_00705944.Sub_007060D8(grhandle);
+ Obj := GroupOf(grhandle);
  if Obj <> nil then Obj.Sub_007BDF18(angle);
 end;
 
@@ -749,7 +776,7 @@ function DScriptGroupGetAngleByHandle(grhandle: Integer):Single; stdcall;
 var
   Obj: TXGroup;
 begin
- Obj := Sub_00705944.Sub_007060D8(grhandle);
+ Obj := GroupOf(grhandle);
  if Obj <> nil then Result := Obj.FAngle;
 end;
 
@@ -758,7 +785,7 @@ procedure DScriptGroupSetNearestPointByHandle(grhandle: Integer;nearestpoint: Bo
 var
   Obj: TXGroup;
 begin
- Obj := Sub_00705944.Sub_007060D8(grhandle);
+ Obj := GroupOf(grhandle);
  if Obj <> nil then Obj.FNearestPoint := nearestpoint;
 end;
 
@@ -767,7 +794,7 @@ function DScriptGroupGetNearestPointByHandle(grhandle: Integer):Boolean; stdcall
 var
   Obj: TXGroup;
 begin
- Obj := Sub_00705944.Sub_007060D8(grhandle);
+ Obj := GroupOf(grhandle);
  if Obj <> nil then Result := Obj.FNearestPoint;
 end;
 
@@ -776,7 +803,7 @@ function DScriptGroupGetDirectionXByHandle(grhandle: Integer):Single; stdcall;
 var
   Obj: TXGroup;
 begin
- Obj := Sub_00705944.Sub_007060D8(grhandle);
+ Obj := GroupOf(grhandle);
  if Obj <> nil then Result := Obj.FTargetDirection[0];
 end;
 
@@ -785,7 +812,7 @@ function DScriptGroupGetDirectionYByHandle(grhandle: Integer):Single; stdcall;
 var
   Obj: TXGroup;
 begin
- Obj := Sub_00705944.Sub_007060D8(grhandle);
+ Obj := GroupOf(grhandle);
  if Obj <> nil then Result := Obj.FTargetDirection[1];
 end;
 
@@ -794,7 +821,7 @@ function DScriptGroupGetDirectionZByHandle(grhandle: Integer):Single; stdcall;
 var
   Obj: TXGroup;
 begin
- Obj := Sub_00705944.Sub_007060D8(grhandle);
+ Obj := GroupOf(grhandle);
  if Obj <> nil then Result := Obj.FTargetDirection[2];
 end;
 
@@ -803,7 +830,7 @@ function DScriptGroupGetPermitWidthReflectionByHandle(grhandle: Integer):Boolean
 var
   Obj: TXGroup;
 begin
- Obj := Sub_00705944.Sub_007060D8(grhandle);
+ Obj := GroupOf(grhandle);
  if Obj <> nil then Result := Obj.FPermitWidthReflection;
 end;
 
@@ -812,7 +839,7 @@ function DScriptGroupGetPermitHeightReflectionByHandle(grhandle: Integer):Boolea
 var
   Obj: TXGroup;
 begin
- Obj := Sub_00705944.Sub_007060D8(grhandle);
+ Obj := GroupOf(grhandle);
  if Obj <> nil then Result := Obj.FPermitHeightReflection;
 end;
 
@@ -821,7 +848,7 @@ procedure DScriptGroupSetPermitWidthReflectionByHandle(grhandle: Integer;permitw
 var
   Obj: TXGroup;
 begin
- Obj := Sub_00705944.Sub_007060D8(grhandle);
+ Obj := GroupOf(grhandle);
  if Obj <> nil then Obj.FPermitWidthReflection := permitwidthreflection;
 end;
 
@@ -830,7 +857,7 @@ procedure DScriptGroupSetPermitHeightReflectionByHandle(grhandle: Integer;permit
 var
   Obj: TXGroup;
 begin
- Obj := Sub_00705944.Sub_007060D8(grhandle);
+ Obj := GroupOf(grhandle);
  if Obj <> nil then Obj.FPermitHeightReflection := permitheightreflection;
 end;
 
@@ -839,7 +866,7 @@ function DScriptGroupGetFindPathByHandle(grhandle: Integer):Boolean; stdcall;
 var
   Obj: TXGroup;
 begin
- Obj := Sub_00705944.Sub_007060D8(grhandle);
+ Obj := GroupOf(grhandle);
  if Obj <> nil then Result := Obj.FFindPath else Result := False;
 end;
 
@@ -848,7 +875,7 @@ function DScriptGroupGetDirectPathByHandle(grhandle: Integer):Boolean; stdcall;
 var
   Obj: TXGroup;
 begin
- Obj := Sub_00705944.Sub_007060D8(grhandle);
+ Obj := GroupOf(grhandle);
  if Obj <> nil then Result := Obj.FDirectPath else Result := False;
 end;
 
@@ -857,7 +884,7 @@ function DScriptGroupGetDirectPathColPointCancel(grhandle: Integer):Boolean; std
 var
   Obj: TXGroup;
 begin
- Obj := Sub_00705944.Sub_007060D8(grhandle);
+ Obj := GroupOf(grhandle);
  if Obj <> nil then Result := Obj.FDirectPathColPointCancel else Result := False;
 end;
 
@@ -866,7 +893,7 @@ procedure DScriptGroupSetDirectPathColPointCancel(grhandle: Integer;directpathco
 var
   Obj: TXGroup;
 begin
- Obj := Sub_00705944.Sub_007060D8(grhandle);
+ Obj := GroupOf(grhandle);
  if Obj <> nil then Obj.FDirectPathColPointCancel := directpathcolpointcancel;
 end;
 
@@ -876,7 +903,7 @@ var
   Obj: TXGroup;
   VectorValue: TAffineVector;
 begin
- Obj := Sub_00705944.Sub_007060D8(grhandle);
+ Obj := GroupOf(grhandle);
  if Obj <> nil then begin Obj.Sub_007BE1C0(VectorValue); Result := VectorValue[0]; end;
 end;
 
@@ -886,7 +913,7 @@ var
   Obj: TXGroup;
   VectorValue: TAffineVector;
 begin
- Obj := Sub_00705944.Sub_007060D8(grhandle);
+ Obj := GroupOf(grhandle);
  if Obj <> nil then begin Obj.Sub_007BE1C0(VectorValue); Result := VectorValue[1]; end;
 end;
 
@@ -896,7 +923,7 @@ var
   Obj: TXGroup;
   VectorValue: TAffineVector;
 begin
- Obj := Sub_00705944.Sub_007060D8(grhandle);
+ Obj := GroupOf(grhandle);
  if Obj <> nil then begin Obj.Sub_007BE1C0(VectorValue); Result := VectorValue[2]; end;
 end;
 
@@ -906,7 +933,7 @@ var
   Obj: TXGroup;
   VectorValue: TAffineVector;
 begin
- Obj := Sub_00705944.Sub_007060D8(grhandle);
+ Obj := GroupOf(grhandle);
  if Obj <> nil then begin Obj.Sub_007BE2AC(VectorValue); Result := VectorValue[0]; end;
 end;
 
@@ -916,7 +943,7 @@ var
   Obj: TXGroup;
   VectorValue: TAffineVector;
 begin
- Obj := Sub_00705944.Sub_007060D8(grhandle);
+ Obj := GroupOf(grhandle);
  if Obj <> nil then begin Obj.Sub_007BE2AC(VectorValue); Result := VectorValue[1]; end;
 end;
 
@@ -926,7 +953,7 @@ var
   Obj: TXGroup;
   VectorValue: TAffineVector;
 begin
- Obj := Sub_00705944.Sub_007060D8(grhandle);
+ Obj := GroupOf(grhandle);
  if Obj <> nil then begin Obj.Sub_007BE2AC(VectorValue); Result := VectorValue[2]; end;
 end;
 
@@ -936,7 +963,7 @@ var
   Obj: TXGroup;
   VectorValue: TAffineVector;
 begin
- Obj := Sub_00705944.Sub_007060D8(grhandle);
+ Obj := GroupOf(grhandle);
  if Obj <> nil then begin Obj.Sub_007BE398(VectorValue); Result := VectorValue[0]; end;
 end;
 
@@ -946,7 +973,7 @@ var
   Obj: TXGroup;
   VectorValue: TAffineVector;
 begin
- Obj := Sub_00705944.Sub_007060D8(grhandle);
+ Obj := GroupOf(grhandle);
  if Obj <> nil then begin Obj.Sub_007BE398(VectorValue); Result := VectorValue[1]; end;
 end;
 
@@ -956,7 +983,7 @@ var
   Obj: TXGroup;
   VectorValue: TAffineVector;
 begin
- Obj := Sub_00705944.Sub_007060D8(grhandle);
+ Obj := GroupOf(grhandle);
  if Obj <> nil then begin Obj.Sub_007BE398(VectorValue); Result := VectorValue[2]; end;
 end;
 
@@ -966,7 +993,7 @@ var
   Obj: TXGroup;
   VectorValue: TAffineVector;
 begin
- Obj := Sub_00705944.Sub_007060D8(grhandle);
+ Obj := GroupOf(grhandle);
  if Obj <> nil then begin Obj.Sub_007BE484(VectorValue); Result := VectorValue[0]; end;
 end;
 
@@ -976,7 +1003,7 @@ var
   Obj: TXGroup;
   VectorValue: TAffineVector;
 begin
- Obj := Sub_00705944.Sub_007060D8(grhandle);
+ Obj := GroupOf(grhandle);
  if Obj <> nil then begin Obj.Sub_007BE484(VectorValue); Result := VectorValue[1]; end;
 end;
 
@@ -986,7 +1013,7 @@ var
   Obj: TXGroup;
   VectorValue: TAffineVector;
 begin
- Obj := Sub_00705944.Sub_007060D8(grhandle);
+ Obj := GroupOf(grhandle);
  if Obj <> nil then begin Obj.Sub_007BE484(VectorValue); Result := VectorValue[2]; end;
 end;
 
@@ -995,7 +1022,7 @@ function DScriptGroupGetRadiusByHandle(grhandle: Integer):Single; stdcall;
 var
   Obj: TXGroup;
 begin
- Obj := Sub_00705944.Sub_007060D8(grhandle);
+ Obj := GroupOf(grhandle);
  if Obj <> nil then Result := Obj.Sub_007BFC9C;
 end;
 
@@ -1004,7 +1031,7 @@ function DScriptGroupGetPositionXByHandle(grhandle: Integer):Single; stdcall;
 var
   Obj: TXGroup;
 begin
- Obj := Sub_00705944.Sub_007060D8(grhandle);
+ Obj := GroupOf(grhandle);
  if Obj <> nil then Result := Obj.FTargetPosition[0] else Result := 0.0;
 end;
 
@@ -1013,7 +1040,7 @@ function DScriptGroupGetPositionYByHandle(grhandle: Integer):Single; stdcall;
 var
   Obj: TXGroup;
 begin
- Obj := Sub_00705944.Sub_007060D8(grhandle);
+ Obj := GroupOf(grhandle);
  if Obj <> nil then Result := Obj.FTargetPosition[1] else Result := 0.0;
 end;
 
@@ -1022,7 +1049,7 @@ function DScriptGroupGetPositionZByHandle(grhandle: Integer):Single; stdcall;
 var
   Obj: TXGroup;
 begin
- Obj := Sub_00705944.Sub_007060D8(grhandle);
+ Obj := GroupOf(grhandle);
  if Obj <> nil then Result := Obj.FTargetPosition[2] else Result := 0.0;
 end;
 
@@ -1031,7 +1058,7 @@ procedure DScriptGroupCalcCentralPositionByHandle(grhandle: Integer); stdcall;
 var
   Obj: TXGroup;
 begin
- Obj := Sub_00705944.Sub_007060D8(grhandle);
+ Obj := GroupOf(grhandle);
  if Obj <> nil then Obj.Sub_007B39F0;
 end;
 
@@ -1040,7 +1067,7 @@ procedure DScriptGroupGameObjectsGridSetNeedDefragmantationByHandle(grhandle: In
 var
   Obj: TXGroup;
 begin
- Obj := Sub_00705944.Sub_007060D8(grhandle);
+ Obj := GroupOf(grhandle);
  if Obj <> nil then Obj.FGameObjectsGrid.FField0529 := needdefragmentation;
 end;
 
@@ -1049,7 +1076,7 @@ function DScriptGroupGameObjectsGridGetNeedDefragmantationByHandle(grhandle: Int
 var
   Obj: TXGroup;
 begin
- Obj := Sub_00705944.Sub_007060D8(grhandle);
+ Obj := GroupOf(grhandle);
  if Obj <> nil then Result := Obj.FGameObjectsGrid.FField0529;
 end;
 
@@ -1058,7 +1085,7 @@ function DScriptGroupGetAbsoluteHeightByHandle(grhandle: Integer):Single; stdcal
 var
   Obj: TXGroup;
 begin
- Obj := Sub_00705944.Sub_007060D8(grhandle);
+ Obj := GroupOf(grhandle);
  if Obj <> nil then Result := Obj.Sub_007BEAC4;
 end;
 
@@ -1067,7 +1094,7 @@ function DScriptGroupGetAbsoluteWidthByHandle(grhandle: Integer):Single; stdcall
 var
   Obj: TXGroup;
 begin
- Obj := Sub_00705944.Sub_007060D8(grhandle);
+ Obj := GroupOf(grhandle);
  if Obj <> nil then Result := Obj.Sub_007BEAEC;
 end;
 
@@ -1078,8 +1105,8 @@ var
   Owner0: TXGroup;
   Value1: TXGroup;
 begin
- Owner0 := Sub_00705944.Sub_007060D8(grhandle);
- Value1 := Sub_00705944.Sub_007060D8(grhandletarget);
+ Owner0 := GroupOf(grhandle);
+ Value1 := GroupOf(grhandletarget);
  if Owner0 = nil then goto Missing;
  if (Value1 = nil) then goto Missing;
  Result := Owner0.Sub_007BEB40(Value1);
@@ -1097,8 +1124,8 @@ var
   Owner0: TXGroup;
   Value1: TXGroup;
 begin
- Owner0 := Sub_00705944.Sub_007060D8(grhandle);
- Value1 := Sub_00705944.Sub_007060D8(grhandletarget);
+ Owner0 := GroupOf(grhandle);
+ Value1 := GroupOf(grhandletarget);
  if Owner0 = nil then goto Missing;
  Owner0.Sub_007B4578(Value1);
  Missing:
@@ -1111,16 +1138,16 @@ var
   Group: TXGroup;
   Value: Boolean;
 begin
-  Group := Sub_00705944.Sub_007060D8(grhandle);
+  Group := GroupOf(grhandle);
   Value := picked;
   if (Group <> nil) and (Value <> Group.FPicked) then
   begin
     Group.SetPicked(Value);
-    if Sub_00705944.FProject.FField74 = 2 then
+    if Ord(Sub_00705944.F4C.FMode) = 2 then
       if Value then
-        Sub_00705944.FProject.FGameManager.FPickedObjects.Sub_VMT04(Group)
+        Sub_00705944.F4C.FGameManager.FPickedObjects.Sub_0075DFE4(Group)
       else
-        Sub_00705944.FProject.FGameManager.FPickedObjects.Sub_VMT08(Group);
+        Sub_00705944.F4C.FGameManager.FPickedObjects.Sub_0075E054(Group);
   end;
 end;
 
@@ -1129,7 +1156,7 @@ function DScriptGroupGetPickedByHandle(grhandle: Integer):Boolean; stdcall;
 var
   Obj: TXGroup;
 begin
- Obj := Sub_00705944.Sub_007060D8(grhandle);
+ Obj := GroupOf(grhandle);
  if Obj <> nil then Result := Obj.FPicked else Result := False;
 end;
 
@@ -1139,8 +1166,8 @@ var
   Group: TXGroup;
   Obj: TXGameObject;
 begin
-  Group := Sub_00705944.Sub_007060D8(grhandle);
-  Obj := Sub_00705944.Sub_00706090(gohandle);
+  Group := GroupOf(grhandle);
+  Obj := GameObjectOf(gohandle);
   Result := False;
   if (Group <> nil) and (Obj <> nil) then Result := Group.FGameObjectsGrid.Sub_007C2050(Obj, index);
 end;
@@ -1151,8 +1178,8 @@ var
   Group: TXGroup;
   Obj: TXGameObject;
 begin
-  Group := Sub_00705944.Sub_007060D8(grhandle);
-  Obj := Sub_00705944.Sub_00706090(gohandle);
+  Group := GroupOf(grhandle);
+  Obj := GameObjectOf(gohandle);
   Result := False;
   if (Group <> nil) and (Obj <> nil) then Result := Group.FGameObjectsGrid.Sub_007C20F0(Obj, index);
 end;
@@ -1162,7 +1189,7 @@ function DScriptGetGroupGameObjectHandleByGridColRow(grhandle: Integer; col: Int
 var
   Group: TXGroup;
 begin
-  Group := Sub_00705944.Sub_007060D8(grhandle);
+  Group := GroupOf(grhandle);
   if Group <> nil then Result := HandleOf(Group.FGameObjectsGrid.Sub_007C126C(row, col)) else Result := 0;
 end;
 
@@ -1171,7 +1198,7 @@ function DScriptGetGroupGameObjectHandleByGridColRowNearest(grhandle: Integer; c
 var
   Group: TXGroup;
 begin
-  Group := Sub_00705944.Sub_007060D8(grhandle);
+  Group := GroupOf(grhandle);
   if Group <> nil then
     Result := HandleOf(Group.FGameObjectsGrid.Sub_007C1290(row, col, rownearest, colnearest))
   else
@@ -1183,7 +1210,7 @@ procedure DScriptGroupApplyExtByHandle(grhandle: Integer); stdcall;
 var
   Obj: TXGroup;
 begin
- Obj := Sub_00705944.Sub_007060D8(grhandle);
+ Obj := GroupOf(grhandle);
  if Obj <> nil then Obj.Sub_007B7264;
 end;
 
@@ -1192,7 +1219,7 @@ function DScriptGroupGameObjectsGridGetIsDefragmentationNeededByHandle(grhandle:
 var
   Obj: TXGroup;
 begin
- Obj := Sub_00705944.Sub_007060D8(grhandle);
+ Obj := GroupOf(grhandle);
  if Obj <> nil then Result := Obj.FGameObjectsGrid.Sub_007C16DC else Result := False;
 end;
 
@@ -1202,7 +1229,7 @@ var
   Obj: TXGroup;
   VectorValue: TAffineVector;
 begin
- Obj := Sub_00705944.Sub_007060D8(grhandle);
+ Obj := GroupOf(grhandle);
  if Obj <> nil then begin Obj.Sub_007B40C4(VectorValue); Result := VectorValue[0]; end else Result := 0.0;
 end;
 
@@ -1212,7 +1239,7 @@ var
   Obj: TXGroup;
   VectorValue: TAffineVector;
 begin
- Obj := Sub_00705944.Sub_007060D8(grhandle);
+ Obj := GroupOf(grhandle);
  if Obj <> nil then begin Obj.Sub_007B40C4(VectorValue); Result := VectorValue[2]; end else Result := 0.0;
 end;
 
@@ -1222,7 +1249,7 @@ var
   Obj: TXGroup;
   VectorValue: TAffineVector;
 begin
- Obj := Sub_00705944.Sub_007060D8(grhandle);
+ Obj := GroupOf(grhandle);
  if Obj <> nil then begin Obj.Sub_007B4218(VectorValue); Result := VectorValue[0]; end else Result := 0.0;
 end;
 
@@ -1232,7 +1259,7 @@ var
   Obj: TXGroup;
   VectorValue: TAffineVector;
 begin
- Obj := Sub_00705944.Sub_007060D8(grhandle);
+ Obj := GroupOf(grhandle);
  if Obj <> nil then begin Obj.Sub_007B4218(VectorValue); Result := VectorValue[2]; end else Result := 0.0;
 end;
 
@@ -1241,7 +1268,7 @@ procedure DScriptGroupFastCalcCentralPositionByHandle(grhandle: Integer); stdcal
 var
   Obj: TXGroup;
 begin
- Obj := Sub_00705944.Sub_007060D8(grhandle);
+ Obj := GroupOf(grhandle);
  if Obj <> nil then Obj.Sub_007B3C28;
 end;
 
@@ -1253,8 +1280,8 @@ var
   Owner1: TXGroup;
 begin
  Result := False;
- Owner0 := Sub_00705944.Sub_007060D8(grhandle);
- Owner1 := Sub_00705944.Sub_007060D8(enemygrhandle);
+ Owner0 := GroupOf(grhandle);
+ Owner1 := GroupOf(enemygrhandle);
  if Owner0 = nil then goto Missing;
  if Owner1 = nil then goto Missing;
  Result := TXPlayer(Owner0.Sub_007B049C).Sub_0078EBD8(TXPlayer(Owner1.Sub_007B049C));
@@ -1267,7 +1294,7 @@ function DScriptGetGroupIntValueByHandle(grhandle: Integer;const key: AnsiString
 var
   Obj: TXGroup;
 begin
- Obj := Sub_00705944.Sub_007060D8(grhandle);
+ Obj := GroupOf(grhandle);
  if Obj <> nil then Result := Obj.FStateMachine.Sub_0086409C(key) else Result := 0;
 end;
 
@@ -1276,7 +1303,7 @@ procedure DScriptSetGroupIntValueByHandle(grhandle: Integer;const key: AnsiStrin
 var
   Obj: TXGroup;
 begin
- Obj := Sub_00705944.Sub_007060D8(grhandle);
+ Obj := GroupOf(grhandle);
  if Obj <> nil then Obj.FStateMachine.Sub_008640F4(key, value);
 end;
 
@@ -1286,7 +1313,7 @@ label Missing;
 var
   Owner0: TXGroup;
 begin
- Owner0 := Sub_00705944.Sub_007060D8(grhandle);
+ Owner0 := GroupOf(grhandle);
  if Owner0 = nil then goto Missing;
  Owner0.FStateTargetPosition.Sub_00890D34(0, x);
  Owner0.FStateTargetPosition.Sub_00890D34(1, y);
@@ -1300,7 +1327,7 @@ function DScriptGetGroupFloatValueByHandle(grhandle: Integer;const key: AnsiStri
 var
   Obj: TXGroup;
 begin
- Obj := Sub_00705944.Sub_007060D8(grhandle);
+ Obj := GroupOf(grhandle);
  if Obj <> nil then Result := Obj.FStateMachine.Sub_00863FDC(key) else Result := 0.0;
 end;
 
@@ -1309,7 +1336,7 @@ procedure DScriptSetGroupFloatValueByHandle(grhandle: Integer;const key: AnsiStr
 var
   Obj: TXGroup;
 begin
- Obj := Sub_00705944.Sub_007060D8(grhandle);
+ Obj := GroupOf(grhandle);
  if Obj <> nil then Obj.FStateMachine.Sub_00864040(key, value);
 end;
 
@@ -1318,7 +1345,7 @@ function DScriptGetGroupCountNearestObjectsByHandle(grhandle: Integer):Integer; 
 var
   Obj: TXGroup;
 begin
- Obj := Sub_00705944.Sub_007060D8(grhandle);
+ Obj := GroupOf(grhandle);
  if Obj <> nil then Result := Obj.Sub_007BDF54 else Result := 0;
 end;
 
@@ -1327,7 +1354,7 @@ procedure DScriptGroupClearNearestObjectsByHandle(grhandle: Integer); stdcall;
 var
   Obj: TXGroup;
 begin
- Obj := Sub_00705944.Sub_007060D8(grhandle);
+ Obj := GroupOf(grhandle);
  if Obj <> nil then Obj.Sub_007BDF60;
 end;
 
@@ -1336,7 +1363,7 @@ procedure DScriptGroupGetNearestObjectsInAreaByHandle(grhandle: Integer;x: Singl
 var
   Obj: TXGroup;
 begin
- Obj := Sub_00705944.Sub_007060D8(grhandle);
+ Obj := GroupOf(grhandle);
  if Obj <> nil then Obj.Sub_007BDF6C(x, y, width, height);
 end;
 
@@ -1345,7 +1372,7 @@ function DScriptGetGroupNearestObjectsByHandle(grhandle: Integer; index: Integer
 var
   Group: TXGroup;
 begin
-  Group := Sub_00705944.Sub_007060D8(grhandle);
+  Group := GroupOf(grhandle);
   if Group <> nil then Result := HandleOf(Group.Sub_007BDF28(index)) else Result := 0;
 end;
 
@@ -1356,7 +1383,7 @@ var
   Owner0: TXGroup;
   Vector1: TAffineVector;
 begin
- Owner0 := Sub_00705944.Sub_007060D8(grhandle);
+ Owner0 := GroupOf(grhandle);
  if Owner0 <> nil then begin
  Vector1 := Sub_00510464(angle);
  Owner0.FTargetDirection[0] := Vector1[0];
@@ -1372,7 +1399,7 @@ function DScriptGetAngleViaDirectionByHandle(grhandle: Integer):Single; stdcall;
 var
   Obj: TXGroup;
 begin
- Obj := Sub_00705944.Sub_007060D8(grhandle);
+ Obj := GroupOf(grhandle);
  if Obj <> nil then Result := Obj.Sub_007B45D0 else Result := 0.0;
 end;
 
@@ -1381,7 +1408,7 @@ function DScriptGetInvertAngleViaDirectionByHandle(grhandle: Integer):Single; st
 var
   Obj: TXGroup;
 begin
- Obj := Sub_00705944.Sub_007060D8(grhandle);
+ Obj := GroupOf(grhandle);
  if Obj <> nil then Result := Obj.Sub_007B4644 else Result := 180.0;
 end;
 
@@ -1390,7 +1417,7 @@ function DScriptGroupGameObjectsGridGetCountNullCellsHandle(grhandle: Integer): 
 var
   Group: TXGroup;
 begin
-  Group := Sub_00705944.Sub_007060D8(grhandle);
+  Group := GroupOf(grhandle);
   if Group <> nil then Result := Group.Sub_007B1F4C - Group.FGameObjectsGrid.FField0C else Result := 0;
 end;
 
@@ -1400,7 +1427,7 @@ var
   Obj: TXGameObject;
   P: TSmallPoint;
 begin
-  Obj := Sub_00705944.Sub_00706090(gohandle);
+  Obj := GameObjectOf(gohandle);
   if (Obj <> nil) and (Obj.FGroup <> nil) then
   begin
     P := TXGroup(Obj.FGroup).FGameObjectsGrid.Sub_007C2190(Obj);
@@ -1422,7 +1449,7 @@ var
   Obj: TXGameObject;
   Group: TXGroup;
 begin
-  Obj := Sub_00705944.Sub_00706090(gohandle);
+  Obj := GameObjectOf(gohandle);
   if (Obj <> nil) and (Obj.FGroup <> nil) then
   begin
     Group := TXGroup(Obj.FGroup);
@@ -1437,7 +1464,7 @@ procedure DScriptGroupGameObjectsGridDefragmantationByHandle(grhandle: Integer);
 var
   Obj: TXGroup;
 begin
- Obj := Sub_00705944.Sub_007060D8(grhandle);
+ Obj := GroupOf(grhandle);
  if Obj <> nil then Obj.FGameObjectsGrid.Sub_007C1998;
 end;
 
@@ -1446,7 +1473,7 @@ function DScriptGroupGameObjectsGridGetIsDefragmentationNeededHByHandle(grhandle
 var
   Obj: TXGroup;
 begin
- Obj := Sub_00705944.Sub_007060D8(grhandle);
+ Obj := GroupOf(grhandle);
  if Obj <> nil then Result := Obj.FGameObjectsGrid.Sub_007C17B4 else Result := False;
 end;
 
@@ -1455,7 +1482,7 @@ procedure DScriptGroupGameObjectsGridDefragmantationHByHandle(grhandle: Integer)
 var
   Obj: TXGroup;
 begin
- Obj := Sub_00705944.Sub_007060D8(grhandle);
+ Obj := GroupOf(grhandle);
  if Obj <> nil then Obj.FGameObjectsGrid.Sub_007C1BD8;
 end;
 
@@ -1464,7 +1491,7 @@ procedure DScriptSetGroupMakeCollectingPointsByHandle(grhandle: Integer;makecoll
 var
   Obj: TXGroup;
 begin
- Obj := Sub_00705944.Sub_007060D8(grhandle);
+ Obj := GroupOf(grhandle);
  if Obj <> nil then Obj.FMakeCollectingPoints := makecollectingpoints;
 end;
 
@@ -1473,7 +1500,7 @@ function DScriptGetGroupMakeCollectingPointsByHandle(grhandle: Integer):Boolean;
 var
   Obj: TXGroup;
 begin
- Obj := Sub_00705944.Sub_007060D8(grhandle);
+ Obj := GroupOf(grhandle);
  if Obj <> nil then Result := Obj.FMakeCollectingPoints;
 end;
 
@@ -1482,7 +1509,7 @@ procedure DScriptSetGroupCollectingPointsMinAngleByHandle(grhandle: Integer;amin
 var
   Obj: TXGroup;
 begin
- Obj := Sub_00705944.Sub_007060D8(grhandle);
+ Obj := GroupOf(grhandle);
  if Obj <> nil then Obj.FCollectingPointsMinAngle := aminangle;
 end;
 
@@ -1491,7 +1518,7 @@ function DScriptGetGroupCollectingPointsMinAngleByHandle(grhandle: Integer):Sing
 var
   Obj: TXGroup;
 begin
- Obj := Sub_00705944.Sub_007060D8(grhandle);
+ Obj := GroupOf(grhandle);
  if Obj <> nil then Result := Obj.FCollectingPointsMinAngle;
 end;
 
@@ -1500,7 +1527,7 @@ procedure DScriptSetGroupSmoothPointsStartByHandle(grhandle: Integer;smoothpoint
 var
   Obj: TXGroup;
 begin
- Obj := Sub_00705944.Sub_007060D8(grhandle);
+ Obj := GroupOf(grhandle);
  if Obj <> nil then Obj.FSmoothPointsStart := smoothpointsstart;
 end;
 
@@ -1509,7 +1536,7 @@ function DScriptGetGroupSmoothPointsStartByHandle(grhandle: Integer):Boolean; st
 var
   Obj: TXGroup;
 begin
- Obj := Sub_00705944.Sub_007060D8(grhandle);
+ Obj := GroupOf(grhandle);
  if Obj <> nil then Result := Obj.FSmoothPointsStart;
 end;
 
@@ -1518,7 +1545,7 @@ procedure DScriptSetGroupSmoothPointsEndByHandle(grhandle: Integer;smoothpointse
 var
   Obj: TXGroup;
 begin
- Obj := Sub_00705944.Sub_007060D8(grhandle);
+ Obj := GroupOf(grhandle);
  if Obj <> nil then Obj.FSmoothPointsEnd := smoothpointsend;
 end;
 
@@ -1527,7 +1554,7 @@ function DScriptGetGroupSmoothPointsEndByHandle(grhandle: Integer):Boolean; stdc
 var
   Obj: TXGroup;
 begin
- Obj := Sub_00705944.Sub_007060D8(grhandle);
+ Obj := GroupOf(grhandle);
  if Obj <> nil then Result := Obj.FSmoothPointsEnd;
 end;
 
@@ -1536,7 +1563,7 @@ procedure DScriptSetGroupUseArrowAngleByHandle(grhandle: Integer;usearrowangle: 
 var
   Obj: TXGroup;
 begin
- Obj := Sub_00705944.Sub_007060D8(grhandle);
+ Obj := GroupOf(grhandle);
  if Obj <> nil then Obj.FUseArrowAngle := usearrowangle;
 end;
 
@@ -1545,7 +1572,7 @@ function DScriptGetGroupUseArrowAngleByHandle(grhandle: Integer):Boolean; stdcal
 var
   Obj: TXGroup;
 begin
- Obj := Sub_00705944.Sub_007060D8(grhandle);
+ Obj := GroupOf(grhandle);
  if Obj <> nil then Result := Obj.FUseArrowAngle;
 end;
 
@@ -1554,7 +1581,7 @@ procedure DScriptSetGroupStretchFactorByHandle(grhandle: Integer;stretchfactor: 
 var
   Obj: TXGroup;
 begin
- Obj := Sub_00705944.Sub_007060D8(grhandle);
+ Obj := GroupOf(grhandle);
  if Obj <> nil then Obj.FStretchFactor := stretchfactor;
 end;
 
@@ -1563,7 +1590,7 @@ function DScriptGetGroupStretchFactorByHandle(grhandle: Integer):Single; stdcall
 var
   Obj: TXGroup;
 begin
- Obj := Sub_00705944.Sub_007060D8(grhandle);
+ Obj := GroupOf(grhandle);
  if Obj <> nil then Result := Obj.FStretchFactor;
 end;
 
@@ -1572,7 +1599,7 @@ procedure DScriptSetGroupCollisionPriorityByHandle(grhandle: Integer;collisionpr
 var
   Obj: TXGroup;
 begin
- Obj := Sub_00705944.Sub_007060D8(grhandle);
+ Obj := GroupOf(grhandle);
  if Obj <> nil then Obj.FCollisionInterface.FPriority := collisionpriority;
 end;
 
@@ -1581,7 +1608,7 @@ function DScriptGetGroupCollisionPriorityByHandle(grhandle: Integer):Integer; st
 var
   Obj: TXGroup;
 begin
- Obj := Sub_00705944.Sub_007060D8(grhandle);
+ Obj := GroupOf(grhandle);
  if Obj <> nil then Result := Obj.FCollisionInterface.FPriority;
 end;
 
@@ -1590,7 +1617,7 @@ procedure DScriptSetGroupTestPriorityOptionByHandle(grhandle: Integer; tpo: Ansi
 var
   Group: TXGroup;
 begin
-  Group := Sub_00705944.Sub_007060D8(grhandle);
+  Group := GroupOf(grhandle);
   if Group <> nil then
     Group.FCollisionInterface.FTestPriorityOption := TXCollisionTestPriorityOption(
       Sub_00895358(CollisionTestPriorityOptionNames, tpo, Ord(Group.FCollisionInterface.FTestPriorityOption)));
@@ -1601,7 +1628,7 @@ function DScriptGetGroupTestPriorityOptionByHandle(grhandle: Integer): AnsiStrin
 var
   Group: TXGroup;
 begin
-  Group := Sub_00705944.Sub_007060D8(grhandle);
+  Group := GroupOf(grhandle);
   if Group <> nil then
     Result := CollisionTestPriorityOptionNames[Group.FCollisionInterface.FTestPriorityOption]
   else
@@ -1614,7 +1641,7 @@ var
   Group: TXGroup;
   V, R: TAffineVector;
 begin
-  Group := Sub_00705944.Sub_007060D8(grhandle);
+  Group := GroupOf(grhandle);
   if Group <> nil then
   begin
     V := Sub_004A2144(x, 0, y);
@@ -1638,7 +1665,7 @@ var
   Owner1: TObject;
   Value2: Byte;
 begin
- Owner0 := Sub_00705944.Sub_007060D8(grhandle);
+ Owner0 := GroupOf(grhandle);
  if Owner0 <> nil then begin
  Owner1 := Owner0.FStateTargetObject;
  Value2 := Byte(Owner1 is TXGroup);
@@ -1664,15 +1691,15 @@ var
   Value2: TXGroup;
   Value3: TXGameObject;
 begin
- Owner0 := Sub_00705944.Sub_007060D8(grhandle);
+ Owner0 := GroupOf(grhandle);
  if Owner0 <> nil then begin
  Value1 := stohandle;
- Value2 := Sub_00705944.Sub_007060D8(Value1);
+ Value2 := GroupOf(Value1);
  if (Value2 = nil) then goto Missing;
  Owner0.Sub_007B1F54(Value2);
  goto Branch2;
  Missing:
- Value3 := Sub_00705944.Sub_00706090(Value1);
+ Value3 := GameObjectOf(Value1);
  if (Value3 = nil) then goto Branch1;
  Owner0.Sub_007B1F54(TObject(PtrInt(Value1)));
  goto Branch2;
@@ -1689,7 +1716,7 @@ var
   Group: TXGroup;
   Target: TObject;
 begin
-  Group := Sub_00705944.Sub_007060D8(grhandle);
+  Group := GroupOf(grhandle);
   if Group <> nil then
   begin
     Target := Group.FStateTargetObject;
@@ -1706,7 +1733,7 @@ function DScriptGetGroupSTArrowAngleByHandle(grhandle: Integer):Single; stdcall;
 var
   Obj: TXGroup;
 begin
- Obj := Sub_00705944.Sub_007060D8(grhandle);
+ Obj := GroupOf(grhandle);
  if Obj <> nil then Result := Obj.FStateTargetAngle else Result := 0.0;
 end;
 
@@ -1715,7 +1742,7 @@ procedure DScriptSetGroupSTArrowAngleByHandle(grhandle: Integer;angle: Single); 
 var
   Obj: TXGroup;
 begin
- Obj := Sub_00705944.Sub_007060D8(grhandle);
+ Obj := GroupOf(grhandle);
  if Obj <> nil then Obj.Sub_007BFD1C(angle);
 end;
 
@@ -1725,7 +1752,7 @@ label Missing,Branch1;
 var
   Value0: TXGroup;
 begin
- Value0 := Sub_00705944.Sub_007060D8(grhandle);
+ Value0 := GroupOf(grhandle);
  if (Value0 = nil) then goto Missing;
  Result := Value0.FCollectingCount;
  goto Branch1;
@@ -1740,7 +1767,7 @@ procedure DScriptSetGroupPriorityByHandle(priority: Integer;grhandle: Integer); 
 var
   Obj: TXGroup;
 begin
- Obj := Sub_00705944.Sub_007060D8(grhandle);
+ Obj := GroupOf(grhandle);
  if Obj <> nil then Obj.Fpriority := priority;
 end;
 
@@ -1749,7 +1776,7 @@ function DScriptGetGroupPriorityByHandle(grhandle: Integer):Integer; stdcall;
 var
   Obj: TXGroup;
 begin
- Obj := Sub_00705944.Sub_007060D8(grhandle);
+ Obj := GroupOf(grhandle);
  if Obj <> nil then Result := Obj.Fpriority else Result := 0;
 end;
 
@@ -1758,7 +1785,7 @@ procedure DScriptSetGroupCircularByHandle(grhandle: Integer;circular: Boolean); 
 var
   Obj: TXGroup;
 begin
- Obj := Sub_00705944.Sub_007060D8(grhandle);
+ Obj := GroupOf(grhandle);
  if Obj <> nil then Obj.FCircular := circular;
 end;
 
@@ -1767,7 +1794,7 @@ function DScriptGetGroupCircularByHandle(grhandle: Integer):Boolean; stdcall;
 var
   Obj: TXGroup;
 begin
- Obj := Sub_00705944.Sub_007060D8(grhandle);
+ Obj := GroupOf(grhandle);
  if Obj <> nil then Result := Obj.FCircular else Result := False;
 end;
 
@@ -1776,7 +1803,7 @@ function DScriptGetGroupCircularBuildedByHandle(grhandle: Integer):Boolean; stdc
 var
   Obj: TXGroup;
 begin
- Obj := Sub_00705944.Sub_007060D8(grhandle);
+ Obj := GroupOf(grhandle);
  if Obj <> nil then Result := Obj.FCircularBuilded else Result := False;
 end;
 
@@ -1785,7 +1812,7 @@ function DScriptGetGroupBaseReflectedByHandle(grhandle: Integer):Boolean; stdcal
 var
   Obj: TXGroup;
 begin
- Obj := Sub_00705944.Sub_007060D8(grhandle);
+ Obj := GroupOf(grhandle);
  if Obj <> nil then Result := Obj.FBaseReflect else Result := False;
 end;
 
@@ -1794,7 +1821,7 @@ function DScriptGetGroupFinalReflectedByHandle(grhandle: Integer):Boolean; stdca
 var
   Obj: TXGroup;
 begin
- Obj := Sub_00705944.Sub_007060D8(grhandle);
+ Obj := GroupOf(grhandle);
  if Obj <> nil then Result := Obj.FFinalReflect else Result := False;
 end;
 
@@ -1804,7 +1831,7 @@ label Missing,Branch1;
 var
   Value0: TXGroup;
 begin
- Value0 := Sub_00705944.Sub_007060D8(grhandle);
+ Value0 := GroupOf(grhandle);
  if (Value0 = nil) then goto Missing;
  Result := Value0.FTag;
  goto Branch1;
@@ -1819,7 +1846,7 @@ procedure DScriptSetGroupTagByHandle(grhandle: Integer;tag: Integer); stdcall;
 var
   Obj: TXGroup;
 begin
- Obj := Sub_00705944.Sub_007060D8(grhandle);
+ Obj := GroupOf(grhandle);
  if Obj <> nil then Obj.FTag := tag;
 end;
 
@@ -1828,8 +1855,8 @@ function DScriptGetGroupRelativeQuarterExtByHandle(grhandle1: Integer; grhandle2
 var
   Group1, Group2: TXGroup;
 begin
-  Group1 := Sub_00705944.Sub_007060D8(grhandle1);
-  Group2 := Sub_00705944.Sub_007060D8(grhandle2);
+  Group1 := GroupOf(grhandle1);
+  Group2 := GroupOf(grhandle2);
   if (Group1 <> nil) and (Group2 <> nil) then Result := Group1.Sub_007BF904(Group2, fov) and $7F else Result := 0;
 end;
 
@@ -1838,7 +1865,7 @@ function DScriptGetGroupRelativeQuarterPointExtByHandle(grhandle: Integer; x: Si
 var
   Group: TXGroup;
 begin
-  Group := Sub_00705944.Sub_007060D8(grhandle);
+  Group := GroupOf(grhandle);
   if Group <> nil then Result := Group.Sub_007BF7F0(x, y, fov) and $7F else Result := 0;
 end;
 
@@ -1847,7 +1874,7 @@ function DScriptGetGroupPlayerHandleByHandle(grhandle: Integer): Integer; stdcal
 var
   Group: TXGroup;
 begin
-  Group := Sub_00705944.Sub_007060D8(grhandle);
+  Group := GroupOf(grhandle);
   if Group <> nil then Result := HandleOf(Group.Sub_007B049C) else Result := 0;
 end;
 
@@ -1856,7 +1883,7 @@ function DScriptGetGroupBoolValueByHandle(grhandle: Integer;const key: AnsiStrin
 var
   Obj: TXGroup;
 begin
- Obj := Sub_00705944.Sub_007060D8(grhandle);
+ Obj := GroupOf(grhandle);
  if Obj <> nil then Result := Obj.FStateMachine.Sub_0086414C(key) else Result := False;
 end;
 
@@ -1865,7 +1892,7 @@ procedure DScriptSetGroupBoolValueByHandle(grhandle: Integer;const key: AnsiStri
 var
   Obj: TXGroup;
 begin
- Obj := Sub_00705944.Sub_007060D8(grhandle);
+ Obj := GroupOf(grhandle);
  if Obj <> nil then Obj.FStateMachine.Sub_008641D8(key, value);
 end;
 
@@ -1874,7 +1901,7 @@ procedure DScriptSetGroupValueIndByHandle(grhandle: Integer;index: Integer;const
 var
   Obj: TXGroup;
 begin
- Obj := Sub_00705944.Sub_007060D8(grhandle);
+ Obj := GroupOf(grhandle);
  if Obj <> nil then Obj.FStateMachine.Sub_0086422C(index, value);
 end;
 
@@ -1884,7 +1911,7 @@ label Missing;
 var
   Owner0: TXGroup;
 begin
- Owner0 := Sub_00705944.Sub_007060D8(grhandle);
+ Owner0 := GroupOf(grhandle);
  if Owner0 = nil then goto Missing;
  Result := Owner0.FStateMachine.Sub_00864210(index);
  Missing:
@@ -1896,7 +1923,7 @@ function DScriptGetGroupIntValueIndByHandle(grhandle: Integer;index: Integer):In
 var
   Obj: TXGroup;
 begin
- Obj := Sub_00705944.Sub_007060D8(grhandle);
+ Obj := GroupOf(grhandle);
  if Obj <> nil then Result := Obj.FStateMachine.Sub_008642F8(index) else Result := 0;
 end;
 
@@ -1905,7 +1932,7 @@ procedure DScriptSetGroupIntValueIndByHandle(grhandle: Integer;index: Integer;va
 var
   Obj: TXGroup;
 begin
- Obj := Sub_00705944.Sub_007060D8(grhandle);
+ Obj := GroupOf(grhandle);
  if Obj <> nil then Obj.FStateMachine.Sub_00864350(index, value);
 end;
 
@@ -1914,7 +1941,7 @@ function DScriptGetGroupFloatValueIndByHandle(grhandle: Integer;index: Integer):
 var
   Obj: TXGroup;
 begin
- Obj := Sub_00705944.Sub_007060D8(grhandle);
+ Obj := GroupOf(grhandle);
  if Obj <> nil then Result := Obj.FStateMachine.Sub_00864238(index);
 end;
 
@@ -1923,7 +1950,7 @@ procedure DScriptSetGroupFloatValueIndByHandle(grhandle: Integer;index: Integer;
 var
   Obj: TXGroup;
 begin
- Obj := Sub_00705944.Sub_007060D8(grhandle);
+ Obj := GroupOf(grhandle);
  if Obj <> nil then Obj.FStateMachine.Sub_0086429C(index, value);
 end;
 
@@ -1934,7 +1961,7 @@ var
   Value0: TXGroup;
   Value1: Boolean;
 begin
- Value0 := Sub_00705944.Sub_007060D8(grhandle);
+ Value0 := GroupOf(grhandle);
  if (Value0 = nil) then goto Missing;
  Value1 := Value0.FStateMachine.Sub_008643A8(index);
  Missing:
@@ -1947,7 +1974,7 @@ procedure DScriptSetGroupBoolValueIndByHandle(grhandle: Integer;index: Integer;v
 var
   Obj: TXGroup;
 begin
- Obj := Sub_00705944.Sub_007060D8(grhandle);
+ Obj := GroupOf(grhandle);
  if Obj <> nil then Obj.FStateMachine.Sub_0086444C(index, value);
 end;
 
@@ -1957,7 +1984,7 @@ label Missing;
 var
   Owner0: TXGroup;
 begin
- Owner0 := Sub_00705944.Sub_007060D8(grhandle);
+ Owner0 := GroupOf(grhandle);
  if Owner0 = nil then goto Missing;
  Result := Owner0.FStateMachine.Sub_00864484(index);
  Missing:
@@ -1969,7 +1996,7 @@ procedure DScriptSetGroupKeyNameIndByHandle(grhandle: Integer;index: Integer;con
 var
   Obj: TXGroup;
 begin
- Obj := Sub_00705944.Sub_007060D8(grhandle);
+ Obj := GroupOf(grhandle);
  if Obj <> nil then Obj.FStateMachine.Sub_008644A0(index, name);
 end;
 
@@ -1981,7 +2008,7 @@ var
   I: Integer;
 begin
   Name := statename;
-  Group := Sub_00705944.Sub_007060D8(grhandle);
+  Group := GroupOf(grhandle);
   if Group <> nil then
     for I := Group.Sub_007B1F4C - 1 downto 0 do
       Group.Sub_007B1D58(I).Sub_007CE44C(Name);
@@ -1995,7 +2022,7 @@ var
   I: Integer;
 begin
   Name := statename;
-  Group := Sub_00705944.Sub_007060D8(grhandle);
+  Group := GroupOf(grhandle);
   if Group <> nil then
     for I := Group.Sub_007B1F4C - 1 downto 0 do
       Group.Sub_007B1D58(I).Sub_007CE4CC(Name);
@@ -2007,7 +2034,7 @@ var
   Group: TXGroup;
   I: Integer;
 begin
-  Group := Sub_00705944.Sub_007060D8(grhandle);
+  Group := GroupOf(grhandle);
   if Group <> nil then
     for I := Group.Sub_007B1F4C - 1 downto 0 do
     begin
@@ -2021,7 +2048,7 @@ function DScriptGetGroupVarsCountByHandle(grhandle: Integer):Integer; stdcall;
 var
   Obj: TXGroup;
 begin
- Obj := Sub_00705944.Sub_007060D8(grhandle);
+ Obj := GroupOf(grhandle);
  if Obj <> nil then Result := Obj.FStateMachine.Sub_008644AC else Result := 0;
 end;
 
@@ -2030,7 +2057,7 @@ procedure DScriptSetGroupVarsCountByHandle(grhandle: Integer;count: Integer); st
 var
   Obj: TXGroup;
 begin
- Obj := Sub_00705944.Sub_007060D8(grhandle);
+ Obj := GroupOf(grhandle);
  if Obj <> nil then Obj.FStateMachine.Sub_008644B8(count);
 end;
 
@@ -2040,7 +2067,7 @@ var
   Group: TXGroup;
   I: Integer;
 begin
-  Group := Sub_00705944.Sub_007060D8(grhandle);
+  Group := GroupOf(grhandle);
   if Group <> nil then
     for I := Group.Sub_007B1F4C - 1 downto 0 do
       TXTrackPoint(Group.Sub_007B1D58(I).FField0495).Sub_007D1D34(index);
@@ -2056,7 +2083,7 @@ var
 begin
   Name := statename;
   Idx := -1;
-  Group := Sub_00705944.Sub_007060D8(grhandle);
+  Group := GroupOf(grhandle);
   if Group <> nil then
     for I := Group.Sub_007B1F4C - 1 downto 0 do
     begin
@@ -2081,7 +2108,7 @@ var
 begin
   Name := statename;
   Idx := -1;
-  Group := Sub_00705944.Sub_007060D8(grhandle);
+  Group := GroupOf(grhandle);
   if Group <> nil then
     for I := Group.Sub_007B1F4C - 1 downto 0 do
     begin
@@ -2105,7 +2132,7 @@ procedure DScriptSetGroupGameObjectsDelayExecuteStateByHandle(grhandle: Integer;
     if not SameText(ObjectStates(Obj).Sub_00863E74(Idx), statename) then
       Idx := ObjectStates(Obj).Sub_00863C3C(statename);
     if Idx <> Obj.FField0746 - 1 then
-      Obj.Sub_007CA374(Idx, Delay);
+      Obj.Sub_007CA388(Idx, Delay);
   end;
 
 var
@@ -2115,7 +2142,7 @@ var
   Base, Delay: Single;
   I, Row, Col, Idx: Integer;
 begin
-  Group := Sub_00705944.Sub_007060D8(grhandle);
+  Group := GroupOf(grhandle);
   if Group = nil then
     Exit;
   Idx := -1;
@@ -2173,7 +2200,7 @@ var
   Group: TXGroup;
   I: Integer;
 begin
-  Group := Sub_00705944.Sub_007060D8(grhandle);
+  Group := GroupOf(grhandle);
   if Group <> nil then
     for I := Group.Sub_007B1F4C - 1 downto 0 do
       TXTrackPoint(Group.Sub_007B1D58(I).FField0495).Sub_007D5AC0;
@@ -2187,7 +2214,7 @@ var
   I: Integer;
 begin
   Name := statename;
-  Group := Sub_00705944.Sub_007060D8(grhandle);
+  Group := GroupOf(grhandle);
   if Group <> nil then
     for I := Group.Sub_007B1F4C - 1 downto 0 do
       Group.Sub_007B1D58(I).Sub_007CA2FC(Name);
@@ -2199,7 +2226,7 @@ var
   Group: TXGroup;
   I: Integer;
 begin
-  Group := Sub_00705944.Sub_007060D8(grhandle);
+  Group := GroupOf(grhandle);
   if Group <> nil then
     for I := Group.Sub_007B1F4C - 1 downto 0 do
       Group.Sub_007B1D58(I).Sub_007C32EC.Sub_008640F4(key, value);
@@ -2211,7 +2238,7 @@ var
   Group: TXGroup;
   I: Integer;
 begin
-  Group := Sub_00705944.Sub_007060D8(grhandle);
+  Group := GroupOf(grhandle);
   if Group <> nil then
     for I := Group.Sub_007B1F4C - 1 downto 0 do
       Group.Sub_007B1D58(I).Sub_007C32EC.Sub_00864040(key, value);
@@ -2223,7 +2250,7 @@ var
   Group: TXGroup;
   I: Integer;
 begin
-  Group := Sub_00705944.Sub_007060D8(grhandle);
+  Group := GroupOf(grhandle);
   if Group <> nil then
     for I := Group.Sub_007B1F4C - 1 downto 0 do
       Group.Sub_007B1D58(I).Sub_007C32EC.Sub_008641D8(key, value);
@@ -2235,7 +2262,7 @@ var
   Group: TXGroup;
   I: Integer;
 begin
-  Group := Sub_00705944.Sub_007060D8(grhandle);
+  Group := GroupOf(grhandle);
   if Group <> nil then
     for I := Group.Sub_007B1F4C - 1 downto 0 do
       Group.Sub_007B1D58(I).Sub_007C32EC.Sub_00863FD0(key, value);
@@ -2247,7 +2274,7 @@ var
   Group: TXGroup;
   I: Integer;
 begin
-  Group := Sub_00705944.Sub_007060D8(grhandle);
+  Group := GroupOf(grhandle);
   if Group <> nil then
     for I := Group.Sub_007B1F4C - 1 downto 0 do
       Group.Sub_007B1D58(I).Sub_007C32EC.Sub_00864350(index, value);
@@ -2259,7 +2286,7 @@ var
   Group: TXGroup;
   I: Integer;
 begin
-  Group := Sub_00705944.Sub_007060D8(grhandle);
+  Group := GroupOf(grhandle);
   if Group <> nil then
     for I := Group.Sub_007B1F4C - 1 downto 0 do
       Group.Sub_007B1D58(I).Sub_007C32EC.Sub_0086429C(index, value);
@@ -2271,7 +2298,7 @@ var
   Group: TXGroup;
   I: Integer;
 begin
-  Group := Sub_00705944.Sub_007060D8(grhandle);
+  Group := GroupOf(grhandle);
   if Group <> nil then
     for I := Group.Sub_007B1F4C - 1 downto 0 do
       Group.Sub_007B1D58(I).Sub_007C32EC.Sub_0086422C(index, value);
@@ -2283,7 +2310,7 @@ var
   Group: TXGroup;
   I: Integer;
 begin
-  Group := Sub_00705944.Sub_007060D8(grhandle);
+  Group := GroupOf(grhandle);
   if Group <> nil then
     for I := Group.Sub_007B1F4C - 1 downto 0 do
       Group.Sub_007B1D58(I).Sub_007C32EC.Sub_0086444C(index, value);
@@ -2295,7 +2322,7 @@ var
   Group: TXGroup;
   I: Integer;
 begin
-  Group := Sub_00705944.Sub_007060D8(grhandle);
+  Group := GroupOf(grhandle);
   if Group <> nil then
     for I := Group.Sub_007B1F4C - 1 downto 0 do
     begin
@@ -2310,7 +2337,7 @@ function DScriptGetGroupNameByHandle(grhandle: Integer): AnsiString; stdcall;
 var
   Obj: TXGroup;
 begin
- Obj := Sub_00705944.Sub_007060D8(grhandle);
+ Obj := GroupOf(grhandle);
  if Obj <> nil then Result := Obj.FName else Result := '';
 end;
 
@@ -2319,7 +2346,7 @@ function DScriptGetGroupStringTagByHandle(grhandle: Integer): AnsiString; stdcal
 var
   Obj: TXGroup;
 begin
- Obj := Sub_00705944.Sub_007060D8(grhandle);
+ Obj := GroupOf(grhandle);
  if Obj <> nil then Result := Obj.FTagString else Result := '';
 end;
 
@@ -2328,7 +2355,7 @@ procedure DScriptSetGroupStringTagByHandle(grhandle: Integer;const tag: AnsiStri
 var
   Obj: TXGroup;
 begin
- Obj := Sub_00705944.Sub_007060D8(grhandle);
+ Obj := GroupOf(grhandle);
  if Obj <> nil then Obj.FTagString := tag;
 end;
 
@@ -2337,7 +2364,7 @@ procedure DScriptSetMinMaxGridCols(grhandle: Integer;mincol: Integer;maxcol: Int
 var
   Obj: TXGroup;
 begin
- Obj := Sub_00705944.Sub_007060D8(grhandle);
+ Obj := GroupOf(grhandle);
  if Obj <> nil then begin Obj.FGameObjectsGrid.FField30 := mincol; Obj.FGameObjectsGrid.FField34 := maxcol; end;
 end;
 
@@ -2346,7 +2373,7 @@ procedure DScriptGetMinMaxGridCols(grhandle: Integer; var mincol: Integer; var m
 var
   Group: TXGroup;
 begin
-  Group := Sub_00705944.Sub_007060D8(grhandle);
+  Group := GroupOf(grhandle);
   if Group <> nil then
   begin
     mincol := Group.FGameObjectsGrid.FField30;
@@ -2359,7 +2386,7 @@ procedure DScriptSetGroupNameByHandle(grhandle: Integer;const name: AnsiString);
 var
   Obj: TXGroup;
 begin
- Obj := Sub_00705944.Sub_007060D8(grhandle);
+ Obj := GroupOf(grhandle);
  if Obj <> nil then Obj.FName := name;
 end;
 
@@ -2368,7 +2395,7 @@ function DScriptGetGroupIndexByHandle(grhandle: Integer):Integer; stdcall;
 var
   Obj: TXGroup;
 begin
- Obj := Sub_00705944.Sub_007060D8(grhandle);
+ Obj := GroupOf(grhandle);
  if Obj <> nil then Result := TCollectionItem(Obj).Index else Result := 0;
 end;
 
@@ -2379,7 +2406,7 @@ var
   I: Integer;
 begin
   Result := 0;
-  Group := Sub_00705944.Sub_007060D8(grhandle);
+  Group := GroupOf(grhandle);
   if Group = nil then
     Exit;
   Group.Sub_007BDF6C(x, y, width, height);
@@ -2400,7 +2427,7 @@ var
   I: Integer;
 begin
   Result := 0;
-  Group := Sub_00705944.Sub_007060D8(grhandle);
+  Group := GroupOf(grhandle);
   if Group = nil then
     Exit;
   Group.Sub_007BDF6C(x, y, width, height);
@@ -2420,10 +2447,10 @@ var
   Group: TXGroup;
   I: Integer;
 begin
-  Group := Sub_00705944.Sub_007060D8(grhandle);
+  Group := GroupOf(grhandle);
   if Group <> nil then
     for I := Group.Sub_007B1F4C - 1 downto 0 do
-      TXSpaceChild(Group.Sub_007B1D58(I).FTagObject).Sub_0081FE20(collisiondetection);
+      TXSpaceChild(Group.Sub_007B1D58(I).FTagObject).SetEnabledNoContacts(collisiondetection);
 end;
 
 { $00663A64 }
@@ -2431,7 +2458,7 @@ function DScriptGroupGetAngleViaCentralDirectionByHandle(grhandle: Integer):Sing
 var
   Obj: TXGroup;
 begin
- Obj := Sub_00705944.Sub_007060D8(grhandle);
+ Obj := GroupOf(grhandle);
  if Obj <> nil then Result := Obj.Sub_007B48C8 else Result := 0.0;
 end;
 
@@ -2440,7 +2467,7 @@ function DScriptGroupGetInvertAngleViaCentralDirectionByHandle(grhandle: Integer
 var
   Obj: TXGroup;
 begin
- Obj := Sub_00705944.Sub_007060D8(grhandle);
+ Obj := GroupOf(grhandle);
  if Obj <> nil then Result := Obj.Sub_007B4644 else Result := 180.0;
 end;
 
@@ -2451,8 +2478,8 @@ var
   Owner0: TXGroup;
   Value1: TXGroup;
 begin
- Owner0 := Sub_00705944.Sub_007060D8(grhandle);
- Value1 := Sub_00705944.Sub_007060D8(togrhandle);
+ Owner0 := GroupOf(grhandle);
+ Value1 := GroupOf(togrhandle);
  if Owner0 = nil then goto Missing;
  if (Value1 = nil) then goto Missing;
  Result := Owner0.Sub_007B480C(Value1);
@@ -2469,8 +2496,8 @@ var
   Group, ToGroup: TXGroup;
   D, N, R: TAffineVector;
 begin
-  Group := Sub_00705944.Sub_007060D8(grhandle);
-  ToGroup := Sub_00705944.Sub_007060D8(togrhandle);
+  Group := GroupOf(grhandle);
+  ToGroup := GroupOf(togrhandle);
   if (Group <> nil) and (ToGroup <> nil) then
   begin
     ToGroup.Sub_007B3C28;
@@ -2493,8 +2520,8 @@ var
   Group, ToGroup: TXGroup;
   D, R: TAffineVector;
 begin
-  Group := Sub_00705944.Sub_007060D8(grhandle);
-  ToGroup := Sub_00705944.Sub_007060D8(togrhandle);
+  Group := GroupOf(grhandle);
+  ToGroup := GroupOf(togrhandle);
   if (Group <> nil) and (ToGroup <> nil) then
   begin
     ToGroup.Sub_007B3C28;
@@ -2515,7 +2542,7 @@ procedure DScriptGroupCalcEnemyGroupDataByHandle(grhandle: Integer;maxdist: Sing
 var
   Obj: TXGroup;
 begin
- Obj := Sub_00705944.Sub_007060D8(grhandle);
+ Obj := GroupOf(grhandle);
  if Obj <> nil then Obj.Sub_007B2100(maxdist);
 end;
 
@@ -2524,7 +2551,7 @@ function DScriptGetGroupCountOfEnemyGroupByHandle(grhandle: Integer):Integer; st
 var
   Obj: TXGroup;
 begin
- Obj := Sub_00705944.Sub_007060D8(grhandle);
+ Obj := GroupOf(grhandle);
  if Obj <> nil then Result := Obj.Sub_007B2288 else Result := 0;
 end;
 
@@ -2533,7 +2560,7 @@ function DScriptGetGroupEnemyGroupDataHandleByHandle(grhandle: Integer;index: In
 var
   Obj: TXGroup;
 begin
- Obj := Sub_00705944.Sub_007060D8(grhandle);
+ Obj := GroupOf(grhandle);
  if Obj <> nil then Result := Obj.Sub_007B229C(index).Sub_007B03C0 else Result := 0;
 end;
 
@@ -2542,7 +2569,7 @@ function DScriptGetGroupEnemyGroupDataDistByHandle(grhandle: Integer;index: Inte
 var
   Obj: TXGroup;
 begin
- Obj := Sub_00705944.Sub_007060D8(grhandle);
+ Obj := GroupOf(grhandle);
  if Obj <> nil then Result := Obj.Sub_007B22C4(index) else Result := 0.0;
 end;
 
@@ -2551,7 +2578,7 @@ function DScriptGetGroupEnemyGroupDataMyRQByHandle(grhandle: Integer; index: Int
 var
   Group: TXGroup;
 begin
-  Group := Sub_00705944.Sub_007060D8(grhandle);
+  Group := GroupOf(grhandle);
   if Group <> nil then Result := Group.Sub_007B22FC(index) and $7F else Result := 0;
 end;
 
@@ -2560,7 +2587,7 @@ function DScriptGetGroupEnemyGroupDataHisRQByHandle(grhandle: Integer; index: In
 var
   Group: TXGroup;
 begin
-  Group := Sub_00705944.Sub_007060D8(grhandle);
+  Group := GroupOf(grhandle);
   if Group <> nil then Result := Group.Sub_007B2328(index) and $7F else Result := 0;
 end;
 
@@ -2569,7 +2596,7 @@ procedure DScriptGroupCalcFriendGroupDataByHandle(grhandle: Integer;maxdist: Sin
 var
   Obj: TXGroup;
 begin
- Obj := Sub_00705944.Sub_007060D8(grhandle);
+ Obj := GroupOf(grhandle);
  if Obj <> nil then Obj.Sub_007B24BC(maxdist);
 end;
 
@@ -2578,7 +2605,7 @@ function DScriptGetGroupCountOfFriendGroupByHandle(grhandle: Integer):Integer; s
 var
   Obj: TXGroup;
 begin
- Obj := Sub_00705944.Sub_007060D8(grhandle);
+ Obj := GroupOf(grhandle);
  if Obj <> nil then Result := Obj.Sub_007B2568 else Result := 0;
 end;
 
@@ -2587,7 +2614,7 @@ function DScriptGetGroupFriendGroupDataHandleByHandle(grhandle: Integer;index: I
 var
   Obj: TXGroup;
 begin
- Obj := Sub_00705944.Sub_007060D8(grhandle);
+ Obj := GroupOf(grhandle);
  if Obj <> nil then Result := Obj.Sub_007B257C(index).Sub_007B03C0 else Result := 0;
 end;
 
@@ -2596,7 +2623,7 @@ function DScriptGetGroupFriendGroupDataDistByHandle(grhandle: Integer;index: Int
 var
   Obj: TXGroup;
 begin
- Obj := Sub_00705944.Sub_007060D8(grhandle);
+ Obj := GroupOf(grhandle);
  if Obj <> nil then Result := Obj.Sub_007B25AC(index) else Result := 0.0;
 end;
 
@@ -2605,7 +2632,7 @@ function DScriptGetGroupFriendGroupDataMyRQByHandle(grhandle: Integer; index: In
 var
   Group: TXGroup;
 begin
-  Group := Sub_00705944.Sub_007060D8(grhandle);
+  Group := GroupOf(grhandle);
   if Group <> nil then Result := Group.Sub_007B25E4(index) and $7F else Result := 0;
 end;
 
@@ -2614,7 +2641,7 @@ function DScriptGetGroupFriendGroupDataHisRQByHandle(grhandle: Integer; index: I
 var
   Group: TXGroup;
 begin
-  Group := Sub_00705944.Sub_007060D8(grhandle);
+  Group := GroupOf(grhandle);
   if Group <> nil then Result := Group.Sub_007B2610(index) and $7F else Result := 0;
 end;
 
@@ -2623,7 +2650,7 @@ procedure DScriptSetGroupVisibleByHandle(grhandle: Integer;visible: Boolean); st
 var
   Obj: TXGroup;
 begin
- Obj := Sub_00705944.Sub_007060D8(grhandle);
+ Obj := GroupOf(grhandle);
  if Obj <> nil then Obj.Sub_007BFF48(visible);
 end;
 
@@ -2632,7 +2659,7 @@ function DScriptGetGroupVisibleByHandle(grhandle: Integer):Boolean; stdcall;
 var
   Obj: TXGroup;
 begin
- Obj := Sub_00705944.Sub_007060D8(grhandle);
+ Obj := GroupOf(grhandle);
  if Obj <> nil then Result := Obj.FVisible else Result := False;
 end;
 
@@ -2644,8 +2671,8 @@ var
   Value1: TXGroup;
   Selected2: Boolean;
 begin
- Owner0 := Sub_00705944.Sub_007060D8(grhandle);
- Value1 := Sub_00705944.Sub_007060D8(togrhandle);
+ Owner0 := GroupOf(grhandle);
+ Value1 := GroupOf(togrhandle);
  if Owner0 = nil then goto Missing;
  if (Value1 = nil) then goto Missing;
  Selected2 := Owner0.Sub_007B44BC(Value1);
@@ -2663,8 +2690,8 @@ function DScriptGetGroupFastDistanceToGroupByHandle(grhandle: Integer; togrhandl
 var
   Group, ToGroup: TXGroup;
 begin
-  Group := Sub_00705944.Sub_007060D8(grhandle);
-  ToGroup := Sub_00705944.Sub_007060D8(togrhandle);
+  Group := GroupOf(grhandle);
+  ToGroup := GroupOf(togrhandle);
   if (Group <> nil) and (ToGroup <> nil) then
     Result := Group.Sub_007BEB14(ToGroup)
   else
@@ -2680,8 +2707,8 @@ var
   Value2: TXGroup;
   Selected3: Integer;
 begin
- Owner0 := Sub_00705944.Sub_007060D8(grhandle);
- Value1 := Sub_00705944.Sub_007060D8(togrhandle);
+ Owner0 := GroupOf(grhandle);
+ Value1 := GroupOf(togrhandle);
  if Owner0 <> nil then begin
  if (Value1 = nil) then goto Branch1;
  Value2 := Owner0.Sub_007B2BB8(Value1);
@@ -2709,8 +2736,8 @@ var
   Value2: TXGroup;
   Selected3: Integer;
 begin
- Owner0 := Sub_00705944.Sub_007060D8(grhandle);
- Value1 := Sub_00705944.Sub_007060D8(togrhandle);
+ Owner0 := GroupOf(grhandle);
+ Value1 := GroupOf(togrhandle);
  if Owner0 <> nil then begin
  if (Value1 = nil) then goto Branch1;
  Value2 := Owner0.Sub_007B2EB4(Value1);
@@ -2738,8 +2765,8 @@ var
   Value2: TXGroup;
   Selected3: Integer;
 begin
- Owner0 := Sub_00705944.Sub_007060D8(grhandle);
- Value1 := Sub_00705944.Sub_007060D8(togrhandle);
+ Owner0 := GroupOf(grhandle);
+ Value1 := GroupOf(togrhandle);
  if Owner0 <> nil then begin
  if (Value1 = nil) then goto Branch1;
  Value2 := Owner0.Sub_007B3010(Value1, aFOV);
@@ -2767,8 +2794,8 @@ var
   Value2: TXGroup;
   Selected3: Integer;
 begin
- Owner0 := Sub_00705944.Sub_007060D8(grhandle);
- Value1 := Sub_00705944.Sub_007060D8(togrhandle);
+ Owner0 := GroupOf(grhandle);
+ Value1 := GroupOf(togrhandle);
  if Owner0 <> nil then begin
  if (Value1 = nil) then goto Branch1;
  Value2 := Owner0.Sub_007B32AC(Value1);
@@ -2796,8 +2823,8 @@ var
   Value2: TXGroup;
   Selected3: Integer;
 begin
- Owner0 := Sub_00705944.Sub_007060D8(grhandle);
- Value1 := Sub_00705944.Sub_007060D8(togrhandle);
+ Owner0 := GroupOf(grhandle);
+ Value1 := GroupOf(togrhandle);
  if Owner0 <> nil then begin
  if (Value1 = nil) then goto Branch1;
  Value2 := Owner0.Sub_007B3334(Value1);
@@ -2825,8 +2852,8 @@ var
   Value2: TXGroup;
   Selected3: Integer;
 begin
- Owner0 := Sub_00705944.Sub_007060D8(grhandle);
- Value1 := Sub_00705944.Sub_007060D8(togrhandle);
+ Owner0 := GroupOf(grhandle);
+ Value1 := GroupOf(togrhandle);
  if Owner0 <> nil then begin
  if (Value1 = nil) then goto Branch1;
  Value2 := Owner0.Sub_007B3490(Value1, afov);
@@ -2851,7 +2878,7 @@ var
   Group: TXGroup;
   First, Last: TAffineVector;
 begin
-  Group := Sub_00705944.Sub_007060D8(grhandle);
+  Group := GroupOf(grhandle);
   if Group <> nil then
   begin
     Last := Sub_004A2144(endx, 0, endz);
@@ -2868,7 +2895,7 @@ function DScriptGetGroupMinDistIndexToEnemyGroupByHandle(grhandle: Integer):Inte
 var
   Obj: TXGroup;
 begin
- Obj := Sub_00705944.Sub_007060D8(grhandle);
+ Obj := GroupOf(grhandle);
  if Obj <> nil then Result := Obj.FMinDistIndexToEnemyGroup else Result := 0;
 end;
 
@@ -2877,7 +2904,7 @@ function DScriptGetGroupMinDistToEnemyGroupByHandle(grhandle: Integer):Single; s
 var
   Obj: TXGroup;
 begin
- Obj := Sub_00705944.Sub_007060D8(grhandle);
+ Obj := GroupOf(grhandle);
  if Obj <> nil then Result := Obj.Sub_007B263C else Result := 0.0;
 end;
 
@@ -2886,7 +2913,7 @@ function DScriptGetGroupMinDistHandleToEnemyGroupByHandle(grhandle: Integer):Int
 var
   Obj: TXGroup;
 begin
- Obj := Sub_00705944.Sub_007060D8(grhandle);
+ Obj := GroupOf(grhandle);
  if Obj <> nil then Result := Obj.Sub_007B26A4.Sub_007B03C0 else Result := 0;
 end;
 
@@ -2895,7 +2922,7 @@ function DScriptGetGroupMinDistIndexToFriendGroupByHandle(grhandle: Integer):Int
 var
   Obj: TXGroup;
 begin
- Obj := Sub_00705944.Sub_007060D8(grhandle);
+ Obj := GroupOf(grhandle);
  if Obj <> nil then Result := Obj.FMinDistIndexToFriendGroup else Result := 0;
 end;
 
@@ -2904,7 +2931,7 @@ function DScriptGetGroupMinDistToFriendGroupByHandle(grhandle: Integer):Single; 
 var
   Obj: TXGroup;
 begin
- Obj := Sub_00705944.Sub_007060D8(grhandle);
+ Obj := GroupOf(grhandle);
  if Obj <> nil then Result := Obj.Sub_007B2670 else Result := 0.0;
 end;
 
@@ -2913,7 +2940,7 @@ function DScriptGetGroupMinDistHandleToFriendGroupByHandle(grhandle: Integer):In
 var
   Obj: TXGroup;
 begin
- Obj := Sub_00705944.Sub_007060D8(grhandle);
+ Obj := GroupOf(grhandle);
  if Obj <> nil then Result := Obj.Sub_007B26CC.Sub_007B03C0 else Result := 0;
 end;
 
@@ -2922,7 +2949,7 @@ function DScriptGetGroupGridChangedByHandle(grhandle: Integer):Boolean; stdcall;
 var
   Obj: TXGroup;
 begin
- Obj := Sub_00705944.Sub_007060D8(grhandle);
+ Obj := GroupOf(grhandle);
  if Obj <> nil then Result := Obj.FGameObjectsGrid.Sub_007C256C else Result := False;
 end;
 
@@ -2932,7 +2959,7 @@ var
   Group: TXGroup;
   R: TAffineVector;
 begin
-  Group := Sub_00705944.Sub_007060D8(grhandle);
+  Group := GroupOf(grhandle);
   if Group <> nil then
   begin
     Group.Sub_007B40C4(R);
@@ -2952,7 +2979,7 @@ var
   Group: TXGroup;
   R: TAffineVector;
 begin
-  Group := Sub_00705944.Sub_007060D8(grhandle);
+  Group := GroupOf(grhandle);
   if Group <> nil then
   begin
     Group.Sub_007B4218(R);
@@ -2972,7 +2999,7 @@ var
   Group: TXGroup;
   R: TAffineVector;
 begin
-  Group := Sub_00705944.Sub_007060D8(grhandle);
+  Group := GroupOf(grhandle);
   if Group <> nil then
   begin
     Group.Sub_007B436C(R);
@@ -2992,7 +3019,7 @@ var
   Group: TXGroup;
   R: TAffineVector;
 begin
-  Group := Sub_00705944.Sub_007060D8(grhandle);
+  Group := GroupOf(grhandle);
   if Group <> nil then
   begin
     Group.Sub_007B4414(R);
@@ -3014,8 +3041,8 @@ var
   Value1: TXGroup;
   Selected2: Boolean;
 begin
- Owner0 := Sub_00705944.Sub_007060D8(grhandle);
- Value1 := Sub_00705944.Sub_007060D8(togrhandle);
+ Owner0 := GroupOf(grhandle);
+ Value1 := GroupOf(togrhandle);
  if Owner0 = nil then goto Missing;
  if (Value1 = nil) then goto Missing;
  Selected2 := Owner0.Sub_007B493C(Value1);
@@ -3033,7 +3060,7 @@ function DScriptGetGroupFriendCountInQuarterByHandle(grhandle: Integer;dist: Sin
 var
   Obj: TXGroup;
 begin
- Obj := Sub_00705944.Sub_007060D8(grhandle);
+ Obj := GroupOf(grhandle);
  if Obj <> nil then Result := Obj.Sub_007B26F4(Byte (rq), dist) else Result := 0;
 end;
 
@@ -3042,7 +3069,7 @@ function DScriptGetGroupEnemyCountInQuarterByHandle(grhandle: Integer;dist: Sing
 var
   Obj: TXGroup;
 begin
- Obj := Sub_00705944.Sub_007060D8(grhandle);
+ Obj := GroupOf(grhandle);
  if Obj <> nil then Result := Obj.Sub_007B274C(Byte (rq), dist) else Result := 0;
 end;
 
@@ -3052,7 +3079,7 @@ label Missing,Branch1;
 var
   Value0: TXGroup;
 begin
- Value0 := Sub_00705944.Sub_007060D8(grhandle);
+ Value0 := GroupOf(grhandle);
  if (Value0 = nil) then goto Missing;
  Result := Value0.Sub_007B27A4(rq, dist);
  goto Branch1;
@@ -3068,7 +3095,7 @@ label Missing,Branch1;
 var
   Value0: TXGroup;
 begin
- Value0 := Sub_00705944.Sub_007060D8(grhandle);
+ Value0 := GroupOf(grhandle);
  if (Value0 = nil) then goto Missing;
  Result := Value0.Sub_007B2824(rq, dist);
  goto Branch1;
@@ -3084,7 +3111,7 @@ label Missing,Branch1;
 var
   Value0: TXGroup;
 begin
- Value0 := Sub_00705944.Sub_007060D8(grhandle);
+ Value0 := GroupOf(grhandle);
  if (Value0 = nil) then goto Missing;
  Result := Value0.Sub_007B28A4(dist);
  goto Branch1;
@@ -3100,7 +3127,7 @@ label Missing,Branch1;
 var
   Value0: TXGroup;
 begin
- Value0 := Sub_00705944.Sub_007060D8(grhandle);
+ Value0 := GroupOf(grhandle);
  if (Value0 = nil) then goto Missing;
  Result := Value0.Sub_007B2910(dist);
  goto Branch1;
@@ -3115,7 +3142,7 @@ function DScriptGetGroupExistFriendInDistByHandle(grhandle: Integer;dist: Single
 var
   Obj: TXGroup;
 begin
- Obj := Sub_00705944.Sub_007060D8(grhandle);
+ Obj := GroupOf(grhandle);
  if Obj <> nil then Result := Obj.Sub_007B297C(dist) else Result := False;
 end;
 
@@ -3124,7 +3151,7 @@ function DScriptGetGroupExistEnemyInDistByHandle(grhandle: Integer;dist: Single)
 var
   Obj: TXGroup;
 begin
- Obj := Sub_00705944.Sub_007060D8(grhandle);
+ Obj := GroupOf(grhandle);
  if Obj <> nil then Result := Obj.Sub_007B29C0(dist) else Result := False;
 end;
 
@@ -3133,7 +3160,7 @@ function DScriptGetGroupExistFriendInQuarterByHandle(grhandle: Integer;dist: Sin
 var
   Obj: TXGroup;
 begin
- Obj := Sub_00705944.Sub_007060D8(grhandle);
+ Obj := GroupOf(grhandle);
  if Obj <> nil then Result := Obj.Sub_007B2A04(Byte (rq), dist) else Result := False;
 end;
 
@@ -3142,7 +3169,7 @@ function DScriptGetGroupExistEnemyInQuarterByHandle(grhandle: Integer;dist: Sing
 var
   Obj: TXGroup;
 begin
- Obj := Sub_00705944.Sub_007060D8(grhandle);
+ Obj := GroupOf(grhandle);
  if Obj <> nil then Result := Obj.Sub_007B2A5C(Byte (rq), dist) else Result := False;
 end;
 
@@ -3152,7 +3179,7 @@ label Missing,Branch1;
 var
   Value0: TXGroup;
 begin
- Value0 := Sub_00705944.Sub_007060D8(grhandle);
+ Value0 := GroupOf(grhandle);
  if (Value0 = nil) then goto Missing;
  Result := Value0.Sub_007B2AB4(dist);
  goto Branch1;
@@ -3191,7 +3218,7 @@ procedure DScriptGetGroupDefragHoleModes(grhandle: Integer; var h: Boolean; var 
 var
   Group: TXGroup;
 begin
-  Group := Sub_00705944.Sub_007060D8(grhandle);
+  Group := GroupOf(grhandle);
   if Group <> nil then
   begin
     h := Group.FGameObjectsGrid.FField3A and DefragHoleH <> 0;
@@ -3209,7 +3236,7 @@ procedure DScriptGetGroupDefragBalanceModes(grhandle: Integer; var h: Boolean; v
 var
   Group: TXGroup;
 begin
-  Group := Sub_00705944.Sub_007060D8(grhandle);
+  Group := GroupOf(grhandle);
   if Group <> nil then
   begin
     h := Group.FGameObjectsGrid.FField3A and DefragBalanceH <> 0;
@@ -3227,7 +3254,7 @@ function DScriptGetGroupMaxHoleHorizontal(grhandle: Integer):Integer; stdcall;
 var
   Obj: TXGroup;
 begin
- Obj := Sub_00705944.Sub_007060D8(grhandle);
+ Obj := GroupOf(grhandle);
  if Obj <> nil then Result := Obj.FGameObjectsGrid.Sub_007C2DBC else Result := 0;
 end;
 
@@ -3236,7 +3263,7 @@ function DScriptGetGroupMaxHoleVertical(grhandle: Integer):Integer; stdcall;
 var
   Obj: TXGroup;
 begin
- Obj := Sub_00705944.Sub_007060D8(grhandle);
+ Obj := GroupOf(grhandle);
  if Obj <> nil then Result := Obj.FGameObjectsGrid.Sub_007C2EBC else Result := 0;
 end;
 
@@ -3245,7 +3272,7 @@ function DScriptGetGroupMaxUnbalanceHorizontal(grhandle: Integer):Integer; stdca
 var
   Obj: TXGroup;
 begin
- Obj := Sub_00705944.Sub_007060D8(grhandle);
+ Obj := GroupOf(grhandle);
  if Obj <> nil then Result := Obj.FGameObjectsGrid.Sub_007C2FBC else Result := 0;
 end;
 
@@ -3254,7 +3281,7 @@ function DScriptGetGroupMaxUnbalanceVertical(grhandle: Integer):Integer; stdcall
 var
   Obj: TXGroup;
 begin
- Obj := Sub_00705944.Sub_007060D8(grhandle);
+ Obj := GroupOf(grhandle);
  if Obj <> nil then Result := Obj.FGameObjectsGrid.Sub_007C2FE0 else Result := 0;
 end;
 
@@ -3264,8 +3291,8 @@ var
   Group, FromGroup: TXGroup;
   R: TAffineVector;
 begin
-  Group := Sub_00705944.Sub_007060D8(grhandle);
-  FromGroup := Sub_00705944.Sub_007060D8(fromgrhandle);
+  Group := GroupOf(grhandle);
+  FromGroup := GroupOf(fromgrhandle);
   if (Group <> nil) and (FromGroup <> nil) then
   begin
     Group.Sub_007B4788(FromGroup, R, maxevadedist);
@@ -3284,7 +3311,7 @@ function DScriptGetGroupAdditingModeByHandle(grhandle: Integer):Boolean; stdcall
 var
   Obj: TXGroup;
 begin
- Obj := Sub_00705944.Sub_007060D8(grhandle);
+ Obj := GroupOf(grhandle);
  if Obj <> nil then Result := Obj.FAdditingMode;
 end;
 
@@ -3293,7 +3320,7 @@ procedure DScriptSetGroupAdditingModeByHandle(grhandle: Integer;additingmode: Bo
 var
   Obj: TXGroup;
 begin
- Obj := Sub_00705944.Sub_007060D8(grhandle);
+ Obj := GroupOf(grhandle);
  if Obj <> nil then Obj.FAdditingMode := additingmode;
 end;
 
@@ -3303,7 +3330,7 @@ label Missing,Branch1;
 var
   Value0: TXGroup;
 begin
- Value0 := Sub_00705944.Sub_007060D8(grhandle);
+ Value0 := GroupOf(grhandle);
  if (Value0 = nil) then goto Missing;
  Result := Value0.Sub_007B2B38(dist);
  goto Branch1;
@@ -3319,8 +3346,8 @@ var
   Group, ToGroup: TXGroup;
   R: TAffineVector;
 begin
-  Group := Sub_00705944.Sub_007060D8(grhandle);
-  ToGroup := Sub_00705944.Sub_007060D8(togrhandle);
+  Group := GroupOf(grhandle);
+  ToGroup := GroupOf(togrhandle);
   if (Group <> nil) and (ToGroup <> nil) then
   begin
     Group.Sub_007B472C(ToGroup, R, maxcomedist);
@@ -3335,8 +3362,8 @@ var
   Group, ToGroup: TXGroup;
   R: TAffineVector;
 begin
-  Group := Sub_00705944.Sub_007060D8(grhandle);
-  ToGroup := Sub_00705944.Sub_007060D8(togrhandle);
+  Group := GroupOf(grhandle);
+  ToGroup := GroupOf(togrhandle);
   if (Group <> nil) and (ToGroup <> nil) then
   begin
     Group.Sub_007B46C8(ToGroup, R, maxcomedist);
@@ -3351,7 +3378,7 @@ label Missing,Branch1;
 var
   Value0: TXGroup;
 begin
- Value0 := Sub_00705944.Sub_007060D8(grhandle);
+ Value0 := GroupOf(grhandle);
  if (Value0 = nil) then goto Missing;
  Result := Value0.FCCDirToPos;
  goto Branch1;
@@ -3366,7 +3393,7 @@ procedure DScriptSetGroupCCDirToPosByHandle(grhandle: Integer;ccdirtopos: Boolea
 var
   Obj: TXGroup;
 begin
- Obj := Sub_00705944.Sub_007060D8(grhandle);
+ Obj := GroupOf(grhandle);
  if Obj <> nil then Obj.FCCDirToPos := ccdirtopos;
 end;
 
@@ -3375,7 +3402,7 @@ function DScriptGetGroupMovementGameObjectsCountByHandle(grhandle: Integer):Inte
 var
   Obj: TXGroup;
 begin
- Obj := Sub_00705944.Sub_007060D8(grhandle);
+ Obj := GroupOf(grhandle);
  if Obj <> nil then Result := Obj.FMovementGameObjects else Result := 0;
 end;
 
@@ -3385,7 +3412,7 @@ label Missing,Branch1;
 var
   Value0: TXGroup;
 begin
- Value0 := Sub_00705944.Sub_007060D8(grhandle);
+ Value0 := GroupOf(grhandle);
  if (Value0 = nil) then goto Missing;
  Result := Value0.FPositionChanged;
  goto Branch1;
@@ -3400,7 +3427,7 @@ procedure DScriptGetGroupCenterDirectionByHandle(grhandle: Integer; var x: Singl
 var
   Group: TXGroup;
 begin
-  Group := Sub_00705944.Sub_007060D8(grhandle);
+  Group := GroupOf(grhandle);
   if Group <> nil then
   begin
     x := Group.FDirection[0];
@@ -3420,7 +3447,7 @@ procedure DScriptSetGroupTagControlByHandle(grhandle: Integer;tagcontrol: Intege
 var
   Obj: TXGroup;
 begin
- Obj := Sub_00705944.Sub_007060D8(grhandle);
+ Obj := GroupOf(grhandle);
  if Obj <> nil then Obj.FTagControl := tagcontrol;
 end;
 
@@ -3429,7 +3456,7 @@ function DScriptGetGroupTagControlByHandle(grhandle: Integer):Integer; stdcall;
 var
   Obj: TXGroup;
 begin
- Obj := Sub_00705944.Sub_007060D8(grhandle);
+ Obj := GroupOf(grhandle);
  if Obj <> nil then Result := Obj.FTagControl;
 end;
 
@@ -3439,7 +3466,7 @@ label Missing,Branch1;
 var
   Value0: TXGroup;
 begin
- Value0 := Sub_00705944.Sub_007060D8(grhandle);
+ Value0 := GroupOf(grhandle);
  if (Value0 = nil) then goto Missing;
  Result := Value0.FArmyIndex;
  goto Branch1;
@@ -3454,7 +3481,7 @@ procedure DScriptSetGroupCancelCollectingByHandle(grhandle: Integer); stdcall;
 var
   Obj: TXGroup;
 begin
- Obj := Sub_00705944.Sub_007060D8(grhandle);
+ Obj := GroupOf(grhandle);
  if Obj <> nil then Obj.Sub_007B04D4;
 end;
 
@@ -3463,7 +3490,7 @@ procedure DScriptSetGroupOnStateCollectingPointReachedByHandle(grhandle: Integer
 var
   Obj: TXGroup;
 begin
- Obj := Sub_00705944.Sub_007060D8(grhandle);
+ Obj := GroupOf(grhandle);
  if Obj <> nil then Obj.FStateCollectingPointReached := state;
 end;
 
@@ -3472,12 +3499,12 @@ procedure DScriptSetGroupStretchBrushMatName(grhandle: Integer; const matname: A
 var
   Group: TXGroup;
 begin
-  Group := Sub_00705944.Sub_007060D8(grhandle);
+  Group := GroupOf(grhandle);
   if Group <> nil then
-    if Sub_00705944.FProject.GetRenderTree.FField138.FFieldAC = nil then
+    if Sub_00705944.F4C.GetRenderTree.StretchBrush.FMaterialLibrary = nil then
       Group.FStretchMatIndex := -1
     else
-      Group.FStretchMatIndex := Sub_00705944.FProject.GetRenderTree.FField138.FFieldAC.Sub_00870AE0(matname);
+      Group.FStretchMatIndex := Sub_00705944.F4C.GetRenderTree.StretchBrush.FMaterialLibrary.Sub_00870AE0(matname);
 end;
 
 { $00664AF4 }
@@ -3485,12 +3512,12 @@ function DScriptGetGroupStretchBrushMatName(grhandle: Integer): AnsiString; stdc
 var
   Group: TXGroup;
 begin
-  Group := Sub_00705944.Sub_007060D8(grhandle);
+  Group := GroupOf(grhandle);
   if Group <> nil then
-    if Sub_00705944.FProject.GetRenderTree.FField138.FFieldAC = nil then
+    if Sub_00705944.F4C.GetRenderTree.StretchBrush.FMaterialLibrary = nil then
       Result := ''
     else
-      Result := Sub_00705944.FProject.GetRenderTree.FField138.FFieldAC.Sub_00870AB8(Group.FStretchMatIndex)
+      Result := Sub_00705944.F4C.GetRenderTree.StretchBrush.FMaterialLibrary.Sub_00870AB8(Group.FStretchMatIndex)
   else
     Result := '';
 end;
@@ -3503,8 +3530,8 @@ var
   Value1: TXGroup;
   Selected2: Boolean;
 begin
- Owner0 := Sub_00705944.Sub_007060D8(grhandle1);
- Value1 := Sub_00705944.Sub_007060D8(grhandle2);
+ Owner0 := GroupOf(grhandle1);
+ Value1 := GroupOf(grhandle2);
  if Owner0 = nil then goto Missing;
  if (Value1 = nil) then goto Missing;
  Selected2 := Owner0.Sub_007B63E4(Value1, priority, offset);
@@ -3525,8 +3552,8 @@ var
   Value1: TXGroup;
   Selected2: Boolean;
 begin
- Owner0 := Sub_00705944.Sub_007060D8(grhandle1);
- Value1 := Sub_00705944.Sub_007060D8(grhandle2);
+ Owner0 := GroupOf(grhandle1);
+ Value1 := GroupOf(grhandle2);
  if Owner0 = nil then goto Missing;
  if (Value1 = nil) then goto Missing;
  Selected2 := Owner0.Sub_007B658C(Value1, priority);
@@ -3546,8 +3573,8 @@ var
   Owner0: TXGroup;
   Value1: TXGameObject;
 begin
- Owner0 := Sub_00705944.Sub_007060D8(grhandle);
- Value1 := Sub_00705944.Sub_00706090(gohandle);
+ Owner0 := GroupOf(grhandle);
+ Value1 := GameObjectOf(gohandle);
  if Owner0 = nil then goto Missing;
  Owner0.Sub_007B1EEC(Value1);
  Missing:
@@ -3559,29 +3586,29 @@ function DScriptGetGroupFlagmanHandleByHandle(grhandle: Integer):Integer; stdcal
 var
   Obj: TXGroup;
 begin
- Obj := Sub_00705944.Sub_007060D8(grhandle);
+ Obj := GroupOf(grhandle);
  if Obj <> nil then Result := HandleOf(Obj.FFlagman) else Result := 0;
 end;
 
 { $00664C44 }
 procedure DScriptGetGroupsListInArea(x: Single; y: Single; width: Single; height: Single); stdcall;
 begin
-  Sub_00705944.FField60.Clear;
-  Sub_00705944.FProject.GetSpacePartition.Sub_00823CA4(Sub_00705944.FField60, False,
+  Sub_00705944.F60.Clear;
+  Sub_00705944.F4C.GetSpacePartition.QueryGroupsRect(Sub_00705944.F60, nil,
     x - width / 2, y - height / 2, x + width / 2, y + height / 2);
 end;
 
 { $00664CC8 }
 function DScriptGetGroupsListCount():Integer; stdcall;
 begin
- Result := Sub_00705944.FField60.FCount;
+ Result := Sub_00705944.F60.FCount;
 end;
 
 { $00664CD4 }
 function DScriptGetGroupsListGroupHandleByIndex(aindex: Integer): Integer; stdcall;
 begin
-  if (aindex >= 0) and (aindex < Sub_00705944.FField60.FCount) then
-    Result := TXGroup(Sub_00705944.FField60.Sub_0089DF30(aindex)).Sub_007B03C0
+  if (aindex >= 0) and (aindex < Sub_00705944.F60.FCount) then
+    Result := TXGroup(Sub_00705944.F60.Sub_0089DF30(aindex)).Sub_007B03C0
   else
     Result := 0;
 end;
@@ -3591,7 +3618,7 @@ function DScriptGetGroupIntersectionKoefByHandle(grhandle: Integer):Single; stdc
 var
   Obj: TXGroup;
 begin
- Obj := Sub_00705944.Sub_007060D8(grhandle);
+ Obj := GroupOf(grhandle);
  if Obj <> nil then Result := Obj.FIntersectionKoef else Result := 0.0;
 end;
 
@@ -3600,7 +3627,7 @@ procedure DScriptSetGroupIntersectionKoefByHandle(grhandle: Integer;akoef: Singl
 var
   Obj: TXGroup;
 begin
- Obj := Sub_00705944.Sub_007060D8(grhandle);
+ Obj := GroupOf(grhandle);
  if Obj <> nil then Obj.FIntersectionKoef := akoef;
 end;
 
@@ -3614,7 +3641,7 @@ var
   I, Idx, Ring: Integer;
 begin
   Idx := -1;
-  Group := Sub_00705944.Sub_007060D8(grhandle);
+  Group := GroupOf(grhandle);
   if (Group <> nil) and Group.FCircularBuilded then
   begin
     Radius := Group.Sub_007BED44;
@@ -3642,7 +3669,7 @@ procedure DScriptSetGroupExtPointsBuild(grhandle: Integer;avalue: Boolean); stdc
 var
   Obj: TXGroup;
 begin
- Obj := Sub_00705944.Sub_007060D8(grhandle);
+ Obj := GroupOf(grhandle);
  if Obj <> nil then Obj.FExtPointsBuild := avalue;
 end;
 
@@ -3651,7 +3678,7 @@ procedure DScriptSetGroupExtPointsMinDist(grhandle: Integer;avalue: Single); std
 var
   Obj: TXGroup;
 begin
- Obj := Sub_00705944.Sub_007060D8(grhandle);
+ Obj := GroupOf(grhandle);
  if Obj <> nil then Obj.FExtPointsMinDist := avalue;
 end;
 
@@ -3660,7 +3687,7 @@ procedure DScriptSetGroupExtPointsMaxDist(grhandle: Integer;avalue: Single); std
 var
   Obj: TXGroup;
 begin
- Obj := Sub_00705944.Sub_007060D8(grhandle);
+ Obj := GroupOf(grhandle);
  if Obj <> nil then Obj.FExtPointsMaxDist := avalue;
 end;
 
@@ -3669,7 +3696,7 @@ procedure DScriptSetGroupExtPointsAngle(grhandle: Integer;avalue: Single); stdca
 var
   Obj: TXGroup;
 begin
- Obj := Sub_00705944.Sub_007060D8(grhandle);
+ Obj := GroupOf(grhandle);
  if Obj <> nil then Obj.FExtPointsAngle := avalue;
 end;
 
@@ -3678,7 +3705,7 @@ function DScriptGetGroupExtPointsBuild(grhandle: Integer): Boolean; stdcall;
 var
   Group: TXGroup;
 begin
-  Group := Sub_00705944.Sub_007060D8(grhandle);
+  Group := GroupOf(grhandle);
   if Group <> nil then Result := Group.FExtPointsBuild else Result := False;
 end;
 
@@ -3687,7 +3714,7 @@ function DScriptGetGroupExtPointsMinDist(grhandle: Integer): Single; stdcall;
 var
   Group: TXGroup;
 begin
-  Group := Sub_00705944.Sub_007060D8(grhandle);
+  Group := GroupOf(grhandle);
   if Group <> nil then Result := Group.FExtPointsMinDist else Result := 0;
 end;
 
@@ -3696,7 +3723,7 @@ function DScriptGetGroupExtPointsMaxDist(grhandle: Integer): Single; stdcall;
 var
   Group: TXGroup;
 begin
-  Group := Sub_00705944.Sub_007060D8(grhandle);
+  Group := GroupOf(grhandle);
   if Group <> nil then Result := Group.FExtPointsMaxDist else Result := 0;
 end;
 
@@ -3705,7 +3732,7 @@ function DScriptGetGroupExtPointsAngle(grhandle: Integer): Single; stdcall;
 var
   Group: TXGroup;
 begin
-  Group := Sub_00705944.Sub_007060D8(grhandle);
+  Group := GroupOf(grhandle);
   if Group <> nil then Result := Group.FExtPointsAngle else Result := 0;
 end;
 
@@ -3714,7 +3741,7 @@ function DScriptGetGroupStretchBrushTrackMode(grhandle: Integer):Boolean; stdcal
 var
   Obj: TXGroup;
 begin
- Obj := Sub_00705944.Sub_007060D8(grhandle);
+ Obj := GroupOf(grhandle);
  if Obj <> nil then Result := Obj.FField0825 else Result := False;
 end;
 
@@ -3723,7 +3750,7 @@ procedure DScriptGroupAddTrackPosition(grhandle: Integer); stdcall;
 var
   Obj: TXGroup;
 begin
- Obj := Sub_00705944.Sub_007060D8(grhandle);
+ Obj := GroupOf(grhandle);
  if Obj <> nil then Obj.Sub_007B521C;
 end;
 
@@ -3732,7 +3759,7 @@ procedure DScriptGroupClearTrackPosition(grhandle: Integer); stdcall;
 var
   Obj: TXGroup;
 begin
- Obj := Sub_00705944.Sub_007060D8(grhandle);
+ Obj := GroupOf(grhandle);
  if Obj <> nil then Obj.Sub_007B5274;
 end;
 
@@ -3746,7 +3773,7 @@ begin
   ax := 0;
   az := 0;
   Res := False;
-  Group := Sub_00705944.Sub_007060D8(grhandle);
+  Group := GroupOf(grhandle);
   if Group <> nil then
   begin
     P := NullVector;
@@ -3764,7 +3791,7 @@ var
   Value0: TXGroup;
 begin
  Result := False;
- Value0 := Sub_00705944.Sub_007060D8(grhandle);
+ Value0 := GroupOf(grhandle);
  if (Value0 = nil) then goto Missing;
  Result := Value0.Sub_007B5364(aindex, aangle);
  goto Branch1;
@@ -3781,7 +3808,7 @@ var
   Value0: TXGroup;
 begin
  Result := False;
- Value0 := Sub_00705944.Sub_007060D8(grhandle);
+ Value0 := GroupOf(grhandle);
  if (Value0 = nil) then goto Missing;
  Result := Value0.Sub_007B53C0(aindex, acols);
  goto Branch1;
@@ -3796,7 +3823,7 @@ function DScriptGroupGetTrackPositionCount(grhandle: Integer):Integer; stdcall;
 var
   Obj: TXGroup;
 begin
- Obj := Sub_00705944.Sub_007060D8(grhandle);
+ Obj := GroupOf(grhandle);
  if Obj <> nil then Result := Obj.Sub_007B5424 else Result := 0;
 end;
 
@@ -3805,7 +3832,7 @@ procedure DScriptGroupDeleteTrackByIndex(grhandle: Integer;aindex: Integer); std
 var
   Obj: TXGroup;
 begin
- Obj := Sub_00705944.Sub_007060D8(grhandle);
+ Obj := GroupOf(grhandle);
  if Obj <> nil then Obj.Sub_007B529C(aindex);
 end;
 
@@ -3814,7 +3841,7 @@ function DScriptGetGroupIsTrackMode(grhandle: Integer):Boolean; stdcall;
 var
   Obj: TXGroup;
 begin
- Obj := Sub_00705944.Sub_007060D8(grhandle);
+ Obj := GroupOf(grhandle);
  if Obj <> nil then Result := (Integer (Obj.Sub_007B5424) > 0) else Result := False;
 end;
 
@@ -3824,7 +3851,7 @@ var
   Group: TXGroup;
   P, N: TAffineVector;
 begin
-  Group := Sub_00705944.Sub_007060D8(grhandle);
+  Group := GroupOf(grhandle);
   if Group <> nil then
   begin
     if Group.Sub_007B5424 > 0 then
@@ -3859,7 +3886,7 @@ var
   Group: TXGroup;
   R: TAffineVector;
 begin
-  Group := Sub_00705944.Sub_007060D8(grhandle);
+  Group := GroupOf(grhandle);
   if Group <> nil then
   begin
     R := Group.Sub_007BFA38(radius, retreatdistance);
@@ -3880,7 +3907,7 @@ procedure DScriptGroupRebuildCmds(grhandle: Integer); stdcall;
 var
   Obj: TXGroup;
 begin
- Obj := Sub_00705944.Sub_007060D8(grhandle);
+ Obj := GroupOf(grhandle);
  if Obj <> nil then Obj.Sub_007BE054;
 end;
 
@@ -3889,7 +3916,7 @@ function DScriptGetGroupActionsCount(grhandle: Integer):Integer; stdcall;
 var
   Obj: TXGroup;
 begin
- Obj := Sub_00705944.Sub_007060D8(grhandle);
+ Obj := GroupOf(grhandle);
  if Obj <> nil then Result := Obj.Sub_007B5190 else Result := 0;
 end;
 
@@ -3898,7 +3925,7 @@ procedure DScriptGroupActionRemoveByIndex(grhandle: Integer;aaction: Integer); s
 var
   Obj: TXGroup;
 begin
- Obj := Sub_00705944.Sub_007060D8(grhandle);
+ Obj := GroupOf(grhandle);
  if Obj <> nil then Obj.Sub_007B51D8(aaction);
 end;
 
@@ -3907,7 +3934,7 @@ procedure DScriptGroupActionsClear(grhandle: Integer); stdcall;
 var
   Obj: TXGroup;
 begin
- Obj := Sub_00705944.Sub_007060D8(grhandle);
+ Obj := GroupOf(grhandle);
  if Obj <> nil then Obj.Sub_007B5210;
 end;
 
@@ -3917,7 +3944,7 @@ var
   Group: TXGroup;
   Action: TXStateMachineStack;
 begin
-  Group := Sub_00705944.Sub_007060D8(grhandle);
+  Group := GroupOf(grhandle);
   if Group <> nil then
   begin
     Action := Group.Sub_007B519C(aaction);
@@ -3952,7 +3979,7 @@ var
   Value0: TXGroup;
   Value1: TXStateMachineStack;
 begin
- Value0 := Sub_00705944.Sub_007060D8(grhandle);
+ Value0 := GroupOf(grhandle);
  if (Value0 = nil) then goto Missing;
  Value1 := Value0.Sub_007B519C(aaction);
  if (Value1 = nil) then goto Missing;
@@ -3994,7 +4021,7 @@ var
   Obj: TXGameObject;
   I: Integer;
 begin
-  Group := Sub_00705944.Sub_007060D8(grhandle);
+  Group := GroupOf(grhandle);
   if Group <> nil then
   begin
     Result := 0;
@@ -4014,7 +4041,7 @@ procedure DScriptSetGroupAlignmentToFlagmanByHandle(grhandle: Integer;aenabled: 
 var
   Obj: TXGroup;
 begin
- Obj := Sub_00705944.Sub_007060D8(grhandle);
+ Obj := GroupOf(grhandle);
  if Obj <> nil then Obj.FEnabledAlignToFlagman := aenabled;
 end;
 
@@ -4023,7 +4050,7 @@ function DScriptGetGroupAlignmentToFlagmanByHandle(grhandle: Integer):Boolean; s
 var
   Obj: TXGroup;
 begin
- Obj := Sub_00705944.Sub_007060D8(grhandle);
+ Obj := GroupOf(grhandle);
  if Obj <> nil then Result := Obj.FEnabledAlignToFlagman else Result := False;
 end;
 
@@ -4032,7 +4059,7 @@ procedure DScriptSetGroupCollectingIndexByHandle(grhandle: Integer;aindex: Integ
 var
   Obj: TXGroup;
 begin
- Obj := Sub_00705944.Sub_007060D8(grhandle);
+ Obj := GroupOf(grhandle);
  if Obj <> nil then Obj.Sub_007C02D8(aindex);
 end;
 
@@ -4042,7 +4069,7 @@ label Missing,Branch1;
 var
   Value0: TXGroup;
 begin
- Value0 := Sub_00705944.Sub_007060D8(grhandle);
+ Value0 := GroupOf(grhandle);
  if (Value0 = nil) then goto Missing;
  Result := Value0.FCollectingIndex;
  goto Branch1;
@@ -4058,7 +4085,7 @@ var
   Group: TXGroup;
 begin
   Result := False;
-  Group := Sub_00705944.Sub_007060D8(grhandle);
+  Group := GroupOf(grhandle);
   if (Group <> nil) and (Group.FUnitMinAlign <> nil) and (Group.FUnitMaxAlign <> nil) then
   begin
     amin := TXTrackPoint(Group.FUnitMinAlign.FField0495).FFieldF8;
@@ -4079,7 +4106,7 @@ var
   TP: TXTrackPoint;
   I: Integer;
 begin
-  Group := Sub_00705944.Sub_007060D8(grhandle);
+  Group := GroupOf(grhandle);
   if Group <> nil then
   begin
     for I := Group.Sub_007B1F4C - 1 downto 0 do
@@ -4107,7 +4134,7 @@ procedure DScriptGroupResetLastTimeFastCalcCentralPosition(grhandle: Integer); s
 var
   Obj: TXGroup;
 begin
- Obj := Sub_00705944.Sub_007060D8(grhandle);
+ Obj := GroupOf(grhandle);
  if Obj <> nil then Obj.Sub_007BFF88;
 end;
 
@@ -4116,7 +4143,7 @@ procedure DScriptGroupCalcCentralDirectionByHandle(grhandle: Integer); stdcall;
 var
   Obj: TXGroup;
 begin
- Obj := Sub_00705944.Sub_007060D8(grhandle);
+ Obj := GroupOf(grhandle);
  if Obj <> nil then Obj.Sub_007B3958;
 end;
 
@@ -4125,7 +4152,7 @@ procedure DScriptGroupCalcCentralPositionAndDirection(grhandle: Integer); stdcal
 var
   Obj: TXGroup;
 begin
- Obj := Sub_00705944.Sub_007060D8(grhandle);
+ Obj := GroupOf(grhandle);
  if Obj <> nil then Obj.Sub_007B3A80;
 end;
 
@@ -4134,7 +4161,7 @@ function DScriptGetGroupControlModeIntByHandle(grhandle: Integer):Integer; stdca
 var
   Obj: TXGroup;
 begin
- Obj := Sub_00705944.Sub_007060D8(grhandle);
+ Obj := GroupOf(grhandle);
  if Obj <> nil then Result := TXPlayer(Obj.Sub_007B049C).FControlMode else Result := 0;
 end;
 
@@ -4145,8 +4172,8 @@ var
   Obj, Target: TXGameObject;
   I, Count, Idx: Integer;
 begin
-  Group := Sub_00705944.Sub_007060D8(grhandle);
-  Attack := Sub_00705944.Sub_007060D8(grattackhandle);
+  Group := GroupOf(grhandle);
+  Attack := GroupOf(grattackhandle);
   if (Group <> nil) and (Attack <> nil) then
   begin
     Count := Attack.Sub_007B1F4C;
@@ -4175,7 +4202,7 @@ function DScriptGetGroupBVRayCastIntersectedByHandle(grhandle: Integer):Integer;
 var
   Obj: TXGroup;
 begin
- Obj := Sub_00705944.Sub_007060D8(grhandle);
+ Obj := GroupOf(grhandle);
  if Obj <> nil then Result := Obj.FBVRayCastIntersected else Result := 0;
 end;
 
@@ -4184,7 +4211,7 @@ function DScriptGetGroupDelayExecuteStateNameByHandle(grhandle: Integer): AnsiSt
 var
   Group: TXGroup;
 begin
-  Group := Sub_00705944.Sub_007060D8(grhandle);
+  Group := GroupOf(grhandle);
   if (Group <> nil) and (Group.FDirectDelayExecuteState >= 0) then
     Result := Group.FStateMachine.Sub_00863E74(Group.FDirectDelayExecuteState)
   else
@@ -4196,7 +4223,7 @@ procedure DScriptGroupDelayExecuteStateByHandle(grhandle: Integer; const state: 
 var
   Group: TXGroup;
 begin
-  Group := Sub_00705944.Sub_007060D8(grhandle);
+  Group := GroupOf(grhandle);
   if Group <> nil then
     if Group.FDirectDelayExecuteTime < 0 then
       Group.Sub_007B2058(state, ftime)
@@ -4209,7 +4236,7 @@ procedure DScriptGroupCancelDelayExecuteStateByHandle(grhandle: Integer); stdcal
 var
   Obj: TXGroup;
 begin
- Obj := Sub_00705944.Sub_007060D8(grhandle);
+ Obj := GroupOf(grhandle);
  if Obj <> nil then Obj.Sub_007B20D8;
 end;
 
@@ -4218,7 +4245,7 @@ procedure DScriptGroupSetStaticGridByHandle(grhandle: Integer;staticgrid: Boolea
 var
   Obj: TXGroup;
 begin
- Obj := Sub_00705944.Sub_007060D8(grhandle);
+ Obj := GroupOf(grhandle);
  if Obj <> nil then Obj.FGameObjectsGrid.FHasLocked := staticgrid;
 end;
 
@@ -4227,7 +4254,7 @@ function DScriptGroupGetStaticGridByHandle(grhandle: Integer):Boolean; stdcall;
 var
   Obj: TXGroup;
 begin
- Obj := Sub_00705944.Sub_007060D8(grhandle);
+ Obj := GroupOf(grhandle);
  if Obj <> nil then Result := Obj.FGameObjectsGrid.FHasLocked else Result := False;
 end;
 
@@ -4236,7 +4263,7 @@ procedure DScriptGroupWidthReflectByHandle(grhandle: Integer); stdcall;
 var
   Obj: TXGroup;
 begin
- Obj := Sub_00705944.Sub_007060D8(grhandle);
+ Obj := GroupOf(grhandle);
  if Obj <> nil then Obj.FGameObjectsGrid.Sub_007C1EDC;
 end;
 
@@ -4245,7 +4272,7 @@ procedure DScriptGroupHeightReflectByHandle(grhandle: Integer); stdcall;
 var
   Obj: TXGroup;
 begin
- Obj := Sub_00705944.Sub_007060D8(grhandle);
+ Obj := GroupOf(grhandle);
  if Obj <> nil then Obj.FGameObjectsGrid.Sub_007C1F90;
 end;
 
@@ -4254,7 +4281,7 @@ function DScriptGetGroupIDByHandle(grhandle: Integer):Integer; stdcall;
 var
   Obj: TXGroup;
 begin
- Obj := Sub_00705944.Sub_007060D8(grhandle);
+ Obj := GroupOf(grhandle);
  if Obj <> nil then Result := Obj.ID else Result := 0;
 end;
 
@@ -4263,7 +4290,7 @@ procedure DScriptGroupGameObjectsGridInitialize(grhandle: Integer;rows: Integer;
 var
   Obj: TXGroup;
 begin
- Obj := Sub_00705944.Sub_007060D8(grhandle);
+ Obj := GroupOf(grhandle);
  if Obj <> nil then Obj.FGameObjectsGrid.Sub_007C1578(rows, cols);
 end;
 
@@ -4272,7 +4299,7 @@ procedure DScriptSetGroupNoRebuildCmdsByHandle(grhandle: Integer;val: Boolean); 
 var
   Obj: TXGroup;
 begin
- Obj := Sub_00705944.Sub_007060D8(grhandle);
+ Obj := GroupOf(grhandle);
  if Obj <> nil then Obj.FNoRebuildCmds := val;
 end;
 
@@ -4281,362 +4308,362 @@ function DScriptGetGroupNoRebuildCmdsByHandle(grhandle: Integer):Boolean; stdcal
 var
   Obj: TXGroup;
 begin
- Obj := Sub_00705944.Sub_007060D8(grhandle);
+ Obj := GroupOf(grhandle);
  if Obj <> nil then Result := Obj.FNoRebuildCmds else Result := False;
 end;
 
 function RegisterUnit(AUnit: TDSUnit): Boolean;
 begin
-  AUnit.CreateFunction(' function GetGroupEnabledByHandle(grhandle: Integer): Boolean', @DScriptGetGroupEnabledByHandle);
-  AUnit.CreateFunction('procedure SetGroupEnabledByHandle(grhandle: Integer; Enabled: Boolean)', @DScriptSetGroupEnabledByHandle);
-  AUnit.CreateFunction(' function GetGroupCurrentStateByHandle(grhandle: Integer): String', @DScriptGetGroupCurrentStateByHandle);
-  AUnit.CreateFunction('procedure GroupSwitchToByHandle(grhandle: Integer; const state: String)', @DScriptGroupSwitchToByHandle);
-  AUnit.CreateFunction(' function CreateGroup(const playername: String; const groupname: String): Integer', @DScriptCreateGroup);
-  AUnit.CreateFunction(' function CreateGroupByPlHandle(const playerhandle: Integer; const groupname: String): Integer', @DScriptCreateGroupByPlHandle);
-  AUnit.CreateFunction('procedure GroupAddGameObjectByHandle(grhandle: Integer; gohandle: Integer)', @DScriptGroupAddGameObjectByHandle);
-  AUnit.CreateFunction('procedure GroupRemoveGameObjectByHandle(grhandle: Integer; gohandle: Integer)', @DScriptGroupRemoveGameObjectByHandle);
-  AUnit.CreateFunction('procedure GroupClearGameObjectsByHandle(grhandle: Integer)', @DScriptGroupClearGameObjectsByHandle);
-  AUnit.CreateFunction(' function GetGroupCountGameObjectsByHandle(grhandle: Integer): Integer', @DScriptGetGroupCountGameObjectsByHandle);
-  AUnit.CreateFunction(' function GetGroupGOHandleByGOIndexByHandle(grhandle: Integer; gameobjectindex: Integer): Integer', @DScriptGetGroupGOHandleByGOIndexByHandle);
-  AUnit.CreateFunction('procedure RemoveGroupByHandle(grhandle: Integer)', @DScriptRemoveGroupByHandle);
-  AUnit.CreateFunction(' function CountGroup(const playername: String): Integer', @DScriptCountGroup);
-  AUnit.CreateFunction(' function CountGroupByHandle(playerhandle: Integer): Integer', @DScriptCountGroupByHandle);
-  AUnit.CreateFunction(' function GetGroupNameByIndex(const playername: String; groupindex: Integer): String', @DScriptGetGroupNameByIndex);
-  AUnit.CreateFunction(' function GetGRHandleByIndex(const playername: String; groupindex: Integer): Integer', @DScriptGetGRHandleByIndex);
-  AUnit.CreateFunction(' function GetGRHandleByPlayerHandleByIndex(playerhandle: Integer; groupindex: Integer): Integer', @DScriptGetGRHandleByPlayerHandleByIndex);
-  AUnit.CreateFunction('procedure GroupSetMovementModeByHandle(grhandle: Integer; const movementmode: String)', @DScriptGroupSetMovementModeByHandle);
-  AUnit.CreateFunction(' function GroupGetMinXByHandle(grhandle: Integer): Float', @DScriptGroupGetMinXByHandle);
-  AUnit.CreateFunction(' function GroupGetMinYByHandle(grhandle: Integer): Float', @DScriptGroupGetMinYByHandle);
-  AUnit.CreateFunction(' function GroupGetOffsetXByHandle(grhandle: Integer): Float', @DScriptGroupGetOffsetXByHandle);
-  AUnit.CreateFunction(' function GroupGetOffsetYByHandle(grhandle: Integer): Float', @DScriptGroupGetOffsetYByHandle);
-  AUnit.CreateFunction(' function GroupGetMovementModeByHandle(grhandle: Integer): String', @DScriptGroupGetMovementModeByHandle);
-  AUnit.CreateFunction(' function GetGroupCurrentPlayerName(): String', @DScriptGetGroupCurrentPlayerName);
-  AUnit.CreateFunction(' function GetGroupCurrentGroupName(): String', @DScriptGetGroupCurrentGroupName);
-  AUnit.CreateFunction(' function GetGroupCurrentGRHandle(): Integer', @DScriptGetGroupCurrentGRHandle);
-  AUnit.CreateFunction(' function GetGroupStateTargetPositionXByHandle(grhandle: Integer): Float', @DScriptGetGroupStateTargetPositionXByHandle);
-  AUnit.CreateFunction(' function GetGroupStateTargetPositionYByHandle(grhandle: Integer): Float', @DScriptGetGroupStateTargetPositionYByHandle);
-  AUnit.CreateFunction(' function GetGroupStateTargetPositionZByHandle(grhandle: Integer): Float', @DScriptGetGroupStateTargetPositionZByHandle);
-  AUnit.CreateFunction('procedure SetGroupValueByHandle(grhandle: Integer; const key: String; const value: String)', @DScriptSetGroupValueByHandle);
-  AUnit.CreateFunction(' function GetGroupValueByHandle(grhandle: Integer; const key: String): String', @DScriptGetGroupValueByHandle);
-  AUnit.CreateFunction(' function GetGroupGameObjectExistsByHandle(grhandle: Integer; const basename: String): Boolean', @DScriptGetGroupGameObjectExistsByHandle);
-  AUnit.CreateFunction(' function GetGroupNearestGameObjectByHandle(gohandle: Integer; resgrhandle: Integer): Integer', @DScriptGetGroupNearestGameObjectByHandle);
-  AUnit.CreateFunction('procedure GroupExecuteStateByHandle(grhandle: Integer; const state: String)', @DScriptGroupExecuteStateByHandle);
-  AUnit.CreateFunction('procedure GroupSetDesignTimeByHandle(grhandle: Integer; designtime: Boolean)', @DScriptGroupSetDesignTimeByHandle);
-  AUnit.CreateFunction(' function GroupGetDesignTimeByHandle(grhandle: Integer): Boolean', @DScriptGroupGetDesignTimeByHandle);
-  AUnit.CreateFunction('procedure GroupSetPositionByHandle(grhandle: Integer; x: Float; y: Float; z: Float)', @DScriptGroupSetPositionByHandle);
-  AUnit.CreateFunction('procedure GroupSetPositionTrackNodesByHandle(grhandle: Integer; x: Float; y: Float; z: Float)', @DScriptGroupSetPositionTrackNodesByHandle);
-  AUnit.CreateFunction('procedure GroupSetDirectionByHandle(grhandle: Integer; x: Float; y: Float; z: Float)', @DScriptGroupSetDirectionByHandle);
-  AUnit.CreateFunction('procedure GroupSetDirectPosAndDirByHandle(grhandle: Integer; x, y, z, dirx, diry, dirz: Float)', @DScriptGroupSetDirectPosAndDirByHandle);
-  AUnit.CreateFunction('procedure GroupSetObjectsDirectionByHandle(grhandle: Integer; x: Float; y: Float; z: Float)', @DScriptGroupSetObjectsDirectionByHandle);
-  AUnit.CreateFunction('procedure GroupSetMinXByHandle(grhandle: Integer; minx: Float)', @DScriptGroupSetMinXByHandle);
-  AUnit.CreateFunction('procedure GroupSetMinYByHandle(grhandle: Integer; miny: Float)', @DScriptGroupSetMinYByHandle);
-  AUnit.CreateFunction(' function GroupGetCentralPositionXByHandle(grhandle: Integer): Float', @DScriptGroupGetCentralPositionXByHandle);
-  AUnit.CreateFunction(' function GroupGetCentralPositionYByHandle(grhandle: Integer): Float', @DScriptGroupGetCentralPositionYByHandle);
-  AUnit.CreateFunction(' function GroupGetCentralPositionZByHandle(grhandle: Integer): Float', @DScriptGroupGetCentralPositionZByHandle);
-  AUnit.CreateFunction('procedure GroupSetRandomOffsetByHandle(grhandle: Integer; randomoffset: Boolean)', @DScriptGroupSetRandomOffsetByHandle);
-  AUnit.CreateFunction(' function GroupGetRandomOffsetByHandle(grhandle: Integer): Boolean', @DScriptGroupGetRandomOffsetByHandle);
-  AUnit.CreateFunction('procedure GroupGameObjectsGridSetColumnsByHandle(grhandle: Integer; columns: Integer)', @DScriptGroupGameObjectsGridSetColumnsByHandle);
-  AUnit.CreateFunction(' function GroupGameObjectsGridGetColumnsByHandle(grhandle: Integer): Integer', @DScriptGroupGameObjectsGridGetColumnsByHandle);
-  AUnit.CreateFunction(' function GroupGameObjectsGridGetRowsByHandle(grhandle: Integer): Integer', @DScriptGroupGameObjectsGridGetRowsByHandle);
-  AUnit.CreateFunction('procedure GroupGameObjectsGridSetGridFormatByHandle(grhandle: Integer; const gridformat: String)', @DScriptGroupGameObjectsGridSetGridFormatByHandle);
-  AUnit.CreateFunction(' function GroupGameObjectsGridGetGridFormatByHandle(grhandle: Integer): String', @DScriptGroupGameObjectsGridGetGridFormatByHandle);
-  AUnit.CreateFunction('procedure GroupApplyByHandle(grhandle: Integer)', @DScriptGroupApplyByHandle);
-  AUnit.CreateFunction('procedure GroupGameObjectsGridRebuildByHandle(grhandle: Integer)', @DScriptGroupGameObjectsGridRebuildByHandle);
-  AUnit.CreateFunction('procedure GroupGameObjectsGridRebuildExtByHandle(grhandle: Integer; x, y, dirx, diry: Float)', @DScriptGroupGameObjectsGridRebuildExtByHandle);
-  AUnit.CreateFunction('procedure GroupGameObjectsGridRebuildExtDefaultByHandle(grhandle: Integer)', @DScriptGroupGameObjectsGridRebuildExtDefaultByHandle);
-  AUnit.CreateFunction('procedure GroupSetOffsetXByHandle(grhandle: Integer; offsetx: Float)', @DScriptGroupSetOffsetXByHandle);
-  AUnit.CreateFunction('procedure GroupSetOffsetyByHandle(grhandle: Integer; offsety: Float)', @DScriptGroupSetOffsetyByHandle);
-  AUnit.CreateFunction('procedure GroupSetAngleByHandle(grhandle: Integer; angle: Float)', @DScriptGroupSetAngleByHandle);
-  AUnit.CreateFunction(' function GroupGetAngleByHandle(grhandle: Integer): Float', @DScriptGroupGetAngleByHandle);
-  AUnit.CreateFunction('procedure GroupSetNearestPointByHandle(grhandle: Integer; nearestpoint: Boolean)', @DScriptGroupSetNearestPointByHandle);
-  AUnit.CreateFunction(' function GroupGetNearestPointByHandle(grhandle: Integer): Boolean', @DScriptGroupGetNearestPointByHandle);
-  AUnit.CreateFunction(' function GroupGetDirectionXByHandle(grhandle: Integer): Float', @DScriptGroupGetDirectionXByHandle);
-  AUnit.CreateFunction(' function GroupGetDirectionYByHandle(grhandle: Integer): Float', @DScriptGroupGetDirectionYByHandle);
-  AUnit.CreateFunction(' function GroupGetDirectionZByHandle(grhandle: Integer): Float', @DScriptGroupGetDirectionZByHandle);
-  AUnit.CreateFunction(' function GroupGetPermitWidthReflectionByHandle(grhandle: Integer): Boolean', @DScriptGroupGetPermitWidthReflectionByHandle);
-  AUnit.CreateFunction(' function GroupGetPermitHeightReflectionByHandle(grhandle: Integer): Boolean', @DScriptGroupGetPermitHeightReflectionByHandle);
-  AUnit.CreateFunction('procedure GroupSetPermitWidthReflectionByHandle(grhandle: Integer; permitwidthreflection: Boolean)', @DScriptGroupSetPermitWidthReflectionByHandle);
-  AUnit.CreateFunction('procedure GroupSetPermitHeightReflectionByHandle(grhandle: Integer; permitheightreflection: Boolean)', @DScriptGroupSetPermitHeightReflectionByHandle);
-  AUnit.CreateFunction(' function GroupGetFindPathByHandle(grhandle: Integer): Boolean', @DScriptGroupGetFindPathByHandle);
-  AUnit.CreateFunction(' function GroupGetDirectPathByHandle(grhandle: Integer): Boolean', @DScriptGroupGetDirectPathByHandle);
-  AUnit.CreateFunction(' function GroupGetDirectPathColPointCancel(grhandle: Integer): Boolean', @DScriptGroupGetDirectPathColPointCancel);
-  AUnit.CreateFunction('procedure GroupSetDirectPathColPointCancel(grhandle: Integer; directpathcolpointcancel: Boolean)', @DScriptGroupSetDirectPathColPointCancel);
-  AUnit.CreateFunction(' function GroupGetTopLeftCoordXByHandle(grhandle: Integer): Float', @DScriptGroupGetTopLeftCoordXByHandle);
-  AUnit.CreateFunction(' function GroupGetTopLeftCoordYByHandle(grhandle: Integer): Float', @DScriptGroupGetTopLeftCoordYByHandle);
-  AUnit.CreateFunction(' function GroupGetTopLeftCoordZByHandle(grhandle: Integer): Float', @DScriptGroupGetTopLeftCoordZByHandle);
-  AUnit.CreateFunction(' function GroupGetTopRightCoordXByHandle(grhandle: Integer): Float', @DScriptGroupGetTopRightCoordXByHandle);
-  AUnit.CreateFunction(' function GroupGetTopRightCoordYByHandle(grhandle: Integer): Float', @DScriptGroupGetTopRightCoordYByHandle);
-  AUnit.CreateFunction(' function GroupGetTopRightCoordZByHandle(grhandle: Integer): Float', @DScriptGroupGetTopRightCoordZByHandle);
-  AUnit.CreateFunction(' function GroupGetBottomLeftCoordXByHandle(grhandle: Integer): Float', @DScriptGroupGetBottomLeftCoordXByHandle);
-  AUnit.CreateFunction(' function GroupGetBottomLeftCoordYByHandle(grhandle: Integer): Float', @DScriptGroupGetBottomLeftCoordYByHandle);
-  AUnit.CreateFunction(' function GroupGetBottomLeftCoordZByHandle(grhandle: Integer): Float', @DScriptGroupGetBottomLeftCoordZByHandle);
-  AUnit.CreateFunction(' function GroupGetBottomRightCoordXByHandle(grhandle: Integer): Float', @DScriptGroupGetBottomRightCoordXByHandle);
-  AUnit.CreateFunction(' function GroupGetBottomRightCoordYByHandle(grhandle: Integer): Float', @DScriptGroupGetBottomRightCoordYByHandle);
-  AUnit.CreateFunction(' function GroupGetBottomRightCoordZByHandle(grhandle: Integer): Float', @DScriptGroupGetBottomRightCoordZByHandle);
-  AUnit.CreateFunction(' function GroupGetRadiusByHandle(grhandle: Integer): Float', @DScriptGroupGetRadiusByHandle);
-  AUnit.CreateFunction(' function GroupGetPositionXByHandle(grhandle: Integer): Float', @DScriptGroupGetPositionXByHandle);
-  AUnit.CreateFunction(' function GroupGetPositionYByHandle(grhandle: Integer): Float', @DScriptGroupGetPositionYByHandle);
-  AUnit.CreateFunction(' function GroupGetPositionZByHandle(grhandle: Integer): Float', @DScriptGroupGetPositionZByHandle);
-  AUnit.CreateFunction('procedure GroupCalcCentralPositionByHandle(grhandle: Integer)', @DScriptGroupCalcCentralPositionByHandle);
-  AUnit.CreateFunction('procedure GroupGameObjectsGridSetNeedDefragmantationByHandle(grhandle: Integer; needdefragmentation: Boolean)', @DScriptGroupGameObjectsGridSetNeedDefragmantationByHandle);
-  AUnit.CreateFunction(' function GroupGameObjectsGridGetNeedDefragmantationByHandle(grhandle: Integer): Boolean', @DScriptGroupGameObjectsGridGetNeedDefragmantationByHandle);
-  AUnit.CreateFunction(' function GroupGetAbsoluteHeightByHandle(grhandle: Integer): Float', @DScriptGroupGetAbsoluteHeightByHandle);
-  AUnit.CreateFunction(' function GroupGetAbsoluteWidthByHandle(grhandle: Integer): Float', @DScriptGroupGetAbsoluteWidthByHandle);
-  AUnit.CreateFunction(' function GroupGetDistanceByHandle(grhandle: Integer; grhandletarget: Integer): Float', @DScriptGroupGetDistanceByHandle);
-  AUnit.CreateFunction('procedure GroupTurnToGroupByHandle(grhandle: Integer; grhandletarget: Integer)', @DScriptGroupTurnToGroupByHandle);
-  AUnit.CreateFunction('procedure GroupSetPickedByHandle(grhandle: Integer; picked: Boolean)', @DScriptGroupSetPickedByHandle);
-  AUnit.CreateFunction(' function GroupGetPickedByHandle(grhandle: Integer): Boolean', @DScriptGroupGetPickedByHandle);
-  AUnit.CreateFunction(' function GetGroupGameObjectsGridIsGameObjectInRowByHandle(grhandle: Integer; gohandle: Integer; index: Integer): Boolean', @DScriptGetGroupGameObjectsGridIsGameObjectInRowByHandle);
-  AUnit.CreateFunction(' function GetGroupGameObjectsGridIsGameObjectInColByHandle(grhandle: Integer; gohandle: Integer; index: Integer): Boolean', @DScriptGetGroupGameObjectsGridIsGameObjectInColByHandle);
-  AUnit.CreateFunction(' function GetGroupGameObjectHandleByGridColRow(grhandle: Integer; col: Integer; row: Integer): Integer', @DScriptGetGroupGameObjectHandleByGridColRow);
-  AUnit.CreateFunction(' function GetGroupGameObjectHandleByGridColRowNearest(grhandle: Integer; col: Integer; row: Integer; colnearest: Boolean; rownearest: Boolean): Integer', @DScriptGetGroupGameObjectHandleByGridColRowNearest);
-  AUnit.CreateFunction('procedure GroupApplyExtByHandle(grhandle: Integer)', @DScriptGroupApplyExtByHandle);
-  AUnit.CreateFunction(' function GroupGameObjectsGridGetIsDefragmentationNeededByHandle(grhandle: Integer): Boolean', @DScriptGroupGameObjectsGridGetIsDefragmentationNeededByHandle);
-  AUnit.CreateFunction(' function GroupGetCenterFirstRowXByHandle(grhandle: Integer): Float', @DScriptGroupGetCenterFirstRowXByHandle);
-  AUnit.CreateFunction(' function GroupGetCenterFirstRowZByHandle(grhandle: Integer): Float', @DScriptGroupGetCenterFirstRowZByHandle);
-  AUnit.CreateFunction(' function GroupGetCenterLastRowXByHandle(grhandle: Integer): Float', @DScriptGroupGetCenterLastRowXByHandle);
-  AUnit.CreateFunction(' function GroupGetCenterLastRowZByHandle(grhandle: Integer): Float', @DScriptGroupGetCenterLastRowZByHandle);
-  AUnit.CreateFunction('procedure GroupFastCalcCentralPositionByHandle(grhandle: Integer)', @DScriptGroupFastCalcCentralPositionByHandle);
-  AUnit.CreateFunction(' function GroupGetIsEnemyByHandle(grhandle: Integer; enemygrhandle: Integer): Boolean', @DScriptGroupGetIsEnemyByHandle);
-  AUnit.CreateFunction(' function GetGroupIntValueByHandle(grhandle: Integer; const key: String): Integer', @DScriptGetGroupIntValueByHandle);
-  AUnit.CreateFunction('procedure SetGroupIntValueByHandle(grhandle: Integer; const key: String; value: Integer)', @DScriptSetGroupIntValueByHandle);
-  AUnit.CreateFunction('procedure SetGroupStateTargetPositionByHandle(grhandle: Integer; x: Float; y: Float; z: Float)', @DScriptSetGroupStateTargetPositionByHandle);
-  AUnit.CreateFunction(' function GetGroupFloatValueByHandle(grhandle: Integer; const key: String): Float', @DScriptGetGroupFloatValueByHandle);
-  AUnit.CreateFunction('procedure SetGroupFloatValueByHandle(grhandle: Integer; const key: String; value: Float)', @DScriptSetGroupFloatValueByHandle);
-  AUnit.CreateFunction(' function GetGroupCountNearestObjectsByHandle(grhandle: Integer): Integer', @DScriptGetGroupCountNearestObjectsByHandle);
-  AUnit.CreateFunction('procedure GroupClearNearestObjectsByHandle(grhandle: Integer)', @DScriptGroupClearNearestObjectsByHandle);
-  AUnit.CreateFunction('procedure GroupGetNearestObjectsInAreaByHandle(grhandle: Integer; x: Float; y: Float; width: Float; height: Float)', @DScriptGroupGetNearestObjectsInAreaByHandle);
-  AUnit.CreateFunction(' function GetGroupNearestObjectsByHandle(grhandle: Integer; index: Integer): Integer', @DScriptGetGroupNearestObjectsByHandle);
-  AUnit.CreateFunction('procedure GroupSetDirectionViaAngleByHandle(grhandle: Integer; angle: Float)', @DScriptGroupSetDirectionViaAngleByHandle);
-  AUnit.CreateFunction(' function GetAngleViaDirectionByHandle(grhandle: Integer): Float', @DScriptGetAngleViaDirectionByHandle);
-  AUnit.CreateFunction(' function GetInvertAngleViaDirectionByHandle(grhandle: Integer): Float', @DScriptGetInvertAngleViaDirectionByHandle);
-  AUnit.CreateFunction(' function GroupGameObjectsGridGetCountNullCellsHandle(grhandle: Integer): Integer', @DScriptGroupGameObjectsGridGetCountNullCellsHandle);
-  AUnit.CreateFunction(' function GroupGameObjectsGridGetGameObjectHandlePosition(gohandle: Integer; var col: Integer; var row: Integer): Boolean', @DScriptGroupGameObjectsGridGetGameObjectHandlePosition);
-  AUnit.CreateFunction('procedure GroupGameObjectsGridSetGameObjectHandlePosition(gohandle: Integer; const col: Integer; const row: Integer)', @DScriptGroupGameObjectsGridSetGameObjectHandlePosition);
-  AUnit.CreateFunction('procedure GroupGameObjectsGridDefragmantationByHandle(grhandle: Integer)', @DScriptGroupGameObjectsGridDefragmantationByHandle);
-  AUnit.CreateFunction(' function GroupGameObjectsGridGetIsDefragmentationNeededHByHandle(grhandle: Integer): Boolean', @DScriptGroupGameObjectsGridGetIsDefragmentationNeededHByHandle);
-  AUnit.CreateFunction('procedure GroupGameObjectsGridDefragmantationHByHandle(grhandle: Integer)', @DScriptGroupGameObjectsGridDefragmantationHByHandle);
-  AUnit.CreateFunction('procedure SetGroupMakeCollectingPointsByHandle(grhandle: integer; makecollectingpoints: boolean)', @DScriptSetGroupMakeCollectingPointsByHandle);
-  AUnit.CreateFunction(' function GetGroupMakeCollectingPointsByHandle(grhandle: Integer): Boolean', @DScriptGetGroupMakeCollectingPointsByHandle);
-  AUnit.CreateFunction('procedure SetGroupCollectingPointsMinAngleByHandle(grhandle: integer; aminangle: Float)', @DScriptSetGroupCollectingPointsMinAngleByHandle);
-  AUnit.CreateFunction(' function GetGroupCollectingPointsMinAngleByHandle(grhandle: Integer): Float', @DScriptGetGroupCollectingPointsMinAngleByHandle);
-  AUnit.CreateFunction('procedure SetGroupSmoothPointsStartByHandle(grhandle: integer; smoothpointsstart: boolean)', @DScriptSetGroupSmoothPointsStartByHandle);
-  AUnit.CreateFunction(' function GetGroupSmoothPointsStartByHandle(grhandle: Integer): Boolean', @DScriptGetGroupSmoothPointsStartByHandle);
-  AUnit.CreateFunction('procedure SetGroupSmoothPointsEndByHandle(grhandle: integer; smoothpointsend: boolean)', @DScriptSetGroupSmoothPointsEndByHandle);
-  AUnit.CreateFunction(' function GetGroupSmoothPointsEndByHandle(grhandle: Integer): Boolean', @DScriptGetGroupSmoothPointsEndByHandle);
-  AUnit.CreateFunction('procedure SetGroupUseArrowAngleByHandle(grhandle: integer; usearrowangle: boolean)', @DScriptSetGroupUseArrowAngleByHandle);
-  AUnit.CreateFunction(' function GetGroupUseArrowAngleByHandle(grhandle: Integer): Boolean', @DScriptGetGroupUseArrowAngleByHandle);
-  AUnit.CreateFunction('procedure SetGroupStretchFactorByHandle(grhandle: integer; stretchfactor: Float)', @DScriptSetGroupStretchFactorByHandle);
-  AUnit.CreateFunction(' function GetGroupStretchFactorByHandle(grhandle: Integer): Float', @DScriptGetGroupStretchFactorByHandle);
-  AUnit.CreateFunction('procedure SetGroupCollisionPriorityByHandle(grhandle: integer; collisionpriority: Integer)', @DScriptSetGroupCollisionPriorityByHandle);
-  AUnit.CreateFunction(' function GetGroupCollisionPriorityByHandle(grhandle: Integer): Integer', @DScriptGetGroupCollisionPriorityByHandle);
-  AUnit.CreateFunction('procedure SetGroupTestPriorityOptionByHandle(grhandle: integer; tpo: String)', @DScriptSetGroupTestPriorityOptionByHandle);
-  AUnit.CreateFunction(' function GetGroupTestPriorityOptionByHandle(grhandle: Integer): String', @DScriptGetGroupTestPriorityOptionByHandle);
-  AUnit.CreateFunction(' function GetGroupUncollidedPositionByHandle(grhandle: Integer; x: Float; y: Float; rad: Integer; var resx: Float; var resy: Float): Boolean', @DScriptGetGroupUncollidedPositionByHandle);
-  AUnit.CreateFunction(' function GetGroupSTOHandleByHandle(grhandle: Integer): Integer', @DScriptGetGroupSTOHandleByHandle);
-  AUnit.CreateFunction('procedure SetGroupSTOHandleByHandle(grhandle: Integer; stohandle: Integer)', @DScriptSetGroupSTOHandleByHandle);
-  AUnit.CreateFunction(' function GetGroupSTOTypeByHandle(grhandle: Integer): Integer', @DScriptGetGroupSTOTypeByHandle);
-  AUnit.CreateFunction(' function GetGroupSTArrowAngleByHandle(grhandle: Integer): Float', @DScriptGetGroupSTArrowAngleByHandle);
-  AUnit.CreateFunction('procedure SetGroupSTArrowAngleByHandle(grhandle: Integer; angle: Float)', @DScriptSetGroupSTArrowAngleByHandle);
-  AUnit.CreateFunction(' function GetGroupStateCollectingCounterByHandle(grhandle: integer): Integer', @DScriptGetGroupStateCollectingCounterByHandle);
-  AUnit.CreateFunction('procedure SetGroupPriorityByHandle(priority: Integer; grhandle: Integer)', @DScriptSetGroupPriorityByHandle);
-  AUnit.CreateFunction(' function GetGroupPriorityByHandle(grhandle: Integer): Integer', @DScriptGetGroupPriorityByHandle);
-  AUnit.CreateFunction('procedure SetGroupCircularByHandle(grhandle: integer; circular: Boolean)', @DScriptSetGroupCircularByHandle);
-  AUnit.CreateFunction(' function GetGroupCircularByHandle(grhandle: integer): Boolean', @DScriptGetGroupCircularByHandle);
-  AUnit.CreateFunction(' function GetGroupCircularBuildedByHandle(grhandle: integer): Boolean', @DScriptGetGroupCircularBuildedByHandle);
-  AUnit.CreateFunction(' function GetGroupBaseReflectedByHandle(grhandle: integer): Boolean', @DScriptGetGroupBaseReflectedByHandle);
-  AUnit.CreateFunction(' function GetGroupFinalReflectedByHandle(grhandle: integer): Boolean', @DScriptGetGroupFinalReflectedByHandle);
-  AUnit.CreateFunction(' function GetGroupTagByHandle(grhandle: Integer): Integer', @DScriptGetGroupTagByHandle);
-  AUnit.CreateFunction('procedure SetGroupTagByHandle(grhandle: Integer; tag: Integer)', @DScriptSetGroupTagByHandle);
-  AUnit.CreateFunction(' function GetGroupRelativeQuarterExtByHandle(grhandle1: integer; grhandle2: integer; fov: Float): integer', @DScriptGetGroupRelativeQuarterExtByHandle);
-  AUnit.CreateFunction(' function GetGroupRelativeQuarterPointExtByHandle(grhandle: integer; x: Float; y: Float; fov: Float): integer', @DScriptGetGroupRelativeQuarterPointExtByHandle);
-  AUnit.CreateFunction(' function GetGroupPlayerHandleByHandle(grhandle: integer): integer', @DScriptGetGroupPlayerHandleByHandle);
-  AUnit.CreateFunction(' function GetGroupBoolValueByHandle(grhandle: Integer; const key: String): Boolean', @DScriptGetGroupBoolValueByHandle);
-  AUnit.CreateFunction('procedure SetGroupBoolValueByHandle(grhandle: Integer; const key: String; value: Boolean)', @DScriptSetGroupBoolValueByHandle);
-  AUnit.CreateFunction('procedure SetGroupValueIndByHandle(grhandle: Integer; index: Integer; const value: String)', @DScriptSetGroupValueIndByHandle);
-  AUnit.CreateFunction(' function GetGroupValueIndByHandle(grhandle: Integer; index: Integer): String', @DScriptGetGroupValueIndByHandle);
-  AUnit.CreateFunction(' function GetGroupIntValueIndByHandle(grhandle: Integer; index: Integer): Integer', @DScriptGetGroupIntValueIndByHandle);
-  AUnit.CreateFunction('procedure SetGroupIntValueIndByHandle(grhandle: Integer; index: Integer; value: Integer)', @DScriptSetGroupIntValueIndByHandle);
-  AUnit.CreateFunction(' function GetGroupFloatValueIndByHandle(grhandle: Integer; index: Integer): Float', @DScriptGetGroupFloatValueIndByHandle);
-  AUnit.CreateFunction('procedure SetGroupFloatValueIndByHandle(grhandle: Integer; index: Integer; value: Float)', @DScriptSetGroupFloatValueIndByHandle);
-  AUnit.CreateFunction(' function GetGroupBoolValueIndByHandle(grhandle: Integer; index: Integer): Boolean', @DScriptGetGroupBoolValueIndByHandle);
-  AUnit.CreateFunction('procedure SetGroupBoolValueIndByHandle(grhandle: Integer; index: Integer; value: Boolean)', @DScriptSetGroupBoolValueIndByHandle);
-  AUnit.CreateFunction(' function GetGroupKeyNameIndByHandle(grhandle: Integer; index: Integer): String', @DScriptGetGroupKeyNameIndByHandle);
-  AUnit.CreateFunction('procedure SetGroupKeyNameIndByHandle(grhandle: Integer; index: Integer; const name: String)', @DScriptSetGroupKeyNameIndByHandle);
-  AUnit.CreateFunction('procedure SetGroupCollidedStateNameByHandle(grhandle: Integer; const statename: String)', @DScriptSetGroupCollidedStateNameByHandle);
-  AUnit.CreateFunction('procedure SetGroupUncollidedStateNameByHandle(grhandle: Integer; const statename: String)', @DScriptSetGroupUncollidedStateNameByHandle);
-  AUnit.CreateFunction('procedure SetGroupCollisionStateNamesByHandle(grhandle: Integer; const collidedstatename: String; const uncollidedstatename: String)', @DScriptSetGroupCollisionStateNamesByHandle);
-  AUnit.CreateFunction(' function GetGroupVarsCountByHandle(grhandle: Integer): Integer', @DScriptGetGroupVarsCountByHandle);
-  AUnit.CreateFunction('procedure SetGroupVarsCountByHandle(grhandle: Integer; count: Integer)', @DScriptSetGroupVarsCountByHandle);
-  AUnit.CreateFunction('procedure SetGroupGameObjectsCurrentPointByHandle(grhandle: Integer; index: Integer)', @DScriptSetGroupGameObjectsCurrentPointByHandle);
-  AUnit.CreateFunction('procedure SetGroupGameObjectsExecuteStateByHandle(grhandle: Integer; const statename: String)', @DScriptSetGroupGameObjectsExecuteStateByHandle);
-  AUnit.CreateFunction('procedure SetGroupGameObjectsExecuteStateByCollideTagByHandle(grhandle: Integer; atag: Integer; const statename: String)', @DScriptSetGroupGameObjectsExecuteStateByCollideTagByHandle);
-  AUnit.CreateFunction('procedure SetGroupGameObjectsDelayExecuteStateByHandle(grhandle: Integer; const statename: String; aoffset, anoise, ainc: Float)', @DScriptSetGroupGameObjectsDelayExecuteStateByHandle);
-  AUnit.CreateFunction('procedure SetGroupGameObjectsTrackPointClearByHandle(grhandle: Integer)', @DScriptSetGroupGameObjectsTrackPointClearByHandle);
-  AUnit.CreateFunction('procedure SetGroupGameObjectsSwitchToStateByHandle(grhandle: Integer; const statename: String)', @DScriptSetGroupGameObjectsSwitchToStateByHandle);
-  AUnit.CreateFunction('procedure SetGroupGameObjectsIntValueByHandle(grhandle: Integer; const key: String; value: Integer)', @DScriptSetGroupGameObjectsIntValueByHandle);
-  AUnit.CreateFunction('procedure SetGroupGameObjectsFloatValueByHandle(grhandle: Integer; const key: String; value: Float)', @DScriptSetGroupGameObjectsFloatValueByHandle);
-  AUnit.CreateFunction('procedure SetGroupGameObjectsBoolValueByHandle(grhandle: Integer; const key: String; value: Boolean)', @DScriptSetGroupGameObjectsBoolValueByHandle);
-  AUnit.CreateFunction('procedure SetGroupGameObjectsValueByHandle(grhandle: Integer; const key: String; const value: String)', @DScriptSetGroupGameObjectsValueByHandle);
-  AUnit.CreateFunction('procedure SetGroupGameObjectsIntValueIndByHandle(grhandle: Integer; index: Integer; value: Integer)', @DScriptSetGroupGameObjectsIntValueIndByHandle);
-  AUnit.CreateFunction('procedure SetGroupGameObjectsFloatValueIndByHandle(grhandle: Integer; index: Integer; value: Float)', @DScriptSetGroupGameObjectsFloatValueIndByHandle);
-  AUnit.CreateFunction('procedure SetGroupGameObjectsValueIndByHandle(grhandle: Integer; index: Integer; const value: String)', @DScriptSetGroupGameObjectsValueIndByHandle);
-  AUnit.CreateFunction('procedure SetGroupGameObjectsBoolValueIndByHandle(grhandle: Integer; index: Integer; value: Boolean)', @DScriptSetGroupGameObjectsBoolValueIndByHandle);
-  AUnit.CreateFunction('procedure SetGroupGameObjectsExecuteStateResetTrackPointByHandle(grhandle: Integer; const statename: String)', @DScriptSetGroupGameObjectsExecuteStateResetTrackPointByHandle);
-  AUnit.CreateFunction(' function GetGroupNameByHandle(grhandle: Integer): String', @DScriptGetGroupNameByHandle);
-  AUnit.CreateFunction(' function GetGroupStringTagByHandle(grhandle: Integer): String', @DScriptGetGroupStringTagByHandle);
-  AUnit.CreateFunction('procedure SetGroupStringTagByHandle(grhandle: Integer; const tag: String)', @DScriptSetGroupStringTagByHandle);
-  AUnit.CreateFunction('procedure SetMinMaxGridCols(grhandle: Integer; mincol: Integer; maxcol: Integer)', @DScriptSetMinMaxGridCols);
-  AUnit.CreateFunction('procedure GetMinMaxGridCols(grhandle: Integer; var mincol: Integer; var maxcol: Integer)', @DScriptGetMinMaxGridCols);
-  AUnit.CreateFunction('procedure SetGroupNameByHandle(grhandle: Integer; const name: String)', @DScriptSetGroupNameByHandle);
-  AUnit.CreateFunction(' function GetGroupIndexByHandle(grhandle: Integer): Integer', @DScriptGetGroupIndexByHandle);
-  AUnit.CreateFunction(' function GetGroupEnemyGRHandleInAreaByHandle(grhandle: Integer; x: Float; y: Float; width: Float; height: Float): Integer', @DScriptGetGroupEnemyGRHandleInAreaByHandle);
-  AUnit.CreateFunction(' function GetGroupFriendGRHandleInAreaByHandle(grhandle: Integer; x: Float; y: Float; width: Float; height: Float): Integer', @DScriptGetGroupFriendGRHandleInAreaByHandle);
-  AUnit.CreateFunction('procedure SetGroupCollisionDetectionByHandle(grhandle: Integer; collisiondetection: Boolean)', @DScriptSetGroupCollisionDetectionByHandle);
-  AUnit.CreateFunction(' function GroupGetAngleViaCentralDirectionByHandle(grhandle: Integer): Float', @DScriptGroupGetAngleViaCentralDirectionByHandle);
-  AUnit.CreateFunction(' function GroupGetInvertAngleViaCentralDirectionByHandle(grhandle: Integer): Float', @DScriptGroupGetInvertAngleViaCentralDirectionByHandle);
-  AUnit.CreateFunction(' function GroupGetAngleToGroup(grhandle: Integer; togrhandle: Integer): Float', @DScriptGroupGetAngleToGroup);
-  AUnit.CreateFunction('procedure GroupInvertTurnPositionToGroupByHandle(grhandle: Integer; togrhandle: Integer; speed: Float; time: Float; var posx: Float; var posz: Float)', @DScriptGroupInvertTurnPositionToGroupByHandle);
-  AUnit.CreateFunction('procedure GroupTurnPositionToGroupByHandle(grhandle: Integer; togrhandle: Integer; speed: Float; time: Float; var posx: Float; var posz: Float)', @DScriptGroupTurnPositionToGroupByHandle);
-  AUnit.CreateFunction('procedure GroupCalcEnemyGroupDataByHandle(grhandle: Integer; maxdist: Float)', @DScriptGroupCalcEnemyGroupDataByHandle);
-  AUnit.CreateFunction(' function GetGroupCountOfEnemyGroupByHandle(grhandle: Integer): Integer', @DScriptGetGroupCountOfEnemyGroupByHandle);
-  AUnit.CreateFunction(' function GetGroupEnemyGroupDataHandleByHandle(grhandle: Integer; index: Integer): Integer', @DScriptGetGroupEnemyGroupDataHandleByHandle);
-  AUnit.CreateFunction(' function GetGroupEnemyGroupDataDistByHandle(grhandle: Integer; index: Integer): Float', @DScriptGetGroupEnemyGroupDataDistByHandle);
-  AUnit.CreateFunction(' function GetGroupEnemyGroupDataMyRQByHandle(grhandle: Integer; index: Integer): Integer', @DScriptGetGroupEnemyGroupDataMyRQByHandle);
-  AUnit.CreateFunction(' function GetGroupEnemyGroupDataHisRQByHandle(grhandle: Integer; index: Integer): Integer', @DScriptGetGroupEnemyGroupDataHisRQByHandle);
-  AUnit.CreateFunction('procedure GroupCalcFriendGroupDataByHandle(grhandle: Integer; maxdist: Float)', @DScriptGroupCalcFriendGroupDataByHandle);
-  AUnit.CreateFunction(' function GetGroupCountOfFriendGroupByHandle(grhandle: Integer): Integer', @DScriptGetGroupCountOfFriendGroupByHandle);
-  AUnit.CreateFunction(' function GetGroupFriendGroupDataHandleByHandle(grhandle: Integer; index: Integer): Integer', @DScriptGetGroupFriendGroupDataHandleByHandle);
-  AUnit.CreateFunction(' function GetGroupFriendGroupDataDistByHandle(grhandle: Integer; index: Integer): Float', @DScriptGetGroupFriendGroupDataDistByHandle);
-  AUnit.CreateFunction(' function GetGroupFriendGroupDataMyRQByHandle(grhandle: Integer; index: Integer): Integer', @DScriptGetGroupFriendGroupDataMyRQByHandle);
-  AUnit.CreateFunction(' function GetGroupFriendGroupDataHisRQByHandle(grhandle: Integer; index: Integer): Integer', @DScriptGetGroupFriendGroupDataHisRQByHandle);
-  AUnit.CreateFunction('procedure SetGroupVisibleByHandle(grhandle: Integer; visible: Boolean)', @DScriptSetGroupVisibleByHandle);
-  AUnit.CreateFunction(' function GetGroupVisibleByHandle(grhandle: Integer): Boolean', @DScriptGetGroupVisibleByHandle);
-  AUnit.CreateFunction(' function GetGroupDirectPathToGroup(grhandle: Integer; togrhandle: Integer): Boolean', @DScriptGetGroupDirectPathToGroup);
-  AUnit.CreateFunction(' function GetGroupFastDistanceToGroupByHandle(grhandle: Integer; togrhandle: Integer): Float', @DScriptGetGroupFastDistanceToGroupByHandle);
-  AUnit.CreateFunction(' function GetGroupFriendGroupBetweenGroupByHandle(grhandle: Integer; togrhandle: Integer): Integer', @DScriptGetGroupFriendGroupBetweenGroupByHandle);
-  AUnit.CreateFunction(' function GetGroupFriendGroupBetweenGroupLineByHandle(grhandle: Integer; togrhandle: Integer): Integer', @DScriptGetGroupFriendGroupBetweenGroupLineByHandle);
-  AUnit.CreateFunction(' function GetGroupFriendGroupBetweenGroupInMyFOVByHandle(grhandle: Integer; togrhandle: Integer; aFOV: Float): Integer', @DScriptGetGroupFriendGroupBetweenGroupInMyFOVByHandle);
-  AUnit.CreateFunction(' function GetGroupMinDistIndexToEnemyGroupByHandle(grhandle: Integer): Integer', @DScriptGetGroupMinDistIndexToEnemyGroupByHandle);
-  AUnit.CreateFunction(' function GetEnemyGroupBetweenGroupByHandle(grhandle: Integer; togrhandle: Integer): Integer', @DScriptGetEnemyGroupBetweenGroupByHandle);
-  AUnit.CreateFunction(' function GetEnemyGroupBetweenGroupLineByHandle(grhandle: Integer; togrhandle: Integer): Integer', @DScriptGetEnemyGroupBetweenGroupLineByHandle);
-  AUnit.CreateFunction(' function GetEnemyGroupBetweenGroupInMyFOVByHandle(grhandle: Integer; togrhandle: Integer; afov: Float): Integer', @DScriptGetEnemyGroupBetweenGroupInMyFOVByHandle);
-  AUnit.CreateFunction(' function GetGroupBetweenCoordsHandle(grhandle: Integer; startx, startz, endx, endz: Float): Integer', @DScriptGetGroupBetweenCoordsHandle);
-  AUnit.CreateFunction(' function GetGroupMinDistToEnemyGroupByHandle(grhandle: Integer): Float', @DScriptGetGroupMinDistToEnemyGroupByHandle);
-  AUnit.CreateFunction(' function GetGroupMinDistHandleToEnemyGroupByHandle(grhandle: Integer): Integer', @DScriptGetGroupMinDistHandleToEnemyGroupByHandle);
-  AUnit.CreateFunction(' function GetGroupMinDistIndexToFriendGroupByHandle(grhandle: Integer): Integer', @DScriptGetGroupMinDistIndexToFriendGroupByHandle);
-  AUnit.CreateFunction(' function GetGroupMinDistToFriendGroupByHandle(grhandle: Integer): Float', @DScriptGetGroupMinDistToFriendGroupByHandle);
-  AUnit.CreateFunction(' function GetGroupMinDistHandleToFriendGroupByHandle(grhandle: Integer): Integer', @DScriptGetGroupMinDistHandleToFriendGroupByHandle);
-  AUnit.CreateFunction(' function GetGroupGridChangedByHandle(grhandle: Integer): Boolean', @DScriptGetGroupGridChangedByHandle);
-  AUnit.CreateFunction('procedure GroupGetCenterFirstRowByHandle(grhandle: Integer; var x: Float; var z: Float)', @DScriptGroupGetCenterFirstRowByHandle);
-  AUnit.CreateFunction('procedure GroupGetCenterLastRowByHandle(grhandle: Integer; var x: Float; var z: Float)', @DScriptGroupGetCenterLastRowByHandle);
-  AUnit.CreateFunction('procedure GroupGetCenterFirstColByHandle(grhandle: Integer; var x: Float; var z: Float)', @DScriptGroupGetCenterFirstColByHandle);
-  AUnit.CreateFunction('procedure GroupGetCenterLastColByHandle(grhandle: Integer; var x: Float; var z: Float)', @DScriptGroupGetCenterLastColByHandle);
-  AUnit.CreateFunction(' function GetGroupInFrontOfGroupByHandle(grhandle: Integer; togrhandle: Integer): Boolean', @DScriptGetGroupInFrontOfGroupByHandle);
-  AUnit.CreateFunction(' function GetGroupFriendCountInQuarterByHandle(grhandle: Integer; dist: Float; rq: Integer): Integer', @DScriptGetGroupFriendCountInQuarterByHandle);
-  AUnit.CreateFunction(' function GetGroupEnemyCountInQuarterByHandle(grhandle: Integer; dist: Float; rq: Integer): Integer', @DScriptGetGroupEnemyCountInQuarterByHandle);
-  AUnit.CreateFunction(' function GetGroupNearestFriendIndexInQuarterByHandle(grhandle: Integer; dist: Float; rq: Integer): Integer', @DScriptGetGroupNearestFriendIndexInQuarterByHandle);
-  AUnit.CreateFunction(' function GetGroupNearestEnemyIndexInQuarterByHandle(grhandle: Integer; dist: Float; rq: Integer): Integer', @DScriptGetGroupNearestEnemyIndexInQuarterByHandle);
-  AUnit.CreateFunction(' function GetGroupNearestFriendIndexInDistByHandle(grhandle: Integer; dist: Float): Integer', @DScriptGetGroupNearestFriendIndexInDistByHandle);
-  AUnit.CreateFunction(' function GetGroupNearestEnemyIndexInDistByHandle(grhandle: Integer; dist: Float): Integer', @DScriptGetGroupNearestEnemyIndexInDistByHandle);
-  AUnit.CreateFunction(' function GetGroupExistFriendInDistByHandle(grhandle: Integer; dist: Float): Boolean', @DScriptGetGroupExistFriendInDistByHandle);
-  AUnit.CreateFunction(' function GetGroupExistEnemyInDistByHandle(grhandle: Integer; dist: Float): Boolean', @DScriptGetGroupExistEnemyInDistByHandle);
-  AUnit.CreateFunction(' function GetGroupExistFriendInQuarterByHandle(grhandle: Integer; dist: Float; rq: Integer): Boolean', @DScriptGetGroupExistFriendInQuarterByHandle);
-  AUnit.CreateFunction(' function GetGroupExistEnemyInQuarterByHandle(grhandle: Integer; dist: Float; rq: Integer): Boolean', @DScriptGetGroupExistEnemyInQuarterByHandle);
-  AUnit.CreateFunction(' function GetGroupNearestEnemyIndexInFrontByHandle(grhandle: Integer; dist: Float): Integer', @DScriptGetGroupNearestEnemyIndexInFrontByHandle);
-  AUnit.CreateFunction('procedure SetGroupHDefragHoleMode(grhandle: Integer; mode: Boolean)', @DScriptSetGroupHDefragHoleMode);
-  AUnit.CreateFunction('procedure SetGroupVDefragHoleMode(grhandle: Integer; mode: Boolean)', @DScriptSetGroupVDefragHoleMode);
-  AUnit.CreateFunction('procedure SetGroupHDefragBalanceMode(grhandle: Integer; mode: Boolean)', @DScriptSetGroupHDefragBalanceMode);
-  AUnit.CreateFunction('procedure SetGroupVDefragBalanceMode(grhandle: Integer; mode: Boolean)', @DScriptSetGroupVDefragBalanceMode);
-  AUnit.CreateFunction('procedure GetGroupDefragHoleModes(grhandle: Integer; var h: Boolean; var v: Boolean)', @DScriptGetGroupDefragHoleModes);
-  AUnit.CreateFunction('procedure GetGroupDefragBalanceModes(grhandle: Integer; var h: Boolean; var v: Boolean)', @DScriptGetGroupDefragBalanceModes);
-  AUnit.CreateFunction(' function GetGroupMaxHoleHorizontal(grhandle: Integer): Integer', @DScriptGetGroupMaxHoleHorizontal);
-  AUnit.CreateFunction(' function GetGroupMaxHoleVertical(grhandle: Integer): Integer', @DScriptGetGroupMaxHoleVertical);
-  AUnit.CreateFunction(' function GetGroupMaxUnbalanceHorizontal(grhandle: Integer): Integer', @DScriptGetGroupMaxUnbalanceHorizontal);
-  AUnit.CreateFunction(' function GetGroupMaxUnbalanceVertical(grhandle: Integer): Integer', @DScriptGetGroupMaxUnbalanceVertical);
-  AUnit.CreateFunction('procedure GetGroupEvadeFromGroupByHandle(grhandle: Integer; fromgrhandle: Integer; maxevadedist: Float; var x: Float; var z: Float)', @DScriptGetGroupEvadeFromGroupByHandle);
-  AUnit.CreateFunction(' function GetGroupAdditingModeByHandle(grhandle: Integer): Boolean', @DScriptGetGroupAdditingModeByHandle);
-  AUnit.CreateFunction('procedure SetGroupAdditingModeByHandle(grhandle: Integer; additingmode: Boolean)', @DScriptSetGroupAdditingModeByHandle);
-  AUnit.CreateFunction(' function GetGroupNearestEnemyIndexInMyFrontByHandle(grhandle: Integer; dist: Float): Integer', @DScriptGetGroupNearestEnemyIndexInMyFrontByHandle);
-  AUnit.CreateFunction('procedure GetGroupComeToGroupByHandle(grhandle: Integer; togrhandle: Integer; maxcomedist: Float; var x: Float; var z: Float)', @DScriptGetGroupComeToGroupByHandle);
-  AUnit.CreateFunction('procedure GetGroupComeToGroupNoTestByHandle(grhandle: Integer; togrhandle: Integer; maxcomedist: Float; var x: Float; var z: Float)', @DScriptGetGroupComeToGroupNoTestByHandle);
-  AUnit.CreateFunction(' function GetGroupCCDirToPosByHandle(grhandle: Integer): Boolean', @DScriptGetGroupCCDirToPosByHandle);
-  AUnit.CreateFunction('procedure SetGroupCCDirToPosByHandle(grhandle: Integer; ccdirtopos: Boolean)', @DScriptSetGroupCCDirToPosByHandle);
-  AUnit.CreateFunction(' function GetGroupMovementGameObjectsCountByHandle(grhandle: Integer): Integer', @DScriptGetGroupMovementGameObjectsCountByHandle);
-  AUnit.CreateFunction(' function GetGroupPositionChangedByHandle(grhandle: Integer): Boolean', @DScriptGetGroupPositionChangedByHandle);
-  AUnit.CreateFunction('procedure GetGroupCenterDirectionByHandle(grhandle: Integer; var x: Float; var y: Float; var z: Float)', @DScriptGetGroupCenterDirectionByHandle);
-  AUnit.CreateFunction('procedure SetGroupTagControlByHandle(grhandle: Integer; tagcontrol: Integer)', @DScriptSetGroupTagControlByHandle);
-  AUnit.CreateFunction(' function GetGroupTagControlByHandle(grhandle: Integer): Integer', @DScriptGetGroupTagControlByHandle);
-  AUnit.CreateFunction(' function GetGroupArmyIndexByHandle(grhandle: Integer): Integer', @DScriptGetGroupArmyIndexByHandle);
-  AUnit.CreateFunction('procedure SetGroupCancelCollectingByHandle(grhandle: Integer)', @DScriptSetGroupCancelCollectingByHandle);
-  AUnit.CreateFunction('procedure SetGroupOnStateCollectingPointReachedByHandle(grhandle: Integer; const state: String)', @DScriptSetGroupOnStateCollectingPointReachedByHandle);
-  AUnit.CreateFunction('procedure SetGroupStretchBrushMatName(grhandle: Integer; const matname: String)', @DScriptSetGroupStretchBrushMatName);
-  AUnit.CreateFunction(' function GetGroupStretchBrushMatName(grhandle: Integer): String', @DScriptGetGroupStretchBrushMatName);
-  AUnit.CreateFunction(' function GetGroupDirectVisibleGroupByHandle(grhandle1: Integer; grhandle2: Integer; offset: Float; priority: integer): Boolean', @DScriptGetGroupDirectVisibleGroupByHandle);
-  AUnit.CreateFunction(' function GetGroupCheckLineToGroup(grhandle1: Integer; grhandle2: Integer; priority: integer): Boolean', @DScriptGetGroupCheckLineToGroup);
-  AUnit.CreateFunction('procedure SetGroupFlagmanHandleByHandle(grhandle: Integer; gohandle: Integer)', @DScriptSetGroupFlagmanHandleByHandle);
-  AUnit.CreateFunction(' function GetGroupFlagmanHandleByHandle(grhandle: Integer): Integer', @DScriptGetGroupFlagmanHandleByHandle);
-  AUnit.CreateFunction('procedure GetGroupsListInArea(x: Float; y: Float; width: Float; height: Float)', @DScriptGetGroupsListInArea);
-  AUnit.CreateFunction(' function GetGroupsListCount: Integer', @DScriptGetGroupsListCount);
-  AUnit.CreateFunction(' function GetGroupsListGroupHandleByIndex(aindex: Integer): Integer', @DScriptGetGroupsListGroupHandleByIndex);
-  AUnit.CreateFunction(' function GetGroupIntersectionKoefByHandle(grhandle: Integer): Float', @DScriptGetGroupIntersectionKoefByHandle);
-  AUnit.CreateFunction('procedure SetGroupIntersectionKoefByHandle(grhandle: Integer; akoef: Float)', @DScriptSetGroupIntersectionKoefByHandle);
-  AUnit.CreateFunction('procedure GroupExecuteStateForCirclesByHandle(grhandle: Integer; const state: String)', @DScriptGroupExecuteStateForCirclesByHandle);
-  AUnit.CreateFunction('procedure SetGroupExtPointsBuild(grhandle: Integer; avalue: Boolean)', @DScriptSetGroupExtPointsBuild);
-  AUnit.CreateFunction('procedure SetGroupExtPointsMinDist(grhandle: Integer; avalue: Float)', @DScriptSetGroupExtPointsMinDist);
-  AUnit.CreateFunction('procedure SetGroupExtPointsMaxDist(grhandle: Integer; avalue: Float)', @DScriptSetGroupExtPointsMaxDist);
-  AUnit.CreateFunction('procedure SetGroupExtPointsAngle(grhandle: Integer; avalue: Float)', @DScriptSetGroupExtPointsAngle);
-  AUnit.CreateFunction('function GetGroupExtPointsBuild(grhandle: Integer): Boolean)', @DScriptGetGroupExtPointsBuild);
-  AUnit.CreateFunction('function GetGroupExtPointsMinDist(grhandle: Integer): Float)', @DScriptGetGroupExtPointsMinDist);
-  AUnit.CreateFunction('function GetGroupExtPointsMaxDist(grhandle: Integer): Float)', @DScriptGetGroupExtPointsMaxDist);
-  AUnit.CreateFunction('function GetGroupExtPointsAngle(grhandle: Integer): Float)', @DScriptGetGroupExtPointsAngle);
-  AUnit.CreateFunction(' function GetGroupStretchBrushTrackMode(grhandle: Integer): Boolean', @DScriptGetGroupStretchBrushTrackMode);
-  AUnit.CreateFunction('procedure GroupAddTrackPosition(grhandle: Integer)', @DScriptGroupAddTrackPosition);
-  AUnit.CreateFunction('procedure GroupClearTrackPosition(grhandle: Integer)', @DScriptGroupClearTrackPosition);
-  AUnit.CreateFunction(' function GroupGetTrackPositionByIndex(grhandle: Integer; aindex: Integer; var ax, az: Float): Boolean', @DScriptGroupGetTrackPositionByIndex);
-  AUnit.CreateFunction(' function GroupGetTrackAngleByIndex(grhandle: Integer; aindex: Integer; var aangle: Float): Boolean', @DScriptGroupGetTrackAngleByIndex);
-  AUnit.CreateFunction(' function GroupGetTrackColsByIndex(grhandle: Integer; aindex: Integer; var acols: Integer): Boolean', @DScriptGroupGetTrackColsByIndex);
-  AUnit.CreateFunction(' function GroupGetTrackPositionCount(grhandle: Integer): Integer', @DScriptGroupGetTrackPositionCount);
-  AUnit.CreateFunction('procedure GroupDeleteTrackByIndex(grhandle: Integer; aindex: Integer)', @DScriptGroupDeleteTrackByIndex);
-  AUnit.CreateFunction(' function GetGroupIsTrackMode(grhandle: Integer): Boolean', @DScriptGetGroupIsTrackMode);
-  AUnit.CreateFunction('procedure GetGroupTrackTargetProp(grhandle: Integer; var ax, az: Float; var aangle: Float; var acols: Integer)', @DScriptGetGroupTrackTargetProp);
-  AUnit.CreateFunction('procedure GetGroupRetreatVector(grhandle: Integer; radius, retreatdistance: Float; var x,y,z: Float)', @DScriptGetGroupRetreatVector);
-  AUnit.CreateFunction('procedure GroupRebuildCmds(grhandle: Integer)', @DScriptGroupRebuildCmds);
-  AUnit.CreateFunction(' function GetGroupActionsCount(grhandle: Integer):Integer', @DScriptGetGroupActionsCount);
-  AUnit.CreateFunction('procedure GroupActionRemoveByIndex(grhandle: Integer; aaction: Integer)', @DScriptGroupActionRemoveByIndex);
-  AUnit.CreateFunction('procedure GroupActionsClear(grhandle: Integer)', @DScriptGroupActionsClear);
-  AUnit.CreateFunction(' function GetGroupActionValueByName(grhandle: Integer; aaction: Integer; const aname: String):String', @DScriptGetGroupActionValueByName);
-  AUnit.CreateFunction(' function GetGroupActionIntValueByName(grhandle: Integer; aaction: Integer; const aname: String):Integer', @DScriptGetGroupActionIntValueByName);
-  AUnit.CreateFunction(' function GetGroupActionBoolValueByName(grhandle: Integer; aaction: Integer; const aname: String):Boolean', @DScriptGetGroupActionBoolValueByName);
-  AUnit.CreateFunction(' function GetGroupActionFloatValueByName(grhandle: Integer; aaction: Integer; const aname: String):Float', @DScriptGetGroupActionFloatValueByName);
-  AUnit.CreateFunction('procedure SetGroupActionValueByName(grhandle: Integer; aaction: Integer; const aname: String; avalue :String)', @DScriptSetGroupActionValueByName);
-  AUnit.CreateFunction('procedure SetGroupActionIntValueByName(grhandle: Integer; aaction: Integer; const aname: String; avalue :Integer)', @DScriptSetGroupActionIntValueByName);
-  AUnit.CreateFunction('procedure SetGroupActionBoolValueByName(grhandle: Integer; aaction: Integer; const aname: String; avalue :Boolean)', @DScriptSetGroupActionBoolValueByName);
-  AUnit.CreateFunction('procedure SetGroupActionFloatValueByName(grhandle: Integer; aaction: Integer; const aname: String; avalue :Float)', @DScriptSetGroupActionFloatValueByName);
-  AUnit.CreateFunction(' function GetGroupEndPointsCount(grhandle: Integer): Integer', @DScriptGetGroupEndPointsCount);
-  AUnit.CreateFunction('procedure SetGroupAlignmentToFlagmanByHandle(grhandle: Integer; aenabled: Boolean)', @DScriptSetGroupAlignmentToFlagmanByHandle);
-  AUnit.CreateFunction(' function GetGroupAlignmentToFlagmanByHandle(grhandle: Integer): Boolean', @DScriptGetGroupAlignmentToFlagmanByHandle);
-  AUnit.CreateFunction(' function GetGroupUnitsMinMaxDistanceByHandle(grhandle: Integer; var amin, amax: Float): Boolean', @DScriptGetGroupUnitsMinMaxDistanceByHandle);
-  AUnit.CreateFunction('procedure CalcGroupUnitsMinMaxDistanceByHandle(grhandle: Integer; var amin, amax: Float)', @DScriptCalcGroupUnitsMinMaxDistanceByHandle);
-  AUnit.CreateFunction('procedure SetGroupCollectingIndexByHandle(grhandle: Integer; aindex: Integer)', @DScriptSetGroupCollectingIndexByHandle);
-  AUnit.CreateFunction(' function GetGroupCollectingIndexByHandle(grhandle: Integer): Integer', @DScriptGetGroupCollectingIndexByHandle);
-  AUnit.CreateFunction('procedure GroupResetLastTimeFastCalcCentralPosition(grhandle: Integer)', @DScriptGroupResetLastTimeFastCalcCentralPosition);
-  AUnit.CreateFunction('procedure GroupCalcCentralDirectionByHandle(grhandle: Integer)', @DScriptGroupCalcCentralDirectionByHandle);
-  AUnit.CreateFunction('procedure GroupCalcCentralPositionAndDirection(grhandle: Integer)', @DScriptGroupCalcCentralPositionAndDirection);
-  AUnit.CreateFunction(' function GetGroupControlModeIntByHandle(grhandle: Integer): Integer', @DScriptGetGroupControlModeIntByHandle);
-  AUnit.CreateFunction(' function GetGroupBVRayCastIntersectedByHandle(grhandle: Integer): Integer', @DScriptGetGroupBVRayCastIntersectedByHandle);
-  AUnit.CreateFunction(' function GetGroupDelayExecuteStateNameByHandle(grhandle: Integer): String', @DScriptGetGroupDelayExecuteStateNameByHandle);
-  AUnit.CreateFunction('procedure GroupDelayExecuteStateByHandle(grhandle: Integer; const state: String; ftime: Float)', @DScriptGroupDelayExecuteStateByHandle);
-  AUnit.CreateFunction('procedure GroupCancelDelayExecuteStateByHandle(grhandle: Integer)', @DScriptGroupCancelDelayExecuteStateByHandle);
-  AUnit.CreateFunction('procedure DoGroupProcLogic0(grhandle, grattackhandle: Integer; const state: String)', @DScriptDoGroupProcLogic0);
-  AUnit.CreateFunction('procedure GroupSetStaticGridByHandle(grhandle: Integer; staticgrid: Boolean)', @DScriptGroupSetStaticGridByHandle);
-  AUnit.CreateFunction(' function GroupGetStaticGridByHandle(grhandle: Integer): Boolean', @DScriptGroupGetStaticGridByHandle);
-  AUnit.CreateFunction('procedure GroupWidthReflectByHandle(grhandle: Integer)', @DScriptGroupWidthReflectByHandle);
-  AUnit.CreateFunction('procedure GroupHeightReflectByHandle(grhandle: Integer)', @DScriptGroupHeightReflectByHandle);
-  AUnit.CreateFunction(' function GetGroupIDByHandle(grhandle: Integer): Integer', @DScriptGetGroupIDByHandle);
-  AUnit.CreateFunction('procedure GroupGameObjectsGridInitialize(grhandle: Integer; rows, cols: Integer)', @DScriptGroupGameObjectsGridInitialize);
-  AUnit.CreateFunction('procedure SetGroupNoRebuildCmdsByHandle(grhandle: Integer; val: Boolean)', @DScriptSetGroupNoRebuildCmdsByHandle);
-  AUnit.CreateFunction(' function GetGroupNoRebuildCmdsByHandle(grhandle: Integer): Boolean', @DScriptGetGroupNoRebuildCmdsByHandle);
+  AUnit.Sub_0051A78C(' function GetGroupEnabledByHandle(grhandle: Integer): Boolean', @DScriptGetGroupEnabledByHandle);
+  AUnit.Sub_0051A78C('procedure SetGroupEnabledByHandle(grhandle: Integer; Enabled: Boolean)', @DScriptSetGroupEnabledByHandle);
+  AUnit.Sub_0051A78C(' function GetGroupCurrentStateByHandle(grhandle: Integer): String', @DScriptGetGroupCurrentStateByHandle);
+  AUnit.Sub_0051A78C('procedure GroupSwitchToByHandle(grhandle: Integer; const state: String)', @DScriptGroupSwitchToByHandle);
+  AUnit.Sub_0051A78C(' function CreateGroup(const playername: String; const groupname: String): Integer', @DScriptCreateGroup);
+  AUnit.Sub_0051A78C(' function CreateGroupByPlHandle(const playerhandle: Integer; const groupname: String): Integer', @DScriptCreateGroupByPlHandle);
+  AUnit.Sub_0051A78C('procedure GroupAddGameObjectByHandle(grhandle: Integer; gohandle: Integer)', @DScriptGroupAddGameObjectByHandle);
+  AUnit.Sub_0051A78C('procedure GroupRemoveGameObjectByHandle(grhandle: Integer; gohandle: Integer)', @DScriptGroupRemoveGameObjectByHandle);
+  AUnit.Sub_0051A78C('procedure GroupClearGameObjectsByHandle(grhandle: Integer)', @DScriptGroupClearGameObjectsByHandle);
+  AUnit.Sub_0051A78C(' function GetGroupCountGameObjectsByHandle(grhandle: Integer): Integer', @DScriptGetGroupCountGameObjectsByHandle);
+  AUnit.Sub_0051A78C(' function GetGroupGOHandleByGOIndexByHandle(grhandle: Integer; gameobjectindex: Integer): Integer', @DScriptGetGroupGOHandleByGOIndexByHandle);
+  AUnit.Sub_0051A78C('procedure RemoveGroupByHandle(grhandle: Integer)', @DScriptRemoveGroupByHandle);
+  AUnit.Sub_0051A78C(' function CountGroup(const playername: String): Integer', @DScriptCountGroup);
+  AUnit.Sub_0051A78C(' function CountGroupByHandle(playerhandle: Integer): Integer', @DScriptCountGroupByHandle);
+  AUnit.Sub_0051A78C(' function GetGroupNameByIndex(const playername: String; groupindex: Integer): String', @DScriptGetGroupNameByIndex);
+  AUnit.Sub_0051A78C(' function GetGRHandleByIndex(const playername: String; groupindex: Integer): Integer', @DScriptGetGRHandleByIndex);
+  AUnit.Sub_0051A78C(' function GetGRHandleByPlayerHandleByIndex(playerhandle: Integer; groupindex: Integer): Integer', @DScriptGetGRHandleByPlayerHandleByIndex);
+  AUnit.Sub_0051A78C('procedure GroupSetMovementModeByHandle(grhandle: Integer; const movementmode: String)', @DScriptGroupSetMovementModeByHandle);
+  AUnit.Sub_0051A78C(' function GroupGetMinXByHandle(grhandle: Integer): Float', @DScriptGroupGetMinXByHandle);
+  AUnit.Sub_0051A78C(' function GroupGetMinYByHandle(grhandle: Integer): Float', @DScriptGroupGetMinYByHandle);
+  AUnit.Sub_0051A78C(' function GroupGetOffsetXByHandle(grhandle: Integer): Float', @DScriptGroupGetOffsetXByHandle);
+  AUnit.Sub_0051A78C(' function GroupGetOffsetYByHandle(grhandle: Integer): Float', @DScriptGroupGetOffsetYByHandle);
+  AUnit.Sub_0051A78C(' function GroupGetMovementModeByHandle(grhandle: Integer): String', @DScriptGroupGetMovementModeByHandle);
+  AUnit.Sub_0051A78C(' function GetGroupCurrentPlayerName(): String', @DScriptGetGroupCurrentPlayerName);
+  AUnit.Sub_0051A78C(' function GetGroupCurrentGroupName(): String', @DScriptGetGroupCurrentGroupName);
+  AUnit.Sub_0051A78C(' function GetGroupCurrentGRHandle(): Integer', @DScriptGetGroupCurrentGRHandle);
+  AUnit.Sub_0051A78C(' function GetGroupStateTargetPositionXByHandle(grhandle: Integer): Float', @DScriptGetGroupStateTargetPositionXByHandle);
+  AUnit.Sub_0051A78C(' function GetGroupStateTargetPositionYByHandle(grhandle: Integer): Float', @DScriptGetGroupStateTargetPositionYByHandle);
+  AUnit.Sub_0051A78C(' function GetGroupStateTargetPositionZByHandle(grhandle: Integer): Float', @DScriptGetGroupStateTargetPositionZByHandle);
+  AUnit.Sub_0051A78C('procedure SetGroupValueByHandle(grhandle: Integer; const key: String; const value: String)', @DScriptSetGroupValueByHandle);
+  AUnit.Sub_0051A78C(' function GetGroupValueByHandle(grhandle: Integer; const key: String): String', @DScriptGetGroupValueByHandle);
+  AUnit.Sub_0051A78C(' function GetGroupGameObjectExistsByHandle(grhandle: Integer; const basename: String): Boolean', @DScriptGetGroupGameObjectExistsByHandle);
+  AUnit.Sub_0051A78C(' function GetGroupNearestGameObjectByHandle(gohandle: Integer; resgrhandle: Integer): Integer', @DScriptGetGroupNearestGameObjectByHandle);
+  AUnit.Sub_0051A78C('procedure GroupExecuteStateByHandle(grhandle: Integer; const state: String)', @DScriptGroupExecuteStateByHandle);
+  AUnit.Sub_0051A78C('procedure GroupSetDesignTimeByHandle(grhandle: Integer; designtime: Boolean)', @DScriptGroupSetDesignTimeByHandle);
+  AUnit.Sub_0051A78C(' function GroupGetDesignTimeByHandle(grhandle: Integer): Boolean', @DScriptGroupGetDesignTimeByHandle);
+  AUnit.Sub_0051A78C('procedure GroupSetPositionByHandle(grhandle: Integer; x: Float; y: Float; z: Float)', @DScriptGroupSetPositionByHandle);
+  AUnit.Sub_0051A78C('procedure GroupSetPositionTrackNodesByHandle(grhandle: Integer; x: Float; y: Float; z: Float)', @DScriptGroupSetPositionTrackNodesByHandle);
+  AUnit.Sub_0051A78C('procedure GroupSetDirectionByHandle(grhandle: Integer; x: Float; y: Float; z: Float)', @DScriptGroupSetDirectionByHandle);
+  AUnit.Sub_0051A78C('procedure GroupSetDirectPosAndDirByHandle(grhandle: Integer; x, y, z, dirx, diry, dirz: Float)', @DScriptGroupSetDirectPosAndDirByHandle);
+  AUnit.Sub_0051A78C('procedure GroupSetObjectsDirectionByHandle(grhandle: Integer; x: Float; y: Float; z: Float)', @DScriptGroupSetObjectsDirectionByHandle);
+  AUnit.Sub_0051A78C('procedure GroupSetMinXByHandle(grhandle: Integer; minx: Float)', @DScriptGroupSetMinXByHandle);
+  AUnit.Sub_0051A78C('procedure GroupSetMinYByHandle(grhandle: Integer; miny: Float)', @DScriptGroupSetMinYByHandle);
+  AUnit.Sub_0051A78C(' function GroupGetCentralPositionXByHandle(grhandle: Integer): Float', @DScriptGroupGetCentralPositionXByHandle);
+  AUnit.Sub_0051A78C(' function GroupGetCentralPositionYByHandle(grhandle: Integer): Float', @DScriptGroupGetCentralPositionYByHandle);
+  AUnit.Sub_0051A78C(' function GroupGetCentralPositionZByHandle(grhandle: Integer): Float', @DScriptGroupGetCentralPositionZByHandle);
+  AUnit.Sub_0051A78C('procedure GroupSetRandomOffsetByHandle(grhandle: Integer; randomoffset: Boolean)', @DScriptGroupSetRandomOffsetByHandle);
+  AUnit.Sub_0051A78C(' function GroupGetRandomOffsetByHandle(grhandle: Integer): Boolean', @DScriptGroupGetRandomOffsetByHandle);
+  AUnit.Sub_0051A78C('procedure GroupGameObjectsGridSetColumnsByHandle(grhandle: Integer; columns: Integer)', @DScriptGroupGameObjectsGridSetColumnsByHandle);
+  AUnit.Sub_0051A78C(' function GroupGameObjectsGridGetColumnsByHandle(grhandle: Integer): Integer', @DScriptGroupGameObjectsGridGetColumnsByHandle);
+  AUnit.Sub_0051A78C(' function GroupGameObjectsGridGetRowsByHandle(grhandle: Integer): Integer', @DScriptGroupGameObjectsGridGetRowsByHandle);
+  AUnit.Sub_0051A78C('procedure GroupGameObjectsGridSetGridFormatByHandle(grhandle: Integer; const gridformat: String)', @DScriptGroupGameObjectsGridSetGridFormatByHandle);
+  AUnit.Sub_0051A78C(' function GroupGameObjectsGridGetGridFormatByHandle(grhandle: Integer): String', @DScriptGroupGameObjectsGridGetGridFormatByHandle);
+  AUnit.Sub_0051A78C('procedure GroupApplyByHandle(grhandle: Integer)', @DScriptGroupApplyByHandle);
+  AUnit.Sub_0051A78C('procedure GroupGameObjectsGridRebuildByHandle(grhandle: Integer)', @DScriptGroupGameObjectsGridRebuildByHandle);
+  AUnit.Sub_0051A78C('procedure GroupGameObjectsGridRebuildExtByHandle(grhandle: Integer; x, y, dirx, diry: Float)', @DScriptGroupGameObjectsGridRebuildExtByHandle);
+  AUnit.Sub_0051A78C('procedure GroupGameObjectsGridRebuildExtDefaultByHandle(grhandle: Integer)', @DScriptGroupGameObjectsGridRebuildExtDefaultByHandle);
+  AUnit.Sub_0051A78C('procedure GroupSetOffsetXByHandle(grhandle: Integer; offsetx: Float)', @DScriptGroupSetOffsetXByHandle);
+  AUnit.Sub_0051A78C('procedure GroupSetOffsetyByHandle(grhandle: Integer; offsety: Float)', @DScriptGroupSetOffsetyByHandle);
+  AUnit.Sub_0051A78C('procedure GroupSetAngleByHandle(grhandle: Integer; angle: Float)', @DScriptGroupSetAngleByHandle);
+  AUnit.Sub_0051A78C(' function GroupGetAngleByHandle(grhandle: Integer): Float', @DScriptGroupGetAngleByHandle);
+  AUnit.Sub_0051A78C('procedure GroupSetNearestPointByHandle(grhandle: Integer; nearestpoint: Boolean)', @DScriptGroupSetNearestPointByHandle);
+  AUnit.Sub_0051A78C(' function GroupGetNearestPointByHandle(grhandle: Integer): Boolean', @DScriptGroupGetNearestPointByHandle);
+  AUnit.Sub_0051A78C(' function GroupGetDirectionXByHandle(grhandle: Integer): Float', @DScriptGroupGetDirectionXByHandle);
+  AUnit.Sub_0051A78C(' function GroupGetDirectionYByHandle(grhandle: Integer): Float', @DScriptGroupGetDirectionYByHandle);
+  AUnit.Sub_0051A78C(' function GroupGetDirectionZByHandle(grhandle: Integer): Float', @DScriptGroupGetDirectionZByHandle);
+  AUnit.Sub_0051A78C(' function GroupGetPermitWidthReflectionByHandle(grhandle: Integer): Boolean', @DScriptGroupGetPermitWidthReflectionByHandle);
+  AUnit.Sub_0051A78C(' function GroupGetPermitHeightReflectionByHandle(grhandle: Integer): Boolean', @DScriptGroupGetPermitHeightReflectionByHandle);
+  AUnit.Sub_0051A78C('procedure GroupSetPermitWidthReflectionByHandle(grhandle: Integer; permitwidthreflection: Boolean)', @DScriptGroupSetPermitWidthReflectionByHandle);
+  AUnit.Sub_0051A78C('procedure GroupSetPermitHeightReflectionByHandle(grhandle: Integer; permitheightreflection: Boolean)', @DScriptGroupSetPermitHeightReflectionByHandle);
+  AUnit.Sub_0051A78C(' function GroupGetFindPathByHandle(grhandle: Integer): Boolean', @DScriptGroupGetFindPathByHandle);
+  AUnit.Sub_0051A78C(' function GroupGetDirectPathByHandle(grhandle: Integer): Boolean', @DScriptGroupGetDirectPathByHandle);
+  AUnit.Sub_0051A78C(' function GroupGetDirectPathColPointCancel(grhandle: Integer): Boolean', @DScriptGroupGetDirectPathColPointCancel);
+  AUnit.Sub_0051A78C('procedure GroupSetDirectPathColPointCancel(grhandle: Integer; directpathcolpointcancel: Boolean)', @DScriptGroupSetDirectPathColPointCancel);
+  AUnit.Sub_0051A78C(' function GroupGetTopLeftCoordXByHandle(grhandle: Integer): Float', @DScriptGroupGetTopLeftCoordXByHandle);
+  AUnit.Sub_0051A78C(' function GroupGetTopLeftCoordYByHandle(grhandle: Integer): Float', @DScriptGroupGetTopLeftCoordYByHandle);
+  AUnit.Sub_0051A78C(' function GroupGetTopLeftCoordZByHandle(grhandle: Integer): Float', @DScriptGroupGetTopLeftCoordZByHandle);
+  AUnit.Sub_0051A78C(' function GroupGetTopRightCoordXByHandle(grhandle: Integer): Float', @DScriptGroupGetTopRightCoordXByHandle);
+  AUnit.Sub_0051A78C(' function GroupGetTopRightCoordYByHandle(grhandle: Integer): Float', @DScriptGroupGetTopRightCoordYByHandle);
+  AUnit.Sub_0051A78C(' function GroupGetTopRightCoordZByHandle(grhandle: Integer): Float', @DScriptGroupGetTopRightCoordZByHandle);
+  AUnit.Sub_0051A78C(' function GroupGetBottomLeftCoordXByHandle(grhandle: Integer): Float', @DScriptGroupGetBottomLeftCoordXByHandle);
+  AUnit.Sub_0051A78C(' function GroupGetBottomLeftCoordYByHandle(grhandle: Integer): Float', @DScriptGroupGetBottomLeftCoordYByHandle);
+  AUnit.Sub_0051A78C(' function GroupGetBottomLeftCoordZByHandle(grhandle: Integer): Float', @DScriptGroupGetBottomLeftCoordZByHandle);
+  AUnit.Sub_0051A78C(' function GroupGetBottomRightCoordXByHandle(grhandle: Integer): Float', @DScriptGroupGetBottomRightCoordXByHandle);
+  AUnit.Sub_0051A78C(' function GroupGetBottomRightCoordYByHandle(grhandle: Integer): Float', @DScriptGroupGetBottomRightCoordYByHandle);
+  AUnit.Sub_0051A78C(' function GroupGetBottomRightCoordZByHandle(grhandle: Integer): Float', @DScriptGroupGetBottomRightCoordZByHandle);
+  AUnit.Sub_0051A78C(' function GroupGetRadiusByHandle(grhandle: Integer): Float', @DScriptGroupGetRadiusByHandle);
+  AUnit.Sub_0051A78C(' function GroupGetPositionXByHandle(grhandle: Integer): Float', @DScriptGroupGetPositionXByHandle);
+  AUnit.Sub_0051A78C(' function GroupGetPositionYByHandle(grhandle: Integer): Float', @DScriptGroupGetPositionYByHandle);
+  AUnit.Sub_0051A78C(' function GroupGetPositionZByHandle(grhandle: Integer): Float', @DScriptGroupGetPositionZByHandle);
+  AUnit.Sub_0051A78C('procedure GroupCalcCentralPositionByHandle(grhandle: Integer)', @DScriptGroupCalcCentralPositionByHandle);
+  AUnit.Sub_0051A78C('procedure GroupGameObjectsGridSetNeedDefragmantationByHandle(grhandle: Integer; needdefragmentation: Boolean)', @DScriptGroupGameObjectsGridSetNeedDefragmantationByHandle);
+  AUnit.Sub_0051A78C(' function GroupGameObjectsGridGetNeedDefragmantationByHandle(grhandle: Integer): Boolean', @DScriptGroupGameObjectsGridGetNeedDefragmantationByHandle);
+  AUnit.Sub_0051A78C(' function GroupGetAbsoluteHeightByHandle(grhandle: Integer): Float', @DScriptGroupGetAbsoluteHeightByHandle);
+  AUnit.Sub_0051A78C(' function GroupGetAbsoluteWidthByHandle(grhandle: Integer): Float', @DScriptGroupGetAbsoluteWidthByHandle);
+  AUnit.Sub_0051A78C(' function GroupGetDistanceByHandle(grhandle: Integer; grhandletarget: Integer): Float', @DScriptGroupGetDistanceByHandle);
+  AUnit.Sub_0051A78C('procedure GroupTurnToGroupByHandle(grhandle: Integer; grhandletarget: Integer)', @DScriptGroupTurnToGroupByHandle);
+  AUnit.Sub_0051A78C('procedure GroupSetPickedByHandle(grhandle: Integer; picked: Boolean)', @DScriptGroupSetPickedByHandle);
+  AUnit.Sub_0051A78C(' function GroupGetPickedByHandle(grhandle: Integer): Boolean', @DScriptGroupGetPickedByHandle);
+  AUnit.Sub_0051A78C(' function GetGroupGameObjectsGridIsGameObjectInRowByHandle(grhandle: Integer; gohandle: Integer; index: Integer): Boolean', @DScriptGetGroupGameObjectsGridIsGameObjectInRowByHandle);
+  AUnit.Sub_0051A78C(' function GetGroupGameObjectsGridIsGameObjectInColByHandle(grhandle: Integer; gohandle: Integer; index: Integer): Boolean', @DScriptGetGroupGameObjectsGridIsGameObjectInColByHandle);
+  AUnit.Sub_0051A78C(' function GetGroupGameObjectHandleByGridColRow(grhandle: Integer; col: Integer; row: Integer): Integer', @DScriptGetGroupGameObjectHandleByGridColRow);
+  AUnit.Sub_0051A78C(' function GetGroupGameObjectHandleByGridColRowNearest(grhandle: Integer; col: Integer; row: Integer; colnearest: Boolean; rownearest: Boolean): Integer', @DScriptGetGroupGameObjectHandleByGridColRowNearest);
+  AUnit.Sub_0051A78C('procedure GroupApplyExtByHandle(grhandle: Integer)', @DScriptGroupApplyExtByHandle);
+  AUnit.Sub_0051A78C(' function GroupGameObjectsGridGetIsDefragmentationNeededByHandle(grhandle: Integer): Boolean', @DScriptGroupGameObjectsGridGetIsDefragmentationNeededByHandle);
+  AUnit.Sub_0051A78C(' function GroupGetCenterFirstRowXByHandle(grhandle: Integer): Float', @DScriptGroupGetCenterFirstRowXByHandle);
+  AUnit.Sub_0051A78C(' function GroupGetCenterFirstRowZByHandle(grhandle: Integer): Float', @DScriptGroupGetCenterFirstRowZByHandle);
+  AUnit.Sub_0051A78C(' function GroupGetCenterLastRowXByHandle(grhandle: Integer): Float', @DScriptGroupGetCenterLastRowXByHandle);
+  AUnit.Sub_0051A78C(' function GroupGetCenterLastRowZByHandle(grhandle: Integer): Float', @DScriptGroupGetCenterLastRowZByHandle);
+  AUnit.Sub_0051A78C('procedure GroupFastCalcCentralPositionByHandle(grhandle: Integer)', @DScriptGroupFastCalcCentralPositionByHandle);
+  AUnit.Sub_0051A78C(' function GroupGetIsEnemyByHandle(grhandle: Integer; enemygrhandle: Integer): Boolean', @DScriptGroupGetIsEnemyByHandle);
+  AUnit.Sub_0051A78C(' function GetGroupIntValueByHandle(grhandle: Integer; const key: String): Integer', @DScriptGetGroupIntValueByHandle);
+  AUnit.Sub_0051A78C('procedure SetGroupIntValueByHandle(grhandle: Integer; const key: String; value: Integer)', @DScriptSetGroupIntValueByHandle);
+  AUnit.Sub_0051A78C('procedure SetGroupStateTargetPositionByHandle(grhandle: Integer; x: Float; y: Float; z: Float)', @DScriptSetGroupStateTargetPositionByHandle);
+  AUnit.Sub_0051A78C(' function GetGroupFloatValueByHandle(grhandle: Integer; const key: String): Float', @DScriptGetGroupFloatValueByHandle);
+  AUnit.Sub_0051A78C('procedure SetGroupFloatValueByHandle(grhandle: Integer; const key: String; value: Float)', @DScriptSetGroupFloatValueByHandle);
+  AUnit.Sub_0051A78C(' function GetGroupCountNearestObjectsByHandle(grhandle: Integer): Integer', @DScriptGetGroupCountNearestObjectsByHandle);
+  AUnit.Sub_0051A78C('procedure GroupClearNearestObjectsByHandle(grhandle: Integer)', @DScriptGroupClearNearestObjectsByHandle);
+  AUnit.Sub_0051A78C('procedure GroupGetNearestObjectsInAreaByHandle(grhandle: Integer; x: Float; y: Float; width: Float; height: Float)', @DScriptGroupGetNearestObjectsInAreaByHandle);
+  AUnit.Sub_0051A78C(' function GetGroupNearestObjectsByHandle(grhandle: Integer; index: Integer): Integer', @DScriptGetGroupNearestObjectsByHandle);
+  AUnit.Sub_0051A78C('procedure GroupSetDirectionViaAngleByHandle(grhandle: Integer; angle: Float)', @DScriptGroupSetDirectionViaAngleByHandle);
+  AUnit.Sub_0051A78C(' function GetAngleViaDirectionByHandle(grhandle: Integer): Float', @DScriptGetAngleViaDirectionByHandle);
+  AUnit.Sub_0051A78C(' function GetInvertAngleViaDirectionByHandle(grhandle: Integer): Float', @DScriptGetInvertAngleViaDirectionByHandle);
+  AUnit.Sub_0051A78C(' function GroupGameObjectsGridGetCountNullCellsHandle(grhandle: Integer): Integer', @DScriptGroupGameObjectsGridGetCountNullCellsHandle);
+  AUnit.Sub_0051A78C(' function GroupGameObjectsGridGetGameObjectHandlePosition(gohandle: Integer; var col: Integer; var row: Integer): Boolean', @DScriptGroupGameObjectsGridGetGameObjectHandlePosition);
+  AUnit.Sub_0051A78C('procedure GroupGameObjectsGridSetGameObjectHandlePosition(gohandle: Integer; const col: Integer; const row: Integer)', @DScriptGroupGameObjectsGridSetGameObjectHandlePosition);
+  AUnit.Sub_0051A78C('procedure GroupGameObjectsGridDefragmantationByHandle(grhandle: Integer)', @DScriptGroupGameObjectsGridDefragmantationByHandle);
+  AUnit.Sub_0051A78C(' function GroupGameObjectsGridGetIsDefragmentationNeededHByHandle(grhandle: Integer): Boolean', @DScriptGroupGameObjectsGridGetIsDefragmentationNeededHByHandle);
+  AUnit.Sub_0051A78C('procedure GroupGameObjectsGridDefragmantationHByHandle(grhandle: Integer)', @DScriptGroupGameObjectsGridDefragmantationHByHandle);
+  AUnit.Sub_0051A78C('procedure SetGroupMakeCollectingPointsByHandle(grhandle: integer; makecollectingpoints: boolean)', @DScriptSetGroupMakeCollectingPointsByHandle);
+  AUnit.Sub_0051A78C(' function GetGroupMakeCollectingPointsByHandle(grhandle: Integer): Boolean', @DScriptGetGroupMakeCollectingPointsByHandle);
+  AUnit.Sub_0051A78C('procedure SetGroupCollectingPointsMinAngleByHandle(grhandle: integer; aminangle: Float)', @DScriptSetGroupCollectingPointsMinAngleByHandle);
+  AUnit.Sub_0051A78C(' function GetGroupCollectingPointsMinAngleByHandle(grhandle: Integer): Float', @DScriptGetGroupCollectingPointsMinAngleByHandle);
+  AUnit.Sub_0051A78C('procedure SetGroupSmoothPointsStartByHandle(grhandle: integer; smoothpointsstart: boolean)', @DScriptSetGroupSmoothPointsStartByHandle);
+  AUnit.Sub_0051A78C(' function GetGroupSmoothPointsStartByHandle(grhandle: Integer): Boolean', @DScriptGetGroupSmoothPointsStartByHandle);
+  AUnit.Sub_0051A78C('procedure SetGroupSmoothPointsEndByHandle(grhandle: integer; smoothpointsend: boolean)', @DScriptSetGroupSmoothPointsEndByHandle);
+  AUnit.Sub_0051A78C(' function GetGroupSmoothPointsEndByHandle(grhandle: Integer): Boolean', @DScriptGetGroupSmoothPointsEndByHandle);
+  AUnit.Sub_0051A78C('procedure SetGroupUseArrowAngleByHandle(grhandle: integer; usearrowangle: boolean)', @DScriptSetGroupUseArrowAngleByHandle);
+  AUnit.Sub_0051A78C(' function GetGroupUseArrowAngleByHandle(grhandle: Integer): Boolean', @DScriptGetGroupUseArrowAngleByHandle);
+  AUnit.Sub_0051A78C('procedure SetGroupStretchFactorByHandle(grhandle: integer; stretchfactor: Float)', @DScriptSetGroupStretchFactorByHandle);
+  AUnit.Sub_0051A78C(' function GetGroupStretchFactorByHandle(grhandle: Integer): Float', @DScriptGetGroupStretchFactorByHandle);
+  AUnit.Sub_0051A78C('procedure SetGroupCollisionPriorityByHandle(grhandle: integer; collisionpriority: Integer)', @DScriptSetGroupCollisionPriorityByHandle);
+  AUnit.Sub_0051A78C(' function GetGroupCollisionPriorityByHandle(grhandle: Integer): Integer', @DScriptGetGroupCollisionPriorityByHandle);
+  AUnit.Sub_0051A78C('procedure SetGroupTestPriorityOptionByHandle(grhandle: integer; tpo: String)', @DScriptSetGroupTestPriorityOptionByHandle);
+  AUnit.Sub_0051A78C(' function GetGroupTestPriorityOptionByHandle(grhandle: Integer): String', @DScriptGetGroupTestPriorityOptionByHandle);
+  AUnit.Sub_0051A78C(' function GetGroupUncollidedPositionByHandle(grhandle: Integer; x: Float; y: Float; rad: Integer; var resx: Float; var resy: Float): Boolean', @DScriptGetGroupUncollidedPositionByHandle);
+  AUnit.Sub_0051A78C(' function GetGroupSTOHandleByHandle(grhandle: Integer): Integer', @DScriptGetGroupSTOHandleByHandle);
+  AUnit.Sub_0051A78C('procedure SetGroupSTOHandleByHandle(grhandle: Integer; stohandle: Integer)', @DScriptSetGroupSTOHandleByHandle);
+  AUnit.Sub_0051A78C(' function GetGroupSTOTypeByHandle(grhandle: Integer): Integer', @DScriptGetGroupSTOTypeByHandle);
+  AUnit.Sub_0051A78C(' function GetGroupSTArrowAngleByHandle(grhandle: Integer): Float', @DScriptGetGroupSTArrowAngleByHandle);
+  AUnit.Sub_0051A78C('procedure SetGroupSTArrowAngleByHandle(grhandle: Integer; angle: Float)', @DScriptSetGroupSTArrowAngleByHandle);
+  AUnit.Sub_0051A78C(' function GetGroupStateCollectingCounterByHandle(grhandle: integer): Integer', @DScriptGetGroupStateCollectingCounterByHandle);
+  AUnit.Sub_0051A78C('procedure SetGroupPriorityByHandle(priority: Integer; grhandle: Integer)', @DScriptSetGroupPriorityByHandle);
+  AUnit.Sub_0051A78C(' function GetGroupPriorityByHandle(grhandle: Integer): Integer', @DScriptGetGroupPriorityByHandle);
+  AUnit.Sub_0051A78C('procedure SetGroupCircularByHandle(grhandle: integer; circular: Boolean)', @DScriptSetGroupCircularByHandle);
+  AUnit.Sub_0051A78C(' function GetGroupCircularByHandle(grhandle: integer): Boolean', @DScriptGetGroupCircularByHandle);
+  AUnit.Sub_0051A78C(' function GetGroupCircularBuildedByHandle(grhandle: integer): Boolean', @DScriptGetGroupCircularBuildedByHandle);
+  AUnit.Sub_0051A78C(' function GetGroupBaseReflectedByHandle(grhandle: integer): Boolean', @DScriptGetGroupBaseReflectedByHandle);
+  AUnit.Sub_0051A78C(' function GetGroupFinalReflectedByHandle(grhandle: integer): Boolean', @DScriptGetGroupFinalReflectedByHandle);
+  AUnit.Sub_0051A78C(' function GetGroupTagByHandle(grhandle: Integer): Integer', @DScriptGetGroupTagByHandle);
+  AUnit.Sub_0051A78C('procedure SetGroupTagByHandle(grhandle: Integer; tag: Integer)', @DScriptSetGroupTagByHandle);
+  AUnit.Sub_0051A78C(' function GetGroupRelativeQuarterExtByHandle(grhandle1: integer; grhandle2: integer; fov: Float): integer', @DScriptGetGroupRelativeQuarterExtByHandle);
+  AUnit.Sub_0051A78C(' function GetGroupRelativeQuarterPointExtByHandle(grhandle: integer; x: Float; y: Float; fov: Float): integer', @DScriptGetGroupRelativeQuarterPointExtByHandle);
+  AUnit.Sub_0051A78C(' function GetGroupPlayerHandleByHandle(grhandle: integer): integer', @DScriptGetGroupPlayerHandleByHandle);
+  AUnit.Sub_0051A78C(' function GetGroupBoolValueByHandle(grhandle: Integer; const key: String): Boolean', @DScriptGetGroupBoolValueByHandle);
+  AUnit.Sub_0051A78C('procedure SetGroupBoolValueByHandle(grhandle: Integer; const key: String; value: Boolean)', @DScriptSetGroupBoolValueByHandle);
+  AUnit.Sub_0051A78C('procedure SetGroupValueIndByHandle(grhandle: Integer; index: Integer; const value: String)', @DScriptSetGroupValueIndByHandle);
+  AUnit.Sub_0051A78C(' function GetGroupValueIndByHandle(grhandle: Integer; index: Integer): String', @DScriptGetGroupValueIndByHandle);
+  AUnit.Sub_0051A78C(' function GetGroupIntValueIndByHandle(grhandle: Integer; index: Integer): Integer', @DScriptGetGroupIntValueIndByHandle);
+  AUnit.Sub_0051A78C('procedure SetGroupIntValueIndByHandle(grhandle: Integer; index: Integer; value: Integer)', @DScriptSetGroupIntValueIndByHandle);
+  AUnit.Sub_0051A78C(' function GetGroupFloatValueIndByHandle(grhandle: Integer; index: Integer): Float', @DScriptGetGroupFloatValueIndByHandle);
+  AUnit.Sub_0051A78C('procedure SetGroupFloatValueIndByHandle(grhandle: Integer; index: Integer; value: Float)', @DScriptSetGroupFloatValueIndByHandle);
+  AUnit.Sub_0051A78C(' function GetGroupBoolValueIndByHandle(grhandle: Integer; index: Integer): Boolean', @DScriptGetGroupBoolValueIndByHandle);
+  AUnit.Sub_0051A78C('procedure SetGroupBoolValueIndByHandle(grhandle: Integer; index: Integer; value: Boolean)', @DScriptSetGroupBoolValueIndByHandle);
+  AUnit.Sub_0051A78C(' function GetGroupKeyNameIndByHandle(grhandle: Integer; index: Integer): String', @DScriptGetGroupKeyNameIndByHandle);
+  AUnit.Sub_0051A78C('procedure SetGroupKeyNameIndByHandle(grhandle: Integer; index: Integer; const name: String)', @DScriptSetGroupKeyNameIndByHandle);
+  AUnit.Sub_0051A78C('procedure SetGroupCollidedStateNameByHandle(grhandle: Integer; const statename: String)', @DScriptSetGroupCollidedStateNameByHandle);
+  AUnit.Sub_0051A78C('procedure SetGroupUncollidedStateNameByHandle(grhandle: Integer; const statename: String)', @DScriptSetGroupUncollidedStateNameByHandle);
+  AUnit.Sub_0051A78C('procedure SetGroupCollisionStateNamesByHandle(grhandle: Integer; const collidedstatename: String; const uncollidedstatename: String)', @DScriptSetGroupCollisionStateNamesByHandle);
+  AUnit.Sub_0051A78C(' function GetGroupVarsCountByHandle(grhandle: Integer): Integer', @DScriptGetGroupVarsCountByHandle);
+  AUnit.Sub_0051A78C('procedure SetGroupVarsCountByHandle(grhandle: Integer; count: Integer)', @DScriptSetGroupVarsCountByHandle);
+  AUnit.Sub_0051A78C('procedure SetGroupGameObjectsCurrentPointByHandle(grhandle: Integer; index: Integer)', @DScriptSetGroupGameObjectsCurrentPointByHandle);
+  AUnit.Sub_0051A78C('procedure SetGroupGameObjectsExecuteStateByHandle(grhandle: Integer; const statename: String)', @DScriptSetGroupGameObjectsExecuteStateByHandle);
+  AUnit.Sub_0051A78C('procedure SetGroupGameObjectsExecuteStateByCollideTagByHandle(grhandle: Integer; atag: Integer; const statename: String)', @DScriptSetGroupGameObjectsExecuteStateByCollideTagByHandle);
+  AUnit.Sub_0051A78C('procedure SetGroupGameObjectsDelayExecuteStateByHandle(grhandle: Integer; const statename: String; aoffset, anoise, ainc: Float)', @DScriptSetGroupGameObjectsDelayExecuteStateByHandle);
+  AUnit.Sub_0051A78C('procedure SetGroupGameObjectsTrackPointClearByHandle(grhandle: Integer)', @DScriptSetGroupGameObjectsTrackPointClearByHandle);
+  AUnit.Sub_0051A78C('procedure SetGroupGameObjectsSwitchToStateByHandle(grhandle: Integer; const statename: String)', @DScriptSetGroupGameObjectsSwitchToStateByHandle);
+  AUnit.Sub_0051A78C('procedure SetGroupGameObjectsIntValueByHandle(grhandle: Integer; const key: String; value: Integer)', @DScriptSetGroupGameObjectsIntValueByHandle);
+  AUnit.Sub_0051A78C('procedure SetGroupGameObjectsFloatValueByHandle(grhandle: Integer; const key: String; value: Float)', @DScriptSetGroupGameObjectsFloatValueByHandle);
+  AUnit.Sub_0051A78C('procedure SetGroupGameObjectsBoolValueByHandle(grhandle: Integer; const key: String; value: Boolean)', @DScriptSetGroupGameObjectsBoolValueByHandle);
+  AUnit.Sub_0051A78C('procedure SetGroupGameObjectsValueByHandle(grhandle: Integer; const key: String; const value: String)', @DScriptSetGroupGameObjectsValueByHandle);
+  AUnit.Sub_0051A78C('procedure SetGroupGameObjectsIntValueIndByHandle(grhandle: Integer; index: Integer; value: Integer)', @DScriptSetGroupGameObjectsIntValueIndByHandle);
+  AUnit.Sub_0051A78C('procedure SetGroupGameObjectsFloatValueIndByHandle(grhandle: Integer; index: Integer; value: Float)', @DScriptSetGroupGameObjectsFloatValueIndByHandle);
+  AUnit.Sub_0051A78C('procedure SetGroupGameObjectsValueIndByHandle(grhandle: Integer; index: Integer; const value: String)', @DScriptSetGroupGameObjectsValueIndByHandle);
+  AUnit.Sub_0051A78C('procedure SetGroupGameObjectsBoolValueIndByHandle(grhandle: Integer; index: Integer; value: Boolean)', @DScriptSetGroupGameObjectsBoolValueIndByHandle);
+  AUnit.Sub_0051A78C('procedure SetGroupGameObjectsExecuteStateResetTrackPointByHandle(grhandle: Integer; const statename: String)', @DScriptSetGroupGameObjectsExecuteStateResetTrackPointByHandle);
+  AUnit.Sub_0051A78C(' function GetGroupNameByHandle(grhandle: Integer): String', @DScriptGetGroupNameByHandle);
+  AUnit.Sub_0051A78C(' function GetGroupStringTagByHandle(grhandle: Integer): String', @DScriptGetGroupStringTagByHandle);
+  AUnit.Sub_0051A78C('procedure SetGroupStringTagByHandle(grhandle: Integer; const tag: String)', @DScriptSetGroupStringTagByHandle);
+  AUnit.Sub_0051A78C('procedure SetMinMaxGridCols(grhandle: Integer; mincol: Integer; maxcol: Integer)', @DScriptSetMinMaxGridCols);
+  AUnit.Sub_0051A78C('procedure GetMinMaxGridCols(grhandle: Integer; var mincol: Integer; var maxcol: Integer)', @DScriptGetMinMaxGridCols);
+  AUnit.Sub_0051A78C('procedure SetGroupNameByHandle(grhandle: Integer; const name: String)', @DScriptSetGroupNameByHandle);
+  AUnit.Sub_0051A78C(' function GetGroupIndexByHandle(grhandle: Integer): Integer', @DScriptGetGroupIndexByHandle);
+  AUnit.Sub_0051A78C(' function GetGroupEnemyGRHandleInAreaByHandle(grhandle: Integer; x: Float; y: Float; width: Float; height: Float): Integer', @DScriptGetGroupEnemyGRHandleInAreaByHandle);
+  AUnit.Sub_0051A78C(' function GetGroupFriendGRHandleInAreaByHandle(grhandle: Integer; x: Float; y: Float; width: Float; height: Float): Integer', @DScriptGetGroupFriendGRHandleInAreaByHandle);
+  AUnit.Sub_0051A78C('procedure SetGroupCollisionDetectionByHandle(grhandle: Integer; collisiondetection: Boolean)', @DScriptSetGroupCollisionDetectionByHandle);
+  AUnit.Sub_0051A78C(' function GroupGetAngleViaCentralDirectionByHandle(grhandle: Integer): Float', @DScriptGroupGetAngleViaCentralDirectionByHandle);
+  AUnit.Sub_0051A78C(' function GroupGetInvertAngleViaCentralDirectionByHandle(grhandle: Integer): Float', @DScriptGroupGetInvertAngleViaCentralDirectionByHandle);
+  AUnit.Sub_0051A78C(' function GroupGetAngleToGroup(grhandle: Integer; togrhandle: Integer): Float', @DScriptGroupGetAngleToGroup);
+  AUnit.Sub_0051A78C('procedure GroupInvertTurnPositionToGroupByHandle(grhandle: Integer; togrhandle: Integer; speed: Float; time: Float; var posx: Float; var posz: Float)', @DScriptGroupInvertTurnPositionToGroupByHandle);
+  AUnit.Sub_0051A78C('procedure GroupTurnPositionToGroupByHandle(grhandle: Integer; togrhandle: Integer; speed: Float; time: Float; var posx: Float; var posz: Float)', @DScriptGroupTurnPositionToGroupByHandle);
+  AUnit.Sub_0051A78C('procedure GroupCalcEnemyGroupDataByHandle(grhandle: Integer; maxdist: Float)', @DScriptGroupCalcEnemyGroupDataByHandle);
+  AUnit.Sub_0051A78C(' function GetGroupCountOfEnemyGroupByHandle(grhandle: Integer): Integer', @DScriptGetGroupCountOfEnemyGroupByHandle);
+  AUnit.Sub_0051A78C(' function GetGroupEnemyGroupDataHandleByHandle(grhandle: Integer; index: Integer): Integer', @DScriptGetGroupEnemyGroupDataHandleByHandle);
+  AUnit.Sub_0051A78C(' function GetGroupEnemyGroupDataDistByHandle(grhandle: Integer; index: Integer): Float', @DScriptGetGroupEnemyGroupDataDistByHandle);
+  AUnit.Sub_0051A78C(' function GetGroupEnemyGroupDataMyRQByHandle(grhandle: Integer; index: Integer): Integer', @DScriptGetGroupEnemyGroupDataMyRQByHandle);
+  AUnit.Sub_0051A78C(' function GetGroupEnemyGroupDataHisRQByHandle(grhandle: Integer; index: Integer): Integer', @DScriptGetGroupEnemyGroupDataHisRQByHandle);
+  AUnit.Sub_0051A78C('procedure GroupCalcFriendGroupDataByHandle(grhandle: Integer; maxdist: Float)', @DScriptGroupCalcFriendGroupDataByHandle);
+  AUnit.Sub_0051A78C(' function GetGroupCountOfFriendGroupByHandle(grhandle: Integer): Integer', @DScriptGetGroupCountOfFriendGroupByHandle);
+  AUnit.Sub_0051A78C(' function GetGroupFriendGroupDataHandleByHandle(grhandle: Integer; index: Integer): Integer', @DScriptGetGroupFriendGroupDataHandleByHandle);
+  AUnit.Sub_0051A78C(' function GetGroupFriendGroupDataDistByHandle(grhandle: Integer; index: Integer): Float', @DScriptGetGroupFriendGroupDataDistByHandle);
+  AUnit.Sub_0051A78C(' function GetGroupFriendGroupDataMyRQByHandle(grhandle: Integer; index: Integer): Integer', @DScriptGetGroupFriendGroupDataMyRQByHandle);
+  AUnit.Sub_0051A78C(' function GetGroupFriendGroupDataHisRQByHandle(grhandle: Integer; index: Integer): Integer', @DScriptGetGroupFriendGroupDataHisRQByHandle);
+  AUnit.Sub_0051A78C('procedure SetGroupVisibleByHandle(grhandle: Integer; visible: Boolean)', @DScriptSetGroupVisibleByHandle);
+  AUnit.Sub_0051A78C(' function GetGroupVisibleByHandle(grhandle: Integer): Boolean', @DScriptGetGroupVisibleByHandle);
+  AUnit.Sub_0051A78C(' function GetGroupDirectPathToGroup(grhandle: Integer; togrhandle: Integer): Boolean', @DScriptGetGroupDirectPathToGroup);
+  AUnit.Sub_0051A78C(' function GetGroupFastDistanceToGroupByHandle(grhandle: Integer; togrhandle: Integer): Float', @DScriptGetGroupFastDistanceToGroupByHandle);
+  AUnit.Sub_0051A78C(' function GetGroupFriendGroupBetweenGroupByHandle(grhandle: Integer; togrhandle: Integer): Integer', @DScriptGetGroupFriendGroupBetweenGroupByHandle);
+  AUnit.Sub_0051A78C(' function GetGroupFriendGroupBetweenGroupLineByHandle(grhandle: Integer; togrhandle: Integer): Integer', @DScriptGetGroupFriendGroupBetweenGroupLineByHandle);
+  AUnit.Sub_0051A78C(' function GetGroupFriendGroupBetweenGroupInMyFOVByHandle(grhandle: Integer; togrhandle: Integer; aFOV: Float): Integer', @DScriptGetGroupFriendGroupBetweenGroupInMyFOVByHandle);
+  AUnit.Sub_0051A78C(' function GetGroupMinDistIndexToEnemyGroupByHandle(grhandle: Integer): Integer', @DScriptGetGroupMinDistIndexToEnemyGroupByHandle);
+  AUnit.Sub_0051A78C(' function GetEnemyGroupBetweenGroupByHandle(grhandle: Integer; togrhandle: Integer): Integer', @DScriptGetEnemyGroupBetweenGroupByHandle);
+  AUnit.Sub_0051A78C(' function GetEnemyGroupBetweenGroupLineByHandle(grhandle: Integer; togrhandle: Integer): Integer', @DScriptGetEnemyGroupBetweenGroupLineByHandle);
+  AUnit.Sub_0051A78C(' function GetEnemyGroupBetweenGroupInMyFOVByHandle(grhandle: Integer; togrhandle: Integer; afov: Float): Integer', @DScriptGetEnemyGroupBetweenGroupInMyFOVByHandle);
+  AUnit.Sub_0051A78C(' function GetGroupBetweenCoordsHandle(grhandle: Integer; startx, startz, endx, endz: Float): Integer', @DScriptGetGroupBetweenCoordsHandle);
+  AUnit.Sub_0051A78C(' function GetGroupMinDistToEnemyGroupByHandle(grhandle: Integer): Float', @DScriptGetGroupMinDistToEnemyGroupByHandle);
+  AUnit.Sub_0051A78C(' function GetGroupMinDistHandleToEnemyGroupByHandle(grhandle: Integer): Integer', @DScriptGetGroupMinDistHandleToEnemyGroupByHandle);
+  AUnit.Sub_0051A78C(' function GetGroupMinDistIndexToFriendGroupByHandle(grhandle: Integer): Integer', @DScriptGetGroupMinDistIndexToFriendGroupByHandle);
+  AUnit.Sub_0051A78C(' function GetGroupMinDistToFriendGroupByHandle(grhandle: Integer): Float', @DScriptGetGroupMinDistToFriendGroupByHandle);
+  AUnit.Sub_0051A78C(' function GetGroupMinDistHandleToFriendGroupByHandle(grhandle: Integer): Integer', @DScriptGetGroupMinDistHandleToFriendGroupByHandle);
+  AUnit.Sub_0051A78C(' function GetGroupGridChangedByHandle(grhandle: Integer): Boolean', @DScriptGetGroupGridChangedByHandle);
+  AUnit.Sub_0051A78C('procedure GroupGetCenterFirstRowByHandle(grhandle: Integer; var x: Float; var z: Float)', @DScriptGroupGetCenterFirstRowByHandle);
+  AUnit.Sub_0051A78C('procedure GroupGetCenterLastRowByHandle(grhandle: Integer; var x: Float; var z: Float)', @DScriptGroupGetCenterLastRowByHandle);
+  AUnit.Sub_0051A78C('procedure GroupGetCenterFirstColByHandle(grhandle: Integer; var x: Float; var z: Float)', @DScriptGroupGetCenterFirstColByHandle);
+  AUnit.Sub_0051A78C('procedure GroupGetCenterLastColByHandle(grhandle: Integer; var x: Float; var z: Float)', @DScriptGroupGetCenterLastColByHandle);
+  AUnit.Sub_0051A78C(' function GetGroupInFrontOfGroupByHandle(grhandle: Integer; togrhandle: Integer): Boolean', @DScriptGetGroupInFrontOfGroupByHandle);
+  AUnit.Sub_0051A78C(' function GetGroupFriendCountInQuarterByHandle(grhandle: Integer; dist: Float; rq: Integer): Integer', @DScriptGetGroupFriendCountInQuarterByHandle);
+  AUnit.Sub_0051A78C(' function GetGroupEnemyCountInQuarterByHandle(grhandle: Integer; dist: Float; rq: Integer): Integer', @DScriptGetGroupEnemyCountInQuarterByHandle);
+  AUnit.Sub_0051A78C(' function GetGroupNearestFriendIndexInQuarterByHandle(grhandle: Integer; dist: Float; rq: Integer): Integer', @DScriptGetGroupNearestFriendIndexInQuarterByHandle);
+  AUnit.Sub_0051A78C(' function GetGroupNearestEnemyIndexInQuarterByHandle(grhandle: Integer; dist: Float; rq: Integer): Integer', @DScriptGetGroupNearestEnemyIndexInQuarterByHandle);
+  AUnit.Sub_0051A78C(' function GetGroupNearestFriendIndexInDistByHandle(grhandle: Integer; dist: Float): Integer', @DScriptGetGroupNearestFriendIndexInDistByHandle);
+  AUnit.Sub_0051A78C(' function GetGroupNearestEnemyIndexInDistByHandle(grhandle: Integer; dist: Float): Integer', @DScriptGetGroupNearestEnemyIndexInDistByHandle);
+  AUnit.Sub_0051A78C(' function GetGroupExistFriendInDistByHandle(grhandle: Integer; dist: Float): Boolean', @DScriptGetGroupExistFriendInDistByHandle);
+  AUnit.Sub_0051A78C(' function GetGroupExistEnemyInDistByHandle(grhandle: Integer; dist: Float): Boolean', @DScriptGetGroupExistEnemyInDistByHandle);
+  AUnit.Sub_0051A78C(' function GetGroupExistFriendInQuarterByHandle(grhandle: Integer; dist: Float; rq: Integer): Boolean', @DScriptGetGroupExistFriendInQuarterByHandle);
+  AUnit.Sub_0051A78C(' function GetGroupExistEnemyInQuarterByHandle(grhandle: Integer; dist: Float; rq: Integer): Boolean', @DScriptGetGroupExistEnemyInQuarterByHandle);
+  AUnit.Sub_0051A78C(' function GetGroupNearestEnemyIndexInFrontByHandle(grhandle: Integer; dist: Float): Integer', @DScriptGetGroupNearestEnemyIndexInFrontByHandle);
+  AUnit.Sub_0051A78C('procedure SetGroupHDefragHoleMode(grhandle: Integer; mode: Boolean)', @DScriptSetGroupHDefragHoleMode);
+  AUnit.Sub_0051A78C('procedure SetGroupVDefragHoleMode(grhandle: Integer; mode: Boolean)', @DScriptSetGroupVDefragHoleMode);
+  AUnit.Sub_0051A78C('procedure SetGroupHDefragBalanceMode(grhandle: Integer; mode: Boolean)', @DScriptSetGroupHDefragBalanceMode);
+  AUnit.Sub_0051A78C('procedure SetGroupVDefragBalanceMode(grhandle: Integer; mode: Boolean)', @DScriptSetGroupVDefragBalanceMode);
+  AUnit.Sub_0051A78C('procedure GetGroupDefragHoleModes(grhandle: Integer; var h: Boolean; var v: Boolean)', @DScriptGetGroupDefragHoleModes);
+  AUnit.Sub_0051A78C('procedure GetGroupDefragBalanceModes(grhandle: Integer; var h: Boolean; var v: Boolean)', @DScriptGetGroupDefragBalanceModes);
+  AUnit.Sub_0051A78C(' function GetGroupMaxHoleHorizontal(grhandle: Integer): Integer', @DScriptGetGroupMaxHoleHorizontal);
+  AUnit.Sub_0051A78C(' function GetGroupMaxHoleVertical(grhandle: Integer): Integer', @DScriptGetGroupMaxHoleVertical);
+  AUnit.Sub_0051A78C(' function GetGroupMaxUnbalanceHorizontal(grhandle: Integer): Integer', @DScriptGetGroupMaxUnbalanceHorizontal);
+  AUnit.Sub_0051A78C(' function GetGroupMaxUnbalanceVertical(grhandle: Integer): Integer', @DScriptGetGroupMaxUnbalanceVertical);
+  AUnit.Sub_0051A78C('procedure GetGroupEvadeFromGroupByHandle(grhandle: Integer; fromgrhandle: Integer; maxevadedist: Float; var x: Float; var z: Float)', @DScriptGetGroupEvadeFromGroupByHandle);
+  AUnit.Sub_0051A78C(' function GetGroupAdditingModeByHandle(grhandle: Integer): Boolean', @DScriptGetGroupAdditingModeByHandle);
+  AUnit.Sub_0051A78C('procedure SetGroupAdditingModeByHandle(grhandle: Integer; additingmode: Boolean)', @DScriptSetGroupAdditingModeByHandle);
+  AUnit.Sub_0051A78C(' function GetGroupNearestEnemyIndexInMyFrontByHandle(grhandle: Integer; dist: Float): Integer', @DScriptGetGroupNearestEnemyIndexInMyFrontByHandle);
+  AUnit.Sub_0051A78C('procedure GetGroupComeToGroupByHandle(grhandle: Integer; togrhandle: Integer; maxcomedist: Float; var x: Float; var z: Float)', @DScriptGetGroupComeToGroupByHandle);
+  AUnit.Sub_0051A78C('procedure GetGroupComeToGroupNoTestByHandle(grhandle: Integer; togrhandle: Integer; maxcomedist: Float; var x: Float; var z: Float)', @DScriptGetGroupComeToGroupNoTestByHandle);
+  AUnit.Sub_0051A78C(' function GetGroupCCDirToPosByHandle(grhandle: Integer): Boolean', @DScriptGetGroupCCDirToPosByHandle);
+  AUnit.Sub_0051A78C('procedure SetGroupCCDirToPosByHandle(grhandle: Integer; ccdirtopos: Boolean)', @DScriptSetGroupCCDirToPosByHandle);
+  AUnit.Sub_0051A78C(' function GetGroupMovementGameObjectsCountByHandle(grhandle: Integer): Integer', @DScriptGetGroupMovementGameObjectsCountByHandle);
+  AUnit.Sub_0051A78C(' function GetGroupPositionChangedByHandle(grhandle: Integer): Boolean', @DScriptGetGroupPositionChangedByHandle);
+  AUnit.Sub_0051A78C('procedure GetGroupCenterDirectionByHandle(grhandle: Integer; var x: Float; var y: Float; var z: Float)', @DScriptGetGroupCenterDirectionByHandle);
+  AUnit.Sub_0051A78C('procedure SetGroupTagControlByHandle(grhandle: Integer; tagcontrol: Integer)', @DScriptSetGroupTagControlByHandle);
+  AUnit.Sub_0051A78C(' function GetGroupTagControlByHandle(grhandle: Integer): Integer', @DScriptGetGroupTagControlByHandle);
+  AUnit.Sub_0051A78C(' function GetGroupArmyIndexByHandle(grhandle: Integer): Integer', @DScriptGetGroupArmyIndexByHandle);
+  AUnit.Sub_0051A78C('procedure SetGroupCancelCollectingByHandle(grhandle: Integer)', @DScriptSetGroupCancelCollectingByHandle);
+  AUnit.Sub_0051A78C('procedure SetGroupOnStateCollectingPointReachedByHandle(grhandle: Integer; const state: String)', @DScriptSetGroupOnStateCollectingPointReachedByHandle);
+  AUnit.Sub_0051A78C('procedure SetGroupStretchBrushMatName(grhandle: Integer; const matname: String)', @DScriptSetGroupStretchBrushMatName);
+  AUnit.Sub_0051A78C(' function GetGroupStretchBrushMatName(grhandle: Integer): String', @DScriptGetGroupStretchBrushMatName);
+  AUnit.Sub_0051A78C(' function GetGroupDirectVisibleGroupByHandle(grhandle1: Integer; grhandle2: Integer; offset: Float; priority: integer): Boolean', @DScriptGetGroupDirectVisibleGroupByHandle);
+  AUnit.Sub_0051A78C(' function GetGroupCheckLineToGroup(grhandle1: Integer; grhandle2: Integer; priority: integer): Boolean', @DScriptGetGroupCheckLineToGroup);
+  AUnit.Sub_0051A78C('procedure SetGroupFlagmanHandleByHandle(grhandle: Integer; gohandle: Integer)', @DScriptSetGroupFlagmanHandleByHandle);
+  AUnit.Sub_0051A78C(' function GetGroupFlagmanHandleByHandle(grhandle: Integer): Integer', @DScriptGetGroupFlagmanHandleByHandle);
+  AUnit.Sub_0051A78C('procedure GetGroupsListInArea(x: Float; y: Float; width: Float; height: Float)', @DScriptGetGroupsListInArea);
+  AUnit.Sub_0051A78C(' function GetGroupsListCount: Integer', @DScriptGetGroupsListCount);
+  AUnit.Sub_0051A78C(' function GetGroupsListGroupHandleByIndex(aindex: Integer): Integer', @DScriptGetGroupsListGroupHandleByIndex);
+  AUnit.Sub_0051A78C(' function GetGroupIntersectionKoefByHandle(grhandle: Integer): Float', @DScriptGetGroupIntersectionKoefByHandle);
+  AUnit.Sub_0051A78C('procedure SetGroupIntersectionKoefByHandle(grhandle: Integer; akoef: Float)', @DScriptSetGroupIntersectionKoefByHandle);
+  AUnit.Sub_0051A78C('procedure GroupExecuteStateForCirclesByHandle(grhandle: Integer; const state: String)', @DScriptGroupExecuteStateForCirclesByHandle);
+  AUnit.Sub_0051A78C('procedure SetGroupExtPointsBuild(grhandle: Integer; avalue: Boolean)', @DScriptSetGroupExtPointsBuild);
+  AUnit.Sub_0051A78C('procedure SetGroupExtPointsMinDist(grhandle: Integer; avalue: Float)', @DScriptSetGroupExtPointsMinDist);
+  AUnit.Sub_0051A78C('procedure SetGroupExtPointsMaxDist(grhandle: Integer; avalue: Float)', @DScriptSetGroupExtPointsMaxDist);
+  AUnit.Sub_0051A78C('procedure SetGroupExtPointsAngle(grhandle: Integer; avalue: Float)', @DScriptSetGroupExtPointsAngle);
+  AUnit.Sub_0051A78C('function GetGroupExtPointsBuild(grhandle: Integer): Boolean)', @DScriptGetGroupExtPointsBuild);
+  AUnit.Sub_0051A78C('function GetGroupExtPointsMinDist(grhandle: Integer): Float)', @DScriptGetGroupExtPointsMinDist);
+  AUnit.Sub_0051A78C('function GetGroupExtPointsMaxDist(grhandle: Integer): Float)', @DScriptGetGroupExtPointsMaxDist);
+  AUnit.Sub_0051A78C('function GetGroupExtPointsAngle(grhandle: Integer): Float)', @DScriptGetGroupExtPointsAngle);
+  AUnit.Sub_0051A78C(' function GetGroupStretchBrushTrackMode(grhandle: Integer): Boolean', @DScriptGetGroupStretchBrushTrackMode);
+  AUnit.Sub_0051A78C('procedure GroupAddTrackPosition(grhandle: Integer)', @DScriptGroupAddTrackPosition);
+  AUnit.Sub_0051A78C('procedure GroupClearTrackPosition(grhandle: Integer)', @DScriptGroupClearTrackPosition);
+  AUnit.Sub_0051A78C(' function GroupGetTrackPositionByIndex(grhandle: Integer; aindex: Integer; var ax, az: Float): Boolean', @DScriptGroupGetTrackPositionByIndex);
+  AUnit.Sub_0051A78C(' function GroupGetTrackAngleByIndex(grhandle: Integer; aindex: Integer; var aangle: Float): Boolean', @DScriptGroupGetTrackAngleByIndex);
+  AUnit.Sub_0051A78C(' function GroupGetTrackColsByIndex(grhandle: Integer; aindex: Integer; var acols: Integer): Boolean', @DScriptGroupGetTrackColsByIndex);
+  AUnit.Sub_0051A78C(' function GroupGetTrackPositionCount(grhandle: Integer): Integer', @DScriptGroupGetTrackPositionCount);
+  AUnit.Sub_0051A78C('procedure GroupDeleteTrackByIndex(grhandle: Integer; aindex: Integer)', @DScriptGroupDeleteTrackByIndex);
+  AUnit.Sub_0051A78C(' function GetGroupIsTrackMode(grhandle: Integer): Boolean', @DScriptGetGroupIsTrackMode);
+  AUnit.Sub_0051A78C('procedure GetGroupTrackTargetProp(grhandle: Integer; var ax, az: Float; var aangle: Float; var acols: Integer)', @DScriptGetGroupTrackTargetProp);
+  AUnit.Sub_0051A78C('procedure GetGroupRetreatVector(grhandle: Integer; radius, retreatdistance: Float; var x,y,z: Float)', @DScriptGetGroupRetreatVector);
+  AUnit.Sub_0051A78C('procedure GroupRebuildCmds(grhandle: Integer)', @DScriptGroupRebuildCmds);
+  AUnit.Sub_0051A78C(' function GetGroupActionsCount(grhandle: Integer):Integer', @DScriptGetGroupActionsCount);
+  AUnit.Sub_0051A78C('procedure GroupActionRemoveByIndex(grhandle: Integer; aaction: Integer)', @DScriptGroupActionRemoveByIndex);
+  AUnit.Sub_0051A78C('procedure GroupActionsClear(grhandle: Integer)', @DScriptGroupActionsClear);
+  AUnit.Sub_0051A78C(' function GetGroupActionValueByName(grhandle: Integer; aaction: Integer; const aname: String):String', @DScriptGetGroupActionValueByName);
+  AUnit.Sub_0051A78C(' function GetGroupActionIntValueByName(grhandle: Integer; aaction: Integer; const aname: String):Integer', @DScriptGetGroupActionIntValueByName);
+  AUnit.Sub_0051A78C(' function GetGroupActionBoolValueByName(grhandle: Integer; aaction: Integer; const aname: String):Boolean', @DScriptGetGroupActionBoolValueByName);
+  AUnit.Sub_0051A78C(' function GetGroupActionFloatValueByName(grhandle: Integer; aaction: Integer; const aname: String):Float', @DScriptGetGroupActionFloatValueByName);
+  AUnit.Sub_0051A78C('procedure SetGroupActionValueByName(grhandle: Integer; aaction: Integer; const aname: String; avalue :String)', @DScriptSetGroupActionValueByName);
+  AUnit.Sub_0051A78C('procedure SetGroupActionIntValueByName(grhandle: Integer; aaction: Integer; const aname: String; avalue :Integer)', @DScriptSetGroupActionIntValueByName);
+  AUnit.Sub_0051A78C('procedure SetGroupActionBoolValueByName(grhandle: Integer; aaction: Integer; const aname: String; avalue :Boolean)', @DScriptSetGroupActionBoolValueByName);
+  AUnit.Sub_0051A78C('procedure SetGroupActionFloatValueByName(grhandle: Integer; aaction: Integer; const aname: String; avalue :Float)', @DScriptSetGroupActionFloatValueByName);
+  AUnit.Sub_0051A78C(' function GetGroupEndPointsCount(grhandle: Integer): Integer', @DScriptGetGroupEndPointsCount);
+  AUnit.Sub_0051A78C('procedure SetGroupAlignmentToFlagmanByHandle(grhandle: Integer; aenabled: Boolean)', @DScriptSetGroupAlignmentToFlagmanByHandle);
+  AUnit.Sub_0051A78C(' function GetGroupAlignmentToFlagmanByHandle(grhandle: Integer): Boolean', @DScriptGetGroupAlignmentToFlagmanByHandle);
+  AUnit.Sub_0051A78C(' function GetGroupUnitsMinMaxDistanceByHandle(grhandle: Integer; var amin, amax: Float): Boolean', @DScriptGetGroupUnitsMinMaxDistanceByHandle);
+  AUnit.Sub_0051A78C('procedure CalcGroupUnitsMinMaxDistanceByHandle(grhandle: Integer; var amin, amax: Float)', @DScriptCalcGroupUnitsMinMaxDistanceByHandle);
+  AUnit.Sub_0051A78C('procedure SetGroupCollectingIndexByHandle(grhandle: Integer; aindex: Integer)', @DScriptSetGroupCollectingIndexByHandle);
+  AUnit.Sub_0051A78C(' function GetGroupCollectingIndexByHandle(grhandle: Integer): Integer', @DScriptGetGroupCollectingIndexByHandle);
+  AUnit.Sub_0051A78C('procedure GroupResetLastTimeFastCalcCentralPosition(grhandle: Integer)', @DScriptGroupResetLastTimeFastCalcCentralPosition);
+  AUnit.Sub_0051A78C('procedure GroupCalcCentralDirectionByHandle(grhandle: Integer)', @DScriptGroupCalcCentralDirectionByHandle);
+  AUnit.Sub_0051A78C('procedure GroupCalcCentralPositionAndDirection(grhandle: Integer)', @DScriptGroupCalcCentralPositionAndDirection);
+  AUnit.Sub_0051A78C(' function GetGroupControlModeIntByHandle(grhandle: Integer): Integer', @DScriptGetGroupControlModeIntByHandle);
+  AUnit.Sub_0051A78C(' function GetGroupBVRayCastIntersectedByHandle(grhandle: Integer): Integer', @DScriptGetGroupBVRayCastIntersectedByHandle);
+  AUnit.Sub_0051A78C(' function GetGroupDelayExecuteStateNameByHandle(grhandle: Integer): String', @DScriptGetGroupDelayExecuteStateNameByHandle);
+  AUnit.Sub_0051A78C('procedure GroupDelayExecuteStateByHandle(grhandle: Integer; const state: String; ftime: Float)', @DScriptGroupDelayExecuteStateByHandle);
+  AUnit.Sub_0051A78C('procedure GroupCancelDelayExecuteStateByHandle(grhandle: Integer)', @DScriptGroupCancelDelayExecuteStateByHandle);
+  AUnit.Sub_0051A78C('procedure DoGroupProcLogic0(grhandle, grattackhandle: Integer; const state: String)', @DScriptDoGroupProcLogic0);
+  AUnit.Sub_0051A78C('procedure GroupSetStaticGridByHandle(grhandle: Integer; staticgrid: Boolean)', @DScriptGroupSetStaticGridByHandle);
+  AUnit.Sub_0051A78C(' function GroupGetStaticGridByHandle(grhandle: Integer): Boolean', @DScriptGroupGetStaticGridByHandle);
+  AUnit.Sub_0051A78C('procedure GroupWidthReflectByHandle(grhandle: Integer)', @DScriptGroupWidthReflectByHandle);
+  AUnit.Sub_0051A78C('procedure GroupHeightReflectByHandle(grhandle: Integer)', @DScriptGroupHeightReflectByHandle);
+  AUnit.Sub_0051A78C(' function GetGroupIDByHandle(grhandle: Integer): Integer', @DScriptGetGroupIDByHandle);
+  AUnit.Sub_0051A78C('procedure GroupGameObjectsGridInitialize(grhandle: Integer; rows, cols: Integer)', @DScriptGroupGameObjectsGridInitialize);
+  AUnit.Sub_0051A78C('procedure SetGroupNoRebuildCmdsByHandle(grhandle: Integer; val: Boolean)', @DScriptSetGroupNoRebuildCmdsByHandle);
+  AUnit.Sub_0051A78C(' function GetGroupNoRebuildCmdsByHandle(grhandle: Integer): Boolean', @DScriptGetGroupNoRebuildCmdsByHandle);
   Result := True;
 end;
 

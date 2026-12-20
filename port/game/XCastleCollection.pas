@@ -144,7 +144,7 @@ type
 
   { VMT 0x748DC4, size 0x20 }
   TXCastleItem = class(TCollectionItem)
-  private
+  public { f5: private in the native class; read by XDScriptPlayer }
     FName: String;                               { 0C }
     FRaceName: String;                           { 10 }
     Fplayername: String;                         { 14 }

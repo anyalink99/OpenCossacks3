@@ -24,7 +24,7 @@ implementation
 
 uses Types, Windows, Forms, Graphics, Clipbrd, OSWVectorTypes, OSWGeometry, OSWMisc, OSWScene, OSWGui,
   OSWContext, OSWTexture, OSWVectorLists, OSWSerializer, OSWUtils, OSWScreen, OSWCrossPlatform,
-  OSWApplicationFileIO, OSWGraphicsFormats, OSWBitmapFont, OSWSpaceText, OSWKeyboard, XDMScript, XDScriptMisc,
+  OSWApplicationFileIO, OSWGraphicsFormats, OSWBitmapFont, OSWSpaceText, GameUnit214, XDMScript, XDScriptMisc,
   XProject, XResource, XGui, XGuiLayer, XViewer, XRenderer, XStateMachine, XMiniMap, XMMPrimitives, XButton,
   XFont, XWideFont, XCursor, XCmd, XManager, XMap, XPlayer, XStretchBrush, XProgressBar,
   XProgressBarCollection, XEditControl, XGuiScroll, XGuiComboBox, XGuiPageControl, XGuiBackground, XGroupGUI,
@@ -41,7 +41,7 @@ end;
 { the project of the script manager (TXDMScript +4C) }
 function Proj: TXProject; inline;
 begin
-  Result := TXProject(DMS.FProject);
+  Result := TXProject(DMS.F4C);
 end;
 
 { the project's GUI base control (TXProject.GuiBaseControl, 0x710248) }
@@ -270,7 +270,7 @@ end;
 { 0x674250 }
 function AddNewElementTop(const buttonname: AnsiString; const elementname: AnsiString; tag: Integer): Integer; stdcall;
 begin
-  Result := GuiBase.Sub_0076F8FC(buttonname, elementname, tag);
+  Result := ObjHandle(GuiBase.Sub_0076F8FC(buttonname, elementname, tag));
 end;
 
 { 0x674274 }
@@ -306,7 +306,7 @@ end;
 function AddNewElementTopByClassName(const elementname: AnsiString; const classname: AnsiString;
   tag: Integer): Integer; stdcall;
 begin
-  Result := GuiBase.Sub_0076F9FC(elementname, classname, tag);
+  Result := ObjHandle(GuiBase.Sub_0076F9FC(elementname, classname, tag));
 end;
 
 { 0x674318 }
@@ -329,7 +329,7 @@ var
   O: TOSWBaseGuiControl;
 begin
   Result := 0;
-  if TXProject(DMS.FProject) <> nil then
+  if TXProject(DMS.F4C) <> nil then
   begin
     O := GuiElement(index);
     if (O <> nil) and (O is TXButton) then
@@ -546,13 +546,13 @@ var
 begin
   Obj := GuiElement(index);
   if (Obj <> nil) and (Obj is TOSWBaseGuiTextControl) then
-    with TOSWBaseGuiTextControl(Obj) do
-    begin
-      FTextHAlign := TOSWHAlign(ValueReader.Sub_00846F24(halign));
-      FTextVAlign := TOSWVAlign(ValueReader.Sub_00846EEC(valign));
-      FTextOffsetX := xoffset;
-      FTextOffsetY := yoffset;
-    end;
+  begin
+    { no "with" here: inside it halign/valign would name the control's HAlign/VAlign properties }
+    TOSWBaseGuiTextControl(Obj).FTextHAlign := TOSWHAlign(ValueReader.Sub_00846F24(halign));
+    TOSWBaseGuiTextControl(Obj).FTextVAlign := TOSWVAlign(ValueReader.Sub_00846EEC(valign));
+    TOSWBaseGuiTextControl(Obj).FTextOffsetX := xoffset;
+    TOSWBaseGuiTextControl(Obj).FTextOffsetY := yoffset;
+  end;
 end;
 
 { 0x67478C }
@@ -563,13 +563,12 @@ var
 begin
   Obj := GuiElement(index);
   if (Obj <> nil) and (Obj is TOSWBaseGuiTextControl) then
-    with TOSWBaseGuiTextControl(Obj) do
-    begin
-      halign := ValueReader.Sub_00846F04(Byte(FTextHAlign));
-      valign := ValueReader.Sub_00846ECC(Byte(FTextVAlign));
-      xoffset := FTextOffsetX;
-      yoffset := FTextOffsetY;
-    end
+  begin
+    halign := ValueReader.Sub_00846F04(Byte(TOSWBaseGuiTextControl(Obj).FTextHAlign));
+    valign := ValueReader.Sub_00846ECC(Byte(TOSWBaseGuiTextControl(Obj).FTextVAlign));
+    xoffset := TOSWBaseGuiTextControl(Obj).FTextOffsetX;
+    yoffset := TOSWBaseGuiTextControl(Obj).FTextOffsetY;
+  end
   else
   begin
     halign := EmptyStr;
@@ -757,7 +756,7 @@ var
   Obj: TOSWBaseGuiControl;
 begin
   Obj := GuiElement(index);
-  if Obj <> nil then Obj.Sub_00868768(Byte(mode));
+  if Obj <> nil then Obj.Sub_00868768(TOSWGuiBlinkState(Byte(mode)));
 end;
 
 { 0x674BB8 }
@@ -766,7 +765,7 @@ var
   Obj: TOSWBaseGuiControl;
 begin
   Obj := GuiElement(index);
-  if Obj <> nil then Result := Obj.Sub_008687A4 and $7F else Result := 0;
+  if Obj <> nil then Result := Ord(Obj.Sub_008687A4) and $7F else Result := 0;
 end;
 
 { 0x674BE4 }
@@ -1846,13 +1845,13 @@ end;
 { 0x676378: the zoom of the render tree's mini map (TXRenderTree +11C, TXMiniMap.Zoom +210) }
 procedure SetGUIMinimapZoom(zoom: Single); stdcall;
 begin
-  Proj.RenderTree.MiniMap.Zoom := zoom;
+  TXMiniMap(Proj.RenderTree.MiniMap).Zoom := zoom;
 end;
 
 { 0x67639C }
 function GetGUIMinimapZoom: Single; stdcall;
 begin
-  Result := Proj.RenderTree.MiniMap.Zoom;
+  Result := TXMiniMap(Proj.RenderTree.MiniMap).Zoom;
 end;
 
 { ---- 0x6763C0..: load/save progress bars (TXMap +5C / +60, the indices in the resources' progress bar list) ---- }
@@ -1914,13 +1913,13 @@ end;
 { 0x6764EC: TXProgressBar +28C }
 procedure SetGUPProgressBarFullScreen(value: Boolean); stdcall;
 begin
-  Proj.RenderTree.ProgressBar.FFullScreen := value;
+  TXProgressBar(Proj.RenderTree.ProgressBar).FFullScreen := value;
 end;
 
 { 0x676510 }
 function GetGUPProgressBarFullScreen: Boolean; stdcall;
 begin
-  Result := Proj.RenderTree.ProgressBar.FFullScreen;
+  Result := TXProgressBar(Proj.RenderTree.ProgressBar).FFullScreen;
 end;
 
 { 0x67652C: the file name of the active load progress bar (XProgressBarCollection 0x5DCBEC), loaded through
@@ -1930,7 +1929,7 @@ var
   S: AnsiString;
 begin
   TXProgressBarCollection(Proj.Resource.ProgressBarCollection).Sub_005DCBEC(Proj.Map.FField0430, S);
-  Proj.RenderTree.ProgressBar.Sub_005A90AC(S);
+  TXProgressBar(Proj.RenderTree.ProgressBar).Sub_005A90AC(S);
 end;
 
 { 0x6765A8 }
@@ -1939,7 +1938,7 @@ var
   S: AnsiString;
 begin
   TXProgressBarCollection(Proj.Resource.ProgressBarCollection).Sub_005DCBEC(Proj.Map.FField0742, S);
-  Proj.RenderTree.ProgressBar.Sub_005A90AC(S);
+  TXProgressBar(Proj.RenderTree.ProgressBar).Sub_005A90AC(S);
 end;
 
 { ---- 0x676624..: edit controls (TXEditControl) ---- }
@@ -1982,7 +1981,7 @@ var
   Obj: TOSWBaseGuiControl;
 begin
   Obj := GuiElement(index);
-  if (Obj <> nil) and (Obj is TXEditControl) then TXEditControl(Obj).FMultiLine := amode;
+  if (Obj <> nil) and (Obj is TXEditControl) then TXEditControl(Obj).MultiLine := amode;
 end;
 
 { 0x676750 }
@@ -1992,7 +1991,7 @@ var
 begin
   Obj := GuiElement(index);
   if (Obj <> nil) and (Obj is TXEditControl) then
-    Result := TXEditControl(Obj).FMultiLine
+    Result := TXEditControl(Obj).MultiLine
   else
     Result := False;
 end;
@@ -2101,14 +2100,14 @@ var
 begin
   if GameManager.Sub_007415A0(2) then
     Exit;
-  Player := TXPlayer(DMS.Sub_00706180(plhandle));
+  Player := TXPlayer(DMS.Sub_00706180(TObject(PtrInt(plhandle))));
   if Player = nil then
     GameManager.GetStretchBrush.Sub_00795CCC(False)
   else
     GameManager.GetStretchBrush.Sub_00795D20;
   GameManager.SetUseTargetBrush(busetarget);
   if Player <> nil then
-    GameManager.GetStretchBrush.Sub_00795E18(Player.FField48);
+    XStretchBrush.Sub_00795E18(GameManager.GetStretchBrush, Player.FStretchGroups);
 end;
 
 { 0x676A60 }
@@ -2191,19 +2190,19 @@ end;
 function StretchLogicByIndex(Players: TXPlayers; logicindex: Integer): TXFormationLogicBase;
 begin
   case logicindex of
-    1: Result := Players.FLogic5C;
-    2: Result := Players.FLogic64;
-    3: Result := Players.FLogic4C;
-    4: Result := Players.FLogic54;
-    5: Result := Players.FLogic60;
-    6: Result := Players.FLogic68;
-    7: Result := Players.FLogic50;
-    8: Result := Players.FLogic58;
-    9: Result := Players.FLogic70;
-    10: Result := Players.FLogic78;
-    11: Result := Players.FLogic7C;
+    1: Result := Players.FFrmRightFlankDefence;
+    2: Result := Players.FFrmLeftFlankDefence;
+    3: Result := Players.FFrmClassicDefence;
+    4: Result := Players.FFrmDeepDefence;
+    5: Result := Players.FFrmRightFlankAttack;
+    6: Result := Players.FFrmLeftFlankAttack;
+    7: Result := Players.FFrmClassicAttack;
+    8: Result := Players.FFrmDeepAttack;
+    9: Result := Players.FFrmLine;
+    10: Result := Players.FFrmPointDot;
+    11: Result := Players.FFrmRotate;
   else
-    Result := Players.FLogic74;  { 0 and every other value }
+    Result := Players.FFrmPoint;  { 0 and every other value }
   end;
 end;
 
@@ -2212,7 +2211,7 @@ procedure SetGUIClickStretchLogicByIndex(logicindex: Integer); stdcall;
 var
   L: TXFormationLogicBase;
 begin
-  L := StretchLogicByIndex(DMS.Sub_00705DBC, logicindex);
+  L := StretchLogicByIndex(TXPlayers(DMS.Sub_00705DBC), logicindex);
   GameManager.SetFormationSLogic(L);
 end;
 
@@ -2225,17 +2224,17 @@ var
 begin
   M := GameManager;
   L := M.FField0829;
-  if DMS.Sub_00705DBC.FLogic5C = L then ;
-  if DMS.Sub_00705DBC.FLogic64 = L then Result := 2
-  else if DMS.Sub_00705DBC.FLogic4C = L then Result := 3
-  else if DMS.Sub_00705DBC.FLogic54 = L then Result := 4
-  else if DMS.Sub_00705DBC.FLogic60 = L then Result := 5
-  else if DMS.Sub_00705DBC.FLogic68 = L then Result := 6
-  else if DMS.Sub_00705DBC.FLogic50 = L then Result := 7
-  else if DMS.Sub_00705DBC.FLogic58 = L then Result := 8
-  else if DMS.Sub_00705DBC.FLogic70 = L then Result := 9
-  else if DMS.Sub_00705DBC.FLogic78 = L then Result := 10
-  else if DMS.Sub_00705DBC.FLogic7C = L then Result := 11
+  if TXPlayers(DMS.Sub_00705DBC).FFrmRightFlankDefence = L then ;
+  if TXPlayers(DMS.Sub_00705DBC).FFrmLeftFlankDefence = L then Result := 2
+  else if TXPlayers(DMS.Sub_00705DBC).FFrmClassicDefence = L then Result := 3
+  else if TXPlayers(DMS.Sub_00705DBC).FFrmDeepDefence = L then Result := 4
+  else if TXPlayers(DMS.Sub_00705DBC).FFrmRightFlankAttack = L then Result := 5
+  else if TXPlayers(DMS.Sub_00705DBC).FFrmLeftFlankAttack = L then Result := 6
+  else if TXPlayers(DMS.Sub_00705DBC).FFrmClassicAttack = L then Result := 7
+  else if TXPlayers(DMS.Sub_00705DBC).FFrmDeepAttack = L then Result := 8
+  else if TXPlayers(DMS.Sub_00705DBC).FFrmLine = L then Result := 9
+  else if TXPlayers(DMS.Sub_00705DBC).FFrmPointDot = L then Result := 10
+  else if TXPlayers(DMS.Sub_00705DBC).FFrmRotate = L then Result := 11
   else Result := 0;
 end;
 
@@ -2485,7 +2484,7 @@ procedure SetGUIElementEnabled(index: Integer; value: Boolean); stdcall;
 var
   Obj: TOSWBaseGuiControl;
 begin
-  if TXProject(DMS.FProject) = nil then Exit;
+  if TXProject(DMS.F4C) = nil then Exit;
   Obj := GuiElement(index);
   if (Obj <> nil) and (Obj is TXButton) then TXButton(Obj).Sub_0057E218(value);
 end;
@@ -2496,7 +2495,7 @@ var
   Obj: TOSWBaseGuiControl;
 begin
   Result := False;
-  if TXProject(DMS.FProject) = nil then Exit;
+  if TXProject(DMS.F4C) = nil then Exit;
   Obj := GuiElement(index);
   if (Obj <> nil) and (Obj is TXButton) then Result := TXButton(Obj).FEnable;
 end;
@@ -2586,7 +2585,7 @@ begin
   Result := 0;
   B := BitmapFontByName(fontname);
   if B <> nil then
-    Result := B.FCharHeight
+    Result := B.CharHeight
   else
   begin
     W := WideFontItemByName(fontname);
@@ -2602,7 +2601,7 @@ var
 begin
   B := BitmapFontByName(fontname);
   if B <> nil then
-    B.FCharHeight := val
+    B.CharHeight := val
   else
   begin
     W := WideFontItemByName(fontname);
@@ -2775,7 +2774,7 @@ begin
       P.FTextXOffset := textxoffset;
       P.FTextYOffset := textyoffset;
       P.FCursorIndex := cursorind;
-      P.FTextColor := OSWGeometry.Sub_004A225C(textcolorr, textcolorg, textcolorb, textcolora);
+      OSWGeometry.Sub_004A225C(P.FTextColor, textcolorr, textcolorg, textcolorb, textcolora);
     end;
   end;
 end;
@@ -3244,7 +3243,7 @@ procedure SetGUIElementBackgroundTextureOffset(aindex: Integer; left, right, top
 var
   Obj: TOSWBaseGuiControl;
   B: TXGuiBackground;
-  V: TVector2f;
+  V: OSWVectorTypes.TTexPoint;
 begin
   Obj := GuiElement(aindex);
   if (Obj <> nil) and (Obj is TXGuiBackground) then
@@ -3255,8 +3254,8 @@ begin
     B.FSideTopTexOffset := top;
     B.FSideBottomTexOffset := bottom;
     V := OSWGeometry.Sub_004A2130(tilex, tiley);
-    B.FTileTexOffsetS := V[0];
-    B.FTileTexOffsetT := V[1];
+    B.FTileTexOffsetS := V.S;
+    B.FTileTexOffsetT := V.T;
   end;
 end;
 
@@ -3284,7 +3283,7 @@ end;
 
 function GroupViewer: TXGroupDataViewer; inline;
 begin
-  Result := Proj.RenderTree.GroupDataViewer;
+  Result := TXGroupDataViewer(Proj.RenderTree.GroupDataViewer);
 end;
 
 { 0x678B50 }
@@ -3483,7 +3482,7 @@ procedure GUISetCurrentGroupDataViewerSelectionByPlayerHandle(aplhandle: Integer
 var
   P: TXPlayer;
 begin
-  P := TXPlayer(DMS.Sub_00706180(aplhandle));
+  P := TXPlayer(DMS.Sub_00706180(TObject(PtrInt(aplhandle))));
   GroupViewer.Sub_005D84B4(P);
 end;
 
@@ -3872,7 +3871,7 @@ begin
   begin
     L.Sub_005F56B8(aitemindex);
     if L.FComboBox <> nil then TXGuiComboBox(L.FComboBox).Sub_005F629C;
-    L.Sub_00867DA4(10);
+    OSWGui.Sub_00867DA4(L, 10);
   end;
 end;
 
@@ -4048,11 +4047,11 @@ begin
   L := ListBoxOf(index);
   if L = nil then Exit;
   L.Sub_005F5848;
-  if DMS.FActiveParser = nil then Exit;
-  N := DMS.FActiveParser.Sub_008959B0;
+  if DMS.F74 = nil then Exit;
+  N := DMS.F74.Sub_008959B0;
   for I := 0 to N - 1 do
   begin
-    Node := DMS.FActiveParser.Sub_00895D5C(I);
+    Node := DMS.F74.Sub_00895D5C(I);
     L.Sub_005F5728(Node.FValue, TObject(PtrInt(Node.Sub_00896A8C('tag', 0))));
   end;
 end;
@@ -4066,12 +4065,12 @@ var
 begin
   L := ListBoxOf(index);
   if L = nil then Exit;
-  if DMS.FActiveParser = nil then Exit;
-  DMS.FActiveParser.Sub_00895878;
+  if DMS.F74 = nil then Exit;
+  DMS.F74.Sub_00895878;
   N := L.Sub_005F5AE4;
   for I := 0 to N - 1 do
   begin
-    Node := DMS.FActiveParser.Sub_00895430('*');
+    Node := DMS.F74.Sub_00895430('*');
     Node.FValue := L.Sub_005F5968(I);
     Node.Sub_008970B0('tag', Integer(PtrInt(L.Sub_005F5AA0(I))));
   end;
@@ -4127,7 +4126,7 @@ begin
   if (Obj <> nil) and (Obj is TXGuiListBox) then
   begin
     C := OSWGeometry.Sub_004A21E8(cr, cb, cg, ca);
-    TXGuiListBox(Obj).Sub_005F606C(C, width, Byte(Style));
+    TXGuiListBox(Obj).Sub_005F606C(C, width, Boolean(Byte(Style)));
   end;
 end;
 
@@ -4175,7 +4174,7 @@ var
 begin
   Obj := GuiElement(aindex);
   if (Obj <> nil) and (Obj is TXGuiPageControl) then
-    Result := TXGuiPageControl(Obj).Sub_005F6AE4
+    Result := ObjHandle(TXGuiPageControl(Obj).Sub_005F6AE4)
   else
     Result := 0;
 end;
@@ -4376,7 +4375,7 @@ var
 begin
   Obj := GuiElement(aindex);
   if (Obj <> nil) and (Obj is TXGroupHUDCollection) then
-    TXGroupHUDCollection(Obj).Sub_005F3AAC(TXPlayer(DMS.Sub_00706180(aplayer)));
+    TXGroupHUDCollection(Obj).Sub_005F3AAC(TXPlayer(DMS.Sub_00706180(TObject(PtrInt(aplayer)))));
 end;
 
 { 0x67AD60: VMT +78 (delete the children) }
@@ -4494,13 +4493,13 @@ begin
   Bmp := nil;
   try
     GuiBase.Visible := ashowgui;
-    Proj.Viewer.GetBuffer.Sub_004D24D8(0);
+    Proj.Viewer.GetBuffer.Sub_004D24D8(nil);
     Bmp := Proj.Viewer.GetBuffer.Sub_004D15B8;
     if Proj.SaveToGameRoot then
       Dir := '.\screenshots\' + FormatDateTime('dd.mm.yy', Now) + '\'
     else
     begin
-      OSWCrossPlatform.Sub_00891EE0(UserDir);
+      UserDir := OSWCrossPlatform.Sub_00891EE0;
       Dir := UserDir + 'screenshots' + '\' + FormatDateTime('dd.mm.yy', Now) + '\';
     end;
     Dir := Dir + 'shot ' + FormatDateTime('hh.nn.ss', Now);
@@ -4537,7 +4536,7 @@ begin
   Bmp := nil;
   try
     GuiBase.Visible := showgui;
-    Proj.Viewer.GetBuffer.Sub_004D24D8(0);
+    Proj.Viewer.GetBuffer.Sub_004D24D8(nil);
     Bmp := Proj.Viewer.GetBuffer.Sub_004D15B8;
     if filename = '' then
     begin
@@ -4545,7 +4544,7 @@ begin
         Dir := '.\screenshots\' + FormatDateTime('dd.mm.yy', Now) + '\'
       else
       begin
-        OSWCrossPlatform.Sub_00891EE0(UserDir);
+        UserDir := OSWCrossPlatform.Sub_00891EE0;
         Dir := UserDir + 'screenshots' + '\' + FormatDateTime('dd.mm.yy', Now) + '\';
       end;
       Dir := Dir + 'shot ' + FormatDateTime('hh.nn.ss', Now);
@@ -4595,7 +4594,7 @@ begin
   try
     if OSWApplicationFileIO.Sub_004C3618(smapfile) then
     begin
-      Stream := OSWApplicationFileIO.Sub_004C32FC(smapfile, $40, 0);
+      Stream := OSWApplicationFileIO.Sub_004C32FC(smapfile, $40, False);
       Bmp := TBitmap.Create;
       if Proj.Sub_007144C0(Stream, Bmp) then
         Result := GuiBase.Sub_00770A50(smaterial, Bmp);
@@ -4645,7 +4644,7 @@ end;
 
 function PlayerZones: TXPlayerZonesCollection; inline;
 begin
-  Result := Proj.RenderTree.GroupDataViewer.FPlayerZonesCollection;
+  Result := TXGroupDataViewer(Proj.RenderTree.GroupDataViewer).FPlayerZonesCollection;
 end;
 
 { 0x67B78C }
@@ -4653,7 +4652,7 @@ procedure GUIAddPlayerDataViewerZone(cplhandle: Integer); stdcall;
 var
   P: TXPlayer;
 begin
-  P := TXPlayer(DMS.Sub_00706180(cplhandle));
+  P := TXPlayer(DMS.Sub_00706180(TObject(PtrInt(cplhandle))));
   if P <> nil then PlayerZones.Sub_005D909C(P);
 end;
 
@@ -4664,7 +4663,7 @@ var
   P: TXPlayer;
   Z: TXPlayerZoneItem;
 begin
-  P := TXPlayer(DMS.Sub_00706180(cplhandle));
+  P := TXPlayer(DMS.Sub_00706180(TObject(PtrInt(cplhandle))));
   if P <> nil then
   begin
     Z := PlayerZones.Sub_005D909C(P);
@@ -4678,7 +4677,7 @@ procedure GUIDeletePlayerDataViewerZone(cplhandle: Integer); stdcall;
 var
   P: TXPlayer;
 begin
-  P := TXPlayer(DMS.Sub_00706180(cplhandle));
+  P := TXPlayer(DMS.Sub_00706180(TObject(PtrInt(cplhandle))));
   if P <> nil then
     if PlayerZones.Sub_005D8FD8(P) <> nil then PlayerZones.Sub_005D8FD8(P).Free;
 end;
@@ -4688,7 +4687,7 @@ function GUIGetPlayerDataViewerZoneExist(cplhandle: Integer): Boolean; stdcall;
 var
   P: TXPlayer;
 begin
-  P := TXPlayer(DMS.Sub_00706180(cplhandle));
+  P := TXPlayer(DMS.Sub_00706180(TObject(PtrInt(cplhandle))));
   if P <> nil then
     Result := PlayerZones.Sub_005D8FD8(P) <> nil
   else
@@ -5675,7 +5674,7 @@ var
   B: TOSWCustomBitmapFont;
 begin
   B := BitmapFontByName(fontname);
-  if B <> nil then Result := B.FFamily.Sub_0053C20C else Result := 0;
+  if B <> nil then Result := B.Family.Sub_0053C20C else Result := 0;
 end;
 
 { 0x67D258 }
@@ -5843,13 +5842,13 @@ var
 begin
   T := TextControlOf(index);
   if (T = nil) or (T.FBitmapFont = nil) then Exit;
-  OSWBitmapFont.Sub_0053B524(T.FCaption, pos, T.FBitmapFont, True, T.FTextColor, T.FFormatColAtt, T.FFormatColInf,
+  OSWBitmapFont.Sub_0053B524(T.FCaption, pos, TOSWCustomBitmapFont(T.FBitmapFont), True, T.FTextColor, T.FFormatColAtt, T.FFormatColInf,
     T.FFormatColExt, T.FFormatColWar, T.Sub_0086AC1C, T.Sub_0086AC38, x, y, StyleIndex, Color);
   r := Color[0];
   g := Color[1];
   b := Color[2];
   a := Color[3];
-  T.FBitmapFont.Sub_0053D040(StyleIndex, S);
+  TOSWCustomBitmapFont(T.FBitmapFont).Sub_0053D040(StyleIndex, S);
   style := S;
 end;
 
@@ -5878,14 +5877,14 @@ begin
   Result := False;
   T := TextControlOf(index);
   if (T = nil) or (T.FBitmapFont = nil) then Exit;
-  Result := OSWBitmapFont.Sub_0053B7D8(T.FCaption, refind, T.FBitmapFont, T.FTextColor, T.FFormatColAtt,
+  Result := OSWBitmapFont.Sub_0053B7D8(T.FCaption, refind, TOSWCustomBitmapFont(T.FBitmapFont), T.FTextColor, T.FFormatColAtt,
     T.FFormatColInf, T.FFormatColExt, T.FFormatColWar, T.Sub_0086AC1C, T.Sub_0086AC38, refpos, refarg, refval, x, y,
     StyleIndex, Color);
   r := Color[0];
   g := Color[1];
   b := Color[2];
   a := Color[3];
-  T.FBitmapFont.Sub_0053D040(StyleIndex, S);
+  TOSWCustomBitmapFont(T.FBitmapFont).Sub_0053D040(StyleIndex, S);
   style := S;
 end;
 
@@ -5908,14 +5907,14 @@ begin
   Result := False;
   T := TextControlOf(index);
   if (T = nil) or (T.FBitmapFont = nil) then Exit;
-  Result := OSWBitmapFont.Sub_0053BA0C(T.FCaption, tagind, T.FBitmapFont, T.FTextColor, T.FFormatColAtt,
+  Result := OSWBitmapFont.Sub_0053BA0C(T.FCaption, tagind, TOSWCustomBitmapFont(T.FBitmapFont), T.FTextColor, T.FFormatColAtt,
     T.FFormatColInf, T.FFormatColExt, T.FFormatColWar, T.Sub_0086AC1C, T.Sub_0086AC38, tag, tagpos, taglen, tagarg,
     x, y, StyleIndex, Color);
   r := Color[0];
   g := Color[1];
   b := Color[2];
   a := Color[3];
-  T.FBitmapFont.Sub_0053D040(StyleIndex, S);
+  TOSWCustomBitmapFont(T.FBitmapFont).Sub_0053D040(StyleIndex, S);
   style := S;
 end;
 
@@ -6058,7 +6057,7 @@ end;
 { 0x67DC6C: the name of the current event kind (+390) from the OSWGui name table at 0x8FAD30 }
 function GUIEventInfo: AnsiString; stdcall;
 begin
-  Result := OSWGui.Var_008FAD30[GuiBase.FEventInfo];
+  Result := OSWGui.cOSWGuiEventNames[GuiBase.FEventInfo];
 end;
 
 { 0x67DC98 }
@@ -6263,642 +6262,642 @@ end;
 { 0x665CC8 }
 function RegisterUnit(AUnit: TDSUnit): Boolean;
 begin
-  AUnit.CreateFunction('procedure SetGUIValue(const key: String; const value: String)', @SetGUIValue);
-  AUnit.CreateFunction(' function GetGUIValue(const key: String): String', @GetGUIValue);
-  AUnit.CreateFunction('procedure SetGUIIntValue(const key: String; value: Integer)', @SetGUIIntValue);
-  AUnit.CreateFunction(' function GetGUIIntValue(const key: String): Integer', @GetGUIIntValue);
-  AUnit.CreateFunction('procedure SetGUIFloatValue(const key: String; value: Float)', @SetGUIFloatValue);
-  AUnit.CreateFunction(' function GetGUIFloatValue(const key: String): Float', @GetGUIFloatValue);
-  AUnit.CreateFunction(' function GetGUIBoolValue(const key: String): Boolean', @GetGUIBoolValue);
-  AUnit.CreateFunction('procedure SetGUIBoolValue(const key: String; value: Boolean)', @SetGUIBoolValue);
-  AUnit.CreateFunction('procedure SetGUIValueInd(index: Integer; const value: String)', @SetGUIValueInd);
-  AUnit.CreateFunction(' function GetGUIValueInd(index: Integer): String', @GetGUIValueInd);
-  AUnit.CreateFunction(' function GetGUIIntValueInd(index: Integer): Integer', @GetGUIIntValueInd);
-  AUnit.CreateFunction('procedure SetGUIIntValueInd(index: Integer; value: Integer)', @SetGUIIntValueInd);
-  AUnit.CreateFunction(' function GetGUIFloatValueInd(index: Integer): Float', @GetGUIFloatValueInd);
-  AUnit.CreateFunction('procedure SetGUIFloatValueInd(index: Integer; value: Float)', @SetGUIFloatValueInd);
-  AUnit.CreateFunction(' function GetGUIBoolValueInd(index: Integer): Boolean', @GetGUIBoolValueInd);
-  AUnit.CreateFunction('procedure SetGUIBoolValueInd(index: Integer; value: Boolean)', @SetGUIBoolValueInd);
-  AUnit.CreateFunction('procedure GUIExecuteState(const state: String)', @GUIExecuteState);
-  AUnit.CreateFunction(' function GetGUIBaseControlVisible(): Boolean', @GetGUIBaseControlVisible);
-  AUnit.CreateFunction('procedure SetGUIBaseControlVisible(visible: Boolean)', @SetGUIBaseControlVisible);
-  AUnit.CreateFunction('procedure GUIBaseControlClear()', @GUIBaseControlClear);
-  AUnit.CreateFunction('procedure GUIClearElements()', @GUIClearElements);
-  AUnit.CreateFunction('procedure GUIDelayClearElements()', @GUIDelayClearElements);
-  AUnit.CreateFunction(' function GetGUIElementParentByIndex(aindex: Integer): Integer', @GetGUIElementParentByIndex);
-  AUnit.CreateFunction(' function GetGUIElementChildrenByIndex(ahandle: Integer; aindex: Integer): Integer', @GetGUIElementChildrenByIndex);
-  AUnit.CreateFunction(' function GetGUIElementChildrenCount(ahandle: Integer): Integer', @GetGUIElementChildrenCount);
-  AUnit.CreateFunction(' function AddNewElementTop(const buttonname: String; const elementname: String; tag: Integer): Integer', @AddNewElementTop);
-  AUnit.CreateFunction(' function AddNewElementParent(const buttonname: String; const elementname: String; tag: Integer; parent: Integer): Integer', @AddNewElementParent);
-  AUnit.CreateFunction(' function AddNewElementContainer(const elementname: String; parent: Integer): Integer', @AddNewElementContainer);
-  AUnit.CreateFunction(' function AddNewElementTopByClassName(const elementname: String; const classname: String; tag: Integer): Integer', @AddNewElementTopByClassName);
-  AUnit.CreateFunction(' function AddNewElementByClassNameParent(const elementname: String; const classname: String; tag: Integer; parent: Integer): Integer', @AddNewElementByClassNameParent);
-  AUnit.CreateFunction(' function AddNewElementLayer(index: Integer; const buttonname: String): Integer', @AddNewElementLayer);
-  AUnit.CreateFunction(' function GetGUIElementIndexByNameParent(const elementname: String; parent: Integer): Integer', @GetGUIElementIndexByNameParent);
-  AUnit.CreateFunction(' function GetGUIElementTopIndexByName(const elementname: String): Integer', @GetGUIElementTopIndexByName);
-  AUnit.CreateFunction(' function GetGUIElementNameByIndex(index: Integer): String', @GetGUIElementNameByIndex);
-  AUnit.CreateFunction(' function GetGUIElementPositionX(index: Integer): Integer', @GetGUIElementPositionX);
-  AUnit.CreateFunction(' function GetGUIElementPositionY(index: Integer): Integer', @GetGUIElementPositionY);
-  AUnit.CreateFunction('procedure SetGUIElementPositionX(index: Integer; x: Integer)', @SetGUIElementPositionX);
-  AUnit.CreateFunction('procedure SetGUIElementPositionY(index: Integer; y: Integer)', @SetGUIElementPositionY);
-  AUnit.CreateFunction('procedure SetGUIElementPosition(index: Integer; x: Integer; y: Integer)', @SetGUIElementPosition);
-  AUnit.CreateFunction('procedure SetGUIElementScale(index: Integer; x: Float; y: Float)', @SetGUIElementScale);
-  AUnit.CreateFunction('procedure GetGUIElementScale(index: Integer; var x: Float; var y: Float)', @GetGUIElementScale);
-  AUnit.CreateFunction(' function GetGUIElementScaleX(index: Integer): Float', @GetGUIElementScaleX);
-  AUnit.CreateFunction(' function GetGUIElementScaleY(index: Integer): Float', @GetGUIElementScaleY);
-  AUnit.CreateFunction('procedure SetGUIElementScaleX(index: Integer; x: Float)', @SetGUIElementScaleX);
-  AUnit.CreateFunction('procedure SetGUIElementScaleY(index: Integer; y: Float)', @SetGUIElementScaleY);
-  AUnit.CreateFunction(' function GetGUIElementVAlign(index: Integer): String', @GetGUIElementVAlign);
-  AUnit.CreateFunction(' function GetGUIElementHAlign(index: Integer): String', @GetGUIElementHAlign);
-  AUnit.CreateFunction('procedure SetGUIElementVAlign(index: Integer; const valign: String)', @SetGUIElementVAlign);
-  AUnit.CreateFunction('procedure SetGUIElementHAlign(index: Integer; const halign: String)', @SetGUIElementHAlign);
-  AUnit.CreateFunction('procedure SetGUIElementAlign(index: Integer; const halign: String; const valign: String)', @SetGUIElementAlign);
-  AUnit.CreateFunction('procedure SetGUIElementTextAlign(index: Integer; const halign: String; const valign: String; xoffset: Integer; yoffset: Integer)', @SetGUIElementTextAlign);
-  AUnit.CreateFunction('procedure GetGUIElementTextAlign(index: Integer; var halign: String; var valign: String; var xoffset: Integer; var yoffset: Integer)', @GetGUIElementTextAlign);
-  AUnit.CreateFunction('procedure GetGUIElementAlignPosition(index: Integer; var x: Integer; var y: Integer)', @GetGUIElementAlignPosition);
-  AUnit.CreateFunction('procedure RemoveGUIElement(index: Integer)', @RemoveGUIElement);
-  AUnit.CreateFunction('procedure RemoveGUIChildren(index: Integer)', @RemoveGUIChildren);
-  AUnit.CreateFunction('procedure DestroyGUIElement(index: Integer)', @DestroyGUIElement);
-  AUnit.CreateFunction('procedure DestroyGUIChildren(index: Integer)', @DestroyGUIChildren);
-  AUnit.CreateFunction('procedure AttachGUIElementToElement(aindex: Integer; aattachto: Integer)', @AttachGUIElementToElement);
-  AUnit.CreateFunction(' function GetGUIMiniMapVisible(): Boolean', @GetGUIMiniMapVisible);
-  AUnit.CreateFunction('procedure SetGUIMiniMapVisible(visible: Boolean)', @SetGUIMiniMapVisible);
-  AUnit.CreateFunction(' function GetGUIElementVisible(index: Integer): Boolean', @GetGUIElementVisible);
-  AUnit.CreateFunction('procedure SetGUIElementVisible(index: Integer; visible: Boolean)', @SetGUIElementVisible);
-  AUnit.CreateFunction(' function GetGUIElementInstanced(index: Integer): Boolean', @GetGUIElementInstanced);
-  AUnit.CreateFunction('procedure SetGUIElementInstanced(index: Integer; instanced: Boolean)', @SetGUIElementInstanced);
-  AUnit.CreateFunction(' function GetGUIElementAbsScaled(index: Integer): Boolean', @GetGUIElementAbsScaled);
-  AUnit.CreateFunction('procedure SetGUIElementAbsScaled(index: Integer; absscaled: Boolean)', @SetGUIElementAbsScaled);
-  AUnit.CreateFunction('procedure SetGUIElementBlink(index: Integer; interval: Float; count: Integer)', @SetGUIElementBlink);
-  AUnit.CreateFunction(' function GetGUIElementBlink(index: Integer): Boolean', @GetGUIElementBlink);
-  AUnit.CreateFunction('procedure SetGUIElementBlinkMode(index: Integer; mode: Integer)', @SetGUIElementBlinkMode);
-  AUnit.CreateFunction(' function GetGUIElementBlinkMode(index: Integer): Integer', @GetGUIElementBlinkMode);
-  AUnit.CreateFunction('procedure GUIMiniMapUpdate()', @GUIMiniMapUpdate);
-  AUnit.CreateFunction(' function GetGUIMiniMapWidth(): Float', @GetGUIMiniMapWidth);
-  AUnit.CreateFunction(' function GetGUIMiniMapHeight(): Float', @GetGUIMiniMapHeight);
-  AUnit.CreateFunction('procedure SetGUIMiniMapWidth(width: Float)', @SetGUIMiniMapWidth);
-  AUnit.CreateFunction('procedure SetGUIMiniMapHeight(height: Float)', @SetGUIMiniMapHeight);
-  AUnit.CreateFunction('procedure SetGUIMiniMapTextureSize(width, height: Integer)', @SetGUIMiniMapTextureSize);
-  AUnit.CreateFunction(' function GetGUIMiniMapTextureWidth(): Integer', @GetGUIMiniMapTextureWidth);
-  AUnit.CreateFunction(' function GetGUIMiniMapTextureHeight(): Integer', @GetGUIMiniMapTextureHeight);
-  AUnit.CreateFunction('procedure GUIMiniMapSaveToBitmap(const filename: String)', @GUIMiniMapSaveToBitmap);
-  AUnit.CreateFunction(' function GetGUIMiniMapUseCustomMaterial: Boolean', @GetGUIMiniMapUseCustomMaterial);
-  AUnit.CreateFunction('procedure SetGUIMiniMapUseCustomMaterial(const val: Boolean)', @SetGUIMiniMapUseCustomMaterial);
-  AUnit.CreateFunction('procedure GUIMiniMapLoadCustomMaterialFromTextFile(const filename: String)', @GUIMiniMapLoadCustomMaterialFromTextFile);
-  AUnit.CreateFunction('procedure GUIMiniMapLoadCustomTextureFromImageFile(const filename: String)', @GUIMiniMapLoadCustomTextureFromImageFile);
-  AUnit.CreateFunction(' function GetGUIMiniMapVAlign(): String', @GetGUIMiniMapVAlign);
-  AUnit.CreateFunction(' function GetGUIMiniMapHAlign(): String', @GetGUIMiniMapHAlign);
-  AUnit.CreateFunction('procedure SetGUIMiniMapVAlign(const valign: String)', @SetGUIMiniMapVAlign);
-  AUnit.CreateFunction('procedure SetGUIMiniMapHAlign(const halign: String)', @SetGUIMiniMapHAlign);
-  AUnit.CreateFunction(' function GetGUIMiniMapPositionX(): Float', @GetGUIMiniMapPositionX);
-  AUnit.CreateFunction(' function GetGUIMiniMapPositionY(): Float', @GetGUIMiniMapPositionY);
-  AUnit.CreateFunction(' function GetGUIMiniMapPositionZ(): Float', @GetGUIMiniMapPositionZ);
-  AUnit.CreateFunction('procedure SetGUIMiniMapPosition(x: Float; y: Float; z: Float)', @SetGUIMiniMapPosition);
-  AUnit.CreateFunction(' function GetMiniMapFrustumVisible(): Boolean', @GetMiniMapFrustumVisible);
-  AUnit.CreateFunction('procedure SetMiniMapFrustumVisible(frustumvisible: Boolean)', @SetMiniMapFrustumVisible);
-  AUnit.CreateFunction(' function GetGUIElementWidth(index: Integer): Integer', @GetGUIElementWidth);
-  AUnit.CreateFunction(' function GetGUIElementHeight(index: Integer): Integer', @GetGUIElementHeight);
-  AUnit.CreateFunction('procedure SetGUIElementWidth(index: Integer; width: Integer)', @SetGUIElementWidth);
-  AUnit.CreateFunction('procedure SetGUIElementHeight(index: Integer; height: Integer)', @SetGUIElementHeight);
-  AUnit.CreateFunction(' function GetGUIElementLogicWidth(index: Integer): Integer', @GetGUIElementLogicWidth);
-  AUnit.CreateFunction(' function GetGUIElementLogicHeight(index: Integer): Integer', @GetGUIElementLogicHeight);
-  AUnit.CreateFunction('procedure SetGUIElementLogicWidth(index: Integer; width: Integer)', @SetGUIElementLogicWidth);
-  AUnit.CreateFunction('procedure SetGUIElementLogicHeight(index: Integer; height: Integer)', @SetGUIElementLogicHeight);
-  AUnit.CreateFunction('procedure SetGUIElementRect(index: Integer; width: Integer; height: Integer)', @SetGUIElementRect);
-  AUnit.CreateFunction('procedure SetGUIElementLogicRect(index: Integer; width: Integer; height: Integer)', @SetGUIElementLogicRect);
-  AUnit.CreateFunction('procedure SetGUIElementAllRect(index: Integer; width: Integer; height: Integer)', @SetGUIElementAllRect);
-  AUnit.CreateFunction('procedure SetGUIElementPositionRect(index: Integer; x: Integer; y: Integer; width: Integer; height: Integer)', @SetGUIElementPositionRect);
-  AUnit.CreateFunction('procedure SetGUIElementLogicPositionRect(index: Integer; x: Integer; y: Integer; width: Integer; height: Integer)', @SetGUIElementLogicPositionRect);
-  AUnit.CreateFunction('procedure SetGUIElementAllPositionRect(index: Integer; x: Integer; y: Integer; width: Integer; height: Integer)', @SetGUIElementAllPositionRect);
-  AUnit.CreateFunction('procedure GetGUIElementBoundingBox(index: Integer; var x: Integer; var y: Integer; var width: Integer; var height: Integer)', @GetGUIElementBoundingBox);
-  AUnit.CreateFunction('procedure GetGUIElementBoundingLogicBox(index: Integer; var x: Integer; var y: Integer; var width: Integer; var height: Integer)', @GetGUIElementBoundingLogicBox);
-  AUnit.CreateFunction('procedure SetGUIElementTileScales(index: Integer; x: Float; y: Float)', @SetGUIElementTileScales);
-  AUnit.CreateFunction('procedure GetGUIElementTileScales(index: Integer; var x: Float; var y: Float)', @GetGUIElementTileScales);
-  AUnit.CreateFunction(' function GetGUIShiftStateLeft(): Boolean', @GetGUIShiftStateLeft);
-  AUnit.CreateFunction(' function GetGUIShiftStateRight(): Boolean', @GetGUIShiftStateRight);
-  AUnit.CreateFunction(' function GetGUIShiftStateMiddle(): Boolean', @GetGUIShiftStateMiddle);
-  AUnit.CreateFunction(' function GetGUIShiftStateDouble(): Boolean', @GetGUIShiftStateDouble);
-  AUnit.CreateFunction(' function GetGUIShiftStateShift(): Boolean', @GetGUIShiftStateShift);
-  AUnit.CreateFunction(' function GetGUIShiftStateAlt(): Boolean', @GetGUIShiftStateAlt);
-  AUnit.CreateFunction(' function GetGUIShiftStateCtrl(): Boolean', @GetGUIShiftStateCtrl);
-  AUnit.CreateFunction(' function IsKeyDown(vk: Integer): Boolean', @IsKeyDown);
-  AUnit.CreateFunction(' function KeyPressed(minvkcode: Integer): Integer', @KeyPressed);
-  AUnit.CreateFunction(' function IsKeyDownByName(const sname: String): Boolean', @IsKeyDownByName);
-  AUnit.CreateFunction(' function GetKeyCodeByName(const sname: String): Integer', @GetKeyCodeByName);
-  AUnit.CreateFunction(' function GetKeyNameByCode(code: Integer): String', @GetKeyNameByCode);
-  AUnit.CreateFunction('procedure GUIUpdateKeys', @GUIUpdateKeys);
-  AUnit.CreateFunction(' function GUIUpdateKeysUpState: Boolean', @GUIUpdateKeysUpState);
-  AUnit.CreateFunction('procedure GUIProgressShortcuts', @GUIProgressShortcuts);
-  AUnit.CreateFunction('procedure SetGUIElementCursorByName(index: Integer; const cursor: String)', @SetGUIElementCursorByName);
-  AUnit.CreateFunction('procedure SetGUIElementCursorByIndex(index: Integer; cursor: Integer)', @SetGUIElementCursorByIndex);
-  AUnit.CreateFunction(' function GetGUIElementCursorByName(index: Integer): String', @GetGUIElementCursorByName);
-  AUnit.CreateFunction(' function GetGUIElementCursorByIndex(index: Integer): Integer', @GetGUIElementCursorByIndex);
-  AUnit.CreateFunction('procedure SetGUICursorByName(const cursor: String)', @SetGUICursorByName);
-  AUnit.CreateFunction('procedure SetGUICursorByIndex(cursor: Integer)', @SetGUICursorByIndex);
-  AUnit.CreateFunction(' function GetGUICursorByName(): String', @GetGUICursorByName);
-  AUnit.CreateFunction(' function GetGUICursorByIndex(): Integer', @GetGUICursorByIndex);
-  AUnit.CreateFunction('procedure SetGUIDirectCursorByName(const value: String)', @SetGUIDirectCursorByName);
-  AUnit.CreateFunction('procedure SetGUIDirectCursorByIndex(value: Integer)', @SetGUIDirectCursorByIndex);
-  AUnit.CreateFunction(' function GetGUIDirectCursorByName(): String', @GetGUIDirectCursorByName);
-  AUnit.CreateFunction(' function GetGUIDirectCursorByIndex(): Integer', @GetGUIDirectCursorByIndex);
-  AUnit.CreateFunction('procedure GUIDirectCursorUpdate', @GUIDirectCursorUpdate);
-  AUnit.CreateFunction('procedure SetGUISelectionEnable(enable: Boolean)', @SetGUISelectionEnable);
-  AUnit.CreateFunction(' function GetGUISelectionEnable(): Boolean', @GetGUISelectionEnable);
-  AUnit.CreateFunction('procedure SetGUIElementPressState(index: Integer; const statename: String)', @SetGUIElementPressState);
-  AUnit.CreateFunction(' function GetGUIElementPressState(index: Integer): String', @GetGUIElementPressState);
-  AUnit.CreateFunction('procedure GUIElementEmulatePress(index: Integer)', @GUIElementEmulatePress);
-  AUnit.CreateFunction(' function GetGUIElementFont(index: Integer): String', @GetGUIElementFont);
-  AUnit.CreateFunction('procedure SetGUIElementFont(index: Integer; const font: String)', @SetGUIElementFont);
-  AUnit.CreateFunction('procedure SetGUIElementText(index: Integer; const text: String)', @SetGUIElementText);
-  AUnit.CreateFunction(' function GetGUIElementText(index: Integer): String', @GetGUIElementText);
-  AUnit.CreateFunction('procedure SetGUIElementWideText(index: Integer; afromwidearg: Integer)', @SetGUIElementWideText);
-  AUnit.CreateFunction('procedure GetGUIElementWideText(index: Integer; atowidearg: Integer)', @GetGUIElementWideText);
-  AUnit.CreateFunction(' function GetGUIElementTextRect(index: Integer; const text: String; var width: Integer; var height: Integer): Boolean', @GetGUIElementTextRect);
-  AUnit.CreateFunction(' function GetGUIElementWideTextRect(index: Integer; arg: Integer; var width: Integer; var height: Integer): Boolean', @GetGUIElementWideTextRect);
-  AUnit.CreateFunction('procedure SetGUIElementColor(index: Integer; r: Float; g: Float; b: Float; a: Float)', @SetGUIElementColor);
-  AUnit.CreateFunction('procedure SetGUIElementBlinkColor(index: Integer; r: Float; g: Float; b: Float; a: Float)', @SetGUIElementBlinkColor);
-  AUnit.CreateFunction('procedure SetGUIElementUserBlend(index: Integer; aalpha: Float)', @SetGUIElementUserBlend);
-  AUnit.CreateFunction(' function GetGUIElementUserBlend(index: Integer): Float', @GetGUIElementUserBlend);
-  AUnit.CreateFunction('procedure SetGUIElementUseUserColor(const index: Integer; const useusercolor: Boolean)', @SetGUIElementUseUserColor);
-  AUnit.CreateFunction(' function GetGUIElementUseUserColor(const index: Integer): Boolean', @GetGUIElementUseUserColor);
-  AUnit.CreateFunction('procedure SetGUIElementUserColor(const index: Integer; const r, g, b, a: Float)', @SetGUIElementUserColor);
-  AUnit.CreateFunction('procedure GetGUIElementUserColor(const index: Integer; var r, g, b, a: Float)', @GetGUIElementUserColor);
-  AUnit.CreateFunction('procedure SetGUIElementFadingTimes(index: Integer; fadetime: Float; freezetime: Float)', @SetGUIElementFadingTimes);
-  AUnit.CreateFunction('procedure SetGUIElementFadeInEnabled(index: Integer; enabled: Boolean)', @SetGUIElementFadeInEnabled);
-  AUnit.CreateFunction('procedure SetGUIElementFadeOutEnabled(index: Integer; enabled: Boolean)', @SetGUIElementFadeOutEnabled);
-  AUnit.CreateFunction('procedure SetGUIElementFadeRecursiveEnabled(index: Integer; enabled: Boolean)', @SetGUIElementFadeRecursiveEnabled);
-  AUnit.CreateFunction('procedure SetGUIElementFadeCount(index: Integer; acount: Integer)', @SetGUIElementFadeCount);
-  AUnit.CreateFunction('procedure SetGUIElementFreezeEnabled(index: Integer; enabled: Boolean)', @SetGUIElementFreezeEnabled);
-  AUnit.CreateFunction('procedure SetGUIElementFadeAutoDestroy(index: Integer; enabled: Boolean)', @SetGUIElementFadeAutoDestroy);
-  AUnit.CreateFunction('procedure SetGUIElementFadeStart(index: Integer; enabled: Boolean)', @SetGUIElementFadeStart);
-  AUnit.CreateFunction(' function CreateGUIMiniMapPrimitive(const name: String): Integer', @CreateGUIMiniMapPrimitive);
-  AUnit.CreateFunction('procedure SetGUIMiniMapPrimitivePosition(index: Integer; x: Float; y: Float)', @SetGUIMiniMapPrimitivePosition);
-  AUnit.CreateFunction('procedure SetGUIMiniMapPrimitiveDirection(index: Integer; x: Float; y: Float)', @SetGUIMiniMapPrimitiveDirection);
-  AUnit.CreateFunction('procedure SetGUIMiniMapPrimitiveTag(index: Integer; tag: Integer)', @SetGUIMiniMapPrimitiveTag);
-  AUnit.CreateFunction('procedure SetGUIMiniMapPrimitiveName(index: Integer; const aname: String)', @SetGUIMiniMapPrimitiveName);
-  AUnit.CreateFunction('procedure SetGUIMiniMapPrimitiveBlink(index: Integer; ainterval: Float; acount: Integer)', @SetGUIMiniMapPrimitiveBlink);
-  AUnit.CreateFunction('procedure SetGUIMiniMapPrimitiveVisible(index: Integer; vis: Boolean)', @SetGUIMiniMapPrimitiveVisible);
-  AUnit.CreateFunction('procedure GUIMiniMapPrimitivesClear()', @GUIMiniMapPrimitivesClear);
-  AUnit.CreateFunction('procedure RemoveGUIMiniMapPrimitive(index: Integer)', @RemoveGUIMiniMapPrimitive);
-  AUnit.CreateFunction(' function GetGUIMiniMapPrimitiveTag(index: Integer): Integer', @GetGUIMiniMapPrimitiveTag);
-  AUnit.CreateFunction(' function GetGUIMiniMapPrimitiveVisible(index: Integer): Boolean', @GetGUIMiniMapPrimitiveVisible);
-  AUnit.CreateFunction(' function GetGUIMiniMapPrimitivesCount(): Integer', @GetGUIMiniMapPrimitivesCount);
-  AUnit.CreateFunction(' function GetGUIMiniMapPrimitiveIndexOfTag(atag: Integer): Integer', @GetGUIMiniMapPrimitiveIndexOfTag);
-  AUnit.CreateFunction('procedure SetGUIMinimapZoom(zoom: Float)', @SetGUIMinimapZoom);
-  AUnit.CreateFunction(' function GetGUIMinimapZoom(): Float', @GetGUIMinimapZoom);
-  AUnit.CreateFunction('procedure SetGUILoadProgressBarActiveIndex(index: Integer)', @SetGUILoadProgressBarActiveIndex);
-  AUnit.CreateFunction('procedure SetGUILoadProgressBarActiveName(const name: String)', @SetGUILoadProgressBarActiveName);
-  AUnit.CreateFunction('procedure SetGUISaveProgressBarActiveIndex(index: Integer)', @SetGUISaveProgressBarActiveIndex);
-  AUnit.CreateFunction('procedure SetGUISaveProgressBarActiveName(const name: String)', @SetGUISaveProgressBarActiveName);
-  AUnit.CreateFunction(' function GetGUISaveProgressBarActiveIndex(): Integer', @GetGUISaveProgressBarActiveIndex);
-  AUnit.CreateFunction(' function GetGUISaveProgressBarActiveName(): String', @GetGUISaveProgressBarActiveName);
-  AUnit.CreateFunction(' function GetGUILoadProgressBarActiveIndex(): Integer', @GetGUILoadProgressBarActiveIndex);
-  AUnit.CreateFunction(' function GetGUILoadProgressBarActiveName(): String', @GetGUILoadProgressBarActiveName);
-  AUnit.CreateFunction(' function GetGUIProgressBarElementHandle(): Integer', @GetGUIProgressBarElementHandle);
-  AUnit.CreateFunction('procedure SetGUPProgressBarFullScreen(value: Boolean)', @SetGUPProgressBarFullScreen);
-  AUnit.CreateFunction(' function GetGUPProgressBarFullScreen(): Boolean', @GetGUPProgressBarFullScreen);
-  AUnit.CreateFunction('procedure ReloadGUILoadProgressBar()', @ReloadGUILoadProgressBar);
-  AUnit.CreateFunction('procedure ReloadGUISaveProgressBar()', @ReloadGUISaveProgressBar);
-  AUnit.CreateFunction('procedure SetGUIElementSelStart(index: Integer; selstart: Integer)', @SetGUIElementSelStart);
-  AUnit.CreateFunction('procedure SetGUIElementEditChar(index: Integer; const editchar: String)', @SetGUIElementEditChar);
-  AUnit.CreateFunction('procedure SetGUIElementEditFilter(index: Integer; const editchar: String)', @SetGUIElementEditFilter);
-  AUnit.CreateFunction('procedure SetGUIElementEditMultiLineMode(index: Integer; amode: Boolean)', @SetGUIElementEditMultiLineMode);
-  AUnit.CreateFunction(' function GetGUIElementEditMultiLineMode(index: Integer): Boolean', @GetGUIElementEditMultiLineMode);
-  AUnit.CreateFunction('procedure SetGUIElementMaxTextLength(index: Integer; maxlen: Integer)', @SetGUIElementMaxTextLength);
-  AUnit.CreateFunction('procedure RegisterGUIShortcut(bignorefocus: Boolean; const name: String; const shortcut: String; const presstype: String; const executestate: String; tag: Integer)', @RegisterGUIShortcut);
-  AUnit.CreateFunction(' function GetRegisterGUIShortcut(const name: String): String', @GetRegisterGUIShortcut);
-  AUnit.CreateFunction(' function IsGUIShortcutPressed(const name: String): Boolean', @IsGUIShortcutPressed);
-  AUnit.CreateFunction('procedure RegisterGUIShortcutIgnoreShift(bignorefocus: Boolean; const name: String; const shortcut: String; const signoreshift: String; const presstype: String; const executestate: String; tag: Integer)', @RegisterGUIShortcutIgnoreShift);
-  AUnit.CreateFunction('procedure UnregisterGUIShortcut(const name: String)', @UnregisterGUIShortcut);
-  AUnit.CreateFunction('procedure UnregisterGUIAllShortcuts()', @UnregisterGUIAllShortcuts);
-  AUnit.CreateFunction('procedure EmulateGUIShortcut(const name: String)', @EmulateGUIShortcut);
-  AUnit.CreateFunction('procedure GUIStoreElementToFile(index: Integer; const filename: String)', @GUIStoreElementToFile);
-  AUnit.CreateFunction('procedure GUISetupElementFromFile(index: Integer; const filename: String)', @GUISetupElementFromFile);
-  AUnit.CreateFunction('procedure GUISetupElementFromCollection(index: Integer; const itemname: String)', @GUISetupElementFromCollection);
-  AUnit.CreateFunction('procedure SetGUIVisibleStretchBrushVisualizer(plhandle: Integer; busetarget: Boolean)', @SetGUIVisibleStretchBrushVisualizer);
-  AUnit.CreateFunction(' function GetGUIVisibleStretchBrushVisualizer(): Boolean', @GetGUIVisibleStretchBrushVisualizer);
-  AUnit.CreateFunction('procedure SetGUIVisibleStretchBrushRender(brender: Boolean)', @SetGUIVisibleStretchBrushRender);
-  AUnit.CreateFunction('procedure SetGUIStretchBrushRenderAddMode(bvalue: Boolean)', @SetGUIStretchBrushRenderAddMode);
-  AUnit.CreateFunction('procedure SetGUIElementTag(index: Integer; tag: Integer)', @SetGUIElementTag);
-  AUnit.CreateFunction(' function GetGUIElementTag(index: Integer): Integer', @GetGUIElementTag);
-  AUnit.CreateFunction('procedure SetGUIElementStringTag(index: Integer; const tag: String)', @SetGUIElementStringTag);
-  AUnit.CreateFunction(' function GetGUIElementStringTag(index: Integer): String', @GetGUIElementStringTag);
-  AUnit.CreateFunction(' function GetGUIElementHint(index: Integer): String', @GetGUIElementHint);
-  AUnit.CreateFunction('procedure SetGUIElementHint(index: Integer; const hint: String)', @SetGUIElementHint);
-  AUnit.CreateFunction('procedure SetGUIClickStretchLogicByIndex(logicindex: Integer)', @SetGUIClickStretchLogicByIndex);
-  AUnit.CreateFunction(' function GetGUIClickStretchLogicIndex(): Integer', @GetGUIClickStretchLogicIndex);
-  AUnit.CreateFunction('procedure SetGUIAllowEvents(index: Integer; mouse: Boolean; keyboard: Boolean; focus: Boolean)', @SetGUIAllowEvents);
-  AUnit.CreateFunction('procedure SetGUIAllowDrag(index: Integer; drag: Boolean)', @SetGUIAllowDrag);
-  AUnit.CreateFunction('procedure GetGUIAllowEvents(index: Integer; var mouse: Boolean; var keyboard: Boolean; var focus: Boolean)', @GetGUIAllowEvents);
-  AUnit.CreateFunction('procedure SetGUIAllowMouseButtons(index: Integer; btnleft, btnright, btnmiddle: Boolean)', @SetGUIAllowMouseButtons);
-  AUnit.CreateFunction('procedure SetGUIElementMaterial(index: Integer; const material: String)', @SetGUIElementMaterial);
-  AUnit.CreateFunction(' function GetGUIElementMaterial(index: Integer): String', @GetGUIElementMaterial);
-  AUnit.CreateFunction('procedure SetGUIElementStateMaterial(index: Integer; const anormalmat, ahovermat: String)', @SetGUIElementStateMaterial);
-  AUnit.CreateFunction(' function GetGUIElementStateNormalMaterial(index: Integer): String', @GetGUIElementStateNormalMaterial);
-  AUnit.CreateFunction(' function GetGUIElementStateHoverMaterial(index: Integer): String', @GetGUIElementStateHoverMaterial);
-  AUnit.CreateFunction('procedure SetGUIElementMaterialOffset(index: Integer; offsx, offsy: Integer)', @SetGUIElementMaterialOffset);
-  AUnit.CreateFunction(' function GetGUICmdCount(): Integer', @GetGUICmdCount);
-  AUnit.CreateFunction(' function GetGUICmdButtonHandleByCmdIndex(cmdindex: Integer): Integer', @GetGUICmdButtonHandleByCmdIndex);
-  AUnit.CreateFunction(' function GetGUICmdIndexByCmdName(const cmdname: String): Integer', @GetGUICmdIndexByCmdName);
-  AUnit.CreateFunction(' function GetGUICmdNameByCmdIndex(cmdindex: Integer): String', @GetGUICmdNameByCmdIndex);
-  AUnit.CreateFunction(' function GetGUICmdButtonNameByCmdIndex(cmdindex: Integer): String', @GetGUICmdButtonNameByCmdIndex);
-  AUnit.CreateFunction(' function GetGUICmdVisibleByCmdIndex(cmdindex: Integer): Boolean', @GetGUICmdVisibleByCmdIndex);
-  AUnit.CreateFunction(' function GetGUICmdEnabledByCmdIndex(cmdindex: Integer): Boolean', @GetGUICmdEnabledByCmdIndex);
-  AUnit.CreateFunction(' function GetGUICmdStateNameByCmdIndex(cmdindex: Integer): String', @GetGUICmdStateNameByCmdIndex);
-  AUnit.CreateFunction(' function GetGUICmdStateRunByCmdIndex(cmdindex: Integer): Boolean', @GetGUICmdStateRunByCmdIndex);
-  AUnit.CreateFunction('procedure SetGUICmdStateNameByCmdIndex(cmdindex: Integer; const value: String)', @SetGUICmdStateNameByCmdIndex);
-  AUnit.CreateFunction('procedure SetGUIElementEnabled(index: Integer; value: Boolean)', @SetGUIElementEnabled);
-  AUnit.CreateFunction(' function GetGUIElementEnabled(index: Integer): Boolean', @GetGUIElementEnabled);
-  AUnit.CreateFunction('procedure GetGUIElementFontTextRect(const fontname: String; const text: String; var width: Integer; var height: Integer)', @GetGUIElementFontTextRect);
-  AUnit.CreateFunction('procedure GetGUIElementFontWideTextRect(const fontname: String; arg: Integer; var width: Integer; var height: Integer)', @GetGUIElementFontWideTextRect);
-  AUnit.CreateFunction(' function GetGUIElementFontHeight(const fontname: String): Integer', @GetGUIElementFontHeight);
-  AUnit.CreateFunction('procedure SetGUIElementFontHeight(const fontname: String; const val: Integer)', @SetGUIElementFontHeight);
-  AUnit.CreateFunction(' function GetGUIFontCharOffsetX(const fontname: String; const ch: Integer): Integer', @GetGUIFontCharOffsetX);
-  AUnit.CreateFunction('procedure SetGUIFontCharOffsetX(const fontname: String; const ch, val: Integer)', @SetGUIFontCharOffsetX);
-  AUnit.CreateFunction(' function GetGUIFontCharWidth(const fontname: String; const ch: Integer): Integer', @GetGUIFontCharWidth);
-  AUnit.CreateFunction('procedure SetGUIFontCharWidth(const fontname: String; const ch, val: Integer)', @SetGUIFontCharWidth);
-  AUnit.CreateFunction(' function GetGUIWrappedTextByFont(const fontname: String; const text: String; width: Integer): String', @GetGUIWrappedTextByFont);
-  AUnit.CreateFunction('procedure GetGUIWrappedWideTextByFont(const fontname: String; arg: Integer; width: Integer)', @GetGUIWrappedWideTextByFont);
-  AUnit.CreateFunction('procedure SetGUIElementHoverEnabled(index: Integer; value: Boolean)', @SetGUIElementHoverEnabled);
-  AUnit.CreateFunction(' function GetGUIElementHoverEnabled(index: Integer): Boolean', @GetGUIElementHoverEnabled);
-  AUnit.CreateFunction('procedure SetGUIElementButtonStyle(index: Integer; const astyle: String)', @SetGUIElementButtonStyle);
-  AUnit.CreateFunction(' function GetGUIElementButtonStyle(index: Integer): String', @GetGUIElementButtonStyle);
-  AUnit.CreateFunction('procedure SetGUIElementChecked(index: Integer; const avalue: Boolean)', @SetGUIElementChecked);
-  AUnit.CreateFunction(' function GetGUIElementChecked(index: Integer): Boolean', @GetGUIElementChecked);
-  AUnit.CreateFunction('procedure SetGUIElementCurrentProperty(index: Integer; const sprop: String)', @SetGUIElementCurrentProperty);
-  AUnit.CreateFunction('procedure SetGUIElementVisibleProperties(index: Integer; const visprop, matname: String; const xoffset, yoffset, textxoffset, textyoffset, cursorind: Integer; const textcolorr, textcolorg, textcolorb, textcolora: Float)', @SetGUIElementVisibleProperties);
-  AUnit.CreateFunction('procedure SetGUIScrollButtonSource(index: Integer; buttonid: Integer; const source: String; autoalign: Boolean)', @SetGUIScrollButtonSource);
-  AUnit.CreateFunction('procedure SetGUIScrollBarPosition(index: Integer; apos: Float)', @SetGUIScrollBarPosition);
-  AUnit.CreateFunction(' function GetGUIScrollBarPosition(index: Integer): Float', @GetGUIScrollBarPosition);
-  AUnit.CreateFunction('procedure SetGUIScrollBarAutoScrollSpeed(index: Integer; aspeed: Float)', @SetGUIScrollBarAutoScrollSpeed);
-  AUnit.CreateFunction(' function GetGUIScrollBarAutoScrollSpeed(index: Integer): Float', @GetGUIScrollBarAutoScrollSpeed);
-  AUnit.CreateFunction(' function GetGUIElementVScroll(index: Integer): Integer', @GetGUIElementVScroll);
-  AUnit.CreateFunction(' function GetGUIElementHScroll(index: Integer): Integer', @GetGUIElementHScroll);
-  AUnit.CreateFunction('procedure SetGUIElementAllowScroll(index: Integer; allow: Boolean)', @SetGUIElementAllowScroll);
-  AUnit.CreateFunction(' function GetGUIElementAllowScroll(index: Integer): Boolean', @GetGUIElementAllowScroll);
-  AUnit.CreateFunction('procedure SetGUIScrollEnabled(index: Integer; enabled: Boolean)', @SetGUIScrollEnabled);
-  AUnit.CreateFunction(' function GetGUIScrollEnabled(index: Integer): Boolean', @GetGUIScrollEnabled);
-  AUnit.CreateFunction('procedure SetGUIElementName(index: Integer; const name: String)', @SetGUIElementName);
-  AUnit.CreateFunction('procedure SetGUIElementZOrder(index: Integer; z: Integer)', @SetGUIElementZOrder);
-  AUnit.CreateFunction(' function GetGUIElementZOrder(index: Integer): Integer', @GetGUIElementZOrder);
-  AUnit.CreateFunction(' function GetGUIElementScrollButtonIndex(wndindex: Integer; buttonid: Integer): Integer', @GetGUIElementScrollButtonIndex);
-  AUnit.CreateFunction('procedure GUIElementBringToFront(index: Integer)', @GUIElementBringToFront);
-  AUnit.CreateFunction('procedure GUIElementSendToBack(index: Integer)', @GUIElementSendToBack);
-  AUnit.CreateFunction(' function GetGUIScrollWindowScrollerVisible(index: Integer; byhoriz: Boolean): Boolean', @GetGUIScrollWindowScrollerVisible);
-  AUnit.CreateFunction(' function GetGUIElementFadeStarted(index: Integer): Boolean', @GetGUIElementFadeStarted);
-  AUnit.CreateFunction('procedure SetGUICameraControl(index: Integer)', @SetGUICameraControl);
-  AUnit.CreateFunction('procedure GetGUIPreviousMouseCoord(var ax, ay: Integer)', @GetGUIPreviousMouseCoord);
-  AUnit.CreateFunction('procedure GetGUICurrentMouseCoord(var ax, ay: Integer)', @GetGUICurrentMouseCoord);
-  AUnit.CreateFunction('procedure GetCurrentMouseWorldCoord(var arayx, arayy, arayz: Float)', @GetCurrentMouseWorldCoord);
-  AUnit.CreateFunction(' function GetGUIElementUnderMouse:Integer', @GetGUIElementUnderMouse);
-  AUnit.CreateFunction(' function GetGUIMinimapUnderMouse:Boolean', @GetGUIMinimapUnderMouse);
-  AUnit.CreateFunction('procedure SetGUIElementFocusedHandle(aindex: Integer)', @SetGUIElementFocusedHandle);
-  AUnit.CreateFunction(' function GetGUIElementFocusedByHandle(aindex: Integer): Boolean', @GetGUIElementFocusedByHandle);
-  AUnit.CreateFunction(' function GetGUIFocusedElementHandle: Integer', @GetGUIFocusedElementHandle);
-  AUnit.CreateFunction('procedure GUIInvalidateChildrenPositions(aindex: Integer)', @GUIInvalidateChildrenPositions);
-  AUnit.CreateFunction('procedure GUIInvalidateParentPositions(aindex: Integer)', @GUIInvalidateParentPositions);
-  AUnit.CreateFunction('procedure SetGUIElementBackgroundMaterial(aindex: Integer; side: Integer; const matname: String)', @SetGUIElementBackgroundMaterial);
-  AUnit.CreateFunction('procedure SetGUIElementBackgroundSideOffset(aindex: Integer; offset: Integer)', @SetGUIElementBackgroundSideOffset);
-  AUnit.CreateFunction('procedure SetGUIElementBackgroundCornerOffset(aindex: Integer; offset: Integer)', @SetGUIElementBackgroundCornerOffset);
-  AUnit.CreateFunction('procedure SetGUIElementBackgroundTextureOffset(aindex: Integer; left, right, top, bottom, tilex, tiley: Float)', @SetGUIElementBackgroundTextureOffset);
-  AUnit.CreateFunction('procedure GetGUIElementBackgroundTextureOffset(aindex: Integer; var left, right, top, bottom, tilex, tiley: Float)', @GetGUIElementBackgroundTextureOffset);
-  AUnit.CreateFunction('procedure GUISetGroupDataViewerMatName(const matname:String)', @GUISetGroupDataViewerMatName);
-  AUnit.CreateFunction('procedure GUISetGroupDataViewerBlinked(avalue:boolean)', @GUISetGroupDataViewerBlinked);
-  AUnit.CreateFunction('procedure GUISetGroupDataViewerBlinkingCount(avalue:integer)', @GUISetGroupDataViewerBlinkingCount);
-  AUnit.CreateFunction('procedure GUISetGroupDataViewerBlinkingFreq(avalue:Float)', @GUISetGroupDataViewerBlinkingFreq);
-  AUnit.CreateFunction('procedure GUISetGroupDataViewerFade(avalue:boolean)', @GUISetGroupDataViewerFade);
-  AUnit.CreateFunction('procedure GUISetGroupDataViewerFadeCount(avalue:integer)', @GUISetGroupDataViewerFadeCount);
-  AUnit.CreateFunction('procedure GUISetGroupDataViewerFadeFreq(avalue:Float)', @GUISetGroupDataViewerFadeFreq);
-  AUnit.CreateFunction('procedure GUISetGroupDataViewerSize(avalue:Float)', @GUISetGroupDataViewerSize);
-  AUnit.CreateFunction('procedure GUISetGroupDataViewerMinDistance(avalue:Float)', @GUISetGroupDataViewerMinDistance);
-  AUnit.CreateFunction('procedure GUISetGroupDataViewerMidDistance(avalue:Float)', @GUISetGroupDataViewerMidDistance);
-  AUnit.CreateFunction('procedure GUISetGroupDataViewerMaxDistance(avalue:Float)', @GUISetGroupDataViewerMaxDistance);
-  AUnit.CreateFunction('procedure GUISetGroupDataViewerAutoDestroy(avalue:Boolean)', @GUISetGroupDataViewerAutoDestroy);
-  AUnit.CreateFunction('procedure GUIAddGroupDataViewer(agrhandle:integer)', @GUIAddGroupDataViewer);
-  AUnit.CreateFunction('procedure GUIDeleteGroupDataViewer(agrhandle:integer)', @GUIDeleteGroupDataViewer);
-  AUnit.CreateFunction(' function GUIGetGroupDataViewerExist(agrhandle:integer):Boolean', @GUIGetGroupDataViewerExist);
-  AUnit.CreateFunction('procedure GUIClearGroupDataViewer()', @GUIClearGroupDataViewer);
-  AUnit.CreateFunction('procedure GUIFullClearGroupDataViewer', @GUIFullClearGroupDataViewer);
-  AUnit.CreateFunction('procedure GUIAddGroupDataViewerFixed(agrhandle:integer)', @GUIAddGroupDataViewerFixed);
-  AUnit.CreateFunction('procedure GUIDeleteGroupDataViewerFixed(agrhandle:integer)', @GUIDeleteGroupDataViewerFixed);
-  AUnit.CreateFunction(' function GUIGetGroupDataViewerFixedExist(agrhandle:integer):Boolean', @GUIGetGroupDataViewerFixedExist);
-  AUnit.CreateFunction('procedure GUIClearGroupDataViewerFixed', @GUIClearGroupDataViewerFixed);
-  AUnit.CreateFunction('procedure GUIAddGroupDataViewerZone(agrhandle:integer)', @GUIAddGroupDataViewerZone);
-  AUnit.CreateFunction('procedure GUIDeleteGroupDataViewerZone(agrhandle:integer)', @GUIDeleteGroupDataViewerZone);
-  AUnit.CreateFunction(' function GUIGetGroupDataViewerZoneExist(agrhandle:integer):Boolean', @GUIGetGroupDataViewerZoneExist);
-  AUnit.CreateFunction('procedure GUIClearGroupDataViewerZones', @GUIClearGroupDataViewerZones);
-  AUnit.CreateFunction('procedure GUISetCurrentGroupDataViewerSelectionByPlayerHandle(aplhandle:integer)', @GUISetCurrentGroupDataViewerSelectionByPlayerHandle);
-  AUnit.CreateFunction('procedure GUIClearAllPlayersGroupDataViewerSelection', @GUIClearAllPlayersGroupDataViewerSelection);
-  AUnit.CreateFunction('procedure GUIClearGroupDataViewerCurrentSelection', @GUIClearGroupDataViewerCurrentSelection);
-  AUnit.CreateFunction('procedure GUIAddGroupDataViewerCurrentSelection(agrhandle:integer)', @GUIAddGroupDataViewerCurrentSelection);
-  AUnit.CreateFunction('procedure GUIDeleteGroupDataViewerCurrentSelection(agrhandle:integer)', @GUIDeleteGroupDataViewerCurrentSelection);
-  AUnit.CreateFunction(' function GUIGetGroupDataViewerCurrentSelectionExist(agrhandle:integer):Boolean', @GUIGetGroupDataViewerCurrentSelectionExist);
-  AUnit.CreateFunction('procedure GUICurrentGroupDataViewerSelectionApplyProperties', @GUICurrentGroupDataViewerSelectionApplyProperties);
-  AUnit.CreateFunction('procedure GUISetGroupDataViewerCurrentSelectionEnabled(avalue: Boolean)', @GUISetGroupDataViewerCurrentSelectionEnabled);
-  AUnit.CreateFunction('procedure GUICurrentGroupDataViewerSelectionBorderRayCastEnabled(araycastenabled: boolean)', @GUICurrentGroupDataViewerSelectionBorderRayCastEnabled);
-  AUnit.CreateFunction('procedure GUICurrentGroupDataViewerSelectionBorderColorInside(r: Float; g: Float; b: Float; a: Float)', @GUICurrentGroupDataViewerSelectionBorderColorInside);
-  AUnit.CreateFunction('procedure GUICurrentGroupDataViewerSelectionBorderColorOutside(r: Float; g: Float; b: Float; a: Float)', @GUICurrentGroupDataViewerSelectionBorderColorOutside);
-  AUnit.CreateFunction('procedure GUICurrentGroupDataViewerSelectionBorderSize(asize: Float)', @GUICurrentGroupDataViewerSelectionBorderSize);
-  AUnit.CreateFunction('procedure GUICurrentGroupDataViewerSelectionBorderOffset(aoffset: Float)', @GUICurrentGroupDataViewerSelectionBorderOffset);
-  AUnit.CreateFunction('procedure GUICurrentGroupDataViewerSelectionBorderTouchLength(atouchlength: Float)', @GUICurrentGroupDataViewerSelectionBorderTouchLength);
-  AUnit.CreateFunction('procedure GUICurrentGroupDataViewerSelectionBorderTouchEmptyLength(atouchemptylength: Float)', @GUICurrentGroupDataViewerSelectionBorderTouchEmptyLength);
-  AUnit.CreateFunction('procedure GUICurrentGroupDataViewerSelectionBorderTouchEnabled(atouchenabled: boolean)', @GUICurrentGroupDataViewerSelectionBorderTouchEnabled);
-  AUnit.CreateFunction('procedure GUICurrentGroupDataViewerSelectionBorderAngleStep(aanglestep: Float)', @GUICurrentGroupDataViewerSelectionBorderAngleStep);
-  AUnit.CreateFunction('procedure SetGUIListBoxWideMode(index: Integer; amode: Boolean)', @SetGUIListBoxWideMode);
-  AUnit.CreateFunction(' function GetGUIListBoxWideMode(index: Integer): Boolean', @GetGUIListBoxWideMode);
-  AUnit.CreateFunction('procedure SetGUIListBoxSelectedMaterialName(index: Integer; const amaterial: String)', @SetGUIListBoxSelectedMaterialName);
-  AUnit.CreateFunction('procedure SetGUIListBoxScrollerMaterialName(index: Integer; const amaterial: String)', @SetGUIListBoxScrollerMaterialName);
-  AUnit.CreateFunction('procedure SetGUIListBoxMouseTrackMaterialName(index: Integer; const amaterial: String)', @SetGUIListBoxMouseTrackMaterialName);
-  AUnit.CreateFunction('procedure SetGUIListBoxMouseTrackFontColor(index: Integer; r: Float; g: Float; b: Float; a: Float)', @SetGUIListBoxMouseTrackFontColor);
-  AUnit.CreateFunction(' function GetGUIListBoxItemsCount(index: Integer): Integer', @GetGUIListBoxItemsCount);
-  AUnit.CreateFunction('procedure GUIListBoxClear(index: Integer)', @GUIListBoxClear);
-  AUnit.CreateFunction('procedure GUIListBoxClearSilent(index: Integer)', @GUIListBoxClearSilent);
-  AUnit.CreateFunction('procedure GUIListBoxAddItem(index: Integer; const avalue: String; atag: Integer)', @GUIListBoxAddItem);
-  AUnit.CreateFunction('procedure GUIListBoxAddWideItem(index: Integer; arg: Integer; atag: Integer)', @GUIListBoxAddWideItem);
-  AUnit.CreateFunction('procedure GUIListBoxInsertItem(index: Integer; aitemindex: Integer; const avalue: String; atag: Integer)', @GUIListBoxInsertItem);
-  AUnit.CreateFunction('procedure GUIListBoxInsertWideItem(index: Integer; aitemindex: Integer; arg: Integer; atag: Integer)', @GUIListBoxInsertWideItem);
-  AUnit.CreateFunction('procedure GUIListBoxDeleteItem(index: Integer; aitemindex: Integer)', @GUIListBoxDeleteItem);
-  AUnit.CreateFunction('procedure GUIListBoxDeleteItemSilent(index: Integer; aitemindex: Integer)', @GUIListBoxDeleteItemSilent);
-  AUnit.CreateFunction('procedure SetGUIListBoxItemValue(index: Integer; aitemindex: Integer; const aitemvalue: String)', @SetGUIListBoxItemValue);
-  AUnit.CreateFunction('procedure SetGUIListBoxItemWideValue(index: Integer; aitemindex: Integer; arg: Integer)', @SetGUIListBoxItemWideValue);
-  AUnit.CreateFunction(' function GetGUIListBoxItemValue(index: Integer; aitemindex: Integer): String', @GetGUIListBoxItemValue);
-  AUnit.CreateFunction('procedure GetGUIListBoxItemWideValue(index: Integer; aitemindex: Integer; arg: Integer)', @GetGUIListBoxItemWideValue);
-  AUnit.CreateFunction('procedure SetGUIListBoxItemTag(index: Integer; aitemindex: Integer; aitemtag: Integer)', @SetGUIListBoxItemTag);
-  AUnit.CreateFunction(' function GetGUIListBoxItemTag(index: Integer; aitemindex: Integer): Integer', @GetGUIListBoxItemTag);
-  AUnit.CreateFunction('procedure SetGUIListBoxTopIndex(index: Integer; aitemindex: Integer)', @SetGUIListBoxTopIndex);
-  AUnit.CreateFunction(' function GetGUIListBoxTopIndex(index: Integer): Integer', @GetGUIListBoxTopIndex);
-  AUnit.CreateFunction('procedure SetGUIListBoxItemIndex(index: Integer; aitemindex: Integer)', @SetGUIListBoxItemIndex);
-  AUnit.CreateFunction('procedure SetGUIListBoxItemIndexSilent(index: Integer; aitemindex: Integer)', @SetGUIListBoxItemIndexSilent);
-  AUnit.CreateFunction(' function GetGUIListBoxItemIndex(index: Integer): Integer', @GetGUIListBoxItemIndex);
-  AUnit.CreateFunction(' function GetGUIListBoxItemIndexOfValue(index: Integer; const avalue: String): Integer', @GetGUIListBoxItemIndexOfValue);
-  AUnit.CreateFunction(' function GetGUIListBoxItemIndexOfWideValue(index: Integer; arg: Integer): Integer', @GetGUIListBoxItemIndexOfWideValue);
-  AUnit.CreateFunction(' function GetGUIListBoxItemIndexOfTag(index: Integer; atag: Integer): Integer', @GetGUIListBoxItemIndexOfTag);
-  AUnit.CreateFunction('procedure SetGUIListBoxRowHeight(index: Integer; arowheight: Integer)', @SetGUIListBoxRowHeight);
-  AUnit.CreateFunction(' function GetGUIListBoxRowHeight(index: Integer): Integer', @GetGUIListBoxRowHeight);
-  AUnit.CreateFunction('procedure SetGUIListBoxVisibleRows(index: Integer; avisiblerows: Integer)', @SetGUIListBoxVisibleRows);
-  AUnit.CreateFunction(' function GetGUIListBoxVisibleRows(index: Integer): Integer', @GetGUIListBoxVisibleRows);
-  AUnit.CreateFunction('procedure SetGUIListBoxMouseTrack(index: Integer; atrack: Integer)', @SetGUIListBoxMouseTrack);
-  AUnit.CreateFunction(' function GetGUIComboBoxListBoxHandle(index: Integer): Integer', @GetGUIComboBoxListBoxHandle);
-  AUnit.CreateFunction(' function GetGUIListBoxComboBoxHandle(index: Integer): Integer', @GetGUIListBoxComboBoxHandle);
-  AUnit.CreateFunction(' function GetGUIListBoxScrollerHandle(index: Integer): Integer', @GetGUIListBoxScrollerHandle);
-  AUnit.CreateFunction('procedure SetGUIComboBoxDropDown(index: Integer; adropdown: Boolean)', @SetGUIComboBoxDropDown);
-  AUnit.CreateFunction(' function GetGUIComboBoxDropDown(index: Integer): Boolean', @GetGUIComboBoxDropDown);
-  AUnit.CreateFunction(' function GetGUIComboBoxCurrent: Integer', @GetGUIComboBoxCurrent);
-  AUnit.CreateFunction('procedure SetGUIListBoxItemsFromActiveParser(index: Integer)', @SetGUIListBoxItemsFromActiveParser);
-  AUnit.CreateFunction('procedure GetGUIListBoxItemsToActiveParser(index: Integer)', @GetGUIListBoxItemsToActiveParser);
-  AUnit.CreateFunction(' function GetGUIListBoxTabsCount(index: Integer): Integer', @GetGUIListBoxTabsCount);
-  AUnit.CreateFunction('procedure GetGUIListBoxTabProperty(index: Integer; atabindex: Integer; var cr, cb, cg, ca: Float; var width: Integer)', @GetGUIListBoxTabProperty);
-  AUnit.CreateFunction('procedure AddGUIListBoxTabProperty(index: Integer; cr, cb, cg, ca: Float; width: Integer; const atabstyle: String)', @AddGUIListBoxTabProperty);
-  AUnit.CreateFunction('procedure DeleteGUIListBoxTab(index: Integer; atabindex: Integer)', @DeleteGUIListBoxTab);
-  AUnit.CreateFunction(' function GetGUIPageControlAddNewPage(aindex: Integer; const sname: String; atag: Integer): Integer', @GetGUIPageControlAddNewPage);
-  AUnit.CreateFunction('procedure GUIPageControlRemovePage(aindex: Integer; const sname: String)', @GUIPageControlRemovePage);
-  AUnit.CreateFunction(' function GetGUIPageControlActivePage(aindex: Integer): Integer', @GetGUIPageControlActivePage);
-  AUnit.CreateFunction('procedure SetGUIPageControlActivePageByName(aindex: Integer; const spagename: String)', @SetGUIPageControlActivePageByName);
-  AUnit.CreateFunction('procedure SetGUIPageControlActivePage(aindex: Integer; apageindex: Integer)', @SetGUIPageControlActivePage);
-  AUnit.CreateFunction('procedure SetGUIGroupHUDReset(aindex: Integer)', @SetGUIGroupHUDReset);
-  AUnit.CreateFunction('procedure SetGUIGroupHUDAutoDestroy(aindex: Integer; avalue: Boolean)', @SetGUIGroupHUDAutoDestroy);
-  AUnit.CreateFunction('procedure SetGUIGroupHUDMinDistance(aindex: Integer; avalue: Float)', @SetGUIGroupHUDMinDistance);
-  AUnit.CreateFunction('procedure SetGUIGroupHUDMidDistance(aindex: Integer; avalue: Float)', @SetGUIGroupHUDMidDistance);
-  AUnit.CreateFunction('procedure SetGUIGroupHUDMaxDistance(aindex: Integer; avalue: Float)', @SetGUIGroupHUDMaxDistance);
-  AUnit.CreateFunction('procedure SetGUIGroupHUDMaxScaleDistance(aindex: Integer; avalue: Float)', @SetGUIGroupHUDMaxScaleDistance);
-  AUnit.CreateFunction('procedure SetGUIGroupHUDMinScaleDistance(aindex: Integer; avalue: Float)', @SetGUIGroupHUDMinScaleDistance);
-  AUnit.CreateFunction('procedure SetGUIGroupHUDMinScale(aindex: Integer; avalue: Float)', @SetGUIGroupHUDMinScale);
-  AUnit.CreateFunction('procedure SetGUIGroupHUDMaxScale(aindex: Integer; avalue: Float)', @SetGUIGroupHUDMaxScale);
-  AUnit.CreateFunction('procedure SetGUIGroupHUDAlwaysShow (aindex: Integer; avalue: Boolean)', @SetGUIGroupHUDAlwaysShow);
-  AUnit.CreateFunction('procedure SetGUIGroupHUDTerrainOffset(aindex: Integer; avalue: Float)', @SetGUIGroupHUDTerrainOffset);
-  AUnit.CreateFunction(' function GetGUIGroupHUDCollectionItemByGroup(aindex: Integer; agroup: Integer):Integer', @GetGUIGroupHUDCollectionItemByGroup);
-  AUnit.CreateFunction(' function GUIGroupHUDCollectionAddGroup(aindex: Integer; agroup: Integer):Integer', @GUIGroupHUDCollectionAddGroup);
-  AUnit.CreateFunction('procedure GUIGroupHUDCollectionDeleteGroup(aindex: Integer; agroup: Integer)', @GUIGroupHUDCollectionDeleteGroup);
-  AUnit.CreateFunction('procedure GUIGroupHUDCollectionDeletePlayer(aindex: Integer; aplayer: Integer)', @GUIGroupHUDCollectionDeletePlayer);
-  AUnit.CreateFunction('procedure GUIGroupHUDCollectionClear(aindex: Integer)', @GUIGroupHUDCollectionClear);
-  AUnit.CreateFunction(' function GetGUIGroupHUDCollectionItemByGameObject(aindex: Integer; agameobject: Integer):Integer', @GetGUIGroupHUDCollectionItemByGameObject);
-  AUnit.CreateFunction(' function GUIGroupHUDCollectionAddGameObject(aindex: Integer; agameobject: Integer):Integer', @GUIGroupHUDCollectionAddGameObject);
-  AUnit.CreateFunction('procedure GUIGroupHUDCollectionDeleteGameObject(aindex: Integer; agameobject: Integer)', @GUIGroupHUDCollectionDeleteGameObject);
-  AUnit.CreateFunction('procedure SetGUIGroupHUDEnabled(aindex: Integer; avalue: Boolean)', @SetGUIGroupHUDEnabled);
-  AUnit.CreateFunction('procedure GUIGroupHUDRestrictLinesClear(aindex: Integer)', @GUIGroupHUDRestrictLinesClear);
-  AUnit.CreateFunction('procedure SetGUIGroupHUDRestrictLinesAddBottom(aindex: Integer; x1, x2, y: Integer)', @SetGUIGroupHUDRestrictLinesAddBottom);
-  AUnit.CreateFunction('procedure SetGUIGroupHUDRestrictLinesAddTop(aindex: Integer; x1, x2, y: Integer)', @SetGUIGroupHUDRestrictLinesAddTop);
-  AUnit.CreateFunction('procedure SetGUIGroupHUDRestrictLinesAddLeft(aindex: Integer; y1, y2, x: Integer)', @SetGUIGroupHUDRestrictLinesAddLeft);
-  AUnit.CreateFunction('procedure SetGUIGroupHUDRestrictLinesAddRight(aindex: Integer; y1, y2, x: Integer)', @SetGUIGroupHUDRestrictLinesAddRight);
-  AUnit.CreateFunction('function  GetGUIDeltaTime:Float', @GetGUIDeltaTime);
-  AUnit.CreateFunction('procedure CreateSnapShot(ashowgui: Boolean)', @CreateSnapShot);
-  AUnit.CreateFunction('procedure CreateSnapShotExt(const showgui: Boolean; const filename: String; const w, h: Integer)', @CreateSnapShotExt);
-  AUnit.CreateFunction(' function GetLastCreateSnapShotFileName: String', @GetLastCreateSnapShotFileName);
-  AUnit.CreateFunction(' function LoadMapSnapShotToMaterial(const smapfile: String; const smaterial: String): Boolean', @LoadMapSnapShotToMaterial);
-  AUnit.CreateFunction(' function LoadImageToMaterial(const simagefile: String; const smaterial: String): Boolean', @LoadImageToMaterial);
-  AUnit.CreateFunction(' function SetMinimapTextureToMaterial(const material: String): Boolean', @SetMinimapTextureToMaterial);
-  AUnit.CreateFunction('procedure SetGUIPlayerByHandle(plhandle: Integer)', @SetGUIPlayerByHandle);
-  AUnit.CreateFunction('procedure NeedRestartGUI', @NeedRestartGUI);
-  AUnit.CreateFunction('procedure SetStateOnCameraRotate(const state: String)', @SetStateOnCameraRotate);
-  AUnit.CreateFunction('procedure SetStateOnCameraDistance(const state: String)', @SetStateOnCameraDistance);
-  AUnit.CreateFunction('procedure GUIAddPlayerDataViewerZone(cplhandle: Integer)', @GUIAddPlayerDataViewerZone);
-  AUnit.CreateFunction('procedure GUIAddPlayerWithColorDataViewerZone(cplhandle: Integer; cinr, cing, cinb, cina, coutr, coutg, coutb, couta: Float)', @GUIAddPlayerWithColorDataViewerZone);
-  AUnit.CreateFunction('procedure GUIDeletePlayerDataViewerZone(cplhandle: Integer)', @GUIDeletePlayerDataViewerZone);
-  AUnit.CreateFunction(' function GUIGetPlayerDataViewerZoneExist(cplhandle: Integer): Boolean', @GUIGetPlayerDataViewerZoneExist);
-  AUnit.CreateFunction('procedure GUIClearPlayerDataViewerZones', @GUIClearPlayerDataViewerZones);
-  AUnit.CreateFunction('procedure GUIBuildRestrictPlayerDataViewerZones', @GUIBuildRestrictPlayerDataViewerZones);
-  AUnit.CreateFunction(' function GUIAddDataViewerZone: Integer', @GUIAddDataViewerZone);
-  AUnit.CreateFunction(' function GUIAddDataViewerZoneColor(cinr, cing, cinb, cina, coutr, coutg, coutb, couta: Float): Integer', @GUIAddDataViewerZoneColor);
-  AUnit.CreateFunction('procedure GUISetDataViewerZoneColor(cindex: Integer; cinr, cing, cinb, cina, coutr, coutg, coutb, couta: Float)', @GUISetDataViewerZoneColor);
-  AUnit.CreateFunction(' function GUIAddDataViewerZoneColorExt(csizescale, cinr, cing, cinb, cina, coutr, coutg, coutb, couta: Float): Integer', @GUIAddDataViewerZoneColorExt);
-  AUnit.CreateFunction('procedure GUISetDataViewerZoneColorExt(cindex: Integer; csizescale, cinr, cing, cinb, cina, coutr, coutg, coutb, couta: Float)', @GUISetDataViewerZoneColorExt);
-  AUnit.CreateFunction('procedure GUIDeleteDataViewerZone(cindex: Integer)', @GUIDeleteDataViewerZone);
-  AUnit.CreateFunction(' function GUIGetDataViewerZoneCount: Integer', @GUIGetDataViewerZoneCount);
-  AUnit.CreateFunction('procedure GUIClearDataViewerZones', @GUIClearDataViewerZones);
-  AUnit.CreateFunction('procedure GUIDataViewerZonePointListClear(cindex: Integer)', @GUIDataViewerZonePointListClear);
-  AUnit.CreateFunction('procedure GUIDataViewerZonePointListAdd(cindex: Integer; x, y, z: Float)', @GUIDataViewerZonePointListAdd);
-  AUnit.CreateFunction('procedure GUISetupDataViewerZone(raycastenabled: Boolean; size, offset, step: Float)', @GUISetupDataViewerZone);
-  AUnit.CreateFunction(' function GetGUIEventStateOnCreateGUI: String', @GetGUIEventStateOnCreateGUI);
-  AUnit.CreateFunction(' function GetGUIEventStateOnDestroyGUI: String', @GetGUIEventStateOnDestroyGUI);
-  AUnit.CreateFunction(' function GetGUIEventStateOnUpdateGUI: String', @GetGUIEventStateOnUpdateGUI);
-  AUnit.CreateFunction(' function GetGUIEventStateOnPressGUI: String', @GetGUIEventStateOnPressGUI);
-  AUnit.CreateFunction(' function GetGUIEventStateOnUnPressGUI: String', @GetGUIEventStateOnUnPressGUI);
-  AUnit.CreateFunction(' function GetGUIEventStateOnClickGUI: String', @GetGUIEventStateOnClickGUI);
-  AUnit.CreateFunction(' function GetGUIEventStateOnMouseEnterGUI: String', @GetGUIEventStateOnMouseEnterGUI);
-  AUnit.CreateFunction(' function GetGUIEventStateOnMouseLeaveGUI: String', @GetGUIEventStateOnMouseLeaveGUI);
-  AUnit.CreateFunction(' function GetGUIEventStateOnMouseMove: String', @GetGUIEventStateOnMouseMove);
-  AUnit.CreateFunction(' function GetGUIEventStateOnMouseDown: String', @GetGUIEventStateOnMouseDown);
-  AUnit.CreateFunction(' function GetGUIEventStateOnMouseUp: String', @GetGUIEventStateOnMouseUp);
-  AUnit.CreateFunction(' function GetGUIEventStateOnHintGUI: String', @GetGUIEventStateOnHintGUI);
-  AUnit.CreateFunction(' function GetGUIEventStateOnProcessSelection: String', @GetGUIEventStateOnProcessSelection);
-  AUnit.CreateFunction(' function GetGUIEventStateOnBeginSelection: String', @GetGUIEventStateOnBeginSelection);
-  AUnit.CreateFunction(' function GetGUIEventStateOnEndSelection: String', @GetGUIEventStateOnEndSelection);
-  AUnit.CreateFunction(' function GetGUIEventStateOnCameraRotate: String', @GetGUIEventStateOnCameraRotate);
-  AUnit.CreateFunction(' function GetGUIEventStateOnCameraDistance: String', @GetGUIEventStateOnCameraDistance);
-  AUnit.CreateFunction(' function GetGUIEventStateOnCmdExecute: String', @GetGUIEventStateOnCmdExecute);
-  AUnit.CreateFunction(' function GetGUIEventStateOnBeforeCmdExecute: String', @GetGUIEventStateOnBeforeCmdExecute);
-  AUnit.CreateFunction(' function GetGUIEventStateOnProgressGUI: String', @GetGUIEventStateOnProgressGUI);
-  AUnit.CreateFunction(' function GetGUIEventStateOnPressMiniMap: String', @GetGUIEventStateOnPressMiniMap);
-  AUnit.CreateFunction(' function GetGUIEventStateOnResizeGUI: String', @GetGUIEventStateOnResizeGUI);
-  AUnit.CreateFunction(' function GetGUIEventStateOnKeyDown: String', @GetGUIEventStateOnKeyDown);
-  AUnit.CreateFunction(' function GetGUIEventStateOnChange: String', @GetGUIEventStateOnChange);
-  AUnit.CreateFunction(' function GetGUIEventStateOnLanChange: String', @GetGUIEventStateOnLanChange);
-  AUnit.CreateFunction(' function GetGUIEventStateOnGUIHookEvent: String', @GetGUIEventStateOnGUIHookEvent);
-  AUnit.CreateFunction(' function GetGUIEventStateOnBeforeLoadMap: String', @GetGUIEventStateOnBeforeLoadMap);
-  AUnit.CreateFunction(' function GetGUIEventStateOnAfterLoadMap: String', @GetGUIEventStateOnAfterLoadMap);
-  AUnit.CreateFunction(' function GetGUIEventStateOnAfterFullLoadMap: String', @GetGUIEventStateOnAfterFullLoadMap);
-  AUnit.CreateFunction(' function GetGUIEventStateOnBeforeSaveMap: String', @GetGUIEventStateOnBeforeSaveMap);
-  AUnit.CreateFunction(' function GetGUIEventStateOnAfterSaveMap: String', @GetGUIEventStateOnAfterSaveMap);
-  AUnit.CreateFunction('procedure SetGUIEventStateOnCreateGUI(const aname: String)', @SetGUIEventStateOnCreateGUI);
-  AUnit.CreateFunction('procedure SetGUIEventStateOnDestroyGUI(const aname: String)', @SetGUIEventStateOnDestroyGUI);
-  AUnit.CreateFunction('procedure SetGUIEventStateOnUpdateGUI(const aname: String)', @SetGUIEventStateOnUpdateGUI);
-  AUnit.CreateFunction('procedure SetGUIEventStateOnPressGUI(const aname: String)', @SetGUIEventStateOnPressGUI);
-  AUnit.CreateFunction('procedure SetGUIEventStateOnUnPressGUI(const aname: String)', @SetGUIEventStateOnUnPressGUI);
-  AUnit.CreateFunction('procedure SetGUIEventStateOnClickGUI(const aname: String)', @SetGUIEventStateOnClickGUI);
-  AUnit.CreateFunction('procedure SetGUIEventStateOnMouseEnterGUI(const aname: String)', @SetGUIEventStateOnMouseEnterGUI);
-  AUnit.CreateFunction('procedure SetGUIEventStateOnMouseLeaveGUI(const aname: String)', @SetGUIEventStateOnMouseLeaveGUI);
-  AUnit.CreateFunction('procedure SetGUIEventStateOnMouseMove(const aname: String)', @SetGUIEventStateOnMouseMove);
-  AUnit.CreateFunction('procedure SetGUIEventStateOnMouseDown(const aname: String)', @SetGUIEventStateOnMouseDown);
-  AUnit.CreateFunction('procedure SetGUIEventStateOnMouseUp(const aname: String)', @SetGUIEventStateOnMouseUp);
-  AUnit.CreateFunction('procedure SetGUIEventStateOnHintGUI(const aname: String)', @SetGUIEventStateOnHintGUI);
-  AUnit.CreateFunction('procedure SetGUIEventStateOnProcessSelection(const aname: String)', @SetGUIEventStateOnProcessSelection);
-  AUnit.CreateFunction('procedure SetGUIEventStateOnBeginSelection(const aname: String)', @SetGUIEventStateOnBeginSelection);
-  AUnit.CreateFunction('procedure SetGUIEventStateOnEndSelection(const aname: String)', @SetGUIEventStateOnEndSelection);
-  AUnit.CreateFunction('procedure SetGUIEventStateOnCameraRotate(const aname: String)', @SetGUIEventStateOnCameraRotate);
-  AUnit.CreateFunction('procedure SetGUIEventStateOnCameraDistance(const aname: String)', @SetGUIEventStateOnCameraDistance);
-  AUnit.CreateFunction('procedure SetGUIEventStateOnCmdExecute(const aname: String)', @SetGUIEventStateOnCmdExecute);
-  AUnit.CreateFunction('procedure SetGUIEventStateOnBeforeCmdExecute(const aname: String)', @SetGUIEventStateOnBeforeCmdExecute);
-  AUnit.CreateFunction('procedure SetGUIEventStateOnProgressGUI(const aname: String)', @SetGUIEventStateOnProgressGUI);
-  AUnit.CreateFunction('procedure SetGUIEventStateOnPressMiniMap(const aname: String)', @SetGUIEventStateOnPressMiniMap);
-  AUnit.CreateFunction('procedure SetGUIEventStateOnResizeGUI(const aname: String)', @SetGUIEventStateOnResizeGUI);
-  AUnit.CreateFunction('procedure SetGUIEventStateOnKeyDown(const aname: String)', @SetGUIEventStateOnKeyDown);
-  AUnit.CreateFunction('procedure SetGUIEventStateOnChange(const aname: String)', @SetGUIEventStateOnChange);
-  AUnit.CreateFunction('procedure SetGUIEventStateOnLanChange(const aname: String)', @SetGUIEventStateOnLanChange);
-  AUnit.CreateFunction('procedure SetGUIEventStateOnGUIHookEvent(const aname: String)', @SetGUIEventStateOnGUIHookEvent);
-  AUnit.CreateFunction('procedure SetGUIEventStateOnBeforeLoadMap(const aname: String)', @SetGUIEventStateOnBeforeLoadMap);
-  AUnit.CreateFunction('procedure SetGUIEventStateOnAfterLoadMap(const aname: String)', @SetGUIEventStateOnAfterLoadMap);
-  AUnit.CreateFunction('procedure SetGUIEventStateOnAfterFullLoadMap(const aname: String)', @SetGUIEventStateOnAfterFullLoadMap);
-  AUnit.CreateFunction('procedure SetGUIEventStateOnBeforeSaveMap(const aname: String)', @SetGUIEventStateOnBeforeSaveMap);
-  AUnit.CreateFunction('procedure SetGUIEventStateOnAfterSaveMap(const aname: String)', @SetGUIEventStateOnAfterSaveMap);
-  AUnit.CreateFunction('procedure GUIPrepareLoad', @GUIPrepareLoad);
-  AUnit.CreateFunction(' function GetGUICursorIndexByName(const cursor: String): Integer', @GetGUICursorIndexByName);
-  AUnit.CreateFunction('procedure SetGUIKeyRepeatDelay(const val: Float)', @SetGUIKeyRepeatDelay);
-  AUnit.CreateFunction(' function GetGUIKeyRepeatDelay: Float', @GetGUIKeyRepeatDelay);
-  AUnit.CreateFunction('procedure SetGUIKeyDoubleDelay(const val: Float)', @SetGUIKeyDoubleDelay);
-  AUnit.CreateFunction(' function GetGUIKeyDoubleDelay: Float', @GetGUIKeyDoubleDelay);
-  AUnit.CreateFunction('procedure SetGUIHintWaitDelay(const val: Float)', @SetGUIHintWaitDelay);
-  AUnit.CreateFunction(' function GetGUIHintWaitDelay: Float', @GetGUIHintWaitDelay);
-  AUnit.CreateFunction(' function GetGUIProgressInterval: Integer', @GetGUIProgressInterval);
-  AUnit.CreateFunction('procedure SetGUIProgressInterval(const val: Integer)', @SetGUIProgressInterval);
-  AUnit.CreateFunction('procedure GUILoadTextures', @GUILoadTextures);
-  AUnit.CreateFunction('procedure GUIUnloadTextures', @GUIUnloadTextures);
-  AUnit.CreateFunction('procedure GUIReloadTextures', @GUIReloadTextures);
-  AUnit.CreateFunction('procedure GUIInvokeMouseMove', @GUIInvokeMouseMove);
-  AUnit.CreateFunction('procedure GUIMouseMove(x, y: Integer)', @GUIMouseMove);
-  AUnit.CreateFunction(' function GetGUITextureWidth(const libmaterialname: String): Integer', @GetGUITextureWidth);
-  AUnit.CreateFunction(' function GetGUITextureHeight(const libmaterialname: String): Integer', @GetGUITextureHeight);
-  AUnit.CreateFunction('procedure GUIDelayExecuteState(const state: String; const time: Float)', @GUIDelayExecuteState);
-  AUnit.CreateFunction(' function GetGUIDelayExecuteState: String', @GetGUIDelayExecuteState);
-  AUnit.CreateFunction(' function GetGUIDelayExecuteTime: Float', @GetGUIDelayExecuteTime);
-  AUnit.CreateFunction('procedure GUIAddDelayState(const state: String; unique, first: Boolean)', @GUIAddDelayState);
-  AUnit.CreateFunction('procedure GUIRemoveDelayState(const state: String)', @GUIRemoveDelayState);
-  AUnit.CreateFunction('procedure GUIClearDelayStates', @GUIClearDelayStates);
-  AUnit.CreateFunction(' function GUICountDelayStates: Integer', @GUICountDelayStates);
-  AUnit.CreateFunction(' function GUIFindDelayState(const state: String): Integer', @GUIFindDelayState);
-  AUnit.CreateFunction('procedure GUIEvaluateDelayStates', @GUIEvaluateDelayStates);
-  AUnit.CreateFunction('procedure GUIElementInternalMouseMove(index: Integer)', @GUIElementInternalMouseMove);
-  AUnit.CreateFunction('procedure GUIInternalMouseEnter(index: Integer)', @GUIInternalMouseEnter);
-  AUnit.CreateFunction(' function GUITestElementUnderMouse: Integer', @GUITestElementUnderMouse);
-  AUnit.CreateFunction(' function GUIUpdateElementUnderMouse: Integer', @GUIUpdateElementUnderMouse);
-  AUnit.CreateFunction('procedure GetGUIElementFontTextFormatRect(const fontname, text: String; var width: Integer; var height: Integer)', @GetGUIElementFontTextFormatRect);
-  AUnit.CreateFunction('procedure GetGUIElementFontWideTextFormatRect(const fontname: String; arg: Integer; var width: Integer; var height: Integer)', @GetGUIElementFontWideTextFormatRect);
-  AUnit.CreateFunction(' function GetGUIWrappedTextFormatByFont(const fontname, text: String; width: Integer): String', @GetGUIWrappedTextFormatByFont);
-  AUnit.CreateFunction('procedure GetGUIWrappedWideTextFormatByFont(const fontname: String; arg, width: Integer)', @GetGUIWrappedWideTextFormatByFont);
-  AUnit.CreateFunction('procedure SetGUIElementColorAttention(index: Integer; r, g, b, a: Float)', @SetGUIElementColorAttention);
-  AUnit.CreateFunction('procedure SetGUIElementColorInfo(index: Integer; r, g, b, a: Float)', @SetGUIElementColorInfo);
-  AUnit.CreateFunction('procedure SetGUIElementColorExtraInfo(index: Integer; r, g, b, a: Float)', @SetGUIElementColorExtraInfo);
-  AUnit.CreateFunction('procedure SetGUIElementColorWarning(index: Integer; r, g, b, a: Float)', @SetGUIElementColorWarning);
-  AUnit.CreateFunction('procedure GetGUIElementColorAttention(index: Integer; var r, g, b, a: Float)', @GetGUIElementColorAttention);
-  AUnit.CreateFunction('procedure GetGUIElementColorInfo(index: Integer; var r, g, b, a: Float)', @GetGUIElementColorInfo);
-  AUnit.CreateFunction('procedure GetGUIElementColorExtraInfo(index: Integer; var r, g, b, a: Float)', @GetGUIElementColorExtraInfo);
-  AUnit.CreateFunction('procedure GetGUIElementColorWarning(index: Integer; var r, g, b, a: Float)', @GetGUIElementColorWarning);
-  AUnit.CreateFunction('procedure GetGUIElementColor(index: Integer; var r, g, b, a: Float)', @GetGUIElementColor);
-  AUnit.CreateFunction('procedure SetGUIElementTextFormatted(index: Integer; formatted: Boolean)', @SetGUIElementTextFormatted);
-  AUnit.CreateFunction(' function GetGUIElementTextFormatted(index: Integer): Boolean', @GetGUIElementTextFormatted);
-  AUnit.CreateFunction(' function GetFormatFontFamilyCount(const fontname: String): Integer', @GetFormatFontFamilyCount);
-  AUnit.CreateFunction(' function GetFormatFontFamilyNameByIndex(const fontname: String; const idx: Integer): String', @GetFormatFontFamilyNameByIndex);
-  AUnit.CreateFunction(' function GetFormatFontFamilyStyleByIndex(const fontname: String; const idx: Integer): String', @GetFormatFontFamilyStyleByIndex);
-  AUnit.CreateFunction(' function GetFormatFontFamilyIndexByStyle(const fontname: String; const style: String): Integer', @GetFormatFontFamilyIndexByStyle);
-  AUnit.CreateFunction(' function GetFormatFontFamilyNameByStyle(const fontname: String; const style: String): String', @GetFormatFontFamilyNameByStyle);
-  AUnit.CreateFunction(' function GetFormatSyntaxTagStyle: String', @GetFormatSyntaxTagStyle);
-  AUnit.CreateFunction('procedure SetFormatSyntaxTagStyle(const val: String)', @SetFormatSyntaxTagStyle);
-  AUnit.CreateFunction(' function GetFormatSyntaxTagColor: String', @GetFormatSyntaxTagColor);
-  AUnit.CreateFunction('procedure SetFormatSyntaxTagColor(const val: String)', @SetFormatSyntaxTagColor);
-  AUnit.CreateFunction(' function GetFormatSyntaxTagRefOpen: String', @GetFormatSyntaxTagRefOpen);
-  AUnit.CreateFunction('procedure SetFormatSyntaxTagRefOpen(const val: String)', @SetFormatSyntaxTagRefOpen);
-  AUnit.CreateFunction(' function GetFormatSyntaxTagRefClose: String', @GetFormatSyntaxTagRefClose);
-  AUnit.CreateFunction('procedure SetFormatSyntaxTagRefClose(const val: String)', @SetFormatSyntaxTagRefClose);
-  AUnit.CreateFunction(' function GetFormatSyntaxArgAttention: String', @GetFormatSyntaxArgAttention);
-  AUnit.CreateFunction('procedure SetFormatSyntaxArgAttention(const val: String)', @SetFormatSyntaxArgAttention);
-  AUnit.CreateFunction(' function GetFormatSyntaxArgInfo: String', @GetFormatSyntaxArgInfo);
-  AUnit.CreateFunction('procedure SetFormatSyntaxArgInfo(const val: String)', @SetFormatSyntaxArgInfo);
-  AUnit.CreateFunction(' function GetFormatSyntaxArgExtraInfo: String', @GetFormatSyntaxArgExtraInfo);
-  AUnit.CreateFunction('procedure SetFormatSyntaxArgExtraInfo(const val: String)', @SetFormatSyntaxArgExtraInfo);
-  AUnit.CreateFunction(' function GetFormatSyntaxArgWarning: String', @GetFormatSyntaxArgWarning);
-  AUnit.CreateFunction('procedure SetFormatSyntaxArgWarning(const val: String)', @SetFormatSyntaxArgWarning);
-  AUnit.CreateFunction(' function GetFormatSyntaxArgDefault: String', @GetFormatSyntaxArgDefault);
-  AUnit.CreateFunction('procedure SetFormatSyntaxArgDefault(const val: String)', @SetFormatSyntaxArgDefault);
-  AUnit.CreateFunction(' function GetFormatSyntaxArgIgnore: String', @GetFormatSyntaxArgIgnore);
-  AUnit.CreateFunction('procedure SetFormatSyntaxArgIgnore(const val: String)', @SetFormatSyntaxArgIgnore);
-  AUnit.CreateFunction(' function GetFormatSyntaxArgRestore: String', @GetFormatSyntaxArgRestore);
-  AUnit.CreateFunction('procedure SetFormatSyntaxArgRestore(const val: String)', @SetFormatSyntaxArgRestore);
-  AUnit.CreateFunction(' function FormatPosToTextPos(const val: String; const pos: Integer): Integer', @FormatPosToTextPos);
-  AUnit.CreateFunction('procedure FormatGetGUIElementTextPosData(index, pos: Integer; var x, y: Integer; var style: String; var r, g, b, a: Float)', @FormatGetGUIElementTextPosData);
-  AUnit.CreateFunction(' function FormatRefCount(const val: String): Integer', @FormatRefCount);
-  AUnit.CreateFunction(' function FormatRefData(const val: String; const refind: Integer; var refpos: Integer; var refarg, refval: String): Boolean', @FormatRefData);
-  AUnit.CreateFunction(' function FormatGetGUIElementTextRefData(index, refind: Integer; var refpos: Integer; var refarg, refval: String; var x, y: Integer; var style: String; var r, g, b, a: Float): Boolean', @FormatGetGUIElementTextRefData);
-  AUnit.CreateFunction(' function FormatTagData(const val: String; const tagind: Integer; var tag: String; var tagpos, taglen: Integer; var tagarg: String): Boolean', @FormatTagData);
-  AUnit.CreateFunction(' function FormatGetGUIElementTextTagData(index, tagind: Integer; var tag: String; var tagpos, taglen: Integer; var tagarg: String; var x, y: Integer; var style: String; var r, g, b, a: Float): Boolean', @FormatGetGUIElementTextTagData);
-  AUnit.CreateFunction(' function FormatTagCount(const val: String; tag: String): Integer', @FormatTagCount);
-  AUnit.CreateFunction(' function FormatTagCountData(const val: String; var color, style, refer: Integer; var justtext: String): Integer', @FormatTagCountData);
-  AUnit.CreateFunction(' function FormatStyleTagCount(const val: String): Integer', @FormatStyleTagCount);
-  AUnit.CreateFunction(' function FormatColorTagCount(const val: String): Integer', @FormatColorTagCount);
-  AUnit.CreateFunction(' function FormatGetJustTextWithoutTags(const val: String; tag: String): String', @FormatGetJustTextWithoutTags);
-  AUnit.CreateFunction(' function FormatIsHexString(hex: String): Boolean', @FormatIsHexString);
-  AUnit.CreateFunction(' function FormatColorToHex3(c0, c1, c2: Float): String', @FormatColorToHex3);
-  AUnit.CreateFunction(' function FormatColorToHex4(c0, c1, c2, c3: Float): String', @FormatColorToHex4);
-  AUnit.CreateFunction('procedure FormatHexToColor3(hex: String; var c0, c1, c2: Float)', @FormatHexToColor3);
-  AUnit.CreateFunction('procedure FormatHexToColor4(hex: String; var c0, c1, c2, c3: Float)', @FormatHexToColor4);
-  AUnit.CreateFunction('procedure GUIElementAddDelayTimeFree(index: Integer; time: Float)', @GUIElementAddDelayTimeFree);
-  AUnit.CreateFunction(' function GUIElementIsDelayTimeFree(index: Integer): Boolean', @GUIElementIsDelayTimeFree);
-  AUnit.CreateFunction('procedure GUIElementRemoveDelayTimeFree(index: Integer)', @GUIElementRemoveDelayTimeFree);
-  AUnit.CreateFunction(' function GUIEventToParent(index: Integer): Boolean', @GUIEventToParent);
-  AUnit.CreateFunction(' function GUIEventToInherited(index: Integer): Boolean', @GUIEventToInherited);
-  AUnit.CreateFunction('procedure GUIEventAccepted(index: Integer)', @GUIEventAccepted);
-  AUnit.CreateFunction(' function GUIIsEventAccepted(index: Integer): Boolean', @GUIIsEventAccepted);
-  AUnit.CreateFunction(' function GUIEventInfo: String', @GUIEventInfo);
-  AUnit.CreateFunction(' function GUIEventSender: Integer', @GUIEventSender);
-  AUnit.CreateFunction(' function GUIDelayTimeExecAdd(const state: String; const time: Float; const uniq: Boolean): Integer', @GUIDelayTimeExecAdd);
-  AUnit.CreateFunction('procedure GUIDelayTimeExecDelete(const ind: Integer; const evaluate: Boolean)', @GUIDelayTimeExecDelete);
-  AUnit.CreateFunction('procedure GUIDelayTimeExecClear(const evaluate: Boolean)', @GUIDelayTimeExecClear);
-  AUnit.CreateFunction(' function GUIDelayTimeExecCount: Integer', @GUIDelayTimeExecCount);
-  AUnit.CreateFunction(' function GUIDelayTimeExecFind(const state: String): Integer', @GUIDelayTimeExecFind);
-  AUnit.CreateFunction('procedure GUIDelayTimeExecEvaluate(const ind: Integer)', @GUIDelayTimeExecEvaluate);
-  AUnit.CreateFunction(' function GUIDelayTimeExecNextIndex: Integer', @GUIDelayTimeExecNextIndex);
-  AUnit.CreateFunction('procedure GUIDelayTimeExecGet(const ind: Integer; var state: String; var time: Float)', @GUIDelayTimeExecGet);
-  AUnit.CreateFunction(' function GetGUIEventStateOnMouseWheel: String', @GetGUIEventStateOnMouseWheel);
-  AUnit.CreateFunction('procedure SetGUIEventStateOnMouseWheel(const state: String)', @SetGUIEventStateOnMouseWheel);
-  AUnit.CreateFunction(' function GetGUIEventMouseWheelDelta: Integer', @GetGUIEventMouseWheelDelta);
-  AUnit.CreateFunction(' function GetGUIFontCollectionFileName: String', @GetGUIFontCollectionFileName);
-  AUnit.CreateFunction('procedure SetGUIFontCollectionFileName(const val: String)', @SetGUIFontCollectionFileName);
-  AUnit.CreateFunction('procedure GUIResetFonts', @GUIResetFonts);
-  AUnit.CreateFunction('procedure GUIShowCursor(show: Boolean)', @GUIShowCursor);
-  AUnit.CreateFunction('procedure GUISetCursorPos(screenx, screeny: Integer)', @GUISetCursorPos);
-  AUnit.CreateFunction('procedure GUIGetCursorPos(var screenx: Integer; var screeny: Integer)', @GUIGetCursorPos);
-  AUnit.CreateFunction(' function GUIGetScreenWidth: Integer', @GUIGetScreenWidth);
-  AUnit.CreateFunction(' function GUIGetScreenHeight: Integer', @GUIGetScreenHeight);
-  AUnit.CreateFunction('procedure GUIMiniMapExcludePlayersClear', @GUIMiniMapExcludePlayersClear);
-  AUnit.CreateFunction('procedure GUIMiniMapExcludePlayersAdd(const playername: String)', @GUIMiniMapExcludePlayersAdd);
-  AUnit.CreateFunction('procedure GUIMiniMapIncludePlayersClear', @GUIMiniMapIncludePlayersClear);
-  AUnit.CreateFunction('procedure GUIMiniMapIncludePlayersAdd(const playername: String)', @GUIMiniMapIncludePlayersAdd);
-  AUnit.CreateFunction(' function GetGUIMiniMapLayer: Integer', @GetGUIMiniMapLayer);
-  AUnit.CreateFunction('procedure SetGUIMiniMapLayer(i: Integer)', @SetGUIMiniMapLayer);
-  AUnit.CreateFunction(' function GetGUIClipboardAsText: String', @GetGUIClipboardAsText);
-  AUnit.CreateFunction('procedure SetGUIClipboardAsText(const v: String)', @SetGUIClipboardAsText);
-  AUnit.CreateFunction(' function GetGUIProgressControlThread: Boolean', @GetGUIProgressControlThread);
-  AUnit.CreateFunction('procedure SetGUIProgressControlThread(const v: Boolean)', @SetGUIProgressControlThread);
-  AUnit.CreateFunction(' function GetGUIProgressControlPriority: Integer', @GetGUIProgressControlPriority);
-  AUnit.CreateFunction('procedure SetGUIProgressControlPriority(const v: Integer)', @SetGUIProgressControlPriority);
+  AUnit.Sub_0051A78C('procedure SetGUIValue(const key: String; const value: String)', @SetGUIValue);
+  AUnit.Sub_0051A78C(' function GetGUIValue(const key: String): String', @GetGUIValue);
+  AUnit.Sub_0051A78C('procedure SetGUIIntValue(const key: String; value: Integer)', @SetGUIIntValue);
+  AUnit.Sub_0051A78C(' function GetGUIIntValue(const key: String): Integer', @GetGUIIntValue);
+  AUnit.Sub_0051A78C('procedure SetGUIFloatValue(const key: String; value: Float)', @SetGUIFloatValue);
+  AUnit.Sub_0051A78C(' function GetGUIFloatValue(const key: String): Float', @GetGUIFloatValue);
+  AUnit.Sub_0051A78C(' function GetGUIBoolValue(const key: String): Boolean', @GetGUIBoolValue);
+  AUnit.Sub_0051A78C('procedure SetGUIBoolValue(const key: String; value: Boolean)', @SetGUIBoolValue);
+  AUnit.Sub_0051A78C('procedure SetGUIValueInd(index: Integer; const value: String)', @SetGUIValueInd);
+  AUnit.Sub_0051A78C(' function GetGUIValueInd(index: Integer): String', @GetGUIValueInd);
+  AUnit.Sub_0051A78C(' function GetGUIIntValueInd(index: Integer): Integer', @GetGUIIntValueInd);
+  AUnit.Sub_0051A78C('procedure SetGUIIntValueInd(index: Integer; value: Integer)', @SetGUIIntValueInd);
+  AUnit.Sub_0051A78C(' function GetGUIFloatValueInd(index: Integer): Float', @GetGUIFloatValueInd);
+  AUnit.Sub_0051A78C('procedure SetGUIFloatValueInd(index: Integer; value: Float)', @SetGUIFloatValueInd);
+  AUnit.Sub_0051A78C(' function GetGUIBoolValueInd(index: Integer): Boolean', @GetGUIBoolValueInd);
+  AUnit.Sub_0051A78C('procedure SetGUIBoolValueInd(index: Integer; value: Boolean)', @SetGUIBoolValueInd);
+  AUnit.Sub_0051A78C('procedure GUIExecuteState(const state: String)', @GUIExecuteState);
+  AUnit.Sub_0051A78C(' function GetGUIBaseControlVisible(): Boolean', @GetGUIBaseControlVisible);
+  AUnit.Sub_0051A78C('procedure SetGUIBaseControlVisible(visible: Boolean)', @SetGUIBaseControlVisible);
+  AUnit.Sub_0051A78C('procedure GUIBaseControlClear()', @GUIBaseControlClear);
+  AUnit.Sub_0051A78C('procedure GUIClearElements()', @GUIClearElements);
+  AUnit.Sub_0051A78C('procedure GUIDelayClearElements()', @GUIDelayClearElements);
+  AUnit.Sub_0051A78C(' function GetGUIElementParentByIndex(aindex: Integer): Integer', @GetGUIElementParentByIndex);
+  AUnit.Sub_0051A78C(' function GetGUIElementChildrenByIndex(ahandle: Integer; aindex: Integer): Integer', @GetGUIElementChildrenByIndex);
+  AUnit.Sub_0051A78C(' function GetGUIElementChildrenCount(ahandle: Integer): Integer', @GetGUIElementChildrenCount);
+  AUnit.Sub_0051A78C(' function AddNewElementTop(const buttonname: String; const elementname: String; tag: Integer): Integer', @AddNewElementTop);
+  AUnit.Sub_0051A78C(' function AddNewElementParent(const buttonname: String; const elementname: String; tag: Integer; parent: Integer): Integer', @AddNewElementParent);
+  AUnit.Sub_0051A78C(' function AddNewElementContainer(const elementname: String; parent: Integer): Integer', @AddNewElementContainer);
+  AUnit.Sub_0051A78C(' function AddNewElementTopByClassName(const elementname: String; const classname: String; tag: Integer): Integer', @AddNewElementTopByClassName);
+  AUnit.Sub_0051A78C(' function AddNewElementByClassNameParent(const elementname: String; const classname: String; tag: Integer; parent: Integer): Integer', @AddNewElementByClassNameParent);
+  AUnit.Sub_0051A78C(' function AddNewElementLayer(index: Integer; const buttonname: String): Integer', @AddNewElementLayer);
+  AUnit.Sub_0051A78C(' function GetGUIElementIndexByNameParent(const elementname: String; parent: Integer): Integer', @GetGUIElementIndexByNameParent);
+  AUnit.Sub_0051A78C(' function GetGUIElementTopIndexByName(const elementname: String): Integer', @GetGUIElementTopIndexByName);
+  AUnit.Sub_0051A78C(' function GetGUIElementNameByIndex(index: Integer): String', @GetGUIElementNameByIndex);
+  AUnit.Sub_0051A78C(' function GetGUIElementPositionX(index: Integer): Integer', @GetGUIElementPositionX);
+  AUnit.Sub_0051A78C(' function GetGUIElementPositionY(index: Integer): Integer', @GetGUIElementPositionY);
+  AUnit.Sub_0051A78C('procedure SetGUIElementPositionX(index: Integer; x: Integer)', @SetGUIElementPositionX);
+  AUnit.Sub_0051A78C('procedure SetGUIElementPositionY(index: Integer; y: Integer)', @SetGUIElementPositionY);
+  AUnit.Sub_0051A78C('procedure SetGUIElementPosition(index: Integer; x: Integer; y: Integer)', @SetGUIElementPosition);
+  AUnit.Sub_0051A78C('procedure SetGUIElementScale(index: Integer; x: Float; y: Float)', @SetGUIElementScale);
+  AUnit.Sub_0051A78C('procedure GetGUIElementScale(index: Integer; var x: Float; var y: Float)', @GetGUIElementScale);
+  AUnit.Sub_0051A78C(' function GetGUIElementScaleX(index: Integer): Float', @GetGUIElementScaleX);
+  AUnit.Sub_0051A78C(' function GetGUIElementScaleY(index: Integer): Float', @GetGUIElementScaleY);
+  AUnit.Sub_0051A78C('procedure SetGUIElementScaleX(index: Integer; x: Float)', @SetGUIElementScaleX);
+  AUnit.Sub_0051A78C('procedure SetGUIElementScaleY(index: Integer; y: Float)', @SetGUIElementScaleY);
+  AUnit.Sub_0051A78C(' function GetGUIElementVAlign(index: Integer): String', @GetGUIElementVAlign);
+  AUnit.Sub_0051A78C(' function GetGUIElementHAlign(index: Integer): String', @GetGUIElementHAlign);
+  AUnit.Sub_0051A78C('procedure SetGUIElementVAlign(index: Integer; const valign: String)', @SetGUIElementVAlign);
+  AUnit.Sub_0051A78C('procedure SetGUIElementHAlign(index: Integer; const halign: String)', @SetGUIElementHAlign);
+  AUnit.Sub_0051A78C('procedure SetGUIElementAlign(index: Integer; const halign: String; const valign: String)', @SetGUIElementAlign);
+  AUnit.Sub_0051A78C('procedure SetGUIElementTextAlign(index: Integer; const halign: String; const valign: String; xoffset: Integer; yoffset: Integer)', @SetGUIElementTextAlign);
+  AUnit.Sub_0051A78C('procedure GetGUIElementTextAlign(index: Integer; var halign: String; var valign: String; var xoffset: Integer; var yoffset: Integer)', @GetGUIElementTextAlign);
+  AUnit.Sub_0051A78C('procedure GetGUIElementAlignPosition(index: Integer; var x: Integer; var y: Integer)', @GetGUIElementAlignPosition);
+  AUnit.Sub_0051A78C('procedure RemoveGUIElement(index: Integer)', @RemoveGUIElement);
+  AUnit.Sub_0051A78C('procedure RemoveGUIChildren(index: Integer)', @RemoveGUIChildren);
+  AUnit.Sub_0051A78C('procedure DestroyGUIElement(index: Integer)', @DestroyGUIElement);
+  AUnit.Sub_0051A78C('procedure DestroyGUIChildren(index: Integer)', @DestroyGUIChildren);
+  AUnit.Sub_0051A78C('procedure AttachGUIElementToElement(aindex: Integer; aattachto: Integer)', @AttachGUIElementToElement);
+  AUnit.Sub_0051A78C(' function GetGUIMiniMapVisible(): Boolean', @GetGUIMiniMapVisible);
+  AUnit.Sub_0051A78C('procedure SetGUIMiniMapVisible(visible: Boolean)', @SetGUIMiniMapVisible);
+  AUnit.Sub_0051A78C(' function GetGUIElementVisible(index: Integer): Boolean', @GetGUIElementVisible);
+  AUnit.Sub_0051A78C('procedure SetGUIElementVisible(index: Integer; visible: Boolean)', @SetGUIElementVisible);
+  AUnit.Sub_0051A78C(' function GetGUIElementInstanced(index: Integer): Boolean', @GetGUIElementInstanced);
+  AUnit.Sub_0051A78C('procedure SetGUIElementInstanced(index: Integer; instanced: Boolean)', @SetGUIElementInstanced);
+  AUnit.Sub_0051A78C(' function GetGUIElementAbsScaled(index: Integer): Boolean', @GetGUIElementAbsScaled);
+  AUnit.Sub_0051A78C('procedure SetGUIElementAbsScaled(index: Integer; absscaled: Boolean)', @SetGUIElementAbsScaled);
+  AUnit.Sub_0051A78C('procedure SetGUIElementBlink(index: Integer; interval: Float; count: Integer)', @SetGUIElementBlink);
+  AUnit.Sub_0051A78C(' function GetGUIElementBlink(index: Integer): Boolean', @GetGUIElementBlink);
+  AUnit.Sub_0051A78C('procedure SetGUIElementBlinkMode(index: Integer; mode: Integer)', @SetGUIElementBlinkMode);
+  AUnit.Sub_0051A78C(' function GetGUIElementBlinkMode(index: Integer): Integer', @GetGUIElementBlinkMode);
+  AUnit.Sub_0051A78C('procedure GUIMiniMapUpdate()', @GUIMiniMapUpdate);
+  AUnit.Sub_0051A78C(' function GetGUIMiniMapWidth(): Float', @GetGUIMiniMapWidth);
+  AUnit.Sub_0051A78C(' function GetGUIMiniMapHeight(): Float', @GetGUIMiniMapHeight);
+  AUnit.Sub_0051A78C('procedure SetGUIMiniMapWidth(width: Float)', @SetGUIMiniMapWidth);
+  AUnit.Sub_0051A78C('procedure SetGUIMiniMapHeight(height: Float)', @SetGUIMiniMapHeight);
+  AUnit.Sub_0051A78C('procedure SetGUIMiniMapTextureSize(width, height: Integer)', @SetGUIMiniMapTextureSize);
+  AUnit.Sub_0051A78C(' function GetGUIMiniMapTextureWidth(): Integer', @GetGUIMiniMapTextureWidth);
+  AUnit.Sub_0051A78C(' function GetGUIMiniMapTextureHeight(): Integer', @GetGUIMiniMapTextureHeight);
+  AUnit.Sub_0051A78C('procedure GUIMiniMapSaveToBitmap(const filename: String)', @GUIMiniMapSaveToBitmap);
+  AUnit.Sub_0051A78C(' function GetGUIMiniMapUseCustomMaterial: Boolean', @GetGUIMiniMapUseCustomMaterial);
+  AUnit.Sub_0051A78C('procedure SetGUIMiniMapUseCustomMaterial(const val: Boolean)', @SetGUIMiniMapUseCustomMaterial);
+  AUnit.Sub_0051A78C('procedure GUIMiniMapLoadCustomMaterialFromTextFile(const filename: String)', @GUIMiniMapLoadCustomMaterialFromTextFile);
+  AUnit.Sub_0051A78C('procedure GUIMiniMapLoadCustomTextureFromImageFile(const filename: String)', @GUIMiniMapLoadCustomTextureFromImageFile);
+  AUnit.Sub_0051A78C(' function GetGUIMiniMapVAlign(): String', @GetGUIMiniMapVAlign);
+  AUnit.Sub_0051A78C(' function GetGUIMiniMapHAlign(): String', @GetGUIMiniMapHAlign);
+  AUnit.Sub_0051A78C('procedure SetGUIMiniMapVAlign(const valign: String)', @SetGUIMiniMapVAlign);
+  AUnit.Sub_0051A78C('procedure SetGUIMiniMapHAlign(const halign: String)', @SetGUIMiniMapHAlign);
+  AUnit.Sub_0051A78C(' function GetGUIMiniMapPositionX(): Float', @GetGUIMiniMapPositionX);
+  AUnit.Sub_0051A78C(' function GetGUIMiniMapPositionY(): Float', @GetGUIMiniMapPositionY);
+  AUnit.Sub_0051A78C(' function GetGUIMiniMapPositionZ(): Float', @GetGUIMiniMapPositionZ);
+  AUnit.Sub_0051A78C('procedure SetGUIMiniMapPosition(x: Float; y: Float; z: Float)', @SetGUIMiniMapPosition);
+  AUnit.Sub_0051A78C(' function GetMiniMapFrustumVisible(): Boolean', @GetMiniMapFrustumVisible);
+  AUnit.Sub_0051A78C('procedure SetMiniMapFrustumVisible(frustumvisible: Boolean)', @SetMiniMapFrustumVisible);
+  AUnit.Sub_0051A78C(' function GetGUIElementWidth(index: Integer): Integer', @GetGUIElementWidth);
+  AUnit.Sub_0051A78C(' function GetGUIElementHeight(index: Integer): Integer', @GetGUIElementHeight);
+  AUnit.Sub_0051A78C('procedure SetGUIElementWidth(index: Integer; width: Integer)', @SetGUIElementWidth);
+  AUnit.Sub_0051A78C('procedure SetGUIElementHeight(index: Integer; height: Integer)', @SetGUIElementHeight);
+  AUnit.Sub_0051A78C(' function GetGUIElementLogicWidth(index: Integer): Integer', @GetGUIElementLogicWidth);
+  AUnit.Sub_0051A78C(' function GetGUIElementLogicHeight(index: Integer): Integer', @GetGUIElementLogicHeight);
+  AUnit.Sub_0051A78C('procedure SetGUIElementLogicWidth(index: Integer; width: Integer)', @SetGUIElementLogicWidth);
+  AUnit.Sub_0051A78C('procedure SetGUIElementLogicHeight(index: Integer; height: Integer)', @SetGUIElementLogicHeight);
+  AUnit.Sub_0051A78C('procedure SetGUIElementRect(index: Integer; width: Integer; height: Integer)', @SetGUIElementRect);
+  AUnit.Sub_0051A78C('procedure SetGUIElementLogicRect(index: Integer; width: Integer; height: Integer)', @SetGUIElementLogicRect);
+  AUnit.Sub_0051A78C('procedure SetGUIElementAllRect(index: Integer; width: Integer; height: Integer)', @SetGUIElementAllRect);
+  AUnit.Sub_0051A78C('procedure SetGUIElementPositionRect(index: Integer; x: Integer; y: Integer; width: Integer; height: Integer)', @SetGUIElementPositionRect);
+  AUnit.Sub_0051A78C('procedure SetGUIElementLogicPositionRect(index: Integer; x: Integer; y: Integer; width: Integer; height: Integer)', @SetGUIElementLogicPositionRect);
+  AUnit.Sub_0051A78C('procedure SetGUIElementAllPositionRect(index: Integer; x: Integer; y: Integer; width: Integer; height: Integer)', @SetGUIElementAllPositionRect);
+  AUnit.Sub_0051A78C('procedure GetGUIElementBoundingBox(index: Integer; var x: Integer; var y: Integer; var width: Integer; var height: Integer)', @GetGUIElementBoundingBox);
+  AUnit.Sub_0051A78C('procedure GetGUIElementBoundingLogicBox(index: Integer; var x: Integer; var y: Integer; var width: Integer; var height: Integer)', @GetGUIElementBoundingLogicBox);
+  AUnit.Sub_0051A78C('procedure SetGUIElementTileScales(index: Integer; x: Float; y: Float)', @SetGUIElementTileScales);
+  AUnit.Sub_0051A78C('procedure GetGUIElementTileScales(index: Integer; var x: Float; var y: Float)', @GetGUIElementTileScales);
+  AUnit.Sub_0051A78C(' function GetGUIShiftStateLeft(): Boolean', @GetGUIShiftStateLeft);
+  AUnit.Sub_0051A78C(' function GetGUIShiftStateRight(): Boolean', @GetGUIShiftStateRight);
+  AUnit.Sub_0051A78C(' function GetGUIShiftStateMiddle(): Boolean', @GetGUIShiftStateMiddle);
+  AUnit.Sub_0051A78C(' function GetGUIShiftStateDouble(): Boolean', @GetGUIShiftStateDouble);
+  AUnit.Sub_0051A78C(' function GetGUIShiftStateShift(): Boolean', @GetGUIShiftStateShift);
+  AUnit.Sub_0051A78C(' function GetGUIShiftStateAlt(): Boolean', @GetGUIShiftStateAlt);
+  AUnit.Sub_0051A78C(' function GetGUIShiftStateCtrl(): Boolean', @GetGUIShiftStateCtrl);
+  AUnit.Sub_0051A78C(' function IsKeyDown(vk: Integer): Boolean', @IsKeyDown);
+  AUnit.Sub_0051A78C(' function KeyPressed(minvkcode: Integer): Integer', @KeyPressed);
+  AUnit.Sub_0051A78C(' function IsKeyDownByName(const sname: String): Boolean', @IsKeyDownByName);
+  AUnit.Sub_0051A78C(' function GetKeyCodeByName(const sname: String): Integer', @GetKeyCodeByName);
+  AUnit.Sub_0051A78C(' function GetKeyNameByCode(code: Integer): String', @GetKeyNameByCode);
+  AUnit.Sub_0051A78C('procedure GUIUpdateKeys', @GUIUpdateKeys);
+  AUnit.Sub_0051A78C(' function GUIUpdateKeysUpState: Boolean', @GUIUpdateKeysUpState);
+  AUnit.Sub_0051A78C('procedure GUIProgressShortcuts', @GUIProgressShortcuts);
+  AUnit.Sub_0051A78C('procedure SetGUIElementCursorByName(index: Integer; const cursor: String)', @SetGUIElementCursorByName);
+  AUnit.Sub_0051A78C('procedure SetGUIElementCursorByIndex(index: Integer; cursor: Integer)', @SetGUIElementCursorByIndex);
+  AUnit.Sub_0051A78C(' function GetGUIElementCursorByName(index: Integer): String', @GetGUIElementCursorByName);
+  AUnit.Sub_0051A78C(' function GetGUIElementCursorByIndex(index: Integer): Integer', @GetGUIElementCursorByIndex);
+  AUnit.Sub_0051A78C('procedure SetGUICursorByName(const cursor: String)', @SetGUICursorByName);
+  AUnit.Sub_0051A78C('procedure SetGUICursorByIndex(cursor: Integer)', @SetGUICursorByIndex);
+  AUnit.Sub_0051A78C(' function GetGUICursorByName(): String', @GetGUICursorByName);
+  AUnit.Sub_0051A78C(' function GetGUICursorByIndex(): Integer', @GetGUICursorByIndex);
+  AUnit.Sub_0051A78C('procedure SetGUIDirectCursorByName(const value: String)', @SetGUIDirectCursorByName);
+  AUnit.Sub_0051A78C('procedure SetGUIDirectCursorByIndex(value: Integer)', @SetGUIDirectCursorByIndex);
+  AUnit.Sub_0051A78C(' function GetGUIDirectCursorByName(): String', @GetGUIDirectCursorByName);
+  AUnit.Sub_0051A78C(' function GetGUIDirectCursorByIndex(): Integer', @GetGUIDirectCursorByIndex);
+  AUnit.Sub_0051A78C('procedure GUIDirectCursorUpdate', @GUIDirectCursorUpdate);
+  AUnit.Sub_0051A78C('procedure SetGUISelectionEnable(enable: Boolean)', @SetGUISelectionEnable);
+  AUnit.Sub_0051A78C(' function GetGUISelectionEnable(): Boolean', @GetGUISelectionEnable);
+  AUnit.Sub_0051A78C('procedure SetGUIElementPressState(index: Integer; const statename: String)', @SetGUIElementPressState);
+  AUnit.Sub_0051A78C(' function GetGUIElementPressState(index: Integer): String', @GetGUIElementPressState);
+  AUnit.Sub_0051A78C('procedure GUIElementEmulatePress(index: Integer)', @GUIElementEmulatePress);
+  AUnit.Sub_0051A78C(' function GetGUIElementFont(index: Integer): String', @GetGUIElementFont);
+  AUnit.Sub_0051A78C('procedure SetGUIElementFont(index: Integer; const font: String)', @SetGUIElementFont);
+  AUnit.Sub_0051A78C('procedure SetGUIElementText(index: Integer; const text: String)', @SetGUIElementText);
+  AUnit.Sub_0051A78C(' function GetGUIElementText(index: Integer): String', @GetGUIElementText);
+  AUnit.Sub_0051A78C('procedure SetGUIElementWideText(index: Integer; afromwidearg: Integer)', @SetGUIElementWideText);
+  AUnit.Sub_0051A78C('procedure GetGUIElementWideText(index: Integer; atowidearg: Integer)', @GetGUIElementWideText);
+  AUnit.Sub_0051A78C(' function GetGUIElementTextRect(index: Integer; const text: String; var width: Integer; var height: Integer): Boolean', @GetGUIElementTextRect);
+  AUnit.Sub_0051A78C(' function GetGUIElementWideTextRect(index: Integer; arg: Integer; var width: Integer; var height: Integer): Boolean', @GetGUIElementWideTextRect);
+  AUnit.Sub_0051A78C('procedure SetGUIElementColor(index: Integer; r: Float; g: Float; b: Float; a: Float)', @SetGUIElementColor);
+  AUnit.Sub_0051A78C('procedure SetGUIElementBlinkColor(index: Integer; r: Float; g: Float; b: Float; a: Float)', @SetGUIElementBlinkColor);
+  AUnit.Sub_0051A78C('procedure SetGUIElementUserBlend(index: Integer; aalpha: Float)', @SetGUIElementUserBlend);
+  AUnit.Sub_0051A78C(' function GetGUIElementUserBlend(index: Integer): Float', @GetGUIElementUserBlend);
+  AUnit.Sub_0051A78C('procedure SetGUIElementUseUserColor(const index: Integer; const useusercolor: Boolean)', @SetGUIElementUseUserColor);
+  AUnit.Sub_0051A78C(' function GetGUIElementUseUserColor(const index: Integer): Boolean', @GetGUIElementUseUserColor);
+  AUnit.Sub_0051A78C('procedure SetGUIElementUserColor(const index: Integer; const r, g, b, a: Float)', @SetGUIElementUserColor);
+  AUnit.Sub_0051A78C('procedure GetGUIElementUserColor(const index: Integer; var r, g, b, a: Float)', @GetGUIElementUserColor);
+  AUnit.Sub_0051A78C('procedure SetGUIElementFadingTimes(index: Integer; fadetime: Float; freezetime: Float)', @SetGUIElementFadingTimes);
+  AUnit.Sub_0051A78C('procedure SetGUIElementFadeInEnabled(index: Integer; enabled: Boolean)', @SetGUIElementFadeInEnabled);
+  AUnit.Sub_0051A78C('procedure SetGUIElementFadeOutEnabled(index: Integer; enabled: Boolean)', @SetGUIElementFadeOutEnabled);
+  AUnit.Sub_0051A78C('procedure SetGUIElementFadeRecursiveEnabled(index: Integer; enabled: Boolean)', @SetGUIElementFadeRecursiveEnabled);
+  AUnit.Sub_0051A78C('procedure SetGUIElementFadeCount(index: Integer; acount: Integer)', @SetGUIElementFadeCount);
+  AUnit.Sub_0051A78C('procedure SetGUIElementFreezeEnabled(index: Integer; enabled: Boolean)', @SetGUIElementFreezeEnabled);
+  AUnit.Sub_0051A78C('procedure SetGUIElementFadeAutoDestroy(index: Integer; enabled: Boolean)', @SetGUIElementFadeAutoDestroy);
+  AUnit.Sub_0051A78C('procedure SetGUIElementFadeStart(index: Integer; enabled: Boolean)', @SetGUIElementFadeStart);
+  AUnit.Sub_0051A78C(' function CreateGUIMiniMapPrimitive(const name: String): Integer', @CreateGUIMiniMapPrimitive);
+  AUnit.Sub_0051A78C('procedure SetGUIMiniMapPrimitivePosition(index: Integer; x: Float; y: Float)', @SetGUIMiniMapPrimitivePosition);
+  AUnit.Sub_0051A78C('procedure SetGUIMiniMapPrimitiveDirection(index: Integer; x: Float; y: Float)', @SetGUIMiniMapPrimitiveDirection);
+  AUnit.Sub_0051A78C('procedure SetGUIMiniMapPrimitiveTag(index: Integer; tag: Integer)', @SetGUIMiniMapPrimitiveTag);
+  AUnit.Sub_0051A78C('procedure SetGUIMiniMapPrimitiveName(index: Integer; const aname: String)', @SetGUIMiniMapPrimitiveName);
+  AUnit.Sub_0051A78C('procedure SetGUIMiniMapPrimitiveBlink(index: Integer; ainterval: Float; acount: Integer)', @SetGUIMiniMapPrimitiveBlink);
+  AUnit.Sub_0051A78C('procedure SetGUIMiniMapPrimitiveVisible(index: Integer; vis: Boolean)', @SetGUIMiniMapPrimitiveVisible);
+  AUnit.Sub_0051A78C('procedure GUIMiniMapPrimitivesClear()', @GUIMiniMapPrimitivesClear);
+  AUnit.Sub_0051A78C('procedure RemoveGUIMiniMapPrimitive(index: Integer)', @RemoveGUIMiniMapPrimitive);
+  AUnit.Sub_0051A78C(' function GetGUIMiniMapPrimitiveTag(index: Integer): Integer', @GetGUIMiniMapPrimitiveTag);
+  AUnit.Sub_0051A78C(' function GetGUIMiniMapPrimitiveVisible(index: Integer): Boolean', @GetGUIMiniMapPrimitiveVisible);
+  AUnit.Sub_0051A78C(' function GetGUIMiniMapPrimitivesCount(): Integer', @GetGUIMiniMapPrimitivesCount);
+  AUnit.Sub_0051A78C(' function GetGUIMiniMapPrimitiveIndexOfTag(atag: Integer): Integer', @GetGUIMiniMapPrimitiveIndexOfTag);
+  AUnit.Sub_0051A78C('procedure SetGUIMinimapZoom(zoom: Float)', @SetGUIMinimapZoom);
+  AUnit.Sub_0051A78C(' function GetGUIMinimapZoom(): Float', @GetGUIMinimapZoom);
+  AUnit.Sub_0051A78C('procedure SetGUILoadProgressBarActiveIndex(index: Integer)', @SetGUILoadProgressBarActiveIndex);
+  AUnit.Sub_0051A78C('procedure SetGUILoadProgressBarActiveName(const name: String)', @SetGUILoadProgressBarActiveName);
+  AUnit.Sub_0051A78C('procedure SetGUISaveProgressBarActiveIndex(index: Integer)', @SetGUISaveProgressBarActiveIndex);
+  AUnit.Sub_0051A78C('procedure SetGUISaveProgressBarActiveName(const name: String)', @SetGUISaveProgressBarActiveName);
+  AUnit.Sub_0051A78C(' function GetGUISaveProgressBarActiveIndex(): Integer', @GetGUISaveProgressBarActiveIndex);
+  AUnit.Sub_0051A78C(' function GetGUISaveProgressBarActiveName(): String', @GetGUISaveProgressBarActiveName);
+  AUnit.Sub_0051A78C(' function GetGUILoadProgressBarActiveIndex(): Integer', @GetGUILoadProgressBarActiveIndex);
+  AUnit.Sub_0051A78C(' function GetGUILoadProgressBarActiveName(): String', @GetGUILoadProgressBarActiveName);
+  AUnit.Sub_0051A78C(' function GetGUIProgressBarElementHandle(): Integer', @GetGUIProgressBarElementHandle);
+  AUnit.Sub_0051A78C('procedure SetGUPProgressBarFullScreen(value: Boolean)', @SetGUPProgressBarFullScreen);
+  AUnit.Sub_0051A78C(' function GetGUPProgressBarFullScreen(): Boolean', @GetGUPProgressBarFullScreen);
+  AUnit.Sub_0051A78C('procedure ReloadGUILoadProgressBar()', @ReloadGUILoadProgressBar);
+  AUnit.Sub_0051A78C('procedure ReloadGUISaveProgressBar()', @ReloadGUISaveProgressBar);
+  AUnit.Sub_0051A78C('procedure SetGUIElementSelStart(index: Integer; selstart: Integer)', @SetGUIElementSelStart);
+  AUnit.Sub_0051A78C('procedure SetGUIElementEditChar(index: Integer; const editchar: String)', @SetGUIElementEditChar);
+  AUnit.Sub_0051A78C('procedure SetGUIElementEditFilter(index: Integer; const editchar: String)', @SetGUIElementEditFilter);
+  AUnit.Sub_0051A78C('procedure SetGUIElementEditMultiLineMode(index: Integer; amode: Boolean)', @SetGUIElementEditMultiLineMode);
+  AUnit.Sub_0051A78C(' function GetGUIElementEditMultiLineMode(index: Integer): Boolean', @GetGUIElementEditMultiLineMode);
+  AUnit.Sub_0051A78C('procedure SetGUIElementMaxTextLength(index: Integer; maxlen: Integer)', @SetGUIElementMaxTextLength);
+  AUnit.Sub_0051A78C('procedure RegisterGUIShortcut(bignorefocus: Boolean; const name: String; const shortcut: String; const presstype: String; const executestate: String; tag: Integer)', @RegisterGUIShortcut);
+  AUnit.Sub_0051A78C(' function GetRegisterGUIShortcut(const name: String): String', @GetRegisterGUIShortcut);
+  AUnit.Sub_0051A78C(' function IsGUIShortcutPressed(const name: String): Boolean', @IsGUIShortcutPressed);
+  AUnit.Sub_0051A78C('procedure RegisterGUIShortcutIgnoreShift(bignorefocus: Boolean; const name: String; const shortcut: String; const signoreshift: String; const presstype: String; const executestate: String; tag: Integer)', @RegisterGUIShortcutIgnoreShift);
+  AUnit.Sub_0051A78C('procedure UnregisterGUIShortcut(const name: String)', @UnregisterGUIShortcut);
+  AUnit.Sub_0051A78C('procedure UnregisterGUIAllShortcuts()', @UnregisterGUIAllShortcuts);
+  AUnit.Sub_0051A78C('procedure EmulateGUIShortcut(const name: String)', @EmulateGUIShortcut);
+  AUnit.Sub_0051A78C('procedure GUIStoreElementToFile(index: Integer; const filename: String)', @GUIStoreElementToFile);
+  AUnit.Sub_0051A78C('procedure GUISetupElementFromFile(index: Integer; const filename: String)', @GUISetupElementFromFile);
+  AUnit.Sub_0051A78C('procedure GUISetupElementFromCollection(index: Integer; const itemname: String)', @GUISetupElementFromCollection);
+  AUnit.Sub_0051A78C('procedure SetGUIVisibleStretchBrushVisualizer(plhandle: Integer; busetarget: Boolean)', @SetGUIVisibleStretchBrushVisualizer);
+  AUnit.Sub_0051A78C(' function GetGUIVisibleStretchBrushVisualizer(): Boolean', @GetGUIVisibleStretchBrushVisualizer);
+  AUnit.Sub_0051A78C('procedure SetGUIVisibleStretchBrushRender(brender: Boolean)', @SetGUIVisibleStretchBrushRender);
+  AUnit.Sub_0051A78C('procedure SetGUIStretchBrushRenderAddMode(bvalue: Boolean)', @SetGUIStretchBrushRenderAddMode);
+  AUnit.Sub_0051A78C('procedure SetGUIElementTag(index: Integer; tag: Integer)', @SetGUIElementTag);
+  AUnit.Sub_0051A78C(' function GetGUIElementTag(index: Integer): Integer', @GetGUIElementTag);
+  AUnit.Sub_0051A78C('procedure SetGUIElementStringTag(index: Integer; const tag: String)', @SetGUIElementStringTag);
+  AUnit.Sub_0051A78C(' function GetGUIElementStringTag(index: Integer): String', @GetGUIElementStringTag);
+  AUnit.Sub_0051A78C(' function GetGUIElementHint(index: Integer): String', @GetGUIElementHint);
+  AUnit.Sub_0051A78C('procedure SetGUIElementHint(index: Integer; const hint: String)', @SetGUIElementHint);
+  AUnit.Sub_0051A78C('procedure SetGUIClickStretchLogicByIndex(logicindex: Integer)', @SetGUIClickStretchLogicByIndex);
+  AUnit.Sub_0051A78C(' function GetGUIClickStretchLogicIndex(): Integer', @GetGUIClickStretchLogicIndex);
+  AUnit.Sub_0051A78C('procedure SetGUIAllowEvents(index: Integer; mouse: Boolean; keyboard: Boolean; focus: Boolean)', @SetGUIAllowEvents);
+  AUnit.Sub_0051A78C('procedure SetGUIAllowDrag(index: Integer; drag: Boolean)', @SetGUIAllowDrag);
+  AUnit.Sub_0051A78C('procedure GetGUIAllowEvents(index: Integer; var mouse: Boolean; var keyboard: Boolean; var focus: Boolean)', @GetGUIAllowEvents);
+  AUnit.Sub_0051A78C('procedure SetGUIAllowMouseButtons(index: Integer; btnleft, btnright, btnmiddle: Boolean)', @SetGUIAllowMouseButtons);
+  AUnit.Sub_0051A78C('procedure SetGUIElementMaterial(index: Integer; const material: String)', @SetGUIElementMaterial);
+  AUnit.Sub_0051A78C(' function GetGUIElementMaterial(index: Integer): String', @GetGUIElementMaterial);
+  AUnit.Sub_0051A78C('procedure SetGUIElementStateMaterial(index: Integer; const anormalmat, ahovermat: String)', @SetGUIElementStateMaterial);
+  AUnit.Sub_0051A78C(' function GetGUIElementStateNormalMaterial(index: Integer): String', @GetGUIElementStateNormalMaterial);
+  AUnit.Sub_0051A78C(' function GetGUIElementStateHoverMaterial(index: Integer): String', @GetGUIElementStateHoverMaterial);
+  AUnit.Sub_0051A78C('procedure SetGUIElementMaterialOffset(index: Integer; offsx, offsy: Integer)', @SetGUIElementMaterialOffset);
+  AUnit.Sub_0051A78C(' function GetGUICmdCount(): Integer', @GetGUICmdCount);
+  AUnit.Sub_0051A78C(' function GetGUICmdButtonHandleByCmdIndex(cmdindex: Integer): Integer', @GetGUICmdButtonHandleByCmdIndex);
+  AUnit.Sub_0051A78C(' function GetGUICmdIndexByCmdName(const cmdname: String): Integer', @GetGUICmdIndexByCmdName);
+  AUnit.Sub_0051A78C(' function GetGUICmdNameByCmdIndex(cmdindex: Integer): String', @GetGUICmdNameByCmdIndex);
+  AUnit.Sub_0051A78C(' function GetGUICmdButtonNameByCmdIndex(cmdindex: Integer): String', @GetGUICmdButtonNameByCmdIndex);
+  AUnit.Sub_0051A78C(' function GetGUICmdVisibleByCmdIndex(cmdindex: Integer): Boolean', @GetGUICmdVisibleByCmdIndex);
+  AUnit.Sub_0051A78C(' function GetGUICmdEnabledByCmdIndex(cmdindex: Integer): Boolean', @GetGUICmdEnabledByCmdIndex);
+  AUnit.Sub_0051A78C(' function GetGUICmdStateNameByCmdIndex(cmdindex: Integer): String', @GetGUICmdStateNameByCmdIndex);
+  AUnit.Sub_0051A78C(' function GetGUICmdStateRunByCmdIndex(cmdindex: Integer): Boolean', @GetGUICmdStateRunByCmdIndex);
+  AUnit.Sub_0051A78C('procedure SetGUICmdStateNameByCmdIndex(cmdindex: Integer; const value: String)', @SetGUICmdStateNameByCmdIndex);
+  AUnit.Sub_0051A78C('procedure SetGUIElementEnabled(index: Integer; value: Boolean)', @SetGUIElementEnabled);
+  AUnit.Sub_0051A78C(' function GetGUIElementEnabled(index: Integer): Boolean', @GetGUIElementEnabled);
+  AUnit.Sub_0051A78C('procedure GetGUIElementFontTextRect(const fontname: String; const text: String; var width: Integer; var height: Integer)', @GetGUIElementFontTextRect);
+  AUnit.Sub_0051A78C('procedure GetGUIElementFontWideTextRect(const fontname: String; arg: Integer; var width: Integer; var height: Integer)', @GetGUIElementFontWideTextRect);
+  AUnit.Sub_0051A78C(' function GetGUIElementFontHeight(const fontname: String): Integer', @GetGUIElementFontHeight);
+  AUnit.Sub_0051A78C('procedure SetGUIElementFontHeight(const fontname: String; const val: Integer)', @SetGUIElementFontHeight);
+  AUnit.Sub_0051A78C(' function GetGUIFontCharOffsetX(const fontname: String; const ch: Integer): Integer', @GetGUIFontCharOffsetX);
+  AUnit.Sub_0051A78C('procedure SetGUIFontCharOffsetX(const fontname: String; const ch, val: Integer)', @SetGUIFontCharOffsetX);
+  AUnit.Sub_0051A78C(' function GetGUIFontCharWidth(const fontname: String; const ch: Integer): Integer', @GetGUIFontCharWidth);
+  AUnit.Sub_0051A78C('procedure SetGUIFontCharWidth(const fontname: String; const ch, val: Integer)', @SetGUIFontCharWidth);
+  AUnit.Sub_0051A78C(' function GetGUIWrappedTextByFont(const fontname: String; const text: String; width: Integer): String', @GetGUIWrappedTextByFont);
+  AUnit.Sub_0051A78C('procedure GetGUIWrappedWideTextByFont(const fontname: String; arg: Integer; width: Integer)', @GetGUIWrappedWideTextByFont);
+  AUnit.Sub_0051A78C('procedure SetGUIElementHoverEnabled(index: Integer; value: Boolean)', @SetGUIElementHoverEnabled);
+  AUnit.Sub_0051A78C(' function GetGUIElementHoverEnabled(index: Integer): Boolean', @GetGUIElementHoverEnabled);
+  AUnit.Sub_0051A78C('procedure SetGUIElementButtonStyle(index: Integer; const astyle: String)', @SetGUIElementButtonStyle);
+  AUnit.Sub_0051A78C(' function GetGUIElementButtonStyle(index: Integer): String', @GetGUIElementButtonStyle);
+  AUnit.Sub_0051A78C('procedure SetGUIElementChecked(index: Integer; const avalue: Boolean)', @SetGUIElementChecked);
+  AUnit.Sub_0051A78C(' function GetGUIElementChecked(index: Integer): Boolean', @GetGUIElementChecked);
+  AUnit.Sub_0051A78C('procedure SetGUIElementCurrentProperty(index: Integer; const sprop: String)', @SetGUIElementCurrentProperty);
+  AUnit.Sub_0051A78C('procedure SetGUIElementVisibleProperties(index: Integer; const visprop, matname: String; const xoffset, yoffset, textxoffset, textyoffset, cursorind: Integer; const textcolorr, textcolorg, textcolorb, textcolora: Float)', @SetGUIElementVisibleProperties);
+  AUnit.Sub_0051A78C('procedure SetGUIScrollButtonSource(index: Integer; buttonid: Integer; const source: String; autoalign: Boolean)', @SetGUIScrollButtonSource);
+  AUnit.Sub_0051A78C('procedure SetGUIScrollBarPosition(index: Integer; apos: Float)', @SetGUIScrollBarPosition);
+  AUnit.Sub_0051A78C(' function GetGUIScrollBarPosition(index: Integer): Float', @GetGUIScrollBarPosition);
+  AUnit.Sub_0051A78C('procedure SetGUIScrollBarAutoScrollSpeed(index: Integer; aspeed: Float)', @SetGUIScrollBarAutoScrollSpeed);
+  AUnit.Sub_0051A78C(' function GetGUIScrollBarAutoScrollSpeed(index: Integer): Float', @GetGUIScrollBarAutoScrollSpeed);
+  AUnit.Sub_0051A78C(' function GetGUIElementVScroll(index: Integer): Integer', @GetGUIElementVScroll);
+  AUnit.Sub_0051A78C(' function GetGUIElementHScroll(index: Integer): Integer', @GetGUIElementHScroll);
+  AUnit.Sub_0051A78C('procedure SetGUIElementAllowScroll(index: Integer; allow: Boolean)', @SetGUIElementAllowScroll);
+  AUnit.Sub_0051A78C(' function GetGUIElementAllowScroll(index: Integer): Boolean', @GetGUIElementAllowScroll);
+  AUnit.Sub_0051A78C('procedure SetGUIScrollEnabled(index: Integer; enabled: Boolean)', @SetGUIScrollEnabled);
+  AUnit.Sub_0051A78C(' function GetGUIScrollEnabled(index: Integer): Boolean', @GetGUIScrollEnabled);
+  AUnit.Sub_0051A78C('procedure SetGUIElementName(index: Integer; const name: String)', @SetGUIElementName);
+  AUnit.Sub_0051A78C('procedure SetGUIElementZOrder(index: Integer; z: Integer)', @SetGUIElementZOrder);
+  AUnit.Sub_0051A78C(' function GetGUIElementZOrder(index: Integer): Integer', @GetGUIElementZOrder);
+  AUnit.Sub_0051A78C(' function GetGUIElementScrollButtonIndex(wndindex: Integer; buttonid: Integer): Integer', @GetGUIElementScrollButtonIndex);
+  AUnit.Sub_0051A78C('procedure GUIElementBringToFront(index: Integer)', @GUIElementBringToFront);
+  AUnit.Sub_0051A78C('procedure GUIElementSendToBack(index: Integer)', @GUIElementSendToBack);
+  AUnit.Sub_0051A78C(' function GetGUIScrollWindowScrollerVisible(index: Integer; byhoriz: Boolean): Boolean', @GetGUIScrollWindowScrollerVisible);
+  AUnit.Sub_0051A78C(' function GetGUIElementFadeStarted(index: Integer): Boolean', @GetGUIElementFadeStarted);
+  AUnit.Sub_0051A78C('procedure SetGUICameraControl(index: Integer)', @SetGUICameraControl);
+  AUnit.Sub_0051A78C('procedure GetGUIPreviousMouseCoord(var ax, ay: Integer)', @GetGUIPreviousMouseCoord);
+  AUnit.Sub_0051A78C('procedure GetGUICurrentMouseCoord(var ax, ay: Integer)', @GetGUICurrentMouseCoord);
+  AUnit.Sub_0051A78C('procedure GetCurrentMouseWorldCoord(var arayx, arayy, arayz: Float)', @GetCurrentMouseWorldCoord);
+  AUnit.Sub_0051A78C(' function GetGUIElementUnderMouse:Integer', @GetGUIElementUnderMouse);
+  AUnit.Sub_0051A78C(' function GetGUIMinimapUnderMouse:Boolean', @GetGUIMinimapUnderMouse);
+  AUnit.Sub_0051A78C('procedure SetGUIElementFocusedHandle(aindex: Integer)', @SetGUIElementFocusedHandle);
+  AUnit.Sub_0051A78C(' function GetGUIElementFocusedByHandle(aindex: Integer): Boolean', @GetGUIElementFocusedByHandle);
+  AUnit.Sub_0051A78C(' function GetGUIFocusedElementHandle: Integer', @GetGUIFocusedElementHandle);
+  AUnit.Sub_0051A78C('procedure GUIInvalidateChildrenPositions(aindex: Integer)', @GUIInvalidateChildrenPositions);
+  AUnit.Sub_0051A78C('procedure GUIInvalidateParentPositions(aindex: Integer)', @GUIInvalidateParentPositions);
+  AUnit.Sub_0051A78C('procedure SetGUIElementBackgroundMaterial(aindex: Integer; side: Integer; const matname: String)', @SetGUIElementBackgroundMaterial);
+  AUnit.Sub_0051A78C('procedure SetGUIElementBackgroundSideOffset(aindex: Integer; offset: Integer)', @SetGUIElementBackgroundSideOffset);
+  AUnit.Sub_0051A78C('procedure SetGUIElementBackgroundCornerOffset(aindex: Integer; offset: Integer)', @SetGUIElementBackgroundCornerOffset);
+  AUnit.Sub_0051A78C('procedure SetGUIElementBackgroundTextureOffset(aindex: Integer; left, right, top, bottom, tilex, tiley: Float)', @SetGUIElementBackgroundTextureOffset);
+  AUnit.Sub_0051A78C('procedure GetGUIElementBackgroundTextureOffset(aindex: Integer; var left, right, top, bottom, tilex, tiley: Float)', @GetGUIElementBackgroundTextureOffset);
+  AUnit.Sub_0051A78C('procedure GUISetGroupDataViewerMatName(const matname:String)', @GUISetGroupDataViewerMatName);
+  AUnit.Sub_0051A78C('procedure GUISetGroupDataViewerBlinked(avalue:boolean)', @GUISetGroupDataViewerBlinked);
+  AUnit.Sub_0051A78C('procedure GUISetGroupDataViewerBlinkingCount(avalue:integer)', @GUISetGroupDataViewerBlinkingCount);
+  AUnit.Sub_0051A78C('procedure GUISetGroupDataViewerBlinkingFreq(avalue:Float)', @GUISetGroupDataViewerBlinkingFreq);
+  AUnit.Sub_0051A78C('procedure GUISetGroupDataViewerFade(avalue:boolean)', @GUISetGroupDataViewerFade);
+  AUnit.Sub_0051A78C('procedure GUISetGroupDataViewerFadeCount(avalue:integer)', @GUISetGroupDataViewerFadeCount);
+  AUnit.Sub_0051A78C('procedure GUISetGroupDataViewerFadeFreq(avalue:Float)', @GUISetGroupDataViewerFadeFreq);
+  AUnit.Sub_0051A78C('procedure GUISetGroupDataViewerSize(avalue:Float)', @GUISetGroupDataViewerSize);
+  AUnit.Sub_0051A78C('procedure GUISetGroupDataViewerMinDistance(avalue:Float)', @GUISetGroupDataViewerMinDistance);
+  AUnit.Sub_0051A78C('procedure GUISetGroupDataViewerMidDistance(avalue:Float)', @GUISetGroupDataViewerMidDistance);
+  AUnit.Sub_0051A78C('procedure GUISetGroupDataViewerMaxDistance(avalue:Float)', @GUISetGroupDataViewerMaxDistance);
+  AUnit.Sub_0051A78C('procedure GUISetGroupDataViewerAutoDestroy(avalue:Boolean)', @GUISetGroupDataViewerAutoDestroy);
+  AUnit.Sub_0051A78C('procedure GUIAddGroupDataViewer(agrhandle:integer)', @GUIAddGroupDataViewer);
+  AUnit.Sub_0051A78C('procedure GUIDeleteGroupDataViewer(agrhandle:integer)', @GUIDeleteGroupDataViewer);
+  AUnit.Sub_0051A78C(' function GUIGetGroupDataViewerExist(agrhandle:integer):Boolean', @GUIGetGroupDataViewerExist);
+  AUnit.Sub_0051A78C('procedure GUIClearGroupDataViewer()', @GUIClearGroupDataViewer);
+  AUnit.Sub_0051A78C('procedure GUIFullClearGroupDataViewer', @GUIFullClearGroupDataViewer);
+  AUnit.Sub_0051A78C('procedure GUIAddGroupDataViewerFixed(agrhandle:integer)', @GUIAddGroupDataViewerFixed);
+  AUnit.Sub_0051A78C('procedure GUIDeleteGroupDataViewerFixed(agrhandle:integer)', @GUIDeleteGroupDataViewerFixed);
+  AUnit.Sub_0051A78C(' function GUIGetGroupDataViewerFixedExist(agrhandle:integer):Boolean', @GUIGetGroupDataViewerFixedExist);
+  AUnit.Sub_0051A78C('procedure GUIClearGroupDataViewerFixed', @GUIClearGroupDataViewerFixed);
+  AUnit.Sub_0051A78C('procedure GUIAddGroupDataViewerZone(agrhandle:integer)', @GUIAddGroupDataViewerZone);
+  AUnit.Sub_0051A78C('procedure GUIDeleteGroupDataViewerZone(agrhandle:integer)', @GUIDeleteGroupDataViewerZone);
+  AUnit.Sub_0051A78C(' function GUIGetGroupDataViewerZoneExist(agrhandle:integer):Boolean', @GUIGetGroupDataViewerZoneExist);
+  AUnit.Sub_0051A78C('procedure GUIClearGroupDataViewerZones', @GUIClearGroupDataViewerZones);
+  AUnit.Sub_0051A78C('procedure GUISetCurrentGroupDataViewerSelectionByPlayerHandle(aplhandle:integer)', @GUISetCurrentGroupDataViewerSelectionByPlayerHandle);
+  AUnit.Sub_0051A78C('procedure GUIClearAllPlayersGroupDataViewerSelection', @GUIClearAllPlayersGroupDataViewerSelection);
+  AUnit.Sub_0051A78C('procedure GUIClearGroupDataViewerCurrentSelection', @GUIClearGroupDataViewerCurrentSelection);
+  AUnit.Sub_0051A78C('procedure GUIAddGroupDataViewerCurrentSelection(agrhandle:integer)', @GUIAddGroupDataViewerCurrentSelection);
+  AUnit.Sub_0051A78C('procedure GUIDeleteGroupDataViewerCurrentSelection(agrhandle:integer)', @GUIDeleteGroupDataViewerCurrentSelection);
+  AUnit.Sub_0051A78C(' function GUIGetGroupDataViewerCurrentSelectionExist(agrhandle:integer):Boolean', @GUIGetGroupDataViewerCurrentSelectionExist);
+  AUnit.Sub_0051A78C('procedure GUICurrentGroupDataViewerSelectionApplyProperties', @GUICurrentGroupDataViewerSelectionApplyProperties);
+  AUnit.Sub_0051A78C('procedure GUISetGroupDataViewerCurrentSelectionEnabled(avalue: Boolean)', @GUISetGroupDataViewerCurrentSelectionEnabled);
+  AUnit.Sub_0051A78C('procedure GUICurrentGroupDataViewerSelectionBorderRayCastEnabled(araycastenabled: boolean)', @GUICurrentGroupDataViewerSelectionBorderRayCastEnabled);
+  AUnit.Sub_0051A78C('procedure GUICurrentGroupDataViewerSelectionBorderColorInside(r: Float; g: Float; b: Float; a: Float)', @GUICurrentGroupDataViewerSelectionBorderColorInside);
+  AUnit.Sub_0051A78C('procedure GUICurrentGroupDataViewerSelectionBorderColorOutside(r: Float; g: Float; b: Float; a: Float)', @GUICurrentGroupDataViewerSelectionBorderColorOutside);
+  AUnit.Sub_0051A78C('procedure GUICurrentGroupDataViewerSelectionBorderSize(asize: Float)', @GUICurrentGroupDataViewerSelectionBorderSize);
+  AUnit.Sub_0051A78C('procedure GUICurrentGroupDataViewerSelectionBorderOffset(aoffset: Float)', @GUICurrentGroupDataViewerSelectionBorderOffset);
+  AUnit.Sub_0051A78C('procedure GUICurrentGroupDataViewerSelectionBorderTouchLength(atouchlength: Float)', @GUICurrentGroupDataViewerSelectionBorderTouchLength);
+  AUnit.Sub_0051A78C('procedure GUICurrentGroupDataViewerSelectionBorderTouchEmptyLength(atouchemptylength: Float)', @GUICurrentGroupDataViewerSelectionBorderTouchEmptyLength);
+  AUnit.Sub_0051A78C('procedure GUICurrentGroupDataViewerSelectionBorderTouchEnabled(atouchenabled: boolean)', @GUICurrentGroupDataViewerSelectionBorderTouchEnabled);
+  AUnit.Sub_0051A78C('procedure GUICurrentGroupDataViewerSelectionBorderAngleStep(aanglestep: Float)', @GUICurrentGroupDataViewerSelectionBorderAngleStep);
+  AUnit.Sub_0051A78C('procedure SetGUIListBoxWideMode(index: Integer; amode: Boolean)', @SetGUIListBoxWideMode);
+  AUnit.Sub_0051A78C(' function GetGUIListBoxWideMode(index: Integer): Boolean', @GetGUIListBoxWideMode);
+  AUnit.Sub_0051A78C('procedure SetGUIListBoxSelectedMaterialName(index: Integer; const amaterial: String)', @SetGUIListBoxSelectedMaterialName);
+  AUnit.Sub_0051A78C('procedure SetGUIListBoxScrollerMaterialName(index: Integer; const amaterial: String)', @SetGUIListBoxScrollerMaterialName);
+  AUnit.Sub_0051A78C('procedure SetGUIListBoxMouseTrackMaterialName(index: Integer; const amaterial: String)', @SetGUIListBoxMouseTrackMaterialName);
+  AUnit.Sub_0051A78C('procedure SetGUIListBoxMouseTrackFontColor(index: Integer; r: Float; g: Float; b: Float; a: Float)', @SetGUIListBoxMouseTrackFontColor);
+  AUnit.Sub_0051A78C(' function GetGUIListBoxItemsCount(index: Integer): Integer', @GetGUIListBoxItemsCount);
+  AUnit.Sub_0051A78C('procedure GUIListBoxClear(index: Integer)', @GUIListBoxClear);
+  AUnit.Sub_0051A78C('procedure GUIListBoxClearSilent(index: Integer)', @GUIListBoxClearSilent);
+  AUnit.Sub_0051A78C('procedure GUIListBoxAddItem(index: Integer; const avalue: String; atag: Integer)', @GUIListBoxAddItem);
+  AUnit.Sub_0051A78C('procedure GUIListBoxAddWideItem(index: Integer; arg: Integer; atag: Integer)', @GUIListBoxAddWideItem);
+  AUnit.Sub_0051A78C('procedure GUIListBoxInsertItem(index: Integer; aitemindex: Integer; const avalue: String; atag: Integer)', @GUIListBoxInsertItem);
+  AUnit.Sub_0051A78C('procedure GUIListBoxInsertWideItem(index: Integer; aitemindex: Integer; arg: Integer; atag: Integer)', @GUIListBoxInsertWideItem);
+  AUnit.Sub_0051A78C('procedure GUIListBoxDeleteItem(index: Integer; aitemindex: Integer)', @GUIListBoxDeleteItem);
+  AUnit.Sub_0051A78C('procedure GUIListBoxDeleteItemSilent(index: Integer; aitemindex: Integer)', @GUIListBoxDeleteItemSilent);
+  AUnit.Sub_0051A78C('procedure SetGUIListBoxItemValue(index: Integer; aitemindex: Integer; const aitemvalue: String)', @SetGUIListBoxItemValue);
+  AUnit.Sub_0051A78C('procedure SetGUIListBoxItemWideValue(index: Integer; aitemindex: Integer; arg: Integer)', @SetGUIListBoxItemWideValue);
+  AUnit.Sub_0051A78C(' function GetGUIListBoxItemValue(index: Integer; aitemindex: Integer): String', @GetGUIListBoxItemValue);
+  AUnit.Sub_0051A78C('procedure GetGUIListBoxItemWideValue(index: Integer; aitemindex: Integer; arg: Integer)', @GetGUIListBoxItemWideValue);
+  AUnit.Sub_0051A78C('procedure SetGUIListBoxItemTag(index: Integer; aitemindex: Integer; aitemtag: Integer)', @SetGUIListBoxItemTag);
+  AUnit.Sub_0051A78C(' function GetGUIListBoxItemTag(index: Integer; aitemindex: Integer): Integer', @GetGUIListBoxItemTag);
+  AUnit.Sub_0051A78C('procedure SetGUIListBoxTopIndex(index: Integer; aitemindex: Integer)', @SetGUIListBoxTopIndex);
+  AUnit.Sub_0051A78C(' function GetGUIListBoxTopIndex(index: Integer): Integer', @GetGUIListBoxTopIndex);
+  AUnit.Sub_0051A78C('procedure SetGUIListBoxItemIndex(index: Integer; aitemindex: Integer)', @SetGUIListBoxItemIndex);
+  AUnit.Sub_0051A78C('procedure SetGUIListBoxItemIndexSilent(index: Integer; aitemindex: Integer)', @SetGUIListBoxItemIndexSilent);
+  AUnit.Sub_0051A78C(' function GetGUIListBoxItemIndex(index: Integer): Integer', @GetGUIListBoxItemIndex);
+  AUnit.Sub_0051A78C(' function GetGUIListBoxItemIndexOfValue(index: Integer; const avalue: String): Integer', @GetGUIListBoxItemIndexOfValue);
+  AUnit.Sub_0051A78C(' function GetGUIListBoxItemIndexOfWideValue(index: Integer; arg: Integer): Integer', @GetGUIListBoxItemIndexOfWideValue);
+  AUnit.Sub_0051A78C(' function GetGUIListBoxItemIndexOfTag(index: Integer; atag: Integer): Integer', @GetGUIListBoxItemIndexOfTag);
+  AUnit.Sub_0051A78C('procedure SetGUIListBoxRowHeight(index: Integer; arowheight: Integer)', @SetGUIListBoxRowHeight);
+  AUnit.Sub_0051A78C(' function GetGUIListBoxRowHeight(index: Integer): Integer', @GetGUIListBoxRowHeight);
+  AUnit.Sub_0051A78C('procedure SetGUIListBoxVisibleRows(index: Integer; avisiblerows: Integer)', @SetGUIListBoxVisibleRows);
+  AUnit.Sub_0051A78C(' function GetGUIListBoxVisibleRows(index: Integer): Integer', @GetGUIListBoxVisibleRows);
+  AUnit.Sub_0051A78C('procedure SetGUIListBoxMouseTrack(index: Integer; atrack: Integer)', @SetGUIListBoxMouseTrack);
+  AUnit.Sub_0051A78C(' function GetGUIComboBoxListBoxHandle(index: Integer): Integer', @GetGUIComboBoxListBoxHandle);
+  AUnit.Sub_0051A78C(' function GetGUIListBoxComboBoxHandle(index: Integer): Integer', @GetGUIListBoxComboBoxHandle);
+  AUnit.Sub_0051A78C(' function GetGUIListBoxScrollerHandle(index: Integer): Integer', @GetGUIListBoxScrollerHandle);
+  AUnit.Sub_0051A78C('procedure SetGUIComboBoxDropDown(index: Integer; adropdown: Boolean)', @SetGUIComboBoxDropDown);
+  AUnit.Sub_0051A78C(' function GetGUIComboBoxDropDown(index: Integer): Boolean', @GetGUIComboBoxDropDown);
+  AUnit.Sub_0051A78C(' function GetGUIComboBoxCurrent: Integer', @GetGUIComboBoxCurrent);
+  AUnit.Sub_0051A78C('procedure SetGUIListBoxItemsFromActiveParser(index: Integer)', @SetGUIListBoxItemsFromActiveParser);
+  AUnit.Sub_0051A78C('procedure GetGUIListBoxItemsToActiveParser(index: Integer)', @GetGUIListBoxItemsToActiveParser);
+  AUnit.Sub_0051A78C(' function GetGUIListBoxTabsCount(index: Integer): Integer', @GetGUIListBoxTabsCount);
+  AUnit.Sub_0051A78C('procedure GetGUIListBoxTabProperty(index: Integer; atabindex: Integer; var cr, cb, cg, ca: Float; var width: Integer)', @GetGUIListBoxTabProperty);
+  AUnit.Sub_0051A78C('procedure AddGUIListBoxTabProperty(index: Integer; cr, cb, cg, ca: Float; width: Integer; const atabstyle: String)', @AddGUIListBoxTabProperty);
+  AUnit.Sub_0051A78C('procedure DeleteGUIListBoxTab(index: Integer; atabindex: Integer)', @DeleteGUIListBoxTab);
+  AUnit.Sub_0051A78C(' function GetGUIPageControlAddNewPage(aindex: Integer; const sname: String; atag: Integer): Integer', @GetGUIPageControlAddNewPage);
+  AUnit.Sub_0051A78C('procedure GUIPageControlRemovePage(aindex: Integer; const sname: String)', @GUIPageControlRemovePage);
+  AUnit.Sub_0051A78C(' function GetGUIPageControlActivePage(aindex: Integer): Integer', @GetGUIPageControlActivePage);
+  AUnit.Sub_0051A78C('procedure SetGUIPageControlActivePageByName(aindex: Integer; const spagename: String)', @SetGUIPageControlActivePageByName);
+  AUnit.Sub_0051A78C('procedure SetGUIPageControlActivePage(aindex: Integer; apageindex: Integer)', @SetGUIPageControlActivePage);
+  AUnit.Sub_0051A78C('procedure SetGUIGroupHUDReset(aindex: Integer)', @SetGUIGroupHUDReset);
+  AUnit.Sub_0051A78C('procedure SetGUIGroupHUDAutoDestroy(aindex: Integer; avalue: Boolean)', @SetGUIGroupHUDAutoDestroy);
+  AUnit.Sub_0051A78C('procedure SetGUIGroupHUDMinDistance(aindex: Integer; avalue: Float)', @SetGUIGroupHUDMinDistance);
+  AUnit.Sub_0051A78C('procedure SetGUIGroupHUDMidDistance(aindex: Integer; avalue: Float)', @SetGUIGroupHUDMidDistance);
+  AUnit.Sub_0051A78C('procedure SetGUIGroupHUDMaxDistance(aindex: Integer; avalue: Float)', @SetGUIGroupHUDMaxDistance);
+  AUnit.Sub_0051A78C('procedure SetGUIGroupHUDMaxScaleDistance(aindex: Integer; avalue: Float)', @SetGUIGroupHUDMaxScaleDistance);
+  AUnit.Sub_0051A78C('procedure SetGUIGroupHUDMinScaleDistance(aindex: Integer; avalue: Float)', @SetGUIGroupHUDMinScaleDistance);
+  AUnit.Sub_0051A78C('procedure SetGUIGroupHUDMinScale(aindex: Integer; avalue: Float)', @SetGUIGroupHUDMinScale);
+  AUnit.Sub_0051A78C('procedure SetGUIGroupHUDMaxScale(aindex: Integer; avalue: Float)', @SetGUIGroupHUDMaxScale);
+  AUnit.Sub_0051A78C('procedure SetGUIGroupHUDAlwaysShow (aindex: Integer; avalue: Boolean)', @SetGUIGroupHUDAlwaysShow);
+  AUnit.Sub_0051A78C('procedure SetGUIGroupHUDTerrainOffset(aindex: Integer; avalue: Float)', @SetGUIGroupHUDTerrainOffset);
+  AUnit.Sub_0051A78C(' function GetGUIGroupHUDCollectionItemByGroup(aindex: Integer; agroup: Integer):Integer', @GetGUIGroupHUDCollectionItemByGroup);
+  AUnit.Sub_0051A78C(' function GUIGroupHUDCollectionAddGroup(aindex: Integer; agroup: Integer):Integer', @GUIGroupHUDCollectionAddGroup);
+  AUnit.Sub_0051A78C('procedure GUIGroupHUDCollectionDeleteGroup(aindex: Integer; agroup: Integer)', @GUIGroupHUDCollectionDeleteGroup);
+  AUnit.Sub_0051A78C('procedure GUIGroupHUDCollectionDeletePlayer(aindex: Integer; aplayer: Integer)', @GUIGroupHUDCollectionDeletePlayer);
+  AUnit.Sub_0051A78C('procedure GUIGroupHUDCollectionClear(aindex: Integer)', @GUIGroupHUDCollectionClear);
+  AUnit.Sub_0051A78C(' function GetGUIGroupHUDCollectionItemByGameObject(aindex: Integer; agameobject: Integer):Integer', @GetGUIGroupHUDCollectionItemByGameObject);
+  AUnit.Sub_0051A78C(' function GUIGroupHUDCollectionAddGameObject(aindex: Integer; agameobject: Integer):Integer', @GUIGroupHUDCollectionAddGameObject);
+  AUnit.Sub_0051A78C('procedure GUIGroupHUDCollectionDeleteGameObject(aindex: Integer; agameobject: Integer)', @GUIGroupHUDCollectionDeleteGameObject);
+  AUnit.Sub_0051A78C('procedure SetGUIGroupHUDEnabled(aindex: Integer; avalue: Boolean)', @SetGUIGroupHUDEnabled);
+  AUnit.Sub_0051A78C('procedure GUIGroupHUDRestrictLinesClear(aindex: Integer)', @GUIGroupHUDRestrictLinesClear);
+  AUnit.Sub_0051A78C('procedure SetGUIGroupHUDRestrictLinesAddBottom(aindex: Integer; x1, x2, y: Integer)', @SetGUIGroupHUDRestrictLinesAddBottom);
+  AUnit.Sub_0051A78C('procedure SetGUIGroupHUDRestrictLinesAddTop(aindex: Integer; x1, x2, y: Integer)', @SetGUIGroupHUDRestrictLinesAddTop);
+  AUnit.Sub_0051A78C('procedure SetGUIGroupHUDRestrictLinesAddLeft(aindex: Integer; y1, y2, x: Integer)', @SetGUIGroupHUDRestrictLinesAddLeft);
+  AUnit.Sub_0051A78C('procedure SetGUIGroupHUDRestrictLinesAddRight(aindex: Integer; y1, y2, x: Integer)', @SetGUIGroupHUDRestrictLinesAddRight);
+  AUnit.Sub_0051A78C('function  GetGUIDeltaTime:Float', @GetGUIDeltaTime);
+  AUnit.Sub_0051A78C('procedure CreateSnapShot(ashowgui: Boolean)', @CreateSnapShot);
+  AUnit.Sub_0051A78C('procedure CreateSnapShotExt(const showgui: Boolean; const filename: String; const w, h: Integer)', @CreateSnapShotExt);
+  AUnit.Sub_0051A78C(' function GetLastCreateSnapShotFileName: String', @GetLastCreateSnapShotFileName);
+  AUnit.Sub_0051A78C(' function LoadMapSnapShotToMaterial(const smapfile: String; const smaterial: String): Boolean', @LoadMapSnapShotToMaterial);
+  AUnit.Sub_0051A78C(' function LoadImageToMaterial(const simagefile: String; const smaterial: String): Boolean', @LoadImageToMaterial);
+  AUnit.Sub_0051A78C(' function SetMinimapTextureToMaterial(const material: String): Boolean', @SetMinimapTextureToMaterial);
+  AUnit.Sub_0051A78C('procedure SetGUIPlayerByHandle(plhandle: Integer)', @SetGUIPlayerByHandle);
+  AUnit.Sub_0051A78C('procedure NeedRestartGUI', @NeedRestartGUI);
+  AUnit.Sub_0051A78C('procedure SetStateOnCameraRotate(const state: String)', @SetStateOnCameraRotate);
+  AUnit.Sub_0051A78C('procedure SetStateOnCameraDistance(const state: String)', @SetStateOnCameraDistance);
+  AUnit.Sub_0051A78C('procedure GUIAddPlayerDataViewerZone(cplhandle: Integer)', @GUIAddPlayerDataViewerZone);
+  AUnit.Sub_0051A78C('procedure GUIAddPlayerWithColorDataViewerZone(cplhandle: Integer; cinr, cing, cinb, cina, coutr, coutg, coutb, couta: Float)', @GUIAddPlayerWithColorDataViewerZone);
+  AUnit.Sub_0051A78C('procedure GUIDeletePlayerDataViewerZone(cplhandle: Integer)', @GUIDeletePlayerDataViewerZone);
+  AUnit.Sub_0051A78C(' function GUIGetPlayerDataViewerZoneExist(cplhandle: Integer): Boolean', @GUIGetPlayerDataViewerZoneExist);
+  AUnit.Sub_0051A78C('procedure GUIClearPlayerDataViewerZones', @GUIClearPlayerDataViewerZones);
+  AUnit.Sub_0051A78C('procedure GUIBuildRestrictPlayerDataViewerZones', @GUIBuildRestrictPlayerDataViewerZones);
+  AUnit.Sub_0051A78C(' function GUIAddDataViewerZone: Integer', @GUIAddDataViewerZone);
+  AUnit.Sub_0051A78C(' function GUIAddDataViewerZoneColor(cinr, cing, cinb, cina, coutr, coutg, coutb, couta: Float): Integer', @GUIAddDataViewerZoneColor);
+  AUnit.Sub_0051A78C('procedure GUISetDataViewerZoneColor(cindex: Integer; cinr, cing, cinb, cina, coutr, coutg, coutb, couta: Float)', @GUISetDataViewerZoneColor);
+  AUnit.Sub_0051A78C(' function GUIAddDataViewerZoneColorExt(csizescale, cinr, cing, cinb, cina, coutr, coutg, coutb, couta: Float): Integer', @GUIAddDataViewerZoneColorExt);
+  AUnit.Sub_0051A78C('procedure GUISetDataViewerZoneColorExt(cindex: Integer; csizescale, cinr, cing, cinb, cina, coutr, coutg, coutb, couta: Float)', @GUISetDataViewerZoneColorExt);
+  AUnit.Sub_0051A78C('procedure GUIDeleteDataViewerZone(cindex: Integer)', @GUIDeleteDataViewerZone);
+  AUnit.Sub_0051A78C(' function GUIGetDataViewerZoneCount: Integer', @GUIGetDataViewerZoneCount);
+  AUnit.Sub_0051A78C('procedure GUIClearDataViewerZones', @GUIClearDataViewerZones);
+  AUnit.Sub_0051A78C('procedure GUIDataViewerZonePointListClear(cindex: Integer)', @GUIDataViewerZonePointListClear);
+  AUnit.Sub_0051A78C('procedure GUIDataViewerZonePointListAdd(cindex: Integer; x, y, z: Float)', @GUIDataViewerZonePointListAdd);
+  AUnit.Sub_0051A78C('procedure GUISetupDataViewerZone(raycastenabled: Boolean; size, offset, step: Float)', @GUISetupDataViewerZone);
+  AUnit.Sub_0051A78C(' function GetGUIEventStateOnCreateGUI: String', @GetGUIEventStateOnCreateGUI);
+  AUnit.Sub_0051A78C(' function GetGUIEventStateOnDestroyGUI: String', @GetGUIEventStateOnDestroyGUI);
+  AUnit.Sub_0051A78C(' function GetGUIEventStateOnUpdateGUI: String', @GetGUIEventStateOnUpdateGUI);
+  AUnit.Sub_0051A78C(' function GetGUIEventStateOnPressGUI: String', @GetGUIEventStateOnPressGUI);
+  AUnit.Sub_0051A78C(' function GetGUIEventStateOnUnPressGUI: String', @GetGUIEventStateOnUnPressGUI);
+  AUnit.Sub_0051A78C(' function GetGUIEventStateOnClickGUI: String', @GetGUIEventStateOnClickGUI);
+  AUnit.Sub_0051A78C(' function GetGUIEventStateOnMouseEnterGUI: String', @GetGUIEventStateOnMouseEnterGUI);
+  AUnit.Sub_0051A78C(' function GetGUIEventStateOnMouseLeaveGUI: String', @GetGUIEventStateOnMouseLeaveGUI);
+  AUnit.Sub_0051A78C(' function GetGUIEventStateOnMouseMove: String', @GetGUIEventStateOnMouseMove);
+  AUnit.Sub_0051A78C(' function GetGUIEventStateOnMouseDown: String', @GetGUIEventStateOnMouseDown);
+  AUnit.Sub_0051A78C(' function GetGUIEventStateOnMouseUp: String', @GetGUIEventStateOnMouseUp);
+  AUnit.Sub_0051A78C(' function GetGUIEventStateOnHintGUI: String', @GetGUIEventStateOnHintGUI);
+  AUnit.Sub_0051A78C(' function GetGUIEventStateOnProcessSelection: String', @GetGUIEventStateOnProcessSelection);
+  AUnit.Sub_0051A78C(' function GetGUIEventStateOnBeginSelection: String', @GetGUIEventStateOnBeginSelection);
+  AUnit.Sub_0051A78C(' function GetGUIEventStateOnEndSelection: String', @GetGUIEventStateOnEndSelection);
+  AUnit.Sub_0051A78C(' function GetGUIEventStateOnCameraRotate: String', @GetGUIEventStateOnCameraRotate);
+  AUnit.Sub_0051A78C(' function GetGUIEventStateOnCameraDistance: String', @GetGUIEventStateOnCameraDistance);
+  AUnit.Sub_0051A78C(' function GetGUIEventStateOnCmdExecute: String', @GetGUIEventStateOnCmdExecute);
+  AUnit.Sub_0051A78C(' function GetGUIEventStateOnBeforeCmdExecute: String', @GetGUIEventStateOnBeforeCmdExecute);
+  AUnit.Sub_0051A78C(' function GetGUIEventStateOnProgressGUI: String', @GetGUIEventStateOnProgressGUI);
+  AUnit.Sub_0051A78C(' function GetGUIEventStateOnPressMiniMap: String', @GetGUIEventStateOnPressMiniMap);
+  AUnit.Sub_0051A78C(' function GetGUIEventStateOnResizeGUI: String', @GetGUIEventStateOnResizeGUI);
+  AUnit.Sub_0051A78C(' function GetGUIEventStateOnKeyDown: String', @GetGUIEventStateOnKeyDown);
+  AUnit.Sub_0051A78C(' function GetGUIEventStateOnChange: String', @GetGUIEventStateOnChange);
+  AUnit.Sub_0051A78C(' function GetGUIEventStateOnLanChange: String', @GetGUIEventStateOnLanChange);
+  AUnit.Sub_0051A78C(' function GetGUIEventStateOnGUIHookEvent: String', @GetGUIEventStateOnGUIHookEvent);
+  AUnit.Sub_0051A78C(' function GetGUIEventStateOnBeforeLoadMap: String', @GetGUIEventStateOnBeforeLoadMap);
+  AUnit.Sub_0051A78C(' function GetGUIEventStateOnAfterLoadMap: String', @GetGUIEventStateOnAfterLoadMap);
+  AUnit.Sub_0051A78C(' function GetGUIEventStateOnAfterFullLoadMap: String', @GetGUIEventStateOnAfterFullLoadMap);
+  AUnit.Sub_0051A78C(' function GetGUIEventStateOnBeforeSaveMap: String', @GetGUIEventStateOnBeforeSaveMap);
+  AUnit.Sub_0051A78C(' function GetGUIEventStateOnAfterSaveMap: String', @GetGUIEventStateOnAfterSaveMap);
+  AUnit.Sub_0051A78C('procedure SetGUIEventStateOnCreateGUI(const aname: String)', @SetGUIEventStateOnCreateGUI);
+  AUnit.Sub_0051A78C('procedure SetGUIEventStateOnDestroyGUI(const aname: String)', @SetGUIEventStateOnDestroyGUI);
+  AUnit.Sub_0051A78C('procedure SetGUIEventStateOnUpdateGUI(const aname: String)', @SetGUIEventStateOnUpdateGUI);
+  AUnit.Sub_0051A78C('procedure SetGUIEventStateOnPressGUI(const aname: String)', @SetGUIEventStateOnPressGUI);
+  AUnit.Sub_0051A78C('procedure SetGUIEventStateOnUnPressGUI(const aname: String)', @SetGUIEventStateOnUnPressGUI);
+  AUnit.Sub_0051A78C('procedure SetGUIEventStateOnClickGUI(const aname: String)', @SetGUIEventStateOnClickGUI);
+  AUnit.Sub_0051A78C('procedure SetGUIEventStateOnMouseEnterGUI(const aname: String)', @SetGUIEventStateOnMouseEnterGUI);
+  AUnit.Sub_0051A78C('procedure SetGUIEventStateOnMouseLeaveGUI(const aname: String)', @SetGUIEventStateOnMouseLeaveGUI);
+  AUnit.Sub_0051A78C('procedure SetGUIEventStateOnMouseMove(const aname: String)', @SetGUIEventStateOnMouseMove);
+  AUnit.Sub_0051A78C('procedure SetGUIEventStateOnMouseDown(const aname: String)', @SetGUIEventStateOnMouseDown);
+  AUnit.Sub_0051A78C('procedure SetGUIEventStateOnMouseUp(const aname: String)', @SetGUIEventStateOnMouseUp);
+  AUnit.Sub_0051A78C('procedure SetGUIEventStateOnHintGUI(const aname: String)', @SetGUIEventStateOnHintGUI);
+  AUnit.Sub_0051A78C('procedure SetGUIEventStateOnProcessSelection(const aname: String)', @SetGUIEventStateOnProcessSelection);
+  AUnit.Sub_0051A78C('procedure SetGUIEventStateOnBeginSelection(const aname: String)', @SetGUIEventStateOnBeginSelection);
+  AUnit.Sub_0051A78C('procedure SetGUIEventStateOnEndSelection(const aname: String)', @SetGUIEventStateOnEndSelection);
+  AUnit.Sub_0051A78C('procedure SetGUIEventStateOnCameraRotate(const aname: String)', @SetGUIEventStateOnCameraRotate);
+  AUnit.Sub_0051A78C('procedure SetGUIEventStateOnCameraDistance(const aname: String)', @SetGUIEventStateOnCameraDistance);
+  AUnit.Sub_0051A78C('procedure SetGUIEventStateOnCmdExecute(const aname: String)', @SetGUIEventStateOnCmdExecute);
+  AUnit.Sub_0051A78C('procedure SetGUIEventStateOnBeforeCmdExecute(const aname: String)', @SetGUIEventStateOnBeforeCmdExecute);
+  AUnit.Sub_0051A78C('procedure SetGUIEventStateOnProgressGUI(const aname: String)', @SetGUIEventStateOnProgressGUI);
+  AUnit.Sub_0051A78C('procedure SetGUIEventStateOnPressMiniMap(const aname: String)', @SetGUIEventStateOnPressMiniMap);
+  AUnit.Sub_0051A78C('procedure SetGUIEventStateOnResizeGUI(const aname: String)', @SetGUIEventStateOnResizeGUI);
+  AUnit.Sub_0051A78C('procedure SetGUIEventStateOnKeyDown(const aname: String)', @SetGUIEventStateOnKeyDown);
+  AUnit.Sub_0051A78C('procedure SetGUIEventStateOnChange(const aname: String)', @SetGUIEventStateOnChange);
+  AUnit.Sub_0051A78C('procedure SetGUIEventStateOnLanChange(const aname: String)', @SetGUIEventStateOnLanChange);
+  AUnit.Sub_0051A78C('procedure SetGUIEventStateOnGUIHookEvent(const aname: String)', @SetGUIEventStateOnGUIHookEvent);
+  AUnit.Sub_0051A78C('procedure SetGUIEventStateOnBeforeLoadMap(const aname: String)', @SetGUIEventStateOnBeforeLoadMap);
+  AUnit.Sub_0051A78C('procedure SetGUIEventStateOnAfterLoadMap(const aname: String)', @SetGUIEventStateOnAfterLoadMap);
+  AUnit.Sub_0051A78C('procedure SetGUIEventStateOnAfterFullLoadMap(const aname: String)', @SetGUIEventStateOnAfterFullLoadMap);
+  AUnit.Sub_0051A78C('procedure SetGUIEventStateOnBeforeSaveMap(const aname: String)', @SetGUIEventStateOnBeforeSaveMap);
+  AUnit.Sub_0051A78C('procedure SetGUIEventStateOnAfterSaveMap(const aname: String)', @SetGUIEventStateOnAfterSaveMap);
+  AUnit.Sub_0051A78C('procedure GUIPrepareLoad', @GUIPrepareLoad);
+  AUnit.Sub_0051A78C(' function GetGUICursorIndexByName(const cursor: String): Integer', @GetGUICursorIndexByName);
+  AUnit.Sub_0051A78C('procedure SetGUIKeyRepeatDelay(const val: Float)', @SetGUIKeyRepeatDelay);
+  AUnit.Sub_0051A78C(' function GetGUIKeyRepeatDelay: Float', @GetGUIKeyRepeatDelay);
+  AUnit.Sub_0051A78C('procedure SetGUIKeyDoubleDelay(const val: Float)', @SetGUIKeyDoubleDelay);
+  AUnit.Sub_0051A78C(' function GetGUIKeyDoubleDelay: Float', @GetGUIKeyDoubleDelay);
+  AUnit.Sub_0051A78C('procedure SetGUIHintWaitDelay(const val: Float)', @SetGUIHintWaitDelay);
+  AUnit.Sub_0051A78C(' function GetGUIHintWaitDelay: Float', @GetGUIHintWaitDelay);
+  AUnit.Sub_0051A78C(' function GetGUIProgressInterval: Integer', @GetGUIProgressInterval);
+  AUnit.Sub_0051A78C('procedure SetGUIProgressInterval(const val: Integer)', @SetGUIProgressInterval);
+  AUnit.Sub_0051A78C('procedure GUILoadTextures', @GUILoadTextures);
+  AUnit.Sub_0051A78C('procedure GUIUnloadTextures', @GUIUnloadTextures);
+  AUnit.Sub_0051A78C('procedure GUIReloadTextures', @GUIReloadTextures);
+  AUnit.Sub_0051A78C('procedure GUIInvokeMouseMove', @GUIInvokeMouseMove);
+  AUnit.Sub_0051A78C('procedure GUIMouseMove(x, y: Integer)', @GUIMouseMove);
+  AUnit.Sub_0051A78C(' function GetGUITextureWidth(const libmaterialname: String): Integer', @GetGUITextureWidth);
+  AUnit.Sub_0051A78C(' function GetGUITextureHeight(const libmaterialname: String): Integer', @GetGUITextureHeight);
+  AUnit.Sub_0051A78C('procedure GUIDelayExecuteState(const state: String; const time: Float)', @GUIDelayExecuteState);
+  AUnit.Sub_0051A78C(' function GetGUIDelayExecuteState: String', @GetGUIDelayExecuteState);
+  AUnit.Sub_0051A78C(' function GetGUIDelayExecuteTime: Float', @GetGUIDelayExecuteTime);
+  AUnit.Sub_0051A78C('procedure GUIAddDelayState(const state: String; unique, first: Boolean)', @GUIAddDelayState);
+  AUnit.Sub_0051A78C('procedure GUIRemoveDelayState(const state: String)', @GUIRemoveDelayState);
+  AUnit.Sub_0051A78C('procedure GUIClearDelayStates', @GUIClearDelayStates);
+  AUnit.Sub_0051A78C(' function GUICountDelayStates: Integer', @GUICountDelayStates);
+  AUnit.Sub_0051A78C(' function GUIFindDelayState(const state: String): Integer', @GUIFindDelayState);
+  AUnit.Sub_0051A78C('procedure GUIEvaluateDelayStates', @GUIEvaluateDelayStates);
+  AUnit.Sub_0051A78C('procedure GUIElementInternalMouseMove(index: Integer)', @GUIElementInternalMouseMove);
+  AUnit.Sub_0051A78C('procedure GUIInternalMouseEnter(index: Integer)', @GUIInternalMouseEnter);
+  AUnit.Sub_0051A78C(' function GUITestElementUnderMouse: Integer', @GUITestElementUnderMouse);
+  AUnit.Sub_0051A78C(' function GUIUpdateElementUnderMouse: Integer', @GUIUpdateElementUnderMouse);
+  AUnit.Sub_0051A78C('procedure GetGUIElementFontTextFormatRect(const fontname, text: String; var width: Integer; var height: Integer)', @GetGUIElementFontTextFormatRect);
+  AUnit.Sub_0051A78C('procedure GetGUIElementFontWideTextFormatRect(const fontname: String; arg: Integer; var width: Integer; var height: Integer)', @GetGUIElementFontWideTextFormatRect);
+  AUnit.Sub_0051A78C(' function GetGUIWrappedTextFormatByFont(const fontname, text: String; width: Integer): String', @GetGUIWrappedTextFormatByFont);
+  AUnit.Sub_0051A78C('procedure GetGUIWrappedWideTextFormatByFont(const fontname: String; arg, width: Integer)', @GetGUIWrappedWideTextFormatByFont);
+  AUnit.Sub_0051A78C('procedure SetGUIElementColorAttention(index: Integer; r, g, b, a: Float)', @SetGUIElementColorAttention);
+  AUnit.Sub_0051A78C('procedure SetGUIElementColorInfo(index: Integer; r, g, b, a: Float)', @SetGUIElementColorInfo);
+  AUnit.Sub_0051A78C('procedure SetGUIElementColorExtraInfo(index: Integer; r, g, b, a: Float)', @SetGUIElementColorExtraInfo);
+  AUnit.Sub_0051A78C('procedure SetGUIElementColorWarning(index: Integer; r, g, b, a: Float)', @SetGUIElementColorWarning);
+  AUnit.Sub_0051A78C('procedure GetGUIElementColorAttention(index: Integer; var r, g, b, a: Float)', @GetGUIElementColorAttention);
+  AUnit.Sub_0051A78C('procedure GetGUIElementColorInfo(index: Integer; var r, g, b, a: Float)', @GetGUIElementColorInfo);
+  AUnit.Sub_0051A78C('procedure GetGUIElementColorExtraInfo(index: Integer; var r, g, b, a: Float)', @GetGUIElementColorExtraInfo);
+  AUnit.Sub_0051A78C('procedure GetGUIElementColorWarning(index: Integer; var r, g, b, a: Float)', @GetGUIElementColorWarning);
+  AUnit.Sub_0051A78C('procedure GetGUIElementColor(index: Integer; var r, g, b, a: Float)', @GetGUIElementColor);
+  AUnit.Sub_0051A78C('procedure SetGUIElementTextFormatted(index: Integer; formatted: Boolean)', @SetGUIElementTextFormatted);
+  AUnit.Sub_0051A78C(' function GetGUIElementTextFormatted(index: Integer): Boolean', @GetGUIElementTextFormatted);
+  AUnit.Sub_0051A78C(' function GetFormatFontFamilyCount(const fontname: String): Integer', @GetFormatFontFamilyCount);
+  AUnit.Sub_0051A78C(' function GetFormatFontFamilyNameByIndex(const fontname: String; const idx: Integer): String', @GetFormatFontFamilyNameByIndex);
+  AUnit.Sub_0051A78C(' function GetFormatFontFamilyStyleByIndex(const fontname: String; const idx: Integer): String', @GetFormatFontFamilyStyleByIndex);
+  AUnit.Sub_0051A78C(' function GetFormatFontFamilyIndexByStyle(const fontname: String; const style: String): Integer', @GetFormatFontFamilyIndexByStyle);
+  AUnit.Sub_0051A78C(' function GetFormatFontFamilyNameByStyle(const fontname: String; const style: String): String', @GetFormatFontFamilyNameByStyle);
+  AUnit.Sub_0051A78C(' function GetFormatSyntaxTagStyle: String', @GetFormatSyntaxTagStyle);
+  AUnit.Sub_0051A78C('procedure SetFormatSyntaxTagStyle(const val: String)', @SetFormatSyntaxTagStyle);
+  AUnit.Sub_0051A78C(' function GetFormatSyntaxTagColor: String', @GetFormatSyntaxTagColor);
+  AUnit.Sub_0051A78C('procedure SetFormatSyntaxTagColor(const val: String)', @SetFormatSyntaxTagColor);
+  AUnit.Sub_0051A78C(' function GetFormatSyntaxTagRefOpen: String', @GetFormatSyntaxTagRefOpen);
+  AUnit.Sub_0051A78C('procedure SetFormatSyntaxTagRefOpen(const val: String)', @SetFormatSyntaxTagRefOpen);
+  AUnit.Sub_0051A78C(' function GetFormatSyntaxTagRefClose: String', @GetFormatSyntaxTagRefClose);
+  AUnit.Sub_0051A78C('procedure SetFormatSyntaxTagRefClose(const val: String)', @SetFormatSyntaxTagRefClose);
+  AUnit.Sub_0051A78C(' function GetFormatSyntaxArgAttention: String', @GetFormatSyntaxArgAttention);
+  AUnit.Sub_0051A78C('procedure SetFormatSyntaxArgAttention(const val: String)', @SetFormatSyntaxArgAttention);
+  AUnit.Sub_0051A78C(' function GetFormatSyntaxArgInfo: String', @GetFormatSyntaxArgInfo);
+  AUnit.Sub_0051A78C('procedure SetFormatSyntaxArgInfo(const val: String)', @SetFormatSyntaxArgInfo);
+  AUnit.Sub_0051A78C(' function GetFormatSyntaxArgExtraInfo: String', @GetFormatSyntaxArgExtraInfo);
+  AUnit.Sub_0051A78C('procedure SetFormatSyntaxArgExtraInfo(const val: String)', @SetFormatSyntaxArgExtraInfo);
+  AUnit.Sub_0051A78C(' function GetFormatSyntaxArgWarning: String', @GetFormatSyntaxArgWarning);
+  AUnit.Sub_0051A78C('procedure SetFormatSyntaxArgWarning(const val: String)', @SetFormatSyntaxArgWarning);
+  AUnit.Sub_0051A78C(' function GetFormatSyntaxArgDefault: String', @GetFormatSyntaxArgDefault);
+  AUnit.Sub_0051A78C('procedure SetFormatSyntaxArgDefault(const val: String)', @SetFormatSyntaxArgDefault);
+  AUnit.Sub_0051A78C(' function GetFormatSyntaxArgIgnore: String', @GetFormatSyntaxArgIgnore);
+  AUnit.Sub_0051A78C('procedure SetFormatSyntaxArgIgnore(const val: String)', @SetFormatSyntaxArgIgnore);
+  AUnit.Sub_0051A78C(' function GetFormatSyntaxArgRestore: String', @GetFormatSyntaxArgRestore);
+  AUnit.Sub_0051A78C('procedure SetFormatSyntaxArgRestore(const val: String)', @SetFormatSyntaxArgRestore);
+  AUnit.Sub_0051A78C(' function FormatPosToTextPos(const val: String; const pos: Integer): Integer', @FormatPosToTextPos);
+  AUnit.Sub_0051A78C('procedure FormatGetGUIElementTextPosData(index, pos: Integer; var x, y: Integer; var style: String; var r, g, b, a: Float)', @FormatGetGUIElementTextPosData);
+  AUnit.Sub_0051A78C(' function FormatRefCount(const val: String): Integer', @FormatRefCount);
+  AUnit.Sub_0051A78C(' function FormatRefData(const val: String; const refind: Integer; var refpos: Integer; var refarg, refval: String): Boolean', @FormatRefData);
+  AUnit.Sub_0051A78C(' function FormatGetGUIElementTextRefData(index, refind: Integer; var refpos: Integer; var refarg, refval: String; var x, y: Integer; var style: String; var r, g, b, a: Float): Boolean', @FormatGetGUIElementTextRefData);
+  AUnit.Sub_0051A78C(' function FormatTagData(const val: String; const tagind: Integer; var tag: String; var tagpos, taglen: Integer; var tagarg: String): Boolean', @FormatTagData);
+  AUnit.Sub_0051A78C(' function FormatGetGUIElementTextTagData(index, tagind: Integer; var tag: String; var tagpos, taglen: Integer; var tagarg: String; var x, y: Integer; var style: String; var r, g, b, a: Float): Boolean', @FormatGetGUIElementTextTagData);
+  AUnit.Sub_0051A78C(' function FormatTagCount(const val: String; tag: String): Integer', @FormatTagCount);
+  AUnit.Sub_0051A78C(' function FormatTagCountData(const val: String; var color, style, refer: Integer; var justtext: String): Integer', @FormatTagCountData);
+  AUnit.Sub_0051A78C(' function FormatStyleTagCount(const val: String): Integer', @FormatStyleTagCount);
+  AUnit.Sub_0051A78C(' function FormatColorTagCount(const val: String): Integer', @FormatColorTagCount);
+  AUnit.Sub_0051A78C(' function FormatGetJustTextWithoutTags(const val: String; tag: String): String', @FormatGetJustTextWithoutTags);
+  AUnit.Sub_0051A78C(' function FormatIsHexString(hex: String): Boolean', @FormatIsHexString);
+  AUnit.Sub_0051A78C(' function FormatColorToHex3(c0, c1, c2: Float): String', @FormatColorToHex3);
+  AUnit.Sub_0051A78C(' function FormatColorToHex4(c0, c1, c2, c3: Float): String', @FormatColorToHex4);
+  AUnit.Sub_0051A78C('procedure FormatHexToColor3(hex: String; var c0, c1, c2: Float)', @FormatHexToColor3);
+  AUnit.Sub_0051A78C('procedure FormatHexToColor4(hex: String; var c0, c1, c2, c3: Float)', @FormatHexToColor4);
+  AUnit.Sub_0051A78C('procedure GUIElementAddDelayTimeFree(index: Integer; time: Float)', @GUIElementAddDelayTimeFree);
+  AUnit.Sub_0051A78C(' function GUIElementIsDelayTimeFree(index: Integer): Boolean', @GUIElementIsDelayTimeFree);
+  AUnit.Sub_0051A78C('procedure GUIElementRemoveDelayTimeFree(index: Integer)', @GUIElementRemoveDelayTimeFree);
+  AUnit.Sub_0051A78C(' function GUIEventToParent(index: Integer): Boolean', @GUIEventToParent);
+  AUnit.Sub_0051A78C(' function GUIEventToInherited(index: Integer): Boolean', @GUIEventToInherited);
+  AUnit.Sub_0051A78C('procedure GUIEventAccepted(index: Integer)', @GUIEventAccepted);
+  AUnit.Sub_0051A78C(' function GUIIsEventAccepted(index: Integer): Boolean', @GUIIsEventAccepted);
+  AUnit.Sub_0051A78C(' function GUIEventInfo: String', @GUIEventInfo);
+  AUnit.Sub_0051A78C(' function GUIEventSender: Integer', @GUIEventSender);
+  AUnit.Sub_0051A78C(' function GUIDelayTimeExecAdd(const state: String; const time: Float; const uniq: Boolean): Integer', @GUIDelayTimeExecAdd);
+  AUnit.Sub_0051A78C('procedure GUIDelayTimeExecDelete(const ind: Integer; const evaluate: Boolean)', @GUIDelayTimeExecDelete);
+  AUnit.Sub_0051A78C('procedure GUIDelayTimeExecClear(const evaluate: Boolean)', @GUIDelayTimeExecClear);
+  AUnit.Sub_0051A78C(' function GUIDelayTimeExecCount: Integer', @GUIDelayTimeExecCount);
+  AUnit.Sub_0051A78C(' function GUIDelayTimeExecFind(const state: String): Integer', @GUIDelayTimeExecFind);
+  AUnit.Sub_0051A78C('procedure GUIDelayTimeExecEvaluate(const ind: Integer)', @GUIDelayTimeExecEvaluate);
+  AUnit.Sub_0051A78C(' function GUIDelayTimeExecNextIndex: Integer', @GUIDelayTimeExecNextIndex);
+  AUnit.Sub_0051A78C('procedure GUIDelayTimeExecGet(const ind: Integer; var state: String; var time: Float)', @GUIDelayTimeExecGet);
+  AUnit.Sub_0051A78C(' function GetGUIEventStateOnMouseWheel: String', @GetGUIEventStateOnMouseWheel);
+  AUnit.Sub_0051A78C('procedure SetGUIEventStateOnMouseWheel(const state: String)', @SetGUIEventStateOnMouseWheel);
+  AUnit.Sub_0051A78C(' function GetGUIEventMouseWheelDelta: Integer', @GetGUIEventMouseWheelDelta);
+  AUnit.Sub_0051A78C(' function GetGUIFontCollectionFileName: String', @GetGUIFontCollectionFileName);
+  AUnit.Sub_0051A78C('procedure SetGUIFontCollectionFileName(const val: String)', @SetGUIFontCollectionFileName);
+  AUnit.Sub_0051A78C('procedure GUIResetFonts', @GUIResetFonts);
+  AUnit.Sub_0051A78C('procedure GUIShowCursor(show: Boolean)', @GUIShowCursor);
+  AUnit.Sub_0051A78C('procedure GUISetCursorPos(screenx, screeny: Integer)', @GUISetCursorPos);
+  AUnit.Sub_0051A78C('procedure GUIGetCursorPos(var screenx: Integer; var screeny: Integer)', @GUIGetCursorPos);
+  AUnit.Sub_0051A78C(' function GUIGetScreenWidth: Integer', @GUIGetScreenWidth);
+  AUnit.Sub_0051A78C(' function GUIGetScreenHeight: Integer', @GUIGetScreenHeight);
+  AUnit.Sub_0051A78C('procedure GUIMiniMapExcludePlayersClear', @GUIMiniMapExcludePlayersClear);
+  AUnit.Sub_0051A78C('procedure GUIMiniMapExcludePlayersAdd(const playername: String)', @GUIMiniMapExcludePlayersAdd);
+  AUnit.Sub_0051A78C('procedure GUIMiniMapIncludePlayersClear', @GUIMiniMapIncludePlayersClear);
+  AUnit.Sub_0051A78C('procedure GUIMiniMapIncludePlayersAdd(const playername: String)', @GUIMiniMapIncludePlayersAdd);
+  AUnit.Sub_0051A78C(' function GetGUIMiniMapLayer: Integer', @GetGUIMiniMapLayer);
+  AUnit.Sub_0051A78C('procedure SetGUIMiniMapLayer(i: Integer)', @SetGUIMiniMapLayer);
+  AUnit.Sub_0051A78C(' function GetGUIClipboardAsText: String', @GetGUIClipboardAsText);
+  AUnit.Sub_0051A78C('procedure SetGUIClipboardAsText(const v: String)', @SetGUIClipboardAsText);
+  AUnit.Sub_0051A78C(' function GetGUIProgressControlThread: Boolean', @GetGUIProgressControlThread);
+  AUnit.Sub_0051A78C('procedure SetGUIProgressControlThread(const v: Boolean)', @SetGUIProgressControlThread);
+  AUnit.Sub_0051A78C(' function GetGUIProgressControlPriority: Integer', @GetGUIProgressControlPriority);
+  AUnit.Sub_0051A78C('procedure SetGUIProgressControlPriority(const v: Integer)', @SetGUIProgressControlPriority);
   Result := True;
 end;
 

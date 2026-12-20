@@ -122,11 +122,11 @@ begin
       Ctl := nil;
     if Ctl = nil then
     begin
-      GuiClass := Sub_00867F78(Node.Sub_00896BAC('class', ''));
+      GuiClass := TOSWSceneObjectClass(Sub_00867F78(Node.Sub_00896BAC('class', '')));
       if GuiClass = nil then
         Continue;
       Ctl := TOSWBaseGuiControl(Parent.Sub_004C9EE4(GuiClass));
-      Ctl.FGuiName := Node.Sub_00896BAC('name', '');
+      Ctl.GuiName := Node.Sub_00896BAC('name', '');
     end;
     Node := Node.Sub_008959F8('setup');
     if Node = nil then
@@ -147,14 +147,14 @@ begin
     begin
       if FWideFonts <> nil then
       begin
-        WideItem := FWideFonts.Sub_005A566C(TOSWBaseGuiTextControl(Ctl).FFontName);
+        WideItem := FWideFonts.Sub_005A566C(TOSWBaseGuiTextControl(Ctl).FontName);
         if WideItem <> nil then
           TOSWBaseGuiTextControl(Ctl).Sub_0086BF40(WideItem.GetFont);
       end;
       if FFonts <> nil then
-        if TOSWBaseGuiTextControl(Ctl).FSpaceText = nil then
+        if TOSWBaseGuiTextControl(Ctl).SpaceText = nil then
         begin
-          FontItem := FFonts.Sub_005A4734(TOSWBaseGuiTextControl(Ctl).FFontName);
+          FontItem := FFonts.Sub_005A4734(TOSWBaseGuiTextControl(Ctl).FontName);
           if FontItem <> nil then
             TOSWBaseGuiTextControl(Ctl).Sub_0086BF38(FontItem.Font);
         end;
@@ -203,10 +203,10 @@ begin
     if Parent.Sub_004C9D70(I) is TOSWBaseGuiControl then
     begin
       Ctl := Parent.Sub_004C9D70(I) as TOSWBaseGuiControl;
-      if (Length(Ctl.FGuiName) > 0) and (Ctl.FGuiName[1] = '_') then
+      if (Length(Ctl.GuiName) > 0) and (Ctl.GuiName[1] = '_') then
         Continue;
       Node := Struct.Sub_00895430('*');
-      Node.Sub_008971C4('name', Ctl.FGuiName);
+      Node.Sub_008971C4('name', Ctl.GuiName);
       Node.Sub_008971C4('class', Ctl.ClassName);
       Node := Node.Sub_00895430('setup');
       Ctl.Sub_00868E68(Node);
@@ -356,7 +356,7 @@ begin
   if Result = nil then
   begin
     Result := TXGuiHScroll(Sub_004C9EE4(TXGuiHScroll));
-    Result.FGuiName := '_hs';
+    Result.GuiName := '_hs';
     Result.FHAlign := halParentLeft;
     Result.FVAlign := valParentBottomHeight;
     Result.Sub_0086C830(Sub_0086C8C4);
@@ -371,7 +371,7 @@ begin
   if Result = nil then
   begin
     Result := TXGuiVScroll(Sub_004C9EE4(TXGuiVScroll));
-    Result.FGuiName := '_vs';
+    Result.GuiName := '_vs';
     Result.FHAlign := halParentRightWidth;
     Result.FVAlign := valParentTop;
     Result.Sub_0086C830(Sub_0086C8C4);

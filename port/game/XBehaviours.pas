@@ -1052,13 +1052,13 @@ begin
       if Player = nil then
       begin
         Player := Players.Sub_0078FE38;
-        Player.Sub_0078E320(Players.Sub_0078F8BC.Sub_00572DF0(FPlayerRace));
+        Player.Sub_0078E320(TXRaces(Players.Sub_0078F8BC).Sub_00572DF0(FPlayerRace));
         Player.FName := FPlayerName;
         Player.Sub_0078E444(2);
-        Player.FField_44 := True;
-        Player.FField_7C := True;
+        Player.FEnabled := True;
+        Player.FStatic := True;
       end;
-      Group := Player.FGroups.Sub_007C0104(GO.Sub_007C7DB8);
+      Group := TXGroups(Player.FGroups).Sub_007C0104(GO.Sub_007C7DB8);
       if Group = nil then
       begin
         Group := Player.Sub_0078EE04;
@@ -2072,7 +2072,7 @@ begin
           end;
         2:
           begin
-            BV := M.Sub_008643A8(FStackInd);
+            BV := Byte(M.Sub_008643A8(FStackInd));
             case FCondComp of
               0: Result := BV = Byte(FValBool);
               1: Result := BV >= Byte(FValBool);
@@ -4199,20 +4199,20 @@ begin
       rbmToDirection:
         V20 := FTargetDir;
       rbmToPosition:
-        V20 := Sub_00510528(OwnerBaseSceneObject.Sub_004CA4F8(FTargetPos), AffineVectorFromVector(NullHmgPoint));
+        V20 := Sub_00510528(OwnerBaseSceneObject.Sub_004CA4F8(FTargetPos), NullVector);
       rbmTargetObject:
         begin
           if FTargetObject = nil then Exit;
           V20 := Sub_00510528(AffineVectorFromVector(OwnerBaseSceneObject.Sub_004CA4D8(FTargetObject.Sub_004CA428)),
-            AffineVectorFromVector(NullHmgPoint));
+            NullVector);
         end;
     else
       Exit;
     end;
     if FMode <> rbmToDirection then
     begin
-      V10 := Sub_004A572C(NullHmgPoint, FUpVector);
-      Sub_004A7C6C(V20, FUpVector, V10, V20);
+      V10 := Sub_004A572C(NullVector, FUpVector);
+      Sub_004A7C6C(V20, FUpVector, V10, @V20);
       SC := VectorNorm3(V20);
       if SC < 0.0001 then Exit;
       ScaleVectorScalar(V20, 1 / SC);
@@ -4519,11 +4519,11 @@ end;
 procedure TXRotationBehaviour.Sub_004CC790(const AName: string; AValue: PtrInt);
 begin
   if SameText(AName, 'TargetObj') then
-    FTargetObject := TXGameObject(Sub_00706090(Sub_00705944, AValue))
+    FTargetObject := TXGameObject(Sub_00705944.Sub_00706090(TObject(AValue)))
   else
   begin
     if not SameText('ReachedObj', AName) then Exit;
-    FReachedObject := TXGameObject(Sub_00706090(Sub_00705944, AValue));
+    FReachedObject := TXGameObject(Sub_00705944.Sub_00706090(TObject(AValue)));
   end;
 end;
 
@@ -6790,7 +6790,7 @@ begin
     end;
   end;
   if Flag then
-    O.CoordinateChanged(O.Position);
+    O.Sub_004CB948(O.Position);
   L24 := Sub_004A69FC(FDeltaTime);
   FDeltaTime := L24;
   FDeltaTime := (L20 - L28) / FProgressDeltaTime + FDeltaTime;
@@ -6882,7 +6882,7 @@ begin
   FLastPosition := AffineVectorFromVector(OwnerBaseSceneObject.Sub_004CA428);
   D := VectorSubtract3(FLastPosition, Old);
   if FOverrideTLFAnimation and (OwnerBaseSceneObject <> nil) and
-    (TXBaseActor(TXGameObject(OwnerBaseSceneObject).FActor.FMasterObject).FField144.Sub_004F8010 > 0) then
+    (TXBaseActor(TXGameObject(OwnerBaseSceneObject).FActor.FMasterObject).FTransformationFrameList.Sub_004F8010 > 0) then
   begin
     O := OwnerBaseSceneObject;
     Master := TXBaseActor(TXGameObject(O).FActor.FMasterObject);
@@ -7620,7 +7620,7 @@ begin
   begin
     C := TXDecalChild(FDecals.List^[I]);
     if C.FDecal <> nil then
-      Writer.WriteString(TXDecal(C.FDecal).FDecalName)
+      Writer.WriteString(TXDecal(C.FDecal).FName)
     else
       Writer.WriteString('');
     Writer.Write(C.FPosition, 12);
@@ -7756,7 +7756,7 @@ begin
     begin
       O := Sub_00629E8C(I);
       if (O <> nil) and (O.FDecal <> nil) and SameText(S1, 'Name') then
-        TXDecal(O.FDecal).FDecalName := AValue;
+        TXDecal(O.FDecal).FName := AValue;
     end;
   end;
 end;
@@ -7834,7 +7834,7 @@ begin
     begin
       O := Sub_00629E8C(I);
       if ((O <> nil) or (O.FDecal <> nil)) and (SameText(A, 'Get') or SameText(A, 'Name')) then
-        Result := TXDecal(O.FDecal).FDecalName;
+        Result := TXDecal(O.FDecal).FName;
     end;
   end;
 end;
@@ -7910,15 +7910,15 @@ begin
           if (D <> nil) and (D.FDecal <> nil) then
           begin
             Dc := TXDecal(D.FDecal);
-            if NameS <> '' then Dc.FDecalName := NameS;
+            if NameS <> '' then Dc.FName := NameS;
             PX := R.Sub_00896B1C('PositionX', D.FPosition[0]);
             PZ := R.Sub_00896B1C('PositionZ', D.FPosition[2]);
             W := R.Sub_00896B1C('Width', Dc.FWidth);
             H := R.Sub_00896B1C('Height', Dc.FHeight);
             TO0 := R.Sub_00896B1C('TexOffset0', Dc.FTexOffset[0]);
             TO1 := R.Sub_00896B1C('TexOffset1', Dc.FTexOffset[1]);
-            SF0 := R.Sub_00896B1C('ScaleFactor0', Dc.FScaleFactor[0]);
-            SF1 := R.Sub_00896B1C('ScaleFactor1', Dc.FScaleFactor[1]);
+            SF0 := R.Sub_00896B1C('ScaleFactor0', Dc.FScale[0]);
+            SF1 := R.Sub_00896B1C('ScaleFactor1', Dc.FScale[1]);
             TS0 := R.Sub_00896B1C('TexScale0', Dc.FTexScale[0]);
             TS1 := R.Sub_00896B1C('TexScale1', Dc.FTexScale[1]);
             RA := R.Sub_00896B1C('TexRollAngle', Dc.GetTexRollAngle);
@@ -7934,8 +7934,8 @@ begin
             if Dc.FHeight <> H then Dc.SetHeight(H);
             if (Dc.FTexOffset[0] <> TO0) or (Dc.FTexOffset[1] <> TO1) then
               Dc.FTexOffset := AffineVectorMake(TO0, TO1, Dc.FTexOffset[2]);
-            if (Dc.FScaleFactor[0] <> SF0) or (Dc.FScaleFactor[1] <> SF1) then
-              Dc.Sub_0080B208(AffineVectorMake(SF0, SF1, Dc.FScaleFactor[2]));
+            if (Dc.FScale[0] <> SF0) or (Dc.FScale[1] <> SF1) then
+              Dc.Sub_0080B208(AffineVectorMake(SF0, SF1, Dc.FScale[2]));
             if (Dc.FTexScale[0] <> TS0) or (Dc.FTexScale[1] <> TS1) then
               Dc.FTexScale := AffineVectorMake(TS0, TS1, Dc.FTexScale[2]);
             if Dc.GetTexRollAngle <> RA then Dc.SetTexRollAngle(RA);
@@ -7977,7 +7977,7 @@ begin
         Child.Sub_00896E90('Get', True);
         Child.Sub_00896E90('New', False);
         if It.FDecal <> nil then
-          Child.Sub_008971C4('Name', TXDecal(It.FDecal).FDecalName)
+          Child.Sub_008971C4('Name', TXDecal(It.FDecal).FName)
         else
           Child.Sub_008971C4('Name', '');
         Child.Sub_0089713C('PositionX', It.FPosition[0]);
@@ -8125,7 +8125,7 @@ begin
   for I := 0 to FDecals.Count - 1 do
   begin
     L2 := Sub_00629E8C(I);
-    if (L2.FDecal <> nil) and SameText(AName, TXDecal(L2.FDecal).FDecalName) then
+    if (L2.FDecal <> nil) and SameText(AName, TXDecal(L2.FDecal).FName) then
     begin
       Result := I;
       Break;
@@ -8260,7 +8260,7 @@ begin
   FDelayTime := FDelayTime - S0;
   if FDelayTime > 0 then Exit;
   if GProject <> nil then
-    TXProject(GProject).GetSpacePartition.Sub_00828728(OwnerBaseSceneObject);
+    TXProject(GProject).GetSpacePartition.QueueFree(OwnerBaseSceneObject);
   Free;
 end;
 
@@ -8297,7 +8297,7 @@ begin
     else if E.FObject is TXDecal then
     begin
       Writer.WriteInteger(1);
-      Writer.WriteString(TXDecal(E.FObject).FDecalName);
+      Writer.WriteString(TXDecal(E.FObject).FName);
     end
     else
       Writer.WriteInteger(-1);
@@ -8657,7 +8657,7 @@ begin
             else if It.FObject is TXDecal then
             begin
               N.Sub_008971C4('ClassName', It.FObject.ClassName);
-              N.Sub_008971C4('Name', TXDecal(It.FObject).FDecalName);
+              N.Sub_008971C4('Name', TXDecal(It.FObject).FName);
             end;
             N.Sub_0089713C('Delay', It.FDelay);
           end;
@@ -8681,7 +8681,7 @@ begin
     if R.FDelay <= 0 then
     begin
       if (GProject <> nil) and (R.FObject <> nil) and (R.FObject <> nil) then
-        TXProject(GProject).GetSpacePartition.Sub_00828728(R.FObject);
+        TXProject(GProject).GetSpacePartition.QueueFree(R.FObject);
       Sub_0062B620(I);
     end;
   end;

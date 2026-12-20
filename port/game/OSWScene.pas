@@ -61,6 +61,7 @@ type
     procedure WriteToFiler(Writer: TWriter); override;                           { slot 4 }
     procedure ReadFromFiler(Reader: TReader); override;                          { slot 5 }
     function Sub_004CC5C8: TOSWBaseSceneObject;                                  { OwnerBaseSceneObject }
+    property OwnerBaseSceneObject: TOSWBaseSceneObject read Sub_004CC5C8;        { f5: name used by XBehaviours }
     function Sub_004CC5D8: Boolean;                                              { OwnerBaseSceneVisible }
     procedure Sub_004CC5F8(const ProgressTime: TProgressTimes); virtual;         { 13 DoProgress }
     procedure Sub_004CC784(const AName: AnsiString; Value: Boolean); virtual;    { 14 SetBoolProperty }

@@ -351,12 +351,12 @@ end;
 
 function Project: TXProject; inline;
 begin
-  Result := TXProject(Script.FProject);
+  Result := Script.F4C;
 end;
 
 function Players: TXPlayers; inline;
 begin
-  Result := Script.Sub_00705DBC;
+  Result := TXPlayers(Script.Sub_00705DBC);
 end;
 
 function GameManager: TXGameManager; inline;
@@ -371,17 +371,17 @@ end;
 
 function PlayerOf(Handle: Integer): TXPlayer; inline;
 begin
-  Result := Script.Sub_00706180(Handle);
+  Result := TXPlayer(Script.Sub_00706180(TObject(PtrInt(Handle))));
 end;
 
 function GroupOf(Handle: Integer): TXGroup; inline;
 begin
-  Result := Script.Sub_007060D8(Handle);
+  Result := TXGroup(Script.Sub_007060D8(Handle));
 end;
 
 function GameObjectOf(Handle: Integer): TXGameObject; inline;
 begin
-  Result := Script.Sub_00706090(Handle);
+  Result := TXGameObject(Script.Sub_00706090(TObject(PtrInt(Handle))));
 end;
 
 { The formation logics of TXPlayers (fields 0x4C..0x68, 0x70, 0x74) addressed by the ProcessPlayerSLogicFrm*
@@ -432,315 +432,315 @@ end;
 { 0x0068B7D8 }
 function RegisterUnit(AUnit: TDSUnit): Boolean;
 begin
-  AUnit.CreateFunction(' function GetPlayerEnabled(const playername: String): Boolean', @DScriptGetPlayerEnabled);
-  AUnit.CreateFunction('procedure SetPlayerEnabled(const playername: String; enabled: Boolean)', @DScriptSetPlayerEnabled);
-  AUnit.CreateFunction(' function GetPlayerStatic(const playername: String): Boolean', @DScriptGetPlayerStatic);
-  AUnit.CreateFunction('procedure SetPlayerStatic(const playername: String; Static: Boolean)', @DScriptSetPlayerStatic);
-  AUnit.CreateFunction('procedure SetPlayerValueByHandle(plhandle: Integer; const key: String; const value: String)', @DScriptSetPlayerValueByHandle);
-  AUnit.CreateFunction(' function GetPlayerValueByHandle(plhandle: Integer; const key: String): String', @DScriptGetPlayerValueByHandle);
-  AUnit.CreateFunction('procedure SetPlayerIntValueByHandle(plhandle: Integer; const key: String; value: Integer)', @DScriptSetPlayerIntValueByHandle);
-  AUnit.CreateFunction(' function GetPlayerIntValueByHandle(plhandle: Integer; const key: String): Integer', @DScriptGetPlayerIntValueByHandle);
-  AUnit.CreateFunction('procedure SetPlayerFloatValueByHandle(plhandle: Integer; const key: String; value: Float)', @DScriptSetPlayerFloatValueByHandle);
-  AUnit.CreateFunction(' function GetPlayerFloatValueByHandle(plhandle: Integer; const key: String): Float', @DScriptGetPlayerFloatValueByHandle);
-  AUnit.CreateFunction(' function GetPlayerBoolValueByHandle(plhandle: Integer; const key: String): Boolean', @DScriptGetPlayerBoolValueByHandle);
-  AUnit.CreateFunction('procedure SetPlayerBoolValueByHandle(plhandle: Integer; const key: String; value: Boolean)', @DScriptSetPlayerBoolValueByHandle);
-  AUnit.CreateFunction('procedure SetPlayerValueIndByHandle(plhandle: Integer; index: Integer; const value: String)', @DScriptSetPlayerValueIndByHandle);
-  AUnit.CreateFunction(' function GetPlayerValueIndByHandle(plhandle: Integer; index: Integer): String', @DScriptGetPlayerValueIndByHandle);
-  AUnit.CreateFunction(' function GetPlayerIntValueIndByHandle(plhandle: Integer; index: Integer): Integer', @DScriptGetPlayerIntValueIndByHandle);
-  AUnit.CreateFunction('procedure SetPlayerIntValueIndByHandle(plhandle: Integer; index: Integer; value: Integer)', @DScriptSetPlayerIntValueIndByHandle);
-  AUnit.CreateFunction(' function GetPlayerFloatValueIndByHandle(plhandle: Integer; index: Integer): Float', @DScriptGetPlayerFloatValueIndByHandle);
-  AUnit.CreateFunction('procedure SetPlayerFloatValueIndByHandle(plhandle: Integer; index: Integer; value: Float)', @DScriptSetPlayerFloatValueIndByHandle);
-  AUnit.CreateFunction(' function GetPlayerBoolValueIndByHandle(plhandle: Integer; index: Integer): Boolean', @DScriptGetPlayerBoolValueIndByHandle);
-  AUnit.CreateFunction('procedure SetPlayerBoolValueIndByHandle(plhandle: Integer; index: Integer; value: Boolean)', @DScriptSetPlayerBoolValueIndByHandle);
-  AUnit.CreateFunction('procedure PlayerExecuteStateByHandle(plhandle: Integer; const state: String)', @DScriptPlayerExecuteStateByHandle);
-  AUnit.CreateFunction(' function GetPlayerControlMode(const playername: String): String', @DScriptGetPlayerControlMode);
-  AUnit.CreateFunction('procedure SetPlayerControlMode(const playername: String; const controlmode: String)', @DScriptSetPlayerControlMode);
-  AUnit.CreateFunction(' function GetPlayerControlModeByHandle(plhandle: Integer): String', @DScriptGetPlayerControlModeByHandle);
-  AUnit.CreateFunction('procedure SetPlayerControlModeByHandle(plhandle: Integer; const controlmode: String)', @DScriptSetPlayerControlModeByHandle);
-  AUnit.CreateFunction(' function GetPlayerControlModeIntByHandle(plhandle: Integer): Integer', @DScriptGetPlayerControlModeIntByHandle);
-  AUnit.CreateFunction('procedure SetPlayerControlModeIntByHandle(plhandle: Integer; controlmode: Integer)', @DScriptSetPlayerControlModeIntByHandle);
-  AUnit.CreateFunction('procedure PlayerGameObjectsSwitchToState(const playername: String; const statename: String)', @DScriptPlayerGameObjectsSwitchToState);
-  AUnit.CreateFunction('procedure PlayerGameObjectByBaseNameSwitchToState(const playername: String; const basename: String; const statename: String)', @DScriptPlayerGameObjectByBaseNameSwitchToState);
-  AUnit.CreateFunction(' function GetPlayerCountOfGameObjects(const playername: String): Integer', @DScriptGetPlayerCountOfGameObjects);
-  AUnit.CreateFunction(' function CreatePlayerGameObject(const playername: String; const racename: String; const basename: String; positionx: Float; positiony: Float; positionz: Float): String', @DScriptCreatePlayerGameObject);
-  AUnit.CreateFunction(' function GetPlayerNameByIndex(playerindex: Integer): String', @DScriptGetPlayerNameByIndex);
-  AUnit.CreateFunction('procedure SetPlayerNameByIndex(playerindex: Integer; const newplayername: String)', @DScriptSetPlayerNameByIndex);
-  AUnit.CreateFunction(' function GetPlayerHandleByIndex(playerindex: Integer): Integer', @DScriptGetPlayerHandleByIndex);
-  AUnit.CreateFunction(' function GetPlayerControlModeByIndex(playerindex: Integer): String', @DScriptGetPlayerControlModeByIndex);
-  AUnit.CreateFunction(' function GetCountOfPlayers(): Integer', @DScriptGetCountOfPlayers);
-  AUnit.CreateFunction(' function GetPlayerNameByControlMode(const controlmode: String): String', @DScriptGetPlayerNameByControlMode);
-  AUnit.CreateFunction(' function GetPlayerNameInterfaceIO(): String', @DScriptGetPlayerNameInterfaceIO);
-  AUnit.CreateFunction(' function GetPlayerHandleInterfaceIO(): Integer', @DScriptGetPlayerHandleInterfaceIO);
-  AUnit.CreateFunction(' function GetPlayerIndexInterfaceIO(): Integer', @DScriptGetPlayerIndexInterfaceIO);
-  AUnit.CreateFunction('procedure SetPlayerHandleInterfaceIO(const plhandle: Integer)', @DScriptSetPlayerHandleInterfaceIO);
-  AUnit.CreateFunction(' function CreatePlayer(const playername, racename, controlmode: String): Integer', @DScriptCreatePlayer);
-  AUnit.CreateFunction(' function CreatePlayerFirst(const playername, racename, controlmode: String): Integer', @DScriptCreatePlayerFirst);
-  AUnit.CreateFunction(' function CreatePlayerInsert(const playername, racename, controlmode: String; const index: Integer): Integer', @DScriptCreatePlayerInsert);
-  AUnit.CreateFunction('procedure ExchangePlayerIndex(const index1, index2: Integer)', @DScriptExchangePlayerIndex);
-  AUnit.CreateFunction(' function CreatePlayerGameObject2(const playername: String; const racename: String; const basename: String; const meshname: String; const materialname: String; positionx: Float; positiony: Float; positionz: Float): String', @DScriptCreatePlayerGameObject2);
-  AUnit.CreateFunction('procedure ClearPlayers()', @DScriptClearPlayers);
-  AUnit.CreateFunction(' function GetIsEnemyPlayers(const playername1: String; const playername2: String): Boolean', @DScriptGetIsEnemyPlayers);
-  AUnit.CreateFunction(' function GetIsFriendPlayers(const playername1: String; const playername2: String): Boolean', @DScriptGetIsFriendPlayers);
-  AUnit.CreateFunction(' function GetIsFriendPlayersByHandle(playerhandle1: Integer; playerhandle2: Integer): Boolean', @DScriptGetIsFriendPlayersByHandle);
-  AUnit.CreateFunction(' function GetIsEnemyPlayersByHandle(playerhandle1: Integer; playerhandle2: Integer): Boolean', @DScriptGetIsEnemyPlayersByHandle);
-  AUnit.CreateFunction(' function CreatePlayerGameObjectHandle(const playername: String; const racename: String; const basename: String; positionx: Float; positiony: Float; positionz: Float): Integer', @DScriptCreatePlayerGameObjectHandle);
-  AUnit.CreateFunction(' function CreatePlayerGameObjectHandleByHandle(const playerhandle: Integer; const racename: String; const basename: String; positionx: Float; positiony: Float; positionz: Float): Integer', @DScriptCreatePlayerGameObjectHandleByHandle);
-  AUnit.CreateFunction(' function GetCurrentPlayerName(): String', @DScriptGetCurrentPlayerName);
-  AUnit.CreateFunction(' function GetPlayerCountOfEnemyPlayers(const playername: String): Integer', @DScriptGetPlayerCountOfEnemyPlayers);
-  AUnit.CreateFunction(' function GetPlayerCountOfEnemyPlayersByHandle(playerhandle: Integer): Integer', @DScriptGetPlayerCountOfEnemyPlayersByHandle);
-  AUnit.CreateFunction(' function GetEnemyPlayerNameByIndex(const playername: String; index: Integer): String', @DScriptGetEnemyPlayerNameByIndex);
-  AUnit.CreateFunction(' function GetEnemyPlayerHandleByIndex(playerhandle: Integer; index: Integer): Integer', @DScriptGetEnemyPlayerHandleByIndex);
-  AUnit.CreateFunction(' function GetPlayerCountOfFriendPlayersByHandle(playerhandle: Integer): Integer', @DScriptGetPlayerCountOfFriendPlayersByHandle);
-  AUnit.CreateFunction(' function GetFriendPlayerHandleByIndex(playerhandle: Integer; index: Integer): Integer', @DScriptGetFriendPlayerHandleByIndex);
-  AUnit.CreateFunction(' function GetPlayerHandleByName(const playername: String): Integer', @DScriptGetPlayerHandleByName);
-  AUnit.CreateFunction('procedure SetPlayerStretchBrushRowsCount(plhandle: Integer; count: Integer)', @DScriptSetPlayerStretchBrushRowsCount);
-  AUnit.CreateFunction(' function GetPlayerStretchBrushRowsCount(plhandle: Integer): Integer', @DScriptGetPlayerStretchBrushRowsCount);
-  AUnit.CreateFunction('procedure SetPlayerStretchBrushRowPriority(plhandle: Integer; row: Integer; priority: Integer)', @DScriptSetPlayerStretchBrushRowPriority);
-  AUnit.CreateFunction('procedure AddPlayerStretchBrushGroupHandle(grhandle: Integer)', @DScriptAddPlayerStretchBrushGroupHandle);
-  AUnit.CreateFunction('procedure SetPlayerStretchBrushGroupHandle(grhandle: Integer)', @DScriptSetPlayerStretchBrushGroupHandle);
-  AUnit.CreateFunction('procedure ClearPlayerStretchBrushGroups(plhandle: Integer)', @DScriptClearPlayerStretchBrushGroups);
-  AUnit.CreateFunction('procedure ApplyPlayerStretchBrush(plhandle: Integer)', @DScriptApplyPlayerStretchBrush);
-  AUnit.CreateFunction('procedure ApplyGroupStretchBrush(grhandle: Integer)', @DScriptApplyGroupStretchBrush);
-  AUnit.CreateFunction('procedure SetPlayerStretchBrushCompleted(plhandle: Integer; value: Boolean)', @DScriptSetPlayerStretchBrushCompleted);
-  AUnit.CreateFunction('procedure PlayerStretchBrushRayTrace(plhandle: Integer)', @DScriptPlayerStretchBrushRayTrace);
-  AUnit.CreateFunction(' function GetPlayerStretchBrushGroupHandleByIndex(plhandle: Integer; index: Integer): Integer', @DScriptGetPlayerStretchBrushGroupHandleByIndex);
-  AUnit.CreateFunction(' function GetPlayerStretchBrushCompleted(plhandle: Integer): Boolean', @DScriptGetPlayerStretchBrushCompleted);
-  AUnit.CreateFunction(' function GetPlayerStretchBrushGroupsCount(plhandle: Integer): Integer', @DScriptGetPlayerStretchBrushGroupsCount);
-  AUnit.CreateFunction(' function GetPlayerStretchBrushGroupCols(grhandle: Integer): Integer', @DScriptGetPlayerStretchBrushGroupCols);
-  AUnit.CreateFunction(' function GetPlayerStretchBrushGroupRows(grhandle: Integer): Integer', @DScriptGetPlayerStretchBrushGroupRows);
-  AUnit.CreateFunction(' function GetPlayerStretchBrushGroupTargetAngle(grhandle: Integer): Float', @DScriptGetPlayerStretchBrushGroupTargetAngle);
-  AUnit.CreateFunction(' function GetPlayerStretchBrushGroupTargetPositionX(grhandle: Integer): Float', @DScriptGetPlayerStretchBrushGroupTargetPositionX);
-  AUnit.CreateFunction(' function GetPlayerStretchBrushGroupTargetPositionY(grhandle: Integer): Float', @DScriptGetPlayerStretchBrushGroupTargetPositionY);
-  AUnit.CreateFunction(' function GetPlayerStretchBrushGroupWallMode(grhandle: Integer): Boolean', @DScriptGetPlayerStretchBrushGroupWallMode);
-  AUnit.CreateFunction('procedure SetPlayerStretchBrushGroupCols(grhandle: Integer; cols: Integer)', @DScriptSetPlayerStretchBrushGroupCols);
-  AUnit.CreateFunction('procedure SetPlayerStretchBrushGroupTargetAngle(grhandle: Integer; angle: Float)', @DScriptSetPlayerStretchBrushGroupTargetAngle);
-  AUnit.CreateFunction('procedure SetPlayerStretchBrushGroupTargetPosition(grhandle: Integer; x: Float; z: Float)', @DScriptSetPlayerStretchBrushGroupTargetPosition);
-  AUnit.CreateFunction('procedure SetPlayerStretchBrushGroupWallMode(grhandle: Integer; aval: Boolean)', @DScriptSetPlayerStretchBrushGroupWallMode);
-  AUnit.CreateFunction('procedure SetPlayerStretchBrushAdditiveMode(plhandle: Integer; aval: Boolean)', @DScriptSetPlayerStretchBrushAdditiveMode);
-  AUnit.CreateFunction(' function GetPlayerStretchBrushAdditiveMode(plhandle: Integer): Boolean', @DScriptGetPlayerStretchBrushAdditiveMode);
-  AUnit.CreateFunction(' function ProcessPlayerSLogicFrmClassicDefence(plhandle: Integer; posx: Float; posy: Float; usedirection: Boolean; dirx: Float; diry: Float): Boolean', @DScriptProcessPlayerSLogicFrmClassicDefence);
-  AUnit.CreateFunction(' function ProcessPlayerSLogicFrmClassicAttack(plhandle: Integer; posx: Float; posy: Float; usedirection: Boolean; dirx: Float; diry: Float): Boolean', @DScriptProcessPlayerSLogicFrmClassicAttack);
-  AUnit.CreateFunction(' function ProcessPlayerSLogicFrmDeepDefence(plhandle: Integer; posx: Float; posy: Float; usedirection: Boolean; dirx: Float; diry: Float): Boolean', @DScriptProcessPlayerSLogicFrmDeepDefence);
-  AUnit.CreateFunction(' function ProcessPlayerSLogicFrmDeepAttack(plhandle: Integer; posx: Float; posy: Float; usedirection: Boolean; dirx: Float; diry: Float): Boolean', @DScriptProcessPlayerSLogicFrmDeepAttack);
-  AUnit.CreateFunction(' function ProcessPlayerSLogicFrmRightFlankDefence(plhandle: Integer; posx: Float; posy: Float; usedirection: Boolean; dirx: Float; diry: Float): Boolean', @DScriptProcessPlayerSLogicFrmRightFlankDefence);
-  AUnit.CreateFunction(' function ProcessPlayerSLogicFrmRightFlankAttack(plhandle: Integer; posx: Float; posy: Float; usedirection: Boolean; dirx: Float; diry: Float): Boolean', @DScriptProcessPlayerSLogicFrmRightFlankAttack);
-  AUnit.CreateFunction(' function ProcessPlayerSLogicFrmLeftFlankDefence(plhandle: Integer; posx: Float; posy: Float; usedirection: Boolean; dirx: Float; diry: Float): Boolean', @DScriptProcessPlayerSLogicFrmLeftFlankDefence);
-  AUnit.CreateFunction(' function ProcessPlayerSLogicFrmLeftFlankAttack(plhandle: Integer; posx: Float; posy: Float; usedirection: Boolean; dirx: Float; diry: Float): Boolean', @DScriptProcessPlayerSLogicFrmLeftFlankAttack);
-  AUnit.CreateFunction(' function ProcessPlayerSLogicFrmLine(plhandle: Integer; posx: Float; posy: Float; usedirection: Boolean; dirx: Float; diry: Float): Boolean', @DScriptProcessPlayerSLogicFrmLine);
-  AUnit.CreateFunction(' function ProcessPlayerSLogicFrmPoint(plhandle: Integer; posx: Float; posy: Float; usedirection: Boolean; dirx: Float; diry: Float): Boolean', @DScriptProcessPlayerSLogicFrmPoint);
-  AUnit.CreateFunction(' function ProcessPlayerSLogicFrmPointDot(plhandle: Integer; posx: Float; posy: Float): Boolean', @DScriptProcessPlayerSLogicFrmPointDot);
-  AUnit.CreateFunction(' function ProcessPlayerSLogicFrmAntiCover(plhandle: Integer): Boolean', @DScriptProcessPlayerSLogicFrmAntiCover);
-  AUnit.CreateFunction(' function ProcessPlayerStretchBrushLogicLines(plhandle: Integer; fromx: Float; fromy: Float; tox: Float; toy: Float): Boolean', @DScriptProcessPlayerStretchBrushLogicLines);
-  AUnit.CreateFunction('procedure ProcessPlayerSLogicFrmRotate(plhandle: Integer; posx: Float; posy: Float; dirx: Float; diry: Float; changepos: Boolean)', @DScriptProcessPlayerSLogicFrmRotate);
-  AUnit.CreateFunction('procedure SetPlayersStretchBrushesMinDistance(mindistance: Float)', @DScriptSetPlayersStretchBrushesMinDistance);
-  AUnit.CreateFunction('procedure PlayerCastCubes2d6ByHandle(playerhandle: Integer)', @DScriptPlayerCastCubes2d6ByHandle);
-  AUnit.CreateFunction(' function GetPlayerFirstCubeByHandle(playerhandle: Integer): Integer', @DScriptGetPlayerFirstCubeByHandle);
-  AUnit.CreateFunction(' function GetPlayerSecondCubeByHandle(playerhandle: Integer): Integer', @DScriptGetPlayerSecondCubeByHandle);
-  AUnit.CreateFunction(' function GetPlayerCubeRandomValue(playerhandle: Integer): Float', @DScriptGetPlayerCubeRandomValue);
-  AUnit.CreateFunction(' function GetPlayerGameObjectsCountByHandle(playerhandle: Integer): Integer', @DScriptGetPlayerGameObjectsCountByHandle);
-  AUnit.CreateFunction(' function GetPlayerNameByHandle(plhandle: Integer): String', @DScriptGetPlayerNameByHandle);
-  AUnit.CreateFunction(' function GetPlayerIndexByHandle(plhandle: Integer): Integer', @DScriptGetPlayerIndexByHandle);
-  AUnit.CreateFunction('procedure PlayerCalcGroupsInArmiesByHandle(plhandle: Integer; enemyarmies: Boolean)', @DScriptPlayerCalcGroupsInArmiesByHandle);
-  AUnit.CreateFunction('procedure PlayerCalcRectanglesInArmiesByHandle(plhandle: Integer; enemyarmies: Boolean)', @DScriptPlayerCalcRectanglesInArmiesByHandle);
-  AUnit.CreateFunction('procedure PlayerCalcRectangleInArmyByHandle(plhandle: Integer; armyindex: Integer; enemyarmy: Boolean)', @DScriptPlayerCalcRectangleInArmyByHandle);
-  AUnit.CreateFunction('procedure PlayerCalcRectanglesInArmiesExtByHandle(plhandle: Integer; enemyarmies: Boolean; usedirection: Boolean)', @DScriptPlayerCalcRectanglesInArmiesExtByHandle);
-  AUnit.CreateFunction('procedure PlayerCalcRectangleInArmyExtByHandle(plhandle: Integer; armyindex: Integer; enemyarmy: Boolean; usedirection: Boolean)', @DScriptPlayerCalcRectangleInArmyExtByHandle);
-  AUnit.CreateFunction(' function GetPlayerArmyDistanceByHandle(plhandle: Integer; armyindex: Integer; toplhandle: Integer; toarmyindex: Integer): Float', @DScriptGetPlayerArmyDistanceByHandle);
-  AUnit.CreateFunction(' function GetPlayerArmyRelativeQuarterByHandle(plhandle: Integer; armyindex: Integer; toplhandle: Integer; toarmyindex: Integer; fov: Float): Integer', @DScriptGetPlayerArmyRelativeQuarterByHandle);
-  AUnit.CreateFunction(' function GetPlayerArmyRelativeQuarterToGroupByHandle(plhandle: Integer; armyindex: Integer; togrhandle: Integer; fov: Float; enemyarmy: Boolean): Integer', @DScriptGetPlayerArmyRelativeQuarterToGroupByHandle);
-  AUnit.CreateFunction(' function GetPlayerArmyIndexOfNameByHandle(plhandle: Integer; const name: String; enemyarmy: Boolean): Integer', @DScriptGetPlayerArmyIndexOfNameByHandle);
-  AUnit.CreateFunction(' function GetPlayerArmyNameOfIndex(plhandle, armyindex: Integer; enemyarmy: Boolean): String', @DScriptGetPlayerArmyNameOfIndex);
-  AUnit.CreateFunction(' function GetPlayerArmiesCountByHandle(plhandle: Integer; enemyarmies: Boolean): Integer', @DScriptGetPlayerArmiesCountByHandle);
-  AUnit.CreateFunction(' function GetPlayerGroupsCountInArmyByHandle(plhandle: Integer; armyindex: Integer; enemyarmy: Boolean): Integer', @DScriptGetPlayerGroupsCountInArmyByHandle);
-  AUnit.CreateFunction(' function GetPlayerGRHandleInArmyByHandle(plhandle: Integer; armyindex: Integer; groupindex: Integer; enemyarmy: Boolean): Integer', @DScriptGetPlayerGRHandleInArmyByHandle);
-  AUnit.CreateFunction('procedure PlayerRemoveGroupFromArmyByHandle(plhandle: Integer; armyindex: Integer; groupindex: Integer; enemyarmy: Boolean)', @DScriptPlayerRemoveGroupFromArmyByHandle);
-  AUnit.CreateFunction('procedure GetPlayerArmyDirectionToArmyByHandle(plhandle: Integer; armyindex: Integer; toplhandle: Integer; toarmyindex: Integer; var dirx: Float; var diry: Float; var angle: Float)', @DScriptGetPlayerArmyDirectionToArmyByHandle);
-  AUnit.CreateFunction('procedure GetPlayerArmyDirectionToGroupByHandle(plhandle: Integer; armyindex: Integer; togrhandle: Integer; enemyarmy: Boolean; var dirx: Float; var diry: Float; var angle: Float)', @DScriptGetPlayerArmyDirectionToGroupByHandle);
-  AUnit.CreateFunction('procedure GetPlayerArmyPositionByHandle(plhandle: Integer; armyindex: Integer; enemyarmy: Boolean; var posx: Float; var posy: Float)', @DScriptGetPlayerArmyPositionByHandle);
-  AUnit.CreateFunction(' function GetPlayerArmyWidthByHandle(plhandle: Integer; armyindex: Integer; enemyarmy: Boolean): Float', @DScriptGetPlayerArmyWidthByHandle);
-  AUnit.CreateFunction(' function GetPlayerArmyHeightByHandle(plhandle: Integer; armyindex: Integer; enemyarmy: Boolean): Float', @DScriptGetPlayerArmyHeightByHandle);
-  AUnit.CreateFunction('procedure GetPlayerArmyDirectionByHandle(plhandle: Integer; armyindex: Integer; enemyarmy: Boolean; var dirx: Float; var diry: Float)', @DScriptGetPlayerArmyDirectionByHandle);
-  AUnit.CreateFunction(' function GetPlayerArmyValueByHandle(plhandle: Integer; armyindex: Integer; enemyarmy: Boolean; const name: String): String', @DScriptGetPlayerArmyValueByHandle);
-  AUnit.CreateFunction('procedure SetPlayerArmyValueByHandle(plhandle: Integer; armyindex: Integer; enemyarmy: Boolean; const name: String; const value: String)', @DScriptSetPlayerArmyValueByHandle);
-  AUnit.CreateFunction(' function GetPlayerArmyIntValueByHandle(plhandle: Integer; armyindex: Integer; enemyarmy: Boolean; const name: String): Integer', @DScriptGetPlayerArmyIntValueByHandle);
-  AUnit.CreateFunction('procedure SetPlayerArmyIntValueByHandle(plhandle: Integer; armyindex: Integer; enemyarmy: Boolean; const name: String; value: Integer)', @DScriptSetPlayerArmyIntValueByHandle);
-  AUnit.CreateFunction(' function GetPlayerArmyFloatValueByHandle(plhandle: Integer; armyindex: Integer; enemyarmy: Boolean; const name: String): Float', @DScriptGetPlayerArmyFloatValueByHandle);
-  AUnit.CreateFunction('procedure SetPlayerArmyFloatValueByHandle(plhandle: Integer; armyindex: Integer; enemyarmy: Boolean; const name: String; value: Float)', @DScriptSetPlayerArmyFloatValueByHandle);
-  AUnit.CreateFunction('procedure SetPlayerArmyValueIndByHandle(plhandle: Integer; armyindex: Integer; enemyarmy: Boolean; index: Integer; const value: String)', @DScriptSetPlayerArmyValueIndByHandle);
-  AUnit.CreateFunction(' function GetPlayerArmyValueIndByHandle(plhandle: Integer; armyindex: Integer; enemyarmy: Boolean; index: Integer): String', @DScriptGetPlayerArmyValueIndByHandle);
-  AUnit.CreateFunction(' function GetPlayerArmyIntValueIndByHandle(plhandle: Integer; armyindex: Integer; enemyarmy: Boolean; index: Integer): Integer', @DScriptGetPlayerArmyIntValueIndByHandle);
-  AUnit.CreateFunction('procedure SetPlayerArmyIntValueIndByHandle(plhandle: Integer; armyindex: Integer; enemyarmy: Boolean; index: Integer; value: Integer)', @DScriptSetPlayerArmyIntValueIndByHandle);
-  AUnit.CreateFunction(' function GetPlayerArmyFloatValueIndByHandle(plhandle: Integer; armyindex: Integer; enemyarmy: Boolean; index: Integer): Float', @DScriptGetPlayerArmyFloatValueIndByHandle);
-  AUnit.CreateFunction('procedure SetPlayerArmyFloatValueIndByHandle(plhandle: Integer; armyindex: Integer; enemyarmy: Boolean; index: Integer; value: Float)', @DScriptSetPlayerArmyFloatValueIndByHandle);
-  AUnit.CreateFunction(' function GetPlayerArmyDirectPathToArmy(plhandle: Integer; armyindex: Integer; toplhandle: Integer; toarmyindex: Integer): Boolean', @DScriptGetPlayerArmyDirectPathToArmy);
-  AUnit.CreateFunction(' function GetPlayerCurrentPlHandle(): Integer', @DScriptGetPlayerCurrentPlHandle);
-  AUnit.CreateFunction(' function GetPlayersInitialArmyDist(): Float', @DScriptGetPlayersInitialArmyDist);
-  AUnit.CreateFunction('procedure SetPlayersInitialArmyDist(value: Float)', @DScriptSetPlayersInitialArmyDist);
-  AUnit.CreateFunction(' function GetPlayersDistKoef(): Float', @DScriptGetPlayersDistKoef);
-  AUnit.CreateFunction('procedure SetPlayersDistKoef(value: Float)', @DScriptSetPlayersDistKoef);
-  AUnit.CreateFunction(' function GetPlayerGrHandle(const playername: String; const groupname: String): Integer', @DScriptGetPlayerGrHandle);
-  AUnit.CreateFunction(' function GetPlayerGrHandleByHandle(const playerhandle: Integer; const groupname: String): Integer', @DScriptGetPlayerGrHandleByHandle);
-  AUnit.CreateFunction('procedure PlayerSaveCurrentArmiesRectanglesByHandle(plhandle: Integer; enemyarmies: Boolean)', @DScriptPlayerSaveCurrentArmiesRectanglesByHandle);
-  AUnit.CreateFunction(' function GetPlayerArmiesCalcNeededByHandle(plhandle: Integer; enemyarmies: Boolean): Boolean', @DScriptGetPlayerArmiesCalcNeededByHandle);
-  AUnit.CreateFunction(' function GetPlayerArmyFrontCenterDistToArmyByHandle(plhandle: Integer; armyindex: Integer; toplhandle: Integer; toarmyindex: Integer): Float', @DScriptGetPlayerArmyFrontCenterDistToArmyByHandle);
-  AUnit.CreateFunction('procedure GetPlayerArmyFrontCenterByHandle(plhandle: Integer; armyindex: Integer; enemyarmy: Boolean; var posx: Float; var posz: Float)', @DScriptGetPlayerArmyFrontCenterByHandle);
-  AUnit.CreateFunction('procedure GetPlayerArmyFrontCenterDirToArmyByHandle(plhandle: Integer; armyindex: Integer; toplhandle: Integer; toarmyindex: Integer; var dirx: Float; var diry: Float; var angle: Float)', @DScriptGetPlayerArmyFrontCenterDirToArmyByHandle);
-  AUnit.CreateFunction('procedure PlayerRemoveArmyByHandle(plhandle: Integer; armyindex: Integer; enemyarmy: Boolean)', @DScriptPlayerRemoveArmyByHandle);
-  AUnit.CreateFunction(' function PlayerAddArmyByHandle(plhandle: Integer; enemyarmy: Boolean): integer', @DScriptPlayerAddArmyByHandle);
-  AUnit.CreateFunction(' function PlayerAddGroupToArmyByHandle(plhandle: Integer; armyindex: Integer; enemyarmy: Boolean; grouphandle: integer): integer', @DScriptPlayerAddGroupToArmyByHandle);
-  AUnit.CreateFunction('procedure PlayerArmySetNameByHandle(plhandle: Integer; armyindex: Integer; enemyarmy: Boolean; name: string)', @DScriptPlayerArmySetNameByHandle);
-  AUnit.CreateFunction('procedure GetPlayerArmyDistAndDirToArmyByHandle(plhandle: Integer; armyindex: Integer; toplhandle: Integer; toarmyindex: Integer; var dist: Float; var dirx: Float; var diry: Float)', @DScriptGetPlayerArmyDistAndDirToArmyByHandle);
-  AUnit.CreateFunction(' function GetPlayerArmyDistToEnemyArmyByHandle(plhandle: Integer; armyindex: Integer; enemyarmyindex: Integer): Float', @DScriptGetPlayerArmyDistToEnemyArmyByHandle);
-  AUnit.CreateFunction(' function GetPlayerArmyRelativeQuarterToEnemyArmyByHandle(plhandle: Integer; armyindex: Integer; enemyarmyindex: Integer; fov: Float): Integer', @DScriptGetPlayerArmyRelativeQuarterToEnemyArmyByHandle);
-  AUnit.CreateFunction('procedure GetPlayerArmyDirectionToEnemyArmyByHandle(plhandle: Integer; armyindex: Integer; enemyarmyindex: Integer; var dirx: Float; var diry: Float; var angle: Float)', @DScriptGetPlayerArmyDirectionToEnemyArmyByHandle);
-  AUnit.CreateFunction(' function GetPlayerArmyDirectPathToEnemyArmy(plhandle: Integer; armyindex: Integer; enemyarmyindex: Integer): Boolean', @DScriptGetPlayerArmyDirectPathToEnemyArmy);
-  AUnit.CreateFunction(' function GetPlayerArmyFrontCenterDistToEnemyArmyByHandle(plhandle: Integer; armyindex: Integer; enemyarmyindex: Integer): Float', @DScriptGetPlayerArmyFrontCenterDistToEnemyArmyByHandle);
-  AUnit.CreateFunction('procedure GetPlayerArmyFrontCenterDirToEnemyArmyByHandle(plhandle: Integer; armyindex: Integer; enemyarmyindex: Integer; var dirx: Float; var diry: Float; var angle: Float)', @DScriptGetPlayerArmyFrontCenterDirToEnemyArmyByHandle);
-  AUnit.CreateFunction('procedure GetPlayerArmyDistAndDirToEnemyArmyByHandle(plhandle: Integer; armyindex: Integer; enemyarmyindex: Integer; var dist: Float; var dirx: Float; var diry: Float)', @DScriptGetPlayerArmyDistAndDirToEnemyArmyByHandle);
-  AUnit.CreateFunction('procedure SetPlayerArmyStretchPosByHandle(plhandle: Integer; armyindex: Integer; enemyarmy: Boolean; posx: Float; posz: Float)', @DScriptSetPlayerArmyStretchPosByHandle);
-  AUnit.CreateFunction('procedure GetPlayerArmyStretchPosByHandle(plhandle: Integer; armyindex: Integer; enemyarmy: Boolean; var posx: Float; var posz: Float)', @DScriptGetPlayerArmyStretchPosByHandle);
-  AUnit.CreateFunction('procedure GetPlayerArmyStretchPosDistAndDirToArmy(plhandle: Integer; armyindex: Integer; toplhandle: Integer; toarmyindex: Integer; dist: Float; dirx: Float; diry: Float)', @DScriptGetPlayerArmyStretchPosDistAndDirToArmy);
-  AUnit.CreateFunction('procedure GetPlayerArmyStretchPosDistAndDirToEnemyArmy(plhandle: Integer; armyindex: Integer; enemyarmyindex: Integer; var dist: Float; var dirx: Float; var diry: Float)', @DScriptGetPlayerArmyStretchPosDistAndDirToEnemyArmy);
-  AUnit.CreateFunction(' function PlayerArmyCheckLineToEnemyArmy(plhandle: Integer; armyindex: Integer; enemyarmyindex: Integer): boolean', @DScriptPlayerArmyCheckLineToEnemyArmy);
-  AUnit.CreateFunction(' function PlayerArmyCheckLineToPoint(plhandle: Integer; armyindex: Integer; enemyarmy: Boolean; x,y: Float): boolean', @DScriptPlayerArmyCheckLineToPoint);
-  AUnit.CreateFunction(' function PlayerArmyCheckLinePointToPoint(plhandle: Integer; armyindex: Integer; enemyarmy: Boolean; x1,y1, x2,y2: Float): boolean', @DScriptPlayerArmyCheckLinePointToPoint);
-  AUnit.CreateFunction(' function PlayerArmyTestLineToEnemyArmy(plhandle: Integer; armyindex: Integer; enemyarmyindex: Integer; var resx, resy: Float): boolean', @DScriptPlayerArmyTestLineToEnemyArmy);
-  AUnit.CreateFunction(' function PlayerArmyTestLineToPoint(plhandle: Integer; armyindex: Integer; x, y: Float; var resx, resy: Float): boolean', @DScriptPlayerArmyTestLineToPoint);
-  AUnit.CreateFunction(' function PlayerArmyGroupSideLeftRight(plhandle: Integer; armyindex: Integer; enemyarmy: Boolean; groupindex: integer): integer', @DScriptPlayerArmyGroupSideLeftRight);
-  AUnit.CreateFunction(' function GetPlayersLogicPointMaxDistance: Float', @DScriptGetPlayersLogicPointMaxDistance);
-  AUnit.CreateFunction('procedure SetPlayersLogicPointMaxDistance(amaxdistance: Float)', @DScriptSetPlayersLogicPointMaxDistance);
-  AUnit.CreateFunction(' function GetPlayersLogicPointMaxAngle: Float', @DScriptGetPlayersLogicPointMaxAngle);
-  AUnit.CreateFunction('procedure SetPlayersLogicPointMaxAngle(amaxangle: Float)', @DScriptSetPlayersLogicPointMaxAngle);
-  AUnit.CreateFunction('procedure DeletePlayerByHandle(plhandle: Integer)', @DScriptDeletePlayerByHandle);
-  AUnit.CreateFunction('procedure AddPlayerEnemyPlayerByHandle(plhandle, enemyplhandle: Integer)', @DScriptAddPlayerEnemyPlayerByHandle);
-  AUnit.CreateFunction('procedure AddPlayerFriendPlayerByHandle(plhandle, friendplhandle: Integer)', @DScriptAddPlayerFriendPlayerByHandle);
-  AUnit.CreateFunction('procedure DeletePlayerEnemyPlayerByHandle(plhandle, enemyplhandle: Integer)', @DScriptDeletePlayerEnemyPlayerByHandle);
-  AUnit.CreateFunction('procedure DeletePlayerFriendPlayerByHandle(plhandle, friendplhandle: Integer)', @DScriptDeletePlayerFriendPlayerByHandle);
-  AUnit.CreateFunction('procedure ClearEnemyPlayersByHandle(plhandle: Integer)', @DScriptClearEnemyPlayersByHandle);
-  AUnit.CreateFunction('procedure ClearFriendPlayersByHandle(plhandle: Integer)', @DScriptClearFriendPlayersByHandle);
-  AUnit.CreateFunction(' function GetPlayerRaceNameByHandle(plhandle: Integer): String', @DScriptGetPlayerRaceNameByHandle);
-  AUnit.CreateFunction(' function GetPlayerRaceTagByHandle(plhandle: Integer): Integer', @DScriptGetPlayerRaceTagByHandle);
-  AUnit.CreateFunction(' function GetPlayerRaceIndexByHandle(plhnd: Integer): Integer', @DScriptGetPlayerRaceIndexByHandle);
-  AUnit.CreateFunction('procedure SetPlayerRaceNameByHandle(const plhnd: Integer; const racename: String)', @DScriptSetPlayerRaceNameByHandle);
-  AUnit.CreateFunction('procedure SetPlayerRaceTagByHandle(const plhnd, racetag: Integer)', @DScriptSetPlayerRaceTagByHandle);
-  AUnit.CreateFunction('procedure SetPlayerRaceIndexByHandle(const plhnd, raceindex: Integer)', @DScriptSetPlayerRaceIndexByHandle);
-  AUnit.CreateFunction(' function GetPlayersGlobalStateMachineEnabled(plhandle: Integer): Boolean', @DScriptGetPlayersGlobalStateMachineEnabled);
-  AUnit.CreateFunction('procedure SetPlayersGlobalStateMachineEnabled(plhandle: Integer; enabled: boolean)', @DScriptSetPlayersGlobalStateMachineEnabled);
-  AUnit.CreateFunction('procedure SetPlayerStretchBrushRestrictMode(plhandle: Integer; value: Boolean)', @DScriptSetPlayerStretchBrushRestrictMode);
-  AUnit.CreateFunction(' function GetPlayerStretchBrushRestrictMode(plhandle: Integer): Boolean', @DScriptGetPlayerStretchBrushRestrictMode);
-  AUnit.CreateFunction('procedure SetPlayerStretchBrushRestrictLTPoint(plhandle: Integer; ltpointx, ltpointy: Float)', @DScriptSetPlayerStretchBrushRestrictLTPoint);
-  AUnit.CreateFunction('procedure SetPlayerStretchBrushRestrictRBPoint(plhandle: Integer; rbpointx, rbpointy: Float)', @DScriptSetPlayerStretchBrushRestrictRBPoint);
-  AUnit.CreateFunction('procedure GetPlayerStretchBrushRestrictLTPoint(plhandle: Integer; var ltpointx: Float; var ltpointy: Float)', @DScriptGetPlayerStretchBrushRestrictLTPoint);
-  AUnit.CreateFunction('procedure GetPlayerStretchBrushRestrictRBPoint(plhandle: Integer; var rbpointx: Float; var rbpointy: Float)', @DScriptGetPlayerStretchBrushRestrictRBPoint);
-  AUnit.CreateFunction(' function GetPlayerArmyDistanceToPointByHandle(plhandle: Integer; armyindex: Integer; px, pz: Float): Float', @DScriptGetPlayerArmyDistanceToPointByHandle);
-  AUnit.CreateFunction(' function GetPlayerEnemyArmyDistanceToPointByHandle(plhandle: Integer; armyindex: Integer; px, pz: Float): Float', @DScriptGetPlayerEnemyArmyDistanceToPointByHandle);
-  AUnit.CreateFunction('procedure PlayerMoveToPlayerByHandle(plhandle, toplhandle: Integer)', @DScriptPlayerMoveToPlayerByHandle);
-  AUnit.CreateFunction(' function GetPlayerArmyValueIndExistedByHandle(plhandle: Integer; armyindex: Integer; enemyarmy: Boolean; index: Integer): Boolean', @DScriptGetPlayerArmyValueIndExistedByHandle);
-  AUnit.CreateFunction(' function GetPlayerArmyValueKeyExistedByHandle(plhandle: Integer; armyindex: Integer; enemyarmy: Boolean; const key: String): Boolean', @DScriptGetPlayerArmyValueKeyExistedByHandle);
-  AUnit.CreateFunction('procedure SetPlayersSLogicFrmPoint(mindistance, maxdistance, maxangle: Float)', @DScriptSetPlayersSLogicFrmPoint);
-  AUnit.CreateFunction('procedure GetPlayersSLogicFrmPoint(var mindistance: Float; var maxdistance: Float; var maxangle: Float)', @DScriptGetPlayersSLogicFrmPoint);
-  AUnit.CreateFunction('procedure SetPlayerStretchBrushUseOffset(plhandle: Integer; useoffset: Boolean; offsetx, offsety, offsetz: Float)', @DScriptSetPlayerStretchBrushUseOffset);
-  AUnit.CreateFunction('procedure GetPlayerStretchBrushUseOffset(plhandle: Integer; var useoffset: Boolean; var offsetx: Float; var offsety: Float; var offsetz: Float)', @DScriptGetPlayerStretchBrushUseOffset);
-  AUnit.CreateFunction(' function GetSLogicFrmMaxWidth: Float', @DScriptGetSLogicFrmMaxWidth);
-  AUnit.CreateFunction('procedure SetAllFormationLogicsMaxWidth(cmaxwidth: Float)', @DScriptSetAllFormationLogicsMaxWidth);
-  AUnit.CreateFunction(' function GetSLogicTestLineDistance(vstartx, vstartz, vdirx, vdirz: Float): Float', @DScriptGetSLogicTestLineDistance);
-  AUnit.CreateFunction('procedure GetCastlePlayerBounds(plhandle: Integer; var minx, maxx, miny, maxy: Float)', @DScriptGetCastlePlayerBounds);
-  AUnit.CreateFunction(' function GetCastlePlayerOuterBarbakanHandle(plhandle: Integer): Integer', @DScriptGetCastlePlayerOuterBarbakanHandle);
-  AUnit.CreateFunction(' function GetPlayerStretchLogicLinesGO(plhandle: Integer): Integer', @DScriptGetPlayerStretchLogicLinesGO);
-  AUnit.CreateFunction('procedure SetPlayerStretchLogicLinesGO(plhandle: Integer; gohandle: Integer)', @DScriptSetPlayerStretchLogicLinesGO);
-  AUnit.CreateFunction(' function GetPlayersStretchLogicLinesWallMode: Boolean', @DScriptGetPlayersStretchLogicLinesWallMode);
-  AUnit.CreateFunction('procedure SetPlayersStretchLogicLinesWallMode(awallmode: Boolean)', @DScriptSetPlayersStretchLogicLinesWallMode);
-  AUnit.CreateFunction(' function GetPlayersStretchTransferDist: Float', @DScriptGetPlayersStretchTransferDist);
-  AUnit.CreateFunction('procedure SetPlayersStretchTransferDist(adist: Float)', @DScriptSetPlayersStretchTransferDist);
-  AUnit.CreateFunction(' function PlayerGetArmySegmentDistanceByHandle(plhandle: Integer; armyindex: Integer; enemyarmy: Boolean; x1, z1, x2, z2: Float): Float', @DScriptPlayerGetArmySegmentDistanceByHandle);
-  AUnit.CreateFunction(' function SLogicFrmPointGetPath(const startx, starty, endx, endy: Float): Boolean', @DScriptSLogicFrmPointGetPath);
-  AUnit.CreateFunction(' function SLogicGetTrackPointsCount: Integer', @DScriptSLogicGetTrackPointsCount);
-  AUnit.CreateFunction('procedure SLogicGetTrackPointByIndex(const ind: Integer; var posx, posy: Float)', @DScriptSLogicGetTrackPointByIndex);
-  AUnit.CreateFunction(' function SLogicFrmRotateGetReactionRadius: Float', @DScriptSLogicFrmRotateGetReactionRadius);
-  AUnit.CreateFunction('procedure SLogicFrmRotateSetReactionRadius(aradius: Float)', @DScriptSLogicFrmRotateSetReactionRadius);
-  AUnit.CreateFunction(' function SLogicFrmRotateGetStretchRadius: Float', @DScriptSLogicFrmRotateGetStretchRadius);
-  AUnit.CreateFunction('procedure SLogicFrmRotateSetStretchRadius(aradius: Float)', @DScriptSLogicFrmRotateSetStretchRadius);
-  AUnit.CreateFunction(' function SLogicFrmRotateGetUseStretchRadius: Boolean', @DScriptSLogicFrmRotateGetUseStretchRadius);
-  AUnit.CreateFunction('procedure SLogicFrmRotateSetUseStretchRadius(avalue: Boolean)', @DScriptSLogicFrmRotateSetUseStretchRadius);
-  AUnit.CreateFunction(' function SLogicFrmRotateGetStretchResult: Integer', @DScriptSLogicFrmRotateGetStretchResult);
-  AUnit.CreateFunction('procedure SLogicFrmRotateGetPosition(var posx: Float; var posy: Float; var posz: Float)', @DScriptSLogicFrmRotateGetPosition);
-  AUnit.CreateFunction(' function SLogicFrmRotateGetAlignPosition: Boolean', @DScriptSLogicFrmRotateGetAlignPosition);
-  AUnit.CreateFunction('procedure SLogicFrmRotateSetAlignPosition(avalue: Boolean)', @DScriptSLogicFrmRotateSetAlignPosition);
-  AUnit.CreateFunction(' function SLogicFrmRotateGetAlignDefDirection: Boolean', @DScriptSLogicFrmRotateGetAlignDefDirection);
-  AUnit.CreateFunction('procedure SLogicFrmRotateSetAlignDefDirection(avalue: Boolean)', @DScriptSLogicFrmRotateSetAlignDefDirection);
-  AUnit.CreateFunction(' function SLogicFrmRotateGetBlockRadius: Float', @DScriptSLogicFrmRotateGetBlockRadius);
-  AUnit.CreateFunction('procedure SLogicFrmRotateSetBlockRadius(aradius: Float)', @DScriptSLogicFrmRotateSetBlockRadius);
-  AUnit.CreateFunction(' function SLogicFrmRotateGetSamplingDirRadius: Float', @DScriptSLogicFrmRotateGetSamplingDirRadius);
-  AUnit.CreateFunction('procedure SLogicFrmRotateSetSamplingDirRadius(aradius: Float)', @DScriptSLogicFrmRotateSetSamplingDirRadius);
-  AUnit.CreateFunction(' function SLogicFrmRotateGetDeltaAngle: Float', @DScriptSLogicFrmRotateGetDeltaAngle);
-  AUnit.CreateFunction('procedure SLogicFrmRotateSetDeltaAngle(angle: Float)', @DScriptSLogicFrmRotateSetDeltaAngle);
-  AUnit.CreateFunction('procedure SLogicFrmRotateGetDirection(var dirx: Float; var diry: Float; var dirz: Float)', @DScriptSLogicFrmRotateGetDirection);
-  AUnit.CreateFunction(' function SLogicFrmRotateGetFindFreePosition: Boolean', @DScriptSLogicFrmRotateGetFindFreePosition);
-  AUnit.CreateFunction('procedure SLogicFrmRotateSetFindFreePosition(avalue: Boolean)', @DScriptSLogicFrmRotateSetFindFreePosition);
-  AUnit.CreateFunction(' function SLogicFrmRotateGetShift: Float', @DScriptSLogicFrmRotateGetShift);
-  AUnit.CreateFunction('procedure SLogicFrmRotateSetShift(avalue: Float)', @DScriptSLogicFrmRotateSetShift);
-  AUnit.CreateFunction(' function SLogicFrmRotateGetRowShift: Float', @DScriptSLogicFrmRotateGetRowShift);
-  AUnit.CreateFunction('procedure SLogicFrmRotateSetRowShift(avalue: Float)', @DScriptSLogicFrmRotateSetRowShift);
-  AUnit.CreateFunction(' function SLogicFrmRotateGetMaxWidth: Float', @DScriptSLogicFrmRotateGetMaxWidth);
-  AUnit.CreateFunction('procedure SLogicFrmRotateSetMaxWidth(avalue: Float)', @DScriptSLogicFrmRotateSetMaxWidth);
-  AUnit.CreateFunction(' function SLogicFrmRotateGetMaxGroupsDist: Float', @DScriptSLogicFrmRotateGetMaxGroupsDist);
-  AUnit.CreateFunction('procedure SLogicFrmRotateSetMaxGroupsDist(avalue: Float)', @DScriptSLogicFrmRotateSetMaxGroupsDist);
-  AUnit.CreateFunction(' function SLogicFrmRotateGetMaxGroupsAngle: Float', @DScriptSLogicFrmRotateGetMaxGroupsAngle);
-  AUnit.CreateFunction('procedure SLogicFrmRotateSetMaxGroupsAngle(avalue: Float)', @DScriptSLogicFrmRotateSetMaxGroupsAngle);
-  AUnit.CreateFunction(' function SLogicFrmRotateGetUseReflect: Boolean', @DScriptSLogicFrmRotateGetUseReflect);
-  AUnit.CreateFunction('procedure SLogicFrmRotateSetUseReflect(avalue: Boolean)', @DScriptSLogicFrmRotateSetUseReflect);
-  AUnit.CreateFunction(' function SLogicFrmRotateGetStaticDir: Boolean', @DScriptSLogicFrmRotateGetStaticDir);
-  AUnit.CreateFunction('procedure SLogicFrmRotateSetStaticDir(avalue: Boolean)', @DScriptSLogicFrmRotateSetStaticDir);
-  AUnit.CreateFunction(' function SLogicFrmRotateGetUsePointFormation: Boolean', @DScriptSLogicFrmRotateGetUsePointFormation);
-  AUnit.CreateFunction('procedure SLogicFrmRotateSetUsePointFormation(avalue: Boolean)', @DScriptSLogicFrmRotateSetUsePointFormation);
-  AUnit.CreateFunction(' function SLogicFrmRotateGetUseLinesFormation: Boolean', @DScriptSLogicFrmRotateGetUseLinesFormation);
-  AUnit.CreateFunction('procedure SLogicFrmRotateSetUseLinesFormation(avalue: Boolean)', @DScriptSLogicFrmRotateSetUseLinesFormation);
-  AUnit.CreateFunction('procedure ClearPlayerGameObjectsByHandle(plhandle: Integer)', @DScriptClearPlayerGameObjectsByHandle);
-  AUnit.CreateFunction(' function GetPlayerCountOfGroupsByName(plname: String): Integer', @DScriptGetPlayerCountOfGroupsByName);
-  AUnit.CreateFunction(' function GetPlayerCountOfGroupsByHandle(plhandle: Integer): Integer', @DScriptGetPlayerCountOfGroupsByHandle);
-  AUnit.CreateFunction('procedure SetPlayerArmyTagByHandle(plhandle: Integer; armyindex: Integer; enemyarmy: Boolean; ctag: String)', @DScriptSetPlayerArmyTagByHandle);
-  AUnit.CreateFunction(' function GetPlayerArmyTagByHandle(plhandle: Integer; armyindex: Integer; enemyarmy: Boolean): String', @DScriptGetPlayerArmyTagByHandle);
-  AUnit.CreateFunction(' function GetPlayerArmyStackCountByHandle(plhandle: Integer; armyindex: Integer; enemyarmy: Boolean): Integer', @DScriptGetPlayerArmyStackCountByHandle);
-  AUnit.CreateFunction('procedure GetPlayerArmyStackKeyValueByHandle(plhandle: Integer; armyindex: Integer; enemyarmy: Boolean; stackindex: Integer; var key: String; var value: String)', @DScriptGetPlayerArmyStackKeyValueByHandle);
-  AUnit.CreateFunction('procedure FastClearPlayers(const pathdatathreadsafeclean: Boolean)', @DScriptFastClearPlayers);
-  AUnit.CreateFunction(' function IsExistsGameObjectProperty(const racename: String; const basename: String): Boolean', @DScriptIsExistsGameObjectProperty);
-  AUnit.CreateFunction(' function GetPlayerProgressOnLanByHandle(plhnd: Integer): Boolean', @DScriptGetPlayerProgressOnLanByHandle);
-  AUnit.CreateFunction('procedure SetPlayerProgressOnLanByHandle(plhnd: Integer; val: Boolean)', @DScriptSetPlayerProgressOnLanByHandle);
-  AUnit.CreateFunction(' function GetPlayerProgressOnEditByHandle(plhnd: Integer): Boolean', @DScriptGetPlayerProgressOnEditByHandle);
-  AUnit.CreateFunction('procedure SetPlayerProgressOnEditByHandle(plhnd: Integer; val: Boolean)', @DScriptSetPlayerProgressOnEditByHandle);
-  AUnit.CreateFunction(' function GetPlayerProgressOnceByHandle(plhnd: Integer): Boolean', @DScriptGetPlayerProgressOnceByHandle);
-  AUnit.CreateFunction('procedure SetPlayerProgressOnceByHandle(plhnd: Integer; val: Boolean)', @DScriptSetPlayerProgressOnceByHandle);
-  AUnit.CreateFunction(' function GetPlayerGlobalBeforeSaveStateName(plhnd: Integer): String', @DScriptGetPlayerGlobalBeforeSaveStateName);
-  AUnit.CreateFunction('procedure SetPlayerGlobalBeforeSaveStateName(plhnd: Integer; state: String)', @DScriptSetPlayerGlobalBeforeSaveStateName);
-  AUnit.CreateFunction(' function GetPlayerGlobalAfterLoadStateName(plhnd: Integer): String', @DScriptGetPlayerGlobalAfterLoadStateName);
-  AUnit.CreateFunction('procedure SetPlayerGlobalAfterLoadStateName(plhnd: Integer; state: String)', @DScriptSetPlayerGlobalAfterLoadStateName);
-  AUnit.CreateFunction(' function GetPlayerGroupsBeforeSaveStateName(plhnd: Integer): String', @DScriptGetPlayerGroupsBeforeSaveStateName);
-  AUnit.CreateFunction('procedure SetPlayerGroupsBeforeSaveStateName(plhnd: Integer; state: String)', @DScriptSetPlayerGroupsBeforeSaveStateName);
-  AUnit.CreateFunction(' function GetPlayerGroupsAfterLoadStateName(plhnd: Integer): String', @DScriptGetPlayerGroupsAfterLoadStateName);
-  AUnit.CreateFunction('procedure SetPlayerGroupsAfterLoadStateName(plhnd: Integer; state: String)', @DScriptSetPlayerGroupsAfterLoadStateName);
-  AUnit.CreateFunction(' function GetPlayerProgressSectionMax: Integer', @DScriptGetPlayerProgressSectionMax);
-  AUnit.CreateFunction('procedure SetPlayerProgressSectionMax(val: Integer)', @DScriptSetPlayerProgressSectionMax);
-  AUnit.CreateFunction(' function GetPlayerProgressSectionMaxByHandle(plhnd: Integer): Integer', @DScriptGetPlayerProgressSectionMaxByHandle);
-  AUnit.CreateFunction('procedure SetPlayerProgressSectionMaxByHandle(plhnd: Integer; val: Integer)', @DScriptSetPlayerProgressSectionMaxByHandle);
-  AUnit.CreateFunction(' function GetPlayerProgressSectionAutoClear(plhnd: Integer): Boolean', @DScriptGetPlayerProgressSectionAutoClear);
-  AUnit.CreateFunction('procedure SetPlayerProgressSectionAutoClear(plhnd: Integer; val: Boolean)', @DScriptSetPlayerProgressSectionAutoClear);
-  AUnit.CreateFunction(' function GetPlayerProgressSectionAutoClearInterval(plhnd: Integer): Integer', @DScriptGetPlayerProgressSectionAutoClearInterval);
-  AUnit.CreateFunction('procedure SetPlayerProgressSectionAutoClearInterval(plhnd, val: Integer)', @DScriptSetPlayerProgressSectionAutoClearInterval);
-  AUnit.CreateFunction(' function GetPlayerProgressSectionCount(plhnd: Integer): Integer', @DScriptGetPlayerProgressSectionCount);
-  AUnit.CreateFunction(' function GetPlayerProgressSectionIntervalByIndex(plhnd, psindex: Integer): Integer', @DScriptGetPlayerProgressSectionIntervalByIndex);
-  AUnit.CreateFunction(' function GetPlayerProgressSectionCountGOByIndex(plhnd, psindex: Integer): Integer', @DScriptGetPlayerProgressSectionCountGOByIndex);
-  AUnit.CreateFunction(' function GetPlayerProgressSectionIndexByInterval(plhnd, psinterval: Integer): Integer', @DScriptGetPlayerProgressSectionIndexByInterval);
-  AUnit.CreateFunction(' function GetOrAddPlayerProgressSectionByInterval(plhnd, psinterval: Integer): Integer', @DScriptGetOrAddPlayerProgressSectionByInterval);
-  AUnit.CreateFunction('procedure SetPlayerProgressSectionOnReachedFuncByIndex(plhnd, psindex: Integer; psfunc: String)', @DScriptSetPlayerProgressSectionOnReachedFuncByIndex);
-  AUnit.CreateFunction(' function GetPlayerProgressSectionOnReachedFuncByIndex(plhnd, psindex: Integer): String', @DScriptGetPlayerProgressSectionOnReachedFuncByIndex);
-  AUnit.CreateFunction(' function GetPlayerProgressSectionGOHandleByIndex(plhnd, psindex, goindex: Integer): Integer', @DScriptGetPlayerProgressSectionGOHandleByIndex);
-  AUnit.CreateFunction(' function GetProgressPlayersThread: Boolean', @DScriptGetProgressPlayersThread);
-  AUnit.CreateFunction('procedure SetProgressPlayersThread(const v: Boolean)', @DScriptSetProgressPlayersThread);
-  AUnit.CreateFunction(' function GetProgressPlayersPriority: Integer', @DScriptGetProgressPlayersPriority);
-  AUnit.CreateFunction('procedure SetProgressPlayersPriority(const v: Integer)', @DScriptSetProgressPlayersPriority);
-  AUnit.CreateFunction(' function GetProgressPlayersPerformance: Float', @DScriptGetProgressPlayersPerformance);
-  AUnit.CreateFunction('procedure SetProgressMaxDisabled(const v: Boolean)', @DScriptSetProgressMaxDisabled);
-  AUnit.CreateFunction(' function GetProgressMaxDisabled: Boolean', @DScriptGetProgressMaxDisabled);
+  AUnit.Sub_0051A78C(' function GetPlayerEnabled(const playername: String): Boolean', @DScriptGetPlayerEnabled);
+  AUnit.Sub_0051A78C('procedure SetPlayerEnabled(const playername: String; enabled: Boolean)', @DScriptSetPlayerEnabled);
+  AUnit.Sub_0051A78C(' function GetPlayerStatic(const playername: String): Boolean', @DScriptGetPlayerStatic);
+  AUnit.Sub_0051A78C('procedure SetPlayerStatic(const playername: String; Static: Boolean)', @DScriptSetPlayerStatic);
+  AUnit.Sub_0051A78C('procedure SetPlayerValueByHandle(plhandle: Integer; const key: String; const value: String)', @DScriptSetPlayerValueByHandle);
+  AUnit.Sub_0051A78C(' function GetPlayerValueByHandle(plhandle: Integer; const key: String): String', @DScriptGetPlayerValueByHandle);
+  AUnit.Sub_0051A78C('procedure SetPlayerIntValueByHandle(plhandle: Integer; const key: String; value: Integer)', @DScriptSetPlayerIntValueByHandle);
+  AUnit.Sub_0051A78C(' function GetPlayerIntValueByHandle(plhandle: Integer; const key: String): Integer', @DScriptGetPlayerIntValueByHandle);
+  AUnit.Sub_0051A78C('procedure SetPlayerFloatValueByHandle(plhandle: Integer; const key: String; value: Float)', @DScriptSetPlayerFloatValueByHandle);
+  AUnit.Sub_0051A78C(' function GetPlayerFloatValueByHandle(plhandle: Integer; const key: String): Float', @DScriptGetPlayerFloatValueByHandle);
+  AUnit.Sub_0051A78C(' function GetPlayerBoolValueByHandle(plhandle: Integer; const key: String): Boolean', @DScriptGetPlayerBoolValueByHandle);
+  AUnit.Sub_0051A78C('procedure SetPlayerBoolValueByHandle(plhandle: Integer; const key: String; value: Boolean)', @DScriptSetPlayerBoolValueByHandle);
+  AUnit.Sub_0051A78C('procedure SetPlayerValueIndByHandle(plhandle: Integer; index: Integer; const value: String)', @DScriptSetPlayerValueIndByHandle);
+  AUnit.Sub_0051A78C(' function GetPlayerValueIndByHandle(plhandle: Integer; index: Integer): String', @DScriptGetPlayerValueIndByHandle);
+  AUnit.Sub_0051A78C(' function GetPlayerIntValueIndByHandle(plhandle: Integer; index: Integer): Integer', @DScriptGetPlayerIntValueIndByHandle);
+  AUnit.Sub_0051A78C('procedure SetPlayerIntValueIndByHandle(plhandle: Integer; index: Integer; value: Integer)', @DScriptSetPlayerIntValueIndByHandle);
+  AUnit.Sub_0051A78C(' function GetPlayerFloatValueIndByHandle(plhandle: Integer; index: Integer): Float', @DScriptGetPlayerFloatValueIndByHandle);
+  AUnit.Sub_0051A78C('procedure SetPlayerFloatValueIndByHandle(plhandle: Integer; index: Integer; value: Float)', @DScriptSetPlayerFloatValueIndByHandle);
+  AUnit.Sub_0051A78C(' function GetPlayerBoolValueIndByHandle(plhandle: Integer; index: Integer): Boolean', @DScriptGetPlayerBoolValueIndByHandle);
+  AUnit.Sub_0051A78C('procedure SetPlayerBoolValueIndByHandle(plhandle: Integer; index: Integer; value: Boolean)', @DScriptSetPlayerBoolValueIndByHandle);
+  AUnit.Sub_0051A78C('procedure PlayerExecuteStateByHandle(plhandle: Integer; const state: String)', @DScriptPlayerExecuteStateByHandle);
+  AUnit.Sub_0051A78C(' function GetPlayerControlMode(const playername: String): String', @DScriptGetPlayerControlMode);
+  AUnit.Sub_0051A78C('procedure SetPlayerControlMode(const playername: String; const controlmode: String)', @DScriptSetPlayerControlMode);
+  AUnit.Sub_0051A78C(' function GetPlayerControlModeByHandle(plhandle: Integer): String', @DScriptGetPlayerControlModeByHandle);
+  AUnit.Sub_0051A78C('procedure SetPlayerControlModeByHandle(plhandle: Integer; const controlmode: String)', @DScriptSetPlayerControlModeByHandle);
+  AUnit.Sub_0051A78C(' function GetPlayerControlModeIntByHandle(plhandle: Integer): Integer', @DScriptGetPlayerControlModeIntByHandle);
+  AUnit.Sub_0051A78C('procedure SetPlayerControlModeIntByHandle(plhandle: Integer; controlmode: Integer)', @DScriptSetPlayerControlModeIntByHandle);
+  AUnit.Sub_0051A78C('procedure PlayerGameObjectsSwitchToState(const playername: String; const statename: String)', @DScriptPlayerGameObjectsSwitchToState);
+  AUnit.Sub_0051A78C('procedure PlayerGameObjectByBaseNameSwitchToState(const playername: String; const basename: String; const statename: String)', @DScriptPlayerGameObjectByBaseNameSwitchToState);
+  AUnit.Sub_0051A78C(' function GetPlayerCountOfGameObjects(const playername: String): Integer', @DScriptGetPlayerCountOfGameObjects);
+  AUnit.Sub_0051A78C(' function CreatePlayerGameObject(const playername: String; const racename: String; const basename: String; positionx: Float; positiony: Float; positionz: Float): String', @DScriptCreatePlayerGameObject);
+  AUnit.Sub_0051A78C(' function GetPlayerNameByIndex(playerindex: Integer): String', @DScriptGetPlayerNameByIndex);
+  AUnit.Sub_0051A78C('procedure SetPlayerNameByIndex(playerindex: Integer; const newplayername: String)', @DScriptSetPlayerNameByIndex);
+  AUnit.Sub_0051A78C(' function GetPlayerHandleByIndex(playerindex: Integer): Integer', @DScriptGetPlayerHandleByIndex);
+  AUnit.Sub_0051A78C(' function GetPlayerControlModeByIndex(playerindex: Integer): String', @DScriptGetPlayerControlModeByIndex);
+  AUnit.Sub_0051A78C(' function GetCountOfPlayers(): Integer', @DScriptGetCountOfPlayers);
+  AUnit.Sub_0051A78C(' function GetPlayerNameByControlMode(const controlmode: String): String', @DScriptGetPlayerNameByControlMode);
+  AUnit.Sub_0051A78C(' function GetPlayerNameInterfaceIO(): String', @DScriptGetPlayerNameInterfaceIO);
+  AUnit.Sub_0051A78C(' function GetPlayerHandleInterfaceIO(): Integer', @DScriptGetPlayerHandleInterfaceIO);
+  AUnit.Sub_0051A78C(' function GetPlayerIndexInterfaceIO(): Integer', @DScriptGetPlayerIndexInterfaceIO);
+  AUnit.Sub_0051A78C('procedure SetPlayerHandleInterfaceIO(const plhandle: Integer)', @DScriptSetPlayerHandleInterfaceIO);
+  AUnit.Sub_0051A78C(' function CreatePlayer(const playername, racename, controlmode: String): Integer', @DScriptCreatePlayer);
+  AUnit.Sub_0051A78C(' function CreatePlayerFirst(const playername, racename, controlmode: String): Integer', @DScriptCreatePlayerFirst);
+  AUnit.Sub_0051A78C(' function CreatePlayerInsert(const playername, racename, controlmode: String; const index: Integer): Integer', @DScriptCreatePlayerInsert);
+  AUnit.Sub_0051A78C('procedure ExchangePlayerIndex(const index1, index2: Integer)', @DScriptExchangePlayerIndex);
+  AUnit.Sub_0051A78C(' function CreatePlayerGameObject2(const playername: String; const racename: String; const basename: String; const meshname: String; const materialname: String; positionx: Float; positiony: Float; positionz: Float): String', @DScriptCreatePlayerGameObject2);
+  AUnit.Sub_0051A78C('procedure ClearPlayers()', @DScriptClearPlayers);
+  AUnit.Sub_0051A78C(' function GetIsEnemyPlayers(const playername1: String; const playername2: String): Boolean', @DScriptGetIsEnemyPlayers);
+  AUnit.Sub_0051A78C(' function GetIsFriendPlayers(const playername1: String; const playername2: String): Boolean', @DScriptGetIsFriendPlayers);
+  AUnit.Sub_0051A78C(' function GetIsFriendPlayersByHandle(playerhandle1: Integer; playerhandle2: Integer): Boolean', @DScriptGetIsFriendPlayersByHandle);
+  AUnit.Sub_0051A78C(' function GetIsEnemyPlayersByHandle(playerhandle1: Integer; playerhandle2: Integer): Boolean', @DScriptGetIsEnemyPlayersByHandle);
+  AUnit.Sub_0051A78C(' function CreatePlayerGameObjectHandle(const playername: String; const racename: String; const basename: String; positionx: Float; positiony: Float; positionz: Float): Integer', @DScriptCreatePlayerGameObjectHandle);
+  AUnit.Sub_0051A78C(' function CreatePlayerGameObjectHandleByHandle(const playerhandle: Integer; const racename: String; const basename: String; positionx: Float; positiony: Float; positionz: Float): Integer', @DScriptCreatePlayerGameObjectHandleByHandle);
+  AUnit.Sub_0051A78C(' function GetCurrentPlayerName(): String', @DScriptGetCurrentPlayerName);
+  AUnit.Sub_0051A78C(' function GetPlayerCountOfEnemyPlayers(const playername: String): Integer', @DScriptGetPlayerCountOfEnemyPlayers);
+  AUnit.Sub_0051A78C(' function GetPlayerCountOfEnemyPlayersByHandle(playerhandle: Integer): Integer', @DScriptGetPlayerCountOfEnemyPlayersByHandle);
+  AUnit.Sub_0051A78C(' function GetEnemyPlayerNameByIndex(const playername: String; index: Integer): String', @DScriptGetEnemyPlayerNameByIndex);
+  AUnit.Sub_0051A78C(' function GetEnemyPlayerHandleByIndex(playerhandle: Integer; index: Integer): Integer', @DScriptGetEnemyPlayerHandleByIndex);
+  AUnit.Sub_0051A78C(' function GetPlayerCountOfFriendPlayersByHandle(playerhandle: Integer): Integer', @DScriptGetPlayerCountOfFriendPlayersByHandle);
+  AUnit.Sub_0051A78C(' function GetFriendPlayerHandleByIndex(playerhandle: Integer; index: Integer): Integer', @DScriptGetFriendPlayerHandleByIndex);
+  AUnit.Sub_0051A78C(' function GetPlayerHandleByName(const playername: String): Integer', @DScriptGetPlayerHandleByName);
+  AUnit.Sub_0051A78C('procedure SetPlayerStretchBrushRowsCount(plhandle: Integer; count: Integer)', @DScriptSetPlayerStretchBrushRowsCount);
+  AUnit.Sub_0051A78C(' function GetPlayerStretchBrushRowsCount(plhandle: Integer): Integer', @DScriptGetPlayerStretchBrushRowsCount);
+  AUnit.Sub_0051A78C('procedure SetPlayerStretchBrushRowPriority(plhandle: Integer; row: Integer; priority: Integer)', @DScriptSetPlayerStretchBrushRowPriority);
+  AUnit.Sub_0051A78C('procedure AddPlayerStretchBrushGroupHandle(grhandle: Integer)', @DScriptAddPlayerStretchBrushGroupHandle);
+  AUnit.Sub_0051A78C('procedure SetPlayerStretchBrushGroupHandle(grhandle: Integer)', @DScriptSetPlayerStretchBrushGroupHandle);
+  AUnit.Sub_0051A78C('procedure ClearPlayerStretchBrushGroups(plhandle: Integer)', @DScriptClearPlayerStretchBrushGroups);
+  AUnit.Sub_0051A78C('procedure ApplyPlayerStretchBrush(plhandle: Integer)', @DScriptApplyPlayerStretchBrush);
+  AUnit.Sub_0051A78C('procedure ApplyGroupStretchBrush(grhandle: Integer)', @DScriptApplyGroupStretchBrush);
+  AUnit.Sub_0051A78C('procedure SetPlayerStretchBrushCompleted(plhandle: Integer; value: Boolean)', @DScriptSetPlayerStretchBrushCompleted);
+  AUnit.Sub_0051A78C('procedure PlayerStretchBrushRayTrace(plhandle: Integer)', @DScriptPlayerStretchBrushRayTrace);
+  AUnit.Sub_0051A78C(' function GetPlayerStretchBrushGroupHandleByIndex(plhandle: Integer; index: Integer): Integer', @DScriptGetPlayerStretchBrushGroupHandleByIndex);
+  AUnit.Sub_0051A78C(' function GetPlayerStretchBrushCompleted(plhandle: Integer): Boolean', @DScriptGetPlayerStretchBrushCompleted);
+  AUnit.Sub_0051A78C(' function GetPlayerStretchBrushGroupsCount(plhandle: Integer): Integer', @DScriptGetPlayerStretchBrushGroupsCount);
+  AUnit.Sub_0051A78C(' function GetPlayerStretchBrushGroupCols(grhandle: Integer): Integer', @DScriptGetPlayerStretchBrushGroupCols);
+  AUnit.Sub_0051A78C(' function GetPlayerStretchBrushGroupRows(grhandle: Integer): Integer', @DScriptGetPlayerStretchBrushGroupRows);
+  AUnit.Sub_0051A78C(' function GetPlayerStretchBrushGroupTargetAngle(grhandle: Integer): Float', @DScriptGetPlayerStretchBrushGroupTargetAngle);
+  AUnit.Sub_0051A78C(' function GetPlayerStretchBrushGroupTargetPositionX(grhandle: Integer): Float', @DScriptGetPlayerStretchBrushGroupTargetPositionX);
+  AUnit.Sub_0051A78C(' function GetPlayerStretchBrushGroupTargetPositionY(grhandle: Integer): Float', @DScriptGetPlayerStretchBrushGroupTargetPositionY);
+  AUnit.Sub_0051A78C(' function GetPlayerStretchBrushGroupWallMode(grhandle: Integer): Boolean', @DScriptGetPlayerStretchBrushGroupWallMode);
+  AUnit.Sub_0051A78C('procedure SetPlayerStretchBrushGroupCols(grhandle: Integer; cols: Integer)', @DScriptSetPlayerStretchBrushGroupCols);
+  AUnit.Sub_0051A78C('procedure SetPlayerStretchBrushGroupTargetAngle(grhandle: Integer; angle: Float)', @DScriptSetPlayerStretchBrushGroupTargetAngle);
+  AUnit.Sub_0051A78C('procedure SetPlayerStretchBrushGroupTargetPosition(grhandle: Integer; x: Float; z: Float)', @DScriptSetPlayerStretchBrushGroupTargetPosition);
+  AUnit.Sub_0051A78C('procedure SetPlayerStretchBrushGroupWallMode(grhandle: Integer; aval: Boolean)', @DScriptSetPlayerStretchBrushGroupWallMode);
+  AUnit.Sub_0051A78C('procedure SetPlayerStretchBrushAdditiveMode(plhandle: Integer; aval: Boolean)', @DScriptSetPlayerStretchBrushAdditiveMode);
+  AUnit.Sub_0051A78C(' function GetPlayerStretchBrushAdditiveMode(plhandle: Integer): Boolean', @DScriptGetPlayerStretchBrushAdditiveMode);
+  AUnit.Sub_0051A78C(' function ProcessPlayerSLogicFrmClassicDefence(plhandle: Integer; posx: Float; posy: Float; usedirection: Boolean; dirx: Float; diry: Float): Boolean', @DScriptProcessPlayerSLogicFrmClassicDefence);
+  AUnit.Sub_0051A78C(' function ProcessPlayerSLogicFrmClassicAttack(plhandle: Integer; posx: Float; posy: Float; usedirection: Boolean; dirx: Float; diry: Float): Boolean', @DScriptProcessPlayerSLogicFrmClassicAttack);
+  AUnit.Sub_0051A78C(' function ProcessPlayerSLogicFrmDeepDefence(plhandle: Integer; posx: Float; posy: Float; usedirection: Boolean; dirx: Float; diry: Float): Boolean', @DScriptProcessPlayerSLogicFrmDeepDefence);
+  AUnit.Sub_0051A78C(' function ProcessPlayerSLogicFrmDeepAttack(plhandle: Integer; posx: Float; posy: Float; usedirection: Boolean; dirx: Float; diry: Float): Boolean', @DScriptProcessPlayerSLogicFrmDeepAttack);
+  AUnit.Sub_0051A78C(' function ProcessPlayerSLogicFrmRightFlankDefence(plhandle: Integer; posx: Float; posy: Float; usedirection: Boolean; dirx: Float; diry: Float): Boolean', @DScriptProcessPlayerSLogicFrmRightFlankDefence);
+  AUnit.Sub_0051A78C(' function ProcessPlayerSLogicFrmRightFlankAttack(plhandle: Integer; posx: Float; posy: Float; usedirection: Boolean; dirx: Float; diry: Float): Boolean', @DScriptProcessPlayerSLogicFrmRightFlankAttack);
+  AUnit.Sub_0051A78C(' function ProcessPlayerSLogicFrmLeftFlankDefence(plhandle: Integer; posx: Float; posy: Float; usedirection: Boolean; dirx: Float; diry: Float): Boolean', @DScriptProcessPlayerSLogicFrmLeftFlankDefence);
+  AUnit.Sub_0051A78C(' function ProcessPlayerSLogicFrmLeftFlankAttack(plhandle: Integer; posx: Float; posy: Float; usedirection: Boolean; dirx: Float; diry: Float): Boolean', @DScriptProcessPlayerSLogicFrmLeftFlankAttack);
+  AUnit.Sub_0051A78C(' function ProcessPlayerSLogicFrmLine(plhandle: Integer; posx: Float; posy: Float; usedirection: Boolean; dirx: Float; diry: Float): Boolean', @DScriptProcessPlayerSLogicFrmLine);
+  AUnit.Sub_0051A78C(' function ProcessPlayerSLogicFrmPoint(plhandle: Integer; posx: Float; posy: Float; usedirection: Boolean; dirx: Float; diry: Float): Boolean', @DScriptProcessPlayerSLogicFrmPoint);
+  AUnit.Sub_0051A78C(' function ProcessPlayerSLogicFrmPointDot(plhandle: Integer; posx: Float; posy: Float): Boolean', @DScriptProcessPlayerSLogicFrmPointDot);
+  AUnit.Sub_0051A78C(' function ProcessPlayerSLogicFrmAntiCover(plhandle: Integer): Boolean', @DScriptProcessPlayerSLogicFrmAntiCover);
+  AUnit.Sub_0051A78C(' function ProcessPlayerStretchBrushLogicLines(plhandle: Integer; fromx: Float; fromy: Float; tox: Float; toy: Float): Boolean', @DScriptProcessPlayerStretchBrushLogicLines);
+  AUnit.Sub_0051A78C('procedure ProcessPlayerSLogicFrmRotate(plhandle: Integer; posx: Float; posy: Float; dirx: Float; diry: Float; changepos: Boolean)', @DScriptProcessPlayerSLogicFrmRotate);
+  AUnit.Sub_0051A78C('procedure SetPlayersStretchBrushesMinDistance(mindistance: Float)', @DScriptSetPlayersStretchBrushesMinDistance);
+  AUnit.Sub_0051A78C('procedure PlayerCastCubes2d6ByHandle(playerhandle: Integer)', @DScriptPlayerCastCubes2d6ByHandle);
+  AUnit.Sub_0051A78C(' function GetPlayerFirstCubeByHandle(playerhandle: Integer): Integer', @DScriptGetPlayerFirstCubeByHandle);
+  AUnit.Sub_0051A78C(' function GetPlayerSecondCubeByHandle(playerhandle: Integer): Integer', @DScriptGetPlayerSecondCubeByHandle);
+  AUnit.Sub_0051A78C(' function GetPlayerCubeRandomValue(playerhandle: Integer): Float', @DScriptGetPlayerCubeRandomValue);
+  AUnit.Sub_0051A78C(' function GetPlayerGameObjectsCountByHandle(playerhandle: Integer): Integer', @DScriptGetPlayerGameObjectsCountByHandle);
+  AUnit.Sub_0051A78C(' function GetPlayerNameByHandle(plhandle: Integer): String', @DScriptGetPlayerNameByHandle);
+  AUnit.Sub_0051A78C(' function GetPlayerIndexByHandle(plhandle: Integer): Integer', @DScriptGetPlayerIndexByHandle);
+  AUnit.Sub_0051A78C('procedure PlayerCalcGroupsInArmiesByHandle(plhandle: Integer; enemyarmies: Boolean)', @DScriptPlayerCalcGroupsInArmiesByHandle);
+  AUnit.Sub_0051A78C('procedure PlayerCalcRectanglesInArmiesByHandle(plhandle: Integer; enemyarmies: Boolean)', @DScriptPlayerCalcRectanglesInArmiesByHandle);
+  AUnit.Sub_0051A78C('procedure PlayerCalcRectangleInArmyByHandle(plhandle: Integer; armyindex: Integer; enemyarmy: Boolean)', @DScriptPlayerCalcRectangleInArmyByHandle);
+  AUnit.Sub_0051A78C('procedure PlayerCalcRectanglesInArmiesExtByHandle(plhandle: Integer; enemyarmies: Boolean; usedirection: Boolean)', @DScriptPlayerCalcRectanglesInArmiesExtByHandle);
+  AUnit.Sub_0051A78C('procedure PlayerCalcRectangleInArmyExtByHandle(plhandle: Integer; armyindex: Integer; enemyarmy: Boolean; usedirection: Boolean)', @DScriptPlayerCalcRectangleInArmyExtByHandle);
+  AUnit.Sub_0051A78C(' function GetPlayerArmyDistanceByHandle(plhandle: Integer; armyindex: Integer; toplhandle: Integer; toarmyindex: Integer): Float', @DScriptGetPlayerArmyDistanceByHandle);
+  AUnit.Sub_0051A78C(' function GetPlayerArmyRelativeQuarterByHandle(plhandle: Integer; armyindex: Integer; toplhandle: Integer; toarmyindex: Integer; fov: Float): Integer', @DScriptGetPlayerArmyRelativeQuarterByHandle);
+  AUnit.Sub_0051A78C(' function GetPlayerArmyRelativeQuarterToGroupByHandle(plhandle: Integer; armyindex: Integer; togrhandle: Integer; fov: Float; enemyarmy: Boolean): Integer', @DScriptGetPlayerArmyRelativeQuarterToGroupByHandle);
+  AUnit.Sub_0051A78C(' function GetPlayerArmyIndexOfNameByHandle(plhandle: Integer; const name: String; enemyarmy: Boolean): Integer', @DScriptGetPlayerArmyIndexOfNameByHandle);
+  AUnit.Sub_0051A78C(' function GetPlayerArmyNameOfIndex(plhandle, armyindex: Integer; enemyarmy: Boolean): String', @DScriptGetPlayerArmyNameOfIndex);
+  AUnit.Sub_0051A78C(' function GetPlayerArmiesCountByHandle(plhandle: Integer; enemyarmies: Boolean): Integer', @DScriptGetPlayerArmiesCountByHandle);
+  AUnit.Sub_0051A78C(' function GetPlayerGroupsCountInArmyByHandle(plhandle: Integer; armyindex: Integer; enemyarmy: Boolean): Integer', @DScriptGetPlayerGroupsCountInArmyByHandle);
+  AUnit.Sub_0051A78C(' function GetPlayerGRHandleInArmyByHandle(plhandle: Integer; armyindex: Integer; groupindex: Integer; enemyarmy: Boolean): Integer', @DScriptGetPlayerGRHandleInArmyByHandle);
+  AUnit.Sub_0051A78C('procedure PlayerRemoveGroupFromArmyByHandle(plhandle: Integer; armyindex: Integer; groupindex: Integer; enemyarmy: Boolean)', @DScriptPlayerRemoveGroupFromArmyByHandle);
+  AUnit.Sub_0051A78C('procedure GetPlayerArmyDirectionToArmyByHandle(plhandle: Integer; armyindex: Integer; toplhandle: Integer; toarmyindex: Integer; var dirx: Float; var diry: Float; var angle: Float)', @DScriptGetPlayerArmyDirectionToArmyByHandle);
+  AUnit.Sub_0051A78C('procedure GetPlayerArmyDirectionToGroupByHandle(plhandle: Integer; armyindex: Integer; togrhandle: Integer; enemyarmy: Boolean; var dirx: Float; var diry: Float; var angle: Float)', @DScriptGetPlayerArmyDirectionToGroupByHandle);
+  AUnit.Sub_0051A78C('procedure GetPlayerArmyPositionByHandle(plhandle: Integer; armyindex: Integer; enemyarmy: Boolean; var posx: Float; var posy: Float)', @DScriptGetPlayerArmyPositionByHandle);
+  AUnit.Sub_0051A78C(' function GetPlayerArmyWidthByHandle(plhandle: Integer; armyindex: Integer; enemyarmy: Boolean): Float', @DScriptGetPlayerArmyWidthByHandle);
+  AUnit.Sub_0051A78C(' function GetPlayerArmyHeightByHandle(plhandle: Integer; armyindex: Integer; enemyarmy: Boolean): Float', @DScriptGetPlayerArmyHeightByHandle);
+  AUnit.Sub_0051A78C('procedure GetPlayerArmyDirectionByHandle(plhandle: Integer; armyindex: Integer; enemyarmy: Boolean; var dirx: Float; var diry: Float)', @DScriptGetPlayerArmyDirectionByHandle);
+  AUnit.Sub_0051A78C(' function GetPlayerArmyValueByHandle(plhandle: Integer; armyindex: Integer; enemyarmy: Boolean; const name: String): String', @DScriptGetPlayerArmyValueByHandle);
+  AUnit.Sub_0051A78C('procedure SetPlayerArmyValueByHandle(plhandle: Integer; armyindex: Integer; enemyarmy: Boolean; const name: String; const value: String)', @DScriptSetPlayerArmyValueByHandle);
+  AUnit.Sub_0051A78C(' function GetPlayerArmyIntValueByHandle(plhandle: Integer; armyindex: Integer; enemyarmy: Boolean; const name: String): Integer', @DScriptGetPlayerArmyIntValueByHandle);
+  AUnit.Sub_0051A78C('procedure SetPlayerArmyIntValueByHandle(plhandle: Integer; armyindex: Integer; enemyarmy: Boolean; const name: String; value: Integer)', @DScriptSetPlayerArmyIntValueByHandle);
+  AUnit.Sub_0051A78C(' function GetPlayerArmyFloatValueByHandle(plhandle: Integer; armyindex: Integer; enemyarmy: Boolean; const name: String): Float', @DScriptGetPlayerArmyFloatValueByHandle);
+  AUnit.Sub_0051A78C('procedure SetPlayerArmyFloatValueByHandle(plhandle: Integer; armyindex: Integer; enemyarmy: Boolean; const name: String; value: Float)', @DScriptSetPlayerArmyFloatValueByHandle);
+  AUnit.Sub_0051A78C('procedure SetPlayerArmyValueIndByHandle(plhandle: Integer; armyindex: Integer; enemyarmy: Boolean; index: Integer; const value: String)', @DScriptSetPlayerArmyValueIndByHandle);
+  AUnit.Sub_0051A78C(' function GetPlayerArmyValueIndByHandle(plhandle: Integer; armyindex: Integer; enemyarmy: Boolean; index: Integer): String', @DScriptGetPlayerArmyValueIndByHandle);
+  AUnit.Sub_0051A78C(' function GetPlayerArmyIntValueIndByHandle(plhandle: Integer; armyindex: Integer; enemyarmy: Boolean; index: Integer): Integer', @DScriptGetPlayerArmyIntValueIndByHandle);
+  AUnit.Sub_0051A78C('procedure SetPlayerArmyIntValueIndByHandle(plhandle: Integer; armyindex: Integer; enemyarmy: Boolean; index: Integer; value: Integer)', @DScriptSetPlayerArmyIntValueIndByHandle);
+  AUnit.Sub_0051A78C(' function GetPlayerArmyFloatValueIndByHandle(plhandle: Integer; armyindex: Integer; enemyarmy: Boolean; index: Integer): Float', @DScriptGetPlayerArmyFloatValueIndByHandle);
+  AUnit.Sub_0051A78C('procedure SetPlayerArmyFloatValueIndByHandle(plhandle: Integer; armyindex: Integer; enemyarmy: Boolean; index: Integer; value: Float)', @DScriptSetPlayerArmyFloatValueIndByHandle);
+  AUnit.Sub_0051A78C(' function GetPlayerArmyDirectPathToArmy(plhandle: Integer; armyindex: Integer; toplhandle: Integer; toarmyindex: Integer): Boolean', @DScriptGetPlayerArmyDirectPathToArmy);
+  AUnit.Sub_0051A78C(' function GetPlayerCurrentPlHandle(): Integer', @DScriptGetPlayerCurrentPlHandle);
+  AUnit.Sub_0051A78C(' function GetPlayersInitialArmyDist(): Float', @DScriptGetPlayersInitialArmyDist);
+  AUnit.Sub_0051A78C('procedure SetPlayersInitialArmyDist(value: Float)', @DScriptSetPlayersInitialArmyDist);
+  AUnit.Sub_0051A78C(' function GetPlayersDistKoef(): Float', @DScriptGetPlayersDistKoef);
+  AUnit.Sub_0051A78C('procedure SetPlayersDistKoef(value: Float)', @DScriptSetPlayersDistKoef);
+  AUnit.Sub_0051A78C(' function GetPlayerGrHandle(const playername: String; const groupname: String): Integer', @DScriptGetPlayerGrHandle);
+  AUnit.Sub_0051A78C(' function GetPlayerGrHandleByHandle(const playerhandle: Integer; const groupname: String): Integer', @DScriptGetPlayerGrHandleByHandle);
+  AUnit.Sub_0051A78C('procedure PlayerSaveCurrentArmiesRectanglesByHandle(plhandle: Integer; enemyarmies: Boolean)', @DScriptPlayerSaveCurrentArmiesRectanglesByHandle);
+  AUnit.Sub_0051A78C(' function GetPlayerArmiesCalcNeededByHandle(plhandle: Integer; enemyarmies: Boolean): Boolean', @DScriptGetPlayerArmiesCalcNeededByHandle);
+  AUnit.Sub_0051A78C(' function GetPlayerArmyFrontCenterDistToArmyByHandle(plhandle: Integer; armyindex: Integer; toplhandle: Integer; toarmyindex: Integer): Float', @DScriptGetPlayerArmyFrontCenterDistToArmyByHandle);
+  AUnit.Sub_0051A78C('procedure GetPlayerArmyFrontCenterByHandle(plhandle: Integer; armyindex: Integer; enemyarmy: Boolean; var posx: Float; var posz: Float)', @DScriptGetPlayerArmyFrontCenterByHandle);
+  AUnit.Sub_0051A78C('procedure GetPlayerArmyFrontCenterDirToArmyByHandle(plhandle: Integer; armyindex: Integer; toplhandle: Integer; toarmyindex: Integer; var dirx: Float; var diry: Float; var angle: Float)', @DScriptGetPlayerArmyFrontCenterDirToArmyByHandle);
+  AUnit.Sub_0051A78C('procedure PlayerRemoveArmyByHandle(plhandle: Integer; armyindex: Integer; enemyarmy: Boolean)', @DScriptPlayerRemoveArmyByHandle);
+  AUnit.Sub_0051A78C(' function PlayerAddArmyByHandle(plhandle: Integer; enemyarmy: Boolean): integer', @DScriptPlayerAddArmyByHandle);
+  AUnit.Sub_0051A78C(' function PlayerAddGroupToArmyByHandle(plhandle: Integer; armyindex: Integer; enemyarmy: Boolean; grouphandle: integer): integer', @DScriptPlayerAddGroupToArmyByHandle);
+  AUnit.Sub_0051A78C('procedure PlayerArmySetNameByHandle(plhandle: Integer; armyindex: Integer; enemyarmy: Boolean; name: string)', @DScriptPlayerArmySetNameByHandle);
+  AUnit.Sub_0051A78C('procedure GetPlayerArmyDistAndDirToArmyByHandle(plhandle: Integer; armyindex: Integer; toplhandle: Integer; toarmyindex: Integer; var dist: Float; var dirx: Float; var diry: Float)', @DScriptGetPlayerArmyDistAndDirToArmyByHandle);
+  AUnit.Sub_0051A78C(' function GetPlayerArmyDistToEnemyArmyByHandle(plhandle: Integer; armyindex: Integer; enemyarmyindex: Integer): Float', @DScriptGetPlayerArmyDistToEnemyArmyByHandle);
+  AUnit.Sub_0051A78C(' function GetPlayerArmyRelativeQuarterToEnemyArmyByHandle(plhandle: Integer; armyindex: Integer; enemyarmyindex: Integer; fov: Float): Integer', @DScriptGetPlayerArmyRelativeQuarterToEnemyArmyByHandle);
+  AUnit.Sub_0051A78C('procedure GetPlayerArmyDirectionToEnemyArmyByHandle(plhandle: Integer; armyindex: Integer; enemyarmyindex: Integer; var dirx: Float; var diry: Float; var angle: Float)', @DScriptGetPlayerArmyDirectionToEnemyArmyByHandle);
+  AUnit.Sub_0051A78C(' function GetPlayerArmyDirectPathToEnemyArmy(plhandle: Integer; armyindex: Integer; enemyarmyindex: Integer): Boolean', @DScriptGetPlayerArmyDirectPathToEnemyArmy);
+  AUnit.Sub_0051A78C(' function GetPlayerArmyFrontCenterDistToEnemyArmyByHandle(plhandle: Integer; armyindex: Integer; enemyarmyindex: Integer): Float', @DScriptGetPlayerArmyFrontCenterDistToEnemyArmyByHandle);
+  AUnit.Sub_0051A78C('procedure GetPlayerArmyFrontCenterDirToEnemyArmyByHandle(plhandle: Integer; armyindex: Integer; enemyarmyindex: Integer; var dirx: Float; var diry: Float; var angle: Float)', @DScriptGetPlayerArmyFrontCenterDirToEnemyArmyByHandle);
+  AUnit.Sub_0051A78C('procedure GetPlayerArmyDistAndDirToEnemyArmyByHandle(plhandle: Integer; armyindex: Integer; enemyarmyindex: Integer; var dist: Float; var dirx: Float; var diry: Float)', @DScriptGetPlayerArmyDistAndDirToEnemyArmyByHandle);
+  AUnit.Sub_0051A78C('procedure SetPlayerArmyStretchPosByHandle(plhandle: Integer; armyindex: Integer; enemyarmy: Boolean; posx: Float; posz: Float)', @DScriptSetPlayerArmyStretchPosByHandle);
+  AUnit.Sub_0051A78C('procedure GetPlayerArmyStretchPosByHandle(plhandle: Integer; armyindex: Integer; enemyarmy: Boolean; var posx: Float; var posz: Float)', @DScriptGetPlayerArmyStretchPosByHandle);
+  AUnit.Sub_0051A78C('procedure GetPlayerArmyStretchPosDistAndDirToArmy(plhandle: Integer; armyindex: Integer; toplhandle: Integer; toarmyindex: Integer; dist: Float; dirx: Float; diry: Float)', @DScriptGetPlayerArmyStretchPosDistAndDirToArmy);
+  AUnit.Sub_0051A78C('procedure GetPlayerArmyStretchPosDistAndDirToEnemyArmy(plhandle: Integer; armyindex: Integer; enemyarmyindex: Integer; var dist: Float; var dirx: Float; var diry: Float)', @DScriptGetPlayerArmyStretchPosDistAndDirToEnemyArmy);
+  AUnit.Sub_0051A78C(' function PlayerArmyCheckLineToEnemyArmy(plhandle: Integer; armyindex: Integer; enemyarmyindex: Integer): boolean', @DScriptPlayerArmyCheckLineToEnemyArmy);
+  AUnit.Sub_0051A78C(' function PlayerArmyCheckLineToPoint(plhandle: Integer; armyindex: Integer; enemyarmy: Boolean; x,y: Float): boolean', @DScriptPlayerArmyCheckLineToPoint);
+  AUnit.Sub_0051A78C(' function PlayerArmyCheckLinePointToPoint(plhandle: Integer; armyindex: Integer; enemyarmy: Boolean; x1,y1, x2,y2: Float): boolean', @DScriptPlayerArmyCheckLinePointToPoint);
+  AUnit.Sub_0051A78C(' function PlayerArmyTestLineToEnemyArmy(plhandle: Integer; armyindex: Integer; enemyarmyindex: Integer; var resx, resy: Float): boolean', @DScriptPlayerArmyTestLineToEnemyArmy);
+  AUnit.Sub_0051A78C(' function PlayerArmyTestLineToPoint(plhandle: Integer; armyindex: Integer; x, y: Float; var resx, resy: Float): boolean', @DScriptPlayerArmyTestLineToPoint);
+  AUnit.Sub_0051A78C(' function PlayerArmyGroupSideLeftRight(plhandle: Integer; armyindex: Integer; enemyarmy: Boolean; groupindex: integer): integer', @DScriptPlayerArmyGroupSideLeftRight);
+  AUnit.Sub_0051A78C(' function GetPlayersLogicPointMaxDistance: Float', @DScriptGetPlayersLogicPointMaxDistance);
+  AUnit.Sub_0051A78C('procedure SetPlayersLogicPointMaxDistance(amaxdistance: Float)', @DScriptSetPlayersLogicPointMaxDistance);
+  AUnit.Sub_0051A78C(' function GetPlayersLogicPointMaxAngle: Float', @DScriptGetPlayersLogicPointMaxAngle);
+  AUnit.Sub_0051A78C('procedure SetPlayersLogicPointMaxAngle(amaxangle: Float)', @DScriptSetPlayersLogicPointMaxAngle);
+  AUnit.Sub_0051A78C('procedure DeletePlayerByHandle(plhandle: Integer)', @DScriptDeletePlayerByHandle);
+  AUnit.Sub_0051A78C('procedure AddPlayerEnemyPlayerByHandle(plhandle, enemyplhandle: Integer)', @DScriptAddPlayerEnemyPlayerByHandle);
+  AUnit.Sub_0051A78C('procedure AddPlayerFriendPlayerByHandle(plhandle, friendplhandle: Integer)', @DScriptAddPlayerFriendPlayerByHandle);
+  AUnit.Sub_0051A78C('procedure DeletePlayerEnemyPlayerByHandle(plhandle, enemyplhandle: Integer)', @DScriptDeletePlayerEnemyPlayerByHandle);
+  AUnit.Sub_0051A78C('procedure DeletePlayerFriendPlayerByHandle(plhandle, friendplhandle: Integer)', @DScriptDeletePlayerFriendPlayerByHandle);
+  AUnit.Sub_0051A78C('procedure ClearEnemyPlayersByHandle(plhandle: Integer)', @DScriptClearEnemyPlayersByHandle);
+  AUnit.Sub_0051A78C('procedure ClearFriendPlayersByHandle(plhandle: Integer)', @DScriptClearFriendPlayersByHandle);
+  AUnit.Sub_0051A78C(' function GetPlayerRaceNameByHandle(plhandle: Integer): String', @DScriptGetPlayerRaceNameByHandle);
+  AUnit.Sub_0051A78C(' function GetPlayerRaceTagByHandle(plhandle: Integer): Integer', @DScriptGetPlayerRaceTagByHandle);
+  AUnit.Sub_0051A78C(' function GetPlayerRaceIndexByHandle(plhnd: Integer): Integer', @DScriptGetPlayerRaceIndexByHandle);
+  AUnit.Sub_0051A78C('procedure SetPlayerRaceNameByHandle(const plhnd: Integer; const racename: String)', @DScriptSetPlayerRaceNameByHandle);
+  AUnit.Sub_0051A78C('procedure SetPlayerRaceTagByHandle(const plhnd, racetag: Integer)', @DScriptSetPlayerRaceTagByHandle);
+  AUnit.Sub_0051A78C('procedure SetPlayerRaceIndexByHandle(const plhnd, raceindex: Integer)', @DScriptSetPlayerRaceIndexByHandle);
+  AUnit.Sub_0051A78C(' function GetPlayersGlobalStateMachineEnabled(plhandle: Integer): Boolean', @DScriptGetPlayersGlobalStateMachineEnabled);
+  AUnit.Sub_0051A78C('procedure SetPlayersGlobalStateMachineEnabled(plhandle: Integer; enabled: boolean)', @DScriptSetPlayersGlobalStateMachineEnabled);
+  AUnit.Sub_0051A78C('procedure SetPlayerStretchBrushRestrictMode(plhandle: Integer; value: Boolean)', @DScriptSetPlayerStretchBrushRestrictMode);
+  AUnit.Sub_0051A78C(' function GetPlayerStretchBrushRestrictMode(plhandle: Integer): Boolean', @DScriptGetPlayerStretchBrushRestrictMode);
+  AUnit.Sub_0051A78C('procedure SetPlayerStretchBrushRestrictLTPoint(plhandle: Integer; ltpointx, ltpointy: Float)', @DScriptSetPlayerStretchBrushRestrictLTPoint);
+  AUnit.Sub_0051A78C('procedure SetPlayerStretchBrushRestrictRBPoint(plhandle: Integer; rbpointx, rbpointy: Float)', @DScriptSetPlayerStretchBrushRestrictRBPoint);
+  AUnit.Sub_0051A78C('procedure GetPlayerStretchBrushRestrictLTPoint(plhandle: Integer; var ltpointx: Float; var ltpointy: Float)', @DScriptGetPlayerStretchBrushRestrictLTPoint);
+  AUnit.Sub_0051A78C('procedure GetPlayerStretchBrushRestrictRBPoint(plhandle: Integer; var rbpointx: Float; var rbpointy: Float)', @DScriptGetPlayerStretchBrushRestrictRBPoint);
+  AUnit.Sub_0051A78C(' function GetPlayerArmyDistanceToPointByHandle(plhandle: Integer; armyindex: Integer; px, pz: Float): Float', @DScriptGetPlayerArmyDistanceToPointByHandle);
+  AUnit.Sub_0051A78C(' function GetPlayerEnemyArmyDistanceToPointByHandle(plhandle: Integer; armyindex: Integer; px, pz: Float): Float', @DScriptGetPlayerEnemyArmyDistanceToPointByHandle);
+  AUnit.Sub_0051A78C('procedure PlayerMoveToPlayerByHandle(plhandle, toplhandle: Integer)', @DScriptPlayerMoveToPlayerByHandle);
+  AUnit.Sub_0051A78C(' function GetPlayerArmyValueIndExistedByHandle(plhandle: Integer; armyindex: Integer; enemyarmy: Boolean; index: Integer): Boolean', @DScriptGetPlayerArmyValueIndExistedByHandle);
+  AUnit.Sub_0051A78C(' function GetPlayerArmyValueKeyExistedByHandle(plhandle: Integer; armyindex: Integer; enemyarmy: Boolean; const key: String): Boolean', @DScriptGetPlayerArmyValueKeyExistedByHandle);
+  AUnit.Sub_0051A78C('procedure SetPlayersSLogicFrmPoint(mindistance, maxdistance, maxangle: Float)', @DScriptSetPlayersSLogicFrmPoint);
+  AUnit.Sub_0051A78C('procedure GetPlayersSLogicFrmPoint(var mindistance: Float; var maxdistance: Float; var maxangle: Float)', @DScriptGetPlayersSLogicFrmPoint);
+  AUnit.Sub_0051A78C('procedure SetPlayerStretchBrushUseOffset(plhandle: Integer; useoffset: Boolean; offsetx, offsety, offsetz: Float)', @DScriptSetPlayerStretchBrushUseOffset);
+  AUnit.Sub_0051A78C('procedure GetPlayerStretchBrushUseOffset(plhandle: Integer; var useoffset: Boolean; var offsetx: Float; var offsety: Float; var offsetz: Float)', @DScriptGetPlayerStretchBrushUseOffset);
+  AUnit.Sub_0051A78C(' function GetSLogicFrmMaxWidth: Float', @DScriptGetSLogicFrmMaxWidth);
+  AUnit.Sub_0051A78C('procedure SetAllFormationLogicsMaxWidth(cmaxwidth: Float)', @DScriptSetAllFormationLogicsMaxWidth);
+  AUnit.Sub_0051A78C(' function GetSLogicTestLineDistance(vstartx, vstartz, vdirx, vdirz: Float): Float', @DScriptGetSLogicTestLineDistance);
+  AUnit.Sub_0051A78C('procedure GetCastlePlayerBounds(plhandle: Integer; var minx, maxx, miny, maxy: Float)', @DScriptGetCastlePlayerBounds);
+  AUnit.Sub_0051A78C(' function GetCastlePlayerOuterBarbakanHandle(plhandle: Integer): Integer', @DScriptGetCastlePlayerOuterBarbakanHandle);
+  AUnit.Sub_0051A78C(' function GetPlayerStretchLogicLinesGO(plhandle: Integer): Integer', @DScriptGetPlayerStretchLogicLinesGO);
+  AUnit.Sub_0051A78C('procedure SetPlayerStretchLogicLinesGO(plhandle: Integer; gohandle: Integer)', @DScriptSetPlayerStretchLogicLinesGO);
+  AUnit.Sub_0051A78C(' function GetPlayersStretchLogicLinesWallMode: Boolean', @DScriptGetPlayersStretchLogicLinesWallMode);
+  AUnit.Sub_0051A78C('procedure SetPlayersStretchLogicLinesWallMode(awallmode: Boolean)', @DScriptSetPlayersStretchLogicLinesWallMode);
+  AUnit.Sub_0051A78C(' function GetPlayersStretchTransferDist: Float', @DScriptGetPlayersStretchTransferDist);
+  AUnit.Sub_0051A78C('procedure SetPlayersStretchTransferDist(adist: Float)', @DScriptSetPlayersStretchTransferDist);
+  AUnit.Sub_0051A78C(' function PlayerGetArmySegmentDistanceByHandle(plhandle: Integer; armyindex: Integer; enemyarmy: Boolean; x1, z1, x2, z2: Float): Float', @DScriptPlayerGetArmySegmentDistanceByHandle);
+  AUnit.Sub_0051A78C(' function SLogicFrmPointGetPath(const startx, starty, endx, endy: Float): Boolean', @DScriptSLogicFrmPointGetPath);
+  AUnit.Sub_0051A78C(' function SLogicGetTrackPointsCount: Integer', @DScriptSLogicGetTrackPointsCount);
+  AUnit.Sub_0051A78C('procedure SLogicGetTrackPointByIndex(const ind: Integer; var posx, posy: Float)', @DScriptSLogicGetTrackPointByIndex);
+  AUnit.Sub_0051A78C(' function SLogicFrmRotateGetReactionRadius: Float', @DScriptSLogicFrmRotateGetReactionRadius);
+  AUnit.Sub_0051A78C('procedure SLogicFrmRotateSetReactionRadius(aradius: Float)', @DScriptSLogicFrmRotateSetReactionRadius);
+  AUnit.Sub_0051A78C(' function SLogicFrmRotateGetStretchRadius: Float', @DScriptSLogicFrmRotateGetStretchRadius);
+  AUnit.Sub_0051A78C('procedure SLogicFrmRotateSetStretchRadius(aradius: Float)', @DScriptSLogicFrmRotateSetStretchRadius);
+  AUnit.Sub_0051A78C(' function SLogicFrmRotateGetUseStretchRadius: Boolean', @DScriptSLogicFrmRotateGetUseStretchRadius);
+  AUnit.Sub_0051A78C('procedure SLogicFrmRotateSetUseStretchRadius(avalue: Boolean)', @DScriptSLogicFrmRotateSetUseStretchRadius);
+  AUnit.Sub_0051A78C(' function SLogicFrmRotateGetStretchResult: Integer', @DScriptSLogicFrmRotateGetStretchResult);
+  AUnit.Sub_0051A78C('procedure SLogicFrmRotateGetPosition(var posx: Float; var posy: Float; var posz: Float)', @DScriptSLogicFrmRotateGetPosition);
+  AUnit.Sub_0051A78C(' function SLogicFrmRotateGetAlignPosition: Boolean', @DScriptSLogicFrmRotateGetAlignPosition);
+  AUnit.Sub_0051A78C('procedure SLogicFrmRotateSetAlignPosition(avalue: Boolean)', @DScriptSLogicFrmRotateSetAlignPosition);
+  AUnit.Sub_0051A78C(' function SLogicFrmRotateGetAlignDefDirection: Boolean', @DScriptSLogicFrmRotateGetAlignDefDirection);
+  AUnit.Sub_0051A78C('procedure SLogicFrmRotateSetAlignDefDirection(avalue: Boolean)', @DScriptSLogicFrmRotateSetAlignDefDirection);
+  AUnit.Sub_0051A78C(' function SLogicFrmRotateGetBlockRadius: Float', @DScriptSLogicFrmRotateGetBlockRadius);
+  AUnit.Sub_0051A78C('procedure SLogicFrmRotateSetBlockRadius(aradius: Float)', @DScriptSLogicFrmRotateSetBlockRadius);
+  AUnit.Sub_0051A78C(' function SLogicFrmRotateGetSamplingDirRadius: Float', @DScriptSLogicFrmRotateGetSamplingDirRadius);
+  AUnit.Sub_0051A78C('procedure SLogicFrmRotateSetSamplingDirRadius(aradius: Float)', @DScriptSLogicFrmRotateSetSamplingDirRadius);
+  AUnit.Sub_0051A78C(' function SLogicFrmRotateGetDeltaAngle: Float', @DScriptSLogicFrmRotateGetDeltaAngle);
+  AUnit.Sub_0051A78C('procedure SLogicFrmRotateSetDeltaAngle(angle: Float)', @DScriptSLogicFrmRotateSetDeltaAngle);
+  AUnit.Sub_0051A78C('procedure SLogicFrmRotateGetDirection(var dirx: Float; var diry: Float; var dirz: Float)', @DScriptSLogicFrmRotateGetDirection);
+  AUnit.Sub_0051A78C(' function SLogicFrmRotateGetFindFreePosition: Boolean', @DScriptSLogicFrmRotateGetFindFreePosition);
+  AUnit.Sub_0051A78C('procedure SLogicFrmRotateSetFindFreePosition(avalue: Boolean)', @DScriptSLogicFrmRotateSetFindFreePosition);
+  AUnit.Sub_0051A78C(' function SLogicFrmRotateGetShift: Float', @DScriptSLogicFrmRotateGetShift);
+  AUnit.Sub_0051A78C('procedure SLogicFrmRotateSetShift(avalue: Float)', @DScriptSLogicFrmRotateSetShift);
+  AUnit.Sub_0051A78C(' function SLogicFrmRotateGetRowShift: Float', @DScriptSLogicFrmRotateGetRowShift);
+  AUnit.Sub_0051A78C('procedure SLogicFrmRotateSetRowShift(avalue: Float)', @DScriptSLogicFrmRotateSetRowShift);
+  AUnit.Sub_0051A78C(' function SLogicFrmRotateGetMaxWidth: Float', @DScriptSLogicFrmRotateGetMaxWidth);
+  AUnit.Sub_0051A78C('procedure SLogicFrmRotateSetMaxWidth(avalue: Float)', @DScriptSLogicFrmRotateSetMaxWidth);
+  AUnit.Sub_0051A78C(' function SLogicFrmRotateGetMaxGroupsDist: Float', @DScriptSLogicFrmRotateGetMaxGroupsDist);
+  AUnit.Sub_0051A78C('procedure SLogicFrmRotateSetMaxGroupsDist(avalue: Float)', @DScriptSLogicFrmRotateSetMaxGroupsDist);
+  AUnit.Sub_0051A78C(' function SLogicFrmRotateGetMaxGroupsAngle: Float', @DScriptSLogicFrmRotateGetMaxGroupsAngle);
+  AUnit.Sub_0051A78C('procedure SLogicFrmRotateSetMaxGroupsAngle(avalue: Float)', @DScriptSLogicFrmRotateSetMaxGroupsAngle);
+  AUnit.Sub_0051A78C(' function SLogicFrmRotateGetUseReflect: Boolean', @DScriptSLogicFrmRotateGetUseReflect);
+  AUnit.Sub_0051A78C('procedure SLogicFrmRotateSetUseReflect(avalue: Boolean)', @DScriptSLogicFrmRotateSetUseReflect);
+  AUnit.Sub_0051A78C(' function SLogicFrmRotateGetStaticDir: Boolean', @DScriptSLogicFrmRotateGetStaticDir);
+  AUnit.Sub_0051A78C('procedure SLogicFrmRotateSetStaticDir(avalue: Boolean)', @DScriptSLogicFrmRotateSetStaticDir);
+  AUnit.Sub_0051A78C(' function SLogicFrmRotateGetUsePointFormation: Boolean', @DScriptSLogicFrmRotateGetUsePointFormation);
+  AUnit.Sub_0051A78C('procedure SLogicFrmRotateSetUsePointFormation(avalue: Boolean)', @DScriptSLogicFrmRotateSetUsePointFormation);
+  AUnit.Sub_0051A78C(' function SLogicFrmRotateGetUseLinesFormation: Boolean', @DScriptSLogicFrmRotateGetUseLinesFormation);
+  AUnit.Sub_0051A78C('procedure SLogicFrmRotateSetUseLinesFormation(avalue: Boolean)', @DScriptSLogicFrmRotateSetUseLinesFormation);
+  AUnit.Sub_0051A78C('procedure ClearPlayerGameObjectsByHandle(plhandle: Integer)', @DScriptClearPlayerGameObjectsByHandle);
+  AUnit.Sub_0051A78C(' function GetPlayerCountOfGroupsByName(plname: String): Integer', @DScriptGetPlayerCountOfGroupsByName);
+  AUnit.Sub_0051A78C(' function GetPlayerCountOfGroupsByHandle(plhandle: Integer): Integer', @DScriptGetPlayerCountOfGroupsByHandle);
+  AUnit.Sub_0051A78C('procedure SetPlayerArmyTagByHandle(plhandle: Integer; armyindex: Integer; enemyarmy: Boolean; ctag: String)', @DScriptSetPlayerArmyTagByHandle);
+  AUnit.Sub_0051A78C(' function GetPlayerArmyTagByHandle(plhandle: Integer; armyindex: Integer; enemyarmy: Boolean): String', @DScriptGetPlayerArmyTagByHandle);
+  AUnit.Sub_0051A78C(' function GetPlayerArmyStackCountByHandle(plhandle: Integer; armyindex: Integer; enemyarmy: Boolean): Integer', @DScriptGetPlayerArmyStackCountByHandle);
+  AUnit.Sub_0051A78C('procedure GetPlayerArmyStackKeyValueByHandle(plhandle: Integer; armyindex: Integer; enemyarmy: Boolean; stackindex: Integer; var key: String; var value: String)', @DScriptGetPlayerArmyStackKeyValueByHandle);
+  AUnit.Sub_0051A78C('procedure FastClearPlayers(const pathdatathreadsafeclean: Boolean)', @DScriptFastClearPlayers);
+  AUnit.Sub_0051A78C(' function IsExistsGameObjectProperty(const racename: String; const basename: String): Boolean', @DScriptIsExistsGameObjectProperty);
+  AUnit.Sub_0051A78C(' function GetPlayerProgressOnLanByHandle(plhnd: Integer): Boolean', @DScriptGetPlayerProgressOnLanByHandle);
+  AUnit.Sub_0051A78C('procedure SetPlayerProgressOnLanByHandle(plhnd: Integer; val: Boolean)', @DScriptSetPlayerProgressOnLanByHandle);
+  AUnit.Sub_0051A78C(' function GetPlayerProgressOnEditByHandle(plhnd: Integer): Boolean', @DScriptGetPlayerProgressOnEditByHandle);
+  AUnit.Sub_0051A78C('procedure SetPlayerProgressOnEditByHandle(plhnd: Integer; val: Boolean)', @DScriptSetPlayerProgressOnEditByHandle);
+  AUnit.Sub_0051A78C(' function GetPlayerProgressOnceByHandle(plhnd: Integer): Boolean', @DScriptGetPlayerProgressOnceByHandle);
+  AUnit.Sub_0051A78C('procedure SetPlayerProgressOnceByHandle(plhnd: Integer; val: Boolean)', @DScriptSetPlayerProgressOnceByHandle);
+  AUnit.Sub_0051A78C(' function GetPlayerGlobalBeforeSaveStateName(plhnd: Integer): String', @DScriptGetPlayerGlobalBeforeSaveStateName);
+  AUnit.Sub_0051A78C('procedure SetPlayerGlobalBeforeSaveStateName(plhnd: Integer; state: String)', @DScriptSetPlayerGlobalBeforeSaveStateName);
+  AUnit.Sub_0051A78C(' function GetPlayerGlobalAfterLoadStateName(plhnd: Integer): String', @DScriptGetPlayerGlobalAfterLoadStateName);
+  AUnit.Sub_0051A78C('procedure SetPlayerGlobalAfterLoadStateName(plhnd: Integer; state: String)', @DScriptSetPlayerGlobalAfterLoadStateName);
+  AUnit.Sub_0051A78C(' function GetPlayerGroupsBeforeSaveStateName(plhnd: Integer): String', @DScriptGetPlayerGroupsBeforeSaveStateName);
+  AUnit.Sub_0051A78C('procedure SetPlayerGroupsBeforeSaveStateName(plhnd: Integer; state: String)', @DScriptSetPlayerGroupsBeforeSaveStateName);
+  AUnit.Sub_0051A78C(' function GetPlayerGroupsAfterLoadStateName(plhnd: Integer): String', @DScriptGetPlayerGroupsAfterLoadStateName);
+  AUnit.Sub_0051A78C('procedure SetPlayerGroupsAfterLoadStateName(plhnd: Integer; state: String)', @DScriptSetPlayerGroupsAfterLoadStateName);
+  AUnit.Sub_0051A78C(' function GetPlayerProgressSectionMax: Integer', @DScriptGetPlayerProgressSectionMax);
+  AUnit.Sub_0051A78C('procedure SetPlayerProgressSectionMax(val: Integer)', @DScriptSetPlayerProgressSectionMax);
+  AUnit.Sub_0051A78C(' function GetPlayerProgressSectionMaxByHandle(plhnd: Integer): Integer', @DScriptGetPlayerProgressSectionMaxByHandle);
+  AUnit.Sub_0051A78C('procedure SetPlayerProgressSectionMaxByHandle(plhnd: Integer; val: Integer)', @DScriptSetPlayerProgressSectionMaxByHandle);
+  AUnit.Sub_0051A78C(' function GetPlayerProgressSectionAutoClear(plhnd: Integer): Boolean', @DScriptGetPlayerProgressSectionAutoClear);
+  AUnit.Sub_0051A78C('procedure SetPlayerProgressSectionAutoClear(plhnd: Integer; val: Boolean)', @DScriptSetPlayerProgressSectionAutoClear);
+  AUnit.Sub_0051A78C(' function GetPlayerProgressSectionAutoClearInterval(plhnd: Integer): Integer', @DScriptGetPlayerProgressSectionAutoClearInterval);
+  AUnit.Sub_0051A78C('procedure SetPlayerProgressSectionAutoClearInterval(plhnd, val: Integer)', @DScriptSetPlayerProgressSectionAutoClearInterval);
+  AUnit.Sub_0051A78C(' function GetPlayerProgressSectionCount(plhnd: Integer): Integer', @DScriptGetPlayerProgressSectionCount);
+  AUnit.Sub_0051A78C(' function GetPlayerProgressSectionIntervalByIndex(plhnd, psindex: Integer): Integer', @DScriptGetPlayerProgressSectionIntervalByIndex);
+  AUnit.Sub_0051A78C(' function GetPlayerProgressSectionCountGOByIndex(plhnd, psindex: Integer): Integer', @DScriptGetPlayerProgressSectionCountGOByIndex);
+  AUnit.Sub_0051A78C(' function GetPlayerProgressSectionIndexByInterval(plhnd, psinterval: Integer): Integer', @DScriptGetPlayerProgressSectionIndexByInterval);
+  AUnit.Sub_0051A78C(' function GetOrAddPlayerProgressSectionByInterval(plhnd, psinterval: Integer): Integer', @DScriptGetOrAddPlayerProgressSectionByInterval);
+  AUnit.Sub_0051A78C('procedure SetPlayerProgressSectionOnReachedFuncByIndex(plhnd, psindex: Integer; psfunc: String)', @DScriptSetPlayerProgressSectionOnReachedFuncByIndex);
+  AUnit.Sub_0051A78C(' function GetPlayerProgressSectionOnReachedFuncByIndex(plhnd, psindex: Integer): String', @DScriptGetPlayerProgressSectionOnReachedFuncByIndex);
+  AUnit.Sub_0051A78C(' function GetPlayerProgressSectionGOHandleByIndex(plhnd, psindex, goindex: Integer): Integer', @DScriptGetPlayerProgressSectionGOHandleByIndex);
+  AUnit.Sub_0051A78C(' function GetProgressPlayersThread: Boolean', @DScriptGetProgressPlayersThread);
+  AUnit.Sub_0051A78C('procedure SetProgressPlayersThread(const v: Boolean)', @DScriptSetProgressPlayersThread);
+  AUnit.Sub_0051A78C(' function GetProgressPlayersPriority: Integer', @DScriptGetProgressPlayersPriority);
+  AUnit.Sub_0051A78C('procedure SetProgressPlayersPriority(const v: Integer)', @DScriptSetProgressPlayersPriority);
+  AUnit.Sub_0051A78C(' function GetProgressPlayersPerformance: Float', @DScriptGetProgressPlayersPerformance);
+  AUnit.Sub_0051A78C('procedure SetProgressMaxDisabled(const v: Boolean)', @DScriptSetProgressMaxDisabled);
+  AUnit.Sub_0051A78C(' function GetProgressMaxDisabled: Boolean', @DScriptGetProgressMaxDisabled);
   Result := True;
 end;
 
@@ -1970,7 +1970,7 @@ end;
 
 { 0x00696868 }
 procedure DScriptGetPlayerArmyDirectionToGroupByHandle(plhandle: Integer; armyindex: Integer; togrhandle: Integer; enemyarmy: Boolean; var dirx: Single; var diry: Single; var angle: Single); stdcall;
-var P: TXPlayer; G, E: TXGroup; A: TXArmy; Idx, I: Integer; V, W, D: TAffineVector;
+var P: TXPlayer; G, E: TXGroup; A: TXArmy; Idx, I: Integer; V, W, D, C: TAffineVector;
 begin
   P := PlayerOf(plhandle);
   Idx := armyindex;
@@ -1990,7 +1990,8 @@ begin
       begin
         E := TXGroup(A.FGroups.Sub_0089DF30(I));
         E.Sub_007B3C28;
-        OSWGeometry.Sub_004A23F8(V, E.Sub_007B40C4);
+        E.Sub_007B40C4(C);
+        OSWGeometry.Sub_004A23F8(V, C);
       end;
       if A.FGroups.FCount > 0 then
         OSWGeometry.Sub_004A35D4(V, 1.0 / A.FGroups.FCount);
@@ -2034,7 +2035,7 @@ begin
     if not enemyarmy then A := P.FArmies.Sub_0078A03C(armyindex)
     else A := P.FEnemyArmies.Sub_0078A03C(armyindex);
     if A <> nil then
-      Result := OSWGeometry.Sub_004A31FC(OSWGeometry.Sub_004A2504(A.FRect[0], A.FRect[1]))
+      Result := OSWGeometry.Sub_004A31FC(OSWGeometry.Sub_004A2504(A.FCorners[0], A.FCorners[1]))
     else
       Result := 0;
   end
@@ -2052,7 +2053,7 @@ begin
     if not enemyarmy then A := P.FArmies.Sub_0078A03C(armyindex)
     else A := P.FEnemyArmies.Sub_0078A03C(armyindex);
     if A <> nil then
-      Result := OSWGeometry.Sub_004A31FC(OSWGeometry.Sub_004A2504(A.FRect[1], A.FRect[2]))
+      Result := OSWGeometry.Sub_004A31FC(OSWGeometry.Sub_004A2504(A.FCorners[1], A.FCorners[2]))
     else
       Result := 0;
   end
@@ -2090,7 +2091,7 @@ begin
   if (P <> nil) and (A <> nil) then
   begin
     S := name;
-    Result := A.FValues.Sub_008653E4(S);
+    Result := A.FStateMachines.Sub_008653E4(S);
   end
   else
     Result := '';
@@ -2107,7 +2108,7 @@ begin
   begin
     S := name;
     V := value;
-    A.FValues.Sub_00865458(S, V);
+    A.FStateMachines.Sub_00865458(S, V);
   end;
 end;
 
@@ -2121,7 +2122,7 @@ begin
   if (P <> nil) and (A <> nil) then
   begin
     S := name;
-    Result := StrToIntDef(A.FValues.Sub_008653E4(S), 0);
+    Result := StrToIntDef(A.FStateMachines.Sub_008653E4(S), 0);
   end
   else
     Result := 0;
@@ -2137,7 +2138,7 @@ begin
   if (P <> nil) and (A <> nil) then
   begin
     S := name;
-    A.FValues.Sub_00865458(S, IntToStr(value));
+    A.FStateMachines.Sub_00865458(S, IntToStr(value));
   end;
 end;
 
@@ -2151,7 +2152,7 @@ begin
   if (P <> nil) and (A <> nil) then
   begin
     S := name;
-    Result := OSWUtils.ReadReal(A.FValues.Sub_008653E4(S), 0);
+    Result := OSWUtils.Sub_0089A5D4(A.FStateMachines.Sub_008653E4(S), 0);
   end
   else
     Result := 0;
@@ -2168,7 +2169,7 @@ begin
   begin
     S := name;
     F := value;
-    A.FValues.Sub_00865458(S, OSWUtils.RealText(F));
+    A.FStateMachines.Sub_00865458(S, OSWUtils.Sub_0089A60C(F));
   end;
 end;
 
@@ -2182,7 +2183,7 @@ begin
   if (P <> nil) and (A <> nil) then
   begin
     V := value;
-    A.FValues.Sub_00865418(index, V);
+    A.FStateMachines.Sub_00865418(index, V);
   end;
 end;
 
@@ -2194,7 +2195,7 @@ begin
   if not enemyarmy then A := P.FArmies.Sub_0078A03C(armyindex)
   else A := P.FEnemyArmies.Sub_0078A03C(armyindex);
   if (P <> nil) and (A <> nil) then
-    Result := A.FValues.Sub_008653AC(index)
+    Result := A.FStateMachines.Sub_008653AC(index)
   else
     Result := '';
 end;
@@ -2207,7 +2208,7 @@ begin
   if not enemyarmy then A := P.FArmies.Sub_0078A03C(armyindex)
   else A := P.FEnemyArmies.Sub_0078A03C(armyindex);
   if (P <> nil) and (A <> nil) then
-    Result := StrToIntDef(A.FValues.Sub_008653AC(index), 0)
+    Result := StrToIntDef(A.FStateMachines.Sub_008653AC(index), 0)
   else
     Result := 0;
 end;
@@ -2220,7 +2221,7 @@ begin
   if not enemyarmy then A := P.FArmies.Sub_0078A03C(armyindex)
   else A := P.FEnemyArmies.Sub_0078A03C(armyindex);
   if (P <> nil) and (A <> nil) then
-    A.FValues.Sub_00865418(index, IntToStr(value));
+    A.FStateMachines.Sub_00865418(index, IntToStr(value));
 end;
 
 { 0x00697194 }
@@ -2231,7 +2232,7 @@ begin
   if not enemyarmy then A := P.FArmies.Sub_0078A03C(armyindex)
   else A := P.FEnemyArmies.Sub_0078A03C(armyindex);
   if (P <> nil) and (A <> nil) then
-    Result := OSWUtils.ReadReal(A.FValues.Sub_008653AC(index), 0)
+    Result := OSWUtils.Sub_0089A5D4(A.FStateMachines.Sub_008653AC(index), 0)
   else
     Result := 0;
 end;
@@ -2246,7 +2247,7 @@ begin
   if (P <> nil) and (A <> nil) then
   begin
     F := value;
-    A.FValues.Sub_00865418(index, OSWUtils.RealText(F));
+    A.FStateMachines.Sub_00865418(index, OSWUtils.Sub_0089A60C(F));
   end;
 end;
 
@@ -2297,7 +2298,7 @@ end;
 function DScriptGetPlayerGrHandle(const playername: AnsiString; const groupname: AnsiString): Integer; stdcall;
 var G: TXGroup;
 begin
-  G := Script.Sub_00705EA4(playername, groupname);
+  G := TXGroup(Script.Sub_00705EA4(playername, groupname));
   if G <> nil then Result := G.Sub_007B03C0 else Result := 0;
 end;
 
@@ -2307,7 +2308,7 @@ var P: TXPlayer;
 begin
   P := PlayerOf(playerhandle);
   if P = nil then Result := 0
-  else Result := P.FGroups.Sub_007C0104(groupname).Sub_007B03C0;
+  else Result := TXGroups(P.FGroups).Sub_007C0104(groupname).Sub_007B03C0;
 end;
 
 { 0x00697428 }
@@ -2359,8 +2360,8 @@ begin
     else A := P.FEnemyArmies.Sub_0078A03C(armyindex);
     if A <> nil then
     begin
-      posx := A.FFrontCenter[0];
-      posz := A.FFrontCenter[2];
+      posx := A.FCenter[0];
+      posz := A.FCenter[2];
     end;
   end;
 end;
@@ -2381,7 +2382,7 @@ begin
     B := T.FArmies.Sub_0078A03C(toarmyindex);
     if (A <> nil) and (B <> nil) then
     begin
-      D := OSWGeometry.Sub_004A2504(A.FFrontCenter, B.Sub_00789CDC);
+      D := OSWGeometry.Sub_004A2504(A.FCenter, B.Sub_00789CDC);
       D[1] := 0;
       if OSWGeometry.Sub_004A31FC(D) > 1E-6 then
         OSWGeometry.Sub_004A328C(D)
@@ -2574,7 +2575,7 @@ begin
     B := P.FEnemyArmies.Sub_0078A03C(enemyarmyindex);
     if (A <> nil) and (B <> nil) then
     begin
-      D := OSWGeometry.Sub_004A2504(A.FFrontCenter, B.Sub_00789CDC);
+      D := OSWGeometry.Sub_004A2504(A.FCenter, B.Sub_00789CDC);
       D[1] := 0;
       if OSWGeometry.Sub_004A31FC(D) > 1E-6 then
         OSWGeometry.Sub_004A328C(D)
@@ -2618,7 +2619,7 @@ begin
     if A <> nil then
     begin
       V[0] := posx; V[1] := 0; V[2] := posz;
-      A.FStretchPos := V;
+      A.FField90 := V;
     end;
   end;
 end;
@@ -2634,7 +2635,7 @@ begin
     else A := P.FEnemyArmies.Sub_0078A03C(armyindex);
     if A <> nil then
     begin
-      V := A.FStretchPos;
+      V := A.FField90;
       posx := V[0];
       posz := V[2];
     end;
@@ -2696,7 +2697,7 @@ begin
   begin
     if A.FGroups.FCount > 0 then
     begin
-      F := A.FFrontCenter;
+      F := A.FCenter;
       T := B.Sub_00789CDC;
       Result := TXGroup(A.FGroups.Sub_0089DF30(0)).Sub_007B55D0(F, T, 0.5);
     end
@@ -2772,9 +2773,9 @@ begin
   begin
     if A.FGroups.FCount > 0 then
     begin
-      F := A.FFrontCenter;
+      F := A.FCenter;
       T := B.Sub_00789CDC;
-      Result := TXGroup(A.FGroups.Sub_0089DF30(0)).Sub_007B59F8(F, T, 0.5, R);
+      Result := TXGroup(A.FGroups.Sub_0089DF30(0)).Sub_007B59F8(F, T, R, 0.5);
       resx := R[0];
       resy := R[2];
     end
@@ -2794,9 +2795,9 @@ begin
     A := P.FArmies.Sub_0078A03C(armyindex);
     if (A <> nil) and (A.FGroups.FCount > 0) then
     begin
-      F := A.FFrontCenter;
+      F := A.FCenter;
       T := OSWGeometry.Sub_004A2188(x, 0, y);
-      Result := TXGroup(A.FGroups.Sub_0089DF30(0)).Sub_007B59F8(F, T, 0.5, R);
+      Result := TXGroup(A.FGroups.Sub_0089DF30(0)).Sub_007B59F8(F, T, R, 0.5);
       resx := R[0];
       resy := R[2];
     end;
@@ -2919,7 +2920,7 @@ function DScriptGetPlayerRaceNameByHandle(plhandle: Integer): AnsiString; stdcal
 var P: TXPlayer;
 begin
   P := PlayerOf(plhandle);
-  if P <> nil then Result := P.FRace.FName else Result := '';
+  if P <> nil then Result := TXRace(P.FRace).FName else Result := '';
 end;
 
 { 0x00698328 }
@@ -2927,7 +2928,7 @@ function DScriptGetPlayerRaceTagByHandle(plhandle: Integer): Integer; stdcall;
 var P: TXPlayer;
 begin
   P := PlayerOf(plhandle);
-  if P <> nil then Result := P.FRace.FTag else Result := 0;
+  if P <> nil then Result := TXRace(P.FRace).FTag else Result := 0;
 end;
 
 { 0x0069834C }
@@ -2935,7 +2936,7 @@ function DScriptGetPlayerRaceIndexByHandle(plhnd: Integer): Integer; stdcall;
 var P: TXPlayer;
 begin
   P := PlayerOf(plhnd);
-  if P <> nil then Result := P.FRace.Index else Result := 0;
+  if P <> nil then Result := TXRace(P.FRace).Index else Result := 0;
 end;
 
 { 0x00698370 }
@@ -3107,7 +3108,7 @@ begin
   P := PlayerOf(plhandle);
   if not enemyarmy then A := P.FArmies.Sub_0078A03C(armyindex)
   else A := P.FEnemyArmies.Sub_0078A03C(armyindex);
-  if (P <> nil) and (A <> nil) then Result := A.FValues.Sub_00866100(index)
+  if (P <> nil) and (A <> nil) then Result := A.FStateMachines.Sub_00866100(index)
   else Result := False;
 end;
 
@@ -3118,7 +3119,7 @@ begin
   P := PlayerOf(plhandle);
   if not enemyarmy then A := P.FArmies.Sub_0078A03C(armyindex)
   else A := P.FEnemyArmies.Sub_0078A03C(armyindex);
-  if (P <> nil) and (A <> nil) then Result := A.FValues.Sub_008660E8(key)
+  if (P <> nil) and (A <> nil) then Result := A.FStateMachines.Sub_008660E8(key)
   else Result := False;
 end;
 
@@ -3404,7 +3405,7 @@ begin
     begin
       V1 := OSWGeometry.Sub_004A2144(x1, 0, z1);
       V2 := OSWGeometry.Sub_004A2144(x2, 0, z2);
-      Result := XMath.Sub_00510324(P.FArmies.Sub_0078A03C(armyindex).FRect, V1, V2);
+      Result := XMath.Sub_00510324(P.FArmies.Sub_0078A03C(armyindex).FCorners, V1, V2);
     end;
 end;
 
@@ -3751,7 +3752,7 @@ begin
   begin
     if not enemyarmy then A := P.FArmies.Sub_0078A03C(armyindex)
     else A := P.FEnemyArmies.Sub_0078A03C(armyindex);
-    A.FTag := ctag; { no test of the army, as in the original }
+    A.FField0A4 := ctag; { no test of the army, as in the original }
   end;
 end;
 
@@ -3765,7 +3766,7 @@ begin
   begin
     if not enemyarmy then A := P.FArmies.Sub_0078A03C(armyindex)
     else A := P.FEnemyArmies.Sub_0078A03C(armyindex);
-    if A <> nil then Result := A.FTag;
+    if A <> nil then Result := A.FField0A4;
   end;
 end;
 
@@ -3779,7 +3780,7 @@ begin
   begin
     if not enemyarmy then A := P.FArmies.Sub_0078A03C(armyindex)
     else A := P.FEnemyArmies.Sub_0078A03C(armyindex);
-    if A <> nil then Result := A.FValues.Sub_00865328;
+    if A <> nil then Result := A.FStateMachines.Sub_00865328;
   end;
 end;
 
@@ -3792,10 +3793,10 @@ begin
   begin
     if not enemyarmy then A := P.FArmies.Sub_0078A03C(armyindex)
     else A := P.FEnemyArmies.Sub_0078A03C(armyindex);
-    if (A <> nil) and A.FValues.Sub_00866100(stackindex) then
+    if (A <> nil) and A.FStateMachines.Sub_00866100(stackindex) then
     begin
-      key := A.FValues.Sub_00865374(stackindex);
-      value := A.FValues.Sub_008653AC(stackindex);
+      key := A.FStateMachines.Sub_00865374(stackindex);
+      value := A.FStateMachines.Sub_008653AC(stackindex);
     end;
   end;
 end;
@@ -3811,7 +3812,7 @@ function DScriptIsExistsGameObjectProperty(const racename: AnsiString; const bas
 var R: TXRace; C: TXObjectCollection;
 begin
   R := Project.GetRaces.Sub_00572DF0(racename);
-  if R <> nil then C := R.FObjects else C := nil;
+  if R <> nil then C := R.FObjectCollection else C := nil;
   if C <> nil then Result := C.Sub_00573F58(basename) <> nil
   else Result := False;
 end;

@@ -1433,8 +1433,8 @@ begin
   Sub_004A569C(P1, P2, P3, N);
   if FPolygonOffsetFactor + FPolygonOffsetUnits <> 0 then
   begin
-    OldFactor := rci.GLStates.FPolygonOffsetFactor;
-    OldUnits := rci.GLStates.FPolygonOffsetUnits;
+    OldFactor := rci.GLStates.PolygonOffsetFactor;
+    OldUnits := rci.GLStates.PolygonOffsetUnits;
     OldOffsetFill := stPolygonOffsetFill in rci.GLStates.States;
     rci.GLStates.Sub_0088EF90(stPolygonOffsetFill);
     rci.GLStates.Sub_0088FC48(FPolygonOffsetFactor, FPolygonOffsetUnits);

@@ -29,7 +29,7 @@ type
   TXDecalCollection = class;
 
   TXDecal = class(TOSWCustomSceneObject)
-  private
+  public { f5: private in the native class; read and written by XBehaviours }
     FName: AnsiString;                            { A8 }
     FHeightField: TXHeightField;                  { AC }
     FWidth: Single;                               { B0 }

@@ -123,7 +123,7 @@ type
     procedure Sub_004C9A0C(var rci: TRenderContextInfo); override;          { slot 90 }
     procedure Sub_004CBF58(var rci: TRenderContextInfo; renderSelf, renderChildren: Boolean); override; { slot 98 }
     procedure Sub_00509C08; override;                                       { slot B4 }
-    procedure Sub_00509C6C; override;                                       { slot B8 }
+    procedure Sub_00509C6C(var rci: TRenderContextInfo); override;          { slot B8, 0x552478 (empty) }
     procedure Sub_00509468(const AFileName: String; AStream: TStream); override;  { slot D0 LoadFromStream }
     { 0x00551BA0: the next frame of the blend range }
     function Sub_00551BA0: Integer;
@@ -739,7 +739,8 @@ begin
     FOnMaterialChanged(Self);
 end;
 
-procedure TXBaseActor.Sub_00509C6C;
+{ 0x552478: ret (does not call the inherited PrepareBuildList) }
+procedure TXBaseActor.Sub_00509C6C(var rci: TRenderContextInfo);
 begin
 end;
 

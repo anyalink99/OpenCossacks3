@@ -408,7 +408,7 @@ begin
   if Sub_0086A1CC and (Index = FSelStart) and (FLogicWidth > 0) then
   begin
     if G00903F98 then
-      Pos[0] := Pos[0] - (CharWidth + Font.F34);
+      Pos[0] := Pos[0] - (CharWidth + Font.HSpace);
     if FLogicWidth < Pos[0] then
       FScrollOffset := FLogicWidth - (Pos[0] - FScrollOffset)
     else if Pos[0] < 0 then

@@ -59,7 +59,7 @@ type
 
   { native VMT 0x867120, InstanceSize $114 }
   TOSWBaseGui = class(TOSWBaseSceneObject)
-  protected
+  public { f5: protected in the native class; read by XDScriptGui }
     FWidth: Integer;                             { A0 }
   public { XGuiComboBox sets the layout of its scroll bar child }
     FHeight: Integer;                            { A4 }
@@ -74,7 +74,7 @@ type
     FNoZWrite: Boolean;                          { C4 }
     FAllowScroll: Boolean;                       { C5 }
     FNoScreenRect: Boolean;                      { C6 }
-  protected
+  public { f5: protected in the native class; read by XDScriptGui }
     FBlinkTime: Single;                          { C8 }
     FBlinkCount: Integer;                        { CC }
     FBlinkInterval: Single;                      { D0 }
@@ -144,7 +144,7 @@ type
   public   { PORT: set by XGuiScroll }
     FOnMouseDown: TOSWGuiMouseAction;            { 118 }
     FOnMouseMove: TOSWGuiMouseMoveAction;        { 120 }
-  protected
+  public { f5: protected in the native class; read by XDScriptGui }
     FOnMouseUp: TOSWGuiMouseAction;              { 128 }
     FOnMouseEnter: TNotifyEvent;                 { 130 }
     FOnMouseLeave: TNotifyEvent;                 { 138 }
@@ -156,7 +156,9 @@ type
     FOnFocusGot: TNotifyEvent;                   { 168 }
     FEvents: TOSWControlEvents;                  { 170 }
     FMouseButtons: TOSWGuiMouseButtons;          { 171 }
+  public { t5d: cleared by XManager 0x741C90 }
     FGuiName: String;                            { 174 }
+  public { f5: protected in the native class; read by XDScriptGui }
     FInherited: String;                          { 178 }
     FHint: String;                               { 17C }
     FTabOrder: Integer;                          { 180 }
@@ -223,7 +225,7 @@ type
 
   { native VMT 0x867480, InstanceSize $20C }
   TOSWBaseGuiTextControl = class(TOSWBaseGuiControl)
-  protected
+  public { f5: protected in the native class; read by XDScriptGui }
     FTextVAlign: TOSWVAlign;                     { 188 }
     FTextHAlign: TOSWHAlign;                     { 189 }
     FTextOffsetX: Integer;                       { 18C }
@@ -259,6 +261,7 @@ type
       W, H: Integer; OnChar: TBitmapFontCharEvent); virtual;                                             { slot 83: draw wide text }
     procedure Sub_0086AC3C(const Text: AnsiString; var W, H: Integer); virtual;          { slot 84: text extent }
     function Sub_0086AC1C: Byte;                                                         { font alignment of FTextHAlign }
+    function Sub_0086AC38: Byte;                                                         { f5: font layout, always 0 (0x86AC38) }
     property Caption: String read FCaption write Sub_0086BF48;
     property CaptionW: WideString read FCaptionW write Sub_0086BF68;
     property TextColor: TVector read FTextColor write FTextColor;
@@ -275,7 +278,7 @@ type
 
   { native VMT 0x867850, InstanceSize $264 }
   TOSWImageGuiControl = class(TOSWBaseGuiTextControl)
-  protected
+  public { f5: protected in the native class; read by XDScriptGui }
     FMaterial: TOSWMaterial;                     { 210 }
     FFadeOptions: TOSWFadeOptions;               { 214 }
     FFadeTime: Single;                           { 218 }
@@ -1668,6 +1671,12 @@ begin
     Result := 1
   else
     Result := 0;
+end;
+
+{ 0x86AC38: xor eax, eax; ret }
+function TOSWBaseGuiTextControl.Sub_0086AC38: Byte;
+begin
+  Result := 0;
 end;
 
 procedure TOSWBaseGuiTextControl.Sub_0086AC3C(const Text: AnsiString; var W, H: Integer);

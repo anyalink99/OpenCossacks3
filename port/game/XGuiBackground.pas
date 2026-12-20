@@ -13,7 +13,7 @@ uses Classes, Types, OC3Random, GL, OSWMisc, OSWScene, OSWGui, OSWTexture, OSWVe
 
 type
   TXGuiBackground = class(TOSWBaseGuiControl)
-  private
+  public { f5: private in the native class; read and written by XDScriptGui }
     FMatSideLeft: TOSWMaterial;                  { 188 }
     FMatSideRight: TOSWMaterial;                 { 18C }
     FMatSideTop: TOSWMaterial;                   { 190 }
@@ -74,6 +74,8 @@ type
   end;
 
 implementation
+
+uses OSWGeometry;
 
 { TXGuiBackground }
 

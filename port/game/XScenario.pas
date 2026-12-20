@@ -362,8 +362,8 @@ begin
   if (Sub_007A29FC <> nil) and (Track <> nil) then
   begin
     Track.Sub_00597F54(0);
-    if not Track.Sub_00597F88 then
-      Track.Sub_00597F8C(True);
+    if Track.Sub_00597F88 = 0 then { 0 = stop }
+      Track.Sub_00597F8C(1);     { 1 = once }
     TXCameraTrackList(Sub_007A29FC).CurrentTrackName := FCameraTrackName;
     TXCameraTrackList(Sub_007A29FC).Enable := True;
   end;

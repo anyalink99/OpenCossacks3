@@ -169,7 +169,7 @@ procedure Sub_005DBDC0(RenderTree: TObject);
 implementation
 
 uses
-  OSWSerializer, XMiniMap, XPerformanceView, XSedimentInterface, XEnvironment, XWaterShader, XWater;
+  OSWSerializer, OSWObjects, OSWGui, XMiniMap, XPerformanceView, XSedimentInterface, XEnvironment, XWaterShader, XWater;
 
 { HDR type names (native constant table at 0x8F5E88, reached through slot 0x8FBE30). }
 const
@@ -389,7 +389,7 @@ begin
     V.FPositionX := -10;
     V.FPositionY := 10;
     V.Sub_0086BF48('Lan Send');
-    TOSWLineBase(V.FLine).FLineColor.Sub_004E9BF0(1, 1, 1, 0.6);
+    TOSWLineBase(V.FLine).LineColor.Sub_004E9BF0(1, 1, 1, 0.6);
     V.FHAlign := TOSWHAlign(3);
     V.FVAlign := TOSWVAlign(0);
   end;
@@ -403,7 +403,7 @@ begin
     V.FPositionX := -10;
     V.FPositionY := TXPerfView(FPerfViewLanSend).FPositionY + 10 + TXPerfView(FPerfViewLanSend).FLogicHeight;
     V.Sub_0086BF48('Lan Receive');
-    TOSWLineBase(V.FLine).FLineColor.Sub_004E9BF0(1, 1, 1, 0.6);
+    TOSWLineBase(V.FLine).LineColor.Sub_004E9BF0(1, 1, 1, 0.6);
     V.FHAlign := TOSWHAlign(3);
     V.FVAlign := TOSWVAlign(0);
   end;

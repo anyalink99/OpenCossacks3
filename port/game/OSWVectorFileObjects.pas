@@ -617,7 +617,6 @@ type
     procedure Sub_00509AAC(AFile: TVectorFile); virtual;        { slot B0 PrepareVectorFile }
     procedure Sub_00509C08; virtual;                            { slot B4 }
     procedure Sub_00509C6C(var rci: TRenderContextInfo); overload; virtual; { slot B8 PrepareBuildList }
-    procedure Sub_00509C6C; overload; virtual;                  { PORT: compat slot, see the implementation }
     function Sub_00509C98: TMeshObjectList; virtual;            { slot BC MeshObjects }
     procedure Sub_00509CA0(Source: TPersistent); virtual;       { slot C0 }
     procedure Sub_00509ABC; virtual;                            { slot C4 PerformAutoCentering }
@@ -655,6 +654,10 @@ var
   G008F5C70: Integer;
   G008F5C6C: Integer;
   G008F5C7C: Integer;
+  { 0x8F5C80 / 0x8F5C84 / 0x8F5C88: counters of the shader skinned renders (per frame / blended) and their bones }
+  G008F5C80: Integer;
+  G008F5C84: Integer;
+  G008F5C88: Integer;
   { 0x8F5C8C: the render group id of BuildList (initial 1) }
   vNextRenderGroupID: Integer = 1;
   { 0x902EE8 }
@@ -674,10 +677,6 @@ uses
 resourcestring
   { 0x4C62C4 (resourcestring 65200) }
   glsUnknownExtension = 'Unknown file extension (%s), maybe you forgot to add the support unit to your uses? (%s?)';
-
-var
-  { PORT: flag of the compat slot TOSWBaseMesh.Sub_00509C6C (see there) }
-  GCompatPrepareBuildList: Boolean;
 
 { ---------------------------------------------------------------- vector file formats }
 
@@ -4845,31 +4844,933 @@ begin
   Inc(G008F5C78);
 end;
 
-{ The skinned render core. PORT: body missing for the routines marked below (0x4FC528..0x504308, about 35 KB of
-  native code: software and shader skinning with vertex buffers); they render nothing yet. }
+{ The skinned render core (0x4FC528..0x504308): software skinning (FBoneMatrices or one skeleton frame) and
+  shader skinning (bone matrices as a uniform, weights / bone indices as texture coordinates). }
 
 { 0x4FC528 }
 procedure TSkinnedMeshObject.Sub_004FC528(var rci: TRenderContextInfo);
+var
+  SV, SN: PAffineVector;
+  J: Integer;
+  FG: TFGVertexNormalTexIndexList;
+  VL, NL: PAffineVectorArray;
+  V, N: PAffineVector;
+  TL: PAffineVectorArray;
+  NIdx, TIdx, VIdx: PIntegerArray;
+  EV, EN, ET: PAffineVectorArray;
+  I: Integer;
 begin
-  { PORT: body missing }
+  FG := TFGVertexNormalTexIndexList(FFaceGroups.Sub_00509074(0));
+  VIdx := FG.FVertexIndices.List;
+  if FG.FNormalIndices.Count > 0 then
+    NIdx := FG.FNormalIndices.List
+  else
+    NIdx := VIdx;
+  if FG.FTexCoordIndices.Count > 0 then
+    TIdx := FG.FTexCoordIndices.List
+  else
+    TIdx := VIdx;
+  TL := FTexCoords.List;
+  if (FList80.Count <> FVertices.Count) or (FArraysDeclared and (FList90.Count <> FG.FVertexIndices.Count)) then
+  begin
+    FList80.Sub_004A95B4(FVertices.Count);
+    FList84.Sub_004A95B4(FNormals.Count);
+    if FArraysDeclared then
+    begin
+      FList90.Sub_004A95B4(FG.FVertexIndices.Count);
+      FList94.Sub_004A95B4(FG.FVertexIndices.Count);
+      FList98.Sub_004A95B4(FG.FVertexIndices.Count);
+      ET := FList98.List;
+      for I := FG.FVertexIndices.Count - 1 downto 0 do
+        ET^[I] := TL^[TIdx^[I]];
+    end;
+  end;
+  VL := FVertices.List;
+  if not rci.ignoreMaterials then
+  begin
+    NL := FNormals.List;
+    for I := FVertices.Count - 1 downto 0 do
+    begin
+      SV := @FList80.List^[I];
+      SN := @FList84.List^[I];
+      SV^ := NullVector;
+      SN^ := NullVector;
+      V := @VL^[I];
+      N := @NL^[I];
+      for J := 0 to FBonesPerVertex - 1 do
+        with FVerticesBonesWeights^[I]^[J] do
+          if PInteger(@Weight)^ <> 0 then
+          begin
+            Sub_004A2718(SV^, V^, FBoneMatrices^[BoneID], Weight);
+            Sub_004A26B4(SN^, N^, FBoneMatrices^[BoneID], Weight);
+          end
+          else
+            Break;
+    end;
+  end
+  else
+    for I := FVertices.Count - 1 downto 0 do
+    begin
+      SV := @FList80.List^[I];
+      SV^ := NullVector;
+      V := @VL^[I];
+      for J := 0 to FBonesPerVertex - 1 do
+        with FVerticesBonesWeights^[I]^[J] do
+          if PInteger(@Weight)^ <> 0 then
+            Sub_004A2718(SV^, V^, FBoneMatrices^[BoneID], Weight)
+          else
+            Break;
+    end;
+  VL := FList80.List;
+  NL := FList84.List;
+  if FArraysDeclared then
+  begin
+    if not rci.ignoreMaterials then
+    begin
+      EV := FList90.List;
+      EN := FList94.List;
+      ET := FList98.List;
+      for I := FList90.Count - 1 downto 0 do
+      begin
+        EN^[I] := NL^[NIdx^[I]];
+        EV^[I] := VL^[VIdx^[I]];
+      end;
+      glEnableClientState($8074);
+      glVertexPointer(3, $1406, 0, EV);
+      glEnableClientState($8075);
+      glNormalPointer($1406, 0, EN);
+      xglEnableClientState($8078);
+      xglTexCoordPointer(2, $1406, 12, ET);
+      if GL_EXT_compiled_vertex_array then
+        glLockArraysEXT(0, FList90.Count);
+      glDrawArrays(4, 0, FList90.Count);
+      if GL_EXT_compiled_vertex_array then
+        glUnlockArraysEXT;
+      xglDisableClientState($8078);
+      glDisableClientState($8075);
+      glDisableClientState($8074);
+    end
+    else
+    begin
+      glEnableClientState($8074);
+      glVertexPointer(3, $1406, 0, VL);
+      if GL_EXT_compiled_vertex_array then
+        glLockArraysEXT(0, FList80.Count);
+      glDrawElements(4, FG.FVertexIndices.Count, $1405, VIdx);
+      if GL_EXT_compiled_vertex_array then
+        glUnlockArraysEXT;
+      glDisableClientState($8074);
+    end;
+  end
+  else
+  begin
+    glBegin(4);
+    if not rci.ignoreMaterials then
+      for I := 0 to FG.FVertexIndices.Count - 1 do
+      begin
+        glNormal3fv(@NL^[NIdx^[I]]);
+        xglTexCoord2fv(@TL^[TIdx^[I]]);
+        glVertex3fv(@VL^[VIdx^[I]]);
+      end
+    else
+      for I := 0 to FG.FVertexIndices.Count - 1 do
+        glVertex3fv(@VL^[VIdx^[I]]);
+    glEnd;
+  end;
+  FLastFrame := -1;
+  FFieldF0 := -1;
+  Inc(G008F5C70);
+  Inc(G008F5C7C, FSkeletonFrames.Count);
 end;
 
 { 0x4FCAB0 }
 procedure TSkinnedMeshObject.Sub_004FCAB0(var rci: TRenderContextInfo);
+var
+  SV, SN, STg, SBn: PAffineVector;
+  J: Integer;
+  FG: TFGVertexNormalTexIndexList;
+  VL, NL, TgL, BnL: PAffineVectorArray;
+  V, N, Tg, Bn: PAffineVector;
+  TL: PAffineVectorArray;
+  NIdx, TIdx, VIdx: PIntegerArray;
+  EV, EN, ETg, EBn, ET: PAffineVectorArray;
+  I: Integer;
 begin
-  { PORT: body missing }
+  FG := TFGVertexNormalTexIndexList(FFaceGroups.Sub_00509074(0));
+  VIdx := FG.FVertexIndices.List;
+  if FG.FNormalIndices.Count > 0 then
+    NIdx := FG.FNormalIndices.List
+  else
+    NIdx := VIdx;
+  if FG.FTexCoordIndices.Count > 0 then
+    TIdx := FG.FTexCoordIndices.List
+  else
+    TIdx := VIdx;
+  TL := FTexCoords.List;
+  if (FList80.Count <> FVertices.Count) or (FArraysDeclared and (FList90.Count <> FG.FVertexIndices.Count)) then
+  begin
+    FList80.Sub_004A95B4(FVertices.Count);
+    FList84.Sub_004A95B4(FNormals.Count);
+    FList88.Sub_004A95B4(FVertices.Count);
+    FList8C.Sub_004A95B4(FVertices.Count);
+    if FArraysDeclared then
+    begin
+      FList90.Sub_004A95B4(FG.FVertexIndices.Count);
+      FList94.Sub_004A95B4(FG.FVertexIndices.Count);
+      FList98.Sub_004A95B4(FG.FVertexIndices.Count);
+      FList9C.Sub_004A95B4(FG.FVertexIndices.Count);
+      FListA0.Sub_004A95B4(FG.FVertexIndices.Count);
+      ET := FList98.List;
+      for I := FG.FVertexIndices.Count - 1 downto 0 do
+        ET^[I] := TL^[TIdx^[I]];
+    end;
+  end;
+  if FVertices.Count <> FList88.Count then
+  begin
+    FList88.Sub_004A95B4(FVertices.Count);
+    FList8C.Sub_004A95B4(FVertices.Count);
+    if FArraysDeclared then
+    begin
+      FList9C.Sub_004A95B4(FG.FVertexIndices.Count);
+      FListA0.Sub_004A95B4(FG.FVertexIndices.Count);
+    end;
+  end;
+  VL := FVertices.List;
+  if not rci.ignoreMaterials then
+  begin
+    NL := FNormals.List;
+    TgL := Sub_004F93D8.List;
+    BnL := Sub_004F93F0.List;
+    for I := FVertices.Count - 1 downto 0 do
+    begin
+      SV := @FList80.List^[I];
+      SN := @FList84.List^[I];
+      STg := @FList88.List^[I];
+      SBn := @FList8C.List^[I];
+      SV^ := NullVector;
+      SN^ := NullVector;
+      STg^ := NullVector;
+      SBn^ := NullVector;
+      V := @VL^[I];
+      N := @NL^[I];
+      Tg := @TgL^[I];
+      Bn := @BnL^[I];
+      for J := 0 to FBonesPerVertex - 1 do
+        with FVerticesBonesWeights^[I]^[J] do
+          if PInteger(@Weight)^ <> 0 then
+          begin
+            Sub_004A2718(SV^, V^, FBoneMatrices^[BoneID], Weight);
+            Sub_004A26B4(SN^, N^, FBoneMatrices^[BoneID], Weight);
+            Sub_004A26B4(STg^, Tg^, FBoneMatrices^[BoneID], Weight);
+            Sub_004A26B4(SBn^, Bn^, FBoneMatrices^[BoneID], Weight);
+          end
+          else
+            Break;
+    end;
+  end
+  else
+    for I := FVertices.Count - 1 downto 0 do
+    begin
+      SV := @FList80.List^[I];
+      SV^ := NullVector;
+      V := @VL^[I];
+      for J := 0 to FBonesPerVertex - 1 do
+        with FVerticesBonesWeights^[I]^[J] do
+          if PInteger(@Weight)^ <> 0 then
+            Sub_004A2718(SV^, V^, FBoneMatrices^[BoneID], Weight)
+          else
+            Break;
+    end;
+  VL := FList80.List;
+  NL := FList84.List;
+  TgL := FList88.List;
+  BnL := FList8C.List;
+  if FArraysDeclared then
+  begin
+    if not rci.ignoreMaterials then
+    begin
+      EV := FList90.List;
+      EN := FList94.List;
+      ET := FList98.List;
+      ETg := FList9C.List;
+      EBn := FListA0.List;
+      for I := FList90.Count - 1 downto 0 do
+      begin
+        EN^[I] := NL^[NIdx^[I]];
+        EV^[I] := VL^[VIdx^[I]];
+        ETg^[I] := TgL^[VIdx^[I]];
+        EBn^[I] := BnL^[VIdx^[I]];
+      end;
+      glEnableClientState($8074);
+      glVertexPointer(3, $1406, 0, EV);
+      glEnableClientState($8075);
+      glNormalPointer($1406, 0, EN);
+      xglEnableClientState($8078);
+      xglTexCoordPointer(2, $1406, 12, ET);
+      glClientActiveTextureARB($84C0 + FPrimaryUV);
+      glTexCoordPointer(3, $1406, 12, ETg);
+      glEnableClientState($8078);
+      glClientActiveTextureARB($84C0 + FSecondaryUV);
+      glTexCoordPointer(3, $1406, 12, EBn);
+      glEnableClientState($8078);
+      glClientActiveTextureARB($84C0);
+      if GL_EXT_compiled_vertex_array then
+        glLockArraysEXT(0, FList90.Count);
+      glDrawArrays(4, 0, FList90.Count);
+      if GL_EXT_compiled_vertex_array then
+        glUnlockArraysEXT;
+      glClientActiveTextureARB($84C0 + FSecondaryUV);
+      glDisableClientState($8078);
+      glClientActiveTextureARB($84C0 + FPrimaryUV);
+      glDisableClientState($8078);
+      glClientActiveTextureARB($84C0);
+      xglDisableClientState($8078);
+      glDisableClientState($8075);
+      glDisableClientState($8074);
+    end
+    else
+    begin
+      glEnableClientState($8074);
+      glVertexPointer(3, $1406, 0, VL);
+      if GL_EXT_compiled_vertex_array then
+        glLockArraysEXT(0, FList80.Count);
+      glDrawElements(4, FG.FVertexIndices.Count, $1405, VIdx);
+      if GL_EXT_compiled_vertex_array then
+        glUnlockArraysEXT;
+      glDisableClientState($8074);
+    end;
+  end
+  else
+  begin
+    glBegin(4);
+    if not rci.ignoreMaterials then
+      for I := 0 to FG.FVertexIndices.Count - 1 do
+      begin
+        glNormal3fv(@NL^[NIdx^[I]]);
+        xglTexCoord2fv(@TL^[TIdx^[I]]);
+        glVertex3fv(@VL^[VIdx^[I]]);
+        glMultiTexCoord3fvARB($84C0 + FPrimaryUV, @TgL^[VIdx^[I]]);
+        glMultiTexCoord3fvARB($84C0 + FSecondaryUV, @BnL^[VIdx^[I]]);
+      end
+    else
+      for I := 0 to FG.FVertexIndices.Count - 1 do
+        glVertex3fv(@VL^[VIdx^[I]]);
+    glEnd;
+  end;
+  FLastFrame := -1;
+  FFieldF0 := -1;
+  Inc(G008F5C70);
+  Inc(G008F5C7C, FSkeletonFrames.Count);
 end;
 
 { 0x4FD314 }
 procedure TSkinnedMeshObject.Sub_004FD314(var rci: TRenderContextInfo);
+var
+  FG: TFGVertexNormalTexIndexList;
+  VL, NL, TL: PAffineVectorArray;
+  NI, TI, VI: PIntegerArray;
+  A1, A2, A3: PAffineVectorArray;
+  Cnt: Single;
+  NB: Integer;
+  W, B: TVector;
+  I, J: Integer;
 begin
-  { PORT: body missing }
+  if rci.GLStates.Sub_0088F1A0 = nil then
+    Exit;
+  if not TOSWShader(rci.GLStates.Sub_0088F1A0).FEnabled then
+    Exit;
+  if rci.GLStates.F10C >= 0 then
+    FFieldD4 := rci.GLStates.F10C
+  else if FFieldD4 < 0 then
+    FFieldD4 := TOSWShader(rci.GLStates.Sub_0088F1A0).Sub_VMT64(FUniformName);
+  if FFieldD4 = -1 then
+    Exit;
+  glUniformMatrix4fvARB(FFieldD4, FSkeletonFrames.Count, False, PGLfloat(FBoneMatrices));
+  if FFieldBC then
+  begin
+    if not rci.ignoreMaterials then
+    begin
+      if (FHandles[0] = nil) or (TOSWContextHandle(FHandles[0]).Handle = 0) then
+      begin
+        if FHandles[0] = nil then
+          FHandles[0] := TOSWVirtualHandle.Create;
+        TOSWContextHandle(FHandles[0]).Sub_004C06C0;
+        glNewList(TOSWContextHandle(FHandles[0]).Handle, $1300);
+      end
+      else
+      begin
+        glCallList(TOSWContextHandle(FHandles[0]).Handle);
+        FLastFrame := -1;
+        FFieldF0 := -1;
+        FFieldF4 := rci.ignoreMaterials;
+        Inc(G008F5C84);
+        Inc(G008F5C88, FSkeletonFrames.Count);
+        Exit;
+      end;
+    end
+    else
+    begin
+      if (FHandles[2] = nil) or (TOSWContextHandle(FHandles[2]).Handle = 0) then
+      begin
+        if FHandles[2] = nil then
+          FHandles[2] := TOSWVirtualHandle.Create;
+        TOSWContextHandle(FHandles[2]).Sub_004C06C0;
+        glNewList(TOSWContextHandle(FHandles[2]).Handle, $1300);
+      end
+      else
+      begin
+        glCallList(TOSWContextHandle(FHandles[2]).Handle);
+        FLastFrame := -1;
+        FFieldF0 := -1;
+        FFieldF4 := rci.ignoreMaterials;
+        Inc(G008F5C84);
+        Inc(G008F5C88, FSkeletonFrames.Count);
+        Exit;
+      end;
+    end;
+  end;
+  NB := FBonesPerVertex;
+  if NB > 4 then
+    NB := 4;
+  FG := TFGVertexNormalTexIndexList(FFaceGroups.Sub_00509074(0));
+  VI := FG.FVertexIndices.List;
+  if FG.FNormalIndices.Count > 0 then
+    NI := FG.FNormalIndices.List
+  else
+    NI := VI;
+  if FG.FTexCoordIndices.Count > 0 then
+    TI := FG.FTexCoordIndices.List
+  else
+    TI := VI;
+  if ((FList90.Count <> FG.FVertexIndices.Count) or FFieldBC) and FArraysDeclared then
+  begin
+    FLastFrame := -1;
+    if FFieldBC then
+    begin
+      FList90.Sub_004A95B4(FG.FVertexIndices.Count + 3);
+      FList94.Sub_004A95B4(FG.FVertexIndices.Count + 3);
+      FList98.Sub_004A95B4(FG.FVertexIndices.Count + 3);
+      FList90.Sub_004A9E64(FList90.Count - 3, NullVector);
+      FList90.Sub_004A9E64(FList90.Count - 2, NullVector);
+      FList90.Sub_004A9E64(FList90.Count - 1, NullVector);
+      FList94.Sub_004A9E64(FList90.Count - 3, XVector);
+      FList94.Sub_004A9E64(FList90.Count - 2, XVector);
+      FList94.Sub_004A9E64(FList90.Count - 1, XVector);
+      FList98.Sub_004A9E64(FList90.Count - 3, NullVector);
+      FList98.Sub_004A9E64(FList90.Count - 2, NullVector);
+      FList98.Sub_004A9E64(FList90.Count - 1, NullVector);
+    end
+    else
+    begin
+      FList90.Sub_004A95B4(FG.FVertexIndices.Count);
+      FList94.Sub_004A95B4(FG.FVertexIndices.Count);
+      FList98.Sub_004A95B4(FG.FVertexIndices.Count);
+    end;
+    VL := FVertices.List;
+    NL := FNormals.List;
+    TL := FTexCoords.List;
+    A1 := FList90.List;
+    A2 := FList94.List;
+    A3 := FList98.List;
+    for I := FG.FVertexIndices.Count - 1 downto 0 do
+    begin
+      A3^[I] := TL^[TI^[I]];
+      A2^[I] := NL^[NI^[I]];
+      A1^[I] := VL^[VI^[I]];
+    end;
+  end;
+  if (FMemDC = nil) and FArraysDeclared then
+  begin
+    if FMemDC = nil then
+      FMemDC := AllocMem(FList90.Count shl 4);
+    if FMemE4 = nil then
+      FMemE4 := AllocMem(FList90.Count shl 4);
+    if FFieldBC then
+    begin
+      PVectorArray(FMemDC)^[FList90.Count - 3] := NullHmgVector;
+      PVectorArray(FMemE4)^[FList90.Count - 3] := NullHmgVector;
+      PVectorArray(FMemDC)^[FList90.Count - 2] := NullHmgVector;
+      PVectorArray(FMemE4)^[FList90.Count - 2] := NullHmgVector;
+      PVectorArray(FMemDC)^[FList90.Count - 1] := NullHmgVector;
+      PVectorArray(FMemE4)^[FList90.Count - 1] := NullHmgVector;
+    end;
+    for I := FG.FVertexIndices.Count - 1 downto 0 do
+    begin
+      Cnt := 0;
+      W := NullHmgVector;
+      B := NullHmgVector;
+      for J := 0 to NB - 1 do
+        with FVerticesBonesWeights^[VI^[I]]^[J] do
+        begin
+          if Weight = 0 then
+            Break;
+          W[J] := Weight;
+          B[J] := BoneID;
+          Cnt := Cnt + 1;
+        end;
+      PVectorArray(FMemDC)^[I] := W;
+      PVectorArray(FMemE4)^[I] := B;
+    end;
+    if FMemE0 = nil then
+      FMemE0 := AllocMem(FVertices.Count shl 4);
+    if FMemE8 = nil then
+      FMemE8 := AllocMem(FVertices.Count shl 4);
+    for I := FVertices.Count - 1 downto 0 do
+    begin
+      Cnt := 0;
+      W := NullHmgVector;
+      B := NullHmgVector;
+      for J := 0 to NB - 1 do
+        with FVerticesBonesWeights^[I]^[J] do
+        begin
+          if Weight = 0 then
+            Break;
+          W[J] := Weight;
+          B[J] := BoneID;
+          Cnt := Cnt + 1;
+        end;
+      PVectorArray(FMemE0)^[I] := W;
+      PVectorArray(FMemE8)^[I] := B;
+    end;
+  end;
+  VL := FVertices.List;
+  NL := FNormals.List;
+  TL := FTexCoords.List;
+  A1 := FList90.List;
+  A2 := FList94.List;
+  A3 := FList98.List;
+  if FArraysDeclared then
+  begin
+    if not rci.ignoreMaterials then
+    begin
+      glEnableClientState($8074);
+      glVertexPointer(3, $1406, 0, A1);
+      glEnableClientState($8075);
+      glNormalPointer($1406, 0, A2);
+      glClientActiveTextureARB($84C0);
+      glEnableClientState($8078);
+      glTexCoordPointer(2, $1406, 12, A3);
+      glClientActiveTextureARB(FSkinVertexCount + $84C0);
+      glEnableClientState($8078);
+      glTexCoordPointer(4, $1406, 0, FMemDC);
+      glClientActiveTextureARB(FSkinBoneCount + $84C0);
+      glEnableClientState($8078);
+      glTexCoordPointer(4, $1406, 0, FMemE4);
+      glClientActiveTextureARB($84C0);
+      if GL_EXT_compiled_vertex_array then
+        glLockArraysEXT(0, FList90.Count);
+      glDrawArrays(4, 0, FList90.Count);
+      if GL_EXT_compiled_vertex_array then
+        glUnlockArraysEXT;
+      glClientActiveTextureARB(FSkinBoneCount + $84C0);
+      glDisableClientState($8078);
+      glClientActiveTextureARB(FSkinVertexCount + $84C0);
+      glDisableClientState($8078);
+      glClientActiveTextureARB($84C0);
+      glDisableClientState($8078);
+      glDisableClientState($8075);
+      glDisableClientState($8074);
+    end
+    else
+    begin
+      glEnableClientState($8074);
+      glVertexPointer(3, $1406, 0, VL);
+      glClientActiveTextureARB(FSkinVertexCount + $84C0);
+      glEnableClientState($8078);
+      glTexCoordPointer(4, $1406, 0, FMemE0);
+      glClientActiveTextureARB(FSkinBoneCount + $84C0);
+      glEnableClientState($8078);
+      glTexCoordPointer(4, $1406, 0, FMemE8);
+      glClientActiveTextureARB($84C0);
+      if GL_EXT_compiled_vertex_array then
+        glLockArraysEXT(0, FList80.Count);
+      glDrawElements(4, FG.FVertexIndices.Count, $1405, VI);
+      if GL_EXT_compiled_vertex_array then
+        glUnlockArraysEXT;
+      glClientActiveTextureARB(FSkinBoneCount + $84C0);
+      glDisableClientState($8078);
+      glClientActiveTextureARB(FSkinVertexCount + $84C0);
+      glDisableClientState($8078);
+      glClientActiveTextureARB($84C0);
+      glDisableClientState($8074);
+    end;
+  end
+  else
+  begin
+    glBegin(4);
+    if not rci.ignoreMaterials then
+      for I := 0 to FG.FVertexIndices.Count - 1 do
+      begin
+        glNormal3fv(@NL^[NI^[I]]);
+        xglTexCoord2fv(@TL^[TI^[I]]);
+        glVertex3fv(@VL^[VI^[I]]);
+        Cnt := 0;
+        W := NullHmgVector;
+        B := NullHmgVector;
+        for J := 0 to NB - 1 do
+          with FVerticesBonesWeights^[VI^[I]]^[J] do
+          begin
+            if Weight = 0 then
+              Break;
+            W[J] := Weight;
+            B[J] := BoneID;
+            Cnt := Cnt + 1;
+          end;
+        glMultiTexCoord4fvARB(FSkinVertexCount + $84C0, @W);
+        glMultiTexCoord4fvARB(FSkinBoneCount + $84C0, @B);
+      end
+    else
+      for I := 0 to FG.FVertexIndices.Count - 1 do
+      begin
+        glVertex3fv(@VL^[VI^[I]]);
+        Cnt := 0;
+        W := NullHmgVector;
+        B := NullHmgVector;
+        for J := 0 to NB - 1 do
+          with FVerticesBonesWeights^[VI^[I]]^[J] do
+          begin
+            if Weight = 0 then
+              Break;
+            W[J] := Weight;
+            B[J] := BoneID;
+            Cnt := Cnt + 1;
+          end;
+        glMultiTexCoord4fvARB(FSkinVertexCount + $84C0, @W);
+        glMultiTexCoord4fvARB(FSkinBoneCount + $84C0, @B);
+      end;
+    glEnd;
+  end;
+  if FFieldBC then
+    glEndList;
+  FLastFrame := -1;
+  FFieldF0 := -1;
+  FFieldF4 := rci.ignoreMaterials;
+  Inc(G008F5C84);
+  Inc(G008F5C88, FSkeletonFrames.Count);
 end;
 
 { 0x4FE168 }
 procedure TSkinnedMeshObject.Sub_004FE168(var rci: TRenderContextInfo);
+var
+  FG: TFGVertexNormalTexIndexList;
+  VL, NL, WL, XL, TL: PAffineVectorArray;
+  NIdx, TIdx, VIdx: PIntegerArray;
+  EV, EN, EW, EX, ET: PAffineVectorArray;
+  Cnt: Single;
+  BPV: Integer;
+  I, J: Integer;
+  W, Ids: TVector;
 begin
-  { PORT: body missing }
+  if (rci.GLStates.Sub_0088F1A0 <> nil) and TOSWShader(rci.GLStates.Sub_0088F1A0).FEnabled then
+  begin
+    if rci.GLStates.F10C >= 0 then
+      FFieldD4 := rci.GLStates.F10C
+    else if FFieldD4 < 0 then
+      FFieldD4 := TOSWShader(rci.GLStates.Sub_0088F1A0).Sub_VMT64(FUniformName);
+    if FFieldD4 = -1 then Exit;
+    glUniformMatrix4fvARB(FFieldD4, FSkeletonFrames.Count, False, PGLfloat(FBoneMatrices));
+    if FFieldBC then
+      if not rci.ignoreMaterials then
+      begin
+        if (FHandles[1] = nil) or (TOSWContextHandle(FHandles[1]).Handle = 0) then
+        begin
+          if FHandles[1] = nil then
+            FHandles[1] := TOSWVirtualHandle.Create;
+          TOSWContextHandle(FHandles[1]).Sub_004C06C0;
+          glNewList(TOSWContextHandle(FHandles[1]).Handle, $1300);
+        end
+        else
+        begin
+          glCallList(TOSWContextHandle(FHandles[1]).Handle);
+          FLastFrame := -1;
+          FFieldF0 := -1;
+          FFieldF4 := rci.ignoreMaterials;
+          Inc(G008F5C84);
+          Inc(G008F5C88, FSkeletonFrames.Count);
+          Exit;
+        end;
+      end
+      else
+      begin
+        if (FHandles[2] = nil) or (TOSWContextHandle(FHandles[2]).Handle = 0) then
+        begin
+          if FHandles[2] = nil then
+            FHandles[2] := TOSWVirtualHandle.Create;
+          TOSWContextHandle(FHandles[2]).Sub_004C06C0;
+          glNewList(TOSWContextHandle(FHandles[2]).Handle, $1300);
+        end
+        else
+        begin
+          glCallList(TOSWContextHandle(FHandles[2]).Handle);
+          FLastFrame := -1;
+          FFieldF0 := -1;
+          FFieldF4 := rci.ignoreMaterials;
+          Inc(G008F5C84);
+          Inc(G008F5C88, FSkeletonFrames.Count);
+          Exit;
+        end;
+      end;
+    BPV := FBonesPerVertex;
+    if BPV > 4 then
+      BPV := 4;
+    FG := TFGVertexNormalTexIndexList(FFaceGroups.Sub_00509074(0));
+    VIdx := FG.FVertexIndices.List;
+    if FG.FNormalIndices.Count > 0 then
+      NIdx := FG.FNormalIndices.List
+    else
+      NIdx := VIdx;
+    if FG.FTexCoordIndices.Count > 0 then
+      TIdx := FG.FTexCoordIndices.List
+    else
+      TIdx := VIdx;
+    if ((FList90.Count <> FG.FVertexIndices.Count) or FFieldBC) and FArraysDeclared then
+    begin
+      FLastFrame := -1;
+      if FFieldBC then
+      begin
+        FList90.Sub_004A95B4(FG.FVertexIndices.Count + 3);
+        FList94.Sub_004A95B4(FG.FVertexIndices.Count + 3);
+        FList98.Sub_004A95B4(FG.FVertexIndices.Count + 3);
+        FList90.Sub_004A9E64(FList90.Count - 3, NullVector);
+        FList90.Sub_004A9E64(FList90.Count - 2, NullVector);
+        FList90.Sub_004A9E64(FList90.Count - 1, NullVector);
+        FList94.Sub_004A9E64(FList90.Count - 3, XVector);
+        FList94.Sub_004A9E64(FList90.Count - 2, XVector);
+        FList94.Sub_004A9E64(FList90.Count - 1, XVector);
+        FList98.Sub_004A9E64(FList90.Count - 3, NullVector);
+        FList98.Sub_004A9E64(FList90.Count - 2, NullVector);
+        FList98.Sub_004A9E64(FList90.Count - 1, NullVector);
+      end
+      else
+      begin
+        FList90.Sub_004A95B4(FG.FVertexIndices.Count);
+        FList94.Sub_004A95B4(FG.FVertexIndices.Count);
+        FList98.Sub_004A95B4(FG.FVertexIndices.Count);
+      end;
+      EV := FList90.List;
+      EN := FList94.List;
+      ET := FList98.List;
+      VL := FVertices.List;
+      NL := FNormals.List;
+      TL := FTexCoords.List;
+      for I := FG.FVertexIndices.Count - 1 downto 0 do
+      begin
+        ET^[I] := TL^[TIdx^[I]];
+        EN^[I] := NL^[NIdx^[I]];
+        EV^[I] := VL^[VIdx^[I]];
+      end;
+    end;
+    if ((FList9C.Count <> FG.FVertexIndices.Count) or FFieldBC) and FArraysDeclared then
+    begin
+      FLastFrame := -1;
+      if FFieldBC then
+      begin
+        FList9C.Sub_004A95B4(FG.FVertexIndices.Count + 3);
+        FListA0.Sub_004A95B4(FG.FVertexIndices.Count + 3);
+        FList9C.Sub_004A9E64(FList9C.Count - 3, XVector);
+        FList9C.Sub_004A9E64(FList9C.Count - 2, XVector);
+        FList9C.Sub_004A9E64(FList9C.Count - 1, XVector);
+        FListA0.Sub_004A9E64(FList9C.Count - 3, XVector);
+        FListA0.Sub_004A9E64(FList9C.Count - 2, XVector);
+        FListA0.Sub_004A9E64(FList9C.Count - 1, XVector);
+      end
+      else
+      begin
+        FList9C.Sub_004A95B4(FG.FVertexIndices.Count);
+        FListA0.Sub_004A95B4(FG.FVertexIndices.Count);
+      end;
+      EW := FList9C.List;
+      EX := FListA0.List;
+      WL := Sub_004F93D8.List;
+      XL := Sub_004F93F0.List;
+      for I := FG.FVertexIndices.Count - 1 downto 0 do
+      begin
+        EW^[I] := WL^[VIdx^[I]];
+        EX^[I] := XL^[VIdx^[I]];
+      end;
+    end;
+    if (FMemDC = nil) and FArraysDeclared then
+    begin
+      if FMemDC = nil then
+        FMemDC := AllocMem(FList90.Count * SizeOf(TVector));
+      if FMemE4 = nil then
+        FMemE4 := AllocMem(FList90.Count * SizeOf(TVector));
+      if FFieldBC then
+      begin
+        PVectorArray(FMemDC)^[FList90.Count - 3] := NullHmgVector;
+        PVectorArray(FMemE4)^[FList90.Count - 3] := NullHmgVector;
+        PVectorArray(FMemDC)^[FList90.Count - 2] := NullHmgVector;
+        PVectorArray(FMemE4)^[FList90.Count - 2] := NullHmgVector;
+        PVectorArray(FMemDC)^[FList90.Count - 1] := NullHmgVector;
+        PVectorArray(FMemE4)^[FList90.Count - 1] := NullHmgVector;
+      end;
+      for I := FG.FVertexIndices.Count - 1 downto 0 do
+      begin
+        Cnt := 0;
+        W := NullHmgVector;
+        Ids := NullHmgVector;
+        for J := 0 to BPV - 1 do
+          with FVerticesBonesWeights^[VIdx^[I]]^[J] do
+          begin
+            if Weight = 0 then Break;
+            W[J] := Weight;
+            Ids[J] := BoneID;
+            Cnt := Cnt + 1;
+          end;
+        PVectorArray(FMemDC)^[I] := W;
+        PVectorArray(FMemE4)^[I] := Ids;
+      end;
+      if FMemE0 = nil then
+        FMemE0 := AllocMem(FVertices.Count * SizeOf(TVector));
+      if FMemE8 = nil then
+        FMemE8 := AllocMem(FVertices.Count * SizeOf(TVector));
+      for I := FVertices.Count - 1 downto 0 do
+      begin
+        Cnt := 0;
+        W := NullHmgVector;
+        Ids := NullHmgVector;
+        for J := 0 to BPV - 1 do
+          with FVerticesBonesWeights^[I]^[J] do
+          begin
+            if Weight = 0 then Break;
+            W[J] := Weight;
+            Ids[J] := BoneID;
+            Cnt := Cnt + 1;
+          end;
+        PVectorArray(FMemE0)^[I] := W;
+        PVectorArray(FMemE8)^[I] := Ids;
+      end;
+    end;
+    VL := FVertices.List;
+    NL := FNormals.List;
+    WL := Sub_004F93D8.List;
+    XL := Sub_004F93F0.List;
+    TL := FTexCoords.List;
+    EV := FList90.List;
+    EN := FList94.List;
+    EW := FList9C.List;
+    EX := FListA0.List;
+    ET := FList98.List;
+    if FArraysDeclared then
+    begin
+      if not rci.ignoreMaterials then
+      begin
+        glEnableClientState($8074);
+        glVertexPointer(3, $1406, 0, EV);
+        glEnableClientState($8075);
+        glNormalPointer($1406, 0, EN);
+        glClientActiveTextureARB($84C0);
+        glEnableClientState($8078);
+        glTexCoordPointer(2, $1406, 12, ET);
+        glClientActiveTextureARB(FSkinVertexCount + $84C0);
+        glEnableClientState($8078);
+        glTexCoordPointer(4, $1406, 0, FMemDC);
+        glClientActiveTextureARB(FSkinBoneCount + $84C0);
+        glEnableClientState($8078);
+        glTexCoordPointer(4, $1406, 0, FMemE4);
+        glClientActiveTextureARB(FPrimaryUV + $84C0);
+        glTexCoordPointer(3, $1406, 12, EW);
+        glEnableClientState($8078);
+        glClientActiveTextureARB(FSecondaryUV + $84C0);
+        glTexCoordPointer(3, $1406, 12, EX);
+        glEnableClientState($8078);
+        glClientActiveTextureARB($84C0);
+        if GL_EXT_compiled_vertex_array then
+          glLockArraysEXT(0, FList90.Count);
+        glDrawArrays(4, 0, FList90.Count);
+        if GL_EXT_compiled_vertex_array then
+          glUnlockArraysEXT;
+        glClientActiveTextureARB(FSecondaryUV + $84C0);
+        glDisableClientState($8078);
+        glClientActiveTextureARB(FPrimaryUV + $84C0);
+        glDisableClientState($8078);
+        glClientActiveTextureARB($84C0);
+        glClientActiveTextureARB(FSkinBoneCount + $84C0);
+        glDisableClientState($8078);
+        glClientActiveTextureARB(FSkinVertexCount + $84C0);
+        glDisableClientState($8078);
+        glClientActiveTextureARB($84C0);
+        glDisableClientState($8078);
+        glDisableClientState($8075);
+        glDisableClientState($8074);
+      end
+      else
+      begin
+        glEnableClientState($8074);
+        glVertexPointer(3, $1406, 0, VL);
+        glClientActiveTextureARB(FSkinVertexCount + $84C0);
+        glEnableClientState($8078);
+        glTexCoordPointer(4, $1406, 0, FMemE0);
+        glClientActiveTextureARB(FSkinBoneCount + $84C0);
+        glEnableClientState($8078);
+        glTexCoordPointer(4, $1406, 0, FMemE8);
+        glClientActiveTextureARB($84C0);
+        if GL_EXT_compiled_vertex_array then
+          glLockArraysEXT(0, FList80.Count);
+        glDrawElements(4, FG.FVertexIndices.Count, $1405, VIdx);
+        if GL_EXT_compiled_vertex_array then
+          glUnlockArraysEXT;
+        glClientActiveTextureARB(FSkinBoneCount + $84C0);
+        glDisableClientState($8078);
+        glClientActiveTextureARB(FSkinVertexCount + $84C0);
+        glDisableClientState($8078);
+        glClientActiveTextureARB($84C0);
+        glDisableClientState($8074);
+      end;
+    end
+    else
+    begin
+      glBegin(4);
+      if not rci.ignoreMaterials then
+        for I := 0 to FG.FVertexIndices.Count - 1 do
+        begin
+          glNormal3fv(@NL^[NIdx^[I]]);
+          xglTexCoord2fv(@TL^[TIdx^[I]]);
+          glVertex3fv(@VL^[VIdx^[I]]);
+          glMultiTexCoord3fvARB(FPrimaryUV + $84C0, @WL^[VIdx^[I]]);
+          glMultiTexCoord3fvARB(FSecondaryUV + $84C0, @XL^[VIdx^[I]]);
+          Cnt := 0;
+          W := NullHmgVector;
+          Ids := NullHmgVector;
+          for J := 0 to BPV - 1 do
+            with FVerticesBonesWeights^[VIdx^[I]]^[J] do
+            begin
+              if Weight = 0 then Break;
+              W[J] := Weight;
+              Ids[J] := BoneID;
+              Cnt := Cnt + 1;
+            end;
+          glMultiTexCoord4fvARB(FSkinVertexCount + $84C0, @W);
+          glMultiTexCoord4fvARB(FSkinBoneCount + $84C0, @Ids);
+        end
+      else
+        for I := 0 to FG.FVertexIndices.Count - 1 do
+        begin
+          glVertex3fv(@VL^[VIdx^[I]]);
+          Cnt := 0;
+          W := NullHmgVector;
+          Ids := NullHmgVector;
+          for J := 0 to BPV - 1 do
+            with FVerticesBonesWeights^[VIdx^[I]]^[J] do
+            begin
+              if Weight = 0 then Break;
+              W[J] := Weight;
+              Ids[J] := BoneID;
+              Cnt := Cnt + 1;
+            end;
+          glMultiTexCoord4fvARB(FSkinVertexCount + $84C0, @W);
+          glMultiTexCoord4fvARB(FSkinBoneCount + $84C0, @Ids);
+        end;
+      glEnd;
+    end;
+    if FFieldBC then
+      glEndList;
+    FLastFrame := -1;
+    FFieldF0 := -1;
+    FFieldF4 := rci.ignoreMaterials;
+    Inc(G008F5C84);
+    Inc(G008F5C88, FSkeletonFrames.Count);
+  end;
 end;
 
 { 0x4FF2F0: software skinning with FBoneMatrices into FList80/FList84 (vertices/normals), then the face group 0
@@ -4964,50 +5865,1743 @@ end;
 
 { 0x4FF680 }
 procedure TSkinnedMeshObject.Sub_004FF680(Frame: Integer; var rci: TRenderContextInfo);
+var
+  SV, SN: PAffineVector;
+  J: Integer;
+  FG: TFGVertexNormalTexIndexList;
+  BM: PMatrixArray;
+  VL, NL: PAffineVectorArray;
+  V, N: PAffineVector;
+  TL: PAffineVectorArray;
+  NIdx, TIdx, VIdx: PIntegerArray;
+  EV, EN, ET: PAffineVectorArray;
+  I: Integer;
 begin
-  { PORT: body missing }
+  FG := TFGVertexNormalTexIndexList(FFaceGroups.Sub_00509074(0));
+  VIdx := FG.FVertexIndices.List;
+  if FG.FNormalIndices.Count > 0 then
+    NIdx := FG.FNormalIndices.List
+  else
+    NIdx := VIdx;
+  if FG.FTexCoordIndices.Count > 0 then
+    TIdx := FG.FTexCoordIndices.List
+  else
+    TIdx := VIdx;
+  TL := FTexCoords.List;
+  if (FList80.Count <> FVertices.Count) or (FArraysDeclared and (FList90.Count <> FG.FVertexIndices.Count)) then
+  begin
+    FList80.Sub_004A95B4(FVertices.Count);
+    FList84.Sub_004A95B4(FNormals.Count);
+    FLastFrame := -1;
+    if FArraysDeclared then
+    begin
+      FList90.Sub_004A95B4(FG.FVertexIndices.Count);
+      FList94.Sub_004A95B4(FG.FVertexIndices.Count);
+      FList98.Sub_004A95B4(FG.FVertexIndices.Count);
+      ET := FList98.List;
+      for I := FG.FVertexIndices.Count - 1 downto 0 do
+        ET^[I] := TL^[TIdx^[I]];
+    end;
+  end;
+  if rci.ignoreMaterials <> FFieldF4 then
+    FLastFrame := -1;
+  if FLastFrame <> Frame then
+  begin
+    VL := FVertices.List;
+    if not rci.ignoreMaterials then
+    begin
+      NL := FNormals.List;
+      for I := FVertices.Count - 1 downto 0 do
+      begin
+        SV := @FList80.List^[I];
+        SN := @FList84.List^[I];
+        SV^ := NullVector;
+        SN^ := NullVector;
+        V := @VL^[I];
+        N := @NL^[I];
+        for J := 0 to FBonesPerVertex - 1 do
+          with FVerticesBonesWeights^[I]^[J] do
+            if PInteger(@Weight)^ <> 0 then
+            begin
+              BM := FSkeletonFrames.Sub_004F8404(BoneID).Sub_004F7CC8;
+              Sub_004A2718(SV^, V^, BM^[Frame], Weight);
+              Sub_004A26B4(SN^, N^, BM^[Frame], Weight);
+            end
+            else
+              Break;
+      end;
+    end
+    else
+      for I := FVertices.Count - 1 downto 0 do
+      begin
+        SV := @FList80.List^[I];
+        SV^ := NullVector;
+        V := @VL^[I];
+        for J := 0 to FBonesPerVertex - 1 do
+          with FVerticesBonesWeights^[I]^[J] do
+            if PInteger(@Weight)^ <> 0 then
+            begin
+              BM := FSkeletonFrames.Sub_004F8404(BoneID).Sub_004F7CC8;
+              Sub_004A2718(SV^, V^, BM^[Frame], Weight);
+            end
+            else
+              Break;
+      end;
+  end;
+  VL := FList80.List;
+  NL := FList84.List;
+  if FArraysDeclared then
+  begin
+    if not rci.ignoreMaterials then
+    begin
+      EV := FList90.List;
+      EN := FList94.List;
+      ET := FList98.List;
+      if FLastFrame <> Frame then
+        for I := FList90.Count - 1 downto 0 do
+        begin
+          EN^[I] := NL^[NIdx^[I]];
+          EV^[I] := VL^[VIdx^[I]];
+        end;
+      glEnableClientState($8074);
+      glVertexPointer(3, $1406, 0, EV);
+      glEnableClientState($8075);
+      glNormalPointer($1406, 0, EN);
+      xglEnableClientState($8078);
+      xglTexCoordPointer(2, $1406, 12, ET);
+      if GL_EXT_compiled_vertex_array then
+        glLockArraysEXT(0, FList90.Count);
+      glDrawArrays(4, 0, FList90.Count);
+      if GL_EXT_compiled_vertex_array then
+        glUnlockArraysEXT;
+      xglDisableClientState($8078);
+      glDisableClientState($8075);
+      glDisableClientState($8074);
+    end
+    else
+    begin
+      glEnableClientState($8074);
+      glVertexPointer(3, $1406, 0, VL);
+      if GL_EXT_compiled_vertex_array then
+        glLockArraysEXT(0, FList80.Count);
+      glDrawElements(4, FG.FVertexIndices.Count, $1405, VIdx);
+      if GL_EXT_compiled_vertex_array then
+        glUnlockArraysEXT;
+      glDisableClientState($8074);
+    end;
+  end
+  else
+  begin
+    glBegin(4);
+    if not rci.ignoreMaterials then
+      for I := 0 to FG.FVertexIndices.Count - 1 do
+      begin
+        glNormal3fv(@NL^[NIdx^[I]]);
+        xglTexCoord2fv(@TL^[TIdx^[I]]);
+        glVertex3fv(@VL^[VIdx^[I]]);
+      end
+    else
+      for I := 0 to FG.FVertexIndices.Count - 1 do
+        glVertex3fv(@VL^[VIdx^[I]]);
+    glEnd;
+  end;
+  FLastFrame := Frame;
+  FFieldF0 := -1;
+  FFieldF4 := rci.ignoreMaterials;
+  Inc(G008F5C6C);
+  Inc(G008F5C7C, FSkeletonFrames.Count);
 end;
 
 { 0x4FFC78 }
 procedure TSkinnedMeshObject.Sub_004FFC78(Frame: Integer; var rci: TRenderContextInfo);
+var
+  SV, SN, STg, SBn: PAffineVector;
+  J: Integer;
+  FG: TFGVertexNormalTexIndexList;
+  BM: PMatrixArray;
+  VL, NL, TgL, BnL: PAffineVectorArray;
+  V, N, Tg, Bn: PAffineVector;
+  TL: PAffineVectorArray;
+  NIdx, TIdx, VIdx: PIntegerArray;
+  EV, EN, ETg, EBn, ET: PAffineVectorArray;
+  I: Integer;
 begin
-  { PORT: body missing }
+  FG := TFGVertexNormalTexIndexList(FFaceGroups.Sub_00509074(0));
+  VIdx := FG.FVertexIndices.List;
+  if FG.FNormalIndices.Count > 0 then
+    NIdx := FG.FNormalIndices.List
+  else
+    NIdx := VIdx;
+  if FG.FTexCoordIndices.Count > 0 then
+    TIdx := FG.FTexCoordIndices.List
+  else
+    TIdx := VIdx;
+  TL := FTexCoords.List;
+  if (FList80.Count <> FVertices.Count) or (FArraysDeclared and (FList90.Count <> FG.FVertexIndices.Count)) then
+  begin
+    FList80.Sub_004A95B4(FVertices.Count);
+    FList84.Sub_004A95B4(FNormals.Count);
+    FList88.Sub_004A95B4(FVertices.Count);
+    FList8C.Sub_004A95B4(FVertices.Count);
+    FLastFrame := -1;
+    if FArraysDeclared then
+    begin
+      FList90.Sub_004A95B4(FG.FVertexIndices.Count);
+      FList94.Sub_004A95B4(FG.FVertexIndices.Count);
+      FList98.Sub_004A95B4(FG.FVertexIndices.Count);
+      FList9C.Sub_004A95B4(FG.FVertexIndices.Count);
+      FListA0.Sub_004A95B4(FG.FVertexIndices.Count);
+      ET := FList98.List;
+      for I := FG.FVertexIndices.Count - 1 downto 0 do
+        ET^[I] := TL^[TIdx^[I]];
+    end;
+  end;
+  if FVertices.Count <> FList88.Count then
+  begin
+    FList88.Sub_004A95B4(FVertices.Count);
+    FList8C.Sub_004A95B4(FVertices.Count);
+    FLastFrame := -1;
+    if FArraysDeclared then
+    begin
+      FList9C.Sub_004A95B4(FG.FVertexIndices.Count);
+      FListA0.Sub_004A95B4(FG.FVertexIndices.Count);
+    end;
+  end;
+  if rci.ignoreMaterials <> FFieldF4 then
+    FLastFrame := -1;
+  if FLastFrame <> Frame then
+  begin
+    VL := FVertices.List;
+    if not rci.ignoreMaterials then
+    begin
+      NL := FNormals.List;
+      TgL := Sub_004F93D8.List;
+      BnL := Sub_004F93F0.List;
+      for I := FVertices.Count - 1 downto 0 do
+      begin
+        SV := @FList80.List^[I];
+        SN := @FList84.List^[I];
+        STg := @FList88.List^[I];
+        SBn := @FList8C.List^[I];
+        SV^ := NullVector;
+        SN^ := NullVector;
+        STg^ := NullVector;
+        SBn^ := NullVector;
+        V := @VL^[I];
+        N := @NL^[I];
+        Tg := @TgL^[I];
+        Bn := @BnL^[I];
+        for J := 0 to FBonesPerVertex - 1 do
+          with FVerticesBonesWeights^[I]^[J] do
+            if PInteger(@Weight)^ <> 0 then
+            begin
+              BM := FSkeletonFrames.Sub_004F8404(BoneID).Sub_004F7CC8;
+              Sub_004A2718(SV^, V^, BM^[Frame], Weight);
+              Sub_004A26B4(SN^, N^, BM^[Frame], Weight);
+              Sub_004A26B4(STg^, Tg^, BM^[Frame], Weight);
+              Sub_004A26B4(SBn^, Bn^, BM^[Frame], Weight);
+            end
+            else
+              Break;
+      end;
+    end
+    else
+      for I := FVertices.Count - 1 downto 0 do
+      begin
+        SV := @FList80.List^[I];
+        SV^ := NullVector;
+        V := @VL^[I];
+        for J := 0 to FBonesPerVertex - 1 do
+          with FVerticesBonesWeights^[I]^[J] do
+            if PInteger(@Weight)^ <> 0 then
+            begin
+              BM := FSkeletonFrames.Sub_004F8404(BoneID).Sub_004F7CC8;
+              Sub_004A2718(SV^, V^, BM^[Frame], Weight);
+            end
+            else
+              Break;
+      end;
+  end;
+  VL := FList80.List;
+  NL := FList84.List;
+  TgL := FList88.List;
+  BnL := FList8C.List;
+  if FArraysDeclared then
+  begin
+    if not rci.ignoreMaterials then
+    begin
+      EV := FList90.List;
+      EN := FList94.List;
+      ET := FList98.List;
+      ETg := FList9C.List;
+      EBn := FListA0.List;
+      if FLastFrame <> Frame then
+        for I := FList90.Count - 1 downto 0 do
+        begin
+          EN^[I] := NL^[NIdx^[I]];
+          EV^[I] := VL^[VIdx^[I]];
+          ETg^[I] := TgL^[VIdx^[I]];
+          EBn^[I] := BnL^[VIdx^[I]];
+        end;
+      glEnableClientState($8074);
+      glVertexPointer(3, $1406, 0, EV);
+      glEnableClientState($8075);
+      glNormalPointer($1406, 0, EN);
+      xglEnableClientState($8078);
+      xglTexCoordPointer(2, $1406, 12, ET);
+      glClientActiveTextureARB($84C0 + FPrimaryUV);
+      glTexCoordPointer(3, $1406, 12, ETg);
+      glEnableClientState($8078);
+      glClientActiveTextureARB($84C0 + FSecondaryUV);
+      glTexCoordPointer(3, $1406, 12, EBn);
+      glEnableClientState($8078);
+      glClientActiveTextureARB($84C0);
+      if GL_EXT_compiled_vertex_array then
+        glLockArraysEXT(0, FList90.Count);
+      glDrawArrays(4, 0, FList90.Count);
+      if GL_EXT_compiled_vertex_array then
+        glUnlockArraysEXT;
+      glClientActiveTextureARB($84C0 + FSecondaryUV);
+      glDisableClientState($8078);
+      glClientActiveTextureARB($84C0 + FPrimaryUV);
+      glDisableClientState($8078);
+      glClientActiveTextureARB($84C0);
+      xglDisableClientState($8078);
+      glDisableClientState($8075);
+      glDisableClientState($8074);
+    end
+    else
+    begin
+      glEnableClientState($8074);
+      glVertexPointer(3, $1406, 0, VL);
+      if GL_EXT_compiled_vertex_array then
+        glLockArraysEXT(0, FList80.Count);
+      glDrawElements(4, FG.FVertexIndices.Count, $1405, VIdx);
+      if GL_EXT_compiled_vertex_array then
+        glUnlockArraysEXT;
+      glDisableClientState($8074);
+    end;
+  end
+  else
+  begin
+    glBegin(4);
+    if not rci.ignoreMaterials then
+      for I := 0 to FG.FVertexIndices.Count - 1 do
+      begin
+        glNormal3fv(@NL^[NIdx^[I]]);
+        xglTexCoord2fv(@TL^[TIdx^[I]]);
+        glVertex3fv(@VL^[VIdx^[I]]);
+        glMultiTexCoord3fvARB($84C0 + FPrimaryUV, @TgL^[VIdx^[I]]);
+        glMultiTexCoord3fvARB($84C0 + FSecondaryUV, @BnL^[VIdx^[I]]);
+      end
+    else
+      for I := 0 to FG.FVertexIndices.Count - 1 do
+        glVertex3fv(@VL^[VIdx^[I]]);
+    glEnd;
+  end;
+  FLastFrame := Frame;
+  FFieldF0 := -1;
+  FFieldF4 := rci.ignoreMaterials;
+  Inc(G008F5C6C);
+  Inc(G008F5C7C, FSkeletonFrames.Count);
 end;
 
 { 0x50057C }
 procedure TSkinnedMeshObject.Sub_0050057C(Frame1, Frame2: Integer; Delta: Single; var rci: TRenderContextInfo);
+var
+  SV, SN: PAffineVector;
+  J: Integer;
+  FG: TFGVertexNormalTexIndexList;
+  VL, NL: PAffineVectorArray;
+  V, N: PAffineVector;
+  TL: PAffineVectorArray;
+  NIdx, TIdx, VIdx: PIntegerArray;
+  EV, EN, ET: PAffineVectorArray;
+  I: Integer;
 begin
-  { PORT: body missing }
+  if FBoneMatrices = nil then
+    FBoneMatrices := AllocMem(FSkeletonFrames.Count * SizeOf(TMatrix));
+  for I := FSkeletonFrames.Count - 1 downto 0 do
+    FSkeletonFrames.Sub_004F83CC(@FBoneMatrices^[I], I, Frame1, Frame2, Delta);
+  FG := TFGVertexNormalTexIndexList(FFaceGroups.Sub_00509074(0));
+  VIdx := FG.FVertexIndices.List;
+  if FG.FNormalIndices.Count > 0 then
+    NIdx := FG.FNormalIndices.List
+  else
+    NIdx := VIdx;
+  if FG.FTexCoordIndices.Count > 0 then
+    TIdx := FG.FTexCoordIndices.List
+  else
+    TIdx := VIdx;
+  TL := FTexCoords.List;
+  if (FList80.Count <> FVertices.Count) or (FArraysDeclared and (FList90.Count <> FG.FVertexIndices.Count)) then
+  begin
+    FList80.Sub_004A95B4(FVertices.Count);
+    FList84.Sub_004A95B4(FNormals.Count);
+    if FArraysDeclared then
+    begin
+      FList90.Sub_004A95B4(FG.FVertexIndices.Count);
+      FList94.Sub_004A95B4(FG.FVertexIndices.Count);
+      FList98.Sub_004A95B4(FG.FVertexIndices.Count);
+      ET := FList98.List;
+      for I := FG.FVertexIndices.Count - 1 downto 0 do
+        ET^[I] := TL^[TIdx^[I]];
+    end;
+  end;
+  VL := FVertices.List;
+  if not rci.ignoreMaterials then
+  begin
+    NL := FNormals.List;
+    for I := FVertices.Count - 1 downto 0 do
+    begin
+      SV := @FList80.List^[I];
+      SN := @FList84.List^[I];
+      SV^ := NullVector;
+      SN^ := NullVector;
+      V := @VL^[I];
+      N := @NL^[I];
+      for J := 0 to FBonesPerVertex - 1 do
+        with FVerticesBonesWeights^[I]^[J] do
+          if PInteger(@Weight)^ <> 0 then
+          begin
+            Sub_004A2718(SV^, V^, FBoneMatrices^[BoneID], Weight);
+            Sub_004A26B4(SN^, N^, FBoneMatrices^[BoneID], Weight);
+          end
+          else
+            Break;
+    end;
+  end
+  else
+    for I := FVertices.Count - 1 downto 0 do
+    begin
+      SV := @FList80.List^[I];
+      SV^ := NullVector;
+      V := @VL^[I];
+      for J := 0 to FBonesPerVertex - 1 do
+        with FVerticesBonesWeights^[I]^[J] do
+          if PInteger(@Weight)^ <> 0 then
+            Sub_004A2718(SV^, V^, FBoneMatrices^[BoneID], Weight)
+          else
+            Break;
+    end;
+  VL := FList80.List;
+  NL := FList84.List;
+  if FArraysDeclared then
+  begin
+    if not rci.ignoreMaterials then
+    begin
+      EV := FList90.List;
+      EN := FList94.List;
+      ET := FList98.List;
+      for I := FList90.Count - 1 downto 0 do
+      begin
+        EN^[I] := NL^[NIdx^[I]];
+        EV^[I] := VL^[VIdx^[I]];
+      end;
+      glEnableClientState($8074);
+      glVertexPointer(3, $1406, 0, EV);
+      glEnableClientState($8075);
+      glNormalPointer($1406, 0, EN);
+      xglEnableClientState($8078);
+      xglTexCoordPointer(2, $1406, 12, ET);
+      if GL_EXT_compiled_vertex_array then
+        glLockArraysEXT(0, FList90.Count);
+      glDrawArrays(4, 0, FList90.Count);
+      if GL_EXT_compiled_vertex_array then
+        glUnlockArraysEXT;
+      xglDisableClientState($8078);
+      glDisableClientState($8075);
+      glDisableClientState($8074);
+    end
+    else
+    begin
+      glEnableClientState($8074);
+      glVertexPointer(3, $1406, 0, VL);
+      if GL_EXT_compiled_vertex_array then
+        glLockArraysEXT(0, FList80.Count);
+      glDrawElements(4, FG.FVertexIndices.Count, $1405, VIdx);
+      if GL_EXT_compiled_vertex_array then
+        glUnlockArraysEXT;
+      glDisableClientState($8074);
+    end;
+  end
+  else
+  begin
+    glBegin(4);
+    if not rci.ignoreMaterials then
+      for I := 0 to FG.FVertexIndices.Count - 1 do
+      begin
+        glNormal3fv(@NL^[NIdx^[I]]);
+        xglTexCoord2fv(@TL^[TIdx^[I]]);
+        glVertex3fv(@VL^[VIdx^[I]]);
+      end
+    else
+      for I := 0 to FG.FVertexIndices.Count - 1 do
+        glVertex3fv(@VL^[VIdx^[I]]);
+    glEnd;
+  end;
+  FLastFrame := -1;
+  FFieldF0 := -1;
+  Inc(G008F5C70);
+  Inc(G008F5C7C, FSkeletonFrames.Count);
 end;
 
 { 0x500B58 }
 procedure TSkinnedMeshObject.Sub_00500B58(Frame1, Frame2: Integer; Delta: Single; var rci: TRenderContextInfo);
+var
+  SV, SN, STg, SBn: PAffineVector;
+  J: Integer;
+  FG: TFGVertexNormalTexIndexList;
+  VL, NL, TgL, BnL: PAffineVectorArray;
+  V, N, Tg, Bn: PAffineVector;
+  TL: PAffineVectorArray;
+  NIdx, TIdx, VIdx: PIntegerArray;
+  EV, EN, ETg, EBn, ET: PAffineVectorArray;
+  I: Integer;
 begin
-  { PORT: body missing }
+  if FBoneMatrices = nil then
+    FBoneMatrices := AllocMem(FSkeletonFrames.Count * SizeOf(TMatrix));
+  for I := FSkeletonFrames.Count - 1 downto 0 do
+    FSkeletonFrames.Sub_004F83CC(@FBoneMatrices^[I], I, Frame1, Frame2, Delta);
+  FG := TFGVertexNormalTexIndexList(FFaceGroups.Sub_00509074(0));
+  VIdx := FG.FVertexIndices.List;
+  if FG.FNormalIndices.Count > 0 then
+    NIdx := FG.FNormalIndices.List
+  else
+    NIdx := VIdx;
+  if FG.FTexCoordIndices.Count > 0 then
+    TIdx := FG.FTexCoordIndices.List
+  else
+    TIdx := VIdx;
+  TL := FTexCoords.List;
+  if (FList80.Count <> FVertices.Count) or (FArraysDeclared and (FList90.Count <> FG.FVertexIndices.Count)) then
+  begin
+    FList80.Sub_004A95B4(FVertices.Count);
+    FList84.Sub_004A95B4(FNormals.Count);
+    FList88.Sub_004A95B4(FVertices.Count);
+    FList8C.Sub_004A95B4(FVertices.Count);
+    if FArraysDeclared then
+    begin
+      FList90.Sub_004A95B4(FG.FVertexIndices.Count);
+      FList94.Sub_004A95B4(FG.FVertexIndices.Count);
+      FList98.Sub_004A95B4(FG.FVertexIndices.Count);
+      FList9C.Sub_004A95B4(FG.FVertexIndices.Count);
+      FListA0.Sub_004A95B4(FG.FVertexIndices.Count);
+      ET := FList98.List;
+      for I := FG.FVertexIndices.Count - 1 downto 0 do
+        ET^[I] := TL^[TIdx^[I]];
+    end;
+  end;
+  if FVertices.Count <> FList88.Count then
+  begin
+    FList88.Sub_004A95B4(FVertices.Count);
+    FList8C.Sub_004A95B4(FVertices.Count);
+    if FArraysDeclared then
+    begin
+      FList9C.Sub_004A95B4(FG.FVertexIndices.Count);
+      FListA0.Sub_004A95B4(FG.FVertexIndices.Count);
+    end;
+  end;
+  VL := FVertices.List;
+  if not rci.ignoreMaterials then
+  begin
+    NL := FNormals.List;
+    TgL := Sub_004F93D8.List;
+    BnL := Sub_004F93F0.List;
+    for I := FVertices.Count - 1 downto 0 do
+    begin
+      SV := @FList80.List^[I];
+      SN := @FList84.List^[I];
+      STg := @FList88.List^[I];
+      SBn := @FList8C.List^[I];
+      SV^ := NullVector;
+      SN^ := NullVector;
+      STg^ := NullVector;
+      SBn^ := NullVector;
+      V := @VL^[I];
+      N := @NL^[I];
+      Tg := @TgL^[I];
+      Bn := @BnL^[I];
+      for J := 0 to FBonesPerVertex - 1 do
+        with FVerticesBonesWeights^[I]^[J] do
+          if PInteger(@Weight)^ <> 0 then
+          begin
+            Sub_004A2718(SV^, V^, FBoneMatrices^[BoneID], Weight);
+            Sub_004A26B4(SN^, N^, FBoneMatrices^[BoneID], Weight);
+            Sub_004A26B4(STg^, Tg^, FBoneMatrices^[BoneID], Weight);
+            Sub_004A26B4(SBn^, Bn^, FBoneMatrices^[BoneID], Weight);
+          end
+          else
+            Break;
+    end;
+  end
+  else
+    for I := FVertices.Count - 1 downto 0 do
+    begin
+      SV := @FList80.List^[I];
+      SV^ := NullVector;
+      V := @VL^[I];
+      for J := 0 to FBonesPerVertex - 1 do
+        with FVerticesBonesWeights^[I]^[J] do
+          if PInteger(@Weight)^ <> 0 then
+            Sub_004A2718(SV^, V^, FBoneMatrices^[BoneID], Weight)
+          else
+            Break;
+    end;
+  VL := FList80.List;
+  NL := FList84.List;
+  TgL := FList88.List;
+  BnL := FList8C.List;
+  if FArraysDeclared then
+  begin
+    if not rci.ignoreMaterials then
+    begin
+      EV := FList90.List;
+      EN := FList94.List;
+      ET := FList98.List;
+      ETg := FList9C.List;
+      EBn := FListA0.List;
+      for I := FList90.Count - 1 downto 0 do
+      begin
+        EN^[I] := NL^[NIdx^[I]];
+        EV^[I] := VL^[VIdx^[I]];
+        ETg^[I] := TgL^[VIdx^[I]];
+        EBn^[I] := BnL^[VIdx^[I]];
+      end;
+      glEnableClientState($8074);
+      glVertexPointer(3, $1406, 0, EV);
+      glEnableClientState($8075);
+      glNormalPointer($1406, 0, EN);
+      xglEnableClientState($8078);
+      xglTexCoordPointer(2, $1406, 12, ET);
+      glClientActiveTextureARB($84C0 + FPrimaryUV);
+      glTexCoordPointer(3, $1406, 12, ETg);
+      glEnableClientState($8078);
+      glClientActiveTextureARB($84C0 + FSecondaryUV);
+      glTexCoordPointer(3, $1406, 12, EBn);
+      glEnableClientState($8078);
+      glClientActiveTextureARB($84C0);
+      if GL_EXT_compiled_vertex_array then
+        glLockArraysEXT(0, FList90.Count);
+      glDrawArrays(4, 0, FList90.Count);
+      if GL_EXT_compiled_vertex_array then
+        glUnlockArraysEXT;
+      glClientActiveTextureARB($84C0 + FSecondaryUV);
+      glDisableClientState($8078);
+      glClientActiveTextureARB($84C0 + FPrimaryUV);
+      glDisableClientState($8078);
+      glClientActiveTextureARB($84C0);
+      xglDisableClientState($8078);
+      glDisableClientState($8075);
+      glDisableClientState($8074);
+    end
+    else
+    begin
+      glEnableClientState($8074);
+      glVertexPointer(3, $1406, 0, VL);
+      if GL_EXT_compiled_vertex_array then
+        glLockArraysEXT(0, FList80.Count);
+      glDrawElements(4, FG.FVertexIndices.Count, $1405, VIdx);
+      if GL_EXT_compiled_vertex_array then
+        glUnlockArraysEXT;
+      glDisableClientState($8074);
+    end;
+  end
+  else
+  begin
+    glBegin(4);
+    if not rci.ignoreMaterials then
+      for I := 0 to FG.FVertexIndices.Count - 1 do
+      begin
+        glNormal3fv(@NL^[NIdx^[I]]);
+        xglTexCoord2fv(@TL^[TIdx^[I]]);
+        glVertex3fv(@VL^[VIdx^[I]]);
+        glMultiTexCoord3fvARB($84C0 + FPrimaryUV, @TgL^[VIdx^[I]]);
+        glMultiTexCoord3fvARB($84C0 + FSecondaryUV, @BnL^[VIdx^[I]]);
+      end
+    else
+      for I := 0 to FG.FVertexIndices.Count - 1 do
+        glVertex3fv(@VL^[VIdx^[I]]);
+    glEnd;
+  end;
+  FLastFrame := -1;
+  FFieldF0 := -1;
+  Inc(G008F5C70);
+  Inc(G008F5C7C, FSkeletonFrames.Count);
 end;
 
 { 0x501420 }
 procedure TSkinnedMeshObject.Sub_00501420(Frame: Integer; var rci: TRenderContextInfo; Compile: Boolean);
+var
+  Mesh: TFGVertexNormalTexIndexList;
+  Pos, Nrm, Tex: PAffineVectorArray;
+  NIdx, TIdx, VIdx: PIntegerArray;
+  DV, DN, DT: PAffineVectorArray;
+  Cnt: Single;
+  MaxW: Integer;
+  I, J: Integer;
+  W4, B4: TVector;
 begin
-  { PORT: body missing }
+  if not Compile then begin
+    if (rci.GLStates.Sub_0088F1A0 = nil) or not TOSWShader(rci.GLStates.Sub_0088F1A0).FEnabled then Exit;
+    if rci.GLStates.F10C >= 0 then FFieldD4 := rci.GLStates.F10C
+    else if FFieldD4 < 0 then FFieldD4 := TOSWShader(rci.GLStates.Sub_0088F1A0).Sub_VMT64(FUniformName);
+    if FFieldD4 = -1 then Exit;
+    if rci.ignoreMaterials <> FFieldF4 then FLastFrame := -1;
+    if FBoneMatrices = nil then FBoneMatrices := AllocMem(FSkeletonFrames.Count * 64);
+    if FLastFrame <> Frame then
+      for I := FSkeletonFrames.Count - 1 downto 0 do
+        FBoneMatrices^[I] := FSkeletonFrames.Sub_004F8404(I).Sub_004F7CC8^[Frame];
+    glUniformMatrix4fvARB(FFieldD4, FSkeletonFrames.Count, False, PGLfloat(FBoneMatrices));
+  end else begin
+    if FBoneMatrices = nil then FBoneMatrices := AllocMem(FSkeletonFrames.Count * 64);
+    for I := FSkeletonFrames.Count - 1 downto 0 do
+      FBoneMatrices^[I] := FSkeletonFrames.Sub_004F8404(I).Sub_004F7CC8^[Frame];
+  end;
+  if FFieldBC then
+    if not rci.ignoreMaterials then begin
+      if (FHandles[0] = nil) or (TOSWContextHandle(FHandles[0]).Handle = 0) then begin
+        if FHandles[0] = nil then FHandles[0] := TOSWVirtualHandle.Create;
+        TOSWContextHandle(FHandles[0]).Sub_004C06C0;
+        glNewList(TOSWContextHandle(FHandles[0]).Handle, $1300);
+      end else begin
+        glCallList(TOSWContextHandle(FHandles[0]).Handle);
+        FLastFrame := Frame;
+        FFieldF0 := -1;
+        FFieldF4 := rci.ignoreMaterials;
+        Inc(G008F5C80);
+        Inc(G008F5C88, FSkeletonFrames.Count);
+        Exit;
+      end;
+    end else begin
+      if (FHandles[2] = nil) or (TOSWContextHandle(FHandles[2]).Handle = 0) then begin
+        if FHandles[2] = nil then FHandles[2] := TOSWVirtualHandle.Create;
+        TOSWContextHandle(FHandles[2]).Sub_004C06C0;
+        glNewList(TOSWContextHandle(FHandles[2]).Handle, $1300);
+      end else begin
+        glCallList(TOSWContextHandle(FHandles[2]).Handle);
+        FLastFrame := Frame;
+        FFieldF0 := -1;
+        FFieldF4 := rci.ignoreMaterials;
+        Inc(G008F5C80);
+        Inc(G008F5C88, FSkeletonFrames.Count);
+        Exit;
+      end;
+    end;
+  MaxW := FBonesPerVertex;
+  if MaxW > 4 then MaxW := 4;
+  Mesh := TFGVertexNormalTexIndexList(FFaceGroups.Sub_00509074(0));
+  VIdx := Mesh.FVertexIndices.List;
+  if Mesh.FNormalIndices.Count > 0 then NIdx := Mesh.FNormalIndices.List else NIdx := VIdx;
+  if Mesh.FTexCoordIndices.Count > 0 then TIdx := Mesh.FTexCoordIndices.List else TIdx := VIdx;
+  if ((FList90.Count <> Mesh.FVertexIndices.Count) or FFieldBC) and FArraysDeclared then begin
+    FLastFrame := -1;
+    if FFieldBC then begin
+      FList90.Sub_004A95B4(Mesh.FVertexIndices.Count + 3);
+      FList94.Sub_004A95B4(Mesh.FVertexIndices.Count + 3);
+      FList98.Sub_004A95B4(Mesh.FVertexIndices.Count + 3);
+      FList90.Sub_004A9E64(FList90.Count - 3, NullVector);
+      FList90.Sub_004A9E64(FList90.Count - 2, NullVector);
+      FList90.Sub_004A9E64(FList90.Count - 1, NullVector);
+      FList94.Sub_004A9E64(FList90.Count - 3, XVector);
+      FList94.Sub_004A9E64(FList90.Count - 2, XVector);
+      FList94.Sub_004A9E64(FList90.Count - 1, XVector);
+      FList98.Sub_004A9E64(FList90.Count - 3, NullVector);
+      FList98.Sub_004A9E64(FList90.Count - 2, NullVector);
+      FList98.Sub_004A9E64(FList90.Count - 1, NullVector);
+    end else begin
+      FList90.Sub_004A95B4(Mesh.FVertexIndices.Count);
+      FList94.Sub_004A95B4(Mesh.FVertexIndices.Count);
+      FList98.Sub_004A95B4(Mesh.FVertexIndices.Count);
+    end;
+    Pos := FVertices.List;
+    Nrm := FNormals.List;
+    Tex := FTexCoords.List;
+    DV := FList90.List;
+    DN := FList94.List;
+    DT := FList98.List;
+    for I := Mesh.FVertexIndices.Count - 1 downto 0 do begin
+      DT^[I] := Tex^[TIdx^[I]];
+      DN^[I] := Nrm^[NIdx^[I]];
+      DV^[I] := Pos^[VIdx^[I]];
+    end;
+  end;
+  if (FMemDC = nil) and FArraysDeclared then begin
+    if FMemDC = nil then FMemDC := AllocMem(FList90.Count * 16);
+    if FMemE4 = nil then FMemE4 := AllocMem(FList90.Count * 16);
+    if FFieldBC then begin
+      PVectorArray(FMemDC)^[FList90.Count - 3] := NullHmgVector;
+      PVectorArray(FMemE4)^[FList90.Count - 3] := NullHmgVector;
+      PVectorArray(FMemDC)^[FList90.Count - 2] := NullHmgVector;
+      PVectorArray(FMemE4)^[FList90.Count - 2] := NullHmgVector;
+      PVectorArray(FMemDC)^[FList90.Count - 1] := NullHmgVector;
+      PVectorArray(FMemE4)^[FList90.Count - 1] := NullHmgVector;
+    end;
+    for I := Mesh.FVertexIndices.Count - 1 downto 0 do begin
+      Cnt := 0;
+      W4 := NullHmgVector;
+      B4 := NullHmgVector;
+      for J := 0 to MaxW - 1 do
+        with FVerticesBonesWeights^[VIdx^[I]]^[J] do begin
+          if Weight = 0 then Break;
+          W4[J] := Weight;
+          B4[J] := BoneID;
+          Cnt := Cnt + 1;
+        end;
+      PVectorArray(FMemDC)^[I] := W4;
+      PVectorArray(FMemE4)^[I] := B4;
+    end;
+    if FMemE0 = nil then FMemE0 := AllocMem(FVertices.Count * 16);
+    if FMemE8 = nil then FMemE8 := AllocMem(FVertices.Count * 16);
+    for I := FVertices.Count - 1 downto 0 do begin
+      Cnt := 0;
+      W4 := NullHmgVector;
+      B4 := NullHmgVector;
+      for J := 0 to MaxW - 1 do
+        with FVerticesBonesWeights^[I]^[J] do begin
+          if Weight = 0 then Break;
+          W4[J] := Weight;
+          B4[J] := BoneID;
+          Cnt := Cnt + 1;
+        end;
+      PVectorArray(FMemE0)^[I] := W4;
+      PVectorArray(FMemE8)^[I] := B4;
+    end;
+  end;
+  Pos := FVertices.List;
+  Nrm := FNormals.List;
+  Tex := FTexCoords.List;
+  DV := FList90.List;
+  DN := FList94.List;
+  DT := FList98.List;
+  if FArraysDeclared then begin
+    if not rci.ignoreMaterials then begin
+      glEnableClientState($8074);
+      glVertexPointer(3, $1406, 0, DV);
+      glEnableClientState($8075);
+      glNormalPointer($1406, 0, DN);
+      glClientActiveTextureARB($84C0);
+      glEnableClientState($8078);
+      glTexCoordPointer(2, $1406, 12, DT);
+      glClientActiveTextureARB(FSkinVertexCount + $84C0);
+      glEnableClientState($8078);
+      glTexCoordPointer(4, $1406, 0, FMemDC);
+      glClientActiveTextureARB(FSkinBoneCount + $84C0);
+      glEnableClientState($8078);
+      glTexCoordPointer(4, $1406, 0, FMemE4);
+      glClientActiveTextureARB($84C0);
+      if GL_EXT_compiled_vertex_array then glLockArraysEXT(0, FList90.Count);
+      glDrawArrays(4, 0, FList90.Count);
+      if GL_EXT_compiled_vertex_array then glUnlockArraysEXT;
+      glClientActiveTextureARB(FSkinBoneCount + $84C0);
+      glDisableClientState($8078);
+      glClientActiveTextureARB(FSkinVertexCount + $84C0);
+      glDisableClientState($8078);
+      glClientActiveTextureARB($84C0);
+      glDisableClientState($8078);
+      glDisableClientState($8075);
+      glDisableClientState($8074);
+    end else begin
+      glEnableClientState($8074);
+      glVertexPointer(3, $1406, 0, Pos);
+      glClientActiveTextureARB(FSkinVertexCount + $84C0);
+      glEnableClientState($8078);
+      glTexCoordPointer(4, $1406, 0, FMemE0);
+      glClientActiveTextureARB(FSkinBoneCount + $84C0);
+      glEnableClientState($8078);
+      glTexCoordPointer(4, $1406, 0, FMemE8);
+      glClientActiveTextureARB($84C0);
+      if GL_EXT_compiled_vertex_array then glLockArraysEXT(0, FList80.Count);
+      glDrawElements(4, Mesh.FVertexIndices.Count, $1405, VIdx);
+      if GL_EXT_compiled_vertex_array then glUnlockArraysEXT;
+      glClientActiveTextureARB(FSkinBoneCount + $84C0);
+      glDisableClientState($8078);
+      glClientActiveTextureARB(FSkinVertexCount + $84C0);
+      glDisableClientState($8078);
+      glClientActiveTextureARB($84C0);
+      glDisableClientState($8074);
+    end;
+  end else begin
+    glBegin(4);
+    if not rci.ignoreMaterials then
+      for I := 0 to Mesh.FVertexIndices.Count - 1 do begin
+        glNormal3fv(@Nrm^[NIdx^[I]]);
+        xglTexCoord2fv(@Tex^[TIdx^[I]]);
+        glVertex3fv(@Pos^[VIdx^[I]]);
+        Cnt := 0;
+        W4 := NullHmgVector;
+        B4 := NullHmgVector;
+        for J := 0 to MaxW - 1 do
+          with FVerticesBonesWeights^[VIdx^[I]]^[J] do begin
+            if Weight = 0 then Break;
+            W4[J] := Weight;
+            B4[J] := BoneID;
+            Cnt := Cnt + 1;
+          end;
+        glMultiTexCoord4fvARB(FSkinVertexCount + $84C0, @W4);
+        glMultiTexCoord4fvARB(FSkinBoneCount + $84C0, @B4);
+      end
+    else
+      for I := 0 to Mesh.FVertexIndices.Count - 1 do begin
+        glVertex3fv(@Pos^[VIdx^[I]]);
+        Cnt := 0;
+        W4 := NullHmgVector;
+        B4 := NullHmgVector;
+        for J := 0 to MaxW - 1 do
+          with FVerticesBonesWeights^[VIdx^[I]]^[J] do begin
+            if Weight = 0 then Break;
+            W4[J] := Weight;
+            B4[J] := BoneID;
+            Cnt := Cnt + 1;
+          end;
+        glMultiTexCoord4fvARB(FSkinVertexCount + $84C0, @W4);
+        glMultiTexCoord4fvARB(FSkinBoneCount + $84C0, @B4);
+      end;
+    glEnd;
+  end;
+  if FFieldBC then glEndList;
+  FLastFrame := Frame;
+  FFieldF0 := -1;
+  FFieldF4 := rci.ignoreMaterials;
+  Inc(G008F5C80);
+  Inc(G008F5C88, FSkeletonFrames.Count);
 end;
 
 { 0x5022EC }
 procedure TSkinnedMeshObject.Sub_005022EC(Frame: Integer; var rci: TRenderContextInfo; Compile: Boolean);
+var FG: TFGVertexNormalTexIndexList; VL, NL, T1, T2, TL: PAffineVectorArray; NI, TI, IL: PIntegerArray; OV, ONr, OT1, OT2, OT: PAffineVectorArray; Cnt: Single; NB: Integer;
+  I, J: Integer; Wt, Bn: TVector;
 begin
-  { PORT: body missing }
+  if not Compile then begin
+    if rci.GLStates.Sub_0088F1A0 = nil then Exit;
+    if not TOSWShader(rci.GLStates.Sub_0088F1A0).FEnabled then Exit;
+    if rci.GLStates.F10C >= 0 then
+      FFieldD4 := rci.GLStates.F10C
+    else if FFieldD4 < 0 then
+      FFieldD4 := TOSWShader(rci.GLStates.Sub_0088F1A0).Sub_VMT64(FUniformName);
+    if FFieldD4 = -1 then Exit;
+    if rci.ignoreMaterials <> FFieldF4 then FLastFrame := -1;
+    if FBoneMatrices = nil then FBoneMatrices := AllocMem(FSkeletonFrames.Count shl 6);
+    if FLastFrame <> Frame then
+      for I := FSkeletonFrames.Count - 1 downto 0 do
+        FBoneMatrices^[I] := FSkeletonFrames.Sub_004F8404(I).Sub_004F7CC8^[Frame];
+    glUniformMatrix4fvARB(FFieldD4, FSkeletonFrames.Count, False, PGLfloat(FBoneMatrices));
+  end else begin
+    if FBoneMatrices = nil then FBoneMatrices := AllocMem(FSkeletonFrames.Count shl 6);
+    for I := FSkeletonFrames.Count - 1 downto 0 do
+      FBoneMatrices^[I] := FSkeletonFrames.Sub_004F8404(I).Sub_004F7CC8^[Frame];
+  end;
+  if FFieldBC then begin
+    if not rci.ignoreMaterials then begin
+      if (FHandles[1] = nil) or (TOSWContextHandle(FHandles[1]).Handle = 0) then begin
+        if FHandles[1] = nil then FHandles[1] := TOSWVirtualHandle.Create;
+        TOSWContextHandle(FHandles[1]).Sub_004C06C0;
+        glNewList(TOSWContextHandle(FHandles[1]).Handle, $1300);
+      end else begin
+        glCallList(TOSWContextHandle(FHandles[1]).Handle);
+        FLastFrame := Frame;
+        FFieldF0 := -1;
+        FFieldF4 := rci.ignoreMaterials;
+        Inc(G008F5C80);
+        Inc(G008F5C88, FSkeletonFrames.Count);
+        Exit;
+      end;
+    end else begin
+      if (FHandles[2] = nil) or (TOSWContextHandle(FHandles[2]).Handle = 0) then begin
+        if FHandles[2] = nil then FHandles[2] := TOSWVirtualHandle.Create;
+        TOSWContextHandle(FHandles[2]).Sub_004C06C0;
+        glNewList(TOSWContextHandle(FHandles[2]).Handle, $1300);
+      end else begin
+        glCallList(TOSWContextHandle(FHandles[2]).Handle);
+        FLastFrame := Frame;
+        FFieldF0 := -1;
+        FFieldF4 := rci.ignoreMaterials;
+        Inc(G008F5C80);
+        Inc(G008F5C88, FSkeletonFrames.Count);
+        Exit;
+      end;
+    end;
+  end;
+  NB := FBonesPerVertex;
+  if NB > 4 then NB := 4;
+  FG := TFGVertexNormalTexIndexList(FFaceGroups.Sub_00509074(0));
+  IL := FG.FVertexIndices.List;
+  if FG.FNormalIndices.Count > 0 then NI := FG.FNormalIndices.List else NI := IL;
+  if FG.FTexCoordIndices.Count > 0 then TI := FG.FTexCoordIndices.List else TI := IL;
+  if ((FList90.Count <> FG.FVertexIndices.Count) or FFieldBC) and FArraysDeclared then begin
+    FLastFrame := -1;
+    if FFieldBC then begin
+      FList90.Sub_004A95B4(FG.FVertexIndices.Count + 3);
+      FList94.Sub_004A95B4(FG.FVertexIndices.Count + 3);
+      FList98.Sub_004A95B4(FG.FVertexIndices.Count + 3);
+      FList90.Sub_004A9E64(FList90.Count - 3, NullVector);
+      FList90.Sub_004A9E64(FList90.Count - 2, NullVector);
+      FList90.Sub_004A9E64(FList90.Count - 1, NullVector);
+      FList94.Sub_004A9E64(FList90.Count - 3, XVector);
+      FList94.Sub_004A9E64(FList90.Count - 2, XVector);
+      FList94.Sub_004A9E64(FList90.Count - 1, XVector);
+      FList98.Sub_004A9E64(FList90.Count - 3, NullVector);
+      FList98.Sub_004A9E64(FList90.Count - 2, NullVector);
+      FList98.Sub_004A9E64(FList90.Count - 1, NullVector);
+    end else begin
+      FList90.Sub_004A95B4(FG.FVertexIndices.Count);
+      FList94.Sub_004A95B4(FG.FVertexIndices.Count);
+      FList98.Sub_004A95B4(FG.FVertexIndices.Count);
+    end;
+    VL := FVertices.List;
+    NL := FNormals.List;
+    TL := FTexCoords.List;
+    OV := FList90.List;
+    ONr := FList94.List;
+    OT := FList98.List;
+    for I := FG.FVertexIndices.Count - 1 downto 0 do begin
+      OT^[I] := TL^[TI^[I]];
+      ONr^[I] := NL^[NI^[I]];
+      OV^[I] := VL^[IL^[I]];
+    end;
+  end;
+  if ((FList9C.Count <> FG.FVertexIndices.Count) or FFieldBC) and FArraysDeclared then begin
+    FLastFrame := -1;
+    if FFieldBC then begin
+      FList9C.Sub_004A95B4(FG.FVertexIndices.Count + 3);
+      FListA0.Sub_004A95B4(FG.FVertexIndices.Count + 3);
+      FList9C.Sub_004A9E64(FList9C.Count - 3, XVector);
+      FList9C.Sub_004A9E64(FList9C.Count - 2, XVector);
+      FList9C.Sub_004A9E64(FList9C.Count - 1, XVector);
+      FListA0.Sub_004A9E64(FList9C.Count - 3, XVector);
+      FListA0.Sub_004A9E64(FList9C.Count - 2, XVector);
+      FListA0.Sub_004A9E64(FList9C.Count - 1, XVector);
+    end else begin
+      FList9C.Sub_004A95B4(FG.FVertexIndices.Count);
+      FListA0.Sub_004A95B4(FG.FVertexIndices.Count);
+    end;
+    OT1 := FList9C.List;
+    OT2 := FListA0.List;
+    T1 := Sub_004F93D8.List;
+    T2 := Sub_004F93F0.List;
+    for I := FG.FVertexIndices.Count - 1 downto 0 do begin
+      OT1^[I] := T1^[IL^[I]];
+      OT2^[I] := T2^[IL^[I]];
+    end;
+  end;
+  if (FMemDC = nil) and FArraysDeclared then begin
+    if FMemDC = nil then FMemDC := AllocMem(FList90.Count shl 4);
+    if FMemE4 = nil then FMemE4 := AllocMem(FList90.Count shl 4);
+    if FFieldBC then begin
+      PVectorArray(FMemDC)^[FList90.Count - 3] := NullHmgVector;
+      PVectorArray(FMemE4)^[FList90.Count - 3] := NullHmgVector;
+      PVectorArray(FMemDC)^[FList90.Count - 2] := NullHmgVector;
+      PVectorArray(FMemE4)^[FList90.Count - 2] := NullHmgVector;
+      PVectorArray(FMemDC)^[FList90.Count - 1] := NullHmgVector;
+      PVectorArray(FMemE4)^[FList90.Count - 1] := NullHmgVector;
+    end;
+    for I := FG.FVertexIndices.Count - 1 downto 0 do begin
+      Cnt := 0;
+      Wt := NullHmgVector;
+      Bn := NullHmgVector;
+      for J := 0 to NB - 1 do
+        with FVerticesBonesWeights^[IL^[I]]^[J] do begin
+          if Weight = 0 then Break;
+          Wt[J] := Weight;
+          Bn[J] := BoneID;
+          Cnt := Cnt + 1;
+        end;
+      PVectorArray(FMemDC)^[I] := Wt;
+      PVectorArray(FMemE4)^[I] := Bn;
+    end;
+    if FMemE0 = nil then FMemE0 := AllocMem(FVertices.Count shl 4);
+    if FMemE8 = nil then FMemE8 := AllocMem(FVertices.Count shl 4);
+    for I := FVertices.Count - 1 downto 0 do begin
+      Cnt := 0;
+      Wt := NullHmgVector;
+      Bn := NullHmgVector;
+      for J := 0 to NB - 1 do
+        with FVerticesBonesWeights^[I]^[J] do begin
+          if Weight = 0 then Break;
+          Wt[J] := Weight;
+          Bn[J] := BoneID;
+          Cnt := Cnt + 1;
+        end;
+      PVectorArray(FMemE0)^[I] := Wt;
+      PVectorArray(FMemE8)^[I] := Bn;
+    end;
+  end;
+  VL := FVertices.List;
+  NL := FNormals.List;
+  T1 := Sub_004F93D8.List;
+  T2 := Sub_004F93F0.List;
+  TL := FTexCoords.List;
+  OV := FList90.List;
+  ONr := FList94.List;
+  OT1 := FList9C.List;
+  OT2 := FListA0.List;
+  OT := FList98.List;
+  if FArraysDeclared then begin
+    if not rci.ignoreMaterials then begin
+      glEnableClientState($8074);
+      glVertexPointer(3, $1406, 0, OV);
+      glEnableClientState($8075);
+      glNormalPointer($1406, 0, ONr);
+      glClientActiveTextureARB($84C0);
+      glEnableClientState($8078);
+      glTexCoordPointer(2, $1406, 12, OT);
+      glClientActiveTextureARB(FSkinVertexCount + $84C0);
+      glEnableClientState($8078);
+      glTexCoordPointer(4, $1406, 0, FMemDC);
+      glClientActiveTextureARB(FSkinBoneCount + $84C0);
+      glEnableClientState($8078);
+      glTexCoordPointer(4, $1406, 0, FMemE4);
+      glClientActiveTextureARB(FPrimaryUV + $84C0);
+      glTexCoordPointer(3, $1406, 12, OT1);
+      glEnableClientState($8078);
+      glClientActiveTextureARB(FSecondaryUV + $84C0);
+      glTexCoordPointer(3, $1406, 12, OT2);
+      glEnableClientState($8078);
+      glClientActiveTextureARB($84C0);
+      if GL_EXT_compiled_vertex_array then glLockArraysEXT(0, FList90.Count);
+      glDrawArrays(4, 0, FList90.Count);
+      if GL_EXT_compiled_vertex_array then glUnlockArraysEXT;
+      glClientActiveTextureARB(FSecondaryUV + $84C0);
+      glDisableClientState($8078);
+      glClientActiveTextureARB(FPrimaryUV + $84C0);
+      glDisableClientState($8078);
+      glClientActiveTextureARB($84C0);
+      glClientActiveTextureARB(FSkinBoneCount + $84C0);
+      glDisableClientState($8078);
+      glClientActiveTextureARB(FSkinVertexCount + $84C0);
+      glDisableClientState($8078);
+      glClientActiveTextureARB($84C0);
+      glDisableClientState($8078);
+      glDisableClientState($8075);
+      glDisableClientState($8074);
+    end else begin
+      glEnableClientState($8074);
+      glVertexPointer(3, $1406, 0, VL);
+      glClientActiveTextureARB(FSkinVertexCount + $84C0);
+      glEnableClientState($8078);
+      glTexCoordPointer(4, $1406, 0, FMemE0);
+      glClientActiveTextureARB(FSkinBoneCount + $84C0);
+      glEnableClientState($8078);
+      glTexCoordPointer(4, $1406, 0, FMemE8);
+      glClientActiveTextureARB($84C0);
+      if GL_EXT_compiled_vertex_array then glLockArraysEXT(0, FList80.Count);
+      glDrawElements(4, FG.FVertexIndices.Count, $1405, IL);
+      if GL_EXT_compiled_vertex_array then glUnlockArraysEXT;
+      glClientActiveTextureARB(FSkinBoneCount + $84C0);
+      glDisableClientState($8078);
+      glClientActiveTextureARB(FSkinVertexCount + $84C0);
+      glDisableClientState($8078);
+      glClientActiveTextureARB($84C0);
+      glDisableClientState($8074);
+    end;
+  end else begin
+    glBegin(4);
+    if not rci.ignoreMaterials then begin
+      for I := 0 to FG.FVertexIndices.Count - 1 do begin
+        glNormal3fv(@NL^[NI^[I]]);
+        xglTexCoord2fv(@TL^[TI^[I]]);
+        glVertex3fv(@VL^[IL^[I]]);
+        glMultiTexCoord3fvARB(FPrimaryUV + $84C0, @T1^[IL^[I]]);
+        glMultiTexCoord3fvARB(FSecondaryUV + $84C0, @T2^[IL^[I]]);
+        Cnt := 0;
+        Wt := NullHmgVector;
+        Bn := NullHmgVector;
+        for J := 0 to NB - 1 do
+          with FVerticesBonesWeights^[IL^[I]]^[J] do begin
+            if Weight = 0 then Break;
+            Wt[J] := Weight;
+            Bn[J] := BoneID;
+            Cnt := Cnt + 1;
+          end;
+        glMultiTexCoord4fvARB(FSkinVertexCount + $84C0, @Wt);
+        glMultiTexCoord4fvARB(FSkinBoneCount + $84C0, @Bn);
+      end;
+    end else
+      for I := 0 to FG.FVertexIndices.Count - 1 do begin
+        glVertex3fv(@VL^[IL^[I]]);
+        Cnt := 0;
+        Wt := NullHmgVector;
+        Bn := NullHmgVector;
+        for J := 0 to NB - 1 do
+          with FVerticesBonesWeights^[IL^[I]]^[J] do begin
+            if Weight = 0 then Break;
+            Wt[J] := Weight;
+            Bn[J] := BoneID;
+            Cnt := Cnt + 1;
+          end;
+        glMultiTexCoord4fvARB(FSkinVertexCount + $84C0, @Wt);
+        glMultiTexCoord4fvARB(FSkinBoneCount + $84C0, @Bn);
+      end;
+    glEnd;
+  end;
+  if FFieldBC then glEndList;
+  FLastFrame := Frame;
+  FFieldF0 := -1;
+  FFieldF4 := rci.ignoreMaterials;
+  Inc(G008F5C80);
+  Inc(G008F5C88, FSkeletonFrames.Count);
 end;
 
 { 0x5034D8 }
 procedure TSkinnedMeshObject.Sub_005034D8(Frame1, Frame2: Integer; Delta: Single; var rci: TRenderContextInfo);
+var
+  L8: TFGVertexNormalTexIndexList;
+  Vtx, Nrm, Col: PAffineVectorArray;
+  VN, VT, VC: PIntegerArray;
+  D90, D94, D98: PAffineVectorArray;
+  Cnt: Single;
+  MaxB: Integer;
+  I, J: Integer;
+  Wts, Bones: TVector;
 begin
-  { PORT: body missing }
+  if rci.GLStates.Sub_0088F1A0 = nil then Exit;
+  if not TOSWShader(rci.GLStates.Sub_0088F1A0).FEnabled then Exit;
+  if rci.GLStates.F10C >= 0 then
+    FFieldD4 := rci.GLStates.F10C
+  else if FFieldD4 < 0 then
+    FFieldD4 := TOSWShader(rci.GLStates.Sub_0088F1A0).Sub_VMT64(FUniformName);
+  if FFieldD4 = -1 then Exit;
+  if FBoneMatrices = nil then
+    FBoneMatrices := AllocMem(FSkeletonFrames.Count shl 6);
+  for I := FSkeletonFrames.Count - 1 downto 0 do
+    FSkeletonFrames.Sub_004F83CC(@FBoneMatrices^[I], I, Frame1, Frame2, Delta);
+  glUniformMatrix4fvARB(FFieldD4, FSkeletonFrames.Count, False, PGLfloat(FBoneMatrices));
+  if FFieldBC then begin
+    if not rci.ignoreMaterials then begin
+      if (FHandles[0] = nil) or (TOSWContextHandle(FHandles[0]).Handle = 0) then begin
+        if FHandles[0] = nil then FHandles[0] := TOSWVirtualHandle.Create;
+        TOSWContextHandle(FHandles[0]).Sub_004C06C0;
+        glNewList(TOSWContextHandle(FHandles[0]).Handle, $1300);
+      end else begin
+        glCallList(TOSWContextHandle(FHandles[0]).Handle);
+        FLastFrame := -1;
+        FFieldF0 := -1;
+        FFieldF4 := rci.ignoreMaterials;
+        Inc(G008F5C84);
+        Inc(G008F5C88, FSkeletonFrames.Count);
+        Exit;
+      end;
+    end else begin
+      if (FHandles[2] = nil) or (TOSWContextHandle(FHandles[2]).Handle = 0) then begin
+        if FHandles[2] = nil then FHandles[2] := TOSWVirtualHandle.Create;
+        TOSWContextHandle(FHandles[2]).Sub_004C06C0;
+        glNewList(TOSWContextHandle(FHandles[2]).Handle, $1300);
+      end else begin
+        glCallList(TOSWContextHandle(FHandles[2]).Handle);
+        FLastFrame := -1;
+        FFieldF0 := -1;
+        FFieldF4 := rci.ignoreMaterials;
+        Inc(G008F5C84);
+        Inc(G008F5C88, FSkeletonFrames.Count);
+        Exit;
+      end;
+    end;
+  end;
+  MaxB := FBonesPerVertex;
+  if MaxB > 4 then MaxB := 4;
+  L8 := TFGVertexNormalTexIndexList(FFaceGroups.Sub_00509074(0));
+  VC := L8.FVertexIndices.List;
+  if L8.FNormalIndices.Count > 0 then VN := L8.FNormalIndices.List else VN := VC;
+  if L8.FTexCoordIndices.Count > 0 then VT := L8.FTexCoordIndices.List else VT := VC;
+  if ((FList90.Count <> L8.FVertexIndices.Count) or FFieldBC) and FArraysDeclared then begin
+    FLastFrame := -1;
+    if FFieldBC then begin
+      FList90.Sub_004A95B4(L8.FVertexIndices.Count + 3);
+      FList94.Sub_004A95B4(L8.FVertexIndices.Count + 3);
+      FList98.Sub_004A95B4(L8.FVertexIndices.Count + 3);
+      FList90.Sub_004A9E64(FList90.Count - 3, NullVector);
+      FList90.Sub_004A9E64(FList90.Count - 2, NullVector);
+      FList90.Sub_004A9E64(FList90.Count - 1, NullVector);
+      FList94.Sub_004A9E64(FList90.Count - 3, XVector);
+      FList94.Sub_004A9E64(FList90.Count - 2, XVector);
+      FList94.Sub_004A9E64(FList90.Count - 1, XVector);
+      FList98.Sub_004A9E64(FList90.Count - 3, NullVector);
+      FList98.Sub_004A9E64(FList90.Count - 2, NullVector);
+      FList98.Sub_004A9E64(FList90.Count - 1, NullVector);
+    end else begin
+      FList90.Sub_004A95B4(L8.FVertexIndices.Count);
+      FList94.Sub_004A95B4(L8.FVertexIndices.Count);
+      FList98.Sub_004A95B4(L8.FVertexIndices.Count);
+    end;
+    Vtx := FVertices.List;
+    Nrm := FNormals.List;
+    Col := FTexCoords.List;
+    D90 := FList90.List;
+    D94 := FList94.List;
+    D98 := FList98.List;
+    for I := L8.FVertexIndices.Count - 1 downto 0 do begin
+      D98^[I] := Col^[VT^[I]];
+      D94^[I] := Nrm^[VN^[I]];
+      D90^[I] := Vtx^[VC^[I]];
+    end;
+  end;
+  if (FMemDC = nil) and FArraysDeclared then begin
+    if FMemDC = nil then FMemDC := AllocMem(FList90.Count shl 4);
+    if FMemE4 = nil then FMemE4 := AllocMem(FList90.Count shl 4);
+    if FFieldBC then begin
+      PVectorArray(FMemDC)^[FList90.Count - 3] := NullHmgVector;
+      PVectorArray(FMemE4)^[FList90.Count - 3] := NullHmgVector;
+      PVectorArray(FMemDC)^[FList90.Count - 2] := NullHmgVector;
+      PVectorArray(FMemE4)^[FList90.Count - 2] := NullHmgVector;
+      PVectorArray(FMemDC)^[FList90.Count - 1] := NullHmgVector;
+      PVectorArray(FMemE4)^[FList90.Count - 1] := NullHmgVector;
+    end;
+    for I := L8.FVertexIndices.Count - 1 downto 0 do begin
+      Cnt := 0;
+      Wts := NullHmgVector;
+      Bones := NullHmgVector;
+      for J := 0 to MaxB - 1 do
+        with FVerticesBonesWeights^[VC^[I]]^[J] do begin
+          if Weight = 0 then Break;
+          Wts[J] := Weight;
+          Bones[J] := BoneID;
+          Cnt := Cnt + 1;
+        end;
+      PVectorArray(FMemDC)^[I] := Wts;
+      PVectorArray(FMemE4)^[I] := Bones;
+    end;
+    if FMemE0 = nil then FMemE0 := AllocMem(FVertices.Count shl 4);
+    if FMemE8 = nil then FMemE8 := AllocMem(FVertices.Count shl 4);
+    for I := FVertices.Count - 1 downto 0 do begin
+      Cnt := 0;
+      Wts := NullHmgVector;
+      Bones := NullHmgVector;
+      for J := 0 to MaxB - 1 do
+        with FVerticesBonesWeights^[I]^[J] do begin
+          if Weight = 0 then Break;
+          Wts[J] := Weight;
+          Bones[J] := BoneID;
+          Cnt := Cnt + 1;
+        end;
+      PVectorArray(FMemE0)^[I] := Wts;
+      PVectorArray(FMemE8)^[I] := Bones;
+    end;
+  end;
+  Vtx := FVertices.List;
+  Nrm := FNormals.List;
+  Col := FTexCoords.List;
+  D90 := FList90.List;
+  D94 := FList94.List;
+  D98 := FList98.List;
+  if FArraysDeclared then begin
+    if not rci.ignoreMaterials then begin
+      glEnableClientState($8074);
+      glVertexPointer(3, $1406, 0, D90);
+      glEnableClientState($8075);
+      glNormalPointer($1406, 0, D94);
+      glClientActiveTextureARB($84C0);
+      glEnableClientState($8078);
+      glTexCoordPointer(2, $1406, 12, D98);
+      glClientActiveTextureARB(FSkinVertexCount + $84C0);
+      glEnableClientState($8078);
+      glTexCoordPointer(4, $1406, 0, FMemDC);
+      glClientActiveTextureARB(FSkinBoneCount + $84C0);
+      glEnableClientState($8078);
+      glTexCoordPointer(4, $1406, 0, FMemE4);
+      glClientActiveTextureARB($84C0);
+      if GL_EXT_compiled_vertex_array then glLockArraysEXT(0, FList90.Count);
+      glDrawArrays(4, 0, FList90.Count);
+      if GL_EXT_compiled_vertex_array then glUnlockArraysEXT;
+      glClientActiveTextureARB(FSkinBoneCount + $84C0);
+      glDisableClientState($8078);
+      glClientActiveTextureARB(FSkinVertexCount + $84C0);
+      glDisableClientState($8078);
+      glClientActiveTextureARB($84C0);
+      glDisableClientState($8078);
+      glDisableClientState($8075);
+      glDisableClientState($8074);
+    end else begin
+      glEnableClientState($8074);
+      glVertexPointer(3, $1406, 0, Vtx);
+      glClientActiveTextureARB(FSkinVertexCount + $84C0);
+      glEnableClientState($8078);
+      glTexCoordPointer(4, $1406, 0, FMemE0);
+      glClientActiveTextureARB(FSkinBoneCount + $84C0);
+      glEnableClientState($8078);
+      glTexCoordPointer(4, $1406, 0, FMemE8);
+      glClientActiveTextureARB($84C0);
+      if GL_EXT_compiled_vertex_array then glLockArraysEXT(0, FList80.Count);
+      glDrawElements(4, L8.FVertexIndices.Count, $1405, VC);
+      if GL_EXT_compiled_vertex_array then glUnlockArraysEXT;
+      glClientActiveTextureARB(FSkinBoneCount + $84C0);
+      glDisableClientState($8078);
+      glClientActiveTextureARB(FSkinVertexCount + $84C0);
+      glDisableClientState($8078);
+      glClientActiveTextureARB($84C0);
+      glDisableClientState($8074);
+    end;
+  end else begin
+    glBegin(4);
+    if not rci.ignoreMaterials then begin
+      for I := 0 to L8.FVertexIndices.Count - 1 do begin
+        glNormal3fv(@Nrm^[VN^[I]]);
+        xglTexCoord2fv(@Col^[VT^[I]]);
+        glVertex3fv(@Vtx^[VC^[I]]);
+        Cnt := 0;
+        Wts := NullHmgVector;
+        Bones := NullHmgVector;
+        for J := 0 to MaxB - 1 do
+          with FVerticesBonesWeights^[VC^[I]]^[J] do begin
+            if Weight = 0 then Break;
+            Wts[J] := Weight;
+            Bones[J] := BoneID;
+            Cnt := Cnt + 1;
+          end;
+        glMultiTexCoord4fvARB(FSkinVertexCount + $84C0, @Wts);
+        glMultiTexCoord4fvARB(FSkinBoneCount + $84C0, @Bones);
+      end;
+    end else
+      for I := 0 to L8.FVertexIndices.Count - 1 do begin
+        glVertex3fv(@Vtx^[VC^[I]]);
+        Cnt := 0;
+        Wts := NullHmgVector;
+        Bones := NullHmgVector;
+        for J := 0 to MaxB - 1 do
+          with FVerticesBonesWeights^[VC^[I]]^[J] do begin
+            if Weight = 0 then Break;
+            Wts[J] := Weight;
+            Bones[J] := BoneID;
+            Cnt := Cnt + 1;
+          end;
+        glMultiTexCoord4fvARB(FSkinVertexCount + $84C0, @Wts);
+        glMultiTexCoord4fvARB(FSkinBoneCount + $84C0, @Bones);
+      end;
+    glEnd;
+  end;
+  if FFieldBC then glEndList;
+  FLastFrame := -1;
+  FFieldF0 := -1;
+  FFieldF4 := rci.ignoreMaterials;
+  Inc(G008F5C84);
+  Inc(G008F5C88, FSkeletonFrames.Count);
 end;
 
 { 0x504308 }
 procedure TSkinnedMeshObject.Sub_00504308(Frame1, Frame2: Integer; Delta: Single; var rci: TRenderContextInfo);
+var
+  FG: TFGVertexNormalTexIndexList;
+  VL, NL, WL, XL, TL: PAffineVectorArray;
+  NIdx, TIdx, VIdx: PIntegerArray;
+  EV, EN, EW, EX, ET: PAffineVectorArray;
+  Cnt: Single;
+  BPV: Integer;
+  I, J: Integer;
+  W, Ids: TVector;
 begin
-  { PORT: body missing }
+  if (rci.GLStates.Sub_0088F1A0 <> nil) and TOSWShader(rci.GLStates.Sub_0088F1A0).FEnabled then
+  begin
+    if rci.GLStates.F10C >= 0 then
+      FFieldD4 := rci.GLStates.F10C
+    else if FFieldD4 < 0 then
+      FFieldD4 := TOSWShader(rci.GLStates.Sub_0088F1A0).Sub_VMT64(FUniformName);
+    if FFieldD4 = -1 then Exit;
+    if FBoneMatrices = nil then
+      FBoneMatrices := AllocMem(FSkeletonFrames.Count * SizeOf(TMatrix));
+    for I := FSkeletonFrames.Count - 1 downto 0 do
+      FSkeletonFrames.Sub_004F83CC(@FBoneMatrices^[I], I, Frame1, Frame2, Delta);
+    glUniformMatrix4fvARB(FFieldD4, FSkeletonFrames.Count, False, PGLfloat(FBoneMatrices));
+    if FFieldBC then
+      if not rci.ignoreMaterials then
+      begin
+        if (FHandles[1] = nil) or (TOSWContextHandle(FHandles[1]).Handle = 0) then
+        begin
+          if FHandles[1] = nil then
+            FHandles[1] := TOSWVirtualHandle.Create;
+          TOSWContextHandle(FHandles[1]).Sub_004C06C0;
+          glNewList(TOSWContextHandle(FHandles[1]).Handle, $1300);
+        end
+        else
+        begin
+          glCallList(TOSWContextHandle(FHandles[1]).Handle);
+          FLastFrame := -1;
+          FFieldF0 := -1;
+          FFieldF4 := rci.ignoreMaterials;
+          Inc(G008F5C84);
+          Inc(G008F5C88, FSkeletonFrames.Count);
+          Exit;
+        end;
+      end
+      else
+      begin
+        if (FHandles[2] = nil) or (TOSWContextHandle(FHandles[2]).Handle = 0) then
+        begin
+          if FHandles[2] = nil then
+            FHandles[2] := TOSWVirtualHandle.Create;
+          TOSWContextHandle(FHandles[2]).Sub_004C06C0;
+          glNewList(TOSWContextHandle(FHandles[2]).Handle, $1300);
+        end
+        else
+        begin
+          glCallList(TOSWContextHandle(FHandles[2]).Handle);
+          FLastFrame := -1;
+          FFieldF0 := -1;
+          FFieldF4 := rci.ignoreMaterials;
+          Inc(G008F5C84);
+          Inc(G008F5C88, FSkeletonFrames.Count);
+          Exit;
+        end;
+      end;
+    BPV := FBonesPerVertex;
+    if BPV > 4 then
+      BPV := 4;
+    FG := TFGVertexNormalTexIndexList(FFaceGroups.Sub_00509074(0));
+    VIdx := FG.FVertexIndices.List;
+    if FG.FNormalIndices.Count > 0 then
+      NIdx := FG.FNormalIndices.List
+    else
+      NIdx := VIdx;
+    if FG.FTexCoordIndices.Count > 0 then
+      TIdx := FG.FTexCoordIndices.List
+    else
+      TIdx := VIdx;
+    if ((FList90.Count <> FG.FVertexIndices.Count) or FFieldBC) and FArraysDeclared then
+    begin
+      FLastFrame := -1;
+      if FFieldBC then
+      begin
+        FList90.Sub_004A95B4(FG.FVertexIndices.Count + 3);
+        FList94.Sub_004A95B4(FG.FVertexIndices.Count + 3);
+        FList98.Sub_004A95B4(FG.FVertexIndices.Count + 3);
+        FList90.Sub_004A9E64(FList90.Count - 3, NullVector);
+        FList90.Sub_004A9E64(FList90.Count - 2, NullVector);
+        FList90.Sub_004A9E64(FList90.Count - 1, NullVector);
+        FList94.Sub_004A9E64(FList90.Count - 3, XVector);
+        FList94.Sub_004A9E64(FList90.Count - 2, XVector);
+        FList94.Sub_004A9E64(FList90.Count - 1, XVector);
+        FList98.Sub_004A9E64(FList90.Count - 3, NullVector);
+        FList98.Sub_004A9E64(FList90.Count - 2, NullVector);
+        FList98.Sub_004A9E64(FList90.Count - 1, NullVector);
+      end
+      else
+      begin
+        FList90.Sub_004A95B4(FG.FVertexIndices.Count);
+        FList94.Sub_004A95B4(FG.FVertexIndices.Count);
+        FList98.Sub_004A95B4(FG.FVertexIndices.Count);
+      end;
+      EV := FList90.List;
+      EN := FList94.List;
+      ET := FList98.List;
+      VL := FVertices.List;
+      NL := FNormals.List;
+      TL := FTexCoords.List;
+      for I := FG.FVertexIndices.Count - 1 downto 0 do
+      begin
+        ET^[I] := TL^[TIdx^[I]];
+        EN^[I] := NL^[NIdx^[I]];
+        EV^[I] := VL^[VIdx^[I]];
+      end;
+    end;
+    if ((FList9C.Count <> FG.FVertexIndices.Count) or FFieldBC) and FArraysDeclared then
+    begin
+      FLastFrame := -1;
+      if FFieldBC then
+      begin
+        FList9C.Sub_004A95B4(FG.FVertexIndices.Count + 3);
+        FListA0.Sub_004A95B4(FG.FVertexIndices.Count + 3);
+        FList9C.Sub_004A9E64(FList9C.Count - 3, XVector);
+        FList9C.Sub_004A9E64(FList9C.Count - 2, XVector);
+        FList9C.Sub_004A9E64(FList9C.Count - 1, XVector);
+        FListA0.Sub_004A9E64(FList9C.Count - 3, XVector);
+        FListA0.Sub_004A9E64(FList9C.Count - 2, XVector);
+        FListA0.Sub_004A9E64(FList9C.Count - 1, XVector);
+      end
+      else
+      begin
+        FList9C.Sub_004A95B4(FG.FVertexIndices.Count);
+        FListA0.Sub_004A95B4(FG.FVertexIndices.Count);
+      end;
+      EW := FList9C.List;
+      EX := FListA0.List;
+      WL := Sub_004F93D8.List;
+      XL := Sub_004F93F0.List;
+      for I := FG.FVertexIndices.Count - 1 downto 0 do
+      begin
+        EW^[I] := WL^[VIdx^[I]];
+        EX^[I] := XL^[VIdx^[I]];
+      end;
+    end;
+    if (FMemDC = nil) and FArraysDeclared then
+    begin
+      if FMemDC = nil then
+        FMemDC := AllocMem(FList90.Count * SizeOf(TVector));
+      if FMemE4 = nil then
+        FMemE4 := AllocMem(FList90.Count * SizeOf(TVector));
+      if FFieldBC then
+      begin
+        PVectorArray(FMemDC)^[FList90.Count - 3] := NullHmgVector;
+        PVectorArray(FMemE4)^[FList90.Count - 3] := NullHmgVector;
+        PVectorArray(FMemDC)^[FList90.Count - 2] := NullHmgVector;
+        PVectorArray(FMemE4)^[FList90.Count - 2] := NullHmgVector;
+        PVectorArray(FMemDC)^[FList90.Count - 1] := NullHmgVector;
+        PVectorArray(FMemE4)^[FList90.Count - 1] := NullHmgVector;
+      end;
+      for I := FG.FVertexIndices.Count - 1 downto 0 do
+      begin
+        Cnt := 0;
+        W := NullHmgVector;
+        Ids := NullHmgVector;
+        for J := 0 to BPV - 1 do
+          with FVerticesBonesWeights^[VIdx^[I]]^[J] do
+          begin
+            if Weight = 0 then Break;
+            W[J] := Weight;
+            Ids[J] := BoneID;
+            Cnt := Cnt + 1;
+          end;
+        PVectorArray(FMemDC)^[I] := W;
+        PVectorArray(FMemE4)^[I] := Ids;
+      end;
+      if FMemE0 = nil then
+        FMemE0 := AllocMem(FVertices.Count * SizeOf(TVector));
+      if FMemE8 = nil then
+        FMemE8 := AllocMem(FVertices.Count * SizeOf(TVector));
+      for I := FVertices.Count - 1 downto 0 do
+      begin
+        Cnt := 0;
+        W := NullHmgVector;
+        Ids := NullHmgVector;
+        for J := 0 to BPV - 1 do
+          with FVerticesBonesWeights^[I]^[J] do
+          begin
+            if Weight = 0 then Break;
+            W[J] := Weight;
+            Ids[J] := BoneID;
+            Cnt := Cnt + 1;
+          end;
+        PVectorArray(FMemE0)^[I] := W;
+        PVectorArray(FMemE8)^[I] := Ids;
+      end;
+    end;
+    VL := FVertices.List;
+    NL := FNormals.List;
+    WL := Sub_004F93D8.List;
+    XL := Sub_004F93F0.List;
+    TL := FTexCoords.List;
+    EV := FList90.List;
+    EN := FList94.List;
+    EW := FList9C.List;
+    EX := FListA0.List;
+    ET := FList98.List;
+    if FArraysDeclared then
+    begin
+      if not rci.ignoreMaterials then
+      begin
+        glEnableClientState($8074);
+        glVertexPointer(3, $1406, 0, EV);
+        glEnableClientState($8075);
+        glNormalPointer($1406, 0, EN);
+        glClientActiveTextureARB($84C0);
+        glEnableClientState($8078);
+        glTexCoordPointer(2, $1406, 12, ET);
+        glClientActiveTextureARB(FSkinVertexCount + $84C0);
+        glEnableClientState($8078);
+        glTexCoordPointer(4, $1406, 0, FMemDC);
+        glClientActiveTextureARB(FSkinBoneCount + $84C0);
+        glEnableClientState($8078);
+        glTexCoordPointer(4, $1406, 0, FMemE4);
+        glClientActiveTextureARB(FPrimaryUV + $84C0);
+        glTexCoordPointer(3, $1406, 12, EW);
+        glEnableClientState($8078);
+        glClientActiveTextureARB(FSecondaryUV + $84C0);
+        glTexCoordPointer(3, $1406, 12, EX);
+        glEnableClientState($8078);
+        glClientActiveTextureARB($84C0);
+        if GL_EXT_compiled_vertex_array then
+          glLockArraysEXT(0, FList90.Count);
+        glDrawArrays(4, 0, FList90.Count);
+        if GL_EXT_compiled_vertex_array then
+          glUnlockArraysEXT;
+        glClientActiveTextureARB(FSecondaryUV + $84C0);
+        glDisableClientState($8078);
+        glClientActiveTextureARB(FPrimaryUV + $84C0);
+        glDisableClientState($8078);
+        glClientActiveTextureARB($84C0);
+        glClientActiveTextureARB(FSkinBoneCount + $84C0);
+        glDisableClientState($8078);
+        glClientActiveTextureARB(FSkinVertexCount + $84C0);
+        glDisableClientState($8078);
+        glClientActiveTextureARB($84C0);
+        glDisableClientState($8078);
+        glDisableClientState($8075);
+        glDisableClientState($8074);
+      end
+      else
+      begin
+        glEnableClientState($8074);
+        glVertexPointer(3, $1406, 0, VL);
+        glClientActiveTextureARB(FSkinVertexCount + $84C0);
+        glEnableClientState($8078);
+        glTexCoordPointer(4, $1406, 0, FMemE0);
+        glClientActiveTextureARB(FSkinBoneCount + $84C0);
+        glEnableClientState($8078);
+        glTexCoordPointer(4, $1406, 0, FMemE8);
+        glClientActiveTextureARB($84C0);
+        if GL_EXT_compiled_vertex_array then
+          glLockArraysEXT(0, FList80.Count);
+        glDrawElements(4, FG.FVertexIndices.Count, $1405, VIdx);
+        if GL_EXT_compiled_vertex_array then
+          glUnlockArraysEXT;
+        glClientActiveTextureARB(FSkinBoneCount + $84C0);
+        glDisableClientState($8078);
+        glClientActiveTextureARB(FSkinVertexCount + $84C0);
+        glDisableClientState($8078);
+        glClientActiveTextureARB($84C0);
+        glDisableClientState($8074);
+      end;
+    end
+    else
+    begin
+      glBegin(4);
+      if not rci.ignoreMaterials then
+        for I := 0 to FG.FVertexIndices.Count - 1 do
+        begin
+          glNormal3fv(@NL^[NIdx^[I]]);
+          xglTexCoord2fv(@TL^[TIdx^[I]]);
+          glVertex3fv(@VL^[VIdx^[I]]);
+          glMultiTexCoord3fvARB(FPrimaryUV + $84C0, @WL^[VIdx^[I]]);
+          glMultiTexCoord3fvARB(FSecondaryUV + $84C0, @XL^[VIdx^[I]]);
+          Cnt := 0;
+          W := NullHmgVector;
+          Ids := NullHmgVector;
+          for J := 0 to BPV - 1 do
+            with FVerticesBonesWeights^[VIdx^[I]]^[J] do
+            begin
+              if Weight = 0 then Break;
+              W[J] := Weight;
+              Ids[J] := BoneID;
+              Cnt := Cnt + 1;
+            end;
+          glMultiTexCoord4fvARB(FSkinVertexCount + $84C0, @W);
+          glMultiTexCoord4fvARB(FSkinBoneCount + $84C0, @Ids);
+        end
+      else
+        for I := 0 to FG.FVertexIndices.Count - 1 do
+        begin
+          glVertex3fv(@VL^[VIdx^[I]]);
+          Cnt := 0;
+          W := NullHmgVector;
+          Ids := NullHmgVector;
+          for J := 0 to BPV - 1 do
+            with FVerticesBonesWeights^[VIdx^[I]]^[J] do
+            begin
+              if Weight = 0 then Break;
+              W[J] := Weight;
+              Ids[J] := BoneID;
+              Cnt := Cnt + 1;
+            end;
+          glMultiTexCoord4fvARB(FSkinVertexCount + $84C0, @W);
+          glMultiTexCoord4fvARB(FSkinBoneCount + $84C0, @Ids);
+        end;
+      glEnd;
+    end;
+    if FFieldBC then
+      glEndList;
+    FLastFrame := -1;
+    FFieldF0 := -1;
+    FFieldF4 := rci.ignoreMaterials;
+    Inc(G008F5C84);
+    Inc(G008F5C88, FSkeletonFrames.Count);
+  end;
 end;
 
 { 0x505458: as 0x4FF2F0 with the matrices of one skeleton frame; the skinned vertices are kept while the frame
@@ -5497,24 +8091,13 @@ begin
   FField0465 := False;
 end;
 
-{ 0x509C6C PrepareBuildList.
-  PORT: XBaseActor overrides this slot as a parameterless method; the compat overload below keeps that override
-  reachable: the real method calls the compat one and goes on only when it was not overridden. }
+{ 0x509C6C PrepareBuildList }
 procedure TOSWBaseMesh.Sub_00509C6C(var rci: TRenderContextInfo);
 begin
-  GCompatPrepareBuildList := False;
-  Sub_00509C6C;
-  if not GCompatPrepareBuildList then
-    Exit;
   Sub_00509C98.Sub_004FADA8(rci);
   if FLightmapLibrary = nil then
     Exit;
   FLightmapLibrary.FMaterials.Sub_004F0DC8;
-end;
-
-procedure TOSWBaseMesh.Sub_00509C6C;
-begin
-  GCompatPrepareBuildList := True;
 end;
 
 { 0x509C98 }
