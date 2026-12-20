@@ -93,7 +93,9 @@ type
     FOnEndTimeHide: Boolean;                     { 19 }
     FOnEndTimeDisable: Boolean;                  { 1A }
     FOnEndTimeFreeOwner: Boolean;                { 1B }
+  public { t7: used by XParticleFX }
     FOnEndTimeState: AnsiString;                 { 1C }
+  private
     FUnscale: Boolean;                           { 20 }
     FUnrotate: Boolean;                          { 21 }
     FUnposition: Boolean;                        { 22 }
@@ -107,7 +109,9 @@ type
     FAnimFadeTime: Single;                       { 38 }
   protected
     procedure SetManager(Value: TOSWSpriteFXManager);                        { 0x7F9B4C }
+  public { t7: used by XParticleFX }
     procedure CopyParameters(Source: TPersistent);                           { 0x7F9C5C }
+  protected
     function AnimationMatches: Boolean;                                      { 0x7F9D28 }
   public
     constructor Create(AOwner: TOSWCollection); override;                    { 0x7F9B74 }

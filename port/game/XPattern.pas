@@ -177,7 +177,7 @@ type
   end;
 
   TXPatternCollection = class(TObject)
-  private
+  public { t5c: links set by XProject }
     FPatterns: TPersistentObjectList; { 04 }
     FField0603: TOSWBaseSceneObject; { 08 TXPatternMask }
     FSpacePartition: TObject; { 0C }

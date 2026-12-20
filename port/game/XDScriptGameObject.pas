@@ -17,7 +17,7 @@ procedure Sub_00633498(Script: TDSUnit); inline;
 
 implementation
 
-uses OSWAnimatedSprite, OSWAtmosphere, XCollisionInertia, OSWBehaviours, OSWPersistentClasses, OSWVectorFileObjects, XBaseActor, XRace, XObjectCollection, XTile, XTerrain, XHeightField, XPath, XPicked, XManager, XResource, XRenderer, XLODActor, XStateMachineLibrary, OSWCadencer, OSWCollection, OSWFireFX, OSWFountainFX, OSWGeometry, OSWMisc, OSWParticleFX, OSWScene, OSWSerializer, OSWSpriteFX, OSWTexture, OSWThorFX, OSWTrail, ValueReader, XAnimation, XBehaviours, XCastleCollection, XCollisionMask, XDMScript, XDecal, XGameObject, XGroup, XLODProxyActor, XLightShader, XParticleFX, XPlayer, XProject, XProperty, XRecordManager, XSpacePartition, XStateMachine, XTracerFX, XTrackPoint, XTrackPointPreset, XWallConstructor, XWorld;
+uses OSWAnimatedSprite, OSWAtmosphere, XCollisionInertia, OSWBehaviours, OSWPersistentClasses, OSWVectorFileObjects, XBaseActor, XRace, XObjectCollection, XTile, XTerrain, XHeightField, XPath, XPicked, XManager, XResource, XRenderer, XLODActor, XStateMachineLibrary, OSWCadencer, OSWCollection, OSWFireFX, OSWFountainFX, OSWGeometry, OSWMisc, OSWParticleFX, OSWScene, OSWSerializer, OSWSpriteFX, OSWTexture, OSWThorFX, OSWTrail, ValueReader, XAnimation, XBehaviours, XCastleCollection, XCollisionMask, XDMScript, XDecal, XGameObject, XGroup, XLODProxyActor, XLightShader, XParticleFX, XPlayer, XProject, XProperty, XRecordManager, XSpacePartition, XStateMachine, XTracerFX, XTrackPoint, XTrackPointPreset, XWallConstructor, XWorld, XTypes;
 
 { ---- helpers: the script handle of a game object is the object pointer, validated by TXDMScript ---- }
 
@@ -1019,9 +1019,9 @@ stdcall;
 var
   Obj: TXGameObject;
 begin Obj := ScriptGO(Handle);
-if Obj<>nil then begin Obj.Position.DirectX[0]:=X;
-Obj.Position.DirectX[1]:=Y;
-Obj.Position.DirectX[2]:=Z;
+if Obj<>nil then begin Obj.Position.FCoords[0]:=X;
+Obj.Position.FCoords[1]:=Y;
+Obj.Position.FCoords[2]:=Z;
 Obj.Sub_007C8030;
 Obj.Sub_004C9F24;
 Obj.Sub_007C7FE8(Obj.Position);
@@ -1111,7 +1111,7 @@ end;
 { $006470A4 }
 procedure GameObjectMyMoveAround(Pitch,Turn,X,Y,Z:Single);
 stdcall;
-begin if Sub_00705944.Sub_00705D48 then ScriptCurGO.Sub_007CCA84(Pitch, Turn, Sub_004A21E8(X, Y, Z, 0));
+begin if Sub_00705944.Sub_00705D48 then ScriptCurGO.Sub_007CCA84(Sub_004A21E8(X, Y, Z, 0), Pitch, Turn);
 end;
 
 { $006470EC }
@@ -1121,7 +1121,7 @@ stdcall;
 var
   Obj: TXGameObject;
 begin Obj := ScriptGO(Handle);
-if Obj<>nil then Obj.Sub_007CCA84(Pitch, Turn, Sub_004A21E8(X, Y, Z, 0));
+if Obj<>nil then Obj.Sub_007CCA84(Sub_004A21E8(X, Y, Z, 0), Pitch, Turn);
 end;
 
 { $00647130 }
@@ -2251,7 +2251,7 @@ end;
 procedure SetGameObjectMyOffsetY(y:Single);stdcall;
 begin
 
- if Sub_00705944.Sub_00705D48 then ScriptCurGO.ObjectData.OffsetProperty.F10:=y;
+ if Sub_00705944.Sub_00705D48 then ScriptCurGO.ObjectData.OffsetProperty.FOffset[1]:=y;
 end;
 
 { $00648B9C }
@@ -2260,7 +2260,7 @@ var
   Obj: TXGameObject;
 begin
  Obj := ScriptGO(gohandle);
- if Obj<>nil then Obj.ObjectData.OffsetProperty.F10:=y;
+ if Obj<>nil then Obj.ObjectData.OffsetProperty.FOffset[1]:=y;
 end;
 
 { $00648BC4 }
@@ -2294,7 +2294,7 @@ begin
  TXTrackPoint(ScriptCurGO.FField0495).F78:=Owner1;
  goto Branch1;
  Missing:
- TXTrackPoint(ScriptCurGO.FField0495).F78:=0;
+ TXTrackPoint(ScriptCurGO.FField0495).F78:=nil;
  Branch1:
  ;
 end;
@@ -2339,18 +2339,19 @@ begin
 end;
 
 { $00648D14 }
-function Sub_00648D14(V: TVec3; const S1, S2, S3: AnsiString; Spd: Single; Dur: Integer; MaxD: Single; Flag: Boolean): Boolean; stdcall;
+function Sub_00648D14(VX, VY, VZ: Single; const S1, S2, S3: AnsiString; Spd: Single; Dur: Integer; MaxD: Single; Flag: Boolean): Boolean; stdcall;
 var
   D: Single;
   W: TAffineVector;
   G: TXGameObject;
   K: Integer;
 begin
-  Result := Result; Result := Result; Result := Result;
   Result := False;
   if not Sub_00705944.Sub_00705D48 then Exit;
   G := ScriptCurGO;
-  W := V;
+  W[0] := VX;
+  W[1] := VY;
+  W[2] := VZ;
   
   begin
     TXTrackPoint(G.FField0495).F80 := W;
@@ -2364,9 +2365,9 @@ begin
     TXTrackPoint(G.FField0495).F4C := S2;
   TXTrackPoint(G.FField0495).F50 := S3;
   if Flag then
-     TXTrackPoint(G.FField0495).F49 := TXTrackPoint(G.FField0495).F49 + [fa]
+     TXTrackPoint(G.FField0495).F49 := TXTrackPoint(G.FField0495).F49 + [e0]
   else
-     TXTrackPoint(G.FField0495).F49 := TXTrackPoint(G.FField0495).F49 - [fa];
+     TXTrackPoint(G.FField0495).F49 := TXTrackPoint(G.FField0495).F49 - [e0];
   if Dur <= 0 then Dur := 1000;
   if Spd <= 0 then Spd := 45;
   K := Sub_004A6A6C((Spd / 2 + D) / Spd);
@@ -2381,7 +2382,7 @@ begin
 end;
 
 { $00648EA4 }
-function Sub_00648EA4(P: TVec3; const S1, S2, S3: AnsiString; F: Single; N: Integer; Lim: Single; B: Boolean): Boolean; stdcall;
+function Sub_00648EA4(PX, PY, PZ: Single; const S1, S2, S3: AnsiString; F: Single; N: Integer; Lim: Single; B: Boolean): Boolean; stdcall;
 var
   D: Single;
   V: TAffineVector;
@@ -2391,7 +2392,9 @@ begin
   Result := False;
   if Sub_00705944.Sub_00705D48 then begin
     M := ScriptCurGO;
-    V := P;
+    V[0] := PX;
+    V[1] := PY;
+    V[2] := PZ;
      begin
       TXTrackPoint(M.FField0495).F8C := V;
       D := Sub_004A67B8(TXTrackPoint(M.FField0495).Sub_007D2570(2)) * G008F4BE4;
@@ -2464,7 +2467,7 @@ begin
 end;
 
 { $006491BC }
-function Sub_006491BC(const Name: AnsiString; X, Y, Z: Single; const S1, S2, S3: AnsiString;
+function Sub_006491BC(Handle: Integer; X, Y, Z: Single; const S1, S2, S3: AnsiString;
   Speed: Single; N: Integer; Lim: Single; B: Boolean): Boolean; stdcall;
 var
   K: Integer;
@@ -2474,7 +2477,7 @@ var
   W: TXTrackPoint;
 begin
   Result := False;
-  O := ScriptGO(Name);
+  O := ScriptGO(Handle);
   if O <> nil then begin
     V[0] := X;
     V[1] := Y;
@@ -2842,7 +2845,7 @@ end;
 procedure SetGameObjectMyFly(fly:Boolean);stdcall;
 begin
 
- if Sub_00705944.Sub_00705D48 then ScriptCurGO.Sub_007CFE74.F9C:=fly;
+ if Sub_00705944.Sub_00705D48 then TXTrackPoint(ScriptCurGO.Sub_007CFE74).F9C:=fly;
 end;
 
 { $00649AD0 }
@@ -2851,7 +2854,7 @@ var
   Obj: TXGameObject;
 begin
  Obj := ScriptGO(gohandle);
- if Obj<>nil then Obj.Sub_007CFE74.F9C:=fly;
+ if Obj<>nil then TXTrackPoint(Obj.Sub_007CFE74).F9C:=fly;
 end;
 
 { $00649AFC }
@@ -3927,7 +3930,7 @@ begin
 Obj := ScriptGO(Handle);
 if Obj<>nil then begin
 Effect := Sub_007609A4(Sub_00705944.F4C.Resource.PFXCollection, Obj, ManagerName, Key);
-if Effect is TSourcePFX80 then TSourcePFX80(Effect).VelocityMode:=Sub_00888A9C(Value, 0);
+if Effect is TOSWSourcePFXEffect then TOSWSourcePFXEffect(Effect).VelocityMode:=Sub_00888A9C(Value, TOSWSourcePFXVelocityMode(0));
 end;
 end;
 
@@ -3942,7 +3945,7 @@ begin
 Obj := ScriptGO(Handle);
 if Obj<>nil then begin
 Effect := Sub_007609A4(Sub_00705944.F4C.Resource.PFXCollection, Obj, ManagerName, Key);
-if Effect is TSourcePFX80 then TSourcePFX80(Effect).DispersionMode:=Sub_00888AEC(Value, 0);
+if Effect is TOSWSourcePFXEffect then TOSWSourcePFXEffect(Effect).DispersionMode:=Sub_00888AEC(Value, TOSWSourcePFXDispersionMode(0));
 end;
 end;
 
@@ -4089,7 +4092,7 @@ var
 begin
 if Sub_00705944.Sub_00705D48 then begin
 Effect := Sub_007609A4(Sub_00705944.F4C.Resource.PFXCollection, ScriptCurGO, ManagerName, Key);
-if Effect is TSourcePFX80 then TSourcePFX80(Effect).VelocityMode:=Sub_00888A9C(Value, 0);
+if Effect is TOSWSourcePFXEffect then TOSWSourcePFXEffect(Effect).VelocityMode:=Sub_00888A9C(Value, TOSWSourcePFXVelocityMode(0));
 end;
 end;
 
@@ -4101,7 +4104,7 @@ var
 begin
 if Sub_00705944.Sub_00705D48 then begin
 Effect := Sub_007609A4(Sub_00705944.F4C.Resource.PFXCollection, ScriptCurGO, ManagerName, Key);
-if Effect is TSourcePFX80 then TSourcePFX80(Effect).DispersionMode:=Sub_00888AEC(Value, 0);
+if Effect is TOSWSourcePFXEffect then TOSWSourcePFXEffect(Effect).DispersionMode:=Sub_00888AEC(Value, TOSWSourcePFXDispersionMode(0));
 end;
 end;
 
@@ -4932,10 +4935,10 @@ begin
  Value1 := stohandle;
  Value2 := ScriptGO(Value1);
  if (Value2=nil) then goto Missing;
- Owner0.Sub_007CA548(Value1);
+ Owner0.Sub_007CA548(TObject(PtrInt(Value1)));
  goto Branch1;
  Missing:
- Owner0.Sub_007CA548(0);
+ Owner0.Sub_007CA548(nil);
  end;
  Branch1:
  ;
@@ -4947,7 +4950,7 @@ stdcall;
 var
   Obj: TXGameObject;
 begin Obj := ScriptGO(Handle);
-if Obj<>nil then begin if Obj.StateTargetObject is TGroupView then Result := 1 else if Obj.StateTargetObject is TXGameObject then Result := 2 else Result := 0;
+if Obj<>nil then begin if Obj.StateTargetObject is TXGroup then Result := 1 else if Obj.StateTargetObject is TXGameObject then Result := 2 else Result := 0;
 end else Result := 0;
 end;
 
@@ -5729,7 +5732,7 @@ var
 begin
  Value0 := Sub_00705944.Sub_00705D48;
  if not (Value0) then goto Missing;
- if (ScriptCurGO.AnimationController.BlendValue=0) then goto Missing;
+ if (ScriptCurGO.AnimationController.Blend=nil) then goto Missing;
  Result := Boolean(Byte(1));
  Exit;
  Missing:
@@ -5747,7 +5750,7 @@ var
 begin
  Value0 := ScriptGO(gohandle);
  if (Value0=nil) then goto Missing;
- if (Value0.AnimationController.BlendValue=0) then goto Missing;
+ if (Value0.AnimationController.Blend=nil) then goto Missing;
  Selected1 := Byte(1);
  Result := Boolean(Selected1);
  goto Branch1;
@@ -5980,7 +5983,7 @@ begin Obj := ScriptCurGO;
 if Sub_00705944.Sub_00705D48 then begin StateIndex := -1;
 CopyState := State;
 for I := Sub_007CE3C0(Obj)-1 downto 0 do begin Other:=Obj.Sub_007CE3CC(I);
-if Other.Sub_007C330C and Sub_007C3328(Other) then begin Machine := Other.ObjectData.StateMachineProperty.F10;
+if Other.Sub_007C330C and Sub_007C3328(Other) then begin Machine := Other.ObjectData.StateMachineProperty.FStateMachine;
 if not SameText(TXStateMachine(Machine).Sub_00863E74(StateIndex), CopyState)then StateIndex := TXStateMachine(Machine).Sub_00863C3C(CopyState);
 Other.Field0408:=Obj;
 Other.Sub_007CA4F8(StateIndex);
@@ -6004,7 +6007,7 @@ begin Obj := ScriptGO(Handle);
 if Obj<>nil then begin StateIndex := -1;
 CopyState := State;
 for I := Sub_007CE3C0(Obj)-1 downto 0 do begin Other:=Obj.Sub_007CE3CC(I);
-if Other.Sub_007C330C and Sub_007C3328(Other) then begin Machine := Other.ObjectData.StateMachineProperty.F10;
+if Other.Sub_007C330C and Sub_007C3328(Other) then begin Machine := Other.ObjectData.StateMachineProperty.FStateMachine;
 if not SameText(TXStateMachine(Machine).Sub_00863E74(StateIndex), CopyState)then StateIndex := TXStateMachine(Machine).Sub_00863C3C(CopyState);
 Other.Field0408:=Obj;
 Other.Sub_007CA4F8(StateIndex);
@@ -6038,7 +6041,7 @@ var
   Obj: TXGameObject;
 begin Obj := ScriptGO(Handle);
 Result := 0;
-if(Obj<>nil)and Sub_00846754(Obj.ObjectData, Obj.ObjectData.SelectionProperty)then Result := Obj.ObjectData.SelectionProperty.SelectionSize*Obj.Scale.DirectX[0];
+if(Obj<>nil)and Sub_00846754(Obj.ObjectData, Obj.ObjectData.SelectionProperty)then Result := Obj.ObjectData.SelectionProperty.SelectionSize*Obj.Scale.FCoords[0];
 end;
 
 { $0064E424 }
@@ -6065,14 +6068,14 @@ label
   Missing;
 var
   Owner0: TXGameObject;
-  Owner1: Pointer;
+  Owner1: Integer;
 begin
  Result := 0;
  Owner0 := ScriptGO(gohandle);
  if Owner0=nil then goto Missing;
  Owner1 := Sub_004C4BF0(Owner0.GetEffects, key);
- if (Integer(PtrInt(Owner1))<0) then goto Missing;
- Result := Owner0.GetEffects.Sub_004CCCA0(Owner1);
+ if (Owner1<0) then goto Missing;
+ Result := Integer(PtrInt(Owner0.GetEffects.Sub_004CCCA0(Owner1)));
  Missing:
  ;
 end;
@@ -6090,7 +6093,7 @@ begin
  Owner0 := Sub_007609A4(Sub_00705944.F4C.Resource.PFXCollection, TXGameObject(Owner0), managername, key);
  Value1 := (TObject(Owner0) is TOSWSourcePFXEffect);
  if not (Value1) then goto Missing;
- TOSWSourcePFXEffect(Owner0).SetEffectScale(effectscale);
+ TOSWSourcePFXEffect(Owner0).EffectScale := effectscale;
  Missing:
  ;
 end;
@@ -6138,7 +6141,7 @@ begin
  Owner1 := Sub_007609A4(Sub_00705944.F4C.Resource.PFXCollection, ScriptCurGO, managername, key);
  Value2 := (TObject(Owner1) is TOSWSourcePFXEffect);
  if not (Value2) then goto Missing;
- TOSWParticleFXEffect(Owner1).SetEffectScale(effectscale);
+ TOSWParticleFXEffect(Owner1).EffectScale := effectscale;
  Missing:
  ;
 end;
@@ -6182,7 +6185,7 @@ var
 begin
  Value0 := ScriptGO(gohandle);
  if (Value0=nil) then goto Missing;
- Result := Sub_0078EDF8(Value0.OwnerPlayer, Value0);
+ Result := TXPlayer(Value0.OwnerPlayer).Sub_0078EDF8(Value0);
  goto Branch1;
  Missing:
  Result := -1;
@@ -6275,7 +6278,7 @@ begin
  goto Branch8;
  Branch1:
  if (Ord(Owner1.GetPFXType)<>3) then goto Branch2;
- Value4 := Owner0.Sub_008819AC(key);
+ Value4 := Sub_008819AC(Owner0, key);
  Result := (Value4<>nil);
  goto Branch8;
  Branch2:
@@ -6425,7 +6428,7 @@ var
 begin
  Owner0 := ScriptGO(gohandle);
  if Owner0=nil then goto Missing;
- Result := Owner0.Sub_007CBE5C.Sub_0086EB58(animname);
+ Result := TXAnimationCyclesList(Owner0.Sub_007CBE5C).Sub_0086EB58(animname);
  goto Branch1;
  Missing:
  Result := -1;
@@ -6466,7 +6469,7 @@ end;
 procedure ClearGameObjectsUniqId();stdcall;
 begin
 
- TXSpacePartition(Sub_00705944.F4C.GetSpacePartition).Sub_00828630;
+ TXSpacePartition(Sub_00705944.F4C.GetSpacePartition).ClearGameObjects;
 end;
 
 { $0064EF24 }
@@ -6475,7 +6478,7 @@ var
   Obj: TXGameObject;
 begin
  Obj := ScriptGO(gohandle);
- if Obj<>nil then Result := TXSpacePartition(Sub_00705944.F4C.GetSpacePartition).Sub_00828554(Obj) else Result := 0;
+ if Obj<>nil then Result := TXSpacePartition(Sub_00705944.F4C.GetSpacePartition).RegisterGameObject(Obj) else Result := 0;
 end;
 
 { $0064EF58 }
@@ -7477,7 +7480,7 @@ stdcall;
 var
   Obj: TXGameObject;
 begin Obj := ScriptGO(Handle);
-if(Obj<>nil)and(Obj.ObjectData.FrameAnimationProperty<>nil)then Obj.ObjectData.FrameAnimationProperty.FrameAnimationSynchronizeOption:=Option;
+if(Obj<>nil)and(Obj.ObjectData.FrameAnimationProperty<>nil)then Obj.ObjectData.FrameAnimationProperty.FrameAnimationSynchronizeOption:=TXFrameAnimationSynchronizeOption(Option);
 end;
 
 { $006502BC }
@@ -7713,7 +7716,7 @@ begin StateIndex := -1;
 if Sub_00705944.Sub_00705D48 then begin Player := ScriptCurGO.OwnerPlayer;
 for I := Sub_007CE3C0(ScriptCurGO)-1 downto 0 do begin Other:=ScriptCurGO.Sub_007CE3CC(I);
 OtherPlayer := Other.OwnerPlayer;
-if Other.Sub_007C7EAC and(Other.CollidedTag=Tag)and((OtherPlayer=Player)or TXPlayer(Player).Sub_0078EB78(OtherPlayer))then begin if SameText(TXStateMachine(Other.ObjectData.StateMachineProperty.F10).Sub_00863E74(StateIndex), State)then Other.Sub_007CA4F8(StateIndex)else begin StateIndex := TXStateMachine(Other.ObjectData.StateMachineProperty.F10).Sub_00863C3C(State);
+if Other.Sub_007C7EAC and(Other.CollidedTag=Tag)and((OtherPlayer=Player)or TXPlayer(Player).Sub_0078EB78(OtherPlayer))then begin if SameText(TXStateMachine(Other.ObjectData.StateMachineProperty.FStateMachine).Sub_00863E74(StateIndex), State)then Other.Sub_007CA4F8(StateIndex)else begin StateIndex := TXStateMachine(Other.ObjectData.StateMachineProperty.FStateMachine).Sub_00863C3C(State);
 Other.Sub_007CA4F8(StateIndex);
 end;
 end;
@@ -7825,14 +7828,14 @@ var
   Obj: TXGameObject;
 begin
  Obj := ScriptGO(gohandle);
- if Obj<>nil then Result := (Obj.F112<>0) else Result := False;
+ if Obj<>nil then Result := Assigned(Obj.FField0544) else Result := False;
 end;
 
 { $00650AB0 }
 function GetGameObjectMyRayCastNormalizeFrameChanged():Boolean;stdcall;
 begin
 
- if Sub_00705944.Sub_00705D48 then Result := (ScriptCurGO.F112<>0) else Result := False;
+ if Sub_00705944.Sub_00705D48 then Result := Assigned(ScriptCurGO.FField0544) else Result := False;
 end;
 
 { $00650AD8 }
@@ -7867,8 +7870,8 @@ var
   Behaviour: TXProgressChildrenBehaviour;
 begin Obj := ScriptGO(Handle);
 Behaviour := nil;
-if Obj<>nil then Behaviour := TPcbView(Sub_004C4A80(Obj.GetBehaviours, TPcbView));
-if Behaviour<>nil then Behaviour.FC:=FullProgress;
+if Obj<>nil then Behaviour := TXProgressChildrenBehaviour(Sub_004C4A80(Obj.GetBehaviours, TXProgressChildrenBehaviour));
+if Behaviour<>nil then Behaviour.FFullProgress:=FullProgress;
 end;
 
 { $00650B7C }
@@ -7879,8 +7882,8 @@ var
   Behaviour: TXProgressChildrenBehaviour;
 begin Obj := ScriptGO(Handle);
 Behaviour := nil;
-if Obj<>nil then Behaviour := TPcbView(Sub_004C4A80(Obj.GetBehaviours, TPcbView));
-if Behaviour<>nil then Result := Behaviour.FC else Result := False;
+if Obj<>nil then Behaviour := TXProgressChildrenBehaviour(Sub_004C4A80(Obj.GetBehaviours, TXProgressChildrenBehaviour));
+if Behaviour<>nil then Result := Behaviour.FFullProgress else Result := False;
 end;
 
 { $00650BB8 }
@@ -7892,8 +7895,8 @@ var
   Behaviour: TXProgressChildrenBehaviour;
 begin Obj := ScriptGO(Handle);
 Behaviour := nil;
-if Obj<>nil then Behaviour := TPcbView(Sub_004C4A80(Obj.GetBehaviours, TPcbView));
-if(Behaviour<>nil)and(ScriptGO(Go)<>nil)then Sub_00614EA0(Behaviour, TXGameObject(Go));
+if Obj<>nil then Behaviour := TXProgressChildrenBehaviour(Sub_004C4A80(Obj.GetBehaviours, TXProgressChildrenBehaviour));
+if(Behaviour<>nil)and(ScriptGO(Go)<>nil)then Behaviour.Sub_00614EA0(TObject(PtrInt(Go)));
 end;
 
 { $00650C14 }
@@ -7905,8 +7908,8 @@ var
   Behaviour: TXProgressChildrenBehaviour;
 begin Obj := ScriptGO(Handle);
 Behaviour := nil;
-if Obj<>nil then Behaviour := TPcbView(Sub_004C4A80(Obj.GetBehaviours, TPcbView));
-if Behaviour<>nil then Sub_00614EAC(Behaviour, Index);
+if Obj<>nil then Behaviour := TXProgressChildrenBehaviour(Sub_004C4A80(Obj.GetBehaviours, TXProgressChildrenBehaviour));
+if Behaviour<>nil then Behaviour.Sub_00614EAC(Index);
 end;
 
 { $00650C50 }
@@ -7918,8 +7921,8 @@ var
   Behaviour: TXProgressChildrenBehaviour;
 begin Obj := ScriptGO(Handle);
 Behaviour := nil;
-if Obj<>nil then Behaviour := TPcbView(Sub_004C4A80(Obj.GetBehaviours, TPcbView));
-if Behaviour<>nil then Sub_00614EB8(Behaviour, Go);
+if Obj<>nil then Behaviour := TXProgressChildrenBehaviour(Sub_004C4A80(Obj.GetBehaviours, TXProgressChildrenBehaviour));
+if Behaviour<>nil then Behaviour.Sub_00614EB8(TObject(PtrInt(Go)));
 end;
 
 { $00650C90 }
@@ -7930,8 +7933,8 @@ var
   Behaviour: TXProgressChildrenBehaviour;
 begin Obj := ScriptGO(Handle);
 Behaviour := nil;
-if Obj<>nil then Behaviour := TPcbView(Sub_004C4A80(Obj.GetBehaviours, TPcbView));
-if Behaviour<>nil then Sub_00614EC4(Behaviour);
+if Obj<>nil then Behaviour := TXProgressChildrenBehaviour(Sub_004C4A80(Obj.GetBehaviours, TXProgressChildrenBehaviour));
+if Behaviour<>nil then Behaviour.Sub_00614EC4;
 end;
 
 { $00650CCC }
@@ -7942,8 +7945,8 @@ var
   Behaviour: TXProgressChildrenBehaviour;
 begin Obj := ScriptGO(Handle);
 Behaviour := nil;
-if Obj<>nil then Behaviour := TPcbView(Sub_004C4A80(Obj.GetBehaviours, TPcbView));
-if Behaviour<>nil then Result := Sub_00614ED0(Behaviour) else Result := 0;
+if Obj<>nil then Behaviour := TXProgressChildrenBehaviour(Sub_004C4A80(Obj.GetBehaviours, TXProgressChildrenBehaviour));
+if Behaviour<>nil then Result := Behaviour.Sub_00614ED0 else Result := 0;
 end;
 
 { $00650D0C }
@@ -7955,8 +7958,8 @@ var
   Behaviour: TXProgressChildrenBehaviour;
 begin Obj := ScriptGO(Handle);
 Behaviour := nil;
-if Obj<>nil then Behaviour := TPcbView(Sub_004C4A80(Obj.GetBehaviours, TPcbView));
-if(Behaviour<>nil)and(ScriptGO(Go)<>nil)then Result := Sub_00614ED8(Behaviour, TXGameObject(Go))else Result := -1;
+if Obj<>nil then Behaviour := TXProgressChildrenBehaviour(Sub_004C4A80(Obj.GetBehaviours, TXProgressChildrenBehaviour));
+if(Behaviour<>nil)and(ScriptGO(Go)<>nil)then Result := Behaviour.Sub_00614ED8(TObject(PtrInt(Go)))else Result := -1;
 end;
 
 { $00650D68 }
@@ -7968,8 +7971,8 @@ var
   Behaviour: TXProgressChildrenBehaviour;
 begin Obj := ScriptGO(Handle);
 Behaviour := nil;
-if Obj<>nil then Behaviour := TPcbView(Sub_004C4A80(Obj.GetBehaviours, TPcbView));
-if Behaviour<>nil then Result := Integer(PtrInt(Sub_006148CC(Behaviour, Index)))else Result := 0;
+if Obj<>nil then Behaviour := TXProgressChildrenBehaviour(Sub_004C4A80(Obj.GetBehaviours, TXProgressChildrenBehaviour));
+if Behaviour<>nil then Result := Integer(PtrInt(Behaviour.Sub_006148CC(Index)))else Result := 0;
 end;
 
 { $00650DB0 }
@@ -7983,7 +7986,7 @@ begin
 Obj := ScriptGO(Handle);
 if Obj<>nil then begin
 Effect := Sub_007609A4(Sub_00705944.F4C.Resource.PFXCollection, Obj, ManagerName, Key);
-if Effect is TSourcePFX80 then TSourcePFX80(Effect).ProgressMode:=Sub_00888B3C(Value, 0);
+if Effect is TOSWSourcePFXEffect then TOSWSourcePFXEffect(Effect).ProgressMode:=Sub_00888B3C(Value, TOSWSourcePFXProgressMode(0));
 end;
 end;
 
@@ -8069,7 +8072,7 @@ begin
 if Sub_00705944.Sub_00705D48 then Obj := ScriptCurGO else Obj := nil;
 if Obj<>nil then begin
 Effect := Sub_007609A4(Sub_00705944.F4C.Resource.PFXCollection, Obj, ManagerName, Key);
-if Effect is TSourcePFX80 then TSourcePFX80(Effect).ProgressMode:=Sub_00888B3C(Value, 0);
+if Effect is TOSWSourcePFXEffect then TOSWSourcePFXEffect(Effect).ProgressMode:=Sub_00888B3C(Value, TOSWSourcePFXProgressMode(0));
 end;
 end;
 
@@ -8182,7 +8185,7 @@ var
   Value1: Boolean;
 begin
  Owner0 := ScriptGO(gohandle);
- Value1 := TXTrackPoint(Owner0.FField0495).MovementMode;
+ Value1 := TXTrackPoint(Owner0.FField0495).Sub_007D1CF8;
  if (Value1) then goto Missing;
  Result := 0;
  goto Branch1;
@@ -8201,7 +8204,7 @@ var
   Value1: Boolean;
 begin
  Owner0 := ScriptGO(gohandle);
- Value1 := TXTrackPoint(Owner0.FField0495).MovementMode;
+ Value1 := TXTrackPoint(Owner0.FField0495).Sub_007D1CF8;
  if (Value1) then goto Missing;
  Result := 0;
  goto Branch1;
@@ -8435,7 +8438,7 @@ var
   Obj: TXGameObject;
   V: TAffineVector;
 begin Obj := ScriptGO(Handle);
-if(Obj<>nil)and(Obj.DynamicUniformsValue<>nil)and(Index>=0)and(Index<Sub_00859110(Obj.DynamicUniformsValue))then V := TXLightShader(Sub_008590E0(Obj.DynamicUniformsValue, Index)).Sub_00858DF0 else V := NativeUniformDefault3;
+if(Obj<>nil)and(Obj.DynamicUniformsValue<>nil)and(Index>=0)and(Index<Sub_00859110(Obj.DynamicUniformsValue))then V := TXLightShader(Sub_008590E0(Obj.DynamicUniformsValue, Index)).Sub_00858DF0 else V := NullVector;
 X := V[0];
 Y := V[1];
 Z := V[2];
@@ -8470,7 +8473,7 @@ var
   Obj: TXGameObject;
   V: TVector;
 begin Obj := ScriptGO(Handle);
-if(Obj<>nil)and(Obj.DynamicUniformsValue<>nil)and(Index>=0)and(Index<Sub_00859110(Obj.DynamicUniformsValue))then V := Sub_00858E04(Sub_008590E0(Obj.DynamicUniformsValue, Index)) else V := NativeUniformDefault4;
+if(Obj<>nil)and(Obj.DynamicUniformsValue<>nil)and(Index>=0)and(Index<Sub_00859110(Obj.DynamicUniformsValue))then V := Sub_00858E04(Sub_008590E0(Obj.DynamicUniformsValue, Index)) else V := NullHmgVector;
 X := V[0];
 Y := V[1];
 Z := V[2];
@@ -8739,7 +8742,7 @@ const MinX,MinY,MinZ,MaxX,MaxY,MaxZ:Single);
 stdcall;
 var
   Obj: TXGameObject;
-  Box: TAABB;
+  Box: TXSpaceAABB;
 begin Obj := ScriptGO(Handle);
 if(Obj<>nil)and(Obj.TagObject is TXSpaceChild)then begin Box.Min[0]:=MinX;
 Box.Min[1]:=MinY;
@@ -8748,7 +8751,7 @@ Box.Max[0]:=MaxX;
 Box.Max[1]:=MaxY;
 Box.Max[2]:=MaxZ;
 TXSpaceChild(Obj.TagObject).SetBox(Box);
-TXSpaceChild(Obj.TagObject).Changed;
+TXSpaceChild(Obj.TagObject).UpdateSectors;
 end;
 end;
 
@@ -8852,8 +8855,7 @@ begin
  if Owner0=nil then goto Missing;
  Value1 := (Owner0.TagObject is TXSpaceChild);
  if not (Value1) then goto Missing;
- Selected2 := TXSpaceChild(Owner0.TagObject).CustomBox;
- Result := Boolean(Cardinal(PtrInt(Selected2)));
+ Result := TXSpaceChild(Owner0.TagObject).CustomBox;
  goto Branch1;
  Missing:
  Selected2 := nil;
@@ -8914,8 +8916,7 @@ begin
  if Owner0=nil then goto Missing;
  Value1 := (Owner0.TagObject is TXSpaceChild);
  if not (Value1) then goto Missing;
- Selected2 := TXSpaceChild(Owner0.TagObject).BypassCull;
- Result := Boolean(Cardinal(PtrInt(Selected2)));
+ Result := TXSpaceChild(Owner0.TagObject).BypassCull;
  goto Branch1;
  Missing:
  Selected2 := nil;
@@ -8954,8 +8955,7 @@ begin
  if Owner0=nil then goto Missing;
  Value1 := (Owner0.TagObject is TXSpaceChild);
  if not (Value1) then goto Missing;
- Selected2 := TXSpaceChild(Owner0.TagObject).CustomTransform;
- Result := Boolean(Cardinal(PtrInt(Selected2)));
+ Result := TXSpaceChild(Owner0.TagObject).CustomTransform;
  goto Branch1;
  Missing:
  Selected2 := nil;
@@ -9279,8 +9279,8 @@ begin
  Value1 := ScriptGO(goparent);
  if Owner0=nil then goto Missing;
  if (Value1=nil) then goto Missing;
- if (Owner0.Active=0) then goto Missing;
- if (Value1.Active=0) then goto Missing;
+ if not Owner0.Active then goto Missing;
+ if not Value1.Active then goto Missing;
  Owner0.Sub_007CFED0(Value1);
  Missing:
  ;
@@ -9395,10 +9395,10 @@ procedure GameObjectAnimationControllerStatesInclude(const Handle,State:Integer)
 stdcall;
 var
   Obj: TXGameObject;
-  Input: TAnimationState;
+  Input: Byte;
 begin Obj := ScriptGO(Handle);
-if Obj<>nil then begin Input := TAnimationState(State);
-if not (Input in Obj.AnimationController.FlagsValue)then Obj.AnimationController.FlagsValue:=Obj.AnimationController.FlagsValue+[Input];
+if Obj<>nil then begin Input := Byte(State);
+if (Input <= 7) and ((Obj.AnimationController.Flags and (1 shl Input)) = 0) then Obj.AnimationController.Flags := Obj.AnimationController.Flags or (1 shl Input);
 end;
 end;
 
@@ -9407,10 +9407,10 @@ procedure GameObjectAnimationControllerStatesExclude(const Handle,State:Integer)
 stdcall;
 var
   Obj: TXGameObject;
-  Input: TAnimationState;
+  Input: Byte;
 begin Obj := ScriptGO(Handle);
-if Obj<>nil then begin Input := TAnimationState(State);
-if (Input in Obj.AnimationController.FlagsValue)then Obj.AnimationController.FlagsValue:=Obj.AnimationController.FlagsValue-[Input];
+if Obj<>nil then begin Input := Byte(State);
+if (Input <= 7) and ((Obj.AnimationController.Flags and (1 shl Input)) <> 0) then Obj.AnimationController.Flags := Obj.AnimationController.Flags and not (1 shl Input);
 end;
 end;
 
@@ -9488,7 +9488,7 @@ begin
  Selected2 := nil;
  Branch1:
  if (Selected2=nil) then goto Branch2;
- Result := Sub_006256EC(Selected2);
+ Result := TXTLFAnimationChildrenBehaviour(Selected2).Sub_006256EC;
  goto Branch4;
  Branch2:
  Selected3 := 0;
@@ -9509,7 +9509,7 @@ var
   Obj: TXGameObject;
   I: Integer;
 begin Obj := ScriptGO(Handle);
-if(Obj<>nil)and Obj.Sub_004CC40C then begin for I := Obj.GetBehaviours.FC-1 downto 0 do if Sub_004C49A8(Obj.GetBehaviours, I) is TChildrenAnimationBehaviour then begin TChildrenAnimationBehaviour(Sub_004C49A8(Obj.GetBehaviours, I)).Stop;
+if(Obj<>nil)and Obj.Sub_004CC40C then begin for I := Obj.GetBehaviours.FC-1 downto 0 do if Sub_004C49A8(Obj.GetBehaviours, I) is TXTLFAnimationChildrenBehaviour then begin TXTLFAnimationChildrenBehaviour(Sub_004C49A8(Obj.GetBehaviours, I)).Sub_00625188;
 Sub_004C49A8(Obj.GetBehaviours, I).Destroy;
 end;
 end;
@@ -9594,7 +9594,7 @@ var
   Obj: TXGameObject;
 begin
  Obj := ScriptGO(gohnd);
- if Obj<>nil then Result := Sub_004C9DE8(Obj) else Result := False;
+ if Obj<>nil then Result := Obj.Sub_004C9DE8 else Result := False;
 end;
 
 { $00653778 }
@@ -9635,7 +9635,7 @@ begin
  Selected2 := nil;
  Branch1:
  if (Selected2=nil) then goto Branch2;
- Result := Sub_00622824(Selected2);
+ Result := TXTLFAnimationBehaviour(Selected2).Sub_00622824;
  goto Branch4;
  Branch2:
  Selected3 := 0;
@@ -9656,7 +9656,7 @@ var
   Obj: TXGameObject;
   I: Integer;
 begin Obj := ScriptGO(Handle);
-if(Obj<>nil)and Obj.Sub_004CC40C then begin for I := Obj.GetBehaviours.FC-1 downto 0 do if Sub_004C49A8(Obj.GetBehaviours, I) is TAnimationBehaviour then begin TAnimationBehaviour(Sub_004C49A8(Obj.GetBehaviours, I)).Stop;
+if(Obj<>nil)and Obj.Sub_004CC40C then begin for I := Obj.GetBehaviours.FC-1 downto 0 do if Sub_004C49A8(Obj.GetBehaviours, I) is TXTLFAnimationBehaviour then begin TXTLFAnimationBehaviour(Sub_004C49A8(Obj.GetBehaviours, I)).Sub_006222D0;
 Sub_004C49A8(Obj.GetBehaviours, I).Destroy;
 end;
 Obj.Sub_007CFDA0;
@@ -9772,7 +9772,7 @@ end;
 end;
 
 { $00653D18 }
-function Sub_00653D18(N: Integer; S0C, S10: Single; B14: Boolean; B18: Byte; I1C, I20, I24, I28: Integer; B2C: Byte): Integer; stdcall;
+function Sub_00653D18(N: Integer; S0C, S10: Single; B14, B18: Boolean; I1C, I20, I24: Integer; const I28: AnsiString; B2C: Boolean): Integer; stdcall;
 var
   V: TAffineVector;
   W: TAffineVector;
@@ -9796,11 +9796,11 @@ begin
 end;
 
 { $00653DCC }
-function Sub_00653DCC(Id: Integer; X, Z: Single; Flag: Boolean; B: Byte): Integer; stdcall;
+function Sub_00653DCC(Id: Integer; X, Z: Single; Flag, B: Boolean): Integer; stdcall;
 var
   O: TXGameObject;
   R: TAffineVector;
-  L: Pointer;
+  L: TAffineVector;
   A: TAffineVector;
 begin
   O := ScriptGO(Id);
@@ -9811,7 +9811,7 @@ begin
     R := Sub_004A2188(X,  0,  Z);
     if Flag then
     begin
-      Sub_00705944.F4C.Map.World.Sub_007D7524(O.CollisionData,  L,  R,  1,  0,  0,  60,  0,  0);
+      Sub_00705944.F4C.Map.World.Sub_007D7524(O.CollisionData,  L,  R,  True,  0,  0,  60,  '',  False);
       Result := O.Field0843;
     end
     else
@@ -10093,7 +10093,7 @@ begin
 end;
 
 { $00654854 }
-procedure Sub_00654854(P1, P2, P3, P4, P5: Integer); stdcall;
+procedure Sub_00654854(P1, P2: Integer; const P3, P4, P5: AnsiString); stdcall;
 var
   O: TXGameObject;
   M: Integer;
@@ -10111,21 +10111,20 @@ begin
           3: TXStateMachine(Sub_00705944.F50).Sub_008638E0(P3);
           4: begin
                S := O.StateTargetObject;
-               if not (S is TC007C3160) then S := nil;
-               if (S <> nil) and TC007C3160(S).dep_007C7EAC then
+               if not (S is TXGameObject) then S := nil;
+               if (S <> nil) and TXGameObject(S).Sub_007C7EAC then
                  TXStateMachine(Sub_00705944.F50).Sub_008638E0(P4)
                else
                  TXStateMachine(Sub_00705944.F50).Sub_008638E0(P3);
              end;
           2: begin
                S := O.StateTargetObject;
-               if not (S is TC007C3160) then S := nil;
-               if (S = nil) or not TC007C3160(S).dep_007C7EAC then
+               if not (S is TXGameObject) then S := nil;
+               if (S = nil) or not TXGameObject(S).Sub_007C7EAC then
                  TXStateMachine(Sub_00705944.F50).Sub_008638E0(P3);
              end;
         end;
-        if 1 in O.AnimationController.FlagsValue then
-          O.AnimationController.FlagsValue := O.AnimationController.FlagsValue - [1];
+        if (O.AnimationController.Flags and 2) <> 0 then O.AnimationController.Flags := O.AnimationController.Flags and not 2;
       end;
     end else if (P2 and M) <> 0 then
       TXStateMachine(Sub_00705944.F50).Sub_008638E0(P5);
@@ -10133,7 +10132,7 @@ begin
 end;
 
 { $00654998 }
-procedure Sub_00654998(P1, P2, P3, P4, P5, P6, P7: Integer); stdcall;
+procedure Sub_00654998(P1, P2, P3: Integer; const P4, P5, P6, P7: AnsiString); stdcall;
 var
   O: TXGameObject;
   M: Integer;
@@ -10155,8 +10154,8 @@ begin
           4:
             begin
               Q := O.StateTargetObject;
-              if not (Q is TC007C3160) then Q := nil;
-              if (Q <> nil) and TC007C3160(Q).dep_007C7EAC then
+              if not (Q is TXGameObject) then Q := nil;
+              if (Q <> nil) and TXGameObject(Q).Sub_007C7EAC then
                 TXStateMachine(Sub_00705944.F50).Sub_008638E0(P5)
               else
                 TXStateMachine(Sub_00705944.F50).Sub_008638E0(P4);
@@ -10164,19 +10163,19 @@ begin
           2:
             begin
               Q := O.StateTargetObject;
-              if not (Q is TC007C3160) then Q := nil;
-              if (Q = nil) or not TC007C3160(Q).dep_007C7EAC then
+              if not (Q is TXGameObject) then Q := nil;
+              if (Q = nil) or not TXGameObject(Q).Sub_007C7EAC then
                 TXStateMachine(Sub_00705944.F50).Sub_008638E0(P4);
             end;
         end;
-        if e1 in O.AnimationController.FlagsValue then O.AnimationController.FlagsValue := O.AnimationController.FlagsValue - [e1];
+        if (O.AnimationController.Flags and 2) <> 0 then O.AnimationController.Flags := O.AnimationController.Flags and not 2;
       end
       else
       begin
         if TXStateMachine(Sub_00705944.F50).Sub_008642F8(P3) <> 0 then
         begin
           TXStateMachine(Sub_00705944.F50).Sub_008638E0(P7);
-          if e1 in O.AnimationController.FlagsValue then O.AnimationController.FlagsValue := O.AnimationController.FlagsValue - [e1];
+          if (O.AnimationController.Flags and 2) <> 0 then O.AnimationController.Flags := O.AnimationController.Flags and not 2;
         end;
       end;
     end
@@ -10186,7 +10185,7 @@ begin
 end;
 
 { $00654B20 }
-procedure Sub_00654B20(Mask, P2, Lo, Hi, P5, P6, P7: Integer); stdcall;
+procedure Sub_00654B20(Mask, P2, Lo, Hi: Integer; const P5, P6, P7: AnsiString); stdcall;
 var
   U: TXGameObject;
   Flags: Integer;
@@ -10209,8 +10208,8 @@ begin
           4:
             begin
               S := U.StateTargetObject;
-              if not (S is TC007C3160) then S := nil;
-              if (S <> nil) and TC007C3160(S).dep_007C7EAC then
+              if not (S is TXGameObject) then S := nil;
+              if (S <> nil) and TXGameObject(S).Sub_007C7EAC then
                 TXStateMachine(Sub_00705944.F50).Sub_008638E0(P6)
               else
                 TXStateMachine(Sub_00705944.F50).Sub_008638E0(P5);
@@ -10218,12 +10217,12 @@ begin
           2:
             begin
               S := U.StateTargetObject;
-              if not (S is TC007C3160) then S := nil;
-              if (S = nil) or not TC007C3160(S).dep_007C7EAC then
+              if not (S is TXGameObject) then S := nil;
+              if (S = nil) or not TXGameObject(S).Sub_007C7EAC then
                 TXStateMachine(Sub_00705944.F50).Sub_008638E0(P5);
             end;
         end;
-        if 1 in U.AnimationController.FlagsValue then U.AnimationController.FlagsValue := U.AnimationController.FlagsValue - [1];
+        if (U.AnimationController.Flags and 2) <> 0 then U.AnimationController.Flags := U.AnimationController.Flags and not 2;
       end
       else
       begin
@@ -10237,7 +10236,7 @@ begin
 end;
 
 { $00654C84 }
-procedure Sub_00654C84(P1, P2, P3, P4, P5, P6, P7, P8, P9: Integer); stdcall;
+procedure Sub_00654C84(P1, P2, P3, P4, P5: Integer; const P6, P7, P8, P9: AnsiString); stdcall;
 var
   O: TXGameObject;
   M: Integer;
@@ -10256,21 +10255,20 @@ begin
           3: TXStateMachine(Sub_00705944.F50).Sub_008638E0(P6);
           4: begin
                Q := O.StateTargetObject;
-               if not (Q is TC007C3160) then Q := nil;
-               if (Q <> nil) and Q.Sub_007C7EAC then
+               if not (Q is TXGameObject) then Q := nil;
+               if (Q <> nil) and TXGameObject(Q).Sub_007C7EAC then
                  TXStateMachine(Sub_00705944.F50).Sub_008638E0(P7)
                else
                  TXStateMachine(Sub_00705944.F50).Sub_008638E0(P6);
              end;
           2: begin
                Q := O.StateTargetObject;
-               if not (Q is TC007C3160) then Q := nil;
-               if (Q = nil) or not Q.Sub_007C7EAC then
+               if not (Q is TXGameObject) then Q := nil;
+               if (Q = nil) or not TXGameObject(Q).Sub_007C7EAC then
                  TXStateMachine(Sub_00705944.F50).Sub_008638E0(P6);
              end;
         end;
-        if 1 in O.AnimationController.FlagsValue then
-          O.AnimationController.FlagsValue := O.AnimationController.FlagsValue - [1];
+        if (O.AnimationController.Flags and 2) <> 0 then O.AnimationController.Flags := O.AnimationController.Flags and not 2;
       end else begin
         O.Sub_007CEE7C(M and not P1);
         X := TXStateMachine(Sub_00705944.F50).Sub_008642F8(P2);
@@ -10513,7 +10511,7 @@ stdcall;
 var
   Obj: TXGameObject;
   Hit: TAffineVector;
-begin Hit := NativeUniformDefault3;
+begin Hit := NullVector;
 Obj := ScriptGO(Handle);
 if(Obj<>nil)and(Obj.CollisionData<>nil)then Result := Obj.CollisionData.Sub_0084BC8C(Sub_004A2144(X1, 0, Z1), Sub_004A2144(X2, 0, Z2), Hit)and $7F else Result := 0;
 X := Hit[0];
@@ -10542,8 +10540,8 @@ end;
 function Sub_006554E4(N: Integer): Integer; stdcall;
 var
   O: TXGameObject;
-  P: Pointer;
-  Q: Pointer;
+  P: TXMainWallBlockItem;
+  Q: TXCastleWall;
 begin
   Result := 0;
   O := ScriptGO(N);
@@ -10554,7 +10552,7 @@ begin
     begin
       Q := Sub_00705944.F4C.WallConstructor.Sub_007481E0(P);
       if Q <> nil then
-        Result := TXCastleCollection(Q).Sub_0074B068 * TXCastleCollection(Q).Sub_0074B05C;
+        Result := Q.Sub_0074B068 * Q.Sub_0074B05C;
     end;
   end;
 end;
@@ -10567,8 +10565,8 @@ var
   Obj: TXGameObject;
 begin Obj := ScriptGO(Handle);
 if Obj<>nil then begin Obj.CollisionData.FOptions:=[];
-if Test then Obj.CollisionData.FOptions:=Obj.CollisionData.FOptions+[cf0];
-if Write then Obj.CollisionData.FOptions:=Obj.CollisionData.FOptions+[cf1];
+if Test then Obj.CollisionData.FOptions:=Obj.CollisionData.FOptions+[coTest];
+if Write then Obj.CollisionData.FOptions:=Obj.CollisionData.FOptions+[coWrite];
 Obj.Sub_007CBD3C;
 end;
 end;
@@ -10580,7 +10578,7 @@ stdcall;
 var
   Obj: TXGameObject;
 begin Obj := ScriptGO(Handle);
-if Obj<>nil then begin Obj.CollisionData.FTestTypeOption:=Sub_00895358(CollisionNames, Name, Obj.CollisionData.FTestTypeOption);
+if Obj<>nil then begin Obj.CollisionData.FTestTypeOption:=TXCollisionTestTypeOption(Sub_00895358(CollisionTestTypeOptionNames, Name, Ord(Obj.CollisionData.FTestTypeOption)));
 Obj.Sub_007CBD3C;
 end;
 end;
@@ -10592,7 +10590,7 @@ stdcall;
 var
   Obj: TXGameObject;
 begin Obj := ScriptGO(Handle);
-if Obj<>nil then begin Obj.CollisionData.FTestPriorityOption:=Sub_00895358(PriorityNames, Name, Obj.CollisionData.FTestPriorityOption);
+if Obj<>nil then begin Obj.CollisionData.FTestPriorityOption:=TXCollisionTestPriorityOption(Sub_00895358(CollisionTestPriorityOptionNames, Name, Ord(Obj.CollisionData.FTestPriorityOption)));
 Obj.Sub_007CBD3C;
 end;
 end;
@@ -10645,18 +10643,18 @@ begin
 end;
 
 { $00655884 }
-function Sub_00655884(Id1, Id2: Integer): TC; stdcall;
+function Sub_00655884(Id1, Id2: Integer): Integer; stdcall;
 var
   I: Integer;
   Best: Single;
   D: Single;
   A: TXGameObject;
   B: TXPlayer;
-  C: Pointer;
+  C: TXGameObject;
 begin
-  Result := nil;
+  Result := 0;
   A := ScriptGO(Id1);
-  B := Sub_00705944.Sub_00706180(TObject(PtrInt(Id2)));
+  B := TXPlayer(Sub_00705944.Sub_00706180(TObject(PtrInt(Id2))));
   if (A <> nil) and (B <> nil) then
   begin
     Best := 3.4E38;
@@ -10667,7 +10665,7 @@ begin
       if D < Best then
       begin
         Best := D;
-        Result := C;
+        Result := Integer(PtrInt(C));
       end;
     end;
   end;
@@ -10680,13 +10678,13 @@ var
   R2: Single;
   D: Single;
   O2: TXPlayer;
-  It: Pointer;
+  It: TXGameObject;
   I: Integer;
 begin
 
   Result := False;
   O1 := ScriptGO(Id1);
-  O2 := Sub_00705944.Sub_00706180(TObject(PtrInt(Id2)));
+  O2 := TXPlayer(Sub_00705944.Sub_00706180(TObject(PtrInt(Id2))));
   if (O1 <> nil) and (O2 <> nil) then
   begin
     R2 := R * R;
@@ -10753,7 +10751,7 @@ var
   Player: Pointer;
 begin Obj := ScriptGO(Handle);
 Player := Sub_00705944.Sub_00706180(TObject(PtrInt(NewPlayer)));
-if(Obj<>nil)and(Player<>nil)and(Obj.OwnerPlayer<>nil)then Sub_0078ED10(Obj.OwnerPlayer, Obj, Player);
+if(Obj<>nil)and(Player<>nil)and(Obj.OwnerPlayer<>nil)then TXPlayer(Obj.OwnerPlayer).Sub_0078ED10(Obj, TXPlayer(Player));
 end;
 
 { $00655B00 }
@@ -10787,12 +10785,12 @@ end;
 { $00655B5C }
 function Sub_00655B5C(A1: Integer): TObject; stdcall;
 var
-  O: TObject;
+  O: TXGameObject;
 begin
   O := ScriptGO(A1);
   if O <> nil then begin
     Result := Sub_00747558(Sub_00705944.F4C.WallConstructor, O.Sub_007C7D48);
-    Result := Sub_00705944.F4C.WallConstructor.Sub_007481E0(Result);
+    Result := Sub_00705944.F4C.WallConstructor.Sub_007481E0(TXMainWallBlockItem(Result));
   end else
     Result := nil;
 end;
@@ -10815,7 +10813,7 @@ var
 begin
  Value0 := ScriptGO(gohandle);
  if (Value0=nil) then goto Missing;
- TXTrackPoint(Value0.FField0495).Sub_007D6E70(0);
+ TXTrackPoint(Value0.FField0495).Sub_007D6E70(nil);
  Missing:
  ;
 end;
@@ -10869,7 +10867,7 @@ var
   Obj: TXGameObject;
   I: Integer;
 begin Obj := ScriptGO(Handle);
-if(Obj<>nil)and Obj.Sub_004CC40C then for I := Obj.GetBehaviours.FC-1 downto 0 do if Sub_004C49A8(Obj.GetBehaviours, I) is TProgressStateBehaviour then Sub_004C49A8(Obj.GetBehaviours, I).Destroy;
+if(Obj<>nil)and Obj.Sub_004CC40C then for I := Obj.GetBehaviours.FC-1 downto 0 do if Sub_004C49A8(Obj.GetBehaviours, I) is TXProgressStateMachineBehaviour then Sub_004C49A8(Obj.GetBehaviours, I).Destroy;
 end;
 
 { $00655D94 }
@@ -11509,7 +11507,7 @@ var
 begin Effect := nil;
 Obj := ScriptGO(Handle);
 if Obj<>nil then begin Effect := Sub_007609A4(Sub_00705944.F4C.Resource.PFXCollection, Obj, Manager, Key);
-if Effect is TThorEffectView then TThorEffectView(Effect).CoreBlend:=Sub_00895358(BlendNames, Name, TThorEffectView(Effect).CoreBlend);
+if Effect is TOSWBThorFX then TOSWBThorFX(Effect).CoreBlendingMode:=TBlendingMode(Sub_00895358(cOSWBlendingModeNames, Name, Ord(TOSWBThorFX(Effect).CoreBlendingMode)));
 end;
 Result := Integer(PtrInt(Effect));
 end;
@@ -11524,7 +11522,7 @@ var
 begin Effect := nil;
 Obj := ScriptGO(Handle);
 if Obj<>nil then begin Effect := Sub_007609A4(Sub_00705944.F4C.Resource.PFXCollection, Obj, Manager, Key);
-if Effect is TThorEffectView then TThorEffectView(Effect).GlowBlend:=Sub_00895358(BlendNames, Name, TThorEffectView(Effect).GlowBlend);
+if Effect is TOSWBThorFX then TOSWBThorFX(Effect).GlowBlendingMode:=TBlendingMode(Sub_00895358(cOSWBlendingModeNames, Name, Ord(TOSWBThorFX(Effect).GlowBlendingMode)));
 end;
 Result := Integer(PtrInt(Effect));
 end;
@@ -11574,13 +11572,13 @@ stdcall;
 var
   Obj: TXGameObject;
   Decal: TObject;
-begin Decal := TObject(DecalHandle);
+begin Decal := TObject(PtrInt(DecalHandle));
 Obj := ScriptGO(Handle);
 if Obj<>nil then begin if Obj.Decal<>nil then begin Sub_00705944.F4C.GetDecalManager.Sub_0080C7D0(Obj.Decal);
 Obj.Decal:=nil;
 end;
-if(Decal<>nil)and(Decal is TDecalView)then begin Obj.Decal:=TDecalView(Decal);
-Obj.Decal.Tag:=Obj;
+if(Decal<>nil)and(Decal is TXDecal)then begin Obj.Decal:=TXDecal(Decal);
+Obj.Decal.Tag:=PtrInt(Obj);
 Obj.Sub_007C7FE8(Obj.Position);
 end;
 end;
@@ -11603,7 +11601,7 @@ stdcall;
 var
   Obj: TXGameObject;
 begin Obj := ScriptGO(Handle);
-if(Obj<>nil)and(Obj.Decal<>nil)then begin Obj.Decal.Tag:=nil;
+if(Obj<>nil)and(Obj.Decal<>nil)then begin Obj.Decal.Tag:=0;
 Obj.Decal:=nil;
 end;
 end;
@@ -11715,12 +11713,12 @@ end;
 procedure ScriptObjectProgress(Obj: TObject);
 var
   GameObject: TXGameObject;
-  pt: Pointer;
+  pt: TProgressTimes;
 begin
   GameObject := ScriptGO(Obj);
   if GameObject <> nil then
   begin
-    pt := Sub_00705944.Project.Cadencer.dep_0050B6D4;
+    pt := Sub_00705944.Project.Cadencer.Sub_0050B6D4;
     GameObject.Sub_00890850(pt);   { slot 12 }
   end;
 end;
@@ -11748,7 +11746,7 @@ var
   Obj: TXGameObject;
 begin
  Obj := ScriptGO(gohnd);
- if Obj<>nil then TXSpacePartition(Sub_00705944.F4C.GetSpacePartition).Sub_00828694(Obj, newid);
+ if Obj<>nil then TXSpacePartition(Sub_00705944.F4C.GetSpacePartition).MoveGameObject(Obj, newid);
 end;
 
 { $00657148 }
@@ -12047,12 +12045,12 @@ var Turn,Pitch,Roll:Single);
 stdcall;
 var
   Obj: TXGameObject;
-  Matrix: TMatrix4;
+  Matrix: TMatrix;
   Euler: TAffineVector;
 begin Obj := ScriptGO(Handle);
 if Obj<>nil then begin Matrix := Obj.Sub_004CA134;
 Sub_004A5048(Matrix);
-Sub_004A70FC(Matrix, Euler, 0);
+Sub_004A70FC(Matrix, Euler, TEulerOrder(0));
 Turn := Sub_004A6520(Euler[0]);
 Pitch := Sub_004A6520(Euler[1]);
 Roll := Sub_004A6520(Euler[2]);
@@ -12073,9 +12071,9 @@ function Sub_006577D4(S0: Integer): Integer; stdcall;
 var
   T0: TOSWLibMaterial;
 begin
-  T0 := Sub_00705944.Sub_00706484( S0);
+  T0 := TOSWLibMaterial(Sub_00705944.Sub_00706484(TObject(PtrInt(S0))));
   if (T0 <> nil) and (T0.ShaderTexEx <> nil) then begin
-Result := Sub_004EEC64(T0.ShaderTexEx);
+Result := T0.ShaderTexEx.Sub_004EEC64;
 end else begin
 Result := 0;
 end;
@@ -12101,9 +12099,9 @@ begin
   U := ScriptGO(N);
   if (U <> nil) and Sub_00846754(U.ObjectData, U.ObjectData.ScaleProperty) then
     begin
-      W0C := U.ObjectData.ScaleProperty.DefaultScale;
-      W10 := U.ObjectData.ScaleProperty.F10;
-      W14 := U.ObjectData.ScaleProperty.F14;
+      W0C := U.ObjectData.ScaleProperty.FDefaultScale[0];
+      W10 := U.ObjectData.ScaleProperty.FDefaultScale[1];
+      W14 := U.ObjectData.ScaleProperty.FDefaultScale[2];
       B18 := U.ObjectData.ScaleProperty.RandomScale;
       W1C := U.ObjectData.ScaleProperty.MinScaleFactor;
       W20 := U.ObjectData.ScaleProperty.MaxScaleFactor;

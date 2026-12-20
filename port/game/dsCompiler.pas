@@ -1908,7 +1908,7 @@ begin
       T := P
     else
       T := TObject(P.FAddress);                  { +14 }
-    V := Integer(PtrInt(T));                     { PORT: the original stores the 32-bit address }
+    V := Integer(PtrInt(T));                     { the address as a 32-bit script integer }
     F28 := Sub_00530E14(V, dsBase.Sub_0051F560);
     Result := F28 <> nil;
   end;
@@ -2014,9 +2014,7 @@ begin
   Result := True;
 end;
 
-{ 0x534988: debugger source point. PORT: the native code pushes only Column before calling 0x52AD2C, which takes
-  Line and Column (ret 8); that unbalances the stack, so in the game this path is only safe when it is not taken.
-  The port passes (Line, Column) as the callee expects. }
+{ 0x534988: debugger source point (0x52AD2C with Line, Column) }
 function TDSCompiler.Sub_00534988(Skip: Boolean; Line, Column: Integer): Boolean;
 begin
   Result := False;

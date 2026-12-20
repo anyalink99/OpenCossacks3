@@ -50,7 +50,7 @@ type
     DestImposter: TImposter) of object;
 
   TImposter = class(TObject)
-  private
+  public { fields read by XLODActor (0x565BB0) }
     FRequestCount: Integer;                        { 04 }
     FBuilder: TOSWImposterBuilder;                 { 08 }
     FTexture: TOSWTextureHandle;                   { 0C }

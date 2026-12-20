@@ -372,7 +372,7 @@ type
   end;
 
   TXOffsetProperty = class(TXBaseProperty)
-  private
+  public { t1b: read by XDScriptGameObject }
     FOffset: TAffineVector;                  { 0C }
     FAutoOffset: Boolean;                    { 18 }
     FOffsetCollideOption: Byte;              { 19 }
@@ -402,7 +402,7 @@ type
   end;
 
   TXScaleProperty = class(TXBaseProperty)
-  private
+  public { t1b: read by XDScriptGameObject }
     FDefaultScale: TAffineVector;            { 0C }
     FRandomScale: Boolean;                   { 18 }
     FMinScaleFactor: Single;                 { 1C }

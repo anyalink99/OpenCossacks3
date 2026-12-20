@@ -119,7 +119,7 @@ type
   end;
 
   TXProgressChildrenBehaviour = class(TOSWBehaviour)
-  private
+  public { t1b: read by XDScriptGameObject }
     FFullProgress: Boolean;
     FProgressObjects: TPersistentObjectList;
   public

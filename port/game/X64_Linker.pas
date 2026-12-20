@@ -53,7 +53,14 @@ type
 
 function Sub_0052ED64(var Offset: Integer; Block: TDSProgramBlock; Arg: Pointer): Boolean;
 
+var
+  G008F6134: Boolean = False;                    { debugger hook before the prologue (never set in the game) }
+  G008F6138: Boolean = False;                    { debugger hook before each return (never set in the game) }
+
 implementation
+
+uses
+  x64_Library;
 
 { 0x52E6B8 }
 constructor TX64_Linker.Create;
@@ -241,18 +248,89 @@ begin
   inherited Destroy;
 end;
 
-{ 0x52EA54: for a TDSProgram: Prog.Sub_0052C76C, optional Sub_0052B00C, prologue push ebp / mov ebp,esp /
-  sub esp,frame through x64_Library 0x522100/0x52260C ('push', 'mov.u', 'i.sub'), then every instruction with a
-  return marker (Kind 1) replaced by 'mov esp,ebp' / 'pop ebp' / 'ret n'. Debug hooks by the flags at 0x8F6134 and
-  0x8F6138 (Sub_0052AD2C). PORT: body missing (needs x64_Library and the X64_Command emitters). }
+{ 0x52EA54: for a TDSProgram: label of the program, a return marker if the last instruction is not one
+  (Sub_0052B00C on this list), optional debugger hook (G008F6134), prologue push ebp / mov ebp,esp /
+  sub esp,frame (immediate fixup 8 of the program), then every instruction of this list; each return marker
+  (Kind 1) becomes an optional debugger hook (G008F6138), mov esp,ebp / pop ebp / ret n (fixup 9). }
 function TX64_LinkerProg.Sub_0052EA54(Stream: TX64_InstrStream): Boolean;
+var
+  I: TX64Instruction;
+  Prog: TDSProgram;
+  K, N: Integer;
 begin
+  Result := False;
   if not (F10 is TDSProgram) then
   begin
     Result := True;
     Exit;
   end;
-  Result := False;  { PORT: body missing (0x52EA54, 705 bytes) }
+  Prog := TDSProgram(F10);
+  Stream.Sub_0052C76C(Prog);
+  K := F8;
+  if (K = 0) or (F4[K - 1].Kind <> 1) then
+    if not Sub_0052B00C(Prog, False) then Exit;
+  if G008F6134 then
+    if not Stream.Sub_0052AD2C(Prog, True, 0, 0) then Exit;
+  { push ebp }
+  Sub_005290BC(I);
+  Sub_0051B584(I.Arg1, 1);
+  I.Arg1.Width := 3;
+  I.Arg1.Reg.Kind := 1;
+  I.Arg1.Reg.Index := 5;
+  I.Info := Sub_00522100.Sub_0052260C('push', @I.Arg1, @I.Arg2);
+  if not Stream.Sub_00529208(I) then Exit;
+  { mov ebp, esp }
+  Sub_0051B584(I.Arg2, 1);
+  I.Arg2.Width := 3;
+  I.Arg2.Reg.Kind := 1;
+  I.Arg2.Reg.Index := 4;
+  I.Info := Sub_00522100.Sub_0052260C('mov.u', @I.Arg1, @I.Arg2);
+  if not Stream.Sub_00529208(I) then Exit;
+  { sub esp, frame }
+  I.Arg1 := I.Arg2;
+  Sub_0051B584(I.Arg2, 3);
+  I.Arg2.Width := 3;
+  I.Arg2.Symbol := Prog;
+  I.Arg2.Fixup := 8;
+  I.Info := Sub_00522100.Sub_0052260C('i.sub', @I.Arg1, @I.Arg2);
+  if not Stream.Sub_00529208(I) then Exit;
+  N := F8;
+  for K := 0 to N - 1 do
+  begin
+    if F4[K].Kind = 1 then
+    begin
+      if G008F6138 then
+        if not Stream.Sub_0052AD2C(Prog, True, 0, 0) then Exit;
+      { mov esp, ebp }
+      Sub_005290BC(I);
+      Sub_0051B584(I.Arg1, 1);
+      I.Arg1.Width := 3;
+      I.Arg1.Reg.Kind := 1;
+      I.Arg1.Reg.Index := 4;
+      Sub_0051B584(I.Arg2, 1);
+      I.Arg2.Width := 3;
+      I.Arg2.Reg.Kind := 1;
+      I.Arg2.Reg.Index := 5;
+      I.Info := Sub_00522100.Sub_0052260C('mov.u', @I.Arg1, @I.Arg2);
+      if not Stream.Sub_00529208(I) then Exit;
+      { pop ebp }
+      I.Arg1 := I.Arg2;
+      Sub_0051B584(I.Arg2, 0);
+      I.Info := Sub_00522100.Sub_0052260C('pop', @I.Arg1, @I.Arg2);
+      if not Stream.Sub_00529208(I) then Exit;
+      { ret n }
+      Sub_005290BC(I);
+      Sub_0051B584(I.Arg1, 3);
+      I.Arg1.Width := 2;
+      I.Arg1.Symbol := Prog;
+      I.Arg1.Fixup := 9;
+      I.Info := Sub_00522100.Sub_0052260C('ret', @I.Arg1, @I.Arg2);
+      if not Stream.Sub_00529208(I) then Exit;
+    end
+    else if not Stream.Sub_00529208(F4[K]) then
+      Exit;
+  end;
+  Result := True;
 end;
 
 { 0x52ED60 }

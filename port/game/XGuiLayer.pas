@@ -18,7 +18,7 @@ uses
 
 type
   TXGuiLayer = class(TOSWImageGuiControl)
-  private
+  public { t5c: written by XProject }
     FButtons: TXButtonCollection;                       { 268 button styles }
     FFonts: TXFontCollection;                           { 26C bitmap fonts }
     FWideFonts: TXWideFontCollection;                   { 270 wide fonts }

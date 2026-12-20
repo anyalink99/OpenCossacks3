@@ -27,7 +27,7 @@ type
   TXLODActorLibItemStates = set of TXLODActorLibItemState;
 
   TXLODActorLibItem = class(TCollectionItem)
-  private
+  public { t5c: read by XProject }
     FLODActor: TXLODActor;                                        { 0C }
     FLODActorFileName: String;                                    { 10 }
     FState: TXLODActorLibItemStates;                              { 14 }

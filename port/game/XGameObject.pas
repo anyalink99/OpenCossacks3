@@ -272,7 +272,6 @@ type
       Triangle: Pointer): Boolean;
     function Sub_007CD1E0(const RayStart, RayVector: TVector; IntersectPoint, IntersectNormal: PVector): Boolean;
     function Sub_007CD1FC(const RayStart, RayVector: TVector; var IntersectPoint, IntersectNormal: TVector): Boolean;
-    function Sub_007CD2E8(const A, B: TVector; L: Single; var P, Q, R: TVector): Boolean;
     function Sub_007CD6E8(const A, B: TVector; L: Single; var P, Q, R: TVector): Boolean;
     function Sub_007CDACC: Single;
     procedure Sub_007CDAF8(Value: Single);
@@ -3823,8 +3822,97 @@ Done:
 end;
 
 procedure TXGameObject.Sub_007CB778(P: PSingle);
+var
+  V, D, P50, P60: TVector;
+  M, M2: TMatrix;
+  X: TXSpaceChild;
+  C: TXGameObject;
+  I, N: Integer;
+
+  { 0x7CB48C: the same test for the children of L, recursively }
+  procedure Sub_007CB48C(L: TXGameObject);
+  var
+    J, K: Integer;
+    E: TXGameObject;
+    LM: TMatrix;
+  begin
+    K := L.Sub_004C9D90 - 1;
+    for J := 1 to K do
+      if TXGameObject(L.Sub_004C9D70(J)).Sub_007CCFF8 then
+      begin
+        E := TXGameObject(L.Sub_004C9D70(J));
+        if E.Sub_007CD060 and (Ord(E.FActor.FMasterObject.FReference) = 3) then
+        begin
+          LM := E.FActor.FMasterObject.Sub_005530DC(E.FActor.FCurrentFrame);
+          M := LM;
+          M2 := M;
+          Sub_004A50B8(M2);
+          if E.FActor.Sub_005694DC(M, M2, V, D, @P50, @P60) then
+          begin
+            if P50[1] > P^ then
+              P^ := Sub_007CA844 + P50[1];
+            if Length(E.Sub_007CD094) > 0 then
+            begin
+              G00904464 := E;
+              G00904468 := PtrInt(Self);
+              L.Sub_007CA360(E.Sub_007CD094);
+            end;
+          end;
+        end
+        else if E.Sub_007CD1E0(V, D, @P50, @P60) then
+        begin
+          if P50[1] > P^ then
+            P^ := Sub_007CA844 + P50[1];
+          if Length(E.Sub_007CD094) > 0 then
+          begin
+            G00904464 := E;
+            G00904468 := PtrInt(Self);
+            L.Sub_007CA360(E.Sub_007CD094);
+          end;
+        end;
+        Sub_007CB48C(TXGameObject(L.Sub_004C9D70(J)));
+      end;
+  end;
+
 begin
-  // PORT: body pending — 0x7CB778 (738 bytes) with nested 0x7CB48C (body missing)
+  Sub_004A229C(V, Sub_004CA480^);
+  V[1] := 0.2 + V[1];
+  Sub_004A25C4(Sub_004CA480^, V, D);
+  Sub_004A3418(D);
+  X := TXSpaceChild(TagObject);
+  N := X.ContactCount - 1;
+  for I := 0 to N do
+    if TXGameObject(X.Contact(I).SceneObject).Sub_007CCFF8 then
+    begin
+      C := TXGameObject(X.Contact(I).SceneObject);
+      if C.Sub_007CD060 and (Ord(C.FActor.FMasterObject.FReference) = 3) then
+      begin
+        M := C.FActor.FMasterObject.Sub_005530DC(C.FActor.FCurrentFrame);
+        M2 := M;
+        Sub_004A50B8(M2);
+        if C.FActor.Sub_005694DC(M, M2, V, D, @P50, @P60) and (P50[1] > P^) then
+        begin
+          P^ := Sub_007CA844 + P50[1];
+          if Length(C.Sub_007CD094) > 0 then
+          begin
+            G00904464 := C;
+            G00904468 := PtrInt(Self);
+            C.Sub_007CA360(C.Sub_007CD094);
+          end;
+        end;
+      end
+      else if C.Sub_007CD1E0(V, D, @P50, @P60) and (P50[1] > P^) then
+      begin
+        P^ := Sub_007CA844 + P50[1];
+        if Length(C.Sub_007CD094) > 0 then
+        begin
+          G00904464 := C;
+          G00904468 := PtrInt(Self);
+          C.Sub_007CA360(C.Sub_007CD094);
+        end;
+      end;
+      Sub_007CB48C(TXGameObject(X.Contact(I).SceneObject));
+    end;
 end;
 
 procedure TXGameObject.Sub_007CBA68(ANotify: Boolean);
@@ -4504,16 +4592,114 @@ begin
     Sub_004A3418(IntersectNormal);
 end;
 
-function TXGameObject.Sub_007CD2E8(const A, B: TVector; L: Single; var P, Q, R: TVector): Boolean;
-begin
-  // PORT: body missing — 0x7CD2E8 (1021 bytes) is absent from the recovery
-  Result := False;
-end;
-
 function TXGameObject.Sub_007CD6E8(const A, B: TVector; L: Single; var P, Q, R: TVector): Boolean;
+var
+  Found: Boolean;
+  Dist, D1: Single;
+  Dir, P50, BestP, BestQ, BestR: TVector;
+  M, M2: TMatrix;
+  X: TXSpaceChild;
+  O: TXGameObject;
+  I, N: Integer;
+
+  { 0x7CD2E8: the same test for the children of C, recursively }
+  procedure Sub_007CD2E8(C: TXGameObject);
+  var
+    J, K: Integer;
+    E: TXGameObject;
+    LM: TMatrix;
+    LD: Single;
+    Hit: Boolean;
+  begin
+    K := C.Sub_004C9D90 - 1;
+    for J := 1 to K do
+      if TXGameObject(C.Sub_004C9D70(J)).Sub_007CCFF8 and TXGameObject(C.Sub_004C9D70(J)).Sub_007CD02C then
+      begin
+        E := TXGameObject(C.Sub_004C9D70(J));
+        if E.Sub_007CD060 and (Ord(E.FActor.FMasterObject.FReference) = 3) then
+        begin
+          LM := E.FActor.FMasterObject.Sub_005530DC(E.FActor.FCurrentFrame);
+          M := LM;
+          M2 := M;
+          Sub_004A50B8(M2);
+          Hit := E.FActor.Sub_00569740(M, M2, A, Dir, Dist, L, @Q, @R);
+        end
+        else
+          Hit := E.FActor.Sub_00569710(A, Dir, Dist, L, @Q, @R);
+        if Hit and Sub_004A77F8(A, Dir, Q, L, P, P50) then
+        begin
+          LD := Sub_004A396C(A, P);
+          if Sub_004A396C(A, P50) < LD then
+            P := P50;
+          LD := 0;
+          if Found then
+            LD := Sub_004A396C(A, BestP);
+          if not Found or (Sub_004A396C(A, P) < LD) then
+          begin
+            BestP := P;
+            BestQ := Q;
+            BestR := R;
+            Found := True;
+          end;
+        end;
+        Sub_007CD2E8(TXGameObject(C.Sub_004C9D70(J)));
+      end;
+  end;
+
+var
+  Hit: Boolean;
 begin
-  // PORT: body pending — 0x7CD6E8 (982 bytes): the recovered carrier belongs to another routine; disassemble
-  Result := False;
+  Found := False;
+  BestP := B;
+  BestQ := B;
+  BestR := R;  { the game leaves this local uninitialised (R is then stack garbage when nothing is hit) }
+  Dist := Sub_004A3930(A, B);
+  if 1E-6 > Dist then
+  begin
+    Result := Found;
+    Exit;
+  end;
+  Sub_005104C0(A, B, Dir);
+  X := TXSpaceChild(TagObject);
+  N := X.ContactCount - 1;
+  for I := 0 to N do
+    if TXGameObject(X.Contact(I).SceneObject).Sub_007CCFF8 and
+       TXGameObject(X.Contact(I).SceneObject).Sub_007CD02C then
+    begin
+      O := TXGameObject(X.Contact(I).SceneObject);
+      if O.Sub_007CD060 and (Ord(O.FActor.FMasterObject.FReference) = 3) then
+      begin
+        M := O.FActor.FMasterObject.Sub_005530DC(O.FActor.FCurrentFrame);
+        M2 := M;
+        Sub_004A50B8(M2);
+        Hit := O.FActor.Sub_00569740(M, M2, A, Dir, Dist, L, @Q, @R);
+      end
+      else
+        Hit := O.FActor.Sub_00569710(A, Dir, Dist, L, @Q, @R);
+      if Hit and Sub_004A77F8(A, Dir, Q, L, P, P50) then
+      begin
+        D1 := Sub_004A396C(A, P);
+        if Sub_004A396C(A, P50) < D1 then
+          P := P50;
+        D1 := 0;
+        if Found then
+          D1 := Sub_004A396C(A, BestP);
+        if not Found or (Sub_004A396C(A, P) < D1) then
+        begin
+          BestP := P;
+          BestQ := Q;
+          BestR := R;
+          Found := True;
+        end;
+      end;
+      Sub_007CD2E8(TXGameObject(X.Contact(I).SceneObject));
+    end;
+  P := BestP;
+  Q := BestQ;
+  R := BestR;
+  if Found then
+    Sub_004A3418(R);
+  Result := Found;
 end;
 
 function TXGameObject.Sub_007CDACC: Single;
@@ -5080,9 +5266,78 @@ begin
 end;
 
 procedure TXGameObject.Sub_007CEF80(AFrame: Integer; AUseFrame: Boolean);
+var
+  Best, H: Single;
+  Mat, M44, M84, M118: TMatrix;
+  AMin, AMax, C, T0, T1, T2, E1, E2, N: TAffineVector;
+  V, R1, R2, Wc4, Wd4, W158, W168: TVector;
+  R3: TXLODPickInfo;
 begin
-  // PORT: body pending — 0x7CEF80 (1371 bytes): aligns the object to the terrain normal (XTerrain Sub_00810498,
-  // Sub_0081197C; XLODActor Sub_005624F4)
+  if AUseFrame then
+  begin
+    FActor.FMasterObject.Sub_005658F4(FActor.FLOD).Sub_005624F4(AFrame, AMin, AMax);
+    C := NullVector;
+    M44 := Sub_004CA154^;
+    AMin := Sub_004A4910(AMin, M44);
+    AMax := Sub_004A4910(AMax, M44);
+    Sub_004A23F8(C, AMin);
+    Sub_004A23F8(C, AMax);
+    Sub_004A35D4(C, 0.5);
+    Sub_004A2414(C, Sub_004CA480^);
+  end
+  else
+    Sub_004A21A0(C, Sub_004CA480^);
+  Sub_004A227C(V, C, 1);
+  H := Project.GetTerrain.Sub_00810498(V[0], -V[2]);
+  Best := Sub_007CA844 + H;
+  if FField0378 > 0 then
+  begin
+    if Sub_007CAE88(Best, V, R1, R2, R3) then
+    begin
+      Sub_004A21B4(T0, R3.Vertex[0]);
+      Sub_004A21B4(T1, R3.Vertex[1]);
+      Sub_004A21B4(T2, R3.Vertex[2]);
+    end
+    else
+      Project.GetTerrain.Sub_0081197C(C, T0, T1, T2);
+  end
+  else
+    Project.GetTerrain.Sub_0081197C(C, T0, T1, T2);
+  if not FActive then
+  begin
+    M84 := FParent.Sub_004CC288^;
+    M118 := M84;
+    Sub_004A50B8(M118);
+  end
+  else
+  begin
+    M84 := IdentityHmgMatrix;
+    M118 := IdentityHmgMatrix;
+  end;
+  Sub_004A2504(T1, T0, E1);
+  Sub_004A2504(T2, T0, E2);
+  Sub_004A2A60(E1, E2, N);
+  Sub_004A328C(N);
+  W158 := Sub_004A4814(FUp.FCoords, M84);
+  W168 := Sub_004A4814(FDirection.FCoords, M84);
+  W168 := Sub_004A21C8(N, 0);
+  Sub_004A3418(W168);
+  Wd4 := Sub_004A2A94(W158, W168);
+  W158 := Sub_004A2A94(W168, Wd4);
+  Sub_004A3418(W158);
+  Wc4 := Sub_004A2A94(W158, W168);
+  Wc4 := Sub_004A4814(Wc4, M118);
+  W158 := Sub_004A4814(W158, M118);
+  W168 := Sub_004A4814(W168, M118);
+  Sub_004A3418(Wc4);
+  Sub_004A3418(W158);
+  Sub_004A3418(W168);
+  Mat[0] := Sub_004A36CC(Wc4, FScaling.FCoords[0]);
+  Mat[1] := Sub_004A36CC(W158, FScaling.FCoords[1]);
+  Mat[2] := Sub_004A36CC(W168, FScaling.FCoords[2]);
+  Mat[3] := FPosition.FCoords;
+  FField0379 := True;
+  Sub_004CC298(Mat);
 end;
 
 procedure TXGameObject.Sub_007CF4DC;

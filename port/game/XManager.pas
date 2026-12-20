@@ -194,7 +194,7 @@ type
 
 implementation
 
-uses OSWGeometry, XProject, XPlayer, XRenderer, XCamera, GameUnit214;
+uses OSWGeometry, OSWScene, XProject, XPlayer, XRenderer, XCamera, XSelectionBrush, GameUnit214;
 
 { TXEditManager }
 
@@ -369,7 +369,7 @@ end;
 
 function TXGameManager.GetCameraList: TObject;
 begin
-  Result := TXRenderTree(GetRenderTree).FCameras;
+  Result := TXRenderTree(GetRenderTree).FCameraList;
 end;
 
 procedure TXGameManager.SetGUIGameCursor(Value: Byte);
@@ -820,7 +820,7 @@ begin
   if Sub_007415A0(3) then
   begin
     FField004C := 0;
-    TXSelectionBrush(GetSelectionBrush).Sub_VMT38(False);
+    TXSelectionBrush(GetSelectionBrush).SetVisible(False);   { VMT +38 }
     Sub_0074155C(3);
     FField0600 := 0;
     Sub_00742600;

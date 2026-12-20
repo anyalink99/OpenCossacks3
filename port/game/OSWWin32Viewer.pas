@@ -1,78 +1,402 @@
 unit OSWWin32Viewer;
 {$I oc3.inc}
 
-{ PORT: TODO minimal stub (r22). Only the declarations XViewer uses. Native TOSWSceneViewer = class(TWinControl),
-  size $250, VMT 0x5796AC (see handoff r19.md). Bodies are not ported yet. }
+{ The native unit OSWWin32Viewer (0x579D98..0x57A470): TOSWSceneViewer, the windowed OpenGL viewer control
+  (native TWinControl descendant, VMT 0x5796AC). Written from this repository's decomp/ recovery and the game
+  binary. The control is an LCL TWinControl here: the window messages arrive as the LCL messages of the same
+  meaning, and the fields cannot keep the native offsets (the LCL base class has another size); the native offsets
+  are noted at the fields. }
 
 interface
 
 uses
-  Windows, Classes, Controls, OSWScene;
+  Windows, Classes, Controls, LCLType, LMessages, OSWScene;
 
 type
   TOSWSceneViewer = class(TWinControl)
-  public   { PORT: fields read by other units }
+  public   { fields read by other units }
     FBuffer: TOSWSceneBuffer;                    { 208 }
     FVSync: Byte;                                { 20C }
+    FOwnDC: HDC;                                 { 210 }
     FOnMouseEnter: TNotifyEvent;                 { 218 }
     FOnMouseLeave: TNotifyEvent;                 { 220 }
+    FMouseInControl: Boolean;                    { 228 }
+    FIsOpenGLAvailable: Boolean;                 { 229 }
+    FLastScreenPos: TPoint;                      { 22A }
+    FUpdating: Boolean;                          { 232 }
+  protected
+    procedure Notification(AComponent: TComponent; Operation: TOperation); override; { 0x579EB0 }
+    procedure CreateParams(var Params: TCreateParams); override;                     { 0x579FC8 }
+    procedure CreateWnd; override;                                                   { 0x579FE8 }
+    procedure DestroyWnd; override;                                                  { 0x57A040 }
+    procedure Loaded; override;                                                      { 0x57A278 }
+    procedure WMEraseBkgnd(var Message: TLMEraseBkgnd); message LM_ERASEBKGND;      { 0x57A080 }
+    procedure WMSize(var Message: TLMSize); message LM_SIZE;                        { 0x57A098 }
+    procedure WMPaint(var Message: TLMPaint); message LM_PAINT;                     { 0x57A0C0 }
+    procedure WMGetDlgCode(var Message: TLMNoParams); message LM_GETDLGCODE;        { 0x57A1D0 }
+    procedure WMDestroy(var Message: TLMDestroy); message LM_DESTROY;               { 0x57A1D8 }
+    procedure CMMouseEnter(var Message: TLMessage); message CM_MOUSEENTER;          { 0x57A220 }
+    procedure CMMouseLeave(var Message: TLMessage); message CM_MOUSELEAVE;          { 0x57A24C }
   public
-    constructor Create(AOwner: TComponent); override;
-    destructor Destroy; override;
-    procedure Sub_00579EF0;                                    { PORT: TODO resize buffer }
-    function GetBeforeRender: TNotifyEvent;                    { 0x579F18 }
-    procedure SetBeforeRender(const Value: TNotifyEvent);      { 0x579EF8 }
-    procedure SetPostRender(const Value: TNotifyEvent);        { 0x579F30 }
-    function GetPostRender: TNotifyEvent;                      { 0x579F50 }
-    function GetAfterRender: TNotifyEvent;                     { 0x579F88 }
-    procedure SetAfterRender(const Value: TNotifyEvent);       { PORT: TODO VA }
-    procedure SetCamera(const Value: TOSWCamera);              { 0x579FA0 }
-    function Sub_0057A2AC: Integer;                            { 0x57A2AC/0x57A2B4 frame count }
-    function Sub_0057A2C4: Single;                             { last frame time }
-    function Sub_0057A2DC: Single;                             { frames per second }
-    procedure Sub_0057A2F4;                                    { reset performance monitor }
-    procedure Sub_0057A300(Frames: Integer);                   { calc performance monitor }
-    procedure Sub_0057A3E8;                                    { begin update }
-    procedure Sub_0057A3F0;                                    { end update }
-    procedure Sub_0057A3FC; virtual;                           { VMT +7C PORT: TODO name/VA }
+    constructor Create(AOwner: TComponent); override;                                { 0x579D98 }
+    destructor Destroy; override;                                                    { 0x579E78 }
+    procedure Sub_0057A28C(Sender: TObject); virtual;                                { slot C8 DoBeforeRender }
+    procedure Sub_0057A298(Sender: TObject); virtual;                                { slot CC DoBufferChange }
+    procedure Sub_0057A2AC(Sender: TObject); overload; virtual;                      { slot D0 DoBufferStructuralChange }
+    function Sub_0057A2AC: Integer; overload;                                        { PORT: compat name for XViewer = 0x57A2B4 }
+    procedure Sub_00579EF0;                                                          { RecreateWnd }
+    procedure SetBeforeRender(const Value: TNotifyEvent);                            { 0x579EF8 }
+    function GetBeforeRender: TNotifyEvent;                                          { 0x579F18 }
+    procedure SetPostRender(const Value: TNotifyEvent);                              { 0x579F30 }
+    function GetPostRender: TNotifyEvent;                                            { 0x579F50 }
+    procedure SetAfterRender(const Value: TNotifyEvent);                             { 0x579F68 }
+    function GetAfterRender: TNotifyEvent;                                           { 0x579F88 }
+    procedure SetCamera(const Value: TOSWCamera);                                    { 0x579FA0 }
+    function GetCamera: TOSWCamera;                                                  { 0x579FAC }
+    procedure SetBuffer(const Value: TOSWSceneBuffer);                               { 0x579FBC }
+    function Sub_0057A2B4: Integer;                                                  { FramesCount }
+    function Sub_0057A2C4: Single;                                                   { LastFrameTime }
+    function Sub_0057A2DC: Single;                                                   { FramesPerSecond }
+    procedure Sub_0057A2F4;                                                          { ResetPerformanceMonitor }
+    procedure Sub_0057A300(Frames: Integer);                                         { CalcPerformanceMonitor }
+    function GetFieldOfView: Single;                                                 { 0x57A30C }
+    function Sub_0057A368: Boolean;                                                  { context valid }
+    procedure SetFieldOfView(const Value: Single);                                   { 0x57A394 }
+    procedure Sub_0057A3E8;                                                          { BeginUpdate }
+    procedure Sub_0057A3F0;                                                          { EndUpdate }
     property OnClick;
     property OnDblClick;
     property OnMouseDown;
     property OnMouseMove;
     property OnMouseUp;
-    property Buffer: TOSWSceneBuffer read FBuffer;
+    property Buffer: TOSWSceneBuffer read FBuffer write SetBuffer;
+    property Camera: TOSWCamera read GetCamera write SetCamera;
     property VSync: Byte read FVSync write FVSync;
+    property FieldOfView: Single read GetFieldOfView write SetFieldOfView;
+    property BeforeRender: TNotifyEvent read GetBeforeRender write SetBeforeRender;
+    property PostRender: TNotifyEvent read GetPostRender write SetPostRender;
+    property AfterRender: TNotifyEvent read GetAfterRender write SetAfterRender;
+    property OnMouseEnter: TNotifyEvent read FOnMouseEnter write FOnMouseEnter;
+    property OnMouseLeave: TNotifyEvent read FOnMouseLeave write FOnMouseLeave;
   end;
 
 implementation
 
+uses
+  OSWOpenGL, GameUnit229;
+
+{ 0x579D98 }
 constructor TOSWSceneViewer.Create(AOwner: TComponent);
 begin
-  inherited Create(AOwner);  { PORT: TODO body 0x579D98 }
+  FIsOpenGLAvailable := Sub_004BDBB0;
+  inherited Create(AOwner);
+  ControlStyle := [csCaptureMouse, csClickEvents, csOpaque, csDoubleClicks];
+  if csDesigning in ComponentState then
+    ControlStyle := ControlStyle + [csFramed];
+  Width := 100;
+  Height := 100;
+  FVSync := 1;
   FBuffer := TOSWSceneBuffer.Create(Self);
+  FBuffer.FViewerBeforeRender := Sub_0057A28C;
+  FBuffer.FOnChange := Sub_0057A298;
+  FBuffer.FOnStructuralChange := Sub_0057A2AC;
+  FUpdating := False;
 end;
 
+{ 0x579E78 }
 destructor TOSWSceneViewer.Destroy;
 begin
   FBuffer.Free;
+  FBuffer := nil;
   inherited Destroy;
 end;
 
-procedure TOSWSceneViewer.Sub_00579EF0; begin { PORT: TODO } end;
-function TOSWSceneViewer.GetBeforeRender: TNotifyEvent; begin Result := FBuffer.FBeforeRender; end;
-procedure TOSWSceneViewer.SetBeforeRender(const Value: TNotifyEvent); begin FBuffer.FBeforeRender := Value; end;
-procedure TOSWSceneViewer.SetPostRender(const Value: TNotifyEvent); begin FBuffer.FPostRender := Value; end;
-function TOSWSceneViewer.GetPostRender: TNotifyEvent; begin Result := FBuffer.FPostRender; end;
-function TOSWSceneViewer.GetAfterRender: TNotifyEvent; begin Result := FBuffer.FAfterRender; end;
-procedure TOSWSceneViewer.SetAfterRender(const Value: TNotifyEvent); begin FBuffer.FAfterRender := Value; end;
-procedure TOSWSceneViewer.SetCamera(const Value: TOSWCamera); begin FBuffer.Camera := Value; { PORT: TODO } end;
-function TOSWSceneViewer.Sub_0057A2AC: Integer; begin Result := FBuffer.FFrameCount; end;
-function TOSWSceneViewer.Sub_0057A2C4: Single; begin Result := FBuffer.FLastFrameTime; end;
-function TOSWSceneViewer.Sub_0057A2DC: Single; begin Result := FBuffer.FFramesPerSecond; end;
-procedure TOSWSceneViewer.Sub_0057A2F4; begin FBuffer.Sub_004D1870; end;
-procedure TOSWSceneViewer.Sub_0057A300(Frames: Integer); begin FBuffer.Sub_004D1898(Frames); end;
-procedure TOSWSceneViewer.Sub_0057A3E8; begin FBuffer.Sub_0089081C; end;
-procedure TOSWSceneViewer.Sub_0057A3F0; begin FBuffer.Sub_00890820; end;
-procedure TOSWSceneViewer.Sub_0057A3FC; begin { PORT: TODO } end;
+{ 0x579EB0 }
+procedure TOSWSceneViewer.Notification(AComponent: TComponent; Operation: TOperation);
+begin
+  if (Operation = opRemove) and (FBuffer <> nil) and (AComponent = FBuffer.FCamera) then
+    SetCamera(nil);
+  inherited Notification(AComponent, Operation);
+end;
+
+{ 0x579EF0 }
+procedure TOSWSceneViewer.Sub_00579EF0;
+begin
+  RecreateWnd(Self);
+end;
+
+{ 0x579EF8 }
+procedure TOSWSceneViewer.SetBeforeRender(const Value: TNotifyEvent);
+begin
+  FBuffer.FBeforeRender := Value;
+end;
+
+{ 0x579F18 }
+function TOSWSceneViewer.GetBeforeRender: TNotifyEvent;
+begin
+  Result := FBuffer.FBeforeRender;
+end;
+
+{ 0x579F30 }
+procedure TOSWSceneViewer.SetPostRender(const Value: TNotifyEvent);
+begin
+  FBuffer.FPostRender := Value;
+end;
+
+{ 0x579F50 }
+function TOSWSceneViewer.GetPostRender: TNotifyEvent;
+begin
+  Result := FBuffer.FPostRender;
+end;
+
+{ 0x579F68 }
+procedure TOSWSceneViewer.SetAfterRender(const Value: TNotifyEvent);
+begin
+  FBuffer.FAfterRender := Value;
+end;
+
+{ 0x579F88 }
+function TOSWSceneViewer.GetAfterRender: TNotifyEvent;
+begin
+  Result := FBuffer.FAfterRender;
+end;
+
+{ 0x579FA0 }
+procedure TOSWSceneViewer.SetCamera(const Value: TOSWCamera);
+begin
+  FBuffer.Sub_004D2768(Value);
+end;
+
+{ 0x579FAC }
+function TOSWSceneViewer.GetCamera: TOSWCamera;
+begin
+  Result := FBuffer.FCamera;
+end;
+
+{ 0x579FBC }
+procedure TOSWSceneViewer.SetBuffer(const Value: TOSWSceneBuffer);
+begin
+  FBuffer.Assign(Value);
+end;
+
+{ 0x579FC8 }
+procedure TOSWSceneViewer.CreateParams(var Params: TCreateParams);
+begin
+  inherited CreateParams(Params);
+  Params.Style := Params.Style or WS_CLIPCHILDREN or WS_CLIPSIBLINGS;
+  Params.WindowClass.style := Params.WindowClass.style or CS_OWNDC;
+end;
+
+{ 0x579FE8 }
+procedure TOSWSceneViewer.CreateWnd;
+begin
+  inherited CreateWnd;
+  if FIsOpenGLAvailable and not FUpdating then
+  begin
+    FBuffer.Sub_004D1310(Width, Height);
+    FOwnDC := GetDC(Handle);
+    FBuffer.Sub_004D10C8(FOwnDC, False, 1);
+  end;
+end;
+
+{ 0x57A040 }
+procedure TOSWSceneViewer.DestroyWnd;
+begin
+  if FBuffer <> nil then
+    FBuffer.Sub_004D12D8;
+  if FOwnDC <> 0 then
+  begin
+    ReleaseDC(Handle, FOwnDC);
+    FOwnDC := 0;
+  end;
+  inherited DestroyWnd;
+end;
+
+{ 0x57A080 }
+procedure TOSWSceneViewer.WMEraseBkgnd(var Message: TLMEraseBkgnd);
+begin
+  if FIsOpenGLAvailable then
+    Message.Result := 1
+  else
+    inherited;
+end;
+
+{ 0x57A098 }
+procedure TOSWSceneViewer.WMSize(var Message: TLMSize);
+begin
+  inherited;
+  FBuffer.Sub_004D1310(Message.Width, Message.Height);
+end;
+
+{ 0x57A0C0: a move of the control on screen re-posts a WM_SIZE (the context follows the window) }
+procedure TOSWSceneViewer.WMPaint(var Message: TLMPaint);
+var
+  P: TPoint;
+  PS: Windows.TPaintStruct;
+begin
+  P := ClientToScreen(Point(0, 0));
+  if (FLastScreenPos.X <> P.X) or (FLastScreenPos.Y <> P.Y) then
+  begin
+    if FBuffer.Sub_004D1308 then
+      PostMessage(Handle, WM_SIZE, 0, Width + Height shl 16);
+    FLastScreenPos := P;
+  end;
+  BeginPaint(Handle, PS);
+  try
+    if Sub_0057A368 and (Width > 0) and (Height > 0) then
+      FBuffer.Sub_004D24D8(nil);
+  finally
+    EndPaint(Handle, PS);
+    Message.Result := 0;
+  end;
+end;
+
+{ 0x57A1D0 }
+procedure TOSWSceneViewer.WMGetDlgCode(var Message: TLMNoParams);
+begin
+  Message.Result := Message.Result or DLGC_WANTARROWS;
+end;
+
+{ 0x57A1D8 }
+procedure TOSWSceneViewer.WMDestroy(var Message: TLMDestroy);
+begin
+  if FBuffer <> nil then
+  begin
+    FBuffer.Sub_004D12D8;
+    if FOwnDC <> 0 then
+    begin
+      ReleaseDC(Handle, FOwnDC);
+      FOwnDC := 0;
+    end;
+  end;
+  inherited;
+end;
+
+{ 0x57A220 }
+procedure TOSWSceneViewer.CMMouseEnter(var Message: TLMessage);
+begin
+  inherited;
+  FMouseInControl := True;
+  if Assigned(FOnMouseEnter) then
+    FOnMouseEnter(Self);
+end;
+
+{ 0x57A24C }
+procedure TOSWSceneViewer.CMMouseLeave(var Message: TLMessage);
+begin
+  inherited;
+  FMouseInControl := False;
+  if Assigned(FOnMouseLeave) then
+    FOnMouseLeave(Self);
+end;
+
+{ 0x57A278 }
+procedure TOSWSceneViewer.Loaded;
+begin
+  inherited Loaded;
+  HandleNeeded;
+end;
+
+{ 0x57A28C }
+procedure TOSWSceneViewer.Sub_0057A28C(Sender: TObject);
+begin
+  Sub_00579554(FVSync);
+end;
+
+{ 0x57A298 }
+procedure TOSWSceneViewer.Sub_0057A298(Sender: TObject);
+begin
+  if not FBuffer.FRendering then
+    Invalidate;
+end;
+
+{ 0x57A2AC }
+procedure TOSWSceneViewer.Sub_0057A2AC(Sender: TObject);
+begin
+  Sub_00579EF0;
+end;
+
+function TOSWSceneViewer.Sub_0057A2AC: Integer;
+begin
+  Result := Sub_0057A2B4;
+end;
+
+{ 0x57A2B4 }
+function TOSWSceneViewer.Sub_0057A2B4: Integer;
+begin
+  Result := FBuffer.FFrameCount;
+end;
+
+{ 0x57A2C4 }
+function TOSWSceneViewer.Sub_0057A2C4: Single;
+begin
+  Result := FBuffer.FLastFrameTime;
+end;
+
+{ 0x57A2DC }
+function TOSWSceneViewer.Sub_0057A2DC: Single;
+begin
+  Result := FBuffer.FFramesPerSecond;
+end;
+
+{ 0x57A2F4 }
+procedure TOSWSceneViewer.Sub_0057A2F4;
+begin
+  FBuffer.Sub_004D1870;
+end;
+
+{ 0x57A300 }
+procedure TOSWSceneViewer.Sub_0057A300(Frames: Integer);
+begin
+  FBuffer.Sub_004D1898(Frames);
+end;
+
+{ 0x57A30C }
+function TOSWSceneViewer.GetFieldOfView: Single;
+begin
+  if GetCamera = nil then
+    Result := 0
+  else if Width < Height then
+    Result := GetCamera.Sub_004CE900(Width)
+  else
+    Result := GetCamera.Sub_004CE900(Height);
+end;
+
+{ 0x57A368 }
+function TOSWSceneViewer.Sub_0057A368: Boolean;
+begin
+  if (not FBuffer.Sub_004D1308) or (not FBuffer.FRenderingContext.IsValid) then
+    Result := False
+  else
+    Result := True;
+end;
+
+{ 0x57A394 }
+procedure TOSWSceneViewer.SetFieldOfView(const Value: Single);
+begin
+  if GetCamera <> nil then
+    if Width < Height then
+      GetCamera.Sub_004CE96C(Value, Width)
+    else
+      GetCamera.Sub_004CE96C(Value, Height);
+end;
+
+{ 0x57A3E8 }
+procedure TOSWSceneViewer.Sub_0057A3E8;
+begin
+  FUpdating := True;
+end;
+
+{ 0x57A3F0 }
+procedure TOSWSceneViewer.Sub_0057A3F0;
+begin
+  FUpdating := False;
+  if FIsOpenGLAvailable then
+  begin
+    FBuffer.Sub_004D1310(Width, Height);
+    FOwnDC := GetDC(Handle);
+    FBuffer.Sub_004D10C8(FOwnDC, False, 1);
+  end;
+end;
 
 end.

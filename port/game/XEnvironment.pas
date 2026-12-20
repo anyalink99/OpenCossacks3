@@ -25,7 +25,7 @@ uses
 
 type
   TXEnvironment = class(TOSWBaseSceneObject)
-  private
+  public { t5c: sky dome and lens flares read by XProject }
     FVisibleA0: Boolean;                         { A0 published Visible }
     FActiveA1: Boolean;                          { A1 published Active }
     FDateTimeManager: TXDateTimeManager;         { A4 }

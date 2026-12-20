@@ -105,13 +105,10 @@ type
     property DefaultCmd: TXCmd read GetDefaultCmd;
   end;
 
-var
-  { PORT: TODO the test of 0x849258 on the target is "Obj is TXGameObject (class 0x7C3160) and Obj.[+C8] <> nil and
-    not Obj.Sub_007C7EAC"; XGameObject is not ported yet, its port sets this hook (nil = the object is no game
-    object). }
-  XCmdPlayableTargetHook: function(Obj: TObject; out HasOwner, Playable: Boolean): Boolean = nil;
-
 implementation
+
+uses
+  XGameObject;
 
 { TXCmd }
 
@@ -304,13 +301,11 @@ end;
 
 { 0x849258 }
 function TXCmd.Sub_00849258(Obj: TObject): Boolean;
-var
-  HasOwner, Playable: Boolean;
 begin
   Result := True;
-  if (Obj <> nil) and Assigned(XCmdPlayableTargetHook) and XCmdPlayableTargetHook(Obj, HasOwner, Playable) then
-    if HasOwner and FNeedTargetPlayableUnit and not Playable then
-      Result := False;
+  if (Obj <> nil) and (Obj is TXGameObject) and (TXGameObject(Obj).FObjectData <> nil) and
+    FNeedTargetPlayableUnit and not TXGameObject(Obj).Sub_007C7EAC then
+    Result := False;
 end;
 
 { TXCmds }

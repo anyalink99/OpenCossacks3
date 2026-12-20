@@ -76,7 +76,7 @@ type
   TXCameraList = class;
 
   TXCamera = class(TOSWCamera)
-  private
+  public { t5c: read by XManager/XProject }
     FOwner: TList; { E8: the TXCameraList that created the camera }
     FName: TCamString; { EC }
     FField0502: Single; { 104 }
@@ -321,7 +321,7 @@ type
 
   { Wave 3 Batch 4 (Niotid): detached TypeInfo unit XCamera (0x7A50A4); $M- class with InitTable (two TXCameraInfo records). }
   TXCameraList = class(TList)
-  private
+  public { t5c: read by XProject }
     FSceneObject: TOSWBaseSceneObject; { 10 }
     FCurrentState: TXCameraInfo; { 14 }
     FPreviousState: TXCameraInfo; { 8C }

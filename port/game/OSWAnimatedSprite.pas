@@ -397,10 +397,12 @@ type
     FOnEndFrameHide: Boolean; { 1D }
     FOnEndFrameDisable: Boolean; { 1E }
     FOnEndFrameFreeOwner: Boolean; { 1F }
+  public { t7: used by XParticleFX }
     FOnEndTimeState: String; { 20 }
     FOnFrameState: String; { 24 }
     FOnEndFrameState: String; { 28 }
     FOnStartFrameState: String; { 2C }
+  private
     FUnscale: Boolean; { 30 }
     FUnrotate: Boolean; { 31 }
     FUnposition: Boolean; { 32 }

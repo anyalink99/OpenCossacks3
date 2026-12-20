@@ -210,7 +210,9 @@ type
     procedure RenderParticles(var rci: TRenderContextInfo);                  { 0x87AA58 }
     procedure SetBlending(Mode: TBlendingMode; var rci: TRenderContextInfo); { 0x87ADB4 }
     function CalcFloor(P: PFountainParticle): Single;                        { 0x87B1C0 }
+  public { t7: used by XParticleFX }
     procedure CopyParameters(Source: TPersistent);                           { 0x87B47C }
+  protected
   public
     constructor Create(AOwner: TOSWCollection); override;                    { 0x87B200 }
     destructor Destroy; override;                                            { 0x87B434 }

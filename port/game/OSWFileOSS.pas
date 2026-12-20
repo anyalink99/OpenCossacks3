@@ -124,12 +124,12 @@ begin
 
   SetLength(Frames, FrameDataCount div FDefaultModeValue);
   Mesh.FFrameCount := FrameDataCount div FDefaultModeValue;
-  Sub_005091FC.Sub_00509C98.FFrameCount := FrameDataCount div FDefaultModeValue;
+  Sub_005091FC.Sub_00509C98.FCachedMorphCount := FrameDataCount div FDefaultModeValue;
   for I := 0 to FrameCount - 1 do
   begin
     Stream.Read(Frames[0], FrameDataCount * $1C);
     TSkeletonFrame.CreateOwned(Mesh.FSkeletonFrames);
-    Mesh.FSkeletonFrames.Sub_004F8404(I).FIsQuaternion := True;
+    Mesh.FSkeletonFrames.Sub_004F8404(I).FTransformMode := sftQuaternion;
     Mesh.FSkeletonFrames.Sub_004F8404(I).FPosition.Sub_004A95B4(FrameDataCount div FDefaultModeValue);
     Mesh.FSkeletonFrames.Sub_004F8404(I).FQuaternion.Sub_004A95B4(FrameDataCount div FDefaultModeValue);
     for J := 0 to FrameDataCount - 1 do

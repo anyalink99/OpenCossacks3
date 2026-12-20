@@ -247,7 +247,9 @@ type
     procedure SetParticleInterval(const Val: Single);
   protected
     function ParticleAbsoluteInitialPos: TAffineVector;
+  public { t7: used by XParticleFX }
     procedure AssignFields(Source: TOSWSourcePFXEffect);
+  protected
   public
     procedure WriteToFiler(Writer: TWriter); override;
     procedure ReadFromFiler(Reader: TReader); override;

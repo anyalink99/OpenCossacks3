@@ -324,7 +324,7 @@ type
   private
   public { f3: read by XGroup }
     FField0364: TXStretchGroupInfoList; { A0 }
-  private
+  public { t5c: read by XManager }
     FField0368: Boolean; { A4 }
     FField0985: Boolean; { A5 }
     FDefaultMaterialName: String; { A8 }

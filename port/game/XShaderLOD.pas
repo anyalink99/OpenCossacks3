@@ -77,6 +77,7 @@ type
     FMinDistIMSqr: Single;                       { 1C }
     FMaxDistIM: Single;                          { 20 }
     FMaxDistIMSqr: Single;                       { 24 }
+  public { read and written by XLODActor (0x562F24) }
     FEnabled: Boolean;                           { 28 }
     FChildPooled: Byte;                          { 29 index into cXShaderLODChildPooledNames }
     FChildPoolMax: Single;                       { 2C }

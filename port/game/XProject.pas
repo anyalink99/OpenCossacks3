@@ -197,8 +197,10 @@ type
     procedure Sub_00717384(Sender: TObject);                                   { resize }
     procedure Sub_007174C4(Sender: TObject);                                   { stream progress }
     procedure Sub_0071749C;                                                    { exception: unlock the scene }
-    procedure Sub_00717534(Sender: TObject; Progress: Integer);                { generator progress }
+    procedure Sub_00717534(Sender: TObject);                                   { generator progress (Sender = TXMapGenerator) }
     procedure Sub_007175F0(var Height: Single; X, Z: Single);                  { terrain height }
+    procedure Sub_007175F0_PFX(const X, Z: Single; var Y: Single);             { 0x7175F0 as TXRayCastFunction }
+    procedure Sub_007175F0_GDV(X, Z: Single; var Height: Single);              { 0x7175F0 as TRayCastFunction }
     procedure Sub_00717620(var V: TVector);                                    { cursor ray hit }
     procedure Sub_0071777C;                                                    { resume }
     procedure Sub_00717840;                                                    { pause }
@@ -357,7 +359,14 @@ implementation
 
 uses Math, OC3Random, OSWFileStream, OSWGeometry, OSWUtils, OSWApplicationFileIO, OSWCrossPlatform, OSWScreen,
   ValueReader, debug, XHash, XDMScript, XStateMachine, CPUInfo, DSProgram, DDS, XTile, XHeightField, XLightShader,
-  OSWSound, XWorld, StrUtils, XGameObject, XMapCover;
+  OSWSound, XWorld, StrUtils, XGameObject, XMapCover, XProgressBar, XPattern, XParticleFX, XWideFont, XFont,
+  XArrowBrush, XGroupDataViewer, XHighlight, OSWParticleFX, OSWFireFX, XTracerFX, OSWThorFX, OSWFountainFX, OSWTrail,
+  OSWAtmosphere, OSWSpriteFX, OSWAnimatedSprite, XMiniMap, OSWGui, XPHDR, XHorizonRender, XLightPatterns, XStretchBrush,
+  XProgressBarCollection, OSWMisc, OSWTexture, XSeason, XScenario, XMath, XLODActorLibrary, XLODActor,
+  XSkyDome, OSWLensFlare, OSWFileOSM, OSWOpenGL, XWaterField, XTopology, XPerformanceView;
+
+const
+  cXMathEpsilon: Single = 1e-5;   { XMath EPSILON 0x8F5CC4 (read through 0x8FC428; implementation-only there) }
 
 { native name tables (owned by OSWContext / OSWTexture / XWater; copied as typed constants) }
 const
@@ -417,7 +426,7 @@ end;
 
 function TXProject.GetEnvironment: TXEnvironment;
 begin
-  Result := FRender.FRenderTree.FEnvironment;
+  Result := TXEnvironment(FRender.FRenderTree.FEnvironment);
 end;
 
 function TXProject.GetSpacePartition: TXSpacePartition;
@@ -427,7 +436,7 @@ end;
 
 function TXProject.GetGuiBaseControl: TXBaseControl;
 begin
-  Result := FRender.FRenderTree.FGuiBaseControl;
+  Result := TXBaseControl(FRender.FRenderTree.FGuiBaseControl);
 end;
 
 function TXProject.GetTriggerManager: TXTriggerManager;
@@ -437,12 +446,12 @@ end;
 
 function TXProject.GetAIRegionManager: TXAIRegionManager;
 begin
-  Result := FMap.FAIRegionManager;
+  Result := TXAIRegionManager(FMap.FScenario);
 end;
 
 function TXProject.GetCameraTrackList: TXCameraTrackList;
 begin
-  Result := FMap.FCameraTrackList;
+  Result := FMap.FCameraTracks;
 end;
 
 function TXProject.GetCameraList: TXCameraList;
@@ -452,7 +461,7 @@ end;
 
 function TXProject.GetCamera: TXCamera;
 begin
-  Result := GetCameraList.FCamera; { native: RenderTree.CameraList (+$BC) .Camera }
+  Result := GetCameraList.FMainCamera; { native: RenderTree.CameraList (+$BC) +$11C }
 end;
 
 function TXProject.GetSoundVolumes: TXSoundVolumes;
@@ -462,12 +471,12 @@ end;
 
 function TXProject.GetAmbientSound: TXAmbientThreadCollection;
 begin
-  Result := FMap.FAmbientSound;
+  Result := FMap.FField0105;
 end;
 
 function TXProject.GetCursorLayer: TXCursorLayer;
 begin
-  Result := FRender.FRenderTree.FCursorLayer;
+  Result := TXCursorLayer(FRender.FRenderTree.FCursorLayer);
 end;
 
 function TXProject.GetIsMouseNavigationMode: Boolean;
@@ -496,17 +505,17 @@ end;
 procedure TXProject.SetProgressPauseMode(Value: Boolean);
 begin
   FRender.FRenderTree.FProgressPauseMode := Value;
-  FCadencer.FField98 := Value;
+  FCadencer.Paused := Value;
 end;
 
 function TXProject.GetAntiAliasing: TOSWAntiAliasing;
 begin
-  Result := FViewer.Sub_0057D3A8;
+  Result := TOSWAntiAliasing(FViewer.Sub_0057D3A8);
 end;
 
 procedure TXProject.SetAntiAliasing(Value: TOSWAntiAliasing);
 begin
-  if not GetRenderTree.FField14D then
+  if Ord(GetRenderTree.FHDRType) = 0 then
   begin
     FViewer.Sub_0057D330(Value);
     Exit;
@@ -564,6 +573,9 @@ constructor TXProject.Create(AOwner: TComponent);
 var
   I: TXStateMachine;
   RT: TXRenderTree;
+  PB: TXProgressBar;
+  PC: TXPatternCollection;
+  PFX: TXPFXCollection;
 begin
   if G_008FA508 = nil then
     G_008FA508 := Self;
@@ -575,40 +587,42 @@ begin
   FUserProfile := TXUserProfile.Create(Self);
   FViewer := TXViewer.Create(Self);
   FRender := TXRender.Create(Self);
-  FRender.FScene.FProject := Self;
-  FViewer.SetCamera(FRender.FRenderTree.FCameraList.FCamera.FField11C);
+  FRender.FScene.FTag := Integer(PtrInt(Self));                         { scene +64 = the project }
+  FViewer.SetCamera(FRender.FRenderTree.FCameraList.FMainCamera);
   FRender.FRenderTree.FCameraList.FProject := Self;
-  FRender.FRenderTree.FSpacePartition.FProject := Self;
+  FRender.FRenderTree.FSpacePartition.FProjector := Self;
   GetCursorLayer.Sub_005A6B94(FViewer);
   FMap := TXMap.Create(Self);
-  FRender.FRenderTree.FField148.FField68 := FMap.FField30;
+  FRender.FRenderTree.FPHDR.Presets := FMap.FPHDRCollection;
   FResource := TXResource.Create(Self);
-  FResource.FField168.FField08 := FMap.GetRenderTree.FFieldDC;
-  FResource.FField168.FField14 := FMap.FField04;
-  FResource.FField168.FField0C := FMap.GetSpacePartition;
-  FResource.FField168.FField10 := FMap.GetTerrain;
-  FResource.FField168.FField18 := FMap;
-  FRender.FRenderTree.FEnvironment.SetLightPatterns(FResource.FField188);
-  FRender.FRenderTree.FField148.FField68.FField14 := FResource.FField188;
-  FRender.FRenderTree.FTerrain.FGuiBaseControl.FMap := FMap; { PORT: native +B4.+CC.+A8 }
+  PC := FResource.FPatternCollection;
+  PC.FField0603 := TXRenderTree(FMap.Sub_00739BD8).FPatternMask;
+  PC.FWorld := FMap.FWorld;
+  FResource.FPatternCollection.FSpacePartition := FMap.Sub_00739BE4;
+  PC := FResource.FPatternCollection;
+  PC.FTerrain := TOSWCameraInvariantObject(FMap.Sub_00739BF8);
+  PC.FMap := FMap;
+  TXEnvironment(FRender.FRenderTree.FEnvironment).SetLightPatterns(FResource.FLightPatternsLibrary);
+  FRender.FRenderTree.FPHDR.Presets.FLightPatterns := FResource.FLightPatternsLibrary;
+  FRender.FRenderTree.FTerrain.FCC.FLinkA8 := FMap;
   FPlayers := TXPlayers.Create(Self);
   FPlayers.Sub_0078F880(Self);
-  FRender.FRenderTree.FField144.FField118 := FPlayers;
+  FRender.FRenderTree.FHorizonRender.FPlayers := FPlayers;
   FEditManager := TXEditManager.Create(Self);
   FGameManager := TXGameManager.Create(Self);
   FRecordManager := TXRecordManager.Create(Self);
-  FRecordManager.FField148 := OSWUtils.Sub_0089B5FC('lancode', FRecordManager.FField148);
+  FRecordManager.FField0753 := OSWUtils.Sub_0089B5FC('lancode', FRecordManager.FField0753);
   FCadencer := TOSWCadencer.Create(Self);
   FWallConstructor := TXWallConstructor.Create;
-  FCadencer.FField60 := 1;
-  FCadencer.SetScene(FRender.FScene);
-  FCadencer.FOnProgress := Sub_00710E88;
-  FCadencer.FOnPreProgress := Sub_0071108C;
-  FCadencer.FOnPostProgress := Sub_007110C0;
-  FMap.FTriggerManager.SetCadencer(FCadencer);
-  FMap.FAIRegionManager.SetCadencer(FCadencer);
-  FMap.FAIRegionManager.FPlayers := FPlayers;
-  FMap.FCameraTrackList.SetCadencer(FCadencer);
+  FCadencer.MaxDeltaTime := 1.0;
+  FCadencer.Scene := FRender.FScene;
+  FCadencer.OnProgress := Sub_00710E88;
+  FCadencer.OnProgressBegin := Sub_0071108C;
+  FCadencer.OnProgressEnd := Sub_007110C0;
+  FMap.FTriggerManager.Cadencer := FCadencer;
+  TXAIRegionManager(FMap.FScenario).SetCadencer(FCadencer);
+  TXAIRegionManager(FMap.FScenario).FPlayers := FPlayers;
+  FMap.FCameraTracks.SetCadencer(FCadencer);
   XDMScript.Sub_00705944.Sub_00705D34(Self);
   FMode := pmNone;
   FFileNameProject := '';
@@ -623,34 +637,38 @@ begin
   GetGuiBaseControl.Sub_007707C8(Self);
   I := FMachineLibrary.Sub_0056A8F8;
   GetGuiBaseControl.FStateMachine := I;
-  GetGuiBaseControl.Sub_005A9D14(FResource.FField68);
-  GetGuiBaseControl.FField26C := FResource.FFieldF8;
-  GetGuiBaseControl.FField270 := FResource.FField100;
-  RT := GetRenderTree;
-  RT.FField13C.Sub_005A9D14(FResource.FField68);
-  RT.FField13C.FField26C := FResource.FFieldF8;
-  RT.FField13C.FField270 := FResource.FField100;
-  RT.FField13C.FField294 := Self;
-  RT.FFieldF0.SetMaterialLibrary(FResource.FField150);
-  RT.FField138.Sub_00795E84(FResource.FField150);
-  RT.FFieldE8.FFieldB0 := FResource.FField150;
-  RT.FFieldE8.FFieldC0 := Sub_007175F0;
-  RT.FFieldEC.SetMaterialLib(FResource.FField150.FField38);
+  GetGuiBaseControl.Sub_005A9D14(FResource.FButtonCollection);
+  GetGuiBaseControl.FFonts := FResource.FFontCollection;
+  GetGuiBaseControl.FWideFonts := TXWideFontCollection(FResource.FWideFontCollection);
+  PB := TXProgressBar(GetRenderTree.FProgressBar);
+  PB.Sub_005A9D14(FResource.FButtonCollection);
+  TXProgressBar(GetRenderTree.FProgressBar).FFonts := FResource.FFontCollection;
+  TXProgressBar(GetRenderTree.FProgressBar).FWideFonts := TXWideFontCollection(FResource.FWideFontCollection);
+  TXProgressBar(GetRenderTree.FProgressBar).FProject := Self;
+  TXArrowBrush(GetRenderTree.FArrowBrush).SetMaterialLibrary(FResource.FBrushMaterialLibrary);
+  GetRenderTree.FStretchBrush.Sub_00795E84(FResource.FBrushMaterialLibrary);
+  TXGroupDataViewer(GetRenderTree.FGroupDataViewer).FMaterialLibrary := FResource.FBrushMaterialLibrary;
+  TXGroupDataViewer(GetRenderTree.FGroupDataViewer).FRayCast := Sub_007175F0_GDV;
+  TXHighlightRender(GetRenderTree.FHighlightRender).SetMaterialLib(FResource.FBrushMaterialLibrary.FMaterialLibrary);
   FSoundManager := TXSoundManager.Create;
   FSoundManager.SetListener(GetCamera);
-  FResource.FField88.SetCadencer(FCadencer);
-  FResource.FField88.SetRayCastFunction(Sub_007175F0);
-  FResource.FField88.SetPerlinFXRenderer(FRender.FRenderTree.FFieldF4);
-  FResource.FField88.SetFireFXRenderer(FRender.FRenderTree.FFieldF8);
-  FResource.FField88.SetTracerFXRenderer(FRender.FRenderTree.FFieldFC);
-  FResource.FField88.SetThorFXRenderer(FRender.FRenderTree.FField100);
-  FResource.FField88.SetFountainFXRenderer(FRender.FRenderTree.FField104);
-  FResource.FField88.SetTrailFXRenderer(FRender.FRenderTree.FField108);
-  FResource.FField88.SetAtmosphereFXRenderer(FRender.FRenderTree.FField10C);
-  FResource.FField88.SetSpriteFXRenderer(FRender.FRenderTree.FField110);
-  FResource.FField88.SetAnimatedSpriteFXRenderer(FRender.FRenderTree.FField114);
-  FResource.FFieldAC := FRender.FRenderTree.FField11C;
-  FResource.FFieldB4 := FRender.FRenderTree.FGuiBaseControl;
+  PFX := FResource.FPFXCollection;
+  PFX.Cadencer := FCadencer;
+  FResource.FPFXCollection.RayCastFunction := Sub_007175F0_PFX;
+  RT := FRender.FRenderTree;
+  FResource.FPFXCollection.PerlinFXRenderer := TOSWParticleFXRenderer(RT.FPerlinFXRenderer);
+  FResource.FPFXCollection.FireFXRenderer := TOSWFireFXRenderer(FRender.FRenderTree.FFireFXRenderer);
+  FResource.FPFXCollection.TracerFXRenderer := TXTracerFXRenderer(FRender.FRenderTree.FTracerFXRenderer);
+  FResource.FPFXCollection.ThorFXRenderer := TOSWThorFXRenderer(FRender.FRenderTree.FThorFXRenderer);
+  FResource.FPFXCollection.FountainFXRenderer := TOSWFountainFXRenderer(FRender.FRenderTree.FFountainFXRenderer);
+  FResource.FPFXCollection.TrailFXRenderer := TOSWTrailFXRenderer(FRender.FRenderTree.FTrailFXRenderer);
+  FResource.FPFXCollection.AtmosphereFXRenderer :=
+    TOSWAtmosphereFXRenderer(FRender.FRenderTree.FAtmosphereFXRenderer);
+  FResource.FPFXCollection.SpriteFXRenderer := TOSWSpriteFXRenderer(FRender.FRenderTree.FSpriteFXRenderer);
+  FResource.FPFXCollection.AnimatedSpriteFXRenderer :=
+    TOSWAnimatedSpriteFXRenderer(FRender.FRenderTree.FAnimatedSpriteFXRenderer);
+  FResource.FMiniMap := TXMiniMap(FRender.FRenderTree.FMiniMap);
+  FResource.FBaseControl := TOSWImageGuiControl(FRender.FRenderTree.FGuiBaseControl);
   FNeededMap := False;
   FNeededMapFileName := '';
   FNeededGenMap := False;
@@ -660,7 +678,7 @@ begin
   FNeededGenWidth := 256;
   FNeededGenHeight := 256;
   FNeededGenNumCells := 5;
-  FNeededGenRandKey := OC3Random.Random(MaxInt);
+  FNeededGenRandKey := OC3Random.Random(MaxInt);   { @RandInt, sign-extended (cdq) }
   FNeededGenSeasonSetLibInd := 0;
   FNeededGenSeasonInd := 0;
   FNeededGenWaterInd := 0;
@@ -691,26 +709,38 @@ begin
   FGlobalMapGen := TXGlobalMapGenerator.Create;
   FGlobalMapGen.SetProject(Self);
   FPickList := TPersistentObjectList.Create;
-  FPickList.OwnsItems := False;
+  FPickList.FOwnsItems := False;
   FUseZLib := True;
   FFormatMap := 1;
   FClipCursor := False;
   FUseMultithreadedMode := True;
 end;
 
+{ the ray-cast callback 0x7175F0 is stored into two method types that differ only in parameter order/const;
+  the native register ABI is the same for all of them (Height in EDX, the Singles on the stack) }
+procedure TXProject.Sub_007175F0_PFX(const X, Z: Single; var Y: Single);
+begin
+  Sub_007175F0(Y, X, Z);
+end;
+
+procedure TXProject.Sub_007175F0_GDV(X, Z: Single; var Height: Single);
+begin
+  Sub_007175F0(Height, X, Z);
+end;
+
 constructor TXProject.Create(AOwner: TComponent; const FileName: AnsiString; Windowed: Boolean; Handle: HWND;
   Form: TForm);
 begin
   Create(AOwner);
-  FCadencer.SetEnabled(False);
-  FViewer.Sub_0057D290(Windowed);
+  FCadencer.Enabled := False;
+  FViewer.Sub_0057D290(Byte(Ord(Windowed)));
   FViewer.SetHandle(Handle);
   FViewer.SetForm(Form);
   FViewer.SetViewerMode(Ord(Windowed));
   Sub_00711178(FileName);
   FFileNameProject := FileName;
   XDMScript.Sub_00705944.Sub_00707DDC(FResource.FField148, True);
-  FCadencer.SetEnabled(True);
+  FCadencer.Enabled := True;
   FViewer.Sub_0057D2F4;
   if (CPUInfo.Sub_006079C0 < 4) or (Win32MajorVersion < 6) then
   begin
@@ -730,7 +760,7 @@ begin
   Sub_00717B14;
   FMode := pmNone;
   FViewer.SetViewerMode(0);
-  FRecordManager.Sub_005B58A4(0);
+  FRecordManager.Sub_005B58A4(nil);
   OSWCrossPlatform.Sub_0089151C(FEditManager);
   OSWCrossPlatform.Sub_0089151C(FGameManager);
   OSWCrossPlatform.Sub_0089151C(FPlayers);
@@ -761,7 +791,7 @@ end;
 procedure TXProject.Sub_00710080(Value: TXProjectMode; Refresh: Boolean);
 begin
   SetProgressPauseMode(False);
-  GetRenderTree.FFieldE8.Sub_005D8460;
+  TXGroupDataViewer(GetRenderTree.FGroupDataViewer).Sub_005D8460;
   FEditManager.Sub_0073D864;
   FGameManager.Sub_00741258;
   if FMode = pmRun then
@@ -769,7 +799,7 @@ begin
   FMode := Value;
   if Value = pmRun then
   begin
-    if FRecordManager.FField1C then
+    if FRecordManager.FMode <> 0 then
       FRecordManager.Sub_00735B64(3)
     else if FGameMapType = 2 then
       FRecordManager.Sub_00735B64(1)
@@ -780,29 +810,29 @@ begin
     FRecordManager.Sub_00735B64(0);
   if FMode = pmRun then
   begin
-    GetSoundVolumes.Slot38(False);
+    GetSoundVolumes.SetVisible(False);   { VMT +38 }
     FEditManager.Sub_0073DA98;
     FGameManager.Sub_007422D0;
   end
   else
   begin
-    GetSoundVolumes.Slot38(True);
+    GetSoundVolumes.SetVisible(True);    { VMT +38 }
     FGameManager.Sub_007422CC;
     FEditManager.Sub_0073DAB8;
   end;
   if FMode <> pmNone then
   begin
     FCadencer.Sub_0050ABAC(FPlayers);
-    GetTriggerManager.SetEnabled(True);
+    GetTriggerManager.Enabled := True;
     GetCameraTrackList.SetEnable(True);
-    GetAIRegionManager.FField30 := True;
+    GetAIRegionManager.FEnabled := True;
   end
   else
   begin
     FCadencer.Sub_0050ABEC(FPlayers);
-    GetTriggerManager.SetEnabled(False);
+    GetTriggerManager.Enabled := False;
     GetCameraTrackList.SetEnable(False);
-    GetAIRegionManager.FField30 := False;
+    GetAIRegionManager.FEnabled := False;
   end;
   if FMode = pmRun then
   begin
@@ -826,8 +856,8 @@ begin
   X := FMap.FWidth;
   Y := FMap.FHeight;
   SetMode(pmNone);
-  if OSWApplicationFileIO.Var_008F4D44 <> nil then
-    OSWApplicationFileIO.Var_008F4D44.Sub_004C3960;
+  if OSWApplicationFileIO.vAFIO <> nil then
+    OSWApplicationFileIO.vAFIO.Sub_004C3960;
   Sub_00711178(FFileNameProject);
   XDMScript.Sub_00705944.Sub_00706A80(FResource.FField148);
   Sub_007160B8(X, Y, 0, 0);
@@ -859,7 +889,7 @@ begin
   else if FMode = pmRun then
     FGameManager.Sub_00740AB8(Sender, DeltaTime, NewTime);
   GetAmbientSound.Sub_0083632C(Sender, DeltaTime, NewTime);
-  FMap.FWater.Sub_00851FD0(Sender, DeltaTime, NewTime);
+  FMap.FWaterManager.Sub_00851FD0(Sender, DeltaTime, NewTime);
   FSoundManager.Sub_00835528(D, N);
   if B then
     OSWScreen.Sub_0057A978(FCursorPos.X, FCursorPos.Y)
@@ -938,8 +968,8 @@ begin
       FProjectBuildVersion := N.Sub_00896BAC('BuildVersion', FProjectBuildVersion);
       if G_008FA504 = '0.0' then
         G_008FA504 := FProjectBuildVersion;
-      FRecordManager.FFieldA4 := FProjectBuildVersion;
-      FCadencer.FField44 := N.Sub_00896A8C('FrameSleepTime', -1);
+      FRecordManager.FField0159 := FProjectBuildVersion;
+      FCadencer.SleepLength := N.Sub_00896A8C('FrameSleepTime', -1);
       FSaveToGameRoot := N.Sub_008967B4('SaveToGameRoot', False);
       if N.Sub_00895F6C(S, 'ProjectName') then
         FProjectName := S;
@@ -976,24 +1006,24 @@ begin
     FGameManager.Sub_00742054(Node.Sub_008959F8('GameManager'));
     RT := FRender.FRenderTree;
     RT.SetHDRType(XRenderer.Sub_005DA9FC(Node.Sub_00896BAC('HDRType', '')));
-    RT.FField160 := Node.Sub_008967B4('DOFEnable', True);
-    RT.FField161 := Node.Sub_008967B4('SSAOEnable', False);
-    RT.FField162 := Node.Sub_008967B4('FXAAEnable', False);
+    RT.FDOFEnable := Node.Sub_008967B4('DOFEnable', True);
+    RT.FSSAOEnable := Node.Sub_008967B4('SSAOEnable', False);
+    RT.FFXAAEnable := Node.Sub_008967B4('FXAAEnable', False);
     SetAntiAliasing(TOSWAntiAliasing(OSWSerializer.Sub_00895358(cAntiAliasingNames, Node.Sub_00896BAC('AntiAliasing', ''), 0)));
     FViewer.SetVSyncMode(OSWSerializer.Sub_00895358(cVSyncModeNames, Node.Sub_00896BAC('VSyncMode', ''), 1));
     FViewer.SetTextureFilteringQuality(OSWSerializer.Sub_00895358(cTextureFilteringNames,
       Node.Sub_00896BAC('TextureFilteringQuality', ''), 0));
     DDS.Sub_0088D8E8(Node.Sub_00896A8C('DDSDetailLevel', DDS.Sub_0088D8F0));
-    FMap.FWater.Sub_00851D04(OSWSerializer.Sub_00895358(cWaterReflectionNames, Node.Sub_00896BAC('WaterReflection', ''),
-      FMap.FWater.FField04));
-    RT.FField0C4.SetShadowMapResolution(Node.Sub_00896A8C('ShadowMap', $400));
+    FMap.FWaterManager.Sub_00851D04(OSWSerializer.Sub_00895358(cWaterReflectionNames, Node.Sub_00896BAC('WaterReflection', ''),
+      FMap.FWaterManager.FField04));
+    RT.FShadowMap.SetShadowMapResolution(Node.Sub_00896A8C('ShadowMap', $400));
     RT.SetShadowEnable(Node.Sub_008967B4('ShadowMapEnabled', True));
-    RT.FField144.FField104 := Node.Sub_008967B4('HorizonRenderEnabled', False);
-    RT.FField0C4.FField190.SetShaderLevel(XLightShader.Sub_00858A40(Node.Sub_00896BAC('ShaderType', '')));
-    GetRenderTree.FTerrain.FGuiBaseControl.FField180 := Node.Sub_008967B4('CoverEnabled', False);
-    GetRenderTree.FTerrain.FGuiBaseControl.FField181 := Node.Sub_008967B4('CoverPPLEnabled', False);
-    GetRenderTree.FTerrain.FGuiBaseControl.FField184 := Node.Sub_008967B4('SelfShadowingTerrain', False);
-    FResource.FField88.FField18 := Node.Sub_008967B4('PFX', True);
+    RT.FHorizonRender.FEnabled := Node.Sub_008967B4('HorizonRenderEnabled', False);
+    RT.FShadowMap.FLightShader.SetShaderLevel(XLightShader.Sub_00858A40(Node.Sub_00896BAC('ShaderType', '')));
+    GetRenderTree.FTerrain.FCC.FFlag180 := Node.Sub_008967B4('CoverEnabled', False);
+    GetRenderTree.FTerrain.FCC.FFlag181 := Node.Sub_008967B4('CoverPPLEnabled', False);
+    GetRenderTree.FTerrain.FCC.FFlag184 := Node.Sub_008967B4('SelfShadowingTerrain', False);
+    FResource.FPFXCollection.Enabled := Node.Sub_008967B4('PFX', True);
     if FSoundManager.GetActiveManager <> nil then
     begin
       FSoundManager.GetActiveManager.Sub_005157E4(Node.Sub_00896B1C('Sound.svgMusic', 1));
@@ -1018,23 +1048,23 @@ begin
     Node.Sub_008970B0('ScreenResolution.Frequency', FViewer.FField30.FField0E4);
     FGameManager.Sub_0074206C(Node.Sub_00895430('GameManager'));
     RT := FRender.FRenderTree;
-    Node.Sub_008971C4('HDRType', XRenderer.Sub_005DA9DC(RT.FField14D));
-    Node.Sub_00896E90('DOFEnable', RT.FField160);
-    Node.Sub_00896E90('SSAOEnable', RT.FField161);
-    Node.Sub_00896E90('FXAAEnable', RT.FField162);
+    Node.Sub_008971C4('HDRType', XRenderer.Sub_005DA9DC(RT.FHDRType));
+    Node.Sub_00896E90('DOFEnable', RT.FDOFEnable);
+    Node.Sub_00896E90('SSAOEnable', RT.FSSAOEnable);
+    Node.Sub_00896E90('FXAAEnable', RT.FFXAAEnable);
     Node.Sub_008971C4('AntiAliasing', cAntiAliasingNames[Ord(GetAntiAliasing)]);
     Node.Sub_008971C4('VSyncMode', cVSyncModeNames[Ord(FViewer.GetVSyncMode)]);
     Node.Sub_008971C4('TextureFilteringQuality', cTextureFilteringNames[Ord(FViewer.GetTextureFilteringQuality)]);
     Node.Sub_008970B0('DDSDetailLevel', DDS.Sub_0088D8F0);
-    Node.Sub_008971C4('WaterReflection', cWaterReflectionNames[FMap.FWater.FField04]);
-    Node.Sub_008970B0('ShadowMap', RT.FField0C4.GetShadowMapResolution);
-    Node.Sub_00896E90('ShadowMapEnabled', RT.FField0D3);
-    Node.Sub_00896E90('HorizonRenderEnabled', RT.FField144.FField104);
-    Node.Sub_008971C4('ShaderType', XLightShader.Sub_00858A24(RT.FField0C4.FField190.FField80));
-    Node.Sub_00896E90('CoverEnabled', GetRenderTree.FTerrain.FGuiBaseControl.FField180);
-    Node.Sub_00896E90('CoverPPLEnabled', GetRenderTree.FTerrain.FGuiBaseControl.FField181);
-    Node.Sub_00896E90('SelfShadowingTerrain', GetRenderTree.FTerrain.FGuiBaseControl.FField184);
-    Node.Sub_00896E90('PFX', FResource.FField88.FField18);
+    Node.Sub_008971C4('WaterReflection', cWaterReflectionNames[FMap.FWaterManager.FField04]);
+    Node.Sub_008970B0('ShadowMap', RT.FShadowMap.GetShadowMapResolution);
+    Node.Sub_00896E90('ShadowMapEnabled', RT.FShadowEnable);
+    Node.Sub_00896E90('HorizonRenderEnabled', RT.FHorizonRender.FEnabled);
+    Node.Sub_008971C4('ShaderType', XLightShader.Sub_00858A24(RT.FShadowMap.FLightShader.FShaderLevel));
+    Node.Sub_00896E90('CoverEnabled', GetRenderTree.FTerrain.FCC.FFlag180);
+    Node.Sub_00896E90('CoverPPLEnabled', GetRenderTree.FTerrain.FCC.FFlag181);
+    Node.Sub_00896E90('SelfShadowingTerrain', GetRenderTree.FTerrain.FCC.FFlag184);
+    Node.Sub_00896E90('PFX', FResource.FPFXCollection.Enabled);
     if FSoundManager.GetActiveManager <> nil then
     begin
       Node.Sub_0089713C('Sound.svgMusic', FSoundManager.GetActiveManager.Sub_0051577C);
@@ -1042,7 +1072,7 @@ begin
       Node.Sub_0089713C('Sound.svgSFX', FSoundManager.GetActiveManager.Sub_00515788);
       Node.Sub_0089713C('Sound.svgVoice', FSoundManager.GetActiveManager.Sub_00515794);
       Node.Sub_0089713C('Sound.svgInterface', FSoundManager.GetActiveManager.Sub_00515720);
-      Node.Sub_0089713C('Sound.Master', FSoundManager.GetActiveManager.FField08);
+      Node.Sub_0089713C('Sound.Master', FSoundManager.GetActiveManager.FMasterVolume);
     end;
     Node.Sub_00896E90('UseMultithreadedMode', FUseMultithreadedMode);
   end;
@@ -1059,13 +1089,13 @@ begin
   if ValueReader.Sub_008469A4(FileName) then
   begin
     Sub_00717B14;
-    FMap.FField04.Sub_007D74F4;
-    GetRenderTree.FField13C.Sub_0076AF78;
-    GetRenderTree.FField13C.Sub_0076AF20(100);
-    S := FResource.FField108.Sub_005DCBEC(FMap.FField60);
-    GetRenderTree.FField13C.Slot170(S);
-    GetRenderTree.FField13C.Sub_00769E24;
-    if GetRenderTree.FField5C.FField50 <> nil then
+    FMap.FWorld.Sub_007D74F4;
+    TXProgressBar(GetRenderTree.FProgressBar).Sub_0076AF78;
+    TXProgressBar(GetRenderTree.FProgressBar).Sub_0076AF20(100);
+    TXProgressBarCollection(FResource.FProgressBarCollection).Sub_005DCBEC(FMap.FField0742, S);
+    TXProgressBar(GetRenderTree.FProgressBar).Sub_005A90AC(S)   { VMT +170 };
+    TXProgressBar(GetRenderTree.FProgressBar).Sub_00769E24;
+    if GetRenderTree.FScene.FCurrentBuffer <> nil then
     begin
       FViewer.Sub_0057D060;
       Sub_00718044;
@@ -1080,9 +1110,9 @@ begin
       Sub_00712448(Stream);
       FFileNameGameMap := FileName;
     finally
-      GetRenderTree.FField13C.Sub_00769E90;
+      TXProgressBar(GetRenderTree.FProgressBar).Sub_00769E90;
       Stream.Free;
-      FMap.FField04.Sub_007D750C;
+      FMap.FWorld.Sub_007D750C;
       Sub_00717B2C;
     end;
   end;
@@ -1105,7 +1135,7 @@ begin
     ValueReader.Sub_00846A88(Stream, FFileGameMapVersion);
     I := $20;
     Stream.Write(I, 4);
-    Stream.Write(FMap.FField64, $20);
+    Stream.Write(FMap.FUniqueID, $20);
     FPlayers.Sub_00790AF0;
     ValueReader.Sub_00846A88(Stream, 'GameMapSnapShotBegin');
     if FSnapShotBitmap.Empty then
@@ -1146,10 +1176,10 @@ begin
     ValueReader.Sub_00846A88(Stream, 'EnvironmentEnd');
     FPlayers.Sub_00790320(Stream);
     if FGameManager.FField108 <> nil then
-      ValueReader.Sub_00846A88(Stream, FGameManager.FField108.FName)
+      ValueReader.Sub_00846A88(Stream, TXPlayer(FGameManager.FPlayer).FName)
     else
     begin
-      P := FPlayers.Sub_007907EC(0);
+      P := FPlayers.Sub_007907EC('');
       if P <> nil then
         ValueReader.Sub_00846A88(Stream, TXPlayer(P).FName)
       else
@@ -1178,7 +1208,7 @@ begin
     ValueReader.Sub_00846A88(Stream, FFileGameMapVersion);
     I := $20;
     Stream.Write(I, 4);
-    Stream.Write(FMap.FField64, $20);
+    Stream.Write(FMap.FUniqueID, $20);
     FPlayers.Sub_00790AF0;
     ValueReader.Sub_00846A88(Stream, 'GameMapSnapShotBegin');
     if FSnapShotBitmap.Empty then
@@ -1240,10 +1270,10 @@ begin
       Stream.Write(FNeededGenBorder, 1);
       ValueReader.Sub_00846A88(Stream, FNeededGenPostGenerationState);
       if FGameManager.FField108 <> nil then
-        ValueReader.Sub_00846A88(Stream, FGameManager.FField108.FName)
+        ValueReader.Sub_00846A88(Stream, TXPlayer(FGameManager.FPlayer).FName)
       else
       begin
-        P := FPlayers.Sub_007907EC(0);
+        P := FPlayers.Sub_007907EC('');
         if P <> nil then
           ValueReader.Sub_00846A88(Stream, TXPlayer(P).FName)
         else
@@ -1259,14 +1289,14 @@ begin
       GetEnvironment.Sub_0059E890(Stream);
       ValueReader.Sub_00846A88(Stream, 'EnvironmentEnd');
       if RecordKind = 2 then
-        FPlayers.Sub_007905F0(Stream, False)
+        FPlayers.Sub_007905F0(Stream, 0)
       else
         FPlayers.Sub_00790320(Stream);
       if FGameManager.FField108 <> nil then
-        ValueReader.Sub_00846A88(Stream, FGameManager.FField108.FName)
+        ValueReader.Sub_00846A88(Stream, TXPlayer(FGameManager.FPlayer).FName)
       else
       begin
-        P := FPlayers.Sub_007907EC(0);
+        P := FPlayers.Sub_007907EC('');
         if P <> nil then
           ValueReader.Sub_00846A88(Stream, TXPlayer(P).FName)
         else
@@ -1290,7 +1320,7 @@ begin
     try
       if HideGui then
         GetGuiBaseControl.SetVisible(False);
-      FViewer.GetBuffer.Sub_004D24D8(False);
+      FViewer.GetBuffer.Sub_004D24D8(nil);
       Shot := FViewer.GetBuffer.Sub_004D15B8;
       FSnapShotBitmap.Width := 256;
       FSnapShotBitmap.Height := 192;
@@ -1312,9 +1342,9 @@ begin
   begin
     FResource.FField50.SetDefaultIndex(FNeededGenSeasonSetLibInd);
     FMap.SetSeasonSet(FResource.FField50.GetDefaultSet);
-    FMap.FField18.SetDefaultIndex(FNeededGenSeasonInd);
+    FMap.FSeasonSet.SetDefaultIndex(FNeededGenSeasonInd);
     Sub_007130A0(FNeededGenMapFile, FNeededGenZone, FNeededGenPreset, FNeededGenWidth,
-      FNeededGenHeight, FNeededGenNumCells, FNeededGenRandKey, FMap.FField18, FNeededGenWaterInd,
+      FNeededGenHeight, FNeededGenNumCells, FNeededGenRandKey, FMap.FSeasonSet, FNeededGenWaterInd,
       FNeededGenMapInfoFile, FNeededGenTrigFile, FNeededGenSndVolFile, FNeededGenAmbSndFile,
       FNeededGenInitMachineFile, FNeededGenInitMachineState, FNeededGenGuiFile, FNeededGenGuiState,
       FNeededGenLightName, FNeededGenCastleTypeName, FNeededGenBorder, FNeededGenPostGenerationState, FromLoad);
@@ -1331,14 +1361,16 @@ var
   OldMode: TXProjectMode;
   Reset: Boolean;
   S: AnsiString;
-  Lock: TObject;
+  Lock: TOSWContext;
   Zones: TXClimaticZonesCollection;
-  Params: TXMapGenParams;
-  Player: TXPlayer;
+  Params: TXGlobalParams;
   X: TOSWParserEx;
-  I: Integer;
-  Times: TOSWProgressTimes;
+  I, J, Total, Count: Integer;
+  Times: TProgressTimes;
   B: Boolean;
+  rci: TRenderContextInfo;
+  HF: TXHeightField;
+  Samples: TOSWSoundSamples;
 begin
   FNeededGenMap := False;
   Sub_00717B7C;
@@ -1347,34 +1379,34 @@ begin
   if OldMode = pmRun then
     FGameManager.GetGuiBaseControl.Sub_0076CAC4;
   FMode := pmNone;
-  FResource.FField88.Sub_00760CB8;
+  FResource.FPFXCollection.Sub_00760CB8;
   Reset := not FromLoad;
   if Reset then
     FGameMapType := 0;
-  GetRenderTree.FFieldE8.Sub_005D8460;
-  GetRenderTree.FFieldEC.Sub_005D9E14;
-  GetAIRegionManager.FField34.Clear;
+  TXGroupDataViewer(GetRenderTree.FGroupDataViewer).Sub_005D8460;
+  TXHighlightRender(GetRenderTree.FHighlightRender).Sub_005D9E14;
+  GetAIRegionManager.FAIRegions.Clear;
   FGameManager.SetPlayer(nil);
   FGameManager.Sub_00741258;
   FEditManager.Sub_0073D864;
-  FMap.FField04.Sub_007D74F4;
+  FMap.FWorld.Sub_007D74F4;
   FPlayers.Sub_0078FFB0;
-  FMap.FField04.Sub_007D750C;
+  FMap.FWorld.Sub_007D750C;
   GetRaces.Sub_005733F0;
-  FMap.SetSeasonSet(SeasonSet);
-  GetRenderTree.FField150.Sub_007790E4(Border);
-  GetRenderTree.FField150.SetVisible(Border);
+  FMap.SetSeasonSet(TXSeasonSet(SeasonSet));
+  GetRenderTree.FTerrainBorders.Sub_007790E4(Border);
+  GetRenderTree.FTerrainBorders.SetVisible(Border);   { VMT +38 }
   FMap.Sub_00739B6C(Width, Height, 0);
-  FRender.FRenderTree.FEnvironment.FFieldAC.Sub_0058DD30;
-  GetRenderTree.FField13C.Sub_0076AF78;
-  GetRenderTree.FField13C.Sub_0076AF20(65);
-  GetRenderTree.FField13C.Sub_0076AF20(25);
-  GetRenderTree.FField13C.Sub_0076AF20(5);
-  GetRenderTree.FField13C.Sub_0076AF20(5);
-  S := FResource.FField108.Sub_005DCBEC(FMap.FField5C);
-  GetRenderTree.FField13C.Slot170(S);
-  GetRenderTree.FField13C.Sub_00769E24;
-  if GetRenderTree.FField5C.FField50 <> nil then
+  TXEnvironment(FRender.FRenderTree.FEnvironment).FSkyDome.Sub_0058DD30;
+  TXProgressBar(GetRenderTree.FProgressBar).Sub_0076AF78;
+  TXProgressBar(GetRenderTree.FProgressBar).Sub_0076AF20(65);
+  TXProgressBar(GetRenderTree.FProgressBar).Sub_0076AF20(25);
+  TXProgressBar(GetRenderTree.FProgressBar).Sub_0076AF20(5);
+  TXProgressBar(GetRenderTree.FProgressBar).Sub_0076AF20(5);
+  TXProgressBarCollection(FResource.FProgressBarCollection).Sub_005DCBEC(FMap.FField0430, S);
+  TXProgressBar(GetRenderTree.FProgressBar).Sub_005A90AC(S);   { VMT +170 }
+  TXProgressBar(GetRenderTree.FProgressBar).Sub_00769E24;
+  if GetRenderTree.FScene.FCurrentBuffer <> nil then
   begin
     FViewer.Sub_0057D060;
     Sub_00718044;
@@ -1384,7 +1416,7 @@ begin
   FNeededMap := False;
   FNeededMapFileName := '';
   FNeededNewMap := False;
-  FWallConstructor.FField30.Clear;
+  FWallConstructor.FCastles.Clear;
   FFileNameGameMap := '';
   FFileGameMapVersion := Format(cMapHeaderFormat, ['0.0', G_008FA504, 1]);
   if Reset then
@@ -1394,124 +1426,262 @@ begin
     FRecordManager.Sub_00735B6C;
   FFileNameGameMap := MapFile;
   Lock := nil;
-  if GetScene.FField50 <> nil then
+  if GetScene.FCurrentBuffer <> nil then
   begin
-    if OSWContext.Sub_004BFA1C = 0 then
-      Lock := GetScene.FField50.FField20;
+    if OSWContext.Sub_004BFA1C = nil then
+      Lock := GetScene.FCurrentBuffer.FRenderingContext;
     if Lock <> nil then
-      OSWContext.Sub_004C0464(Lock);
+      Lock.Sub_004C0464;
   end;
-  GetSpacePartition.Sub_00828630;
-  GetSpacePartition.Sub_00828450;
-  GetSpacePartition.Slot78;
-  FResource.FField68.FField1C.Sub_008710C8;
-  FResource.FField78.Sub_0086224C;
-  GetTerrain.FFieldCC.Sub_008185E8;
-  FResource.FField20.Sub_00544A54;
-  FResource.FField160.Sub_008710C8;
-  FResource.FField5C.FField1C.Sub_008710C8;
-  FResource.FField98.Sub_00871848;
-  FResource.FFieldA0.Sub_005682C0;
-  FResource.FFieldA0.Sub_005682EC;
+  GetSpacePartition.ClearGameObjects;
+  GetSpacePartition.ResetAdded;
+  GetSpacePartition.Sub_004C9A64;   { VMT +78 }
+  FResource.FButtonCollection.FMaterialLibrary.Sub_008710C8;
+  FResource.FSoundLibraryCollection.Sub_0086224C;
+  GetTerrain.FCC.Sub_008185E8;
+  FResource.FTileBlockLibrary.Sub_00544A54;
+  FResource.FPFXMaterialLibrary.Sub_008710C8;
+  FResource.FDecalCollection.MaterialLibraryInterface.Sub_008710C8;
+  FResource.FMaterialLibraryInterfaceCollection.Sub_00871848;
+  FResource.FLODActorLibrary.Sub_005682C0;
+  FResource.FLODActorLibrary.Sub_005682EC;
   if Lock <> nil then
-    OSWContext.Sub_004C04C8(Lock);
+    Lock.Sub_004C04C8;
   { generator parameters }
   FMapGen.FOnProgress := Sub_00717534;
-  Zones := FMapGen.FField48;
+  Zones := FMapGen.FMapCoverCollection;
   Zones.SetCurrentIndex(Zones.Sub_00731414(Zone));
-  Zones.Sub_007313E8.FField1C.SetCurrentName(Preset);
-  if FMapGen.FField04.FField1C <> NumCells then
+  Zones.Sub_007313E8.FTerrainLocalPresetList.SetCurrentName(Preset);
+  if FMapGen.FGlobalParams.FCellsResolution <> NumCells then
   begin
-    FMapGen.FField04.FField1C := NumCells;
+    FMapGen.FGlobalParams.FCellsResolution := NumCells;
     FMapGen.Sub_0071DA24;
     FMapGen.Sub_0071DCC4;
   end;
-  FMapGen.FField5C.FFieldB0 := CastleTypeName;
-  FMapGen.FField04.FField4C := CastleTypeName <> '';
-  FMapGen.FField18 := RandKey;
+  FMapGen.FCastleGenerator.FCastleTypeName := CastleTypeName;
+  if CastleTypeName = '' then
+    FMapGen.FGlobalParams.FIsAddCastles := False
+  else
+    FMapGen.FGlobalParams.FIsAddCastles := True;
+  FMapGen.FSeed := RandKey;
   FMapGen.Sub_007215EC;
   FMapGen.Sub_00721850(LightName, False);
-  Params := FMapGen.FField04;
-  if FPlayers.Sub_0078F90C(Params.FField34) <> nil then
+  Params := FMapGen.FGlobalParams;
+  if FPlayers.Sub_0078F90C(Params.FPatternPlayerName) <> nil then
   begin
-    FPlayers.Sub_0078F90C(Params.FField34).Sub_0078E444(0);
-    FPlayers.Sub_0078F90C(Params.FField34).Sub_0078E320(GetRaces.Sub_00572DF0(Params.FField38));
+    FPlayers.Sub_0078F90C(Params.FPatternPlayerName).Sub_0078E444(0);
+    FPlayers.Sub_0078F90C(Params.FPatternPlayerName).Sub_0078E320(GetRaces.Sub_00572DF0(Params.FPatternPlayerRace));
   end;
-  FMap.FField28.Sub_00851C5C(WaterInd);
+  FMap.FWaterManager.Sub_00851C5C(WaterInd);
   if (MapInfoFile <> '') and OSWApplicationFileIO.Sub_004C3618(MapInfoFile) then
   begin
     X := TOSWParserEx.Create;
     X.Sub_008990CC(MapInfoFile);
     if X.Sub_008990A4(0) <> nil then
-      FMap.FField88.Sub_00898270(X.Sub_008990A4(0), False);
+      TOSWParserStruct(FMap.FParserSelectMap).Sub_00898270(X.Sub_008990A4(0), False);
     X.Free;
   end;
   if (TrigFile <> '') and OSWApplicationFileIO.Sub_004C3618(TrigFile) then
     FMap.FTriggerManager.Sub_00861330(TrigFile);
   if (SndVolFile <> '') and OSWApplicationFileIO.Sub_004C3618(SndVolFile) then
-    FMap.GetSoundVolumes.Sub_00834A90(SndVolFile);
+    TXSoundVolumes(FMap.Sub_00739C28).Sub_00834A90(SndVolFile);
   if (AmbSndFile <> '') and OSWApplicationFileIO.Sub_004C3618(AmbSndFile) then
   begin
     X := TOSWParserEx.Create;
     X.Sub_008990CC(AmbSndFile);
     if X.Sub_008990A4(0) <> nil then
-      FMap.FAmbientSound.Sub_008363F4(X.Sub_008990A4(0));
+      FMap.FField0105.Sub_008363F4(X.Sub_008990A4(0));
     X.Free;
   end;
   if (InitMachineFile <> '') and OSWApplicationFileIO.Sub_004C3618(InitMachineFile) then
-    FMap.FField58.Sub_00862854(InitMachineFile);
-  FMap.FField44 := InitMachineState;
+    FMap.FStateMachine.Sub_00862854(InitMachineFile);
+  FMap.FInitState := InitMachineState;
   if (GuiFile <> '') and OSWApplicationFileIO.Sub_004C3618(GuiFile) then
-    FMap.GetBaseControl.Sub_0076EBE8(GuiFile);
-  GetGuiBaseControl.FField2C0.Sub_00863A64;
-  FMap.FField58.Sub_00863A64;
-  FPlayers.FField44.FField0C.Sub_00863A64;
+    TXBaseControl(FMap.Sub_00739C44).Sub_0076EBE8(GuiFile);
+  GetGuiBaseControl.FStateMachine.Sub_00863A64;
+  FMap.FStateMachine.Sub_00863A64;
+  TXScenarioList(FPlayers.FScenarios).FStateMachine.Sub_00863A64;
   for I := FPlayers.Sub_0078FFF4 - 1 downto 0 do
   begin
-    FPlayers.Sub_0078F8E4(I).FField24.Sub_00863A64;
-    FPlayers.Sub_0078F8E4(I).FField28.Sub_00863A64;
+    FPlayers.Sub_0078F8E4(I).FStateMachine.Sub_00863A64;
+    FPlayers.Sub_0078F8E4(I).FGroupStateMachine.Sub_00863A64;
   end;
   if PostGenerationState <> '' then
-    FMap.FField58.Sub_008638E0(PostGenerationState);
+    FMap.FStateMachine.Sub_008638E0(PostGenerationState);
   if GuiState <> '' then
-    FMap.GetBaseControl.FField2C0.Sub_008638E0(GuiState);
-  { $00713876..$00713B6C: terrain lighting precompute with progress and terrain borders (when a scene exists) }
-  { PORT: body pending for $00713876..$00713B6C (shared shape with $007153xx of Sub_00714940) }
-  GetRenderTree.FScene.Sub_004CFEDC;
+    TXBaseControl(FMap.Sub_00739C44).FStateMachine.Sub_008638E0(GuiState);
+  { 0x713876: terrain lighting precompute (and terrain borders) with a render context built like the scene's }
+  Lock := nil;
+  if GetScene.FCurrentBuffer <> nil then
+  begin
+    if OSWContext.Sub_004BFA1C = nil then
+      Lock := GetScene.FCurrentBuffer.FRenderingContext;
+    if Lock <> nil then
+      Lock.Sub_004C0464;
+    FillChar(rci, SizeOf(rci), 0);
+    rci.scene := GetScene;
+    rci.objectsSorting := GetScene.FObjectsSorting;
+    rci.visibilityCulling := GetScene.FVisibilityCulling;
+    rci.bufferFaceCull := GetScene.FCurrentBuffer.FFaceCulling;
+    rci.drawState := dsRendering;
+    rci.sceneAmbientColor := GetScene.FCurrentBuffer.FAmbientColor.FColor;
+    rci.cameraPosition := GetCamera.Sub_004CA428;
+    rci.cameraDirection := GetCamera.Sub_004CA360;
+    rci.rcci.origin := rci.cameraPosition;
+    rci.rcci.clippingDirection := rci.cameraDirection;
+    rci.rcci.viewPortRadius := 1.0;
+    rci.rcci.farClippingDistance := GetCamera.FDepthOfView + GetCamera.FFocalLength;
+    rci.viewPortSize.cx := GetScene.FCurrentBuffer.FViewPort.Width;
+    rci.viewPortSize.cy := GetScene.FCurrentBuffer.FViewPort.Height;
+    rci.renderDPI := 96;
+    rci.modelViewMatrix := @GetScene.FCurrentBuffer.FModelViewMatrix;
+    rci.GLStates := GetScene.FCurrentBuffer.FGLStates;
+    rci.proxySubObject := False;
+    rci.ignoreMaterials := True;
+    GetTerrain.FCC.Sub_0081805C;
+    Total := GetTerrain.FCC.FColumns * GetTerrain.FCC.FRows;
+    Count := 0;
+    for I := GetTerrain.FCC.FColumns - 1 downto 0 do
+      for J := GetTerrain.FCC.FRows - 1 downto 0 do
+      begin
+        HF := GetTerrain.FCC;
+        HF.Sub_008177F0(I, J);
+        Inc(Count);
+        if TXProgressBar(GetRenderTree.FProgressBar).Sub_00769D0C(2, OSWGeometry.Sub_004A6A5C(Count / Total * 100.0)) and
+          (GetRenderTree.FScene.FCurrentBuffer <> nil) then
+        begin
+          FViewer.Sub_0057D060;
+          Sub_00718044;
+        end;
+      end;
+    { the context stays activated here (released after the preload below) }
+    if GetTerrain.FE8.FEnabled and GetTerrain.FE8.FVisible then
+      GetTerrain.FE8.Sub_007829A4(rci);
+  end;
   try
+    GetRenderTree.FScene.Sub_004CFEDC;
     GetRenderTree.FScene.Sub_004CFEF4;
     Sub_00710080(OldMode, False);
   finally
     GetRenderTree.FScene.Sub_004CFEF8;
     GetRenderTree.FScene.Sub_004CFEE0;
   end;
-  { $00713BE1..$0071407E: LOD actors, materials, lens flares and sound samples preloaded with progress }
-  { PORT: body pending for $00713BE1..$0071407E }
-  if GetScene.FField50 = nil then
-    GetRenderTree.FField11C.Sub_00773848
+  { 0x713BE1: LOD actors, materials, lens flares and sound samples preloaded with progress }
+  if GetScene.FCurrentBuffer <> nil then
+  begin
+    try
+      Total := FResource.FMaterialLibraryInterfaceCollection.Count;
+      for I := 0 to FResource.FLODActorLibrary.Count - 1 do
+      begin
+        if FResource.FLODActorLibrary.Sub_00567E34(I).FHoldRequested then
+          FResource.FLODActorLibrary.Sub_00567E34(I).LODActorLoaded := True;
+        if FResource.FLODActorLibrary.Sub_00567E34(I).LODActorLoaded then
+          Inc(Total);
+      end;
+      Count := 0;
+      for I := 0 to FResource.FLODActorLibrary.Count - 1 do
+        if FResource.FLODActorLibrary.Sub_00567E34(I).LODActorLoaded then
+        begin
+          FResource.FLODActorLibrary.Sub_00567E34(I).FLODActor.Sub_00565BB0(rci);
+          Inc(Count);
+          if TXProgressBar(GetRenderTree.FProgressBar).Sub_00769D0C(1, OSWGeometry.Sub_004A6A5C(Count / Total * 100.0))
+            and (GetRenderTree.FScene.FCurrentBuffer <> nil) then
+          begin
+            FViewer.Sub_0057D060;
+            Sub_00718044;
+          end;
+        end;
+      FResource.FDecalCollection.MaterialLibraryInterface.Sub_00871118;
+      FResource.FPFXMaterialLibrary.Sub_00871118;
+      for I := 0 to FResource.FMaterialLibraryInterfaceCollection.Count - 1 do
+      begin
+        Inc(Count);
+        FResource.FMaterialLibraryInterfaceCollection.Sub_008714CC(I).FMaterialLibraryInterface.Sub_00871118;
+        if TXProgressBar(GetRenderTree.FProgressBar).Sub_00769D0C(1, OSWGeometry.Sub_004A6A5C(Count / Total * 100.0))
+          and (GetRenderTree.FScene.FCurrentBuffer <> nil) then
+        begin
+          FViewer.Sub_0057D060;
+          Sub_00718044;
+        end;
+      end;
+      if GetEnvironment.GetLensFlareTextured then
+        GetEnvironment.FTexturedLensFlare.Sub_00584398;
+      GetEnvironment.FMoon.Sub_00584398;
+      if TXProgressBar(GetRenderTree.FProgressBar).Sub_00769D0C(1, 100) and
+        (GetRenderTree.FScene.FCurrentBuffer <> nil) then
+      begin
+        FViewer.Sub_0057D060;
+        Sub_00718044;
+      end;
+    finally
+    end;
+    if TXProgressBar(GetRenderTree.FProgressBar).Sub_00769D0C(2, 100) and
+      (GetRenderTree.FScene.FCurrentBuffer <> nil) then
+    begin
+      FViewer.Sub_0057D060;
+      Sub_00718044;
+    end;
+    Total := 0;
+    for I := FResource.FSoundLibraryCollection.Count - 1 downto 0 do
+    begin
+      Samples := FResource.FSoundLibraryCollection.Sub_00861F00(I).FSoundLibrary.Samples;
+      for J := Samples.Count - 1 downto 0 do
+        if Samples.Sub_00514CE0(J).FRequested then
+          Inc(Total);
+    end;
+    Count := 0;
+    for I := FResource.FSoundLibraryCollection.Count - 1 downto 0 do
+    begin
+      Samples := FResource.FSoundLibraryCollection.Sub_00861F00(I).FSoundLibrary.Samples;
+      for J := Samples.Count - 1 downto 0 do
+      begin
+        Samples.Sub_00514CE0(J).Loaded := Samples.Sub_00514CE0(J).FRequested;
+        if Samples.Sub_00514CE0(J).FRequested then
+        begin
+          Inc(Count);
+          if TXProgressBar(GetRenderTree.FProgressBar).Sub_00769D0C(3, OSWGeometry.Sub_004A6A5C(Count / Total * 100.0))
+            and (GetRenderTree.FScene.FCurrentBuffer <> nil) then
+          begin
+            FViewer.Sub_0057D060;
+            Sub_00718044;
+          end;
+        end;
+      end;
+    end;
+    if TXProgressBar(GetRenderTree.FProgressBar).Sub_00769D0C(3, 100) and
+      (GetRenderTree.FScene.FCurrentBuffer <> nil) then
+    begin
+      FViewer.Sub_0057D060;
+      Sub_00718044;
+    end;
+  end;
+  if Lock <> nil then
+    Lock.Sub_004C04C8;
+  if GetScene.FCurrentBuffer = nil then
+    TXMiniMap(GetRenderTree.FMiniMap).Sub_00773848
   else
   begin
     FViewer.Sub_0057D060;
     Sub_00718044;
-    Times.DeltaTime := XRenderer.G_008FC428^;
-    Times.NewTime := FNewTime;
-    GetRenderTree.FFieldB8.Slot30(Times);
-    GetRenderTree.FField11C.FField190 := False;
-    GetRenderTree.FField11C.Slot30(Times);
+    Times.deltaTime := cXMathEpsilon;
+    Times.newTime := FNewTime;
+    GetRenderTree.FEnvironment.Sub_00890850(Times);   { VMT +30 DoProgress }
+    TXMiniMap(GetRenderTree.FMiniMap).FChanged := False;
+    GetRenderTree.FMiniMap.Sub_00890850(Times);
     FViewer.Sub_0057D060;
     Sub_00718044;
     B := FRender.FRenderTree.FProgressPauseMode;
     GetRenderTree.FProgressPauseMode := False;
-    GetRenderTree.Slot30(Times);
+    GetRenderTree.Sub_00890850(Times);
     GetRenderTree.FProgressPauseMode := B;
-    GetRenderTree.FField148.Sub_005D1EE8;
+    GetRenderTree.FPHDR.Sub_005D1EE8;
   end;
   if not FromLoad then
     FRecordManager.Sub_00735BE0;
   if FMode = pmRun then
     GetGuiBaseControl.Sub_0076CAF4;
-  GetSpacePartition.Sub_00828254;
-  GetRenderTree.FField13C.Sub_00769E60;
+  GetSpacePartition.UpdateMaxHeightProc;
+  TXProgressBar(GetRenderTree.FProgressBar).Sub_00769E60;
   Sub_007145C8;
   Sub_00717B2C;
 end;
@@ -1526,16 +1696,16 @@ begin
   if OSWApplicationFileIO.Sub_004C3618(Name) then
   begin
     Sub_00717B14;
-    FMap.FField04.Sub_007D74F4;
-    GetRenderTree.FField13C.Sub_0076AF78;
-    GetRenderTree.FField13C.Sub_0076AF20(65);
-    GetRenderTree.FField13C.Sub_0076AF20(25);
-    GetRenderTree.FField13C.Sub_0076AF20(5);
-    GetRenderTree.FField13C.Sub_0076AF20(5);
-    S := FResource.FField108.Sub_005DCBEC(FMap.FField5C);
-    GetRenderTree.FField13C.Slot170(S);
-    GetRenderTree.FField13C.Sub_00769E24;
-    if GetRenderTree.FField5C.FField50 <> nil then
+    FMap.FWorld.Sub_007D74F4;
+    TXProgressBar(GetRenderTree.FProgressBar).Sub_0076AF78;
+    TXProgressBar(GetRenderTree.FProgressBar).Sub_0076AF20(65);
+    TXProgressBar(GetRenderTree.FProgressBar).Sub_0076AF20(25);
+    TXProgressBar(GetRenderTree.FProgressBar).Sub_0076AF20(5);
+    TXProgressBar(GetRenderTree.FProgressBar).Sub_0076AF20(5);
+    TXProgressBarCollection(FResource.FProgressBarCollection).Sub_005DCBEC(FMap.FField0430, S);
+    TXProgressBar(GetRenderTree.FProgressBar).Sub_005A90AC(S)   { VMT +170 };
+    TXProgressBar(GetRenderTree.FProgressBar).Sub_00769E24;
+    if GetRenderTree.FScene.FCurrentBuffer <> nil then
     begin
       FViewer.Sub_0057D060;
       Sub_00718044;
@@ -1548,9 +1718,9 @@ begin
       Result := Sub_00714940(Stream, Profile, Option);
     finally
       Stream.Free;
-      GetRenderTree.FField13C.Sub_00769E60;
+      TXProgressBar(GetRenderTree.FProgressBar).Sub_00769E60;
       Sub_007145C8;
-      FMap.FField04.Sub_007D750C;
+      FMap.FWorld.Sub_007D750C;
       Sub_00717B2C;
     end;
   end;
@@ -1588,7 +1758,8 @@ end;
 
 procedure TXProject.Sub_007145C8;
 begin
-  XTile.Sub_00553A70(DDS.Var_0088D908);
+  DDS.Sub_0088D908;
+  OSWFileOSM.Sub_00553A70;
 end;
 
 procedure TXProject.Sub_007145D4(const FileName, OriginalMap: AnsiString);
@@ -1596,13 +1767,13 @@ var
   Stream: TStream;
 begin
   Sub_00717B14;
-  FMap.FField04.Sub_007D74F4;
+  FMap.FWorld.Sub_007D74F4;
   Stream := OSWApplicationFileIO.Sub_004C32FC(FileName, $FFFF, False); { PORT: $FFFF = Delphi 7 fmCreate }
   try
     Sub_00714660(Stream, OriginalMap);
   finally
     Stream.Free;
-    FMap.FField04.Sub_007D750C;
+    FMap.FWorld.Sub_007D750C;
     Sub_00717B2C;
   end;
 end;
@@ -1675,13 +1846,15 @@ var
   OldMode: TXProjectMode;
   P, E, I, Count, FormatMap: Integer;
   Pos0: Int64;
-  Ident: ShortString;
-  Buf: array[0..31] of Byte;
+  Buf: array[0..255] of Byte;   { 32 bytes read; zero tail for the ShortString copy }
   S, PlayerName: AnsiString;
-  Lock: TObject;
+  Lock: TOSWContext;
   Player: TXPlayer;
   Saved: Boolean;
-  Times: TOSWProgressTimes;
+  Times: TProgressTimes;
+  rci: TRenderContextInfo;
+  Samples: TOSWSoundSamples;
+  J, Total: Integer;
   B: Boolean;
 begin
   Result := False;
@@ -1694,10 +1867,10 @@ begin
   if OldMode = pmRun then
     FGameManager.GetGuiBaseControl.Sub_0076CAC4;
   FMode := pmNone;
-  FResource.FField88.Sub_00760CB8;
+  FResource.FPFXCollection.Sub_00760CB8;
   FRecordManager.Sub_00735B6C;
-  GetRenderTree.FFieldE8.Sub_005D8460;
-  GetRenderTree.FFieldEC.Sub_005D9E14;
+  TXGroupDataViewer(GetRenderTree.FGroupDataViewer).Sub_005D8460;
+  TXHighlightRender(GetRenderTree.FHighlightRender).Sub_005D9E14;
   FFileGameMapVersion := ValueReader.Sub_00846A44(Stream);
   FMapCoreVersion := 0;
   P := System.Pos('Core.Ver', FFileGameMapVersion);
@@ -1716,10 +1889,9 @@ begin
     if Count = $20 then
     begin
       Stream.Read(Buf, $20);
-      { the map identity is a ShortString[31] at Map+$64 }
-      Move(Buf, Ident, $20);
-      Option := Option and (Ident = PShortString(@FMap.FField64)^);
-      Move(Buf, FMap.FField64, $20); { PORT: PStrNCpy(Map+$64, Buf, 32) }
+      { the map identity is a ShortString at Map+$64 (32 bytes on disk) }
+      Option := Option and CompareMem(@FMap.FUniqueID, @Buf, Ord(FMap.FUniqueID[0]) + 1);
+      FMap.FUniqueID := PShortString(@Buf)^;   { @PStrNCpy(Map+$64, Buf, 32) }
     end
     else
     begin
@@ -1727,35 +1899,35 @@ begin
       FMap.Sub_0073A814;
       Stream.Seek(Integer(Pos0), soFromBeginning);
     end;
-    FMap.FField04.FField65 := False;
-    GetAIRegionManager.FField34.Clear;
+    FMap.FWorld.FField0954 := False;
+    GetAIRegionManager.FAIRegions.Clear;
     FPlayers.Sub_0078FFB0;
-    GetSpacePartition.Sub_00828630;
-    GetSpacePartition.Sub_00828450;
+    GetSpacePartition.ClearGameObjects;
+    GetSpacePartition.ResetAdded;
     if not Option then
     begin
       Lock := nil;
-      if GetScene.FField50 <> nil then
+      if GetScene.FCurrentBuffer <> nil then
       begin
-        if OSWContext.Sub_004BFA1C = 0 then
-          Lock := GetScene.FField50.FField20;
+        if OSWContext.Sub_004BFA1C = nil then
+          Lock := GetScene.FCurrentBuffer.FRenderingContext;
         if Lock <> nil then
-          OSWContext.Sub_004C0464(Lock);
+          Lock.Sub_004C0464;
       end;
       GetDecalManager.Sub_0080C5C4;
-      FMap.FField24.Sub_0073B8AC;
-      GetSpacePartition.Slot78;
-      FResource.FField68.FField1C.Sub_008710C8;
+      TXWaterFields(FMap.FWaterFields).Sub_0073B8AC;
+      GetSpacePartition.Sub_004C9A64;   { VMT +78 }
+      FResource.FButtonCollection.FMaterialLibrary.Sub_008710C8;
       FResource.FField78.Sub_0086224C;
       GetTerrain.FFieldCC.Sub_008185E8;
-      FResource.FField20.Sub_00544A54;
+      FResource.FTileBlockLibrary.Sub_00544A54;
       FResource.FField160.Sub_008710C8;
-      FResource.FField5C.FField1C.Sub_008710C8;
+      FResource.FDecalCollection.MaterialLibraryInterface.Sub_008710C8;
       FResource.FField98.Sub_00871848;
       FResource.FFieldA0.Sub_005682C0;
       FResource.FFieldA0.Sub_005682EC;
       if Lock <> nil then
-        OSWContext.Sub_004C04C8(Lock);
+        Lock.Sub_004C04C8;
     end;
     if ValueReader.Sub_00846B40(Stream, 'GameMapSnapShotBegin', True) then
     begin
@@ -1838,12 +2010,12 @@ begin
       if ValueReader.Sub_00846C40(Stream, 'EnvironmentBegin') then
         GetEnvironment.Sub_0059E674(Stream);
       ValueReader.Sub_00846C40(Stream, 'EnvironmentEnd');
-      Saved := FMap.FAIRegionManager.FField30;
-      FMap.FAIRegionManager.FField30 := False;
-      FPlayers.Sub_0078FFFC(Stream, Option);
+      Saved := TXAIRegionManager(FMap.FScenario).FEnabled;
+      TXAIRegionManager(FMap.FScenario).FEnabled := False;
+      FPlayers.Sub_0078FFFC(Stream);   { native also passes Option in CL; the callee does not read it }
       PlayerName := ValueReader.Sub_00846A44(Stream);
-      if FRecordManager.FFieldE8 then
-        Player := FPlayers.Sub_0078F90C(FRecordManager.Sub_00736B08.FField04)
+      if FRecordManager.FField0329 <> 0 then
+        Player := FPlayers.Sub_0078F90C(FRecordManager.Sub_00736B08.FName)
       else
       begin
         Player := FPlayers.Sub_0078F90C(Profile);
@@ -1854,12 +2026,12 @@ begin
         Player.Sub_0078E444(2);
       FGameManager.SetPlayer(Player);
       FWallConstructor.Sub_00747194(Stream);
-      FMap.FAIRegionManager.FField30 := Saved;
-      XAIRegion.Sub_007693E8;
+      TXAIRegionManager(FMap.FScenario).FEnabled := Saved;
+      TXAIRegionManager(FMap.FScenario).Sub_007693E8;
       XDMScript.Sub_00705944.Sub_0070D160(Stream);
     end;
-    FMap.FField04.FField65 := True;
-    XWorld.Sub_007D9BF4;
+    FMap.FWorld.FField0954 := True;
+    FMap.FWorld.Sub_007D9BF4;
     ValueReader.Sub_00846C40(Stream, 'GameMapEnd');
     if FormatMap > 0 then
     begin
@@ -1877,61 +2049,195 @@ begin
       Result := True;
       Exit;
     end;
-    if FMap.FField04.FField60 <> nil then
-      FMap.FField04.FField60.Sub_007DCBC0;
-    GetGuiBaseControl.FField2C0.Sub_00863A64;
-    FMap.FField58.Sub_00863A64;
-    FPlayers.FField44.FField0C.Sub_00863A64;
+    if FMap.FWorld.FTopology <> nil then
+      FMap.FWorld.FTopology.Sub_007DCBC0;
+    GetGuiBaseControl.FStateMachine.Sub_00863A64;
+    FMap.FStateMachine.Sub_00863A64;
+    TXScenarioList(FPlayers.FScenarios).FStateMachine.Sub_00863A64;
     for I := FPlayers.Sub_0078FFF4 - 1 downto 0 do
     begin
-      FPlayers.Sub_0078F8E4(I).FField24.Sub_00863A64;
-      FPlayers.Sub_0078F8E4(I).FField28.Sub_00863A64;
+      FPlayers.Sub_0078F8E4(I).FStateMachine.Sub_00863A64;
+      FPlayers.Sub_0078F8E4(I).FGroupStateMachine.Sub_00863A64;
     end;
     Lock := nil;
-    { $00715383..$007156BB (not Option, scene present): terrain lighting precompute with progress, terrain borders }
-    { PORT: body pending for $00715383..$007156BB }
+    { 0x715383: terrain lighting precompute with progress and terrain borders (not Option, scene present) }
+    if not Option and (GetScene.FCurrentBuffer <> nil) then
+    begin
+      if OSWContext.Sub_004BFA1C = nil then
+        Lock := GetScene.FCurrentBuffer.FRenderingContext;
+      if Lock <> nil then
+        Lock.Sub_004C0464;
+      FillChar(rci, SizeOf(rci), 0);
+      rci.scene := GetScene;
+      rci.objectsSorting := GetScene.FObjectsSorting;
+      rci.visibilityCulling := GetScene.FVisibilityCulling;
+      rci.bufferFaceCull := GetScene.FCurrentBuffer.FFaceCulling;
+      rci.drawState := dsRendering;
+      rci.sceneAmbientColor := GetScene.FCurrentBuffer.FAmbientColor.FColor;
+      rci.cameraPosition := GetCamera.Sub_004CA428;
+      rci.cameraDirection := GetCamera.Sub_004CA360;
+      rci.rcci.origin := rci.cameraPosition;
+      rci.rcci.clippingDirection := rci.cameraDirection;
+      rci.rcci.viewPortRadius := 1.0;
+      rci.rcci.farClippingDistance := GetCamera.FDepthOfView + GetCamera.FFocalLength;
+      rci.viewPortSize.cx := GetScene.FCurrentBuffer.FViewPort.Width;
+      rci.viewPortSize.cy := GetScene.FCurrentBuffer.FViewPort.Height;
+      rci.renderDPI := 96;
+      rci.modelViewMatrix := @GetScene.FCurrentBuffer.FModelViewMatrix;
+      rci.GLStates := GetScene.FCurrentBuffer.FGLStates;
+      rci.proxySubObject := False;
+      rci.ignoreMaterials := True;
+    end;
+    if not Option and (GetScene.FCurrentBuffer <> nil) and OSWOpenGL.GL_ARB_multitexture then
+    begin
+      GetTerrain.FCC.Sub_0081805C;
+      Total := GetTerrain.FCC.FColumns * GetTerrain.FCC.FRows;
+      Count := 0;
+      for I := GetTerrain.FCC.FColumns - 1 downto 0 do
+        for J := GetTerrain.FCC.FRows - 1 downto 0 do
+        begin
+          GetTerrain.FCC.Sub_008177F0(I, J);
+          Inc(Count);
+          if TXProgressBar(GetRenderTree.FProgressBar).Sub_00769D0C(2, OSWGeometry.Sub_004A6A5C(Count / Total * 100.0))
+            and (GetRenderTree.FScene.FCurrentBuffer <> nil) then
+          begin
+            FViewer.Sub_0057D060;
+            Sub_00718044;
+          end;
+        end;
+      if GetTerrain.FE8.FEnabled and GetTerrain.FE8.FVisible then
+        GetTerrain.FE8.Sub_007829A4(rci);
+    end;
     FPlayers.Sub_007908E0;
     FMap.Sub_0073A7E0;
-    FMap.GetBaseControl.Sub_0076CBE4;
-    GetRenderTree.FScene.Sub_004CFEDC;
+    TXBaseControl(FMap.Sub_00739C44).Sub_0076CBE4;
     try
+      GetRenderTree.FScene.Sub_004CFEDC;
       GetRenderTree.FScene.Sub_004CFEF4;
       Sub_00710080(OldMode, False);
     finally
       GetRenderTree.FScene.Sub_004CFEF8;
       GetRenderTree.FScene.Sub_004CFEE0;
     end;
-    { $00715756..$00715C3E (not Option, scene present): LOD actors, materials, lens flares and sound samples
-      preloaded with progress; the context lock taken above is released at $00715C35 }
-    { PORT: body pending for $00715756..$00715C3E }
+    { 0x715756: LOD actors, materials, lens flares and sound samples preloaded with progress }
+    if not Option and (GetScene.FCurrentBuffer <> nil) and OSWOpenGL.GL_ARB_multitexture then
+    begin
+      try
+        Total := FResource.FMaterialLibraryInterfaceCollection.Count;
+        for I := 0 to FResource.FLODActorLibrary.Count - 1 do
+        begin
+          if FResource.FLODActorLibrary.Sub_00567E34(I).FHoldRequested then
+            FResource.FLODActorLibrary.Sub_00567E34(I).LODActorLoaded := True;
+          if FResource.FLODActorLibrary.Sub_00567E34(I).LODActorLoaded then
+            Inc(Total);
+        end;
+        Count := 0;
+        for I := 0 to FResource.FLODActorLibrary.Count - 1 do
+          if FResource.FLODActorLibrary.Sub_00567E34(I).LODActorLoaded then
+          begin
+            FResource.FLODActorLibrary.Sub_00567E34(I).FLODActor.Sub_00565BB0(rci);
+            Inc(Count);
+            if TXProgressBar(GetRenderTree.FProgressBar).Sub_00769D0C(1, OSWGeometry.Sub_004A6A5C(Count / Total * 100.0))
+              and (GetRenderTree.FScene.FCurrentBuffer <> nil) then
+            begin
+              FViewer.Sub_0057D060;
+              Sub_00718044;
+            end;
+          end;
+        FResource.FDecalCollection.MaterialLibraryInterface.Sub_00871118;
+        FResource.FPFXMaterialLibrary.Sub_00871118;
+        for I := 0 to FResource.FMaterialLibraryInterfaceCollection.Count - 1 do
+        begin
+          Inc(Count);
+          FResource.FMaterialLibraryInterfaceCollection.Sub_008714CC(I).FMaterialLibraryInterface.Sub_00871118;
+          if TXProgressBar(GetRenderTree.FProgressBar).Sub_00769D0C(1, OSWGeometry.Sub_004A6A5C(Count / Total * 100.0))
+            and (GetRenderTree.FScene.FCurrentBuffer <> nil) then
+          begin
+            FViewer.Sub_0057D060;
+            Sub_00718044;
+          end;
+        end;
+        if GetEnvironment.GetLensFlareTextured then
+          GetEnvironment.FTexturedLensFlare.Sub_00584398;
+        GetEnvironment.FMoon.Sub_00584398;
+        if TXProgressBar(GetRenderTree.FProgressBar).Sub_00769D0C(1, 100) and
+          (GetRenderTree.FScene.FCurrentBuffer <> nil) then
+        begin
+          FViewer.Sub_0057D060;
+          Sub_00718044;
+        end;
+      finally
+      end;
+      if TXProgressBar(GetRenderTree.FProgressBar).Sub_00769D0C(2, 100) and
+        (GetRenderTree.FScene.FCurrentBuffer <> nil) then
+      begin
+        FViewer.Sub_0057D060;
+        Sub_00718044;
+      end;
+      Total := 0;
+      for I := FResource.FSoundLibraryCollection.Count - 1 downto 0 do
+      begin
+        Samples := FResource.FSoundLibraryCollection.Sub_00861F00(I).FSoundLibrary.Samples;
+        for J := Samples.Count - 1 downto 0 do
+          if Samples.Sub_00514CE0(J).FRequested then
+            Inc(Total);
+      end;
+      Count := 0;
+      for I := FResource.FSoundLibraryCollection.Count - 1 downto 0 do
+      begin
+        Samples := FResource.FSoundLibraryCollection.Sub_00861F00(I).FSoundLibrary.Samples;
+        for J := Samples.Count - 1 downto 0 do
+        begin
+          Samples.Sub_00514CE0(J).Loaded := Samples.Sub_00514CE0(J).FRequested;
+          if Samples.Sub_00514CE0(J).FRequested then
+          begin
+            Inc(Count);
+            if TXProgressBar(GetRenderTree.FProgressBar).Sub_00769D0C(3, OSWGeometry.Sub_004A6A5C(Count / Total * 100.0))
+              and (GetRenderTree.FScene.FCurrentBuffer <> nil) then
+            begin
+              FViewer.Sub_0057D060;
+              Sub_00718044;
+            end;
+          end;
+        end;
+      end;
+      if TXProgressBar(GetRenderTree.FProgressBar).Sub_00769D0C(3, 100) and
+        (GetRenderTree.FScene.FCurrentBuffer <> nil) then
+      begin
+        FViewer.Sub_0057D060;
+        Sub_00718044;
+      end;
+    end;
+    if Lock <> nil then
+      Lock.Sub_004C04C8;
   end;
-  { $00715C43: tail }
-  if GetScene.FField50 = nil then
-    GetRenderTree.FField11C.Sub_00773848
+  { 0x715C43: tail }
+  if GetScene.FCurrentBuffer = nil then
+    TXMiniMap(GetRenderTree.FMiniMap).Sub_00773848
   else
   begin
     FViewer.Sub_0057D060;
     Sub_00718044;
-    Times.DeltaTime := XRenderer.G_008FC428^;
-    Times.NewTime := FNewTime;
-    GetRenderTree.FFieldB8.Slot30(Times);
-    GetRenderTree.FField11C.FField190 := False;
-    GetRenderTree.FField11C.Slot30(Times);
+    Times.deltaTime := cXMathEpsilon;
+    Times.newTime := FNewTime;
+    GetRenderTree.FEnvironment.Sub_00890850(Times);   { VMT +30 DoProgress }
+    TXMiniMap(GetRenderTree.FMiniMap).FChanged := False;
+    GetRenderTree.FMiniMap.Sub_00890850(Times);
     FViewer.Sub_0057D060;
     Sub_00718044;
     B := FRender.FRenderTree.FProgressPauseMode;
     GetRenderTree.FProgressPauseMode := False;
-    GetRenderTree.Slot30(Times);
+    GetRenderTree.Sub_00890850(Times);
     GetRenderTree.FProgressPauseMode := B;
-    GetRenderTree.FField148.Sub_005D1EE8;
+    GetRenderTree.FPHDR.Sub_005D1EE8;
     Lock := nil;
-    if OSWContext.Sub_004BFA1C = 0 then
-      Lock := GetScene.FField50.FField20;
+    if OSWContext.Sub_004BFA1C = nil then
+      Lock := GetScene.FCurrentBuffer.FRenderingContext;
     if Lock <> nil then
-      OSWContext.Sub_004C0464(Lock);
-    FResource.FFieldA0.Sub_005682EC;
+      Lock.Sub_004C0464;
+    FResource.FLODActorLibrary.Sub_005682EC;
     if Lock <> nil then
-      OSWContext.Sub_004C04C8(Lock);
+      Lock.Sub_004C04C8;
   end;
   FRecordManager.Sub_00735BE0;
   if FMode = pmRun then
@@ -1941,7 +2247,7 @@ end;
 
 procedure TXProject.Sub_00715F14;
 begin
-  GetRenderTree.FFieldE8.Sub_005D8460;
+  TXGroupDataViewer(GetRenderTree.FGroupDataViewer).Sub_005D8460;
   FGameManager.Sub_00741258;
   FEditManager.Sub_0073D864;
   FPlayers.Sub_0078FFB0;
@@ -1994,28 +2300,28 @@ begin
   if FMode = pmRun then
     FGameManager.GetGuiBaseControl.Sub_0076CAC4;
   FMode := pmNone;
-  FResource.FField88.Sub_00760CB8;
+  FResource.FPFXCollection.Sub_00760CB8;
   FRecordManager.Sub_00735B6C;
   FGameMapType := 0;
-  GetRenderTree.FFieldE8.Sub_005D8460;
-  GetRenderTree.FFieldEC.Sub_005D9E14;
-  GetAIRegionManager.FField34.Clear;
+  TXGroupDataViewer(GetRenderTree.FGroupDataViewer).Sub_005D8460;
+  TXHighlightRender(GetRenderTree.FHighlightRender).Sub_005D9E14;
+  GetAIRegionManager.FAIRegions.Clear;
   FGameManager.SetPlayer(nil);
   FGameManager.Sub_00741258;
   FEditManager.Sub_0073D864;
   FPlayers.Sub_0078FFB0;
-  GetSpacePartition.Sub_00828630;
-  GetSpacePartition.Sub_00828450;
-  GetSpacePartition.Slot30;
+  GetSpacePartition.ClearGameObjects;
+  GetSpacePartition.ResetAdded;
+  GetSpacePartition.Sub_004C9A64;   { VMT +78 }
   GetRaces.Sub_005733F0;
-  if Byte(SeasonInd) <> FMap.FField18.FField18 then
+  if Byte(SeasonInd) <> FMap.FSeasonSet.FSeasonIndex then
   begin
-    FMap.FField18.SetDefaultIndex(SeasonInd);
-    FMap.SetSeasonSet(FMap.FField18);
+    FMap.FSeasonSet.SetDefaultIndex(SeasonInd);
+    FMap.SetSeasonSet(FMap.FSeasonSet);
   end;
   FMap.Sub_00739B6C(Width, Height, TileBrush);
-  if FMap.FField04.FField60 <> nil then
-    FMap.FField04.FField60.Sub_007DCBC0;
+  if FMap.FWorld.FTopology <> nil then
+    FMap.FWorld.FTopology.Sub_007DCBC0;
   FMapName := '';
   FMapDescription := '';
   FNeededMap := False;
@@ -2047,7 +2353,7 @@ begin
   FNeededNewMapWidth := 256;
   FNeededNewMapHeight := 256;
   FNeededNewMapTilebrush := 0;
-  FWallConstructor.FField30.Clear;
+  FWallConstructor.FCastles.Clear;
   FFileNameGameMap := '';
   FFileGameMapVersion := Format(cMapHeaderFormat, ['0.0', G_008FA504, 1]);
   FMapGen.Sub_0071DE84;
@@ -2060,17 +2366,17 @@ end;
 
 function TXProject.Sub_00716420(X, Y: Integer): TAffineVector;
 var
-  R, Q: TVector;
+  R, Q, N: TVector;
 begin
-  FViewer.GetBuffer.Sub_004D1B60(OSWGeometry.Sub_004A21E8(X, FViewer.GetBuffer.Sub_004D1868 - Y, 0, 0), R);
+  R := FViewer.GetBuffer.Sub_004D1B60(OSWGeometry.Sub_004A21E8(X, FViewer.GetBuffer.Sub_004D1868 - Y, 0, 0));
   R[2] := -R[2];
-  Q := FViewer.GetBuffer.FField0F0;
+  Q := FViewer.GetBuffer.FCameraAbsolutePosition;
   Q[2] := -Q[2];
-  GetTerrain.Slot64(R, OSWGeometry.Sub_004A34A0(OSWGeometry.Sub_004A257C(R, Q)), Q, nil);
+  N := OSWGeometry.Sub_004A34A0(OSWGeometry.Sub_004A257C(R, Q));
+  GetTerrain.Sub_004CA8F4(R, N, @Q, nil);   { VMT +64 RayCastIntersect }
   Result[0] := Q[0];
   Result[1] := Q[1];
   Result[2] := Q[2];
-  { PORT: carrier translation; verify the call shapes against $00716420 }
 end;
 
 function TXProject.Sub_00716634(L: TPersistentObjectList; const A, B: TAffineVector; var HitObj: TObject;
@@ -2096,7 +2402,7 @@ var
       Child := Node.Sub_004C9D70(J);
       if TXGameObject(Child).Sub_007CCFF8 then
       begin
-        if TXGameObject(Node.Sub_004C9D70(J)).Sub_007CD1E0(RayStart, RayDir, nil, Hit) then
+        if TXGameObject(Node.Sub_004C9D70(J)).Sub_007CD1E0(RayStart, RayDir, @Hit, nil) then
         begin
           if not Found then
           begin
@@ -2121,18 +2427,18 @@ var
 
 begin
   RayStart := OSWGeometry.Sub_004A21C8(A, 1.0);
-  RayDir := OSWGeometry.Sub_004A21C8(OSWGeometry.Sub_004A3308(OSWGeometry.Sub_004A2504(B, A, 0)), 0);
+  RayDir := OSWGeometry.Sub_004A21C8(OSWGeometry.Sub_004A3308(OSWGeometry.Sub_004A2504(B, A)), 0);
   if L = nil then
     L := FPickList;
   L.Sub_0089E0F0(0);
-  GetSpacePartition.Sub_00821BB8(L, A);
+  GetSpacePartition.RayCastSpheres(L, A, B);
   HitObj := nil;
   Found := False;
   for I := 0 to L.Count - 1 do
   begin
     if (L.Sub_0089DF30(I) is TXGameObject) and TXGameObject(L.Sub_0089DF30(I)).Sub_007CCFF8 then
     begin
-      if TXGameObject(L.Sub_0089DF30(I)).Sub_007CD1E0(RayStart, RayDir, nil, Hit) then
+      if TXGameObject(L.Sub_0089DF30(I)).Sub_007CD1E0(RayStart, RayDir, @Hit, nil) then
       begin
         if not Found then
         begin
@@ -2154,7 +2460,7 @@ begin
     end;
   end;
   if (HitObj <> nil) and Found then
-    if GetTerrain.Slot64(RayStart, RayDir, nil, TerrainHit) then
+    if GetTerrain.Sub_004CA8F4(RayStart, RayDir, @TerrainHit, nil) then   { VMT +64 }
     begin
       D := OSWGeometry.Sub_004A3930(RayStart, TerrainHit);
       Hit := OSWGeometry.Sub_004A21C8(Res, 0);
@@ -2173,23 +2479,26 @@ var
   A, B: Integer;
   P: TPoint;
   W: TVector;
+  FA: Single;
 begin
   if FMode <> pmNone then
   begin
     FMouseRay := Sub_00716420(X, Y);
-    OSWCadencer.Sub_0050DBDC(FMouseRay[1], FMouseRay[2]);
+    XMath.Sub_0050DBDC(FMouseRay[1], FMouseRay[2]);
     if FInvokeMouseMove then
       FMouse.Moved := True
     else
       FMouse.Moved := (X <> FMouseX) or (Y <> FMouseY);
     FMouseX := X;
     FMouseY := Y;
-    A := (OSWGeometry.Sub_004A6A5C(GetTerrain.FFieldE8.FField118 * 2) + GetTerrain.FFieldD4) div 2;
-    B := (OSWGeometry.Sub_004A6A5C(GetTerrain.FFieldE8.FField118 * 2) + GetTerrain.FFieldD8) div 2;
+    A := (OSWGeometry.Sub_004A6A5C(GetTerrain.FE8.FBorderSize * 2.0) + GetTerrain.FD4) div 2;
+    B := (OSWGeometry.Sub_004A6A5C(GetTerrain.FE8.FBorderSize * 2.0) + GetTerrain.FD8) div 2;
     W := FViewer.Sub_0057D220(X, Y);
     OSWGeometry.Sub_004A229C(FCursorTarget, W);
-    FCursorTarget[0] := Max(Min(FCursorTarget[0], A), -A);
-    FCursorTarget[2] := Max(Min(FCursorTarget[2], B), -B);
+    FA := A;
+    FCursorTarget[0] := Max(Min(FCursorTarget[0], FA), -FA);
+    FA := B;
+    FCursorTarget[2] := Max(Min(FCursorTarget[2], FA), -FA);
     OSWScreen.Sub_0057A980(P);
     FMouseDeltaX := FCursorPos.X - P.X;
     FMouseDeltaY := P.Y - FCursorPos.Y;
@@ -2345,7 +2654,7 @@ begin
     begin
       FGameManager.GetGuiBaseControl.Sub_0076CF48;
       if FGameManager.GetGuiBaseControl.FMiniMap <> nil then
-        FGameManager.GetGuiBaseControl.FMiniMap.FField190 := False;
+        FGameManager.GetGuiBaseControl.FMiniMap.FChanged := False;
     end;
     if FRender <> nil then
       FRender.FRenderTree.Sub_005DC74C;
@@ -2361,9 +2670,9 @@ var
   V: Integer;
 begin
   V := TOSWProgressStream(Sender).Sub_004A1810;
-  if V > GetRenderTree.FField13C.FField284 then
-    if GetRenderTree.FField13C.Sub_00769D0C(0, TOSWProgressStream(Sender).Sub_004A1810) then
-      if GetRenderTree.FField5C.FField50 <> nil then
+  if V > TXProgressBar(GetRenderTree.FProgressBar).FPosition then
+    if TXProgressBar(GetRenderTree.FProgressBar).Sub_00769D0C(0, TOSWProgressStream(Sender).Sub_004A1810) then
+      if GetRenderTree.FScene.FCurrentBuffer <> nil then
       begin
         FViewer.Sub_0057D060;
         Sub_00718044;
@@ -2376,35 +2685,57 @@ begin
     FRender.FScene.Sub_004CFF0C;
 end;
 
-procedure TXProject.Sub_00717534(Sender: TObject; Progress: Integer);
+procedure TXProject.Sub_00717534(Sender: TObject);
 begin
-  if GetRenderTree.FField13C.FField284 >= Progress then
-    Exit;
-  if not GetRenderTree.FField13C.Sub_00769D0C(0, Progress) then
-    Exit;
-  if GetRenderTree.FField5C.FField50 = nil then
-    Exit;
-  FViewer.Sub_0057D060;
-  Sub_00718044;
-  { PORT: carrier translation; verify the parameter of $00717534 (record field +$60 in the carrier) }
+  if TXProgressBar(GetRenderTree.FProgressBar).FPosition < TXMapGenerator(Sender).FProgress then
+    if TXProgressBar(GetRenderTree.FProgressBar).Sub_00769D0C(0, TXMapGenerator(Sender).FProgress) and
+      (GetRenderTree.FScene.FCurrentBuffer <> nil) then
+    begin
+      FViewer.Sub_0057D060;
+      Sub_00718044;
+    end;
 end;
 
 procedure TXProject.Sub_007175F0(var Height: Single; X, Z: Single);
 begin
-  Height := XHeightField.Sub_0080FFE0(GetTerrain, X, -Z);
-  { PORT: carrier translation of $007175F0 (45 bytes); verify }
+  Height := GetTerrain.Sub_0080FFE0(X, -Z);
 end;
 
 procedure TXProject.Sub_00717620(var V: TVector);
+var
+  Cam: TXCamera;
+  P: TAffineVector;
+  Start, Dir, Flat, Tmp, Scaled: TVector;
+  F: Single;
 begin
-  { PORT: body pending ($00717620, 347 bytes: cursor ray against the terrain) }
+  Cam := GetCamera;
+  P := Sub_00716420(FMouseX, FMouseY);
+  Start := Cam.Sub_004CA428;
+  Start[2] := -Start[2];
+  Tmp := OSWGeometry.Sub_004A21C8(P, 0);
+  OSWGeometry.Sub_004A257C(Tmp, Start, Dir);
+  OSWGeometry.Sub_004A3418(Dir);
+  if XDMScript.Sub_00705944.F4C.GetTerrain.Sub_004CA8F4(Start, Dir, @V, nil) then   { VMT +64 RayCastIntersect }
+    V[2] := -V[2]
+  else
+  begin
+    V[2] := -V[2];
+    OSWGeometry.Sub_004A257C(V, Cam.Sub_004CA428, Flat);
+    Flat[1] := 0;
+    OSWGeometry.Sub_004A3418(Flat);
+    F := XMath.Sub_005103E0(OSWGeometry.Sub_004A215C(Cam.Sub_004CA428), OSWGeometry.Sub_004A215C(V));
+    F := F / OSWGeometry.Sub_004A29E8(Dir, Flat);
+    Scaled := OSWGeometry.Sub_004A36CC(Dir, F);
+    OSWGeometry.Sub_004A238C(Cam.Sub_004CA428, Scaled, Tmp);
+    V := Tmp;
+  end;
 end;
 
 procedure TXProject.Sub_0071777C;
 var
   M: TObject;
 begin
-  if FCadencer.FField40 then
+  if FCadencer.Enabled then
     Exit;
   M := FSoundManager.GetActiveManager;
   if M <> nil then
@@ -2415,28 +2746,28 @@ begin
     OSWSound.Sub_005167D8(FSoundManager.GetActiveManager, 4, 1, FSoundGroupMute[3]);
     OSWSound.Sub_005167D8(FSoundManager.GetActiveManager, 3, 1, FSoundGroupMute[4]);
   end;
-  FCadencer.SetEnabled(True);
+  FCadencer.Enabled := True;
   Sub_007179A4(FClipCursor);
 end;
 
 procedure TXProject.Sub_00717840;
 begin
-  if not FCadencer.FField40 then
+  if not FCadencer.Enabled then
     Exit;
   if FSoundManager.GetActiveManager <> nil then
   begin
-    FSoundGroupMute[0] := OSWSound.Sub_005167B8(FSoundManager.GetActiveManager, 2, 1);
-    FSoundGroupMute[1] := OSWSound.Sub_005167B8(FSoundManager.GetActiveManager, 1, 1);
-    FSoundGroupMute[2] := OSWSound.Sub_005167B8(FSoundManager.GetActiveManager, 0, 1);
-    FSoundGroupMute[3] := OSWSound.Sub_005167B8(FSoundManager.GetActiveManager, 4, 1);
-    FSoundGroupMute[4] := OSWSound.Sub_005167B8(FSoundManager.GetActiveManager, 3, 1);
+    FSoundGroupMute[0] := Ord(OSWSound.Sub_005167B8(FSoundManager.GetActiveManager, 2, 1));
+    FSoundGroupMute[1] := Ord(OSWSound.Sub_005167B8(FSoundManager.GetActiveManager, 1, 1));
+    FSoundGroupMute[2] := Ord(OSWSound.Sub_005167B8(FSoundManager.GetActiveManager, 0, 1));
+    FSoundGroupMute[3] := Ord(OSWSound.Sub_005167B8(FSoundManager.GetActiveManager, 4, 1));
+    FSoundGroupMute[4] := Ord(OSWSound.Sub_005167B8(FSoundManager.GetActiveManager, 3, 1));
     OSWSound.Sub_005167D8(FSoundManager.GetActiveManager, 2, 1, 1);
     OSWSound.Sub_005167D8(FSoundManager.GetActiveManager, 1, 1, 1);
     OSWSound.Sub_005167D8(FSoundManager.GetActiveManager, 0, 1, 1);
     OSWSound.Sub_005167D8(FSoundManager.GetActiveManager, 4, 1, 1);
     OSWSound.Sub_005167D8(FSoundManager.GetActiveManager, 3, 1, 1);
   end;
-  FCadencer.SetEnabled(False);
+  FCadencer.Enabled := False;
   Sub_007179A4(False);
 end;
 
@@ -2462,7 +2793,7 @@ end;
 procedure TXProject.Sub_00717A84(Value: Boolean);
 begin
   if (FRender <> nil) and (FRender.FRenderTree <> nil) and (FRender.FRenderTree.FGuiBaseControl <> nil) then
-    FRender.FRenderTree.FGuiBaseControl.Sub_0076B884(Value);
+    TXBaseControl(FRender.FRenderTree.FGuiBaseControl).Sub_0076B884(Value);
 end;
 
 procedure TXProject.Sub_00717B14;
@@ -2479,9 +2810,9 @@ end;
 
 procedure TXProject.Sub_00717B7C;
 begin
-  if FMap.FField04.Sub_007D761C <= 0 then
+  if FMap.FWorld.Sub_007D761C <= 0 then
     Exit;
-  FMap.FField04.Sub_007D75B8;
+  FMap.FWorld.Sub_007D75B8;
 end;
 
 { screen mode: 1 bordered window, 2 borderless window (screen size when coming from fullscreen with a changed
@@ -2494,12 +2825,12 @@ var
 begin
   if (FViewer = nil) or (FViewer.GetForm = nil) then
     Exit;
-  if (Value <> 0) and (Value <> FResource.FField19C) then
+  if (Value <> 0) and (Value <> Ord(FResource.FDisplayMode)) then
   begin
-    Ev := FViewer.GetForm.OnResize; { PORT: native +$F8/+$FC of the form }
+    Ev := FViewer.GetForm.OnResize; { native reads the form's OnResize field (+$F8/+$FC) directly }
     FViewer.GetForm.OnResize := nil;
     FViewer.SetHandle(0);
-    FromFull := (FResource.FField19C = 3) and FViewer.FField30.FField66;
+    FromFull := (Ord(FResource.FDisplayMode) = 3) and FViewer.FFullScreen.FField66;
     if Value = 1 then
     begin
       FViewer.GetForm.BorderStyle := bsSizeable;
@@ -2518,16 +2849,16 @@ begin
     begin
       FViewer.GetForm.BorderStyle := bsNone;
       FViewer.GetForm.BorderIcons := [];
-      FViewer.FField30.SetForm(FViewer.GetForm);
+      FViewer.FFullScreen.SetForm(FViewer.GetForm);
       FViewer.SetViewerMode(2);
     end;
     FViewer.SetHandle(FViewer.GetForm.Handle);
     FViewer.GetForm.OnResize := Ev;
     Ev(FViewer.GetForm); { native calls the saved method unchecked }
     if FRender <> nil then
-      FRender.FRenderTree.FField148.Sub_005D1EE8;
+      FRender.FRenderTree.FPHDR.Sub_005D1EE8;
   end;
-  FResource.FField19C := Value;
+  FResource.FDisplayMode := TXDisplayMode(Value);
 end;
 
 { info panels of the render tree (+$124, +$128, +$12C; +$130 and +$134 only while the record manager runs
@@ -2536,12 +2867,12 @@ procedure TXProject.Sub_00717D8C(A, B, C, D, E: Boolean);
 var
   T: TXRenderTree;
 
-  procedure ShowPanel(Panel: TXBaseControl; Show: Boolean);
+  procedure ShowPanel(Panel: TOSWBaseSceneObject; Show: Boolean);
   begin
     if Panel.FVisible <> Show then
     begin
-      if Show and (FResource.FFieldF8.Count > 0) then
-        Panel.Slot138(FResource.FFieldF8.Sub_005A4860(0).FField0C);
+      if Show and (FResource.FFontCollection.Count > 0) then
+        TOSWBaseGuiTextControl(Panel).Sub_0086BF38(FResource.FFontCollection.Sub_005A4860(0).FFont);   { VMT +138 }
       Panel.SetVisible(Show);
     end;
   end;
@@ -2550,39 +2881,41 @@ begin
   if (FRender = nil) or (FRender.FRenderTree = nil) then
     Exit;
   T := FRender.FRenderTree;
-  ShowPanel(T.FField124, A);
-  ShowPanel(T.FField128, B);
-  ShowPanel(T.FField12C, C);
-  if (D or E) and FRecordManager.FField1C then
+  ShowPanel(T.FPerfView, A);
+  ShowPanel(T.FPerfViewRender, B);
+  ShowPanel(T.FPerfViewProgress, C);
+  if (D or E) and (FRecordManager.FMode <> 0) then
     T.Sub_005DC5A4;
-  if T.FField130 <> nil then
+  if T.FPerfViewLanSend <> nil then
   begin
-    if D and (FResource.FFieldF8.Count > 0) then
-      T.FField130.Slot138(FResource.FFieldF8.Sub_005A4860(0).FField0C);
-    T.FField130.SetVisible(D and FRecordManager.FField1C);
+    if D and (FResource.FFontCollection.Count > 0) then
+      TOSWBaseGuiTextControl(T.FPerfViewLanSend).Sub_0086BF38(FResource.FFontCollection.Sub_005A4860(0).FFont);
+    T.FPerfViewLanSend.SetVisible(D and (FRecordManager.FMode <> 0));
   end;
-  if T.FField134 <> nil then
+  if T.FPerfViewLanRecv <> nil then
   begin
-    if E and (FResource.FFieldF8.Count > 0) then
-      T.FField134.Slot138(FResource.FFieldF8.Sub_005A4860(0).FField0C);
-    T.FField134.SetVisible(E and FRecordManager.FField1C);
+    if E and (FResource.FFontCollection.Count > 0) then
+      TOSWBaseGuiTextControl(T.FPerfViewLanRecv).Sub_0086BF38(FResource.FFontCollection.Sub_005A4860(0).FFont);
+    T.FPerfViewLanRecv.SetVisible(E and (FRecordManager.FMode <> 0));
   end;
 end;
 
 procedure TXProject.Sub_00717F94;
+const
+  cKB: Single = 1024.0;   { 0x718018 }
 var
   T: TXRenderTree;
 begin
   if (FRender <> nil) and (FRender.FRenderTree <> nil) then
   begin
     T := FRender.FRenderTree;
-    if T.FField130 <> nil then
-      T.FField130.Sub_005BB744(FRecordManager.FField68 / 1024);
-    if T.FField134 <> nil then
-      T.FField134.Sub_005BB744(FRecordManager.FField60 / 1024);
+    if T.FPerfViewLanSend <> nil then
+      TXPerfView(T.FPerfViewLanSend).Sub_005BB744(PInt64(@FRecordManager.BytesSent)^ / cKB);
+    if T.FPerfViewLanRecv <> nil then
+      TXPerfView(T.FPerfViewLanRecv).Sub_005BB744(PInt64(@FRecordManager.BytesReceived)^ / cKB);
   end;
-  FRecordManager.FField68 := 0;
-  FRecordManager.FField60 := 0;
+  PInt64(@FRecordManager.BytesSent)^ := 0;
+  PInt64(@FRecordManager.BytesReceived)^ := 0;
 end;
 
 procedure TXProject.Sub_0071801C(const FileName: AnsiString);
@@ -2605,7 +2938,8 @@ end;
 
 function TXProject.Sub_00718068: AnsiString;
 var
-  I, A, B: Integer;
+  I, B: Integer;
+  A: Pointer;
 begin
   Result := '';
   for I := 0 to FMachineLibrary.Sub_0056A934 - 1 do
@@ -2659,12 +2993,12 @@ end;
 
 function TXProject.Sub_007182A0: Boolean;
 begin
-  Result := XDMScript.Sub_00705944.FFB;
+  Result := XDMScript.Sub_00705944.FFA;
 end;
 
 procedure TXProject.Sub_007182AC;
 begin
-  XDMScript.Sub_00705944.FFB := False;
+  XDMScript.Sub_00705944.FFA := False;
 end;
 
 initialization

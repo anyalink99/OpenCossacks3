@@ -169,7 +169,7 @@ type
   private
   public { f2: read/written directly by XMiniMap (native field access) }
     FData: TXTerrainData;                         { A0 }
-  private
+  public { t5c: FLinkA8 (the TXMap) written by XProject }
     FTerrainSet: TXTerrainSet;                    { A4 }
     FLinkA8: TObject;                             { A8 object holding a TXSeasonSet at +$18 (class unidentified) }
     FMaterialLibrary: TOSWMaterialLibrary;        { AC }
@@ -181,7 +181,7 @@ type
     FGrids: THeightFieldGrids;                    { CA }
   public { f2: read/written directly by XMiniMap (native field access) }
     FViewQuad: TFrustumQuad;                      { CC }
-  private
+  public { t5c: FColumns/FRows read by XProject }
     FViewQuad2: TFrustumQuad;                     { FC }
     FCacheInfo: TXHeightFieldCacheInfo;           { 12C }
     FSectors: array of array of TXHeightFieldSector; { 130 }
@@ -195,7 +195,7 @@ type
     FTriangleCount: Integer;                      { 14C }
   public { f2: read/written directly by XMiniMap (native field access) }
     FColorMode: THeightFieldColorMode;            { 150 }
-  private
+  public { t5c: cover flags read/written by XProject options }
     FScaleX: Single;                              { 154 }
     FScaleY: Single;                              { 158 }
     FFlag15C: Boolean;                            { 15C normal sign of the sector builders }

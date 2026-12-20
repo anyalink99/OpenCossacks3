@@ -4,8 +4,7 @@ unit x64_Library;
 { Opcode library of the script compiler: groups of mnemonics by name, each mnemonic an encoding entry
   (ModR/M form, prefixes, escape byte, opcode, two operand descriptors). Written from the game disassembly.
   The library global (0x902FD8) is filled by the unit start-up code (0x5226C8, table extracted from the game
-  disassembly) with mnemonic description strings parsed by Sub_00522250, which still waits on the unported
-  tokenizer unit (GameUnit368): until then every entry is rejected and the groups stay empty. }
+  disassembly) with mnemonic description strings parsed by Sub_00522250 with the GameUnit368 tokenizer. }
 
 interface
 
@@ -79,6 +78,9 @@ var
 
 implementation
 
+uses
+  GameUnit368;
+
 function Sub_00522100: TX64_Library;
 begin
   Result := G00902FD8;
@@ -103,13 +105,121 @@ begin
   inherited Destroy;
 end;
 
+{ 0x522250: parses one description ("args: a[, b]  code: n  prefix: ...  modRM:"...") with the opcode tokenizer
+  (GameUnit368, class reference 0x521470). The accepted token is the tokenizer's previous token (+24). }
 function TX64_Mnemonic.Sub_00522250(const Text: AnsiString): Boolean;
+var
+  P: TX64_Tokenizer;
+  Info: PByte;
+  V: Integer;
+  X: TX64_Token;
 begin
-  // PORT: body missing — 0x522250 (592 bytes): tokenizes Text with the GameUnit368 tokenizer class (0x521470):
-  // optional "args:" operand descriptors (0x521F30 -> +0D/+0F/+11/+12 and, after ',', +13/+15/+17/+18),
-  // "code:" number 0..$FFFF (low byte -> FOpcode, high byte -> FEscapeByte), optional "prefix:" prAddress /
-  // prOperand, optional "modrm:" identifier (0x521DC8 -> FModRM, 0 = invalid). Port with GameUnit368.
   Result := False;
+  P := TX64_Tokenizer.Create;
+  P.Sub_00517400(Text);
+  P.Sub_00517C98;
+  if not P.Sub_00517DB4(1) then
+  begin
+    if P.Sub_00517DCC('args') then
+    begin
+      if not P.Sub_00517DB4($12) then
+      begin
+        P.Free;
+        Exit;
+      end;
+      if P.Sub_00517DB4(6) then
+      begin
+        Info := PByte(P.FPrevX64.Sub_00521F30);
+        FFirstOperand.Kind := Info[0];
+        Info := PByte(P.FPrevX64.Sub_00521F30);
+        FFirstOperand.Member1185 := Info[2];
+        if FFirstOperand.Kind = 1 then
+        begin
+          Info := PByte(P.FPrevX64.Sub_00521F30);
+          FFirstOperand.Member1127 := Info[4];
+          Info := PByte(P.FPrevX64.Sub_00521F30);
+          FFirstOperand.Registers := Info[5];
+          if (FFirstOperand.Member1127 = 0) or (FFirstOperand.Registers = 0) then
+          begin
+            P.Free;
+            Exit;
+          end;
+        end;
+        if P.Sub_00517DB4($16) then
+        begin
+          if not P.Sub_00517DB4(6) then
+          begin
+            P.Free;
+            Exit;
+          end;
+          Info := PByte(P.FPrevX64.Sub_00521F30);
+          FSecondOperand.Kind := Info[0];
+          Info := PByte(P.FPrevX64.Sub_00521F30);
+          FSecondOperand.Member1185 := Info[2];
+          if FSecondOperand.Kind = 1 then
+          begin
+            Info := PByte(P.FPrevX64.Sub_00521F30);
+            FSecondOperand.Member1127 := Info[4];
+            Info := PByte(P.FPrevX64.Sub_00521F30);
+            FSecondOperand.Registers := Info[5];
+            if (FSecondOperand.Member1127 = 0) or (FSecondOperand.Registers = 0) then
+            begin
+              P.Free;
+              Exit;
+            end;
+          end;
+        end;
+      end;
+    end;
+    if P.Sub_00517DCC('code') and P.Sub_00517DB4($12) and P.Sub_00517DB4(3) then
+    begin
+      V := P.FPrevX64.FIntValue;
+      if (V >= 0) and (V <= $FFFF) then
+      begin
+        FOpcode := Byte(V);
+        if V > $FF then
+          FEscapeByte := Byte(V shr 8);
+        if P.Sub_00517DCC('prefix') then
+        begin
+          if not P.Sub_00517DB4($12) then
+          begin
+            P.Free;
+            Exit;
+          end;
+          while True do
+            if P.Sub_00517DCC('prAddress') then
+              Include(FPrefixes, x64pref_AddrSize)
+            else if P.Sub_00517DCC('prOperand') then
+              Include(FPrefixes, x64pref_OperSize)
+            else
+              Break;
+        end;
+        if P.Sub_00517DCC('modrm') then
+        begin
+          if not P.Sub_00517DB4($12) then
+          begin
+            P.Free;
+            Exit;
+          end;
+          if P.Sub_00517DB4(2) then
+          begin
+            X := P.FPrevX64;
+            if X.FText <> '' then
+            begin
+              FModRM := TX64_ModRM_Type(X.Sub_00521DC8);
+              if Ord(FModRM) = 0 then
+              begin
+                P.Free;
+                Exit;
+              end;
+            end;
+          end;
+        end;
+        Result := True;
+      end;
+    end;
+  end;
+  P.Free;
 end;
 
 { TX64_LibMnemonics }

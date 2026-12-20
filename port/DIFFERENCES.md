@@ -1,0 +1,73 @@
+# Known differences between the port and the original game
+
+The goal is that a player cannot tell the port from `cossacks.exe` (see `README.md`, compatibility
+requirements). This file lists every place where the port knowingly does something different, why, and what
+is planned. In the source such places carry a `PORT:` note; notes that only mark unfinished work are not listed
+here.
+
+## Policy: undefined values of the original (kept as 0 / False / nil)
+
+In about 65 places the original returns or uses a value it never set: a register or stack slot left over from
+earlier code. This happens on error paths: a script handle that is not an object, a missing track, army or
+environment part, an empty bitmap, a lookup that finds nothing.
+
+Decision: the port returns `0`, `False` or `nil` there. Reasons:
+
+- The leftover value depends on whatever ran before, so it cannot be reproduced reliably.
+- In these paths the callers ignore the result, or the script only sees it after its own error.
+
+Quirks of the original that ARE deterministic are kept exactly as they are, for example:
+
+- `XDScriptCamera` returns the bits of a pointer as a Float.
+- The copy in `XFOWRender` leaves a register pointing into the object, and the code after it relies on that.
+- The exchange sort in `XDScriptStateMachine` compares signed and sorts in the original order.
+- The result offsets in `OSWVectorLists`.
+
+## Differences caused by Free Pascal / LCL
+
+| Where | Difference | Effect |
+|---|---|---|
+| `OSWZipFile`, `port/compat/ZLib.pas` | Compression uses FPC's `paszlib`, a Pascal port of zlib 1.1.2. The original links zlib 1.0.4 (the `deflate 1.0.4` / `inflate 1.0.4` strings in the exe). | Reading is compatible both ways. **The compressed bytes the port writes may differ** from the original's, although the original reads them. To be fixed (see below). |
+| `OSWFileObj` (`.obj` export) | Numbers are written with FPC's `Format('%g')`. | Text may differ from Delphi 7 in rare cases (see below). Export only, the game never reads these files back during play. To be fixed. |
+| `XDScriptBehaviour` | The project's height routine (`var Height; X, Z`) is assigned to the ray-cast event (`X; var Y; Z`) through a raw `TMethod`, as the machine code does. FPC refuses the direct assignment that Delphi accepted. | None, as long as FPC's `register` convention places the parameters as Delphi does: the pointer in EDX, the two floats on the stack in the same order. To be covered by a test. |
+| `XDMScript` | The original checks a VMT through Delphi's VMT self-pointer. FPC VMTs have none, so the check is done another way. | None expected. |
+| `OSWPersistentClasses` | `TMemoryStream` instead of `TStringStream`. | None: it keeps the bytes as they are, because FPC's `TStringStream` would convert code pages. |
+| `OSWPersistentClasses` | The value type is read into one byte. | None: FPC's `TValueType` may be wider. |
+| `FileLWO` | Explicit `TList.Create`. | None: FPC's `TList` needs it, Delphi 7's does not. |
+| `frmAIXEditor` (4 notes) | LCL SynEdit instead of the Delphi editor component. | Developer editor window only; small differences in look and behaviour. |
+| `OSWGraphicsFormats` | `wmf` / `emf` are not registered: LCL has no metafile graphic class. | Only if the game ever loads a metafile; none is known in the game data. |
+| `XDateTimeManager` | FPC `DateUtils`. | None for dates after 1899-12-30: the arithmetic is the same. |
+| `OSWGeometry` | The 3DNow! detection is not ported (`vSIMD` stays 0). | The plain x87 path runs; modern CPUs have no 3DNow! anyway. |
+| win64 notes (`OSWPersistentClasses`, `OSWUtils`, ...) | On win64 `Extended` is `Double` and there is no x87 path. | win64 is a compile check only; the product target is win32. |
+
+## Why the `Format('%g')` output can differ
+
+The general format `%g` turns a binary floating-point number into decimal text: about 15 significant digits,
+plain or scientific notation, whichever is shorter. Delphi 7 and FPC both do this, with different code.
+
+- **Different conversion algorithm.** Delphi 7 does the conversion on the x87 with 80-bit arithmetic: it scales
+  by powers of ten from a table and rounds. Each scaling step can carry a rounding error in the last bit. FPC
+  uses its own conversion, which computes the digits in a different way. When a value lies very close to the
+  halfway point between two 15-digit decimals, one may round up and the other down, and the last digit of the
+  text differs. This is the same kind of difference as with `Val` in the other direction, which is why the port
+  already has `D7Val`.
+- **Precision of the input.** In the original the value reaches `Format` as an 80-bit `Extended`. If any step on
+  the way is done in `Double` in the port, the input itself differs in the last bits, and so can the text.
+- **Notation details.** Exactly where the switch to scientific notation happens, how many digits the exponent
+  gets and whether trailing zeros are dropped are decided separately in each library. They usually match, but
+  this is not guaranteed for every value.
+- **Special values.** The text for NaN and infinity, and the sign of negative zero, are spelled by each library
+  in its own way.
+
+The decimal separator does not differ: `SaveToStream` sets it explicitly, as the original does.
+
+Fix: write the `%g` conversion the way the original does it, from the disassembly of the Delphi 7 routine in the
+exe, like `D7Val`. Then test it on a large set of values against the original's results.
+
+## Planned fixes (after the current stage)
+
+1. **Compression.** First check whether `paszlib` produces the same bytes as zlib 1.0.4 at the level and
+   strategy the game uses, on representative data. If it does not, port the zlib 1.0.4 deflate that is linked
+   into the exe, from the disassembly, as a compat unit, and use it for every write path.
+2. **`%g` formatting.** Port the Delphi 7 float-to-text routine (see above) and use it in `OSWFileObj` and in
+   every other place where the game writes floats as text.
