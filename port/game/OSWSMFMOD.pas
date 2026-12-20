@@ -370,8 +370,8 @@ begin
     SoundFile.LoadFromFile(FileName);
     if SoundFile.WAVDataSize <> 0 then
     begin
-      FSampling.Assign(SoundFile.FSampling);
-      if SoundFile.FSampling.FNbChannels > 1 then
+      FSampling.Assign(SoundFile.Sampling);
+      if SoundFile.Sampling.NbChannels > 1 then
         FSample := FSOUND_Sample_Load(-1, PChar(SoundFile.WAVData), $A001, 0, SoundFile.WAVDataSize)
       else
         FSample := FSOUND_Sample_Load(-1, PChar(SoundFile.WAVData), $9001, 0, SoundFile.WAVDataSize);

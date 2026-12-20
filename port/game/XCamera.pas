@@ -186,6 +186,10 @@ type
     FDynFogOffset: Single; { 3D0 }
     function CameraList: TXCameraList;
   public
+    property DynFogDepth: Boolean read FField0241;                { 3BC, parser key DynFogDepth }
+    property DynFogStart: Single read FDynFogStart;
+    property DynFogEnd: Single read FDynFogEnd;
+    property DynFogDensity: Single read FDynFogDensity;
     constructor Create(AOwner: TComponent); override;                    { 7A5244 }
     destructor Destroy; override;                                         { 7A5884 }
     { virtual slot 12 (DoProgress, OSWScene name Sub_00890850; inherited 0x4CBB04): one camera step }

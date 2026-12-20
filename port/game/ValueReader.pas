@@ -18,7 +18,9 @@ function Sub_008467EC(const FileName: AnsiString): AnsiString;
 function Sub_00846810(const FileName: AnsiString): AnsiString;
 procedure Sub_00846868(const BaseFile, FileName: AnsiString; var S: AnsiString);
 procedure Sub_00846924(const FileName: AnsiString; var S: AnsiString);
-function Sub_008469A4: Byte;
+function Sub_008469A4: Byte; overload;
+{ the same routine as callers pass it a file name in EAX (ignored; always True) }
+function Sub_008469A4(const FileName: AnsiString): Boolean; overload;
 procedure Sub_008469A8(Stream: TStream);
 function ReadValueText(Stream: TStream): AnsiString;
 function ReadNativeString(Stream: TStream): AnsiString; overload;
@@ -171,6 +173,11 @@ end;
 function Sub_008469A4: Byte;
 begin
   Result := 1;
+end;
+
+function Sub_008469A4(const FileName: AnsiString): Boolean;
+begin
+  Result := True;
 end;
 
 { $008469A8: skips a length-prefixed block }

@@ -220,7 +220,9 @@ type
     FRangeTop: Integer;                          { DC }
     FRangeRight: Integer;                        { E0 }
     FRangeBottom: Integer;                       { E4 }
+  public { f2: read/written directly by XMiniMap (native field access) }
     FViewQuad: TXSpaceQuad;                      { E8 }
+  private
     FGroundQuad: TXSpaceQuad;                    { 118 }
     FProgressMode: Byte;                         { 148 }
     FSectorCulling: Byte;                        { 149 }
@@ -240,7 +242,9 @@ type
     FUnknownEvent180: TDirectRenderEvent;        { 180 }
     FOnChange: TXSpaceChangeEvent;               { 188 }
     FGameObjects: TPersistentObjectList;         { 190 }
+  public { f2: read by XPlayer }
     FAddedCount: Integer;                        { 194 }
+  private
     FFreeSlot: Integer;                          { 198 }
     FReuseFreeSlot: Boolean;                     { 19C }
     FSortedPool: TObject;                        { 1A0 TXRenderPoolCollection }

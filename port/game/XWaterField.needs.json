@@ -1,0 +1,5 @@
+[
+ {"unit": "XWater", "decl": "TXWaterManager: function Sub_00851CB8: Single; function Sub_00851CD8: Single; function Sub_00852264: Single; public fields (or read/write properties) Shader: TXWaterShader (+$10) and Member1122: TObject (+$14)", "why": "0x73B678 water level offset, 0x73ACC8 per-frame update (result discarded), 0x73B91D far distance of the water render pool item, 0x73ACCF shader, 0x73B959 stores the new pool item at manager +$14"},
+ {"unit": "XWaterShader", "decl": "TXWaterShader: function Sub_0085600C: Boolean; public read access to CustomTexCoord (+$19C) and CustomTexCoordScale (+$1A0)", "why": "0x73ACD2 shader active test, 0x73ACE2/0x73ACE8 custom texture coordinates of the water fields"},
+ {"unit": "XSpacePartition", "decl": "TXSpacePartition.PoolRenderWater (0x826B30) visible to other units (public)", "why": "0x73B92D passes it as the OnRender event of the water fields' render pool item (TXRenderPoolCollection.Sub_00545E0C)"}
+]

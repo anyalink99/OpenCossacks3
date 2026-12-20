@@ -2317,7 +2317,7 @@ begin
   FLine := TXStretchLogicLine.Create;
   FFormation := nil;
   FRows := TPersistentObjectList.Create;
-  FRows.FOwnsItems := False;
+  FRows.OwnsItems := False;
 end;
 
 destructor TXStretchLogicLinesCollection.Destroy;
@@ -2732,7 +2732,7 @@ end;
 constructor TXStretchGroupInfoList.Create;
 begin
   inherited Create;
-  FOwnsItems := False;
+  OwnsItems := False;
 end;
 
 destructor TXStretchGroupInfoList.Destroy;

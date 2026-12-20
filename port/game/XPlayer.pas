@@ -69,7 +69,7 @@ type
     procedure Sub_0078A1BC(const FileName: string; B: Integer);
     procedure Sub_0078A21C(const FileName: string; B: Integer);
     function Sub_0078A27C: TXArmy;
-    procedure Sub_0078A304;
+    procedure Sub_0078A304(Index: Integer);              { deletes army Index (EDX passed on), renumbers }
     procedure Sub_0078A368;
     function Sub_0078A374: Integer;
     function Sub_0078A37C(const Name: string): Integer;
@@ -288,8 +288,8 @@ type
     procedure Sub_0078EF74(Stream: TStream);
     procedure Sub_0078F2F0(Stream: TStream);
     procedure Sub_0078F664(const Name: string);
-    procedure Sub_0078F670;
-    function Sub_0078F68C: Integer;
+    procedure Sub_0078F670(Index: Integer);              { EDX passed on to 0x78F68C }
+    procedure Sub_0078F68C(Index: Integer);              { EDX passed on to TXStateMachine 0x863A54 (select state) }
     procedure Sub_0078F698(Actor: TXGameObject; State: Integer; Time: Single);
     procedure Sub_0078F6D0(Actor: TXGameObject);
     procedure Sub_0078F704(Group: TXGroup; State: Integer; Time: Single);
@@ -637,11 +637,11 @@ begin
   Result.FName := 'army' + IntToStr(Sub_0078A374);
 end;
 
-procedure TXArmies.Sub_0078A304;
+procedure TXArmies.Sub_0078A304(Index: Integer);
 var
   I, J: Integer;
 begin
-  Items.Sub_0089E128;
+  Items.Sub_0089E128(Index);
   for I := 0 to Sub_0078A374 - 1 do
     for J := 0 to Sub_0078A03C(I).FGroups.Count - 1 do
       TXGroup(Sub_0078A03C(I).FGroups.Sub_0089DF30(J)).FArmyIndex := I;
@@ -2295,7 +2295,7 @@ end;
 { the game mode of the project (0 none, 1 edit, 2 run: Sub_00789B54) }
 function TXPlayer.Sub_0078E2EC: Byte;
 begin
-  Result := TXProject(FPlayers.FProject).FMode;
+  Result := Byte(TXProject(FPlayers.FProject).FMode);
 end;
 
 function TXPlayer.Sub_0078E2F8: Boolean;
@@ -2310,12 +2310,12 @@ procedure TXPlayer.Sub_0078E320(Value: TObject);
 begin
   if (Value = FRace) or (Value = nil) then Exit;
   FRace := Value;
-  Sub_0078E470(TXRace(FRace).FStateMachine);
-  Sub_0078E484(TXRace(FRace).FGroupStateMachine);
+  Sub_0078E470(TXRace(FRace).FGlobalStateMachine);
+  Sub_0078E484(TXRace(FRace).FGroupsStateMachine);
   FGlobalStateMachineEnabled := TXRace(FRace).FGlobalStateMachineEnabled;
-  FGroupsEnabled := TXRace(FRace).FGroupsEnabled;
-  Sub_0078E498(TXRace(FRace).FStateMachineInterval);
-  Sub_0078E4A0(TXRace(FRace).FGroupsInterval);
+  FGroupsEnabled := TXRace(FRace).FGroupsStateMachineEnabled;
+  Sub_0078E498(TXRace(FRace).FGlobalStateMachineInterval);
+  Sub_0078E4A0(TXRace(FRace).FGroupsStateMachineInterval);
   FStateMachineAccumulator := 0;
   FField40 := 0;
 end;
@@ -2633,7 +2633,7 @@ begin
   if Sub_0078E2E0 = nil then Exit;
   Race := TXRaces(Sub_0078E2E0).Sub_00572DF0(RaceName);
   if Race <> nil then
-    Objects := TXRace(Race).FObjects
+    Objects := TXRace(Race).FObjectCollection
   else
     Objects := nil;
   if Objects = nil then Exit;
@@ -2642,7 +2642,10 @@ begin
   Result := TXGameObject(TXSpacePartition(Sub_0078E3D0).Sub_004C9EE4(TXGameObject)); { VMT +$6C AddNewChild }
   Result.Sub_007C76B8(Item.GetLODActor);
   Result.Sub_007C7300(Self);
-  Result.Sub_007C6E28(Item.GetProperties(A1, A2, A3, A4, A5, A6, A7), Pos);
+  { the seven values are the property arguments of 0x7C6E28 (pushed before 0x573AD8 GetProperties) }
+  Result.Sub_007C6E28(Item.GetProperties, Pos, TXBaseProperty(Pointer(PtrInt(A1))),
+    TXBaseProperty(Pointer(PtrInt(A2))), TXBaseProperty(Pointer(PtrInt(A3))), TXBaseProperty(Pointer(PtrInt(A4))),
+    TXBaseProperty(Pointer(PtrInt(A5))), TXBaseProperty(Pointer(PtrInt(A6))), TXBaseProperty(Pointer(PtrInt(A7))));
   Sub_0078EC30(Result);
 end;
 
@@ -2867,16 +2870,16 @@ begin
   FStateMachine.Sub_00863A38(Name);
 end;
 
-procedure TXPlayer.Sub_0078F670;
+procedure TXPlayer.Sub_0078F670(Index: Integer);
 begin
   FStateMachine.FField0842 := Self;
-  Sub_0078F68C;
+  Sub_0078F68C(Index);
   FStateMachine.Sub_00863984;
 end;
 
-function TXPlayer.Sub_0078F68C: Integer;
+procedure TXPlayer.Sub_0078F68C(Index: Integer);
 begin
-  Result := FStateMachine.Sub_00863A54;
+  FStateMachine.Sub_00863A54(Index);
 end;
 
 procedure TXPlayer.Sub_0078F698(Actor: TXGameObject; State: Integer; Time: Single);
@@ -3022,7 +3025,7 @@ end;
 { the space partition of the render tree }
 function TXPlayers.Sub_0078F898: TObject;
 begin
-  Result := TXProject(FProject).GetRender.FField034.FSpacePartition;
+  Result := TXProject(FProject).GetRender.FRenderTree.SpacePartition;
 end;
 
 function TXPlayers.Sub_0078F8B0: TObject;
@@ -3269,7 +3272,7 @@ begin
     begin
       P := Sub_0078FE38;
       P.Sub_0078EF74(Stream);
-      if TXRecordManager(TXProject(FProject).FRecordManager).FField01C then
+      if TXRecordManager(TXProject(FProject).FRecordManager).FMode <> 0 then   { TXLan +1C }
         P.Sub_0078E444(0);
     end;
     if Stream.Position < Stream.Size then
@@ -3499,7 +3502,7 @@ begin
   Point := FFrmPoint;
   World := TXProject(FProject).FMap.FWorld;
   Point.FCollisionInterface.SetWorld(World);
-  Sub_0085C838(Point.FCollisionInterface.FPath, 0, 0, TXWorld(World).FHeight, TXWorld(World).FWidth);
+  TXPath(Point.FCollisionInterface.FPath).Sub_0085C838(0, 0, TXWorld(World).FHeight, TXWorld(World).FWidth);
   TXWorld(World).FPathGridDirty := False;
 end;
 

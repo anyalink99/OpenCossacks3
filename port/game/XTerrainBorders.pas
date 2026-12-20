@@ -42,15 +42,7 @@ type
   end;
 
   { The local record Sub_0077984C hands to TXTerrainDataLite.Sub_0059C900 (game stack frame -$24 .. -$8). }
-  TXTerrainLitePaint = packed record
-    Row: Integer;                                  { 00 }
-    Col: Integer;                                  { 04 }
-    B8, B9: Byte;                                  { 08, 09 }
-    Unused: array[0..13] of Byte;                  { 0A not written by the game }
-    B18: Byte;                                     { 18 }
-    B19: Byte;                                     { 19 }
-    Index: SmallInt;                               { 1A }
-  end;
+  TXTerrainLitePaint = TXTerrainDataLitePaint;   { Row = X (00), Col = Y (04), B8 = Radius, B9 = Round, B18 = Disabled }
 
   TXTerrainBorders = class(TOSWSceneObject)
   private
@@ -177,6 +169,11 @@ implementation
 uses
   Math, OSWOpenGL, OSWState, XMath, XTerrain, XTerrainData, XTile, XHeightField, XHorizonRender, XLightShader;
 
+type
+  { XHeightField declares its own TTexPoint; the class interface uses the one of OSWVectorTypes }
+  TTexPoint = OSWVectorTypes.TTexPoint;
+  PXTerrainDataLiteVector = ^TXTerrainDataLiteVector;
+
 const
   { 0x8FA574: glColorMaterial modes indexed by TileColorMode (1..3). }
   BorderColorMaterialModes: array[1..3] of Cardinal = (GL_EMISSION, GL_AMBIENT, GL_DIFFUSE);
@@ -230,7 +227,7 @@ begin
   FGrids[7].OnChange := Changed7;
   for I := 0 to 7 do
   begin
-    FFields[I] := TOSWSceneObject(AddNewChild(TOSWHeightField));    { VMT+$6C }
+    FFields[I] := TOSWSceneObject(Sub_004C9EE4(TOSWHeightField));    { VMT+$6C }
     FFields[I].Direction.X := 0;
     FFields[I].Direction.Y := 1;
     FFields[I].Direction.Z := 0;
@@ -282,7 +279,7 @@ begin
     FGrids[I].Free;
   for I := 0 to 11 do
     FDisplayLists[I].Free;
-  DeleteChildren;                                                 { VMT+$78 }
+  Sub_004C9A64;                                                   { VMT+$78 DeleteChildren }
   DestroyFramebuffers;
 end;
 
@@ -342,7 +339,7 @@ constructor TXTerrainBorders.Create(AOwner: TComponent);
 begin
   inherited Create(AOwner);
   VisibilityCulling := vcNone;
-  ObjectStyle := TOSWObjectStyles(Byte($09));                     { byte 0x779314 }
+  ObjectStyle := [osDirectDraw, osNoVisibilityCulling];                     { byte 0x779314 }
   FUseDisplayLists := True;
   FPolygonFactor := 0.5;
   FPolygonUnits := 0.5;
@@ -431,33 +428,33 @@ begin
   if (T = nil) or not Apply or (Brush.Index <= -1) or (Brush.Disabled <> 0) then
     Exit;
   FillChar(Info, SizeOf(Info), 0);
-  Info.B18 := 0;
+  Info.Disabled := 0;
   Info.Index := Brush.Index;
-  Info.B8 := Brush.B9;
-  Info.B9 := Brush.BA;
-  Info.Col := Floor(Trunc(FBorderSize * 2) + (X * 2 + T.FD4));
-  Info.Row := Floor(Y * 2 - T.FD8);
+  Info.Radius := Brush.B9;
+  Info.Round := Brush.BA;
+  Info.Y := Floor(Trunc(FBorderSize * 2) + (X * 2 + T.FD4));
+  Info.X := Floor(Y * 2 - T.FD8);
   FGrids[0].Sub_0059C900(Info, Res);
-  Info.Col := Floor(X * 2 + T.FD4);
-  Info.Row := Floor(Y * 2 - T.FD8);
+  Info.Y := Floor(X * 2 + T.FD4);
+  Info.X := Floor(Y * 2 - T.FD8);
   FGrids[1].Sub_0059C900(Info, Res);
-  Info.Col := Floor(X * 2 - T.FD4);
-  Info.Row := Floor(Y * 2 - T.FD8);
+  Info.Y := Floor(X * 2 - T.FD4);
+  Info.X := Floor(Y * 2 - T.FD8);
   FGrids[2].Sub_0059C900(Info, Res);
-  Info.Col := Floor(Trunc(FBorderSize * 2) + (X * 2 + T.FD4));
-  Info.Row := Floor(Y * 2 + T.FD8);
+  Info.Y := Floor(Trunc(FBorderSize * 2) + (X * 2 + T.FD4));
+  Info.X := Floor(Y * 2 + T.FD8);
   FGrids[3].Sub_0059C900(Info, Res);
-  Info.Col := Floor(X * 2 - T.FD4);
-  Info.Row := Floor(Y * 2 + T.FD8);
+  Info.Y := Floor(X * 2 - T.FD4);
+  Info.X := Floor(Y * 2 + T.FD8);
   FGrids[4].Sub_0059C900(Info, Res);
-  Info.Col := Floor(Trunc(FBorderSize * 2) + (X * 2 + T.FD4));
-  Info.Row := Floor(Trunc(FBorderSize * 2) + (Y * 2 + T.FD8));
+  Info.Y := Floor(Trunc(FBorderSize * 2) + (X * 2 + T.FD4));
+  Info.X := Floor(Trunc(FBorderSize * 2) + (Y * 2 + T.FD8));
   FGrids[5].Sub_0059C900(Info, Res);
-  Info.Col := Floor(X * 2 + T.FD4);
-  Info.Row := Floor(Trunc(FBorderSize * 2) + (Y * 2 + T.FD8));
+  Info.Y := Floor(X * 2 + T.FD4);
+  Info.X := Floor(Trunc(FBorderSize * 2) + (Y * 2 + T.FD8));
   FGrids[6].Sub_0059C900(Info, Res);
-  Info.Col := Floor(X * 2 - T.FD4);
-  Info.Row := Floor(Trunc(FBorderSize * 2) + (Y * 2 + T.FD8));
+  Info.Y := Floor(X * 2 - T.FD4);
+  Info.X := Floor(Trunc(FBorderSize * 2) + (Y * 2 + T.FD8));
   FGrids[7].Sub_0059C900(Info, Res);
 end;
 
@@ -774,8 +771,8 @@ begin
   Idx := 1;
   if (T.FD0 <> nil) and (TXTerrainSet(T.FD0).GetDefaultTileBlock <> nil) then
     Idx := TXTerrainSet(T.FD0).GetDefaultTileBlock.LibMatIndex;
-  if (T.FCC.FAC <> nil) and (Idx < T.FCC.FAC.F34.Count) then
-    Tex := TOSWLibMaterial(T.FCC.FAC.F34.Sub_004F0BE4(Idx)).Material;
+  if (T.FCC.MaterialLibrary <> nil) and (Idx < T.FCC.MaterialLibrary.Materials.Count) then
+    Tex := TOSWLibMaterial(T.FCC.MaterialLibrary.Materials.Sub_004F0BE4(Idx)).Material;
   if Tex <> nil then
   begin
     M.Texture.FilteringQuality := Tex.Texture.FilteringQuality;
@@ -887,7 +884,7 @@ begin
   Res := 0;
   SX := 0;
   SY := 0;
-  M.Sub_0059B854(Round(AX) + M.Width div 2, Round(AY) + M.Height div 2, Q);
+  Q := M.Sub_0059B854(Round(AX) + M.Width div 2, Round(AY) + M.Height div 2);
   Count := 0;
   for I := 0 to 3 do
   begin
@@ -988,18 +985,18 @@ var
 
   procedure ApplyLayer(const L: TXTerrainBorderLayer);
   begin
-    if T.FCC.Sub_0081872C.F84 then
-      T.FCC.FAC.F34.Sub_004F0BE4(L.TextureIndex).Sub_004F00DC(P1)
+    if T.FCC.Sub_0081872C.Member1217 then
+      T.FCC.MaterialLibrary.Materials.Sub_004F0BE4(L.TextureIndex).Sub_004F00DC(P1)
     else
-      T.FCC.FAC.F34.Sub_004F0BE4(L.TextureIndex).Sub_004F0304(P1, T.FCC.Sub_0081872C.F44);
+      T.FCC.MaterialLibrary.Materials.Sub_004F0BE4(L.TextureIndex).Sub_004F0304(P1, T.FCC.Sub_0081872C.TextureMatrix);
   end;
 
   procedure UnApplyLayer(const L: TXTerrainBorderLayer);
   begin
-    if T.FCC.Sub_0081872C.F84 then
-      T.FCC.FAC.F34.Sub_004F0BE4(L.TextureIndex).Sub_004F025C(P1)
+    if T.FCC.Sub_0081872C.Member1217 then
+      T.FCC.MaterialLibrary.Materials.Sub_004F0BE4(L.TextureIndex).Sub_004F025C(P1)
     else
-      T.FCC.FAC.F34.Sub_004F0BE4(L.TextureIndex).Sub_004F047C(P1);
+      T.FCC.MaterialLibrary.Materials.Sub_004F0BE4(L.TextureIndex).Sub_004F047C(P1);
   end;
 
 begin
@@ -1007,21 +1004,21 @@ begin
   S := TOSWStateCache(P1.GLStates);
   SetupTileMaterial(P3);
   if not P3.Texture.Sub_004ED140 then
-    P3.Texture.Sub_VMT14;                                         { virtual at VMT+$14, no parameters }
+    P3.Texture.Sub_004ED14C;                                           { virtual at VMT+$14, no parameters }
   if not GL_EXT_framebuffer_object then                           { flag 0x901B8D }
     Exit;
   glMatrixMode(GL_TEXTURE); glPushMatrix; glLoadIdentity; glScalef(1 / 256, 1 / 256, 1);
   glMatrixMode(GL_MODELVIEW); glPushMatrix; glLoadIdentity; glViewport(0, 0, 512, 512);
   L5 := TileColorMode;
-  L13 := S.F115;
-  L15 := (S.F8D and 1) <> 0;
-  L16 := (S.F8C and $80) <> 0;
-  L14 := (S.F8C and 8) <> 0;
-  LC := S.F150;
-  L10 := S.F154;
-  L11 := S.F131;
-  L12 := S.F133;
-  L17 := (S.F8E and $10) <> 0;
+  L13 := Byte(S.DepthFunc);
+  L15 := S.Sub_StateEnabled(stLighting);                       { bit 8 }
+  L16 := S.Sub_StateEnabled(stFog);                            { bit 7 }
+  L14 := S.Sub_StateEnabled(stColorMaterial);                  { bit 3 }
+  LC := S.ColorMaterialFace;
+  L10 := S.ColorMaterialMode;
+  L11 := Byte(S.BlendSrc);                                     { +131 }
+  L12 := Byte(S.BlendDst);                                     { +133 }
+  L17 := S.Sub_StateEnabled(stTexture2D);                      { bit 20 }
   S.Sub_0088F2D0(P4);
   glClear(GL_COLOR_BUFFER_BIT or GL_DEPTH_BUFFER_BIT);
   S.Sub_0088FB14(3);
@@ -1074,7 +1071,7 @@ begin
           S.Sub_0088EFE8(7);
           S.Sub_0088EF90(3);
           S.Sub_0088FC8C(GL_FRONT_AND_BACK, BorderColorMaterialModes[L5]);
-          P2.Sub_0059B808(I, J, Col);
+          PXTerrainDataLiteVector(@Col)^ := P2.Sub_0059B808(I, J);
           Sub_004A35F4(Col, 0.5);
           S.Sub_0088EFE8($14);
           S.Sub_0088FB78(4, 6);
@@ -1126,6 +1123,15 @@ var
   Radius: Single;
   Center: TVector;
   Shader: TXLightShader;
+  { the game reads [Self+$114] (TXTerrain) and its +$C8 (TXTerrainData) at every use }
+  function Terrain: TXTerrain;
+  begin
+    Result := TXTerrain(FTerrain);
+  end;
+  function TerrainData: TXTerrainData;
+  begin
+    Result := TXTerrain(FTerrain).FC8;
+  end;
   procedure Sub_0077CA80(var List: TOSWListHandle; var Field: TOSWSceneObject; var Dirty: Byte);
   begin
     if FUseDisplayLists then
@@ -1184,9 +1190,9 @@ var
   end;
 
 begin
-  B22 := (TOSWStateCache(P1.GLStates).F8F and 4) <> 0;
-  L28 := TOSWStateCache(P1.GLStates).F140;
-  L2C := TOSWStateCache(P1.GLStates).F144;
+  B22 := TOSWStateCache(P1.GLStates).Sub_StateEnabled(stPolygonOffsetFill); { bit 26 }
+  L28 := TOSWStateCache(P1.GLStates).PolygonOffsetFactor;
+  L2C := TOSWStateCache(P1.GLStates).PolygonOffsetUnits;
   TOSWStateCache(P1.GLStates).Sub_0088FC48(FPolygonFactor, FPolygonUnits);
   TOSWStateCache(P1.GLStates).Sub_0088EF90(26);
   L18 := 0.2;
@@ -1223,7 +1229,7 @@ begin
     if FFields[7].Material.Texture.Sub_004ED140 then FDirty[7] := FDirty[7] and not 2;
     RenderTileTexture(P1, FGrids[7], FFields[7].Material, FFramebuffers[7]);
   end;
-  Shader := TXLightShader(Terrain.FCC.F178.F190);
+  Shader := TXLightShader(Terrain.FCC.ShadowMap.LightShader);
   if Shader.F30 and Shader.GetGLSLSupport then
   begin
     Shader.SetShaderTarget(2);
@@ -1236,11 +1242,11 @@ begin
   R.origin := P1.cameraPosition;
   R.clippingDirection := P1.cameraDirection;
   R.viewPortRadius := P1.rcci.viewPortRadius;
-  R.farClippingDistance := TXHorizonRender(Parent).Sub_00777CD0 + TOSWScene(P1.scene).F4C.FA8;
+  R.farClippingDistance := TXHorizonRender(Parent).Sub_00777CD0 + TOSWScene(P1.scene).CurrentGLCamera.DepthOfView;
   R.frustum := Sub_004A7D00(Sub_004A405C(L104, L144));
-  Radius := Sub_00789224(FGrids[0]);
+  Radius := GridRadius(FGrids[0]);
   Center := FFields[0].Sub_004CA428;
-  if Sub_004A7E28(Center, Radius, R) then begin
+  if Sub_004A7E28(PAffineVector(@Center)^, R, Radius) then begin
     FFields[0].Material.Sub_004EF810(P1);
     glPushMatrix;
     glMultMatrixf(PGLfloat(FFields[0].Sub_004CA154));
@@ -1250,9 +1256,9 @@ begin
     Inc(BorderTrianglesRendered, TriangleCount(FGrids[0]));
     Inc(BorderTilesRendered);
   end;
-  Radius := Sub_00789224(FGrids[2]);
+  Radius := GridRadius(FGrids[2]);
   Center := FFields[2].Sub_004CA428;
-  if Sub_004A7E28(Center, Radius, R) then begin
+  if Sub_004A7E28(PAffineVector(@Center)^, R, Radius) then begin
     FFields[2].Material.Sub_004EF810(P1);
     glPushMatrix;
     glMultMatrixf(PGLfloat(FFields[2].Sub_004CA154));
@@ -1262,9 +1268,9 @@ begin
     Inc(BorderTrianglesRendered, TriangleCount(FGrids[2]));
     Inc(BorderTilesRendered);
   end;
-  Radius := Sub_00789224(FGrids[5]);
+  Radius := GridRadius(FGrids[5]);
   Center := FFields[5].Sub_004CA428;
-  if Sub_004A7E28(Center, Radius, R) then begin
+  if Sub_004A7E28(PAffineVector(@Center)^, R, Radius) then begin
     FFields[5].Material.Sub_004EF810(P1);
     glPushMatrix;
     glMultMatrixf(PGLfloat(FFields[5].Sub_004CA154));
@@ -1274,9 +1280,9 @@ begin
     Inc(BorderTrianglesRendered, TriangleCount(FGrids[5]));
     Inc(BorderTilesRendered);
   end;
-  Radius := Sub_00789224(FGrids[7]);
+  Radius := GridRadius(FGrids[7]);
   Center := FFields[7].Sub_004CA428;
-  if Sub_004A7E28(Center, Radius, R) then begin
+  if Sub_004A7E28(PAffineVector(@Center)^, R, Radius) then begin
     FFields[7].Material.Sub_004EF810(P1);
     glPushMatrix;
     glMultMatrixf(PGLfloat(FFields[7].Sub_004CA154));
@@ -1286,9 +1292,9 @@ begin
     Inc(BorderTrianglesRendered, TriangleCount(FGrids[7]));
     Inc(BorderTilesRendered);
   end;
-  Radius := Sub_00789224(FGrids[6]);
+  Radius := GridRadius(FGrids[6]);
   Center := FFields[6].Sub_004CA428;
-  if Sub_004A7E28(Center, Radius, R) then begin
+  if Sub_004A7E28(PAffineVector(@Center)^, R, Radius) then begin
     FFields[6].Material.Sub_004EF810(P1);
     glPushMatrix;
     glMultMatrixf(PGLfloat(FFields[6].Sub_004CA154));
@@ -1387,9 +1393,9 @@ begin
     Inc(BorderTrianglesRendered, TriangleCount(FGrids[6]));
     Inc(BorderTilesRendered);
   end;
-  Radius := Sub_00789224(FGrids[1]);
+  Radius := GridRadius(FGrids[1]);
   Center := FFields[1].Sub_004CA428;
-  if Sub_004A7E28(Center, Radius, R) then begin
+  if Sub_004A7E28(PAffineVector(@Center)^, R, Radius) then begin
     FFields[1].Material.Sub_004EF810(P1);
     glPushMatrix;
     glMultMatrixf(PGLfloat(FFields[1].Sub_004CA154));
@@ -1488,9 +1494,9 @@ begin
     Inc(BorderTrianglesRendered, TriangleCount(FGrids[1]));
     Inc(BorderTilesRendered);
   end;
-  Radius := Sub_00789224(FGrids[4]);
+  Radius := GridRadius(FGrids[4]);
   Center := FFields[4].Sub_004CA428;
-  if Sub_004A7E28(Center, Radius, R) then begin
+  if Sub_004A7E28(PAffineVector(@Center)^, R, Radius) then begin
     FFields[4].Material.Sub_004EF810(P1);
     glPushMatrix;
     glMultMatrixf(PGLfloat(FFields[4].Sub_004CA154));
@@ -1589,9 +1595,9 @@ begin
     Inc(BorderTrianglesRendered, TriangleCount(FGrids[4]));
     Inc(BorderTilesRendered);
   end;
-  Radius := Sub_00789224(FGrids[3]);
+  Radius := GridRadius(FGrids[3]);
   Center := FFields[3].Sub_004CA428;
-  if Sub_004A7E28(Center, Radius, R) then begin
+  if Sub_004A7E28(PAffineVector(@Center)^, R, Radius) then begin
     FFields[3].Material.Sub_004EF810(P1);
     glPushMatrix;
     glMultMatrixf(PGLfloat(FFields[3].Sub_004CA154));
@@ -1687,7 +1693,7 @@ begin
     Inc(BorderTrianglesRendered, TriangleCount(FGrids[3]));
     Inc(BorderTilesRendered);
   end;
-  Shader := TXLightShader(Terrain.FCC.F178.F190);
+  Shader := TXLightShader(Terrain.FCC.ShadowMap.LightShader);
   if Shader.F30 and Shader.GetGLSLSupport then
     TOSWStateCache(P1.GLStates).Sub_0088F244(Shader, P1);
   TOSWStateCache(P1.GLStates).Sub_0088F0E0(26, B22);
@@ -1709,6 +1715,15 @@ var
   Radius: Single;
   Center: TVector;
   Shader: TXLightShader;
+  { the game reads [Self+$114] (TXTerrain) and its +$C8 (TXTerrainData) at every use }
+  function Terrain: TXTerrain;
+  begin
+    Result := TXTerrain(FTerrain);
+  end;
+  function TerrainData: TXTerrainData;
+  begin
+    Result := TXTerrain(FTerrain).FC8;
+  end;
   procedure Sub_007827E4(var List: TOSWListHandle; var Field: TOSWSceneObject; var Dirty: Byte);
   begin
     if FUseDisplayLists then
@@ -1767,9 +1782,9 @@ var
   end;
 
 begin
-  B22 := (TOSWStateCache(P1.GLStates).F8F and 4) <> 0;
-  L28 := TOSWStateCache(P1.GLStates).F140;
-  L2C := TOSWStateCache(P1.GLStates).F144;
+  B22 := TOSWStateCache(P1.GLStates).Sub_StateEnabled(stPolygonOffsetFill); { bit 26 }
+  L28 := TOSWStateCache(P1.GLStates).PolygonOffsetFactor;
+  L2C := TOSWStateCache(P1.GLStates).PolygonOffsetUnits;
   TOSWStateCache(P1.GLStates).Sub_0088FC48(FPolygonFactor, FPolygonUnits);
   TOSWStateCache(P1.GLStates).Sub_0088EF90(26);
   L18 := 0.2;
@@ -1813,7 +1828,7 @@ begin
   R.origin := P1.cameraPosition;
   R.clippingDirection := P1.cameraDirection;
   R.viewPortRadius := P1.rcci.viewPortRadius;
-  R.farClippingDistance := TXHorizonRender(Parent).Sub_00777CD0 + TOSWScene(P1.scene).F4C.FA8;
+  R.farClippingDistance := TXHorizonRender(Parent).Sub_00777CD0 + TOSWScene(P1.scene).CurrentGLCamera.DepthOfView;
   R.frustum := Sub_004A7D00(Sub_004A405C(L104, L144));
   FFields[0].Material.Sub_004EF810(P1);
     glPushMatrix;
@@ -2262,7 +2277,7 @@ begin
   if TileColorMode = 0 then
     Color := ClrWhite
   else
-    G.Sub_0059B808(K, J, Color);
+    PXTerrainDataLiteVector(@Color)^ := G.Sub_0059B808(K, J);
 end;
 
 procedure TXTerrainBorders.Sample0(const X, Y: Single; var Z: Single; var Color: TColorVector; var TexPoint: TTexPoint);
@@ -2371,7 +2386,7 @@ begin
       if Tex.Sub_004ED284 then
         glGenerateMipmapEXT(Target);
       FBO.DestroyHandle;
-      FBO.Sub_004C18C0(Target, Tex.Sub_VMT14, 512, 512, FBO.DepthBuffer, nil);
+      FBO.Sub_004C18C0(Target, Tex.Sub_004ED14C, 512, 512, FBO.DepthBuffer, False);
     end;
   end;
 end;
@@ -2421,7 +2436,7 @@ function TXTerrainBorders.TileColorMode: Byte;
 begin
   if FTerrain <> nil then
   begin
-    Result := TXTerrain(FTerrain).FCC.F150;
+    Result := Byte(TXTerrain(FTerrain).FCC.ColorMode);
     Exit;
   end;
   Result := 0;

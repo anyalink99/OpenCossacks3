@@ -306,7 +306,7 @@ begin
     begin
       if LightShaderActive then
       begin
-        if TXTerrain(FTerrain).FCC.FFlag181 then
+        if TXTerrain(FTerrain).FCC.Flag181 then
           FLightShader.SetShaderTarget(Byte(3))
         else
           FLightShader.SetShaderTarget(Byte(2));
@@ -352,7 +352,7 @@ begin
     begin
       if LightShaderActive then
       begin
-        if TXTerrain(FTerrain).FCC.FFlag181 then
+        if TXTerrain(FTerrain).FCC.Flag181 then
           FLightShader.SetShaderTarget(Byte(3))
         else
           FLightShader.SetShaderTarget(Byte(2));

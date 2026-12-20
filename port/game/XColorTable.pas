@@ -161,6 +161,7 @@ type
     function Sub_0058AC98: TVector;                                      { GetDirectFogBack }
     property LightPatterns: TXLightPatterns read FLightPatterns write FLightPatterns;
     property DateTimeManager: TXDateTimeManager read FDateTimeManager write SetDateTimeManager;
+    property CurrTableInd: Integer read FCurrTableInd write SetCurrTableInd;
   end;
 
 function Sub_00584850(R, G, B, A: Byte): TRGBA;                         { MakeRGBA }

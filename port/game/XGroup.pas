@@ -16,31 +16,49 @@ type
   private
     FName: String; { C }
     FGameObjects: TPersistentObjectList; { 10 }
+  public { f2: read by XStretchBrush }
     FGameObjectsGrid: TXGameObjectsGrid; { 14 }
+  private
     FStateMachine: TXStateMachine; { 18 }
+  public { f2: read by XStretchBrush }
     Fpriority: Integer; { 1C }
+  private
     FInterval: Integer; { 20 }
     FDeltaTime: Double; { 28 }
     FEnabled: Boolean; { 30 }
     FStateTargetObject: TObject; { 34 }
     FStateTargetPosition: TOSWCoordinates; { 38 }
+  public { f2: read by XPlayer }
     FTagControl: Integer; { 3C }
+  private
     FField0307: Single; { 40 }
     FField0308: Single; { 44 }
+  public { f2: read by XPlayer }
     FPosition: TAffineVector; { 48 }
+  private
     FDirection: TAffineVector; { 54 }
     FNearestPoint: Boolean; { 60 }
     FDesignTime: Boolean; { 61 }
+  public { f2: read by XStretchBrush }
     FTargetPosition: TAffineVector; { 64 }
+  private
+  public { f2: read by XPlayer }
     FTargetDirection: TAffineVector; { 70 }
+  private
     FField0635: TAffineVector; { 7C }
+  public { f2: read by XStretchBrush }
     FMinX: Single; { 88 }
+  private
+  public { f2: read by XStretchBrush }
     FMinY: Single; { 8C }
+  private
     FOffsetX: Single; { 90 }
     FOffsetY: Single; { 94 }
     FRandomOffset: Boolean; { 98 }
     FMovementMode: TXMovementMode; { 99 }
+  public { f2: read by XStretchBrush }
     FAngle: Single; { 9C }
+  private
     FFindPath: Boolean; { A0 }
     FDirectPath: Boolean; { A1 }
     FDirectPathColPointCancel: Boolean; { A2 }
@@ -66,15 +84,31 @@ type
     FField0526: TPersistentObjectList; { D0 }
     FStateTargetAngle: Single; { D4 }
     FTag: Integer; { D8 }
+  public { f2: read by XStretchBrush }
     FTagFloat: Single; { DC }
+  private
     FTagString: String; { E0 }
+  public { f2: read by XStretchBrush }
     FField0819: Integer; { E4 }
+  private
+  public { f2: read by XStretchBrush }
     FField0822: TAffineVector; { E8 }
+  private
+  public { f2: read by XStretchBrush }
     FField0820: Single; { F4 }
+  private
+  public { f2: read by XStretchBrush }
     FField0821: TAffineVector; { F8 }
+  private
+  public { f2: read by XStretchBrush }
     FField0825: LongBool; { 104 }
+  private
+  public { f2: read by XStretchBrush }
     FUnknown108: Integer; { 108 }
+  private
+  public { f2: read by XStretchBrush }
     FCollisionInterface: TXCollisionInterface; { 10C }
+  private
     FField0611: Double; { 110 }
     FField0251: TPersistentObjectList; { 118 }
     FField0323: TPersistentObjectList; { 11C }
@@ -88,11 +122,17 @@ type
     FCCDirToPos: Boolean; { 145 }
     FMovementGameObjects: Integer; { 148 }
     FLastMovementTime: Single; { 14C }
+  public { f2: read by XStretchBrush }
     FPositionChanged: Boolean; { 150 }
+  private
+  public { f2: read by XPlayer }
     FArmyIndex: Integer; { 154 }
+  private
     FStateCollectingPointReached: String; { 158 }
     FFormationChanged: Boolean; { 15C }
+  public { f2: read by XStretchBrush }
     FStretchMatIndex: Integer; { 160 }
+  private
     FFlagman: TXGameObject; { 164 }
     FIntersectionKoef: Single; { 168 }
     FExtPointsBuild: Boolean; { 16C }
@@ -108,9 +148,15 @@ type
     FVisible: Boolean; { 194 }
     FField0568: TAffineVectorList; { 198 }
     FBVRayCastIntersected: Integer; { 19C }
+  public { f2: read by XStretchBrush }
     FStretchWallMode: Boolean; { 1A0 }
+  private
+  public { f2: read by XPlayer }
     FDirectDelayExecuteTime: Single; { 1A4 }
+  private
+  public { f2: read by XPlayer }
     FDirectDelayExecuteState: Integer; { 1A8 }
+  private
     FNoRebuildCmds: Boolean; { 1AC }
   public
     function Handle: Integer;

@@ -1,0 +1,6 @@
+[
+  {"unit": "XMapGenerator", "decl": "TXMapGenerator = class public FField0008: TXTerrainLocalParamsCollection {08}; FField0090: array of LongInt {90}; FField0094: array of LongInt {94}; end;", "why": "TXTerrainLocalParamsCollection.Notify 0x72F808 resizes the owner's two per-item arrays (dyn array TypeInfo 0x71C600/0x71C628, 4-byte elements); Sub_0073161C/Sub_00731750 look local parameter items up in Project.FMapGen+8. XMapGenerator is unported."},
+  {"unit": "XProject", "decl": "TXProject public FMap {5C}, FResource {50}, FMapGen {1A8} (already declared)", "why": "TXClimaticZonesCollection resolve passes"},
+  {"unit": "XMap", "decl": "TXMap.FSeasonSet {18} public", "why": "season terrain sets for tile names (0x731498, 0x731B6C)"},
+  {"unit": "XResource", "decl": "TXResource.FPatternCollection: TXPatternCollection {168} public", "why": "pattern lookup 0x7316D4"}
+]

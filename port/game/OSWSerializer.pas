@@ -91,7 +91,9 @@ type
     function Sub_00896B1C(const Name: AnsiString; Default: Single): Single;
     function Sub_00896BAC(const Name: AnsiString; const Default: AnsiString): AnsiString;
     function Sub_00896C48(const Name: AnsiString; const Default: WideString): WideString;
-    function Sub_00896CD4(const Name: AnsiString; Default: PVector; Components: Byte): TVector;
+    function Sub_00896CD4(const Name: AnsiString; Default: PVector; Components: Byte): TVector overload;
+    { same routine, the default passed as a value (Delphi passes const TVector by reference) }
+    function Sub_00896CD4(const Name: AnsiString; const Default: TVector; Components: Byte): TVector; overload;
     function Sub_00896E00(const Name: AnsiString; Default: Word): Word;
     procedure Sub_00896E90(const Name: AnsiString; Value: Boolean);
     procedure Sub_00896F1C(const Name: AnsiString; const Value: TVector; Components: Byte);
@@ -999,6 +1001,11 @@ begin
 end;
 
 { 0x896CD4 }
+function TOSWParserStruct.Sub_00896CD4(const Name: AnsiString; const Default: TVector; Components: Byte): TVector;
+begin
+  Result := Sub_00896CD4(Name, @Default, Components);
+end;
+
 function TOSWParserStruct.Sub_00896CD4(const Name: AnsiString; Default: PVector; Components: Byte): TVector;
 var
   Node: TOSWParserStruct;

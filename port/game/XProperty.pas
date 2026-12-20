@@ -28,7 +28,9 @@ type
   TXBaseProperty = class(TObject)
   private
     FOwner: TXProperties;                      { 04 }
+  public { f2: read by XPlayer }
     FEnabled: Boolean;                         { 08 }
+  private
     FStatic: Boolean;                          { 09 }
   public
     function LoadFromStruct(AStruct: TOSWParserStruct): Boolean; virtual;          { 0x83959C }
@@ -652,14 +654,20 @@ type
 
   TXStateMachineProperty = class(TXBaseProperty)
   private
+  public { f2: read by XPlayer }
     FActive: Boolean;                            { 0C }
+  private
     FStateMachine: TXStateMachine;               { 10 }
     FInitStateName: String;                      { 14 }
     FDestroyStateName: String;                   { 18 }
     FDesignInitStateName: String;                { 1C }
+  public { f2: read by XPlayer }
     FProgressOption: TXStateMachineProgressOption; { 20 }
+  private
     FProgressChildOption: TXStateMachineProgressChildrenOption; { 21 }
+  public { f2: read by XPlayer }
     FInterval: Integer;                          { 24 }
+  private
     FBeforeSaveStateName: String;                { 28 }
     FBeforeSaveStateIndex: Integer;              { 2C }
     FAfterLoadStateName: String;                 { 30 }
@@ -888,10 +896,14 @@ type
     FDesignProperty: TXDesignProperty;           { 10 }
     FStringProperty: TXStringProperty;           { 14 }
     FCollisionMaskProperty: TXCollisionMaskProperty; { 18 }
+  public { f2: read by XPlayer }
     FCollisionMeshProperty: TXCollisionMeshProperty; { 1C }
+  private
     FActorProperty: TXActorProperty;             { 20 }
     FMaterialProperty: TXMaterialProperty;       { 24 }
+  public { f2: read by XPlayer }
     FStateMachineProperty: TXStateMachineProperty; { 28 }
+  private
     FMoveProperty: TXMoveProperty;               { 2C }
     FRotateProperty: TXRotateProperty;           { 30 }
     FSoundProperty: TXSoundProperty;             { 34 }
@@ -978,6 +990,10 @@ type
     function Sub_00846754(AProperty: TXBaseProperty): Boolean; inline;
     function Sub_00846764(AProperty: TXBaseProperty): Boolean; inline;
   end;
+
+{ 0x846754 / 0x846764 called in procedure form (the TXProperties in EAX is not used) }
+function Sub_00846754(AProperties: TXProperties; AProperty: TXBaseProperty): Boolean;
+function Sub_00846764(AProperties: TXProperties; AProperty: TXBaseProperty): Boolean;
 
 const
   { typed constant 0x8FA7C4 }
@@ -5362,6 +5378,18 @@ end;
 function TXProperties.Sub_00846764(AProperty: TXBaseProperty): Boolean;
 begin
   Result := GetPropertyStatic(AProperty);
+end;
+
+
+
+function Sub_00846754(AProperties: TXProperties; AProperty: TXBaseProperty): Boolean;
+begin
+  Result := AProperties.Sub_00846754(AProperty);
+end;
+
+function Sub_00846764(AProperties: TXProperties; AProperty: TXBaseProperty): Boolean;
+begin
+  Result := AProperties.Sub_00846764(AProperty);
 end;
 
 

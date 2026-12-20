@@ -1712,7 +1712,7 @@ begin
         W := R.Sub_005B4180;
       case K15 of
         1: TXGroup(L10).Sub_007B2004(W);
-        3: TXPlayer(L1C).Sub_0078F670;   { the game passes W in EDX; 0x78F670 ignores it }
+        3: TXPlayer(L1C).Sub_0078F670(W);  { W in EDX reaches the state machine select 0x863A54 }
         2: TXGameObject(LC).Sub_007CA4F8(W);
         4: Prj(Self).GetGuiBaseControl.Sub_0076C98C(W);
       end;

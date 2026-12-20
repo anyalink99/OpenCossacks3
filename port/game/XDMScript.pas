@@ -166,10 +166,13 @@ type
     procedure Sub_0070EA28;
     function Sub_0070DAF8: TXSerialProcList;                     { serial procedures (created on demand) }
     procedure RegisterProc(const Decl: AnsiString; Handler: Pointer);  { slot $30 as a method pointer (XDScriptSteamAPP) }
+    function Sub_0070E9FC(const AName: AnsiString): TDSBaseObject;  { 0x70E9FC: function by name, own then program F94 }
     property Project: TXProject read F4C write F4C;
   end;
 
 function Sub_00705944: TXDMScript;
+{ 0x70E9FC called in procedure form (Self in EAX) }
+function Sub_0070E9FC(Script: TXDMScript; const AName: AnsiString): TDSBaseObject;
 procedure Sub_00705980;
 function Sub_0070599C: Boolean;
 procedure Sub_007059A8(Proc: Pointer; const Args: array of Pointer);
@@ -2092,6 +2095,20 @@ procedure TXDMScript.Sub_0070EA28;
 begin
   FFA := True;
 end;
+
+function TXDMScript.Sub_0070E9FC(const AName: AnsiString): TDSBaseObject;
+begin
+  Result := Sub_0051FC8C(AName);
+  if (Result = nil) and (F94 <> nil) then
+    Result := F94.Sub_0051FC8C(AName);
+end;
+
+function Sub_0070E9FC(Script: TXDMScript; const AName: AnsiString): TDSBaseObject;
+begin
+  Result := Script.Sub_0070E9FC(AName);
+end;
+
+
 initialization
   Dec(gDMScriptInit);
 finalization

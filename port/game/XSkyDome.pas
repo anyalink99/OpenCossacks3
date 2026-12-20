@@ -130,13 +130,8 @@ const
   cWhiteColor: TVector = (1, 1, 1, 1);           { 0x008F590C }
   cBlueColor: TVector = (0, 0, 1, 1);            { 0x008F598C }
   cXYZHmgVector: TVector = (1, 1, 1, 0);         { 0x008F4A8C }
-  { state ordinals of the state cache }
-  stBlend = 2;
-  stCullFace = 4;
-  stDepthTest = 5;
-  stFog = 7;
-  stLighting = 8;
-  stScissor = $17;
+  { the game passes state ordinal $17 (stClipPlane0 of OSWState, GL_CLIP_PLANE0) where this unit saves/disables
+    the clip plane around the dome }
 
 { ors the low byte of an object style set with Bits (the game sets style bits by their byte value) }
 function StyleOr(const Styles: TOSWObjectStyles; Bits: Byte): TOSWObjectStyles;
@@ -504,7 +499,7 @@ begin
       FDownSkyDomeBand.FStartColor.SetColor(FColorTableInterface.Sub_00588490);
       FDownSkyDomeBand.FStopColor.SetColor(FColorTableInterface.Sub_00588490);
     end;
-    FStars.Sub_0058B434(ProgressTime);
+    FStars.Sub_0058B434;
     inherited Sub_00890850(ProgressTime);
   end;
 end;
@@ -547,7 +542,8 @@ procedure TXSkyDome.Sub_004C9A0C(var rci: TRenderContextInfo);
 var
   S: Single;
   LightingWas, DepthTestWas, FogWas, CullFaceWas, ScissorWas, BlendWas: Boolean;
-  DepthMaskWas, BlendSrcWas, BlendDstWas: Byte;
+  DepthMaskWas: Boolean;
+  BlendSrcWas, BlendDstWas: TBlendFunction;
   ColorMaterialFaceWas, ColorMaterialModeWas: Cardinal;
   Diffuse, CurrentColor: TVector;
 
@@ -590,11 +586,11 @@ begin
     PushOwnProjection;
     glPushMatrix;
     DepthTestWas := StateCache(rci).Sub_StateEnabled(stDepthTest);
-    ScissorWas := StateCache(rci).Sub_StateEnabled(stScissor);
+    ScissorWas := StateCache(rci).Sub_StateEnabled(stClipPlane0);
     DepthMaskWas := StateCache(rci).DepthWriteMask;
     StateCache(rci).Sub_0088EFE8(stDepthTest);
-    StateCache(rci).Sub_0088EFE8(stScissor);
-    StateCache(rci).Sub_0088FAF8(0);
+    StateCache(rci).Sub_0088EFE8(stClipPlane0);
+    StateCache(rci).Sub_0088FAF8(False);
     ScaleToScene;
     Material.Sub_004EF810(rci);
     FUpSkyDomeBand.Sub_0058CAC8(rci);
@@ -602,7 +598,7 @@ begin
     Material.Sub_004EFAFC(rci);
     FStars.Sub_0058B4A8(rci);
     StateCache(rci).Sub_0088FAF8(DepthMaskWas);
-    StateCache(rci).Sub_0088F0E0(stScissor, ScissorWas);
+    StateCache(rci).Sub_0088F0E0(stClipPlane0, ScissorWas);
     StateCache(rci).Sub_0088F0E0(stDepthTest, DepthTestWas);
     glPopMatrix;
     PopOwnProjection;
@@ -615,20 +611,20 @@ begin
     DepthTestWas := StateCache(rci).Sub_StateEnabled(stDepthTest);
     FogWas := StateCache(rci).Sub_StateEnabled(stFog);
     CullFaceWas := StateCache(rci).Sub_StateEnabled(stCullFace);
-    ScissorWas := StateCache(rci).Sub_StateEnabled(stScissor);
+    ScissorWas := StateCache(rci).Sub_StateEnabled(stClipPlane0);
     DepthMaskWas := StateCache(rci).DepthWriteMask;
     StateCache(rci).Sub_0088EFE8(stLighting);
     StateCache(rci).Sub_0088EFE8(stDepthTest);
     StateCache(rci).Sub_0088EFE8(stFog);
     StateCache(rci).Sub_0088EFE8(stCullFace);
-    StateCache(rci).Sub_0088EFE8(stScissor);
-    StateCache(rci).Sub_0088FAF8(0);
+    StateCache(rci).Sub_0088EFE8(stClipPlane0);
+    StateCache(rci).Sub_0088FAF8(False);
     ScaleToScene;
     FUpSkyDomeBand.Sub_0058C530(rci);
     FDownSkyDomeBand.Sub_0058C530(rci);
     FStars.Sub_0058B4A8(rci);
     StateCache(rci).Sub_0088FAF8(DepthMaskWas);
-    StateCache(rci).Sub_0088F0E0(stScissor, ScissorWas);
+    StateCache(rci).Sub_0088F0E0(stClipPlane0, ScissorWas);
     StateCache(rci).Sub_0088F0E0(stCullFace, CullFaceWas);
     StateCache(rci).Sub_0088F0E0(stFog, FogWas);
     StateCache(rci).Sub_0088F0E0(stDepthTest, DepthTestWas);
@@ -644,17 +640,17 @@ begin
     PushOwnProjection;
     glPushMatrix;
     DepthTestWas := StateCache(rci).Sub_StateEnabled(stDepthTest);
-    ScissorWas := StateCache(rci).Sub_StateEnabled(stScissor);
+    ScissorWas := StateCache(rci).Sub_StateEnabled(stClipPlane0);
     DepthMaskWas := StateCache(rci).DepthWriteMask;
     BlendWas := StateCache(rci).Sub_StateEnabled(stBlend);
     BlendSrcWas := StateCache(rci).BlendSrc;
     BlendDstWas := StateCache(rci).BlendDst;
-    ColorMaterialFaceWas := StateCache(rci).Prop150;
-    ColorMaterialModeWas := StateCache(rci).Prop154;
+    ColorMaterialFaceWas := StateCache(rci).ColorMaterialFace;
+    ColorMaterialModeWas := StateCache(rci).ColorMaterialMode;
     glGetFloatv(GL_CURRENT_COLOR, @CurrentColor);
     StateCache(rci).Sub_0088EFE8(stDepthTest);
-    StateCache(rci).Sub_0088EFE8(stScissor);
-    StateCache(rci).Sub_0088FAF8(0);
+    StateCache(rci).Sub_0088EFE8(stClipPlane0);
+    StateCache(rci).Sub_0088FAF8(False);
     ScaleToScene;
     FBlendLibMaterial.Sub_004F00DC(rci);
     StateCache(rci).Sub_0088EF90(stBlend);
@@ -673,7 +669,7 @@ begin
     StateCache(rci).Sub_0088F0E0(stBlend, BlendWas);
     StateCache(rci).Sub_0088FB78(BlendSrcWas, BlendDstWas);
     StateCache(rci).Sub_0088FAF8(DepthMaskWas);
-    StateCache(rci).Sub_0088F0E0(stScissor, ScissorWas);
+    StateCache(rci).Sub_0088F0E0(stClipPlane0, ScissorWas);
     StateCache(rci).Sub_0088F0E0(stDepthTest, DepthTestWas);
     glPopMatrix;
     PopOwnProjection;
@@ -686,19 +682,19 @@ begin
     DepthTestWas := StateCache(rci).Sub_StateEnabled(stDepthTest);
     FogWas := StateCache(rci).Sub_StateEnabled(stFog);
     CullFaceWas := StateCache(rci).Sub_StateEnabled(stCullFace);
-    ScissorWas := StateCache(rci).Sub_StateEnabled(stScissor);
+    ScissorWas := StateCache(rci).Sub_StateEnabled(stClipPlane0);
     DepthMaskWas := StateCache(rci).DepthWriteMask;
     BlendWas := StateCache(rci).Sub_StateEnabled(stBlend);
     BlendSrcWas := StateCache(rci).BlendSrc;
     BlendDstWas := StateCache(rci).BlendDst;
-    ColorMaterialFaceWas := StateCache(rci).Prop150;
-    ColorMaterialModeWas := StateCache(rci).Prop154;
+    ColorMaterialFaceWas := StateCache(rci).ColorMaterialFace;
+    ColorMaterialModeWas := StateCache(rci).ColorMaterialMode;
     StateCache(rci).Sub_0088EFE8(stLighting);
     StateCache(rci).Sub_0088EFE8(stDepthTest);
     StateCache(rci).Sub_0088EFE8(stFog);
     StateCache(rci).Sub_0088EFE8(stCullFace);
-    StateCache(rci).Sub_0088EFE8(stScissor);
-    StateCache(rci).Sub_0088FAF8(0);
+    StateCache(rci).Sub_0088EFE8(stClipPlane0);
+    StateCache(rci).Sub_0088FAF8(False);
     ScaleToScene;
     StateCache(rci).Sub_0088EF90(stBlend);
     StateCache(rci).Sub_0088FB78(6, 7);
@@ -710,7 +706,7 @@ begin
     StateCache(rci).Sub_0088F0E0(stBlend, BlendWas);
     StateCache(rci).Sub_0088FB78(BlendSrcWas, BlendDstWas);
     StateCache(rci).Sub_0088FAF8(DepthMaskWas);
-    StateCache(rci).Sub_0088F0E0(stScissor, ScissorWas);
+    StateCache(rci).Sub_0088F0E0(stClipPlane0, ScissorWas);
     StateCache(rci).Sub_0088F0E0(stCullFace, CullFaceWas);
     StateCache(rci).Sub_0088F0E0(stFog, FogWas);
     StateCache(rci).Sub_0088F0E0(stDepthTest, DepthTestWas);

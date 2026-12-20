@@ -168,6 +168,7 @@ type
     function Sub_00596ED4: LongInt; inline;
     procedure Sub_00596EDC(const FileName: String);
     procedure Sub_00596F48(Stream: TStream);
+    property MaterialLibraryInterface: TXMaterialLibraryInterface read FMaterialLibraryInterface;
   end;
 
 implementation

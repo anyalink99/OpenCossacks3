@@ -16,7 +16,9 @@ type
   TXHorizonRender = class(TOSWBaseSceneObject)
   private
     FRenderTree: TOSWBaseSceneObject;            { 100 TXRenderTree (XRenderer uses this unit) }
+  public { f2: read/written directly by XMiniMap (native field access) }
     FEnabled: Boolean;                           { 104 }
+  private
     FFogCorrecting: Boolean;                     { 105 }
     FHeightFieldRender: TOSWDirectOpenGL;        { 108 }
     FSpacePartitionRender: TOSWDirectOpenGL;     { 10C }

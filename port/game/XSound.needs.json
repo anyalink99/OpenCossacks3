@@ -1,0 +1,4 @@
+[
+  {"unit": "OSWSMOpenAL", "decl": "TOSWSMOpenAL = class(TOSWSoundManager) public constructor Create; override; end; function Sub_00570BE8: Boolean;", "why": "TXSoundManager.SetSoundInterface/GetSoundInterface (interface 3) and Sub_00833A28 (OpenAL available, 0x570BE8); class 0x570B24, constructor 0x571128"},
+  {"unit": "OSWSMFMOD", "decl": "lines 373/374: SoundFile.FSampling -> SoundFile.Sampling, .FNbChannels -> .NbChannels", "why": "private fields of OSWSoundFileObjects; blocks every unit using OSWSMFMOD (XSound)"}
+]

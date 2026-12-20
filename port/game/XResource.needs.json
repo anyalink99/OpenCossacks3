@@ -1,0 +1,462 @@
+[
+ {
+  "unit": "XMapGenerator",
+  "decl": "TXGlobalParams: procedure Sub_0071CDFC(const FileName: AnsiString);",
+  "why": "load the global generator parameters (0x750C70) (XResource)"
+ },
+ {
+  "unit": "XMapGenerator",
+  "decl": "TXMapGenerator: FGlobalParams: TXGlobalParams;",
+  "why": "TXMapGenerator +04 (0x7522CF), class missing in port (XResource)"
+ },
+ {
+  "unit": "XMapGenerator",
+  "decl": "TXMapGenerator: FLocalParams: TXTerrainLocalParams;",
+  "why": "TXMapGenerator +08, object of XMapCover (0x72F958 called on it) (XResource)"
+ },
+ {
+  "unit": "XMapGenerator",
+  "decl": "TXMapGenerator: FMapCoverCollection: TXMapCoverCollection;",
+  "why": "TXMapGenerator +48, object of XMapCover (0x731854 called on it) (XResource)"
+ },
+ {
+  "unit": "XMapCover",
+  "decl": "TXTerrainLocalParams: procedure Sub_0072F958(const FileName: AnsiString);",
+  "why": "load the local terrain parameters (XResource)"
+ },
+ {
+  "unit": "XMapCover",
+  "decl": "TXMapCoverCollection: procedure Sub_00731854(const FileName: AnsiString);",
+  "why": "load the map cover collection (XResource)"
+ },
+ {
+  "unit": "XGlobalMap",
+  "decl": "TXGlobalMapGenerator: procedure Sub_0071A6CC(const FileName: AnsiString);",
+  "why": "load the global map settings (TXProject +1B0) (XResource)"
+ },
+ {
+  "unit": "XUserProfile",
+  "decl": "TXUserProfile: FStateMachine: TXStateMachine;",
+  "why": "TXUserProfile +1C: user state machine (0x753BF8) (XResource)"
+ },
+ {
+  "unit": "XCursor",
+  "decl": "TXCursorLayer: procedure Sub_005A6B74(Value: TXCursorsCollection);",
+  "why": "cursor layer takes the cursors collection (constructor 0x74E67C) (XResource)"
+ },
+ {
+  "unit": "XCursor",
+  "decl": "TXCursorsCollection: constructor Create;",
+  "why": "0x5A681C (XResource)"
+ },
+ {
+  "unit": "XCursor",
+  "decl": "TXCursorsCollection: procedure Sub_005A6994(const FileName: AnsiString);",
+  "why": "load the cursors file (XResource)"
+ },
+ {
+  "unit": "XFont",
+  "decl": "TXFontCollection: constructor Create;",
+  "why": "0x5A4620 (XResource)"
+ },
+ {
+  "unit": "XFont",
+  "decl": "TXFontCollection: procedure Sub_005A4874(const FileName: AnsiString);",
+  "why": "load the fonts file (XResource)"
+ },
+ {
+  "unit": "XFont",
+  "decl": "TXFontCollection: function Sub_005A4860(Index: Integer): TXFontItem;",
+  "why": "font item by index (0x752400) (XResource)"
+ },
+ {
+  "unit": "XFont",
+  "decl": "TXFontItem: FFont: TOSWUpdateAbleComponent;",
+  "why": "TXFontItem +0C: the bitmap font passed to TOSWBaseGuiTextControl slot 78 (XResource)"
+ },
+ {
+  "unit": "XWideFont",
+  "decl": "TXWideFontCollection: constructor Create;",
+  "why": "0x5A55A0 (XResource)"
+ },
+ {
+  "unit": "XWideFont",
+  "decl": "TXWideFontCollection: procedure Sub_005A56C0(const FileName: AnsiString);",
+  "why": "load the wide fonts file (XResource)"
+ },
+ {
+  "unit": "XWideFont",
+  "decl": "TXWideFontCollection: FMinCharCode: Integer;",
+  "why": "+18, copied from TXWideTable +08 (0x752470) (XResource)"
+ },
+ {
+  "unit": "XWideFont",
+  "decl": "TXWideFontCollection: FMaxCharCode: Integer;",
+  "why": "+1C, copied from TXWideTable +0C (XResource)"
+ },
+ {
+  "unit": "XProgressBarCollection",
+  "decl": "TXProgressBarCollection: constructor Create;",
+  "why": "0x5DCAAC (XResource)"
+ },
+ {
+  "unit": "XProgressBarCollection",
+  "decl": "TXProgressBarCollection: procedure Sub_005DCB14(const FileName: AnsiString);",
+  "why": "load the progress bars file (XResource)"
+ },
+ {
+  "unit": "XProgressBarCollection",
+  "decl": "TXProgressBarCollection: function Sub_005DCC24(const Name: AnsiString): Integer;",
+  "why": "index by name (TXMap +5C/+60) (XResource)"
+ },
+ {
+  "unit": "XCollisionTags",
+  "decl": "TXTileCollisionTagCollection: constructor Create;",
+  "why": "0x5DD278 (XResource)"
+ },
+ {
+  "unit": "XCollisionTags",
+  "decl": "TXTileCollisionTagCollection: procedure Sub_005DD380(const FileName: AnsiString);",
+  "why": "load (XResource)"
+ },
+ {
+  "unit": "XCollisionTags",
+  "decl": "TXAngleCollisionTagCollection: constructor Create;",
+  "why": "0x5DD490 (XResource)"
+ },
+ {
+  "unit": "XCollisionTags",
+  "decl": "TXAngleCollisionTagCollection: procedure Sub_005DD5FC(const FileName: AnsiString);",
+  "why": "load (XResource)"
+ },
+ {
+  "unit": "XLocaleTable",
+  "decl": "TXLocaleTable: constructor Create;",
+  "why": "0x5DD9D0 (XResource)"
+ },
+ {
+  "unit": "XLocaleTable",
+  "decl": "TXLocaleTable: procedure Sub_005DDA5C(const FileName: AnsiString);",
+  "why": "load the locale table (XResource)"
+ },
+ {
+  "unit": "XLocaleTable",
+  "decl": "TXLocaleTable: procedure Sub_005DDA50;",
+  "why": "clear (XResource)"
+ },
+ {
+  "unit": "XLocaleTable",
+  "decl": "TXLocaleTableList: FFileName: AnsiString;",
+  "why": "+08 (XResource)"
+ },
+ {
+  "unit": "XLocaleTable",
+  "decl": "TXLocaleTableList: FLocaleTable: TXLocaleTable;",
+  "why": "+0C (XResource)"
+ },
+ {
+  "unit": "XLocaleTable",
+  "decl": "TXLocaleTableList: constructor Create;",
+  "why": "0x5DDECC (XResource)"
+ },
+ {
+  "unit": "XLocaleTable",
+  "decl": "TXLocaleTableList: procedure Sub_005DE590(const FileName: AnsiString);",
+  "why": "load the locale table list (XResource)"
+ },
+ {
+  "unit": "XLocaleTable",
+  "decl": "TXLocaleTableList: procedure Sub_005DE0C4;",
+  "why": "clear (XResource)"
+ },
+ {
+  "unit": "XSoundLibrary",
+  "decl": "TXSoundLibraryCollection: constructor Create;",
+  "why": "0x861F28 (XResource)"
+ },
+ {
+  "unit": "XSoundLibrary",
+  "decl": "TXSoundLibraryCollection: function Sub_00862030(const Name: AnsiString): TXSoundLibraryItem;",
+  "why": "item by name (XResource)"
+ },
+ {
+  "unit": "XSoundLibrary",
+  "decl": "TXSoundLibraryCollection: procedure Sub_008620C0(const FileName: AnsiString);",
+  "why": "load (XResource)"
+ },
+ {
+  "unit": "XSound",
+  "decl": "TXSoundManager: procedure Sub_00835544(const FileName: AnsiString);",
+  "why": "load the sound manager file (TXProject +88) (XResource)"
+ },
+ {
+  "unit": "XSound",
+  "decl": "TXAmbientThreadCollection: procedure Sub_00836364(Value: TXSoundLibrary);",
+  "why": "TXMap +40 takes the ambient sound library (XResource)"
+ },
+ {
+  "unit": "XSound",
+  "decl": "TXSoundVolumes: procedure SetSoundLibrary(Value: TXSoundLibrary);",
+  "why": "0x83456C (XResource)"
+ },
+ {
+  "unit": "XAnimation",
+  "decl": "TXAnimationsLibrary: FFileName: AnsiString;",
+  "why": "+08 (XResource)"
+ },
+ {
+  "unit": "XAnimation",
+  "decl": "TXAnimationsLibrary: FTrackPointLibrary: TObject;",
+  "why": "+10 (TXTrackPointLibrary; XTrackPointPreset uses XAnimation) (XResource)"
+ },
+ {
+  "unit": "XAnimation",
+  "decl": "TXAnimationsLibrary: constructor Create;",
+  "why": "0x86FF88 (XResource)"
+ },
+ {
+  "unit": "XAnimation",
+  "decl": "TXAnimationsLibrary: procedure Sub_008700B8(const FileName: AnsiString);",
+  "why": "load (XResource)"
+ },
+ {
+  "unit": "XAnimation",
+  "decl": "TXAnimationsLibrary: procedure Sub_00870054;",
+  "why": "clear (XResource)"
+ },
+ {
+  "unit": "XParticleFX",
+  "decl": "TXPFXCollection: constructor Create;",
+  "why": "0x76072C (no-argument constructor) (XResource)"
+ },
+ {
+  "unit": "XParticleFX",
+  "decl": "TXPFXCollection: procedure Sub_00760CE4(const FileName: AnsiString);",
+  "why": "load (XResource)"
+ },
+ {
+  "unit": "XParticleFX",
+  "decl": "TXPFXSourceLibrary: constructor Create;",
+  "why": "0x761B4C, class missing (XResource)"
+ },
+ {
+  "unit": "XParticleFX",
+  "decl": "TXPFXSourceLibrary: FPFXCollection: TXPFXCollection;",
+  "why": "+18 (XResource)"
+ },
+ {
+  "unit": "XParticleFX",
+  "decl": "TXPFXSourceLibrary: procedure Sub_00761C34(const FileName: AnsiString);",
+  "why": "load (XResource)"
+ },
+ {
+  "unit": "XCliff",
+  "decl": "TXCliffBlockSetLibrary: constructor Create(ACollection: TObject);",
+  "why": "0x8507A8 takes the scene cliff collection (ECX) (XResource)"
+ },
+ {
+  "unit": "XCliff",
+  "decl": "TXCliffBlockSetLibrary: procedure Sub_0085086C(Source: TXCliffBlockSetLibrary);",
+  "why": "assign (XResource)"
+ },
+ {
+  "unit": "XCliff",
+  "decl": "TXCliffBlockSetLibrary: procedure Sub_00851184(const FileName: AnsiString);",
+  "why": "load (XResource)"
+ },
+ {
+  "unit": "XCliff",
+  "decl": "TXCliffBlockSetLibrary: procedure Sub_0085121C(const FileName: AnsiString);",
+  "why": "load the materials (XResource)"
+ },
+ {
+  "unit": "XCliff",
+  "decl": "TXCliffBlockSetLibrary: procedure Sub_008509C4;",
+  "why": "clear (0x7532AC) (XResource)"
+ },
+ {
+  "unit": "XCliff",
+  "decl": "TXCliffBlockSetLibrary: procedure Sub_008511E0;",
+  "why": "clear (0x7532AC) (XResource)"
+ },
+ {
+  "unit": "XCliff",
+  "decl": "TXCliffBlockSetLibrary: procedure Sub_008511D4;",
+  "why": "clear (0x7532AC) (XResource)"
+ },
+ {
+  "unit": "XTile",
+  "decl": "TXTileBlockLibrary: procedure Sub_00544950(const FileName: AnsiString; B: Integer);",
+  "why": "load (ECX = 0) (XResource)"
+ },
+ {
+  "unit": "XTile",
+  "decl": "TXTileBlockLibrary: procedure Sub_00544924;",
+  "why": "reload (XResource)"
+ },
+ {
+  "unit": "XTile",
+  "decl": "TXTileBlockLibrary: procedure Sub_00544A54;",
+  "why": "destroy GL handles (XResource)"
+ },
+ {
+  "unit": "XWater",
+  "decl": "TXWaterManager: procedure Sub_00851FEC(const FileName: AnsiString);",
+  "why": "load the water library (XResource)"
+ },
+ {
+  "unit": "XWater",
+  "decl": "TXWaterManager: procedure Sub_0085208C;",
+  "why": "clear (XResource)"
+ },
+ {
+  "unit": "XWater",
+  "decl": "TXWaterManager: Collection: TXWaterLibrary;",
+  "why": "+08 typed: Sub_008534CC is called on it and its +08.+34 is cleared (XResource)"
+ },
+ {
+  "unit": "XWater",
+  "decl": "TXWaterLibrary: procedure Sub_008534CC;",
+  "why": "clear (XResource)"
+ },
+ {
+  "unit": "XWater",
+  "decl": "TXWaterLibrary: FField08: TXWaterMaterials;",
+  "why": "+08 (XResource)"
+ },
+ {
+  "unit": "XWater",
+  "decl": "TXWaterMaterials: FField34: TCollection;",
+  "why": "+34, TCollection.Clear in 0x7532AC (XResource)"
+ },
+ {
+  "unit": "XCover",
+  "decl": "TXCoverManager: procedure Sub_005766A0(const FileName: AnsiString);",
+  "why": "load the cover manager (XResource)"
+ },
+ {
+  "unit": "XCover",
+  "decl": "TXCoverManager: Meshes: TXLODDataList;",
+  "why": "+18 typed: Sub_00575C2C is called on it (XResource)"
+ },
+ {
+  "unit": "XCover",
+  "decl": "TXLODDataList: procedure Sub_00575C2C;",
+  "why": "clear (XResource)"
+ },
+ {
+  "unit": "XCover",
+  "decl": "TXCoverLibrary: procedure Sub_00576258;",
+  "why": "clear (XResource)"
+ },
+ {
+  "unit": "XPHDR",
+  "decl": "TXPHDRCollection: procedure Sub_005D6200(const FileName: AnsiString);",
+  "why": "load the bloom collection (XResource)"
+ },
+ {
+  "unit": "XPHDR",
+  "decl": "TXPHDR: procedure Sub_005D3260(const FileName: AnsiString);",
+  "why": "load the PHDR shader library (XResource)"
+ },
+ {
+  "unit": "XDecalSet",
+  "decl": "TXDecalSetList: procedure Sub_00806DC0(const FileName: AnsiString);",
+  "why": "load the decal set list (XResource)"
+ },
+ {
+  "unit": "XDecalSet",
+  "decl": "TXRiverDecalSetList: procedure Sub_00807980(const FileName: AnsiString);",
+  "why": "load the river decal sets (XResource)"
+ },
+ {
+  "unit": "XGui",
+  "decl": "TXBaseControl: procedure Sub_0076EBE8(const FileName: AnsiString);",
+  "why": "load the base control file (class missing) (XResource)"
+ },
+ {
+  "unit": "XSelectionBrush",
+  "decl": "TXSelectionBrush: procedure Sub_0051186C(const FileName: AnsiString);",
+  "why": "load the selection brush file (XResource)"
+ },
+ {
+  "unit": "XLightShader",
+  "decl": "TXLightShader: procedure Sub_0085B2F0(const FileName: AnsiString);",
+  "why": "load the light shader file (XResource)"
+ },
+ {
+  "unit": "XDMScript",
+  "decl": "TXDMScript: procedure Sub_0070ACA0(const FileName: AnsiString);",
+  "why": "run the start script of the resource document (XResource)"
+ },
+ {
+  "unit": "XLODActorLibrary",
+  "decl": "TXLODActorLibrary: constructor Create;",
+  "why": "0x567F40 (no-argument constructor of the library) (XResource)"
+ },
+ {
+  "unit": "XLightPatterns",
+  "decl": "TXLightPatterns: constructor Create;",
+  "why": "0x7E9C98 (XResource)"
+ },
+ {
+  "unit": "XDecal",
+  "decl": "TXDecalCollection: make public (read/written by TXResource): FHeightField, FMaterialLibraryInterface",
+  "why": "visibility only; layout unchanged"
+ },
+ {
+  "unit": "XPattern",
+  "decl": "TXPatternCollection: make public (read/written by TXResource): FTileSeasonLibrary, FRootDir, FRootExt",
+  "why": "visibility only; layout unchanged"
+ },
+ {
+  "unit": "XLightPatterns",
+  "decl": "TXLightPatterns: make public (read/written by TXResource): FProject",
+  "why": "visibility only; layout unchanged"
+ },
+ {
+  "unit": "XLocaleTable",
+  "decl": "TXLocaleTable: make public (read/written by TXResource): FFileName",
+  "why": "visibility only; layout unchanged"
+ },
+ {
+  "unit": "XPHDR",
+  "decl": "TXPHDR: make public (read/written by TXResource): FMaterialLibrary, FField0997, FField0319",
+  "why": "visibility only; layout unchanged"
+ },
+ {
+  "unit": "XWater",
+  "decl": "TXWaterManager: make public (read/written by TXResource): Collection",
+  "why": "visibility only; layout unchanged"
+ },
+ {
+  "unit": "XCover",
+  "decl": "TXCoverManager: make public (read/written by TXResource): Materials, Covers, Meshes",
+  "why": "visibility only; layout unchanged"
+ },
+ {
+  "unit": "XDecalSet",
+  "decl": "TXDecalSetManager: make public (read/written by TXResource): FDecalSetList, FRiverDecalSetList",
+  "why": "visibility only; layout unchanged"
+ },
+ {
+  "unit": "XSoundLibrary",
+  "decl": "TXSoundLibraryItem: make public (read/written by TXResource): FSoundLibrary",
+  "why": "visibility only; layout unchanged"
+ },
+ {
+  "unit": "XLODActorLibrary",
+  "decl": "TXLODActorLibrary: make public (read/written by TXResource): SetMaterialLibraryInterfaceCollection",
+  "why": "visibility only; layout unchanged"
+ },
+ {
+  "unit": "XEnvironment",
+  "decl": "TXEnvironment: make public (read/written by TXResource): FSkyDome, FTexturedLensFlare, FMoon",
+  "why": "visibility only; layout unchanged"
+ },
+ {
+  "unit": "XDScriptMisc",
+  "decl": "var G00904464: TOSWParserStruct;  { 0x904464 }",
+  "why": "0x750C70 publishes the resource document root node to the start script (WinMain does the same); XDScriptMisc not ported yet (XResource)"
+ }
+]

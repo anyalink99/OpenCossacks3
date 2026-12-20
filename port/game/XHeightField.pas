@@ -167,7 +167,9 @@ type
 
   TXHeightField = class(TOSWBaseSceneObject)
   private
+  public { f2: read/written directly by XMiniMap (native field access) }
     FData: TXTerrainData;                         { A0 }
+  private
     FTerrainSet: TXTerrainSet;                    { A4 }
     FLinkA8: TObject;                             { A8 object holding a TXSeasonSet at +$18 (class unidentified) }
     FMaterialLibrary: TOSWMaterialLibrary;        { AC }
@@ -177,7 +179,9 @@ type
     FHasFaceQuery: Boolean;                       { C8 }
     FDrawMode: Byte;                              { C9 0 textured, 1 lines, 2 hidden }
     FGrids: THeightFieldGrids;                    { CA }
+  public { f2: read/written directly by XMiniMap (native field access) }
     FViewQuad: TFrustumQuad;                      { CC }
+  private
     FViewQuad2: TFrustumQuad;                     { FC }
     FCacheInfo: TXHeightFieldCacheInfo;           { 12C }
     FSectors: array of array of TXHeightFieldSector; { 130 }
@@ -189,7 +193,9 @@ type
     FCacheFlags: TCacheFlags;                     { 148 }
     FOptions: THeightFieldOptions;                { 149 }
     FTriangleCount: Integer;                      { 14C }
+  public { f2: read/written directly by XMiniMap (native field access) }
     FColorMode: THeightFieldColorMode;            { 150 }
+  private
     FScaleX: Single;                              { 154 }
     FScaleY: Single;                              { 158 }
     FFlag15C: Boolean;                            { 15C normal sign of the sector builders }
@@ -283,6 +289,7 @@ type
     property LowDetail: Boolean read FLowDetail write FLowDetail;             { 168 }
     property CacheDirty: Boolean read FCacheDirty write FCacheDirty;          { 169 }
     property Material: TOSWMaterial read FMaterial;                           { 16C }
+    property Flag181: Boolean read FFlag181;                                  { 181, read by XShadowMap }
     property FBOHandle: TOSWFBOHandle read FFBOHandle;                        { 170 }
   end;
 
@@ -786,7 +793,7 @@ begin
       glGenerateMipmapEXT(Target);
     FFBOHandle.Sub_004C0710;
     FFBOHandle.Sub_004C18C0(Target, T.Sub_004ED14C, T.Image.GetWidth, T.Image.GetHeight,
-      FFBOHandle.DepthBuffer, 0);
+      FFBOHandle.DepthBuffer, False);
   end;
 end;
 
@@ -945,8 +952,8 @@ begin
     begin
       Sector := TXHeightFieldSector(FCacheInfo.FSectorList.Get(J));
       glCallList(Sector.Sub_0081A85C);
-      Inc(XBaseActor.Var_008F6200);
-      Inc(XBaseActor.Var_008F61FC, Sector.FVertexCount);
+      Inc(XBaseActor.G008F6200);
+      Inc(XBaseActor.G008F61FC, Sector.FVertexCount);
     end;
     if not rci.ignoreMaterials then
       FMaterial.Sub_004EFAFC(rci);
@@ -1059,8 +1066,8 @@ begin
     begin
       Sector := TXHeightFieldSector(FCacheInfo.FSectorList.Get(K));
       glCallList(Sector.Sub_0081A85C);
-      Inc(XBaseActor.Var_008F6200);
-      Inc(XBaseActor.Var_008F61FC, Sector.FVertexCount);
+      Inc(XBaseActor.G008F6200);
+      Inc(XBaseActor.G008F61FC, Sector.FVertexCount);
     end;
     FMaterial.Sub_004EFAFC(rci);
   end;
@@ -1096,7 +1103,7 @@ var
   Sector: TXHeightFieldSector;
   Group: TXHeightFieldFaceGroup;
   List: TPersistentObjectList;
-  Applied: Integer;
+  Applied: TObject;                                  { TXCustomShader }
   States: TOSWStateCache;
   Shader: TXLightShader;
   Season: TXSeasonSet;
@@ -1259,7 +1266,7 @@ begin
         for K3 := List.Count - 1 downto 0 do
         begin
           glCallList(TXHeightFieldFaceGroup(List.Get(K3)).Sub_0081A8E4);
-          Inc(XBaseActor.Var_008F6200);
+          Inc(XBaseActor.G008F6200);
         end;
         if Season.Member1217 then
           LibMat.Sub_004F025C(rci)
@@ -1268,15 +1275,15 @@ begin
       end;
     end;
     States.Sub_0088FB14(SavedDepthFunc);
-    Inc(XBaseActor.Var_008F61FC, FTriangleCount);
+    Inc(XBaseActor.G008F61FC, FTriangleCount);
   end;
   if not (hgNone in FGrids) and (FGrids <> []) then
   begin
     Shader := FShadowMap.LightShader;
     Applied := Shader.GetAppliedShader;
-    SavedShaderValue := Shader.F84;
-    SavedShaderTarget := Shader.F81;
-    if Applied <> 0 then
+    SavedShaderValue := Shader.ShaderID;
+    SavedShaderTarget := Byte(Shader.ShaderTarget);
+    if Applied <> nil then
       States.Sub_0088F244(Shader, rci);
     SavedLighting := stLighting in States.States;
     SavedLineWidth := States.LineWidth;
@@ -1294,10 +1301,10 @@ begin
     States.Sub_0088FB14(SavedDepthFunc);
     States.Sub_0088FBC0(SavedLineWidth);
     States.Sub_0088F0E0(8, SavedLighting);
-    if Applied <> 0 then
+    if Applied <> nil then
     begin
-      Shader.F84 := SavedShaderValue;
-      Shader.SetShaderTarget(SavedShaderTarget);
+      Shader.ShaderID := SavedShaderValue;
+      Shader.SetShaderTarget(TXShaderTarget(SavedShaderTarget));
       States.Sub_0088F1B8(Shader, rci, Self);
     end;
   end;
@@ -1454,7 +1461,7 @@ begin
       GeomSetVector(V, I, -J, CoverCornerHeight(Self, HX + I, -J + HZ), 0);
       TV := OSWGeometry.Sub_004A4814(V, Sub_004CA154^);
       Dist := GeomVectorDistance(TV, rci.cameraPosition);
-      if (Dist < FCoverManager.FDepthMax) and OSWGeometry.Sub_004A7FD0(TV, rci.rcci, 1) then
+      if (Dist < FCoverManager.FDepthMax) and OSWGeometry.Sub_004A7FD0(PAffineVector(@TV)^, rci.rcci.frustum, 1) then
       begin
         Block := Sub_00815868(I, J);
         Lib := nil;
@@ -1500,7 +1507,7 @@ begin
       end;
     end;
   FCoverManager.Sub_005764F0(rci);
-  Inc(XBaseActor.Var_008F61FC, FCoverManager.Meshes.F10);
+  Inc(XBaseActor.G008F61FC, FCoverManager.Meshes.F10);
   if not FFlag181 and FShadowMap.GetShadowed and not FShadowMap.FRenderingShadow then
   begin
     glActiveTextureARB(GL_TEXTURE3_ARB);
@@ -1541,7 +1548,7 @@ begin
       GeomSetVector(V1, I, -J, CoverCornerHeight(Self, I + HW, -J + HH), 0);
       V2 := OSWGeometry.Sub_004A4814(V1, Sub_004CA154^);
       Dist := GeomVectorDistance(V2, rci.cameraPosition);
-      if (Dist < FCoverManager.FDepthMax) and OSWGeometry.Sub_004A7FD0(V2, rci.rcci, 1.0) then
+      if (Dist < FCoverManager.FDepthMax) and OSWGeometry.Sub_004A7FD0(PAffineVector(@V2)^, rci.rcci.frustum, 1.0) then
       begin
         Block := Sub_00815868(I, J);
         Lib := nil;
@@ -1628,7 +1635,7 @@ begin
       end;
     end;
   FCoverManager.Sub_005764F0(rci);
-  Inc(XBaseActor.Var_008F61FC, FCoverManager.Meshes.F10);
+  Inc(XBaseActor.G008F61FC, FCoverManager.Meshes.F10);
   if not FFlag181 and FShadowMap.GetShadowed and not FShadowMap.FRenderingShadow then
   begin
     glActiveTextureARB(GL_TEXTURE3_ARB);
