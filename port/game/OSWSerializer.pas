@@ -2037,7 +2037,7 @@ begin
   Lines.Free;
   if not Result then
   begin
-    debug.Sub_008CEC54('Parser load error: line %d', [FErrorLine], 0);
+    debug.Sub_008CEC54('Parser load error: line %d', [FErrorLine]);
     Sub_00898698;
   end;
 end;

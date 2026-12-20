@@ -4199,9 +4199,9 @@ begin
   Group := Sub_00705944.Sub_007060D8(grhandle);
   if Group <> nil then
     if Group.FDirectDelayExecuteTime < 0 then
-      Group.Sub_007B2004(state, ftime)
+      Group.Sub_007B2058(state, ftime)
     else if not SameText(Group.FStateMachine.Sub_00863E74(Group.FDirectDelayExecuteState), state) then
-      Group.Sub_007B2004(state, ftime);
+      Group.Sub_007B2058(state, ftime);
 end;
 
 { $00665B58 }

@@ -5333,6 +5333,10 @@ function Sub_004BDBB0: Boolean; inline;
 function Sub_004BDC7C: Boolean; inline;
 function Sub_004BDC84: Boolean; inline;
 
+const
+  // Typed constant at 0x8F4C78 in the game: GL_FRONT_LEFT, GL_AUX0, GL_AUX1, GL_AUX2.
+  MRT_BUFFERS: array[0..3] of Cardinal = ($0400, $0409, $040A, $040B);
+
 implementation
 
 uses Math;

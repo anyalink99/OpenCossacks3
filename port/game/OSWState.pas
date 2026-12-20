@@ -177,6 +177,7 @@ type
     function Sub_0088FD34(Target: LongWord): TOSWState;                              { GetTextureStateByEnum }
     function Sub_StateEnabled(State: TOSWState): Boolean;                            { State in States }
     property States: TOSWStates read FStates;
+    property TexUnits: TOSWTexUnits read FTexUnits;                 { 109 }
     property PolygonMode: LongWord read FPolygonMode;
     property PolygonBackMode: LongWord read FPolygonBackMode;
     property FrontFaceCCW: Boolean read FFrontFaceCCW;

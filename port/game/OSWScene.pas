@@ -163,7 +163,7 @@ type
   { ------------------------------------------------------------------ scene objects }
 
   TOSWBaseSceneObject = class(TOSWUpdateAbleComponent)
-  private
+  public   { PORT: fields read by other units }
     FAbsoluteMatrix, FInvAbsoluteMatrix: PMatrix;                                { 30, 34 }
     FLocalMatrix: PMatrix;                                                       { 38 }
     FObjectStyle: TOSWObjectStyles;                                              { 3C }
@@ -662,7 +662,7 @@ type
   TOSWColorDepth = (cdDefault, cd8bits, cd16bits, cd24bits, cdFloat64bits, cdFloat128bits);
 
   TOSWSceneBuffer = class(TOSWUpdateAbleObject)
-  private
+  public   { PORT: fields read by other units }
     FGLStates: TOSWStateCache;                   { 18 }
     FRendering: Boolean;                         { 1C }
     FRenderingContext: TOSWContext;              { 20 }
@@ -755,16 +755,16 @@ type
     procedure Sub_004D19AC;                                                      { PopModelViewMatrix }
     procedure Sub_004D19F8(const NewMatrix: TMatrix);                            { PushProjectionMatrix }
     procedure Sub_004D1A54;                                                      { PopProjectionMatrix }
-    function Sub_004D1AA0(const APoint: TVector): TVector;                       { ScreenToWorld }
-    function Sub_004D1B60(const APoint: TAffineVector): TAffineVector;           { ScreenToWorld (affine) }
+    function Sub_004D1AA0(const APoint: TAffineVector): TAffineVector;           { ScreenToWorld (affine) }
+    function Sub_004D1B60(const APoint: TVector): TVector;                       { ScreenToWorld }
     function Sub_004D1B94(ScreenX, ScreenY: Integer): TAffineVector;             { ScreenToWorld (x, y) }
     function Sub_004D1BE8(const APoint: TAffineVector): TAffineVector;           { FastWorldToScreen }
     function Sub_004D1DDC(const APoint: TAffineVector): TAffineVector;           { WorldToScreen (affine) }
     function Sub_004D1E9C(const APoint: TVector): TVector;                       { WorldToScreen }
-    function Sub_004D1ED8(const APoint: TAffineVector): TVector;                 { ScreenToVector }
-    function Sub_004D1F18(const AScreenPoint: TAffineVector; const PlanePoint, PlaneNormal: TVector;
+    function Sub_004D1ED8(const APoint: TVector): TVector;                       { ScreenToVector }
+    function Sub_004D1F18(const AScreenPoint: TVector; const PlanePoint, PlaneNormal: TVector;
       var IntersectPoint: TVector): Boolean;                                     { ScreenVectorIntersectWithPlane }
-    function Sub_004D1F78(const AScreenPoint: TAffineVector; const PlaneY: Single;
+    function Sub_004D1F78(const AScreenPoint: TVector; const PlaneY: Single;
       var IntersectPoint: TVector): Boolean;                                     { ScreenVectorIntersectWithPlaneXZ }
     procedure Sub_004D1FBC;                                                      { ClearBuffers }
     procedure Sub_004D200C(const AViewPort: TRectangle; Resolution: Integer; PickingRect: PRect = nil); { PrepareRenderingMatrices }
@@ -882,7 +882,7 @@ type
   end;
 
   TOSWScene = class(TOSWUpdateAbleComponent)
-  private
+  public   { PORT: fields read by other units }
     FUpdateCount: Integer;                       { 30 }
     FNotifyLockCount: Integer;                   { 34 }
     FObjects: TOSWSceneRootObject;               { 38 }
@@ -1365,7 +1365,7 @@ end;
 procedure TOSWBaseSceneObject.Loaded;
 begin
   inherited Loaded;
-  FPosition.W := 1;
+  FPosition.Sub_00890D34(3, 1);   { W }
   if Assigned(FGLBehaviours) then
     FGLBehaviours.Loaded;
   if Assigned(FGLObjectEffects) then
@@ -1603,8 +1603,8 @@ end;
 function TOSWBaseSceneObject.Sub_004CA08C(IgnoreScale, IgnoreRotation, IgnoreTranslation: Boolean): TMatrix;
 begin
   if (FParent <> nil) and not FParent.Sub_004CC514 then
-    Result := Sub_004A4438(Sub_004C9FA0(IgnoreScale, IgnoreRotation, IgnoreTranslation),
-      FParent.Sub_004CA08C(IgnoreScale, IgnoreRotation, IgnoreTranslation))
+    Sub_004A4438(Sub_004C9FA0(IgnoreScale, IgnoreRotation, IgnoreTranslation),
+      FParent.Sub_004CA08C(IgnoreScale, IgnoreRotation, IgnoreTranslation), Result)
   else
     Result := Sub_004C9FA0(IgnoreScale, IgnoreRotation, IgnoreTranslation);
 end;
@@ -1653,7 +1653,7 @@ end;
 { 0x4CA1E0 UnscaleAbsoluteMatrix: the absolute matrix with the absolute scale divided out }
 procedure TOSWBaseSceneObject.Sub_004CA1E0(var Dest: TMatrix);
 begin
-  Sub_004A859C(Sub_004CA154^, Sub_004A215C(Sub_004CA218), Dest);
+  Dest := Sub_004A859C(Sub_004CA154^, Sub_004A215C(Sub_004CA218));
 end;
 
 { 0x4CA218 GetAbsoluteScale }
@@ -2009,7 +2009,7 @@ begin
     J := (I + 1) mod cNbSegments;
     Result.Indices.Sub_004AA598(I, J);
     if SilhouetteParameters.CappingRequired then
-      Result.CapIndices.Sub_004AA5D0(cNbSegments, I);
+      Result.CapIndices.Sub_004AA5D0(cNbSegments, I, J);   { 0x4CAAC9: (21, I, J) }
   end;
   if SilhouetteParameters.CappingRequired then
     Result.Vertices.Sub_004AA168(NullHmgPoint);
@@ -2188,9 +2188,9 @@ begin
   FIsCalculating := True;
   Angle := -Sub_004A64E4(Angle);
   RightVector := Sub_004CA558;
-  FUp.Sub_00890B6C(RightVector, Angle);
+  FUp.Sub_00890B6C(PAffineVector(@RightVector)^, Angle);
   FUp.Sub_00890B8C;
-  FDirection.Sub_00890B6C(RightVector, Angle);
+  FDirection.Sub_00890B6C(PAffineVector(@RightVector)^, Angle);
   FDirection.Sub_00890B8C;
   R := -Sub_004A6520(Sub_004A6838(FDirection.Y, Sub_004A31C8(FDirection.X, FDirection.Z)));
   if FDirection.X < 0 then
@@ -2233,9 +2233,9 @@ begin
   FIsCalculating := True;
   Angle := Sub_004A64E4(Angle);
   DirectionVector := FDirection.DirectVector;
-  FUp.Sub_00890B6C(DirectionVector, Angle);
+  FUp.Sub_00890B6C(PAffineVector(@DirectionVector)^, Angle);
   FUp.Sub_00890B8C;
-  FDirection.Sub_00890B6C(DirectionVector, Angle);
+  FDirection.Sub_00890B6C(PAffineVector(@DirectionVector)^, Angle);
   FDirection.Sub_00890B8C;
   RightVector := Sub_004CA558;
   R := -Sub_004A6520(Sub_004A6838(RightVector[1], Sub_004A31C8(RightVector[0], RightVector[2])));
@@ -2279,9 +2279,9 @@ begin
   FIsCalculating := True;
   Angle := Sub_004A64E4(Angle);
   UpVector := FUp.DirectVector;
-  FUp.Sub_00890B6C(UpVector, Angle);
+  FUp.Sub_00890B6C(PAffineVector(@UpVector)^, Angle);
   FUp.Sub_00890B8C;
-  FDirection.Sub_00890B6C(UpVector, Angle);
+  FDirection.Sub_00890B6C(PAffineVector(@UpVector)^, Angle);
   FDirection.Sub_00890B8C;
   R := -Sub_004A6520(Sub_004A6838(FDirection.X, Sub_004A31C8(FDirection.Y, FDirection.Z)));
   if FDirection.X < 0 then
@@ -2666,7 +2666,7 @@ begin
     if rci.visibilityCulling = vcObjectBased then
     begin
       ShouldRenderSelf := (osNoVisibilityCulling in FObjectStyle)
-        or not Sub_004A7E28(Sub_004CA480^, Sub_004CA7DC, rci.rcci);
+        or not Sub_004A7E28(PAffineVector(Sub_004CA480)^, rci.rcci, Sub_004CA7DC);
       ShouldRenderChildren := FChildren <> nil;
     end
     else
@@ -2884,14 +2884,14 @@ end;
 { 0x4CC354 }
 procedure TOSWBaseSceneObject.SetDirection(AVector: TOSWCoordinates);
 begin
-  if not Sub_004A38BC(AVector.DirectVector) then
+  if not Sub_004A38BC(PAffineVector(AVector.Sub_00890CCC)^) then
     FDirection.Sub_00890C10(AVector.X, AVector.Y, AVector.Z);
 end;
 
 { 0x4CC37C }
 procedure TOSWBaseSceneObject.SetUp(AVector: TOSWCoordinates);
 begin
-  if not Sub_004A38BC(AVector.DirectVector) then
+  if not Sub_004A38BC(PAffineVector(AVector.Sub_00890CCC)^) then
     FUp.Sub_00890C10(AVector.X, AVector.Y, AVector.Z);
 end;
 
@@ -3607,7 +3607,7 @@ end;
 procedure TOSWCustomSceneObject.Loaded;
 begin
   inherited Loaded;
-  FMaterial.Loaded;
+  FMaterial.Sub_004EF41C;   { Loaded }
 end;
 
 { 0x4CD0F4 }
@@ -3620,7 +3620,7 @@ end;
 procedure TOSWCustomSceneObject.Sub_004C99A8;
 begin
   inherited Sub_004C99A8;
-  FMaterial.Sub_004EA108;                         { DestroyHandles }
+  FMaterial.Sub_004EFD18;                         { DestroyHandles, 0x4CD114 }
 end;
 
 { 0x4CD11C DoRender: material passes }
@@ -4029,8 +4029,8 @@ begin
     PitchNow := Sub_004A6E64(PitchNow + Sub_004A64E4(PitchDelta), 0 + 0.025, Pi - 0.025);
     { create a new vector pointing up and then rotate it down into the new position }
     Sub_004A229C(NormalT2C, FUp.DirectVector);
-    Sub_004A3AC4(NormalT2C, NormalCameraRight, -PitchNow);
-    Sub_004A3AC4(NormalT2C, FUp.DirectVector, -Sub_004A64E4(TurnDelta));
+    Sub_004A3AC4(NormalT2C, PAffineVector(@NormalCameraRight)^, -PitchNow);
+    Sub_004A3AC4(NormalT2C, PAffineVector(FUp.Sub_00890CCC)^, -Sub_004A64E4(TurnDelta));
     Sub_004A35F4(NormalT2C, Dist);
     NewPos := Sub_004A238C(FPosition.DirectVector, Sub_004A257C(NormalT2C, OriginalT2C));
     FPosition.Sub_00890CD0(NewPos);
@@ -5066,8 +5066,8 @@ begin
       if ATexture.Sub_004ED284 then                   { mipmapped }
         glGenerateMipmapEXT(Target);
       AFBO.Sub_004C1B84;                              { Bind }
-      AFBO.Sub_004C18C0(Target, ATexture.Handle, AFBO.DepthBuffer, 0, ATexture.Image.Height,
-        ATexture.Image.Width);  // PORT: 0x4C18C0 receives (target, handle, [fbo+$10] = FDepthBuffer, 0, height, width) in this order
+      AFBO.Sub_004C18C0(Target, ATexture.Handle, ATexture.Image.Width, ATexture.Image.Height, AFBO.DepthBuffer,
+        False);  { 0x4D03F4..0x4D041D: pushes GetWidth (VMT +1C), GetHeight (+18), [fbo+10], 0 }
     end;
   end;
   StateCache(rci).Sub_0088F2D0(AFBO);                 { BindFBOHandle }
@@ -5797,7 +5797,7 @@ begin
 end;
 
 { 0x4D1AA0 ScreenToWorld (vector) }
-function TOSWSceneBuffer.Sub_004D1AA0(const APoint: TVector): TVector;
+function TOSWSceneBuffer.Sub_004D1AA0(const APoint: TAffineVector): TAffineVector;   { frame 0x4D1B60: 12-byte in/out }
 var
   Proj, MV: THomogeneousDblMatrix;
   X, Y, Z: Double;
@@ -5813,19 +5813,16 @@ begin
     Result := APoint;
 end;
 
-{ 0x4D1B60 ScreenToWorld (affine vector) }
-function TOSWSceneBuffer.Sub_004D1B60(const APoint: TAffineVector): TAffineVector;
-var
-  V: TVector;
+{ 0x4D1B60 ScreenToWorld (vector): SetVector(Result, ScreenToWorld(affine)) }
+function TOSWSceneBuffer.Sub_004D1B60(const APoint: TVector): TVector;
 begin
-  V := Sub_004D1AA0(Sub_004A215C(APoint));
-  Sub_004A22D8(Result, V);
+  Sub_004A22D8(Result, Sub_004D1AA0(Sub_004A215C(APoint)));
 end;
 
 { 0x4D1B94 ScreenToWorld (window coordinates, Y from the top) }
 function TOSWSceneBuffer.Sub_004D1B94(ScreenX, ScreenY: Integer): TAffineVector;
 begin
-  Result := Sub_004D1B60(Sub_004A2144(ScreenX, FViewPort.Height - ScreenY, 0));
+  Result := Sub_004D1AA0(Sub_004A2144(ScreenX, FViewPort.Height - ScreenY, 0));   { 0x4D1BD7 }
 end;
 
 { 0x4D1BE8 FastWorldToScreen: the projection with the cached matrices }
@@ -5892,17 +5889,17 @@ begin
 end;
 
 { 0x4D1ED8 ScreenToVector }
-function TOSWSceneBuffer.Sub_004D1ED8(const APoint: TAffineVector): TVector;
+function TOSWSceneBuffer.Sub_004D1ED8(const APoint: TVector): TVector;
 var
   R: TVector;
 begin
-  R := Sub_004A257C(Sub_004A215C(Sub_004D1B60(APoint)), FCameraAbsolutePosition);
+  R := Sub_004A257C(Sub_004D1B60(APoint), FCameraAbsolutePosition);
   Sub_004A229C(Result, R);
   Result[3] := 0;
 end;
 
 { 0x4D1F18 ScreenVectorIntersectWithPlane }
-function TOSWSceneBuffer.Sub_004D1F18(const AScreenPoint: TAffineVector; const PlanePoint, PlaneNormal: TVector;
+function TOSWSceneBuffer.Sub_004D1F18(const AScreenPoint: TVector; const PlanePoint, PlaneNormal: TVector;
   var IntersectPoint: TVector): Boolean;
 var
   V, T: TVector;
@@ -5919,7 +5916,7 @@ begin
 end;
 
 { 0x4D1F78 ScreenVectorIntersectWithPlaneXZ }
-function TOSWSceneBuffer.Sub_004D1F78(const AScreenPoint: TAffineVector; const PlaneY: Single;
+function TOSWSceneBuffer.Sub_004D1F78(const AScreenPoint: TVector; const PlaneY: Single;
   var IntersectPoint: TVector): Boolean;
 begin
   Result := Sub_004D1F18(AScreenPoint, Sub_004A21E8(0, PlaneY, 0, 0), YHmgVector, IntersectPoint);
@@ -5984,7 +5981,7 @@ begin
   Sub_004BEB0C;                                   { xglMapTexCoordToMain }
   if Assigned(FViewerBeforeRender) then
     FViewerBeforeRender(Self);
-  if Assigned(FBeforeRender) and (FOwner is TComponent) then
+  if Assigned(FBeforeRender) and (GetOwner is TComponent) then
     FBeforeRender(Self);
   if Assigned(FCamera) and Assigned(FCamera.FScene) then
   begin
@@ -6000,7 +5997,7 @@ begin
       FGLStates.Sub_0088F148(stFog);
     Scene.Sub_004CFFDC(Self, AViewPort.Width, AViewPort.Height, ADrawState, BaseObject);
   end;
-  if Assigned(FPostRender) and (FOwner is TComponent) then
+  if Assigned(FPostRender) and (GetOwner is TComponent) then
     FPostRender(Self);
 end;
 
@@ -6067,7 +6064,7 @@ begin
     Sub_00891630(FrameStart);
     if (FCamera <> nil) and (FCamera.FScene <> nil) then
     begin
-      Sub_004CA154;                               // PORT: the game calls 0x4CA154 with the buffer as Self here
+      FCamera.Sub_004CA154;                       { 0x4D2569: EAX = FCamera }
       FCamera.FScene.Sub_004CFDCC(Self);
     end;
     FRendering := True;
@@ -6099,7 +6096,7 @@ begin
       finally
         FRenderingContext.Sub_004C04C8;
       end;
-      if Assigned(FAfterRender) and (FOwner is TComponent) then
+      if Assigned(FAfterRender) and (GetOwner is TComponent) then
         FAfterRender(Self);
     finally
       FRendering := False;

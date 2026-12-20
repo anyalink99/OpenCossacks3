@@ -2229,7 +2229,7 @@ function TXTerrainData.Sub_00831FD8(X, Y: Integer; var A, B: TPoint): Boolean;
 var
   C: PCell;
   I, J, P, Q, OI, OJ, DX, DY: Integer;
-  MA, MB: LongWord;
+  MA, MB: TMatrix2B;
   Done: Boolean;
 begin
   Result := False;
@@ -2254,24 +2254,24 @@ begin
         if Done then
           Break;
       end;
-      if Byte(C^.Occupied[Sub_0050FC28(P), Sub_0050FC28(Q)]) = 0 then
+      if Byte(C^.Occupied[Ord(Sub_0050FC28(P)), Ord(Sub_0050FC28(Q))]) = 0 then
       begin
-        if Byte(C^.Occupied[P, Sub_0050FC28(Q)]) <> 0 then
+        if Byte(C^.Occupied[P, Ord(Sub_0050FC28(Q))]) <> 0 then
         begin
           OI := P;
-          OJ := Sub_0050FC28(Q);
+          OJ := Ord(Sub_0050FC28(Q));
         end
         else
         begin
-          OI := Sub_0050FC28(P);
+          OI := Ord(Sub_0050FC28(P));
           OJ := Q;
         end;
         DX := Abs(P - OI);
         DY := Abs(Q - OJ);
         if Sub_0050FBA0(X + DX, 0, FWidth - 1) and Sub_0050FBA0(Y + DY, 0, FHeight - 1) then
         begin
-          MA := Sub_0050FE94(PLongWord(@C^.Occupied)^, PLongWord(@FCells[X + DX][Y + DY].Occupied)^);
-          MB := Sub_0050FE58(PLongWord(@C^.Occupied)^, PLongWord(@FCells[X + DX][Y + DY].Occupied)^);
+          MA := Sub_0050FE94(PMatrix2B(@C^.Occupied)^, PMatrix2B(@FCells[X + DX][Y + DY].Occupied)^);
+          MB := Sub_0050FE58(PMatrix2B(@C^.Occupied)^, PMatrix2B(@FCells[X + DX][Y + DY].Occupied)^);
           if Sub_0050FDE0(MA, MB) then
           begin
             Result := True;
@@ -2351,15 +2351,15 @@ begin
       begin
         L0C := P.X and 1;
         L10 := P.Y and 1;
-        if C^.Heights[Sub_0050FC28(L0C), Sub_0050FC28(L10)] <> C^.Heights[L0C, L10] then
+        if C^.Heights[Ord(Sub_0050FC28(L0C)), Ord(Sub_0050FC28(L10))] <> C^.Heights[L0C, L10] then
         begin
           MarkAt(P.X, P.Y, Byte(P.Value));
           L14 := L0C;
           L18 := L10;
-          if C^.Heights[Sub_0050FC28(L0C), L10] = C^.Heights[L0C, L10] then
-            L18 := Sub_0050FC28(L10)
+          if C^.Heights[Ord(Sub_0050FC28(L0C)), L10] = C^.Heights[L0C, L10] then
+            L18 := Ord(Sub_0050FC28(L10))
           else
-            L14 := Sub_0050FC28(L0C);
+            L14 := Ord(Sub_0050FC28(L0C));
           for K := 0 to 2 do
           begin
             NX := SignS(L14 - L0C) * (K * 2) + P.X;
@@ -2378,7 +2378,7 @@ begin
         begin
           for J := 0 to 1 do
             if C^.Heights[I, J] - Sub_0082E10C(C^) - 1 = 0 then
-              if C^.Heights[Sub_0050FC28(I), Sub_0050FC28(J)] - Sub_0082E10C(C^) = 0 then
+              if C^.Heights[Ord(Sub_0050FC28(I)), Ord(Sub_0050FC28(J))] - Sub_0082E10C(C^) = 0 then
               begin
                 L0C := Integer(Cardinal(P.X) shr 1) * 2 + I;
                 L10 := Integer(Cardinal(P.Y) shr 1) * 2 + J;

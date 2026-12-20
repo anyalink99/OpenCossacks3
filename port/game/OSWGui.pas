@@ -251,9 +251,9 @@ type
     procedure Sub_0086BF48(const Value: AnsiString); virtual;                            { slot 80: caption }
     procedure Sub_0086BF68(const Value: WideString); virtual;                            { slot 81: wide caption }
     procedure Sub_0086B018(var rci: TRenderContextInfo; Color: TVector; X, Y: Single; const Text: AnsiString;
-      W, H: Integer; A, B: Single); virtual;                                             { slot 82: draw text }
+      W, H: Integer; OnChar: TBitmapFontCharEvent); virtual;                                             { slot 82: draw text }
     procedure Sub_0086B35C(var rci: TRenderContextInfo; Color: TVector; X, Y: Single; const Text: WideString;
-      W, H: Integer; A, B: Single); virtual;                                             { slot 83: draw wide text }
+      W, H: Integer; OnChar: TBitmapFontCharEvent); virtual;                                             { slot 83: draw wide text }
     procedure Sub_0086AC3C(const Text: AnsiString; var W, H: Integer); virtual;          { slot 84: text extent }
     function Sub_0086AC1C: Byte;                                                         { font alignment of FTextHAlign }
     property Caption: String read FCaption write Sub_0086BF48;
@@ -441,7 +441,7 @@ begin
     Exit;
   if G00905288 = 0 then
   begin
-    G0090529C := TOSWStateCache(Scene.FCurrentBuffer.FGLStates).Sub_StateEnabled($11);
+    G0090529C := TOSWStateCache(Scene.FCurrentBuffer.FGLStates).Sub_StateEnabled(TOSWState($11));
     TOSWStateCache(Scene.FCurrentBuffer.FGLStates).Sub_0088EF90($11);
     G0090528C := Rect(0, 0, 0, 0);
   end;
@@ -449,8 +449,8 @@ begin
   G0090528C := R;
   Bottom := G0090528C.Bottom;
   Cache := TOSWStateCache(Scene.FCurrentBuffer.FGLStates);
-  Cache.Sub_0088FCB0(Sub_004A2208(G0090528C.Left, Scene.FCurrentBuffer.Sub_004D1868 - Bottom,
-    G0090528C.Right - G0090528C.Left, Bottom - G0090528C.Top));
+  Cache.Sub_0088FCB0(TOSWScissorBox(Sub_004A2208(G0090528C.Left, Scene.FCurrentBuffer.Sub_004D1868 - Bottom,
+    G0090528C.Right - G0090528C.Left, Bottom - G0090528C.Top)));
   Inc(G00905288);
 end;
 
@@ -469,8 +469,8 @@ begin
   else
   begin
     Bottom := G0090528C.Bottom;
-    TOSWStateCache(Scene.FCurrentBuffer.FGLStates).Sub_0088FCB0(Sub_004A2208(G0090528C.Left,
-      Scene.FCurrentBuffer.Sub_004D1868 - Bottom, G0090528C.Right - G0090528C.Left, Bottom - G0090528C.Top));
+    TOSWStateCache(Scene.FCurrentBuffer.FGLStates).Sub_0088FCB0(TOSWScissorBox(Sub_004A2208(G0090528C.Left,
+      Scene.FCurrentBuffer.Sub_004D1868 - Bottom, G0090528C.Right - G0090528C.Left, Bottom - G0090528C.Top)));
   end;
 end;
 
@@ -552,7 +552,7 @@ begin
   B := TBitmap.Create;
   S := nil;
   try
-    S := Sub_004C32FC(FileName, 0, 0);
+    S := Sub_004C32FC(FileName, 0, False);
     B.LoadFromStream(S);
     SetLength(FMask, B.Width, B.Height);
     for I := B.Height - 1 downto 0 do
@@ -969,7 +969,7 @@ begin
     glGetFloatv($BA7, @ProjMatrix);
     glGetFloatv($BA6, @ModelMatrix);
     TOSWStateCache(rci.GLStates).Sub_0088F148(5);
-    TOSWStateCache(rci.GLStates).Sub_0088FAF8(0);
+    TOSWStateCache(rci.GLStates).Sub_0088FAF8(False);
     TOSWStateCache(rci.GLStates).Sub_0088F148(7);
   end
   else
@@ -984,7 +984,7 @@ begin
   if First then
   begin
     rci.guiRenderIndex := 0;
-    TOSWStateCache(rci.GLStates).Sub_0088FAF8(1);
+    TOSWStateCache(rci.GLStates).Sub_0088FAF8(True);
     TOSWStateCache(rci.GLStates).Sub_0088F0F0(5);
     TOSWStateCache(rci.GLStates).Sub_0088F0F0(7);
     glMatrixMode($1701);
@@ -1000,22 +1000,22 @@ begin
   if FUpdateBeforeRender then
   begin
     G009052AC.Sub_0054171C;
-    Pool := G009052AC.Field_04;
+    Pool := G009052AC.FItems;
     for I := 0 to Pool.Count - 1 do
     begin
       Item := Pool.Get(I);
-      Items := TOSWInstancePool(Item).Field_04;
+      Items := TOSWInstancePoolItem(Item).FInstances;
       if Items.Count > 0 then
       begin
         A := TOSWBaseGui(Items.Sub_0089DED4);
-        B := TOSWBaseGui(TOSWInstancePool(Item).Field_04.Sub_0089DFCC);
+        B := TOSWBaseGui(TOSWInstancePoolItem(Item).FInstances.Sub_0089DFCC);
         if (A <> nil) and (B <> nil) then
         begin
           A.Sub_00869258(rci);
-          for J := 0 to TOSWInstancePool(Item).Field_04.Count - 1 do
-            TOSWBaseGui(TOSWInstancePool(Item).Field_04.Get(J)).Sub_0086925C(rci);
+          for J := 0 to TOSWInstancePoolItem(Item).FInstances.Count - 1 do
+            TOSWBaseGui(TOSWInstancePoolItem(Item).FInstances.Get(J)).Sub_0086925C(rci);
           B.Sub_00869260(rci);
-          TOSWInstancePool(Item).Field_04.Sub_0089E0F0(0);
+          TOSWInstancePoolItem(Item).FInstances.Sub_0089E0F0(0);
         end;
       end;
     end;
@@ -1726,9 +1726,9 @@ begin
   else
     C := FTextColor;
   if FUseCaptionW then
-    Sub_0086B35C(rci, C, 0, 0, FCaptionW, -1, -1, 0, 0)
+    Sub_0086B35C(rci, C, 0, 0, FCaptionW, -1, -1, nil)
   else
-    Sub_0086B018(rci, C, 0, 0, FCaption, -1, -1, 0, 0);
+    Sub_0086B018(rci, C, 0, 0, FCaption, -1, -1, nil);
   if Clip then
     Sub_00867E84(Old, FScene);
 end;
@@ -1759,7 +1759,7 @@ begin
 end;
 
 procedure TOSWBaseGuiTextControl.Sub_0086B018(var rci: TRenderContextInfo; Color: TVector; X, Y: Single;
-  const Text: AnsiString; W, H: Integer; A, B: Single);
+  const Text: AnsiString; W, H: Integer; OnChar: TBitmapFontCharEvent);
 var
   TW, TH: Integer;
   P: TVector;
@@ -1772,16 +1772,16 @@ begin
   if FSpaceText <> nil then
   begin
     case Ord(FTextVAlign) of
-      0: begin FSpaceText.FAdjust.SetVert(TOSWTextVert(0)); P[1] := FTextOffsetY + Y; end;
-      1: begin FSpaceText.FAdjust.SetVert(TOSWTextVert(2)); P[1] := (Y - FTextOffsetY) - H; end;
+      0: begin FSpaceText.FAdjust.SetVert(TOSWTextVertAdjust(0)); P[1] := FTextOffsetY + Y; end;
+      1: begin FSpaceText.FAdjust.SetVert(TOSWTextVertAdjust(2)); P[1] := (Y - FTextOffsetY) - H; end;
     else
-      begin FSpaceText.FAdjust.SetVert(TOSWTextVert(1)); P[1] := (FTextOffsetY + Y) - H div 2; end;
+      begin FSpaceText.FAdjust.SetVert(TOSWTextVertAdjust(1)); P[1] := (FTextOffsetY + Y) - H div 2; end;
     end;
     case Ord(FTextHAlign) of
-      0: begin FSpaceText.FAdjust.SetHorz(TOSWTextHorz(0)); P[0] := FTextOffsetX + X; end;
-      1: begin FSpaceText.FAdjust.SetHorz(TOSWTextHorz(2)); P[0] := (X - FTextOffsetX) + W; end;
+      0: begin FSpaceText.FAdjust.SetHorz(TOSWTextHorzAdjust(0)); P[0] := FTextOffsetX + X; end;
+      1: begin FSpaceText.FAdjust.SetHorz(TOSWTextHorzAdjust(2)); P[0] := (X - FTextOffsetX) + W; end;
     else
-      begin FSpaceText.FAdjust.SetHorz(TOSWTextHorz(1)); P[0] := (FTextOffsetX + X) + W div 2; end;
+      begin FSpaceText.FAdjust.SetHorz(TOSWTextHorzAdjust(1)); P[0] := (FTextOffsetX + X) + W div 2; end;
     end;
     P[2] := 0;
     P[3] := 0;
@@ -1807,18 +1807,18 @@ begin
     P[3] := 0;
     if Ord(FTextHAlign) = 2 then
       TOSWCustomBitmapFont(FBitmapFont).Sub_0053D3B8(rci, Text, 2, 0, Color, FFormatted, FFormatColAtt,
-        FFormatColInf, FFormatColExt, FFormatColWar, P, A, B)
+        FFormatColInf, FFormatColExt, FFormatColWar, @P, OnChar)
     else if Ord(FTextHAlign) = 1 then
       TOSWCustomBitmapFont(FBitmapFont).Sub_0053D3B8(rci, Text, 1, 0, Color, FFormatted, FFormatColAtt,
-        FFormatColInf, FFormatColExt, FFormatColWar, P, A, B)
+        FFormatColInf, FFormatColExt, FFormatColWar, @P, OnChar)
     else
       TOSWCustomBitmapFont(FBitmapFont).Sub_0053D3B8(rci, Text, 0, 0, Color, FFormatted, FFormatColAtt,
-        FFormatColInf, FFormatColExt, FFormatColWar, P, A, B);
+        FFormatColInf, FFormatColExt, FFormatColWar, @P, OnChar);
   end;
 end;
 
 procedure TOSWBaseGuiTextControl.Sub_0086B35C(var rci: TRenderContextInfo; Color: TVector; X, Y: Single;
-  const Text: WideString; W, H: Integer; A, B: Single);
+  const Text: WideString; W, H: Integer; OnChar: TBitmapFontCharEvent);
 var
   TW, TH: Integer;
   P: TVector;
@@ -1831,16 +1831,16 @@ begin
   if FSpaceText <> nil then
   begin
     case Ord(FTextVAlign) of
-      0: begin FSpaceText.FAdjust.SetVert(TOSWTextVert(0)); P[1] := FTextOffsetY + Y; end;
-      1: begin FSpaceText.FAdjust.SetVert(TOSWTextVert(2)); P[1] := (Y - FTextOffsetY) - H; end;
+      0: begin FSpaceText.FAdjust.SetVert(TOSWTextVertAdjust(0)); P[1] := FTextOffsetY + Y; end;
+      1: begin FSpaceText.FAdjust.SetVert(TOSWTextVertAdjust(2)); P[1] := (Y - FTextOffsetY) - H; end;
     else
-      begin FSpaceText.FAdjust.SetVert(TOSWTextVert(1)); P[1] := (FTextOffsetY + Y) - H div 2; end;
+      begin FSpaceText.FAdjust.SetVert(TOSWTextVertAdjust(1)); P[1] := (FTextOffsetY + Y) - H div 2; end;
     end;
     case Ord(FTextHAlign) of
-      0: begin FSpaceText.FAdjust.SetHorz(TOSWTextHorz(0)); P[0] := FTextOffsetX + X; end;
-      1: begin FSpaceText.FAdjust.SetHorz(TOSWTextHorz(2)); P[0] := (X - FTextOffsetX) + W; end;
+      0: begin FSpaceText.FAdjust.SetHorz(TOSWTextHorzAdjust(0)); P[0] := FTextOffsetX + X; end;
+      1: begin FSpaceText.FAdjust.SetHorz(TOSWTextHorzAdjust(2)); P[0] := (X - FTextOffsetX) + W; end;
     else
-      begin FSpaceText.FAdjust.SetHorz(TOSWTextHorz(1)); P[0] := (FTextOffsetX + X) + W div 2; end;
+      begin FSpaceText.FAdjust.SetHorz(TOSWTextHorzAdjust(1)); P[0] := (FTextOffsetX + X) + W div 2; end;
     end;
     P[2] := 0;
     P[3] := 0;
@@ -1866,13 +1866,13 @@ begin
     P[3] := 0;
     if Ord(FTextHAlign) = 2 then
       TOSWCustomBitmapFont(FBitmapFont).Sub_0053D3B8(rci, AnsiString(Text), 2, 0, Color, FFormatted,
-        FFormatColAtt, FFormatColInf, FFormatColExt, FFormatColWar, P, A, B)
+        FFormatColAtt, FFormatColInf, FFormatColExt, FFormatColWar, @P, OnChar)
     else if Ord(FTextHAlign) = 1 then
       TOSWCustomBitmapFont(FBitmapFont).Sub_0053D3B8(rci, AnsiString(Text), 1, 0, Color, FFormatted,
-        FFormatColAtt, FFormatColInf, FFormatColExt, FFormatColWar, P, A, B)
+        FFormatColAtt, FFormatColInf, FFormatColExt, FFormatColWar, @P, OnChar)
     else
       TOSWCustomBitmapFont(FBitmapFont).Sub_0053D3B8(rci, AnsiString(Text), 0, 0, Color, FFormatted,
-        FFormatColAtt, FFormatColInf, FFormatColExt, FFormatColWar, P, A, B);
+        FFormatColAtt, FFormatColInf, FFormatColExt, FFormatColWar, @P, OnChar);
   end;
 end;
 
@@ -2387,8 +2387,8 @@ procedure TOSWImageGuiControl.Sub_00869254(var rci: TRenderContextInfo);
 var
   C: TVector;
 begin
-  if G009052AC.Field_08 = 1 then
-    G009052AC.Sub_005416EC(FMaterial.LibMaterial, Self)
+  if G009052AC.FDirty then
+    G009052AC.Sub_005416EC(LongInt(PtrInt(FMaterial.LibMaterial)), Self)   // PORT: 32-bit key (pointer value)
   else
     Sub_0086CF5C(rci);
   if ((FBitmapFont <> nil) or (FSpaceText <> nil)) and ((FCaption <> '') or (FCaptionW <> '')) then
@@ -2398,9 +2398,9 @@ begin
     else
       C := FTextColor;
     if FUseCaptionW then
-      Sub_0086B35C(rci, C, 0, 0, FCaptionW, -1, -1, 0, 0)
+      Sub_0086B35C(rci, C, 0, 0, FCaptionW, -1, -1, nil)
     else
-      Sub_0086B018(rci, C, 0, 0, FCaption, -1, -1, 0, 0);
+      Sub_0086B018(rci, C, 0, 0, FCaption, -1, -1, nil);
   end;
 end;
 
@@ -2508,7 +2508,7 @@ initialization
   G00905278 := TStringList.Create;
   G00905278.CaseSensitive := False;
   G00905278.Sorted := True;
-  G009052AC := TOSWInstancePoolCollection.Create(True);
+  G009052AC := TOSWInstancePoolCollection.Create;
   Sub_00867F3C(TOSWDummyGuiControl);
   Sub_00867F3C(TOSWBaseGuiControl);
   Sub_00867F3C(TOSWBaseGuiTextControl);

@@ -84,6 +84,7 @@ const
   XTerrainDataLiteDefaultCell: TXTerrainDataLiteCell = (A: 0; B: 0; V: (X: 1; Y: 1; Z: 1; W: 1));
 
 var
+  G008F617C: Single = 0;   { 0x8F617C (slot 0x8FCCD0): vertex height scratch shared with XTerrainData; owner unclear }
   { the sampled height the game keeps through the pointer cell 0x8FCCD0 (data 0x8F617C, initially 0; owning unit
     not established, kept here) }
   XTerrainDataLiteSampleHeight: Single = 0;
@@ -449,14 +450,14 @@ var
           if Mode = 5 then
           begin
             if Blend and (T > 0) then
-              OSWGeometry.Sub_004A2DB0(OSWGeometry.XYZWHmgVector, Cur, F, Res)
+              Res := OSWGeometry.Sub_004A2DB0(OSWGeometry.XYZWHmgVector, Cur, F)
             else
               Res := OSWGeometry.XYZWHmgVector;
           end
           else
           begin
             if Blend and (T > 0) then
-              OSWGeometry.Sub_004A2DB0(C, Cur, F, Res)
+              Res := OSWGeometry.Sub_004A2DB0(C, Cur, F)
             else
               Res := C;
           end;
@@ -466,19 +467,19 @@ var
             2:
               begin
                 OSWGeometry.Sub_004A257C(Cur, Res, Tmp);
-                OSWGeometry.Sub_004A6DF0(Tmp, OSWGeometry.NullHmgVector, OSWGeometry.XYZWHmgVector, Outv);
+                Outv := OSWGeometry.Sub_004A6DF0(Tmp, OSWGeometry.NullHmgVector, OSWGeometry.XYZWHmgVector);
                 Cell^.V := TXTerrainDataLiteVector(Outv);
               end;
             3:
               begin
-                OSWGeometry.Sub_004A3740(Cur, Res, Tmp);
-                OSWGeometry.Sub_004A6DF0(Tmp, OSWGeometry.NullHmgVector, OSWGeometry.XYZWHmgVector, Outv);
+                Tmp := OSWGeometry.Sub_004A3740(Cur, Res);
+                Outv := OSWGeometry.Sub_004A6DF0(Tmp, OSWGeometry.NullHmgVector, OSWGeometry.XYZWHmgVector);
                 Cell^.V := TXTerrainDataLiteVector(Outv);
               end;
             4:
               begin
                 OSWGeometry.Sub_004A280C(Cur, Res, F);
-                OSWGeometry.Sub_004A6DF0(Cur, OSWGeometry.NullHmgVector, OSWGeometry.XYZWHmgVector, Outv);
+                Outv := OSWGeometry.Sub_004A6DF0(Cur, OSWGeometry.NullHmgVector, OSWGeometry.XYZWHmgVector);
                 Cell^.V := TXTerrainDataLiteVector(Outv);
               end;
           end;

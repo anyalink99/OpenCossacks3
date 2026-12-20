@@ -1,0 +1,12 @@
+[
+ {
+  "unit": "OSWObjects",
+  "decl": "TLineSplineMode = (<6 values from the TypeInfo of OSWObjects; ordinal 1 is the default spline mode of paths>);",
+  "why": "TOSWMovementPath.FPathSplineMode (byte at +0x11, streamed with Writer.Write(..., 1)); default value 1 in Create/ReadFromFiler"
+ },
+ {
+  "unit": "OSWObjects",
+  "decl": "TOSWLines = class(...) public property Nodes: TOSWLinesNodes (field at +0xE0); procedure SetSplineMode(const Value: TLineSplineMode); { 0x877E8C } procedure Sub_00877D88(const Value: TVector); { add node, 0x877D88 } end;",
+  "why": "path line of TOSWMovementPath (0x604EDC SetPathSplineMode, 0x604EF8 rebuild: Nodes.Clear then Sub_00877D88(node.FPosition) per node, 0x604F40 Scene.Objects.Sub_004C9EE4(TOSWLines))"
+ }
+]

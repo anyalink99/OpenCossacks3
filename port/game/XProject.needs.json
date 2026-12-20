@@ -1,0 +1,82 @@
+[
+ {
+  "unit": "XViewer",
+  "decl": "TXViewer: GetForm, SetHandle, SetForm, SetViewerMode, SetCamera, GetBuffer, Sub_0057D060/0057D220/0057D290/0057D2F4/0057D330/0057D368/0057D3A8, SetVSyncMode/GetVSyncMode, SetTextureFilteringQuality/GetTextureFilteringQuality, FField30 (TOSWFullScreenViewer: FField34/38/0E4/66, Sub_0057B1C4, SetForm)",
+  "why": "viewer, options, screen mode"
+ },
+ {
+  "unit": "XRenderer",
+  "decl": "TXRender (FScene +30, FRenderTree +34); TXRenderTree fields +5C FScene, +B0 FSpacePartition, +B4 FTerrain, +B8 FEnvironment, +BC FCameraList, +C4, +CC FGuiBaseControl, +D2 FProgressPauseMode, +D3, +D4 FSoundVolumes, +E8..+150, +160..+162, +120 FCursorLayer; SetHDRType, SetShadowEnable, Slot30(TOSWProgressTimes), Sub_005DC74C, Sub_005DC5A4; Sub_005DA9DC/5DA9FC; G_008FC428: PSingle",
+  "why": "project getters and options; offsets from XProject code"
+ },
+ {
+  "unit": "OSWScene",
+  "decl": "TOSWScene Sub_004CFEDC/EE0/EF4/EF8/FF0C, FField50, FProject; TOSWBaseSceneObject Sub_004C9D70/9D90; camera Sub_004CA428; buffer Sub_004D1868/1B60/24D8/15B8, FField0F0; TOSWProgressTimes record (DeltaTime, NewTime: Double)",
+  "why": "scene lock, picking, snapshot"
+ },
+ {
+  "unit": "XMap",
+  "decl": "TXMap: FField04 (TXWorld: FField60, FField65, Sub_007D74F4/750C/75B8/761C), FWidth +08, FHeight +0C, FField18, FDecalManager +20, FField24, FField28 (water), FField30, FTriggerManager +34, FAIRegionManager +38, FCameraTrackList +3C, FAmbientSound +40, FField44, FField58 TXStateMachine, FField5C, FField60, FField64 ShortString[31], FField88, FWater; SetSeasonSet, GetBaseControl, GetSoundVolumes, GetRenderTree, GetSpacePartition, GetTerrain, Sub_00739B6C/739C74/739D3C/73A0B8/73A744/73A7E0/73A814",
+  "why": "map stream and generation"
+ },
+ {
+  "unit": "XResource",
+  "decl": "TXResource fields +08,+10,+18 FRaces,+20,+50,+5C,+68,+78,+88 (TXParticleFX),+98,+A0,+AC,+B4,+F8,+100,+108,+148,+150,+160,+168,+188,+19C; Sub_0074EE1C (write), Sub_0074F350 (read), Sub_0074F8FC, Sub_00750C1C, Sub_007532AC",
+  "why": "resource stream"
+ },
+ {
+  "unit": "XPlayer",
+  "decl": "TXPlayers Sub_0078F880/78F8E4/78F90C/78FAB8/78FFB0/78FFF4/78FFFC(Stream,Option)/790320/7905F0/7907EC/790888/7908E0/790AF0, FField44; TXPlayer FName (+0C), FField24/28, Sub_0078E320/78E444",
+  "why": "players stream"
+ },
+ {
+  "unit": "XManager",
+  "decl": "TXGameManager: FField108 (current player), SetPlayer, GetGuiBaseControl, Sub_007406D0.. 740AB8/741258/7415B4/7417E4/74191C/741B50/741BE8/741C00/741C18/741C54/742054/74206C/7422CC/7422D0/7424B8; TXEditManager Sub_0073C328/73C330/73D864/73DA98/73DAB8/73DC30/73E7BC/73E7D4/73E7EC/73E804/73E80C/73E814/73E82C",
+  "why": "mode and input dispatch"
+ },
+ {
+  "unit": "XRecordManager",
+  "decl": "TXRecordManager FField1C, FField60, FField68, FFieldA4, FFieldE8, FField148, Sub_00732040/732078/735B64/735B6C/735BE0/735BF0/735C04 (read)/735D44 (write)/736B08",
+  "why": "record section of maps/replays"
+ },
+ {
+  "unit": "XMapGenerator",
+  "decl": "TXMapGenerator: FField04 params (FField1C, FField34, FField38, FField4C), FField18 Int64 RandKey, FField48 TXClimaticZonesCollection, FField5C (FFieldB0), FOnProgress (+68), SetProject, Sub_0071DA24/71DCC4/71DE84/7215EC/721850",
+  "why": "map generation"
+ },
+ {
+  "unit": "XDMScript",
+  "decl": "Sub_00705944 members F4C, F90 (AnsiString), F94 (TDSProgram), FFB; Sub_00705D34, Sub_00706A80, Sub_00707DDC, Sub_0070ACA0, Sub_0070AD40, Sub_0070C8D0? (write 0070CF50), Sub_0070D160 (read), Sub_0070D1F8 (read globals), Sub_0070D2A4 (write globals)",
+  "why": "script data in map stream"
+ },
+ {
+  "unit": "ValueReader",
+  "decl": "Sub_00846A44 (read string), Sub_00846A88 (write string), Sub_00846B40 (find marker), Sub_00846C40 (skip to marker), Sub_008469A4",
+  "why": "stream strings/markers"
+ },
+ {
+  "unit": "OSWApplicationFileIO",
+  "decl": "Sub_004C3618 exists, Sub_004C32FC/Sub_004C3460 (open stream, Mode Word, Flag Boolean), Sub_004C31D4 (write N zero bytes), Var_008F4D44",
+  "why": "files"
+ },
+ {
+  "unit": "OSWFileStream",
+  "decl": "TOSWProgressStream.Create(Stream, OnProgress) owning, Sub_004A1810 (progress), Sub_004A17FC (normalize file name)",
+  "why": "progress streams"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "Sub_004A215C, 4A21C8, 4A21E8, 4A229C, 4A2504, 4A257C, 4A3308, 4A34A0, 4A3830, 4A3910, 4A3930, 4A6A5C",
+  "why": "vector math"
+ },
+ {
+  "unit": "OSWSerializer",
+  "decl": "TOSWParserStruct Sub_00895430/8959F8/895F6C/8967B4/896A8C/896B1C/896BAC/896E90/8970B0/89713C/8971C4; TOSWParserEx Sub_008990A4/8990CC/89917C; Sub_00895358(names, value, default); Sub_00898270",
+  "why": "project/options files"
+ },
+ {
+  "unit": "misc",
+  "decl": "XGui (TXBaseControl FVisible, SetVisible, Slot138, FField26C/270/284/294/2C0, FStateMachine, FMiniMap, Sub_00769D0C/769E24/769E60/76AF20/76AF78/76B884/76C9C0/76CAC4/76CAF4/76CBE4/76CF48/76EBE8/7707C8/5A9D14); XCursor Sub_005A6B44/6B80/6B94; XSpacePartition Sub_00821BB8/828254/828450/828630, Slot78; XGameObject Sub_007CCFF8/7CD1E0; XCadencer: TOSWCadencer FField40/44/60/98, SetScene, SetEnabled, Sub_0050ABAC/ABEC, events; OSWContext Sub_004BFA1C/4C0464/4C04C8; OSWSound Sub_005167B8/5167D8 + manager Sub_005157xx; XSound TXSoundManager; XDateTimeManager Sub_00872CE4; XHeightField Sub_0080FFE0; XMapCover TXClimaticZonesCollection; XWallConstructor Sub_00746D94 (write)/747194 (read), FField30; CPUInfo Sub_006079C0; OSWCrossPlatform Sub_00891E10/891EE0/89151C/891628; DDS, XTile, XLightShader, XWorld Sub_007D9BF4, XAIRegion Sub_007693E8, XTopology Sub_007DCBC0",
+  "why": "bodies of XProject"
+ }
+]

@@ -56,7 +56,8 @@ type
   PBitmapFontGlyph = ^TBitmapFontGlyph;
   TBitmapFontGlyphs = array of TBitmapFontGlyph;
 
-  TBitmapFontCharEvent = procedure(Sender: TOSWCustomBitmapFont; Index: Integer; var Pos: TVector) of object;
+  TBitmapFontCharEvent = procedure(Sender: TOSWCustomBitmapFont; Index: Integer; var CharWidth: Integer;
+    var Pos: TVector) of object;   { 0x53D737: EAX Data, EDX Sender, ECX Index, push @Glyph.Width, push @Pos }
 
   TOSWCustomBitmapFont = class(TOSWUpdateAbleComponent)
   private
@@ -99,9 +100,6 @@ type
     procedure Sub_0053D3B8(var rci: TRenderContextInfo; const Text: AnsiString; Alignment, Layout: Byte;
       const Color: TVector; ParseTags: Boolean; const C1, C2, C3, C4: TVector; Position: PVector;
       OnChar: TBitmapFontCharEvent); overload;
-    procedure Sub_0053D3B8(var rci: TRenderContextInfo; const Text: AnsiString; Alignment, Layout: Byte;
-      const Color: TVector; ParseTags: Boolean; const C1, C2, C3, C4: TVector; const Position: TVector;
-      A, B: Single); overload;
     procedure Sub_0053D8D8(C: Byte; var R1, R2: TTexPoint);
     procedure Sub_0053D928;
     property Material: TOSWMaterial read FMaterial;
@@ -1162,7 +1160,7 @@ begin
         begin
           Pos[0] := Pos[0] + SpaceW;
           if Assigned(OnChar) then
-            OnChar(Self, I, Pos);
+            OnChar(Self, I, G^.Width, Pos);
         end;
       0..8, 10..12, 14..31: ;
     else
@@ -1191,7 +1189,7 @@ begin
       if G^.Width > 0 then
         Pos[0] := G^.Width + Pos[0] + FHSpace;
       if Assigned(OnChar) then
-        OnChar(Self, I, Pos);
+        OnChar(Self, I, G^.Width, Pos);
     end;
     Inc(I);
   end;
@@ -1199,22 +1197,6 @@ begin
   CurFont.FMaterial.Sub_004EFAFC(rci);
   if ParseTags then
     RE.Free;
-end;
-
-{ call form for callers passing the position by value and the event as two 32-bit words }
-procedure TOSWCustomBitmapFont.Sub_0053D3B8(var rci: TRenderContextInfo; const Text: AnsiString;
-  Alignment, Layout: Byte; const Color: TVector; ParseTags: Boolean; const C1, C2, C3, C4: TVector;
-  const Position: TVector; A, B: Single);
-var
-  M: TMethod;
-begin
-  M.Code := Pointer(PtrUInt(PLongWord(@B)^));
-  M.Data := Pointer(PtrUInt(PLongWord(@A)^));
-  if M.Code = nil then
-    Sub_0053D3B8(rci, Text, Alignment, Layout, Color, ParseTags, C1, C2, C3, C4, @Position, nil)
-  else
-    Sub_0053D3B8(rci, Text, Alignment, Layout, Color, ParseTags, C1, C2, C3, C4, @Position,
-      TBitmapFontCharEvent(M));
 end;
 
 procedure TOSWCustomBitmapFont.Sub_0053D8D8(C: Byte; var R1, R2: TTexPoint);

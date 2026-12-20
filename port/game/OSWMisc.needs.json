@@ -1,0 +1,97 @@
+[
+ {
+  "unit": "OSWGeometry",
+  "decl": "procedure Sub_004A21A0(var V: TAffineVector; const VSrc: TVector);",
+  "why": "called by OSWMisc TOSWCoordinates/TOSWNode (native call targets 0x890ACC..0x891004)"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "procedure Sub_004A225C(var V: TVector; X, Y, Z, W: Single);",
+  "why": "called by OSWMisc TOSWCoordinates/TOSWNode (native call targets 0x890ACC..0x891004)"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "procedure Sub_004A22B4(var V: TVector; X, Y, Z: Single);",
+  "why": "called by OSWMisc TOSWCoordinates/TOSWNode (native call targets 0x890ACC..0x891004)"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "procedure Sub_004A22D8(var V: TVector; const AV: TAffineVector);",
+  "why": "called by OSWMisc TOSWCoordinates/TOSWNode (native call targets 0x890ACC..0x891004)"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "procedure Sub_004A230C(var V: TVector; const AV: TAffineVector);",
+  "why": "called by OSWMisc TOSWCoordinates/TOSWNode (native call targets 0x890ACC..0x891004)"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "function Sub_004A2224(X, Y, Z: Single): TVector;",
+  "why": "called by OSWMisc TOSWCoordinates/TOSWNode (native call targets 0x890ACC..0x891004)"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "procedure Sub_004A280C(var V: TVector; const V2: TVector; var F: Single);",
+  "why": "called by OSWMisc TOSWCoordinates/TOSWNode (native call targets 0x890ACC..0x891004)"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "procedure Sub_004A2868(var V: TAffineVector; const V2: TAffineVector; var F: Single);",
+  "why": "called by OSWMisc TOSWCoordinates/TOSWNode (native call targets 0x890ACC..0x891004)"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "procedure Sub_004A3418(var V: TVector);",
+  "why": "called by OSWMisc TOSWCoordinates/TOSWNode (native call targets 0x890ACC..0x891004)"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "procedure Sub_004A35B4(var V: TVector);",
+  "why": "called by OSWMisc TOSWCoordinates/TOSWNode (native call targets 0x890ACC..0x891004)"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "procedure Sub_004A35D4(var V: TAffineVector; Factor: Single);",
+  "why": "called by OSWMisc TOSWCoordinates/TOSWNode (native call targets 0x890ACC..0x891004)"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "function Sub_004A3224(const V: TVector): Single;",
+  "why": "called by OSWMisc TOSWCoordinates/TOSWNode (native call targets 0x890ACC..0x891004)"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "function Sub_004A6D7C(const V: TVector): Single;",
+  "why": "called by OSWMisc TOSWCoordinates/TOSWNode (native call targets 0x890ACC..0x891004)"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "procedure Sub_004A3AC4(var V: TVector; const Axis: TAffineVector; Angle: Single);",
+  "why": "called by OSWMisc TOSWCoordinates/TOSWNode (native call targets 0x890ACC..0x891004)"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "function Sub_004A3830(const V1, V2: TVector): Boolean;",
+  "why": "called by OSWMisc TOSWCoordinates/TOSWNode (native call targets 0x890ACC..0x891004)"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "function Sub_004A389C(const V1, V2: TAffineVector): Boolean;",
+  "why": "called by OSWMisc TOSWCoordinates/TOSWNode (native call targets 0x890ACC..0x891004)"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "function Sub_004A698C(V: Extended): Integer;",
+  "why": "called by OSWMisc TOSWCoordinates/TOSWNode (native call targets 0x890ACC..0x891004)"
+ },
+ {
+  "unit": "OSWScene",
+  "decl": "initialization: OSWMisc.vCoordinatesOwnerClass := TOSWBaseSceneObject; OSWMisc.vCoordinatesOwnerChanged := <procedure(AOwner: TPersistent; Sender: TOSWCoordinates) calling TOSWBaseSceneObject(AOwner).Sub_004CB948(Sender)>",
+  "why": "0x890A94: TOSWCoordinates.NotifyChange calls slot 41 CoordinateChanged of a scene-object owner (class 0x4C6550); hook avoids a unit cycle"
+ },
+ {
+  "unit": "(all)",
+  "decl": "TOSWCadenceAbleComponent: override Sub_00890850 (canonical, called by OSWCadencer/OSWScene); DoProgress is reached only through the base Sub_00890850",
+  "why": "units override both names; a class overriding Sub_00890850 is not reached by X.DoProgress calls (OSWGui/XEditControl/XStretchBrush/XSpacePartition/XDScriptGameObject use DoProgress)"
+ }
+]

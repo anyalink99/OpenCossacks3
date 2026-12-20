@@ -1,0 +1,22 @@
+[
+ {
+  "unit": "OSWGeometry",
+  "decl": "function Sub_004A698C(V: Single): Integer;  (OSWUtils passes a Single variable; an Extended parameter also works)",
+  "why": "called by OSWUtils"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "function Sub_004A2144(X, Y, Z: Single): TAffineVector;",
+  "why": "called by OSWUtils"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "function Sub_004A21E8(X, Y, Z, W: Single): TVector;",
+  "why": "called by OSWUtils"
+ },
+ {
+  "unit": "OSWApplicationFileIO",
+  "decl": "function Sub_004C32FC(const FileName: AnsiString; Mode: Word; InMemory: Boolean): TStream; function Sub_004C3618(const FileName: AnsiString): Boolean;",
+  "why": "save/load text file (already declared)"
+ }
+]

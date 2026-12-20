@@ -1,0 +1,82 @@
+[
+ {
+  "unit": "XDMScript",
+  "decl": "function Sub_00705944: TXDMScript; function Sub_0070599C: Boolean;",
+  "why": "script host singleton / host active (0x8649D8)"
+ },
+ {
+  "unit": "XDMScript",
+  "decl": "TXDMScript public fields: F48: Boolean (last compile error); F4C: TXProject; F50: TXStateMachine (running machine); F94: TDSProgram; FB4: TDSTypeClass (TDSTypeBase descendant with Sub_0051FCB0)",
+  "why": "state execution / compile / args load"
+ },
+ {
+  "unit": "XDMScript",
+  "decl": "procedure TXDMScript.Sub_0070EA28(State: TXBaseState);",
+  "why": "code changed notification 0x8649D8"
+ },
+ {
+  "unit": "XDMScript",
+  "decl": "function TXDMScript.Sub_0070653C(const Code: AnsiString; Options: Cardinal): TDSProgram;",
+  "why": "compile a state (options $40/$80 or $10000)"
+ },
+ {
+  "unit": "XDMScript",
+  "decl": "function TXDMScript.Sub_007071F0(const TypeName: AnsiString; A: Integer): TDSBaseObject;",
+  "why": "script type by name (called with 0)"
+ },
+ {
+  "unit": "XDMScript",
+  "decl": "procedure TXDMScript.Sub_0070D704(AType: TDSBaseObject; Data: Pointer); procedure TXDMScript.Sub_0070D8D4(AType: TDSBaseObject; Data: Pointer);",
+  "why": "init / finalize an argument value block"
+ },
+ {
+  "unit": "XDMScript",
+  "decl": "function TXDMScript.Sub_0070B220(AType: TDSBaseObject; Data: Pointer; const Name: AnsiString; Owner: TObject; B: Boolean): Integer; procedure TXDMScript.Sub_0070B3B4(Stream: TStream; AType: TDSBaseObject; Data: Pointer; const Name: AnsiString; Owner: TObject; B: Boolean);",
+  "why": "value size / write value (args save 0x8661C8; register order from the disassembly)"
+ },
+ {
+  "unit": "XDMScript",
+  "decl": "procedure TXDMScript.Sub_0070B54C(Stream: TStream; SavedType: TDSBaseObject; Data: Pointer; const Name: AnsiString; Owner: TObject; A, B: Boolean);",
+  "why": "read value (args load 0x866334)"
+ },
+ {
+  "unit": "XDMScript",
+  "decl": "function TXDMScript.Sub_00705E7C: TXStateMachineLibrary; function TXDMScript.Sub_0070AFD8: Integer; function TXDMScript.Sub_0070AFA0(Index: Integer): TDSBaseObject; function TXDMScript.Sub_0070D3C4(A, B: TDSBaseObject; Strict: Boolean): Boolean;",
+  "why": "args load 0x866334"
+ },
+ {
+  "unit": "XStateMachineLibrary",
+  "decl": "function TXStateMachineLibrary.Sub_0056A984(Machine: TObject): Integer; function TXStateMachineLibrary.Sub_0056AAB8(Index: Integer): TObject {TXStateMachineArgs};",
+  "why": "library args of the root machine"
+ },
+ {
+  "unit": "XRecordManager",
+  "decl": "function TXRecordManager.Sub_00732414(Machine: TObject; Index: Integer): Boolean;",
+  "why": "record/LAN filter before executing a state"
+ },
+ {
+  "unit": "DSProgram",
+  "decl": "TDSProgram = class(TDSBaseObject) with public F4C, F5C: Integer; F60: TObject (owner state); procedure Sub_0051D464 (run);",
+  "why": "TXDWSState execute / hash values"
+ },
+ {
+  "unit": "dsBase",
+  "decl": "TDSBaseObject: public FName, property Address: Pointer read FAddress; virtual function Sub_0051FBD0: Integer (VMT +8, data size; TDSTypeBase override 0x51FFE4); function Sub_00520F94: Integer; function Sub_00520F58(Index: Integer): TDSBaseObject; TDSBaseDataObject.FDataType public; TDSTypeBase.FKind: Byte (+$2C) public; function TDSTypeBase.Sub_0051FCB0(const AName: AnsiString): TDSTypeBase; function Sub_0051F588(const AName: AnsiString): TDSBaseObject (builtin type)",
+  "why": "program arguments, args load"
+ },
+ {
+  "unit": "OSWUtils",
+  "decl": "function Sub_0089A5D4(const S: AnsiString; Default: Extended): Extended; function Sub_0089A60C(Value: Extended): AnsiString; function Sub_0089A22C(Stream: TStream): AnsiString; procedure Sub_0089A38C(Stream: TStream; const S: AnsiString);",
+  "why": "float text, read/write line"
+ },
+ {
+  "unit": "XHash",
+  "decl": "function Sub_006BE410(A, B: Integer): AnsiString; function Sub_006BE484(const S: AnsiString): AnsiString;",
+  "why": "state machine hashes"
+ },
+ {
+  "unit": "XProject",
+  "decl": "TXProject.FRecordManager: TXRecordManager (+$6C) public",
+  "why": "record manager of the project"
+ }
+]

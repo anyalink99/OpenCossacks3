@@ -24,6 +24,7 @@ type
   end;
   { 2x2 corner mask (4 bytes, passed by value) }
   TMatrix2B = array[0..1, 0..1] of Byte;
+  PMatrix2B = ^TMatrix2B;
   { 2x2 corner levels (16 bytes) }
   TMatrix2L = array[0..1, 0..1] of LongInt;
 

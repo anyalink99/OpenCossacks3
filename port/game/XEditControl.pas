@@ -21,7 +21,7 @@ unit XEditControl;
 interface
 
 uses
-  Classes, SysUtils, OSWVectorTypes, OSWMisc, OSWScene, OSWTexture, OSWSerializer, OSWGui;
+  Classes, SysUtils, OSWVectorTypes, OSWMisc, OSWScene, OSWTexture, OSWSerializer, OSWGui, OSWBitmapFont;
 
 type
   TXEditControl = class(TOSWImageGuiControl)
@@ -55,8 +55,8 @@ type
 
     procedure Sub_005A7A04(Value: Integer);                                      { set SelStart }
     procedure Sub_005A7ACC(Value: Integer);                                      { set MaxLength }
-    procedure Sub_005A7B14(Font: TObject; Index: Integer; var CharWidth: Integer;
-      var X: Single);                                                            { caret scroll callback of the text drawer }
+    procedure Sub_005A7B14(Font: TOSWCustomBitmapFont; Index: Integer; var CharWidth: Integer;
+      var Pos: TVector);                                                            { caret scroll callback of the text drawer }
     procedure Sub_005A7C14(const Value: AnsiString);                             { set HoverMat }
     procedure Sub_005A7C44(const Value: AnsiString);                             { set NormalMat }
 
@@ -82,7 +82,7 @@ var
 implementation
 
 uses
-  Windows, OSWGeometry, OSWBitmapFont;
+  Windows, OSWGeometry;
 
 { The game reads the clipboard with VCL's Clipboard.AsText (CF_TEXT, the ANSI code page). The same data is read
   here through the Windows clipboard API, without any UTF-8 conversion. }
@@ -402,16 +402,17 @@ begin
 end;
 
 { 0x5A7B14: called by the text drawer for every character; keeps the caret inside the control by scrolling }
-procedure TXEditControl.Sub_005A7B14(Font: TObject; Index: Integer; var CharWidth: Integer; var X: Single);
+procedure TXEditControl.Sub_005A7B14(Font: TOSWCustomBitmapFont; Index: Integer; var CharWidth: Integer;
+  var Pos: TVector);
 begin
   if Sub_0086A1CC and (Index = FSelStart) and (FLogicWidth > 0) then
   begin
     if G00903F98 then
-      X := X - (CharWidth + TOSWCustomBitmapFont(Font).F34);
-    if FLogicWidth < X then
-      FScrollOffset := FLogicWidth - (X - FScrollOffset)
-    else if X < 0 then
-      FScrollOffset := FScrollOffset - X;
+      Pos[0] := Pos[0] - (CharWidth + Font.F34);
+    if FLogicWidth < Pos[0] then
+      FScrollOffset := FLogicWidth - (Pos[0] - FScrollOffset)
+    else if Pos[0] < 0 then
+      FScrollOffset := FScrollOffset - Pos[0];
   end;
 end;
 

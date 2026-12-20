@@ -140,7 +140,7 @@ var
 begin
   if FOSWProgram <> nil then
     Exit;
-  FOSWProgram := TOSWProgramHandle.Create(True);
+  FOSWProgram := TOSWProgramHandle.CreateAndAllocate(True);
   Failed := False;
   try
     Sub_005BD2AC(S);

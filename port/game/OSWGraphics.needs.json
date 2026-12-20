@@ -1,0 +1,32 @@
+[
+ {
+  "unit": "OSWGeometry",
+  "decl": "function Sub_004A6410(Base, Exponent: Single): Extended;",
+  "why": "Power, gamma table 0x4C2040; the native leaves an unrounded ST0 that is multiplied by 255 before rounding to Single: return Extended"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "function Sub_004A6A5C(V: Single): Integer;",
+  "why": "rounding of pixel values (0x4C2040/0x4C2128/0x4C2BB8)"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "function Sub_004A6934(V: Single): Extended;",
+  "why": "RSqrt in GrayScaleToNormalMap 0x4C2BB8 (x87 path: fsqrt/fdivr, ST0 multiplied by 127 unrounded): return Extended"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "function Sub_004A6E64(V, AMin, AMax: Single): Single;",
+  "why": "ClampValue (V, -128, 127) in 0x4C2BB8"
+ },
+ {
+  "unit": "OSWCrossPlatform",
+  "decl": "function Sub_00891328(Color: LongWord): Byte; function Sub_0089132C(Color: LongWord): Byte; function Sub_00891620(ABitmap: TBitmap; ARow: LongInt): Pointer;",
+  "why": "already declared; note 0x891324 is GetRValue (returns AL = low byte), declared in OSWCrossPlatform as an empty procedure; OSWGraphics uses Byte(Color) directly"
+ },
+ {
+  "unit": "OSWOpenGL",
+  "decl": "var GL_SGIS_generate_mipmap: Boolean (native 0x901BDA via slot 0x8FCD2C)",
+  "why": "mipmap generation path of RegisterAsOpenGLTexture 0x4C29A4 (already declared)"
+ }
+]

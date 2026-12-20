@@ -1,0 +1,147 @@
+[
+ {
+  "unit": "OSWGeometry",
+  "decl": "XVector: TAffineVector = (1, 0, 0);",
+  "why": "called by OSWVectorLists (native call targets in 0x4A9850..0x4AAAB0)"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "NullVector: TAffineVector = (0, 0, 0);",
+  "why": "called by OSWVectorLists (native call targets in 0x4A9850..0x4AAAB0)"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "NullHmgVector: TVector = (0, 0, 0, 0);",
+  "why": "called by OSWVectorLists (native call targets in 0x4A9850..0x4AAAB0)"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "IdentityQuaternion: TQuaternion = (ImagPart: (0, 0, 0); RealPart: 1);",
+  "why": "called by OSWVectorLists (native call targets in 0x4A9850..0x4AAAB0)"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "procedure Sub_004A2188(var V: TAffineVector; X, Y, Z: Single);",
+  "why": "called by OSWVectorLists (native call targets in 0x4A9850..0x4AAAB0)"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "procedure Sub_004A23F8(var V: TAffineVector; const V2: TAffineVector);",
+  "why": "called by OSWVectorLists (native call targets in 0x4A9850..0x4AAAB0)"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "procedure Sub_004A328C(var V: TAffineVector);",
+  "why": "called by OSWVectorLists (native call targets in 0x4A9850..0x4AAAB0)"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "function Sub_004A38F4(const V1, V2: TAffineVector): Single;",
+  "why": "called by OSWVectorLists (native call targets in 0x4A9850..0x4AAAB0)"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "procedure Sub_004A2630(var V: TAffineVector; const V2: TAffineVector);",
+  "why": "called by OSWVectorLists (native call targets in 0x4A9850..0x4AAAB0)"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "function Sub_004A2E78(const V1, V2: TAffineVector; T: Single): TAffineVector;",
+  "why": "called by OSWVectorLists (native call targets in 0x4A9850..0x4AAAB0)"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "procedure Sub_004A2694(var V: TAffineVector; const V2: TAffineVector; var F: Single);",
+  "why": "called by OSWVectorLists (native call targets in 0x4A9850..0x4AAAB0)"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "procedure Sub_004A2784(var V: TAffineVector; const V2: TAffineVector; var F: Single);",
+  "why": "called by OSWVectorLists (native call targets in 0x4A9850..0x4AAAB0)"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "function Sub_004A4910(const V: TAffineVector; const M: TMatrix): TAffineVector;",
+  "why": "called by OSWVectorLists (native call targets in 0x4A9850..0x4AAAB0)"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "procedure Sub_004A3DB0(var AM: TAffineMatrix; const M: TMatrix);",
+  "why": "called by OSWVectorLists (native call targets in 0x4A9850..0x4AAAB0)"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "function Sub_004A4A50(const V: TAffineVector; const M: TAffineMatrix): TAffineVector;",
+  "why": "called by OSWVectorLists (native call targets in 0x4A9850..0x4AAAB0)"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "procedure Sub_004A3384(List: Pointer; N: Integer);",
+  "why": "called by OSWVectorLists (native call targets in 0x4A9850..0x4AAAB0)"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "function Sub_004A3858(const V1, V2: TAffineVector): Boolean;",
+  "why": "called by OSWVectorLists (native call targets in 0x4A9850..0x4AAAB0)"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "procedure Sub_004A3140(Src1, Src2: Pointer; T: Single; N: Integer; Dest: Pointer);",
+  "why": "called by OSWVectorLists (native call targets in 0x4A9850..0x4AAAB0)"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "procedure Sub_004A2FDC(Src1, Src2: Pointer; T: Single; N: Integer; Dest: Pointer);",
+  "why": "called by OSWVectorLists (native call targets in 0x4A9850..0x4AAAB0)"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "procedure Sub_004A249C(Src: Pointer; const Delta: TAffineVector; N: Integer; Dest: Pointer);",
+  "why": "called by OSWVectorLists (native call targets in 0x4A9850..0x4AAAB0)"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "procedure Sub_004A3648(var V: TAffineVector; const Factor: TAffineVector);",
+  "why": "called by OSWVectorLists (native call targets in 0x4A9850..0x4AAAB0)"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "function Sub_004A2144(X, Y, Z: Single): TAffineVector;",
+  "why": "called by OSWVectorLists (native call targets in 0x4A9850..0x4AAAB0)"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "function Sub_004A21C8(const V: TAffineVector; W: Single): TVector;",
+  "why": "called by OSWVectorLists (native call targets in 0x4A9850..0x4AAAB0)"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "function Sub_004A21E8(X, Y, Z, W: Single): TVector;",
+  "why": "called by OSWVectorLists (native call targets in 0x4A9850..0x4AAAB0)"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "function Sub_004A2244(const V: TAffineVector): TVector;",
+  "why": "called by OSWVectorLists (native call targets in 0x4A9850..0x4AAAB0)"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "function Sub_004A5DCC(const Imag: array of Single; Real: Single): TQuaternion;",
+  "why": "called by OSWVectorLists (native call targets in 0x4A9850..0x4AAAB0)"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "function Sub_004A6FA4(const Q1, Q2: TQuaternion; T: Single): TQuaternion;",
+  "why": "called by OSWVectorLists (native call targets in 0x4A9850..0x4AAAB0)"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "function Sub_004A5E6C(const Q1, Q2: TQuaternion): TQuaternion;",
+  "why": "called by OSWVectorLists (native call targets in 0x4A9850..0x4AAAB0)"
+ },
+ {
+  "unit": "OSWPersistentClasses",
+  "decl": "(none new) TPersistentObject.WriteToFiler/ReadFromFiler/RaiseFilerException, TPersistentObjectList.List",
+  "why": "used as declared"
+ }
+]
