@@ -120,7 +120,7 @@ python tools/bench_engine.py --win64 --quick
 | **Engine & 64-bit Architecture** | [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) \| [`docs/PERFORMANCE_AND_FEATURES.md`](docs/PERFORMANCE_AND_FEATURES.md) |
 | **Modding Guide** | [`docs/MODDING_GUIDE.md`](docs/MODDING_GUIDE.md) |
 | **Act 1 Decompilation Archive** | [`docs/ACT1_ARCHIVE.md`](docs/ACT1_ARCHIVE.md) |
-| **Contributing, Security & License** | [`CONTRIBUTING.md`](CONTRIBUTING.md) \| [`SECURITY.md`](SECURITY.md) \| [`LICENSE`](LICENSE) |
+| **Contributing, Security & License** | [`CONTRIBUTING.md`](CONTRIBUTING.md) \| [`SECURITY.md`](SECURITY.md) \| [`LICENSE`](LICENSE) \| [`NOTICE.md`](NOTICE.md) |
 
 ---
 
@@ -143,4 +143,5 @@ Historical records and verification scripts are archived in [`docs/ACT1_ARCHIVE.
 
 - **Source code and tooling only:** This repository contains engine source code, build/test tooling, and reverse-engineering verification metadata. No copyrighted *Cossacks 3* game assets (textures, 3D models, audio, maps, campaigns, localization packs, `.pak` archives, or retail binaries) or Valve binaries are distributed here. You must supply game assets from your own legally owned copy of *Cossacks 3*.
 - **Trademarks:** *Cossacks 3* and related marks are trademarks of **GSC Game World**. OpenCossacks3 is an independent, non-commercial open-source project and is not affiliated with, sponsored by, or endorsed by GSC Game World.
+- **Attribution:** The `decomp/` reconstruction toolchain comes from [pakompom/SpaceRangersHD_decomp](https://github.com/pakompom/SpaceRangersHD_decomp) (MIT). The engine source tree in `src/game` and `src/framework` came from [pakompom/Cossacks3_decomp](https://github.com/pakompom/Cossacks3_decomp), which grants no license for its recovered sources. It is being replaced with sources rebuilt from this project's own Act 1 recovery. Details: [`NOTICE.md`](NOTICE.md).
 - **License:** Newly authored Act 2 engine extensions (`src/engine_ext/`), tooling (`tools/`), and documentation are licensed under the **MIT License**. See [`LICENSE`](LICENSE) for full terms and scope.
