@@ -1,0 +1,4 @@
+[
+ {"unit": "dsBase", "decl": "TDSFlags (set of 0..31); TDSBaseObject.FName (+04) and virtual constructor Create(const AName: string; AFlags: TDSFlags; AOwner: TDSBaseObject) (slot $10, 0x51FEA4 for TDSTypeBase); TDSTypeBase protected fields FKind: Byte (+2C), FField2D: Boolean (+2D), FField30: Integer (+30); constructor Sub_0051FF3C(AName, AFlags, AOwner; A, B, C, D: Integer); Sub_005203B8(Item) (add function), Sub_005203C4(Item) (add initializer)", "why": "TDSTypeString derives from TDSTypeBase and registers its operators"},
+ {"unit": "dsBase", "decl": "TDSFunction.Create(AName, AFlags, AOwner, AResult: TDSTypeBase, AProc: Pointer, AKind: Byte) (0x520C10); virtual $2C Sub_00520F9C(AName, AFlags, ADataType: TDSTypeBase, A: Integer, const Caret: TPoint); unit functions Sub_0051F560 (Integer), Sub_0051F568 (Char), Sub_0051F578 (Boolean), Sub_0051F580 (Single type)", "why": "operator registration"}
+]

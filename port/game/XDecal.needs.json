@@ -1,0 +1,72 @@
+[
+ {
+  "unit": "OSWMisc",
+  "decl": "procedure TOSWCoordinates.Sub_00890D00(const V: TAffineVector); procedure TOSWCoordinates.Sub_00890CD0(const V: TVector);",
+  "why": "TXDecal.Create resets the position (0x809F86); TXDecalItem.Sub_0080B878 sets it from the parser struct (0x80BA41)"
+ },
+ {
+  "unit": "OSWMisc",
+  "decl": "constructor TOSWUpdateAbleObject.Create(AOwner: TPersistent); virtual;",
+  "why": "TOSWSamplingScale overrides it (VMT slot 3)"
+ },
+ {
+  "unit": "OSWState",
+  "decl": "property TOSWStateCache.SpecialTags: TOSWSpecialTags read FSpecialTags;",
+  "why": "TXDecal DoRender 0x80A305 tests special tag 3 (+$108)"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "function Sub_004A6AA0(V: Single): Integer; function Sub_004A2144(X, Y, Z: Single): TAffineVector; procedure Sub_004A328C(var V: TAffineVector); function Sub_004A64E4(Degrees: Single): Extended; procedure Sub_004A6624(const Theta: Extended; var S, C: Extended);",
+  "why": "Floor, AffineVectorMake, NormalizeVector, DegToRad, SinCos used by TXDecal BuildList / SetTexRollAngle"
+ },
+ {
+  "unit": "OSWTexture",
+  "decl": "procedure TOSWMaterial.SetMaterialLibrary(const Value: TOSWMaterialLibrary); procedure TOSWMaterial.SetLibMaterialName(const Value: String); TOSWMaterial.FMaterialLibrary (+38), FLibMaterialName (+3C), FLibMaterial (+44) readable",
+  "why": "decal material assignment and season material (0x80A0A8, 0x80B0CC, 0x80B27C, 0x80C904)"
+ },
+ {
+  "unit": "OSWTexture",
+  "decl": "function TOSWLibMaterial.GetLibMaterial2: TOSWLibMaterial; TOSWLibMaterial.FTag (+78), FShaderTexEx (+80) readable; function TOSWShaderTexEx.Sub_004EEC64: Integer;",
+  "why": "shader LOD list choice of TXDecal.Sub_0080B0CC and the far distance of TXDecalManager.Sub_0080C274"
+ },
+ {
+  "unit": "XMaterialLibraryInterface",
+  "decl": "function TXMaterialLibraryInterface.GetCountMaterials: Integer; function TXMaterialLibraryInterface.Sub_00870B2C(Index: Integer): TOSWLibMaterial; FMaterialLibrary (+38) readable",
+  "why": "TXDecalManager.Sub_0080C274, TXDecalCollection add/new decal"
+ },
+ {
+  "unit": "XShaderLOD",
+  "decl": "TXShaderLOD = class: ShaderID: Integer (+4); F0C: Integer (+C); F10, F11: Boolean (+10/+11); FMaxDistance: Single (+1C) public; procedure Sub_00546540(Value: Single) (min distance); procedure Sub_00546568(Value: Single) (max distance)",
+  "why": "TXDecalManager creates the decal shader LODs (0x80C46C, 0x80C1B8)"
+ },
+ {
+  "unit": "XShaderLOD",
+  "decl": "TXShaderLODList = class (VMT 0x5463C0): constructor Create; function Sub_00546B28: TXShaderLOD (add); function Sub_00546B4C: Integer (count); function Sub_00546B1C(Index: Integer): TXShaderLOD; function Sub_00546B54(ShaderID: Integer): Integer (index or -1); procedure Sub_00546C34 (update)",
+  "why": "TXDecalManager fields +14/+18 and per-shader lists"
+ },
+ {
+  "unit": "XRenderPool",
+  "decl": "function TXRenderShaderLODPoolCollection.Sub_00546174(LODs: TXShaderLODList; LibMaterial: TOSWLibMaterial; OnRender: procedure(var rci: TRenderContextInfo; Item: TObject) of object; A, B, C: Integer): TXRenderShaderLODList;",
+  "why": "TXDecal.Sub_0080B0CC registers the decal with the partition's sorted shader pool (0x80B1B5; pushes 0, 0, 1)"
+ },
+ {
+  "unit": "XSpacePartition",
+  "decl": "TXSpacePartition.PoolRenderClampedObjects public; TXSpaceChild.FField0691 (+5C) writable",
+  "why": "TXDecal.Sub_0080B0CC stores the shader LOD list in the decal's space child (TagObject)"
+ },
+ {
+  "unit": "XLightShader",
+  "decl": "TXLightShader.F90: TObject (+$90, read); procedure Sub_0085A714(A: TObject; var rci: TRenderContextInfo; Obj: TOSWBaseSceneObject);",
+  "why": "TXDecal DoRender 0x80A33C passes the decal to the applied shader's uniform set"
+ },
+ {
+  "unit": "XMap",
+  "decl": "TXMap.FSeasonSet (+18) readable",
+  "why": "TXDecalManager.GetSeasonType 0x80C260 (FMap is typed TObject because XMap uses XDecal in its interface)"
+ },
+ {
+  "unit": "XSeason",
+  "decl": "TXSeasonSet.FSeasonIndex (+18) readable",
+  "why": "TXDecalManager.GetSeasonType"
+ }
+]

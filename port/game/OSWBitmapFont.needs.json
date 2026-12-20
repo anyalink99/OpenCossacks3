@@ -1,0 +1,47 @@
+[
+ {
+  "unit": "OSWRegExpr",
+  "decl": "TRegExpr: constructor Create (0x4AB874); property Expression (set 0x4AB9EC); property InputString (set 0x4AEDE8); function Exec(const S: AnsiString): Boolean (0x4AEBFC); function ExecNext: Boolean (0x4AEDA0); function ExecPos(Offset: Integer): Boolean (0x4AEDE0); property MatchPos[Idx: Integer]: Integer (0x4ABAC0); MatchLen[Idx] (0x4ABAF4); Match[Idx]: AnsiString (0x4ABB24)",
+  "why": "tag parsing"
+ },
+ {
+  "unit": "OSWTexture",
+  "decl": "TOSWMaterial: constructor Create(AOwner: TPersistent) (0x4EED98, called with nil); procedure Sub_004EF810(var rci: TRenderContextInfo) (Apply); function Sub_004EFAFC(var rci: TRenderContextInfo): Boolean (UnApply); TOSWColor: constructor Create(AOwner: TPersistent; const Color: TVector; ChangeEvent: TNotifyEvent) (0x4E99CC); property Color: TVector read FColor (+$18)",
+  "why": "font material, flat text colour"
+ },
+ {
+  "unit": "OSWVectorLists",
+  "decl": "TVectorList: constructor Create (0x4AA0E0); procedure Sub_004A96C4 (0x4A96C4, called before rendering tagged text); procedure Sub_004AA264(const V: TVector) (push); function Sub_004AA26C: TVector (pop); property Count (+$08)",
+  "why": "colour stack G0090302C"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "function Sub_004A6A5C(X: Single): Integer (Round); procedure Sub_004A22B4(var V: TVector; X, Y, Z: Single); procedure Sub_004A21E8(var V: TVector; X, Y, Z, W: Single)",
+  "why": "text positions"
+ },
+ {
+  "unit": "OSWUtils",
+  "decl": "function Sub_0089ACB0(const S: AnsiString; const Default: TVector): TVector (colour from text, unit OSWUtils = former _Unit90)",
+  "why": "color tags"
+ },
+ {
+  "unit": "OSWMisc",
+  "decl": "TOSWUpdateAbleComponent: procedure Sub_00890854(Sender: TObject); virtual (NotifyChange, VMT +$34) accessible to descendants; TOSWCoordinates: function Sub_00890CCC: PVector (AsAddress)",
+  "why": "Sub_0053D928, flat text position"
+ },
+ {
+  "unit": "OSWScene",
+  "decl": "TOSWBaseSceneObject: property ObjectStyle, Position (FPosition +$44), Sub_004C9D90, Sub_004CB85C, Sub_004CBFB4, Sub_004CBF58 (present in port/game/OSWScene.pas)",
+  "why": "TOSWFlatText"
+ },
+ {
+  "unit": "OSWState",
+  "decl": "TOSWStateCache: PolygonMode, PolygonBackMode, BlendSrcAlpha, BlendDstAlpha, Sub_StateEnabled, Sub_0088F0E0/F0F0/F148/F35C/FB78 Byte overloads (present)",
+  "why": "flat text render"
+ },
+ {
+  "unit": "OSWGui",
+  "decl": "Sub_0053D3B8: the native parameter after C4 is Position: PVector (nil allowed) and the last is an event method; an overload taking (const Position: TVector; A, B: Single) is provided for the current OSWGui call",
+  "why": "note for the OSWGui port"
+ }
+]

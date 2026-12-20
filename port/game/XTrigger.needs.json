@@ -1,0 +1,8 @@
+[
+ {"unit": "OSWMisc", "decl": "TOSWCadenceAbleComponent: procedure DoProgress(const progressTime: TProgressTimes); virtual; (slot 12, replaces dep_00890850) and TComponent.Notification override available", "why": "TXTriggerManager.DoProgress 0x861064 overrides slot 12"},
+ {"unit": "OSWCadencer", "decl": "procedure TOSWCadencer.Sub_0050ABAC(AComponent: TComponent); procedure TOSWCadencer.Sub_0050ABEC(AComponent: TComponent); (already in port/game/OSWCadencer.pas)", "why": "Subscribe / UnSubscribe in SetCadencer 0x860F88"},
+ {"unit": "XStateMachine", "decl": "TXStateMachine: constructor Create; FField0842: TObject (+$10 owner, public); procedure Sub_00863A5C; procedure Sub_00863620(Stream: TStream); procedure Sub_00863780(Stream: TStream); procedure Sub_00862988(Node: TOSWParserStruct; Append: Boolean); procedure Sub_00862CC4(Node: TOSWParserStruct); procedure Sub_00863A38(const Name: AnsiString); procedure Sub_00863984;", "why": "trigger state machine: init, Save, Load, load/save parser node (CL flag of 0x862988), select state by name, run"},
+ {"unit": "XDateTimeManager", "decl": "function Sub_00872CE4: TXDateTimeManager; function TXDateTimeManager.GetCurrentIntervalFactor: Single;", "why": "periodic events 0x860DFC"},
+ {"unit": "XProject", "decl": "unit XProject: TXProjectMode = (pmNone, pmEdit, pmRun); TXProject = class(TComponent) with published property Mode: TXProjectMode (field +$74)", "why": "TXTriggerManager.DoProgress / 0x8610A4 run only when the owner project's Mode = pmRun (cmp byte [Owner+$74], 2)"},
+ {"unit": "ValueReader", "decl": "uses XTrigger.G008FACA4 / G008FACA8 (declared here as array[0..0] / array[0..2] of AnsiString typed constants)", "why": "EventMode / EventType name tables 0x8FACA4 / 0x8FACA8"}
+]

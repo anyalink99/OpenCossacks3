@@ -1,0 +1,22 @@
+[
+ {
+  "unit": "XGameObject",
+  "decl": "function TXGameObject.Sub_007C76A8: TObject;  { FObjectData(+A4).FA0, the actor (TXBaseActor) }",
+  "why": "animation index resolve in XTrackPointPreset"
+ },
+ {
+  "unit": "XBaseActor",
+  "decl": "TXBaseActor.FAnimations: TXAnimations public (+120); function TXAnimations.Sub_005515FC(const AName: String): Integer;",
+  "why": "animation index by name"
+ },
+ {
+  "unit": "OSWPersistentClasses",
+  "decl": "TPersistentObjectList: public FList/FCount, Clear (virtual), Sub_0089DD90, Sub_0089DEC0, Sub_0089DF38, Sub_0089DFCC",
+  "why": "item lists of presets"
+ },
+ {
+  "unit": "(consumers)",
+  "decl": "Find by name 0x872708 is TXTrackPointLibrary.Sub_00872708(const Name: AnsiString): TXTrackPointPreset (not a TXTrackPointPreset method)",
+  "why": "note for the unit that asked TXTrackPointPreset.Sub_00872708"
+ }
+]

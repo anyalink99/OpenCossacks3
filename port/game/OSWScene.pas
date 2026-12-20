@@ -4019,7 +4019,7 @@ begin
     Dist := Sub_004A3224(NormalT2C);
     Sub_004A3418(NormalT2C);
     { normalRight points to the camera's right; the camera is pitching around this axis }
-    Sub_004A2A94(FUp.DirectVector, NormalT2C, NormalCameraRight);
+    NormalCameraRight := Sub_004A2A94(FUp.DirectVector, NormalT2C);
     if Sub_004A3224(NormalCameraRight) < 0.001 then
       Sub_004A227C(NormalCameraRight, XVector, 0)
     else
@@ -5615,7 +5615,7 @@ begin
   if (FCamera <> nil) and (FCamera.FScene <> nil) then
   begin
     FRenderingContext.Sub_004C0464;
-    FRenderingContext.Sub_SwapBuffers;            // PORT: TOSWContext VMT slot 11 (+$2C) called before the read
+    FRenderingContext.SwapBuffers;            // PORT: TOSWContext VMT slot 11 (+$2C) called before the read
     try
       Result.Sub_004C2B68(Classes.Bounds(0, 0, FViewPort.Width, FViewPort.Height));   { ReadPixels }
     finally
@@ -6087,7 +6087,7 @@ begin
         Sub_004D2140(FViewPort, FRenderDPI, FDrawState, BaseObject);
         CheckOpenGLError;
         if not (roNoSwapBuffers in FContextOptions) then
-          FRenderingContext.Sub_SwapBuffers;      // PORT: TOSWContext VMT slot 11 (+$2C), SwapBuffers
+          FRenderingContext.SwapBuffers;      // PORT: TOSWContext VMT slot 11 (+$2C), SwapBuffers
         { yes, calculate frames per second... }
         Inc(FFrameCount);
         Sub_00891630(PerfCounter);

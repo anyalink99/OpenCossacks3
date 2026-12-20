@@ -1,0 +1,427 @@
+[
+ {
+  "unit": "OSWGeometry",
+  "decl": "XVector, YVector, ZVector: TAffineVector; XHmgVector, YHmgVector, ZHmgVector, WHmgVector, XYZHmgVector, NullHmgVector, NullHmgPoint: TVector; IdentityHmgMatrix: TMatrix; cPIdiv180: Single (typed constants 0x8F4A68..0x8F4BE0)",
+  "why": "typed constants read by name (data_owners)"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "PAffineVector = ^TAffineVector; THomogeneousDblMatrix = array[0..3] of array[0..3] of Double",
+  "why": "types used by OSWScene"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "function Sub_004A2144(X, Y, Z: Single): TAffineVector  { AffineVectorMake }",
+  "why": "OSWScene calls it (Sub_<VA8> convention)"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "function Sub_004A215C(const V: TAffineVector; W: Single = 0): TVector  { VectorMake }",
+  "why": "OSWScene calls it (Sub_<VA8> convention)"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "function Sub_004A2188(X, Y, Z: Single): TVector  { PointMake/VectorMake 3 floats }",
+  "why": "OSWScene calls it (Sub_<VA8> convention)"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "procedure Sub_004A21A0(var V: TAffineVector; const VSrc: TVector)  { SetVector }",
+  "why": "OSWScene calls it (Sub_<VA8> convention)"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "procedure Sub_004A21B4(var V: TVector; const AV: TAffineVector; W: Single = 0)  { SetVector }",
+  "why": "OSWScene calls it (Sub_<VA8> convention)"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "function Sub_004A21E8(X, Y, Z, W: Single): TVector  { VectorMake }",
+  "why": "OSWScene calls it (Sub_<VA8> convention)"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "procedure Sub_004A227C(var V: TVector; const AV: TAffineVector; W: Single)  { MakeVector/SetVector }",
+  "why": "OSWScene calls it (Sub_<VA8> convention)"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "procedure Sub_004A229C(var V: TVector; const VSrc: TVector)  { SetVector }",
+  "why": "OSWScene calls it (Sub_<VA8> convention)"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "procedure Sub_004A22D8(var V: TAffineVector; const VSrc: TVector)  { MakeVector affine from hmg }",
+  "why": "OSWScene calls it (Sub_<VA8> convention)"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "function Sub_004A238C(const V1, V2: TVector): TVector  { VectorAdd }",
+  "why": "OSWScene calls it (Sub_<VA8> convention)"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "procedure Sub_004A2430(var V1: TVector; const V2: TVector)  { AddVector }",
+  "why": "OSWScene calls it (Sub_<VA8> convention)"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "function Sub_004A257C(const V1, V2: TVector): TVector  { VectorSubtract }",
+  "why": "OSWScene calls it (Sub_<VA8> convention)"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "procedure Sub_004A25C4(const V1, V2: TVector; var R: TVector)  { VectorSubtract }",
+  "why": "OSWScene calls it (Sub_<VA8> convention)"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "procedure Sub_004A264C(var V1: TVector; const V2: TVector)  { SubtractVector }",
+  "why": "OSWScene calls it (Sub_<VA8> convention)"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "function Sub_004A27D0(const V1, V2: TVector; F1, F2: Single): TVector  { VectorCombine }",
+  "why": "OSWScene calls it (Sub_<VA8> convention)"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "function Sub_004A29E8(const V1, V2: TVector): Single  { VectorDotProduct }",
+  "why": "OSWScene calls it (Sub_<VA8> convention)"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "function Sub_004A2A60(const V1, V2: TAffineVector): TAffineVector  { VectorCrossProduct }",
+  "why": "OSWScene calls it (Sub_<VA8> convention)"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "function Sub_004A2A94(const V1, V2: TVector): TVector  { VectorCrossProduct }",
+  "why": "OSWScene calls it (Sub_<VA8> convention)"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "function Sub_004A31C8(X, Y: Single): Single  { VectorLength 2D }",
+  "why": "OSWScene calls it (Sub_<VA8> convention)"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "function Sub_004A31FC(const V: TAffineVector): Single  { VectorLength }",
+  "why": "OSWScene calls it (Sub_<VA8> convention)"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "function Sub_004A3224(const V: TVector): Single  { VectorLength }",
+  "why": "OSWScene calls it (Sub_<VA8> convention)"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "procedure Sub_004A328C(var V: TAffineVector)  { NormalizeVector }",
+  "why": "OSWScene calls it (Sub_<VA8> convention)"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "procedure Sub_004A3418(var V: TVector)  { NormalizeVector }",
+  "why": "OSWScene calls it (Sub_<VA8> convention)"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "function Sub_004A34A0(const V: TVector): TVector  { VectorNormalize }",
+  "why": "OSWScene calls it (Sub_<VA8> convention)"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "procedure Sub_004A35F4(var V: TVector; Factor: Single)  { ScaleVector }",
+  "why": "OSWScene calls it (Sub_<VA8> convention)"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "procedure Sub_004A3648(var V: TAffineVector; const Factor: TAffineVector)  { ScaleVector }",
+  "why": "OSWScene calls it (Sub_<VA8> convention)"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "procedure Sub_004A3664(var V: TVector; const Factor: TVector)  { ScaleVector }",
+  "why": "OSWScene calls it (Sub_<VA8> convention)"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "procedure Sub_004A36F8(const V: TVector; Factor: Single; var VR: TVector)  { VectorScale }",
+  "why": "OSWScene calls it (Sub_<VA8> convention)"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "function Sub_004A3830(const V1, V2: TVector): Boolean  { VectorEquals }",
+  "why": "OSWScene calls it (Sub_<VA8> convention)"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "function Sub_004A38BC(const V: TVector): Boolean  { VectorIsNull }",
+  "why": "OSWScene calls it (Sub_<VA8> convention)"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "function Sub_004A3930(const V1, V2: TVector): Single  { VectorDistance2 }",
+  "why": "OSWScene calls it (Sub_<VA8> convention)"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "function Sub_004A396C(const V1, V2: TVector): Single  { VectorDistance }",
+  "why": "OSWScene calls it (Sub_<VA8> convention)"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "procedure Sub_004A3AC4(var V: TVector; const Axis: TVector; Angle: Single)  { RotateVector }",
+  "why": "OSWScene calls it (Sub_<VA8> convention)"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "procedure Sub_004A3D40(var Dest: THomogeneousDblMatrix; const Src: TMatrix)  { SetMatrix }",
+  "why": "OSWScene calls it (Sub_<VA8> convention)"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "function Sub_004A3F34(const Axis: TVector; Angle: Single): TMatrix  { CreateRotationMatrix }",
+  "why": "OSWScene calls it (Sub_<VA8> convention)"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "function Sub_004A4040(const Axis: TVector; Angle: Single): TMatrix  { CreateRotationMatrix }",
+  "why": "OSWScene calls it (Sub_<VA8> convention)"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "function Sub_004A405C(const M1, M2: TMatrix): TMatrix  { MatrixMultiply }",
+  "why": "OSWScene calls it (Sub_<VA8> convention)"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "function Sub_004A4438(const M1, M2: TMatrix): TMatrix  { MatrixMultiply }",
+  "why": "OSWScene calls it (Sub_<VA8> convention)"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "function Sub_004A4814(const V: TVector; const M: TMatrix): TVector  { VectorTransform }",
+  "why": "OSWScene calls it (Sub_<VA8> convention)"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "function Sub_004A4910(const V: TAffineVector; const M: TMatrix): TAffineVector  { VectorTransform }",
+  "why": "OSWScene calls it (Sub_<VA8> convention)"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "function Sub_004A49B8(const V: TAffineVector; const M: TMatrix): TAffineVector  { direction transform }",
+  "why": "OSWScene calls it (Sub_<VA8> convention)"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "procedure Sub_004A50B8(var M: TMatrix)  { InvertMatrix }",
+  "why": "OSWScene calls it (Sub_<VA8> convention)"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "function Sub_004A5158(const M: TMatrix): TMatrix  { AnglePreservingMatrixInvert }",
+  "why": "OSWScene calls it (Sub_<VA8> convention)"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "function Sub_004A64B8(Degrees: Single): Single  { DegToRad }",
+  "why": "OSWScene calls it (Sub_<VA8> convention)"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "function Sub_004A64E4(Degrees: Single): Single  { DegToRad }",
+  "why": "OSWScene calls it (Sub_<VA8> convention)"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "function Sub_004A64F4(Radians: Single): Single  { RadToDeg }",
+  "why": "OSWScene calls it (Sub_<VA8> convention)"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "function Sub_004A6520(Radians: Single): Single  { RadToDeg }",
+  "why": "OSWScene calls it (Sub_<VA8> convention)"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "function Sub_004A65BC(Angle: Single): Single  { NormalizeDegAngle }",
+  "why": "OSWScene calls it (Sub_<VA8> convention)"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "procedure Sub_004A6644(Theta, Radius: Single; var Sin, Cos: Single)  { SinCos }",
+  "why": "OSWScene calls it (Sub_<VA8> convention)"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "function Sub_004A67B8(X: Single): Single  { ArcCos }",
+  "why": "OSWScene calls it (Sub_<VA8> convention)"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "function Sub_004A6828(Y, X: Single): Single  { ArcTan2 }",
+  "why": "OSWScene calls it (Sub_<VA8> convention)"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "function Sub_004A6838(Y, X: Single): Single  { ArcTan2 }",
+  "why": "OSWScene calls it (Sub_<VA8> convention)"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "function Sub_004A6914(X: Single): Single  { Tan }",
+  "why": "OSWScene calls it (Sub_<VA8> convention)"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "function Sub_004A6E64(Value, AMin, AMax: Single): Single  { ClampValue }",
+  "why": "OSWScene calls it (Sub_<VA8> convention)"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "function Sub_004A74DC(const RayStart, RayVector, PlanePoint, PlaneNormal: TVector; IntersectPoint: PVector): Boolean  { RayCastPlaneIntersect }",
+  "why": "OSWScene calls it (Sub_<VA8> convention)"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "function Sub_004A76EC(const RayStart, RayVector, SphereCenter: TVector; SphereRadius: Single; var I1, I2: TVector): Integer  { RayCastSphereIntersect }",
+  "why": "OSWScene calls it (Sub_<VA8> convention)"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "function Sub_004A7B80(Distance, Radius: Single): Single  { SphereVisibleRadius }",
+  "why": "OSWScene calls it (Sub_<VA8> convention)"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "function Sub_004A7D00(const ModelViewProj: TMatrix): TFrustum  { ExtractFrustumFromModelViewProjection }",
+  "why": "OSWScene calls it (Sub_<VA8> convention)"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "function Sub_004A7E28(const ObjPos: TVector; ObjRadius: Single; const Rcci: TRenderContextClippingInfo): Boolean  { IsVolumeClipped }",
+  "why": "OSWScene calls it (Sub_<VA8> convention)"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "function Sub_004A8448(const AMin, AMax: TAffineVector; const Rcci: TRenderContextClippingInfo): Boolean  { IsVolumeClipped (box) }",
+  "why": "OSWScene calls it (Sub_<VA8> convention)"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "procedure Sub_004A859C(const M: TMatrix; const Scale: TVector; var Dest: TMatrix)  { unscale matrix }",
+  "why": "OSWScene calls it (Sub_<VA8> convention)"
+ },
+ {
+  "unit": "OSWVectorLists",
+  "decl": "procedure Sub_004A9254(StartIndex, EndIndex: Integer; RefList: TSingleList; ObjList: TPersistentObjectList)  { FastQuickSortLists }",
+  "why": "OSWScene calls it (Sub_<VA8> convention)"
+ },
+ {
+  "unit": "OSWVectorLists",
+  "decl": "TSingleList: Count, Capacity, Clear, List; function Sub_004AA7AC(const Item: Single): Integer  { Add }",
+  "why": "OSWScene calls it (Sub_<VA8> convention)"
+ },
+ {
+  "unit": "OSWVectorLists",
+  "decl": "TBaseVectorList (TVectorList): function Sub_004AA1FC(const Item: TVector): Integer { Add }; function Sub_004AA168(const Item: TVector): Integer { Add (point) }",
+  "why": "OSWScene calls it (Sub_<VA8> convention)"
+ },
+ {
+  "unit": "OSWVectorLists",
+  "decl": "TIntegerList: procedure Sub_004AA598(I1, I2: Integer) { Add pair }; procedure Sub_004AA5D0(I1, I2: Integer) { AddSerie/Add }",
+  "why": "OSWScene calls it (Sub_<VA8> convention)"
+ },
+ {
+  "unit": "OSWPersistentClasses",
+  "decl": "TPersistentObjectList: property List (PPointerObjectList, List^[I]), Count (read/write), Capacity; Clear; Sub_0089DD90 Add(Item): Integer; Sub_0089DE54 Delete(Index); Sub_0089DF30 Get(Index): TObject; Sub_0089DF38 IndexOf(Item): Integer; Sub_0089DF80 Insert(Index, Item); Sub_0089E030 Put(Index, Item); Sub_0089E038 Remove(Item): Integer; Sub_0089E0F0 SetCount(N); Sub_0089E560 Pop: TObject",
+  "why": "OSWScene calls it (Sub_<VA8> convention)"
+ },
+ {
+  "unit": "OSWMisc",
+  "decl": "TOSWCadenceAbleComponent: procedure Sub_00890850(const ProgressTime: TProgressTimes); virtual (slot 12, DoProgress)  TOSWUpdateAbleComponent: procedure Sub_00890854(Sender: TObject); virtual (slot 13, NotifyChange)",
+  "why": "overridden by the scene classes"
+ },
+ {
+  "unit": "OSWMisc",
+  "decl": "TOSWUpdateAbleObject: constructor Create(AOwner: TPersistent); virtual; procedure Sub_008907BC(Sender: TObject); virtual (NotifyChange); property Owner",
+  "why": "TOSWFogEnvironment/TOSWSceneBuffer override them"
+ },
+ {
+  "unit": "OSWMisc",
+  "decl": "TOSWCoordinates: constructor Create(AOwner: TPersistent; const AValue: TVector; const AStyle: TOSWCoordinatesStyle); properties DirectVector (rw TVector), DirectX/DirectY/DirectZ, X/Y/Z/W; Sub_00890910(const V: TVector) Initialize; Sub_00890AF4(const V: TAffineVector) Translate; Sub_00890B1C(const V: TVector; F: Single) AddScaledVector; Sub_00890B6C(const Axis: TVector; Angle: Single) Rotate; Sub_00890B8C Normalize; Sub_00890BDC: Single VectorLength; Sub_00890C10(X, Y, Z: Single) SetVector; Sub_00890C60(X, Y, Z: Single) AsAffineVector/SetVector; Sub_00890CA4(X, Y, Z: Single) SetPoint; Sub_00890CCC: PGLFloat AsAddress; Sub_00890CD0(const V: TVector) AsVector write; Sub_00890D28: TAffineVector; Sub_00890D34(Index: Integer; Value: Single)",
+  "why": "OSWScene calls it (Sub_<VA8> convention)"
+ },
+ {
+  "unit": "OSWState",
+  "decl": "TOSWStateCache (as in port/game/OSWState.pas): States, BlendSrc, BlendDst, LineWidth, LineStippleFactor, LineStipplePattern; Sub_0088F0E0/F0F0/F148 (TOSWState), F2D0/F318 (FBO: TObject), F8A8, F9FC, FA20, FB14 (cfLess), FB34, FB78, FBC0, FBE8, FC08; constructor Create",
+  "why": "already declared in port/game/OSWState.pas"
+ },
+ {
+  "unit": "OSWTexture",
+  "decl": "clrBlack, clrGray20, clrWhite: TColorVector (typed constants 0x8F58CC/0x8F58DC/0x8F590C)",
+  "why": "read by name (data_owners)"
+ },
+ {
+  "unit": "OSWTexture",
+  "decl": "TOSWColor: constructor Create(AOwner: TPersistent; const AColor: TColorVector; AChange: TNotifyEvent = nil) (0x4E99CC); property Color (TColorVector), Alpha; Sub_004E9A58(const C: TColorVector) Initialize; Sub_004E9A90(const C: TColorVector) SetColor; Sub_004E9BEC: PGLFloat AsAddress",
+  "why": "OSWScene calls it (Sub_<VA8> convention)"
+ },
+ {
+  "unit": "OSWTexture",
+  "decl": "function Sub_004F20C4(AColor: TColor; Alpha: Single = 1): TColorVector  { ConvertWinColor }",
+  "why": "OSWScene calls it (Sub_<VA8> convention)"
+ },
+ {
+  "unit": "OSWTexture",
+  "decl": "TOSWMaterial: Sub_004EFD28: Boolean Blended; Sub_004EA108 DestroyHandles; Sub_004EF810(var rci) Apply; Sub_004EFAFC(var rci): Boolean UnApply; procedure Loaded",
+  "why": "OSWScene calls it (Sub_<VA8> convention)"
+ },
+ {
+  "unit": "OSWTexture",
+  "decl": "TOSWTexture: Image (TOSWTextureImage: Width, Height, NativeTextureTarget), MinFilter (TGLMinFilter), Handle, OnTextureNeeded; Sub_004EC794(var rci) Apply; Sub_004ECB24(var rci) UnApply; Sub_004ED0D8: Integer AllocateHandle; Sub_004ED140: Boolean IsHandleAllocated; Sub_004ED22C DestroyHandles; Sub_004ED284: Boolean IsMipmapped; Sub_004ED28C: Integer OpenGLTextureFormat",
+  "why": "OSWScene calls it (Sub_<VA8> convention)"
+ },
+ {
+  "unit": "OSWContext",
+  "decl": "var OSWContextManager: TOSWContextManager (0x902E5C) with Sub_004C1C18: TOSWContext CreateContext",
+  "why": "read by name (data_owners)"
+ },
+ {
+  "unit": "OSWContext",
+  "decl": "TOSWContext: IsValid; SwapBuffers virtual (VMT +$2C); Sub_004BFB54/BFBC0/BFC2C (Boolean), Sub_004BFC98 (TOSWRenderTextureFormat), Sub_004BFD04 (TOSWRenderTextureTarget), Sub_004BFD70/BFDDC/BFE48/BFEB4/BFF20/BFF8C (Integer), Sub_004BFFF8 (TOSWRCOptions), Sub_004C0070 (TOSWAntiAliasing) setters; Sub_004C00DC: Boolean Active; Sub_004C0110(DC) CreateContext; Sub_004C01A8(DC, W, H, BufferCount) CreateMemoryContext; Sub_004C02CC(Ctx) ShareLists; Sub_004C0464 Activate; Sub_004C04C8 Deactivate. Types TOSWRCOptions (rcoDoubleBuffered, rcoStereo), TOSWAntiAliasing (aaDefault..), TOSWRenderTextureFormat (rtfRGB..), TOSWRenderTextureTarget (rtt2D..)",
+  "why": "OSWScene calls it (Sub_<VA8> convention)"
+ },
+ {
+  "unit": "OSWContext",
+  "decl": "TOSWListHandle: Handle; Sub_004C06C0 AllocateHandle; Sub_004C0710 DestroyHandle. TOSWFBOHandle: property DepthBuffer (FDepthBuffer +$10); Sub_004C1B84 Bind; Sub_004C18C0(Target, TexHandle, DepthBuffer, 0, Height, Width) attach",
+  "why": "OSWScene calls it (Sub_<VA8> convention)"
+ },
+ {
+  "unit": "OSWGraphics",
+  "decl": "TOSWBitmap32: constructor Create; Sub_004C26F8(W) SetWidth; Sub_004C272C(H) SetHeight; Sub_004C2B68(const Area: TRect) ReadPixels; Sub_004C25FC(...): Graphics.TBitmap Create32BitsBitmap",
+  "why": "OSWScene calls it (Sub_<VA8> convention)"
+ },
+ {
+  "unit": "OSWCrossPlatform",
+  "decl": "procedure Sub_00891630(var Value: Int64) { QueryPerformanceCounter }; procedure Sub_00891638(var Value: Int64) { QueryPerformanceFrequency }",
+  "why": "OSWScene calls it (Sub_<VA8> convention)"
+ },
+ {
+  "unit": "OSWSilhouette",
+  "decl": "TOSWSilhouetteParameters = packed record SeenFrom, LightDirection: TAffineVector; Style: TOSWSilhouetteStyle (ssOmni, ssParallel); CappingRequired: Boolean end; TOSWSilhouette properties Vertices (TBaseVectorList), Indices, CapIndices (TIntegerList)",
+  "why": "OSWScene calls it (Sub_<VA8> convention)"
+ },
+ {
+  "unit": "OSWCollection",
+  "decl": "TOSWCollection: Owner, Count, GetItems(I); virtuals named as in port/decl (SetName, WriteToFiler, ReadFromFiler, ItemDeleting, ItemsClass, CanAdd); TOSWCollectionItem constructor Create(AOwner: TOSWCollection) virtual",
+  "why": "OSWScene calls it (Sub_<VA8> convention)"
+ },
+ {
+  "unit": "OSWTexture",
+  "decl": "TRenderContextInfo fields used: GLStates, ignoreBlendingRequests, proxySubObject, ignoreMaterials, drawState, bufferFaceCull, sceneAmbientColor, cameraPosition, cameraDirection, cameraUp, rcci, objectsSorting, visibilityCulling, viewPortSize, renderDPI, buffer, scene",
+  "why": "existing decl record; listed for completeness"
+ }
+]

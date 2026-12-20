@@ -1,0 +1,8 @@
+[
+ {"unit": "OSWScene", "decl": "TOSWScene.Lights (+44 TPersistentObjectList), Objects (+38) with virtual Sub_004C9EE4(AChild: TOSWSceneObjectClass) (AddNewChild); TOSWLightSource properties Ambient, Diffuse, Specular, ConstAttenuation, LinearAttenuation, QuadraticAttenuation, LightStyle, Shining, SpotCutOff, SpotDirection, SpotExponent, Position, Name and Sub_004CF7EC(Node) (already declared)", "why": "scene lights, binary light block"},
+ {"unit": "OSWMisc", "decl": "TOSWCoordinates: public procedure Sub_00890D34(Index: Integer; Value: Single) (SetCoordinate, index 0..3) and property DirectVector: TVector (FCoords +1C, read)", "why": "light position / spot direction of the binary light block (all four components)"},
+ {"unit": "OSWTexture", "decl": "TOSWColor properties Red, Green, Blue, Alpha (write = 0x4E9A9C, read FColor +18)", "why": "light colours of the binary light block"},
+ {"unit": "OSWPersistentClasses", "decl": "TPersistentObjectList.Get (0x89DF30), Count (already declared)", "why": "light by index"},
+ {"unit": "OSWApplicationFileIO", "decl": "Sub_004C3618, Sub_004C32FC (already declared)", "why": "light description file"},
+ {"unit": "OSWSerializer", "decl": "TOSWParserEx.Sub_0089917C, Sub_0089909C, Sub_008990A4 (already declared)", "why": "light description file"}
+]

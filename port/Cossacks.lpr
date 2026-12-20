@@ -10,7 +10,7 @@ uses
   Windows, SysUtils, Forms,
   SysDEP,
   OSWZipFile,
-  { OSWFileStream: not ported yet }
+  OSWFileStream,
   OSWGeometry,
   OSWPak,
   OSWVectorLists,
@@ -79,14 +79,14 @@ uses
   OSWSMOpenAL,
   XLODActorLibrary,
   { DSTypeArray: not ported yet }
-  { GameUnit177: not ported yet }
+  GameUnit177,
   { DSTypeClass: not ported yet }
-  { dsUnit: not ported yet }
+  dsUnit,
   { X64_Types: not ported yet }
   { GameUnit181: not ported yet }
   X64_Immediate,
   { X64_Memory: not ported yet }
-  { X64_Argument: not ported yet }
+  X64_Argument,
   { DSDebugger: not ported yet }
   { DSProgram: not ported yet }
   IdBaseComponent,
@@ -182,10 +182,10 @@ uses
   XGuiComboBox,
   XGuiBackground,
   XGuiPageControl,
-  { GameUnit296: not ported yet }
+  GameUnit296,
   { XDScriptLan: not ported yet }
   XGui,
-  { DPIAwareness: not ported yet }
+  DPIAwareness,
   XPatternFreqs,
   XTileSmooth,
   { XCollisionTags: not ported yet }
@@ -210,7 +210,7 @@ uses
   XLanManager,
   XHash,
   XStateMachine,
-  { XRace: not ported yet }
+  XRace,
   { XObjectCollection: not ported yet }
   XPlayer,
   XCamera,
@@ -249,7 +249,7 @@ uses
   OSWApplicationFileIO,
   OSWPersistentClasses,
   dsCommon,
-  { DSTypeString: not ported yet }
+  DSTypeString,
   dsBase,
   { X64_Instruction: not ported yet }
   { GameUnit368: not ported yet }
@@ -269,7 +269,7 @@ uses
   OSWMovement,
   XBehaviours,
   XDScriptGameObject,
-  { XDScriptGroup: not ported yet }
+  XDScriptGroup,
   XDScriptGui,
   { XDScriptMap: not ported yet }
   XDScriptPlayer,
@@ -289,7 +289,7 @@ uses
   XDMScript,
   frmMemoEditor,
   frmAIXVarsEditor,
-  { frmScriptFieldsList: not ported yet }
+  frmScriptFieldsList,
   { frmAIXArgsEditor: not ported yet }
   { frmStateMachines: not ported yet }
   { GameUnit429: not ported yet }

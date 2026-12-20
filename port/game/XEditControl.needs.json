@@ -1,0 +1,27 @@
+[
+ {
+  "unit": "OSWGui",
+  "decl": "procedure TOSWBaseGuiTextControl.Sub_0086B018(var rci: TRenderContextInfo; Color: TVector; X, Y: Single; const Text: AnsiString; W, H: Integer; Callback: TOSWBitmapFontCharEvent); virtual; (and the same last parameter for Sub_0086B35C)",
+  "why": "the last 8 bytes of slot 82/83 are a method pointer, not two Singles: XEditControl 0x5A74A5 pushes Self and the code 0x5A7B14; the bitmap font 0x53D71F tests Assigned (cmp word [ebp+$A]) and calls [ebp+8] with eax = [ebp+$C]"
+ },
+ {
+  "unit": "OSWBitmapFont",
+  "decl": "TOSWBitmapFontCharEvent = procedure(Font: TObject; Index: Integer; var CharWidth: Integer; var X: Single) of object; (called per character by TOSWCustomBitmapFont.Sub_0053D3B8: eax=Data, edx=font, ecx=index, stack @width, @x)",
+  "why": "type of TXEditControl.Sub_005A7B14, passed to the text drawer"
+ },
+ {
+  "unit": "OSWBitmapFont",
+  "decl": "TOSWCustomBitmapFont = class: F34: Integer (+$34, horizontal spacing added to the glyph width; read at 0x53D83B and by XEditControl 0x5A7B54) readable",
+  "why": "caret scroll callback"
+ },
+ {
+  "unit": "OSWGui",
+  "decl": "TOSWBaseSceneObject.Sub_004C99F0 / Sub_004C99F4 (BeginUpdate/EndUpdate) callable from TXEditControl; protected fields FEvents, FLogicWidth, FLogicHeight, FAbsoluteScaleX/Y, FBlinkState, FBitmapFont, FSpaceText, FTextColor, FTextBlinkColor, FCaption (already protected)",
+  "why": "edit control render/load/assign"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "function Sub_004A6A5C(V: Single): Integer;",
+  "why": "Round of the control rectangle (0x5A738A)"
+ }
+]

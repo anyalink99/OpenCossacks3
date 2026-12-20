@@ -1,0 +1,37 @@
+[
+ {
+  "unit": "XStateMachine",
+  "decl": "TXStateMachine: constructor Create (0x862740); procedure Sub_00862854(const FileName: AnsiString) {load .aix}; function Sub_00863B54: Integer {state count}; function Sub_00863AA0(Index: Integer): TXBaseState {state, FName AnsiString at +8}; procedure Sub_008638E0(const StateName: AnsiString) {execute}; field +$10 (decl FField0842) accessible: debug stores the form there",
+  "why": "TfrmDebug state-machine menu"
+ },
+ {
+  "unit": "OSWCrossPlatform",
+  "decl": "procedure Sub_0089151C(var Obj); function Sub_00891EE0: AnsiString",
+  "why": "FreeAndNil; save directory for the log"
+ },
+ {
+  "unit": "OSWApplicationFileIO",
+  "decl": "function Sub_004C322C(Dir: AnsiString): Boolean {ForceDirectories}",
+  "why": "log directory"
+ },
+ {
+  "unit": "frmAIXEditor",
+  "decl": "TfrmAIXEditor: Sub_008C3F78(SM: TXStateMachine); Sub_008C8A78(V) and Sub_008C8AB8(V) with one 8-byte stack parameter (called with 0); function Sub_008C39D0: TfrmAIXEditor; procedure Sub_008C3990 {modal edit}",
+  "why": "Edit state machine menu"
+ },
+ {
+  "unit": "dbgctrl",
+  "decl": "function Sub_008CD0F4: TForm (the debug control window)",
+  "why": "Debug Ctrl Window menu"
+ },
+ {
+  "unit": "XProfiler",
+  "decl": "function Sub_005F0A7C: TObject; procedure Sub_005F0DA0(P: TObject)",
+  "why": "Show Profiler menu"
+ },
+ {
+  "unit": "frmDMScriptEvaluate",
+  "decl": "function Sub_008C9798: TFormScriptEvaluate (exists)",
+  "why": "Script Execution menu"
+ }
+]

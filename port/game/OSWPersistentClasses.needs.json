@@ -1,0 +1,7 @@
+[
+ {
+  "unit": "OSWApplicationFileIO",
+  "decl": "function Sub_004C32FC(const FileName: AnsiString; Mode: Word; InMemory: Boolean): TStream (CreateFileStream; called with Mode $FFFF for save and $20 for load, as in the game)",
+  "why": "TPersistentObject.SaveToFile / LoadFromFile"
+ }
+]

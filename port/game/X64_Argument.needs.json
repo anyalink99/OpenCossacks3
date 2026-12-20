@@ -1,0 +1,22 @@
+[
+ {
+  "unit": "GameUnit181",
+  "decl": "TX64Register: packed record of 2 bytes (type name used by X64_Argument)",
+  "why": "register operand at TX64Argument+2"
+ },
+ {
+  "unit": "GameUnit181",
+  "decl": "ClearRegister: procedure Sub_0051B298(var Reg: TX64Register)",
+  "why": "clear"
+ },
+ {
+  "unit": "X64_Memory",
+  "decl": "TX64Memory: packed record of 9 bytes (type name used by X64_Argument)",
+  "why": "memory operand at TX64Argument+4"
+ },
+ {
+  "unit": "X64_Memory",
+  "decl": "ClearMemory: procedure Sub_0051B52C(var Mem: TX64Memory)",
+  "why": "clear"
+ }
+]

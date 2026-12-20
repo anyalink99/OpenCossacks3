@@ -1,0 +1,112 @@
+[
+ {
+  "unit": "GameUnit352",
+  "decl": "G008F5D20: array[0..1] of AnsiString (typed constant at $008F5D20)",
+  "why": "enumeration name table, cbm* names"
+ },
+ {
+  "unit": "GameUnit352",
+  "decl": "G008F5D28: array[0..1] of AnsiString (typed constant at $008F5D28)",
+  "why": "enumeration name table, cbd* names"
+ },
+ {
+  "unit": "GameUnit352",
+  "decl": "G008F5D30: array[0..1] of AnsiString (typed constant at $008F5D30)",
+  "why": "enumeration name table, cbs* names"
+ },
+ {
+  "unit": "GameUnit352",
+  "decl": "G008F5D38: array[0..2] of AnsiString (typed constant at $008F5D38)",
+  "why": "enumeration name table, cm (player control mode)* names"
+ },
+ {
+  "unit": "GameUnit352",
+  "decl": "G008F5D44: array[0..6] of AnsiString (typed constant at $008F5D44)",
+  "why": "enumeration name table, aam (animation mode)* names"
+ },
+ {
+  "unit": "GameUnit352",
+  "decl": "G008F5D60: array[0..2] of AnsiString (typed constant at $008F5D60)",
+  "why": "enumeration name table, acm (animation cycles mode)* names"
+ },
+ {
+  "unit": "GameUnit352",
+  "decl": "G008F5D6C: array[0..5] of AnsiString (typed constant at $008F5D6C)",
+  "why": "enumeration name table, mm (movement mode)* names"
+ },
+ {
+  "unit": "GameUnit352",
+  "decl": "G008F5D84: array[0..3] of AnsiString (typed constant at $008F5D84)",
+  "why": "enumeration name table, trm* names"
+ },
+ {
+  "unit": "GameUnit352",
+  "decl": "G008F5D94: array[0..4] of AnsiString (typed constant at $008F5D94)",
+  "why": "enumeration name table, gf (grid format)* names"
+ },
+ {
+  "unit": "GameUnit352",
+  "decl": "G008F5DA8: array[0..2] of AnsiString (typed constant at $008F5DA8)",
+  "why": "enumeration name table, rp (relative position)* names"
+ },
+ {
+  "unit": "GameUnit352",
+  "decl": "G008F5DB4: array[0..3] of AnsiString (typed constant at $008F5DB4)",
+  "why": "enumeration name table, rq (relative quarter)* names"
+ },
+ {
+  "unit": "GameUnit352",
+  "decl": "G008F5DC4: array[0..1] of AnsiString (typed constant at $008F5DC4)",
+  "why": "enumeration name table, ccm* names"
+ },
+ {
+  "unit": "GameUnit352",
+  "decl": "G008F5DCC: array[0..3] of AnsiString (typed constant at $008F5DCC)",
+  "why": "enumeration name table, oco* names"
+ },
+ {
+  "unit": "GameUnit352",
+  "decl": "G008F5E6C: array[0..6] of AnsiString (typed constant at $008F5E6C)",
+  "why": "enumeration name table, spm (picking mode)* names"
+ },
+ {
+  "unit": "OSWGui",
+  "decl": "cOSWVAlignNames, cOSWHAlignNames in the interface (already there)",
+  "why": "alignment name tables $008FACF4/$008FACD4"
+ },
+ {
+  "unit": "XTrigger",
+  "decl": "G008FACA4: array[0..0] of AnsiString ('temCadencer'); G008FACA8: array[0..2] of AnsiString ('tetOneShot','tetContinuous','tetPeriodic')",
+  "why": "typed constants at $008FACA4/$008FACA8"
+ },
+ {
+  "unit": "XCollisionMask",
+  "decl": "G008FA820: array[0..7] of AnsiString ('ctpoNever'..'ctpoNotEqual')",
+  "why": "typed constant at $008FA820"
+ },
+ {
+  "unit": "XMath",
+  "decl": "var G008F5CC8: Single (9.8 at $008F5CC8); Sub_005103E0, Sub_0050DBF0, Sub_00510718, Sub_0051098C, Sub_005109DC, Sub_00510A18 (already declared)",
+  "why": "gravity of LaunchAngle; circle helpers of the outline routine"
+ },
+ {
+  "unit": "OSWSerializer",
+  "decl": "function Sub_00895358(const Names: array of AnsiString; const Key: AnsiString; Default: Integer): Integer; (already there)",
+  "why": "name -> index lookup"
+ },
+ {
+  "unit": "OSWOpenGL",
+  "decl": "function GetGLVendor: TGLVendor; exported also as Sub_004B004C (returns 1 ATI, 2 NVidia, 3 Intel, 4 VMware)",
+  "why": "vendor check of '#vendor_ifdef'"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "function Sub_004A6CD0(const A, B: Int64): Int64; function Sub_004A2504(const V1, V2: TAffineVector): TAffineVector; function Sub_004A31FC(const V: TAffineVector): Single; function Sub_004A22F4(X, Y, Z: Single): TAffineVector; procedure Sub_004A328C(var V: TAffineVector); function Sub_004A6E64(const AValue, AMin, AMax: Single): Single; function Sub_004A67B8(const X: Single): Single; function Sub_004A64F4(X: Extended): Extended; function Sub_004A64E4(const Degrees: Single): Single; function Sub_004A6924(const X: Single): Single; function Sub_004A6B30(Value, First, Last: Single): Boolean;",
+  "why": "min (Int64 on the stack at 0x8469D8), vector/angle helpers of LaunchAngle, ArrowSpeedFromAngle and the outline routine"
+ },
+ {
+  "unit": "OSWVectorLists",
+  "decl": "TBaseList: property Count; Sub_004A96C4 (Clear), Sub_004A96E8(Index) (Delete), Sub_004A9770(I1, I2) (Exchange); TAffineVectorList: Sub_004A9D98(Index): TAffineVector, Sub_004A9D04(X, Y, Z: Single): Integer; TSingleList: Create, Sub_004AA7AC(Item: Single): Integer, Sub_004AA7E0(Index): Single; TIntegerList: Create, Sub_004AA56C(Item: Integer): Integer, Sub_004AA618(Index): Integer",
+  "why": "circle-set outline routine 0x84757C"
+ }
+]

@@ -383,7 +383,7 @@ begin
 end;
 
 { 0x7793EC: forwards a tile paint at terrain coordinates (X, Y) to the eight neighbour grids. Parameter order of
-  TXTerrainDataLite.Sub_0059C704 as the game call passes it (registers IX, IY; stack P, B2, C, B1, B4, B3). }
+  TXTerrainDataLite.Sub_0059C704 as pushed at 0x779477: Radius B3, Round B4, Mode B1, Color C, Blend B2, Exponent P. }
 procedure TXTerrainBorders.Sub_007793EC(B1, B2: Byte; X, Y: Single; const C: TVector; B3, B4: Byte; P: Single);
 var
   IX, IY: Integer;
@@ -394,28 +394,28 @@ begin
     T := TXTerrain(FTerrain);
     IX := Floor(X * 2 + T.FD4 + Trunc(FBorderSize * 2));
     IY := Floor(Y * 2 - T.FD8);
-    FGrids[0].Sub_0059C704(IX, IY, P, B2, C, B1, B4, B3);
+    FGrids[0].Sub_0059C704(IX, IY, B3, Boolean(B4), B1, TXTerrainDataLiteVector(C), Boolean(B2), P);
     IX := Floor(X * 2 + T.FD4);
     IY := Floor(Y * 2 - T.FD8);
-    FGrids[1].Sub_0059C704(IX, IY, P, B2, C, B1, B4, B3);
+    FGrids[1].Sub_0059C704(IX, IY, B3, Boolean(B4), B1, TXTerrainDataLiteVector(C), Boolean(B2), P);
     IX := Floor(X * 2 - T.FD4);
     IY := Floor(Y * 2 - T.FD8);
-    FGrids[2].Sub_0059C704(IX, IY, P, B2, C, B1, B4, B3);
+    FGrids[2].Sub_0059C704(IX, IY, B3, Boolean(B4), B1, TXTerrainDataLiteVector(C), Boolean(B2), P);
     IX := Floor(Trunc(FBorderSize * 2) + (X * 2 + T.FD4));
     IY := Floor(Y * 2 + T.FD8);
-    FGrids[3].Sub_0059C704(IX, IY, P, B2, C, B1, B4, B3);
+    FGrids[3].Sub_0059C704(IX, IY, B3, Boolean(B4), B1, TXTerrainDataLiteVector(C), Boolean(B2), P);
     IX := Floor(X * 2 - T.FD4);
     IY := Floor(Y * 2 + T.FD8);
-    FGrids[4].Sub_0059C704(IX, IY, P, B2, C, B1, B4, B3);
+    FGrids[4].Sub_0059C704(IX, IY, B3, Boolean(B4), B1, TXTerrainDataLiteVector(C), Boolean(B2), P);
     IX := Floor(Trunc(FBorderSize * 2) + (X * 2 + T.FD4));
     IY := Floor(Trunc(FBorderSize * 2) + (Y * 2 + T.FD8));
-    FGrids[5].Sub_0059C704(IX, IY, P, B2, C, B1, B4, B3);
+    FGrids[5].Sub_0059C704(IX, IY, B3, Boolean(B4), B1, TXTerrainDataLiteVector(C), Boolean(B2), P);
     IX := Floor(X * 2 + T.FD4);
     IY := Floor(Trunc(FBorderSize * 2) + (Y * 2 + T.FD8));
-    FGrids[6].Sub_0059C704(IX, IY, P, B2, C, B1, B4, B3);
+    FGrids[6].Sub_0059C704(IX, IY, B3, Boolean(B4), B1, TXTerrainDataLiteVector(C), Boolean(B2), P);
     IX := Floor(X * 2 - T.FD4);
     IY := Floor(Trunc(FBorderSize * 2) + (Y * 2 + T.FD8));
-    FGrids[7].Sub_0059C704(IX, IY, P, B2, C, B1, B4, B3);
+    FGrids[7].Sub_0059C704(IX, IY, B3, Boolean(B4), B1, TXTerrainDataLiteVector(C), Boolean(B2), P);
   end;
 end;
 

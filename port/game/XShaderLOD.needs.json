@@ -1,0 +1,5 @@
+[
+ {"unit": "XRenderPool", "decl": "TXRenderPoolItem: property List: TPersistentObjectList (+04, read); property LibMaterial: TObject-compatible (+0C, read)", "why": "the LOD dispatchers add a child to the pool list of the LOD and return the list / library material"},
+ {"unit": "OSWSerializer", "decl": "TOSWParserStruct.Sub_00895430, Sub_008959B0, Sub_008959F8, Sub_00895D5C, Sub_008967B4, Sub_00896A8C, Sub_00896B1C, Sub_00896BAC, Sub_00896E90, Sub_008970B0, Sub_0089713C, Sub_008971C4; Sub_00895358 (all already declared)", "why": "LOD list load/save"},
+ {"unit": "OSWPersistentClasses", "decl": "TPersistentObjectList.List, Count (write = SetCount), Add, Clean, Sub_0089E1B4 (already declared)", "why": "LOD item lists"}
+]

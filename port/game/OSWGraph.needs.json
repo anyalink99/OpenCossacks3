@@ -1,0 +1,27 @@
+[
+ {
+  "unit": "OSWGeometry",
+  "decl": "function Sub_004A698C(V: Single): Integer; function Sub_004A6A5C(V: Single): Integer; function Sub_004A2144(X, Y, Z: Single): TAffineVector; function Sub_004A3308(const V: TAffineVector): TAffineVector; function Sub_004A323C(X, Y: Single): Single;",
+  "why": "Trunc and Round of a Single (StepBase 0x541F40, MaxStepCount 0x541FB8), AffineVectorMake + VectorNormalize (BuildList normals), VectorNorm (DefaultHeightField 0x542994)"
+ },
+ {
+  "unit": "OSWMisc",
+  "decl": "constructor TOSWUpdateAbleObject.Create(AOwner: TPersistent); virtual; procedure TOSWUpdateAbleObject.Sub_008907BC(Sender: TObject); virtual; (slot 4, NotifyChange)",
+  "why": "TOSWSamplingScale overrides Create (slot 3) and calls NotifyChange from its setters and Assign"
+ },
+ {
+  "unit": "OSWMisc",
+  "decl": "procedure TOSWUpdateAbleComponent.Sub_00890854(Sender: TObject); virtual; (slot 13, NotifyChange)",
+  "why": "TOSWHeightField overrides it with an empty body (0x54216C)"
+ },
+ {
+  "unit": "OSWTexture",
+  "decl": "property TOSWMaterial.FrontProperties: TOSWFaceProperties; property TOSWFaceProperties.PolygonMode: TPolygonMode",
+  "why": "two-sided BuildList sets the GL polygon mode from the material's front polygon mode (0x54245A)"
+ },
+ {
+  "unit": "OSWXOpenGL",
+  "decl": "var xglTexCoord2fv: procedure(v: PGLfloat); stdcall;",
+  "why": "BuildList IssuePoint 0x5421AD (already declared by OSWXOpenGL)"
+ }
+]

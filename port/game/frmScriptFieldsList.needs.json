@@ -1,0 +1,27 @@
+[
+ {
+  "unit": "dsBase",
+  "decl": "TDSBaseObject: property Name: string read FName (+$04); function Sub_0051FB9C: AnsiString; virtual; (VMT +$1C, the declaration text shown in the script field list)",
+  "why": "list texts and hints"
+ },
+ {
+  "unit": "dsBase",
+  "decl": "TDSBaseObjectList: constructor Create(AOwner: TDSBaseObject; OnlyOwned: Boolean) (0x51FCFC); descends from TDSList = TPersistentObjectList",
+  "why": "field list owner"
+ },
+ {
+  "unit": "dsBase",
+  "decl": "descriptor methods inherited by TDSUnit: function Sub_005200B4: Integer (function count); function Sub_0052008C(Index: Integer): TDSBaseObject (function at); function Sub_005200F0: Integer (constant count); function Sub_005200C8(Index: Integer): TDSBaseObject; function Sub_0052012C: Integer (type count); function Sub_00520104(Index: Integer): TDSBaseObject",
+  "why": "Sub_0089FCA8, Sub_008A041C"
+ },
+ {
+  "unit": "dsUnit",
+  "decl": "type TDSUnit (descends from the dsBase descriptor class above); function Sub_0051944C: Integer (variable count); function Sub_00519424(Index: Integer): TDSBaseObject (variable at)",
+  "why": "Sub_0089FCA8"
+ },
+ {
+  "unit": "XDMScript",
+  "decl": "function Sub_00705944: TDSUnit (the TXDMScript singleton, a TDSUnit descendant)",
+  "why": "constructor adds it to the list"
+ }
+]

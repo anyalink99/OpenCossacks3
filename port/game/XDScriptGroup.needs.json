@@ -1,0 +1,1257 @@
+[
+ {
+  "unit": "XDMScript",
+  "decl": "function TXDMScript.Sub_007060D8(Handle: Integer): TXGroup;",
+  "why": "script host accessor"
+ },
+ {
+  "unit": "XStateMachine",
+  "decl": "function TXStateMachine.Sub_00863B2C: AnsiString;",
+  "why": "native $00863B2C"
+ },
+ {
+  "unit": "XStateMachine",
+  "decl": "procedure TXStateMachine.Sub_00863A38(const A1: AnsiString);",
+  "why": "native $00863A38"
+ },
+ {
+  "unit": "XDMScript",
+  "decl": "function TXDMScript.Sub_00705DBC: TXPlayers;",
+  "why": "script host accessor"
+ },
+ {
+  "unit": "XDMScript",
+  "decl": "function TXDMScript.Sub_00706180(Handle: Integer): TXPlayer;",
+  "why": "script host accessor"
+ },
+ {
+  "unit": "XDMScript",
+  "decl": "function TXDMScript.Sub_00706090(Handle: Integer): TXGameObject;",
+  "why": "script host accessor"
+ },
+ {
+  "unit": "ValueReader",
+  "decl": "function Sub_0084709C(const A1: AnsiString): Pointer;",
+  "why": "native $0084709C"
+ },
+ {
+  "unit": "ValueReader",
+  "decl": "function Sub_0084707C(A1: Byte): AnsiString;",
+  "why": "native $0084707C"
+ },
+ {
+  "unit": "XDMScript",
+  "decl": "function TXDMScript.Sub_00705D6C: Boolean;",
+  "why": "script host accessor"
+ },
+ {
+  "unit": "XDMScript",
+  "decl": "function TXDMScript.Sub_00705D38: TXGroup;",
+  "why": "script host accessor"
+ },
+ {
+  "unit": "XStateMachine",
+  "decl": "procedure TXStateMachine.Sub_00863FD0(const A1: AnsiString; const A2: AnsiString);",
+  "why": "native $00863FD0"
+ },
+ {
+  "unit": "XStateMachine",
+  "decl": "function TXStateMachine.Sub_00863FB4(const A1: AnsiString): AnsiString;",
+  "why": "native $00863FB4"
+ },
+ {
+  "unit": "XTrackNode",
+  "decl": "function TXTrackNodeSet.Sub_007E5FA8: Pointer;",
+  "why": "native $007E5FA8"
+ },
+ {
+  "unit": "XGameObjectsGrid",
+  "decl": "procedure TXGameObjectsGrid.Sub_007C2544(A1: Integer);",
+  "why": "native $007C2544"
+ },
+ {
+  "unit": "XGameObjectsGrid",
+  "decl": "TXGameObjectsGrid member: FField10: Integer; { 10 }",
+  "why": "field at offset $10"
+ },
+ {
+  "unit": "XGameObjectsGrid",
+  "decl": "TXGameObjectsGrid member: FField18: Integer; { 18 }",
+  "why": "field at offset $18"
+ },
+ {
+  "unit": "ValueReader",
+  "decl": "function Sub_0084710C(const A1: AnsiString): Pointer;",
+  "why": "native $0084710C"
+ },
+ {
+  "unit": "XGameObjectsGrid",
+  "decl": "procedure TXGameObjectsGrid.Sub_007C255C(A1: Pointer);",
+  "why": "native $007C255C"
+ },
+ {
+  "unit": "XGameObjectsGrid",
+  "decl": "TXGameObjectsGrid member: FField1C: Byte; { 1C }",
+  "why": "field at offset $1C"
+ },
+ {
+  "unit": "ValueReader",
+  "decl": "function Sub_00847144(A1: Byte): AnsiString;",
+  "why": "native $00847144"
+ },
+ {
+  "unit": "XGameObjectsGrid",
+  "decl": "procedure TXGameObjectsGrid.Sub_007C0540;",
+  "why": "native $007C0540"
+ },
+ {
+  "unit": "XGameObjectsGrid",
+  "decl": "procedure TXGameObjectsGrid.Sub_007C0FF8(A1: Single; A2: Single; A3: Single; A4: Single);",
+  "why": "native $007C0FF8"
+ },
+ {
+  "unit": "XGameObjectsGrid",
+  "decl": "function TXGameObjectsGrid.Sub_007C16DC: Boolean;",
+  "why": "native $007C16DC"
+ },
+ {
+  "unit": "XStateMachine",
+  "decl": "function TXStateMachine.Sub_0086409C(const A1: AnsiString): Integer;",
+  "why": "native $0086409C"
+ },
+ {
+  "unit": "XStateMachine",
+  "decl": "procedure TXStateMachine.Sub_008640F4(const A1: AnsiString; A2: Integer);",
+  "why": "native $008640F4"
+ },
+ {
+  "unit": "OSWMisc",
+  "decl": "procedure TOSWCoordinates.Sub_00890D34(A1: Integer; A2: Single);",
+  "why": "native $00890D34"
+ },
+ {
+  "unit": "XStateMachine",
+  "decl": "function TXStateMachine.Sub_00863FDC(const A1: AnsiString): Single;",
+  "why": "native $00863FDC"
+ },
+ {
+  "unit": "XStateMachine",
+  "decl": "procedure TXStateMachine.Sub_00864040(const A1: AnsiString; A2: Single);",
+  "why": "native $00864040"
+ },
+ {
+  "unit": "XGameObjectsGrid",
+  "decl": "procedure TXGameObjectsGrid.Sub_007C1998;",
+  "why": "native $007C1998"
+ },
+ {
+  "unit": "XGameObjectsGrid",
+  "decl": "function TXGameObjectsGrid.Sub_007C17B4: Boolean;",
+  "why": "native $007C17B4"
+ },
+ {
+  "unit": "XGameObjectsGrid",
+  "decl": "procedure TXGameObjectsGrid.Sub_007C1BD8;",
+  "why": "native $007C1BD8"
+ },
+ {
+  "unit": "XStateMachine",
+  "decl": "function TXStateMachine.Sub_0086414C(const A1: AnsiString): Boolean;",
+  "why": "native $0086414C"
+ },
+ {
+  "unit": "XStateMachine",
+  "decl": "procedure TXStateMachine.Sub_008641D8(const A1: AnsiString; A2: Boolean);",
+  "why": "native $008641D8"
+ },
+ {
+  "unit": "XStateMachine",
+  "decl": "procedure TXStateMachine.Sub_0086422C(A1: Integer; const A2: AnsiString);",
+  "why": "native $0086422C"
+ },
+ {
+  "unit": "XStateMachine",
+  "decl": "function TXStateMachine.Sub_00864210(A1: Integer): AnsiString;",
+  "why": "native $00864210"
+ },
+ {
+  "unit": "XStateMachine",
+  "decl": "function TXStateMachine.Sub_008642F8(A1: Integer): Integer;",
+  "why": "native $008642F8"
+ },
+ {
+  "unit": "XStateMachine",
+  "decl": "procedure TXStateMachine.Sub_00864350(A1: Integer; A2: Integer);",
+  "why": "native $00864350"
+ },
+ {
+  "unit": "XStateMachine",
+  "decl": "function TXStateMachine.Sub_00864238(A1: Integer): Single;",
+  "why": "native $00864238"
+ },
+ {
+  "unit": "XStateMachine",
+  "decl": "procedure TXStateMachine.Sub_0086429C(A1: Integer; A2: Single);",
+  "why": "native $0086429C"
+ },
+ {
+  "unit": "XStateMachine",
+  "decl": "function TXStateMachine.Sub_008643A8(A1: Integer): Boolean;",
+  "why": "native $008643A8"
+ },
+ {
+  "unit": "XStateMachine",
+  "decl": "procedure TXStateMachine.Sub_0086444C(A1: Integer; A2: Boolean);",
+  "why": "native $0086444C"
+ },
+ {
+  "unit": "XStateMachine",
+  "decl": "function TXStateMachine.Sub_00864484(A1: Integer): AnsiString;",
+  "why": "native $00864484"
+ },
+ {
+  "unit": "XStateMachine",
+  "decl": "procedure TXStateMachine.Sub_008644A0(A1: Integer; const A2: AnsiString);",
+  "why": "native $008644A0"
+ },
+ {
+  "unit": "XStateMachine",
+  "decl": "function TXStateMachine.Sub_008644AC: Integer;",
+  "why": "native $008644AC"
+ },
+ {
+  "unit": "XStateMachine",
+  "decl": "procedure TXStateMachine.Sub_008644B8(A1: Integer);",
+  "why": "native $008644B8"
+ },
+ {
+  "unit": "XGameObjectsGrid",
+  "decl": "TXGameObjectsGrid member: FField30: Integer; { 30 }",
+  "why": "field at offset $30"
+ },
+ {
+  "unit": "XGameObjectsGrid",
+  "decl": "TXGameObjectsGrid member: FField34: Integer; { 34 }",
+  "why": "field at offset $34"
+ },
+ {
+  "unit": "XGameObjectsGrid",
+  "decl": "function TXGameObjectsGrid.Sub_007C256C: Boolean;",
+  "why": "native $007C256C"
+ },
+ {
+  "unit": "XGameObjectsGrid",
+  "decl": "function TXGameObjectsGrid.Sub_007C2DBC: Integer;",
+  "why": "native $007C2DBC"
+ },
+ {
+  "unit": "XGameObjectsGrid",
+  "decl": "function TXGameObjectsGrid.Sub_007C2EBC: Integer;",
+  "why": "native $007C2EBC"
+ },
+ {
+  "unit": "XGameObjectsGrid",
+  "decl": "function TXGameObjectsGrid.Sub_007C2FBC: Integer;",
+  "why": "native $007C2FBC"
+ },
+ {
+  "unit": "XGameObjectsGrid",
+  "decl": "function TXGameObjectsGrid.Sub_007C2FE0: Integer;",
+  "why": "native $007C2FE0"
+ },
+ {
+  "unit": "XGameObjectsGrid",
+  "decl": "procedure TXGameObjectsGrid.Sub_007C1EDC;",
+  "why": "native $007C1EDC"
+ },
+ {
+  "unit": "XGameObjectsGrid",
+  "decl": "procedure TXGameObjectsGrid.Sub_007C1F90;",
+  "why": "native $007C1F90"
+ },
+ {
+  "unit": "XGameObjectsGrid",
+  "decl": "procedure TXGameObjectsGrid.Sub_007C1578(A1: Integer; A2: Integer);",
+  "why": "native $007C1578"
+ },
+ {
+  "unit": "dsUnit",
+  "decl": "TDSUnit = class with function CreateFunction(const Decl: AnsiString; Proc: Pointer): TObject; virtual; (VMT slot $30)",
+  "why": "RegisterUnit (0x65791C)"
+ },
+ {
+  "unit": "XDMScript",
+  "decl": "function Sub_00705944: TXDMScript;",
+  "why": "script host"
+ },
+ {
+  "unit": "XDMScript",
+  "decl": "TXDMScript = class(TDSUnit)",
+  "why": "script unit passed to RegisterUnit"
+ },
+ {
+  "unit": "XDMScript",
+  "decl": "TXDMScript member: FProject: TXProject; { 4C }",
+  "why": "project of the script host"
+ },
+ {
+  "unit": "XDMScript",
+  "decl": "TXDMScript member: FField60: TPersistentObjectList; { 60 }",
+  "why": "group list filled by GetGroupsListInArea; Clear is the list virtual at VMT +$48"
+ },
+ {
+  "unit": "XProject",
+  "decl": "TXProject member: FMap: TXMap; { 5C }",
+  "why": "map"
+ },
+ {
+  "unit": "XProject",
+  "decl": "TXProject member: FGameManager: TXGameManager; { 68 }",
+  "why": "game manager"
+ },
+ {
+  "unit": "XProject",
+  "decl": "TXProject member: FField74: Byte; { 74 }",
+  "why": "editor/game mode byte (2 = picked groups are mirrored into the game manager)"
+ },
+ {
+  "unit": "XProject",
+  "decl": "TXProject: function GetRenderTree: TXRenderTree (0x7101F0)",
+  "why": "render tree"
+ },
+ {
+  "unit": "XProject",
+  "decl": "TXProject: function GetSpacePartition: TXSpacePartition",
+  "why": "GetGroupsListInArea"
+ },
+ {
+  "unit": "XProject",
+  "decl": "TXRenderTree member: FField138: TObject-class with FFieldAC: TXMaterialLibraryInterface; { 138 }",
+  "why": "stretch brush material library"
+ },
+ {
+  "unit": "XManager",
+  "decl": "TXPickedGameObjects: virtual methods at VMT +$04 (Sub_VMT04(Obj: TObject), add) and +$08 (Sub_VMT08(Obj: TObject), remove)",
+  "why": "GroupSetPickedByHandle"
+ },
+ {
+  "unit": "XMaterialLibraryInterface",
+  "decl": "function TXMaterialLibraryInterface.Sub_00870AB8(Index: Integer): AnsiString;",
+  "why": "material name by index"
+ },
+ {
+  "unit": "XMaterialLibraryInterface",
+  "decl": "function TXMaterialLibraryInterface.Sub_00870AE0(const Name: AnsiString): Integer;",
+  "why": "material index by name"
+ },
+ {
+  "unit": "XSpacePartition",
+  "decl": "procedure TXSpacePartition.Sub_00823CA4(List: TPersistentObjectList; Flag: Boolean; X1, Z1, X2, Z2: Single);",
+  "why": "groups in area"
+ },
+ {
+  "unit": "XSpacePartition",
+  "decl": "procedure TXSpaceChild.Sub_0081FE20(Value: Boolean);",
+  "why": "collision detection switch"
+ },
+ {
+  "unit": "XCollisionMask",
+  "decl": "var CollisionTestPriorityOptionNames: array[TXCollisionTestPriorityOption] of AnsiString;",
+  "why": "names table at 0x008FA820 (slot 0x008FBDE0), a typed constant in the original"
+ },
+ {
+  "unit": "XCollisionMask",
+  "decl": "function TXCollisionInterface.Sub_0084A5A4(const P: TAffineVector; out R: TAffineVector; Radius: Integer): Boolean;",
+  "why": "uncollided position"
+ },
+ {
+  "unit": "OSWSerializer",
+  "decl": "function Sub_00895358(const Names: array of AnsiString; const Key: AnsiString; Default: Integer): Integer;",
+  "why": "exists"
+ },
+ {
+  "unit": "OSWUtils",
+  "decl": "function Sub_0089A5D4(const S: AnsiString; Default: Extended): Extended;",
+  "why": "StrToFloatDef"
+ },
+ {
+  "unit": "OSWUtils",
+  "decl": "function Sub_0089A60C(Value: Extended): AnsiString;",
+  "why": "FloatToStr"
+ },
+ {
+  "unit": "OSWMisc",
+  "decl": "TOSWCoordinates: FCoords public; procedure Sub_00890D34(Index: Integer; Value: Single); function Sub_00890D28: TAffineVector;",
+  "why": "coordinates"
+ },
+ {
+  "unit": "OSWPersistentClasses",
+  "decl": "TPersistentObjectList: FCount public; function Sub_0089DF30(Index: Integer): TObject;",
+  "why": "list access"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "routines: function Sub_004A2144(X, Y, Z: Single): TAffineVector; function Sub_004A3308(const V: TAffineVector): TAffineVector; function Sub_004A3564(const V: TAffineVector): TAffineVector; function Sub_004A6A5C(X: Single): Integer; function Sub_004A6B30(V, A, B: Single): Boolean;",
+  "why": "vector helpers"
+ },
+ {
+  "unit": "XGameObject",
+  "decl": "TXGameObject: FGroup, FOwnerPlayer, FObjectData, FField0495 (TXTrackPoint, { CC }), FCollidedTag, FField0746, FTagObject, FPosition public; methods Sub_007CE44C(const S: AnsiString), Sub_007CE4CC(const S: AnsiString), Sub_007CA4F8(Index: Integer), Sub_007CA374(Index: Integer; Delay: Single), Sub_007CA2FC(const S: AnsiString), Sub_007CA310(const S: AnsiString), Sub_007C32EC: TXStateMachine",
+  "why": "game objects of a group"
+ },
+ {
+  "unit": "XProperty",
+  "decl": "TXProperties.FStateMachineProperty and TXStateMachineProperty.FStateMachine public",
+  "why": "ObjectStates"
+ },
+ {
+  "unit": "XStateMachine",
+  "decl": "routines: function TXStateMachine.Sub_00863E74(Index: Integer): AnsiString; function TXStateMachine.Sub_00863C3C(const Name: AnsiString): Integer;",
+  "why": "state name/index"
+ },
+ {
+  "unit": "XStateMachine",
+  "decl": "TXStateMachineStack: function Sub_008653E4(const Name: AnsiString): AnsiString; procedure Sub_00865458(const Name, Value: AnsiString);",
+  "why": "group actions"
+ },
+ {
+  "unit": "XTrackPoint",
+  "decl": "TXTrackPoint: procedure Sub_007D1D34(Index: Integer); procedure Sub_007D5AC0; function Sub_007D1CF8: Boolean; function Sub_007D1824: Boolean; FFieldF8: Single { F8 }",
+  "why": "track points"
+ },
+ {
+  "unit": "XGameObjectsGrid",
+  "decl": "TXGameObjectsGrid members: FField04: array of array of TXGameObject { 4 }; FField0C: Integer { C }; FField10 cols; FField18 rows; FField30/FField34 Integer; FField3A: Byte (defrag mode bits); methods Sub_007C2050(Obj: TXGameObject; Index: Integer): Boolean; Sub_007C20F0 (same); Sub_007C126C(Row, Col: Integer): TXGameObject; Sub_007C1290(Row, Col: Integer; RowNearest, ColNearest: Boolean): TXGameObject; Sub_007C2190(Obj: TXGameObject): TSmallPoint",
+  "why": "grid"
+ },
+ {
+  "unit": "XPlayer",
+  "decl": "TXPlayer: Sub_0078EB78(P: TXPlayer): Boolean; Sub_0078EE24: Single; Sub_0078E2BC: Single; FGroups is TXGroups",
+  "why": "player relations / random"
+ },
+ {
+  "unit": "XGroup",
+  "decl": "TXGroup: FUnitMinAlign/FUnitMaxAlign typed TXGameObject; methods used as declared in port/game/XGroup.pas (Sub_007B4520, 7B4788, 7B472C, 7B46C8, 7BFA38, 7B52EC, 7B372C, 7BF904, 7BF7F0, 7B22FC, 7B2328, 7B25E4, 7B2610, 7BEB14, 7B2004, 7BED44); TXGroups.Sub_007C00F0(Index: Integer): TXGroup",
+  "why": "groups"
+ },
+ {
+  "unit": "XDScriptMisc",
+  "decl": "var G00904464: TObject;",
+  "why": "current target object of the script (0x00904464, slot 0x008FCB10)"
+ },
+ {
+  "unit": "XStateMachine",
+  "decl": "function TXStateMachine.Sub_00863E74(Index: Integer): AnsiString;",
+  "why": "check"
+ },
+ {
+  "unit": "XStateMachine",
+  "decl": "function TXStateMachine.Sub_00863C3C(const Name: AnsiString): Integer;",
+  "why": "check"
+ },
+ {
+  "unit": "XStateMachine",
+  "decl": "function TXStateMachineStack.Sub_008653E4(const Name: AnsiString): AnsiString;",
+  "why": "check"
+ },
+ {
+  "unit": "XStateMachine",
+  "decl": "procedure TXStateMachineStack.Sub_00865458(const Name, Value: AnsiString);",
+  "why": "check"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "function Sub_004A3564(const V: TAffineVector): TAffineVector;",
+  "why": "check"
+ },
+ {
+  "unit": "XPlayer",
+  "decl": "function TXPlayers.Sub_0078F90C(const Name: AnsiString): TXPlayer;",
+  "why": "check"
+ },
+ {
+  "unit": "XPlayer",
+  "decl": "function TXPlayer.Sub_0078EBD8(P: TXPlayer): Boolean;",
+  "why": "check"
+ },
+ {
+  "unit": "XPlayer",
+  "decl": "function TXPlayer.Sub_0078EB78(P: TXPlayer): Boolean;",
+  "why": "check"
+ },
+ {
+  "unit": "XPlayer",
+  "decl": "function TXPlayer.Sub_0078EE04: TXGroup;",
+  "why": "check"
+ },
+ {
+  "unit": "XPlayer",
+  "decl": "function TXPlayer.Sub_0078EE24: Single;",
+  "why": "check"
+ },
+ {
+  "unit": "XPlayer",
+  "decl": "function TXPlayer.Sub_0078E2BC: Single;",
+  "why": "check"
+ },
+ {
+  "unit": "XGroup",
+  "decl": "function TXGroup.Sub_007B493C(P: TXGroup): Boolean;",
+  "why": "check (port/game/XGroup.pas)"
+ },
+ {
+  "unit": "XGroup",
+  "decl": "function TXGroup.Sub_007B63E4(O: TXGroup; APriority: Integer; S: Single): Boolean;",
+  "why": "check (port/game/XGroup.pas)"
+ },
+ {
+  "unit": "XGroup",
+  "decl": "function TXGroup.Sub_007B658C(O: TXGroup; APriority: Integer): Boolean;",
+  "why": "check (port/game/XGroup.pas)"
+ },
+ {
+  "unit": "XGroup",
+  "decl": "procedure TXGroup.Sub_007B65FC;",
+  "why": "check (port/game/XGroup.pas)"
+ },
+ {
+  "unit": "XGroup",
+  "decl": "procedure TXGroup.Sub_007B7264;",
+  "why": "check (port/game/XGroup.pas)"
+ },
+ {
+  "unit": "XGroup",
+  "decl": "function TXGroup.Sub_007B03C0: Integer;",
+  "why": "check (port/game/XGroup.pas)"
+ },
+ {
+  "unit": "XGroup",
+  "decl": "function TXGroup.Sub_007B049C: TObject;",
+  "why": "check (port/game/XGroup.pas)"
+ },
+ {
+  "unit": "XGroup",
+  "decl": "procedure TXGroup.Sub_007B04D4;",
+  "why": "check (port/game/XGroup.pas)"
+ },
+ {
+  "unit": "XGroup",
+  "decl": "function TXGroup.Sub_007B1D58(Index: Integer): TXGameObject;",
+  "why": "check (port/game/XGroup.pas)"
+ },
+ {
+  "unit": "XGroup",
+  "decl": "procedure TXGroup.Sub_007B1D74(GO: TXGameObject);",
+  "why": "check (port/game/XGroup.pas)"
+ },
+ {
+  "unit": "XGroup",
+  "decl": "procedure TXGroup.Sub_007B1ED0(GO: TXGameObject);",
+  "why": "check (port/game/XGroup.pas)"
+ },
+ {
+  "unit": "XGroup",
+  "decl": "procedure TXGroup.Sub_007B1EEC(Value: TXGameObject);",
+  "why": "check (port/game/XGroup.pas)"
+ },
+ {
+  "unit": "XGroup",
+  "decl": "procedure TXGroup.Sub_007B1F20;",
+  "why": "check (port/game/XGroup.pas)"
+ },
+ {
+  "unit": "XGroup",
+  "decl": "function TXGroup.Sub_007B1F4C: Integer;",
+  "why": "check (port/game/XGroup.pas)"
+ },
+ {
+  "unit": "XGroup",
+  "decl": "procedure TXGroup.Sub_007B1F54(Value: TObject);",
+  "why": "check (port/game/XGroup.pas)"
+ },
+ {
+  "unit": "XGroup",
+  "decl": "procedure TXGroup.Sub_007B1FB0(const AState: AnsiString);",
+  "why": "check (port/game/XGroup.pas)"
+ },
+ {
+  "unit": "XGroup",
+  "decl": "procedure TXGroup.Sub_007B2004(AIndex: Integer);",
+  "why": "check (port/game/XGroup.pas)"
+ },
+ {
+  "unit": "XGroup",
+  "decl": "procedure TXGroup.Sub_007B20D8;",
+  "why": "check (port/game/XGroup.pas)"
+ },
+ {
+  "unit": "XGroup",
+  "decl": "procedure TXGroup.Sub_007B2100(MaxDistance: Single);",
+  "why": "check (port/game/XGroup.pas)"
+ },
+ {
+  "unit": "XGroup",
+  "decl": "function TXGroup.Sub_007B2288: Integer;",
+  "why": "check (port/game/XGroup.pas)"
+ },
+ {
+  "unit": "XGroup",
+  "decl": "function TXGroup.Sub_007B229C(I: Integer): TXGroup;",
+  "why": "check (port/game/XGroup.pas)"
+ },
+ {
+  "unit": "XGroup",
+  "decl": "function TXGroup.Sub_007B22C4(I: Integer): Single;",
+  "why": "check (port/game/XGroup.pas)"
+ },
+ {
+  "unit": "XGroup",
+  "decl": "function TXGroup.Sub_007B22FC(I: Integer): Byte;",
+  "why": "check (port/game/XGroup.pas)"
+ },
+ {
+  "unit": "XGroup",
+  "decl": "function TXGroup.Sub_007B2328(I: Integer): Byte;",
+  "why": "check (port/game/XGroup.pas)"
+ },
+ {
+  "unit": "XGroup",
+  "decl": "procedure TXGroup.Sub_007B24BC(MaxDistance: Single);",
+  "why": "check (port/game/XGroup.pas)"
+ },
+ {
+  "unit": "XGroup",
+  "decl": "function TXGroup.Sub_007B2568: Integer;",
+  "why": "check (port/game/XGroup.pas)"
+ },
+ {
+  "unit": "XGroup",
+  "decl": "function TXGroup.Sub_007B257C(I: Integer): TXGroup;",
+  "why": "check (port/game/XGroup.pas)"
+ },
+ {
+  "unit": "XGroup",
+  "decl": "function TXGroup.Sub_007B25AC(I: Integer): Single;",
+  "why": "check (port/game/XGroup.pas)"
+ },
+ {
+  "unit": "XGroup",
+  "decl": "function TXGroup.Sub_007B25E4(I: Integer): Byte;",
+  "why": "check (port/game/XGroup.pas)"
+ },
+ {
+  "unit": "XGroup",
+  "decl": "function TXGroup.Sub_007B2610(I: Integer): Byte;",
+  "why": "check (port/game/XGroup.pas)"
+ },
+ {
+  "unit": "XGroup",
+  "decl": "function TXGroup.Sub_007B263C: Single;",
+  "why": "check (port/game/XGroup.pas)"
+ },
+ {
+  "unit": "XGroup",
+  "decl": "function TXGroup.Sub_007B2670: Single;",
+  "why": "check (port/game/XGroup.pas)"
+ },
+ {
+  "unit": "XGroup",
+  "decl": "function TXGroup.Sub_007B26A4: TXGroup;",
+  "why": "check (port/game/XGroup.pas)"
+ },
+ {
+  "unit": "XGroup",
+  "decl": "function TXGroup.Sub_007B26CC: TXGroup;",
+  "why": "check (port/game/XGroup.pas)"
+ },
+ {
+  "unit": "XGroup",
+  "decl": "function TXGroup.Sub_007B26F4(AQuarter: Byte; MaxDistance: Single): Integer;",
+  "why": "check (port/game/XGroup.pas)"
+ },
+ {
+  "unit": "XGroup",
+  "decl": "function TXGroup.Sub_007B274C(AQuarter: Byte; MaxDistance: Single): Integer;",
+  "why": "check (port/game/XGroup.pas)"
+ },
+ {
+  "unit": "XGroup",
+  "decl": "function TXGroup.Sub_007B27A4(AQuarter: Byte; MaxDistance: Single): Integer;",
+  "why": "check (port/game/XGroup.pas)"
+ },
+ {
+  "unit": "XGroup",
+  "decl": "function TXGroup.Sub_007B2824(AQuarter: Byte; MaxDistance: Single): Integer;",
+  "why": "check (port/game/XGroup.pas)"
+ },
+ {
+  "unit": "XGroup",
+  "decl": "function TXGroup.Sub_007B28A4(MaxDistance: Single): Integer;",
+  "why": "check (port/game/XGroup.pas)"
+ },
+ {
+  "unit": "XGroup",
+  "decl": "function TXGroup.Sub_007B2910(MaxDistance: Single): Integer;",
+  "why": "check (port/game/XGroup.pas)"
+ },
+ {
+  "unit": "XGroup",
+  "decl": "function TXGroup.Sub_007B297C(MaxDistance: Single): Boolean;",
+  "why": "check (port/game/XGroup.pas)"
+ },
+ {
+  "unit": "XGroup",
+  "decl": "function TXGroup.Sub_007B29C0(MaxDistance: Single): Boolean;",
+  "why": "check (port/game/XGroup.pas)"
+ },
+ {
+  "unit": "XGroup",
+  "decl": "function TXGroup.Sub_007B2A04(AQuarter: Byte; MaxDistance: Single): Boolean;",
+  "why": "check (port/game/XGroup.pas)"
+ },
+ {
+  "unit": "XGroup",
+  "decl": "function TXGroup.Sub_007B2A5C(AQuarter: Byte; MaxDistance: Single): Boolean;",
+  "why": "check (port/game/XGroup.pas)"
+ },
+ {
+  "unit": "XGroup",
+  "decl": "function TXGroup.Sub_007B2AB4(MaxDistance: Single): Integer;",
+  "why": "check (port/game/XGroup.pas)"
+ },
+ {
+  "unit": "XGroup",
+  "decl": "function TXGroup.Sub_007B2B38(MaxDistance: Single): Integer;",
+  "why": "check (port/game/XGroup.pas)"
+ },
+ {
+  "unit": "XGroup",
+  "decl": "function TXGroup.Sub_007B2BB8(Target: TXGroup): TXGroup;",
+  "why": "check (port/game/XGroup.pas)"
+ },
+ {
+  "unit": "XGroup",
+  "decl": "function TXGroup.Sub_007B32AC(Target: TXGroup): TXGroup;",
+  "why": "check (port/game/XGroup.pas)"
+ },
+ {
+  "unit": "XGroup",
+  "decl": "function TXGroup.Sub_007B2EB4(Target: TXGroup): TXGroup;",
+  "why": "check (port/game/XGroup.pas)"
+ },
+ {
+  "unit": "XGroup",
+  "decl": "function TXGroup.Sub_007B3334(Target: TXGroup): TXGroup;",
+  "why": "check (port/game/XGroup.pas)"
+ },
+ {
+  "unit": "XGroup",
+  "decl": "function TXGroup.Sub_007B3010(Target: TXGroup; Angle: Single): TXGroup;",
+  "why": "check (port/game/XGroup.pas)"
+ },
+ {
+  "unit": "XGroup",
+  "decl": "function TXGroup.Sub_007B3490(Target: TXGroup; Angle: Single): TXGroup;",
+  "why": "check (port/game/XGroup.pas)"
+ },
+ {
+  "unit": "XGroup",
+  "decl": "function TXGroup.Sub_007B372C(const First, Last: TAffineVector): TXGroup;",
+  "why": "check (port/game/XGroup.pas)"
+ },
+ {
+  "unit": "XGroup",
+  "decl": "procedure TXGroup.Sub_007B3958;",
+  "why": "check (port/game/XGroup.pas)"
+ },
+ {
+  "unit": "XGroup",
+  "decl": "procedure TXGroup.Sub_007B39F0;",
+  "why": "check (port/game/XGroup.pas)"
+ },
+ {
+  "unit": "XGroup",
+  "decl": "procedure TXGroup.Sub_007B3A80;",
+  "why": "check (port/game/XGroup.pas)"
+ },
+ {
+  "unit": "XGroup",
+  "decl": "procedure TXGroup.Sub_007B3C28;",
+  "why": "check (port/game/XGroup.pas)"
+ },
+ {
+  "unit": "XGroup",
+  "decl": "procedure TXGroup.Sub_007B40C4(out R: TAffineVector);",
+  "why": "check (port/game/XGroup.pas)"
+ },
+ {
+  "unit": "XGroup",
+  "decl": "procedure TXGroup.Sub_007B4218(out R: TAffineVector);",
+  "why": "check (port/game/XGroup.pas)"
+ },
+ {
+  "unit": "XGroup",
+  "decl": "procedure TXGroup.Sub_007B436C(out R: TAffineVector);",
+  "why": "check (port/game/XGroup.pas)"
+ },
+ {
+  "unit": "XGroup",
+  "decl": "procedure TXGroup.Sub_007B4414(out R: TAffineVector);",
+  "why": "check (port/game/XGroup.pas)"
+ },
+ {
+  "unit": "XGroup",
+  "decl": "function TXGroup.Sub_007B44BC(Target: TXGroup): Boolean;",
+  "why": "check (port/game/XGroup.pas)"
+ },
+ {
+  "unit": "XGroup",
+  "decl": "procedure TXGroup.Sub_007B4520(const ADirection: TAffineVector; out R: TAffineVector; A, B: Single);",
+  "why": "check (port/game/XGroup.pas)"
+ },
+ {
+  "unit": "XGroup",
+  "decl": "procedure TXGroup.Sub_007B4578(Target: TXGroup);",
+  "why": "check (port/game/XGroup.pas)"
+ },
+ {
+  "unit": "XGroup",
+  "decl": "function TXGroup.Sub_007B45D0: Single;",
+  "why": "check (port/game/XGroup.pas)"
+ },
+ {
+  "unit": "XGroup",
+  "decl": "function TXGroup.Sub_007B4644: Single;",
+  "why": "check (port/game/XGroup.pas)"
+ },
+ {
+  "unit": "XGroup",
+  "decl": "procedure TXGroup.Sub_007B46C8(Target: TXGroup; out R: TAffineVector; ADistance: Single);",
+  "why": "check (port/game/XGroup.pas)"
+ },
+ {
+  "unit": "XGroup",
+  "decl": "procedure TXGroup.Sub_007B472C(Target: TXGroup; out R: TAffineVector; ADistance: Single);",
+  "why": "check (port/game/XGroup.pas)"
+ },
+ {
+  "unit": "XGroup",
+  "decl": "procedure TXGroup.Sub_007B4788(Target: TXGroup; out R: TAffineVector; ADistance: Single);",
+  "why": "check (port/game/XGroup.pas)"
+ },
+ {
+  "unit": "XGroup",
+  "decl": "function TXGroup.Sub_007B480C(Target: TXGroup): Single;",
+  "why": "check (port/game/XGroup.pas)"
+ },
+ {
+  "unit": "XGroup",
+  "decl": "function TXGroup.Sub_007B48C8: Single;",
+  "why": "check (port/game/XGroup.pas)"
+ },
+ {
+  "unit": "XGroup",
+  "decl": "function TXGroup.Sub_007B5190: Integer;",
+  "why": "check (port/game/XGroup.pas)"
+ },
+ {
+  "unit": "XGroup",
+  "decl": "function TXGroup.Sub_007B519C(Index: Integer): TXStateMachineStack;",
+  "why": "check (port/game/XGroup.pas)"
+ },
+ {
+  "unit": "XGroup",
+  "decl": "procedure TXGroup.Sub_007B51D8(Index: Integer);",
+  "why": "check (port/game/XGroup.pas)"
+ },
+ {
+  "unit": "XGroup",
+  "decl": "procedure TXGroup.Sub_007B5210;",
+  "why": "check (port/game/XGroup.pas)"
+ },
+ {
+  "unit": "XGroup",
+  "decl": "procedure TXGroup.Sub_007B521C;",
+  "why": "check (port/game/XGroup.pas)"
+ },
+ {
+  "unit": "XGroup",
+  "decl": "procedure TXGroup.Sub_007B5274;",
+  "why": "check (port/game/XGroup.pas)"
+ },
+ {
+  "unit": "XGroup",
+  "decl": "procedure TXGroup.Sub_007B529C(Index: Integer);",
+  "why": "check (port/game/XGroup.pas)"
+ },
+ {
+  "unit": "XGroup",
+  "decl": "function TXGroup.Sub_007B52EC(Index: Integer; out P: TAffineVector): Boolean;",
+  "why": "check (port/game/XGroup.pas)"
+ },
+ {
+  "unit": "XGroup",
+  "decl": "function TXGroup.Sub_007B5364(Index: Integer; out A: Single): Boolean;",
+  "why": "check (port/game/XGroup.pas)"
+ },
+ {
+  "unit": "XGroup",
+  "decl": "function TXGroup.Sub_007B53C0(Index: Integer; out C: Integer): Boolean;",
+  "why": "check (port/game/XGroup.pas)"
+ },
+ {
+  "unit": "XGroup",
+  "decl": "function TXGroup.Sub_007B5424: Integer;",
+  "why": "check (port/game/XGroup.pas)"
+ },
+ {
+  "unit": "XGroup",
+  "decl": "procedure TXGroup.Sub_007B5430(Value: Boolean);",
+  "why": "check (port/game/XGroup.pas)"
+ },
+ {
+  "unit": "XGroup",
+  "decl": "procedure TXGroup.Sub_007BDCFC(const ADir: TAffineVector);",
+  "why": "check (port/game/XGroup.pas)"
+ },
+ {
+  "unit": "XGroup",
+  "decl": "procedure TXGroup.Sub_007BDE58(Value: Single);",
+  "why": "check (port/game/XGroup.pas)"
+ },
+ {
+  "unit": "XGroup",
+  "decl": "procedure TXGroup.Sub_007BDE80(Value: Single);",
+  "why": "check (port/game/XGroup.pas)"
+ },
+ {
+  "unit": "XGroup",
+  "decl": "procedure TXGroup.Sub_007BDEA8(Value: Single);",
+  "why": "check (port/game/XGroup.pas)"
+ },
+ {
+  "unit": "XGroup",
+  "decl": "procedure TXGroup.Sub_007BDED0(Value: Single);",
+  "why": "check (port/game/XGroup.pas)"
+ },
+ {
+  "unit": "XGroup",
+  "decl": "procedure TXGroup.Sub_007BDEF8(Value: Boolean);",
+  "why": "check (port/game/XGroup.pas)"
+ },
+ {
+  "unit": "XGroup",
+  "decl": "procedure TXGroup.Sub_007BDF10(Value: TXMovementMode);",
+  "why": "check (port/game/XGroup.pas)"
+ },
+ {
+  "unit": "XGroup",
+  "decl": "procedure TXGroup.Sub_007BDF18(Value: Single);",
+  "why": "check (port/game/XGroup.pas)"
+ },
+ {
+  "unit": "XGroup",
+  "decl": "function TXGroup.Sub_007BDF28(Index: Integer): TObject;",
+  "why": "check (port/game/XGroup.pas)"
+ },
+ {
+  "unit": "XGroup",
+  "decl": "function TXGroup.Sub_007BDF54: Integer;",
+  "why": "check (port/game/XGroup.pas)"
+ },
+ {
+  "unit": "XGroup",
+  "decl": "procedure TXGroup.Sub_007BDF60;",
+  "why": "check (port/game/XGroup.pas)"
+ },
+ {
+  "unit": "XGroup",
+  "decl": "procedure TXGroup.Sub_007BDF6C(CX, CZ, W, H: Single);",
+  "why": "check (port/game/XGroup.pas)"
+ },
+ {
+  "unit": "XGroup",
+  "decl": "procedure TXGroup.Sub_007BE054;",
+  "why": "check (port/game/XGroup.pas)"
+ },
+ {
+  "unit": "XGroup",
+  "decl": "function TXGroup.Sub_007BE0B4(const AName: AnsiString): Boolean;",
+  "why": "check (port/game/XGroup.pas)"
+ },
+ {
+  "unit": "XGroup",
+  "decl": "function TXGroup.Sub_007BE14C(AObject: TOSWBaseSceneObject): TXGameObject;",
+  "why": "check (port/game/XGroup.pas)"
+ },
+ {
+  "unit": "XGroup",
+  "decl": "procedure TXGroup.Sub_007BE1C0(out R: TAffineVector);",
+  "why": "check (port/game/XGroup.pas)"
+ },
+ {
+  "unit": "XGroup",
+  "decl": "procedure TXGroup.Sub_007BE2AC(out R: TAffineVector);",
+  "why": "check (port/game/XGroup.pas)"
+ },
+ {
+  "unit": "XGroup",
+  "decl": "procedure TXGroup.Sub_007BE398(out R: TAffineVector);",
+  "why": "check (port/game/XGroup.pas)"
+ },
+ {
+  "unit": "XGroup",
+  "decl": "procedure TXGroup.Sub_007BE484(out R: TAffineVector);",
+  "why": "check (port/game/XGroup.pas)"
+ },
+ {
+  "unit": "XGroup",
+  "decl": "function TXGroup.Sub_007BEAC4: Single;",
+  "why": "check (port/game/XGroup.pas)"
+ },
+ {
+  "unit": "XGroup",
+  "decl": "function TXGroup.Sub_007BEAEC: Single;",
+  "why": "check (port/game/XGroup.pas)"
+ },
+ {
+  "unit": "XGroup",
+  "decl": "function TXGroup.Sub_007BEB14(Target: TXGroup): Single;",
+  "why": "check (port/game/XGroup.pas)"
+ },
+ {
+  "unit": "XGroup",
+  "decl": "function TXGroup.Sub_007BEB40(B: TXGroup): Single;",
+  "why": "check (port/game/XGroup.pas)"
+ },
+ {
+  "unit": "XGroup",
+  "decl": "function TXGroup.Sub_007BED44: Single;",
+  "why": "check (port/game/XGroup.pas)"
+ },
+ {
+  "unit": "XGroup",
+  "decl": "function TXGroup.Sub_007BF7F0(X, Z, AAngle: Single): Byte;",
+  "why": "check (port/game/XGroup.pas)"
+ },
+ {
+  "unit": "XGroup",
+  "decl": "function TXGroup.Sub_007BF904(Other: TXGroup; AAngle: Single): Byte;",
+  "why": "check (port/game/XGroup.pas)"
+ },
+ {
+  "unit": "XGroup",
+  "decl": "function TXGroup.Sub_007BFA38(ARadius, ADistance: Single): TAffineVector;",
+  "why": "check (port/game/XGroup.pas)"
+ },
+ {
+  "unit": "XGroup",
+  "decl": "function TXGroup.Sub_007BFC9C: Single;",
+  "why": "check (port/game/XGroup.pas)"
+ },
+ {
+  "unit": "XGroup",
+  "decl": "procedure TXGroup.Sub_007BFD1C(Value: Single);",
+  "why": "check (port/game/XGroup.pas)"
+ },
+ {
+  "unit": "XGroup",
+  "decl": "procedure TXGroup.Sub_007BFED8(const APosition, ADirection: TAffineVector);",
+  "why": "check (port/game/XGroup.pas)"
+ },
+ {
+  "unit": "XGroup",
+  "decl": "procedure TXGroup.Sub_007BFF48(Value: Boolean);",
+  "why": "check (port/game/XGroup.pas)"
+ },
+ {
+  "unit": "XGroup",
+  "decl": "procedure TXGroup.Sub_007BFF88;",
+  "why": "check (port/game/XGroup.pas)"
+ },
+ {
+  "unit": "XGroup",
+  "decl": "procedure TXGroup.Sub_007BFF98(const ATarget: TAffineVector; ANodes: TXTrackNodeSet);",
+  "why": "check (port/game/XGroup.pas)"
+ },
+ {
+  "unit": "XGroup",
+  "decl": "procedure TXGroup.Sub_007C02D8(Value: Integer);",
+  "why": "check (port/game/XGroup.pas)"
+ },
+ {
+  "unit": "XGroup",
+  "decl": "procedure TXGroup.Sub_007B7D4C(ATarget: TAffineVector);",
+  "why": "check (port/game/XGroup.pas)"
+ },
+ {
+  "unit": "XGroup",
+  "decl": "procedure TXGroup.SetPicked(Value: Boolean);",
+  "why": "check"
+ },
+ {
+  "unit": "XGroup",
+  "decl": "TXGroups = class(TCollection)",
+  "why": "check"
+ },
+ {
+  "unit": "XTrackPoint",
+  "decl": "TXTrackPoint = class(TObject)",
+  "why": "game object track point (TXGameObject+$CC)"
+ },
+ {
+  "unit": "XTrackPoint",
+  "decl": "TXTrackPoint.FFieldF8: Single;",
+  "why": "distance used for min/max alignment ({ F8 })"
+ },
+ {
+  "unit": "XTrackPoint",
+  "decl": "procedure TXTrackPoint.Sub_007D1D34(Index: Integer);",
+  "why": "set current point"
+ },
+ {
+  "unit": "XTrackPoint",
+  "decl": "procedure TXTrackPoint.Sub_007D5AC0;",
+  "why": "clear"
+ },
+ {
+  "unit": "XTrackPoint",
+  "decl": "function TXTrackPoint.Sub_007D1CF8: Boolean;",
+  "why": "end point test"
+ },
+ {
+  "unit": "XTrackPoint",
+  "decl": "function TXTrackPoint.Sub_007D1824: Boolean;",
+  "why": "end point test"
+ },
+ {
+  "unit": "XGameObjectsGrid",
+  "decl": "TXGameObjectsGrid.FField04: array of array of TXGameObject;",
+  "why": "cells (rows of columns) { 4 }"
+ },
+ {
+  "unit": "XGameObjectsGrid",
+  "decl": "TXGameObjectsGrid.FField0C: Integer;",
+  "why": "filled cells { C }"
+ },
+ {
+  "unit": "XGameObjectsGrid",
+  "decl": "TXGameObjectsGrid.FField10: Integer;",
+  "why": "columns { 10 }"
+ },
+ {
+  "unit": "XGameObjectsGrid",
+  "decl": "TXGameObjectsGrid.FField18: Integer;",
+  "why": "rows { 18 }"
+ },
+ {
+  "unit": "XGameObjectsGrid",
+  "decl": "TXGameObjectsGrid.FField1C: Byte;",
+  "why": "grid format { 1C }"
+ },
+ {
+  "unit": "XGameObjectsGrid",
+  "decl": "TXGameObjectsGrid.FField30: Integer;",
+  "why": "min grid columns { 30 }"
+ },
+ {
+  "unit": "XGameObjectsGrid",
+  "decl": "TXGameObjectsGrid.FField34: Integer;",
+  "why": "max grid columns { 34 }"
+ },
+ {
+  "unit": "XGameObjectsGrid",
+  "decl": "TXGameObjectsGrid.FField3A: Byte;",
+  "why": "defragmentation mode bits { 3A }"
+ },
+ {
+  "unit": "XGameObjectsGrid",
+  "decl": "function TXGameObjectsGrid.Sub_007C2050(Obj: TXGameObject; Index: Integer): Boolean;",
+  "why": "object in row"
+ },
+ {
+  "unit": "XGameObjectsGrid",
+  "decl": "function TXGameObjectsGrid.Sub_007C20F0(Obj: TXGameObject; Index: Integer): Boolean;",
+  "why": "object in column"
+ },
+ {
+  "unit": "XGameObjectsGrid",
+  "decl": "function TXGameObjectsGrid.Sub_007C126C(Row, Col: Integer): TXGameObject;",
+  "why": "cell"
+ },
+ {
+  "unit": "XGameObjectsGrid",
+  "decl": "function TXGameObjectsGrid.Sub_007C1290(Row, Col: Integer; RowNearest, ColNearest: Boolean): TXGameObject;",
+  "why": "nearest cell"
+ },
+ {
+  "unit": "XGameObjectsGrid",
+  "decl": "function TXGameObjectsGrid.Sub_007C2190(Obj: TXGameObject): TSmallPoint;",
+  "why": "cell of object (x = column, y = row)"
+ },
+ {
+  "unit": "XGameObject",
+  "decl": "procedure TXGameObject.Sub_007CE44C(const S: AnsiString);",
+  "why": "collided state name"
+ },
+ {
+  "unit": "XGameObject",
+  "decl": "procedure TXGameObject.Sub_007CE4CC(const S: AnsiString);",
+  "why": "uncollided state name"
+ },
+ {
+  "unit": "XGameObject",
+  "decl": "procedure TXGameObject.Sub_007CA4F8(Index: Integer);",
+  "why": "execute state by index"
+ },
+ {
+  "unit": "XGameObject",
+  "decl": "procedure TXGameObject.Sub_007CA374(Index: Integer; Delay: Single);",
+  "why": "delayed execute state"
+ },
+ {
+  "unit": "XGameObject",
+  "decl": "procedure TXGameObject.Sub_007CA2FC(const S: AnsiString);",
+  "why": "switch to state"
+ },
+ {
+  "unit": "XGameObject",
+  "decl": "procedure TXGameObject.Sub_007CA310(const S: AnsiString);",
+  "why": "execute state"
+ },
+ {
+  "unit": "XGameObject",
+  "decl": "function TXGameObject.Sub_007C32EC: TXStateMachine;",
+  "why": "variables"
+ },
+ {
+  "unit": "XManager",
+  "decl": "procedure TXPickedGameObjects.Sub_VMT04(Obj: TObject); virtual;",
+  "why": "virtual at VMT +$04 (add)"
+ },
+ {
+  "unit": "XManager",
+  "decl": "procedure TXPickedGameObjects.Sub_VMT08(Obj: TObject); virtual;",
+  "why": "virtual at VMT +$08 (remove)"
+ },
+ {
+  "unit": "XPlayer",
+  "decl": "TXPlayer.FGroups: TXGroups;",
+  "why": "groups collection (TCollection in the decl) { 30 }"
+ },
+ {
+  "unit": "XGroup",
+  "decl": "function TXGroups.Sub_007C00F0(Index: Integer): TXGroup;",
+  "why": "group by index"
+ },
+ {
+  "unit": "XGroup",
+  "decl": "TXGroup.Sub_007B2004 is called by 0x665ABC as (const AState: AnsiString; ADelay: Single) (EDX = state string, delay pushed); port/game/XGroup.pas declares (AIndex: Integer)",
+  "why": "signature mismatch to resolve"
+ },
+ {
+  "unit": "OSWPersistentClasses",
+  "decl": "TPersistentObjectList: Clear (the virtual at VMT +$48)",
+  "why": "GetGroupsListInArea"
+ }
+]

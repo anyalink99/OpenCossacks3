@@ -381,25 +381,25 @@ end;
 { $00846ECC }
 function VerticalAlignmentName(Mode: Byte): AnsiString;
 begin
-  Result := G008FACF4[Mode];
+  Result := cOSWVAlignNames[Mode];
 end;
 
 { $00846EEC }
 function Sub_00846EEC(const S: AnsiString): Byte;
 begin
-  Result := Sub_00895358(Slice(G008FACF4, 8), S, 0);
+  Result := Sub_00895358(cOSWVAlignNames, S, 0);
 end;
 
 { $00846F04 }
 function HorizontalAlignmentName(Mode: Byte): AnsiString;
 begin
-  Result := G008FACD4[Mode];
+  Result := cOSWHAlignNames[Mode];
 end;
 
 { $00846F24 }
 function Sub_00846F24(const S: AnsiString): Byte;
 begin
-  Result := Sub_00895358(Slice(G008FACD4, 8), S, 0);
+  Result := Sub_00895358(cOSWHAlignNames, S, 0);
 end;
 
 { $00846F3C }
@@ -411,7 +411,7 @@ end;
 { $00846F5C }
 function Sub_00846F5C(const S: AnsiString): Byte;
 begin
-  Result := Sub_00895358(Slice(G008F5E6C, 7), S, 1);
+  Result := Sub_00895358(G008F5E6C, S, 1);
 end;
 
 { $00846F74 }
@@ -603,7 +603,7 @@ end;
 { $008472AC }
 function Sub_008472AC(const S: AnsiString): Byte;
 begin
-  Result := Sub_00895358(Slice(G008FACA8, 3), S, 0);
+  Result := Sub_00895358(G008FACA8, S, 0);
 end;
 
 { $008472C4 }
@@ -615,13 +615,13 @@ end;
 { $008472E4 }
 function Sub_008472E4(const S: AnsiString): Byte;
 begin
-  Result := Sub_00895358(Slice(G008FACA4, 1), S, 0);
+  Result := Sub_00895358(G008FACA4, S, 0);
 end;
 
 { $008472FC }
 function Sub_008472FC(const S: AnsiString): Byte;
 begin
-  Result := Sub_00895358(Slice(G008FA820, 8), S, 0);
+  Result := Sub_00895358(G008FA820, S, 0);
 end;
 
 { $00847314: launch angle (degrees) to reach Last from First with the given speed; XMath gravity 0x008F5CC8 }

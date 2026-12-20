@@ -1,0 +1,37 @@
+[
+ {
+  "unit": "dsCommon",
+  "decl": "procedure TDSToken.Sub_00517300; virtual;",
+  "why": "TDSToken virtual slot 0 (Clear, 0x517300); overridden by TDSPasToken 0x518804"
+ },
+ {
+  "unit": "dsCommon",
+  "decl": "procedure TDSToken.Sub_0051732C(Source: TDSToken); virtual;",
+  "why": "TDSToken virtual slot 1 (Assign, 0x51732C); overridden by TDSPasToken 0x518810"
+ },
+ {
+  "unit": "dsCommon",
+  "decl": "procedure TDSTokenizer.Sub_00517E00; virtual;",
+  "why": "TDSTokenizer virtual slot 0 (create token objects, 0x517E00); overridden by TDSPasTokenizer 0x5190F0"
+ },
+ {
+  "unit": "dsCommon",
+  "decl": "procedure TDSTokenizer.Sub_00517458; virtual;",
+  "why": "TDSTokenizer virtual slot 1 (next token, 0x517458); overridden by TDSPasTokenizer 0x51881C"
+ },
+ {
+  "unit": "dsCommon",
+  "decl": "procedure TDSTokenizer.Sub_00517C98;",
+  "why": "advance (used after a matched keyword)"
+ },
+ {
+  "unit": "dsCommon",
+  "decl": "TDSToken/TDSTokenizer fields FKind, FText, FPrevToken, FToken, FNextToken accessible (public or protected)",
+  "why": "descendants in GameUnit177"
+ },
+ {
+  "unit": "dsUnit",
+  "decl": "TDSPasTokenizer and TDSPasToken (FOperator at +$20) are declared in GameUnit177 (their VMTs and methods are in its code range); FPasToken is at +$28, +$24/+$2C are the previous/next token objects",
+  "why": "note for the dsUnit needs on dsCommon"
+ }
+]

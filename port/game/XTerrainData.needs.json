@@ -1,0 +1,52 @@
+[
+ {
+  "unit": "OSWPersistentClasses",
+  "decl": "TPersistentObject: constructor Create; virtual; TPersistentObjectList: constructor Create; override; properties Count (FCount), List (FList: PPointerObjectList), OwnsItems (FOwnsItems, +$18, read/write); Sub_0089DD90(Item: TObject): Integer (Add); Sub_0089DE54(Index: Integer) (Delete); Sub_0089DF30(Index: Integer): TObject (Get); Sub_0089DF38(Item: TObject): Integer (IndexOf); Sub_0089E030(Index: Integer; Item: TObject) (Put)",
+  "why": "terrain set lists (own queue unit q3)"
+ },
+ {
+  "unit": "XTile",
+  "decl": "TXTileBlock public properties TileBlockName: String (+$18, read), LibMatIndex: Integer (+$08, read/write), AlphaLibMatIndex: Integer (+$04, read/write), TileScheme: TXTileScheme (+$0C, read; Ord 0 / 1); TXTileBlockLibrary: function Sub_005444F8(const Name: AnsiString): TXTileBlock (find by name)",
+  "why": "Sub_0082DB18 material compaction, terrain set loading"
+ },
+ {
+  "unit": "XCliff",
+  "decl": "type TXCliffBlockSet = class with property Loaded: Boolean (+$3B4), procedure Sub_0085014C (load), procedure SetMaterialLibrary(Value: TOSWMaterialLibrary) (0x85070C); TXCliffBlockSetLibrary: property NULLCliffBlockSet: TObject (+$24, read); function Sub_0085127C(const Name: AnsiString): TObject (find by name)",
+  "why": "terrain set cliff block sets"
+ },
+ {
+  "unit": "OSWTexture",
+  "decl": "TOSWLibMaterials: property Items[Index: Integer]: TOSWLibMaterial read (0x4F0BE4) write (0x4F0BDC); default; TOSWLibMaterial: property Name: String read FName write (0x4F0798 SetName); TOSWMaterialLibrary.Materials write = 0x4F0ED4 (assign)",
+  "why": "Sub_0082DB18"
+ },
+ {
+  "unit": "OSWVectorLists",
+  "decl": "TIntegerList: function Sub_004AA56C(Value: Integer): Integer (Add); function Sub_004AA618(Index: Integer): Integer (Get); property Count: Integer (TBaseList.FCount)",
+  "why": "Sub_0082DB18"
+ },
+ {
+  "unit": "OSWContext",
+  "decl": "TOSWContextHandle: constructor Create; property Handle: Integer read FHandle; procedure AllocateHandle (0x4C06C0); procedure DestroyHandle (0x4C0710)",
+  "why": "height texture (TOSWTextureHandle)"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "function Sub_004A6410(Base, Exponent: Single): Single (power); function Sub_004A2DB0(const V1, V2: TVector; T: Single): TVector (lerp); function Sub_004A257C(const V1, V2: TVector): TVector (subtract); function Sub_004A3740(const V1, V2: TVector): TVector (component product); procedure Sub_004A280C(var V: TVector; const V2: TVector; var F: Single) (V := V + V2 * F); function Sub_004A6DF0(const V, Min, Max: TVector): TVector (clamp); procedure Sub_004A328C(var V: TAffineVector) (normalize); function Sub_004A2A60(const V1, V2: TAffineVector): TAffineVector (cross); function Sub_004A67B8(X: Single): Single (ArcCos); function Sub_004A6520(R: Single): Single (RadToDeg)",
+  "why": "colour painter, slopes"
+ },
+ {
+  "unit": "XMath",
+  "decl": "function Sub_0050FBA0(Value, Min, Max: Integer): Boolean (in range); function Sub_0050FBE4(X, Y: Integer; A, B: Single): Single (X*X*A + Y*Y*B); function Sub_0050FC28(V: Byte): Byte (1 - V); function Sub_0050FDE0(A, B: LongWord): Boolean; function Sub_0050FE58(A, B: LongWord): LongWord; function Sub_0050FE94(A, B: LongWord): LongWord (4-byte corner flag masks)",
+  "why": "bounds, brushes, SplitCell"
+ },
+ {
+  "unit": "XTerrainDataLite",
+  "decl": "var G008F617C: Single (0x8F617C, the picked brush height shared with 0x59BB7E; data_owners lists the owner as a guess \"OSWGraph?\")",
+  "why": "Sub_0082F8D0"
+ },
+ {
+  "unit": "OSWScene",
+  "decl": "TOSWProxyObject.MasterObject (published, present in decl)",
+  "why": "Sub_00830754"
+ }
+]
