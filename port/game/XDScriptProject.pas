@@ -36,6 +36,7 @@ uses
   OSWOpenGL,
   OSWPersistentClasses,
   OSWScene,
+  OSWScreen,
   OSWSerializer,
   OSWTexture,
   OSWUtils,
@@ -2370,8 +2371,46 @@ end;
 
 { 0x6AEAC0 }
 function DScriptGetAvailableResolutionsToActiveParser(Widescreen: Boolean; MinWidth, MinHeight: Integer): Boolean; stdcall;
+const
+  { Extended constants of the original (0x6AED14 / 0x6AED2C / 0x6AED20) }
+  cRatio169: Extended = 16 / 9;
+  cRatio1610: Extended = 1.6;
+  cRatioEps: Extended = 0.01;
+var
+  I: Integer;
+  Node: TOSWParserStruct;
+  Accept: Boolean;
 begin
-  // PORT: body not translated yet (carrier pascal-game-template-bodies-236-20261123)
+  Result := False;
+  if Sub_00705944.F74 <> nil then
+  begin
+    Sub_00705944.F74.Sub_00895878;
+    Sub_0057A700;
+    for I := 1 to vNumberVideoModes - 1 do
+    begin
+      if (vVideoModes[I].ColorDepth <> 32) or (vVideoModes[I].Width < MinWidth) or
+        (vVideoModes[I].Height < MinHeight) then
+        Continue;
+      if Widescreen then
+        Accept := (cRatioEps >= Abs(vVideoModes[I].Width / vVideoModes[I].Height - cRatio169)) or
+          (cRatioEps >= Abs(vVideoModes[I].Width / vVideoModes[I].Height - cRatio1610))
+      else
+        Accept := not (cRatioEps > Abs(vVideoModes[I].Width / vVideoModes[I].Height - cRatio169)) and
+          not (cRatioEps > Abs(vVideoModes[I].Width / vVideoModes[I].Height - cRatio1610));
+      if not Accept then
+        Continue;
+      Node := Sub_00705944.F74.Sub_00895430('*');
+      Node.Sub_008970B0('index', I);
+      Node.Sub_008970B0('Width', vVideoModes[I].Width);
+      Node.Sub_008970B0('Height', vVideoModes[I].Height);
+      Node.Sub_008970B0('ColorDepth', vVideoModes[I].ColorDepth);
+      Node.Sub_008970B0('MaxFrequency', vVideoModes[I].MaxFrequency);
+      Node.Sub_008971C4('Description', vVideoModes[I].Description);
+      if (Screen.Width = vVideoModes[I].Width) and (Screen.Height = vVideoModes[I].Height) then
+        Node.Sub_00896E90('Default', True);
+    end;
+    Result := True;
+  end;
 end;
 
 { 0x6AEDC4 }
@@ -3199,8 +3238,56 @@ end;
 { 0x6AFEF4 }
 function DScriptGetMapMostFrequentTile(X,Y:Integer;
 Radius:Single):AnsiString; stdcall;
+var
+  Map: TXMap;
+  Terrain: TXTerrain;
+  Counts: array of Integer;
+  CX, CY, I, J, Best, TileIndex: Integer;
+  R2: Extended;
+  Tile: TTile;
 begin
-  // PORT: body not translated yet (carrier pascal-game-template-bodies-XDScriptProject-20261206)
+  if Sub_00705944.Project <> nil then
+  begin
+    Map := Sub_00705944.Project.Map;
+    if not (Sub_004A6B30(X, -Map.FWidth div 2, Map.FWidth div 2) and
+      Sub_004A6B30(Y, -Map.FHeight div 2, Map.FHeight div 2)) then
+    begin
+      Result := '';
+      Exit;
+    end;
+    SetLength(Counts, Map.FSeasonSet.GetDefaultSeason.Sub_0082E3DC);
+    for I := 0 to Map.FSeasonSet.GetDefaultSeason.Sub_0082E3DC - 1 do
+      Counts[I] := 0;
+    CX := X + Map.FWidth div 2;
+    CY := -Y + Map.FHeight div 2;
+    Terrain := TXTerrain(Map.GetTerrain);
+    for I := -Ceil(Radius) to Ceil(Radius) do
+      for J := -Ceil(Radius) to Ceil(Radius) do
+      begin
+        R2 := Radius;
+        R2 := R2 * R2;   { fld/fmul st(0): the square stays in extended precision }
+        if (I * I + J * J <= R2) and Sub_004A6B30(CX + I, 0, Terrain.FD4 - 1) and
+          Sub_004A6B30(CY + J, 0, Terrain.FD8 - 1) then
+        begin
+          Terrain.FC8.Sub_0082EC5C(CX + I, CY + J, Tile);
+          TileIndex := Tile.Types[0, 0];
+          if TileIndex < Length(Counts) then
+            Inc(Counts[TileIndex]);
+        end;
+      end;
+    Best := 0;
+    TileIndex := -1;
+    for I := 0 to Map.FSeasonSet.GetDefaultSeason.Sub_0082E3DC - 1 do
+      if Counts[I] > Best then
+      begin
+        Best := Counts[I];
+        TileIndex := I;
+      end;
+    Result := Map.FSeasonSet.GetDefaultSeason.Sub_0082E2F4(TileIndex).FTileBlockName;
+    Counts := nil;
+  end
+  else
+    Result := '';
 end;
 
 { 0x6B0268 }
@@ -3602,8 +3689,30 @@ end;
 
 { 0x6B22F0 }
 function DScriptGetPointDecalDistance(Handle:Integer;X,Z:Single):Single; stdcall;
+var
+  Decal: TXDecal;
+  First, Direction, Scaled, A, B, Point: TAffineVector;
+  Angle, Half: Single;
 begin
-  // PORT: body not translated yet (carrier pascal-script-services-91)
+  { the result stays undefined without a project or decal, as in the original }
+  if Sub_00705944.Project <> nil then
+  begin
+    Decal := DecalOf(Handle);
+    if Decal <> nil then
+    begin
+      First := Decal.Position.Sub_00890D28;
+      Angle := Sub_004A64E4(Decal.GetTexRollAngle);
+      Direction := Sub_004A3C30(Decal.Direction.Sub_00890D28, Angle);
+      Half := Decal.FScale[0] * Decal.FHeight / 2;
+      Scaled := Sub_004A368C(Direction, Half);
+      A := Sub_004A2338(First, Scaled);
+      Half := Decal.FScale[0] * Decal.FHeight / 2;
+      Scaled := Sub_004A368C(Direction, Half);
+      B := Sub_004A2504(First, Scaled);
+      Point := Sub_004A2144(X, 0, Z);
+      Result := Sub_004A5AD4(Point, A, B);
+    end;
+  end;
 end;
 
 { 0x6B23EC }
@@ -6689,11 +6798,8 @@ begin
  Sub_00705944.Project.NeededReload := True;
 end;
 
-{ 0x6B8E7C }
-// PORT: body missing: 0X6B8E7C (XDScriptProject.Finalization_006B8E7C, 46 bytes)
-
-{ 0x6B8EAC }
-// PORT: body missing: 0X6B8EAC (XDScriptProject.Initialization_006B8EAC, 8 bytes)
+{ 0x6B8E7C / 0x6B8EAC: the unit's initialization/finalization only decrement/increment the compiler's unit
+  init counter (0x904908); FPC manages unit initialization itself, so there is no code to translate. }
 
 { 0x69A70C }
 function RegisterUnit(AUnit: TDSUnit): Boolean;
