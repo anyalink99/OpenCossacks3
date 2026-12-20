@@ -104,8 +104,10 @@ The win32 build uses the same libraries as the original executable:
 - Windows system DLLs, imported statically: `kernel32`, `user32`, `gdi32`, `advapi32`, `shell32`, `ole32`,
   `oleaut32`, `comctl32`, `comdlg32`, `imm32`, `version`, `winmm`, `wininet`, `wsock32`, `PowrProf`, plus
   `opengl32`/`GLU32` and `d3d9`.
-- DLLs from the game folder, loaded at run time by name: `fmod`, `openal32`, `ogg`, `vorbis`, `vorbisfile`,
-  `vorbisenc`, `vcedit`, `steamapp`, `steamwrap`.
+- DLLs shipped in the game folder (Windows Steam depot, all 32-bit), loaded at run time by name: `openal32`,
+  `ogg`, `vorbis`, `vorbisfile`, `steamwrap`, which in turn uses `steam_api`.
+- Named in the executable but not shipped with the game, loaded only if present: `fmod`, `vorbisenc`, `vcedit`,
+  `steamapp`. The port keeps the same optional loading.
 - DLLs loaded optionally at run time: `ws2_32`, `psapi`, `shcore`, `uxtheme`, `mapi32`.
 
 The port links no other libraries. Delphi runtime parts (VCL, Tnt, FastMM) are replaced by FPC/LCL code compiled
