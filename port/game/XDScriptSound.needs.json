@@ -1,0 +1,5 @@
+[
+ {"unit": "XSoundLibrary", "decl": "TXSoundLibraryCollection: function Sub_00862030(const Name: AnsiString): TXSoundLibraryItem;", "why": "library item by name (0x862030), Resource.FSoundLibraryCollection"},
+ {"unit": "XSoundLibrary", "decl": "TXSoundLibrary: function Sub_00861964: Integer; function Sub_008618DC(Index: Integer): TOSWSoundSample;", "why": "sample count / sample by index (Samples.Count / Samples.Sub_00514CE0), SoundManagerPreload/UnloadLibrary"},
+ {"unit": "XSoundLibrary", "decl": "TXSoundLibraryItem: property SoundLibrary: TXSoundLibrary (public or published, as in port/decl)", "why": "item +$0C read directly"}
+]

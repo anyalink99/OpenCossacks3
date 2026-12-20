@@ -1,0 +1,3 @@
+[
+ {"unit": "XScenario", "decl": "TXActionCameraTrack.Sub_007A29C4: use `if Track.Sub_00597F88 = 0 then Track.Sub_00597F8C(1)`", "why": "0x7A2BCF tests the movement-mode byte for 0 and sets mode 1; TXCameraTrack.Sub_00597F88 returns Byte and Sub_00597F8C takes Byte (XDScriptCamera passes the mode value), so `not ...` / `(True)` do not compile"}
+]

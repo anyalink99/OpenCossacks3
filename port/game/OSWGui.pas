@@ -61,6 +61,7 @@ type
   TOSWBaseGui = class(TOSWBaseSceneObject)
   protected
     FWidth: Integer;                             { A0 }
+  public { XGuiComboBox sets the layout of its scroll bar child }
     FHeight: Integer;                            { A4 }
     FLogicWidth: Integer;                        { A8 }
     FLogicHeight: Integer;                       { AC }
@@ -73,6 +74,7 @@ type
     FNoZWrite: Boolean;                          { C4 }
     FAllowScroll: Boolean;                       { C5 }
     FNoScreenRect: Boolean;                      { C6 }
+  protected
     FBlinkTime: Single;                          { C8 }
     FBlinkCount: Integer;                        { CC }
     FBlinkInterval: Single;                      { D0 }
@@ -139,9 +141,10 @@ type
 
   { native VMT 0x867298, InstanceSize $188 }
   TOSWBaseGuiControl = class(TOSWBaseGui)
-  protected
+  public   { PORT: set by XGuiScroll }
     FOnMouseDown: TOSWGuiMouseAction;            { 118 }
     FOnMouseMove: TOSWGuiMouseMoveAction;        { 120 }
+  protected
     FOnMouseUp: TOSWGuiMouseAction;              { 128 }
     FOnMouseEnter: TNotifyEvent;                 { 130 }
     FOnMouseLeave: TNotifyEvent;                 { 138 }

@@ -358,21 +358,21 @@ end;
 { 0x006BB854 }
 function DScriptSndRemoveSound(emittertag: Integer; owner: Integer): Integer; stdcall;
 var
-  Owner: TOSWImmaterialSceneObject;
+  Obj: TOSWImmaterialSceneObject;
   B: TOSWBehaviour;
   I: Integer;
 begin
   { PORT: the original returns an uninitialised local; 0 here }
   Result := 0;
   if owner = 0 then Exit;
-  Owner := TOSWImmaterialSceneObject(PtrInt(owner));
-  for I := Owner.GetBehaviours.Count - 1 downto 0 do
+  Obj := TOSWImmaterialSceneObject(PtrInt(owner));
+  for I := Obj.GetBehaviours.Count - 1 downto 0 do
   begin
-    B := Owner.GetBehaviours.Sub_004CC8BC(I);
+    B := Obj.GetBehaviours.Sub_004CC8BC(I);
     { +$0C of the behaviour: the emitter tag (TOSWBSoundEmitter.FID) }
     if (B <> nil) and (TOSWBSoundEmitter(B).FID = emittertag) then
     begin
-      OSWCollection.Sub_004C4AB0(Owner.GetBehaviours, I);
+      OSWCollection.Sub_004C4AB0(Obj.GetBehaviours, I);
       B.Free;
       Break;
     end;

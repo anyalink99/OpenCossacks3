@@ -1,0 +1,5 @@
+[
+ {"unit": "XGuiScroll", "decl": "TXGuiScroll = class(TOSWImageGuiControl) with public FOnChange: TNotifyEvent {288}; function Sub_005A8C14: Single (position); procedure Sub_005A8C70(Value: Single) (set position)", "why": "list box scroll bar 0x5F4874 / 0x5F4A6C / 0x5F62C0; XGuiScroll is not ported yet (checked against a stub)"},
+ {"unit": "OSWGui", "decl": "TOSWBaseGui.FHeight..FNoScreenRect (+A4..+C6) made public (visibility only)", "why": "the list box sets the layout of its scroll bar child"},
+ {"unit": "XDScriptGui", "decl": "call OSWGui.Sub_00867DA4(L, 10) (a unit routine, not a method); TXGuiListBox.Sub_005F5EBC(Index, Tag: Integer) and Sub_005F5D90(Tag: Integer) take the tag as Integer", "why": "XDScriptGui.pas:3876 writes L.Sub_00867DA4(10)"}
+]

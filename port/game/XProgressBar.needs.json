@@ -1,0 +1,3 @@
+[
+ {"unit": "XRenderer", "decl": "FProgressBar: TXProgressBar; { 13C } property ProgressBar: TXProgressBar read FProgressBar; (and FField13C alias used by XProject)", "why": "XProject and XDScriptGui call TXProgressBar members (Sub_0076AF20, Sub_00769D0C, FField294, FFullScreen) on RenderTree.ProgressBar/FField13C; XRenderer types it TOSWBaseSceneObject"}
+]

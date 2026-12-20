@@ -134,6 +134,25 @@ type
     function Sub_0070AFA0(Index: Integer): TDSBaseObject;                       { f3: type Index of FB4 (nil if out of range) }
     function Sub_0070AFD8: Integer;                                             { f3: type count of FB4 (0 without FB4) }
     function Sub_0070D3C4(A, B: TDSTypeBase; SkipFields: Boolean): Boolean;     { f3: same type layout (recursive) }
+    function Sub_0070B20C(T: TDSTypeBase): TDSTypeBase;                          { innermost array element type }
+    function Sub_0070B220(T: TDSTypeBase; Data: Pointer; const Name: AnsiString; Owner: TObject;
+      UseCallback: Boolean): Integer;                                           { serialized size of a value }
+    procedure Sub_0070B3B4(Stream: TStream; T: TDSTypeBase; Data: Pointer; const Name: AnsiString;
+      Owner: TObject; UseCallback: Boolean);                                    { write a value }
+    procedure Sub_0070B52C(Stream: TStream; SrcType: TDSTypeBase; const Name: AnsiString; Owner: TObject;
+      UseCallback: Boolean);                                                    { skip a saved value }
+    procedure Sub_0070B54C(Stream: TStream; SrcType, T: TDSTypeBase; Data: Pointer; const Name: AnsiString;
+      Owner: TObject; UseCallback, Same: Boolean);                              { read (convert) a value }
+    function Sub_0070BD14(T: TDSTypeBase): TXSerialProcInfo;
+    function Sub_0070BD2C(const AName: AnsiString): TXSerialProcInfo;
+    function Sub_0070BD44(T: TDSTypeBase; UseCallback: Boolean; var Over: Boolean;
+      var Info: TXSerialProcInfo): Boolean;
+    function Sub_0070BD8C(const AName: AnsiString; UseCallback: Boolean; var Over: Boolean;
+      var Info: TXSerialProcInfo): Boolean;
+    procedure Sub_0070D704(T: TDSTypeBase; Data: Pointer);                       { run the constructors of a value }
+    procedure Sub_0070D8D4(T: TDSTypeBase; Data: Pointer);                       { run the destructors of a value }
+    procedure Sub_0070DA80(T: TDSTypeBase; var P: Pointer; Zero, Init: Boolean); { allocate a value }
+    procedure Sub_0070DAD0(T: TDSTypeBase; var P: Pointer; Final: Boolean);      { free a value }
     constructor Create(const AName: string; AFlags: TDSFlags; AOwner: TDSBaseObject); override; { 0x706550 }
     destructor Destroy; override;                                { 0x7066F8 }
     procedure Sub_00706880;                                      { register the script library }
@@ -2202,6 +2221,419 @@ end;
 function Sub_0070E9FC(Script: TXDMScript; const AName: AnsiString): TDSBaseObject;
 begin
   Result := Script.Sub_0070E9FC(AName);
+end;
+
+
+var
+  G008FA4F8: LongInt = 1;                        { 0x8FA4F8: mode passed to the unserialize proc (same layout) }
+  G008FA4FC: LongInt = 0;                        { 0x8FA4FC: (converted) }
+
+{ ------------------------------------------------------------------- script values: size / write / read (state saves) }
+
+function DataAt(Data: Pointer; Offset: Pointer): Pointer; inline;
+begin
+  Result := Pointer(PByte(Data) + PtrUInt(Offset));
+end;
+
+{ $0070B20C: innermost element type of a (nested) array type }
+function TXDMScript.Sub_0070B20C(T: TDSTypeBase): TDSTypeBase;
+var
+  E: TDSTypeBase;
+begin
+  E := TDSTypeArray(T).FElemType;
+  if E.FKind = 6 then
+    Result := Sub_0070B20C(E)
+  else
+    Result := E;
+end;
+
+{ $0070B220: serialized size of a script value }
+function TXDMScript.Sub_0070B220(T: TDSTypeBase; Data: Pointer; const Name: AnsiString; Owner: TObject;
+  UseCallback: Boolean): Integer;
+var
+  Count, I, Extra: Integer;
+  Info: TXSerialProcInfo;
+  Over: Boolean;
+  M: TDSBaseObject;
+begin
+  Result := 0;
+  case T.FKind of
+    1, 2, 3, 5:
+      Result := T.Sub_0051FBD0;
+    4:
+      Result := T.Sub_0051FBD0 + Length(PAnsiString(Data)^);
+    6:
+      case Sub_0070B20C(T).FKind of
+        1, 2, 3, 5:
+          Result := T.Sub_0051FBD0;
+        4, 7:
+          begin
+            Count := TDSTypeArray(T).FHigh - TDSTypeArray(T).FLow;
+            if Count >= 0 then
+              for I := 0 to Count do
+                Inc(Result, Sub_0070B220(TDSTypeArray(T).FElemType,
+                  Pointer(PByte(Data) + TDSTypeArray(T).FElemType.Sub_0051FBD0 * I), Name, Owner, True));
+          end;
+      end;
+    7:
+      begin
+        if UseCallback then
+          Info := Sub_0070BD14(T)
+        else
+          Info := nil;
+        if Info <> nil then
+        begin
+          Extra := Info.Sub_0070EC10(Data, @Name, Owner, T);
+          Over := Info.FOverride;
+        end
+        else
+        begin
+          Extra := 0;
+          Over := False;
+        end;
+        if not Over then
+          for I := 0 to TDSTypeCompileBase(T).Sub_0051F980 - 1 do
+          begin
+            M := TDSTypeCompileBase(T).Sub_0051F958(I);
+            Inc(Result, Sub_0070B220(TDSBaseDataObject(M).FDataType, DataAt(Data, M.FAddress), M.FName, Owner,
+              True));
+          end;
+        Inc(Result, Extra);
+      end;
+  end;
+end;
+
+{ $0070B3B4: write a script value }
+procedure TXDMScript.Sub_0070B3B4(Stream: TStream; T: TDSTypeBase; Data: Pointer; const Name: AnsiString;
+  Owner: TObject; UseCallback: Boolean);
+var
+  Count, I: Integer;
+  Info: TXSerialProcInfo;
+  Over: Boolean;
+  M: TDSBaseObject;
+begin
+  case T.FKind of
+    1, 2, 3, 5:
+      Stream.Write(Data^, T.Sub_0051FBD0);
+    4:
+      ValueReader.Sub_00846A88(Stream, PAnsiString(Data)^);
+    6:
+      case Sub_0070B20C(T).FKind of
+        1, 2, 3, 5:
+          Stream.Write(Data^, T.Sub_0051FBD0);
+        4, 7:
+          begin
+            Count := TDSTypeArray(T).FHigh - TDSTypeArray(T).FLow;
+            if Count >= 0 then
+              for I := 0 to Count do
+                Sub_0070B3B4(Stream, TDSTypeArray(T).FElemType,
+                  Pointer(PByte(Data) + TDSTypeArray(T).FElemType.Sub_0051FBD0 * I), Name, Owner, True);
+          end;
+      end;
+    7:
+      begin
+        Sub_0070BD44(T, UseCallback, Over, Info);
+        if not Over then
+          for I := 0 to TDSTypeCompileBase(T).Sub_0051F980 - 1 do
+          begin
+            M := TDSTypeCompileBase(T).Sub_0051F958(I);
+            Sub_0070B3B4(Stream, TDSBaseDataObject(M).FDataType, DataAt(Data, M.FAddress), M.FName, Owner, True);
+          end;
+        if Info <> nil then
+          Info.Sub_0070EB44(Stream, Data, @Name, Owner, T);
+      end;
+  end;
+end;
+
+{ $0070B52C: skip a saved value of type SrcType }
+procedure TXDMScript.Sub_0070B52C(Stream: TStream; SrcType: TDSTypeBase; const Name: AnsiString; Owner: TObject;
+  UseCallback: Boolean);
+begin
+  Sub_0070B54C(Stream, SrcType, nil, nil, Name, Owner, UseCallback, False);
+end;
+
+{ $0070B54C: read a script value saved with type SrcType (nil: same as T) into Data of type T; T = nil or
+  Data = nil skips it. Same: SrcType and T are known to have the same layout. }
+procedure TXDMScript.Sub_0070B54C(Stream: TStream; SrcType, T: TDSTypeBase; Data: Pointer; const Name: AnsiString;
+  Owner: TObject; UseCallback, Same: Boolean);
+var
+  S: AnsiString;
+  Count, I: Integer;
+  Info: TXSerialProcInfo;
+  Over, SameElem: Boolean;
+  M, N: TDSBaseObject;
+  E: TDSTypeBase;
+begin
+  if (SrcType = nil) and (T = nil) then
+    Exit;
+  if (T = nil) or (Data = nil) then
+  begin
+    { skip the value saved with SrcType }
+    case SrcType.FKind of
+      1, 2, 3, 5:
+        Stream.Seek(Int64(SrcType.Sub_0051FBD0), soCurrent);
+      4:
+        ValueReader.Sub_008469A8(Stream);
+      7:
+        begin
+          Sub_0070BD8C(SrcType.FName, UseCallback, Over, Info);
+          if not Over then
+            for I := 0 to TDSTypeCompileBase(SrcType).Sub_0051F980 - 1 do
+            begin
+              M := TDSTypeCompileBase(SrcType).Sub_0051F958(I);
+              Sub_0070B54C(Stream, TDSBaseDataObject(M).FDataType, nil, nil, M.FName, Owner, True, False);
+            end;
+          if Info <> nil then
+            Info.Sub_0070EC68(Stream, @Name, Owner, SrcType);
+        end;
+      6:
+        case Sub_0070B20C(SrcType).FKind of
+          1, 2, 3, 5:
+            Stream.Seek(Int64(SrcType.Sub_0051FBD0), soCurrent);
+          4, 7:
+            begin
+              Count := TDSTypeArray(SrcType).FHigh - TDSTypeArray(SrcType).FLow;
+              if Count >= 0 then
+                for I := 0 to Count do
+                  Sub_0070B54C(Stream, TDSTypeArray(SrcType).FElemType, nil, nil, Name, Owner, True, False);
+            end;
+        end;
+    end;
+    Exit;
+  end;
+  if (SrcType = nil) or Sub_0070D3C4(SrcType, T, Same) then
+  begin
+    { same layout: read by T }
+    case T.FKind of
+      1:
+        Stream.Seek(Int64(T.Sub_0051FBD0), soCurrent);
+      2, 3, 5:
+        Stream.Read(Data^, T.Sub_0051FBD0);
+      4:
+        begin
+          S := ValueReader.Sub_00846A44(Stream);
+          PAnsiString(Data)^ := S;
+        end;
+      7:
+        begin
+          Sub_0070BD8C(T.FName, UseCallback, Over, Info);
+          if not Over then
+            for I := 0 to TDSTypeCompileBase(T).Sub_0051F980 - 1 do
+            begin
+              M := TDSTypeCompileBase(T).Sub_0051F958(I);
+              Sub_0070B54C(Stream, nil, TDSBaseDataObject(M).FDataType, DataAt(Data, M.FAddress), M.FName, Owner,
+                True, True);
+            end;
+          if Info <> nil then
+            Info.Sub_0070EB94(Stream, Data, @Name, Owner, T, SrcType, @G008FA4F8);
+        end;
+      6:
+        case Sub_0070B20C(T).FKind of
+          1:
+            Stream.Seek(Int64(T.Sub_0051FBD0), soCurrent);
+          2, 3, 5:
+            Stream.Read(Data^, T.Sub_0051FBD0);
+          4, 7:
+            begin
+              Count := TDSTypeArray(T).FHigh - TDSTypeArray(T).FLow;
+              if Count >= 0 then
+                for I := 0 to Count do
+                begin
+                  E := TDSTypeArray(T).FElemType;
+                  Sub_0070B54C(Stream, nil, E, Pointer(PByte(Data) + E.Sub_0051FBD0 * I), Name, Owner, True, True);
+                end;
+            end;
+        end;
+    end;
+    Exit;
+  end;
+  { different layout: convert member by member }
+  if SrcType.FKind <> T.FKind then
+    Sub_0070B54C(Stream, SrcType, nil, nil, Name, Owner, UseCallback, False)
+  else if SrcType.FKind = 7 then
+  begin
+    Sub_0070BD8C(SrcType.FName, UseCallback, Over, Info);
+    if not Over then
+      for I := 0 to TDSTypeCompileBase(SrcType).Sub_0051F980 - 1 do
+      begin
+        M := TDSTypeCompileBase(SrcType).Sub_0051F958(I);
+        N := T.Sub_0051FCC8(M.FName);
+        if N <> nil then
+          Sub_0070B54C(Stream, TDSBaseDataObject(M).FDataType, TDSBaseDataObject(N).FDataType,
+            DataAt(Data, N.FAddress), N.FName, Owner, True, False)
+        else
+          Sub_0070B54C(Stream, TDSBaseDataObject(M).FDataType, nil, nil, M.FName, Owner, True, False);
+      end;
+    if Info <> nil then
+      Info.Sub_0070EB94(Stream, Data, @Name, Owner, T, SrcType, @G008FA4FC);
+  end
+  else if SrcType.FKind = 6 then
+  begin
+    if TDSTypeArray(SrcType).FElemType.FKind = TDSTypeArray(T).FElemType.FKind then
+    begin
+      SameElem := Sub_0070D3C4(TDSTypeArray(SrcType).FElemType, TDSTypeArray(T).FElemType, False);
+      Count := TDSTypeArray(SrcType).FHigh - TDSTypeArray(SrcType).FLow;
+      if Count >= 0 then
+        for I := 0 to Count do
+          if (TDSTypeArray(T).FLow <= I) and (TDSTypeArray(T).FHigh >= I) then
+          begin
+            E := TDSTypeArray(T).FElemType;
+            Sub_0070B54C(Stream, TDSTypeArray(SrcType).FElemType, E, Pointer(PByte(Data) + E.Sub_0051FBD0 * I),
+              Name, Owner, True, SameElem);
+          end
+          else
+            Sub_0070B54C(Stream, TDSTypeArray(SrcType).FElemType, nil, nil, Name, Owner, True, False);
+    end
+    else
+    begin
+      Count := TDSTypeArray(SrcType).FHigh - TDSTypeArray(SrcType).FLow;
+      if Count >= 0 then
+        for I := 0 to Count do
+          Sub_0070B54C(Stream, TDSTypeArray(SrcType).FElemType, nil, nil, Name, Owner, True, False);
+    end;
+  end
+  else
+    Sub_0070B54C(Stream, SrcType, nil, nil, Name, Owner, UseCallback, False);
+end;
+
+{ $0070BD14: serial procedures of a type }
+function TXDMScript.Sub_0070BD14(T: TDSTypeBase): TXSerialProcInfo;
+begin
+  if FB8 <> nil then
+    Result := FB8.Sub_0070EE48(T)
+  else
+    Result := nil;
+end;
+
+{ $0070BD2C: serial procedures by type name }
+function TXDMScript.Sub_0070BD2C(const AName: AnsiString): TXSerialProcInfo;
+begin
+  if FB8 <> nil then
+    Result := FB8.Sub_0070EE2C(AName)
+  else
+    Result := nil;
+end;
+
+{ $0070BD44 }
+function TXDMScript.Sub_0070BD44(T: TDSTypeBase; UseCallback: Boolean; var Over: Boolean;
+  var Info: TXSerialProcInfo): Boolean;
+begin
+  if UseCallback then
+    Info := Sub_0070BD14(T)
+  else
+    Info := nil;
+  if Info <> nil then
+    Over := Info.FOverride
+  else
+    Over := False;
+  Result := Info <> nil;
+end;
+
+{ $0070BD8C }
+function TXDMScript.Sub_0070BD8C(const AName: AnsiString; UseCallback: Boolean; var Over: Boolean;
+  var Info: TXSerialProcInfo): Boolean;
+begin
+  if UseCallback then
+    Info := Sub_0070BD2C(AName)
+  else
+    Info := nil;
+  if Info <> nil then
+    Over := Info.FOverride
+  else
+    Over := False;
+  Result := Info <> nil;
+end;
+
+{ $0070D704 / $0070D8D4: run the constructors / destructors of a script value (classes, arrays of classes) }
+procedure InitOrFinal(Script: TXDMScript; T: TDSTypeBase; Data: Pointer; Final: Boolean);
+var
+  F: TDSFunction;
+  Args: array of Pointer;
+  I, Count: Integer;
+  M: TDSBaseObject;
+  MT, E: TDSTypeBase;
+
+  function Proc(X: TDSTypeBase): TDSFunction;
+  begin
+    if Final then
+      Result := X.Sub_005202F8
+    else
+      Result := X.Sub_005202EC;
+  end;
+
+  procedure Recurse(X: TDSTypeBase; P: Pointer);
+  begin
+    if Final then
+      Script.Sub_0070D8D4(X, P)
+    else
+      Script.Sub_0070D704(X, P);
+  end;
+
+begin
+  if (Data = nil) or (T = nil) then
+    Exit;
+  F := Proc(T);
+  if (F <> nil) or dsBase.Sub_0051F2A8(T) then
+  begin
+    if (F <> nil) and (F.FAddress <> nil) then
+    begin
+      SetLength(Args, 1);
+      Args[0] := Data;
+      Sub_007059A8(F.FAddress, Args);
+    end;
+    if dsBase.Sub_0051F2A8(T) then
+      for I := 0 to TDSTypeCompileBase(T).Sub_0051F980 - 1 do
+      begin
+        M := TDSTypeCompileBase(T).Sub_0051F958(I);
+        MT := TDSBaseDataObject(M).FDataType;
+        if dsBase.Sub_0051F2A8(MT) or dsBase.Sub_0051F36C(MT) or (Proc(MT) <> nil) then
+          Recurse(MT, DataAt(Data, M.FAddress));
+      end;
+  end
+  else if dsBase.Sub_0051F36C(T) then
+  begin
+    E := T;
+    while dsBase.Sub_0051F36C(E) do
+      E := TDSTypeArray(E).FElemType;
+    if (Proc(E) <> nil) or dsBase.Sub_0051F2A8(E) then
+    begin
+      Count := T.Sub_0051FBD0 div E.Sub_0051FBD0;
+      for I := 0 to Count - 1 do
+        Recurse(E, Pointer(PByte(Data) + E.Sub_0051FBD0 * I));
+    end;
+  end;
+end;
+
+procedure TXDMScript.Sub_0070D704(T: TDSTypeBase; Data: Pointer);
+begin
+  InitOrFinal(Self, T, Data, False);
+end;
+
+procedure TXDMScript.Sub_0070D8D4(T: TDSTypeBase; Data: Pointer);
+begin
+  InitOrFinal(Self, T, Data, True);
+end;
+
+{ $0070DA80: allocate a script value }
+procedure TXDMScript.Sub_0070DA80(T: TDSTypeBase; var P: Pointer; Zero, Init: Boolean);
+begin
+  if T = nil then
+    Exit;
+  GetMem(P, T.Sub_0051FBD0);
+  if Zero then
+    FillChar(P^, T.Sub_0051FBD0, 0);
+  if Init then
+    Sub_0070D704(T, P);
+end;
+
+{ $0070DAD0: free a script value }
+procedure TXDMScript.Sub_0070DAD0(T: TDSTypeBase; var P: Pointer; Final: Boolean);
+begin
+  if Final then
+    Sub_0070D8D4(T, P);
+  if P <> nil then
+    FreeMem(P);
+  P := nil;
 end;
 
 

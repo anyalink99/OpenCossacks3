@@ -2071,7 +2071,7 @@ end;
 procedure TXStateMachineArgs.Sub_008661C8(Stream: TStream);
 var
   Data: Pointer;
-  ValueType: TDSBaseObject;
+  ValueType: TDSTypeBase;
   Count, Size, I: Integer;
   Info: TXArgInfo;
 begin
@@ -2158,7 +2158,7 @@ begin
           else
           begin
             Data := Sub_00866C44(Name, TypeName, Current.Sub_0051FBD0);
-            XDMScript.Sub_00705944.Sub_0070B54C(Stream, nil, Data, Name, FOwner, True, True);
+            XDMScript.Sub_00705944.Sub_0070B54C(Stream, nil, TDSTypeBase(Current), Data, Name, FOwner, True, True);
           end;
         end
         else
@@ -2196,7 +2196,7 @@ begin
               else
               begin
                 Data := Sub_00866C44(Entry.FKey, Entry.FTypeName, Current.Sub_0051FBD0);
-                XDMScript.Sub_00705944.Sub_0070B54C(Stream, nil, Data, Entry.FKey, FOwner, True, True);
+                XDMScript.Sub_00705944.Sub_0070B54C(Stream, nil, TDSTypeBase(Current), Data, Entry.FKey, FOwner, True, True);
               end;
             end
             else if SavedType.Sub_0051FBD0 <> TypeSize then
@@ -2207,12 +2207,12 @@ begin
             else if XDMScript.Sub_00705944.Sub_0070D3C4(TDSTypeBase(Current), TDSTypeBase(SavedType), False) then
             begin
               Data := Sub_00866C44(Entry.FKey, Entry.FTypeName, Current.Sub_0051FBD0);
-              XDMScript.Sub_00705944.Sub_0070B54C(Stream, nil, Data, Entry.FKey, FOwner, True, True);
+              XDMScript.Sub_00705944.Sub_0070B54C(Stream, nil, TDSTypeBase(Current), Data, Entry.FKey, FOwner, True, True);
             end
             else if TDSTypeBase(Current).FKind = TDSTypeBase(SavedType).FKind then
             begin
               Data := Sub_00866C44(Entry.FKey, Entry.FTypeName, Current.Sub_0051FBD0);
-              XDMScript.Sub_00705944.Sub_0070B54C(Stream, SavedType, Data, Entry.FKey, FOwner, True, False);
+              XDMScript.Sub_00705944.Sub_0070B54C(Stream, TDSTypeBase(SavedType), TDSTypeBase(Current), Data, Entry.FKey, FOwner, True, False);
             end
             else
             begin
@@ -2309,7 +2309,7 @@ begin
     if FValues.List^[I] <> nil then
     begin
       T := Sub_00866E6C(I);
-      XDMScript.Sub_00705944.Sub_0070D8D4(T, FValues.List^[I]);
+      XDMScript.Sub_00705944.Sub_0070D8D4(TDSTypeBase(T), FValues.List^[I]);
       FreeMem(FValues.List^[I]);
       FValues.List^[I] := nil;
     end;
@@ -2353,7 +2353,7 @@ begin
       GetMem(Result, D.FSize);
       FillChar(Result^, D.FSize, 0);
       T := XDMScript.Sub_00705944.Sub_007071F0(D.FTypeName, nil);
-      XDMScript.Sub_00705944.Sub_0070D704(T, Result);
+      XDMScript.Sub_00705944.Sub_0070D704(TDSTypeBase(T), Result);
       FValues.List^[Index] := Result;
     end;
   end;

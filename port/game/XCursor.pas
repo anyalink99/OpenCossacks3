@@ -416,12 +416,12 @@ begin
         from Item <> nil, so this only differs if SetVisible is overridden) }
       if FVisible and (Item.FMaterial <> nil) then
       begin
-        SetMaterial(Item.FMaterial.FMaterial);
-        SetWidth(Item.FCursorWidth);
-        SetHeight(Item.FCursorHeight);
+        Material := Item.FMaterial.FMaterial;
+        Width := Item.FCursorWidth;
+        Height := Item.FCursorHeight;
       end
       else
-        SetMaterial(nil);
+        Material := nil;
     end
     else
       SetVisible(False);

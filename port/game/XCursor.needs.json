@@ -1,0 +1,2 @@
+[{"unit": "OSWHUDObjects", "decl": "TOSWHUDSprite = class(TOSWSprite) (instance size 0x188); constructor Create(AOwner: TComponent); override;", "why": "TXCursorLayer derives from it (fields from 0x188)"},
+ {"unit": "XRenderer", "decl": "FCursorLayer: TXCursorLayer; { 120 }", "why": "XProject.GetCursorLayer returns it as TXCursorLayer (currently TOSWBaseSceneObject)"}]
