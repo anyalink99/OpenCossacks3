@@ -78,7 +78,7 @@ type
     function Sub_0052C4B0(Block, Dst, Src: TDSBaseObject): Boolean;          { shr }
     function Sub_0052C6C4(Block, Dst, Src: TDSBaseObject): Boolean;          { xor }
     function Sub_0052C76C(Sym: TDSBaseObject): Boolean;                     { add symbol label }
-    function Sub_0052C7C4(Lbl: TDSBaseObject): Boolean;                     { jmp }
+    function Sub_0052C7C4(Block, Lbl: TDSBaseObject): Boolean;              { jmp (Block unused) }
     function Sub_0052C838(Block, A, B: TDSBaseObject): Boolean;              { compare }
     function Sub_0052CC28(Block, A, B, Lbl: TDSBaseObject): Boolean;         { je }
     function Sub_0052CCF4(Block, A, B, Lbl: TDSBaseObject): Boolean;         { jl / jb }
@@ -1348,7 +1348,7 @@ begin
 end;
 
 { 0x52C7C4 }
-function TX64_Commands.Sub_0052C7C4(Lbl: TDSBaseObject): Boolean;
+function TX64_Commands.Sub_0052C7C4(Block, Lbl: TDSBaseObject): Boolean;
 var
   I: TX64Instruction;
 begin

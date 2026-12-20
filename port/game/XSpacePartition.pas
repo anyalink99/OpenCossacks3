@@ -52,7 +52,7 @@ type
   TXSpaceContactMarginTest = function(A, B: TXSpaceChild; Margin: Single): Boolean;
 
   TXSpaceChild = class(TObject)
-  private
+  public { private in the native class; the script API (XDScriptGameObject) reads these fields }
     FPartition: TXSpacePartition;                { 04 }
     FSectors: TPersistentObjectList;             { 08 }
     FSceneObject: TOSWBaseSceneObject;           { 0C }
@@ -63,7 +63,7 @@ type
     FField0155: Integer;                         { 1C top }
     FField0152: Integer;                         { 20 right }
     FField0153: Integer;                         { 24 bottom }
-  private
+  public
     FField0162: Boolean;                         { 28 enabled (contact tracking) }
     FContacts: TPersistentObjectList;            { 2C }
     FBoundingMode: Byte;                         { 30 0 box, 1 sphere }
@@ -203,7 +203,7 @@ type
   TXSpaceSectorGrid = array of TXSpaceSectorArray;
 
   TXSpacePartition = class(TOSWBaseSceneObject)
-  private
+  public { private in the native class; read by XDScriptGameObject }
     FProjector: TObject;                         { A0 (passed to XProject 0x716420) }
     FCountX: Integer;                            { A4 }
     FCountY: Integer;                            { A8 }
@@ -224,7 +224,7 @@ type
     FRangeBottom: Integer;                       { E4 }
   public { f2: read/written directly by XMiniMap (native field access) }
     FViewQuad: TXSpaceQuad;                      { E8 }
-  private
+  public { private in the native class; read by XDScriptGameObject }
     FGroundQuad: TXSpaceQuad;                    { 118 }
     FProgressMode: Byte;                         { 148 }
     FSectorCulling: Byte;                        { 149 }
@@ -246,7 +246,7 @@ type
     FGameObjects: TPersistentObjectList;         { 190 }
   public { f2: read by XPlayer }
     FAddedCount: Integer;                        { 194 }
-  private
+  public { private in the native class; read by XDScriptGameObject }
     FFreeSlot: Integer;                          { 198 }
     FReuseFreeSlot: Boolean;                     { 19C }
     FSortedPool: TObject;                        { 1A0 TXRenderPoolCollection }
@@ -411,6 +411,9 @@ var
   vXSPShaderItems: Integer = 0;       { 8FA70C }
   vXSPObjects: Integer = 0;           { 8FA710 }
   vXSPWaterReflectionCount: Integer = 0; { stands for the native global 0x8FAB8C (read through pointer 0x8FCBE4) }
+
+{ OSWGeometryBB.BBIntersectsRay 0x4C5798 (exported for XDScriptGameObject) }
+function Sub_004C5798(const BB: THmgBoundingBox; const Origin, Target: TAffineVector): Boolean;
 
 implementation
 
@@ -4708,6 +4711,12 @@ end;
 procedure TXSpacePartition.ClearFreeQueue;                                       { 828750 }
 begin
   FFreeQueue.Sub_0089DE2C;                                             { Clear (virtual +48) }
+end;
+
+
+function Sub_004C5798(const BB: THmgBoundingBox; const Origin, Target: TAffineVector): Boolean;
+begin
+  Result := BBIntersectsRay(TXSpaceCube(BB), Origin, Target);
 end;
 
 end.

@@ -21,7 +21,7 @@ type
   TXConditionMachineBehaviour = class;
 
   TXPoolBehaviour = class(TOSWBehaviour)
-  private
+  public { private in the native class; read by XDScriptGameObject }
     FTimeOut: Single;
     FPlayerRace: String;
     FPlayerName: String;
@@ -688,7 +688,7 @@ type
   end;
 
   TXProgressStateMachineBehaviour = class(TOSWBehaviour)
-  private
+  public { private in the native class; read by XDScriptGameObject }
     FStateMachine: TXStateMachine;               { 0C }
     FStateIndex: Integer;                        { 10 }
     FInterval: Integer;                          { 14 }
@@ -774,7 +774,7 @@ type
   end;
 
   TXTLFAnimationBehaviour = class(TOSWBehaviour)
-  private
+  public { private in the native class; read by XDScriptGameObject }
     FObjects: TPersistentObjectList;             { 0C }
     FMatrices: TMatrixList;                      { 10 }
     FTLFObject: TXGameObject;                    { 14 }
@@ -808,7 +808,7 @@ type
   end;
 
   TXTLFAnimationChildrenBehaviour = class(TOSWBehaviour)
-  private
+  public { private in the native class; read by XDScriptGameObject }
     FObjects: TPersistentObjectList;             { 0C }
     FMatrices: TMatrixList;                      { 10 }
     FTLFObject: TXGameObject;                    { 14 }

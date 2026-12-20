@@ -17,7 +17,7 @@ procedure Sub_00633498(Script: TDSUnit); inline;
 
 implementation
 
-uses OSWAnimatedSprite, OSWAtmosphere, OSWCadencer, OSWCollection, OSWFireFX, OSWFountainFX, OSWGeometry, OSWMisc, OSWParticleFX, OSWScene, OSWSerializer, OSWSpriteFX, OSWTexture, OSWThorFX, OSWTrail, ValueReader, XAnimation, XBehaviours, XCastleCollection, XCollisionMask, XDMScript, XDecal, XGameObject, XGroup, XLODProxyActor, XLightShader, XParticleFX, XPlayer, XProject, XProperty, XRecordManager, XSpacePartition, XStateMachine, XTracerFX, XTrackPoint, XTrackPointPreset, XWallConstructor, XWorld;
+uses OSWAnimatedSprite, OSWAtmosphere, XCollisionInertia, OSWBehaviours, OSWPersistentClasses, OSWVectorFileObjects, XBaseActor, XRace, XObjectCollection, XTile, XTerrain, XHeightField, XPath, XPicked, XManager, XResource, XRenderer, XLODActor, XStateMachineLibrary, OSWCadencer, OSWCollection, OSWFireFX, OSWFountainFX, OSWGeometry, OSWMisc, OSWParticleFX, OSWScene, OSWSerializer, OSWSpriteFX, OSWTexture, OSWThorFX, OSWTrail, ValueReader, XAnimation, XBehaviours, XCastleCollection, XCollisionMask, XDMScript, XDecal, XGameObject, XGroup, XLODProxyActor, XLightShader, XParticleFX, XPlayer, XProject, XProperty, XRecordManager, XSpacePartition, XStateMachine, XTracerFX, XTrackPoint, XTrackPointPreset, XWallConstructor, XWorld;
 
 { ---- helpers: the script handle of a game object is the object pointer, validated by TXDMScript ---- }
 
@@ -148,7 +148,7 @@ function GetGameObjectFrameAnimationNameByHandle(gohandle:Integer):AnsiString;st
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohandle);
+ Obj := ScriptGO(gohandle);
  if Obj<>nil then Result := Obj.Sub_007C7898 else Result := '';
 end;
 
@@ -156,14 +156,14 @@ end;
 function GetGameObjectMyFrameAnimationName():AnsiString;stdcall;
 begin
 
- if Sub_00705944.Sub_00705D48 then Result := Sub_00705944.Sub_00705D38.Sub_007C7898 else Result := '';
+ if Sub_00705944.Sub_00705D48 then Result := ScriptCurGO.Sub_007C7898 else Result := '';
 end;
 
 { $00645C10 }
 function GameObjectGetMyActorName():AnsiString;stdcall;
 begin
 
- if Sub_00705944.Sub_00705D48 then Result := Sub_00705944.Sub_00705D38.Sub_007C7458 else Result := '';
+ if Sub_00705944.Sub_00705D48 then Result := ScriptCurGO.Sub_007C7458 else Result := '';
 end;
 
 { $00645C44 }
@@ -171,7 +171,7 @@ function GameObjectGetActorNameByHandle(gohandle:Integer):AnsiString;stdcall;
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohandle);
+ Obj := ScriptGO(gohandle);
  if Obj<>nil then Result := Obj.Sub_007C7458 else Result := '';
 end;
 
@@ -179,7 +179,7 @@ end;
 procedure SetGameObjectMyActorName(const actorname:AnsiString);stdcall;
 begin
 
- if Sub_00705944.Sub_00705D48 then Sub_00705944.Sub_00705D38.Sub_007C7470(actorname);
+ if Sub_00705944.Sub_00705D48 then ScriptCurGO.Sub_007C7470(actorname);
 end;
 
 { $00645CA0 }
@@ -187,7 +187,7 @@ procedure SetGameObjectActorNameByHandle(gohandle:Integer;const actorname:AnsiSt
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohandle);
+ Obj := ScriptGO(gohandle);
  if Obj<>nil then Obj.Sub_007C7470(actorname);
 end;
 
@@ -195,7 +195,7 @@ end;
 function GetGameObjectMyCurrentFrame():Integer;stdcall;
 begin
 
- if Sub_00705944.Sub_00705D48 then Result := Sub_007C772C(Sub_00705944.Sub_00705D38) else Result := 0;
+ if Sub_00705944.Sub_00705D48 then Result := Sub_007C772C(ScriptCurGO) else Result := 0;
 end;
 
 { $00645CE4 }
@@ -203,7 +203,7 @@ function GetGameObjectCurrentFrameByHandle(gohandle:Integer):Integer;stdcall;
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohandle);
+ Obj := ScriptGO(gohandle);
  if Obj<>nil then Result := Sub_007C772C(Obj) else Result := 0;
 end;
 
@@ -243,7 +243,7 @@ var
 begin
  Value0 := Sub_00705944.Sub_00705D48;
  if not (Value0) then goto Missing;
- Result := Sub_00846E1C(Sub_007C7784(Sub_00705944.Sub_00705D38));
+ Result := Sub_00846E1C(Sub_007C7784(ScriptCurGO));
  goto Branch1;
  Missing:
  Result := Sub_00846E1C(0);
@@ -258,7 +258,7 @@ label
 var
   Owner0: TXGameObject;
 begin
- Owner0 := Sub_00705944.Sub_00706090(gohandle);
+ Owner0 := ScriptGO(gohandle);
  if Owner0=nil then goto Missing;
  Result := Sub_00846E1C(Sub_007C7784(Owner0));
  goto Branch1;
@@ -277,7 +277,7 @@ var
 begin
  Value0 := Sub_00705944.Sub_00705D48;
  if not (Value0) then goto Missing;
- Sub_00705944.Sub_00705D38.Sub_007C7794(Sub_00846E3C(animationmode));
+ ScriptCurGO.Sub_007C7794(Sub_00846E3C(animationmode));
  Missing:
  ;
 end;
@@ -287,7 +287,7 @@ procedure SetGameObjectAnimationModeByHandle(gohandle:Integer;const animationmod
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohandle);
+ Obj := ScriptGO(gohandle);
  if Obj<>nil then Obj.Sub_007C7794(Sub_00846E3C(animationmode));
 end;
 
@@ -296,7 +296,7 @@ function GetGameObjectAnimationModeIntByHandle(Handle:Integer):Integer;
 stdcall;
 var
   Obj: TXGameObject;
-begin Obj := Sub_00705944.Sub_00706090(Handle);
+begin Obj := ScriptGO(Handle);
 if Obj<>nil then Result := Sub_007C7784(Obj) and $7F else Result := 0;
 end;
 
@@ -305,7 +305,7 @@ procedure SetGameObjectAnimationModeIntByHandle(hnd:Integer;mode:Integer);stdcal
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(hnd);
+ Obj := ScriptGO(hnd);
  if Obj<>nil then Obj.Sub_007C7794(Byte(mode));
 end;
 
@@ -318,9 +318,9 @@ var
 begin
 
  if not (Sub_00705944.Sub_00705D48) then goto Missing;
- Target0 := Sub_00568C70(Sub_00705944.Sub_00705D38.Actor);
+ Target0 := Sub_00568C70(ScriptCurGO.Actor);
  if not (Target0<>nil) then goto Missing;
- Result := Sub_00705944.Sub_00705D38.Sub_007C7CA4;
+ Result := ScriptCurGO.Sub_007C7CA4;
  Exit;
 Missing: Result := '';
 end;
@@ -333,7 +333,7 @@ var
   Obj: TXGameObject;
   Target1: TOSWMaterialLibrary;
 begin
- Obj := Sub_00705944.Sub_00706090(gohandle);
+ Obj := ScriptGO(gohandle);
  if not (Obj<>nil) then goto Missing;
  Target1 := Sub_00568C70(Obj.Actor);
  if not (Target1<>nil) then goto Missing;
@@ -348,7 +348,7 @@ var
   Target0: TOSWMaterialLibrary;
 begin
 
- if Sub_00705944.Sub_00705D48 then begin Target0 := Sub_00568C70(Sub_00705944.Sub_00705D38.Actor);if Target0<>nil then begin Sub_00705944.Sub_00705D38.Sub_007C7CBC(materialname); end; end;
+ if Sub_00705944.Sub_00705D48 then begin Target0 := Sub_00568C70(ScriptCurGO.Actor);if Target0<>nil then begin ScriptCurGO.Sub_007C7CBC(materialname); end; end;
 end;
 
 { $00645FB4 }
@@ -357,7 +357,7 @@ var
   Obj: TXGameObject;
   Target1: TOSWMaterialLibrary;
 begin
- Obj := Sub_00705944.Sub_00706090(gohandle);
+ Obj := ScriptGO(gohandle);
  if Obj<>nil then begin Target1 := Sub_00568C70(Obj.Actor);if Target1<>nil then begin Obj.Sub_007C7CBC(materialname); end; end;
 end;
 
@@ -365,7 +365,7 @@ end;
 function GetGameObjectMyAnimationCycleName():AnsiString;stdcall;
 begin
 
- if Sub_00705944.Sub_00705D48 then Result := Sub_00705944.Sub_00705D38.AnimationController.Sub_0086EE40 else Result := '';
+ if Sub_00705944.Sub_00705D48 then Result := ScriptCurGO.AnimationController.Sub_0086EE40 else Result := '';
 end;
 
 { $00646028 }
@@ -373,7 +373,7 @@ function GetGameObjectAnimationCycleNameByHandle(gohandle:Integer):AnsiString;st
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohandle);
+ Obj := ScriptGO(gohandle);
  if Obj<>nil then Result := Obj.AnimationController.Sub_0086EE40 else Result := '';
 end;
 
@@ -381,7 +381,7 @@ end;
 function GetGameObjectMyAnimationControlerEnabled():Boolean;stdcall;
 begin
 
- if Sub_00705944.Sub_00705D48 then Result := Sub_00705944.Sub_00705D38.AnimationController.Sub_0086EE24 else Result := False;
+ if Sub_00705944.Sub_00705D48 then Result := ScriptCurGO.AnimationController.Sub_0086EE24 else Result := False;
 end;
 
 { $00646088 }
@@ -389,7 +389,7 @@ function GetGameObjectAnimationControlerEnabledByHandle(gohandle:Integer):Boolea
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohandle);
+ Obj := ScriptGO(gohandle);
  if Obj<>nil then Result := Obj.AnimationController.Sub_0086EE24 else Result := False;
 end;
 
@@ -397,7 +397,7 @@ end;
 procedure SetGameObjectMyAnimationControlerEnabled(enabled:Boolean);stdcall;
 begin
 
- if Sub_00705944.Sub_00705D48 then Sub_00705944.Sub_00705D38.AnimationController.Sub_0086EE2C(enabled);
+ if Sub_00705944.Sub_00705D48 then ScriptCurGO.AnimationController.Sub_0086EE2C(enabled);
 end;
 
 { $006460E0 }
@@ -405,7 +405,7 @@ procedure SetGameObjectAnimationControlerEnabledByHandle(gohandle:Integer;enable
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohandle);
+ Obj := ScriptGO(gohandle);
  if Obj<>nil then Obj.AnimationController.Sub_0086EE2C(enabled);
 end;
 
@@ -413,28 +413,28 @@ end;
 function GetGameObjectMyPlayerName():AnsiString;stdcall;
 begin
 
- if Sub_00705944.Sub_00705D48 then Result := Sub_00705944.Sub_00705D38.Sub_007C7E58 else Result := '';
+ if Sub_00705944.Sub_00705D48 then Result := ScriptCurGO.Sub_007C7E58 else Result := '';
 end;
 
 { $0064613C }
 function GetGameObjectMyCustomName():AnsiString;stdcall;
 begin
 
- if Sub_00705944.Sub_00705D48 then Result := Sub_00705944.Sub_00705D38.Sub_007C7D48 else Result := '';
+ if Sub_00705944.Sub_00705D48 then Result := ScriptCurGO.Sub_007C7D48 else Result := '';
 end;
 
 { $00646170 }
 function GetGameObjectMyHandle():Integer;stdcall;
 begin
 
- if Sub_00705944.Sub_00705D48 then Result := Sub_00705944.Sub_00705D38 else Result := 0;
+ if Sub_00705944.Sub_00705D48 then Result := Integer(PtrInt(ScriptCurGO)) else Result := 0;
 end;
 
 { $0064618C }
 function GetGameObjectMyStateMachineActive():Boolean;stdcall;
 begin
 
- if Sub_00705944.Sub_00705D48 then Result := Sub_007C3328(Sub_00705944.Sub_00705D38) else Result := False;
+ if Sub_00705944.Sub_00705D48 then Result := Sub_007C3328(ScriptCurGO) else Result := False;
 end;
 
 { $006461B0 }
@@ -442,7 +442,7 @@ function GetGameObjectStateMachineActiveByHandle(gohandle:Integer):Boolean;stdca
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohandle);
+ Obj := ScriptGO(gohandle);
  if Obj<>nil then Result := Sub_007C3328(Obj) else Result := False;
 end;
 
@@ -450,7 +450,7 @@ end;
 procedure SetGameObjectMyStateMachineActive(active:Boolean);stdcall;
 begin
 
- if Sub_00705944.Sub_00705D48 then Sub_00705944.Sub_00705D38.Sub_007C3338(active);
+ if Sub_00705944.Sub_00705D48 then ScriptCurGO.Sub_007C3338(active);
 end;
 
 { $006461FC }
@@ -458,7 +458,7 @@ procedure SetGameObjectStateMachineActiveByHandle(gohandle:Integer;active:Boolea
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohandle);
+ Obj := ScriptGO(gohandle);
  if Obj<>nil then Obj.Sub_007C3338(active);
 end;
 
@@ -471,7 +471,7 @@ var
 begin
  Value0 := Sub_00705944.Sub_00705D48;
  if not (Value0) then goto Missing;
- Result := Sub_0084707C(Sub_00705944.Sub_00705D38.Field0495.Sub_007D1CF8);
+ Result := Sub_0084707C(TXTrackPoint(ScriptCurGO.FField0495).MovementMode);
  goto Branch1;
  Missing:
  Result := Sub_0084707C(0);
@@ -486,9 +486,9 @@ label
 var
   Owner0: TXGameObject;
 begin
- Owner0 := Sub_00705944.Sub_00706090(gohandle);
+ Owner0 := ScriptGO(gohandle);
  if Owner0=nil then goto Missing;
- Result := Sub_0084707C(Owner0.Field0495.Sub_007D1CF8);
+ Result := Sub_0084707C(TXTrackPoint(Owner0.FField0495).MovementMode);
  goto Branch1;
  Missing:
  Result := Sub_0084707C(0);
@@ -499,7 +499,7 @@ end;
 { $006462A0 }
 function GetGameObjectMyTrackPointMovementModeInt:Integer;
 stdcall;
-begin if Sub_00705944.Sub_00705D48 then Result := Sub_00705944.Sub_00705D38.Field0495.Sub_007D1CF8 and $7F else Result := 0;
+begin if Sub_00705944.Sub_00705D48 then Result := TXTrackPoint(ScriptCurGO.FField0495).MovementMode and $7F else Result := 0;
 end;
 
 { $006462CC }
@@ -507,8 +507,8 @@ function GetGameObjectTrackPointMovementModeIntByHandle(Handle:Integer):Integer;
 stdcall;
 var
   Obj: TXGameObject;
-begin Obj := Sub_00705944.Sub_00706090(Handle);
-if Obj<>nil then Result := Obj.Field0495.Sub_007D1CF8 and $7F else Result := 0;
+begin Obj := ScriptGO(Handle);
+if Obj<>nil then Result := TXTrackPoint(Obj.FField0495).MovementMode and $7F else Result := 0;
 end;
 
 { $006462FC }
@@ -520,7 +520,7 @@ var
 begin
  Value0 := Sub_00705944.Sub_00705D48;
  if not (Value0) then goto Missing;
- Sub_00705944.Sub_00705D38.Field0495.Sub_007D1AA0(Sub_0084709C(movementmode));
+ TXTrackPoint(ScriptCurGO.FField0495).Sub_007D1AA0(Sub_0084709C(movementmode));
  Missing:
  ;
 end;
@@ -530,15 +530,15 @@ procedure SetGameObjectTrackPointMovementModeByHandle(gohandle:Integer;const mov
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohandle);
- if Obj<>nil then Obj.Field0495.Sub_007D1AA0(Sub_0084709C(movementmode));
+ Obj := ScriptGO(gohandle);
+ if Obj<>nil then TXTrackPoint(Obj.FField0495).Sub_007D1AA0(Sub_0084709C(movementmode));
 end;
 
 { $00646364 }
 function GetGameObjectMyTrackPointCurrentPointIndex():Integer;stdcall;
 begin
 
- if Sub_00705944.Sub_00705D48 then Result := Sub_00705944.Sub_00705D38.Field0495.F44 else Result := 0;
+ if Sub_00705944.Sub_00705D48 then Result := TXTrackPoint(ScriptCurGO.FField0495).F44 else Result := 0;
 end;
 
 { $0064638C }
@@ -546,15 +546,15 @@ function GetGameObjectTrackPointCurrentPointIndexByHandle(gohandle:Integer):Inte
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohandle);
- if Obj<>nil then Result := Obj.Field0495.F44 else Result := 0;
+ Obj := ScriptGO(gohandle);
+ if Obj<>nil then Result := TXTrackPoint(Obj.FField0495).F44 else Result := 0;
 end;
 
 { $006463B4 }
 procedure SetGameObjectMyTrackPointCurrentPointIndex(currentpointindex:Integer);stdcall;
 begin
 
- if Sub_00705944.Sub_00705D48 then Sub_00705944.Sub_00705D38.Field0495.Sub_007D1D34(currentpointindex);
+ if Sub_00705944.Sub_00705D48 then TXTrackPoint(ScriptCurGO.FField0495).Sub_007D1D34(currentpointindex);
 end;
 
 { $006463E4 }
@@ -562,15 +562,15 @@ procedure SetGameObjectTrackPointCurrentPointIndexByHandle(gohandle:Integer;curr
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohandle);
- if Obj<>nil then Obj.Field0495.Sub_007D1D34(currentpointindex);
+ Obj := ScriptGO(gohandle);
+ if Obj<>nil then TXTrackPoint(Obj.FField0495).Sub_007D1D34(currentpointindex);
 end;
 
 { $0064640C }
 function GetGameObjectMyTrackPointAnimationNameMove():AnsiString;stdcall;
 begin
 
- if Sub_00705944.Sub_00705D48 then Result := Sub_00705944.Sub_00705D38.Field0495.F4C else Result := '';
+ if Sub_00705944.Sub_00705D48 then Result := TXTrackPoint(ScriptCurGO.FField0495).F4C else Result := '';
 end;
 
 { $0064644C }
@@ -578,15 +578,15 @@ function GetGameObjectTrackPointAnimationNameMoveByHandle(gohandle:Integer):Ansi
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohandle);
- if Obj<>nil then Result := Obj.Field0495.F4C else Result := '';
+ Obj := ScriptGO(gohandle);
+ if Obj<>nil then Result := TXTrackPoint(Obj.FField0495).F4C else Result := '';
 end;
 
 { $00646488 }
 procedure SetGameObjectMyTrackPointAnimationNames(const animationnamemove:AnsiString;const animationnamestand:AnsiString);stdcall;
 begin
 
- if Sub_00705944.Sub_00705D48 then begin Sub_00705944.Sub_00705D38.Field0495.F4C:=animationnamemove;Sub_00705944.Sub_00705D38.Field0495.F50:=animationnamestand; end;
+ if Sub_00705944.Sub_00705D48 then begin TXTrackPoint(ScriptCurGO.FField0495).F4C:=animationnamemove;TXTrackPoint(ScriptCurGO.FField0495).F50:=animationnamestand; end;
 end;
 
 { $006464D4 }
@@ -594,15 +594,15 @@ procedure SetGameObjectTrackPointAnimationNamesByHandle(gohandle:Integer;const a
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohandle);
- if Obj<>nil then begin Obj.Field0495.F4C:=animationnamemove;Obj.Field0495.F50:=animationnamestand; end;
+ Obj := ScriptGO(gohandle);
+ if Obj<>nil then begin TXTrackPoint(Obj.FField0495).F4C:=animationnamemove;TXTrackPoint(Obj.FField0495).F50:=animationnamestand; end;
 end;
 
 { $00646514 }
 function GetGameObjectMyTrackPointAnimationNameStand():AnsiString;stdcall;
 begin
 
- if Sub_00705944.Sub_00705D48 then Result := Sub_00705944.Sub_00705D38.Field0495.F50 else Result := '';
+ if Sub_00705944.Sub_00705D48 then Result := TXTrackPoint(ScriptCurGO.FField0495).F50 else Result := '';
 end;
 
 { $00646554 }
@@ -610,8 +610,8 @@ function GetGameObjectTrackPointAnimationNameStandByHandle(gohandle:Integer):Ans
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohandle);
- if Obj<>nil then Result := Obj.Field0495.F50 else Result := '';
+ Obj := ScriptGO(gohandle);
+ if Obj<>nil then Result := TXTrackPoint(Obj.FField0495).F50 else Result := '';
 end;
 
 { $00646590 }
@@ -623,7 +623,7 @@ var
 begin
  Value0 := Sub_00705944.Sub_00705D48;
  if not (Value0) then goto Missing;
- Result := ((Sub_00705944.Sub_00705D38.Field0495.F49 and 1)<>0);
+ Result := (e0 in TXTrackPoint(ScriptCurGO.FField0495).F49);
  Exit;
  Missing:
  Result := False;
@@ -638,9 +638,9 @@ var
   Value0: TXGameObject;
   Selected1: Boolean;
 begin
- Value0 := Sub_00705944.Sub_00706090(gohandle);
+ Value0 := ScriptGO(gohandle);
  if (Value0=nil) then goto Missing;
- Selected1 := ((Value0.Field0495.F49 and 1)<>0);
+ Selected1 := (e0 in TXTrackPoint(Value0.FField0495).F49);
  Result := Selected1;
  goto Branch1;
  Missing:
@@ -655,8 +655,8 @@ procedure SetGameObjectMyTrackPointUseAnimationCycles(Value:Boolean);
 stdcall;
 var
   Obj: TXGameObject;
-begin if Sub_00705944.Sub_00705D48 then begin Obj := Sub_00705944.Sub_00705D38;
-if Value then Obj.Field0495.F49:=Obj.Field0495.F49+[tf0]else Obj.Field0495.F49:=Obj.Field0495.F49-[tf0];
+begin if Sub_00705944.Sub_00705D48 then begin Obj := ScriptCurGO;
+if Value then TXTrackPoint(Obj.FField0495).F49:=TXTrackPoint(Obj.FField0495).F49+[e0]else TXTrackPoint(Obj.FField0495).F49:=TXTrackPoint(Obj.FField0495).F49-[e0];
 end;
 end;
 
@@ -666,8 +666,8 @@ Value:Boolean);
 stdcall;
 var
   Obj: TXGameObject;
-begin Obj := Sub_00705944.Sub_00706090(Handle);
-if Obj<>nil then begin if Value then Obj.Field0495.F49:=Obj.Field0495.F49+[tf0]else Obj.Field0495.F49:=Obj.Field0495.F49-[tf0];
+begin Obj := ScriptGO(Handle);
+if Obj<>nil then begin if Value then TXTrackPoint(Obj.FField0495).F49:=TXTrackPoint(Obj.FField0495).F49+[e0]else TXTrackPoint(Obj.FField0495).F49:=TXTrackPoint(Obj.FField0495).F49-[e0];
 end;
 end;
 
@@ -675,7 +675,7 @@ end;
 function GetGameObjectMyTrackPointStartPointIndex():Integer;stdcall;
 begin
 
- if Sub_00705944.Sub_00705D48 then Result := Sub_007D1E28(Sub_00705944.Sub_00705D38.Field0495) else Result := 0;
+ if Sub_00705944.Sub_00705D48 then Result := TXTrackPoint(ScriptCurGO.FField0495).Sub_007D1E28 else Result := 0;
 end;
 
 { $006466B8 }
@@ -683,15 +683,15 @@ function GetGameObjectTrackPointStartPointIndexByHandle(gohandle:Integer):Intege
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohandle);
- if Obj<>nil then Result := Sub_007D1E28(Obj.Field0495) else Result := 0;
+ Obj := ScriptGO(gohandle);
+ if Obj<>nil then Result := TXTrackPoint(Obj.FField0495).Sub_007D1E28 else Result := 0;
 end;
 
 { $006466E0 }
 function GetGameObjectMyTrackPointEndPointIndex():Integer;stdcall;
 begin
 
- if Sub_00705944.Sub_00705D48 then Result := Sub_00705944.Sub_00705D38.Field0495.Sub_007D1E2C else Result := 0;
+ if Sub_00705944.Sub_00705D48 then Result := TXTrackPoint(ScriptCurGO.FField0495).Sub_007D1E2C else Result := 0;
 end;
 
 { $00646708 }
@@ -699,8 +699,8 @@ function GetGameObjectTrackPointEndPointIndexByHandle(gohandle:Integer):Integer;
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohandle);
- if Obj<>nil then Result := Obj.Field0495.Sub_007D1E2C else Result := 0;
+ Obj := ScriptGO(gohandle);
+ if Obj<>nil then Result := TXTrackPoint(Obj.FField0495).Sub_007D1E2C else Result := 0;
 end;
 
 { $00646730 }
@@ -709,8 +709,8 @@ Value:Boolean);
 stdcall;
 var
   Obj: TXGameObject;
-begin Obj := Sub_00705944.Sub_00706090(Handle);
-if Obj<>nil then begin if Value then Obj.Field0495.F49:=Obj.Field0495.F49-[tf2]else Obj.Field0495.F49:=Obj.Field0495.F49+[tf2];
+begin Obj := ScriptGO(Handle);
+if Obj<>nil then begin if Value then TXTrackPoint(Obj.FField0495).F49:=TXTrackPoint(Obj.FField0495).F49-[e2]else TXTrackPoint(Obj.FField0495).F49:=TXTrackPoint(Obj.FField0495).F49+[e2];
 end;
 end;
 
@@ -719,8 +719,8 @@ function GetGameObjectTrackPointRaycastArrow(Handle:Integer):Boolean;
 stdcall;
 var
   Obj: TXGameObject;
-begin Obj := Sub_00705944.Sub_00706090(Handle);
-if Obj<>nil then Result := not(tf2 in Obj.Field0495.F49)else Result := True;
+begin Obj := ScriptGO(Handle);
+if Obj<>nil then Result := not(e2 in TXTrackPoint(Obj.FField0495).F49)else Result := True;
 end;
 
 { $006467AC }
@@ -732,10 +732,10 @@ var
 begin
  Value0 := Sub_00705944.Sub_00705D48;
  if not (Value0) then goto Branch1;
- if (Sub_00705944.Sub_00705D38.Group=0) then goto Missing;
- Sub_00705944.Sub_00705D38.Group.Sub_007BFE68(Sub_00705944.Sub_00705D38);
+ if (ScriptCurGO.Group=nil) then goto Missing;
+ TXGroup(ScriptCurGO.Group).Sub_007BFE68(ScriptCurGO);
  Missing:
- Sub_00705944.Sub_00705D38.Field0495.Sub_007D5AC0;
+ TXTrackPoint(ScriptCurGO.FField0495).Sub_007D5AC0;
  Branch1:
  ;
 end;
@@ -745,15 +745,15 @@ procedure GameObjectTrackPointClearByHandle(gohandle:Integer);stdcall;
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohandle);
- if Obj<>nil then Obj.Field0495.Sub_007D5AC0;
+ Obj := ScriptGO(gohandle);
+ if Obj<>nil then TXTrackPoint(Obj.FField0495).Sub_007D5AC0;
 end;
 
 { $00646828 }
 procedure GameObjectMyTrackPointAdd(X,Y,Z:Single);
 stdcall;
-begin if Sub_00705944.Sub_00705D48 then begin Sub_007D5A40(Sub_00705944.Sub_00705D38.Field0495, Sub_004A2144(X, Y, Z));
-Sub_00705944.Sub_00705D38.Field0495.Sub_007D223C;
+begin if Sub_00705944.Sub_00705D48 then begin TXTrackPoint(ScriptCurGO.FField0495).Sub_007D5A40( Sub_004A2144(X, Y, Z));
+TXTrackPoint(ScriptCurGO.FField0495).Sub_007D223C;
 end;
 end;
 
@@ -765,11 +765,11 @@ var
   Owner0: TXGameObject;
   Vector1: TAffineVector;
 begin
- Owner0 := Sub_00705944.Sub_00706090(gohandle);
+ Owner0 := ScriptGO(gohandle);
  if Owner0=nil then goto Missing;
  Vector1 := Sub_004A2144(x, y, z);
- Sub_007D5A40(Owner0.Field0495, Vector1);
- Owner0.Field0495.Sub_007D223C;
+ TXTrackPoint(Owner0.FField0495).Sub_007D5A40( Vector1);
+ TXTrackPoint(Owner0.FField0495).Sub_007D223C;
  Missing:
  ;
 end;
@@ -778,8 +778,8 @@ end;
 procedure GameObjectMyTrackPointInsert(Index:Integer;
 X,Y,Z:Single);
 stdcall;
-begin if Sub_00705944.Sub_00705D48 then begin Sub_00705944.Sub_00705D38.Field0495.Sub_007D5A50(Index, Sub_004A2144(X, Y, Z));
-Sub_00705944.Sub_00705D38.Field0495.Sub_007D223C;
+begin if Sub_00705944.Sub_00705D48 then begin TXTrackPoint(ScriptCurGO.FField0495).Sub_007D5A50(Index, Sub_004A2144(X, Y, Z));
+TXTrackPoint(ScriptCurGO.FField0495).Sub_007D223C;
 end;
 end;
 
@@ -791,11 +791,11 @@ var
   Owner0: TXGameObject;
   Vector1: TAffineVector;
 begin
- Owner0 := Sub_00705944.Sub_00706090(gohandle);
+ Owner0 := ScriptGO(gohandle);
  if Owner0=nil then goto Missing;
  Vector1 := Sub_004A2144(x, y, z);
- Owner0.Field0495.Sub_007D5A50(ind, Vector1);
- Owner0.Field0495.Sub_007D223C;
+ TXTrackPoint(Owner0.FField0495).Sub_007D5A50(ind, Vector1);
+ TXTrackPoint(Owner0.FField0495).Sub_007D223C;
  Missing:
  ;
 end;
@@ -822,29 +822,29 @@ procedure GameObjectTrackPointDeleteByHandle(gohandle:Integer;ind:Integer);stdca
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohandle);
- if Obj<>nil then begin Obj.Field0495.Sub_007D5A8C(ind);Obj.Field0495.Sub_007D223C; end;
+ Obj := ScriptGO(gohandle);
+ if Obj<>nil then begin TXTrackPoint(Obj.FField0495).Sub_007D5A8C(ind);TXTrackPoint(Obj.FField0495).Sub_007D223C; end;
 end;
 
 { $00646A2C }
 function GetGameObjectMyPositionX():Single;stdcall;
 begin
 
- if Sub_00705944.Sub_00705D48 then Result := Sub_00705944.Sub_00705D38.Position.DirectX else Result := 0.0;
+ if Sub_00705944.Sub_00705D48 then Result := ScriptCurGO.Position.DirectX else Result := 0.0;
 end;
 
 { $00646A5C }
 function GetGameObjectMyPositionY():Single;stdcall;
 begin
 
- if Sub_00705944.Sub_00705D48 then Result := Sub_00705944.Sub_00705D38.Position.DirectY else Result := 0.0;
+ if Sub_00705944.Sub_00705D48 then Result := ScriptCurGO.Position.DirectY else Result := 0.0;
 end;
 
 { $00646A8C }
 function GetGameObjectMyPositionZ():Single;stdcall;
 begin
 
- if Sub_00705944.Sub_00705D48 then Result := Sub_00705944.Sub_00705D38.Position.DirectZ else Result := 0.0;
+ if Sub_00705944.Sub_00705D48 then Result := ScriptCurGO.Position.DirectZ else Result := 0.0;
 end;
 
 { $00646ABC }
@@ -852,7 +852,7 @@ function GetGameObjectPositionYByHandle(gohandle:Integer):Single;stdcall;
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohandle);
+ Obj := ScriptGO(gohandle);
  if Obj<>nil then Result := Obj.Position.DirectY else Result := 0.0;
 end;
 
@@ -861,7 +861,7 @@ function GetGameObjectPositionZByHandle(gohandle:Integer):Single;stdcall;
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohandle);
+ Obj := ScriptGO(gohandle);
  if Obj<>nil then Result := Obj.Position.DirectZ else Result := 0.0;
 end;
 
@@ -870,8 +870,8 @@ function GetGameObjectBoundingSphereByHandle(gohandle:Integer):Single;stdcall;
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohandle);
- if Obj<>nil then Result := Sub_004CA7DC(Obj) else Result := 0.0;
+ Obj := ScriptGO(gohandle);
+ if Obj<>nil then Result := Obj.Sub_004CA7DC else Result := 0.0;
 end;
 
 { $00646B4C }
@@ -968,9 +968,9 @@ stdcall;
 var
   Obj: TXGameObject;
   V: TAffineVector;
-begin Obj := Sub_00705944.Sub_00706090(Handle);
+begin Obj := ScriptGO(Handle);
 if Obj<>nil then begin V := Sub_004A2188(X, Y, Z);
-V := Sub_004A4910(V, Sub_004CC268(Obj));
+V := Sub_004A4910(V, Obj.Sub_004CC268);
 X := V[0];
 Y := V[1];
 Z := V[2];
@@ -984,7 +984,7 @@ stdcall;
 var
   Obj: TXGameObject;
   V: TAffineVector;
-begin Obj := Sub_00705944.Sub_00706090(Handle);
+begin Obj := ScriptGO(Handle);
 if Obj<>nil then begin V := Sub_004A2188(X, Y, Z);
 V := Sub_004A4910(V, Obj.Sub_004CA134);
 X := V[0];
@@ -1002,12 +1002,12 @@ var
 begin
  Value0 := Sub_00705944.Sub_00705D48;
  if not (Value0) then goto Missing;
- Sub_00705944.Sub_00705D38.Position.DirectX:=x;
- Sub_00705944.Sub_00705D38.Position.DirectY:=y;
- Sub_00705944.Sub_00705D38.Position.DirectZ:=z;
- Sub_00705944.Sub_00705D38.Sub_007C8030;
- Sub_00705944.Sub_00705D38.Sub_004C9F24;
- Sub_00705944.Sub_00705D38.Sub_007C7FE8(Sub_00705944.Sub_00705D38.Position);
+ ScriptCurGO.Position.DirectX:=x;
+ ScriptCurGO.Position.DirectY:=y;
+ ScriptCurGO.Position.DirectZ:=z;
+ ScriptCurGO.Sub_007C8030;
+ ScriptCurGO.Sub_004C9F24;
+ ScriptCurGO.Sub_007C7FE8(ScriptCurGO.Position);
  Missing:
  ;
 end;
@@ -1018,7 +1018,7 @@ X,Y,Z:Single);
 stdcall;
 var
   Obj: TXGameObject;
-begin Obj := Sub_00705944.Sub_00706090(Handle);
+begin Obj := ScriptGO(Handle);
 if Obj<>nil then begin Obj.Position.DirectX[0]:=X;
 Obj.Position.DirectX[1]:=Y;
 Obj.Position.DirectX[2]:=Z;
@@ -1032,7 +1032,7 @@ end;
 procedure GameObjectMyVirtualMove(distance:Single);stdcall;
 begin
 
- if Sub_00705944.Sub_00705D48 then Sub_00705944.Sub_00705D38.Sub_007CCA4C(distance);
+ if Sub_00705944.Sub_00705D48 then ScriptCurGO.Sub_007CCA4C(distance);
 end;
 
 { $00646F54 }
@@ -1040,7 +1040,7 @@ procedure GameObjectVirtualMoveByHandle(gohandle:Integer;distance:Single);stdcal
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohandle);
+ Obj := ScriptGO(gohandle);
  if Obj<>nil then Obj.Sub_007CCA4C(distance);
 end;
 
@@ -1049,7 +1049,7 @@ procedure GameObjectVirtualTurnByHandle(gohandle:Integer;angle:Single);stdcall;
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohandle);
+ Obj := ScriptGO(gohandle);
  if Obj<>nil then Sub_007CCA74(Obj, angle);
 end;
 
@@ -1057,14 +1057,14 @@ end;
 procedure GameObjectMyVirtualTurn(angle:Single);stdcall;
 begin
 
- if Sub_00705944.Sub_00705D48 then Sub_007CCA74(Sub_00705944.Sub_00705D38, angle);
+ if Sub_00705944.Sub_00705D48 then Sub_007CCA74(ScriptCurGO, angle);
 end;
 
 { $00646FBC }
 procedure GameObjectMyLift(distance:Single);stdcall;
 begin
 
- if Sub_00705944.Sub_00705D48 then Sub_00705944.Sub_00705D38.Sub_004CACAC(distance);
+ if Sub_00705944.Sub_00705D48 then ScriptCurGO.Sub_004CACAC(distance);
 end;
 
 { $00646FE4 }
@@ -1072,7 +1072,7 @@ procedure GameObjectLiftByHandle(gohandle:Integer;distance:Single);stdcall;
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohandle);
+ Obj := ScriptGO(gohandle);
  if Obj<>nil then Obj.Sub_004CACAC(distance);
 end;
 
@@ -1080,7 +1080,7 @@ end;
 procedure GameObjectMyMove(distance:Single);stdcall;
 begin
 
- if Sub_00705944.Sub_00705D48 then Sub_00705944.Sub_00705D38.Sub_004CACD4(distance);
+ if Sub_00705944.Sub_00705D48 then ScriptCurGO.Sub_004CACD4(distance);
 end;
 
 { $0064702C }
@@ -1088,7 +1088,7 @@ procedure GameObjectMoveByHandle(gohandle:Integer;distance:Single);stdcall;
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohandle);
+ Obj := ScriptGO(gohandle);
  if Obj<>nil then Obj.Sub_004CACD4(distance);
 end;
 
@@ -1096,7 +1096,7 @@ end;
 procedure GameObjectMyTranslate(tx:Single;ty:Single;tz:Single);stdcall;
 begin
 
- if Sub_00705944.Sub_00705D48 then Sub_00705944.Sub_00705D38.Sub_004CC4B8(tx, ty, tz);
+ if Sub_00705944.Sub_00705D48 then ScriptCurGO.Sub_004CC4B8(tx, ty, tz);
 end;
 
 { $0064707C }
@@ -1104,14 +1104,14 @@ procedure GameObjectTranslateByHandle(gohandle:Integer;tx:Single;ty:Single;tz:Si
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohandle);
+ Obj := ScriptGO(gohandle);
  if Obj<>nil then Obj.Sub_004CC4B8(tx, ty, tz);
 end;
 
 { $006470A4 }
 procedure GameObjectMyMoveAround(Pitch,Turn,X,Y,Z:Single);
 stdcall;
-begin if Sub_00705944.Sub_00705D48 then Sub_00705944.Sub_00705D38.Sub_007CCA84(Pitch, Turn, Sub_004A21E8(X, Y, Z, 0));
+begin if Sub_00705944.Sub_00705D48 then ScriptCurGO.Sub_007CCA84(Pitch, Turn, Sub_004A21E8(X, Y, Z, 0));
 end;
 
 { $006470EC }
@@ -1120,7 +1120,7 @@ Pitch,Turn,X,Y,Z:Single);
 stdcall;
 var
   Obj: TXGameObject;
-begin Obj := Sub_00705944.Sub_00706090(Handle);
+begin Obj := ScriptGO(Handle);
 if Obj<>nil then Obj.Sub_007CCA84(Pitch, Turn, Sub_004A21E8(X, Y, Z, 0));
 end;
 
@@ -1128,7 +1128,7 @@ end;
 procedure GameObjectMyPitch(angle:Single);stdcall;
 begin
 
- if Sub_00705944.Sub_00705D48 then Sub_00705944.Sub_00705D38.Sub_004CB0C8(angle);
+ if Sub_00705944.Sub_00705D48 then ScriptCurGO.Sub_004CB0C8(angle);
 end;
 
 { $00647158 }
@@ -1136,7 +1136,7 @@ procedure GameObjectPitchByHandle(gohandle:Integer;angle:Single);stdcall;
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohandle);
+ Obj := ScriptGO(gohandle);
  if Obj<>nil then Obj.Sub_004CB0C8(angle);
 end;
 
@@ -1144,7 +1144,7 @@ end;
 procedure GameObjectMyRoll(angle:Single);stdcall;
 begin
 
- if Sub_00705944.Sub_00705D48 then Sub_00705944.Sub_00705D38.Sub_004CB27C(angle);
+ if Sub_00705944.Sub_00705D48 then ScriptCurGO.Sub_004CB27C(angle);
 end;
 
 { $006471A0 }
@@ -1152,7 +1152,7 @@ procedure GameObjectRollByHandle(gohandle:Integer;angle:Single);stdcall;
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohandle);
+ Obj := ScriptGO(gohandle);
  if Obj<>nil then Obj.Sub_004CB27C(angle);
 end;
 
@@ -1160,7 +1160,7 @@ end;
 procedure GameObjectMyTurn(angle:Single);stdcall;
 begin
 
- if Sub_00705944.Sub_00705D48 then Sub_00705944.Sub_00705D38.Sub_004CB434(angle);
+ if Sub_00705944.Sub_00705D48 then ScriptCurGO.Sub_004CB434(angle);
 end;
 
 { $006471E8 }
@@ -1168,7 +1168,7 @@ procedure GameObjectTurnByHandle(gohandle:Integer;angle:Single);stdcall;
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohandle);
+ Obj := ScriptGO(gohandle);
  if Obj<>nil then Obj.Sub_004CB434(angle);
 end;
 
@@ -1176,7 +1176,7 @@ end;
 procedure GameObjectMyResetRotations();stdcall;
 begin
 
- if Sub_00705944.Sub_00705D48 then Sub_00705944.Sub_00705D38.Sub_004CAD30;
+ if Sub_00705944.Sub_00705D48 then ScriptCurGO.Sub_004CAD30;
 end;
 
 { $00647228 }
@@ -1184,7 +1184,7 @@ procedure GameObjectResetRotationsByHandle(gohandle:Integer);stdcall;
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohandle);
+ Obj := ScriptGO(gohandle);
  if Obj<>nil then Obj.Sub_004CAD30;
 end;
 
@@ -1192,7 +1192,7 @@ end;
 procedure GameObjectMyResetAndPitchTurnRoll(degx:Single;degy:Single;degz:Single);stdcall;
 begin
 
- if Sub_00705944.Sub_00705D48 then Sub_00705944.Sub_00705D38.Sub_004CADB4(degx, degy, degz);
+ if Sub_00705944.Sub_00705D48 then ScriptCurGO.Sub_004CADB4(degx, degy, degz);
 end;
 
 { $00647278 }
@@ -1200,7 +1200,7 @@ procedure GameObjectResetAndPitchTurnRollByHandle(gohandle:Integer;degx:Single;d
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohandle);
+ Obj := ScriptGO(gohandle);
  if Obj<>nil then Obj.Sub_004CADB4(degx, degy, degz);
 end;
 
@@ -1208,7 +1208,7 @@ end;
 procedure GameObjectMyRotateAbsolute(rx:Single;ry:Single;rz:Single);stdcall;
 begin
 
- if Sub_00705944.Sub_00705D48 then Sub_00705944.Sub_00705D38.Sub_004CAF54(rx, ry, rz);
+ if Sub_00705944.Sub_00705D48 then ScriptCurGO.Sub_004CAF54(rx, ry, rz);
 end;
 
 { $006472D0 }
@@ -1216,7 +1216,7 @@ procedure GameObjectRotateAbsoluteByHandle(gohandle:Integer;rx:Single;ry:Single;
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohandle);
+ Obj := ScriptGO(gohandle);
  if Obj<>nil then Obj.Sub_004CAF54(rx, ry, rz);
 end;
 
@@ -1224,7 +1224,7 @@ end;
 procedure GameObjectMySlide(distance:Single);stdcall;
 begin
 
- if Sub_00705944.Sub_00705D48 then Sub_00705944.Sub_00705D38.Sub_004CACFC(distance);
+ if Sub_00705944.Sub_00705D48 then ScriptCurGO.Sub_004CACFC(distance);
 end;
 
 { $00647320 }
@@ -1232,14 +1232,14 @@ procedure GameObjectSlideByHandle(gohandle:Integer;distance:Single);stdcall;
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohandle);
+ Obj := ScriptGO(gohandle);
  if Obj<>nil then Obj.Sub_004CACFC(distance);
 end;
 
 { $00647340 }
 procedure GameObjectMyPointTo(X,Y,Z,UX,UY,UZ:Single);
 stdcall;
-begin if Sub_00705944.Sub_00705D48 then Sub_00705944.Sub_00705D38.Sub_004CB614(Sub_004A21E8(X, Y, Z, 0), Sub_004A21E8(UX, UY, UZ, 0));
+begin if Sub_00705944.Sub_00705D48 then ScriptCurGO.Sub_004CB614(Sub_004A21E8(X, Y, Z, 0), Sub_004A21E8(UX, UY, UZ, 0));
 end;
 
 { $0064739C }
@@ -1248,7 +1248,7 @@ X,Y,Z,UX,UY,UZ:Single);
 stdcall;
 var
   Obj: TXGameObject;
-begin Obj := Sub_00705944.Sub_00706090(Handle);
+begin Obj := ScriptGO(Handle);
 if Obj<>nil then Obj.Sub_004CB614(Sub_004A21E8(X, Y, Z, 0), Sub_004A21E8(UX, UY, UZ, 0));
 end;
 
@@ -1256,7 +1256,7 @@ end;
 function GetGameObjectMyPitchAngle():Single;stdcall;
 begin
 
- if Sub_00705944.Sub_00705D48 then Result := Sub_00705944.Sub_00705D38.GetPitchAngle else Result := 0.0;
+ if Sub_00705944.Sub_00705D48 then Result := ScriptCurGO.GetPitchAngle else Result := 0.0;
 end;
 
 { $00647424 }
@@ -1264,7 +1264,7 @@ function GetGameObjectPitchAngleByHandle(gohandle:Integer):Single;stdcall;
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohandle);
+ Obj := ScriptGO(gohandle);
  if Obj<>nil then Result := Obj.GetPitchAngle else Result := 0.0;
 end;
 
@@ -1272,7 +1272,7 @@ end;
 procedure SetGameObjectMyPitchAngle(pitchangle:Single);stdcall;
 begin
 
- if Sub_00705944.Sub_00705D48 then Sub_00705944.Sub_00705D38.SetPitchAngle(pitchangle);
+ if Sub_00705944.Sub_00705D48 then ScriptCurGO.SetPitchAngle(pitchangle);
 end;
 
 { $0064747C }
@@ -1280,7 +1280,7 @@ procedure SetGameObjectPitchAngleByHandle(gohandle:Integer;pitchangle:Single);st
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohandle);
+ Obj := ScriptGO(gohandle);
  if Obj<>nil then Obj.SetPitchAngle(pitchangle);
 end;
 
@@ -1288,7 +1288,7 @@ end;
 function GetGameObjectMyRollAngle():Single;stdcall;
 begin
 
- if Sub_00705944.Sub_00705D48 then Result := Sub_00705944.Sub_00705D38.GetRollAngle else Result := 0.0;
+ if Sub_00705944.Sub_00705D48 then Result := ScriptCurGO.GetRollAngle else Result := 0.0;
 end;
 
 { $006474CC }
@@ -1296,7 +1296,7 @@ function GetGameObjectRollAngleByHandle(gohandle:Integer):Single;stdcall;
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohandle);
+ Obj := ScriptGO(gohandle);
  if Obj<>nil then Result := Obj.GetRollAngle else Result := 0.0;
 end;
 
@@ -1304,7 +1304,7 @@ end;
 procedure SetGameObjectMyRollAngle(rollangle:Single);stdcall;
 begin
 
- if Sub_00705944.Sub_00705D48 then Sub_00705944.Sub_00705D38.SetRollAngle(rollangle);
+ if Sub_00705944.Sub_00705D48 then ScriptCurGO.SetRollAngle(rollangle);
 end;
 
 { $00647524 }
@@ -1312,7 +1312,7 @@ procedure SetGameObjectRollAngleByHandle(gohandle:Integer;rollangle:Single);stdc
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohandle);
+ Obj := ScriptGO(gohandle);
  if Obj<>nil then Obj.SetRollAngle(rollangle);
 end;
 
@@ -1320,7 +1320,7 @@ end;
 function GetGameObjectMyTurnAngle():Single;stdcall;
 begin
 
- if Sub_00705944.Sub_00705D48 then Result := Sub_00705944.Sub_00705D38.GetTurnAngle else Result := 0.0;
+ if Sub_00705944.Sub_00705D48 then Result := ScriptCurGO.GetTurnAngle else Result := 0.0;
 end;
 
 { $00647574 }
@@ -1328,7 +1328,7 @@ function GetGameObjectTurnAngleByHandle(gohandle:Integer):Single;stdcall;
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohandle);
+ Obj := ScriptGO(gohandle);
  if Obj<>nil then Result := Obj.GetTurnAngle else Result := 0.0;
 end;
 
@@ -1336,7 +1336,7 @@ end;
 procedure SetGameObjectMyTurnAngle(turnangle:Single);stdcall;
 begin
 
- if Sub_00705944.Sub_00705D48 then Sub_00705944.Sub_00705D38.SetTurnAngle(turnangle);
+ if Sub_00705944.Sub_00705D48 then ScriptCurGO.SetTurnAngle(turnangle);
 end;
 
 { $006475CC }
@@ -1344,7 +1344,7 @@ procedure SetGameObjectTurnAngleByHandle(gohandle:Integer;turnangle:Single);stdc
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohandle);
+ Obj := ScriptGO(gohandle);
  if Obj<>nil then Obj.SetTurnAngle(turnangle);
 end;
 
@@ -1352,7 +1352,7 @@ end;
 function GetGameObjectMyScaleX():Single;stdcall;
 begin
 
- if Sub_00705944.Sub_00705D48 then Result := Sub_00705944.Sub_00705D38.Scale.DirectX else Result := 1.0;
+ if Sub_00705944.Sub_00705D48 then Result := ScriptCurGO.Scale.DirectX else Result := 1.0;
 end;
 
 { $0064761C }
@@ -1360,7 +1360,7 @@ function GetGameObjectScaleXByHandle(gohandle:Integer):Single;stdcall;
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohandle);
+ Obj := ScriptGO(gohandle);
  if Obj<>nil then Result := Obj.Scale.DirectX else Result := 1.0;
 end;
 
@@ -1368,7 +1368,7 @@ end;
 function GetGameObjectMyScaleY():Single;stdcall;
 begin
 
- if Sub_00705944.Sub_00705D48 then Result := Sub_00705944.Sub_00705D38.Scale.DirectY else Result := 1.0;
+ if Sub_00705944.Sub_00705D48 then Result := ScriptCurGO.Scale.DirectY else Result := 1.0;
 end;
 
 { $0064767C }
@@ -1376,7 +1376,7 @@ function GetGameObjectScaleYByHandle(gohandle:Integer):Single;stdcall;
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohandle);
+ Obj := ScriptGO(gohandle);
  if Obj<>nil then Result := Obj.Scale.DirectY else Result := 1.0;
 end;
 
@@ -1384,7 +1384,7 @@ end;
 function GetGameObjectMyScaleZ():Single;stdcall;
 begin
 
- if Sub_00705944.Sub_00705D48 then Result := Sub_00705944.Sub_00705D38.Scale.DirectZ else Result := 1.0;
+ if Sub_00705944.Sub_00705D48 then Result := ScriptCurGO.Scale.DirectZ else Result := 1.0;
 end;
 
 { $006476DC }
@@ -1392,7 +1392,7 @@ function GetGameObjectScaleZByHandle(gohandle:Integer):Single;stdcall;
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohandle);
+ Obj := ScriptGO(gohandle);
  if Obj<>nil then Result := Obj.Scale.DirectZ else Result := 1.0;
 end;
 
@@ -1400,7 +1400,7 @@ end;
 procedure SetGameObjectMyScale(x:Single;y:Single;z:Single);stdcall;
 begin
 
- if Sub_00705944.Sub_00705D48 then Sub_00890C10(Sub_00705944.Sub_00705D38.Scale, x, y, z);
+ if Sub_00705944.Sub_00705D48 then ScriptCurGO.Scale.Sub_00890C10( x, y, z);
 end;
 
 { $0064773C }
@@ -1408,15 +1408,15 @@ procedure SetGameObjectScaleByHandle(gohandle:Integer;x:Single;y:Single;z:Single
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohandle);
- if Obj<>nil then Sub_00890C10(Obj.Scale, x, y, z);
+ Obj := ScriptGO(gohandle);
+ if Obj<>nil then Obj.Scale.Sub_00890C10( x, y, z);
 end;
 
 { $00647768 }
 function GetGameObjectMyTrackPointMoveStepInterval():Integer;stdcall;
 begin
 
- if Sub_00705944.Sub_00705D48 then Result := Sub_00705944.Sub_00705D38.Field0495.F2C else Result := 0;
+ if Sub_00705944.Sub_00705D48 then Result := TXTrackPoint(ScriptCurGO.FField0495).F2C else Result := 0;
 end;
 
 { $00647790 }
@@ -1424,8 +1424,8 @@ function GetGameObjectTrackPointMoveStepIntervalByHandle(gohandle:Integer):Integ
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohandle);
- if Obj<>nil then Result := Obj.Field0495.F2C else Result := 0;
+ Obj := ScriptGO(gohandle);
+ if Obj<>nil then Result := TXTrackPoint(Obj.FField0495).F2C else Result := 0;
 end;
 
 { $006477B8 }
@@ -1433,8 +1433,8 @@ procedure SetGameObjectTrackPointMoveStepIntervalByHandle(gohandle:Integer;moves
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohandle);
- if Obj<>nil then Obj.Field0495.F2C:=movestepinterval;
+ Obj := ScriptGO(gohandle);
+ if Obj<>nil then TXTrackPoint(Obj.FField0495).F2C:=movestepinterval;
 end;
 
 { $006477DC }
@@ -1442,7 +1442,7 @@ function GetGameObjectPositionXByHandle(gohandle:Integer):Single;stdcall;
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohandle);
+ Obj := ScriptGO(gohandle);
  if Obj<>nil then Result := Obj.Position.DirectX else Result := 0.0;
 end;
 
@@ -1450,14 +1450,14 @@ end;
 procedure SetGameObjectMyTrackPointMoveStepInterval(movestepinterval:Integer);stdcall;
 begin
 
- if Sub_00705944.Sub_00705D48 then Sub_00705944.Sub_00705D38.Field0495.F2C:=movestepinterval;
+ if Sub_00705944.Sub_00705D48 then TXTrackPoint(ScriptCurGO.FField0495).F2C:=movestepinterval;
 end;
 
 { $00647838 }
 function GetGameObjectMyTrackPointMoveStep():Single;stdcall;
 begin
 
- if Sub_00705944.Sub_00705D48 then Result := Sub_00705944.Sub_00705D38.Field0495.F30 else Result := 0.0;
+ if Sub_00705944.Sub_00705D48 then Result := TXTrackPoint(ScriptCurGO.FField0495).F30 else Result := 0.0;
 end;
 
 { $0064786C }
@@ -1465,15 +1465,15 @@ function GetGameObjectTrackPointMoveStepByHandle(gohandle:Integer):Single;stdcal
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohandle);
- if Obj<>nil then Result := Obj.Field0495.F30 else Result := 0.0;
+ Obj := ScriptGO(gohandle);
+ if Obj<>nil then Result := TXTrackPoint(Obj.FField0495).F30 else Result := 0.0;
 end;
 
 { $0064789C }
 procedure SetGameObjectMyTrackPointMoveStep(movestep:Single);stdcall;
 begin
 
- if Sub_00705944.Sub_00705D48 then Sub_00705944.Sub_00705D38.Field0495.Sub_007D5CF4(movestep);
+ if Sub_00705944.Sub_00705D48 then TXTrackPoint(ScriptCurGO.FField0495).Sub_007D5CF4(movestep);
 end;
 
 { $006478CC }
@@ -1481,15 +1481,15 @@ procedure SetGameObjectTrackPointMoveStepByHandle(gohandle:Integer;movestep:Sing
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohandle);
- if Obj<>nil then Obj.Field0495.Sub_007D5CF4(movestep);
+ Obj := ScriptGO(gohandle);
+ if Obj<>nil then TXTrackPoint(Obj.FField0495).Sub_007D5CF4(movestep);
 end;
 
 { $006478F4 }
 function GetGameObjectMyTrackPointTurnStepInterval():Integer;stdcall;
 begin
 
- if Sub_00705944.Sub_00705D48 then Result := Sub_00705944.Sub_00705D38.Field0495.F34 else Result := 0;
+ if Sub_00705944.Sub_00705D48 then Result := TXTrackPoint(ScriptCurGO.FField0495).F34 else Result := 0;
 end;
 
 { $0064791C }
@@ -1497,15 +1497,15 @@ function GetGameObjectTrackPointTurnStepIntervalByHandle(gohandle:Integer):Integ
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohandle);
- if Obj<>nil then Result := Obj.Field0495.F34 else Result := 0;
+ Obj := ScriptGO(gohandle);
+ if Obj<>nil then Result := TXTrackPoint(Obj.FField0495).F34 else Result := 0;
 end;
 
 { $00647944 }
 procedure SetGameObjectMyTrackPointTurnStepInterval(turnstepinterval:Integer);stdcall;
 begin
 
- if Sub_00705944.Sub_00705D48 then Sub_00705944.Sub_00705D38.Field0495.F34:=turnstepinterval;
+ if Sub_00705944.Sub_00705D48 then TXTrackPoint(ScriptCurGO.FField0495).F34:=turnstepinterval;
 end;
 
 { $00647970 }
@@ -1513,15 +1513,15 @@ procedure SetGameObjectTrackPointTurnStepIntervalByHandle(gohandle:Integer;turns
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohandle);
- if Obj<>nil then Obj.Field0495.F34:=turnstepinterval;
+ Obj := ScriptGO(gohandle);
+ if Obj<>nil then TXTrackPoint(Obj.FField0495).F34:=turnstepinterval;
 end;
 
 { $00647994 }
 function GetGameObjectMyTrackPointTurnStep():Single;stdcall;
 begin
 
- if Sub_00705944.Sub_00705D48 then Result := Sub_00705944.Sub_00705D38.Field0495.F38 else Result := 0.0;
+ if Sub_00705944.Sub_00705D48 then Result := TXTrackPoint(ScriptCurGO.FField0495).F38 else Result := 0.0;
 end;
 
 { $006479C8 }
@@ -1529,15 +1529,15 @@ function GetGameObjectTrackPointTurnStepByHandle(gohandle:Integer):Single;stdcal
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohandle);
- if Obj<>nil then Result := Obj.Field0495.F38 else Result := 0.0;
+ Obj := ScriptGO(gohandle);
+ if Obj<>nil then Result := TXTrackPoint(Obj.FField0495).F38 else Result := 0.0;
 end;
 
 { $006479F8 }
 procedure SetGameObjectMyTrackPointTurnStep(turnstep:Single);stdcall;
 begin
 
- if Sub_00705944.Sub_00705D48 then Sub_00705944.Sub_00705D38.Field0495.F38:=turnstep;
+ if Sub_00705944.Sub_00705D48 then TXTrackPoint(ScriptCurGO.FField0495).F38:=turnstep;
 end;
 
 { $00647A24 }
@@ -1545,8 +1545,8 @@ procedure SetGameObjectTrackPointTurnStepByHandle(gohandle:Integer;turnstep:Sing
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohandle);
- if Obj<>nil then Obj.Field0495.F38:=turnstep;
+ Obj := ScriptGO(gohandle);
+ if Obj<>nil then TXTrackPoint(Obj.FField0495).F38:=turnstep;
 end;
 
 { $00647A48 }
@@ -1554,8 +1554,8 @@ procedure SetGameObjectTrackPointFollowAutoMovement(gohandle:Integer;bauto:Boole
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohandle);
- if Obj<>nil then Obj.Field0495.F134:=bauto;
+ Obj := ScriptGO(gohandle);
+ if Obj<>nil then TXTrackPoint(Obj.FField0495).F134:=bauto;
 end;
 
 { $00647A70 }
@@ -1563,8 +1563,8 @@ procedure SetGameObjectTrackPointFollowMinMoveStep(gohandle:Integer;min:Single);
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohandle);
- if Obj<>nil then Obj.Field0495.F138:=min;
+ Obj := ScriptGO(gohandle);
+ if Obj<>nil then TXTrackPoint(Obj.FField0495).F138:=min;
 end;
 
 { $00647A98 }
@@ -1572,8 +1572,8 @@ procedure SetGameObjectTrackPointFollowMaxMoveStep(gohandle:Integer;max:Single);
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohandle);
- if Obj<>nil then Obj.Field0495.F13C:=max;
+ Obj := ScriptGO(gohandle);
+ if Obj<>nil then TXTrackPoint(Obj.FField0495).F13C:=max;
 end;
 
 { $00647AC0 }
@@ -1581,8 +1581,8 @@ procedure SetGameObjectTrackPointFollowMinTurnStep(gohandle:Integer;min:Single);
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohandle);
- if Obj<>nil then Obj.Field0495.F140:=min;
+ Obj := ScriptGO(gohandle);
+ if Obj<>nil then TXTrackPoint(Obj.FField0495).F140:=min;
 end;
 
 { $00647AE8 }
@@ -1590,8 +1590,8 @@ procedure SetGameObjectTrackPointFollowMaxTurnStep(gohandle:Integer;max:Single);
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohandle);
- if Obj<>nil then Obj.Field0495.F144:=max;
+ Obj := ScriptGO(gohandle);
+ if Obj<>nil then TXTrackPoint(Obj.FField0495).F144:=max;
 end;
 
 { $00647B10 }
@@ -1599,8 +1599,8 @@ procedure SetGameObjectTrackPointFollowMoveMaxRange(gohandle:Integer;range:Singl
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohandle);
- if Obj<>nil then Obj.Field0495.F148:=range;
+ Obj := ScriptGO(gohandle);
+ if Obj<>nil then TXTrackPoint(Obj.FField0495).F148:=range;
 end;
 
 { $00647B38 }
@@ -1608,8 +1608,8 @@ procedure SetGameObjectTrackPointFollowAnimMove(gohandle:Integer;const s:AnsiStr
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohandle);
- if Obj<>nil then Obj.Field0495.F14C:=s;
+ Obj := ScriptGO(gohandle);
+ if Obj<>nil then TXTrackPoint(Obj.FField0495).F14C:=s;
 end;
 
 { $00647B68 }
@@ -1617,8 +1617,8 @@ procedure SetGameObjectTrackPointFollowAnimStand(gohandle:Integer;const s:AnsiSt
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohandle);
- if Obj<>nil then Obj.Field0495.F150:=s;
+ Obj := ScriptGO(gohandle);
+ if Obj<>nil then TXTrackPoint(Obj.FField0495).F150:=s;
 end;
 
 { $00647B98 }
@@ -1629,10 +1629,10 @@ var
   Owner0: TXGameObject;
   Vector1: TAffineVector;
 begin
- Owner0 := Sub_00705944.Sub_00706090(gohandle);
+ Owner0 := ScriptGO(gohandle);
  if Owner0=nil then goto Missing;
  Vector1 := Sub_004A2144(x, y, z);
- Owner0.Field0495.Sub_007D5D38(Vector1);
+ TXTrackPoint(Owner0.FField0495).Sub_007D5D38(Vector1);
  Missing:
  ;
 end;
@@ -1642,8 +1642,8 @@ procedure GameObjectTrackPointClearFollowPointsByHandle(gohandle:Integer);stdcal
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohandle);
- if Obj<>nil then Obj.Field0495.Sub_007D5DC8;
+ Obj := ScriptGO(gohandle);
+ if Obj<>nil then TXTrackPoint(Obj.FField0495).Sub_007D5DC8;
 end;
 
 { $00647BFC }
@@ -1651,8 +1651,8 @@ procedure SetGameObjectTrackPointFollowTheFlagmanByHandle(gohandle:Integer;ainde
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohandle);
- if Obj<>nil then Obj.Field0495.F12C:=aindex;
+ Obj := ScriptGO(gohandle);
+ if Obj<>nil then TXTrackPoint(Obj.FField0495).F12C:=aindex;
 end;
 
 { $00647C24 }
@@ -1662,9 +1662,9 @@ label
 var
   Value0: TXGameObject;
 begin
- Value0 := Sub_00705944.Sub_00706090(gohandle);
+ Value0 := ScriptGO(gohandle);
  if (Value0=nil) then goto Missing;
- Result := Value0.Field0495.F12C;
+ Result := TXTrackPoint(Value0.FField0495).F12C;
  goto Branch1;
  Missing:
  Result := -1;
@@ -1677,29 +1677,29 @@ procedure SetGameObjectOnStateFollowTargetMoveAway(gohandle:Integer;const aevent
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohandle);
- if Obj<>nil then Obj.Field0495.F154:=aevent;
+ Obj := ScriptGO(gohandle);
+ if Obj<>nil then TXTrackPoint(Obj.FField0495).F154:=aevent;
 end;
 
 { $00647C80 }
 function GetGameObjectMyVirtualUpX():Single;stdcall;
 begin
 
- if Sub_00705944.Sub_00705D48 then Result := Sub_00705944.Sub_00705D38.Field0433 else Result := 0.0;
+ if Sub_00705944.Sub_00705D48 then Result := ScriptCurGO.FField0433[0] else Result := 0.0;
 end;
 
 { $00647CB0 }
 function GetGameObjectMyVirtualUpY():Single;stdcall;
 begin
 
- if Sub_00705944.Sub_00705D48 then Result := Sub_00705944.Sub_00705D38.FDC[1] else Result := 0.0;
+ if Sub_00705944.Sub_00705D48 then Result := ScriptCurGO.FField0433[1] else Result := 0.0;
 end;
 
 { $00647CE0 }
 function GetGameObjectMyVirtualUpZ():Single;stdcall;
 begin
 
- if Sub_00705944.Sub_00705D48 then Result := Sub_00705944.Sub_00705D38.FDC[2] else Result := 0.0;
+ if Sub_00705944.Sub_00705D48 then Result := ScriptCurGO.FField0433[2] else Result := 0.0;
 end;
 
 { $00647D10 }
@@ -1707,8 +1707,8 @@ function GetGameObjectVirtualUpXByHandle(gohandle:Integer):Single;stdcall;
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohandle);
- if Obj<>nil then Result := Obj.Field0433 else Result := 0.0;
+ Obj := ScriptGO(gohandle);
+ if Obj<>nil then Result := Obj.FField0433[0] else Result := 0.0;
 end;
 
 { $00647D40 }
@@ -1716,8 +1716,8 @@ function GetGameObjectVirtualUpYByHandle(gohandle:Integer):Single;stdcall;
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohandle);
- if Obj<>nil then Result := Obj.FDC[1] else Result := 0.0;
+ Obj := ScriptGO(gohandle);
+ if Obj<>nil then Result := Obj.FField0433[1] else Result := 0.0;
 end;
 
 { $00647D70 }
@@ -1725,14 +1725,14 @@ function GetGameObjectVirtualUpZByHandle(gohandle:Integer):Single;stdcall;
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohandle);
- if Obj<>nil then Result := Obj.FDC[2] else Result := 0.0;
+ Obj := ScriptGO(gohandle);
+ if Obj<>nil then Result := Obj.FField0433[2] else Result := 0.0;
 end;
 
 { $00647DA0 }
 procedure SetGameObjectMyVirtualUp(X,Y,Z:Single);
 stdcall;
-begin if Sub_00705944.Sub_00705D48 then Sub_00705944.Sub_00705D38.Field0433:=Sub_004A2144(X, Y, Z);
+begin if Sub_00705944.Sub_00705D48 then ScriptCurGO.Field0433:=Sub_004A2144(X, Y, Z);
 end;
 
 { $00647DF0 }
@@ -1743,12 +1743,12 @@ var
   Owner0: TXGameObject;
   Vector1: TAffineVector;
 begin
- Owner0 := Sub_00705944.Sub_00706090(gohandle);
+ Owner0 := ScriptGO(gohandle);
  if Owner0<>nil then begin
  Vector1 := Sub_004A2144(x, y, z);
- Owner0.Field0433:=Vector1[0];
- Owner0.FDC[1]:=Vector1[1];
- Owner0.FDC[2]:=Vector1[2];
+ Owner0.FField0433[0]:=Vector1[0];
+ Owner0.FField0433[1]:=Vector1[1];
+ Owner0.FField0433[2]:=Vector1[2];
  end;
  Missing:
  ;
@@ -1759,8 +1759,8 @@ function GetGameObjectStateTargetPositionXByHandle(gohandle:Integer):Single;stdc
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohandle);
- if Obj<>nil then Result := Obj.StateTargetPosition else Result := 0.0;
+ Obj := ScriptGO(gohandle);
+ if Obj<>nil then Result := Obj.FStateTargetPosition[0] else Result := 0.0;
 end;
 
 { $00647E70 }
@@ -1768,8 +1768,8 @@ function GetGameObjectStateTargetPositionYByHandle(gohandle:Integer):Single;stdc
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohandle);
- if Obj<>nil then Result := Obj.FBC else Result := 0.0;
+ Obj := ScriptGO(gohandle);
+ if Obj<>nil then Result := Obj.FStateTargetPosition[1] else Result := 0.0;
 end;
 
 { $00647EA0 }
@@ -1777,35 +1777,35 @@ function GetGameObjectStateTargetPositionZByHandle(gohandle:Integer):Single;stdc
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohandle);
- if Obj<>nil then Result := Obj.FC0 else Result := 0.0;
+ Obj := ScriptGO(gohandle);
+ if Obj<>nil then Result := Obj.FStateTargetPosition[2] else Result := 0.0;
 end;
 
 { $00647ED0 }
 function GetGameObjectMyStateTargetPositionX():Single;stdcall;
 begin
 
- if Sub_00705944.Sub_00705D48 then Result := Sub_00705944.Sub_00705D38.StateTargetPosition else Result := 0.0;
+ if Sub_00705944.Sub_00705D48 then Result := ScriptCurGO.FStateTargetPosition[0] else Result := 0.0;
 end;
 
 { $00647F00 }
 function GetGameObjectMyStateTargetPositionY():Single;stdcall;
 begin
 
- if Sub_00705944.Sub_00705D48 then Result := Sub_00705944.Sub_00705D38.FBC else Result := 0.0;
+ if Sub_00705944.Sub_00705D48 then Result := ScriptCurGO.FStateTargetPosition[1] else Result := 0.0;
 end;
 
 { $00647F30 }
 function GetGameObjectMyStateTargetPositionZ():Single;stdcall;
 begin
 
- if Sub_00705944.Sub_00705D48 then Result := Sub_00705944.Sub_00705D38.FC0 else Result := 0.0;
+ if Sub_00705944.Sub_00705D48 then Result := ScriptCurGO.FStateTargetPosition[2] else Result := 0.0;
 end;
 
 { $00647F60 }
 procedure SetGameObjectMyStateTargetPosition(X,Y,Z:Single);
 stdcall;
-begin if Sub_00705944.Sub_00705D48 then Sub_00705944.Sub_00705D38.Sub_007CA574(Sub_004A2144(X, Y, Z));
+begin if Sub_00705944.Sub_00705D48 then ScriptCurGO.Sub_007CA574(Sub_004A2144(X, Y, Z));
 end;
 
 { $00647FA0 }
@@ -1816,7 +1816,7 @@ var
   Owner0: TXGameObject;
   Vector1: TAffineVector;
 begin
- Owner0 := Sub_00705944.Sub_00706090(gohandle);
+ Owner0 := ScriptGO(gohandle);
  if Owner0=nil then goto Missing;
  Vector1 := Sub_004A2144(x, y, z);
  Owner0.Sub_007CA574(Vector1);
@@ -1828,7 +1828,7 @@ end;
 function GetGameObjectMyStateMachineInterval():Integer;stdcall;
 begin
 
- if Sub_00705944.Sub_00705D48 then Result := Sub_007C3384(Sub_00705944.Sub_00705D38) else Result := 0;
+ if Sub_00705944.Sub_00705D48 then Result := Sub_007C3384(ScriptCurGO) else Result := 0;
 end;
 
 { $00648000 }
@@ -1836,7 +1836,7 @@ function GetGameObjectStateMachineIntervalByHandle(gohandle:Integer):Integer;std
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohandle);
+ Obj := ScriptGO(gohandle);
  if Obj<>nil then Result := Sub_007C3384(Obj) else Result := 0;
 end;
 
@@ -1844,7 +1844,7 @@ end;
 procedure SetGameObjectMyStateMachineInterval(interval:Integer);stdcall;
 begin
 
- if Sub_00705944.Sub_00705D48 then Sub_00705944.Sub_00705D38.Sub_007C33E0(interval);
+ if Sub_00705944.Sub_00705D48 then ScriptCurGO.Sub_007C33E0(interval);
 end;
 
 { $0064804C }
@@ -1852,7 +1852,7 @@ procedure SetGameObjectStateMachineIntervalByHandle(gohandle:Integer;interval:In
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohandle);
+ Obj := ScriptGO(gohandle);
  if Obj<>nil then Obj.Sub_007C33E0(interval);
 end;
 
@@ -1860,7 +1860,7 @@ end;
 function GetGameObjectMyStateName():AnsiString;stdcall;
 begin
 
- if Sub_00705944.Sub_00705D48 then Result := Sub_00705944.Sub_00705D38.Sub_007C342C else Result := '';
+ if Sub_00705944.Sub_00705D48 then Result := ScriptCurGO.Sub_007C342C else Result := '';
 end;
 
 { $006480A0 }
@@ -1868,7 +1868,7 @@ function GetGameObjectStateNameByHandle(gohandle:Integer):AnsiString;stdcall;
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohandle);
+ Obj := ScriptGO(gohandle);
  if Obj<>nil then Result := Obj.Sub_007C342C else Result := '';
 end;
 
@@ -1883,7 +1883,7 @@ begin
  Text1 := statename;
  Value0 := Sub_00705944.Sub_00705D48;
  if not (Value0) then goto Missing;
- Sub_007CA2FC(Sub_00705944.Sub_00705D38, Text1);
+ Sub_007CA2FC(ScriptCurGO, Text1);
  Missing:
  ;
 end;
@@ -1896,7 +1896,7 @@ var
   Text1: AnsiString;
   Owner1: TXGameObject;
 begin
- Owner1 := Sub_00705944.Sub_00706090(gohandle);
+ Owner1 := ScriptGO(gohandle);
  Text1 := statename;
  if Owner1<>nil then begin
  Sub_007CA2FC(Owner1, Text1);
@@ -1982,7 +1982,7 @@ var
   Player: Pointer;
   Obj: TXGameObject;
 begin InputIndex := Index;
-if Sub_00705944.Sub_00705DBC<>nil then Player := TXPlayer(Sub_00705944.Sub_00705DBC).Sub_0078F90C(PlayerName)else Player := nil;
+if Sub_00705944.Sub_00705DBC<>nil then Player := TXPlayers(Sub_00705944.Sub_00705DBC).Sub_0078F90C(PlayerName)else Player := nil;
 if Player<>nil then Obj := TXPlayer(Player).Sub_0078E3E8(InputIndex)else Obj := nil;
 if Obj<>nil then Result := Obj.Sub_007C7DB8 else Result := '';
 end;
@@ -1991,7 +1991,7 @@ end;
 function GetGameObjectMyBaseName():AnsiString;stdcall;
 begin
 
- if Sub_00705944.Sub_00705D48 then Result := Sub_00705944.Sub_00705D38.Sub_007C7DB8 else Result := '';
+ if Sub_00705944.Sub_00705D48 then Result := ScriptCurGO.Sub_007C7DB8 else Result := '';
 end;
 
 { $00648440 }
@@ -1999,7 +1999,7 @@ function GetGameObjectPlayerNameByHandle(gohandle:Integer):AnsiString;stdcall;
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohandle);
+ Obj := ScriptGO(gohandle);
  if Obj<>nil then Result := Obj.Sub_007C7E58 else Result := '';
 end;
 
@@ -2008,7 +2008,7 @@ function GetGameObjectBaseNameByHandle(gohandle:Integer):AnsiString;stdcall;
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohandle);
+ Obj := ScriptGO(gohandle);
  if Obj<>nil then Result := Obj.Sub_007C7DB8 else Result := '';
 end;
 
@@ -2017,7 +2017,7 @@ function GetGameObjectCustomNameByHandle(gohandle:Integer):AnsiString;stdcall;
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohandle);
+ Obj := ScriptGO(gohandle);
  if Obj<>nil then Result := Obj.Sub_007C7D48 else Result := '';
 end;
 
@@ -2026,7 +2026,7 @@ procedure SetGameObjectCustomNameByHandle(gohandle:Integer;const sname:AnsiStrin
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohandle);
+ Obj := ScriptGO(gohandle);
  if Obj<>nil then Obj.Sub_007C7D84(sname);
 end;
 
@@ -2034,7 +2034,7 @@ end;
 function GetGameObjectMyIndex():Integer;stdcall;
 begin
 
- if Sub_00705944.Sub_00705D48 then Result := Sub_004CB730(Sub_00705944.Sub_00705D38) else Result := 0;
+ if Sub_00705944.Sub_00705D48 then Result := ScriptCurGO.Sub_004CB730 else Result := 0;
 end;
 
 { $00648520 }
@@ -2046,7 +2046,7 @@ var
   Player: Pointer;
   Obj: TXGameObject;
 begin InputIndex := Index;
-if Sub_00705944.Sub_00705DBC<>nil then Player := TXPlayer(Sub_00705944.Sub_00705DBC).Sub_0078F90C(PlayerName)else Player := nil;
+if Sub_00705944.Sub_00705DBC<>nil then Player := TXPlayers(Sub_00705944.Sub_00705DBC).Sub_0078F90C(PlayerName)else Player := nil;
 if Player<>nil then Obj := TXPlayer(Player).Sub_0078E3E8(InputIndex)else Obj := nil;
 if Obj<>nil then Result := Obj.Sub_007C7D48 else Result := '';
 end;
@@ -2066,7 +2066,7 @@ begin
  Text1 := statename;
  Value0 := Sub_00705944.Sub_00705DBC;
  if (Value0=nil) then goto Missing;
- Selected3 := TXPlayer(Sub_00705944.Sub_00705DBC).Sub_0078F90C(playername);
+ Selected3 := TXPlayers(Sub_00705944.Sub_00705DBC).Sub_0078F90C(playername);
  goto Branch1;
  Missing:
  Selected3 := nil;
@@ -2087,7 +2087,7 @@ end;
 procedure SetGameObjectMyPlayerName(const newplayername:AnsiString);stdcall;
 begin
 
- if Sub_00705944.Sub_00705D48 then Sub_00705944.Sub_00705D38.Sub_007C7E30(newplayername);
+ if Sub_00705944.Sub_00705D48 then ScriptCurGO.Sub_007C7E30(newplayername);
 end;
 
 { $00648628 }
@@ -2095,14 +2095,14 @@ procedure SetGameObjectPlayerNameByHandle(gohandle:Integer;const newplayername:A
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohandle);
+ Obj := ScriptGO(gohandle);
  if Obj<>nil then Obj.Sub_007C7E30(newplayername);
 end;
 
 { $00648648 }
 procedure SetGameObjectMyVirtualDirection(X,Y,Z:Single);
 stdcall;
-begin if Sub_00705944.Sub_00705D48 then Sub_00705944.Sub_00705D38.Sub_007CC138(Sub_004A2144(X, Y, Z));
+begin if Sub_00705944.Sub_00705D48 then ScriptCurGO.Sub_007CC138(Sub_004A2144(X, Y, Z));
 end;
 
 { $00648688 }
@@ -2113,7 +2113,7 @@ var
   Owner0: TXGameObject;
   Vector1: TAffineVector;
 begin
- Owner0 := Sub_00705944.Sub_00706090(gohandle);
+ Owner0 := ScriptGO(gohandle);
  if Owner0=nil then goto Missing;
  Vector1 := Sub_004A2144(x, y, z);
  Owner0.Sub_007CC138(Vector1);
@@ -2125,7 +2125,7 @@ end;
 function GetGameObjectMyEpsilonDistance():Single;stdcall;
 begin
 
- if Sub_00705944.Sub_00705D48 then Result := Sub_00705944.Sub_00705D38.Field0495.F3C else Result := 1.0;
+ if Sub_00705944.Sub_00705D48 then Result := TXTrackPoint(ScriptCurGO.FField0495).F3C else Result := 1.0;
 end;
 
 { $006486F8 }
@@ -2133,15 +2133,15 @@ function GetGameObjectEpsilonDistanceByHandle(gohandle:Integer):Single;stdcall;
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohandle);
- if Obj<>nil then Result := Obj.Field0495.F3C else Result := 1.0;
+ Obj := ScriptGO(gohandle);
+ if Obj<>nil then Result := TXTrackPoint(Obj.FField0495).F3C else Result := 1.0;
 end;
 
 { $0064872C }
 procedure SetGameObjectMyEpsilonDistance(epsilondistance:Single);stdcall;
 begin
 
- if Sub_00705944.Sub_00705D48 then Sub_00705944.Sub_00705D38.Field0495.F3C:=epsilondistance;
+ if Sub_00705944.Sub_00705D48 then TXTrackPoint(ScriptCurGO.FField0495).F3C:=epsilondistance;
 end;
 
 { $00648758 }
@@ -2149,15 +2149,15 @@ procedure SetGameObjectEpsilonDistanceByHandle(gohandle:Integer;epsilondistance:
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohandle);
- if Obj<>nil then Obj.Field0495.F3C:=epsilondistance;
+ Obj := ScriptGO(gohandle);
+ if Obj<>nil then TXTrackPoint(Obj.FField0495).F3C:=epsilondistance;
 end;
 
 { $0064877C }
 function GetGameObjectMyEpsilonAngle():Single;stdcall;
 begin
 
- if Sub_00705944.Sub_00705D48 then Result := Sub_00705944.Sub_00705D38.Field0495.F40 else Result := 1.0;
+ if Sub_00705944.Sub_00705D48 then Result := TXTrackPoint(ScriptCurGO.FField0495).F40 else Result := 1.0;
 end;
 
 { $006487B0 }
@@ -2165,15 +2165,15 @@ function GetGameObjectEpsilonAngleByHandle(gohandle:Integer):Single;stdcall;
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohandle);
- if Obj<>nil then Result := Obj.Field0495.F40 else Result := 1.0;
+ Obj := ScriptGO(gohandle);
+ if Obj<>nil then Result := TXTrackPoint(Obj.FField0495).F40 else Result := 1.0;
 end;
 
 { $006487E4 }
 procedure SetGameObjectMyEpsilonAngle(epsilonangle:Single);stdcall;
 begin
 
- if Sub_00705944.Sub_00705D48 then Sub_00705944.Sub_00705D38.Field0495.F40:=epsilonangle;
+ if Sub_00705944.Sub_00705D48 then TXTrackPoint(ScriptCurGO.FField0495).F40:=epsilonangle;
 end;
 
 { $00648810 }
@@ -2181,8 +2181,8 @@ procedure SetGameObjectEpsilonAngleByHandle(gohandle:Integer;epsilonangle:Single
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohandle);
- if Obj<>nil then Obj.Field0495.F40:=epsilonangle;
+ Obj := ScriptGO(gohandle);
+ if Obj<>nil then TXTrackPoint(Obj.FField0495).F40:=epsilonangle;
 end;
 
 { $00648834 }
@@ -2251,7 +2251,7 @@ end;
 procedure SetGameObjectMyOffsetY(y:Single);stdcall;
 begin
 
- if Sub_00705944.Sub_00705D48 then Sub_00705944.Sub_00705D38.ObjectData.OffsetProperty.F10:=y;
+ if Sub_00705944.Sub_00705D48 then ScriptCurGO.ObjectData.OffsetProperty.F10:=y;
 end;
 
 { $00648B9C }
@@ -2259,7 +2259,7 @@ procedure SetGameObjectOffsetYByHandle(gohandle:Integer;y:Single);stdcall;
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohandle);
+ Obj := ScriptGO(gohandle);
  if Obj<>nil then Obj.ObjectData.OffsetProperty.F10:=y;
 end;
 
@@ -2267,7 +2267,7 @@ end;
 function GetGameObjectMyOffsetY():Single;stdcall;
 begin
 
- if Sub_00705944.Sub_00705D48 then Result := Sub_00705944.Sub_00705D38.Sub_007CA844 else Result := 0.0;
+ if Sub_00705944.Sub_00705D48 then Result := ScriptCurGO.Sub_007CA844 else Result := 0.0;
 end;
 
 { $00648BF4 }
@@ -2275,7 +2275,7 @@ function GetGameObjectOffsetYByHandle(gohandle:Integer):Single;stdcall;
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohandle);
+ Obj := ScriptGO(gohandle);
  if Obj<>nil then Result := Obj.Sub_007CA844 else Result := 0.0;
 end;
 
@@ -2289,12 +2289,12 @@ var
 begin
  Value0 := Sub_00705944.Sub_00705D48;
  if not (Value0) then goto Branch1;
- Owner1 := Sub_00705944.Sub_00706090(gohandle);
+ Owner1 := ScriptGO(gohandle);
  if Owner1=nil then goto Missing;
- Sub_00705944.Sub_00705D38.Field0495.F78:=Owner1;
+ TXTrackPoint(ScriptCurGO.FField0495).F78:=Owner1;
  goto Branch1;
  Missing:
- Sub_00705944.Sub_00705D38.Field0495.F78:=0;
+ TXTrackPoint(ScriptCurGO.FField0495).F78:=0;
  Branch1:
  ;
 end;
@@ -2307,10 +2307,10 @@ var
   Owner0: TXGameObject;
   Value1: TXGameObject;
 begin
- Owner0 := Sub_00705944.Sub_00706090(gohandle);
- Value1 := Sub_00705944.Sub_00706090(targetgohandle);
+ Owner0 := ScriptGO(gohandle);
+ Value1 := ScriptGO(targetgohandle);
  if Owner0=nil then goto Missing;
- Owner0.Field0495.F78:=Value1;
+ TXTrackPoint(Owner0.FField0495).F78:=Value1;
  Missing:
  ;
 end;
@@ -2324,7 +2324,7 @@ var
 begin
  Value0 := Sub_00705944.Sub_00705D48;
  if not (Value0) then goto Missing;
- Sub_00705944.Sub_00705D38.Field0495.Sub_007D2788(Sub_008470D4(rotatingmode));
+ TXTrackPoint(ScriptCurGO.FField0495).Sub_007D2788(Sub_008470D4(rotatingmode));
  Missing:
  ;
 end;
@@ -2334,8 +2334,8 @@ procedure SetGameObjectTargetRotatingModeByHandle(gohandle:Integer;const rotatin
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohandle);
- if Obj<>nil then Obj.Field0495.Sub_007D2788(Sub_008470D4(rotatingmode));
+ Obj := ScriptGO(gohandle);
+ if Obj<>nil then TXTrackPoint(Obj.FField0495).Sub_007D2788(Sub_008470D4(rotatingmode));
 end;
 
 { $00648D14 }
@@ -2349,24 +2349,24 @@ begin
   Result := Result; Result := Result; Result := Result;
   Result := False;
   if not Sub_00705944.Sub_00705D48 then Exit;
-  G := Sub_00705944.Sub_00705D38;
+  G := ScriptCurGO;
   W := V;
   
   begin
-    G.Field0495.F80 := W;
-    D := Sub_004A67B8(G.Field0495.Sub_007D2570(3)) * G008F4BE4;
+    TXTrackPoint(G.FField0495).F80 := W;
+    D := Sub_004A67B8(TXTrackPoint(G.FField0495).Sub_007D2570(3)) * G008F4BE4;
   end;
   Result := D >= MaxD;
   if not Result then Exit;
-  if G.Field0495.Sub_007D2678(3) then
-    G.Field0495.F4C := S1
+  if TXTrackPoint(G.FField0495).Sub_007D2678(3) then
+    TXTrackPoint(G.FField0495).F4C := S1
   else
-    G.Field0495.F4C := S2;
-  G.Field0495.F50 := S3;
+    TXTrackPoint(G.FField0495).F4C := S2;
+  TXTrackPoint(G.FField0495).F50 := S3;
   if Flag then
-     G.Field0495.F49 := G.Field0495.F49 + [fa]
+     TXTrackPoint(G.FField0495).F49 := TXTrackPoint(G.FField0495).F49 + [fa]
   else
-     G.Field0495.F49 := G.Field0495.F49 - [fa];
+     TXTrackPoint(G.FField0495).F49 := TXTrackPoint(G.FField0495).F49 - [fa];
   if Dur <= 0 then Dur := 1000;
   if Spd <= 0 then Spd := 45;
   K := Sub_004A6A6C((Spd / 2 + D) / Spd);
@@ -2374,9 +2374,9 @@ begin
   if K <= 0 then K := 1;
   
   begin
-    G.Field0495.F38 := G.Field0495.F34 * D / (Dur * K);
-    G.Field0495.F128 := K;
-    G.Field0495.Sub_007D2788(3);
+    TXTrackPoint(G.FField0495).F38 := TXTrackPoint(G.FField0495).F34 * D / (Dur * K);
+    TXTrackPoint(G.FField0495).F128 := K;
+    TXTrackPoint(G.FField0495).Sub_007D2788(3);
   end;
 end;
 
@@ -2390,23 +2390,23 @@ var
 begin
   Result := False;
   if Sub_00705944.Sub_00705D48 then begin
-    M := Sub_00705944.Sub_00705D38;
+    M := ScriptCurGO;
     V := P;
      begin
-      M.Field0495.F8C := V;
-      D := Sub_004A67B8(M.Field0495.Sub_007D2570(2)) * G008F4BE4;
+      TXTrackPoint(M.FField0495).F8C := V;
+      D := Sub_004A67B8(TXTrackPoint(M.FField0495).Sub_007D2570(2)) * G008F4BE4;
     end;
     Result := D >= Lim;
     if Result then begin
-      if M.Field0495.Sub_007D2678(2) then
-        M.Field0495.F4C := S1
+      if TXTrackPoint(M.FField0495).Sub_007D2678(2) then
+        TXTrackPoint(M.FField0495).F4C := S1
       else
-        M.Field0495.F4C := S2;
-      M.Field0495.F50 := S3;
+        TXTrackPoint(M.FField0495).F4C := S2;
+      TXTrackPoint(M.FField0495).F50 := S3;
       if B then
-         M.Field0495.F49 := M.Field0495.F49 + [e0]
+         TXTrackPoint(M.FField0495).F49 := TXTrackPoint(M.FField0495).F49 + [e0]
       else
-         M.Field0495.F49 := M.Field0495.F49 - [e0];
+         TXTrackPoint(M.FField0495).F49 := TXTrackPoint(M.FField0495).F49 - [e0];
       if N <= 0 then
         N := 1000;
       if F <= 0 then
@@ -2414,9 +2414,9 @@ begin
       I := Sub_004A6A6C((F / 2 + D) / F) - 1;
       if I <= 0 then
         I := 1;
-      M.Field0495.F38 := M.Field0495.F34 * D / (N * I);
-      M.Field0495.F128 := I;
-      M.Field0495.Sub_007D2788(2);
+      TXTrackPoint(M.FField0495).F38 := TXTrackPoint(M.FField0495).F34 * D / (N * I);
+      TXTrackPoint(M.FField0495).F128 := I;
+      TXTrackPoint(M.FField0495).Sub_007D2788(2);
     end;
   end;
 end;
@@ -2433,30 +2433,30 @@ var
   C3: TXTrackPoint;
 begin
   Result := False;
-  O := Sub_00705944.Sub_00706090(Id);
+  O := ScriptGO(Id);
   if O = nil then Exit;
   V[0] := X; V[1] := Y; V[2] := Z;
-  C := O.Field0495;
+  C := TXTrackPoint(O.FField0495);
   C.F80 := V;
   D := Sub_004A67B8(C.Sub_007D2570(3)) * G008F4BE4;
   Result := D >= MinD;
   if Result then begin
-    if O.Field0495.Sub_007D2678(3) then
-      O.Field0495.F4C := S1
+    if TXTrackPoint(O.FField0495).Sub_007D2678(3) then
+      TXTrackPoint(O.FField0495).F4C := S1
     else
-      O.Field0495.F4C := S2;
-    O.Field0495.F50 := S3;
+      TXTrackPoint(O.FField0495).F4C := S2;
+    TXTrackPoint(O.FField0495).F50 := S3;
     if Flag then begin
-      C2 := O.Field0495; C2.F49 := C2.F49 + [e0];
+      C2 := TXTrackPoint(O.FField0495); C2.F49 := C2.F49 + [e0];
     end else begin
-      C2 := O.Field0495; C2.F49 := C2.F49 - [e0];
+      C2 := TXTrackPoint(O.FField0495); C2.F49 := C2.F49 - [e0];
     end;
     if N <= 0 then N := 1000;
     if Angle <= 0 then Angle := 45;
     K := Sub_004A6A6C((Angle / 2 + D) / Angle) - 1;
     if K <= 0 then K := 1;
     K := K; K := K;
-    C3 := O.Field0495;
+    C3 := TXTrackPoint(O.FField0495);
     C3.F38 := C3.F34 * D / (N * K);
     C3.F128 := K;
     C3.Sub_007D2788(3);
@@ -2474,26 +2474,26 @@ var
   W: TXTrackPoint;
 begin
   Result := False;
-  O := Sub_00705944.Sub_00706090(Name);
+  O := ScriptGO(Name);
   if O <> nil then begin
     V[0] := X;
     V[1] := Y;
     V[2] := Z;
-    W := O.Field0495;
+    W := TXTrackPoint(O.FField0495);
     W.F8C := V;
     D := Sub_004A67B8(W.Sub_007D2570(2)) * G008F4BE4;
     Result := D >= Lim;
     if Result then begin
-      if O.Field0495.Sub_007D2678(2) then O.Field0495.F4C := S1 else O.Field0495.F4C := S2;
-      O.Field0495.F50 := S3;
-      if B then O.Field0495.F49 := O.Field0495.F49 + [e0] else O.Field0495.F49 := O.Field0495.F49 - [e0];
+      if TXTrackPoint(O.FField0495).Sub_007D2678(2) then TXTrackPoint(O.FField0495).F4C := S1 else TXTrackPoint(O.FField0495).F4C := S2;
+      TXTrackPoint(O.FField0495).F50 := S3;
+      if B then TXTrackPoint(O.FField0495).F49 := TXTrackPoint(O.FField0495).F49 + [e0] else TXTrackPoint(O.FField0495).F49 := TXTrackPoint(O.FField0495).F49 - [e0];
       if N <= 0 then N := 1000;
       if not (Speed > 0) then Speed := 45;
       K := Sub_004A6A6C((Speed / 2 + D) / Speed) - 1;
       if K <= 0 then K := 1;
-      O.Field0495.F38 := O.Field0495.F34 * D / (N * K);
-      O.Field0495.F128 := K;
-      O.Field0495.Sub_007D2788(2);
+      TXTrackPoint(O.FField0495).F38 := TXTrackPoint(O.FField0495).F34 * D / (N * K);
+      TXTrackPoint(O.FField0495).F128 := K;
+      TXTrackPoint(O.FField0495).Sub_007D2788(2);
     end;
   end;
 end;
@@ -2512,10 +2512,10 @@ begin
  FrameVector0[0]:=x;
  FrameVector0[1]:=y;
  FrameVector0[2]:=z;
- Data2 := Sub_00705944.Sub_00705D38.Field0495;
- Data2.F80:=FrameVector0[0];
- Data2.F84:=FrameVector0[1];
- Data2.F88:=FrameVector0[2];
+ Data2 := TXTrackPoint(ScriptCurGO.FField0495);
+ Data2.F80[0]:=FrameVector0[0];
+ Data2.F80[1]:=FrameVector0[1];
+ Data2.F80[2]:=FrameVector0[2];
  Missing:
  ;
 end;
@@ -2529,15 +2529,15 @@ var
   Value0: TXGameObject;
   Data2: TXTrackPoint;
 begin
- Value0 := Sub_00705944.Sub_00706090(gohandle);
+ Value0 := ScriptGO(gohandle);
  if (Value0=nil) then goto Missing;
  FrameVector0[0]:=x;
  FrameVector0[1]:=y;
  FrameVector0[2]:=z;
- Data2 := Value0.Field0495;
- Data2.F80:=FrameVector0[0];
- Data2.F84:=FrameVector0[1];
- Data2.F88:=FrameVector0[2];
+ Data2 := TXTrackPoint(Value0.FField0495);
+ Data2.F80[0]:=FrameVector0[0];
+ Data2.F80[1]:=FrameVector0[1];
+ Data2.F80[2]:=FrameVector0[2];
  Missing:
  ;
 end;
@@ -2552,7 +2552,7 @@ var
 begin
  Value0 := Sub_00705944.Sub_00705D48;
  if not (Value0) then goto Missing;
- Vector1 := Sub_00705944.Sub_00705D38.Field0495.Sub_007D2404;
+ Vector1 := TXTrackPoint(ScriptCurGO.FField0495).Sub_007D2404;
  x := Vector1[0];
  y := Vector1[1];
  z := Vector1[2];
@@ -2567,8 +2567,8 @@ stdcall;
 var
   Obj: TXGameObject;
   V: TAffineVector;
-begin Obj := Sub_00705944.Sub_00706090(Handle);
-if Obj<>nil then begin V := Obj.Field0495.Sub_007D2404;
+begin Obj := ScriptGO(Handle);
+if Obj<>nil then begin V := TXTrackPoint(Obj.FField0495).Sub_007D2404;
 X := V[0];
 Y := V[1];
 Z := V[2];
@@ -2589,10 +2589,10 @@ begin
  FrameVector0[0]:=x;
  FrameVector0[1]:=y;
  FrameVector0[2]:=z;
- Data2 := Sub_00705944.Sub_00705D38.Field0495;
- Data2.F8C:=FrameVector0[0];
- Data2.F90:=FrameVector0[1];
- Data2.F94:=FrameVector0[2];
+ Data2 := TXTrackPoint(ScriptCurGO.FField0495);
+ Data2.F8C[0]:=FrameVector0[0];
+ Data2.F8C[1]:=FrameVector0[1];
+ Data2.F8C[2]:=FrameVector0[2];
  Missing:
  ;
 end;
@@ -2606,15 +2606,15 @@ var
   Value0: TXGameObject;
   Data2: TXTrackPoint;
 begin
- Value0 := Sub_00705944.Sub_00706090(gohandle);
+ Value0 := ScriptGO(gohandle);
  if (Value0=nil) then goto Missing;
  FrameVector0[0]:=x;
  FrameVector0[1]:=y;
  FrameVector0[2]:=z;
- Data2 := Value0.Field0495;
- Data2.F8C:=FrameVector0[0];
- Data2.F90:=FrameVector0[1];
- Data2.F94:=FrameVector0[2];
+ Data2 := TXTrackPoint(Value0.FField0495);
+ Data2.F8C[0]:=FrameVector0[0];
+ Data2.F8C[1]:=FrameVector0[1];
+ Data2.F8C[2]:=FrameVector0[2];
  Missing:
  ;
 end;
@@ -2624,7 +2624,7 @@ procedure GetGameObjectMyRotatingTargetCoords(var X,Y,Z:Single);
 stdcall;
 var
   V: TAffineVector;
-begin if Sub_00705944.Sub_00705D48 then begin V := Sub_00705944.Sub_00705D38.Field0495.F8C;
+begin if Sub_00705944.Sub_00705D48 then begin V := TXTrackPoint(ScriptCurGO.FField0495).F8C;
 X := V[0];
 Y := V[1];
 Z := V[2];
@@ -2638,8 +2638,8 @@ stdcall;
 var
   V: TAffineVector;
   Obj: TXGameObject;
-begin Obj := Sub_00705944.Sub_00706090(Handle);
-if Obj<>nil then begin V := Obj.Field0495.F8C;
+begin Obj := ScriptGO(Handle);
+if Obj<>nil then begin V := TXTrackPoint(Obj.FField0495).F8C;
 X := V[0];
 Y := V[1];
 Z := V[2];
@@ -2651,7 +2651,7 @@ function GetGameObjectOnStateFrameChangedByHandle(gohandle:Integer):AnsiString;s
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohandle);
+ Obj := ScriptGO(gohandle);
  if Obj<>nil then Result := Obj.Field0556 else Result := '';
 end;
 
@@ -2660,7 +2660,7 @@ procedure SetGameObjectOnStateFrameChangedByHandle(gohandle:Integer;const state:
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohandle);
+ Obj := ScriptGO(gohandle);
  if Obj<>nil then Obj.Sub_007D0570(state);
 end;
 
@@ -2668,14 +2668,14 @@ end;
 function GetGameObjectMyOnStateFrameChanged():AnsiString;stdcall;
 begin
 
- if Sub_00705944.Sub_00705D48 then Result := Sub_00705944.Sub_00705D38.Field0556 else Result := '';
+ if Sub_00705944.Sub_00705D48 then Result := ScriptCurGO.Field0556 else Result := '';
 end;
 
 { $00649674 }
 procedure SetGameObjectMyOnStateFrameChanged(const state:AnsiString);stdcall;
 begin
 
- if Sub_00705944.Sub_00705D48 then Sub_00705944.Sub_00705D38.Sub_007D0570(state);
+ if Sub_00705944.Sub_00705D48 then ScriptCurGO.Sub_007D0570(state);
 end;
 
 { $0064969C }
@@ -2683,7 +2683,7 @@ function GetGameObjectOnStateEndFrameReachedByHandle(gohandle:Integer):AnsiStrin
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohandle);
+ Obj := ScriptGO(gohandle);
  if Obj<>nil then Result := Obj.Field0553 else Result := '';
 end;
 
@@ -2692,7 +2692,7 @@ procedure SetGameObjectOnStateEndFrameReachedByHandle(gohandle:Integer;const sta
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohandle);
+ Obj := ScriptGO(gohandle);
  if Obj<>nil then Obj.Sub_007D05A4(state);
 end;
 
@@ -2700,14 +2700,14 @@ end;
 function GetGameObjectMyOnStateEndFrameReached():AnsiString;stdcall;
 begin
 
- if Sub_00705944.Sub_00705D48 then Result := Sub_00705944.Sub_00705D38.Field0553 else Result := '';
+ if Sub_00705944.Sub_00705D48 then Result := ScriptCurGO.Field0553 else Result := '';
 end;
 
 { $00649730 }
 procedure SetGameObjectMyOnStateEndFrameReached(const state:AnsiString);stdcall;
 begin
 
- if Sub_00705944.Sub_00705D48 then Sub_00705944.Sub_00705D38.Sub_007D05A4(state);
+ if Sub_00705944.Sub_00705D48 then ScriptCurGO.Sub_007D05A4(state);
 end;
 
 { $00649758 }
@@ -2715,7 +2715,7 @@ function GetGameObjectOnStateStartFrameReachedByHandle(gohandle:Integer):AnsiStr
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohandle);
+ Obj := ScriptGO(gohandle);
  if Obj<>nil then Result := Obj.Field0558 else Result := '';
 end;
 
@@ -2724,7 +2724,7 @@ procedure SetGameObjectOnStateStartFrameReachedByHandle(gohandle:Integer;const s
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohandle);
+ Obj := ScriptGO(gohandle);
  if Obj<>nil then Obj.Sub_007D05D8(state);
 end;
 
@@ -2732,14 +2732,14 @@ end;
 function GetGameObjectMyOnStateStartFrameReached():AnsiString;stdcall;
 begin
 
- if Sub_00705944.Sub_00705D48 then Result := Sub_00705944.Sub_00705D38.Field0558 else Result := '';
+ if Sub_00705944.Sub_00705D48 then Result := ScriptCurGO.Field0558 else Result := '';
 end;
 
 { $006497EC }
 procedure SetGameObjectMyOnStateStartFrameReached(const state:AnsiString);stdcall;
 begin
 
- if Sub_00705944.Sub_00705D48 then Sub_00705944.Sub_00705D38.Sub_007D05D8(state);
+ if Sub_00705944.Sub_00705D48 then ScriptCurGO.Sub_007D05D8(state);
 end;
 
 { $00649814 }
@@ -2747,8 +2747,8 @@ function GetGameObjectOnStatePointChangedByHandle(gohandle:Integer):AnsiString;s
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohandle);
- if Obj<>nil then Result := Obj.Field0495.F58 else Result := '';
+ Obj := ScriptGO(gohandle);
+ if Obj<>nil then Result := TXTrackPoint(Obj.FField0495).F58 else Result := '';
 end;
 
 { $00649850 }
@@ -2756,22 +2756,22 @@ procedure SetGameObjectOnStatePointChangedByHandle(gohandle:Integer;const state:
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohandle);
- if Obj<>nil then Obj.Field0495.F58:=state;
+ Obj := ScriptGO(gohandle);
+ if Obj<>nil then TXTrackPoint(Obj.FField0495).F58:=state;
 end;
 
 { $00649880 }
 function GetGameObjectMyOnStatePointChanged():AnsiString;stdcall;
 begin
 
- if Sub_00705944.Sub_00705D48 then Result := Sub_00705944.Sub_00705D38.Field0495.F58 else Result := '';
+ if Sub_00705944.Sub_00705D48 then Result := TXTrackPoint(ScriptCurGO.FField0495).F58 else Result := '';
 end;
 
 { $006498C0 }
 procedure SetGameObjectMyOnStatePointChanged(const state:AnsiString);stdcall;
 begin
 
- if Sub_00705944.Sub_00705D48 then Sub_00705944.Sub_00705D38.Field0495.F58:=state;
+ if Sub_00705944.Sub_00705D48 then TXTrackPoint(ScriptCurGO.FField0495).F58:=state;
 end;
 
 { $006498F0 }
@@ -2779,8 +2779,8 @@ function GetGameObjectOnStateEndPointReachedByHandle(gohandle:Integer):AnsiStrin
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohandle);
- if Obj<>nil then Result := Obj.Field0495.F5C else Result := '';
+ Obj := ScriptGO(gohandle);
+ if Obj<>nil then Result := TXTrackPoint(Obj.FField0495).F5C else Result := '';
 end;
 
 { $0064992C }
@@ -2788,22 +2788,22 @@ procedure SetGameObjectOnStateEndPointReachedByHandle(gohandle:Integer;const sta
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohandle);
- if Obj<>nil then Obj.Field0495.Sub_007D2070(state);
+ Obj := ScriptGO(gohandle);
+ if Obj<>nil then TXTrackPoint(Obj.FField0495).Sub_007D2070(state);
 end;
 
 { $00649954 }
 function GetGameObjectMyOnStateEndPointReached():AnsiString;stdcall;
 begin
 
- if Sub_00705944.Sub_00705D48 then Result := Sub_00705944.Sub_00705D38.Field0495.F5C else Result := '';
+ if Sub_00705944.Sub_00705D48 then Result := TXTrackPoint(ScriptCurGO.FField0495).F5C else Result := '';
 end;
 
 { $00649994 }
 procedure SetGameObjectMyOnStateEndPointReached(const state:AnsiString);stdcall;
 begin
 
- if Sub_00705944.Sub_00705D48 then Sub_00705944.Sub_00705D38.Field0495.Sub_007D2070(state);
+ if Sub_00705944.Sub_00705D48 then TXTrackPoint(ScriptCurGO.FField0495).Sub_007D2070(state);
 end;
 
 { $006499C4 }
@@ -2811,8 +2811,8 @@ function GetGameObjectOnStateStartPointReachedByHandle(gohandle:Integer):AnsiStr
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohandle);
- if Obj<>nil then Result := Obj.Field0495.F60 else Result := '';
+ Obj := ScriptGO(gohandle);
+ if Obj<>nil then Result := TXTrackPoint(Obj.FField0495).F60 else Result := '';
 end;
 
 { $00649A00 }
@@ -2820,29 +2820,29 @@ procedure SetGameObjectOnStateStartPointReachedByHandle(gohandle:Integer;const s
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohandle);
- if Obj<>nil then Obj.Field0495.F60:=state;
+ Obj := ScriptGO(gohandle);
+ if Obj<>nil then TXTrackPoint(Obj.FField0495).F60:=state;
 end;
 
 { $00649A30 }
 function GetGameObjectMyOnStateStartPointReached():AnsiString;stdcall;
 begin
 
- if Sub_00705944.Sub_00705D48 then Result := Sub_00705944.Sub_00705D38.Field0495.F60 else Result := '';
+ if Sub_00705944.Sub_00705D48 then Result := TXTrackPoint(ScriptCurGO.FField0495).F60 else Result := '';
 end;
 
 { $00649A70 }
 procedure SetGameObjectMyOnStateStartPointReached(const state:AnsiString);stdcall;
 begin
 
- if Sub_00705944.Sub_00705D48 then Sub_00705944.Sub_00705D38.Field0495.F60:=state;
+ if Sub_00705944.Sub_00705D48 then TXTrackPoint(ScriptCurGO.FField0495).F60:=state;
 end;
 
 { $00649AA0 }
 procedure SetGameObjectMyFly(fly:Boolean);stdcall;
 begin
 
- if Sub_00705944.Sub_00705D48 then Sub_00705944.Sub_00705D38.Sub_007CFE74.F9C:=fly;
+ if Sub_00705944.Sub_00705D48 then ScriptCurGO.Sub_007CFE74.F9C:=fly;
 end;
 
 { $00649AD0 }
@@ -2850,7 +2850,7 @@ procedure SetGameObjectFlyByHandle(gohandle:Integer;fly:Boolean);stdcall;
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohandle);
+ Obj := ScriptGO(gohandle);
  if Obj<>nil then Obj.Sub_007CFE74.F9C:=fly;
 end;
 
@@ -2860,20 +2860,20 @@ stdcall;
 var
   Obj: TXGameObject;
   V: TAffineVector;
-begin if Sub_00705944.Sub_00705D48 then begin Obj := Sub_00705944.Sub_00705D38;
+begin if Sub_00705944.Sub_00705D48 then begin Obj := ScriptCurGO;
 V[0]:=X;
 V[1]:=Y;
 V[2]:=Z;
-Obj.Field0495.FA0:=V;
-Sub_00890D00(Obj.Position, V);
+TXTrackPoint(Obj.FField0495).FA0:=V;
+Obj.Position.Sub_00890D00( V);
 Obj.Sub_007C7FE8(Obj.Position);
 V[0]:=DirX;
 V[1]:=DirY;
 V[2]:=DirZ;
-begin Obj.Field0495.FB8:=V;
-Obj.Field0495.FC4:=Angle;
-Obj.Field0495.FC8:=Speed;
-Obj.Field0495.FD4:=Time;
+begin TXTrackPoint(Obj.FField0495).FB8:=V;
+TXTrackPoint(Obj.FField0495).FC4:=Angle;
+TXTrackPoint(Obj.FField0495).FC8:=Speed;
+TXTrackPoint(Obj.FField0495).FD4:=Time;
 end;
 end;
 end;
@@ -2889,25 +2889,25 @@ var
   Data3: TXTrackPoint;
   Data5: TXTrackPoint;
 begin
- Data1 := Sub_00705944.Sub_00706090(gohandle);
+ Data1 := ScriptGO(gohandle);
  Owner2 := Data1;
  if Owner2<>nil then begin
  FrameVector0[0]:=startpositionx;
  FrameVector0[1]:=startpositiony;
  FrameVector0[2]:=startpositionz;
- Data3 := Owner2.Field0495;
- Data3.FA0:=FrameVector0[0];
- Data3.FA4:=FrameVector0[1];
- Data3.FA8:=FrameVector0[2];
- Sub_00890D00(Owner2.Position, FrameVector0);
+ Data3 := TXTrackPoint(Owner2.FField0495);
+ Data3.FA0[0]:=FrameVector0[0];
+ Data3.FA0[1]:=FrameVector0[1];
+ Data3.FA0[2]:=FrameVector0[2];
+ Owner2.Position.Sub_00890D00( FrameVector0);
  Owner2.Sub_007C7FE8(Owner2.Position);
  FrameVector0[0]:=dirx;
  FrameVector0[1]:=diry;
  FrameVector0[2]:=dirz;
- Data5 := Owner2.Field0495;
- Data5.FB8:=FrameVector0[0];
- Data5.FBC:=FrameVector0[1];
- Data5.FC0:=FrameVector0[2];
+ Data5 := TXTrackPoint(Owner2.FField0495);
+ Data5.FB8[0]:=FrameVector0[0];
+ Data5.FB8[1]:=FrameVector0[1];
+ Data5.FB8[2]:=FrameVector0[2];
  Data5.FC4:=angle;
  Data5.FC8:=speed;
  Data5.FD4:=time;
@@ -2921,7 +2921,7 @@ function GetGameObjectMyTransformedVirtualDirectionX:Single;
 stdcall;
 var
   V: TAffineVector;
-begin if Sub_00705944.Sub_00705D48 then begin V := Sub_00705944.Sub_00705D38.Sub_007CC45C;
+begin if Sub_00705944.Sub_00705D48 then begin V := ScriptCurGO.Sub_007CC45C;
 Result := V[0];
 end;
 end;
@@ -2931,7 +2931,7 @@ function GetGameObjectMyTransformedVirtualDirectionY:Single;
 stdcall;
 var
   V: TAffineVector;
-begin if Sub_00705944.Sub_00705D48 then begin V := Sub_00705944.Sub_00705D38.Sub_007CC45C;
+begin if Sub_00705944.Sub_00705D48 then begin V := ScriptCurGO.Sub_007CC45C;
 Result := V[1];
 end;
 end;
@@ -2941,7 +2941,7 @@ function GetGameObjectMyTransformedVirtualDirectionZ:Single;
 stdcall;
 var
   V: TAffineVector;
-begin if Sub_00705944.Sub_00705D48 then begin V := Sub_00705944.Sub_00705D38.Sub_007CC45C;
+begin if Sub_00705944.Sub_00705D48 then begin V := ScriptCurGO.Sub_007CC45C;
 Result := V[2];
 end;
 end;
@@ -2969,7 +2969,7 @@ label
 var
   Owner0: TXGameObject;
 begin
- Owner0 := Sub_00705944.Sub_00706090(gohandle);
+ Owner0 := ScriptGO(gohandle);
  if Owner0=nil then goto Missing;
  Result := Sub_00846E74(Owner0.AnimationController.CycleModeValue);
  goto Branch1;
@@ -2984,7 +2984,7 @@ procedure SetGameObjectAnimationCyclesModeByHandle(gohandle:Integer;const animat
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohandle);
+ Obj := ScriptGO(gohandle);
  if Obj<>nil then Obj.AnimationController.Sub_0086F168(Sub_00846E94(animationcyclesmode));
 end;
 
@@ -2997,7 +2997,7 @@ var
 begin
  Value0 := Sub_00705944.Sub_00705D48;
  if not (Value0) then goto Missing;
- Result := Sub_00846E74(Sub_00705944.Sub_00705D38.AnimationController.CycleModeValue);
+ Result := Sub_00846E74(ScriptCurGO.AnimationController.CycleModeValue);
  goto Branch1;
  Missing:
  Result := '';
@@ -3014,7 +3014,7 @@ var
 begin
  Value0 := Sub_00705944.Sub_00705D48;
  if not (Value0) then goto Missing;
- Sub_00705944.Sub_00705D38.AnimationController.Sub_0086F168(Sub_00846E94(animationcyclesmode));
+ ScriptCurGO.AnimationController.Sub_0086F168(Sub_00846E94(animationcyclesmode));
  Missing:
  ;
 end;
@@ -3024,7 +3024,7 @@ function GetGameObjectOnStateEndCyclesReachedByHandle(gohandle:Integer):AnsiStri
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohandle);
+ Obj := ScriptGO(gohandle);
  if Obj<>nil then Result := Obj.AnimationController.OnStateEndCyclesReached else Result := '';
 end;
 
@@ -3033,7 +3033,7 @@ procedure SetGameObjectOnStateEndCyclesReachedByHandle(gohandle:Integer;const st
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohandle);
+ Obj := ScriptGO(gohandle);
  if Obj<>nil then Obj.AnimationController.Sub_0086F3F8(state);
 end;
 
@@ -3041,14 +3041,14 @@ end;
 function GetGameObjectMyOnStateEndCyclesReached():AnsiString;stdcall;
 begin
 
- if Sub_00705944.Sub_00705D48 then Result := Sub_00705944.Sub_00705D38.AnimationController.OnStateEndCyclesReached else Result := '';
+ if Sub_00705944.Sub_00705D48 then Result := ScriptCurGO.AnimationController.OnStateEndCyclesReached else Result := '';
 end;
 
 { $00649F00 }
 procedure SetGameObjectMyOnStateEndCyclesReached(const state:AnsiString);stdcall;
 begin
 
- if Sub_00705944.Sub_00705D48 then Sub_00705944.Sub_00705D38.AnimationController.Sub_0086F3F8(state);
+ if Sub_00705944.Sub_00705D48 then ScriptCurGO.AnimationController.Sub_0086F3F8(state);
 end;
 
 { $00649F30 }
@@ -3056,7 +3056,7 @@ function GetGameObjectOnStateStartCyclesReachedByHandle(gohandle:Integer):AnsiSt
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohandle);
+ Obj := ScriptGO(gohandle);
  if Obj<>nil then Result := Obj.AnimationController.OnStateStartCyclesReached else Result := '';
 end;
 
@@ -3065,7 +3065,7 @@ procedure SetGameObjectOnStateStartCyclesReachedByHandle(gohandle:Integer;const 
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohandle);
+ Obj := ScriptGO(gohandle);
  if Obj<>nil then Obj.AnimationController.Sub_0086F420(state);
 end;
 
@@ -3073,14 +3073,14 @@ end;
 function GetGameObjectMyOnStateStartCyclesReached():AnsiString;stdcall;
 begin
 
- if Sub_00705944.Sub_00705D48 then Result := Sub_00705944.Sub_00705D38.AnimationController.OnStateStartCyclesReached else Result := '';
+ if Sub_00705944.Sub_00705D48 then Result := ScriptCurGO.AnimationController.OnStateStartCyclesReached else Result := '';
 end;
 
 { $00649FD4 }
 procedure SetGameObjectMyOnStateStartCyclesReached(const state:AnsiString);stdcall;
 begin
 
- if Sub_00705944.Sub_00705D48 then Sub_00705944.Sub_00705D38.AnimationController.Sub_0086F420(state);
+ if Sub_00705944.Sub_00705D48 then ScriptCurGO.AnimationController.Sub_0086F420(state);
 end;
 
 { $0064A004 }
@@ -3088,8 +3088,8 @@ function GetGameObjectOnStateDistanceToPointByHandle(gohandle:Integer):AnsiStrin
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohandle);
- if Obj<>nil then Result := Obj.Field0495.F64 else Result := '';
+ Obj := ScriptGO(gohandle);
+ if Obj<>nil then Result := TXTrackPoint(Obj.FField0495).F64 else Result := '';
 end;
 
 { $0064A040 }
@@ -3099,10 +3099,10 @@ label
 var
   Owner0: TXGameObject;
 begin
- Owner0 := Sub_00705944.Sub_00706090(gohandle);
+ Owner0 := ScriptGO(gohandle);
  if Owner0=nil then goto Missing;
- Owner0.Field0495.F64:=state;
- Owner0.Field0495.F54:=distance;
+ TXTrackPoint(Owner0.FField0495).F64:=state;
+ TXTrackPoint(Owner0.FField0495).F54:=distance;
  Missing:
  ;
 end;
@@ -3111,7 +3111,7 @@ end;
 function GetGameObjectMyOnStateDistanceToPoint():AnsiString;stdcall;
 begin
 
- if Sub_00705944.Sub_00705D48 then Result := Sub_00705944.Sub_00705D38.Field0495.F64 else Result := '';
+ if Sub_00705944.Sub_00705D48 then Result := TXTrackPoint(ScriptCurGO.FField0495).F64 else Result := '';
 end;
 
 { $0064A0BC }
@@ -3123,8 +3123,8 @@ var
 begin
  Value0 := Sub_00705944.Sub_00705D48;
  if not (Value0) then goto Missing;
- Sub_00705944.Sub_00705D38.Field0495.F64:=state;
- Sub_00705944.Sub_00705D38.Field0495.F54:=distance;
+ TXTrackPoint(ScriptCurGO.FField0495).F64:=state;
+ TXTrackPoint(ScriptCurGO.FField0495).F54:=distance;
  Missing:
  ;
 end;
@@ -3145,24 +3145,24 @@ var
   Target: TAffineVector;
   Direction: TAffineVector;
 begin
-if Sub_00705944.Sub_00705D48 then begin Obj := Sub_00705944.Sub_00705D38;
+if Sub_00705944.Sub_00705D48 then begin Obj := ScriptCurGO;
 Start[0]:=startpositionx;
 Start[1]:=startpositiony;
 Start[2]:=startpositionz;
 Target[0]:=targetcoordx;
 Target[1]:=targetcoordy;
 Target[2]:=targetcoordz;
-Obj.Field0495.FAC:=Target;
-Obj.Field0495.FA0:=Start;
-Sub_00890D00(Obj.Position, Start);
+TXTrackPoint(Obj.FField0495).FAC:=Target;
+TXTrackPoint(Obj.FField0495).FA0:=Start;
+Obj.Position.Sub_00890D00( Start);
 Obj.Sub_007C7FE8(Obj.Position);
 Direction := Sub_004A2504(Target, Start);
 Direction[1]:=0;
 Sub_004A328C(Direction);
-Obj.Field0495.FB8:=Direction;
-Obj.Field0495.FC4:=Sub_00847314(Start, Target, speed);
-Obj.Field0495.FC8:=speed;
-Obj.Field0495.FD4:=time;
+TXTrackPoint(Obj.FField0495).FB8:=Direction;
+TXTrackPoint(Obj.FField0495).FC4:=Sub_00847314(Start, Target, speed);
+TXTrackPoint(Obj.FField0495).FC8:=speed;
+TXTrackPoint(Obj.FField0495).FD4:=time;
 end;
 end;
 
@@ -3183,7 +3183,7 @@ var
   Target: TAffineVector;
   Direction: TAffineVector;
 begin
-Obj := Sub_00705944.Sub_00706090(gohandle);
+Obj := ScriptGO(gohandle);
 if Obj<>nil then begin
 Start[0]:=startpositionx;
 Start[1]:=startpositiony;
@@ -3191,17 +3191,17 @@ Start[2]:=startpositionz;
 Target[0]:=targetcoordx;
 Target[1]:=targetcoordy;
 Target[2]:=targetcoordz;
-Obj.Field0495.FAC:=Target;
-Obj.Field0495.FA0:=Start;
-Sub_00890D00(Obj.Position, Start);
+TXTrackPoint(Obj.FField0495).FAC:=Target;
+TXTrackPoint(Obj.FField0495).FA0:=Start;
+Obj.Position.Sub_00890D00( Start);
 Obj.Sub_007C7FE8(Obj.Position);
 Direction := Sub_004A2504(Target, Start);
 Direction[1]:=0;
 Sub_004A328C(Direction);
-Obj.Field0495.FB8:=Direction;
-Obj.Field0495.FC4:=Sub_00847314(Start, Target, speed);
-Obj.Field0495.FC8:=speed;
-Obj.Field0495.FD4:=time;
+TXTrackPoint(Obj.FField0495).FB8:=Direction;
+TXTrackPoint(Obj.FField0495).FC4:=Sub_00847314(Start, Target, speed);
+TXTrackPoint(Obj.FField0495).FC8:=speed;
+TXTrackPoint(Obj.FField0495).FD4:=time;
 end;
 end;
 
@@ -3221,25 +3221,25 @@ var
   Target: TAffineVector;
   Direction: TAffineVector;
 begin
-if Sub_00705944.Sub_00705D48 then begin Obj := Sub_00705944.Sub_00705D38;
+if Sub_00705944.Sub_00705D48 then begin Obj := ScriptCurGO;
 Start[0]:=startpositionx;
 Start[1]:=startpositiony;
 Start[2]:=startpositionz;
 Target[0]:=targetcoordx;
 Target[1]:=targetcoordy;
 Target[2]:=targetcoordz;
-Obj.Field0495.FAC:=Target;
-Obj.Field0495.FA0:=Start;
-Sub_00890D00(Obj.Position, Start);
+TXTrackPoint(Obj.FField0495).FAC:=Target;
+TXTrackPoint(Obj.FField0495).FA0:=Start;
+Obj.Position.Sub_00890D00( Start);
 Obj.Sub_007C7FE8(Obj.Position);
 Direction := Sub_004A2504(Target, Start);
 Direction[1]:=0;
 Sub_004A328C(Direction);
-Obj.Field0495.FB8:=Direction;
-Obj.Field0495.FC4:=angle;
-Obj.Field0495.FC8:=Sub_008474B8(Start, Target, angle);
-Obj.Field0495.FCC:=7.0/Obj.Field0495.FC8;
-Obj.Field0495.FD4:=time;
+TXTrackPoint(Obj.FField0495).FB8:=Direction;
+TXTrackPoint(Obj.FField0495).FC4:=angle;
+TXTrackPoint(Obj.FField0495).FC8:=Sub_008474B8(Start, Target, angle);
+TXTrackPoint(Obj.FField0495).FCC:=7.0/TXTrackPoint(Obj.FField0495).FC8;
+TXTrackPoint(Obj.FField0495).FD4:=time;
 end;
 end;
 
@@ -3260,7 +3260,7 @@ var
   Target: TAffineVector;
   Direction: TAffineVector;
 begin
-Obj := Sub_00705944.Sub_00706090(gohandle);
+Obj := ScriptGO(gohandle);
 if Obj<>nil then begin
 Start[0]:=startpositionx;
 Start[1]:=startpositiony;
@@ -3268,18 +3268,18 @@ Start[2]:=startpositionz;
 Target[0]:=targetcoordx;
 Target[1]:=targetcoordy;
 Target[2]:=targetcoordz;
-Obj.Field0495.FAC:=Target;
-Obj.Field0495.FA0:=Start;
-Sub_00890D00(Obj.Position, Start);
+TXTrackPoint(Obj.FField0495).FAC:=Target;
+TXTrackPoint(Obj.FField0495).FA0:=Start;
+Obj.Position.Sub_00890D00( Start);
 Obj.Sub_007C7FE8(Obj.Position);
 Direction := Sub_004A2504(Target, Start);
 Direction[1]:=0;
 Sub_004A328C(Direction);
-Obj.Field0495.FB8:=Direction;
-Obj.Field0495.FC4:=angle;
-Obj.Field0495.FC8:=Sub_008474B8(Start, Target, angle);
-Obj.Field0495.FCC:=7.0/Obj.Field0495.FC8;
-Obj.Field0495.FD4:=time;
+TXTrackPoint(Obj.FField0495).FB8:=Direction;
+TXTrackPoint(Obj.FField0495).FC4:=angle;
+TXTrackPoint(Obj.FField0495).FC8:=Sub_008474B8(Start, Target, angle);
+TXTrackPoint(Obj.FField0495).FCC:=7.0/TXTrackPoint(Obj.FField0495).FC8;
+TXTrackPoint(Obj.FField0495).FD4:=time;
 end;
 end;
 
@@ -3301,7 +3301,7 @@ var
   Target: TAffineVector;
   Direction: TAffineVector;
 begin
-Obj := Sub_00705944.Sub_00706090(gohandle);
+Obj := ScriptGO(gohandle);
 if Obj<>nil then begin
 Start[0]:=startpositionx;
 Start[1]:=startpositiony;
@@ -3309,18 +3309,18 @@ Start[2]:=startpositionz;
 Target[0]:=targetcoordx;
 Target[1]:=targetcoordy;
 Target[2]:=targetcoordz;
-Obj.Field0495.FAC:=Target;
-Obj.Field0495.FA0:=Start;
-Sub_00890D00(Obj.Position, Start);
+TXTrackPoint(Obj.FField0495).FAC:=Target;
+TXTrackPoint(Obj.FField0495).FA0:=Start;
+Obj.Position.Sub_00890D00( Start);
 Obj.Sub_007C7FE8(Obj.Position);
 Direction := Sub_004A2504(Target, Start);
 Direction[1]:=0;
 Sub_004A328C(Direction);
-Obj.Field0495.FB8:=Direction;
-Obj.Field0495.FC4:=angle;
-Obj.Field0495.FC8:=Sub_008474B8(Start, Target, angle);
-Obj.Field0495.FCC:=visiblespeed/Obj.Field0495.FC8;
-Obj.Field0495.FD4:=time;
+TXTrackPoint(Obj.FField0495).FB8:=Direction;
+TXTrackPoint(Obj.FField0495).FC4:=angle;
+TXTrackPoint(Obj.FField0495).FC8:=Sub_008474B8(Start, Target, angle);
+TXTrackPoint(Obj.FField0495).FCC:=visiblespeed/TXTrackPoint(Obj.FField0495).FC8;
+TXTrackPoint(Obj.FField0495).FD4:=time;
 end;
 end;
 
@@ -3328,14 +3328,14 @@ end;
 procedure SetGameObjectMyOnStateDirectionReached(const state:AnsiString);stdcall;
 begin
 
- if Sub_00705944.Sub_00705D48 then Sub_00705944.Sub_00705D38.Field0495.F98:=state;
+ if Sub_00705944.Sub_00705D48 then TXTrackPoint(ScriptCurGO.FField0495).F98:=state;
 end;
 
 { $0064A6C4 }
 function GetGameObjectMyOnStateDirectionReached():AnsiString;stdcall;
 begin
 
- if Sub_00705944.Sub_00705D48 then Result := Sub_00705944.Sub_00705D38.Field0495.F98 else Result := '';
+ if Sub_00705944.Sub_00705D48 then Result := TXTrackPoint(ScriptCurGO.FField0495).F98 else Result := '';
 end;
 
 { $0064A704 }
@@ -3343,8 +3343,8 @@ function GetGameObjectOnStateDirectionReachedByHandle(gohandle:Integer):AnsiStri
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohandle);
- if Obj<>nil then Result := Obj.Field0495.F98 else Result := '';
+ Obj := ScriptGO(gohandle);
+ if Obj<>nil then Result := TXTrackPoint(Obj.FField0495).F98 else Result := '';
 end;
 
 { $0064A744 }
@@ -3352,15 +3352,15 @@ procedure SetGameObjectOnStateDirectionReachedByHandle(gohandle:Integer;const st
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohandle);
- if Obj<>nil then Obj.Field0495.F98:=state;
+ Obj := ScriptGO(gohandle);
+ if Obj<>nil then TXTrackPoint(Obj.FField0495).F98:=state;
 end;
 
 { $0064A774 }
 procedure SetGameObjectMyOnStateArrowTargetReached(const state:AnsiString);stdcall;
 begin
 
- if Sub_00705944.Sub_00705D48 then Sub_00705944.Sub_00705D38.Field0495.FE0:=state;
+ if Sub_00705944.Sub_00705D48 then TXTrackPoint(ScriptCurGO.FField0495).FE0:=state;
 end;
 
 { $0064A7A8 }
@@ -3368,8 +3368,8 @@ procedure SetGameObjectOnStateArrowTargetReachedByHandle(gohandle:Integer;const 
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohandle);
- if Obj<>nil then Obj.Field0495.FE0:=state;
+ Obj := ScriptGO(gohandle);
+ if Obj<>nil then TXTrackPoint(Obj.FField0495).FE0:=state;
 end;
 
 { $0064A7D8 }
@@ -3377,29 +3377,29 @@ function GetGameObjectOnStateArrowTargetReachedByHandle(gohandle:Integer):AnsiSt
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohandle);
- if Obj<>nil then Result := Obj.Field0495.FE0;
+ Obj := ScriptGO(gohandle);
+ if Obj<>nil then Result := TXTrackPoint(Obj.FField0495).FE0;
 end;
 
 { $0064A808 }
 function GetGameObjectMyOnStateArrowTargetReached():AnsiString;stdcall;
 begin
 
- if Sub_00705944.Sub_00705D48 then Result := Sub_00705944.Sub_00705D38.Field0495.FE0 else Result := '';
+ if Sub_00705944.Sub_00705D48 then Result := TXTrackPoint(ScriptCurGO.FField0495).FE0 else Result := '';
 end;
 
 { $0064A848 }
 procedure SetGameObjectMyArrowTargetEpsilonDistance(distance:Single);stdcall;
 begin
 
- if Sub_00705944.Sub_00705D48 then Sub_00705944.Sub_00705D38.Field0495.FD8:=distance;
+ if Sub_00705944.Sub_00705D48 then TXTrackPoint(ScriptCurGO.FField0495).FD8:=distance;
 end;
 
 { $0064A878 }
 function GetGameObjectMyArrowTargetEpsilonDistance():Single;stdcall;
 begin
 
- if Sub_00705944.Sub_00705D48 then Result := Sub_00705944.Sub_00705D38.Field0495.FD8;
+ if Sub_00705944.Sub_00705D48 then Result := TXTrackPoint(ScriptCurGO.FField0495).FD8;
 end;
 
 { $0064A8A8 }
@@ -3407,8 +3407,8 @@ procedure SetGameObjectArrowTargetEpsilonDistanceByHandle(gohandle:Integer;dista
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohandle);
- if Obj<>nil then Obj.Field0495.FD8:=distance;
+ Obj := ScriptGO(gohandle);
+ if Obj<>nil then TXTrackPoint(Obj.FField0495).FD8:=distance;
 end;
 
 { $0064A8D0 }
@@ -3421,9 +3421,9 @@ var
 begin
  Value0 := Sub_00705944.Sub_00705D48;
  if not (Value0) then goto Branch1;
- Value1 := (TObject(Sub_00705944.Sub_00705D38.Field0495.F78) is TXGameObject);
+ Value1 := (TObject(TXTrackPoint(ScriptCurGO.FField0495).F78) is TXGameObject);
  if not (Value1) then goto Missing;
- Result := TXGameObject(Sub_00705944.Sub_00705D38.Field0495.F78).Sub_007C7E58;
+ Result := TXGameObject(TXTrackPoint(ScriptCurGO.FField0495).F78).Sub_007C7E58;
  goto Branch2;
  Missing:
  Result := '';
@@ -3444,9 +3444,9 @@ var
 begin
  Value0 := Sub_00705944.Sub_00705D48;
  if not (Value0) then goto Branch1;
- Value1 := (TObject(Sub_00705944.Sub_00705D38.Field0495.F78) is TXGameObject);
+ Value1 := (TObject(TXTrackPoint(ScriptCurGO.FField0495).F78) is TXGameObject);
  if not (Value1) then goto Missing;
- Result := TXGameObject(Sub_00705944.Sub_00705D38.Field0495.F78).Sub_007C7D48;
+ Result := TXGameObject(TXTrackPoint(ScriptCurGO.FField0495).F78).Sub_007C7D48;
  goto Branch2;
  Missing:
  Result := '';
@@ -3474,7 +3474,7 @@ var
   Text1: AnsiString;
   Owner1: TXGameObject;
 begin
- Owner1 := Sub_00705944.Sub_00706090(gohandle);
+ Owner1 := ScriptGO(gohandle);
  Text1 := state;
  if Owner1<>nil then begin
  Owner1.Sub_007CA310(Text1);
@@ -3489,7 +3489,7 @@ stdcall;
 var
   Obj: TXGameObject;
 begin Result := '';
-Obj := Sub_00705944.Sub_00706090(Handle);
+Obj := ScriptGO(Handle);
 if(Obj<>nil)and(Obj.Field0746>0)then Result := TXStateMachine(Sub_007C32EC(Obj)).Sub_00863E74(Obj.Field0746-1);
 end;
 
@@ -3501,7 +3501,7 @@ stdcall;
 var
   Obj: TXGameObject;
 begin
-Obj := Sub_00705944.Sub_00706090(Handle);
+Obj := ScriptGO(Handle);
 if Obj<>nil then begin
 if Obj.Field0743>=0 then begin
 if not SameText(TXStateMachine(Sub_007C32EC(Obj)).Sub_00863E74(Obj.Field0746-1), State)then Obj.Sub_007CA418(State, Time);
@@ -3516,7 +3516,7 @@ stdcall;
 var
   Obj: TXGameObject;
 begin
-if Sub_00705944.Sub_00705D48 then begin Obj := Sub_00705944.Sub_00705D38;
+if Sub_00705944.Sub_00705D48 then begin Obj := ScriptCurGO;
 if Obj<>nil then begin
 if Obj.Field0743>=0 then begin
 if not SameText(TXStateMachine(Sub_007C32EC(Obj)).Sub_00863E74(Obj.Field0746-1), State)then Obj.Sub_007CA418(State, Time);
@@ -3530,7 +3530,7 @@ procedure GameObjectCancelDelayExecuteStateByHandle(gohandle:Integer);stdcall;
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohandle);
+ Obj := ScriptGO(gohandle);
  if Obj<>nil then Obj.Sub_007CA4C0;
 end;
 
@@ -3538,7 +3538,7 @@ end;
 procedure GameObjectMyCancelDelayExecuteState();stdcall;
 begin
 
- if Sub_00705944.Sub_00705D48 then Sub_00705944.Sub_00705D38.Sub_007CA4C0;
+ if Sub_00705944.Sub_00705D48 then ScriptCurGO.Sub_007CA4C0;
 end;
 
 { $0064AC00 }
@@ -3546,7 +3546,7 @@ procedure SetGameObjectValueByHandle(gohandle:Integer;const key:AnsiString;const
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohandle);
+ Obj := ScriptGO(gohandle);
  if Obj<>nil then begin if Obj.Sub_007C330C then begin Sub_00863FD0(Sub_007C32EC(Obj), key, value); end; end;
 end;
 
@@ -3558,7 +3558,7 @@ var
   Owner0: TXGameObject;
   Value1: Boolean;
 begin
- Owner0 := Sub_00705944.Sub_00706090(gohandle);
+ Owner0 := ScriptGO(gohandle);
  Result := '';
  if Owner0=nil then goto Missing;
  Value1 := Owner0.Sub_007C330C;
@@ -3573,7 +3573,7 @@ function GetGameObjectPlayableObjectByHandle(gohandle:Integer):Boolean;stdcall;
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohandle);
+ Obj := ScriptGO(gohandle);
  if Obj<>nil then Result := Obj.Sub_007C7EAC else Result := False;
 end;
 
@@ -3582,7 +3582,7 @@ procedure SetGameObjectPlayableObjectByHandle(gohandle:Integer;playableobject:Bo
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohandle);
+ Obj := ScriptGO(gohandle);
  if Obj<>nil then Obj.Sub_007C7ED8(playableobject);
 end;
 
@@ -3590,28 +3590,28 @@ end;
 function GetGameObjectMyPlayableObject():Boolean;stdcall;
 begin
 
- if Sub_00705944.Sub_00705D48 then Result := Sub_00705944.Sub_00705D38.Sub_007C7EAC else Result := False;
+ if Sub_00705944.Sub_00705D48 then Result := ScriptCurGO.Sub_007C7EAC else Result := False;
 end;
 
 { $0064ACE8 }
 procedure SetGameObjectMyPlayableObject(playableobject:Boolean);stdcall;
 begin
 
- if Sub_00705944.Sub_00705D48 then Sub_00705944.Sub_00705D38.Sub_007C7ED8(playableobject);
+ if Sub_00705944.Sub_00705D48 then ScriptCurGO.Sub_007C7ED8(playableobject);
 end;
 
 { $0064AD10 }
 procedure SetGameObjectMyOnStateObservationTargetReached(const state:AnsiString);stdcall;
 begin
 
- if Sub_00705944.Sub_00705D48 then Sub_00705944.Sub_00705D38.Field0495.F98:=state;
+ if Sub_00705944.Sub_00705D48 then TXTrackPoint(ScriptCurGO.FField0495).F98:=state;
 end;
 
 { $0064AD44 }
 function GetGameObjectMyOnStateObservationTargetReached():AnsiString;stdcall;
 begin
 
- if Sub_00705944.Sub_00705D48 then Result := Sub_00705944.Sub_00705D38.Field0495.F98;
+ if Sub_00705944.Sub_00705D48 then Result := TXTrackPoint(ScriptCurGO.FField0495).F98;
 end;
 
 { $0064AD78 }
@@ -3619,8 +3619,8 @@ procedure SetGameObjectOnStateObservationTargetReachedByHandle(gohandle:Integer;
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohandle);
- if Obj<>nil then Obj.Field0495.F98:=state;
+ Obj := ScriptGO(gohandle);
+ if Obj<>nil then TXTrackPoint(Obj.FField0495).F98:=state;
 end;
 
 { $0064ADA8 }
@@ -3628,15 +3628,15 @@ function GetGameObjectOnStateObservationTargetReachedByHandle(gohandle:Integer):
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohandle);
- if Obj<>nil then Result := Obj.Field0495.F98;
+ Obj := ScriptGO(gohandle);
+ if Obj<>nil then Result := TXTrackPoint(Obj.FField0495).F98;
 end;
 
 { $0064ADD8 }
 function GetGameObjectMyGroupName():AnsiString;stdcall;
 begin
 
- if Sub_00705944.Sub_00705D48 then Result := Sub_00705944.Sub_00705D38.Sub_007C73A8 else Result := '';
+ if Sub_00705944.Sub_00705D48 then Result := ScriptCurGO.Sub_007C73A8 else Result := '';
 end;
 
 { $0064AE0C }
@@ -3644,7 +3644,7 @@ function GetGameObjectGroupNameByHandle(gohandle:Integer):AnsiString;stdcall;
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohandle);
+ Obj := ScriptGO(gohandle);
  if Obj<>nil then Result := Obj.Sub_007C73A8 else Result := '';
 end;
 
@@ -3701,7 +3701,7 @@ function GetGameObjectPickedByHandle(gohandle:Integer):Boolean;stdcall;
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohandle);
+ Obj := ScriptGO(gohandle);
  if Obj<>nil then Result := Obj.Picked else Result := False;
 end;
 
@@ -3709,7 +3709,7 @@ end;
 function GetGameObjectMyPicked():Boolean;stdcall;
 begin
 
- if Sub_00705944.Sub_00705D48 then Result := Sub_00705944.Sub_00705D38.Picked else Result := False;
+ if Sub_00705944.Sub_00705D48 then Result := ScriptCurGO.Picked else Result := False;
 end;
 
 { $0064B04C }
@@ -3723,7 +3723,7 @@ begin
  Text1 := state;
  Value0 := Sub_00705944.Sub_00705D48;
  if not (Value0) then goto Missing;
- Sub_00705944.Sub_00705D38.Sub_007CA310(Text1);
+ ScriptCurGO.Sub_007CA310(Text1);
  Missing:
  ;
 end;
@@ -3741,13 +3741,13 @@ begin
  if not (Value0) then goto Branch3;
  Value1 := Sub_00705944.Sub_00705DBC;
  if (Value1=nil) then goto Missing;
- Owner2 := TXPlayer(Sub_00705944.Sub_00705DBC).Sub_0078F998(toplayername, tocustomname);
+ Owner2 := TXPlayers(Sub_00705944.Sub_00705DBC).Sub_0078F998(toplayername, tocustomname);
  goto Branch1;
  Missing:
  Owner2 := nil;
  Branch1:
  if Owner2=nil then goto Branch2;
- Result := Sub_00705944.Sub_00705D38.Sub_004CA604(Owner2);
+ Result := ScriptCurGO.Sub_004CA604(Owner2);
  goto Branch4;
  Branch2:
  Result := 0;
@@ -3766,9 +3766,9 @@ var
   Owner0: TXGameObject;
   Value1: TXGameObject;
 begin
- Owner0 := Sub_00705944.Sub_00706090(gohandle);
+ Owner0 := ScriptGO(gohandle);
  if Owner0<>nil then begin
- Value1 := Sub_00705944.Sub_00706090(togohandle);
+ Value1 := ScriptGO(togohandle);
  if (Value1=nil) then goto Missing;
  Result := Owner0.Sub_004CA604(Value1);
  goto Branch2;
@@ -3789,7 +3789,7 @@ label
 var
   Owner0: TXGameObject;
 begin
- Owner0 := Sub_00705944.Sub_00706090(gohandle);
+ Owner0 := ScriptGO(gohandle);
  if Owner0=nil then goto Missing;
  Sub_007609A4(Sub_00705944.F4C.Resource.PFXCollection, Owner0, managername, key);
  Missing:
@@ -3805,10 +3805,10 @@ var
   Value1: Boolean;
   Owner2: TOSWSourcePFXEffect;
 begin
- Owner0 := Sub_00705944.Sub_00706090(gohandle);
+ Owner0 := ScriptGO(gohandle);
  if TXGameObject(Owner0)=nil then goto Missing;
  Owner0 := Sub_007609A4(Sub_00705944.F4C.Resource.PFXCollection, TXGameObject(Owner0), managername, key);
- Value1 := (TXGameObject(Owner0) is TOSWSourcePFXEffect);
+ Value1 := (TObject(Owner0) is TOSWSourcePFXEffect);
  if not (Value1) then goto Missing;
  Owner2 := TOSWSourcePFXEffect(Owner0);
  Owner2.InitialVelocity.SetX(0, initialvelocityx);
@@ -3826,10 +3826,10 @@ var
   Owner0: TObject;
   Value1: Boolean;
 begin
- Owner0 := Sub_00705944.Sub_00706090(gohandle);
+ Owner0 := ScriptGO(gohandle);
  if TXGameObject(Owner0)=nil then goto Missing;
  Owner0 := Sub_007609A4(Sub_00705944.F4C.Resource.PFXCollection, TXGameObject(Owner0), managername, key);
- Value1 := (TXGameObject(Owner0) is TOSWSourcePFXEffect);
+ Value1 := (TObject(Owner0) is TOSWSourcePFXEffect);
  if not (Value1) then goto Missing;
  TOSWSourcePFXEffect(Owner0).VelocityDispersion:=velocitydispersion;
  Missing:
@@ -3845,10 +3845,10 @@ var
   Value1: Boolean;
   Owner2: TOSWSourcePFXEffect;
 begin
- Owner0 := Sub_00705944.Sub_00706090(gohandle);
+ Owner0 := ScriptGO(gohandle);
  if TXGameObject(Owner0)=nil then goto Missing;
  Owner0 := Sub_007609A4(Sub_00705944.F4C.Resource.PFXCollection, TXGameObject(Owner0), managername, key);
- Value1 := (TXGameObject(Owner0) is TOSWSourcePFXEffect);
+ Value1 := (TObject(Owner0) is TOSWSourcePFXEffect);
  if not (Value1) then goto Missing;
  Owner2 := TOSWSourcePFXEffect(Owner0);
  Owner2.InitialPosition.SetX(0, initialpositionx);
@@ -3866,10 +3866,10 @@ var
   Owner0: TObject;
   Value1: Boolean;
 begin
- Owner0 := Sub_00705944.Sub_00706090(gohandle);
+ Owner0 := ScriptGO(gohandle);
  if TXGameObject(Owner0)=nil then goto Missing;
  Owner0 := Sub_007609A4(Sub_00705944.F4C.Resource.PFXCollection, TXGameObject(Owner0), managername, key);
- Value1 := (TXGameObject(Owner0) is TOSWSourcePFXEffect);
+ Value1 := (TObject(Owner0) is TOSWSourcePFXEffect);
  if not (Value1) then goto Missing;
  TOSWSourcePFXEffect(Owner0).PositionDispersion:=positiondispersion;
  Missing:
@@ -3885,10 +3885,10 @@ var
   Value1: Boolean;
   Owner2: TOSWSourcePFXEffect;
 begin
- Owner0 := Sub_00705944.Sub_00706090(gohandle);
+ Owner0 := ScriptGO(gohandle);
  if TXGameObject(Owner0)=nil then goto Missing;
  Owner0 := Sub_007609A4(Sub_00705944.F4C.Resource.PFXCollection, TXGameObject(Owner0), managername, key);
- Value1 := (TXGameObject(Owner0) is TOSWSourcePFXEffect);
+ Value1 := (TObject(Owner0) is TOSWSourcePFXEffect);
  if not (Value1) then goto Missing;
  Owner2 := TOSWSourcePFXEffect(Owner0);
  Owner2.PositionDispersionRange.SetX(0, positiondispersionrangex);
@@ -3906,10 +3906,10 @@ var
   Owner0: TObject;
   Value1: Boolean;
 begin
- Owner0 := Sub_00705944.Sub_00706090(gohandle);
+ Owner0 := ScriptGO(gohandle);
  if TXGameObject(Owner0)=nil then goto Missing;
  Owner0 := Sub_007609A4(Sub_00705944.F4C.Resource.PFXCollection, TXGameObject(Owner0), managername, key);
- Value1 := (TXGameObject(Owner0) is TOSWSourcePFXEffect);
+ Value1 := (TObject(Owner0) is TOSWSourcePFXEffect);
  if not (Value1) then goto Missing;
  TOSWSourcePFXEffect(Owner0).SetParticleInterval(particleinterval);
  Missing:
@@ -3924,7 +3924,7 @@ var
   Obj: TXGameObject;
   Effect: TObject;
 begin
-Obj := Sub_00705944.Sub_00706090(Handle);
+Obj := ScriptGO(Handle);
 if Obj<>nil then begin
 Effect := Sub_007609A4(Sub_00705944.F4C.Resource.PFXCollection, Obj, ManagerName, Key);
 if Effect is TSourcePFX80 then TSourcePFX80(Effect).VelocityMode:=Sub_00888A9C(Value, 0);
@@ -3939,7 +3939,7 @@ var
   Obj: TXGameObject;
   Effect: TObject;
 begin
-Obj := Sub_00705944.Sub_00706090(Handle);
+Obj := ScriptGO(Handle);
 if Obj<>nil then begin
 Effect := Sub_007609A4(Sub_00705944.F4C.Resource.PFXCollection, Obj, ManagerName, Key);
 if Effect is TSourcePFX80 then TSourcePFX80(Effect).DispersionMode:=Sub_00888AEC(Value, 0);
@@ -3954,12 +3954,12 @@ var
   Owner0: TObject;
   Value1: Boolean;
 begin
- Owner0 := Sub_00705944.Sub_00706090(gohandle);
+ Owner0 := ScriptGO(gohandle);
  if TXGameObject(Owner0)=nil then goto Missing;
  Owner0 := Sub_007609A4(Sub_00705944.F4C.Resource.PFXCollection, TXGameObject(Owner0), managername, key);
- Value1 := (TXGameObject(Owner0) is TOSWSourcePFXEffect);
+ Value1 := (TObject(Owner0) is TOSWSourcePFXEffect);
  if not (Value1) then goto Missing;
- TOSWSourcePFXEffect(Owner0).Enabled:=Byte(enabled);
+ TOSWSourcePFXEffect(Owner0).Enabled:=enabled;
  Missing:
  ;
 end;
@@ -3969,7 +3969,7 @@ procedure GameObjectPFXClearByHandle(gohandle:Integer);stdcall;
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohandle);
+ Obj := ScriptGO(gohandle);
  if Obj<>nil then Sub_004C4B00(Obj.GetEffects);
 end;
 
@@ -3980,7 +3980,7 @@ label
 var
   Owner0: TXGameObject;
 begin
- Owner0 := Sub_00705944.Sub_00706090(gohandle);
+ Owner0 := ScriptGO(gohandle);
  if Owner0=nil then goto Missing;
  Sub_00760B5C(Sub_00705944.F4C.Resource.PFXCollection, Owner0, managername, key);
  Missing:
@@ -3996,7 +3996,7 @@ var
 begin
  Value0 := Sub_00705944.Sub_00705D48;
  if not (Value0) then goto Missing;
- Sub_007609A4(Sub_00705944.F4C.Resource.PFXCollection, Sub_00705944.Sub_00705D38, managername, key);
+ Sub_007609A4(Sub_00705944.F4C.Resource.PFXCollection, ScriptCurGO, managername, key);
  Missing:
  ;
 end;
@@ -4073,7 +4073,7 @@ var
 begin
  Value0 := Sub_00705944.Sub_00705D48;
  if not (Value0) then goto Missing;
- Owner1 := Sub_007609A4(Sub_00705944.F4C.Resource.PFXCollection, Sub_00705944.Sub_00705D38, managername, key);
+ Owner1 := Sub_007609A4(Sub_00705944.F4C.Resource.PFXCollection, ScriptCurGO, managername, key);
  Value2 := (TObject(Owner1) is TOSWSourcePFXEffect);
  if not (Value2) then goto Missing;
  TOSWSourcePFXEffect(Owner1).SetParticleInterval(particleinterval);
@@ -4088,7 +4088,7 @@ var
   Effect: TObject;
 begin
 if Sub_00705944.Sub_00705D48 then begin
-Effect := Sub_007609A4(Sub_00705944.F4C.Resource.PFXCollection, Sub_00705944.Sub_00705D38, ManagerName, Key);
+Effect := Sub_007609A4(Sub_00705944.F4C.Resource.PFXCollection, ScriptCurGO, ManagerName, Key);
 if Effect is TSourcePFX80 then TSourcePFX80(Effect).VelocityMode:=Sub_00888A9C(Value, 0);
 end;
 end;
@@ -4100,7 +4100,7 @@ var
   Effect: TObject;
 begin
 if Sub_00705944.Sub_00705D48 then begin
-Effect := Sub_007609A4(Sub_00705944.F4C.Resource.PFXCollection, Sub_00705944.Sub_00705D38, ManagerName, Key);
+Effect := Sub_007609A4(Sub_00705944.F4C.Resource.PFXCollection, ScriptCurGO, ManagerName, Key);
 if Effect is TSourcePFX80 then TSourcePFX80(Effect).DispersionMode:=Sub_00888AEC(Value, 0);
 end;
 end;
@@ -4120,7 +4120,7 @@ end;
 procedure MyGameObjectPFXClear();stdcall;
 begin
 
- if Sub_00705944.Sub_00705D48 then Sub_004C4B00(Sub_00705944.Sub_00705D38.GetEffects);
+ if Sub_00705944.Sub_00705D48 then Sub_004C4B00(ScriptCurGO.GetEffects);
 end;
 
 { $0064B9B8 }
@@ -4132,7 +4132,7 @@ var
 begin
  Value0 := Sub_00705944.Sub_00705D48;
  if not (Value0) then goto Missing;
- Sub_00760B5C(Sub_00705944.F4C.Resource.PFXCollection, Sub_00705944.Sub_00705D38, managername, key);
+ Sub_00760B5C(Sub_00705944.F4C.Resource.PFXCollection, ScriptCurGO, managername, key);
  Missing:
  ;
 end;
@@ -4147,8 +4147,8 @@ begin
  Result := 0;
  Value0 := Sub_00705944.Sub_00705D48;
  if not (Value0) then goto Missing;
- if (Sub_00705944.Sub_00705D38.Group=0) then goto Missing;
- Result := Sub_00705944.Sub_00705D38.Group.Sub_007B03C0;
+ if (ScriptCurGO.Group=nil) then goto Missing;
+ Result := TXGroup(ScriptCurGO.Group).Sub_007B03C0;
  Missing:
  ;
 end;
@@ -4157,7 +4157,7 @@ end;
 function GetGameObjectMyFBAnimationCycleName():AnsiString;stdcall;
 begin
 
- if Sub_00705944.Sub_00705D48 then Result := Sub_00705944.Sub_00705D38.AnimationController.Sub_0086F66C else Result := '';
+ if Sub_00705944.Sub_00705D48 then Result := ScriptCurGO.AnimationController.Sub_0086F66C else Result := '';
 end;
 
 { $0064BA74 }
@@ -4165,7 +4165,7 @@ function GetGameObjectFBAnimationCycleNameByHandle(gohandle:Integer):AnsiString;
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohandle);
+ Obj := ScriptGO(gohandle);
  if Obj<>nil then Result := Obj.AnimationController.Sub_0086F66C else Result := '';
 end;
 
@@ -4173,7 +4173,7 @@ end;
 procedure SetGameObjectMyLODActorName(const lodactorname:AnsiString);stdcall;
 begin
 
- if Sub_00705944.Sub_00705D48 then Sub_00705944.Sub_00705D38.Sub_007C74E8(lodactorname);
+ if Sub_00705944.Sub_00705D48 then ScriptCurGO.Sub_007C74E8(lodactorname);
 end;
 
 { $0064BAD4 }
@@ -4181,7 +4181,7 @@ procedure SetGameObjectLODActorNameByHandle(gohandle:Integer;const lodactorname:
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohandle);
+ Obj := ScriptGO(gohandle);
  if Obj<>nil then Obj.Sub_007C74E8(lodactorname);
 end;
 
@@ -4216,7 +4216,7 @@ end;
 function GetGameObjectMyCountChild():Integer;stdcall;
 begin
 
- if Sub_00705944.Sub_00705D48 then Result := Sub_00705944.Sub_00705D38.Sub_007CCC18 else Result := 0;
+ if Sub_00705944.Sub_00705D48 then Result := ScriptCurGO.Sub_007CCC18 else Result := 0;
 end;
 
 { $0064BC64 }
@@ -4249,7 +4249,7 @@ function GetGameObjectCountChildByHandle(gohandle:Integer):Integer;stdcall;
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohandle);
+ Obj := ScriptGO(gohandle);
  if Obj<>nil then Result := Obj.Sub_007CCC18 else Result := 0;
 end;
 
@@ -4258,7 +4258,7 @@ function GetGameObjectGOHandleChildByHandle(Handle,Index:Integer):Integer;
 stdcall;
 var
   Obj: TXGameObject;
-begin Obj := Sub_00705944.Sub_00706090(Handle);
+begin Obj := ScriptGO(Handle);
 Result := 0;
 if Obj<>nil then Result := Integer(PtrInt(Obj.Sub_007CCE00(Index)));
 end;
@@ -4269,7 +4269,7 @@ const Race,Base:AnsiString):Integer;
 stdcall;
 var
   Obj: TXGameObject;
-begin Obj := Sub_00705944.Sub_00706090(Handle);
+begin Obj := ScriptGO(Handle);
 Result := 0;
 if Obj<>nil then Result := Integer(PtrInt(Obj.Sub_007CCC28(Race, Base, True)));
 end;
@@ -4280,7 +4280,7 @@ const Name:AnsiString):Integer;
 stdcall;
 var
   Obj: TXGameObject;
-begin Obj := Sub_00705944.Sub_00706090(Handle);
+begin Obj := ScriptGO(Handle);
 Result := 0;
 if Obj<>nil then Result := Integer(PtrInt(Obj.Sub_007CCD38(Name, True)));
 end;
@@ -4294,7 +4294,7 @@ var
 begin
  Value0 := Sub_00705944.Sub_00705D48;
  if not (Value0) then goto Missing;
- Result := Sub_00705944.Sub_00705D38.Sub_007C74C8;
+ Result := ScriptCurGO.Sub_007C74C8;
  Missing:
  ;
 end;
@@ -4306,7 +4306,7 @@ label
 var
   Owner0: TXGameObject;
 begin
- Owner0 := Sub_00705944.Sub_00706090(gohandle);
+ Owner0 := ScriptGO(gohandle);
  if Owner0=nil then goto Missing;
  Result := Owner0.Sub_007C74C8;
  Missing:
@@ -4317,7 +4317,7 @@ end;
 function GetGameObjectMyTrackPointCount():Integer;stdcall;
 begin
 
- if Sub_00705944.Sub_00705D48 then Result := Sub_007D1E20(Sub_00705944.Sub_00705D38.Field0495) else Result := 0;
+ if Sub_00705944.Sub_00705D48 then Result := TXTrackPoint(ScriptCurGO.FField0495).Sub_007D1E20 else Result := 0;
 end;
 
 { $0064BE54 }
@@ -4325,8 +4325,8 @@ function GetGameObjectTrackPointCountByHandle(gohandle:Integer):Integer;stdcall;
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohandle);
- if Obj<>nil then Result := Sub_007D1E20(Obj.Field0495) else Result := 0;
+ Obj := ScriptGO(gohandle);
+ if Obj<>nil then Result := TXTrackPoint(Obj.FField0495).Sub_007D1E20 else Result := 0;
 end;
 
 { $0064BE7C }
@@ -4335,8 +4335,8 @@ var
   Obj: TXGameObject;
   VectorValue: TAffineVector;
 begin
- Obj := Sub_00705944.Sub_00706090(gohandle);
- if Obj<>nil then begin VectorValue := Obj.Field0495.Sub_007D4D78;Result := VectorValue[0]; end else Result := 1.0;
+ Obj := ScriptGO(gohandle);
+ if Obj<>nil then begin VectorValue := TXTrackPoint(Obj.FField0495).Sub_007D4D78;Result := VectorValue[0]; end else Result := 1.0;
 end;
 
 { $0064BEC0 }
@@ -4345,8 +4345,8 @@ var
   Obj: TXGameObject;
   VectorValue: TAffineVector;
 begin
- Obj := Sub_00705944.Sub_00706090(gohandle);
- if Obj<>nil then begin VectorValue := Obj.Field0495.Sub_007D4D78;Result := VectorValue[1]; end else Result := 0.0;
+ Obj := ScriptGO(gohandle);
+ if Obj<>nil then begin VectorValue := TXTrackPoint(Obj.FField0495).Sub_007D4D78;Result := VectorValue[1]; end else Result := 0.0;
 end;
 
 { $0064BF00 }
@@ -4355,8 +4355,8 @@ var
   Obj: TXGameObject;
   VectorValue: TAffineVector;
 begin
- Obj := Sub_00705944.Sub_00706090(gohandle);
- if Obj<>nil then begin VectorValue := Obj.Field0495.Sub_007D4D78;Result := VectorValue[2]; end else Result := 0.0;
+ Obj := ScriptGO(gohandle);
+ if Obj<>nil then begin VectorValue := TXTrackPoint(Obj.FField0495).Sub_007D4D78;Result := VectorValue[2]; end else Result := 0.0;
 end;
 
 { $0064BF40 }
@@ -4365,8 +4365,8 @@ stdcall;
 var
   Obj: TXGameObject;
   V: TAffineVector;
-begin Obj := Sub_00705944.Sub_00706090(Handle);
-if Obj<>nil then begin V := Obj.Field0495.Sub_007D4C44(Index);
+begin Obj := ScriptGO(Handle);
+if Obj<>nil then begin V := TXTrackPoint(Obj.FField0495).Sub_007D4C44(Index);
 Result := V[0];
 end else Result := 1;
 end;
@@ -4377,8 +4377,8 @@ stdcall;
 var
   Obj: TXGameObject;
   V: TAffineVector;
-begin Obj := Sub_00705944.Sub_00706090(Handle);
-if Obj<>nil then begin V := Obj.Field0495.Sub_007D4C44(Index);
+begin Obj := ScriptGO(Handle);
+if Obj<>nil then begin V := TXTrackPoint(Obj.FField0495).Sub_007D4C44(Index);
 Result := V[1];
 end else Result := 0;
 end;
@@ -4389,8 +4389,8 @@ stdcall;
 var
   Obj: TXGameObject;
   V: TAffineVector;
-begin Obj := Sub_00705944.Sub_00706090(Handle);
-if Obj<>nil then begin V := Obj.Field0495.Sub_007D4C44(Index);
+begin Obj := ScriptGO(Handle);
+if Obj<>nil then begin V := TXTrackPoint(Obj.FField0495).Sub_007D4C44(Index);
 Result := V[2];
 end else Result := 0;
 end;
@@ -4399,7 +4399,7 @@ end;
 function GetGameObjectMyLODActorNameExists(const Input:AnsiString):Boolean;
 stdcall;
 begin Result := False;
-if Sub_00705944.Sub_00705D48 then if Pos(LowerCase(Input), LowerCase(Sub_00705944.Sub_00705D38.Sub_007C74C8))>0 then Result := True;
+if Sub_00705944.Sub_00705D48 then if Pos(LowerCase(Input), LowerCase(ScriptCurGO.Sub_007C74C8))>0 then Result := True;
 end;
 
 { $0064C09C }
@@ -4409,7 +4409,7 @@ stdcall;
 var
   Obj: TXGameObject;
 begin Result := False;
-Obj := Sub_00705944.Sub_00706090(Handle);
+Obj := ScriptGO(Handle);
 if Obj<>nil then if Pos(LowerCase(Input), LowerCase(Obj.Sub_007C74C8))>0 then Result := True;
 end;
 
@@ -4421,8 +4421,8 @@ var
   Owner0: TXGameObject;
   Owner1: TXGameObject;
 begin
- Owner0 := Sub_00705944.Sub_00706090(gohandle);
- Owner1 := Sub_00705944.Sub_00706090(gohandlesecond);
+ Owner0 := ScriptGO(gohandle);
+ Owner1 := ScriptGO(gohandlesecond);
  if Owner0=nil then goto Missing;
  if Owner1=nil then goto Missing;
  Result := Sub_00847164(Owner0.Sub_007CC638(Owner1));
@@ -4440,9 +4440,9 @@ var
 begin
  Value0 := Sub_00705944.Sub_00705D48;
  if not (Value0) then goto Missing;
- Owner1 := Sub_00705944.Sub_00706090(gohandle);
+ Owner1 := ScriptGO(gohandle);
  if Owner1=nil then goto Missing;
- Result := Sub_00847164(Sub_00705944.Sub_00705D38.Sub_007CC638(Owner1));
+ Result := Sub_00847164(ScriptCurGO.Sub_007CC638(Owner1));
  Missing:
  ;
 end;
@@ -4455,8 +4455,8 @@ var
   Owner0: TXGameObject;
   Value1: TXGameObject;
 begin
- Owner0 := Sub_00705944.Sub_00706090(gohandle);
- Value1 := Sub_00705944.Sub_00706090(gohandlesecond);
+ Owner0 := ScriptGO(gohandle);
+ Value1 := ScriptGO(gohandlesecond);
  if Owner0=nil then goto Missing;
  if (Value1=nil) then goto Missing;
  Result := Owner0.Sub_007CC6B8(Value1);
@@ -4470,7 +4470,7 @@ var
   Target0: TXGameObject;
 begin
 
- if Sub_00705944.Sub_00705D48 then begin Target0 := Sub_00705944.Sub_00706090(gohandle);if Target0<>nil then begin Result := Sub_00705944.Sub_00705D38.Sub_007CC6B8(Target0); end; end;
+ if Sub_00705944.Sub_00705D48 then begin Target0 := ScriptGO(gohandle);if Target0<>nil then begin Result := ScriptCurGO.Sub_007CC6B8(Target0); end; end;
 end;
 
 { $0064C238 }
@@ -4478,7 +4478,7 @@ procedure SetGameObjectIntValueByHandle(gohandle:Integer;const key:AnsiString;va
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohandle);
+ Obj := ScriptGO(gohandle);
  if Obj<>nil then begin if Obj.Sub_007C330C then begin TXStateMachine(Sub_007C32EC(Obj)).Sub_008640F4(key, value); end; end;
 end;
 
@@ -4489,7 +4489,7 @@ label
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohandle);
+ Obj := ScriptGO(gohandle);
  if not (Obj<>nil) then goto Missing;
  if not (Obj.Sub_007C330C) then goto Missing;
  Result := TXStateMachine(Sub_007C32EC(Obj)).Sub_0086409C(key);
@@ -4502,7 +4502,7 @@ procedure SetGameObjectFloatValueByHandle(gohandle:Integer;const key:AnsiString;
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohandle);
+ Obj := ScriptGO(gohandle);
  if Obj<>nil then begin if Obj.Sub_007C330C then begin TXStateMachine(Sub_007C32EC(Obj)).Sub_00864040(key, value); end; end;
 end;
 
@@ -4514,7 +4514,7 @@ var
   Owner0: TXGameObject;
   Value1: Boolean;
 begin
- Owner0 := Sub_00705944.Sub_00706090(gohandle);
+ Owner0 := ScriptGO(gohandle);
  Result := 0;
  if Owner0=nil then goto Missing;
  Value1 := Owner0.Sub_007C330C;
@@ -4529,15 +4529,15 @@ function GetGameObjectGrHandleByHandle(gohandle:Integer):Integer;stdcall;
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohandle);
- if Obj<>nil then Result := Obj.Group.Sub_007B03C0 else Result := 0;
+ Obj := ScriptGO(gohandle);
+ if Obj<>nil then Result := TXGroup(Obj.Group).Sub_007B03C0 else Result := 0;
 end;
 
 { $0064C358 }
 procedure SetGameObjectMyArrowSpeedFactor(speedfactor:Single);stdcall;
 begin
 
- if Sub_00705944.Sub_00705D48 then Sub_00705944.Sub_00705D38.Field0495.FCC:=speedfactor;
+ if Sub_00705944.Sub_00705D48 then TXTrackPoint(ScriptCurGO.FField0495).FCC:=speedfactor;
 end;
 
 { $0064C388 }
@@ -4545,8 +4545,8 @@ procedure SetGameObjectArrowSpeedFactorByHandle(gohandle:Integer;speedfactor:Sin
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohandle);
- if Obj<>nil then Obj.Field0495.FCC:=speedfactor;
+ Obj := ScriptGO(gohandle);
+ if Obj<>nil then TXTrackPoint(Obj.FField0495).FCC:=speedfactor;
 end;
 
 { $0064C3B0 }
@@ -4555,7 +4555,7 @@ X,Y,Z,Fov:Single):Integer;
 stdcall;
 var
   Obj: TXGameObject;
-begin Obj := Sub_00705944.Sub_00706090(Handle);
+begin Obj := ScriptGO(Handle);
 if Obj<>nil then Result := Obj.Sub_007CC928(X, Y, Z, Fov)and $7F else Result := 0;
 end;
 
@@ -4567,9 +4567,9 @@ var
   Obj: TXGameObject;
   Point: TVector;
   Plane: TVector;
-begin Obj := Sub_00705944.Sub_00706090(Handle);
+begin Obj := ScriptGO(Handle);
 if Obj<>nil then begin
-Point := Sub_004CA428(Obj);
+Point := Obj.Sub_004CA428;
 Plane := Sub_004A5758(Point, Obj.Sub_004CA410);
 Point[0]:=X;
 Point[1]:=Y;
@@ -4589,13 +4589,13 @@ var
 begin
  Value0 := Sub_00705944.Sub_00705D48;
  if not (Value0) then goto Missing;
- Owner1 := Sub_00705944.Sub_00706090(targetgohandle);
+ Owner1 := ScriptGO(targetgohandle);
  goto Branch1;
  Missing:
  Owner1 := nil;
  Branch1:
  if Owner1=nil then goto Branch2;
- Result := Sub_00847184(Sub_00705944.Sub_00705D38.Sub_007CC714(Owner1));
+ Result := Sub_00847184(ScriptCurGO.Sub_007CC714(Owner1));
  Branch2:
  ;
 end;
@@ -4605,8 +4605,8 @@ function GetGameObjectMyRelativeQuarterIntByHandle(Handle:Integer):Integer;
 stdcall;
 var
   Target: TXGameObject;
-begin if Sub_00705944.Sub_00705D48 then Target := Sub_00705944.Sub_00706090(Handle)else Target := nil;
-if Target<>nil then Result := Sub_00705944.Sub_00705D38.Sub_007CC714(Target)and $7F;
+begin if Sub_00705944.Sub_00705D48 then Target := ScriptGO(Handle)else Target := nil;
+if Target<>nil then Result := ScriptCurGO.Sub_007CC714(Target)and $7F;
 end;
 
 { $0064C4EC }
@@ -4617,8 +4617,8 @@ var
   Owner0: TXGameObject;
   Owner1: TXGameObject;
 begin
- Owner0 := Sub_00705944.Sub_00706090(gohandle);
- Owner1 := Sub_00705944.Sub_00706090(targetgohandle);
+ Owner0 := ScriptGO(gohandle);
+ Owner1 := ScriptGO(targetgohandle);
  if Owner0=nil then goto Missing;
  if Owner1=nil then goto Missing;
  Result := Sub_00847184(Owner0.Sub_007CC714(Owner1));
@@ -4632,8 +4632,8 @@ stdcall;
 var
   Obj: TXGameObject;
   Target: TXGameObject;
-begin Obj := Sub_00705944.Sub_00706090(Handle);
-Target := Sub_00705944.Sub_00706090(TargetHandle);
+begin Obj := ScriptGO(Handle);
+Target := ScriptGO(TargetHandle);
 if(Obj<>nil)and(Target<>nil)then Result := Obj.Sub_007CC714(Target)and $7F;
 end;
 
@@ -4642,23 +4642,23 @@ function GetGameObjectMyEnemyUnit(Handle:Integer):Boolean;
 stdcall;
 var
   Target: TXGameObject;
-begin Target := Sub_00705944.Sub_00706090(Handle);
+begin Target := ScriptGO(Handle);
 Result := False;
-if Sub_00705944.Sub_00705D48 and(Target<>nil)then Result := Sub_00705944.Sub_00705D38.OwnerPlayer.Sub_0078EBD8(Target.OwnerPlayer);
+if Sub_00705944.Sub_00705D48 and(Target<>nil)then Result := TXPlayer(ScriptCurGO.OwnerPlayer).Sub_0078EBD8(TXPlayer(Target.OwnerPlayer));
 end;
 
 { $0064C5C4 }
 function GetGameObjectMyOnStateFBEndCyclesReached():AnsiString;stdcall;
 begin
 
- if Sub_00705944.Sub_00705D48 then Result := Sub_00705944.Sub_00705D38.AnimationController.OnStateFBEndCyclesReached else Result := '';
+ if Sub_00705944.Sub_00705D48 then Result := ScriptCurGO.AnimationController.OnStateFBEndCyclesReached else Result := '';
 end;
 
 { $0064C604 }
 procedure SetGameObjectMyOnStateFBEndCyclesReached(const state:AnsiString);stdcall;
 begin
 
- if Sub_00705944.Sub_00705D48 then Sub_00705944.Sub_00705D38.AnimationController.Sub_0086F448(state);
+ if Sub_00705944.Sub_00705D48 then ScriptCurGO.AnimationController.Sub_0086F448(state);
 end;
 
 { $0064C634 }
@@ -4666,7 +4666,7 @@ procedure SetGameObjectOnStateFBEndCyclesReachedByHandle(gohandle:Integer;const 
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohandle);
+ Obj := ScriptGO(gohandle);
  if Obj<>nil then Obj.AnimationController.Sub_0086F448(state);
 end;
 
@@ -4675,7 +4675,7 @@ function GetGameObjectOnStateFBEndCyclesReachedByHandle(gohandle:Integer):AnsiSt
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohandle);
+ Obj := ScriptGO(gohandle);
  if Obj<>nil then Result := Obj.AnimationController.OnStateFBEndCyclesReached else Result := '';
 end;
 
@@ -4692,13 +4692,13 @@ begin
  if not (Value0) then goto Branch3;
  Value1 := Sub_00705944.Sub_00705DBC;
  if (Value1=nil) then goto Missing;
- Owner2 := TXPlayer(Sub_00705944.Sub_00705DBC).Sub_0078F998(toplayername, tocustomname);
+ Owner2 := TXPlayers(Sub_00705944.Sub_00705DBC).Sub_0078F998(toplayername, tocustomname);
  goto Branch1;
  Missing:
  Owner2 := nil;
  Branch1:
  if Owner2=nil then goto Branch2;
- Result := Sub_00705944.Sub_00705D38.Sub_004CA5AC(Owner2);
+ Result := ScriptCurGO.Sub_004CA5AC(Owner2);
  goto Branch4;
  Branch2:
  Result := 0;
@@ -4717,9 +4717,9 @@ var
   Owner0: TXGameObject;
   Value1: TXGameObject;
 begin
- Owner0 := Sub_00705944.Sub_00706090(gohandle);
+ Owner0 := ScriptGO(gohandle);
  if Owner0<>nil then begin
- Value1 := Sub_00705944.Sub_00706090(togohandle);
+ Value1 := ScriptGO(togohandle);
  if (Value1=nil) then goto Missing;
  Result := Owner0.Sub_004CA5AC(Value1);
  goto Branch2;
@@ -4743,9 +4743,9 @@ var
 begin
  Value0 := Sub_00705944.Sub_00705D48;
  if not (Value0) then goto Branch1;
- Owner1 := Sub_00705944.Sub_00706090(togohandle);
+ Owner1 := ScriptGO(togohandle);
  if Owner1=nil then goto Missing;
- Result := Sub_00705944.Sub_00705D38.Sub_004CA5AC(Owner1);
+ Result := ScriptCurGO.Sub_004CA5AC(Owner1);
  goto Branch2;
  Missing:
  Result := 0;
@@ -4762,7 +4762,7 @@ var
   Obj: TXGameObject;
   VectorValue: TAffineVector;
 begin
- Obj := Sub_00705944.Sub_00706090(gohandle);
+ Obj := ScriptGO(gohandle);
  if Obj<>nil then begin VectorValue := Obj.Sub_007CC45C;Result := VectorValue[0]; end else Result := 0.0;
 end;
 
@@ -4772,7 +4772,7 @@ var
   Obj: TXGameObject;
   VectorValue: TAffineVector;
 begin
- Obj := Sub_00705944.Sub_00706090(gohandle);
+ Obj := ScriptGO(gohandle);
  if Obj<>nil then begin VectorValue := Obj.Sub_007CC45C;Result := VectorValue[1]; end else Result := 0.0;
 end;
 
@@ -4782,7 +4782,7 @@ var
   Obj: TXGameObject;
   VectorValue: TAffineVector;
 begin
- Obj := Sub_00705944.Sub_00706090(gohandle);
+ Obj := ScriptGO(gohandle);
  if Obj<>nil then begin VectorValue := Obj.Sub_007CC45C;Result := VectorValue[2]; end else Result := 0.0;
 end;
 
@@ -4792,7 +4792,7 @@ var
   Obj: TXGameObject;
   VectorValue: TAffineVector;
 begin
- Obj := Sub_00705944.Sub_00706090(gohandle);
+ Obj := ScriptGO(gohandle);
  if Obj<>nil then begin VectorValue := Obj.Sub_007CC340;Result := VectorValue[0]; end else Result := 0.0;
 end;
 
@@ -4802,7 +4802,7 @@ var
   Obj: TXGameObject;
   VectorValue: TAffineVector;
 begin
- Obj := Sub_00705944.Sub_00706090(gohandle);
+ Obj := ScriptGO(gohandle);
  if Obj<>nil then begin VectorValue := Obj.Sub_007CC340;Result := VectorValue[1]; end else Result := 0.0;
 end;
 
@@ -4812,7 +4812,7 @@ var
   Obj: TXGameObject;
   VectorValue: TAffineVector;
 begin
- Obj := Sub_00705944.Sub_00706090(gohandle);
+ Obj := ScriptGO(gohandle);
  if Obj<>nil then begin VectorValue := Obj.Sub_007CC340;Result := VectorValue[2]; end else Result := 0.0;
 end;
 
@@ -4826,13 +4826,13 @@ var
 begin
  Value0 := Sub_00705944.Sub_00705D48;
  if not (Value0) then goto Missing;
- Owner1 := Sub_00705944.Sub_00706090(targetgohandle);
+ Owner1 := ScriptGO(targetgohandle);
  goto Branch1;
  Missing:
  Owner1 := nil;
  Branch1:
  if Owner1=nil then goto Branch2;
- Result := Sub_00847184(Sub_00705944.Sub_00705D38.Sub_007CC808(Owner1, fov));
+ Result := Sub_00847184(ScriptCurGO.Sub_007CC808(Owner1, fov));
  Branch2:
  ;
 end;
@@ -4843,8 +4843,8 @@ Fov:Single):Integer;
 stdcall;
 var
   Target: TXGameObject;
-begin if Sub_00705944.Sub_00705D48 then Target := Sub_00705944.Sub_00706090(Handle)else Target := nil;
-if Target<>nil then Result := Sub_00705944.Sub_00705D38.Sub_007CC808(Target, Fov)and $7F;
+begin if Sub_00705944.Sub_00705D48 then Target := ScriptGO(Handle)else Target := nil;
+if Target<>nil then Result := ScriptCurGO.Sub_007CC808(Target, Fov)and $7F;
 end;
 
 { $0064C9A8 }
@@ -4855,8 +4855,8 @@ var
   Owner0: TXGameObject;
   Owner1: TXGameObject;
 begin
- Owner0 := Sub_00705944.Sub_00706090(gohandle);
- Owner1 := Sub_00705944.Sub_00706090(targetgohandle);
+ Owner0 := ScriptGO(gohandle);
+ Owner1 := ScriptGO(targetgohandle);
  if Owner0=nil then goto Missing;
  if Owner1=nil then goto Missing;
  Result := Sub_00847184(Owner0.Sub_007CC808(Owner1, fov));
@@ -4871,8 +4871,8 @@ stdcall;
 var
   Obj: TXGameObject;
   Target: TXGameObject;
-begin Obj := Sub_00705944.Sub_00706090(Handle);
-Target := Sub_00705944.Sub_00706090(TargetHandle);
+begin Obj := ScriptGO(Handle);
+Target := ScriptGO(TargetHandle);
 if(Obj<>nil)and(Target<>nil)then Result := Obj.Sub_007CC808(Target, Fov)and $7F;
 end;
 
@@ -4880,7 +4880,7 @@ end;
 function GetGameObjectMyCountCollidedObjects():Integer;stdcall;
 begin
 
- if Sub_00705944.Sub_00705D48 then Result := Sub_007CE3C0(Sub_00705944.Sub_00705D38) else Result := 0;
+ if Sub_00705944.Sub_00705D48 then Result := Sub_007CE3C0(ScriptCurGO) else Result := 0;
 end;
 
 { $0064CA5C }
@@ -4888,7 +4888,7 @@ function GetGameObjectCountCollidedObjectsByHandle(gohandle:Integer):Integer;std
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohandle);
+ Obj := ScriptGO(gohandle);
  if Obj<>nil then Result := Sub_007CE3C0(Obj) else Result := 0;
 end;
 
@@ -4896,7 +4896,7 @@ end;
 function GetGameObjectMyCollidedGOHandle(index:Integer):Integer;stdcall;
 begin
 
- if Sub_00705944.Sub_00705D48 then Result := Sub_00705944.Sub_00705D38.Sub_007CE3CC(index) else Result := 0;
+ if Sub_00705944.Sub_00705D48 then Result := Integer(PtrInt(ScriptCurGO.Sub_007CE3CC(index))) else Result := 0;
 end;
 
 { $0064CAAC }
@@ -4904,7 +4904,7 @@ function GetGameObjectCollidedGOHandleByHandle(Handle,Index:Integer):Integer;
 stdcall;
 var
   Obj: TXGameObject;
-begin Obj := Sub_00705944.Sub_00706090(Handle);
+begin Obj := ScriptGO(Handle);
 if Obj<>nil then Result := Integer(PtrInt(Obj.Sub_007CE3CC(Index)))else Result := 0;
 end;
 
@@ -4913,8 +4913,8 @@ function GetGameObjectSTOHandleByHandle(Handle:Integer):Integer;
 stdcall;
 var
   Obj: TXGameObject;
-begin Obj := Sub_00705944.Sub_00706090(Handle);
-if Obj<>nil then begin if Obj.StateTargetObject is TGameObjectView then Result := Integer(PtrInt(Obj.StateTargetObject))else Result := 0;
+begin Obj := ScriptGO(Handle);
+if Obj<>nil then begin if Obj.StateTargetObject is TXGameObject then Result := Integer(PtrInt(Obj.StateTargetObject))else Result := 0;
 end else Result := 0;
 end;
 
@@ -4927,10 +4927,10 @@ var
   Value1: Integer;
   Value2: TXGameObject;
 begin
- Owner0 := Sub_00705944.Sub_00706090(gohandle);
+ Owner0 := ScriptGO(gohandle);
  if Owner0<>nil then begin
  Value1 := stohandle;
- Value2 := Sub_00705944.Sub_00706090(Value1);
+ Value2 := ScriptGO(Value1);
  if (Value2=nil) then goto Missing;
  Owner0.Sub_007CA548(Value1);
  goto Branch1;
@@ -4946,8 +4946,8 @@ function GetGameObjectSTOTypeByHandle(Handle:Integer):Integer;
 stdcall;
 var
   Obj: TXGameObject;
-begin Obj := Sub_00705944.Sub_00706090(Handle);
-if Obj<>nil then begin if Obj.StateTargetObject is TGroupView then Result := 1 else if Obj.StateTargetObject is TGameObjectView then Result := 2 else Result := 0;
+begin Obj := ScriptGO(Handle);
+if Obj<>nil then begin if Obj.StateTargetObject is TGroupView then Result := 1 else if Obj.StateTargetObject is TXGameObject then Result := 2 else Result := 0;
 end else Result := 0;
 end;
 
@@ -4956,7 +4956,7 @@ function GetGameObjectSTArrowAngleByHandle(gohandle:Integer):Single;stdcall;
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohandle);
+ Obj := ScriptGO(gohandle);
  if Obj<>nil then Result := Obj.Sub_007CA648 else Result := 0.0;
 end;
 
@@ -4965,7 +4965,7 @@ procedure SetGameObjectSTArrowAngleByHandle(gohandle:Integer;angle:Single);stdca
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohandle);
+ Obj := ScriptGO(gohandle);
  if Obj<>nil then Obj.Sub_007CA66C(angle);
 end;
 
@@ -4974,7 +4974,7 @@ function GetGameObjectSTArrowAngleLastByteByHandle(gohandle:Integer):Byte;stdcal
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohandle);
+ Obj := ScriptGO(gohandle);
  if Obj<>nil then Result := Obj.Sub_007CA6C4 else Result := 0;
 end;
 
@@ -4983,7 +4983,7 @@ procedure SetGameObjectSTArrowAngleLastByteByHandle(gohandle:Integer;b:Byte);std
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohandle);
+ Obj := ScriptGO(gohandle);
  if Obj<>nil then Obj.Sub_007CA6D0(b);
 end;
 
@@ -4991,14 +4991,14 @@ end;
 function GetGameObjectMyOnStateCollectingPointReached():AnsiString;stdcall;
 begin
 
- if Sub_00705944.Sub_00705D48 then Result := Sub_00705944.Sub_00705D38.Field0495.F74 else Result := '';
+ if Sub_00705944.Sub_00705D48 then Result := TXTrackPoint(ScriptCurGO.FField0495).F74 else Result := '';
 end;
 
 { $0064CC90 }
 procedure SetGameObjectMyOnStateCollectingPointReached(const state:AnsiString);stdcall;
 begin
 
- if Sub_00705944.Sub_00705D48 then Sub_00705944.Sub_00705D38.Field0495.Sub_007D208C(state);
+ if Sub_00705944.Sub_00705D48 then TXTrackPoint(ScriptCurGO.FField0495).Sub_007D208C(state);
 end;
 
 { $0064CCC0 }
@@ -5006,8 +5006,8 @@ function GetGameObjectOnStateCollectingPointReachedByHandle(gohandle:Integer):An
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohandle);
- if Obj<>nil then Result := Obj.Field0495.F74 else Result := '';
+ Obj := ScriptGO(gohandle);
+ if Obj<>nil then Result := TXTrackPoint(Obj.FField0495).F74 else Result := '';
 end;
 
 { $0064CCFC }
@@ -5015,8 +5015,8 @@ procedure SetGameObjectOnStateCollectingPointReachedByHandle(gohandle:Integer;co
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohandle);
- if Obj<>nil then Obj.Field0495.Sub_007D208C(state);
+ Obj := ScriptGO(gohandle);
+ if Obj<>nil then TXTrackPoint(Obj.FField0495).Sub_007D208C(state);
 end;
 
 { $0064CD24 }
@@ -5025,8 +5025,8 @@ var
   Obj: TXGameObject;
   VectorValue: TAffineVector;
 begin
- Obj := Sub_00705944.Sub_00706090(gohandle);
- if Obj<>nil then begin VectorValue := Sub_00705944.Sub_00705D38.Sub_007CC15C;Result := VectorValue[0]; end;
+ Obj := ScriptGO(gohandle);
+ if Obj<>nil then begin VectorValue := ScriptCurGO.Sub_007CC15C;Result := VectorValue[0]; end;
 end;
 
 { $0064CD5C }
@@ -5035,8 +5035,8 @@ var
   Obj: TXGameObject;
   VectorValue: TAffineVector;
 begin
- Obj := Sub_00705944.Sub_00706090(gohandle);
- if Obj<>nil then begin VectorValue := Sub_00705944.Sub_00705D38.Sub_007CC15C;Result := VectorValue[1]; end;
+ Obj := ScriptGO(gohandle);
+ if Obj<>nil then begin VectorValue := ScriptCurGO.Sub_007CC15C;Result := VectorValue[1]; end;
 end;
 
 { $0064CD94 }
@@ -5045,8 +5045,8 @@ var
   Obj: TXGameObject;
   VectorValue: TAffineVector;
 begin
- Obj := Sub_00705944.Sub_00706090(gohandle);
- if Obj<>nil then begin VectorValue := Sub_00705944.Sub_00705D38.Sub_007CC15C;Result := VectorValue[2]; end;
+ Obj := ScriptGO(gohandle);
+ if Obj<>nil then begin VectorValue := ScriptCurGO.Sub_007CC15C;Result := VectorValue[2]; end;
 end;
 
 { $0064CDCC }
@@ -5054,7 +5054,7 @@ function GetGameObjectMyFromGroupDirectionX:Single;
 stdcall;
 var
   V: TAffineVector;
-begin if Sub_00705944.Sub_00705D48 then begin V := Sub_00705944.Sub_00705D38.Sub_007CC15C;
+begin if Sub_00705944.Sub_00705D48 then begin V := ScriptCurGO.Sub_007CC15C;
 Result := V[0];
 end;
 end;
@@ -5064,7 +5064,7 @@ function GetGameObjectMyFromGroupDirectionY:Single;
 stdcall;
 var
   V: TAffineVector;
-begin if Sub_00705944.Sub_00705D48 then begin V := Sub_00705944.Sub_00705D38.Sub_007CC15C;
+begin if Sub_00705944.Sub_00705D48 then begin V := ScriptCurGO.Sub_007CC15C;
 Result := V[1];
 end;
 end;
@@ -5074,7 +5074,7 @@ function GetGameObjectMyFromGroupDirectionZ:Single;
 stdcall;
 var
   V: TAffineVector;
-begin if Sub_00705944.Sub_00705D48 then begin V := Sub_00705944.Sub_00705D38.Sub_007CC15C;
+begin if Sub_00705944.Sub_00705D48 then begin V := ScriptCurGO.Sub_007CC15C;
 Result := V[2];
 end;
 end;
@@ -5084,7 +5084,7 @@ function GetGameObjectBoolValueByHandle(gohandle:Integer;const key:AnsiString):B
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohandle);
+ Obj := ScriptGO(gohandle);
  if Obj<>nil then Result := TXStateMachine(Sub_007C32EC(Obj)).Sub_0086414C(key) else Result := False;
 end;
 
@@ -5093,7 +5093,7 @@ procedure SetGameObjectBoolValueByHandle(gohandle:Integer;const key:AnsiString;v
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohandle);
+ Obj := ScriptGO(gohandle);
  if Obj<>nil then TXStateMachine(Sub_007C32EC(Obj)).Sub_008641D8(key, value);
 end;
 
@@ -5102,7 +5102,7 @@ procedure SetGameObjectValueIndByHandle(gohandle:Integer;index:Integer;const val
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohandle);
+ Obj := ScriptGO(gohandle);
  if Obj<>nil then Sub_0086422C(Sub_007C32EC(Obj), index, value);
 end;
 
@@ -5111,7 +5111,7 @@ function GetGameObjectValueIndByHandle(gohandle:Integer;index:Integer):AnsiStrin
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohandle);
+ Obj := ScriptGO(gohandle);
  if Obj<>nil then Result := TXStateMachine(Sub_007C32EC(Obj)).Sub_00864210(index) else Result := '';
 end;
 
@@ -5122,7 +5122,7 @@ label
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohandle);
+ Obj := ScriptGO(gohandle);
  if not (Obj<>nil) then goto Missing;
  if not (Obj.Sub_007C330C) then goto Missing;
  Result := TXStateMachine(Sub_007C32EC(Obj)).Sub_008642F8(index);
@@ -5135,7 +5135,7 @@ procedure SetGameObjectIntValueIndByHandle(gohandle:Integer;index:Integer;value:
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohandle);
+ Obj := ScriptGO(gohandle);
  if Obj<>nil then begin if Obj.Sub_007C330C then begin TXStateMachine(Sub_007C32EC(Obj)).Sub_00864350(index, value); end; end;
 end;
 
@@ -5144,7 +5144,7 @@ function GetGameObjectFloatValueIndByHandle(gohandle:Integer;index:Integer):Sing
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohandle);
+ Obj := ScriptGO(gohandle);
  if Obj<>nil then Result := Sub_00864238(Sub_007C32EC(Obj), index) else Result := 0.0;
 end;
 
@@ -5153,7 +5153,7 @@ procedure SetGameObjectFloatValueIndByHandle(gohandle:Integer;index:Integer;valu
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohandle);
+ Obj := ScriptGO(gohandle);
  if Obj<>nil then TXStateMachine(Sub_007C32EC(Obj)).Sub_0086429C(index, value);
 end;
 
@@ -5162,7 +5162,7 @@ function GetGameObjectBoolValueIndByHandle(gohandle:Integer;index:Integer):Boole
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohandle);
+ Obj := ScriptGO(gohandle);
  if Obj<>nil then Result := TXStateMachine(Sub_007C32EC(Obj)).Sub_008643A8(index) else Result := False;
 end;
 
@@ -5171,7 +5171,7 @@ procedure SetGameObjectBoolValueIndByHandle(gohandle:Integer;index:Integer;value
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohandle);
+ Obj := ScriptGO(gohandle);
  if Obj<>nil then TXStateMachine(Sub_007C32EC(Obj)).Sub_0086444C(index, value);
 end;
 
@@ -5180,7 +5180,7 @@ function GetGameObjectKeyNameIndByHandle(gohandle:Integer;index:Integer):AnsiStr
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohandle);
+ Obj := ScriptGO(gohandle);
  if Obj<>nil then Result := TXStateMachine(Sub_007C32EC(Obj)).Sub_00864484(index) else Result := '';
 end;
 
@@ -5189,7 +5189,7 @@ procedure SetGameObjectKeyNameIndByHandle(gohandle:Integer;index:Integer;const n
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohandle);
+ Obj := ScriptGO(gohandle);
  if Obj<>nil then Sub_008644A0(Sub_007C32EC(Obj), index, name);
 end;
 
@@ -5197,28 +5197,28 @@ end;
 function GetGameObjectMyBoolValue(const key:AnsiString):Boolean;stdcall;
 begin
 
- if Sub_00705944.Sub_00705D48 then Result := TXStateMachine(Sub_007C32EC(Sub_00705944.Sub_00705D38)).Sub_0086414C(key) else Result := False;
+ if Sub_00705944.Sub_00705D48 then Result := TXStateMachine(Sub_007C32EC(ScriptCurGO)).Sub_0086414C(key) else Result := False;
 end;
 
 { $0064D114 }
 procedure SetGameObjectMyBoolValue(const key:AnsiString;value:Boolean);stdcall;
 begin
 
- if Sub_00705944.Sub_00705D48 then TXStateMachine(Sub_007C32EC(Sub_00705944.Sub_00705D38)).Sub_008641D8(key, value);
+ if Sub_00705944.Sub_00705D48 then TXStateMachine(Sub_007C32EC(ScriptCurGO)).Sub_008641D8(key, value);
 end;
 
 { $0064D144 }
 procedure SetGameObjectMyValueInd(index:Integer;const value:AnsiString);stdcall;
 begin
 
- if Sub_00705944.Sub_00705D48 then Sub_0086422C(Sub_007C32EC(Sub_00705944.Sub_00705D38), index, value);
+ if Sub_00705944.Sub_00705D48 then Sub_0086422C(Sub_007C32EC(ScriptCurGO), index, value);
 end;
 
 { $0064D174 }
 function GetGameObjectMyValueInd(index:Integer):AnsiString;stdcall;
 begin
 
- if Sub_00705944.Sub_00705D48 then Result := TXStateMachine(Sub_007C32EC(Sub_00705944.Sub_00705D38)).Sub_00864210(index) else Result := '';
+ if Sub_00705944.Sub_00705D48 then Result := TXStateMachine(Sub_007C32EC(ScriptCurGO)).Sub_00864210(index) else Result := '';
 end;
 
 { $0064D1B0 }
@@ -5228,8 +5228,8 @@ label
 begin
 
  if not (Sub_00705944.Sub_00705D48) then goto Missing;
- if not (Sub_00705944.Sub_00705D38.Sub_007C330C) then goto Missing;
- Result := TXStateMachine(Sub_007C32EC(Sub_00705944.Sub_00705D38)).Sub_008642F8(index);
+ if not (ScriptCurGO.Sub_007C330C) then goto Missing;
+ Result := TXStateMachine(Sub_007C32EC(ScriptCurGO)).Sub_008642F8(index);
  Exit;
 Missing: Result := 0;
 end;
@@ -5238,63 +5238,63 @@ end;
 procedure SetGameObjectMyIntValueInd(index:Integer;value:Integer);stdcall;
 begin
 
- if Sub_00705944.Sub_00705D48 then begin if Sub_00705944.Sub_00705D38.Sub_007C330C then begin TXStateMachine(Sub_007C32EC(Sub_00705944.Sub_00705D38)).Sub_00864350(index, value); end; end;
+ if Sub_00705944.Sub_00705D48 then begin if ScriptCurGO.Sub_007C330C then begin TXStateMachine(Sub_007C32EC(ScriptCurGO)).Sub_00864350(index, value); end; end;
 end;
 
 { $0064D238 }
 function GetGameObjectMyFloatValueInd(index:Integer):Single;stdcall;
 begin
 
- if Sub_00705944.Sub_00705D48 then Result := Sub_00864238(Sub_007C32EC(Sub_00705944.Sub_00705D38), index) else Result := 0.0;
+ if Sub_00705944.Sub_00705D48 then Result := Sub_00864238(Sub_007C32EC(ScriptCurGO), index) else Result := 0.0;
 end;
 
 { $0064D274 }
 procedure SetGameObjectMyFloatValueInd(index:Integer;value:Single);stdcall;
 begin
 
- if Sub_00705944.Sub_00705D48 then TXStateMachine(Sub_007C32EC(Sub_00705944.Sub_00705D38)).Sub_0086429C(index, value);
+ if Sub_00705944.Sub_00705D48 then TXStateMachine(Sub_007C32EC(ScriptCurGO)).Sub_0086429C(index, value);
 end;
 
 { $0064D2A4 }
 function GetGameObjectMyBoolValueInd(index:Integer):Boolean;stdcall;
 begin
 
- if Sub_00705944.Sub_00705D48 then Result := TXStateMachine(Sub_007C32EC(Sub_00705944.Sub_00705D38)).Sub_008643A8(index) else Result := False;
+ if Sub_00705944.Sub_00705D48 then Result := TXStateMachine(Sub_007C32EC(ScriptCurGO)).Sub_008643A8(index) else Result := False;
 end;
 
 { $0064D2D4 }
 procedure SetGameObjectMyBoolValueInd(index:Integer;value:Boolean);stdcall;
 begin
 
- if Sub_00705944.Sub_00705D48 then TXStateMachine(Sub_007C32EC(Sub_00705944.Sub_00705D38)).Sub_0086444C(index, value);
+ if Sub_00705944.Sub_00705D48 then TXStateMachine(Sub_007C32EC(ScriptCurGO)).Sub_0086444C(index, value);
 end;
 
 { $0064D304 }
 function GetGameObjectMyKeyNameInd(index:Integer):AnsiString;stdcall;
 begin
 
- if Sub_00705944.Sub_00705D48 then Result := TXStateMachine(Sub_007C32EC(Sub_00705944.Sub_00705D38)).Sub_00864484(index) else Result := '';
+ if Sub_00705944.Sub_00705D48 then Result := TXStateMachine(Sub_007C32EC(ScriptCurGO)).Sub_00864484(index) else Result := '';
 end;
 
 { $0064D340 }
 procedure SetGameObjectMyKeyNameInd(index:Integer;const name:AnsiString);stdcall;
 begin
 
- if Sub_00705944.Sub_00705D48 then Sub_008644A0(Sub_007C32EC(Sub_00705944.Sub_00705D38), index, name);
+ if Sub_00705944.Sub_00705D48 then Sub_008644A0(Sub_007C32EC(ScriptCurGO), index, name);
 end;
 
 { $0064D370 }
 function GetGameObjectMyCollidedStateName():AnsiString;stdcall;
 begin
 
- if Sub_00705944.Sub_00705D48 then Result := Sub_007CE430(Sub_00705944.Sub_00705D38) else Result := '';
+ if Sub_00705944.Sub_00705D48 then Result := Sub_007CE430(ScriptCurGO) else Result := '';
 end;
 
 { $0064D3A4 }
 procedure SetGameObjectMyCollidedStateName(const statename:AnsiString);stdcall;
 begin
 
- if Sub_00705944.Sub_00705D48 then Sub_00705944.Sub_00705D38.Sub_007CE44C(statename);
+ if Sub_00705944.Sub_00705D48 then ScriptCurGO.Sub_007CE44C(statename);
 end;
 
 { $0064D3CC }
@@ -5302,7 +5302,7 @@ function GetGameObjectCollidedStateNameByHandle(gohandle:Integer):AnsiString;std
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohandle);
+ Obj := ScriptGO(gohandle);
  if Obj<>nil then Result := Sub_007CE430(Obj) else Result := '';
 end;
 
@@ -5311,7 +5311,7 @@ procedure SetGameObjectCollidedStateNameByHandle(gohandle:Integer;const statenam
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohandle);
+ Obj := ScriptGO(gohandle);
  if Obj<>nil then Obj.Sub_007CE44C(statename);
 end;
 
@@ -5319,14 +5319,14 @@ end;
 function GetGameObjectMyUncollidedStateName():AnsiString;stdcall;
 begin
 
- if Sub_00705944.Sub_00705D48 then Result := Sub_007CE4B0(Sub_00705944.Sub_00705D38) else Result := '';
+ if Sub_00705944.Sub_00705D48 then Result := Sub_007CE4B0(ScriptCurGO) else Result := '';
 end;
 
 { $0064D454 }
 procedure SetGameObjectMyUncollidedStateName(const statename:AnsiString);stdcall;
 begin
 
- if Sub_00705944.Sub_00705D48 then Sub_00705944.Sub_00705D38.Sub_007CE4CC(statename);
+ if Sub_00705944.Sub_00705D48 then ScriptCurGO.Sub_007CE4CC(statename);
 end;
 
 { $0064D47C }
@@ -5334,7 +5334,7 @@ function GetGameObjectUncollidedStateNameByHandle(gohandle:Integer):AnsiString;s
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohandle);
+ Obj := ScriptGO(gohandle);
  if Obj<>nil then Result := Sub_007CE4B0(Obj) else Result := '';
 end;
 
@@ -5343,7 +5343,7 @@ procedure SetGameObjectUncollidedStateNameByHandle(gohandle:Integer;const staten
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohandle);
+ Obj := ScriptGO(gohandle);
  if Obj<>nil then Obj.Sub_007CE4CC(statename);
 end;
 
@@ -5357,7 +5357,7 @@ var
 begin
  Value0 := Sub_00705944.Sub_00705D48;
  if not (Value0) then goto Missing;
- Value1 := Sub_007CE4FC(Sub_00705944.Sub_00705D38);
+ Value1 := Sub_007CE4FC(ScriptCurGO);
  if (Value1) then goto Branch1;
  Missing:
  Result := False;
@@ -5371,7 +5371,7 @@ end;
 procedure SetGameObjectMyCollisionExecAsFunc(val:Boolean);stdcall;
 begin
 
- if Sub_00705944.Sub_00705D48 then Sub_007CE50C(Sub_00705944.Sub_00705D38, val);
+ if Sub_00705944.Sub_00705D48 then Sub_007CE50C(ScriptCurGO, val);
 end;
 
 { $0064D520 }
@@ -5379,7 +5379,7 @@ function GetGameObjectCollisionExecAsFuncByHandle(Handle:Integer):Boolean;
 stdcall;
 var
   Obj: TXGameObject;
-begin Obj := Sub_00705944.Sub_00706090(Handle);
+begin Obj := ScriptGO(Handle);
 if(Obj=nil)or not Sub_007CE4FC(Obj) then Result := False else Result := True;
 end;
 
@@ -5388,7 +5388,7 @@ procedure SetGameObjectCollisionExecAsFuncByHandle(hnd:Integer;val:Boolean);stdc
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(hnd);
+ Obj := ScriptGO(hnd);
  if Obj<>nil then Sub_007CE50C(Obj, val);
 end;
 
@@ -5397,7 +5397,7 @@ function GetGameObjectVarsCountByHandle(gohandle:Integer):Integer;stdcall;
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohandle);
+ Obj := ScriptGO(gohandle);
  if Obj<>nil then Result := Sub_008644AC(Sub_007C32EC(Obj)) else Result := 0;
 end;
 
@@ -5405,7 +5405,7 @@ end;
 function GetGameObjectMyVarsCount():Integer;stdcall;
 begin
 
- if Sub_00705944.Sub_00705D48 then Result := Sub_008644AC(Sub_007C32EC(Sub_00705944.Sub_00705D38)) else Result := 0;
+ if Sub_00705944.Sub_00705D48 then Result := Sub_008644AC(Sub_007C32EC(ScriptCurGO)) else Result := 0;
 end;
 
 { $0064D5C4 }
@@ -5413,7 +5413,7 @@ procedure SetGameObjectVarsCountByHandle(gohandle:Integer;count:Integer);stdcall
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohandle);
+ Obj := ScriptGO(gohandle);
  if Obj<>nil then TXStateMachine(Sub_007C32EC(Obj)).Sub_008644B8(count);
 end;
 
@@ -5421,7 +5421,7 @@ end;
 procedure SetGameObjectMyVarsCount(count:Integer);stdcall;
 begin
 
- if Sub_00705944.Sub_00705D48 then TXStateMachine(Sub_007C32EC(Sub_00705944.Sub_00705D38)).Sub_008644B8(count);
+ if Sub_00705944.Sub_00705D48 then TXStateMachine(Sub_007C32EC(ScriptCurGO)).Sub_008644B8(count);
 end;
 
 { $0064D61C }
@@ -5429,15 +5429,15 @@ function GetGameObjectPlayerHandleByHandle(gohandle:Integer):Integer;stdcall;
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohandle);
- if Obj<>nil then Result := Obj.OwnerPlayer else Result := 0;
+ Obj := ScriptGO(gohandle);
+ if Obj<>nil then Result := Integer(PtrInt(Obj.OwnerPlayer)) else Result := 0;
 end;
 
 { $0064D640 }
 function GetGameObjectMyStateCollisionObject():Integer;stdcall;
 begin
 
- if Sub_00705944.Sub_00705D48 then Result := Sub_00705944.Sub_00705D38.Field0408 else Result := 0;
+ if Sub_00705944.Sub_00705D48 then Result := Integer(PtrInt(ScriptCurGO.Field0408)) else Result := 0;
 end;
 
 { $0064D664 }
@@ -5445,8 +5445,8 @@ function GetGameObjectStateCollisionObjectByHandle(gohandle:Integer):Integer;std
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohandle);
- if Obj<>nil then Result := Obj.Field0408 else Result := 0;
+ Obj := ScriptGO(gohandle);
+ if Obj<>nil then Result := Integer(PtrInt(Obj.Field0408)) else Result := 0;
 end;
 
 { $0064D688 }
@@ -5457,8 +5457,8 @@ var
   Owner0: TXGameObject;
   Value1: TXGameObject;
 begin
- Owner0 := Sub_00705944.Sub_00706090(gohandle);
- Value1 := Sub_00705944.Sub_00706090(goscohandle);
+ Owner0 := ScriptGO(gohandle);
+ Value1 := ScriptGO(goscohandle);
  if Owner0=nil then goto Missing;
  Owner0.Field0408:=Value1;
  Missing:
@@ -5469,7 +5469,7 @@ end;
 function GetGameObjectMyCollisionRadius():Single;stdcall;
 begin
 
- if Sub_00705944.Sub_00705D48 then Result := Sub_00705944.Sub_00705D38.Sub_007CDACC else Result := 0.0;
+ if Sub_00705944.Sub_00705D48 then Result := ScriptCurGO.Sub_007CDACC else Result := 0.0;
 end;
 
 { $0064D6E8 }
@@ -5477,7 +5477,7 @@ function GetGameObjectCollisionRadiusByHandle(gohandle:Integer):Single;stdcall;
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohandle);
+ Obj := ScriptGO(gohandle);
  if Obj<>nil then Result := Obj.Sub_007CDACC else Result := 0.0;
 end;
 
@@ -5486,7 +5486,7 @@ function GetGameObjectVisibleByHandle(gohandle:Integer):Boolean;stdcall;
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohandle);
+ Obj := ScriptGO(gohandle);
  if Obj<>nil then Result := Obj.Visible else Result := False;
 end;
 
@@ -5495,7 +5495,7 @@ procedure SetGameObjectVisibleByHandle(gohandle:Integer;visible:Boolean);stdcall
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohandle);
+ Obj := ScriptGO(gohandle);
  if Obj<>nil then Obj.SetVisible(visible);
 end;
 
@@ -5507,9 +5507,9 @@ var
   I: Integer;
 begin
 if Sub_00705944.Sub_00705D48 then
-for I := 0 to Sub_00705944.Sub_00705D38.Sub_007CCC18-1 do
-if SameText(Sub_00705944.Sub_00705D38.Sub_007CCE00(I).Sub_007C7DB8, BaseName)then begin
-Sub_00705944.Sub_00705D38.Sub_007CCE00(I).SetVisible(Visible);
+for I := 0 to ScriptCurGO.Sub_007CCC18-1 do
+if SameText(ScriptCurGO.Sub_007CCE00(I).Sub_007C7DB8, BaseName)then begin
+ScriptCurGO.Sub_007CCE00(I).SetVisible(Visible);
 Break;
 end;
 end;
@@ -5518,14 +5518,14 @@ end;
 procedure SetGameObjectMyVisible(visible:Boolean);stdcall;
 begin
 
- if Sub_00705944.Sub_00705D48 then Sub_00705944.Sub_00705D38.SetVisible(visible);
+ if Sub_00705944.Sub_00705D48 then ScriptCurGO.SetVisible(visible);
 end;
 
 { $0064D82C }
 function GetGameObjectMyVisible():Boolean;stdcall;
 begin
 
- if Sub_00705944.Sub_00705D48 then Result := Sub_00705944.Sub_00705D38.Visible else Result := False;
+ if Sub_00705944.Sub_00705D48 then Result := ScriptCurGO.Visible else Result := False;
 end;
 
 { $0064D84C }
@@ -5541,7 +5541,7 @@ end;
 procedure SetGameObjectMyCollisionDetection(collisiondetection:Boolean);stdcall;
 begin
 
- if Sub_00705944.Sub_00705D48 then Sub_00705944.Sub_00705D38.TagObject.Sub_0081FDCC(collisiondetection);
+ if Sub_00705944.Sub_00705D48 then TXSpaceChild(ScriptCurGO.TagObject).SetEnabled(collisiondetection);
 end;
 
 { $0064D8A4 }
@@ -5561,15 +5561,15 @@ procedure SetGameObjectCollisionDetectionByHandle(gohandle:Integer;collisiondete
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohandle);
- if Obj<>nil then Obj.TagObject.Sub_0081FDCC(collisiondetection);
+ Obj := ScriptGO(gohandle);
+ if Obj<>nil then TXSpaceChild(Obj.TagObject).SetEnabled(collisiondetection);
 end;
 
 { $0064D8F4 }
 function GetGameObjectMyIsObservationRotatingEnd():Boolean;stdcall;
 begin
 
- if Sub_00705944.Sub_00705D48 then Result := Sub_00705944.Sub_00705D38.Field0495.Sub_007D2458 else Result := False;
+ if Sub_00705944.Sub_00705D48 then Result := TXTrackPoint(ScriptCurGO.FField0495).Sub_007D2458 else Result := False;
 end;
 
 { $0064D91C }
@@ -5577,15 +5577,15 @@ function GetGameObjectIsObservationRotatingEndByHandle(gohandle:Integer):Boolean
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohandle);
- if Obj<>nil then Result := Obj.Field0495.Sub_007D2458 else Result := False;
+ Obj := ScriptGO(gohandle);
+ if Obj<>nil then Result := TXTrackPoint(Obj.FField0495).Sub_007D2458 else Result := False;
 end;
 
 { $0064D944 }
 function GetGameObjectMyIsEndPointIndex():Boolean;stdcall;
 begin
 
- if Sub_00705944.Sub_00705D48 then Result := Sub_00705944.Sub_00705D38.Field0495.Sub_007D1824 else Result := False;
+ if Sub_00705944.Sub_00705D48 then Result := TXTrackPoint(ScriptCurGO.FField0495).Sub_007D1824 else Result := False;
 end;
 
 { $0064D96C }
@@ -5593,8 +5593,8 @@ function GetGameObjectIsEndPointIndexByHandle(gohandle:Integer):Boolean;stdcall;
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohandle);
- if Obj<>nil then Result := Obj.Field0495.Sub_007D1824 else Result := False;
+ Obj := ScriptGO(gohandle);
+ if Obj<>nil then Result := TXTrackPoint(Obj.FField0495).Sub_007D1824 else Result := False;
 end;
 
 { $0064D994 }
@@ -5602,14 +5602,14 @@ function GetGameObjectStateMachineEnabledByHandle(gohandle:Integer):Boolean;stdc
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohandle);
+ Obj := ScriptGO(gohandle);
  if Obj<>nil then Result := Obj.Sub_007C330C else Result := False;
 end;
 
 { $0064D9B8 }
 function SetGameObjectMyCollisionRadius(Radius:Single):Single;
 stdcall;
-begin if Sub_00705944.Sub_00705D48 then Sub_00705944.Sub_00705D38.Sub_007CDAF8(Radius);
+begin if Sub_00705944.Sub_00705D48 then ScriptCurGO.Sub_007CDAF8(Radius);
 end;
 
 { $0064D9E4 }
@@ -5617,7 +5617,7 @@ procedure SetGameObjectCollisionRadiusByHandle(gohandle:Integer;r:Single);stdcal
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohandle);
+ Obj := ScriptGO(gohandle);
  if Obj<>nil then Obj.Sub_007CDAF8(r);
 end;
 
@@ -5667,7 +5667,7 @@ var
 begin
  Value0 := Sub_00705944.Sub_00705D48;
  if not (Value0) then goto Missing;
- Value1 := Sub_00705944.Sub_00705D38.Sub_007CA824;
+ Value1 := ScriptCurGO.Sub_007CA824;
  Missing:
  Result := Value1;
  ;
@@ -5677,7 +5677,7 @@ end;
 procedure SetGameObjectMyAutoOffset(autooffset:Boolean);stdcall;
 begin
 
- if Sub_00705944.Sub_00705D48 then Sub_00705944.Sub_00705D38.Sub_007CA724(autooffset);
+ if Sub_00705944.Sub_00705D48 then ScriptCurGO.Sub_007CA724(autooffset);
 end;
 
 { $0064DB44 }
@@ -5687,7 +5687,7 @@ label
 var
   Value0: TXGameObject;
 begin
- Value0 := Sub_00705944.Sub_00706090(gohandle);
+ Value0 := ScriptGO(gohandle);
  if (Value0=nil) then goto Missing;
  Result := Value0.Sub_007CA824;
  goto Branch1;
@@ -5702,7 +5702,7 @@ procedure SetGameObjectAutoOffsetByHandle(gohandle:Integer;autooffset:Boolean);s
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohandle);
+ Obj := ScriptGO(gohandle);
  if Obj<>nil then Obj.Sub_007CA724(autooffset);
 end;
 
@@ -5710,14 +5710,14 @@ end;
 function GetGameObjectMyTrackPointAutoChangeDirection():Boolean;stdcall;
 begin
 
- if Sub_00705944.Sub_00705D48 then Result := Sub_00705944.Sub_00705D38.Field0495.FDC;
+ if Sub_00705944.Sub_00705D48 then Result := TXTrackPoint(ScriptCurGO.FField0495).FDC;
 end;
 
 { $0064DBB4 }
 function SetGameObjectMyArrowAutoChangeDir(arrowautochangedir:Boolean):Boolean;stdcall;
 begin
 
- if Sub_00705944.Sub_00705D48 then Sub_00705944.Sub_00705D38.Field0495.FDC:=arrowautochangedir;
+ if Sub_00705944.Sub_00705D48 then TXTrackPoint(ScriptCurGO.FField0495).FDC:=arrowautochangedir;
 end;
 
 { $0064DBE8 }
@@ -5729,7 +5729,7 @@ var
 begin
  Value0 := Sub_00705944.Sub_00705D48;
  if not (Value0) then goto Missing;
- if (Sub_00705944.Sub_00705D38.AnimationController.BlendValue=0) then goto Missing;
+ if (ScriptCurGO.AnimationController.BlendValue=0) then goto Missing;
  Result := Boolean(Byte(1));
  Exit;
  Missing:
@@ -5745,7 +5745,7 @@ var
   Value0: TXGameObject;
   Selected1: Byte;
 begin
- Value0 := Sub_00705944.Sub_00706090(gohandle);
+ Value0 := ScriptGO(gohandle);
  if (Value0=nil) then goto Missing;
  if (Value0.AnimationController.BlendValue=0) then goto Missing;
  Selected1 := Byte(1);
@@ -5762,7 +5762,7 @@ end;
 function GetGameObjectMyIsGreenPointIndex():Boolean;stdcall;
 begin
 
- if Sub_00705944.Sub_00705D48 then Result := Sub_00705944.Sub_00705D38.Field0495.Sub_007D1968 else Result := False;
+ if Sub_00705944.Sub_00705D48 then Result := TXTrackPoint(ScriptCurGO.FField0495).Sub_007D1968 else Result := False;
 end;
 
 { $0064DC68 }
@@ -5770,15 +5770,15 @@ function GetGameObjectIsGreenPointIndexByHandle(gohandle:Integer):Boolean;stdcal
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohandle);
- if Obj<>nil then Result := Obj.Field0495.Sub_007D1968 else Result := False;
+ Obj := ScriptGO(gohandle);
+ if Obj<>nil then Result := TXTrackPoint(Obj.FField0495).Sub_007D1968 else Result := False;
 end;
 
 { $0064DC90 }
 function GetGameObjectMyIsStartPointIndex():Boolean;stdcall;
 begin
 
- if Sub_00705944.Sub_00705D48 then Result := Sub_00705944.Sub_00705D38.Field0495.Sub_007D1A24 else Result := False;
+ if Sub_00705944.Sub_00705D48 then Result := TXTrackPoint(ScriptCurGO.FField0495).Sub_007D1A24 else Result := False;
 end;
 
 { $0064DCB8 }
@@ -5786,15 +5786,15 @@ function GetGameObjectIsStartPointIndexByHandle(gohandle:Integer):Boolean;stdcal
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohandle);
- if Obj<>nil then Result := Obj.Field0495.Sub_007D1A24 else Result := False;
+ Obj := ScriptGO(gohandle);
+ if Obj<>nil then Result := TXTrackPoint(Obj.FField0495).Sub_007D1A24 else Result := False;
 end;
 
 { $0064DCE0 }
 function GetGameObjectMyEnemyInCollisionList():Boolean;stdcall;
 begin
 
- if Sub_00705944.Sub_00705D48 then Result := Sub_00705944.Sub_00705D38.Sub_007CE51C else Result := False;
+ if Sub_00705944.Sub_00705D48 then Result := ScriptCurGO.Sub_007CE51C else Result := False;
 end;
 
 { $0064DD04 }
@@ -5802,7 +5802,7 @@ function GetGameObjectEnemyInCollisionListByHandle(gohandle:Integer):Boolean;std
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohandle);
+ Obj := ScriptGO(gohandle);
  if Obj<>nil then Result := Obj.Sub_007CE51C else Result := False;
 end;
 
@@ -5810,7 +5810,7 @@ end;
 function GetGameObjectMyPositionInWater():Boolean;stdcall;
 begin
 
- if Sub_00705944.Sub_00705D48 then Result := Sub_00705944.Sub_00705D38.Sub_007CE60C else Result := False;
+ if Sub_00705944.Sub_00705D48 then Result := ScriptCurGO.Sub_007CE60C else Result := False;
 end;
 
 { $0064DD4C }
@@ -5818,7 +5818,7 @@ function GetGameObjectPositionInWaterByHandle(gohandle:Integer):Boolean;stdcall;
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohandle);
+ Obj := ScriptGO(gohandle);
  if Obj<>nil then Result := Obj.Sub_007CE60C else Result := False;
 end;
 
@@ -5826,7 +5826,7 @@ end;
 function GetGameObjectMyDepthUnderWater():Single;stdcall;
 begin
 
- if Sub_00705944.Sub_00705D48 then Result := Sub_00705944.Sub_00705D38.Sub_007CE56C else Result := -1.0;
+ if Sub_00705944.Sub_00705D48 then Result := ScriptCurGO.Sub_007CE56C else Result := -1.0;
 end;
 
 { $0064DDA0 }
@@ -5834,7 +5834,7 @@ function GetGameObjectDepthUnderWaterByHandle(gohandle:Integer):Single;stdcall;
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohandle);
+ Obj := ScriptGO(gohandle);
  if Obj<>nil then Result := Obj.Sub_007CE56C else Result := -1.0;
 end;
 
@@ -5843,7 +5843,7 @@ function GetGameObjectCollidedMySTOCountByHandle(gohandle:Integer):Integer;stdca
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohandle);
+ Obj := ScriptGO(gohandle);
  if Obj<>nil then Result := Obj.Sub_007CE744 else Result := 0;
 end;
 
@@ -5851,7 +5851,7 @@ end;
 function GetGameObjectMyCollidedMySTOCount():Integer;stdcall;
 begin
 
- if Sub_00705944.Sub_00705D48 then Result := Sub_00705944.Sub_00705D38.Sub_007CE744 else Result := 0;
+ if Sub_00705944.Sub_00705D48 then Result := ScriptCurGO.Sub_007CE744 else Result := 0;
 end;
 
 { $0064DE18 }
@@ -5859,7 +5859,7 @@ function GetGameObjectCollidedFrontFriendsCountByHandle(gohandle:Integer):Intege
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohandle);
+ Obj := ScriptGO(gohandle);
  if Obj<>nil then Result := Obj.Sub_007CE6CC else Result := 0;
 end;
 
@@ -5867,28 +5867,28 @@ end;
 function GetGameObjectMyCollidedFrontFriendsCount():Integer;stdcall;
 begin
 
- if Sub_00705944.Sub_00705D48 then Result := Sub_00705944.Sub_00705D38.Sub_007CE6CC else Result := 0;
+ if Sub_00705944.Sub_00705D48 then Result := ScriptCurGO.Sub_007CE6CC else Result := 0;
 end;
 
 { $0064DE60 }
 procedure SetGameObjectMyRuleCollidedExecFr(cerq:Integer;fov:Single;bignoremovemode:Boolean);stdcall;
 begin
 
- if Sub_00705944.Sub_00705D48 then begin Sub_007D02A8(Sub_00705944.Sub_00705D38, Byte(cerq));Sub_007D02D0(Sub_00705944.Sub_00705D38, fov);Sub_007D02FC(Sub_00705944.Sub_00705D38, bignoremovemode); end;
+ if Sub_00705944.Sub_00705D48 then begin Sub_007D02A8(ScriptCurGO, Byte(cerq));Sub_007D02D0(ScriptCurGO, fov);Sub_007D02FC(ScriptCurGO, bignoremovemode); end;
 end;
 
 { $0064DEAC }
 procedure SetGameObjectMyRuleCollidedExecEn(cerq:Integer;fov:Single;bignoremovemode:Boolean);stdcall;
 begin
 
- if Sub_00705944.Sub_00705D48 then begin Sub_007D031C(Sub_00705944.Sub_00705D38, Byte(cerq));Sub_007D0344(Sub_00705944.Sub_00705D38, fov);Sub_007D0370(Sub_00705944.Sub_00705D38, bignoremovemode); end;
+ if Sub_00705944.Sub_00705D48 then begin Sub_007D031C(ScriptCurGO, Byte(cerq));Sub_007D0344(ScriptCurGO, fov);Sub_007D0370(ScriptCurGO, bignoremovemode); end;
 end;
 
 { $0064DEF8 }
 procedure SetGameObjectMyRuleCollidedExecNl(cerq:Integer;fov:Single;bignoremovemode:Boolean);stdcall;
 begin
 
- if Sub_00705944.Sub_00705D48 then begin Sub_007D0390(Sub_00705944.Sub_00705D38, Byte(cerq));Sub_007D03B8(Sub_00705944.Sub_00705D38, fov);Sub_007D03E4(Sub_00705944.Sub_00705D38, bignoremovemode); end;
+ if Sub_00705944.Sub_00705D48 then begin Sub_007D0390(ScriptCurGO, Byte(cerq));Sub_007D03B8(ScriptCurGO, fov);Sub_007D03E4(ScriptCurGO, bignoremovemode); end;
 end;
 
 { $0064DF44 }
@@ -5896,7 +5896,7 @@ procedure SetGameObjectRuleCollidedExecFrByHandle(gohandle:Integer;cerq:Integer;
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohandle);
+ Obj := ScriptGO(gohandle);
  if Obj<>nil then begin Sub_007D02A8(Obj, Byte(cerq));Sub_007D02D0(Obj, fov);Sub_007D02FC(Obj, bignoremovemode); end;
 end;
 
@@ -5905,7 +5905,7 @@ procedure SetGameObjectRuleCollidedExecEnByHandle(gohandle:Integer;cerq:Integer;
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohandle);
+ Obj := ScriptGO(gohandle);
  if Obj<>nil then begin Sub_007D031C(Obj, Byte(cerq));Sub_007D0344(Obj, fov);Sub_007D0370(Obj, bignoremovemode); end;
 end;
 
@@ -5914,7 +5914,7 @@ procedure SetGameObjectRuleCollidedExecNlByHandle(gohandle:Integer;cerq:Integer;
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohandle);
+ Obj := ScriptGO(gohandle);
  if Obj<>nil then begin Sub_007D0390(Obj, Byte(cerq));Sub_007D03B8(Obj, fov);Sub_007D03E4(Obj, bignoremovemode); end;
 end;
 
@@ -5922,21 +5922,21 @@ end;
 procedure SetGameObjectMyRuleUnCollidedExecFr(cerq:Integer;fov:Single;bignoremovemode:Boolean);stdcall;
 begin
 
- if Sub_00705944.Sub_00705D48 then begin Sub_007D0404(Sub_00705944.Sub_00705D38, Byte(cerq));Sub_007D042C(Sub_00705944.Sub_00705D38, fov);Sub_007D0458(Sub_00705944.Sub_00705D38, bignoremovemode); end;
+ if Sub_00705944.Sub_00705D48 then begin Sub_007D0404(ScriptCurGO, Byte(cerq));Sub_007D042C(ScriptCurGO, fov);Sub_007D0458(ScriptCurGO, bignoremovemode); end;
 end;
 
 { $0064E044 }
 procedure SetGameObjectMyRuleUnCollidedExecEn(cerq:Integer;fov:Single;bignoremovemode:Boolean);stdcall;
 begin
 
- if Sub_00705944.Sub_00705D48 then begin Sub_007D0498(Sub_00705944.Sub_00705D38, Byte(cerq));Sub_007D04C0(Sub_00705944.Sub_00705D38, fov);Sub_007D04EC(Sub_00705944.Sub_00705D38, bignoremovemode); end;
+ if Sub_00705944.Sub_00705D48 then begin Sub_007D0498(ScriptCurGO, Byte(cerq));Sub_007D04C0(ScriptCurGO, fov);Sub_007D04EC(ScriptCurGO, bignoremovemode); end;
 end;
 
 { $0064E090 }
 procedure SetGameObjectMyRuleUnCollidedExecNl(cerq:Integer;fov:Single;bignoremovemode:Boolean);stdcall;
 begin
 
- if Sub_00705944.Sub_00705D48 then begin Sub_007D050C(Sub_00705944.Sub_00705D38, Byte(cerq));Sub_007D0534(Sub_00705944.Sub_00705D38, fov);Sub_007D0560(Sub_00705944.Sub_00705D38, bignoremovemode); end;
+ if Sub_00705944.Sub_00705D48 then begin Sub_007D050C(ScriptCurGO, Byte(cerq));Sub_007D0534(ScriptCurGO, fov);Sub_007D0560(ScriptCurGO, bignoremovemode); end;
 end;
 
 { $0064E0DC }
@@ -5944,7 +5944,7 @@ procedure SetGameObjectRuleUnCollidedExecFrByHandle(gohandle:Integer;cerq:Intege
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohandle);
+ Obj := ScriptGO(gohandle);
  if Obj<>nil then begin Sub_007D0404(Obj, Byte(cerq));Sub_007D042C(Obj, fov);Sub_007D0458(Obj, bignoremovemode); end;
 end;
 
@@ -5953,7 +5953,7 @@ procedure SetGameObjectRuleUnCollidedExecEnByHandle(gohandle:Integer;cerq:Intege
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohandle);
+ Obj := ScriptGO(gohandle);
  if Obj<>nil then begin Sub_007D0498(Obj, Byte(cerq));Sub_007D04C0(Obj, fov);Sub_007D04EC(Obj, bignoremovemode); end;
 end;
 
@@ -5962,7 +5962,7 @@ procedure SetGameObjectRuleUnCollidedExecNlByHandle(gohandle:Integer;cerq:Intege
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohandle);
+ Obj := ScriptGO(gohandle);
  if Obj<>nil then begin Sub_007D050C(Obj, Byte(cerq));Sub_007D0534(Obj, fov);Sub_007D0560(Obj, bignoremovemode); end;
 end;
 
@@ -5976,7 +5976,7 @@ var
   I: Integer;
   CopyState: AnsiString;
   StateIndex: Integer;
-begin Obj := Sub_00705944.Sub_00705D38;
+begin Obj := ScriptCurGO;
 if Sub_00705944.Sub_00705D48 then begin StateIndex := -1;
 CopyState := State;
 for I := Sub_007CE3C0(Obj)-1 downto 0 do begin Other:=Obj.Sub_007CE3CC(I);
@@ -6000,7 +6000,7 @@ var
   I: Integer;
   CopyState: AnsiString;
   StateIndex: Integer;
-begin Obj := Sub_00705944.Sub_00706090(Handle);
+begin Obj := ScriptGO(Handle);
 if Obj<>nil then begin StateIndex := -1;
 CopyState := State;
 for I := Sub_007CE3C0(Obj)-1 downto 0 do begin Other:=Obj.Sub_007CE3CC(I);
@@ -6018,7 +6018,7 @@ procedure SetGameObjectLODActorIndexByHandle(gohandle:Integer;index:Integer);std
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohandle);
+ Obj := ScriptGO(gohandle);
  if Obj<>nil then Obj.Sub_007C75C8(index);
 end;
 
@@ -6028,7 +6028,7 @@ var
   L: Integer;
 begin
   if Sub_00705944.Sub_00705D48 then
-    Sub_00705944.Sub_00705D38.Sub_007C75C8( L);
+    ScriptCurGO.Sub_007C75C8( L);
 end;
 
 { $0064E3D0 }
@@ -6036,7 +6036,7 @@ function GetGameObjectSelectionSizeByHandle(Handle:Integer):Single;
 stdcall;
 var
   Obj: TXGameObject;
-begin Obj := Sub_00705944.Sub_00706090(Handle);
+begin Obj := ScriptGO(Handle);
 Result := 0;
 if(Obj<>nil)and Sub_00846754(Obj.ObjectData, Obj.ObjectData.SelectionProperty)then Result := Obj.ObjectData.SelectionProperty.SelectionSize*Obj.Scale.DirectX[0];
 end;
@@ -6049,12 +6049,12 @@ var
   Owner0: TObject;
   Value1: Boolean;
 begin
- Owner0 := Sub_00705944.Sub_00706090(gohandle);
+ Owner0 := ScriptGO(gohandle);
  if TXGameObject(Owner0)=nil then goto Missing;
  Owner0 := Sub_007609A4(Sub_00705944.F4C.Resource.PFXCollection, TXGameObject(Owner0), managername, key);
- Value1 := (TXGameObject(Owner0) is TOSWSourcePFXEffect);
+ Value1 := (TObject(Owner0) is TOSWSourcePFXEffect);
  if not (Value1) then goto Missing;
- TOSWSourcePFXEffect(Owner0).DisabledIfOwnerInvisible:=Byte(disabledifownerinvisible);
+ TOSWSourcePFXEffect(Owner0).DisabledIfOwnerInvisible:=disabledifownerinvisible;
  Missing:
  ;
 end;
@@ -6068,7 +6068,7 @@ var
   Owner1: Pointer;
 begin
  Result := 0;
- Owner0 := Sub_00705944.Sub_00706090(gohandle);
+ Owner0 := ScriptGO(gohandle);
  if Owner0=nil then goto Missing;
  Owner1 := Sub_004C4BF0(Owner0.GetEffects, key);
  if (Integer(PtrInt(Owner1))<0) then goto Missing;
@@ -6085,10 +6085,10 @@ var
   Owner0: TObject;
   Value1: Boolean;
 begin
- Owner0 := Sub_00705944.Sub_00706090(gohandle);
+ Owner0 := ScriptGO(gohandle);
  if TXGameObject(Owner0)=nil then goto Missing;
  Owner0 := Sub_007609A4(Sub_00705944.F4C.Resource.PFXCollection, TXGameObject(Owner0), managername, key);
- Value1 := (TXGameObject(Owner0) is TOSWSourcePFXEffect);
+ Value1 := (TObject(Owner0) is TOSWSourcePFXEffect);
  if not (Value1) then goto Missing;
  TOSWSourcePFXEffect(Owner0).SetEffectScale(effectscale);
  Missing:
@@ -6103,10 +6103,10 @@ var
   Owner0: TObject;
   Value1: Boolean;
 begin
- Owner0 := Sub_00705944.Sub_00706090(gohandle);
+ Owner0 := ScriptGO(gohandle);
  if TXGameObject(Owner0)=nil then goto Missing;
  Owner0 := Sub_007609A4(Sub_00705944.F4C.Resource.PFXCollection, TXGameObject(Owner0), managername, key);
- Value1 := (TXGameObject(Owner0) is TOSWSourcePFXEffect);
+ Value1 := (TObject(Owner0) is TOSWSourcePFXEffect);
  if not (Value1) then goto Missing;
  TOSWSourcePFXEffect(Owner0).RotationDispersion:=rotationdispersion;
  Missing:
@@ -6135,7 +6135,7 @@ var
 begin
  Value0 := Sub_00705944.Sub_00705D48;
  if not (Value0) then goto Missing;
- Owner1 := Sub_007609A4(Sub_00705944.F4C.Resource.PFXCollection, Sub_00705944.Sub_00705D38, managername, key);
+ Owner1 := Sub_007609A4(Sub_00705944.F4C.Resource.PFXCollection, ScriptCurGO, managername, key);
  Value2 := (TObject(Owner1) is TOSWSourcePFXEffect);
  if not (Value2) then goto Missing;
  TOSWParticleFXEffect(Owner1).SetEffectScale(effectscale);
@@ -6160,7 +6160,7 @@ PlayerHandle:Integer):Integer;
 stdcall;
 var
   Player: Pointer;
-begin Player := Sub_00705944.Sub_00706180(PlayerHandle);
+begin Player := Sub_00705944.Sub_00706180(TObject(PtrInt(PlayerHandle)));
 if Player<>nil then Result := Integer(PtrInt(TXPlayer(Player).Sub_0078E3F4(Name)))else Result := 0;
 end;
 
@@ -6169,7 +6169,7 @@ function GetGameObjectHandleByIndex(Index,PlayerHandle:Integer):Integer;
 stdcall;
 var
   Player: Pointer;
-begin Player := Sub_00705944.Sub_00706180(PlayerHandle);
+begin Player := Sub_00705944.Sub_00706180(TObject(PtrInt(PlayerHandle)));
 if Player<>nil then Result := Integer(PtrInt(TXPlayer(Player).Sub_0078E3E8(Index)))else Result := 0;
 end;
 
@@ -6180,7 +6180,7 @@ label
 var
   Value0: TXGameObject;
 begin
- Value0 := Sub_00705944.Sub_00706090(gohandle);
+ Value0 := ScriptGO(gohandle);
  if (Value0=nil) then goto Missing;
  Result := Sub_0078EDF8(Value0.OwnerPlayer, Value0);
  goto Branch1;
@@ -6199,7 +6199,7 @@ var
 begin
  Value0 := Sub_00705944.Sub_00705D48;
  if not (Value0) then goto Missing;
- Sub_00761BF8(Sub_00705944.F4C.Resource.F90, Sub_00705944.Sub_00705D38, libsourcename, key);
+ Sub_00761BF8(Sub_00705944.F4C.Resource.F90, ScriptCurGO, libsourcename, key);
  Missing:
  ;
 end;
@@ -6211,7 +6211,7 @@ label
 var
   Owner0: TXGameObject;
 begin
- Owner0 := Sub_00705944.Sub_00706090(gohandle);
+ Owner0 := ScriptGO(gohandle);
  if Owner0=nil then goto Missing;
  Sub_00761BF8(Sub_00705944.F4C.Resource.F90, Owner0, libsourcename, key);
  Missing:
@@ -6260,51 +6260,51 @@ var
   Value10: TOSWBAnimatedSpriteFX;
 begin
  Result := False;
- Owner0 := Sub_00705944.Sub_00706090(gohandle);
+ Owner0 := ScriptGO(gohandle);
  if Owner0<>nil then begin
  Owner1 := Sub_0076046C(Sub_00705944.F4C.Resource.PFXCollection, managername);
  if Owner1<>nil then begin
- if (Owner1.GetPFXType<>1) then goto Missing;
+ if (Ord(Owner1.GetPFXType)<>1) then goto Missing;
  Value2 := Sub_00888A38(Owner0, key);
  Result := (Value2<>nil);
  goto Branch8;
  Missing:
- if (Owner1.GetPFXType<>2) then goto Branch1;
+ if (Ord(Owner1.GetPFXType)<>2) then goto Branch1;
  Value3 := Sub_00885498(Owner0, key);
  Result := (Value3<>nil);
  goto Branch8;
  Branch1:
- if (Owner1.GetPFXType<>3) then goto Branch2;
+ if (Ord(Owner1.GetPFXType)<>3) then goto Branch2;
  Value4 := Owner0.Sub_008819AC(key);
  Result := (Value4<>nil);
  goto Branch8;
  Branch2:
- if (Owner1.GetPFXType<>4) then goto Branch3;
+ if (Ord(Owner1.GetPFXType)<>4) then goto Branch3;
  Value5 := Sub_008813AC(Owner0, key);
  Result := (Value5<>nil);
  goto Branch8;
  Branch3:
- if (Owner1.GetPFXType<>5) then goto Branch4;
+ if (Ord(Owner1.GetPFXType)<>5) then goto Branch4;
  Value6 := Sub_00879928(Owner0, key);
  Result := (Value6<>nil);
  goto Branch8;
  Branch4:
- if (Owner1.GetPFXType<>6) then goto Branch5;
+ if (Ord(Owner1.GetPFXType)<>6) then goto Branch5;
  Value7 := Sub_00805484(Owner0, key);
  Result := (Value7<>nil);
  goto Branch8;
  Branch5:
- if (Owner1.GetPFXType<>7) then goto Branch6;
+ if (Ord(Owner1.GetPFXType)<>7) then goto Branch6;
  Value8 := Sub_0080184C(Owner0, key);
  Result := (Value8<>nil);
  goto Branch8;
  Branch6:
- if (Owner1.GetPFXType<>8) then goto Branch7;
+ if (Ord(Owner1.GetPFXType)<>8) then goto Branch7;
  Value9 := Sub_007FE3A8(Owner0, key);
  Result := (Value9<>nil);
  goto Branch8;
  Branch7:
- if (Owner1.GetPFXType<>9) then goto Branch8;
+ if (Ord(Owner1.GetPFXType)<>9) then goto Branch8;
  Value10 := Sub_007F8710(Owner0, key);
  Result := (Value10<>nil);
  end;
@@ -6358,10 +6358,10 @@ var
   Owner0: TObject;
   Value1: Boolean;
 begin
- Owner0 := Sub_00705944.Sub_00706090(gohandle);
+ Owner0 := ScriptGO(gohandle);
  if TXGameObject(Owner0)=nil then goto Missing;
  Owner0 := Sub_007609A4(Sub_00705944.F4C.Resource.PFXCollection, TXGameObject(Owner0), managername, key);
- Value1 := (TXGameObject(Owner0) is TOSWSourcePFXEffect);
+ Value1 := (TObject(Owner0) is TOSWSourcePFXEffect);
  if not (Value1) then goto Missing;
  TOSWSourcePFXEffect(Owner0).LifeTime:=lifetime;
  Missing:
@@ -6403,7 +6403,7 @@ procedure SetGameObjectCollidedTagByHandle(gohandle:Integer;tag:Integer);stdcall
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohandle);
+ Obj := ScriptGO(gohandle);
  if Obj<>nil then Obj.CollidedTag:=tag;
 end;
 
@@ -6412,7 +6412,7 @@ function GetGameObjectCollidedTagByHandle(gohandle:Integer):Integer;stdcall;
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohandle);
+ Obj := ScriptGO(gohandle);
  if Obj<>nil then Result := Obj.CollidedTag else Result := 0;
 end;
 
@@ -6423,7 +6423,7 @@ label
 var
   Owner0: TXGameObject;
 begin
- Owner0 := Sub_00705944.Sub_00706090(gohandle);
+ Owner0 := ScriptGO(gohandle);
  if Owner0=nil then goto Missing;
  Result := Owner0.Sub_007CBE5C.Sub_0086EB58(animname);
  goto Branch1;
@@ -6451,7 +6451,7 @@ function GetGameObjectUniqueIdByHandle(gohandle:Integer):Integer;stdcall;
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohandle);
+ Obj := ScriptGO(gohandle);
  if Obj<>nil then Result := Obj.UniqueID else Result := 0;
 end;
 
@@ -6459,7 +6459,7 @@ end;
 function GetGameObjectHandleByUniqueId(uniqueid:Integer):Integer;stdcall;
 begin
 
- Result := Sub_00705944.F4C.Players.Sub_0078FA24(uniqueid);
+ Result := Integer(PtrInt(Sub_00705944.F4C.Players.Sub_0078FA24(uniqueid)));
 end;
 
 { $0064EF10 }
@@ -6474,7 +6474,7 @@ function GameObjectMakeUniqId(gohandle:Integer):Integer;stdcall;
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohandle);
+ Obj := ScriptGO(gohandle);
  if Obj<>nil then Result := TXSpacePartition(Sub_00705944.F4C.GetSpacePartition).Sub_00828554(Obj) else Result := 0;
 end;
 
@@ -6483,7 +6483,7 @@ function GetGameObjectRaceNameByHandle(gohandle:Integer):AnsiString;stdcall;
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohandle);
+ Obj := ScriptGO(gohandle);
  if Obj<>nil then Result := Obj.Sub_007C7DF4 else Result := '';
 end;
 
@@ -6491,7 +6491,7 @@ end;
 procedure SetGameObjectMyStatesTag(astatestag:Integer);stdcall;
 begin
 
- if Sub_00705944.Sub_00705D48 then Sub_00705944.Sub_00705D38.Sub_007CEE7C(astatestag);
+ if Sub_00705944.Sub_00705D48 then ScriptCurGO.Sub_007CEE7C(astatestag);
 end;
 
 { $0064EFB4 }
@@ -6499,7 +6499,7 @@ procedure SetGameObjectStatesTagByHandle(gohandle:Integer;astatestag:Integer);st
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohandle);
+ Obj := ScriptGO(gohandle);
  if Obj<>nil then Obj.Sub_007CEE7C(astatestag);
 end;
 
@@ -6507,7 +6507,7 @@ end;
 procedure SetGameObjectMyStatesTagDirect(statestag:Integer);stdcall;
 begin
 
- if Sub_00705944.Sub_00705D48 then Sub_00705944.Sub_00705D38.Field0808:=statestag;
+ if Sub_00705944.Sub_00705D48 then ScriptCurGO.Field0808:=statestag;
 end;
 
 { $0064EFFC }
@@ -6515,7 +6515,7 @@ procedure SetGameObjectStatesTagDirectByHandle(gohnd:Integer;statestag:Integer);
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohnd);
+ Obj := ScriptGO(gohnd);
  if Obj<>nil then Obj.Field0808:=statestag;
 end;
 
@@ -6523,7 +6523,7 @@ end;
 function GetGameObjectMyStatesTag():Integer;stdcall;
 begin
 
- if Sub_00705944.Sub_00705D48 then Result := Sub_00705944.Sub_00705D38.Field0808 else Result := 0;
+ if Sub_00705944.Sub_00705D48 then Result := ScriptCurGO.Field0808 else Result := 0;
 end;
 
 { $0064F044 }
@@ -6531,7 +6531,7 @@ function GetGameObjectStatesTagByHandle(gohandle:Integer):Integer;stdcall;
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohandle);
+ Obj := ScriptGO(gohandle);
  if Obj<>nil then Result := Obj.Field0808 else Result := 0;
 end;
 
@@ -6539,7 +6539,7 @@ end;
 function GetGameObjectMyPrevStatesTag():Integer;stdcall;
 begin
 
- if Sub_00705944.Sub_00705D48 then Result := Sub_00705944.Sub_00705D38.Field0638 else Result := 0;
+ if Sub_00705944.Sub_00705D48 then Result := ScriptCurGO.Field0638 else Result := 0;
 end;
 
 { $0064F08C }
@@ -6547,7 +6547,7 @@ function GetGameObjectPrevStatesTagByHandle(gohandle:Integer):Integer;stdcall;
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohandle);
+ Obj := ScriptGO(gohandle);
  if Obj<>nil then Result := Obj.Field0638 else Result := 0;
 end;
 
@@ -6560,7 +6560,7 @@ var
 begin
  Value0 := Sub_00705944.Sub_00705D48;
  if not (Value0) then goto Missing;
- Result := ((Sub_00705944.Sub_00705D38.Field0799 and 8)<>0);
+ Result := ((ScriptCurGO.Field0799 and 8)<>0);
  Exit;
  Missing:
  Result := False;
@@ -6575,7 +6575,7 @@ var
   Value0: TXGameObject;
   Selected1: Boolean;
 begin
- Value0 := Sub_00705944.Sub_00706090(gohandle);
+ Value0 := ScriptGO(gohandle);
  if (Value0=nil) then goto Missing;
  Selected1 := ((Value0.Field0799 and 8)<>0);
  Result := Selected1;
@@ -6615,7 +6615,7 @@ label
 var
   Value0: TXGameObject;
 begin
- Value0 := Sub_00705944.Sub_00706090(gohandle);
+ Value0 := ScriptGO(gohandle);
  if (Value0=nil) then goto Missing;
  Value0.Field0638:=0;
  Missing:
@@ -6630,7 +6630,7 @@ var
   Value0: TXGameObject;
   Selected1: Boolean;
 begin
- Value0 := Sub_00705944.Sub_00706090(gohnd);
+ Value0 := ScriptGO(gohnd);
  if (Value0=nil) then goto Missing;
  Selected1 := ((Value0.Field0799 and 1)<>0);
  Result := Selected1;
@@ -6661,7 +6661,7 @@ var
   Value0: TXGameObject;
   Selected1: Boolean;
 begin
- Value0 := Sub_00705944.Sub_00706090(gohnd);
+ Value0 := ScriptGO(gohnd);
  if (Value0=nil) then goto Missing;
  Selected1 := ((Value0.Field0799 and 2)<>0);
  Result := Selected1;
@@ -6692,7 +6692,7 @@ var
   Value0: TXGameObject;
   Selected1: Boolean;
 begin
- Value0 := Sub_00705944.Sub_00706090(gohnd);
+ Value0 := ScriptGO(gohnd);
  if (Value0=nil) then goto Missing;
  Selected1 := ((Value0.Field0799 and 4)<>0);
  Result := Selected1;
@@ -6723,7 +6723,7 @@ var
   Value0: TXGameObject;
   Selected1: Boolean;
 begin
- Value0 := Sub_00705944.Sub_00706090(gohnd);
+ Value0 := ScriptGO(gohnd);
  if (Value0=nil) then goto Missing;
  Selected1 := ((Value0.Field0799 and 8)<>0);
  Result := Selected1;
@@ -6754,7 +6754,7 @@ var
   Value0: TXGameObject;
   Selected1: Boolean;
 begin
- Value0 := Sub_00705944.Sub_00706090(gohnd);
+ Value0 := ScriptGO(gohnd);
  if (Value0=nil) then goto Missing;
  Selected1 := ((Value0.Field0799 and 16)<>0);
  Result := Selected1;
@@ -6786,7 +6786,7 @@ var
 begin
  Value0 := Sub_00705944.Sub_00705D48;
  if not (Value0) then goto Missing;
- Sub_00705944.Sub_00705D38.AnimationController.Sub_0086FCB0(frameanimationname, randomoffsetframeanimation, 1);
+ ScriptCurGO.AnimationController.Sub_0086FCB0(frameanimationname, randomoffsetframeanimation, True);
  Missing:
  ;
 end;
@@ -6796,15 +6796,15 @@ procedure GameObjectSetFrameAnimationByHandle(gohandle:Integer;const frameanimat
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohandle);
- if Obj<>nil then Obj.AnimationController.Sub_0086FCB0(frameanimationname, randomoffsetframeanimation, 1);
+ Obj := ScriptGO(gohandle);
+ if Obj<>nil then Obj.AnimationController.Sub_0086FCB0(frameanimationname, randomoffsetframeanimation, True);
 end;
 
 { $0064F434 }
 procedure GameObjectMySetFBFrameAnimation(const frameanimationname:AnsiString;randomoffsetframeanimation:Boolean);stdcall;
 begin
 
- if Sub_00705944.Sub_00705D48 then Sub_00705944.Sub_00705D38.AnimationController.Sub_0086FD08(frameanimationname);
+ if Sub_00705944.Sub_00705D48 then ScriptCurGO.AnimationController.Sub_0086FD08(frameanimationname);
 end;
 
 { $0064F464 }
@@ -6812,7 +6812,7 @@ procedure GameObjectSetFBFrameAnimationByHandle(gohandle:Integer;const frameanim
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohandle);
+ Obj := ScriptGO(gohandle);
  if Obj<>nil then Obj.AnimationController.Sub_0086FD08(frameanimationname);
 end;
 
@@ -6825,7 +6825,7 @@ var
 begin
  Value0 := Sub_00705944.Sub_00705D48;
  if not (Value0) then goto Missing;
- Sub_00705944.Sub_00705D38.AnimationController.Sub_0086FC3C(frameanimationname, randomoffsetframeanimation, 1);
+ ScriptCurGO.AnimationController.Sub_0086FC3C(frameanimationname, randomoffsetframeanimation, True);
  Missing:
  ;
 end;
@@ -6835,8 +6835,8 @@ procedure GameObjectSwitchToFrameAnimationByHandle(gohandle:Integer;const framea
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohandle);
- if Obj<>nil then Obj.AnimationController.Sub_0086FC3C(frameanimationname, randomoffsetframeanimation, 1);
+ Obj := ScriptGO(gohandle);
+ if Obj<>nil then Obj.AnimationController.Sub_0086FC3C(frameanimationname, randomoffsetframeanimation, True);
 end;
 
 { $0064F4EC }
@@ -6850,7 +6850,7 @@ begin
 if Sub_00705944.Sub_00705D48 then begin
 if RandomCycles then CycleMode := 2 else CycleMode := 1;
 if RandomFrame then FrameMode := 2 else FrameMode := 1;
-Sub_00705944.Sub_00705D38.AnimationController.Sub_0086FB08(Name, CycleMode, FrameMode);
+ScriptCurGO.AnimationController.Sub_0086FB08(Name, CycleMode, FrameMode);
 end;
 end;
 
@@ -6864,7 +6864,7 @@ var
   FrameMode: Byte;
   Obj: TXGameObject;
 begin
-Obj := Sub_00705944.Sub_00706090(Handle);
+Obj := ScriptGO(Handle);
 if Obj<>nil then begin
 if RandomCycles then CycleMode := 2 else CycleMode := 1;
 if RandomFrame then FrameMode := 2 else FrameMode := 1;
@@ -6887,7 +6887,7 @@ if RandomCycles then CycleMode := 2 else CycleMode := 1;
 if RandomFrame then FrameMode := 2 else FrameMode := 1;
 if RandomFBCycles then FBCycleMode := 2 else FBCycleMode := 1;
 if RandomFBFrame then FBFrameMode := 2 else FBFrameMode := 1;
-Sub_00705944.Sub_00705D38.AnimationController.Sub_0086F894(Name, CycleMode, FrameMode, FBCycleMode, FBFrameMode);
+ScriptCurGO.AnimationController.Sub_0086F894(Name, CycleMode, FrameMode, FBCycleMode, FBFrameMode);
 end;
 end;
 
@@ -6903,7 +6903,7 @@ var
   FBFrameMode: Byte;
   Obj: TXGameObject;
 begin
-Obj := Sub_00705944.Sub_00706090(Handle);
+Obj := ScriptGO(Handle);
 if Obj<>nil then begin
 if RandomCycles then CycleMode := 2 else CycleMode := 1;
 if RandomFrame then FrameMode := 2 else FrameMode := 1;
@@ -6924,7 +6924,7 @@ begin
 if Sub_00705944.Sub_00705D48 then begin
 if RandomCycles then CycleMode := 2 else CycleMode := 1;
 if RandomFrame then FrameMode := 2 else FrameMode := 1;
-Sub_00705944.Sub_00705D38.AnimationController.Sub_0086F770(Name, CycleMode, FrameMode);
+ScriptCurGO.AnimationController.Sub_0086F770(Name, CycleMode, FrameMode);
 end;
 end;
 
@@ -6938,7 +6938,7 @@ var
   FrameMode: Byte;
   Obj: TXGameObject;
 begin
-Obj := Sub_00705944.Sub_00706090(Handle);
+Obj := ScriptGO(Handle);
 if Obj<>nil then begin
 if RandomCycles then CycleMode := 2 else CycleMode := 1;
 if RandomFrame then FrameMode := 2 else FrameMode := 1;
@@ -6955,7 +6955,7 @@ var
 begin
  Value0 := Sub_00705944.Sub_00705D48;
  if not (Value0) then goto Missing;
- Sub_00705944.Sub_00705D38.AnimationController.Sub_0086FB08(name, 0, 0);
+ ScriptCurGO.AnimationController.Sub_0086FB08(name, 0, 0);
  Missing:
  ;
 end;
@@ -6967,7 +6967,7 @@ label
 var
   Value0: TXGameObject;
 begin
- Value0 := Sub_00705944.Sub_00706090(gohandle);
+ Value0 := ScriptGO(gohandle);
  if (Value0=nil) then goto Missing;
  Value0.AnimationController.Sub_0086FB08(name, 0, 0);
  Missing:
@@ -6983,7 +6983,7 @@ var
 begin
  Value0 := Sub_00705944.Sub_00705D48;
  if not (Value0) then goto Missing;
- Sub_00705944.Sub_00705D38.AnimationController.Sub_0086F894(name, 0, 0, 0, 0);
+ ScriptCurGO.AnimationController.Sub_0086F894(name, 0, 0, 0, 0);
  Missing:
  ;
 end;
@@ -6995,7 +6995,7 @@ label
 var
   Value0: TXGameObject;
 begin
- Value0 := Sub_00705944.Sub_00706090(gohandle);
+ Value0 := ScriptGO(gohandle);
  if (Value0=nil) then goto Missing;
  Value0.AnimationController.Sub_0086F894(name, 0, 0, 0, 0);
  Missing:
@@ -7011,7 +7011,7 @@ var
 begin
  Value0 := Sub_00705944.Sub_00705D48;
  if not (Value0) then goto Missing;
- Sub_00705944.Sub_00705D38.AnimationController.Sub_0086F770(name, 0, 0);
+ ScriptCurGO.AnimationController.Sub_0086F770(name, 0, 0);
  Missing:
  ;
 end;
@@ -7022,7 +7022,7 @@ const Name:AnsiString);
 stdcall;
 var
   Obj: TXGameObject;
-begin Obj := Sub_00705944.Sub_00706090(Handle);
+begin Obj := ScriptGO(Handle);
 Obj.AnimationController.Sub_0086F770(Name, 0, 0);
 end;
 
@@ -7037,7 +7037,7 @@ var
   OldMax: Integer;
 begin
 if Sub_00705944.Sub_00705D48 then begin
-Obj := Sub_00705944.Sub_00705D38;
+Obj := ScriptCurGO;
 OldMin := Obj.Actor.MinFrameBlend;
 OldMax := Obj.Actor.MaxFrameBlend;
 Obj.Actor.MinFrameBlend:=MinFrame;
@@ -7059,7 +7059,7 @@ var
   OldMin: Integer;
   OldMax: Integer;
 begin
-Obj := Sub_00705944.Sub_00706090(Handle);
+Obj := ScriptGO(Handle);
 if Obj<>nil then begin
 OldMin := Obj.Actor.MinFrameBlend;
 OldMax := Obj.Actor.MaxFrameBlend;
@@ -7086,7 +7086,7 @@ begin
 if Sub_00705944.Sub_00705D48 then begin
 if RandomCycles then CycleMode := 2 else CycleMode := 1;
 if RandomFrame then FrameMode := 2 else FrameMode := 1;
-Obj := Sub_00705944.Sub_00705D38;
+Obj := ScriptCurGO;
 OldMin := Obj.Actor.MinFrameBlend;
 OldMax := Obj.Actor.MaxFrameBlend;
 Obj.Actor.MinFrameBlend:=MinFrame;
@@ -7110,7 +7110,7 @@ var
   OldMin: Integer;
   OldMax: Integer;
 begin
-Obj := Sub_00705944.Sub_00706090(Handle);
+Obj := ScriptGO(Handle);
 if Obj<>nil then begin
 if RandomCycles then CycleMode := 2 else CycleMode := 1;
 if RandomFrame then FrameMode := 2 else FrameMode := 1;
@@ -7139,7 +7139,7 @@ begin
 if Sub_00705944.Sub_00705D48 then begin
 if RandomCycles then CycleMode := 2 else CycleMode := 1;
 if RandomFrame then FrameMode := 2 else FrameMode := 1;
-Obj := Sub_00705944.Sub_00705D38;
+Obj := ScriptCurGO;
 OldMin := Obj.Actor.MinFrameBlend;
 OldMax := Obj.Actor.MaxFrameBlend;
 Obj.Actor.MinFrameBlend:=MinFrame;
@@ -7163,7 +7163,7 @@ var
   OldMin: Integer;
   OldMax: Integer;
 begin
-Obj := Sub_00705944.Sub_00706090(Handle);
+Obj := ScriptGO(Handle);
 if Obj<>nil then begin
 if RandomCycles then CycleMode := 2 else CycleMode := 1;
 if RandomFrame then FrameMode := 2 else FrameMode := 1;
@@ -7196,7 +7196,7 @@ if RandomCycles then CycleMode := 2 else CycleMode := 1;
 if RandomFrame then FrameMode := 2 else FrameMode := 1;
 if RandomFBCycles then FBCycleMode := 2 else FBCycleMode := 1;
 if RandomFBFrame then FBFrameMode := 2 else FBFrameMode := 1;
-Obj := Sub_00705944.Sub_00705D38;
+Obj := ScriptCurGO;
 OldMin := Obj.Actor.MinFrameBlend;
 OldMax := Obj.Actor.MaxFrameBlend;
 Obj.Actor.MinFrameBlend:=MinFrame;
@@ -7222,7 +7222,7 @@ var
   OldMin: Integer;
   OldMax: Integer;
 begin
-Obj := Sub_00705944.Sub_00706090(Handle);
+Obj := ScriptGO(Handle);
 if Obj<>nil then begin
 if RandomCycles then CycleMode := 2 else CycleMode := 1;
 if RandomFrame then FrameMode := 2 else FrameMode := 1;
@@ -7247,7 +7247,7 @@ var
   OldMin: Integer;
   OldMax: Integer;
 begin
-if Sub_00705944.Sub_00705D48 then begin Obj := Sub_00705944.Sub_00705D38;
+if Sub_00705944.Sub_00705D48 then begin Obj := ScriptCurGO;
 OldMin := Obj.Actor.MinFrameBlend;
 OldMax := Obj.Actor.MaxFrameBlend;
 Obj.Actor.MinFrameBlend:=MinFrame;
@@ -7268,7 +7268,7 @@ var
   OldMin: Integer;
   OldMax: Integer;
 begin
-Obj := Sub_00705944.Sub_00706090(Handle);
+Obj := ScriptGO(Handle);
 if Obj<>nil then begin
 OldMin := Obj.Actor.MinFrameBlend;
 OldMax := Obj.Actor.MaxFrameBlend;
@@ -7289,7 +7289,7 @@ var
   OldMin: Integer;
   OldMax: Integer;
 begin
-if Sub_00705944.Sub_00705D48 then begin Obj := Sub_00705944.Sub_00705D38;
+if Sub_00705944.Sub_00705D48 then begin Obj := ScriptCurGO;
 OldMin := Obj.Actor.MinFrameBlend;
 OldMax := Obj.Actor.MaxFrameBlend;
 Obj.Actor.MinFrameBlend:=MinFrame;
@@ -7310,7 +7310,7 @@ var
   OldMin: Integer;
   OldMax: Integer;
 begin
-Obj := Sub_00705944.Sub_00706090(Handle);
+Obj := ScriptGO(Handle);
 if Obj<>nil then begin
 OldMin := Obj.Actor.MinFrameBlend;
 OldMax := Obj.Actor.MaxFrameBlend;
@@ -7330,7 +7330,7 @@ var
   Obj: TXGameObject;
   OldMin: Integer;
   OldMax: Integer;
-begin if Sub_00705944.Sub_00705D48 then begin Obj := Sub_00705944.Sub_00705D38;
+begin if Sub_00705944.Sub_00705D48 then begin Obj := ScriptCurGO;
 OldMin := Obj.Actor.MinFrameBlend;
 OldMax := Obj.Actor.MaxFrameBlend;
 Obj.Actor.MinFrameBlend:=Min;
@@ -7350,7 +7350,7 @@ var
   Obj: TXGameObject;
   OldMin: Integer;
   OldMax: Integer;
-begin Obj := Sub_00705944.Sub_00706090(Handle);
+begin Obj := ScriptGO(Handle);
 if Obj<>nil then begin OldMin := Obj.Actor.MinFrameBlend;
 OldMax := Obj.Actor.MaxFrameBlend;
 Obj.Actor.MinFrameBlend:=MinFrame;
@@ -7366,7 +7366,7 @@ function GetGameObjectDefaultFrameAnimationCyclesNameByHandle(Handle:Integer):An
 stdcall;
 var
   Obj: TXGameObject;
-begin Obj := Sub_00705944.Sub_00706090(Handle);
+begin Obj := ScriptGO(Handle);
 if(Obj<>nil)and(Obj.ObjectData.FrameAnimationProperty<>nil)then Result := Obj.ObjectData.FrameAnimationProperty.DefaultFrameAnimationCycles else Result := '';
 end;
 
@@ -7375,7 +7375,7 @@ procedure GameObjectDoFastFrmAnimProgressChildrenByHandle(Handle:Integer);
 stdcall;
 var
   Obj: TXGameObject;
-begin Obj := Sub_00705944.Sub_00706090(Handle);
+begin Obj := ScriptGO(Handle);
 if Obj<>nil then Obj.Sub_007C4EA4(Sub_00705944.F4C.Cadencer.Sub_0050B6D4);
 end;
 
@@ -7386,7 +7386,7 @@ stdcall;
 var
   Obj: TXGameObject;
   V: TAffineVector;
-begin Obj := Sub_00705944.Sub_00706090(Handle);
+begin Obj := ScriptGO(Handle);
 if Obj<>nil then begin V[0]:=X;
 V[1]:=Y;
 V[2]:=Z;
@@ -7404,7 +7404,7 @@ stdcall;
 var
   Obj: TXGameObject;
   V: TAffineVector;
-begin Obj := Sub_00705944.Sub_00706090(Handle);
+begin Obj := ScriptGO(Handle);
 if Obj<>nil then begin V[0]:=X;
 V[1]:=Y;
 V[2]:=Z;
@@ -7421,7 +7421,7 @@ const Key:AnsiString):AnsiString;
 stdcall;
 var
   Obj: TXGameObject;
-begin Obj := Sub_00705944.Sub_00706090(Handle);
+begin Obj := ScriptGO(Handle);
 if(Obj<>nil)and(Obj.ObjectData.StringProperty<>nil)then Result := Obj.ObjectData.StringProperty.Classification.Values[Key]else Result := '';
 end;
 
@@ -7458,7 +7458,7 @@ function GetGameObjectStringPropertyTag(Handle:Integer):Integer;
 stdcall;
 var
   Obj: TXGameObject;
-begin Obj := Sub_00705944.Sub_00706090(Handle);
+begin Obj := ScriptGO(Handle);
 if(Obj<>nil)and(Obj.ObjectData.StringProperty<>nil)then Result := Obj.ObjectData.StringProperty.StringTag else Result := 0;
 end;
 
@@ -7467,8 +7467,8 @@ function GetGameObjectFrameAnimationSynchronizeOptionByHandle(Handle:Integer):In
 stdcall;
 var
   Obj: TXGameObject;
-begin Obj := Sub_00705944.Sub_00706090(Handle);
-if(Obj<>nil)and(Obj.ObjectData.FrameAnimationProperty<>nil)then Result := Obj.ObjectData.FrameAnimationProperty.FrameAnimationSynchronizeOption else Result := 0;
+begin Obj := ScriptGO(Handle);
+if(Obj<>nil)and(Obj.ObjectData.FrameAnimationProperty<>nil)then Result := Integer(PtrInt(Obj.ObjectData.FrameAnimationProperty.FrameAnimationSynchronizeOption)) else Result := 0;
 end;
 
 { $00650288 }
@@ -7476,8 +7476,8 @@ procedure SetGameObjectFrameAnimationSynchronizeOptionByHandle(Handle,Option:Int
 stdcall;
 var
   Obj: TXGameObject;
-begin Obj := Sub_00705944.Sub_00706090(Handle);
-if(Obj<>nil)and(Obj.ObjectData.FrameAnimationProperty<>nil)then Obj.ObjectData.FrameAnimationProperty.FrameAnimationSynchronizeOption:=Byte(Option);
+begin Obj := ScriptGO(Handle);
+if(Obj<>nil)and(Obj.ObjectData.FrameAnimationProperty<>nil)then Obj.ObjectData.FrameAnimationProperty.FrameAnimationSynchronizeOption:=Option;
 end;
 
 { $006502BC }
@@ -7485,7 +7485,7 @@ function GetGameObjectActorIndexByHandle(gohandle:Integer):Integer;stdcall;
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohandle);
+ Obj := ScriptGO(gohandle);
  if Obj<>nil then Result := Sub_007C749C(Obj) else Result := 0;
 end;
 
@@ -7494,7 +7494,7 @@ procedure SetGameObjectActorIndexByHandle(gohandle:Integer;aindex:Integer);stdca
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohandle);
+ Obj := ScriptGO(gohandle);
  if Obj<>nil then Obj.Sub_007C74AC(aindex);
 end;
 
@@ -7503,7 +7503,7 @@ function GetGameObjectInLoadStateNameByHandle(gohandle:Integer):AnsiString;stdca
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohandle);
+ Obj := ScriptGO(gohandle);
  if Obj<>nil then Result := Obj.ObjectData.StateMachineProperty.InLoadStateName else Result := '';
 end;
 
@@ -7514,7 +7514,7 @@ label
 var
   Owner0: TXGameObject;
 begin
- Owner0 := Sub_00705944.Sub_00706090(gohandle);
+ Owner0 := ScriptGO(gohandle);
  if Owner0<>nil then begin
  Owner0.ObjectData.StateMachineProperty.InLoadStateName:=state;
  end;
@@ -7527,8 +7527,8 @@ procedure SetGameObjectTrackPointOnStateExtPointReached(gohandle:Integer;const s
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohandle);
- if Obj<>nil then Obj.Field0495.F68:=state;
+ Obj := ScriptGO(gohandle);
+ if Obj<>nil then TXTrackPoint(Obj.FField0495).F68:=state;
 end;
 
 { $006503D4 }
@@ -7536,8 +7536,8 @@ function GetGameObjectTrackPointOnStateExtPointReached(gohandle:Integer):AnsiStr
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohandle);
- if Obj<>nil then Result := Obj.Field0495.F68;
+ Obj := ScriptGO(gohandle);
+ if Obj<>nil then Result := TXTrackPoint(Obj.FField0495).F68;
 end;
 
 { $00650404 }
@@ -7545,8 +7545,8 @@ procedure SetGameObjectTrackPointPresetFBAnimationByHandle(gohandle:Integer;cons
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohandle);
- if Obj<>nil then Obj.Field0495.F120:=aanim;
+ Obj := ScriptGO(gohandle);
+ if Obj<>nil then TXTrackPoint(Obj.FField0495).F120:=aanim;
 end;
 
 { $00650434 }
@@ -7554,8 +7554,8 @@ function GetGameObjectTrackPointPresetFBAnimationByHandle(gohandle:Integer):Ansi
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohandle);
- if Obj<>nil then Result := Obj.Field0495.F120 else Result := '';
+ Obj := ScriptGO(gohandle);
+ if Obj<>nil then Result := TXTrackPoint(Obj.FField0495).F120 else Result := '';
 end;
 
 { $00650474 }
@@ -7563,8 +7563,8 @@ procedure SetGameObjectTrackPointOnStatePresetSwitchReached(gohandle:Integer;con
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohandle);
- if Obj<>nil then Obj.Field0495.F118:=state;
+ Obj := ScriptGO(gohandle);
+ if Obj<>nil then TXTrackPoint(Obj.FField0495).F118:=state;
 end;
 
 { $006504A4 }
@@ -7572,8 +7572,8 @@ function GetGameObjectTrackPointOnStatePresetSwitchReached(gohandle:Integer):Ans
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohandle);
- if Obj<>nil then Result := Obj.Field0495.F118;
+ Obj := ScriptGO(gohandle);
+ if Obj<>nil then Result := TXTrackPoint(Obj.FField0495).F118;
 end;
 
 { $006504D4 }
@@ -7581,8 +7581,8 @@ procedure SetGameObjectTrackPointExtPointEnabled(gohandle:Integer;enabled:Boolea
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohandle);
- if Obj<>nil then Obj.Field0495.Sub_007D23CC(enabled);
+ Obj := ScriptGO(gohandle);
+ if Obj<>nil then TXTrackPoint(Obj.FField0495).Sub_007D23CC(enabled);
 end;
 
 { $006504FC }
@@ -7590,8 +7590,8 @@ function GetGameObjectTrackPointExtPointEnabled(gohandle:Integer):Boolean;stdcal
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohandle);
- if Obj<>nil then Result := Obj.Field0495.F1C;
+ Obj := ScriptGO(gohandle);
+ if Obj<>nil then Result := TXTrackPoint(Obj.FField0495).F1C;
 end;
 
 { $00650524 }
@@ -7599,8 +7599,8 @@ procedure SetGameObjectTrackPointCurrentPresetByHandle(gohandle:Integer;const ap
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohandle);
- if Obj<>nil then Obj.Field0495.Sub_007D2144(Sub_00705944.F4C.Resource.TrackPointLibrary.Sub_00872708(apreset));
+ Obj := ScriptGO(gohandle);
+ if Obj<>nil then TXTrackPoint(Obj.FField0495).Sub_007D2144(Sub_00705944.F4C.Resource.TrackPointLibrary.Sub_00872708(apreset));
 end;
 
 { $00650568 }
@@ -7608,8 +7608,8 @@ function GetGameObjectTrackPointCurrentPresetByHandle(Handle:Integer):AnsiString
 stdcall;
 var
   Obj: TXGameObject;
-begin Obj := Sub_00705944.Sub_00706090(Handle);
-if(Obj<>nil)and(Obj.Field0495.FEC<>nil)then Result := Obj.Field0495.FEC^.Name;
+begin Obj := ScriptGO(Handle);
+if(Obj<>nil)and(TXTrackPoint(Obj.FField0495).FEC<>nil)then Result := TXTrackPoint(Obj.FField0495).FEC.FName;
 end;
 
 { $006505AC }
@@ -7617,8 +7617,8 @@ procedure SetGameObjectTrackPointNewPresetByHandle(gohandle:Integer;const aprese
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohandle);
- if Obj<>nil then Obj.Field0495.Sub_007D20F8(Sub_00705944.F4C.Resource.TrackPointLibrary.Sub_00872708(apreset));
+ Obj := ScriptGO(gohandle);
+ if Obj<>nil then TXTrackPoint(Obj.FField0495).Sub_007D20F8(Sub_00705944.F4C.Resource.TrackPointLibrary.Sub_00872708(apreset));
 end;
 
 { $006505F0 }
@@ -7626,8 +7626,8 @@ function GetGameObjectTrackPointNewPresetByHandle(Handle:Integer):AnsiString;
 stdcall;
 var
   Obj: TXGameObject;
-begin Obj := Sub_00705944.Sub_00706090(Handle);
-if(Obj<>nil)and(Obj.Field0495.F11C<>nil)then Result := Obj.Field0495.F11C^.Name;
+begin Obj := ScriptGO(Handle);
+if(Obj<>nil)and(TXTrackPoint(Obj.FField0495).F11C<>nil)then Result := TXTrackPoint(Obj.FField0495).F11C.FName;
 end;
 
 { $00650634 }
@@ -7635,8 +7635,8 @@ procedure SetGameObjectTrackPointPresetForceUpdate(Handle:Integer);
 stdcall;
 var
   Obj: TXGameObject;
-begin Obj := Sub_00705944.Sub_00706090(Handle);
-if(Obj<>nil)and(Obj.Field0495.FEC<>nil)then Obj.Field0495.Sub_007D4714;
+begin Obj := ScriptGO(Handle);
+if(Obj<>nil)and(TXTrackPoint(Obj.FField0495).FEC<>nil)then TXTrackPoint(Obj.FField0495).Sub_007D4714;
 end;
 
 { $00650668 }
@@ -7647,10 +7647,10 @@ var
   Owner0: TXGameObject;
   Vector1: TAffineVector;
 begin
- Owner0 := Sub_00705944.Sub_00706090(gohandle);
+ Owner0 := ScriptGO(gohandle);
  if Owner0=nil then goto Missing;
  Vector1 := Sub_004A2188(x, y, z);
- Owner0.Field0495.Sub_007D23D8(Vector1);
+ TXTrackPoint(Owner0.FField0495).Sub_007D23D8(Vector1);
  Missing:
  ;
 end;
@@ -7676,10 +7676,10 @@ label
 var
   Value0: TXGameObject;
 begin
- Value0 := Sub_00705944.Sub_00706090(gohandle);
+ Value0 := ScriptGO(gohandle);
  if (Value0=nil) then goto Missing;
- Value0.Field0379:=Byte(0);
- Value0.Sub_007CBA68(Byte(1));
+ Value0.Field0379:=False;
+ Value0.Sub_007CBA68(True);
  Missing:
  ;
 end;
@@ -7693,8 +7693,8 @@ var
 begin
  Value0 := Sub_00705944.Sub_00705D48;
  if not (Value0) then goto Missing;
- Sub_00705944.Sub_00705D38.Field0379:=Byte(0);
- Sub_00705944.Sub_00705D38.Sub_007CBA68(Byte(1));
+ ScriptCurGO.Field0379:=False;
+ ScriptCurGO.Sub_007CBA68(True);
  Missing:
  ;
 end;
@@ -7710,8 +7710,8 @@ var
   OtherPlayer: Pointer;
   I: Integer;
 begin StateIndex := -1;
-if Sub_00705944.Sub_00705D48 then begin Player := Sub_00705944.Sub_00705D38.OwnerPlayer;
-for I := Sub_007CE3C0(Sub_00705944.Sub_00705D38)-1 downto 0 do begin Other:=Sub_00705944.Sub_00705D38.Sub_007CE3CC(I);
+if Sub_00705944.Sub_00705D48 then begin Player := ScriptCurGO.OwnerPlayer;
+for I := Sub_007CE3C0(ScriptCurGO)-1 downto 0 do begin Other:=ScriptCurGO.Sub_007CE3CC(I);
 OtherPlayer := Other.OwnerPlayer;
 if Other.Sub_007C7EAC and(Other.CollidedTag=Tag)and((OtherPlayer=Player)or TXPlayer(Player).Sub_0078EB78(OtherPlayer))then begin if SameText(TXStateMachine(Other.ObjectData.StateMachineProperty.F10).Sub_00863E74(StateIndex), State)then Other.Sub_007CA4F8(StateIndex)else begin StateIndex := TXStateMachine(Other.ObjectData.StateMachineProperty.F10).Sub_00863C3C(State);
 Other.Sub_007CA4F8(StateIndex);
@@ -7824,7 +7824,7 @@ function GetGameObjectRayCastNormalizeFrameChangedByHandle(gohandle:Integer):Boo
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohandle);
+ Obj := ScriptGO(gohandle);
  if Obj<>nil then Result := (Obj.F112<>0) else Result := False;
 end;
 
@@ -7832,7 +7832,7 @@ end;
 function GetGameObjectMyRayCastNormalizeFrameChanged():Boolean;stdcall;
 begin
 
- if Sub_00705944.Sub_00705D48 then Result := (Sub_00705944.Sub_00705D38.F112<>0) else Result := False;
+ if Sub_00705944.Sub_00705D48 then Result := (ScriptCurGO.F112<>0) else Result := False;
 end;
 
 { $00650AD8 }
@@ -7840,7 +7840,7 @@ procedure GameObjectDoRayCastNormalize(gohandle:Integer;useanimation:Boolean);st
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohandle);
+ Obj := ScriptGO(gohandle);
  if Obj<>nil then Obj.Sub_007CEF80(Sub_007C772C(Obj), useanimation);
 end;
 
@@ -7853,7 +7853,7 @@ var
 begin
  Value0 := Sub_00705944.Sub_00705D48;
  if not (Value0) then goto Missing;
- Sub_00705944.Sub_00705D38.Sub_007CEF80(Sub_007C772C(Sub_00705944.Sub_00705D38), useanimation);
+ ScriptCurGO.Sub_007CEF80(Sub_007C772C(ScriptCurGO), useanimation);
  Missing:
  ;
 end;
@@ -7865,7 +7865,7 @@ stdcall;
 var
   Obj: TXGameObject;
   Behaviour: TXProgressChildrenBehaviour;
-begin Obj := Sub_00705944.Sub_00706090(Handle);
+begin Obj := ScriptGO(Handle);
 Behaviour := nil;
 if Obj<>nil then Behaviour := TPcbView(Sub_004C4A80(Obj.GetBehaviours, TPcbView));
 if Behaviour<>nil then Behaviour.FC:=FullProgress;
@@ -7877,7 +7877,7 @@ stdcall;
 var
   Obj: TXGameObject;
   Behaviour: TXProgressChildrenBehaviour;
-begin Obj := Sub_00705944.Sub_00706090(Handle);
+begin Obj := ScriptGO(Handle);
 Behaviour := nil;
 if Obj<>nil then Behaviour := TPcbView(Sub_004C4A80(Obj.GetBehaviours, TPcbView));
 if Behaviour<>nil then Result := Behaviour.FC else Result := False;
@@ -7890,10 +7890,10 @@ stdcall;
 var
   Obj: TXGameObject;
   Behaviour: TXProgressChildrenBehaviour;
-begin Obj := Sub_00705944.Sub_00706090(Handle);
+begin Obj := ScriptGO(Handle);
 Behaviour := nil;
 if Obj<>nil then Behaviour := TPcbView(Sub_004C4A80(Obj.GetBehaviours, TPcbView));
-if(Behaviour<>nil)and(Sub_00705944.Sub_00706090(Go)<>nil)then Sub_00614EA0(Behaviour, TGameObjectView(Go));
+if(Behaviour<>nil)and(ScriptGO(Go)<>nil)then Sub_00614EA0(Behaviour, TXGameObject(Go));
 end;
 
 { $00650C14 }
@@ -7903,7 +7903,7 @@ stdcall;
 var
   Obj: TXGameObject;
   Behaviour: TXProgressChildrenBehaviour;
-begin Obj := Sub_00705944.Sub_00706090(Handle);
+begin Obj := ScriptGO(Handle);
 Behaviour := nil;
 if Obj<>nil then Behaviour := TPcbView(Sub_004C4A80(Obj.GetBehaviours, TPcbView));
 if Behaviour<>nil then Sub_00614EAC(Behaviour, Index);
@@ -7916,7 +7916,7 @@ stdcall;
 var
   Obj: TXGameObject;
   Behaviour: TXProgressChildrenBehaviour;
-begin Obj := Sub_00705944.Sub_00706090(Handle);
+begin Obj := ScriptGO(Handle);
 Behaviour := nil;
 if Obj<>nil then Behaviour := TPcbView(Sub_004C4A80(Obj.GetBehaviours, TPcbView));
 if Behaviour<>nil then Sub_00614EB8(Behaviour, Go);
@@ -7928,7 +7928,7 @@ stdcall;
 var
   Obj: TXGameObject;
   Behaviour: TXProgressChildrenBehaviour;
-begin Obj := Sub_00705944.Sub_00706090(Handle);
+begin Obj := ScriptGO(Handle);
 Behaviour := nil;
 if Obj<>nil then Behaviour := TPcbView(Sub_004C4A80(Obj.GetBehaviours, TPcbView));
 if Behaviour<>nil then Sub_00614EC4(Behaviour);
@@ -7940,7 +7940,7 @@ stdcall;
 var
   Obj: TXGameObject;
   Behaviour: TXProgressChildrenBehaviour;
-begin Obj := Sub_00705944.Sub_00706090(Handle);
+begin Obj := ScriptGO(Handle);
 Behaviour := nil;
 if Obj<>nil then Behaviour := TPcbView(Sub_004C4A80(Obj.GetBehaviours, TPcbView));
 if Behaviour<>nil then Result := Sub_00614ED0(Behaviour) else Result := 0;
@@ -7953,10 +7953,10 @@ stdcall;
 var
   Obj: TXGameObject;
   Behaviour: TXProgressChildrenBehaviour;
-begin Obj := Sub_00705944.Sub_00706090(Handle);
+begin Obj := ScriptGO(Handle);
 Behaviour := nil;
 if Obj<>nil then Behaviour := TPcbView(Sub_004C4A80(Obj.GetBehaviours, TPcbView));
-if(Behaviour<>nil)and(Sub_00705944.Sub_00706090(Go)<>nil)then Result := Sub_00614ED8(Behaviour, TGameObjectView(Go))else Result := -1;
+if(Behaviour<>nil)and(ScriptGO(Go)<>nil)then Result := Sub_00614ED8(Behaviour, TXGameObject(Go))else Result := -1;
 end;
 
 { $00650D68 }
@@ -7966,7 +7966,7 @@ stdcall;
 var
   Obj: TXGameObject;
   Behaviour: TXProgressChildrenBehaviour;
-begin Obj := Sub_00705944.Sub_00706090(Handle);
+begin Obj := ScriptGO(Handle);
 Behaviour := nil;
 if Obj<>nil then Behaviour := TPcbView(Sub_004C4A80(Obj.GetBehaviours, TPcbView));
 if Behaviour<>nil then Result := Integer(PtrInt(Sub_006148CC(Behaviour, Index)))else Result := 0;
@@ -7980,7 +7980,7 @@ var
   Obj: TXGameObject;
   Effect: TObject;
 begin
-Obj := Sub_00705944.Sub_00706090(Handle);
+Obj := ScriptGO(Handle);
 if Obj<>nil then begin
 Effect := Sub_007609A4(Sub_00705944.F4C.Resource.PFXCollection, Obj, ManagerName, Key);
 if Effect is TSourcePFX80 then TSourcePFX80(Effect).ProgressMode:=Sub_00888B3C(Value, 0);
@@ -7995,10 +7995,10 @@ var
   Owner0: TObject;
   Value1: Boolean;
 begin
- Owner0 := Sub_00705944.Sub_00706090(gohandle);
+ Owner0 := ScriptGO(gohandle);
  if TXGameObject(Owner0)=nil then goto Missing;
  Owner0 := Sub_007609A4(Sub_00705944.F4C.Resource.PFXCollection, TXGameObject(Owner0), managername, key);
- Value1 := (TXGameObject(Owner0) is TOSWSourcePFXEffect);
+ Value1 := (TObject(Owner0) is TOSWSourcePFXEffect);
  if not (Value1) then goto Missing;
  TOSWSourcePFXEffect(Owner0).MinExpInitSpeed:=minexpinitspeed;
  Missing:
@@ -8013,10 +8013,10 @@ var
   Owner0: TObject;
   Value1: Boolean;
 begin
- Owner0 := Sub_00705944.Sub_00706090(gohandle);
+ Owner0 := ScriptGO(gohandle);
  if TXGameObject(Owner0)=nil then goto Missing;
  Owner0 := Sub_007609A4(Sub_00705944.F4C.Resource.PFXCollection, TXGameObject(Owner0), managername, key);
- Value1 := (TXGameObject(Owner0) is TOSWSourcePFXEffect);
+ Value1 := (TObject(Owner0) is TOSWSourcePFXEffect);
  if not (Value1) then goto Missing;
  TOSWSourcePFXEffect(Owner0).MaxExpInitSpeed:=maxexpinitspeed;
  Missing:
@@ -8031,10 +8031,10 @@ var
   Owner0: TObject;
   Value1: Boolean;
 begin
- Owner0 := Sub_00705944.Sub_00706090(gohandle);
+ Owner0 := ScriptGO(gohandle);
  if TXGameObject(Owner0)=nil then goto Missing;
  Owner0 := Sub_007609A4(Sub_00705944.F4C.Resource.PFXCollection, TXGameObject(Owner0), managername, key);
- Value1 := (TXGameObject(Owner0) is TOSWSourcePFXEffect);
+ Value1 := (TObject(Owner0) is TOSWSourcePFXEffect);
  if not (Value1) then goto Missing;
  TOSWSourcePFXEffect(Owner0).ExpNumbParticles:=expnumbparticles;
  Missing:
@@ -8049,10 +8049,10 @@ var
   Owner0: TObject;
   Value1: Boolean;
 begin
- Owner0 := Sub_00705944.Sub_00706090(gohandle);
+ Owner0 := ScriptGO(gohandle);
  if TXGameObject(Owner0)=nil then goto Missing;
  Owner0 := Sub_007609A4(Sub_00705944.F4C.Resource.PFXCollection, TXGameObject(Owner0), managername, key);
- Value1 := (TXGameObject(Owner0) is TOSWSourcePFXEffect);
+ Value1 := (TObject(Owner0) is TOSWSourcePFXEffect);
  if not (Value1) then goto Missing;
  TOSWSourcePFXEffect(Owner0).SleepTime:=sleeptime;
  Missing:
@@ -8066,7 +8066,7 @@ var
   Obj: TXGameObject;
   Effect: TObject;
 begin
-if Sub_00705944.Sub_00705D48 then Obj := Sub_00705944.Sub_00705D38 else Obj := nil;
+if Sub_00705944.Sub_00705D48 then Obj := ScriptCurGO else Obj := nil;
 if Obj<>nil then begin
 Effect := Sub_007609A4(Sub_00705944.F4C.Resource.PFXCollection, Obj, ManagerName, Key);
 if Effect is TSourcePFX80 then TSourcePFX80(Effect).ProgressMode:=Sub_00888B3C(Value, 0);
@@ -8084,14 +8084,14 @@ var
 begin
  Value0 := Sub_00705944.Sub_00705D48;
  if not (Value0) then goto Missing;
- Owner1 := Sub_00705944.Sub_00705D38;
+ Owner1 := ScriptCurGO;
  goto Branch1;
  Missing:
  Owner1 := nil;
  Branch1:
  if TXGameObject(Owner1)=nil then goto Branch2;
  Owner1 := Sub_007609A4(Sub_00705944.F4C.Resource.PFXCollection, TXGameObject(Owner1), managername, key);
- Value2 := (TXGameObject(Owner1) is TOSWSourcePFXEffect);
+ Value2 := (TObject(Owner1) is TOSWSourcePFXEffect);
  if not (Value2) then goto Branch2;
  TOSWSourcePFXEffect(Owner1).MinExpInitSpeed:=minexpinitspeed;
  Branch2:
@@ -8109,14 +8109,14 @@ var
 begin
  Value0 := Sub_00705944.Sub_00705D48;
  if not (Value0) then goto Missing;
- Owner1 := Sub_00705944.Sub_00705D38;
+ Owner1 := ScriptCurGO;
  goto Branch1;
  Missing:
  Owner1 := nil;
  Branch1:
  if TXGameObject(Owner1)=nil then goto Branch2;
  Owner1 := Sub_007609A4(Sub_00705944.F4C.Resource.PFXCollection, TXGameObject(Owner1), managername, key);
- Value2 := (TXGameObject(Owner1) is TOSWSourcePFXEffect);
+ Value2 := (TObject(Owner1) is TOSWSourcePFXEffect);
  if not (Value2) then goto Branch2;
  TOSWSourcePFXEffect(Owner1).MaxExpInitSpeed:=maxexpinitspeed;
  Branch2:
@@ -8134,14 +8134,14 @@ var
 begin
  Value0 := Sub_00705944.Sub_00705D48;
  if not (Value0) then goto Missing;
- Owner1 := Sub_00705944.Sub_00705D38;
+ Owner1 := ScriptCurGO;
  goto Branch1;
  Missing:
  Owner1 := nil;
  Branch1:
  if TXGameObject(Owner1)=nil then goto Branch2;
  Owner1 := Sub_007609A4(Sub_00705944.F4C.Resource.PFXCollection, TXGameObject(Owner1), managername, key);
- Value2 := (TXGameObject(Owner1) is TOSWSourcePFXEffect);
+ Value2 := (TObject(Owner1) is TOSWSourcePFXEffect);
  if not (Value2) then goto Branch2;
  TOSWSourcePFXEffect(Owner1).ExpNumbParticles:=expnumbparticles;
  Branch2:
@@ -8159,14 +8159,14 @@ var
 begin
  Value0 := Sub_00705944.Sub_00705D48;
  if not (Value0) then goto Missing;
- Owner1 := Sub_00705944.Sub_00705D38;
+ Owner1 := ScriptCurGO;
  goto Branch1;
  Missing:
  Owner1 := nil;
  Branch1:
  if TXGameObject(Owner1)=nil then goto Branch2;
  Owner1 := Sub_007609A4(Sub_00705944.F4C.Resource.PFXCollection, TXGameObject(Owner1), managername, key);
- Value2 := (TXGameObject(Owner1) is TOSWSourcePFXEffect);
+ Value2 := (TObject(Owner1) is TOSWSourcePFXEffect);
  if not (Value2) then goto Branch2;
  TOSWSourcePFXEffect(Owner1).SleepTime:=sleeptime;
  Branch2:
@@ -8181,13 +8181,13 @@ var
   Owner0: TXGameObject;
   Value1: Boolean;
 begin
- Owner0 := Sub_00705944.Sub_00706090(gohandle);
- Value1 := Owner0.Field0495.Sub_007D1CF8;
+ Owner0 := ScriptGO(gohandle);
+ Value1 := TXTrackPoint(Owner0.FField0495).MovementMode;
  if (Value1) then goto Missing;
  Result := 0;
  goto Branch1;
  Missing:
- Result := Owner0.Field0495.FF4;
+ Result := TXTrackPoint(Owner0.FField0495).FF4;
  Branch1:
  ;
 end;
@@ -8200,13 +8200,13 @@ var
   Owner0: TXGameObject;
   Value1: Boolean;
 begin
- Owner0 := Sub_00705944.Sub_00706090(gohandle);
- Value1 := Owner0.Field0495.Sub_007D1CF8;
+ Owner0 := ScriptGO(gohandle);
+ Value1 := TXTrackPoint(Owner0.FField0495).MovementMode;
  if (Value1) then goto Missing;
  Result := 0;
  goto Branch1;
  Missing:
- Result := Owner0.Field0495.FF8;
+ Result := TXTrackPoint(Owner0.FField0495).FF8;
  Branch1:
  ;
 end;
@@ -8216,8 +8216,8 @@ procedure SetGameObjectAlignmentToFlagmanByHandle(gohandle:Integer;aenabled:Bool
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohandle);
- if Obj<>nil then Obj.Field0495.F114:=aenabled;
+ Obj := ScriptGO(gohandle);
+ if Obj<>nil then TXTrackPoint(Obj.FField0495).F114:=aenabled;
 end;
 
 { $00651208 }
@@ -8225,8 +8225,8 @@ function GetGameObjectAlignmentToFlagmanByHandle(gohandle:Integer):Boolean;stdca
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohandle);
- if Obj<>nil then Result := Obj.Field0495.F114 else Result := False;
+ Obj := ScriptGO(gohandle);
+ if Obj<>nil then Result := TXTrackPoint(Obj.FField0495).F114 else Result := False;
 end;
 
 { $00651230 }
@@ -8266,7 +8266,7 @@ procedure GameObjectTLFToMatrix(gohandle:Integer);stdcall;
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohandle);
+ Obj := ScriptGO(gohandle);
  if Obj<>nil then Obj.Sub_007CF588;
 end;
 
@@ -8275,7 +8275,7 @@ procedure GameObjectTLFAnimationStop(gohandle:Integer);stdcall;
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohandle);
+ Obj := ScriptGO(gohandle);
  if Obj<>nil then Obj.Sub_007CF808;
 end;
 
@@ -8284,7 +8284,7 @@ procedure AssignTrackPointFromParent(gohandle:Integer);stdcall;
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohandle);
+ Obj := ScriptGO(gohandle);
  if Obj<>nil then Obj.Sub_007CF89C;
 end;
 
@@ -8299,11 +8299,11 @@ var
   Child: TXGameObject;
   J: Integer;
 begin
-Obj := Sub_00705944.Sub_00706090(Handle);
+Obj := ScriptGO(Handle);
 if Obj<>nil then begin
 if(Obj.DynamicUniformsValue<>nil)and(Index>=0)and(Index<Sub_00859110(Obj.DynamicUniformsValue))then Sub_00858DB0(Sub_008590E0(Obj.DynamicUniformsValue, Index), F);
-if Children then for J := 1 to Sub_004C9D90(Obj)-1 do begin
-Child:=TGameObjectView(Sub_004C9D70(Obj, J));
+if Children then for J := 1 to Obj.Sub_004C9D90-1 do begin
+Child:=TXGameObject(Obj.Sub_004C9D70( J));
 if(Child.DynamicUniformsValue<>nil)and(Index>=0)and(Index<Sub_00859110(Child.DynamicUniformsValue))then Sub_00858DB0(Sub_008590E0(Child.DynamicUniformsValue, Index), F);
 end;
 end;
@@ -8319,11 +8319,11 @@ var
   Child: TXGameObject;
   J: Integer;
 begin
-if Sub_00705944.Sub_00705D48 then begin Obj := Sub_00705944.Sub_00705D38;
+if Sub_00705944.Sub_00705D48 then begin Obj := ScriptCurGO;
 if Obj<>nil then begin
 if(Obj.DynamicUniformsValue<>nil)and(Index>=0)and(Index<Sub_00859110(Obj.DynamicUniformsValue))then Sub_00858DB0(Sub_008590E0(Obj.DynamicUniformsValue, Index), F);
-if Children then for J := 1 to Sub_004C9D90(Obj)-1 do begin
-Child:=TGameObjectView(Sub_004C9D70(Obj, J));
+if Children then for J := 1 to Obj.Sub_004C9D90-1 do begin
+Child:=TXGameObject(Obj.Sub_004C9D70( J));
 if(Child.DynamicUniformsValue<>nil)and(Index>=0)and(Index<Sub_00859110(Child.DynamicUniformsValue))then Sub_00858DB0(Sub_008590E0(Child.DynamicUniformsValue, Index), F);
 end;
 end;
@@ -8342,12 +8342,12 @@ var
   J: Integer;
   Value: TVector;
 begin
-Obj := Sub_00705944.Sub_00706090(Handle);
+Obj := ScriptGO(Handle);
 if Obj<>nil then begin
 Value := Sub_004A21E8(X, Y, Z, W);
 if(Obj.DynamicUniformsValue<>nil)and(Index>=0)and(Index<Sub_00859110(Obj.DynamicUniformsValue))then Sub_00858DD4(Sub_008590E0(Obj.DynamicUniformsValue, Index), Value);
-if Children then for J := 1 to Sub_004C9D90(Obj)-1 do begin
-Child:=TGameObjectView(Sub_004C9D70(Obj, J));
+if Children then for J := 1 to Obj.Sub_004C9D90-1 do begin
+Child:=TXGameObject(Obj.Sub_004C9D70( J));
 if(Child.DynamicUniformsValue<>nil)and(Index>=0)and(Index<Sub_00859110(Child.DynamicUniformsValue))then Sub_00858DD4(Sub_008590E0(Child.DynamicUniformsValue, Index), Value);
 end;
 end;
@@ -8364,12 +8364,12 @@ var
   J: Integer;
   Value: TVector;
 begin
-if Sub_00705944.Sub_00705D48 then begin Obj := Sub_00705944.Sub_00705D38;
+if Sub_00705944.Sub_00705D48 then begin Obj := ScriptCurGO;
 if Obj<>nil then begin
 Value := Sub_004A21E8(X, Y, Z, W);
 if(Obj.DynamicUniformsValue<>nil)and(Index>=0)and(Index<Sub_00859110(Obj.DynamicUniformsValue))then Sub_00858DD4(Sub_008590E0(Obj.DynamicUniformsValue, Index), Value);
-if Children then for J := 1 to Sub_004C9D90(Obj)-1 do begin
-Child:=TGameObjectView(Sub_004C9D70(Obj, J));
+if Children then for J := 1 to Obj.Sub_004C9D90-1 do begin
+Child:=TXGameObject(Obj.Sub_004C9D70( J));
 if(Child.DynamicUniformsValue<>nil)and(Index>=0)and(Index<Sub_00859110(Child.DynamicUniformsValue))then Sub_00858DD4(Sub_008590E0(Child.DynamicUniformsValue, Index), Value);
 end;
 end;
@@ -8387,11 +8387,11 @@ var
   Child: TXGameObject;
   J: Integer;
 begin
-Obj := Sub_00705944.Sub_00706090(Handle);
+Obj := ScriptGO(Handle);
 if Obj<>nil then begin
 if(Obj.DynamicUniformsValue<>nil)and(Index>=0)and(Index<Sub_00859110(Obj.DynamicUniformsValue))then Sub_00858DB0(Sub_008590E0(Obj.DynamicUniformsValue, Index), F);
-if Children then for J := 1 to Sub_004C9D90(Obj)-1 do begin
-Child:=TGameObjectView(Sub_004C9D70(Obj, J));
+if Children then for J := 1 to Obj.Sub_004C9D90-1 do begin
+Child:=TXGameObject(Obj.Sub_004C9D70( J));
 if(Child.DynamicUniformsValue<>nil)and(Index>=0)and(Index<Sub_00859110(Child.DynamicUniformsValue))then Sub_00858DB0(Sub_008590E0(Child.DynamicUniformsValue, Index), F);
 end;
 end;
@@ -8402,7 +8402,7 @@ function GetGameObjectUniform1fByHandle(Handle,Index:Integer):Single;
 stdcall;
 var
   Obj: TXGameObject;
-begin Obj := Sub_00705944.Sub_00706090(Handle);
+begin Obj := ScriptGO(Handle);
 if(Obj<>nil)and(Obj.DynamicUniformsValue<>nil)and(Index>=0)and(Index<Sub_00859110(Obj.DynamicUniformsValue))then Result := Sub_00858DE4(Sub_008590E0(Obj.DynamicUniformsValue, Index)) else Result := 0;
 end;
 
@@ -8417,11 +8417,11 @@ var
   Child: TXGameObject;
   J: Integer;
 begin
-Obj := Sub_00705944.Sub_00706090(Handle);
+Obj := ScriptGO(Handle);
 if Obj<>nil then begin
 if(Obj.DynamicUniformsValue<>nil)and(Index>=0)and(Index<Sub_00859110(Obj.DynamicUniformsValue))then TXLightShader(Sub_008590E0(Obj.DynamicUniformsValue, Index)).Sub_00858DC0(Sub_004A2144(X, Y, Z));
-if Children then for J := 1 to Sub_004C9D90(Obj)-1 do begin
-Child:=TGameObjectView(Sub_004C9D70(Obj, J));
+if Children then for J := 1 to Obj.Sub_004C9D90-1 do begin
+Child:=TXGameObject(Obj.Sub_004C9D70( J));
 if(Child.DynamicUniformsValue<>nil)and(Index>=0)and(Index<Sub_00859110(Child.DynamicUniformsValue))then TXLightShader(Sub_008590E0(Child.DynamicUniformsValue, Index)).Sub_00858DC0(Sub_004A2144(X, Y, Z));
 end;
 end;
@@ -8434,7 +8434,7 @@ stdcall;
 var
   Obj: TXGameObject;
   V: TAffineVector;
-begin Obj := Sub_00705944.Sub_00706090(Handle);
+begin Obj := ScriptGO(Handle);
 if(Obj<>nil)and(Obj.DynamicUniformsValue<>nil)and(Index>=0)and(Index<Sub_00859110(Obj.DynamicUniformsValue))then V := TXLightShader(Sub_008590E0(Obj.DynamicUniformsValue, Index)).Sub_00858DF0 else V := NativeUniformDefault3;
 X := V[0];
 Y := V[1];
@@ -8452,11 +8452,11 @@ var
   Child: TXGameObject;
   J: Integer;
 begin
-Obj := Sub_00705944.Sub_00706090(Handle);
+Obj := ScriptGO(Handle);
 if Obj<>nil then begin
 if(Obj.DynamicUniformsValue<>nil)and(Index>=0)and(Index<Sub_00859110(Obj.DynamicUniformsValue))then Sub_00858DD4(Sub_008590E0(Obj.DynamicUniformsValue, Index), Sub_004A21E8(X, Y, Z, W));
-if Children then for J := 1 to Sub_004C9D90(Obj)-1 do begin
-Child:=TGameObjectView(Sub_004C9D70(Obj, J));
+if Children then for J := 1 to Obj.Sub_004C9D90-1 do begin
+Child:=TXGameObject(Obj.Sub_004C9D70( J));
 if(Child.DynamicUniformsValue<>nil)and(Index>=0)and(Index<Sub_00859110(Child.DynamicUniformsValue))then Sub_00858DD4(Sub_008590E0(Child.DynamicUniformsValue, Index), Sub_004A21E8(X, Y, Z, W));
 end;
 end;
@@ -8469,7 +8469,7 @@ stdcall;
 var
   Obj: TXGameObject;
   V: TVector;
-begin Obj := Sub_00705944.Sub_00706090(Handle);
+begin Obj := ScriptGO(Handle);
 if(Obj<>nil)and(Obj.DynamicUniformsValue<>nil)and(Index>=0)and(Index<Sub_00859110(Obj.DynamicUniformsValue))then V := Sub_00858E04(Sub_008590E0(Obj.DynamicUniformsValue, Index)) else V := NativeUniformDefault4;
 X := V[0];
 Y := V[1];
@@ -8482,8 +8482,8 @@ function GetGameObjectCIAvoidPointMaxAngleByHandle(gohandle:Integer):Single;stdc
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohandle);
- if (Obj<>nil) and (Obj.Field0169) then Result := Obj.CollisionInertia.F34 else Result := 45.0;
+ Obj := ScriptGO(gohandle);
+ if (Obj<>nil) and (Obj.Field0169) then Result := TXCollisionInertia(Obj.CollisionInertia).F34 else Result := 45.0;
 end;
 
 { $00651CC4 }
@@ -8491,8 +8491,8 @@ procedure SetGameObjectCIAvoidPointMaxAngleByHandle(gohandle:Integer;maxangle:Si
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohandle);
- if (Obj<>nil) and (Obj.Field0169) then Obj.CollisionInertia.F34:=maxangle;
+ Obj := ScriptGO(gohandle);
+ if (Obj<>nil) and (Obj.Field0169) then TXCollisionInertia(Obj.CollisionInertia).F34:=maxangle;
 end;
 
 { $00651CF4 }
@@ -8500,8 +8500,8 @@ function GetGameObjectCIMassByHandle(gohandle:Integer):Single;stdcall;
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohandle);
- if (Obj<>nil) and (Obj.Field0169) then Result := Obj.CollisionInertia.FC else Result := 0.0;
+ Obj := ScriptGO(gohandle);
+ if (Obj<>nil) and (Obj.Field0169) then Result := TXCollisionInertia(Obj.CollisionInertia).FC else Result := 0.0;
 end;
 
 { $00651D30 }
@@ -8509,8 +8509,8 @@ procedure SetGameObjectCIMassByHandle(gohandle:Integer;mass:Single);stdcall;
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohandle);
- if (Obj<>nil) and (Obj.Field0169) then Obj.CollisionInertia.FC:=mass;
+ Obj := ScriptGO(gohandle);
+ if (Obj<>nil) and (Obj.Field0169) then TXCollisionInertia(Obj.CollisionInertia).FC:=mass;
 end;
 
 { $00651D60 }
@@ -8518,8 +8518,8 @@ function GetGameObjectCIIntersectRadiusByHandle(gohandle:Integer):Single;stdcall
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohandle);
- if (Obj<>nil) and (Obj.Field0169) then Result := Obj.CollisionInertia.F10 else Result := 0.0;
+ Obj := ScriptGO(gohandle);
+ if (Obj<>nil) and (Obj.Field0169) then Result := TXCollisionInertia(Obj.CollisionInertia).F10 else Result := 0.0;
 end;
 
 { $00651D9C }
@@ -8527,8 +8527,8 @@ procedure SetGameObjectCIIntersectRadiusByHandle(gohandle:Integer;radius:Single)
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohandle);
- if (Obj<>nil) and (Obj.Field0169) then Obj.CollisionInertia.F10:=radius;
+ Obj := ScriptGO(gohandle);
+ if (Obj<>nil) and (Obj.Field0169) then TXCollisionInertia(Obj.CollisionInertia).F10:=radius;
 end;
 
 { $00651DCC }
@@ -8536,8 +8536,8 @@ function GetGameObjectCIMovableByHandle(gohandle:Integer):Boolean;stdcall;
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohandle);
- if (Obj<>nil) and (Obj.Field0169) then Result := Obj.CollisionInertia.F8 else Result := False;
+ Obj := ScriptGO(gohandle);
+ if (Obj<>nil) and (Obj.Field0169) then Result := TXCollisionInertia(Obj.CollisionInertia).F8 else Result := False;
 end;
 
 { $00651DFC }
@@ -8545,8 +8545,8 @@ procedure SetGameObjectCIMovableByHandle(gohandle:Integer;movable:Boolean);stdca
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohandle);
- if (Obj<>nil) and (Obj.Field0169) then Obj.CollisionInertia.F8:=movable;
+ Obj := ScriptGO(gohandle);
+ if (Obj<>nil) and (Obj.Field0169) then TXCollisionInertia(Obj.CollisionInertia).F8:=movable;
 end;
 
 { $00651E2C }
@@ -8554,8 +8554,8 @@ function GetGameObjectCIMaxCollideCounterByHandle(gohandle:Integer):Integer;stdc
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohandle);
- if (Obj<>nil) and (Obj.Field0169) then Result := Obj.CollisionInertia.F38 else Result := 0;
+ Obj := ScriptGO(gohandle);
+ if (Obj<>nil) and (Obj.Field0169) then Result := TXCollisionInertia(Obj.CollisionInertia).F38 else Result := 0;
 end;
 
 { $00651E5C }
@@ -8563,8 +8563,8 @@ procedure SetGameObjectCIMaxCollideCounterByHandle(gohandle:Integer;maxcollideco
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohandle);
- if (Obj<>nil) and (Obj.Field0169) then Obj.CollisionInertia.F38:=maxcollidecounter;
+ Obj := ScriptGO(gohandle);
+ if (Obj<>nil) and (Obj.Field0169) then TXCollisionInertia(Obj.CollisionInertia).F38:=maxcollidecounter;
 end;
 
 { $00651E8C }
@@ -8572,8 +8572,8 @@ function GetGameObjectCIMaxProcessObjectByHandle(hnd:Integer):Integer;stdcall;
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(hnd);
- if (Obj<>nil) and (Obj.Field0169) then Result := Obj.CollisionInertia.F40 else Result := 0;
+ Obj := ScriptGO(hnd);
+ if (Obj<>nil) and (Obj.Field0169) then Result := TXCollisionInertia(Obj.CollisionInertia).F40 else Result := 0;
 end;
 
 { $00651EBC }
@@ -8581,8 +8581,8 @@ procedure SetGameObjectCIMaxProcessObjectByHandle(hnd:Integer;val:Integer);stdca
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(hnd);
- if (Obj<>nil) and (Obj.Field0169) then Obj.CollisionInertia.F40:=val;
+ Obj := ScriptGO(hnd);
+ if (Obj<>nil) and (Obj.Field0169) then TXCollisionInertia(Obj.CollisionInertia).F40:=val;
 end;
 
 { $00651EEC }
@@ -8590,7 +8590,7 @@ function GetGameObjectCollisionInertiaByHandle(gohandle:Integer):Boolean;stdcall
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohandle);
+ Obj := ScriptGO(gohandle);
  if Obj<>nil then Result := Obj.Field0169 else Result := False;
 end;
 
@@ -8599,7 +8599,7 @@ procedure SetGameObjectCollisionInertiaByHandle(gohandle:Integer;collisioninerti
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohandle);
+ Obj := ScriptGO(gohandle);
  if Obj<>nil then Obj.Sub_007CFA24(collisioninertia);
 end;
 
@@ -8608,7 +8608,7 @@ function GetGameObjectRayCastIntersectEnabledByHandle(gohnd:Integer):Boolean;std
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohnd);
+ Obj := ScriptGO(gohnd);
  if Obj<>nil then Result := Obj.Sub_007CCFF8 else Result := False;
 end;
 
@@ -8618,7 +8618,7 @@ Value:Boolean);
 stdcall;
 var
   Obj: TXGameObject;
-begin Obj := Sub_00705944.Sub_00706090(Handle);
+begin Obj := ScriptGO(Handle);
 if(Obj<>nil)and Sub_00846754(Obj.ObjectData, Obj.ObjectData.CollisionMeshProperty)then Obj.ObjectData.CollisionMeshProperty.RayCastIntersect:=Value;
 end;
 
@@ -8627,8 +8627,8 @@ function GetGameObjectBoundingModeByHandle(const Handle:Integer):Integer;
 stdcall;
 var
   Obj: TXGameObject;
-begin Obj := Sub_00705944.Sub_00706090(Handle);
-if(Obj<>nil)and(Obj.TagObject is TCustomBoundsView)then Result := TCustomBoundsView(Obj.TagObject).Mode else Result := 0;
+begin Obj := ScriptGO(Handle);
+if(Obj<>nil)and(Obj.TagObject is TXSpaceChild)then Result := TXSpaceChild(Obj.TagObject).FBoundingMode else Result := 0;
 end;
 
 { $00651FD8 }
@@ -8639,12 +8639,12 @@ var
   Owner0: TXGameObject;
   Value1: Boolean;
 begin
- Owner0 := Sub_00705944.Sub_00706090(gohnd);
+ Owner0 := ScriptGO(gohnd);
  if Owner0=nil then goto Missing;
  Value1 := (Owner0.TagObject is TXSpaceChild);
  if not (Value1) then goto Missing;
- Owner0.TagObject.Sub_0081FE6C(val);
- Owner0.TagObject.Sub_008202A0;
+ TXSpaceChild(Owner0.TagObject).SetBoundingMode(val);
+ TXSpaceChild(Owner0.TagObject).UpdateSectors;
  Missing:
  ;
 end;
@@ -8654,8 +8654,8 @@ function GetGameObjectBoundingDataByHandle(const Handle:Integer):Integer;
 stdcall;
 var
   Obj: TXGameObject;
-begin Obj := Sub_00705944.Sub_00706090(Handle);
-if(Obj<>nil)and(Obj.TagObject is TCustomBoundsView)then Result := TCustomBoundsView(Obj.TagObject).DataKind else Result := 0;
+begin Obj := ScriptGO(Handle);
+if(Obj<>nil)and(Obj.TagObject is TXSpaceChild)then Result := TXSpaceChild(Obj.TagObject).FBoundingData else Result := 0;
 end;
 
 { $00652064 }
@@ -8666,12 +8666,12 @@ var
   Owner0: TXGameObject;
   Value1: Boolean;
 begin
- Owner0 := Sub_00705944.Sub_00706090(gohnd);
+ Owner0 := ScriptGO(gohnd);
  if Owner0=nil then goto Missing;
  Value1 := (Owner0.TagObject is TXSpaceChild);
  if not (Value1) then goto Missing;
- Owner0.TagObject.Sub_0081FE94(val);
- Owner0.TagObject.Sub_008202A0;
+ TXSpaceChild(Owner0.TagObject).SetBoundingData(val);
+ TXSpaceChild(Owner0.TagObject).UpdateSectors;
  Missing:
  ;
 end;
@@ -8681,8 +8681,8 @@ function GetGameObjectBoundingSpaceByHandle(const Handle:Integer):Integer;
 stdcall;
 var
   Obj: TXGameObject;
-begin Obj := Sub_00705944.Sub_00706090(Handle);
-if(Obj<>nil)and(Obj.TagObject is TCustomBoundsView)then Result := TCustomBoundsView(Obj.TagObject).Space else Result := 0;
+begin Obj := ScriptGO(Handle);
+if(Obj<>nil)and(Obj.TagObject is TXSpaceChild)then Result := TXSpaceChild(Obj.TagObject).FBoundingSpace else Result := 0;
 end;
 
 { $006520F0 }
@@ -8693,12 +8693,12 @@ var
   Owner0: TXGameObject;
   Value1: Boolean;
 begin
- Owner0 := Sub_00705944.Sub_00706090(gohnd);
+ Owner0 := ScriptGO(gohnd);
  if Owner0=nil then goto Missing;
  Value1 := (Owner0.TagObject is TXSpaceChild);
  if not (Value1) then goto Missing;
- Owner0.TagObject.Sub_0081FEBC(val);
- Owner0.TagObject.Sub_008202A0;
+ TXSpaceChild(Owner0.TagObject).SetBoundingSpace(val);
+ TXSpaceChild(Owner0.TagObject).UpdateSectors;
  Missing:
  ;
 end;
@@ -8739,16 +8739,16 @@ const MinX,MinY,MinZ,MaxX,MaxY,MaxZ:Single);
 stdcall;
 var
   Obj: TXGameObject;
-  Box: TBox3;
-begin Obj := Sub_00705944.Sub_00706090(Handle);
-if(Obj<>nil)and(Obj.TagObject is TCustomBoundsView)then begin Box.Min.X:=MinX;
-Box.Min.Y:=MinY;
-Box.Min.Z:=MinZ;
-Box.Max.X:=MaxX;
-Box.Max.Y:=MaxY;
-Box.Max.Z:=MaxZ;
-TCustomBoundsView(Obj.TagObject).SetBox(Box);
-TCustomBoundsView(Obj.TagObject).Changed;
+  Box: TAABB;
+begin Obj := ScriptGO(Handle);
+if(Obj<>nil)and(Obj.TagObject is TXSpaceChild)then begin Box.Min[0]:=MinX;
+Box.Min[1]:=MinY;
+Box.Min[2]:=MinZ;
+Box.Max[0]:=MaxX;
+Box.Max[1]:=MaxY;
+Box.Max[2]:=MaxZ;
+TXSpaceChild(Obj.TagObject).SetBox(Box);
+TXSpaceChild(Obj.TagObject).Changed;
 end;
 end;
 
@@ -8790,19 +8790,19 @@ X1,Y1,Z1,X2,Y2,Z2,MinX,MinY,MinZ,MaxX,MaxY,MaxZ:Single):Boolean;
 stdcall;
 var
   Obj: TXGameObject;
-  Box: TBox3;
+  Box: TAABB;
   First: TAffineVector;
   Last: TAffineVector;
-  Cube: TCube;
-begin Obj := Sub_00705944.Sub_00706090(Handle);
+  Cube: THmgBoundingBox;
+begin Obj := ScriptGO(Handle);
 if Obj<>nil then begin First := Sub_004A2144(X1, Y1, Z1);
 Last := Sub_004A2144(X2, Y2, Z2);
-Box.Min.X:=MinX;
-Box.Min.Y:=MinY;
-Box.Min.Z:=MinZ;
-Box.Max.X:=MaxX;
-Box.Max.Y:=MaxY;
-Box.Max.Z:=MaxZ;
+Box.Min[0]:=MinX;
+Box.Min[1]:=MinY;
+Box.Min[2]:=MinZ;
+Box.Max[0]:=MaxX;
+Box.Max[1]:=MaxY;
+Box.Max[2]:=MaxZ;
 Cube := Sub_004C5390(Box);
 Sub_004C4F10(Cube, Obj.Sub_004CA134);
 Result := Sub_004C5798(Cube, First, Last);
@@ -8829,12 +8829,12 @@ var
   Owner0: TXGameObject;
   Value1: Boolean;
 begin
- Owner0 := Sub_00705944.Sub_00706090(gohnd);
+ Owner0 := ScriptGO(gohnd);
  if Owner0=nil then goto Missing;
  Value1 := (Owner0.TagObject is TXSpaceChild);
  if not (Value1) then goto Missing;
- Owner0.TagObject.Sub_0081FF38(val);
- Owner0.TagObject.Sub_008202A0;
+ TXSpaceChild(Owner0.TagObject).SetRadius(val);
+ TXSpaceChild(Owner0.TagObject).UpdateSectors;
  Missing:
  ;
 end;
@@ -8848,11 +8848,11 @@ var
   Value1: Boolean;
   Selected2: Pointer;
 begin
- Owner0 := Sub_00705944.Sub_00706090(gohnd);
+ Owner0 := ScriptGO(gohnd);
  if Owner0=nil then goto Missing;
  Value1 := (Owner0.TagObject is TXSpaceChild);
  if not (Value1) then goto Missing;
- Selected2 := Sub_0081FFC4(Owner0.TagObject);
+ Selected2 := TXSpaceChild(Owner0.TagObject).CustomBox;
  Result := Boolean(Cardinal(PtrInt(Selected2)));
  goto Branch1;
  Missing:
@@ -8870,11 +8870,11 @@ var
   Owner0: TXGameObject;
   Value1: Boolean;
 begin
- Owner0 := Sub_00705944.Sub_00706090(gohnd);
+ Owner0 := ScriptGO(gohnd);
  if Owner0=nil then goto Missing;
  Value1 := (Owner0.TagObject is TXSpaceChild);
  if not (Value1) then goto Missing;
- Owner0.TagObject.Sub_0081FF94(val);
+ TXSpaceChild(Owner0.TagObject).SetCustomBoxAndRefresh(val);
  Missing:
  ;
 end;
@@ -8910,11 +8910,11 @@ var
   Value1: Boolean;
   Selected2: Pointer;
 begin
- Owner0 := Sub_00705944.Sub_00706090(gohnd);
+ Owner0 := ScriptGO(gohnd);
  if Owner0=nil then goto Missing;
  Value1 := (Owner0.TagObject is TXSpaceChild);
  if not (Value1) then goto Missing;
- Selected2 := Sub_00820028(Owner0.TagObject);
+ Selected2 := TXSpaceChild(Owner0.TagObject).BypassCull;
  Result := Boolean(Cardinal(PtrInt(Selected2)));
  goto Branch1;
  Missing:
@@ -8932,11 +8932,11 @@ var
   Owner0: TXGameObject;
   Value1: Boolean;
 begin
- Owner0 := Sub_00705944.Sub_00706090(gohnd);
+ Owner0 := ScriptGO(gohnd);
  if Owner0=nil then goto Missing;
  Value1 := (Owner0.TagObject is TXSpaceChild);
  if not (Value1) then goto Missing;
- Owner0.TagObject.Sub_0081FFE8(val);
+ TXSpaceChild(Owner0.TagObject).SetBypassCull(val);
  Missing:
  ;
 end;
@@ -8950,11 +8950,11 @@ var
   Value1: Boolean;
   Selected2: Pointer;
 begin
- Owner0 := Sub_00705944.Sub_00706090(gohnd);
+ Owner0 := ScriptGO(gohnd);
  if Owner0=nil then goto Missing;
  Value1 := (Owner0.TagObject is TXSpaceChild);
  if not (Value1) then goto Missing;
- Selected2 := Sub_00820050(Owner0.TagObject);
+ Selected2 := TXSpaceChild(Owner0.TagObject).CustomTransform;
  Result := Boolean(Cardinal(PtrInt(Selected2)));
  goto Branch1;
  Missing:
@@ -8972,11 +8972,11 @@ var
   Owner0: TXGameObject;
   Value1: Boolean;
 begin
- Owner0 := Sub_00705944.Sub_00706090(gohnd);
+ Owner0 := ScriptGO(gohnd);
  if Owner0=nil then goto Missing;
  Value1 := (Owner0.TagObject is TXSpaceChild);
  if not (Value1) then goto Missing;
- Owner0.TagObject.Sub_00820030(val);
+ TXSpaceChild(Owner0.TagObject).SetCustomTransform(val);
  Missing:
  ;
 end;
@@ -9008,7 +9008,7 @@ function GetGameObjectRayCastUsingTLFByHandle(const Handle:Integer):Boolean;
 stdcall;
 var
   Obj: TXGameObject;
-begin Obj := Sub_00705944.Sub_00706090(Handle);
+begin Obj := ScriptGO(Handle);
 if (Obj<>nil)and Sub_00846754(Obj.ObjectData, Obj.ObjectData.CollisionMeshProperty)then Result := Obj.ObjectData.CollisionMeshProperty.RayCastUsingTLF else Result := False;
 end;
 
@@ -9040,7 +9040,7 @@ function GetGameObjectRayCastNotifyStateByHandle(const Handle:Integer):AnsiStrin
 stdcall;
 var
   Obj: TXGameObject;
-begin Obj := Sub_00705944.Sub_00706090(Handle);
+begin Obj := ScriptGO(Handle);
 if (Obj<>nil)and Sub_00846754(Obj.ObjectData, Obj.ObjectData.CollisionMeshProperty)then Result := Obj.ObjectData.CollisionMeshProperty.RayCastNotifyState else Result := '';
 end;
 
@@ -9050,7 +9050,7 @@ Value:AnsiString);
 stdcall;
 var
   Obj: TXGameObject;
-begin Obj := Sub_00705944.Sub_00706090(Handle);
+begin Obj := ScriptGO(Handle);
 if (Obj<>nil)and Sub_00846754(Obj.ObjectData, Obj.ObjectData.CollisionMeshProperty)then Obj.ObjectData.CollisionMeshProperty.RayCastNotifyState:=Value;
 end;
 
@@ -9059,8 +9059,8 @@ function GetGameObjectCIMaxDistKoefByHandle(gohnd:Integer):Single;stdcall;
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohnd);
- if (Obj<>nil) and (Obj.Field0169) then Result := Obj.CollisionInertia.F14 else Result := 0.0;
+ Obj := ScriptGO(gohnd);
+ if (Obj<>nil) and (Obj.Field0169) then Result := TXCollisionInertia(Obj.CollisionInertia).F14 else Result := 0.0;
 end;
 
 { $0065290C }
@@ -9068,8 +9068,8 @@ procedure SetGameObjectCIMaxDistKoefByHandle(gohnd:Integer;val:Single);stdcall;
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohnd);
- if (Obj<>nil) and (Obj.Field0169) then Obj.CollisionInertia.F14:=val;
+ Obj := ScriptGO(gohnd);
+ if (Obj<>nil) and (Obj.Field0169) then TXCollisionInertia(Obj.CollisionInertia).F14:=val;
 end;
 
 { $0065293C }
@@ -9077,8 +9077,8 @@ function GetGameObjectCIDeltaStepByHandle(gohnd:Integer):Single;stdcall;
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohnd);
- if (Obj<>nil) and (Obj.Field0169) then Result := Obj.CollisionInertia.F18 else Result := 0.0;
+ Obj := ScriptGO(gohnd);
+ if (Obj<>nil) and (Obj.Field0169) then Result := TXCollisionInertia(Obj.CollisionInertia).F18 else Result := 0.0;
 end;
 
 { $00652978 }
@@ -9086,8 +9086,8 @@ procedure SetGameObjectCIDeltaStepByHandle(gohnd:Integer;val:Single);stdcall;
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohnd);
- if (Obj<>nil) and (Obj.Field0169) then Obj.CollisionInertia.F18:=val;
+ Obj := ScriptGO(gohnd);
+ if (Obj<>nil) and (Obj.Field0169) then TXCollisionInertia(Obj.CollisionInertia).F18:=val;
 end;
 
 { $006529A8 }
@@ -9095,8 +9095,8 @@ function GetGameObjectCIRotationSpeedByHandle(gohnd:Integer):Single;stdcall;
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohnd);
- if (Obj<>nil) and (Obj.Field0169) then Result := Obj.CollisionInertia.F1C else Result := 0.0;
+ Obj := ScriptGO(gohnd);
+ if (Obj<>nil) and (Obj.Field0169) then Result := TXCollisionInertia(Obj.CollisionInertia).F1C else Result := 0.0;
 end;
 
 { $006529E4 }
@@ -9104,8 +9104,8 @@ procedure SetGameObjectCIRotationSpeedByHandle(gohnd:Integer;val:Single);stdcall
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohnd);
- if (Obj<>nil) and (Obj.Field0169) then Obj.CollisionInertia.F1C:=val;
+ Obj := ScriptGO(gohnd);
+ if (Obj<>nil) and (Obj.Field0169) then TXCollisionInertia(Obj.CollisionInertia).F1C:=val;
 end;
 
 { $00652A14 }
@@ -9113,8 +9113,8 @@ function GetGameObjectCIStuckAngleByHandle(gohnd:Integer):Single;stdcall;
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohnd);
- if (Obj<>nil) and (Obj.Field0169) then Result := Obj.CollisionInertia.F20 else Result := 0.0;
+ Obj := ScriptGO(gohnd);
+ if (Obj<>nil) and (Obj.Field0169) then Result := TXCollisionInertia(Obj.CollisionInertia).F20 else Result := 0.0;
 end;
 
 { $00652A50 }
@@ -9122,8 +9122,8 @@ procedure SetGameObjectCIStuckAngleByHandle(gohnd:Integer;val:Single);stdcall;
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohnd);
- if (Obj<>nil) and (Obj.Field0169) then Obj.CollisionInertia.F20:=val;
+ Obj := ScriptGO(gohnd);
+ if (Obj<>nil) and (Obj.Field0169) then TXCollisionInertia(Obj.CollisionInertia).F20:=val;
 end;
 
 { $00652A80 }
@@ -9131,8 +9131,8 @@ function GetGameObjectCIEpsilonAngleByHandle(gohnd:Integer):Single;stdcall;
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohnd);
- if (Obj<>nil) and (Obj.Field0169) then Result := Obj.CollisionInertia.F24 else Result := 0.0;
+ Obj := ScriptGO(gohnd);
+ if (Obj<>nil) and (Obj.Field0169) then Result := TXCollisionInertia(Obj.CollisionInertia).F24 else Result := 0.0;
 end;
 
 { $00652ABC }
@@ -9140,8 +9140,8 @@ procedure SetGameObjectCIEpsilonAngleByHandle(gohnd:Integer;val:Single);stdcall;
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohnd);
- if (Obj<>nil) and (Obj.Field0169) then Obj.CollisionInertia.F24:=val;
+ Obj := ScriptGO(gohnd);
+ if (Obj<>nil) and (Obj.Field0169) then TXCollisionInertia(Obj.CollisionInertia).F24:=val;
 end;
 
 { $00652AEC }
@@ -9149,8 +9149,8 @@ function GetGameObjectCIEpsilonShiftByHandle(gohnd:Integer):Single;stdcall;
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohnd);
- if (Obj<>nil) and (Obj.Field0169) then Result := Obj.CollisionInertia.F28 else Result := 0.0;
+ Obj := ScriptGO(gohnd);
+ if (Obj<>nil) and (Obj.Field0169) then Result := TXCollisionInertia(Obj.CollisionInertia).F28 else Result := 0.0;
 end;
 
 { $00652B28 }
@@ -9158,8 +9158,8 @@ procedure SetGameObjectCIEpsilonShiftByHandle(gohnd:Integer;val:Single);stdcall;
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohnd);
- if (Obj<>nil) and (Obj.Field0169) then Obj.CollisionInertia.F28:=val;
+ Obj := ScriptGO(gohnd);
+ if (Obj<>nil) and (Obj.Field0169) then TXCollisionInertia(Obj.CollisionInertia).F28:=val;
 end;
 
 { $00652B58 }
@@ -9167,8 +9167,8 @@ function GetGameObjectCIEpsilonMoveByHandle(gohnd:Integer):Single;stdcall;
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohnd);
- if (Obj<>nil) and (Obj.Field0169) then Result := Obj.CollisionInertia.F2C else Result := 0.0;
+ Obj := ScriptGO(gohnd);
+ if (Obj<>nil) and (Obj.Field0169) then Result := TXCollisionInertia(Obj.CollisionInertia).F2C else Result := 0.0;
 end;
 
 { $00652B94 }
@@ -9176,8 +9176,8 @@ procedure SetGameObjectCIEpsilonMoveByHandle(gohnd:Integer;val:Single);stdcall;
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohnd);
- if (Obj<>nil) and (Obj.Field0169) then Obj.CollisionInertia.F2C:=val;
+ Obj := ScriptGO(gohnd);
+ if (Obj<>nil) and (Obj.Field0169) then TXCollisionInertia(Obj.CollisionInertia).F2C:=val;
 end;
 
 { $00652BC4 }
@@ -9185,8 +9185,8 @@ function GetGameObjectCIDistExtPointEpsilonByHandle(gohnd:Integer):Single;stdcal
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohnd);
- if (Obj<>nil) and (Obj.Field0169) then Result := Obj.CollisionInertia.F30 else Result := 0.0;
+ Obj := ScriptGO(gohnd);
+ if (Obj<>nil) and (Obj.Field0169) then Result := TXCollisionInertia(Obj.CollisionInertia).F30 else Result := 0.0;
 end;
 
 { $00652C00 }
@@ -9194,8 +9194,8 @@ procedure SetGameObjectCIDistExtPointEpsilonByHandle(gohnd:Integer;val:Single);s
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohnd);
- if (Obj<>nil) and (Obj.Field0169) then Obj.CollisionInertia.F30:=val;
+ Obj := ScriptGO(gohnd);
+ if (Obj<>nil) and (Obj.Field0169) then TXCollisionInertia(Obj.CollisionInertia).F30:=val;
 end;
 
 { $00652C30 }
@@ -9203,8 +9203,8 @@ function GetGameObjectCIBuildExtPointsByHandle(gohandle:Integer):Boolean;stdcall
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohandle);
- if Obj<>nil then Result := Obj.CollisionInertia.F3C else Result := False;
+ Obj := ScriptGO(gohandle);
+ if Obj<>nil then Result := TXCollisionInertia(Obj.CollisionInertia).F3C else Result := False;
 end;
 
 { $00652C58 }
@@ -9212,14 +9212,14 @@ procedure SetGameObjectCIBuildExtPointsByHandle(gohandle:Integer;build:Boolean);
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohandle);
- if Obj<>nil then Obj.CollisionInertia.F3C:=build;
+ Obj := ScriptGO(gohandle);
+ if Obj<>nil then TXCollisionInertia(Obj.CollisionInertia).F3C:=build;
 end;
 
 { $00652C7C }
 function GetGameObjectMyMoveRelativeQuarter:Integer;
 stdcall;
-begin if Sub_00705944.Sub_00705D48 then Result := Sub_00705944.Sub_00705D38.Field0495.Sub_007D5D0C and $7F else Result := 0;
+begin if Sub_00705944.Sub_00705D48 then Result := TXTrackPoint(ScriptCurGO.FField0495).Sub_007D5D0C and $7F else Result := 0;
 end;
 
 { $00652CA8 }
@@ -9227,8 +9227,8 @@ function GetGameObjectMoveRelativeQuarterByHandle(const Handle:Integer):Integer;
 stdcall;
 var
   Obj: TXGameObject;
-begin Obj := Sub_00705944.Sub_00706090(Handle);
-if Obj<>nil then Result := Obj.Field0495.Sub_007D5D0C and $7F else Result := 0;
+begin Obj := ScriptGO(Handle);
+if Obj<>nil then Result := TXTrackPoint(Obj.FField0495).Sub_007D5D0C and $7F else Result := 0;
 end;
 
 { $00652CD8 }
@@ -9275,8 +9275,8 @@ var
   Owner0: TXGameObject;
   Value1: TXGameObject;
 begin
- Owner0 := Sub_00705944.Sub_00706090(gochild);
- Value1 := Sub_00705944.Sub_00706090(goparent);
+ Owner0 := ScriptGO(gochild);
+ Value1 := ScriptGO(goparent);
  if Owner0=nil then goto Missing;
  if (Value1=nil) then goto Missing;
  if (Owner0.Active=0) then goto Missing;
@@ -9312,7 +9312,7 @@ function GetGameObjectValueIndExistedByHandle(gohandle:Integer;index:Integer):Bo
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohandle);
+ Obj := ScriptGO(gohandle);
  if Obj<>nil then Result := TXStateMachine(Sub_007C32EC(Obj)).Sub_00864524(index) else Result := False;
 end;
 
@@ -9320,7 +9320,7 @@ end;
 function GetGameObjectMyValueIndExisted(index:Integer):Boolean;stdcall;
 begin
 
- if Sub_00705944.Sub_00705D48 then Result := TXStateMachine(Sub_007C32EC(Sub_00705944.Sub_00705D38)).Sub_00864524(index) else Result := False;
+ if Sub_00705944.Sub_00705D48 then Result := TXStateMachine(Sub_007C32EC(ScriptCurGO)).Sub_00864524(index) else Result := False;
 end;
 
 { $00653058 }
@@ -9328,7 +9328,7 @@ function GetGameObjectIsParent(gohandle:Integer):Boolean;stdcall;
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohandle);
+ Obj := ScriptGO(gohandle);
  if Obj<>nil then Result := Obj.Active else Result := False;
 end;
 
@@ -9337,9 +9337,9 @@ procedure GameObjectMyResetDirUp;
 stdcall;
 var
   Obj: TXGameObject;
-begin if Sub_00705944.Sub_00705D48 then begin Obj := Sub_00705944.Sub_00705D38;
-if Sub_00846754(Obj.ObjectData, Obj.ObjectData.DirectionUpProperty)then begin Sub_00890CD0(Obj.Direction, Obj.ObjectData.DirectionUpProperty.DefaultDirection);
-Sub_00890CD0(Obj.Up, Obj.ObjectData.DirectionUpProperty.DefaultUp);
+begin if Sub_00705944.Sub_00705D48 then begin Obj := ScriptCurGO;
+if Sub_00846754(Obj.ObjectData, Obj.ObjectData.DirectionUpProperty)then begin Obj.Direction.Sub_00890CD0( Obj.ObjectData.DirectionUpProperty.DefaultDirection);
+Obj.Up.Sub_00890CD0( Obj.ObjectData.DirectionUpProperty.DefaultUp);
 end;
 end;
 end;
@@ -9349,9 +9349,9 @@ procedure GameObjectResetDirUpByHandle(const Handle:Integer);
 stdcall;
 var
   Obj: TXGameObject;
-begin Obj := Sub_00705944.Sub_00706090(Handle);
-if Obj<>nil then begin if Sub_00846754(Obj.ObjectData, Obj.ObjectData.DirectionUpProperty)then begin Sub_00890CD0(Obj.Direction, Obj.ObjectData.DirectionUpProperty.DefaultDirection);
-Sub_00890CD0(Obj.Up, Obj.ObjectData.DirectionUpProperty.DefaultUp);
+begin Obj := ScriptGO(Handle);
+if Obj<>nil then begin if Sub_00846754(Obj.ObjectData, Obj.ObjectData.DirectionUpProperty)then begin Obj.Direction.Sub_00890CD0( Obj.ObjectData.DirectionUpProperty.DefaultDirection);
+Obj.Up.Sub_00890CD0( Obj.ObjectData.DirectionUpProperty.DefaultUp);
 end;
 end;
 end;
@@ -9364,7 +9364,7 @@ var
   Obj: TXGameObject;
   Item: TXGameObject;
   I: Integer;
-begin Obj := Sub_00705944.Sub_00706090(Handle);
+begin Obj := ScriptGO(Handle);
 Result := 0;
 if Obj<>nil then for I := Obj.Sub_007CCC18-1 downto 0 do begin Item:=Obj.Sub_007CCE00(I);
 if Pos(LowerCase(SubName), LowerCase(Item.Sub_007C7DB8))>0 then begin Result := Integer(PtrInt(Item));
@@ -9381,7 +9381,7 @@ var
   Item: TXGameObject;
   I: Integer;
 begin Result := 0;
-if Sub_00705944.Sub_00705D48 then begin Obj := Sub_00705944.Sub_00705D38;
+if Sub_00705944.Sub_00705D48 then begin Obj := ScriptCurGO;
 for I := Obj.Sub_007CCC18-1 downto 0 do begin Item:=Obj.Sub_007CCE00(I);
 if Pos(LowerCase(SubName), LowerCase(Item.Sub_007C7DB8))>0 then begin Result := Integer(PtrInt(Item));
 Break;
@@ -9396,7 +9396,7 @@ stdcall;
 var
   Obj: TXGameObject;
   Input: TAnimationState;
-begin Obj := Sub_00705944.Sub_00706090(Handle);
+begin Obj := ScriptGO(Handle);
 if Obj<>nil then begin Input := TAnimationState(State);
 if not (Input in Obj.AnimationController.FlagsValue)then Obj.AnimationController.FlagsValue:=Obj.AnimationController.FlagsValue+[Input];
 end;
@@ -9408,7 +9408,7 @@ stdcall;
 var
   Obj: TXGameObject;
   Input: TAnimationState;
-begin Obj := Sub_00705944.Sub_00706090(Handle);
+begin Obj := ScriptGO(Handle);
 if Obj<>nil then begin Input := TAnimationState(State);
 if (Input in Obj.AnimationController.FlagsValue)then Obj.AnimationController.FlagsValue:=Obj.AnimationController.FlagsValue-[Input];
 end;
@@ -9423,7 +9423,7 @@ var
   Value1: Pointer;
   Owner2: Pointer;
 begin
- Value0 := Sub_00705944.Sub_00706090(gohandle);
+ Value0 := ScriptGO(gohandle);
  if (Value0=nil) then goto Branch1;
  Value1 := Value0.Sub_007C52E4(basename, racename);
  if (Value1=nil) then goto Missing;
@@ -9452,7 +9452,7 @@ begin
   if (Obj = nil) or (BObj = nil) or (TLF = nil) then Exit;
   Found := nil;
   C := Obj.GetBehaviours;
-  for I := C.FCount - 1 downto 0 do
+  for I := C.Count - 1 downto 0 do
     if (Sub_004C49A8(C, I) is TXTLFAnimationChildrenBehaviour) and
       (TXTLFAnimationChildrenBehaviour(Sub_004C49A8(C, I)).FTLFObject = TLF) then
     begin
@@ -9478,9 +9478,9 @@ var
   Selected2: Pointer;
   Selected3: Integer;
 begin
- Owner0 := Sub_00705944.Sub_00706090(gohandle);
+ Owner0 := ScriptGO(gohandle);
  if Owner0<>nil then begin
- Value1 := Sub_004CC40C(Owner0);
+ Value1 := Owner0.Sub_004CC40C;
  if not (Value1) then goto Missing;
  Selected2 := Sub_004C4BA0(Owner0.GetBehaviours, TXTLFAnimationChildrenBehaviour);
  goto Branch1;
@@ -9508,8 +9508,8 @@ stdcall;
 var
   Obj: TXGameObject;
   I: Integer;
-begin Obj := Sub_00705944.Sub_00706090(Handle);
-if(Obj<>nil)and Sub_004CC40C(Obj) then begin for I := Obj.GetBehaviours.FC-1 downto 0 do if Sub_004C49A8(Obj.GetBehaviours, I) is TChildrenAnimationBehaviour then begin TChildrenAnimationBehaviour(Sub_004C49A8(Obj.GetBehaviours, I)).Stop;
+begin Obj := ScriptGO(Handle);
+if(Obj<>nil)and Obj.Sub_004CC40C then begin for I := Obj.GetBehaviours.FC-1 downto 0 do if Sub_004C49A8(Obj.GetBehaviours, I) is TChildrenAnimationBehaviour then begin TChildrenAnimationBehaviour(Sub_004C49A8(Obj.GetBehaviours, I)).Stop;
 Sub_004C49A8(Obj.GetBehaviours, I).Destroy;
 end;
 end;
@@ -9531,7 +9531,7 @@ begin
   if (Obj = nil) or (BObj = nil) or (TLF = nil) then Exit;
   Found := nil;
   C := Obj.GetBehaviours;
-  for I := C.FCount - 1 downto 0 do
+  for I := C.Count - 1 downto 0 do
     if (Sub_004C49A8(C, I) is TXTLFAnimationBehaviour) and
       (TXTLFAnimationBehaviour(Sub_004C49A8(C, I)).FTLFObject = TLF) then
     begin
@@ -9584,7 +9584,7 @@ procedure SetGameObjectUseIdentityMatrix(gohnd:Integer;val:Boolean);stdcall;
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohnd);
+ Obj := ScriptGO(gohnd);
  if Obj<>nil then Obj.Sub_004C9DF0(val);
 end;
 
@@ -9593,7 +9593,7 @@ function GetGameObjectUseIdentityMatrix(gohnd:Integer):Boolean;stdcall;
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohnd);
+ Obj := ScriptGO(gohnd);
  if Obj<>nil then Result := Sub_004C9DE8(Obj) else Result := False;
 end;
 
@@ -9602,7 +9602,7 @@ procedure SetGameObjectUseNoChildrenRecTransformationChanged(gohnd:Integer;val:B
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohnd);
+ Obj := ScriptGO(gohnd);
  if Obj<>nil then Obj.Sub_004C9E38(val);
 end;
 
@@ -9611,7 +9611,7 @@ function GetGameObjectUseNoChildrenRecTransformationChanged(gohnd:Integer):Boole
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohnd);
+ Obj := ScriptGO(gohnd);
  if Obj<>nil then Result := Obj.Sub_004C9E30 else Result := False;
 end;
 
@@ -9625,9 +9625,9 @@ var
   Selected2: Pointer;
   Selected3: Integer;
 begin
- Owner0 := Sub_00705944.Sub_00706090(gohandle);
+ Owner0 := ScriptGO(gohandle);
  if Owner0<>nil then begin
- Value1 := Sub_004CC40C(Owner0);
+ Value1 := Owner0.Sub_004CC40C;
  if not (Value1) then goto Missing;
  Selected2 := Sub_004C4BA0(Owner0.GetBehaviours, TXTLFAnimationBehaviour);
  goto Branch1;
@@ -9655,8 +9655,8 @@ stdcall;
 var
   Obj: TXGameObject;
   I: Integer;
-begin Obj := Sub_00705944.Sub_00706090(Handle);
-if(Obj<>nil)and Sub_004CC40C(Obj) then begin for I := Obj.GetBehaviours.FC-1 downto 0 do if Sub_004C49A8(Obj.GetBehaviours, I) is TAnimationBehaviour then begin TAnimationBehaviour(Sub_004C49A8(Obj.GetBehaviours, I)).Stop;
+begin Obj := ScriptGO(Handle);
+if(Obj<>nil)and Obj.Sub_004CC40C then begin for I := Obj.GetBehaviours.FC-1 downto 0 do if Sub_004C49A8(Obj.GetBehaviours, I) is TAnimationBehaviour then begin TAnimationBehaviour(Sub_004C49A8(Obj.GetBehaviours, I)).Stop;
 Sub_004C49A8(Obj.GetBehaviours, I).Destroy;
 end;
 Obj.Sub_007CFDA0;
@@ -9678,7 +9678,7 @@ procedure GameObjectRequestToDestroyByHandle(gohnd:Integer);stdcall;
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohnd);
+ Obj := ScriptGO(gohnd);
  if Obj<>nil then Sub_00705944.F4C.RecordManager.Sub_00731E5C(Obj);
 end;
 
@@ -9752,7 +9752,7 @@ procedure GameObjectRestartAutoChildrenProperty(const Handle:Integer);
 stdcall;
 var
   Obj: TXGameObject;
-begin Obj := Sub_00705944.Sub_00706090(Handle);
+begin Obj := ScriptGO(Handle);
 if(Obj<>nil)and Sub_00846754(Obj.ObjectData, Obj.ObjectData.AutoChildrenProperty)then Obj.Sub_007C5958(Obj.ObjectData.AutoChildrenProperty);
 end;
 
@@ -9764,10 +9764,10 @@ var
   Other: TXGameObject;
   Group: TXGroup;
 begin Result := 0;
-Obj := Sub_00705944.Sub_00706090(Handle);
-Other := Sub_00705944.Sub_00706090(OtherHandle);
+Obj := ScriptGO(Handle);
+Other := ScriptGO(OtherHandle);
 if(Obj<>nil)and(Other<>nil)then begin Group := Obj.Group;
-if Group<>nil then Result := Group.Sub_007B372C(Sub_00890D28(Obj.Position), Sub_00890D28(Other.Position)).Sub_007B03C0;
+if Group<>nil then Result := Group.Sub_007B372C(Obj.Position.Sub_00890D28, Other.Position.Sub_00890D28).Sub_007B03C0;
 end;
 end;
 
@@ -9778,10 +9778,10 @@ var
   W: TAffineVector;
   O: TXGameObject;
 begin
-  O := Sub_00705944.Sub_00706090(N);
+  O := ScriptGO(N);
   if O <> nil then
   begin
-    Sub_004A21B4(V,  Sub_00890D28(O.Position));
+    Sub_004A21B4(V,  O.Position.Sub_00890D28);
     Sub_004A2188(W,  S0C,  0,  S10);
     if B14 then
     begin
@@ -9803,10 +9803,10 @@ var
   L: Pointer;
   A: TAffineVector;
 begin
-  O := Sub_00705944.Sub_00706090(Id);
+  O := ScriptGO(Id);
   if O <> nil then
   begin
-    A := Sub_00890D28(O.Position);
+    A := O.Position.Sub_00890D28;
     Sub_004A21B4(L, A);
     R := Sub_004A2188(X,  0,  Z);
     if Flag then
@@ -9830,7 +9830,7 @@ var
   Obj: TXGameObject;
   First: TAffineVector;
   Last: TAffineVector;
-begin Obj := Sub_00705944.Sub_00706090(Handle);
+begin Obj := ScriptGO(Handle);
 if Obj<>nil then begin First := Sub_004A2188(StartX, 0, StartZ);
 Last := Sub_004A2188(EndX, 0, EndZ);
 if Thread then begin Sub_00705944.F4C.Map.World.Sub_007D7524(Obj.CollisionData, First, Last, True, 0, 0, 60, '', False);
@@ -9844,7 +9844,7 @@ procedure SetGameObjectTagPathDataThread(gohandle:Integer;tag:Integer);stdcall;
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohandle);
+ Obj := ScriptGO(gohandle);
  if Obj<>nil then Obj.Field0843:=tag;
 end;
 
@@ -9853,7 +9853,7 @@ function GetGameObjectTagPathDataThread(gohandle:Integer):Integer;stdcall;
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohandle);
+ Obj := ScriptGO(gohandle);
  if Obj<>nil then Result := Obj.Field0843 else Result := 0;
 end;
 
@@ -9870,14 +9870,14 @@ var
   I: Integer;
   Quarter: Integer;
   Tag: Integer;
-begin Obj := Sub_00705944.Sub_00706090(Handle);
+begin Obj := ScriptGO(Handle);
 Result := True;
 if Obj<>nil then if Sub_007CE3C0(Obj)>MinCount then begin Player := Obj.OwnerPlayer;
-Quarter := Obj.Field0495.Sub_007D5D0C and $7F;
+Quarter := TXTrackPoint(Obj.FField0495).Sub_007D5D0C and $7F;
 for I := Sub_007CE3C0(Obj)-1 downto 0 do begin Other:=Obj.Sub_007CE3CC(I);
 OtherPlayer := Other.OwnerPlayer;
 if Other.Sub_007C7EAC and((OtherPlayer=Player)or TXPlayer(Player).Sub_0078EB78(OtherPlayer))and((Obj.Sub_007CC808(Other, Fov)and $7F)=Quarter)then begin Tag := Other.CollidedTag;
-if(Tag<>NotTag)and((Tag>=MinTag)or((Other.Field0495.Sub_007D1824=EndPoint)and((Other.Sub_007CC808(Obj, Fov)and $7F)<>NotQuarter)))then begin Result := False;
+if(Tag<>NotTag)and((Tag>=MinTag)or((TXTrackPoint(Other.FField0495).Sub_007D1824=EndPoint)and((Other.Sub_007CC808(Obj, Fov)and $7F)<>NotQuarter)))then begin Result := False;
 Break;
 end;
 end;
@@ -10042,14 +10042,14 @@ var
   Quarter: Integer;
   OtherPlayer: Pointer;
   I: Integer;
-begin MyObj := Sub_00705944.Sub_00706090(MyHandle);
-Obj := Sub_00705944.Sub_00706090(Handle);
+begin MyObj := ScriptGO(MyHandle);
+Obj := ScriptGO(Handle);
 Result := 1;
 if(MyObj<>nil)and(Obj<>nil)then begin Player := Obj.OwnerPlayer;
-if Sub_007CE3C0(Obj)>MinCount then begin Quarter := Obj.Field0495.Sub_007D5D0C and $7F;
+if Sub_007CE3C0(Obj)>MinCount then begin Quarter := TXTrackPoint(Obj.FField0495).Sub_007D5D0C and $7F;
 for I := Sub_007CE3C0(Obj)-1 downto 0 do begin Other:=Obj.Sub_007CE3CC(I);
 OtherPlayer := Other.OwnerPlayer;
-if(Other<>MyObj)and Other.Sub_007C7EAC and(Other.Field0495.Sub_007D1824=EndPoint)and((OtherPlayer=Player)or TXPlayer(Player).Sub_0078EB78(OtherPlayer))and((Obj.Sub_007CC808(Other, Fov)and $7F)=Quarter)and((Other.Sub_007CC808(Obj, Fov)and $7F)<>NotQuarter)then begin Result := 0;
+if(Other<>MyObj)and Other.Sub_007C7EAC and(TXTrackPoint(Other.FField0495).Sub_007D1824=EndPoint)and((OtherPlayer=Player)or TXPlayer(Player).Sub_0078EB78(OtherPlayer))and((Obj.Sub_007CC808(Other, Fov)and $7F)=Quarter)and((Other.Sub_007CC808(Obj, Fov)and $7F)<>NotQuarter)then begin Result := 0;
 Break;
 end;
 end;
@@ -10101,7 +10101,7 @@ var
   S: TObject;
 begin
   if Sub_00705944.Sub_00705D48 then begin
-    O := Sub_00705944.Sub_00705D38;
+    O := ScriptCurGO;
     M := O.Field0808;
     if O.Sub_007C7EAC then begin
       K := O.CollidedTag;
@@ -10142,7 +10142,7 @@ var
 begin
   if Sub_00705944.Sub_00705D48 then
   begin
-    O := Sub_00705944.Sub_00705D38;
+    O := ScriptCurGO;
     M := O.Field0808;
     if O.Sub_007C7EAC then
     begin
@@ -10196,7 +10196,7 @@ var
 begin
   if Sub_00705944.Sub_00705D48 then
   begin
-    U := Sub_00705944.Sub_00705D38;
+    U := ScriptCurGO;
     if U.Sub_007C7EAC then
     begin
       Flags := U.Field0808;
@@ -10246,7 +10246,7 @@ var
   Q: TObject;
 begin
   if Sub_00705944.Sub_00705D48 then begin
-    O := Sub_00705944.Sub_00705D38;
+    O := ScriptCurGO;
     if O.Sub_007C7EAC then begin
       M := O.Field0808;
       N := O.CollidedTag;
@@ -10401,7 +10401,7 @@ procedure GameObjectResetFrameAnimationBlend(gohandle:Integer);stdcall;
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohandle);
+ Obj := ScriptGO(gohandle);
  if Obj<>nil then Obj.Sub_007C8170;
 end;
 
@@ -10410,8 +10410,8 @@ procedure SetGameObjectOrientationByHandle(gohandle:Integer;up_x:Single;up_y:Sin
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohandle);
- if Obj<>nil then begin Obj.Up.DirectX:=up_x;Obj.Up.DirectY:=up_y;Obj.Up.DirectZ:=up_z;Sub_00890C10(Obj.Direction, dir_x, dir_y, dir_z); end;
+ Obj := ScriptGO(gohandle);
+ if Obj<>nil then begin Obj.Up.DirectX:=up_x;Obj.Up.DirectY:=up_y;Obj.Up.DirectZ:=up_z;Obj.Direction.Sub_00890C10( dir_x, dir_y, dir_z); end;
 end;
 
 { $00655248 }
@@ -10447,8 +10447,8 @@ function GetGameObjectParentHandle(gohandle:Integer):Integer;stdcall;
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohandle);
- if Obj<>nil then Result := Obj.Parent else Result := 0;
+ Obj := ScriptGO(gohandle);
+ if Obj<>nil then Result := Integer(PtrInt(Obj.Parent)) else Result := 0;
 end;
 
 { $006552E8 }
@@ -10456,7 +10456,7 @@ procedure SetGameObjectBVTestEnabledByHandle(gohandle:Integer;val:Boolean);stdca
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohandle);
+ Obj := ScriptGO(gohandle);
  if Obj<>nil then Obj.Sub_007CD140(val);
 end;
 
@@ -10465,7 +10465,7 @@ function GetGameObjectBVTestEnabledByHandle(gohandle:Integer):Boolean;stdcall;
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohandle);
+ Obj := ScriptGO(gohandle);
  if Obj<>nil then Result := Obj.Sub_007CD0D0 else Result := False;
 end;
 
@@ -10474,7 +10474,7 @@ procedure SetGameObjectBVTestShpereRadiusByHandle(gohandle:Integer;val:Single);s
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohandle);
+ Obj := ScriptGO(gohandle);
  if Obj<>nil then Obj.Sub_007CD170(val);
 end;
 
@@ -10483,7 +10483,7 @@ function GetGameObjectBVTestShpereRadiusByHandle(gohandle:Integer):Single;stdcal
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohandle);
+ Obj := ScriptGO(gohandle);
  if Obj<>nil then Result := Obj.Sub_007CD104 else Result := 0.0;
 end;
 
@@ -10492,7 +10492,7 @@ procedure SetGameObjectCollisionPriorityByHandle(gohandle:Integer;aprior:Integer
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohandle);
+ Obj := ScriptGO(gohandle);
  if Obj<>nil then Obj.Sub_007CFEBC(aprior);
 end;
 
@@ -10501,7 +10501,7 @@ function GetGameObjectCollisionPriorityByHandle(gohandle:Integer):Integer;stdcal
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohandle);
+ Obj := ScriptGO(gohandle);
  if Obj<>nil then Result := Obj.Sub_007CFEA4 else Result := 0;
 end;
 
@@ -10514,7 +10514,7 @@ var
   Obj: TXGameObject;
   Hit: TAffineVector;
 begin Hit := NativeUniformDefault3;
-Obj := Sub_00705944.Sub_00706090(Handle);
+Obj := ScriptGO(Handle);
 if(Obj<>nil)and(Obj.CollisionData<>nil)then Result := Obj.CollisionData.Sub_0084BC8C(Sub_004A2144(X1, 0, Z1), Sub_004A2144(X2, 0, Z2), Hit)and $7F else Result := 0;
 X := Hit[0];
 Z := Hit[2];
@@ -10546,7 +10546,7 @@ var
   Q: Pointer;
 begin
   Result := 0;
-  O := Sub_00705944.Sub_00706090(N);
+  O := ScriptGO(N);
   if O <> nil then
   begin
     P := Sub_00747558(Sub_00705944.F4C.WallConstructor, O.Sub_007C7D48);
@@ -10565,7 +10565,7 @@ const Test,Write:Boolean);
 stdcall;
 var
   Obj: TXGameObject;
-begin Obj := Sub_00705944.Sub_00706090(Handle);
+begin Obj := ScriptGO(Handle);
 if Obj<>nil then begin Obj.CollisionData.FOptions:=[];
 if Test then Obj.CollisionData.FOptions:=Obj.CollisionData.FOptions+[cf0];
 if Write then Obj.CollisionData.FOptions:=Obj.CollisionData.FOptions+[cf1];
@@ -10579,7 +10579,7 @@ const Name:AnsiString);
 stdcall;
 var
   Obj: TXGameObject;
-begin Obj := Sub_00705944.Sub_00706090(Handle);
+begin Obj := ScriptGO(Handle);
 if Obj<>nil then begin Obj.CollisionData.FTestTypeOption:=Sub_00895358(CollisionNames, Name, Obj.CollisionData.FTestTypeOption);
 Obj.Sub_007CBD3C;
 end;
@@ -10591,7 +10591,7 @@ const Name:AnsiString);
 stdcall;
 var
   Obj: TXGameObject;
-begin Obj := Sub_00705944.Sub_00706090(Handle);
+begin Obj := ScriptGO(Handle);
 if Obj<>nil then begin Obj.CollisionData.FTestPriorityOption:=Sub_00895358(PriorityNames, Name, Obj.CollisionData.FTestPriorityOption);
 Obj.Sub_007CBD3C;
 end;
@@ -10655,15 +10655,15 @@ var
   C: Pointer;
 begin
   Result := nil;
-  A := Sub_00705944.Sub_00706090(Id1);
-  B := Sub_00705944.Sub_00706180(Id2);
+  A := ScriptGO(Id1);
+  B := Sub_00705944.Sub_00706180(TObject(PtrInt(Id2)));
   if (A <> nil) and (B <> nil) then
   begin
     Best := 3.4E38;
     for I := 0 to B.Sub_0078EDEC - 1 do
     begin
       C := B.Sub_0078E3E8(I);
-      D := Sub_004A396C(Sub_004CA428(A),  Sub_004CA428(C));
+      D := Sub_004A396C(A.Sub_004CA428,  C.Sub_004CA428);
       if D < Best then
       begin
         Best := D;
@@ -10685,15 +10685,15 @@ var
 begin
 
   Result := False;
-  O1 := Sub_00705944.Sub_00706090(Id1);
-  O2 := Sub_00705944.Sub_00706180(Id2);
+  O1 := ScriptGO(Id1);
+  O2 := Sub_00705944.Sub_00706180(TObject(PtrInt(Id2)));
   if (O1 <> nil) and (O2 <> nil) then
   begin
     R2 := R * R;
     for I := 0 to O2.Sub_0078EDEC - 1 do
     begin
       It := O2.Sub_0078E3E8(I);
-      D := Sub_004A396C(Sub_004CA428(O1),  Sub_004CA428(It));
+      D := Sub_004A396C(O1.Sub_004CA428,  It.Sub_004CA428);
       if D < R2 then
       begin
         Result := True;
@@ -10710,7 +10710,7 @@ stdcall;
 var
   Obj: TXGameObject;
   V: TVector;
-begin Obj := Sub_00705944.Sub_00706090(Handle);
+begin Obj := ScriptGO(Handle);
 if Obj<>nil then begin V := Obj.Sub_004CA664;
 X := V[0];
 Y := V[1];
@@ -10728,7 +10728,7 @@ label
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohandle);
+ Obj := ScriptGO(gohandle);
  if not (Obj<>nil) then goto Missing;
  if not (Obj.Sub_007C330C) then goto Missing;
  Result := Obj.ObjectData.StateMachineProperty.DestroyStateName;
@@ -10741,7 +10741,7 @@ procedure SetGameObjectOnStateDestroyByHandle(gohandle:Integer;const state:AnsiS
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohandle);
+ Obj := ScriptGO(gohandle);
  if Obj<>nil then begin if Obj.Sub_007C330C then begin Obj.ObjectData.StateMachineProperty.DestroyStateName:=state; end; end;
 end;
 
@@ -10751,8 +10751,8 @@ stdcall;
 var
   Obj: TXGameObject;
   Player: Pointer;
-begin Obj := Sub_00705944.Sub_00706090(Handle);
-Player := Sub_00705944.Sub_00706180(NewPlayer);
+begin Obj := ScriptGO(Handle);
+Player := Sub_00705944.Sub_00706180(TObject(PtrInt(NewPlayer)));
 if(Obj<>nil)and(Player<>nil)and(Obj.OwnerPlayer<>nil)then Sub_0078ED10(Obj.OwnerPlayer, Obj, Player);
 end;
 
@@ -10761,8 +10761,8 @@ function GetGameObjectWantWallCellHandleByHandle(gohandle:Integer):Integer;stdca
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohandle);
- if Obj<>nil then Result := Obj.Field0495.F160 else Result := 0;
+ Obj := ScriptGO(gohandle);
+ if Obj<>nil then Result := Integer(PtrInt(TXTrackPoint(Obj.FField0495).F160)) else Result := 0;
 end;
 
 { $00655B28 }
@@ -10789,7 +10789,7 @@ function Sub_00655B5C(A1: Integer): TObject; stdcall;
 var
   O: TObject;
 begin
-  O := Sub_00705944.Sub_00706090(A1);
+  O := ScriptGO(A1);
   if O <> nil then begin
     Result := Sub_00747558(Sub_00705944.F4C.WallConstructor, O.Sub_007C7D48);
     Result := Sub_00705944.F4C.WallConstructor.Sub_007481E0(Result);
@@ -10802,8 +10802,8 @@ function GetGameObjectActiveWallCellHandleByHandle(gohandle:Integer):Integer;std
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohandle);
- if Obj<>nil then Result := Obj.Field0495.F15C else Result := 0;
+ Obj := ScriptGO(gohandle);
+ if Obj<>nil then Result := Integer(PtrInt(TXTrackPoint(Obj.FField0495).F15C)) else Result := 0;
 end;
 
 { $00655C10 }
@@ -10813,9 +10813,9 @@ label
 var
   Value0: TXGameObject;
 begin
- Value0 := Sub_00705944.Sub_00706090(gohandle);
+ Value0 := ScriptGO(gohandle);
  if (Value0=nil) then goto Missing;
- Value0.Field0495.Sub_007D6E70(0);
+ TXTrackPoint(Value0.FField0495).Sub_007D6E70(0);
  Missing:
  ;
 end;
@@ -10838,7 +10838,7 @@ begin
   if Obj = nil then Exit;
   Item := nil;
   C := Obj.GetBehaviours;
-  for I := C.FCount - 1 downto 0 do
+  for I := C.Count - 1 downto 0 do
     if Sub_004C49A8(C, I) is TXProgressStateMachineBehaviour then
     begin
       Item := TXProgressStateMachineBehaviour(Sub_004C49A8(C, I));
@@ -10868,8 +10868,8 @@ stdcall;
 var
   Obj: TXGameObject;
   I: Integer;
-begin Obj := Sub_00705944.Sub_00706090(Handle);
-if(Obj<>nil)and Sub_004CC40C(Obj) then for I := Obj.GetBehaviours.FC-1 downto 0 do if Sub_004C49A8(Obj.GetBehaviours, I) is TProgressStateBehaviour then Sub_004C49A8(Obj.GetBehaviours, I).Destroy;
+begin Obj := ScriptGO(Handle);
+if(Obj<>nil)and Obj.Sub_004CC40C then for I := Obj.GetBehaviours.FC-1 downto 0 do if Sub_004C49A8(Obj.GetBehaviours, I) is TProgressStateBehaviour then Sub_004C49A8(Obj.GetBehaviours, I).Destroy;
 end;
 
 { $00655D94 }
@@ -10880,7 +10880,7 @@ var
   Value0: TXGameObject;
   Value1: Boolean;
 begin
- Value0 := Sub_00705944.Sub_00706090(gohandle);
+ Value0 := ScriptGO(gohandle);
  if (Value0=nil) then goto Missing;
  Value1 := Value0.Sub_007CD02C;
  Missing:
@@ -10894,7 +10894,7 @@ const Value:Boolean);
 stdcall;
 var
   Obj: TXGameObject;
-begin Obj := Sub_00705944.Sub_00706090(Handle);
+begin Obj := ScriptGO(Handle);
 if(Obj<>nil)and Sub_00846754(Obj.ObjectData, Obj.ObjectData.CollisionMeshProperty)then Obj.ObjectData.CollisionMeshProperty.BVRayCastIntersect:=Value;
 end;
 
@@ -10905,7 +10905,7 @@ label
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohandle);
+ Obj := ScriptGO(gohandle);
  if not (Obj<>nil) then goto Missing;
  if not (Obj.Sub_007CD02C) then goto Missing;
  Result := Obj.ObjectData.CollisionMeshProperty.BVUseTrackNode;
@@ -10918,7 +10918,7 @@ procedure SetGameObjectBVUseTrackNodeByHandle(gohandle:Integer;cbvusetracknode:B
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohandle);
+ Obj := ScriptGO(gohandle);
  if Obj<>nil then begin if Obj.Sub_007CD02C then begin Obj.ObjectData.CollisionMeshProperty.BVUseTrackNode:=cbvusetracknode; end; end;
 end;
 
@@ -10927,7 +10927,7 @@ function GetGameObjectIntervalFactorByHandle(gohandle:Integer):Single;stdcall;
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohandle);
+ Obj := ScriptGO(gohandle);
  if Obj<>nil then Result := Obj.Actor.IntervalFactor else Result := 1.0;
 end;
 
@@ -10936,7 +10936,7 @@ procedure SetGameObjectIntervalFactorByHandle(gohandle:Integer;intervalfactor:Si
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohandle);
+ Obj := ScriptGO(gohandle);
  if Obj<>nil then Obj.Actor.IntervalFactor:=intervalfactor;
 end;
 
@@ -10945,8 +10945,8 @@ function GetGameObjectTrackPointCorrectIntervalByHandle(gohnd:Integer):Boolean;s
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohnd);
- if Obj<>nil then Result := Obj.Field0495.F108 else Result := False;
+ Obj := ScriptGO(gohnd);
+ if Obj<>nil then Result := TXTrackPoint(Obj.FField0495).F108 else Result := False;
 end;
 
 { $00655EFC }
@@ -10954,8 +10954,8 @@ procedure SetGameObjectTrackPointCorrectIntervalByHandle(gohnd:Integer;val:Boole
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohnd);
- if Obj<>nil then Obj.Field0495.F108:=val;
+ Obj := ScriptGO(gohnd);
+ if Obj<>nil then TXTrackPoint(Obj.FField0495).F108:=val;
 end;
 
 { $00655F24 }
@@ -10963,7 +10963,7 @@ function GetGameObjectStartFrameByHandle(gohandle:Integer):Integer;stdcall;
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohandle);
+ Obj := ScriptGO(gohandle);
  if Obj<>nil then Result := Sub_007C76EC(Obj) else Result := 0;
 end;
 
@@ -10985,7 +10985,7 @@ function GetGameObjectEndFrameByHandle(gohandle:Integer):Integer;stdcall;
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohandle);
+ Obj := ScriptGO(gohandle);
  if Obj<>nil then Result := Sub_007C770C(Obj) else Result := 0;
 end;
 
@@ -11007,7 +11007,7 @@ function GetGameObjectCurrentFrameBlendByHandle(gohandle:Integer):Integer;stdcal
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohandle);
+ Obj := ScriptGO(gohandle);
  if Obj<>nil then Result := Sub_007C774C(Obj) else Result := 0;
 end;
 
@@ -11029,7 +11029,7 @@ function GetGameObjectMaxFrameBlendByHandle(gohandle:Integer):Integer;stdcall;
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohandle);
+ Obj := ScriptGO(gohandle);
  if Obj<>nil then Result := Obj.Actor.MaxFrameBlend else Result := 0;
 end;
 
@@ -11038,7 +11038,7 @@ procedure SetGameObjectMaxFrameBlendByHandle(gohandle:Integer;maxframeblend:Inte
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohandle);
+ Obj := ScriptGO(gohandle);
  if Obj<>nil then Obj.Actor.MaxFrameBlend:=maxframeblend;
 end;
 
@@ -11047,7 +11047,7 @@ function GetGameObjectMinFrameBlendByHandle(gohandle:Integer):Integer;stdcall;
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohandle);
+ Obj := ScriptGO(gohandle);
  if Obj<>nil then Result := Obj.Actor.MinFrameBlend else Result := 0;
 end;
 
@@ -11056,7 +11056,7 @@ procedure SetGameObjectMinFrameBlendByHandle(gohandle:Integer;minframeblend:Inte
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohandle);
+ Obj := ScriptGO(gohandle);
  if Obj<>nil then Obj.Actor.MinFrameBlend:=minframeblend;
 end;
 
@@ -11065,7 +11065,7 @@ function GetGameObjectStartFrameBlendByHandle(gohandle:Integer):Integer;stdcall;
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohandle);
+ Obj := ScriptGO(gohandle);
  if Obj<>nil then Result := Obj.Actor.StartFrame else Result := 0;
 end;
 
@@ -11088,7 +11088,7 @@ function GetGameObjectEndFrameBlendByHandle(gohandle:Integer):Integer;stdcall;
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohandle);
+ Obj := ScriptGO(gohandle);
  if Obj<>nil then Result := Obj.Actor.EndFrame else Result := 0;
 end;
 
@@ -11226,7 +11226,7 @@ function GetGameObjectDeferredFrameBlendByHandle(gohandle:Integer):Boolean;stdca
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohandle);
+ Obj := ScriptGO(gohandle);
  if Obj<>nil then Result := Obj.Actor.Field0211 else Result := False;
 end;
 
@@ -11235,7 +11235,7 @@ procedure SetGameObjectDeferredFrameBlendByHandle(gohandle:Integer;def:Boolean);
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohandle);
+ Obj := ScriptGO(gohandle);
  if Obj<>nil then Obj.Actor.Field0211:=def;
 end;
 
@@ -11264,7 +11264,7 @@ procedure SetGameObjectDeferredFramesByHandle(gohandle:Integer;defcurrentframe:I
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohandle);
+ Obj := ScriptGO(gohandle);
  if Obj<>nil then begin Obj.Actor.LastFrame:=defcurrentframe;Obj.Actor.Field0597:=defstartframe;Obj.Actor.Field0589:=defendframe; end;
 end;
 
@@ -11276,7 +11276,7 @@ var
   Owner0: TXGameObject;
   Selected1: Pointer;
 begin
- Owner0 := Sub_00705944.Sub_00706090(gohnd);
+ Owner0 := ScriptGO(gohnd);
  if Owner0=nil then goto Missing;
  Selected1 := Sub_00761BF8(Sub_00705944.F4C.Resource.F90, Owner0, sourcename, key);
  Result := Integer(PtrInt(Selected1));
@@ -11296,7 +11296,7 @@ var
   Owner0: TXGameObject;
   Selected1: Pointer;
 begin
- Owner0 := Sub_00705944.Sub_00706090(gohnd);
+ Owner0 := ScriptGO(gohnd);
  if Owner0=nil then goto Missing;
  Selected1 := Sub_007609A4(Sub_00705944.F4C.Resource.PFXCollection, Owner0, managername, key);
  Result := Integer(PtrInt(Selected1));
@@ -11507,7 +11507,7 @@ var
   Obj: TXGameObject;
   Effect: TObject;
 begin Effect := nil;
-Obj := Sub_00705944.Sub_00706090(Handle);
+Obj := ScriptGO(Handle);
 if Obj<>nil then begin Effect := Sub_007609A4(Sub_00705944.F4C.Resource.PFXCollection, Obj, Manager, Key);
 if Effect is TThorEffectView then TThorEffectView(Effect).CoreBlend:=Sub_00895358(BlendNames, Name, TThorEffectView(Effect).CoreBlend);
 end;
@@ -11522,7 +11522,7 @@ var
   Obj: TXGameObject;
   Effect: TObject;
 begin Effect := nil;
-Obj := Sub_00705944.Sub_00706090(Handle);
+Obj := ScriptGO(Handle);
 if Obj<>nil then begin Effect := Sub_007609A4(Sub_00705944.F4C.Resource.PFXCollection, Obj, Manager, Key);
 if Effect is TThorEffectView then TThorEffectView(Effect).GlowBlend:=Sub_00895358(BlendNames, Name, TThorEffectView(Effect).GlowBlend);
 end;
@@ -11564,8 +11564,8 @@ function GetGameObjectDecalHandleByHandle(gohnd:Integer):Integer;stdcall;
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohnd);
- if Obj<>nil then Result := Obj.Decal else Result := 0;
+ Obj := ScriptGO(gohnd);
+ if Obj<>nil then Result := Integer(PtrInt(Obj.Decal)) else Result := 0;
 end;
 
 { $00656D64 }
@@ -11575,7 +11575,7 @@ var
   Obj: TXGameObject;
   Decal: TObject;
 begin Decal := TObject(DecalHandle);
-Obj := Sub_00705944.Sub_00706090(Handle);
+Obj := ScriptGO(Handle);
 if Obj<>nil then begin if Obj.Decal<>nil then begin Sub_00705944.F4C.GetDecalManager.Sub_0080C7D0(Obj.Decal);
 Obj.Decal:=nil;
 end;
@@ -11591,7 +11591,7 @@ procedure GameObjectDestroyDecalByHandle(const Handle:Integer);
 stdcall;
 var
   Obj: TXGameObject;
-begin Obj := Sub_00705944.Sub_00706090(Handle);
+begin Obj := ScriptGO(Handle);
 if(Obj<>nil)and(Obj.Decal<>nil)then begin Sub_00705944.F4C.GetDecalManager.Sub_0080C7D0(Obj.Decal);
 Obj.Decal:=nil;
 end;
@@ -11602,7 +11602,7 @@ procedure GameObjectDeattachDecalByHandle(const Handle:Integer);
 stdcall;
 var
   Obj: TXGameObject;
-begin Obj := Sub_00705944.Sub_00706090(Handle);
+begin Obj := ScriptGO(Handle);
 if(Obj<>nil)and(Obj.Decal<>nil)then begin Obj.Decal.Tag:=nil;
 Obj.Decal:=nil;
 end;
@@ -11614,10 +11614,10 @@ var X,Y,Z:Single);
 stdcall;
 var
   Obj: TXGameObject;
-begin Obj := Sub_00705944.Sub_00706090(Handle);
-if Obj<>nil then begin X := Sub_004CA428(Obj)[0];
-Y := Sub_004CA428(Obj)[1];
-Z := Sub_004CA428(Obj)[2];
+begin Obj := ScriptGO(Handle);
+if Obj<>nil then begin X := Obj.Sub_004CA428[0];
+Y := Obj.Sub_004CA428[1];
+Z := Obj.Sub_004CA428[2];
 end;
 end;
 
@@ -11627,8 +11627,8 @@ const X,Y,Z:Single);
 stdcall;
 var
   Obj: TXGameObject;
-begin Obj := Sub_00705944.Sub_00706090(Handle);
-if Obj<>nil then Obj.Sub_004CA444(Sub_004A21E8(X, Y, Z, Sub_004CA428(Obj)[3]));
+begin Obj := ScriptGO(Handle);
+if Obj<>nil then Obj.Sub_004CA444(Sub_004A21E8(X, Y, Z, Obj.Sub_004CA428[3]));
 end;
 
 { $00656EFC }
@@ -11637,7 +11637,7 @@ var X,Y,Z:Single);
 stdcall;
 var
   Obj: TXGameObject;
-begin Obj := Sub_00705944.Sub_00706090(Handle);
+begin Obj := ScriptGO(Handle);
 if Obj<>nil then begin X := Obj.Sub_004CA218[0];
 Y := Obj.Sub_004CA218[1];
 Z := Obj.Sub_004CA218[2];
@@ -11649,7 +11649,7 @@ procedure GameObjectTryRootUseNoChildrenRecTransformationByHandle(gohnd:Integer)
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohnd);
+ Obj := ScriptGO(gohnd);
  if Obj<>nil then Obj.Sub_007CFDA0;
 end;
 
@@ -11659,7 +11659,7 @@ stdcall;
 var
   Obj: TXGameObject;
 begin Result := 0;
-Obj := Sub_00705944.Sub_00706090(Handle);
+Obj := ScriptGO(Handle);
 if Obj<>nil then Obj.Sub_007CFDE0(Result);
 end;
 
@@ -11669,7 +11669,7 @@ stdcall;
 var
   Obj: TXGameObject;
 begin Result := 0;
-Obj := Sub_00705944.Sub_00706090(Handle);
+Obj := ScriptGO(Handle);
 if Obj<>nil then Obj.Sub_007CFD08.Sub_007CFDE0(Result);
 end;
 
@@ -11692,7 +11692,7 @@ label
 var
   Value0: TXGameObject;
 begin
- Value0 := Sub_00705944.Sub_00706090(hnd);
+ Value0 := ScriptGO(hnd);
  if (Value0=nil) then goto Missing;
  Result := Value0.Field0418;
  goto Branch1;
@@ -11707,7 +11707,7 @@ procedure GameObjectResetProgressLastTimeByHandle(const Handle:Integer);
 stdcall;
 var
   Obj: TXGameObject;
-begin Obj := Sub_00705944.Sub_00706090(Handle);
+begin Obj := ScriptGO(Handle);
 if Obj<>nil then Obj.Field0418:=Sub_00705944.F4C.Cadencer.CurrentTime;
 end;
 
@@ -11717,7 +11717,7 @@ var
   GameObject: TXGameObject;
   pt: Pointer;
 begin
-  GameObject := Sub_00705944.Sub_00706090(Obj);
+  GameObject := ScriptGO(Obj);
   if GameObject <> nil then
   begin
     pt := Sub_00705944.Project.Cadencer.dep_0050B6D4;
@@ -11747,7 +11747,7 @@ procedure GameObjectChangeUniqIdByHandle(gohnd:Integer;newid:Integer);stdcall;
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohnd);
+ Obj := ScriptGO(gohnd);
  if Obj<>nil then TXSpacePartition(Sub_00705944.F4C.GetSpacePartition).Sub_00828694(Obj, newid);
 end;
 
@@ -11756,7 +11756,7 @@ function GetGameObjectCollisionMaskWidthByHandle(const Handle:Integer):Integer;
 stdcall;
 var
   Obj: TXGameObject;
-begin Obj := Sub_00705944.Sub_00706090(Handle);
+begin Obj := ScriptGO(Handle);
 if (Obj<>nil)and(Obj.CollisionData<>nil)and(Obj.CollisionData.FMask<>nil)then Result := Obj.CollisionData.FMask.FWidth else Result := 0;
 end;
 
@@ -11765,7 +11765,7 @@ function GetGameObjectCollisionMaskHeightByHandle(const Handle:Integer):Integer;
 stdcall;
 var
   Obj: TXGameObject;
-begin Obj := Sub_00705944.Sub_00706090(Handle);
+begin Obj := ScriptGO(Handle);
 if (Obj<>nil)and(Obj.CollisionData<>nil)and(Obj.CollisionData.FMask<>nil)then Result := Obj.CollisionData.FMask.FHeight else Result := 0;
 end;
 
@@ -11794,7 +11794,7 @@ function GetGameObjectCollisionMaskReflectByHandle(const Handle:Integer):Boolean
 stdcall;
 var
   Obj: TXGameObject;
-begin Obj := Sub_00705944.Sub_00706090(Handle);
+begin Obj := ScriptGO(Handle);
 if (Obj<>nil)and(Obj.CollisionData<>nil)and(Obj.CollisionData.FMask<>nil)then Result := Obj.CollisionData.FMask.FReflect else Result := False;
 end;
 
@@ -11804,7 +11804,7 @@ Value:Boolean);
 stdcall;
 var
   Obj: TXGameObject;
-begin Obj := Sub_00705944.Sub_00706090(Handle);
+begin Obj := ScriptGO(Handle);
 if (Obj<>nil)and(Obj.CollisionData<>nil)and(Obj.CollisionData.FMask<>nil)then Obj.CollisionData.FMask.FReflect:=Value;
 end;
 
@@ -11813,8 +11813,8 @@ function GetGameObjectTrackPointVisibleByHandle(gohnd:Integer):Boolean;stdcall;
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohnd);
- if Obj<>nil then Result := Obj.Field0495.F4 else Result := False;
+ Obj := ScriptGO(gohnd);
+ if Obj<>nil then Result := TXTrackPoint(Obj.FField0495).F4 else Result := False;
 end;
 
 { $006572C8 }
@@ -11822,22 +11822,22 @@ procedure SetGameObjectTrackPointVisibleByHandle(gohnd:Integer;val:Boolean);stdc
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohnd);
- if Obj<>nil then Obj.Field0495.F4:=val;
+ Obj := ScriptGO(gohnd);
+ if Obj<>nil then TXTrackPoint(Obj.FField0495).F4:=val;
 end;
 
 { $006572EC }
 function GetGameObjectMyTrackPointSkipPoints():Boolean;stdcall;
 begin
 
- if Sub_00705944.Sub_00705D48 then Result := Sub_00705944.Sub_00705D38.Field0495.F168 else Result := False;
+ if Sub_00705944.Sub_00705D48 then Result := TXTrackPoint(ScriptCurGO.FField0495).F168 else Result := False;
 end;
 
 { $00657314 }
 procedure SetGameObjectMyTrackPointSkipPoints(val:Boolean);stdcall;
 begin
 
- if Sub_00705944.Sub_00705D48 then Sub_00705944.Sub_00705D38.Field0495.F168:=val;
+ if Sub_00705944.Sub_00705D48 then TXTrackPoint(ScriptCurGO.FField0495).F168:=val;
 end;
 
 { $00657344 }
@@ -11845,8 +11845,8 @@ function GetGameObjectTrackPointSkipPointsByHandle(gohnd:Integer):Boolean;stdcal
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohnd);
- if Obj<>nil then Result := Obj.Field0495.F168 else Result := False;
+ Obj := ScriptGO(gohnd);
+ if Obj<>nil then Result := TXTrackPoint(Obj.FField0495).F168 else Result := False;
 end;
 
 { $0065736C }
@@ -11854,22 +11854,22 @@ procedure SetGameObjectTrackPointSkipPointsByHandle(gohnd:Integer;val:Boolean);s
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohnd);
- if Obj<>nil then Obj.Field0495.F168:=val;
+ Obj := ScriptGO(gohnd);
+ if Obj<>nil then TXTrackPoint(Obj.FField0495).F168:=val;
 end;
 
 { $00657394 }
 function GetGameObjectMyTrackPointSkipFactor():Single;stdcall;
 begin
 
- if Sub_00705944.Sub_00705D48 then Result := Sub_00705944.Sub_00705D38.Field0495.F16C else Result := 0.0;
+ if Sub_00705944.Sub_00705D48 then Result := TXTrackPoint(ScriptCurGO.FField0495).F16C else Result := 0.0;
 end;
 
 { $006573C8 }
 procedure SetGameObjectMyTrackPointSkipFactor(val:Single);stdcall;
 begin
 
- if Sub_00705944.Sub_00705D48 then Sub_00705944.Sub_00705D38.Field0495.F16C:=val;
+ if Sub_00705944.Sub_00705D48 then TXTrackPoint(ScriptCurGO.FField0495).F16C:=val;
 end;
 
 { $006573F8 }
@@ -11877,8 +11877,8 @@ function GetGameObjectTrackPointSkipFactorByHandle(gohnd:Integer):Single;stdcall
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohnd);
- if Obj<>nil then Result := Obj.Field0495.F16C else Result := 0.0;
+ Obj := ScriptGO(gohnd);
+ if Obj<>nil then Result := TXTrackPoint(Obj.FField0495).F16C else Result := 0.0;
 end;
 
 { $0065742C }
@@ -11886,22 +11886,22 @@ procedure SetGameObjectTrackPointSkipFactorByHandle(gohnd:Integer;val:Single);st
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohnd);
- if Obj<>nil then Obj.Field0495.F16C:=val;
+ Obj := ScriptGO(gohnd);
+ if Obj<>nil then TXTrackPoint(Obj.FField0495).F16C:=val;
 end;
 
 { $00657454 }
 function GetGameObjectMyTrackPointSkipEpsilon():Single;stdcall;
 begin
 
- if Sub_00705944.Sub_00705D48 then Result := Sub_00705944.Sub_00705D38.Field0495.F170 else Result := 0.0;
+ if Sub_00705944.Sub_00705D48 then Result := TXTrackPoint(ScriptCurGO.FField0495).F170 else Result := 0.0;
 end;
 
 { $00657488 }
 procedure SetGameObjectMyTrackPointSkipEpsilon(val:Single);stdcall;
 begin
 
- if Sub_00705944.Sub_00705D48 then Sub_00705944.Sub_00705D38.Field0495.F170:=val;
+ if Sub_00705944.Sub_00705D48 then TXTrackPoint(ScriptCurGO.FField0495).F170:=val;
 end;
 
 { $006574B8 }
@@ -11909,8 +11909,8 @@ function GetGameObjectTrackPointSkipEpsilonByHandle(gohnd:Integer):Single;stdcal
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohnd);
- if Obj<>nil then Result := Obj.Field0495.F170 else Result := 0.0;
+ Obj := ScriptGO(gohnd);
+ if Obj<>nil then Result := TXTrackPoint(Obj.FField0495).F170 else Result := 0.0;
 end;
 
 { $006574EC }
@@ -11918,22 +11918,22 @@ procedure SetGameObjectTrackPointSkipEpsilonByHandle(gohnd:Integer;val:Single);s
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohnd);
- if Obj<>nil then Obj.Field0495.F170:=val;
+ Obj := ScriptGO(gohnd);
+ if Obj<>nil then TXTrackPoint(Obj.FField0495).F170:=val;
 end;
 
 { $00657514 }
 function GetGameObjectMyTrackPointSkipQuadTree():Integer;stdcall;
 begin
 
- if Sub_00705944.Sub_00705D48 then Result := Sub_00705944.Sub_00705D38.Field0495.F174 else Result := 0;
+ if Sub_00705944.Sub_00705D48 then Result := TXTrackPoint(ScriptCurGO.FField0495).F174 else Result := 0;
 end;
 
 { $0065753C }
 procedure SetGameObjectMyTrackPointSkipQuadTree(val:Integer);stdcall;
 begin
 
- if Sub_00705944.Sub_00705D48 then Sub_00705944.Sub_00705D38.Field0495.F174:=val;
+ if Sub_00705944.Sub_00705D48 then TXTrackPoint(ScriptCurGO.FField0495).F174:=val;
 end;
 
 { $0065756C }
@@ -11941,8 +11941,8 @@ function GetGameObjectTrackPointSkipQuadTreeByHandle(gohnd:Integer):Integer;stdc
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohnd);
- if Obj<>nil then Result := Obj.Field0495.F174 else Result := 0;
+ Obj := ScriptGO(gohnd);
+ if Obj<>nil then Result := TXTrackPoint(Obj.FField0495).F174 else Result := 0;
 end;
 
 { $00657594 }
@@ -11950,8 +11950,8 @@ procedure SetGameObjectTrackPointSkipQuadTreeByHandle(gohnd:Integer;val:Integer)
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohnd);
- if Obj<>nil then Obj.Field0495.F174:=val;
+ Obj := ScriptGO(gohnd);
+ if Obj<>nil then TXTrackPoint(Obj.FField0495).F174:=val;
 end;
 
 { $006575BC }
@@ -12028,7 +12028,7 @@ function GetGameObjectTagFloatByHandle(gohnd:Integer):Single;stdcall;
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohnd);
+ Obj := ScriptGO(gohnd);
  if Obj<>nil then Result := Obj.TagFloat;
 end;
 
@@ -12037,7 +12037,7 @@ procedure SetGameObjectTagFloatByHandle(gohnd:Integer;val:Single);stdcall;
 var
   Obj: TXGameObject;
 begin
- Obj := Sub_00705944.Sub_00706090(gohnd);
+ Obj := ScriptGO(gohnd);
  if Obj<>nil then Obj.TagFloat:=val;
 end;
 
@@ -12049,7 +12049,7 @@ var
   Obj: TXGameObject;
   Matrix: TMatrix4;
   Euler: TAffineVector;
-begin Obj := Sub_00705944.Sub_00706090(Handle);
+begin Obj := ScriptGO(Handle);
 if Obj<>nil then begin Matrix := Obj.Sub_004CA134;
 Sub_004A5048(Matrix);
 Sub_004A70FC(Matrix, Euler, 0);
@@ -12064,7 +12064,7 @@ function GetGameObjectLibMaterialByHandle(const Handle:Integer):Integer;
 stdcall;
 var
   Obj: TXGameObject;
-begin Obj := Sub_00705944.Sub_00706090(Handle);
+begin Obj := ScriptGO(Handle);
 if Obj<>nil then Result := Integer(Obj.Sub_007CCF9C)else Result := 0;
 end;
 
@@ -12098,7 +12098,7 @@ procedure Sub_00657830(N: Integer; var W0C, W10, W14: Single; var B18: Boolean; 
 var
   U: TXGameObject;
 begin
-  U := Sub_00705944.Sub_00706090(N);
+  U := ScriptGO(N);
   if (U <> nil) and Sub_00846754(U.ObjectData, U.ObjectData.ScaleProperty) then
     begin
       W0C := U.ObjectData.ScaleProperty.DefaultScale;
@@ -12124,949 +12124,949 @@ end;
 { $0062BA2C }
 procedure RegisterObjectCore(Script: TDSUnit);
 begin
-  Script.AddFunction(' function GetGameObjectIsParent(const gohandle: Integer): Boolean', @GetGameObjectIsParent);
-  Script.AddFunction('procedure GameObjectMyResetDirUp', @GameObjectMyResetDirUp);
-  Script.AddFunction('procedure GameObjectResetDirUpByHandle(const gohandle: Integer)', @GameObjectResetDirUpByHandle);
-  Script.AddFunction(' function GetGameObjectChildStrExistsBaseNameByHandle(const gohandle: Integer; const csubbasename: String): Integer', @GetGameObjectChildStrExistsBaseNameByHandle);
-  Script.AddFunction(' function GetGameObjectMyChildStrExistsBaseName(const csubbasename: String): Integer', @GetGameObjectMyChildStrExistsBaseName);
-  Script.AddFunction('procedure GameObjectAnimationControllerStatesInclude(const gohandle, state: Integer)', @GameObjectAnimationControllerStatesInclude);
-  Script.AddFunction('procedure GameObjectAnimationControllerStatesExclude(const gohandle, state: Integer)', @GameObjectAnimationControllerStatesExclude);
-  Script.AddFunction(' function GameObjectAddNewChild(const gohandle: integer; const racename: string; const basename: string): Integer', @GameObjectAddNewChild);
-  Script.AddFunction(' function GameObjectCreateTLFAnimationChildrenBehaviour(const gohandle, gobehhandle, gotlfhandle: Integer): Integer', @GameObjectCreateTLFAnimationChildrenBehaviour);
-  Script.AddFunction(' function GetGameObjectCountInTLFAnimationChildrenBehaviour(const gohandle: Integer): Integer', @GetGameObjectCountInTLFAnimationChildrenBehaviour);
-  Script.AddFunction('procedure GameObjectDestroyTLFAnimationChildrenBehaviour(const gohandle: Integer)', @GameObjectDestroyTLFAnimationChildrenBehaviour);
-  Script.AddFunction(' function GameObjectCreateTLFAnimationBehaviour(const gohandle, gobehhandle, gotlfhandle: Integer): Integer', @GameObjectCreateTLFAnimationBehaviour);
-  Script.AddFunction('procedure SetGameObjectMatrixByHandle(const gohandle: integer; posx, posy, posz, dirx, diry, dirz, upx, upy, upz: Float)', @SetGameObjectMatrixByHandle);
-  Script.AddFunction('procedure SetGameObjectUseIdentityMatrix(const gohnd: Integer; const val: Boolean)', @SetGameObjectUseIdentityMatrix);
-  Script.AddFunction(' function GetGameObjectUseIdentityMatrix(const gohnd: Integer): Boolean', @GetGameObjectUseIdentityMatrix);
-  Script.AddFunction('procedure SetGameObjectUseNoChildrenRecTransformationChanged(const gohnd: Integer; const val: Boolean)', @SetGameObjectUseNoChildrenRecTransformationChanged);
-  Script.AddFunction(' function GetGameObjectUseNoChildrenRecTransformationChanged(const gohnd: Integer): Boolean', @GetGameObjectUseNoChildrenRecTransformationChanged);
-  Script.AddFunction(' function GetGameObjectCountInTLFAnimationBehaviour(const gohandle: Integer): Integer', @GetGameObjectCountInTLFAnimationBehaviour);
-  Script.AddFunction('procedure GameObjectDestroyTLFAnimationBehaviour(const gohandle: Integer)', @GameObjectDestroyTLFAnimationBehaviour);
-  Script.AddFunction('procedure GameObjectDestroyByHandle(const gohandle: Integer)', @GameObjectDestroyByHandle);
-  Script.AddFunction('procedure GameObjectRequestToDestroyByHandle(const gohnd: Integer)', @GameObjectRequestToDestroyByHandle);
-  Script.AddFunction(' function GameObjectGetUseableSeasonMaterialCount(const gohandle, season: Integer): Integer', @Sub_006538E8);
-  Script.AddFunction(' function GameObjectIsSeasonMaterialCompatible(const gohandle, season: Integer): Boolean', @Sub_00653990);
-  Script.AddFunction(' function GameObjectIsSeasonMaterialSame(const gohandle: Integer): Boolean', @Sub_00653ABC);
-  Script.AddFunction('procedure GameObjectRestartAutoChildrenProperty(const gohandle: Integer)', @GameObjectRestartAutoChildrenProperty);
-  Script.AddFunction(' function GetGameObjectsBetweenGroupHandle(const gohandle, targetgohandle: Integer): Integer', @GetGameObjectsBetweenGroupHandle);
-  Script.AddFunction(' function GameObjectCalcPathAdvByHandle(const gohandle: Integer; const endx, endz: Float; const usethread, useclear: Boolean; const curind, skipcount, maxwavedepth: Integer; const onthreadstate: String; const calcasap: Boolean): Integer', @Sub_00653D18);
-  Script.AddFunction(' function GameObjectCalcPathByHandle(const gohandle: Integer; const endx, endz: Float; usethread, useclear: Boolean): Integer', @Sub_00653DCC);
-  Script.AddFunction(' function GameObjectCalcPathExtByHandle(const gohandle: Integer; const startx, startz, endx, endz: Float; usethread, useclear: Boolean): Integer', @GameObjectCalcPathExtByHandle);
-  Script.AddFunction('procedure SetGameObjectTagPathDataThread(const gohandle, tag: Integer)', @SetGameObjectTagPathDataThread);
-  Script.AddFunction(' function GetGameObjectTagPathDataThread(const gohandle: Integer): Integer', @GetGameObjectTagPathDataThread);
-  Script.AddFunction(' function GetGameObjectDoProcessFriendsStateLogic0(const gohandle, ffov, fmycountcollidedobjects_greater, fhiscollidedtag_equal, fhiscollidedtag_gequal: Integer; fhisisendpointindex_equal: Boolean; fhisrelativequarter_notequal: Integer): Boolean', @GetGameObjectDoProcessFriendsStateLogic0);
-  Script.AddFunction('procedure GameObjectDoProcessFriendsStateLogic1(const gohandle, ffov, fcoltag_equal, fcountcolobjs_greater, fgroupstackindextoincval, fcoltagtoset: Integer; const fexecutestate: String; fhisrelquart_equal, fmyrelq_equal: Integer)', @Sub_0065405C);
-  Script.AddFunction('procedure GObjDoProcFrndsStLog2(const gohandle: Integer; ffov, fcoltag_equal: Integer; fisendpind_equal: Boolean; fcountcolobjs_greater, frelquart_notequal, fgrstackindtodecv, fcoltagtoset: Integer; fexecstendpind_true, fexecstendpind_false: String)', @Sub_006543D8);
-  Script.AddFunction(' function GetGameObjectDoProcessFriendsStateLogic3(const myhandle, gohandle: Integer; ffov, fcountcolobjs_greater: Integer; fisendpind_equal: Boolean; frelquart_notequal: Integer): Integer', @GetGameObjectDoProcessFriendsStateLogic3);
-  Script.AddFunction(' function GetGameObjectDoFindEnemyStateLogic0(const gohandle: Integer; fgameobjectstackindex, fgameobjectstackval_notequal, fgameobjectstackval_equal, fcstatestagstatemove_and, fcenummovewalk_lequal: Integer): Integer', @Sub_006547AC);
-  Script.AddFunction('procedure DoGameObjectProcLogic0AnimationReachedInf(const cenumactionfight, cenumactionresurrect: Integer; const continueteststate, dofightdefence2continuestate, resurrectstate: String)', @Sub_00654854);
-  Script.AddFunction('procedure DoGameObjectProcLogic0AnimationReachedInfArch(const cenumactionfight, cenumactionresurrect, cgostack_wpnstate: Integer; const continueteststate, dofightdefence2continuestate, resurrectstate, firecontinuestate: String)', @Sub_00654998);
-  Script.AddFunction('procedure DoGameObjectProcLogic0AnimationReachedCav(const cenumactionfight, cgostack_action, cenummovewalk, cenummoverun: Integer; const continueteststate, dofightdefence2continuestate, dospeedcontrolstate: String)', @Sub_00654B20);
-  Script.AddFunction('procedure DoGameObjectProcLogic0AnimationReachedCavArch(const cenumactionfight, cgostack_action, cgostack_wpnstate, cenummovewalk, cenummoverun: Integer; const continuetest, dofightdefence2continue, dospeedcontrol, firecontinue: String)', @Sub_00654C84);
-  Script.AddFunction(' function CreatePoolGameObjectHandle(const racename: String; const basename: String; positionx: Float; positiony: Float; positionz: Float): Integer', @CreatePoolGameObjectHandle);
-  Script.AddFunction('procedure FreeToPoolGameObjectHandle(gohandle: Integer)', @Sub_00654F24);
-  Script.AddFunction('procedure FreeToPoolGameObjectTimeoutHandle(gohandle: Integer; Timeout: Float)', @FreeToPoolGameObjectTimeoutHandle);
-  Script.AddFunction(' function GetGameObjectRaceTag(gohandle: Integer): Integer', @GetGameObjectRaceTag);
-  Script.AddFunction('procedure SetGameObjectBVTestEnabledByHandle(gohandle: Integer; val: Boolean)', @SetGameObjectBVTestEnabledByHandle);
-  Script.AddFunction(' function GetGameObjectBVTestEnabledByHandle(gohandle: Integer): Boolean', @GetGameObjectBVTestEnabledByHandle);
-  Script.AddFunction('procedure SetGameObjectBVTestShpereRadiusByHandle(gohandle: Integer; val: Float)', @SetGameObjectBVTestShpereRadiusByHandle);
-  Script.AddFunction(' function GetGameObjectBVTestShpereRadiusByHandle(gohandle: Integer): Float', @GetGameObjectBVTestShpereRadiusByHandle);
-  Script.AddFunction('procedure SetGameObjectCollisionPriorityByHandle(gohandle: Integer; aprior: Integer)', @SetGameObjectCollisionPriorityByHandle);
-  Script.AddFunction(' function GetGameObjectCollisionPriorityByHandle(gohandle: Integer): Integer', @GetGameObjectCollisionPriorityByHandle);
-  Script.AddFunction('procedure GameObjectMyTrackPointInsert(ind: Integer; x: Float; y: Float; z: Float)', @GameObjectMyTrackPointInsert);
-  Script.AddFunction('procedure GameObjectTrackPointInsertByHandle(gohandle: Integer; ind: Integer; x: Float; y: Float; z: Float)', @GameObjectTrackPointInsertByHandle);
-  Script.AddFunction('procedure GameObjectTrackPointSetByHandle(gohandle: Integer; ind: Integer; x: Float; y: Float; z: Float)', @GameObjectTrackPointSetByHandle);
-  Script.AddFunction('procedure GameObjectTrackPointDeleteByHandle(gohandle: Integer; ind: Integer)', @GameObjectTrackPointDeleteByHandle);
-  Script.AddFunction('procedure SetGameObjectMyRuleUnCollidedExecFr(cerq: Integer; fov: Float; bignoremovemode: Boolean)', @SetGameObjectMyRuleUnCollidedExecFr);
-  Script.AddFunction('procedure SetGameObjectMyRuleUnCollidedExecEn(cerq: Integer; fov: Float; bignoremovemode: Boolean)', @SetGameObjectMyRuleUnCollidedExecEn);
-  Script.AddFunction('procedure SetGameObjectMyRuleUnCollidedExecNl(cerq: Integer; fov: Float; bignoremovemode: Boolean)', @SetGameObjectMyRuleUnCollidedExecNl);
-  Script.AddFunction('procedure SetGameObjectRuleUnCollidedExecFrByHandle(gohandle: Integer; cerq: Integer; fov: Float; bignoremovemode: Boolean)', @SetGameObjectRuleUnCollidedExecFrByHandle);
-  Script.AddFunction('procedure SetGameObjectRuleUnCollidedExecEnByHandle(gohandle: Integer; cerq: Integer; fov: Float; bignoremovemode: Boolean)', @SetGameObjectRuleUnCollidedExecEnByHandle);
-  Script.AddFunction('procedure SetGameObjectRuleUnCollidedExecNlByHandle(gohandle: Integer; cerq: Integer; fov: Float; bignoremovemode: Boolean)', @SetGameObjectRuleUnCollidedExecNlByHandle);
-  Script.AddFunction(' function GameObjectCheckLine(gohandle: Integer; lsx, lsz, lex, lez: Float; var resx: Float; var resz: Float): Integer', @GameObjectCheckLine);
-  Script.AddFunction(' function GetWallCollidedCount(gohandle: Integer): Integer', @Sub_00655450);
-  Script.AddFunction(' function GetWallMaxCollidedCount(gohandle: Integer): Integer', @Sub_006554E4);
-  Script.AddFunction(' function OctreeRayCastIntersect(gohandle: Integer; rs_x, rs_y, rs_z: Float; dir_x, dir_y, dir_z: Float; var p_x, p_y, p_z: Float; var n_x, n_y, n_z: Float): Boolean', @Sub_006550B8);
-  Script.AddFunction(' function OctreeRayCastIntersectChildren(gohandle: Integer; rs_x, rs_y, rs_z: Float; dir_x, dir_y, dir_z: Float; var p_x, p_y, p_z: Float; var n_x, n_y, n_z: Float): Boolean', @Sub_00655150);
-  Script.AddFunction('procedure GameObjectResetFrameAnimationBlend(gohandle: Integer)', @GameObjectResetFrameAnimationBlend);
-  Script.AddFunction('procedure SetGameObjectOrientationByHandle(gohandle: Integer; up_x: Float; up_y: Float; up_z: Float; dir_x: Float; dir_y: Float; dir_z: Float)', @SetGameObjectOrientationByHandle);
-  Script.AddFunction('procedure GetGameObjectOrientationByHandle(gohandle: Integer; var up_x: Float; var up_y: Float; var up_z: Float; var dir_x: Float; var dir_y: Float; var dir_z: Float)', @GetGameObjectOrientationByHandle);
-  Script.AddFunction(' function GetGameObjectParentHandle(gohandle: Integer): Integer', @GetGameObjectParentHandle);
-  Script.AddFunction('procedure SetGameObjectColIntMaskOptionsByHandle(const gohandle: Integer; const optest, opwrite: Boolean)', @SetGameObjectColIntMaskOptionsByHandle);
-  Script.AddFunction('procedure SetGameObjectColIntMaskTestTypeOptionByHandle(const gohandle: Integer; const testtypeoption: String)', @SetGameObjectColIntMaskTestTypeOptionByHandle);
-  Script.AddFunction('procedure SetGameObjectColIntMaskTestPriorityOptionByHandle(const gohandle: Integer; const testpriorityoption: String)', @SetGameObjectColIntMaskTestPriorityOptionByHandle);
-  Script.AddFunction('procedure SetGameObjectVisualPropertiesByHandle(const gohandle: Integer; const newrace, newbase: String)', @Sub_00655694);
-  Script.AddFunction(' function GetGameObjectNearestToPlayerByHandle(const gohandle: Integer; toplayerhnd: Integer): Integer', @Sub_00655884);
-  Script.AddFunction(' function GetGameObjectExistPlayerInRadiusByHandle(const gohandle, toplayerhnd: Integer; const rad: Float): Boolean', @Sub_00655930);
-  Script.AddFunction('procedure GetGameObjectAxisAlignedDimensionsByHandle(const gohandle: Integer; var x, y, z: Float)', @GetGameObjectAxisAlignedDimensionsByHandle);
-  Script.AddFunction(' function GetGameObjectOnStateDestroyByHandle(const gohandle: Integer): String', @GetGameObjectOnStateDestroyByHandle);
-  Script.AddFunction('procedure SetGameObjectOnStateDestroyByHandle(const gohandle: Integer; const state: String)', @SetGameObjectOnStateDestroyByHandle);
-  Script.AddFunction('procedure SetGameObjectPlayerHandleByHandle(const gohandle, newplayerhandle: Integer)', @SetGameObjectPlayerHandleByHandle);
-  Script.AddFunction(' function GetGameObjectWantWallCellHandleByHandle(const gohandle: Integer): Integer', @GetGameObjectWantWallCellHandleByHandle);
-  Script.AddFunction(' function GetGameObjectWantWallHandleByHandle(const gohandle: Integer): Integer', @GetGameObjectWantWallHandleByHandle);
-  Script.AddFunction(' function GetGameObjectWallHandleByHandle(const wallhandle: Integer): Integer', @Sub_00655B5C);
-  Script.AddFunction(' function GetGameObjectActiveWallCellHandleByHandle(const gohandle: Integer): Integer', @GetGameObjectActiveWallCellHandleByHandle);
-  Script.AddFunction('procedure GameObjectDeleteWantWallCellByHandle(const gohandle: Integer)', @GameObjectDeleteWantWallCellByHandle);
-  Script.AddFunction(' function GameObjectCreateProgressStateMachineBehaviour(const gohandle: Integer; const filescript, statename: String; const static, enabled: Boolean; const interval: Integer): Integer', @GameObjectCreateProgressStateMachineBehaviour);
-  Script.AddFunction('procedure GameObjectDestroyProgressStateMachineBehaviour(const gohandle: Integer)', @GameObjectDestroyProgressStateMachineBehaviour);
-  Script.AddFunction(' function GetGameObjectBVRayCastIntersectEnabledByHandle(const gohandle: Integer): Boolean', @GetGameObjectBVRayCastIntersectEnabledByHandle);
-  Script.AddFunction('procedure SetGameObjectBVRayCastIntersectEnabledByHandle(const gohandle: Integer; const cenabled: Boolean)', @SetGameObjectBVRayCastIntersectEnabledByHandle);
-  Script.AddFunction(' function GetGameObjectBVUseTrackNodeByHandle(const gohandle: Integer): Boolean', @GetGameObjectBVUseTrackNodeByHandle);
-  Script.AddFunction('procedure SetGameObjectBVUseTrackNodeByHandle(const gohandle: Integer; const cbvusetracknode: Boolean)', @SetGameObjectBVUseTrackNodeByHandle);
-  Script.AddFunction(' function GetGameObjectIntervalFactorByHandle(const gohandle: Integer): Float', @GetGameObjectIntervalFactorByHandle);
-  Script.AddFunction('procedure SetGameObjectIntervalFactorByHandle(const gohandle: Integer; const intervalfactor: Float)', @SetGameObjectIntervalFactorByHandle);
-  Script.AddFunction(' function GetGameObjectTrackPointCorrectIntervalByHandle(const gohnd: Integer): Boolean', @GetGameObjectTrackPointCorrectIntervalByHandle);
-  Script.AddFunction('procedure SetGameObjectTrackPointCorrectIntervalByHandle(const gohnd: Integer; const val: Boolean)', @SetGameObjectTrackPointCorrectIntervalByHandle);
-  Script.AddFunction(' function GetGameObjectStartFrameByHandle(const gohandle: Integer): Integer', @GetGameObjectStartFrameByHandle);
-  Script.AddFunction('procedure SetGameObjectStartFrameByHandle(const gohandle, startframe: Integer)', @SetGameObjectStartFrameByHandle);
-  Script.AddFunction(' function GetGameObjectEndFrameByHandle(const gohandle: Integer): Integer', @GetGameObjectEndFrameByHandle);
-  Script.AddFunction('procedure SetGameObjectEndFrameByHandle(const gohandle, endframe: Integer)', @SetGameObjectEndFrameByHandle);
-  Script.AddFunction(' function GetGameObjectCurrentFrameBlendByHandle(const gohandle: Integer): Integer', @GetGameObjectCurrentFrameBlendByHandle);
-  Script.AddFunction('procedure SetGameObjectCurrentFrameBlendByHandle(const gohandle, currentframeblend: Integer)', @SetGameObjectCurrentFrameBlendByHandle);
-  Script.AddFunction(' function GetGameObjectMaxFrameBlendByHandle(const gohandle: Integer): Integer', @GetGameObjectMaxFrameBlendByHandle);
-  Script.AddFunction('procedure SetGameObjectMaxFrameBlendByHandle(const gohandle, maxframeblend: Integer)', @SetGameObjectMaxFrameBlendByHandle);
-  Script.AddFunction(' function GetGameObjectMinFrameBlendByHandle(const gohandle: Integer): Integer', @GetGameObjectMinFrameBlendByHandle);
-  Script.AddFunction('procedure SetGameObjectMinFrameBlendByHandle(const gohandle, minframeblend: Integer)', @SetGameObjectMinFrameBlendByHandle);
-  Script.AddFunction(' function GetGameObjectStartFrameBlendByHandle(const gohandle: Integer): Integer', @GetGameObjectStartFrameBlendByHandle);
-  Script.AddFunction('procedure SetGameObjectStartFrameBlendByHandle(const gohandle, startframeblend: Integer)', @SetGameObjectStartFrameBlendByHandle);
-  Script.AddFunction(' function GetGameObjectEndFrameBlendByHandle(const gohandle: Integer): Integer', @GetGameObjectEndFrameBlendByHandle);
-  Script.AddFunction('procedure SetGameObjectEndFrameBlendByHandle(const gohandle, endframeblend: Integer)', @SetGameObjectEndFrameBlendByHandle);
-  Script.AddFunction(' function GetGameObjectOrignIntervalByHandle(const gohandle: Integer): Integer', @GetGameObjectOrignIntervalByHandle);
-  Script.AddFunction('procedure SetGameObjectOrignIntervalByHandle(const gohandle, origninterval: Integer)', @SetGameObjectOrignIntervalByHandle);
-  Script.AddFunction('procedure SetGameObjectCurrentFrameDeltaByHandle(const gohandle: Integer; const delta: Float)', @SetGameObjectCurrentFrameDeltaByHandle);
-  Script.AddFunction(' function GetGameObjectFrameAnimationDataByHandle(const gohandle: Integer; const name: String; var startframe: Integer; var endframe: Integer): Boolean', @GetGameObjectFrameAnimationDataByHandle);
-  Script.AddFunction(' function GetGameObjectAnimationCycleCountFrameByHandle(const gohandle: Integer; const name: String): Integer', @GetGameObjectAnimationCycleCountFrameByHandle);
-  Script.AddFunction(' function GetGameObjectAnimationCycleLeftFrameByHandle(const gohandle: Integer): Integer', @Sub_006563E8);
-  Script.AddFunction('procedure GameObjectMySwitchToFrameAnimationBlend(const name: String; const randomframe, smooth: Boolean; const minframeblend, maxframeblend: Integer)', @GameObjectMySwitchToFrameAnimationBlend);
-  Script.AddFunction('procedure GameObjectSwitchToFrameAnimationBlendByHandle(const gohnd: Integer; const name: String; const randomframe, smooth: Boolean; const minframeblend, maxframeblend: Integer)', @GameObjectSwitchToFrameAnimationBlendByHandle);
-  Script.AddFunction('procedure GameObjectMySwitchToAnimationCyclesBlend(const name: String; const randomcycles, randomframe: Boolean; const minframeblend, maxframeblend: Integer)', @GameObjectMySwitchToAnimationCyclesBlend);
-  Script.AddFunction('procedure GameObjectSwitchToAnimationCyclesBlendByHandle(const gohnd: Integer; const name: String; const randomcycles, randomframe: Boolean; const minframeblend, maxframeblend: Integer)', @GameObjectSwitchToAnimationCyclesBlendByHandle);
-  Script.AddFunction('procedure GameObjectMySwitchToFBAnimationCyclesBlend(const name: String; const randomcycles, randomframe: Boolean; const minframeblend, maxframeblend: Integer)', @GameObjectMySwitchToFBAnimationCyclesBlend);
-  Script.AddFunction('procedure GameObjectSwitchToFBAnimationCyclesBlendByHandle(const gohnd: Integer; const name: String; const randomcycles, randomframe: Boolean; const minframeblend, maxframeblend: Integer)', @GameObjectSwitchToFBAnimationCyclesBlendByHandle);
-  Script.AddFunction('procedure GameObjectMySwitchToTreeAnimationCyclesBlend(const name: String; const randomcycles, randomframe, randomfbcycles, randomfbframe: Boolean; const minframeblend, maxframeblend: Integer)', @GameObjectMySwitchToTreeAnimationCyclesBlend);
-  Script.AddFunction('procedure GameObjectSwitchToTreeAnimationCyclesBlendByHandle(const gohnd: Integer; const name: String; const randomcycles, randomframe, randomfbcycles, randomfbframe: Boolean; const minframeblend, maxframeblend: Integer)', @GameObjectSwitchToTreeAnimationCyclesBlendByHandle);
-  Script.AddFunction('procedure GameObjectMySwitchToAnimationCyclesBlendDefault(const name: String; const minframeblend, maxframeblend: Integer)', @GameObjectMySwitchToAnimationCyclesBlendDefault);
-  Script.AddFunction('procedure GameObjectSwitchToAnimationCyclesBlendDefaultByHandle(const gohnd: Integer; const name: String; const minframeblend, maxframeblend: Integer)', @GameObjectSwitchToAnimationCyclesBlendDefaultByHandle);
-  Script.AddFunction('procedure GameObjectMySwitchToFBAnimationCyclesBlendDefault(const name: String; const minframeblend, maxframeblend: Integer)', @GameObjectMySwitchToFBAnimationCyclesBlendDefault);
-  Script.AddFunction('procedure GameObjectSwitchToFBAnimationCyclesBlendDefaultByHandle(const gohnd: Integer; const name: String; const minframeblend, maxframeblend: Integer)', @GameObjectSwitchToFBAnimationCyclesBlendDefaultByHandle);
-  Script.AddFunction('procedure GameObjectMySwitchToTreeAnimationCyclesBlendDefault(const name: String; const minframeblend, maxframeblend: Integer)', @GameObjectMySwitchToTreeAnimationCyclesBlendDefault);
-  Script.AddFunction('procedure GameObjectSwitchToTreeAnimationCyclesBlendDefaultByHandle(const gohnd: Integer; const name: String; const minframeblend, maxframeblend: Integer)', @GameObjectSwitchToTreeAnimationCyclesBlendDefaultByHandle);
-  Script.AddFunction(' function GetGameObjectDeferredFrameBlendByHandle(const gohandle: Integer): Boolean', @GetGameObjectDeferredFrameBlendByHandle);
-  Script.AddFunction('procedure SetGameObjectDeferredFrameBlendByHandle(const gohandle: Integer; const def: Boolean)', @SetGameObjectDeferredFrameBlendByHandle);
-  Script.AddFunction('procedure GetGameObjectDeferredFramesByHandle(const gohandle: Integer; var defcurrentframe: Integer; var defstartframe: Integer; var defendframe: Integer)', @GetGameObjectDeferredFramesByHandle);
-  Script.AddFunction('procedure SetGameObjectDeferredFramesByHandle(const gohandle: Integer; const defcurrentframe, defstartframe, defendframe: Integer)', @SetGameObjectDeferredFramesByHandle);
-  Script.AddFunction(' function GameObjectGetOrCreateEffectFXSourceByHandle(const gohnd: Integer; const sourcename, key: String): Integer', @GameObjectGetOrCreateEffectFXSourceByHandle);
-  Script.AddFunction(' function GameObjectGetOrCreateEffectFXManagerByHandle(const gohnd: Integer; const managername, key: String): Integer', @GameObjectGetOrCreateEffectFXManagerByHandle);
-  Script.AddFunction(' function GameObjectThorFXTargetByHandle(const gohnd: Integer; const managername, key: String; const x, y, z: Float): Integer', @GameObjectThorFXTargetByHandle);
-  Script.AddFunction(' function GameObjectThorFXGlowSizeByHandle(const gohnd: Integer; const managername, key: String; const glowsize: Float): Integer', @GameObjectThorFXGlowSizeByHandle);
-  Script.AddFunction(' function GameObjectThorFXVibrate(const gohnd: Integer; const managername, key: String; const vibrate: Float): Integer', @GameObjectThorFXVibrate);
-  Script.AddFunction(' function GameObjectThorFXInnerColor(const gohnd: Integer; const managername, key: String; const r, g, b, a: Float): Integer', @GameObjectThorFXInnerColor);
-  Script.AddFunction(' function GameObjectThorFXOuterColor(const gohnd: Integer; const managername, key: String; const r, g, b, a: Float): Integer', @GameObjectThorFXOuterColor);
-  Script.AddFunction(' function GameObjectThorFXCoreColor(const gohnd: Integer; const managername, key: String; const r, g, b, a: Float): Integer', @GameObjectThorFXCoreColor);
-  Script.AddFunction(' function GameObjectThorFXCore(const gohnd: Integer; const managername, key: String; const core: Boolean): Integer', @GameObjectThorFXCore);
-  Script.AddFunction(' function GameObjectThorFXGlow(const gohnd: Integer; const managername, key: String; const glow: Boolean): Integer', @GameObjectThorFXGlow);
-  Script.AddFunction(' function GameObjectThorFXWildness(const gohnd: Integer; const managername, key: String; const wildness: Float): Integer', @GameObjectThorFXWildness);
-  Script.AddFunction(' function GameObjectThorFXZWrite(const gohnd: Integer; const managername, key: String; const zwrite: Boolean): Integer', @GameObjectThorFXZWrite);
-  Script.AddFunction(' function GameObjectThorFXZTest(const gohnd: Integer; const managername, key: String; const ztest: Boolean): Integer', @GameObjectThorFXZTest);
-  Script.AddFunction(' function GameObjectThorFXOnCalcPointState(const gohnd: Integer; const managername, key: String; const oncalcpointstate: String): Integer', @GameObjectThorFXOnCalcPointState);
-  Script.AddFunction(' function GameObjectThorFXCoreBlendingMode(const gohnd: Integer; const managername, key: String; const coreblendingmode: String): Integer', @GameObjectThorFXCoreBlendingMode);
-  Script.AddFunction(' function GameObjectThorFXGlowBlendingMode(const gohnd: Integer; const managername, key: String; const glowblendingmode: String): Integer', @GameObjectThorFXGlowBlendingMode);
-  Script.AddFunction(' function GetGameObjectRayCastIntersectEnabledByHandle(const gohnd: Integer): Boolean', @GetGameObjectRayCastIntersectEnabledByHandle);
-  Script.AddFunction('procedure SetGameObjectRayCastIntersectEnabledByHandle(const gohnd: Integer; val: Boolean)', @SetGameObjectRayCastIntersectEnabledByHandle);
-  Script.AddFunction(' function GetGameObjectBoundingModeByHandle(const gohnd: Integer): Integer', @GetGameObjectBoundingModeByHandle);
-  Script.AddFunction('procedure SetGameObjectBoundingModeByHandle(const gohnd: Integer; val: Integer)', @SetGameObjectBoundingModeByHandle);
-  Script.AddFunction(' function GetGameObjectBoundingDataByHandle(const gohnd: Integer): Integer', @GetGameObjectBoundingDataByHandle);
-  Script.AddFunction('procedure SetGameObjectBoundingDataByHandle(const gohnd: Integer; val: Integer)', @SetGameObjectBoundingDataByHandle);
-  Script.AddFunction(' function GetGameObjectBoundingSpaceByHandle(const gohnd: Integer): Integer', @GetGameObjectBoundingSpaceByHandle);
-  Script.AddFunction('procedure SetGameObjectBoundingSpaceByHandle(const gohnd: Integer; val: Integer)', @SetGameObjectBoundingSpaceByHandle);
-  Script.AddFunction('procedure GetGameObjectCustomBoundingAABBByHandle(const gohnd: Integer; var minx: Float; var miny: Float; var minz: Float; var maxx: Float; var maxy: Float; var maxz: Float)', @GetGameObjectCustomBoundingAABBByHandle);
-  Script.AddFunction('procedure SetGameObjectCustomBoundingAABBByHandle(const gohnd: Integer; const minx, miny, minz, maxx, maxy, maxz: Float)', @SetGameObjectCustomBoundingAABBByHandle);
-  Script.AddFunction(' function GetGameObjectRayCastAABBByHandle(const gohnd: Integer; x1, y1, z1, x2, y2, z2: Float): Boolean', @GetGameObjectRayCastAABBByHandle);
-  Script.AddFunction(' function GetGameObjectRayCastCustAABBByHandle(const hnd: Integer; x1, y1, z1, x2, y2, z2, minx, miny, minz, maxx, maxy, maxz: Float): Boolean', @GetGameObjectRayCastCustAABBByHandle);
-  Script.AddFunction(' function GetGameObjectCustomBoundingSphereByHandle(const gohnd: Integer): Float', @GetGameObjectCustomBoundingSphereByHandle);
-  Script.AddFunction('procedure SetGameObjectCustomBoundingSphereByHandle(const gohnd: Integer; val: Float)', @SetGameObjectCustomBoundingSphereByHandle);
-  Script.AddFunction(' function GetGameObjectUseCustAABBinSPByHandle(const gohnd: Integer): Boolean', @GetGameObjectUseCustAABBinSPByHandle);
-  Script.AddFunction('procedure SetGameObjectUseCustAABBinSPByHandle(const gohnd: Integer; val: Boolean)', @SetGameObjectUseCustAABBinSPByHandle);
-  Script.AddFunction(' function GetGameObjectUseCameraCollisionByHandle(const gohnd: Integer): Boolean', @GetGameObjectUseCameraCollisionByHandle);
-  Script.AddFunction('procedure SetGameObjectUseCameraCollisionByHandle(const gohnd: Integer; val: Boolean)', @SetGameObjectUseCameraCollisionByHandle);
-  Script.AddFunction(' function GetGameObjectUseNoSPCullByHandle(const gohnd: Integer): Boolean', @GetGameObjectUseNoSPCullByHandle);
-  Script.AddFunction('procedure SetGameObjectUseNoSPCullByHandle(const gohnd: Integer; val: Boolean)', @SetGameObjectUseNoSPCullByHandle);
-  Script.AddFunction(' function GetGameObjectUseCustTransformedByHandle(const gohnd: Integer): Boolean', @GetGameObjectUseCustTransformedByHandle);
-  Script.AddFunction('procedure SetGameObjectUseCustTransformedByHandle(const gohnd: Integer; val: Boolean)', @SetGameObjectUseCustTransformedByHandle);
-  Script.AddFunction(' function GetGameObjectUncollideDeltaByHandle(const gohnd: Integer): Float', @GetGameObjectUncollideDeltaByHandle);
-  Script.AddFunction('procedure SetGameObjectUncollideDeltaByHandle(const gohnd: Integer; val: Float)', @SetGameObjectUncollideDeltaByHandle);
-  Script.AddFunction(' function GetGameObjectRayCastUsingTLFByHandle(const gohnd: Integer): Boolean', @GetGameObjectRayCastUsingTLFByHandle);
-  Script.AddFunction('procedure SetGameObjectRayCastUsingTLFByHandle(const gohnd: Integer; val: Boolean)', @SetGameObjectRayCastUsingTLFByHandle);
-  Script.AddFunction(' function GetGameObjectRayCastNotifyStateByHandle(const gohnd: Integer): String', @GetGameObjectRayCastNotifyStateByHandle);
-  Script.AddFunction('procedure SetGameObjectRayCastNotifyStateByHandle(const gohnd: Integer; val: String)', @SetGameObjectRayCastNotifyStateByHandle);
-  Script.AddFunction(' function GetGameObjectCIMaxDistKoefByHandle(const gohnd: Integer): Float', @GetGameObjectCIMaxDistKoefByHandle);
-  Script.AddFunction('procedure SetGameObjectCIMaxDistKoefByHandle(const gohnd: Integer; val: Float)', @SetGameObjectCIMaxDistKoefByHandle);
-  Script.AddFunction(' function GetGameObjectCIDeltaStepByHandle(const gohnd: Integer): Float', @GetGameObjectCIDeltaStepByHandle);
-  Script.AddFunction('procedure SetGameObjectCIDeltaStepByHandle(const gohnd: Integer; val: Float)', @SetGameObjectCIDeltaStepByHandle);
-  Script.AddFunction(' function GetGameObjectCIRotationSpeedByHandle(const gohnd: Integer): Float', @GetGameObjectCIRotationSpeedByHandle);
-  Script.AddFunction('procedure SetGameObjectCIRotationSpeedByHandle(const gohnd: Integer; val: Float)', @SetGameObjectCIRotationSpeedByHandle);
-  Script.AddFunction(' function GetGameObjectCIStuckAngleByHandle(const gohnd: Integer): Float', @GetGameObjectCIStuckAngleByHandle);
-  Script.AddFunction('procedure SetGameObjectCIStuckAngleByHandle(const gohnd: Integer; val: Float)', @SetGameObjectCIStuckAngleByHandle);
-  Script.AddFunction(' function GetGameObjectCIEpsilonAngleByHandle(const gohnd: Integer): Float', @GetGameObjectCIEpsilonAngleByHandle);
-  Script.AddFunction('procedure SetGameObjectCIEpsilonAngleByHandle(const gohnd: Integer; val: Float)', @SetGameObjectCIEpsilonAngleByHandle);
-  Script.AddFunction(' function GetGameObjectCIEpsilonShiftByHandle(const gohnd: Integer): Float', @GetGameObjectCIEpsilonShiftByHandle);
-  Script.AddFunction('procedure SetGameObjectCIEpsilonShiftByHandle(const gohnd: Integer; val: Float)', @SetGameObjectCIEpsilonShiftByHandle);
-  Script.AddFunction(' function GetGameObjectCIEpsilonMoveByHandle(const gohnd: Integer): Float', @GetGameObjectCIEpsilonMoveByHandle);
-  Script.AddFunction('procedure SetGameObjectCIEpsilonMoveByHandle(const gohnd: Integer; val: Float)', @SetGameObjectCIEpsilonMoveByHandle);
-  Script.AddFunction(' function GetGameObjectCIDistExtPointEpsilonByHandle(const gohnd: Integer): Float', @GetGameObjectCIDistExtPointEpsilonByHandle);
-  Script.AddFunction('procedure SetGameObjectCIDistExtPointEpsilonByHandle(const gohnd: Integer; val: Float)', @SetGameObjectCIDistExtPointEpsilonByHandle);
-  Script.AddFunction('procedure SetGameObjectAnimationCyclesListByHandle(const gohnd: Integer; const animcycleslibname: String)', @Sub_00656C80);
-  Script.AddFunction(' function GetGameObjectAnimationCyclesListByHandle(const gohnd: Integer): String', @GetGameObjectAnimationCyclesListByHandle);
-  Script.AddFunction(' function GetGameObjectDecalHandleByHandle(const gohnd: Integer): Integer', @GetGameObjectDecalHandleByHandle);
-  Script.AddFunction('procedure SetGameObjectDecalHandleByHandle(const gohnd, dechnd: Integer)', @SetGameObjectDecalHandleByHandle);
-  Script.AddFunction('procedure GameObjectDestroyDecalByHandle(const gohnd: Integer)', @GameObjectDestroyDecalByHandle);
-  Script.AddFunction('procedure GameObjectDeattachDecalByHandle(const gohnd: Integer)', @GameObjectDeattachDecalByHandle);
-  Script.AddFunction('procedure GetGameObjectAbsolutePositionByHandle(const gohnd: Integer; var x: Float; var y: Float; var z: Float)', @GetGameObjectAbsolutePositionByHandle);
-  Script.AddFunction('procedure SetGameObjectAbsolutePositionByHandle(const gohnd: Integer; const x, y, z: Float)', @SetGameObjectAbsolutePositionByHandle);
-  Script.AddFunction('procedure GetGameObjectAbsoluteScaleByHandle(const gohnd: Integer; var x: Float; var y: Float; var z: Float)', @GetGameObjectAbsoluteScaleByHandle);
-  Script.AddFunction('procedure GameObjectTryRootUseNoChildrenRecTransformationByHandle(const gohnd: Integer)', @GameObjectTryRootUseNoChildrenRecTransformationByHandle);
-  Script.AddFunction(' function GameObjectSetupIdentityRecTransformationByHandle(const gohnd: Integer): Integer', @GameObjectSetupIdentityRecTransformationByHandle);
-  Script.AddFunction(' function GameObjectRootSetupIdentityRecTransformationByHandle(const gohnd: Integer): Integer', @GameObjectRootSetupIdentityRecTransformationByHandle);
-  Script.AddFunction(' function GetGameObjectD2ToCamByHandle(const hnd: Integer): Float', @GetGameObjectD2ToCamByHandle);
-  Script.AddFunction(' function GetGameObjectProgressLastTimeByHandle(const hnd: Integer): Float', @GetGameObjectProgressLastTimeByHandle);
-  Script.AddFunction('procedure GameObjectResetProgressLastTimeByHandle(const gohnd: Integer)', @GameObjectResetProgressLastTimeByHandle);
-  Script.AddFunction('procedure GameObjectDoProgressByHandle(const gohnd: Integer)', @ScriptObjectProgress);
-  Script.AddFunction('procedure GameObjectDoProgressDeltaByHandle(const gohnd: Integer; delta: Float)', @ScriptObjectProgressDelta);
-  Script.AddFunction('procedure GameObjectChangeUniqIdByHandle(const gohnd, newid: Integer)', @GameObjectChangeUniqIdByHandle);
-  Script.AddFunction(' function GetGameObjectCollisionMaskWidthByHandle(const gohnd: Integer): Integer', @GetGameObjectCollisionMaskWidthByHandle);
-  Script.AddFunction(' function GetGameObjectCollisionMaskHeightByHandle(const gohnd: Integer): Integer', @GetGameObjectCollisionMaskHeightByHandle);
-  Script.AddFunction(' function GetGameObjectCollisionMaskValueByHandle(const gohnd, row, col: Integer): Boolean', @GetGameObjectCollisionMaskValueByHandle);
-  Script.AddFunction(' function GetGameObjectCollisionMaskReflectByHandle(const gohnd: Integer): Boolean', @GetGameObjectCollisionMaskReflectByHandle);
-  Script.AddFunction('procedure SetGameObjectCollisionMaskReflectByHandle(const gohnd: Integer; val: Boolean)', @SetGameObjectCollisionMaskReflectByHandle);
-  Script.AddFunction(' function GetGameObjectTrackPointVisibleByHandle(const gohnd: Integer): Boolean', @GetGameObjectTrackPointVisibleByHandle);
-  Script.AddFunction('procedure SetGameObjectTrackPointVisibleByHandle(const gohnd: Integer; const val: Boolean)', @SetGameObjectTrackPointVisibleByHandle);
-  Script.AddFunction(' function GetGameObjectMyTrackPointSkipPoints: Boolean', @GetGameObjectMyTrackPointSkipPoints);
-  Script.AddFunction('procedure SetGameObjectMyTrackPointSkipPoints(const val: Boolean)', @SetGameObjectMyTrackPointSkipPoints);
-  Script.AddFunction(' function GetGameObjectTrackPointSkipPointsByHandle(const gohnd: Integer): Boolean', @GetGameObjectTrackPointSkipPointsByHandle);
-  Script.AddFunction('procedure SetGameObjectTrackPointSkipPointsByHandle(const gohnd: Integer; const val: Boolean)', @SetGameObjectTrackPointSkipPointsByHandle);
-  Script.AddFunction(' function GetGameObjectMyTrackPointSkipFactor: Float', @GetGameObjectMyTrackPointSkipFactor);
-  Script.AddFunction('procedure SetGameObjectMyTrackPointSkipFactor(const val: Float)', @SetGameObjectMyTrackPointSkipFactor);
-  Script.AddFunction(' function GetGameObjectTrackPointSkipFactorByHandle(const gohnd: Integer): Float', @GetGameObjectTrackPointSkipFactorByHandle);
-  Script.AddFunction('procedure SetGameObjectTrackPointSkipFactorByHandle(const gohnd: Integer; const val: Float)', @SetGameObjectTrackPointSkipFactorByHandle);
-  Script.AddFunction(' function GetGameObjectMyTrackPointSkipEpsilon: Float', @GetGameObjectMyTrackPointSkipEpsilon);
-  Script.AddFunction('procedure SetGameObjectMyTrackPointSkipEpsilon(const val: Float)', @SetGameObjectMyTrackPointSkipEpsilon);
-  Script.AddFunction(' function GetGameObjectTrackPointSkipEpsilonByHandle(const gohnd: Integer): Float', @GetGameObjectTrackPointSkipEpsilonByHandle);
-  Script.AddFunction('procedure SetGameObjectTrackPointSkipEpsilonByHandle(const gohnd: Integer; const val: Float)', @SetGameObjectTrackPointSkipEpsilonByHandle);
-  Script.AddFunction(' function GetGameObjectMyTrackPointSkipQuadTree: Integer', @GetGameObjectMyTrackPointSkipQuadTree);
-  Script.AddFunction('procedure SetGameObjectMyTrackPointSkipQuadTree(const val: Integer)', @SetGameObjectMyTrackPointSkipQuadTree);
-  Script.AddFunction(' function GetGameObjectTrackPointSkipQuadTreeByHandle(const gohnd: Integer): Integer', @GetGameObjectTrackPointSkipQuadTreeByHandle);
-  Script.AddFunction('procedure SetGameObjectTrackPointSkipQuadTreeByHandle(const gohnd: Integer; const val: Integer)', @SetGameObjectTrackPointSkipQuadTreeByHandle);
-  Script.AddFunction(' function GetGameObjectTrackPointTagByIndexByHandle(const gohnd, index: Integer): Byte', @GetGameObjectTrackPointTagByIndexByHandle);
-  Script.AddFunction('procedure SetGameObjectTrackPointTagByIndexByHandle(const gohnd, index: Integer; const val: Byte)', @SetGameObjectTrackPointTagByIndexByHandle);
-  Script.AddFunction(' function GetTrackPointAddTraceDist: Float', @GetTrackPointAddTraceDist);
-  Script.AddFunction('procedure SetTrackPointAddTraceDist(dist: Float)', @SetTrackPointAddTraceDist);
-  Script.AddFunction('procedure SetGameObjectRotationDampingByHandle(hnd: Integer; constant, linear, quadratic: Float)', @SetGameObjectRotationDampingByHandle);
-  Script.AddFunction('procedure SetGameObjectTranslationDampingByHandle(hnd: Integer; constant, linear, quadratic: Float)', @SetGameObjectTranslationDampingByHandle);
-  Script.AddFunction('procedure SetGameObjectTurnSpeedByHandle(hnd: Integer; speed: Float)', @SetGameObjectTurnSpeedByHandle);
-  Script.AddFunction(' function GetGameObjectTagFloatByHandle(const gohnd: Integer): Float', @GetGameObjectTagFloatByHandle);
-  Script.AddFunction('procedure SetGameObjectTagFloatByHandle(const gohnd: Integer; const val: Float)', @SetGameObjectTagFloatByHandle);
-  Script.AddFunction('procedure GetGameObjectEulerFromMatrixByHandle(const gohnd: Integer; var turn, pitch, roll: Float)', @GetGameObjectEulerFromMatrixByHandle);
-  Script.AddFunction(' function GetGameObjectLibMaterialByHandle(const gohnd: Integer): Integer', @GetGameObjectLibMaterialByHandle);
-  Script.AddFunction(' function GetLibMaterialShaderTexExCount(const mathnd: Integer): Integer', @Sub_006577D4);
-  Script.AddFunction(' function GetLibMaterialTextureFormat(const mathnd: Integer): Integer', @GetLibMaterialTextureFormat);
+  Script.Sub_0051A78C(' function GetGameObjectIsParent(const gohandle: Integer): Boolean', @GetGameObjectIsParent);
+  Script.Sub_0051A78C('procedure GameObjectMyResetDirUp', @GameObjectMyResetDirUp);
+  Script.Sub_0051A78C('procedure GameObjectResetDirUpByHandle(const gohandle: Integer)', @GameObjectResetDirUpByHandle);
+  Script.Sub_0051A78C(' function GetGameObjectChildStrExistsBaseNameByHandle(const gohandle: Integer; const csubbasename: String): Integer', @GetGameObjectChildStrExistsBaseNameByHandle);
+  Script.Sub_0051A78C(' function GetGameObjectMyChildStrExistsBaseName(const csubbasename: String): Integer', @GetGameObjectMyChildStrExistsBaseName);
+  Script.Sub_0051A78C('procedure GameObjectAnimationControllerStatesInclude(const gohandle, state: Integer)', @GameObjectAnimationControllerStatesInclude);
+  Script.Sub_0051A78C('procedure GameObjectAnimationControllerStatesExclude(const gohandle, state: Integer)', @GameObjectAnimationControllerStatesExclude);
+  Script.Sub_0051A78C(' function GameObjectAddNewChild(const gohandle: integer; const racename: string; const basename: string): Integer', @GameObjectAddNewChild);
+  Script.Sub_0051A78C(' function GameObjectCreateTLFAnimationChildrenBehaviour(const gohandle, gobehhandle, gotlfhandle: Integer): Integer', @GameObjectCreateTLFAnimationChildrenBehaviour);
+  Script.Sub_0051A78C(' function GetGameObjectCountInTLFAnimationChildrenBehaviour(const gohandle: Integer): Integer', @GetGameObjectCountInTLFAnimationChildrenBehaviour);
+  Script.Sub_0051A78C('procedure GameObjectDestroyTLFAnimationChildrenBehaviour(const gohandle: Integer)', @GameObjectDestroyTLFAnimationChildrenBehaviour);
+  Script.Sub_0051A78C(' function GameObjectCreateTLFAnimationBehaviour(const gohandle, gobehhandle, gotlfhandle: Integer): Integer', @GameObjectCreateTLFAnimationBehaviour);
+  Script.Sub_0051A78C('procedure SetGameObjectMatrixByHandle(const gohandle: integer; posx, posy, posz, dirx, diry, dirz, upx, upy, upz: Float)', @SetGameObjectMatrixByHandle);
+  Script.Sub_0051A78C('procedure SetGameObjectUseIdentityMatrix(const gohnd: Integer; const val: Boolean)', @SetGameObjectUseIdentityMatrix);
+  Script.Sub_0051A78C(' function GetGameObjectUseIdentityMatrix(const gohnd: Integer): Boolean', @GetGameObjectUseIdentityMatrix);
+  Script.Sub_0051A78C('procedure SetGameObjectUseNoChildrenRecTransformationChanged(const gohnd: Integer; const val: Boolean)', @SetGameObjectUseNoChildrenRecTransformationChanged);
+  Script.Sub_0051A78C(' function GetGameObjectUseNoChildrenRecTransformationChanged(const gohnd: Integer): Boolean', @GetGameObjectUseNoChildrenRecTransformationChanged);
+  Script.Sub_0051A78C(' function GetGameObjectCountInTLFAnimationBehaviour(const gohandle: Integer): Integer', @GetGameObjectCountInTLFAnimationBehaviour);
+  Script.Sub_0051A78C('procedure GameObjectDestroyTLFAnimationBehaviour(const gohandle: Integer)', @GameObjectDestroyTLFAnimationBehaviour);
+  Script.Sub_0051A78C('procedure GameObjectDestroyByHandle(const gohandle: Integer)', @GameObjectDestroyByHandle);
+  Script.Sub_0051A78C('procedure GameObjectRequestToDestroyByHandle(const gohnd: Integer)', @GameObjectRequestToDestroyByHandle);
+  Script.Sub_0051A78C(' function GameObjectGetUseableSeasonMaterialCount(const gohandle, season: Integer): Integer', @Sub_006538E8);
+  Script.Sub_0051A78C(' function GameObjectIsSeasonMaterialCompatible(const gohandle, season: Integer): Boolean', @Sub_00653990);
+  Script.Sub_0051A78C(' function GameObjectIsSeasonMaterialSame(const gohandle: Integer): Boolean', @Sub_00653ABC);
+  Script.Sub_0051A78C('procedure GameObjectRestartAutoChildrenProperty(const gohandle: Integer)', @GameObjectRestartAutoChildrenProperty);
+  Script.Sub_0051A78C(' function GetGameObjectsBetweenGroupHandle(const gohandle, targetgohandle: Integer): Integer', @GetGameObjectsBetweenGroupHandle);
+  Script.Sub_0051A78C(' function GameObjectCalcPathAdvByHandle(const gohandle: Integer; const endx, endz: Float; const usethread, useclear: Boolean; const curind, skipcount, maxwavedepth: Integer; const onthreadstate: String; const calcasap: Boolean): Integer', @Sub_00653D18);
+  Script.Sub_0051A78C(' function GameObjectCalcPathByHandle(const gohandle: Integer; const endx, endz: Float; usethread, useclear: Boolean): Integer', @Sub_00653DCC);
+  Script.Sub_0051A78C(' function GameObjectCalcPathExtByHandle(const gohandle: Integer; const startx, startz, endx, endz: Float; usethread, useclear: Boolean): Integer', @GameObjectCalcPathExtByHandle);
+  Script.Sub_0051A78C('procedure SetGameObjectTagPathDataThread(const gohandle, tag: Integer)', @SetGameObjectTagPathDataThread);
+  Script.Sub_0051A78C(' function GetGameObjectTagPathDataThread(const gohandle: Integer): Integer', @GetGameObjectTagPathDataThread);
+  Script.Sub_0051A78C(' function GetGameObjectDoProcessFriendsStateLogic0(const gohandle, ffov, fmycountcollidedobjects_greater, fhiscollidedtag_equal, fhiscollidedtag_gequal: Integer; fhisisendpointindex_equal: Boolean; fhisrelativequarter_notequal: Integer): Boolean', @GetGameObjectDoProcessFriendsStateLogic0);
+  Script.Sub_0051A78C('procedure GameObjectDoProcessFriendsStateLogic1(const gohandle, ffov, fcoltag_equal, fcountcolobjs_greater, fgroupstackindextoincval, fcoltagtoset: Integer; const fexecutestate: String; fhisrelquart_equal, fmyrelq_equal: Integer)', @Sub_0065405C);
+  Script.Sub_0051A78C('procedure GObjDoProcFrndsStLog2(const gohandle: Integer; ffov, fcoltag_equal: Integer; fisendpind_equal: Boolean; fcountcolobjs_greater, frelquart_notequal, fgrstackindtodecv, fcoltagtoset: Integer; fexecstendpind_true, fexecstendpind_false: String)', @Sub_006543D8);
+  Script.Sub_0051A78C(' function GetGameObjectDoProcessFriendsStateLogic3(const myhandle, gohandle: Integer; ffov, fcountcolobjs_greater: Integer; fisendpind_equal: Boolean; frelquart_notequal: Integer): Integer', @GetGameObjectDoProcessFriendsStateLogic3);
+  Script.Sub_0051A78C(' function GetGameObjectDoFindEnemyStateLogic0(const gohandle: Integer; fgameobjectstackindex, fgameobjectstackval_notequal, fgameobjectstackval_equal, fcstatestagstatemove_and, fcenummovewalk_lequal: Integer): Integer', @Sub_006547AC);
+  Script.Sub_0051A78C('procedure DoGameObjectProcLogic0AnimationReachedInf(const cenumactionfight, cenumactionresurrect: Integer; const continueteststate, dofightdefence2continuestate, resurrectstate: String)', @Sub_00654854);
+  Script.Sub_0051A78C('procedure DoGameObjectProcLogic0AnimationReachedInfArch(const cenumactionfight, cenumactionresurrect, cgostack_wpnstate: Integer; const continueteststate, dofightdefence2continuestate, resurrectstate, firecontinuestate: String)', @Sub_00654998);
+  Script.Sub_0051A78C('procedure DoGameObjectProcLogic0AnimationReachedCav(const cenumactionfight, cgostack_action, cenummovewalk, cenummoverun: Integer; const continueteststate, dofightdefence2continuestate, dospeedcontrolstate: String)', @Sub_00654B20);
+  Script.Sub_0051A78C('procedure DoGameObjectProcLogic0AnimationReachedCavArch(const cenumactionfight, cgostack_action, cgostack_wpnstate, cenummovewalk, cenummoverun: Integer; const continuetest, dofightdefence2continue, dospeedcontrol, firecontinue: String)', @Sub_00654C84);
+  Script.Sub_0051A78C(' function CreatePoolGameObjectHandle(const racename: String; const basename: String; positionx: Float; positiony: Float; positionz: Float): Integer', @CreatePoolGameObjectHandle);
+  Script.Sub_0051A78C('procedure FreeToPoolGameObjectHandle(gohandle: Integer)', @Sub_00654F24);
+  Script.Sub_0051A78C('procedure FreeToPoolGameObjectTimeoutHandle(gohandle: Integer; Timeout: Float)', @FreeToPoolGameObjectTimeoutHandle);
+  Script.Sub_0051A78C(' function GetGameObjectRaceTag(gohandle: Integer): Integer', @GetGameObjectRaceTag);
+  Script.Sub_0051A78C('procedure SetGameObjectBVTestEnabledByHandle(gohandle: Integer; val: Boolean)', @SetGameObjectBVTestEnabledByHandle);
+  Script.Sub_0051A78C(' function GetGameObjectBVTestEnabledByHandle(gohandle: Integer): Boolean', @GetGameObjectBVTestEnabledByHandle);
+  Script.Sub_0051A78C('procedure SetGameObjectBVTestShpereRadiusByHandle(gohandle: Integer; val: Float)', @SetGameObjectBVTestShpereRadiusByHandle);
+  Script.Sub_0051A78C(' function GetGameObjectBVTestShpereRadiusByHandle(gohandle: Integer): Float', @GetGameObjectBVTestShpereRadiusByHandle);
+  Script.Sub_0051A78C('procedure SetGameObjectCollisionPriorityByHandle(gohandle: Integer; aprior: Integer)', @SetGameObjectCollisionPriorityByHandle);
+  Script.Sub_0051A78C(' function GetGameObjectCollisionPriorityByHandle(gohandle: Integer): Integer', @GetGameObjectCollisionPriorityByHandle);
+  Script.Sub_0051A78C('procedure GameObjectMyTrackPointInsert(ind: Integer; x: Float; y: Float; z: Float)', @GameObjectMyTrackPointInsert);
+  Script.Sub_0051A78C('procedure GameObjectTrackPointInsertByHandle(gohandle: Integer; ind: Integer; x: Float; y: Float; z: Float)', @GameObjectTrackPointInsertByHandle);
+  Script.Sub_0051A78C('procedure GameObjectTrackPointSetByHandle(gohandle: Integer; ind: Integer; x: Float; y: Float; z: Float)', @GameObjectTrackPointSetByHandle);
+  Script.Sub_0051A78C('procedure GameObjectTrackPointDeleteByHandle(gohandle: Integer; ind: Integer)', @GameObjectTrackPointDeleteByHandle);
+  Script.Sub_0051A78C('procedure SetGameObjectMyRuleUnCollidedExecFr(cerq: Integer; fov: Float; bignoremovemode: Boolean)', @SetGameObjectMyRuleUnCollidedExecFr);
+  Script.Sub_0051A78C('procedure SetGameObjectMyRuleUnCollidedExecEn(cerq: Integer; fov: Float; bignoremovemode: Boolean)', @SetGameObjectMyRuleUnCollidedExecEn);
+  Script.Sub_0051A78C('procedure SetGameObjectMyRuleUnCollidedExecNl(cerq: Integer; fov: Float; bignoremovemode: Boolean)', @SetGameObjectMyRuleUnCollidedExecNl);
+  Script.Sub_0051A78C('procedure SetGameObjectRuleUnCollidedExecFrByHandle(gohandle: Integer; cerq: Integer; fov: Float; bignoremovemode: Boolean)', @SetGameObjectRuleUnCollidedExecFrByHandle);
+  Script.Sub_0051A78C('procedure SetGameObjectRuleUnCollidedExecEnByHandle(gohandle: Integer; cerq: Integer; fov: Float; bignoremovemode: Boolean)', @SetGameObjectRuleUnCollidedExecEnByHandle);
+  Script.Sub_0051A78C('procedure SetGameObjectRuleUnCollidedExecNlByHandle(gohandle: Integer; cerq: Integer; fov: Float; bignoremovemode: Boolean)', @SetGameObjectRuleUnCollidedExecNlByHandle);
+  Script.Sub_0051A78C(' function GameObjectCheckLine(gohandle: Integer; lsx, lsz, lex, lez: Float; var resx: Float; var resz: Float): Integer', @GameObjectCheckLine);
+  Script.Sub_0051A78C(' function GetWallCollidedCount(gohandle: Integer): Integer', @Sub_00655450);
+  Script.Sub_0051A78C(' function GetWallMaxCollidedCount(gohandle: Integer): Integer', @Sub_006554E4);
+  Script.Sub_0051A78C(' function OctreeRayCastIntersect(gohandle: Integer; rs_x, rs_y, rs_z: Float; dir_x, dir_y, dir_z: Float; var p_x, p_y, p_z: Float; var n_x, n_y, n_z: Float): Boolean', @Sub_006550B8);
+  Script.Sub_0051A78C(' function OctreeRayCastIntersectChildren(gohandle: Integer; rs_x, rs_y, rs_z: Float; dir_x, dir_y, dir_z: Float; var p_x, p_y, p_z: Float; var n_x, n_y, n_z: Float): Boolean', @Sub_00655150);
+  Script.Sub_0051A78C('procedure GameObjectResetFrameAnimationBlend(gohandle: Integer)', @GameObjectResetFrameAnimationBlend);
+  Script.Sub_0051A78C('procedure SetGameObjectOrientationByHandle(gohandle: Integer; up_x: Float; up_y: Float; up_z: Float; dir_x: Float; dir_y: Float; dir_z: Float)', @SetGameObjectOrientationByHandle);
+  Script.Sub_0051A78C('procedure GetGameObjectOrientationByHandle(gohandle: Integer; var up_x: Float; var up_y: Float; var up_z: Float; var dir_x: Float; var dir_y: Float; var dir_z: Float)', @GetGameObjectOrientationByHandle);
+  Script.Sub_0051A78C(' function GetGameObjectParentHandle(gohandle: Integer): Integer', @GetGameObjectParentHandle);
+  Script.Sub_0051A78C('procedure SetGameObjectColIntMaskOptionsByHandle(const gohandle: Integer; const optest, opwrite: Boolean)', @SetGameObjectColIntMaskOptionsByHandle);
+  Script.Sub_0051A78C('procedure SetGameObjectColIntMaskTestTypeOptionByHandle(const gohandle: Integer; const testtypeoption: String)', @SetGameObjectColIntMaskTestTypeOptionByHandle);
+  Script.Sub_0051A78C('procedure SetGameObjectColIntMaskTestPriorityOptionByHandle(const gohandle: Integer; const testpriorityoption: String)', @SetGameObjectColIntMaskTestPriorityOptionByHandle);
+  Script.Sub_0051A78C('procedure SetGameObjectVisualPropertiesByHandle(const gohandle: Integer; const newrace, newbase: String)', @Sub_00655694);
+  Script.Sub_0051A78C(' function GetGameObjectNearestToPlayerByHandle(const gohandle: Integer; toplayerhnd: Integer): Integer', @Sub_00655884);
+  Script.Sub_0051A78C(' function GetGameObjectExistPlayerInRadiusByHandle(const gohandle, toplayerhnd: Integer; const rad: Float): Boolean', @Sub_00655930);
+  Script.Sub_0051A78C('procedure GetGameObjectAxisAlignedDimensionsByHandle(const gohandle: Integer; var x, y, z: Float)', @GetGameObjectAxisAlignedDimensionsByHandle);
+  Script.Sub_0051A78C(' function GetGameObjectOnStateDestroyByHandle(const gohandle: Integer): String', @GetGameObjectOnStateDestroyByHandle);
+  Script.Sub_0051A78C('procedure SetGameObjectOnStateDestroyByHandle(const gohandle: Integer; const state: String)', @SetGameObjectOnStateDestroyByHandle);
+  Script.Sub_0051A78C('procedure SetGameObjectPlayerHandleByHandle(const gohandle, newplayerhandle: Integer)', @SetGameObjectPlayerHandleByHandle);
+  Script.Sub_0051A78C(' function GetGameObjectWantWallCellHandleByHandle(const gohandle: Integer): Integer', @GetGameObjectWantWallCellHandleByHandle);
+  Script.Sub_0051A78C(' function GetGameObjectWantWallHandleByHandle(const gohandle: Integer): Integer', @GetGameObjectWantWallHandleByHandle);
+  Script.Sub_0051A78C(' function GetGameObjectWallHandleByHandle(const wallhandle: Integer): Integer', @Sub_00655B5C);
+  Script.Sub_0051A78C(' function GetGameObjectActiveWallCellHandleByHandle(const gohandle: Integer): Integer', @GetGameObjectActiveWallCellHandleByHandle);
+  Script.Sub_0051A78C('procedure GameObjectDeleteWantWallCellByHandle(const gohandle: Integer)', @GameObjectDeleteWantWallCellByHandle);
+  Script.Sub_0051A78C(' function GameObjectCreateProgressStateMachineBehaviour(const gohandle: Integer; const filescript, statename: String; const static, enabled: Boolean; const interval: Integer): Integer', @GameObjectCreateProgressStateMachineBehaviour);
+  Script.Sub_0051A78C('procedure GameObjectDestroyProgressStateMachineBehaviour(const gohandle: Integer)', @GameObjectDestroyProgressStateMachineBehaviour);
+  Script.Sub_0051A78C(' function GetGameObjectBVRayCastIntersectEnabledByHandle(const gohandle: Integer): Boolean', @GetGameObjectBVRayCastIntersectEnabledByHandle);
+  Script.Sub_0051A78C('procedure SetGameObjectBVRayCastIntersectEnabledByHandle(const gohandle: Integer; const cenabled: Boolean)', @SetGameObjectBVRayCastIntersectEnabledByHandle);
+  Script.Sub_0051A78C(' function GetGameObjectBVUseTrackNodeByHandle(const gohandle: Integer): Boolean', @GetGameObjectBVUseTrackNodeByHandle);
+  Script.Sub_0051A78C('procedure SetGameObjectBVUseTrackNodeByHandle(const gohandle: Integer; const cbvusetracknode: Boolean)', @SetGameObjectBVUseTrackNodeByHandle);
+  Script.Sub_0051A78C(' function GetGameObjectIntervalFactorByHandle(const gohandle: Integer): Float', @GetGameObjectIntervalFactorByHandle);
+  Script.Sub_0051A78C('procedure SetGameObjectIntervalFactorByHandle(const gohandle: Integer; const intervalfactor: Float)', @SetGameObjectIntervalFactorByHandle);
+  Script.Sub_0051A78C(' function GetGameObjectTrackPointCorrectIntervalByHandle(const gohnd: Integer): Boolean', @GetGameObjectTrackPointCorrectIntervalByHandle);
+  Script.Sub_0051A78C('procedure SetGameObjectTrackPointCorrectIntervalByHandle(const gohnd: Integer; const val: Boolean)', @SetGameObjectTrackPointCorrectIntervalByHandle);
+  Script.Sub_0051A78C(' function GetGameObjectStartFrameByHandle(const gohandle: Integer): Integer', @GetGameObjectStartFrameByHandle);
+  Script.Sub_0051A78C('procedure SetGameObjectStartFrameByHandle(const gohandle, startframe: Integer)', @SetGameObjectStartFrameByHandle);
+  Script.Sub_0051A78C(' function GetGameObjectEndFrameByHandle(const gohandle: Integer): Integer', @GetGameObjectEndFrameByHandle);
+  Script.Sub_0051A78C('procedure SetGameObjectEndFrameByHandle(const gohandle, endframe: Integer)', @SetGameObjectEndFrameByHandle);
+  Script.Sub_0051A78C(' function GetGameObjectCurrentFrameBlendByHandle(const gohandle: Integer): Integer', @GetGameObjectCurrentFrameBlendByHandle);
+  Script.Sub_0051A78C('procedure SetGameObjectCurrentFrameBlendByHandle(const gohandle, currentframeblend: Integer)', @SetGameObjectCurrentFrameBlendByHandle);
+  Script.Sub_0051A78C(' function GetGameObjectMaxFrameBlendByHandle(const gohandle: Integer): Integer', @GetGameObjectMaxFrameBlendByHandle);
+  Script.Sub_0051A78C('procedure SetGameObjectMaxFrameBlendByHandle(const gohandle, maxframeblend: Integer)', @SetGameObjectMaxFrameBlendByHandle);
+  Script.Sub_0051A78C(' function GetGameObjectMinFrameBlendByHandle(const gohandle: Integer): Integer', @GetGameObjectMinFrameBlendByHandle);
+  Script.Sub_0051A78C('procedure SetGameObjectMinFrameBlendByHandle(const gohandle, minframeblend: Integer)', @SetGameObjectMinFrameBlendByHandle);
+  Script.Sub_0051A78C(' function GetGameObjectStartFrameBlendByHandle(const gohandle: Integer): Integer', @GetGameObjectStartFrameBlendByHandle);
+  Script.Sub_0051A78C('procedure SetGameObjectStartFrameBlendByHandle(const gohandle, startframeblend: Integer)', @SetGameObjectStartFrameBlendByHandle);
+  Script.Sub_0051A78C(' function GetGameObjectEndFrameBlendByHandle(const gohandle: Integer): Integer', @GetGameObjectEndFrameBlendByHandle);
+  Script.Sub_0051A78C('procedure SetGameObjectEndFrameBlendByHandle(const gohandle, endframeblend: Integer)', @SetGameObjectEndFrameBlendByHandle);
+  Script.Sub_0051A78C(' function GetGameObjectOrignIntervalByHandle(const gohandle: Integer): Integer', @GetGameObjectOrignIntervalByHandle);
+  Script.Sub_0051A78C('procedure SetGameObjectOrignIntervalByHandle(const gohandle, origninterval: Integer)', @SetGameObjectOrignIntervalByHandle);
+  Script.Sub_0051A78C('procedure SetGameObjectCurrentFrameDeltaByHandle(const gohandle: Integer; const delta: Float)', @SetGameObjectCurrentFrameDeltaByHandle);
+  Script.Sub_0051A78C(' function GetGameObjectFrameAnimationDataByHandle(const gohandle: Integer; const name: String; var startframe: Integer; var endframe: Integer): Boolean', @GetGameObjectFrameAnimationDataByHandle);
+  Script.Sub_0051A78C(' function GetGameObjectAnimationCycleCountFrameByHandle(const gohandle: Integer; const name: String): Integer', @GetGameObjectAnimationCycleCountFrameByHandle);
+  Script.Sub_0051A78C(' function GetGameObjectAnimationCycleLeftFrameByHandle(const gohandle: Integer): Integer', @Sub_006563E8);
+  Script.Sub_0051A78C('procedure GameObjectMySwitchToFrameAnimationBlend(const name: String; const randomframe, smooth: Boolean; const minframeblend, maxframeblend: Integer)', @GameObjectMySwitchToFrameAnimationBlend);
+  Script.Sub_0051A78C('procedure GameObjectSwitchToFrameAnimationBlendByHandle(const gohnd: Integer; const name: String; const randomframe, smooth: Boolean; const minframeblend, maxframeblend: Integer)', @GameObjectSwitchToFrameAnimationBlendByHandle);
+  Script.Sub_0051A78C('procedure GameObjectMySwitchToAnimationCyclesBlend(const name: String; const randomcycles, randomframe: Boolean; const minframeblend, maxframeblend: Integer)', @GameObjectMySwitchToAnimationCyclesBlend);
+  Script.Sub_0051A78C('procedure GameObjectSwitchToAnimationCyclesBlendByHandle(const gohnd: Integer; const name: String; const randomcycles, randomframe: Boolean; const minframeblend, maxframeblend: Integer)', @GameObjectSwitchToAnimationCyclesBlendByHandle);
+  Script.Sub_0051A78C('procedure GameObjectMySwitchToFBAnimationCyclesBlend(const name: String; const randomcycles, randomframe: Boolean; const minframeblend, maxframeblend: Integer)', @GameObjectMySwitchToFBAnimationCyclesBlend);
+  Script.Sub_0051A78C('procedure GameObjectSwitchToFBAnimationCyclesBlendByHandle(const gohnd: Integer; const name: String; const randomcycles, randomframe: Boolean; const minframeblend, maxframeblend: Integer)', @GameObjectSwitchToFBAnimationCyclesBlendByHandle);
+  Script.Sub_0051A78C('procedure GameObjectMySwitchToTreeAnimationCyclesBlend(const name: String; const randomcycles, randomframe, randomfbcycles, randomfbframe: Boolean; const minframeblend, maxframeblend: Integer)', @GameObjectMySwitchToTreeAnimationCyclesBlend);
+  Script.Sub_0051A78C('procedure GameObjectSwitchToTreeAnimationCyclesBlendByHandle(const gohnd: Integer; const name: String; const randomcycles, randomframe, randomfbcycles, randomfbframe: Boolean; const minframeblend, maxframeblend: Integer)', @GameObjectSwitchToTreeAnimationCyclesBlendByHandle);
+  Script.Sub_0051A78C('procedure GameObjectMySwitchToAnimationCyclesBlendDefault(const name: String; const minframeblend, maxframeblend: Integer)', @GameObjectMySwitchToAnimationCyclesBlendDefault);
+  Script.Sub_0051A78C('procedure GameObjectSwitchToAnimationCyclesBlendDefaultByHandle(const gohnd: Integer; const name: String; const minframeblend, maxframeblend: Integer)', @GameObjectSwitchToAnimationCyclesBlendDefaultByHandle);
+  Script.Sub_0051A78C('procedure GameObjectMySwitchToFBAnimationCyclesBlendDefault(const name: String; const minframeblend, maxframeblend: Integer)', @GameObjectMySwitchToFBAnimationCyclesBlendDefault);
+  Script.Sub_0051A78C('procedure GameObjectSwitchToFBAnimationCyclesBlendDefaultByHandle(const gohnd: Integer; const name: String; const minframeblend, maxframeblend: Integer)', @GameObjectSwitchToFBAnimationCyclesBlendDefaultByHandle);
+  Script.Sub_0051A78C('procedure GameObjectMySwitchToTreeAnimationCyclesBlendDefault(const name: String; const minframeblend, maxframeblend: Integer)', @GameObjectMySwitchToTreeAnimationCyclesBlendDefault);
+  Script.Sub_0051A78C('procedure GameObjectSwitchToTreeAnimationCyclesBlendDefaultByHandle(const gohnd: Integer; const name: String; const minframeblend, maxframeblend: Integer)', @GameObjectSwitchToTreeAnimationCyclesBlendDefaultByHandle);
+  Script.Sub_0051A78C(' function GetGameObjectDeferredFrameBlendByHandle(const gohandle: Integer): Boolean', @GetGameObjectDeferredFrameBlendByHandle);
+  Script.Sub_0051A78C('procedure SetGameObjectDeferredFrameBlendByHandle(const gohandle: Integer; const def: Boolean)', @SetGameObjectDeferredFrameBlendByHandle);
+  Script.Sub_0051A78C('procedure GetGameObjectDeferredFramesByHandle(const gohandle: Integer; var defcurrentframe: Integer; var defstartframe: Integer; var defendframe: Integer)', @GetGameObjectDeferredFramesByHandle);
+  Script.Sub_0051A78C('procedure SetGameObjectDeferredFramesByHandle(const gohandle: Integer; const defcurrentframe, defstartframe, defendframe: Integer)', @SetGameObjectDeferredFramesByHandle);
+  Script.Sub_0051A78C(' function GameObjectGetOrCreateEffectFXSourceByHandle(const gohnd: Integer; const sourcename, key: String): Integer', @GameObjectGetOrCreateEffectFXSourceByHandle);
+  Script.Sub_0051A78C(' function GameObjectGetOrCreateEffectFXManagerByHandle(const gohnd: Integer; const managername, key: String): Integer', @GameObjectGetOrCreateEffectFXManagerByHandle);
+  Script.Sub_0051A78C(' function GameObjectThorFXTargetByHandle(const gohnd: Integer; const managername, key: String; const x, y, z: Float): Integer', @GameObjectThorFXTargetByHandle);
+  Script.Sub_0051A78C(' function GameObjectThorFXGlowSizeByHandle(const gohnd: Integer; const managername, key: String; const glowsize: Float): Integer', @GameObjectThorFXGlowSizeByHandle);
+  Script.Sub_0051A78C(' function GameObjectThorFXVibrate(const gohnd: Integer; const managername, key: String; const vibrate: Float): Integer', @GameObjectThorFXVibrate);
+  Script.Sub_0051A78C(' function GameObjectThorFXInnerColor(const gohnd: Integer; const managername, key: String; const r, g, b, a: Float): Integer', @GameObjectThorFXInnerColor);
+  Script.Sub_0051A78C(' function GameObjectThorFXOuterColor(const gohnd: Integer; const managername, key: String; const r, g, b, a: Float): Integer', @GameObjectThorFXOuterColor);
+  Script.Sub_0051A78C(' function GameObjectThorFXCoreColor(const gohnd: Integer; const managername, key: String; const r, g, b, a: Float): Integer', @GameObjectThorFXCoreColor);
+  Script.Sub_0051A78C(' function GameObjectThorFXCore(const gohnd: Integer; const managername, key: String; const core: Boolean): Integer', @GameObjectThorFXCore);
+  Script.Sub_0051A78C(' function GameObjectThorFXGlow(const gohnd: Integer; const managername, key: String; const glow: Boolean): Integer', @GameObjectThorFXGlow);
+  Script.Sub_0051A78C(' function GameObjectThorFXWildness(const gohnd: Integer; const managername, key: String; const wildness: Float): Integer', @GameObjectThorFXWildness);
+  Script.Sub_0051A78C(' function GameObjectThorFXZWrite(const gohnd: Integer; const managername, key: String; const zwrite: Boolean): Integer', @GameObjectThorFXZWrite);
+  Script.Sub_0051A78C(' function GameObjectThorFXZTest(const gohnd: Integer; const managername, key: String; const ztest: Boolean): Integer', @GameObjectThorFXZTest);
+  Script.Sub_0051A78C(' function GameObjectThorFXOnCalcPointState(const gohnd: Integer; const managername, key: String; const oncalcpointstate: String): Integer', @GameObjectThorFXOnCalcPointState);
+  Script.Sub_0051A78C(' function GameObjectThorFXCoreBlendingMode(const gohnd: Integer; const managername, key: String; const coreblendingmode: String): Integer', @GameObjectThorFXCoreBlendingMode);
+  Script.Sub_0051A78C(' function GameObjectThorFXGlowBlendingMode(const gohnd: Integer; const managername, key: String; const glowblendingmode: String): Integer', @GameObjectThorFXGlowBlendingMode);
+  Script.Sub_0051A78C(' function GetGameObjectRayCastIntersectEnabledByHandle(const gohnd: Integer): Boolean', @GetGameObjectRayCastIntersectEnabledByHandle);
+  Script.Sub_0051A78C('procedure SetGameObjectRayCastIntersectEnabledByHandle(const gohnd: Integer; val: Boolean)', @SetGameObjectRayCastIntersectEnabledByHandle);
+  Script.Sub_0051A78C(' function GetGameObjectBoundingModeByHandle(const gohnd: Integer): Integer', @GetGameObjectBoundingModeByHandle);
+  Script.Sub_0051A78C('procedure SetGameObjectBoundingModeByHandle(const gohnd: Integer; val: Integer)', @SetGameObjectBoundingModeByHandle);
+  Script.Sub_0051A78C(' function GetGameObjectBoundingDataByHandle(const gohnd: Integer): Integer', @GetGameObjectBoundingDataByHandle);
+  Script.Sub_0051A78C('procedure SetGameObjectBoundingDataByHandle(const gohnd: Integer; val: Integer)', @SetGameObjectBoundingDataByHandle);
+  Script.Sub_0051A78C(' function GetGameObjectBoundingSpaceByHandle(const gohnd: Integer): Integer', @GetGameObjectBoundingSpaceByHandle);
+  Script.Sub_0051A78C('procedure SetGameObjectBoundingSpaceByHandle(const gohnd: Integer; val: Integer)', @SetGameObjectBoundingSpaceByHandle);
+  Script.Sub_0051A78C('procedure GetGameObjectCustomBoundingAABBByHandle(const gohnd: Integer; var minx: Float; var miny: Float; var minz: Float; var maxx: Float; var maxy: Float; var maxz: Float)', @GetGameObjectCustomBoundingAABBByHandle);
+  Script.Sub_0051A78C('procedure SetGameObjectCustomBoundingAABBByHandle(const gohnd: Integer; const minx, miny, minz, maxx, maxy, maxz: Float)', @SetGameObjectCustomBoundingAABBByHandle);
+  Script.Sub_0051A78C(' function GetGameObjectRayCastAABBByHandle(const gohnd: Integer; x1, y1, z1, x2, y2, z2: Float): Boolean', @GetGameObjectRayCastAABBByHandle);
+  Script.Sub_0051A78C(' function GetGameObjectRayCastCustAABBByHandle(const hnd: Integer; x1, y1, z1, x2, y2, z2, minx, miny, minz, maxx, maxy, maxz: Float): Boolean', @GetGameObjectRayCastCustAABBByHandle);
+  Script.Sub_0051A78C(' function GetGameObjectCustomBoundingSphereByHandle(const gohnd: Integer): Float', @GetGameObjectCustomBoundingSphereByHandle);
+  Script.Sub_0051A78C('procedure SetGameObjectCustomBoundingSphereByHandle(const gohnd: Integer; val: Float)', @SetGameObjectCustomBoundingSphereByHandle);
+  Script.Sub_0051A78C(' function GetGameObjectUseCustAABBinSPByHandle(const gohnd: Integer): Boolean', @GetGameObjectUseCustAABBinSPByHandle);
+  Script.Sub_0051A78C('procedure SetGameObjectUseCustAABBinSPByHandle(const gohnd: Integer; val: Boolean)', @SetGameObjectUseCustAABBinSPByHandle);
+  Script.Sub_0051A78C(' function GetGameObjectUseCameraCollisionByHandle(const gohnd: Integer): Boolean', @GetGameObjectUseCameraCollisionByHandle);
+  Script.Sub_0051A78C('procedure SetGameObjectUseCameraCollisionByHandle(const gohnd: Integer; val: Boolean)', @SetGameObjectUseCameraCollisionByHandle);
+  Script.Sub_0051A78C(' function GetGameObjectUseNoSPCullByHandle(const gohnd: Integer): Boolean', @GetGameObjectUseNoSPCullByHandle);
+  Script.Sub_0051A78C('procedure SetGameObjectUseNoSPCullByHandle(const gohnd: Integer; val: Boolean)', @SetGameObjectUseNoSPCullByHandle);
+  Script.Sub_0051A78C(' function GetGameObjectUseCustTransformedByHandle(const gohnd: Integer): Boolean', @GetGameObjectUseCustTransformedByHandle);
+  Script.Sub_0051A78C('procedure SetGameObjectUseCustTransformedByHandle(const gohnd: Integer; val: Boolean)', @SetGameObjectUseCustTransformedByHandle);
+  Script.Sub_0051A78C(' function GetGameObjectUncollideDeltaByHandle(const gohnd: Integer): Float', @GetGameObjectUncollideDeltaByHandle);
+  Script.Sub_0051A78C('procedure SetGameObjectUncollideDeltaByHandle(const gohnd: Integer; val: Float)', @SetGameObjectUncollideDeltaByHandle);
+  Script.Sub_0051A78C(' function GetGameObjectRayCastUsingTLFByHandle(const gohnd: Integer): Boolean', @GetGameObjectRayCastUsingTLFByHandle);
+  Script.Sub_0051A78C('procedure SetGameObjectRayCastUsingTLFByHandle(const gohnd: Integer; val: Boolean)', @SetGameObjectRayCastUsingTLFByHandle);
+  Script.Sub_0051A78C(' function GetGameObjectRayCastNotifyStateByHandle(const gohnd: Integer): String', @GetGameObjectRayCastNotifyStateByHandle);
+  Script.Sub_0051A78C('procedure SetGameObjectRayCastNotifyStateByHandle(const gohnd: Integer; val: String)', @SetGameObjectRayCastNotifyStateByHandle);
+  Script.Sub_0051A78C(' function GetGameObjectCIMaxDistKoefByHandle(const gohnd: Integer): Float', @GetGameObjectCIMaxDistKoefByHandle);
+  Script.Sub_0051A78C('procedure SetGameObjectCIMaxDistKoefByHandle(const gohnd: Integer; val: Float)', @SetGameObjectCIMaxDistKoefByHandle);
+  Script.Sub_0051A78C(' function GetGameObjectCIDeltaStepByHandle(const gohnd: Integer): Float', @GetGameObjectCIDeltaStepByHandle);
+  Script.Sub_0051A78C('procedure SetGameObjectCIDeltaStepByHandle(const gohnd: Integer; val: Float)', @SetGameObjectCIDeltaStepByHandle);
+  Script.Sub_0051A78C(' function GetGameObjectCIRotationSpeedByHandle(const gohnd: Integer): Float', @GetGameObjectCIRotationSpeedByHandle);
+  Script.Sub_0051A78C('procedure SetGameObjectCIRotationSpeedByHandle(const gohnd: Integer; val: Float)', @SetGameObjectCIRotationSpeedByHandle);
+  Script.Sub_0051A78C(' function GetGameObjectCIStuckAngleByHandle(const gohnd: Integer): Float', @GetGameObjectCIStuckAngleByHandle);
+  Script.Sub_0051A78C('procedure SetGameObjectCIStuckAngleByHandle(const gohnd: Integer; val: Float)', @SetGameObjectCIStuckAngleByHandle);
+  Script.Sub_0051A78C(' function GetGameObjectCIEpsilonAngleByHandle(const gohnd: Integer): Float', @GetGameObjectCIEpsilonAngleByHandle);
+  Script.Sub_0051A78C('procedure SetGameObjectCIEpsilonAngleByHandle(const gohnd: Integer; val: Float)', @SetGameObjectCIEpsilonAngleByHandle);
+  Script.Sub_0051A78C(' function GetGameObjectCIEpsilonShiftByHandle(const gohnd: Integer): Float', @GetGameObjectCIEpsilonShiftByHandle);
+  Script.Sub_0051A78C('procedure SetGameObjectCIEpsilonShiftByHandle(const gohnd: Integer; val: Float)', @SetGameObjectCIEpsilonShiftByHandle);
+  Script.Sub_0051A78C(' function GetGameObjectCIEpsilonMoveByHandle(const gohnd: Integer): Float', @GetGameObjectCIEpsilonMoveByHandle);
+  Script.Sub_0051A78C('procedure SetGameObjectCIEpsilonMoveByHandle(const gohnd: Integer; val: Float)', @SetGameObjectCIEpsilonMoveByHandle);
+  Script.Sub_0051A78C(' function GetGameObjectCIDistExtPointEpsilonByHandle(const gohnd: Integer): Float', @GetGameObjectCIDistExtPointEpsilonByHandle);
+  Script.Sub_0051A78C('procedure SetGameObjectCIDistExtPointEpsilonByHandle(const gohnd: Integer; val: Float)', @SetGameObjectCIDistExtPointEpsilonByHandle);
+  Script.Sub_0051A78C('procedure SetGameObjectAnimationCyclesListByHandle(const gohnd: Integer; const animcycleslibname: String)', @Sub_00656C80);
+  Script.Sub_0051A78C(' function GetGameObjectAnimationCyclesListByHandle(const gohnd: Integer): String', @GetGameObjectAnimationCyclesListByHandle);
+  Script.Sub_0051A78C(' function GetGameObjectDecalHandleByHandle(const gohnd: Integer): Integer', @GetGameObjectDecalHandleByHandle);
+  Script.Sub_0051A78C('procedure SetGameObjectDecalHandleByHandle(const gohnd, dechnd: Integer)', @SetGameObjectDecalHandleByHandle);
+  Script.Sub_0051A78C('procedure GameObjectDestroyDecalByHandle(const gohnd: Integer)', @GameObjectDestroyDecalByHandle);
+  Script.Sub_0051A78C('procedure GameObjectDeattachDecalByHandle(const gohnd: Integer)', @GameObjectDeattachDecalByHandle);
+  Script.Sub_0051A78C('procedure GetGameObjectAbsolutePositionByHandle(const gohnd: Integer; var x: Float; var y: Float; var z: Float)', @GetGameObjectAbsolutePositionByHandle);
+  Script.Sub_0051A78C('procedure SetGameObjectAbsolutePositionByHandle(const gohnd: Integer; const x, y, z: Float)', @SetGameObjectAbsolutePositionByHandle);
+  Script.Sub_0051A78C('procedure GetGameObjectAbsoluteScaleByHandle(const gohnd: Integer; var x: Float; var y: Float; var z: Float)', @GetGameObjectAbsoluteScaleByHandle);
+  Script.Sub_0051A78C('procedure GameObjectTryRootUseNoChildrenRecTransformationByHandle(const gohnd: Integer)', @GameObjectTryRootUseNoChildrenRecTransformationByHandle);
+  Script.Sub_0051A78C(' function GameObjectSetupIdentityRecTransformationByHandle(const gohnd: Integer): Integer', @GameObjectSetupIdentityRecTransformationByHandle);
+  Script.Sub_0051A78C(' function GameObjectRootSetupIdentityRecTransformationByHandle(const gohnd: Integer): Integer', @GameObjectRootSetupIdentityRecTransformationByHandle);
+  Script.Sub_0051A78C(' function GetGameObjectD2ToCamByHandle(const hnd: Integer): Float', @GetGameObjectD2ToCamByHandle);
+  Script.Sub_0051A78C(' function GetGameObjectProgressLastTimeByHandle(const hnd: Integer): Float', @GetGameObjectProgressLastTimeByHandle);
+  Script.Sub_0051A78C('procedure GameObjectResetProgressLastTimeByHandle(const gohnd: Integer)', @GameObjectResetProgressLastTimeByHandle);
+  Script.Sub_0051A78C('procedure GameObjectDoProgressByHandle(const gohnd: Integer)', @ScriptObjectProgress);
+  Script.Sub_0051A78C('procedure GameObjectDoProgressDeltaByHandle(const gohnd: Integer; delta: Float)', @ScriptObjectProgressDelta);
+  Script.Sub_0051A78C('procedure GameObjectChangeUniqIdByHandle(const gohnd, newid: Integer)', @GameObjectChangeUniqIdByHandle);
+  Script.Sub_0051A78C(' function GetGameObjectCollisionMaskWidthByHandle(const gohnd: Integer): Integer', @GetGameObjectCollisionMaskWidthByHandle);
+  Script.Sub_0051A78C(' function GetGameObjectCollisionMaskHeightByHandle(const gohnd: Integer): Integer', @GetGameObjectCollisionMaskHeightByHandle);
+  Script.Sub_0051A78C(' function GetGameObjectCollisionMaskValueByHandle(const gohnd, row, col: Integer): Boolean', @GetGameObjectCollisionMaskValueByHandle);
+  Script.Sub_0051A78C(' function GetGameObjectCollisionMaskReflectByHandle(const gohnd: Integer): Boolean', @GetGameObjectCollisionMaskReflectByHandle);
+  Script.Sub_0051A78C('procedure SetGameObjectCollisionMaskReflectByHandle(const gohnd: Integer; val: Boolean)', @SetGameObjectCollisionMaskReflectByHandle);
+  Script.Sub_0051A78C(' function GetGameObjectTrackPointVisibleByHandle(const gohnd: Integer): Boolean', @GetGameObjectTrackPointVisibleByHandle);
+  Script.Sub_0051A78C('procedure SetGameObjectTrackPointVisibleByHandle(const gohnd: Integer; const val: Boolean)', @SetGameObjectTrackPointVisibleByHandle);
+  Script.Sub_0051A78C(' function GetGameObjectMyTrackPointSkipPoints: Boolean', @GetGameObjectMyTrackPointSkipPoints);
+  Script.Sub_0051A78C('procedure SetGameObjectMyTrackPointSkipPoints(const val: Boolean)', @SetGameObjectMyTrackPointSkipPoints);
+  Script.Sub_0051A78C(' function GetGameObjectTrackPointSkipPointsByHandle(const gohnd: Integer): Boolean', @GetGameObjectTrackPointSkipPointsByHandle);
+  Script.Sub_0051A78C('procedure SetGameObjectTrackPointSkipPointsByHandle(const gohnd: Integer; const val: Boolean)', @SetGameObjectTrackPointSkipPointsByHandle);
+  Script.Sub_0051A78C(' function GetGameObjectMyTrackPointSkipFactor: Float', @GetGameObjectMyTrackPointSkipFactor);
+  Script.Sub_0051A78C('procedure SetGameObjectMyTrackPointSkipFactor(const val: Float)', @SetGameObjectMyTrackPointSkipFactor);
+  Script.Sub_0051A78C(' function GetGameObjectTrackPointSkipFactorByHandle(const gohnd: Integer): Float', @GetGameObjectTrackPointSkipFactorByHandle);
+  Script.Sub_0051A78C('procedure SetGameObjectTrackPointSkipFactorByHandle(const gohnd: Integer; const val: Float)', @SetGameObjectTrackPointSkipFactorByHandle);
+  Script.Sub_0051A78C(' function GetGameObjectMyTrackPointSkipEpsilon: Float', @GetGameObjectMyTrackPointSkipEpsilon);
+  Script.Sub_0051A78C('procedure SetGameObjectMyTrackPointSkipEpsilon(const val: Float)', @SetGameObjectMyTrackPointSkipEpsilon);
+  Script.Sub_0051A78C(' function GetGameObjectTrackPointSkipEpsilonByHandle(const gohnd: Integer): Float', @GetGameObjectTrackPointSkipEpsilonByHandle);
+  Script.Sub_0051A78C('procedure SetGameObjectTrackPointSkipEpsilonByHandle(const gohnd: Integer; const val: Float)', @SetGameObjectTrackPointSkipEpsilonByHandle);
+  Script.Sub_0051A78C(' function GetGameObjectMyTrackPointSkipQuadTree: Integer', @GetGameObjectMyTrackPointSkipQuadTree);
+  Script.Sub_0051A78C('procedure SetGameObjectMyTrackPointSkipQuadTree(const val: Integer)', @SetGameObjectMyTrackPointSkipQuadTree);
+  Script.Sub_0051A78C(' function GetGameObjectTrackPointSkipQuadTreeByHandle(const gohnd: Integer): Integer', @GetGameObjectTrackPointSkipQuadTreeByHandle);
+  Script.Sub_0051A78C('procedure SetGameObjectTrackPointSkipQuadTreeByHandle(const gohnd: Integer; const val: Integer)', @SetGameObjectTrackPointSkipQuadTreeByHandle);
+  Script.Sub_0051A78C(' function GetGameObjectTrackPointTagByIndexByHandle(const gohnd, index: Integer): Byte', @GetGameObjectTrackPointTagByIndexByHandle);
+  Script.Sub_0051A78C('procedure SetGameObjectTrackPointTagByIndexByHandle(const gohnd, index: Integer; const val: Byte)', @SetGameObjectTrackPointTagByIndexByHandle);
+  Script.Sub_0051A78C(' function GetTrackPointAddTraceDist: Float', @GetTrackPointAddTraceDist);
+  Script.Sub_0051A78C('procedure SetTrackPointAddTraceDist(dist: Float)', @SetTrackPointAddTraceDist);
+  Script.Sub_0051A78C('procedure SetGameObjectRotationDampingByHandle(hnd: Integer; constant, linear, quadratic: Float)', @SetGameObjectRotationDampingByHandle);
+  Script.Sub_0051A78C('procedure SetGameObjectTranslationDampingByHandle(hnd: Integer; constant, linear, quadratic: Float)', @SetGameObjectTranslationDampingByHandle);
+  Script.Sub_0051A78C('procedure SetGameObjectTurnSpeedByHandle(hnd: Integer; speed: Float)', @SetGameObjectTurnSpeedByHandle);
+  Script.Sub_0051A78C(' function GetGameObjectTagFloatByHandle(const gohnd: Integer): Float', @GetGameObjectTagFloatByHandle);
+  Script.Sub_0051A78C('procedure SetGameObjectTagFloatByHandle(const gohnd: Integer; const val: Float)', @SetGameObjectTagFloatByHandle);
+  Script.Sub_0051A78C('procedure GetGameObjectEulerFromMatrixByHandle(const gohnd: Integer; var turn, pitch, roll: Float)', @GetGameObjectEulerFromMatrixByHandle);
+  Script.Sub_0051A78C(' function GetGameObjectLibMaterialByHandle(const gohnd: Integer): Integer', @GetGameObjectLibMaterialByHandle);
+  Script.Sub_0051A78C(' function GetLibMaterialShaderTexExCount(const mathnd: Integer): Integer', @Sub_006577D4);
+  Script.Sub_0051A78C(' function GetLibMaterialTextureFormat(const mathnd: Integer): Integer', @GetLibMaterialTextureFormat);
 end;
 
 { $00633498 }
 procedure RegisterGameObjects(Script: TDSUnit);
 begin
-  Script.AddFunction(' function GetGameObjectFrameAnimationNameByHandle(gohandle: Integer): String', @GetGameObjectFrameAnimationNameByHandle);
-  Script.AddFunction(' function GetGameObjectMyFrameAnimationName(): String', @GetGameObjectMyFrameAnimationName);
-  Script.AddFunction(' function GameObjectGetMyActorName(): String', @GameObjectGetMyActorName);
-  Script.AddFunction(' function GameObjectGetActorNameByHandle(gohandle: Integer): String', @GameObjectGetActorNameByHandle);
-  Script.AddFunction('procedure SetGameObjectMyActorName(const actorname: String)', @SetGameObjectMyActorName);
-  Script.AddFunction('procedure SetGameObjectActorNameByHandle(gohandle: Integer; const actorname: String)', @SetGameObjectActorNameByHandle);
-  Script.AddFunction(' function GetGameObjectMyCurrentFrame(): Integer', @GetGameObjectMyCurrentFrame);
-  Script.AddFunction(' function GetGameObjectCurrentFrameByHandle(gohandle: Integer): Integer', @GetGameObjectCurrentFrameByHandle);
-  Script.AddFunction('procedure SetGameObjectMyCurrentFrame(currentframe: Integer)', @SetGameObjectMyCurrentFrame);
-  Script.AddFunction('procedure SetGameObjectCurrentFrameByHandle(gohandle: Integer; currentframe: Integer)', @SetGameObjectCurrentFrameByHandle);
-  Script.AddFunction(' function GetGameObjectMyAnimationMode(): String', @GetGameObjectMyAnimationMode);
-  Script.AddFunction(' function GetGameObjectAnimationModeByHandle(gohandle: Integer): String', @GetGameObjectAnimationModeByHandle);
-  Script.AddFunction('procedure SetGameObjectMyAnimationMode(const animationmode: String)', @SetGameObjectMyAnimationMode);
-  Script.AddFunction('procedure SetGameObjectAnimationModeByHandle(gohandle: Integer; const animationmode: String)', @SetGameObjectAnimationModeByHandle);
-  Script.AddFunction(' function GetGameObjectAnimationModeIntByHandle(hnd: Integer): Integer', @GetGameObjectAnimationModeIntByHandle);
-  Script.AddFunction('procedure SetGameObjectAnimationModeIntByHandle(hnd, mode: Integer)', @SetGameObjectAnimationModeIntByHandle);
-  Script.AddFunction(' function GetGameObjectMyMaterialName(): String', @GetGameObjectMyMaterialName);
-  Script.AddFunction(' function GetGameObjectMaterialNameByHandle(gohandle: Integer): String', @GetGameObjectMaterialNameByHandle);
-  Script.AddFunction('procedure SetGameObjectMyMaterialName(const materialname: String)', @SetGameObjectMyMaterialName);
-  Script.AddFunction('procedure SetGameObjectMaterialNameByHandle(gohandle: Integer; const materialname: String)', @SetGameObjectMaterialNameByHandle);
-  Script.AddFunction(' function GetGameObjectMyAnimationCycleName(): String', @GetGameObjectMyAnimationCycleName);
-  Script.AddFunction(' function GetGameObjectAnimationCycleNameByHandle(gohandle: Integer): String', @GetGameObjectAnimationCycleNameByHandle);
-  Script.AddFunction(' function GetGameObjectMyAnimationControlerEnabled(): Boolean', @GetGameObjectMyAnimationControlerEnabled);
-  Script.AddFunction(' function GetGameObjectAnimationControlerEnabledByHandle(gohandle: Integer): Boolean', @GetGameObjectAnimationControlerEnabledByHandle);
-  Script.AddFunction('procedure SetGameObjectMyAnimationControlerEnabled(enabled: Boolean)', @SetGameObjectMyAnimationControlerEnabled);
-  Script.AddFunction('procedure SetGameObjectAnimationControlerEnabledByHandle(gohandle: Integer; enabled: Boolean)', @SetGameObjectAnimationControlerEnabledByHandle);
-  Script.AddFunction(' function GetGameObjectMyPlayerName(): String', @GetGameObjectMyPlayerName);
-  Script.AddFunction(' function GetGameObjectMyCustomName(): String', @GetGameObjectMyCustomName);
-  Script.AddFunction(' function GetGameObjectMyHandle(): Integer', @GetGameObjectMyHandle);
-  Script.AddFunction(' function GetGameObjectMyStateMachineActive(): Boolean', @GetGameObjectMyStateMachineActive);
-  Script.AddFunction(' function GetGameObjectStateMachineActiveByHandle(gohandle: Integer): Boolean', @GetGameObjectStateMachineActiveByHandle);
-  Script.AddFunction('procedure SetGameObjectMyStateMachineActive(active: Boolean)', @SetGameObjectMyStateMachineActive);
-  Script.AddFunction('procedure SetGameObjectStateMachineActiveByHandle(gohandle: Integer; active: Boolean)', @SetGameObjectStateMachineActiveByHandle);
-  Script.AddFunction(' function GetGameObjectMyTrackPointMovementMode(): String', @GetGameObjectMyTrackPointMovementMode);
-  Script.AddFunction(' function GetGameObjectTrackPointMovementModeByHandle(gohandle: Integer): String', @GetGameObjectTrackPointMovementModeByHandle);
-  Script.AddFunction(' function GetGameObjectMyTrackPointMovementModeInt(): Integer', @GetGameObjectMyTrackPointMovementModeInt);
-  Script.AddFunction(' function GetGameObjectTrackPointMovementModeIntByHandle(gohandle: Integer): Integer', @GetGameObjectTrackPointMovementModeIntByHandle);
-  Script.AddFunction('procedure SetGameObjectMyTrackPointMovementMode(const movementmode: String)', @SetGameObjectMyTrackPointMovementMode);
-  Script.AddFunction('procedure SetGameObjectTrackPointMovementModeByHandle(gohandle: Integer; const movementmode: String)', @SetGameObjectTrackPointMovementModeByHandle);
-  Script.AddFunction(' function GetGameObjectMyTrackPointCurrentPointIndex(): Integer', @GetGameObjectMyTrackPointCurrentPointIndex);
-  Script.AddFunction(' function GetGameObjectTrackPointCurrentPointIndexByHandle(gohandle: Integer): Integer', @GetGameObjectTrackPointCurrentPointIndexByHandle);
-  Script.AddFunction('procedure SetGameObjectMyTrackPointCurrentPointIndex(currentpointindex: Integer)', @SetGameObjectMyTrackPointCurrentPointIndex);
-  Script.AddFunction('procedure SetGameObjectTrackPointCurrentPointIndexByHandle(gohandle: Integer; currentpointindex: Integer)', @SetGameObjectTrackPointCurrentPointIndexByHandle);
-  Script.AddFunction(' function GetGameObjectMyTrackPointAnimationNameMove(): String', @GetGameObjectMyTrackPointAnimationNameMove);
-  Script.AddFunction(' function GetGameObjectTrackPointAnimationNameMoveByHandle(gohandle: Integer): String', @GetGameObjectTrackPointAnimationNameMoveByHandle);
-  Script.AddFunction('procedure SetGameObjectMyTrackPointAnimationNames(const animationnamemove: String; const animationnamestand: String)', @SetGameObjectMyTrackPointAnimationNames);
-  Script.AddFunction('procedure SetGameObjectTrackPointAnimationNamesByHandle(gohandle: Integer; const animationnamemove: String; const animationnamestand: String)', @SetGameObjectTrackPointAnimationNamesByHandle);
-  Script.AddFunction(' function GetGameObjectMyTrackPointAnimationNameStand(): String', @GetGameObjectMyTrackPointAnimationNameStand);
-  Script.AddFunction(' function GetGameObjectTrackPointAnimationNameStandByHandle(gohandle: Integer): String', @GetGameObjectTrackPointAnimationNameStandByHandle);
-  Script.AddFunction(' function GetGameObjectMyTrackPointUseAnimationCycles(): Boolean', @GetGameObjectMyTrackPointUseAnimationCycles);
-  Script.AddFunction(' function GetGameObjectTrackPointUseAnimationCyclesByHandle(gohandle: Integer): Boolean', @GetGameObjectTrackPointUseAnimationCyclesByHandle);
-  Script.AddFunction('procedure SetGameObjectMyTrackPointUseAnimationCycles(useanimationcycles: Boolean)', @SetGameObjectMyTrackPointUseAnimationCycles);
-  Script.AddFunction('procedure SetGameObjectTrackPointUseAnimationCyclesByHandle(gohandle: Integer; useanimationcycles: Boolean)', @SetGameObjectTrackPointUseAnimationCyclesByHandle);
-  Script.AddFunction(' function GetGameObjectMyTrackPointStartPointIndex(): Integer', @GetGameObjectMyTrackPointStartPointIndex);
-  Script.AddFunction(' function GetGameObjectTrackPointStartPointIndexByHandle(gohandle: Integer): Integer', @GetGameObjectTrackPointStartPointIndexByHandle);
-  Script.AddFunction(' function GetGameObjectMyTrackPointEndPointIndex(): Integer', @GetGameObjectMyTrackPointEndPointIndex);
-  Script.AddFunction(' function GetGameObjectTrackPointEndPointIndexByHandle(gohandle: Integer): Integer', @GetGameObjectTrackPointEndPointIndexByHandle);
-  Script.AddFunction('procedure SetGameObjectTrackPointRaycastArrow(gohandle: Integer; araycast: Boolean)', @SetGameObjectTrackPointRaycastArrow);
-  Script.AddFunction(' function GetGameObjectTrackPointRaycastArrow(gohandle: Integer): Boolean', @GetGameObjectTrackPointRaycastArrow);
-  Script.AddFunction('procedure GameObjectMyTrackPointClear()', @GameObjectMyTrackPointClear);
-  Script.AddFunction('procedure GameObjectTrackPointClearByHandle(gohandle: Integer)', @GameObjectTrackPointClearByHandle);
-  Script.AddFunction('procedure GameObjectMyTrackPointAdd(x: Float; y: Float; z: Float)', @GameObjectMyTrackPointAdd);
-  Script.AddFunction('procedure GameObjectTrackPointAddByHandle(gohandle: Integer; x: Float; y: Float; z: Float)', @GameObjectTrackPointAddByHandle);
-  Script.AddFunction(' function GetGameObjectMyPositionX(): Float', @GetGameObjectMyPositionX);
-  Script.AddFunction(' function GetGameObjectMyPositionY(): Float', @GetGameObjectMyPositionY);
-  Script.AddFunction(' function GetGameObjectMyPositionZ(): Float', @GetGameObjectMyPositionZ);
-  Script.AddFunction(' function GetGameObjectPositionYByHandle(gohandle: Integer): Float', @GetGameObjectPositionYByHandle);
-  Script.AddFunction(' function GetGameObjectPositionZByHandle(gohandle: Integer): Float', @GetGameObjectPositionZByHandle);
-  Script.AddFunction(' function GetGameObjectBoundingSphereByHandle(gohandle: Integer): Float', @GetGameObjectBoundingSphereByHandle);
-  Script.AddFunction('procedure GetGameObjectTLFTransformedPositionZByHandle(gohandle: Integer; var x, y, z: Float)', @GetGameObjectTLFTransformedPositionZByHandle);
-  Script.AddFunction('procedure GetGameObjectTLFTransformedPositionLocalByHandle(gohnd: Integer; var x, y, z: Float)', @GetGameObjectTLFTransformedPositionLocalByHandle);
-  Script.AddFunction('procedure GetGameObjectTLFPositionByHandle(gohnd: Integer; var x, y, z: Float)', @GetGameObjectTLFPositionByHandle);
-  Script.AddFunction('procedure GetGameObjectVectorTransformByHandle(gohnd: Integer; var x, y, z: Float)', @GetGameObjectVectorTransformByHandle);
-  Script.AddFunction('procedure GetGameObjectAbsoluteVectorTransformByHandle(gohnd: Integer; var x, y, z: Float)', @GetGameObjectAbsoluteVectorTransformByHandle);
-  Script.AddFunction('procedure SetGameObjectMyPosition(x: Float; y: Float; z: Float)', @SetGameObjectMyPosition);
-  Script.AddFunction('procedure SetGameObjectPositionByHandle(gohandle: Integer; x: Float; y: Float; z: Float)', @SetGameObjectPositionByHandle);
-  Script.AddFunction('procedure GameObjectMyVirtualMove(distance: Float)', @GameObjectMyVirtualMove);
-  Script.AddFunction('procedure GameObjectVirtualMoveByHandle(gohandle: Integer; distance: Float)', @GameObjectVirtualMoveByHandle);
-  Script.AddFunction('procedure GameObjectVirtualTurnByHandle(gohandle: Integer; angle: Float)', @GameObjectVirtualTurnByHandle);
-  Script.AddFunction('procedure GameObjectMyVirtualTurn(angle: Float)', @GameObjectMyVirtualTurn);
-  Script.AddFunction('procedure GameObjectMyLift(distance: Float)', @GameObjectMyLift);
-  Script.AddFunction('procedure GameObjectLiftByHandle(gohandle: Integer; distance: Float)', @GameObjectLiftByHandle);
-  Script.AddFunction('procedure GameObjectMyMove(distance: Float)', @GameObjectMyMove);
-  Script.AddFunction('procedure GameObjectMoveByHandle(gohandle: Integer; distance: Float)', @GameObjectMoveByHandle);
-  Script.AddFunction('procedure GameObjectMyTranslate(tx: Float; ty: Float; tz: Float)', @GameObjectMyTranslate);
-  Script.AddFunction('procedure GameObjectTranslateByHandle(gohandle: Integer; tx: Float; ty: Float; tz: Float)', @GameObjectTranslateByHandle);
-  Script.AddFunction('procedure GameObjectMyMoveAround(pitchdelta: Float; turndelta: Float; anx: Float; any: Float; anz: Float)', @GameObjectMyMoveAround);
-  Script.AddFunction('procedure GameObjectMoveAroundByHandle(gohandle: Integer; pitchdelta: Float; turndelta: Float; anx: Float; any: Float; anz: Float)', @GameObjectMoveAroundByHandle);
-  Script.AddFunction('procedure GameObjectMyPitch(angle: Float)', @GameObjectMyPitch);
-  Script.AddFunction('procedure GameObjectPitchByHandle(gohandle: Integer; angle: Float)', @GameObjectPitchByHandle);
-  Script.AddFunction('procedure GameObjectMyRoll(angle: Float)', @GameObjectMyRoll);
-  Script.AddFunction('procedure GameObjectRollByHandle(gohandle: Integer; angle: Float)', @GameObjectRollByHandle);
-  Script.AddFunction('procedure GameObjectMyTurn(angle: Float)', @GameObjectMyTurn);
-  Script.AddFunction('procedure GameObjectTurnByHandle(gohandle: Integer; angle: Float)', @GameObjectTurnByHandle);
-  Script.AddFunction('procedure GameObjectMyResetRotations()', @GameObjectMyResetRotations);
-  Script.AddFunction('procedure GameObjectResetRotationsByHandle(gohandle: Integer)', @GameObjectResetRotationsByHandle);
-  Script.AddFunction('procedure GameObjectMyResetAndPitchTurnRoll(degx: Float; degy: Float; degz: Float)', @GameObjectMyResetAndPitchTurnRoll);
-  Script.AddFunction('procedure GameObjectResetAndPitchTurnRollByHandle(gohandle: Integer; degx: Float; degy: Float; degz: Float)', @GameObjectResetAndPitchTurnRollByHandle);
-  Script.AddFunction('procedure GameObjectMyRotateAbsolute(rx: Float; ry: Float; rz: Float)', @GameObjectMyRotateAbsolute);
-  Script.AddFunction('procedure GameObjectRotateAbsoluteByHandle(gohandle: Integer; rx: Float; ry: Float; rz: Float)', @GameObjectRotateAbsoluteByHandle);
-  Script.AddFunction('procedure GameObjectMySlide(distance: Float)', @GameObjectMySlide);
-  Script.AddFunction('procedure GameObjectSlideByHandle(gohandle: Integer; distance: Float)', @GameObjectSlideByHandle);
-  Script.AddFunction('procedure GameObjectMyPointTo(px: Float; py: Float; pz: Float; upx: Float; upy: Float; upz: Float)', @GameObjectMyPointTo);
-  Script.AddFunction('procedure GameObjectPointToByHandle(gohandle: Integer; px: Float; py: Float; pz: Float; upx: Float; upy: Float; upz: Float)', @GameObjectPointToByHandle);
-  Script.AddFunction(' function GetGameObjectMyPitchAngle(): Float', @GetGameObjectMyPitchAngle);
-  Script.AddFunction(' function GetGameObjectPitchAngleByHandle(gohandle: Integer): Float', @GetGameObjectPitchAngleByHandle);
-  Script.AddFunction('procedure SetGameObjectMyPitchAngle(pitchangle: Float)', @SetGameObjectMyPitchAngle);
-  Script.AddFunction('procedure SetGameObjectPitchAngleByHandle(gohandle: Integer; pitchangle: Float)', @SetGameObjectPitchAngleByHandle);
-  Script.AddFunction(' function GetGameObjectMyRollAngle(): Float', @GetGameObjectMyRollAngle);
-  Script.AddFunction(' function GetGameObjectRollAngleByHandle(gohandle: Integer): Float', @GetGameObjectRollAngleByHandle);
-  Script.AddFunction('procedure SetGameObjectMyRollAngle(rollangle: Float)', @SetGameObjectMyRollAngle);
-  Script.AddFunction('procedure SetGameObjectRollAngleByHandle(gohandle: Integer; rollangle: Float)', @SetGameObjectRollAngleByHandle);
-  Script.AddFunction(' function GetGameObjectMyTurnAngle(): Float', @GetGameObjectMyTurnAngle);
-  Script.AddFunction(' function GetGameObjectTurnAngleByHandle(gohandle: Integer): Float', @GetGameObjectTurnAngleByHandle);
-  Script.AddFunction('procedure SetGameObjectMyTurnAngle(turnangle: Float)', @SetGameObjectMyTurnAngle);
-  Script.AddFunction('procedure SetGameObjectTurnAngleByHandle(gohandle: Integer; turnangle: Float)', @SetGameObjectTurnAngleByHandle);
-  Script.AddFunction(' function GetGameObjectMyScaleX(): Float', @GetGameObjectMyScaleX);
-  Script.AddFunction(' function GetGameObjectScaleXByHandle(gohandle: Integer): Float', @GetGameObjectScaleXByHandle);
-  Script.AddFunction(' function GetGameObjectMyScaleY(): Float', @GetGameObjectMyScaleY);
-  Script.AddFunction(' function GetGameObjectScaleYByHandle(gohandle: Integer): Float', @GetGameObjectScaleYByHandle);
-  Script.AddFunction(' function GetGameObjectMyScaleZ(): Float', @GetGameObjectMyScaleZ);
-  Script.AddFunction(' function GetGameObjectScaleZByHandle(gohandle: Integer): Float', @GetGameObjectScaleZByHandle);
-  Script.AddFunction('procedure SetGameObjectMyScale(x: Float; y: Float; z: Float)', @SetGameObjectMyScale);
-  Script.AddFunction('procedure SetGameObjectScaleByHandle(gohandle: Integer; x: Float; y: Float; z: Float)', @SetGameObjectScaleByHandle);
-  Script.AddFunction(' function GetGameObjectMyTrackPointMoveStepInterval(): Integer', @GetGameObjectMyTrackPointMoveStepInterval);
-  Script.AddFunction(' function GetGameObjectTrackPointMoveStepIntervalByHandle(gohandle: Integer): Integer', @GetGameObjectTrackPointMoveStepIntervalByHandle);
-  Script.AddFunction('procedure SetGameObjectTrackPointMoveStepIntervalByHandle(gohandle: Integer; movestepinterval: Integer)', @SetGameObjectTrackPointMoveStepIntervalByHandle);
-  Script.AddFunction(' function GetGameObjectPositionXByHandle(gohandle: Integer): Float', @GetGameObjectPositionXByHandle);
-  Script.AddFunction('procedure SetGameObjectMyTrackPointMoveStepInterval(movestepinterval: Integer)', @SetGameObjectMyTrackPointMoveStepInterval);
-  Script.AddFunction(' function GetGameObjectMyTrackPointMoveStep(): Float', @GetGameObjectMyTrackPointMoveStep);
-  Script.AddFunction(' function GetGameObjectTrackPointMoveStepByHandle(gohandle: Integer): Float', @GetGameObjectTrackPointMoveStepByHandle);
-  Script.AddFunction('procedure SetGameObjectMyTrackPointMoveStep(movestep: Float)', @SetGameObjectMyTrackPointMoveStep);
-  Script.AddFunction('procedure SetGameObjectTrackPointMoveStepByHandle(gohandle: Integer; movestep: Float)', @SetGameObjectTrackPointMoveStepByHandle);
-  Script.AddFunction(' function GetGameObjectMyTrackPointTurnStepInterval(): Integer', @GetGameObjectMyTrackPointTurnStepInterval);
-  Script.AddFunction(' function GetGameObjectTrackPointTurnStepIntervalByHandle(gohandle: Integer): Integer', @GetGameObjectTrackPointTurnStepIntervalByHandle);
-  Script.AddFunction('procedure SetGameObjectMyTrackPointTurnStepInterval(turnstepinterval: Integer)', @SetGameObjectMyTrackPointTurnStepInterval);
-  Script.AddFunction('procedure SetGameObjectTrackPointTurnStepIntervalByHandle(gohandle: Integer; turnstepinterval: Integer)', @SetGameObjectTrackPointTurnStepIntervalByHandle);
-  Script.AddFunction(' function GetGameObjectMyTrackPointTurnStep(): Float', @GetGameObjectMyTrackPointTurnStep);
-  Script.AddFunction(' function GetGameObjectTrackPointTurnStepByHandle(gohandle: Integer): Float', @GetGameObjectTrackPointTurnStepByHandle);
-  Script.AddFunction('procedure SetGameObjectMyTrackPointTurnStep(turnstep: Float)', @SetGameObjectMyTrackPointTurnStep);
-  Script.AddFunction('procedure SetGameObjectTrackPointTurnStepByHandle(gohandle: Integer; turnstep: Float)', @SetGameObjectTrackPointTurnStepByHandle);
-  Script.AddFunction('procedure SetGameObjectTrackPointFollowAutoMovement(gohandle: Integer; bauto: Boolean)', @SetGameObjectTrackPointFollowAutoMovement);
-  Script.AddFunction('procedure SetGameObjectTrackPointFollowMinMoveStep(gohandle: Integer; min: Float)', @SetGameObjectTrackPointFollowMinMoveStep);
-  Script.AddFunction('procedure SetGameObjectTrackPointFollowMaxMoveStep(gohandle: Integer; max: Float)', @SetGameObjectTrackPointFollowMaxMoveStep);
-  Script.AddFunction('procedure SetGameObjectTrackPointFollowMinTurnStep(gohandle: Integer; min: Float)', @SetGameObjectTrackPointFollowMinTurnStep);
-  Script.AddFunction('procedure SetGameObjectTrackPointFollowMaxTurnStep(gohandle: Integer; max: Float)', @SetGameObjectTrackPointFollowMaxTurnStep);
-  Script.AddFunction('procedure SetGameObjectTrackPointFollowMoveMaxRange(gohandle: Integer; range: Float)', @SetGameObjectTrackPointFollowMoveMaxRange);
-  Script.AddFunction('procedure SetGameObjectTrackPointFollowAnimMove(gohandle: Integer; const s: String)', @SetGameObjectTrackPointFollowAnimMove);
-  Script.AddFunction('procedure SetGameObjectTrackPointFollowAnimStand(gohandle: Integer; const s: String)', @SetGameObjectTrackPointFollowAnimStand);
-  Script.AddFunction(' function GetGameObjectMyVirtualUpX(): Float', @GetGameObjectMyVirtualUpX);
-  Script.AddFunction(' function GetGameObjectMyVirtualUpY(): Float', @GetGameObjectMyVirtualUpY);
-  Script.AddFunction(' function GetGameObjectMyVirtualUpZ(): Float', @GetGameObjectMyVirtualUpZ);
-  Script.AddFunction(' function GetGameObjectVirtualUpXByHandle(gohandle: Integer): Float', @GetGameObjectVirtualUpXByHandle);
-  Script.AddFunction(' function GetGameObjectVirtualUpYByHandle(gohandle: Integer): Float', @GetGameObjectVirtualUpYByHandle);
-  Script.AddFunction(' function GetGameObjectVirtualUpZByHandle(gohandle: Integer): Float', @GetGameObjectVirtualUpZByHandle);
-  Script.AddFunction('procedure SetGameObjectMyVirtualUp(x: Float; y: Float; z: Float)', @SetGameObjectMyVirtualUp);
-  Script.AddFunction('procedure SetGameObjectVirtualUpByHandle(gohandle: Integer; x: Float; y: Float; z: Float)', @SetGameObjectVirtualUpByHandle);
-  Script.AddFunction(' function GetGameObjectStateTargetPositionXByHandle(gohandle: Integer): Float', @GetGameObjectStateTargetPositionXByHandle);
-  Script.AddFunction(' function GetGameObjectStateTargetPositionYByHandle(gohandle: Integer): Float', @GetGameObjectStateTargetPositionYByHandle);
-  Script.AddFunction(' function GetGameObjectStateTargetPositionZByHandle(gohandle: Integer): Float', @GetGameObjectStateTargetPositionZByHandle);
-  Script.AddFunction(' function GetGameObjectMyStateTargetPositionX(): Float', @GetGameObjectMyStateTargetPositionX);
-  Script.AddFunction(' function GetGameObjectMyStateTargetPositionY(): Float', @GetGameObjectMyStateTargetPositionY);
-  Script.AddFunction(' function GetGameObjectMyStateTargetPositionZ(): Float', @GetGameObjectMyStateTargetPositionZ);
-  Script.AddFunction('procedure SetGameObjectMyStateTargetPosition(x: Float; y: Float; z: Float)', @SetGameObjectMyStateTargetPosition);
-  Script.AddFunction('procedure SetGameObjectStateTargetPositionByHandle(gohandle: Integer; x: Float; y: Float; z: Float)', @SetGameObjectStateTargetPositionByHandle);
-  Script.AddFunction(' function GetGameObjectMyStateMachineInterval(): Integer', @GetGameObjectMyStateMachineInterval);
-  Script.AddFunction(' function GetGameObjectStateMachineIntervalByHandle(gohandle: Integer): Integer', @GetGameObjectStateMachineIntervalByHandle);
-  Script.AddFunction('procedure SetGameObjectMyStateMachineInterval(interval: Integer)', @SetGameObjectMyStateMachineInterval);
-  Script.AddFunction('procedure SetGameObjectStateMachineIntervalByHandle(gohandle: Integer; interval: Integer)', @SetGameObjectStateMachineIntervalByHandle);
-  Script.AddFunction(' function GetGameObjectMyStateName(): String', @GetGameObjectMyStateName);
-  Script.AddFunction(' function GetGameObjectStateNameByHandle(gohandle: Integer): String', @GetGameObjectStateNameByHandle);
-  Script.AddFunction('procedure GameObjectMySwitchToState(const statename: String)', @GameObjectMySwitchToState);
-  Script.AddFunction('procedure GameObjectSwitchToStateByHandle(gohandle: Integer; const statename: String)', @GameObjectSwitchToStateByHandle);
-  Script.AddFunction('procedure ReloadGameObjectBaseName(gohandle: Integer; const aracename, anewbase: String)', @Sub_0064826C);
-  Script.AddFunction('procedure ReloadGameObjectProperties(gohandle: Integer; const aracename, anewbase: String)', @ReloadGameObjectProperties);
-  Script.AddFunction(' function GetGameObjectBaseNameByIndex(const playername: String; index: Integer): String', @GetGameObjectBaseNameByIndex);
-  Script.AddFunction(' function GetGameObjectMyBaseName(): String', @GetGameObjectMyBaseName);
-  Script.AddFunction(' function GetGameObjectPlayerNameByHandle(gohandle: Integer): String', @GetGameObjectPlayerNameByHandle);
-  Script.AddFunction(' function GetGameObjectBaseNameByHandle(gohandle: Integer): String', @GetGameObjectBaseNameByHandle);
-  Script.AddFunction(' function GetGameObjectCustomNameByHandle(gohandle: Integer): String', @GetGameObjectCustomNameByHandle);
-  Script.AddFunction('procedure SetGameObjectCustomNameByHandle(gohandle: Integer; const sname: String)', @SetGameObjectCustomNameByHandle);
-  Script.AddFunction(' function GetGameObjectMyIndex(): Integer', @GetGameObjectMyIndex);
-  Script.AddFunction(' function GetGameObjectCustomNameByIndex(const playername: String; index: Integer): String', @GetGameObjectCustomNameByIndex);
-  Script.AddFunction('procedure GameObjectByIndexSwitchToState(const playername: String; index: Integer; const statename: String)', @GameObjectByIndexSwitchToState);
-  Script.AddFunction('procedure SetGameObjectMyPlayerName(const newplayername: String)', @SetGameObjectMyPlayerName);
-  Script.AddFunction('procedure SetGameObjectPlayerNameByHandle(gohandle: Integer; const newplayername: String)', @SetGameObjectPlayerNameByHandle);
-  Script.AddFunction('procedure SetGameObjectMyVirtualDirection(x: Float; y: Float; z: Float)', @SetGameObjectMyVirtualDirection);
-  Script.AddFunction('procedure SetGameObjectVirtualDirectionByHandle(gohandle: Integer; x: Float; y: Float; z: Float)', @SetGameObjectVirtualDirectionByHandle);
-  Script.AddFunction(' function GetGameObjectMyEpsilonDistance(): Float', @GetGameObjectMyEpsilonDistance);
-  Script.AddFunction(' function GetGameObjectEpsilonDistanceByHandle(gohandle: Integer): Float', @GetGameObjectEpsilonDistanceByHandle);
-  Script.AddFunction('procedure SetGameObjectMyEpsilonDistance(epsilondistance: Float)', @SetGameObjectMyEpsilonDistance);
-  Script.AddFunction('procedure SetGameObjectEpsilonDistanceByHandle(gohandle: Integer; epsilondistance: Float)', @SetGameObjectEpsilonDistanceByHandle);
-  Script.AddFunction(' function GetGameObjectMyEpsilonAngle(): Float', @GetGameObjectMyEpsilonAngle);
-  Script.AddFunction(' function GetGameObjectEpsilonAngleByHandle(gohandle: Integer): Float', @GetGameObjectEpsilonAngleByHandle);
-  Script.AddFunction('procedure SetGameObjectMyEpsilonAngle(epsilonangle: Float)', @SetGameObjectMyEpsilonAngle);
-  Script.AddFunction('procedure SetGameObjectEpsilonAngleByHandle(gohandle: Integer; epsilonangle: Float)', @SetGameObjectEpsilonAngleByHandle);
-  Script.AddFunction('procedure GameObjectMyCreatePath(startx: Float; starty: Float; startz: Float; endx: Float; endy: Float; endz: Float)', @Sub_00648834);
-  Script.AddFunction('procedure GameObjectMyAddPath(endx: Float; endy: Float; endz: Float)', @Sub_006489A8);
-  Script.AddFunction('procedure SetGameObjectMyOffsetY(y: Float)', @SetGameObjectMyOffsetY);
-  Script.AddFunction('procedure SetGameObjectOffsetYByHandle(gohandle: Integer; y: Float)', @SetGameObjectOffsetYByHandle);
-  Script.AddFunction(' function GetGameObjectMyOffsetY: Float', @GetGameObjectMyOffsetY);
-  Script.AddFunction(' function GetGameObjectOffsetYByHandle(const gohandle: Integer): Float', @GetGameObjectOffsetYByHandle);
-  Script.AddFunction('procedure SetGameObjectMyTargetObjectByHandle(gohandle: Integer)', @SetGameObjectMyTargetObjectByHandle);
-  Script.AddFunction('procedure SetGameObjectTargetObjectByHandle(gohandle: Integer; targetgohandle: Integer)', @SetGameObjectTargetObjectByHandle);
-  Script.AddFunction('procedure SetGameObjectMyTargetRotatingMode(const rotatingmode: String)', @SetGameObjectMyTargetRotatingMode);
-  Script.AddFunction('procedure SetGameObjectTargetRotatingModeByHandle(gohandle: Integer; const rotatingmode: String)', @SetGameObjectTargetRotatingModeByHandle);
-  Script.AddFunction(' function GameObjectMySetupRotatingToDirection(dirx, diry, dirz: Float; const sturnleft: String; const sturnright: String; const sidle: String; fanimangle: Float; animtimeinterval: Integer; fminturnangle: Float; busecycles: Boolean): Boolean', @Sub_00648D14);
-  Script.AddFunction(' function GameObjectMySetupRotatingToTarget(posx, posy, posz: Float; const sturnleft: String; const sturnright: String; const sidle: String; fanimangle: Float; animtimeinterval: Integer; fminturnangle: Float; busecycles: Boolean): Boolean', @Sub_00648EA4);
-  Script.AddFunction(' function GameObjectSetupRotatingToDirectionByHandle(gohnd: Integer; dirx, diry, dirz: Float; const turnleft, turnright, idle: String; animangle: Float; animtimeinterval: Integer; minturnangle: Float; usecycles: Boolean): Boolean', @Sub_00649034);
-  Script.AddFunction(' function GameObjectSetupRotatingToTargetByHandle(gohnd: Integer; posx, posy, posz: Float; const turnleft, turnright, idle: String; animangle: Float; animtimeinterval: Integer; minturnangle: Float; usecycles: Boolean): Boolean', @Sub_006491BC);
-  Script.AddFunction('procedure SetGameObjectMyRotatingTargetVector(x: Float; y: Float; z: Float)', @SetGameObjectMyRotatingTargetVector);
-  Script.AddFunction('procedure SetGameObjectRotatingTargetVectorByHandle(gohandle: Integer; x: Float; y: Float; z: Float)', @SetGameObjectRotatingTargetVectorByHandle);
-  Script.AddFunction('procedure GetGameObjectMyRotatingTargetVector(var x: Float; var y: Float; var z: Float)', @GetGameObjectMyRotatingTargetVector);
-  Script.AddFunction('procedure GetGameObjectRotatingTargetVectorByHandle(gohandle: Integer; var x: Float; var y: Float; var z: Float)', @GetGameObjectRotatingTargetVectorByHandle);
-  Script.AddFunction('procedure SetGameObjectMyRotatingTargetCoords(x: Float; y: Float; z: Float)', @SetGameObjectMyRotatingTargetCoords);
-  Script.AddFunction('procedure SetGameObjectRotatingTargetCoordsByHandle(gohandle: Integer; x: Float; y: Float; z: Float)', @SetGameObjectRotatingTargetCoordsByHandle);
-  Script.AddFunction('procedure GetGameObjectMyRotatingTargetCoords(var x: Float;var y: Float;var  z: Float)', @GetGameObjectMyRotatingTargetCoords);
-  Script.AddFunction('procedure GetGameObjectRotatingTargetCoordsByHandle(gohandle: Integer; var x: Float; var y: Float; var z: Float)', @GetGameObjectRotatingTargetCoordsByHandle);
-  Script.AddFunction(' function GetGameObjectOnStateFrameChangedByHandle(gohandle: Integer): String', @GetGameObjectOnStateFrameChangedByHandle);
-  Script.AddFunction('procedure SetGameObjectOnStateFrameChangedByHandle(gohandle: Integer; const state: String)', @SetGameObjectOnStateFrameChangedByHandle);
-  Script.AddFunction(' function GetGameObjectMyOnStateFrameChanged(): String', @GetGameObjectMyOnStateFrameChanged);
-  Script.AddFunction('procedure SetGameObjectMyOnStateFrameChanged(const state: String)', @SetGameObjectMyOnStateFrameChanged);
-  Script.AddFunction(' function GetGameObjectOnStateEndFrameReachedByHandle(gohandle: Integer): String', @GetGameObjectOnStateEndFrameReachedByHandle);
-  Script.AddFunction('procedure SetGameObjectOnStateEndFrameReachedByHandle(gohandle: Integer; const state: String)', @SetGameObjectOnStateEndFrameReachedByHandle);
-  Script.AddFunction(' function GetGameObjectMyOnStateEndFrameReached(): String', @GetGameObjectMyOnStateEndFrameReached);
-  Script.AddFunction('procedure SetGameObjectMyOnStateEndFrameReached(const state: String)', @SetGameObjectMyOnStateEndFrameReached);
-  Script.AddFunction(' function GetGameObjectOnStateStartFrameReachedByHandle(gohandle: Integer): String', @GetGameObjectOnStateStartFrameReachedByHandle);
-  Script.AddFunction('procedure SetGameObjectOnStateStartFrameReachedByHandle(gohandle: Integer; const state: String)', @SetGameObjectOnStateStartFrameReachedByHandle);
-  Script.AddFunction(' function GetGameObjectMyOnStateStartFrameReached(): String', @GetGameObjectMyOnStateStartFrameReached);
-  Script.AddFunction('procedure SetGameObjectMyOnStateStartFrameReached(const state: String)', @SetGameObjectMyOnStateStartFrameReached);
-  Script.AddFunction(' function GetGameObjectOnStatePointChangedByHandle(gohandle: Integer): String', @GetGameObjectOnStatePointChangedByHandle);
-  Script.AddFunction('procedure SetGameObjectOnStatePointChangedByHandle(gohandle: Integer; const state: String)', @SetGameObjectOnStatePointChangedByHandle);
-  Script.AddFunction(' function GetGameObjectMyOnStatePointChanged(): String', @GetGameObjectMyOnStatePointChanged);
-  Script.AddFunction('procedure SetGameObjectMyOnStatePointChanged(const state: String)', @SetGameObjectMyOnStatePointChanged);
-  Script.AddFunction(' function GetGameObjectOnStateEndPointReachedByHandle(gohandle: Integer): String', @GetGameObjectOnStateEndPointReachedByHandle);
-  Script.AddFunction('procedure SetGameObjectOnStateEndPointReachedByHandle(gohandle: Integer; const state: String)', @SetGameObjectOnStateEndPointReachedByHandle);
-  Script.AddFunction(' function GetGameObjectMyOnStateEndPointReached(): String', @GetGameObjectMyOnStateEndPointReached);
-  Script.AddFunction('procedure SetGameObjectMyOnStateEndPointReached(const state: String)', @SetGameObjectMyOnStateEndPointReached);
-  Script.AddFunction(' function GetGameObjectOnStateStartPointReachedByHandle(gohandle: Integer): String', @GetGameObjectOnStateStartPointReachedByHandle);
-  Script.AddFunction('procedure SetGameObjectOnStateStartPointReachedByHandle(gohandle: Integer; const state: String)', @SetGameObjectOnStateStartPointReachedByHandle);
-  Script.AddFunction(' function GetGameObjectMyOnStateStartPointReached(): String', @GetGameObjectMyOnStateStartPointReached);
-  Script.AddFunction('procedure SetGameObjectMyOnStateStartPointReached(const state: String)', @SetGameObjectMyOnStateStartPointReached);
-  Script.AddFunction('procedure SetGameObjectMyFly(fly: Boolean)', @SetGameObjectMyFly);
-  Script.AddFunction('procedure SetGameObjectFlyByHandle(gohandle: Integer; fly: Boolean)', @SetGameObjectFlyByHandle);
-  Script.AddFunction('procedure SetGameObjectMyArrow(startpositionx: Float; startpositiony: Float; startpositionz: Float; dirx: Float; diry: Float; dirz: Float; angle: Float; speed: Float; time: Float)', @SetGameObjectMyArrow);
-  Script.AddFunction('procedure SetGameObjectArrowByHandle(gohandle: Integer; startpositionx: Float; startpositiony: Float; startpositionz: Float; dirx: Float; diry: Float; dirz: Float; angle: Float; speed: Float; time: Float)', @SetGameObjectArrowByHandle);
-  Script.AddFunction(' function GetGameObjectMyTransformedVirtualDirectionX(): Float', @GetGameObjectMyTransformedVirtualDirectionX);
-  Script.AddFunction(' function GetGameObjectMyTransformedVirtualDirectionY(): Float', @GetGameObjectMyTransformedVirtualDirectionY);
-  Script.AddFunction(' function GetGameObjectMyTransformedVirtualDirectionZ(): Float', @GetGameObjectMyTransformedVirtualDirectionZ);
-  Script.AddFunction(' function GetGameObjectMyInterval(): Integer', @GetGameObjectMyInterval);
-  Script.AddFunction('procedure SetGameObjectMyInterval(interval: Integer)', @SetGameObjectMyInterval);
-  Script.AddFunction(' function GetGameObjectAnimationCyclesModeByHandle(gohandle: Integer): String', @GetGameObjectAnimationCyclesModeByHandle);
-  Script.AddFunction('procedure SetGameObjectAnimationCyclesModeByHandle(gohandle: Integer; const animationcyclesmode: String)', @SetGameObjectAnimationCyclesModeByHandle);
-  Script.AddFunction(' function GetGameObjectMyAnimationCyclesMode(): String', @GetGameObjectMyAnimationCyclesMode);
-  Script.AddFunction('procedure SetGameObjectMyAnimationCyclesMode(const animationcyclesmode: String)', @SetGameObjectMyAnimationCyclesMode);
-  Script.AddFunction(' function GetGameObjectOnStateEndCyclesReachedByHandle(gohandle: Integer): String', @GetGameObjectOnStateEndCyclesReachedByHandle);
-  Script.AddFunction('procedure SetGameObjectOnStateEndCyclesReachedByHandle(gohandle: Integer; const state: String)', @SetGameObjectOnStateEndCyclesReachedByHandle);
-  Script.AddFunction(' function GetGameObjectMyOnStateEndCyclesReached(): String', @GetGameObjectMyOnStateEndCyclesReached);
-  Script.AddFunction('procedure SetGameObjectMyOnStateEndCyclesReached(const state: String)', @SetGameObjectMyOnStateEndCyclesReached);
-  Script.AddFunction(' function GetGameObjectOnStateStartCyclesReachedByHandle(gohandle: Integer): String', @GetGameObjectOnStateStartCyclesReachedByHandle);
-  Script.AddFunction('procedure SetGameObjectOnStateStartCyclesReachedByHandle(gohandle: Integer; const state: String)', @SetGameObjectOnStateStartCyclesReachedByHandle);
-  Script.AddFunction(' function GetGameObjectMyOnStateStartCyclesReached(): String', @GetGameObjectMyOnStateStartCyclesReached);
-  Script.AddFunction('procedure SetGameObjectMyOnStateStartCyclesReached(const state: String)', @SetGameObjectMyOnStateStartCyclesReached);
-  Script.AddFunction(' function GetGameObjectOnStateDistanceToPointByHandle(gohandle: Integer): String', @GetGameObjectOnStateDistanceToPointByHandle);
-  Script.AddFunction('procedure SetGameObjectOnStateDistanceToPointByHandle(gohandle: Integer; const state: String; distance: Float)', @SetGameObjectOnStateDistanceToPointByHandle);
-  Script.AddFunction(' function GetGameObjectMyOnStateDistanceToPoint(): String', @GetGameObjectMyOnStateDistanceToPoint);
-  Script.AddFunction('procedure SetGameObjectMyOnStateDistanceToPoint(const state: String; distance: Float)', @SetGameObjectMyOnStateDistanceToPoint);
-  Script.AddFunction('procedure SetGameObjectMyArrowTargetCoords(startpositionx: Float; startpositiony: Float; startpositionz: Float; targetcoordx: Float; targetcoordy: Float; targetcoordz: Float; speed: Float; time: Float)', @SetGameObjectMyArrowTargetCoords);
-  Script.AddFunction('procedure SetGameObjectArrowTargetCoordsByHandle(gohandle: Integer; startpositionx: Float; startpositiony: Float; startpositionz: Float; targetcoordx: Float; targetcoordy: Float; targetcoordz: Float; speed: Float; time: Float)', @SetGameObjectArrowTargetCoordsByHandle);
-  Script.AddFunction('procedure SetGameObjectMyArrowTargetCoordsAngle(startpositionx: Float; startpositiony: Float; startpositionz: Float; targetcoordx: Float; targetcoordy: Float; targetcoordz: Float; angle: Float; time: Float)', @SetGameObjectMyArrowTargetCoordsAngle);
-  Script.AddFunction('procedure SetGameObjectArrowTargetCoordsAngleByHandle(gohandle: Integer; startpositionx: Float; startpositiony: Float; startpositionz: Float; targetcoordx: Float; targetcoordy: Float; targetcoordz: Float; angle: Float; time: Float)', @SetGameObjectArrowTargetCoordsAngleByHandle);
-  Script.AddFunction('procedure SetGameObjectArrowTargetCoordsAngleExByHandle(gohandle: Integer; startpositionx: Float; startpositiony: Float; startpositionz: Float; targetcoordx: Float; targetcoordy: Float; targetcoordz: Float; angle: Float; time: Float; visiblespeed: Float)', @SetGameObjectArrowTargetCoordsAngleExByHandle);
-  Script.AddFunction('procedure SetGameObjectMyOnStateDirectionReached(const state: String)', @SetGameObjectMyOnStateDirectionReached);
-  Script.AddFunction(' function GetGameObjectMyOnStateDirectionReached(): String', @GetGameObjectMyOnStateDirectionReached);
-  Script.AddFunction(' function GetGameObjectOnStateDirectionReachedByHandle(gohandle: Integer): String', @GetGameObjectOnStateDirectionReachedByHandle);
-  Script.AddFunction('procedure SetGameObjectOnStateDirectionReachedByHandle(gohandle: Integer; const state: String)', @SetGameObjectOnStateDirectionReachedByHandle);
-  Script.AddFunction('procedure SetGameObjectMyOnStateArrowTargetReached(const state: String)', @SetGameObjectMyOnStateArrowTargetReached);
-  Script.AddFunction('procedure SetGameObjectOnStateArrowTargetReachedByHandle(gohandle: Integer; const state: String)', @SetGameObjectOnStateArrowTargetReachedByHandle);
-  Script.AddFunction(' function GetGameObjectOnStateArrowTargetReachedByHandle(gohandle: Integer): String', @GetGameObjectOnStateArrowTargetReachedByHandle);
-  Script.AddFunction(' function GetGameObjectMyOnStateArrowTargetReached(): String', @GetGameObjectMyOnStateArrowTargetReached);
-  Script.AddFunction('procedure SetGameObjectMyArrowTargetEpsilonDistance(distance: Float)', @SetGameObjectMyArrowTargetEpsilonDistance);
-  Script.AddFunction(' function GetGameObjectMyArrowTargetEpsilonDistance(): Float', @GetGameObjectMyArrowTargetEpsilonDistance);
-  Script.AddFunction('procedure SetGameObjectArrowTargetEpsilonDistanceByHandle(gohandle: Integer; distance: Float)', @SetGameObjectArrowTargetEpsilonDistanceByHandle);
-  Script.AddFunction(' function GetGameObjectMyTargetObjectPlayerName(): String', @GetGameObjectMyTargetObjectPlayerName);
-  Script.AddFunction(' function GetGameObjectMyTargetObjectCustomName(): String', @GetGameObjectMyTargetObjectCustomName);
-  Script.AddFunction('procedure GameObjectExecuteStateByHandle(gohandle: Integer; const state: String)', @GameObjectExecuteStateByHandle);
-  Script.AddFunction(' function GetGameObjectDelayExecuteStateNameByHandle(gohandle: Integer): String', @GetGameObjectDelayExecuteStateNameByHandle);
-  Script.AddFunction('procedure GameObjectClearVariablesByHandle(gohandle: Integer)', @GameObjectClearVariablesByHandle);
-  Script.AddFunction('procedure GameObjectDelayExecuteStateByHandle(gohandle: Integer; const state: String; ftime: Float)', @GameObjectDelayExecuteStateByHandle);
-  Script.AddFunction('procedure GameObjectMyDelayExecuteState(const state: String; ftime: Float)', @GameObjectMyDelayExecuteState);
-  Script.AddFunction('procedure GameObjectCancelDelayExecuteStateByHandle(gohandle: Integer)', @GameObjectCancelDelayExecuteStateByHandle);
-  Script.AddFunction('procedure GameObjectMyCancelDelayExecuteState', @GameObjectMyCancelDelayExecuteState);
-  Script.AddFunction('procedure SetGameObjectValueByHandle(gohandle: Integer; const key: String; const value: String)', @SetGameObjectValueByHandle);
-  Script.AddFunction(' function GetGameObjectValueByHandle(gohandle: Integer; const key: String): String', @GetGameObjectValueByHandle);
-  Script.AddFunction(' function GetGameObjectPlayableObjectByHandle(gohandle: Integer): Boolean', @GetGameObjectPlayableObjectByHandle);
-  Script.AddFunction('procedure SetGameObjectPlayableObjectByHandle(gohandle: Integer; playableobject: Boolean)', @SetGameObjectPlayableObjectByHandle);
-  Script.AddFunction(' function GetGameObjectMyPlayableObject(): Boolean', @GetGameObjectMyPlayableObject);
-  Script.AddFunction('procedure SetGameObjectMyPlayableObject(playableobject: Boolean)', @SetGameObjectMyPlayableObject);
-  Script.AddFunction('procedure SetGameObjectMyOnStateObservationTargetReached(const state: String)', @SetGameObjectMyOnStateObservationTargetReached);
-  Script.AddFunction(' function GetGameObjectMyOnStateObservationTargetReached(): String', @GetGameObjectMyOnStateObservationTargetReached);
-  Script.AddFunction('procedure SetGameObjectOnStateObservationTargetReachedByHandle(gohandle: Integer; const state: String)', @SetGameObjectOnStateObservationTargetReachedByHandle);
-  Script.AddFunction(' function GetGameObjectOnStateObservationTargetReachedByHandle(gohandle: Integer): String', @GetGameObjectOnStateObservationTargetReachedByHandle);
-  Script.AddFunction(' function GetGameObjectMyGroupName(): String', @GetGameObjectMyGroupName);
-  Script.AddFunction(' function GetGameObjectGroupNameByHandle(gohandle: Integer): String', @GetGameObjectGroupNameByHandle);
-  Script.AddFunction('procedure SetGameObjectPickedByHandle(gohandle: Integer; picked: Boolean)', @SetGameObjectPickedByHandle);
-  Script.AddFunction('procedure SetGameObjectMyPicked(picked: Boolean)', @SetGameObjectMyPicked);
-  Script.AddFunction(' function GetGameObjectPickedByHandle(gohandle: Integer): Boolean', @GetGameObjectPickedByHandle);
-  Script.AddFunction(' function GetGameObjectMyPicked(): Boolean', @GetGameObjectMyPicked);
-  Script.AddFunction('procedure GameObjectMyExecuteState(const state: String)', @GameObjectMyExecuteState);
-  Script.AddFunction(' function GetGameObjectMyDistanceTo(const toplayername: String; const tocustomname: String): Float', @GetGameObjectMyDistanceTo);
-  Script.AddFunction(' function GetGameObjectDistanceToByHandle(gohandle: Integer; togohandle: Integer): Float', @GetGameObjectDistanceToByHandle);
-  Script.AddFunction('procedure GameObjectPFXCreateByHandle(gohandle: Integer; const managername: String; const key: String)', @GameObjectPFXCreateByHandle);
-  Script.AddFunction('procedure GameObjectPFXInitialVelocityByHandle(gohandle: Integer; const managername: String; const key: String; initialvelocityx: Float; initialvelocityy: Float; initialvelocityz: Float)', @GameObjectPFXInitialVelocityByHandle);
-  Script.AddFunction('procedure GameObjectPFXVelocityDispersionByHandle(gohandle: Integer; const managername: String; const key: String; velocitydispersion: Float)', @GameObjectPFXVelocityDispersionByHandle);
-  Script.AddFunction('procedure GameObjectPFXInitialPositionByHandle(gohandle: Integer; const managername: String; const key: String; initialpositionx: Float; initialpositiony: Float; initialpositionz: Float)', @GameObjectPFXInitialPositionByHandle);
-  Script.AddFunction('procedure GameObjectPFXPositionDispersionByHandle(gohandle: Integer; const managername: String; const key: String; positiondispersion: Float)', @GameObjectPFXPositionDispersionByHandle);
-  Script.AddFunction('procedure GameObjectPFXPositionDispersionRangeByHandle(gohandle: Integer; const managername: String; const key: String; positiondispersionrangex: Float; positiondispersionrangey: Float; positiondispersionrangez: Float)', @GameObjectPFXPositionDispersionRangeByHandle);
-  Script.AddFunction('procedure GameObjectPFXParticleIntervalByHandle(gohandle: Integer; const managername: String; const key: String; particleinterval: Float)', @GameObjectPFXParticleIntervalByHandle);
-  Script.AddFunction('procedure GameObjectPFXVelocityModeByHandle(gohandle: Integer; const managername: String; const key: String; const velocitymode: String)', @GameObjectPFXVelocityModeByHandle);
-  Script.AddFunction('procedure GameObjectPFXDispersionModeByHandle(gohandle: Integer; const managername: String; const key: String; const dispersionmode: String)', @GameObjectPFXDispersionModeByHandle);
-  Script.AddFunction('procedure GameObjectPFXEnabledByHandle(gohandle: Integer; const managername: String; const key: String; enabled: Boolean)', @GameObjectPFXEnabledByHandle);
-  Script.AddFunction('procedure GameObjectPFXClearByHandle(gohandle: Integer)', @GameObjectPFXClearByHandle);
-  Script.AddFunction('procedure GameObjectPFXDeleteByHandle(gohandle: Integer; const managername: String; const key: String)', @GameObjectPFXDeleteByHandle);
-  Script.AddFunction('procedure MyGameObjectPFXCreate(const managername: String; const key: String)', @MyGameObjectPFXCreate);
-  Script.AddFunction('procedure MyGameObjectPFXInitialVelocity(const managername: String; const key: String; initialvelocityx: Float; initialvelocityy: Float; initialvelocityz: Float)', @MyGameObjectPFXInitialVelocity);
-  Script.AddFunction('procedure MyGameObjectPFXVelocityDispersion(const managername: String; const key: String; velocitydispersion: Float)', @MyGameObjectPFXVelocityDispersion);
-  Script.AddFunction('procedure MyGameObjectPFXInitialPosition(const managername: String; const key: String; initialpositionx: Float; initialpositiony: Float; initialpositionz: Float)', @MyGameObjectPFXInitialPosition);
-  Script.AddFunction('procedure MyGameObjectPFXPositionDispersion(const managername: String; const key: String; positiondispersion: Float)', @MyGameObjectPFXPositionDispersion);
-  Script.AddFunction('procedure MyGameObjectPFXPositionDispersionRange(const managername: String; const key: String; positiondispersionrangex: Float; positiondispersionrangey: Float; positiondispersionrangez: Float)', @MyGameObjectPFXPositionDispersionRange);
-  Script.AddFunction('procedure MyGameObjectPFXParticleInterval(const managername: String; const key: String; particleinterval: Float)', @MyGameObjectPFXParticleInterval);
-  Script.AddFunction('procedure MyGameObjectPFXVelocityMode(const managername: String; const key: String; const velocitymode: String)', @MyGameObjectPFXVelocityMode);
-  Script.AddFunction('procedure MyGameObjectPFXDispersionMode(const managername: String; const key: String; const dispersionmode: String)', @MyGameObjectPFXDispersionMode);
-  Script.AddFunction('procedure MyGameObjectPFXEnabled(const managername: String; const key: String; enabled: Boolean)', @MyGameObjectPFXEnabled);
-  Script.AddFunction('procedure MyGameObjectPFXClear()', @MyGameObjectPFXClear);
-  Script.AddFunction('procedure MyGameObjectPFXDelete(const managername: String; const key: String)', @MyGameObjectPFXDelete);
-  Script.AddFunction(' function GetGameObjectMyGrHandle(): Integer', @GetGameObjectMyGrHandle);
-  Script.AddFunction(' function GetGameObjectMyFBAnimationCycleName(): String', @GetGameObjectMyFBAnimationCycleName);
-  Script.AddFunction(' function GetGameObjectFBAnimationCycleNameByHandle(gohandle: Integer): String', @GetGameObjectFBAnimationCycleNameByHandle);
-  Script.AddFunction('procedure SetGameObjectMyLODActorName(const lodactorname: String)', @SetGameObjectMyLODActorName);
-  Script.AddFunction('procedure SetGameObjectLODActorNameByHandle(gohandle: Integer; const lodactorname: String)', @SetGameObjectLODActorNameByHandle);
-  Script.AddFunction('procedure ReloadGameObjectLodActorByHandle(gohandle: Integer; const asubfrom, asubnew: String)', @Sub_0064BC24);
-  Script.AddFunction(' function GetGameObjectMyCountChild(): Integer', @GetGameObjectMyCountChild);
-  Script.AddFunction(' function GetGameObjectAllChildByCustomNameToArrayByHandle(gohandle: Integer; const scustom: String): Integer', @GetGameObjectAllChildByCustomNameToArrayByHandle);
-  Script.AddFunction(' function GetGameObjectCountChildByHandle(gohandle: Integer): Integer', @GetGameObjectCountChildByHandle);
-  Script.AddFunction(' function GetGameObjectGOHandleChildByHandle(gohandle: Integer; index: Integer): Integer', @GetGameObjectGOHandleChildByHandle);
-  Script.AddFunction(' function GetGameObjectGOHandleChildByBaseName(gohandle: Integer; const arace: String; const abase: String): Integer', @GetGameObjectGOHandleChildByBaseName);
-  Script.AddFunction(' function GetGameObjectGOHandleChildByCustomName(gohandle: Integer; const aname: String): Integer', @GetGameObjectGOHandleChildByCustomName);
-  Script.AddFunction(' function GetGameObjectMyLODActorName(): String', @GetGameObjectMyLODActorName);
-  Script.AddFunction(' function GetGameObjectLODActorNameByHandle(gohandle: Integer): String', @GetGameObjectLODActorNameByHandle);
-  Script.AddFunction(' function GetGameObjectMyTrackPointCount(): Integer', @GetGameObjectMyTrackPointCount);
-  Script.AddFunction(' function GetGameObjectTrackPointCountByHandle(gohandle: Integer): Integer', @GetGameObjectTrackPointCountByHandle);
-  Script.AddFunction(' function GetGameObjectTrackPointCurrentPointDirectionXByHandle(gohandle: Integer): Float', @GetGameObjectTrackPointCurrentPointDirectionXByHandle);
-  Script.AddFunction(' function GetGameObjectTrackPointCurrentPointDirectionYByHandle(gohandle: Integer): Float', @GetGameObjectTrackPointCurrentPointDirectionYByHandle);
-  Script.AddFunction(' function GetGameObjectTrackPointCurrentPointDirectionZByHandle(gohandle: Integer): Float', @GetGameObjectTrackPointCurrentPointDirectionZByHandle);
-  Script.AddFunction(' function GetGameObjectTrackPointIndexDirectionXByHandle(gohandle: Integer; index: Integer): Float', @GetGameObjectTrackPointIndexDirectionXByHandle);
-  Script.AddFunction(' function GetGameObjectTrackPointIndexDirectionYByHandle(gohandle: Integer; index: Integer): Float', @GetGameObjectTrackPointIndexDirectionYByHandle);
-  Script.AddFunction(' function GetGameObjectTrackPointIndexDirectionZByHandle(gohandle: Integer; index: Integer): Float', @GetGameObjectTrackPointIndexDirectionZByHandle);
-  Script.AddFunction(' function GetGameObjectMyLODActorNameExists(const inputstr: String): Boolean', @GetGameObjectMyLODActorNameExists);
-  Script.AddFunction(' function GetGameObjectLODActorNameExistsByHandle(gohandle: Integer; const inputstr: String): Boolean', @GetGameObjectLODActorNameExistsByHandle);
-  Script.AddFunction(' function GetGameObjectRelativePositionByHandle(gohandle: Integer; gohandlesecond: Integer): String', @GetGameObjectRelativePositionByHandle);
-  Script.AddFunction(' function GetGameObjectMyRelativePositionByHandle(gohandle: Integer): String', @GetGameObjectMyRelativePositionByHandle);
-  Script.AddFunction(' function GetGameObjectRelativeAngleByHandle(gohandle: Integer; gohandlesecond: Integer): Float', @GetGameObjectRelativeAngleByHandle);
-  Script.AddFunction(' function GetGameObjectMyRelativeAngleByHandle(gohandle: Integer): Float', @GetGameObjectMyRelativeAngleByHandle);
-  Script.AddFunction('procedure SetGameObjectIntValueByHandle(gohandle: Integer; const key: String; value: Integer)', @SetGameObjectIntValueByHandle);
-  Script.AddFunction(' function GetGameObjectIntValueByHandle(gohandle: Integer; const key: String): Integer', @GetGameObjectIntValueByHandle);
-  Script.AddFunction('procedure SetGameObjectFloatValueByHandle(gohandle: Integer; const key: String; value: Float)', @SetGameObjectFloatValueByHandle);
-  Script.AddFunction(' function GetGameObjectFloatValueByHandle(gohandle: Integer; const key: String): Float', @GetGameObjectFloatValueByHandle);
-  Script.AddFunction(' function GetGameObjectGrHandleByHandle(gohandle: Integer): Integer', @GetGameObjectGrHandleByHandle);
-  Script.AddFunction('procedure SetGameObjectMyArrowSpeedFactor(speedfactor: Float)', @SetGameObjectMyArrowSpeedFactor);
-  Script.AddFunction('procedure SetGameObjectArrowSpeedFactorByHandle(gohandle: Integer; speedfactor: Float)', @SetGameObjectArrowSpeedFactorByHandle);
-  Script.AddFunction(' function GetGameObjectRelativeQuarterIntByHandleToPoint(gohandle: Integer; x, y, z, fov: Float): Integer', @GetGameObjectRelativeQuarterIntByHandleToPoint);
-  Script.AddFunction(' function GetGameObjectQuarterDistanceByHandleToPoint(gohandle: Integer; x, y, z: Float): Float', @GetGameObjectQuarterDistanceByHandleToPoint);
-  Script.AddFunction(' function GetGameObjectMyRelativeQuarterByHandle(targetgohandle: Integer): String', @GetGameObjectMyRelativeQuarterByHandle);
-  Script.AddFunction(' function GetGameObjectMyRelativeQuarterIntByHandle(targetgohandle: Integer): Integer', @GetGameObjectMyRelativeQuarterIntByHandle);
-  Script.AddFunction(' function GetGameObjectRelativeQuarterByHandle(gohandle: Integer; targetgohandle: Integer): String', @GetGameObjectRelativeQuarterByHandle);
-  Script.AddFunction(' function GetGameObjectRelativeQuarterIntByHandle(gohandle: Integer; targetgohandle: Integer): Integer', @GetGameObjectRelativeQuarterIntByHandle);
-  Script.AddFunction(' function GetGameObjectMyEnemyUnit(enemygohandle: Integer): Boolean', @GetGameObjectMyEnemyUnit);
-  Script.AddFunction(' function GetGameObjectMyOnStateFBEndCyclesReached(): String', @GetGameObjectMyOnStateFBEndCyclesReached);
-  Script.AddFunction('procedure SetGameObjectMyOnStateFBEndCyclesReached(const state: String)', @SetGameObjectMyOnStateFBEndCyclesReached);
-  Script.AddFunction('procedure SetGameObjectOnStateFBEndCyclesReachedByHandle(gohandle: Integer; const state: String)', @SetGameObjectOnStateFBEndCyclesReachedByHandle);
-  Script.AddFunction(' function GetGameObjectOnStateFBEndCyclesReachedByHandle(gohandle: Integer): String', @GetGameObjectOnStateFBEndCyclesReachedByHandle);
-  Script.AddFunction(' function GetGameObjectMySqrDistanceTo(const toplayername: String; const tocustomname: String): Float', @GetGameObjectMySqrDistanceTo);
-  Script.AddFunction(' function GetGameObjectSqrDistanceToByHandle(gohandle: Integer; togohandle: Integer): Float', @GetGameObjectSqrDistanceToByHandle);
-  Script.AddFunction(' function GetGameObjectMySqrDistanceToByHandle(togohandle: Integer): Float', @GetGameObjectMySqrDistanceToByHandle);
-  Script.AddFunction(' function GetGameObjectTransformedVirtualDirectionXByHandle(gohandle: Integer): Float', @GetGameObjectTransformedVirtualDirectionXByHandle);
-  Script.AddFunction(' function GetGameObjectTransformedVirtualDirectionYByHandle(gohandle: Integer): Float', @GetGameObjectTransformedVirtualDirectionYByHandle);
-  Script.AddFunction(' function GetGameObjectTransformedVirtualDirectionZByHandle(gohandle: Integer): Float', @GetGameObjectTransformedVirtualDirectionZByHandle);
-  Script.AddFunction(' function GetGameObjectTransformedVirtualUpXByHandle(gohandle: Integer): Float', @GetGameObjectTransformedVirtualUpXByHandle);
-  Script.AddFunction(' function GetGameObjectTransformedVirtualUpYByHandle(gohandle: Integer): Float', @GetGameObjectTransformedVirtualUpYByHandle);
-  Script.AddFunction(' function GetGameObjectTransformedVirtualUpZByHandle(gohandle: Integer): Float', @GetGameObjectTransformedVirtualUpZByHandle);
-  Script.AddFunction(' function GetGameObjectMyRelativeQuarterExtByHandle(targetgohandle: Integer; fov: Float): String', @GetGameObjectMyRelativeQuarterExtByHandle);
-  Script.AddFunction(' function GetGameObjectMyRelativeQuarterIntExtByHandle(targetgohandle: Integer; fov: Float): Integer', @GetGameObjectMyRelativeQuarterIntExtByHandle);
-  Script.AddFunction(' function GetGameObjectRelativeQuarterExtByHandle(gohandle: Integer; targetgohandle: Integer; fov: Float): String', @GetGameObjectRelativeQuarterExtByHandle);
-  Script.AddFunction(' function GetGameObjectRelativeQuarterIntExtByHandle(gohandle: Integer; targetgohandle: Integer; fov: Float): Integer', @GetGameObjectRelativeQuarterIntExtByHandle);
-  Script.AddFunction(' function GetGameObjectMyCountCollidedObjects(): Integer', @GetGameObjectMyCountCollidedObjects);
-  Script.AddFunction(' function GetGameObjectCountCollidedObjectsByHandle(gohandle: Integer): Integer', @GetGameObjectCountCollidedObjectsByHandle);
-  Script.AddFunction(' function GetGameObjectMyCollidedGOHandle(index: Integer): Integer', @GetGameObjectMyCollidedGOHandle);
-  Script.AddFunction(' function GetGameObjectCollidedGOHandleByHandle(gohandle: Integer; index: Integer): Integer', @GetGameObjectCollidedGOHandleByHandle);
-  Script.AddFunction(' function GetGameObjectSTOHandleByHandle(gohandle: Integer): Integer', @GetGameObjectSTOHandleByHandle);
-  Script.AddFunction('procedure SetGameObjectSTOHandleByHandle(gohandle: Integer; stohandle: Integer)', @SetGameObjectSTOHandleByHandle);
-  Script.AddFunction(' function GetGameObjectSTOTypeByHandle(gohandle: Integer): Integer', @GetGameObjectSTOTypeByHandle);
-  Script.AddFunction(' function GetGameObjectSTArrowAngleByHandle(gohandle: Integer): Float', @GetGameObjectSTArrowAngleByHandle);
-  Script.AddFunction('procedure SetGameObjectSTArrowAngleByHandle(gohandle: Integer; angle: Float)', @SetGameObjectSTArrowAngleByHandle);
-  Script.AddFunction(' function GetGameObjectSTArrowAngleLastByteByHandle(gohandle: Integer): Byte', @GetGameObjectSTArrowAngleLastByteByHandle);
-  Script.AddFunction('procedure SetGameObjectSTArrowAngleLastByteByHandle(gohandle: Integer; b: Byte)', @SetGameObjectSTArrowAngleLastByteByHandle);
-  Script.AddFunction(' function GetGameObjectMyOnStateCollectingPointReached(): String', @GetGameObjectMyOnStateCollectingPointReached);
-  Script.AddFunction('procedure SetGameObjectMyOnStateCollectingPointReached(const state: String)', @SetGameObjectMyOnStateCollectingPointReached);
-  Script.AddFunction(' function GetGameObjectOnStateCollectingPointReachedByHandle(gohandle: Integer): String', @GetGameObjectOnStateCollectingPointReachedByHandle);
-  Script.AddFunction('procedure SetGameObjectOnStateCollectingPointReachedByHandle(gohandle: Integer; const state: String)', @SetGameObjectOnStateCollectingPointReachedByHandle);
-  Script.AddFunction(' function GetGameObjectFromGroupDirectionXByHandle(gohandle: Integer): Float', @GetGameObjectFromGroupDirectionXByHandle);
-  Script.AddFunction(' function GetGameObjectFromGroupDirectionYByHandle(gohandle: Integer): Float', @GetGameObjectFromGroupDirectionYByHandle);
-  Script.AddFunction(' function GetGameObjectFromGroupDirectionZByHandle(gohandle: Integer): Float', @GetGameObjectFromGroupDirectionZByHandle);
-  Script.AddFunction(' function GetGameObjectMyFromGroupDirectionX(): Float', @GetGameObjectMyFromGroupDirectionX);
-  Script.AddFunction(' function GetGameObjectMyFromGroupDirectionY(): Float', @GetGameObjectMyFromGroupDirectionY);
-  Script.AddFunction(' function GetGameObjectMyFromGroupDirectionZ(): Float', @GetGameObjectMyFromGroupDirectionZ);
-  Script.AddFunction(' function GetGameObjectBoolValueByHandle(gohandle: Integer; const key: String): Boolean', @GetGameObjectBoolValueByHandle);
-  Script.AddFunction('procedure SetGameObjectBoolValueByHandle(gohandle: Integer; const key: String; value: Boolean)', @SetGameObjectBoolValueByHandle);
-  Script.AddFunction('procedure SetGameObjectValueIndByHandle(gohandle: Integer; index: Integer; const value: String)', @SetGameObjectValueIndByHandle);
-  Script.AddFunction(' function GetGameObjectValueIndByHandle(gohandle: Integer; index: Integer): String', @GetGameObjectValueIndByHandle);
-  Script.AddFunction(' function GetGameObjectIntValueIndByHandle(gohandle: Integer; index: Integer): Integer', @GetGameObjectIntValueIndByHandle);
-  Script.AddFunction('procedure SetGameObjectIntValueIndByHandle(gohandle: Integer; index: Integer; value: Integer)', @SetGameObjectIntValueIndByHandle);
-  Script.AddFunction(' function GetGameObjectFloatValueIndByHandle(gohandle: Integer; index: Integer): Float', @GetGameObjectFloatValueIndByHandle);
-  Script.AddFunction('procedure SetGameObjectFloatValueIndByHandle(gohandle: Integer; index: Integer; value: Float)', @SetGameObjectFloatValueIndByHandle);
-  Script.AddFunction(' function GetGameObjectBoolValueIndByHandle(gohandle: Integer; index: Integer): Boolean', @GetGameObjectBoolValueIndByHandle);
-  Script.AddFunction('procedure SetGameObjectBoolValueIndByHandle(gohandle: Integer; index: Integer; value: Boolean)', @SetGameObjectBoolValueIndByHandle);
-  Script.AddFunction(' function GetGameObjectKeyNameIndByHandle(gohandle: Integer; index: Integer): String', @GetGameObjectKeyNameIndByHandle);
-  Script.AddFunction('procedure SetGameObjectKeyNameIndByHandle(gohandle: Integer; index: Integer; const name: String)', @SetGameObjectKeyNameIndByHandle);
-  Script.AddFunction(' function GetGameObjectMyBoolValue(const key: String): Boolean', @GetGameObjectMyBoolValue);
-  Script.AddFunction('procedure SetGameObjectMyBoolValue(const key: String; value: Boolean)', @SetGameObjectMyBoolValue);
-  Script.AddFunction('procedure SetGameObjectMyValueInd(index: Integer; const value: String)', @SetGameObjectMyValueInd);
-  Script.AddFunction(' function GetGameObjectMyValueInd(index: Integer): String', @GetGameObjectMyValueInd);
-  Script.AddFunction(' function GetGameObjectMyIntValueInd(index: Integer): Integer', @GetGameObjectMyIntValueInd);
-  Script.AddFunction('procedure SetGameObjectMyIntValueInd(index: Integer; value: Integer)', @SetGameObjectMyIntValueInd);
-  Script.AddFunction(' function GetGameObjectMyFloatValueInd(index: Integer): Float', @GetGameObjectMyFloatValueInd);
-  Script.AddFunction('procedure SetGameObjectMyFloatValueInd(index: Integer; value: Float)', @SetGameObjectMyFloatValueInd);
-  Script.AddFunction(' function GetGameObjectMyBoolValueInd(index: Integer): Boolean', @GetGameObjectMyBoolValueInd);
-  Script.AddFunction('procedure SetGameObjectMyBoolValueInd(index: Integer; value: Boolean)', @SetGameObjectMyBoolValueInd);
-  Script.AddFunction(' function GetGameObjectMyKeyNameInd(index: Integer): String', @GetGameObjectMyKeyNameInd);
-  Script.AddFunction('procedure SetGameObjectMyKeyNameInd(index: Integer; const name: String)', @SetGameObjectMyKeyNameInd);
-  Script.AddFunction(' function GetGameObjectMyCollidedStateName(): String', @GetGameObjectMyCollidedStateName);
-  Script.AddFunction('procedure SetGameObjectMyCollidedStateName(const statename: String)', @SetGameObjectMyCollidedStateName);
-  Script.AddFunction(' function GetGameObjectCollidedStateNameByHandle(gohandle: Integer): String', @GetGameObjectCollidedStateNameByHandle);
-  Script.AddFunction('procedure SetGameObjectCollidedStateNameByHandle(gohandle: Integer; const statename: String)', @SetGameObjectCollidedStateNameByHandle);
-  Script.AddFunction(' function GetGameObjectMyUncollidedStateName(): String', @GetGameObjectMyUncollidedStateName);
-  Script.AddFunction('procedure SetGameObjectMyUncollidedStateName(const statename: String)', @SetGameObjectMyUncollidedStateName);
-  Script.AddFunction(' function GetGameObjectUncollidedStateNameByHandle(gohandle: Integer): String', @GetGameObjectUncollidedStateNameByHandle);
-  Script.AddFunction('procedure SetGameObjectUncollidedStateNameByHandle(gohandle: Integer; const statename: String)', @SetGameObjectUncollidedStateNameByHandle);
-  Script.AddFunction(' function GetGameObjectMyCollisionExecAsFunc(): boolean', @GetGameObjectMyCollisionExecAsFunc);
-  Script.AddFunction('procedure SetGameObjectMyCollisionExecAsFunc(val: boolean)', @SetGameObjectMyCollisionExecAsFunc);
-  Script.AddFunction(' function GetGameObjectCollisionExecAsFuncByHandle(hnd: integer): boolean', @GetGameObjectCollisionExecAsFuncByHandle);
-  Script.AddFunction('procedure SetGameObjectCollisionExecAsFuncByHandle(hnd: integer; val: boolean)', @SetGameObjectCollisionExecAsFuncByHandle);
-  Script.AddFunction(' function GetGameObjectVarsCountByHandle(gohandle: Integer): Integer', @GetGameObjectVarsCountByHandle);
-  Script.AddFunction(' function GetGameObjectMyVarsCount(): Integer', @GetGameObjectMyVarsCount);
-  Script.AddFunction('procedure SetGameObjectVarsCountByHandle(gohandle: Integer; count: Integer)', @SetGameObjectVarsCountByHandle);
-  Script.AddFunction('procedure SetGameObjectMyVarsCount(count: Integer)', @SetGameObjectMyVarsCount);
-  Script.AddFunction(' function GetGameObjectPlayerHandleByHandle(gohandle: Integer): Integer', @GetGameObjectPlayerHandleByHandle);
-  Script.AddFunction(' function GetGameObjectMyStateCollisionObject(): Integer', @GetGameObjectMyStateCollisionObject);
-  Script.AddFunction(' function GetGameObjectStateCollisionObjectByHandle(gohandle: Integer): Integer', @GetGameObjectStateCollisionObjectByHandle);
-  Script.AddFunction('procedure SetGameObjectStateCollisionObjectByHandle(gohandle, goscohandle: Integer)', @SetGameObjectStateCollisionObjectByHandle);
-  Script.AddFunction(' function GetGameObjectMyCollisionRadius(): Float', @GetGameObjectMyCollisionRadius);
-  Script.AddFunction(' function GetGameObjectCollisionRadiusByHandle(gohandle: Integer): Float', @GetGameObjectCollisionRadiusByHandle);
-  Script.AddFunction(' function GetGameObjectVisibleByHandle(gohandle: Integer): Boolean', @GetGameObjectVisibleByHandle);
-  Script.AddFunction('procedure SetGameObjectVisibleByHandle(gohandle: Integer; visible: Boolean)', @SetGameObjectVisibleByHandle);
-  Script.AddFunction('procedure SetGameObjectMyChildVisibleByBaseName(const basename: String; visible: Boolean)', @SetGameObjectMyChildVisibleByBaseName);
-  Script.AddFunction('procedure SetGameObjectMyVisible(visible: Boolean)', @SetGameObjectMyVisible);
-  Script.AddFunction(' function GetGameObjectMyVisible(): Boolean', @GetGameObjectMyVisible);
-  Script.AddFunction(' function GetGameObjectMyCollisionDetection(): Boolean', @GetGameObjectMyCollisionDetection);
-  Script.AddFunction('procedure SetGameObjectMyCollisionDetection(collisiondetection: Boolean)', @SetGameObjectMyCollisionDetection);
-  Script.AddFunction(' function GetGameObjectCollisionDetectionByHandle(gohandle: Integer): Boolean', @GetGameObjectCollisionDetectionByHandle);
-  Script.AddFunction('procedure SetGameObjectCollisionDetectionByHandle(gohandle: Integer; collisiondetection: Boolean)', @SetGameObjectCollisionDetectionByHandle);
-  Script.AddFunction(' function GetGameObjectMyIsObservationRotatingEnd(): Boolean', @GetGameObjectMyIsObservationRotatingEnd);
-  Script.AddFunction(' function GetGameObjectIsObservationRotatingEndByHandle(gohandle: Integer): Boolean', @GetGameObjectIsObservationRotatingEndByHandle);
-  Script.AddFunction(' function GetGameObjectMyIsEndPointIndex(): Boolean', @GetGameObjectMyIsEndPointIndex);
-  Script.AddFunction(' function GetGameObjectIsEndPointIndexByHandle(gohandle: Integer): Boolean', @GetGameObjectIsEndPointIndexByHandle);
-  Script.AddFunction(' function GetGameObjectStateMachineEnabledByHandle(gohandle: Integer): Boolean', @GetGameObjectStateMachineEnabledByHandle);
-  Script.AddFunction(' function SetGameObjectMyCollisionRadius(r: Float): Float', @SetGameObjectMyCollisionRadius);
-  Script.AddFunction('procedure SetGameObjectCollisionRadiusByHandle(gohandle: Integer; r: Float)', @SetGameObjectCollisionRadiusByHandle);
-  Script.AddFunction('procedure GetGameObjectMyTrackPointCoordsByIndex(index: Integer; var x: Float; var y: Float; var z: Float)', @GetGameObjectMyTrackPointCoordsByIndex);
-  Script.AddFunction('procedure GetGameObjectTrackPointCoordsByIndexByHandle(gohandle: Integer; index: Integer; var x: Float; var y: Float; var z: Float)', @GetGameObjectTrackPointCoordsByIndexByHandle);
-  Script.AddFunction(' function GetGameObjectMyAutoOffset(): Boolean', @GetGameObjectMyAutoOffset);
-  Script.AddFunction('procedure SetGameObjectMyAutoOffset(autooffset: Boolean)', @SetGameObjectMyAutoOffset);
-  Script.AddFunction(' function GetGameObjectAutoOffsetByHandle(gohandle: Integer): Boolean', @GetGameObjectAutoOffsetByHandle);
-  Script.AddFunction('procedure SetGameObjectAutoOffsetByHandle(gohandle: Integer; autooffset: Boolean)', @SetGameObjectAutoOffsetByHandle);
-  Script.AddFunction(' function GetGameObjectMyTrackPointAutoChangeDirection(): Boolean', @GetGameObjectMyTrackPointAutoChangeDirection);
-  Script.AddFunction(' function SetGameObjectMyArrowAutoChangeDir(arrowautochangedir: Boolean): Boolean', @SetGameObjectMyArrowAutoChangeDir);
-  Script.AddFunction(' function GetGameObjectMyFeedBackPlayed(): Boolean', @GetGameObjectMyFeedBackPlayed);
-  Script.AddFunction(' function GetGameObjectFeedBackPlayedByHandle(gohandle: Integer): Boolean', @GetGameObjectFeedBackPlayedByHandle);
-  Script.AddFunction(' function GetGameObjectMyIsGreenPointIndex(): Boolean', @GetGameObjectMyIsGreenPointIndex);
-  Script.AddFunction(' function GetGameObjectIsGreenPointIndexByHandle(gohandle: Integer): Boolean', @GetGameObjectIsGreenPointIndexByHandle);
-  Script.AddFunction(' function GetGameObjectMyIsStartPointIndex(): Boolean', @GetGameObjectMyIsStartPointIndex);
-  Script.AddFunction(' function GetGameObjectIsStartPointIndexByHandle(gohandle: Integer): Boolean', @GetGameObjectIsStartPointIndexByHandle);
-  Script.AddFunction(' function GetGameObjectMyEnemyInCollisionList(): Boolean', @GetGameObjectMyEnemyInCollisionList);
-  Script.AddFunction(' function GetGameObjectEnemyInCollisionListByHandle(gohandle: Integer): Boolean', @GetGameObjectEnemyInCollisionListByHandle);
-  Script.AddFunction(' function GetGameObjectMyPositionInWater(): Boolean', @GetGameObjectMyPositionInWater);
-  Script.AddFunction(' function GetGameObjectPositionInWaterByHandle(gohandle: Integer): Boolean', @GetGameObjectPositionInWaterByHandle);
-  Script.AddFunction(' function GetGameObjectMyDepthUnderWater(): Float', @GetGameObjectMyDepthUnderWater);
-  Script.AddFunction(' function GetGameObjectDepthUnderWaterByHandle(gohandle: Integer): Float', @GetGameObjectDepthUnderWaterByHandle);
-  Script.AddFunction(' function GetGameObjectCollidedMySTOCountByHandle(gohandle: Integer): Integer', @GetGameObjectCollidedMySTOCountByHandle);
-  Script.AddFunction(' function GetGameObjectMyCollidedMySTOCount(): Integer', @GetGameObjectMyCollidedMySTOCount);
-  Script.AddFunction(' function GetGameObjectCollidedFrontFriendsCountByHandle(gohandle: Integer): Integer', @GetGameObjectCollidedFrontFriendsCountByHandle);
-  Script.AddFunction(' function GetGameObjectMyCollidedFrontFriendsCount(): Integer', @GetGameObjectMyCollidedFrontFriendsCount);
-  Script.AddFunction('procedure SetGameObjectMyRuleCollidedExecFr(cerq: Integer; fov: Float; bignoremovemode: Boolean)', @SetGameObjectMyRuleCollidedExecFr);
-  Script.AddFunction('procedure SetGameObjectMyRuleCollidedExecEn(cerq: Integer; fov: Float; bignoremovemode: Boolean)', @SetGameObjectMyRuleCollidedExecEn);
-  Script.AddFunction('procedure SetGameObjectMyRuleCollidedExecNl(cerq: Integer; fov: Float; bignoremovemode: Boolean)', @SetGameObjectMyRuleCollidedExecNl);
-  Script.AddFunction('procedure SetGameObjectRuleCollidedExecFrByHandle(gohandle: Integer; cerq: Integer; fov: Float; bignoremovemode: Boolean)', @SetGameObjectRuleCollidedExecFrByHandle);
-  Script.AddFunction('procedure SetGameObjectRuleCollidedExecEnByHandle(gohandle: Integer; cerq: Integer; fov: Float; bignoremovemode: Boolean)', @SetGameObjectRuleCollidedExecEnByHandle);
-  Script.AddFunction('procedure SetGameObjectRuleCollidedExecNlByHandle(gohandle: Integer; cerq: Integer; fov: Float; bignoremovemode: Boolean)', @SetGameObjectRuleCollidedExecNlByHandle);
-  Script.AddFunction('procedure SetGameObjectMyExecuteStateCollidedGameObjects(const state: String)', @SetGameObjectMyExecuteStateCollidedGameObjects);
-  Script.AddFunction('procedure SetGameObjectExecuteStateCollidedGameObjectsByHandle(gohandle: Integer; const state: String)', @SetGameObjectExecuteStateCollidedGameObjectsByHandle);
-  Script.AddFunction('procedure SetGameObjectLODActorIndexByHandle(gohandle: Integer; index: Integer)', @SetGameObjectLODActorIndexByHandle);
-  Script.AddFunction('procedure SetGameObjectMyLODActorIndex(index: Integer)', @Sub_0064E3A8);
-  Script.AddFunction(' function GetGameObjectSelectionSizeByHandle(gohandle: Integer): Float', @GetGameObjectSelectionSizeByHandle);
-  Script.AddFunction('procedure GameObjectPFXDisabledIfOwnerInvisibleByHandle(gohandle: Integer; const managername: String; const key: String; disabledifownerinvisible: Boolean)', @GameObjectPFXDisabledIfOwnerInvisibleByHandle);
-  Script.AddFunction(' function GameObjectEffectBehaviourByHandle(gohandle: Integer; const key: String): Integer', @GameObjectEffectBehaviourByHandle);
-  Script.AddFunction('procedure GameObjectPFXEffectScaleByHandle(gohandle: Integer; const managername: String; const key: String; effectscale: Float)', @GameObjectPFXEffectScaleByHandle);
-  Script.AddFunction('procedure GameObjectPFXRotationDispersionByHandle(gohandle: Integer; const managername: String; const key: String; rotationdispersion: Float)', @GameObjectPFXRotationDispersionByHandle);
-  Script.AddFunction('procedure MyGameObjectPFXDisabledIfOwnerInvisible(const managername: String; const key: String; disabledifownerinvisible: Boolean)', @MyGameObjectPFXDisabledIfOwnerInvisible);
-  Script.AddFunction('procedure MyGameObjectPFXEffectScale(const managername: String; const key: String; effectscale: Float)', @MyGameObjectPFXEffectScale);
-  Script.AddFunction('procedure MyGameObjectPFXRotationDispersion(const managername: String; const key: String; rotationdispersion: Float)', @MyGameObjectPFXRotationDispersion);
-  Script.AddFunction(' function GetGameObjectHandleByCustomName(const name: String; plhandle: Integer): Integer', @GetGameObjectHandleByCustomName);
-  Script.AddFunction(' function GetGameObjectHandleByIndex(index: Integer; plhandle: Integer): Integer', @GetGameObjectHandleByIndex);
-  Script.AddFunction(' function GetGameObjectIndexByHandle(gohandle: Integer): Integer', @GetGameObjectIndexByHandle);
-  Script.AddFunction('procedure MyGameObjectPFXSrcLibCreate(const libsourcename: String; const key: String)', @MyGameObjectPFXSrcLibCreate);
-  Script.AddFunction('procedure GameObjectPFXSrcLibCreateByHandle(gohandle: Integer; const libsourcename: String; const key: String)', @GameObjectPFXSrcLibCreateByHandle);
-  Script.AddFunction('procedure GameObjectPFXScaleByHandle(gohandle: Integer; const managername: String; const key: String; x: Float; y: Float; z: Float)', @GameObjectPFXScaleByHandle);
-  Script.AddFunction('procedure MyGameObjectPFXScale(const managername: String; const key: String; x: Float; y: Float; z: Float)', @MyGameObjectPFXScale);
-  Script.AddFunction(' function GameObjectPFXIsCreatedHandle(gohandle: Integer; const managername: String; const key: String): Boolean', @GameObjectPFXIsCreatedHandle);
-  Script.AddFunction(' function MyGameObjectPFXIsCreated(const managername: String; const key: String): Boolean', @MyGameObjectPFXIsCreated);
-  Script.AddFunction('procedure GetGameObjectDirectionByHandle(gohandle: Integer; var x: Float; var y: Float; var z: Float)', @GetGameObjectDirectionByHandle);
-  Script.AddFunction('procedure MyGameObjectPFXSetLifeTime(const managername: String; const key: String; lifetime: Float)', @MyGameObjectPFXSetLifeTime);
-  Script.AddFunction('procedure GameObjectPFXSetLifeTimeByHandle(gohandle: Integer; const managername: String; const key: String; lifetime: Float)', @GameObjectPFXSetLifeTimeByHandle);
-  Script.AddFunction(' function GetGameObjectMyTileInPosition(): Integer', @GetGameObjectMyTileInPosition);
-  Script.AddFunction(' function GetGameObjectTileInPositionByHandle(gohandle: Integer): Integer', @GetGameObjectTileInPositionByHandle);
-  Script.AddFunction('procedure SetGameObjectCollidedTagByHandle(gohandle: Integer; tag: Integer)', @SetGameObjectCollidedTagByHandle);
-  Script.AddFunction(' function GetGameObjectCollidedTagByHandle(gohandle: Integer):Integer', @GetGameObjectCollidedTagByHandle);
-  Script.AddFunction(' function GetGameObjectAnimationCycleIndexByName(gohandle: Integer; const animname: String): Integer', @GetGameObjectAnimationCycleIndexByName);
-  Script.AddFunction(' function GetGameObjectAnimationCycleNameByIndex(gohandle: Integer; animindex: Integer): String', @GetGameObjectAnimationCycleNameByIndex);
-  Script.AddFunction(' function GetGameObjectUniqueIdByHandle(gohandle: Integer): Integer', @GetGameObjectUniqueIdByHandle);
-  Script.AddFunction(' function GetGameObjectHandleByUniqueId(uniqueid: Integer): Integer', @GetGameObjectHandleByUniqueId);
-  Script.AddFunction('procedure ClearGameObjectsUniqId', @ClearGameObjectsUniqId);
-  Script.AddFunction(' function GameObjectMakeUniqId(gohandle: Integer): Integer', @GameObjectMakeUniqId);
-  Script.AddFunction(' function GetGameObjectRaceNameByHandle(gohandle: Integer): String', @GetGameObjectRaceNameByHandle);
-  Script.AddFunction('procedure SetGameObjectMyStatesTag(astatestag: Integer)', @SetGameObjectMyStatesTag);
-  Script.AddFunction('procedure SetGameObjectStatesTagByHandle(gohandle: Integer; astatestag: Integer)', @SetGameObjectStatesTagByHandle);
-  Script.AddFunction('procedure SetGameObjectMyStatesTagDirect(statestag: Integer)', @SetGameObjectMyStatesTagDirect);
-  Script.AddFunction('procedure SetGameObjectStatesTagDirectByHandle(gohnd, statestag: Integer)', @SetGameObjectStatesTagDirectByHandle);
-  Script.AddFunction(' function GetGameObjectMyStatesTag: Integer', @GetGameObjectMyStatesTag);
-  Script.AddFunction(' function GetGameObjectStatesTagByHandle(gohandle: Integer): Integer', @GetGameObjectStatesTagByHandle);
-  Script.AddFunction(' function GetGameObjectMyPrevStatesTag: Integer', @GetGameObjectMyPrevStatesTag);
-  Script.AddFunction(' function GetGameObjectPrevStatesTagByHandle(gohandle: Integer): Integer', @GetGameObjectPrevStatesTagByHandle);
-  Script.AddFunction(' function GetGameObjectMyStatesTagForceUpdate: Boolean', @GetGameObjectMyStatesTagForceUpdate);
-  Script.AddFunction(' function GetGameObjectStatesTagForceUpdateByHandle(gohandle: Integer): Boolean', @GetGameObjectStatesTagForceUpdateByHandle);
-  Script.AddFunction('procedure SetGameObjectMyStatesTagForceUpdate', @SetGameObjectMyStatesTagForceUpdate);
-  Script.AddFunction('procedure SetGameObjectStatesTagForceUpdateByHandle(gohandle: Integer)', @SetGameObjectStatesTagForceUpdateByHandle);
-  Script.AddFunction('procedure ResetGameObjectPrevStatesTagByHandle(gohandle: Integer)', @ResetGameObjectPrevStatesTagByHandle);
-  Script.AddFunction(' function GetGameObjectStatesTagUpdateSTOByHandle(const gohnd: Integer): Boolean', @GetGameObjectStatesTagUpdateSTOByHandle);
-  Script.AddFunction('procedure SetGameObjectStatesTagUpdateSTOByHandle(const gohnd: Integer; const val: Boolean)', @SetGameObjectStatesTagUpdateSTOByHandle);
-  Script.AddFunction(' function GetGameObjectStatesTagUpdateSTPByHandle(const gohnd: Integer): Boolean', @GetGameObjectStatesTagUpdateSTPByHandle);
-  Script.AddFunction('procedure SetGameObjectStatesTagUpdateSTPByHandle(const gohnd: Integer; const val: Boolean)', @SetGameObjectStatesTagUpdateSTPByHandle);
-  Script.AddFunction(' function GetGameObjectStatesTagUpdateSTAByHandle(const gohnd: Integer): Boolean', @GetGameObjectStatesTagUpdateSTAByHandle);
-  Script.AddFunction('procedure SetGameObjectStatesTagUpdateSTAByHandle(const gohnd: Integer; const val: Boolean)', @SetGameObjectStatesTagUpdateSTAByHandle);
-  Script.AddFunction(' function GetGameObjectStatesTagUpdateTSByHandle(const gohnd: Integer): Boolean', @GetGameObjectStatesTagUpdateTSByHandle);
-  Script.AddFunction('procedure SetGameObjectStatesTagUpdateTSByHandle(const gohnd: Integer; const val: Boolean)', @SetGameObjectStatesTagUpdateTSByHandle);
-  Script.AddFunction(' function GetGameObjectStatesTagUpdateRECByHandle(const gohnd: Integer): Boolean', @GetGameObjectStatesTagUpdateRECByHandle);
-  Script.AddFunction('procedure SetGameObjectStatesTagUpdateRECByHandle(const gohnd: Integer; const val: Boolean)', @SetGameObjectStatesTagUpdateRECByHandle);
-  Script.AddFunction('procedure GameObjectMySetFrameAnimation(const frameanimationname: String; randomoffsetframeanimation: Boolean)', @GameObjectMySetFrameAnimation);
-  Script.AddFunction('procedure GameObjectSetFrameAnimationByHandle(gohandle: Integer; const frameanimationname: String; randomoffsetframeanimation: Boolean)', @GameObjectSetFrameAnimationByHandle);
-  Script.AddFunction('procedure GameObjectMySetFBFrameAnimation(const frameanimationname: String; randomoffsetframeanimation: Boolean)', @GameObjectMySetFBFrameAnimation);
-  Script.AddFunction('procedure GameObjectSetFBFrameAnimationByHandle(gohandle: Integer; const frameanimationname: String; randomoffsetframeanimation: Boolean)', @GameObjectSetFBFrameAnimationByHandle);
-  Script.AddFunction('procedure GameObjectMySwitchToFrameAnimation(const frameanimationname: String; randomoffsetframeanimation: Boolean)', @GameObjectMySwitchToFrameAnimation);
-  Script.AddFunction('procedure GameObjectSwitchToFrameAnimationByHandle(gohandle: Integer; const frameanimationname: String; randomoffsetframeanimation: Boolean)', @GameObjectSwitchToFrameAnimationByHandle);
-  Script.AddFunction('procedure GameObjectMySwitchToAnimationCycles(const name: String; randomcycles: Boolean; randomframe: Boolean)', @GameObjectMySwitchToAnimationCycles);
-  Script.AddFunction('procedure GameObjectSwitchToAnimationCyclesByHandle(gohandle: Integer; const name: String; randomcycles: Boolean; randomframe: Boolean)', @GameObjectSwitchToAnimationCyclesByHandle);
-  Script.AddFunction('procedure GameObjectMySwitchToTreeAnimationCycles(const name: String; randomcycles: Boolean; randomframe: Boolean; randomfbcycles: Boolean; randomfbframe: Boolean)', @GameObjectMySwitchToTreeAnimationCycles);
-  Script.AddFunction('procedure GameObjectSwitchToTreeAnimationCyclesByHandle(gohandle: Integer; const name: String; randomcycles: Boolean; randomframe: Boolean; randomfbcycles: Boolean; randomfbframe: Boolean)', @GameObjectSwitchToTreeAnimationCyclesByHandle);
-  Script.AddFunction('procedure GameObjectMySwitchToFBAnimationCycles(const name: String; randomcycles: Boolean; randomframe: Boolean)', @GameObjectMySwitchToFBAnimationCycles);
-  Script.AddFunction('procedure GameObjectSwitchToFBAnimationCyclesByHandle(gohandle: Integer; const name: String; randomcycles: Boolean; randomframe: Boolean)', @GameObjectSwitchToFBAnimationCyclesByHandle);
-  Script.AddFunction('procedure GameObjectMySwitchToAnimationCyclesDefault(const name: String)', @GameObjectMySwitchToAnimationCyclesDefault);
-  Script.AddFunction('procedure GameObjectSwitchToAnimationCyclesDefaultByHandle(gohandle: Integer; const name: String)', @GameObjectSwitchToAnimationCyclesDefaultByHandle);
-  Script.AddFunction('procedure GameObjectMySwitchToTreeAnimationCyclesDefault(const name: String)', @GameObjectMySwitchToTreeAnimationCyclesDefault);
-  Script.AddFunction('procedure GameObjectSwitchToTreeAnimationCyclesDefaultByHandle(gohandle: Integer; const name: String)', @GameObjectSwitchToTreeAnimationCyclesDefaultByHandle);
-  Script.AddFunction('procedure GameObjectMySwitchToFBAnimationCyclesDefault(const name: String)', @GameObjectMySwitchToFBAnimationCyclesDefault);
-  Script.AddFunction('procedure GameObjectSwitchToFBAnimationCyclesDefaultByHandle(gohandle: Integer; const name: String)', @GameObjectSwitchToFBAnimationCyclesDefaultByHandle);
-  Script.AddFunction(' function GetGameObjectDefaultFrameAnimationCyclesNameByHandle(gohandle: Integer): String', @GetGameObjectDefaultFrameAnimationCyclesNameByHandle);
-  Script.AddFunction('procedure GameObjectDoFastFrmAnimProgressChildrenByHandle(gohandle: Integer)', @GameObjectDoFastFrmAnimProgressChildrenByHandle);
-  Script.AddFunction('procedure GameObjectLocalToAbsoluteByHandle(gohandle: Integer; var x, y, z: Float)', @GameObjectLocalToAbsoluteByHandle);
-  Script.AddFunction('procedure GameObjectAbsoluteToLocalByHandle(gohandle: Integer; var x, y, z: Float)', @GameObjectAbsoluteToLocalByHandle);
-  Script.AddFunction(' function GetGameObjectStringPropertyClassificationValueByKey(gohandle: Integer; const akey: String): String', @GetGameObjectStringPropertyClassificationValueByKey);
-  Script.AddFunction(' function GetGameObjectStringPropertyClassificationValueByIndex(gohandle: Integer; const aindex: Integer): String', @GetGameObjectStringPropertyClassificationValueByIndex);
-  Script.AddFunction(' function GetGameObjectStringPropertyClassificationsCount(gohandle: Integer): Integer', @GetGameObjectStringPropertyClassificationsCount);
-  Script.AddFunction(' function GetGameObjectStringPropertyTag(gohandle: Integer): Integer', @GetGameObjectStringPropertyTag);
-  Script.AddFunction(' function GetGameObjectFrameAnimationSynchronizeOptionByHandle(gohandle: Integer): Integer', @GetGameObjectFrameAnimationSynchronizeOptionByHandle);
-  Script.AddFunction('procedure SetGameObjectFrameAnimationSynchronizeOptionByHandle(gohandle: Integer; option: Integer)', @SetGameObjectFrameAnimationSynchronizeOptionByHandle);
-  Script.AddFunction(' function GetGameObjectActorIndexByHandle(gohandle: Integer): Integer', @GetGameObjectActorIndexByHandle);
-  Script.AddFunction('procedure SetGameObjectActorIndexByHandle(gohandle: Integer; aindex: Integer)', @SetGameObjectActorIndexByHandle);
-  Script.AddFunction('procedure SetGameObjectTrackPointOnStateExtPointReached(gohandle: Integer; const state: string)', @SetGameObjectTrackPointOnStateExtPointReached);
-  Script.AddFunction(' function GetGameObjectTrackPointOnStateExtPointReached(gohandle: Integer): String', @GetGameObjectTrackPointOnStateExtPointReached);
-  Script.AddFunction('procedure SetGameObjectTrackPointPresetFBAnimationByHandle(gohandle: Integer; const aanim: string)', @SetGameObjectTrackPointPresetFBAnimationByHandle);
-  Script.AddFunction(' function GetGameObjectTrackPointPresetFBAnimationByHandle(gohandle: Integer): String', @GetGameObjectTrackPointPresetFBAnimationByHandle);
-  Script.AddFunction('procedure SetGameObjectTrackPointOnStatePresetSwitchReached(gohandle: Integer; const state: string)', @SetGameObjectTrackPointOnStatePresetSwitchReached);
-  Script.AddFunction(' function GetGameObjectTrackPointOnStatePresetSwitchReached(gohandle: Integer): String', @GetGameObjectTrackPointOnStatePresetSwitchReached);
-  Script.AddFunction('procedure SetGameObjectTrackPointExtPointEnabled(gohandle: Integer; enabled: boolean)', @SetGameObjectTrackPointExtPointEnabled);
-  Script.AddFunction(' function GetGameObjectTrackPointExtPointEnabled(gohandle: Integer): boolean', @GetGameObjectTrackPointExtPointEnabled);
-  Script.AddFunction('procedure SetGameObjectTrackPointCurrentPresetByHandle(gohandle: Integer; const apreset: string)', @SetGameObjectTrackPointCurrentPresetByHandle);
-  Script.AddFunction(' function GetGameObjectTrackPointCurrentPresetByHandle(gohandle: Integer): String', @GetGameObjectTrackPointCurrentPresetByHandle);
-  Script.AddFunction('procedure SetGameObjectTrackPointNewPresetByHandle(gohandle: Integer; const apreset: string)', @SetGameObjectTrackPointNewPresetByHandle);
-  Script.AddFunction(' function GetGameObjectTrackPointNewPresetByHandle(gohandle: Integer): String', @GetGameObjectTrackPointNewPresetByHandle);
-  Script.AddFunction('procedure SetGameObjectTrackPointPresetForceUpdate(gohandle: Integer)', @SetGameObjectTrackPointPresetForceUpdate);
-  Script.AddFunction('procedure SetGameObjectTrackPointExtPoint(gohandle: Integer; x, y, z: Float)', @SetGameObjectTrackPointExtPoint);
-  Script.AddFunction('procedure GetGameObjectTrackPointExtPoint(gohandle: Integer; var x: Float; var y: Float; var z: Float)', @GetGameObjectTrackPointExtPoint);
-  Script.AddFunction('procedure GameObjectTrackPointAddFollowPointByHandle(gohandle: Integer; x, y, z: Float)', @GameObjectTrackPointAddFollowPointByHandle);
-  Script.AddFunction('procedure GameObjectTrackPointClearFollowPointsByHandle(gohandle: Integer)', @GameObjectTrackPointClearFollowPointsByHandle);
-  Script.AddFunction('procedure SetGameObjectTrackPointFollowTheFlagmanByHandle(gohandle: Integer; aindex: Integer)', @SetGameObjectTrackPointFollowTheFlagmanByHandle);
-  Script.AddFunction(' function GetGameObjectTrackPointFollowTheFlagmanPointIndexByHandle(gohandle: Integer): Integer', @GetGameObjectTrackPointFollowTheFlagmanPointIndexByHandle);
-  Script.AddFunction('procedure SetGameObjectOnStateFollowTargetMoveAway(gohandle: Integer; const aevent: String)', @SetGameObjectOnStateFollowTargetMoveAway);
-  Script.AddFunction(' function GetGameObjectInLoadStateNameByHandle(gohandle: Integer): String', @GetGameObjectInLoadStateNameByHandle);
-  Script.AddFunction('procedure SetGameObjectInLoadStateNameByHandle(gohandle: Integer; state: String)', @SetGameObjectInLoadStateNameByHandle);
-  Script.AddFunction('procedure GameObjectDoRayCastTerrainByHandle(gohandle: Integer)', @GameObjectDoRayCastTerrainByHandle);
-  Script.AddFunction('procedure GameObjectMyDoRayCastTerrain', @GameObjectMyDoRayCastTerrain);
-  Script.AddFunction('procedure GameObjectMyFriendCollidedObjectsExecState(collidedtag: Integer; const state: String)', @GameObjectMyFriendCollidedObjectsExecState);
-  Script.AddFunction('procedure GameObjectFriendCollidedObjectsExecStateByHandle(gohandle, collidedtag: Integer; const state: String)', @Sub_00650864);
-  Script.AddFunction(' function GetGameObjectRootHandleByHandle(gohandle: Integer): Integer', @Sub_006509C0);
-  Script.AddFunction('procedure SetGameObjectRayCastNormalizeFrameChangedByHandle(gohandle: Integer; mode: Boolean)', @SetGameObjectRayCastNormalizeFrameChangedByHandle);
-  Script.AddFunction('procedure SetGameObjectMyRayCastNormalizeFrameChanged(mode: Boolean)', @SetGameObjectMyRayCastNormalizeFrameChanged);
-  Script.AddFunction(' function GetGameObjectRayCastNormalizeFrameChangedByHandle(gohandle: Integer): Boolean', @GetGameObjectRayCastNormalizeFrameChangedByHandle);
-  Script.AddFunction(' function GetGameObjectMyRayCastNormalizeFrameChanged: Boolean', @GetGameObjectMyRayCastNormalizeFrameChanged);
-  Script.AddFunction('procedure GameObjectDoRayCastNormalize(gohandle: Integer; const useanimation: Boolean)', @GameObjectDoRayCastNormalize);
-  Script.AddFunction('procedure GameObjectMyDoRayCastNormalize(const useanimation: Boolean)', @GameObjectMyDoRayCastNormalize);
-  Script.AddFunction('procedure SetGameObjectPCBFullProgressByHandle(gohandle: Integer; const fullprogress: Boolean)', @SetGameObjectPCBFullProgressByHandle);
-  Script.AddFunction(' function GetGameObjectPCBFullProgressByHandle(gohandle: Integer): Boolean', @GetGameObjectPCBFullProgressByHandle);
-  Script.AddFunction(' function GameObjectPCBAddPOByHandle(gohandle: Integer; const go: Integer): Integer', @GameObjectPCBAddPOByHandle);
-  Script.AddFunction('procedure GameObjectPCBDeletePOByHandle(gohandle: Integer; const index: Integer)', @GameObjectPCBDeletePOByHandle);
-  Script.AddFunction(' function GameObjectPCBRemovePOByHandle(gohandle: Integer; const go: Integer): Integer', @GameObjectPCBRemovePOByHandle);
-  Script.AddFunction('procedure GameObjectPCBClearPOByHandle(gohandle: Integer)', @GameObjectPCBClearPOByHandle);
-  Script.AddFunction(' function GameObjectPCBCountPOByHandle(gohandle: Integer): Integer', @GameObjectPCBCountPOByHandle);
-  Script.AddFunction(' function GameObjectPCBIndexOfPOByHandle(gohandle: Integer; const go: Integer): Integer', @GameObjectPCBIndexOfPOByHandle);
-  Script.AddFunction(' function GameObjectPCBGetPOByHandle(gohandle: Integer; const index: integer): Integer', @GameObjectPCBGetPOByHandle);
-  Script.AddFunction('procedure GameObjectPFXProgressModeByHandle(gohandle: Integer; const managername: String; const key: String; const progressmode: String)', @GameObjectPFXProgressModeByHandle);
-  Script.AddFunction('procedure GameObjectPFXMinExpInitSpeedByHandle(gohandle: Integer; const managername: String; const key: String; const minexpinitspeed: Float)', @GameObjectPFXMinExpInitSpeedByHandle);
-  Script.AddFunction('procedure GameObjectPFXMaxExpInitSpeedByHandle(gohandle: Integer; const managername: String; const key: String; const maxexpinitspeed: Float)', @GameObjectPFXMaxExpInitSpeedByHandle);
-  Script.AddFunction('procedure GameObjectPFXExpNumbParticlesByHandle(gohandle: Integer; const managername: String; const key: String; const expnumbparticles: Integer)', @GameObjectPFXExpNumbParticlesByHandle);
-  Script.AddFunction('procedure GameObjectPFXSleepTimeByHandle(gohandle: Integer; const managername: String; const key: String; const sleeptime: Float)', @GameObjectPFXSleepTimeByHandle);
-  Script.AddFunction('procedure MyGameObjectPFXProgressMode(const managername: String; const key: String; const progressmode: String)', @MyGameObjectPFXProgressMode);
-  Script.AddFunction('procedure MyGameObjectPFXMinExpInitSpeed(const managername: String; const key: String; const minexpinitspeed: Float)', @MyGameObjectPFXMinExpInitSpeed);
-  Script.AddFunction('procedure MyGameObjectPFXMaxExpInitSpeed(const managername: String; const key: String; const maxexpinitspeed: Float)', @MyGameObjectPFXMaxExpInitSpeed);
-  Script.AddFunction('procedure MyGameObjectPFXExpNumbParticles(const managername: String; const key: String; const expnumbparticles: Integer)', @MyGameObjectPFXExpNumbParticles);
-  Script.AddFunction('procedure MyGameObjectPFXSleepTime(const managername: String; const key: String; const sleeptime: Float)', @MyGameObjectPFXSleepTime);
-  Script.AddFunction(' function GameObjectGetTrackPointMoveDistanceToEndByHandle(gohandle: Integer): Float', @GameObjectGetTrackPointMoveDistanceToEndByHandle);
-  Script.AddFunction(' function GameObjectGetTrackPointMoveDistanceToAlignByHandle(gohandle: Integer): Float', @GameObjectGetTrackPointMoveDistanceToAlignByHandle);
-  Script.AddFunction('procedure SetGameObjectAlignmentToFlagmanByHandle(gohandle: Integer; aenabled: Boolean)', @SetGameObjectAlignmentToFlagmanByHandle);
-  Script.AddFunction(' function GetGameObjectAlignmentToFlagmanByHandle(gohandle: Integer): Boolean', @GetGameObjectAlignmentToFlagmanByHandle);
-  Script.AddFunction('procedure GameObjectChildToParent(const gohandle: Integer)', @GameObjectChildToParent);
-  Script.AddFunction('procedure GameObjectMyChildToParent', @GameObjectMyChildToParent);
-  Script.AddFunction(' function IsGameObjectWithTLF(const gohandle: Integer): Boolean', @IsGameObjectWithTLF);
-  Script.AddFunction('procedure GameObjectTLFToMatrix(const gohandle: Integer)', @GameObjectTLFToMatrix);
-  Script.AddFunction('procedure GameObjectTLFAnimationStop(const gohandle: Integer)', @GameObjectTLFAnimationStop);
-  Script.AddFunction('procedure AssignTrackPointFromParent(const gohandle: Integer)', @AssignTrackPointFromParent);
-  Script.AddFunction('procedure SetGameObjectUniform1f(const gohandle, i: Integer; f: Float; children: Boolean)', @SetGameObjectUniform1f);
-  Script.AddFunction('procedure SetGameObjectMyUniform1f(const i: Integer; f: Float; children: Boolean)', @SetGameObjectMyUniform1f);
-  Script.AddFunction('procedure SetGameObjectUniform4f(const gohandle, i: Integer; x, y, z, w: Float; children: Boolean)', @SetGameObjectUniform4f);
-  Script.AddFunction('procedure SetGameObjectMyUniform4f(const i: Integer; x, y, z, w: Float; children: Boolean)', @SetGameObjectMyUniform4f);
-  Script.AddFunction('procedure SetGameObjectUniform1fByHandle(hnd, ind: Integer; f: Float; children: Boolean)', @SetGameObjectUniform1fByHandle);
-  Script.AddFunction(' function GetGameObjectUniform1fByHandle(hnd, ind: Integer): Float', @GetGameObjectUniform1fByHandle);
-  Script.AddFunction('procedure SetGameObjectUniform3fByHandle(hnd, ind: Integer; x, y, z: Float; children: Boolean)', @SetGameObjectUniform3fByHandle);
-  Script.AddFunction('procedure GetGameObjectUniform3fByHandle(hnd, ind: Integer; var x, y, z: Float)', @GetGameObjectUniform3fByHandle);
-  Script.AddFunction('procedure SetGameObjectUniform4fByHandle(hnd, ind: Integer; x, y, z, w: Float; children: Boolean)', @SetGameObjectUniform4fByHandle);
-  Script.AddFunction('procedure GetGameObjectUniform4fByHandle(hnd, ind: Integer; var x, y, z, w: Float)', @GetGameObjectUniform4fByHandle);
-  Script.AddFunction(' function GetGameObjectCIAvoidPointMaxAngleByHandle(const gohandle: Integer): Float', @GetGameObjectCIAvoidPointMaxAngleByHandle);
-  Script.AddFunction('procedure SetGameObjectCIAvoidPointMaxAngleByHandle(const gohandle: Integer; maxangle: Float)', @SetGameObjectCIAvoidPointMaxAngleByHandle);
-  Script.AddFunction(' function GetGameObjectCIMassByHandle(const gohandle: Integer): Float', @GetGameObjectCIMassByHandle);
-  Script.AddFunction('procedure SetGameObjectCIMassByHandle(const gohandle: Integer; mass: Float)', @SetGameObjectCIMassByHandle);
-  Script.AddFunction(' function GetGameObjectCIIntersectRadiusByHandle(const gohandle: Integer): Float', @GetGameObjectCIIntersectRadiusByHandle);
-  Script.AddFunction('procedure SetGameObjectCIIntersectRadiusByHandle(const gohandle: Integer; radius: Float)', @SetGameObjectCIIntersectRadiusByHandle);
-  Script.AddFunction(' function GetGameObjectCIMovableByHandle(const gohandle: Integer): Boolean', @GetGameObjectCIMovableByHandle);
-  Script.AddFunction('procedure SetGameObjectCIMovableByHandle(const gohandle: Integer; movable: Boolean)', @SetGameObjectCIMovableByHandle);
-  Script.AddFunction(' function GetGameObjectCIBuildExtPointsByHandle(const gohandle: Integer): Boolean', @GetGameObjectCIBuildExtPointsByHandle);
-  Script.AddFunction('procedure SetGameObjectCIBuildExtPointsByHandle(const gohandle: Integer; build: Boolean)', @SetGameObjectCIBuildExtPointsByHandle);
-  Script.AddFunction(' function GetGameObjectCIMaxCollideCounterByHandle(const gohandle: Integer): Integer', @GetGameObjectCIMaxCollideCounterByHandle);
-  Script.AddFunction('procedure SetGameObjectCIMaxCollideCounterByHandle(const gohandle, maxcollidecounter: Integer)', @SetGameObjectCIMaxCollideCounterByHandle);
-  Script.AddFunction(' function GetGameObjectCIMaxProcessObjectByHandle(const hnd: Integer): Integer', @GetGameObjectCIMaxProcessObjectByHandle);
-  Script.AddFunction('procedure SetGameObjectCIMaxProcessObjectByHandle(const hnd, val: Integer)', @SetGameObjectCIMaxProcessObjectByHandle);
-  Script.AddFunction(' function GetGameObjectCollisionInertiaByHandle(const gohandle: Integer): Boolean', @GetGameObjectCollisionInertiaByHandle);
-  Script.AddFunction('procedure SetGameObjectCollisionInertiaByHandle(const gohandle: Integer; collisioninertia: Boolean)', @SetGameObjectCollisionInertiaByHandle);
-  Script.AddFunction(' function GetGameObjectMyMoveRelativeQuarter: Integer', @GetGameObjectMyMoveRelativeQuarter);
-  Script.AddFunction(' function GetGameObjectMoveRelativeQuarterByHandle(const gohandle: Integer): Integer', @GetGameObjectMoveRelativeQuarterByHandle);
-  Script.AddFunction(' function GetGameObjectMyIsVolumeClipped: Boolean', @GetGameObjectMyIsVolumeClipped);
-  Script.AddFunction(' function GetGameObjectIsVolumeClippedByHandle(const gohandle: Integer): Boolean', @GetGameObjectIsVolumeClippedByHandle);
-  Script.AddFunction('procedure GameObjectParentToChildAbsolute(const gochild, goparent: Integer)', @GameObjectParentToChildAbsolute);
-  Script.AddFunction('procedure GameObjectParentToChild(const gohandle, togohandle: Integer)', @GameObjectParentToChild);
-  Script.AddFunction('procedure GameObjectMyParentToChild(const togohandle: Integer)', @GameObjectMyParentToChild);
-  Script.AddFunction(' function GetGameObjectValueIndExistedByHandle(const gohandle: Integer; index: Integer): Boolean', @GetGameObjectValueIndExistedByHandle);
-  Script.AddFunction(' function GetGameObjectMyValueIndExisted(const index: Integer): Boolean', @GetGameObjectMyValueIndExisted);
+  Script.Sub_0051A78C(' function GetGameObjectFrameAnimationNameByHandle(gohandle: Integer): String', @GetGameObjectFrameAnimationNameByHandle);
+  Script.Sub_0051A78C(' function GetGameObjectMyFrameAnimationName(): String', @GetGameObjectMyFrameAnimationName);
+  Script.Sub_0051A78C(' function GameObjectGetMyActorName(): String', @GameObjectGetMyActorName);
+  Script.Sub_0051A78C(' function GameObjectGetActorNameByHandle(gohandle: Integer): String', @GameObjectGetActorNameByHandle);
+  Script.Sub_0051A78C('procedure SetGameObjectMyActorName(const actorname: String)', @SetGameObjectMyActorName);
+  Script.Sub_0051A78C('procedure SetGameObjectActorNameByHandle(gohandle: Integer; const actorname: String)', @SetGameObjectActorNameByHandle);
+  Script.Sub_0051A78C(' function GetGameObjectMyCurrentFrame(): Integer', @GetGameObjectMyCurrentFrame);
+  Script.Sub_0051A78C(' function GetGameObjectCurrentFrameByHandle(gohandle: Integer): Integer', @GetGameObjectCurrentFrameByHandle);
+  Script.Sub_0051A78C('procedure SetGameObjectMyCurrentFrame(currentframe: Integer)', @SetGameObjectMyCurrentFrame);
+  Script.Sub_0051A78C('procedure SetGameObjectCurrentFrameByHandle(gohandle: Integer; currentframe: Integer)', @SetGameObjectCurrentFrameByHandle);
+  Script.Sub_0051A78C(' function GetGameObjectMyAnimationMode(): String', @GetGameObjectMyAnimationMode);
+  Script.Sub_0051A78C(' function GetGameObjectAnimationModeByHandle(gohandle: Integer): String', @GetGameObjectAnimationModeByHandle);
+  Script.Sub_0051A78C('procedure SetGameObjectMyAnimationMode(const animationmode: String)', @SetGameObjectMyAnimationMode);
+  Script.Sub_0051A78C('procedure SetGameObjectAnimationModeByHandle(gohandle: Integer; const animationmode: String)', @SetGameObjectAnimationModeByHandle);
+  Script.Sub_0051A78C(' function GetGameObjectAnimationModeIntByHandle(hnd: Integer): Integer', @GetGameObjectAnimationModeIntByHandle);
+  Script.Sub_0051A78C('procedure SetGameObjectAnimationModeIntByHandle(hnd, mode: Integer)', @SetGameObjectAnimationModeIntByHandle);
+  Script.Sub_0051A78C(' function GetGameObjectMyMaterialName(): String', @GetGameObjectMyMaterialName);
+  Script.Sub_0051A78C(' function GetGameObjectMaterialNameByHandle(gohandle: Integer): String', @GetGameObjectMaterialNameByHandle);
+  Script.Sub_0051A78C('procedure SetGameObjectMyMaterialName(const materialname: String)', @SetGameObjectMyMaterialName);
+  Script.Sub_0051A78C('procedure SetGameObjectMaterialNameByHandle(gohandle: Integer; const materialname: String)', @SetGameObjectMaterialNameByHandle);
+  Script.Sub_0051A78C(' function GetGameObjectMyAnimationCycleName(): String', @GetGameObjectMyAnimationCycleName);
+  Script.Sub_0051A78C(' function GetGameObjectAnimationCycleNameByHandle(gohandle: Integer): String', @GetGameObjectAnimationCycleNameByHandle);
+  Script.Sub_0051A78C(' function GetGameObjectMyAnimationControlerEnabled(): Boolean', @GetGameObjectMyAnimationControlerEnabled);
+  Script.Sub_0051A78C(' function GetGameObjectAnimationControlerEnabledByHandle(gohandle: Integer): Boolean', @GetGameObjectAnimationControlerEnabledByHandle);
+  Script.Sub_0051A78C('procedure SetGameObjectMyAnimationControlerEnabled(enabled: Boolean)', @SetGameObjectMyAnimationControlerEnabled);
+  Script.Sub_0051A78C('procedure SetGameObjectAnimationControlerEnabledByHandle(gohandle: Integer; enabled: Boolean)', @SetGameObjectAnimationControlerEnabledByHandle);
+  Script.Sub_0051A78C(' function GetGameObjectMyPlayerName(): String', @GetGameObjectMyPlayerName);
+  Script.Sub_0051A78C(' function GetGameObjectMyCustomName(): String', @GetGameObjectMyCustomName);
+  Script.Sub_0051A78C(' function GetGameObjectMyHandle(): Integer', @GetGameObjectMyHandle);
+  Script.Sub_0051A78C(' function GetGameObjectMyStateMachineActive(): Boolean', @GetGameObjectMyStateMachineActive);
+  Script.Sub_0051A78C(' function GetGameObjectStateMachineActiveByHandle(gohandle: Integer): Boolean', @GetGameObjectStateMachineActiveByHandle);
+  Script.Sub_0051A78C('procedure SetGameObjectMyStateMachineActive(active: Boolean)', @SetGameObjectMyStateMachineActive);
+  Script.Sub_0051A78C('procedure SetGameObjectStateMachineActiveByHandle(gohandle: Integer; active: Boolean)', @SetGameObjectStateMachineActiveByHandle);
+  Script.Sub_0051A78C(' function GetGameObjectMyTrackPointMovementMode(): String', @GetGameObjectMyTrackPointMovementMode);
+  Script.Sub_0051A78C(' function GetGameObjectTrackPointMovementModeByHandle(gohandle: Integer): String', @GetGameObjectTrackPointMovementModeByHandle);
+  Script.Sub_0051A78C(' function GetGameObjectMyTrackPointMovementModeInt(): Integer', @GetGameObjectMyTrackPointMovementModeInt);
+  Script.Sub_0051A78C(' function GetGameObjectTrackPointMovementModeIntByHandle(gohandle: Integer): Integer', @GetGameObjectTrackPointMovementModeIntByHandle);
+  Script.Sub_0051A78C('procedure SetGameObjectMyTrackPointMovementMode(const movementmode: String)', @SetGameObjectMyTrackPointMovementMode);
+  Script.Sub_0051A78C('procedure SetGameObjectTrackPointMovementModeByHandle(gohandle: Integer; const movementmode: String)', @SetGameObjectTrackPointMovementModeByHandle);
+  Script.Sub_0051A78C(' function GetGameObjectMyTrackPointCurrentPointIndex(): Integer', @GetGameObjectMyTrackPointCurrentPointIndex);
+  Script.Sub_0051A78C(' function GetGameObjectTrackPointCurrentPointIndexByHandle(gohandle: Integer): Integer', @GetGameObjectTrackPointCurrentPointIndexByHandle);
+  Script.Sub_0051A78C('procedure SetGameObjectMyTrackPointCurrentPointIndex(currentpointindex: Integer)', @SetGameObjectMyTrackPointCurrentPointIndex);
+  Script.Sub_0051A78C('procedure SetGameObjectTrackPointCurrentPointIndexByHandle(gohandle: Integer; currentpointindex: Integer)', @SetGameObjectTrackPointCurrentPointIndexByHandle);
+  Script.Sub_0051A78C(' function GetGameObjectMyTrackPointAnimationNameMove(): String', @GetGameObjectMyTrackPointAnimationNameMove);
+  Script.Sub_0051A78C(' function GetGameObjectTrackPointAnimationNameMoveByHandle(gohandle: Integer): String', @GetGameObjectTrackPointAnimationNameMoveByHandle);
+  Script.Sub_0051A78C('procedure SetGameObjectMyTrackPointAnimationNames(const animationnamemove: String; const animationnamestand: String)', @SetGameObjectMyTrackPointAnimationNames);
+  Script.Sub_0051A78C('procedure SetGameObjectTrackPointAnimationNamesByHandle(gohandle: Integer; const animationnamemove: String; const animationnamestand: String)', @SetGameObjectTrackPointAnimationNamesByHandle);
+  Script.Sub_0051A78C(' function GetGameObjectMyTrackPointAnimationNameStand(): String', @GetGameObjectMyTrackPointAnimationNameStand);
+  Script.Sub_0051A78C(' function GetGameObjectTrackPointAnimationNameStandByHandle(gohandle: Integer): String', @GetGameObjectTrackPointAnimationNameStandByHandle);
+  Script.Sub_0051A78C(' function GetGameObjectMyTrackPointUseAnimationCycles(): Boolean', @GetGameObjectMyTrackPointUseAnimationCycles);
+  Script.Sub_0051A78C(' function GetGameObjectTrackPointUseAnimationCyclesByHandle(gohandle: Integer): Boolean', @GetGameObjectTrackPointUseAnimationCyclesByHandle);
+  Script.Sub_0051A78C('procedure SetGameObjectMyTrackPointUseAnimationCycles(useanimationcycles: Boolean)', @SetGameObjectMyTrackPointUseAnimationCycles);
+  Script.Sub_0051A78C('procedure SetGameObjectTrackPointUseAnimationCyclesByHandle(gohandle: Integer; useanimationcycles: Boolean)', @SetGameObjectTrackPointUseAnimationCyclesByHandle);
+  Script.Sub_0051A78C(' function GetGameObjectMyTrackPointStartPointIndex(): Integer', @GetGameObjectMyTrackPointStartPointIndex);
+  Script.Sub_0051A78C(' function GetGameObjectTrackPointStartPointIndexByHandle(gohandle: Integer): Integer', @GetGameObjectTrackPointStartPointIndexByHandle);
+  Script.Sub_0051A78C(' function GetGameObjectMyTrackPointEndPointIndex(): Integer', @GetGameObjectMyTrackPointEndPointIndex);
+  Script.Sub_0051A78C(' function GetGameObjectTrackPointEndPointIndexByHandle(gohandle: Integer): Integer', @GetGameObjectTrackPointEndPointIndexByHandle);
+  Script.Sub_0051A78C('procedure SetGameObjectTrackPointRaycastArrow(gohandle: Integer; araycast: Boolean)', @SetGameObjectTrackPointRaycastArrow);
+  Script.Sub_0051A78C(' function GetGameObjectTrackPointRaycastArrow(gohandle: Integer): Boolean', @GetGameObjectTrackPointRaycastArrow);
+  Script.Sub_0051A78C('procedure GameObjectMyTrackPointClear()', @GameObjectMyTrackPointClear);
+  Script.Sub_0051A78C('procedure GameObjectTrackPointClearByHandle(gohandle: Integer)', @GameObjectTrackPointClearByHandle);
+  Script.Sub_0051A78C('procedure GameObjectMyTrackPointAdd(x: Float; y: Float; z: Float)', @GameObjectMyTrackPointAdd);
+  Script.Sub_0051A78C('procedure GameObjectTrackPointAddByHandle(gohandle: Integer; x: Float; y: Float; z: Float)', @GameObjectTrackPointAddByHandle);
+  Script.Sub_0051A78C(' function GetGameObjectMyPositionX(): Float', @GetGameObjectMyPositionX);
+  Script.Sub_0051A78C(' function GetGameObjectMyPositionY(): Float', @GetGameObjectMyPositionY);
+  Script.Sub_0051A78C(' function GetGameObjectMyPositionZ(): Float', @GetGameObjectMyPositionZ);
+  Script.Sub_0051A78C(' function GetGameObjectPositionYByHandle(gohandle: Integer): Float', @GetGameObjectPositionYByHandle);
+  Script.Sub_0051A78C(' function GetGameObjectPositionZByHandle(gohandle: Integer): Float', @GetGameObjectPositionZByHandle);
+  Script.Sub_0051A78C(' function GetGameObjectBoundingSphereByHandle(gohandle: Integer): Float', @GetGameObjectBoundingSphereByHandle);
+  Script.Sub_0051A78C('procedure GetGameObjectTLFTransformedPositionZByHandle(gohandle: Integer; var x, y, z: Float)', @GetGameObjectTLFTransformedPositionZByHandle);
+  Script.Sub_0051A78C('procedure GetGameObjectTLFTransformedPositionLocalByHandle(gohnd: Integer; var x, y, z: Float)', @GetGameObjectTLFTransformedPositionLocalByHandle);
+  Script.Sub_0051A78C('procedure GetGameObjectTLFPositionByHandle(gohnd: Integer; var x, y, z: Float)', @GetGameObjectTLFPositionByHandle);
+  Script.Sub_0051A78C('procedure GetGameObjectVectorTransformByHandle(gohnd: Integer; var x, y, z: Float)', @GetGameObjectVectorTransformByHandle);
+  Script.Sub_0051A78C('procedure GetGameObjectAbsoluteVectorTransformByHandle(gohnd: Integer; var x, y, z: Float)', @GetGameObjectAbsoluteVectorTransformByHandle);
+  Script.Sub_0051A78C('procedure SetGameObjectMyPosition(x: Float; y: Float; z: Float)', @SetGameObjectMyPosition);
+  Script.Sub_0051A78C('procedure SetGameObjectPositionByHandle(gohandle: Integer; x: Float; y: Float; z: Float)', @SetGameObjectPositionByHandle);
+  Script.Sub_0051A78C('procedure GameObjectMyVirtualMove(distance: Float)', @GameObjectMyVirtualMove);
+  Script.Sub_0051A78C('procedure GameObjectVirtualMoveByHandle(gohandle: Integer; distance: Float)', @GameObjectVirtualMoveByHandle);
+  Script.Sub_0051A78C('procedure GameObjectVirtualTurnByHandle(gohandle: Integer; angle: Float)', @GameObjectVirtualTurnByHandle);
+  Script.Sub_0051A78C('procedure GameObjectMyVirtualTurn(angle: Float)', @GameObjectMyVirtualTurn);
+  Script.Sub_0051A78C('procedure GameObjectMyLift(distance: Float)', @GameObjectMyLift);
+  Script.Sub_0051A78C('procedure GameObjectLiftByHandle(gohandle: Integer; distance: Float)', @GameObjectLiftByHandle);
+  Script.Sub_0051A78C('procedure GameObjectMyMove(distance: Float)', @GameObjectMyMove);
+  Script.Sub_0051A78C('procedure GameObjectMoveByHandle(gohandle: Integer; distance: Float)', @GameObjectMoveByHandle);
+  Script.Sub_0051A78C('procedure GameObjectMyTranslate(tx: Float; ty: Float; tz: Float)', @GameObjectMyTranslate);
+  Script.Sub_0051A78C('procedure GameObjectTranslateByHandle(gohandle: Integer; tx: Float; ty: Float; tz: Float)', @GameObjectTranslateByHandle);
+  Script.Sub_0051A78C('procedure GameObjectMyMoveAround(pitchdelta: Float; turndelta: Float; anx: Float; any: Float; anz: Float)', @GameObjectMyMoveAround);
+  Script.Sub_0051A78C('procedure GameObjectMoveAroundByHandle(gohandle: Integer; pitchdelta: Float; turndelta: Float; anx: Float; any: Float; anz: Float)', @GameObjectMoveAroundByHandle);
+  Script.Sub_0051A78C('procedure GameObjectMyPitch(angle: Float)', @GameObjectMyPitch);
+  Script.Sub_0051A78C('procedure GameObjectPitchByHandle(gohandle: Integer; angle: Float)', @GameObjectPitchByHandle);
+  Script.Sub_0051A78C('procedure GameObjectMyRoll(angle: Float)', @GameObjectMyRoll);
+  Script.Sub_0051A78C('procedure GameObjectRollByHandle(gohandle: Integer; angle: Float)', @GameObjectRollByHandle);
+  Script.Sub_0051A78C('procedure GameObjectMyTurn(angle: Float)', @GameObjectMyTurn);
+  Script.Sub_0051A78C('procedure GameObjectTurnByHandle(gohandle: Integer; angle: Float)', @GameObjectTurnByHandle);
+  Script.Sub_0051A78C('procedure GameObjectMyResetRotations()', @GameObjectMyResetRotations);
+  Script.Sub_0051A78C('procedure GameObjectResetRotationsByHandle(gohandle: Integer)', @GameObjectResetRotationsByHandle);
+  Script.Sub_0051A78C('procedure GameObjectMyResetAndPitchTurnRoll(degx: Float; degy: Float; degz: Float)', @GameObjectMyResetAndPitchTurnRoll);
+  Script.Sub_0051A78C('procedure GameObjectResetAndPitchTurnRollByHandle(gohandle: Integer; degx: Float; degy: Float; degz: Float)', @GameObjectResetAndPitchTurnRollByHandle);
+  Script.Sub_0051A78C('procedure GameObjectMyRotateAbsolute(rx: Float; ry: Float; rz: Float)', @GameObjectMyRotateAbsolute);
+  Script.Sub_0051A78C('procedure GameObjectRotateAbsoluteByHandle(gohandle: Integer; rx: Float; ry: Float; rz: Float)', @GameObjectRotateAbsoluteByHandle);
+  Script.Sub_0051A78C('procedure GameObjectMySlide(distance: Float)', @GameObjectMySlide);
+  Script.Sub_0051A78C('procedure GameObjectSlideByHandle(gohandle: Integer; distance: Float)', @GameObjectSlideByHandle);
+  Script.Sub_0051A78C('procedure GameObjectMyPointTo(px: Float; py: Float; pz: Float; upx: Float; upy: Float; upz: Float)', @GameObjectMyPointTo);
+  Script.Sub_0051A78C('procedure GameObjectPointToByHandle(gohandle: Integer; px: Float; py: Float; pz: Float; upx: Float; upy: Float; upz: Float)', @GameObjectPointToByHandle);
+  Script.Sub_0051A78C(' function GetGameObjectMyPitchAngle(): Float', @GetGameObjectMyPitchAngle);
+  Script.Sub_0051A78C(' function GetGameObjectPitchAngleByHandle(gohandle: Integer): Float', @GetGameObjectPitchAngleByHandle);
+  Script.Sub_0051A78C('procedure SetGameObjectMyPitchAngle(pitchangle: Float)', @SetGameObjectMyPitchAngle);
+  Script.Sub_0051A78C('procedure SetGameObjectPitchAngleByHandle(gohandle: Integer; pitchangle: Float)', @SetGameObjectPitchAngleByHandle);
+  Script.Sub_0051A78C(' function GetGameObjectMyRollAngle(): Float', @GetGameObjectMyRollAngle);
+  Script.Sub_0051A78C(' function GetGameObjectRollAngleByHandle(gohandle: Integer): Float', @GetGameObjectRollAngleByHandle);
+  Script.Sub_0051A78C('procedure SetGameObjectMyRollAngle(rollangle: Float)', @SetGameObjectMyRollAngle);
+  Script.Sub_0051A78C('procedure SetGameObjectRollAngleByHandle(gohandle: Integer; rollangle: Float)', @SetGameObjectRollAngleByHandle);
+  Script.Sub_0051A78C(' function GetGameObjectMyTurnAngle(): Float', @GetGameObjectMyTurnAngle);
+  Script.Sub_0051A78C(' function GetGameObjectTurnAngleByHandle(gohandle: Integer): Float', @GetGameObjectTurnAngleByHandle);
+  Script.Sub_0051A78C('procedure SetGameObjectMyTurnAngle(turnangle: Float)', @SetGameObjectMyTurnAngle);
+  Script.Sub_0051A78C('procedure SetGameObjectTurnAngleByHandle(gohandle: Integer; turnangle: Float)', @SetGameObjectTurnAngleByHandle);
+  Script.Sub_0051A78C(' function GetGameObjectMyScaleX(): Float', @GetGameObjectMyScaleX);
+  Script.Sub_0051A78C(' function GetGameObjectScaleXByHandle(gohandle: Integer): Float', @GetGameObjectScaleXByHandle);
+  Script.Sub_0051A78C(' function GetGameObjectMyScaleY(): Float', @GetGameObjectMyScaleY);
+  Script.Sub_0051A78C(' function GetGameObjectScaleYByHandle(gohandle: Integer): Float', @GetGameObjectScaleYByHandle);
+  Script.Sub_0051A78C(' function GetGameObjectMyScaleZ(): Float', @GetGameObjectMyScaleZ);
+  Script.Sub_0051A78C(' function GetGameObjectScaleZByHandle(gohandle: Integer): Float', @GetGameObjectScaleZByHandle);
+  Script.Sub_0051A78C('procedure SetGameObjectMyScale(x: Float; y: Float; z: Float)', @SetGameObjectMyScale);
+  Script.Sub_0051A78C('procedure SetGameObjectScaleByHandle(gohandle: Integer; x: Float; y: Float; z: Float)', @SetGameObjectScaleByHandle);
+  Script.Sub_0051A78C(' function GetGameObjectMyTrackPointMoveStepInterval(): Integer', @GetGameObjectMyTrackPointMoveStepInterval);
+  Script.Sub_0051A78C(' function GetGameObjectTrackPointMoveStepIntervalByHandle(gohandle: Integer): Integer', @GetGameObjectTrackPointMoveStepIntervalByHandle);
+  Script.Sub_0051A78C('procedure SetGameObjectTrackPointMoveStepIntervalByHandle(gohandle: Integer; movestepinterval: Integer)', @SetGameObjectTrackPointMoveStepIntervalByHandle);
+  Script.Sub_0051A78C(' function GetGameObjectPositionXByHandle(gohandle: Integer): Float', @GetGameObjectPositionXByHandle);
+  Script.Sub_0051A78C('procedure SetGameObjectMyTrackPointMoveStepInterval(movestepinterval: Integer)', @SetGameObjectMyTrackPointMoveStepInterval);
+  Script.Sub_0051A78C(' function GetGameObjectMyTrackPointMoveStep(): Float', @GetGameObjectMyTrackPointMoveStep);
+  Script.Sub_0051A78C(' function GetGameObjectTrackPointMoveStepByHandle(gohandle: Integer): Float', @GetGameObjectTrackPointMoveStepByHandle);
+  Script.Sub_0051A78C('procedure SetGameObjectMyTrackPointMoveStep(movestep: Float)', @SetGameObjectMyTrackPointMoveStep);
+  Script.Sub_0051A78C('procedure SetGameObjectTrackPointMoveStepByHandle(gohandle: Integer; movestep: Float)', @SetGameObjectTrackPointMoveStepByHandle);
+  Script.Sub_0051A78C(' function GetGameObjectMyTrackPointTurnStepInterval(): Integer', @GetGameObjectMyTrackPointTurnStepInterval);
+  Script.Sub_0051A78C(' function GetGameObjectTrackPointTurnStepIntervalByHandle(gohandle: Integer): Integer', @GetGameObjectTrackPointTurnStepIntervalByHandle);
+  Script.Sub_0051A78C('procedure SetGameObjectMyTrackPointTurnStepInterval(turnstepinterval: Integer)', @SetGameObjectMyTrackPointTurnStepInterval);
+  Script.Sub_0051A78C('procedure SetGameObjectTrackPointTurnStepIntervalByHandle(gohandle: Integer; turnstepinterval: Integer)', @SetGameObjectTrackPointTurnStepIntervalByHandle);
+  Script.Sub_0051A78C(' function GetGameObjectMyTrackPointTurnStep(): Float', @GetGameObjectMyTrackPointTurnStep);
+  Script.Sub_0051A78C(' function GetGameObjectTrackPointTurnStepByHandle(gohandle: Integer): Float', @GetGameObjectTrackPointTurnStepByHandle);
+  Script.Sub_0051A78C('procedure SetGameObjectMyTrackPointTurnStep(turnstep: Float)', @SetGameObjectMyTrackPointTurnStep);
+  Script.Sub_0051A78C('procedure SetGameObjectTrackPointTurnStepByHandle(gohandle: Integer; turnstep: Float)', @SetGameObjectTrackPointTurnStepByHandle);
+  Script.Sub_0051A78C('procedure SetGameObjectTrackPointFollowAutoMovement(gohandle: Integer; bauto: Boolean)', @SetGameObjectTrackPointFollowAutoMovement);
+  Script.Sub_0051A78C('procedure SetGameObjectTrackPointFollowMinMoveStep(gohandle: Integer; min: Float)', @SetGameObjectTrackPointFollowMinMoveStep);
+  Script.Sub_0051A78C('procedure SetGameObjectTrackPointFollowMaxMoveStep(gohandle: Integer; max: Float)', @SetGameObjectTrackPointFollowMaxMoveStep);
+  Script.Sub_0051A78C('procedure SetGameObjectTrackPointFollowMinTurnStep(gohandle: Integer; min: Float)', @SetGameObjectTrackPointFollowMinTurnStep);
+  Script.Sub_0051A78C('procedure SetGameObjectTrackPointFollowMaxTurnStep(gohandle: Integer; max: Float)', @SetGameObjectTrackPointFollowMaxTurnStep);
+  Script.Sub_0051A78C('procedure SetGameObjectTrackPointFollowMoveMaxRange(gohandle: Integer; range: Float)', @SetGameObjectTrackPointFollowMoveMaxRange);
+  Script.Sub_0051A78C('procedure SetGameObjectTrackPointFollowAnimMove(gohandle: Integer; const s: String)', @SetGameObjectTrackPointFollowAnimMove);
+  Script.Sub_0051A78C('procedure SetGameObjectTrackPointFollowAnimStand(gohandle: Integer; const s: String)', @SetGameObjectTrackPointFollowAnimStand);
+  Script.Sub_0051A78C(' function GetGameObjectMyVirtualUpX(): Float', @GetGameObjectMyVirtualUpX);
+  Script.Sub_0051A78C(' function GetGameObjectMyVirtualUpY(): Float', @GetGameObjectMyVirtualUpY);
+  Script.Sub_0051A78C(' function GetGameObjectMyVirtualUpZ(): Float', @GetGameObjectMyVirtualUpZ);
+  Script.Sub_0051A78C(' function GetGameObjectVirtualUpXByHandle(gohandle: Integer): Float', @GetGameObjectVirtualUpXByHandle);
+  Script.Sub_0051A78C(' function GetGameObjectVirtualUpYByHandle(gohandle: Integer): Float', @GetGameObjectVirtualUpYByHandle);
+  Script.Sub_0051A78C(' function GetGameObjectVirtualUpZByHandle(gohandle: Integer): Float', @GetGameObjectVirtualUpZByHandle);
+  Script.Sub_0051A78C('procedure SetGameObjectMyVirtualUp(x: Float; y: Float; z: Float)', @SetGameObjectMyVirtualUp);
+  Script.Sub_0051A78C('procedure SetGameObjectVirtualUpByHandle(gohandle: Integer; x: Float; y: Float; z: Float)', @SetGameObjectVirtualUpByHandle);
+  Script.Sub_0051A78C(' function GetGameObjectStateTargetPositionXByHandle(gohandle: Integer): Float', @GetGameObjectStateTargetPositionXByHandle);
+  Script.Sub_0051A78C(' function GetGameObjectStateTargetPositionYByHandle(gohandle: Integer): Float', @GetGameObjectStateTargetPositionYByHandle);
+  Script.Sub_0051A78C(' function GetGameObjectStateTargetPositionZByHandle(gohandle: Integer): Float', @GetGameObjectStateTargetPositionZByHandle);
+  Script.Sub_0051A78C(' function GetGameObjectMyStateTargetPositionX(): Float', @GetGameObjectMyStateTargetPositionX);
+  Script.Sub_0051A78C(' function GetGameObjectMyStateTargetPositionY(): Float', @GetGameObjectMyStateTargetPositionY);
+  Script.Sub_0051A78C(' function GetGameObjectMyStateTargetPositionZ(): Float', @GetGameObjectMyStateTargetPositionZ);
+  Script.Sub_0051A78C('procedure SetGameObjectMyStateTargetPosition(x: Float; y: Float; z: Float)', @SetGameObjectMyStateTargetPosition);
+  Script.Sub_0051A78C('procedure SetGameObjectStateTargetPositionByHandle(gohandle: Integer; x: Float; y: Float; z: Float)', @SetGameObjectStateTargetPositionByHandle);
+  Script.Sub_0051A78C(' function GetGameObjectMyStateMachineInterval(): Integer', @GetGameObjectMyStateMachineInterval);
+  Script.Sub_0051A78C(' function GetGameObjectStateMachineIntervalByHandle(gohandle: Integer): Integer', @GetGameObjectStateMachineIntervalByHandle);
+  Script.Sub_0051A78C('procedure SetGameObjectMyStateMachineInterval(interval: Integer)', @SetGameObjectMyStateMachineInterval);
+  Script.Sub_0051A78C('procedure SetGameObjectStateMachineIntervalByHandle(gohandle: Integer; interval: Integer)', @SetGameObjectStateMachineIntervalByHandle);
+  Script.Sub_0051A78C(' function GetGameObjectMyStateName(): String', @GetGameObjectMyStateName);
+  Script.Sub_0051A78C(' function GetGameObjectStateNameByHandle(gohandle: Integer): String', @GetGameObjectStateNameByHandle);
+  Script.Sub_0051A78C('procedure GameObjectMySwitchToState(const statename: String)', @GameObjectMySwitchToState);
+  Script.Sub_0051A78C('procedure GameObjectSwitchToStateByHandle(gohandle: Integer; const statename: String)', @GameObjectSwitchToStateByHandle);
+  Script.Sub_0051A78C('procedure ReloadGameObjectBaseName(gohandle: Integer; const aracename, anewbase: String)', @Sub_0064826C);
+  Script.Sub_0051A78C('procedure ReloadGameObjectProperties(gohandle: Integer; const aracename, anewbase: String)', @ReloadGameObjectProperties);
+  Script.Sub_0051A78C(' function GetGameObjectBaseNameByIndex(const playername: String; index: Integer): String', @GetGameObjectBaseNameByIndex);
+  Script.Sub_0051A78C(' function GetGameObjectMyBaseName(): String', @GetGameObjectMyBaseName);
+  Script.Sub_0051A78C(' function GetGameObjectPlayerNameByHandle(gohandle: Integer): String', @GetGameObjectPlayerNameByHandle);
+  Script.Sub_0051A78C(' function GetGameObjectBaseNameByHandle(gohandle: Integer): String', @GetGameObjectBaseNameByHandle);
+  Script.Sub_0051A78C(' function GetGameObjectCustomNameByHandle(gohandle: Integer): String', @GetGameObjectCustomNameByHandle);
+  Script.Sub_0051A78C('procedure SetGameObjectCustomNameByHandle(gohandle: Integer; const sname: String)', @SetGameObjectCustomNameByHandle);
+  Script.Sub_0051A78C(' function GetGameObjectMyIndex(): Integer', @GetGameObjectMyIndex);
+  Script.Sub_0051A78C(' function GetGameObjectCustomNameByIndex(const playername: String; index: Integer): String', @GetGameObjectCustomNameByIndex);
+  Script.Sub_0051A78C('procedure GameObjectByIndexSwitchToState(const playername: String; index: Integer; const statename: String)', @GameObjectByIndexSwitchToState);
+  Script.Sub_0051A78C('procedure SetGameObjectMyPlayerName(const newplayername: String)', @SetGameObjectMyPlayerName);
+  Script.Sub_0051A78C('procedure SetGameObjectPlayerNameByHandle(gohandle: Integer; const newplayername: String)', @SetGameObjectPlayerNameByHandle);
+  Script.Sub_0051A78C('procedure SetGameObjectMyVirtualDirection(x: Float; y: Float; z: Float)', @SetGameObjectMyVirtualDirection);
+  Script.Sub_0051A78C('procedure SetGameObjectVirtualDirectionByHandle(gohandle: Integer; x: Float; y: Float; z: Float)', @SetGameObjectVirtualDirectionByHandle);
+  Script.Sub_0051A78C(' function GetGameObjectMyEpsilonDistance(): Float', @GetGameObjectMyEpsilonDistance);
+  Script.Sub_0051A78C(' function GetGameObjectEpsilonDistanceByHandle(gohandle: Integer): Float', @GetGameObjectEpsilonDistanceByHandle);
+  Script.Sub_0051A78C('procedure SetGameObjectMyEpsilonDistance(epsilondistance: Float)', @SetGameObjectMyEpsilonDistance);
+  Script.Sub_0051A78C('procedure SetGameObjectEpsilonDistanceByHandle(gohandle: Integer; epsilondistance: Float)', @SetGameObjectEpsilonDistanceByHandle);
+  Script.Sub_0051A78C(' function GetGameObjectMyEpsilonAngle(): Float', @GetGameObjectMyEpsilonAngle);
+  Script.Sub_0051A78C(' function GetGameObjectEpsilonAngleByHandle(gohandle: Integer): Float', @GetGameObjectEpsilonAngleByHandle);
+  Script.Sub_0051A78C('procedure SetGameObjectMyEpsilonAngle(epsilonangle: Float)', @SetGameObjectMyEpsilonAngle);
+  Script.Sub_0051A78C('procedure SetGameObjectEpsilonAngleByHandle(gohandle: Integer; epsilonangle: Float)', @SetGameObjectEpsilonAngleByHandle);
+  Script.Sub_0051A78C('procedure GameObjectMyCreatePath(startx: Float; starty: Float; startz: Float; endx: Float; endy: Float; endz: Float)', @Sub_00648834);
+  Script.Sub_0051A78C('procedure GameObjectMyAddPath(endx: Float; endy: Float; endz: Float)', @Sub_006489A8);
+  Script.Sub_0051A78C('procedure SetGameObjectMyOffsetY(y: Float)', @SetGameObjectMyOffsetY);
+  Script.Sub_0051A78C('procedure SetGameObjectOffsetYByHandle(gohandle: Integer; y: Float)', @SetGameObjectOffsetYByHandle);
+  Script.Sub_0051A78C(' function GetGameObjectMyOffsetY: Float', @GetGameObjectMyOffsetY);
+  Script.Sub_0051A78C(' function GetGameObjectOffsetYByHandle(const gohandle: Integer): Float', @GetGameObjectOffsetYByHandle);
+  Script.Sub_0051A78C('procedure SetGameObjectMyTargetObjectByHandle(gohandle: Integer)', @SetGameObjectMyTargetObjectByHandle);
+  Script.Sub_0051A78C('procedure SetGameObjectTargetObjectByHandle(gohandle: Integer; targetgohandle: Integer)', @SetGameObjectTargetObjectByHandle);
+  Script.Sub_0051A78C('procedure SetGameObjectMyTargetRotatingMode(const rotatingmode: String)', @SetGameObjectMyTargetRotatingMode);
+  Script.Sub_0051A78C('procedure SetGameObjectTargetRotatingModeByHandle(gohandle: Integer; const rotatingmode: String)', @SetGameObjectTargetRotatingModeByHandle);
+  Script.Sub_0051A78C(' function GameObjectMySetupRotatingToDirection(dirx, diry, dirz: Float; const sturnleft: String; const sturnright: String; const sidle: String; fanimangle: Float; animtimeinterval: Integer; fminturnangle: Float; busecycles: Boolean): Boolean', @Sub_00648D14);
+  Script.Sub_0051A78C(' function GameObjectMySetupRotatingToTarget(posx, posy, posz: Float; const sturnleft: String; const sturnright: String; const sidle: String; fanimangle: Float; animtimeinterval: Integer; fminturnangle: Float; busecycles: Boolean): Boolean', @Sub_00648EA4);
+  Script.Sub_0051A78C(' function GameObjectSetupRotatingToDirectionByHandle(gohnd: Integer; dirx, diry, dirz: Float; const turnleft, turnright, idle: String; animangle: Float; animtimeinterval: Integer; minturnangle: Float; usecycles: Boolean): Boolean', @Sub_00649034);
+  Script.Sub_0051A78C(' function GameObjectSetupRotatingToTargetByHandle(gohnd: Integer; posx, posy, posz: Float; const turnleft, turnright, idle: String; animangle: Float; animtimeinterval: Integer; minturnangle: Float; usecycles: Boolean): Boolean', @Sub_006491BC);
+  Script.Sub_0051A78C('procedure SetGameObjectMyRotatingTargetVector(x: Float; y: Float; z: Float)', @SetGameObjectMyRotatingTargetVector);
+  Script.Sub_0051A78C('procedure SetGameObjectRotatingTargetVectorByHandle(gohandle: Integer; x: Float; y: Float; z: Float)', @SetGameObjectRotatingTargetVectorByHandle);
+  Script.Sub_0051A78C('procedure GetGameObjectMyRotatingTargetVector(var x: Float; var y: Float; var z: Float)', @GetGameObjectMyRotatingTargetVector);
+  Script.Sub_0051A78C('procedure GetGameObjectRotatingTargetVectorByHandle(gohandle: Integer; var x: Float; var y: Float; var z: Float)', @GetGameObjectRotatingTargetVectorByHandle);
+  Script.Sub_0051A78C('procedure SetGameObjectMyRotatingTargetCoords(x: Float; y: Float; z: Float)', @SetGameObjectMyRotatingTargetCoords);
+  Script.Sub_0051A78C('procedure SetGameObjectRotatingTargetCoordsByHandle(gohandle: Integer; x: Float; y: Float; z: Float)', @SetGameObjectRotatingTargetCoordsByHandle);
+  Script.Sub_0051A78C('procedure GetGameObjectMyRotatingTargetCoords(var x: Float;var y: Float;var  z: Float)', @GetGameObjectMyRotatingTargetCoords);
+  Script.Sub_0051A78C('procedure GetGameObjectRotatingTargetCoordsByHandle(gohandle: Integer; var x: Float; var y: Float; var z: Float)', @GetGameObjectRotatingTargetCoordsByHandle);
+  Script.Sub_0051A78C(' function GetGameObjectOnStateFrameChangedByHandle(gohandle: Integer): String', @GetGameObjectOnStateFrameChangedByHandle);
+  Script.Sub_0051A78C('procedure SetGameObjectOnStateFrameChangedByHandle(gohandle: Integer; const state: String)', @SetGameObjectOnStateFrameChangedByHandle);
+  Script.Sub_0051A78C(' function GetGameObjectMyOnStateFrameChanged(): String', @GetGameObjectMyOnStateFrameChanged);
+  Script.Sub_0051A78C('procedure SetGameObjectMyOnStateFrameChanged(const state: String)', @SetGameObjectMyOnStateFrameChanged);
+  Script.Sub_0051A78C(' function GetGameObjectOnStateEndFrameReachedByHandle(gohandle: Integer): String', @GetGameObjectOnStateEndFrameReachedByHandle);
+  Script.Sub_0051A78C('procedure SetGameObjectOnStateEndFrameReachedByHandle(gohandle: Integer; const state: String)', @SetGameObjectOnStateEndFrameReachedByHandle);
+  Script.Sub_0051A78C(' function GetGameObjectMyOnStateEndFrameReached(): String', @GetGameObjectMyOnStateEndFrameReached);
+  Script.Sub_0051A78C('procedure SetGameObjectMyOnStateEndFrameReached(const state: String)', @SetGameObjectMyOnStateEndFrameReached);
+  Script.Sub_0051A78C(' function GetGameObjectOnStateStartFrameReachedByHandle(gohandle: Integer): String', @GetGameObjectOnStateStartFrameReachedByHandle);
+  Script.Sub_0051A78C('procedure SetGameObjectOnStateStartFrameReachedByHandle(gohandle: Integer; const state: String)', @SetGameObjectOnStateStartFrameReachedByHandle);
+  Script.Sub_0051A78C(' function GetGameObjectMyOnStateStartFrameReached(): String', @GetGameObjectMyOnStateStartFrameReached);
+  Script.Sub_0051A78C('procedure SetGameObjectMyOnStateStartFrameReached(const state: String)', @SetGameObjectMyOnStateStartFrameReached);
+  Script.Sub_0051A78C(' function GetGameObjectOnStatePointChangedByHandle(gohandle: Integer): String', @GetGameObjectOnStatePointChangedByHandle);
+  Script.Sub_0051A78C('procedure SetGameObjectOnStatePointChangedByHandle(gohandle: Integer; const state: String)', @SetGameObjectOnStatePointChangedByHandle);
+  Script.Sub_0051A78C(' function GetGameObjectMyOnStatePointChanged(): String', @GetGameObjectMyOnStatePointChanged);
+  Script.Sub_0051A78C('procedure SetGameObjectMyOnStatePointChanged(const state: String)', @SetGameObjectMyOnStatePointChanged);
+  Script.Sub_0051A78C(' function GetGameObjectOnStateEndPointReachedByHandle(gohandle: Integer): String', @GetGameObjectOnStateEndPointReachedByHandle);
+  Script.Sub_0051A78C('procedure SetGameObjectOnStateEndPointReachedByHandle(gohandle: Integer; const state: String)', @SetGameObjectOnStateEndPointReachedByHandle);
+  Script.Sub_0051A78C(' function GetGameObjectMyOnStateEndPointReached(): String', @GetGameObjectMyOnStateEndPointReached);
+  Script.Sub_0051A78C('procedure SetGameObjectMyOnStateEndPointReached(const state: String)', @SetGameObjectMyOnStateEndPointReached);
+  Script.Sub_0051A78C(' function GetGameObjectOnStateStartPointReachedByHandle(gohandle: Integer): String', @GetGameObjectOnStateStartPointReachedByHandle);
+  Script.Sub_0051A78C('procedure SetGameObjectOnStateStartPointReachedByHandle(gohandle: Integer; const state: String)', @SetGameObjectOnStateStartPointReachedByHandle);
+  Script.Sub_0051A78C(' function GetGameObjectMyOnStateStartPointReached(): String', @GetGameObjectMyOnStateStartPointReached);
+  Script.Sub_0051A78C('procedure SetGameObjectMyOnStateStartPointReached(const state: String)', @SetGameObjectMyOnStateStartPointReached);
+  Script.Sub_0051A78C('procedure SetGameObjectMyFly(fly: Boolean)', @SetGameObjectMyFly);
+  Script.Sub_0051A78C('procedure SetGameObjectFlyByHandle(gohandle: Integer; fly: Boolean)', @SetGameObjectFlyByHandle);
+  Script.Sub_0051A78C('procedure SetGameObjectMyArrow(startpositionx: Float; startpositiony: Float; startpositionz: Float; dirx: Float; diry: Float; dirz: Float; angle: Float; speed: Float; time: Float)', @SetGameObjectMyArrow);
+  Script.Sub_0051A78C('procedure SetGameObjectArrowByHandle(gohandle: Integer; startpositionx: Float; startpositiony: Float; startpositionz: Float; dirx: Float; diry: Float; dirz: Float; angle: Float; speed: Float; time: Float)', @SetGameObjectArrowByHandle);
+  Script.Sub_0051A78C(' function GetGameObjectMyTransformedVirtualDirectionX(): Float', @GetGameObjectMyTransformedVirtualDirectionX);
+  Script.Sub_0051A78C(' function GetGameObjectMyTransformedVirtualDirectionY(): Float', @GetGameObjectMyTransformedVirtualDirectionY);
+  Script.Sub_0051A78C(' function GetGameObjectMyTransformedVirtualDirectionZ(): Float', @GetGameObjectMyTransformedVirtualDirectionZ);
+  Script.Sub_0051A78C(' function GetGameObjectMyInterval(): Integer', @GetGameObjectMyInterval);
+  Script.Sub_0051A78C('procedure SetGameObjectMyInterval(interval: Integer)', @SetGameObjectMyInterval);
+  Script.Sub_0051A78C(' function GetGameObjectAnimationCyclesModeByHandle(gohandle: Integer): String', @GetGameObjectAnimationCyclesModeByHandle);
+  Script.Sub_0051A78C('procedure SetGameObjectAnimationCyclesModeByHandle(gohandle: Integer; const animationcyclesmode: String)', @SetGameObjectAnimationCyclesModeByHandle);
+  Script.Sub_0051A78C(' function GetGameObjectMyAnimationCyclesMode(): String', @GetGameObjectMyAnimationCyclesMode);
+  Script.Sub_0051A78C('procedure SetGameObjectMyAnimationCyclesMode(const animationcyclesmode: String)', @SetGameObjectMyAnimationCyclesMode);
+  Script.Sub_0051A78C(' function GetGameObjectOnStateEndCyclesReachedByHandle(gohandle: Integer): String', @GetGameObjectOnStateEndCyclesReachedByHandle);
+  Script.Sub_0051A78C('procedure SetGameObjectOnStateEndCyclesReachedByHandle(gohandle: Integer; const state: String)', @SetGameObjectOnStateEndCyclesReachedByHandle);
+  Script.Sub_0051A78C(' function GetGameObjectMyOnStateEndCyclesReached(): String', @GetGameObjectMyOnStateEndCyclesReached);
+  Script.Sub_0051A78C('procedure SetGameObjectMyOnStateEndCyclesReached(const state: String)', @SetGameObjectMyOnStateEndCyclesReached);
+  Script.Sub_0051A78C(' function GetGameObjectOnStateStartCyclesReachedByHandle(gohandle: Integer): String', @GetGameObjectOnStateStartCyclesReachedByHandle);
+  Script.Sub_0051A78C('procedure SetGameObjectOnStateStartCyclesReachedByHandle(gohandle: Integer; const state: String)', @SetGameObjectOnStateStartCyclesReachedByHandle);
+  Script.Sub_0051A78C(' function GetGameObjectMyOnStateStartCyclesReached(): String', @GetGameObjectMyOnStateStartCyclesReached);
+  Script.Sub_0051A78C('procedure SetGameObjectMyOnStateStartCyclesReached(const state: String)', @SetGameObjectMyOnStateStartCyclesReached);
+  Script.Sub_0051A78C(' function GetGameObjectOnStateDistanceToPointByHandle(gohandle: Integer): String', @GetGameObjectOnStateDistanceToPointByHandle);
+  Script.Sub_0051A78C('procedure SetGameObjectOnStateDistanceToPointByHandle(gohandle: Integer; const state: String; distance: Float)', @SetGameObjectOnStateDistanceToPointByHandle);
+  Script.Sub_0051A78C(' function GetGameObjectMyOnStateDistanceToPoint(): String', @GetGameObjectMyOnStateDistanceToPoint);
+  Script.Sub_0051A78C('procedure SetGameObjectMyOnStateDistanceToPoint(const state: String; distance: Float)', @SetGameObjectMyOnStateDistanceToPoint);
+  Script.Sub_0051A78C('procedure SetGameObjectMyArrowTargetCoords(startpositionx: Float; startpositiony: Float; startpositionz: Float; targetcoordx: Float; targetcoordy: Float; targetcoordz: Float; speed: Float; time: Float)', @SetGameObjectMyArrowTargetCoords);
+  Script.Sub_0051A78C('procedure SetGameObjectArrowTargetCoordsByHandle(gohandle: Integer; startpositionx: Float; startpositiony: Float; startpositionz: Float; targetcoordx: Float; targetcoordy: Float; targetcoordz: Float; speed: Float; time: Float)', @SetGameObjectArrowTargetCoordsByHandle);
+  Script.Sub_0051A78C('procedure SetGameObjectMyArrowTargetCoordsAngle(startpositionx: Float; startpositiony: Float; startpositionz: Float; targetcoordx: Float; targetcoordy: Float; targetcoordz: Float; angle: Float; time: Float)', @SetGameObjectMyArrowTargetCoordsAngle);
+  Script.Sub_0051A78C('procedure SetGameObjectArrowTargetCoordsAngleByHandle(gohandle: Integer; startpositionx: Float; startpositiony: Float; startpositionz: Float; targetcoordx: Float; targetcoordy: Float; targetcoordz: Float; angle: Float; time: Float)', @SetGameObjectArrowTargetCoordsAngleByHandle);
+  Script.Sub_0051A78C('procedure SetGameObjectArrowTargetCoordsAngleExByHandle(gohandle: Integer; startpositionx: Float; startpositiony: Float; startpositionz: Float; targetcoordx: Float; targetcoordy: Float; targetcoordz: Float; angle: Float; time: Float; visiblespeed: Float)', @SetGameObjectArrowTargetCoordsAngleExByHandle);
+  Script.Sub_0051A78C('procedure SetGameObjectMyOnStateDirectionReached(const state: String)', @SetGameObjectMyOnStateDirectionReached);
+  Script.Sub_0051A78C(' function GetGameObjectMyOnStateDirectionReached(): String', @GetGameObjectMyOnStateDirectionReached);
+  Script.Sub_0051A78C(' function GetGameObjectOnStateDirectionReachedByHandle(gohandle: Integer): String', @GetGameObjectOnStateDirectionReachedByHandle);
+  Script.Sub_0051A78C('procedure SetGameObjectOnStateDirectionReachedByHandle(gohandle: Integer; const state: String)', @SetGameObjectOnStateDirectionReachedByHandle);
+  Script.Sub_0051A78C('procedure SetGameObjectMyOnStateArrowTargetReached(const state: String)', @SetGameObjectMyOnStateArrowTargetReached);
+  Script.Sub_0051A78C('procedure SetGameObjectOnStateArrowTargetReachedByHandle(gohandle: Integer; const state: String)', @SetGameObjectOnStateArrowTargetReachedByHandle);
+  Script.Sub_0051A78C(' function GetGameObjectOnStateArrowTargetReachedByHandle(gohandle: Integer): String', @GetGameObjectOnStateArrowTargetReachedByHandle);
+  Script.Sub_0051A78C(' function GetGameObjectMyOnStateArrowTargetReached(): String', @GetGameObjectMyOnStateArrowTargetReached);
+  Script.Sub_0051A78C('procedure SetGameObjectMyArrowTargetEpsilonDistance(distance: Float)', @SetGameObjectMyArrowTargetEpsilonDistance);
+  Script.Sub_0051A78C(' function GetGameObjectMyArrowTargetEpsilonDistance(): Float', @GetGameObjectMyArrowTargetEpsilonDistance);
+  Script.Sub_0051A78C('procedure SetGameObjectArrowTargetEpsilonDistanceByHandle(gohandle: Integer; distance: Float)', @SetGameObjectArrowTargetEpsilonDistanceByHandle);
+  Script.Sub_0051A78C(' function GetGameObjectMyTargetObjectPlayerName(): String', @GetGameObjectMyTargetObjectPlayerName);
+  Script.Sub_0051A78C(' function GetGameObjectMyTargetObjectCustomName(): String', @GetGameObjectMyTargetObjectCustomName);
+  Script.Sub_0051A78C('procedure GameObjectExecuteStateByHandle(gohandle: Integer; const state: String)', @GameObjectExecuteStateByHandle);
+  Script.Sub_0051A78C(' function GetGameObjectDelayExecuteStateNameByHandle(gohandle: Integer): String', @GetGameObjectDelayExecuteStateNameByHandle);
+  Script.Sub_0051A78C('procedure GameObjectClearVariablesByHandle(gohandle: Integer)', @GameObjectClearVariablesByHandle);
+  Script.Sub_0051A78C('procedure GameObjectDelayExecuteStateByHandle(gohandle: Integer; const state: String; ftime: Float)', @GameObjectDelayExecuteStateByHandle);
+  Script.Sub_0051A78C('procedure GameObjectMyDelayExecuteState(const state: String; ftime: Float)', @GameObjectMyDelayExecuteState);
+  Script.Sub_0051A78C('procedure GameObjectCancelDelayExecuteStateByHandle(gohandle: Integer)', @GameObjectCancelDelayExecuteStateByHandle);
+  Script.Sub_0051A78C('procedure GameObjectMyCancelDelayExecuteState', @GameObjectMyCancelDelayExecuteState);
+  Script.Sub_0051A78C('procedure SetGameObjectValueByHandle(gohandle: Integer; const key: String; const value: String)', @SetGameObjectValueByHandle);
+  Script.Sub_0051A78C(' function GetGameObjectValueByHandle(gohandle: Integer; const key: String): String', @GetGameObjectValueByHandle);
+  Script.Sub_0051A78C(' function GetGameObjectPlayableObjectByHandle(gohandle: Integer): Boolean', @GetGameObjectPlayableObjectByHandle);
+  Script.Sub_0051A78C('procedure SetGameObjectPlayableObjectByHandle(gohandle: Integer; playableobject: Boolean)', @SetGameObjectPlayableObjectByHandle);
+  Script.Sub_0051A78C(' function GetGameObjectMyPlayableObject(): Boolean', @GetGameObjectMyPlayableObject);
+  Script.Sub_0051A78C('procedure SetGameObjectMyPlayableObject(playableobject: Boolean)', @SetGameObjectMyPlayableObject);
+  Script.Sub_0051A78C('procedure SetGameObjectMyOnStateObservationTargetReached(const state: String)', @SetGameObjectMyOnStateObservationTargetReached);
+  Script.Sub_0051A78C(' function GetGameObjectMyOnStateObservationTargetReached(): String', @GetGameObjectMyOnStateObservationTargetReached);
+  Script.Sub_0051A78C('procedure SetGameObjectOnStateObservationTargetReachedByHandle(gohandle: Integer; const state: String)', @SetGameObjectOnStateObservationTargetReachedByHandle);
+  Script.Sub_0051A78C(' function GetGameObjectOnStateObservationTargetReachedByHandle(gohandle: Integer): String', @GetGameObjectOnStateObservationTargetReachedByHandle);
+  Script.Sub_0051A78C(' function GetGameObjectMyGroupName(): String', @GetGameObjectMyGroupName);
+  Script.Sub_0051A78C(' function GetGameObjectGroupNameByHandle(gohandle: Integer): String', @GetGameObjectGroupNameByHandle);
+  Script.Sub_0051A78C('procedure SetGameObjectPickedByHandle(gohandle: Integer; picked: Boolean)', @SetGameObjectPickedByHandle);
+  Script.Sub_0051A78C('procedure SetGameObjectMyPicked(picked: Boolean)', @SetGameObjectMyPicked);
+  Script.Sub_0051A78C(' function GetGameObjectPickedByHandle(gohandle: Integer): Boolean', @GetGameObjectPickedByHandle);
+  Script.Sub_0051A78C(' function GetGameObjectMyPicked(): Boolean', @GetGameObjectMyPicked);
+  Script.Sub_0051A78C('procedure GameObjectMyExecuteState(const state: String)', @GameObjectMyExecuteState);
+  Script.Sub_0051A78C(' function GetGameObjectMyDistanceTo(const toplayername: String; const tocustomname: String): Float', @GetGameObjectMyDistanceTo);
+  Script.Sub_0051A78C(' function GetGameObjectDistanceToByHandle(gohandle: Integer; togohandle: Integer): Float', @GetGameObjectDistanceToByHandle);
+  Script.Sub_0051A78C('procedure GameObjectPFXCreateByHandle(gohandle: Integer; const managername: String; const key: String)', @GameObjectPFXCreateByHandle);
+  Script.Sub_0051A78C('procedure GameObjectPFXInitialVelocityByHandle(gohandle: Integer; const managername: String; const key: String; initialvelocityx: Float; initialvelocityy: Float; initialvelocityz: Float)', @GameObjectPFXInitialVelocityByHandle);
+  Script.Sub_0051A78C('procedure GameObjectPFXVelocityDispersionByHandle(gohandle: Integer; const managername: String; const key: String; velocitydispersion: Float)', @GameObjectPFXVelocityDispersionByHandle);
+  Script.Sub_0051A78C('procedure GameObjectPFXInitialPositionByHandle(gohandle: Integer; const managername: String; const key: String; initialpositionx: Float; initialpositiony: Float; initialpositionz: Float)', @GameObjectPFXInitialPositionByHandle);
+  Script.Sub_0051A78C('procedure GameObjectPFXPositionDispersionByHandle(gohandle: Integer; const managername: String; const key: String; positiondispersion: Float)', @GameObjectPFXPositionDispersionByHandle);
+  Script.Sub_0051A78C('procedure GameObjectPFXPositionDispersionRangeByHandle(gohandle: Integer; const managername: String; const key: String; positiondispersionrangex: Float; positiondispersionrangey: Float; positiondispersionrangez: Float)', @GameObjectPFXPositionDispersionRangeByHandle);
+  Script.Sub_0051A78C('procedure GameObjectPFXParticleIntervalByHandle(gohandle: Integer; const managername: String; const key: String; particleinterval: Float)', @GameObjectPFXParticleIntervalByHandle);
+  Script.Sub_0051A78C('procedure GameObjectPFXVelocityModeByHandle(gohandle: Integer; const managername: String; const key: String; const velocitymode: String)', @GameObjectPFXVelocityModeByHandle);
+  Script.Sub_0051A78C('procedure GameObjectPFXDispersionModeByHandle(gohandle: Integer; const managername: String; const key: String; const dispersionmode: String)', @GameObjectPFXDispersionModeByHandle);
+  Script.Sub_0051A78C('procedure GameObjectPFXEnabledByHandle(gohandle: Integer; const managername: String; const key: String; enabled: Boolean)', @GameObjectPFXEnabledByHandle);
+  Script.Sub_0051A78C('procedure GameObjectPFXClearByHandle(gohandle: Integer)', @GameObjectPFXClearByHandle);
+  Script.Sub_0051A78C('procedure GameObjectPFXDeleteByHandle(gohandle: Integer; const managername: String; const key: String)', @GameObjectPFXDeleteByHandle);
+  Script.Sub_0051A78C('procedure MyGameObjectPFXCreate(const managername: String; const key: String)', @MyGameObjectPFXCreate);
+  Script.Sub_0051A78C('procedure MyGameObjectPFXInitialVelocity(const managername: String; const key: String; initialvelocityx: Float; initialvelocityy: Float; initialvelocityz: Float)', @MyGameObjectPFXInitialVelocity);
+  Script.Sub_0051A78C('procedure MyGameObjectPFXVelocityDispersion(const managername: String; const key: String; velocitydispersion: Float)', @MyGameObjectPFXVelocityDispersion);
+  Script.Sub_0051A78C('procedure MyGameObjectPFXInitialPosition(const managername: String; const key: String; initialpositionx: Float; initialpositiony: Float; initialpositionz: Float)', @MyGameObjectPFXInitialPosition);
+  Script.Sub_0051A78C('procedure MyGameObjectPFXPositionDispersion(const managername: String; const key: String; positiondispersion: Float)', @MyGameObjectPFXPositionDispersion);
+  Script.Sub_0051A78C('procedure MyGameObjectPFXPositionDispersionRange(const managername: String; const key: String; positiondispersionrangex: Float; positiondispersionrangey: Float; positiondispersionrangez: Float)', @MyGameObjectPFXPositionDispersionRange);
+  Script.Sub_0051A78C('procedure MyGameObjectPFXParticleInterval(const managername: String; const key: String; particleinterval: Float)', @MyGameObjectPFXParticleInterval);
+  Script.Sub_0051A78C('procedure MyGameObjectPFXVelocityMode(const managername: String; const key: String; const velocitymode: String)', @MyGameObjectPFXVelocityMode);
+  Script.Sub_0051A78C('procedure MyGameObjectPFXDispersionMode(const managername: String; const key: String; const dispersionmode: String)', @MyGameObjectPFXDispersionMode);
+  Script.Sub_0051A78C('procedure MyGameObjectPFXEnabled(const managername: String; const key: String; enabled: Boolean)', @MyGameObjectPFXEnabled);
+  Script.Sub_0051A78C('procedure MyGameObjectPFXClear()', @MyGameObjectPFXClear);
+  Script.Sub_0051A78C('procedure MyGameObjectPFXDelete(const managername: String; const key: String)', @MyGameObjectPFXDelete);
+  Script.Sub_0051A78C(' function GetGameObjectMyGrHandle(): Integer', @GetGameObjectMyGrHandle);
+  Script.Sub_0051A78C(' function GetGameObjectMyFBAnimationCycleName(): String', @GetGameObjectMyFBAnimationCycleName);
+  Script.Sub_0051A78C(' function GetGameObjectFBAnimationCycleNameByHandle(gohandle: Integer): String', @GetGameObjectFBAnimationCycleNameByHandle);
+  Script.Sub_0051A78C('procedure SetGameObjectMyLODActorName(const lodactorname: String)', @SetGameObjectMyLODActorName);
+  Script.Sub_0051A78C('procedure SetGameObjectLODActorNameByHandle(gohandle: Integer; const lodactorname: String)', @SetGameObjectLODActorNameByHandle);
+  Script.Sub_0051A78C('procedure ReloadGameObjectLodActorByHandle(gohandle: Integer; const asubfrom, asubnew: String)', @Sub_0064BC24);
+  Script.Sub_0051A78C(' function GetGameObjectMyCountChild(): Integer', @GetGameObjectMyCountChild);
+  Script.Sub_0051A78C(' function GetGameObjectAllChildByCustomNameToArrayByHandle(gohandle: Integer; const scustom: String): Integer', @GetGameObjectAllChildByCustomNameToArrayByHandle);
+  Script.Sub_0051A78C(' function GetGameObjectCountChildByHandle(gohandle: Integer): Integer', @GetGameObjectCountChildByHandle);
+  Script.Sub_0051A78C(' function GetGameObjectGOHandleChildByHandle(gohandle: Integer; index: Integer): Integer', @GetGameObjectGOHandleChildByHandle);
+  Script.Sub_0051A78C(' function GetGameObjectGOHandleChildByBaseName(gohandle: Integer; const arace: String; const abase: String): Integer', @GetGameObjectGOHandleChildByBaseName);
+  Script.Sub_0051A78C(' function GetGameObjectGOHandleChildByCustomName(gohandle: Integer; const aname: String): Integer', @GetGameObjectGOHandleChildByCustomName);
+  Script.Sub_0051A78C(' function GetGameObjectMyLODActorName(): String', @GetGameObjectMyLODActorName);
+  Script.Sub_0051A78C(' function GetGameObjectLODActorNameByHandle(gohandle: Integer): String', @GetGameObjectLODActorNameByHandle);
+  Script.Sub_0051A78C(' function GetGameObjectMyTrackPointCount(): Integer', @GetGameObjectMyTrackPointCount);
+  Script.Sub_0051A78C(' function GetGameObjectTrackPointCountByHandle(gohandle: Integer): Integer', @GetGameObjectTrackPointCountByHandle);
+  Script.Sub_0051A78C(' function GetGameObjectTrackPointCurrentPointDirectionXByHandle(gohandle: Integer): Float', @GetGameObjectTrackPointCurrentPointDirectionXByHandle);
+  Script.Sub_0051A78C(' function GetGameObjectTrackPointCurrentPointDirectionYByHandle(gohandle: Integer): Float', @GetGameObjectTrackPointCurrentPointDirectionYByHandle);
+  Script.Sub_0051A78C(' function GetGameObjectTrackPointCurrentPointDirectionZByHandle(gohandle: Integer): Float', @GetGameObjectTrackPointCurrentPointDirectionZByHandle);
+  Script.Sub_0051A78C(' function GetGameObjectTrackPointIndexDirectionXByHandle(gohandle: Integer; index: Integer): Float', @GetGameObjectTrackPointIndexDirectionXByHandle);
+  Script.Sub_0051A78C(' function GetGameObjectTrackPointIndexDirectionYByHandle(gohandle: Integer; index: Integer): Float', @GetGameObjectTrackPointIndexDirectionYByHandle);
+  Script.Sub_0051A78C(' function GetGameObjectTrackPointIndexDirectionZByHandle(gohandle: Integer; index: Integer): Float', @GetGameObjectTrackPointIndexDirectionZByHandle);
+  Script.Sub_0051A78C(' function GetGameObjectMyLODActorNameExists(const inputstr: String): Boolean', @GetGameObjectMyLODActorNameExists);
+  Script.Sub_0051A78C(' function GetGameObjectLODActorNameExistsByHandle(gohandle: Integer; const inputstr: String): Boolean', @GetGameObjectLODActorNameExistsByHandle);
+  Script.Sub_0051A78C(' function GetGameObjectRelativePositionByHandle(gohandle: Integer; gohandlesecond: Integer): String', @GetGameObjectRelativePositionByHandle);
+  Script.Sub_0051A78C(' function GetGameObjectMyRelativePositionByHandle(gohandle: Integer): String', @GetGameObjectMyRelativePositionByHandle);
+  Script.Sub_0051A78C(' function GetGameObjectRelativeAngleByHandle(gohandle: Integer; gohandlesecond: Integer): Float', @GetGameObjectRelativeAngleByHandle);
+  Script.Sub_0051A78C(' function GetGameObjectMyRelativeAngleByHandle(gohandle: Integer): Float', @GetGameObjectMyRelativeAngleByHandle);
+  Script.Sub_0051A78C('procedure SetGameObjectIntValueByHandle(gohandle: Integer; const key: String; value: Integer)', @SetGameObjectIntValueByHandle);
+  Script.Sub_0051A78C(' function GetGameObjectIntValueByHandle(gohandle: Integer; const key: String): Integer', @GetGameObjectIntValueByHandle);
+  Script.Sub_0051A78C('procedure SetGameObjectFloatValueByHandle(gohandle: Integer; const key: String; value: Float)', @SetGameObjectFloatValueByHandle);
+  Script.Sub_0051A78C(' function GetGameObjectFloatValueByHandle(gohandle: Integer; const key: String): Float', @GetGameObjectFloatValueByHandle);
+  Script.Sub_0051A78C(' function GetGameObjectGrHandleByHandle(gohandle: Integer): Integer', @GetGameObjectGrHandleByHandle);
+  Script.Sub_0051A78C('procedure SetGameObjectMyArrowSpeedFactor(speedfactor: Float)', @SetGameObjectMyArrowSpeedFactor);
+  Script.Sub_0051A78C('procedure SetGameObjectArrowSpeedFactorByHandle(gohandle: Integer; speedfactor: Float)', @SetGameObjectArrowSpeedFactorByHandle);
+  Script.Sub_0051A78C(' function GetGameObjectRelativeQuarterIntByHandleToPoint(gohandle: Integer; x, y, z, fov: Float): Integer', @GetGameObjectRelativeQuarterIntByHandleToPoint);
+  Script.Sub_0051A78C(' function GetGameObjectQuarterDistanceByHandleToPoint(gohandle: Integer; x, y, z: Float): Float', @GetGameObjectQuarterDistanceByHandleToPoint);
+  Script.Sub_0051A78C(' function GetGameObjectMyRelativeQuarterByHandle(targetgohandle: Integer): String', @GetGameObjectMyRelativeQuarterByHandle);
+  Script.Sub_0051A78C(' function GetGameObjectMyRelativeQuarterIntByHandle(targetgohandle: Integer): Integer', @GetGameObjectMyRelativeQuarterIntByHandle);
+  Script.Sub_0051A78C(' function GetGameObjectRelativeQuarterByHandle(gohandle: Integer; targetgohandle: Integer): String', @GetGameObjectRelativeQuarterByHandle);
+  Script.Sub_0051A78C(' function GetGameObjectRelativeQuarterIntByHandle(gohandle: Integer; targetgohandle: Integer): Integer', @GetGameObjectRelativeQuarterIntByHandle);
+  Script.Sub_0051A78C(' function GetGameObjectMyEnemyUnit(enemygohandle: Integer): Boolean', @GetGameObjectMyEnemyUnit);
+  Script.Sub_0051A78C(' function GetGameObjectMyOnStateFBEndCyclesReached(): String', @GetGameObjectMyOnStateFBEndCyclesReached);
+  Script.Sub_0051A78C('procedure SetGameObjectMyOnStateFBEndCyclesReached(const state: String)', @SetGameObjectMyOnStateFBEndCyclesReached);
+  Script.Sub_0051A78C('procedure SetGameObjectOnStateFBEndCyclesReachedByHandle(gohandle: Integer; const state: String)', @SetGameObjectOnStateFBEndCyclesReachedByHandle);
+  Script.Sub_0051A78C(' function GetGameObjectOnStateFBEndCyclesReachedByHandle(gohandle: Integer): String', @GetGameObjectOnStateFBEndCyclesReachedByHandle);
+  Script.Sub_0051A78C(' function GetGameObjectMySqrDistanceTo(const toplayername: String; const tocustomname: String): Float', @GetGameObjectMySqrDistanceTo);
+  Script.Sub_0051A78C(' function GetGameObjectSqrDistanceToByHandle(gohandle: Integer; togohandle: Integer): Float', @GetGameObjectSqrDistanceToByHandle);
+  Script.Sub_0051A78C(' function GetGameObjectMySqrDistanceToByHandle(togohandle: Integer): Float', @GetGameObjectMySqrDistanceToByHandle);
+  Script.Sub_0051A78C(' function GetGameObjectTransformedVirtualDirectionXByHandle(gohandle: Integer): Float', @GetGameObjectTransformedVirtualDirectionXByHandle);
+  Script.Sub_0051A78C(' function GetGameObjectTransformedVirtualDirectionYByHandle(gohandle: Integer): Float', @GetGameObjectTransformedVirtualDirectionYByHandle);
+  Script.Sub_0051A78C(' function GetGameObjectTransformedVirtualDirectionZByHandle(gohandle: Integer): Float', @GetGameObjectTransformedVirtualDirectionZByHandle);
+  Script.Sub_0051A78C(' function GetGameObjectTransformedVirtualUpXByHandle(gohandle: Integer): Float', @GetGameObjectTransformedVirtualUpXByHandle);
+  Script.Sub_0051A78C(' function GetGameObjectTransformedVirtualUpYByHandle(gohandle: Integer): Float', @GetGameObjectTransformedVirtualUpYByHandle);
+  Script.Sub_0051A78C(' function GetGameObjectTransformedVirtualUpZByHandle(gohandle: Integer): Float', @GetGameObjectTransformedVirtualUpZByHandle);
+  Script.Sub_0051A78C(' function GetGameObjectMyRelativeQuarterExtByHandle(targetgohandle: Integer; fov: Float): String', @GetGameObjectMyRelativeQuarterExtByHandle);
+  Script.Sub_0051A78C(' function GetGameObjectMyRelativeQuarterIntExtByHandle(targetgohandle: Integer; fov: Float): Integer', @GetGameObjectMyRelativeQuarterIntExtByHandle);
+  Script.Sub_0051A78C(' function GetGameObjectRelativeQuarterExtByHandle(gohandle: Integer; targetgohandle: Integer; fov: Float): String', @GetGameObjectRelativeQuarterExtByHandle);
+  Script.Sub_0051A78C(' function GetGameObjectRelativeQuarterIntExtByHandle(gohandle: Integer; targetgohandle: Integer; fov: Float): Integer', @GetGameObjectRelativeQuarterIntExtByHandle);
+  Script.Sub_0051A78C(' function GetGameObjectMyCountCollidedObjects(): Integer', @GetGameObjectMyCountCollidedObjects);
+  Script.Sub_0051A78C(' function GetGameObjectCountCollidedObjectsByHandle(gohandle: Integer): Integer', @GetGameObjectCountCollidedObjectsByHandle);
+  Script.Sub_0051A78C(' function GetGameObjectMyCollidedGOHandle(index: Integer): Integer', @GetGameObjectMyCollidedGOHandle);
+  Script.Sub_0051A78C(' function GetGameObjectCollidedGOHandleByHandle(gohandle: Integer; index: Integer): Integer', @GetGameObjectCollidedGOHandleByHandle);
+  Script.Sub_0051A78C(' function GetGameObjectSTOHandleByHandle(gohandle: Integer): Integer', @GetGameObjectSTOHandleByHandle);
+  Script.Sub_0051A78C('procedure SetGameObjectSTOHandleByHandle(gohandle: Integer; stohandle: Integer)', @SetGameObjectSTOHandleByHandle);
+  Script.Sub_0051A78C(' function GetGameObjectSTOTypeByHandle(gohandle: Integer): Integer', @GetGameObjectSTOTypeByHandle);
+  Script.Sub_0051A78C(' function GetGameObjectSTArrowAngleByHandle(gohandle: Integer): Float', @GetGameObjectSTArrowAngleByHandle);
+  Script.Sub_0051A78C('procedure SetGameObjectSTArrowAngleByHandle(gohandle: Integer; angle: Float)', @SetGameObjectSTArrowAngleByHandle);
+  Script.Sub_0051A78C(' function GetGameObjectSTArrowAngleLastByteByHandle(gohandle: Integer): Byte', @GetGameObjectSTArrowAngleLastByteByHandle);
+  Script.Sub_0051A78C('procedure SetGameObjectSTArrowAngleLastByteByHandle(gohandle: Integer; b: Byte)', @SetGameObjectSTArrowAngleLastByteByHandle);
+  Script.Sub_0051A78C(' function GetGameObjectMyOnStateCollectingPointReached(): String', @GetGameObjectMyOnStateCollectingPointReached);
+  Script.Sub_0051A78C('procedure SetGameObjectMyOnStateCollectingPointReached(const state: String)', @SetGameObjectMyOnStateCollectingPointReached);
+  Script.Sub_0051A78C(' function GetGameObjectOnStateCollectingPointReachedByHandle(gohandle: Integer): String', @GetGameObjectOnStateCollectingPointReachedByHandle);
+  Script.Sub_0051A78C('procedure SetGameObjectOnStateCollectingPointReachedByHandle(gohandle: Integer; const state: String)', @SetGameObjectOnStateCollectingPointReachedByHandle);
+  Script.Sub_0051A78C(' function GetGameObjectFromGroupDirectionXByHandle(gohandle: Integer): Float', @GetGameObjectFromGroupDirectionXByHandle);
+  Script.Sub_0051A78C(' function GetGameObjectFromGroupDirectionYByHandle(gohandle: Integer): Float', @GetGameObjectFromGroupDirectionYByHandle);
+  Script.Sub_0051A78C(' function GetGameObjectFromGroupDirectionZByHandle(gohandle: Integer): Float', @GetGameObjectFromGroupDirectionZByHandle);
+  Script.Sub_0051A78C(' function GetGameObjectMyFromGroupDirectionX(): Float', @GetGameObjectMyFromGroupDirectionX);
+  Script.Sub_0051A78C(' function GetGameObjectMyFromGroupDirectionY(): Float', @GetGameObjectMyFromGroupDirectionY);
+  Script.Sub_0051A78C(' function GetGameObjectMyFromGroupDirectionZ(): Float', @GetGameObjectMyFromGroupDirectionZ);
+  Script.Sub_0051A78C(' function GetGameObjectBoolValueByHandle(gohandle: Integer; const key: String): Boolean', @GetGameObjectBoolValueByHandle);
+  Script.Sub_0051A78C('procedure SetGameObjectBoolValueByHandle(gohandle: Integer; const key: String; value: Boolean)', @SetGameObjectBoolValueByHandle);
+  Script.Sub_0051A78C('procedure SetGameObjectValueIndByHandle(gohandle: Integer; index: Integer; const value: String)', @SetGameObjectValueIndByHandle);
+  Script.Sub_0051A78C(' function GetGameObjectValueIndByHandle(gohandle: Integer; index: Integer): String', @GetGameObjectValueIndByHandle);
+  Script.Sub_0051A78C(' function GetGameObjectIntValueIndByHandle(gohandle: Integer; index: Integer): Integer', @GetGameObjectIntValueIndByHandle);
+  Script.Sub_0051A78C('procedure SetGameObjectIntValueIndByHandle(gohandle: Integer; index: Integer; value: Integer)', @SetGameObjectIntValueIndByHandle);
+  Script.Sub_0051A78C(' function GetGameObjectFloatValueIndByHandle(gohandle: Integer; index: Integer): Float', @GetGameObjectFloatValueIndByHandle);
+  Script.Sub_0051A78C('procedure SetGameObjectFloatValueIndByHandle(gohandle: Integer; index: Integer; value: Float)', @SetGameObjectFloatValueIndByHandle);
+  Script.Sub_0051A78C(' function GetGameObjectBoolValueIndByHandle(gohandle: Integer; index: Integer): Boolean', @GetGameObjectBoolValueIndByHandle);
+  Script.Sub_0051A78C('procedure SetGameObjectBoolValueIndByHandle(gohandle: Integer; index: Integer; value: Boolean)', @SetGameObjectBoolValueIndByHandle);
+  Script.Sub_0051A78C(' function GetGameObjectKeyNameIndByHandle(gohandle: Integer; index: Integer): String', @GetGameObjectKeyNameIndByHandle);
+  Script.Sub_0051A78C('procedure SetGameObjectKeyNameIndByHandle(gohandle: Integer; index: Integer; const name: String)', @SetGameObjectKeyNameIndByHandle);
+  Script.Sub_0051A78C(' function GetGameObjectMyBoolValue(const key: String): Boolean', @GetGameObjectMyBoolValue);
+  Script.Sub_0051A78C('procedure SetGameObjectMyBoolValue(const key: String; value: Boolean)', @SetGameObjectMyBoolValue);
+  Script.Sub_0051A78C('procedure SetGameObjectMyValueInd(index: Integer; const value: String)', @SetGameObjectMyValueInd);
+  Script.Sub_0051A78C(' function GetGameObjectMyValueInd(index: Integer): String', @GetGameObjectMyValueInd);
+  Script.Sub_0051A78C(' function GetGameObjectMyIntValueInd(index: Integer): Integer', @GetGameObjectMyIntValueInd);
+  Script.Sub_0051A78C('procedure SetGameObjectMyIntValueInd(index: Integer; value: Integer)', @SetGameObjectMyIntValueInd);
+  Script.Sub_0051A78C(' function GetGameObjectMyFloatValueInd(index: Integer): Float', @GetGameObjectMyFloatValueInd);
+  Script.Sub_0051A78C('procedure SetGameObjectMyFloatValueInd(index: Integer; value: Float)', @SetGameObjectMyFloatValueInd);
+  Script.Sub_0051A78C(' function GetGameObjectMyBoolValueInd(index: Integer): Boolean', @GetGameObjectMyBoolValueInd);
+  Script.Sub_0051A78C('procedure SetGameObjectMyBoolValueInd(index: Integer; value: Boolean)', @SetGameObjectMyBoolValueInd);
+  Script.Sub_0051A78C(' function GetGameObjectMyKeyNameInd(index: Integer): String', @GetGameObjectMyKeyNameInd);
+  Script.Sub_0051A78C('procedure SetGameObjectMyKeyNameInd(index: Integer; const name: String)', @SetGameObjectMyKeyNameInd);
+  Script.Sub_0051A78C(' function GetGameObjectMyCollidedStateName(): String', @GetGameObjectMyCollidedStateName);
+  Script.Sub_0051A78C('procedure SetGameObjectMyCollidedStateName(const statename: String)', @SetGameObjectMyCollidedStateName);
+  Script.Sub_0051A78C(' function GetGameObjectCollidedStateNameByHandle(gohandle: Integer): String', @GetGameObjectCollidedStateNameByHandle);
+  Script.Sub_0051A78C('procedure SetGameObjectCollidedStateNameByHandle(gohandle: Integer; const statename: String)', @SetGameObjectCollidedStateNameByHandle);
+  Script.Sub_0051A78C(' function GetGameObjectMyUncollidedStateName(): String', @GetGameObjectMyUncollidedStateName);
+  Script.Sub_0051A78C('procedure SetGameObjectMyUncollidedStateName(const statename: String)', @SetGameObjectMyUncollidedStateName);
+  Script.Sub_0051A78C(' function GetGameObjectUncollidedStateNameByHandle(gohandle: Integer): String', @GetGameObjectUncollidedStateNameByHandle);
+  Script.Sub_0051A78C('procedure SetGameObjectUncollidedStateNameByHandle(gohandle: Integer; const statename: String)', @SetGameObjectUncollidedStateNameByHandle);
+  Script.Sub_0051A78C(' function GetGameObjectMyCollisionExecAsFunc(): boolean', @GetGameObjectMyCollisionExecAsFunc);
+  Script.Sub_0051A78C('procedure SetGameObjectMyCollisionExecAsFunc(val: boolean)', @SetGameObjectMyCollisionExecAsFunc);
+  Script.Sub_0051A78C(' function GetGameObjectCollisionExecAsFuncByHandle(hnd: integer): boolean', @GetGameObjectCollisionExecAsFuncByHandle);
+  Script.Sub_0051A78C('procedure SetGameObjectCollisionExecAsFuncByHandle(hnd: integer; val: boolean)', @SetGameObjectCollisionExecAsFuncByHandle);
+  Script.Sub_0051A78C(' function GetGameObjectVarsCountByHandle(gohandle: Integer): Integer', @GetGameObjectVarsCountByHandle);
+  Script.Sub_0051A78C(' function GetGameObjectMyVarsCount(): Integer', @GetGameObjectMyVarsCount);
+  Script.Sub_0051A78C('procedure SetGameObjectVarsCountByHandle(gohandle: Integer; count: Integer)', @SetGameObjectVarsCountByHandle);
+  Script.Sub_0051A78C('procedure SetGameObjectMyVarsCount(count: Integer)', @SetGameObjectMyVarsCount);
+  Script.Sub_0051A78C(' function GetGameObjectPlayerHandleByHandle(gohandle: Integer): Integer', @GetGameObjectPlayerHandleByHandle);
+  Script.Sub_0051A78C(' function GetGameObjectMyStateCollisionObject(): Integer', @GetGameObjectMyStateCollisionObject);
+  Script.Sub_0051A78C(' function GetGameObjectStateCollisionObjectByHandle(gohandle: Integer): Integer', @GetGameObjectStateCollisionObjectByHandle);
+  Script.Sub_0051A78C('procedure SetGameObjectStateCollisionObjectByHandle(gohandle, goscohandle: Integer)', @SetGameObjectStateCollisionObjectByHandle);
+  Script.Sub_0051A78C(' function GetGameObjectMyCollisionRadius(): Float', @GetGameObjectMyCollisionRadius);
+  Script.Sub_0051A78C(' function GetGameObjectCollisionRadiusByHandle(gohandle: Integer): Float', @GetGameObjectCollisionRadiusByHandle);
+  Script.Sub_0051A78C(' function GetGameObjectVisibleByHandle(gohandle: Integer): Boolean', @GetGameObjectVisibleByHandle);
+  Script.Sub_0051A78C('procedure SetGameObjectVisibleByHandle(gohandle: Integer; visible: Boolean)', @SetGameObjectVisibleByHandle);
+  Script.Sub_0051A78C('procedure SetGameObjectMyChildVisibleByBaseName(const basename: String; visible: Boolean)', @SetGameObjectMyChildVisibleByBaseName);
+  Script.Sub_0051A78C('procedure SetGameObjectMyVisible(visible: Boolean)', @SetGameObjectMyVisible);
+  Script.Sub_0051A78C(' function GetGameObjectMyVisible(): Boolean', @GetGameObjectMyVisible);
+  Script.Sub_0051A78C(' function GetGameObjectMyCollisionDetection(): Boolean', @GetGameObjectMyCollisionDetection);
+  Script.Sub_0051A78C('procedure SetGameObjectMyCollisionDetection(collisiondetection: Boolean)', @SetGameObjectMyCollisionDetection);
+  Script.Sub_0051A78C(' function GetGameObjectCollisionDetectionByHandle(gohandle: Integer): Boolean', @GetGameObjectCollisionDetectionByHandle);
+  Script.Sub_0051A78C('procedure SetGameObjectCollisionDetectionByHandle(gohandle: Integer; collisiondetection: Boolean)', @SetGameObjectCollisionDetectionByHandle);
+  Script.Sub_0051A78C(' function GetGameObjectMyIsObservationRotatingEnd(): Boolean', @GetGameObjectMyIsObservationRotatingEnd);
+  Script.Sub_0051A78C(' function GetGameObjectIsObservationRotatingEndByHandle(gohandle: Integer): Boolean', @GetGameObjectIsObservationRotatingEndByHandle);
+  Script.Sub_0051A78C(' function GetGameObjectMyIsEndPointIndex(): Boolean', @GetGameObjectMyIsEndPointIndex);
+  Script.Sub_0051A78C(' function GetGameObjectIsEndPointIndexByHandle(gohandle: Integer): Boolean', @GetGameObjectIsEndPointIndexByHandle);
+  Script.Sub_0051A78C(' function GetGameObjectStateMachineEnabledByHandle(gohandle: Integer): Boolean', @GetGameObjectStateMachineEnabledByHandle);
+  Script.Sub_0051A78C(' function SetGameObjectMyCollisionRadius(r: Float): Float', @SetGameObjectMyCollisionRadius);
+  Script.Sub_0051A78C('procedure SetGameObjectCollisionRadiusByHandle(gohandle: Integer; r: Float)', @SetGameObjectCollisionRadiusByHandle);
+  Script.Sub_0051A78C('procedure GetGameObjectMyTrackPointCoordsByIndex(index: Integer; var x: Float; var y: Float; var z: Float)', @GetGameObjectMyTrackPointCoordsByIndex);
+  Script.Sub_0051A78C('procedure GetGameObjectTrackPointCoordsByIndexByHandle(gohandle: Integer; index: Integer; var x: Float; var y: Float; var z: Float)', @GetGameObjectTrackPointCoordsByIndexByHandle);
+  Script.Sub_0051A78C(' function GetGameObjectMyAutoOffset(): Boolean', @GetGameObjectMyAutoOffset);
+  Script.Sub_0051A78C('procedure SetGameObjectMyAutoOffset(autooffset: Boolean)', @SetGameObjectMyAutoOffset);
+  Script.Sub_0051A78C(' function GetGameObjectAutoOffsetByHandle(gohandle: Integer): Boolean', @GetGameObjectAutoOffsetByHandle);
+  Script.Sub_0051A78C('procedure SetGameObjectAutoOffsetByHandle(gohandle: Integer; autooffset: Boolean)', @SetGameObjectAutoOffsetByHandle);
+  Script.Sub_0051A78C(' function GetGameObjectMyTrackPointAutoChangeDirection(): Boolean', @GetGameObjectMyTrackPointAutoChangeDirection);
+  Script.Sub_0051A78C(' function SetGameObjectMyArrowAutoChangeDir(arrowautochangedir: Boolean): Boolean', @SetGameObjectMyArrowAutoChangeDir);
+  Script.Sub_0051A78C(' function GetGameObjectMyFeedBackPlayed(): Boolean', @GetGameObjectMyFeedBackPlayed);
+  Script.Sub_0051A78C(' function GetGameObjectFeedBackPlayedByHandle(gohandle: Integer): Boolean', @GetGameObjectFeedBackPlayedByHandle);
+  Script.Sub_0051A78C(' function GetGameObjectMyIsGreenPointIndex(): Boolean', @GetGameObjectMyIsGreenPointIndex);
+  Script.Sub_0051A78C(' function GetGameObjectIsGreenPointIndexByHandle(gohandle: Integer): Boolean', @GetGameObjectIsGreenPointIndexByHandle);
+  Script.Sub_0051A78C(' function GetGameObjectMyIsStartPointIndex(): Boolean', @GetGameObjectMyIsStartPointIndex);
+  Script.Sub_0051A78C(' function GetGameObjectIsStartPointIndexByHandle(gohandle: Integer): Boolean', @GetGameObjectIsStartPointIndexByHandle);
+  Script.Sub_0051A78C(' function GetGameObjectMyEnemyInCollisionList(): Boolean', @GetGameObjectMyEnemyInCollisionList);
+  Script.Sub_0051A78C(' function GetGameObjectEnemyInCollisionListByHandle(gohandle: Integer): Boolean', @GetGameObjectEnemyInCollisionListByHandle);
+  Script.Sub_0051A78C(' function GetGameObjectMyPositionInWater(): Boolean', @GetGameObjectMyPositionInWater);
+  Script.Sub_0051A78C(' function GetGameObjectPositionInWaterByHandle(gohandle: Integer): Boolean', @GetGameObjectPositionInWaterByHandle);
+  Script.Sub_0051A78C(' function GetGameObjectMyDepthUnderWater(): Float', @GetGameObjectMyDepthUnderWater);
+  Script.Sub_0051A78C(' function GetGameObjectDepthUnderWaterByHandle(gohandle: Integer): Float', @GetGameObjectDepthUnderWaterByHandle);
+  Script.Sub_0051A78C(' function GetGameObjectCollidedMySTOCountByHandle(gohandle: Integer): Integer', @GetGameObjectCollidedMySTOCountByHandle);
+  Script.Sub_0051A78C(' function GetGameObjectMyCollidedMySTOCount(): Integer', @GetGameObjectMyCollidedMySTOCount);
+  Script.Sub_0051A78C(' function GetGameObjectCollidedFrontFriendsCountByHandle(gohandle: Integer): Integer', @GetGameObjectCollidedFrontFriendsCountByHandle);
+  Script.Sub_0051A78C(' function GetGameObjectMyCollidedFrontFriendsCount(): Integer', @GetGameObjectMyCollidedFrontFriendsCount);
+  Script.Sub_0051A78C('procedure SetGameObjectMyRuleCollidedExecFr(cerq: Integer; fov: Float; bignoremovemode: Boolean)', @SetGameObjectMyRuleCollidedExecFr);
+  Script.Sub_0051A78C('procedure SetGameObjectMyRuleCollidedExecEn(cerq: Integer; fov: Float; bignoremovemode: Boolean)', @SetGameObjectMyRuleCollidedExecEn);
+  Script.Sub_0051A78C('procedure SetGameObjectMyRuleCollidedExecNl(cerq: Integer; fov: Float; bignoremovemode: Boolean)', @SetGameObjectMyRuleCollidedExecNl);
+  Script.Sub_0051A78C('procedure SetGameObjectRuleCollidedExecFrByHandle(gohandle: Integer; cerq: Integer; fov: Float; bignoremovemode: Boolean)', @SetGameObjectRuleCollidedExecFrByHandle);
+  Script.Sub_0051A78C('procedure SetGameObjectRuleCollidedExecEnByHandle(gohandle: Integer; cerq: Integer; fov: Float; bignoremovemode: Boolean)', @SetGameObjectRuleCollidedExecEnByHandle);
+  Script.Sub_0051A78C('procedure SetGameObjectRuleCollidedExecNlByHandle(gohandle: Integer; cerq: Integer; fov: Float; bignoremovemode: Boolean)', @SetGameObjectRuleCollidedExecNlByHandle);
+  Script.Sub_0051A78C('procedure SetGameObjectMyExecuteStateCollidedGameObjects(const state: String)', @SetGameObjectMyExecuteStateCollidedGameObjects);
+  Script.Sub_0051A78C('procedure SetGameObjectExecuteStateCollidedGameObjectsByHandle(gohandle: Integer; const state: String)', @SetGameObjectExecuteStateCollidedGameObjectsByHandle);
+  Script.Sub_0051A78C('procedure SetGameObjectLODActorIndexByHandle(gohandle: Integer; index: Integer)', @SetGameObjectLODActorIndexByHandle);
+  Script.Sub_0051A78C('procedure SetGameObjectMyLODActorIndex(index: Integer)', @Sub_0064E3A8);
+  Script.Sub_0051A78C(' function GetGameObjectSelectionSizeByHandle(gohandle: Integer): Float', @GetGameObjectSelectionSizeByHandle);
+  Script.Sub_0051A78C('procedure GameObjectPFXDisabledIfOwnerInvisibleByHandle(gohandle: Integer; const managername: String; const key: String; disabledifownerinvisible: Boolean)', @GameObjectPFXDisabledIfOwnerInvisibleByHandle);
+  Script.Sub_0051A78C(' function GameObjectEffectBehaviourByHandle(gohandle: Integer; const key: String): Integer', @GameObjectEffectBehaviourByHandle);
+  Script.Sub_0051A78C('procedure GameObjectPFXEffectScaleByHandle(gohandle: Integer; const managername: String; const key: String; effectscale: Float)', @GameObjectPFXEffectScaleByHandle);
+  Script.Sub_0051A78C('procedure GameObjectPFXRotationDispersionByHandle(gohandle: Integer; const managername: String; const key: String; rotationdispersion: Float)', @GameObjectPFXRotationDispersionByHandle);
+  Script.Sub_0051A78C('procedure MyGameObjectPFXDisabledIfOwnerInvisible(const managername: String; const key: String; disabledifownerinvisible: Boolean)', @MyGameObjectPFXDisabledIfOwnerInvisible);
+  Script.Sub_0051A78C('procedure MyGameObjectPFXEffectScale(const managername: String; const key: String; effectscale: Float)', @MyGameObjectPFXEffectScale);
+  Script.Sub_0051A78C('procedure MyGameObjectPFXRotationDispersion(const managername: String; const key: String; rotationdispersion: Float)', @MyGameObjectPFXRotationDispersion);
+  Script.Sub_0051A78C(' function GetGameObjectHandleByCustomName(const name: String; plhandle: Integer): Integer', @GetGameObjectHandleByCustomName);
+  Script.Sub_0051A78C(' function GetGameObjectHandleByIndex(index: Integer; plhandle: Integer): Integer', @GetGameObjectHandleByIndex);
+  Script.Sub_0051A78C(' function GetGameObjectIndexByHandle(gohandle: Integer): Integer', @GetGameObjectIndexByHandle);
+  Script.Sub_0051A78C('procedure MyGameObjectPFXSrcLibCreate(const libsourcename: String; const key: String)', @MyGameObjectPFXSrcLibCreate);
+  Script.Sub_0051A78C('procedure GameObjectPFXSrcLibCreateByHandle(gohandle: Integer; const libsourcename: String; const key: String)', @GameObjectPFXSrcLibCreateByHandle);
+  Script.Sub_0051A78C('procedure GameObjectPFXScaleByHandle(gohandle: Integer; const managername: String; const key: String; x: Float; y: Float; z: Float)', @GameObjectPFXScaleByHandle);
+  Script.Sub_0051A78C('procedure MyGameObjectPFXScale(const managername: String; const key: String; x: Float; y: Float; z: Float)', @MyGameObjectPFXScale);
+  Script.Sub_0051A78C(' function GameObjectPFXIsCreatedHandle(gohandle: Integer; const managername: String; const key: String): Boolean', @GameObjectPFXIsCreatedHandle);
+  Script.Sub_0051A78C(' function MyGameObjectPFXIsCreated(const managername: String; const key: String): Boolean', @MyGameObjectPFXIsCreated);
+  Script.Sub_0051A78C('procedure GetGameObjectDirectionByHandle(gohandle: Integer; var x: Float; var y: Float; var z: Float)', @GetGameObjectDirectionByHandle);
+  Script.Sub_0051A78C('procedure MyGameObjectPFXSetLifeTime(const managername: String; const key: String; lifetime: Float)', @MyGameObjectPFXSetLifeTime);
+  Script.Sub_0051A78C('procedure GameObjectPFXSetLifeTimeByHandle(gohandle: Integer; const managername: String; const key: String; lifetime: Float)', @GameObjectPFXSetLifeTimeByHandle);
+  Script.Sub_0051A78C(' function GetGameObjectMyTileInPosition(): Integer', @GetGameObjectMyTileInPosition);
+  Script.Sub_0051A78C(' function GetGameObjectTileInPositionByHandle(gohandle: Integer): Integer', @GetGameObjectTileInPositionByHandle);
+  Script.Sub_0051A78C('procedure SetGameObjectCollidedTagByHandle(gohandle: Integer; tag: Integer)', @SetGameObjectCollidedTagByHandle);
+  Script.Sub_0051A78C(' function GetGameObjectCollidedTagByHandle(gohandle: Integer):Integer', @GetGameObjectCollidedTagByHandle);
+  Script.Sub_0051A78C(' function GetGameObjectAnimationCycleIndexByName(gohandle: Integer; const animname: String): Integer', @GetGameObjectAnimationCycleIndexByName);
+  Script.Sub_0051A78C(' function GetGameObjectAnimationCycleNameByIndex(gohandle: Integer; animindex: Integer): String', @GetGameObjectAnimationCycleNameByIndex);
+  Script.Sub_0051A78C(' function GetGameObjectUniqueIdByHandle(gohandle: Integer): Integer', @GetGameObjectUniqueIdByHandle);
+  Script.Sub_0051A78C(' function GetGameObjectHandleByUniqueId(uniqueid: Integer): Integer', @GetGameObjectHandleByUniqueId);
+  Script.Sub_0051A78C('procedure ClearGameObjectsUniqId', @ClearGameObjectsUniqId);
+  Script.Sub_0051A78C(' function GameObjectMakeUniqId(gohandle: Integer): Integer', @GameObjectMakeUniqId);
+  Script.Sub_0051A78C(' function GetGameObjectRaceNameByHandle(gohandle: Integer): String', @GetGameObjectRaceNameByHandle);
+  Script.Sub_0051A78C('procedure SetGameObjectMyStatesTag(astatestag: Integer)', @SetGameObjectMyStatesTag);
+  Script.Sub_0051A78C('procedure SetGameObjectStatesTagByHandle(gohandle: Integer; astatestag: Integer)', @SetGameObjectStatesTagByHandle);
+  Script.Sub_0051A78C('procedure SetGameObjectMyStatesTagDirect(statestag: Integer)', @SetGameObjectMyStatesTagDirect);
+  Script.Sub_0051A78C('procedure SetGameObjectStatesTagDirectByHandle(gohnd, statestag: Integer)', @SetGameObjectStatesTagDirectByHandle);
+  Script.Sub_0051A78C(' function GetGameObjectMyStatesTag: Integer', @GetGameObjectMyStatesTag);
+  Script.Sub_0051A78C(' function GetGameObjectStatesTagByHandle(gohandle: Integer): Integer', @GetGameObjectStatesTagByHandle);
+  Script.Sub_0051A78C(' function GetGameObjectMyPrevStatesTag: Integer', @GetGameObjectMyPrevStatesTag);
+  Script.Sub_0051A78C(' function GetGameObjectPrevStatesTagByHandle(gohandle: Integer): Integer', @GetGameObjectPrevStatesTagByHandle);
+  Script.Sub_0051A78C(' function GetGameObjectMyStatesTagForceUpdate: Boolean', @GetGameObjectMyStatesTagForceUpdate);
+  Script.Sub_0051A78C(' function GetGameObjectStatesTagForceUpdateByHandle(gohandle: Integer): Boolean', @GetGameObjectStatesTagForceUpdateByHandle);
+  Script.Sub_0051A78C('procedure SetGameObjectMyStatesTagForceUpdate', @SetGameObjectMyStatesTagForceUpdate);
+  Script.Sub_0051A78C('procedure SetGameObjectStatesTagForceUpdateByHandle(gohandle: Integer)', @SetGameObjectStatesTagForceUpdateByHandle);
+  Script.Sub_0051A78C('procedure ResetGameObjectPrevStatesTagByHandle(gohandle: Integer)', @ResetGameObjectPrevStatesTagByHandle);
+  Script.Sub_0051A78C(' function GetGameObjectStatesTagUpdateSTOByHandle(const gohnd: Integer): Boolean', @GetGameObjectStatesTagUpdateSTOByHandle);
+  Script.Sub_0051A78C('procedure SetGameObjectStatesTagUpdateSTOByHandle(const gohnd: Integer; const val: Boolean)', @SetGameObjectStatesTagUpdateSTOByHandle);
+  Script.Sub_0051A78C(' function GetGameObjectStatesTagUpdateSTPByHandle(const gohnd: Integer): Boolean', @GetGameObjectStatesTagUpdateSTPByHandle);
+  Script.Sub_0051A78C('procedure SetGameObjectStatesTagUpdateSTPByHandle(const gohnd: Integer; const val: Boolean)', @SetGameObjectStatesTagUpdateSTPByHandle);
+  Script.Sub_0051A78C(' function GetGameObjectStatesTagUpdateSTAByHandle(const gohnd: Integer): Boolean', @GetGameObjectStatesTagUpdateSTAByHandle);
+  Script.Sub_0051A78C('procedure SetGameObjectStatesTagUpdateSTAByHandle(const gohnd: Integer; const val: Boolean)', @SetGameObjectStatesTagUpdateSTAByHandle);
+  Script.Sub_0051A78C(' function GetGameObjectStatesTagUpdateTSByHandle(const gohnd: Integer): Boolean', @GetGameObjectStatesTagUpdateTSByHandle);
+  Script.Sub_0051A78C('procedure SetGameObjectStatesTagUpdateTSByHandle(const gohnd: Integer; const val: Boolean)', @SetGameObjectStatesTagUpdateTSByHandle);
+  Script.Sub_0051A78C(' function GetGameObjectStatesTagUpdateRECByHandle(const gohnd: Integer): Boolean', @GetGameObjectStatesTagUpdateRECByHandle);
+  Script.Sub_0051A78C('procedure SetGameObjectStatesTagUpdateRECByHandle(const gohnd: Integer; const val: Boolean)', @SetGameObjectStatesTagUpdateRECByHandle);
+  Script.Sub_0051A78C('procedure GameObjectMySetFrameAnimation(const frameanimationname: String; randomoffsetframeanimation: Boolean)', @GameObjectMySetFrameAnimation);
+  Script.Sub_0051A78C('procedure GameObjectSetFrameAnimationByHandle(gohandle: Integer; const frameanimationname: String; randomoffsetframeanimation: Boolean)', @GameObjectSetFrameAnimationByHandle);
+  Script.Sub_0051A78C('procedure GameObjectMySetFBFrameAnimation(const frameanimationname: String; randomoffsetframeanimation: Boolean)', @GameObjectMySetFBFrameAnimation);
+  Script.Sub_0051A78C('procedure GameObjectSetFBFrameAnimationByHandle(gohandle: Integer; const frameanimationname: String; randomoffsetframeanimation: Boolean)', @GameObjectSetFBFrameAnimationByHandle);
+  Script.Sub_0051A78C('procedure GameObjectMySwitchToFrameAnimation(const frameanimationname: String; randomoffsetframeanimation: Boolean)', @GameObjectMySwitchToFrameAnimation);
+  Script.Sub_0051A78C('procedure GameObjectSwitchToFrameAnimationByHandle(gohandle: Integer; const frameanimationname: String; randomoffsetframeanimation: Boolean)', @GameObjectSwitchToFrameAnimationByHandle);
+  Script.Sub_0051A78C('procedure GameObjectMySwitchToAnimationCycles(const name: String; randomcycles: Boolean; randomframe: Boolean)', @GameObjectMySwitchToAnimationCycles);
+  Script.Sub_0051A78C('procedure GameObjectSwitchToAnimationCyclesByHandle(gohandle: Integer; const name: String; randomcycles: Boolean; randomframe: Boolean)', @GameObjectSwitchToAnimationCyclesByHandle);
+  Script.Sub_0051A78C('procedure GameObjectMySwitchToTreeAnimationCycles(const name: String; randomcycles: Boolean; randomframe: Boolean; randomfbcycles: Boolean; randomfbframe: Boolean)', @GameObjectMySwitchToTreeAnimationCycles);
+  Script.Sub_0051A78C('procedure GameObjectSwitchToTreeAnimationCyclesByHandle(gohandle: Integer; const name: String; randomcycles: Boolean; randomframe: Boolean; randomfbcycles: Boolean; randomfbframe: Boolean)', @GameObjectSwitchToTreeAnimationCyclesByHandle);
+  Script.Sub_0051A78C('procedure GameObjectMySwitchToFBAnimationCycles(const name: String; randomcycles: Boolean; randomframe: Boolean)', @GameObjectMySwitchToFBAnimationCycles);
+  Script.Sub_0051A78C('procedure GameObjectSwitchToFBAnimationCyclesByHandle(gohandle: Integer; const name: String; randomcycles: Boolean; randomframe: Boolean)', @GameObjectSwitchToFBAnimationCyclesByHandle);
+  Script.Sub_0051A78C('procedure GameObjectMySwitchToAnimationCyclesDefault(const name: String)', @GameObjectMySwitchToAnimationCyclesDefault);
+  Script.Sub_0051A78C('procedure GameObjectSwitchToAnimationCyclesDefaultByHandle(gohandle: Integer; const name: String)', @GameObjectSwitchToAnimationCyclesDefaultByHandle);
+  Script.Sub_0051A78C('procedure GameObjectMySwitchToTreeAnimationCyclesDefault(const name: String)', @GameObjectMySwitchToTreeAnimationCyclesDefault);
+  Script.Sub_0051A78C('procedure GameObjectSwitchToTreeAnimationCyclesDefaultByHandle(gohandle: Integer; const name: String)', @GameObjectSwitchToTreeAnimationCyclesDefaultByHandle);
+  Script.Sub_0051A78C('procedure GameObjectMySwitchToFBAnimationCyclesDefault(const name: String)', @GameObjectMySwitchToFBAnimationCyclesDefault);
+  Script.Sub_0051A78C('procedure GameObjectSwitchToFBAnimationCyclesDefaultByHandle(gohandle: Integer; const name: String)', @GameObjectSwitchToFBAnimationCyclesDefaultByHandle);
+  Script.Sub_0051A78C(' function GetGameObjectDefaultFrameAnimationCyclesNameByHandle(gohandle: Integer): String', @GetGameObjectDefaultFrameAnimationCyclesNameByHandle);
+  Script.Sub_0051A78C('procedure GameObjectDoFastFrmAnimProgressChildrenByHandle(gohandle: Integer)', @GameObjectDoFastFrmAnimProgressChildrenByHandle);
+  Script.Sub_0051A78C('procedure GameObjectLocalToAbsoluteByHandle(gohandle: Integer; var x, y, z: Float)', @GameObjectLocalToAbsoluteByHandle);
+  Script.Sub_0051A78C('procedure GameObjectAbsoluteToLocalByHandle(gohandle: Integer; var x, y, z: Float)', @GameObjectAbsoluteToLocalByHandle);
+  Script.Sub_0051A78C(' function GetGameObjectStringPropertyClassificationValueByKey(gohandle: Integer; const akey: String): String', @GetGameObjectStringPropertyClassificationValueByKey);
+  Script.Sub_0051A78C(' function GetGameObjectStringPropertyClassificationValueByIndex(gohandle: Integer; const aindex: Integer): String', @GetGameObjectStringPropertyClassificationValueByIndex);
+  Script.Sub_0051A78C(' function GetGameObjectStringPropertyClassificationsCount(gohandle: Integer): Integer', @GetGameObjectStringPropertyClassificationsCount);
+  Script.Sub_0051A78C(' function GetGameObjectStringPropertyTag(gohandle: Integer): Integer', @GetGameObjectStringPropertyTag);
+  Script.Sub_0051A78C(' function GetGameObjectFrameAnimationSynchronizeOptionByHandle(gohandle: Integer): Integer', @GetGameObjectFrameAnimationSynchronizeOptionByHandle);
+  Script.Sub_0051A78C('procedure SetGameObjectFrameAnimationSynchronizeOptionByHandle(gohandle: Integer; option: Integer)', @SetGameObjectFrameAnimationSynchronizeOptionByHandle);
+  Script.Sub_0051A78C(' function GetGameObjectActorIndexByHandle(gohandle: Integer): Integer', @GetGameObjectActorIndexByHandle);
+  Script.Sub_0051A78C('procedure SetGameObjectActorIndexByHandle(gohandle: Integer; aindex: Integer)', @SetGameObjectActorIndexByHandle);
+  Script.Sub_0051A78C('procedure SetGameObjectTrackPointOnStateExtPointReached(gohandle: Integer; const state: string)', @SetGameObjectTrackPointOnStateExtPointReached);
+  Script.Sub_0051A78C(' function GetGameObjectTrackPointOnStateExtPointReached(gohandle: Integer): String', @GetGameObjectTrackPointOnStateExtPointReached);
+  Script.Sub_0051A78C('procedure SetGameObjectTrackPointPresetFBAnimationByHandle(gohandle: Integer; const aanim: string)', @SetGameObjectTrackPointPresetFBAnimationByHandle);
+  Script.Sub_0051A78C(' function GetGameObjectTrackPointPresetFBAnimationByHandle(gohandle: Integer): String', @GetGameObjectTrackPointPresetFBAnimationByHandle);
+  Script.Sub_0051A78C('procedure SetGameObjectTrackPointOnStatePresetSwitchReached(gohandle: Integer; const state: string)', @SetGameObjectTrackPointOnStatePresetSwitchReached);
+  Script.Sub_0051A78C(' function GetGameObjectTrackPointOnStatePresetSwitchReached(gohandle: Integer): String', @GetGameObjectTrackPointOnStatePresetSwitchReached);
+  Script.Sub_0051A78C('procedure SetGameObjectTrackPointExtPointEnabled(gohandle: Integer; enabled: boolean)', @SetGameObjectTrackPointExtPointEnabled);
+  Script.Sub_0051A78C(' function GetGameObjectTrackPointExtPointEnabled(gohandle: Integer): boolean', @GetGameObjectTrackPointExtPointEnabled);
+  Script.Sub_0051A78C('procedure SetGameObjectTrackPointCurrentPresetByHandle(gohandle: Integer; const apreset: string)', @SetGameObjectTrackPointCurrentPresetByHandle);
+  Script.Sub_0051A78C(' function GetGameObjectTrackPointCurrentPresetByHandle(gohandle: Integer): String', @GetGameObjectTrackPointCurrentPresetByHandle);
+  Script.Sub_0051A78C('procedure SetGameObjectTrackPointNewPresetByHandle(gohandle: Integer; const apreset: string)', @SetGameObjectTrackPointNewPresetByHandle);
+  Script.Sub_0051A78C(' function GetGameObjectTrackPointNewPresetByHandle(gohandle: Integer): String', @GetGameObjectTrackPointNewPresetByHandle);
+  Script.Sub_0051A78C('procedure SetGameObjectTrackPointPresetForceUpdate(gohandle: Integer)', @SetGameObjectTrackPointPresetForceUpdate);
+  Script.Sub_0051A78C('procedure SetGameObjectTrackPointExtPoint(gohandle: Integer; x, y, z: Float)', @SetGameObjectTrackPointExtPoint);
+  Script.Sub_0051A78C('procedure GetGameObjectTrackPointExtPoint(gohandle: Integer; var x: Float; var y: Float; var z: Float)', @GetGameObjectTrackPointExtPoint);
+  Script.Sub_0051A78C('procedure GameObjectTrackPointAddFollowPointByHandle(gohandle: Integer; x, y, z: Float)', @GameObjectTrackPointAddFollowPointByHandle);
+  Script.Sub_0051A78C('procedure GameObjectTrackPointClearFollowPointsByHandle(gohandle: Integer)', @GameObjectTrackPointClearFollowPointsByHandle);
+  Script.Sub_0051A78C('procedure SetGameObjectTrackPointFollowTheFlagmanByHandle(gohandle: Integer; aindex: Integer)', @SetGameObjectTrackPointFollowTheFlagmanByHandle);
+  Script.Sub_0051A78C(' function GetGameObjectTrackPointFollowTheFlagmanPointIndexByHandle(gohandle: Integer): Integer', @GetGameObjectTrackPointFollowTheFlagmanPointIndexByHandle);
+  Script.Sub_0051A78C('procedure SetGameObjectOnStateFollowTargetMoveAway(gohandle: Integer; const aevent: String)', @SetGameObjectOnStateFollowTargetMoveAway);
+  Script.Sub_0051A78C(' function GetGameObjectInLoadStateNameByHandle(gohandle: Integer): String', @GetGameObjectInLoadStateNameByHandle);
+  Script.Sub_0051A78C('procedure SetGameObjectInLoadStateNameByHandle(gohandle: Integer; state: String)', @SetGameObjectInLoadStateNameByHandle);
+  Script.Sub_0051A78C('procedure GameObjectDoRayCastTerrainByHandle(gohandle: Integer)', @GameObjectDoRayCastTerrainByHandle);
+  Script.Sub_0051A78C('procedure GameObjectMyDoRayCastTerrain', @GameObjectMyDoRayCastTerrain);
+  Script.Sub_0051A78C('procedure GameObjectMyFriendCollidedObjectsExecState(collidedtag: Integer; const state: String)', @GameObjectMyFriendCollidedObjectsExecState);
+  Script.Sub_0051A78C('procedure GameObjectFriendCollidedObjectsExecStateByHandle(gohandle, collidedtag: Integer; const state: String)', @Sub_00650864);
+  Script.Sub_0051A78C(' function GetGameObjectRootHandleByHandle(gohandle: Integer): Integer', @Sub_006509C0);
+  Script.Sub_0051A78C('procedure SetGameObjectRayCastNormalizeFrameChangedByHandle(gohandle: Integer; mode: Boolean)', @SetGameObjectRayCastNormalizeFrameChangedByHandle);
+  Script.Sub_0051A78C('procedure SetGameObjectMyRayCastNormalizeFrameChanged(mode: Boolean)', @SetGameObjectMyRayCastNormalizeFrameChanged);
+  Script.Sub_0051A78C(' function GetGameObjectRayCastNormalizeFrameChangedByHandle(gohandle: Integer): Boolean', @GetGameObjectRayCastNormalizeFrameChangedByHandle);
+  Script.Sub_0051A78C(' function GetGameObjectMyRayCastNormalizeFrameChanged: Boolean', @GetGameObjectMyRayCastNormalizeFrameChanged);
+  Script.Sub_0051A78C('procedure GameObjectDoRayCastNormalize(gohandle: Integer; const useanimation: Boolean)', @GameObjectDoRayCastNormalize);
+  Script.Sub_0051A78C('procedure GameObjectMyDoRayCastNormalize(const useanimation: Boolean)', @GameObjectMyDoRayCastNormalize);
+  Script.Sub_0051A78C('procedure SetGameObjectPCBFullProgressByHandle(gohandle: Integer; const fullprogress: Boolean)', @SetGameObjectPCBFullProgressByHandle);
+  Script.Sub_0051A78C(' function GetGameObjectPCBFullProgressByHandle(gohandle: Integer): Boolean', @GetGameObjectPCBFullProgressByHandle);
+  Script.Sub_0051A78C(' function GameObjectPCBAddPOByHandle(gohandle: Integer; const go: Integer): Integer', @GameObjectPCBAddPOByHandle);
+  Script.Sub_0051A78C('procedure GameObjectPCBDeletePOByHandle(gohandle: Integer; const index: Integer)', @GameObjectPCBDeletePOByHandle);
+  Script.Sub_0051A78C(' function GameObjectPCBRemovePOByHandle(gohandle: Integer; const go: Integer): Integer', @GameObjectPCBRemovePOByHandle);
+  Script.Sub_0051A78C('procedure GameObjectPCBClearPOByHandle(gohandle: Integer)', @GameObjectPCBClearPOByHandle);
+  Script.Sub_0051A78C(' function GameObjectPCBCountPOByHandle(gohandle: Integer): Integer', @GameObjectPCBCountPOByHandle);
+  Script.Sub_0051A78C(' function GameObjectPCBIndexOfPOByHandle(gohandle: Integer; const go: Integer): Integer', @GameObjectPCBIndexOfPOByHandle);
+  Script.Sub_0051A78C(' function GameObjectPCBGetPOByHandle(gohandle: Integer; const index: integer): Integer', @GameObjectPCBGetPOByHandle);
+  Script.Sub_0051A78C('procedure GameObjectPFXProgressModeByHandle(gohandle: Integer; const managername: String; const key: String; const progressmode: String)', @GameObjectPFXProgressModeByHandle);
+  Script.Sub_0051A78C('procedure GameObjectPFXMinExpInitSpeedByHandle(gohandle: Integer; const managername: String; const key: String; const minexpinitspeed: Float)', @GameObjectPFXMinExpInitSpeedByHandle);
+  Script.Sub_0051A78C('procedure GameObjectPFXMaxExpInitSpeedByHandle(gohandle: Integer; const managername: String; const key: String; const maxexpinitspeed: Float)', @GameObjectPFXMaxExpInitSpeedByHandle);
+  Script.Sub_0051A78C('procedure GameObjectPFXExpNumbParticlesByHandle(gohandle: Integer; const managername: String; const key: String; const expnumbparticles: Integer)', @GameObjectPFXExpNumbParticlesByHandle);
+  Script.Sub_0051A78C('procedure GameObjectPFXSleepTimeByHandle(gohandle: Integer; const managername: String; const key: String; const sleeptime: Float)', @GameObjectPFXSleepTimeByHandle);
+  Script.Sub_0051A78C('procedure MyGameObjectPFXProgressMode(const managername: String; const key: String; const progressmode: String)', @MyGameObjectPFXProgressMode);
+  Script.Sub_0051A78C('procedure MyGameObjectPFXMinExpInitSpeed(const managername: String; const key: String; const minexpinitspeed: Float)', @MyGameObjectPFXMinExpInitSpeed);
+  Script.Sub_0051A78C('procedure MyGameObjectPFXMaxExpInitSpeed(const managername: String; const key: String; const maxexpinitspeed: Float)', @MyGameObjectPFXMaxExpInitSpeed);
+  Script.Sub_0051A78C('procedure MyGameObjectPFXExpNumbParticles(const managername: String; const key: String; const expnumbparticles: Integer)', @MyGameObjectPFXExpNumbParticles);
+  Script.Sub_0051A78C('procedure MyGameObjectPFXSleepTime(const managername: String; const key: String; const sleeptime: Float)', @MyGameObjectPFXSleepTime);
+  Script.Sub_0051A78C(' function GameObjectGetTrackPointMoveDistanceToEndByHandle(gohandle: Integer): Float', @GameObjectGetTrackPointMoveDistanceToEndByHandle);
+  Script.Sub_0051A78C(' function GameObjectGetTrackPointMoveDistanceToAlignByHandle(gohandle: Integer): Float', @GameObjectGetTrackPointMoveDistanceToAlignByHandle);
+  Script.Sub_0051A78C('procedure SetGameObjectAlignmentToFlagmanByHandle(gohandle: Integer; aenabled: Boolean)', @SetGameObjectAlignmentToFlagmanByHandle);
+  Script.Sub_0051A78C(' function GetGameObjectAlignmentToFlagmanByHandle(gohandle: Integer): Boolean', @GetGameObjectAlignmentToFlagmanByHandle);
+  Script.Sub_0051A78C('procedure GameObjectChildToParent(const gohandle: Integer)', @GameObjectChildToParent);
+  Script.Sub_0051A78C('procedure GameObjectMyChildToParent', @GameObjectMyChildToParent);
+  Script.Sub_0051A78C(' function IsGameObjectWithTLF(const gohandle: Integer): Boolean', @IsGameObjectWithTLF);
+  Script.Sub_0051A78C('procedure GameObjectTLFToMatrix(const gohandle: Integer)', @GameObjectTLFToMatrix);
+  Script.Sub_0051A78C('procedure GameObjectTLFAnimationStop(const gohandle: Integer)', @GameObjectTLFAnimationStop);
+  Script.Sub_0051A78C('procedure AssignTrackPointFromParent(const gohandle: Integer)', @AssignTrackPointFromParent);
+  Script.Sub_0051A78C('procedure SetGameObjectUniform1f(const gohandle, i: Integer; f: Float; children: Boolean)', @SetGameObjectUniform1f);
+  Script.Sub_0051A78C('procedure SetGameObjectMyUniform1f(const i: Integer; f: Float; children: Boolean)', @SetGameObjectMyUniform1f);
+  Script.Sub_0051A78C('procedure SetGameObjectUniform4f(const gohandle, i: Integer; x, y, z, w: Float; children: Boolean)', @SetGameObjectUniform4f);
+  Script.Sub_0051A78C('procedure SetGameObjectMyUniform4f(const i: Integer; x, y, z, w: Float; children: Boolean)', @SetGameObjectMyUniform4f);
+  Script.Sub_0051A78C('procedure SetGameObjectUniform1fByHandle(hnd, ind: Integer; f: Float; children: Boolean)', @SetGameObjectUniform1fByHandle);
+  Script.Sub_0051A78C(' function GetGameObjectUniform1fByHandle(hnd, ind: Integer): Float', @GetGameObjectUniform1fByHandle);
+  Script.Sub_0051A78C('procedure SetGameObjectUniform3fByHandle(hnd, ind: Integer; x, y, z: Float; children: Boolean)', @SetGameObjectUniform3fByHandle);
+  Script.Sub_0051A78C('procedure GetGameObjectUniform3fByHandle(hnd, ind: Integer; var x, y, z: Float)', @GetGameObjectUniform3fByHandle);
+  Script.Sub_0051A78C('procedure SetGameObjectUniform4fByHandle(hnd, ind: Integer; x, y, z, w: Float; children: Boolean)', @SetGameObjectUniform4fByHandle);
+  Script.Sub_0051A78C('procedure GetGameObjectUniform4fByHandle(hnd, ind: Integer; var x, y, z, w: Float)', @GetGameObjectUniform4fByHandle);
+  Script.Sub_0051A78C(' function GetGameObjectCIAvoidPointMaxAngleByHandle(const gohandle: Integer): Float', @GetGameObjectCIAvoidPointMaxAngleByHandle);
+  Script.Sub_0051A78C('procedure SetGameObjectCIAvoidPointMaxAngleByHandle(const gohandle: Integer; maxangle: Float)', @SetGameObjectCIAvoidPointMaxAngleByHandle);
+  Script.Sub_0051A78C(' function GetGameObjectCIMassByHandle(const gohandle: Integer): Float', @GetGameObjectCIMassByHandle);
+  Script.Sub_0051A78C('procedure SetGameObjectCIMassByHandle(const gohandle: Integer; mass: Float)', @SetGameObjectCIMassByHandle);
+  Script.Sub_0051A78C(' function GetGameObjectCIIntersectRadiusByHandle(const gohandle: Integer): Float', @GetGameObjectCIIntersectRadiusByHandle);
+  Script.Sub_0051A78C('procedure SetGameObjectCIIntersectRadiusByHandle(const gohandle: Integer; radius: Float)', @SetGameObjectCIIntersectRadiusByHandle);
+  Script.Sub_0051A78C(' function GetGameObjectCIMovableByHandle(const gohandle: Integer): Boolean', @GetGameObjectCIMovableByHandle);
+  Script.Sub_0051A78C('procedure SetGameObjectCIMovableByHandle(const gohandle: Integer; movable: Boolean)', @SetGameObjectCIMovableByHandle);
+  Script.Sub_0051A78C(' function GetGameObjectCIBuildExtPointsByHandle(const gohandle: Integer): Boolean', @GetGameObjectCIBuildExtPointsByHandle);
+  Script.Sub_0051A78C('procedure SetGameObjectCIBuildExtPointsByHandle(const gohandle: Integer; build: Boolean)', @SetGameObjectCIBuildExtPointsByHandle);
+  Script.Sub_0051A78C(' function GetGameObjectCIMaxCollideCounterByHandle(const gohandle: Integer): Integer', @GetGameObjectCIMaxCollideCounterByHandle);
+  Script.Sub_0051A78C('procedure SetGameObjectCIMaxCollideCounterByHandle(const gohandle, maxcollidecounter: Integer)', @SetGameObjectCIMaxCollideCounterByHandle);
+  Script.Sub_0051A78C(' function GetGameObjectCIMaxProcessObjectByHandle(const hnd: Integer): Integer', @GetGameObjectCIMaxProcessObjectByHandle);
+  Script.Sub_0051A78C('procedure SetGameObjectCIMaxProcessObjectByHandle(const hnd, val: Integer)', @SetGameObjectCIMaxProcessObjectByHandle);
+  Script.Sub_0051A78C(' function GetGameObjectCollisionInertiaByHandle(const gohandle: Integer): Boolean', @GetGameObjectCollisionInertiaByHandle);
+  Script.Sub_0051A78C('procedure SetGameObjectCollisionInertiaByHandle(const gohandle: Integer; collisioninertia: Boolean)', @SetGameObjectCollisionInertiaByHandle);
+  Script.Sub_0051A78C(' function GetGameObjectMyMoveRelativeQuarter: Integer', @GetGameObjectMyMoveRelativeQuarter);
+  Script.Sub_0051A78C(' function GetGameObjectMoveRelativeQuarterByHandle(const gohandle: Integer): Integer', @GetGameObjectMoveRelativeQuarterByHandle);
+  Script.Sub_0051A78C(' function GetGameObjectMyIsVolumeClipped: Boolean', @GetGameObjectMyIsVolumeClipped);
+  Script.Sub_0051A78C(' function GetGameObjectIsVolumeClippedByHandle(const gohandle: Integer): Boolean', @GetGameObjectIsVolumeClippedByHandle);
+  Script.Sub_0051A78C('procedure GameObjectParentToChildAbsolute(const gochild, goparent: Integer)', @GameObjectParentToChildAbsolute);
+  Script.Sub_0051A78C('procedure GameObjectParentToChild(const gohandle, togohandle: Integer)', @GameObjectParentToChild);
+  Script.Sub_0051A78C('procedure GameObjectMyParentToChild(const togohandle: Integer)', @GameObjectMyParentToChild);
+  Script.Sub_0051A78C(' function GetGameObjectValueIndExistedByHandle(const gohandle: Integer; index: Integer): Boolean', @GetGameObjectValueIndExistedByHandle);
+  Script.Sub_0051A78C(' function GetGameObjectMyValueIndExisted(const index: Integer): Boolean', @GetGameObjectMyValueIndExisted);
   RegisterObjectCore(Script);
 end;
 

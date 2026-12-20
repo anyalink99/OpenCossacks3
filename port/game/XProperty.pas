@@ -110,7 +110,7 @@ type
   end;
 
   TXStringProperty = class(TXBaseProperty)
-  private
+  public { private in the native class; read by XDScriptGameObject }
     FCategorieName: String;                    { 0C }
     FDescription: String;                      { 10 }
     FClassification: TStringList;              { 14 }
@@ -582,7 +582,7 @@ type
   end;
 
   TXMeshMaterialProperty = class(TXBaseProperty)
-  private
+  public { private in the native class; read by XDScriptGameObject }
     FDefaultMaterialName: String;            { 0C }
     FRandomMaterialName: Boolean;            { 10 }
     FUseableMaterials: TStringList;          { 14 }
@@ -656,18 +656,18 @@ type
   private
   public { f2: read by XPlayer }
     FActive: Boolean;                            { 0C }
-  private
+  public { private in the native class; read by XDScriptGameObject }
     FStateMachine: TXStateMachine;               { 10 }
     FInitStateName: String;                      { 14 }
     FDestroyStateName: String;                   { 18 }
     FDesignInitStateName: String;                { 1C }
   public { f2: read by XPlayer }
     FProgressOption: TXStateMachineProgressOption; { 20 }
-  private
+  public { private in the native class; read by XDScriptGameObject }
     FProgressChildOption: TXStateMachineProgressChildrenOption; { 21 }
   public { f2: read by XPlayer }
     FInterval: Integer;                          { 24 }
-  private
+  public { private in the native class; read by XDScriptGameObject }
     FBeforeSaveStateName: String;                { 28 }
     FBeforeSaveStateIndex: Integer;              { 2C }
     FAfterLoadStateName: String;                 { 30 }
@@ -752,7 +752,7 @@ type
   end;
 
   TXCollisionMeshProperty = class(TXBaseProperty)
-  private
+  public { private in the native class; read by XDScriptGameObject }
     FDetection: Boolean;                     { 0C }
     FRayCastIntersect: Boolean;              { 0D }
     FPriority: Integer;                      { 10 }
@@ -889,7 +889,7 @@ type
   end;
 
   TXProperties = class(TObject)
-  private
+  public { private in the native class; read by XDScriptGameObject }
     FOwner: TXProperties;                        { 04 }
     FMainProperty: TXMainProperty;               { 08 }
     FDebugProperty: TXDebugProperty;             { 0C }
@@ -898,12 +898,12 @@ type
     FCollisionMaskProperty: TXCollisionMaskProperty; { 18 }
   public { f2: read by XPlayer }
     FCollisionMeshProperty: TXCollisionMeshProperty; { 1C }
-  private
+  public { private in the native class; read by XDScriptGameObject }
     FActorProperty: TXActorProperty;             { 20 }
     FMaterialProperty: TXMaterialProperty;       { 24 }
   public { f2: read by XPlayer }
     FStateMachineProperty: TXStateMachineProperty; { 28 }
-  private
+  public { private in the native class; read by XDScriptGameObject }
     FMoveProperty: TXMoveProperty;               { 2C }
     FRotateProperty: TXRotateProperty;           { 30 }
     FSoundProperty: TXSoundProperty;             { 34 }

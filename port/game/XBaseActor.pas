@@ -17,7 +17,7 @@ uses Classes, SysUtils, OSWVectorTypes, OSWMisc, OSWPersistentClasses, OSWScene,
 
 type
   TXAnimation = class(TCollectionItem)
-  private
+  public { private in the native class; read by XDScriptGameObject }
     FName: String;                               { 0C }
     FStartFrame: Integer;                        { 10 }
     FEndFrame: Integer;                          { 14 }
@@ -66,7 +66,7 @@ type
   TXBaseActorRenderOptimizeOptions = set of TXBaseActorRenderOptimizeOption;
 
   TXBaseActor = class(TOSWBaseMesh)
-  private
+  public { private in the native class; read by XDScriptGameObject }
     FFieldDC: Pointer;                           { DC not used by this unit }
     FHandleList: TPersistentObjectList;          { E0 }
   public { XAnimation copies the frame ranges of the proxy (0x86F030) }
@@ -86,7 +86,7 @@ type
     FCurrentFrameBlend: Integer;                 { 124 }
     FStartFrameBlend: Integer;                   { 128 }
     FEndFrameBlend: Integer;                     { 12C }
-  private
+  public { private in the native class; read by XDScriptGameObject }
     FOptions: TXActorOptions;                    { 130 }
     FMaterialIndex: Integer;                     { 134 }
     FOnMaterialChanged: TNotifyEvent;            { 138 }

@@ -221,7 +221,7 @@ type
 
   { The particle source effect (0x5C). }
   TOSWSourcePFXEffect = class(TOSWParticleFXEffect)
-  private
+  public { private in the native class; read by XDScriptGameObject }
     FInitialVelocity: TOSWCoordinates;           { 18 }
     FInitialPosition: TOSWCoordinates;           { 1C }
     FPositionDispersionRange: TOSWCoordinates;   { 20 }

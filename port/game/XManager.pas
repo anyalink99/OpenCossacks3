@@ -14,7 +14,7 @@ type
   TXManagerVector2 = array[0..1] of Single;   { X, Z pair passed by address (0x7414A8, 0x7414D4, 0x74209C) }
 
   TXEditManager = class(TObject)
-  private
+  public { t5: FField0164 read by XDScriptGameObject }
     FProject: TObject;                           { 04 TXProject }
     FField0008: LongWord;                        { 08 pending command bits 0..31 }
     FField000C: array[0..$157] of Byte;          { 0C..163 (not recovered yet) }

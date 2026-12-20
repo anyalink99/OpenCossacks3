@@ -218,6 +218,7 @@ type
       IntersectPoint, IntersectNormal: PVector): Boolean;
     function Sub_00565DBC(Actor: Integer; AMaterial: TObject): TImposter;      { imposter of an actor }
     function Sub_00565E2C(AImposter: TImposter): Single;                        { imposter radius }
+    procedure Sub_00565E18(AImposter: TImposter);                               { release an imposter }
     procedure Sub_00565E68(var rci: TRenderContextInfo; AImposter: TImposter);  { render into an imposter }
     procedure Sub_00566078(var rci: TRenderContextInfo; Count: Integer);        { begin a pooled batch }
     procedure Sub_005661A0(var rci: TRenderContextInfo; var M: TMatrix);        { add to the pooled batch }
@@ -1271,11 +1272,19 @@ begin
     C := TXLODActorCollection(FActors.List^[Actor]);
     if C.FImpostored and (C.FImposterBuilder <> nil) then
     begin
-      Result := C.FImposterBuilder.Sub_0055E158(TOSWBaseSceneObject(C), AMaterial);  // PORT: the game passes the collection
-      { PORT: TODO 0x565DBC: Result +28 := @Sub_00565E68 (render event), Result +20 := @Sub_00565E2C (radius
-        event); needs the TImposter event fields of OSWImposter. }
+      Result := C.FImposterBuilder.Sub_0055E158(TOSWBaseSceneObject(C), AMaterial);  // the game passes the collection
+      Result.OnRender := Sub_00565E68;
+      Result.OnRadius := Sub_00565E2C;
     end;
   end;
+end;
+
+procedure TXLODActor.Sub_00565E18(AImposter: TImposter);
+begin
+  { 0x565E18 }
+  AImposter.RequestCount := AImposter.RequestCount - 1;
+  if AImposter.RequestCount <= 0 then
+    AImposter.Free;
 end;
 
 function TXLODActor.Sub_00565E2C(AImposter: TImposter): Single;

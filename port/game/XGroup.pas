@@ -16,7 +16,7 @@ type
   private
   public { s3d: read by XScenario }
     FName: String; { C }
-  private
+  public { private in the native class; read by XDScriptGameObject }
     FGameObjects: TPersistentObjectList; { 10 }
   public { f2: read by XStretchBrush }
     FGameObjectsGrid: TXGameObjectsGrid; { 14 }
@@ -26,7 +26,7 @@ type
   private
   public { f2: read by XStretchBrush }
     Fpriority: Integer; { 1C }
-  private
+  public { private in the native class; read by XDScriptGameObject }
     FInterval: Integer; { 20 }
     FDeltaTime: Double; { 28 }
   public { s3d: read by XScenario }
@@ -40,7 +40,7 @@ type
   private
   public { f2: read by XPlayer }
     FTagControl: Integer; { 3C }
-  private
+  public { private in the native class; read by XDScriptGameObject }
     FField0307: Single; { 40 }
     FField0308: Single; { 44 }
   public { f2: read by XPlayer }
@@ -48,7 +48,7 @@ type
   private
   public { f3: read by XStretchBrush }
     FDirection: TAffineVector; { 54 }
-  private
+  public { private in the native class; read by XDScriptGameObject }
     FNearestPoint: Boolean; { 60 }
     FDesignTime: Boolean; { 61 }
   public { f2: read by XStretchBrush }
@@ -56,7 +56,7 @@ type
   private
   public { f2: read by XPlayer }
     FTargetDirection: TAffineVector; { 70 }
-  private
+  public { private in the native class; read by XDScriptGameObject }
     FField0635: TAffineVector; { 7C }
   public { f2: read by XStretchBrush }
     FMinX: Single; { 88 }
@@ -72,18 +72,18 @@ type
   private
   public { s3d: read by XScenario }
     FRandomOffset: Boolean; { 98 }
-  private
+  public { private in the native class; read by XDScriptGameObject }
     FMovementMode: TXMovementMode; { 99 }
   public { f2: read by XStretchBrush }
     FAngle: Single; { 9C }
-  private
+  public { private in the native class; read by XDScriptGameObject }
     FFindPath: Boolean; { A0 }
     FDirectPath: Boolean; { A1 }
     FDirectPathColPointCancel: Boolean; { A2 }
     FCircular: Boolean; { A3 }
   public { f3: read by XStretchBrush }
     FCircularBuilded: Boolean; { A4 }
-  private
+  public { private in the native class; read by XDScriptGameObject }
     FBaseReflect: Boolean; { A5 }
     FFinalReflect: Boolean; { A6 }
     FCollectingCount: Integer; { A8 }
@@ -110,11 +110,11 @@ type
   private
   public { s3d: read by XScenario }
     FStretchFactor: Single; { C0 }
-  private
+  public { private in the native class; read by XDScriptGameObject }
     FCollectingPointsMinAngle: Single; { C4 }
   public { f3: read by XStretchBrush }
     FPosCorrected: Boolean; { C8 }
-  private
+  public { private in the native class; read by XDScriptGameObject }
     FPicked: Boolean; { C9 }
     FCmds: TXCmds; { CC }
     FField0526: TPersistentObjectList; { D0 }
@@ -126,7 +126,7 @@ type
   private
   public { f2: read by XStretchBrush }
     FTagFloat: Single; { DC }
-  private
+  public { private in the native class; read by XDScriptGameObject }
     FTagString: String; { E0 }
   public { f2: read by XStretchBrush }
     FField0819: Integer; { E4 }
@@ -148,7 +148,7 @@ type
   private
   public { f2: read by XStretchBrush }
     FCollisionInterface: TXCollisionInterface; { 10C }
-  private
+  public { private in the native class; read by XDScriptGameObject }
     FField0611: Double; { 110 }
     FField0251: TPersistentObjectList; { 118 }
     FField0323: TPersistentObjectList; { 11C }
@@ -169,12 +169,12 @@ type
   private
   public { f2: read by XPlayer }
     FArmyIndex: Integer; { 154 }
-  private
+  public { private in the native class; read by XDScriptGameObject }
     FStateCollectingPointReached: String; { 158 }
     FFormationChanged: Boolean; { 15C }
   public { f2: read by XStretchBrush }
     FStretchMatIndex: Integer; { 160 }
-  private
+  public { private in the native class; read by XDScriptGameObject }
     FFlagman: TXGameObject; { 164 }
     FIntersectionKoef: Single; { 168 }
     FExtPointsBuild: Boolean; { 16C }
@@ -198,7 +198,7 @@ type
   private
   public { f2: read by XPlayer }
     FDirectDelayExecuteState: Integer; { 1A8 }
-  private
+  public { private in the native class; read by XDScriptGameObject }
     FNoRebuildCmds: Boolean; { 1AC }
   public
     function Handle: Integer;
