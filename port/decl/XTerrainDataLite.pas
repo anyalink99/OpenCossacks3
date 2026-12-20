@@ -1,4 +1,5 @@
 unit XTerrainDataLite;
+{$I oc3.inc}
 
 { Classes of the native unit XTerrainDataLite (IDR segment _Unit266; unit name from the segment's TypeInfo records,
   Q-META12-1) declared by the twenty-eighth class witness route (class-metadata-witness-28, META19).

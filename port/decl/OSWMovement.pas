@@ -1,4 +1,5 @@
 unit OSWMovement;
+{$I oc3.inc}
 
 { Declarations of the native unit OSWMovement (RTTI unit name). Fifth route (class-metadata-witness-5): own fields
   from the published PropInfo field readers (vector fields: the readers of their elements); the published setters

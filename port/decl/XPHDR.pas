@@ -1,4 +1,5 @@
 unit XPHDR;
+{$I oc3.inc}
 
 { Classes of the native unit XPHDR declared by the twenty-first class witness route (class-metadata-witness-21, META15).
   Classes of detached-TypeInfo units whose fields the record's published field accessors name, and the fields their

@@ -1,4 +1,5 @@
 unit OSWAtmosphere;
+{$I oc3.inc}
 
 { Sixth route (class-metadata-witness-6): the effect renderer of the native unit OSWAtmosphere (RTTI unit name). Its own
   field holds the list of the effect managers drawn by the renderer: the installed constructor creates the OSW

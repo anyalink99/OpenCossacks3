@@ -1,4 +1,5 @@
 unit OSWParticleFX;
+{$I oc3.inc}
 
 { Classes of the native unit OSWParticleFX declared by the twenty-first class witness route (class-metadata-witness-21, META15).
   GLScene fork classes of their unit (RTTI unit name): the fields their installed code evidences, named as the

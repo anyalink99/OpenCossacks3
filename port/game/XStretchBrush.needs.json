@@ -1,0 +1,587 @@
+[
+ {
+  "unit": "OSWScene",
+  "decl": "TOSWBaseSceneObject: virtual DoProgress(const progressTime: TProgressTimes) (slot 12), function Sub_004C99EC: Boolean virtual (slot 18), procedure BuildList(var rci: TRenderContextInfo) virtual (slot 36), procedure Sub_004CBF58(A: Integer; B: Boolean; C: Integer) virtual (slot 38), function Sub_004C9EE4(AClass: TClass): TOSWBaseSceneObject (add child); fields FObjectStyle/FPosition/FDirection visible to descendants",
+  "why": "TXStretchBrush overrides these (VMT 0x791510) and sets FObjectStyle/FPosition/FDirection"
+ },
+ {
+  "unit": "OSWPersistentClasses",
+  "decl": "TPersistentObjectList: constructor Create; virtual; Add/Delete/Get/Clean/CleanAndDestroy/DeleteAndFree/Exchange, property Count; FOwnsItems visible",
+  "why": "TXStretchGroupInfoList overrides Create; lists used throughout"
+ },
+ {
+  "unit": "XGroup",
+  "decl": "TXGroup private fields used by XStretchBrush must be public/protected (FGameObjectsGrid, Fpriority, FPosition, FTargetPosition, FTargetDirection, FMinX, FMinY, FCircularBuilded, FPosCorrected, FTag, FTagFloat, FField0819..FField0825, FUnknown108, FCollisionInterface, FPositionChanged, FStretchMatIndex, FStretchWallMode, FAngle)",
+  "why": "stretch logics write group placement fields directly as the native code does"
+ },
+ {
+  "unit": "XGameObjectsGrid",
+  "decl": "TXGameObjectsGrid fields Width, Height, Columns, Member1135, Member1072, Member1062, FHasLocked public; Sub_007C2238/Sub_007C126C",
+  "why": "group grid sizes"
+ },
+ {
+  "unit": "XWorld",
+  "decl": "TXWorld fields FWidth, FHeight, FCellSize, FPathGridDirty public; Sub_007D9374(const P: TAffineVector; var Cell: TXPathCell)",
+  "why": "formation bounds checks"
+ },
+ {
+  "unit": "XGameObject",
+  "decl": "TXGameObject fields FOwnerPlayer, FGroup, FField0495 public; Sub_007C7D48, Sub_007CC45C",
+  "why": "arrow test / wall mode"
+ },
+ {
+  "unit": "XMath",
+  "decl": "Sub_0050DBF0, Sub_0050DFF8, procedure Sub_0050E688(const A, B, C: TAffineVector; var D: TAffineVector), Sub_0050FBB4(A, B, C: Single): Boolean, Sub_005103E0, Sub_00510528 (function), Sub_005105F0, procedure Sub_00510674(var V: TAffineVector; A: Single), Sub_00510BBC",
+  "why": "vector helpers used by the stretch logics"
+ },
+ {
+  "unit": "XArrowBrush",
+  "decl": "type TXGetLineNodeEvent = procedure(X: Single; var Y: Single; Z: Single) of object; TXArrowBrush public fields FOnGetHeight, FStartPoint, FEndPoint (TOSWCoordinates), FField0291, FField0239, FField0569, FOpacity; SetMaterialName(const S: String); Sub_0059B2B4(Data: TOSWParserStruct)",
+  "why": "stretch brush draws two arrows"
+ },
+ {
+  "unit": "OSWMisc",
+  "decl": "TOSWCoordinates.Sub_00890CD0 / Sub_00890D00(const V: TAffineVector) / Sub_00890D28: TAffineVector; property Y",
+  "why": "position/direction setters"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "NullVector, XVector, YVector, ZVector: TAffineVector (globals 0x8F4A98/0x8F4A68/0x8F4A74/0x8F4A80)",
+  "why": "used throughout"
+ },
+ {
+  "unit": "OSWTexture",
+  "decl": "TOSWMaterial.Sub_004EF810(var rci)/Sub_004EFAFC(var rci): Boolean, LibMaterial, FrontProperties; TOSWLibMaterial.Material; TOSWMaterialLibrary.Sub_004F20B4(Name): TOSWLibMaterial, Materials.Sub_004F0BE4(I)",
+  "why": "material apply loops in BuildList"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "Sub_004A6D10",
+  "why": "native OSWGeometry.sub_004A6D10_004A6D10; called as: G.FField0819 := Sub_004A6D10(P.Member1072, G.CountGameObjects * 2)"
+ },
+ {
+  "unit": "XGroup",
+  "decl": "Sub_007B4F2C",
+  "why": "native XGroup.sub_007B4F2C_007B4F2C; called as: Result := G.Sub_007B4F2C * G.FMinY;"
+ },
+ {
+  "unit": "XGameObjectsGrid",
+  "decl": "Sub_007C2238",
+  "why": "native XGameObjectsGrid.sub_007C2238_007C2238; called as: Rows := FGroup.FGameObjectsGrid.Sub_007C2238(Columns);"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "Sub_004A3C30",
+  "why": "native OSWGeometry.sub_004A3C30_004A3C30; called as: Across := Sub_004A3C30(Direction, -Pi / 2);"
+ },
+ {
+  "unit": "XPlayer",
+  "decl": "class TXPlayer (native player object; XStretchBrush reads Field_04 chain and calls Sub_0078E2D4/Sub_0078EBD8)",
+  "why": "used as: if Member1263 and TXPlayer(FGroup.GetPlayer).Field_04.Field_34.Sub_00716634(0,"
+ },
+ {
+  "unit": "XGroup",
+  "decl": "function TXGroup.GetPlayer: TObject (owner player of the group)",
+  "why": "used as: if Member1263 and TXPlayer(FGroup.GetPlayer).Field_04.Field_34.Sub_00716634(0,"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "Sub_004A2144 (vector routine, function form returning the vector as XStretchBrush calls it)",
+  "why": "used as: Sub_004A2144(Target[0], Target[1] + 100, Target[2]), Target, Member1264, Member1262) then"
+ },
+ {
+  "unit": "XGameObjectsGrid",
+  "decl": "Sub_007C126C",
+  "why": "native XGameObjectsGrid.sub_007C126C_007C126C; called as: Occupied[I][J] := Sub_007C126C(I, J) <> nil;"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "Sub_004A2188",
+  "why": "native OSWGeometry.sub_004A2188_004A2188; called as: Sub_004A2188(FDirection, 1.0, 0.0, 0.0);"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "Sub_004A368C (vector routine, function form returning the vector as XStretchBrush calls it)",
+  "why": "used as: Sc := Sub_004A368C(ZVector, -1);"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "Sub_004A6520",
+  "why": "native OSWGeometry.sub_004A6520_004A6520; called as: Result := Sub_004A6520(Sub_004A67B8(Sub_004A3528(Sc, V)));"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "Sub_004A67B8",
+  "why": "native OSWGeometry.sub_004A67B8_004A67B8; called as: Result := Sub_004A6520(Sub_004A67B8(Sub_004A3528(Sc, V)));"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "Sub_004A3528",
+  "why": "native OSWGeometry.sub_004A3528_004A3528; called as: Result := Sub_004A6520(Sub_004A67B8(Sub_004A3528(Sc, V)));"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "Sub_004A2A60",
+  "why": "native OSWGeometry.sub_004A2A60_004A2A60; called as: Cr := Sub_004A2A60(V, Sc);"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "Sub_004A3B9C",
+  "why": "native OSWGeometry.sub_004A3B9C_004A3B9C; called as: Sub_004A3B9C(V, Sub_004A64E4(A));"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "Sub_004A64E4",
+  "why": "native OSWGeometry.sub_004A64E4_004A64E4; called as: Sub_004A3B9C(V, Sub_004A64E4(A));"
+ },
+ {
+  "unit": "OSWObjects",
+  "decl": "class TOSWLineBase (VMT 0x8745AC) with Sub_00877478/Sub_00877624/Sub_008776B8 and property LineColor: TOSWColor",
+  "why": "used as: FBorder := TOSWLineBase.Create(Self);"
+ },
+ {
+  "unit": "OSWMisc",
+  "decl": "Sub_00890CD0",
+  "why": "native OSWMisc.sub_00890CD0_00890CD0; called as: FDirection.Sub_00890CD0(Sub_004A2224(0, 0, 1));"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "Sub_004A2224",
+  "why": "native OSWGeometry.sub_004A2224_004A2224; called as: FDirection.Sub_00890CD0(Sub_004A2224(0, 0, 1));"
+ },
+ {
+  "unit": "OSWTexture",
+  "decl": "Sub_004F20B4",
+  "why": "native OSWTexture.sub_004F20B4_004F20B4; called as: R1 := FMaterialLibrary.MaterialLibrary.Sub_004F20B4(FDefaultMaterialName);"
+ },
+ {
+  "unit": "OSWTexture",
+  "decl": "Sub_004F0BE4",
+  "why": "native OSWTexture.sub_004F0BE4_004F0BE4; called as: R2 := FMaterialLibrary.MaterialLibrary.Materials.Sub_004F0BE4(P2.FStretchMatIndex)"
+ },
+ {
+  "unit": "OSWTexture",
+  "decl": "Sub_004EF810",
+  "why": "native OSWTexture.sub_004EF810_004EF810; called as: L1C.Sub_004EF810(P1);"
+ },
+ {
+  "unit": "OSWState",
+  "decl": "class TOSWStateCache with Sub_0088EF90/Sub_0088F0F0/Sub_0088FB78/Sub_0088FC8C (TRenderContextInfo.GLStates)",
+  "why": "used as: TOSWStateCache(P1.GLStates).Sub_0088F0F0(2);"
+ },
+ {
+  "unit": "OSWTexture",
+  "decl": "property TOSWColor.Color: TVector (field FColor at 18) public",
+  "why": "used as: L98 := L1C.LibMaterial.Material.FrontProperties.Diffuse.Color"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "Sub_004A2504 (vector routine, function form returning the vector as XStretchBrush calls it)",
+  "why": "used as: L64 := Sub_004A2504(V, L34);"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "Sub_004A2338 (vector routine, function form returning the vector as XStretchBrush calls it)",
+  "why": "used as: L64 := Sub_004A2338(L64, Sub_004A368C(L34, I * 2 / 10));"
+ },
+ {
+  "unit": "OSWTexture",
+  "decl": "Sub_004EFAFC",
+  "why": "native OSWTexture.sub_004EFAFC_004EFAFC; called as: until not L1C.Sub_004EFAFC(P1);"
+ },
+ {
+  "unit": "XGroup",
+  "decl": "Sub_007BDF6C",
+  "why": "native XGroup.sub_007BDF6C_007BDF6C; called as: P2.Sub_007BDF6C(V[0], V[2], FArrowTestWidth, FArrowTestHeight);"
+ },
+ {
+  "unit": "XGroup",
+  "decl": "Sub_007BDF54",
+  "why": "native XGroup.sub_007BDF54_007BDF54; called as: for K := 0 to P2.Sub_007BDF54 - 1 do"
+ },
+ {
+  "unit": "XGroup",
+  "decl": "Sub_007BDF28",
+  "why": "native XGroup.sub_007BDF28_007BDF28; called as: GO := P2.Sub_007BDF28(K);"
+ },
+ {
+  "unit": "OSWMisc",
+  "decl": "Sub_00890D00",
+  "why": "native OSWMisc.sub_00890D00_00890D00; called as: Arrow.FStartPoint.Sub_00890D00(Sub_004A2338(V, L58));"
+ },
+ {
+  "unit": "XGroup",
+  "decl": "Sub_007B1D58",
+  "why": "native XGroup.sub_007B1D58_007B1D58; called as: GO := G.Sub_007B1D58(J);"
+ },
+ {
+  "unit": "XPlayer/XProject/XCastleCollection",
+  "decl": "Field_164 (field at native 32-bit offset 164 of an object reached via TXPlayer.Field_04.Field_34 / TXGameObject.FField0495 / TXWallConstructor; typed so XStretchBrush can follow the chain)",
+  "why": "used as: Result := GO.FField0495.Field_164"
+ },
+ {
+  "unit": "XPlayer/XProject/XCastleCollection",
+  "decl": "Field_160 (field at native 32-bit offset 160 of an object reached via TXPlayer.Field_04.Field_34 / TXGameObject.FField0495 / TXWallConstructor; typed so XStretchBrush can follow the chain)",
+  "why": "used as: else if GO.FField0495.Field_160 <> nil then"
+ },
+ {
+  "unit": "XPlayer/XProject/XCastleCollection",
+  "decl": "Field_15C (field at native 32-bit offset 15C of an object reached via TXPlayer.Field_04.Field_34 / TXGameObject.FField0495 / TXWallConstructor; typed so XStretchBrush can follow the chain)",
+  "why": "used as: Result := GO.FField0495.Field_15C;"
+ },
+ {
+  "unit": "XPlayer/XProject/XCastleCollection",
+  "decl": "Field_10 (field at native 32-bit offset 10 of an object reached via TXPlayer.Field_04.Field_34 / TXGameObject.FField0495 / TXWallConstructor; typed so XStretchBrush can follow the chain)",
+  "why": "used as: VCC := Q.Field_10;"
+ },
+ {
+  "unit": "XPlayer/XProject/XCastleCollection",
+  "decl": "Field_1C (field at native 32-bit offset 1C of an object reached via TXPlayer.Field_04.Field_34 / TXGameObject.FField0495 / TXWallConstructor; typed so XStretchBrush can follow the chain)",
+  "why": "used as: V78 := Sub_004A2338(Q.Field_10, Sub_004A368C(Q.Field_1C.Sub_0074B74C, Q.Field_1C.Field_04 * 0.5));"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "Sub_004A3264 (vector routine, function form returning the vector as XStretchBrush calls it)",
+  "why": "used as: if Sub_004A3264(Sub_004A2504(V78, V84)) > 0.02 then"
+ },
+ {
+  "unit": "XGroup",
+  "decl": "Sub_007B5424",
+  "why": "native XGroup.sub_007B5424_007B5424; called as: if GI.FGroup.Sub_007B5424 > 0 then"
+ },
+ {
+  "unit": "XGroup",
+  "decl": "Sub_007B52EC",
+  "why": "native XGroup.sub_007B52EC_007B52EC; called as: GI.FGroup.Sub_007B52EC(JJ, VCC);"
+ },
+ {
+  "unit": "XGroup",
+  "decl": "Sub_007B5364",
+  "why": "native XGroup.sub_007B5364_007B5364; called as: GI.FGroup.Sub_007B5364(JJ, S28);"
+ },
+ {
+  "unit": "XGroup",
+  "decl": "Sub_007B53C0",
+  "why": "native XGroup.sub_007B53C0_007B53C0; called as: GI.FGroup.Sub_007B53C0(JJ, N34);"
+ },
+ {
+  "unit": "XArrowBrush",
+  "decl": "procedure TXArrowBrush.SetMaterialLibrary(Value: TXMaterialLibraryInterface)",
+  "why": "used as: TXArrowBrush(FArrow).SetMaterialLibrary(FMaterialLibrary);"
+ },
+ {
+  "unit": "XMaterialLibraryInterface",
+  "decl": "Sub_00870B20",
+  "why": "native XMaterialLibraryInterface.sub_00870B20_00870B20; called as: FField0972 := FMaterialLibrary.Sub_00870B20(FField0973)"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "Sub_004A29D0 (vector routine, function form returning the vector as XStretchBrush calls it)",
+  "why": "used as: P.FTagFloat := Sub_004A29D0(V2, LineDirection);"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "Sub_004A31FC",
+  "why": "native OSWGeometry.sub_004A31FC_004A31FC; called as: LineLength := Sub_004A31FC(LineDirection);"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "Sub_004A35D4 (vector routine, function form returning the vector as XStretchBrush calls it)",
+  "why": "used as: Sub_004A35D4(LineDirection, 1 / LineLength);"
+ },
+ {
+  "unit": "XCollisionMask",
+  "decl": "Sub_0084B714",
+  "why": "native XCollisionMask.sub_0084B714_0084B714; called as: Result := P.FCollisionInterface.Sub_0084B714(V, B, Len, O, H) <> 0;"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "Sub_004A6AA0",
+  "why": "native OSWGeometry.sub_004A6AA0_004A6AA0; called as: Sub_004A6AA0(2 * FPosition[2]);"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "Sub_004A21B4",
+  "why": "native OSWGeometry.sub_004A21B4_004A21B4; called as: Sub_004A21B4(C, NullVector);"
+ },
+ {
+  "unit": "XGroup",
+  "decl": "Sub_007B4F58",
+  "why": "native XGroup.sub_007B4F58_007B4F58; called as: O.FField0822 := O.Sub_007B4F58(FGroups.Member0004);"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "Sub_004A23F8 (vector routine, function form returning the vector as XStretchBrush calls it)",
+  "why": "used as: Sub_004A23F8(C, O.FField0822);"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "Sub_004A6530",
+  "why": "native OSWGeometry.sub_004A6530_004A6530; called as: Sub_004A6530(Sum);"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "Sub_004A328C (vector routine, function form returning the vector as XStretchBrush calls it)",
+  "why": "used as: if Sub_004A31FC(A) > 1e-6 then Sub_004A328C(A) else A := XVector;"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "Sub_004A3308",
+  "why": "native OSWGeometry.sub_004A3308_004A3308; called as: D := Sub_004A3308(Sub_004A2504(FPosition, C));"
+ },
+ {
+  "unit": "XCollisionMask",
+  "decl": "Sub_0084A958",
+  "why": "native XCollisionMask.sub_0084A958_0084A958; called as: if FCollisionInterface.Sub_0084A958(FCollisionInterface.FPath.FStart.X, FCollisionInterface.FPath.FStart.Y) and"
+ },
+ {
+  "unit": "XPath",
+  "decl": "Sub_0085DDF0",
+  "why": "native XPath.sub_0085DDF0_0085DDF0; called as: if FCollisionInterface.FPath.Sub_0085DDF0 then"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "Sub_004A22F4 (vector routine, function form returning the vector as XStretchBrush calls it)",
+  "why": "used as: Sub_004A22F4(D, FPath[FCount - 1].X, 0, FPath[FCount - 1].Y);"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "Sub_004A65BC",
+  "why": "native OSWGeometry.sub_004A65BC_004A65BC; called as: FDirectionInverted := Abs(Sub_004A65BC(Sum - Ang)) > 90;"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "Sub_004A27D0",
+  "why": "native OSWGeometry.sub_004A27D0_004A27D0; called as: FDirection := Sub_004A27D0(E, FDirection, Dist2 / Dist1, 1 - Dist2 / Dist1);"
+ },
+ {
+  "unit": "XGroup",
+  "decl": "Sub_007BE8D0",
+  "why": "native XGroup.sub_007BE8D0_007BE8D0; called as: T := P.Sub_007BE8D0(TXGroup(A.Get(I)));"
+ },
+ {
+  "unit": "XCollisionMask",
+  "decl": "procedure TXCollisionInterface.SetWorld(Value: TObject)",
+  "why": "used as: FCollisionInterface.SetWorld(TXPlayer(L.Owner).Sub_0078E2D4);"
+ },
+ {
+  "unit": "XPath",
+  "decl": "Sub_0085C838",
+  "why": "native XPath.sub_0085C838_0085C838; called as: FCollisionInterface.FPath.Sub_0085C838(0, 0, V1C, V18);"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "Sub_004A6A5C",
+  "why": "native OSWGeometry.sub_004A6A5C_004A6A5C; called as: N := Sub_004A6A5C(Sqrt(Sub_GridDensity(L)));"
+ },
+ {
+  "unit": "XGroup",
+  "decl": "Sub_007B3C28",
+  "why": "native XGroup.sub_007B3C28_007B3C28; called as: It.Sub_007B3C28;"
+ },
+ {
+  "unit": "XGroup",
+  "decl": "Sub_007B5050",
+  "why": "native XGroup.sub_007B5050_007B5050; called as: VF0 := Sub_004A2338(VF0, It.Sub_007B5050(L.Member0004));"
+ },
+ {
+  "unit": "XGroup",
+  "decl": "Sub_007B4FE8",
+  "why": "native XGroup.sub_007B4FE8_007B4FE8; called as: VD8 := Sub_004A2338(VD8, It.Sub_007B4FE8(L.Member0004));"
+ },
+ {
+  "unit": "XGroup",
+  "decl": "Sub_007B4FA4",
+  "why": "native XGroup.sub_007B4FA4_007B4FA4; called as: Sub_004A23F8(V6C, It.Sub_007B4FA4(FGroups.Member0004));"
+ },
+ {
+  "unit": "OSWVectorLists",
+  "decl": "Sub_004A95B4",
+  "why": "native OSWVectorLists.sub_004A95B4_004A95B4; called as: Path.Sub_004A95B4(0);"
+ },
+ {
+  "unit": "XPath",
+  "decl": "Sub_0085F800",
+  "why": "native XPath.sub_0085F800_0085F800; called as: FCollisionInterface.FPath.Sub_0085F800(Path);"
+ },
+ {
+  "unit": "OSWVectorLists",
+  "decl": "property TAffineVectorList.Count (and Sub_004A95B4 / Sub_004A9D98 item access)",
+  "why": "used as: I := Path.Count - 2;"
+ },
+ {
+  "unit": "XGroup",
+  "decl": "Sub_007B5D74",
+  "why": "native XGroup.sub_007B5D74_007B5D74; called as: if L.Sub_0079AF38(0).Sub_007B5D74(Path.Sub_004A9D98(Path.Count - 1), Path.Sub_004A9D98(I - 1), V108) then Break;"
+ },
+ {
+  "unit": "OSWVectorLists",
+  "decl": "Sub_004A9D98",
+  "why": "native OSWVectorLists.sub_004A9D98_004A9D98; called as: if L.Sub_0079AF38(0).Sub_007B5D74(Path.Sub_004A9D98(Path.Count - 1), Path.Sub_004A9D98(I - 1), V108) then Break;"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "Sub_004A3A84",
+  "why": "native OSWGeometry.sub_004A3A84_004A3A84; called as: Sub_004A3A84(V78, YVector, Sub_004A64B8(S34 - S30));"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "Sub_004A64B8",
+  "why": "native OSWGeometry.sub_004A64B8_004A64B8; called as: Sub_004A3A84(V78, YVector, Sub_004A64B8(S34 - S30));"
+ },
+ {
+  "unit": "XPath",
+  "decl": "Sub_0085C8D4",
+  "why": "native XPath.sub_0085C8D4_0085C8D4; called as: if FCollisionInterface.FPath.Sub_0085C8D4(L, It, Sub_004A6AA0(2 * It.FField0822[2] + V1C div 2),"
+ },
+ {
+  "unit": "XGroup",
+  "decl": "Sub_007B4F3C",
+  "why": "native XGroup.sub_007B4F3C_007B4F3C; called as: Pts[2] := Sub_004A2338(Pts[1], Sub_004A368C(It.Sub_007B4F3C, S4C));"
+ },
+ {
+  "unit": "XPath",
+  "decl": "Sub_0085DB28",
+  "why": "native XPath.sub_0085DB28_0085DB28; called as: FCollisionInterface.FPath.Sub_0085DB28(Pts, V20, V24, V28, V2C);"
+ },
+ {
+  "unit": "XPath",
+  "decl": "Sub_0085D598",
+  "why": "native XPath.sub_0085D598_0085D598; called as: FCollisionInterface.FPath.Sub_0085D598(V10, V14, V4, 60, 2, V8, VC, L, It, I, V20, V24, V28, V2C);"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "Sub_004A59E8 (vector routine, function form returning the vector as XStretchBrush calls it)",
+  "why": "used as: if Sub_004A59E8(FGroups.Sub_0079AF38(I + 1).FField0822, FGroups.Sub_0079AF38(I).FField0822, VD8) < 0.4 then"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "Sub_004A597C (vector routine, function form returning the vector as XStretchBrush calls it)",
+  "why": "used as: V78 := Sub_004A597C(FGroups.Sub_0079AF38(I + 1).FField0822, FGroups.Sub_0079AF38(I).FField0822, VD8);"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "Sub_004A3950 (vector routine, function form returning the vector as XStretchBrush calls it)",
+  "why": "used as: if Sub_004A3950(V7C, V88) > 1E-6 then"
+ },
+ {
+  "unit": "XPlayer/XProject/XCastleCollection",
+  "decl": "Field_168 (field at native 32-bit offset 168 of an object reached via TXPlayer.Field_04.Field_34 / TXGameObject.FField0495 / TXWallConstructor; typed so XStretchBrush can follow the chain)",
+  "why": "used as: for I30 := 0 to TXWallConstructor(L48.Field_168).Field_30.Count - 1 do"
+ },
+ {
+  "unit": "XPlayer/XProject/XCastleCollection",
+  "decl": "Field_30 (field at native 32-bit offset 30 of an object reached via TXPlayer.Field_04.Field_34 / TXGameObject.FField0495 / TXWallConstructor; typed so XStretchBrush can follow the chain)",
+  "why": "used as: if not It.Field_30 then"
+ },
+ {
+  "unit": "XGameObject",
+  "decl": "Sub_007CC45C",
+  "why": "native XGameObject.sub_007CC45C_007CC45C; called as: if Abs(Sub_004A29D0(L58.Sub_007CC45C, V94)) >= 0.86 then"
+ },
+ {
+  "unit": "OSWMisc",
+  "decl": "Sub_00890D28",
+  "why": "native OSWMisc.sub_00890D28_00890D28; called as: V64 := L58.FPosition.Sub_00890D28;"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "Sub_004A6B7C",
+  "why": "native OSWGeometry.sub_004A6B7C_004A6B7C; called as: L44 := Sub_004A6B7C(Sub_005103E0(V64, V7C), Sub_005103E0(V64, V88));"
+ },
+ {
+  "unit": "XGameObject",
+  "decl": "Sub_007C7D48",
+  "why": "native XGameObject.sub_007C7D48_007C7D48; called as: L50 := TXWallConstructor(L48.Field_168).Sub_00747558(TXGameObject(FField1015).Sub_007C7D48);"
+ },
+ {
+  "unit": "XCastleCollection",
+  "decl": "Sub_0074B068",
+  "why": "native XCastleCollection.sub_0074B068_0074B068; called as: if L4.Sub_0074B068 = 0 then Exit;"
+ },
+ {
+  "unit": "XCastleCollection",
+  "decl": "Sub_0074B05C",
+  "why": "native XCastleCollection.sub_0074B05C_0074B05C; called as: if L4.Sub_0074B05C = 0 then Exit;"
+ },
+ {
+  "unit": "XCastleCollection",
+  "decl": "Sub_0074B0C8",
+  "why": "native XCastleCollection.sub_0074B0C8_0074B0C8; called as: K := L4.Sub_0074B0C8(FStartPoint);"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "Sub_004A6E64",
+  "why": "native OSWGeometry.sub_004A6E64_004A6E64; called as: Result := Sub_004A6E64(V, A, B);"
+ },
+ {
+  "unit": "XCollisionMask",
+  "decl": "procedure TXCollisionInterface.SetMask(Value: TXCollisionMask); constructor TXCollisionMask.Create(W, H: Integer)",
+  "why": "used as: Q.SetMask(TXCollisionMask.Create(1, 1));"
+ },
+ {
+  "unit": "XCollisionMask",
+  "decl": "Sub_0084A150",
+  "why": "native XCollisionMask.sub_0084A150_0084A150; called as: FCollisionInterface.FMask.Sub_0084A150(0, 0, 1);"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "Sub_004A3910 (vector routine, function form returning the vector as XStretchBrush calls it)",
+  "why": "used as: Res := Sub_004A2338(V1, Sub_004A368C(V2, Sub_004A3910(A, C)));"
+ },
+ {
+  "unit": "XPath",
+  "decl": "Sub_0085D154",
+  "why": "native XPath.sub_0085D154_0085D154; called as: Map.Sub_0085D154(X8, Yc, Scale * 7, OX, OY);"
+ },
+ {
+  "unit": "XGroup",
+  "decl": "Sub_007BEDC0",
+  "why": "native XGroup.sub_007BEDC0_007BEDC0; called as: U.Sub_007BEDC0(A, Sub_0079F8A0(I).FField0822, B, V48, Sub_0079F8A0(I)) then"
+ },
+ {
+  "unit": "XGameObject",
+  "decl": "Sub_007CD02C",
+  "why": "native XGameObject.sub_007CD02C_007CD02C; called as: if TXPlayer(U.GetPlayer).Field_04.Field_34.Sub_00716634(0, V54, A, O18, V60) and Sub_007CD02C(O18) then"
+ },
+ {
+  "unit": "XPlayer/XProject/XCastleCollection",
+  "decl": "Field_7C (field at native 32-bit offset 7C of an object reached via TXPlayer.Field_04.Field_34 / TXGameObject.FField0495 / TXWallConstructor; typed so XStretchBrush can follow the chain)",
+  "why": "used as: for I := 0 to G.Field_7C.Count - 1 do"
+ },
+ {
+  "unit": "XGroup",
+  "decl": "Sub_007BED44",
+  "why": "native XGroup.sub_007BED44_007BED44; called as: A1 := P2.Sub_007BED44 * 2;"
+ },
+ {
+  "unit": "XGroup",
+  "decl": "Sub_007BF7F0",
+  "why": "native XGroup.sub_007BF7F0_007BF7F0; called as: Order[0] := P2.Sub_007BF7F0(P1.FPosition[0], P1.FPosition[2], 30);"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "Sub_004A6E54",
+  "why": "native OSWGeometry.sub_004A6E54_004A6E54; called as: I1 := Sub_004A6E54(I1, 0, FGroups.Sub_0079AF6C - 1);"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "Sub_004A359C",
+  "why": "native OSWGeometry.sub_004A359C_004A359C; called as: if FDirectionInverted then Sub_004A359C(V20);"
+ },
+ {
+  "unit": "XWorld",
+  "decl": "Sub_007D9374",
+  "why": "native XWorld.sub_007D9374_007D9374; called as: TXWorld(FCollisionInterface.FWorld).Sub_007D9374(FPosition, R);"
+ },
+ {
+  "unit": "XCollisionMask",
+  "decl": "Sub_0084A7D8",
+  "why": "native XCollisionMask.sub_0084A7D8_0084A7D8; called as: if not M.Sub_0084A7D8(R.X, R.Y) then"
+ },
+ {
+  "unit": "XCollisionMask",
+  "decl": "Sub_0084A5A4",
+  "why": "native XCollisionMask.sub_0084A5A4_0084A5A4; called as: if FCollisionInterface.Sub_0084A5A4(FPosition, V38, -1) then"
+ }
+]

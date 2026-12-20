@@ -1,4 +1,5 @@
 unit XSkyDome;
+{$I oc3.inc}
 
 { TXSkyDomeBand of the native unit XSkyDome (unit name from its own class TypeInfo 0x58BCA8, owner decisions Q-META10-1 and
   Q-META11-1), declared by the fourteenth class witness route (class-metadata-witness-14): one colour band of the sky dome. Every own

@@ -1,4 +1,5 @@
 unit OSWFileLWO;
+{$I oc3.inc}
 
 { TOSWLWOVectorFile of the native unit OSWFileLWO (RTTI unit name; GLScene GLFileLWO TGLLWOVectorFile under the
   OSW fork's name, owner decision B3), declared by the fifteenth class witness route (class-metadata-witness-15).

@@ -1,4 +1,5 @@
 unit XPathTypes;
+{$I oc3.inc}
 
 { The path-finding grid types of the game (unit XPathTypes, no code of its own), as far as XWorld's declaration needs
   them: the A* cell grid TXAStarCellArray (TypeInfo 0x541780, a two-level dynamic array of 12-byte cells) and the

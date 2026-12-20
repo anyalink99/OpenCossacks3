@@ -1,4 +1,5 @@
 unit XPath;
+{$I oc3.inc}
 { Source revision of GB0085BE98 (game-template-bodies-96-20261123): the real unit XPath with its two classes in their
   native order: the A* node list TXAStarList (VMT 0x85BAB8, size 0x1C, parent the OSW fork's TPersistentObjectList,
   no fields of its own) and the path finder TXPath (VMT 0x85BBF8, size 0x38, parent TObject; IDR names its

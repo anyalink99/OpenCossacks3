@@ -1,4 +1,5 @@
 unit debug;
+{$I oc3.inc}
 
 { Sixth route (class-metadata-witness-6): the debug log form of the native unit debug (RTTI unit name). The
   published component fields are the native FieldTable's; FStateMachine is created by the installed constructor

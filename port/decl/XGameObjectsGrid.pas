@@ -1,4 +1,5 @@
 unit XGameObjectsGrid;
+{$I oc3.inc}
 
 { Batch 5 (XL): declared class layout for TXGameObjectsGrid (PropType of TXGroup.GameObjectsGrid); methods stay native. }
 

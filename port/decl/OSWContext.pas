@@ -1,4 +1,5 @@
 unit OSWContext;
+{$I oc3.inc}
 
 { The OSW fork's context handle classes (GLScene GLContext under the fork's names, owner decision B3), declared by the
   fifteenth class witness route (class-metadata-witness-15). Unit OSWContext: the TypeInfo records of the native IDR

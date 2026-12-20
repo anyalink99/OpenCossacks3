@@ -1,4 +1,5 @@
 unit XStateMachineLibrary;
+{$I oc3.inc}
 
 { Classes of the native unit XStateMachineLibrary declared by the twenty-first class witness route (class-metadata-witness-21, META15).
   Twenty-first route (class-metadata-witness-21, META15): classes whose fields only their own installed constructors

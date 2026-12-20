@@ -1,4 +1,5 @@
 unit OSWPak;
+{$I oc3.inc}
 
 { Source revision of TPak.Clear (save-replay-13, pascal-save-state/C3PakFiles.pas, 0x89C664): the pak clear routine in
   the real unit OSWPak as TOSWPak.Clear. The unit's types in their native order: the file table entry

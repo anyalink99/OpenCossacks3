@@ -1,4 +1,5 @@
 unit XVideoPlayer;
+{$I oc3.inc}
 
 { Classes of the native unit XVideoPlayer (RTTI unit name) declared by the ninth class witness route
   (class-metadata-witness-9): own fields from the game RTTI (PropInfo field accessors, InitTable) and from installed

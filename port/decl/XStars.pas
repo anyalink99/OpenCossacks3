@@ -1,4 +1,5 @@
 unit XStars;
+{$I oc3.inc}
 
 { Classes of the native unit XStars declared by the twenty-second class witness route
   (class-metadata-witness-22, META16).

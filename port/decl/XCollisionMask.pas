@@ -1,4 +1,5 @@
 unit XCollisionMask;
+{$I oc3.inc}
 { The real unit XCollisionMask (IDR _Unit332) as far as XWorld's declaration needs it: its option types and its two
   classes in their native order, each with its complete field layout. Names and types come from the unit's RTTI,
   identical in the C3 game, the C3 editor and the RW, XIII and MotBW builds: the six enumerations and three sets

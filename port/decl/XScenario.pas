@@ -1,4 +1,5 @@
 unit XScenario;
+{$I oc3.inc}
 
 { Scenario actions of the native unit XScenario (IDR segment _Unit319), declared by the sixteenth class witness route
   (class-metadata-witness-16). The game links TXAction, TXActionCamera, TXActionCameraTrack, TXActionGroup,

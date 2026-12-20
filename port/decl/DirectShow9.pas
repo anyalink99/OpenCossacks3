@@ -1,4 +1,5 @@
 unit DirectShow9;
+{$I oc3.inc}
 
 { The DirectShow interfaces of the native unit DirectShow9 (IntfUnit of their TypeInfo in the game image) that the
   game's video player uses, with the types their methods need. Transcribed from the Microsoft DirectShow SDK

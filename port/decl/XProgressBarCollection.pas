@@ -1,4 +1,5 @@
 unit XProgressBarCollection;
+{$I oc3.inc}
 
 { Sixth route (class-metadata-witness-6): an item of the native unit XProgressBarCollection (RTTI unit name). Its two
   Strings are listed by the native InitTable ($C, $10); their names are the XML attribute names ('name', 'filename')

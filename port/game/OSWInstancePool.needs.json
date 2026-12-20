@@ -1,0 +1,5 @@
+[
+ {"unit": "OSWPersistentClasses", "decl": "constructor TPersistentObjectList.Create; property Count: Integer (FCount +0C); property OwnsItems: Boolean (FOwnsItems +18); function Sub_0089DD90(Item: Pointer): Integer; function Sub_0089DF30(Index: Integer): Pointer; procedure Clean; virtual; (VMT $4C)", "why": "item and instance lists"},
+ {"unit": "OSWPersistentClasses", "decl": "procedure TPersistentObjectList.Sub_0089E0F0(NewCount: Integer);", "why": "0x54165C sets each instance list to 0 items"},
+ {"unit": "OSWPersistentClasses", "decl": "procedure TPersistentObjectList.Sub_0089E1B4;", "why": "TOSWInstancePoolItem.Destroy releases its instance list with this call"}
+]

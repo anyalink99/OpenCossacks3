@@ -1,4 +1,5 @@
 unit XConfig;
+{$I oc3.inc}
 
 { Classes of the native unit XConfig declared by the twentieth class witness route (class-metadata-witness-20, META14).
   TXConfig: the PACKAGEINFO unit XConfig of its name (segment _Unit467, no other unit evidence).

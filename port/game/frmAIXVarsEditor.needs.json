@@ -1,0 +1,18 @@
+[
+ {"unit": "XStateMachine", "decl": "TXStateMachineStack.FParserStruct (visible to other units, holds a TOSWParserStruct)", "why": "read by 0x89F340"},
+ {"unit": "XStateMachine", "decl": "procedure TXStateMachineStack.Sub_00865314;", "why": "clear the values (carrier name TValues.Clear)"},
+ {"unit": "XStateMachine", "decl": "function TXStateMachineStack.Sub_00865328: Integer;", "why": "value count (carrier name TValues.Count)"},
+ {"unit": "XStateMachine", "decl": "function TXStateMachineStack.Sub_00865374(Index: Integer): AnsiString;", "why": "key of an item"},
+ {"unit": "XStateMachine", "decl": "function TXStateMachineStack.Sub_008653AC(Index: Integer): AnsiString;", "why": "value of an item"},
+ {"unit": "XStateMachine", "decl": "procedure TXStateMachineStack.Sub_00865534(const Key, Value: AnsiString);", "why": "add or set a value (ButtonApplyClick)"},
+ {"unit": "XStateMachine", "decl": "function TXStateMachineStack.Sub_00866120: TOSWParserStruct;", "why": "parser structure of the stack, copied by ButtonDataClick"},
+ {"unit": "OSWSerializer", "decl": "type TOSWParserStruct = class", "why": "parser node"},
+ {"unit": "OSWSerializer", "decl": "procedure TOSWParserStruct.Sub_00895878;", "why": "clear (carrier name TOSWParserStruct.Clear)"},
+ {"unit": "OSWSerializer", "decl": "procedure TOSWParserStruct.Sub_00898270(Source: TOSWParserStruct; B: Pointer);", "why": "copy from another node (carrier name TOSWNodeMethods.CopyFrom)"},
+ {"unit": "OSWSerializer", "decl": "type TOSWParserEx = class", "why": "parser document"},
+ {"unit": "OSWSerializer", "decl": "constructor TOSWParserEx.Create;", "why": "0x8986C0"},
+ {"unit": "OSWSerializer", "decl": "procedure TOSWParserEx.Sub_0089917C(Stream: TStream);", "why": "load from stream (carrier name TOSWParserMethods.LoadOSW)"},
+ {"unit": "OSWSerializer", "decl": "function TOSWParserEx.Sub_008990A4(P: Pointer): TOSWParserStruct;", "why": "root item (carrier name TOSWParserEx.Item)"},
+ {"unit": "OSWSerializer", "decl": "function TOSWParserEx.Sub_00899DBC(A, B, C, D: Integer): TOSWParserStruct;", "why": "attach a root node (carrier name TOSWParserEx.AttachRoot)"},
+ {"unit": "OSWSerializer", "decl": "procedure TOSWParserEx.Sub_00899ADC(Stream: TStream);", "why": "write as text (carrier name TDocumentArchive.WriteText)"}
+]

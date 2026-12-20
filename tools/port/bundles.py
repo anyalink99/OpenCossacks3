@@ -34,6 +34,18 @@ def bodies(text):
 def main():
     inv = json.loads((ROOT / '.local/port/inventory.json').read_text(encoding='utf-8'))
     funcs = {int(k, 16): v for k, v in inv['functions'].items()}
+    names_file = ROOT / '.local/port/unit_names.json'
+    rename = {}
+    if names_file.exists():
+        for k, v in json.loads(names_file.read_text(encoding='utf-8')).items():
+            if v.get('kind') == 'game' and v.get('name'):
+                rename[k.lower()] = v['name']
+    for f in funcs.values():
+        u = f.get('unit') or ''
+        if u.lower() in rename:
+            f['unit'] = rename[u.lower()]
+            if f.get('idr'):
+                f['idr'] = rename[u.lower()] + f['idr'][len(u):]
     cache = {}
 
     def file_bodies(path):
@@ -45,7 +57,7 @@ def main():
     by_unit = defaultdict(list)
     for va, f in sorted(funcs.items()):
         u = f['unit'] or ''
-        if GAME.match(u):
+        if GAME.match(u) or u in rename.values():
             by_unit[u].append(f)
     OUT.mkdir(parents=True, exist_ok=True)
     index = {}

@@ -1,0 +1,142 @@
+[
+ {
+  "unit": "OSWScene",
+  "decl": "procedure TOSWBaseSceneObject.Sub_004CBB04(const progressTime: TProgressTimes); virtual;",
+  "why": "virtual slot 12 (VMT+$30, DoProgress); TXCamera overrides it (0x7A6430) and calls inherited"
+ },
+ {
+  "unit": "OSWScene",
+  "decl": "procedure TOSWBaseSceneObject.Sub_004CB948; virtual;",
+  "why": "virtual slot 41 (VMT+$A4, transformation changed); TXCamera overrides it (0x7AB558) and calls inherited"
+ },
+ {
+  "unit": "OSWScene",
+  "decl": "function TOSWBaseSceneObject.Sub_004CA428: TVector;",
+  "why": "absolute position (camera height checks, fog distance, ground probe)"
+ },
+ {
+  "unit": "OSWScene",
+  "decl": "procedure TOSWBaseSceneObject.Sub_004CA444(const V: TVector);",
+  "why": "set absolute position (0x7A5728 reset, TXCameraList.Sub_007AA23C)"
+ },
+ {
+  "unit": "OSWScene",
+  "decl": "function TOSWBaseSceneObject.Sub_004CD2F4: TVector;",
+  "why": "read in 0x7A8C0C"
+ },
+ {
+  "unit": "OSWScene",
+  "decl": "procedure TOSWCamera.Sub_004CE6A4(A, B: Single);",
+  "why": "orbit/move of the camera used by 0x7AC598"
+ },
+ {
+  "unit": "OSWScene",
+  "decl": "function TOSWBaseSceneObject.Sub_004C9D90: Integer;",
+  "why": "child count (ground probe 0x7AF270)"
+ },
+ {
+  "unit": "OSWScene",
+  "decl": "function TOSWBaseSceneObject.Sub_004C9D70(Index: Integer): TOSWBaseSceneObject;",
+  "why": "child by index (ground probe 0x7AF270)"
+ },
+ {
+  "unit": "OSWScene",
+  "decl": "function TOSWBaseSceneObject.Sub_004C9EE4(AClass: TOSWSceneObjectClass): TOSWBaseSceneObject; virtual;",
+  "why": "AddNewChild (VMT+$6C): TXCameraList.Create makes the main camera"
+ },
+ {
+  "unit": "OSWScene",
+  "decl": "function TOSWBaseSceneObject.Sub_004CA218: TVector;",
+  "why": "absolute scale/extent used by the ground probe (0x7AF3B0)"
+ },
+ {
+  "unit": "OSWMisc",
+  "decl": "procedure TOSWCoordinates.Sub_00890910(const V: TVector); procedure Sub_00890CA4(X, Y, Z: Single); procedure Sub_00890CD0(const V: TVector); procedure Sub_00890D00(const V: TAffineVector); function Sub_00890D28: TAffineVector;",
+  "why": "coordinate setters/getters (Direction/Up/Position of the camera)"
+ },
+ {
+  "unit": "OSWVectorLists",
+  "decl": "TBaseList: public Count and ClearReleasesMemory (+$19); TAffineVectorList.Sub_004A96C4 (Clear), Sub_004A9728(Index, Count: Integer), Sub_004A9C10(const V: TAffineVector): Integer (Add), Sub_004A9D98(Index: Integer): TAffineVector (Get)",
+  "why": "the camera boundary polygon FBoundary"
+ },
+ {
+  "unit": "OSWPersistentClasses",
+  "decl": "TPersistentObjectList: public Count; function Sub_0089DF30(Index: Integer): TObject (Get)",
+  "why": "result list of the space partition query in 0x7AF3B0"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "the vector routines Sub_004A2144 .. Sub_004A6E64 with the signatures used in port/game/XCamera.pas, and the const vectors XVector, YVector, ZVector, NullVector (0x8F4A68..0x8F4A98)",
+  "why": "vector maths of the camera"
+ },
+ {
+  "unit": "XMath",
+  "decl": "function Sub_0050DBF0(Y, X: Single): Single; function Sub_0050DFF8(var X, Z: Single; AX, AZ, BX, BZ, CX, CZ, DX, DZ: Single): Boolean; procedure Sub_0050E24C(var X, Z: Single; AX, AZ, BX, BZ, CX, CZ, DX, DZ: Single); function Sub_005103E0(const A, B: TAffineVector): Single; function Sub_0050FD4C(const A, B: TAffineVector): Boolean; function Sub_00510A48(List: TAffineVectorList; const P: TAffineVector): Boolean;",
+  "why": "2D geometry of the camera boundary"
+ },
+ {
+  "unit": "OSWSerializer",
+  "decl": "TOSWParserStruct/TOSWParserEx as declared in port/game/OSWSerializer.pas (already present)",
+  "why": "camera presets and settings files"
+ },
+ {
+  "unit": "ValueReader",
+  "decl": "function Sub_00846A44(Stream: TStream): AnsiString; procedure Sub_00846A88(Stream: TStream; const S: AnsiString); function Sub_00847184(Value: Byte): AnsiString; function Sub_008471A4(const S: AnsiString): Byte;",
+  "why": "stream strings and mark-quarter enum names of the camera presets"
+ },
+ {
+  "unit": "OSWApplicationFileIO",
+  "decl": "function Sub_004C3618(const FileName: String): Boolean;",
+  "why": "file exists check in TXCameraList.Sub_007AA9D0"
+ },
+ {
+  "unit": "XPlayer",
+  "decl": "TXPlayer = class with public FGroups: TCollection (+$30); function Sub_0078EB70: Integer; function Sub_0078E380(Index: Integer): TXPlayer; function Sub_0078EBD0: Integer; function Sub_0078E3A8(Index: Integer): TObject; and the players list class with function Sub_0078F90C(const Name: AnsiString): TXPlayer",
+  "why": "allied players and their groups for the camera boundary; exclusion list in 0x7AEF44"
+ },
+ {
+  "unit": "XGroup",
+  "decl": "TXGroup: public FEnabled (+$30), FTagControl (+$3C), FPosition: TAffineVector (+$48); procedure Sub_007B3C28; function Sub_007C00F0(Groups: TCollection; Index: Integer): TXGroup;",
+  "why": "camera boundary from the group positions (0x7AC700)"
+ },
+ {
+  "unit": "XGameObject",
+  "decl": "TXGameObject: public FObjectData (with FMainProperty.FTargetObject), FOwnerPlayer, FActor: TXLODProxyActor; function Sub_007C7D48: AnsiString; function Sub_007C7E58: AnsiString; function Sub_007C7EAC: Boolean; function Sub_007CC45C: TAffineVector; function Sub_007CD1E0(const Start, Dir: TVector; Point, Normal: PVector): Boolean;",
+  "why": "tracked/marked object of the camera, ray cast of the ground probe"
+ },
+ {
+  "unit": "XSpacePartition",
+  "decl": "TXSpaceChild: public FObject (+$0C), function Sub_0081FFE0: Boolean; TXSpacePartition.Sub_008238CC(List: TPersistentObjectList; X, Z, Radius: Single);",
+  "why": "objects under a point for the ground probe (0x7AF3B0)"
+ },
+ {
+  "unit": "XTerrain",
+  "decl": "TXTerrain: public FTerrainData: TXTerrainData (+$C8), FWidth (+$D4), FHeight (+$D8); function Sub_0080FFE0(X, Z: Single): Single;",
+  "why": "terrain height under the camera (0x7AF50C)"
+ },
+ {
+  "unit": "XTerrainData",
+  "decl": "function TXTerrainData.Sub_0082F214(X, Y: Integer): TObject;",
+  "why": "water cell lookup (0x7AF50C)"
+ },
+ {
+  "unit": "XCliff",
+  "decl": "TXWaterProxy = class(TOSWBaseSceneObject) with function GetWaterOffset: Single (0x85135C)",
+  "why": "water height under the camera (0x7AF50C)"
+ },
+ {
+  "unit": "XDateTimeManager",
+  "decl": "function TXDateTimeManager.GetCurrentIntervalFactor: Single; (0x872DBC)",
+  "why": "game speed factor in the camera step 0x7A6430"
+ },
+ {
+  "unit": "XLODProxyActor",
+  "decl": "function TXLODProxyActor.Sub_00569C0C: TAffineVector;",
+  "why": "object extent for the ground probe (queue 9 provides it)"
+ },
+ {
+  "unit": "XProject",
+  "decl": "TXProject.GetRenderTree/GetTerrain/GetSpacePartition/GetDateTimeManager, FPlayers (+$60), var GlobalProject (0x8FA508)",
+  "why": "project access (queue 9 provides it)"
+ }
+]

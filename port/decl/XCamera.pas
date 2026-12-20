@@ -1,4 +1,5 @@
 unit XCamera;
+{$I oc3.inc}
 
 { Batch 5 (XL): declared class layout for TXCamera; methods stay native. }
 

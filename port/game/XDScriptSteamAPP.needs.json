@@ -1,0 +1,117 @@
+[
+ {
+  "unit": "XSteamApp",
+  "decl": "var EntrySteamAppList_GetAppBuildId, EntrySteamAppList_GetAppInstallDir, EntrySteamAppList_GetAppName, EntrySteamAppList_GetInstalledApps, EntrySteamAppList_GetNumInstalledApps, EntrySteamApps_GetAppInstallDir, EntrySteamApps_GetAppOwner, EntrySteamApps_GetAvailableGameLanguages, EntrySteamApps_GetCurrentBetaName, EntrySteamApps_GetCurrentGameLanguage, EntrySteamApps_GetDLCCount, EntrySteamApps_GetDLCDataByIndex, EntrySteamApps_GetEarliestPurchaseUnixTime, EntrySteamApps_GetInstalledDepots, EntrySteamApps_GetLaunchQueryParam, EntrySteamApps_InstallDLC, EntrySteamApps_IsAppInstalled, EntrySteamApps_IsCybercafe, EntrySteamApps_IsDlcInstalled, EntrySteamApps_IsLowViolence, EntrySteamApps_IsSubscribed, EntrySteamApps_IsSubscribedApp, EntrySteamApps_IsSubscribedFromFreeWeekend, EntrySteamApps_IsVACBanned, EntrySteamApps_MarkContentCorrupt, EntrySteamApps_RequestAppProofOfPurchaseKey, EntrySteamApps_UninstallDLC, EntrySteamFriends_GetFriendByIndex, EntrySteamFriends_GetFriendCount, EntrySteamFriends_GetFriendGamePlayed, EntrySteamFriends_GetFriendPersonaName, EntrySteamFriends_GetFriendPersonaNameHistory, EntrySteamFriends_GetFriendPersonaState, EntrySteamFriends_GetFriendRelationship, EntrySteamFriends_GetPersonaName, EntrySteamFriends_GetPersonaState, EntrySteamFriends_GetPlayerNickname, EntrySteamFriends_HasFriend, EntrySteamFriends_SetPersonaName, EntrySteamUGC_GetItemInstallInfo, EntrySteamUGC_GetItemState, EntrySteamUGC_GetItemUpdateProgress, EntrySteamUGC_GetNumSubscribedItems, EntrySteamUGC_GetSubscribedItems, EntrySteamUGC_RequestUGCDetails, EntrySteamUGC_SetItemContent, EntrySteamUGC_SetItemDescription, EntrySteamUGC_SetItemPreview, EntrySteamUGC_SetItemTags, EntrySteamUGC_SetItemTitle, EntrySteamUGC_SetItemVisibility, EntrySteamUGC_StartItemUpdate, EntrySteamUGC_SubmitItemUpdate, EntrySteamUGC_SubscribeItem, EntrySteamUserStats_AttachLeaderboardUGC, EntrySteamUserStats_ClearAchievement, EntrySteamUserStats_DownloadLeaderboardEntries, EntrySteamUserStats_DownloadLeaderboardEntriesForUsers, EntrySteamUserStats_FindLeaderboard, EntrySteamUserStats_FindOrCreateLeaderboard, EntrySteamUserStats_GetAchievement, EntrySteamUserStats_GetAchievementAchievedPercent, EntrySteamUserStats_GetAchievementAndUnlockTime, EntrySteamUserStats_GetAchievementDisplayAttribute, EntrySteamUserStats_GetAchievementIcon, EntrySteamUserStats_GetAchievementName, EntrySteamUserStats_GetDownloadedLeaderboardEntry, EntrySteamUserStats_GetGlobalStatDouble, EntrySteamUserStats_GetGlobalStatHistoryDouble, EntrySteamUserStats_GetGlobalStatHistoryInt64, EntrySteamUserStats_GetGlobalStatInt64, EntrySteamUserStats_GetLeaderboardDisplayType, EntrySteamUserStats_GetLeaderboardEntryCount, EntrySteamUserStats_GetLeaderboardName, EntrySteamUserStats_GetLeaderboardSortMethod, EntrySteamUserStats_GetMostAchievedAchievementInfo, EntrySteamUserStats_GetNumAchievements, EntrySteamUserStats_GetNumberOfCurrentPlayers, EntrySteamUserStats_GetStatFloat, EntrySteamUserStats_GetStatInt32, EntrySteamUserStats_GetUserAchievement, EntrySteamUserStats_GetUserAchievementAndUnlockTime, EntrySteamUserStats_GetUserStatFloat, EntrySteamUserStats_GetUserStatInt32, EntrySteamUserStats_IndicateAchievementProgress, EntrySteamUserStats_RequestCurrentStats, EntrySteamUserStats_RequestGlobalAchievementPercentages, EntrySteamUserStats_RequestGlobalStats, EntrySteamUserStats_RequestUserStats, EntrySteamUserStats_ResetAllStats, EntrySteamUserStats_SetAchievement, EntrySteamUserStats_SetStatFloat, EntrySteamUserStats_SetStatInt32, EntrySteamUserStats_StoreStats, EntrySteamUserStats_UpdateAvgRateStat, EntrySteamUserStats_UploadLeaderboardScore, EntrySteamUser_AdvertiseGame, EntrySteamUser_BeginAuthSession, EntrySteamUser_CancelAuthTicket, EntrySteamUser_DecompressVoice, EntrySteamUser_EndAuthSession, EntrySteamUser_GetAuthSessionTicket, EntrySteamUser_GetAvailableVoice, EntrySteamUser_GetEncryptedAppTicket, EntrySteamUser_GetGameBadgeLevel, EntrySteamUser_GetPlayerSteamLevel, EntrySteamUser_GetSteamID, EntrySteamUser_GetSteamUser, EntrySteamUser_GetUserDataFolder, EntrySteamUser_GetVoice, EntrySteamUser_GetVoiceOptimalSampleRate, EntrySteamUser_InitiateGameConnection, EntrySteamUser_IsBehindNAT, EntrySteamUser_IsLoggedOn, EntrySteamUser_RequestEncryptedAppTicket, EntrySteamUser_StartVoiceRecording, EntrySteamUser_StopVoiceRecording, EntrySteamUser_TerminateGameConnection, EntrySteamUser_TrackAppUsageEvent, EntrySteamUser_UserHasLicenseForApp, EntrySteamUtils_GetAPICallFailureReason, EntrySteamUtils_GetAPICallResult, EntrySteamUtils_GetAppID, EntrySteamUtils_GetConnectedUniverse, EntrySteamUtils_GetCurrentBatteryPower, EntrySteamUtils_GetEnteredGamepadTextInput, EntrySteamUtils_GetEnteredGamepadTextLength, EntrySteamUtils_GetIPCCallCount, EntrySteamUtils_GetIPCountry, EntrySteamUtils_GetImageRGBA, EntrySteamUtils_GetImageSize, EntrySteamUtils_GetSecondsSinceAppActive, EntrySteamUtils_GetSecondsSinceComputerActive, EntrySteamUtils_GetServerRealTime, EntrySteamUtils_GetSteamUILanguage, EntrySteamUtils_IsAPICallCompleted, EntrySteamUtils_IsOverlayEnabled, EntrySteamUtils_IsSteamRunningInVR, EntrySteamUtils_OverlayNeedsPresent, EntrySteamUtils_SetOverlayNotificationPosition, EntrySteamUtils_SetWarningMessageHook, EntrySteamUtils_ShowGamepadTextInput, EntrySystem_InitWrapper, EntrySystem_IsSteamRunning, EntrySystem_RegisterCallbacks, EntrySystem_RestartAppIfNecessary, EntrySystem_RunCallbacks, EntrySystem_SetMiniDumpComment, EntrySystem_ShutdownWrapper, EntrySystem_WriteMiniDump: Pointer;",
+  "why": "steamwrap export slots 0x904954..0x90511C filled by 0x6ED1F0; XDScriptSteamAPP calls them through typed casts"
+ },
+ {
+  "unit": "XSteamApp",
+  "decl": "procedure Sub_006ECE00; function Sub_006ECE58: Boolean; function Sub_006ECE64: Integer;",
+  "why": "steamapp.dll unload / is-loaded / InitSteam"
+ },
+ {
+  "unit": "XSteamApp",
+  "decl": "function Sub_006ECEB8(const List: AnsiString; Delimiter, Quote: AnsiChar): Integer; function Sub_006ECFF8(const List: AnsiString; Delimiter, Quote: AnsiChar): Integer;",
+  "why": "trigger / clear achievements"
+ },
+ {
+  "unit": "XSteamApp",
+  "decl": "function Sub_006ED1F0(FileName: AnsiString): Boolean;",
+  "why": "steamwrap.dll loader (SteamwrapInit/InitSafe)"
+ },
+ {
+  "unit": "GameUnit358",
+  "decl": "function Sub_006ECCA0(LibName: PAnsiChar): Boolean;",
+  "why": "steamapp.dll loader, script SteamAPPLoad"
+ },
+ {
+  "unit": "GameUnit402",
+  "decl": "function Sub_006ECBE8(SteamID: Pointer): Integer; function Sub_006ECBEC(SteamID: Pointer): Integer; function Sub_006ECC04(SteamID: Pointer): Integer; function Sub_006ECC0C(SteamID: Pointer): Integer;",
+  "why": "CSteamID accessors: account id, instance, type, universe"
+ },
+ {
+  "unit": "GameUnit404",
+  "decl": "procedure Sub_006F3370; function Sub_006F415C: Boolean;",
+  "why": "steamwrap unload / is-loaded"
+ },
+ {
+  "unit": "OSWCrossPlatform",
+  "decl": "procedure Sub_0089151C(var Obj);",
+  "why": "releases the manager and its lists (FreeAndNil pattern)"
+ },
+ {
+  "unit": "OSWSerializer",
+  "decl": "TOSWParserStruct: function Sub_008959F8(const Name: AnsiString): TOSWParserStruct; function Sub_00895D5C(Index: Integer): TOSWParserStruct; function Sub_008959B0: Integer; function Sub_008967B4(const Name: AnsiString; Default: Boolean): Boolean; function Sub_00896BAC(const Name, Default: AnsiString; A, B: Integer): AnsiString;",
+  "why": "SyncWorkshopItems 0x7053B8: find child, item, count, ReadBoolean, ReadString"
+ },
+ {
+  "unit": "XProject",
+  "decl": "var Project: TXProject; property TXProject.Cadencer: TOSWCadencer read FCadencer;",
+  "why": "global project object 0x8FA508 and its cadencer (field 0x70)"
+ },
+ {
+  "unit": "OSWMisc",
+  "decl": "TOSWCadenceAbleComponent: procedure Sub_00890850(const ProgressTime: TProgressTimes); virtual;",
+  "why": "slot 12 (DoProgress), overridden by TSteamCallbacksManager 0x70440C"
+ },
+ {
+  "unit": "OSWVectorLists",
+  "decl": "TBaseList: property Count: Integer read FCount; procedure Sub_004A95B4(Value: Integer) (SetCount); function Sub_004A967C: Integer (DataSize). TPtrList: property List: PPointerList read FList.",
+  "why": "manager callback tables"
+ },
+ {
+  "unit": "dsBase",
+  "decl": "TDSBaseObject: property Name: string read FName; property Address: Pointer read FAddress;",
+  "why": "script function objects"
+ },
+ {
+  "unit": "OSWCadencer",
+  "decl": "TOSWCadencer: procedure Sub_0050ABAC(AComponent: TComponent); procedure Sub_0050ABEC(AComponent: TComponent);",
+  "why": "subscribe / unsubscribe (SetCadencer 0x703CFC)"
+ },
+ {
+  "unit": "XStateMachine",
+  "decl": "TXStateMachine: property CurrentIndex: Integer read FField0198 (offset 0x0C); procedure Sub_00863A38(const Name: AnsiString); procedure Sub_00863984; procedure Sub_00863AF4(Index: Integer);",
+  "why": "CallModEventFunc 0x70486C: select state by name, run, select index"
+ },
+ {
+  "unit": "XDMScript",
+  "decl": "procedure Sub_007059F0(Proc: Pointer; const Args: array of Pointer); function Sub_00705944: TObject; function Sub_00706000(Script: TObject; P: TObject): TObject; function Sub_0070E9FC(Script: TObject; const Name: AnsiString): TObject;",
+  "why": "callback dispatch, script singleton, state-machine cast, function lookup by name"
+ },
+ {
+  "unit": "XDMScript",
+  "decl": "sub_00706880 calls XDScriptSteamAPP.Sub_006F42E0(TScriptRegisterProc(<its VMT slot 0x30 method>))",
+  "why": "TScriptRegisterProc = procedure(const Decl: AnsiString; Handler: Pointer) of object"
+ },
+ {
+  "unit": "debug",
+  "decl": "function Sub_008CEBEC(const S: AnsiString): AnsiString;",
+  "why": "log line"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "function Sub_004A6A5C(V: Single): Integer; (round) function Sub_004A6D10(A, B: Integer): Integer; (minimum)",
+  "why": "workshop byte counters, subscribed item clamp"
+ },
+ {
+  "unit": "OSWMod",
+  "decl": "type TOSWModDat = class (size 0x60: ChangeNote 04, PublishedFileID: UInt64 08, CreatorAppID 10, ConsumerAppID 14, ContentFolder 18, PreviewFile 1C, OwnerSteamID: UInt64 20, TimeCreated 28, TimeUpdated 2C, Visibility 30, Banned: Boolean 34, Title 38, Description 3C, Metadata 40, Tags: TStringList 44, FileName 48, FileSize 4C, PreviewFileSize 50, URL 54, FileType 58, AcceptedForUse: Boolean 5C), members of those names writable",
+  "why": "OnUGCDetailsReceived 0x703830, UploadMod 0x705024"
+ },
+ {
+  "unit": "OSWMod",
+  "decl": "TOSWModLib: property Directory: String; function FileID: UInt64; function Data: TOSWModDat; property Disabled: Boolean; Sub_00892914(const Folder: AnsiString); Sub_00892978: Integer; Sub_00892984(Disabled: Boolean); Sub_00892E98; Sub_00892FA4; Sub_00893018: Boolean; Sub_0089307C(PublishedFileID: UInt64); Sub_008930C4(const Folder: AnsiString; PublishedFileID: UInt64); Sub_00893154: Boolean; Sub_0089316C: Integer",
+  "why": "workshop code"
+ },
+ {
+  "unit": "OSWMod",
+  "decl": "TOSWModLibrary: property FileCount: Integer (read/write); property IniFile: String; property Modified: Boolean; Sub_0089339C: Integer; Sub_008933A4(Index: Integer): TOSWModLib; Sub_008935A8(PublishedFileID: UInt64): TOSWModLib; Sub_008935F4(const Folder: AnsiString; A, B: Integer): TOSWModLib; Sub_008936E0(const Folder: AnsiString): TOSWModLib; Sub_00893754(A, B: Integer): TOSWModLib; Sub_008937E4(AMod: TOSWModLib); Sub_00893DC4(const FileName: AnsiString; Owner: TObject); Sub_008942C4(AMod: TOSWModLib)",
+  "why": "workshop code"
+ },
+ {
+  "unit": "OSWMod",
+  "decl": "function Sub_0089262C(const Path: AnsiString): AnsiString; function Sub_00892740(const Path: AnsiString): Boolean; var ModLibraryOwner: TObject; function GetModLibrary: TOSWModLibrary;",
+  "why": "the global at 0x8F4D44 (owner unit not identified) whose field 0x34 is the mod library"
+ }
+]

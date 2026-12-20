@@ -1,0 +1,132 @@
+[
+ {
+  "unit": "OSWGraph",
+  "decl": "TOSWHeightField = class(TOSWSceneObject): XSamplingScale, YSamplingScale: TOSWSamplingScale; Options: TOSWHeightFieldOptions; OnGetHeight: procedure(const X, Y: Single; var Z: Single; var Color: TColorVector; var TexPoint: TTexPoint) of object",
+  "why": "borders create eight height fields (sampling scales at FB8/FBC, SetOptions 0x54290C, SetOnGetHeight 0x542934)"
+ },
+ {
+  "unit": "OSWVectorTypes",
+  "decl": "type TColorVector = TVector; TTexPoint = record S, T: Single end; THmgPlane = TVector",
+  "why": "event and plane types"
+ },
+ {
+  "unit": "OSWScene",
+  "decl": "procedure TOSWBaseSceneObject.DoRender(var rci: TRenderContextInfo; renderSelf, renderChildren: Boolean); virtual; (VMT+$98)",
+  "why": "TXTerrainBorders overrides it (0x77CC40)"
+ },
+ {
+  "unit": "OSWScene",
+  "decl": "procedure TOSWBaseSceneObject.BuildList(var rci: TRenderContextInfo); virtual; (VMT+$90)",
+  "why": "display lists of the height fields"
+ },
+ {
+  "unit": "OSWScene",
+  "decl": "function TOSWBaseSceneObject.AddNewChild(AChild: TOSWSceneObjectClass): TOSWBaseSceneObject; virtual; (VMT+$6C)",
+  "why": "Initialize 0x77848C"
+ },
+ {
+  "unit": "OSWScene",
+  "decl": "procedure TOSWBaseSceneObject.DeleteChildren; virtual; (VMT+$78)",
+  "why": "0x778FCC"
+ },
+ {
+  "unit": "OSWScene",
+  "decl": "property TOSWBaseSceneObject.ObjectStyle: TOSWObjectStyles (field $3C); TOSWObjectStyle needs a 4th element (the game writes $09)",
+  "why": "Create 0x7792A4"
+ },
+ {
+  "unit": "OSWScene",
+  "decl": "property TOSWBaseSceneObject.Parent: TOSWBaseSceneObject (field $58)",
+  "why": "DoRender reads the parent horizon object"
+ },
+ {
+  "unit": "OSWScene",
+  "decl": "function TOSWBaseSceneObject.Sub_004CA428: TVector; function TOSWBaseSceneObject.Sub_004CA154: PMatrix",
+  "why": "absolute position / absolute matrix"
+ },
+ {
+  "unit": "OSWScene",
+  "decl": "TOSWScene field F4C (current camera) with Single field FA8",
+  "why": "farClippingDistance in DoRender"
+ },
+ {
+  "unit": "OSWTexture",
+  "decl": "TOSWTexture public properties TextureFormat, MinFilter, MagFilter, Compression, Disabled, TextureMode, FilteringQuality, ImageAlpha, Image; event OnLoad: procedure(Sender: TObject; Target: Cardinal) of object at +$68",
+  "why": "PrepareMaterial, SetupTileMaterial, Initialize"
+ },
+ {
+  "unit": "OSWTexture",
+  "decl": "function TOSWTexture.Sub_004ED140: Boolean; function Sub_004ED284: Boolean; function Sub_004ED28C: Integer; procedure Sub_004EC794(var rci: TRenderContextInfo); procedure Sub_004ECB24(var rci: TRenderContextInfo); function Sub_VMT14: Cardinal; virtual (VMT+$14)",
+  "why": "tile texture render / upload"
+ },
+ {
+  "unit": "OSWTexture",
+  "decl": "procedure TOSWColor.Sub_004E9A90(const Color: TColorVector)",
+  "why": "diffuse := white"
+ },
+ {
+  "unit": "OSWTexture",
+  "decl": "procedure TOSWMaterial.Sub_004EF810(var rci: TRenderContextInfo); function TOSWMaterial.Sub_004EFAFC(var rci: TRenderContextInfo): Boolean",
+  "why": "material apply / unapply"
+ },
+ {
+  "unit": "OSWTexture",
+  "decl": "function TOSWTextureImage.NativeTextureTarget: Cardinal; virtual (VMT+$30); TOSWLibMaterial.Material; lib material list Sub_004F0BE4(Index): TOSWLibMaterial with Sub_004F00DC(var rci), Sub_004F0304(var rci; Shader), Sub_004F025C(var rci), Sub_004F047C(var rci)",
+  "why": "layer apply in RenderTileTexture"
+ },
+ {
+  "unit": "OSWContext",
+  "decl": "property TOSWContextHandle.Handle: Integer; procedure AllocateHandle (0x4C06C0); procedure DestroyHandle (0x4C0710); property TOSWFBOHandle.DepthBuffer: TOSWRBOHandle; procedure TOSWFBOHandle.Sub_004C18C0(Target, TexHandle: Cardinal; Width, Height: Integer; Depth: TOSWRBOHandle; P: Pointer)",
+  "why": "display lists, frame buffers"
+ },
+ {
+  "unit": "OSWMisc",
+  "decl": "procedure TOSWCoordinates.Sub_00890CA4(X, Y, Z: Single)",
+  "why": "field positions (0x77AA2C)"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "procedure Sub_004A328C(var V: TAffineVector); function Sub_004A405C(const A, B: TMatrix): TMatrix; function Sub_004A7D00(const M: TMatrix): TFrustum; function Sub_004A7E28(const P: TVector; Radius: Single; const rcci: TRenderContextClippingInfo): Boolean; function Sub_004A5784(const A, B, C: TAffineVector): THmgPlane; procedure Sub_004A35F4(var V: TVector; F: Single)",
+  "why": "normalize, matrix multiply, frustum, visibility, plane, scale"
+ },
+ {
+  "unit": "OSWState",
+  "decl": "TOSWStateCache: byte fields F8C, F8D, F8E, F8F, F115, F131, F133; Single F140, F144; Integer F150, F154; methods Sub_0088EF90(B: Byte), Sub_0088EFE8(B: Byte), Sub_0088F0E0(B: Byte; On: Boolean), Sub_0088F1B8(Shader; var rci; Obj), Sub_0088F244(Shader; var rci), Sub_0088F2D0(FBO), Sub_0088F318(FBO), Sub_0088F7BC, Sub_0088FB14(B: Byte), Sub_0088FB78(A, B: Byte), Sub_0088FC48(Factor, Units: Single), Sub_0088FC8C(Face, Mode: Cardinal)",
+  "why": "render state cache (rci.GLStates)"
+ },
+ {
+  "unit": "XTerrainDataLite",
+  "decl": "public Create; properties Width, Height, OnChange; Sub_0059B8FC(X, Y: Integer): Single; Sub_0059B934(X, Y: Integer; H: Single); Sub_0059B96C(B: Byte); Sub_0059BA44(W, H: Integer); Sub_0059BAB0/Sub_0059BAD0(R, C: Integer; Round: Boolean; Radius: Byte; Delta: Single); Sub_0059BAF8(R, C: Integer; Round: Boolean; Radius: Byte; Reproduce: Boolean); Sub_0059BD88(R, C: Integer; Round: Boolean; Radius: Byte); Sub_0059C000(R, C: Integer; Round: Boolean; Radius: Byte; Delta: Single); Sub_0059C17C(Stream: TStream; Legacy: Boolean); Sub_0059C32C(Stream: TStream); Sub_0059C704(X, Y: Integer; P: Single; B2: Byte; const C: TVector; B1, B4, B3: Byte); Sub_0059C900(const Info: TXTerrainLitePaint; var Res: Byte); Sub_0059B854(X, Y: Integer; out Cell: TXTerrainDataLiteCell); Sub_0059B808(X, Y: Integer; out C: TColorVector)",
+  "why": "neighbour grids"
+ },
+ {
+  "unit": "XTerrain",
+  "decl": "TXTerrain fields FC8: TXTerrainData; FCC (height field object of XHeightField); FD0: TXTerrainSet; FD4, FD8: Integer (map size)",
+  "why": "borders read the terrain"
+ },
+ {
+  "unit": "XHeightField",
+  "decl": "class of TXTerrain.FCC: FAC (material library container, .F34 lib material list with Count), F150: Byte (tile colour mode), F178.F190: TXLightShader, Sub_0081872C returning an object with F84: Boolean and F44",
+  "why": "tile textures and shadows"
+ },
+ {
+  "unit": "XTile",
+  "decl": "TXTileBlock public read properties LibMatIndex, AlphaLibMatIndex, TileScheme, TileType, XOffset, YOffset, Rows, Cols, TileSize, AlphaRows, AlphaCols, AlphaTileSize; GetTileWidth, GetTileHeight",
+  "why": "BuildCellLayers"
+ },
+ {
+  "unit": "XMath",
+  "decl": "function Sub_0050DB08(Mask, Kind, TileType: Integer): Integer; function Sub_0050DAEC(Mask, Kind: Integer): Integer",
+  "why": "tile atlas index"
+ },
+ {
+  "unit": "XHorizonRender",
+  "decl": "function TXHorizonRender.Sub_00777CD0: Single",
+  "why": "clip distance"
+ },
+ {
+  "unit": "XLightShader",
+  "decl": "TXLightShader: F30: Boolean; function GetGLSLSupport: Boolean; procedure SetShaderTarget(B: Byte)",
+  "why": "shadow pass"
+ }
+]

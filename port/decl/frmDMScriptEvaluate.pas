@@ -1,4 +1,5 @@
 unit frmDMScriptEvaluate;
+{$I oc3.inc}
 
 { Sixth route (class-metadata-witness-6): the script evaluation form of the native unit frmDMScriptEvaluate (RTTI unit
   name). The published component fields are the native FieldTable's; FormCreate creates the SynEdit code editor

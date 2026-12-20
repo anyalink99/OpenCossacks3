@@ -1,4 +1,5 @@
 unit XDecalSet;
+{$I oc3.inc}
 
 { Classes of the native unit XDecalSet (RTTI unit name) declared by the class witness routes. }
 

@@ -1,4 +1,5 @@
 unit XCursor;
+{$I oc3.inc}
 
 { Classes of the native unit XCursor (RTTI unit name) declared by the class witness routes. }
 

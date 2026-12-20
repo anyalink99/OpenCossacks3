@@ -1,4 +1,5 @@
 unit XCliff;
+{$I oc3.inc}
 
 { Classes of the native unit XCliff declared by the thirty-third class witness route
   (class-metadata-witness-33, CORE14): the cliff block set library (the PropType of

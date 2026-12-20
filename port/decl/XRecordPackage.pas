@@ -1,4 +1,5 @@
 unit XRecordPackage;
+{$I oc3.inc}
 
 { Record packages of the native unit XRecordPackage (IDR segment _Unit207; unit name from the segment's TypeInfo
   records, Q-META12-1), declared by the sixteenth class witness route (class-metadata-witness-16) in place of the

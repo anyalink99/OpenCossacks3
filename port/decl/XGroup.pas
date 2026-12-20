@@ -1,4 +1,5 @@
 unit XGroup;
+{$I oc3.inc}
 
 { Batch 5 (XL): declared class layout for TXGroup; methods stay native. }
 

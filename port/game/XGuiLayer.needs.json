@@ -1,0 +1,292 @@
+[
+ {
+  "unit": "OSWSerializer",
+  "decl": "TOSWParserStruct = class(TObject);",
+  "why": "unit OSWSerializer (IDR _Unit93), parser struct VMT 0x894E08"
+ },
+ {
+  "unit": "OSWSerializer",
+  "decl": "TOSWParserEx = class(TObject);",
+  "why": "parser, VMT 0x894EB4 (class ref 0x894E68)"
+ },
+ {
+  "unit": "OSWSerializer",
+  "decl": "TOSWParserStruct: FName: AnsiString;",
+  "why": "field +14: the struct name ('*' for child control entries)"
+ },
+ {
+  "unit": "OSWSerializer",
+  "decl": "TOSWParserStruct: function Sub_008959B0: Integer;",
+  "why": "number of sub structs"
+ },
+ {
+  "unit": "OSWSerializer",
+  "decl": "TOSWParserStruct: function Sub_00895D5C(Index: Integer): TOSWParserStruct;",
+  "why": "sub struct by index"
+ },
+ {
+  "unit": "OSWSerializer",
+  "decl": "TOSWParserStruct: function Sub_00896BAC(const Name, Default: AnsiString): AnsiString;",
+  "why": "read value by name"
+ },
+ {
+  "unit": "OSWSerializer",
+  "decl": "TOSWParserStruct: function Sub_008959F8(const Name: AnsiString): TOSWParserStruct;",
+  "why": "find sub struct by name"
+ },
+ {
+  "unit": "OSWSerializer",
+  "decl": "TOSWParserStruct: function Sub_00895430(const Name: AnsiString): TOSWParserStruct;",
+  "why": "add sub struct"
+ },
+ {
+  "unit": "OSWSerializer",
+  "decl": "TOSWParserStruct: procedure Sub_008971C4(const Name, Value: AnsiString);",
+  "why": "write value by name"
+ },
+ {
+  "unit": "OSWSerializer",
+  "decl": "TOSWParserEx: constructor Create;",
+  "why": "0x8986C0"
+ },
+ {
+  "unit": "OSWSerializer",
+  "decl": "TOSWParserEx: function Sub_008990CC(const FileName: AnsiString): Boolean;",
+  "why": "load file"
+ },
+ {
+  "unit": "OSWSerializer",
+  "decl": "TOSWParserEx: function Sub_008990A4(Index: Integer): TOSWParserStruct;",
+  "why": "root struct by index"
+ },
+ {
+  "unit": "OSWSerializer",
+  "decl": "TOSWParserEx: function Sub_00899DBC(Node: TOSWParserStruct; const Name, FileName, Key: AnsiString): TOSWParserStruct;",
+  "why": "attach a root struct (Node nil: new one)"
+ },
+ {
+  "unit": "OSWSerializer",
+  "decl": "TOSWParserEx: function Sub_0089940C(const FileName: AnsiString): Boolean;",
+  "why": "save file"
+ },
+ {
+  "unit": "XWideFont",
+  "decl": "TXWideFontItem = class(TCollectionItem);",
+  "why": "VMT 0x5A4A54"
+ },
+ {
+  "unit": "XWideFont",
+  "decl": "TXWideFontCollection = class(TCollection);",
+  "why": "VMT 0x5A4DFC"
+ },
+ {
+  "unit": "XWideFont",
+  "decl": "TXWideFontItem: function GetFont: TOSWSpaceText;",
+  "why": "0x5A4E78 (creates/updates the space text at +54)"
+ },
+ {
+  "unit": "XWideFont",
+  "decl": "TXWideFontCollection: function Sub_005A566C(const Name: AnsiString): TXWideFontItem;",
+  "why": "find font item by name"
+ },
+ {
+  "unit": "XFont",
+  "decl": "TXFontItem = class(TCollectionItem);",
+  "why": "VMT 0x5A3F5C"
+ },
+ {
+  "unit": "XFont",
+  "decl": "TXFontItem: FFont: TOSWUpdateAbleComponent;",
+  "why": "field +0C, the bitmap font (TOSWCustomBitmapFont)"
+ },
+ {
+  "unit": "XFont",
+  "decl": "TXFontItem: property Font: TOSWUpdateAbleComponent read FFont;",
+  "why": "read by XGuiLayer 0x5A93D5"
+ },
+ {
+  "unit": "XFont",
+  "decl": "TXFontCollection: function Sub_005A4734(const Name: AnsiString): TXFontItem;",
+  "why": "find font item by name"
+ },
+ {
+  "unit": "XButton",
+  "decl": "TXButtonCollection = class(TCollection);",
+  "why": "VMT 0x57D81C"
+ },
+ {
+  "unit": "XButton",
+  "decl": "TXButtonCollection: FDummy18: Integer;",
+  "why": "field +18 (unknown)"
+ },
+ {
+  "unit": "XButton",
+  "decl": "TXButtonCollection: FMaterial: TOSWMaterial;",
+  "why": "field +1C: its material (XGuiLayer passes Material.MaterialLibrary to children)"
+ },
+ {
+  "unit": "XButton",
+  "decl": "TXButtonCollection: property Material: TOSWMaterial read FMaterial;",
+  "why": "read by XGuiLayer 0x5A9335"
+ },
+ {
+  "unit": "XButton",
+  "decl": "TXButtonCollection: procedure Sub_0057E844(Control: TOSWBaseGuiControl; const StyleName: AnsiString);",
+  "why": "apply a button style to a control"
+ },
+ {
+  "unit": "XGuiScroll",
+  "decl": "TXGuiScroll: function Sub_005A8C14: Single;",
+  "why": "relative scroll position (0..1)"
+ },
+ {
+  "unit": "OSWScene",
+  "decl": "TOSWBaseSceneObject = class;",
+  "why": "forward"
+ },
+ {
+  "unit": "OSWScene",
+  "decl": "TOSWSceneObjectClass = class of TOSWBaseSceneObject;",
+  "why": "class reference for AddNewChild / gui class registry"
+ },
+ {
+  "unit": "OSWScene",
+  "decl": "TOSWBaseSceneObject: function Sub_004C9EE4(AChild: TOSWSceneObjectClass): TOSWBaseSceneObject; virtual;",
+  "why": "slot 27 (add new child)"
+ },
+ {
+  "unit": "OSWScene",
+  "decl": "TOSWBaseSceneObject: procedure Sub_004C9A64; virtual;",
+  "why": "slot 30 (delete children)"
+ },
+ {
+  "unit": "OSWScene",
+  "decl": "TOSWBaseSceneObject: procedure Sub_004CBF58(var rci: TRenderContextInfo; ARenderSelf, ARenderChildren: Boolean); virtual;",
+  "why": "slot 38 (DoRender)"
+ },
+ {
+  "unit": "OSWScene",
+  "decl": "TOSWBaseSceneObject: procedure Sub_004CBFB4(FirstChildIndex, LastChildIndex: Integer; var rci: TRenderContextInfo); virtual;",
+  "why": "slot 39 (render children)"
+ },
+ {
+  "unit": "OSWScene",
+  "decl": "TOSWBaseSceneObject: function Sub_004C9D90: Integer;",
+  "why": "child count"
+ },
+ {
+  "unit": "OSWScene",
+  "decl": "TOSWBaseSceneObject: function Sub_004C9D70(Index: Integer): TOSWBaseSceneObject;",
+  "why": "child by index"
+ },
+ {
+  "unit": "OSWGui",
+  "decl": "TOSWBaseGui: procedure Sub_008687C0(Value: Integer); virtual;",
+  "why": "slot 44 (set logic width FA8)"
+ },
+ {
+  "unit": "OSWGui",
+  "decl": "TOSWBaseGui: procedure Sub_008687C8(Value: Integer); virtual;",
+  "why": "slot 45 (set logic height FAC)"
+ },
+ {
+  "unit": "OSWGui",
+  "decl": "TOSWBaseGui: procedure Sub_008691C0(var rci: TRenderContextInfo); virtual;",
+  "why": "slot 46 (build list)"
+ },
+ {
+  "unit": "OSWGui",
+  "decl": "TOSWBaseGui: procedure Sub_008689D0(Struct: TOSWParserStruct; Reset: Boolean); virtual;",
+  "why": "slot 53 (load from parser struct)"
+ },
+ {
+  "unit": "OSWGui",
+  "decl": "TOSWBaseGui: procedure Sub_00868E68(Struct: TOSWParserStruct); virtual;",
+  "why": "slot 54 (save to parser struct)"
+ },
+ {
+  "unit": "OSWGui",
+  "decl": "TOSWBaseGui: function Sub_00868580(Align: TOSWHAlign; Visible: Boolean): Integer; virtual;",
+  "why": "slot 55 (x of an alignment)"
+ },
+ {
+  "unit": "OSWGui",
+  "decl": "TOSWBaseGui: function Sub_00868674(Align: TOSWVAlign; Visible: Boolean): Integer; virtual;",
+  "why": "slot 56 (y of an alignment)"
+ },
+ {
+  "unit": "OSWGui",
+  "decl": "TOSWBaseGui: procedure Sub_00869264;",
+  "why": "non-virtual, before positioning"
+ },
+ {
+  "unit": "OSWGui",
+  "decl": "TOSWBaseGui: function Sub_00868138: Integer;",
+  "why": "aligned x"
+ },
+ {
+  "unit": "OSWGui",
+  "decl": "TOSWBaseGui: function Sub_0086835C: Integer;",
+  "why": "aligned y"
+ },
+ {
+  "unit": "OSWGui",
+  "decl": "TOSWBaseGuiControl: function Sub_00869C40(const Name: AnsiString): TOSWBaseGuiControl;",
+  "why": "direct child by gui name"
+ },
+ {
+  "unit": "OSWGui",
+  "decl": "TOSWBaseGuiControl: function Sub_00869D10(const Path: AnsiString): TOSWBaseGuiControl;",
+  "why": "child by dotted path"
+ },
+ {
+  "unit": "OSWGui",
+  "decl": "TOSWBaseGuiTextControl: procedure Sub_0086BF38(Value: TOSWUpdateAbleComponent); virtual;",
+  "why": "slot 78 (set FBitmapFont)"
+ },
+ {
+  "unit": "OSWGui",
+  "decl": "TOSWBaseGuiTextControl: procedure Sub_0086BF40(Value: TOSWSpaceText); virtual;",
+  "why": "slot 79 (set FSpaceText)"
+ },
+ {
+  "unit": "OSWGui",
+  "decl": "TOSWImageGuiControl: procedure Sub_0086C830(Value: TOSWMaterialLibrary); virtual;",
+  "why": "slot 90 (set material library)"
+ },
+ {
+  "unit": "OSWGui",
+  "decl": "TOSWImageGuiControl: function Sub_0086C8C4: TOSWMaterialLibrary;",
+  "why": "material library of FMaterial"
+ },
+ {
+  "unit": "OSWGui",
+  "decl": "function Sub_00867F78(const ClassName: AnsiString): TOSWSceneObjectClass;",
+  "why": "registered gui class by name"
+ },
+ {
+  "unit": "OSWGui",
+  "decl": "procedure Sub_00867F3C(AClass: TOSWSceneObjectClass);",
+  "why": "register gui class (unit initialization)"
+ },
+ {
+  "unit": "OSWGui",
+  "decl": "function Sub_00867DC4: Integer;",
+  "why": "depth of the clip-rect stack"
+ },
+ {
+  "unit": "OSWGui",
+  "decl": "procedure Sub_00867F14(var R: TRect);",
+  "why": "current clip rect"
+ },
+ {
+  "unit": "OSWGui",
+  "decl": "procedure Sub_00867DCC(const R: TRect; Scene: TOSWScene; var Old: TRect);",
+  "why": "push clip rect"
+ },
+ {
+  "unit": "OSWGui",
+  "decl": "procedure Sub_00867E84(const Old: TRect; Scene: TOSWScene);",
+  "why": "pop clip rect"
+ }
+]

@@ -1,0 +1,249 @@
+"""Generate port/compat/OggVorbis.pas: the game's dynamically loaded Ogg/Vorbis headers (native unnamed unit _Unit173,
+0x0056F548..0x0057099C). Entry-point names come from the recovered loaders
+(decomp/recovered/pascal-game-template-bodies-VorbisDispatch-20261124), their native data cells from the stores of
+the native Load* routines; C types, constants and signatures from FPC's packages/oggvorbis (C record layout).
+
+    python tools/port/gen_oggvorbis.py
+"""
+import re
+from pathlib import Path
+
+import capstone
+import pefile
+
+ROOT = Path(__file__).resolve().parents[2]
+FPCOV = ROOT / '.local/fpc64/fpc/3.2.2/source/packages/oggvorbis/src'
+REC = ROOT / 'decomp/recovered/pascal-game-template-bodies-VorbisDispatch-20261124/VorbisDispatch.pas'
+OUT = ROOT / 'port/compat/OggVorbis.pas'
+EXE = ROOT / 'decomp/game-g/cossacks.exe'
+
+# (loader, native VA, size, module variable, module cell, unload VA, loaded VA, default flag cell/value, DLL)
+LOADERS = [('LoadOgg', 0x0056F548, 906, 'OggModule', 0x0056FBF8, 0x0056FC14, 0x008F6F78, True, 'ogg.dll'),
+           ('LoadVorbis', 0x0056FC20, 564, 'VorbisModule', 0x0057009C, 0x005700B8, 0x008F6F7C, True, 'vorbis.dll'),
+           ('LoadVCEdit', 0x005700C4, 218, 'VCEditModule', 0x0057020C, 0x00570228, 0x008F6F80, False, 'vcedit.dll'),
+           ('LoadVorbisEnc', 0x00570234, 159, 'VorbisEncModule', 0x005702FC, 0x00570318, 0x008F6F84, False,
+            'vorbisenc.dll'),
+           ('LoadVorbisFile', 0x00570324, 528, 'VorbisFileModule', 0x00570684, 0x005706A0, 0x008F6F88, True,
+            'vorbisfile.dll')]
+ROUTINE = re.compile(r'\b(function|procedure)\s+(\w+)\s*(\((?:[^()]|\([^)]*\))*\))?\s*(:\s*\w+)?\s*;\s*cdecl\s*;'
+                     r'\s*external\s*;', re.S)
+
+
+def stores(va, size):
+    pe = pefile.PE(str(EXE), fast_load=True)
+    base = pe.OPTIONAL_HEADER.ImageBase
+    md = capstone.Cs(capstone.CS_ARCH_X86, capstone.CS_MODE_32)
+    res = []
+    for i in md.disasm(pe.get_data(va - base, size), va):
+        m = re.match(r'dword ptr \[(0x[0-9a-f]+)\], eax', i.op_str)
+        if i.mnemonic == 'mov' and m:
+            res.append(int(m.group(1), 16))
+    return res
+
+
+def interface(path):
+    s = path.read_text(encoding='latin-1')
+    s = s[re.search(r'^\s*interface\b', s, re.M | re.I).end():re.search(r'^\s*implementation\b', s, re.M | re.I).start()]
+    s = re.sub(r'\{\$IFDEF DYNLINK\}\w+\{\$ENDIF\}', '', s)
+    s = re.sub(r'\(\*.*?\*\)', '', s, flags=re.S)
+    s = re.sub(r'\{[^$][^}]*\}', '', s, flags=re.S)
+    s = re.sub(r'//[^\n]*', '', s)
+    return s
+
+
+def main():
+    text = interface(FPCOV / 'ogg.pas') + '\n' + interface(FPCOV / 'vorbis.pas')
+    sig = {m.group(2): (m.group(1), ' '.join((m.group(3) or '').split()), (m.group(4) or '').replace(' ', ''))
+           for m in ROUTINE.finditer(text)}
+    decl = ROUTINE.sub('', text)
+    # drop uses clauses, library-name consts and the remaining directives / Pascal-only routine headers
+    decl = re.sub(r'^\s*uses\b[^;]*;', '', decl, flags=re.M | re.I)
+    decl = re.sub(r'\{\$[^}]*\}', '', decl)
+    decl = re.sub(r'^\s*(ogglib|vorbislib|vorbisfilelib|vorbisenclib)\s*=\s*[^;]*;', '', decl, flags=re.M)
+    decl = re.sub(r'^\s*(function|procedure)\s+\w+\s*(\((?:[^()]|\([^)]*\))*\))?\s*(:\s*\w+)?\s*;(\s*(inline|cdecl|overload);)*',
+                  '', decl, flags=re.M)
+    lines = [l.rstrip() for l in decl.splitlines() if l.strip()]
+    # remove a 'const' keyword left without declarations
+    out_lines = []
+    for i, l in enumerate(lines):
+        if l.strip().lower() in ('const', 'type', 'var') and (i + 1 == len(lines) or
+                                                              lines[i + 1].strip().lower() in ('const', 'type', 'var')):
+            continue
+        out_lines.append(l)
+    decl = '\n'.join(out_lines)
+    rec = REC.read_text(encoding='latin-1')
+    entries = []
+    for name, va, size, mod, unload, loaded, flag, default, dll in LOADERS:
+        body = rec[rec.index(f'function {name}(FileName: AnsiString): Boolean;\nbegin'):]
+        body = body[:body.index('\nend;')]
+        names = re.findall(r"Entry_(\w+)\s*:=\s*Windows\.GetProcAddress\(\w+,\s*'(\w+)'\)", body)
+        cells = stores(va, size)
+        mcell = 0x008F6F64 + 4 * [x[0] for x in LOADERS].index(name)   # module cell (stored through esi)
+        if len(cells) == len(names) + 1:
+            assert cells[0] == mcell
+            cells = cells[1:]
+        assert len(cells) == len(names), (name, len(cells), len(names))
+        entries.append((name, va, mod, mcell, unload, loaded, flag, default, dll,
+                        [(n, c) for (n, _), c in zip(names, cells)]))
+    L = []
+    w = L.append
+    w('unit OggVorbis;')
+    w('{$I oc3.inc}')
+    w('{$PACKRECORDS C}')
+    w('{$PACKENUM 4}')
+    w('')
+    w('{ The game\'s dynamically loaded Ogg / Vorbis / VCEdit / VorbisEnc / VorbisFile headers (native unnamed unit')
+    w('  _Unit173, 0x0056F548..0x0057099C). Generated by tools/port/gen_oggvorbis.py; do not edit by hand. C structures')
+    w('  use the C layout of the DLLs. Each entry point names its native data cell. }')
+    w('')
+    w('interface')
+    w('')
+    w('uses Windows, Classes, ctypes;')
+    w('')
+    w(decl)
+    w('')
+    w('var')
+    for name, va, mod, mcell, unload, loaded, flag, default, dll, ents in entries:
+        w(f'  {mod}: HMODULE;  {{ 0x{mcell:08X} }}')
+    for name, va, mod, mcell, unload, loaded, flag, default, dll, ents in entries:
+        w(f'  Use{name[4:]}: Boolean = {default};  {{ 0x{flag:08X}: load {dll} }}')
+    w('')
+    seen = set()
+    for name, va, mod, mcell, unload, loaded, flag, default, dll, ents in entries:
+        w(f'  {{ {dll} }}')
+        for n, c in ents:
+            if n in seen:
+                continue
+            seen.add(n)
+            if n in sig:
+                k, p, r = sig[n]
+                w(f'  {n}: {k}{p}{r}; cdecl;  {{ 0x{c:08X} }}')
+            else:
+                w(f'  {n}: Pointer;  {{ 0x{c:08X} }}')
+    w('')
+    for name, va, mod, mcell, unload, loaded, flag, default, dll, ents in entries:
+        w(f'function {name}(FileName: AnsiString): Boolean;  {{ 0x{va:08X} }}')
+        w(f'procedure Unload{name[4:]};  {{ 0x{unload:08X} }}')
+        w(f'function {name[4:]}Loaded: Boolean;  {{ 0x{loaded:08X} }}')
+    w('function LoadOggVorbis: Boolean;      { 0x005706AC }')
+    w('procedure UnloadOggVorbis;            { 0x00570790 }')
+    w('function OggVorbisLoaded: Boolean;    { 0x005707AC }')
+    w('')
+    w('{ ov_callbacks on a TStream (datasource), 0x0057080C..0x0057091C. }')
+    w('function StreamReadFunc(ptr: pointer; size, nmemb: csize_t; datasource: pointer): csize_t; cdecl;')
+    w('function StreamSeekFunc(datasource: pointer; offset: ogg_int64_t; whence: cint): cint; cdecl;')
+    w('function StreamCloseFunc(datasource: pointer): cint; cdecl;')
+    w('function StreamTellFunc(datasource: pointer): clong; cdecl;')
+    w('')
+    w('implementation')
+    w('')
+    for name, va, mod, mcell, unload, loaded, flag, default, dll, ents in entries:
+        w(f'function {name}(FileName: AnsiString): Boolean;')
+        w('begin')
+        w('  Result := False;')
+        w(f'  if {mod} <> 0 then')
+        w(f'    Windows.FreeLibrary({mod});')
+        w(f'  {mod} := Windows.LoadLibraryA(PAnsiChar(FileName));')
+        w(f'  if {mod} <> 0 then')
+        w('  begin')
+        for n, c in ents:
+            tgt = f'Pointer({n})' if n not in sig else f'@{n}'
+            if n not in sig:
+                w(f"    {n} := Windows.GetProcAddress({mod}, '{n}');")
+            else:
+                w(f"    {tgt} := Windows.GetProcAddress({mod}, '{n}');")
+        w('    Result := True;')
+        w('  end;')
+        w('end;')
+        w('')
+        w(f'procedure Unload{name[4:]};')
+        w('begin')
+        w(f'  if {mod} <> 0 then')
+        w('  begin')
+        w(f'    FreeLibrary({mod});')
+        w(f'    {mod} := 0;')
+        w('  end;')
+        w('end;')
+        w('')
+        w(f'function {name[4:]}Loaded: Boolean;')
+        w('begin')
+        w(f'  Result := {mod} <> 0;')
+        w('end;')
+        w('')
+    w('''function LoadOggVorbis: Boolean;
+begin
+  Result := (not UseOgg or LoadOgg('ogg.dll'))
+    and (not UseVorbis or LoadVorbis('vorbis.dll'))
+    and (not UseVCEdit or LoadVCEdit('vcedit.dll'))
+    and (not UseVorbisEnc or LoadVorbisEnc('vorbisenc.dll'))
+    and (not UseVorbisFile or LoadVorbisFile('vorbisfile.dll'));
+end;
+
+procedure UnloadOggVorbis;
+begin
+  UnloadOgg;
+  UnloadVorbis;
+  UnloadVCEdit;
+  UnloadVorbisEnc;
+  UnloadVorbisFile;
+end;
+
+function OggVorbisLoaded: Boolean;
+begin
+  Result := ((not UseOgg) or OggLoaded) and ((not UseVorbis) or VorbisLoaded) and
+    ((not UseVCEdit) or VCEditLoaded) and ((not UseVorbisEnc) or VorbisEncLoaded) and
+    ((not UseVorbisFile) or VorbisFileLoaded);
+end;
+
+function StreamReadFunc(ptr: pointer; size, nmemb: csize_t; datasource: pointer): csize_t; cdecl;
+begin
+  if (size = 0) or (nmemb = 0) then
+    Result := 0
+  else
+    try
+      Result := csize_t(TStream(datasource).Read(ptr^, size * nmemb)) div size;
+    except
+      Result := 0;
+    end;
+end;
+
+function StreamSeekFunc(datasource: pointer; offset: ogg_int64_t; whence: cint): cint; cdecl;
+begin
+  try
+    case whence of
+      1: TStream(datasource).Seek(offset, soCurrent);
+      2: TStream(datasource).Seek(offset, soEnd);
+      0: TStream(datasource).Seek(offset, soBeginning);
+    end;
+    Result := 0;
+  except
+    Result := -1;
+  end;
+end;
+
+function StreamCloseFunc(datasource: pointer): cint; cdecl;
+begin
+  try
+    Result := 0;
+  except
+    Result := -1;
+  end;
+end;
+
+function StreamTellFunc(datasource: pointer): clong; cdecl;
+begin
+  try
+    Result := clong(TStream(datasource).Position);
+  except
+    Result := -1;
+  end;
+end;
+
+end.''')
+    OUT.write_text('\n'.join(L) + '\n', encoding='utf-8')
+    print('loaders', len(entries), 'entries', sum(len(e[-1]) for e in entries),
+          'typed', sum(1 for e in entries for n, _ in e[-1] if n in sig))
+
+
+if __name__ == '__main__':
+    main()

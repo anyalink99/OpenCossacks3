@@ -1,4 +1,5 @@
 unit XGuiScroll;
+{$I oc3.inc}
 
 { Classes of the native unit XGuiScroll declared by the twenty-sixth class witness route (class-metadata-witness-26, META19).
   The scroll bars of the native unit XGuiScroll (RTTI unit name). Every own field is evidenced by installed game code

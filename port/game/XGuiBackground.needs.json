@@ -1,0 +1,147 @@
+[
+ {
+  "unit": "OSWMisc",
+  "decl": "constructor TOSWUpdateAbleObject.Create(AOwner: TPersistent); virtual;",
+  "why": "VMT slot $C introduced by TOSWUpdateAbleObject (0x890780); TOSWMaterial.Create(nil) in 0x5F6FEC"
+ },
+ {
+  "unit": "OSWScene",
+  "decl": "procedure TOSWBaseSceneObject.Sub_004C99F0; virtual;",
+  "why": "VMT slot $88 introduced by TOSWBaseSceneObject (0x4C99F0); called by Assign/load (update bracket begin)"
+ },
+ {
+  "unit": "OSWScene",
+  "decl": "procedure TOSWBaseSceneObject.Sub_004C99F4; virtual;",
+  "why": "VMT slot $8C introduced by TOSWBaseSceneObject (0x4C99F4); update bracket end"
+ },
+ {
+  "unit": "OSWGui",
+  "decl": "procedure TOSWBaseGui.Sub_00869254(var rci: TRenderContextInfo); virtual;",
+  "why": "VMT slot $C8 (render), overridden by TXGuiBackground (0x5F7D54)"
+ },
+ {
+  "unit": "OSWGui",
+  "decl": "procedure TOSWBaseGui.Sub_008688B8(Stream: TStream); virtual;",
+  "why": "VMT slot $CC (load from stream), overridden (0x5F74F8)"
+ },
+ {
+  "unit": "OSWGui",
+  "decl": "procedure TOSWBaseGui.Sub_00868D54(Stream: TStream); virtual;",
+  "why": "VMT slot $D0 (save to stream), overridden (0x5F7548)"
+ },
+ {
+  "unit": "OSWGui",
+  "decl": "procedure TOSWBaseGui.Sub_008689D0(Data: TOSWParserStruct; Reset: Boolean); virtual;",
+  "why": "VMT slot $D4 (load from parser struct), overridden (0x5F7584)"
+ },
+ {
+  "unit": "OSWGui",
+  "decl": "procedure TOSWBaseGui.Sub_00868E68(Data: TOSWParserStruct); virtual;",
+  "why": "VMT slot $D8 (save to parser struct), overridden (0x5F78D8)"
+ },
+ {
+  "unit": "OSWGui",
+  "decl": "procedure TOSWBaseGui.Sub_00869ACC; virtual;",
+  "why": "VMT slot $E4, overridden (0x5F7B20)"
+ },
+ {
+  "unit": "OSWGui",
+  "decl": "procedure Sub_00867F3C(AClass: TClass);",
+  "why": "GUI class registration called by the XGuiBackground initialization (0x5F84A4)"
+ },
+ {
+  "unit": "OSWGui",
+  "decl": "TOSWBaseGui fields FWidth, FHeight, FAbsoluteBlend, FUseColor, FColor must be visible to descendants (protected)",
+  "why": "read by the render routines 0x5F7D54 / 0x5F81FC"
+ },
+ {
+  "unit": "OSWTexture",
+  "decl": "function TOSWMaterial.Sub_004EFD50: TOSWTexture;",
+  "why": "texture of the material or of its library material"
+ },
+ {
+  "unit": "OSWTexture",
+  "decl": "function TOSWMaterial.Sub_004EFD68: Integer;",
+  "why": "texture width (scaled for library materials)"
+ },
+ {
+  "unit": "OSWTexture",
+  "decl": "function TOSWMaterial.Sub_004EFDA4: Integer;",
+  "why": "texture height"
+ },
+ {
+  "unit": "OSWTexture",
+  "decl": "procedure TOSWMaterial.Sub_004EF810(var rci: TRenderContextInfo);",
+  "why": "apply the material"
+ },
+ {
+  "unit": "OSWTexture",
+  "decl": "procedure TOSWMaterial.Sub_004EFAFC(var rci: TRenderContextInfo);",
+  "why": "unapply the material (the game may return Boolean; result unused)"
+ },
+ {
+  "unit": "OSWTexture",
+  "decl": "procedure TOSWTexture.Sub_004ED14C; virtual;",
+  "why": "VMT slot $14 introduced by TOSWTexture, called by 0x5F7B20"
+ },
+ {
+  "unit": "OSWTexture",
+  "decl": "property TOSWColor.Color: TVector (public, reads FColor)",
+  "why": "material diffuse colour read by 0x5F81FC"
+ },
+ {
+  "unit": "OSWTexture",
+  "decl": "property TOSWLibMaterial.Material: TOSWMaterial (reads FMaterial)",
+  "why": "used by 0x5F7B20 / 0x5F81FC"
+ },
+ {
+  "unit": "OSWSerializer",
+  "decl": "type TOSWParserStruct = class",
+  "why": "parser structure used by the GUI load/save slots"
+ },
+ {
+  "unit": "OSWSerializer",
+  "decl": "function TOSWParserStruct.Sub_00896A8C(const Name: AnsiString; Default: Integer): Integer;",
+  "why": "read integer by name"
+ },
+ {
+  "unit": "OSWSerializer",
+  "decl": "function TOSWParserStruct.Sub_00896BAC(const Name, Default: AnsiString): AnsiString;",
+  "why": "read string by name"
+ },
+ {
+  "unit": "OSWSerializer",
+  "decl": "procedure TOSWParserStruct.Sub_008970B0(const Name: AnsiString; Value: Integer);",
+  "why": "write integer by name"
+ },
+ {
+  "unit": "OSWSerializer",
+  "decl": "procedure TOSWParserStruct.Sub_008971C4(const Name, Value: AnsiString);",
+  "why": "write string by name"
+ },
+ {
+  "unit": "OSWState",
+  "decl": "type TOSWStateCache = class",
+  "why": "the GL state cache (VMT 0x88ED88), TRenderContextInfo.GLStates"
+ },
+ {
+  "unit": "OSWState",
+  "decl": "procedure TOSWStateCache.Sub_0088F0F0(State: Byte);",
+  "why": "state switch called with 2 and 0 by 0x5F81FC"
+ },
+ {
+  "unit": "OSWState",
+  "decl": "procedure TOSWStateCache.Sub_0088FB78(A, B: Byte);",
+  "why": "called with (6, 7) by 0x5F81FC (blend function)"
+ },
+ {
+  "unit": "OSWState",
+  "decl": "procedure TOSWStateCache.Sub_0088FC8C(A, B: Cardinal);",
+  "why": "called with ($408, $1602) by 0x5F81FC"
+ },
+ {
+  "unit": "(owner of initialized global 0x8F4BD4)",
+  "decl": "var G008F4BD4: Single;",
+  "why": "global compared in 0x5F81FC (1 - G008F4BD4 > AbsoluteBlend)"
+ }
+]

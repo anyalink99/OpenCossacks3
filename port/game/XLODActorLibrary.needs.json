@@ -1,0 +1,212 @@
+[
+ {
+  "unit": "OSWSerializer",
+  "decl": "TOSWParserStruct = class(TObject);",
+  "why": "unit OSWSerializer (IDR _Unit93), parser struct VMT 0x894E08"
+ },
+ {
+  "unit": "OSWSerializer",
+  "decl": "TOSWParserEx = class(TObject);",
+  "why": "parser, VMT 0x894EB4 (class ref 0x894E68)"
+ },
+ {
+  "unit": "OSWSerializer",
+  "decl": "TOSWParserStruct: FName: AnsiString;",
+  "why": "field +14: the struct name ('*' for child control entries)"
+ },
+ {
+  "unit": "OSWSerializer",
+  "decl": "TOSWParserStruct: function Sub_008959B0: Integer;",
+  "why": "number of sub structs"
+ },
+ {
+  "unit": "OSWSerializer",
+  "decl": "TOSWParserStruct: function Sub_00895D5C(Index: Integer): TOSWParserStruct;",
+  "why": "sub struct by index"
+ },
+ {
+  "unit": "OSWSerializer",
+  "decl": "TOSWParserEx: constructor Create;",
+  "why": "0x8986C0"
+ },
+ {
+  "unit": "OSWSerializer",
+  "decl": "TOSWParserEx: function Sub_008990A4(Index: Integer): TOSWParserStruct;",
+  "why": "root struct by index"
+ },
+ {
+  "unit": "OSWSerializer",
+  "decl": "TOSWParserStruct: FValue: AnsiString;",
+  "why": "field +10: the struct value (read by XLODActorLibrary 0x5684BC)"
+ },
+ {
+  "unit": "OSWSerializer",
+  "decl": "TOSWParserStruct: function Sub_00895F6C(var Value: AnsiString; const Name: AnsiString): Boolean;",
+  "why": "GetValue: value of the named entry, False when absent"
+ },
+ {
+  "unit": "OSWSerializer",
+  "decl": "TOSWParserStruct: function Sub_008967B4(const Name: AnsiString; Default: Boolean): Boolean;",
+  "why": "ReadBoolean"
+ },
+ {
+  "unit": "OSWSerializer",
+  "decl": "TOSWParserStruct: function Sub_00896A8C(const Name: AnsiString; Default: Integer): Integer;",
+  "why": "ReadInteger"
+ },
+ {
+  "unit": "OSWSerializer",
+  "decl": "TOSWParserEx: function Sub_0089909C: Integer;",
+  "why": "number of root structs"
+ },
+ {
+  "unit": "OSWSerializer",
+  "decl": "TOSWParserEx: function Sub_0089917C(Stream: TStream): Boolean;",
+  "why": "LoadOSW: parse a stream"
+ },
+ {
+  "unit": "OSWMisc",
+  "decl": "TOSWCadenceAbleComponent: procedure Sub_00890850(const ProgressTime: TProgressTimes); virtual;",
+  "why": "slot 12 (progress)"
+ },
+ {
+  "unit": "OSWScene",
+  "decl": "TOSWBaseSceneObject: procedure Sub_004C9E8C(AChild: TOSWBaseSceneObject); virtual;",
+  "why": "slot 29 (add child)"
+ },
+ {
+  "unit": "OSWScene",
+  "decl": "TOSWBaseSceneObject: procedure Sub_004CB90C(NewParent: TOSWBaseSceneObject); virtual;",
+  "why": "slot 33 (move to parent)"
+ },
+ {
+  "unit": "OSWScene",
+  "decl": "TOSWBaseSceneObject: procedure Sub_004C9A0C(var rci: TRenderContextInfo); virtual;",
+  "why": "slot 36 (build list, empty)"
+ },
+ {
+  "unit": "OSWScene",
+  "decl": "TOSWBaseSceneObject: procedure Sub_004CBF58(var rci: TRenderContextInfo; ARenderSelf, ARenderChildren: Boolean); virtual;",
+  "why": "slot 38 (DoRender)"
+ },
+ {
+  "unit": "OSWScene",
+  "decl": "TOSWBaseSceneObject: procedure Sub_004CBFB4(FirstChildIndex, LastChildIndex: Integer; var rci: TRenderContextInfo); virtual;",
+  "why": "slot 39 (render children)"
+ },
+ {
+  "unit": "OSWApplicationFileIO",
+  "decl": "function Sub_004C3618(const FileName: AnsiString): Boolean;",
+  "why": "file exists (archive or disk)"
+ },
+ {
+  "unit": "OSWApplicationFileIO",
+  "decl": "function Sub_004C32FC(const FileName: AnsiString; Mode: Word; B: Boolean): TStream;",
+  "why": "create a file stream"
+ },
+ {
+  "unit": "XMaterialLibraryInterface",
+  "decl": "TXMaterialLibraryInterfaceItem = class(TCollectionItem);",
+  "why": "VMT 0x8704C4 (published MaterialLibraryInterfaceName, MaterialLibraryInterfaceFileName, MaterialLibraryInterface, MaterialLibraryInterfaceLoaded)"
+ },
+ {
+  "unit": "XMaterialLibraryInterface",
+  "decl": "TXMaterialLibraryInterfaceItem: FDummyLoaded: Boolean;",
+  "why": "stub"
+ },
+ {
+  "unit": "XMaterialLibraryInterface",
+  "decl": "TXMaterialLibraryInterfaceItem: FMaterialLibraryInterface: TXMaterialLibraryInterface;",
+  "why": "field +14"
+ },
+ {
+  "unit": "XMaterialLibraryInterface",
+  "decl": "TXMaterialLibraryInterfaceItem: property MaterialLibraryInterface: TXMaterialLibraryInterface read FMaterialLibraryInterface;",
+  "why": "published (setter 0x871310)"
+ },
+ {
+  "unit": "XMaterialLibraryInterface",
+  "decl": "TXMaterialLibraryInterfaceItem: property MaterialLibraryInterfaceLoaded: Boolean read FDummyLoaded write FDummyLoaded;",
+  "why": "published (getter 0x871334, setter 0x87131C)"
+ },
+ {
+  "unit": "XMaterialLibraryInterface",
+  "decl": "TXMaterialLibraryInterfaceCollection: function Sub_008714F4(const Name: AnsiString): TXMaterialLibraryInterfaceItem;",
+  "why": "item by MaterialLibraryInterfaceName (SameText)"
+ },
+ {
+  "unit": "XMeshObjectsLibrary",
+  "decl": "TXMeshObjectsLibrary = class(TObject);",
+  "why": "unit XMeshObjectsLibrary, VMT 0x55B5B4 (InstanceSize 0x10), Create 0x55B760"
+ },
+ {
+  "unit": "XMeshObjectsLibrary",
+  "decl": "TXMeshObjectsLibrary: constructor Create;",
+  "why": "0x55B760"
+ },
+ {
+  "unit": "XLODActor",
+  "decl": "TXLODActor = class(TOSWBaseMesh);",
+  "why": "unit XLODActor, VMT 0x560418 (InstanceSize 0x1E0); parent XBaseActor.TXBaseActor (stubbed here with TOSWBaseMesh); XLODActor must not use XLODActorLibrary in its interface"
+ },
+ {
+  "unit": "XLODActor",
+  "decl": "TXLODActor: FLibActorName: String;",
+  "why": "stub for published LibActorName (field +174)"
+ },
+ {
+  "unit": "XLODActor",
+  "decl": "TXLODActor: FMeshObjectsLibrary: TXMeshObjectsLibrary;",
+  "why": "stub for published MeshObjectsLibrary (field +17C)"
+ },
+ {
+  "unit": "XLODActor",
+  "decl": "TXLODActor: FLODLevel: Integer;",
+  "why": "field +1B8: the LOD level index (file key 'AAGroup'), read by XLODActorLibrary"
+ },
+ {
+  "unit": "XLODActor",
+  "decl": "TXLODActor: FLODLinks: TPersistentObjectList;",
+  "why": "field +1BC: the actors of the other LOD levels (set by XLODActorLibrary 0x5684E4 through Put/SetCount)"
+ },
+ {
+  "unit": "XLODActor",
+  "decl": "TXLODActor: FLibItem: TObject;",
+  "why": "field +1C0: the owning TXLODActorLibItem (set by its constructor 0x567BC0)"
+ },
+ {
+  "unit": "XLODActor",
+  "decl": "TXLODActor: property LibActorName: String read FLibActorName write FLibActorName;",
+  "why": "published"
+ },
+ {
+  "unit": "XLODActor",
+  "decl": "TXLODActor: property MeshObjectsLibrary: TXMeshObjectsLibrary read FMeshObjectsLibrary write FMeshObjectsLibrary;",
+  "why": "published"
+ },
+ {
+  "unit": "XLODActor",
+  "decl": "TXLODActor: procedure Sub_00565624;",
+  "why": "unload the LOD actors"
+ },
+ {
+  "unit": "XLODActor",
+  "decl": "TXLODActor: procedure Sub_005673D0;",
+  "why": "called for each library actor by TXLODActorLibrary 0x5682EC"
+ },
+ {
+  "unit": "OSWVectorFileObjects",
+  "decl": "TOSWBaseMesh: procedure Sub_00509408(const FileName: String); virtual;",
+  "why": "slot 51 (load from file)"
+ },
+ {
+  "unit": "OSWPersistentClasses",
+  "decl": "TPersistentObjectList: procedure Sub_0089E030(Index: Integer; Item: TObject);",
+  "why": "Put"
+ },
+ {
+  "unit": "OSWPersistentClasses",
+  "decl": "TPersistentObjectList: procedure Sub_0089E0F0(Value: Integer);",
+  "why": "SetCount"
+ }
+]

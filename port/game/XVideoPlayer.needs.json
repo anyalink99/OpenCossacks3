@@ -1,0 +1,47 @@
+[
+ {
+  "unit": "OSWSerializer",
+  "decl": "TOSWParserStruct = class(TObject);",
+  "why": "unit OSWSerializer (IDR _Unit93), parser struct VMT 0x894E08"
+ },
+ {
+  "unit": "OSWSerializer",
+  "decl": "TOSWParserEx = class(TObject);",
+  "why": "parser, VMT 0x894EB4 (class ref 0x894E68)"
+ },
+ {
+  "unit": "OSWSerializer",
+  "decl": "TOSWParserStruct: function Sub_00896BAC(const Name, Default: AnsiString): AnsiString;",
+  "why": "read value by name"
+ },
+ {
+  "unit": "OSWSerializer",
+  "decl": "TOSWParserEx: constructor Create;",
+  "why": "0x8986C0"
+ },
+ {
+  "unit": "OSWSerializer",
+  "decl": "TOSWParserEx: function Sub_008990CC(const FileName: AnsiString): Boolean;",
+  "why": "load file"
+ },
+ {
+  "unit": "OSWSerializer",
+  "decl": "TOSWParserEx: function Sub_008990A4(Index: Integer): TOSWParserStruct;",
+  "why": "root struct by index"
+ },
+ {
+  "unit": "OSWSerializer",
+  "decl": "TOSWParserStruct: function Sub_008967B4(const Name: AnsiString; Default: Boolean): Boolean;",
+  "why": "ReadBoolean"
+ },
+ {
+  "unit": "OSWSerializer",
+  "decl": "TOSWParserEx: function Sub_0089909C: Integer;",
+  "why": "number of root structs"
+ },
+ {
+  "unit": "OSWMisc",
+  "decl": "TOSWCadenceAbleComponent: procedure Sub_00890850(const ProgressTime: TProgressTimes); virtual;",
+  "why": "slot 12 (progress)"
+ }
+]

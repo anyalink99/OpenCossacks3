@@ -1,0 +1,162 @@
+[
+ {
+  "unit": "OSWSerializer",
+  "decl": "type TOSWParserStruct = class (node)",
+  "why": "XML nodes of the pattern / lens flare files"
+ },
+ {
+  "unit": "OSWSerializer",
+  "decl": "function TOSWParserStruct.Sub_008959F8(const Name: AnsiString): TOSWParserStruct;",
+  "why": "child node by name"
+ },
+ {
+  "unit": "OSWSerializer",
+  "decl": "function TOSWParserStruct.Sub_008959B0: Integer;",
+  "why": "child count"
+ },
+ {
+  "unit": "OSWSerializer",
+  "decl": "function TOSWParserStruct.Sub_00895D5C(Index: Integer): TOSWParserStruct;",
+  "why": "child by index"
+ },
+ {
+  "unit": "OSWSerializer",
+  "decl": "function TOSWParserStruct.Sub_00896BAC(const Name, Default: AnsiString): AnsiString;",
+  "why": "read string"
+ },
+ {
+  "unit": "OSWSerializer",
+  "decl": "function TOSWParserStruct.Sub_00896A8C(const Name: AnsiString; Default: Integer): Integer;",
+  "why": "read integer"
+ },
+ {
+  "unit": "OSWSerializer",
+  "decl": "function TOSWParserStruct.Sub_00896B1C(const Name: AnsiString; Default: Single): Single;",
+  "why": "read single"
+ },
+ {
+  "unit": "OSWSerializer",
+  "decl": "function TOSWParserStruct.Sub_008967B4(const Name: AnsiString; Default: Boolean): Boolean;",
+  "why": "read boolean"
+ },
+ {
+  "unit": "OSWSerializer",
+  "decl": "function TOSWParserStruct.Sub_00896CD4(const Name: AnsiString; const Default: TVector; Count: Integer): TVector;",
+  "why": "read vector (ecx = @Default, Count and result on stack)"
+ },
+ {
+  "unit": "OSWSerializer",
+  "decl": "function TOSWParserStruct.Sub_008974F4(const Name: AnsiString; const Default: TAffineVector; Count: Integer): TAffineVector;",
+  "why": "read affine vector"
+ },
+ {
+  "unit": "OSWSerializer",
+  "decl": "function Sub_00895358(const Names: array of AnsiString; const S: AnsiString; Default: Integer): Integer;",
+  "why": "enum index of a name (light style)"
+ },
+ {
+  "unit": "OSWSerializer",
+  "decl": "constructor TOSWParserEx.Create; procedure TOSWParserEx.Sub_0089917C(Stream: TStream); function TOSWParserEx.Sub_0089909C: Integer; function TOSWParserEx.Sub_008990A4(Index: Integer): TOSWParserStruct;",
+  "why": "parser document: load stream, root count, root by index"
+ },
+ {
+  "unit": "OSWApplicationFileIO",
+  "decl": "function Sub_004C3618(const FileName: AnsiString): Boolean;",
+  "why": "file stream exists"
+ },
+ {
+  "unit": "OSWApplicationFileIO",
+  "decl": "function Sub_004C32FC(const FileName: AnsiString; Mode: Word; B: Boolean): TStream;",
+  "why": "create file stream"
+ },
+ {
+  "unit": "OSWPersistentClasses",
+  "decl": "TPersistentObjectList: function Add(Item: TObject): Integer; function Get(Index: Integer): TObject; procedure Clean; property Count: Integer read FCount;",
+  "why": "0x89DD90 Add, 0x89DF30 Get, slot 19 0x89E1A0 Clean, FCount"
+ },
+ {
+  "unit": "OSWMisc",
+  "decl": "TOSWCoordinates: property AsVector: TVector read FCoords; procedure Sub_00890CD0(const V: TVector); procedure Sub_00890D00(const V: TAffineVector); function Sub_00890D28: TAffineVector;",
+  "why": "set/get coordinates"
+ },
+ {
+  "unit": "OSWTexture",
+  "decl": "TOSWColor: property Color: TVector read FColor; procedure Sub_004E9A90(const V: TVector);",
+  "why": "colour set (0x4E9A90)"
+ },
+ {
+  "unit": "OSWTexture",
+  "decl": "function TOSWTexture.Sub_004ED970(Node: TOSWParserStruct): Boolean;",
+  "why": "read texture definition node"
+ },
+ {
+  "unit": "OSWTexture",
+  "decl": "TOSWMaterial: property MaterialLibrary (FMaterialLibrary, public); function TOSWMaterialLibrary.Sub_004F20B4(const Name: AnsiString): TOSWLibMaterial;",
+  "why": "LibMaterialByName"
+ },
+ {
+  "unit": "OSWTexture",
+  "decl": "colour globals clrActiveBorder (0x8F57CC), clrHighlightText (0x8F580C), global 0x8F598C",
+  "why": "XLightPatterns uses local constants with their initial values until declared"
+ },
+ {
+  "unit": "OSWLensFlare",
+  "decl": "TOSWLensFlare published Size, Seed, Squeeze, NumStreaks, StreakWidth, StreakAngle, NumSecs, Resolution, AutoZTest, FlareIsNotOccluded, Elements, Dynamic, Visible, GlowGradient..SecondariesGradient; TOSWTextureLensFlare Size, Seed, NumSecs, AutoZTest, Visible, Img*, *Scale*, *Mul*, OffsetX/Y, InterpTime",
+  "why": "RTTI properties"
+ },
+ {
+  "unit": "OSWLensFlare",
+  "decl": "function TOSWFlareGradient.Sub_00580284(Node: TOSWParserStruct): Boolean;",
+  "why": "gradient from node (port uses TReferParser; parser returns TOSWParserStruct nodes)"
+ },
+ {
+  "unit": "XProject",
+  "decl": "TXProject: property Environment: TXEnvironment (GetEnvironment 0x710228); property RenderTree: TXRenderTree (0x7101F0); property DateTimeManager: TXDateTimeManager (0x710218)",
+  "why": "published RTTI"
+ },
+ {
+  "unit": "XEnvironment",
+  "decl": "TXEnvironment: published DateTimeManager, ColorTableInterface, SkyDome, Air, CloudsBlock, LightSourceManager, LensFlareFileName; procedure Sub_0059DE7C(LensFlareData: TXLensFlareData); procedure Sub_0059EA68(const FileName: String); procedure Sub_0059DEBC(Value: Boolean);",
+  "why": "apply lens flare data / file, blend change notification"
+ },
+ {
+  "unit": "XRenderer",
+  "decl": "TXRenderTree: property PHDR: TXPHDR (F148)",
+  "why": "published RTTI"
+ },
+ {
+  "unit": "XPHDR",
+  "decl": "TXPHDR: property Presets: TXPHDRCollection (F68); TXPHDRCollection: property CurrentHDRIndex: Integer write SetCurrentHDRIndex (0x5D61B0)",
+  "why": ""
+ },
+ {
+  "unit": "XColorTable",
+  "decl": "TXColorTableInterface: property CurrTableInd: Integer write SetCurrTableInd (0x5883E4)",
+  "why": ""
+ },
+ {
+  "unit": "XSkyDome",
+  "decl": "TXSkyDome = class(TOSWCameraInvariantObject) with published Visible, Active, UpSkyDomeBand, DownSkyDomeBand, Stars, ScaleFactor, BlendLibMaterial, BlendAlpha, BlendMode, FocalLength, SceneScaleX, SceneScaleY",
+  "why": "RTTI"
+ },
+ {
+  "unit": "XSkyDome",
+  "decl": "TXSkyDomeBand public properties StartAngle (SetStartAngle 0x58CBB8), StopAngle (0x58CBF8), StartColor, StopColor, Slices (0x58CC38), Stacks (0x58CC4C), StartAngleUV, StopAngleUV (field write)",
+  "why": ""
+ },
+ {
+  "unit": "XDateTimeManager",
+  "decl": "TXDateTimeManager: properties Year, Month, Day, Hour, Minute, Second: Word (GetYear 0x872EBC.. / SetYear 0x872F04..); property Enabled: Boolean (F1C); function GetCurrentIntervalFactor: Single (0x872DBC)",
+  "why": ""
+ },
+ {
+  "unit": "XAir",
+  "decl": "TXAir public read properties Active (field write), Weather, WeatherTarget, WeatherIntervalTarget, WeatherRandom, WeatherRandomStart, WeatherRandomEnd, WindRandom, WindVector, WindVectorTarget, WindIntervalTarget; setters Sub_0058EAD0, Sub_0058EB00, Sub_0058EB90 (Integer), Sub_0058EBFC (Boolean), Sub_0058EC00, Sub_0058EC08 (Integer), Sub_0058ED04 (Boolean), Sub_0058EC10, Sub_0058EC20 (const TVector), Sub_0058EC94 (Integer)",
+  "why": "_Unit239 routines"
+ },
+ {
+  "unit": "XLightSourceManager",
+  "decl": "TXLightSourceManager: function Count: Integer (0x592BBC); function Sub_00592B50(Index: Integer): TOSWLightSource; procedure Sub_00592A34 (add); procedure Sub_00592B84 (clear); functions Sub_00592A6C, Sub_00592AA4, Sub_00592AE0, Sub_00592B18: TOSWLightSource (main/shadow/lens flare/moon light); properties MainIndex, ShadowIndex, LensFlareIndex, MoonIndex, Attached (field read/write)",
+  "why": "_Unit249"
+ }
+]

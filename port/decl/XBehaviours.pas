@@ -1,4 +1,5 @@
 unit XBehaviours;
+{$I oc3.inc}
 
 { Declarations of the native unit XBehaviours (RTTI unit name): behaviours whose own fields are evidenced by the
   game code (declarations.json: the instructions of installed routines that read or write each field with its

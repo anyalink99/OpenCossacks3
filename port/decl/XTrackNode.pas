@@ -1,4 +1,5 @@
 unit XTrackNode;
+{$I oc3.inc}
 
 { Classes of the native unit XTrackNode (RTTI unit name) declared by the class witness routes. }
 

@@ -1,0 +1,16 @@
+[
+ {"unit": "frmScriptFieldsList", "decl": "function Sub_0089FA2C: TFrmScriptFields;", "why": "field list form instance (created on first use), used by the editor key/mouse handlers"},
+ {"unit": "frmScriptFieldsList", "decl": "type TFieldSelectedEvent = procedure(S1, S2: AnsiString) of object;", "why": "type of the method pointer at TFrmScriptFields+$308"},
+ {"unit": "frmScriptFieldsList", "decl": "TFrmScriptFields.FField308: TFieldSelectedEvent (visible to other units)", "why": "callback set to TFormScriptEvaluate.Sub_008C9BDC by MemoCodeKeyDown (0x8C97D8)"},
+ {"unit": "frmScriptFieldsList", "decl": "procedure TFrmScriptFields.Sub_008A02BC(const S: AnsiString);", "why": "sets the filter text of the field list (0x8C97D8)"},
+ {"unit": "frmScriptFieldsList", "decl": "function TFrmScriptFields.Sub_008A041C(const S: AnsiString): AnsiString;", "why": "hint for an identifier (0x8C9878, 0x8C98F8)"},
+ {"unit": "XStateMachine", "decl": "constructor TXDWSState.Create; virtual;", "why": "VMT slot 0 (0x864914), ActionExecuteExecute"},
+ {"unit": "XStateMachine", "decl": "TXDWSState.FCode: TStringList (visible to other units)", "why": "ActionExecuteExecute sets the code text"},
+ {"unit": "XStateMachine", "decl": "procedure TXDWSState.Sub_00864A88(A: Integer);", "why": "called with 0 by ActionExecuteExecute"},
+ {"unit": "XStateMachine", "decl": "procedure TXDWSState.Sub_00864C6C; override;", "why": "VMT slot $20 (abstract in TXBaseState, TXDWSState body 0x864C6C); called by ActionExecuteExecute"},
+ {"unit": "XStateMachine", "decl": "procedure TXDWSState.Sub_00864AEC; override;", "why": "VMT slot $8 (abstract in TXBaseState, TXDWSState body 0x864AEC); called by ActionExecuteExecute"},
+ {"unit": "XDMScript", "decl": "function Sub_00705944: TObject;", "why": "ActionThreadExecute (0x8CA118) passes its result to Sub_0070AD00"},
+ {"unit": "XDMScript", "decl": "procedure Sub_0070AD00(A: TObject; const Code: AnsiString);", "why": "ActionThreadExecute (0x8CA118)"},
+ {"unit": "OSWApplicationFileIO", "decl": "function Sub_004C32FC(const FileName: AnsiString; Mode: Word; B: Boolean): TStream;", "why": "file stream factory used by ActionLoadFileExecute"},
+ {"unit": "(build)", "decl": "Lazarus SynEdit (components/synedit: SynEdit, SynEditTypes, SynHighlighterPas) on the unit search path", "why": "the code editor of the form"}
+]

@@ -1,0 +1,19 @@
+[
+ {"unit": "OSWPersistentClasses", "decl": "constructor TPersistentObjectList.Create;", "why": "0x89DD0C, node/root lists"},
+ {"unit": "OSWPersistentClasses", "decl": "function TPersistentObjectList.Sub_0089DD90(Item: Pointer): Integer;", "why": "Add (TStorageList.Add)"},
+ {"unit": "OSWPersistentClasses", "decl": "function TPersistentObjectList.Sub_0089DF30(Index: Integer): Pointer;", "why": "Get (TStorageList.Get)"},
+ {"unit": "OSWPersistentClasses", "decl": "function TPersistentObjectList.Sub_0089E038(Item: Pointer): Integer;", "why": "Remove (TStorageList.Remove)"},
+ {"unit": "OSWPersistentClasses", "decl": "procedure TPersistentObjectList.Clear; virtual;", "why": "VMT slot $48"},
+ {"unit": "OSWPersistentClasses", "decl": "procedure TPersistentObjectList.Clean; virtual;", "why": "VMT slot $4C (free items and clear), ClearReferences 0x89509C"},
+ {"unit": "OSWPersistentClasses", "decl": "property TPersistentObjectList.Count: Integer read FCount; property Capacity: Integer read FCapacity; property OwnsItems: Boolean read FOwnsItems write FOwnsItems;", "why": "fields +0C, +10, +18 used by the parser"},
+ {"unit": "OSWVectorLists", "decl": "procedure TIntegerList.Sub_004A96C4; function TIntegerList.Sub_004AA56C(V: Integer): Integer; function TIntegerList.Sub_004AA618(I: Integer): Integer; property Count: Integer (FCount)", "why": "Clear / Add / Get used by 0x8979F4 and 0x897CC8"},
+ {"unit": "OSWConversions", "decl": "TOSWDataConvertor_Base = class: class function Encode(const Input; out Text: AnsiString): Boolean; virtual; class function Decode(const Text: AnsiString; var Output): Boolean; virtual; TOSWConvertorClass = class of TOSWDataConvertor_Base; descendants TOSWDC_String/Integer/Word/LongWord/Single/Double/Boolean/Byte overriding both", "why": "VMT slot 0 = Encode, slot 1 = Decode (called through the class reference by 0x896024); direct calls 0x89BB80 (Integer.Decode), 0x89BD4C (Boolean.Encode), 0x89BED0 (Word.Encode), 0x89BF80 (LongWord.Encode) and the other Read*/Write* codecs"},
+ {"unit": "OSWUtils", "decl": "function Sub_0089A5D4(const Text: AnsiString; Default: Extended): Extended;", "why": "ReadReal"},
+ {"unit": "OSWUtils", "decl": "function Sub_0089AF80(const Text: AnsiString; C: AnsiChar): Boolean;", "why": "HasChar"},
+ {"unit": "OSWUtils", "decl": "function Sub_0089B208(const Text: AnsiString; var Base, Extra: AnsiString): Integer;", "why": "SplitIndex ('name[3]')"},
+ {"unit": "OSWRegExpr", "decl": "TRegExpr: constructor Create; property Expression: AnsiString (write = SetExpression 0x4AB9EC); function Exec(const S: AnsiString): Boolean (0x4AEBFC); property Match[I: Integer]: AnsiString (0x4ABB24); function ExecNext: Boolean (0x4AEDA0)", "why": "reference parsing 0x8951C4"},
+ {"unit": "OSWApplicationFileIO", "decl": "function Sub_004C3618(const Name: AnsiString): Boolean;", "why": "file exists (carrier FileExists)"},
+ {"unit": "OSWApplicationFileIO", "decl": "function Sub_004C32FC(const FileName: AnsiString; Mode: Word; B: Boolean): TStream;", "why": "open a stream ($40 read, $FFFF create)"},
+ {"unit": "OSWApplicationFileIO", "decl": "function Sub_004C322C(const Dir: AnsiString): Boolean;", "why": "force directories"},
+ {"unit": "debug", "decl": "procedure Sub_008CEC54(const Fmt: AnsiString; const Args: array of const; L: Integer);", "why": "formatted log line ('Parser load error: line %d')"}
+]

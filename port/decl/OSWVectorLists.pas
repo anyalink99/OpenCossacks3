@@ -1,4 +1,5 @@
 unit OSWVectorLists;
+{$I oc3.inc}
 
 { Classes of the native unit OSWVectorLists (RTTI unit name; the OSW fork of GLScene VectorLists) declared by the
   class witness routes. Field names follow GLScene VectorLists where the fork keeps the GLScene layout. Methods are

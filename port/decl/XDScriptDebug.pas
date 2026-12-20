@@ -1,4 +1,5 @@
 unit XDScriptDebug;
+{$I oc3.inc}
 
 { Classes of the native unit XDScriptDebug declared by the eighteenth class witness route (class-metadata-witness-18).
   Eighteenth route (class-metadata-witness-18): data classes whose fields only the installed code of their unit (or

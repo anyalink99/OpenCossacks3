@@ -1,0 +1,18 @@
+[
+ {"unit": "OSWScene", "decl": "procedure TOSWBaseSceneObject.Sub_004CBF58(var rci: TRenderContextInfo; renderSelf, renderChildren: Boolean); virtual;", "why": "VMT slot $98 (render; the XButton carrier calls it DoRender), overridden by TXGuiPageControlItem (0x5F6D60)"},
+ {"unit": "OSWScene", "decl": "function TOSWBaseSceneObject.Sub_004C9EE4(AChild: TClass): TOSWBaseSceneObject; virtual;", "why": "VMT slot $6C (add a new child of a class), used by 0x5F6A30"},
+ {"unit": "OSWScene", "decl": "function TOSWBaseSceneObject.Sub_004C9D90: Integer;", "why": "child count (carrier name GetCount)"},
+ {"unit": "OSWScene", "decl": "function TOSWBaseSceneObject.Sub_004C9D70(Index: Integer): TOSWBaseSceneObject;", "why": "child by index (carrier name Get)"},
+ {"unit": "OSWScene", "decl": "TOSWBaseSceneObject.FParent visible to descendants (protected)", "why": "read by 0x5F6AF0 / 0x5F6D94"},
+ {"unit": "OSWGui", "decl": "function TOSWBaseGui.Sub_00868580(A: Integer; B: Byte): Integer; virtual;", "why": "VMT slot $DC; the TXGuiPageControlItem override passes edx and cl on (0x5F6CDC)"},
+ {"unit": "OSWGui", "decl": "function TOSWBaseGui.Sub_00868674(A: Integer; B: Byte): Integer; virtual;", "why": "VMT slot $E0; override 0x5F6D00"},
+ {"unit": "OSWGui", "decl": "procedure TOSWBaseGui.Sub_008691C0(var rci: TRenderContextInfo); virtual;", "why": "VMT slot $B8, empty override 0x5F6DB8"},
+ {"unit": "OSWGui", "decl": "procedure TOSWImageGuiControl.Sub_0086C830(Value: TOSWMaterialLibrary); virtual;", "why": "VMT slot $168 (sets FMaterial.MaterialLibrary), overridden 0x5F6B98"},
+ {"unit": "OSWGui", "decl": "function TOSWImageGuiControl.Sub_0086C8C4: TOSWMaterialLibrary;", "why": "FMaterial.MaterialLibrary, used by 0x5F6A30"},
+ {"unit": "OSWGui", "decl": "procedure TOSWBaseGui.Sub_00869CD4;", "why": "moves the control to the end of its parent's children, used by 0x5F6B10"},
+ {"unit": "OSWGui", "decl": "TOSWBaseGuiControl.FGuiName visible to descendants (protected)", "why": "page name, 0x5F6A30 / 0x5F6BF0 / 0x5F6D60"},
+ {"unit": "OSWGui", "decl": "procedure Sub_00867F3C(AClass: TClass);", "why": "GUI class registration (initialization 0x5F6E10)"},
+ {"unit": "XButton", "decl": "procedure TXButton.Sub_0057E218(Value: Boolean); virtual;", "why": "VMT slot $170 introduced by TXButton (sets FEnable), overridden by TXGuiPageControlItem (0x5F6D24)"},
+ {"unit": "XButton", "decl": "TXButton.FEnable and TXButton.FOnButtonClick visible to descendants (protected)", "why": "0x5F6D24 reads FEnable; 0x5F6A30 sets FOnButtonClick"},
+ {"unit": "XButton", "decl": "constructor/destructor/Assign overrides of TXButton (Create(AOwner: TComponent) via TComponent slot $2C)", "why": "inherited calls of TXGuiPageControlItem"}
+]

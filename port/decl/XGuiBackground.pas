@@ -1,4 +1,5 @@
 unit XGuiBackground;
+{$I oc3.inc}
 
 { Classes of the native unit XGuiBackground declared by the twenty-sixth class witness route (class-metadata-witness-26, META19).
   The nine-part GUI background of the native unit XGuiBackground (RTTI unit name). Every own field is evidenced by

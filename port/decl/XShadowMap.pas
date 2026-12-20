@@ -1,4 +1,5 @@
 unit XShadowMap;
+{$I oc3.inc}
 
 { Wave 3 Batch 4 (Niotid): declared class layout for TXShadowMap; methods stay native except bound published accessors. }
 

@@ -1,4 +1,5 @@
 unit XTerrainBorders;
+{$I oc3.inc}
 
 { Batch 3 (Niotid): declared layout of TXTerrainBorders (RTTI unit XTerrainBorders); methods stay native. }
 

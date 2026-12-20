@@ -1,4 +1,5 @@
 unit XLanPublicServer;
+{$I oc3.inc}
 
 { Classes of the native unit XLanPublicServer declared by the class witness routes.
   TXLanPublicServer: the PACKAGEINFO unit XLanPublicServer of its name (segment _Unit206, no other unit evidence).

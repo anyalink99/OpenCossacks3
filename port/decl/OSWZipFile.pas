@@ -1,4 +1,5 @@
 unit OSWZipFile;
+{$I oc3.inc}
 
 { The game's copy of SciZipFile (IDR segment _Unit84; unit name OSWZipFile from the segment's TypeInfo records,
   Q-META12-1), declared by the sixteenth class witness route (class-metadata-witness-16) in place of the accepted

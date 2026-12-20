@@ -1,4 +1,5 @@
 unit XMapGenerator;
+{$I oc3.inc}
 
 { TXGlobalParams of the native unit XMapGenerator (unit name from its own class TypeInfo 0x71C198, owner decisions Q-META10-1 and
   Q-META11-1), declared by the fourteenth class witness route (class-metadata-witness-14): the global parameters of the random map generator. Every own

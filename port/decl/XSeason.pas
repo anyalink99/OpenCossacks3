@@ -1,4 +1,5 @@
 unit XSeason;
+{$I oc3.inc}
 
 { Classes of the native unit XSeason declared by the seventeenth class witness route (class-metadata-witness-17).
   Seventeenth route (class-metadata-witness-17): classes without RTTI in the game whose sibling builds of this

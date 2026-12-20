@@ -1,4 +1,5 @@
 unit OSWTextureCombiners;
+{$I oc3.inc}
 
 { Classes of the native unit OSWTextureCombiners declared by the twenty-fourth class witness route (class-metadata-witness-24, META17).
   The texture combiner exception of the native unit OSWTextureCombiners (IDR segment _Unit154; unit name by the owner

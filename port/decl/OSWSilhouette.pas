@@ -1,4 +1,5 @@
 unit OSWSilhouette;
+{$I oc3.inc}
 
 { Classes of the native unit OSWSilhouette declared by the twenty-fourth class witness route (class-metadata-witness-24, META17).
   The silhouette connectivity of the native unit OSWSilhouette (IDR segment _Unit103; unit name by the owner decision

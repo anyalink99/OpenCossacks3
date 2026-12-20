@@ -1,4 +1,5 @@
 unit OSWScene;
+{$I oc3.inc}
 
 { Declarations of the native unit OSWScene (RTTI unit name): the behaviour and object-effect items of the
   scene objects. The ancestor TOSWCollectionItem is the accepted OSWCollection unit of the base Pascal layer.

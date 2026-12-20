@@ -1,4 +1,5 @@
 unit XButton;
+{$I oc3.inc}
 
 { Classes of the native unit XButton declared by the twenty-sixth class witness route (class-metadata-witness-26, META19).
   The buttons of the native unit XButton (RTTI unit name): TXButton and its collection item TXButtonItem. Every own

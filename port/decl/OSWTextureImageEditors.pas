@@ -1,4 +1,5 @@
 unit OSWTextureImageEditors;
+{$I oc3.inc}
 
 { Classes of the native unit OSWTextureImageEditors declared by the twenty-fourth class witness route (class-metadata-witness-24, META17).
   The texture image editors of the native unit OSWTextureImageEditors (IDR segment _Unit356; unit name by the owner

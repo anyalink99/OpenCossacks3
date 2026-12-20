@@ -1,4 +1,5 @@
 unit XPattern;
+{$I oc3.inc}
 { Source revision of GB0075CF18 (game-template-bodies-136-20261123): the real unit XPattern (IDR _Unit267) with its
   first four classes in their native VMT order: TXPatternObject (VMT 0x75425C, size 0x4C), TXPatternDecal (0x7542D4,
   0x60), TXPatternWater (0x75436C, 0x1C) and TXPattern (0x754544, 0x90), all four with parent TObject and without

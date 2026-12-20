@@ -1,4 +1,5 @@
 unit XGuiComboBox;
+{$I oc3.inc}
 
 { Classes of the native unit XGuiComboBox declared by the eighteenth class witness route (class-metadata-witness-18).
   Eighteenth route (class-metadata-witness-18), fourth batch: data classes whose fields only the installed code of

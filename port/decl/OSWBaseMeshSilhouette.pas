@@ -1,4 +1,5 @@
 unit OSWBaseMeshSilhouette;
+{$I oc3.inc}
 
 { Classes of the native unit OSWBaseMeshSilhouette declared by the twenty-fourth class witness route (class-metadata-witness-24, META17).
   The mesh connectivity of the native unit OSWBaseMeshSilhouette (IDR segment _Unit111; unit name by the owner

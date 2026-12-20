@@ -1,0 +1,4 @@
+[
+ {"unit": "OSWUtils", "decl": "function Sub_0089A5D4(const Text: AnsiString; Default: Extended): Extended;", "why": "text to float with default (TOSWDC_Single/Double.Decode 0x89BC2C, 0x89BDF8)"},
+ {"unit": "OSWUtils", "decl": "function Sub_0089A60C(Value: Extended): AnsiString;", "why": "float to text (TOSWDC_Single/Double.Encode 0x89BC4C, 0x89BE18)"}
+]

@@ -1,4 +1,5 @@
 unit OSWSound;
+{$I oc3.inc}
 
 { Declarations of the native unit OSWSound (RTTI unit name). Fifth route (class-metadata-witness-5): the owner field
   is evidenced by the installed GetOwner override (dynamic: Result := [Self+18]); FOwner as in TOwnedCollection.

@@ -1,4 +1,5 @@
 unit XParticleFX;
+{$I oc3.inc}
 
 { The particle effect items and collection of the native unit XParticleFX (RTTI unit name), declared by the
   thirty-seventh class witness route (class-metadata-witness-37, CORE14). Only the layout and the published

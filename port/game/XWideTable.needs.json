@@ -1,0 +1,5 @@
+[
+ {"unit": "ValueReader", "decl": "function Sub_00846AFC(Stream: TStream): WideString;", "why": "reads one wide string of a table file (0x5DEC00)"},
+ {"unit": "OSWUtils", "decl": "procedure Sub_0089A7EC(const S: WideString; var AMin, AMax: Integer);", "why": "character code range of a string (0x5DEDB4)"},
+ {"unit": "OSWPersistentClasses", "decl": "TPersistentObjectList: constructor Create; property Count; function Sub_0089DD90(Item: Pointer): Integer; function Sub_0089DF30(Index: Integer): Pointer; procedure Clean; virtual; (VMT $4C)", "why": "table list"}
+]

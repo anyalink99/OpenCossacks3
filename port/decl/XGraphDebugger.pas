@@ -1,4 +1,5 @@
 unit XGraphDebugger;
+{$I oc3.inc}
 
 { Classes of the native unit XGraphDebugger (RTTI unit name) declared by the tenth class witness route
   (class-metadata-witness-10): the scene object that draws debug lines and markers of the path graph. Its three

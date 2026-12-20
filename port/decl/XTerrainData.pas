@@ -1,4 +1,5 @@
 unit XTerrainData;
+{$I oc3.inc}
 
 { Classes of the native unit XTerrainData declared by the twenty-first class witness route (class-metadata-witness-21, META15).
   Classes whose detached TypeInfo record names their fields (the published property that reads each field) and whose

@@ -1,4 +1,5 @@
 unit XStretchBrush;
+{$I oc3.inc}
 
 { Classes of the native unit XStretchBrush declared by the class witness routes. }
 

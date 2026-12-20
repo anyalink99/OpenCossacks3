@@ -1,0 +1,8 @@
+[
+ {"unit": "OSWFileStream", "decl": "function Sub_004A17E8(const FileName: AnsiString): AnsiString; function Sub_004A1708(const FileName: AnsiString): Boolean;", "why": "path normalisation and disk file exists test used by the file stream factory"},
+ {"unit": "OSWFileStream", "decl": "constructor TOSWDMemoryStream.Create(const FileName: AnsiString; Mode: Word); constructor TOSWZipWriter.Create(const FileName: AnsiString); constructor TOSWZipReader.Create(Source: TStream; OwnsSource: Boolean);", "why": "CreateFileStream 0x4C32FC / CreateFileZipStream 0x4C3460"},
+ {"unit": "OSWZipFile", "decl": "function Sub_004A1340(Stream: TStream): Boolean;", "why": "zip signature test in CreateFileZipStream"},
+ {"unit": "OSWPak", "decl": "TOSWPakCollection: constructor Create; procedure Sub_0089CDF4(const FileName: AnsiString); function Sub_0089CE80(const FileName: AnsiString; InMemory: Boolean): TStream; function Sub_0089CEE4(const FileName: AnsiString): TObject; procedure Sub_0089CF24(const Path: AnsiString; List: TStrings);", "why": "pak archives of TOSWApplicationFileIO: add, open file, find file, list files"},
+ {"unit": "OSWMod", "decl": "TOSWModLibrary: constructor Create(const Dir, IniFile: AnsiString); procedure Sub_008933C0; procedure Sub_008942F8(const Path: AnsiString; List: TStrings);", "why": "dlcs/mods libraries of TOSWApplicationFileIO (fields 0x30, 0x34): create, reload, list files. Note: the global 0x8F4D44 is OSWApplicationFileIO.vAFIO; its field 0x34 (FMods) is the mod library used by XDScriptSteamAPP"},
+ {"unit": "debug", "decl": "function Sub_008CECB0(const S: AnsiString): AnsiString; procedure Sub_008CE250(Condition: Boolean; const Msg: AnsiString);", "why": "log line; assertion"}
+]

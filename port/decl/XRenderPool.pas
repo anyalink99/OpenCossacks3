@@ -1,4 +1,5 @@
 unit XRenderPool;
+{$I oc3.inc}
 
 { Render / shader pool collections of the native unit XRenderPool (IDR segment _Unit144), declared by the sixteenth
   class witness route (class-metadata-witness-16). The game links them without RTTI; the Real Warfare and XIII

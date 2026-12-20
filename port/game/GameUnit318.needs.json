@@ -1,0 +1,8 @@
+[
+ {"unit": "OSWVectorLists", "decl": "TAffineVectorList: property Count: Integer (FCount +08); property List: PAffineVectorArray (FList +24); procedure Sub_004A96C4 (Clear); function Sub_004A9C10(const V: TAffineVector): Integer (Add); procedure Sub_004A95B4(N: Integer) (SetCount)", "why": "curve helpers 0x596FE0..0x597658"},
+ {"unit": "OSWVectorLists", "decl": "TSingleList: property Count: Integer; procedure Sub_004A96C4 (Clear); function Sub_004AA7AC(V: Single): Integer (Add)", "why": "0x5974E8"},
+ {"unit": "OSWGeometry", "decl": "procedure Sub_004A2504(const V1, V2: TAffineVector; var R: TAffineVector);", "why": "VectorSubtract (procedure form; R := V1 - V2), 0x596FE0"},
+ {"unit": "OSWGeometry", "decl": "function Sub_004A3528(const V1, V2: TAffineVector): Single;", "why": "VectorAngleCosine"},
+ {"unit": "OSWGeometry", "decl": "procedure Sub_004A22F4(var V: TAffineVector; X, Y, Z: Single);", "why": "SetVector, 0x597308"},
+ {"unit": "OSWGeometry", "decl": "function Sub_004A3C30(const V: TAffineVector; Angle: Single): TAffineVector;", "why": "rotate around Y, 0x597658"}
+]

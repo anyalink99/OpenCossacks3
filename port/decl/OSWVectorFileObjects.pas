@@ -1,4 +1,5 @@
 unit OSWVectorFileObjects;
+{$I oc3.inc}
 
 { Sixth route (class-metadata-witness-6): the vector file root of the native unit OSWVectorFileObjects (RTTI unit
   name), a GLScene-named class of the OSW fork (owner decision B3). FNormalsOrientation (GLScene name, written by the

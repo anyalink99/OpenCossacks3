@@ -1,4 +1,5 @@
 unit XDateTimeManager;
+{$I oc3.inc}
 
 { Classes of the native unit XDateTimeManager declared by the twenty-first class witness route (class-metadata-witness-21, META15).
   Manager classes whose detached TypeInfo record names every field: field accessors of the record, or the published

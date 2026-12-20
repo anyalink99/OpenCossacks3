@@ -1,4 +1,5 @@
 unit OSWGeometry;
+{$I oc3.inc}
 
 { The unit OSWGeometry (the OSW fork of GLScene VectorGeometry) declared by the thirty-third class witness
   route (class-metadata-witness-33, CORE14): only the record TRectangle, the type of the viewport parameter of

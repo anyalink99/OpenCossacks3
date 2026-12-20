@@ -1,4 +1,5 @@
 unit XProgressBar;
+{$I oc3.inc}
 
 { Classes of the native unit XProgressBar declared by the twenty-sixth class witness route (class-metadata-witness-26, META19).
   The progress kinds of the native unit XProgressBar (IDR unit segment of TXProgressBarTypeBase, IDR method prefixes

@@ -1,0 +1,557 @@
+[
+ {
+  "unit": "OSWPersistentClasses",
+  "decl": "TPersistentObjectList: FList, FCount public (or properties List/Count)",
+  "why": "XPattern reads the list count/items directly as the image does"
+ },
+ {
+  "unit": "OSWPersistentClasses",
+  "decl": "function TPersistentObjectList.Sub_0089DD90(Item: TObject): Integer;",
+  "why": "Add (0x89DD90)"
+ },
+ {
+  "unit": "OSWPersistentClasses",
+  "decl": "function TPersistentObjectList.Sub_0089DF30(Index: Integer): TObject;",
+  "why": "Get (0x89DF30)"
+ },
+ {
+  "unit": "OSWPersistentClasses",
+  "decl": "procedure TPersistentObjectList.Sub_0089DE54(Index: Integer);",
+  "why": "Delete (0x89DE54)"
+ },
+ {
+  "unit": "OSWPersistentClasses",
+  "decl": "function TPersistentObjectList.Sub_0089DF38(Item: TObject): Integer;",
+  "why": "IndexOf (0x89DF38)"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "function Sub_004A6A5C(X: Single): Integer;",
+  "why": "Round"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "function Sub_004A6AA0(X: Single): Integer;",
+  "why": "floor/trunc used by Stand"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "function Sub_004A2170(X, Y, Z: Single): TAffineVector;",
+  "why": "AffineVectorMake"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "function Sub_004A2188(X, Y, Z: Single): TAffineVector;",
+  "why": "AffineVectorMake"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "function Sub_004A2144(X, Y, Z: Single): TAffineVector;",
+  "why": "AffineVectorMake (idr unnamed)"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "procedure Sub_004A3B9C(var V: TAffineVector; Angle: Single);",
+  "why": "RotateVectorAroundY"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "function Sub_004A3C7C(const V: TAffineVector; Angle: Single): TAffineVector;",
+  "why": "VectorRotateAroundY"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "procedure Sub_004A35D4(var V: TAffineVector; Factor: Single);",
+  "why": "ScaleVector (idr unnamed)"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "function Sub_004A2504(const A, B: TAffineVector): TAffineVector;",
+  "why": "VectorSubtract (idr unnamed)"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "function Sub_004A2A60(const A, B: TAffineVector): TAffineVector;",
+  "why": "VectorCrossProduct"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "function Sub_004A29D0(const A, B: TAffineVector): Single;",
+  "why": "VectorDotProduct (idr unnamed)"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "function Sub_004A3308(const V: TAffineVector): TAffineVector;",
+  "why": "VectorNormalize"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "function Sub_004A31FC(const V: TAffineVector): Single;",
+  "why": "VectorLength"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "function Sub_004A6520(X: Single): Single;",
+  "why": "RadToDeg"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "function Sub_004A6B30(X, Lo, Hi: Single): Boolean;",
+  "why": "IsInRange"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "function Sub_004A2B6C(A, B, T: Single): Single;",
+  "why": "Lerp(Min, Max, Random) in Stand"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "function Sub_004A36CC(const V: TVector; Factor: Single): TVector;",
+  "why": "VectorScale"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "function Sub_004A368C(const V: TAffineVector; Factor: Single): TAffineVector;",
+  "why": "VectorScale (idr unnamed)"
+ },
+ {
+  "unit": "OSWApplicationFileIO",
+  "decl": "function Sub_004C3618(const FileName: AnsiString): Boolean;",
+  "why": "FileStreamExists"
+ },
+ {
+  "unit": "OSWApplicationFileIO",
+  "decl": "function Sub_004C32FC(const FileName: AnsiString; Mode: Word; Flag: Boolean): TStream;",
+  "why": "CreateFileStream (called with ($20, False) and (0, False))"
+ },
+ {
+  "unit": "XMath",
+  "decl": "function Sub_0050DBF0(A, B: Single): Single;",
+  "why": "angle of the terrain normal in Stand (XMath is queue 19)"
+ },
+ {
+  "unit": "XTerrain",
+  "decl": "TXTerrain = class(TOSWCameraInvariantObject)",
+  "why": "the terrain object at TXPatternCollection+0x10"
+ },
+ {
+  "unit": "XTerrain",
+  "decl": "TXTerrain.FFieldC8: TXTerrainData; { C8 }",
+  "why": "terrain data"
+ },
+ {
+  "unit": "XTerrain",
+  "decl": "TXTerrain.FFieldD4: Integer; { D4 }",
+  "why": "terrain size X (Stand)"
+ },
+ {
+  "unit": "XTerrain",
+  "decl": "TXTerrain.FFieldD8: Integer; { D8 }",
+  "why": "terrain size Z (Stand)"
+ },
+ {
+  "unit": "XTerrain",
+  "decl": "TXTerrain.FFieldE8: TXTerrainBorders; { E8 }",
+  "why": "border grids"
+ },
+ {
+  "unit": "XTerrain",
+  "decl": "function TXTerrain.Sub_00810498(X, Z: Single): Single;",
+  "why": "terrain height at (X, -Z)"
+ },
+ {
+  "unit": "XTerrain",
+  "decl": "procedure TXTerrain.Sub_0080F848(X, Z, A, B: Integer);",
+  "why": "cliff rebuild around the stamp"
+ },
+ {
+  "unit": "XTerrain",
+  "decl": "procedure TXTerrain.Sub_0080D024;",
+  "why": "terrain update after the height stamp"
+ },
+ {
+  "unit": "XTerrainData",
+  "decl": "TXTerrainData: FWidth, FHeight public",
+  "why": "read by the pattern tile/height setters"
+ },
+ {
+  "unit": "XTerrainData",
+  "decl": "procedure TXTerrainData.Sub_0082ED4C(X, Y: Integer; const Cell);",
+  "why": "set cliff cell (13-byte TXPatternCliffCell)"
+ },
+ {
+  "unit": "XTerrainData",
+  "decl": "function TXTerrainData.Sub_0082EDCC(X, Y: Integer): Single;",
+  "why": "get height"
+ },
+ {
+  "unit": "XTerrainData",
+  "decl": "procedure TXTerrainData.Sub_0082EE04(X, Y: Integer; Value: Single);",
+  "why": "set height"
+ },
+ {
+  "unit": "XTerrainData",
+  "decl": "function TXTerrainData.Sub_0082ECAC(X, Y: Integer; const Tile: TTile): Integer;",
+  "why": "set tile"
+ },
+ {
+  "unit": "XTerrainData",
+  "decl": "function TXTerrainData.Sub_0082EC5C(X, Y: Integer): TTile;",
+  "why": "get tile"
+ },
+ {
+  "unit": "XTerrainData",
+  "decl": "function TXTerrainSet.Sub_0082E2F4(Index: Integer): TXTileBlock;",
+  "why": "tile block by index"
+ },
+ {
+  "unit": "XTerrainData",
+  "decl": "function TXTerrainSet.Sub_0082E438(const Name: AnsiString): Integer;",
+  "why": "tile block index by name"
+ },
+ {
+  "unit": "XTerrainDataLite",
+  "decl": "TXTerrainDataLite: FWidth public",
+  "why": "border size of grid 3"
+ },
+ {
+  "unit": "XTerrainDataLite",
+  "decl": "procedure TXTerrainDataLite.Sub_0059B934(X, Y: Integer; Value: Single);",
+  "why": "set height"
+ },
+ {
+  "unit": "XTerrainDataLite",
+  "decl": "function TXTerrainDataLite.Sub_0059B8FC(X, Y: Integer): Single;",
+  "why": "get height"
+ },
+ {
+  "unit": "XTerrainDataLite",
+  "decl": "function TXTerrainDataLite.Sub_0059B8A4(X, Y: Integer; const Cell: TXTerrainDataLiteCell): Integer;",
+  "why": "set tile"
+ },
+ {
+  "unit": "XTerrainDataLite",
+  "decl": "function TXTerrainDataLite.Sub_0059B854(X, Y: Integer): TXTerrainDataLiteCell;",
+  "why": "get tile"
+ },
+ {
+  "unit": "XTerrainBorders",
+  "decl": "TXTerrainBorders: FGrids public (array[0..7] of TXTerrainDataLite)",
+  "why": "the pattern setters dispatch to the eight border grids"
+ },
+ {
+  "unit": "XWorld",
+  "decl": "TXWorld: FWidth, FHeight, FCells, FField0954 public; TXCell.FTag public",
+  "why": "collision mask setter/getter of the pattern"
+ },
+ {
+  "unit": "XWorld",
+  "decl": "procedure TXWorld.Sub_007D9694(X, Y, Value: Integer);",
+  "why": "cell changed notification"
+ },
+ {
+  "unit": "XPatternMask",
+  "decl": "TXPatternMask = class(TOSWBaseSceneObject)",
+  "why": "object at TXPatternCollection+0x08"
+ },
+ {
+  "unit": "XPatternMask",
+  "decl": "TXPatternMask.FFieldA0: Integer; { A0 }",
+  "why": "mask size"
+ },
+ {
+  "unit": "XPatternMask",
+  "decl": "TXPatternMask.FFieldA4: Integer; { A4 }",
+  "why": "mask size"
+ },
+ {
+  "unit": "XPatternMask",
+  "decl": "procedure TXPatternMask.Sub_00764E04(X, Y: Integer; Value: Boolean);",
+  "why": "set mask value"
+ },
+ {
+  "unit": "XMap",
+  "decl": "TXMap: FField0657 (TXProject), FSeasonSet, FWaterFields public",
+  "why": "Stand and the season tile mapping"
+ },
+ {
+  "unit": "XSeason",
+  "decl": "TXSeasonSet: FSeasonIndex public",
+  "why": "current season"
+ },
+ {
+  "unit": "XSeason",
+  "decl": "function TXSeasonSet.Sub_00576DFC(Season: TXSeasonType): TXTerrainSet;",
+  "why": "terrain set of a season"
+ },
+ {
+  "unit": "XTile",
+  "decl": "TXTileBlock: FTileBlockName public",
+  "why": "season tile mapping"
+ },
+ {
+  "unit": "XTileSeason",
+  "decl": "function TXTileSeasonLibrary.Sub_005DF5E4(const Name: AnsiString): TXTileSeason;",
+  "why": "find by tile block name"
+ },
+ {
+  "unit": "XTileSeason",
+  "decl": "function TXTileSeason.Sub_005DF3A8(Season: TXSeasonType): AnsiString;",
+  "why": "tile block name of a season"
+ },
+ {
+  "unit": "GameUnit158",
+  "decl": "function Sub_00576914(const S: AnsiString): TXSeasonType;",
+  "why": "season name -> TXSeasonType"
+ },
+ {
+  "unit": "XProject",
+  "decl": "TXProject = class(TComponent)",
+  "why": ""
+ },
+ {
+  "unit": "XProject",
+  "decl": "function TXProject.GetDecalManager: TXDecalManager;",
+  "why": "0x710220"
+ },
+ {
+  "unit": "XDecal",
+  "decl": "TXDecal = class(TOSWBaseSceneObject)",
+  "why": "decal object created by Stand"
+ },
+ {
+  "unit": "XDecal",
+  "decl": "TXDecal.FFieldA0: TOSWMaterial; { A0 }",
+  "why": "material"
+ },
+ {
+  "unit": "XDecal",
+  "decl": "TXDecal.FFieldA8: AnsiString; { A8 }",
+  "why": "name"
+ },
+ {
+  "unit": "XDecal",
+  "decl": "TXDecal.FFieldB8: Single; { B8 }",
+  "why": "tex offset x"
+ },
+ {
+  "unit": "XDecal",
+  "decl": "TXDecal.FFieldBC: Single; { BC }",
+  "why": "tex offset y"
+ },
+ {
+  "unit": "XDecal",
+  "decl": "TXDecal.FFieldC0: Single; { C0 }",
+  "why": "tex offset z"
+ },
+ {
+  "unit": "XDecal",
+  "decl": "TXDecal.FFieldD0: Single; { D0 }",
+  "why": "tex scale x"
+ },
+ {
+  "unit": "XDecal",
+  "decl": "TXDecal.FFieldD4: Single; { D4 }",
+  "why": "tex scale y"
+ },
+ {
+  "unit": "XDecal",
+  "decl": "TXDecal.FFieldD8: Single; { D8 }",
+  "why": "tex scale z"
+ },
+ {
+  "unit": "XDecal",
+  "decl": "TXDecal.FField110: Boolean; { 110 }",
+  "why": "TexRotateEnable"
+ },
+ {
+  "unit": "XDecal",
+  "decl": "TXDecal.FField111: Boolean; { 111 }",
+  "why": "TexScaleEnable"
+ },
+ {
+  "unit": "XDecal",
+  "decl": "TXDecal.FField112: Boolean; { 112 }",
+  "why": "TexOffsetEnable"
+ },
+ {
+  "unit": "XDecal",
+  "decl": "TXDecal.FField113: Boolean; { 113 }",
+  "why": "TexOffsetByRotate"
+ },
+ {
+  "unit": "XDecal",
+  "decl": "TXDecal.FField13C: AnsiString; { 13C }",
+  "why": "summer material"
+ },
+ {
+  "unit": "XDecal",
+  "decl": "TXDecal.FField140: AnsiString; { 140 }",
+  "why": "autumn material"
+ },
+ {
+  "unit": "XDecal",
+  "decl": "TXDecal.FField144: AnsiString; { 144 }",
+  "why": "winter material"
+ },
+ {
+  "unit": "XDecal",
+  "decl": "TXDecal.FField148: AnsiString; { 148 }",
+  "why": "spring material"
+ },
+ {
+  "unit": "XDecal",
+  "decl": "procedure TXDecal.SetWidth(Value: Single);",
+  "why": "0x80B234"
+ },
+ {
+  "unit": "XDecal",
+  "decl": "procedure TXDecal.SetHeight(Value: Single);",
+  "why": "0x80B24C"
+ },
+ {
+  "unit": "XDecal",
+  "decl": "procedure TXDecal.SetTexRollAngle(Value: Single);",
+  "why": "0x80A294"
+ },
+ {
+  "unit": "XDecal",
+  "decl": "procedure TXDecal.SetEpsilon(Value: Single);",
+  "why": "0x80B264"
+ },
+ {
+  "unit": "XDecal",
+  "decl": "procedure TXDecal.Sub_0080B208(const V: TAffineVector);",
+  "why": "scale factor"
+ },
+ {
+  "unit": "XDecal",
+  "decl": "procedure TXDecal.Sub_0080B0CC;",
+  "why": "rebuild"
+ },
+ {
+  "unit": "XDecal",
+  "decl": "function TXDecalManager.Sub_0080C5D0: TXDecal;",
+  "why": "AddNewDecal"
+ },
+ {
+  "unit": "OSWScene",
+  "decl": "TOSWBaseSceneObject: FPosition, FDirection, FUp, FScaling public",
+  "why": "Stand sets game object / decal / water coordinates"
+ },
+ {
+  "unit": "OSWScene",
+  "decl": "procedure TOSWBaseSceneObject.Sub_004CB434(Angle: Single);",
+  "why": "turn angle"
+ },
+ {
+  "unit": "OSWMisc",
+  "decl": "procedure TOSWCoordinates.Sub_00890D00(const V: TAffineVector);",
+  "why": "SetAsAffineVector"
+ },
+ {
+  "unit": "OSWMisc",
+  "decl": "function TOSWCoordinates.Sub_00890D28: TAffineVector;",
+  "why": "AsAffineVector"
+ },
+ {
+  "unit": "OSWMisc",
+  "decl": "procedure TOSWCoordinates.Sub_00890CD0(const V: TVector);",
+  "why": "SetAsVector"
+ },
+ {
+  "unit": "OSWTexture",
+  "decl": "procedure TOSWMaterial.SetLibMaterialName(const Name: AnsiString);",
+  "why": "0x4EF2C0"
+ },
+ {
+  "unit": "XWaterField",
+  "decl": "TXWaterField = class(TOSWBaseSceneObject)",
+  "why": "water field created by Stand"
+ },
+ {
+  "unit": "XWaterField",
+  "decl": "TXWaterField.FFieldA0: AnsiString; { A0 }",
+  "why": "name"
+ },
+ {
+  "unit": "XWaterField",
+  "decl": "procedure TXWaterField.Sub_0073AB0C(Value: Single);",
+  "why": "width"
+ },
+ {
+  "unit": "XWaterField",
+  "decl": "procedure TXWaterField.Sub_0073AAC8(Value: Single);",
+  "why": "height"
+ },
+ {
+  "unit": "XWaterField",
+  "decl": "TXWaterFields = class(TObject)",
+  "why": "TXMap+0x24"
+ },
+ {
+  "unit": "XWaterField",
+  "decl": "function TXWaterFields.Sub_0073B8E4: TXWaterField;",
+  "why": "AddWaterField"
+ },
+ {
+  "unit": "XGameObject",
+  "decl": "function TXGameObject.Sub_007CA824: Boolean;",
+  "why": "Stand ObjAutoOffset"
+ },
+ {
+  "unit": "XGameObject",
+  "decl": "procedure TXGameObject.Sub_007CA724(Value: Boolean);",
+  "why": "Stand ObjectsHeightOffset"
+ },
+ {
+  "unit": "XGameObject",
+  "decl": "procedure TXGameObject.Sub_007CCA74(Angle: Single);",
+  "why": "direction angle"
+ },
+ {
+  "unit": "XPlayer",
+  "decl": "TXPlayer = class(TObject)",
+  "why": "player"
+ },
+ {
+  "unit": "XPlayer",
+  "decl": "TXPlayer.FField30: TCollection; { 30 }",
+  "why": "groups"
+ },
+ {
+  "unit": "XPlayer",
+  "decl": "function TXPlayer.Sub_0078EC3C(const RaceName, BaseName: AnsiString; const Position: TAffineVector; A1, A2, A3, A4, A5, A6, A7: Integer): TXGameObject;",
+  "why": "create game object"
+ },
+ {
+  "unit": "XPlayer",
+  "decl": "function TXPlayer.Sub_0078EDEC: Integer;",
+  "why": "game object count"
+ },
+ {
+  "unit": "XPlayer",
+  "decl": "function TXPlayer.Sub_0078EE04: TXGroup;",
+  "why": "new group"
+ },
+ {
+  "unit": "XPlayer",
+  "decl": "function TXPlayer.Sub_0078E3E8(Index: Integer): TXGameObject;",
+  "why": "game object by index"
+ },
+ {
+  "unit": "XGroup",
+  "decl": "TXGroup: FName public",
+  "why": "StandGroup names the group"
+ },
+ {
+  "unit": "XGroup",
+  "decl": "procedure TXGroup.Sub_007B1D74(Obj: TXGameObject);",
+  "why": "AddGameObject"
+ },
+ {
+  "unit": "debug",
+  "decl": "procedure Sub_008CECB0(const S: AnsiString);",
+  "why": "log line"
+ }
+]

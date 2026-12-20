@@ -1,4 +1,5 @@
 unit WinMain;
+{$I oc3.inc}
 
 { Sixth route (class-metadata-witness-6): the game's main form of the native unit WinMain (RTTI unit name). The
   published component field is the native FieldTable's; the private fields are evidenced by the installed methods

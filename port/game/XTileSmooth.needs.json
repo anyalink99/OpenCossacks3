@@ -1,0 +1,117 @@
+[
+ {
+  "unit": "OSWSerializer",
+  "decl": "TOSWParserStruct = class(TObject);",
+  "why": "unit OSWSerializer (IDR _Unit93), parser struct VMT 0x894E08"
+ },
+ {
+  "unit": "OSWSerializer",
+  "decl": "TOSWParserEx = class(TObject);",
+  "why": "parser, VMT 0x894EB4 (class ref 0x894E68)"
+ },
+ {
+  "unit": "OSWSerializer",
+  "decl": "TOSWParserStruct: function Sub_008959B0: Integer;",
+  "why": "number of sub structs"
+ },
+ {
+  "unit": "OSWSerializer",
+  "decl": "TOSWParserStruct: function Sub_00895D5C(Index: Integer): TOSWParserStruct;",
+  "why": "sub struct by index"
+ },
+ {
+  "unit": "OSWSerializer",
+  "decl": "TOSWParserStruct: function Sub_00896BAC(const Name, Default: AnsiString): AnsiString;",
+  "why": "read value by name"
+ },
+ {
+  "unit": "OSWSerializer",
+  "decl": "TOSWParserStruct: function Sub_008959F8(const Name: AnsiString): TOSWParserStruct;",
+  "why": "find sub struct by name"
+ },
+ {
+  "unit": "OSWSerializer",
+  "decl": "TOSWParserEx: constructor Create;",
+  "why": "0x8986C0"
+ },
+ {
+  "unit": "OSWSerializer",
+  "decl": "TOSWParserEx: function Sub_008990A4(Index: Integer): TOSWParserStruct;",
+  "why": "root struct by index"
+ },
+ {
+  "unit": "OSWSerializer",
+  "decl": "TOSWParserEx: function Sub_0089909C: Integer;",
+  "why": "number of root structs"
+ },
+ {
+  "unit": "OSWSerializer",
+  "decl": "TOSWParserEx: function Sub_0089917C(Stream: TStream): Boolean;",
+  "why": "LoadOSW: parse a stream"
+ },
+ {
+  "unit": "OSWApplicationFileIO",
+  "decl": "function Sub_004C3618(const FileName: AnsiString): Boolean;",
+  "why": "file exists (archive or disk)"
+ },
+ {
+  "unit": "OSWApplicationFileIO",
+  "decl": "function Sub_004C32FC(const FileName: AnsiString; Mode: Word; B: Boolean): TStream;",
+  "why": "create a file stream"
+ },
+ {
+  "unit": "OSWPersistentClasses",
+  "decl": "TPersistentObject: constructor Create; virtual;",
+  "why": "slot 3 (virtual constructor), overridden by TXTileSmoothList 0x72D91C"
+ },
+ {
+  "unit": "OSWPersistentClasses",
+  "decl": "TPersistentObjectList: procedure Sub_0089E1A0; virtual;",
+  "why": "slot 19 (clean: free the items and clear)"
+ },
+ {
+  "unit": "OSWPersistentClasses",
+  "decl": "TPersistentObjectList: function Sub_0089DF30(Index: Integer): TObject;",
+  "why": "Get"
+ },
+ {
+  "unit": "OSWPersistentClasses",
+  "decl": "TPersistentObjectList: function Sub_0089DD90(Item: TObject): Integer;",
+  "why": "Add"
+ },
+ {
+  "unit": "XMapCover",
+  "decl": "TXTileCover = record Tile: Integer; TileName: String; end;",
+  "why": "record of 8 bytes (TypeInfo 0x72E2D8): Integer at 0, string at 4 (accepted XMapCover revision in decomp/recovered)"
+ },
+ {
+  "unit": "XProject",
+  "decl": "TXProject = class(TObject);",
+  "why": "unit XProject: XTileSmooth reads the map at +5C (its implementation uses XProject)"
+ },
+ {
+  "unit": "XProject",
+  "decl": "TXProject: FDummy: array[0..22] of Integer;",
+  "why": "stub padding"
+ },
+ {
+  "unit": "XProject",
+  "decl": "TXProject: FMap: TXMap;",
+  "why": "field +5C: the map (TXMap), read by XTileSmooth 0x72DB01 as Project.Map.SeasonSet"
+ },
+ {
+  "unit": "XSeason",
+  "decl": "TXSeasonSet: function GetDefaultSeason: TXTerrainSet;",
+  "why": "0x576E34 (IDR name): the terrain set of the active season"
+ },
+ {
+  "unit": "XTerrainData",
+  "decl": "TXTerrainSet: function Sub_0082E2F4(Index: Integer): TXTileBlock;",
+  "why": "tile block by index (fallback FNULLTileBlock)"
+ },
+ {
+  "unit": "XTerrainData",
+  "decl": "TXTerrainSet: function Sub_0082E438(const Name: AnsiString): Integer;",
+  "why": "tile index by name, -1"
+ }
+]

@@ -1,4 +1,5 @@
 unit x64_Tokenizer;
+{$I oc3.inc}
 
 { Classes of the native unit x64_Tokenizer declared by the twentieth class witness route (class-metadata-witness-20, META14).
   TX64_Tokenizer: the PACKAGEINFO unit x64_Tokenizer of its name (segment _Unit368, no other unit evidence).

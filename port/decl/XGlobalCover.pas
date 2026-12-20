@@ -1,4 +1,5 @@
 unit XGlobalCover;
+{$I oc3.inc}
 
 { Classes of the native unit XGlobalCover (RTTI unit name) declared by the class witness routes. }
 

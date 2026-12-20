@@ -1,4 +1,5 @@
 unit OSWSpaceText;
+{$I oc3.inc}
 
 { Declarations of the native unit OSWSpaceText (RTTI unit name). Fifth route (class-metadata-witness-5): the
   enumerations from their game TypeInfo; TOSWTextAdjust's published fields from RTTI and its change event from the

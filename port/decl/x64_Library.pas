@@ -1,4 +1,5 @@
 unit x64_Library;
+{$I oc3.inc}
 
 { Classes of the native unit x64_Library declared by the twentieth class witness route (class-metadata-witness-20, META14).
   TX64_Library: the PACKAGEINFO unit x64_Library of its name (segment _Unit369, no other unit evidence);

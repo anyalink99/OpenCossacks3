@@ -1,4 +1,5 @@
 unit XProperty;
+{$I oc3.inc}
 
 { Classes of the native unit XProperty (IDR _Unit333; the unit name comes from the classes' own class TypeInfo
   records, which the compiler emitted for the published properties of TXProperties, owner decisions Q-META10-1

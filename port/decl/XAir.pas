@@ -1,4 +1,5 @@
 unit XAir;
+{$I oc3.inc}
 
 { The class of the native unit XAir (unit name of its detached TypeInfo record; IDR segment _Unit239)
   declared by the thirty-eighth class witness route (class-metadata-witness-38, CORE14) and renamed

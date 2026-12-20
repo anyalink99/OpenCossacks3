@@ -1,4 +1,5 @@
 unit XDMScript;
+{$I oc3.inc}
 
 { Classes of the native unit XDMScript (RTTI unit name) declared by the class witness routes. }
 

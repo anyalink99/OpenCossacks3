@@ -1,4 +1,5 @@
 unit XLightPatterns;
+{$I oc3.inc}
 
 { Classes of the native unit XLightPatterns (IDR method prefix XLightPatterns) declared by the class witness routes. }
 

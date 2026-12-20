@@ -1,4 +1,5 @@
 unit XCover;
+{$I oc3.inc}
 
 { Classes of the native unit XCover (IDR method prefix XCover) declared by the class witness routes. }
 

@@ -1,4 +1,5 @@
 unit XHash;
+{$I oc3.inc}
 
 { Classes of the native unit XHash declared by the twentieth class witness route (class-metadata-witness-20, META14).
   TXHash: the PACKAGEINFO unit XHash of its name (segment _Unit322, no other unit evidence); TXHash128 and

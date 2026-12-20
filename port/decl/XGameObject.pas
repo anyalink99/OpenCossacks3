@@ -1,4 +1,5 @@
 unit XGameObject;
+{$I oc3.inc}
 
 { Wave 2 (class-metadata-witness-202-20261214, Niotid): declared class layouts; methods stay native. }
 

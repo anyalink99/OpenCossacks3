@@ -1,4 +1,5 @@
 unit XMaterialLibraryContainer;
+{$I oc3.inc}
 
 { Classes of the native unit XMaterialLibraryContainer declared by the twenty-first class witness route (class-metadata-witness-21, META15).
   Container classes whose fields their installed constructor, destructor and unit routines evidence; names from their

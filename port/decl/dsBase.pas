@@ -1,4 +1,5 @@
 unit dsBase;
+{$I oc3.inc}
 
 { Classes of the native unit dsBase declared by the class witness routes: TDSBaseObject (IDR method prefix dsBase;
   the layout and names of the accepted Pascal layer game-template-bodies-SteamAPP) and TDSBaseObjectList (RTTI unit

@@ -1,0 +1,112 @@
+[
+ {
+  "unit": "OSWScene",
+  "decl": "TOSWBaseSceneObject: virtual procedure Sub_004C9A0C(var rci: TRenderContextInfo) (slot $90 build list); virtual procedure Sub_004CBF58(var rci: TRenderContextInfo; ARenderSelf, ARenderChildren: Boolean) (slot $98 render); virtual function Sub_004C99EC: Cardinal (slot $48); virtual procedure Sub_004CB85C (slot $A0 structure changed)",
+  "why": "overrides and calls of TXHeightField"
+ },
+ {
+  "unit": "OSWScene",
+  "decl": "TOSWBaseSceneObject: public properties ObjectStyle (set incl. osDirectDraw and an element for bit 3), VisibilityCulling, Direction, Position (TOSWCoordinates), Parent; function Sub_004CA154: PMatrix (absolute matrix address)",
+  "why": "constructor 0x8127E0, cover rendering 0x816258/0x816F70, ColorMode setter 0x818690"
+ },
+ {
+  "unit": "OSWScene",
+  "decl": "TOSWProxyObject: public property MasterObject: TOSWBaseSceneObject (native field +$A4)",
+  "why": "cliff test of the terrain cells (0x812E34, 0x81831C, sector builders)"
+ },
+ {
+  "unit": "OSWMisc",
+  "decl": "TOSWUpdateAbleComponent / TOSWCadenceAbleComponent: virtual procedure Sub_00890850(const ProgressTime: TProgressTimes) (slot $30); TOSWCoordinates.Sub_00890CD0(const V: TVector) (set vector)",
+  "why": "progress override 0x817A50; Create"
+ },
+ {
+  "unit": "OSWContext",
+  "decl": "TOSWContextHandle: public property Handle: Cardinal (+8); procedure Sub_004C06C0 (allocate handle); TOSWListHandle: constructor Create; TOSWFBOHandle: constructor Create, procedure Sub_004C18C0(Target, Format: Cardinal; Width, Height: Integer; DepthBuffer, Level: Cardinal), property DepthBuffer: Cardinal; unit routine Sub_004C0710(Handle: TOSWContextHandle) (bind)",
+  "why": "display lists and the FBO of the colour texture"
+ },
+ {
+  "unit": "OSWTexture",
+  "decl": "TOSWMaterial: constructor Create(AOwner: TPersistent); public RegUserEnabled, NotifyTexEnabled: Boolean; procedure Sub_004EF810(var rci: TRenderContextInfo) (apply); procedure Sub_004EFAFC(var rci: TRenderContextInfo) (unapply); TOSWTexture: property OnPrepareImage: TOSWTextureTargetEvent (procedure(Sender: TObject; Target: Cardinal) of object); virtual procedure Sub_004ED38C(Target: Cardinal) (slot $18 PrepareImage); function Sub_004ED28C: Integer (internal format); function Sub_004ED284: Boolean (mipmaps); function Sub_004ED14C: Cardinal (handle); TOSWTextureImage: GetWidth, GetHeight: Integer; class TOSWBlankImage with Width, Height; TOSWColor.Sub_004E9A90(const V: TVector) (set color); TOSWLibMaterials.Items[I]: TOSWLibMaterial; Count; TOSWLibMaterial: Material, Texture2Name; Sub_004F00DC(var rci) / Sub_004F025C(var rci) (apply/unapply), Sub_004F0304(var rci; const TextureMatrix: TMatrix) / Sub_004F047C(var rci) (apply/unapply with texture matrix)",
+  "why": "colour material and multi-material pass"
+ },
+ {
+  "unit": "OSWState",
+  "decl": "class TOSWStateCache (VMT 0x88ED88) with fields F8C, F8D (state bit sets), FB0, FB4 (polygon modes), F110, F115 (Byte), F134 (line width Single), F150, F154 (colour material face/mode) readable; methods Sub_0088EF90(State), Sub_0088EFE8(State), Sub_0088F040(State), Sub_0088F088(State), Sub_0088F0E0(State; Enable: Boolean), Sub_0088F1B8(Shader; var rci; Sender), Sub_0088F244(Shader; var rci), Sub_0088F35C(Face, Mode: Cardinal), Sub_0088F7BC, Sub_0088FB14(Mode: Byte), Sub_0088FBC0(Width: Single), Sub_0088FC8C(Face, Mode: Cardinal)",
+  "why": "same calls as other render units (XTerrainBorders, XGuiBackground)"
+ },
+ {
+  "unit": "OSWPersistentClasses",
+  "decl": "TPersistentObjectList: Add, Get(I), Put(I, Item), SetCount(N), Clear (virtual slot $48), Clean (slot $4C), CleanAndDestroy, property Count, property OwnsItems (+$18)",
+  "why": "sector/group lists"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "Sub_004A3308(const V: TAffineVector): TAffineVector (normalize); Sub_004A4814(const V: TVector; const M: TMatrix): TVector (transform); Sub_004A582C(const Plane: THmgPlane; const P: TAffineVector): Single (plane distance); Sub_004A6410(Base, Exponent: Single): Single (power); Sub_004A6E64(V, Min, Max: Single): Single (clamp); Sub_004A7FD0(const P: TVector; const rcci: TRenderContextClippingInfo; Radius: Single): Boolean (point visible)",
+  "why": "sector normals and ground cover"
+ },
+ {
+  "unit": "XTerrainData",
+  "decl": "TXTerrainData: public Width, Height, OnReset, OnChange; Sub_0082ED00(X, Y): TCell; Sub_0082EC5C(X, Y; var Tile: TTile); Sub_0082EDCC(X, Y): Single (height); Sub_0082EBC0(X, Y): TVector (colour); Sub_0082F1C8(X, Y): TOSWProxyObject (cliff); Sub_0082F214(X, Y): TObject (water); Sub_00830754(X, Y: Integer; var T: Byte) (sub-cell tile type); unit routines Sub_0082E078(var C: TCell), Sub_0082E10C(const C: TCell): ShortInt (lowest corner). Member names of TCell: Heights: array[0..1, 0..1] of ShortInt (+0), Occupied: array[0..1, 0..1] of Boolean (+4) (13-byte packed record unchanged); TTile: Types: array[0..1, 0..1] of Byte, Variant: Byte",
+  "why": "terrain sampling (0x812E34, 0x81348C, 0x817A64, 0x817C30)"
+ },
+ {
+  "unit": "XTerrainData",
+  "decl": "TXTerrainSet: Sub_0082E2F4(Index): TXTileBlock; Sub_0082E3DC: Integer (count); GetDefaultTileBlock: TXTileBlock",
+  "why": "tile blocks"
+ },
+ {
+  "unit": "XTile",
+  "decl": "TXTileBlock public read access: LibMatIndex, TileScheme, TileType, XOffset, YOffset, Rows, Cols, TileSize, AlphaRows, AlphaCols, AlphaTileSize, AlphaLibMatIndex (+$F4), MaterialLibrary; GetTileWidth, GetTileHeight: Integer",
+  "why": "default face query 0x812E34"
+ },
+ {
+  "unit": "XSeason",
+  "decl": "TXSeasonSet public read access: TextureMatrix (+$44), Member1217 (+$84), Member0075 (+$85)",
+  "why": "season texture matrix of the multi-material pass"
+ },
+ {
+  "unit": "XMap",
+  "decl": "TXMap: public property SeasonSet: TXSeasonSet (+$18)",
+  "why": "Sub_0081872C (TXHeightField +$A8 holds the map)"
+ },
+ {
+  "unit": "XCover",
+  "decl": "TXCoverManager: public FDepthMax: Single (+$C), Covers (+$14) with Sub_00576250: Integer (count) and Sub_00576264(I): TXCoverObjLibrary, Meshes (+$18) with F8: Single (time) and F10: Integer (triangles), FAdvanceMode: Boolean (+$A8), Sub_005762E4(var rci), Sub_005764F0(var rci); TXCoverObjLibrary: Sub_0057611C: Integer (count), Sub_00576130(I): TXCoverObj; class TXCoverObj (VMT 0x574624, size $38) fields F4, FC (objects with F8 count), F10, F14, F18, F1C, F20, F24, F28: Single, F2C, F30: Integer",
+  "why": "ground cover 0x816258/0x816F70"
+ },
+ {
+  "unit": "XShadowMap",
+  "decl": "TXShadowMap: GetShadowed: Boolean; FRenderingShadow (+$BD) readable; LightShader (+$190): TXLightShader",
+  "why": "shadow texture unit and debug grid"
+ },
+ {
+  "unit": "XLightShader",
+  "decl": "TXLightShader: Enabled, GetGLSLSupport, SetShaderTarget(Byte), GetAppliedShader: Integer, F81: Byte, F84: Integer (read/write)",
+  "why": "light shader around the colour pass and grids"
+ },
+ {
+  "unit": "XViewFrustum",
+  "decl": "unit routine Sub_00828E3C(const Quad: array[0..3] of TAffineVector; var Min, Max: TAffineVector) (bounds of the view quad)",
+  "why": "visible sector range"
+ },
+ {
+  "unit": "XTerrain",
+  "decl": "class TXTerrain with public Borders: TXTerrainBorders (+$E8)",
+  "why": "ColorMode setter 0x818690"
+ },
+ {
+  "unit": "XTerrainBorders",
+  "decl": "TXTerrainBorders.Sub_00789650 (invalidate)",
+  "why": "ColorMode setter 0x818690"
+ },
+ {
+  "unit": "XMath",
+  "decl": "unit routines Sub_0050DAEC(Mask, Variant: Integer): Integer and Sub_0050DB08(Mask, Variant, TileType: Integer): Integer (tile index tables)",
+  "why": "default face query 0x812E34"
+ },
+ {
+  "unit": "XBaseActor",
+  "decl": "global render counters Var_008F6200: Integer (display lists) and Var_008F61FC: Integer (triangles)",
+  "why": "statistics of the render passes"
+ }
+]

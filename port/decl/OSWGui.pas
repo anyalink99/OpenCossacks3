@@ -1,4 +1,5 @@
 unit OSWGui;
+{$I oc3.inc}
 
 { Classes of the native unit OSWGui declared by the twenty-fifth class witness route (class-metadata-witness-25, META19).
   The GUI controls of the OSW fork of GLScene (native unit OSWGui: RTTI unit name of the class TypeInfo

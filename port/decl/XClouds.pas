@@ -1,4 +1,5 @@
 unit XClouds;
+{$I oc3.inc}
 
 { Classes of the native unit XClouds (RTTI unit name) declared by the tenth class witness route
   (class-metadata-witness-10): the cloud billboard scene object. Its published properties are the PropInfo of the

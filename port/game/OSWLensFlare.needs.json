@@ -1,0 +1,102 @@
+[
+ {
+  "unit": "OSWMisc",
+  "decl": "constructor TOSWUpdateAbleObject.Create(AOwner: TPersistent); virtual;",
+  "why": "VMT slot $0C of TOSWUpdateAbleObject; overridden by TOSWFlareGradient, used to create TOSWColor/TOSWTexture"
+ },
+ {
+  "unit": "OSWMisc",
+  "decl": "procedure TOSWCadenceAbleComponent.Sub_00890850(const ProgressTime: TProgressTimes); virtual;",
+  "why": "slot $30 (DoProgress), overridden by both flares"
+ },
+ {
+  "unit": "OSWScene",
+  "decl": "constructor TOSWBaseSceneObject.Create(AOwner: TComponent); override;",
+  "why": "inherited Create"
+ },
+ {
+  "unit": "OSWScene",
+  "decl": "procedure TOSWBaseSceneObject.Sub_00890850(const ProgressTime: TProgressTimes); override;",
+  "why": "0x004CBB04, inherited DoProgress"
+ },
+ {
+  "unit": "OSWScene",
+  "decl": "procedure TOSWBaseSceneObject.Sub_004C9A0C(var rci: TRenderContextInfo); virtual;",
+  "why": "slot $90 (BuildList), overridden"
+ },
+ {
+  "unit": "OSWScene",
+  "decl": "procedure TOSWBaseSceneObject.Sub_004CB85C; virtual;",
+  "why": "slot $A0 (StructureChanged), called by every setter"
+ },
+ {
+  "unit": "OSWScene",
+  "decl": "procedure TOSWBaseSceneObject.Sub_004CBFB4(FirstChild, LastChild: Integer; var rci: TRenderContextInfo); virtual;",
+  "why": "slot $9C (render children)"
+ },
+ {
+  "unit": "OSWScene",
+  "decl": "function TOSWBaseSceneObject.GetAbsolutePosition: TVector;",
+  "why": "0x004CA428"
+ },
+ {
+  "unit": "OSWScene",
+  "decl": "function TOSWBaseSceneObject.GetCount: Integer;",
+  "why": "0x004C9D90"
+ },
+ {
+  "unit": "OSWScene",
+  "decl": "property TOSWBaseSceneObject.Scene: TOSWScene read FScene; property ObjectStyle: TOSWObjectStyles read FObjectStyle write FObjectStyle;",
+  "why": "FScene ($5C) and FObjectStyle ($3C) are private"
+ },
+ {
+  "unit": "OSWScene",
+  "decl": "TOSWObjectStyle needs 4 values: the game ors the style byte with 9 (osDirectDraw and ordinal 3 = no visibility culling)",
+  "why": "decl enum has only 3 values"
+ },
+ {
+  "unit": "OSWScene",
+  "decl": "property TOSWScene.CurrentBuffer: TOSWSceneBuffer read FCurrentBuffer;",
+  "why": "+$50"
+ },
+ {
+  "unit": "OSWScene",
+  "decl": "property TOSWSceneBuffer.ProjectionMatrix/ModelViewMatrix/BaseProjectionMatrix: TMatrix; function Sub_004D1860: Integer; function Sub_004D1868: Integer;",
+  "why": "matrices +$28/+$68/+$B0; buffer width/height 0x004D1860/0x004D1868"
+ },
+ {
+  "unit": "OSWScene",
+  "decl": "TOSWRenderPoint = class(TOSWBaseSceneObject) with procedure RegisterCallBack(const RenderEvent: TDirectRenderEvent; const RenderPointFreed: TNotifyEvent); procedure UnRegisterCallBack(const RenderEvent: TDirectRenderEvent);",
+  "why": "PreRenderPoint property; 0x004CEF34 / 0x004CEFB0"
+ },
+ {
+  "unit": "OSWTexture",
+  "decl": "procedure TOSWColor.Initialize(const V: TVector); procedure TOSWColor.SetColor(const V: TVector); function TOSWColor.Sub_004E9BEC: PGLfloat; property Color: TVector read FColor;",
+  "why": "0x004E9A58, 0x004E9A90, 0x004E9BEC (address of FColor)"
+ },
+ {
+  "unit": "OSWTexture",
+  "decl": "procedure TOSWTexture.Apply(var rci: TRenderContextInfo); procedure TOSWTexture.Sub_004ECB24(var rci: TRenderContextInfo); procedure TOSWTexture.Sub_004ED14C; virtual;",
+  "why": "0x004EC794 apply, 0x004ECB24 unapply, slot $14 prepare"
+ },
+ {
+  "unit": "OSWContext",
+  "decl": "constructor TOSWContextHandle.Create; procedure AllocateHandle; property Handle: Integer read FHandle; property RenderingContext: TOSWContext read FRenderingContext;",
+  "why": "0x004C05A4 / 0x004C06C0"
+ },
+ {
+  "unit": "OSWContext",
+  "decl": "procedure TOSWOcclusionQueryHandle.BeginOcclusionQuery; procedure EndOcclusionQuery; function Sub_004C0900: Integer;",
+  "why": "0x004C08D0 / 0x004C08EC / 0x004C0900 (pixel count)"
+ },
+ {
+  "unit": "OSWContext",
+  "decl": "function Sub_004BFA1C: TOSWContext;",
+  "why": "0x004BFA1C current rendering context (threadvar)"
+ },
+ {
+  "unit": "OSWState",
+  "decl": "TOSWStateCache (_Unit104, VMT 0x88ED88): function Sub_StateEnabled(State: Integer): Boolean (bit test of the state set at +$8C); procedure Sub_0088EF90(State) enable; Sub_0088EFE8(State) disable; Sub_0088F0E0(State; Enabled: Boolean); Sub_0088F0F0(State); Sub_0088F148(State); Sub_0088F8A8(TexUnit, Target, Handle: Integer); Sub_0088FAF8(DepthWriteMask: Byte); Sub_0088FB14(DepthFunc: Byte); Sub_0088FB78(Src, Dst: Byte); Sub_0088FBC0(LineWidth: Single); readable DepthWriteMask(+$114), DepthFunc(+$115), BlendSrc(+$131), BlendDst(+$133), LineWidth(+$134), Prop110(+$110: Integer)",
+  "why": "state cache of rci.GLStates; unit placed in OSWState (decl TPolygonMode)"
+ }
+]

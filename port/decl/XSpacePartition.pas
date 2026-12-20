@@ -1,4 +1,5 @@
 unit XSpacePartition;
+{$I oc3.inc}
 
 { Batch 3 (Niotid): declared layout of TXSpaceChild (IDR method prefix XSpacePartition); methods stay native. }
 

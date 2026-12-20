@@ -1,4 +1,5 @@
 unit OSWVectorTypes;
+{$I oc3.inc}
 
 {$O+}{$R-}{$Q-}{$B-}{$A8}
 

@@ -1,4 +1,5 @@
 unit OSWPersistentClasses;
+{$I oc3.inc}
 
 { Seventh route (class-metadata-witness-7): the persistence classes of the OSW fork (GLScene PersistentClasses), as
   far as the class metadata of the persistent object lists needs them (the base Pascal layer's unit of this name

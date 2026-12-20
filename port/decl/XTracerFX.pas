@@ -1,4 +1,5 @@
 unit XTracerFX;
+{$I oc3.inc}
 
 { Classes of the native unit XTracerFX declared by the eighteenth class witness route (class-metadata-witness-18).
   Eighteenth route (class-metadata-witness-18), seventh batch: data classes whose fields only the installed code of

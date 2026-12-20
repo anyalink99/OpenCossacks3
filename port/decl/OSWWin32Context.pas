@@ -1,4 +1,5 @@
 unit OSWWin32Context;
+{$I oc3.inc}
 
 { The OSW fork's Win32 rendering context (GLScene TGLWin32Context), declared by the thirty-fourth class
   witness route (class-metadata-witness-34, CORE14). Unit OSWWin32Context: the anonymous TypeInfo

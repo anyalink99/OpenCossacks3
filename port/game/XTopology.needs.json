@@ -1,0 +1,297 @@
+[
+ {
+  "unit": "XWorld",
+  "decl": "TXWorld: function Sub_007D9C20(APriority: LongInt; AOption: TXCollisionTestPriorityOption): LongInt;",
+  "why": "AddQuadTree(Priority, Option) 0x7D9C20, called twice by TXTopology.Create"
+ },
+ {
+  "unit": "XWorld",
+  "decl": "TXWorld: procedure Sub_007D9960(AIndex: LongInt);",
+  "why": "RecalcQuadTree(Index) 0x7D9960 (SetTopologyPriority/SetPathPriority)"
+ },
+ {
+  "unit": "XWorld",
+  "decl": "TXWorld: function Sub_007D9374(const V: TAffineVector): TPoint;",
+  "why": "PositionToWorld: world position -> cell (TPoint) 0x7D9374"
+ },
+ {
+  "unit": "XWorld",
+  "decl": "TXWorld: function Sub_007D93CC(AY, AX: LongInt): TAffineVector;",
+  "why": "WorldToPosition(Row, Col) 0x7D93CC: EDX is the row (Z, uses Height), ECX the column"
+ },
+ {
+  "unit": "XWorld",
+  "decl": "TXWorld: procedure Sub_007D9BF4;",
+  "why": "RecalcAllQuadTrees 0x7D9BF4 (clears +$64)"
+ },
+ {
+  "unit": "XWorld",
+  "decl": "TXWorld: property Width: Integer read FWidth;",
+  "why": "TXWorld.FWidth (+04) read by the topology (world cell size, not the topology's)"
+ },
+ {
+  "unit": "XWorld",
+  "decl": "TXWorld: property Height: Integer read FHeight;",
+  "why": "TXWorld.FHeight (+08)"
+ },
+ {
+  "unit": "XWorld",
+  "decl": "TXWorld: property CollisionInterface: TXCollisionInterface read FField0642;",
+  "why": "TXWorld +$54 (TXCollisionInterface) read by every collision query"
+ },
+ {
+  "unit": "XWorld",
+  "decl": "TXWorld: property QuadTrees: TXQuadTrees read FField0641;",
+  "why": "TXWorld +$68: TXQuadTrees; element Priority is written by 0x7DB0D0/0x7DB0F8 (must be assignable)"
+ },
+ {
+  "unit": "XWorld",
+  "decl": "TXWorld: property QuadTreesChanged: Boolean read FField0640;",
+  "why": "TXWorld +$68: TXQuadTrees; element Priority is written by 0x7DB0D0/0x7DB0F8 (must be assignable)"
+ },
+ {
+  "unit": "XCollisionMask",
+  "decl": "TXCollisionInterface: function Sub_0084A958(X, Y: LongInt): Boolean;",
+  "why": "TXWorld +$54 (TXCollisionInterface) read by every collision query"
+ },
+ {
+  "unit": "XCollisionMask",
+  "decl": "TXCollisionInterface: function Sub_0084A7D8(X, Y: LongInt): Boolean;",
+  "why": "TXWorld +$54 (TXCollisionInterface) read by every collision query"
+ },
+ {
+  "unit": "XCollisionMask",
+  "decl": "TXCollisionInterface: function Sub_0084A5A4(const P: TAffineVector; var ATarget: TAffineVector; AMaskMode: LongInt): Boolean;",
+  "why": "TXWorld +$54 (TXCollisionInterface) read by every collision query"
+ },
+ {
+  "unit": "XCollisionMask",
+  "decl": "TXCollisionInterface: function Sub_0084C63C(AMode: LongInt; const A, B: TAffineVector; AFlag: Boolean; var ANear, AFar: TAffineVector): Boolean;",
+  "why": "TXWorld +$54 (TXCollisionInterface) read by every collision query"
+ },
+ {
+  "unit": "XGameObject",
+  "decl": "TXGameObject: procedure Sub_007CA574(const V: TAffineVector);",
+  "why": "set StateTargetPosition (+$B8) with change flag 0x7CA574"
+ },
+ {
+  "unit": "XGameObject",
+  "decl": "TXGameObject: function Sub_007CA6C4: Byte;",
+  "why": "byte at +$C4 (category) 0x7CA6C4"
+ },
+ {
+  "unit": "XGameObject",
+  "decl": "TXGameObject: property StateTargetPosition: TAffineVector read FStateTargetPosition;",
+  "why": "read access to FStateTargetPosition (+$B8)"
+ },
+ {
+  "unit": "XGameObject",
+  "decl": "TXGameObject: property UniqueID: Integer read FUniqueID;",
+  "why": "read access to FUniqueID (+$174), saved by the topology"
+ },
+ {
+  "unit": "XGameObject",
+  "decl": "TXGameObject: property TrackPoint: TObject read FField0495;",
+  "why": "read access to the track point object at +$CC (FField0495, a TXTrackPoint)"
+ },
+ {
+  "unit": "OSWMisc",
+  "decl": "TOSWCoordinates: function Sub_00890D28: TAffineVector;",
+  "why": "TOSWCoordinates.AsAffineVector getter 0x890D28"
+ },
+ {
+  "unit": "OSWPersistentClasses",
+  "decl": "TPersistentObjectList: function Get(Index: Integer): TObject;",
+  "why": "TPersistentObjectList.Get 0x89DF30"
+ },
+ {
+  "unit": "OSWPersistentClasses",
+  "decl": "TPersistentObjectList: function Add(const Item: TObject): Integer;",
+  "why": "Add 0x89DD90 (TPersistentObjectList) / 0x4AA56C (TIntegerList)"
+ },
+ {
+  "unit": "OSWPersistentClasses",
+  "decl": "TPersistentObjectList: procedure Clear; virtual;",
+  "why": "Clear (virtual slot $48 of TPersistentObjectList; 0x4A96C4 for TIntegerList)"
+ },
+ {
+  "unit": "OSWPersistentClasses",
+  "decl": "TPersistentObjectList: procedure Exchange(Index1, Index2: Integer);",
+  "why": "TPersistentObjectList.Exchange 0x89DEC0"
+ },
+ {
+  "unit": "OSWPersistentClasses",
+  "decl": "TPersistentObjectList: property Count: Integer read FCount;",
+  "why": "Count (+$0C / +$08)"
+ },
+ {
+  "unit": "OSWPersistentClasses",
+  "decl": "TPersistentObjectList: property Items[Index: Integer]: TObject read Get; default;",
+  "why": "Items[] (0x89DF30 / 0x4AA618)"
+ },
+ {
+  "unit": "OSWVectorLists",
+  "decl": "TIntegerList: function Get(Index: Integer): Integer;",
+  "why": "TPersistentObjectList.Get 0x89DF30"
+ },
+ {
+  "unit": "OSWVectorLists",
+  "decl": "TIntegerList: function Add(const Item: Integer): Integer;",
+  "why": "Add 0x89DD90 (TPersistentObjectList) / 0x4AA56C (TIntegerList)"
+ },
+ {
+  "unit": "OSWVectorLists",
+  "decl": "TIntegerList: procedure Clear;",
+  "why": "Clear (virtual slot $48 of TPersistentObjectList; 0x4A96C4 for TIntegerList)"
+ },
+ {
+  "unit": "OSWVectorLists",
+  "decl": "TIntegerList: procedure SetCapacity(Value: Integer); virtual;",
+  "why": "TIntegerList capacity setter (virtual slot $40)"
+ },
+ {
+  "unit": "OSWVectorLists",
+  "decl": "TIntegerList: function GetCount: Integer;",
+  "why": "TPersistentObjectList.Get 0x89DF30"
+ },
+ {
+  "unit": "OSWVectorLists",
+  "decl": "TIntegerList: procedure SetCRM(Value: Boolean);",
+  "why": "setter of TIntegerList +$19"
+ },
+ {
+  "unit": "OSWVectorLists",
+  "decl": "TIntegerList: property Count: Integer read GetCount;",
+  "why": "Count (+$0C / +$08)"
+ },
+ {
+  "unit": "OSWVectorLists",
+  "decl": "TIntegerList: property Capacity: Integer write SetCapacity;",
+  "why": "TIntegerList capacity setter (virtual slot $40)"
+ },
+ {
+  "unit": "OSWVectorLists",
+  "decl": "TIntegerList: property ClearReleasesMemory: Boolean write SetCRM;",
+  "why": "TIntegerList +$19 cleared by TXTopology.Create"
+ },
+ {
+  "unit": "OSWVectorLists",
+  "decl": "TIntegerList: property Items[Index: Integer]: Integer read Get; default;",
+  "why": "Items[] (0x89DF30 / 0x4AA618)"
+ },
+ {
+  "unit": "OSWApplicationFileIO",
+  "decl": "function Sub_004C32FC(const AFileName: AnsiString; AMode: Word; AFlag: Boolean): TStream;",
+  "why": "called by this unit"
+ },
+ {
+  "unit": "OSWApplicationFileIO",
+  "decl": "function Sub_004C3618(const AFileName: AnsiString): Boolean;",
+  "why": "called by this unit"
+ },
+ {
+  "unit": "XGroup",
+  "decl": "TXGroup: function GetPlayer: TObject;",
+  "why": "TPersistentObjectList.Get 0x89DF30"
+ },
+ {
+  "unit": "XPlayer",
+  "decl": "TXPlayer = class;",
+  "why": "called by this unit"
+ },
+ {
+  "unit": "XPlayer",
+  "decl": "TXGroupsShim = class(TObject)",
+  "why": "the groups collection at TXPlayer+$30 (real class TXGroups) with GetGroupByName 0x7C0104"
+ },
+ {
+  "unit": "XPlayer",
+  "decl": "function Sub_007C0104(const AName: AnsiString): TObject;",
+  "why": "TXGroups.GetGroupByName(AnsiString) 0x7C0104"
+ },
+ {
+  "unit": "XPlayer",
+  "decl": "TXPlayer = class(TObject)",
+  "why": "called by this unit"
+ },
+ {
+  "unit": "XPlayer",
+  "decl": "FGroups: TXGroupsShim;",
+  "why": "the groups collection at TXPlayer+$30 (real class TXGroups) with GetGroupByName 0x7C0104"
+ },
+ {
+  "unit": "XPlayer",
+  "decl": "function Sub_0078E2B0: LongInt;",
+  "why": "TXPlayer.GetPlayerIndex 0x78E2B0"
+ },
+ {
+  "unit": "XPlayer",
+  "decl": "TXPlayers = class(TObject)",
+  "why": "called by this unit"
+ },
+ {
+  "unit": "XPlayer",
+  "decl": "function Sub_0078FA24(AID: LongInt): TObject;",
+  "why": "TXPlayers: game object by unique id 0x78FA24"
+ },
+ {
+  "unit": "XPlayer",
+  "decl": "function Sub_0078FFF4: LongInt;",
+  "why": "TXPlayers.Count 0x78FFF4"
+ },
+ {
+  "unit": "XPlayer",
+  "decl": "function Sub_0078F8E4(AIndex: LongInt): TXPlayer;",
+  "why": "TXPlayers.GetPlayer(Index) 0x78F8E4"
+ },
+ {
+  "unit": "XPlayer",
+  "decl": "G008FC414: Pointer;",
+  "why": "global game object pointer at 0x8FC414 (^ +$5C settings, +$60 TXPlayers); owner unit not known yet"
+ },
+ {
+  "unit": "XTrackPoint",
+  "decl": "unit XTrackPoint (new): type TXTrackPointPointInfo = class(TObject) public FPosition: TAffineVector; end; TXTrackPoint = class(TObject) public FPosition: TAffineVector; FUsePosition: Boolean; function Sub_007D5A2C(AIndex: LongInt): TXTrackPointPointInfo; function Sub_007D1E20: LongInt; function Sub_007D5A40(const V: TAffineVector): TXTrackPointPointInfo; function Sub_007D5A50(AIndex: LongInt; const V: TAffineVector): TXTrackPointPointInfo; procedure Sub_007D5A8C(AIndex: LongInt); procedure Sub_007D5AC0; procedure Sub_007D1D34(AIndex: LongInt); procedure Sub_007D23D8(const V: TAffineVector); procedure Sub_007D23CC(AValue: Boolean); end;",
+  "why": "read access to the track point object at +$CC (FField0495, a TXTrackPoint)"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "function Sub_004A6A5C(V: Single): Integer;",
+  "why": "fistp round 0x4A6A5C"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "function Sub_004A6AD4(V: Single): Integer;",
+  "why": "floor via round 0x4A6AD4"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "function Sub_004A6B30(V, A, B: Single): Boolean;",
+  "why": "V within [A,B] either order 0x4A6B30"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "function Sub_004A6D10(A, B: Integer): Integer;",
+  "why": "Min 0x4A6D10"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "function Sub_004A6D18(A, B: Integer): Integer;",
+  "why": "Max 0x4A6D18"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "function Sub_004A6E54(V, AMin, AMax: Integer): Integer;",
+  "why": "integer clamp 0x4A6E54"
+ },
+ {
+  "unit": "OSWGeometry",
+  "decl": "function Sub_004A2144(X, Y, Z: Single): TAffineVector; (and 4A2338, 4A2504, 4A31FC, 4A328C, 4A35D4, 4A3910, 4A6B7C, 4A6E64 as in the queue 9 shim)",
+  "why": "vector helpers"
+ },
+ {
+  "unit": "XMath",
+  "decl": "function Sub_0050FBA0(V, Lo, Hi: Integer): Boolean; (and Sub_005103E0, Sub_0050DFF8)",
+  "why": "range test 0x50FBA0 (Hi>=Lo, V>=Lo, Hi>=V); planar distance; segment intersection"
+ }
+]

@@ -1,4 +1,5 @@
 unit XLightShader;
+{$I oc3.inc}
 
 { Classes of the native unit XLightShader (IDR method prefix XLightShader) declared by the class witness routes. }
 

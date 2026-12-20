@@ -1,4 +1,5 @@
 unit XTile;
+{$I oc3.inc}
 
 { Classes of the native unit XTile declared by the twenty-third class witness route (class-metadata-witness-23, META17).
   The tile blocks of the native unit XTile: the two enumerations of TXTileBlock's published properties, the tile

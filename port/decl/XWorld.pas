@@ -1,4 +1,5 @@
 unit XWorld;
+{$I oc3.inc}
 
 { Classes of the native unit XWorld (RTTI unit name for TXCell; IDR method prefix / detached TypeInfo unit for TXWorld)
   declared by the class witness routes. }

@@ -1,4 +1,5 @@
 unit XCameraTrack;
+{$I oc3.inc}
 
 { The camera track list of the native unit XCameraTrack (RTTI unit name), declared by the thirty-fourth
   class witness route (class-metadata-witness-34, CORE14) with the field names of the accepted XCameraTrack

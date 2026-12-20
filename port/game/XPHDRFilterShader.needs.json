@@ -1,0 +1,107 @@
+[
+ {
+  "unit": "OSWContext",
+  "decl": "TOSWGLSLHandle = class(TOSWContextHandle);",
+  "why": "stub parent: the GLSL handle base class of the image (see VMT parents)"
+ },
+ {
+  "unit": "OSWContext",
+  "decl": "TOSWShaderHandle = class(TOSWGLSLHandle);",
+  "why": "shader handle base"
+ },
+ {
+  "unit": "OSWContext",
+  "decl": "TOSWShaderHandleClass = class of TOSWShaderHandle;",
+  "why": "class reference for AddShader"
+ },
+ {
+  "unit": "OSWContext",
+  "decl": "TOSWVertexShaderHandle = class(TOSWShaderHandle);",
+  "why": "VMT 0x4BF614 (class ref 0x4BF5C8)"
+ },
+ {
+  "unit": "OSWContext",
+  "decl": "TOSWFragmentShaderHandle = class(TOSWShaderHandle);",
+  "why": "VMT 0x4BF688 (class ref 0x4BF63C)"
+ },
+ {
+  "unit": "OSWContext",
+  "decl": "TOSWProgramHandle = class(TOSWGLSLHandle);",
+  "why": "VMT 0x4BF700 (class ref 0x4BF6B4)"
+ },
+ {
+  "unit": "OSWContext",
+  "decl": "TOSWProgramHandle: constructor Create(FailIfAllocationFailed: Boolean);",
+  "why": "0x4C05E0 (create and allocate)"
+ },
+ {
+  "unit": "OSWContext",
+  "decl": "TOSWProgramHandle: procedure Sub_004C0C9C(ShaderType: TOSWShaderHandleClass; const ShaderSource: String; TreatWarningsAsErrors: Boolean);",
+  "why": "AddShader"
+ },
+ {
+  "unit": "OSWContext",
+  "decl": "TOSWProgramHandle: function Sub_004C0EB4: Boolean;",
+  "why": "LinkProgram"
+ },
+ {
+  "unit": "OSWContext",
+  "decl": "TOSWProgramHandle: function Sub_004C0EE8: Boolean;",
+  "why": "ValidateProgram"
+ },
+ {
+  "unit": "OSWContext",
+  "decl": "TOSWProgramHandle: procedure Sub_004C0F5C;",
+  "why": "UseProgramObject"
+ },
+ {
+  "unit": "OSWContext",
+  "decl": "TOSWProgramHandle: procedure Sub_004C0F6C;",
+  "why": "EndUseProgramObject"
+ },
+ {
+  "unit": "OSWContext",
+  "decl": "TOSWProgramHandle: procedure Sub_004C0F90(const Name: String; Value: Single);",
+  "why": "SetUniform1f"
+ },
+ {
+  "unit": "OSWContext",
+  "decl": "TOSWProgramHandle: procedure Sub_004C0FB8(const Name: String; Value: Integer);",
+  "why": "SetUniform1i"
+ },
+ {
+  "unit": "OSWContext",
+  "decl": "TOSWProgramHandle: procedure Sub_004C102C(const Name: String; const Value: TVector);",
+  "why": "SetUniform4f"
+ },
+ {
+  "unit": "OSWTexture",
+  "decl": "TOSWShader: procedure DoApply(var rci: TRenderContextInfo; Sender: TObject); virtual;",
+  "why": "slot 15, abstract in the image (0x403490); called by Apply 0x4EB787"
+ },
+ {
+  "unit": "OSWTexture",
+  "decl": "TOSWShader: function DoUnApply(var rci: TRenderContextInfo): Boolean; virtual;",
+  "why": "slot 16, abstract in the image; called by UnApply 0x4EB7A1"
+ },
+ {
+  "unit": "OSWOpenGL",
+  "decl": "var GL_ARB_shader_objects, GL_ARB_fragment_shader, GL_ARB_vertex_shader: Boolean;",
+  "why": "already in port/game/OSWOpenGL (0x901B49, 0x901B27, 0x901B6C)"
+ },
+ {
+  "unit": "OSWOpenGL",
+  "decl": "procedure ClearGLError;",
+  "why": "already in port/game/OSWOpenGL (0x4B03B8)"
+ },
+ {
+  "unit": "OSWUtils",
+  "decl": "function Sub_0089A764(const FileName: AnsiString): AnsiString;",
+  "why": "ReadTextFile (unit OSWUtils)"
+ },
+ {
+  "unit": "OSWTexture",
+  "decl": "TRenderContextInfo (and TDrawState, TGLSize, forward TOSWMaterialLibrary/TOSWLibMaterial) declared before TOSWShader",
+  "why": "TOSWShader.DoApply/DoUnApply take var rci: TRenderContextInfo"
+ }
+]

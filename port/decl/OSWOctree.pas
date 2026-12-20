@@ -1,4 +1,5 @@
 unit OSWOctree;
+{$I oc3.inc}
 
 { Classes of native unit OSWOctree declared by class-metadata-witness-201-20261214 (Niotid). }
 

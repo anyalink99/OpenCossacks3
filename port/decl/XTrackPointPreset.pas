@@ -1,4 +1,5 @@
 unit XTrackPointPreset;
+{$I oc3.inc}
 
 { Classes of the native unit XTrackPointPreset declared by the twenty-second class witness route (class-metadata-witness-22, META16).
   Track point presets: the move infos, presets and preset library of the unit, with the fields that the XML

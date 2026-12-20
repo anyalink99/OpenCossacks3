@@ -1,4 +1,5 @@
 unit OSWGraph;
+{$I oc3.inc}
 
 { Declarations of the native unit OSWGraph (unit name from the game RTTI or IDR method names).
   Every own field and published property is evidenced by the game RTTI (FieldTable, PropInfo field

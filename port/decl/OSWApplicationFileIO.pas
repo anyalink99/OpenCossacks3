@@ -1,4 +1,5 @@
 unit OSWApplicationFileIO;
+{$I oc3.inc}
 
 { Sixth route (class-metadata-witness-6): the data file root of the native unit OSWApplicationFileIO (RTTI unit
   name), a GLScene-named class of the OSW fork (owner decision B3). FOwner is evidenced by the installed constructor

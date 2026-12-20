@@ -1,4 +1,5 @@
 unit XViewFrustum;
+{$I oc3.inc}
 
 { Classes of the native unit XViewFrustum (RTTI unit name) declared by the class witness routes. }
 

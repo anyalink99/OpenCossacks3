@@ -1,4 +1,5 @@
 unit XGlobalMap;
+{$I oc3.inc}
 
 { Classes of the native unit XGlobalMap (RTTI unit name) declared by the class witness routes. }
 

@@ -1,4 +1,5 @@
 unit XResource;
+{$I oc3.inc}
 
 { Classes of the native unit XResource declared by the twenty-second class witness route (class-metadata-witness-22, META16).
   The resource manager of the detached-TypeInfo unit XResource: the fields that the published field accessors of its

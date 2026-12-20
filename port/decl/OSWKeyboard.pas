@@ -1,4 +1,5 @@
 unit OSWKeyboard;
+{$I oc3.inc}
 
 { Classes of the native unit OSWKeyboard declared by the twentieth class witness route (class-metadata-witness-20, META14).
   TOSWKeyboard: the PACKAGEINFO unit OSWKeyboard of its name (segment _Unit214, no other unit evidence).

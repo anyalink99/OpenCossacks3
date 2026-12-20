@@ -1,4 +1,5 @@
 unit XTown;
+{$I oc3.inc}
 
 { Classes of the native unit XTown (RTTI unit name) declared by the class witness routes. }
 
