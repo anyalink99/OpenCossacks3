@@ -22,9 +22,9 @@ The Cossacks 3 sources that this toolchain recovered (Act 1, `decomp/recovered/`
 project's own work. At 99.966% of `cossacks.exe` they predate the publication described in section 2, which
 happened on 2026-12-10.
 
-## 2. Engine source tree `src/` (Act 2: Win32/Win64 and FPC port)
+## 2. Former engine source tree `src/` (Act 2: Win32/Win64 and FPC port, removed)
 
-The Pascal source tree in `src/game` and `src/framework`, and `src/engine.res`, comes from
+The Pascal source tree in `src/game` and `src/framework`, and `src/engine.res`, came from
 **pakompom/Cossacks3_decomp** (https://github.com/pakompom/Cossacks3_decomp). Its `source/` tree was published in
 commit `6588f90` on 2026-12-10.
 
@@ -37,19 +37,22 @@ commit `6588f90` on 2026-12-10.
   their respective rights". That project therefore grants no license for these sources, and none is granted for
   them here.
 - **Derived material in this repository:**
-  - the Act 2 modules built on this tree: `src/engine_ext`, `src/compat`, `src/engine.dpr`, the Win64 build files
-    and the CI that builds them;
+  - everything else built on this tree: the Act 2 modules (`src/engine_ext`, `src/compat`, `src/engine.dpr`,
+    `src/vendor`, `src/resources`), the Win32/Win64 build, run, test and release tools, launch scripts, installer,
+    `oc3_mods`, the release CI and the port documentation;
   - outside this branch: editor-recovery units copied from `src/game` into `recovery-editor/src/` (about 76 units,
     for example the `X*` units) on the local editor-recovery branch, together with their pinned copies and the
     receipts that list them.
-- **Plan:** this material will be removed from the current tree and replaced by sources reconstructed from this
-  project's own Act 1 sources in `decomp/`, without reference to pakompom/Cossacks3_decomp. After the removal,
-  history up to that commit still contains it; this section will then remain as a historical record.
+- **Removed:** the material in this tree was deleted in the commit that adds this line; the editor-recovery
+  units on the other branch are being replaced separately. Repository
+  history up to that commit still contains it, and this section stays as the record of its origin.
+  A new engine will be built only from this project's own Act 1 sources in `decomp/`, without reference to
+  pakompom/Cossacks3_decomp.
 
 ## 3. Third-party libraries
 
 Vendored third-party code keeps its own license and notices, in its directory or in its file headers. This covers
-`src/vendor/` and libraries under `decomp/recovered/`: FastMM4, FastCode, SynEdit, TntUnicode, JEDI/Clootie
+libraries under `decomp/recovered/`: FastMM4, FastCode, SynEdit, TntUnicode, JEDI/Clootie
 DirectX headers, lNet (modified LGPL with linking exception) and others. Historical GLScene-derived carriers are
 recorded in `decomp/UPSTREAM.md`.
 

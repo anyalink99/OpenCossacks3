@@ -18,12 +18,11 @@ Priorities, dependencies, bounded pilots, and acceptance criteria:
 
 ## Start Here: Build Roots and Directory Roles
 
-The standalone modernized engine source lives in **`src/`** (see
-[BUILDING.md](BUILDING.md) and [ARCHITECTURE.md](ARCHITECTURE.md)). The frozen
+The frozen
 Act 1 exact-recovery project lives in **`decomp/`**, with its verified mixed
 snapshot in **`decomp/recovered/`**. **`archive/pre-decomp-research/decompiled/`
 holds exploratory C-like Ghidra pseudocode, not buildable game source.** It is
-archived as reference material and is not required for building the engine.
+archived as reference material and is not required for any build.
 
 To rebuild the historical Act 1 mixed snapshot from the repository root:
 

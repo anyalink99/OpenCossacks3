@@ -4,7 +4,7 @@
 **Final Act 1 Commit:** `345abe47733ee8dde7489d6d2354fff280fafefb` (anchor & metrics finalized in `a09113252`)  
 **Primary Result:** **`5,621,248 / 5,621,248 B` (`100.000000%`)** of the official DRM-free *Cossacks 3* (`2.0.0.1199`) Windows executable — **0 bytes remaining** across all game headers, code, data, imports, exports, read-only data, relocations, and resources.
 
-Act 1 established a complete, cryptographically verifiable proof chain from human-readable Pascal/C sources and declarative data descriptions to the exact original executable. With Act 1 closed, active engineering has moved to **Act 2** (`src/`): a clean, standalone 32-bit/64-bit (`x86_64-win64`) open-source engine free from binary patches and legacy Delphi 7 constraints.
+Act 1 established a complete, cryptographically verifiable proof chain from human-readable Pascal/C sources and declarative data descriptions to the exact original executable. The next step is a portable Free Pascal engine built from these sources. The earlier Act 2 tree in `src/` was based on third-party sources and has been removed (see `NOTICE.md`).
 
 ---
 
@@ -100,7 +100,7 @@ See [`decomp/experiments/drm-free-reference-20261127/README.md`](../decomp/exper
 Act 1 ships two inductive Git Merkle DAG verifiers that prove the frozen baseline in **under 1 second** with **< 50 MB RAM** and **zero disk caches** (compared to `~1,500 s` / `~8–11 GB` RAM for legacy full-replay `source-inventory-v10`):
 
 > **Why `--head 345abe47733ee8dde7489d6d2354fff280fafefb`?**  
-> `recovery/anchor.json` cryptographically pins `base_rev = 345abe47733ee8dde7489d6d2354fff280fafefb`. Subsequent Act 2 commits intentionally edit repository docs, `recovery/anchor.json`, and `src/`, which `git_merkle_anchor.classify_delta()` refuses in strict Act-1 delta mode. Passing `--head 345abe47733ee8dde7489d6d2354fff280fafefb` verifies the immutable Act 1 completion snapshot directly against `.git` and `decomp/game/cossacks.exe`.
+> `recovery/anchor.json` cryptographically pins `base_rev = 345abe47733ee8dde7489d6d2354fff280fafefb`. Later commits edit repository docs and `recovery/anchor.json`, which `git_merkle_anchor.classify_delta()` refuses in strict Act-1 delta mode. Passing `--head 345abe47733ee8dde7489d6d2354fff280fafefb` verifies the immutable Act 1 completion snapshot directly against `.git` and `decomp/game/cossacks.exe`.
 
 ### 5.1 Inductive Physical Inventory (`source-inventory-v13`, ~0.5–0.8 s)
 
@@ -150,7 +150,7 @@ python decomp/toolchain/c3/delta_exe_build.py `
   ```powershell
   python tools/recovery.py ledger --check
   ```
-- **Sparse-worktree note:** Modern clones use Git sparse-checkout (`skip-worktree`) to keep `43,000+` frozen Act 1 shard/experiment files out of the everyday Act 2 working tree while retaining full Git history. Any historical shard can always be inspected read-only via `git show HEAD:<path>` or materialized on demand with `git sparse-checkout disable`.
+- **Sparse-worktree note:** Modern clones use Git sparse-checkout (`skip-worktree`) to keep `43,000+` frozen Act 1 shard/experiment files out of the everyday working tree while retaining full Git history. Any historical shard can always be inspected read-only via `git show HEAD:<path>` or materialized on demand with `git sparse-checkout disable`.
 
 ---
 

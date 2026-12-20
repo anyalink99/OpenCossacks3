@@ -25,7 +25,7 @@ snapshots/
 __pycache__/
 *.pyc
 
-# Local build outputs, release staging, and installed mods
+# Local build outputs
 build/
 mods/
 lib/
@@ -60,7 +60,3 @@ libimp*.a
 !decomp/**/*.bak
 !decomp/**/*.lps
 
-# Preserve required compiled Windows resources in src/
-!src/resources/SPIN.RES
-!src/engine.res
-!src/vendor/synedit/SynEdit.res
