@@ -78,5 +78,25 @@
   "unit": "XProject",
   "decl": "TXProject.FRecordManager: TXRecordManager (+$6C) public",
   "why": "record manager of the project"
+ },
+ {
+  "unit": "XDMScript",
+  "decl": "function TXDMScript.Sub_0070B220(T: TDSTypeBase; Data: Pointer; const Name: AnsiString; Owner: TObject; UseCallback: Boolean): Integer;",
+  "why": "f3: size of a script value for the state save (0x70B220, 401 bytes)"
+ },
+ {
+  "unit": "XDMScript",
+  "decl": "procedure TXDMScript.Sub_0070B3B4(Stream: TStream; T: TDSTypeBase; Data: Pointer; const Name: AnsiString; Owner: TObject; UseCallback: Boolean);",
+  "why": "f3: write a script value (0x70B3B4, 373 bytes)"
+ },
+ {
+  "unit": "XDMScript",
+  "decl": "procedure TXDMScript.Sub_0070B54C(Stream: TStream; T: TDSTypeBase; Data: Pointer; const Name: AnsiString; Owner: TObject; A, B: Boolean);",
+  "why": "f3: read a script value (0x70B54C, 1461 bytes)"
+ },
+ {
+  "unit": "XDMScript",
+  "decl": "procedure TXDMScript.Sub_0070D704(T: TDSTypeBase; Data: Pointer); procedure TXDMScript.Sub_0070D8D4(T: TDSTypeBase; Data: Pointer);",
+  "why": "f3: init / finalize a script value (427 bytes each); check the argument order against the disassembly"
  }
 ]

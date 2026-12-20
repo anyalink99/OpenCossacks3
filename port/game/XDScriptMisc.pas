@@ -38,6 +38,16 @@ uses
   OSWApplicationFileIO, OSWFileStream, OSWRegExpr, ValueReader, XDMScript, XProject, XResource, XWideTable,
   XLocaleTable, XMapGenerator, XMapCover, XMath, XViewer, CPUInfo, DPIAwareness, RegLayers, SysDEP, tga;
 
+function Ext(S: Single): Extended; overload; inline;
+begin
+  Result := S;
+end;
+
+function Ext(I: Int64): Extended; overload; inline;
+begin
+  Result := I;
+end;
+
 { ---- helpers of the game's WideString utility unit (unported, natively 0x53DF84..0x53E3E4) ---- }
 
 { Delphi 7 UTF8Encode: every UTF-16 unit on its own (surrogates are not combined) }
@@ -515,7 +525,7 @@ end;
 { 0x60E20C MathCeil: Math.Ceil of the Extended value }
 function Sub_0060E20C(const val: Single): Integer; stdcall;
 begin
-  Result := Math.Ceil(Extended(val));
+  Result := Math.Ceil(Ext(val));
 end;
 
 { 0x60E224 }
@@ -581,25 +591,25 @@ end;
 { 0x60E2F4 }
 function ScriptSqrt(const val: Single): Single; stdcall;
 begin
-  Result := System.Sqrt(Extended(val));
+  Result := System.Sqrt(Ext(val));
 end;
 
 { 0x60E30C }
 function ScriptSqr(const val: Single): Single; stdcall;
 begin
-  Result := Extended(val) * val;
+  Result := Ext(val) * val;
 end;
 
 { 0x60E324 }
 function ScriptSin(const val: Single): Single; stdcall;
 begin
-  Result := System.Sin(Extended(val));
+  Result := System.Sin(Ext(val));
 end;
 
 { 0x60E33C }
 function ScriptCos(const val: Single): Single; stdcall;
 begin
-  Result := System.Cos(Extended(val));
+  Result := System.Cos(Ext(val));
 end;
 
 { 0x60E354 }
@@ -623,7 +633,7 @@ end;
 { 0x60E39C }
 function ScriptArcTan(const val: Single): Single; stdcall;
 begin
-  Result := System.ArcTan(Extended(val));
+  Result := System.ArcTan(Ext(val));
 end;
 
 { 0x60E3B4 }
@@ -659,13 +669,13 @@ end;
 { 0x60E448 }
 function ScriptLn(const val: Single): Single; stdcall;
 begin
-  Result := System.Ln(Extended(val));
+  Result := System.Ln(Ext(val));
 end;
 
 { 0x60E464 }
 function ScriptExp(const val: Single): Single; stdcall;
 begin
-  Result := System.Exp(Extended(val));
+  Result := System.Exp(Ext(val));
 end;
 
 { 0x60E47C }
@@ -807,8 +817,8 @@ function ScriptPointInSector(cx, cy: Single; sx1, sy1: Single; sx2, sy2: Single;
 begin
   px := px - cx;
   py := py - cy;
-  Result := ((Extended(sy1) - cy) * px + (Extended(cx) - sx1) * py < 0) and
-    ((Extended(sy2) - cy) * px + (Extended(cx) - sx2) * py > 0);
+  Result := ((Ext(sy1) - cy) * px + (Ext(cx) - sx1) * py < 0) and
+    ((Ext(sy2) - cy) * px + (Ext(cx) - sx2) * py > 0);
 end;
 
 { 0x60E8B4 }
@@ -1375,7 +1385,7 @@ const
   cDiv: Single = 4294967296.0;               { 0x60F698 }
 begin
   Var_009048D4 := (Var_009048D4 * $FC0D + $3C6EF35F) mod Int64($100000000);
-  Result := Extended(Var_009048D4) / cDiv;
+  Result := Ext(Var_009048D4) / cDiv;
 end;
 
 { 0x60F69C GetRandomKey }
@@ -1393,7 +1403,8 @@ end;
 { 0x60F6BC GetRandomExtKey64 }
 procedure Sub_0060F6BC(var key0: Integer; var key1: Integer); stdcall;
 begin
-  ValueReader.Sub_008484D0(key0, key1, Var_009048D4);
+  key0 := Integer(Var_009048D4 shr 32);    { ValueReader 0x8484D0: high, low dword }
+  key1 := Integer(Var_009048D4);
 end;
 
 { 0x60F6DC SetRandomExtKey64 }
@@ -2038,23 +2049,23 @@ procedure Sub_0061063C(const bitmap, x, y: Integer; const r, g, b, a: Single); s
 const
   c255: Single = 255;                         { 0x61074C }
 var
-  B: TBitmap;
+  Bmp: TBitmap;
   Line: PByteArray;
 begin
   try
-    B := BitmapOf(bitmap);
-    if (B <> nil) and (x >= 0) and (x < B.Width) and (y >= 0) and (y < B.Height) then
+    Bmp := BitmapOf(bitmap);
+    if (Bmp <> nil) and (x >= 0) and (x < Bmp.Width) and (y >= 0) and (y < Bmp.Height) then
     begin
-      if B.PixelFormat = pf32bit then
+      if Bmp.PixelFormat = pf32bit then
       begin
-        Line := B.ScanLine[y];
+        Line := Bmp.ScanLine[y];
         Line^[x * 4] := Byte(OSWGeometry.Sub_004A6A5C(b * c255));
         Line^[x * 4 + 1] := Byte(OSWGeometry.Sub_004A6A5C(g * c255));
         Line^[x * 4 + 2] := Byte(OSWGeometry.Sub_004A6A5C(r * c255));
         Line^[x * 4 + 3] := Byte(OSWGeometry.Sub_004A6A5C(a * c255));
       end
       else
-        B.Canvas.Pixels[x, y] := OSWCrossPlatform.Sub_008912CC(r, g, b);
+        Bmp.Canvas.Pixels[x, y] := OSWCrossPlatform.Sub_008912CC(r, g, b);
     end;
   except
   end;
@@ -2065,29 +2076,29 @@ procedure Sub_00610750(const bitmap, x, y: Integer; var r, g, b, a: Single); std
 const
   c255: Single = 255;                         { 0x6108CC }
 var
-  B: TBitmap;
+  Bmp: TBitmap;
   Line: PByteArray;
   C: LongWord;
 begin
   try
-    B := BitmapOf(bitmap);
-    if (B <> nil) and (x >= 0) and (x < B.Width) and (y >= 0) and (y < B.Height) then
+    Bmp := BitmapOf(bitmap);
+    if (Bmp <> nil) and (x >= 0) and (x < Bmp.Width) and (y >= 0) and (y < Bmp.Height) then
     begin
-      if B.PixelFormat = pf32bit then
+      if Bmp.PixelFormat = pf32bit then
       begin
-        Line := B.ScanLine[y];
-        b := Extended(Integer(Line^[x * 4])) / c255;
-        g := Extended(Integer(Line^[x * 4 + 1])) / c255;
-        r := Extended(Integer(Line^[x * 4 + 2])) / c255;
-        a := Extended(Integer(Line^[x * 4 + 3])) / c255;
+        Line := Bmp.ScanLine[y];
+        b := Ext(Integer(Line^[x * 4])) / c255;
+        g := Ext(Integer(Line^[x * 4 + 1])) / c255;
+        r := Ext(Integer(Line^[x * 4 + 2])) / c255;
+        a := Ext(Integer(Line^[x * 4 + 3])) / c255;
       end
       else
       begin
-        C := LongWord(ColorToRGB(B.Canvas.Pixels[x, y]));
-        r := Extended(Integer(Byte(C))) / c255;         { 0x891324: low byte }
-        g := Extended(Integer(OSWCrossPlatform.Sub_00891328(C))) / c255;
-        b := Extended(Integer(OSWCrossPlatform.Sub_0089132C(C))) / c255;
-        a := Extended(Integer(OSWCrossPlatform.Sub_00891330(C))) / c255;
+        C := LongWord(ColorToRGB(Bmp.Canvas.Pixels[x, y]));
+        r := Ext(Integer(Byte(C))) / c255;         { 0x891324: low byte }
+        g := Ext(Integer(OSWCrossPlatform.Sub_00891328(C))) / c255;
+        b := Ext(Integer(OSWCrossPlatform.Sub_0089132C(C))) / c255;
+        a := Ext(Integer(OSWCrossPlatform.Sub_00891330(C))) / c255;
       end;
     end;
   except

@@ -1,0 +1,4 @@
+[
+ {"unit": "GameUnit154", "decl": "procedure Sub_00545880(const S: AnsiString);", "why": "TXWaterShader.DoApply (0x856DE9) sets up the texture combiners from TextureCombiners (+180) when the diffuse map path runs with GL_ARB_multitexture"},
+ {"unit": "XLightShader", "decl": "TXDynamicUniforms.F8 should be an object reference (TOSWBaseSceneObject), not Integer", "why": "0x85A694 (added by s4d as TXCustomShader.Sub_0085A694) calls AbsoluteMatrix 0x4CA134 on it; the port casts through PtrInt, which loses the pointer on win64"}
+]

@@ -178,5 +178,10 @@
   "unit": "GameUnit318",
   "decl": "procedure Sub_00596FE0(A: TAffineVectorList; const ADir: TAffineVector; AOut: TAffineVectorList); function Sub_00597308(A, B: TAffineVectorList; out P: TAffineVector; Y: Single; out Q: TAffineVector): Single; procedure Sub_005974E8(A, B: TAffineVectorList; AOut: TSingleList); procedure Sub_00597658(A, B: TAffineVectorList; AAngle: Single);",
   "why": "formation corridor in Run"
+ },
+ {
+  "unit": "XScenario",
+  "decl": "TXScenario = class (item of TXScenarioList.+04, returned by Sub_007A4B94): procedure Sub_007A4A00(Group: TObject); procedure Sub_007A4A6C;",
+  "why": "f3: TXGroup.SetState (0x7A4A00 EDX = group)"
  }
 ]

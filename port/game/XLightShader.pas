@@ -93,6 +93,7 @@ type
     F31: Boolean;                                { 31 applied }
     FLocations: array[0..10] of Integer;         { 34..5C uniform locations, -1 = none }
     constructor Create;                                                        { 0x859958 }
+    procedure Sub_0085A694(Uniforms: TXDynamicUniforms);                       { s4d: push the dynamic uniform values }
   end;
 
   { shader uniform (native size 0x5C) }
@@ -111,6 +112,7 @@ type
     constructor Create(AShader: TXCustomShader);                               { 0x8591D0 }
     function Sub_00859170: Integer;                                            { GetLocation }
     procedure Sub_008591A8(const Value: AnsiString);                           { SetName }
+    procedure Sub_008593C8(U: TXDynamicUniform);                               { s4d: upload one value }
   end;
 
   TXCustomShaderLibrary = class(TObject)
@@ -168,6 +170,8 @@ type
     function Sub_VMT60(const Name: AnsiString): Integer; override;             { 24: 0x85B88C }
     function Sub_VMT64(const Name: AnsiString): Integer; override;             { 25: 0x85B8AC }
     function Sub_0085AF74(Index: Integer): TXCustomShader;                     { 0x85AF74 shader by script index }
+    function Sub_0085AF28: TXCustomShaderLibrary;                              { s4d: library of the shader level }
+    function Sub_0085AF44(Index: Integer): Boolean;                            { s4d: script index valid }
     procedure Sub_0085B184(Index: Integer);                                    { 0x85B184 select shader by script index }
     property F30: Boolean read FEnabled;            { TOSWShader.FEnabled, name used by callers }
     property F80: TXShaderType read FShaderLevel;
@@ -210,7 +214,7 @@ function Sub_00858A98(S: AnsiString): Integer;
 implementation
 
 uses
-  OSWOpenGL, OC3Random;
+  OSWOpenGL, OC3Random, OSWScene;
 
 { 0x858A24 }
 function Sub_00858A24(V: TXShaderType): AnsiString;
@@ -855,6 +859,79 @@ begin
           Result := nil;
     end;
   end;
+end;
+
+{ s4d: routines added for XWaterShader (from the game binary). }
+
+{ 0x8593C8: upload the value of a dynamic uniform by its type }
+procedure TXShaderUniform.Sub_008593C8(U: TXDynamicUniform);
+var
+  T: TTexPoint;
+  V2: TOSWUniformVector2;
+begin
+  case Ord(FUniformType) of
+    0: if Sub_00859170 >= 0 then
+         FShader.FProgram.Sub_004C1094(FLocation, Sub_004A6A5C(U.FValue[0][0]));
+    1: if Sub_00859170 >= 0 then
+         FShader.FProgram.Sub_004C1080(FLocation, U.FValue[0][0]);
+    2: if Sub_00859170 >= 0 then
+       begin
+         T := Sub_004A211C(U.FValue[0][0], U.FValue[0][1]);
+         V2[0] := T.S;
+         V2[1] := T.T;
+         FShader.FProgram.Sub_004C10A0(FLocation, V2);
+       end;
+    3: if Sub_00859170 >= 0 then
+         FShader.FProgram.Sub_004C10B0(FLocation, Sub_004A2144(U.FValue[0][0], U.FValue[0][1], U.FValue[0][2]));
+    4: if Sub_00859170 >= 0 then
+         FShader.FProgram.Sub_004C10C4(FLocation, U.FValue[0]);
+    5: if Sub_00859170 >= 0 then
+         FShader.FProgram.Sub_004C10DC(FLocation, U.FValue);
+  end;
+end;
+
+{ 0x85A694: for every dynamic uniform the shader uniform with its index takes the value; uniforms flagged +58 take
+  the absolute matrix of the object in Uniforms +8 first. }
+procedure TXCustomShader.Sub_0085A694(Uniforms: TXDynamicUniforms);
+var
+  I, N: Integer;
+  U: TXDynamicUniform;
+  SU: TXShaderUniform;
+begin
+  N := Uniforms.FItems.FCount;
+  for I := 0 to N - 1 do
+  begin
+    U := TXDynamicUniform(Uniforms.FItems.FList^[I]);
+    SU := TXShaderUniform(FUniforms.FList^[U.FIndex]);
+    if not SU.F50 then
+    begin
+      if SU.F58 then
+        U.FValue := TOSWBaseSceneObject(Uniforms.FOwner).Sub_004CA134;
+      SU.Sub_008593C8(U);
+    end;
+  end;
+end;
+
+{ 0x85AF28 }
+function TXLightShader.Sub_0085AF28: TXCustomShaderLibrary;
+begin
+  if Ord(FShaderLevel) = 1 then
+    Result := FCustomShaderLib20
+  else if Ord(FShaderLevel) = 2 then
+    Result := FCustomShaderLib30
+  else
+    Result := nil;
+end;
+
+{ 0x85AF44: library index in range, or one of the built-in indices -7..-1 }
+function TXLightShader.Sub_0085AF44(Index: Integer): Boolean;
+begin
+  if (Index >= 0) and (Index < Sub_0085AF28.Sub_0085A864) then
+    Result := True
+  else if Index < -7 then
+    Result := False
+  else
+    Result := Index < 0;
 end;
 
 end.

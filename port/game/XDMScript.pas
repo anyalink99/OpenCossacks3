@@ -130,6 +130,10 @@ type
     function Sub_0070653C(const Code: AnsiString; Options: Cardinal): TDSProgram;  { compile }
     function Sub_0070AC48(const Code: AnsiString): TDSProgram;                  { f3: compile with options $80 }
     procedure Sub_0070AC58(Prog: TDSProgram; Owner: TObject);                   { f3: run Prog with F80 as machine, owner Owner }
+    function Sub_0070AD00(const Code: AnsiString): Boolean;                     { f3: compile ($80) and run in a TScriptThread }
+    function Sub_0070AFA0(Index: Integer): TDSBaseObject;                       { f3: type Index of FB4 (nil if out of range) }
+    function Sub_0070AFD8: Integer;                                             { f3: type count of FB4 (0 without FB4) }
+    function Sub_0070D3C4(A, B: TDSTypeBase; SkipFields: Boolean): Boolean;     { f3: same type layout (recursive) }
     constructor Create(const AName: string; AFlags: TDSFlags; AOwner: TDSBaseObject); override; { 0x706550 }
     destructor Destroy; override;                                { 0x7066F8 }
     procedure Sub_00706880;                                      { register the script library }
@@ -654,6 +658,77 @@ begin
     Result := $180;                                              { [7, 8] }
   if ARange then
     Result := Result or $10000;                                  { + [16] }
+end;
+
+{ 0x70AD00: takes the lock first (created on first use), compiles with options $80, starts a script thread }
+function TXDMScript.Sub_0070AD00(const Code: AnsiString): Boolean;
+var
+  P: TDSProgram;
+begin
+  Sub_00705C14;
+  P := Sub_0070653C(Code, $80);
+  if P <> nil then
+    Result := TScriptThread.Create(P) <> nil
+  else
+    Result := False;
+end;
+
+{ 0x70AFA0 }
+function TXDMScript.Sub_0070AFA0(Index: Integer): TDSBaseObject;
+begin
+  if (FB4 <> nil) and (Index >= 0) and (Index < FB4.Sub_0052012C) then
+    Result := FB4.Sub_00520104(Index)
+  else
+    Result := nil;
+end;
+
+{ 0x70AFD8 }
+function TXDMScript.Sub_0070AFD8: Integer;
+begin
+  if FB4 <> nil then
+    Result := FB4.Sub_0052012C
+  else
+    Result := 0;
+end;
+
+{ 0x70D3C4: A (EDX) and B (ECX) have the same size and kind; records (kind 7) the same member count and, unless
+  SkipFields, member types; arrays (kind 6) the same element type }
+function TXDMScript.Sub_0070D3C4(A, B: TDSTypeBase; SkipFields: Boolean): Boolean;
+var
+  I, N: Integer;
+begin
+  if B = A then
+    Result := True
+  else if (A = nil) or (B = nil) then
+    Result := False
+  else if A.Sub_0051FBD0 <> B.Sub_0051FBD0 then
+    Result := False
+  else if A.FKind <> B.FKind then
+    Result := False
+  else if A.FKind = 7 then
+  begin
+    if TDSTypeCompileBase(A).Sub_0051F980 <> TDSTypeCompileBase(B).Sub_0051F980 then
+      Result := False
+    else
+    begin
+      Result := True;
+      if not SkipFields then
+      begin
+        N := TDSTypeCompileBase(A).Sub_0051F980;
+        for I := 0 to N - 1 do
+          if not Sub_0070D3C4(TDSBaseDataObject(TDSTypeCompileBase(A).Sub_0051F958(I)).FDataType,
+            TDSBaseDataObject(TDSTypeCompileBase(B).Sub_0051F958(I)).FDataType, SkipFields) then
+          begin
+            Result := False;
+            Exit;
+          end;
+      end;
+    end;
+  end
+  else if A.FKind = 6 then
+    Result := Sub_0070D3C4(TDSTypeArray(A).FElemType, TDSTypeArray(B).FElemType, SkipFields)
+  else
+    Result := True;
 end;
 
 { 0x70AC48 }

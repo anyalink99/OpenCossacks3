@@ -64,7 +64,9 @@ type
     FSpecialTags: TOSWSpecialTags;                       { 108 }
     FTexUnits: TOSWTexUnits;                             { 109 }
     F10C: LongInt;                                       { 10C }
+  public { s4d: written by XWaterShader (0x8577A5) }
     F110: LongInt;                                       { 110 }
+  private
     FDepthWriteMask: Boolean;                            { 114 }
     FDepthFunc: TComparisonFunction;                     { 115 }
     FDepthRangeNear: Double;                             { 118 }

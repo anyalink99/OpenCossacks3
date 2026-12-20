@@ -215,7 +215,7 @@ var
 begin
   State := TXDWSState.Create;
   State.FCode.Text := FMemoCode.Lines.Text;
-  State.Sub_00864A88(0);
+  State.Sub_00864A88(False);
   State.Sub_00864C6C;
   State.Sub_00864AEC;
   State.Free;
@@ -324,7 +324,7 @@ end;
 
 procedure TFormScriptEvaluate.ActionThreadExecute(Sender: TObject);
 begin
-  XDMScript.Sub_0070AD00(XDMScript.Sub_00705944, FMemoCode.Lines.Text);
+  XDMScript.Sub_00705944.Sub_0070AD00(FMemoCode.Lines.Text);
   Sleep(500);
 end;
 

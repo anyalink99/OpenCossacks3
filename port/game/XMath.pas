@@ -105,6 +105,10 @@ function Sub_00510BBC(const A, B: TAffineVector): Single;              { GetAngl
 procedure Sub_00510C60(var X, Y: Single; X1, Y1, X2, Y2, X3, Y3: Single); { GetTriangleCircleCenter }
 procedure Sub_00510D6C(var X, Y: Single; X1, Y1, X2, Y2, X3, Y3: Single); { GetTriangleCircleCenterTouchSides }
 
+const
+  { 0x8F5CC8: gravity (Single 9.8, bytes CD CC 1C 41), read by ValueReader (f3) }
+  G008F5CC8: Single = 9.8;
+
 implementation
 
 uses

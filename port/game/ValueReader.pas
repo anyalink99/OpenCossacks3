@@ -736,7 +736,7 @@ begin
             end;
           if not F1 then
           begin
-            V := Sub_004A22F4(X1 - Points.Sub_004A9D98(I)[0], Y1 - Points.Sub_004A9D98(I)[1], 0);
+            Sub_004A22F4(V, X1 - Points.Sub_004A9D98(I)[0], Y1 - Points.Sub_004A9D98(I)[1], 0);
             Sub_004A328C(V);
             A1 := Sub_0050DBF0(V[1], V[0]);
             if A1 < 0 then
@@ -746,7 +746,7 @@ begin
           end;
           if not F2 then
           begin
-            V := Sub_004A22F4(X2 - Points.Sub_004A9D98(I)[0], Y2 - Points.Sub_004A9D98(I)[1], 0);
+            Sub_004A22F4(V, X2 - Points.Sub_004A9D98(I)[0], Y2 - Points.Sub_004A9D98(I)[1], 0);
             Sub_004A328C(V);
             A2 := Sub_0050DBF0(V[1], V[0]);
             if A2 < 0 then
@@ -766,7 +766,7 @@ begin
           end;
       A1 := L1.Sub_004AA7E0(0);
       A2 := L1.Sub_004AA7E0(1);
-      V := Sub_004A22F4(Points.Sub_004A9D98(L2.Sub_004AA618(0))[0] - Points.Sub_004A9D98(I)[0],
+      Sub_004A22F4(V, Points.Sub_004A9D98(L2.Sub_004AA618(0))[0] - Points.Sub_004A9D98(I)[0],
         Points.Sub_004A9D98(L2.Sub_004AA618(0))[1] - Points.Sub_004A9D98(I)[1], 0);
       Sub_004A328C(V);
       A3 := Sub_0050DBF0(V[1], V[0]);

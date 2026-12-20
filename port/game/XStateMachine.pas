@@ -1260,7 +1260,7 @@ procedure TXDWSState.Sub_008649D8(Sender: TObject);
 begin
   FChanged := True;
   if XDMScript.Sub_0070599C then
-    XDMScript.Sub_00705944.Sub_0070EA28(Self);
+    XDMScript.Sub_00705944.Sub_0070EA28;   { 0x8649EF: EDX = Self is not read by 0x70EA28 }
 end;
 
 function TXDWSState.Sub_008649F8: Cardinal;
@@ -1629,7 +1629,7 @@ end;
 function TXDWSState.Sub_00865234: Integer;
 begin
   if FProgram <> nil then
-    Result := TDSProgram(FProgram).F4C
+    Result := Integer(PtrInt(TDSProgram(FProgram).F4C))   { code buffer address (32-bit in the game) }
   else
     Result := 0;
 end;
@@ -2090,7 +2090,7 @@ begin
         OSWApplicationFileIO.Sub_004C31D4(Stream, 4)
       else
       begin
-        ValueType := XDMScript.Sub_00705944.Sub_007071F0(Info.FTypeName, 0);
+        ValueType := XDMScript.Sub_00705944.Sub_007071F0(Info.FTypeName, nil);
         if ValueType = nil then
           OSWApplicationFileIO.Sub_004C31D4(Stream, 4)
         else
@@ -2147,7 +2147,7 @@ begin
           Name := ValueReader.Sub_00846A44(Stream);
           TypeName := ValueReader.Sub_00846A44(Stream);
           if XDMScript.Sub_00705944 <> nil then
-            Current := XDMScript.Sub_00705944.Sub_007071F0(TypeName, 0)
+            Current := XDMScript.Sub_00705944.Sub_007071F0(TypeName, nil)
           else
             Current := nil;
           if (Current = nil) or (Current.Sub_0051FBD0 <> TypeSize) then
@@ -2168,7 +2168,7 @@ begin
           else
             Entry := nil;
           if (XDMScript.Sub_00705944 <> nil) and (Entry <> nil) then
-            Current := XDMScript.Sub_00705944.Sub_007071F0(Entry.FTypeName, 0)
+            Current := XDMScript.Sub_00705944.Sub_007071F0(Entry.FTypeName, nil)
           else
             Current := nil;
           if (Current = nil) or ((Entry <> nil) and (Entry.FSize <> TypeSize)) then
@@ -2204,7 +2204,7 @@ begin
               Stream.Seek(Int64(DataSize), soCurrent);
               debug.Sub_008CECB0(cInvalid + Name + '=' + TypeName);
             end
-            else if XDMScript.Sub_00705944.Sub_0070D3C4(Current, SavedType, False) then
+            else if XDMScript.Sub_00705944.Sub_0070D3C4(TDSTypeBase(Current), TDSTypeBase(SavedType), False) then
             begin
               Data := Sub_00866C44(Entry.FKey, Entry.FTypeName, Current.Sub_0051FBD0);
               XDMScript.Sub_00705944.Sub_0070B54C(Stream, nil, Data, Entry.FKey, FOwner, True, True);
@@ -2352,7 +2352,7 @@ begin
     begin
       GetMem(Result, D.FSize);
       FillChar(Result^, D.FSize, 0);
-      T := XDMScript.Sub_00705944.Sub_007071F0(D.FTypeName, 0);
+      T := XDMScript.Sub_00705944.Sub_007071F0(D.FTypeName, nil);
       XDMScript.Sub_00705944.Sub_0070D704(T, Result);
       FValues.List^[Index] := Result;
     end;
@@ -2494,7 +2494,7 @@ begin
   D := Sub_00866D3C(Index);
   if D <> nil then
   begin
-    Result := XDMScript.Sub_00705944.Sub_007071F0(D.FTypeName, 0);
+    Result := XDMScript.Sub_00705944.Sub_007071F0(D.FTypeName, nil);
     Exit;
   end;
   Result := nil;

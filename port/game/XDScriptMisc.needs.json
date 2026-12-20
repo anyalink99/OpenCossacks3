@@ -1,0 +1,7 @@
+[
+ {"unit": "XMapGenerator", "decl": "TXMapGenerator = class public FField0048: TXClimaticZonesCollection {48}; end;", "why": "SavePresetStatsToBMP 0x60F7F8 reads Project.FMapGen+$48 (climatic zones, Sub_00731360)"},
+ {"unit": "XLocaleTable", "decl": "TXLocaleTable: function Sub_005DDBE8(const Key: AnsiString): AnsiString; TXLocaleTableList: function Sub_005DE18C(Index: Integer; const Key: AnsiString; Flag: Boolean): AnsiString; function Sub_005DE22C(const ID, Key: AnsiString; Flag: Boolean): AnsiString;", "why": "WideStringLoadStringLocaleTable* 0x60EBC0/0x60ECB4/0x60EDAC (Flag pushed as 0)"},
+ {"unit": "XMath", "decl": "function Sub_00510C60(var X, Y: Single; X1, Y1, X2, Y2, X3, Y3: Single): Boolean; function Sub_00510D6C(...): Boolean;", "why": "both end in a tail call of Sub_0050E24C whose Boolean the script functions GetTriangleCircleCenter[TouchSides] (0x60F998/0x60F9BC) return; the port declares procedures, so XDScriptMisc returns True for now (PORT note)"},
+ {"unit": "Cossacks.lpr", "decl": "remove the program's local var NXLayerSet (0x8FA2E8); SysDEP now declares NXLayerSet and is in the program's uses", "why": "script IsAppInDEPExceptionList 0x611250 reads 0x8FA2E8; until then it reads False"},
+ {"unit": "OSWCrossPlatform", "decl": "function Sub_00891324(Color: LongWord): Byte; { GetRValue }", "why": "declared as an empty procedure; 0x610750 uses its result (XDScriptMisc inlines Byte(Color))"}
+]

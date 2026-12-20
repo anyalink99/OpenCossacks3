@@ -83,9 +83,9 @@ begin
     Parser := TOSWParserEx.Create;
     S.Seek(Int64(0), soBeginning);
     Parser.Sub_0089917C(S);
-    P := Parser.Sub_008990A4(nil);
+    P := Parser.Sub_008990A4(0);
     TOSWParserStruct(FStack.FParserStruct).Sub_00895878;
-    TOSWParserStruct(FStack.FParserStruct).Sub_00898270(P, nil);
+    TOSWParserStruct(FStack.FParserStruct).Sub_00898270(P, False);
     Parser.Free;
     S.Free;
   end;
@@ -155,8 +155,8 @@ begin
   begin
     S := TStringStream.Create('');
     Parser := TOSWParserEx.Create;
-    N := Parser.Sub_00899DBC(0, 0, 0, 0);
-    N.Sub_00898270(FStack.Sub_00866120, nil);
+    N := Parser.Sub_00899DBC(nil, '', '', '');
+    N.Sub_00898270(FStack.Sub_00866120, False);
     Parser.Sub_00899ADC(S);
     frmMemoEditor.Sub_0089ED84.Sub_0089EDDC(S.DataString);
     frmMemoEditor.Sub_0089ED84.OnApply := Sub_0089F340;

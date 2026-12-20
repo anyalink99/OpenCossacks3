@@ -1,0 +1,5 @@
+[
+ {"unit": "XBaseActor", "decl": "TXBaseActor.FStartFrame..FAnimations..FEndFrameBlend (+E4..+12C) made public (visibility only)", "why": "XAnimation 0x86F030 copies the proxy frame ranges into the master actor"},
+ {"unit": "XGameObject", "decl": "use XAnimation.Sub_0086DFD4 (animation random, seed Var_009052B4) at 0x7CBEB4 callers instead of OC3Random.Random; TXAnimationController.Create + Sub_0086EDB8(Self) in Create (0x86F530); Sub_0086F5F4 in Assign; Sub_00870094/Sub_0086FB08 at 0x7C6390", "why": "XGameObject.pas:645/779/1359/1987/1994 left PORT notes until XAnimation was ported; the animation random is a separate LCG (lockstep)"},
+ {"unit": "XDScriptGameObject", "decl": "TXAnimationController.Sub_0086F168(Value: Byte); Sub_0086FB08(Name; ARepeat, ALoop: Byte); Sub_0086F894(Name; 4 x Byte); Sub_0086F770(Name; 2 x Byte); Sub_0086FC3C/Sub_0086FCB0(Name; ARandom, ABlend: Boolean); BlendValue: TXAnimationCycles", "why": "signatures from the disassembly (byte policies 0 default / 1 off / 2 on)"}
+]
