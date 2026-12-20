@@ -7,14 +7,14 @@ uses OSWBase;
 type
   TOSWSamplingScale = class(TOSWUpdateAbleObject);
 
-  THeightFieldTexCoord = record
+  TDeclType1218 = record
     S, T: Single;
   end;
 
   THeightFieldGetHeightEvent = procedure(const x, y: Single; var z: Single;
-    var color: TVector4f; var texPoint: THeightFieldTexCoord) of object;
+    var color: TVector4f; var texPoint: TDeclType1218) of object;
   THeightFieldGetHeight2Event = procedure(Sender: TObject; const x, y: Single; var z: Single;
-    var color: TVector4f; var texPoint: THeightFieldTexCoord) of object;
+    var color: TVector4f; var texPoint: TDeclType1218) of object;
 
   THeightFieldOption = (hfoTextureCoordinates, hfoTwoSided);
   THeightFieldOptions = set of THeightFieldOption;
@@ -25,10 +25,10 @@ type
     FOnGetHeight: THeightFieldGetHeightEvent;
     FOnGetHeight2: THeightFieldGetHeight2Event;
   public
-    XSampling: TOSWSamplingScale;
-    YSampling: TOSWSamplingScale;
-    XSamplingUnbounded: TOSWSamplingScale;
-    YSamplingUnbounded: TOSWSamplingScale;
+    Member1270: TOSWSamplingScale;
+    Member1273: TOSWSamplingScale;
+    Member1271: TOSWSamplingScale;
+    Member1274: TOSWSamplingScale;
   private
     FOptions: THeightFieldOptions;
     FTriangleCount: Integer;

@@ -20,12 +20,12 @@ type
     FFileName: AnsiString;
     FRenderedClouds: Integer;
     FogColor: TVector;
-    LastSpawnTime: Double;
+    Member1048: Double;
     MaterialLibraryFile: AnsiString;
-    WeatherTable: array[0..3, 0..99] of array of Word;
-    CloudCounts: array[0..9] of Word;
-    SpawnIntervals: array[0..9] of Single;
-    FReserved768: Cardinal;
+    Member1268: array[0..3, 0..99] of array of Word;
+    Member0054: array[0..9] of Word;
+    Member1193: array[0..9] of Single;
+    FField0698: Cardinal;
   end;
 
 implementation

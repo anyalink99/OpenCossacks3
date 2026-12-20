@@ -13,7 +13,7 @@ type
   public
     Instances: TPersistentObjectList;
     Key: TOSWLibMaterial;
-    OnInstancePool: TInstancePool;
+    OnEvent1084: TInstancePool;
   end;
 
   TOSWInstancePoolCollection = class(TObject)

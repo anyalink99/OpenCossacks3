@@ -13,29 +13,29 @@ type
   private
     Cells: TXGridGameObjectMap; { 4 }
     Changed: Boolean; { 8 }
-    ForceRebuild: Boolean; { 9 }
+    Member0564: Boolean; { 9 }
     Count: Integer; { C }
     Width: Integer; { 10 }
     Columns: Integer; { 14 }
     Height: Integer; { 18 }
-    RequestedFormation: Byte; { 1C }
+    Member1135: Byte; { 1C }
     Formation: Byte; { 1D }
-    OwnerGroup: TObject; { 20 }
+    Member1095: TObject; { 20 }
     OnChanged: TNotifyEvent; { 28 }
-    MinimumColumns: Integer; { 30 }
-    MaximumColumns: Integer; { 34 }
-    FNeedsDefragmentation: Boolean; { 38 }
-    SortByPriority: Boolean; { 39 }
-    LayoutChanges: Byte; { 3A }
+    Member1072: Integer; { 30 }
+    Member1062: Integer; { 34 }
+    FField0529: Boolean; { 38 }
+    Member1190: Boolean; { 39 }
+    Member1049: Byte; { 3A }
     MinX: Integer; { 3C }
     MaxX: Integer; { 40 }
     MaxY: Integer; { 44 }
     MinY: Integer; { 48 }
-    MaxHoleVertical: Integer; { 4C }
-    MaxHoleHorizontal: Integer; { 50 }
-    MaxUnbalanceVertical: Integer; { 54 }
-    MaxUnbalanceHorizontal: Integer; { 58 }
-    ScratchObjects: TPersistentObjectList; { 5C }
+    Member1061: Integer; { 4C }
+    Member1060: Integer; { 50 }
+    Member1067: Integer; { 54 }
+    Member1066: Integer; { 58 }
+    Member1159: TPersistentObjectList; { 5C }
     FHasLocked: Boolean; { 60 }
   end;
 

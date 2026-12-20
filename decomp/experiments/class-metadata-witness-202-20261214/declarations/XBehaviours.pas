@@ -243,7 +243,7 @@ type
   private
     FAxis1: TXRayCastBehaviourAxis; { 0C }
     FAxis2: TXRayCastBehaviourAxis; { 10 }
-    FOnTerrainHeight: TNotifyEvent; { 18 }
+    FField0560: TNotifyEvent; { 18 }
   end;
 
 

@@ -16,7 +16,7 @@ type
   public
     FMode: Word;
     FFileName: AnsiString;
-    FBufferedBytes: Integer;
+    FField0144: Integer;
     FDestination: TStream;
   end;
 

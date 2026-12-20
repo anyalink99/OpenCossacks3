@@ -22,7 +22,7 @@ type
     FMaxRow: Integer;
     FObjects: TPersistentObjectList;
     FGroups: TPersistentObjectList;
-    FGroupIndices: TIntegerList;
+    FField0363: TIntegerList;
     FStateMachine: TXStateMachine;
     FScanObjects: Boolean;
     FInterval: Integer;
@@ -31,9 +31,9 @@ type
     FScanPlayerName: AnsiString;
     FOnInclude: AnsiString;
     FOnDeclude: AnsiString;
-    FNotifyStateName: AnsiString;
-    FIncludeFunction: Integer;
-    FDecludeFunction: Integer;
+    FField0532: AnsiString;
+    FField0389: Integer;
+    FField0208: Integer;
     FExecuteAsFunc: Boolean;
     FScanMode: TXAIRegionScanMode;
     FUseCollision: Boolean;
@@ -56,7 +56,7 @@ type
     FPlayers: TXPlayers;
     FPartition: TXSpacePartition;
     FCurrentRegion: TXAIRegion;
-    FCurrentAIRegionIncludeEvent: Boolean;
+    FField0186: Boolean;
   end;
 
 implementation

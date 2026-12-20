@@ -21,9 +21,9 @@ type
     Zone: Integer;
     Direct: Boolean;
     SourceColumn: Integer;
-    SourceRow: Integer;
-    TargetColumn: Integer;
-    TargetRow: Integer;
+    Member1192: Integer;
+    Member1207: Integer;
+    Member1209: Integer;
     Points: TXTopTrackPoints;
   end;
 
@@ -35,7 +35,7 @@ type
     FSeedY: Single;
     FCenterX: Single;
     FCenterY: Single;
-    FPathObjectCount: Integer;
+    FField0584: Integer;
     FArea: Integer;
     FDistance: Single;
     FPrevious: Integer;
@@ -43,13 +43,13 @@ type
     FNeedPath: Boolean;
     FVisited: Boolean;
     FChecked: Boolean;
-    FRegionBorder: Boolean;
-    FZoneFlags: Byte;
-    FPathFlags: Byte;
+    FField0686: Boolean;
+    FField1027: Byte;
+    FField0581: Byte;
     FWeight: Single;
     FMinI: Integer;
     FMaxI: Integer;
-    FMinJ: Integer;
+    FField0474: Integer;
     FMaxJ: Integer;
     FBuffer: Pointer;
     FRegion: Integer;
@@ -57,7 +57,7 @@ type
     FNeighbours: array of TXNeighbour;
     FConnections: array of TXConnection;
     FTrackPoints: TXTopTrackPoints;
-    FExitPoints: TXTopTrackPoints;
+    FField0262: TXTopTrackPoints;
   end;
 
 implementation

@@ -48,19 +48,19 @@ type
   TOSWFOWRender = class(TOSWBaseSceneObject)
   private
     FCurrentTime: Double; { A0 }
-    FFOWLerpFactor: Single; { A8 }
-    FFOWElevation: Single; { AC }
-    FFOWTextured: Boolean; { B0 }
-    FFOWColor: TVector; { B4 }
-    FBuildReady: Boolean; { C4 }
-    FLineOfSight: TObject; { C8 }
+    FField0316: Single; { A8 }
+    FField0314: Single; { AC }
+    FField0317: Boolean; { B0 }
+    FField0311: TVector; { B4 }
+    FField0145: Boolean; { C4 }
+    FField0426: TObject; { C8 }
     FLerpData: TFOWLerpData; { CC }
     FVertices: TAffineVectorList; { D0 }
     FTexCoords: TBaseList; { D4 }
     FColors: TBaseVectorList; { D8 }
     FIndices: TIntegerList; { DC }
-    FVisibleQuad: array[0..11] of Single; { E0 }
-    FFOWDateTime: Boolean; { 110 }
+    FField1009: array[0..11] of Single; { E0 }
+    FField0312: Boolean; { 110 }
     FPCFSmooth: Boolean; { 111 }
     FPCFFactor: Single; { 114 }
     FAASmooth: Boolean; { 118 }

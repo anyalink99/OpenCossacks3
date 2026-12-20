@@ -14,8 +14,8 @@ type
     FFilterEnd: Single;
     FSmoothStart: Single;
     FSmoothEnd: Single;
-    FVertexFile: AnsiString;
-    FFragmentFile: AnsiString;
+    FField0996: AnsiString;
+    FField0318: AnsiString;
     FVertexSource: AnsiString;
     FFragmentSource: AnsiString;
   end;

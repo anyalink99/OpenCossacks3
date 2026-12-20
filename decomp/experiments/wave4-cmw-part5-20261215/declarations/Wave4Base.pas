@@ -16,7 +16,7 @@ type
   TXQuadrangle = array[0..3] of TVector3f;
   TQuad = TXQuadrangle;
   THmgBoundingBox = array[0..7] of TVector4f;
-  TBoundingBox = THmgBoundingBox;
+  TDeclType1210 = THmgBoundingBox;
 
   TFrustum = record
     pLeft: TVector4f;
@@ -247,7 +247,7 @@ type
     FAlphaDisabled: Boolean;
     FAlphaInvisible: Boolean;
     FEnabled: Boolean;
-    FAlphaFactor: Single;
+    FField0103: Single;
   end;
 
   TOSWHUDSprite = class(TOSWSprite)
@@ -267,8 +267,8 @@ type
     Points: TPersistentObjectList;
     Offset: TAffineVector;
     PhaseOffset: Single;
-    MatOffset: Single;
-    CameraDistance: Single;
+    Member1056: Single;
+    Member0042: Single;
     Center: TAffineVector;
     Frequency: Single;
     MatScrollSpeed: Single;
@@ -279,10 +279,10 @@ type
   public
     FProgressTimes: TProgressTimes;
     Cadencer: TOSWCadencer;
-    PointPool: TPersistentObjectList;
+    Member1106: TPersistentObjectList;
     Particles: TPersistentObjectList;
     Presets: TPersistentObjectList;
-    SortedPoints: TPersistentObjectList;
+    Member1191: TPersistentObjectList;
     Renderer: TXTracerFXRenderer;
     FXRenderMode: TXTracerFXMode;
     RayCastFunction: TXTracerRayCastFunction;
@@ -309,7 +309,7 @@ type
     DispersionFrequency: Single;
     DispersionLineWidth: Single;
     DispersionOffset: TAffineVector;
-    DispersionPreset: TXTracerFXLifePreset;
+    Member0076: TXTracerFXLifePreset;
     DispersionPhaseOffset: Single;
     DispersionMatOffset: Single;
     LibManagerName: AnsiString;

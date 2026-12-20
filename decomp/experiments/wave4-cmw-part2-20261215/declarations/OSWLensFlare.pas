@@ -35,7 +35,7 @@ type
     FSecondariesGradient: TOSWFlareGradient;
     FDynamic: Boolean;
     FPreRenderPoint: TOSWRenderPoint;
-    FFlareInView: Boolean;
+    FField0292: Boolean;
     FSavedLineWidth: Single;
     FSavedColor: TVector;
     FSavedDepthFunc: TComparisonFunction;
@@ -47,7 +47,7 @@ type
     FSavedLineSmooth: Boolean;
     FSavedColorMaterial: Boolean;
     FSavedCullFace: Boolean;
-    FSavedDepthWrite: Boolean;
+    FField0729: Boolean;
     FSavedBlend: Boolean;
   end;
 
@@ -110,8 +110,8 @@ type
     FSec5ScaleY: Single;
     FSec5MulX: Single;
     FSec5MulY: Single;
-    FNotOccluded: Boolean;
-    FFlareInView: Boolean;
+    FField0533: Boolean;
+    FField0292: Boolean;
   end;
 
 implementation

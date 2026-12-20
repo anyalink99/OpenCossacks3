@@ -19,7 +19,7 @@ type
     FFileCount: Integer; { 14 }
     FIniFile: String; { 18 }
     FRootDir: String; { 1C }
-    FDatFile: String; { 20 }
+    FField0207: String; { 20 }
     FItems: TPersistentObjectList; { 24 }
   end;
 

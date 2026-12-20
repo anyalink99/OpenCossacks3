@@ -24,8 +24,8 @@ type
     FInfo: array[0..7] of Integer; { 2F8 }
     FComments: array[0..3] of Integer; { 318 }
     FStreaming: Boolean; { 328 }
-    FLoadToMemory: Boolean; { 329 }
-    FOwnsStream: Boolean; { 32A }
+    FField0431: Boolean; { 329 }
+    FField0573: Boolean; { 32A }
     FBuffers: array[0..1] of Integer; { 32C }
     FLooping: Boolean; { 334 }
     FFinished: Boolean; { 335 }

@@ -17,22 +17,22 @@ type
   private
     Flags: Byte; { 04 }
     Owner: TObject; { 08 }
-    CycleList: TObject; { 0C }
+    Member0064: TObject; { 0C }
     Current: TObject; { 10 }
     CurrentIndex: Integer; { 14 }
-    CurrentNumber: Integer; { 18 }
+    Member0062: Integer; { 18 }
     CycleMode: Byte; { 1C }
     FOnStateEndCyclesReached: String; { 20 }
     FOnStateStartCyclesReached: String; { 24 }
     Blend: TObject; { 28 }
-    BlendIndex: Integer; { 2C }
-    BlendNumber: Integer; { 30 }
+    Member0027: Integer; { 2C }
+    Member0028: Integer; { 30 }
     FOnStateFBEndCyclesReached: String; { 34 }
-    OnTransition: TNotifyEvent; { 38 }
-    TransitionIndex: Integer; { 40 }
-    EndStateIndex: Integer; { 44 }
-    StartStateIndex: Integer; { 48 }
-    BlendEndStateIndex: Integer; { 4C }
+    OnEvent1088: TNotifyEvent; { 38 }
+    Member1229: Integer; { 40 }
+    Member0087: Integer; { 44 }
+    Member1197: Integer; { 48 }
+    Member0025: Integer; { 4C }
   end;
 
 

@@ -10,13 +10,13 @@ type
     FWorld: TObject;
     FTerrain: TObject;
     FMap: TObject;
-    FWorldViewerCollisionOffset: Single;
-    FWorldViewerCollisionColor: TVector4f;
+    FField1021: Single;
+    FField1020: TVector4f;
     ViewFrustum: TObject;
-    FWorldViewerTopologyOffset: Single;
-    FWorldViewerTopologyColor: TVector4f;
-    FWorldViewerCollisionVisible: Boolean;
-    FWorldViewerTopologyVisible: Boolean;
+    FField1024: Single;
+    FField1023: TVector4f;
+    FField1022: Boolean;
+    FField1025: Boolean;
   end;
 
 implementation

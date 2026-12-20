@@ -16,7 +16,7 @@ type
   TTexPoint = record
     S, T: Single;
   end;
-  THeightFieldTexCoord = TTexPoint;
+  TDeclType1218 = TTexPoint;
 
   TXQuadrangle = record
     A, B, C, D: TVector3f;
@@ -169,13 +169,13 @@ type
     FNormalsOrientation: TMeshNormalsOrientation;
     FMaterialLibrary: TObject;
     FLightmapLibrary: TObject;
-    FDimensionsCache: TVector;
+    FField0225: TVector;
     FUseMeshMaterials: Boolean;
     FOverlaySkeleton: Boolean;
     FIgnoreMissingTextures: Boolean;
     FAutoCentering: Byte;
     FAutoScaling: TObject;
-    FMaterialCachePrepared: Boolean;
+    FField0465: Boolean;
     FConnectivity: TObject;
     FMeshObjects: TPersistentObjectList;
     FSkeleton: TPersistentObject;
@@ -234,7 +234,7 @@ type
     FAlphaDisabled: Boolean;
     FAlphaInvisible: Boolean;
     FEnabled: Boolean;
-    FAlphaFactor: Single;
+    FField0103: Single;
   end;
 
   TOSWDummyCube = class(TOSWCameraInvariantObject)

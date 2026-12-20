@@ -33,7 +33,7 @@ type
     FSavedStipplePattern: Word;
     FSavedColor: TVector;
     FSavedBlendSource: TBlendFunction;
-    FSavedBlendDestination: TDstBlendFunction;
+    FField0721: TDstBlendFunction;
     FSavedLighting: Boolean;
     FSavedLineSmooth: Boolean;
     FSavedLineStipple: Boolean;
@@ -46,13 +46,13 @@ type
     FNodesAspect: TLineNodesAspect;
     FNodeColor: TOSWColor;
     FNodeSize: Single;
-    FPreviousNodeColor: TVector;
+    FField0632: TVector;
   end;
 
   TOSWLines = class(TOSWNodedLines)
   public
     FDivision: Integer;
-    FLineSplineMode: TLineSplineMode;
+    FField0428: TLineSplineMode;
     FLineOptions: TLinesOptions;
     FNURBSOrder: Integer;
     FNURBSTolerance: Single;

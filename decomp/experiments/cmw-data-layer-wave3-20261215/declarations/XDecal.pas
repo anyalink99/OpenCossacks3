@@ -15,10 +15,10 @@ type
     Collection: TCollection; { 08 }
     Scene: TOSWBaseSceneObject; { 0C }
     FMap: TObject; { 10 }
-    DefaultShaderLOD: TObject; { 14 }
-    CubeMapShaderLOD: TObject; { 18 }
-    NextDecalIndex: Integer; { 1C }
-    CustomShaderLODs: TPersistentObjectList; { 20 }
+    Member0068: TObject; { 14 }
+    Member0059: TObject; { 18 }
+    Member1079: Integer; { 1C }
+    Member0063: TPersistentObjectList; { 20 }
   end;
 
 

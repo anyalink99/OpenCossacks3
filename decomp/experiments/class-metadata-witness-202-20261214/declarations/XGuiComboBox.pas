@@ -24,21 +24,21 @@ type
   TXGuiListBox = class(TOSWImageGuiControl)
   private
     FUnknown264: Integer; { 264 no access in any build; type not evidenced; owner decision 2026-12-07 }
-    FSelectionMaterial: TOSWMaterial; { 268 }
-    FHoverMaterial: TOSWMaterial; { 26C }
+    FField0761: TOSWMaterial; { 268 }
+    FField0387: TOSWMaterial; { 26C }
     FItems: TObject; { 270 }
-    FVisibleRows: Integer; { 274 }
+    FField1010: Integer; { 274 }
     FTopIndex: Integer; { 278 }
     FRowHeight: Integer; { 27C }
     FItemIndex: Integer; { 280 }
     FOnChange: TNotifyEvent; { 288 }
-    FMouseTrack: Byte; { 290 }
-    FHoverItem: Integer; { 294 }
-    FHoverFontColor: TVector; { 298 }
+    FField0489: Byte; { 290 }
+    FField0386: Integer; { 294 }
+    FField0385: TVector; { 298 }
     FScrollBar: TXGuiScroll; { 2A8 }
     FComboBox: TOSWImageGuiControl; { 2AC }
     FTabs: TPersistentObjectList; { 2B0 }
-    FWideMode: Boolean; { 2B4 }
+    FField1018: Boolean; { 2B4 }
   end;
 
 

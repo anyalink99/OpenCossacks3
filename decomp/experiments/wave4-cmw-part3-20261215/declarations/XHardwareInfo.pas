@@ -13,22 +13,22 @@ type
     SSE4: Boolean;                               { $0C }
     HTT: Boolean;                                { $0D }
     AMDMMX: Boolean;                             { $0E }
-    AMD_3DNow: Boolean;                          { $0F }
-    AMD_3DNow2: Boolean;                         { $10 }
+    Member0009: Boolean;                          { $0F }
+    Member0010: Boolean;                         { $10 }
     NumLogicalProc: LongWord;                    { $14 }
     NumCores: LongWord;                          { $18 }
     MaxMhz: LongWord;                            { $1C }
     CurrentMhz: LongWord;                        { $20 }
-    TotalPhysicalMemory: Int64;                  { $28 }
-    AvailablePhysicalMemory: Int64;              { $30 }
-    TotalVirtualMemory: Int64;                   { $38 }
-    AvailableVirtualMemory: Int64;               { $40 }
+    Member1226: Int64;                  { $28 }
+    Member0016: Int64;              { $30 }
+    Member1227: Int64;                   { $38 }
+    Member0017: Int64;               { $40 }
     Viewer: TObject;                             { $48 TOSWMemoryViewer }
     GLVendor: AnsiString;                        { $4C }
     GLRenderer: AnsiString;                      { $50 }
     GLVersion: AnsiString;                       { $54 }
     Version: AnsiString;                         { $58 }
-    OpenGLAvailable: Boolean;                    { $5C }
+    Member1089: Boolean;                    { $5C }
     Acceleration: Byte;                          { $5D }
   end;
 

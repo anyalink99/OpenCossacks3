@@ -7,16 +7,16 @@ uses OSWParents;
 type
   TXStretchLogicLine = class(TXStretchLogicBase)
   public
-    CurrentGroups: TObject;
+    Member0061: TObject;
     StartPoint: TAffineVector;
     EndPoint: TAffineVector;
-    MaxPlacementShift: Single;
+    Member1064: Single;
     LineDirection: TAffineVector;
     Across: TAffineVector;
     LineLength: Single;
-    PlacementDepth: Single;
+    Member1103: Single;
     Angle: Single;
-    FFormationOwner: TObject;
+    FField0305: TObject;
   end;
 
 implementation

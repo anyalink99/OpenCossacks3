@@ -15,16 +15,16 @@ type
     Target: TAffineVector;
     Direction: TAffineVector;
     TrackMode: Boolean;
-    WallMode: Boolean;
+    Member1263: Boolean;
     Width: Single;
     Depth: Single;
     Rows: Integer;
     Across: TAffineVector;
     Position: TAffineVector;
-    WallObject: TXGameObject;
-    WallHit: TAffineVector;
-    HasWall: Boolean;
-    WallHeight: Single;
+    Member1264: TXGameObject;
+    Member1262: TAffineVector;
+    Member1033: Boolean;
+    Member1261: Single;
     Occupied: array of array of Boolean;
   end;
 

@@ -10,10 +10,10 @@ type
   TOSWShaderTexEx = class(TObject);
 
   TTextureNeededEvent = procedure(Sender: TObject; var TextureFileName: AnsiString) of object;
-  TShaderTextureEvent = procedure(Sender: TObject; var RCI: TRenderContextInfo) of object;
+  TDeclType1230 = procedure(Sender: TObject; var RCI: TRenderContextInfo) of object;
 
   TOSWCubeMapTarget = (cmtPX, cmtNX, cmtPY, cmtNY, cmtPZ, cmtNZ);
-  TOSWCubePictures = array[TOSWCubeMapTarget] of TPicture;
+  TDeclType1223 = array[TOSWCubeMapTarget] of TPicture;
 
   TGLMagFilter = (maNearest, maLinear);
   TGLMinFilter = (miNearest, miLinear, miNearestMipmapNearest, miLinearMipmapNearest, miNearestMipmapLinear, miLinearMipmapLinear);
@@ -45,14 +45,14 @@ type
   TOSWPicFileImage = class(TOSWPictureImage)
   private
     FFileName: AnsiString;
-    FLoadFailed: Boolean;
+    FField0429: Boolean;
   end;
 
   TOSWCubeMapImage = class(TOSWTextureImage)
   public
     FBitmap: TOSWBitmap32;
     FUpdateCounter: Integer;
-    FPictures: TOSWCubePictures;
+    FPictures: TDeclType1223;
     FFileNames: array[TOSWCubeMapTarget] of AnsiString;
   end;
 
@@ -69,8 +69,8 @@ type
     FLibMaterialName: AnsiString;
     FLibMaterial: TOSWLibMaterial;
     TextureIndex: Integer;
-    OnApply: TShaderTextureEvent;
-    OnUnApply: TShaderTextureEvent;
+    OnApply: TDeclType1230;
+    OnUnApply: TDeclType1230;
     Tag: Integer;
     Applied: Boolean;
   end;

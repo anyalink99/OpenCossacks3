@@ -9,17 +9,17 @@ type
   TXBrushSceneObject = class(TObject)
   public
     SceneObject: TOSWBaseSceneObject;
-    OriginOffset: TAffineVector;
+    Member1093: TAffineVector;
     OriginalPosition: TAffineVector;
-    OriginalDirection: TAffineVector;
-    OriginalUp: TAffineVector;
+    Member1091: TAffineVector;
+    Member1092: TAffineVector;
   end;
 
   TXEditorBrushIntersection = record
     Mode: TXEditorBrushMode;
     Axes: TXEditorBrushIntersectionVectors;
     Target: TXBrushSceneObject;
-    Bounds: TBoundingBox;
+    Bounds: TDeclType1210;
     Origin: TAffineVector;
     XAxis: TAffineVector;
     YAxis: TAffineVector;
@@ -33,27 +33,27 @@ type
     XYColor: TVector;
     YZColor: TVector;
     ZXColor: TVector;
-    PlaneSize: Single;
-    CenterHitRadius: Single;
-    XAxisColor: TVector;
-    YAxisColor: TVector;
-    ZAxisColor: TVector;
-    AxisLength: Single;
+    Member1105: Single;
+    Member0047: Single;
+    Member1269: TVector;
+    Member1272: TVector;
+    Member1275: TVector;
+    Member0018: Single;
     ArrowLength: Single;
-    ArrowRadius: Single;
-    ArrowBottom: Single;
-    ScaleBoxSize: Single;
-    BoundingBoxColor: TVector;
+    Member0015: Single;
+    Member0014: Single;
+    Member1156: Single;
+    Member0040: TVector;
     FMode: TXEditorBrushMode;
-    FShowGroupTransform: Boolean;
-    FShowWorldTransform: Boolean;
+    FField0776: Boolean;
+    FField0778: Boolean;
     RayOrigin: TAffineVector;
     RayDirection: TAffineVector;
-    SelectedTransform: TXEditorBrushIntersection;
-    FShowBoundingBox: Boolean;
-    FShowCustAABBinSP: Boolean;
+    Member1168: TXEditorBrushIntersection;
+    FField0774: Boolean;
+    FField0775: Boolean;
     FProject: TObject;
-    FShowTerrainBrush: Boolean;
+    FField0777: Boolean;
     FShowTrackPoints: Boolean;
   end;
 

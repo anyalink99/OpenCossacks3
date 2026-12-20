@@ -12,12 +12,12 @@ type
     Mesh: TObject;
     Material: TOSWLibMaterial;
     MinDist: Single;
-    MinDist2: Single;
+    Member1070: Single;
     MaxDist: Single;
-    MaxDist2: Single;
-    MinDistIM2: Single;
-    MaxDistIM2: Single;
-    RenderCallback: TRenderPool;
+    Member1058: Single;
+    Member1071: Single;
+    Member1059: Single;
+    Member1129: TRenderPool;
     RenderData: Integer;
   end;
 

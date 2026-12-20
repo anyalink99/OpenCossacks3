@@ -68,15 +68,15 @@ type
   private
     Infos: TXStretchGroupInfoList; { 04 }
     Completed: Boolean; { 08 }
-    RowPriorities: array of Integer; { 0C }
+    Member1141: array of Integer; { 0C }
     Owner: TObject; { 10 }
-    AdditiveMode: Boolean; { 14 }
-    FStretchBrushRestrictMode: Boolean; { 15 }
-    RestrictMin: TAffineVector; { 18 }
-    RestrictMax: TAffineVector; { 24 }
-    UseCenter: Boolean; { 30 }
+    Member0004: Boolean; { 14 }
+    FField0824: Boolean; { 15 }
+    Member1139: TAffineVector; { 18 }
+    Member1138: TAffineVector; { 24 }
+    Member1241: Boolean; { 30 }
     Center: TAffineVector; { 34 }
-    FUsePlayerBounds: Boolean; { 40 }
+    FField0985: Boolean; { 40 }
   end;
 
   { Wave 1 (class-metadata-witness-201-20261214, Niotid): IDR method prefix. }
@@ -88,8 +88,8 @@ type
     FFormation: TXFormationLogicBase; { 3C }
     FRowCount: Integer; { 40 }
     FRows: TPersistentObjectList; { 44 }
-    FWallMode: Boolean; { 48 }
-    FWallObject: TObject; { 4C }
+    FField1014: Boolean; { 48 }
+    FField1015: TObject; { 4C }
   end;
 
   { Wave 1 (class-metadata-witness-201-20261214, Niotid): IDR method prefix. }
@@ -110,14 +110,14 @@ type
     FUseLinesFormation: Boolean; { 76 }
     FShift: Single; { 78 }
     FRowShift: Single; { 7C }
-    FMinMovement: Single; { 80 }
+    FField0475: Single; { 80 }
     FMaxGroupsDist: Single; { 84 }
     FMaxGroupsAngle: Single; { 88 }
     FUseReflect: Boolean; { 8C }
     FStaticDir: Boolean; { 8D }
     FCenter: TAffineVector; { 90 }
     FPreviousDirection: TAffineVector; { 9C }
-    FDesiredDirection: TAffineVector; { A8 }
+    FField0222: TAffineVector; { A8 }
   end;
 
 

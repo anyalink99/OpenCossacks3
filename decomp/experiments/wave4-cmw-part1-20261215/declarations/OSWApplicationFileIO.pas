@@ -11,10 +11,10 @@ type
 
   TOSWApplicationFileIO = class(TComponent)
   public
-    FDlc: TOSWModLibrary;
+    FField0236: TOSWModLibrary;
     FMods: TOSWModLibrary;
     FPaks: TOSWPakCollection;
-    FPackagePath: AnsiString;
+    FField0575: AnsiString;
   end;
 
 implementation

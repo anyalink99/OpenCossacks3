@@ -9,8 +9,8 @@ type
   public
     SkyVisible: Boolean;
     SkyActive: Boolean;
-    UpperBand: TObject;
-    LowerBand: TObject;
+    Member1237: TObject;
+    Member1052: TObject;
     FDateTimeManager: TObject;
     FColorTableInterface: TObject;
     FStars: TObject;

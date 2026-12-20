@@ -83,12 +83,12 @@ type
     FPause: Boolean; { 12 }
     FLoop: Boolean; { 13 }
     FPriority: Integer; { 14 }
-    FFadeOnClear: Boolean; { 18 }
-    FRemainingDelay: Double; { 20 }
+    FField0273: Boolean; { 18 }
+    FField0688: Double; { 20 }
     FActiveSound: TXSoundItem; { 28 }
     FOwner: TXAmbientThreadCollection; { 2C }
-    FLowRange: Single; { 30 }
-    FHighRange: Single; { 34 }
+    FField0435: Single; { 30 }
+    FField0381: Single; { 34 }
     FUseRanges: Boolean; { 38 }
     FCurrentRange: Byte; { 39 }
     FFadeIn: Boolean; { 3A }

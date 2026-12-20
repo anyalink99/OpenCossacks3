@@ -30,25 +30,25 @@ type
     FWidth: Integer;                             { 04 }
     FHeight: Integer;                            { 08 }
     FCells: TXWorldCells;                        { 0C }
-    FPathGrid: TXAStarCellArray;                 { 10 }
+    FField0582: TXAStarCellArray;                 { 10 }
     FCellSize: Word;                             { 14 }
     FMaxPathCost: Integer;                       { 18 }
     FBlockSize: Integer;                         { 1C }
-    FDirtyGrid: TXPathCellChangedArray;          { 20 }
-    FFormationWaypoints: TAffineVectorList;      { 24 }
-    FWaypointLists: array[0..5] of TAffineVectorList; { 28 }
-    FPathValues: TSingleList;                    { 40 }
-    FPathIndices: TIntegerList;                  { 44 }
-    FRouteLists: array[0..1] of TAffineVectorList;    { 48 }
+    FField0229: TXPathCellChangedArray;          { 20 }
+    FField0309: TAffineVectorList;      { 24 }
+    FField1017: array[0..5] of TAffineVectorList; { 28 }
+    FField0587: TSingleList;                    { 40 }
+    FField0583: TIntegerList;                  { 44 }
+    FField0713: array[0..1] of TAffineVectorList;    { 48 }
     FPathGridDirty: Boolean;                     { 50 }
-    FPathPending: Boolean;                       { 51 }
-    FPriorityProbe: TXCollisionInterface;        { 54 }
-    FPathThread: TThread;                        { 58 }
+    FField0585: Boolean;                       { 51 }
+    FField0642: TXCollisionInterface;        { 54 }
+    FField0586: TThread;                        { 58 }
     FTrackNodes: TXTrackNodeSet;                 { 5C }
     FTopology: TXTopology;                       { 60 }
-    FPrioritiesDirty: Boolean;                   { 64 }
-    FTrackPriorityChanges: Boolean;              { 65 }
-    FPriorityLevels: TXQuadTrees;                { 68 }
+    FField0640: Boolean;                   { 64 }
+    FField0954: Boolean;              { 65 }
+    FField0641: TXQuadTrees;                { 68 }
   end;
 
 implementation

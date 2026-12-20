@@ -9,7 +9,7 @@ type
     Clock: TObject;
     FStaticTables: TObject;
     FLightPatterns: TObject;
-    StaticIndex: Integer;
+    Member1200: Integer;
     FFileName: AnsiString;
   end;
 

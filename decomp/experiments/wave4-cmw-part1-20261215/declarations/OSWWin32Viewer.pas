@@ -15,10 +15,10 @@ type
     FDeviceContext: Cardinal;
     FOnMouseEnter: TNotifyEvent;
     FOnMouseLeave: TNotifyEvent;
-    FMouseInWindow: Boolean;
-    FGLAvailable: Boolean;
-    FLastClientOrigin: TPoint;
-    FModeUpdating: Boolean;
+    FField0482: Boolean;
+    FField0333: Boolean;
+    FField0407: TPoint;
+    FField0479: Boolean;
     FOnTouchMove: TTouchEvent;
     FOnTouchUp: TTouchEvent;
     FOnTouchDown: TTouchEvent;

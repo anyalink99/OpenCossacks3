@@ -21,16 +21,16 @@ type
     FArrowMaterialWidth: Single;
     FArrowOffsetBase: Single;
     FArrowOffsetTop: Single;
-    FDrawStart: TAffineVector;
-    FDrawEnd: TAffineVector;
-    FFixedHeight: Boolean;
-    FDrawHeight: Single;
-    FSelectionCenter: TOSWCoordinates;
-    FSelectionStart: TOSWCoordinates;
+    FField0240: TAffineVector;
+    FField0238: TAffineVector;
+    FField0291: Boolean;
+    FField0239: Single;
+    FField0757: TOSWCoordinates;
+    FField0763: TOSWCoordinates;
     FProcedural: Boolean;
     FMaterialName: AnsiString;
     FMaterialLibrary: TXMaterialLibraryInterface;
-    FOverrideOpacity: Boolean;
+    FField0569: Boolean;
     FOpacity: Single;
   end;
 

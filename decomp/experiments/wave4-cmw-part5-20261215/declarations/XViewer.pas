@@ -14,7 +14,7 @@ type
     FMode: TXViewerMode;
     FCamera: TOSWCamera;
     FParentWindow: HWND;
-    FScreenForm: TForm;
+    FField0751: TForm;
     FOnMouseLeave: TNotifyEvent;
     FOnMouseEnter: TNotifyEvent;
     FOnMouseDown: TMouseEvent;

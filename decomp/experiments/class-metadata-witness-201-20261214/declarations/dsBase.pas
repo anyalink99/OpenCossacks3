@@ -47,7 +47,7 @@ type
   TDSVariable = class(TDSBaseDataObject)
   private
     ReservVal: Cardinal; { 1C }
-    StorageLocation: TPoint; { 20 }
+    Member1201: TPoint; { 20 }
   end;
 
 

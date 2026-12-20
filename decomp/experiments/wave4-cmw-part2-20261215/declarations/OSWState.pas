@@ -5,7 +5,7 @@ interface
 uses OSWBase;
 
 type
-  TOSWMaterialColors = record
+  TDeclType1224 = record
     Emission: TVector;
     Ambient: TVector;
     Diffuse: TVector;
@@ -41,57 +41,57 @@ type
 
   TOSWStateCache = class(TObject)
   public
-    FMaterialColors: array[0..1] of TOSWMaterialColors;
-    FMaterialShininess: array[0..1] of Integer;
-    EnabledStates: TOSWStates;
-    FBoundTextures: array[0..7] of Integer;
-    FrontPolygonMode: Cardinal;
-    BackPolygonMode: Cardinal;
-    FrontFaceCCW: Boolean;
-    FTextureMatrixIdentity: Boolean;
-    FTextureMappingMode: Integer;
-    FramebufferDepth: Integer;
-    FramebufferStack: array[1..8] of TOSWFBOHandle;
-    ShaderDepth: Integer;
-    ShaderStack: array[1..8] of TOSWUpdateAbleComponent;
-    ShaderOptions: TOSWSpecialTags;
-    ShaderTextureLevels: TOSWTexUnits;
-    BoneMatricesLocation: Integer;
+    FField0466: array[0..1] of TDeclType1224;
+    FField0470: array[0..1] of Integer;
+    Member0085: TOSWStates;
+    FField0143: array[0..7] of Integer;
+    Member0709: Cardinal;
+    Member0022: Cardinal;
+    Member0708: Boolean;
+    FField0855: Boolean;
+    FField0854: Integer;
+    Member0671: Integer;
+    Member0672: array[1..8] of TOSWFBOHandle;
+    Member1173: Integer;
+    Member1181: array[1..8] of TOSWUpdateAbleComponent;
+    Member1179: TOSWSpecialTags;
+    Member1183: TOSWTexUnits;
+    Member0039: Integer;
     DrawState: Integer;
-    DepthWriteMask: Boolean;
-    DepthFunc: TComparisonFunction;
-    FDepthRange: array[0..1] of Double;
+    Member0071: Boolean;
+    Member0070: TComparisonFunction;
+    FField0219: array[0..1] of Double;
     AlphaFunction: TComparisonFunction;
-    AlphaReference: Single;
+    Member0008: Single;
     FBlendSource: TBlendFunction;
-    BlendSourceAlpha: TBlendFunction;
-    FBlendDestination: TDstBlendFunction;
-    BlendDestinationAlpha: TDstBlendFunction;
+    Member0029: TBlendFunction;
+    FField0126: TDstBlendFunction;
+    Member0024: TDstBlendFunction;
     LineWidth: Single;
     LineStippleFactor: Integer;
     LineStipplePattern: Word;
     FCullFace: TCullFaceMode;
-    PolygonFactor: Single;
-    PolygonUnits: Single;
-    FTextureCompressionHint: THintType;
-    FPolygonSmoothHint: THintType;
-    FFragmentShaderDerivitiveHint: THintType;
-    FLineSmoothHint: THintType;
-    FMultisampleFilterHint: THintType;
+    Member1107: Single;
+    Member1108: Single;
+    FField0853: THintType;
+    FField0608: THintType;
+    FField0320: THintType;
+    FField0427: THintType;
+    FField0512: THintType;
     ColorMaterialFace: Cardinal;
-    ColorMaterialMode: Cardinal;
-    ScissorBox: TVector4i;
+    Member0055: Cardinal;
+    Member1158: TVector4i;
     FPointSize: Single;
-    FLogicOperation: TLogicOp;
+    FField0434: TLogicOp;
     FStencilFunction: TComparisonFunction;
-    FStencilValueMask: Cardinal;
-    FStencilReference: Integer;
-    FStencilFail: TStencilOp;
-    FStencilDepthFail: TStencilOp;
-    FStencilDepthPass: TStencilOp;
-    FStencilClearValue: Cardinal;
-    FColorClearValue: TVector;
-    FDepthClearValue: Single;
+    FField0815: Cardinal;
+    FField0814: Integer;
+    FField0813: TStencilOp;
+    FField0811: TStencilOp;
+    FField0812: TStencilOp;
+    FField0810: Cardinal;
+    FField0172: TVector;
+    FField0218: Single;
   end;
 
 implementation

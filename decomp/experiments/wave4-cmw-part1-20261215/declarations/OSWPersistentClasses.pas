@@ -26,7 +26,7 @@ type
     FCount: Integer;
     FCapacity: Integer;
     FGrowthDelta: Integer;
-    FReleaseStorageOnClear: Boolean;
+    FField0687: Boolean;
   end;
 
 implementation

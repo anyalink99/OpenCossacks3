@@ -158,15 +158,15 @@ type
     FAlphaDisabled: Boolean; { 171 }
     FAlphaInvisible: Boolean; { 172 }
     FEnabled: Boolean; { 173 }
-    FAlphaFactor: Single; { 174 }
+    FField0103: Single; { 174 }
     FAxisAligned: Boolean; { 178 }
     FAxisAlignedX: Byte; { 179 }
     FAxisAlignedY: Byte; { 17A }
     FAxisAlignedToCamera: Boolean; { 17B }
-    FAxisAlignedToCamMatrix: TMatrix; { 17C }
+    FField0123: TMatrix; { 17C }
     FAxisAlignedToCamDir: Byte; { 1BC }
     FAxisAlignedToCamRot: TAffineVector; { 1C0 }
-    FAxisAlignedToCamAngles: TBaseVectorList; { 1CC TVectorList }
+    FField0122: TBaseVectorList; { 1CC TVectorList }
     FAxisAlignedToCamEul: Integer; { 1D0 }
     FPolygonOffsetFactor: Single; { 1D4 }
     FPolygonOffsetUnits: Single; { 1D8 }
@@ -273,7 +273,7 @@ type
     FAnimEndFrame: Integer; { 44 }
     FAnimFadeTime: Single; { 48 }
     FShaderUniforms: TObject; { 4C }
-    FPendingFree: Boolean; { 50 }
+    FField0591: Boolean; { 50 }
   end;
 
 

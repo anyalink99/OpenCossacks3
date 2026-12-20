@@ -9,8 +9,8 @@ uses Classes, OSWScene, OSWVectorTypes, OSWVectorLists, XGameObject;
 type
   TXCameraRestrictInfo = record
     MinX, MaxX, MinZ, MaxZ: Single;
-    MinTargetHeight, SphereHeight, MinSphereHeight: Single;
-    SphereLength, MinSphereLength: Single;
+    MinTargetHeight, SphereHeight, Member1074: Single;
+    SphereLength, Member1075: Single;
   end;
 
   TXCameraElasticInfo = record
@@ -34,106 +34,106 @@ type
   private
     FOwner: TList; { E8 }
     FName: array[0..5] of Integer; { EC }
-    FMoveStartX: Single; { 104 }
-    FMoveStartZ: Single; { 108 }
-    FMoveEndX: Single; { 10C }
-    FMoveEndZ: Single; { 110 }
-    FMoveToTarget: Boolean; { 114 }
-    FEaseMovement: Boolean; { 115 }
+    FField0502: Single; { 104 }
+    FField0503: Single; { 108 }
+    FField0497: Single; { 10C }
+    FField0498: Single; { 110 }
+    FField0506: Boolean; { 114 }
+    FField0242: Boolean; { 115 }
     FMoveTime: Single; { 118 }
-    FMoveDuration: Single; { 11C }
-    FFollowTerrain: Boolean; { 120 }
+    FField0496: Single; { 11C }
+    FField0302: Boolean; { 120 }
     FMoveDirection: TAffineVector; { 124 }
-    FTransitionTime: Single; { 130 }
-    FCameraFrom: TAffineVector; { 134 }
-    FTargetFrom: TAffineVector; { 140 }
-    FCameraTo: TAffineVector; { 14C }
-    FTargetTo: TAffineVector; { 158 }
-    FTransitionActive: Boolean; { 164 }
-    FViewDirection: TVector; { 168 }
-    FViewUp: TVector; { 178 }
-    FViewRight: TVector; { 188 }
-    FViewLeft: TVector; { 198 }
-    FHorizontalLeft: TAffineVector; { 1A8 }
-    FHorizontalForward: TAffineVector; { 1B4 }
-    FMoveScale: Single; { 1C0 }
-    FRotateScale: Single; { 1C4 }
+    FField0960: Single; { 130 }
+    FField0149: TAffineVector; { 134 }
+    FField0845: TAffineVector; { 140 }
+    FField0151: TAffineVector; { 14C }
+    FField0848: TAffineVector; { 158 }
+    FField0957: Boolean; { 164 }
+    FField1001: TVector; { 168 }
+    FField1005: TVector; { 178 }
+    FField1004: TVector; { 188 }
+    FField1003: TVector; { 198 }
+    FField0384: TAffineVector; { 1A8 }
+    FField0383: TAffineVector; { 1B4 }
+    FField0501: Single; { 1C0 }
+    FField0712: Single; { 1C4 }
     FRelativeMarkQuarter: Byte; { 1C8 }
     FMoveToMarkObject: Boolean; { 1C9 }
     FTurnToMarkObject: Boolean; { 1CA }
     FTracking: Boolean; { 1CB }
-    FFollowDistance: Single; { 1CC }
-    FFollowOffset: TAffineVector; { 1D0 }
-    FFollowObject: TObject; { 1DC }
-    FFollowEnabled: Boolean; { 1E0 }
-    FFollowObjectName: String; { 1E4 }
-    FFollowGroupName: String; { 1E8 }
-    FPositionDirty: Boolean; { 1EC }
+    FField0294: Single; { 1CC }
+    FField0299: TAffineVector; { 1D0 }
+    FField0297: TObject; { 1DC }
+    FField0295: Boolean; { 1E0 }
+    FField0298: String; { 1E4 }
+    FField0296: String; { 1E8 }
+    FField0609: Boolean; { 1EC }
     FRestrictInfo: TXCameraRestrictInfo; { 1F0 }
     FElasticInfo: TXCameraElasticInfo; { 214 }
     FFreeRotationInfo: TXCameraFreeRotationInfo; { 24C }
-    FAllowElasticMode: Boolean; { 26C }
-    FTransitionDirection: TAffineVector; { 270 }
-    FDirectionFrom: TAffineVector; { 27C }
-    FCurrentMoveVelocity: Single; { 288 }
-    FMovingTargetOffset: Single; { 28C }
-    FMovingCameraOffset: Single; { 290 }
+    FField0100: Boolean; { 26C }
+    FField0958: TAffineVector; { 270 }
+    FField0228: TAffineVector; { 27C }
+    FField0195: Single; { 288 }
+    FField0508: Single; { 28C }
+    FField0507: Single; { 290 }
     FElasticDistance: Single; { 294 }
     FHeightTarget: Single; { 298 }
-    FElasticModes: Word; { 29C }
+    FField0244: Word; { 29C }
     FElasticRotateFactor: Single; { 2A0 }
     FElasticVRotateFactor: Single; { 2A4 }
     FElasticMoveFactor: Single; { 2A8 }
-    FElapsedStepTime: array[0..7] of Double; { 2B0 }
+    FField0243: array[0..7] of Double; { 2B0 }
     FElasticTargetObject: TXGameObject; { 2F0 }
-    FFollowPosition: TAffineVector; { 2F4 }
+    FField0300: TAffineVector; { 2F4 }
     FCameraPosition: TAffineVector; { 300 }
     FTargetPosition: TAffineVector; { 30C }
-    FNearestGroupIndex: Integer; { 318 }
+    FField0525: Integer; { 318 }
     FBounded: Boolean; { 31C }
-    FDisableAutoHeight: Boolean; { 31D }
+    FField0230: Boolean; { 31D }
     FProgressEnabled: Boolean; { 31E }
-    FFreeRotation: Boolean; { 31F }
-    FZoomRatio: Single; { 320 }
+    FField0322: Boolean; { 31F }
+    FField1028: Single; { 320 }
     FPitchAngle: Single; { 324 }
-    FPitchMinimum: Single; { 328 }
-    FPitchMaximum: Single; { 32C }
-    FBoundaryPlayer: TObject; { 330 }
+    FField0602: Single; { 328 }
+    FField0601: Single; { 32C }
+    FField0139: TObject; { 330 }
     FBoundary: TAffineVectorList; { 334 }
     FDistToGroups: Single; { 338 }
-    FBoundaryRefreshInterval: Single; { 33C }
-    FBoundaryRefreshProgress: Single; { 340 }
-    FBoundaryInsetFactor: Single; { 344 }
-    FBoundaryReturnDistance: Single; { 348 }
+    FField0140: Single; { 33C }
+    FField0141: Single; { 340 }
+    FField0138: Single; { 344 }
+    FField0142: Single; { 348 }
     FDynamicFocalLength: Boolean; { 34C }
     FMinFocalLength: Single; { 350 }
     FMaxFocalLength: Single; { 354 }
-    FStartFocalLength: Single; { 358 }
-    FEndFocalLength: Single; { 35C }
+    FField0796: Single; { 358 }
+    FField0247: Single; { 35C }
     FFocalLengthPower: Single; { 360 }
     FDynamicDOF: Boolean; { 364 }
     FPowerDOF: Single; { 368 }
-    FLengthDOF: Single; { 36C }
+    FField0423: Single; { 36C }
     FMinLengthDOF: Single; { 370 }
     FMaxLengthDOF: Single; { 374 }
-    FStartLengthDOF: Single; { 378 }
-    FEndLengthDOF: Single; { 37C }
-    FNearDOF: Single; { 380 }
+    FField0797: Single; { 378 }
+    FField0248: Single; { 37C }
+    FField0524: Single; { 380 }
     FMinNearDOF: Single; { 384 }
     FMaxNearDOF: Single; { 388 }
-    FStartNearDOF: Single; { 38C }
-    FEndNearDOF: Single; { 390 }
-    FFarDOF: Single; { 394 }
+    FField0798: Single; { 38C }
+    FField0249: Single; { 390 }
+    FField0279: Single; { 394 }
     FMinFarDOF: Single; { 398 }
     FMaxFarDOF: Single; { 39C }
-    FStartFarDOF: Single; { 3A0 }
-    FEndFarDOF: Single; { 3A4 }
-    FTargetObjectDistance: Single; { 3A8 }
+    FField0795: Single; { 3A0 }
+    FField0246: Single; { 3A4 }
+    FField0847: Single; { 3A8 }
     FMaxTargetHeight: Single; { 3AC }
-    FSmoothedMaxTargetHeight: Single; { 3B0 }
-    FDesiredTargetHeight: Single; { 3B4 }
+    FField0782: Single; { 3B0 }
+    FField0223: Single; { 3B4 }
     FFogDistance: Single; { 3B8 }
-    FDynamicFogDepth: Boolean; { 3BC }
+    FField0241: Boolean; { 3BC }
     FDynFogStart: Single; { 3C0 }
     FDynFogEnd: Single; { 3C4 }
     FDynFogDensity: Single; { 3C8 }
@@ -160,19 +160,19 @@ type
     UpZ: Single;
     FocalLength: Single;
     DepthOfView: Single;
-    MoveScale: Single;
-    RotateScale: Single;
+    Member1078: Single;
+    Member1140: Single;
     RelativeMarkQuarter: Byte;
     MoveToMarkObject: Boolean;
     TurnToMarkObject: Boolean;
     Tracking: Boolean;
-    FollowDistance: Single;
+    Member0535: Single;
     TrackingOffsetX: Single;
     TrackingOffsetY: Single;
     TrackingOffsetZ: Single;
-    FollowObjectName: String;
-    FollowGroupName: String;
-    FollowEnabled: Boolean;
+    Member0538: String;
+    Member0537: String;
+    Member0536: Boolean;
   end;
 
   { Wave 3 Batch 4 (Niotid): detached TypeInfo unit XCamera (0x7A50A4); $M- class with InitTable (two TXCameraInfo records). }

@@ -19,8 +19,8 @@ type
   TImposterReference = (irCenter, irTop, irBottom);
   TSIBLigthing = (siblNoLighting, siblStaticLighting, siblLocalLighting);
 
-  TImposterRadiusEvent = procedure(Sender: TObject; var Radius: Single) of object;
-  TImposterRenderEvent = procedure(Sender: TObject; var RCI: TRenderContextInfo) of object;
+  TDeclType1221 = procedure(Sender: TObject; var Radius: Single) of object;
+  TDeclType1222 = procedure(Sender: TObject; var RCI: TRenderContextInfo) of object;
   TLoadingImposterEvent = function(Sender: TObject; ImpostoredObject: TObject; DestImposter: TObject): TOSWBitmap32 of object;
   TImposterLoadedEvent = procedure(Sender: TObject; ImpostoredObject: TObject; DestImposter: TObject) of object;
 
@@ -36,33 +36,33 @@ type
     Material: TOSWLibMaterial;
     AspectRatio: Single;
     FModulate: Boolean;
-    OnRadius: TImposterRadiusEvent;
-    OnRender: TImposterRenderEvent;
-    SceneAmbient: TVector;
+    OnEvent1085: TDeclType1221;
+    OnRender: TDeclType1222;
+    Member1157: TVector;
     LightPosition: TAffineVector;
     LightDirection: TVector;
-    LightAmbient: TVector;
-    LightDiffuse: TVector;
-    FVertexBuffer: TAffineVectorList;
-    FTexCoordBuffer: TAffineVectorList;
-    FNormalBuffer: TAffineVectorList;
+    Member1050: TVector;
+    Member1051: TVector;
+    FField0995: TAffineVectorList;
+    FField0851: TAffineVectorList;
+    FField0531: TAffineVectorList;
     Framebuffer: TOSWFBOHandle;
-    FMipmapsGenerated: Boolean;
+    FField0476: Boolean;
     FRight: TVector;
     FUp: TVector;
     FBuildOffset: TVector;
-    FQuadVertices: array[0..3] of TVector;
+    FField0667: array[0..3] of TVector;
     FNormal: TAffineVector;
-    FBillboardRadius: Single;
+    FField0124: Single;
     FSavedLighting: Boolean;
-    FSavedCull: Boolean;
-    FSavedTexture: Boolean;
-    FSavedAlphaTest: Boolean;
+    FField0728: Boolean;
+    FField0740: Boolean;
+    FField0717: Boolean;
     FSavedBlend: Boolean;
-    FSavedAlphaFunc: TComparisonFunction;
-    FSavedAlphaRef: Single;
-    FSavedSource: TBlendFunction;
-    FSavedDestination: TDstBlendFunction;
+    FField0715: TComparisonFunction;
+    FField0716: Single;
+    FField0739: TBlendFunction;
+    FField0730: TDstBlendFunction;
     FSavedColor: TVector;
   end;
 
@@ -91,7 +91,7 @@ type
   public
     FSamples: Integer;
     FElevation: Single;
-    SampleBaseIndex: Integer;
+    Member1143: Integer;
   end;
 
   TStaticImposter = class(TImposter)
@@ -105,7 +105,7 @@ type
     FSamplesPerAxis: TPoint;
     FInvSamplesPerAxis: TVector2f;
     FSamplingRatioBias: Single;
-    InvSamplingRatioBias: Single;
+    Member1043: Single;
     FSamplesAlphaScale: Single;
   end;
 

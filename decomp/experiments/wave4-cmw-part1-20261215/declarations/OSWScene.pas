@@ -51,7 +51,7 @@ type
   TOSWBaseSceneObject = class(TOSWUpdateAbleComponent)
   public
     FAbsoluteMatrix: PMatrix;
-    FInverseAbsoluteMatrix: PMatrix;
+    FField0396: PMatrix;
     FMatrix: PMatrix;
     ObjectStyle: TOSWObjectStyles;
     FListHandle: TOSWListHandle;
@@ -67,7 +67,7 @@ type
     FUpdateCount: Integer;
     FShowAxes: Boolean;
     FRotation: TOSWCoordinates;
-    FUpdatingTransformation: Boolean;
+    FField0978: Boolean;
     FObjectsSorting: TOSWObjectsSorting;
     FVisibilityCulling: TOSWVisibilityCulling;
     FOnProgress: TOSWProgressEvent;
@@ -75,7 +75,7 @@ type
     FOnStructureChanged: TNotifyEvent;
     FBehaviours: TOSWBehaviours;
     FEffects: TOSWObjectEffects;
-    FSpatialData: TObject;
+    FField0788: TObject;
     FTagFloat: Single;
   end;
 
@@ -116,7 +116,7 @@ type
     ModelViewMatrix: TMatrix;
     FModelViewMatrixStack: array of TMatrix;
     FProjectionMatrixStack: array of TMatrix;
-    ViewMatrix: TMatrix;
+    Member1257: TMatrix;
     CameraPosition: TVector;
     Viewport: TRectangle;
     FFaceCulling: Boolean;
@@ -142,20 +142,20 @@ type
     Camera: TOSWCamera;
     FFrameCount: Integer;
     FFramesPerSecond: Single;
-    FFirstPerformanceCounter: Int64;
-    FLastFrameSeconds: Single;
+    FField0289: Int64;
+    FField0410: Single;
     FOnChange: TNotifyEvent;
     FOnStructuralChange: TNotifyEvent;
-    FOnPrepareContext: TNotifyEvent;
-    FOnBeforeRender: TNotifyEvent;
-    FOnViewerBeforeRender: TNotifyEvent;
-    FOnPostRender: TNotifyEvent;
-    FOnAfterRender: TNotifyEvent;
-    FOnBeforeDraw: TDirectRenderEvent;
+    FField0550: TNotifyEvent;
+    FField0542: TNotifyEvent;
+    FField0562: TNotifyEvent;
+    FField0549: TNotifyEvent;
+    FField0539: TNotifyEvent;
+    FField0541: TDirectRenderEvent;
     FOnAfterDraw: TDirectRenderEvent;
     FDrawState: TDrawState;
-    FDeferredObjects: TPersistentObjectList;
-    FDeferredDistances: TSingleList;
+    FField0212: TPersistentObjectList;
+    FField0210: TSingleList;
   end;
 
   TOSWNonVisualViewer = class(TComponent)

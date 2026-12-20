@@ -15,17 +15,17 @@ type
     FLoadFlags: TXLODActorLibLoadStates;
     FPreload: Boolean;
     FMaterialLibraryInterfaceName: AnsiString;
-    FMaterialLibraryItem: TObject;
+    FField0469: TObject;
   end;
 
   TXLODActorLibrary = class(TCollection)
   public
     FDummyCollection: TObject;
-    FMaterialLibraries: TObject;
+    FField0468: TObject;
     FMeshObjectsLibrary: TObject;
     FActorNames: TStringList;
-    FActorNamesDirty: Boolean;
-    FAnimationGroupRules: TStrings;
+    FField0095: Boolean;
+    FField0107: TStrings;
   end;
 
 implementation

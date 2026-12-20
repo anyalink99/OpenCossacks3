@@ -12,32 +12,32 @@ type
   TXWallConstructor = class(TObject)
   private
     FProject: TObject; { 04 }
-    FirstPlacementPoint: TAffineVector; { 08 }
-    LastPlacementPoint: TAffineVector; { 14 }
-    FirstPlacementBlockName: String; { 20 }
-    LastPlacementBlockName: String; { 24 }
+    Member0398: TAffineVector; { 08 }
+    Member1047: TAffineVector; { 14 }
+    Member0397: String; { 20 }
+    Member1046: String; { 24 }
     FPlayers: TOSWCadenceAbleComponent; { 28 }
     FCastleTypes: TCollection; { 2C }
     FCastles: TCollection; { 30 }
     FCurrentCastle: TCollectionItem; { 34 }
-    SelectedBlock: TCollectionItem; { 38 }
-    StartBlock: TCollectionItem; { 3C }
+    Member1166: TCollectionItem; { 38 }
+    Member1195: TCollectionItem; { 3C }
     EndBlock: TCollectionItem; { 40 }
-    SelectedCastleType: TCollectionItem; { 44 }
-    StartTemplate: TCollectionItem; { 48 }
-    WallTemplate: TCollectionItem; { 4C }
-    EndTemplate: TCollectionItem; { 50 }
+    Member1167: TCollectionItem; { 44 }
+    Member1198: TCollectionItem; { 48 }
+    Member1265: TCollectionItem; { 4C }
+    Member0088: TCollectionItem; { 50 }
     FConstructorMode: Byte; { 54 }
     SelectionCount: Integer; { 58 }
-    PlacementOrigin: TAffineVector; { 5C }
-    PlacementCommitted: Boolean; { 68 }
-    UseBlockSpacing: Boolean; { 69 }
-    UseStartAngle: Boolean; { 6A }
+    Member1104: TAffineVector; { 5C }
+    Member1102: Boolean; { 68 }
+    Member1239: Boolean; { 69 }
+    Member1247: Boolean; { 6A }
     StartAngle: Single; { 6C }
-    UseEndAngle: Boolean; { 70 }
+    Member1243: Boolean; { 70 }
     EndAngle: Single; { 74 }
-    AlignWallLength: Boolean; { 78 }
-    CastleWalls: TPersistentObjectList; { 7C }
+    Member0006: Boolean; { 78 }
+    Member0045: TPersistentObjectList; { 7C }
   end;
 
 

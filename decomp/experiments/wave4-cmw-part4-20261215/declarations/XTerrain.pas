@@ -16,9 +16,9 @@ type
     FHeight: Integer;
     SpacePartition: TOSWBaseSceneObject;
     FWaterManager: TObject;
-    ShaderLODs: TObject;
+    Member1176: TObject;
     Borders: TXTerrainBordersClass;
-    FRayCastPrecison: Single;
+    FField0676: Single;
   end;
 
 implementation

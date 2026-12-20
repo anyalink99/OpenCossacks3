@@ -49,13 +49,13 @@ type
     Config: TObject;                             { $368 TXConfig }
     Hardware: TXHardwareInfo;                    { $36C }
     Modified: Boolean;                           { $370 }
-    HardwareInfoLoaded: Boolean;                 { $371 }
-    CPUScore: Integer;                           { $374 }
-    RAMScore: Integer;                           { $378 }
-    VideoPreset: Integer;                        { $37C }
-    VideoScore: Integer;                         { $380 }
-    VideoShaderScore: Integer;                   { $384 }
-    ShowScores: Boolean;                         { $388 }
+    Member1032: Boolean;                 { $371 }
+    Member0058: Integer;                           { $374 }
+    Member1116: Integer;                           { $378 }
+    Member1254: Integer;                        { $37C }
+    Member1255: Integer;                         { $380 }
+    Member1256: Integer;                   { $384 }
+    Member1184: Boolean;                         { $388 }
   end;
 
 implementation

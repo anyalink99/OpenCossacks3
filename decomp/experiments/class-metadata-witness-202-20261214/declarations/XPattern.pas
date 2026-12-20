@@ -147,7 +147,7 @@ type
   TXPatternCollection = class(TObject)
   private
     FPatterns: TPersistentObjectList; { 04 }
-    FPlacementMask: TOSWBaseSceneObject; { 08 }
+    FField0603: TOSWBaseSceneObject; { 08 }
     FSpacePartition: TObject; { 0C }
     FTerrain: TOSWCameraInvariantObject; { 10 }
     FWorld: TObject; { 14 }

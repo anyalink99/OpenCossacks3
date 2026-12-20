@@ -15,7 +15,7 @@ type
     NewTime: Double;
   end;
 
-  TOSWMaterialColors = record
+  TDeclType1224 = record
     Emission: TVector;
     Ambient: TVector;
     Diffuse: TVector;
@@ -95,8 +95,8 @@ type
     Flags: TMatrix2b;
     Level: ShortInt;
     Mode: Byte;
-    EdgeX: ShortInt;
-    EdgeY: ShortInt;
+    Member0083: ShortInt;
+    Member0084: ShortInt;
     NeedsUpdate: Boolean;
   end;
 
@@ -186,13 +186,13 @@ type
     FNormalsOrientation: Byte;      { $A8 }
     FMaterialLibrary: TObject;      { $AC }
     FLightmapLibrary: TObject;      { $B0 }
-    FDimensionsCache: TVector;      { $B4 }
+    FField0225: TVector;      { $B4 }
     FUseMeshMaterials: Boolean;     { $C4 }
     FOverlaySkeleton: Boolean;      { $C5 }
     FIgnoreMissingTextures: Boolean;{ $C6 }
     FAutoCentering: Byte;           { $C7 }
     FAutoScaling: TObject;          { $C8 }
-    FMaterialCachePrepared: Boolean;{ $CC }
+    FField0465: Boolean;{ $CC }
     FConnectivity: TObject;         { $D0 }
     FMeshObjects: TObject;          { $D4 }
     FSkeleton: TObject;             { $D8 -> size $DC (220) }
@@ -236,9 +236,9 @@ type
     FPaths: TObject;                                { $0C }
     FAutoStartNextPath: Boolean;                    { $10 }
     FActivePathIndex: Integer;                      { $14 }
-    FOnAllPathTravelledOver: TNotifyEvent;          { $18 }
-    FOnPathTravelStart: TPathTravelStartEvent;      { $20 }
-    FOnPathTravelStop: TPathTravelStopEvent;        { $28 -> size $30 (48) }
+    FField0540: TNotifyEvent;          { $18 }
+    FField0547: TPathTravelStartEvent;      { $20 }
+    FField0548: TPathTravelStopEvent;        { $28 -> size $30 (48) }
   end;
 
   TOSWObjectPrePostEffect = class(TOSWBehaviour)
@@ -379,9 +379,9 @@ type
 
   TXStretchLogicBase = class(TObject)
   public
-    RowSpacing: Single;             { $04 }
-    MinimumSpan: Single;            { $08 }
-    MaximumSpan: Single;            { $0C }
+    Member1142: Single;             { $04 }
+    Member1073: Single;            { $08 }
+    Member1063: Single;            { $0C }
     Direction: TAffineVector;       { $10 }
     UseDirection: Boolean;          { $1C }
     UseCollision: Boolean;          { $1D -> size $20 (32) }
@@ -398,7 +398,7 @@ type
     FTrackPointTurnStep: Single;    { $1C }
     FTrackPointIdleName: AnsiString;   { $20 }
     FTrackPointPresetName: AnsiString; { $24 }
-    CachedPreset: TObject;          { $28 }
+    Member0041: TObject;          { $28 }
     FExecuteStateName: AnsiString;  { $2C }
     StateIndex: Integer;            { $30 }
     FTrackPointMode: TXMovementMode;{ $34 -> size $38 (56) }

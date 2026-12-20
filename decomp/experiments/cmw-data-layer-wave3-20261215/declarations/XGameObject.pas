@@ -16,54 +16,54 @@ type
     FOwnerPlayer: TObject; { A8 }
     FGroup: Pointer; { AC }
     FStateTargetObject: TObject; { B0 }
-    FLastCollisionOther: TXGameObject; { B4 }
+    FField0408: TXGameObject; { B4 }
     FStateTargetPosition: TAffineVector; { B8 }
-    FSTArrowAngle: Single; { C4 }
+    FField0794: Single; { C4 }
     FObjectData: TXProperties; { C8 }
-    FMoveData: TObject; { CC }
+    FField0495: TObject; { CC }
     FCollisionData: TXCollisionInterface; { D0 }
     FAnimationController: TXAnimationController; { D4 }
     FDecal: TOSWCustomSceneObject; { D8 }
-    FLocalUp: TAffineVector; { DC }
-    FCachedUp: TAffineVector; { E8 }
-    FLocalDirection: TAffineVector; { F4 }
-    FCachedDirection: TAffineVector; { 100 }
-    FDirectionCacheDirty: Boolean; { 10C }
-    FOnHeightChanged: TNotifyEvent; { 110 }
-    OnAnimationEndFrame: TNotifyEvent; { 118 }
-    OnAnimationStartFrame: TNotifyEvent; { 120 }
-    FOnStateFrameChanged: String; { 128 }
-    FOnStateEndFrameReached: String; { 12C }
-    FOnStateStartFrameReached: String; { 130 }
-    FOnStateFrameChangedIndex: Integer; { 134 }
-    FOnStateEndFrameReachedIndex: Integer; { 138 }
-    FOnStateStartFrameReachedIndex: Integer; { 13C }
-    FStateInterval: Single; { 140 }
-    FLastStateTime: Double; { 148 }
+    FField0433: TAffineVector; { DC }
+    FField0148: TAffineVector; { E8 }
+    FField0432: TAffineVector; { F4 }
+    FField0146: TAffineVector; { 100 }
+    FField0226: Boolean; { 10C }
+    FField0544: TNotifyEvent; { 110 }
+    OnEvent1081: TNotifyEvent; { 118 }
+    OnEvent1082: TNotifyEvent; { 120 }
+    FField0556: String; { 128 }
+    FField0553: String; { 12C }
+    FField0558: String; { 130 }
+    FField0557: Integer; { 134 }
+    FField0554: Integer; { 138 }
+    FField0559: Integer; { 13C }
+    FField0801: Single; { 140 }
+    FField0418: Double; { 148 }
     FPicked: Boolean; { 150 }
-    FHeightCollisionCount: Integer; { 154 }
-    FGroupValue: Integer; { 158 }
-    FHeightUpdated: Boolean; { 15C }
-    FCollisionEnterState: Integer; { 160 }
-    FCollisionExitState: Integer; { 164 }
-    FCollisionIndex1: Integer; { 168 }
-    FCollisionIndex2: Integer; { 16C }
+    FField0378: Integer; { 154 }
+    FField0370: Integer; { 158 }
+    FField0379: Boolean; { 15C }
+    FField0163: Integer; { 160 }
+    FField0164: Integer; { 164 }
+    FField0165: Integer; { 168 }
+    FField0166: Integer; { 16C }
     FCollidedTag: Integer; { 170 }
     FUniqueID: Integer; { 174 }
-    FScheduledDelay: Single; { 178 }
-    FScheduledState: Integer; { 17C }
-    FRenderPool: TObject; { 180 }
-    FShaderRenderPool: TXRenderShaderLODList; { 184 }
-    FStatesTagDirect: Integer; { 188 }
-    FPrevStatesTag: Integer; { 18C }
-    FStateChanges: Byte; { 190 }
+    FField0743: Single; { 178 }
+    FField0746: Integer; { 17C }
+    FField0694: TObject; { 180 }
+    FField0771: TXRenderShaderLODList; { 184 }
+    FField0808: Integer; { 188 }
+    FField0638: Integer; { 18C }
+    FField0799: Byte; { 190 }
     DynamicUniforms: TObject; { 194 }
     FCollisionInertia: TObject; { 198 }
-    FCollisionParticipation: Boolean; { 19C }
-    FProgressSection: TObject; { 1A0 }
-    FTagPathDataThread: Integer; { 1A4 }
-    FSaveFlag: Boolean; { 1A8 }
-    FGroundHeight: TNotifyEvent; { 1B0 }
+    FField0169: Boolean; { 19C }
+    FField0651: TObject; { 1A0 }
+    FField0843: Integer; { 1A4 }
+    FField0741: Boolean; { 1A8 }
+    FField0337: TNotifyEvent; { 1B0 }
   end;
 
 

@@ -21,15 +21,15 @@ type
     FStateTargetObject: TObject; { 34 }
     FStateTargetPosition: TOSWCoordinates; { 38 }
     FTagControl: Integer; { 3C }
-    FFormationSizeX: Single; { 40 }
-    FFormationSizeY: Single; { 44 }
+    FField0307: Single; { 40 }
+    FField0308: Single; { 44 }
     FPosition: TAffineVector; { 48 }
     FDirection: TAffineVector; { 54 }
     FNearestPoint: Boolean; { 60 }
     FDesignTime: Boolean; { 61 }
     FTargetPosition: TAffineVector; { 64 }
     FTargetDirection: TAffineVector; { 70 }
-    FPreviousTargetDirection: TAffineVector; { 7C }
+    FField0635: TAffineVector; { 7C }
     FMinX: Single; { 88 }
     FMinY: Single; { 8C }
     FOffsetX: Single; { 90 }
@@ -59,26 +59,26 @@ type
     FPosCorrected: Boolean; { C8 }
     FPicked: Boolean; { C9 }
     FCmds: TXCmds; { CC }
-    FNearestObjects: TPersistentObjectList; { D0 }
+    FField0526: TPersistentObjectList; { D0 }
     FStateTargetAngle: Single; { D4 }
     FTag: Integer; { D8 }
     FTagFloat: Single; { DC }
     FTagString: String; { E0 }
-    FStretchBrushGroupCols: Integer; { E4 }
-    FStretchBrushGroupTargetPosition: TAffineVector; { E8 }
-    FStretchBrushGroupTargetAngle: Single; { F4 }
-    FStretchBrushGroupTargetDirection: TAffineVector; { F8 }
-    FStretchBrushTrackMode: LongBool; { 104 }
+    FField0819: Integer; { E4 }
+    FField0822: TAffineVector; { E8 }
+    FField0820: Single; { F4 }
+    FField0821: TAffineVector; { F8 }
+    FField0825: LongBool; { 104 }
     FUnknown108: Integer; { 108 }
     FCollisionInterface: TXCollisionInterface; { 10C }
-    FPositionUpdateTime: Double; { 110 }
-    FEnemyGroups: TPersistentObjectList; { 118 }
-    FFriendGroups: TPersistentObjectList; { 11C }
+    FField0611: Double; { 110 }
+    FField0251: TPersistentObjectList; { 118 }
+    FField0323: TPersistentObjectList; { 11C }
     FMinDistIndexToEnemyGroup: Integer; { 120 }
     FMinDistIndexToFriendGroup: Integer; { 124 }
-    FEnemyUpdateTime: Double; { 128 }
-    FFriendUpdateTime: Double; { 130 }
-    FFullGroupUpdateTime: array[0..1] of Integer; { 138 }
+    FField0252: Double; { 128 }
+    FField0324: Double; { 130 }
+    FField0326: array[0..1] of Integer; { 138 }
     FRQFOV: Single; { 140 }
     FAdditingMode: Boolean; { 144 }
     FCCDirToPos: Boolean; { 145 }
@@ -95,14 +95,14 @@ type
     FExtPointsMinDist: Single; { 170 }
     FExtPointsMaxDist: Single; { 174 }
     FExtPointsAngle: Single; { 178 }
-    FTrackPositions: TBaseVectorList; { 17C }
+    FField0953: TBaseVectorList; { 17C }
     FActions: TPersistentObjectList; { 180 }
     FEnabledAlignToFlagman: Boolean; { 184 }
     FUnitMinAlign: TXGameObject; { 188 }
     FUnitMaxAlign: TXGameObject; { 18C }
-    FFormationCandidates: TPersistentObjectList; { 190 }
+    FField0303: TPersistentObjectList; { 190 }
     FVisible: Boolean; { 194 }
-    FOverrideFormationPath: TAffineVectorList; { 198 }
+    FField0568: TAffineVectorList; { 198 }
     FBVRayCastIntersected: Integer; { 19C }
     FStretchWallMode: Boolean; { 1A0 }
     FDirectDelayExecuteTime: Single; { 1A4 }

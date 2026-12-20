@@ -16,9 +16,9 @@ type
     FPaths: TOSWMovementPaths;
     FAutoStartNextPath: Boolean;
     FActivePathIndex: Integer;
-    FOnAllPathTravelledOver: TNotifyEvent;
-    FOnPathTravelStart: TPathTravelStartEvent;
-    FOnPathTravelStop: TPathTravelStopEvent;
+    FField0540: TNotifyEvent;
+    FField0547: TPathTravelStartEvent;
+    FField0548: TPathTravelStopEvent;
   end;
 
 implementation

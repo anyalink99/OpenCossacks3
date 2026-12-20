@@ -14,8 +14,8 @@ type
     FWorld: TObject; { 04 }
     FWidth: Integer; { 08 }
     FHeight: Integer; { 0C }
-    FProjectOwner: TObject; { 10 }
-    CellsPerTile: Byte; { 14 }
+    FField0657: TObject; { 10 }
+    Member0046: Byte; { 14 }
     FSeasonSet: TXSeasonSet; { 18 }
     FCellSize: Single; { 1C }
     FDecalManager: TXDecalManager; { 20 }
@@ -26,7 +26,7 @@ type
     FTriggerManager: TXTriggerManager; { 34 }
     FScenario: TOSWUpdateAbleComponent; { 38 }
     FCameraTracks: TXCameraTrackList; { 3C }
-    FAmbientThreads: TXAmbientThreadCollection; { 40 }
+    FField0105: TXAmbientThreadCollection; { 40 }
     FInitState: String; { 44 }
     FSaveState: String; { 48 }
     FLoadState: String; { 4C }
@@ -35,9 +35,9 @@ type
     FStateMachineReset: Boolean; { 55 }
     FStateMachineStore: Boolean; { 56 }
     FStateMachine: TXStateMachine; { 58 }
-    FLoadProgressBarActiveIndex: Integer; { 5C }
-    FSaveProgressBarActiveIndex: Integer; { 60 }
-    FMapId: array[0..8] of Integer; { 64 }
+    FField0430: Integer; { 5C }
+    FField0742: Integer; { 60 }
+    FField0438: array[0..8] of Integer; { 64 }
     FParserSelectMap: TObject; { 88 }
     FInfoStructStore: Boolean; { 8C }
     FInfoStructReset: Boolean; { 8D }

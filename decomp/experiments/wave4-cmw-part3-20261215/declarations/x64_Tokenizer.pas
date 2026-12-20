@@ -20,9 +20,9 @@ type
   TX64_ArgInfo = packed record
     Kind: TX64_ArgumentType;                     { $00 }
     DataType: TX64_DataType;                     { $01 }
-    SizeCode: TX64_Size;                         { $02 }
+    Member1185: TX64_Size;                         { $02 }
     Sign: TX64_Sign;                             { $03 }
-    RegisterType: TX64_RegisterType;             { $04 }
+    Member1127: TX64_RegisterType;             { $04 }
     Registers: TX64_RegisterCodes;               { $05 }
   end;
 

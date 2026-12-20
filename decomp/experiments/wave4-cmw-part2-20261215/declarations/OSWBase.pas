@@ -8,7 +8,7 @@ type
   TAffineVector = array[0..2] of Single;
   TVector = array[0..3] of Single;
   TVector4f = TVector;
-  PVector4f = ^TVector4f;
+  PDeclPtr1115 = ^TVector4f;
   PVectorArray = Pointer;
   TVector4i = array[0..3] of Integer;
   TMatrix = array[0..3] of TVector;
@@ -96,7 +96,7 @@ type
   TOSWBaseSceneObject = class(TOSWUpdateAbleComponent)
   public
     FAbsoluteMatrix: PMatrix;
-    FInverseAbsoluteMatrix: PMatrix;
+    FField0396: PMatrix;
     FMatrix: PMatrix;
     ObjectStyle: TOSWObjectStyles;
     FListHandle: TOSWListHandle;
@@ -112,7 +112,7 @@ type
     FUpdateCount: Integer;
     FShowAxes: Boolean;
     FRotation: TOSWCoordinates;
-    FUpdatingTransformation: Boolean;
+    FField0978: Boolean;
     FObjectsSorting: TOSWObjectsSorting;
     FVisibilityCulling: TOSWVisibilityCulling;
     FOnProgress: TOSWProgressEvent;
@@ -120,7 +120,7 @@ type
     FOnStructureChanged: TNotifyEvent;
     FBehaviours: TOSWBehaviours;
     FEffects: TOSWObjectEffects;
-    FSpatialData: TObject;
+    FField0788: TObject;
     FTagFloat: Single;
   end;
 
@@ -164,7 +164,7 @@ type
     FHighAtmColor: TOSWColor;
     FSun: TOSWBaseSceneObject;
     FPlanet: TOSWBaseSceneObject;
-    FAlphaFactor: Single;
+    FField0103: Single;
   end;
 
 implementation

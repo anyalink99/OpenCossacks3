@@ -13,15 +13,15 @@ type
     FUnscale: Boolean;
     FUnrotate: Boolean;
     FUnposition: Boolean;
-    FPreviousCullFace: Boolean;
-    FPreviousLighting: Boolean;
-    FPreviousBlend: Boolean;
-    FPreviousTexture2D: Boolean;
-    FPreviousDepthWrite: Boolean;
-    FPreviousBlendSource: TBlendFunction;
-    FPreviousBlendDestination: TDstBlendFunction;
-    FPreviousDepthFunc: TComparisonFunction;
-    FPreviousColor: TVector;
+    FField0623: Boolean;
+    FField0626: Boolean;
+    FField0617: Boolean;
+    FField0636: Boolean;
+    FField0625: Boolean;
+    FField0619: TBlendFunction;
+    FField0618: TDstBlendFunction;
+    FField0624: TComparisonFunction;
+    FField0622: TVector;
   end;
 
 implementation

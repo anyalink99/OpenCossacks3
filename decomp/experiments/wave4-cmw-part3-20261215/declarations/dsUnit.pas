@@ -12,7 +12,7 @@ type
     ValueType: TDSTypeBase;                      { $0C }
     Indirection: Integer;                        { $10 }
     InitialValue: Variant;                       { $18 }
-    InitialValueType: TDSTypeBase;               { $28 }
+    Member1041: TDSTypeBase;               { $28 }
     Location: TPoint;                            { $2C }
   end;
 

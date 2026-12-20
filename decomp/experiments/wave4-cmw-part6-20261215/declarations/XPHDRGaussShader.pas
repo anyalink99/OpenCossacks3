@@ -14,8 +14,8 @@ type
 
   TXPHDRGaussShader = class(TXBaseGaussShader)
   public
-    FVertexFile: AnsiString;
-    FFragmentFile: AnsiString;
+    FField0996: AnsiString;
+    FField0318: AnsiString;
     FVertexSource: AnsiString;
     FFragmentSource: AnsiString;
   end;

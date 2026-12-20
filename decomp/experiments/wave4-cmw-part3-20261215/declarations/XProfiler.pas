@@ -12,8 +12,8 @@ type
     Name: AnsiString;                            { $14 }
     Count: Cardinal;                             { $18 }
     TotalTicks: Int64;                           { $20 }
-    MaxTicks: Int64;                             { $28 }
-    MinTicks: Int64;                             { $30 }
+    Member1065: Int64;                             { $28 }
+    Member1076: Int64;                             { $30 }
     TotalTime: Double;                           { $38 }
     MaxTime: Double;                             { $40 }
     MinTime: Double;                             { $48 }
@@ -26,7 +26,7 @@ type
     Frequency: Int64;                            { $08 }
     Elapsed: Int64;                              { $10 }
     Items: TList;                                { $18 }
-    ReportForm: TForm;                           { $1C }
+    Member1134: TForm;                           { $1C }
   end;
 
 implementation

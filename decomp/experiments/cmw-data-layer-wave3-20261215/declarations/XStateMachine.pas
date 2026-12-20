@@ -45,10 +45,10 @@ type
   { Wave 1 (class-metadata-witness-201-20261214, Niotid): detached TypeInfo unit. }
   TXStateMachine = class(TObject)
   private
-    FOwnerHnd: Integer; { 04 }
+    FField0572: Integer; { 04 }
     FCurrentState: TXBaseState; { 08 }
-    FCurrentStateIndex: Integer; { 0C }
-    FTagObjectByStateMachine: Integer; { 10 }
+    FField0198: Integer; { 0C }
+    FField0842: Integer; { 10 }
     FStates: TPersistentObjectList; { 14 }
     FStack: TXStateMachineStack; { 18 }
     FArgs: TObject; { 1C }
@@ -63,7 +63,7 @@ type
     FOwner: TXStateMachine; { 04 }
     FName: String; { 08 }
     FDescription: String; { 0C }
-    FCompileFailed: Boolean; { 10 }
+    FField0176: Boolean; { 10 }
     FCompiled: Boolean; { 11 }
     FFlags: Byte; { 12 }
     FUsedFileName: String; { 14 }
@@ -79,7 +79,7 @@ type
     FCode: TStringList;                          { 20 }
     FProgram: TDSBaseObject;                     { 24 TDSProgram }
     FBreakpoints: TXBreakpoints;                 { 28 }
-    FArgumentIndices: TIntegerList;              { 2C }
+    FField0108: TIntegerList;              { 2C }
   end;
 
 implementation

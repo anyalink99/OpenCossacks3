@@ -13,12 +13,12 @@ type
   private
     FMasterObject: TOSWImmaterialSceneObject; { A0 }
     FLOD: Integer; { A4 }
-    FPreviousLOD: Integer; { A8 }
-    AnimationStartFrame: Integer; { AC }
-    AnimationEndFrame: Integer; { B0 }
+    FField0627: Integer; { A8 }
+    Member0012: Integer; { AC }
+    Member0011: Integer; { B0 }
     FCurrentFrame: Integer; { B4 }
     FFrameDelta: Single; { B8 }
-    FTransitionFrame: Integer; { BC }
+    FField0959: Integer; { BC }
     FMaxFrameBlend: Integer; { C0 }
     FMinFrameBlend: Integer; { C4 }
     FStartFrame: Integer; { C8 }
@@ -27,17 +27,17 @@ type
     FOnFrameChanged: TNotifyEvent; { D8 }
     FOnEndFrameReached: TNotifyEvent; { E0 }
     FOnStartFrameReached: TNotifyEvent; { E8 }
-    CurrentAnimationIndex: Integer; { F0 }
+    Member0060: Integer; { F0 }
     FMaterialIndex: Integer; { F4 }
     FIntervalFactor: Single; { F8 }
     FOnMaterialChanged: TNotifyEvent; { 100 }
     FProgressTimes: array[0..3] of Integer; { 108 }
     FLastProgressTime: Double; { 118 }
-    FOnMasterChanged: TNotifyEvent; { 120 }
-    FDeferredFrameBlend: Boolean; { 128 }
+    FField0545: TNotifyEvent; { 120 }
+    FField0211: Boolean; { 128 }
     FLastFrame: Integer; { 12C }
-    FPendingStartFrame: Integer; { 130 }
-    FPendingEndFrame: Integer; { 134 }
+    FField0597: Integer; { 130 }
+    FField0589: Integer; { 134 }
   end;
 
 

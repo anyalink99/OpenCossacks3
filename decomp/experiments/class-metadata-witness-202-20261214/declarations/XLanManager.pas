@@ -11,8 +11,8 @@ type
   { Wave 2 (class-metadata-witness-202-20261214, Niotid): detached TypeInfo unit. }
   TXLanManager = class(TXLan)
   private
-    FGameState: Byte; { E8 }
-    FGameLock: TObject; { EC }
+    FField0329: Byte; { E8 }
+    FField0327: TObject; { EC }
   end;
 
 

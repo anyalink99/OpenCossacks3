@@ -11,30 +11,30 @@ type
   { Wave 2 (class-metadata-witness-202-20261214, Niotid): detached TypeInfo unit. }
   TXRecordManager = class(TXLanManager)
   private
-    FReplayPass: Byte; { F0 }
-    FGameMode: Byte; { F1 }
+    FField0695: Byte; { F0 }
+    FField0328: Byte; { F1 }
     FWriter: TXPackageWriter; { F4 }
-    FQueuedPackages: TPersistentObjectList; { F8 }
-    FRecordPackages: TPersistentObjectList; { FC }
+    FField0669: TPersistentObjectList; { F8 }
+    FField0684: TPersistentObjectList; { FC }
     FRecordPackagesCursor: Integer; { 100 }
-    FRecordedTime: Double; { 108 }
-    FPlaybackTime: array[0..1] of Integer; { 110 }
-    FCustomWriter: TXPackageWriter; { 118 }
+    FField0680: Double; { 108 }
+    FField0604: array[0..1] of Integer; { 110 }
+    FField0206: TXPackageWriter; { 118 }
     FCustomMachine: TXStateMachine; { 11C }
-    FCustomOwner: TObject; { 120 }
-    FCustomOwnerKind: Byte; { 124 }
-    FCustomReader: TObject; { 128 }
-    FRecordedAnimationSeed: Integer; { 12C }
-    FRecordEnabled: Boolean; { 130 }
-    FRecordGroupEnabled: Boolean; { 131 }
-    FRecordInitializeEnabled: Boolean; { 132 }
-    FSendDataThreadEnabled: Boolean; { 133 }
+    FField0203: TObject; { 120 }
+    FField0204: Byte; { 124 }
+    FField0205: TObject; { 128 }
+    FField0679: Integer; { 12C }
+    FField0681: Boolean; { 130 }
+    FField0682: Boolean; { 131 }
+    FField0683: Boolean; { 132 }
+    FField0766: Boolean; { 133 }
     FParserSelectRecordManager: TObject; { 134 }
-    FDestructionQueue: TPersistentObjectList; { 138 }
-    FOptimizedPackage: Integer; { 13C }
-    FPackedMinimum: Single; { 140 }
-    FPackedMaximum: Single; { 144 }
-    FScriptChecksum: String; { 148 }
+    FField0224: TPersistentObjectList; { 138 }
+    FField0563: Integer; { 13C }
+    FField0577: Single; { 140 }
+    FField0576: Single; { 144 }
+    FField0753: String; { 148 }
   end;
 
 

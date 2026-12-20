@@ -15,9 +15,9 @@ type
   public
     Name: AnsiString;
     FromName: AnsiString;
-    TotalCycles: Integer;
+    Member1225: Integer;
     Index: Integer;
-    CycleList: TXAnimationCyclesList;
+    Member0064: TXAnimationCyclesList;
     Items: TObject;
     Options: TXAnimationCycleOptions;
     CyclesList: Boolean;
@@ -37,8 +37,8 @@ type
   public
     Items: TObject;
     FileName: AnsiString;
-    DefaultCycles: TXAnimationCyclesList;
-    FTrackPointPresets: TObject;
+    Member0067: TXAnimationCyclesList;
+    FField0952: TObject;
   end;
 
 implementation

@@ -12,18 +12,18 @@ type
   private
     FEnabled: Boolean; { A0 }
     FDepthTexture: TOSWTextureHandle; { A4 }
-    FColorTexture: TOSWTextureHandle; { A8 }
-    FUseColorAttachment: Boolean; { AC }
+    FField0174: TOSWTextureHandle; { A8 }
+    FField0980: Boolean; { AC }
     FFramebuffer: TOSWFBOHandle; { B0 }
     FViewportWidth: Integer; { B4 }
     FViewportHeight: Integer; { B8 }
-    FShadowTextureEnabled: Boolean; { BC }
+    FField0773: Boolean; { BC }
     FRenderingShadow: Boolean; { BD }
-    FDepthTextureSupported: Boolean; { BE }
-    FShadowCompareSupported: Boolean; { BF }
-    FMultitextureSupported: Boolean; { C0 }
+    FField0221: Boolean; { BE }
+    FField0772: Boolean; { BF }
+    FField0514: Boolean; { C0 }
     FFramebufferSupported: Boolean; { C1 }
-    FTextureUnitCount: Integer; { C4 }
+    FField0856: Integer; { C4 }
     FSupported: Boolean; { C8 }
     FPolygonOffsetScale: Single; { CC }
     FPolygonOffsetBias: Single; { D0 }
@@ -79,7 +79,7 @@ type
     property DepthTarget: Integer read dep_0081EA68;
     property DepthTextureWidth: Integer read FViewportWidth write dep_0081C438;
     property DepthTextureHeight: Integer read FViewportHeight write dep_0081C4A8;
-    property BlendingShadow: Boolean read dep_0081B8DC write FShadowTextureEnabled;
+    property BlendingShadow: Boolean read dep_0081B8DC write FField0773;
     property BlendingDiffuse: TOSWColor read FBlendingDiffuse write dep_0081B8CC;
     property ARBShadowAmbient: Boolean read FRenderingShadow;
     property EXTFrameBufferObject: Boolean read FFramebufferSupported;

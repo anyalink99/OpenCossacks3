@@ -6,9 +6,9 @@ type
   TXPatternFreq = class(TObject)
   public
     PatternName: AnsiString;
-    ResolvedPattern: TObject;
+    Member1136: TObject;
     Frequency: Single;
-    AccumulatedFrequency: Integer;
+    Member0001: Integer;
   end;
 
   TXBridgePatternFreq = class(TXPatternFreq)

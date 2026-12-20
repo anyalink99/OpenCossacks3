@@ -13,88 +13,88 @@ type
   private
     FEnabled: Boolean; { 48 }
     FPrograms: array[0..19] of Pointer; { 4C }
-    FToneVertexFile: String; { 9C }
-    FToneContVertexFile: String; { A0 }
-    FToneGammaVertexFile: String; { A4 }
-    FToneContGammaVertexFile: String; { A8 }
-    FToneDOFVertexFile: String; { AC }
-    FToneDOFContVertexFile: String; { B0 }
-    FToneDOFGammaVertexFile: String; { B4 }
-    FToneDOFContGammaVertexFile: String; { B8 }
-    FToneDOFSSAOVertexFile: String; { BC }
-    FToneDOFContSSAOVertexFile: String; { C0 }
-    FToneDOFGammaSSAOVertexFile: String; { C4 }
-    FToneDOFContGammaSSAOVertexFile: String; { C8 }
-    FToneDOFFXAAVertexFile: String; { CC }
-    FToneDOFContFXAAVertexFile: String; { D0 }
-    FToneDOFGammaFXAAVertexFile: String; { D4 }
-    FToneDOFContGammaFXAAVertexFile: String; { D8 }
-    FToneDOFSSAOFXAAVertexFile: String; { DC }
-    FToneDOFContSSAOFXAAVertexFile: String; { E0 }
-    FToneDOFGammaSSAOFXAAVertexFile: String; { E4 }
-    FToneDOFContGammaSSAOFXAAVertexFile: String; { E8 }
-    FToneFragmentFile: String; { EC }
-    FToneContFragmentFile: String; { F0 }
-    FToneGammaFragmentFile: String; { F4 }
-    FToneContGammaFragmentFile: String; { F8 }
-    FToneDOFFragmentFile: String; { FC }
-    FToneDOFContFragmentFile: String; { 100 }
-    FToneDOFGammaFragmentFile: String; { 104 }
-    FToneDOFContGammaFragmentFile: String; { 108 }
-    FToneDOFSSAOFragmentFile: String; { 10C }
-    FToneDOFContSSAOFragmentFile: String; { 110 }
-    FToneDOFGammaSSAOFragmentFile: String; { 114 }
-    FToneDOFContGammaSSAOFragmentFile: String; { 118 }
-    FToneDOFFXAAFragmentFile: String; { 11C }
-    FToneDOFContFXAAFragmentFile: String; { 120 }
-    FToneDOFGammaFXAAFragmentFile: String; { 124 }
-    FToneDOFContGammaFXAAFragmentFile: String; { 128 }
-    FToneDOFSSAOFXAAFragmentFile: String; { 12C }
-    FToneDOFContSSAOFXAAFragmentFile: String; { 130 }
-    FToneDOFGammaSSAOFXAAFragmentFile: String; { 134 }
-    FToneDOFContGammaSSAOFXAAFragmentFile: String; { 138 }
-    FToneVertexSource: String; { 13C }
-    FToneContVertexSource: String; { 140 }
-    FToneGammaVertexSource: String; { 144 }
-    FToneContGammaVertexSource: String; { 148 }
-    FToneDOFVertexSource: String; { 14C }
-    FToneDOFContVertexSource: String; { 150 }
-    FToneDOFGammaVertexSource: String; { 154 }
-    FToneDOFContGammaVertexSource: String; { 158 }
-    FToneDOFSSAOVertexSource: String; { 15C }
-    FToneDOFContSSAOVertexSource: String; { 160 }
-    FToneDOFGammaSSAOVertexSource: String; { 164 }
-    FToneDOFContGammaSSAOVertexSource: String; { 168 }
-    FToneDOFFXAAVertexSource: String; { 16C }
-    FToneDOFContFXAAVertexSource: String; { 170 }
-    FToneDOFGammaFXAAVertexSource: String; { 174 }
-    FToneDOFContGammaFXAAVertexSource: String; { 178 }
-    FToneDOFSSAOFXAAVertexSource: String; { 17C }
-    FToneDOFContSSAOFXAAVertexSource: String; { 180 }
-    FToneDOFGammaSSAOFXAAVertexSource: String; { 184 }
-    FToneDOFContGammaSSAOFXAAVertexSource: String; { 188 }
-    FToneFragmentSource: String; { 18C }
-    FToneContFragmentSource: String; { 190 }
-    FToneGammaFragmentSource: String; { 194 }
-    FToneContGammaFragmentSource: String; { 198 }
-    FToneDOFFragmentSource: String; { 19C }
-    FToneDOFContFragmentSource: String; { 1A0 }
-    FToneDOFGammaFragmentSource: String; { 1A4 }
-    FToneDOFContGammaFragmentSource: String; { 1A8 }
-    FToneDOFSSAOFragmentSource: String; { 1AC }
-    FToneDOFContSSAOFragmentSource: String; { 1B0 }
-    FToneDOFGammaSSAOFragmentSource: String; { 1B4 }
-    FToneDOFContGammaSSAOFragmentSource: String; { 1B8 }
-    FToneDOFFXAAFragmentSource: String; { 1BC }
-    FToneDOFContFXAAFragmentSource: String; { 1C0 }
-    FToneDOFGammaFXAAFragmentSource: String; { 1C4 }
-    FToneDOFContGammaFXAAFragmentSource: String; { 1C8 }
-    FToneDOFSSAOFXAAFragmentSource: String; { 1CC }
-    FToneDOFContSSAOFXAAFragmentSource: String; { 1D0 }
-    FToneDOFGammaSSAOFXAAFragmentSource: String; { 1D4 }
-    FToneDOFContGammaSSAOFXAAFragmentSource: String; { 1D8 }
+    FField0940: String; { 9C }
+    FField0866: String; { A0 }
+    FField0936: String; { A4 }
+    FField0864: String; { A8 }
+    FField0930: String; { AC }
+    FField0898: String; { B0 }
+    FField0920: String; { B4 }
+    FField0888: String; { B8 }
+    FField0928: String; { BC }
+    FField0896: String; { C0 }
+    FField0918: String; { C4 }
+    FField0886: String; { C8 }
+    FField0904: String; { CC }
+    FField0872: String; { D0 }
+    FField0910: String; { D4 }
+    FField0878: String; { D8 }
+    FField0926: String; { DC }
+    FField0894: String; { E0 }
+    FField0916: String; { E4 }
+    FField0884: String; { E8 }
+    FField0932: String; { EC }
+    FField0860: String; { F0 }
+    FField0934: String; { F4 }
+    FField0862: String; { F8 }
+    FField0900: String; { FC }
+    FField0868: String; { 100 }
+    FField0906: String; { 104 }
+    FField0874: String; { 108 }
+    FField0922: String; { 10C }
+    FField0890: String; { 110 }
+    FField0912: String; { 114 }
+    FField0880: String; { 118 }
+    FField0902: String; { 11C }
+    FField0870: String; { 120 }
+    FField0908: String; { 124 }
+    FField0876: String; { 128 }
+    FField0924: String; { 12C }
+    FField0892: String; { 130 }
+    FField0914: String; { 134 }
+    FField0882: String; { 138 }
+    FField0941: String; { 13C }
+    FField0867: String; { 140 }
+    FField0937: String; { 144 }
+    FField0865: String; { 148 }
+    FField0931: String; { 14C }
+    FField0899: String; { 150 }
+    FField0921: String; { 154 }
+    FField0889: String; { 158 }
+    FField0929: String; { 15C }
+    FField0897: String; { 160 }
+    FField0919: String; { 164 }
+    FField0887: String; { 168 }
+    FField0905: String; { 16C }
+    FField0873: String; { 170 }
+    FField0911: String; { 174 }
+    FField0879: String; { 178 }
+    FField0927: String; { 17C }
+    FField0895: String; { 180 }
+    FField0917: String; { 184 }
+    FField0885: String; { 188 }
+    FField0933: String; { 18C }
+    FField0861: String; { 190 }
+    FField0935: String; { 194 }
+    FField0863: String; { 198 }
+    FField0901: String; { 19C }
+    FField0869: String; { 1A0 }
+    FField0907: String; { 1A4 }
+    FField0875: String; { 1A8 }
+    FField0923: String; { 1AC }
+    FField0891: String; { 1B0 }
+    FField0913: String; { 1B4 }
+    FField0881: String; { 1B8 }
+    FField0903: String; { 1BC }
+    FField0871: String; { 1C0 }
+    FField0909: String; { 1C4 }
+    FField0877: String; { 1C8 }
+    FField0925: String; { 1CC }
+    FField0893: String; { 1D0 }
+    FField0915: String; { 1D4 }
+    FField0883: String; { 1D8 }
     FBlurOpacity: Single; { 1DC }
-    FHDRIntensity: Single; { 1E0 }
+    FField0375: Single; { 1E0 }
     FMulColor: TVector; { 1E4 }
     FBrightMax: Single; { 1F4 }
     FFocalLength: Single; { 1F8 }
@@ -111,7 +111,7 @@ type
     FVignetteOuter: Single; { 224 }
     FVignetteAdjust: Single; { 228 }
     FGammaFade: Single; { 22C }
-    FGammaTexture: Integer; { 230 }
+    FField0331: Integer; { 230 }
     FSSAODepthMul: Single; { 234 }
     FSSAODepthTolerance: Single; { 238 }
     FSSAOCap: Single; { 23C }
@@ -119,7 +119,7 @@ type
     FSSAORange: Single; { 244 }
     FSSAOToneHDRIntMul: Single; { 248 }
     FSSAOColor: TAffineVector; { 24C }
-    FToneMapMode: Byte; { 258 }
+    FField0939: Byte; { 258 }
     FFeatures: Byte; { 259 }
   end;
 

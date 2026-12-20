@@ -25,14 +25,14 @@ type
     FYOffset: Single;
     FID: AnsiString;
     FFontFile: AnsiString;
-    FTextRenderer: TObject;
+    FField0852: TObject;
     FChanged: Boolean;
   end;
 
   TXWideFontCollection = class(TCollection)
   public
-    MinCharCode: Integer;
-    MaxCharCode: Integer;
+    Member1069: Integer;
+    Member1057: Integer;
   end;
 
 implementation

@@ -8,7 +8,7 @@ uses
 type
   TXEnvironment = class(TOSWBaseSceneObject)
   public
-    FEnvironmentVisible: Boolean;
+    FField0253: Boolean;
     FActive: Boolean;
     FDateTimeManager: TXDateTimeManager;
     FColorTableInterface: TXColorTableInterface;
@@ -16,8 +16,8 @@ type
     FAir: TXAir;
     FCloudsBlock: TXCloudsBlock;
     FLensFlare: TOSWLensFlare;
-    TexturedFlare: TOSWTextureLensFlare;
-    MoonFlare: TOSWTextureLensFlare;
+    Member1215: TOSWTextureLensFlare;
+    Member1077: TOSWTextureLensFlare;
     FLightSourceManager: TXLightSourceManager;
     FParticleCubeManager: TXParticleCubeManager;
     FHorizon: TXHorizonRender;
@@ -32,7 +32,7 @@ type
     FMoonZOffset: Single;
     FMoonAngle: Single;
     EnvironmentFileName: AnsiString;
-    FlareFileName: AnsiString;
+    Member0403: AnsiString;
     FMoonFileName: AnsiString;
     FProgressTime: Single;
     FLightPatterns: TXLightPatterns;

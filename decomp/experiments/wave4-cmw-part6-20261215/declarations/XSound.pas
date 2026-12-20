@@ -7,7 +7,7 @@ uses OSWParents;
 type
   TXSoundVolume = class(TOSWSphere)
   public
-    FVolumeName: AnsiString;
+    FField1013: AnsiString;
   end;
 
 implementation

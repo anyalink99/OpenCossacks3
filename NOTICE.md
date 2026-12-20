@@ -22,6 +22,12 @@ The Cossacks 3 sources that this toolchain recovered (Act 1, `decomp/recovered/`
 project's own work. At 99.966% of `cossacks.exe` they predate the publication described in section 2, which
 happened on 2026-12-10.
 
+In the last Act 1 class-metadata routes (`decomp/experiments/class-metadata-witness-201-20261214`, `-202-20261214`,
+`cmw-data-layer-wave3-20261215` and `wave4-*-20261215`), possibly disputed identifiers (private field, type, method
+and parameter names without evidence in the original binaries) were replaced with neutral names (`FField<n>`,
+`TDeclType<n>`, `Member<n>` and similar). Every data layer of these routes still writes the same bytes, and all
+route verifiers pass.
+
 ## 2. Former engine source tree `src/` (Act 2: Win32/Win64 and FPC port, removed)
 
 The Pascal source tree in `src/game` and `src/framework`, and `src/engine.res`, came from

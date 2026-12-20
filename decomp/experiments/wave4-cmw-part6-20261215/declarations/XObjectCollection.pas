@@ -7,7 +7,7 @@ uses Classes, XLODActorLibrary;
 type
   TXObjectItem = class(TCollectionItem)
   public
-    FCachedResource: TXLODActorLibItem;
+    FField0147: TXLODActorLibItem;
     FProperties: TObject;
     FPropertiesFileName: AnsiString;
   end;
@@ -18,7 +18,7 @@ type
     FLibrary: TXLODActorLibrary;
     FFileName: AnsiString;
     FNameIndex: TStringList;
-    FIndexDirty: Boolean;
+    FField0390: Boolean;
   end;
 
 implementation

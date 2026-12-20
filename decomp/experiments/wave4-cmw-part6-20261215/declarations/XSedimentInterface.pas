@@ -15,9 +15,9 @@ type
     FAutoOffsetFromCamera: Boolean;
     FParticleCollection: TObject;
     FParticleCubeManager: TObject;
-    FCameraOffsets: TObject;
+    FField0150: TObject;
     FElapsed: Double;
-    FPreviousCamera: TAffineVector;
+    FField0620: TAffineVector;
     FCurrentCamera: TAffineVector;
   end;
 

@@ -25,15 +25,15 @@ type
   TXSeasonSet = class(TObject)
   private
     FName: String; { 04 }
-    SeasonTerrainSets: array[0..3] of TXTerrainSet; { 08 }
+    Member1160: array[0..3] of TXTerrainSet; { 08 }
     FSeasonIndex: Byte; { 18 }
     FTerrainSetLibrary: TXTerrainSetLibrary; { 1C }
     FSeasonSetLibrary: TXSeasonSetLibrary; { 20 }
     TextureScale: TVector; { 24 }
     TextureOffset: TVector; { 34 }
     TextureMatrix: TMatrix; { 44 }
-    TextureMatrixIdentity: Boolean; { 84 }
-    DisableTerrainCover: Boolean; { 85 }
+    Member1217: Boolean; { 84 }
+    Member0075: Boolean; { 85 }
   end;
 
 

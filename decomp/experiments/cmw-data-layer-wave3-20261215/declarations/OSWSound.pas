@@ -195,23 +195,23 @@ type
   { Wave 2 (class-metadata-witness-202-20261214, Niotid): RTTI unit name. }
   TOSWBSoundEmitter = class(TOSWBehaviour)
   private
-    FEmitterID: Integer; { 0C }
+    FField0245: Integer; { 0C }
     FManager: TOSWSoundManager; { 10 }
     FPlaying: Boolean; { 14 }
     FSource: TOSWBaseSoundSource; { 18 }
     FChannel: Integer; { 1C }
-    FSampleOffset: Integer; { 20 }
+    FField0714: Integer; { 20 }
     FLastTime: Double; { 28 }
     FModes: Byte; { 30 }
     FMute: Boolean; { 31 }
     FPause: Boolean; { 32 }
     FFadeTime: Single; { 34 }
-    FFadeVolume: Single; { 38 }
+    FField0276: Single; { 38 }
     FFade: Byte; { 3C }
     FOnStart: TNotifyEvent; { 40 }
     FOnStop: TNotifyEvent; { 48 }
     FCurrentRange: Byte; { 50 }
-    FGroupAttenuation: Single; { 54 }
+    FField0339: Single; { 54 }
   end;
 
 

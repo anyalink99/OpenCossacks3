@@ -11,21 +11,21 @@ type
     FWidth: Integer;                             { $08 }
     FHeight: Integer;                            { $0C }
     FCells: Pointer;                             { $10 PLOSInfoArray }
-    FUpdatePhase: Integer;                       { $14 }
+    FField0974: Integer;                       { $14 }
     FTimerStart: Int64;                          { $18 }
     FTimerFreq: Int64;                           { $20 }
-    FLastUpdateDuration: Double;                 { $28 }
-    FMeasureUpdateTime: Boolean;                 { $30 }
+    FField0420: Double;                 { $28 }
+    FField0471: Boolean;                 { $30 }
     FThread: TThread;                            { $34 }
-    FOnThreadDone: TNotifyEvent;                 { $38 }
+    FField0561: TNotifyEvent;                 { $38 }
     FPlayers: TObject;                           { $40 TPersistentObjectList }
     FObjects: TObject;                           { $44 TPersistentObjectList }
-    FDovFunction: TDSFunction;                   { $48 }
-    FFOWDefDov: Integer;                         { $4C }
+    FField0237: TDSFunction;                   { $48 }
+    FField0313: Integer;                         { $4C }
     FCurrentTime: Double;                        { $50 }
-    FSourcePlayerIndex: Integer;                 { $58 }
-    FSourceObjectIndex: Integer;                 { $5C }
-    FFOWFillMaxNum: Integer;                     { $60 }
+    FField0786: Integer;                 { $58 }
+    FField0785: Integer;                 { $5C }
+    FField0315: Integer;                     { $60 }
   end;
 
 implementation

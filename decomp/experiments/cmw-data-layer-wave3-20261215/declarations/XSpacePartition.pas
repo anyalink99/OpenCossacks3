@@ -13,12 +13,12 @@ type
     FSectors: TPersistentObjectList;             { 08 }
     FSceneObject: TOSWBaseSceneObject;           { 0C }
     FRenderStamp: Integer;                       { 10 }
-    FUpdateStamp: Integer;                       { 14 }
-    FCellMinX: Integer;                          { 18 }
-    FCellMinY: Integer;                          { 1C }
-    FCellMaxX: Integer;                          { 20 }
-    FCellMaxY: Integer;                          { 24 }
-    FCollisionEnabled: Boolean;                  { 28 }
+    FField0976: Integer;                       { 14 }
+    FField0154: Integer;                          { 18 }
+    FField0155: Integer;                          { 1C }
+    FField0152: Integer;                          { 20 }
+    FField0153: Integer;                          { 24 }
+    FField0162: Boolean;                  { 28 }
     FContacts: TPersistentObjectList;            { 2C }
     FBoundingMode: Byte;                         { 30 }
     FBoundingData: Byte;                         { 31 }
@@ -26,16 +26,16 @@ type
     FBoundsMin: TAffineVector;                   { 34 }
     FBoundsMax: TAffineVector;                   { 40 }
     FRadius: Single;                             { 4C }
-    FCollisionMargin: Single;                    { 50 }
-    FNearRenderGroup: TObject;                   { 54 TXRenderPoolItem }
-    FFarRenderGroup: TObject;                    { 58 TXRenderPoolItem }
-    FRenderCallbacks: TXRenderShaderLODList;     { 5C }
-    FViewDistance: Single;                       { 60 }
+    FField0167: Single;                    { 50 }
+    FField0528: TObject;                   { 54 TXRenderPoolItem }
+    FField0286: TObject;                    { 58 TXRenderPoolItem }
+    FField0691: TXRenderShaderLODList;     { 5C }
+    FField1002: Single;                       { 60 }
     FEventAlignPad: Integer;                     { 64 layout-only (V5): alignment pad before native FOnDestroy }
     FUnknown68: Integer;                         { 68 }
     FUnknown6C: Integer;                         { 6C }
-    FCollisionObject: Pointer;                   { 70 }
-    FCollisionStamp: Integer;                    { 74 }
+    FField0168: Pointer;                   { 70 }
+    FField0170: Integer;                    { 74 }
     FPriority: Integer;                          { 78 }
     FFlags: Byte;                                { 7C }
   end;

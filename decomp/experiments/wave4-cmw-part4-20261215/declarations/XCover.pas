@@ -7,15 +7,15 @@ uses Wave4Part4Base;
 type
   TXCoverMesh = class(TOSWBaseMesh)
   public
-    OwnerLibrary: TObject;
+    Member1096: TObject;
     LODs: TObject;
     Handles: TPersistentObjectList;
     MeshIndex: Integer;
     DMax: Single;
-    DMaxSquared: Single;
+    Member0078: Single;
     FadeScale: Boolean;
     FadeDMin: Single;
-    FadeDMinSquared: Single;
+    Member0097: Single;
     FadePower: Single;
     FadeMaxScaleX: Single;
     FadeMinScaleX: Single;

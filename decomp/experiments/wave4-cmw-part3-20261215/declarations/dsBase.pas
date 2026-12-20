@@ -39,7 +39,7 @@ type
     BaseType: TDSTypeBase;                       { $28 }
     TypeKind: TDSTypeCategory;                   { $2C }
     Signed: Boolean;                             { $2D }
-    StorageSize: Integer;                        { $30 }
+    Member1202: Integer;                        { $30 }
   end;
 
   TDSBaseDataObject = class(TDSBaseObject)
@@ -50,12 +50,12 @@ type
   TDSVariable = class(TDSBaseDataObject)
   public
     ReservVal: Cardinal;                         { $1C }
-    StorageLocation: TPoint;                     { $20 }
+    Member1201: TPoint;                     { $20 }
   end;
 
   TDSLabel = class(TDSTypeBase)
   public
-    DefinedLabel: Boolean;                       { $34 }
+    Member0069: Boolean;                       { $34 }
   end;
 
   TDSFunction = class(TDSLabel)
@@ -68,11 +68,11 @@ type
   TDSTypeCompileBase = class(TDSFunction)
   public
     SourceName: AnsiString;                      { $44 }
-    CompileContext: TObject;                     { $48 }
+    Member0056: TObject;                     { $48 }
     CodeBuffer: Pointer;                         { $4C }
     Variables: TDSBaseObjectList;                { $50 }
-    PreviousProtection: Cardinal;                { $54 }
-    ProtectedCode: Boolean;                      { $58 }
+    Member1111: Cardinal;                { $54 }
+    Member1114: Boolean;                      { $58 }
     CodeSize: Integer;                           { $5C }
   end;
 

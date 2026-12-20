@@ -10,7 +10,7 @@ type
   public
     FCursorIndex: Integer;
     FViewer: TXViewer;
-    FCursorEnabled: Boolean;
+    FField0199: Boolean;
     FCursors: TXCursorsCollection;
   end;
 

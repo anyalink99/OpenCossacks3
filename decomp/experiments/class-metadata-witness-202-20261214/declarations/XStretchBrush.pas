@@ -69,15 +69,15 @@ type
   private
     Infos: TXStretchGroupInfoList; { 04 }
     Completed: Boolean; { 08 }
-    RowPriorities: array of Integer; { 0C }
+    Member1141: array of Integer; { 0C }
     Owner: TObject; { 10 }
-    AdditiveMode: Boolean; { 14 }
-    FStretchBrushRestrictMode: Boolean; { 15 }
-    RestrictMin: TAffineVector; { 18 }
-    RestrictMax: TAffineVector; { 24 }
-    UseCenter: Boolean; { 30 }
+    Member0004: Boolean; { 14 }
+    FField0824: Boolean; { 15 }
+    Member1139: TAffineVector; { 18 }
+    Member1138: TAffineVector; { 24 }
+    Member1241: Boolean; { 30 }
     Center: TAffineVector; { 34 }
-    FUsePlayerBounds: Boolean; { 40 }
+    FField0985: Boolean; { 40 }
   end;
 
   { Wave 1 (class-metadata-witness-201-20261214, Niotid): IDR method prefix. }
@@ -89,8 +89,8 @@ type
     FFormation: TXFormationLogicBase; { 3C }
     FRowCount: Integer; { 40 }
     FRows: TPersistentObjectList; { 44 }
-    FWallMode: Boolean; { 48 }
-    FWallObject: TObject; { 4C }
+    FField1014: Boolean; { 48 }
+    FField1015: TObject; { 4C }
   end;
 
   { Wave 1 (class-metadata-witness-201-20261214, Niotid): IDR method prefix. }
@@ -111,51 +111,51 @@ type
     FUseLinesFormation: Boolean; { 76 }
     FShift: Single; { 78 }
     FRowShift: Single; { 7C }
-    FMinMovement: Single; { 80 }
+    FField0475: Single; { 80 }
     FMaxGroupsDist: Single; { 84 }
     FMaxGroupsAngle: Single; { 88 }
     FUseReflect: Boolean; { 8C }
     FStaticDir: Boolean; { 8D }
     FCenter: TAffineVector; { 90 }
     FPreviousDirection: TAffineVector; { 9C }
-    FDesiredDirection: TAffineVector; { A8 }
+    FField0222: TAffineVector; { A8 }
   end;
 
 
   { Wave 2 (class-metadata-witness-202-20261214, Niotid): RTTI unit name. }
   TXStretchBrush = class(TOSWBaseSceneObject)
   private
-    FGroupInfos: TXStretchGroupInfoList; { A0 }
-    FGroupsComplete: Boolean; { A4 }
-    FUsePlayerBounds: Boolean; { A5 }
+    FField0364: TXStretchGroupInfoList; { A0 }
+    FField0368: Boolean; { A4 }
+    FField0985: Boolean; { A5 }
     FDefaultMaterialName: String; { A8 }
     FMaterialLibrary: TXMaterialLibraryInterface; { AC }
-    FUnitPositionMaterial: TOSWLibMaterial; { B0 }
-    FUnitPositionMaterialName: String; { B4 }
+    FField0972: TOSWLibMaterial; { B0 }
+    FField0973: String; { B4 }
     FBorder: TOSWImmaterialSceneObject; { B8 }
-    FOnGroundHeight: TNotifyEvent; { C0 }
+    FField0543: TNotifyEvent; { C0 }
     FDrawBorder: Boolean; { C8 }
     FArrow: TOSWBaseSceneObject; { CC }
     FArrowLength: Single; { D0 }
     FArrowOffset: Single; { D4 }
-    FTargetArrow: TOSWBaseSceneObject; { D8 }
+    FField0844: TOSWBaseSceneObject; { D8 }
     FTargetArrowLength: Single; { DC }
     FTargetArrowOffset: Single; { E0 }
     FFadeTime: Single; { E4 }
     FFadeInTime: Single; { E8 }
-    FFadeOutRemaining: Single; { EC }
-    FFadeInElapsed: Single; { F0 }
-    FFadingOut: Boolean; { F4 }
-    FFadingIn: Boolean; { F5 }
+    FField0274: Single; { EC }
+    FField0272: Single; { F0 }
+    FField0278: Boolean; { F4 }
+    FField0277: Boolean; { F5 }
     FFadeIn: Boolean; { F6 }
-    FTargetMode: Boolean; { F7 }
-    FAttackArrowMaterialName: String; { F8 }
-    FMoveArrowMaterialName: String; { FC }
+    FField0846: Boolean; { F7 }
+    FField0117: String; { F8 }
+    FField0494: String; { FC }
     FArrowTestHeight: Single; { 100 }
     FArrowTestWidth: Single; { 104 }
     FMinTargetAngle: Single; { 108 }
     FAddMode: Boolean; { 10C }
-    FUseGrid: Boolean; { 10D }
+    FField0982: Boolean; { 10D }
   end;
 
 

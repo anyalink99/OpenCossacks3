@@ -14,9 +14,9 @@ type
     TopRight: TVector2f;
     BottomLeft: TVector2f;
     BottomRight: TVector2f;
-    FSelectionUseStep: Boolean;
+    FField0764: Boolean;
     LineStep: Single;
-    DrawInScreenSpace: Boolean;
+    Member0081: Boolean;
   end;
 
 implementation

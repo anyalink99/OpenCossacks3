@@ -48,17 +48,17 @@ type
     DepthMaxSquared: Single; { 10 }
     Covers: TXCoverLibrary; { 14 }
     Meshes: TObject; { 18 }
-    ActiveMaterial: TOSWLibMaterial; { 1C }
-    FrontAmbient: TVector; { 20 }
-    FrontDiffuse: TVector; { 30 }
-    FrontEmission: TVector; { 40 }
-    FrontSpecular: TVector; { 50 }
-    BackAmbient: TVector; { 60 }
-    BackDiffuse: TVector; { 70 }
-    BackEmission: TVector; { 80 }
-    BackSpecular: TVector; { 90 }
+    Member0002: TOSWLibMaterial; { 1C }
+    Member0705: TVector; { 20 }
+    Member0706: TVector; { 30 }
+    Member0707: TVector; { 40 }
+    Member0710: TVector; { 50 }
+    Member0019: TVector; { 60 }
+    Member0020: TVector; { 70 }
+    Member0021: TVector; { 80 }
+    Member0023: TVector; { 90 }
     FTwoSideLightLerp: Boolean; { A0 }
-    TwoSideLightBlend: Single; { A4 }
+    Member1231: Single; { A4 }
     FAdvanceMode: Boolean; { A8 }
   end;
 

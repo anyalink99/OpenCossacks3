@@ -11,12 +11,12 @@ type
   { Wave 2 (class-metadata-witness-202-20261214, Niotid): IDR segment TypeInfo unit. }
   TXRenderShaderLODList = class(TObject)
   private
-    ShaderLODs: TObject; { 04 }
+    Member1176: TObject; { 04 }
     Items: TPersistentObjectList; { 08 }
-    AddNormal: TNotifyEvent; { 10 }
-    AddIM: TNotifyEvent; { 18 }
+    Member0005: TNotifyEvent; { 10 }
+    Member0003: TNotifyEvent; { 18 }
     GetNormal: TNotifyEvent; { 20 }
-    GetIM: TNotifyEvent; { 28 }
+    GetItem1029: TNotifyEvent; { 28 }
   end;
 
 

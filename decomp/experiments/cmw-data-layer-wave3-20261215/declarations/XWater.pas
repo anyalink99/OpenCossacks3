@@ -15,7 +15,7 @@ type
     Collection: TObject; { 08 }
     Current: TObject; { 0C }
     Shader: TXWaterShader; { 10 }
-    ReflectionObject: TObject; { 14 }
+    Member1122: TObject; { 14 }
     Map: TObject; { 18 }
     LastFrame: Integer; { 1C }
   end;

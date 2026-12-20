@@ -7,7 +7,7 @@ uses Classes, OSWParents;
 type
   TXGuiPageControl = class(TOSWImageGuiControl)
   public
-    FActivePageName: AnsiString;
+    FField0093: AnsiString;
     FOnChange: TNotifyEvent;
   end;
 

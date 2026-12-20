@@ -42,13 +42,13 @@ type
     FOblique: Single;                            { D0 }
     FFontHeight: Single;                         { D4 }
     FTextColor: TVector;                         { D8 }
-    FScreenSpace: Boolean;                       { E8 }
+    FField0752: Boolean;                       { E8 }
     FFontChanged: Boolean;                       { E9 }
     FTextFontEntry: Pointer;                     { EC }
     FHSpace: Single;                             { F0 }
     FVSpace: Single;                             { F4 }
-    FCharOffsetY: Single;                        { F8 }
-    FCharOffsetX: Single;                        { FC }
+    FField0157: Single;                        { F8 }
+    FField0156: Single;                        { FC }
   end;
 
   TOSWSpaceText2D = class(TOSWSpaceText);

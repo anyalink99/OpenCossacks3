@@ -23,10 +23,10 @@ type
     FFileName: AnsiString;
     FProject: TObject;
     CurrentIndex: Integer;
-    BlendTime: Integer;
-    BlendFactor: Single;
-    StartData: TXLightPatternData;
-    FlareData: TObject;
+    Member0030: Integer;
+    Member0026: Single;
+    Member1196: TXLightPatternData;
+    Member0402: TObject;
     LightSources: TXLightSourceDataList;
   end;
 

@@ -125,7 +125,7 @@ type
     FAnimEndFrame: Integer; { 44 }
     FAnimFadeTime: Single; { 48 }
     FShaderUniforms: TObject; { 4C }
-    FPendingFree: Boolean; { 50 }
+    FField0591: Boolean; { 50 }
   end;
 
 

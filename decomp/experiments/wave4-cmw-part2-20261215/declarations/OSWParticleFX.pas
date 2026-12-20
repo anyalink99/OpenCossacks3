@@ -30,10 +30,10 @@ type
     FUsers: TList;
     LibManagerName: AnsiString;
     FZTest: Boolean;
-    FPreviousZTest: ByteBool;
+    FField0637: ByteBool;
     FZSort: Boolean;
     FNoFog: Boolean;
-    FFogWasEnabled: Boolean;
+    FField0293: Boolean;
     procedure InitializeRendering(var RCI: TRenderContextInfo); dynamic; abstract;
     procedure FinalizeRendering(var RCI: TRenderContextInfo); dynamic; abstract;
   end;
@@ -81,13 +81,13 @@ type
     FLifeColors: TPFXLifeColors;
     FLifeColorsLookup: TList;
     FLifeRotations: Boolean;
-    FLifeScalings: Boolean;
+    FField0424: Boolean;
     FColorInner: TOSWColor;
     FColorOuter: TOSWColor;
     FParticleSize: Single;
     FMixLSDiff0: Boolean;
     FMixLSDiff0Factor: Single;
-    FLightDiffuse: TAffineVector;
+    FField0425: TAffineVector;
     procedure InitializeRendering(var RCI: TRenderContextInfo); override;
     procedure FinalizeRendering(var RCI: TRenderContextInfo); override;
     function MaxParticleAge: Single; override;
@@ -96,11 +96,11 @@ type
   TOSWBaseSpritePFXManager = class(TOSWLifeColoredPFXManager)
   public
     FTextureHandle: TOSWTextureHandle;
-    FViewRight: TAffineVector;
-    FViewUp: TAffineVector;
-    FViewDirection: TAffineVector;
+    FField1004: TAffineVector;
+    FField1005: TAffineVector;
+    FField1001: TAffineVector;
     FVertices: TAffineVectorList;
-    FVertexBuffer: TAffineVectorList;
+    FField0995: TAffineVectorList;
     FAspectRatio: Single;
     FRotation: Single;
     FShareSprites: TOSWBaseSpritePFXManager;

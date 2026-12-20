@@ -14,18 +14,18 @@ type
     Index: Integer;
     FFileName: AnsiString;
     Dimensions: TVector;
-    DimensionsValid: Boolean;
+    Member0072: Boolean;
     Minimum: TAffineVector;
     Maximum: TAffineVector;
     BoundsValid: Boolean;
     Center: TAffineVector;
-    CenterValid: Boolean;
+    Member0048: Boolean;
     FDistanceMin: Single;
-    DistanceMin2: Single;
+    Member0077: Single;
     FDistanceMax: Single;
     DistanceMax2: Single;
-    MeshData: TObject;
-    OwnsHandles: Boolean;
+    Member1068: TObject;
+    Member1099: Boolean;
     FScaleFrames: Integer;
     FTangentSpace: Boolean;
     FTangentSpaceFake: Boolean;
@@ -34,7 +34,7 @@ type
     FWeightsTexCoordIndex: Integer;
     FMatIndicesTexCoordIndex: Integer;
     FTangentSpaceFileName: AnsiString;
-    TangentSpaceReady: Boolean;
+    Member1206: Boolean;
     FrameInterpolation: TActorFrameInterpolation;
   end;
 
@@ -49,7 +49,7 @@ type
     FImposterBuilder: TObject;
     FImpostored: Boolean;
     FImposterFrame: Integer;
-    OctreeLOD: Integer;
+    Member1080: Integer;
   end;
 
   TXLODActor = class(TXBaseActor)
@@ -77,12 +77,12 @@ type
     FMeshChildPoolMaxDist: Single;
     FMeshChildPoolMaxDist2: Single;
     FShaderLODList: TObject;
-    ShaderLODPrepared: Boolean;
+    Member1175: Boolean;
     FDynamicUniforms: TObject;
     FAAGroup: Integer;
     FAAGroups: TObject;
     FLibItemOwner: TObject;
-    UseCustomBounds: Boolean;
+    Member1242: Boolean;
     Minimum: TAffineVector;
     Maximum: TAffineVector;
   end;

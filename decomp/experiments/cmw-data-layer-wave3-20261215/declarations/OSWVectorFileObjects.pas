@@ -43,13 +43,13 @@ type
     FNormalsOrientation: TMeshNormalsOrientation; { A8 }
     FMaterialLibrary: TOSWMaterialLibrary;        { AC }
     FLightmapLibrary: TOSWMaterialLibrary;        { B0 }
-    FDimensionsCache: TVector;                    { B4 }
+    FField0225: TVector;                    { B4 }
     FUseMeshMaterials: Boolean;                   { C4 }
     FOverlaySkeleton: Boolean;                    { C5 }
     FIgnoreMissingTextures: Boolean;              { C6 }
     FAutoCentering: Byte;                         { C7 }
     FAutoScaling: TOSWCoordinates;                { C8 }
-    FMaterialCachePrepared: Boolean;              { CC }
+    FField0465: Boolean;              { CC }
     FConnectivity: TObject;                       { D0 }
     FMeshObjects: TPersistentObjectList;          { D4 TMeshObjectList }
     FSkeleton: TPersistentObject;                 { D8 TSkeleton }

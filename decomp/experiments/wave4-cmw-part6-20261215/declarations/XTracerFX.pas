@@ -16,8 +16,8 @@ type
     Points: TObject;
     Offset: TAffineVector;
     PhaseOffset: Single;
-    MatOffset: Single;
-    CameraDistance: Single;
+    Member1056: Single;
+    Member0042: Single;
     Center: TAffineVector;
     Frequency: Single;
     MatScrollSpeed: Single;
@@ -28,10 +28,10 @@ type
   public
     FProgressTimes: TProgressTimes;
     Cadencer: TObject;
-    PointPool: TObject;
+    Member1106: TObject;
     Particles: TObject;
     Presets: TObject;
-    SortedPoints: TObject;
+    Member1191: TObject;
     Renderer: TObject;
     FXRenderMode: TXTracerFXMode;
     RayCastFunction: TXTracerRayCastFunction;
@@ -58,7 +58,7 @@ type
     DispersionFrequency: Single;
     DispersionLineWidth: Single;
     DispersionOffset: TAffineVector;
-    DispersionPreset: TObject;
+    Member0076: TObject;
     DispersionPhaseOffset: Single;
     DispersionMatOffset: Single;
     LibManagerName: AnsiString;

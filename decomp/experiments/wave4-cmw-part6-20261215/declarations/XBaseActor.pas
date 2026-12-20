@@ -12,10 +12,10 @@ type
 
   TXBaseActor = class(TOSWBaseMesh)
   public
-    FFrameHandles: TObject;
+    FField0321: TObject;
     FStartFrame: Integer;
     FEndFrame: Integer;
-    FActorType: TActorAnimationReference;
+    FField0096: TActorAnimationReference;
     FCurrentFrame: Integer;
     FCurrentFrameDelta: Single;
     FFrameInterpolation: TActorFrameInterpolation;
@@ -33,7 +33,7 @@ type
     FMaterialIndex: Integer;
     FOnMaterialChanged: TNotifyEvent;
     FRenderOptimizeOptions: TXBaseActorRenderOptimizeOptions;
-    FRootFrame: TObject;
+    FField0711: TObject;
     FGotColors: Boolean;
     FScaleFrames: Integer;
     FIdentityTLFFrame: Integer;

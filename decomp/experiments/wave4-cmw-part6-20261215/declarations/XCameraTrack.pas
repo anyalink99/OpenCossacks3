@@ -11,7 +11,7 @@ type
     FCurrentIndex: Integer;
     FActive: Boolean;
     FCamera: TObject;
-    FTimeManager: TObject;
+    FField0859: TObject;
     FCadencer: TObject;
   end;
 

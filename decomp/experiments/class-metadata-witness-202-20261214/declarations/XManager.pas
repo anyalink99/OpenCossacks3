@@ -12,52 +12,52 @@ type
   TXGameManager = class(TObject)
   private
     FProject: TObject; { 04 }
-    FPendingEvents: Word; { 08 }
-    FSelectionEvent: array[0..16] of Integer; { 0C }
-    FArrowEvent: array[0..16] of Integer; { 50 }
-    FStretchEvent: array[0..16] of Integer; { 94 }
-    FEventPoint: TAffineVector; { D8 }
-    FEventDistance: Single; { E4 }
-    FEventOffsetX: Single; { E8 }
-    FEventOffsetY: Single; { EC }
+    FField0590: Word; { 08 }
+    FField0760: array[0..16] of Integer; { 0C }
+    FField0112: array[0..16] of Integer; { 50 }
+    FField0826: array[0..16] of Integer; { 94 }
+    FField0261: TAffineVector; { D8 }
+    FField0258: Single; { E4 }
+    FField0259: Single; { E8 }
+    FField0260: Single; { EC }
     FPickedObjects: TXPickedGameObjects; { F0 }
     FCommands: TXCmds; { F4 }
     FActiveCommand: TXCmd; { F8 }
-    FCommandTargetObject: TObject; { FC }
+    FField0175: TObject; { FC }
     FCommandTarget: TOSWCoordinates; { 100 }
     FCommandMode: Byte; { 104 }
     FPlayer: TObject; { 108 }
-    FGameVars: array[0..1] of Integer; { 10C }
-    FMouseShift: TShiftState; { 114 }
+    FField0330: array[0..1] of Integer; { 10C }
+    FField0487: TShiftState; { 114 }
     FCameraControlMode: Byte; { 115 }
-    FControlMouseWheelRotate: Boolean; { 116 }
-    FControlMouseWheelDistance: Boolean; { 117 }
-    FStretchPending: Boolean; { 118 }
-    FPickMode: Byte; { 119 }
-    FAllowSelectDecals: Boolean; { 11A }
+    FField0180: Boolean; { 116 }
+    FField0179: Boolean; { 117 }
+    FField0830: Boolean; { 118 }
+    FField0600: Byte; { 119 }
+    FField0101: Boolean; { 11A }
     FRestrictSelection: Boolean; { 11B }
-    FSelectInScreenSpace: Boolean; { 11C }
-    FStretchLogic: TXFormationLogicBase; { 120 }
-    FSelectionDepth: Integer; { 124 }
+    FField0756: Boolean; { 11C }
+    FField0829: TXFormationLogicBase; { 120 }
+    FField0759: Integer; { 124 }
     FSelectionChanged: Boolean; { 128 }
     FMouseState: Byte; { 129 }
-    FSelectionCommands: TPersistentObjectList; { 12C }
-    FStretchGroupCollection: TXStretchGroupCollection; { 130 }
-    FStretchTargetMode: Boolean; { 134 }
-    FPickedTarget: Boolean; { 135 }
-    FVisibleStretchBrushRender: Boolean; { 136 }
-    FStretchPreview: Boolean; { 137 }
-    FStretchRayStart: TAffineVector; { 138 }
-    FStretchRayEnd: TAffineVector; { 144 }
+    FField0758: TPersistentObjectList; { 12C }
+    FField0827: TXStretchGroupCollection; { 130 }
+    FField0836: Boolean; { 134 }
+    FField0599: Boolean; { 135 }
+    FField1011: Boolean; { 136 }
+    FField0831: Boolean; { 137 }
+    FField0835: TAffineVector; { 138 }
+    FField0832: TAffineVector; { 144 }
     FStretchGameObject: TXGameObject; { 150 }
-    FStretchRayHit: TAffineVector; { 154 }
+    FField0833: TAffineVector; { 154 }
     FStretchBrushLocked: Boolean; { 160 }
-    FStretchWallStart: TAffineVector; { 164 }
-    FStretchWallEnd: TAffineVector; { 170 }
+    FField0839: TAffineVector; { 164 }
+    FField0837: TAffineVector; { 170 }
     FStretchBrushLockedOffset: Single; { 17C }
-    FStretchWallNormal: TAffineVector; { 180 }
-    FStretchRayObjects: TPersistentObjectList; { 18C }
-    FSelectionRebuildGUICommands: Boolean; { 190 }
+    FField0838: TAffineVector; { 180 }
+    FField0834: TPersistentObjectList; { 18C }
+    FField0762: Boolean; { 190 }
   end;
 
 

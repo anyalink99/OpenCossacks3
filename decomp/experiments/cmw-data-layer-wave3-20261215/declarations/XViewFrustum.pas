@@ -17,10 +17,10 @@ type
   private
     FPlanes: array[0..23] of Single; { 04 }
     FCorners: array[0..23] of Single; { 64 }
-    FCullCorners: array[0..23] of Single; { C4 }
-    FSlicePoints: TXVector3fList; { 124 }
-    FCullSlicePoints: TXVector3fList; { 128 }
-    FSliceHeight: Single; { 12C }
+    FField0183: array[0..23] of Single; { C4 }
+    FField0781: TXVector3fList; { 124 }
+    FField0184: TXVector3fList; { 128 }
+    FField0780: Single; { 12C }
     FDepthScale: Single; { 130 }
     FViewportWidth: Integer; { 134 }
     FViewportHeight: Integer; { 138 }

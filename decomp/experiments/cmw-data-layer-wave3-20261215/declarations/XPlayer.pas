@@ -27,7 +27,7 @@ type
   private
     Items: TPersistentObjectList; { 04 }
     Player: TObject; { 08 }
-    GroupQueue: TPersistentObjectList; { 0C }
+    Member1030: TPersistentObjectList; { 0C }
     Spacing: Single; { 10 }
   end;
 

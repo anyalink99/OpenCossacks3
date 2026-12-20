@@ -16,10 +16,10 @@ type
   TXWaterShader = class(TOSWShader)
   private
     Framebuffer: TOSWFBOHandle; { 48 }
-    ReflectionTexture: TOSWTextureHandle; { 4C }
-    WaterProgram: TOSWContextHandle; { 50 }
-    UseProgram: Boolean; { 54 }
-    ReflectionEnabled: Boolean; { 55 }
+    Member1124: TOSWTextureHandle; { 4C }
+    Member1267: TOSWContextHandle; { 50 }
+    Member1245: Boolean; { 54 }
+    Member1120: Boolean; { 55 }
     MaxDepth: Single; { 58 }
     MinDepth: Single; { 5C }
     MaxAlpha: Single; { 60 }
@@ -43,9 +43,9 @@ type
     Time: Double; { C8 }
     HMapWidth: Integer; { D0 }
     HMapHeight: Integer; { D4 }
-    HMapTarget: Cardinal; { D8 }
+    Member1040: Cardinal; { D8 }
     HeightMapTexUnit: Integer; { DC }
-    HeightMapTexture: TOSWContextHandle; { E0 }
+    Member1035: TOSWContextHandle; { E0 }
     HMapMin: Single; { E4 }
     HMapMax: Single; { E8 }
     ShadowMap: TXShadowMap; { EC }
@@ -57,19 +57,19 @@ type
     BlendingMode: Byte; { 104 }
     DiffuseTexScale0: TVector; { 108 }
     DiffuseTexScale1: TVector; { 118 }
-    PreviousTime: array[0..1] of Integer; { 128 }
-    UseReflection: Boolean; { 130 }
-    ReflectionClipPlane: TClipPlaneRec; { 138 }
-    ReflectionWidth: Integer; { 158 }
-    ReflectionHeight: Integer; { 15C }
+    Member1112: array[0..1] of Integer; { 128 }
+    Member1246: Boolean; { 130 }
+    Member1118: TClipPlaneRec; { 138 }
+    Member1125: Integer; { 158 }
+    Member1121: Integer; { 15C }
     NormalMapMaterial: TOSWLibMaterial; { 160 }
     DiffuseMapMaterial: TOSWLibMaterial; { 164 }
     Materials: TOSWMaterialLibrary; { 168 }
-    ReflectionObjects: TPersistentObjectList; { 16C }
-    ReflectionActive: Boolean; { 170 }
-    ReflectionDistance: Single; { 174 }
-    VertexProgramSource: String; { 178 }
-    FragmentProgramSource: String; { 17C }
+    Member1123: TPersistentObjectList; { 16C }
+    Member1117: Boolean; { 170 }
+    Member1119: Single; { 174 }
+    Member1253: String; { 178 }
+    Member0670: String; { 17C }
     TextureCombiners: String; { 180 }
     CustomEnable: Boolean; { 184 }
     CustomShaderID: Integer; { 188 }
@@ -82,18 +82,18 @@ type
     CustomTexCoordScale: Single; { 1A0 }
     CustomTexReflectMatrix: Boolean; { 1A4 }
     CustomTexReflectMatrixUnit: Integer; { 1A8 }
-    SavedBlendEnabled: Boolean; { 1AC }
-    SavedAlphaTestEnabled: Boolean; { 1AD }
-    SavedCullFaceEnabled: Boolean; { 1AE }
-    SavedTextureEnabled: Boolean; { 1AF }
-    SavedBlendSource: Byte; { 1B0 }
-    SavedBlendDestination: Byte; { 1B1 }
-    SavedAlphaFunction: Byte; { 1B2 }
-    SavedAlphaReference: Single; { 1B4 }
-    SavedFrontColors: array[0..15] of Integer; { 1B8 }
-    SavedBackColors: array[0..15] of Integer; { 1F8 }
-    SavedFrontShininess: Integer; { 238 }
-    SavedBackShininess: Integer; { 23C }
+    Member1150: Boolean; { 1AC }
+    Member1146: Boolean; { 1AD }
+    Member1152: Boolean; { 1AE }
+    Member1155: Boolean; { 1AF }
+    Member1151: Byte; { 1B0 }
+    Member1149: Byte; { 1B1 }
+    Member1144: Byte; { 1B2 }
+    Member1145: Single; { 1B4 }
+    Member1153: array[0..15] of Integer; { 1B8 }
+    Member1147: array[0..15] of Integer; { 1F8 }
+    Member1154: Integer; { 238 }
+    Member1148: Integer; { 23C }
   end;
 
 

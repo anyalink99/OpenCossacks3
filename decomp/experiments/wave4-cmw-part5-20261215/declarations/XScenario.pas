@@ -62,7 +62,7 @@ type
     FRecording: Boolean;
     FElapsed: Double;
     FMode: TXScenarioProgressMode;
-    FCurrentAction: Integer;
+    FField0185: Integer;
   end;
 
   TXScenarioList = class(TObject)
@@ -72,7 +72,7 @@ type
     FStateMachine: TXStateMachine;
     FCurrentIndex: Integer;
     FOnAction: TNotifyEvent;
-    FOnRecord: TNotifyEvent;
+    FField0551: TNotifyEvent;
   end;
 
 implementation

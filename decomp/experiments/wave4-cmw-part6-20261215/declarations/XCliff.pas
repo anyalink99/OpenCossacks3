@@ -11,7 +11,7 @@ type
   TXWaterProxy = class(TOSWBaseSceneObject)
   public
     FTerrain: TObject;
-    HeightsCached: Boolean;
+    Member1037: Boolean;
     Heights: array[0..3] of Single;
   end;
 

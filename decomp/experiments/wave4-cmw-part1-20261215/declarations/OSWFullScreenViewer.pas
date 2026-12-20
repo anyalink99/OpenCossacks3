@@ -10,14 +10,14 @@ type
 
   TOSWFullScreenViewer = class(TOSWNonVisualViewer)
   public
-    FOwnsWindow: Boolean;
+    FField0574: Boolean;
     FWindow: TForm;
     FDeviceContext: Cardinal;
     FColorDepth: TOSWScreenDepth;
     FActive: Boolean;
-    FDisplayModeChanged: Boolean;
+    FField0234: Boolean;
     FManualRendering: Boolean;
-    FModeUpdateCount: Integer;
+    FField0478: Integer;
     FOnMouseDown: TMouseEvent;
     FOnMouseUp: TMouseEvent;
     FOnMouseMove: TMouseMoveEvent;
@@ -32,14 +32,14 @@ type
     FOnClose: TCloseEvent;
     FOnCloseQuery: TCloseQueryEvent;
     FWindowProc: TWndMethod;
-    FKeepOnTop: Boolean;
+    FField0399: Boolean;
     FVSyncMode: TVSyncMode;
     FFrequency: Integer;
     FCursor: TCursor;
     FPopupMenu: TPopupMenu;
     FOnPaint: TNotifyEvent;
-    FVideoModeIndex: Integer;
-    FSuppressRendering: Boolean;
+    FField1000: Integer;
+    FField0841: Boolean;
   end;
 
 implementation

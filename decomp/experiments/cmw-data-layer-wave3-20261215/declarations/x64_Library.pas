@@ -33,9 +33,9 @@ type
   TX64_ArgInfo = packed record
     Kind: Byte;
     DataType: Byte;
-    SizeCode: Byte;
+    Member1185: Byte;
     Sign: Byte;
-    RegisterType: Byte;
+    Member1127: Byte;
     Registers: Byte;
   end;
 
