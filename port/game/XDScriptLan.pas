@@ -38,6 +38,24 @@ begin
   Result := Sub_00705944.F4C.FRecordManager;
 end;
 
+{ 0x5B6A34: TXLan method missing from the XLan port (InsertClans request, package 461); kept here until XLan
+  declares it (see XDScriptLan.needs.json) }
+procedure Sub_005B6A34(L: TXLan; S: AnsiString; Status: Integer);
+var
+  M: TXPackageWriter;
+begin
+  M := nil;
+  try
+    M := XRecordPackage.Sub_005B3D08;
+    M.Sub_005B4544($1CD);
+    M.Sub_005B47F4(S);
+    M.Sub_005B4774(Status);
+    M.Sub_005B41B8(L.FField0520, 0, L.FField0666.Socket);
+  finally
+    XRecordPackage.Sub_005B3D2C(M);
+  end;
+end;
+
 function Ext(V: Extended): Extended; inline;
 begin
   Result := V;
@@ -1042,13 +1060,13 @@ end;
 { 0x685354 }
 procedure LanTerminateGame; stdcall;
 begin
-  Sub_00705944.F4C.FRecordManager.Sub_005B58A4(0);
+  Sub_00705944.F4C.FRecordManager.Sub_005B58A4(nil);
 end;
 
 { 0x685368 }
 procedure LanShutdown; stdcall;
 begin
-  Sub_00705944.F4C.FRecordManager.Sub_005B5CA8(0);
+  Sub_00705944.F4C.FRecordManager.Sub_005B5CA8(nil);
 end;
 
 { 0x68537C }
@@ -1321,7 +1339,7 @@ end;
 { 0x68599C }
 procedure RecordSynchStackIntByIndex(index: Integer); stdcall;
 begin
-  Sub_00705944.F4C.FRecordManager.Sub_00733BB4(index, 0);
+  Sub_00705944.F4C.FRecordManager.Sub_00733BB4(index, False);
 end;
 
 { 0x6859B8 }
@@ -1333,7 +1351,7 @@ end;
 { 0x6859D4 }
 procedure RecordSynchStackFloatByIndex(index: Integer); stdcall;
 begin
-  Sub_00705944.F4C.FRecordManager.Sub_00733C28(index, 0);
+  Sub_00705944.F4C.FRecordManager.Sub_00733C28(index, False);
 end;
 
 { 0x6859F0 }
@@ -1345,7 +1363,7 @@ end;
 { 0x685A0C }
 procedure RecordSynchStackStringByIndex(index: Integer); stdcall;
 begin
-  Sub_00705944.F4C.FRecordManager.Sub_00733CA0(index, 0);
+  Sub_00705944.F4C.FRecordManager.Sub_00733CA0(index, False);
 end;
 
 { 0x685A28 }
@@ -1916,8 +1934,7 @@ end;
 { 0x6868E0 }
 procedure LanPublicServerInsertClans(clname: AnsiString; status: Integer); stdcall;
 begin
-  { PORT: the native passes the string pointer in EDX and status in ECX to 0x5B6A34 }
-  Lan.Sub_005B6A34(clname, status);
+  Sub_005B6A34(Lan, clname, status);
 end;
 
 { 0x686930 }

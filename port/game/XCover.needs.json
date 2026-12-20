@@ -1,0 +1,7 @@
+[
+  {"unit": "OSWVectorFileObjects", "decl": "procedure TMeshObject.Sub_004FA860(var rci: TRenderContextInfo); virtual;", "why": "slot $6C BuildList of the mesh object, called by TXCoverMesh.BuildList 0x574D70; added to the skeleton as PORT: TODO (s5d)"},
+  {"unit": "OSWVectorFileObjects", "decl": "procedure TMeshObjectList.Sub_004FB3C4(const Delta: TAffineVector);", "why": "Translate, called by TXCoverMesh load 0x574E0C; added to the skeleton as PORT: TODO (s5d)"},
+  {"unit": "OSWVectorFileObjects", "decl": "TFGIndexTexCoordList = class(TFGVertexIndexList) FTexCoords: TAffineVectorList {24}", "why": "face group 0 of cover meshes; added to the skeleton (s5d)"},
+  {"unit": "OSWVectorFileObjects", "decl": "TMeshObject slot $64 = 0x4F9280 TriangleCount", "why": "the skeleton names it Sub_004FB5E0 (TODO body returns 0); XCover calls Sub_004FB5E0"},
+  {"unit": "OSWVectorFileObjects", "decl": "procedure TOSWBaseMesh.Sub_004C99A8; override; (0x509A80 DestroyHandle)", "why": "TXCoverMesh.DestroyHandle calls inherited 0x509A80; the skeleton has no override yet, so inherited reaches TOSWBaseSceneObject"}
+]

@@ -1,0 +1,4 @@
+[
+  {"unit": "XDScriptProject", "decl": "DecalSetManager.Sub_00808580(Name, Sub_00705944.Field58, nil, nil, Switched, ModifyPattern)", "why": "the decal and decal-info parameters are class types (TXDecal, TXDecalInfo); FPC rejects the literal 0 used at XDScriptProject.pas:4424/4434 (0x6B3E90 pushes nil)"},
+  {"unit": "XMath", "decl": "EPSILON: Single = 1e-5 (0x8F5CC4) in the interface", "why": "XDecalSet uses it (0x8085EA, 0x80921E); it is implementation-private in XMath, so XDecalSet keeps a local copy cXMathEpsilon"}
+]

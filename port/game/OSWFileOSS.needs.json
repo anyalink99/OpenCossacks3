@@ -1,0 +1,32 @@
+[
+ {
+  "unit": "OSWVectorFileObjects",
+  "decl": "constructor TSkinnedMeshObject.CreateOwned(AOwner: TMeshObjectList) (class 0x4F6480, 0x4F8E8C); fields FMode +44, FTexCoords: TAffineVectorList +34, FSkeletonFrames: TSkeletonFrameList +60, FVerticeBoneWeightCount +68, FBonesPerVertex +70, FFrameCount +7C",
+  "why": "OSWFileOSS.LoadFromStream 0x55817C"
+ },
+ {
+  "unit": "OSWVectorFileObjects",
+  "decl": "procedure TSkinnedMeshObject.Sub_004FBA70(Value: Integer) (BonesPerVertex setter); procedure Sub_004FBA38(Value: Integer) (VerticeBoneWeightCount setter); procedure Sub_00505D7C(Vertex, Index, BoneID: Integer; Weight: Single)",
+  "why": "OSWFileOSS.LoadFromStream 0x55817C"
+ },
+ {
+  "unit": "OSWVectorFileObjects",
+  "decl": "procedure TMeshObject.Sub_004F75BC(Indices: TIntegerList; Mode: TMeshObjectMode; NormalIndices: TIntegerList) (BuildNormals, called on the mesh)",
+  "why": "OSWFileOSS.LoadFromStream 0x55817C"
+ },
+ {
+  "unit": "OSWVectorFileObjects",
+  "decl": "constructor TFGVertexNormalTexIndexList.CreateOwned(AOwner: TFaceGroups) (class 0x4F67CC, 0x5060A0)",
+  "why": "OSWFileOSS.LoadFromStream 0x55817C"
+ },
+ {
+  "unit": "OSWVectorFileObjects",
+  "decl": "constructor TSkeletonFrame.CreateOwned(AOwner: TSkeletonFrameList) (class 0x4F5904, 0x4F7AD4); TSkeletonFrameList.Sub_004F8404(Index): TSkeletonFrame; native layout: FPosition: TAffineVectorList +10, FQuaternion: TQuaternionList +18 (Put 0x4AA9E8), FIsQuaternion: Boolean +20",
+  "why": "OSWFileOSS.LoadFromStream 0x55817C"
+ },
+ {
+  "unit": "OSWVectorFileObjects",
+  "decl": "function TVectorFile.Sub_005091FC: TOSWBaseMesh (Owner); TMeshObjectList.FFrameCount at +24",
+  "why": "OSWFileOSS.LoadFromStream 0x55817C"
+ }
+]

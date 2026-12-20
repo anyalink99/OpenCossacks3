@@ -1,0 +1,3 @@
+[
+ {"unit": "XDScriptBehaviour", "decl": "function Sub_005F1648(Obj: TOSWBaseSceneObject): TOSWBInertia; procedure TOSWBInertia.Sub_005F295C(const DeltaTime: Double; TurnDelta, RollDelta, PitchDelta: Single)", "why": "real signatures from the disassembly: GetOrCreateBehaviourInertia must take Integer(PtrInt(Sub_005F1648(Obj))); ApplyTorque takes deltaTime as Double"}
+]

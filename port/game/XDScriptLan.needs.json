@@ -1,0 +1,5 @@
+{"unit": "XDScriptLan", "needs": [
+ {"unit": "XLan", "member": "TXLan.Sub_005B6A34(const S: AnsiString; Status: Integer)", "va": "0x5B6A34", "note": "InsertClans request (package $1CD); a local copy lives in XDScriptLan until XLan declares it"},
+ {"unit": "XMapGenerator", "member": "TXMapGenerator", "note": "XProject cannot compile without it (blocks every unit using XProject)"},
+ {"unit": "XPHDR", "member": "unit XPHDRGaussShader", "note": "port/game/XPHDR.pas uses a unit that does not exist yet"}
+]}

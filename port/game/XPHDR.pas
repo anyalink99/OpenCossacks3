@@ -11,7 +11,7 @@ unit XPHDR;
 interface
 
 uses
-  Classes, OSWVectorTypes, OSWMisc, OSWPersistentClasses, OSWTexture, OSWContext, XPHDRGaussShader,
+  Classes, OSWVectorTypes, OSWMisc, OSWPersistentClasses, OSWState, OSWTexture, OSWContext, XPHDRGaussShader,
   XPHDRFilterShader, XPHDRToneMapShader;
 
 type
@@ -193,7 +193,7 @@ type
 implementation
 
 uses
-  OSWOpenGL, OSWState, OSWScene, OSWGeometry, OSWSerializer, XLightPatterns;
+  OSWOpenGL, OSWScene, OSWGeometry, OSWSerializer, XLightPatterns;
 
 type
   TBlitFramebuffer = procedure(srcX0, srcY0, srcX1, srcY1, dstX0, dstY0, dstX1, dstY1: GLint; mask: GLbitfield;
@@ -982,13 +982,13 @@ var
   K: Integer;
 begin
   Parser := TOSWParserEx.Create;
-  try
+  begin
     Parser.Sub_008990CC(FileName);
     if Parser.Sub_0089909C > 0 then
     begin
       Node := Parser.Sub_008990A4(0);
-      FFilter.FFileFP := Node.Sub_00896BAC('FilterFP', '');
-      FFilter.FFileVP := Node.Sub_00896BAC('FilterVP', '');
+      FFilter.FileFP := Node.Sub_00896BAC('FilterFP', '');
+      FFilter.FileVP := Node.Sub_00896BAC('FilterVP', '');
       FGauss.FFileFP := Node.Sub_00896BAC('GaussFP', '');
       FGauss.FFileVP := Node.Sub_00896BAC('GaussVP', '');
       { the game reads FP then VP of each program, in the order of ToneKeys }
@@ -1001,9 +1001,8 @@ begin
       FGauss.Sub_005BCF60;
       FToneMap.Sub_005D0D1C;
     end;
-    Parser.Free;
-  finally
   end;
+  Parser.Free;
 end;
 
 { 0x5D3D80 }

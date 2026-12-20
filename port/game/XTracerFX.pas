@@ -99,11 +99,15 @@ type
     FProgressTime: TProgressTimes;               { 30 }
     FCadencer: TOSWCadencer;                     { 40 }
     FPointPool: TPersistentObjectList;           { 44 }
+  public { s9d: read by XDScriptDebug }
     FParticles: TPersistentObjectList;           { 48 }
+  private
     FLifePresets: TPersistentObjectList;         { 4C }
     FSortList: TPersistentObjectList;            { 50 }
     FRenderer: TXTracerFXRenderer;               { 54 }
+  public { s9d: written by XDScriptDebug }
     FRenderMode: TXTracerFXRenderMode;           { 58 }
+  private
     FOnRayCast: TXTracerRayCastFunction;         { 60 }
     FMaterial: TOSWMaterial;                     { 68 }
     FMatScrollSpeed: Single;                     { 6C }

@@ -166,3 +166,13 @@ Network and replay compatibility on 64-bit targets needs a proof that floating-p
 Sources: only this repository's `decomp/` recovery, the original game binaries, and the FPC/Lazarus
 distribution. Reconstructions from other projects are not used. No game files, compiler binaries or private data
 in Git.
+
+## Next stage: tests (agreed, after the porting stage)
+
+- `port/tests/` on fpcunit (part of FPC), run via `build.py --tests`, win32 only (x87/Extended).
+- Priority: determinism (OC3Random, Extended math, XHash), formats (saves, replays, profile,
+  serializer, model/map loaders: read -> write -> identical bytes), script parser acceptance.
+- Only small synthetic vectors in the repository; tests that need the game's own files read a
+  path from an environment variable and are skipped when it is not set.
+- Differential testing against the original routines under a CPU emulator: separate decision
+  (needs a download).

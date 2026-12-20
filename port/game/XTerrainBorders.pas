@@ -45,7 +45,7 @@ type
   TXTerrainLitePaint = TXTerrainDataLitePaint;   { Row = X (00), Col = Y (04), B8 = Radius, B9 = Round, B18 = Disabled }
 
   TXTerrainBorders = class(TOSWSceneObject)
-  private
+  public { s4e: the fields up to FEnabled are read by XMapGenerator (order and types unchanged) }
     FGrids: array[0..7] of TXTerrainDataLite;    { A8 }
     FFields: array[0..7] of TOSWSceneObject;     { C8 TOSWHeightField }
     FDirty: array[0..7] of Byte;                 { E8 }
@@ -59,6 +59,7 @@ type
     FPolygonFactor: Single;                      { 154 }
     FPolygonUnits: Single;                       { 158 }
     FEnabled: Boolean;                           { 15C }
+  private
     function HF(Index: Integer): TOSWHeightField; inline;
     procedure Initialize;                                          { 0x77848C }
     procedure FreeParts;                                           { 0x778FCC }

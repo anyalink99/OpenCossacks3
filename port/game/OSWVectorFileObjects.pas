@@ -92,6 +92,7 @@ type
   public
     FFaceGroups: TFaceGroups;                    { native +40; s11a: added, read by OSWBaseMeshSilhouette }
     function Sub_004FB5E0: Integer; virtual;                { TriangleCount; PORT: TODO }
+    procedure Sub_004FA860(var rci: TRenderContextInfo); virtual; { slot $6C BuildList; s5d: added (XCover), PORT: TODO }
   end;
 
   TMeshMorphTarget = class(TBaseMeshObject);
@@ -129,6 +130,7 @@ type
     function Sub_004FB0C0: Integer;                         { MorphTargetCount }
     function Sub_004FB2F0(Index: Integer): TMeshObject;     { GetMeshObject }
     function Sub_004FB530: Integer;                         { TriangleCount }
+    procedure Sub_004FB3C4(const Delta: TAffineVector);     { Translate; s5d: added (XCover), PORT: TODO }
   end;
 
   TOSWBaseMesh = class(TOSWSceneObject)
@@ -200,6 +202,12 @@ type
   TFaceGroups = class(TPersistentObjectList)
   public
     function Sub_00509074(Index: Integer): TFaceGroup; { 0x509074 GetFaceGroup }
+  end;
+
+  { s5d: added (XCover reads the texture coordinates of face group 0) }
+  TFGIndexTexCoordList = class(TFGVertexIndexList)
+  public
+    FTexCoords: TAffineVectorList;               { 24 }
   end;
 
   TFGVertexNormalTexIndexList = class(TFGVertexIndexList)
@@ -301,6 +309,12 @@ begin
   Result := 0;   { PORT: TODO TriangleCount by mode }
 end;
 
+{ 0x4FA860 (slot $6C); s5d: added }
+procedure TMeshObject.Sub_004FA860(var rci: TRenderContextInfo);
+begin
+  { PORT: TODO BuildList of the mesh object (0x4FA860) }
+end;
+
 { TMeshMorphTargetList }
 
 function TMeshMorphTargetList.Sub_004FB73C(Index: Integer): TMeshMorphTarget;
@@ -384,6 +398,12 @@ begin
   Result := 0;
   for I := 0 to Count - 1 do
     Result := Result + Sub_004FB2F0(I).Sub_004FB5E0;
+end;
+
+{ 0x4FB3C4; s5d: added }
+procedure TMeshObjectList.Sub_004FB3C4(const Delta: TAffineVector);
+begin
+  { PORT: TODO Translate the vertices of every mesh object (0x4FB3C4) }
 end;
 
 { TOSWBaseMesh }

@@ -1,0 +1,52 @@
+[
+ {
+  "unit": "XCastleGenerator",
+  "decl": "TXCastleGenerator = class(TObject) (VMT 0x72921C, size $BC) with public fields FField04: TObject {04 project, written by TXMapGenerator.SetProject}; FField30: Single {scale}; FField34: Integer {road radius}; FField38: Integer {gate radius}; FField58: TXSchemeTowerList; FField5C: <wall params object> {+20 TXMainWallBlockItem wall type, +24 TXBlockVariationItem, +28 TAffineVector direction}; FField60: TBitmap {scheme bitmap}; FField6C, FField70: Integer {grid size}; FField74: TXSchemeDonjonList; FField94: <road params object, +04 AnsiString decal set name>; FField98: TXDecalTrackNodeList; FField9C: AnsiString {castle name}; FFieldB0: AnsiString {castle type name}; FFieldB4: TXCastleTypeItem; FFieldB8: TXCastleScheme",
+  "why": "read and written by XMapGenerator (0x71DEC0, 0x724FEC..0x727504); XProject also writes FFieldB0"
+ },
+ {
+  "unit": "XCastleGenerator",
+  "decl": "constructor TXCastleGenerator.Create; {0x72AB24}  procedure Sub_0072B0B0(const FileName: AnsiString); procedure Sub_0072B70C; procedure Sub_0072B780; function Sub_0072AD84(I, J: Integer): Boolean; function Sub_0072D314(N: Integer): Integer; procedure Sub_0072D200; procedure Sub_0072C0C4; function Sub_0072C250(A, B: TXSchemeTower): Boolean;",
+  "why": "called by XMapGenerator"
+ },
+ {
+  "unit": "XCastleGenerator",
+  "decl": "TXCastleBlock = class(TObject) (VMT 0x728518, size $48): FField08: AnsiString; FField14, FField18, FField1C, FField20, FField24, FField28, FField2C: Single; FField30: Integer; FField34, FField38: Single; FField3C, FField40: Integer; and function TXCastleBlockSetList.Sub_00729A74(const Name: AnsiString): TXCastleBlock;",
+  "why": "castle block info read by XMapGenerator 0x725A68/0x725F28/0x727504"
+ },
+ {
+  "unit": "XCastleGenerator",
+  "decl": "TXCastleTypeItem.FName/FCastleColorMap/FPatternList, TXCastleColorMapItem.FCastleBlockSetList, TXPatternListItem.FPatternFreqs must be public",
+  "why": "read by XMapGenerator"
+ },
+ {
+  "unit": "XSchemeObject",
+  "decl": "TXSchemeObject fields public; TXSchemeTower = class(TXSchemeObject) (VMT 0x5DF87C, size $3C): FField20: TXMainWallBlockItem; FField24: TXBlockVariationItem; FField34: Boolean; FField38: TPersistentObjectList (linked towers); function TXSchemeTowerList.Sub_005DFBF8(Index: Integer): TXSchemeTower;",
+  "why": "castle towers (XMapGenerator 0x725C60, 0x725F28, 0x726488)"
+ },
+ {
+  "unit": "XSchemeObject",
+  "decl": "TXSchemeDonjon: FField04: TXPatternFreqs; FField08, FField0C: Single; function TXSchemeDonjonList.Sub_005DFC98(Index: Integer): TXSchemeDonjon;",
+  "why": "XMapGenerator 0x724FEC"
+ },
+ {
+  "unit": "XPatternFreqs",
+  "decl": "TXPatternFreq = class(TObject) (VMT 0x577420, size $14): FField08: TXPattern (XMapGenerator casts it); FField0C: Single; function TXPatternFreqs.Sub_005777D0(Index: Integer): TXPatternFreq;",
+  "why": "XMapGenerator 0x724F30"
+ },
+ {
+  "unit": "XDecalSet",
+  "decl": "TXDecalSetManager: FDecalList (10), FDecalInfoList (14), FSwitchedList: TIntegerList (1C) public; procedure Sub_00808580(const Name: AnsiString; Points: TAffineVectorList; A, B, C, D: <4 stack args, 0 here>);",
+  "why": "castle roads (XMapGenerator 0x7254AC)"
+ },
+ {
+  "unit": "XMapCover",
+  "decl": "TXPatternCover.FField54 is a Single in the game (fcomp/fdiv at 0x723A87, 0x7241E2); XMapGenerator reads it through PSingle(@FField54)^ until it is retyped",
+  "why": "layout +54 unchanged"
+ },
+ {
+  "unit": "XTrackNode",
+  "decl": "TXDecalTrackNode.F68/F6C hold objects (decal list items) in the game; XMapGenerator stores LongInt(PtrInt(obj)) (win64 truncation) until they are typed TObject",
+  "why": "0x7254AC"
+ }
+]
