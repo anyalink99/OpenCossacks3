@@ -183,6 +183,7 @@ type
     property FrontFaceCCW: Boolean read FFrontFaceCCW;
     property TextureMappingMode: LongInt read FTextureMappingMode write Sub_0088FACC;
     property Prop110: LongInt read F110;
+    property SpecialTags: TOSWSpecialTags read FSpecialTags;              { 108 }
     property DepthWriteMask: Boolean read FDepthWriteMask write Sub_0088FAF8;
     property DepthFunc: TComparisonFunction read FDepthFunc;
     property AlphaFunc: TComparisonFunction read FAlphaFunc;

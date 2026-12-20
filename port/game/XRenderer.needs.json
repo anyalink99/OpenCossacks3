@@ -1,27 +1,12 @@
 [
  {
-  "unit": "XMiniMap",
-  "decl": "TXMiniMap = class(TOSWBaseSceneObject): procedure Sub_00773FB0(A: Integer)",
-  "why": "TXRenderTree.Sub_005DB24C; then type FMiniMap as TXMiniMap"
- },
- {
   "unit": "XFOWRender",
   "decl": "procedure TOSWFOWRender.Sub_00764498(Width, Height: Integer)",
   "why": "TXRenderTree.SetFOWEnable 0x5DB2A8"
  },
  {
-  "unit": "XShadowMap",
-  "decl": "TXShadowMap.FEnabled (+A0) public or a writable property",
-  "why": "TXRenderTree.SetShadowEnable 0x5DC58C clears it"
- },
- {
   "unit": "XProject",
   "decl": "use TXRenderTree field/property names of XRenderer (FTerrain, FProgressBar, FStretchBrush, FMiniMap, FGroupDataViewer, FHighlightRender, FEnvironment, FPHDR, FTerrainBorders, ...) instead of FFieldXXX",
   "why": "XRenderer names fields after the published RTTI"
- },
- {
-  "unit": "XSound",
-  "decl": "procedure TXSoundVolumes.Sub_00834890 (reset)",
-  "why": "TXRenderTree.Sub_005DBDC0 (reset)"
  }
 ]

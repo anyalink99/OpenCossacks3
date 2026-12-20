@@ -1,0 +1,22 @@
+[
+ {
+  "unit": "XClouds",
+  "decl": "TXCloudsBlock = class(TOSWBaseSceneObject) (VMT 0x58FB68, size 0x76C) with published Air: TXAir (F BC, write), DateTimeManager: TXDateTimeManager (F C0, write), ColorTableInterface: TXColorTableInterface (F C4, write); public field FFogColor: TVector at +$D0; procedure Sub_00590E00; procedure Sub_00591BD0(const FileName: AnsiString); procedure Sub_00591FFC(Stream: TStream); procedure Sub_0059216C(Stream: TStream);",
+  "why": "TXEnvironment creates the clouds block (0x59D12E), resets it (0x59DFEC), loads its file (0x59E2EA), reads/writes its binary block (0x59E80F/0x59EA1B) and sets the cloud fog colour +$D0 every frame (0x59DBF8)"
+ },
+ {
+  "unit": "XAir",
+  "decl": "constructor TXAir.Create; procedure Sub_0058EACC(Value: TXDateTimeManager); procedure Sub_0058E7C0(const ProgressTime: TProgressTimes); procedure Sub_0058EA3C; procedure Sub_0058ED08(const FileName: AnsiString); procedure Sub_0058F034(Stream: TStream); procedure Sub_0058F2C4(Stream: TStream);",
+  "why": "create + set date/time manager (0x59D114/0x59D129), progress (0x59D30D), reset (0x59DFDD), load file (0x59E2BF), read/write binary block (0x59E7FE/0x59EA0A)"
+ },
+ {
+  "unit": "XCamera",
+  "decl": "TXCamera: property DynFogDepth: Boolean read FField0241; property DynFogStart: Single read FDynFogStart; property DynFogEnd: Single read FDynFogEnd; property DynFogDensity: Single read FDynFogDensity;",
+  "why": "0x59DC2F reads +$3BC, 0x59DC80..0x59DC9E read +$3C0/+$3C4/+$3C8 (dynamic fog of the game camera)"
+ },
+ {
+  "unit": "XSedimentInterface",
+  "decl": "TXParticleCubeManager: property MaterialLibraryInterface: TXMaterialLibraryInterface read FMaterialLibraryInterface;",
+  "why": "0x59E3B6 loads 'particlecubemanager.materiallibraryinterface.loadfromfile' into manager +$18"
+ }
+]

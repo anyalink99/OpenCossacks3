@@ -22,9 +22,9 @@ type
     { slot $98 (TOSWBaseSceneObject 0x4CBF58, the render method): children are rendered only for the active page }
     procedure Sub_004CBF58(var rci: TRenderContextInfo; renderSelf, renderChildren: Boolean); override;
     { slot $DC (TOSWBaseGui 0x868580): answered by the page control }
-    function Sub_00868580(A: Integer; B: Byte): Integer; override;
+    function Sub_00868580(A: TOSWHAlign; B: Boolean): Integer; override;
     { slot $E0 (TOSWBaseGui 0x868674): answered by the page control }
-    function Sub_00868674(A: Integer; B: Byte): Integer; override;
+    function Sub_00868674(A: TOSWVAlign; B: Boolean): Integer; override;
     { slot $170 (TXButton 0x57E218, enable): page children are visible while the page button is disabled }
     procedure Sub_0057E218(Value: Boolean); override;
     { the page control that owns this page, or nil (0x5F6D94) }
@@ -186,12 +186,12 @@ begin
   Sub_0057E218(Self <> Sub_005F6D94.Sub_005F6AE4);
 end;
 
-function TXGuiPageControlItem.Sub_00868580(A: Integer; B: Byte): Integer;
+function TXGuiPageControlItem.Sub_00868580(A: TOSWHAlign; B: Boolean): Integer;
 begin
   Result := Sub_005F6D94.Sub_00868580(A, B);
 end;
 
-function TXGuiPageControlItem.Sub_00868674(A: Integer; B: Byte): Integer;
+function TXGuiPageControlItem.Sub_00868674(A: TOSWVAlign; B: Boolean): Integer;
 begin
   Result := Sub_005F6D94.Sub_00868674(A, B);
 end;

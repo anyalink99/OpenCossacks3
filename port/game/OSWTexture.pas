@@ -412,8 +412,8 @@ type
     procedure SetGLState(State: TOSWState); virtual;                            { 21: 0x4EB7C0 }
     procedure UnSetGLState(State: TOSWState); virtual;                          { 22: 0x4EB7D4 }
     procedure MappingModeChanged(Mode: Integer); virtual;                       { 23: 0x4EB7E8 }
-    procedure Sub_VMT60; virtual; abstract;                                     { 24 }
-    procedure Sub_VMT64; virtual; abstract;                                     { 25 }
+    function Sub_VMT60(const Name: AnsiString): Integer; virtual; abstract;     { 24 attrib location (TXLightShader 0x85B88C) }
+    function Sub_VMT64(const Name: AnsiString): Integer; virtual; abstract;     { 25 uniform location (TXLightShader 0x85B8AC) }
     procedure Sub_004EB694;                                                     { InitializeShader }
     procedure Sub_004EB6C8;                                                     { FinalizeShader }
     procedure Sub_004EB760(var rci: TRenderContextInfo; Sender: TObject);       { Apply }

@@ -108,5 +108,15 @@
   "unit": "OSWImposter",
   "decl": "0x825E34 imposter pool body depends on OSWImposter 0x55DCAC/0x55DD98/0x55D070/0x55DAF4 (left as PORT stub)",
   "why": "imposter pool"
+ },
+ {
+  "unit": "XWaterShader",
+  "decl": "function TXWaterShader.Sub_0085600C: Boolean; function Sub_00855FE0: Boolean; procedure Sub_008564A0(var rci: TRenderContextInfo); field +170",
+  "why": "XSpacePartition water helpers WaterShader_* and WaterShaderClearPending (PORT: RESTORE markers)"
+ },
+ {
+  "unit": "XWater",
+  "decl": "procedure Sub_008520A8(Water, Sender: TObject; var rci: TRenderContextInfo); procedure Sub_0085224C(...); TXWaterManager fields +4/+10/+1C",
+  "why": "XSpacePartition WaterBeginRender/WaterEndRender (PORT: RESTORE markers); WaterManager body still missing"
  }
 ]

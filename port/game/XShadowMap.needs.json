@@ -1,0 +1,4 @@
+[
+ {"unit": "XLightShader", "decl": "TXLightShader: implement the abstract TOSWShader methods DoApply/DoUnApply/PushUniform/PopUniform/Sub_VMT60/Sub_VMT64", "why": "TXShadowMap.Create 0x81B81C constructs TXLightShader (FPC warns: abstract methods)"},
+ {"unit": "XLODActor", "decl": "comment at XLODActor.pas:415 names 0x901B35 GL_ARB_vertex_program; in the binary 0x901B35 is GL_ARB_multitexture (init code 0x4BAED5)", "why": "check the flag used there"}
+]

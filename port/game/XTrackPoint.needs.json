@@ -1,0 +1,8 @@
+[
+ {"unit": "XAnimation", "decl": "TXAnimationController public: procedure Sub_0086EDE0(Handler: procedure(Sender: TObject; var Done: Boolean) of object); procedure Sub_0086FC3C(const Name: AnsiString; ARandom, ABlend: Boolean); procedure Sub_0086FC7C(Index: Integer; ARandom, ABlend: Boolean); procedure Sub_0086F894(const Name: AnsiString; CycleMode, FrameMode, FBCycleMode, FBFrameMode: Byte); procedure Sub_0086FD30(Index: Integer)", "why": "track point animation handler (0x7D2144, 0x7D4730) and animation playback"},
+ {"unit": "XResource", "decl": "property TXResource.TrackPointLibrary: TXTrackPointLibrary read FTrackPointLibrary (+158)", "why": "save-game load of the preset names (0x7D4DD4)"},
+ {"unit": "XProject", "decl": "TXProject public FResource (+50), FMap (+5C), FRecordManager (+6C), FNewTime: Double (+E0), Sub_007101F8: TXTerrain; var G_008FA508", "why": "time, record manager, terrain height, world"},
+ {"unit": "XDScriptGroup", "decl": "TXTrackPoint.Sub_007D1CF8 is Boolean (moving); the raw mode byte is TXTrackPoint.MovementMode", "why": "note"},
+ {"unit": "XDScriptGameObject", "decl": "TXTrackPoint.F80 is TAffineVector; single components via F84/F88 properties (F80[0] for X)", "why": "note: Data2.F80 := Single must use F80[0]"},
+ {"unit": "XGroup", "decl": "TXTrackPoint.F48 / FField48 is a read-only Boolean property (FMoveMode <> 0)", "why": "note"}
+]

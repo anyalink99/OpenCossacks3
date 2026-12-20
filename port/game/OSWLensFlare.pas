@@ -473,7 +473,7 @@ end;
 
 function CacheHasState(var rci: TRenderContextInfo; State: Integer): Boolean;
 begin
-  Result := StateCache(rci).Sub_StateEnabled(State);
+  Result := StateCache(rci).Sub_StateEnabled(TOSWState(State));
 end;
 
 { ---------------------------------- TOSWFlareGradient ---------------------------------- }
@@ -678,11 +678,11 @@ begin
   FSavedState7 := CacheHasState(rci, stFog);
   FSavedState3 := CacheHasState(rci, stColorMaterial);
   FSavedState4 := CacheHasState(rci, stCullFace);
-  FSavedDepthFunc := Cache.DepthFunc;
-  FSavedDepthWriteMask := Cache.DepthWriteMask;
+  FSavedDepthFunc := Byte(Cache.DepthFunc);
+  FSavedDepthWriteMask := Byte(Cache.DepthWriteMask);
   FSavedState2 := CacheHasState(rci, stBlend);
-  FSavedBlendSrc := Cache.BlendSrc;
-  FSavedBlendDst := Cache.BlendDst;
+  FSavedBlendSrc := Byte(Cache.BlendSrc);
+  FSavedBlendDst := Byte(Cache.BlendDst);
   FSavedState9 := CacheHasState(rci, stLineSmooth);
   FSavedLineWidth := Cache.LineWidth;
   glGetFloatv(GL_CURRENT_COLOR, @FSavedColor);
@@ -691,7 +691,7 @@ begin
   Cache.Sub_0088EFE8(stFog);
   Cache.Sub_0088EFE8(stColorMaterial);
   Cache.Sub_0088EFE8(stCullFace);
-  Cache.Sub_0088FAF8(0);
+  Cache.Sub_0088FAF8(False);
   Cache.Sub_0088EF90(stBlend);
   Cache.Sub_0088FB78(6, 1);
 end;
@@ -707,7 +707,7 @@ begin
   Cache.Sub_0088F0E0(stLineSmooth, FSavedState9);
   Cache.Sub_0088F0E0(stBlend, FSavedState2);
   Cache.Sub_0088FB78(FSavedBlendSrc, FSavedBlendDst);
-  Cache.Sub_0088FAF8(FSavedDepthWriteMask);
+  Cache.Sub_0088FAF8(Boolean(FSavedDepthWriteMask));
   Cache.Sub_0088FB14(FSavedDepthFunc);
   Cache.Sub_0088F0E0(stCullFace, FSavedState4);
   Cache.Sub_0088F0E0(stColorMaterial, FSavedState3);
@@ -846,7 +846,7 @@ begin
     Exit;
   if StateCache(rci).Prop110 = 1 then
     Exit;
-  SetAffineVector(PosVector, GetAbsolutePosition);
+  SetAffineVector(PosVector, Sub_004CA428);
   V := VectorSubtract(PosVector, PAffineVector(@rci.cameraPosition)^);
   if VectorDotProduct(PAffineVector(@rci.cameraDirection)^, V) > 0 then
   begin
@@ -887,7 +887,7 @@ begin
     begin
       FFlareIsNotOccluded := True;
       glColorMask(False, False, False, False);
-      StateCache(rci).Sub_0088FAF8(0);
+      StateCache(rci).Sub_0088FAF8(False);
       UseQuery := GL_ARB_occlusion_query;
       if UseQuery then
       begin
@@ -896,10 +896,10 @@ begin
         if FOcclusionQuery.Handle = 0 then
         begin
           FOcclusionQuery.AllocateHandle;
-          FOcclusionQuery.BeginOcclusionQuery;
+          FOcclusionQuery.Sub_004C08D0;
         end
         else if Sub_004BFA1C = FOcclusionQuery.RenderingContext then
-          FOcclusionQuery.BeginOcclusionQuery
+          FOcclusionQuery.Sub_004C08D0
         else
           UseQuery := False;
       end;
@@ -915,7 +915,7 @@ begin
       StateCache(rci).Sub_0088FB14(2);
       if UseQuery then
       begin
-        FOcclusionQuery.EndOcclusionQuery;
+        FOcclusionQuery.Sub_004C08EC;
         FFlareIsNotOccluded := FOcclusionQuery.Sub_004C0900 <> 0;
       end
       else
@@ -923,7 +923,7 @@ begin
         glDisable(GL_OCCLUSION_TEST_HP);
         glGetBooleanv(GL_OCCLUSION_TEST_RESULT_HP, @FFlareIsNotOccluded);
       end;
-      StateCache(rci).Sub_0088FAF8(1);
+      StateCache(rci).Sub_0088FAF8(True);
       glColorMask(True, True, True, True);
     end
     else
@@ -1002,7 +1002,7 @@ begin
 
   if FCurrSize > 0 then
   begin
-    SetAffineVector(PosVector, GetAbsolutePosition);
+    SetAffineVector(PosVector, Sub_004CA428);
     SetDoubleMatrix(MProj, Scene.CurrentBuffer.ProjectionMatrix);
     SetDoubleMatrix(MView, Scene.CurrentBuffer.ModelViewMatrix);
     VP[0] := 0;
@@ -1066,8 +1066,8 @@ begin
     if ScissorOn then
       StateCache(rci).Sub_0088F0F0(stScissor);
   end;
-  if GetCount > 0 then
-    Sub_004CBFB4(0, GetCount - 1, rci);
+  if Sub_004C9D90 > 0 then
+    Sub_004CBFB4(0, Sub_004C9D90 - 1, rci);
 end;
 
 { 0x00581C2C }
@@ -1273,10 +1273,10 @@ begin
   if Value <> FPreRenderPoint then
   begin
     if Assigned(FPreRenderPoint) then
-      FPreRenderPoint.UnRegisterCallBack(PreRenderEvent);
+      FPreRenderPoint.Sub_004CEFB0(PreRenderEvent);
     FPreRenderPoint := Value;
     if Assigned(FPreRenderPoint) then
-      FPreRenderPoint.RegisterCallBack(PreRenderEvent, PreRenderPointFreed);
+      FPreRenderPoint.Sub_004CEF34(PreRenderEvent, PreRenderPointFreed);
   end;
 end;
 
@@ -1422,8 +1422,8 @@ var
     Cache.Sub_0088EF90(stBlend);
     SavedAlphaTest := CacheHasState(rci, stAlphaTest);
     Cache.Sub_0088EF90(stAlphaTest);
-    SavedBlendSrc := Cache.BlendSrc;
-    SavedBlendDst := Cache.BlendDst;
+    SavedBlendSrc := Byte(Cache.BlendSrc);
+    SavedBlendDst := Byte(Cache.BlendDst);
     Cache.Sub_0088FB78(6, 1);
   end;
 
@@ -1489,7 +1489,7 @@ begin
     Exit;
   if StateCache(rci).Prop110 = 1 then
     Exit;
-  SetAffineVector(PosVector, GetAbsolutePosition);
+  SetAffineVector(PosVector, Sub_004CA428);
   V := VectorSubtract(PosVector, PAffineVector(@rci.cameraPosition)^);
   if VectorDotProduct(PAffineVector(@rci.cameraDirection)^, V) > 0 then
   begin
@@ -1527,7 +1527,7 @@ begin
     begin
       FFlareIsNotOccluded := True;
       glColorMask(False, False, False, False);
-      StateCache(rci).Sub_0088FAF8(0);
+      StateCache(rci).Sub_0088FAF8(False);
       UseQuery := GL_ARB_occlusion_query;
       if UseQuery then
       begin
@@ -1536,10 +1536,10 @@ begin
         if FOcclusionQuery.Handle = 0 then
         begin
           FOcclusionQuery.AllocateHandle;
-          FOcclusionQuery.BeginOcclusionQuery;
+          FOcclusionQuery.Sub_004C08D0;
         end
         else if Sub_004BFA1C = FOcclusionQuery.RenderingContext then
-          FOcclusionQuery.BeginOcclusionQuery
+          FOcclusionQuery.Sub_004C08D0
         else
           UseQuery := False;
       end;
@@ -1555,7 +1555,7 @@ begin
       StateCache(rci).Sub_0088FB14(2);
       if UseQuery then
       begin
-        FOcclusionQuery.EndOcclusionQuery;
+        FOcclusionQuery.Sub_004C08EC;
         FFlareIsNotOccluded := FOcclusionQuery.Sub_004C0900 <> 0;
       end
       else
@@ -1563,7 +1563,7 @@ begin
         glDisable(GL_OCCLUSION_TEST_HP);
         glGetBooleanv(GL_OCCLUSION_TEST_RESULT_HP, @FFlareIsNotOccluded);
       end;
-      StateCache(rci).Sub_0088FAF8(1);
+      StateCache(rci).Sub_0088FAF8(True);
       glColorMask(True, True, True, True);
     end
     else
@@ -1669,8 +1669,8 @@ var
     Cache.Sub_0088EF90(stBlend);
     SavedAlphaTest := CacheHasState(rci, stAlphaTest);
     Cache.Sub_0088EF90(stAlphaTest);
-    SavedBlendSrc := Cache.BlendSrc;
-    SavedBlendDst := Cache.BlendDst;
+    SavedBlendSrc := Byte(Cache.BlendSrc);
+    SavedBlendDst := Byte(Cache.BlendDst);
     Cache.Sub_0088FB78(6, 1);
   end;
 
@@ -1752,7 +1752,7 @@ begin
       FCurrSize := FSize;
     if FCurrSize > 0 then
     begin
-      SetAffineVector(PosVector, GetAbsolutePosition);
+      SetAffineVector(PosVector, Sub_004CA428);
       SetDoubleMatrix(MProj, Scene.CurrentBuffer.ProjectionMatrix);
       SetDoubleMatrix(MView, Scene.CurrentBuffer.ModelViewMatrix);
       VP[0] := 0;
@@ -1791,8 +1791,8 @@ begin
       glMatrixMode(GL_MODELVIEW);
       glPopMatrix;
     end;
-    if GetCount > 0 then
-      Sub_004CBFB4(0, GetCount - 1, rci);
+    if Sub_004C9D90 > 0 then
+      Sub_004CBFB4(0, Sub_004C9D90 - 1, rci);
   end;
 end;
 

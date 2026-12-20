@@ -98,6 +98,12 @@ const
   cWallHeight: Single = 3.25;                    { 0x40500000 }
   cExtTag: AnsiString = 'EXT.';                  { 0x747024 / 0x747534 }
 
+{ Single -> Extended without rounding (the game divides in the x87 register before Ceil) }
+function ToExt(S: Single): Extended; inline;
+begin
+  Result := S;
+end;
+
 function HalfPi: Single; inline;
 begin
   Result := PSingle(@cHalfPiBits)^;
@@ -373,7 +379,7 @@ end;
 function TXWallConstructor.Sub_00745B10(Build: Boolean; X, Z: Single): TXMainWallBlockItem;
 var
   Player: TXPlayer;
-  GO, GO3C, Last: TXGameObject;
+  GO, GO3C: TXGameObject;
   EndB, B1, L10, L14, L18: TXMainWallBlockItem;
   Coll: TXMainWallBlockCollection;
   Placed: Boolean;
@@ -416,7 +422,7 @@ begin
   Sub_004A225C(V88, D6C[2], D6C[1], -D6C[0], 1);
   if Build then
   begin
-    L20 := Ceil(Extended(L24) / Member1265.Size);
+    L20 := Ceil(ToExt(L24) / Member1265.Size);
     L24 := L20 * Member1265.Size;
     if EndB <> nil then
       L24 := EndB.Size / 2 + L24;
@@ -521,7 +527,7 @@ begin
   L28 := Sub_004A31FC(Ra4);
   L30 := B1.Size / 2;
   L24 := L28 - EndB.Size / 2 - B1.Size / 2;
-  L20 := Ceil(Extended(L24) / Member1265.Size);
+  L20 := Ceil(ToExt(L24) / Member1265.Size);
   L2C := L20 * Member1265.Size;
   L34 := L30 - (L2C - L24) * L30 / (L28 - L24);
   Ra4 := Sub_004A368C(D6C, L34);
@@ -603,7 +609,7 @@ begin
   LC := L8 - A.Size / 2 - B.Size / 2;
   Sub_004A368C(L48, (B.Size + LC) / 2, L78);
   L60 := Sub_004A2338(B.FPosition, L78);
-  L20 := Ceil(Extended(LC) / WallType.Size);
+  L20 := Ceil(ToExt(LC) / WallType.Size);
   L10 := L20 * WallType.Size;
   Sub_004A368C(L48, L10 / 2, L78);
   L3C := Sub_004A2504(L60, L78);

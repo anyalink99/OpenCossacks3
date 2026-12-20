@@ -259,6 +259,9 @@ type
     FMaxHeight: Single;                          { 1D4 }
     FQueryResult: TPersistentObjectList;         { 1D8 }
     FFreeQueue: TPersistentObjectList;           { 1DC }
+  public
+    procedure CullSectors(var rci: TRenderContextInfo);                        { 825714, XHorizonRender calls it }
+    function Sub_00828528(AUID: Integer): TObject;                             { 828528 game object by unique id }
   protected
     procedure RenderSortedPools(var rci: TRenderContextInfo);
     procedure RenderShaderPools(var rci: TRenderContextInfo; UseShader: Boolean);
@@ -283,7 +286,6 @@ type
     procedure CollectOutsideDistances(var rci: TRenderContextInfo);
     procedure RenderReflection(var rci: TRenderContextInfo);
     procedure UpdateWaterReflection(var rci: TRenderContextInfo);
-    procedure CullSectors(var rci: TRenderContextInfo);
     procedure DrawGrid(var rci: TRenderContextInfo);
   public
     constructor Create(AOwner: TComponent); override;
@@ -404,7 +406,7 @@ var
 implementation
 
 uses
-  OSWOpenGL, OSWState, XGameObject, XPlayer, XDecal, XShadowMap, XLightShader, XViewFrustum, XWaterShader, XWater, XRenderPool,
+  OSWOpenGL, OSWState, XGameObject, XPlayer, XRace, XDecal, XShadowMap, XLightShader, XViewFrustum, XWaterShader, XWater, XRenderPool,
   XCollisionInertia, XProject, XLODActor, XMeshObjectsLibrary;
 
 { ---------------------------------------------------------------------------------------------------------------
@@ -804,12 +806,12 @@ end;
 
 procedure StateApplyShader(States: TObject; Shader: TObject; var rci: TRenderContextInfo; Sender: TObject);
 begin
-  TOSWStateCache(States).Sub_0088F1B8(Shader, rci, Sender);
+  TOSWStateCache(States).Sub_0088F1B8(TOSWUpdateAbleComponent(Shader), rci, Sender);
 end;
 
 procedure StateUnApplyShader(States: TObject; Shader: TObject; var rci: TRenderContextInfo);
 begin
-  TOSWStateCache(States).Sub_0088F244(Shader, rci);
+  TOSWStateCache(States).Sub_0088F244(TOSWUpdateAbleComponent(Shader), rci);
 end;
 
 procedure StateResetBlending(States: TObject);
@@ -819,7 +821,7 @@ end;
 
 procedure StateSetActiveTexture(States: TObject; Value: Byte);       { 0x88FAF8: depth write mask }
 begin
-  TOSWStateCache(States).Sub_0088FAF8(Value);
+  TOSWStateCache(States).Sub_0088FAF8(Boolean(Value));
 end;
 
 procedure StateSetAlphaFunction(States: TObject; Func: Byte; Ref: Single);
@@ -839,13 +841,13 @@ end;
 
 procedure StateGetBlendFunc(States: TObject; var Src, Dst: Integer); { +150 / +154 }
 begin
-  Src := TOSWStateCache(States).Prop150;
-  Dst := TOSWStateCache(States).Prop154;
+  Src := TOSWStateCache(States).ColorMaterialFace;
+  Dst := TOSWStateCache(States).ColorMaterialMode;
 end;
 
 procedure StateGetAlphaFunction(States: TObject; var Func: Byte; var Ref: Single); { +128 / +12C }
 begin
-  Func := TOSWStateCache(States).AlphaFunc;
+  Func := Byte(TOSWStateCache(States).AlphaFunc);
   Ref := TOSWStateCache(States).AlphaRef;
 end;
 
@@ -855,8 +857,11 @@ begin
 end;
 
 function StateShaderFlags(States: TObject): Integer;                 { +108 (bit 2: shader bindings) }
+var
+  T: TOSWSpecialTags;
 begin
-  Result := TOSWStateCache(States).Prop108;
+  T := TOSWStateCache(States).SpecialTags;
+  Result := PByte(@T)^;
 end;
 
 function StateActiveTexture(States: TObject): Byte;                  { +114: depth write mask }
@@ -894,8 +899,8 @@ end;
 
 procedure SceneBufferSetDepthLists(Scene: TObject; Objects: TPersistentObjectList; Distances: TSingleList);
 begin
-  TOSWSceneBuffer(TOSWScene(Scene).CurrentBuffer).DepthObjects := Objects;     { +1A4 }
-  TOSWSceneBuffer(TOSWScene(Scene).CurrentBuffer).DepthDistances := Distances; { +1A8 }
+  TOSWSceneBuffer(TOSWScene(Scene).CurrentBuffer).DeferredObjList := Objects;   { +1A4 }
+  TOSWSceneBuffer(TOSWScene(Scene).CurrentBuffer).DeferredDistList := Distances; { +1A8 }
 end;
 
 function BufferScreenToWorld(Buffer: TObject; X, Y: Integer): TAffineVector;
@@ -905,7 +910,7 @@ end;
 
 function SceneBufferProject(Buffer: TObject; const V: TAffineVector): TAffineVector;
 begin
-  TOSWSceneBuffer(Buffer).Sub_004D1BE8(V, Result);
+  Result := TOSWSceneBuffer(Buffer).Sub_004D1BE8(V);
 end;
 
 function SceneBufferHeight(Buffer: TObject): Integer;
@@ -915,12 +920,12 @@ end;
 
 function SceneBufferViewMatrix(Buffer: TObject): PSingle;            { buffer +68 }
 begin
-  Result := PSingle(TOSWSceneBuffer(Buffer).ViewMatrixAddress);
+  Result := PSingle(@TOSWSceneBuffer(Buffer).FModelViewMatrix);
 end;
 
 function BufferFrameStamp(Buffer: TObject): Integer;                 { buffer +140 }
 begin
-  Result := TOSWSceneBuffer(Buffer).Prop140;
+  Result := TOSWSceneBuffer(Buffer).FrameCount;
 end;
 
 { the world of a partition: Parent (TXShadowMap) .Parent; its terrain border (+104 enabled, +11C settings: +118
@@ -967,17 +972,35 @@ end;
 
 procedure WaterShaderClearPending(Shader: TObject);                 { shader +170 := 0 }
 begin
-  TXWaterShader(Shader).Prop170 := 0;
+  // PORT: RESTORE when XWaterShader is ported: TXWaterShader(Shader).F170 := 0 (shader +170)
 end;
 
 procedure WaterBeginRender(Water: TObject; Sender: TObject; var rci: TRenderContextInfo);
 begin
-  Sub_008520A8(Water, Sender, rci);                                 { XWater 0x8520A8 }
+  // PORT: RESTORE when XWater is ported: XWater.Sub_008520A8(Water, Sender, rci)
 end;
 
 procedure WaterEndRender(Water: TObject; Sender: TObject; var rci: TRenderContextInfo);
 begin
-  Sub_0085224C(Water, Sender, rci);                                 { XWater 0x85224C }
+  // PORT: RESTORE when XWater is ported: XWater.Sub_0085224C(Water, Sender, rci)
+end;
+
+{ XWaterShader (unported): 0x85600C (shader usable: 0x855FE8 GL extensions and +54), 0x855FE0 (OSWOpenGL flag
+  0x901B8D), 0x8564A0 (render the reflection). Until XWaterShader is ported these answer False / do nothing;
+  WaterManager is nil meanwhile, so the callers do not reach them. }
+function WaterShader_0085600C(Shader: TObject): Boolean;
+begin
+  Result := False; // PORT: RESTORE TXWaterShader(Shader).Sub_0085600C
+end;
+
+function WaterShader_00855FE0(Shader: TObject): Boolean;
+begin
+  Result := False; // PORT: RESTORE TXWaterShader(Shader).Sub_00855FE0
+end;
+
+procedure WaterShader_008564A0(Shader: TObject; var rci: TRenderContextInfo);
+begin
+  // PORT: RESTORE TXWaterShader(Shader).Sub_008564A0(rci)
 end;
 
 function WaterReflectionCount: Integer;                              { pointer 0x8FCBE4 -> 0x8FAB8C }
@@ -1353,7 +1376,7 @@ begin
     Box := Bounds;
     if CustomTransform then
     begin
-      FSceneObject.Scale.Sub_00890D28(Scale);                     { TOSWCoordinates: affine copy }
+      Scale := FSceneObject.Scale.Sub_00890D28;                   { TOSWCoordinates: affine copy }
       for I := 0 to 2 do
         if Scale[I] <> 0 then
         begin
@@ -1372,7 +1395,7 @@ begin
   end
   else
   begin
-    FSceneObject.Sub_004CA7B8(Result);            { local bounding box (8 corners) }
+    THmgBoundingBox(Result) := FSceneObject.Sub_004CA7B8; { local bounding box (8 corners) }
     TransformCube(Result, FSceneObject.Sub_004CA154^);
   end;
 end;
@@ -2208,7 +2231,7 @@ begin
   L := PartitionLightShader(P);
   S.Applied := L.GetAppliedShader;
   S.ShaderID := L.ShaderID;                                            { +84 }
-  S.Target := L.ShaderTarget;                                          { +81 }
+  S.Target := Byte(L.ShaderTarget);                                    { +81 }
   if S.Applied <> nil then
     StateUnApplyShader(rci.GLStates, L, rci);
 end;
@@ -2319,7 +2342,7 @@ end;
 { the shape kind of a game object's data (object data +1C, +14): 1 is a sphere }
 function GameObjectShapeKind(O: TXGameObject): Integer;
 begin
-  Result := O.Sub_ShapeKind; // PORT: TXGameObject FObjectData(+C8).(+1C).(+14), see XSpacePartition.needs.json
+  Result := O.ObjectData.CollisionMeshProperty.BoundingMode;          { FObjectData(+C8).(+1C).(+14) }
 end;
 
 procedure TXSpacePartition.RayCastObjects(AList: TPersistentObjectList; const RayStart, RayStop: TAffineVector); { 82176C }
@@ -2714,7 +2737,7 @@ var
 begin
   inherited Create(AOwner);
   Sub_004C9E6C;                                                        { create the children list (+60) }
-  L := Children;                                                       { +60 }
+  L := FChildren;                                                      { +60 }
   L.OwnsItems := False;
   L.Sub_0089E0C8($4000);                                               { SetCapacity }
   L.GrowthDelta := $800;
@@ -3017,13 +3040,13 @@ begin
     begin
       C := TXSpaceChild(FQueryResult.Sub_0089DF30(I));
       Actor := TXGameObject(C.FSceneObject);
-      if ((not VisibleOnly) or Actor.Visible) and ((TypeIndex = -1) or (Actor.Sub_007C73FC = TypeIndex)) and
-        ((not ((Rel <> nil) and RequireEnemy)) or Rel.Sub_0078EBD8(Actor.OwnerPlayer)) and
-        ((not ((Rel <> nil) and RequireFriend)) or Rel.Sub_0078EB78(Actor.OwnerPlayer)) and
-        ((not ((Rel <> nil) and RequireNeutral)) or Rel.Sub_0078EBF8(Actor.OwnerPlayer)) and
-        ((not ((Rel <> nil) and ExcludeEnemy)) or not Rel.Sub_0078EBD8(Actor.OwnerPlayer)) and
-        ((not ((Rel <> nil) and ExcludeFriend)) or not Rel.Sub_0078EB78(Actor.OwnerPlayer)) and
-        ((not ((Rel <> nil) and ExcludeNeutral)) or not Rel.Sub_0078EBF8(Actor.OwnerPlayer)) then
+      if ((not VisibleOnly) or Actor.Visible) and ((TypeIndex = -1) or (TXRace(Actor.Sub_007C73FC).FTag = TypeIndex) { race +0C }) and
+        ((not ((Rel <> nil) and RequireEnemy)) or Rel.Sub_0078EBD8(TXPlayer(Actor.OwnerPlayer))) and
+        ((not ((Rel <> nil) and RequireFriend)) or Rel.Sub_0078EB78(TXPlayer(Actor.OwnerPlayer))) and
+        ((not ((Rel <> nil) and RequireNeutral)) or Rel.Sub_0078EBF8(TXPlayer(Actor.OwnerPlayer))) and
+        ((not ((Rel <> nil) and ExcludeEnemy)) or not Rel.Sub_0078EBD8(TXPlayer(TXPlayer(Actor.OwnerPlayer)))) and
+        ((not ((Rel <> nil) and ExcludeFriend)) or not Rel.Sub_0078EB78(TXPlayer(Actor.OwnerPlayer))) and
+        ((not ((Rel <> nil) and ExcludeNeutral)) or not Rel.Sub_0078EBF8(TXPlayer(Actor.OwnerPlayer))) then
       begin
         FoundRect := ChildQueryRect(Self, C);
         if CircleIntersectsRect(FoundRect, X, Y, ARadius) and (AList.Sub_0089DF38(C.FSceneObject) = -1) then
@@ -3525,6 +3548,15 @@ end;
 
 { the partition's visible area culling of the shadow/reflection pass: the view quad decides the visible cell range,
   the ground quad the candidate range }
+{ 0x828528: the unique id is the index in the game object list (0 and out of range give nil). }
+function TXSpacePartition.Sub_00828528(AUID: Integer): TObject;
+begin
+  if (AUID > 0) and (AUID < FGameObjects.Count) then
+    Result := FGameObjects.Sub_0089DF30(AUID)
+  else
+    Result := nil;
+end;
+
 procedure TXSpacePartition.CullSectors(var rci: TRenderContextInfo);           { 825714 }
 var
   Saved: Integer;
@@ -3881,8 +3913,8 @@ var
 begin
   W := WaterManager(Self);
   if (StateRenderMode(rci.GLStates) = 1) and not rci.ignoreMaterials and (W <> nil) and (WaterLevel(W) >= 2) and
-    (Ord(rci.drawState) <> 2) and TXWaterShader(WaterShaderOf(W)).Sub_0085600C and
-    TXWaterShader(WaterShaderOf(W)).Sub_00855FE0 then
+    (Ord(rci.drawState) <> 2) and WaterShader_0085600C(WaterShaderOf(W)) and
+    WaterShader_00855FE0(WaterShaderOf(W)) then
   begin
     S62 := Ord(rci.visibilityCulling);
     rci.visibilityCulling := TOSWVisibilityCulling(2);
@@ -3951,12 +3983,12 @@ var
   W: TObject;
 begin
   W := WaterManager(Self);
-  if not TXWaterShader(WaterShaderOf(W)).Sub_0085600C then Exit;
-  if not TXWaterShader(WaterShaderOf(W)).Sub_00855FE0 then Exit;
+  if not WaterShader_0085600C(WaterShaderOf(W)) then Exit;
+  if not WaterShader_00855FE0(WaterShaderOf(W)) then Exit;
   if BufferFrameStamp(rci.buffer) <> WaterStamp(W) then
   begin
     SetWaterStamp(W, BufferFrameStamp(rci.buffer));
-    TXWaterShader(WaterShaderOf(W)).Sub_008564A0(rci);
+    WaterShader_008564A0(WaterShaderOf(W), rci);
   end
   else
     WaterShaderClearPending(WaterShaderOf(W));
@@ -3978,11 +4010,11 @@ begin
     glPushMatrix;
     glLoadMatrixf(SceneBufferViewMatrix(SceneBuffer(rci.scene)));
     WaterBeginRender(M, Self, rci);
-    if not TXWaterShader(WaterShaderOf(M)).Sub_0085600C or not TXWaterShader(WaterShaderOf(M)).Sub_00855FE0 then
+    if not WaterShader_0085600C(WaterShaderOf(M)) or not WaterShader_00855FE0(WaterShaderOf(M)) then
       glColor4f(1, 1, 1, 1);
     glBegin(GL_TRIANGLES);
-    if (WaterLevel(M) > 1) and (Ord(rci.drawState) <> 2) and TXWaterShader(WaterShaderOf(M)).Sub_0085600C and
-      TXWaterShader(WaterShaderOf(M)).Sub_00855FE0 then
+    if (WaterLevel(M) > 1) and (Ord(rci.drawState) <> 2) and WaterShader_0085600C(WaterShaderOf(M)) and
+      WaterShader_00855FE0(WaterShaderOf(M)) then
     begin
       FReflectionSectors.Sub_0089E0F0(0);
       Inc(FRenderStamp);
@@ -4062,7 +4094,7 @@ begin
   for I := It.List.Count - 1 downto 0 do
   begin
     X := TXSpaceChild(It.List.List^[I]);
-    if TXSpaceSector(X.FSectors.List^[0]).FFullyVisible or (Sub_004A7E38(X.FSceneObject.Sub_004CA480^, Frustum) = 1) then
+    if TXSpaceSector(X.FSectors.List^[0]).FFullyVisible or Sub_004A7E38(PAffineVector(X.FSceneObject.Sub_004CA480)^, Frustum) then
       TXGameObject(X.FSceneObject).Sub_007C48B4(rci, X.FField1002);
   end;
   LODActorEnd(It.Owner, rci);
@@ -4444,7 +4476,7 @@ begin
     if (Sub_004C9D70(I).Position.X >= A) and (Sub_004C9D70(I).Position.X <= C) and
       (Sub_004C9D70(I).Position.Z >= B) and (Sub_004C9D70(I).Position.Z <= D) then
     begin
-      Sub_004C9D70(I).Sub_004CA664(R);                                 { AxisAlignedDimensions }
+      R := Sub_004C9D70(I).Sub_004CA664;                               { AxisAlignedDimensions }
       if R[1] > FMaxHeight then FMaxHeight := R[1];
     end;
 end;
@@ -4561,12 +4593,12 @@ end;
 
 procedure TXSpacePartition.BeginContact(AObject, AOther: TOSWBaseSceneObject);  { 8284E4 }
 begin
-  TXGameObject(AOther).Sub_007CDB2C;
+  TXGameObject(AObject).Sub_007CDB2C(AObject, TXGameObject(AOther));    { 0x8284E4: EAX := EDX, ECX kept }
 end;
 
 procedure TXSpacePartition.EndContact(AObject, AOther: TOSWBaseSceneObject);    { 8284EC }
 begin
-  TXGameObject(AOther).Sub_007CDF6C;
+  TXGameObject(AObject).Sub_007CDF6C(AObject, TXGameObject(AOther));    { 0x8284EC }
 end;
 
 function TXSpacePartition.IndexOfGameObject(AObject: TObject): Integer;         { 8284F4 }

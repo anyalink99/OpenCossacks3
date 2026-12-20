@@ -1,27 +1,7 @@
 [
  {
-  "unit": "XHeightField",
-  "decl": "TXHeightField: public properties LowDetail: Boolean (FLowDetail +168), CacheDirty: Boolean (FCacheDirty +169, read/write), Material: TOSWMaterial (FMaterial +16C), FBOHandle: TOSWFBOHandle (FFBOHandle +170)",
-  "why": "TXHorizonRender render events and update (0x777DCC, 0x77808C, 0x7780D4) read/write these fields"
- },
- {
-  "unit": "XShadowMap",
-  "decl": "procedure TXShadowMap.Sub_0081EAA8(var rci: TRenderContextInfo; var A, B: Byte; var C: Integer; var D, E: Byte); procedure TXShadowMap.Sub_0081EBA4(var rci: TRenderContextInfo; A, B: Byte; C: Integer; D, E: Byte)",
-  "why": "TXHorizonRender.DoRender 0x777B98 saves/restores the shadow state"
- },
- {
-  "unit": "XMiniMap",
-  "decl": "TXMiniMap = class(TOSWBaseSceneObject): F190: Boolean; procedure Sub_00771E0C(Tex: TOSWTexture; Buffer: TOSWSceneBuffer; A, B, C: Integer); procedure Sub_0077275C(Tex: TOSWTexture; FBO: TOSWFBOHandle; Buffer: TOSWSceneBuffer; A, B, C: Integer)",
-  "why": "TXHorizonRender.Sub_007780D4 renders the horizon texture through the minimap (argument types to be checked against 0x771E0C / 0x77275C)"
- },
- {
   "unit": "XSelectionBrush",
   "decl": "TXSelectionBrush = class(TOSWBaseSceneObject) with FD8: Boolean (+D8); then XRenderer types FSelectionBrush with it",
   "why": "TXHorizonRender.Sub_00777FE0 tests SelectionBrush.FD8"
- },
- {
-  "unit": "XSpacePartition",
-  "decl": "procedure TXSpacePartition.CullSectors(var rci: TRenderContextInfo) (0x825714) public (now protected)",
-  "why": "TXHorizonRender.Sub_00777EFC renders the space partition"
  }
 ]

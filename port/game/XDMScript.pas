@@ -197,8 +197,8 @@ uses
   Windows, Types, ValueReader, XDScriptCamera, XDScriptEnviroment, XDScriptGameObject, XDScriptGroup, XDScriptGui,
   XDScriptLan, XDScriptMap, XDScriptMisc, XDScriptPlayer, XDScriptProject, XDScriptSound, XDScriptStateMachine,
   XDScriptTrigger, XDScriptUser, XDScriptBehaviour, XDScriptQueryMachine, XDScriptParser, XDScriptEditor,
-  XDScriptDebug, XDScriptSteamAPP, OSWUtils, OSWScene, XDateTimeManager, XPlayer, XGroup, XGameObject, XQuery, XAIRegion, XDecal,
-  XTrackNode, XLODActor, OSWGui, OSWMaterial, debug, OSWApplicationFileIO, OSWMod, XRace, XFOWRender, OSWRegExpr;
+  XDScriptDebug, XDScriptSteamAPP, OSWUtils, OSWScene, XDateTimeManager, XPlayer, XGroup, XGameObject, XAIRegion, XDecal,
+  XTrackNode, XLODActor, OSWGui, OSWTexture, debug, OSWApplicationFileIO, OSWMod, XRace, XFOWRender, OSWRegExpr;
 
 function FObj(O: TObject; Ofs: Integer): TObject; inline;
 begin
@@ -355,10 +355,10 @@ end;
 
 { --------------------------------------------------------------------------------------------------- TXDMScript }
 
-function TXDMScript.Sub_00705C14: TCriticalSection;
+function TXDMScript.Sub_00705C14: SyncObjs.TCriticalSection;
 begin
   if FFC = nil then
-    FFC := TCriticalSection.Create;
+    FFC := SyncObjs.TCriticalSection.Create;
   Result := FFC;
 end;
 
@@ -415,7 +415,7 @@ end;
 function TXDMScript.Sub_00705D38: TObject;
 begin
   if F50 <> nil then
-    Result := FObj(F50, $10)                                     // PORT: TXStateMachine +$10 owner
+    Result := F50.FField0842                                     { TXStateMachine +$10 owner }
   else
     Result := nil;
 end;
@@ -443,7 +443,7 @@ end;
 function TXDMScript.Sub_00705DBC: TObject;
 begin
   if F4C <> nil then
-    Result := FObj(F4C, $60)                                     // PORT: TXProject +$60 players
+    Result := F4C.FPlayers                                       { TXProject +$60 }
   else
     Result := nil;
 end;
@@ -477,8 +477,8 @@ begin
   Result := nil;
   if F4C <> nil then
     if F4C.GetRenderTree <> nil then
-      if FObj(F4C.GetRenderTree, $B8) <> nil then                // PORT: TXRenderTree +$B8
-        Result := FObj(F4C.GetRenderTree, $B8);
+      if F4C.GetRenderTree.FEnvironment <> nil then              { TXRenderTree +$B8 }
+        Result := F4C.GetRenderTree.FEnvironment;
 end;
 
 function TXDMScript.Sub_00705E48: TXQueryMachine;
@@ -494,7 +494,7 @@ end;
 function TXDMScript.Sub_00705E7C: TXStateMachineLibrary;
 begin
   if F4C <> nil then
-    Result := TXStateMachineLibrary(FObj(F4C, $4C))              // PORT: TXProject +$4C
+    Result := F4C.FMachineLibrary                                { TXProject +$4C }
   else
     Result := nil;
 end;
@@ -517,7 +517,7 @@ begin
   else
     T := nil;
   if T <> nil then
-    Result := TXGroups(FObj(T, $30)).Sub_007C0104(GroupName)     // PORT: TXPlayer +$30 groups
+    Result := TXGroups(TXPlayer(T).FGroups).Sub_007C0104(GroupName) { TXPlayer +$30 groups }
   else
     Result := nil;
 end;
@@ -561,9 +561,9 @@ begin
     begin
       PX := PX and $7FFF;
       PY := PY and $7FFF;
-      R := TXPlayers(FObj(F4C, $60)).Sub_0078F8E4(PX);
-      if (R <> nil) and (PY >= 0) and (TCollection(FObj(R, $30)).Count > PY) then
-        Result := TXGroups(FObj(R, $30)).Sub_007C00F0(PY)
+      R := F4C.FPlayers.Sub_0078F8E4(PX);
+      if (R <> nil) and (PY >= 0) and (TXPlayer(R).FGroups.Count > PY) then
+        Result := TXGroups(TXPlayer(R).FGroups).Sub_007C00F0(PY)
       else
         Result := nil;
     end
@@ -663,15 +663,15 @@ begin
   F70 := TOSWParserStruct.Create(TOSWParserStruct(nil));
   F74 := F70;
   F54 := TPersistentObjectList.Create;
-  F54.FOwnsItems := False;
+  F54.OwnsItems := False;
   F58 := TAffineVectorList.Create;
   F58.FClearReleasesMemory := False;
   F5C := TPersistentObjectList.Create;
-  F5C.FOwnsItems := False;
+  F5C.OwnsItems := False;
   F60 := TPersistentObjectList.Create;
-  F60.FOwnsItems := False;
+  F60.OwnsItems := False;
   F64 := TPersistentObjectList.Create;
-  F64.FOwnsItems := False;
+  F64.OwnsItems := False;
   F68 := TStringList.Create;
   F6C := False;
   F78 := nil;
@@ -741,7 +741,7 @@ begin
   XDScriptMap.Sub_00686CBC(Self);
   XDScriptMisc.Sub_00608238(Self);
   XDScriptPlayer.Sub_0068B7D8(Self);
-  XDScriptProject.Sub_0069A70C(Self);
+  XDScriptProject.RegisterUnit(Self);                 { 0x69A70C }
   XDScriptSound.Sub_006B8EB4(Self);
   XDScriptStateMachine.Sub_006BE510(Self);
   XDScriptTrigger.Sub_006C5804(Self);
@@ -1423,16 +1423,16 @@ var
 begin
   if F4C <> nil then
   begin
-    if (F4C.GetRenderTree <> nil) and (FObj(F4C.GetRenderTree, $118) <> nil) then      // PORT: TXRenderTree +$118
-      FOW := XFOWRender.Sub_007620C4(FObj(FObj(F4C.GetRenderTree, $118), $C8))         // PORT: +$118 -> +$C8
+    if (F4C.GetRenderTree <> nil) and (F4C.GetRenderTree.FFOWRender <> nil) then       { TXRenderTree +$118 }
+      FOW := XFOWRender.Sub_007620C4(F4C.GetRenderTree.FFOWRender.FField0426)          { +$118 -> +$C8 }
     else
       FOW := '';
     if F4C.GetRaces <> nil then
       F4C.GetRaces.Sub_00573420;
-    if FObj(F4C, $60) <> nil then                                                      // PORT: TXProject +$60 players
+    if F4C.FPlayers <> nil then                                                        { TXProject +$60 players }
     begin
-      TXPlayers(FObj(F4C, $60)).Sub_00790E90;
-      TXPlayers(FObj(F4C, $60)).Sub_00790EF0;
+      F4C.FPlayers.Sub_00790E90;
+      F4C.FPlayers.Sub_00790EF0;
     end;
   end
   else
@@ -1501,10 +1501,10 @@ begin
       Sub_0070DB4C;
       if (F4C <> nil) and (F4C.GetAIRegionManager <> nil) then
         XAIRegion.Sub_00768E58(FObj(F4C.GetAIRegionManager, $34));                       // PORT: TXAIRegionManager +$34
-      if (F4C <> nil) and (F4C.GetRenderTree <> nil) and (FObj(F4C.GetRenderTree, $118) <> nil) and (FOW <> '') then
-        XFOWRender.Sub_007620EC(FObj(FObj(F4C.GetRenderTree, $118), $C8), FOW);
-      if (F4C <> nil) and (FObj(F4C, $60) <> nil) then
-        TXPlayers(FObj(F4C, $60)).Sub_00790EC0;
+      if (F4C <> nil) and (F4C.GetRenderTree <> nil) and (F4C.GetRenderTree.FFOWRender <> nil) and (FOW <> '') then
+        XFOWRender.Sub_007620EC(F4C.GetRenderTree.FFOWRender.FField0426, FOW);
+      if (F4C <> nil) and (F4C.FPlayers <> nil) then
+        F4C.FPlayers.Sub_00790EC0;
       if Steam <> '' then
         XDScriptSteamAPP.Sub_00703C90(Steam);
     end;
@@ -1682,7 +1682,7 @@ end;
 constructor TXSerialProcInfo.Create;
 begin
   FPostList := TPersistentObjectList.Create;
-  FPostList.FOwnsItems := False;
+  FPostList.OwnsItems := False;
 end;
 
 destructor TXSerialProcInfo.Destroy;
@@ -1786,7 +1786,7 @@ end;
 constructor TXSerialProcList.Create;
 begin
   inherited Create;
-  FOwnsItems := False;
+  OwnsItems := False;
 end;
 
 destructor TXSerialProcList.Destroy;
@@ -1937,7 +1937,7 @@ begin
     for I := 0 to Sub_00705E7C.Sub_0056A934 - 1 do
       Sub_00705E7C.Sub_0056A8A0(I).Sub_008639FC;
   if FAC <> nil then
-    FAC.Sub_00864AC4(nil);
+    TXDWSState(FAC).Sub_00864AC4(nil);
   if F94 <> nil then
   begin
     for I := F94.Sub_0051F980 - 1 downto 0 do

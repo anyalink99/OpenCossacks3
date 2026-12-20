@@ -1,0 +1,8 @@
+[
+ {"unit": "XPicked", "decl": "TXPickedObjects: public FObjects: TPersistentObjectList { 08 }; function Sub_0075E0F4: Integer; (0x75E0F4, FObjects.Count); procedure Sub_0075E0D0; virtual; (VMT slot 3 = 0x75E0D0, clear selection)", "why": "0x745378 / 0x745AE0 read the picked list of TXEditManager.FPickedObjects"},
+ {"unit": "XResource", "decl": "TXResource: FCastleTypesFileName { E8 } and FCastleVariationsFileName { EC } readable from other units (public or properties)", "why": "0x747194 loads the castle presets"},
+ {"unit": "XCastleCollection", "decl": "line 1073: TXPlayer(TXWallConstructor(AConstructor).Sub_00745528(I)).Sub_0078E3F4(...)", "why": "TXWallConstructor cannot use XPlayer/XGameObject in its interface (cycle XPlayer -> XStretchBrush -> XWallConstructor), so Sub_00745528/Sub_00745560/Sub_00745584 return TObject"},
+ {"unit": "XStretchBrush", "decl": "line 2529: L58 := TXGameObject(TXWallConstructor(...).Sub_00745584(It))", "why": "Sub_00745584 returns TObject (unit cycle), see above"},
+ {"unit": "XRecordManager", "decl": "TXWallConstructor.Sub_00747558(const Name: AnsiString): TXMainWallBlockItem; Sub_007481E0(Block: TXMainWallBlockItem): TXCastleWall; 0x74B088 is TXCastleWall.Sub_0074B088(X, Y) in XCastleCollection", "why": "real signatures (0x747558 returns the block, not an index)"},
+ {"unit": "XDScriptProject", "decl": "Member0045 items are XCastleCollection.TXCastleWall: use FStart/FEnd (not Field14/Field20)", "why": "field names of TXCastleWall in the ported XCastleCollection"}
+]

@@ -1,0 +1,6 @@
+[
+ {"unit": "XGroup", "decl": "TXGroup public (or read properties): FField0819: Integer (+E4), FField0821: TAffineVector (+F8), FField0822: TAffineVector (+E8)", "why": "formation quad overlap test 0x85C8D4 (XStretchBrush also reads them)"},
+ {"unit": "XWorld", "decl": "TXWorld public FWidth, FHeight, FCellSize, FMaxPathCost, FBlockSize, FPathGridDirty; Sub_007D94A0/94A4/94A8/958C/95A0, Sub_007D9440(const P: TPoint) (already declared)", "why": "grid access"},
+ {"unit": "XCollisionMask", "decl": "TXCollisionInterface.FGameObject (+10) is the owner TXGameObject; Sub_0084A958, Sub_0084BC8C (already declared)", "why": "0x85F618"},
+ {"unit": "XStretchBrush", "decl": "TXPath.Sub_0085DB28 takes const Q: array of TAffineVector (TXStretchQuad passes as is); Sub_0085C8D4(A, B: TObject; GX, GY, N); Sub_0085D598(P1, P2; var Dist; MaxDist, MaxIdle; var RX, RY; A, B: TObject; N; var MinX, MinY, MaxX, MaxY)", "why": "note on the signatures"}
+]

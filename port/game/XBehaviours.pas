@@ -33,12 +33,12 @@ type
     class function FriendlyName: AnsiString; override;
     class function FriendlyDescription: AnsiString; override;
     class function UniqueItem: Boolean; override;
-    procedure SetPropSingle(const AName: string; AValue: Single); override;
-    procedure SetPropString(const AName: string; const AValue: string); override;
-    function GetPropSingle(const AName: string): Single; override;
-    function GetPropString(const AName: string): string; override;
-    function LoadFromStruct(AStruct: TOSWParserStruct): Boolean; override;
-    function SaveToStruct(AStruct: TOSWParserStruct): Boolean; override;
+    procedure Sub_004CC788(const AName: string; AValue: Single); override;
+    procedure Sub_004CC794(const AName: string; const AValue: string); override;
+    function Sub_004CC72C(const AName: string): Single; override;
+    function Sub_004CC73C(const AName: string): string; override;
+    function Sub_004CC5FC(AStruct: TOSWParserStruct): Boolean; override;
+    function Sub_004CC670(AStruct: TOSWParserStruct): Boolean; override;
     procedure Sub_004CC5F8(const progressTime: TProgressTimes); override;
   end;
 
@@ -57,14 +57,14 @@ type
     procedure Sub_004CC5F8(const progressTime: TProgressTimes); override;
     class function FriendlyDescription: AnsiString; override;
     class function FriendlyName: AnsiString; override;
-    procedure SetPropVector3(const AName: string; X, Y, Z: Single); override;
-    procedure SetPropSingle(const AName: string; AValue: Single); override;
-    procedure SetPropString(const AName: string; const AValue: string); override;
-    function GetPropSingle(const AName: string): Single; override;
-    procedure GetPropVector3(const AName: string; out X, Y, Z: Single); override;
-    function GetPropString(const AName: string): string; override;
-    function LoadFromStruct(AStruct: TOSWParserStruct): Boolean; override;
-    function SaveToStruct(AStruct: TOSWParserStruct): Boolean; override;
+    procedure Sub_004CC7C4(const AName: string; X, Y, Z: Single); override;
+    procedure Sub_004CC788(const AName: string; AValue: Single); override;
+    procedure Sub_004CC794(const AName: string; const AValue: string); override;
+    function Sub_004CC72C(const AName: string): Single; override;
+    procedure Sub_004CC768(const AName: string; var X, Y, Z: Single); override;
+    function Sub_004CC73C(const AName: string): string; override;
+    function Sub_004CC5FC(AStruct: TOSWParserStruct): Boolean; override;
+    function Sub_004CC670(AStruct: TOSWParserStruct): Boolean; override;
     class function UniqueItem: Boolean; override;
   end;
 
@@ -79,10 +79,10 @@ type
     class function FriendlyName: AnsiString; override;
     class function FriendlyDescription: AnsiString; override;
     class function UniqueItem: Boolean; override;
-    procedure SetPropSingle(const AName: string; AValue: Single); override;
-    function GetPropSingle(const AName: string): Single; override;
-    function LoadFromStruct(AStruct: TOSWParserStruct): Boolean; override;
-    function SaveToStruct(AStruct: TOSWParserStruct): Boolean; override;
+    procedure Sub_004CC788(const AName: string; AValue: Single); override;
+    function Sub_004CC72C(const AName: string): Single; override;
+    function Sub_004CC5FC(AStruct: TOSWParserStruct): Boolean; override;
+    function Sub_004CC670(AStruct: TOSWParserStruct): Boolean; override;
     procedure Sub_004CC5F8(const progressTime: TProgressTimes); override;
   end;
 
@@ -102,14 +102,14 @@ type
     class function FriendlyName: AnsiString; override;
     class function UniqueItem: Boolean; override;
     procedure SetEnabled(Value: Boolean);
-    procedure SetPropBoolean(const AName: string; AValue: Boolean); override;
-    procedure SetPropSingle(const AName: string; AValue: Single); override;
-    procedure SetPropString(const AName: string; const AValue: string); override;
-    function GetPropBoolean(const AName: string): Boolean; override;
-    function GetPropSingle(const AName: string): Single; override;
-    function GetPropString(const AName: string): string; override;
-    function LoadFromStruct(AStruct: TOSWParserStruct): Boolean; override;
-    function SaveToStruct(AStruct: TOSWParserStruct): Boolean; override;
+    procedure Sub_004CC784(const AName: string; AValue: Boolean); override;
+    procedure Sub_004CC788(const AName: string; AValue: Single); override;
+    procedure Sub_004CC794(const AName: string; const AValue: string); override;
+    function Sub_004CC728(const AName: string): Boolean; override;
+    function Sub_004CC72C(const AName: string): Single; override;
+    function Sub_004CC73C(const AName: string): string; override;
+    function Sub_004CC5FC(AStruct: TOSWParserStruct): Boolean; override;
+    function Sub_004CC670(AStruct: TOSWParserStruct): Boolean; override;
     procedure Sub_004CC5F8(const progressTime: TProgressTimes); override;
   published
     property TurnAngle: Single read FTurnAngle write FTurnAngle;
@@ -132,12 +132,12 @@ type
     class function FriendlyDescription: AnsiString; override;
     class function FriendlyName: AnsiString; override;
     class function UniqueItem: Boolean; override;
-    procedure SetPropBoolean(const AName: string; AValue: Boolean); override;
-    procedure SetPropInteger(const AName: string; AValue: PtrInt); override;
-    function GetPropBoolean(const AName: string): Boolean; override;
-    function GetPropInteger(const AName: string): PtrInt; override;
-    function LoadFromStruct(AStruct: TOSWParserStruct): Boolean; override;
-    function SaveToStruct(AStruct: TOSWParserStruct): Boolean; override;
+    procedure Sub_004CC784(const AName: string; AValue: Boolean); override;
+    procedure Sub_004CC790(const AName: string; AValue: PtrInt); override;
+    function Sub_004CC728(const AName: string): Boolean; override;
+    function Sub_004CC738(const AName: string): PtrInt; override;
+    function Sub_004CC5FC(AStruct: TOSWParserStruct): Boolean; override;
+    function Sub_004CC670(AStruct: TOSWParserStruct): Boolean; override;
     procedure Sub_00614EA0(AObject: TObject);
     procedure Sub_00614EAC(AIndex: Integer);
     procedure Sub_00614EB8(AObject: TObject);
@@ -168,16 +168,16 @@ type
     class function FriendlyName: AnsiString; override;
     class function FriendlyDescription: AnsiString; override;
     class function UniqueItem: Boolean; override;
-    procedure SetPropBoolean(const AName: string; AValue: Boolean); override;
-    procedure SetPropInteger(const AName: string; AValue: PtrInt); override;
-    procedure SetPropString(const AName: string; const AValue: string); override;
-    procedure SetPropVector3(const AName: string; X, Y, Z: Single); override;
-    function GetPropBoolean(const AName: string): Boolean; override;
-    function GetPropInteger(const AName: string): PtrInt; override;
-    function GetPropString(const AName: string): string; override;
-    procedure GetPropVector3(const AName: string; out X, Y, Z: Single); override;
-    function LoadFromStruct(AStruct: TOSWParserStruct): Boolean; override;
-    function SaveToStruct(AStruct: TOSWParserStruct): Boolean; override;
+    procedure Sub_004CC784(const AName: string; AValue: Boolean); override;
+    procedure Sub_004CC790(const AName: string; AValue: PtrInt); override;
+    procedure Sub_004CC794(const AName: string; const AValue: string); override;
+    procedure Sub_004CC7C4(const AName: string; X, Y, Z: Single); override;
+    function Sub_004CC728(const AName: string): Boolean; override;
+    function Sub_004CC738(const AName: string): PtrInt; override;
+    function Sub_004CC73C(const AName: string): string; override;
+    procedure Sub_004CC768(const AName: string; var X, Y, Z: Single); override;
+    function Sub_004CC5FC(AStruct: TOSWParserStruct): Boolean; override;
+    function Sub_004CC670(AStruct: TOSWParserStruct): Boolean; override;
     procedure Sub_004CC5F8(const progressTime: TProgressTimes); override;
     function Sub_00629C20: TXDecalChild;
     function Sub_00629C44(ADecal: TOSWCustomSceneObject): TXDecalChild;
@@ -216,14 +216,14 @@ type
     class function FriendlyName: AnsiString; override;
     class function FriendlyDescription: AnsiString; override;
     class function UniqueItem: Boolean; override;
-    procedure SetPropBoolean(const AName: string; AValue: Boolean); override;
-    procedure SetPropInteger(const AName: string; AValue: PtrInt); override;
-    procedure SetPropSingle(const AName: string; AValue: Single); override;
-    function GetPropBoolean(const AName: string): Boolean; override;
-    function GetPropInteger(const AName: string): PtrInt; override;
-    function GetPropSingle(const AName: string): Single; override;
-    function LoadFromStruct(AStruct: TOSWParserStruct): Boolean; override;
-    function SaveToStruct(AStruct: TOSWParserStruct): Boolean; override;
+    procedure Sub_004CC784(const AName: string; AValue: Boolean); override;
+    procedure Sub_004CC790(const AName: string; AValue: PtrInt); override;
+    procedure Sub_004CC788(const AName: string; AValue: Single); override;
+    function Sub_004CC728(const AName: string): Boolean; override;
+    function Sub_004CC738(const AName: string): PtrInt; override;
+    function Sub_004CC72C(const AName: string): Single; override;
+    function Sub_004CC5FC(AStruct: TOSWParserStruct): Boolean; override;
+    function Sub_004CC670(AStruct: TOSWParserStruct): Boolean; override;
     procedure Sub_004CC5F8(const progressTime: TProgressTimes); override;
     function Sub_0062B5B8: TXDelayDestroyObject;
     function Sub_0062B5DC(AObject: TObject): TXDelayDestroyObject;
@@ -263,19 +263,19 @@ type
     procedure Sub_004CC5F8(const progressTime: TProgressTimes); override;
     class function FriendlyDescription: AnsiString; override;
     class function FriendlyName: AnsiString; override;
-    function LoadFromStruct(AStruct: TOSWParserStruct): Boolean; override;
-    function SaveToStruct(AStruct: TOSWParserStruct): Boolean; override;
+    function Sub_004CC5FC(AStruct: TOSWParserStruct): Boolean; override;
+    function Sub_004CC670(AStruct: TOSWParserStruct): Boolean; override;
     class function UniqueItem: Boolean; override;
     procedure ReadFromFiler(Reader: TReader); override;
     procedure WriteToFiler(Writer: TWriter); override;
-    function GetPropBoolean(const AName: string): Boolean; override;
-    function GetPropSingle(const AName: string): Single; override;
-    function GetPropInteger(const AName: string): PtrInt; override;
-    function GetPropString(const AName: string): string; override;
-    procedure SetPropBoolean(const AName: string; AValue: Boolean); override;
-    procedure SetPropSingle(const AName: string; AValue: Single); override;
-    procedure SetPropInteger(const AName: string; AValue: PtrInt); override;
-    procedure SetPropString(const AName: string; const AValue: string); override;
+    function Sub_004CC728(const AName: string): Boolean; override;
+    function Sub_004CC72C(const AName: string): Single; override;
+    function Sub_004CC738(const AName: string): PtrInt; override;
+    function Sub_004CC73C(const AName: string): string; override;
+    procedure Sub_004CC784(const AName: string; AValue: Boolean); override;
+    procedure Sub_004CC788(const AName: string; AValue: Single); override;
+    procedure Sub_004CC790(const AName: string; AValue: PtrInt); override;
+    procedure Sub_004CC794(const AName: string; const AValue: string); override;
   end;
 
   TXDecalTransformBehaviour = class(TOSWBehaviour)
@@ -308,16 +308,16 @@ type
     class function FriendlyDescription: AnsiString; override;
     class function FriendlyName: AnsiString; override;
     class function UniqueItem: Boolean; override;
-    procedure SetPropBoolean(const AName: string; AValue: Boolean); override;
-    procedure SetPropSingle(const AName: string; AValue: Single); override;
-    procedure SetPropVector3(const AName: string; X, Y, Z: Single); override;
-    procedure SetPropString(const AName: string; const AValue: string); override;
-    function GetPropBoolean(const AName: string): Boolean; override;
-    function GetPropSingle(const AName: string): Single; override;
-    procedure GetPropVector3(const AName: string; out X, Y, Z: Single); override;
-    function GetPropString(const AName: string): string; override;
-    function LoadFromStruct(AStruct: TOSWParserStruct): Boolean; override;
-    function SaveToStruct(AStruct: TOSWParserStruct): Boolean; override;
+    procedure Sub_004CC784(const AName: string; AValue: Boolean); override;
+    procedure Sub_004CC788(const AName: string; AValue: Single); override;
+    procedure Sub_004CC7C4(const AName: string; X, Y, Z: Single); override;
+    procedure Sub_004CC794(const AName: string; const AValue: string); override;
+    function Sub_004CC728(const AName: string): Boolean; override;
+    function Sub_004CC72C(const AName: string): Single; override;
+    procedure Sub_004CC768(const AName: string; var X, Y, Z: Single); override;
+    function Sub_004CC73C(const AName: string): string; override;
+    function Sub_004CC5FC(AStruct: TOSWParserStruct): Boolean; override;
+    function Sub_004CC670(AStruct: TOSWParserStruct): Boolean; override;
     procedure Sub_004CC5F8(const progressTime: TProgressTimes); override;
   end;
 
@@ -346,24 +346,24 @@ type
     constructor Create(AOwner: TOSWCollection); override;
     destructor Destroy; override;
     procedure Assign(Source: TPersistent); override;
-    procedure ResetDefaults; override;
+    procedure Sub_004CC720; override;
     class function FriendlyDescription: AnsiString; override;
     class function FriendlyName: AnsiString; override;
     class function UniqueItem: Boolean; override;
     procedure SetEnabled(Value: Boolean);
     procedure SetProgressDeltaTime(Value: Single);
-    procedure SetPropBoolean(const AName: string; AValue: Boolean); override;
-    procedure SetPropInteger(const AName: string; AValue: PtrInt); override;
-    procedure SetPropSingle(const AName: string; AValue: Single); override;
-    procedure SetPropString(const AName: string; const AValue: string); override;
-    procedure SetPropVector3(const AName: string; X, Y, Z: Single); override;
-    function GetPropBoolean(const AName: string): Boolean; override;
-    function GetPropInteger(const AName: string): PtrInt; override;
-    function GetPropSingle(const AName: string): Single; override;
-    function GetPropString(const AName: string): string; override;
-    procedure GetPropVector3(const AName: string; out X, Y, Z: Single); override;
-    function LoadFromStruct(AStruct: TOSWParserStruct): Boolean; override;
-    function SaveToStruct(AStruct: TOSWParserStruct): Boolean; override;
+    procedure Sub_004CC784(const AName: string; AValue: Boolean); override;
+    procedure Sub_004CC790(const AName: string; AValue: PtrInt); override;
+    procedure Sub_004CC788(const AName: string; AValue: Single); override;
+    procedure Sub_004CC794(const AName: string; const AValue: string); override;
+    procedure Sub_004CC7C4(const AName: string; X, Y, Z: Single); override;
+    function Sub_004CC728(const AName: string): Boolean; override;
+    function Sub_004CC738(const AName: string): PtrInt; override;
+    function Sub_004CC72C(const AName: string): Single; override;
+    function Sub_004CC73C(const AName: string): string; override;
+    procedure Sub_004CC768(const AName: string; var X, Y, Z: Single); override;
+    function Sub_004CC5FC(AStruct: TOSWParserStruct): Boolean; override;
+    function Sub_004CC670(AStruct: TOSWParserStruct): Boolean; override;
     procedure Sub_004CC5F8(const progressTime: TProgressTimes); override;
   published
     property Speed: Single read FSpeed write FSpeed;
@@ -402,18 +402,18 @@ type
     constructor Create(AOwner: TOSWCollection); override;
     destructor Destroy; override;
     procedure Assign(Source: TPersistent); override;
-    procedure ResetDefaults; override;
-    procedure SetPropSingle(const AName: string; AValue: Single); override;
-    procedure SetPropBoolean(const AName: string; AValue: Boolean); override;
-    procedure SetPropVector3(const AName: string; X, Y, Z: Single); override;
-    procedure SetPropString(const AName: string; const AValue: string); override;
-    function GetPropBoolean(const AName: string): Boolean; override;
-    function GetPropSingle(const AName: string): Single; override;
-    procedure GetPropVector4(const AName: string; out X, Y, Z, W: Single); override;
-    procedure GetPropVector3(const AName: string; out X, Y, Z: Single); override;
-    function GetPropString(const AName: string): string; override;
-    function LoadFromStruct(AStruct: TOSWParserStruct): Boolean; override;
-    function SaveToStruct(AStruct: TOSWParserStruct): Boolean; override;
+    procedure Sub_004CC720; override;
+    procedure Sub_004CC788(const AName: string; AValue: Single); override;
+    procedure Sub_004CC784(const AName: string; AValue: Boolean); override;
+    procedure Sub_004CC7C4(const AName: string; X, Y, Z: Single); override;
+    procedure Sub_004CC794(const AName: string; const AValue: string); override;
+    function Sub_004CC728(const AName: string): Boolean; override;
+    function Sub_004CC72C(const AName: string): Single; override;
+    procedure Sub_004CC748(const AName: string; var X, Y, Z, W: Single); override;
+    procedure Sub_004CC768(const AName: string; var X, Y, Z: Single); override;
+    function Sub_004CC73C(const AName: string): string; override;
+    function Sub_004CC5FC(AStruct: TOSWParserStruct): Boolean; override;
+    function Sub_004CC670(AStruct: TOSWParserStruct): Boolean; override;
     procedure Sub_0062404C;
     procedure Sub_0062415C;
     function Sub_006241E8: Boolean;
@@ -452,18 +452,18 @@ type
     class function FriendlyDescription: AnsiString; override;
     class function FriendlyName: AnsiString; override;
     class function UniqueItem: Boolean; override;
-    procedure SetPropBoolean(const AName: string; AValue: Boolean); override;
-    procedure SetPropInteger(const AName: string; AValue: PtrInt); override;
-    procedure SetPropSingle(const AName: string; AValue: Single); override;
-    procedure SetPropVector3(const AName: string; X, Y, Z: Single); override;
-    procedure SetPropString(const AName: string; const AValue: string); override;
-    function GetPropBoolean(const AName: string): Boolean; override;
-    function GetPropInteger(const AName: string): PtrInt; override;
-    function GetPropSingle(const AName: string): Single; override;
-    procedure GetPropVector3(const AName: string; out X, Y, Z: Single); override;
-    function GetPropString(const AName: string): string; override;
-    function LoadFromStruct(AStruct: TOSWParserStruct): Boolean; override;
-    function SaveToStruct(AStruct: TOSWParserStruct): Boolean; override;
+    procedure Sub_004CC784(const AName: string; AValue: Boolean); override;
+    procedure Sub_004CC790(const AName: string; AValue: PtrInt); override;
+    procedure Sub_004CC788(const AName: string; AValue: Single); override;
+    procedure Sub_004CC7C4(const AName: string; X, Y, Z: Single); override;
+    procedure Sub_004CC794(const AName: string; const AValue: string); override;
+    function Sub_004CC728(const AName: string): Boolean; override;
+    function Sub_004CC738(const AName: string): PtrInt; override;
+    function Sub_004CC72C(const AName: string): Single; override;
+    procedure Sub_004CC768(const AName: string; var X, Y, Z: Single); override;
+    function Sub_004CC73C(const AName: string): string; override;
+    function Sub_004CC5FC(AStruct: TOSWParserStruct): Boolean; override;
+    function Sub_004CC670(AStruct: TOSWParserStruct): Boolean; override;
     procedure Sub_004CC5F8(const progressTime: TProgressTimes); override;
   published
     property DeltaTime: Single read FDeltaTime write FDeltaTime;
@@ -526,14 +526,14 @@ type
     class function UniqueItem: Boolean; override;
     procedure ReadFromFiler(Reader: TReader); override;
     procedure WriteToFiler(Writer: TWriter); override;
-    function LoadFromStruct(AStruct: TOSWParserStruct): Boolean; override;
-    function SaveToStruct(AStruct: TOSWParserStruct): Boolean; override;
-    procedure SetPropSingle(const AName: string; AValue: Single); override;
-    procedure SetPropString(const AName: string; const AValue: string); override;
-    procedure SetPropVector3(const AName: string; X, Y, Z: Single); override;
-    function GetPropSingle(const AName: string): Single; override;
-    function GetPropString(const AName: string): string; override;
-    procedure GetPropVector3(const AName: string; out X, Y, Z: Single); override;
+    function Sub_004CC5FC(AStruct: TOSWParserStruct): Boolean; override;
+    function Sub_004CC670(AStruct: TOSWParserStruct): Boolean; override;
+    procedure Sub_004CC788(const AName: string; AValue: Single); override;
+    procedure Sub_004CC794(const AName: string; const AValue: string); override;
+    procedure Sub_004CC7C4(const AName: string; X, Y, Z: Single); override;
+    function Sub_004CC72C(const AName: string): Single; override;
+    function Sub_004CC73C(const AName: string): string; override;
+    procedure Sub_004CC768(const AName: string; var X, Y, Z: Single); override;
     property OnGetHeight: TXRayCastGetHeightEvent read FOnGetHeight write FOnGetHeight;
   end;
 
@@ -567,16 +567,16 @@ type
     class function FriendlyName: AnsiString; override;
     class function FriendlyDescription: AnsiString; override;
     class function UniqueItem: Boolean; override;
-    procedure SetPropBoolean(const AName: string; AValue: Boolean); override;
-    procedure SetPropInteger(const AName: string; AValue: PtrInt); override;
-    procedure SetPropString(const AName: string; const AValue: string); override;
-    procedure SetPropVector3(const AName: string; X, Y, Z: Single); override;
-    function GetPropBoolean(const AName: string): Boolean; override;
-    function GetPropInteger(const AName: string): PtrInt; override;
-    function GetPropString(const AName: string): string; override;
-    procedure GetPropVector3(const AName: string; out X, Y, Z: Single); override;
-    function LoadFromStruct(AStruct: TOSWParserStruct): Boolean; override;
-    function SaveToStruct(AStruct: TOSWParserStruct): Boolean; override;
+    procedure Sub_004CC784(const AName: string; AValue: Boolean); override;
+    procedure Sub_004CC790(const AName: string; AValue: PtrInt); override;
+    procedure Sub_004CC794(const AName: string; const AValue: string); override;
+    procedure Sub_004CC7C4(const AName: string; X, Y, Z: Single); override;
+    function Sub_004CC728(const AName: string): Boolean; override;
+    function Sub_004CC738(const AName: string): PtrInt; override;
+    function Sub_004CC73C(const AName: string): string; override;
+    procedure Sub_004CC768(const AName: string; var X, Y, Z: Single); override;
+    function Sub_004CC5FC(AStruct: TOSWParserStruct): Boolean; override;
+    function Sub_004CC670(AStruct: TOSWParserStruct): Boolean; override;
     procedure Sub_00615DE0(ACreate: Boolean);
     procedure Sub_004CC5F8(const progressTime: TProgressTimes); override;
   end;
@@ -673,16 +673,16 @@ type
     class function FriendlyName: AnsiString; override;
     class function FriendlyDescription: AnsiString; override;
     class function UniqueItem: Boolean; override;
-    procedure SetPropBoolean(const AName: string; AValue: Boolean); override;
-    procedure SetPropInteger(const AName: string; AValue: PtrInt); override;
-    procedure SetPropSingle(const AName: string; AValue: Single); override;
-    procedure SetPropString(const AName: string; const AValue: string); override;
-    function GetPropBoolean(const AName: string): Boolean; override;
-    function GetPropInteger(const AName: string): PtrInt; override;
-    function GetPropSingle(const AName: string): Single; override;
-    function GetPropString(const AName: string): string; override;
-    function LoadFromStruct(AStruct: TOSWParserStruct): Boolean; override;
-    function SaveToStruct(AStruct: TOSWParserStruct): Boolean; override;
+    procedure Sub_004CC784(const AName: string; AValue: Boolean); override;
+    procedure Sub_004CC790(const AName: string; AValue: PtrInt); override;
+    procedure Sub_004CC788(const AName: string; AValue: Single); override;
+    procedure Sub_004CC794(const AName: string; const AValue: string); override;
+    function Sub_004CC728(const AName: string): Boolean; override;
+    function Sub_004CC738(const AName: string): PtrInt; override;
+    function Sub_004CC72C(const AName: string): Single; override;
+    function Sub_004CC73C(const AName: string): string; override;
+    function Sub_004CC5FC(AStruct: TOSWParserStruct): Boolean; override;
+    function Sub_004CC670(AStruct: TOSWParserStruct): Boolean; override;
     function Sub_0061899C: Boolean;
     procedure Sub_004CC5F8(const progressTime: TProgressTimes); override;
   end;
@@ -711,14 +711,14 @@ type
     class function FriendlyName: AnsiString; override;
     class function FriendlyDescription: AnsiString; override;
     class function UniqueItem: Boolean; override;
-    procedure SetPropBoolean(const AName: string; AValue: Boolean); override;
-    procedure SetPropInteger(const AName: string; AValue: PtrInt); override;
-    procedure SetPropString(const AName: string; const AValue: string); override;
-    function GetPropBoolean(const AName: string): Boolean; override;
-    function GetPropInteger(const AName: string): PtrInt; override;
-    function GetPropString(const AName: string): string; override;
-    function LoadFromStruct(AStruct: TOSWParserStruct): Boolean; override;
-    function SaveToStruct(AStruct: TOSWParserStruct): Boolean; override;
+    procedure Sub_004CC784(const AName: string; AValue: Boolean); override;
+    procedure Sub_004CC790(const AName: string; AValue: PtrInt); override;
+    procedure Sub_004CC794(const AName: string; const AValue: string); override;
+    function Sub_004CC728(const AName: string): Boolean; override;
+    function Sub_004CC738(const AName: string): PtrInt; override;
+    function Sub_004CC73C(const AName: string): string; override;
+    function Sub_004CC5FC(AStruct: TOSWParserStruct): Boolean; override;
+    function Sub_004CC670(AStruct: TOSWParserStruct): Boolean; override;
     procedure Sub_004CC5F8(const progressTime: TProgressTimes); override;
   end;
 
@@ -760,16 +760,16 @@ type
     class function FriendlyName: AnsiString; override;
     class function FriendlyDescription: AnsiString; override;
     class function UniqueItem: Boolean; override;
-    procedure SetPropBoolean(const AName: string; AValue: Boolean); override;
-    procedure SetPropInteger(const AName: string; AValue: PtrInt); override;
-    procedure SetPropSingle(const AName: string; AValue: Single); override;
-    procedure SetPropString(const AName: string; const AValue: string); override;
-    function GetPropBoolean(const AName: string): Boolean; override;
-    function GetPropInteger(const AName: string): PtrInt; override;
-    function GetPropSingle(const AName: string): Single; override;
-    function GetPropString(const AName: string): string; override;
-    function LoadFromStruct(AStruct: TOSWParserStruct): Boolean; override;
-    function SaveToStruct(AStruct: TOSWParserStruct): Boolean; override;
+    procedure Sub_004CC784(const AName: string; AValue: Boolean); override;
+    procedure Sub_004CC790(const AName: string; AValue: PtrInt); override;
+    procedure Sub_004CC788(const AName: string; AValue: Single); override;
+    procedure Sub_004CC794(const AName: string; const AValue: string); override;
+    function Sub_004CC728(const AName: string): Boolean; override;
+    function Sub_004CC738(const AName: string): PtrInt; override;
+    function Sub_004CC72C(const AName: string): Single; override;
+    function Sub_004CC73C(const AName: string): string; override;
+    function Sub_004CC5FC(AStruct: TOSWParserStruct): Boolean; override;
+    function Sub_004CC670(AStruct: TOSWParserStruct): Boolean; override;
     procedure Sub_004CC5F8(const progressTime: TProgressTimes); override;
   end;
 
@@ -796,14 +796,14 @@ type
     class function FriendlyDescription: AnsiString; override;
     class function FriendlyName: AnsiString; override;
     class function UniqueItem: Boolean; override;
-    procedure SetPropInteger(const AName: string; AValue: PtrInt); override;
-    procedure SetPropString(const AName: string; const AValue: string); override;
-    function GetPropInteger(const AName: string): PtrInt; override;
-    function GetPropString(const AName: string): string; override;
+    procedure Sub_004CC790(const AName: string; AValue: PtrInt); override;
+    procedure Sub_004CC794(const AName: string; const AValue: string); override;
+    function Sub_004CC738(const AName: string): PtrInt; override;
+    function Sub_004CC73C(const AName: string): string; override;
     function Sub_00622818(AIndex: Integer): TXGameObject;
     function Sub_00622824: Integer;
-    function LoadFromStruct(AStruct: TOSWParserStruct): Boolean; override;
-    function SaveToStruct(AStruct: TOSWParserStruct): Boolean; override;
+    function Sub_004CC5FC(AStruct: TOSWParserStruct): Boolean; override;
+    function Sub_004CC670(AStruct: TOSWParserStruct): Boolean; override;
     property TLFObject: TXGameObject read FTLFObject write FTLFObject;
   end;
 
@@ -830,14 +830,14 @@ type
     class function FriendlyDescription: AnsiString; override;
     class function FriendlyName: AnsiString; override;
     class function UniqueItem: Boolean; override;
-    procedure SetPropInteger(const AName: string; AValue: PtrInt); override;
-    procedure SetPropString(const AName: string; const AValue: string); override;
-    function GetPropInteger(const AName: string): PtrInt; override;
-    function GetPropString(const AName: string): string; override;
+    procedure Sub_004CC790(const AName: string; AValue: PtrInt); override;
+    procedure Sub_004CC794(const AName: string; const AValue: string); override;
+    function Sub_004CC738(const AName: string): PtrInt; override;
+    function Sub_004CC73C(const AName: string): string; override;
     function Sub_006256E0(AIndex: Integer): TXGameObject;
     function Sub_006256EC: Integer;
-    function LoadFromStruct(AStruct: TOSWParserStruct): Boolean; override;
-    function SaveToStruct(AStruct: TOSWParserStruct): Boolean; override;
+    function Sub_004CC5FC(AStruct: TOSWParserStruct): Boolean; override;
+    function Sub_004CC670(AStruct: TOSWParserStruct): Boolean; override;
     property TLFObject: TXGameObject read FTLFObject write FTLFObject;
   end;
 
@@ -859,16 +859,16 @@ type
     class function FriendlyDescription: AnsiString; override;
     class function FriendlyName: AnsiString; override;
     class function UniqueItem: Boolean; override;
-    procedure SetPropBoolean(const AName: string; AValue: Boolean); override;
-    procedure SetPropVector3(const AName: string; X, Y, Z: Single); override;
-    procedure SetPropSingle(const AName: string; AValue: Single); override;
-    procedure SetPropString(const AName: string; const AValue: string); override;
-    function GetPropBoolean(const AName: string): Boolean; override;
-    function GetPropSingle(const AName: string): Single; override;
-    procedure GetPropVector3(const AName: string; out X, Y, Z: Single); override;
-    function GetPropString(const AName: string): string; override;
-    function LoadFromStruct(AStruct: TOSWParserStruct): Boolean; override;
-    function SaveToStruct(AStruct: TOSWParserStruct): Boolean; override;
+    procedure Sub_004CC784(const AName: string; AValue: Boolean); override;
+    procedure Sub_004CC7C4(const AName: string; X, Y, Z: Single); override;
+    procedure Sub_004CC788(const AName: string; AValue: Single); override;
+    procedure Sub_004CC794(const AName: string; const AValue: string); override;
+    function Sub_004CC728(const AName: string): Boolean; override;
+    function Sub_004CC72C(const AName: string): Single; override;
+    procedure Sub_004CC768(const AName: string; var X, Y, Z: Single); override;
+    function Sub_004CC73C(const AName: string): string; override;
+    function Sub_004CC5FC(AStruct: TOSWParserStruct): Boolean; override;
+    function Sub_004CC670(AStruct: TOSWParserStruct): Boolean; override;
   end;
 
 const
@@ -965,14 +965,14 @@ begin
 end;
 
 { 0x613DF4 }
-procedure TXPoolBehaviour.SetPropSingle(const AName: string; AValue: Single);
+procedure TXPoolBehaviour.Sub_004CC788(const AName: string; AValue: Single);
 begin
   if not SameText(AName, 'TimeOut') then Exit;
   FTimeOut := AValue;
 end;
 
 { 0x613E2C }
-procedure TXPoolBehaviour.SetPropString(const AName: string; const AValue: string);
+procedure TXPoolBehaviour.Sub_004CC794(const AName: string; const AValue: string);
 begin
   if SameText(AName, 'PlayerRace') then
     FPlayerRace := AValue
@@ -984,7 +984,7 @@ begin
 end;
 
 { 0x613ED4 }
-function TXPoolBehaviour.GetPropSingle(const AName: string): Single;
+function TXPoolBehaviour.Sub_004CC72C(const AName: string): Single;
 begin
   if SameText(AName, 'TimeOut') then
     Result := FTimeOut
@@ -993,7 +993,7 @@ begin
 end;
 
 { 0x613F10 }
-function TXPoolBehaviour.GetPropString(const AName: string): string;
+function TXPoolBehaviour.Sub_004CC73C(const AName: string): string;
 begin
   if SameText(AName, 'PlayerRace') then
     Result := FPlayerRace
@@ -1004,7 +1004,7 @@ begin
 end;
 
 { 0x613F84 }
-function TXPoolBehaviour.LoadFromStruct(AStruct: TOSWParserStruct): Boolean;
+function TXPoolBehaviour.Sub_004CC5FC(AStruct: TOSWParserStruct): Boolean;
 begin
   Result := False;
   if AStruct <> nil then
@@ -1018,7 +1018,7 @@ begin
 end;
 
 { 0x61408C }
-function TXPoolBehaviour.SaveToStruct(AStruct: TOSWParserStruct): Boolean;
+function TXPoolBehaviour.Sub_004CC670(AStruct: TOSWParserStruct): Boolean;
 begin
   Result := False;
   if AStruct <> nil then
@@ -1166,14 +1166,14 @@ begin
 end;
 
 { 0x614A20 }
-procedure TXProgressChildrenBehaviour.SetPropBoolean(const AName: string; AValue: Boolean);
+procedure TXProgressChildrenBehaviour.Sub_004CC784(const AName: string; AValue: Boolean);
 begin
   if not SameText(AName, 'FullProgress') then Exit;
   FFullProgress := AValue;
 end;
 
 { 0x614A58 }
-procedure TXProgressChildrenBehaviour.SetPropInteger(const AName: string; AValue: PtrInt);
+procedure TXProgressChildrenBehaviour.Sub_004CC790(const AName: string; AValue: PtrInt);
 begin
   if SameText(AName, 'Add') then
     Sub_00614EA0(TObject(AValue))
@@ -1189,7 +1189,7 @@ begin
 end;
 
 { 0x614B0C }
-function TXProgressChildrenBehaviour.GetPropBoolean(const AName: string): Boolean;
+function TXProgressChildrenBehaviour.Sub_004CC728(const AName: string): Boolean;
 begin
   if SameText(AName, 'FullProgress') then
   begin
@@ -1200,7 +1200,7 @@ begin
 end;
 
 { 0x614B48: 'Clear' returns an undefined value in the game (EAX after the call); 0 here. }
-function TXProgressChildrenBehaviour.GetPropInteger(const AName: string): PtrInt;
+function TXProgressChildrenBehaviour.Sub_004CC738(const AName: string): PtrInt;
 begin
   if SameText(AName, 'Clear') then
   begin
@@ -1214,7 +1214,7 @@ begin
 end;
 
 { 0x614BAC }
-function TXProgressChildrenBehaviour.LoadFromStruct(AStruct: TOSWParserStruct): Boolean;
+function TXProgressChildrenBehaviour.Sub_004CC5FC(AStruct: TOSWParserStruct): Boolean;
 var
   I: Integer;
   Arr, Item: TOSWParserStruct;
@@ -1244,7 +1244,7 @@ begin
 end;
 
 { 0x614D10 }
-function TXProgressChildrenBehaviour.SaveToStruct(AStruct: TOSWParserStruct): Boolean;
+function TXProgressChildrenBehaviour.Sub_004CC670(AStruct: TOSWParserStruct): Boolean;
 var
   I: Integer;
   Node, Child: TOSWParserStruct;
@@ -1553,7 +1553,7 @@ begin
 end;
 
 { 0x61558C }
-procedure TXMiniMapPrimitiveBehaviour.SetPropBoolean(const AName: string; AValue: Boolean);
+procedure TXMiniMapPrimitiveBehaviour.Sub_004CC784(const AName: string; AValue: Boolean);
 begin
   if SameText(AName, 'Enabled') then
     FEnabled := AValue
@@ -1569,7 +1569,7 @@ begin
 end;
 
 { 0x615640 }
-procedure TXMiniMapPrimitiveBehaviour.SetPropInteger(const AName: string; AValue: PtrInt);
+procedure TXMiniMapPrimitiveBehaviour.Sub_004CC790(const AName: string; AValue: PtrInt);
 begin
   if SameText(AName, 'Interval') then
     FInterval := AValue
@@ -1581,7 +1581,7 @@ begin
 end;
 
 { 0x6156A8 }
-procedure TXMiniMapPrimitiveBehaviour.SetPropString(const AName: string; const AValue: string);
+procedure TXMiniMapPrimitiveBehaviour.Sub_004CC794(const AName: string; const AValue: string);
 begin
   if SameText(AName, 'MMPrimitiveItemName') or SameText(AName, 'Name') then
     Sub_00615270(AValue)
@@ -1595,14 +1595,14 @@ begin
 end;
 
 { 0x615808 }
-procedure TXMiniMapPrimitiveBehaviour.SetPropVector3(const AName: string; X, Y, Z: Single);
+procedure TXMiniMapPrimitiveBehaviour.Sub_004CC7C4(const AName: string; X, Y, Z: Single);
 begin
   if SameText(AName, 'CustomDir') then
     FCustomDir := AffineVectorMake(X, Y, Z);
 end;
 
 { 0x615864 }
-function TXMiniMapPrimitiveBehaviour.GetPropBoolean(const AName: string): Boolean;
+function TXMiniMapPrimitiveBehaviour.Sub_004CC728(const AName: string): Boolean;
 begin
   if SameText(AName, 'Enabled') then
     Result := FEnabled
@@ -1617,7 +1617,7 @@ begin
 end;
 
 { 0x615918 }
-function TXMiniMapPrimitiveBehaviour.GetPropInteger(const AName: string): PtrInt;
+function TXMiniMapPrimitiveBehaviour.Sub_004CC738(const AName: string): PtrInt;
 begin
   if SameText(AName, 'Interval') then
   begin
@@ -1631,7 +1631,7 @@ begin
 end;
 
 { 0x61597C }
-function TXMiniMapPrimitiveBehaviour.GetPropString(const AName: string): string;
+function TXMiniMapPrimitiveBehaviour.Sub_004CC73C(const AName: string): string;
 begin
   if SameText(AName, 'MMPrimitiveItemName') or SameText(AName, 'Name') then
     Result := Sub_00615218
@@ -1640,7 +1640,7 @@ begin
 end;
 
 { 0x6159E8 }
-procedure TXMiniMapPrimitiveBehaviour.GetPropVector3(const AName: string; out X, Y, Z: Single);
+procedure TXMiniMapPrimitiveBehaviour.Sub_004CC768(const AName: string; var X, Y, Z: Single);
 begin
   if not SameText(AName, 'CustomDir') then Exit;
   X := FCustomDir[0];
@@ -1649,7 +1649,7 @@ begin
 end;
 
 { 0x615A34 }
-function TXMiniMapPrimitiveBehaviour.LoadFromStruct(AStruct: TOSWParserStruct): Boolean;
+function TXMiniMapPrimitiveBehaviour.Sub_004CC5FC(AStruct: TOSWParserStruct): Boolean;
 begin
   Result := False;
   if AStruct <> nil then
@@ -1668,7 +1668,7 @@ begin
 end;
 
 { 0x615C08 }
-function TXMiniMapPrimitiveBehaviour.SaveToStruct(AStruct: TOSWParserStruct): Boolean;
+function TXMiniMapPrimitiveBehaviour.Sub_004CC670(AStruct: TOSWParserStruct): Boolean;
 begin
   Result := False;
   if AStruct <> nil then
@@ -2587,7 +2587,7 @@ begin
 end;
 
 { 0x6181F8 }
-procedure TXConditionMachineBehaviour.SetPropBoolean(const AName: string; AValue: Boolean);
+procedure TXConditionMachineBehaviour.Sub_004CC784(const AName: string; AValue: Boolean);
 begin
   if SameText(AName, 'Enabled') then
     FEnabled := AValue
@@ -2596,7 +2596,7 @@ begin
 end;
 
 { 0x618238 }
-procedure TXConditionMachineBehaviour.SetPropInteger(const AName: string; AValue: PtrInt);
+procedure TXConditionMachineBehaviour.Sub_004CC790(const AName: string; AValue: PtrInt);
 var
   O: TObject;
 begin
@@ -2617,7 +2617,7 @@ begin
 end;
 
 { 0x618314 }
-procedure TXConditionMachineBehaviour.SetPropSingle(const AName: string; AValue: Single);
+procedure TXConditionMachineBehaviour.Sub_004CC788(const AName: string; AValue: Single);
 begin
   if SameText(AName, 'DeltaTime') then
     FDeltaTime := AValue
@@ -2628,7 +2628,7 @@ begin
 end;
 
 { 0x618394 }
-procedure TXConditionMachineBehaviour.SetPropString(const AName: string; const AValue: string);
+procedure TXConditionMachineBehaviour.Sub_004CC794(const AName: string; const AValue: string);
 begin
   if SameText(AName, 'StateName') then
     Sub_00617FFC(AValue)
@@ -2637,7 +2637,7 @@ begin
 end;
 
 { 0x618418 }
-function TXConditionMachineBehaviour.GetPropBoolean(const AName: string): Boolean;
+function TXConditionMachineBehaviour.Sub_004CC728(const AName: string): Boolean;
 begin
   if SameText(AName, 'Enabled') then
   begin
@@ -2651,7 +2651,7 @@ begin
 end;
 
 { 0x618480 }
-function TXConditionMachineBehaviour.GetPropInteger(const AName: string): PtrInt;
+function TXConditionMachineBehaviour.Sub_004CC738(const AName: string): PtrInt;
 begin
   if SameText(AName, 'CustomMachine') or SameText(AName, 'StateMachine') then
     Result := PtrInt(Sub_0061804C)
@@ -2664,7 +2664,7 @@ begin
 end;
 
 { 0x618540 }
-function TXConditionMachineBehaviour.GetPropSingle(const AName: string): Single;
+function TXConditionMachineBehaviour.Sub_004CC72C(const AName: string): Single;
 begin
   if SameText(AName, 'DeltaTime') then
     Result := FDeltaTime
@@ -2675,7 +2675,7 @@ begin
 end;
 
 { 0x6185C0 }
-function TXConditionMachineBehaviour.GetPropString(const AName: string): string;
+function TXConditionMachineBehaviour.Sub_004CC73C(const AName: string): string;
 begin
   if SameText(AName, 'StateName') then
     Result := Sub_00617FCC
@@ -2684,7 +2684,7 @@ begin
 end;
 
 { 0x618608 }
-function TXConditionMachineBehaviour.LoadFromStruct(AStruct: TOSWParserStruct): Boolean;
+function TXConditionMachineBehaviour.Sub_004CC5FC(AStruct: TOSWParserStruct): Boolean;
 begin
   Result := False;
   if AStruct <> nil then
@@ -2702,7 +2702,7 @@ begin
 end;
 
 { 0x6187C0 }
-function TXConditionMachineBehaviour.SaveToStruct(AStruct: TOSWParserStruct): Boolean;
+function TXConditionMachineBehaviour.Sub_004CC670(AStruct: TOSWParserStruct): Boolean;
 begin
   Result := False;
   if AStruct <> nil then
@@ -2917,7 +2917,7 @@ begin
 end;
 
 { 0x618EAC }
-procedure TXProgressStateMachineBehaviour.SetPropBoolean(const AName: string; AValue: Boolean);
+procedure TXProgressStateMachineBehaviour.Sub_004CC784(const AName: string; AValue: Boolean);
 begin
   if SameText(AName, 'Enabled') then
     FEnabled := AValue
@@ -2929,7 +2929,7 @@ begin
 end;
 
 { 0x618F08 }
-procedure TXProgressStateMachineBehaviour.SetPropInteger(const AName: string; AValue: PtrInt);
+procedure TXProgressStateMachineBehaviour.Sub_004CC790(const AName: string; AValue: PtrInt);
 begin
   if SameText(AName, 'StateIndex') then
     FStateIndex := AValue
@@ -2941,7 +2941,7 @@ begin
 end;
 
 { 0x618FB8 (with the nested routine 0x618F68, written from the disassembly) }
-procedure TXProgressStateMachineBehaviour.SetPropString(const AName: string; const AValue: string);
+procedure TXProgressStateMachineBehaviour.Sub_004CC794(const AName: string; const AValue: string);
 
   function FindMachine: TXStateMachine;
   begin
@@ -2962,7 +2962,7 @@ begin
 end;
 
 { 0x6190CC }
-function TXProgressStateMachineBehaviour.GetPropBoolean(const AName: string): Boolean;
+function TXProgressStateMachineBehaviour.Sub_004CC728(const AName: string): Boolean;
 begin
   if SameText(AName, 'Enabled') then
   begin
@@ -2976,7 +2976,7 @@ begin
 end;
 
 { 0x619124 }
-function TXProgressStateMachineBehaviour.GetPropInteger(const AName: string): PtrInt;
+function TXProgressStateMachineBehaviour.Sub_004CC738(const AName: string): PtrInt;
 begin
   if SameText(AName, 'StateIndex') then
     Result := FStateIndex
@@ -2989,7 +2989,7 @@ begin
 end;
 
 { 0x6191B0 }
-function TXProgressStateMachineBehaviour.GetPropString(const AName: string): string;
+function TXProgressStateMachineBehaviour.Sub_004CC73C(const AName: string): string;
 begin
   if SameText(AName, 'StateName') then
     Result := Sub_00618C64
@@ -3001,7 +3001,7 @@ begin
 end;
 
 { 0x619290 }
-function TXProgressStateMachineBehaviour.LoadFromStruct(AStruct: TOSWParserStruct): Boolean;
+function TXProgressStateMachineBehaviour.Sub_004CC5FC(AStruct: TOSWParserStruct): Boolean;
 begin
   Result := False;
   if (AStruct <> nil) and (OwnerBaseSceneObject is TXGameObject) then
@@ -3021,7 +3021,7 @@ begin
 end;
 
 { 0x619454 }
-function TXProgressStateMachineBehaviour.SaveToStruct(AStruct: TOSWParserStruct): Boolean;
+function TXProgressStateMachineBehaviour.Sub_004CC670(AStruct: TOSWParserStruct): Boolean;
 begin
   Result := False;
   if AStruct <> nil then
@@ -3296,7 +3296,7 @@ begin
 end;
 
 { 0x619990 }
-function TXRayCastBehaviour.LoadFromStruct(AStruct: TOSWParserStruct): Boolean;
+function TXRayCastBehaviour.Sub_004CC5FC(AStruct: TOSWParserStruct): Boolean;
 begin
   Result := False;
   if AStruct <> nil then
@@ -3309,7 +3309,7 @@ begin
 end;
 
 { 0x619A5C }
-function TXRayCastBehaviour.SaveToStruct(AStruct: TOSWParserStruct): Boolean;
+function TXRayCastBehaviour.Sub_004CC670(AStruct: TOSWParserStruct): Boolean;
 begin
   Result := False;
   if AStruct <> nil then
@@ -3323,7 +3323,7 @@ begin
 end;
 
 { 0x619B58 }
-procedure TXRayCastBehaviour.SetPropSingle(const AName: string; AValue: Single);
+procedure TXRayCastBehaviour.Sub_004CC788(const AName: string; AValue: Single);
 begin
   if SameText(AName, 'Axis1WheelLeftMin') then FAxis1.FWheelLeft.FMin := AValue
   else if SameText(AName, 'Axis1WheelLeftMax') then FAxis1.FWheelLeft.FMax := AValue
@@ -3340,14 +3340,14 @@ begin
 end;
 
 { 0x619E4C }
-procedure TXRayCastBehaviour.SetPropString(const AName: string; const AValue: string);
+procedure TXRayCastBehaviour.Sub_004CC794(const AName: string; const AValue: string);
 begin
   if not SameText(AName, 'Name') then Exit;
   SetName(AValue);
 end;
 
 { 0x619EBC }
-procedure TXRayCastBehaviour.SetPropVector3(const AName: string; X, Y, Z: Single);
+procedure TXRayCastBehaviour.Sub_004CC7C4(const AName: string; X, Y, Z: Single);
 begin
   if SameText(AName, 'Axis1Dir') then
     Sub_004A2188(FAxis1.FDir, X, Y, Z)
@@ -3367,7 +3367,7 @@ begin
 end;
 
 { 0x61A068 }
-function TXRayCastBehaviour.GetPropSingle(const AName: string): Single;
+function TXRayCastBehaviour.Sub_004CC72C(const AName: string): Single;
 begin
   if SameText(AName, 'Axis1WheelLeftMin') then Result := FAxis1.FWheelLeft.FMin
   else if SameText(AName, 'Axis1WheelLeftMax') then Result := FAxis1.FWheelLeft.FMax
@@ -3385,7 +3385,7 @@ begin
 end;
 
 { 0x61A360 }
-function TXRayCastBehaviour.GetPropString(const AName: string): string;
+function TXRayCastBehaviour.Sub_004CC73C(const AName: string): string;
 begin
   if SameText(AName, 'Name') then
     Result := Name
@@ -3394,7 +3394,7 @@ begin
 end;
 
 { 0x61A3A0 }
-procedure TXRayCastBehaviour.GetPropVector3(const AName: string; out X, Y, Z: Single);
+procedure TXRayCastBehaviour.Sub_004CC768(const AName: string; var X, Y, Z: Single);
 begin
   if SameText(AName, 'Axis1Dir') then
   begin
@@ -3611,7 +3611,7 @@ begin
 end;
 
 { 0x61AB38 }
-procedure TXMoveRotateWaveBehaviour.SetPropBoolean(const AName: string; AValue: Boolean);
+procedure TXMoveRotateWaveBehaviour.Sub_004CC784(const AName: string; AValue: Boolean);
 var
   Head, Tail: AnsiString;
   N: Integer;
@@ -3630,7 +3630,7 @@ begin
 end;
 
 { 0x61ACAC }
-procedure TXMoveRotateWaveBehaviour.SetPropInteger(const AName: string; AValue: PtrInt);
+procedure TXMoveRotateWaveBehaviour.Sub_004CC790(const AName: string; AValue: PtrInt);
 var
   A, B: AnsiString;
   N: Integer;
@@ -3646,7 +3646,7 @@ begin
 end;
 
 { 0x61AD88 }
-procedure TXMoveRotateWaveBehaviour.SetPropSingle(const AName: string; AValue: Single);
+procedure TXMoveRotateWaveBehaviour.Sub_004CC788(const AName: string; AValue: Single);
 var
   S1, S2, S3, S4: AnsiString;
   I, J: Integer;
@@ -3698,7 +3698,7 @@ begin
 end;
 
 { 0x61B364 }
-procedure TXMoveRotateWaveBehaviour.SetPropString(const AName: string; const AValue: string);
+procedure TXMoveRotateWaveBehaviour.Sub_004CC794(const AName: string; const AValue: string);
 var
   A, B, A2, B2: AnsiString;
   I, J: Integer;
@@ -3749,7 +3749,7 @@ begin
 end;
 
 { 0x61B8BC }
-function TXMoveRotateWaveBehaviour.GetPropBoolean(const AName: string): Boolean;
+function TXMoveRotateWaveBehaviour.Sub_004CC728(const AName: string): Boolean;
 var
   S1, S2: AnsiString;
   I: Integer;
@@ -3772,7 +3772,7 @@ begin
 end;
 
 { 0x61BA78 }
-function TXMoveRotateWaveBehaviour.GetPropInteger(const AName: string): PtrInt;
+function TXMoveRotateWaveBehaviour.Sub_004CC738(const AName: string): PtrInt;
 var
   S1, S2: AnsiString;
   I: Integer;
@@ -3800,7 +3800,7 @@ begin
 end;
 
 { 0x61BD2C }
-function TXMoveRotateWaveBehaviour.GetPropSingle(const AName: string): Single;
+function TXMoveRotateWaveBehaviour.Sub_004CC72C(const AName: string): Single;
 var
   I: Integer;
   S1, S2, S3, S4: AnsiString;
@@ -3852,7 +3852,7 @@ begin
 end;
 
 { 0x61C2AC }
-function TXMoveRotateWaveBehaviour.GetPropString(const AName: string): string;
+function TXMoveRotateWaveBehaviour.Sub_004CC73C(const AName: string): string;
 var
   S, T: AnsiString;
   I: Integer;
@@ -3879,7 +3879,7 @@ begin
 end;
 
 { 0x61C5F4 }
-function TXMoveRotateWaveBehaviour.LoadFromStruct(AStruct: TOSWParserStruct): Boolean;
+function TXMoveRotateWaveBehaviour.Sub_004CC5FC(AStruct: TOSWParserStruct): Boolean;
 var
   I, J: Integer;
   PNode, PathsNode, NodesNode, NN: TOSWParserStruct;
@@ -3962,7 +3962,7 @@ begin
 end;
 
 { 0x61D08C }
-function TXMoveRotateWaveBehaviour.SaveToStruct(AStruct: TOSWParserStruct): Boolean;
+function TXMoveRotateWaveBehaviour.Sub_004CC670(AStruct: TOSWParserStruct): Boolean;
 var
   I, J: Integer;
   PW, PathsW, NodesW, NW: TOSWParserStruct;
@@ -4289,7 +4289,7 @@ begin
 end;
 
 { 0x61E1B8 }
-function TXRotationBehaviour.LoadFromStruct(AStruct: TOSWParserStruct): Boolean;
+function TXRotationBehaviour.Sub_004CC5FC(AStruct: TOSWParserStruct): Boolean;
 var
   S1, S2: AnsiString;
   K: Integer;
@@ -4344,7 +4344,7 @@ begin
 end;
 
 { 0x61E70C }
-function TXRotationBehaviour.SaveToStruct(AStruct: TOSWParserStruct): Boolean;
+function TXRotationBehaviour.Sub_004CC670(AStruct: TOSWParserStruct): Boolean;
 var
   S: AnsiString;
 begin
@@ -4468,13 +4468,13 @@ begin
 end;
 
 { 0x61EED8 }
-function TXRotationBehaviour.GetPropBoolean(const AName: string): Boolean;
+function TXRotationBehaviour.Sub_004CC728(const AName: string): Boolean;
 begin
   Result := False;
 end;
 
 { 0x61EEDC }
-function TXRotationBehaviour.GetPropSingle(const AName: string): Single;
+function TXRotationBehaviour.Sub_004CC72C(const AName: string): Single;
 begin
   if SameText(AName, 'ReachedEpsilon') then
     Result := FReachedEpsilon
@@ -4483,7 +4483,7 @@ begin
 end;
 
 { 0x61EF20 }
-function TXRotationBehaviour.GetPropInteger(const AName: string): PtrInt;
+function TXRotationBehaviour.Sub_004CC738(const AName: string): PtrInt;
 begin
   Result := 0;
   if SameText(AName, 'TargetObj') then
@@ -4493,7 +4493,7 @@ begin
 end;
 
 { 0x61EF80 (written from the disassembly) }
-function TXRotationBehaviour.GetPropString(const AName: string): string;
+function TXRotationBehaviour.Sub_004CC73C(const AName: string): string;
 begin
   if SameText(AName, 'Mode') then
     Result := cRotationModeNames[Ord(FMode)]
@@ -4504,19 +4504,19 @@ begin
 end;
 
 { 0x61F000 }
-procedure TXRotationBehaviour.SetPropBoolean(const AName: string; AValue: Boolean);
+procedure TXRotationBehaviour.Sub_004CC784(const AName: string; AValue: Boolean);
 begin
 end;
 
 { 0x61F004 }
-procedure TXRotationBehaviour.SetPropSingle(const AName: string; AValue: Single);
+procedure TXRotationBehaviour.Sub_004CC788(const AName: string; AValue: Single);
 begin
   if not SameText(AName, 'ReachedEpsilon') then Exit;
   FReachedEpsilon := AValue;
 end;
 
 { 0x61F044: the value is a script object handle. }
-procedure TXRotationBehaviour.SetPropInteger(const AName: string; AValue: PtrInt);
+procedure TXRotationBehaviour.Sub_004CC790(const AName: string; AValue: PtrInt);
 begin
   if SameText(AName, 'TargetObj') then
     FTargetObject := TXGameObject(Sub_00706090(Sub_00705944, AValue))
@@ -4528,7 +4528,7 @@ begin
 end;
 
 { 0x61F0BC }
-procedure TXRotationBehaviour.SetPropString(const AName: string; const AValue: string);
+procedure TXRotationBehaviour.Sub_004CC794(const AName: string; const AValue: string);
 begin
   if SameText('Mode', AName) then
     FMode := TXRotationBehaviourMode(Sub_00895358(cRotationModeNames, AValue, 0))
@@ -4645,7 +4645,7 @@ begin
 end;
 
 { 0x61F474 }
-procedure TXTiltBehaviour.SetPropBoolean(const AName: string; AValue: Boolean);
+procedure TXTiltBehaviour.Sub_004CC784(const AName: string; AValue: Boolean);
 begin
   if SameText(AName, 'ReachHeight') then
     FReachHeight := AValue
@@ -4657,14 +4657,14 @@ begin
 end;
 
 { 0x61F4DC }
-procedure TXTiltBehaviour.SetPropInteger(const AName: string; AValue: PtrInt);
+procedure TXTiltBehaviour.Sub_004CC790(const AName: string; AValue: PtrInt);
 begin
   if not SameText(AName, 'SpeedDir') then Exit;
   FSpeedDir := AValue;
 end;
 
 { 0x61F510 }
-procedure TXTiltBehaviour.SetPropSingle(const AName: string; AValue: Single);
+procedure TXTiltBehaviour.Sub_004CC788(const AName: string; AValue: Single);
 begin
   if SameText(AName, 'DeltaTime') then FDeltaTime := AValue
   else if SameText(AName, 'ProgressTime') then FProgressTime := AValue
@@ -4675,7 +4675,7 @@ begin
 end;
 
 { 0x61F630 }
-procedure TXTiltBehaviour.SetPropVector3(const AName: string; X, Y, Z: Single);
+procedure TXTiltBehaviour.Sub_004CC7C4(const AName: string; X, Y, Z: Single);
 begin
   if SameText(AName, 'PreviousDirection') then
     Sub_004A2170(FPreviousDirection, X, Y, Z)
@@ -4689,14 +4689,14 @@ begin
 end;
 
 { 0x61F6EC }
-procedure TXTiltBehaviour.SetPropString(const AName: string; const AValue: string);
+procedure TXTiltBehaviour.Sub_004CC794(const AName: string; const AValue: string);
 begin
   if not SameText(AName, 'Name') then Exit;
   SetName(AValue);
 end;
 
 { 0x61F75C (written from the disassembly) }
-function TXTiltBehaviour.GetPropBoolean(const AName: string): Boolean;
+function TXTiltBehaviour.Sub_004CC728(const AName: string): Boolean;
 begin
   if SameText(AName, 'ReachHeight') then
   begin
@@ -4710,7 +4710,7 @@ begin
 end;
 
 { 0x61F7C4 }
-function TXTiltBehaviour.GetPropInteger(const AName: string): PtrInt;
+function TXTiltBehaviour.Sub_004CC738(const AName: string): PtrInt;
 begin
   if SameText(AName, 'SpeedDir') then
   begin
@@ -4721,7 +4721,7 @@ begin
 end;
 
 { 0x61F7FC }
-function TXTiltBehaviour.GetPropSingle(const AName: string): Single;
+function TXTiltBehaviour.Sub_004CC72C(const AName: string): Single;
 begin
   if SameText(AName, 'DeltaTime') then Result := FDeltaTime
   else if SameText(AName, 'ProgressTime') then Result := FProgressTime
@@ -4733,7 +4733,7 @@ begin
 end;
 
 { 0x61F920 }
-procedure TXTiltBehaviour.GetPropVector3(const AName: string; out X, Y, Z: Single);
+procedure TXTiltBehaviour.Sub_004CC768(const AName: string; var X, Y, Z: Single);
 begin
   if SameText(AName, 'PreviousDirection') then
   begin
@@ -4751,7 +4751,7 @@ begin
 end;
 
 { 0x61F9EC }
-function TXTiltBehaviour.GetPropString(const AName: string): string;
+function TXTiltBehaviour.Sub_004CC73C(const AName: string): string;
 begin
   if SameText(AName, 'Name') then
     Result := Name
@@ -4760,7 +4760,7 @@ begin
 end;
 
 { 0x61FA2C }
-function TXTiltBehaviour.LoadFromStruct(AStruct: TOSWParserStruct): Boolean;
+function TXTiltBehaviour.Sub_004CC5FC(AStruct: TOSWParserStruct): Boolean;
 begin
   Result := False;
   if AStruct <> nil then
@@ -4783,7 +4783,7 @@ begin
 end;
 
 { 0x61FCD4 }
-function TXTiltBehaviour.SaveToStruct(AStruct: TOSWParserStruct): Boolean;
+function TXTiltBehaviour.Sub_004CC670(AStruct: TOSWParserStruct): Boolean;
 begin
   Result := False;
   if AStruct <> nil then
@@ -4962,7 +4962,7 @@ begin
 end;
 
 { 0x620554 }
-procedure TXPhysicalFallBehaviour.ResetDefaults;
+procedure TXPhysicalFallBehaviour.Sub_004CC720;
 begin
   FEnabled := True;
   FSpeed := 0.1;
@@ -5014,7 +5014,7 @@ begin
 end;
 
 { 0x620660 }
-procedure TXPhysicalFallBehaviour.SetPropBoolean(const AName: string; AValue: Boolean);
+procedure TXPhysicalFallBehaviour.Sub_004CC784(const AName: string; AValue: Boolean);
 begin
   if SameText(AName, 'Rotate') then
     FRotate := AValue
@@ -5028,7 +5028,7 @@ begin
 end;
 
 { 0x6206E8 }
-procedure TXPhysicalFallBehaviour.SetPropInteger(const AName: string; AValue: PtrInt);
+procedure TXPhysicalFallBehaviour.Sub_004CC790(const AName: string; AValue: PtrInt);
 begin
   if SameText(AName, 'VSpeedSign') then
     FVSpeedSign := AValue
@@ -5040,7 +5040,7 @@ begin
 end;
 
 { 0x620744 }
-procedure TXPhysicalFallBehaviour.SetPropSingle(const AName: string; AValue: Single);
+procedure TXPhysicalFallBehaviour.Sub_004CC788(const AName: string; AValue: Single);
 begin
   if SameText(AName, 'Speed') then FSpeed := AValue
   else if SameText(AName, 'Deceleration') then FDeceleration := AValue
@@ -5059,14 +5059,14 @@ begin
 end;
 
 { 0x62091C }
-procedure TXPhysicalFallBehaviour.SetPropString(const AName: string; const AValue: string);
+procedure TXPhysicalFallBehaviour.Sub_004CC794(const AName: string; const AValue: string);
 begin
   if not SameText(AName, 'Name') then Exit;
   SetName(AValue);
 end;
 
 { 0x62098C }
-procedure TXPhysicalFallBehaviour.SetPropVector3(const AName: string; X, Y, Z: Single);
+procedure TXPhysicalFallBehaviour.Sub_004CC7C4(const AName: string; X, Y, Z: Single);
 begin
   if not SameText(AName, 'Direction') then Exit;
   FDirection[0] := X;
@@ -5076,7 +5076,7 @@ begin
 end;
 
 { 0x6209DC }
-function TXPhysicalFallBehaviour.GetPropBoolean(const AName: string): Boolean;
+function TXPhysicalFallBehaviour.Sub_004CC728(const AName: string): Boolean;
 begin
   if SameText(AName, 'Rotate') then
     Result := FRotate
@@ -5089,7 +5089,7 @@ begin
 end;
 
 { 0x620A60 }
-function TXPhysicalFallBehaviour.GetPropInteger(const AName: string): PtrInt;
+function TXPhysicalFallBehaviour.Sub_004CC738(const AName: string): PtrInt;
 begin
   if SameText(AName, 'VSpeedSign') then
   begin
@@ -5103,7 +5103,7 @@ begin
 end;
 
 { 0x620ABC }
-function TXPhysicalFallBehaviour.GetPropSingle(const AName: string): Single;
+function TXPhysicalFallBehaviour.Sub_004CC72C(const AName: string): Single;
 begin
   if SameText(AName, 'Speed') then Result := FSpeed
   else if SameText(AName, 'Deceleration') then Result := FDeceleration
@@ -5119,7 +5119,7 @@ begin
 end;
 
 { 0x620C94 }
-function TXPhysicalFallBehaviour.GetPropString(const AName: string): string;
+function TXPhysicalFallBehaviour.Sub_004CC73C(const AName: string): string;
 begin
   if SameText(AName, 'Name') then
     Result := Name
@@ -5128,7 +5128,7 @@ begin
 end;
 
 { 0x620CD4 }
-procedure TXPhysicalFallBehaviour.GetPropVector3(const AName: string; out X, Y, Z: Single);
+procedure TXPhysicalFallBehaviour.Sub_004CC768(const AName: string; var X, Y, Z: Single);
 begin
   if SameText(AName, 'Direction') then
   begin
@@ -5145,7 +5145,7 @@ begin
 end;
 
 { 0x620D38 (written from the disassembly: the fields are read directly) }
-function TXPhysicalFallBehaviour.LoadFromStruct(AStruct: TOSWParserStruct): Boolean;
+function TXPhysicalFallBehaviour.Sub_004CC5FC(AStruct: TOSWParserStruct): Boolean;
 begin
   Result := False;
   if AStruct <> nil then
@@ -5171,7 +5171,7 @@ begin
 end;
 
 { 0x620FFC }
-function TXPhysicalFallBehaviour.SaveToStruct(AStruct: TOSWParserStruct): Boolean;
+function TXPhysicalFallBehaviour.Sub_004CC670(AStruct: TOSWParserStruct): Boolean;
 begin
   Result := False;
   if AStruct <> nil then
@@ -5366,14 +5366,14 @@ begin
 end;
 
 { 0x621848 }
-procedure TXTurnObjectBehaviour.SetPropBoolean(const AName: string; AValue: Boolean);
+procedure TXTurnObjectBehaviour.Sub_004CC784(const AName: string; AValue: Boolean);
 begin
   if not SameText(AName, 'Enabled') then Exit;
   SetEnabled(AValue);
 end;
 
 { 0x621880 }
-procedure TXTurnObjectBehaviour.SetPropSingle(const AName: string; AValue: Single);
+procedure TXTurnObjectBehaviour.Sub_004CC788(const AName: string; AValue: Single);
 begin
   if SameText(AName, 'TurnAngle') then
     FTurnAngle := AValue
@@ -5384,14 +5384,14 @@ begin
 end;
 
 { 0x62191C }
-procedure TXTurnObjectBehaviour.SetPropString(const AName: string; const AValue: string);
+procedure TXTurnObjectBehaviour.Sub_004CC794(const AName: string; const AValue: string);
 begin
   if not SameText(AName, 'Name') then Exit;
   SetName(AValue);
 end;
 
 { 0x62198C }
-function TXTurnObjectBehaviour.GetPropBoolean(const AName: string): Boolean;
+function TXTurnObjectBehaviour.Sub_004CC728(const AName: string): Boolean;
 begin
   if SameText(AName, 'Enabled') then
     Result := FEnabled
@@ -5400,7 +5400,7 @@ begin
 end;
 
 { 0x6219C0 }
-function TXTurnObjectBehaviour.GetPropSingle(const AName: string): Single;
+function TXTurnObjectBehaviour.Sub_004CC72C(const AName: string): Single;
 begin
   if SameText(AName, 'TurnAngle') then
     Result := FTurnAngle
@@ -5413,7 +5413,7 @@ begin
 end;
 
 { 0x621A60 }
-function TXTurnObjectBehaviour.GetPropString(const AName: string): string;
+function TXTurnObjectBehaviour.Sub_004CC73C(const AName: string): string;
 begin
   if SameText(AName, 'Name') then
     Result := Name
@@ -5422,7 +5422,7 @@ begin
 end;
 
 { 0x621AA0 }
-function TXTurnObjectBehaviour.LoadFromStruct(AStruct: TOSWParserStruct): Boolean;
+function TXTurnObjectBehaviour.Sub_004CC5FC(AStruct: TOSWParserStruct): Boolean;
 begin
   Result := False;
   if AStruct <> nil then
@@ -5437,7 +5437,7 @@ begin
 end;
 
 { 0x621BC0 }
-function TXTurnObjectBehaviour.SaveToStruct(AStruct: TOSWParserStruct): Boolean;
+function TXTurnObjectBehaviour.Sub_004CC670(AStruct: TOSWParserStruct): Boolean;
 begin
   Result := False;
   if AStruct <> nil then
@@ -5711,7 +5711,7 @@ begin
 end;
 
 { 0x6225A0: the value is an object (or an index); any other name clears the list, as in the game. }
-procedure TXTLFAnimationBehaviour.SetPropInteger(const AName: string; AValue: PtrInt);
+procedure TXTLFAnimationBehaviour.Sub_004CC790(const AName: string; AValue: PtrInt);
 begin
   if SameText(AName, 'AddObject') then
     Sub_00622194(TOSWBaseSceneObject(AValue))
@@ -5733,14 +5733,14 @@ begin
 end;
 
 { 0x62272C }
-procedure TXTLFAnimationBehaviour.SetPropString(const AName: string; const AValue: string);
+procedure TXTLFAnimationBehaviour.Sub_004CC794(const AName: string; const AValue: string);
 begin
   if not SameText(AName, 'Name') then Exit;
   SetName(AValue);
 end;
 
 { 0x62279C }
-function TXTLFAnimationBehaviour.GetPropInteger(const AName: string): PtrInt;
+function TXTLFAnimationBehaviour.Sub_004CC738(const AName: string): PtrInt;
 begin
   if SameText(AName, 'GetCount') then
   begin
@@ -5751,7 +5751,7 @@ begin
 end;
 
 { 0x6227D8 }
-function TXTLFAnimationBehaviour.GetPropString(const AName: string): string;
+function TXTLFAnimationBehaviour.Sub_004CC73C(const AName: string): string;
 begin
   if SameText(AName, 'Name') then
     Result := Name
@@ -5772,7 +5772,7 @@ begin
 end;
 
 { 0x62282C }
-function TXTLFAnimationBehaviour.LoadFromStruct(AStruct: TOSWParserStruct): Boolean;
+function TXTLFAnimationBehaviour.Sub_004CC5FC(AStruct: TOSWParserStruct): Boolean;
 var
   B: Boolean;
   I, N: Integer;
@@ -5818,7 +5818,7 @@ begin
 end;
 
 { 0x622C00 }
-function TXTLFAnimationBehaviour.SaveToStruct(AStruct: TOSWParserStruct): Boolean;
+function TXTLFAnimationBehaviour.Sub_004CC670(AStruct: TOSWParserStruct): Boolean;
 var
   I: Integer;
   E, N: TOSWParserStruct;
@@ -6094,7 +6094,7 @@ begin
 end;
 
 { 0x625468: the value is an object (or an index); any other name clears the list, as in the game. }
-procedure TXTLFAnimationChildrenBehaviour.SetPropInteger(const AName: string; AValue: PtrInt);
+procedure TXTLFAnimationChildrenBehaviour.Sub_004CC790(const AName: string; AValue: PtrInt);
 begin
   if SameText(AName, 'AddObject') then
     Sub_0062504C(TOSWBaseSceneObject(AValue))
@@ -6116,14 +6116,14 @@ begin
 end;
 
 { 0x6255F4 }
-procedure TXTLFAnimationChildrenBehaviour.SetPropString(const AName: string; const AValue: string);
+procedure TXTLFAnimationChildrenBehaviour.Sub_004CC794(const AName: string; const AValue: string);
 begin
   if not SameText(AName, 'Name') then Exit;
   SetName(AValue);
 end;
 
 { 0x625664 }
-function TXTLFAnimationChildrenBehaviour.GetPropInteger(const AName: string): PtrInt;
+function TXTLFAnimationChildrenBehaviour.Sub_004CC738(const AName: string): PtrInt;
 begin
   if SameText(AName, 'GetCount') then
   begin
@@ -6134,7 +6134,7 @@ begin
 end;
 
 { 0x6256A0 }
-function TXTLFAnimationChildrenBehaviour.GetPropString(const AName: string): string;
+function TXTLFAnimationChildrenBehaviour.Sub_004CC73C(const AName: string): string;
 begin
   if SameText(AName, 'Name') then
     Result := Name
@@ -6155,7 +6155,7 @@ begin
 end;
 
 { 0x6256F4 }
-function TXTLFAnimationChildrenBehaviour.LoadFromStruct(AStruct: TOSWParserStruct): Boolean;
+function TXTLFAnimationChildrenBehaviour.Sub_004CC5FC(AStruct: TOSWParserStruct): Boolean;
 var
   B: Boolean;
   I, N: Integer;
@@ -6201,7 +6201,7 @@ begin
 end;
 
 { 0x625AC8 }
-function TXTLFAnimationChildrenBehaviour.SaveToStruct(AStruct: TOSWParserStruct): Boolean;
+function TXTLFAnimationChildrenBehaviour.Sub_004CC670(AStruct: TOSWParserStruct): Boolean;
 var
   I: Integer;
   E, N: TOSWParserStruct;
@@ -6329,9 +6329,9 @@ begin
 end;
 
 { 0x6231D4 }
-procedure TXThrowBehaviour.ResetDefaults;
+procedure TXThrowBehaviour.Sub_004CC720;
 begin
-  inherited ResetDefaults;
+  inherited Sub_004CC720;
   FHSpeed := 0;
   FHDeceleration := 0;
   FIsThrown := True;
@@ -6341,7 +6341,7 @@ begin
 end;
 
 { 0x623220 }
-procedure TXThrowBehaviour.SetPropSingle(const AName: string; AValue: Single);
+procedure TXThrowBehaviour.Sub_004CC788(const AName: string; AValue: Single);
 begin
   if SameText(AName, 'HSpeed') then FHSpeed := AValue
   else if SameText(AName, 'VSpeed') then FVSpeed := AValue
@@ -6349,21 +6349,21 @@ begin
   else if SameText(AName, 'VDeceleration') then FVDeceleration := AValue
   else if SameText(AName, 'OnceEnergyLoss') then FOnceEnergyLoss := AValue
   else if SameText(AName, 'DecFactor') then FDecFactor := AValue
-  else inherited SetPropSingle(AName, AValue);
+  else inherited Sub_004CC788(AName, AValue);
 end;
 
 { 0x62334C }
-procedure TXThrowBehaviour.SetPropBoolean(const AName: string; AValue: Boolean);
+procedure TXThrowBehaviour.Sub_004CC784(const AName: string; AValue: Boolean);
 begin
   if SameText(AName, 'Fallen') then FFallen := AValue
   else if SameText(AName, 'IsThrown') then FIsThrown := AValue
   else if SameText(AName, 'RotateToTangent') then FRotateToTangent := AValue
   else if SameText(AName, 'RayCastWater') then FRayCastWater := AValue
-  else inherited SetPropBoolean(AName, AValue);
+  else inherited Sub_004CC784(AName, AValue);
 end;
 
 { 0x62340C }
-procedure TXThrowBehaviour.SetPropVector3(const AName: string; X, Y, Z: Single);
+procedure TXThrowBehaviour.Sub_004CC7C4(const AName: string; X, Y, Z: Single);
 begin
   if SameText(AName, 'TargetPosition') then
   begin
@@ -6378,21 +6378,21 @@ begin
     FDirection[2] := Z;
   end
   else
-    inherited SetPropVector3(AName, X, Y, Z);
+    inherited Sub_004CC7C4(AName, X, Y, Z);
 end;
 
 { 0x6234A4 }
-procedure TXThrowBehaviour.SetPropString(const AName: string; const AValue: string);
+procedure TXThrowBehaviour.Sub_004CC794(const AName: string; const AValue: string);
 begin
   if SameText(AName, 'OnTerrainCollideEvent') then FOnTerrainCollideEvent := AValue
   else if SameText(AName, 'OnStopEvent') then FOnStopEvent := AValue
   else if SameText(AName, 'GetDirectionBySpeedAndTrgPos') then Sub_0062404C
   else if SameText(AName, 'SetupSpeedByDirection') then Sub_0062415C
-  else inherited SetPropString(AName, AValue);
+  else inherited Sub_004CC794(AName, AValue);
 end;
 
 { 0x6235E0 }
-function TXThrowBehaviour.GetPropBoolean(const AName: string): Boolean;
+function TXThrowBehaviour.Sub_004CC728(const AName: string): Boolean;
 begin
   if SameText(AName, 'Fallen') then Result := FFallen
   else if SameText(AName, 'IsThrown') then Result := FIsThrown
@@ -6400,11 +6400,11 @@ begin
   else if SameText(AName, 'CalcSpeedByDirAndTrgPos') then Result := Sub_006241E8
   else if SameText(AName, 'CalcDirByHSpeedAndTrgPos') then Result := Sub_00624398
   else if SameText(AName, 'RayCastWater') then Result := FRayCastWater
-  else Result := inherited GetPropBoolean(AName);
+  else Result := inherited Sub_004CC728(AName);
 end;
 
 { 0x623714 }
-function TXThrowBehaviour.GetPropSingle(const AName: string): Single;
+function TXThrowBehaviour.Sub_004CC72C(const AName: string): Single;
 begin
   if SameText(AName, 'HEnergy') then Result := Sqr(FHSpeed) / 2
   else if SameText(AName, 'VEnergy') then Result := Sqr(FVSpeed) / 2
@@ -6415,11 +6415,11 @@ begin
   else if SameText(AName, 'VDeceleration') then Result := FVDeceleration
   else if SameText(AName, 'OnceEnergyLoss') then Result := FOnceEnergyLoss
   else if SameText(AName, 'DecFactor') then Result := FDecFactor
-  else Result := inherited GetPropSingle(AName);
+  else Result := inherited Sub_004CC72C(AName);
 end;
 
 { 0x6238D8: W is left untouched for the own names; the base slot (0x4CC748) of the behaviour otherwise. }
-procedure TXThrowBehaviour.GetPropVector4(const AName: string; out X, Y, Z, W: Single);
+procedure TXThrowBehaviour.Sub_004CC748(const AName: string; var X, Y, Z, W: Single);
 begin
   if SameText(AName, 'Direction') then
   begin
@@ -6430,11 +6430,11 @@ begin
     X := FTargetPosition[0]; Y := FTargetPosition[1]; Z := FTargetPosition[2];
   end
   else
-    inherited GetPropVector4(AName, X, Y, Z, W);
+    inherited Sub_004CC748(AName, X, Y, Z, W);
 end;
 
 { 0x62397C }
-procedure TXThrowBehaviour.GetPropVector3(const AName: string; out X, Y, Z: Single);
+procedure TXThrowBehaviour.Sub_004CC768(const AName: string; var X, Y, Z: Single);
 begin
   if SameText(AName, 'Direction') then
   begin
@@ -6445,24 +6445,24 @@ begin
     X := FTargetPosition[0]; Y := FTargetPosition[1]; Z := FTargetPosition[2];
   end
   else
-    inherited GetPropVector3(AName, X, Y, Z);
+    inherited Sub_004CC768(AName, X, Y, Z);
 end;
 
 { 0x623A1C }
-function TXThrowBehaviour.GetPropString(const AName: string): string;
+function TXThrowBehaviour.Sub_004CC73C(const AName: string): string;
 begin
   if SameText(AName, 'OnTerrainCollideEvent') then Result := FOnTerrainCollideEvent
   else if SameText(AName, 'OnStopEvent') then Result := FOnStopEvent
-  else Result := inherited GetPropString(AName);
+  else Result := inherited Sub_004CC73C(AName);
 end;
 
 { 0x623AA0 (the key 'HDeceleration ' with the trailing blank is the game's) }
-function TXThrowBehaviour.LoadFromStruct(AStruct: TOSWParserStruct): Boolean;
+function TXThrowBehaviour.Sub_004CC5FC(AStruct: TOSWParserStruct): Boolean;
 begin
   Result := False;
   if AStruct <> nil then
   begin
-    inherited LoadFromStruct(AStruct);
+    inherited Sub_004CC5FC(AStruct);
     SetName(AStruct.Sub_00896BAC('Name', Name));
     FHSpeed := AStruct.Sub_00896B1C('HSpeed', FHSpeed);
     FHDeceleration := AStruct.Sub_00896B1C('HDeceleration ', FHDeceleration);
@@ -6480,12 +6480,12 @@ begin
 end;
 
 { 0x623D2C }
-function TXThrowBehaviour.SaveToStruct(AStruct: TOSWParserStruct): Boolean;
+function TXThrowBehaviour.Sub_004CC670(AStruct: TOSWParserStruct): Boolean;
 begin
   Result := False;
   if AStruct <> nil then
   begin
-    inherited SaveToStruct(AStruct);
+    inherited Sub_004CC670(AStruct);
     AStruct.Sub_008971C4('ClassName', ClassName);
     AStruct.Sub_008971C4('Name', Name);
     AStruct.Sub_0089713C('HSpeed', FHSpeed);
@@ -6923,14 +6923,14 @@ begin
 end;
 
 { 0x6262E0 }
-procedure TXRollBehaviour.SetPropBoolean(const AName: string; AValue: Boolean);
+procedure TXRollBehaviour.Sub_004CC784(const AName: string; AValue: Boolean);
 begin
   if not SameText('OverrideTLFAnimation', AName) then Exit;
   FOverrideTLFAnimation := AValue;
 end;
 
 { 0x626320 }
-procedure TXRollBehaviour.SetPropVector3(const AName: string; X, Y, Z: Single);
+procedure TXRollBehaviour.Sub_004CC7C4(const AName: string; X, Y, Z: Single);
 begin
   if SameText('MoveDir', AName) then
     FMoveDir := Sub_004A3308(AffineVectorMake(X, Y, Z))
@@ -6939,7 +6939,7 @@ begin
 end;
 
 { 0x6263D4 }
-procedure TXRollBehaviour.SetPropSingle(const AName: string; AValue: Single);
+procedure TXRollBehaviour.Sub_004CC788(const AName: string; AValue: Single);
 begin
   if SameText('Radius', AName) then
     FRadius := AValue
@@ -6948,14 +6948,14 @@ begin
 end;
 
 { 0x626434 }
-procedure TXRollBehaviour.SetPropString(const AName: string; const AValue: string);
+procedure TXRollBehaviour.Sub_004CC794(const AName: string; const AValue: string);
 begin
   if not SameText(AName, 'Name') then Exit;
   SetName(AValue);
 end;
 
 { 0x6264A4 }
-function TXRollBehaviour.GetPropBoolean(const AName: string): Boolean;
+function TXRollBehaviour.Sub_004CC728(const AName: string): Boolean;
 begin
   if SameText('OverrideTLFAnimation', AName) then
   begin
@@ -6966,7 +6966,7 @@ begin
 end;
 
 { 0x6264E8 }
-function TXRollBehaviour.GetPropSingle(const AName: string): Single;
+function TXRollBehaviour.Sub_004CC72C(const AName: string): Single;
 begin
   if SameText('Radius', AName) then Result := FRadius
   else if SameText('angle', AName) then Result := FAngle
@@ -6974,7 +6974,7 @@ begin
 end;
 
 { 0x62654C }
-procedure TXRollBehaviour.GetPropVector3(const AName: string; out X, Y, Z: Single);
+procedure TXRollBehaviour.Sub_004CC768(const AName: string; var X, Y, Z: Single);
 begin
   if SameText('MoveDir', AName) then
   begin
@@ -6991,7 +6991,7 @@ begin
 end;
 
 { 0x6265E0 }
-function TXRollBehaviour.GetPropString(const AName: string): string;
+function TXRollBehaviour.Sub_004CC73C(const AName: string): string;
 begin
   if SameText(AName, 'Name') then
     Result := Name
@@ -7000,7 +7000,7 @@ begin
 end;
 
 { 0x626620 }
-function TXRollBehaviour.LoadFromStruct(AStruct: TOSWParserStruct): Boolean;
+function TXRollBehaviour.Sub_004CC5FC(AStruct: TOSWParserStruct): Boolean;
 begin
   Result := False;
   if AStruct <> nil then
@@ -7016,7 +7016,7 @@ begin
 end;
 
 { 0x626788 }
-function TXRollBehaviour.SaveToStruct(AStruct: TOSWParserStruct): Boolean;
+function TXRollBehaviour.Sub_004CC670(AStruct: TOSWParserStruct): Boolean;
 var
   S: AnsiString;
 begin
@@ -7135,7 +7135,7 @@ begin
 end;
 
 { 0x626C3C }
-procedure TXThrowUpBehaviour.SetPropVector3(const AName: string; X, Y, Z: Single);
+procedure TXThrowUpBehaviour.Sub_004CC7C4(const AName: string; X, Y, Z: Single);
 begin
   if SameText(AName, 'Velocity') then
     FVelocity := AffineVectorMake(X, Y, Z)
@@ -7144,7 +7144,7 @@ begin
 end;
 
 { 0x626CDC }
-procedure TXThrowUpBehaviour.SetPropSingle(const AName: string; AValue: Single);
+procedure TXThrowUpBehaviour.Sub_004CC788(const AName: string; AValue: Single);
 begin
   if SameText(AName, 'SpeedFactor') then
     FSpeedFactor := AValue
@@ -7153,14 +7153,14 @@ begin
 end;
 
 { 0x626D40 }
-procedure TXThrowUpBehaviour.SetPropString(const AName: string; const AValue: string);
+procedure TXThrowUpBehaviour.Sub_004CC794(const AName: string; const AValue: string);
 begin
   if not SameText(AName, 'Name') then Exit;
   SetName(AValue);
 end;
 
 { 0x626DB0 }
-function TXThrowUpBehaviour.GetPropSingle(const AName: string): Single;
+function TXThrowUpBehaviour.Sub_004CC72C(const AName: string): Single;
 begin
   if SameText(AName, 'SpeedFactor') then
     Result := FSpeedFactor
@@ -7171,7 +7171,7 @@ begin
 end;
 
 { 0x626E18 }
-procedure TXThrowUpBehaviour.GetPropVector3(const AName: string; out X, Y, Z: Single);
+procedure TXThrowUpBehaviour.Sub_004CC768(const AName: string; var X, Y, Z: Single);
 begin
   if SameText(AName, 'Velocity') then
   begin
@@ -7188,7 +7188,7 @@ begin
 end;
 
 { 0x626EB0 }
-function TXThrowUpBehaviour.GetPropString(const AName: string): string;
+function TXThrowUpBehaviour.Sub_004CC73C(const AName: string): string;
 begin
   if SameText(AName, 'Name') then
     Result := Name
@@ -7197,7 +7197,7 @@ begin
 end;
 
 { 0x626EF0 }
-function TXThrowUpBehaviour.LoadFromStruct(AStruct: TOSWParserStruct): Boolean;
+function TXThrowUpBehaviour.Sub_004CC5FC(AStruct: TOSWParserStruct): Boolean;
 begin
   Result := False;
   if AStruct <> nil then
@@ -7212,7 +7212,7 @@ begin
 end;
 
 { 0x627030 }
-function TXThrowUpBehaviour.SaveToStruct(AStruct: TOSWParserStruct): Boolean;
+function TXThrowUpBehaviour.Sub_004CC670(AStruct: TOSWParserStruct): Boolean;
 begin
   Result := False;
   if AStruct <> nil then
@@ -7370,7 +7370,7 @@ begin
 end;
 
 { 0x6275B8 }
-procedure TXDecalTransformBehaviour.SetPropBoolean(const AName: string; AValue: Boolean);
+procedure TXDecalTransformBehaviour.Sub_004CC784(const AName: string; AValue: Boolean);
 begin
   if SameText(AName, 'Loop') then
     FLoop := AValue
@@ -7382,7 +7382,7 @@ begin
 end;
 
 { 0x627618 }
-procedure TXDecalTransformBehaviour.SetPropSingle(const AName: string; AValue: Single);
+procedure TXDecalTransformBehaviour.Sub_004CC788(const AName: string; AValue: Single);
 begin
   if SameText(AName, 'StartTime') then FStartTime := AValue
   else if SameText(AName, 'StartWidth') then FStartWidth := AValue
@@ -7401,7 +7401,7 @@ begin
 end;
 
 { 0x6278A8 }
-procedure TXDecalTransformBehaviour.SetPropVector3(const AName: string; X, Y, Z: Single);
+procedure TXDecalTransformBehaviour.Sub_004CC7C4(const AName: string; X, Y, Z: Single);
 begin
   if SameText(AName, 'StartScale') then
     FStartScale := AffineVectorMake(X, Y, Z)
@@ -7412,14 +7412,14 @@ begin
 end;
 
 { 0x627998 }
-procedure TXDecalTransformBehaviour.SetPropString(const AName: string; const AValue: string);
+procedure TXDecalTransformBehaviour.Sub_004CC794(const AName: string; const AValue: string);
 begin
   if not SameText(AName, 'Name') then Exit;
   SetName(AValue);
 end;
 
 { 0x627A08 }
-function TXDecalTransformBehaviour.GetPropBoolean(const AName: string): Boolean;
+function TXDecalTransformBehaviour.Sub_004CC728(const AName: string): Boolean;
 begin
   if SameText(AName, 'Loop') then
   begin
@@ -7433,7 +7433,7 @@ begin
 end;
 
 { 0x627A68 }
-function TXDecalTransformBehaviour.GetPropSingle(const AName: string): Single;
+function TXDecalTransformBehaviour.Sub_004CC72C(const AName: string): Single;
 begin
   if SameText(AName, 'StartTime') then Result := FStartTime
   else if SameText(AName, 'StartWidth') then Result := FStartWidth
@@ -7453,7 +7453,7 @@ begin
 end;
 
 { 0x627CFC }
-procedure TXDecalTransformBehaviour.GetPropVector3(const AName: string; out X, Y, Z: Single);
+procedure TXDecalTransformBehaviour.Sub_004CC768(const AName: string; var X, Y, Z: Single);
 begin
   if SameText(AName, 'StartScale') then
   begin
@@ -7474,7 +7474,7 @@ begin
 end;
 
 { 0x627DD4 }
-function TXDecalTransformBehaviour.GetPropString(const AName: string): string;
+function TXDecalTransformBehaviour.Sub_004CC73C(const AName: string): string;
 begin
   if SameText(AName, 'Name') then
     Result := Name
@@ -7483,7 +7483,7 @@ begin
 end;
 
 { 0x627E14 }
-function TXDecalTransformBehaviour.LoadFromStruct(AStruct: TOSWParserStruct): Boolean;
+function TXDecalTransformBehaviour.Sub_004CC5FC(AStruct: TOSWParserStruct): Boolean;
 begin
   Result := False;
   if AStruct <> nil then
@@ -7513,7 +7513,7 @@ begin
 end;
 
 { 0x6281B8 }
-function TXDecalTransformBehaviour.SaveToStruct(AStruct: TOSWParserStruct): Boolean;
+function TXDecalTransformBehaviour.Sub_004CC670(AStruct: TOSWParserStruct): Boolean;
 begin
   Result := False;
   if AStruct <> nil then
@@ -7708,14 +7708,14 @@ begin
 end;
 
 { 0x628A84 }
-procedure TXDecalChildrenBehaviour.SetPropBoolean(const AName: string; AValue: Boolean);
+procedure TXDecalChildrenBehaviour.Sub_004CC784(const AName: string; AValue: Boolean);
 begin
   if not SameText(AName, 'DoCleanOnDestroy') then Exit;
   FDoCleanOnDestroy := AValue;
 end;
 
 { 0x628AC0: the value is a decal object, or an index for 'Delete' and 'DeleteAndDestroy'. }
-procedure TXDecalChildrenBehaviour.SetPropInteger(const AName: string; AValue: PtrInt);
+procedure TXDecalChildrenBehaviour.Sub_004CC790(const AName: string; AValue: PtrInt);
 begin
   if SameText(AName, 'Add') and (TObject(AValue) is TXDecal) then
     Sub_00629C44(TOSWCustomSceneObject(AValue))
@@ -7733,7 +7733,7 @@ begin
 end;
 
 { 0x628BEC }
-procedure TXDecalChildrenBehaviour.SetPropString(const AName: string; const AValue: string);
+procedure TXDecalChildrenBehaviour.Sub_004CC794(const AName: string; const AValue: string);
 var
   S1, S2: AnsiString;
   I: Integer;
@@ -7762,7 +7762,7 @@ begin
 end;
 
 { 0x628DF4 }
-procedure TXDecalChildrenBehaviour.SetPropVector3(const AName: string; X, Y, Z: Single);
+procedure TXDecalChildrenBehaviour.Sub_004CC7C4(const AName: string; X, Y, Z: Single);
 var
   A, B: AnsiString;
   N: Integer;
@@ -7778,7 +7778,7 @@ begin
 end;
 
 { 0x628EB4 }
-function TXDecalChildrenBehaviour.GetPropBoolean(const AName: string): Boolean;
+function TXDecalChildrenBehaviour.Sub_004CC728(const AName: string): Boolean;
 begin
   if SameText(AName, 'DoCleanOnDestroy') then
   begin
@@ -7790,7 +7790,7 @@ end;
 
 { 0x628EF4 (written from the disassembly): for an index out of range the game takes the parsed number itself as a
   decal object for 'IndexOf' (the script passes the object handle there). }
-function TXDecalChildrenBehaviour.GetPropInteger(const AName: string): PtrInt;
+function TXDecalChildrenBehaviour.Sub_004CC738(const AName: string): PtrInt;
 var
   A, B: AnsiString;
   V: Integer;
@@ -7816,7 +7816,7 @@ begin
 end;
 
 { 0x629040 }
-function TXDecalChildrenBehaviour.GetPropString(const AName: string): string;
+function TXDecalChildrenBehaviour.Sub_004CC73C(const AName: string): string;
 var
   A, B: AnsiString;
   I: Integer;
@@ -7840,7 +7840,7 @@ begin
 end;
 
 { 0x629164 }
-procedure TXDecalChildrenBehaviour.GetPropVector3(const AName: string; out X, Y, Z: Single);
+procedure TXDecalChildrenBehaviour.Sub_004CC768(const AName: string; var X, Y, Z: Single);
 var
   S, T: AnsiString;
   I: Integer;
@@ -7860,7 +7860,7 @@ begin
 end;
 
 { 0x629234 }
-function TXDecalChildrenBehaviour.LoadFromStruct(AStruct: TOSWParserStruct): Boolean;
+function TXDecalChildrenBehaviour.Sub_004CC5FC(AStruct: TOSWParserStruct): Boolean;
 var
   Cln, Clr, Get, New: Boolean;
   I: Integer;
@@ -7955,7 +7955,7 @@ begin
 end;
 
 { 0x6299E8 }
-function TXDecalChildrenBehaviour.SaveToStruct(AStruct: TOSWParserStruct): Boolean;
+function TXDecalChildrenBehaviour.Sub_004CC670(AStruct: TOSWParserStruct): Boolean;
 var
   I: Integer;
   Node, Child: TOSWParserStruct;
@@ -8208,14 +8208,14 @@ begin
 end;
 
 { 0x62A028 }
-procedure TXDelayDestroyBehaviour.SetPropSingle(const AName: string; AValue: Single);
+procedure TXDelayDestroyBehaviour.Sub_004CC788(const AName: string; AValue: Single);
 begin
   if not SameText(AName, 'DelayTime') then Exit;
   FDelayTime := AValue;
 end;
 
 { 0x62A064 }
-function TXDelayDestroyBehaviour.GetPropSingle(const AName: string): Single;
+function TXDelayDestroyBehaviour.Sub_004CC72C(const AName: string): Single;
 begin
   if SameText(AName, 'DelayTime') then
     Result := FDelayTime
@@ -8224,7 +8224,7 @@ begin
 end;
 
 { 0x62A0A4 }
-function TXDelayDestroyBehaviour.LoadFromStruct(AStruct: TOSWParserStruct): Boolean;
+function TXDelayDestroyBehaviour.Sub_004CC5FC(AStruct: TOSWParserStruct): Boolean;
 begin
   Result := False;
   if AStruct <> nil then
@@ -8236,7 +8236,7 @@ begin
 end;
 
 { 0x62A14C }
-function TXDelayDestroyBehaviour.SaveToStruct(AStruct: TOSWParserStruct): Boolean;
+function TXDelayDestroyBehaviour.Sub_004CC670(AStruct: TOSWParserStruct): Boolean;
 var
   S: AnsiString;
 begin
@@ -8442,14 +8442,14 @@ begin
 end;
 
 { 0x62A7FC }
-procedure TXDelayDestroyListBehaviour.SetPropBoolean(const AName: string; AValue: Boolean);
+procedure TXDelayDestroyListBehaviour.Sub_004CC784(const AName: string; AValue: Boolean);
 begin
   if not SameText(AName, 'CleanOnDestroy') then Exit;
   FCleanOnDestroy := AValue;
 end;
 
 { 0x62A834: the value is an object, or an index for 'Delete' and 'DeleteDestroy'. }
-procedure TXDelayDestroyListBehaviour.SetPropInteger(const AName: string; AValue: PtrInt);
+procedure TXDelayDestroyListBehaviour.Sub_004CC790(const AName: string; AValue: PtrInt);
 var
   I: Integer;
   S1, S2: AnsiString;
@@ -8471,7 +8471,7 @@ begin
 end;
 
 { 0x62AA24 }
-procedure TXDelayDestroyListBehaviour.SetPropSingle(const AName: string; AValue: Single);
+procedure TXDelayDestroyListBehaviour.Sub_004CC788(const AName: string; AValue: Single);
 var
   N, V: AnsiString;
   I: Integer;
@@ -8483,7 +8483,7 @@ begin
 end;
 
 { 0x62AAD4 }
-function TXDelayDestroyListBehaviour.GetPropBoolean(const AName: string): Boolean;
+function TXDelayDestroyListBehaviour.Sub_004CC728(const AName: string): Boolean;
 begin
   if SameText(AName, 'CleanOnDestroy') then
   begin
@@ -8494,7 +8494,7 @@ begin
 end;
 
 { 0x62AB10 }
-function TXDelayDestroyListBehaviour.GetPropInteger(const AName: string): PtrInt;
+function TXDelayDestroyListBehaviour.Sub_004CC738(const AName: string): PtrInt;
 var
   S1, S2: AnsiString;
   I: Integer;
@@ -8516,7 +8516,7 @@ begin
 end;
 
 { 0x62AC64 }
-function TXDelayDestroyListBehaviour.GetPropSingle(const AName: string): Single;
+function TXDelayDestroyListBehaviour.Sub_004CC72C(const AName: string): Single;
 var
   A, B: AnsiString;
   N: Integer;
@@ -8528,7 +8528,7 @@ begin
 end;
 
 { 0x62AD1C }
-function TXDelayDestroyListBehaviour.LoadFromStruct(AStruct: TOSWParserStruct): Boolean;
+function TXDelayDestroyListBehaviour.Sub_004CC5FC(AStruct: TOSWParserStruct): Boolean;
 var
   I: Integer;
   List, Node: TOSWParserStruct;
@@ -8620,7 +8620,7 @@ begin
 end;
 
 { 0x62B128 }
-function TXDelayDestroyListBehaviour.SaveToStruct(AStruct: TOSWParserStruct): Boolean;
+function TXDelayDestroyListBehaviour.Sub_004CC670(AStruct: TOSWParserStruct): Boolean;
 var
   L, N: TOSWParserStruct;
   I: Integer;

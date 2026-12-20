@@ -49,7 +49,7 @@ type
     function Sub_0051A9CC(const AName: string; Kind: Byte; Ancestor, Unused: Integer): TDSTypeClass; virtual; { $40 }
     function Sub_0051A3D4(const AName: string; DataType: TDSTypeBase; Address: Pointer): TDSVariable; virtual; { $44 }
     function Sub_0051A444(const AName: string; DataType: TDSTypeBase; Address: Pointer): TDSVariable; virtual; { $48 }
-    procedure Sub_00519418(Item: TDSBaseObject);
+    function Sub_00519418(Item: TDSBaseObject): Integer;                { IndexOf variable }
     function Sub_00519424(Index: Integer): TDSBaseObject;                                       { variable by index }
     function Sub_0051944C: Integer;                                                              { variable count }
     function Sub_00519484(Parser: TDSPasTokenizer; Context: TDSTypeBase; const AName: string): TDSTypeBase; { type }
@@ -139,9 +139,9 @@ begin
 end;
 
 { 0x519418 }
-procedure TDSUnit.Sub_00519418(Item: TDSBaseObject);
+function TDSUnit.Sub_00519418(Item: TDSBaseObject): Integer;
 begin
-  FVariables.Sub_0089DF38(Item);
+  Result := FVariables.Sub_0089DF38(Item);
 end;
 
 { 0x519424 }

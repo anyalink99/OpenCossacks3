@@ -160,6 +160,15 @@ type
     procedure SetShaderTarget(Value: Byte); overload; inline;                  { callers pass the ordinal }
     function GetAppliedShader: TXCustomShader;                                 { 0x85ABF8 }
     function GetCurrentShader: TXCustomShader;                                 { 0x85AC30 }
+    procedure DoApply(var rci: TRenderContextInfo; Sender: TObject); override; { 15: 0x85AE2C }
+    function DoUnApply(var rci: TRenderContextInfo): Boolean; override;        { 16: 0x85AF08 }
+    function IsEqual(Shader: TOSWShader): Boolean; override;                   { 18: 0x85ADC0 }
+    procedure PushUniform; override;                                           { 19: 0x85ADE4 }
+    procedure PopUniform; override;                                            { 20: 0x85AE08 }
+    function Sub_VMT60(const Name: AnsiString): Integer; override;             { 24: 0x85B88C }
+    function Sub_VMT64(const Name: AnsiString): Integer; override;             { 25: 0x85B8AC }
+    function Sub_0085AF74(Index: Integer): TXCustomShader;                     { 0x85AF74 shader by script index }
+    procedure Sub_0085B184(Index: Integer);                                    { 0x85B184 select shader by script index }
     property F30: Boolean read FEnabled;            { TOSWShader.FEnabled, name used by callers }
     property F80: TXShaderType read FShaderLevel;
     property F90: TXCustomShader read FDirectShaderApplied;
@@ -618,6 +627,136 @@ begin
 end;
 
 { 0x85AAE4: native flags 0x901B49 / 0x901B27 / 0x901B6C }
+{ 0x85AE2C (native VMT 0x858348 slot 15) }
+procedure TXLightShader.DoApply(var rci: TRenderContextInfo; Sender: TObject);
+begin
+  // PORT: body missing: 0x85AE2C initialises once (0x85AD44), fills FCondition (+14 colour from 0x8FBD00, +24 the
+  // inverted model-view matrix of rci, +64/+65/+68/+6C/+74), then applies GetCurrentShader through 0x85A160 and stores
+  // it in FDirectShaderApplied (+90), FShaderTarget into +94 and FShaderID into +98. Needs the TXCustomShaderEnv layout.
+end;
+
+{ 0x85AF08: Result is always False. }
+function TXLightShader.DoUnApply(var rci: TRenderContextInfo): Boolean;
+begin
+  if FDirectShaderApplied <> nil then
+    ; // PORT: TODO FDirectShaderApplied.Sub_0085A228 (unapply the custom shader, 36 instructions, not yet translated)
+  FDirectShaderApplied := nil;
+  Result := False;
+end;
+
+{ 0x85ADC0 }
+function TXLightShader.IsEqual(Shader: TOSWShader): Boolean;
+begin
+  Result := (Shader = Self) and (GetCurrentShader = FDirectShaderApplied);
+end;
+
+{ 0x85ADE4: stack of up to 8 shader ids (+9C count, +A0.. items) }
+procedure TXLightShader.PushUniform;
+begin
+  if F9C < 8 then
+  begin
+    Inc(F9C);
+    FUnknownA0[F9C - 1] := FUnknown98;
+  end;
+end;
+
+{ 0x85AE08 }
+procedure TXLightShader.PopUniform;
+begin
+  if F9C > 0 then
+  begin
+    Sub_0085B184(FUnknownA0[F9C - 1]);
+    Dec(F9C);
+  end;
+end;
+
+{ 0x85B88C }
+function TXLightShader.Sub_VMT60(const Name: AnsiString): Integer;
+var
+  S: TXCustomShader;
+begin
+  S := GetAppliedShader;
+  if S <> nil then
+    Result := S.FProgram.Sub_004C0F1C(Name)
+  else
+    Result := -1;
+end;
+
+{ 0x85B8AC }
+function TXLightShader.Sub_VMT64(const Name: AnsiString): Integer;
+var
+  S: TXCustomShader;
+begin
+  S := GetAppliedShader;
+  if S <> nil then
+    Result := S.FProgram.Sub_004C0F3C(Name)
+  else
+    Result := -1;
+end;
+
+{ 0x85AF74: Index >= 0 is a library shader; the negative indices name the built-in shaders. }
+function TXLightShader.Sub_0085AF74(Index: Integer): TXCustomShader;
+begin
+  if Ord(FShaderLevel) = 1 then
+  begin
+    if (Index >= 0) and (Index < FCustomShaderLib20.Sub_0085A864) then
+      Result := FCustomShaderLib20.Sub_0085A834(Index)
+    else if Index = -1 then Result := FDefCustomShader20
+    else if Index = -7 then Result := FNoneCustomShader20
+    else if Index = -3 then Result := FHFCustomShader20
+    else if Index = -4 then Result := FGrassCustomShader20
+    else if Index = -5 then Result := FDecalCustomShader20
+    else if Index = -6 then Result := FDecalCubeMapCustomShader20
+    else Result := nil;
+  end
+  else if Ord(FShaderLevel) = 2 then
+  begin
+    if (Index >= 0) and (Index < FCustomShaderLib30.Sub_0085A864) then
+      Result := FCustomShaderLib30.Sub_0085A834(Index)
+    else if Index = -1 then Result := FDefCustomShader30
+    else if Index = -7 then Result := FNoneCustomShader30
+    else if Index = -3 then Result := FHFCustomShader30
+    else if Index = -4 then Result := FGrassCustomShader30
+    else if Index = -5 then Result := FDecalCustomShader30
+    else if Index = -6 then Result := FDecalCubeMapCustomShader30
+    else Result := nil;
+  end
+  else
+    Result := nil;
+end;
+
+{ 0x85B184 (nested 0x85B054 for the negative indices): fields are written directly, no setter; -2 clears the
+  shader level byte (+80), as in the game. }
+procedure TXLightShader.Sub_0085B184(Index: Integer);
+
+  procedure Builtin;                                                         { 0x85B054 }
+  begin
+    case Index of
+      -1: begin FShaderTarget := TXShaderTarget(1); FShaderID := Index; end;
+      -7: begin FShaderTarget := TXShaderTarget(2); FShaderID := Index; end;
+      -3: begin FShaderTarget := TXShaderTarget(0); FShaderID := Index; end;
+      -4: begin FShaderTarget := TXShaderTarget(3); FShaderID := Index; end;
+      -5: begin FShaderTarget := TXShaderTarget(4); FShaderID := Index; end;
+      -6: begin FShaderTarget := TXShaderTarget(5); FShaderID := Index; end;
+      -2: begin FShaderLevel := TXShaderType(0); FShaderID := Index; end;
+    end;
+  end;
+
+var
+  Lib: TXCustomShaderLibrary;
+begin
+  if Ord(FShaderLevel) = 1 then Lib := FCustomShaderLib20
+  else if Ord(FShaderLevel) = 2 then Lib := FCustomShaderLib30
+  else Exit;
+  if (Index >= 0) and (Lib.Sub_0085A864 > Index) then
+  begin
+    FShaderTarget := TXShaderTarget(6);
+    FShaderID := Index;
+  end
+  else
+    Builtin;
+end;
+
 function TXLightShader.GetGLSLSupport: Boolean;
 begin
   if (not GL_ARB_shader_objects) or (not GL_ARB_fragment_shader) or (not GL_ARB_vertex_shader) then

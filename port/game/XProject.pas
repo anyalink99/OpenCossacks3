@@ -10,7 +10,7 @@ unit XProject;
 
 interface
 
-uses Windows, Classes, SysUtils, Graphics, Controls, Forms, OSWPersistentClasses, OSWVectorTypes, OSWScene,
+uses Windows, Classes, SysUtils, Graphics, Controls, Forms, OSWPersistentClasses, OSWVectorTypes, OSWSerializer, OSWScene,
   OSWCadencer, OSWContext, XStateMachineLibrary, XResource, XViewer, XRenderer, XTerrain, XCursor, XMap, XRace,
   XEnvironment, XSpacePartition, XPlayer, XDateTimeManager, XDecal, XManager, XRecordManager, XGui, XTrigger,
   XAIRegion, XCameraTrack, XCamera, XSound, XWallConstructor, XUserProfile, XMapGenerator, XDecalSet, XGlobalMap;
@@ -353,7 +353,7 @@ var
 
 implementation
 
-uses Math, OC3Random, OSWFileStream, OSWGeometry, OSWUtils, OSWApplicationFileIO, OSWCrossPlatform, OSWSerializer, OSWScreen,
+uses Math, OC3Random, OSWFileStream, OSWGeometry, OSWUtils, OSWApplicationFileIO, OSWCrossPlatform, OSWScreen,
   ValueReader, debug, XHash, XDMScript, XStateMachine, CPUInfo, DSProgram, DDS, XTile, XHeightField, XLightShader,
   OSWSound, XWorld, StrUtils, XGameObject, XMapCover;
 

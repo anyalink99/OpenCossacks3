@@ -520,6 +520,8 @@ type
     destructor Destroy; override;
     function GroupAt(Index: Integer): TXGroup;
     function FindGroup(const AName: String): TXGroup;
+    function Sub_007C00F0(Index: Integer): TXGroup; inline;                     { 0x7C00F0 = GroupAt }
+    function Sub_007C0104(const AName: String): TXGroup; inline;                { 0x7C0104 = FindGroup }
     function AddGroup: TXGroup;
     procedure ExecuteTick(const DT: Double);
     procedure Load(Stream: TStream; ALegacy: Byte);
@@ -3432,6 +3434,9 @@ function TXGroups.GroupAt(Index: Integer): TXGroup;
 begin
   Result := TXGroup(GetItem(Index));
 end;
+
+function TXGroups.Sub_007C00F0(Index: Integer): TXGroup; begin Result := GroupAt(Index); end;
+function TXGroups.Sub_007C0104(const AName: String): TXGroup; begin Result := FindGroup(AName); end;
 
 function TXGroups.FindGroup(const AName: String): TXGroup;
 var I: Integer;

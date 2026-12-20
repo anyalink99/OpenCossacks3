@@ -1,87 +1,107 @@
 [
-    {
-        "unit":  "DSManager",
-        "decl":  "unit DSManager: TDSManager (TDSUnit descendant) with Sub_00534F30(const Code: AnsiString; Options: Cardinal; const Name: AnsiString): TDSProgram",
-        "why":  "base class of TXDMScript"
-    },
-    {
-        "unit":  "DSProgram",
-        "decl":  "unit DSProgram: TDSProgram.Sub_0051D464 (run)",
-        "why":  "script thread"
-    },
-    {
-        "unit":  "DSTypeClass/DSTypeArray",
-        "decl":  "units DSTypeClass (TDSTypeClass), DSTypeArray",
-        "why":  "field types"
-    },
-    {
-        "unit":  "XStateMachine",
-        "decl":  "TXStateMachine.Sub_00863B8C: TXBaseState (add a state)",
-        "why":  "temporary state"
-    },
-    {
-        "unit":  "XPlayer",
-        "decl":  "TXPlayers.Sub_0078F90C(const Name: AnsiString): TObject; Sub_0078F8E4(Index: Integer): TObject",
-        "why":  "handles"
-    },
-    {
-        "unit":  "XGroup",
-        "decl":  "TXGroups (TXPlayer +$30, TCollection): Sub_007C0104(const Name: AnsiString): TObject; Sub_007C00F0(Index: Integer): TObject",
-        "why":  "handles"
-    },
-    {
-        "unit":  "XDateTimeManager",
-        "decl":  "function Sub_00872CE4: TObject",
-        "why":  "date/time manager"
-    },
-    {
-        "unit":  "XProject",
-        "decl":  "TXProject.GetTriggerManager/GetAIRegionManager/GetCameraTrackList/GetGuiBaseControl/GetRenderTree",
-        "why":  "accessors"
-    },
-    {
-        "unit":  "XQuery",
-        "decl":  "TXResults, TXQueries, TXResult, TXQuery classes",
-        "why":  "class checks"
-    },
-    {
-        "unit":  "OSWMaterial",
-        "decl":  "TOSWLibMaterial class (unit to confirm)",
-        "why":  "class check 0x706484"
-    },
-    {
-        "decl":  "procedure Sub_005FB8C8 / Sub_00601140 / Sub_0067E420 / Sub_00686CBC / Sub_00608238 / Sub_006B8EB4 / Sub_006BE510 / Sub_006C5804 / Sub_006C60AC / Sub_006E7CEC / Sub_005F84B8 / Sub_006EB640 (AUnit: TDSUnit) (register the unit\u0027s script functions)",
-        "why":  "TXDMScript.Sub_00706880 (0x706880) calls them in this order",
-        "unit":  "XDScriptCamera/XDScriptEnviroment/XDScriptLan/XDScriptMap/XDScriptMisc/XDScriptSound/XDScriptStateMachine/XDScriptTrigger/XDScriptUser/XDScriptParser/XDScriptEditor/XDScriptDebug"
-    },
-    {
-        "decl":  "parser routines 0x534F30..0x53A2E4 (stubs until dsCompiler exists)",
-        "why":  "scripts compile only when they are ported",
-        "unit":  "DSManager"
-    },
-    {
-        "decl":  "function Sub_007620C4(Obj: TObject): AnsiString; procedure Sub_007620EC(Obj: TObject; const S: AnsiString) (methods 0x7620C4/0x7620EC of the FOW object at TXRenderTree +$118 -\u003e +$C8; plain wrappers or the class)",
-        "why":  "0x709000 saves/restores the FOW state around a script compile",
-        "unit":  "XFOWRender"
-    },
-    {
-        "decl":  "procedure Sub_00768E58(Obj: TObject) (method 0x768E58 of the object at TXAIRegionManager +$34)",
-        "why":  "0x709000",
-        "unit":  "XAIRegion"
-    },
-    {
-        "decl":  "TXPlayers.Sub_00790E90, Sub_00790EF0, Sub_00790EC0 (exist)",
-        "why":  "0x709000",
-        "unit":  "XPlayer"
-    },
-    {
-        "decl":  "function Sub_00703C74: AnsiString; procedure Sub_00703C90(const S: AnsiString)",
-        "why":  "0x709000 saves/restores the Steam script state",
-        "unit":  "XDScriptSteamAPP"
-    },
-    {
-        "decl":  "function TDSUnit.Sub_00519418(Item: TDSBaseObject): Integer (returns FVariables.IndexOf; declared as a procedure now)",
-        "why":  "0x709000 tests = -1",
-        "unit":  "dsUnit"
-    }
+ {
+  "unit": "DSManager",
+  "decl": "unit DSManager: TDSManager (TDSUnit descendant) with Sub_00534F30(const Code: AnsiString; Options: Cardinal; const Name: AnsiString): TDSProgram",
+  "why": "base class of TXDMScript"
+ },
+ {
+  "unit": "DSProgram",
+  "decl": "unit DSProgram: TDSProgram.Sub_0051D464 (run)",
+  "why": "script thread"
+ },
+ {
+  "unit": "DSTypeClass/DSTypeArray",
+  "decl": "units DSTypeClass (TDSTypeClass), DSTypeArray",
+  "why": "field types"
+ },
+ {
+  "unit": "XStateMachine",
+  "decl": "TXStateMachine.Sub_00863B8C: TXBaseState (add a state)",
+  "why": "temporary state"
+ },
+ {
+  "unit": "XPlayer",
+  "decl": "TXPlayers.Sub_0078F90C(const Name: AnsiString): TObject; Sub_0078F8E4(Index: Integer): TObject",
+  "why": "handles"
+ },
+ {
+  "unit": "XGroup",
+  "decl": "TXGroups (TXPlayer +$30, TCollection): Sub_007C0104(const Name: AnsiString): TObject; Sub_007C00F0(Index: Integer): TObject",
+  "why": "handles"
+ },
+ {
+  "unit": "XDateTimeManager",
+  "decl": "function Sub_00872CE4: TObject",
+  "why": "date/time manager"
+ },
+ {
+  "unit": "XProject",
+  "decl": "TXProject.GetTriggerManager/GetAIRegionManager/GetCameraTrackList/GetGuiBaseControl/GetRenderTree",
+  "why": "accessors"
+ },
+ {
+  "unit": "XQuery",
+  "decl": "TXResults, TXQueries, TXResult, TXQuery classes",
+  "why": "class checks"
+ },
+ {
+  "unit": "OSWMaterial",
+  "decl": "TOSWLibMaterial class (unit to confirm)",
+  "why": "class check 0x706484"
+ },
+ {
+  "decl": "procedure Sub_005FB8C8 / Sub_00601140 / Sub_0067E420 / Sub_00686CBC / Sub_00608238 / Sub_006B8EB4 / Sub_006BE510 / Sub_006C5804 / Sub_006C60AC / Sub_006E7CEC / Sub_005F84B8 / Sub_006EB640 (AUnit: TDSUnit) (register the unit's script functions)",
+  "why": "TXDMScript.Sub_00706880 (0x706880) calls them in this order",
+  "unit": "XDScriptCamera/XDScriptEnviroment/XDScriptLan/XDScriptMap/XDScriptMisc/XDScriptSound/XDScriptStateMachine/XDScriptTrigger/XDScriptUser/XDScriptParser/XDScriptEditor/XDScriptDebug"
+ },
+ {
+  "decl": "parser routines 0x534F30..0x53A2E4 (stubs until dsCompiler exists)",
+  "why": "scripts compile only when they are ported",
+  "unit": "DSManager"
+ },
+ {
+  "decl": "function Sub_007620C4(Obj: TObject): AnsiString; procedure Sub_007620EC(Obj: TObject; const S: AnsiString) (methods 0x7620C4/0x7620EC of the FOW object at TXRenderTree +$118 -> +$C8; plain wrappers or the class)",
+  "why": "0x709000 saves/restores the FOW state around a script compile",
+  "unit": "XFOWRender"
+ },
+ {
+  "decl": "procedure Sub_00768E58(Obj: TObject) (method 0x768E58 of the object at TXAIRegionManager +$34)",
+  "why": "0x709000",
+  "unit": "XAIRegion"
+ },
+ {
+  "decl": "TXPlayers.Sub_00790E90, Sub_00790EF0, Sub_00790EC0 (exist)",
+  "why": "0x709000",
+  "unit": "XPlayer"
+ },
+ {
+  "decl": "function Sub_00703C74: AnsiString; procedure Sub_00703C90(const S: AnsiString)",
+  "why": "0x709000 saves/restores the Steam script state",
+  "unit": "XDScriptSteamAPP"
+ },
+ {
+  "decl": "function TDSUnit.Sub_00519418(Item: TDSBaseObject): Integer (returns FVariables.IndexOf; declared as a procedure now)",
+  "why": "0x709000 tests = -1",
+  "unit": "dsUnit"
+ },
+ {
+  "unit": "XQueryMachine",
+  "decl": "TXQueryMachine = class(TOSWUpdateAbleComponent) with Create(AOwner) and the field at +50 (set from TXResource +13C); TXQuery, TXResult classes",
+  "why": "TXDMScript.F7C / Sub_00705E48 and the AsClass checks; the +50/+13C write is still raw offsets (wrong in FPC layout)"
+ },
+ {
+  "unit": "XGui",
+  "decl": "TXBaseControl public FLayer2B0/FLayer2B4/FLayer2B8",
+  "why": "TXDMScript layer getters use raw offsets +2B0/+2B4/+2B8 (wrong in FPC layout); replace once XGui exists"
+ },
+ {
+  "unit": "XAIRegion",
+  "decl": "TXAIRegionManager field +34 and Sub_00768E58",
+  "why": "TXDMScript reload uses FObj(+34) raw offset"
+ },
+ {
+  "unit": "XDScriptCamera/Enviroment/Lan/Map/Sound/StateMachine/Trigger/User/Parser/Editor, XDScriptDebug",
+  "decl": "the registration routine called as <Unit>.Sub_<VA>(Self) (0x5FB8C8, 0x601140, 0x67E420, 0x686CBC, 0x6B8EB4, 0x6BE510, 0x6C5804, 0x6C60AC, 0x6E7CEC, 0x5F84B8, 0x6EB640); if a unit names it RegisterUnit, change the call in XDMScript like XDScriptProject",
+  "why": "unported units block XDMScript"
+ }
 ]

@@ -228,7 +228,7 @@ begin
       if osIgnoreDepthBuffer in T.StretchBrush.ObjectStyle then
         rci.GLStates.Sub_0088F0F0(Byte(5));
     end;
-    if T.SelectionBrush.Visible and not T.SelectionBrush.FD8 then
+    if T.SelectionBrush.Visible { PORT: RESTORE when XSelectionBrush is ported: and not TXSelectionBrush(T.SelectionBrush).FD8 } then
       T.SelectionBrush.Sub_004CBD38(rci);
   end;
 end;
@@ -263,10 +263,10 @@ begin
     L.Terrain.FCC.FBOHandle.Sub_004C0710;
     L.Terrain.FCC.Sub_008137A4;
     if not L.Terrain.FCC.Sub_0081366C or ((Ord(Sub_004B004C) = 2) and (Sub_004B016C <= $D4)) then
-      TXMiniMap(L.MiniMap).Sub_00771E0C(L.Terrain.FCC.Material.Texture, L.Scene.CurrentBuffer, 0, 0, 0)
+      TXMiniMap(L.MiniMap).Sub_00771E0C(L.Terrain.FCC.Material.Texture, L.Scene.CurrentBuffer, nil, False, False)
     else
       TXMiniMap(L.MiniMap).Sub_0077275C(L.Terrain.FCC.Material.Texture, L.Terrain.FCC.FBOHandle,
-        L.Scene.CurrentBuffer, 0, 0, 0);
+        L.Scene.CurrentBuffer, nil, False, False);
   except
   end;
   try
@@ -274,7 +274,7 @@ begin
   except
   end;
   L.Terrain.FCC.CacheDirty := False;
-  TXMiniMap(L.MiniMap).F190 := False;
+  TXMiniMap(L.MiniMap).FChanged := False;                                     { +190 }
 end;
 
 { 0x778268 }

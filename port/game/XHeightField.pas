@@ -280,6 +280,10 @@ type
     property CoverManager: TXCoverManager read FCoverManager write FCoverManager;
     property ViewQuad: TFrustumQuad read FViewQuad write FViewQuad;
     property ViewQuad2: TFrustumQuad read FViewQuad2 write FViewQuad2;
+    property LowDetail: Boolean read FLowDetail write FLowDetail;             { 168 }
+    property CacheDirty: Boolean read FCacheDirty write FCacheDirty;          { 169 }
+    property Material: TOSWMaterial read FMaterial;                           { 16C }
+    property FBOHandle: TOSWFBOHandle read FFBOHandle;                        { 170 }
   end;
 
 implementation

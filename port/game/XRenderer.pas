@@ -169,7 +169,7 @@ procedure Sub_005DBDC0(RenderTree: TObject);
 implementation
 
 uses
-  OSWSerializer;
+  OSWSerializer, XMiniMap;
 
 { HDR type names (native constant table at 0x8F5E88, reached through slot 0x8FBE30). }
 const
@@ -282,7 +282,7 @@ procedure TXRenderTree.SetShadowEnable(Value: Boolean);
 begin
   FShadowEnable := Value;
   if not Value then
-    FShadowMap.FEnabled := False;                 { +A0 }
+    FShadowMap.Shadowed := False;                 { +A0 FEnabled (the property writes the field) }
 end;
 
 { 0x5DAB28 (1771 bytes) }
@@ -295,7 +295,7 @@ end;
 procedure TXRenderTree.Sub_005DB24C;
 begin
   FCameraList.Destroy;
-  FMiniMap.Sub_00773FB0(0);
+  TXMiniMap(FMiniMap).Sub_00773FB0(nil);
   Sub_004C9A64;
 end;
 
@@ -327,7 +327,7 @@ begin
   FSelectionBrush.SetVisible(False);
   FGuiBaseControl.Sub_004C9A64;
   FProgressBar.Sub_004C9A64;
-  FSoundVolumes.Sub_00834890;
+  FSoundVolumes.Sub_004C9A64;                   { 0x834890 = virtual slot 30 (DeleteChildren) of Self }
 end;
 
 procedure Sub_005DBDC0(RenderTree: TObject);
