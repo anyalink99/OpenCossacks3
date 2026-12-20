@@ -1,0 +1,7 @@
+[
+ {"unit": "OSWVectorFileObjects", "decl": "function TVectorFile.Sub_005091FC: TOSWBaseMesh (Owner, 0x5091FC)", "why": "OSWFile3DS.LoadFromStream 0x54F3BA / material exception handler 0x54F199 (same as OSWFileOSM/MD2 needs)"},
+ {"unit": "OSWVectorFileObjects", "decl": "TMeshObject: constructor CreateOwned(AOwner: TMeshObjectList) (0x4F8E8C); FTexCoords: TAffineVectorList {34}; FFaceGroups {40}; FMode: TMeshObjectMode {44}", "why": "OSWFile3DS.LoadFromStream"},
+ {"unit": "OSWVectorFileObjects", "decl": "TFGVertexIndexList: constructor CreateOwned(AOwner: TFaceGroups) (0x5060A0); procedure Sub_00506798(Index: Integer) (Add)", "why": "OSWFile3DS.LoadFromStream face groups"},
+ {"unit": "OSWVectorFileObjects", "decl": "var vGLVectorFileObjectsAllocateMaterials: Boolean = True (byte 0x8F5C68, initial 1)", "why": "OSWFile3DS.LoadFromStream 0x54F872 (data slot 0x8FBEE8)"},
+ {"unit": "OSWVectorFileObjects", "decl": "procedure Sub_004F70B4(const AExtension, ADescription: String; AClass: TVectorFileClass) (RegisterVectorFileFormat)", "why": "OSWFile3DS initialization 0x54FA58 ('3ds', 'prj')"}
+]

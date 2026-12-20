@@ -109,6 +109,7 @@ type
     FEndDecalInfo: TXDecalInfo;                  { 30 }
     constructor Create;                                              { 0x8069A8 }
     procedure Sub_00806A38(Node: TOSWParserStruct);                  { load }
+    property FField04: String read FName write FName;                { s10c: alias used by XMapGenerator }
   end;
 
   TXDecalSetList = class(TPersistentObjectList)

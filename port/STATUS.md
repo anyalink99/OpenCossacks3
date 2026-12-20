@@ -30,3 +30,14 @@
 2. Replace the remaining stubs, starting with simulation, saves, replays and the network.
 3. Stage 6 of `ROADMAP.md`: differential tests against the original for pure routines, file round trips and
    simulation hashes.
+
+## Porting stage complete (second session)
+
+- Game units in `port/game`: 288 of 291 in the inventory (the program itself and units in `port/compat`
+  account for the rest); not yet ported: OSWFileLWO and the unit it builds on (`filelwo`, ~110 routines,
+  missing from the inventory).
+- Routines ported (per-unit status files): about 16,600 of 19,290.
+- Compiling on their own: 77 units; compiling against stubs of units in progress: 180.
+- With stubs for the units still in progress, the whole program compiles and links.
+- Next stage: integration of the real win32 build (first blocker OSWFileOSM), remaining `PORT: TODO`
+  bodies, the `filelwo` unit, then tests (`port/tests`, see ROADMAP).

@@ -1,0 +1,8 @@
+[
+ {"unit": "OSWVectorFileObjects", "decl": "function TVectorFile.Sub_005091FC: TOSWBaseMesh; (Owner, 0x5091FC)", "why": "OSWFileObj LoadFromStream/SaveToStream (same API as OSWFileOSM)"},
+ {"unit": "OSWVectorFileObjects", "decl": "TVectorFileClass = class of TVectorFile; procedure Sub_004F70B4(const AExtension, ADescription: String; AClass: TVectorFileClass); (RegisterVectorFileFormat)", "why": "OSWFileObj initialization 0x55B430"},
+ {"unit": "OSWVectorFileObjects", "decl": "TMeshObject: constructor CreateOwned(AOwner: TMeshObjectList) (0x4F8E8C); FTexCoords: TAffineVectorList (+34); FMode: TMeshObjectMode (+44)", "why": "OSWFileObj LoadFromStream 0x55A0EC, BuildList 0x559004"},
+ {"unit": "OSWVectorFileObjects", "decl": "TFaceGroup: constructor CreateOwned(AOwner: TFaceGroups); virtual; (slot $40, 0x5060A0) procedure Sub_0050798C(var mrci: TRenderContextInfo); virtual; (slot $44 BuildList) procedure Sub_00507B94(AList: TAffineVectorList; ATexCoords: TAffineVectorList = nil; ANormals: TAffineVectorList = nil); virtual; (slot $48 AddToTriangles)", "why": "TOBJFGVertexNormalTexIndexList overrides slots $40..$4C (VMT 0x558B8C)"},
+ {"unit": "OSWVectorFileObjects", "decl": "TFaceGroups: FOwner: TMeshObject (+1C); procedure Sub_00509174; (SortByMaterial)", "why": "OSWFileObj BuildList/AddToTriangles (Owner.Owner), LoadFromStream"},
+ {"unit": "OSWVectorFileObjects", "decl": "procedure TFGVertexNormalTexIndexList.Sub_00507BE8(VertexIdx, NormalIdx, TexCoordIdx: Integer); (Add)", "why": "OSWFileObj 0x558D28"}
+]

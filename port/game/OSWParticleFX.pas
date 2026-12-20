@@ -423,6 +423,7 @@ type
     FShareLibMaterial: TOSWLibMaterial;          { FC }
     FSpritesPerTexture: TSpritesPerTexture;      { 100 }
     FColorMode: TSpriteColorMode;                { 101 }
+  public { s9d: called by XDScriptBehaviour }
     procedure SetAspectRatio(const Val: Single);
     function StoreAspectRatio: Boolean;
     procedure SetRotation(const Val: Single);

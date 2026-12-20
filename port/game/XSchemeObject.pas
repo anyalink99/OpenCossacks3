@@ -33,6 +33,8 @@ type
     FList: TPersistentObjectList;                { 38 }
     constructor Create; override;                { 0x5DFB0C }
     destructor Destroy; override;                { 0x5DFB74 }
+    property FField28: TAffineVector read FDirection write FDirection;   { s10c: alias used by XMapGenerator }
+    property FField38: TPersistentObjectList read FList write FList;     { s10c: alias used by XMapGenerator }
   end;
 
   TXSchemeTowerList = class(TPersistentObjectList)

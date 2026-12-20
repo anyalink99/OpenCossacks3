@@ -21,6 +21,7 @@ type
     constructor Create; virtual;                                  { slot 0, 0x57767C }
     procedure Sub_005776C0(Node: TOSWParserStruct); virtual;      { slot 1, load }
     procedure Sub_00577754(Node: TOSWParserStruct); virtual;      { slot 2, save }
+    property FField0C: Single read FFrequency write FFrequency;   { s10c: alias used by XMapGenerator }
     property Pattern: AnsiString read FPattern write FPattern;
     property Frequency: Single read FFrequency write FFrequency;
   end;

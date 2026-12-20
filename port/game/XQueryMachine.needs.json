@@ -1,0 +1,4 @@
+[
+ {"unit": "XDMScript", "decl": "TXDMScript.Sub_00705E48: set F7C.F50 (TXLocaleTableList) by name instead of PPointer(PByte(F7C) + $50)^", "why": "TXQueryMachine derives from TComponent, whose FPC layout differs from Delphi 7: +$50 is not F50 in the port"},
+ {"unit": "XDScriptQueryMachine", "decl": "script handles: convert Integer handles to TXQueries/TXQuery/TXResults/TXResult (and back with Integer(PtrInt(...))) around the XQueryMachine calls", "why": "XQueryMachine methods take/return the objects (TXQuery, TXResult ...) like the game; Sub_005E2AE0(const Proc: AnsiString; Sender: TObject; Kind: Byte), Sub_005E2470/Sub_005E16F4(const Proc: AnsiString; Kind: Byte), Sub_005E3620/3694/3978/39EC/3A24/3640/3998: TXQuery; event kind names: XQueryMachine.G008F792C; machine fields F30 (state machine), F34 (TXExecutedEvent: F4 sender, F8 kind), F40..F9C public"}
+]

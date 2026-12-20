@@ -1,0 +1,12 @@
+[
+ {
+  "unit": "XSchemeObject",
+  "decl": "TXSchemeTower.FField20: TXMainWallBlockItem; FField24: TXBlockVariationItem (now Integer); TXSchemeDonjon.FField04: TXPatternFreqs; FField08, FField0C: Single (now Integer)",
+  "why": "XCastleGenerator 0x72B7D8/0x72C250 store objects/Singles there (written through SetTowerBlocks/SetDonjonPos casts until retyped); XMapGenerator reads them typed"
+ },
+ {
+  "unit": "XProject",
+  "decl": "FMapGen: TXMapGenerator with public FSeed: Int64 at TXMapGenerator+18",
+  "why": "castle random 0x72D2B8 advances TXProject.FMapGen.FSeed (cast TXMapGenerator(FMapGen))"
+ }
+]
