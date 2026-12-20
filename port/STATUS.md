@@ -41,3 +41,14 @@
 - With stubs for the units still in progress, the whole program compiles and links.
 - Next stage: integration of the real win32 build (first blocker OSWFileOSM), remaining `PORT: TODO`
   bodies, the `filelwo` unit, then tests (`port/tests`, see ROADMAP).
+
+## First complete build
+
+- `tools/port/build.py --program Cossacks.lpr --target win32` compiles and links the whole program without stubs
+  (`Cossacks.exe`, i386-win32).
+- About 22 notes for missing behaviour are left in 7 units: XDScriptProject 9, XSpacePartition 5, XHeightField 3,
+  XStretchBrush 2, XWorld 1, XCamera 1; the OSWGeometry note is the deliberate 3DNow! one.
+- First start in the game folder: an access violation right at startup ("Access violation. Press OK to ignore and
+  risk data corruption"), before anything is shown.
+- Next: build with line info and a stack trace on exceptions (`-gl`, exception backtrace) to locate the crash, then
+  fix startup order by order of the original (unit initialization, WinMain); finish the remaining notes.
