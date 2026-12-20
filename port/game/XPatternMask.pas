@@ -4,7 +4,7 @@ unit XPatternMask;
 { PARTIAL port (r19): the pattern mask (grid of bytes over the map, flood fill) from this repository's decomp/
   recovery, field offsets checked against the game binary (VMT 0x764BC4, instance size $E0, parent
   TOSWBaseSceneObject; overrides slot 11 Create 0x764CC0 and slot 38 DoRender 0x7650F0).
-  DoRender (0x7650F0, 2553 bytes) is a `PORT: TODO` stub. }
+  DoRender 0x7650F0 from the disassembly. }
 
 interface
 
@@ -26,7 +26,7 @@ type
     FieldA8: TXPatternMaskData;       { A8 [row][column] }
     FieldAC: TAffineVector;           { AC first corner }
     FieldB8: TAffineVector;           { B8 second corner }
-    FieldC4: LongInt;                 { C4 }
+    FTerrain: TObject;                { C4 TXTerrain (set by XRenderer 0x5DAB28) }
     FieldC8: Single;                  { C8 = 0.01 }
     FieldCC: Single;                  { CC = 0.3 }
     FieldD0: Single;                  { D0 = 0 }
@@ -53,7 +53,7 @@ procedure Sub_00764E04(Mask: TXPatternMask; Row, Col: Integer; Value: Boolean); 
 implementation
 
 uses
-  OSWMisc, XViewFrustum;
+  Math, OSWMisc, XViewFrustum, OSWOpenGL, OSWState, XMath, XTerrain, XTerrainData;
 
 constructor TXPatternMask.Create(AOwner: TComponent);
 begin
@@ -76,9 +76,149 @@ begin
   inherited Destroy;
 end;
 
+{ 0x7650F0: the set cells inside the view frustum (additive triangle strips over the terrain) and the frame of the
+  mask area (magenta line strips) }
 procedure TXPatternMask.Sub_004CBF58(var rci: TRenderContextInfo; ARenderSelf, ARenderChildren: Boolean);
+var
+  MatP, MatM: TMatrix;                          { -80 projection, -C0 modelview }
+  Q, Box: TXQuadrangle;                         { -F0, -150 }
+  MinX, MaxX, MinZ, MaxZ: Single;               { -C, -10, -14, -18 }
+  R1, R2: TXPatternPoint;                       { -20, -28 }
+  NX, NZ: Integer;                              { -2C, -30 }
+  SBlendSrc, SBlendDst: TBlendFunction;
+  SCull, SLighting, STexture, SBlend: Boolean;
+  Col: TVector;                                 { -184 }
+  V, Lo, Hi: TAffineVector;                     { -15C, -168, -174 }
+  I, J: Integer;
+  St: TOSWStateCache;
+  TD: TXTerrainData;
 begin
-  // PORT: TODO 0x7650F0 (2553 bytes): draws the mask cells inside the view frustum
+  if FVisible and (FTerrain <> nil) and (FieldA0 > 0) and (FieldA4 > 0) then
+  begin
+    glGetFloatv(GL_PROJECTION_MATRIX, @MatP);
+    glGetFloatv(GL_MODELVIEW_MATRIX, @MatM);
+    TXViewFrustum(FieldDC).Sub_0082AC38(MatP, MatM);
+    TXViewFrustum(FieldDC).Sub_0082B4D0(Q);
+    Box := Q;
+    MinX := Math.Min(Math.Min(Math.Min(Box[0][0], Box[1][0]), Box[2][0]), Box[3][0]);
+    MaxX := Math.Max(Math.Max(Math.Max(Box[0][0], Box[1][0]), Box[2][0]), Box[3][0]);
+    MinZ := Math.Min(Math.Min(Math.Min(Box[0][2], Box[1][2]), Box[2][2]), Box[3][2]);
+    MaxZ := Math.Max(Math.Max(Math.Max(Box[0][2], Box[1][2]), Box[2][2]), Box[3][2]);
+    Sub_00765B30(R1, MinX, MinZ);
+    Dec(R1.X);
+    Dec(R1.Y);
+    Sub_00765B30(R2, MaxX, MaxZ);
+    Inc(R2.X);
+    Inc(R2.Y);
+    if R1.X < 0 then R1.X := 0;
+    if R1.X >= FieldA0 then R1.X := FieldA0 - 1;
+    if R1.Y < 0 then R1.Y := 0;
+    if R1.Y >= FieldA4 then R1.Y := FieldA4 - 1;
+    if R2.X < 0 then R2.X := 0;
+    if R2.X >= FieldA0 then R2.X := FieldA0 - 1;
+    if R2.Y < 0 then R2.Y := 0;
+    if R2.Y >= FieldA4 then R2.Y := FieldA4 - 1;
+    St := rci.GLStates;
+    SCull := stCullFace in St.States;
+    SLighting := stLighting in St.States;
+    STexture := stTexture2D in St.States;
+    SBlendSrc := St.BlendSrcAlpha;                      { bytes 0x131 / 0x133 }
+    SBlendDst := St.BlendDstAlpha;
+    SBlend := stBlend in St.States;
+    glGetFloatv(GL_CURRENT_COLOR, @Col);
+    St.Sub_0088EFE8(stCullFace);
+    St.Sub_0088EFE8(stLighting);
+    St.Sub_0088EFE8(stTexture2D);
+    St.Sub_0088FB78(bfOne, bfOne);
+    St.Sub_0088EF90(stBlend);
+    glColor4f(FieldCC, FieldD0, FieldD4, FieldD8);
+    TD := TXTerrain(FTerrain).FC8;
+    for I := R1.X to R2.X do
+      for J := R1.Y to R2.Y do
+        if FieldA8[J][I] <> 0 then
+        begin
+          glBegin(GL_TRIANGLE_STRIP);
+          Sub_00765B74(J, I, V);
+          V[1] := TD.Sub_0082EDCC(I, FieldA4 - J);
+          glVertex3f(V[0], V[1] + FieldC8, V[2]);
+          Sub_00765B74(J + 1, I, V);
+          V[1] := TD.Sub_0082EDCC(I, FieldA4 - J - 1);
+          glVertex3f(V[0], V[1] + FieldC8, V[2]);
+          Sub_00765B74(J, I + 1, V);
+          V[1] := TD.Sub_0082EDCC(I + 1, FieldA4 - J);
+          glVertex3f(V[0], V[1] + FieldC8, V[2]);
+          Sub_00765B74(J + 1, I + 1, V);
+          V[1] := TD.Sub_0082EDCC(I + 1, FieldA4 - J - 1);
+          glVertex3f(V[0], V[1] + FieldC8, V[2]);
+          glEnd;
+        end;
+    Lo := FieldAC;
+    Lo[2] := -Lo[2];
+    Hi := FieldB8;
+    Hi[2] := -Hi[2];
+    if Lo[0] > Hi[0] then
+    begin
+      Lo[0] := Lo[0] + Hi[0];
+      Hi[0] := Lo[0] - Hi[0];
+      Lo[0] := Lo[0] - Hi[0];
+    end;
+    if Lo[2] > Hi[2] then
+    begin
+      Lo[2] := Lo[2] + Hi[2];
+      Hi[2] := Lo[2] - Hi[2];
+      Lo[2] := Lo[2] - Hi[2];
+    end;
+    Lo[0] := Sub_004A6AA0(Lo[0]);
+    Hi[0] := Sub_004A6AA0(Hi[0]) + 1;
+    Lo[2] := Sub_004A6AA0(Lo[2]);
+    Hi[2] := Sub_004A6AA0(Hi[2]) + 1;
+    NX := Sub_004A6A5C(Hi[0] - Lo[0]) + 1;
+    NZ := Sub_004A6A5C(Hi[2] - Lo[2]) + 1;
+    glColor4f(1, 0, 1, 1);
+    glBegin(GL_LINE_STRIP);
+    for J := 0 to NX - 1 do
+    begin
+      V[0] := J + Lo[0];
+      V[2] := Lo[2];
+      V[1] := TD.Sub_0082EDCC(Sub_004A6A5C(TD.FWidth / 2 + V[0]), Sub_004A6A5C(-V[2] + TD.FHeight / 2));
+      glVertex3f(V[0], V[1], V[2]);
+    end;
+    glEnd;
+    glBegin(GL_LINE_STRIP);
+    for J := 0 to NX - 1 do
+    begin
+      V[0] := J + Lo[0];
+      V[2] := Hi[2];
+      V[1] := TD.Sub_0082EDCC(Sub_004A6A5C(TD.FWidth / 2 + V[0]), Sub_004A6A5C(-V[2] + TD.FHeight / 2));
+      glVertex3f(V[0], V[1], V[2]);
+    end;
+    glEnd;
+    glBegin(GL_LINE_STRIP);
+    for I := 0 to NZ - 1 do
+    begin
+      V[0] := Lo[0];
+      V[2] := I + Lo[2];
+      V[1] := TD.Sub_0082EDCC(Sub_004A6A5C(TD.FWidth / 2 + V[0]), Sub_004A6A5C(-V[2] + TD.FHeight / 2));
+      glVertex3f(V[0], V[1], V[2]);
+    end;
+    glEnd;
+    glBegin(GL_LINE_STRIP);
+    for I := 0 to NZ - 1 do
+    begin
+      V[0] := Hi[0];
+      V[2] := I + Lo[2];
+      V[1] := TD.Sub_0082EDCC(Sub_004A6A5C(TD.FWidth / 2 + V[0]), Sub_004A6A5C(-V[2] + TD.FHeight / 2));
+      glVertex3f(V[0], V[1], V[2]);
+    end;
+    glEnd;
+    glColor4fv(@Col);
+    St.Sub_0088F0E0(stBlend, SBlend);
+    St.Sub_0088FB78(SBlendSrc, SBlendDst);
+    St.Sub_0088F0E0(stTexture2D, STexture);
+    St.Sub_0088F0E0(stLighting, SLighting);
+    St.Sub_0088F0E0(stCullFace, SCull);
+    inherited Sub_004CBF58(rci, ARenderSelf, ARenderChildren);
+  end;
 end;
 
 procedure TXPatternMask.Sub_00764D9C;

@@ -167,7 +167,7 @@ type
   end;
 
   TXDecalManager = class(TObject)
-  private
+  public { f5: private in the native class; set up by XMap }
     FDecals: TPersistentObjectList;               { 04 }
     Collection: TXDecalCollection;                { 08 }
     Scene: TOSWBaseSceneObject;                   { 0C }

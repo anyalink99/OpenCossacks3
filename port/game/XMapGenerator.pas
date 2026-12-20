@@ -2546,7 +2546,7 @@ begin
           Obj.Sub_004A9C10(VA);
           Obj.Sub_004A9C10(VB);
           DM := TXDecalSetManager(GetDecalSetManager);
-          DM.Sub_00808580(FCastleGenerator.FField94.FField04, Obj, 0, 0, 0, 0);
+          DM.Sub_00808580(FCastleGenerator.FField94.FField04, Obj, nil, nil, False, False);
           for J := 0 to TXDecalSetManager(GetDecalSetManager).FDecalList.FCount - 1 do
           begin
             if (List.Sub_007E60FC(I).F68 = 0) or (List.Sub_007E60FC(I).F6C = 0) then

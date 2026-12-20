@@ -7,7 +7,7 @@ unit XArrowBrush;
   repository's decomp/ recovery; field order follows the class witness of this unit, offsets of the 32-bit game in
   braces. Overrides (VMT diff against 0x4C659C): slot 2C Create, slot 48 Sub_004C99EC (Blended) -> True,
   slot 90 Sub_004C9A0C (BuildList) -> 0x59A32C, destructor.
-  PARTIAL: the arrow geometry renderer 0x59A32C (3565 bytes) is `PORT: TODO` (nothing is drawn yet). }
+  The arrow renderer 0x59A32C is ported from the disassembly. }
 
 interface
 
@@ -62,6 +62,9 @@ type
   end;
 
 implementation
+
+uses
+  OSWOpenGL, OSWXOpenGL, OSWState;
 
 const
   { 0x59A2C0: object style [osDirectDraw, osIgnoreDepthBuffer, ordinal 3] (byte $0D) }
@@ -119,10 +122,168 @@ begin
   Result := True;
 end;
 
+{ 0x59A32C: the outline (procedural or without material) or the textured arrow body (4 x 4 strips per material pass) }
 procedure TXArrowBrush.Sub_004C9A0C(var rci: TRenderContextInfo);
+var
+  M: TXGetLineNodeEvent;
+  Dir, Up: TAffineVector;                       { 4C, 58 }
+  V10, V1C, V28, V34, V40: TAffineVector;
+  Q0, Q1, Q2, Q3, Q4, Q5, Q6, Q7, Q8, Q9: TAffineVector; { 64, 70, 7C, 88, 94, A0, AC, B8, C4, D0 }
+  VDC, VE8: TAffineVector;
+  C: TVector;                                   { F4 }
+  I, J: Integer;
+  Mat: TOSWMaterial;
+  St: TOSWStateCache;
 begin
-  { PORT: TODO 0x59A32C (3565 bytes): builds and draws the arrow (base/middle/top thickness, offsets, heights
-    through FOnGetHeight, material FMaterial, opacity) and the outline. }
+  if rci.ignoreMaterials then Exit;
+  if Assigned(FOnGetHeight) then
+    M := FOnGetHeight
+  else
+    M := Sub_0059B130;
+  Dir := Sub_004A2504(FEndPoint.Sub_00890D28, FStartPoint.Sub_00890D28);
+  FField0240 := FStartPoint.Sub_00890D28;
+  FField0238 := FEndPoint.Sub_00890D28;
+  if Sub_004A31FC(Dir) > 1E-5 then
+    Dir := Sub_004A3308(Dir)
+  else
+  begin
+    Dir := Sub_004A3308(Sub_004A2504(FField0763.Sub_00890D28, FField0757.Sub_00890D28));
+    FField0240 := FField0757.Sub_00890D28;
+    FField0238 := FField0763.Sub_00890D28;
+    if Sub_004A31FC(Dir) < 1E-5 then
+    begin
+      Sub_004A2188(Dir, 0, 0, 1);
+      Sub_004A2188(FField0238, 0, 0, 1);
+      Sub_004A2188(FField0240, 0, 0, 0);
+    end;
+  end;
+  Dir[1] := 0;
+  Up := Dir;
+  Up := Sub_004A3C30(Up, -Pi / 2);
+  Sub_004A328C(Dir);
+  Sub_004A328C(Up);
+  if FProcedural or (FMaterial = nil) then
+  begin
+    V10 := Sub_004A368C(Dir, FArrowOffsetTop);
+    V1C := Sub_004A368C(Dir, FArrowOffsetBase);
+    V28 := Sub_004A368C(Up, FArrowThickTop);
+    V34 := Sub_004A368C(Up, FArrowThickBase);
+    V40 := Sub_004A368C(Up, FArrowThickMiddle);
+    Up := Sub_004A368C(Up, FArrowWidth);
+    Dir := Sub_004A368C(Dir, FArrowHeight);
+    Q0 := Sub_004A2338(FStartPoint.Sub_00890D28, V34);
+    Q2 := Sub_004A2338(FEndPoint.Sub_00890D28, V28);
+    Q3 := Sub_004A2338(FEndPoint.Sub_00890D28, Up);
+    Q3 := Sub_004A2504(Q3, V10);
+    Q4 := Sub_004A2338(FEndPoint.Sub_00890D28, Dir);
+    Q5 := Sub_004A2504(FEndPoint.Sub_00890D28, Up);
+    Q5 := Sub_004A2504(Q5, V10);
+    Q6 := Sub_004A2504(FEndPoint.Sub_00890D28, V28);
+    Q8 := Sub_004A2504(FStartPoint.Sub_00890D28, V34);
+    Q9 := Sub_004A2338(FStartPoint.Sub_00890D28, V1C);
+    Q1 := Sub_004A2C00(FStartPoint.Sub_00890D28, FEndPoint.Sub_00890D28, 0.5);
+    Q7 := Q1;
+    Q1 := Sub_004A2338(Q1, V40);
+    Q7 := Sub_004A2504(Q7, V40);
+    FOutline.Sub_00877478(rci);
+    glBegin(GL_LINE_STRIP);
+    if FField0291 then
+    begin
+      Q9[1] := FField0239; glVertex3fv(@Q9);
+      Q0[1] := FField0239; glVertex3fv(@Q0);
+      Q1[1] := FField0239; glVertex3fv(@Q1);
+      Q2[1] := FField0239; glVertex3fv(@Q2);
+      Q3[1] := FField0239; glVertex3fv(@Q3);
+      Q4[1] := FField0239; glVertex3fv(@Q4);
+      Q5[1] := FField0239; glVertex3fv(@Q5);
+      Q6[1] := FField0239; glVertex3fv(@Q6);
+      Q7[1] := FField0239; glVertex3fv(@Q7);
+      Q8[1] := FField0239; glVertex3fv(@Q8);
+    end
+    else
+    begin
+      M(Q9[1], Q9[0], -Q9[2]); glVertex3fv(@Q9);
+      M(Q0[1], Q0[0], -Q0[2]); glVertex3fv(@Q0);
+      M(Q1[1], Q1[0], -Q1[2]); glVertex3fv(@Q1);
+      M(Q2[1], Q2[0], -Q2[2]); glVertex3fv(@Q2);
+      M(Q3[1], Q3[0], -Q3[2]); glVertex3fv(@Q3);
+      M(Q4[1], Q4[0], -Q4[2]); glVertex3fv(@Q4);
+      M(Q5[1], Q5[0], -Q5[2]); glVertex3fv(@Q5);
+      M(Q6[1], Q6[0], -Q6[2]); glVertex3fv(@Q6);
+      M(Q7[1], Q7[0], -Q7[2]); glVertex3fv(@Q7);
+      M(Q8[1], Q8[0], -Q8[2]); glVertex3fv(@Q8);
+    end;
+    glVertex3fv(@Q9);
+    glEnd;
+    FOutline.Sub_00877624(rci);
+  end
+  else
+  begin
+    VDC := Sub_004A368C(Up, FArrowMaterialWidth / 2);
+    VE8 := Sub_004A368C(Dir, Sub_004A3910(FEndPoint.Sub_00890D28, FStartPoint.Sub_00890D28));
+    FMaterial.FMaterial.Sub_004EF810(rci);
+    if FField0569 then
+    begin
+      St := rci.GLStates;
+      St.Sub_0088F0F0(stBlend);
+      St.Sub_0088F0F0(stAlphaTest);
+      St.Sub_0088FB78(bfSrcAlpha, bfOneMinusSrcAlpha);
+      St.Sub_0088FC8C(GL_FRONT_AND_BACK, GL_AMBIENT_AND_DIFFUSE);
+      Mat := FMaterial.FMaterial;
+      if Mat.FLibMaterial <> nil then
+        C := Mat.FLibMaterial.FMaterial.FFrontProperties.FDiffuse.FColor
+      else
+        C := Mat.FFrontProperties.FDiffuse.FColor;
+      C[3] := C[3] * FOpacity;
+      glColor4fv(@C);
+    end;
+    repeat
+      for I := 0 to 3 do
+      begin
+        Q0 := Sub_004A2504(FField0240, VDC);
+        Q0 := Sub_004A2338(Q0, Sub_004A368C(VDC, (I * 2) / 4));
+        Q1 := Sub_004A2338(Q0, Sub_004A368C(VDC, 0.5));
+        if FField0291 then
+        begin
+          Q0[1] := FField0239;
+          Q1[1] := FField0239;
+        end
+        else
+        begin
+          M(Q0[1], Q0[0], -Q0[2]);
+          M(Q1[1], Q1[0], -Q1[2]);
+        end;
+        glBegin(GL_TRIANGLE_STRIP);
+        glNormal3fv(@YVector);
+        xglTexCoord2f((I + 1) / 4, 0);
+        glVertex3fv(@Q1);
+        xglTexCoord2f(I / 4, 0);
+        glVertex3fv(@Q0);
+        for J := 0 to 3 do
+        begin
+          Q2 := Sub_004A2338(Q1, Sub_004A368C(VE8, 0.25));
+          Q3 := Sub_004A2338(Q0, Sub_004A368C(VE8, 0.25));
+          if FField0291 then
+          begin
+            Q2[1] := FField0239;
+            Q3[1] := FField0239;
+          end
+          else
+          begin
+            M(Q2[1], Q2[0], -Q2[2]);
+            M(Q3[1], Q3[0], -Q3[2]);
+          end;
+          xglTexCoord2f((I + 1) / 4, (J + 1) / 4);
+          glVertex3fv(@Q2);
+          xglTexCoord2f(I / 4, (J + 1) / 4);
+          glVertex3fv(@Q3);
+          Q0 := Q3;
+          Q1 := Q2;
+        end;
+        glEnd;
+      end;
+    until not FMaterial.FMaterial.Sub_004EFAFC(rci);
+  end;
 end;
 
 procedure TXArrowBrush.Sub_0059B130(var Value: Single; X, Z: Single);

@@ -158,13 +158,13 @@ begin
   FPHDRCollection := TXPHDRCollection.Create;
   FPHDRCollection.SetHDR(FObj(Sub_00739BD8, $148));           // PORT: TXRenderTree +$148
   FPHDRCollection.SetLightShader(FObj(FObj(Sub_00739BD8, $C4), $190));  // PORT: TXRenderTree +$C4 -> +$190
-  FTriggerManager := TXTriggerManager.Create(FField0657);
-  FTriggerManager.SetCadencer(FObj(FField0657, $70));         // PORT: TXProject +$70 cadencer
+  FTriggerManager := TXTriggerManager.Create(TComponent(FField0657));
+  FTriggerManager.SetCadencer(Prj(Self).FCadencer);         // PORT: TXProject +$70 cadencer
   FTriggerManager.SetEnabled(False);
-  FTriggerManager.SetDateTimeManager(Prj(Self).Sub_00710218);
-  AI := TXAIRegionManager.Create(FField0657);
+  FTriggerManager.SetDateTimeManager(Prj(Self).GetDateTimeManager);
+  AI := TXAIRegionManager.Create(TComponent(FField0657));
   FScenario := TOSWUpdateAbleComponent(AI);
-  AI.SetCadencer(FObj(FField0657, $70));
+  AI.SetCadencer(Prj(Self).FCadencer);
   FBool(AI, $30)^ := False;                                   // PORT: TXAIRegionManager +$30
   PPointer(PByte(AI) + $3C)^ := FObj(FField0657, $60);        // PORT: TXAIRegionManager +$3C = TXProject +$60
   AI.SetSpacePartition(Prj(Self).Sub_00710238);
@@ -172,7 +172,7 @@ begin
   FCameraTracks := TXCameraTrackList.Create;
   FCameraTracks.SetCadencer(FObj(FField0657, $70));
   FCameraTracks.SetEnable(False);
-  FCameraTracks.SetDateTimeManager(Prj(Self).Sub_00710218);
+  FCameraTracks.SetDateTimeManager(Prj(Self).GetDateTimeManager);
   FCameraTracks.SetCamera(FObj(Sub_00739C0C, $11C));          // PORT: camera list +$11C
   if Sub_00739BE4 <> nil then
   begin
@@ -197,10 +197,10 @@ begin
     FInt(Sub_00739C0C, $108)^ := FHeight;
   end;
   FSeasonSet := nil;
-  FDecalManager.SetParent(FObj(Sub_00739BD8, $B0));
+  FDecalManager.SetParent(TOSWBaseSceneObject(FObj(Sub_00739BD8, $B0)));
   FDecalManager.FMap := Self;
   if Sub_00739C20 <> nil then
-    FDecalManager.SetDecalCollection(FObj(Sub_00739C20, $5C));
+    FDecalManager.SetDecalCollection(TXDecalCollection(FObj(Sub_00739C20, $5C)));
   if (Sub_00739C28 <> nil) and (Sub_00739C20 <> nil) then
     TXSoundVolumes(Sub_00739C28).SetSoundLibrary(TXResource(Sub_00739C20).GetSoundLibraryVolumes);
   FField0105 := TXAmbientThreadCollection.Create;

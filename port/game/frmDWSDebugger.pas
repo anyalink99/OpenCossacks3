@@ -283,7 +283,7 @@ end;
 
 function RootState(W: TDSWatcher): TObject; inline;
 begin
-  Result := W.Sub_0051B760.Sub_0051D710.F60;
+  Result := TDSProgram(W.Sub_0051B760).Sub_0051D710.F60;
 end;
 
 procedure TFormDWSDebugger.ActionDebugStepOverExecute(Sender: TObject);
@@ -319,7 +319,7 @@ procedure TFormDWSDebugger.Sub_008CAA5C;
 var
   TopIdx, Sel, I: Integer;
   S: AnsiString;
-  Sym: TDSBaseObject;
+  Sym: TObject;
   V: Variant;
   P: TPoint;
   LeftCh, TopLn: Integer;
@@ -340,10 +340,10 @@ begin
         ListBoxWatches.AddItem(LowerCase(PAnsiChar(Pointer(TDSVariable(Sym).DataType.Name))^) + ': ' + FWatches[I] +
           '=' + AnsiString(V), Sym)
       else if Sym is TDSTypeBase then
-        ListBoxWatches.AddItem(LowerCase(PAnsiChar(Pointer(Sym.Name))^) + ': ' + FWatches[I] + ' = ' + AnsiString(V),
+        ListBoxWatches.AddItem(LowerCase(PAnsiChar(Pointer(TDSBaseObject(Sym).Name))^) + ': ' + FWatches[I] + ' = ' + AnsiString(V),
           Sym)
       else if Sym <> nil then
-        ListBoxWatches.AddItem('*: ' + Sym.Slot1C, nil)
+        ListBoxWatches.AddItem('*: ' + TDSBaseObject(Sym).Sub_0051FB9C, nil)
       else
         ListBoxWatches.AddItem(FWatches[I] + ' = <nil>', nil);
     end;
@@ -374,7 +374,7 @@ begin
   P := FSynEdit.CaretXY;
   LeftCh := FSynEdit.LeftChar;
   TopLn := FSynEdit.TopLine;
-  FSynEdit.Lines.Text := FWatcher.Sub_0051B760.F44;
+  FSynEdit.Lines.Text := TDSTypeCompileBase(FWatcher.Sub_0051B760).F44;
   FSynEdit.LeftChar := LeftCh;
   FSynEdit.TopLine := TopLn;
   FSynEdit.CaretXY := P;
@@ -383,7 +383,7 @@ end;
 procedure TFormDWSDebugger.ActionEditWatchExecute(Sender: TObject);
 var
   S: AnsiString;
-  O: TDSBaseObject;
+  O: TObject;
   V: Variant;
 begin
   if Sub_008CB514 then Exit;
@@ -527,8 +527,8 @@ begin
   begin
     Sub_008CB844(False);
     frmDMScriptEvaluate.Sub_008C9798.Show;
-    frmDMScriptEvaluate.Sub_008C9798.SetOnEnter(nil);
-    frmDMScriptEvaluate.Sub_008C9798.SetOnExit(nil);
+    frmDMScriptEvaluate.Sub_008C9798.OnEnter := nil;
+    frmDMScriptEvaluate.Sub_008C9798.OnExit := nil;
     Sub_008CB844(True);
   end;
 end;
@@ -782,7 +782,7 @@ end;
 
 procedure TFormDWSDebugger.SynEditMouseMove(Sender: TObject; Shift: TShiftState; X, Y: Integer);
 var
-  Sym: TDSBaseObject;
+  Sym: TObject;
   P: TPoint;
   V: Variant;
   Ed: TSynEdit;
@@ -793,10 +793,10 @@ begin
   begin
     if FWatcher.Sub_0051B770(Sub_008CC3A8(Sender), Sym, V) then
     begin
-      if Sym.Sub_0051F254 or Sym.Sub_0051F28C then
+      if TDSBaseObject(Sym).Sub_0051F254 or TDSBaseObject(Sym).Sub_0051F28C then
       begin
         P := Mouse.CursorPos;
-        Ed.Hint := AnsiString(V) + #13 + Sym.Slot1C;
+        Ed.Hint := AnsiString(V) + #13 + TDSBaseObject(Sym).Sub_0051FB9C;
         Dec(P.Y, (Ed.LineHeight + 1) * 3);
         if Ed.ScreenToClient(P).Y < 0 then
           P := Mouse.CursorPos;
@@ -804,7 +804,7 @@ begin
       else
       begin
         P := Mouse.CursorPos;
-        Ed.Hint := Sym.Slot1C;
+        Ed.Hint := TDSBaseObject(Sym).Sub_0051FB9C;
         Dec(P.Y, (Ed.LineHeight + 1) * 2);
         if Ed.ScreenToClient(P).Y < 0 then
           P := Mouse.CursorPos;
@@ -861,11 +861,11 @@ begin
     if RootState(FWatcher) is TXDWSState then
     begin
       Caption := 'Script Debuger: state = ' + TXDWSState(RootState(FWatcher)).Name + '  Prog = ' +
-        Watcher.Sub_0051B760.Slot1C;
+        TDSBaseObject(Watcher.Sub_0051B760).Sub_0051FB9C;
       ToolButtonDebugger.Down := TXDWSState(RootState(FWatcher)).Sub_00864A80;
     end
     else
-      Caption := 'Script Debuger: Prog = ' + Watcher.Sub_0051B760.Slot1C;
+      Caption := 'Script Debuger: Prog = ' + TDSBaseObject(Watcher.Sub_0051B760).Sub_0051FB9C;
     FSynEdit.Lines.BeginUpdate;
     FSynEdit.Tag := Watcher.Line;
     Sub_008CAA5C;

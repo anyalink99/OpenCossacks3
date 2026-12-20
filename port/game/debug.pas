@@ -581,7 +581,7 @@ end;
 { 0x8CF494 ExecuteState }
 procedure TfrmDebug.Sub_008CF494(const S: AnsiString);
 begin
-  FStateMachine.FField0842 := PtrInt(Self);      // PORT: native field +$10 of TXStateMachine receives the form
+  FStateMachine.FField0842 := Self;               { native field +$10 of TXStateMachine (owner) receives the form }
   FStateMachine.Sub_008638E0(S);
 end;
 

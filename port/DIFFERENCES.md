@@ -64,7 +64,7 @@ The decimal separator does not differ: `SaveToStream` sets it explicitly, as the
 Fix: write the `%g` conversion the way the original does it, from the disassembly of the Delphi 7 routine in the
 exe, like `D7Val`. Then test it on a large set of values against the original's results.
 
-## Planned fixes (after the current stage)
+## Planned fixes (after the first complete real build)
 
 1. **Compression.** First check whether `paszlib` produces the same bytes as zlib 1.0.4 at the level and
    strategy the game uses, on representative data. If it does not, port the zlib 1.0.4 deflate that is linked

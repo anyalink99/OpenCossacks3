@@ -14,49 +14,49 @@ uses
   OSWGeometry,
   OSWPak,
   OSWVectorLists,
-  { OSWUtils: not ported yet }
+  OSWUtils,
   OSWConversions,
-  { OSWRegExpr: not ported yet }
+  OSWRegExpr,
   OSWSerializer,
   OSWSpline,
   OSWOpenGL,
   OSWXOpenGL,
   OSWCollection,
   OSWContext,
-  { OSWGraphics: not ported yet }
+  OSWGraphics,
   OSWSilhouette,
   OSWState,
   OSWScene,
   OSWMisc,
-  { OSWMesh: not ported yet }
+  OSWMesh,
   OSWOctree,
-  { OSWMeshUtils: not ported yet }
+  OSWMeshUtils,
   OSWBaseMeshSilhouette,
   OSWVectorFileObjects,
   OSWCadencer,
-  { OSWPerlinNoise: not ported yet }
-  { OSWPerlinPFX: not ported yet }
+  OSWPerlinNoise,
+  OSWPerlinPFX,
   OSWFireFX,
   XMath,
   XTracerFX,
-  { GameUnit119: not ported yet }
+  GameUnit119,
   OSWSoundFileObjects,
   OSWSound,
   XDateTimeManager,
   OSWObjects,
   XMaterialLibraryInterface,
-  { FileMD2: not ported yet }
+  FileMD2,
   OSWFileMD2,
-  { Utils3DS: not ported yet }
-  { File3DS: not ported yet }
+  Utils3DS,
+  File3DS,
   OSWFile3DS,
   XBaseActor,
-  { FileOSM: not ported yet }
+  FileOSM,
   OSWFileOSM,
   OSWFileLWO,
   OSWFileOSS,
   OSWFileObj,
-  { XMeshObjectsLibrary: not ported yet }
+  XMeshObjectsLibrary,
   OSWImposter,
   XRenderPool,
   XShaderLOD,
@@ -64,11 +64,11 @@ uses
   tga,
   XMaterialLibraryContainer,
   XTile,
-  { GameUnit154: not ported yet }
+  GameUnit154,
   XWaterShader,
   OSWGraph,
   XCover,
-  { GameUnit158: not ported yet }
+  GameUnit158,
   XSeason,
   OSWBitmapFont,
   OSWSpaceText,
@@ -78,117 +78,117 @@ uses
   OSWSMFMOD,
   OSWSMOpenAL,
   XLODActorLibrary,
-  { DSTypeArray: not ported yet }
+  DSTypeArray,
   GameUnit177,
-  { DSTypeClass: not ported yet }
+  DSTypeClass,
   dsUnit,
-  { X64_Types: not ported yet }
-  { GameUnit181: not ported yet }
+  X64_Types,
+  GameUnit181,
   X64_Immediate,
-  { X64_Memory: not ported yet }
+  X64_Memory,
   X64_Argument,
-  { DSDebugger: not ported yet }
-  { DSProgram: not ported yet }
+  DSDebugger,
+  DSProgram,
   IdBaseComponent,
   IdComponent,
   IdSocketHandle,
   IdUDPBase,
   IdUDPServer,
   IdUDPClient,
-  { GameUnit205: not ported yet }
+  GameUnit205,
   XLanPublicServer,
   XRecordPackage,
   XLan,
   XCmd,
   OSWBehaviours,
-  { GameUnit214: not ported yet }
-  { OSWHUDObjects: not ported yet }
+  GameUnit214,
+  OSWHUDObjects,
   RegLayers,
-  { CPUInfo: not ported yet }
+  CPUInfo,
   XMMPrimitives,
   OSWFountainFX,
   OSWTrail,
   XTrackPointPreset,
   XTopology,
   XDecal,
-  { XSelectionBrush: not ported yet }
-  { XArrowBrush: not ported yet }
+  XSelectionBrush,
+  XArrowBrush,
   XButton,
   OSWWin32Context,
-  { OSWWin32Viewer: not ported yet }
-  { GameUnit229: not ported yet }
-  { OSWScreen: not ported yet }
-  { OSWFullScreenViewer: not ported yet }
-  { XViewer: not ported yet }
+  OSWWin32Viewer,
+  GameUnit229,
+  OSWScreen,
+  OSWFullScreenViewer,
+  XViewer,
   XCursor,
   XFont,
-  { XWideFont: not ported yet }
-  { XEditControl: not ported yet }
+  XWideFont,
+  XEditControl,
   XGuiScroll,
   XGuiLayer,
   XAir,
-  { OSWProcTextures: not ported yet }
+  OSWProcTextures,
   XSedimentInterface,
   XProgressBarCollection,
   XTrigger,
   XCameraTrack,
-  { GameUnit245: not ported yet }
+  GameUnit245,
   OSWLensFlare,
   XStars,
   XSkyDome,
   XLightSourceManager,
-  { XPHDRGaussShader: not ported yet }
+  XPHDRGaussShader,
   XPHDRFilterShader,
   XPHDRToneMapShader,
   XPHDR,
   XLightPatterns,
   XColorTable,
   XClouds,
-  { XHorizonRender: not ported yet }
-  { XEnvironment: not ported yet }
+  XHorizonRender,
+  XEnvironment,
   XDScriptDebug,
   XStretchBrush,
-  { XEditorBrushes: not ported yet }
-  { XPatternMask: not ported yet }
+  XEditorBrushes,
+  XPatternMask,
   XTileSeason,
-  { XWaterField: not ported yet }
+  XWaterField,
   XTerrainDataLite,
   XPattern,
   XManager,
   XPicked,
   XWallConstructor,
   XCastleCollection,
-  { XTrackPoint: not ported yet }
-  { XCollisionInertia: not ported yet }
+  XTrackPoint,
+  XCollisionInertia,
   XSpacePartition,
   OSWAtmosphere,
   OSWSpriteFX,
   OSWAnimatedSprite,
-  { XWorldViewer: not ported yet }
-  { XPerformanceView: not ported yet }
+  XWorldViewer,
+  XPerformanceView,
   XLocaleTable,
   XWideTable,
   XProgressBar,
-  { XAIRegion: not ported yet }
-  { XAIRegionViewer: not ported yet }
-  { XArmiesViewer: not ported yet }
+  XAIRegion,
+  XAIRegionViewer,
+  XArmiesViewer,
   XGroupDataViewer,
   XGraphDebugger,
-  { XHighlight: not ported yet }
+  XHighlight,
   XFOWRender,
-  { XRenderer: not ported yet }
+  XRenderer,
   XMiniMap,
   XGroupGUI,
   XGuiComboBox,
   XGuiBackground,
   XGuiPageControl,
   GameUnit296,
-  { XDScriptLan: not ported yet }
+  XDScriptLan,
   XGui,
   DPIAwareness,
   XPatternFreqs,
   XTileSmooth,
-  { XCollisionTags: not ported yet }
+  XCollisionTags,
   XTrackNode,
   XTown,
   XGlobalMap,
@@ -201,7 +201,7 @@ uses
   XCastleGenerator,
   XMapGenerator,
   XMapCover,
-  { XDScriptMisc: not ported yet }
+  XDScriptMisc,
   XRecordManager,
   XGameObjectsGrid,
   GameUnit318,
@@ -211,18 +211,18 @@ uses
   XHash,
   XStateMachine,
   XRace,
-  { XObjectCollection: not ported yet }
+  XObjectCollection,
   XPlayer,
   XCamera,
   XSound,
-  { XUserProfile: not ported yet }
-  { XProject: not ported yet }
+  XUserProfile,
+  XProject,
   XPath,
   XCollisionMask,
   XProperty,
   XTerrainBorders,
   XHeightField,
-  { XTerrain: not ported yet }
+  XTerrain,
   XWorld,
   XMap,
   XWater,
@@ -231,19 +231,19 @@ uses
   XViewFrustum,
   XShadowMap,
   XLightShader,
-  { XLODActor: not ported yet }
+  XLODActor,
   XLODProxyActor,
   XGameObject,
   OSWThorFX,
   XParticleFX,
   OSWParticleFX,
-  { GameUnit352: not ported yet }
+  GameUnit352,
   XAnimation,
   ValueReader,
-  { DDS: not ported yet }
+  DDS,
   GameUnit356,
   OSWTexture,
-  { GameUnit358: not ported yet }
+  GameUnit358,
   OSWCrossPlatform,
   OSWMod,
   OSWApplicationFileIO,
@@ -251,65 +251,65 @@ uses
   dsCommon,
   DSTypeString,
   dsBase,
-  { X64_Instruction: not ported yet }
-  { GameUnit368: not ported yet }
+  X64_Instruction,
+  GameUnit368,
   x64_Library,
-  { X64_Command: not ported yet }
-  { X64_SIB: not ported yet }
-  { X64_Prefixes: not ported yet }
-  { X64_InstrStream: not ported yet }
-  { X64_Linker: not ported yet }
+  X64_Command,
+  X64_SIB,
+  X64_Prefixes,
+  X64_InstrStream,
+  X64_Linker,
   dsCompiler,
-  { DSManager: not ported yet }
+  DSManager,
   XQueryMachine,
-  { XProfiler: not ported yet }
-  { XDScriptEditor: not ported yet }
-  { XDScriptCamera: not ported yet }
-  { XDScriptEnviroment: not ported yet }
+  XProfiler,
+  XDScriptEditor,
+  XDScriptCamera,
+  XDScriptEnviroment,
   OSWMovement,
   XBehaviours,
   XDScriptGameObject,
   XDScriptGroup,
   XDScriptGui,
-  { XDScriptMap: not ported yet }
+  XDScriptMap,
   XDScriptPlayer,
   XDScriptProject,
-  { XDScriptSound: not ported yet }
-  { XDScriptStateMachine: not ported yet }
-  { XDScriptTrigger: not ported yet }
-  { XDScriptUser: not ported yet }
+  XDScriptSound,
+  XDScriptStateMachine,
+  XDScriptTrigger,
+  XDScriptUser,
   XObjectEffect,
   XDScriptBehaviour,
   XDScriptQueryMachine,
-  { XDScriptParser: not ported yet }
+  XDScriptParser,
   GameUnit402,
-  { XSteamApp: not ported yet }
-  { GameUnit404: not ported yet }
+  XSteamApp,
+  GameUnit404,
   XDScriptSteamAPP,
   XDMScript,
   frmMemoEditor,
   frmAIXVarsEditor,
   frmScriptFieldsList,
-  { frmAIXArgsEditor: not ported yet }
-  { frmStateMachines: not ported yet }
-  { GameUnit429: not ported yet }
-  { frmAIXEditor: not ported yet }
+  frmAIXArgsEditor,
+  frmStateMachines,
+  GameUnit429,
+  frmAIXEditor,
   frmDWSDebugger,
   frmDMScriptEvaluate,
-  { dbgctrl: not ported yet }
+  dbgctrl,
   debug,
   AppEvnts,
-  { GameUnit440: not ported yet }
+  GameUnit440,
   XVideoPlayer,
-  { XHardwareInfo: not ported yet }
-  { frmHelloScreen: not ported yet }
+  XHardwareInfo,
+  frmHelloScreen,
   TntForms,
   TntStdCtrls,
   TntButtons,
   TntComCtrls,
   XConfig,
-  { frmProgress: not ported yet }
-  { frmConfig: not ported yet }
+  frmProgress,
+  frmConfig,
   WinMain,
   DirectShow9,
   OSWKeyboard,

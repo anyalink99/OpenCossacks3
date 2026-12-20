@@ -14,6 +14,14 @@ uses Classes, SysUtils, dsUnit;
 
 function RegisterUnit(AUnit: TDSUnit): Boolean;
 function Sub_006E7CEC(AUnit: TDSUnit): Boolean; inline;
+{ f5: called directly by frmConfig (as in the game) }
+function DScriptParserCreate(const aparser: AnsiString): Integer; stdcall;
+procedure DScriptParserFreeByHandle(const aparser: Integer); stdcall;
+function DScriptParserGetCountByHandle(handle: Integer): Integer; stdcall;
+function DScriptParserGetIntValueByKey(const akey: AnsiString): Integer; stdcall;
+function DScriptParserGetValueByKey(const akey: AnsiString): AnsiString; stdcall;
+function DScriptParserSelectByHandle(const aparser: Integer): Integer; stdcall;
+function DScriptParserSelectByHandleByIndex(const aparser: Integer; index: Integer): Integer; stdcall;
 
 implementation
 

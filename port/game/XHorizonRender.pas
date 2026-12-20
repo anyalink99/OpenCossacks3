@@ -14,6 +14,9 @@ uses
 
 type
   TXHorizonRender = class(TOSWBaseSceneObject)
+  public { t7b: written by XRenderer 0x5DC27C }
+    FViewQuad: TXSpaceQuad;                      { A0 camera view quad on the ground }
+    FHorizonQuad: TXSpaceQuad;                   { D0 view quad of the horizon projection }
   private
     FRenderTree: TOSWBaseSceneObject;            { 100 TXRenderTree (XRenderer uses this unit) }
   public { f2: read/written directly by XMiniMap (native field access) }

@@ -350,6 +350,10 @@ var
   G_008FA50C: Byte = 0;
   G_008FA510: AnsiString = '';
   G_00905140: AnsiString = '';
+  { f5: names used by the program and XDScriptProject (0x6AC365 sets 0x8FA50C to 1, 0x6AC38B stores the argument) }
+  RestartRequested: Boolean absolute G_008FA50C;
+  RestartArguments: AnsiString absolute G_008FA510;
+  RestartExeName: AnsiString absolute G_00905140;
   GProject: TXProject absolute G_008FA508;
   G009038C4: Char = #0;                          { f4: last key press character (0x9038C4) }
   GlobalProject: TXProject absolute G_008FA508;

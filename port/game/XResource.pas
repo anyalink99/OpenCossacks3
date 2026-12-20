@@ -459,7 +459,7 @@ begin
   TXPFXSourceLibrary(FPFXSourceLibrary).FPFXCollection := FPFXCollection;
   FMaterialLibraryInterfaceCollection := TXMaterialLibraryInterfaceCollection.Create;
   FLODActorLibrary := TXLODActorLibrary.Create;
-  FLODActorLibrary.SetMaterialLibraryInterfaceCollection(FMaterialLibraryInterfaceCollection);
+  FLODActorLibrary.MaterialLibraryInterfaceCollection := FMaterialLibraryInterfaceCollection;  { setter 0x567EFC }
   FRaces := TXRaces.Create(FLODActorLibrary, Proj(Self).FMachineLibrary);
   FTileCollisionTagCollection := TXTileCollisionTagCollection.Create;
   FTileCollisionTagCollectionFileName := '';
@@ -478,7 +478,7 @@ begin
   FDecalSetListFileName := '';
   FRiverDecalManagerFileName := '';
   FLightPatternsLibrary := TXLightPatterns.Create;
-  FLightPatternsLibrary.FProject := FProject;
+  FLightPatternsLibrary.Project := FProject;
   FLightPatternsLibraryFileName := '';
   FGlobalMapSettingsFileName := '';
   FPatternCollection.FTileSeasonLibrary := FTileSeasonLibrary;
@@ -723,7 +723,7 @@ end;
 procedure TXResource.SetTileBlockLibraryFileName(const Value: String);
 begin
   if not Sub_004C3618(FDirPath + Value) then Exit;
-  FTileBlockLibrary.Sub_00544950(FDirPath + Value, 0);
+  FTileBlockLibrary.Sub_00544950(FDirPath + Value, False);
   FTileBlockLibraryFileName := Value;
 end;
 
@@ -1429,7 +1429,7 @@ begin
 
       { load the libraries }
       FTileBlockLibrary.FTileBlocksLibMatFileName := FDirPath + FTileBlocksLibMatFileName;
-      FTileBlockLibrary.Sub_00544950(FDirPath + FTileBlockLibraryFileName, 0);
+      FTileBlockLibrary.Sub_00544950(FDirPath + FTileBlockLibraryFileName, False);
       FCliffBlockSetLibrary.Sub_0085121C(FDirPath + FCliffBlockSetLibraryMaterialsFileName);
       FCliffBlockSetLibrary.Sub_00851184(FDirPath + FCliffBlockSetLibraryFileName);
       if GetMap <> nil then
@@ -1517,7 +1517,7 @@ begin
     else
     begin
       FTileBlockLibrary.FTileBlocksLibMatFileName := FDirPath + FTileBlocksLibMatFileName;
-      FTileBlockLibrary.Sub_00544950(FDirPath + FTileBlockLibraryFileName, 0);
+      FTileBlockLibrary.Sub_00544950(FDirPath + FTileBlockLibraryFileName, False);
       FCliffBlockSetLibrary.Sub_0085121C(FDirPath + FCliffBlockSetLibraryMaterialsFileName);
       FCliffBlockSetLibrary.Sub_00851184(FDirPath + FCliffBlockSetLibraryFileName);
       FTerrainSetlibrary.SetCliffBlockSetLibrary(FCliffBlockSetLibrary);
@@ -1543,7 +1543,7 @@ begin
   if GetMap <> nil then
   begin
     GetMap.FWaterManager.Collection.Sub_008534CC;
-    GetMap.FWaterManager.Collection.FField08.FField34.Clear;
+    GetMap.FWaterManager.Collection.FField08.FMaterials.Clear;
     GetMap.FWaterManager.Sub_0085208C;
   end;
   if GetMap <> nil then

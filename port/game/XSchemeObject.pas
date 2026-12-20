@@ -9,7 +9,7 @@ unit XSchemeObject;
 interface
 
 uses
-  OSWVectorTypes, OSWGeometry, OSWPersistentClasses;
+  OSWVectorTypes, OSWGeometry, OSWPersistentClasses, XPatternFreqs, XCastleCollection;
 
 type
   TXSchemeObject = class(TObject)
@@ -26,8 +26,8 @@ type
 
   TXSchemeTower = class(TXSchemeObject)
   public
-    FField20: Integer;                           { 20 }
-    FField24: Integer;                           { 24 }
+    FField20: TXMainWallBlockItem;               { 20 f5: typed from XMapGenerator 0x726488 }
+    FField24: TXBlockVariationItem;              { 24 }
     FDirection: TAffineVector;                   { 28 initialised from XVector }
     FField34: Boolean;                           { 34 }
     FList: TPersistentObjectList;                { 38 }
@@ -46,9 +46,9 @@ type
 
   TXSchemeDonjon = class(TObject)
   public
-    FField04: Integer;                           { 04 }
-    FField08: Integer;                           { 08 }
-    FField0C: Integer;                           { 0C }
+    FField04: TXPatternFreqs;                    { 04 f5: list at 0x7250E4 (count +0C) }
+    FField08: Single;                            { 08 f5: fld at 0x72512B }
+    FField0C: Single;                            { 0C f5: fld at 0x725154 }
     FField10: Integer;                           { 10 }
     FField14: Integer;                           { 14 }
     constructor Create;                          { 0x5DFC1C }
@@ -80,8 +80,8 @@ end;
 constructor TXSchemeTower.Create;
 begin
   inherited Create;
-  FField20 := 0;
-  FField24 := 0;
+  FField20 := nil;
+  FField24 := nil;
   FDirection := XVector;
   FField34 := False;
   FList := TPersistentObjectList.Create;
@@ -126,7 +126,7 @@ begin
   FField0C := 0;
   FField10 := 0;
   FField14 := 0;
-  FField04 := 0;
+  FField04 := nil;
 end;
 
 { 0x5DFC6C }

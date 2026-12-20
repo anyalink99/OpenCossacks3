@@ -4394,7 +4394,7 @@ procedure SteamWorkshopCallback(const SmHnd: Integer; const OnRequestUGCDetails,
 begin
   if SteamwrapIsInitialized and (GetSteamCallbacksManager <> nil) then
   begin
-    GetSteamCallbacksManager.FScript := XDMScript.Sub_00706000(Sub_00705944, TObject(PtrInt(SmHnd)));
+    GetSteamCallbacksManager.FScript := Sub_00705944.Sub_00706000(TObject(PtrInt(SmHnd)));
     GetSteamCallbacksManager.FModEventFunc1 := OnRequestUGCDetails;
     GetSteamCallbacksManager.FModEventFunc2 := OnCreateItem;
     GetSteamCallbacksManager.FModEventFunc3 := OnSubmitItemUpdate;
@@ -5206,7 +5206,7 @@ begin
   O := GetModLibrary.Sub_008935A8(ItemID);
   if O = nil then
   begin
-    if Subscribe then O := GetModLibrary.Sub_00893754(0, 0)
+    if Subscribe then O := GetModLibrary.Sub_00893754(0, '')
     else O := GetModLibrary.Sub_008936E0('');
     O.Sub_0089307C(ItemID);
     Result := True;
@@ -5242,7 +5242,7 @@ begin
   begin
     Node := L.Sub_00895D5C(J);
     B := Node.Sub_008967B4('dis', False);
-    V := StrToInt64Def(Node.Sub_00896BAC('tag', '', 0, 0), 0);
+    V := StrToInt64Def(Node.Sub_00896BAC('tag', ''), 0);
     if not B and (V > 0) and SubscribeItem(True, V) then
       Inc(Result);
   end;

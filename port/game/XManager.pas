@@ -57,7 +57,7 @@ type
     FField00A8: TVector;                         { A8 }
     FField00B8: Single;                          { B8 mouse ray X (0x73EE34) }
     FField00BC: Single;                          { BC mouse ray Z (0x73EE34) }
-    FField00C0: TXEditRecord20;                  { C0 }
+    FField00C0: TMapTerrainPaint;                { C0 f5: the paint settings handed to TXTerrain 0x80EF04 }
     FField00D4: Byte;                            { D4 }
     FField00D5: Byte;                            { D5 }
     FField00D6: array[0..1] of Byte;             { D6..D7 }
@@ -646,11 +646,11 @@ begin
     begin
       if FField00D5 <> 0 then
       begin
-        Sub_0073EA00.Sub_0080EF04(TMapTerrainPaint(FField00C0), False, FField00B8, FField00BC);
-        Sub_0073EA00.Sub_0080EF04(TMapTerrainPaint(FField00C0), True, FField00B8, FField00BC);
+        Sub_0073EA00.Sub_0080EF04(FField00C0, False, FField00B8, FField00BC);
+        Sub_0073EA00.Sub_0080EF04(FField00C0, True, FField00B8, FField00BC);
       end
       else
-        Sub_0073EA00.Sub_0080EF04(TMapTerrainPaint(FField00C0), True, FField00B8, FField00BC);
+        Sub_0073EA00.Sub_0080EF04(FField00C0, True, FField00B8, FField00BC);
       Sub_0073DBF4(10);
     end;
     if Sub_0073DC1C(16) then
@@ -792,16 +792,16 @@ begin
   FField00BC := 0;
   FField00D4 := 1;
   FField00D5 := 1;
-  FField00C0.Desc.W0 := 0;
-  FField00C0.Desc.W2 := 0;
-  FField00C0.Desc.W4 := 0;
-  FField00C0.Desc.B6 := 0;
-  FField00C0.Desc.B7 := 2;
-  FField00C0.Desc.B8 := 0;
-  FField00C0.Desc.B9 := 0;
-  FField00C0.Desc.B10 := 0;
-  FField00C0.A := 0;
-  FField00C0.B := 0;
+  FField00C0.Field0 := 0;
+  FField00C0.Field2 := 0;
+  FField00C0.Field4 := 0;
+  FField00C0.Field6 := False;
+  FField00C0.Field7 := 2;
+  FField00C0.Field8 := 0;
+  FField00C0.Field9 := 0;
+  FField00C0.FieldA := False;
+  PLongInt(@FField00C0.FieldC)^ := 0;   { the game stores integer zeros }
+  PLongInt(@FField00C0.Field10)^ := 0;
   FField00D8 := 0;
   FField00DC := 0;
   FField00E0 := 0;
@@ -1014,7 +1014,7 @@ begin
           if FField0189 <> 0 then
           begin
             Sub_0073EE34(FField018C, 1, P.FMouseRay[0], P.FMouseRay[1], FField0189);
-            Sub_0073EA00.Sub_0080EF04(TMapTerrainPaint(FField00C0), False, FField00B8, FField00BC);
+            Sub_0073EA00.Sub_0080EF04(FField00C0, False, FField00B8, FField00BC);
             FField0189 := 0;
             FField018A := 1;
           end
@@ -2993,7 +2993,7 @@ begin
   FField00D5 := AD5;
   FField00D4 := AD4;
   if AD5 <> 0 then
-    FField00C0 := L;
+    FField00C0 := TMapTerrainPaint(L);   { same 20 bytes }
 end;
 
 procedure TXEditManager.Sub_0073EE94(AD8: Byte; ADC, AE0: LongInt; AE4: Byte; AE8: LongInt; AEC: Single; AF0: Byte);

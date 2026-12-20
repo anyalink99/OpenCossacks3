@@ -110,11 +110,26 @@ type
     procedure Sub_00736424;
     procedure Sub_007364E8;
     procedure Sub_007365B0(AClient: TObject);
-    procedure Sub_0073667C(AClient: TObject);
+    procedure Sub_0073667C(Code: Integer);
     function Sub_00736748: AnsiString;                                          { VMT slot 13 }
     function Sub_00736774(Index: Integer): TObject;
     function Sub_007367A0: Integer;
     procedure Sub_007367D8;                                                     { VMT slot 15 }
+    { f5: the native VMT 0x731DB8 puts the routines above into these slots (they were not overrides) }
+    procedure Sub_005BA600(AClient: TObject); override;                         { 0 = 0x735E74 }
+    procedure Sub_005BA670(AClient: TObject); override;                         { 1 = 0x735F44 }
+    procedure Sub_005BA718(AClient: TObject); override;                         { 2 = 0x7360EC }
+    procedure Sub_005BA784(AClient: TObject); override;                         { 3 = 0x7361B4 }
+    procedure Sub_005BA7F4(AClient: TObject); override;                         { 4 = 0x736018 }
+    procedure Sub_005BA6FC; override;                                           { 6 = 0x736284 }
+    procedure Sub_005BA710(AClient: TObject); override;                         { 7 = 0x736350 }
+    procedure Sub_005BA714(Code: Integer); override;                            { 8 = 0x73667C }
+    function Sub_005BA188: AnsiString; override;                                { 13 = 0x736748 }
+    procedure Sub_005B6320; override;                                           { 15 = 0x7367D8 }
+    procedure Sub_007370E4; override;                                           { 16 = 0x736424 }
+    procedure Sub_007370E8; override;                                           { 17 = 0x7364E8 }
+    procedure Sub_007370EC(AClient: TObject); override;                         { 18 = 0x7365B0 }
+    procedure Sub_00736BE4(P: TObject); override;                               { 19 = 0x735E68 }
   end;
 
 var
@@ -127,7 +142,7 @@ implementation
 
 uses SysUtils, debug, OSWSerializer, OSWMisc, OSWScene, OSWCadencer, OSWApplicationFileIO, XMath, XProject,
   XGroup, XGameObject, XGameObjectsGrid, XPlayer, XSpacePartition, XAnimation, XDateTimeManager, XDScriptMisc,
-  XGui, XTrackPoint, XWallConstructor;
+  XGui, XTrackPoint, XWallConstructor, XCastleCollection;
 
 { PORT: raw access to fields of classes whose declaration has no named field there yet (32-bit layout). }
 function RawPtr(Obj: Pointer; Ofs: Integer): Pointer; inline;
@@ -211,7 +226,7 @@ var
   L0: TXProject;
 begin
   L0 := Prj(Self);
-  if L0.FCadencer.FPaused then Exit;
+  if L0.FCadencer.Paused then Exit;
   FField0680 := (XDateTimeManager.TXDateTimeManager(L0.GetDateTimeManager).GetSpeedFactor * Prj(Self).FDeltaTime)
     + FField0680;
 end;
@@ -360,7 +375,7 @@ begin
       if (FMode = 1) and (FField0669.Count > 0) then
         Entry := Entry180
       else if (FMode <> 0) and Prj(Self).Sub_007182A0 then
-        Sub_007367D8;   { virtual slot 15 }
+        Sub_005B6320;   { virtual slot 15 }
     end;
   until Entry = EntryNone;
   Sub_00731E84;
@@ -1459,9 +1474,11 @@ end;
 function TXRecordManager.Sub_00734BFC(R: TXPackage): Boolean;
 var
   S: AnsiString;
-  OG, X, O: TObject;
+  OG, X: TObject;
+  O: TXCastleWall;
+  Tb: TXMainWallBlockItem;
   G: TXGroup;
-  I, A, B, T: Integer;
+  I, A, B: Integer;
   WC: TXWallConstructor;
 begin
   Result := False;
@@ -1492,11 +1509,11 @@ begin
         if G.GetCountGameObjects > I then
         begin
           WC := TXWallConstructor(Prj(Self).FWallConstructor);
-          T := WC.Sub_00747558(S);
-          O := WC.Sub_007481E0(T);
+          Tb := WC.Sub_00747558(S);
+          O := WC.Sub_007481E0(Tb);
           if O <> nil then
-            { PORT: game object +$CC (track point) +$164: 32-bit layout }
-            PPointer(RawAddr(RawPtr(G.Sub_007B1D58(I), $CC), $164))^ := Pointer(XWallConstructor.Sub_0074B088(O, A, B));
+            { game object +$CC (track point) +$164 := wall cell (0x734D93..0x734DAA) }
+            TXTrackPoint(G.Sub_007B1D58(I).FField0495).F164 := TXCastleWall(O).Sub_0074B088(A, B);
         end;
       end;
     end;
@@ -1957,7 +1974,7 @@ end;
 procedure TXRecordManager.Sub_00736018(AClient: TObject);
 begin
   try
-    Sub_005BA7F4(AClient);
+    inherited Sub_005BA7F4(AClient);
     if Ord(Prj(Self).FMode) = 2 then Prj(Self).GetGuiBaseControl.Sub_0076D208(Self, AClient);
   except
     debug.Sub_008CECB0('OnException: DoLanClientInfoChanged');
@@ -1980,7 +1997,7 @@ procedure TXRecordManager.Sub_007361B4(AClient: TObject);
 begin
   try
     Sub_00736BB4(AClient);
-    if Ord(Prj(Self).FMode) = 2 then Prj(Self).GetGuiBaseControl.Sub_0076D49C(Self, AClient);
+    if Ord(Prj(Self).FMode) = 2 then Prj(Self).GetGuiBaseControl.Sub_0076D49C(Self, Integer(PtrInt(AClient)));  { the game passes the client reference as the Id }
   except
     debug.Sub_008CECB0('OnException: DoLanTerminated');
     Prj(Self).Sub_0071749C;
@@ -1990,7 +2007,7 @@ end;
 procedure TXRecordManager.Sub_00736284;
 begin
   try
-    Sub_005BA6FC;
+    inherited Sub_005BA6FC;
     if Ord(Prj(Self).FMode) = 2 then Prj(Self).GetGuiBaseControl.Sub_0076D1D0(Self);
   except
     debug.Sub_008CECB0('OnException: DoOnChangeServersList');
@@ -2001,7 +2018,7 @@ end;
 procedure TXRecordManager.Sub_00736350(AClient: TObject);
 begin
   try
-    Sub_005BA710(AClient);
+    inherited Sub_005BA710(AClient);
     if Ord(Prj(Self).FMode) = 2 then Prj(Self).GetGuiBaseControl.Sub_0076D28C(Self, AClient);
   except
     debug.Sub_008CECB0('OnException: DoLanOnParserReceive');
@@ -2012,7 +2029,7 @@ end;
 procedure TXRecordManager.Sub_00736424;
 begin
   try
-    Sub_007370E4;
+    inherited Sub_007370E4;
     if Ord(Prj(Self).FMode) = 2 then Prj(Self).GetGuiBaseControl.Sub_0076D534(Self);
   except
     debug.Sub_008CECB0('OnException: DoLanOnReady');
@@ -2023,7 +2040,7 @@ end;
 procedure TXRecordManager.Sub_007364E8;
 begin
   try
-    Sub_007370E8;
+    inherited Sub_007370E8;
     if Ord(Prj(Self).FMode) = 2 then Prj(Self).GetGuiBaseControl.Sub_0076D5EC(Self);
   except
     debug.Sub_008CECB0('OnException: DoLanOnGenerate');
@@ -2034,7 +2051,7 @@ end;
 procedure TXRecordManager.Sub_007365B0(AClient: TObject);
 begin
   try
-    Sub_007370EC(AClient);
+    inherited Sub_007370EC(AClient);
     if Ord(Prj(Self).FMode) = 2 then Prj(Self).GetGuiBaseControl.Sub_0076D624(Self, AClient);
   except
     debug.Sub_008CECB0('OnException: DoLanOnLoaded');
@@ -2042,11 +2059,11 @@ begin
   end;
 end;
 
-procedure TXRecordManager.Sub_0073667C(AClient: TObject);
+procedure TXRecordManager.Sub_0073667C(Code: Integer);
 begin
   try
-    Sub_005BA714(AClient);
-    if Ord(Prj(Self).FMode) = 2 then Prj(Self).GetGuiBaseControl.Sub_0076D56C(Self, AClient);
+    inherited Sub_005BA714(Code);
+    if Ord(Prj(Self).FMode) = 2 then Prj(Self).GetGuiBaseControl.Sub_0076D56C(Self, Byte(Code));
   except
     debug.Sub_008CECB0('OnException: DoLanOnCommand');
     Prj(Self).Sub_0071749C;
@@ -2082,9 +2099,26 @@ end;
 
 procedure TXRecordManager.Sub_007367D8;
 begin
-  Sub_005B6320;
+  inherited Sub_005B6320;
   Prj(Self).Sub_007182AC;
-  debug.Sub_008CECB0(Format('RecordManager: PublicSrvSendChecksum(%s)', [Sub_00736748]));   { virtual slot 13 }
+  debug.Sub_008CECB0(Format('RecordManager: PublicSrvSendChecksum(%s)', [Sub_005BA188]));   { virtual slot 13 }
 end;
+
+{ f5: VMT slot overrides (native VMT 0x731DB8) }
+
+procedure TXRecordManager.Sub_005BA600(AClient: TObject); begin Sub_00735E74(AClient); end;
+procedure TXRecordManager.Sub_005BA670(AClient: TObject); begin Sub_00735F44(AClient); end;
+procedure TXRecordManager.Sub_005BA718(AClient: TObject); begin Sub_007360EC(AClient); end;
+procedure TXRecordManager.Sub_005BA784(AClient: TObject); begin Sub_007361B4(AClient); end;
+procedure TXRecordManager.Sub_005BA7F4(AClient: TObject); begin Sub_00736018(AClient); end;
+procedure TXRecordManager.Sub_005BA6FC; begin Sub_00736284; end;
+procedure TXRecordManager.Sub_005BA710(AClient: TObject); begin Sub_00736350(AClient); end;
+procedure TXRecordManager.Sub_005BA714(Code: Integer); begin Sub_0073667C(Code); end;
+function TXRecordManager.Sub_005BA188: AnsiString; begin Result := Sub_00736748; end;
+procedure TXRecordManager.Sub_005B6320; begin Sub_007367D8; end;
+procedure TXRecordManager.Sub_007370E4; begin Sub_00736424; end;
+procedure TXRecordManager.Sub_007370E8; begin Sub_007364E8; end;
+procedure TXRecordManager.Sub_007370EC(AClient: TObject); begin Sub_007365B0(AClient); end;
+procedure TXRecordManager.Sub_00736BE4(P: TObject); begin Sub_00735E68(P); end;
 
 end.

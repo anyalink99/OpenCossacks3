@@ -145,8 +145,9 @@ type
 
   { the cube manager (layout from the type skeleton) }
   TXParticleCubeManager = class(TObject)
-  private
+  public { t7b: FAir written by XRenderer 0x5DAB28 }
     FAir: TXAir; { 04 }
+  private
     FVisible: Boolean; { 08 }
     FFileName: String; { 0C }
     FReserved10: Cardinal; { 10 }

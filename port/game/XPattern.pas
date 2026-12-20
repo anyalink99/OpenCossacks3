@@ -448,7 +448,7 @@ begin
   Data := TXTerrain(TXPatternCollection(FOwner).FTerrain).FFieldC8;
   HalfHeight := Data.FHeight div 2;
   HalfWidth := Data.FWidth div 2;
-  Data.Sub_0082ED4C(HalfWidth + Y, X + HalfHeight, Cell);
+  Data.Sub_0082ED4C(HalfWidth + Y, X + HalfHeight, TCell(Pointer(@Cell)^));  { same 13-byte cell }
 end;
 
 procedure TXPattern.Sub_0075505C(X, Y, Value: Integer);
@@ -484,7 +484,7 @@ var
   Mask: TXPatternMask;
 begin
   Mask := TXPatternMask(TXPatternCollection(FOwner).FField0603);
-  Mask.Sub_00764E04(X + Mask.FFieldA4 div 2, Y + Mask.FFieldA0 div 2, Value);
+  Mask.Sub_00764E04(X + Mask.FieldA4 div 2, Y + Mask.FieldA0 div 2, Byte(Value));
 end;
 
 procedure TXPattern.Sub_007551A8(X, Y: Integer; Value: Single);
@@ -914,8 +914,8 @@ begin
                 Sub_004A6A5C((L24 - L34) * ((FHeightFieldSmoothRadius - FHeightFieldSmoothOffset) * 0.8) / Sqrt(Sqr(L28 - L30) + Sqr(L24 - L34)) + L24), FHeightFieldSmoothRadius, 0);
       end;
   if L2A then begin
-    TXTerrain(TXPatternCollection(FOwner).FTerrain).Sub_0080F848(Sub_004A6A5C(L30), -Sub_004A6A5C(L34), 1, Sub_004A6A5C(Sqrt(Sqr(FWidth) + Sqr(FHeight)) / 2) + 1);
-    TXTerrain(TXPatternCollection(FOwner).FTerrain).Sub_0080F848(Sub_004A6A5C(L30), -Sub_004A6A5C(L34), 1, Sub_004A6A5C(Sqrt(Sqr(FWidth) + Sqr(FHeight)) / 2) + 1);
+    TXTerrain(TXPatternCollection(FOwner).FTerrain).Sub_0080F848(Sub_004A6A5C(L30), -Sub_004A6A5C(L34), True, Sub_004A6A5C(Sqrt(Sqr(FWidth) + Sqr(FHeight)) / 2) + 1);
+    TXTerrain(TXPatternCollection(FOwner).FTerrain).Sub_0080F848(Sub_004A6A5C(L30), -Sub_004A6A5C(L34), True, Sub_004A6A5C(Sqrt(Sqr(FWidth) + Sqr(FHeight)) / 2) + 1);
   end;
   if FTilesStand then
     for J := Y0 to H - 1 do
@@ -1216,7 +1216,7 @@ begin
   N := Player.Sub_0078EDEC;
   Sub_00755F30(Player, X, Z, Angle, MinSlope, MaxSlope, UpdateTerrain);
   G := Player.Sub_0078EE04;
-  G.FName := 'group.' + IntToStr(Player.FField30.Count);
+  G.FName := 'group.' + IntToStr(Player.FGroups.Count);
   for I := Player.Sub_0078EDEC - 1 downto N do
     G.Sub_007B1D74(Player.Sub_0078E3E8(I));
 end;

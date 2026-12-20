@@ -96,12 +96,12 @@ type
     procedure SetShadowEnable(Value: Boolean);                                 { 0x5DC58C }
     procedure Sub_005DAB28;                                                    { build the tree }
     procedure Sub_005DB24C;                                                    { free the tree }
-    procedure Sub_005DB3FC;
-    procedure Sub_005DB610;
+    procedure Sub_005DB3FC(var rci: TRenderContextInfo);                       { SSAO depth pixel (NVidia) }
+    procedure Sub_005DB610(var rci: TRenderContextInfo; ARenderSelf, ARenderChildren: Boolean); { render }
+    procedure Sub_004CBF58(var rci: TRenderContextInfo; ARenderSelf, ARenderChildren: Boolean); override; { 0x5DB610 DoRender }
     procedure Sub_00890850(const ProgressTime: TProgressTimes); override;      { 0x5DBCB4 DoProgress }
     procedure Sub_005DBDC0;                                                    { reset }
-    procedure Sub_005DBE14;
-    procedure Sub_005DC27C;
+    procedure Sub_005DC27C(var rci: TRenderContextInfo);                       { view quads on the ground }
     procedure Sub_005DC5A4;                                                    { create the LAN perf views }
     procedure Sub_005DC74C;
   published
@@ -169,7 +169,12 @@ procedure Sub_005DBDC0(RenderTree: TObject);
 implementation
 
 uses
-  OSWSerializer, OSWObjects, OSWGui, XMiniMap, XPerformanceView, XSedimentInterface, XEnvironment, XWaterShader, XWater;
+  OSWSerializer, OSWObjects, OSWGui, XMiniMap, XPerformanceView, XSedimentInterface, XEnvironment, XWaterShader, XWater,
+  XGroupDataViewer, XHighlight, XSelectionBrush, XGui, XProgressBar, XLODActorLibrary, XWorldViewer, XPatternMask,
+  XArmiesViewer, XAIRegionViewer, XArrowBrush, XTracerFX, OSWThorFX, OSWFountainFX, OSWFireFX, OSWTrail,
+  OSWAtmosphere, OSWParticleFX, OSWSpriteFX, OSWAnimatedSprite, XCursor, OSWOpenGL, OSWState, OSWGeometry, XMath,
+  XBaseActor, XGameObject, OSWVectorFileObjects, XHeightField, XCover, XLightSourceManager, XColorTable, XLightShader,
+  OSWVectorTypes;
 
 { HDR type names (native constant table at 0x8F5E88, reached through slot 0x8FBE30). }
 const
@@ -287,8 +292,120 @@ end;
 
 { 0x5DAB28 (1771 bytes) }
 procedure TXRenderTree.Sub_005DAB28;
+var
+  Env: TXEnvironment;
+  SM: TXShadowMap;
+  L: TOSWBaseSceneObject;
+  PV: TXPerfView;
 begin
-  // PORT: body missing (1771-byte routine that creates every child of the tree; not yet translated)
+  FEnvironment := Sub_004C9F04(TXEnvironment);
+  Env := TXEnvironment(FEnvironment);
+  Env.FParticleCubeManager.FAir := Env.FAir;
+  FShadowMap := TXShadowMap(Sub_004C9EE4(TXShadowMap));
+  SM := FShadowMap;
+  SM.FField0773 := True;
+  FHorizonRender := TXHorizonRender(SM.Sub_004C9EE4(TXHorizonRender));
+  Env.FHorizonRender := FHorizonRender;
+  FTerrainBorders := FHorizonRender.FTerrainBorders;
+  FTerrain := TXTerrain(SM.Sub_004C9EE4(TXTerrain));
+  FTerrain.SetTerrainSet(nil);
+  FTerrain.FCC.FShadowMap := SM;
+  FTerrain.FE8 := FTerrainBorders;
+  FTerrainBorders.FTerrain := FTerrain;
+  FTerrainBorders.Sub_0077A8E0;
+  FOutShaderRender := Sub_004C9EE4(TOSWDummyCube);
+  FOutShaderRender.SetVisible(False);
+  FOutShaderRender.VisibilityCulling := TOSWVisibilityCulling(1);
+  FGroupDataViewer := SM.Sub_004C9EE4(TXGroupDataViewer);
+  FGroupDataViewer.SetVisible(True);
+  FHighlightRender := SM.Sub_004C9EE4(TXHighlightRender);
+  FHighlightRender.SetVisible(True);
+  FSpacePartition := TXSpacePartition(SM.Sub_004C9EE4(TXSpacePartition));
+  FTerrain.FDC := FSpacePartition;
+  SM.FHorizonRender := FHorizonRender;
+  SM.FTerrain := FTerrain;
+  SM.FGroupDataViewer := FGroupDataViewer;
+  SM.FHighlightRender := FHighlightRender;
+  SM.FSpacePartition := FSpacePartition;
+  FSceneCamerasCollection := Sub_004C9EE4(TOSWDummyCube);
+  FCameraList := TXCameraList.Create(FSceneCamerasCollection);
+  FListener := FCameraList.FMainCamera.Sub_004C9EE4(TOSWDummyCube);
+  FSelectionBrush := FOutShaderRender.Sub_004C9EE4(TXSelectionBrush);
+  FGuiBaseControl := FOutShaderRender.Sub_004C9EE4(TXBaseControl);
+  FGuiBaseControl.VisibilityCulling := TOSWVisibilityCulling(1);
+  FGuiBaseControl.ObjectsSorting := TOSWObjectsSorting(1);
+  FGuiBaseControl.SetVisible(False);
+  Sub_00867D9C(TOSWBaseGuiControl(FGuiBaseControl));
+  FProgressBar := FOutShaderRender.Sub_004C9EE4(TXProgressBar);
+  FProgressBar.VisibilityCulling := TOSWVisibilityCulling(1);
+  FProgressBar.ObjectsSorting := TOSWObjectsSorting(1);
+  FProgressBar.SetVisible(False);
+  FSceneCliffCollection := Sub_004C9EE4(TXDummyCollection);
+  FSceneObjectCollection := Sub_004C9EE4(TXDummyCollection);
+  FSoundVolumes := TXSoundVolumes(FOutShaderRender.Sub_004C9EE4(TXSoundVolumes));
+  FWorldViewer := FOutShaderRender.Sub_004C9EE4(TXWorldViewer);
+  FWorldViewer.SetVisible(False);
+  TXWorldViewer(FWorldViewer).SetTerrain(FTerrain);
+  FPatternMask := FOutShaderRender.Sub_004C9EE4(TXPatternMask);
+  FPatternMask.SetVisible(False);
+  TXPatternMask(FPatternMask).FTerrain := FTerrain;
+  FArmiesViewer := FOutShaderRender.Sub_004C9EE4(TXArmiesViewer);
+  FArmiesViewer.SetVisible(False);
+  TXArmiesViewer(FArmiesViewer).FTerrain := FTerrain;
+  FAIRegionViewer := FOutShaderRender.Sub_004C9EE4(TXAIRegionViewer);
+  FAIRegionViewer.SetVisible(False);
+  TXAIRegionViewer(FAIRegionViewer).FTerrain := FTerrain;
+  FArrowBrush := FOutShaderRender.Sub_004C9EE4(TXArrowBrush);
+  FArrowBrush.SetVisible(False);
+  FStretchBrush := TXStretchBrush(FOutShaderRender.Sub_004C9EE4(TXStretchBrush));
+  FStretchBrush.SetVisible(False);
+  FHorizonRender.SetRenderTree(Self);
+  FTracerFXRenderer := Sub_004C9EE4(TXTracerFXRenderer);
+  FThorFXRenderer := Sub_004C9EE4(TOSWThorFXRenderer);
+  FFountainFXRenderer := Sub_004C9EE4(TOSWFountainFXRenderer);
+  FFireFXRenderer := Sub_004C9EE4(TOSWFireFXRenderer);
+  FTrailFXRenderer := Sub_004C9EE4(TOSWTrailFXRenderer);
+  FAtmosphereFXRenderer := Sub_004C9EE4(TOSWAtmosphereFXRenderer);
+  FPerlinFXRenderer := Sub_004C9EE4(TOSWParticleFXRenderer);
+  FSpriteFXRenderer := Sub_004C9EE4(TOSWSpriteFXRenderer);
+  FAnimatedSpriteFXRenderer := Sub_004C9EE4(TOSWAnimatedSpriteFXRenderer);
+  TOSWAnimatedSpriteFXRenderer(FAnimatedSpriteFXRenderer).LightShader := TOSWShader(SM.LightShader);
+  FFOWRender := TOSWFOWRender(FOutShaderRender.Sub_004C9EE4(TOSWFOWRender));
+  FMiniMap := Sub_004C9EE4(TXMiniMap);
+  FPerfView := FOutShaderRender.Sub_004C9EE4(TXPerfView);
+  PV := TXPerfView(FPerfView);
+  PV.Sub_008687C0(400);
+  PV.FPositionX := 10;
+  PV.FPositionY := 10;
+  PV.Sub_0086BF48('Engine ');
+  PV.SetVisible(False);
+  FPerfViewRender := FOutShaderRender.Sub_004C9EE4(TXPerfView);
+  PV := TXPerfView(FPerfViewRender);
+  PV.Sub_008687C0(400);
+  PV.Sub_005BB784(True);
+  PV.FPositionX := 10;
+  PV.FPositionY := TXPerfView(FPerfView).FPositionY + TXPerfView(FPerfView).FLogicHeight + 10;
+  TOSWLineBase(PV.FLine).LineColor.Sub_004E9BF0(1, 0, 0, 0.6);
+  PV.Sub_0086BF48('Renderer ');
+  PV.SetVisible(False);
+  FPerfViewProgress := FOutShaderRender.Sub_004C9EE4(TXPerfView);
+  PV := TXPerfView(FPerfViewProgress);
+  PV.Sub_008687C0(400);
+  PV.Sub_005BB784(True);
+  PV.FPositionX := 10;
+  PV.FPositionY := TXPerfView(FPerfViewRender).FPositionY + TXPerfView(FPerfViewRender).FLogicHeight + 10;
+  TOSWLineBase(PV.FLine).LineColor.Sub_004E9BF0(0, 1, 0, 0.6);
+  PV.Sub_0086BF48('Progress ');
+  PV.FScale := 50;
+  PV.SetVisible(False);
+  FPerfViewLanSend := nil;
+  FPerfViewLanRecv := nil;
+  L := Sub_004C9EE4(TOSWCamera);
+  FCursorLayer := Sub_004C9EE4(TXCursorLayer);
+  TXMiniMap(FMiniMap).SetCamera(TOSWCamera(L));
+  TXMiniMap(FMiniMap).SetTargetObject(SM);
+  TXMiniMap(FMiniMap).SetRenderTree(Self);
+  TXBaseControl(FGuiBaseControl).Sub_0076B7B4(TXMiniMap(FMiniMap));
 end;
 
 { 0x5DB24C }
@@ -299,16 +416,188 @@ begin
   Sub_004C9A64;
 end;
 
-{ 0x5DB3FC (478 bytes) }
-procedure TXRenderTree.Sub_005DB3FC;
+{ 0x5DB3FC: draws a one pixel quad into the depth buffer only (colour writes off) }
+procedure TXRenderTree.Sub_005DB3FC(var rci: TRenderContextInfo);
+const
+  c05125: Extended = 0.5125;
+  c1025: Extended = 1.025;
+var
+  St: TOSWStateCache;
+  DepthTest, DepthMask: Boolean;
+  S, X0, X1, Y0, Y1: Single;
 begin
-  // PORT: body missing (not yet translated)
+  if rci.ignoreMaterials then Exit;
+  St := rci.GLStates;
+  DepthTest := stDepthTest in St.States;
+  DepthMask := St.DepthWriteMask;
+  St.Sub_0088EF90(stDepthTest);
+  St.DepthWriteMask := True;
+  glColorMask(False, False, False, False);
+  glMatrixMode(GL_MODELVIEW);
+  glPushMatrix;
+  glLoadMatrixf(@FScene.FCurrentBuffer.FBaseProjectionMatrix);
+  if rci.renderDPI = 96 then
+    S := 1
+  else
+    S := rci.renderDPI / 96;
+  glScalef(2 / rci.viewPortSize.cx, 2 / rci.viewPortSize.cy, 1);
+  glTranslatef(0 * S - rci.viewPortSize.cx * 0.5, rci.viewPortSize.cy * 0.5 - (FScene.FCurrentBuffer.Sub_004D1868 - 1) * S, 0);
+  glMatrixMode(GL_PROJECTION);
+  glPushMatrix;
+  glLoadIdentity;
+  X0 := -c05125 * S;
+  X1 := c1025 * S + X0;
+  Y1 := c05125 * S;
+  Y0 := Y1 - c1025 * S;
+  glBegin(GL_QUADS);
+  glVertex2f(X0, Y0);
+  glVertex2f(X1, Y0);
+  glVertex2f(X1, Y1);
+  glVertex2f(X0, Y1);
+  glEnd;
+  glPopMatrix;
+  glMatrixMode(GL_MODELVIEW);
+  glPopMatrix;
+  St.DepthWriteMask := DepthMask;
+  St.Sub_0088F0E0(stDepthTest, DepthTest);
+  glColorMask(True, True, True, True);
 end;
 
-{ 0x5DB610 (1698 bytes) }
-procedure TXRenderTree.Sub_005DB610;
+{ 0x5DB610 }
+procedure TXRenderTree.Sub_004CBF58(var rci: TRenderContextInfo; ARenderSelf, ARenderChildren: Boolean);
 begin
-  // PORT: body missing (not yet translated)
+  Sub_005DB610(rci, ARenderSelf, ARenderChildren);
+end;
+
+procedure TXRenderTree.Sub_005DB610(var rci: TRenderContextInfo; ARenderSelf, ARenderChildren: Boolean);
+var
+  Env: TXEnvironment;
+  Cam: TXCamera;
+  LP, TP: TVector;
+  PHDR: TXPHDR;
+begin
+  TXPerfView(FPerfViewRender).Sub_005BB6A8;
+  G008F6200 := 0;
+  G008F61FC := 0;
+  vBindTextureCount := 0;
+  vXSPImposterObjects := 0;
+  vXSPImposterBatches := 0;
+  vXSPPoolBatches := 0;
+  vXSPPoolCount := 0;
+  vXSPCounter704 := 0;                          { 0x8FA704 (also stands as XGameObject.G_008FA704) }
+  G_008FA704 := 0;
+  vXSPShaderBatches := 0;
+  vXSPShaderItems := 0;
+  vXSPObjects := 0;
+  G008F5C6C := 0;
+  G008F5C70 := 0;
+  G008F5C7C := 0;
+  G008F5C80 := 0;
+  G008F5C84 := 0;
+  G008F5C88 := 0;
+  BorderTrianglesRendered := 0;
+  BorderTilesRendered := 0;
+  vXSPWaterReflectionCount := 0;
+  G008F5C74 := 0;
+  G008F5C78 := 0;
+  G008F6204 := 0;
+  G008F6208 := 0;
+  if FRenderEnable then
+  begin
+    Sub_005DC27C(rci);
+    if rci.viewPortSize.cx <> TOSWBaseGuiControl(FProgressBar).FWidth then
+      TOSWBaseGuiControl(FProgressBar).FWidth := rci.viewPortSize.cx;
+    if rci.viewPortSize.cy <> TOSWBaseGuiControl(FProgressBar).FHeight then
+      TOSWBaseGuiControl(FProgressBar).FHeight := rci.viewPortSize.cy;
+    if FProgressBar.FVisible and TXProgressBar(FProgressBar).FFullScreen then
+      FProgressBar.Sub_004CBF58(rci, ARenderSelf, ARenderChildren)
+    else
+    begin
+      Env := TXEnvironment(FEnvironment);
+      PHDR := FPHDR;
+      FOutShaderRender.SetVisible(False);
+      FTerrain.FCC.FCoverManager.Member1231 := Env.FBackLightLerpFactor;
+      if FShadowEnable then
+      begin
+        if Env.FLightSourceManager.Sub_00592AA4 <> nil then
+        begin
+          FShadowMap.FBlendingDiffuse.Sub_004E9A90(Env.FColorTableInterface.Sub_00589840);
+          Cam := FCameraList.FMainCamera;
+          LP := Env.FLightSourceManager.Sub_00592AA4.Sub_004CA428;
+          TP := Cam.FTargetObject.Sub_004CA428;
+          FShadowMap.FLightPosition.FCoords[0] := TP[0] + LP[0];
+          LP := Env.FLightSourceManager.Sub_00592AA4.Sub_004CA428;
+          TP := Cam.FTargetObject.Sub_004CA428;
+          FShadowMap.FLightPosition.FCoords[1] := TP[1] + LP[1];
+          LP := Env.FLightSourceManager.Sub_00592AA4.Sub_004CA428;
+          TP := Cam.FTargetObject.Sub_004CA428;
+          FShadowMap.FLightPosition.FCoords[2] := TP[2] + LP[2];
+          FShadowMap.FLightTarget.Sub_00890CD0(Cam.FTargetObject.Sub_004CA428);
+          FShadowMap.FLightUp.Sub_00890CD0(Env.FLightSourceManager.Sub_00592AA4.Sub_004CA3B8);
+          FShadowMap.SetFrustumMaxWidth(FCameraList.FMapW);
+          FShadowMap.SetFrustumMaxHeight(FCameraList.FMapH);
+          FShadowMap.SetFrustumZOffset(0);
+          FShadowMap.FEnabled := Env.FLightSourceManager.Sub_00592A6C.Shining;
+          FShadowMap.FSpaceHeightScale := Env.FColorTableInterface.Sub_0058A6F0;
+        end
+        else
+          FShadowMap.FEnabled := False;
+      end
+      else
+        FShadowMap.FEnabled := False;
+      TOSWBaseGuiControl(FGuiBaseControl).FNoScreenRect := True;
+      if FFlag154 then
+        case FHDRType of
+          1:
+            begin
+              if PHDR.DOFEnabled <> FDOFEnable then PHDR.DOFEnabled := FDOFEnable;
+              if PHDR.SSAOEnabled <> FSSAOEnable then PHDR.SSAOEnabled := FSSAOEnable;
+              if PHDR.FXAAEnabled <> FFXAAEnable then PHDR.FXAAEnabled := FFXAAEnable;
+              if FDOFEnable and FCameraList.FMainCamera.FDynamicDOF then
+                PHDR.Presets.Sub_005D60D4(FCameraList.FMainCamera.FField0423, FCameraList.FMainCamera.FField0524,
+                  FCameraList.FMainCamera.FField0279);
+              if FHDRChanged then FHDRChanged := False;
+              PHDR.Sub_005D1C60(rci);
+            end;
+          0:
+            if FHDRChanged then
+            begin
+              PHDR.Sub_005D1B2C;
+              FHDRChanged := False;
+            end;
+        end;
+      FShadowMap.LightShader.Sub_0085B8CC(Ord((FHDRType = 1) and PHDR.Enabled), Ord(PHDR.DOFEnabled),
+        Ord(PHDR.ContrastEnabled), Ord(PHDR.GammaEnabled), Ord(PHDR.SSAOEnabled), Ord(PHDR.FXAAEnabled));
+      Sub_004CBFB4(0, Count - 1, rci);
+      if (Sub_004B004C = gvNVidia) and (FHDRType = 1) and PHDR.Enabled and PHDR.SSAOEnabled then
+        Sub_005DB3FC(rci);
+      if Env.FParticleCubeManager <> nil then
+        Env.FParticleCubeManager.Sub_00596CCC(rci, ARenderSelf, False);
+      Env.Sub_0059DD34(rci);
+      if FFlag154 then
+      begin
+        if FHDRType = 1 then
+        begin
+          PHDR.Presets.Sub_005D6050(not FCameraList.FMainCamera.FDynamicDOF, Env.FBackLightLerpFactor);
+          PHDR.Sub_005D1DF0(rci);
+          PHDR.Sub_005D1FA4(rci);
+          PHDR.Sub_005D2234(rci);
+        end;
+      end
+      else
+        FFlag154 := True;
+      FOutShaderRender.SetVisible(True);
+      FOutShaderRender.Sub_004CBF58(rci, False, True);
+      TOSWBaseGuiControl(FGuiBaseControl).FNoScreenRect := False;
+      if FRenderGUI and FGuiBaseControl.FVisible then
+      begin
+        FGuiBaseControl.Sub_004CBF58(rci, True, True);
+        if FSelectionBrush.FVisible then
+          TXSelectionBrush(FSelectionBrush).Sub_0051111C(rci);
+      end;
+    end;
+  end;
+  TXPerfView(FPerfViewRender).Sub_005BB6D4;
 end;
 
 { 0x5DBCB4 }
@@ -360,16 +649,97 @@ begin
   TXRenderTree(RenderTree).Sub_005DBDC0;
 end;
 
-{ 0x5DBE14 (1115 bytes) }
-procedure TXRenderTree.Sub_005DBE14;
-begin
-  // PORT: body missing (not yet translated)
-end;
+{ 0x5DC27C: the view quads on the ground of the horizon projection and of the camera projection }
+procedure TXRenderTree.Sub_005DC27C(var rci: TRenderContextInfo);
+var
+  MatM, MatP: TMatrix;                          { -EC modelview, -AC projection }
+  Q68: TXQuadrangle;                            { -68 }
+  Q30: TXQuadrangle;                            { -30 }
+  V34, V38: Single;                             { -34 min / -38 max height }
+  FMin, FMax, FFar, FCur, FMid: Single;         { -F0, -F4, -F8, -FC, -100 }
 
-{ 0x5DC27C (779 bytes) }
-procedure TXRenderTree.Sub_005DC27C;
+  { 0x5DBE14 (nested): the ground quad of the current view frustum }
+  procedure Sub_005DBE14;
+  var
+    I: Integer;
+  begin
+    FViewFrustum.Sub_0082AC38(MatP, MatM);
+    FMin := 3.4E38;
+    FMax := -3.4E38;
+    for I := 0 to 1 do
+    begin
+      if FMin > FViewFrustum.FCorners[I + 4][1] then FMin := FViewFrustum.FCorners[I + 4][1];
+      if FMin > FViewFrustum.FCorners[I][1] then FMin := FViewFrustum.FCorners[I][1];
+      if FMax < FViewFrustum.FCorners[I + 4][1] then FMax := FViewFrustum.FCorners[I + 4][1];
+      if FMax < FViewFrustum.FCorners[I][1] then FMax := FViewFrustum.FCorners[I][1];
+    end;
+    FFar := FViewFrustum.Sub_0082B75C;
+    for I := 0 to 1 do
+    begin
+      FCur := FViewFrustum.FCorners[I + 4][1];
+      if (FCur <> FFar) and (FCur <> FMin) and (FCur <> FMax) then FMid := FCur;
+      FCur := FViewFrustum.FCorners[I][1];
+      if (FCur <> FFar) and (FCur <> FMin) and (FCur <> FMax) then FMid := FCur;
+    end;
+    FViewFrustum.Sub_0082B518(Q30, FMid - 0.01, FFar - 0.01);
+    FTerrain.Sub_0081096C(V34, V38, Q30);
+    V38 := V38 + FSpacePartition.FMaxHeight;
+    if V34 < FMin then V34 := 0.01 + FMin;
+    if Sub_0050FBB4(FFar, V34, V38) and Sub_004A6B30(FMid, V34, V38) then
+      FViewFrustum.Sub_0082B65C(Q68, V34, FFar - 0.01, 0.01 + FMid, V38)
+    else if Sub_0050FBB4(FFar, V34, V38) and not Sub_004A6B30(FMid, V34, V38) then
+      FViewFrustum.Sub_0082B594(Q68, V34, FFar - 0.01, V38)
+    else if not Sub_0050FBB4(FFar, V34, V38) and Sub_004A6B30(FMid, V34, V38) then
+      FViewFrustum.Sub_0082B594(Q68, V34, FMid - 0.01, V38)
+    else
+      FViewFrustum.Sub_0082B518(Q68, V34, V38);
+  end;
+
 begin
-  // PORT: body missing (not yet translated)
+  glMatrixMode(GL_PROJECTION);
+  glPushMatrix;
+  glLoadIdentity;
+  FHorizonRender.Sub_00777C80(rci);
+  glGetFloatv(GL_PROJECTION_MATRIX, @MatP);
+  glGetFloatv(GL_MODELVIEW_MATRIX, @MatM);
+  Sub_005DBE14;
+  Move(Q68, FTerrain.FCC.FViewQuad2, SizeOf(Q68));
+  Move(Q68, FSpacePartition.FGroundQuad, SizeOf(Q68));
+  Move(Q68, FHorizonRender.FHorizonQuad, SizeOf(Q68));
+  glPopMatrix;
+  glMatrixMode(GL_MODELVIEW);
+  glGetFloatv(GL_PROJECTION_MATRIX, @MatP);
+  glGetFloatv(GL_MODELVIEW_MATRIX, @MatM);
+  Sub_005DBE14;
+  Move(Q68, FHorizonRender.FViewQuad, SizeOf(Q68));
+  Move(Q68, TXMiniMap(FMiniMap).FViewQuad, SizeOf(Q68));
+  Move(Q68, FSpacePartition.FViewQuad, SizeOf(Q68));
+  Move(Q68, FTerrain.FCC.FViewQuad, SizeOf(Q68));
+  FShadowMap.FSpaceMinHeight := V34;
+  FShadowMap.FSpaceMaxHeight := V38;
+  Move(Q68, FFOWRender.FField1009, SizeOf(Q68));
+  if FSpacePartition.FSectorCulling <> 1 then
+  begin
+    Q68[0][0] := -(FHorizonRender.Sub_00777D34 * 0.5);
+    Q68[0][1] := 0;
+    Q68[0][2] := -(FHorizonRender.Sub_00777D80 * 0.5);
+    Q68[1][0] := FHorizonRender.Sub_00777D34 * 0.5;
+    Q68[1][1] := 0;
+    Q68[1][2] := -(FHorizonRender.Sub_00777D80 * 0.5);
+    Q68[2][0] := FHorizonRender.Sub_00777D34 * 0.5;
+    Q68[2][1] := 0;
+    Q68[2][2] := FHorizonRender.Sub_00777D80 * 0.5;
+    Q68[3][0] := -(FHorizonRender.Sub_00777D34 * 0.5);
+    Q68[3][1] := 0;
+    Q68[3][2] := FHorizonRender.Sub_00777D80 * 0.5;
+    Move(Q68, FTerrain.FCC.FViewQuad2, SizeOf(Q68));
+    Move(Q68, FSpacePartition.FGroundQuad, SizeOf(Q68));
+    Move(Q68, FHorizonRender.FHorizonQuad, SizeOf(Q68));
+    Move(Q68, FHorizonRender.FViewQuad, SizeOf(Q68));
+    Move(Q68, TXMiniMap(FMiniMap).FViewQuad, SizeOf(Q68));
+    Move(Q68, FSpacePartition.FViewQuad, SizeOf(Q68));
+    Move(Q68, FTerrain.FCC.FViewQuad, SizeOf(Q68));
+  end;
 end;
 
 { 0x5DC5A4 (384 bytes) }

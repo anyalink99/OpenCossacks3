@@ -98,7 +98,7 @@ type
 
   { Thirty-fourth route (class-metadata-witness-34, CORE14): the trigger manager; FTriggers is a descriptive name. }
   TXTriggerManager = class(TOSWUpdateAbleComponent)
-  private
+  public { f5: private in the native class; set up by XMap }
     FTriggers: TList;                            { 30 }
     FCadencer: TOSWCadencer;                     { 34 }
     FDateTimeManager: TXDateTimeManager;         { 38 }

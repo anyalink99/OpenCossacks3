@@ -43,6 +43,12 @@ uses
   ValueReader,
   XAIRegion,
   XBaseActor,
+  OSWContext,
+  XSelectionBrush,
+  GameUnit352,
+  XCollisionMask,
+  XCamera,
+  XDScriptMisc,
   XDMScript,
   XDateTimeManager,
   XDecal,
@@ -93,6 +99,83 @@ uses
   XWorld,
   OC3Random;
 
+{ typed views of the script manager's handle/object accessors (they return TObject; the native code uses the
+  result directly as that class) }
+function DateTimeMgr: TXDateTimeManager; inline;
+begin
+  Result := TXDateTimeManager(DateTimeMgr);
+end;
+
+function AIRegionMgr: TXAIRegionManager; inline;
+begin
+  Result := TXAIRegionManager(AIRegionMgr);
+end;
+
+function PlayersOf: TXPlayers; inline;
+begin
+  Result := TXPlayers(PlayersOf);
+end;
+
+function AIRegionOf(Handle: Integer): TXAIRegion; inline;
+var
+  D: TXDMScript;
+begin
+  D := Sub_00705944;
+  Result := TXAIRegion(D.Sub_0070631C(TObject(PtrInt(Handle))));
+end;
+
+function DecalOf(Handle: Integer): TXDecal; inline;
+var
+  D: TXDMScript;
+begin
+  D := Sub_00705944;
+  Result := TXDecal(D.Sub_00706364(TObject(PtrInt(Handle))));
+end;
+
+function LODActorOf(Handle: Integer): TXLODActor; inline;
+var
+  D: TXDMScript;
+begin
+  D := Sub_00705944;
+  Result := TXLODActor(D.Sub_007063F4(TObject(PtrInt(Handle))));
+end;
+
+function PlayerOf(Handle: Integer): TXPlayer; inline;
+var
+  D: TXDMScript;
+begin
+  D := Sub_00705944;
+  Result := TXPlayer(D.Sub_00706180(TObject(PtrInt(Handle))));
+end;
+
+function GameObjectOf(Handle: Integer): TXGameObject; inline;
+var
+  D: TXDMScript;
+begin
+  D := Sub_00705944;
+  Result := TXGameObject(D.Sub_00706090(TObject(PtrInt(Handle))));
+end;
+
+function GroupOf(Handle: Integer): TXGroup; inline;
+var
+  D: TXDMScript;
+begin
+  D := Sub_00705944;
+  Result := TXGroup(D.Sub_007060D8(Handle));
+end;
+
+{ ValueReader 0x8484D0: split a 64-bit key into its high (A) and low (B) dwords (eax/edx = @A/@B, the Int64 on
+  the stack); ValueReader's port declares this routine with Single parameters, so the unit uses its own copy }
+procedure Sub_008484D0(var A, B: Integer; const X: Int64);
+begin
+  A := Int64Rec(X).Hi;
+  B := Int64Rec(X).Lo;
+end;
+
+function DScriptSetProjectOptionAsString(const Name, Value: AnsiString): Boolean; stdcall; forward;
+function DScriptGetProjectOptionAsString(const Name: AnsiString): AnsiString; stdcall; forward;
+function DScriptGameManagerIsBrushMode: Boolean; stdcall; forward;
+
 const
   XAxis: TAffineVector = (1, 0, 0);
   YAxis: TAffineVector = (0, 1, 0);
@@ -106,87 +189,87 @@ end;
 
 { 0x6A903C }
 function DScriptGetYear:Integer; stdcall;
-begin if Sub_00705944.Sub_00705DB4<>nil then Result:=Sub_00705944.Sub_00705DB4.GetYear else Result:=0;
+begin if DateTimeMgr<>nil then Result:=DateTimeMgr.GetYear else Result:=0;
 end;
 
 { 0x6A9060 }
 procedure DScriptSetYear(year:Integer);stdcall;
 var Obj: TXDateTimeManager;
 begin
- Obj := Sub_00705944.Sub_00705DB4;
- if Obj<>nil then Sub_00705944.Sub_00705DB4.SetYear(Word(year));
+ Obj := DateTimeMgr;
+ if Obj<>nil then DateTimeMgr.SetYear(Word(year));
 end;
 
 { 0x6A9088 }
 function DScriptGetMonth:Integer; stdcall;
-begin if Sub_00705944.Sub_00705DB4<>nil then Result:=Sub_00705944.Sub_00705DB4.GetMonth else Result:=0;
+begin if DateTimeMgr<>nil then Result:=DateTimeMgr.GetMonth else Result:=0;
 end;
 
 { 0x6A90AC }
 procedure DScriptSetMonth(month:Integer);stdcall;
 var Obj: TXDateTimeManager;
 begin
- Obj := Sub_00705944.Sub_00705DB4;
- if Obj<>nil then Sub_00705944.Sub_00705DB4.SetMonth(Word(month));
+ Obj := DateTimeMgr;
+ if Obj<>nil then DateTimeMgr.SetMonth(Word(month));
 end;
 
 { 0x6A90D4 }
 function DScriptGetDay:Integer; stdcall;
-begin if Sub_00705944.Sub_00705DB4<>nil then Result:=Sub_00705944.Sub_00705DB4.GetDay else Result:=0;
+begin if DateTimeMgr<>nil then Result:=DateTimeMgr.GetDay else Result:=0;
 end;
 
 { 0x6A90F8 }
 procedure DScriptSetDay(day:Integer);stdcall;
 var Obj: TXDateTimeManager;
 begin
- Obj := Sub_00705944.Sub_00705DB4;
- if Obj<>nil then Sub_00705944.Sub_00705DB4.SetDay(Word(day));
+ Obj := DateTimeMgr;
+ if Obj<>nil then DateTimeMgr.SetDay(Word(day));
 end;
 
 { 0x6A9120 }
 function DScriptGetHour:Integer; stdcall;
-begin if Sub_00705944.Sub_00705DB4<>nil then Result:=Sub_00705944.Sub_00705DB4.GetHour else Result:=0;
+begin if DateTimeMgr<>nil then Result:=DateTimeMgr.GetHour else Result:=0;
 end;
 
 { 0x6A9144 }
 procedure DScriptSetHour(hour:Integer);stdcall;
 var Obj: TXDateTimeManager;
 begin
- Obj := Sub_00705944.Sub_00705DB4;
- if Obj<>nil then Sub_00705944.Sub_00705DB4.SetHour(Word(hour));
+ Obj := DateTimeMgr;
+ if Obj<>nil then DateTimeMgr.SetHour(Word(hour));
 end;
 
 { 0x6A916C }
 function DScriptGetMinute:Integer; stdcall;
-begin if Sub_00705944.Sub_00705DB4<>nil then Result:=Sub_00705944.Sub_00705DB4.GetMinute else Result:=0;
+begin if DateTimeMgr<>nil then Result:=DateTimeMgr.GetMinute else Result:=0;
 end;
 
 { 0x6A9190 }
 procedure DScriptSetMinute(minute:Integer);stdcall;
 var Obj: TXDateTimeManager;
 begin
- Obj := Sub_00705944.Sub_00705DB4;
- if Obj<>nil then Sub_00705944.Sub_00705DB4.SetMinute(Word(minute));
+ Obj := DateTimeMgr;
+ if Obj<>nil then DateTimeMgr.SetMinute(Word(minute));
 end;
 
 { 0x6A91B8 }
 function DScriptGetSecond:Integer; stdcall;
-begin if Sub_00705944.Sub_00705DB4<>nil then Result:=Sub_00705944.Sub_00705DB4.GetSecond else Result:=0;
+begin if DateTimeMgr<>nil then Result:=DateTimeMgr.GetSecond else Result:=0;
 end;
 
 { 0x6A91DC }
 procedure DScriptSetSecond(second:Integer);stdcall;
 var Obj: TXDateTimeManager;
 begin
- Obj := Sub_00705944.Sub_00705DB4;
- if Obj<>nil then Sub_00705944.Sub_00705DB4.SetSecond(Word(second));
+ Obj := DateTimeMgr;
+ if Obj<>nil then DateTimeMgr.SetSecond(Word(second));
 end;
 
 { 0x6A9204 }
 procedure DScriptClearEditManagerPickedObjects();stdcall;
 begin
 
- if Sub_00705944.Project<>nil then Sub_00705944.Project.EditManager.Field164.Sub_0075E708;
+ if Sub_00705944.Project<>nil then Sub_00705944.Project.EditManager.Field164.Sub_0075E0D0;
 end;
 
 { 0x6A9228 }
@@ -217,30 +300,30 @@ end;
 function DScriptGetAIRegionManagerEnabled():Boolean;stdcall;
 var Obj: TXAIRegionManager;
 begin
- Obj := Sub_00705944.Sub_00705DE0;
- if Obj<>nil then Result:=Sub_00705944.Sub_00705DE0.Enabled else Result:=False;
+ Obj := AIRegionMgr;
+ if Obj<>nil then Result:=AIRegionMgr.Enabled else Result:=False;
 end;
 
 { 0x6A9288 }
 procedure DScriptSetAIRegionManager(enabled:Boolean);stdcall;
 var Obj: TXAIRegionManager;
 begin
- Obj := Sub_00705944.Sub_00705DE0;
- if Obj<>nil then Sub_00705944.Sub_00705DE0.Enabled := enabled;
+ Obj := AIRegionMgr;
+ if Obj<>nil then AIRegionMgr.Enabled := enabled;
 end;
 
 { 0x6A92B0 }
 function DScriptGetCurrentAIRegionName():AnsiString;stdcall;
 begin
 
- if Sub_00705944.Sub_00705DE0.CurrentAIRegion<>nil then Result:=Sub_00705944.Sub_00705DE0.CurrentAIRegion.Name else Result:='';
+ if AIRegionMgr.CurrentAIRegion<>nil then Result:=AIRegionMgr.CurrentAIRegion.Name else Result:='';
 end;
 
 { 0x6A92EC }
 function DScriptGetCurrentAIRegionIncludeEvent():Boolean;stdcall;
 begin
 
- if Sub_00705944.Sub_00705DE0.CurrentAIRegion<>nil then Result:=Sub_00705944.Sub_00705DE0.CurrentIncludeEv else Result:=False;
+ if AIRegionMgr.CurrentAIRegion<>nil then Result:=AIRegionMgr.CurrentIncludeEv else Result:=False;
 end;
 
 { 0x6A9360 }
@@ -271,8 +354,8 @@ end;
 function DScriptCountOfAIRegions():Integer;stdcall;
 var Obj: TXAIRegionManager;
 begin
- Obj := Sub_00705944.Sub_00705DE0;
- if Obj<>nil then Result:=TCollection(Sub_00705944.Sub_00705DE0.AIRegions).GetCount else Result:=0;
+ Obj := AIRegionMgr;
+ if Obj<>nil then Result:=AIRegionMgr.AIRegions.Count else Result:=0;
 end;
 
 { 0x6A9D84 }
@@ -280,9 +363,9 @@ function DScriptGetAIRegionNameByIndex(index:Integer):AnsiString;stdcall;
 label Missing,Branch1,Branch2,Branch3;
 var Value0: TXAIRegionManager;Owner1: TXAIRegion;
 begin
- Value0 := Sub_00705944.Sub_00705DE0;
+ Value0 := AIRegionMgr;
  if (Value0=nil) then goto Missing;
- Owner1 := Sub_00705944.Sub_00705DE0.AIRegions.Sub_00768D30(index);
+ Owner1 := AIRegionMgr.AIRegions.Sub_00768D30(index);
  goto Branch1;
  Missing:
  Owner1 := nil;
@@ -301,9 +384,9 @@ function DScriptGetAIRegionEnabled(const name:AnsiString):Boolean;stdcall;
 label Missing,Branch1,Branch2,Branch3;
 var Value0: TXAIRegionManager;Selected1: TXAIRegion;Selected2:Boolean;
 begin
- Value0 := Sub_00705944.Sub_00705DE0;
+ Value0 := AIRegionMgr;
  if (Value0=nil) then goto Missing;
- Selected1 := Sub_00705944.Sub_00705DE0.AIRegions.Sub_00768E04(name);
+ Selected1 := AIRegionMgr.AIRegions.Sub_00768E04(name);
  goto Branch1;
  Missing:
  Selected1 := nil;
@@ -324,9 +407,9 @@ procedure DScriptSetAIRegionEnabled(const name:AnsiString;enabled:Boolean);stdca
 label Missing,Branch1,Branch2;
 var Value0: TXAIRegionManager;Selected1: TXAIRegion;
 begin
- Value0 := Sub_00705944.Sub_00705DE0;
+ Value0 := AIRegionMgr;
  if (Value0=nil) then goto Missing;
- Selected1 := Sub_00705944.Sub_00705DE0.AIRegions.Sub_00768E04(name);
+ Selected1 := AIRegionMgr.AIRegions.Sub_00768E04(name);
  goto Branch1;
  Missing:
  Selected1 := nil;
@@ -342,9 +425,9 @@ function DScriptGetAIRegionCountOfGameObjects(const name:AnsiString):Integer;std
 label Missing,Branch1,Branch2,Branch3;
 var Value0: TXAIRegionManager;Selected1: TXAIRegion;Selected2: Integer;
 begin
- Value0 := Sub_00705944.Sub_00705DE0;
+ Value0 := AIRegionMgr;
  if (Value0=nil) then goto Missing;
- Selected1 := Sub_00705944.Sub_00705DE0.AIRegions.Sub_00768E04(name);
+ Selected1 := AIRegionMgr.AIRegions.Sub_00768E04(name);
  goto Branch1;
  Missing:
  Selected1 := nil;
@@ -366,12 +449,12 @@ var
   Region: TXAIRegion;
   Item: TXGameObject;
 begin
-  if Sub_00705944.Sub_00705DE0 <> nil then
-    Region := Sub_00705944.Sub_00705DE0.AIRegions.Sub_00768E04(name)
+  if AIRegionMgr <> nil then
+    Region := AIRegionMgr.AIRegions.Sub_00768E04(name)
   else
     Region := nil;
   if Region <> nil then
-    Item := Sub_00766CE0(Region, index)
+    Item := Region.Sub_00766CE0(index)
   else
     Item := nil;
   if Item <> nil then
@@ -386,7 +469,7 @@ Index:Integer):AnsiString; stdcall;
 var
   Region: TXAIRegion;
   Obj: TXGameObject;
-begin if Sub_00705944.Sub_00705DE0<>nil then Region:=Sub_00705944.Sub_00705DE0.AIRegions.Sub_00768E04(Name)else Region:=nil;
+begin if AIRegionMgr<>nil then Region:=AIRegionMgr.AIRegions.Sub_00768E04(Name)else Region:=nil;
 if Region<>nil then Obj:=Region.Sub_00766CE0(Index)else Obj:=nil;
 if Obj<>nil then Result:=Obj.Sub_007C7D48 else Result:='';
 end;
@@ -396,9 +479,9 @@ function DScriptAIRegionDoScanObjects(const name:AnsiString):Integer;stdcall;
 label Missing,Branch1,Branch2,Branch3;
 var Value0: TXAIRegionManager;Owner1: TXAIRegion;Selected2: Integer;
 begin
- Value0 := Sub_00705944.Sub_00705DE0;
+ Value0 := AIRegionMgr;
  if (Value0=nil) then goto Missing;
- Owner1 := Sub_00705944.Sub_00705DE0.AIRegions.Sub_00768E04(name);
+ Owner1 := AIRegionMgr.AIRegions.Sub_00768E04(name);
  goto Branch1;
  Missing:
  Owner1 := nil;
@@ -420,9 +503,9 @@ procedure DScriptAIRegionDoClearObjects(const name:AnsiString);stdcall;
 label Missing,Branch1,Branch2;
 var Value0: TXAIRegionManager;Selected1: TXAIRegion;
 begin
- Value0 := Sub_00705944.Sub_00705DE0;
+ Value0 := AIRegionMgr;
  if (Value0=nil) then goto Missing;
- Selected1 := Sub_00705944.Sub_00705DE0.AIRegions.Sub_00768E04(name);
+ Selected1 := AIRegionMgr.AIRegions.Sub_00768E04(name);
  goto Branch1;
  Missing:
  Selected1 := nil;
@@ -454,9 +537,9 @@ function DScriptGetAIRegionCountOfGroups(const name:AnsiString):Integer;stdcall;
 label Missing,Branch1,Branch2,Branch3;
 var Value0: TXAIRegionManager;Selected1: TXAIRegion;Selected2: Integer;
 begin
- Value0 := Sub_00705944.Sub_00705DE0;
+ Value0 := AIRegionMgr;
  if (Value0=nil) then goto Missing;
- Selected1 := Sub_00705944.Sub_00705DE0.AIRegions.Sub_00768E04(name);
+ Selected1 := AIRegionMgr.AIRegions.Sub_00768E04(name);
  goto Branch1;
  Missing:
  Selected1 := nil;
@@ -478,8 +561,8 @@ var
   Region: TXAIRegion;
   Item: TXGroup;
 begin
-  if Sub_00705944.Sub_00705DE0 <> nil then
-    Region := Sub_00705944.Sub_00705DE0.AIRegions.Sub_00768E04(name)
+  if AIRegionMgr <> nil then
+    Region := AIRegionMgr.AIRegions.Sub_00768E04(name)
   else
     Region := nil;
   if Region <> nil then
@@ -498,8 +581,8 @@ var
   Region: TXAIRegion;
   Item: TXGroup;
 begin
-  if Sub_00705944.Sub_00705DE0 <> nil then
-    Region := Sub_00705944.Sub_00705DE0.AIRegions.Sub_00768E04(name)
+  if AIRegionMgr <> nil then
+    Region := AIRegionMgr.AIRegions.Sub_00768E04(name)
   else
     Region := nil;
   if Region <> nil then
@@ -515,11 +598,11 @@ end;
 { 0x6AA110 }
 function DScriptGetAIRegionGRHandleByGroupIndex(const name:AnsiString;groupindex:Integer):Integer;stdcall;
 label Missing,Branch1,Branch2,Branch3,Branch4,Branch5;
-var Value0: TXAIRegionManager;Selected1: TXAIRegion;Selected2: Pointer;Selected3: Integer;
+var Value0: TXAIRegionManager;Selected1: TXAIRegion;Selected2: TXGroup;Selected3: Integer;
 begin
- Value0 := Sub_00705944.Sub_00705DE0;
+ Value0 := AIRegionMgr;
  if (Value0=nil) then goto Missing;
- Selected1 := Sub_00705944.Sub_00705DE0.AIRegions.Sub_00768E04(name);
+ Selected1 := AIRegionMgr.AIRegions.Sub_00768E04(name);
  goto Branch1;
  Missing:
  Selected1 := nil;
@@ -544,22 +627,22 @@ end;
 { 0x6AA15C }
 function DScriptGetAIRegionObjectExists(const name:AnsiString;const playername:AnsiString):Boolean;stdcall;
 label Missing,Branch1,Branch2,Branch3;
-var Value0: TXAIRegionManager;Selected1: TXAIRegion;Selected2: Pointer;
+var Value0: TXAIRegionManager;Selected1: TXAIRegion;Selected2: Boolean;
 begin
- Value0 := Sub_00705944.Sub_00705DE0;
+ Value0 := AIRegionMgr;
  if (Value0=nil) then goto Missing;
- Selected1 := Sub_00705944.Sub_00705DE0.AIRegions.Sub_00768E04(name);
+ Selected1 := AIRegionMgr.AIRegions.Sub_00768E04(name);
  goto Branch1;
  Missing:
  Selected1 := nil;
  Branch1:
  if (Selected1=nil) then goto Branch2;
- Selected2 := Sub_00768AB4(Selected1, playername);
- Result:=(Selected2 <> nil);
+ Selected2 := Selected1.Sub_00768AB4(playername);
+ Result:=Selected2;
  goto Branch3;
  Branch2:
- Selected2 := nil;
- Result:=(Selected2 <> nil);
+ Selected2 := False;
+ Result:=Selected2;
  Branch3:
  ;
 end;
@@ -567,22 +650,22 @@ end;
 { 0x6AA19C }
 function DScriptGetAIRegionObjectExists2(const name:AnsiString;const playername:AnsiString;const basename:AnsiString):Boolean;stdcall;
 label Missing,Branch1,Branch2,Branch3;
-var Value0: TXAIRegionManager;Selected1: TXAIRegion;Selected2: Pointer;
+var Value0: TXAIRegionManager;Selected1: TXAIRegion;Selected2: Boolean;
 begin
- Value0 := Sub_00705944.Sub_00705DE0;
+ Value0 := AIRegionMgr;
  if (Value0=nil) then goto Missing;
- Selected1 := Sub_00705944.Sub_00705DE0.AIRegions.Sub_00768E04(name);
+ Selected1 := AIRegionMgr.AIRegions.Sub_00768E04(name);
  goto Branch1;
  Missing:
  Selected1 := nil;
  Branch1:
  if (Selected1=nil) then goto Branch2;
- Selected2 := Sub_00768ACC(Selected1, playername, basename);
- Result:=(Selected2 <> nil);
+ Selected2 := Selected1.Sub_00768ACC(playername, basename);
+ Result:=Selected2;
  goto Branch3;
  Branch2:
- Selected2 := nil;
- Result:=(Selected2 <> nil);
+ Selected2 := False;
+ Result:=Selected2;
  Branch3:
  ;
 end;
@@ -592,15 +675,15 @@ function DScriptGetAIRegionObjectIndex(const name:AnsiString;const playername:An
 label Missing,Branch1,Branch2,Branch3;
 var Value0: TXAIRegionManager;Selected1: TXAIRegion;
 begin
- Value0 := Sub_00705944.Sub_00705DE0;
+ Value0 := AIRegionMgr;
  if (Value0=nil) then goto Missing;
- Selected1 := Sub_00705944.Sub_00705DE0.AIRegions.Sub_00768E04(name);
+ Selected1 := AIRegionMgr.AIRegions.Sub_00768E04(name);
  goto Branch1;
  Missing:
  Selected1 := nil;
  Branch1:
  if (Selected1=nil) then goto Branch2;
- Result:=Sub_00768B18(Selected1, playername, basename);
+ Result:=Selected1.Sub_00768B18(playername, basename);
  goto Branch3;
  Branch2:
  Result:=-1;
@@ -611,22 +694,22 @@ end;
 { 0x6AA224 }
 function DScriptGetAIRegionGroupExists(const name:AnsiString;const playername:AnsiString):Boolean;stdcall;
 label Missing,Branch1,Branch2,Branch3;
-var Value0: TXAIRegionManager;Selected1: TXAIRegion;Selected2: Pointer;
+var Value0: TXAIRegionManager;Selected1: TXAIRegion;Selected2: Boolean;
 begin
- Value0 := Sub_00705944.Sub_00705DE0;
+ Value0 := AIRegionMgr;
  if (Value0=nil) then goto Missing;
- Selected1 := Sub_00705944.Sub_00705DE0.AIRegions.Sub_00768E04(name);
+ Selected1 := AIRegionMgr.AIRegions.Sub_00768E04(name);
  goto Branch1;
  Missing:
  Selected1 := nil;
  Branch1:
  if (Selected1=nil) then goto Branch2;
- Selected2 := Sub_00768C08(Selected1, playername);
- Result:=(Selected2 <> nil);
+ Selected2 := Selected1.Sub_00768C08(playername);
+ Result:=Selected2;
  goto Branch3;
  Branch2:
- Selected2 := nil;
- Result:=(Selected2 <> nil);
+ Selected2 := False;
+ Result:=Selected2;
  Branch3:
  ;
 end;
@@ -634,22 +717,22 @@ end;
 { 0x6AA264 }
 function DScriptGetAIRegionGroupExists2(const name:AnsiString;const playername:AnsiString;const groupname:AnsiString):Boolean;stdcall;
 label Missing,Branch1,Branch2,Branch3;
-var Value0: TXAIRegionManager;Selected1: TXAIRegion;Selected2: Pointer;
+var Value0: TXAIRegionManager;Selected1: TXAIRegion;Selected2: Boolean;
 begin
- Value0 := Sub_00705944.Sub_00705DE0;
+ Value0 := AIRegionMgr;
  if (Value0=nil) then goto Missing;
- Selected1 := Sub_00705944.Sub_00705DE0.AIRegions.Sub_00768E04(name);
+ Selected1 := AIRegionMgr.AIRegions.Sub_00768E04(name);
  goto Branch1;
  Missing:
  Selected1 := nil;
  Branch1:
  if (Selected1=nil) then goto Branch2;
- Selected2 := Sub_00768C20(Selected1, playername, groupname);
- Result:=(Selected2 <> nil);
+ Selected2 := Selected1.Sub_00768C20(playername, groupname);
+ Result:=Selected2;
  goto Branch3;
  Branch2:
- Selected2 := nil;
- Result:=(Selected2 <> nil);
+ Selected2 := False;
+ Result:=Selected2;
  Branch3:
  ;
 end;
@@ -659,15 +742,15 @@ function DScriptGetAIRegionGroupIndex(const name:AnsiString;const playername:Ans
 label Missing,Branch1,Branch2,Branch3;
 var Value0: TXAIRegionManager;Selected1: TXAIRegion;
 begin
- Value0 := Sub_00705944.Sub_00705DE0;
+ Value0 := AIRegionMgr;
  if (Value0=nil) then goto Missing;
- Selected1 := Sub_00705944.Sub_00705DE0.AIRegions.Sub_00768E04(name);
+ Selected1 := AIRegionMgr.AIRegions.Sub_00768E04(name);
  goto Branch1;
  Missing:
  Selected1 := nil;
  Branch1:
  if (Selected1=nil) then goto Branch2;
- Result:=Sub_00768C6C(Selected1, playername, groupname);
+ Result:=Selected1.Sub_00768C6C(playername, groupname);
  goto Branch3;
  Branch2:
  Result:=-1;
@@ -680,9 +763,9 @@ function DScriptGetAIRegionNotifyStateName(const name:AnsiString):AnsiString;std
 label Missing,Branch1,Branch2,Branch3;
 var Value0: TXAIRegionManager;Owner1: TXAIRegion;
 begin
- Value0 := Sub_00705944.Sub_00705DE0;
+ Value0 := AIRegionMgr;
  if (Value0=nil) then goto Missing;
- Owner1 := Sub_00705944.Sub_00705DE0.AIRegions.Sub_00768E04(name);
+ Owner1 := AIRegionMgr.AIRegions.Sub_00768E04(name);
  goto Branch1;
  Missing:
  Owner1 := nil;
@@ -701,7 +784,7 @@ procedure DScriptGetAIRegionExtends(const Name:AnsiString;
 var MinX,MinY,MaxX,MaxY:Single); stdcall;
 var
   Region: TXAIRegion;
-begin if Sub_00705944.Sub_00705DE0<>nil then Region:=Sub_00705944.Sub_00705DE0.AIRegions.Sub_00768E04(Name)else Region:=nil;
+begin if AIRegionMgr<>nil then Region:=AIRegionMgr.AIRegions.Sub_00768E04(Name)else Region:=nil;
 if Region<>nil then begin MinX:=Region.MinX;
 MinY:=Region.MinY;
 MaxX:=Region.MaxX;
@@ -732,10 +815,10 @@ function DScriptGetProjectMode():AnsiString;stdcall;
 label Missing,Branch1;
 begin
  if (Sub_00705944.Project = nil) then goto Missing;
- Result:=Sub_00789B54(Sub_00705944.Project.Mode);
+ Sub_00789B54(Byte(Sub_00705944.Project.Mode), Result);
  goto Branch1;
  Missing:
- Result:=Sub_00789B54(0);
+ Sub_00789B54(0, Result);
  Branch1:
  ;
 end;
@@ -744,7 +827,7 @@ end;
 function DScriptGetProjectModeInt():Integer;stdcall;
 begin
 
- if Sub_00705944.Project<>nil then Result:=Sub_00705944.Project.Mode else Result:=0;
+ if Sub_00705944.Project<>nil then Result:=Ord(Sub_00705944.Project.Mode) else Result:=0;
 end;
 
 { 0x6AA43C }
@@ -753,12 +836,12 @@ var
   Mode: Byte;
   Flag: Boolean;
 begin if SameText(Value, 'pmNone')then Mode:=0 else if SameText(Value, 'pmEdit')then Mode:=1 else Mode:=2;
-if Mode=2 then begin if Sub_00705944.Project.GameManager.FPlayer=nil then Sub_00705944.Project.GameManager.SetPlayer(Sub_00705944.Project.Players.Sub_007907EC(0));
-Sub_00705944.Project.SetMode(Mode);
+if Mode=2 then begin if Sub_00705944.Project.GameManager.FPlayer=nil then Sub_00705944.Project.GameManager.SetPlayer(Sub_00705944.Project.Players.Sub_007907EC(''));
+Sub_00705944.Project.SetMode(TXProjectMode(Mode));
 end else if Mode=1 then begin Flag:=Sub_00705944.Project.GetProgressPauseMode;
-Sub_00705944.Project.SetMode(Mode);
+Sub_00705944.Project.SetMode(TXProjectMode(Mode));
 Sub_00705944.Project.SetProgressPauseMode(Flag);
-end else Sub_00705944.Project.SetMode(Mode);
+end else Sub_00705944.Project.SetMode(TXProjectMode(Mode));
 end;
 
 { 0x6AA528 }
@@ -767,12 +850,12 @@ var
   Mode: Byte;
   Flag: Boolean;
 begin Mode:=Byte(Value);
-if Mode=2 then begin if Sub_00705944.Project.GameManager.FPlayer=nil then Sub_00705944.Project.GameManager.SetPlayer(Sub_00705944.Project.Players.Sub_007907EC(0));
-Sub_00705944.Project.SetMode(Mode);
+if Mode=2 then begin if Sub_00705944.Project.GameManager.FPlayer=nil then Sub_00705944.Project.GameManager.SetPlayer(Sub_00705944.Project.Players.Sub_007907EC(''));
+Sub_00705944.Project.SetMode(TXProjectMode(Mode));
 end else if Mode=1 then begin Flag:=Sub_00705944.Project.GetProgressPauseMode;
-Sub_00705944.Project.SetMode(Mode);
+Sub_00705944.Project.SetMode(TXProjectMode(Mode));
 Sub_00705944.Project.SetProgressPauseMode(Flag);
-end else Sub_00705944.Project.SetMode(Mode);
+end else Sub_00705944.Project.SetMode(TXProjectMode(Mode));
 end;
 
 { 0x6AA5CC }
@@ -780,7 +863,7 @@ procedure DScriptMapWorldUpdateTerrainData(tag:Integer;deltaheight:Single);stdca
 label Missing;
 begin
  if (Sub_00705944.Project = nil) then goto Missing;
- Sub_007D8A14(Sub_00705944.Project.Map.FWorld, Sub_00705944.Project.Map);
+ Sub_00705944.Project.Map.FWorld.Sub_007D8A14(Sub_00705944.Project.Map);
  Missing:
  ;
 end;
@@ -791,7 +874,7 @@ label Missing;
 var Value0:Integer;
 begin
  if (Sub_00705944.Project = nil) then goto Missing;
- Value0 := Sub_00572EE0(Sub_00705944.Project.GetRaces);
+ Value0 := Sub_00705944.Project.GetRaces.Sub_00572EE0;
  Missing:
  Result:=Value0;
  ;
@@ -818,7 +901,7 @@ function DScriptGetBaseNameOfObjectByIndex(const racename:AnsiString;index:Integ
 var Obj: TXRace;
 begin
  Obj := Sub_00705944.Project.GetRaces.Sub_00572DF0(racename);
- if Obj<>nil then Result:=Sub_00572AAC(Obj, index) else Result:='';
+ if Obj<>nil then Result:=Obj.Sub_00572AAC(index) else Result:='';
 end;
 
 { 0x6AA6CC }
@@ -830,8 +913,8 @@ var
   Size: TVector;
 begin Race:=Sub_00705944.Project.GetRaces.Sub_00572DF0(RaceName);
 if Race<>nil then Entry:=Race.Sub_00572ADC(Index)else Entry:=nil;
-if Entry<>nil then begin Size:=Entry.GetLODActor.Sub_0056507C;
-if Entry.GetProperties.FScaleProperty<>nil then begin Size[0]:=Size[0]*Entry.GetProperties.FScaleProperty.FDefaultScale*Entry.GetProperties.FScaleProperty.FDefaultScaleFactor;
+if Entry<>nil then begin Size:=Entry.GetLODActor.Sub_004CA690;
+if Entry.GetProperties.FScaleProperty<>nil then begin Size[0]:=Size[0]*Entry.GetProperties.FScaleProperty.FDefaultScale[0]*Entry.GetProperties.FScaleProperty.FDefaultScaleFactor;
 Size[1]:=Size[1]*Entry.GetProperties.FScaleProperty.FDefaultScale[1]*Entry.GetProperties.FScaleProperty.FDefaultScaleFactor;
 Size[2]:=Size[2]*Entry.GetProperties.FScaleProperty.FDefaultScale[2]*Entry.GetProperties.FScaleProperty.FDefaultScaleFactor;
 end;
@@ -858,7 +941,7 @@ var Value0: TXRace;
 begin
  Value0 := Sub_00705944.Project.GetRaces.Sub_00572DF0(racename);
  if (Value0=nil) then goto Missing;
- Result:=Sub_00573F18(Value0.ObjectCollection, basename);
+ Result:=Value0.ObjectCollection.Sub_00573F18(basename);
  goto Branch1;
  Missing:
  Result:=-1;
@@ -878,7 +961,7 @@ begin Race:=Sub_00705944.Project.GetRaces.Sub_00572DF0(RaceName);
 if Race<>nil then Entry:=Race.Sub_00572ADC(Index)else Entry:=nil;
 LocalMesh:=MeshIndex;
 Result:='';
-if(Entry<>nil)and(Entry.GetLODActor.Sub_005658F4(LocalMesh)<>nil)then Result:=Entry.GetLODActor.Sub_005658F4(LocalMesh).Field8;
+if(Entry<>nil)and(Entry.GetLODActor.Sub_005658F4(LocalMesh)<>nil)then Result:=Entry.GetLODActor.Sub_005658F4(LocalMesh).FName;
 end;
 
 { 0x6AA8B4 }
@@ -908,7 +991,7 @@ begin Race:=Sub_00705944.Project.GetRaces.Sub_00572DF0(RaceName);
 if Race<>nil then Entry:=Race.Sub_00572ADC(Index)else Entry:=nil;
 LocalMesh:=MeshIndex;
 Result:=0;
-if(Entry<>nil)and(Entry.GetProperties.FMaterialProperty<>nil)and(Entry.GetProperties.FMaterialProperty.Sub_0083F060(LocalMesh)<>nil)then Result:=Entry.GetProperties.FMaterialProperty.Sub_0083F060(LocalMesh).Sub_0083E724.Count;
+if(Entry<>nil)and(Entry.GetProperties.FMaterialProperty<>nil)and(Entry.GetProperties.FMaterialProperty.Sub_0083F060(LocalMesh)<>nil)then Result:=Entry.GetProperties.FMaterialProperty.Sub_0083F060(LocalMesh).GetUseableMaterials.Count;
 end;
 
 { 0x6AA994 }
@@ -925,7 +1008,7 @@ if Race<>nil then Entry:=Race.Sub_00572ADC(Index)else Entry:=nil;
 LocalMesh:=MeshIndex;
 LocalMaterial:=MaterialIndex;
 Result:='';
-if(Entry<>nil)and(Entry.GetProperties.FMaterialProperty<>nil)and(Entry.GetProperties.FMaterialProperty.Sub_0083F060(LocalMesh)<>nil)and(LocalMaterial>=0)and(LocalMaterial<Entry.GetProperties.FMaterialProperty.Sub_0083F060(LocalMesh).Sub_0083E724.Count)then Result:=Entry.GetProperties.FMaterialProperty.Sub_0083F060(LocalMesh).Sub_0083E724[LocalMaterial];
+if(Entry<>nil)and(Entry.GetProperties.FMaterialProperty<>nil)and(Entry.GetProperties.FMaterialProperty.Sub_0083F060(LocalMesh)<>nil)and(LocalMaterial>=0)and(LocalMaterial<Entry.GetProperties.FMaterialProperty.Sub_0083F060(LocalMesh).GetUseableMaterials.Count)then Result:=Entry.GetProperties.FMaterialProperty.Sub_0083F060(LocalMesh).GetUseableMaterials[LocalMaterial];
 end;
 
 { 0x6AAA48 }
@@ -937,24 +1020,24 @@ var
 begin Race:=Sub_00705944.Project.GetRaces.Sub_00572DF0(RaceName);
 if Race<>nil then Entry:=Race.Sub_00572ADC(Index)else Entry:=nil;
 Result:=False;
-if(Entry<>nil)and(Entry.GetProperties<>nil)and(Entry.GetProperties.FDesignProperty<>nil)then Result:=Entry.GetProperties.FDesignProperty.FVisibleAtDesignTime;
+if(Entry<>nil)and(Entry.GetProperties<>nil)and(Entry.GetProperties.FDesignProperty<>nil)then Result:=Entry.GetProperties.FDesignProperty.VisibleAtDesignTime;
 end;
 
 { 0x6AAAA8 }
 function DScriptGameObjectRayCast(x:Single;z:Single):Integer;stdcall;
 begin
- Sub_00705944.Field5C.Sub_0089DE2C;
- Sub_008233F4(Sub_00705944.Project.GetSpacePartition, Sub_00705944.Field5C, x, z);
- Result:=Sub_00705944.Field5C.Count;
+ Sub_00705944.F5C.Clear;
+ Sub_00705944.Project.GetSpacePartition.QueryDecalsAt(Sub_00705944.F5C, x, z);
+ Result:=Sub_00705944.F5C.Count;
  ;
 end;
 
 { 0x6AAAEC }
 function DScriptGameObjectRayCastByRadius(x:Single;y:Single;radius:Single):Integer;stdcall;
 begin
- Sub_00705944.Field5C.Sub_0089DE2C;
- Sub_008231C0(Sub_00705944.Project.GetSpacePartition, Sub_00705944.Field5C, x, y, radius);
- Result:=Sub_00705944.Field5C.Count;
+ Sub_00705944.F5C.Clear;
+ Sub_00705944.Project.GetSpacePartition.QueryDecalsCircle(Sub_00705944.F5C, x, y, radius);
+ Result:=Sub_00705944.F5C.Count;
  ;
 end;
 
@@ -962,13 +1045,13 @@ end;
 function DScriptGameObjectRayCastMouseRay:Integer; stdcall;
 var
   Ray: TVector;
-begin Sub_00705944.Field5C.Sub_0089DE2C;
-Ray:=Sub_00705944.Project.Sub_00717620;
-Sub_00705944.Project.GetSpacePartition.Sub_0082176C(Sub_00705944.Field5C, Sub_004A215C(Sub_00705944.Project.GetCamera.Sub_004CA428), Sub_004A215C(Ray));
-LastMouseRayX:=Ray[0];
-LastMouseRayY:=Ray[1];
-LastMouseRayZ:=Ray[2];
-Result:=Sub_00705944.Field5C.Count;
+begin Sub_00705944.F5C.Clear;
+Sub_00705944.Project.Sub_00717620(Ray);
+Sub_00705944.Project.GetSpacePartition.RayCastObjects(Sub_00705944.F5C, Sub_004A215C(Sub_00705944.Project.GetCamera.Sub_004CA428), Sub_004A215C(Ray));
+G0090448C:=Ray[0];
+G00904490:=Ray[1];
+G00904494:=Ray[2];
+Result:=Sub_00705944.F5C.Count;
 end;
 
 { 0x6AABD4 }
@@ -1003,30 +1086,30 @@ end;
 
 { 0x6AAD2C }
 procedure DScriptGameObjectSortRayCastList; stdcall;
-begin Sub_00705944.Project.GetSpacePartition.Sub_008216CC(Sub_00705944.Field5C, Sub_004A215C(Sub_00705944.Project.GetCamera.Sub_004CA428));
+begin Sub_00705944.Project.GetSpacePartition.SortByDistance(Sub_00705944.F5C, Sub_004A215C(Sub_00705944.Project.GetCamera.Sub_004CA428));
 end;
 
 { 0x6AAD74 }
 function DScriptGetGameObjectRayCastByIndex(index: Integer): Integer; stdcall;
 begin
-  if (index < 0) or (index >= Sub_00705944.Field5C.Count) then
+  if (index < 0) or (index >= Sub_00705944.F5C.Count) then
     Result := 0
   else
-    Result := Integer(PtrInt(Sub_00705944.Field5C.Sub_0089DF30(index)));
+    Result := Integer(PtrInt(Sub_00705944.F5C.Sub_0089DF30(index)));
 end;
 
 { 0x6AADA4 }
 function DScriptGetGameObjectRayCastCount():Integer;stdcall;
 begin
 
- Result:=Sub_00705944.Field5C.Count;
+ Result:=Sub_00705944.F5C.Count;
 end;
 
 { 0x6AADB0 }
 procedure DScriptClearGameManagerPickedObjects();stdcall;
 begin
 
- if Sub_00705944.Project<>nil then Sub_00705944.Project.GameManager.FPickedObjects.Sub_0075E708;
+ if Sub_00705944.Project<>nil then Sub_00705944.Project.GameManager.FPickedObjects.Sub_0075E0D0;
 end;
 
 { 0x6AADD4 }
@@ -1037,9 +1120,9 @@ var
   Last: TAffineVector;
   Hit: TAffineVector;
 begin if Sub_00705944.Project.GameManager<>nil then begin Position:=Sub_004A215C(Sub_00705944.Project.GetCamera.Sub_004CA428);
-Last:=Sub_004D1B94(Sub_00705944.Project.Viewer.GetBuffer, Sub_00705944.Project.Field94, Sub_00705944.Project.Field98);
-Last:=Sub_004A27A4(Position, Sub_00510528(Position, Last), Sub_00705944.Project.GetCamera.DirectDepthOfView);
-Sub_00705944.Project.GameManager.Sub_0073FA38(Sub_00705944.Field5C, Position, Last, Obj, Hit);
+Last:=Sub_00705944.Project.Viewer.GetBuffer.Sub_004D1B94(Sub_00705944.Project.FMouseX, Sub_00705944.Project.FMouseY);
+Last:=Sub_004A27A4(Position, Sub_00510528(Position, Last), Sub_00705944.Project.GetCamera.FDepthOfView);
+Sub_00705944.Project.GameManager.Sub_0073FA38(Sub_00705944.F5C, Position, Last, Obj, Hit);
 if Obj<>nil then Result:=Integer(PtrInt(Obj))else Result:=0;
 end else Result:=0;
 end;
@@ -1059,7 +1142,7 @@ Last[0]:=X1;
 Last[1]:=Y1;
 Last[2]:=Z1;
 Hit:=Last;
-Sub_00705944.Project.GameManager.Sub_0073FA38(Sub_00705944.Field5C, First, Last, Obj, Hit);
+Sub_00705944.Project.GameManager.Sub_0073FA38(Sub_00705944.F5C, First, Last, Obj, Hit);
 HitX:=Hit[0];
 HitY:=Hit[1];
 HitZ:=Hit[2];
@@ -1107,7 +1190,7 @@ end;
 { 0x6AB050 }
 procedure DScriptSetStretchBrushFadeTime(value:Single);stdcall;
 begin
- Sub_00795D64(Sub_00705944.Project.GameManager.GetStretchBrush, value);
+ Sub_00705944.Project.GameManager.GetStretchBrush.Sub_00795D64(value);
  ;
 end;
 
@@ -1121,7 +1204,7 @@ end;
 { 0x6AB090 }
 procedure DScriptSetStretchBrushFadeInTime(value:Single);stdcall;
 begin
- Sub_00795DC0(Sub_00705944.Project.GameManager.GetStretchBrush, value);
+ Sub_00705944.Project.GameManager.GetStretchBrush.Sub_00795DC0(value);
  ;
 end;
 
@@ -1146,9 +1229,9 @@ var Data0: TXFormationLogicBase;
 begin
  if (Sub_00705944.Project.GameManager.FField0829 = nil) then goto Missing;
  Data0 := Sub_00705944.Project.GameManager.FField0829;
- dirx := Data0.Field10;
- diry := Data0.Field14;
- dirz := Data0.Field18;
+ dirx := Data0.FDirection[0];
+ diry := Data0.FDirection[1];
+ dirz := Data0.FDirection[2];
  Missing:
  ;
 end;
@@ -1158,7 +1241,7 @@ function DScriptGetStretchBrushAngleByDir(X,Y:Single):Single; stdcall;
 var
   Direction: TAffineVector;
 begin if Sub_00705944.Project.GameManager.FField0829<>nil then begin Direction:=MakeAffine3(X, 0, Y);
-Result:=Sub_00705944.Project.GameManager.FField0829.Sub_00792458(Direction);
+Result:=Sub_00792458(Sub_00705944.Project.GameManager.FField0829, Direction);
 end else Result:=0;
 end;
 
@@ -1167,7 +1250,7 @@ procedure DScriptGetStretchBrushDirByAngle(Angle:Single;
 var X,Y:Single); stdcall;
 var
   Direction: TAffineVector;
-begin if Sub_00705944.Project.GameManager.FField0829<>nil then begin Direction:=Sub_00705944.Project.GameManager.FField0829.Sub_007924E0(Angle);
+begin if Sub_00705944.Project.GameManager.FField0829<>nil then begin Direction:=Sub_007924E0(Sub_00705944.Project.GameManager.FField0829, Angle);
 X:=Direction[0];
 Y:=Direction[2];
 end else begin X:=0;
@@ -1179,28 +1262,28 @@ end;
 function DScriptGetStretchBrushCollisionPriority():Integer;stdcall;
 begin
 
- if Sub_00705944.Project.GameManager.FField0829<>nil then Result:=Sub_00705944.Project.GameManager.FField0829.Field38.Field14 else Result:=0;
+ if Sub_00705944.Project.GameManager.FField0829<>nil then Result:=Sub_00705944.Project.GameManager.FField0829.FCollisionInterface.FPriority else Result:=0;
 end;
 
 { 0x6AB210 }
 procedure DScriptSetStretchBrushCollisionPriority(val:Integer);stdcall;
 begin
 
- if Sub_00705944.Project.GameManager.FField0829<>nil then Sub_00705944.Project.GameManager.FField0829.Field38.Field14 := val;
+ if Sub_00705944.Project.GameManager.FField0829<>nil then Sub_00705944.Project.GameManager.FField0829.FCollisionInterface.FPriority := val;
 end;
 
 { 0x6AB248 }
 function DScriptGetStretchBrushTestPriorityOption:AnsiString; stdcall;
 var
   Priority: Byte;
-begin if Sub_00705944.Project.GameManager.FField0829<>nil then begin Priority:=Sub_00705944.Project.GameManager.FField0829.Field38.Field28;
-Result:=BrushPriorityNames[Priority];
+begin if Sub_00705944.Project.GameManager.FField0829<>nil then begin Priority:=Ord(Sub_00705944.Project.GameManager.FField0829.FCollisionInterface.FTestPriorityOption);
+Result:=CollisionTestPriorityOptionNames[TXCollisionTestPriorityOption(Priority)];
 end else Result:='';
 end;
 
 { 0x6AB2A0 }
 procedure DScriptSetStretchBrushTestPriorityOption(Value:AnsiString); stdcall;
-begin if Sub_00705944.Project.GameManager.FField0829<>nil then with Sub_00705944.Project.GameManager.FField0829.Field38 do Priority:=Sub_00895358(BrushPriorityNames, Value, Priority);
+begin if Sub_00705944.Project.GameManager.FField0829<>nil then with Sub_00705944.Project.GameManager.FField0829.FCollisionInterface do FTestPriorityOption:=TXCollisionTestPriorityOption(Sub_00895358(CollisionTestPriorityOptionNames, Value, Ord(FTestPriorityOption)));
 end;
 
 { 0x6AB320 }
@@ -1211,16 +1294,16 @@ var
   I: Integer;
 begin
   Result := False;
-  Group := Sub_00705944.Sub_007060D8(grhandle);
+  Group := GroupOf(grhandle);
   if Group <> nil then
   begin
     Brush := Sub_00705944.Project.GameManager.GetStretchBrush;
     for I := 0 to Brush.FField0364.Count do
-      if Brush.FField0364.Sub_0079AC88(I).Group = Group then
+      if Brush.FField0364.Sub_0079AC88(I).FGroup = Group then
       begin
-        if (row > -1) and (High(Brush.FField0364.Sub_0079AC88(I).Values) >= row) and
-           (col > -1) and (High(Brush.FField0364.Sub_0079AC88(I).Values[row]) >= col) then
-          Result := Brush.FField0364.Sub_0079AC88(I).Values[row][col];
+        if (row > -1) and (High(Brush.FField0364.Sub_0079AC88(I).Occupied) >= row) and
+           (col > -1) and (High(Brush.FField0364.Sub_0079AC88(I).Occupied[row]) >= col) then
+          Result := Brush.FField0364.Sub_0079AC88(I).Occupied[row][col];
         Break;
       end;
   end;
@@ -1233,16 +1316,16 @@ var
   Brush: TXStretchBrush;
   I: Integer;
 begin
-  Group := Sub_00705944.Sub_007060D8(grhandle);
+  Group := GroupOf(grhandle);
   if Group <> nil then
   begin
     Brush := Sub_00705944.Project.GameManager.GetStretchBrush;
     for I := 0 to Brush.FField0364.Count do
-      if Brush.FField0364.Sub_0079AC88(I).Group = Group then
+      if Brush.FField0364.Sub_0079AC88(I).FGroup = Group then
       begin
-        if (row > -1) and (High(Brush.FField0364.Sub_0079AC88(I).Values) >= row) and
-           (col > -1) and (High(Brush.FField0364.Sub_0079AC88(I).Values[row]) >= col) then
-          Brush.FField0364.Sub_0079AC88(I).Values[row][col] := value;
+        if (row > -1) and (High(Brush.FField0364.Sub_0079AC88(I).Occupied) >= row) and
+           (col > -1) and (High(Brush.FField0364.Sub_0079AC88(I).Occupied[row]) >= col) then
+          Brush.FField0364.Sub_0079AC88(I).Occupied[row][col] := value;
         Break;
       end;
   end;
@@ -1268,7 +1351,7 @@ var Vector0: TAffineVector;Data1: TXGameManager;
 begin
  Vector0 := MakeAffine3(startx, starty, startz);
  Data1 := Sub_00705944.Project.GameManager;
- Data1.FField0839:=Vector0[0];
+ Data1.FField0839[0]:=Vector0[0];
  Data1.FField0839[1]:=Vector0[1];
  Data1.FField0839[2]:=Vector0[2];
  ;
@@ -1280,7 +1363,7 @@ var Vector0: TAffineVector;Data1: TXGameManager;
 begin
  Vector0 := MakeAffine3(endx, endy, endz);
  Data1 := Sub_00705944.Project.GameManager;
- Data1.FField0837:=Vector0[0];
+ Data1.FField0837[0]:=Vector0[0];
  Data1.FField0837[1]:=Vector0[1];
  Data1.FField0837[2]:=Vector0[2];
  ;
@@ -1299,7 +1382,7 @@ var Vector0: TAffineVector;Data1: TXGameManager;
 begin
  Vector0 := MakeAffine3(dirx, diry, dirz);
  Data1 := Sub_00705944.Project.GameManager;
- Data1.FField0838:=Vector0[0];
+ Data1.FField0838[0]:=Vector0[0];
  Data1.FField0838[1]:=Vector0[1];
  Data1.FField0838[2]:=Vector0[2];
  ;
@@ -1309,7 +1392,7 @@ end;
 function DScriptGetUserStretchGroupsCount():Integer;stdcall;
 begin
 
- Result:=Sub_0079AF6C(Sub_00705944.Project.GameManager.FField0827);
+ Result:=Sub_00705944.Project.GameManager.FField0827.Sub_0079AF6C;
 end;
 
 { 0x6AB5FC }
@@ -1319,8 +1402,8 @@ var Input0:Integer;Selected1: Integer;
 begin
  Input0 := index;
  if (Input0<0) then goto Missing;
- if (Input0>=Sub_0079AF6C(Sub_00705944.Project.GameManager.FField0827)) then goto Missing;
- Selected1 := Sub_00705944.Project.GameManager.FField0827.Infos.Sub_0079AC88(Input0).Field4.Sub_007B03C0;
+ if (Input0>=Sub_00705944.Project.GameManager.FField0827.Sub_0079AF6C) then goto Missing;
+ Selected1 := Sub_00705944.Project.GameManager.FField0827.Infos.Sub_0079AC88(Input0).FGroup.Sub_007B03C0;
  Result:=Integer(Selected1);
  goto Branch1;
  Missing:
@@ -1337,8 +1420,8 @@ var Input0:Integer;Selected1: Pointer;
 begin
  Input0 := index;
  if (Input0<0) then goto Missing;
- if (Input0>=Sub_0079AF6C(Sub_00705944.Project.GameManager.FField0827)) then goto Missing;
- Selected1 := Sub_00705944.Project.GameManager.FField0827.Infos.Sub_0079AC88(Input0).Field54;
+ if (Input0>=Sub_00705944.Project.GameManager.FField0827.Sub_0079AF6C) then goto Missing;
+ Selected1 := Sub_00705944.Project.GameManager.FField0827.Infos.Sub_0079AC88(Input0).Member1264;
  Result:=Integer(PtrInt(Selected1));
  goto Branch1;
  Missing:
@@ -1355,10 +1438,10 @@ var Input0:Integer;
 begin
  Input0 := index;
  if (Input0<0) then goto Missing;
- if (Input0>=Sub_0079AF6C(Sub_00705944.Project.GameManager.FField0827)) then goto Missing;
- x := Sub_00705944.Project.GameManager.FField0827.Infos.Sub_0079AC88(Input0).Field58;
- y := Sub_00705944.Project.GameManager.FField0827.Infos.Sub_0079AC88(Input0).Field5C;
- z := Sub_00705944.Project.GameManager.FField0827.Infos.Sub_0079AC88(Input0).Field60;
+ if (Input0>=Sub_00705944.Project.GameManager.FField0827.Sub_0079AF6C) then goto Missing;
+ x := Sub_00705944.Project.GameManager.FField0827.Infos.Sub_0079AC88(Input0).Member1262[0];
+ y := Sub_00705944.Project.GameManager.FField0827.Infos.Sub_0079AC88(Input0).Member1262[1];
+ z := Sub_00705944.Project.GameManager.FField0827.Infos.Sub_0079AC88(Input0).Member1262[2];
  Missing:
  ;
 end;
@@ -1369,7 +1452,7 @@ var
   Group: TXGroup;
   I: Integer;
 begin
-  Group := Sub_00705944.Sub_007060D8(grhandle);
+  Group := GroupOf(grhandle);
   if Group <> nil then
     for I := 0 to Sub_00705944.Project.GameManager.FField0827.Sub_0079AF6C - 1 do
       if Pointer(Group) = Pointer(Sub_00705944.Project.GameManager.FField0827.Sub_0079AF38(I)) then
@@ -1383,7 +1466,7 @@ end;
 procedure DScriptUserStretchGroupsCopyToTemporary();stdcall;
 begin
 
- Sub_0079B074(Sub_00705944.Project.GameManager.FField0827);
+ Sub_00705944.Project.GameManager.FField0827.Sub_0079B074;
 end;
 
 { 0x6AB7C8 }
@@ -1392,9 +1475,9 @@ label Missing;
 var Vector0: TAffineVector;
 begin
  if (Sub_00705944.Project = nil) then goto Missing;
- Vector0.X:=x;
- Vector0.Y:=y;
- Vector0.Z:=z;
+ Vector0[0]:=x;
+ Vector0[1]:=y;
+ Vector0[2]:=z;
  Sub_005F2A70(Sub_00705944.Project.GameManager.FPickedObjects.FObjects, @Vector0);
  Missing:
  ;
@@ -1627,7 +1710,7 @@ end;
 { 0x6AC3A4 }
 function DScriptGetCurrentMapFileName: AnsiString; stdcall;
 begin
-  Result := Sub_00846868(Application.ExeName, Sub_00705944.Project.FileNameGameMap);
+  Sub_00846868(Application.ExeName, Sub_00705944.Project.FileNameGameMap, Result);
 end;
 
 { 0x6AC400 }
@@ -1750,14 +1833,14 @@ function DScriptGetCurrentTime():Single;stdcall;
 label Missing;
 begin
  if (Sub_00705944.Project = nil) then goto Missing;
- Result:=Sub_00705944.Project.Cadencer.FCurrentTime;
+ Result:=Sub_00705944.Project.Cadencer.CurrentTime;
  Missing:
  ;
 end;
 
 { 0x6AC778 }
 function DScriptGetTotalTime:Single; stdcall;
-begin if Sub_00705944.Project<>nil then if Sub_00705944.Project.RecordManager.FField0328=True then Result:=Sub_00705944.Project.RecordManager.FField0604/Sub_00872CE4.GetNormalSpeedFactor else Result:=Sub_00705944.Project.RecordManager.FField0680/Sub_00872CE4.GetNormalSpeedFactor;
+begin if Sub_00705944.Project<>nil then if Sub_00705944.Project.RecordManager.FField0328=1 then Result:=PDouble(@Sub_00705944.Project.RecordManager.FField0604)^/Sub_00872CE4.GetNormalSpeedFactor else Result:=Sub_00705944.Project.RecordManager.FField0680/Sub_00872CE4.GetNormalSpeedFactor;
 end;
 
 { 0x6AC7F4 }
@@ -1773,7 +1856,7 @@ end;
 { 0x6AC864 }
 function DScriptGetRealTime():Single;stdcall;
 begin
- Result:=GetTime;
+ Result:=SysUtils.Time;
 end;
 
 { 0x6AC874 }
@@ -1800,8 +1883,8 @@ end;
 procedure DScriptPlayerSwitchToByHandle(plhandle:Integer;const state:AnsiString);stdcall;
 var Obj: TXPlayer;
 begin
- Obj := Sub_00705944.Sub_00706180(plhandle);
- if Obj<>nil then Sub_0078F664(Obj, state);
+ Obj := PlayerOf(plhandle);
+ if Obj<>nil then Obj.Sub_0078F664(state);
 end;
 
 { 0x6AC924 }
@@ -1811,7 +1894,7 @@ var Value0: TXLODActorLibItem;
 begin
  Value0 := TXLODActorLibrary(Sub_00705944.Project.Resource.FLODActorLibrary).Sub_00567E5C(lodactorname);
  if (Value0=nil) then goto Missing;
- Value0.SetLODActorLoaded(Byte(1));
+ Value0.SetLODActorLoaded(True);
  Missing:
  ;
 end;
@@ -1827,8 +1910,8 @@ var
 begin Race:=Sub_00705944.Project.GetRaces.Sub_00572DF0(RaceName);
 if Race<>nil then begin Entry:=Race.ObjectCollection.Sub_00573F58(Base);
 if Entry<>nil then begin Entry.SetLODActorLoaded(True);
-if Entry.GetProperties.FMaterialProperty<>nil then for I:=0 to Entry.GetProperties.FMaterialProperty.GetMeshMaterialsCount-1 do for J:=0 to Entry.GetProperties.FMaterialProperty.Sub_0083F060(I).Sub_0083E724.Count-1 do begin Material:=Entry.GetLODActor.Material.MaterialLibrary.Sub_004F20B4(Entry.GetProperties.FMaterialProperty.Sub_0083F060(I).Sub_0083E724[J]);
-if Material<>nil then Material.SetRequested(True);
+if Entry.GetProperties.FMaterialProperty<>nil then for I:=0 to Entry.GetProperties.FMaterialProperty.GetMeshMaterialsCount-1 do for J:=0 to Entry.GetProperties.FMaterialProperty.Sub_0083F060(I).GetUseableMaterials.Count-1 do begin Material:=Entry.GetLODActor.Material.MaterialLibrary.Sub_004F20B4(Entry.GetProperties.FMaterialProperty.Sub_0083F060(I).GetUseableMaterials[J]);
+if Material<>nil then Material.Requested := True;
 end;
 end;
 end;
@@ -1839,9 +1922,9 @@ procedure DScriptProjectLoadDecalMaterial(const libmat:AnsiString);stdcall;
 label Missing;
 var Value0: Pointer;
 begin
- Value0 := Sub_00870B20(TXDecalCollection(Sub_00705944.Project.Resource.FDecalCollection).MaterialLibraryInterface, libmat);
+ Value0 := TXDecalCollection(Sub_00705944.Project.Resource.FDecalCollection).MaterialLibraryInterface.Sub_00870B20(libmat);
  if (Value0=nil) then goto Missing;
- TOSWLibMaterial(Value0).SetRequested(Byte(1));
+ TOSWLibMaterial(Value0).Requested := True;
  Missing:
  ;
 end;
@@ -1851,8 +1934,8 @@ procedure DScriptProjectLoadPFXMaterial(const Name:AnsiString); stdcall;
 var
   I: Integer;
   Material: TOSWLibMaterial;
-begin if Name=''then for I:=0 to Sub_00705944.Project.Resource.FPFXMaterialLibrary.GetCountMaterials-1 do Sub_00705944.Project.Resource.FPFXMaterialLibrary.MaterialLibrary.Materials.Sub_004F0BE4(I).SetRequested(True)else begin Material:=Sub_00705944.Project.Resource.FPFXMaterialLibrary.Sub_00870B20(Name);
-if Material<>nil then Material.SetRequested(True);
+begin if Name=''then for I:=0 to Sub_00705944.Project.Resource.FPFXMaterialLibrary.GetCountMaterials-1 do Sub_00705944.Project.Resource.FPFXMaterialLibrary.MaterialLibrary.Materials.Sub_004F0BE4(I).Requested := True else begin Material:=Sub_00705944.Project.Resource.FPFXMaterialLibrary.Sub_00870B20(Name);
+if Material<>nil then Material.Requested := True;
 end;
 end;
 
@@ -1860,62 +1943,62 @@ end;
 procedure DScriptSetCurrentScenarioName(const name:AnsiString);stdcall;
 var Obj: TXPlayers;
 begin
- Obj := Sub_00705944.Sub_00705DBC;
- if Obj<>nil then Sub_007A4C00(Sub_00705944.Sub_00705DBC.Field44, name);
+ Obj := PlayersOf;
+ if Obj<>nil then Sub_007A4C00(PlayersOf.FScenarios, name);
 end;
 
 { 0x6ACB60 }
 procedure DScriptSetCurrentScenarioIndex(index:Integer);stdcall;
 var Obj: TXPlayers;
 begin
- Obj := Sub_00705944.Sub_00705DBC;
- if Obj<>nil then Sub_007A4BBC(Sub_00705944.Sub_00705DBC.Field44, index);
+ Obj := PlayersOf;
+ if Obj<>nil then Sub_007A4BBC(PlayersOf.FScenarios, index);
 end;
 
 { 0x6ACB8C }
 procedure DScriptBeginPlayingCurrentScenario();stdcall;
 var Obj: TXPlayers;Target1: Pointer;
 begin
- Obj := Sub_00705944.Sub_00705DBC;
- if Obj<>nil then begin Target1:=Sub_007A4B94(Sub_00705944.Sub_00705DBC.Field44);if Target1<>nil then begin Sub_007A4A74(Sub_007A4B94(Sub_00705944.Sub_00705DBC.Field44)); end; end;
+ Obj := PlayersOf;
+ if Obj<>nil then begin Target1:=Sub_007A4B94(PlayersOf.FScenarios);if Target1<>nil then begin Sub_007A4B94(PlayersOf.FScenarios).Sub_007A4A74; end; end;
 end;
 
 { 0x6ACBC8 }
 procedure DScriptEndPlayingCurrentScenario();stdcall;
 var Obj: TXPlayers;Target1: Pointer;
 begin
- Obj := Sub_00705944.Sub_00705DBC;
- if Obj<>nil then begin Target1:=Sub_007A4B94(Sub_00705944.Sub_00705DBC.Field44);if Target1<>nil then begin Sub_007A4A88(Sub_007A4B94(Sub_00705944.Sub_00705DBC.Field44)); end; end;
+ Obj := PlayersOf;
+ if Obj<>nil then begin Target1:=Sub_007A4B94(PlayersOf.FScenarios);if Target1<>nil then begin Sub_007A4B94(PlayersOf.FScenarios).Sub_007A4A88; end; end;
 end;
 
 { 0x6ACC04 }
 procedure DScriptPlayCurrentScenarioImmediately; stdcall;
 begin
-  Sub_00705944.Field6C := True;
-  if (Sub_00705944.Sub_00705DBC <> nil) and (Sub_007A4B94(Sub_00705944.Sub_00705DBC.Field44) <> nil) then
-    Sub_007A4A90(Sub_007A4B94(Sub_00705944.Sub_00705DBC.Field44));
-  Sub_00705944.Field6C := False;
+  Sub_00705944.F6C := True;
+  if (PlayersOf <> nil) and (Sub_007A4B94(PlayersOf.FScenarios) <> nil) then
+    Sub_007A4B94(PlayersOf.FScenarios).Sub_007A4A90;
+  Sub_00705944.F6C := False;
 end;
 
 { 0x6ACC54 }
 function DScriptIsPlayingCurrentScenarioImmediately():Boolean;stdcall;
 begin
 
- Result:=Sub_00705944.Field6C;
+ Result:=Sub_00705944.F6C;
 end;
 
 { 0x6ACC60 }
 procedure DScriptDestroyEditManagerPickedObjects();stdcall;
 begin
 
- Sub_0075E49C(Sub_00705944.Project.EditManager.Field164);
+ Sub_00705944.Project.EditManager.Field164.Sub_0075E49C;
 end;
 
 { 0x6ACC78 }
 procedure DScriptDestroyGameManagerPickedObjects();stdcall;
 begin
 
- Sub_0075E49C(Sub_00705944.Project.GameManager.FPickedObjects);
+ Sub_00705944.Project.GameManager.FPickedObjects.Sub_0075E49C;
 end;
 
 { 0x6ACC90 }
@@ -1937,7 +2020,7 @@ function DScriptSetProjectOptionAsInteger(const aoption:AnsiString;avalue:Intege
 var Text1:AnsiString;Value1:Boolean;
 begin
  Text1 := IntToStr(avalue);
- Value1 := Sub_006ACECC(aoption, Text1);
+ Value1 := DScriptSetProjectOptionAsString(aoption, Text1);
  Result:=Value1;
  ;
 end;
@@ -1947,7 +2030,7 @@ function DScriptSetProjectOptionAsBoolean(const aoption:AnsiString;avalue:Boolea
 var Text1:AnsiString;Value1:Boolean;
 begin
  Text1 := BoolToStr(avalue, False);
- Value1 := Sub_006ACECC(aoption, Text1);
+ Value1 := DScriptSetProjectOptionAsString(aoption, Text1);
  Result:=Value1;
  ;
 end;
@@ -2004,15 +2087,15 @@ end;
 procedure DScriptProjectSaveOptions();stdcall;
 begin
 
- Sub_007110D0(Sub_00705944.Project);
+ Sub_00705944.Project.Sub_007110D0;
 end;
 
 { 0x6AE460 }
 procedure DScriptGameManagerCancelBrush; stdcall;
 begin
   if DScriptGameManagerIsBrushMode then
-    Sub_00795CCC(Sub_00705944.Project.GameManager.GetStretchBrush, True);
-  Sub_00742890(Sub_00705944.Project.GameManager, True);
+    Sub_00705944.Project.GameManager.GetStretchBrush.Sub_00795CCC(True);
+  Sub_00705944.Project.GameManager.Sub_00742890(True);
 end;
 
 { 0x6AE494 }
@@ -2020,9 +2103,9 @@ function DScriptGameManagerIsStretchBrushMode():Boolean;stdcall;
 label Missing,Branch1;
 var Value0:Boolean;Value1:Boolean;
 begin
- Value0 := Sub_007415A0(Sub_00705944.Project.GameManager, Byte(2));
+ Value0 := Sub_00705944.Project.GameManager.Sub_007415A0(Byte(2));
  if not (Value0) then goto Missing;
- Value1 := Sub_00742A48(Sub_00705944.Project.GameManager);
+ Value1 := Sub_00705944.Project.GameManager.Sub_00742A48;
  if (Value1) then goto Branch1;
  Missing:
  Result:=False;
@@ -2037,9 +2120,9 @@ function DScriptGameManagerIsBrushMode():Boolean;stdcall;
 label Missing;
 var Value0:Boolean;Value1:Boolean;
 begin
- Value0 := Sub_007415A0(Sub_00705944.Project.GameManager, Byte(2));
+ Value0 := Sub_00705944.Project.GameManager.Sub_007415A0(Byte(2));
  if (Value0) then goto Missing;
- Value1 := Sub_007415A0(Sub_00705944.Project.GameManager, Byte(1));
+ Value1 := Sub_00705944.Project.GameManager.Sub_007415A0(Byte(1));
  if (Value1) then goto Missing;
  Result:=False;
  Exit;
@@ -2051,7 +2134,7 @@ end;
 { 0x6AE4F8 }
 procedure DScriptGameManagerStartBrush();stdcall;
 begin
- Sub_00705944.Project.GameManager.SetUseTargetBrush(0);
+ Sub_00705944.Project.GameManager.SetUseTargetBrush(False);
  Sub_00742688(Sub_00705944.Project.GameManager);
  ;
 end;
@@ -2073,14 +2156,14 @@ end;
 { 0x6AE55C }
 procedure DScriptGameManagerCancelSelection();stdcall;
 begin
- Sub_00742628(Sub_00705944.Project.GameManager, Byte(1));
+ Sub_00705944.Project.GameManager.Sub_00742628(True);
  ;
 end;
 
 { 0x6AE570 }
 function DScriptGameManagerIsSelectionMode():Boolean;stdcall;
 begin
- Result:=Sub_007415A0(Sub_00705944.Project.GameManager, Byte(3));
+ Result:=Sub_00705944.Project.GameManager.Sub_007415A0(Byte(3));
  ;
 end;
 
@@ -2088,14 +2171,14 @@ end;
 procedure DScriptGameManagerBeginSelection();stdcall;
 begin
 
- Sub_007425E0(Sub_00705944.Project.GameManager);
+ Sub_00705944.Project.GameManager.Sub_007425E0;
 end;
 
 { 0x6AE598 }
 procedure DScriptGameManagerEndSelection();stdcall;
 begin
 
- Sub_00742600(Sub_00705944.Project.GameManager);
+ Sub_00705944.Project.GameManager.Sub_00742600;
 end;
 
 { 0x6AE5AC }
@@ -2123,14 +2206,14 @@ end;
 function DScriptGetGameManagerSelectionUseStep():Boolean;stdcall;
 begin
 
- Result:=Sub_00705944.Project.GetRenderTree.SelectionBrush.FieldD0;
+ Result:=TXSelectionBrush(Sub_00705944.Project.GetRenderTree.SelectionBrush).FFollowTerrain;
 end;
 
 { 0x6AE618 }
 procedure DScriptSetGameManagerSelectionUseStep(value:Boolean);stdcall;
 begin
 
- Sub_00705944.Project.GetRenderTree.SelectionBrush.FieldD0 := value;
+ TXSelectionBrush(Sub_00705944.Project.GetRenderTree.SelectionBrush).FFollowTerrain := value;
 end;
 
 { 0x6AE63C }
@@ -2197,16 +2280,16 @@ end;
 function DScriptCountLocaleTableList():Integer;stdcall;
 begin
 
- Result:=Sub_005DE0BC(TXLocaleTableList(Sub_00705944.Project.Resource.FLocaleTableList));
+ Result:=TXLocaleTableList(Sub_00705944.Project.Resource.FLocaleTableList).Sub_005DE0BC;
 end;
 
 { 0x6AE798 }
 function DScriptAddLocaleTableList(const id:AnsiString;const filename:AnsiString):Integer;stdcall;
-var Owner0: Pointer;
+var Owner0: Integer;
 begin
- Owner0 := Sub_005DE0BC(TXLocaleTableList(Sub_00705944.Project.Resource.FLocaleTableList));
+ Owner0 := TXLocaleTableList(Sub_00705944.Project.Resource.FLocaleTableList).Sub_005DE0BC;
  Sub_005DDFD0(TXLocaleTableList(Sub_00705944.Project.Resource.FLocaleTableList), id, filename);
- Result:=Integer(PtrInt(Owner0));
+ Result:=Owner0;
  ;
 end;
 
@@ -2308,20 +2391,20 @@ end;
 procedure DScriptSetDisplayMode(const Value:AnsiString); stdcall;
 var
   Mode: Byte;
-begin Mode:=Sub_00895358(DisplayModeNames, Value, Sub_00705944.Project.Resource.FDisplayMode);
+begin Mode:=Sub_00895358(G008F5E90, Value, Ord(Sub_00705944.Project.Resource.FDisplayMode));
 Sub_00705944.Project.Sub_00717B9C(Mode);
 end;
 
 { 0x6AEE3C }
 function DScriptGetDisplayMode:AnsiString; stdcall;
-begin Result:=DisplayModeNames[Sub_00705944.Project.Resource.FDisplayMode];
+begin Result:=G008F5E90[Ord(Sub_00705944.Project.Resource.FDisplayMode)];
 end;
 
 { 0x6AEE68 }
 procedure DScriptCleanRecordManager();stdcall;
 begin
 
- Sub_00735BF0(Sub_00705944.Project.RecordManager);
+ Sub_00705944.Project.RecordManager.Sub_00735BF0;
 end;
 
 { 0x6AEE7C }
@@ -2335,21 +2418,21 @@ end;
 procedure DScriptEnvironmentLoadLensFlareFromFile(const afile:AnsiString);stdcall;
 begin
 
- Sub_0059EA68(Sub_00705944.Project.GetEnvironment, afile);
+ Sub_00705944.Project.GetEnvironment.Sub_0059EA68(afile);
 end;
 
 { 0x6AEEB0 }
 procedure DScriptEnvironmentSetSkyDomeMaterial(const amatname:AnsiString);stdcall;
 begin
 
- Sub_00705944.Project.GetEnvironment.SkyDome.FieldA0.SetLibMaterialName(amatname);
+ Sub_00705944.Project.GetEnvironment.SkyDome.Material.SetLibMaterialName(amatname);
 end;
 
 { 0x6AEED8 }
 function DScriptEnvironmentGetSkyDomeMaterial():AnsiString;stdcall;
 begin
 
- Result:=Sub_00705944.Project.GetEnvironment.SkyDome.FieldA0.LibMaterialName;
+ Result:=Sub_00705944.Project.GetEnvironment.SkyDome.Material.LibMaterialName;
 end;
 
 { 0x6AEF04 }
@@ -2361,7 +2444,7 @@ end;
 
 { 0x6AEF28 }
 function DScriptGetCurrentAIRegionHandle:Integer; stdcall;
-begin if Sub_00705944.Sub_00705DE0.CurrentAIRegion<>nil then Result:=Integer(Sub_00705944.Sub_00705DE0.CurrentAIRegion)else Result:=0;
+begin if AIRegionMgr.CurrentAIRegion<>nil then Result:=Integer(AIRegionMgr.CurrentAIRegion)else Result:=0;
 end;
 
 { 0x6AEF4C }
@@ -2369,7 +2452,7 @@ procedure DScriptSetAIRegionNameByHandle(reghnd:Integer;name:AnsiString);stdcall
 label Missing;
 var Owner0: TXAIRegion;
 begin
- Owner0 := Sub_00705944.Sub_0070631C(reghnd);
+ Owner0 := AIRegionOf(reghnd);
  if Owner0<>nil then begin
  Owner0.Name := name;
  end;
@@ -2381,7 +2464,7 @@ end;
 function DScriptGetAIRegionNameByHandle(reghnd:Integer):AnsiString;stdcall;
 var Obj: TXAIRegion;
 begin
- Obj := Sub_00705944.Sub_0070631C(reghnd);
+ Obj := AIRegionOf(reghnd);
  if Obj<>nil then Result:=Obj.Name else Result:='';
 end;
 
@@ -2389,14 +2472,14 @@ end;
 function DScriptGetAIRegionHandleByName(const name:AnsiString):Integer;stdcall;
 begin
 
- Result:=Sub_00705944.Sub_00705DE0.AIRegions.Sub_00768E04(name);
+ Result:=Integer(PtrInt(AIRegionMgr.AIRegions.Sub_00768E04(name)));
 end;
 
 { 0x6AEFF8 }
 function DScriptGetAIRegionHandleByIndex(index:Integer):Integer;stdcall;
 begin
 
- Result:=Sub_00705944.Sub_00705DE0.AIRegions.Sub_00768D30(index);
+ Result:=Integer(PtrInt(AIRegionMgr.AIRegions.Sub_00768D30(index)));
 end;
 
 { 0x6AF014 }
@@ -2404,7 +2487,7 @@ function DScriptGetAIRegionIndexByHandle(reghnd:Integer):Integer;stdcall;
 label Missing,Branch1;
 var Value0: TXAIRegion;
 begin
- Value0 := Sub_00705944.Sub_0070631C(reghnd);
+ Value0 := AIRegionOf(reghnd);
  if (Value0=nil) then goto Missing;
  Result:=TCollectionItem(Value0).Index;
  goto Branch1;
@@ -2418,7 +2501,7 @@ end;
 function DScriptCreateAIRegion(const name:AnsiString):Integer;stdcall;
 var Owner0: TXAIRegion;
 begin
- Owner0 := Sub_00705944.Sub_00705DE0.AIRegions.Sub_00768DEC;
+ Owner0 := AIRegionMgr.AIRegions.Sub_00768DEC;
  Owner0.Name:=name;
  Result:=Integer(PtrInt(Owner0));
  ;
@@ -2428,7 +2511,7 @@ end;
 function DScriptGetAIRegionEnabledByHandle(reghnd:Integer):Boolean;stdcall;
 var Obj: TXAIRegion;
 begin
- Obj := Sub_00705944.Sub_0070631C(reghnd);
+ Obj := AIRegionOf(reghnd);
  if Obj<>nil then Result:=Obj.Enabled else Result:=False;
 end;
 
@@ -2436,7 +2519,7 @@ end;
 procedure DScriptSetAIRegionEnabledByHandle(reghnd:Integer;enabled:Boolean);stdcall;
 var Obj: TXAIRegion;
 begin
- Obj := Sub_00705944.Sub_0070631C(reghnd);
+ Obj := AIRegionOf(reghnd);
  if Obj<>nil then Obj.Enabled := enabled;
 end;
 
@@ -2444,16 +2527,16 @@ end;
 function DScriptGetAIRegionCountOfGroupsByHandle(reghnd:Integer):Integer;stdcall;
 var Obj: TXAIRegion;
 begin
- Obj := Sub_00705944.Sub_0070631C(reghnd);
+ Obj := AIRegionOf(reghnd);
  if Obj<>nil then Result:=Obj.Sub_007680CC else Result:=0;
 end;
 
 { 0x6AF0C8 }
 function DScriptGetAIRegionGRHandleByGroupIndexByHandle(reghnd:Integer;groupindex:Integer):Integer;stdcall;
 label Missing,Branch1,Branch2,Branch3;
-var Value0: TXAIRegion;Selected1: Pointer;Selected2: Integer;
+var Value0: TXAIRegion;Selected1: TXGroup;Selected2: Integer;
 begin
- Value0 := Sub_00705944.Sub_0070631C(reghnd);
+ Value0 := AIRegionOf(reghnd);
  if (Value0=nil) then goto Missing;
  Selected1 := Sub_00766CFC(Value0, groupindex);
  goto Branch1;
@@ -2475,7 +2558,7 @@ end;
 function DScriptGetAIRegionCountOfGameObjectsByHandle(reghnd:Integer):Integer;stdcall;
 var Obj: TXAIRegion;
 begin
- Obj := Sub_00705944.Sub_0070631C(reghnd);
+ Obj := AIRegionOf(reghnd);
  if Obj<>nil then Result:=Obj.Sub_00767FF0 else Result:=0;
 end;
 
@@ -2483,7 +2566,7 @@ end;
 function DScriptGetAIRegionGOHandleByGOIndexByHandle(Handle,Index:Integer):Integer; stdcall;
 var
   Region: TXAIRegion;
-begin Region:=Sub_00705944.Sub_0070631C(Handle);
+begin Region:=AIRegionOf(Handle);
 if Region<>nil then Result:=Integer(Region.Sub_00766CE0(Index))else Result:=0;
 end;
 
@@ -2492,7 +2575,7 @@ function DScriptAIRegionDoScanObjectsByHandle(reghnd:Integer):Integer;stdcall;
 label Missing,Branch1;
 var Owner0: TXAIRegion;Selected1: Integer;
 begin
- Owner0 := Sub_00705944.Sub_0070631C(reghnd);
+ Owner0 := AIRegionOf(reghnd);
  if Owner0=nil then goto Missing;
  Sub_00768824(Owner0, Byte(1), 0);
  Selected1 := Owner0.Sub_00767FF0;
@@ -2509,8 +2592,8 @@ end;
 function DScriptAIRegionDoScanObjectsExtByHandle(reghnd:Integer;clear:Boolean;notify:Boolean):Integer;stdcall;
 var Obj: TXAIRegion;
 begin
- Obj := Sub_00705944.Sub_0070631C(reghnd);
- if Obj<>nil then begin Sub_00768824(Obj, clear, notify);Result:=Obj.Sub_00767FF0; end else Result:=0;
+ Obj := AIRegionOf(reghnd);
+ if Obj<>nil then begin Sub_00768824(Obj, Byte(clear), Byte(notify));Result:=Obj.Sub_00767FF0; end else Result:=0;
 end;
 
 { 0x6AF1B4 }
@@ -2519,13 +2602,13 @@ label Missing,Branch1;
 var Input0:Integer;Owner1: TXGameObject;Value1: TXAIRegion;
 begin
  Input0 := Ord(notify);
- Owner1 := Sub_00705944.Sub_00706090(gohnd);
- Value1 := Sub_00705944.Sub_0070631C(reghnd);
+ Owner1 := GameObjectOf(gohnd);
+ Value1 := AIRegionOf(reghnd);
  if (Value1=nil) then goto Missing;
- Sub_0076857C(Value1, Owner1, Input0);
+ Value1.Sub_0076857C(Owner1, Boolean(Input0));
  goto Branch1;
  Missing:
- Sub_007693AC(Sub_00705944.Sub_00705DE0, Owner1, Input0);
+ AIRegionMgr.Sub_007693AC(Owner1, Boolean(Input0));
  Branch1:
  ;
 end;
@@ -2534,7 +2617,7 @@ end;
 procedure DScriptAIRegionDoClearObjectsByHandle(reghnd:Integer);stdcall;
 var Obj: TXAIRegion;
 begin
- Obj := Sub_00705944.Sub_0070631C(reghnd);
+ Obj := AIRegionOf(reghnd);
  if Obj<>nil then Sub_00767FDC(Obj);
 end;
 
@@ -2542,7 +2625,7 @@ end;
 function DScriptGetAIRegionNotifyStateNameByHandle(reghnd:Integer):AnsiString;stdcall;
 var Obj: TXAIRegion;
 begin
- Obj := Sub_00705944.Sub_0070631C(reghnd);
+ Obj := AIRegionOf(reghnd);
  if Obj<>nil then Result:=Obj.OnNotify else Result:='';
 end;
 
@@ -2551,7 +2634,7 @@ procedure DScriptSetAIRegionNotifyStateNameByHandle(reghnd:Integer;state:AnsiStr
 label Missing;
 var Owner0: TXAIRegion;
 begin
- Owner0 := Sub_00705944.Sub_0070631C(reghnd);
+ Owner0 := AIRegionOf(reghnd);
  if Owner0<>nil then begin
  Owner0.OnNotify := state;
  end;
@@ -2564,7 +2647,7 @@ procedure DScriptGetAIRegionExtendsByHandle(Handle:Integer;
 var MinX,MinY,MaxX,MaxY:Single); stdcall;
 var
   Region: TXAIRegion;
-begin Region:=Sub_00705944.Sub_0070631C(Handle);
+begin Region:=AIRegionOf(Handle);
 if Region<>nil then begin MinX:=Region.MinX;
 MinY:=Region.MinY;
 MaxX:=Region.MaxX;
@@ -2580,7 +2663,7 @@ end;
 procedure DScriptSetAIRegionExtendsByHandle(reghnd:Integer;minx:Single;miny:Single;maxx:Single;maxy:Single);stdcall;
 var Obj: TXAIRegion;
 begin
- Obj := Sub_00705944.Sub_0070631C(reghnd);
+ Obj := AIRegionOf(reghnd);
  if Obj<>nil then begin Obj.SetMinX(minx);Obj.SetMinY(miny);Obj.SetMaxX(maxx);Obj.SetMaxY(maxy); end;
 end;
 
@@ -2589,9 +2672,9 @@ procedure DScriptDeleteAIRegionByHandle(reghnd:Integer);stdcall;
 label Missing;
 var Owner0: TXAIRegion;
 begin
- Owner0 := Sub_00705944.Sub_0070631C(reghnd);
+ Owner0 := AIRegionOf(reghnd);
  if Owner0=nil then goto Missing;
- TCollection(Sub_00705944.Sub_00705DE0.AIRegions).Delete(TCollectionItem(Owner0).Index);
+ TCollection(AIRegionMgr.AIRegions).Delete(TCollectionItem(Owner0).Index);
  Missing:
  ;
 end;
@@ -2600,42 +2683,42 @@ end;
 procedure DScriptDeleteAIRegionByIndex(airegind:Integer);stdcall;
 begin
 
- TCollection(Sub_00705944.Sub_00705DE0.AIRegions).Delete(airegind);
+ TCollection(AIRegionMgr.AIRegions).Delete(airegind);
 end;
 
 { 0x6AF39C }
 procedure DScriptAIRegionSaveToTextFile(const filename:AnsiString);stdcall;
 begin
 
- Sub_00769188(Sub_00705944.Sub_00705DE0, filename);
+ AIRegionMgr.Sub_00769188(filename);
 end;
 
 { 0x6AF3B8 }
 procedure DScriptAIRegionLoadFromTextFile(const filename:AnsiString);stdcall;
 begin
 
- Sub_007691D0(Sub_00705944.Sub_00705DE0, filename);
+ AIRegionMgr.Sub_007691D0(filename);
 end;
 
 { 0x6AF3D4 }
 procedure DScriptAIRegionFromParserStruct(parser:Integer);stdcall;
 begin
 
- Sub_00769228(Sub_00705944.Sub_00705DE0, parser);
+ AIRegionMgr.Sub_00769228(TOSWParserStruct(PtrInt(parser)));
 end;
 
 { 0x6AF3F0 }
 procedure DScriptAIRegionToParserStruct(parser:Integer);stdcall;
 begin
 
- Sub_00769284(Sub_00705944.Sub_00705DE0, parser);
+ AIRegionMgr.Sub_00769284(TOSWParserStruct(PtrInt(parser)));
 end;
 
 { 0x6AF40C }
 function DScriptGetAIRegionStateMachineHandle(reghnd:Integer):Integer;stdcall;
 var Obj: TXAIRegion;
 begin
- Obj := Sub_00705944.Sub_0070631C(reghnd);
+ Obj := AIRegionOf(reghnd);
  if Obj<>nil then Result:=Integer(PtrInt(Pointer(Obj.StateMachine))) else Result:=0;
 end;
 
@@ -2643,7 +2726,7 @@ end;
 function DScriptGetAIRegionStateMachineHandleByName(const regname:AnsiString):Integer;stdcall;
 var Obj: TXAIRegion;
 begin
- Obj := Sub_00705944.Sub_00705DE0.AIRegions.Sub_00768E04(regname);
+ Obj := AIRegionMgr.AIRegions.Sub_00768E04(regname);
  if Obj<>nil then Result:=Integer(PtrInt(Pointer(Obj.StateMachine))) else Result:=0;
 end;
 
@@ -2651,7 +2734,7 @@ end;
 function DScriptGetAIRegionScanObjectsByHandle(reghnd:Integer):Boolean;stdcall;
 var Obj: TXAIRegion;
 begin
- Obj := Sub_00705944.Sub_0070631C(reghnd);
+ Obj := AIRegionOf(reghnd);
  if Obj<>nil then Result:=Obj.ScanObjects else Result:=False;
 end;
 
@@ -2659,7 +2742,7 @@ end;
 procedure DScriptSetAIRegionScanObjectsByHandle(reghnd:Integer;scanobj:Boolean);stdcall;
 var Obj: TXAIRegion;
 begin
- Obj := Sub_00705944.Sub_0070631C(reghnd);
+ Obj := AIRegionOf(reghnd);
  if Obj<>nil then Obj.ScanObjects := scanobj;
 end;
 
@@ -2667,7 +2750,7 @@ end;
 function DScriptGetAIRegionOnProgressByHandle(reghnd:Integer):AnsiString;stdcall;
 var Obj: TXAIRegion;
 begin
- Obj := Sub_00705944.Sub_0070631C(reghnd);
+ Obj := AIRegionOf(reghnd);
  if Obj<>nil then Result:=Obj.GetOnProgress else Result:='';
 end;
 
@@ -2675,7 +2758,7 @@ end;
 procedure DScriptSetAIRegionOnProgressByHandle(reghnd:Integer;const onprogress:AnsiString);stdcall;
 var Obj: TXAIRegion;
 begin
- Obj := Sub_00705944.Sub_0070631C(reghnd);
+ Obj := AIRegionOf(reghnd);
  if Obj<>nil then Obj.SetOnProgress(onprogress);
 end;
 
@@ -2683,7 +2766,7 @@ end;
 function DScriptGetAIRegionIntervalByHandle(reghnd:Integer):Integer;stdcall;
 var Obj: TXAIRegion;
 begin
- Obj := Sub_00705944.Sub_0070631C(reghnd);
+ Obj := AIRegionOf(reghnd);
  if Obj<>nil then Result:=Obj.Interval else Result:=0;
 end;
 
@@ -2691,7 +2774,7 @@ end;
 procedure DScriptSetAIRegionIntervalByHandle(reghnd:Integer;interval:Integer);stdcall;
 var Obj: TXAIRegion;
 begin
- Obj := Sub_00705944.Sub_0070631C(reghnd);
+ Obj := AIRegionOf(reghnd);
  if Obj<>nil then Obj.Interval := interval;
 end;
 
@@ -2699,7 +2782,7 @@ end;
 function DScriptGetAIRegionScanPlayerByHandle(reghnd:Integer):Integer;stdcall;
 var Obj: TXAIRegion;
 begin
- Obj := Sub_00705944.Sub_0070631C(reghnd);
+ Obj := AIRegionOf(reghnd);
  if Obj<>nil then Result:=Integer(PtrInt(Pointer(Obj.ScanPlayer))) else Result:=0;
 end;
 
@@ -2707,31 +2790,31 @@ end;
 procedure DScriptSetAIRegionScanPlayerByHandle(reghnd:Integer;plhnd:Integer);stdcall;
 var Obj: TXAIRegion;
 begin
- Obj := Sub_00705944.Sub_0070631C(reghnd);
- if Obj<>nil then Obj.SetScanPlayer(Sub_00705944.Sub_00706180(plhnd));
+ Obj := AIRegionOf(reghnd);
+ if Obj<>nil then Obj.SetScanPlayer(PlayerOf(plhnd));
 end;
 
 { 0x6AF57C }
 function DScriptGetAIRegionScanModeByHandle(reghnd:Integer):Integer;stdcall;
 var Obj: TXAIRegion;
 begin
- Obj := Sub_00705944.Sub_0070631C(reghnd);
- if Obj<>nil then Result:=Obj.ScanMode else Result:=0;
+ Obj := AIRegionOf(reghnd);
+ if Obj<>nil then Result:=Ord(Obj.ScanMode) else Result:=0;
 end;
 
 { 0x6AF59C }
 procedure DScriptSetAIRegionScanModeByHandle(reghnd:Integer;scanmode:Integer);stdcall;
 var Obj: TXAIRegion;
 begin
- Obj := Sub_00705944.Sub_0070631C(reghnd);
- if Obj<>nil then Obj.ScanMode := Byte(scanmode);
+ Obj := AIRegionOf(reghnd);
+ if Obj<>nil then Obj.ScanMode := TXAIRegionScanMode(scanmode);
 end;
 
 { 0x6AF5BC }
 function DScriptGetAIRegionOnIncludeByHandle(reghnd:Integer):AnsiString;stdcall;
 var Obj: TXAIRegion;
 begin
- Obj := Sub_00705944.Sub_0070631C(reghnd);
+ Obj := AIRegionOf(reghnd);
  if Obj<>nil then Result:=Obj.OnInclude else Result:='';
 end;
 
@@ -2739,7 +2822,7 @@ end;
 procedure DScriptSetAIRegionOnIncludeByHandle(reghnd:Integer;const oninclude:AnsiString);stdcall;
 var Obj: TXAIRegion;
 begin
- Obj := Sub_00705944.Sub_0070631C(reghnd);
+ Obj := AIRegionOf(reghnd);
  if Obj<>nil then Obj.SetOnInclude(oninclude);
 end;
 
@@ -2747,7 +2830,7 @@ end;
 function DScriptGetAIRegionOnDecludeByHandle(reghnd:Integer):AnsiString;stdcall;
 var Obj: TXAIRegion;
 begin
- Obj := Sub_00705944.Sub_0070631C(reghnd);
+ Obj := AIRegionOf(reghnd);
  if Obj<>nil then Result:=Obj.OnDeclude else Result:='';
 end;
 
@@ -2755,7 +2838,7 @@ end;
 procedure DScriptSetAIRegionOnDecludeByHandle(reghnd:Integer;const ondeclude:AnsiString);stdcall;
 var Obj: TXAIRegion;
 begin
- Obj := Sub_00705944.Sub_0070631C(reghnd);
+ Obj := AIRegionOf(reghnd);
  if Obj<>nil then Obj.SetOnDeclude(ondeclude);
 end;
 
@@ -2763,7 +2846,7 @@ end;
 function DScriptGetAIRegionOnNotifyByHandle(reghnd:Integer):AnsiString;stdcall;
 var Obj: TXAIRegion;
 begin
- Obj := Sub_00705944.Sub_0070631C(reghnd);
+ Obj := AIRegionOf(reghnd);
  if Obj<>nil then Result:=Obj.OnNotify else Result:='';
 end;
 
@@ -2771,7 +2854,7 @@ end;
 procedure DScriptSetAIRegionOnNotifyByHandle(reghnd:Integer;const onnotify:AnsiString);stdcall;
 var Obj: TXAIRegion;
 begin
- Obj := Sub_00705944.Sub_0070631C(reghnd);
+ Obj := AIRegionOf(reghnd);
  if Obj<>nil then Obj.OnNotify := onnotify;
 end;
 
@@ -2779,7 +2862,7 @@ end;
 function DScriptGetAIRegionExecuteAsFuncByHandle(reghnd:Integer):Boolean;stdcall;
 var Obj: TXAIRegion;
 begin
- Obj := Sub_00705944.Sub_0070631C(reghnd);
+ Obj := AIRegionOf(reghnd);
  if Obj<>nil then Result:=Obj.ExecuteAsFunc else Result:=False;
 end;
 
@@ -2787,7 +2870,7 @@ end;
 procedure DScriptSetAIRegionExecuteAsFuncByHandle(reghnd:Integer;execasfunc:Boolean);stdcall;
 var Obj: TXAIRegion;
 begin
- Obj := Sub_00705944.Sub_0070631C(reghnd);
+ Obj := AIRegionOf(reghnd);
  if Obj<>nil then Obj.ExecuteAsFunc := execasfunc;
 end;
 
@@ -2795,7 +2878,7 @@ end;
 function DScriptGetAIRegionUseCollisionByHandle(reghnd:Integer):Boolean;stdcall;
 var Obj: TXAIRegion;
 begin
- Obj := Sub_00705944.Sub_0070631C(reghnd);
+ Obj := AIRegionOf(reghnd);
  if Obj<>nil then Result:=Obj.UseCollision else Result:=False;
 end;
 
@@ -2803,7 +2886,7 @@ end;
 procedure DScriptSetAIRegionUseCollisionByHandle(reghnd:Integer;val:Boolean);stdcall;
 var Obj: TXAIRegion;
 begin
- Obj := Sub_00705944.Sub_0070631C(reghnd);
+ Obj := AIRegionOf(reghnd);
  if Obj<>nil then Obj.UseCollision := val;
 end;
 
@@ -2811,7 +2894,7 @@ end;
 function DScriptGetAIRegionUseScanPlayerByHandle(reghnd:Integer):Boolean;stdcall;
 var Obj: TXAIRegion;
 begin
- Obj := Sub_00705944.Sub_0070631C(reghnd);
+ Obj := AIRegionOf(reghnd);
  if Obj<>nil then Result:=Obj.UseScanPlayer else Result:=False;
 end;
 
@@ -2819,7 +2902,7 @@ end;
 procedure DScriptSetAIRegionUseScanPlayerByHandle(reghnd:Integer;val:Boolean);stdcall;
 var Obj: TXAIRegion;
 begin
- Obj := Sub_00705944.Sub_0070631C(reghnd);
+ Obj := AIRegionOf(reghnd);
  if Obj<>nil then Obj.UseScanPlayer := val;
 end;
 
@@ -2827,7 +2910,7 @@ end;
 function DScriptGetAIRegionUseInitializedByHandle(reghnd:Integer):Boolean;stdcall;
 var Obj: TXAIRegion;
 begin
- Obj := Sub_00705944.Sub_0070631C(reghnd);
+ Obj := AIRegionOf(reghnd);
  if Obj<>nil then Result:=Obj.UseInitialized else Result:=False;
 end;
 
@@ -2835,7 +2918,7 @@ end;
 procedure DScriptSetAIRegionUseInitializedByHandle(reghnd:Integer;val:Boolean);stdcall;
 var Obj: TXAIRegion;
 begin
- Obj := Sub_00705944.Sub_0070631C(reghnd);
+ Obj := AIRegionOf(reghnd);
  if Obj<>nil then Obj.UseInitialized := val;
 end;
 
@@ -2843,7 +2926,7 @@ end;
 function DScriptGetAIRegionUsePlayableObjByHandle(reghnd:Integer):Boolean;stdcall;
 var Obj: TXAIRegion;
 begin
- Obj := Sub_00705944.Sub_0070631C(reghnd);
+ Obj := AIRegionOf(reghnd);
  if Obj<>nil then Result:=Obj.UsePlayableObj else Result:=False;
 end;
 
@@ -2851,7 +2934,7 @@ end;
 procedure DScriptSetAIRegionUsePlayableObjByHandle(reghnd:Integer;val:Boolean);stdcall;
 var Obj: TXAIRegion;
 begin
- Obj := Sub_00705944.Sub_0070631C(reghnd);
+ Obj := AIRegionOf(reghnd);
  if Obj<>nil then Obj.UsePlayableObj := val;
 end;
 
@@ -2859,7 +2942,7 @@ end;
 function DScriptGetAIRegionUseVisibleByHandle(reghnd:Integer):Boolean;stdcall;
 var Obj: TXAIRegion;
 begin
- Obj := Sub_00705944.Sub_0070631C(reghnd);
+ Obj := AIRegionOf(reghnd);
  if Obj<>nil then Result:=Obj.UseVisible else Result:=False;
 end;
 
@@ -2867,14 +2950,14 @@ end;
 procedure DScriptSetAIRegionUseVisibleByHandle(reghnd:Integer;val:Boolean);stdcall;
 var Obj: TXAIRegion;
 begin
- Obj := Sub_00705944.Sub_0070631C(reghnd);
+ Obj := AIRegionOf(reghnd);
  if Obj<>nil then Obj.UseVisible := val;
 end;
 
 { 0x6AF840 }
 procedure DScriptSetTerrainBordersStep(step:Single);stdcall;
 begin
- Sub_007790BC(Sub_00705944.Project.GetTerrain.FieldE8, step);
+ Sub_00705944.Project.GetTerrain.FieldE8.Sub_007790BC(step);
  ;
 end;
 
@@ -2889,21 +2972,21 @@ end;
 procedure DScriptTerrainBordersSmooth();stdcall;
 begin
 
- begin Sub_0077B6E4(Sub_00705944.Project.GetTerrain.FieldE8);Sub_0077AA2C(Sub_00705944.Project.GetTerrain.FieldE8); end;
+ begin Sub_00705944.Project.GetTerrain.FieldE8.Sub_0077B6E4;Sub_00705944.Project.GetTerrain.FieldE8.Sub_0077AA2C; end;
 end;
 
 { 0x6AF8BC }
 procedure DScriptTerrainBordersNormalize();stdcall;
 begin
 
- Sub_007893C8(Sub_00705944.Project.GetTerrain.FieldE8);
+ Sub_00705944.Project.GetTerrain.FieldE8.Sub_007893C8;
 end;
 
 { 0x6AF8D8 }
 procedure DScriptSetTerrainBordersEnabled(enabled:Boolean);stdcall;
 begin
 
- Sub_007790E4(Sub_00705944.Project.GetTerrain.FieldE8, enabled);
+ Sub_00705944.Project.GetTerrain.FieldE8.Sub_007790E4(enabled);
 end;
 
 { 0x6AF8FC }
@@ -2956,9 +3039,9 @@ procedure DScriptImportCameras(const filename: AnsiString; clear: Boolean); stdc
 var
   Stream: TStream;
 begin
-  Stream := Sub_004C32FC(filename, 0, 0);
+  Stream := Sub_004C32FC(filename, 0, False);
   try
-    Sub_007AA8AC(Sub_00705944.Project.GetCameraList, Stream, clear);
+    Sub_00705944.Project.GetCameraList.Sub_007AA8AC(Stream, clear);
   finally
     Stream.Free;
   end;
@@ -2969,9 +3052,9 @@ procedure DScriptExportCameras(const filename: AnsiString); stdcall;
 var
   Stream: TStream;
 begin
-  Stream := Sub_004C32FC(filename, $FFFF, 0);
+  Stream := Sub_004C32FC(filename, $FFFF, False);
   try
-    Sub_007AA644(Sub_00705944.Project.GetCameraList, Stream);
+    Sub_00705944.Project.GetCameraList.Sub_007AA644(Stream);
   finally
     Stream.Free;
   end;
@@ -2981,7 +3064,7 @@ end;
 procedure DScriptImportTextCameras(const filename: AnsiString; clear: Boolean); stdcall;
 begin
   try
-    Sub_007AA9D0(Sub_00705944.Project.GetCameraList, filename, clear);
+    Sub_00705944.Project.GetCameraList.Sub_007AA9D0(filename, clear);
   finally
   end;
 end;
@@ -2990,7 +3073,7 @@ end;
 procedure DScriptExportTextCameras(const filename: AnsiString); stdcall;
 begin
   try
-    Sub_007AA988(Sub_00705944.Project.GetCameraList, filename);
+    Sub_00705944.Project.GetCameraList.Sub_007AA988(filename);
   finally
   end;
 end;
@@ -3040,8 +3123,8 @@ end;
 { 0x6AFBE0 }
 procedure DScriptSetTextureFilteringQuality(const Value:AnsiString); stdcall;
 var
-  Mode: TMapTextureFilter;
-begin if Sub_00705944.Project<>nil then begin Mode:=TMapTextureFilter(Sub_00895358(FilteringNames, Value, Ord(Sub_00705944.Project.Viewer.GetTextureFilteringQuality)));
+  Mode: Byte;
+begin if Sub_00705944.Project<>nil then begin Mode:=Sub_00895358(cOSWTextureFilteringQualityNames, Value, Sub_00705944.Project.Viewer.GetTextureFilteringQuality and $7F);
 if Mode<>Sub_00705944.Project.Viewer.GetTextureFilteringQuality then begin Sub_00705944.Project.Viewer.SetTextureFilteringQuality(Mode);
 Sub_00705944.Project.Resource.Sub_00754088(True);
 end;
@@ -3050,27 +3133,27 @@ end;
 
 { 0x6AFC54 }
 procedure DScriptSetAntiAliasing(const Value:AnsiString); stdcall;
-begin if Sub_00705944.Project<>nil then Sub_00705944.Project.SetAntiAliasing(TMapAntiAlias(Sub_00895358(AntiAliasingNames, Value, 0)));
+begin if Sub_00705944.Project<>nil then Sub_00705944.Project.SetAntiAliasing(TOSWAntiAliasing(Sub_00895358(G008F4D04, Value, 0)));
 end;
 
 { 0x6AFC8C }
 function DScriptGetTextureFilteringQuality:AnsiString; stdcall;
-begin if Sub_00705944.Project<>nil then Result:=FilteringNames[Ord(Sub_00705944.Project.Viewer.GetTextureFilteringQuality)]else Result:=FilteringNames[0];
+begin if Sub_00705944.Project<>nil then Result:=cOSWTextureFilteringQualityNames[TOSWTextureFilteringQuality(Sub_00705944.Project.Viewer.GetTextureFilteringQuality and $7F)]else Result:=cOSWTextureFilteringQualityNames[tfNone];
 end;
 
 { 0x6AFCD8 }
 function DScriptGetAntiAliasing:AnsiString; stdcall;
-begin if Sub_00705944.Project<>nil then Result:=AntiAliasingNames[Ord(Sub_00705944.Project.GetAntiAliasing)]else Result:=AntiAliasingNames[0];
+begin if Sub_00705944.Project<>nil then Result:=G008F4D04[TOSWAntiAliasing(Ord(Sub_00705944.Project.GetAntiAliasing) and $7F)]else Result:=G008F4D04[Low(TOSWAntiAliasing)];
 end;
 
 { 0x6AFD20 }
 procedure DScriptSetVSyncMode(const Value:AnsiString); stdcall;
-begin if Sub_00705944.Project<>nil then Sub_00705944.Project.Viewer.SetVSyncMode(TMapVSync(Sub_00895358(VSyncNames, Value, 1)));
+begin if Sub_00705944.Project<>nil then Sub_00705944.Project.Viewer.SetVSyncMode(Sub_00895358(G008F4D1C, Value, 1));
 end;
 
 { 0x6AFD58 }
 function DScriptGetVSyncMode:AnsiString; stdcall;
-begin if Sub_00705944.Project<>nil then Result:=VSyncNames[Ord(Sub_00705944.Project.Viewer.GetVSyncMode)]else Result:=VSyncNames[1];
+begin if Sub_00705944.Project<>nil then Result:=G008F4D1C[Sub_00705944.Project.Viewer.GetVSyncMode and $7F]else Result:=G008F4D1C[1];
 end;
 
 { 0x6AFDA4 }
@@ -3136,7 +3219,7 @@ CX:=X+Sub_00705944.Project.Map.FWidth div 2;
 CY:=-Y+Sub_00705944.Project.Map.FHeight div 2;
 Sum:=0;
 N:=0;
-Terrain:=Sub_00705944.Project.Map.GetTerrain;
+Terrain:=TXTerrain(Sub_00705944.Project.Map.GetTerrain);
 for I:=-Ceil(Radius)to Ceil(Radius)do for J:=-Ceil(Radius)to Ceil(Radius)do if(Sqr(I)+Sqr(J)<=Sqr(Radius))and Sub_004A6B30(CX+I, 0, Terrain.Width-1)and Sub_004A6B30(CY+J, 0, Terrain.Height-1)then begin Inc(N);
 Sum:=Sum+Terrain.TerrainData.Sub_0082EDCC(CX+I, CY+J);
 end;
@@ -3158,7 +3241,7 @@ Exit end;
 CX:=X+Sub_00705944.Project.Map.FWidth div 2;
 CY:=-Y+Sub_00705944.Project.Map.FHeight div 2;
 Result:=3.4E38;
-Terrain:=Sub_00705944.Project.Map.GetTerrain;
+Terrain:=TXTerrain(Sub_00705944.Project.Map.GetTerrain);
 for I:=-Ceil(Radius)to Ceil(Radius)do for J:=-Ceil(Radius)to Ceil(Radius)do if(Sqr(I)+Sqr(J)<=Sqr(Radius))and Sub_004A6B30(CX+I, 0, Terrain.Width-1)and Sub_004A6B30(CY+J, 0, Terrain.Height-1)then begin if Terrain.TerrainData.Sub_0082EDCC(CX+I, CY+J)<Result then Result:=Terrain.TerrainData.Sub_0082EDCC(CX+I, CY+J);
 end;
 end else Result:=0;
@@ -3178,7 +3261,7 @@ Exit end;
 CX:=X+Sub_00705944.Project.Map.FWidth div 2;
 CY:=-Y+Sub_00705944.Project.Map.FHeight div 2;
 Result:=-3.4E38;
-Terrain:=Sub_00705944.Project.Map.GetTerrain;
+Terrain:=TXTerrain(Sub_00705944.Project.Map.GetTerrain);
 for I:=-Ceil(Radius)to Ceil(Radius)do for J:=-Ceil(Radius)to Ceil(Radius)do if(Sqr(I)+Sqr(J)<=Sqr(Radius))and Sub_004A6B30(CX+I, 0, Terrain.Width-1)and Sub_004A6B30(CY+J, 0, Terrain.Height-1)then begin if Terrain.TerrainData.Sub_0082EDCC(CX+I, CY+J)>Result then Result:=Terrain.TerrainData.Sub_0082EDCC(CX+I, CY+J);
 end;
 end else Result:=0;
@@ -3201,7 +3284,7 @@ CX:=X+Sub_00705944.Project.Map.FWidth div 2;
 CY:=-Y+Sub_00705944.Project.Map.FHeight div 2;
 MaxH:=-3.4E38;
 MinH:=3.4E38;
-Terrain:=Sub_00705944.Project.Map.GetTerrain;
+Terrain:=TXTerrain(Sub_00705944.Project.Map.GetTerrain);
 for I:=-Ceil(Radius)to Ceil(Radius)do for J:=-Ceil(Radius)to Ceil(Radius)do if(Sqr(I)+Sqr(J)<=Sqr(Radius))and Sub_004A6B30(CX+I, 0, Terrain.Width-1)and Sub_004A6B30(CY+J, 0, Terrain.Height-1)then begin if Terrain.TerrainData.Sub_0082EDCC(CX+I, CY+J)>MaxH then MaxH:=Terrain.TerrainData.Sub_0082EDCC(CX+I, CY+J);
 if Terrain.TerrainData.Sub_0082EDCC(CX+I, CY+J)<MinH then MinH:=Terrain.TerrainData.Sub_0082EDCC(CX+I, CY+J);
 end;
@@ -3229,7 +3312,7 @@ begin Result:=0;
 if(Sub_00705944.Project<>nil)and(Sub_004A6B30(X, -Sub_00705944.Project.Map.FWidth div 2, Sub_00705944.Project.Map.FWidth div 2)and Sub_004A6B30(Y, -Sub_00705944.Project.Map.FHeight div 2, Sub_00705944.Project.Map.FHeight div 2))then begin CX:=X+Sub_00705944.Project.Map.FWidth div 2;
 CY:=-Y+Sub_00705944.Project.Map.FHeight div 2;
 N:=0;
-Terrain:=Sub_00705944.Project.Map.GetTerrain;
+Terrain:=TXTerrain(Sub_00705944.Project.Map.GetTerrain);
 for I:=-Ceil(Radius)to Ceil(Radius)do for J:=-Ceil(Radius)to Ceil(Radius)do if(Sqr(I)+Sqr(J)<=Sqr(Radius))and Sub_004A6B30(CX+I, 1, Terrain.Width-1)and Sub_004A6B30(CY+J, 1, Terrain.Height-1)then begin Inc(N);
 A:=MakeAffine3(-1, Terrain.TerrainData.Sub_0082EDCC(CX+I, CY+J)-Terrain.TerrainData.Sub_0082EDCC(CX+I+1, CY+J), 0);
 B:=MakeAffine3(0, Terrain.TerrainData.Sub_0082EDCC(CX+I+1, CY+J-1)-Terrain.TerrainData.Sub_0082EDCC(CX+I+1, CY+J), -1);
@@ -3264,7 +3347,7 @@ if Sub_00705944.Project<>nil then begin Sum:=0;
 N:=0;
 Grid:=Sub_00705944.Project.Map;
 for I:=Sub_004A6AA0(MinX)to Ceil(MaxX)do for J:=Sub_004A6AA0(MinY)to Ceil(MaxY)do if Sub_004A6B30(I, -Sub_00705944.Project.Map.FWidth div 2, Sub_00705944.Project.Map.FWidth div 2)and Sub_004A6B30(J, -Sub_00705944.Project.Map.FHeight div 2, Sub_00705944.Project.Map.FHeight div 2)then begin Inc(N);
-Sum:=Sum+Grid.GetTerrain.TerrainData.Sub_0082EDCC(I+Grid.FWidth div 2, -J+Grid.FHeight div 2);
+Sum:=Sum+TXTerrain(Grid.GetTerrain).TerrainData.Sub_0082EDCC(I+Grid.FWidth div 2, -J+Grid.FHeight div 2);
 end;
 if N>0 then Result:=Sum/N;
 end;
@@ -3278,7 +3361,7 @@ var
   Grid: TXMap;
 begin if Sub_00705944.Project<>nil then begin Result:=3.4E38;
 Grid:=Sub_00705944.Project.Map;
-for I:=Sub_004A6AA0(MinX)to Ceil(MaxX)do for J:=Sub_004A6AA0(MinY)to Ceil(MaxY)do if Sub_004A6B30(I, -Sub_00705944.Project.Map.FWidth div 2, Sub_00705944.Project.Map.FWidth div 2)and Sub_004A6B30(J, -Sub_00705944.Project.Map.FHeight div 2, Sub_00705944.Project.Map.FHeight div 2)then begin if Grid.GetTerrain.TerrainData.Sub_0082EDCC(I+Grid.FWidth div 2, -J+Grid.FHeight div 2)<Result then Result:=Grid.GetTerrain.TerrainData.Sub_0082EDCC(I+Grid.FWidth div 2, -J+Grid.FHeight div 2);
+for I:=Sub_004A6AA0(MinX)to Ceil(MaxX)do for J:=Sub_004A6AA0(MinY)to Ceil(MaxY)do if Sub_004A6B30(I, -Sub_00705944.Project.Map.FWidth div 2, Sub_00705944.Project.Map.FWidth div 2)and Sub_004A6B30(J, -Sub_00705944.Project.Map.FHeight div 2, Sub_00705944.Project.Map.FHeight div 2)then begin if TXTerrain(Grid.GetTerrain).TerrainData.Sub_0082EDCC(I+Grid.FWidth div 2, -J+Grid.FHeight div 2)<Result then Result:=TXTerrain(Grid.GetTerrain).TerrainData.Sub_0082EDCC(I+Grid.FWidth div 2, -J+Grid.FHeight div 2);
 end;
 if Result>=3.4E38then Result:=0;
 end else Result:=0;
@@ -3292,7 +3375,7 @@ var
   Grid: TXMap;
 begin if Sub_00705944.Project<>nil then begin Result:=-3.4E38;
 Grid:=Sub_00705944.Project.Map;
-for I:=Sub_004A6AA0(MinX)to Ceil(MaxX)do for J:=Sub_004A6AA0(MinY)to Ceil(MaxY)do if Sub_004A6B30(I, -Sub_00705944.Project.Map.FWidth div 2, Sub_00705944.Project.Map.FWidth div 2)and Sub_004A6B30(J, -Sub_00705944.Project.Map.FHeight div 2, Sub_00705944.Project.Map.FHeight div 2)then begin if Grid.GetTerrain.TerrainData.Sub_0082EDCC(I+Grid.FWidth div 2, -J+Grid.FHeight div 2)>Result then Result:=Grid.GetTerrain.TerrainData.Sub_0082EDCC(I+Grid.FWidth div 2, -J+Grid.FHeight div 2);
+for I:=Sub_004A6AA0(MinX)to Ceil(MaxX)do for J:=Sub_004A6AA0(MinY)to Ceil(MaxY)do if Sub_004A6B30(I, -Sub_00705944.Project.Map.FWidth div 2, Sub_00705944.Project.Map.FWidth div 2)and Sub_004A6B30(J, -Sub_00705944.Project.Map.FHeight div 2, Sub_00705944.Project.Map.FHeight div 2)then begin if TXTerrain(Grid.GetTerrain).TerrainData.Sub_0082EDCC(I+Grid.FWidth div 2, -J+Grid.FHeight div 2)>Result then Result:=TXTerrain(Grid.GetTerrain).TerrainData.Sub_0082EDCC(I+Grid.FWidth div 2, -J+Grid.FHeight div 2);
 end;
 if Result<=-3.4E38then Result:=0;
 end else Result:=0;
@@ -3310,10 +3393,10 @@ var
   Grid: TXMap;
 begin if Sub_00705944.Project<>nil then begin MaxH:=-3.4E38;
 MinH:=3.4E38;
-Terrain:=Sub_00705944.Project.Map.GetTerrain;
+Terrain:=TXTerrain(Sub_00705944.Project.Map.GetTerrain);
 Grid:=Sub_00705944.Project.Map;
-for I:=Sub_004A6AA0(MinX)to Ceil(MaxX)do for J:=Sub_004A6AA0(MinY)to Ceil(MaxY)do if Sub_004A6B30(I, -Sub_00705944.Project.Map.FWidth div 2, Sub_00705944.Project.Map.FWidth div 2)and Sub_004A6B30(J, -Sub_00705944.Project.Map.FHeight div 2, Sub_00705944.Project.Map.FHeight div 2)then begin if Grid.GetTerrain.TerrainData.Sub_0082EDCC(I+Grid.FWidth div 2, -J+Grid.FHeight div 2)>MaxH then MaxH:=Terrain.TerrainData.Sub_0082EDCC(I+Grid.FWidth div 2, -J+Grid.FHeight div 2);
-if Grid.GetTerrain.TerrainData.Sub_0082EDCC(I+Grid.FWidth div 2, -J+Grid.FHeight div 2)<MinH then MinH:=Grid.GetTerrain.TerrainData.Sub_0082EDCC(I+CX, J+CY);
+for I:=Sub_004A6AA0(MinX)to Ceil(MaxX)do for J:=Sub_004A6AA0(MinY)to Ceil(MaxY)do if Sub_004A6B30(I, -Sub_00705944.Project.Map.FWidth div 2, Sub_00705944.Project.Map.FWidth div 2)and Sub_004A6B30(J, -Sub_00705944.Project.Map.FHeight div 2, Sub_00705944.Project.Map.FHeight div 2)then begin if TXTerrain(Grid.GetTerrain).TerrainData.Sub_0082EDCC(I+Grid.FWidth div 2, -J+Grid.FHeight div 2)>MaxH then MaxH:=Terrain.TerrainData.Sub_0082EDCC(I+Grid.FWidth div 2, -J+Grid.FHeight div 2);
+if TXTerrain(Grid.GetTerrain).TerrainData.Sub_0082EDCC(I+Grid.FWidth div 2, -J+Grid.FHeight div 2)<MinH then MinH:=TXTerrain(Grid.GetTerrain).TerrainData.Sub_0082EDCC(I+CX, J+CY);
 end;
 if MaxH<=-3.4E38 then MaxH:=0;
 if MinH>=3.4E38 then MinH:=0;
@@ -3327,7 +3410,7 @@ function DScriptGetClimaticZoneIndexByParams(tile:Integer):Integer;stdcall;
 label Missing,Branch1;
 begin
  if (Sub_00705944.Project = nil) then goto Missing;
- Result:=Sub_00731C38(Sub_00705944.Project.MapGen.Field4C, tile);
+ Result:=Sub_00705944.Project.MapGen.Field4C.Sub_00731C38(tile);
  goto Branch1;
  Missing:
  Result:=-1;
@@ -3341,9 +3424,9 @@ Radius:Single;
 PlayerName:AnsiString); stdcall;
 var
   Player: TXPlayer;
-begin Sub_00705944.Field54.Sub_0089DE2C;
+begin Sub_00705944.F54.Clear;
 if Sub_00705944.Project<>nil then begin Player:=Sub_00705944.Project.Players.Sub_0078F90C(PlayerName);
-Sub_00705944.Project.GetSpacePartition.Sub_00823A60(Sub_00705944.Field54, False, X+0.5, Y+0.5, Radius, True, Player);
+Sub_00705944.Project.GetSpacePartition.QueryObjects(Sub_00705944.F54, False, X+0.5, Y+0.5, Radius, True, Player);
 end;
 end;
 
@@ -3352,10 +3435,10 @@ procedure DScriptGetGameObjectsInAreaFloat(x:Single;y:Single;rad:Single;playerna
 label Missing;
 var Owner0: TXPlayer;
 begin
- Sub_00705944.Field54.Sub_0089DE2C;
+ Sub_00705944.F54.Clear;
  Owner0 := Sub_00705944.Project.Players.Sub_0078F90C(playername);
  if Owner0<>nil then begin
- Sub_00823A60(Sub_00705944.Project.GetSpacePartition, Sub_00705944.Field54, 0, x, y, rad, 1, Owner0);
+ Sub_00705944.Project.GetSpacePartition.QueryObjects(Sub_00705944.F54, False, x, y, rad, True, Owner0);
  end;
  Missing:
  ;
@@ -3366,10 +3449,10 @@ procedure DScriptGetGameObjectsInAreaByHandle(x:Single;y:Single;rad:Single;plhnd
 label Missing;
 var Owner0: TXPlayer;
 begin
- Sub_00705944.Field54.Sub_0089DE2C;
- Owner0 := Sub_00705944.Sub_00706180(plhnd);
+ Sub_00705944.F54.Clear;
+ Owner0 := PlayerOf(plhnd);
  if Owner0=nil then goto Missing;
- Sub_00823A60(Sub_00705944.Project.GetSpacePartition, Sub_00705944.Field54, 0, x, y, rad, 1, Owner0);
+ Sub_00705944.Project.GetSpacePartition.QueryObjects(Sub_00705944.F54, False, x, y, rad, True, Owner0);
  Missing:
  ;
 end;
@@ -3378,18 +3461,18 @@ end;
 procedure DScriptGetGameObjectsInRadius(x:Single;y:Single;r:Single;justcollision:Boolean;justvisible:Boolean;justplayerhnd:Integer;justracetag:Integer;justsrcplayerhnd:Integer;justenemy:Boolean;justfriend:Boolean;justneutral:Boolean;justnotenemy:Boolean;justnotfriend:Boolean;justnotneutral:Boolean);stdcall;
 var Owner0: TXPlayer;Owner1: TXPlayer;
 begin
- Sub_00705944.Field64.Sub_0089DE2C;
- Owner0 := Sub_00705944.Sub_00706180(justplayerhnd);
- Owner1 := Sub_00705944.Sub_00706180(justsrcplayerhnd);
- Sub_00823584(Sub_00705944.Project.GetSpacePartition, Sub_00705944.Field64, justcollision, x, y, r, justvisible, Owner0, justracetag, Owner1, justenemy, justfriend, justneutral, justnotenemy, justnotfriend, justnotneutral);
+ Sub_00705944.F64.Clear;
+ Owner0 := PlayerOf(justplayerhnd);
+ Owner1 := PlayerOf(justsrcplayerhnd);
+ Sub_00705944.Project.GetSpacePartition.QueryActors(Sub_00705944.F64, justcollision, x, y, r, justvisible, Owner0, justracetag, Owner1, justenemy, justfriend, justneutral, justnotenemy, justnotfriend, justnotneutral);
  ;
 end;
 
 { 0x6B1AE0 }
 function DScriptGetGameObjectListByIndex(index: Integer): Integer; stdcall;
 begin
-  if (index >= 0) and (index < Sub_00705944.Field64.Count) then
-    Result := Integer(PtrInt(Sub_00705944.Field64.Sub_0089DF30(index)))
+  if (index >= 0) and (index < Sub_00705944.F64.Count) then
+    Result := Integer(PtrInt(Sub_00705944.F64.Sub_0089DF30(index)))
   else
     Result := 0;
 end;
@@ -3398,7 +3481,7 @@ end;
 function DScriptGetGameObjectListCount():Integer;stdcall;
 begin
 
- Result:=Sub_00705944.Field64.Count;
+ Result:=Sub_00705944.F64.Count;
 end;
 
 { 0x6B1B1C }
@@ -3406,10 +3489,10 @@ procedure DScriptGetDecalsInArea(X,Y:Integer;
 Radius:Single); stdcall;
 var
   I: Integer;
-begin if Sub_00705944.Project<>nil then begin Sub_00705944.Field54.Sub_0089DE2C;
-Sub_00705944.Project.GetSpacePartition.Sub_008231C0(Sub_00705944.Field54, X+0.5, Y+0.5, Radius);
-for I:=Sub_00705944.Field54.Count-1 downto 0 do if(Sub_00705944.Field54.Sub_0089DF30(I)=nil)or not(Sub_00705944.Field54.Sub_0089DF30(I)is TMapDecalView)then Sub_00705944.Field54.Sub_0089DE54(I);
-end else Sub_00705944.Field54.Sub_0089DE2C;
+begin if Sub_00705944.Project<>nil then begin Sub_00705944.F54.Clear;
+Sub_00705944.Project.GetSpacePartition.QueryDecalsCircle(Sub_00705944.F54, X+0.5, Y+0.5, Radius);
+for I:=Sub_00705944.F54.Count-1 downto 0 do if(Sub_00705944.F54.Sub_0089DF30(I)=nil)or not(Sub_00705944.F54.Sub_0089DF30(I)is TXDecal)then Sub_00705944.F54.Sub_0089DE54(I);
+end else Sub_00705944.F54.Clear;
 end;
 
 { 0x6B1BEC }
@@ -3418,13 +3501,13 @@ const PlayerName,Base:AnsiString):Boolean; stdcall;
 var
   Player: TXPlayer;
 begin Player:=Sub_00705944.Project.Players.Sub_0078F90C(PlayerName);
-Result:=Sub_00705944.Project.GetSpacePartition.Sub_00824DA0(Player, Base, X+0.5, Y+0.5, Radius);
+Result:=Sub_00705944.Project.GetSpacePartition.HasObjectNear(Player, Base, X+0.5, Y+0.5, Radius);
 end;
 
 { 0x6B1C48 }
 function DScriptIsDecalInCircle(X,Y,Radius:Single;
 const Material:AnsiString):Boolean; stdcall;
-begin Result:=Sub_00705944.Project.GetSpacePartition.Sub_00824FF0(Material, X+0.5, Y+0.5, Radius);
+begin Result:=Sub_00705944.Project.GetSpacePartition.HasDecalNear(Material, X+0.5, Y+0.5, Radius);
 end;
 
 { 0x6B1C8C }
@@ -3433,9 +3516,9 @@ label Missing,Branch1,Branch2;
 var Value0: Pointer;
 begin
  if (Sub_00705944.Project = nil) then goto Branch1;
- Value0 := Sub_00731B48(Sub_00705944.Project.MapGen.Field4C, zoneindex);
+ Value0 := Sub_00705944.Project.MapGen.Field4C.Sub_00731B48(zoneindex);
  if (Value0=nil) then goto Missing;
- Result:=Sub_007319C0(Value0, minheight, maxheight, angle);
+ Result:=Value0.Sub_007319C0(minheight, maxheight, angle);
  goto Branch2;
  Missing:
  Result:=-1;
@@ -3450,7 +3533,7 @@ end;
 function DScriptGetDecalMaterialNameByHandle(handle:Integer):AnsiString;stdcall;
 var Obj: TXDecal;
 begin
- Obj := Sub_00705944.Sub_00706364(handle);
+ Obj := DecalOf(handle);
  if Obj<>nil then Result:=Obj.SummerLibMaterialName else Result:='';
 end;
 
@@ -3466,7 +3549,7 @@ var Value0: TXDMScript;
 begin
  Value0 := Sub_00705944;
  if (Value0.Project = nil) then goto Missing;
- Sub_008326B8(Sub_00705944.Project.GetTerrain.TerrainData, i, j, tile);
+ Sub_00705944.Project.GetTerrain.TerrainData.Sub_008326B8(i, j, tile);
  Missing:
  ;
 end;
@@ -3529,7 +3612,7 @@ var
   S: AnsiString;
 begin
   if Sub_00705944.Project = nil then Exit;
-  Obj := Sub_00705944.Sub_00706090(gohandle);
+  Obj := GameObjectOf(gohandle);
   if Obj = nil then Exit;
   S := Obj.Sub_007C7D48;
   Sub_00705944.Project.WallConstructor.Sub_00747A50(S);
@@ -3539,7 +3622,7 @@ end;
 procedure DScriptPrepareSpaceChildren();stdcall;
 begin
 
- if Sub_00705944.Project<>nil then Sub_00828254(Sub_00705944.Project.GetSpacePartition);
+ if Sub_00705944.Project<>nil then Sub_00705944.Project.GetSpacePartition.UpdateMaxHeightProc;
 end;
 
 { 0x6B2484 }
@@ -3655,14 +3738,14 @@ end;
 procedure DScriptLoadPatterns(binload:Boolean;objload:Boolean);stdcall;
 begin
 
- if Sub_00705944.Project<>nil then Sub_0075D81C(Sub_00705944.Project.Resource.FPatternCollection, binload, objload);
+ if Sub_00705944.Project<>nil then Sub_00705944.Project.Resource.FPatternCollection.Sub_0075D81C(binload, objload);
 end;
 
 { 0x6B2814 }
 procedure DScriptUnloadPatterns(binunload:Boolean;objunload:Boolean);stdcall;
 begin
 
- if Sub_00705944.Project<>nil then Sub_0075DBC4(Sub_00705944.Project.Resource.FPatternCollection, binunload, objunload);
+ if Sub_00705944.Project<>nil then Sub_00705944.Project.Resource.FPatternCollection.Sub_0075DBC4(binunload, objunload);
 end;
 
 { 0x6B2844 }
@@ -3672,9 +3755,9 @@ var Owner0: TXMapGenerator;
 begin
  if (Sub_00705944.Project = nil) then goto Missing;
  Owner0 := Sub_00705944.Project.MapGen;
- Sub_0071DE84(Owner0);
- Sub_00722610(Owner0);
- Sub_0071E06C(Owner0);
+ Owner0.Sub_0071DE84;
+ Owner0.Sub_00722610;
+ Owner0.Sub_0071E06C;
  Missing:
  ;
 end;
@@ -3687,7 +3770,7 @@ var
   Pattern: TXPattern;
   Player: TXPlayer;
 begin if Sub_00705944.Project<>nil then begin Pattern:=Sub_00705944.Project.Resource.FPatternCollection.Sub_0075D11C(PatternName);
-Player:=Sub_00705944.Sub_00706180(Handle);
+Player:=PlayerOf(Handle);
 if(Pattern<>nil)and(Player<>nil)then Pattern.Sub_00755F30(Player, False, X, Z, Angle, MinAngle, MaxAngle);
 end;
 end;
@@ -3699,10 +3782,10 @@ var Owner0: TXPattern;Value1: TXPlayer;
 begin
  if (Sub_00705944.Project = nil) then goto Missing;
  Owner0 := Sub_00705944.Project.Resource.FPatternCollection.Sub_0075D11C(patternname);
- Value1 := Sub_00705944.Sub_00706180(plhandle);
+ Value1 := PlayerOf(plhandle);
  if Owner0=nil then goto Missing;
  if (Value1=nil) then goto Missing;
- Sub_0075C228(Owner0, Value1, 0, standx, standz, rotangle);
+ Owner0.Sub_0075C228(Value1, 0, standx, standz, rotangle);
  Missing:
  ;
 end;
@@ -3726,7 +3809,7 @@ var
   Index: Integer;
 begin Result:=0;
 if Sub_00705944.Project<>nil then begin Pattern:=Sub_00705944.Project.Resource.FPatternCollection.Sub_0075D11C(PatternName);
-Player:=Sub_00705944.Sub_00706180(Handle);
+Player:=PlayerOf(Handle);
 if(Pattern<>nil)and(Player<>nil)then begin First:=Player.Sub_0078EDEC;
 Pattern.Sub_0075C228(Player, False, X, Z, Angle);
 if MakeGroup then begin if GroupName=''then Name:='group.'+IntToStr(Player.Field30.GetCount)else Name:=GroupName;
@@ -3770,7 +3853,7 @@ var
   Index: Integer;
 begin Result:=0;
 if Sub_00705944.Project<>nil then begin Pattern:=Sub_00705944.Project.Resource.FPatternCollection.Sub_0075D11C(PatternName);
-Player:=Sub_00705944.Sub_00706180(Handle);
+Player:=PlayerOf(Handle);
 if(Pattern<>nil)and(Player<>nil)then begin First:=Player.Sub_0078EDEC;
 Pattern.Sub_00755F30(Player, False, X, Z, Angle, MinAngle, MaxAngle);
 if MakeGroup then begin if GroupName=''then Name:='group.'+IntToStr(Player.Field30.GetCount)else Name:=GroupName;
@@ -3845,7 +3928,7 @@ begin
  if (Sub_00705944.Project = nil) then goto Branch1;
  Value0 := Sub_00705944.Project.Resource.FPatternCollection.Sub_0075D11C(patternname);
  if (Value0=nil) then goto Missing;
- Result:=Sub_00755B88(Value0, i, j);
+ Result:=Value0.Sub_00755B88(i, j);
  goto Branch2;
  Missing:
  Selected1 := 0;
@@ -3961,7 +4044,7 @@ procedure DScriptMapGeneratorSmoothTerrain(x:Integer;y:Integer;passes:Integer;ra
 label Missing;
 begin
  if (Sub_00705944.Project = nil) then goto Missing;
- Sub_00726AE8(Sub_00705944.Project.MapGen, x, y, passes, radius);
+ Sub_00705944.Project.MapGen.Sub_00726AE8(x, y, passes, radius);
  Missing:
  ;
 end;
@@ -3973,7 +4056,7 @@ var Value0: TXDMScript;
 begin
  Value0 := Sub_00705944;
  if (Value0.Project = nil) then goto Missing;
- Sub_0080F4A8(Sub_00705944.Project.GetTerrain, x, y, round, mb, delta);
+ Sub_00705944.Project.GetTerrain.Sub_0080F4A8(x, y, round, mb, delta);
  Missing:
  ;
 end;
@@ -3985,7 +4068,7 @@ var Value0: TXDMScript;
 begin
  Value0 := Sub_00705944;
  if (Value0.Project = nil) then goto Missing;
- Sub_0080F5DC(Sub_00705944.Project.GetTerrain, x, y, round, mb, delta);
+ Sub_00705944.Project.GetTerrain.Sub_0080F5DC(x, y, round, mb, delta);
  Missing:
  ;
 end;
@@ -3997,7 +4080,7 @@ var Value0: TXDMScript;
 begin
  Value0 := Sub_00705944;
  if (Value0.Project = nil) then goto Missing;
- Sub_0080F710(Sub_00705944.Project.GetTerrain, x, y, round, mb, reproduce);
+ Sub_00705944.Project.GetTerrain.Sub_0080F710(x, y, round, mb, reproduce);
  Missing:
  ;
 end;
@@ -4009,7 +4092,7 @@ var Value0: TXDMScript;
 begin
  Value0 := Sub_00705944;
  if (Value0.Project = nil) then goto Missing;
- Sub_0080F848(Sub_00705944.Project.GetTerrain, x, y, round, mb);
+ Sub_00705944.Project.GetTerrain.Sub_0080F848(x, y, round, mb);
  Missing:
  ;
 end;
@@ -4021,7 +4104,7 @@ var Value0: TXDMScript;
 begin
  Value0 := Sub_00705944;
  if (Value0.Project = nil) then goto Missing;
- Sub_0080F978(Sub_00705944.Project.GetTerrain, x, y, round, mb, delta);
+ Sub_00705944.Project.GetTerrain.Sub_0080F978(x, y, round, mb, delta);
  Missing:
  ;
 end;
@@ -4085,7 +4168,7 @@ end;
 procedure DScriptSetTerrainColorMode(mode:Integer);stdcall;
 begin
 
- if Sub_00705944.Project<>nil then Sub_00818690(Sub_00705944.Project.GetTerrain.HeightField, Byte(mode));
+ if Sub_00705944.Project<>nil then Sub_00705944.Project.GetTerrain.HeightField.Sub_00818690(Byte(mode));
 end;
 
 { 0x6B3484 }
@@ -4125,7 +4208,7 @@ label Missing,Branch1;
 begin
  if (Sub_00705944.Project = nil) then goto Branch1;
  if (terrainupdate=False) then goto Missing;
- Sub_0080D024(Sub_00705944.Project.GetRenderTree.Terrain);
+ Sub_00705944.Project.GetRenderTree.Terrain.Sub_0080D024;
  Missing:
  if (horizontexture=False) then goto Branch1;
  if (Byte(Sub_00705944.Project.GetRenderTree.HorizonRender.Enabled)=0) then goto Branch1;
@@ -4139,14 +4222,14 @@ end;
 function DScriptFindUniqIdByGameObject(gohnd:Integer):Integer;stdcall;
 begin
 
- Result:=Sub_0078FA0C(Sub_00705944.Project.Players, gohnd);
+ Result:=Sub_00705944.Project.Players.Sub_0078FA0C(gohnd);
 end;
 
 { 0x6B37C8 }
 function DScriptFindGameObjectByUniqId(id:Integer):Integer;stdcall;
 begin
 
- Result:=Sub_0078FA24(Sub_00705944.Project.Players, id);
+ Result:=Sub_00705944.Project.Players.Sub_0078FA24(id);
 end;
 
 { 0x6B37E4 }
@@ -4163,7 +4246,7 @@ end;
 procedure DScriptDestroyDecalByHandle(Handle:Integer); stdcall;
 var
   Decal: TXDecal;
-begin Decal:=Sub_00705944.Sub_00706364(Handle);
+begin Decal:=DecalOf(Handle);
 if Decal<>nil then Decal.Destroy;
 end;
 
@@ -4172,10 +4255,10 @@ procedure DScriptSetVisibilityCulling(val:Boolean);stdcall;
 label Missing,Branch1;
 begin
  if (val=False) then goto Missing;
- Sub_00822024(Sub_00705944.Project.GetSpacePartition, Byte(1));
+ Sub_00705944.Project.GetSpacePartition.Sub_00822024(Byte(1));
  goto Branch1;
  Missing:
- Sub_00822024(Sub_00705944.Project.GetSpacePartition, 0);
+ Sub_00705944.Project.GetSpacePartition.Sub_00822024(0);
  Branch1:
  ;
 end;
@@ -4192,10 +4275,10 @@ procedure DScriptSetObjectBasedVisibilityCulling(val:Boolean);stdcall;
 label Missing,Branch1;
 begin
  if (val=False) then goto Missing;
- Sub_00822024(Sub_00705944.Project.GetSpacePartition, Byte(2));
+ Sub_00705944.Project.GetSpacePartition.Sub_00822024(Byte(2));
  goto Branch1;
  Missing:
- Sub_00822024(Sub_00705944.Project.GetSpacePartition, Byte(1));
+ Sub_00705944.Project.GetSpacePartition.Sub_00822024(Byte(1));
  Branch1:
  ;
 end;
@@ -4369,7 +4452,7 @@ end;
 procedure DScriptCadencerRestart();stdcall;
 begin
 
- if Sub_00705944.Project<>nil then Sub_0050B72C(Sub_00705944.Project.Cadencer);
+ if Sub_00705944.Project<>nil then Sub_00705944.Project.Cadencer.Sub_0050B72C;
 end;
 
 { 0x6B3D24 }
@@ -4382,21 +4465,21 @@ end;
 procedure DScriptUnlockUpdating();stdcall;
 begin
 
- if Sub_00705944.Project<>nil then Sub_0071749C(Sub_00705944.Project);
+ if Sub_00705944.Project<>nil then Sub_00705944.Project.Sub_0071749C;
 end;
 
 { 0x6B3D48 }
 function DScriptFramesPerSecond():Single;stdcall;
 begin
 
- if Sub_00705944.Project<>nil then Result:=Sub_0057D10C(Sub_00705944.Project.Viewer) else Result:=0.0;
+ if Sub_00705944.Project<>nil then Result:=Sub_00705944.Project.Viewer.Sub_0057D10C else Result:=0.0;
 end;
 
 { 0x6B3D74 }
 function DScriptFramesPerSecondText(decimals:Integer):AnsiString;stdcall;
 begin
 
- if Sub_00705944.Project<>nil then Result:=Sub_0057D15C(Sub_00705944.Project.Viewer, decimals) else Result:='';
+ if Sub_00705944.Project<>nil then Result:=Sub_00705944.Project.Viewer.Sub_0057D15C(decimals) else Result:='';
 end;
 
 { 0x6B3DAC }
@@ -4412,7 +4495,7 @@ end;
 { 0x6B3E20 }
 procedure DScriptSetPerformanceView(atotal:Boolean;arender:Boolean;aprogress:Boolean;alansend:Boolean;alanrecv:Boolean);stdcall;
 begin
- Sub_00717D8C(Sub_00705944.Project, atotal, arender, aprogress, alansend, alanrecv);
+ Sub_00705944.Project.Sub_00717D8C(atotal, arender, aprogress, alansend, alanrecv);
  ;
 end;
 
@@ -4421,7 +4504,7 @@ procedure DScriptDecalSetManagerBuildConnections(Name:AnsiString;
 Switched,ModifyPattern,UpdateHorizon:Boolean;
 Key:Integer); stdcall;
 begin if Sub_00705944.Project<>nil then begin if Key<>0 then Sub_00705944.Project.GlobalMapGen.Field108:=Key;
-Sub_00705944.Project.DecalSetManager.Sub_00808580(Name, Sub_00705944.Field58, 0, 0, Switched, ModifyPattern);
+Sub_00705944.Project.DecalSetManager.Sub_00808580(Name, Sub_00705944.F58, 0, 0, Switched, ModifyPattern);
 if UpdateHorizon then Sub_00705944.Project.GetRenderTree.HorizonRender.Sub_00778268;
 end;
 end;
@@ -4431,7 +4514,7 @@ procedure DScriptDecalSetManagerBuildConnections64(Name:AnsiString;
 Switched,ModifyPattern,UpdateHorizon:Boolean;
 Low,High:Integer); stdcall;
 begin if Sub_00705944.Project<>nil then begin if (Low<>0)and(High<>0) then Sub_00705944.Project.GlobalMapGen.Field108:=Sub_008484AC(Low, High);
-Sub_00705944.Project.DecalSetManager.Sub_00808580(Name, Sub_00705944.Field58, 0, 0, Switched, ModifyPattern);
+Sub_00705944.Project.DecalSetManager.Sub_00808580(Name, Sub_00705944.F58, 0, 0, Switched, ModifyPattern);
 if UpdateHorizon then Sub_00705944.Project.GetRenderTree.HorizonRender.Sub_00778268;
 end;
 end;
@@ -4457,7 +4540,7 @@ begin
     Decal.Position.Sub_00890D00(V);
     if parenthnd <> 0 then
     begin
-      Obj := Sub_00705944.Sub_00706090(parenthnd);
+      Obj := GameObjectOf(parenthnd);
       if Obj <> nil then
       begin
         Obj.FDecal := Decal;
@@ -4476,7 +4559,7 @@ var Rotate,Scaling,Offset,OffsetRotation:Boolean;
 var MaterialName,Name:AnsiString); stdcall;
 var
   Decal: TXDecal;
-begin Decal:=Sub_00705944.Sub_00706364(Handle);
+begin Decal:=DecalOf(Handle);
 if Decal<>nil then begin W:=Decal.Width;
 H:=Decal.Height;
 begin OutX:=Decal.Field44.X[0];
@@ -4506,7 +4589,7 @@ Rotate,Scaling,Offset,OffsetRotation:Boolean;
 MaterialName,Name:AnsiString); stdcall;
 var
   Decal: TXDecal;
-begin Decal:=Sub_00705944.Sub_00706364(Handle);
+begin Decal:=DecalOf(Handle);
 if Decal<>nil then begin Decal.SetWidth(W);
 Decal.SetHeight(H);
 Decal.Field44.SetX(0, X);
@@ -4529,7 +4612,7 @@ end;
 function DScriptGetDecalNameByHandle(dechnd:Integer):AnsiString;stdcall;
 var Obj: TXDecal;
 begin
- Obj := Sub_00705944.Sub_00706364(dechnd);
+ Obj := DecalOf(dechnd);
  if Obj<>nil then Result:=Obj.Name else Result:='';
 end;
 
@@ -4538,7 +4621,7 @@ procedure DScriptSetDecalNameByHandle(dechnd:Integer;decname:AnsiString);stdcall
 label Missing;
 var Owner0: TXDecal;
 begin
- Owner0 := Sub_00705944.Sub_00706364(dechnd);
+ Owner0 := DecalOf(dechnd);
  if Owner0<>nil then begin
  Owner0.Name := decname;
  end;
@@ -4551,7 +4634,7 @@ procedure DScriptGetDecalPositionByHandle(Handle:Integer;
 var OutX,OutZ:Single); stdcall;
 var
   Decal: TXDecal;
-begin Decal:=Sub_00705944.Sub_00706364(Handle);
+begin Decal:=DecalOf(Handle);
 if Decal<>nil then begin OutX:=Decal.Field44.X[0];
 OutZ:=Decal.Field44.X[2];
 end;
@@ -4562,7 +4645,7 @@ procedure DScriptSetDecalPositionByHandle(Handle:Integer;
 X,Z:Single); stdcall;
 var
   Decal: TXDecal;
-begin Decal:=Sub_00705944.Sub_00706364(Handle);
+begin Decal:=DecalOf(Handle);
 if Decal<>nil then Decal.Field44.Sub_00890D00(MakeAffine3(X, Decal.Field44.X[1], Z));
 end;
 
@@ -4570,7 +4653,7 @@ end;
 function DScriptGetDecalTexRollAngleByHandle(dechnd:Integer):Single;stdcall;
 var Obj: TXDecal;
 begin
- Obj := Sub_00705944.Sub_00706364(dechnd);
+ Obj := DecalOf(dechnd);
  if Obj<>nil then Result:=Obj.GetTexRollAngle else Result:=0.0;
 end;
 
@@ -4578,7 +4661,7 @@ end;
 procedure DScriptSetDecalTexRollAngleByHandle(dechnd:Integer;texrollangle:Single);stdcall;
 var Obj: TXDecal;
 begin
- Obj := Sub_00705944.Sub_00706364(dechnd);
+ Obj := DecalOf(dechnd);
  if Obj<>nil then Obj.SetTexRollAngle(texrollangle);
 end;
 
@@ -4586,7 +4669,7 @@ end;
 function DScriptGetDecalTexFlipVerticalByHandle(dechnd:Integer):Boolean;stdcall;
 var Obj: TXDecal;
 begin
- Obj := Sub_00705944.Sub_00706364(dechnd);
+ Obj := DecalOf(dechnd);
  if Obj<>nil then Result:=Obj.TexFlipVertical else Result:=False;
 end;
 
@@ -4594,7 +4677,7 @@ end;
 procedure DScriptSetDecalTexFlipVerticalByHandle(dechnd:Integer;texflipvertical:Boolean);stdcall;
 var Obj: TXDecal;
 begin
- Obj := Sub_00705944.Sub_00706364(dechnd);
+ Obj := DecalOf(dechnd);
  if Obj<>nil then Obj.TexFlipVertical := texflipvertical;
 end;
 
@@ -4602,7 +4685,7 @@ end;
 function DScriptGetDecalParentHndByHandle(dechnd:Integer):Integer;stdcall;
 var Obj: TXDecal;
 begin
- Obj := Sub_00705944.Sub_00706364(dechnd);
+ Obj := DecalOf(dechnd);
  if Obj<>nil then Result:=Obj.Tag else Result:=0;
 end;
 
@@ -4612,9 +4695,9 @@ var
   Decal: TXDecal;
   OldParent: TXGameObject;
   NewParent: TXGameObject;
-begin Decal:=Sub_00705944.Sub_00706364(Handle);
-if Decal<>nil then begin OldParent:=Sub_00705944.Sub_00706090(Integer(Decal.Tag));
-NewParent:=Sub_00705944.Sub_00706090(ParentHandle);
+begin Decal:=DecalOf(Handle);
+if Decal<>nil then begin OldParent:=GameObjectOf(Integer(Decal.Tag));
+NewParent:=GameObjectOf(ParentHandle);
 if OldParent<>nil then begin OldParent.FDecal:=nil;
 Decal.Tag:=nil;
 end;
@@ -4628,7 +4711,7 @@ end;
 procedure DScriptDoDecalPositionChangedByHandle(dechnd:Integer);stdcall;
 var Obj: TXDecal;
 begin
- Obj := Sub_00705944.Sub_00706364(dechnd);
+ Obj := DecalOf(dechnd);
  if Obj<>nil then Obj.Sub_004CB948(Obj.Field44);
 end;
 
@@ -4636,8 +4719,8 @@ end;
 procedure DScriptDoDecalSeasonChangedByHandle(dechnd:Integer);stdcall;
 var Obj: TXDecal;
 begin
- Obj := Sub_00705944.Sub_00706364(dechnd);
- if Obj<>nil then Sub_0080B0CC(Obj);
+ Obj := DecalOf(dechnd);
+ if Obj<>nil then Obj.Sub_0080B0CC;
 end;
 
 { 0x6B4524 }
@@ -4645,9 +4728,9 @@ function DScriptDecalManagerGetDecalIndexByHandle(dechnd:Integer):Integer;stdcal
 label Missing,Branch1;
 var Owner0: TXDecal;
 begin
- Owner0 := Sub_00705944.Sub_00706364(dechnd);
+ Owner0 := DecalOf(dechnd);
  if Owner0=nil then goto Missing;
- Result:=Sub_0080C9CC(Sub_00705944.Project.GetDecalManager, Owner0);
+ Result:=Sub_00705944.Project.GetDecalManager.Sub_0080C9CC(Owner0);
  goto Branch1;
  Missing:
  Result:=-1;
@@ -4659,7 +4742,7 @@ end;
 function DScriptDecalManagerGetDecalHandleByName(decname:AnsiString):Integer;stdcall;
 var Value0:Integer;
 begin
- Value0 := Sub_0080C874(Sub_00705944.Project.GetDecalManager, decname);
+ Value0 := Sub_00705944.Project.GetDecalManager.Sub_0080C874(decname);
  Result:=Value0;
  ;
 end;
@@ -4668,7 +4751,7 @@ end;
 function DScriptDecalManagerGetDecalHandleByNameExt(decname:AnsiString;libmatname:AnsiString):Integer;stdcall;
 var Value0:Integer;
 begin
- Value0 := Sub_0080C904(Sub_00705944.Project.GetDecalManager, decname, libmatname);
+ Value0 := Sub_00705944.Project.GetDecalManager.Sub_0080C904(decname, libmatname);
  Result:=Value0;
  ;
 end;
@@ -4677,7 +4760,7 @@ end;
 function DScriptDecalManagerGetDecalHandleByIndex(decindex:Integer):Integer;stdcall;
 begin
 
- Result:=Sub_0080C858(Sub_00705944.Project.GetDecalManager, decindex);
+ Result:=Sub_00705944.Project.GetDecalManager.Sub_0080C858(decindex);
 end;
 
 { 0x6B4638 }
@@ -4691,14 +4774,14 @@ end;
 procedure DScriptDecalManagerClear();stdcall;
 begin
 
- Sub_0080C5C4(Sub_00705944.Project.GetDecalManager);
+ Sub_00705944.Project.GetDecalManager.Sub_0080C5C4;
 end;
 
 { 0x6B4660 }
 procedure DScriptAddObjectToDestroyList(handle:Integer);stdcall;
 begin
 
- Sub_00828728(Sub_00705944.Project.GetSpacePartition, handle);
+ Sub_00705944.Project.GetSpacePartition.Sub_00828728(handle);
 end;
 
 { 0x6B467C }
@@ -4733,28 +4816,28 @@ end;
 procedure DScriptApplicationProcessMessages();stdcall;
 begin
 
- Sub_00718044(Sub_00705944.Project);
+ Sub_00705944.Project.Sub_00718044;
 end;
 
 { 0x6B46F0 }
 function DScriptFrameCount():Integer;stdcall;
 begin
 
- Result:=Sub_0057D080(Sub_00705944.Project.Viewer);
+ Result:=Sub_00705944.Project.Viewer.Sub_0057D080;
 end;
 
 { 0x6B4704 }
 function DScriptLastFrameTime():Single;stdcall;
 begin
 
- Result:=Sub_0057D0BC(Sub_00705944.Project.Viewer);
+ Result:=Sub_00705944.Project.Viewer.Sub_0057D0BC;
 end;
 
 { 0x6B4720 }
 procedure DScriptResetPerformanceMonitor();stdcall;
 begin
 
- Sub_0057D1B8(Sub_00705944.Project.Viewer);
+ Sub_00705944.Project.Viewer.Sub_0057D1B8;
 end;
 
 { 0x6B4734 }
@@ -4804,7 +4887,7 @@ end;
 procedure DScriptResourceLODActorLibraryDestroyImposterHandles();stdcall;
 begin
 
- Sub_005682EC(TXLODActorLibrary(Sub_00705944.Project.Resource.FLODActorLibrary));
+ TXLODActorLibrary(Sub_00705944.Project.Resource.FLODActorLibrary).Sub_005682EC;
 end;
 
 { 0x6B4968 }
@@ -4833,7 +4916,7 @@ end;
 { 0x6B49EC }
 procedure DScriptResourceTexturesReload();stdcall;
 begin
- Sub_00754088(Sub_00705944.Project.Resource, Byte(1));
+ Sub_00705944.Project.Resource.Sub_00754088(Byte(1));
  ;
 end;
 
@@ -4846,7 +4929,7 @@ var BaseLevel,MaxLevel:Integer); stdcall;
 var
   Obj: TXGameObject;
   Material: TOSWLibMaterial;
-begin if Handle<>0 then Obj:=Sub_00705944.Sub_00706090(Handle)else Obj:=nil;
+begin if Handle<>0 then Obj:=GameObjectOf(Handle)else Obj:=nil;
 if Obj<>nil then Material:=Obj.Sub_007CCF9C else Material:=TXMaterialLibraryInterfaceCollection(Sub_00705944.Project.Resource.FMaterialLibraryInterfaceCollection).Sub_00871580(Name, LibraryName);
 if Material<>nil then begin Enabled:=Material.Material.GetTexture.GetMipmapControlEnabled;
 Minimum:=Material.Material.GetTexture.GetMipmapControlMinLOD;
@@ -4865,7 +4948,7 @@ BaseLevel,MaxLevel:Integer); stdcall;
 var
   Obj: TXGameObject;
   Material: TOSWLibMaterial;
-begin if Handle<>0 then Obj:=Sub_00705944.Sub_00706090(Handle)else Obj:=nil;
+begin if Handle<>0 then Obj:=GameObjectOf(Handle)else Obj:=nil;
 if Obj<>nil then Material:=Obj.Sub_007CCF9C else Material:=TXMaterialLibraryInterfaceCollection(Sub_00705944.Project.Resource.FMaterialLibraryInterfaceCollection).Sub_00871580(Name, LibraryName);
 if Material<>nil then begin Material.Material.GetTexture.SetMipmapControlEnabled(Enabled);
 Material.Material.GetTexture.SetMipmapControlMinLOD(Minimum);
@@ -4905,7 +4988,7 @@ var
   Actor: TXLODActor;
   I: Integer;
   J: Integer;
-begin Actor:=Sub_00705944.Sub_007063F4(Handle);
+begin Actor:=LODActorOf(Handle);
 if Actor<>nil then begin for I:=0 to Sub_00705944.Project.Players.Sub_0078FFF4-1 do for J:=0 to Sub_00705944.Project.Players.Sub_0078F8E4(I).Sub_0078EDEC-1 do Sub_00705944.Project.Players.Sub_0078F8E4(I).Sub_0078E3E8(J).Sub_007CEE34(Actor);
 Actor.LibItemOwner.Sub_00567E0C;
 Actor.LibItemOwner.Sub_00567DB0;
@@ -4919,7 +5002,7 @@ var
   Actor: TXLODActor;
   I: Integer;
   J: Integer;
-begin Actor:=Sub_00705944.Sub_007063F4(Handle);
+begin Actor:=LODActorOf(Handle);
 if Actor<>nil then begin for I:=0 to Sub_00705944.Project.Players.Sub_0078FFF4-1 do for J:=0 to Sub_00705944.Project.Players.Sub_0078F8E4(I).Sub_0078EDEC-1 do Sub_00705944.Project.Players.Sub_0078F8E4(I).Sub_0078E3E8(J).Sub_007CEE34(Actor);
 for I:=0 to Sub_00705944.Project.Players.Sub_0078FFF4-1 do for J:=0 to Sub_00705944.Project.Players.Sub_0078F8E4(I).Sub_0078EDEC-1 do Sub_00705944.Project.Players.Sub_0078F8E4(I).Sub_0078E3E8(J).Sub_007CEDEC(Actor);
 end;
@@ -4932,7 +5015,7 @@ var
   Actor: TXLODActor;
   I: Integer;
   J: Integer;
-begin Actor:=Sub_00705944.Sub_007063F4(Handle);
+begin Actor:=LODActorOf(Handle);
 if Actor<>nil then begin for I:=0 to Sub_00705944.Project.Players.Sub_0078FFF4-1 do for J:=0 to Sub_00705944.Project.Players.Sub_0078F8E4(I).Sub_0078EDEC-1 do Sub_00705944.Project.Players.Sub_0078F8E4(I).Sub_0078E3E8(J).Sub_007CEE34(Actor);
 Actor.LibItemOwner.Sub_00567E0C;
 Actor.LibItemOwner.SetLODActorFileName(FileName);
@@ -4946,7 +5029,7 @@ procedure DScriptLibActorSaveByHandle(libactorhandle:Integer;filename:AnsiString
 label Missing;
 var Value0: TXLODActor;
 begin
- Value0 := Sub_00705944.Sub_007063F4(libactorhandle);
+ Value0 := LODActorOf(libactorhandle);
  if (Value0=nil) then goto Missing;
  Value0.Sub_00564518(filename);
  Missing:
@@ -4957,39 +5040,39 @@ end;
 procedure DScriptLibActorGetMeshPoolDistIMByHandle(libactorhandle:Integer);stdcall;
 var Obj: TXLODActor;
 begin
- Obj := Sub_00705944.Sub_007063F4(libactorhandle);
- if Obj<>nil then Sub_00567064(Obj);
+ Obj := LODActorOf(libactorhandle);
+ if Obj<>nil then Obj.Sub_00567064;
 end;
 
 { 0x6B5054 }
 procedure DScriptLibActorPrepareDistanceMaxByHandle(libactorhandle:Integer);stdcall;
 var Obj: TXLODActor;
 begin
- Obj := Sub_00705944.Sub_007063F4(libactorhandle);
- if Obj<>nil then Sub_00567430(Obj);
+ Obj := LODActorOf(libactorhandle);
+ if Obj<>nil then Obj.Sub_00567430;
 end;
 
 { 0x6B5074 }
 procedure DScriptLibActorDestroyImposterHandlesByHandle(libactorhandle:Integer);stdcall;
 var Obj: TXLODActor;
 begin
- Obj := Sub_00705944.Sub_007063F4(libactorhandle);
- if Obj<>nil then Sub_005673D0(Obj);
+ Obj := LODActorOf(libactorhandle);
+ if Obj<>nil then Obj.Sub_005673D0;
 end;
 
 { 0x6B5094 }
 procedure DScriptLibActorShaderLODListCalcMinMaxByHandle(libactorhandle:Integer;var min:Single;var max:Single;var minim:Single;var maxim:Single);stdcall;
 var Obj: TXLODActor;
 begin
- Obj := Sub_00705944.Sub_007063F4(libactorhandle);
- if Obj<>nil then Sub_00546C34(Obj.ShaderLODList);
+ Obj := LODActorOf(libactorhandle);
+ if Obj<>nil then Obj.ShaderLODList.Sub_00546C34;
 end;
 
 { 0x6B50B8 }
 function DScriptGetLibActorDistanceMaxByHandle(libactorhandle:Integer):Single;stdcall;
 var Obj: TXLODActor;
 begin
- Obj := Sub_00705944.Sub_007063F4(libactorhandle);
+ Obj := LODActorOf(libactorhandle);
  if Obj<>nil then Result:=Obj.DistanceMax else Result:=0.0;
 end;
 
@@ -4997,7 +5080,7 @@ end;
 procedure DScriptSetLibActorDistanceMaxByHandle(libactorhandle:Integer;distmax:Single);stdcall;
 var Obj: TXLODActor;
 begin
- Obj := Sub_00705944.Sub_007063F4(libactorhandle);
+ Obj := LODActorOf(libactorhandle);
  if Obj<>nil then Obj.SetDistanceMax(distmax);
 end;
 
@@ -5008,7 +5091,7 @@ var ChildPooled:Integer;
 var MinDistance,MaxDistance,ChildMaxDistance:Single); stdcall;
 var
   Actor: TXLODActor;
-begin Actor:=Sub_00705944.Sub_007063F4(Handle);
+begin Actor:=LODActorOf(Handle);
 if Actor<>nil then begin Pooled:=Actor.MeshPooled;
 ChildPooled:=Actor.MeshChildPooled;
 MinDistance:=Actor.MeshPoolMinDist;
@@ -5026,7 +5109,7 @@ var
   Actor: TXLODActor;
   I: Integer;
   J: Integer;
-begin Actor:=Sub_00705944.Sub_007063F4(Handle);
+begin Actor:=LODActorOf(Handle);
 if Actor<>nil then begin for I:=0 to Sub_00705944.Project.Players.Sub_0078FFF4-1 do for J:=0 to Sub_00705944.Project.Players.Sub_0078F8E4(I).Sub_0078EDEC-1 do Sub_00705944.Project.Players.Sub_0078F8E4(I).Sub_0078E3E8(J).Sub_007CEE34(Actor);
 Actor.MeshPooled:=Pooled;
 Actor.MeshChildPooled:=Byte(ChildPooled);
@@ -5044,7 +5127,7 @@ var OutChildPooled:Integer;
 var OutChildMaxDistance:Single); stdcall;
 var
   Actor: TXLODActor;
-begin Actor:=Sub_00705944.Sub_007063F4(Handle);
+begin Actor:=LODActorOf(Handle);
 if Actor<>nil then with Actor do begin OutEnabled:=Shaders.Enabled;
 OutChildPooled:=Shaders.ChildPooled;
 OutChildMaxDistance:=Shaders.ChildMaxDistance;
@@ -5060,7 +5143,7 @@ var
   Actor: TXLODActor;
   I: Integer;
   J: Integer;
-begin Actor:=Sub_00705944.Sub_007063F4(Handle);
+begin Actor:=LODActorOf(Handle);
 if Actor<>nil then begin for I:=0 to Sub_00705944.Project.Players.Sub_0078FFF4-1 do for J:=0 to Sub_00705944.Project.Players.Sub_0078F8E4(I).Sub_0078EDEC-1 do Sub_00705944.Project.Players.Sub_0078F8E4(I).Sub_0078E3E8(J).Sub_007CEE34(Actor);
 Actor.ShaderLODList.Field28:=Enabled;
 Actor.ShaderLODList.Field29:=Byte(ChildPooled);
@@ -5073,15 +5156,15 @@ end;
 procedure DScriptLibActorShaderLODListClearByHandle(libactorhandle:Integer);stdcall;
 var Obj: TXLODActor;
 begin
- Obj := Sub_00705944.Sub_007063F4(libactorhandle);
- if Obj<>nil then Sub_00546B10(Obj.ShaderLODList);
+ Obj := LODActorOf(libactorhandle);
+ if Obj<>nil then Obj.ShaderLODList.Sub_00546B10;
 end;
 
 { 0x6B5408 }
 function DScriptLibActorShaderLODListAddByHandle(Handle:Integer):Integer; stdcall;
 var
   Actor: TXLODActor;
-begin Actor:=Sub_00705944.Sub_007063F4(Handle);
+begin Actor:=LODActorOf(Handle);
 if Actor<>nil then begin Actor.ShaderLODList.Sub_00546B28;
 Result:=Actor.ShaderLODList.Sub_00546B4C-1;
 end else Result:=-1;
@@ -5091,8 +5174,8 @@ end;
 function DScriptGetLibActorShaderLODListCountByHandle(libactorhandle:Integer):Integer;stdcall;
 var Obj: TXLODActor;
 begin
- Obj := Sub_00705944.Sub_007063F4(libactorhandle);
- if Obj<>nil then Result:=Sub_00546B4C(Obj.ShaderLODList) else Result:=0;
+ Obj := LODActorOf(libactorhandle);
+ if Obj<>nil then Result:=Obj.ShaderLODList.Sub_00546B4C else Result:=0;
 end;
 
 { 0x6B5468 }
@@ -5103,7 +5186,7 @@ var MinDistance,MaxDistance,MinImDistance,MaxImDistance:Single); stdcall;
 var
   Actor: TXLODActor;
   Entry: TXShaderLOD;
-begin Actor:=Sub_00705944.Sub_007063F4(Handle);
+begin Actor:=LODActorOf(Handle);
 if(Actor<>nil)and(Index>=0)and(Index<Actor.ShaderLODList.Sub_00546B4C)then begin Entry:=Actor.ShaderLODList.Sub_00546B1C(Index);
 ShaderID:=Entry.Field4;
 ShaderIDNoBones:=Entry.Field8;
@@ -5127,7 +5210,7 @@ var
   Entry: TXShaderLOD;
   I: Integer;
   J: Integer;
-begin Actor:=Sub_00705944.Sub_007063F4(Handle);
+begin Actor:=LODActorOf(Handle);
 if(Actor<>nil)and(Index>=0)and(Index<Actor.ShaderLODList.Sub_00546B4C)then begin for I:=0 to Sub_00705944.Project.Players.Sub_0078FFF4-1 do for J:=0 to Sub_00705944.Project.Players.Sub_0078F8E4(I).Sub_0078EDEC-1 do Sub_00705944.Project.Players.Sub_0078F8E4(I).Sub_0078E3E8(J).Sub_007CEE34(Actor);
 Entry:=Actor.ShaderLODList.Sub_00546B1C(Index);
 Entry.Field4:=ShaderID;
@@ -5149,7 +5232,7 @@ end;
 procedure DScriptLibActorDynamicUniformsClearByHandle(Handle:Integer); stdcall;
 var
   Actor: TXLODActor;
-begin Actor:=Sub_00705944.Sub_007063F4(Handle);
+begin Actor:=LODActorOf(Handle);
 if(Actor<>nil)and(Actor.DynamicUniforms<>nil)then begin Actor.DynamicUniforms.Sub_008590D4;
 end;
 end;
@@ -5158,7 +5241,7 @@ end;
 function DScriptLibActorDynamicUniformsAddByHandle(Handle:Integer):Integer; stdcall;
 var
   Actor: TXLODActor;
-begin Actor:=Sub_00705944.Sub_007063F4(Handle);
+begin Actor:=LODActorOf(Handle);
 if(Actor<>nil)and(Actor.DynamicUniforms<>nil)then begin Actor.DynamicUniforms.Sub_008590EC;
 Result:=Actor.DynamicUniforms.Sub_00859110-1;
 end else Result:=-1;
@@ -5168,7 +5251,7 @@ end;
 function DScriptGetLibActorDynamicUniformsCountByHandle(Handle:Integer):Integer; stdcall;
 var
   Actor: TXLODActor;
-begin Actor:=Sub_00705944.Sub_007063F4(Handle);
+begin Actor:=LODActorOf(Handle);
 if(Actor<>nil)and(Actor.DynamicUniforms<>nil)then begin Result:=Actor.DynamicUniforms.Sub_00859110;
 end else Result:=0;
 end;
@@ -5180,7 +5263,7 @@ var V0X,V0Y,V0Z,V0W,V1X,V1Y,V1Z,V1W,V2X,V2Y,V2Z,V2W,V3X,V3Y,V3Z,V3W:Single); std
 var
   Actor: TXLODActor;
   Entry: TXDynamicUniform;
-begin Actor:=Sub_00705944.Sub_007063F4(Handle);
+begin Actor:=LODActorOf(Handle);
 if(Actor<>nil)and(Actor.DynamicUniforms<>nil)and(Index>=0)and(Index<Actor.DynamicUniforms.Sub_00859110)then begin Entry:=Actor.DynamicUniforms.Sub_008590E0(Index);
 UniformIndex:=Entry.Field4;
 V0X:=Entry.Field8[0].X;
@@ -5209,7 +5292,7 @@ var
   Actor: TXLODActor;
   Entry: TXDynamicUniform;
   Value: TMapMatrix4;
-begin Actor:=Sub_00705944.Sub_007063F4(Handle);
+begin Actor:=LODActorOf(Handle);
 if(Actor<>nil)and(Actor.DynamicUniforms<>nil)and(Index>=0)and(Index<Actor.DynamicUniforms.Sub_00859110)then begin Entry:=Actor.DynamicUniforms.Sub_008590E0(Index);
 Entry.Field4:=UniformIndex;
 Sub_004A225C(V0X, V0Y, V0Z, V0W, Value[0]);
@@ -5224,7 +5307,7 @@ end;
 function DScriptGetLibActorLODActorCollectionCountByHandle(libactorhandle:Integer):Integer;stdcall;
 var Obj: TXLODActor;
 begin
- Obj := Sub_00705944.Sub_007063F4(libactorhandle);
+ Obj := LODActorOf(libactorhandle);
  if Obj<>nil then Result:=Obj.GetActorCount else Result:=0;
 end;
 
@@ -5234,7 +5317,7 @@ label Missing,Branch1;
 var Input0:Integer;Owner1: TXLODActor;Selected2:Boolean;
 begin
  Input0 := lodactorcollectionindex;
- Owner1 := Sub_00705944.Sub_007063F4(libactorhandle);
+ Owner1 := LODActorOf(libactorhandle);
  if Owner1<>nil then begin
  if (Input0<0) then goto Missing;
  if (Input0>=Owner1.GetActorCount) then goto Missing;
@@ -5256,7 +5339,7 @@ var
   Actor: TXLODActor;
   I: Integer;
   J: Integer;
-begin Actor:=Sub_00705944.Sub_007063F4(Handle);
+begin Actor:=LODActorOf(Handle);
 if(Actor<>nil)and(Index>=0)and(Index<Actor.GetActorCount)then begin for I:=0 to Sub_00705944.Project.Players.Sub_0078FFF4-1 do for J:=0 to Sub_00705944.Project.Players.Sub_0078F8E4(I).Sub_0078EDEC-1 do Sub_00705944.Project.Players.Sub_0078F8E4(I).Sub_0078E3E8(J).Sub_007CEE34(Actor);
 Actor.Sub_005658F4(Index).Sub_00562988(Impostored);
 for I:=0 to Sub_00705944.Project.Players.Sub_0078FFF4-1 do for J:=0 to Sub_00705944.Project.Players.Sub_0078F8E4(I).Sub_0078EDEC-1 do Sub_00705944.Project.Players.Sub_0078F8E4(I).Sub_0078E3E8(J).Sub_007CEDEC(Actor);
@@ -5270,7 +5353,7 @@ var OutBlend,OutAlpha,OutPerspective,OutRotation:Boolean;
 var OutSampleRatioBias,OutSampleAlphaScale,OutBackgroundR,OutBackgroundG,OutBackgroundB,OutBackgroundA,OutOffsetX,OutOffsetY,OutOffsetZ,OutAlphaThreshold,OutMinDistance:Single); stdcall;
 var
   Actor: TXLODActor;
-begin Actor:=Sub_00705944.Sub_007063F4(Handle);
+begin Actor:=LODActorOf(Handle);
 if(Actor<>nil)and(Index>=0)and(Index<Actor.GetActorCount)then with Actor.Sub_005658F4(Index)do begin if(Impostored)and(Imposter<>nil)then begin OutFrequency:=Frequency;
 OutSampleSize:=Imposter.SampleSize;
 OutLighting:=Imposter.Lighting;
@@ -5309,7 +5392,7 @@ var
   Entry: TXLODActorItem;
   I: Integer;
   J: Integer;
-begin Actor:=Sub_00705944.Sub_007063F4(Handle);
+begin Actor:=LODActorOf(Handle);
 if(Actor<>nil)and(Index>=0)and(Index<Actor.GetActorCount)then begin Entry:=Actor.Sub_005658F4(Index);
 if(Entry.Field20)and(Entry.Field1C<>nil)then begin for I:=0 to Sub_00705944.Project.Players.Sub_0078FFF4-1 do for J:=0 to Sub_00705944.Project.Players.Sub_0078F8E4(I).Sub_0078EDEC-1 do Sub_00705944.Project.Players.Sub_0078F8E4(I).Sub_0078E3E8(J).Sub_007CEE34(Actor);
 Entry.Field24:=Frequency;
@@ -5345,7 +5428,7 @@ function DScriptGetLibActorImpCoronasAddByHandleByIndex(Handle,Index:Integer):In
 var
   Actor: TXLODActor;
   Entry: TXLODActorItem;
-begin Actor:=Sub_00705944.Sub_007063F4(Handle);
+begin Actor:=LODActorOf(Handle);
 if(Actor<>nil)and(Index>=0)and(Index<Actor.GetActorCount)then begin Entry:=Actor.Sub_005658F4(Index);
 if (Entry.Field20)and(Entry.Field1C<>nil)then begin Entry.Field1C.Coronas.Sub_0055E65C;
 Result:=Entry.Field1C.Coronas.GetCount-1;
@@ -5358,7 +5441,7 @@ function DScriptGetLibActorImpCoronasCountByHandleByIndex(Handle,Index:Integer):
 var
   Actor: TXLODActor;
   Entry: TXLODActorItem;
-begin Actor:=Sub_00705944.Sub_007063F4(Handle);
+begin Actor:=LODActorOf(Handle);
 if(Actor<>nil)and(Index>=0)and(Index<Actor.GetActorCount)then begin Entry:=Actor.Sub_005658F4(Index);
 if (Entry.Field20)and(Entry.Field1C<>nil)then begin Result:=Entry.Field1C.Coronas.GetCount;
 end else Result:=0;
@@ -5372,7 +5455,7 @@ var Samples:Integer); stdcall;
 var
   Actor: TXLODActor;
   Entry: TXLODActorItem;
-begin Actor:=Sub_00705944.Sub_007063F4(Handle);
+begin Actor:=LODActorOf(Handle);
 if(Actor<>nil)and(Index>=0)and(Index<Actor.GetActorCount)then begin Entry:=Actor.Sub_005658F4(Index);
 if (Entry.Field20)and(Entry.Field1C<>nil)and(CoronaIndex>=0)and(CoronaIndex<Entry.Field1C.Coronas.GetCount)then begin Elevation:=Entry.Field1C.Coronas.Sub_0055E6AC(CoronaIndex).Elevation;
 Samples:=Entry.Field1C.Coronas.Sub_0055E6AC(CoronaIndex).Samples;
@@ -5387,7 +5470,7 @@ Samples:Integer); stdcall;
 var
   Actor: TXLODActor;
   Entry: TXLODActorItem;
-begin Actor:=Sub_00705944.Sub_007063F4(Handle);
+begin Actor:=LODActorOf(Handle);
 if(Actor<>nil)and(Index>=0)and(Index<Actor.GetActorCount)then begin Entry:=Actor.Sub_005658F4(Index);
 if (Entry.Field20)and(Entry.Field1C<>nil)and(CoronaIndex>=0)and(CoronaIndex<Entry.Field1C.Coronas.GetCount)then begin Entry.Field1C.Coronas.Sub_0055E6AC(CoronaIndex).SetElevation(Elevation);
 Entry.Field1C.Coronas.Sub_0055E6AC(CoronaIndex).SetSamples(Samples);
@@ -5400,7 +5483,7 @@ function DScriptGetLibActorLODActorCollectionImposterTextureFillRatioByHandleByI
 var
   Actor: TXLODActor;
   Entry: TXLODActorItem;
-begin Actor:=Sub_00705944.Sub_007063F4(Handle);
+begin Actor:=LODActorOf(Handle);
 if(Actor<>nil)and(Index>=0)and(Index<Actor.GetActorCount)then begin Entry:=Actor.Sub_005658F4(Index);
 if (Entry.Field20)and(Entry.Field1C<>nil)then begin Result:=Entry.Field1C.Sub_0055FF18;
 end else Result:=0;
@@ -5413,7 +5496,7 @@ var X,Y:Integer); stdcall;
 var
   Actor: TXLODActor;
   Entry: TXLODActorItem;
-begin Actor:=Sub_00705944.Sub_007063F4(Handle);
+begin Actor:=LODActorOf(Handle);
 if(Actor<>nil)and(Index>=0)and(Index<Actor.GetActorCount)then begin Entry:=Actor.Sub_005658F4(Index);
 if (Entry.Field20)and(Entry.Field1C<>nil)then with Entry do begin X:=Imposter.TextureX;
 Y:=Imposter.TextureY;
@@ -5427,7 +5510,7 @@ var X,Y:Integer); stdcall;
 var
   Actor: TXLODActor;
   Entry: TXLODActorItem;
-begin Actor:=Sub_00705944.Sub_007063F4(Handle);
+begin Actor:=LODActorOf(Handle);
 if(Actor<>nil)and(Index>=0)and(Index<Actor.GetActorCount)then begin Entry:=Actor.Sub_005658F4(Index);
 if (Entry.Field20)and(Entry.Field1C<>nil)then with Entry do begin X:=Imposter.SamplesX;
 Y:=Imposter.SamplesY;
@@ -5441,11 +5524,11 @@ label Missing,Branch1;
 var Input0:Integer;Owner1: TXLODActor;Selected2: Pointer;
 begin
  Input0 := lodactorcollectionindex;
- Owner1 := Sub_00705944.Sub_007063F4(libactorhandle);
+ Owner1 := LODActorOf(libactorhandle);
  if Owner1<>nil then begin
  if (Input0<0) then goto Missing;
  if (Input0>=Owner1.GetActorCount) then goto Missing;
- Selected2 := Sub_00562434(Owner1.Sub_005658F4(Input0));
+ Selected2 := Owner1.Sub_005658F4(Input0).Sub_00562434;
  Result:=Integer(PtrInt(Selected2));
  goto Branch1;
  end;
@@ -5461,7 +5544,7 @@ function DScriptGetLibActorLODActorCollectionDistanceMinByHandleByIndex(Handle,I
 var
   Actor: TXLODActor;
   Entry: TXLODActorItem;
-begin Actor:=Sub_00705944.Sub_007063F4(Handle);
+begin Actor:=LODActorOf(Handle);
 if(Actor<>nil)and(Index>=0)and(Index<Actor.GetActorCount)then begin Entry:=Actor.Sub_005658F4(Index);
 if(LODIndex>=0)and(LODIndex<Entry.Sub_00562434)then Result:=Entry.Sub_0056233C(LODIndex).Field50 else Result:=0;
 end else Result:=0;
@@ -5472,7 +5555,7 @@ function DScriptGetLibActorLODActorCollectionDistanceMaxByHandleByIndex(Handle,I
 var
   Actor: TXLODActor;
   Entry: TXLODActorItem;
-begin Actor:=Sub_00705944.Sub_007063F4(Handle);
+begin Actor:=LODActorOf(Handle);
 if(Actor<>nil)and(Index>=0)and(Index<Actor.GetActorCount)then begin Entry:=Actor.Sub_005658F4(Index);
 if(LODIndex>=0)and(LODIndex<Entry.Sub_00562434)then Result:=Entry.Sub_0056233C(LODIndex).Field58 else Result:=0;
 end else Result:=0;
@@ -5484,7 +5567,7 @@ MinDistance,MaxDistance:Single); stdcall;
 var
   Actor: TXLODActor;
   Entry: TXLODActorItem;
-begin Actor:=Sub_00705944.Sub_007063F4(Handle);
+begin Actor:=LODActorOf(Handle);
 if(Actor<>nil)and(Index>=0)and(Index<Actor.GetActorCount)then begin Entry:=Actor.Sub_005658F4(Index);
 if(LODIndex>=0)and(LODIndex<Entry.Sub_00562434)then begin Entry.Sub_0056233C(LODIndex).SetDistanceMin(MinDistance);
 Entry.Sub_0056233C(LODIndex).SetDistanceMax(MaxDistance);
@@ -5496,7 +5579,7 @@ end;
 function DScriptGetDecalVisibleByHandle(dechnd:Integer):Boolean;stdcall;
 var Obj: TXDecal;
 begin
- Obj := Sub_00705944.Sub_00706364(dechnd);
+ Obj := DecalOf(dechnd);
  if Obj<>nil then Result:=Obj.Field64 else Result:=False;
 end;
 
@@ -5504,7 +5587,7 @@ end;
 procedure DScriptSetDecalVisibleByHandle(dechnd:Integer;visible:Boolean);stdcall;
 var Obj: TXDecal;
 begin
- Obj := Sub_00705944.Sub_00706364(dechnd);
+ Obj := DecalOf(dechnd);
  if Obj<>nil then Obj.SetVisible(visible);
 end;
 
@@ -5512,13 +5595,13 @@ end;
 function DScriptDecalManagerGetDecalMaxDist():Single;stdcall;
 begin
 
- Result:=Sub_0080C370(Sub_00705944.Project.GetDecalManager);
+ Result:=Sub_00705944.Project.GetDecalManager.Sub_0080C370;
 end;
 
 { 0x6B63F4 }
 procedure DScriptDecalManagerSetDecalMaxDist(maxdist:Single);stdcall;
 begin
- Sub_0080C3FC(Sub_00705944.Project.GetDecalManager, maxdist);
+ Sub_00705944.Project.GetDecalManager.Sub_0080C3FC(maxdist);
  ;
 end;
 
@@ -5573,7 +5656,7 @@ end;
 procedure DScriptTopologyAddPathGameObjectByHandle(Handle:Integer); stdcall;
 var
   Item: Pointer;
-begin Item:=Sub_00705944.Sub_00706090(Handle);if(Item<>nil)and(Sub_00705944.Project.Map.FWorld.FTopology<>nil)then Sub_00705944.Project.Map.FWorld.FTopology.Sub_007DC60C(Item);end;
+begin Item:=GameObjectOf(Handle);if(Item<>nil)and(Sub_00705944.Project.Map.FWorld.FTopology<>nil)then Sub_00705944.Project.Map.FWorld.FTopology.Sub_007DC60C(Item);end;
 
 { 0x6B6508 }
 procedure DScriptTopologyClearPathGameObjects; stdcall;
@@ -5583,7 +5666,7 @@ begin if Sub_00705944.Project.Map.FWorld.FTopology<>nil then Sub_00705944.Projec
 procedure DScriptTopologyAddPathGroupByHandle(Handle:Integer); stdcall;
 var
   Item: Pointer;
-begin Item:=Sub_00705944.Sub_007060D8(Handle);if(Item<>nil)and(Sub_00705944.Project.Map.FWorld.FTopology<>nil)then Sub_00705944.Project.Map.FWorld.FTopology.Sub_007DC63C(Item);end;
+begin Item:=GroupOf(Handle);if(Item<>nil)and(Sub_00705944.Project.Map.FWorld.FTopology<>nil)then Sub_00705944.Project.Map.FWorld.FTopology.Sub_007DC63C(Item);end;
 
 { 0x6B657C }
 procedure DScriptTopologyClearPathGroups; stdcall;
@@ -5856,7 +5939,7 @@ end;
 function DScriptGetCountEditManagerPickedObjects():Integer;stdcall;
 begin
 
- Result:=Sub_0075E0F4(Sub_00705944.Project.EditManager.Field164);
+ Result:=Sub_00705944.Project.EditManager.Field164.Sub_0075E0F4;
 end;
 
 { 0x6B7D54 }
@@ -5865,14 +5948,14 @@ label Missing,Branch1;
 var Input0:Integer;Value0: Pointer;Value1:Byte;
 begin
  Input0 := index;
- Value0 := Sub_0075DF14(Sub_00705944.Project.EditManager.Field164, Input0);
+ Value0 := Sub_00705944.Project.EditManager.Field164.Sub_0075DF14(Input0);
  if (Value0=nil) then goto Missing;
- Value1 := (Sub_0075DF14(Sub_00705944.Project.EditManager.Field164, Input0) is TXGroup);
+ Value1 := (Sub_00705944.Project.EditManager.Field164.Sub_0075DF14(Input0) is TXGroup);
  if (Value1=0) then goto Missing;
- Result:=Sub_0075DF14(Sub_00705944.Project.EditManager.Field164, Input0).Sub_007B03C0;
+ Result:=Sub_00705944.Project.EditManager.Field164.Sub_0075DF14(Input0).Sub_007B03C0;
  goto Branch1;
  Missing:
- Result:=Sub_0075DF14(Sub_00705944.Project.EditManager.Field164, Input0);
+ Result:=Sub_00705944.Project.EditManager.Field164.Sub_0075DF14(Input0);
  Branch1:
  ;
 end;
@@ -5881,7 +5964,7 @@ end;
 function DScriptGetCountGameManagerPickedObjects():Integer;stdcall;
 begin
 
- Result:=Sub_0075E0F4(Sub_00705944.Project.GameManager.FPickedObjects);
+ Result:=Sub_00705944.Project.GameManager.FPickedObjects.Sub_0075E0F4;
 end;
 
 { 0x6B7DF4 }
@@ -5890,14 +5973,14 @@ label Missing,Branch1;
 var Input0:Integer;Value0: Pointer;Value1:Byte;
 begin
  Input0 := index;
- Value0 := Sub_0075DF14(Sub_00705944.Project.GameManager.FPickedObjects, Input0);
+ Value0 := Sub_00705944.Project.GameManager.FPickedObjects.Sub_0075DF14(Input0);
  if (Value0=nil) then goto Missing;
- Value1 := (Sub_0075DF14(Sub_00705944.Project.GameManager.FPickedObjects, Input0) is TXGroup);
+ Value1 := (Sub_00705944.Project.GameManager.FPickedObjects.Sub_0075DF14(Input0) is TXGroup);
  if (Value1=0) then goto Missing;
- Result:=Sub_0075DF14(Sub_00705944.Project.GameManager.FPickedObjects, Input0).Sub_007B03C0;
+ Result:=Sub_00705944.Project.GameManager.FPickedObjects.Sub_0075DF14(Input0).Sub_007B03C0;
  goto Branch1;
  Missing:
- Result:=Sub_0075DF14(Sub_00705944.Project.GameManager.FPickedObjects, Input0);
+ Result:=Sub_00705944.Project.GameManager.FPickedObjects.Sub_0075DF14(Input0);
  Branch1:
  ;
 end;
@@ -6090,7 +6173,7 @@ end;
 procedure DScriptDelFOWObjects(hnd:Integer);stdcall;
 begin
 
- Sub_0089E038(TLOSData(Sub_00705944.Project.GetRenderTree.FOWRender.FField0426).Field44, hnd);
+ TLOSData(Sub_00705944.Project.GetRenderTree.FOWRender.FField0426).Field44.Sub_0089E038(hnd);
 end;
 
 { 0x6B8370 }
@@ -6376,7 +6459,7 @@ end;
 { 0x6B89DC }
 procedure DScriptModLibraryGetParser(parser:Integer;full:Boolean);stdcall;
 begin
- Sub_00893AA0(Var_008F4D44.ModLibrary, parser, full);
+ Var_008F4D44.ModLibrary.Sub_00893AA0(parser, full);
  ;
 end;
 
@@ -6411,14 +6494,14 @@ end;
 { 0x6B8A68 }
 function DScriptModLibraryGetFileExists(const f:AnsiString):Boolean;stdcall;
 begin
- Result:=Sub_008941A4(Var_008F4D44.ModLibrary, f);
+ Result:=Var_008F4D44.ModLibrary.Sub_008941A4(f);
  ;
 end;
 
 { 0x6B8A84 }
 function DScriptModLibraryGetCount():Integer;stdcall;
 begin
- Result:=Sub_0089339C(Var_008F4D44.ModLibrary);
+ Result:=Var_008F4D44.ModLibrary.Sub_0089339C;
  ;
 end;
 
@@ -6459,9 +6542,9 @@ function DScriptModLibGetFileExist(libind:Integer;const f:AnsiString):Boolean;st
 label Missing,Branch1;
 var Value0: Pointer;Selected1: Pointer;
 begin
- Value0 := Sub_008933A4(Var_008F4D44.ModLibrary, libind);
+ Value0 := Var_008F4D44.ModLibrary.Sub_008933A4(libind);
  if (Value0=nil) then goto Missing;
- Selected1 := Sub_00892A9C(Value0, f);
+ Selected1 := Value0.Sub_00892A9C(f);
  Result:=(Selected1 <> nil);
  goto Branch1;
  Missing:
@@ -6474,7 +6557,7 @@ end;
 { 0x6B8C24 }
 procedure DScriptDlcLibraryGetParser(parser:Integer;full:Boolean);stdcall;
 begin
- Sub_00893AA0(Var_008F4D44.DlcLibrary, parser, full);
+ Var_008F4D44.DlcLibrary.Sub_00893AA0(parser, full);
  ;
 end;
 
@@ -6509,14 +6592,14 @@ end;
 { 0x6B8CB0 }
 function DScriptDlcLibraryGetFileExists(const f:AnsiString):Boolean;stdcall;
 begin
- Result:=Sub_008941A4(Var_008F4D44.DlcLibrary, f);
+ Result:=Var_008F4D44.DlcLibrary.Sub_008941A4(f);
  ;
 end;
 
 { 0x6B8CCC }
 function DScriptDlcLibraryGetCount():Integer;stdcall;
 begin
- Result:=Sub_0089339C(Var_008F4D44.DlcLibrary);
+ Result:=Var_008F4D44.DlcLibrary.Sub_0089339C;
  ;
 end;
 
@@ -6557,9 +6640,9 @@ function DScriptDlcLibGetFileExist(libind:Integer;const f:AnsiString):Boolean;st
 label Missing,Branch1;
 var Value0: Pointer;Selected1: Pointer;
 begin
- Value0 := Sub_008933A4(Var_008F4D44.DlcLibrary, libind);
+ Value0 := Var_008F4D44.DlcLibrary.Sub_008933A4(libind);
  if (Value0=nil) then goto Missing;
- Selected1 := Sub_00892A9C(Value0, f);
+ Selected1 := Value0.Sub_00892A9C(f);
  Result:=(Selected1 <> nil);
  goto Branch1;
  Missing:

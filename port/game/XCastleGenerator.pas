@@ -321,19 +321,18 @@ const
   CMaxBits: LongWord = $7F7FC99E;                { 3.4E38 }
   CMinBits: LongWord = $FF7FC99E;                { -3.4E38 }
 
-{ XSchemeObject declares the tower/donjon fields below as Integer; in the game they hold the objects / Singles
-  written here. Kept in one place until the declarations are retyped (see XCastleGenerator.needs.json). }
+{ the tower/donjon fields of XSchemeObject written here (retyped there by f5: objects / Singles as in the game) }
 
 procedure SetTowerBlocks(T: TXSchemeTower; Block: TXMainWallBlockItem; V: TXBlockVariationItem);
 begin
-  T.FField20 := Integer(PtrInt(Block));          // PORT: object reference in an Integer field (XSchemeObject)
-  T.FField24 := Integer(PtrInt(V));
+  T.FField20 := Block;
+  T.FField24 := V;
 end;
 
 procedure SetDonjonPos(D: TXSchemeDonjon; X, Y: Single);
 begin
-  PSingle(@D.FField08)^ := X;                    // PORT: Single in an Integer field (XSchemeObject)
-  PSingle(@D.FField0C)^ := Y;
+  D.FField08 := X;
+  D.FField0C := Y;
 end;
 
 function Pix(B: TBitmap; X, Y: Integer): Integer;
@@ -1344,7 +1343,7 @@ begin
             (Y + Y2) / 2 - (FSchemeBitmap.Height + 1) / 2);
           D.FField10 := (X + X2) div 2;
           D.FField14 := (Y + Y2) div 2;
-          D.FField04 := Integer(PtrInt(DL.Sub_0072A064(I).FDonjonPatterns));  // PORT: object in an Integer field
+          D.FField04 := DL.Sub_0072A064(I).FDonjonPatterns;
           Fill;
         end;
       if (R = FRoadPointsColor[0]) and (G = FRoadPointsColor[1]) and (B = FRoadPointsColor[2]) then
