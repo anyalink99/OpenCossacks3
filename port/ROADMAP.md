@@ -99,6 +99,18 @@ Exit criterion: `Cossacks.lpr` compiles and links into an executable.
 
 ## Stage 4. Platform layer (next)
 
+The win32 build uses the same libraries as the original executable:
+
+- Windows system DLLs, imported statically: `kernel32`, `user32`, `gdi32`, `advapi32`, `shell32`, `ole32`,
+  `oleaut32`, `comctl32`, `comdlg32`, `imm32`, `version`, `winmm`, `wininet`, `wsock32`, `PowrProf`, plus
+  `opengl32`/`GLU32` and `d3d9`.
+- DLLs from the game folder, loaded at run time by name: `fmod`, `openal32`, `ogg`, `vorbis`, `vorbisfile`,
+  `vorbisenc`, `vcedit`, `steamapp`, `steamwrap`.
+- DLLs loaded optionally at run time: `ws2_32`, `psapi`, `shcore`, `uxtheme`, `mapi32`.
+
+The port links no other libraries. Delphi runtime parts (VCL, Tnt, FastMM) are replaced by FPC/LCL code compiled
+into the executable.
+
 | Original | Port |
 | --- | --- |
 | VCL forms (`frm*`, debug and config dialogs), `.dfm` | LCL forms, `.lfm` converted from the recovered form data |
