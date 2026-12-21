@@ -670,6 +670,10 @@ procedure Sub_004F70B4(const AExtension, ADescription: String; AClass: TVectorFi
 function Sub_00509130(Item1, Item2: TObject): Integer;           { face group sort compare }
 { PORT: whether a skinned mesh is drawn by its tangent-space variant under the given special tags }
 function SkinnedMeshUsesTangents(Obj: TSkinnedMeshObject; Tags: TOSWSpecialTags): Boolean;
+{ PORT: the display list handle the skinned mesh renderers (0x4FD314, 0x4FE168, 0x501420, 0x5022EC, 0x5034D8,
+  0x504308) compile into: the game creates a TOSWListHandle (class 0x4BF33C), the port created a TOSWVirtualHandle
+  (no allocator: name 0, glNewList(0) failed and the following glEndList had no open list) }
+function PortNewSkinListHandle: TObject;
 
 implementation
 
@@ -683,6 +687,11 @@ resourcestring
 { ---------------------------------------------------------------- vector file formats }
 
 { 0x4F7094 }
+function PortNewSkinListHandle: TObject;
+begin
+  Result := TOSWListHandle.Create;
+end;
+
 function Sub_004F7094: TVectorFileFormatsList;
 begin
   if not Assigned(vVectorFileFormats) then
@@ -3278,13 +3287,17 @@ begin
         if Source.Count > 0 then
         begin
           Destination.Sub_004A9670(Destination.Count + N);
+          { PORT: 0x506577 runs to the count of the vertex indices, not of Indices: a shorter normal or
+            texture coordinate index list (TFGVertexNormalTexIndexList 0x507B94) is read past its end; the port
+            skips those triangles }
           for I := 2 to FVertexIndices.Count - 1 do
-          begin
-            V2 := Source.Sub_004A9D98(Indices.List^[I]);
-            V1 := Source.Sub_004A9D98(Indices.List^[I - 1]);
-            V0 := Source.Sub_004A9D98(Indices.List^[0]);
-            Destination.Sub_004A9C50(V0, V1, V2);
-          end;
+            if I < Indices.Count then
+            begin
+              V2 := Source.Sub_004A9D98(Indices.List^[I]);
+              V1 := Source.Sub_004A9D98(Indices.List^[I - 1]);
+              V0 := Source.Sub_004A9D98(Indices.List^[0]);
+              Destination.Sub_004A9C50(V0, V1, V2);
+            end;
         end
         else
           Destination.Sub_004A962C(Destination.Count + N);
@@ -5209,7 +5222,7 @@ begin
       if (FHandles[0] = nil) or (TOSWContextHandle(FHandles[0]).Handle = 0) then
       begin
         if FHandles[0] = nil then
-          FHandles[0] := TOSWVirtualHandle.Create;
+          FHandles[0] := PortNewSkinListHandle;
         TOSWContextHandle(FHandles[0]).Sub_004C06C0;
         glNewList(TOSWContextHandle(FHandles[0]).Handle, $1300);
       end
@@ -5229,7 +5242,7 @@ begin
       if (FHandles[2] = nil) or (TOSWContextHandle(FHandles[2]).Handle = 0) then
       begin
         if FHandles[2] = nil then
-          FHandles[2] := TOSWVirtualHandle.Create;
+          FHandles[2] := PortNewSkinListHandle;
         TOSWContextHandle(FHandles[2]).Sub_004C06C0;
         glNewList(TOSWContextHandle(FHandles[2]).Handle, $1300);
       end
@@ -5491,7 +5504,7 @@ begin
         if (FHandles[1] = nil) or (TOSWContextHandle(FHandles[1]).Handle = 0) then
         begin
           if FHandles[1] = nil then
-            FHandles[1] := TOSWVirtualHandle.Create;
+            FHandles[1] := PortNewSkinListHandle;
           TOSWContextHandle(FHandles[1]).Sub_004C06C0;
           glNewList(TOSWContextHandle(FHandles[1]).Handle, $1300);
         end
@@ -5511,7 +5524,7 @@ begin
         if (FHandles[2] = nil) or (TOSWContextHandle(FHandles[2]).Handle = 0) then
         begin
           if FHandles[2] = nil then
-            FHandles[2] := TOSWVirtualHandle.Create;
+            FHandles[2] := PortNewSkinListHandle;
           TOSWContextHandle(FHandles[2]).Sub_004C06C0;
           glNewList(TOSWContextHandle(FHandles[2]).Handle, $1300);
         end
@@ -6577,7 +6590,7 @@ begin
   if FFieldBC then
     if not rci.ignoreMaterials then begin
       if (FHandles[0] = nil) or (TOSWContextHandle(FHandles[0]).Handle = 0) then begin
-        if FHandles[0] = nil then FHandles[0] := TOSWVirtualHandle.Create;
+        if FHandles[0] = nil then FHandles[0] := PortNewSkinListHandle;
         TOSWContextHandle(FHandles[0]).Sub_004C06C0;
         glNewList(TOSWContextHandle(FHandles[0]).Handle, $1300);
       end else begin
@@ -6591,7 +6604,7 @@ begin
       end;
     end else begin
       if (FHandles[2] = nil) or (TOSWContextHandle(FHandles[2]).Handle = 0) then begin
-        if FHandles[2] = nil then FHandles[2] := TOSWVirtualHandle.Create;
+        if FHandles[2] = nil then FHandles[2] := PortNewSkinListHandle;
         TOSWContextHandle(FHandles[2]).Sub_004C06C0;
         glNewList(TOSWContextHandle(FHandles[2]).Handle, $1300);
       end else begin
@@ -6810,7 +6823,7 @@ begin
   if FFieldBC then begin
     if not rci.ignoreMaterials then begin
       if (FHandles[1] = nil) or (TOSWContextHandle(FHandles[1]).Handle = 0) then begin
-        if FHandles[1] = nil then FHandles[1] := TOSWVirtualHandle.Create;
+        if FHandles[1] = nil then FHandles[1] := PortNewSkinListHandle;
         TOSWContextHandle(FHandles[1]).Sub_004C06C0;
         glNewList(TOSWContextHandle(FHandles[1]).Handle, $1300);
       end else begin
@@ -6824,7 +6837,7 @@ begin
       end;
     end else begin
       if (FHandles[2] = nil) or (TOSWContextHandle(FHandles[2]).Handle = 0) then begin
-        if FHandles[2] = nil then FHandles[2] := TOSWVirtualHandle.Create;
+        if FHandles[2] = nil then FHandles[2] := PortNewSkinListHandle;
         TOSWContextHandle(FHandles[2]).Sub_004C06C0;
         glNewList(TOSWContextHandle(FHandles[2]).Handle, $1300);
       end else begin
@@ -7085,7 +7098,7 @@ begin
   if FFieldBC then begin
     if not rci.ignoreMaterials then begin
       if (FHandles[0] = nil) or (TOSWContextHandle(FHandles[0]).Handle = 0) then begin
-        if FHandles[0] = nil then FHandles[0] := TOSWVirtualHandle.Create;
+        if FHandles[0] = nil then FHandles[0] := PortNewSkinListHandle;
         TOSWContextHandle(FHandles[0]).Sub_004C06C0;
         glNewList(TOSWContextHandle(FHandles[0]).Handle, $1300);
       end else begin
@@ -7099,7 +7112,7 @@ begin
       end;
     end else begin
       if (FHandles[2] = nil) or (TOSWContextHandle(FHandles[2]).Handle = 0) then begin
-        if FHandles[2] = nil then FHandles[2] := TOSWVirtualHandle.Create;
+        if FHandles[2] = nil then FHandles[2] := PortNewSkinListHandle;
         TOSWContextHandle(FHandles[2]).Sub_004C06C0;
         glNewList(TOSWContextHandle(FHandles[2]).Handle, $1300);
       end else begin
@@ -7322,7 +7335,7 @@ begin
         if (FHandles[1] = nil) or (TOSWContextHandle(FHandles[1]).Handle = 0) then
         begin
           if FHandles[1] = nil then
-            FHandles[1] := TOSWVirtualHandle.Create;
+            FHandles[1] := PortNewSkinListHandle;
           TOSWContextHandle(FHandles[1]).Sub_004C06C0;
           glNewList(TOSWContextHandle(FHandles[1]).Handle, $1300);
         end
@@ -7342,7 +7355,7 @@ begin
         if (FHandles[2] = nil) or (TOSWContextHandle(FHandles[2]).Handle = 0) then
         begin
           if FHandles[2] = nil then
-            FHandles[2] := TOSWVirtualHandle.Create;
+            FHandles[2] := PortNewSkinListHandle;
           TOSWContextHandle(FHandles[2]).Sub_004C06C0;
           glNewList(TOSWContextHandle(FHandles[2]).Handle, $1300);
         end

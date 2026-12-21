@@ -165,6 +165,11 @@ var
   BorderTrianglesRendered: Integer = 0;
   BorderTilesRendered: Integer = 0;
 
+const
+  { 0x8FA574: glColorMaterial modes indexed by TileColorMode (THeightFieldColorMode 1..4; 0x77C808 reads
+    [mode * 4 + 0x8FA570]), the fourth one GL_AMBIENT_AND_DIFFUSE }
+  BorderColorMaterialModes: array[1..4] of Cardinal = ($1600, $1200, $1201, $1602);  { emission, ambient, diffuse, both }
+
 implementation
 
 uses
@@ -176,8 +181,6 @@ type
   PXTerrainDataLiteVector = ^TXTerrainDataLiteVector;
 
 const
-  { 0x8FA574: glColorMaterial modes indexed by TileColorMode (1..3). }
-  BorderColorMaterialModes: array[1..3] of Cardinal = (GL_EMISSION, GL_AMBIENT, GL_DIFFUSE);
   { OSWGeometry YVector (0x8F4A74) and the white colour constant (0x8F590C / 0x8F4AF4) the game code reads. }
   YVector: TAffineVector = (0, 1, 0);
   ClrWhite: TColorVector = (1, 1, 1, 1);

@@ -6037,8 +6037,17 @@ begin
           end;
           libMat.FMaterial.dep_004EF134(TBlendingMode(ReadInteger));
           size := ReadInteger;
-          { PORT: the game reads size bytes over the 1-byte option set }
-          Read(libMat.FMaterial.FMaterialOptions, size);
+          { PORT: 0x4F17BE reads size bytes over the 1-byte option set (+40): a size above 1 writes past it, over
+            the face culling and the library material. The port reads the set from the first byte and skips the
+            others in the stream; a size of 1 (what the game writes) is read as before }
+          if size > SizeOf(libMat.FMaterial.FMaterialOptions) then
+          begin
+            Read(libMat.FMaterial.FMaterialOptions, SizeOf(libMat.FMaterial.FMaterialOptions));
+            for tex := SizeOf(libMat.FMaterial.FMaterialOptions) + 1 to size do
+              Read(b, 1);
+          end
+          else
+            Read(libMat.FMaterial.FMaterialOptions, size);
           Read(libMat.FTextureOffset.Sub_00890CCC^, SizeOf(Single) * 3);
           Read(libMat.FTextureScale.Sub_00890CCC^, SizeOf(Single) * 3);
           libMat.dep_004F0888(ReadString);
