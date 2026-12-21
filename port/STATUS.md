@@ -180,5 +180,6 @@
   scene objects and groups are now forgotten through `OSWScene.PortSceneObjectDestroyed`,
   `OSWScene.PortAddSceneObjectDestroyedHook` and `XGroup.PortGroupDestroyed` (TestEditorGLFailure,
   TestStaleReferences, TestStaleReferences2; DIFFERENCES.md).
-- To find more: a debug build with `-gh` (heaptrc, freed memory filled with $F0) run with `run.py --segv-log`
+- To find more: `build.py --program Cossacks.lpr --target win32 --heaptrc` (heaptrc, freed memory filled with $F0,
+  exe in `.local/port/bin-gh-win32`) run with `run.py --segv-log --exe ...`
   (under gdb, every access violation with its stack in `runs/<time>/gdb.txt`).
