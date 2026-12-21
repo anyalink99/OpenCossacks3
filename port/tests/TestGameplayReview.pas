@@ -13,12 +13,13 @@ type
   published
     procedure TestTerrainAlignBoxCentreIgnoresTheTranslationRow;
     procedure TestRowCentreHasNoSideOffset;
+    procedure TestLanByteCountersCarry;
   end;
 
 implementation
 
 uses
-  OSWVectorTypes, OSWGeometry, XGameObject, XGroup;
+  OSWVectorTypes, OSWGeometry, XGameObject, XGroup, XLan;
 
 procedure TTestGameplayReview.TestTerrainAlignBoxCentreIgnoresTheTranslationRow;
 var
@@ -59,6 +60,21 @@ begin
   AssertEquals('first x', 10.0, C[0], 1e-5);
   AssertEquals('first y', 1.0, C[1], 1e-5);   { 0 + 4 * 0.25; the old port gave 3 }
   AssertEquals('first z', 20.0, C[2], 1e-5);
+end;
+
+{ XLan 0x5B7674 and the send routines: the byte counters are Int64 (cdq, add, adc); the port added to the low
+  word only }
+procedure TTestGameplayReview.TestLanByteCountersCarry;
+var
+  C: array[0..1] of Integer;
+begin
+  C[0] := -1;                                     { $FFFFFFFF }
+  C[1] := 0;
+  PortAddBytes(C, 1);
+  AssertEquals('low word', 0, C[0]);
+  AssertEquals('carry', 1, C[1]);
+  PortAddBytes(C, -2);
+  AssertEquals('as Int64', Int64($FFFFFFFE), PInt64(@C[0])^);
 end;
 
 initialization

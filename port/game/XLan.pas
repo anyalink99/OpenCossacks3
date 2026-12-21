@@ -248,6 +248,9 @@ type
     property Mode: Byte read FMode;
   end;
 
+{ the byte counters (+60 received, +68 sent) are Int64: the size is added with its sign (cdq) and the carry
+  (0x5B76AA..0x5B76B4) }
+procedure PortAddBytes(var Counter: array of Integer; Size: Integer);
 function Sub_005B4CB0(const S: AnsiString): Integer;               { inet_addr }
 procedure Sub_005B4CC4(Addr: Integer; var S: AnsiString);         { inet_ntoa }
 function Sub_005B5684(V, Lo, Hi: Integer): Integer;
@@ -258,6 +261,11 @@ implementation
 
 uses
   D7StrFloat, debug, GameUnit205;
+
+procedure PortAddBytes(var Counter: array of Integer; Size: Integer);
+begin
+  PInt64(@Counter[0])^ := PInt64(@Counter[0])^ + Size;
+end;
 
 const
   cBroadcast = '255.255.255.255';
@@ -1208,7 +1216,7 @@ begin
   M := TXPackage(Socket.Data);
   while M.Sub_005B4458(Socket) do
   begin
-    BytesReceived[0] := BytesReceived[0] + M.Sub_005B3E30;
+    PortAddBytes(BytesReceived, M.Sub_005B3E30);
     Sub_005B77E4(Sub_005BAB04(Integer(M.Sub_005B3DF8)), M);
     if Socket.Data = nil then Break;
     M.Sub_005B48B4;
@@ -2143,13 +2151,13 @@ begin
       1:
         begin
           P.Sub_005B41B8(L, M, FField0666.Socket);
-          BytesSent[0] := BytesSent[0] + P.Sub_005B3E30;
+          PortAddBytes(BytesSent, P.Sub_005B3E30);
         end;
       2..3:
         if Sub_005B72C0 then
         begin
           P.Sub_005B41B8(L, M, FField0666.Socket);
-          BytesSent[0] := BytesSent[0] + P.Sub_005B3E30;
+          PortAddBytes(BytesSent, P.Sub_005B3E30);
         end
         else if M = 0 then
         begin
@@ -2157,7 +2165,7 @@ begin
             if FServerSocket.Socket.Connections[I].Data <> nil then
             begin
               P.Sub_005B41B8(L, M, FServerSocket.Socket.Connections[I]);
-              BytesSent[0] := BytesSent[0] + P.Sub_005B3E30;
+              PortAddBytes(BytesSent, P.Sub_005B3E30);
             end;
         end
         else
@@ -2168,7 +2176,7 @@ begin
               if M = Integer(S.RemoteAddr.sin_addr.S_addr) then
               begin
                 P.Sub_005B41B8(L, M, S);
-                BytesSent[0] := BytesSent[0] + P.Sub_005B3E30;
+                PortAddBytes(BytesSent, P.Sub_005B3E30);
                 Break;
               end;
           end;
@@ -2195,13 +2203,13 @@ begin
       1:
         begin
           FField0977.Sub_005BB2C4(P, L, M, FField0666.Socket);
-          BytesSent[0] := BytesSent[0] + P.Sub_005B3E30;
+          PortAddBytes(BytesSent, P.Sub_005B3E30);
         end;
       2..3:
         if Sub_005B72C0 then
         begin
           FField0977.Sub_005BB2C4(P, L, M, FField0666.Socket);
-          BytesSent[0] := BytesSent[0] + P.Sub_005B3E30;
+          PortAddBytes(BytesSent, P.Sub_005B3E30);
         end
         else if M = 0 then
         begin
@@ -2209,7 +2217,7 @@ begin
             if FServerSocket.Socket.Connections[I].Data <> nil then
             begin
               FField0977.Sub_005BB2C4(P, L, M, FServerSocket.Socket.Connections[I]);
-              BytesSent[0] := BytesSent[0] + P.Sub_005B3E30;
+              PortAddBytes(BytesSent, P.Sub_005B3E30);
             end;
         end
         else
@@ -2219,7 +2227,7 @@ begin
             if (S.Data <> nil) and (M = Integer(S.RemoteAddr.sin_addr.S_addr)) then
             begin
               FField0977.Sub_005BB2C4(P, L, M, S);
-              BytesSent[0] := BytesSent[0] + P.Sub_005B3E30;
+              PortAddBytes(BytesSent, P.Sub_005B3E30);
               Break;
             end;
           end;
