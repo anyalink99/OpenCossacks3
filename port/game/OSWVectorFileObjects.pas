@@ -668,6 +668,8 @@ var
 function Sub_004F7094: TVectorFileFormatsList;                   { GetVectorFileFormats }
 procedure Sub_004F70B4(const AExtension, ADescription: String; AClass: TVectorFileClass); { RegisterVectorFileFormat }
 function Sub_00509130(Item1, Item2: TObject): Integer;           { face group sort compare }
+{ PORT: whether a skinned mesh is drawn by its tangent-space variant under the given special tags }
+function SkinnedMeshUsesTangents(Obj: TSkinnedMeshObject; Tags: TOSWSpecialTags): Boolean;
 
 implementation
 
@@ -4732,17 +4734,31 @@ begin
   rci.ignoreMaterials := SavedIgnore;
 end;
 
+{ PORT: the tangent-space variants of the skinned drawing read the tangent lists (FList9C, FListA0), which only
+  the actors with TangentSpace create (slots $40/$44). A mesh without them is drawn by the plain variant: drawing
+  one under a tangent-space shader state crashed the game (Access violation reading $10 after the attack-area
+  order of cannons; test port/tests/TestVectorFormats.pas). }
+function SkinnedMeshUsesTangents(Obj: TSkinnedMeshObject; Tags: TOSWSpecialTags): Boolean;
+begin
+  Result := (0 in Tags) and (Obj.FList9C <> nil) and (Obj.FListA0 <> nil);
+end;
+
+function UseTangents(Obj: TSkinnedMeshObject; var rci: TRenderContextInfo): Boolean;
+begin
+  Result := SkinnedMeshUsesTangents(Obj, rci.GLStates.SpecialTags);
+end;
+
 { 0x4FC164 }
 procedure TSkinnedMeshObject.Sub_004FC164(Frame: Integer; var rci: TRenderContextInfo);
 begin
   if 1 in rci.GLStates.SpecialTags then
   begin
-    if 0 in rci.GLStates.SpecialTags then
+    if UseTangents(Self, rci) then
       Sub_005022EC(Frame, rci, False)
     else
       Sub_00501420(Frame, rci, False);
   end
-  else if 0 in rci.GLStates.SpecialTags then
+  else if UseTangents(Self, rci) then
     Sub_004FFC78(Frame, rci)
   else
     Sub_004FF680(Frame, rci);
@@ -4753,12 +4769,12 @@ procedure TSkinnedMeshObject.Sub_004FC1B4(Frame1, Frame2: Integer; Delta: Single
 begin
   if 1 in rci.GLStates.SpecialTags then
   begin
-    if 0 in rci.GLStates.SpecialTags then
+    if UseTangents(Self, rci) then
       Sub_00504308(Frame1, Frame2, Delta, rci)
     else
       Sub_005034D8(Frame1, Frame2, Delta, rci);
   end
-  else if 0 in rci.GLStates.SpecialTags then
+  else if UseTangents(Self, rci) then
     Sub_00500B58(Frame1, Frame2, Delta, rci)
   else
     Sub_0050057C(Frame1, Frame2, Delta, rci);
@@ -4768,12 +4784,12 @@ procedure RenderWithBoneMatrices(Obj: TSkinnedMeshObject; var rci: TRenderContex
 begin
   if 1 in rci.GLStates.SpecialTags then
   begin
-    if 0 in rci.GLStates.SpecialTags then
+    if UseTangents(Obj, rci) then
       Obj.Sub_004FE168(rci)
     else
       Obj.Sub_004FD314(rci);
   end
-  else if 0 in rci.GLStates.SpecialTags then
+  else if UseTangents(Obj, rci) then
     Obj.Sub_004FCAB0(rci)
   else
     Obj.Sub_004FC528(rci);

@@ -119,8 +119,11 @@ begin
     M.FMode := momFaceGroups;
     G := TFGIndexTexCoordList.CreateOwned(M.FFaceGroups);
     G.FMaterialName := '';
-    G.FVertexIndices.Count := L.FTriangleCount * 3;
-    G.FTexCoords.Count := L.FTriangleCount * 3;
+    { PORT: the lists are filled by adding (Add); only their room is set here. Setting their count (as the port
+      did) left as many zero entries in front of the data: every building and ship drew all its triangles from
+      vertex 0 and was invisible (test port/tests/TestVectorFormats.pas). }
+    G.FVertexIndices.Capacity := L.FTriangleCount * 3;
+    G.FTexCoords.Capacity := L.FTriangleCount * 3;
     T := POSMTriangleArray(L.FTriangles);
     for I := 0 to L.FTriangleCount - 1 do
       with T^[I] do
@@ -134,7 +137,7 @@ begin
       begin
         F := TMeshMorphTarget.CreateOwned(M.FMorphTargets);
         F.FName := IntToStr(I);
-        F.FVertices.Count := L.FVertexCount;
+        F.FVertices.Capacity := L.FVertexCount;
         for J := 0 to L.FVertexCount - 1 do
           F.FVertices.Sub_004A9C10(POSMFrameArray(L.FFrames)^[I]^[J]);
         F.Sub_004F75BC(G.FVertexIndices, momTriangles, nil);
@@ -164,7 +167,7 @@ begin
           Obj := TMeshMorphTarget.CreateOwned(
             TMorphableMeshObject(Sub_005091FC.Sub_00509C98.Sub_004FB2F0(I)).FMorphTargets);
           Obj.FName := IntToStr(Sub_005091FC.Sub_00509C98.Sub_004FB0C0);
-          Obj.FVertices.Count := Ld.FVertexCount;
+          Obj.FVertices.Capacity := Ld.FVertexCount;
           for K := 0 to Ld.FVertexCount - 1 do
             Obj.FVertices.Sub_004A9C10(POSMFrameArray(Ld.FFrames)^[J]^[K]);
           for N := 0 to Sub_005091FC.Sub_00509C98.Sub_004FB2F0(I).FFaceGroups.Count - 1 do

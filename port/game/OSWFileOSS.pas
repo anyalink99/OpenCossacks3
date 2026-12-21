@@ -146,4 +146,9 @@ begin
   Frames := nil;
 end;
 
+initialization
+  { PORT: the registration was missing: skinned unit models (.oss) failed with "Unknown file extension" and
+    the actor was left without meshes (access violation when the unit was drawn) }
+  Sub_004F70B4('oss', 'OSS files', TOSWOSSVectorFile);
+
 end.
