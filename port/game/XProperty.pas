@@ -1601,8 +1601,11 @@ begin
       for I := 0 to FMask.Height - 1 do
       begin
         S := N.Sub_00895D5C(I).Value;
+        { PORT: the width is the length of the first row; a shorter row is read past its end (0x83ABAE). There
+          the original reads the #0 behind the string (not '1') and then heap bytes; the port takes every char
+          behind the row as not '1'. }
         for J := 0 to FMask.Width - 1 do
-          FMask.Sub_0084A150(I, J, S[J + 1] = '1');
+          FMask.Sub_0084A150(I, J, (J < Length(S)) and (S[J + 1] = '1'));
       end;
     end;
     B := False;  { PORT: the original passes a never-initialised local here when 'Reflect' is missing }

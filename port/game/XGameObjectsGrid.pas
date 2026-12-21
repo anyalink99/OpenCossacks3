@@ -779,10 +779,14 @@ begin
             Cells[Row][Col] := nil;
           end;
         if Col mod 2 = 0 then Aux := Parity else Aux := 1 - Parity;
+        { PORT: a column with more objects than every other row holds puts the last ones behind the last row: the
+          original (0x7C1998) writes them past the end of Cells and gives each the Tag of that row (it reads the
+          object back from there). The port keeps the cells that exist and gives the object the same Tag. }
         for Row := 0 to Member1159.Count - 1 do
         begin
-          Cells[Row * 2 + Aux][Col] := TXGameObject(Member1159.Sub_0089DF30(Row));
-          Cells[Row * 2 + Aux][Col].Tag := Sub_007C0438(Col, SmallInt(Row * 2 + Aux));
+          if Row * 2 + Aux < Length(Cells) then
+            Cells[Row * 2 + Aux][Col] := TXGameObject(Member1159.Sub_0089DF30(Row));
+          TXGameObject(Member1159.Sub_0089DF30(Row)).Tag := Sub_007C0438(Col, SmallInt(Row * 2 + Aux));
         end;
       end;
     end;

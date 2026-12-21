@@ -211,6 +211,21 @@ type
   TCornerTypes = array[0..1, 0..1] of Byte;
   PCornerTypes = ^TCornerTypes;
 
+{ PORT: the castle routines (0x72489C, 0x7249AC, 0x725A68) mark cells of the masks FMask2 / FMask3 around a castle
+  point without testing the index: a point near the edge of the map, or a radius past it, reaches cells before the
+  first or behind the last row or column. The original writes there past its arrays (unnoticed in its heap, in the
+  port it overwrites other memory); the port writes only cells that exist. }
+function PortInMask(const M: TXBoolMap; I, J: Integer): Boolean;
+begin
+  Result := (I >= 0) and (I < Length(M)) and (J >= 0) and (J < Length(M[I]));
+end;
+
+procedure PortMarkMask(const M: TXBoolMap; I, J: Integer);
+begin
+  if PortInMask(M, I, J) then
+    M[I][J] := True;
+end;
+
 function Proj(G: TXMapGenerator): TXProject; inline;
 begin
   Result := TXProject(G.FProject);
@@ -2331,8 +2346,8 @@ begin
   W := Terr(Self).FD4;
   H := Terr(Self).FD8;
   R := Floor(Terr(Self).FE8.FBorderSize);
-  FMask3[Floor(A) + R + W div 2][Floor(B) + R + H div 2] := True;
-  FMask2[Floor(A) + R + W div 2][Floor(B) + R + H div 2] := True;
+  PortMarkMask(FMask3, Floor(A) + R + W div 2, Floor(B) + R + H div 2);  { PORT: see PortInMask }
+  PortMarkMask(FMask2, Floor(A) + R + W div 2, Floor(B) + R + H div 2);
 end;
 
 { 0x72497C }
@@ -2402,8 +2417,8 @@ begin
       for J := CZ - R to CZ + R do
         if Sqr(I - CX) + Sqr(J - CZ) <= Sqr(R) then
         begin
-          FMask3[K + I][K + J] := True;
-          FMask2[K + I][K + J] := True;
+          PortMarkMask(FMask3, K + I, K + J);  { PORT: see PortInMask }
+          PortMarkMask(FMask2, K + I, K + J);
         end;
   end;
 end;
@@ -2617,8 +2632,8 @@ begin
       for Y := CY - R to CY + R do
         if Sqr(X - CX) + Sqr(Y - CY) <= Sqr(R) then
         begin
-          FMask3[Off + X + W div 2][Off + Y + H div 2] := True;
-          FMask2[Off + X + W div 2][Off + Y + H div 2] := True;
+          PortMarkMask(FMask3, Off + X + W div 2, Off + Y + H div 2);  { PORT: see PortInMask }
+          PortMarkMask(FMask2, Off + X + W div 2, Off + Y + H div 2);
         end;
   end;
 end;
@@ -2914,7 +2929,10 @@ begin
   for K := 0 to N - 1 do
     for I := CX - Floor(R) to Floor(R) + CX do
       for J := CY - Floor(R) to CY + Floor(R) do
-        if FMask1[Off + I][Off + J] and (Sqr(I - CX) + Sqr(J - CY) < Sqr(R)) then
+        { PORT: the original (0x726AE8) reads FMask1 before it tests the cell against the terrain, also for cells
+          before or behind the mask; such a cell fails the test anyway, so the port skips the read. }
+        if PortInMask(FMask1, Off + I, Off + J) and FMask1[Off + I][Off + J] and
+          (Sqr(I - CX) + Sqr(J - CY) < Sqr(R)) then
           if Sub_004A6B30(I, 1, W - 1) then
             if Sub_004A6B30(J, 1, H - 1) then
               with Terr(Self).FC8 do
