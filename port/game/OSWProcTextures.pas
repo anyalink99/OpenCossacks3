@@ -61,7 +61,7 @@ type
 implementation
 
 uses
-  D7StrFloat, OSWGeometry, OSWCrossPlatform;
+  D7StrFloat, D7FloatStr, OSWGeometry, OSWCrossPlatform;
 
 const
   { 0x8F709C: permutation table of the gradient noise }
@@ -424,7 +424,8 @@ begin
     Res := Sub_00891340(TOSWProcTextureNoise.FriendlyName, 'Minimum Cut', IntToStr(ProcTex.FMinCut));
     ProcTex.FMinCut := Byte(D7StrToIntDef(Res, 0));
     Ext := ProcTex.FNoiseSharpness;
-    Res := Sub_00891340(TOSWProcTextureNoise.FriendlyName, 'Noise Sharpness', FloatToStrF(Ext, ffGeneral, 15, 0));
+    { 0x594256: FloatToStr (FPC's FloatToStrF(ffGeneral, 15) writes 1E-5..1E-4 fixed and rounds once) }
+    Res := Sub_00891340(TOSWProcTextureNoise.FriendlyName, 'Noise Sharpness', D7FloatToStr(Ext));
     ProcTex.FNoiseSharpness := D7StrToFloatDef(Res, 0.9);
     Res := Sub_00891340(TOSWProcTextureNoise.FriendlyName, 'Generate Seamless Texture (0,1)',
       IntToStr(Ord(ProcTex.FSeamless)));

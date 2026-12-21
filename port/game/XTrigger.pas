@@ -141,7 +141,7 @@ const
 implementation
 
 uses
-  SysUtils, ValueReader, OSWApplicationFileIO, XProject;
+  SysUtils, D7FloatStr, ValueReader, OSWApplicationFileIO, XProject;
 
 { TXTrigger }
 
@@ -404,11 +404,12 @@ begin
   if FEventMode = temCadencer then
     case FEventType of
       tetOneShot:
-        Result := FName + Format(' (OneShot ST=%g)', [FStartTime]);
+        Result := FName + ' (OneShot ST=' + D7FormatG(FStartTime) + ')';
       tetContinuous:
-        Result := FName + Format(' (Continuous ST=%g ET=%g)', [FStartTime, FEndTime]);
+        Result := FName + ' (Continuous ST=' + D7FormatG(FStartTime) + ' ET=' + D7FormatG(FEndTime) + ')';
       tetPeriodic:
-        Result := FName + Format(' (Periodic ST=%g ET=%g P=%g)', [FStartTime, FEndTime, FPeriod]);
+        Result := FName + ' (Periodic ST=' + D7FormatG(FStartTime) + ' ET=' + D7FormatG(FEndTime) +
+          ' P=' + D7FormatG(FPeriod) + ')';
     end;
 end;
 

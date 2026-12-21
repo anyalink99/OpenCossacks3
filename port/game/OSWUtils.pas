@@ -64,7 +64,7 @@ var
 implementation
 
 uses
-  D7StrFloat, OSWGeometry, OSWApplicationFileIO, D7FloatStr;
+  D7StrFloat, OSWGeometry, OSWApplicationFileIO, D7FloatStr, D7StrUtils;
 
 { 0x89A218 }
 function Sub_0089A218(Value: Integer): Integer;
@@ -467,7 +467,7 @@ begin
   while P^ <> #0 do
   begin
     if P^ = Quote then
-      Token := AnsiExtractQuotedStr(P, Quote)
+      Token := D7AnsiExtractQuotedStr(P, Quote)
     else
     begin
       Start := P;
@@ -502,7 +502,7 @@ begin
   while P^ <> #0 do
   begin
     if P^ = Quote then
-      Token := AnsiExtractQuotedStr(P, Quote)
+      Token := D7AnsiExtractQuotedStr(P, Quote)
     else
     begin
       Start := P;

@@ -33,7 +33,7 @@ function Sub_00608238(AUnit: TDSUnit): Boolean;  { RegisterFiles }
 implementation
 
 uses
-  D7StrFloat,
+  D7StrFloat, D7StrUtils,
   Windows, SysUtils, StrUtils, Classes, Math, D7Math, Graphics, Forms, Variants, ComObj, ActiveX, OC3Random,
   OSWVectorTypes, dsBase, dsCommon, GameUnit177, debug, OSWCrossPlatform, OSWGeometry, OSWUtils, OSWSerializer,
   OSWApplicationFileIO, OSWFileStream, OSWRegExpr, ValueReader, XDMScript, XProject, XResource, XWideTable,
@@ -2267,7 +2267,7 @@ begin
       if not Process32First(Snapshot, PE) then
         Exit;
       repeat
-        if AnsiSameText(ExeNameOf(PE), processname) then
+        if D7AnsiSameText(ExeNameOf(PE), processname) then
         begin
           processid := Integer(PE.th32ProcessID);
           Result := True;
@@ -2308,7 +2308,7 @@ begin
         ProcessName := processes;
       repeat
         repeat
-          if AnsiSameText(ExeNameOf(PE), ProcessName) or ((usage > 0) and (Int64(PE.cntUsage) > usage)) then
+          if D7AnsiSameText(ExeNameOf(PE), ProcessName) or ((usage > 0) and (Int64(PE.cntUsage) > usage)) then
           begin
             Result := True;
             Break;

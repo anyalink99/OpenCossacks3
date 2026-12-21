@@ -1048,7 +1048,7 @@ function FindGLTextureImageClass(const AClassName: String): TOSWTextureImageClas
 implementation
 
 uses
-  D7StrFloat,
+  D7StrFloat, D7FloatStr,
   OSWOpenGL, OSWXOpenGL, OSWScene, OSWApplicationFileIO, OSWGraphicsFormats, DDS, OSWUtils, OSWCrossPlatform;
 
 resourcestring
@@ -1335,7 +1335,8 @@ end;
 { 0x4E9C10 }
 function TOSWColor.dep_004E9C10: String;
 begin
-  Result := Format('(%g; %g; %g; %g)', [FColor[0], FColor[1], FColor[2], FColor[3]]);
+  Result := '(' + D7FormatG(FColor[0]) + '; ' + D7FormatG(FColor[1]) + '; ' + D7FormatG(FColor[2]) + '; ' +
+    D7FormatG(FColor[3]) + ')';
 end;
 
 { ---------------------------------------------------------------------------------------------- TOSWFaceProperties }

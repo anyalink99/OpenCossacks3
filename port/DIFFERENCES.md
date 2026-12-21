@@ -28,7 +28,7 @@ Quirks of the original that ARE deterministic are kept exactly as they are, for 
 | Where | Difference | Effect |
 |---|---|---|
 | `OSWZipFile`, `port/compat/ZLib.pas` | Compression uses FPC's `paszlib`, a Pascal port of zlib 1.1.2. The original links zlib 1.0.4 (the `deflate 1.0.4` / `inflate 1.0.4` strings in the exe). | Reading is compatible both ways. **The compressed bytes the port writes may differ** from the original's, although the original reads them. To be fixed (see below). |
-| `OSWFileObj` (`.obj` export) | Numbers are written with FPC's `Format('%g')`. | Text may differ from Delphi 7 in rare cases (see below). Export only, the game never reads these files back during play. To be fixed. |
+| `OSWFileObj` (`.obj` export) and the other `%g` texts | Numbers are written with `D7FloatStr.D7FormatG`, the Delphi 7 conversion (2026-12-21, checked against the original's machine code by the differential harness `build.py --diff`). | None for `%g`. The fixed and exponent formats (`%.nf`, `%e`) still use FPC's `Format`, which rounds ties differently in rare cases (Delphi 7: -82.45 with `%.1f` gives -82.5, FPC -82.4). |
 | `XDScriptBehaviour` | The project's height routine (`var Height; X, Z`) is assigned to the ray-cast event (`X; var Y; Z`) through a raw `TMethod`, as the machine code does. FPC refuses the direct assignment that Delphi accepted. | None, as long as FPC's `register` convention places the parameters as Delphi does: the pointer in EDX, the two floats on the stack in the same order. To be covered by a test. |
 | `XDMScript` | The original checks a VMT through Delphi's VMT self-pointer. FPC VMTs have none, so the check is done another way. | None expected. |
 | `OSWPersistentClasses` | `TMemoryStream` instead of `TStringStream`. | None: it keeps the bytes as they are, because FPC's `TStringStream` would convert code pages. |
@@ -100,5 +100,5 @@ exe, like `D7Val`. Then test it on a large set of values against the original's 
 1. **Compression.** First check whether `paszlib` produces the same bytes as zlib 1.0.4 at the level and
    strategy the game uses, on representative data. If it does not, port the zlib 1.0.4 deflate that is linked
    into the exe, from the disassembly, as a compat unit, and use it for every write path.
-2. **`%g` formatting.** Port the Delphi 7 float-to-text routine (see above) and use it in `OSWFileObj` and in
+2. **`%g` formatting.** Done for `%g` (`D7FormatG`); still to do for `%.nf` / `%e`. Port the Delphi 7 float-to-text routine (see above) and use it in `OSWFileObj` and in
    every other place where the game writes floats as text.

@@ -11,7 +11,7 @@ unit OSWSoundFileObjects;
 
 interface
 
-uses Classes, SysUtils, Windows, MMSystem, OSWApplicationFileIO;
+uses Classes, SysUtils, Windows, MMSystem, OSWApplicationFileIO, D7StrUtils;
 
 type
   { TOSWSoundSampling (VMT 0x512A14, size $14) }
@@ -514,7 +514,7 @@ var
   NewRec: PSoundFileFormat;
 begin
   New(NewRec);
-  NewRec^.Extension := AnsiLowerCase(Ext);
+  NewRec^.Extension := D7AnsiLowerCase(Ext);
   NewRec^.SoundFileClass := AClass;
   NewRec^.Description := Desc;
   NewRec^.DescResID := DescID;
@@ -526,7 +526,7 @@ var
   I: Integer;
   Rec: PSoundFileFormat;
 begin
-  Ext := AnsiLowerCase(Ext);
+  Ext := D7AnsiLowerCase(Ext);
   for I := Count - 1 downto 0 do begin
     Rec := PSoundFileFormat(Items[I]);
     if (Rec^.Extension = Ext) or ('.' + Rec^.Extension = Ext) then begin

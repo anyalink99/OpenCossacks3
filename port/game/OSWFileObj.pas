@@ -80,7 +80,7 @@ function Sub_00558AE0(var S: String; Delimiter: AnsiChar): String;              
 implementation
 
 uses
-  D7StrFloat,
+  D7StrFloat, D7StrUtils, D7FloatStr,
   D7Val, OSWGeometry, OSWOpenGL, OSWXOpenGL, OSWMeshUtils, OSWUtils;
 
 const
@@ -745,7 +745,7 @@ begin
         Continue;
       if FLine[1] in ['#', '$'] then
         Continue;
-      Command := AnsiUpperCase(Sub_00558AE0(FLine, ' '));
+      Command := D7AnsiUpperCase(Sub_00558AE0(FLine, ' '));
       if Command = 'V' then
       begin
         ReadHomogeneousVector;
@@ -798,8 +798,8 @@ end;
 { 0x55B028; nested 0x55A4F0 Write, 0x55A554 WriteLn, 0x55A5BC WriteHeader, 0x55A60C WriteVertices, 0x55A744
   WriteNormals, 0x55A87C WriteTexCoords, 0x55AB14 WriteOBJFaceGroup, 0x55AD30 WriteIndexTexCoordList,
   0x55AFB4 WriteFaceGroups.
-  PORT: the text goes through FPC's Format('%g'); its float formatting may differ from Delphi 7 in rare cases
-  (export only, the game never reads these files back during play). }
+  Format('%g') of the original (SysUtils.Format 0x40DDF8: 15 digits, at least 3 exponent digits) is D7FormatG:
+  FPC's Format writes 17 digits and the shortest exponent. }
 procedure TOSWOBJVectorFile.SaveToStream(Stream: TStream);
 var
   Mesh: TMeshObject;
@@ -832,7 +832,7 @@ var
     with Mesh.FVertices do
       for I := 0 to Count - 1 do
       begin
-        S := Format('v %g %g %g', [(List^[I][0]), (List^[I][1]), (List^[I][2])]);
+        S := 'v ' + D7FormatG(List^[I][0]) + ' ' + D7FormatG(List^[I][1]) + ' ' + D7FormatG(List^[I][2]);
         WriteLine(S);
       end;
     WriteLine('');
@@ -847,7 +847,7 @@ var
     with Mesh.FNormals do
       for I := 0 to Count - 1 do
       begin
-        S := Format('vn %g %g %g', [(List^[I][0]), (List^[I][1]), (List^[I][2])]);
+        S := 'vn ' + D7FormatG(List^[I][0]) + ' ' + D7FormatG(List^[I][1]) + ' ' + D7FormatG(List^[I][2]);
         WriteLine(S);
       end;
     WriteLine('');
@@ -865,7 +865,7 @@ var
       with Mesh.FTexCoords do
         for I := 0 to Count - 1 do
         begin
-          S := Format('vt %g %g', [(List^[I][0]), (List^[I][1])]);
+          S := 'vt ' + D7FormatG(List^[I][0]) + ' ' + D7FormatG(List^[I][1]);
           WriteLine(S);
         end;
       WriteLine('');
@@ -883,8 +883,8 @@ var
         if FG is TFGIndexTexCoordList then
           for J := 0 to TFGIndexTexCoordList(FG).FTexCoords.Count - 1 do
           begin
-            S := Format('vt %g %g', [(TFGIndexTexCoordList(FG).FTexCoords.List^[J][0]),
-              (TFGIndexTexCoordList(FG).FTexCoords.List^[J][1])]);
+            S := 'vt ' + D7FormatG(TFGIndexTexCoordList(FG).FTexCoords.List^[J][0]) + ' ' +
+              D7FormatG(TFGIndexTexCoordList(FG).FTexCoords.List^[J][1]);
             WriteLine(S);
           end;
       end;

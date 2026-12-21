@@ -20,6 +20,11 @@ interface
 
 { Delphi 7 FloatToStr(Value): DecimalSeparator of DefaultFormatSettings, as the original's global }
 function D7FloatToStr(const Value: Extended): AnsiString;
+{ FloatToText(ffGeneral, Precision, Digits): Digits is the least number of exponent digits }
+function D7FloatToTextGeneral(const Value: Extended; Precision, Digits: Integer): AnsiString;
+{ Delphi 7 Format('%g') / Format('%.<Precision>g') (SysUtils.Format 0x40DDF8: ffGeneral, precision 15 when none
+  is given, 3 exponent digits): FPC's Format writes 17 digits and the shortest exponent }
+function D7FormatG(const Value: Extended; Precision: Integer = 15): AnsiString;
 
 implementation
 
@@ -257,8 +262,11 @@ begin
 end;
 
 function D7FloatToStr(const Value: Extended): AnsiString;
-const
-  Precision = 15;
+begin
+  Result := D7FloatToTextGeneral(Value, 15, 0);
+end;
+
+function D7FloatToTextGeneral(const Value: Extended; Precision, Digits: Integer): AnsiString;
 var
   Rec: TD7FloatRec;
   DS: AnsiChar;
@@ -266,6 +274,11 @@ var
   UseExp: Boolean;
   S: AnsiString;
 begin
+  { 0x40E4A4: the precision is held in 2..18 }
+  if Precision < 2 then
+    Precision := 2
+  else if Precision > 18 then
+    Precision := 18;
   DS := DefaultFormatSettings.DecimalSeparator;
   D7FloatToDecimal(Rec, Value, Precision, 9999);
   Result := '';
@@ -321,6 +334,8 @@ begin
       Ex := -Ex;
     end;
     Str(Ex, S);
+    while Length(S) < Digits do
+      S := '0' + S;
     Result := Result + S;
   end;
 end;
@@ -332,6 +347,19 @@ begin
   Result := FloatToStr(Value);
 end;
 
+function D7FloatToTextGeneral(const Value: Extended; Precision, Digits: Integer): AnsiString;
+begin
+  Result := FloatToStrF(Value, ffGeneral, Precision, Digits);
+end;
+
 {$ENDIF}
+
+function D7FormatG(const Value: Extended; Precision: Integer): AnsiString;
+begin
+  { 0x40E2DB: a precision above 18 (none given is -1) is 15, three exponent digits }
+  if Cardinal(Precision) > 18 then
+    Precision := 15;
+  Result := D7FloatToTextGeneral(Value, Precision, 3);
+end;
 
 end.

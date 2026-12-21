@@ -495,7 +495,29 @@ begin
 {$endif}
 end;
 
-{ fistp dword with the chop control word: out of range or NaN gives the integer indefinite value. }
+{ fistp dword with the chop control word $1F3F (all exceptions masked): out of range or NaN gives the integer
+  indefinite value and leaves the invalid-operation flag set; the caller's control word is reloaded after it, so
+  the next x87 instruction raises it under the game's control word (0x4A698C: fnstcw / fldcw cwChop / fistp /
+  fldcw). }
+{$IFDEF CPUI386}
+{$asmmode intel}
+function X87TruncToIntAsm(X: Extended): Integer; assembler;
+asm
+  sub esp, 8
+  fnstcw word ptr [esp]
+  fldcw word ptr [cwChop]
+  fld tbyte ptr [X]
+  fistp dword ptr [esp + 4]
+  fldcw word ptr [esp]
+  pop ecx
+  pop eax
+end;
+
+function X87TruncToInt(const X: Extended): Integer;
+begin
+  Result := X87TruncToIntAsm(X);
+end;
+{$ELSE}
 function X87TruncToInt(const X: Extended): Integer;
 begin
   if (X > -2147483649.0) and (X < 2147483648.0) then
@@ -503,6 +525,7 @@ begin
   else
     Result := Low(Integer);
 end;
+{$ENDIF}
 
 { fistp dword in the current (round-to-nearest-even) mode (0x4A6A5C). Out of range: the invalid-operation
   exception under the game's control word, the integer indefinite $80000000 when it is masked }

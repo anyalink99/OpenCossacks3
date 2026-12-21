@@ -678,7 +678,7 @@ function PortNewSkinListHandle: TObject;
 implementation
 
 uses
-  Math, StrUtils, OSWOpenGL, OSWXOpenGL, OSWContext, OSWMeshUtils, OSWUtils, OSWBaseMeshSilhouette;
+  Math, StrUtils, D7StrUtils, OSWOpenGL, OSWXOpenGL, OSWContext, OSWMeshUtils, OSWUtils, OSWBaseMeshSilhouette;
 
 resourcestring
   { 0x4C62C4 (resourcestring 65200) }
@@ -719,7 +719,7 @@ var
   NewRec: TVectorFileFormat;
 begin
   NewRec := TVectorFileFormat.Create;
-  NewRec.Extension := AnsiLowerCase(Ext);
+  NewRec.Extension := D7AnsiLowerCase(Ext);
   NewRec.VectorFileClass := AClass;
   NewRec.Description := Desc;
   NewRec.DescResID := DescID;
@@ -731,7 +731,7 @@ function TVectorFileFormatsList.Sub_004F7194(Ext: String): TVectorFileClass;
 var
   I: Integer;
 begin
-  Ext := AnsiLowerCase(Ext);
+  Ext := D7AnsiLowerCase(Ext);
   for I := Count - 1 downto 0 do
     with TVectorFileFormat(Items[I]) do
       if Extension = Ext then
