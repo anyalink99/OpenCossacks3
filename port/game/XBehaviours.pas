@@ -5512,6 +5512,65 @@ end;
 { TXTLFAnimationBehaviour                                                                                          }
 { ---------------------------------------------------------------------------------------------------------------- }
 
+{ PORT: the TLF object (SetTLFObject, GameObjectCreateTLFAnimationBehaviour 0x653548) and the added objects
+  (AddObject) are game objects given by the scripts, read at every progress (0x6223E4 and 0x6250A4: the actor of the
+  TLF object, the matrix of every object); the game does not forget them when they are destroyed (the scripts drop
+  them only with RemoveObject/CleanObjects or GameObjectDestroyTLFAnimationBehaviour), so a destroyed one was read
+  from freed memory (the original's heap kept the old contents). Every destroyed scene object is forgotten by every
+  TLF animation behaviour (OSWScene.PortAddSceneObjectDestroyedHook): the TLF object becomes nil, an added object
+  leaves the list with its matrix. }
+var
+  PortTLFBehaviours: TList = nil;
+
+procedure PortTLFForgetIn(var ATLFObject: TXGameObject; AObjects: TPersistentObjectList; AMatrices: TMatrixList;
+  Obj: TObject);
+var
+  I: Integer;
+begin
+  if Pointer(ATLFObject) = Pointer(Obj) then
+    ATLFObject := nil;
+  for I := AObjects.Count - 1 downto 0 do
+    if Pointer(AObjects.List^[I]) = Pointer(Obj) then
+    begin
+      AObjects.Delete(I);
+      AMatrices.Sub_004A96E8(I);
+    end;
+end;
+
+procedure PortTLFForget(Obj: TObject);
+var
+  I: Integer;
+  B: TObject;
+begin
+  if PortTLFBehaviours <> nil then
+    for I := PortTLFBehaviours.Count - 1 downto 0 do
+    begin
+      B := TObject(PortTLFBehaviours[I]);
+      if B is TXTLFAnimationBehaviour then
+        with TXTLFAnimationBehaviour(B) do
+          PortTLFForgetIn(FTLFObject, FObjects, FMatrices, Obj)
+      else
+        with TXTLFAnimationChildrenBehaviour(B) do
+          PortTLFForgetIn(FTLFObject, FObjects, FMatrices, Obj);
+    end;
+end;
+
+procedure PortTLFRegister(B: TObject);
+begin
+  if PortTLFBehaviours = nil then
+  begin
+    PortTLFBehaviours := TList.Create;
+    PortAddSceneObjectDestroyedHook(PortTLFForget);
+  end;
+  PortTLFBehaviours.Add(B);
+end;
+
+procedure PortTLFUnregister(B: TObject);
+begin
+  if PortTLFBehaviours <> nil then
+    PortTLFBehaviours.Remove(B);
+end;
+
 { 0x621DC4 }
 procedure TXTLFAnimationBehaviour.WriteToFiler(Writer: TWriter);
 var
@@ -5688,11 +5747,13 @@ begin
   FMatrices := TMatrixList.Create;
   FMatrices.ClearReleasesMemory := False;
   FLastFrame := -1;
+  PortTLFRegister(Self);
 end;
 
 { 0x6223AC (written from the disassembly) }
 destructor TXTLFAnimationBehaviour.Destroy;
 begin
+  PortTLFUnregister(Self);
   inherited Destroy;
   FObjects.Free;
   FMatrices.Free;
@@ -6071,11 +6132,13 @@ begin
   FMatrices := TMatrixList.Create;
   FMatrices.ClearReleasesMemory := False;
   FLastFrame := -1;
+  PortTLFRegister(Self);
 end;
 
 { 0x625264 (written from the disassembly) }
 destructor TXTLFAnimationChildrenBehaviour.Destroy;
 begin
+  PortTLFUnregister(Self);
   inherited Destroy;
   FObjects.Free;
   FMatrices.Free;

@@ -2294,6 +2294,7 @@ begin
  Owner1 := ScriptGO(gohandle);
  if Owner1=nil then goto Missing;
  TXTrackPoint(ScriptCurGO.FField0495).F78:=Owner1;
+ PortWatchTurnTarget(TXTrackPoint(ScriptCurGO.FField0495));
  goto Branch1;
  Missing:
  TXTrackPoint(ScriptCurGO.FField0495).F78:=nil;
@@ -2313,6 +2314,7 @@ begin
  Value1 := ScriptGO(targetgohandle);
  if Owner0=nil then goto Missing;
  TXTrackPoint(Owner0.FField0495).F78:=Value1;
+ PortWatchTurnTarget(TXTrackPoint(Owner0.FField0495));
  Missing:
  ;
 end;

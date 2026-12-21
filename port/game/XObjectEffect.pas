@@ -2124,9 +2124,33 @@ begin
   end;
 end;
 
+{ PORT: the reached object (OnReachedObject, +64) is a game object given by the scripts; its states are set when the
+  colour index changes (0x6CD560); the game does not forget it when it is destroyed, so a destroyed one was called
+  from freed memory (the original's heap kept the old contents). Every destroyed scene object is forgotten by every
+  life colour effect (OSWScene.PortAddSceneObjectDestroyedHook); the effect then sets the states of its owner, as
+  without a reached object. }
+var
+  PortLifeColorEffects: TList = nil;
+
+procedure PortLifeColorForget(Obj: TObject);
+var
+  I: Integer;
+begin
+  if PortLifeColorEffects <> nil then
+    for I := 0 to PortLifeColorEffects.Count - 1 do
+      if Pointer(TXLifeColorEffect(PortLifeColorEffects[I]).FReachObject) = Pointer(Obj) then
+        TXLifeColorEffect(PortLifeColorEffects[I]).FReachObject := nil;
+end;
+
 { 0x6CDDAC: the fields are set before the inherited constructor runs }
 constructor TXLifeColorEffect.Create(AOwner: TOSWCollection);
 begin
+  if PortLifeColorEffects = nil then
+  begin
+    PortLifeColorEffects := TList.Create;
+    PortAddSceneObjectDestroyedHook(PortLifeColorForget);
+  end;
+  PortLifeColorEffects.Add(Self);
   FDeltaTime := 0;
   FDeltaSleep := 0;
   FLifeColors := TPersistentObjectList.Create;
@@ -2188,6 +2212,8 @@ end;
 { 0x6CDF74 }
 destructor TXLifeColorEffect.Destroy;
 begin
+  if PortLifeColorEffects <> nil then
+    PortLifeColorEffects.Remove(Self);
   Sub_006D2B50;
   FLifeColors.Free;
   Sub_004CC724;

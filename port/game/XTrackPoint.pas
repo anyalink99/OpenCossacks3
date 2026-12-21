@@ -219,6 +219,8 @@ type
 
 procedure Sub_007D08D0(P: TXTrackPointPointInfo);                   { return a point to the pool }
 function Sub_007D08E0: TXTrackPointPointInfo;                       { take a point from the pool }
+{ PORT: called after the turn target (F78) was set; a destroyed turn target is forgotten (see the implementation) }
+procedure PortWatchTurnTarget(TP: TXTrackPoint);
 
 var
   G_008FA5E8: Single = 0;                        { path search look-ahead distance }
@@ -1218,6 +1220,44 @@ begin
   end;
 end;
 
+{ PORT: the turn target (F78) is a game object given by the scripts (SetGameObjectTargetObjectByHandle,
+  SetGameObjectMyTargetObjectByHandle) and read while the object turns (TargetDirection, 0x7D2404: its position) and
+  by the scripts (its names); the game does not forget it when it is destroyed, so a destroyed target was read from
+  freed memory (the original's heap kept the old contents). The track points whose turn target is set are listed
+  here and forget a destroyed scene object (OSWScene.PortAddSceneObjectDestroyedHook); a track point leaves the list
+  when its target is forgotten or when it is destroyed, so the list stays as short as the set targets. }
+var
+  PortTurnTargetters: TList = nil;
+
+procedure PortTurnTargetForget(Obj: TObject);
+var
+  I: Integer;
+  TP: TXTrackPoint;
+begin
+  if PortTurnTargetters <> nil then
+    for I := PortTurnTargetters.Count - 1 downto 0 do
+    begin
+      TP := TXTrackPoint(PortTurnTargetters[I]);
+      if Pointer(TP.F78) = Pointer(Obj) then
+        TP.F78 := nil;
+      if TP.F78 = nil then
+        PortTurnTargetters.Delete(I);
+    end;
+end;
+
+procedure PortWatchTurnTarget(TP: TXTrackPoint);
+begin
+  if (TP = nil) or (TP.F78 = nil) then
+    Exit;
+  if PortTurnTargetters = nil then
+  begin
+    PortTurnTargetters := TList.Create;
+    PortAddSceneObjectDestroyedHook(PortTurnTargetForget);
+  end;
+  if PortTurnTargetters.IndexOf(TP) < 0 then
+    PortTurnTargetters.Add(TP);
+end;
+
 { 0x7D2B88 }
 constructor TXTrackPoint.Create(AOwner: TXGameObject);
 begin
@@ -1276,6 +1316,8 @@ end;
 { 0x7D2DB4 }
 destructor TXTrackPoint.Destroy;
 begin
+  if PortTurnTargetters <> nil then
+    PortTurnTargetters.Remove(Self);
   if F15C <> nil then
   begin
     TXCastleWallCell(F15C).Sub_0074B78C(nil);
@@ -1318,6 +1360,7 @@ begin
   F74 := A.F74;
   F68 := A.F68;
   F78 := A.F78;
+  PortWatchTurnTarget(Self);
   F7C := A.F7C;
   F80 := A.F80;
   F8C := A.F8C;
