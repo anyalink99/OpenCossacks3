@@ -12,7 +12,18 @@ unit XDScriptProject;
 interface
 
 uses
-  dsUnit;
+  dsUnit, OSWVectorTypes, XCollisionMask;
+
+type
+  { frame of AutoScanAIRegionEvadePortal (0x6A9744) shared with its nested routines 0x6A9360..0x6A96BC }
+  TEvadePortalScan = record
+    Notify: AnsiString;                   { +08 the parameter (sonnotify) }
+    Collision: TXCollisionInterface;      { -04 collision interface of the world }
+    Rows: Integer;                        { -08 world width div 2 }
+    Cols: Integer;                        { -0C world height div 2 }
+    Cells: array of array of Byte;        { -10 area labels, [Rows][Cols] }
+  end;
+
 
 function RegisterUnit(AUnit: TDSUnit): Boolean;
 { s9a: also called directly by frmConfig (0x8EB7B2) }
@@ -20,10 +31,16 @@ function DScriptGetAvailableResolutionsToActiveParser(Widescreen: Boolean; MinWi
 { PORT: the index of an option of the engine the scripts read and set by name (-1 for an unknown name) }
 function ProjectOptionIndex(const Name: AnsiString): Integer;
 
+function Sub_006A946C(var F: TEvadePortalScan; I, J: Integer): Boolean;
+procedure Sub_006A94E0(var F: TEvadePortalScan);
+procedure Sub_006A951C(var F: TEvadePortalScan; I, J: Integer; Value: Byte);
+function Sub_006A9644(var F: TEvadePortalScan): Byte;
+function Sub_006A96BC(var F: TEvadePortalScan; Count: Byte): Byte;
+
 implementation
 
 uses
-  Windows, ShellApi, SysUtils, Classes, Math, Forms, Graphics, OSWVectorTypes,
+  Windows, ShellApi, SysUtils, Classes, Math, Forms, Graphics,
   DDS,
   GameUnit245,
   OSWApplicationFileIO,
@@ -51,7 +68,6 @@ uses
   OSWContext,
   XSelectionBrush,
   GameUnit352,
-  XCollisionMask,
   XCamera,
   XDScriptMisc,
   XDMScript,
@@ -331,28 +347,256 @@ begin
  if AIRegionMgr.CurrentAIRegion<>nil then Result:=AIRegionMgr.CurrentIncludeEv else Result:=False;
 end;
 
-{ 0x6A9360 }
-// PORT: body missing: 0X6A9360 (XDScriptProject.sub_006A92B0_006A92B0, 264 bytes)
-
-{ 0x6A946C }
-// PORT: body missing: 0X6A946C (XDScriptProject.sub_006A92B0_006A92B0, 115 bytes)
-
-{ 0x6A94E0 }
-// PORT: body missing: 0X6A94E0 (XDScriptProject.sub_006A92B0_006A92B0, 58 bytes)
-
-{ 0x6A951C }
-// PORT: body missing: 0X6A951C (XDScriptProject.sub_006A92B0_006A92B0, 295 bytes)
-
-{ 0x6A9644 }
-// PORT: body missing: 0X6A9644 (XDScriptProject.sub_006A92B0_006A92B0, 117 bytes)
-
-{ 0x6A96BC }
-// PORT: body missing: 0X6A96BC (XDScriptProject.sub_006A92B0_006A92B0, 134 bytes)
-
-{ 0x6A9744 }
-function sub_006A9744(const S: AnsiString): Integer; stdcall;
+{ 0x6A9360 (nested in 0x6A9744): the first AI region whose OnNotify is the scan's notify name and one of whose
+  corners lies nearer than 10 to P (2D distance), nil if none }
+function Sub_006A9360(var F: TEvadePortalScan; const P: TAffineVector): TXAIRegion;
+var
+  V, C: TAffineVector;
+  I, N: Integer;
+  Region: TXAIRegion;
 begin
-  // PORT: body not translated yet (carrier pascal-game-template-bodies-XDScriptProject-20261206)
+  V := P;
+  N := TXAIRegionManager(Sub_00705944.Sub_00705DE0).FAIRegions.Count;
+  for I := 0 to N - 1 do
+  begin
+    Region := TXAIRegionManager(Sub_00705944.Sub_00705DE0).FAIRegions.Sub_00768D30(I);
+    if Region.FOnNotify = F.Notify then
+    begin
+      C := Sub_004A2144(Region.FMinX, 0, Region.FMinY);
+      if Sub_005103E0(V, C) < 10.0 then begin Result := Region; Exit; end;
+      C := Sub_004A2144(Region.FMinX, 0, Region.FMaxY);
+      if Sub_005103E0(V, C) < 10.0 then begin Result := Region; Exit; end;
+      C := Sub_004A2144(Region.FMaxX, 0, Region.FMinY);
+      if Sub_005103E0(V, C) < 10.0 then begin Result := Region; Exit; end;
+      C := Sub_004A2144(Region.FMaxX, 0, Region.FMaxY);
+      if Sub_005103E0(V, C) < 10.0 then begin Result := Region; Exit; end;
+    end;
+  end;
+  Result := nil;
+end;
+
+{ 0x6A946C (nested in 0x6A9744): the scan cell (I, J) is free: the four world cells of the 2x2 block pass the
+  collision test }
+function Sub_006A946C(var F: TEvadePortalScan; I, J: Integer): Boolean;
+begin
+  Result := F.Collision.Sub_0084A958(J * 2, I * 2) and F.Collision.Sub_0084A958(J * 2 + 1, I * 2) and
+    F.Collision.Sub_0084A958(J * 2, I * 2 + 1) and F.Collision.Sub_0084A958(J * 2 + 1, I * 2 + 1);
+end;
+
+{ 0x6A94E0 (nested in 0x6A9744): clear all labels }
+procedure Sub_006A94E0(var F: TEvadePortalScan);
+var
+  I, J: Integer;
+begin
+  for I := 0 to F.Rows - 1 do
+    for J := 0 to F.Cols - 1 do
+      F.Cells[I][J] := 0;
+end;
+
+{ 0x6A951C (nested in 0x6A9744): scanline flood fill of the free unlabelled area around (I, J) with Value }
+procedure Sub_006A951C(var F: TEvadePortalScan; I, J: Integer; Value: Byte);
+var
+  K, Lo, Hi: Integer;
+begin
+  F.Cells[I][J] := Value;
+  K := I - 1;
+  while (K >= 0) and (F.Cells[K][J] = 0) and Sub_006A946C(F, K, J) do
+  begin
+    F.Cells[K][J] := Value;
+    Dec(K);
+  end;
+  Lo := K + 1;
+  K := I + 1;
+  while (K < F.Rows) and (F.Cells[K][J] = 0) and Sub_006A946C(F, K, J) do
+  begin
+    F.Cells[K][J] := Value;
+    Inc(K);
+  end;
+  Hi := K - 1;
+  K := Lo;
+  while K <= Hi do
+  begin
+    if (J > 0) and (F.Cells[K][J - 1] = 0) and Sub_006A946C(F, K, J - 1) then
+      Sub_006A951C(F, K, J - 1, Value);
+    if (J < F.Cols - 1) and (F.Cells[K][J + 1] = 0) and Sub_006A946C(F, K, J + 1) then
+      Sub_006A951C(F, K, J + 1, Value);
+    Inc(K);
+  end;
+end;
+
+{ 0x6A9644 (nested in 0x6A9744): label every free area with its own number (1, 2, ...; Byte, wraps as the
+  original); returns the last label }
+function Sub_006A9644(var F: TEvadePortalScan): Byte;
+var
+  I, J: Integer;
+begin
+  Result := 0;
+  for I := 0 to F.Rows - 1 do
+    for J := 0 to F.Cols - 1 do
+      if (F.Cells[I][J] = 0) and Sub_006A946C(F, I, J) then
+      begin
+        Inc(Result);
+        Sub_006A951C(F, I, J, Result);
+      end;
+end;
+
+{ 0x6A96BC (nested in 0x6A9744): the label 1..Count with the most cells (the last one on a tie), 0 if none }
+function Sub_006A96BC(var F: TEvadePortalScan; Count: Byte): Byte;
+var
+  V, I, J, N, Best: Integer;
+begin
+  Result := 0;
+  Best := 0;
+  for V := 1 to Count do
+  begin
+    N := 0;
+    for I := 0 to F.Rows - 1 do
+      for J := 0 to F.Cols - 1 do
+        if V = F.Cells[I][J] then
+          Inc(N);
+    if N >= Best then
+    begin
+      Best := N;
+      Result := V;
+    end;
+  end;
+end;
+
+{ 0x6A9744 AutoScanAIRegionEvadePortal: label the free areas of the collision map (2x2 world cells per scan
+  cell), take the largest one and, from each map corner, search the nearest scan cell of it inside the corner
+  square (a quarter of the smaller world side); for each corner without an AI region of the same notify name
+  nearby add a 12x12 AI region '@EvadePortal.<corner>' centred there (group scan, enabled). Returns the number
+  of regions added.
+  PORT: the nested routines of the original are unit routines taking the frame record (testable). }
+function sub_006A9744(const S: AnsiString): Integer; stdcall;
+var
+  F: TEvadePortalScan;
+  W: TXWorld;
+  Q, I, J, Best, PRow, PCol: Integer;
+  Found: Boolean;
+  P: TAffineVector;
+
+  procedure AddPortal(const AName: AnsiString);
+  var
+    Region: TXAIRegion;
+  begin
+    Region := TXAIRegionManager(Sub_00705944.Sub_00705DE0).FAIRegions.Sub_00768DEC;
+    Region.FName := AName;
+    Region.FOnNotify := S;
+    Region.Sub_00767EA4(P[0] - 6.0, P[2] - 6.0, P[0] + 6.0, P[2] + 6.0);
+    Region.FScanObjects := False;
+    Region.FScanMode := airsmGroups;
+    Region.FEnabled := True;
+  end;
+
+begin
+  Result := 0;
+  if S = '' then Exit;
+  PRow := 0; PCol := 0;   { undefined in the original until a cell is found }
+  F.Notify := S;
+  W := Sub_00705944.Project.Map.FWorld;
+  F.Collision := Sub_00705944.Project.Map.FWorld.FField0642;
+  F.Cols := W.FHeight div 2;
+  F.Rows := W.FWidth div 2;
+  SetLength(F.Cells, F.Rows, F.Cols);
+  Sub_006A94E0(F);
+  Best := Sub_006A96BC(F, Sub_006A9644(F));
+  if Best > 0 then
+  begin
+    if W.FWidth >= W.FHeight then Q := W.FHeight div 4 else Q := W.FWidth div 4;
+    { left top }
+    Found := False;
+    I := 0;
+    while (I < Q) and not Found do
+    begin
+      J := I;
+      while (J < Q) and not Found do
+      begin
+        if F.Cells[I][J] = Best then begin Found := True; PRow := I; PCol := J; end
+        else if F.Cells[J][I] = Best then begin Found := True; PRow := J; PCol := I; end;
+        Inc(J);
+      end;
+      Inc(I);
+    end;
+    P := W.Sub_007D93CC(PRow * 2, PCol * 2);
+    if Found and (Sub_006A9360(F, P) = nil) then
+    begin
+      Inc(Result);
+      AddPortal('@EvadePortal.Left.Top');
+    end;
+    { right top }
+    Found := False;
+    I := 0;
+    while (I < Q) and not Found do
+    begin
+      J := I;
+      while (J < Q) and not Found do
+      begin
+        if F.Cells[I][F.Cols - 1 - J] = Best then begin Found := True; PRow := I; PCol := F.Cols - 1 - J; end
+        else if F.Cells[J][F.Cols - 1 - I] = Best then begin Found := True; PRow := J; PCol := F.Cols - 1 - I; end;
+        Inc(J);
+      end;
+      Inc(I);
+    end;
+    P := W.Sub_007D93CC(PRow * 2, PCol * 2);
+    if Found and (Sub_006A9360(F, P) = nil) then
+    begin
+      Inc(Result);
+      AddPortal('@EvadePortal.Right.Top');
+    end;
+    { left bottom }
+    Found := False;
+    I := 0;
+    while (I < Q) and not Found do
+    begin
+      J := I;
+      while (J < Q) and not Found do
+      begin
+        if F.Cells[F.Rows - 1 - I][J] = Best then begin Found := True; PRow := F.Rows - 1 - I; PCol := J; end
+        else if F.Cells[F.Rows - 1 - J][I] = Best then begin Found := True; PRow := F.Rows - 1 - J; PCol := I; end;
+        Inc(J);
+      end;
+      Inc(I);
+    end;
+    P := W.Sub_007D93CC(PRow * 2, PCol * 2);
+    if Found and (Sub_006A9360(F, P) = nil) then
+    begin
+      Inc(Result);
+      AddPortal('@EvadePortal.Left.Bottom');
+    end;
+    { right bottom (the original stores the first hit as (Height div 2 - I, Width div 2 - J)) }
+    Found := False;
+    I := 0;
+    while (I < Q) and not Found do
+    begin
+      J := I;
+      while (J < Q) and not Found do
+      begin
+        if F.Cells[F.Rows - 1 - I][F.Cols - 1 - J] = Best then
+        begin
+          Found := True;
+          PRow := W.FHeight div 2 - I;
+          PCol := W.FWidth div 2 - J;
+        end
+        else if F.Cells[F.Rows - 1 - J][F.Cols - 1 - I] = Best then
+        begin
+          Found := True;
+          PRow := F.Rows - 1 - J;
+          PCol := F.Cols - 1 - I;
+        end;
+        Inc(J);
+      end;
+      Inc(I);
+    end;
+    P := W.Sub_007D93CC(PRow * 2, PCol * 2);
+    if Found and (Sub_006A9360(F, P) = nil) then
+    begin
+      Inc(Result);
+      P := W.Sub_007D93CC(PRow * 2, PCol * 2);
+      AddPortal('@EvadePortal.Right.Bottom');
+    end;
+  end;
+  F.Cells := nil;
 end;
 
 { 0x6A9D60 }
