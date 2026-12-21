@@ -165,6 +165,9 @@ type
     function Sub_0070ADA0(const Path: AnsiString): Integer;
     function Sub_0070ADAC(const Path: AnsiString; List: TStrings): Integer;
     function Sub_0070ADB8(const Decl: AnsiString; Handler: Pointer): TDSBaseObject; { CreateFunction }
+    { 0x70ADB8 is also the override of TDSUnit's slot $30 (AddFunction) in the original's VMT 0x7055C8: the
+      registrations of the script units reach it through their TDSUnit reference }
+    function Sub_0051A78C(const Declaration: string; Proc: Pointer): TDSFunction; override;
     function Sub_0070AE50: TDSTypeClass;                                         { serial types (created on demand) }
     function Sub_0070AED8(T: TDSTypeBase): Integer;
     function Sub_0070AF38(T: TDSTypeBase): Integer;
@@ -3123,8 +3126,13 @@ end;
 function TXDMScript.Sub_0070ADB8(const Decl: AnsiString; Handler: Pointer): TDSBaseObject;
 begin
   Result := Sub_0051A78C(Decl, Handler);
+end;
+
+function TXDMScript.Sub_0051A78C(const Declaration: string; Proc: Pointer): TDSFunction;
+begin
+  Result := inherited Sub_0051A78C(Declaration, Proc);
   if Result = nil then
-    debug.Sub_008CEC54('TXDMScript.CreateFunction(%s)', [Decl]);
+    debug.Sub_008CEC54('TXDMScript.CreateFunction(%s)', [Declaration]);
 end;
 
 { $0070AE50: serial types class (created on first use) }

@@ -20,6 +20,7 @@ type
     procedure TestEveryModelOfTheActorsHasAFormat;
     procedure TestOSMModelLoadsItsData;
     procedure TestSkinnedMeshWithoutTangentsDrawsPlain;
+    procedure TestEveryModelOfTheGameLoads;
   end;
 
 implementation
@@ -166,6 +167,96 @@ begin
   finally
     Ref.Free;
     Mesh.Free;
+  end;
+end;
+
+{ every model of the game (.osm, .oss under data): the loader reads it without an error, reads it to its end
+  (no record of the wrong size) and makes a mesh with vertices and triangles }
+procedure TTestVectorFormats.TestEveryModelOfTheGameLoads;
+var
+  Failures: TStringList;
+  Count: Integer;
+
+  procedure Check(const FileName: String);
+  var
+    Mesh: TOSWBaseMesh;
+    VF: TVectorFile;
+    S: TStream;
+    MO: TMeshObject;
+  begin
+    Inc(Count);
+    Mesh := TOSWBaseMesh.Create(nil);
+    try
+      if SameText(ExtractFileExt(FileName), '.osm') then
+        VF := TOSWOSMVectorFile.Create(Mesh)
+      else
+        VF := TOSWOSSVectorFile.Create(Mesh);
+      S := TFileStream.Create(FileName, fmOpenRead or fmShareDenyWrite);
+      try
+        try
+          VF.LoadFromStream(S);
+          if S.Position <> S.Size then
+            Failures.Add(Format('%s: read %d of %d bytes', [FileName, S.Position, S.Size]))
+          else if Mesh.Sub_00509C98.Count = 0 then
+            Failures.Add(FileName + ': no mesh')
+          else
+          begin
+            MO := Mesh.Sub_00509C98.Sub_004FB2F0(0);
+            if (MO.FVertices.Count = 0) or (MO.FFaceGroups.Count = 0) then
+              Failures.Add(FileName + ': no vertices or faces');
+          end;
+        except
+          on E: Exception do
+            Failures.Add(FileName + ': ' + E.ClassName + ' ' + E.Message);
+        end;
+      finally
+        S.Free;
+        VF.Free;
+      end;
+    finally
+      Mesh.Free;
+    end;
+  end;
+
+  procedure Scan(const Dir: String);
+  var
+    R: TSearchRec;
+    Ext: String;
+  begin
+    if FindFirst(Dir + '*', faAnyFile, R) = 0 then
+    try
+      repeat
+        if (R.Name = '.') or (R.Name = '..') then
+          Continue;
+        if (R.Attr and faDirectory) <> 0 then
+          Scan(Dir + R.Name + PathDelim)
+        else
+        begin
+          Ext := LowerCase(ExtractFileExt(R.Name));
+          if (Ext = '.osm') or (Ext = '.oss') then
+            Check(Dir + R.Name);
+        end;
+      until FindNext(R) <> 0;
+    finally
+      FindClose(R);
+    end;
+  end;
+
+var
+  Dir: String;
+begin
+  Dir := GetEnvironmentVariable('OC3_GAME_DIR');
+  if (Dir = '') or not DirectoryExists(Dir + PathDelim + 'data') then
+    Exit;                                                         { skipped without the game's files }
+  Failures := TStringList.Create;
+  try
+    Count := 0;
+    Scan(IncludeTrailingPathDelimiter(Dir) + 'data' + PathDelim);
+    AssertTrue('models found', Count > 100);
+    if Failures.Count > 0 then
+      Fail(Format('%d of %d models: ', [Failures.Count, Count]) + Copy(Failures.Text, 1, 2000));
+  finally
+    Failures.Free;
   end;
 end;
 

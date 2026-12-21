@@ -10,7 +10,7 @@ unit TestScriptFunctions;
 interface
 
 uses
-  Classes, SysUtils, fpcunit, testregistry, dsBase, dsUnit, XDScriptGameObject, XDScriptProject;
+  Classes, SysUtils, fpcunit, testregistry, dsBase, dsUnit, XDScriptGameObject, XDScriptProject, XDMScript;
 
 type
   { a script unit that records the declarations instead of compiling them }
@@ -25,6 +25,7 @@ type
     procedure TestDefScalePropsIsRegistered;
     procedure TestDefScalePropsOfNoObject;
     procedure TestSettingsMenuOptionsAreKnown;
+    procedure TestScriptManagerOverridesAddFunction;
   end;
 
 implementation
@@ -98,6 +99,18 @@ begin
     Name := Copy(Name, 1, Pos('''', Name) - 1);
     AssertTrue('option ' + Name, ProjectOptionIndex(Name) >= 0);
   end;
+end;
+
+{ the script manager of the game overrides AddFunction (the original's VMT: slot $30 of TXDMScript is 0x70ADB8,
+  which logs a declaration that fails); the port had it as a plain method, so the registrations through a
+  TDSUnit reference skipped it }
+procedure TTestScriptFunctions.TestScriptManagerOverridesAddFunction;
+var
+  Base, Own: Pointer;
+begin
+  Base := @TDSUnit.Sub_0051A78C;
+  Own := @TXDMScript.Sub_0051A78C;
+  AssertTrue('TXDMScript has its own AddFunction', Base <> Own);
 end;
 
 initialization
