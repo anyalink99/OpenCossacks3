@@ -412,6 +412,19 @@ def run_steps(steps, game, out, pid, log):
         time.sleep(0.5)
 
 
+def gui_objects(pid):
+    """The GDI and USER objects of the game (GetGuiResources): a leak of them stops the drawing long before memory."""
+    import ctypes
+    k32, u32 = ctypes.windll.kernel32, ctypes.windll.user32
+    h = k32.OpenProcess(0x1000, False, pid)                  # PROCESS_QUERY_LIMITED_INFORMATION
+    if not h:
+        return 'gdi ?, user ?'
+    try:
+        return f'gdi {u32.GetGuiResources(h, 0)}, user {u32.GetGuiResources(h, 1)}'
+    finally:
+        k32.CloseHandle(h)
+
+
 def newest_log(game):
     logs = sorted((game / 'log').glob('*.log'), key=lambda p: p.stat().st_mtime) if (game / 'log').exists() else []
     return logs[-1] if logs else None
@@ -512,6 +525,7 @@ def main():
     t0 = time.time()
     game_pid = None
     print(f'run: {out}')
+    mem_t = [0.0]
     while time.time() - t0 < a.seconds and proc.poll() is None:
         if game_pid is None:
             pids = [proc.pid] if a.no_gdb else descendants(proc.pid, target.name)
@@ -528,6 +542,17 @@ def main():
                         events.append(line)
                     threading.Thread(target=run_steps, args=(a.steps.split(), game, out, game_pid, log_step),
                                      daemon=True).start()
+            try:
+                import psutil
+                if time.time() - mem_t[0] >= 5:
+                    mem_t[0] = time.time()
+                    mi = psutil.Process(game_pid).memory_info()
+                    line = (f'[{time.time() - t0:5.1f}s] memory: private {mi.private >> 20} MB, working set '
+                            f'{mi.rss >> 20} MB, handles {psutil.Process(game_pid).num_handles()}, {gui_objects(game_pid)}')
+                    print(line, flush=True)
+                    events.append(line)
+            except Exception:
+                pass
             for h in windows_of({game_pid}):
                 d = describe(h)
                 key = (d['title'], d['class'], d['size'], tuple(d['texts']))

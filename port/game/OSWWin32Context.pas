@@ -71,7 +71,7 @@ function Sub_00577DA8: HWND; inline;
 
 implementation
 
-uses OSWOpenGL;
+uses OSWOpenGL, OC3Diag;
 
 resourcestring
   cIncompatibleContexts = 'Incompatible contexts';             { 65210 }
@@ -890,9 +890,21 @@ end;
 
 { $00579430 }
 procedure TOSWWin32Context.DoDeactivate;
+var
+  E: TObject;
 begin
   if not wglMakeCurrent(0, 0) then
+  begin
+    { PORT: OC3Diag: the Windows error of the failure and the error the frame was ending with (a failed deactivation
+      in a finally block replaces it) go to the session log }
+    E := ExceptObject;
+    if E is Exception then
+      DiagSessionWrite(Format('context deactivation failed: Windows error %d; pending %s: %s',
+        [GetLastError, E.ClassName, Exception(E).Message]))
+    else
+      DiagSessionWrite(Format('context deactivation failed: Windows error %d', [GetLastError]));
     raise Exception.Create(cContextDeactivationFailed);
+  end;
 end;
 
 { $00579494 }
