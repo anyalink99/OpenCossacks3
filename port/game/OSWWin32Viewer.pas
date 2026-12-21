@@ -136,6 +136,10 @@ function ActivationWasLost(Foreground: HWND; CadencerEnabled: Boolean): Boolean;
   null game object's properties: the game and the unit tests crashed at their exit). }
 procedure PortUseOwnDCWindowClass(AClass: TWinControlClass);
 
+{ PORT: True when the LCL's window procedure already called BeginPaint for this paint message (it passes the DC
+  in LM_PAINT); then a paint handler must not call BeginPaint/EndPaint again (see TOSWSceneViewer.WMPaint) }
+function PortPaintOpenedByLCL(DC: HDC): Boolean;
+
 implementation
 
 uses
@@ -385,6 +389,12 @@ begin
   FBuffer.Sub_004D1310(Message.Width, Message.Height);
 end;
 
+
+function PortPaintOpenedByLCL(DC: HDC): Boolean;
+begin
+  Result := DC <> 0;
+end;
+
 { 0x57A0C0: a move of the control on screen re-posts a WM_SIZE (the context follows the window) }
 procedure TOSWSceneViewer.WMPaint(var Message: TLMPaint);
 var
@@ -397,6 +407,17 @@ begin
     if FBuffer.Sub_004D1308 then
       PostMessage(Handle, WM_SIZE, 0, Width + Height shl 16);
     FLastScreenPos := P;
+  end;
+  { PORT: the LCL sends LM_PAINT from inside its own BeginPaint (Message.DC); the VCL sent WM_PAINT without one, so
+    the original's BeginPaint was the only one. A second BeginPaint/EndPaint inside the LCL's left the window's
+    private DC (CS_OWNDC) with an empty visible region for good: SwapBuffers then showed nothing (the editor
+    stood still on the screen while the game ran). Within the LCL's paint the viewer only draws. }
+  if PortPaintOpenedByLCL(Message.DC) then
+  begin
+    if Sub_0057A368 and (Width > 0) and (Height > 0) then
+      FBuffer.Sub_004D24D8(nil);
+    Message.Result := 0;
+    Exit;
   end;
   BeginPaint(Handle, PS);
   try
