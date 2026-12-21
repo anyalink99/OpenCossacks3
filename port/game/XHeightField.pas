@@ -289,7 +289,9 @@ type
     property LowDetail: Boolean read FLowDetail write FLowDetail;             { 168 }
     property CacheDirty: Boolean read FCacheDirty write FCacheDirty;          { 169 }
     property Material: TOSWMaterial read FMaterial;                           { 16C }
-    property Flag181: Boolean read FFlag181;                                  { 181, read by XShadowMap }
+    property Flag180: Boolean read FFlag180 write FFlag180;                   { 180 CoverEnabled (project option) }
+    property Flag181: Boolean read FFlag181 write FFlag181;                   { 181 CoverPPLEnabled, read by XShadowMap }
+    property Flag184: Boolean read FFlag184 write FFlag184;                   { 184 SelfShadowingTerrain (project option) }
     property FBOHandle: TOSWFBOHandle read FFBOHandle;                        { 170 }
   end;
 

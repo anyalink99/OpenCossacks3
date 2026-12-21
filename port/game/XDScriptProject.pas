@@ -17,6 +17,8 @@ uses
 function RegisterUnit(AUnit: TDSUnit): Boolean;
 { s9a: also called directly by frmConfig (0x8EB7B2) }
 function DScriptGetAvailableResolutionsToActiveParser(Widescreen: Boolean; MinWidth, MinHeight: Integer): Boolean; stdcall;
+{ PORT: the index of an option of the engine the scripts read and set by name (-1 for an unknown name) }
+function ProjectOptionIndex(const Name: AnsiString): Integer;
 
 implementation
 
@@ -26,6 +28,7 @@ uses
   GameUnit245,
   OSWApplicationFileIO,
   OSWCadencer,
+  OSWSound,
   OSWCrossPlatform,
   OSWFileOSM,
   OSWFullScreenViewer,
@@ -2073,16 +2076,262 @@ begin
   Result := Sub_0089A5D4(S, -1.0);
 end;
 
-{ 0x6ACECC }
-function DScriptSetProjectOptionAsString(const Name, Value: AnsiString): Boolean; stdcall;
+{ the options of the engine the scripts read and set by name (0x6ACECC, 0x6ADA80 test them in this order) }
+const
+  cProjectOptionNames: array[0..30] of AnsiString = (
+    'ShaderType', 'HDRType', 'DOFEnable', 'SSAOEnable', 'FXAAEnable', 'AntiAliasing', 'VSyncMode',
+    'WaterReflection', 'TextureFilteringQuality', 'DDSDetailLevel', 'ShadowMapEnabled', 'ShadowMap',
+    'HorizonRenderEnabled', 'TerrainBordersEnabled', 'TerrainBordersVisible', 'PFX', 'CoverEnabled',
+    'CoverPPLEnabled', 'SelfShadowingTerrain', 'svgMusic', 'svgAmbient', 'svgSFX', 'svgVoice', 'svgInterface',
+    'Sound.Master', 'qual.tiles', 'qual.declas', 'qual.materials', 'qual.geometry', 'qual.grass',
+    'UseMultithreadedMode');
+
+{ the index of an option name (case-insensitive, as the game compares them), -1 for an unknown one }
+function ProjectOptionIndex(const Name: AnsiString): Integer;
+var
+  I: Integer;
 begin
-  // PORT: body not translated yet (carrier pascal-project-options-66)
+  for I := 0 to High(cProjectOptionNames) do
+    if SameText(Name, cProjectOptionNames[I]) then
+      Exit(I);
+  Result := -1;
 end;
 
-{ 0x6ADA80 }
-function DScriptGetProjectOptionAsString(const Name: AnsiString): AnsiString; stdcall;
+{ the names of the enumerated project options (the game's tables 0x8F4D04, 0x8F4D1C, 0x8FAB7C, 0x8F59B0) }
+const
+  cOptAntiAliasing: array[0..5] of AnsiString = ('aaDefault', 'aaNone', 'aa2x', 'aa2xHQ', 'aa4x', 'aa4xHQ');
+  cOptVSyncMode: array[0..1] of AnsiString = ('vsmSync', 'vsmNoSync');
+  cOptWaterReflection: array[0..3] of AnsiString = ('wrmLow', 'wrmMedium', 'wrmHigh', 'wrmUltra');
+  cOptTextureFiltering: array[0..5] of AnsiString = ('tfNone', 'tfIsotropic', 'tfAnisotropic', 'tfAnisotropic4x',
+    'tfAnisotropic8x', 'tfAnisotropic16x');
+
+{ 0x6ACECC: sets the option of the engine named by the scripts (the settings menu). The result is True only when
+  a quality file name (qual.*) changes. PORT: written from the game binary; the port had no body, so the
+  settings menu showed empty values and applied none (test port/tests/TestScriptFunctions.pas). }
+function DScriptSetProjectOptionAsString(const Name, Value: AnsiString): Boolean; stdcall;
+var
+  P: TXProject;
+  RT: TXRenderTree;
+  B: Byte;
+
+  function Sound: TOSWSoundManager;
+  begin
+    Result := P.SoundManager.GetActiveManager;
+  end;
+
 begin
-  // PORT: body not translated yet (carrier pascal-project-options-66)
+  Result := False;
+  P := Sub_00705944.Project;
+  RT := P.GetRenderTree;
+  case ProjectOptionIndex(Name) of
+    0: { ShaderType }
+      RT.ShadowMap.LightShader.SetShaderLevel(Sub_00858A40(Value));
+    1: { HDRType }
+      RT.SetHDRType(Sub_005DA9FC(Value));
+    2: { DOFEnable }
+      RT.DOFEnable := StrToBoolDef(Value, True);
+    3: { SSAOEnable }
+      RT.SSAOEnable := StrToBoolDef(Value, True);
+    4: { FXAAEnable }
+      RT.FXAAEnable := StrToBoolDef(Value, True);
+    5: { AntiAliasing }
+      P.SetAntiAliasing(TOSWAntiAliasing(Sub_00895358(cOptAntiAliasing, Value, Ord(P.GetAntiAliasing))));
+    6: { VSyncMode }
+      P.Viewer.SetVSyncMode(Sub_00895358(cOptVSyncMode, Value, P.Viewer.GetVSyncMode and $7F));
+    7: { WaterReflection }
+    begin
+      P.Map.FWaterManager.Sub_00851D04(Sub_00895358(cOptWaterReflection, Value, P.Map.FWaterManager.FField04));
+      RT.Terrain.HeightField.CacheDirty := True;
+    end;
+    8: { TextureFilteringQuality }
+    begin
+      B := Sub_00895358(cOptTextureFiltering, Value, P.Viewer.GetTextureFilteringQuality and $7F);
+      if P.Viewer.GetTextureFilteringQuality <> B then
+      begin
+        P.Viewer.SetTextureFilteringQuality(B);
+        P.Resource.Sub_00754088(True);
+      end;
+    end;
+    9: { DDSDetailLevel }
+    begin
+      B := StrToIntDef(Value, DDS.Sub_0088D8F0);
+      if DDS.Sub_0088D8F0 <> B then
+      begin
+        DDS.Sub_0088D8E8(B);
+        P.Resource.Sub_00754088(True);
+      end;
+    end;
+    10: { ShadowMapEnabled }
+      RT.SetShadowEnable(StrToBoolDef(Value, True));
+    11: { ShadowMap }
+    begin
+      RT.ShadowMap.SetDepthTextureWidth(StrToIntDef(Value, 1024));
+      RT.ShadowMap.SetDepthTextureHeight(StrToIntDef(Value, 1024));
+    end;
+    12: { HorizonRenderEnabled }
+    begin
+      RT.HorizonRender.Enabled := StrToBoolDef(Value, True);
+      if RT.HorizonRender.Enabled then
+        RT.HorizonRender.Sub_00778268;
+    end;
+    13: { TerrainBordersEnabled }
+      RT.TerrainBorders.SetEnabled(StrToBoolDef(Value, True));
+    14: { TerrainBordersVisible }
+      RT.TerrainBorders.SetVisible(StrToBoolDef(Value, True));
+    15: { PFX }
+      P.Resource.FPFXCollection.Enabled := StrToBoolDef(Value, True);
+    16: { CoverEnabled }
+      RT.Terrain.HeightField.Flag180 := StrToBoolDef(Value, True);
+    17: { CoverPPLEnabled }
+      RT.Terrain.HeightField.Flag181 := StrToBoolDef(Value, True);
+    18: { SelfShadowingTerrain }
+      RT.Terrain.HeightField.Flag184 := StrToBoolDef(Value, False);
+    19: { svgMusic }
+    begin
+      if Sound <> nil then Sound.Sub_005157E4(Sub_0089A5D4(Value, 0));
+    end;
+    20: { svgAmbient }
+    begin
+      if Sound <> nil then Sound.Sub_005157A0(Sub_0089A5D4(Value, 0));
+    end;
+    21: { svgSFX }
+    begin
+      if Sound <> nil then Sound.Sub_00515828(Sub_0089A5D4(Value, 0));
+    end;
+    22: { svgVoice }
+    begin
+      if Sound <> nil then Sound.Sub_0051586C(Sub_0089A5D4(Value, 0));
+    end;
+    23: { svgInterface }
+    begin
+      if Sound <> nil then Sound.Sub_0051572C(Sub_0089A5D4(Value, 0));
+    end;
+    24: { Sound.Master }
+    begin
+      if Sound <> nil then Sound.Sub_00515CB4(Sub_0089A5D4(Value, 0));
+    end;
+    25: { qual.tiles }
+    begin
+      Result := not SameText(P.Resource.FTileBlocksLibMatFileName, Value);
+      P.Resource.SetTileBlocksLibMatFileName(Value);
+    end;
+    26: { qual.declas }
+    begin
+      Result := not SameText(P.Resource.FDecalCollectionMaterialFileName, Value);
+      P.Resource.SetDecalCollectionMaterialFileName(Value);
+    end;
+    27: { qual.materials }
+    begin
+      Result := not SameText(P.Resource.FMaterialLibraryInterfaceCollectionFileName, Value);
+      P.Resource.SetMaterialLibraryInterfaceCollectionFileName(Value);
+    end;
+    28: { qual.geometry }
+    begin
+      Result := not SameText(P.Resource.FLODActorLibraryFileName, Value);
+      P.Resource.SetLODActorLibraryFileName(Value);
+    end;
+    29: { qual.grass }
+    begin
+      Result := not SameText(P.Resource.FCoverManagerFileName, Value);
+      P.Resource.SetCoverManagerFileName(Value);
+    end;
+    30: { UseMultithreadedMode }
+      P.SetUseMultithreadedMode(StrToBoolDef(Value, True));
+  end;
+end;
+
+{ 0x6ADA80: the option of the engine named by the scripts, as text ('' for an unknown name); booleans as
+  BoolToStr(B, False). PORT: written from the game binary (see the setter above). }
+function DScriptGetProjectOptionAsString(const Name: AnsiString): AnsiString; stdcall;
+var
+  P: TXProject;
+  RT: TXRenderTree;
+
+  function Sound: TOSWSoundManager;
+  begin
+    Result := P.SoundManager.GetActiveManager;
+  end;
+
+begin
+  Result := '';
+  P := Sub_00705944.Project;
+  RT := P.GetRenderTree;
+  case ProjectOptionIndex(Name) of
+    0: { ShaderType }
+      Result := Sub_00858A24(RT.ShadowMap.LightShader.ShaderLevel);
+    12: { HorizonRenderEnabled }
+      Result := BoolToStr(RT.HorizonRender.Enabled, False);
+    13: { TerrainBordersEnabled }
+      Result := BoolToStr(RT.TerrainBorders.Enabled, False);
+    14: { TerrainBordersVisible }
+      Result := BoolToStr(RT.TerrainBorders.Visible, False);
+    1: { HDRType }
+      Result := Sub_005DA9DC(RT.HDRType);
+    2: { DOFEnable }
+      Result := BoolToStr(RT.DOFEnable, False);
+    3: { SSAOEnable }
+      Result := BoolToStr(RT.SSAOEnable, False);
+    4: { FXAAEnable }
+      Result := BoolToStr(RT.FXAAEnable, False);
+    5: { AntiAliasing }
+      Result := cOptAntiAliasing[Ord(P.GetAntiAliasing)];
+    6: { VSyncMode }
+      Result := cOptVSyncMode[P.Viewer.GetVSyncMode];
+    7: { WaterReflection }
+      Result := cOptWaterReflection[P.Map.FWaterManager.FField04];
+    8: { TextureFilteringQuality }
+      Result := cOptTextureFiltering[P.Viewer.GetTextureFilteringQuality];
+    9: { DDSDetailLevel }
+      Result := IntToStr(DDS.Sub_0088D8F0);
+    10: { ShadowMapEnabled }
+      Result := BoolToStr(RT.ShadowEnable, False);
+    11: { ShadowMap }
+      Result := IntToStr(RT.ShadowMap.DepthTextureWidth);
+    15: { PFX }
+      Result := BoolToStr(P.Resource.FPFXCollection.Enabled, False);
+    16: { CoverEnabled }
+      Result := BoolToStr(RT.Terrain.HeightField.Flag180, False);
+    17: { CoverPPLEnabled }
+      Result := BoolToStr(RT.Terrain.HeightField.Flag181, False);
+    18: { SelfShadowingTerrain }
+      Result := BoolToStr(RT.Terrain.HeightField.Flag184, False);
+    19: { svgMusic }
+    begin
+      if Sound <> nil then Result := Sub_0089A60C(Sound.Sub_0051577C);
+    end;
+    20: { svgAmbient }
+    begin
+      if Sound <> nil then Result := Sub_0089A60C(Sound.Sub_00515770);
+    end;
+    21: { svgSFX }
+    begin
+      if Sound <> nil then Result := Sub_0089A60C(Sound.Sub_00515788);
+    end;
+    22: { svgVoice }
+    begin
+      if Sound <> nil then Result := Sub_0089A60C(Sound.Sub_00515794);
+    end;
+    23: { svgInterface }
+    begin
+      if Sound <> nil then Result := Sub_0089A60C(Sound.Sub_00515720);
+    end;
+    24: { Sound.Master }
+    begin
+      if Sound <> nil then Result := Sub_0089A60C(Sound.FMasterVolume);
+    end;
+    25: { qual.tiles }
+      Result := P.Resource.FTileBlocksLibMatFileName;
+    26: { qual.declas }
+      Result := P.Resource.FDecalCollectionMaterialFileName;
+    27: { qual.materials }
+      Result := P.Resource.FMaterialLibraryInterfaceCollectionFileName;
+    28: { qual.geometry }
+      Result := P.Resource.FLODActorLibraryFileName;
+    29: { qual.grass }
+      Result := P.Resource.FCoverManagerFileName;
+    30: { UseMultithreadedMode }
+      Result := BoolToStr(P.UseMultithreadedMode, False);
+  end;
 end;
 
 { 0x6AE450 }

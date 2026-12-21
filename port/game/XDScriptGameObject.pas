@@ -11,6 +11,8 @@ interface
 uses SysUtils, Classes, OSWVectorTypes, dsUnit;
 
 procedure RegisterObjectCore(Script: TDSUnit);
+procedure GetGameObjectDefScalePropsByHandle(const Handle: Integer; var X, Y, Z: Single; var Rand: Boolean;
+  var MinFact, MaxFact, DefFact: Single); stdcall; { PORT: interface for the tests }
 procedure RegisterGameObjects(Script: TDSUnit);
 procedure Sub_0062BA2C(Script: TDSUnit); inline;
 procedure Sub_00633498(Script: TDSUnit); inline;
@@ -11642,6 +11644,33 @@ Z := Obj.Sub_004CA218[2];
 end;
 end;
 
+{ PORT: the game's binary declares this script procedure next to GetGameObjectAbsoluteScaleByHandle; the port
+  had no registration for it, and the scripts of the random map (texturemap.inc, generatemap.inc, dogenerate.inc)
+  did not compile ("Unknown Name"). Written from its declaration: the scale property of the object
+  (scaleproperty of its .prop: DefaultScale, RandomScale, MinScaleFactor, MaxScaleFactor, DefaultScaleFactor);
+  an object without one has scale 1 and no random scale. }
+procedure GetGameObjectDefScalePropsByHandle(const Handle: Integer; var X, Y, Z: Single; var Rand: Boolean;
+  var MinFact, MaxFact, DefFact: Single); stdcall;
+var
+  Obj: TXGameObject;
+  P: TXScaleProperty;
+begin
+  X := 1; Y := 1; Z := 1;
+  Rand := False;
+  MinFact := 1; MaxFact := 1; DefFact := 1;
+  Obj := ScriptGO(Handle);
+  if (Obj = nil) or (Obj.FObjectData = nil) then Exit;
+  P := Obj.FObjectData.ScaleProperty;
+  if (P = nil) or not Obj.FObjectData.Sub_00846754(P) then Exit;
+  X := P.DefaultScale[0];
+  Y := P.DefaultScale[1];
+  Z := P.DefaultScale[2];
+  Rand := P.RandomScale;
+  MinFact := P.MinScaleFactor;
+  MaxFact := P.MaxScaleFactor;
+  DefFact := P.DefaultScaleFactor;
+end;
+
 { $00656F54 }
 procedure GameObjectTryRootUseNoChildrenRecTransformationByHandle(gohnd:Integer);stdcall;
 var
@@ -12323,6 +12352,7 @@ begin
   Script.Sub_0051A78C('procedure GetGameObjectAbsolutePositionByHandle(const gohnd: Integer; var x: Float; var y: Float; var z: Float)', @GetGameObjectAbsolutePositionByHandle);
   Script.Sub_0051A78C('procedure SetGameObjectAbsolutePositionByHandle(const gohnd: Integer; const x, y, z: Float)', @SetGameObjectAbsolutePositionByHandle);
   Script.Sub_0051A78C('procedure GetGameObjectAbsoluteScaleByHandle(const gohnd: Integer; var x: Float; var y: Float; var z: Float)', @GetGameObjectAbsoluteScaleByHandle);
+  Script.Sub_0051A78C('procedure GetGameObjectDefScalePropsByHandle(const gohnd: Integer; var x, y, z: Float; var rand: Boolean; var minfact, maxfact, deffact: Float)', @GetGameObjectDefScalePropsByHandle);
   Script.Sub_0051A78C('procedure GameObjectTryRootUseNoChildrenRecTransformationByHandle(const gohnd: Integer)', @GameObjectTryRootUseNoChildrenRecTransformationByHandle);
   Script.Sub_0051A78C(' function GameObjectSetupIdentityRecTransformationByHandle(const gohnd: Integer): Integer', @GameObjectSetupIdentityRecTransformationByHandle);
   Script.Sub_0051A78C(' function GameObjectRootSetupIdentityRecTransformationByHandle(const gohnd: Integer): Integer', @GameObjectRootSetupIdentityRecTransformationByHandle);

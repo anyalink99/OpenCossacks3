@@ -1,0 +1,105 @@
+unit TestScriptFunctions;
+{ The native procedures the game's scripts call. GetGameObjectDefScalePropsByHandle was not registered in the
+  port: the scripts of the random map (texturemap.inc, generatemap.inc, dogenerate.inc) did not compile
+  ("Unknown Name") and the offline game started with script errors.
+  GetProjectOptionAsString and SetProjectOptionAsString had no bodies: the settings menu showed empty values for
+  the options of the engine and applied none. }
+
+{$I oc3.inc}
+
+interface
+
+uses
+  Classes, SysUtils, fpcunit, testregistry, dsBase, dsUnit, XDScriptGameObject, XDScriptProject;
+
+type
+  { a script unit that records the declarations instead of compiling them }
+  TRecordingUnit = class(TDSUnit)
+  public
+    Declarations: TStringList;
+    function Sub_0051A78C(const Declaration: string; Proc: Pointer): TDSFunction; override;
+  end;
+
+  TTestScriptFunctions = class(TTestCase)
+  published
+    procedure TestDefScalePropsIsRegistered;
+    procedure TestDefScalePropsOfNoObject;
+    procedure TestSettingsMenuOptionsAreKnown;
+  end;
+
+implementation
+
+function TRecordingUnit.Sub_0051A78C(const Declaration: string; Proc: Pointer): TDSFunction;
+begin
+  if Proc <> nil then
+    Declarations.Add(Trim(Declaration));
+  Result := nil;
+end;
+
+procedure TTestScriptFunctions.TestDefScalePropsIsRegistered;
+var
+  U: TRecordingUnit;
+begin
+  U := TRecordingUnit.Create('test', [], nil);
+  U.Declarations := TStringList.Create;
+  try
+    RegisterObjectCore(U);
+    { the declaration as the game's binary has it }
+    AssertTrue(U.Declarations.IndexOf('procedure GetGameObjectDefScalePropsByHandle(const gohnd: Integer; ' +
+      'var x, y, z: Float; var rand: Boolean; var minfact, maxfact, deffact: Float)') >= 0);
+  finally
+    U.Declarations.Free;
+    U.Free;
+  end;
+end;
+
+{ a handle of no object: scale 1, no random scale }
+procedure TTestScriptFunctions.TestDefScalePropsOfNoObject;
+var
+  X, Y, Z, MinF, MaxF, DefF: Single;
+  R: Boolean;
+begin
+  X := 5; Y := 5; Z := 5; MinF := 5; MaxF := 5; DefF := 5; R := True;
+  GetGameObjectDefScalePropsByHandle(0, X, Y, Z, R, MinF, MaxF, DefF);
+  AssertEquals(1.0, X, 0); AssertEquals(1.0, Y, 0); AssertEquals(1.0, Z, 0);
+  AssertFalse(R);
+  AssertEquals(1.0, MinF, 0); AssertEquals(1.0, MaxF, 0); AssertEquals(1.0, DefF, 0);
+end;
+
+{ the options of the engine the settings menu of the game shows (data\gui\menu.inc\showsettings.inc, the
+  constants cProjOptions<X> = '<name>') are options the port reads and sets }
+procedure TTestScriptFunctions.TestSettingsMenuOptionsAreKnown;
+const
+  EngineOptions: array[0..10] of String = ('AntiAliasing', 'FXAAEnable', 'SSAOEnable', 'HDRType', 'VSyncMode',
+    'ShadowMap', 'ShadowEnabled', 'TextureQuality', 'TextureFilter', 'ShaderType', 'WaterReflection');
+var
+  FileName, Text, Name: String;
+  L: TStringList;
+  I, P: Integer;
+begin
+  AssertTrue('names compare as the game does', ProjectOptionIndex('ssaoenable') = ProjectOptionIndex('SSAOEnable'));
+  AssertEquals('an unknown option', -1, ProjectOptionIndex('NoSuchOption'));
+  FileName := IncludeTrailingPathDelimiter(GetEnvironmentVariable('OC3_GAME_DIR')) + 'data' + PathDelim + 'gui' +
+    PathDelim + 'menu.inc' + PathDelim + 'showsettings.inc';
+  if not FileExists(FileName) then
+    Exit;                                                         { skipped without the game's files }
+  L := TStringList.Create;
+  try
+    L.LoadFromFile(FileName);
+    Text := L.Text;
+  finally
+    L.Free;
+  end;
+  for I := 0 to High(EngineOptions) do
+  begin
+    P := Pos('const cProjOptions' + EngineOptions[I] + ' = ''', Text);
+    AssertTrue('constant cProjOptions' + EngineOptions[I], P > 0);
+    Name := Copy(Text, P + Length('const cProjOptions' + EngineOptions[I] + ' = '''), 64);
+    Name := Copy(Name, 1, Pos('''', Name) - 1);
+    AssertTrue('option ' + Name, ProjectOptionIndex(Name) >= 0);
+  end;
+end;
+
+initialization
+  RegisterTest(TTestScriptFunctions);
+end.
