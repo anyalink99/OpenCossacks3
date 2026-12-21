@@ -77,6 +77,7 @@ type
     procedure Sub_007D7640;                                           { PrepareCells }
     procedure Sub_007D76CC;                                           { ClearTags }
     function Sub_007D7710(Y, X: Integer): Boolean;                    { CheckCollisionInPathCellChanged }
+    function PortBlockExists(BY, BX: Integer): Boolean;
     procedure Sub_007D7774;                                           { UpdatePathCellChanged }
     procedure Sub_007D77BC(Y, X, Value: Integer);                     { SetCellTag }
     procedure Sub_007D788C(AMask: TXCollisionMask; CX, CY: Integer; Angle: Single; Value: Integer);  { DrawMask }
@@ -346,6 +347,17 @@ begin
   FField0640 := True;
 end;
 
+{ PORT: the blocks of 16x16 cells (FField0229) cover only whole blocks: when the height or the width of the world is
+  not a multiple of 16, the last cells belong to a block that does not exist. The original (0x7D7710, 0x7D77BC,
+  0x7D7C30, 0x7D7CA8) reads and writes such a block and the cells behind the edge anyway, past the end of its arrays:
+  in the original's heap that went unnoticed, in the port it overwrote other memory (found by the build with range
+  checks when the editor opens its map). The port reads only cells that exist, writes no block
+  that does not exist and answers "collision in the block" for one, so that the cells there are checked one by one. }
+function TXWorld.PortBlockExists(BY, BX: Integer): Boolean;
+begin
+  Result := (BY >= 0) and (BX >= 0) and (BY < Length(FField0229)) and (BX < Length(FField0229[BY]));
+end;
+
 function TXWorld.Sub_007D7710(Y, X: Integer): Boolean;
 var
   BS, BY, BX, I, J: Integer;
@@ -357,6 +369,8 @@ begin
   for I := BY + BS - 1 downto BY do
     for J := BX + BS - 1 downto BX do
     begin
+      if (I >= FHeight) or (J >= FWidth) or (I < 0) or (J < 0) then
+        Continue;                              { PORT: behind the edge of the world, see PortBlockExists }
       C := FCells[I][J];
       if ((C.Count > 0) and (C.FTag <> 1)) or (C.FTag > 1) then
       begin
@@ -385,6 +399,12 @@ begin
   if FField0954 then
     Sub_007D9694(Y, X, Value);
   FCells[Y][X].FTag := Value;
+  if not PortBlockExists(BY, BX) then          { PORT: a cell of the last, partial block: see PortBlockExists }
+  begin
+    if Value = 1 then
+      FField0582[Y][X].Cost := $7FFF;
+    Exit;
+  end;
   if Value = 1 then
   begin
     FField0582[Y][X].Cost := $7FFF;
@@ -462,12 +482,16 @@ begin
   D := X1 div FBlockSize;
   for I := A to B do
     for J := C to D do
-      FField0229[I][J].Blocked := Sub_007D7710(I, J);
+      if PortBlockExists(I, J) then            { PORT: see PortBlockExists }
+        FField0229[I][J].Blocked := Sub_007D7710(I, J);
 end;
 
 function TXWorld.Sub_007D7CA8(Y, X: Integer): Boolean;
 begin
-  Result := FField0229[Y div FBlockSize][X div FBlockSize].Blocked;
+  if not PortBlockExists(Y div FBlockSize, X div FBlockSize) then
+    Result := True                             { PORT: see PortBlockExists: check the cells one by one }
+  else
+    Result := FField0229[Y div FBlockSize][X div FBlockSize].Blocked;
 end;
 
 procedure TXWorld.Sub_007D7CCC(AHeight, AWidth: Integer);
