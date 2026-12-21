@@ -29,10 +29,11 @@ TARGETS = {'win64': ('win64', 'x86_64', 'x86_64-win64'), 'win32': ('win32', 'i38
 TARGET = 'win64'
 DEBUG = False
 CHECKS = False
-# --checks: range (-Cr), overflow (-Co), stack (-Ct), object/method call (-CR) checks and assertions (-Sa);
-# OC3CHECKS is defined. Routines that wrap around as in the original turn them off locally
-# ({$PUSH}{$R-}{$Q-} ... {$POP}).
-CHECK_ARGS = ['-Cr', '-Co', '-Ct', '-CR', '-Sa', '-dOC3CHECKS']
+# --checks: range (-Cr), overflow (-Co), stack (-Ct) checks and assertions (-Sa); OC3CHECKS is defined. Routines
+# that wrap around as in the original turn them off locally ({$PUSH}{$R-}{$Q-} ... {$POP}). The object checks (-CR)
+# are left out of the game: the script engine casts its objects unchecked as the original (DSTypeArray 0x517FF0
+# raised EInvalidCast at the start); --object-checks adds them for the unit tests or a hunt of casts.
+CHECK_ARGS = ['-Cr', '-Co', '-Ct', '-Sa', '-dOC3CHECKS']
 
 
 SYMBOLS = OUT / 'symbols'
@@ -143,12 +144,15 @@ def main():
     ap.add_argument('--debug', action='store_true', help='DWARF debug info and line info (-gw2 -gl), no strip')
     ap.add_argument('--tests', action='store_true', help='build port/tests/OC3Tests.lpr for win32 and run it')
     ap.add_argument('--checks', action='store_true',
-                    help='checked debug build (-Cr -Co -Ct -CR -Sa, defines OC3CHECKS); implies --debug; own unit '
+                    help='checked debug build (-Cr -Co -Ct -Sa, defines OC3CHECKS); implies --debug; own unit '
                          'folder (default --out chk / tests-chk), exe in .local/port/bin-chk-<target>, log '
                          'build-log-chk.txt: never overwrites the normal build')
+    ap.add_argument('--object-checks', action='store_true', help='with --checks: also the object checks (-CR)')
     a = ap.parse_args()
-    global SEARCH, TARGET, DEBUG, CHECKS
+    global SEARCH, TARGET, DEBUG, CHECKS, CHECK_ARGS
     CHECKS = a.checks
+    if a.object_checks:
+        CHECK_ARGS = CHECK_ARGS + ['-CR']
     if a.tests:
         a.target, a.debug, a.program = 'win32', True, '../' + TESTS + '/OC3Tests.lpr'
         a.out = a.out or ('tests-chk' if CHECKS else 'tests')

@@ -167,7 +167,7 @@
 
 ## Checked development build
 - `python tools/port/build.py --program Cossacks.lpr --target win32 --checks` builds a debug variant with run-time
-  checks (`-Cr -Co -Ct -CR -Sa`, defines `OC3CHECKS`) into `.local/port/bin-chk-win32/Cossacks.exe` (units in
+  checks (`-Cr -Co -Ct -Sa`; `--object-checks` adds `-CR`, defines `OC3CHECKS`) into `.local/port/bin-chk-win32/Cossacks.exe` (units in
   `.local/port/chk-win32`, log `build-log-chk.txt`); the normal builds and `bin-win32` are not touched.
   `--tests --checks` runs the unit tests the same way. Code that wraps around as in the original (generators,
   hashes, rel32 displacements, IMUL products) turns the checks off locally with `{$PUSH}{$Q-}{$R-} ... {$POP}`;
