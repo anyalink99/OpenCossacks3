@@ -448,6 +448,7 @@ type
     procedure Assign(Source: TPersistent); override;
     procedure Sub_004C9A0C(var rci: TRenderContextInfo); override;
     function Sub_004C99EC: Boolean; override;
+  published
     property UseBuildList: Boolean read FUseBuildList write SetUseBuildList;
     property OnRender: TDirectRenderEvent read FOnRender write FOnRender;
     property Blend: Boolean read FBlend write SetBlend;
@@ -653,6 +654,9 @@ type
     property Direction;
     property Up;
     property OnProgress;
+  published
+    property DirectDepthOfView: Single read FDepthOfView write FDepthOfView;
+    property DirectNearPlaneBias: Single read FNearPlaneBias write FNearPlaneBias;
   end;
 
   TContextOption = (roDoubleBuffer, roStencilBuffer, roRenderToWindow, roTwoSideLighting, roStereo,
@@ -794,12 +798,9 @@ type
     property RenderDPI: Integer read FRenderDPI;
     property OnPrepareGLContext: TNotifyEvent read FOnPrepareGLContext write FOnPrepareGLContext;
     property ViewerBeforeRender: TNotifyEvent read FViewerBeforeRender write FViewerBeforeRender;
-    property DrawState: TDrawState read FDrawState write FDrawState;
-    property DeferredObjList: TPersistentObjectList read FDeferredObjList write FDeferredObjList;
-    property DeferredDistList: TSingleList read FDeferredDistList write FDeferredDistList;
   published
     property FogEnvironment: TOSWFogEnvironment read FFogEnvironment write SetFogEnvironment stored IsStoredFogEnvironment;
-    property BackgroundColor: TColor read FBackgroundColor write SetBackgroundColor;
+    property BackgroundColor: TColor read FBackgroundColor write SetBackgroundColor default TColor($FF00000F);
     property AmbientColor: TOSWColor read FAmbientColor write SetAmbientColor;
     property ContextOptions: TContextOptions read FContextOptions write SetContextOptions default [roDoubleBuffer, roRenderToWindow];
     property AccumBufferBits: Integer read FAccumBufferBits write SetAccumBufferBits default 0;
@@ -824,6 +825,10 @@ type
     property WrapUpRendering: TDirectRenderEvent read FWrapUpRendering write FWrapUpRendering stored False;
     property PostRender: TNotifyEvent read FPostRender write FPostRender stored False;
     property AfterRender: TNotifyEvent read FAfterRender write FAfterRender stored False;
+  published
+    property DrawState: TDrawState read FDrawState write FDrawState default dsRendering;
+    property DeferredObjList: TPersistentObjectList read FDeferredObjList write FDeferredObjList;
+    property DeferredDistList: TSingleList read FDeferredDistList write FDeferredDistList;
   end;
 
   TOSWNonVisualViewer = class(TComponent)

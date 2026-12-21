@@ -29,6 +29,11 @@ type
     constructor Create(ACollection: TCollection); override;          { 0x7292B4 }
     destructor Destroy; override;                                    { 0x729300 }
     procedure Sub_00729328(Node: TOSWParserStruct);                  { load }
+  published
+    property Green: Integer read FGreen write FGreen;
+    property VariationName: AnsiString read FVariationName write FVariationName;
+    property VariationItem: TXBlockVariationItem read FBlockVariation write FBlockVariation;
+    property Frequency: Single read FFrequency write FFrequency;
   end;
 
   TXVariationsCollection = class(TCollection)

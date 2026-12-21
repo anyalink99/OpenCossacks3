@@ -56,9 +56,30 @@ type
     procedure Sub_0059B2B4(Node: TOSWParserStruct);                             { load the setup }
     procedure SetMaterialName(const Value: AnsiString);                         { 0x59B504 }
     procedure SetMaterialLibrary(Value: TXMaterialLibraryInterface);           { 0x59B554 }
-    property Procedural: Boolean read FProcedural write SetProcedural;
-    property MaterialName: AnsiString read FMaterialName write SetMaterialName;
+  published
     property MaterialLibrary: TXMaterialLibraryInterface read FMaterialLibrary write SetMaterialLibrary;
+    property MaterialName: AnsiString read FMaterialName write SetMaterialName;
+    property Procedural: Boolean read FProcedural write SetProcedural;
+  published
+    property OnGetLineNode: TXGetLineNodeEvent read FOnGetHeight write FOnGetHeight;
+    property LineStyle: TOSWLineBase read FOutline;
+    property StartPosition: TOSWCoordinates read FStartPoint;
+    property EndPosition: TOSWCoordinates read FEndPoint;
+    property DirectionStart: TOSWCoordinates read FField0757;
+    property DirectionEnd: TOSWCoordinates read FField0763;
+    property Intersected: Boolean read FField0291 write FField0291;
+    property ZOffset: Single read FField0239 write FField0239;
+    property Angle: Single read GetAngle;
+    property ArrowWidth: Single read FArrowWidth write FArrowWidth;
+    property ArrowHeight: Single read FArrowHeight write FArrowHeight;
+    property ArrowThickBase: Single read FArrowThickBase write FArrowThickBase;
+    property ArrowThickMiddle: Single read FArrowThickMiddle write FArrowThickMiddle;
+    property ArrowThickTop: Single read FArrowThickTop write FArrowThickTop;
+    property ArrowOffsetBase: Single read FArrowOffsetBase write FArrowOffsetBase;
+    property ArrowOffsetTop: Single read FArrowOffsetTop write FArrowOffsetTop;
+    property ArrowMaterialWidth: Single read FArrowMaterialWidth write FArrowMaterialWidth;
+    property BlendMode: Boolean read FField0569 write FField0569;
+    property Blend: Single read FOpacity write FOpacity;
   end;
 
 implementation

@@ -804,6 +804,7 @@ type
     function Sub_00622824: Integer;
     function Sub_004CC5FC(AStruct: TOSWParserStruct): Boolean; override;
     function Sub_004CC670(AStruct: TOSWParserStruct): Boolean; override;
+  published
     property TLFObject: TXGameObject read FTLFObject write FTLFObject;
   end;
 
@@ -838,6 +839,7 @@ type
     function Sub_006256EC: Integer;
     function Sub_004CC5FC(AStruct: TOSWParserStruct): Boolean; override;
     function Sub_004CC670(AStruct: TOSWParserStruct): Boolean; override;
+  published
     property TLFObject: TXGameObject read FTLFObject write FTLFObject;
   end;
 

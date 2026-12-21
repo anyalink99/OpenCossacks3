@@ -94,14 +94,6 @@ type
     function Sub_00811F68(X, Y, Z, Offset: Single): Single;               { water-aware height }
     function Sub_008120E8(X, Y, Z, Offset: Single): Single;
 
-    property HeightField: TXHeightField read FCC;
-    property Width: Integer read FD4 write SetWidth;
-    property Height: Integer read FD8 write SetHeight;
-    property TerrainSet: TXTerrainSet read FD0 write SetTerrainSet;
-    property TerrainData: TXTerrainData read FC8;
-    property ParentSceneObject: TOSWBaseSceneObject read FDC write FDC;
-    property WaterManager: TObject read FE0 write FE0;
-    property RayCastPrecision: Single read FEC write FEC;
     property Borders: TXTerrainBorders read FE8 write FE8;
     { aliases used by the ported dependants }
     property FFieldC8: TXTerrainData read FC8;
@@ -113,6 +105,15 @@ type
     property FTerrainData: TXTerrainData read FC8;
     property FWidth: Integer read FD4;
     property FHeight: Integer read FD8;
+  published
+    property HeightField: TXHeightField read FCC;
+    property Width: Integer read FD4 write SetWidth;
+    property Height: Integer read FD8 write SetHeight;
+    property TerrainSet: TXTerrainSet read FD0 write SetTerrainSet;
+    property TerrainData: TXTerrainData read FC8;
+    property ParentSceneObject: TOSWBaseSceneObject read FDC write FDC;
+    property WaterManager: TObject read FE0 write FE0;
+    property RayCastPrecision: Single read FEC write FEC;
   end;
 
 implementation

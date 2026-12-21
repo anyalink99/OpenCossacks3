@@ -46,7 +46,7 @@ type
     property EdgeColor: TOSWColor read FEdgeColor write SetEdgeColor;
     property VisibleAtRunTime: Boolean read FVisibleAtRunTime write SetVisibleAtRunTime default False;
     property Amalgamate: Boolean read FAmalgamate write SetAmalgamate default False;
-    property CamInvarianceMode;
+    property CamInvarianceMode default cimNone;
     property OnVisibilityDetermination: TOSWVisibilityDeterminationEvent read FOnVisibilityDetermination
       write FOnVisibilityDetermination;
   end;

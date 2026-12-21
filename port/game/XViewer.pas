@@ -123,25 +123,21 @@ type
     procedure Sub_0057D3B0(P: TOSWBaseSceneObject);             { render }
     procedure Sub_0057D3E4(A, B: Integer);                      { set size }
     property FField30: TOSWFullScreenViewer read FFullScreen;
-    property FullScreenViewer: TOSWFullScreenViewer read FFullScreen;
     property SceneViewer: TOSWSceneViewer read FSceneViewer;
+  published
+    property FullScreenViewer: TOSWFullScreenViewer read FFullScreen;
     property MemoryViewer: TOSWMemoryViewer read FMemoryViewer;
     property ViewerMode: TXViewerMode read GetViewerModeE write SetViewerModeE;
     property Buffer: TOSWSceneBuffer read GetBuffer;
     property Camera: TOSWCamera read GetCamera write SetCamera;
     property RefreshRate: Integer read GetRefreshRate write SetRefreshRate;
-    property Cursor: TCursor read GetCursor write SetCursor;
-    property StayOnTop: Boolean read GetStayOnTop write SetStayOnTop;
-    property Width: Integer read GetWidth write SetWidth;
-    property Height: Integer read GetHeight write SetHeight;
-    property Left: Integer read GetLeft write SetLeft;
-    property Top: Integer read GetTop write SetTop;
-    property Align: TAlign read GetAlign write SetAlign;
+    property Cursor: TCursor read GetCursor write SetCursor default 0;
+    property StayOnTop: Boolean read GetStayOnTop write SetStayOnTop default False;
     property OnClose: TCloseEvent read GetOnClose write SetOnClose;
-    property OnCloseQuery: TCloseQueryEvent read GetOnCloseQuery write SetOnCloseQuery;
     property OnKeyUp: TKeyEvent read GetOnKeyUp write SetOnKeyUp;
     property OnKeyDown: TKeyEvent read GetOnKeyDown write SetOnKeyDown;
     property OnKeyPress: TKeyPressEvent read GetOnKeyPress write SetOnKeyPress;
+    property OnCloseQuery: TCloseQueryEvent read GetOnCloseQuery write SetOnCloseQuery;
     property OnClick: TNotifyEvent read GetOnClick write SetOnClick;
     property OnDblClick: TNotifyEvent read GetOnDblClick write SetOnDblClick;
     property OnMouseDown: TMouseEvent read GetOnMouseDown write SetOnMouseDown;
@@ -150,6 +146,18 @@ type
     property OnMouseWheel: TMouseWheelEvent read GetOnMouseWheel write SetOnMouseWheel;
     property OnMouseLeave: TNotifyEvent read GetOnMouseLeave write SetOnMouseLeave;
     property OnMouseEnter: TNotifyEvent read GetOnMouseEnter write SetOnMouseEnter;
+    property Width: Integer read GetWidth write SetWidth default 256;
+    property Height: Integer read GetHeight write SetHeight default 256;
+    property Left: Integer read GetLeft write SetLeft;
+    property Top: Integer read GetTop write SetTop;
+    property Align: TAlign read GetAlign write SetAlign;
+  published
+    property Form: TForm read GetForm write SetForm;
+    property Handle: HWND read GetHandle write SetHandle;
+    property WindowViewer: TOSWSceneViewer read FSceneViewer;
+    property BeforeRender: TNotifyEvent read GetBeforeRender write SetBeforeRender;
+    property PostRender: TNotifyEvent read GetPostRender write SetPostRender;
+    property AfterRender: TNotifyEvent read GetAfterRender write SetAfterRender;
   end;
 
 implementation

@@ -44,24 +44,25 @@ type
     procedure SetPointLightImage(const Val: Boolean);                                       { 0x50C250 }
     function Sub_0050C7BC(Node: TOSWParserStruct): Boolean;                                 { load from a struct }
     function Sub_0050CF2C(Node: TOSWParserStruct): Boolean;                                 { save to a struct }
-    property ParticleSize;
-    property ColorInner;
-    property ColorOuter;
-    property LifeColors;
-    property SpritesPerTexture;
-    property ColorMode;
     { PORT: the native fields +A0 (MixLSDiff0) and +A4 (MixLSDiff0Factor) under the names XDScriptBehaviour uses }
     property FA0: Boolean read GetFA0 write SetFA0;
     property FA4: Single read GetFA4 write SetFA4;
   published
-    property TexMapSize: Integer read FTexMapSize write SetTexMapSize;
-    property NoiseSeed: Integer read FNoiseSeed write SetNoiseSeed;
-    property NoiseScale: Integer read FNoiseScale write SetNoiseScale;
-    property NoiseAmplitude: Integer read FNoiseAmplitude write SetNoiseAmplitude;
+    property TexMapSize: Integer read FTexMapSize write SetTexMapSize default 6;
+    property NoiseSeed: Integer read FNoiseSeed write SetNoiseSeed default 0;
+    property NoiseScale: Integer read FNoiseScale write SetNoiseScale default 100;
+    property NoiseAmplitude: Integer read FNoiseAmplitude write SetNoiseAmplitude default 50;
     property Smoothness: Single read FSmoothness write SetSmoothness;
     property Brightness: Single read FBrightness write SetBrightness;
     property Gamma: Single read FGamma write SetGamma;
-    property PointLightImage: Boolean read FPointLightImage write SetPointLightImage;
+    property PointLightImage: Boolean read FPointLightImage write SetPointLightImage default False;
+  published
+    property ColorMode default scmInner;
+    property SpritesPerTexture default sptFour;
+    property ParticleSize;
+    property ColorInner;
+    property ColorOuter;
+    property LifeColors;
   end;
 
 implementation

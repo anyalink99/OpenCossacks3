@@ -61,6 +61,8 @@ type
     function Sub_0072F904(const AName: AnsiString): TXTerrainLocalParamsItem; { by name }
     procedure Sub_0072F958(const FileName: AnsiString);                 { LoadFromFile }
     procedure Sub_0072F9B8(Stream: TStream);                            { LoadFromStream }
+  published
+    property Owner: TObject read FOwnerObject write FOwnerObject;
   end;
 
   TXTileCover = record

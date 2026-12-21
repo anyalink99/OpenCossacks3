@@ -73,6 +73,7 @@ type
     function Sub_0054449C(const Name: AnsiString): Integer;          { index by name (SameText) }
     function Sub_005444E0(Index: Integer): TXTileBlock;              { block (NULL block out of range) }
     function Sub_005444F8(const Name: AnsiString): TXTileBlock;      { block by name (NULL block) }
+  published
     property NULLTileBlock: TXTileBlock read FNULLTileBlock;
     property MaterialLibContainer: TXMaterialLibraryContainer read FMaterialLibContainer;
     property TileBlocksLibMatFileName: String read FTileBlocksLibMatFileName write FTileBlocksLibMatFileName;

@@ -320,6 +320,7 @@ type
     function GetBitmap32(target: Cardinal): TOSWBitmap32; override;             { 0x4EB0B0 }
     procedure ReleaseBitmap32; override;                                        { 0x4EB050 }
     function GetNativeImage(target: Cardinal): TObject; override;               { 0x4EB070 }
+  published
     property DDSFileName: String read FDDSFileName write SetDDSFileName;
     property IgnoreDDSDetailLevel: Boolean read FIgnoreDDSDetailLevel write FIgnoreDDSDetailLevel;
   end;
@@ -809,8 +810,6 @@ type
     procedure Apply(var rci: TRenderContextInfo);
     function UnApply(var rci: TRenderContextInfo): Boolean;
     procedure NotifyTexMapChange(Sender: TObject);
-    property RegUserEnabled: Boolean read FRegUserEnabled write FRegUserEnabled;
-    property NotifyTexEnabled: Boolean read FNotifyTexEnabled write FNotifyTexEnabled;
   published
     property BackProperties: TOSWFaceProperties read dep_004EF108 write dep_004EF0F0 stored dep_004EF42C;
     property FrontProperties: TOSWFaceProperties read FFrontProperties write dep_004EF128 stored dep_004EF42C;
@@ -825,6 +824,9 @@ type
     property LibMaterialName: String read FLibMaterialName write dep_004EF2C0;
     property LibMaterial: TOSWLibMaterial read FLibMaterial write dep_004EF32C;
     property TextureEx: TOSWTextureEx read dep_004EF398 write dep_004EF3B8 stored dep_004EF3DC;
+  published
+    property RegUserEnabled: Boolean read FRegUserEnabled write FRegUserEnabled;
+    property NotifyTexEnabled: Boolean read FNotifyTexEnabled write FNotifyTexEnabled;
   end;
 
   { ------------------------------------------------------------------ library material }

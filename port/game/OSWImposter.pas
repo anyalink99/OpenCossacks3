@@ -266,7 +266,7 @@ type
     property SamplesPerAxis: TImposterTextureSize read FSamplesPerAxis;
   published
     property Coronas: TOSWStaticImposterBuilderCoronas read FCoronas write SetCoronas;
-    property SampleSize: Integer read FSampleSize write SetSampleSize default 16;
+    property SampleSize: Integer read FSampleSize write SetSampleSize default 32;
     property SamplingRatioBias: Single read FSamplingRatioBias write SetSamplingRatioBias
       stored IsStoredSamplingRatioBias;
     property SamplesAlphaScale: Single read FSamplesAlphaScale write SetSamplesAlphaScale

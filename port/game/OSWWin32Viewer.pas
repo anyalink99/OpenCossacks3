@@ -69,20 +69,42 @@ type
     procedure SetFieldOfView(const Value: Single);                                   { 0x57A394 }
     procedure Sub_0057A3E8;                                                          { BeginUpdate }
     procedure Sub_0057A3F0;                                                          { EndUpdate }
+    property VSync: Byte read FVSync write FVSync;
+  published
+    property Camera: TOSWCamera read GetCamera write SetCamera;
+    property BeforeRender: TNotifyEvent read GetBeforeRender write SetBeforeRender;
+    property PostRender: TNotifyEvent read GetPostRender write SetPostRender;
+    property AfterRender: TNotifyEvent read GetAfterRender write SetAfterRender;
+    property Buffer: TOSWSceneBuffer read FBuffer write SetBuffer;
+    property FieldOfView: Single read GetFieldOfView write SetFieldOfView;
+    property OnMouseLeave: TNotifyEvent read FOnMouseLeave write FOnMouseLeave;
+    property OnMouseEnter: TNotifyEvent read FOnMouseEnter write FOnMouseEnter;
     property OnClick;
     property OnDblClick;
     property OnMouseDown;
     property OnMouseMove;
     property OnMouseUp;
-    property Buffer: TOSWSceneBuffer read FBuffer write SetBuffer;
-    property Camera: TOSWCamera read GetCamera write SetCamera;
-    property VSync: Byte read FVSync write FVSync;
-    property FieldOfView: Single read GetFieldOfView write SetFieldOfView;
-    property BeforeRender: TNotifyEvent read GetBeforeRender write SetBeforeRender;
-    property PostRender: TNotifyEvent read GetPostRender write SetPostRender;
-    property AfterRender: TNotifyEvent read GetAfterRender write SetAfterRender;
-    property OnMouseEnter: TNotifyEvent read FOnMouseEnter write FOnMouseEnter;
-    property OnMouseLeave: TNotifyEvent read FOnMouseLeave write FOnMouseLeave;
+    property Align;
+    property Anchors;
+    property DragCursor;
+    property DragMode;
+    property Enabled;
+    property PopupMenu;
+    property Visible;
+    property OnDragDrop;
+    property OnDragOver;
+    property OnStartDrag;
+    property OnEndDrag;
+    property OnMouseWheel;
+    property OnMouseWheelDown;
+    property OnMouseWheelUp;
+    property OnKeyDown;
+    property OnKeyUp;
+    property OnContextPopup;
+    property TabStop;
+    property TabOrder;
+    property OnEnter;
+    property OnExit;
   end;
 
 { PORT: whether an activation event of the application (Activate True) or a deactivation event (False) no longer

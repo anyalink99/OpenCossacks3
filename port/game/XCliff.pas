@@ -167,6 +167,11 @@ type
     function Sub_004C99EC: Boolean; override;                        { 0x85199C Blended: False }
     function Sub_004CA690: TVector; override;                        { 0x8519A0 (0.5, 0.5, 0.5, 0) }
     procedure Sub_004CBF58(var rci: TRenderContextInfo; ARenderSelf, ARenderChildren: Boolean); override; { 0x8513E8 }
+  published
+    property Terrain: TObject read FTerrain write FTerrain;
+    property WaterManager: TObject read GetWaterManager;
+    property RayCastIntersected: Boolean read FFlagA4 write FFlagA4;
+    property WaterOffset: Single read GetWaterOffset;
   end;
 
 const

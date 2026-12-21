@@ -200,19 +200,22 @@ type
     function Sub_007ED80C: Single;                                             { GetFrameRate }
     procedure Sub_007ED83C;                                                    { create the uniforms }
     procedure Sub_007ED858;                                                    { free the uniforms }
-    property Frames: TSpriteAnimFrameList read FFrames;
-    property Margins: TSpriteAnimMargins read FMargins;
+  published
     property CurrentFrame: Integer read FCurrentFrame write Sub_007ED6C8;
     property StartFrame: Integer read FStartFrame write FStartFrame;
     property EndFrame: Integer read FEndFrame write FEndFrame;
     property FrameWidth: Integer read FFrameWidth write Sub_007ED6E4;
     property FrameHeight: Integer read FFrameHeight write Sub_007ED6F4;
-    property Interval: Integer read FInterval write Sub_007ED7B0;
-    property Dimensions: TSpriteFrameDimensions read FDimensions write Sub_007ED704;
     property LibMaterialName: AnsiString read FLibMaterialName write Sub_007ED714;
+    property Frames: TSpriteAnimFrameList read FFrames;
+    property Dimensions: TSpriteFrameDimensions read FDimensions write Sub_007ED704;
+    property Interval: Integer read FInterval write Sub_007ED7B0;
+    property Margins: TSpriteAnimMargins read FMargins;
     property ImageWidth: Integer read FImageWidth write FImageWidth;
     property ImageHeight: Integer read FImageHeight write FImageHeight;
     property Uniforms: TObject read FUniforms;
+  published
+    property FrameRate: Single read Sub_007ED80C write Sub_007ED7C0;
   end;
 
   TSpriteAnimationList = class(TOSWCollection)
@@ -324,7 +327,6 @@ type
     procedure Sub_007EF644;                                                    { NextFrame }
     function Sub_007EFA0C: TVectorList;                                        { AxisAlignedToCamAng list (created) }
     procedure Sub_007EFA3C;                                                    { free that list }
-    property Animations: TSpriteAnimationList read FAnimations;
     property AnimationsAccess: TSpriteAnimationList read FAnimations;
   published
     property Animation: TSpriteAnimation read dep_007EF9DC;
@@ -381,6 +383,8 @@ type
     property Enabled: Boolean read FEnabled write FEnabled;
     property AnimationLibMaterial: TOSWLibMaterial read dep_007EF970;
     property AnimationIndMaterial: Integer read dep_007EF9A4;
+  published
+    property Animations: TSpriteAnimationList read FAnimations;
   end;
 
   { the animated sprite effect of a scene object }

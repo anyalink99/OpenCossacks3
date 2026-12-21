@@ -101,7 +101,6 @@ type
     property FField34: Integer read GetFField34;
     property FField38: Integer read GetFField38;
     property FField0E4: Integer read FRefreshRate;
-    property SwitchedResolution: Boolean read FField66;
   published
     property ManualRendering: Boolean read FManualRendering write SetManualRendering;
     property ScreenDepth: TScreenDepth read FScreenDepth write SetScreenDepth default sd32bits;
@@ -127,6 +126,8 @@ type
     property Form: TForm read FForm write SetForm;
     property ScreenMode: Integer read FScreenMode;
     property NoRender: Boolean read FNoRender write FNoRender;
+  published
+    property SwitchedResolution: Boolean read FField66;
   end;
 
 procedure Sub_0057B1C4(V: TOSWFullScreenViewer; AMode: Integer);

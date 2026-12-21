@@ -20,6 +20,9 @@ type
     constructor Create(ACollection: TCollection); override;      { 0x005DD140 }
     destructor Destroy; override;                                 { 0x005DD184 }
     procedure Assign(Source: TPersistent); override;              { 0x005DD1AC }
+  published
+    property TileBlock: AnsiString read FTileBlock write FTileBlock;
+    property Tag: Integer read FTag write FTag;
   end;
 
   { native class 0x5DCE18 }
@@ -31,6 +34,10 @@ type
     constructor Create(ACollection: TCollection); override;      { 0x005DD1DC }
     destructor Destroy; override;                                 { 0x005DD220 }
     procedure Assign(Source: TPersistent); override;              { 0x005DD248 }
+  published
+    property StartAngle: Single read FStartAngle write FStartAngle;
+    property EndAngle: Single read FEndAngle write FEndAngle;
+    property Tag: Integer read FTag write FTag;
   end;
 
   TXTileCollisionTagCollection = class(TCollection)
@@ -42,6 +49,8 @@ type
     function Sub_005DD2F0(const Name: AnsiString): Integer;       { tag of a tile block name (0 if none) }
     procedure Sub_005DD380(const FileName: AnsiString);           { load from file }
     procedure Sub_005DD3EC(Stream: TStream);                      { load from stream }
+  published
+    property FileName: AnsiString read FFileName write FFileName;
   end;
 
   TXAngleCollisionTagCollection = class(TCollection)
@@ -58,6 +67,8 @@ type
     procedure Sub_005DD668(Stream: TStream);                      { load from stream }
     procedure Sub_005DD730(const FileName: AnsiString);           { save to file }
     procedure Sub_005DD780(Stream: TStream);                      { save to stream }
+  published
+    property FileName: AnsiString read FFileName write FFileName;
   end;
 
 implementation

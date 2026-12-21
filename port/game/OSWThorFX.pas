@@ -141,8 +141,8 @@ type
     property Core: Boolean read FCore write FCore;
     property Glow: Boolean read FGlow write FGlow;
     property Wildness: Single read FWildness write FWildness;
-    property ZWrite: Boolean read FZWrite write FZWrite;
-    property ZTest: Boolean read FZTest write FZTest;
+    property ZWrite: Boolean read FZWrite write FZWrite default False;
+    property ZTest: Boolean read FZTest write FZTest default True;
     property OnCalcPoint: TCalcPointEvent read FOnCalcPoint write FOnCalcPoint;
     property OnCalcPointState: String read FOnCalcPointState write FOnCalcPointState;
     property CoreBlendingMode: TBlendingMode read FCoreBlendingMode write FCoreBlendingMode;

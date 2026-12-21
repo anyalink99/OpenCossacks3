@@ -42,8 +42,22 @@ type
     procedure SetCategorieName(const Value: AnsiString);
     function GetLODActorLibrary: TXLODActorLibrary;
     function GetRace: TCollectionItem;
-    property PropertiesFileName: AnsiString read FPropertiesFileName write FPropertiesFileName;
+  published
     property Properties: TXProperties read FProperties write SetProperties;
+    property PropertiesFileName: AnsiString read FPropertiesFileName write FPropertiesFileName;
+  published
+    property LODActorLibItem: TXLODActorLibItem read GetLODActorLibItem;
+    property LODActorRequest: TXLODActor read GetLODActorRequest;
+    property LODActor: TXLODActor read GetLODActor;
+    property LODActorName: AnsiString read GetLODActorName;
+    property LODActorFileName: AnsiString read GetLODActorFileName;
+    property LODActorLoaded: Boolean read GetLODActorLoaded write SetLODActorLoaded;
+    property Priority: Integer read GetPriority write SetPriority;
+    property BaseName: AnsiString read GetBaseName write SetBaseName;
+    property RaceName: AnsiString read GetRaceName write SetRaceName;
+    property CategorieName: AnsiString read GetCategorieName write SetCategorieName;
+    property LODActorLibrary: TXLODActorLibrary read GetLODActorLibrary;
+    property Race: TCollectionItem read GetRace;
   end;
 
   TXObjectCollection = class(TCollection)
@@ -70,8 +84,12 @@ type
     procedure Sub_00574114;                                       { unload all LOD actors }
     procedure Sub_00574144;                                       { collision mesh pass }
     procedure Sub_005741A8;                                       { rebuild the name index }
+  published
     property Race: TCollectionItem read FRace write SetRace;
     property FileName: AnsiString read FFileName;
+  published
+    property LODActorLibrary: TXLODActorLibrary read GetLODActorLibrary write SetLODActorLibrary;
+    property RaceName: AnsiString read GetRaceName;
   end;
 
 implementation

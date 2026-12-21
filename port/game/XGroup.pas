@@ -619,11 +619,12 @@ type
     procedure ExecuteTick(const DT: Double);
     procedure Load(Stream: TStream; ALegacy: Byte);
     procedure Save(Stream: TStream; ALegacy: Byte);
+    property Items[Index: Integer]: TXGroup read GroupAt; default;
+  published
     property Player: TObject read FPlayer;
     property StateMachine: TXStateMachine read GetStateMachine;
     property Interval: Integer read GetInterval;
     property DateTimeManager: TXDateTimeManager read GetDateTimeManager;
-    property Items[Index: Integer]: TXGroup read GroupAt; default;
   end;
 
 const

@@ -124,8 +124,12 @@ type
     procedure Sub_0057E910(const FileName: AnsiString);          { load from a file }
     procedure Sub_0057E970(Stream: TStream);                     { load from a stream }
     property Material: TXMaterialLibraryInterface read FMaterialLibrary;
-    property FileName: String read FFileName;
     property OnApplyStyle: TNotifyEvent read FOnApplyStyle write FOnApplyStyle;
+  published
+    property FileName: String read FFileName;
+  published
+    property MaterialLibraryInterface: TXMaterialLibraryInterface read FMaterialLibrary;
+    property OnSetupElement: TNotifyEvent read FOnApplyStyle write FOnApplyStyle;
   end;
 
 const

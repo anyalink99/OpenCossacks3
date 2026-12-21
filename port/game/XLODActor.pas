@@ -228,9 +228,6 @@ type
     procedure Sub_005674DC;                                                     { forget the current item }
     property Actors: TPersistentObjectList read FActors;
     property CurrentItem: TXLODActorItem read GetCurrentLODActorItem;
-    property ShaderLODList: TXShaderLODList read FShaderLODList;
-    property DynamicUniforms: TObject read FDynamicUniforms;
-    property LibItemOwner: TObject read FLibItem write FLibItem;
   published
     property ActorIndex: Integer read FActorIndex write SetActorIndex;
     property ActorCount: Integer read GetActorCount;
@@ -247,6 +244,25 @@ type
     property MeshPoolMinDist: Single read FMeshPoolMinDist write SetMeshPoolMinDist;
     property MeshPoolMaxDist: Single read FMeshPoolMaxDist write SetMeshPoolMaxDist;
     property MeshChildPoolMaxDist: Single read FMeshChildPoolMaxDist write SetMeshChildPoolMaxDist;
+  published
+    property ShaderLODList: TXShaderLODList read FShaderLODList;
+    property DynamicUniforms: TObject read FDynamicUniforms;
+    property LibItemOwner: TObject read FLibItem write FLibItem;
+  published
+    property DirectLODIndex: Integer read FLODIndex write FLODIndex;
+    property DirectActorIndex: Integer read FActorIndex write FActorIndex;
+    property SqrDistanceToCamera: Single read FDistance2 write FDistance2;
+    property DistanceMax2: Single read FDistanceMax2;
+    property CurrentLODActorItem: TXLODActorItem read GetCurrentLODActorItem;
+    property CurrentLODActorCollection: TXLODActorCollection read GetCurrentLODActorCollection;
+    property FileNameTransformationFrameList: AnsiString read FFileNameTransformationFrameList write FFileNameTransformationFrameList;
+    property MeshPoolMinDist2: Single read FMeshPoolMinDist2;
+    property MeshPoolMaxDist2: Single read FMeshPoolMaxDist2;
+    property MeshPoolMinDistIM2: Single read FMeshPoolMinDistIM2;
+    property MeshPoolMaxDistIM2: Single read FMeshPoolMaxDistIM2;
+    property MeshChildPoolMaxDist2: Single read FMeshChildPoolMaxDist2;
+    property AAGroup: Integer read FLODLevel write FLODLevel;
+    property AAGroups: TPersistentObjectList read FLODLinks;
   end;
 
 var

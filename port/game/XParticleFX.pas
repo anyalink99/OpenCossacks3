@@ -188,12 +188,12 @@ type
     procedure Assign(Source: TPersistent); override;                  { 0x76147C }
     function Sub_00761510(Node: TOSWParserStruct): Boolean;           { load from a struct (always False) }
     function Sub_00761960(Obj: TOSWBaseSceneObject; const Key: AnsiString): TObject; { create the effect }
-    property PFXItem: TXPFXItem read Sub_00761174 write Sub_00761184;
   published
     property LibSourceID: Integer read FLibSourceID write FLibSourceID;
     property LibSourceName: AnsiString read FLibSourceName write Sub_007611EC;
     property LibManagerName: AnsiString read FLibManagerName write FLibManagerName;
     property LibManagerIndex: Integer read Sub_007611A8 write Sub_007611BC;
+  public
     property Source: TOSWSourcePFXEffect read FSource write Sub_007610FC;
     property Fire: TOSWBFireFX read FFire write Sub_0076110C;
     property Tracer: TXTracerFX read FTracer write Sub_00761110;
@@ -203,6 +203,18 @@ type
     property Atmosphere: TOSWBAtmosphereFX read FAtmosphere write Sub_00761144;
     property Sprite: TOSWBSpriteFX read FSprite write Sub_00761154;
     property AnimatedSprite: TOSWBAnimatedSpriteFX read FAnimatedSprite write Sub_00761164;
+  published
+    property PFXItem: TXPFXItem read Sub_00761174 write Sub_00761184;
+  published
+    property SourceData: TOSWSourcePFXEffect read FSource;
+    property FireData: TOSWBFireFX read FFire;
+    property TracerData: TXTracerFX read FTracer;
+    property ThorData: TOSWBThorFX read FThor;
+    property FountainData: TOSWBFountainFX read FFountain;
+    property TrailData: TOSWBTrailFX read FTrail;
+    property AtmosphereData: TOSWBAtmosphereFX read FAtmosphere;
+    property SpriteData: TOSWBSpriteFX read FSprite;
+    property AnimatedSpriteData: TOSWBAnimatedSpriteFX read FAnimatedSprite;
   end;
 
   { the effect source library (VMT 0x75F2E0) }
@@ -218,6 +230,8 @@ type
     function Sub_00761BF8(Obj: TOSWBaseSceneObject; const AName, Key: AnsiString): TObject; { create by source }
     procedure Sub_00761C34(const FileName: AnsiString);              { load a file }
     procedure Sub_00761C94(Stream: TStream);                          { load a stream }
+  published
+    property PFXCollection: TXPFXCollection read FPFXCollection write FPFXCollection;
   end;
 
 var

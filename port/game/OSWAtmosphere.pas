@@ -76,13 +76,13 @@ type
     procedure Sub_007FFA68(States: TOSWStateCache);                                   { blending setup }
     property Sun: TOSWBaseSceneObject read FSun write SetSun;
     property Own: TOSWBaseSceneObject read FOwn write SetOwn;
-    property Slices: Integer read FSlices write SetSlices;
+    property Slices: Integer read FSlices write SetSlices default 60;
     property Opacity: Single read FOpacity write FOpacity;
     property AtmosphereRadius: Single read FAtmosphereRadius write SetAtmosphereRadius;
     property PlanetRadius: Single read FPlanetRadius write SetPlanetRadius;
     property LowAtmColor: TOSWColor read FLowAtmColor write SetLowAtmColor;
     property HighAtmColor: TOSWColor read FHighAtmColor write SetHighAtmColor;
-    property BlendingMode: TOSWAtmosphereBlendingMode read FBlendingMode write FBlendingMode;
+    property BlendingMode: TOSWAtmosphereBlendingMode read FBlendingMode write FBlendingMode default abmOneMinusSrcAlpha;
   end;
 
   { VMT 0x7FE71C }

@@ -41,6 +41,10 @@ type
     procedure SetBaseDirectory(const Dir: AnsiString; Recurse: Boolean); { 0x4C3C90 }
     procedure Sub_004C3C90(const Dir: AnsiString; Recurse: Boolean);
     procedure Sub_004C3CF8(const Path: AnsiString; List: TStrings);   { list files of paks, dlcs, mods }
+  published
+    property DlcLibrary: TOSWModLibrary read FDlcs;
+    property ModLibrary: TOSWModLibrary read FMods;
+    property PakCollect: TOSWPakCollection read FPaks;
   end;
 
   TDataFile = class;

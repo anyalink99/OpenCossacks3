@@ -208,6 +208,8 @@ type
     property CurrentMaxDistance: Single read FCurrentMaxDistance write FCurrentMaxDistance;
     property CurrentAutoDestroy: Boolean read FCurrentAutoDestroy write FCurrentAutoDestroy;
     property CurrentSelectionViewer: TXGroupSelectionViewer read FCurrentSelectionViewer write FCurrentSelectionViewer;
+  published
+    property Visible;
   end;
 
 implementation

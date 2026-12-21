@@ -107,16 +107,17 @@ type
     function Sub_006057E8: Integer;                                     { node count }
     procedure SetStartTime(const Value: Double);                        { 0x6057F4 }
     function Sub_0060588C: TOSWPathNode;                                { add a node }
-    property ShowPath: Boolean read FShowPath write SetShowPath;
-    property PathSplineMode: TLineSplineMode read FPathSplineMode write SetPathSplineMode;
-    property Nodes: TOSWPathNodes read FNodes;
-    property StartTime: Double read FStartTime write SetStartTime;
-    property EstimateTime: Double read FEstimateTime;
     property CurrentNode: TOSWPathNode read FCurrentNode;
     property InTravel: Boolean read FInTravel;
-    property Looped: Boolean read FLooped write FLooped;
-    property Name: AnsiString read FName write FName;
     property CurrentNodeIndex: Integer read FCurrentNodeIndex write Sub_0060500C;
+  published
+    property Name: AnsiString read FName write FName;
+    property PathSplineMode: TLineSplineMode read FPathSplineMode write SetPathSplineMode;
+    property StartTime: Double read FStartTime write SetStartTime;
+    property EstimateTime: Double read FEstimateTime;
+    property Looped: Boolean read FLooped write FLooped;
+    property Nodes: TOSWPathNodes read FNodes;
+    property ShowPath: Boolean read FShowPath write SetShowPath;
   end;
 
   TOSWMovementPaths = class(TCollection)
@@ -167,12 +168,15 @@ type
     procedure Sub_00605E48(const ATime: Double);                        { start the active path }
     procedure Sub_00605E80;                                             { start the active path now }
     procedure Sub_00605EB0;                                             { stop the active path }
-    property Paths: TOSWMovementPaths read FPaths;
-    property AutoStartNextPath: Boolean read FAutoStartNextPath write FAutoStartNextPath;
-    property ActivePathIndex: Integer read FActivePathIndex write SetActivePathIndex;
     property OnAllPathTravelledOver: TNotifyEvent read FOnAllPathTravelledOver write FOnAllPathTravelledOver;
     property OnPathTravelStart: TPathTravelStartEvent read FOnPathTravelStart write FOnPathTravelStart;
     property OnPathTravelStop: TPathTravelStopEvent read FOnPathTravelStop write FOnPathTravelStop;
+  published
+    property Paths: TOSWMovementPaths read FPaths;
+    property AutoStartNextPath: Boolean read FAutoStartNextPath write FAutoStartNextPath;
+    property ActivePathIndex: Integer read FActivePathIndex write SetActivePathIndex;
+  published
+    property ActivePath: TOSWMovementPath read Sub_00605D08 write Sub_00605D20;
   end;
 
 implementation
