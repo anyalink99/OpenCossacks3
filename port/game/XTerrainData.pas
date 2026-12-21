@@ -269,6 +269,8 @@ function Sub_0082E1AC(const C: TCell; Value: Byte): Integer;
 { PORT: the byte of the height texture that 0x82F5CC writes for the texel (I, J), or -1 when it lies past the end of
   the TW * TH buffer (see there) }
 function PortHeightTexel(I, J, TW, TH: Integer): Integer;
+{ PORT: the bytes the driver reads from the height texture's buffer at its upload (see there) }
+function PortHeightUploadBytes(TW, TH: Integer): Integer;
 
 implementation
 
@@ -1310,6 +1312,18 @@ begin
     Result := -1;
 end;
 
+{ PORT: 0x82F5CC uploads the TW x TH bytes as GL_ALPHA with the default unpack alignment of 4: when TW is not a
+  multiple of 4 the driver takes each row from a multiple of 4 and reads up to 3 * (TH - 1) bytes past the TW * TH
+  bytes of the buffer (the original does the same; the driver reads them, at the upload or later on its own thread,
+  and faults when they lie past the end of the heap's memory). The port allocates the bytes the driver reads; the
+  texture keeps the original's contents. }
+function PortHeightUploadBytes(TW, TH: Integer): Integer;
+begin
+  Result := TW * TH;
+  if (TH > 1) and (((TW + 3) and not 3) * (TH - 1) + TW > Result) then
+    Result := ((TW + 3) and not 3) * (TH - 1) + TW;
+end;
+
 procedure TXTerrainData.Sub_0082F5CC;
 var
   Limit: GLint;
@@ -1347,11 +1361,11 @@ begin
   if FTextureHeight > Limit then
     FTextureHeight := Limit;
   if FTextureData = nil then
-    GetMem(FTextureData, FTextureWidth * FTextureHeight);
+    GetMem(FTextureData, PortHeightUploadBytes(FTextureWidth, FTextureHeight));
   if FTextureWidth * FTextureHeight <> FTextureDataSize then
   begin
     FTextureDataSize := FTextureWidth * FTextureHeight;
-    ReallocMem(FTextureData, FTextureDataSize);
+    ReallocMem(FTextureData, PortHeightUploadBytes(FTextureWidth, FTextureHeight));
     if FTextureHandle.Handle <> 0 then
       FTextureHandle.DestroyHandle;
   end;

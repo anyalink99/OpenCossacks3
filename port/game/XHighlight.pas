@@ -28,6 +28,7 @@ type
     procedure Sub_005D9E14;                      { empty every list }
     procedure Sub_005D9E4C(Obj: TObject; Index: Integer);  { add Obj to the list of material Index }
     procedure Sub_005D9EB0(Obj: TObject; Index: Integer);  { remove Obj from the list of material Index }
+    procedure PortForget(Obj: TObject);
   published
     property Size: Single read FSize write FSize;
     property Scaling: Boolean read FScaling write FScaling;
@@ -66,9 +67,26 @@ begin
 end;
 
 { 0x5D9950 }
+var
+  PortRenders: TList = nil;                     { every TXHighlightRender, for PortForgetEverywhere }
+
+procedure PortForgetEverywhere(Obj: TObject);
+var
+  I: Integer;
+begin
+  if PortRenders <> nil then
+    for I := PortRenders.Count - 1 downto 0 do
+      if PortRenders[I] <> Pointer(Obj) then
+        TXHighlightRender(PortRenders[I]).PortForget(Obj);
+end;
+
 constructor TXHighlightRender.Create(AOwner: TComponent);
 begin
   inherited Create(AOwner);
+  if PortRenders = nil then
+    PortRenders := TList.Create;
+  PortRenders.Add(Self);
+  OSWScene.PortSceneObjectDestroyed := PortForgetEverywhere;
   PByte(@FObjectStyle)^ := $0D;                { typed constant 0x5D99F8 }
   FSize := 1;
   FAxis := XVector;
@@ -83,7 +101,10 @@ end;
 { 0x5D99FC }
 destructor TXHighlightRender.Destroy;
 begin
+  if PortRenders <> nil then
+    PortRenders.Remove(Self);
   FLists.Sub_0089E1B4;
+  FLists := nil;
   inherited Destroy;
 end;
 
@@ -187,6 +208,24 @@ begin
     TPersistentObjectList(FLists.Sub_0089DF30(Index)).Sub_0089DD90(Obj);
     Inc(FRenderCount);
   end;
+end;
+
+{ PORT: the objects are added while they are rendered (0x6D85EC) and drawn at the next render of this object, so
+  an object destroyed in between stays in a list: the original then reads its position from freed memory (its heap
+  kept the old contents); in the port the memory is soon used again, the position pointer is garbage and the access
+  violation came between glBegin and glEnd, which left the OpenGL context broken for good (wglMakeCurrent failed
+  at the end of the frame). Every destroyed scene object is taken out of the lists of every highlight render
+  (OSWScene.PortSceneObjectDestroyed). }
+procedure TXHighlightRender.PortForget(Obj: TObject);
+var
+  I: Integer;
+begin
+  if (Obj = nil) or (FLists = nil) then
+    Exit;
+  for I := 0 to FLists.FCount - 1 do
+    while TPersistentObjectList(FLists.Sub_0089DF30(I)).Sub_0089E038(Obj) >= 0 do
+      if FRenderCount > 0 then
+        Dec(FRenderCount);
 end;
 
 { 0x5D9EB0 }

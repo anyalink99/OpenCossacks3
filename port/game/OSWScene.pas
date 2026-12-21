@@ -985,6 +985,8 @@ var
   { PORT: development check (ini Diagnostics.GLArrayCheck, WinMain): at the end of every frame the client arrays and
     vertex attribute arrays still enabled go to the session log with the state of the memory they point to }
   OC3GLArrayCheck: Boolean = False;
+  { PORT: called by every scene object when it is destroyed (XHighlight: the highlight lists forget it) }
+  PortSceneObjectDestroyed: procedure(Obj: TObject) = nil;
 
 procedure OC3CheckClientArrays(const Where: string);
 
@@ -1289,6 +1291,8 @@ end;
 { 0x4C980C }
 destructor TOSWBaseSceneObject.Destroy;
 begin
+  if Assigned(PortSceneObjectDestroyed) then
+    PortSceneObjectDestroyed(Self);
   Sub_004C9A10;
   FreeMem(FLocalMatrix);
   Sub_004C96D4;
