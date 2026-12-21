@@ -116,10 +116,54 @@ type
   process (its game window, a dialog, the error window). }
 function ApplicationActivationIsStale(Activate: Boolean; Foreground: HWND): Boolean;
 
+{ PORT: the LCL creates every control with its shared window class 'Window' (CS_DBLCLKS only) and ignores
+  Params.WindowClass, so the CS_OWNDC of CreateParams (0x579FC8) was lost: the viewer kept a common cache DC for its
+  whole life for the OpenGL context, where the original (VCL: a window class of its own) has a private DC. After many
+  new models in the editor wglMakeCurrent then failed for good. Windows looks at CS_OWNDC when GetDC is called, so the
+  style must stay on the class: PortUseOwnDCWindowClass gives the controls of a class (and of its descendants) a
+  window class of their own, 'OSWSceneViewer', a copy of the LCL's 'Window' with CS_OWNDC. }
+procedure PortUseOwnDCWindowClass(AClass: TWinControlClass);
+
 implementation
 
 uses
-  OSWOpenGL, GameUnit229;
+  OSWOpenGL, GameUnit229, WSLCLClasses, Win32WSControls;
+
+const
+  cOwnDCClassName: WideString = 'OSWSceneViewer';
+  cOwnDCClassNameA: AnsiString = 'OSWSceneViewer';
+
+type
+  TOSWOwnDCWSControl = class(TWin32WSWinControl)
+  published
+    class function CreateHandle(const AWinControl: TWinControl; const AParams: TCreateParams): HWND; override;
+  end;
+
+class function TOSWOwnDCWSControl.CreateHandle(const AWinControl: TWinControl; const AParams: TCreateParams): HWND;
+var
+  Params: TCreateWindowExParams;
+  WC: WNDCLASSW;
+begin
+  if not GetClassInfoW(System.HInstance, PWideChar(cOwnDCClassName), @WC) then
+  begin
+    if not GetClassInfoW(System.HInstance, 'Window', @WC) then
+      Exit(inherited CreateHandle(AWinControl, AParams));        { the LCL's class is not there: as the LCL }
+    WC.style := WC.style or CS_OWNDC;
+    WC.hInstance := System.HInstance;
+    WC.lpszClassName := PWideChar(cOwnDCClassName);
+    Windows.RegisterClassW(@WC);
+  end;
+  PrepareCreateWindow(AWinControl, AParams, Params);
+  Params.pClassName := PChar(cOwnDCClassNameA);
+  Params.SubClassWndProc := nil;
+  FinishCreateWindow(AWinControl, Params, False);
+  Result := Params.Window;
+end;
+
+procedure PortUseOwnDCWindowClass(AClass: TWinControlClass);
+begin
+  RegisterWSComponent(AClass, TOSWOwnDCWSControl);
+end;
 
 type
   TWheelControl = class(TControl);              { DoMouseWheel is protected }
@@ -473,5 +517,8 @@ begin
     FBuffer.Sub_004D10C8(FOwnDC, False, 1);
   end;
 end;
+
+initialization
+  PortUseOwnDCWindowClass(TOSWSceneViewer);   { PORT: CS_OWNDC as the original (see above) }
 
 end.
