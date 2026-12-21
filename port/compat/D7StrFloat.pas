@@ -214,6 +214,7 @@ begin
 end;
 
 { 0x403C80 }
+{$PUSH}{$Q-}{$R-}  { wraps as in the original (negation of $80000000, digit by subtraction) }
 function D7ValLong(const S: AnsiString; out Code: Integer): Integer;
 var
   Start, P: PAnsiChar;
@@ -314,6 +315,7 @@ Success:
   Code := 0;
   Result := Integer(V);
 end;
+{$POP}
 
 function D7StrToInt(const S: AnsiString): Integer;
 var
