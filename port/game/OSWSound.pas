@@ -359,7 +359,7 @@ procedure Sub_0051603C(Obj: Pointer; Value: LongWord);                          
 implementation
 
 uses
-  OSWCrossPlatform, D7Math;
+  OSWCrossPlatform, D7Math, D7Consts;
 
 const
   cFadeEpsilon: Extended = 0.01;                    { 0x516B5C }
@@ -1621,7 +1621,7 @@ begin
   for I := High(FGroupInfo) downto 0 do
   begin
     FGroupInfo[I].Owner := nil;
-    Best := 3.40282E38;
+    Best := D7MaxSingle;  { Single $7F7FC99E as the original (0x51660F) }
     if FGroupInfo[I].Enabled then
       for J := FSources.Count - 1 downto 1 do
       begin
