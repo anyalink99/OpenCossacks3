@@ -23,6 +23,9 @@ var
   OrigLoaded: Boolean = False;
   OrigError: string = '';
   OrigDelta: PtrInt = 0;     { actual base - preferred base (0 unless relocated) }
+  OrigSize: LongWord = 0;    { SizeOfImage }
+  OrigImportRet: LongWord = 0;  { return address (original's) of the first import call of the last run }
+  OrigRaised: ShortString = '';  { class of the last exception the original raised (Delphi raise) }
 
 { maps the exe; False with OrigError set when it is missing or cannot be mapped }
 function OrigMap(const FileName: string): Boolean;
@@ -33,9 +36,36 @@ procedure OrigPokeLong(Addr: LongWord; L: LongWord);
 
 implementation
 
-procedure ImportStub;
+const
+  cPureImports: array[0..5] of AnsiString = ('CompareStringA', 'CharUpperBuffA', 'CharLowerBuffA', 'CharUpperA',
+    'CharLowerA', 'lstrlenA');
+
+procedure ImportStubArgs(Code: LongWord; Args: PPointer; Ret: LongWord);
+var
+  Obj, VMT: Pointer;
 begin
+  { System.@RaiseExcept 0x404D62 calls RaiseException($0EEDFADE, 1, 7, Args): Args[1] is the exception object of
+    the original, its class name (ShortString) is at VMT-44 }
+  if (Code = $0EEDFADE) and (Args <> nil) then
+  begin
+    Obj := PPointer(PAnsiChar(Args) + 4)^;
+    if Obj <> nil then
+    begin
+      VMT := PPointer(Obj)^;
+      OrigRaised := PShortString(PPointer(PAnsiChar(VMT) - 44)^)^;
+    end;
+  end;
+  if OrigImportRet = 0 then
+    OrigImportRet := Ret - LongWord(OrigDelta);
   raise EOrigImport.Create('the original called one of its imports (not available in the harness)');
+end;
+
+procedure ImportStub; assembler; nostackframe;
+asm
+  mov eax, [esp + 4]
+  mov edx, [esp + 16]
+  mov ecx, [esp]
+  jmp ImportStubArgs
 end;
 
 function OA(Addr: LongWord): Pointer;
@@ -74,6 +104,10 @@ var
   BlockRVA, BlockSize, N: LongWord;
   E: Word;
   Desc, Thunk: PLongWord;
+  Chars, OldProt: LongWord;
+  NameThunk: PLongWord;
+  Fn: Pointer;
+  ImpName: AnsiString;
 begin
   Result := False;
   if not FileExists(FileName) then
@@ -123,6 +157,7 @@ begin
     end;
   end;
   OrigDelta := PtrInt(Base) - PtrInt(ImageBase);
+  OrigSize := SizeOfImage;
   Move(D[0], Base^, SizeOfHeaders);
   SecOff := PE + 24 + OptSz;
   for I := 0 to NSec - 1 do
@@ -156,19 +191,51 @@ begin
       Inc(P, BlockSize);
     end;
   end;
-  { imports: every slot of every descriptor -> ImportStub }
+  { imports: every slot of every descriptor -> ImportStub, except a few pure functions of the system (no state,
+    no side effects: string comparison and case mapping the RTL string routines of the original call) }
   if ImpRVA <> 0 then
   begin
     Desc := PLongWord(Base + ImpRVA);
     while (Desc[3] <> 0) or (Desc[4] <> 0) do
     begin
       Thunk := PLongWord(Base + Desc[4]);
+      if Desc[0] <> 0 then
+        NameThunk := PLongWord(Base + Desc[0])
+      else
+        NameThunk := Thunk;
       while Thunk^ <> 0 do
       begin
-        Thunk^ := LongWord(PtrUInt(@ImportStub));
+        Fn := nil;
+        if NameThunk^ and $80000000 = 0 then
+        begin
+          ImpName := PAnsiChar(Base + NameThunk^ + 2);
+          for K := 0 to High(cPureImports) do
+            if ImpName = cPureImports[K] then
+              Fn := GetProcAddress(LoadLibraryA(PAnsiChar(Base + Desc[3])), PAnsiChar(ImpName));
+        end;
+        if Fn = nil then
+          Fn := @ImportStub;
+        Thunk^ := LongWord(PtrUInt(Fn));
         Inc(Thunk);
+        Inc(NameThunk);
       end;
       Inc(Desc, 5);
+    end;
+  end;
+  { the protection of the sections as the system loader gives it: code and read-only data cannot be written (a
+    write of the original through a pointer into its code, e.g. the #0 of an empty string at 0x4058C5, is an
+    access violation as in the game, not a silent change of the image) }
+  for I := 0 to NSec - 1 do
+  begin
+    VS := RdL(D, SecOff + I * 40 + 8);
+    VA := RdL(D, SecOff + I * 40 + 12);
+    Chars := RdL(D, SecOff + I * 40 + 36);
+    if (VS > 0) and (Chars and $80000000 = 0) then
+    begin
+      if Chars and $20000000 <> 0 then
+        VirtualProtect(Base + VA, VS, PAGE_EXECUTE_READ, @OldProt)
+      else
+        VirtualProtect(Base + VA, VS, PAGE_READONLY, @OldProt);
     end;
   end;
   OrigLoaded := True;

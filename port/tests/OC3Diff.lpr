@@ -15,7 +15,8 @@ program OC3Diff;
 uses
   OC3DiffImage, // first: maps the image before anything else grows into its range
   Interfaces, // LCL widgetset: the game units pull in LCL
-  Windows, SysUtils, Math, OSWVectorTypes, OSWGeometry, XMath, D7StrFloat, D7Val, D7Math, D7FloatStr, OC3Diag, OC3Random, XHash;
+  Windows, SysUtils, Math, OSWVectorTypes, OSWGeometry, XMath, D7StrFloat, D7Val, D7Math, D7FloatStr, OC3Diag, OC3Random, XHash,
+  D7StrUtils, ValueReader, OSWParticleFX, XSpacePartition, OSWScene, OSWUtils, OSWZipFile, XColorTable, XCollisionMask, OSWPerlinNoise, OSWSpline;
 
 const
   cCW = $1372;        { the game's control word, around the calls of both sides }
@@ -142,6 +143,19 @@ begin
   end;
 end;
 
+{ a text with the bytes out of printable ASCII as #hh }
+function Esc(const S: AnsiString): string;
+var
+  K: Integer;
+begin
+  Result := '';
+  for K := 1 to Length(S) do
+    if (S[K] < ' ') or (S[K] > '~') or (S[K] = '#') then
+      Result := Result + '#' + IntToHex(Ord(S[K]), 2)
+    else
+      Result := Result + string(S[K]);
+end;
+
 function OutStr(const O: TOut): string;
 var
   K: Integer;
@@ -150,7 +164,7 @@ begin
   for K := 0 to O.N - 1 do
     Result := Result + ' ' + ItemStr(O.Items[K]);
   if O.Text <> '' then
-    Result := Result + ' "' + string(O.Text) + '"';
+    Result := Result + ' "' + Esc(O.Text) + '"';
   if O.Exc <> '' then
     Result := Result + ' EXC ' + string(O.Exc);
 end;
@@ -177,7 +191,7 @@ begin
   for K := 0 to T.NI - 1 do
     Result := Result + ' ' + IntToStr(I.I[K]);
   if T.HasS then
-    Result := Result + ' "' + string(I.S) + '"';
+    Result := Result + ' "' + Esc(I.S) + '"';
 end;
 
 { ---- inputs ---- }
@@ -3050,8 +3064,2036 @@ procedure AddM2BB(Addr: LongWord; F: PM2BB); begin AddK('x Matrix2B,Matrix2B->Bo
 procedure AddM2BM2B(Addr: LongWord; F: PM2BM2B); begin AddK('x Matrix2B,Matrix2B->Matrix2B', Addr, 0, R_KM2BM2B, F, 2); end;
 procedure AddvarQd(Addr: LongWord; F: PvarQd); begin AddK('x var Quad', Addr, 12, R_KvarQd, F); end;
 
+{ ---- part 6: OSWUtils strings, number <-> text, CRC-32, XHash, colours, Perlin noise, splines (strings of the
+  original come back through its memory manager, which is this program's heap) ---- }
+
+var
+  DStrBufs: array[0..2, 0..1023] of Byte;
+
+{ like DStr, in one of three slots (routines with several string arguments) }
+function DStrN(const S: AnsiString; Slot: Integer): Pointer;
+var
+  L: Integer;
+begin
+  L := Length(S);
+  if L = 0 then
+    Exit(nil);
+  if L > 1000 then
+    L := 1000;
+  PInteger(@DStrBufs[Slot, 0])^ := -1;
+  PInteger(@DStrBufs[Slot, 4])^ := L;
+  Move(PAnsiChar(S)^, DStrBufs[Slot, 8], L);
+  DStrBufs[Slot, 8 + L] := 0;
+  Result := @DStrBufs[Slot, 8];
+end;
+
+{ an AnsiString of the original (nil = '') }
+function OStr(P: Pointer): AnsiString;
+begin
+  if P = nil then
+    Result := ''
+  else
+    SetString(Result, PAnsiChar(P), PInteger(PAnsiChar(P) - 4)^);
+end;
+
+type
+  OStrStr = procedure(S: Pointer; var R: Pointer);
+  OStrB = function(S: Pointer): Boolean;
+  OStrI = function(S: Pointer): Integer;
+  OChB = function(C: AnsiChar): Boolean;
+  OStrChB = function(S: Pointer; D: AnsiChar): Boolean;
+  OStrChChI = function(S: Pointer; D, Q: AnsiChar): Integer;
+  OStrChChIStr = procedure(S: Pointer; D, Q: AnsiChar; Index: Integer; var R: Pointer);
+  OKeyIdx = function(S: Pointer; var Base, Extra: Pointer): Integer;
+  OTryGame = function(S: Pointer; var V: Extended): Boolean;
+  OExtStr = procedure(V: Extended; var R: Pointer);
+  OPtrStr = procedure(P: Pointer; var R: Pointer);
+  OPPStr = procedure(P: Pointer; N: Integer; var R: Pointer);
+  OIIStr = procedure(V, D: Integer; var R: Pointer);
+  OIStr = procedure(V: Integer; var R: Pointer);
+  OPtrPtrPtr = procedure(S, D, R: Pointer);
+  OII1 = function(V: Integer): Integer;
+  OPI = function(P: Pointer; N: Integer): LongWord;
+  OLwB = function(V: LongWord; C: Byte): LongWord;
+  O4B = function(R, G, B, A: Byte): LongWord;
+  OLwP = procedure(C: LongWord; V: Pointer);
+  OLerp = procedure(Self: Pointer; C1, C2: LongWord; T: Single; R: Pointer);
+  OPtrS = function(P: Pointer): Single;
+  OSelfI = procedure(Self: Pointer; Seed: Integer);
+  OSelfSS = function(Self: Pointer; X, Y: Single): Single;
+  OSelfIISS = function(Self: Pointer; A, B: Integer; X, Y: Single): Single;
+  OPIP = function(P: Pointer; N: Integer): Pointer;
+  OPISS = function(P: Pointer; N: Integer; X: Single): Single;
+  TPtrArr = array[0..1023] of Pointer;
+  PPtrArr = ^TPtrArr;
+
+procedure GenHex(Index: Integer; var I: TInp);
+const
+  Pieces: array[0..15] of AnsiString = ('#', '$', ' ', #9, '0', 'F', 'a', 'f', 'G', 'z', '12', 'AB', 'ff', '7',
+    '-', #0);
+var
+  K, N: Integer;
+begin
+  I.S := '';
+  N := Integer(Rnd mod 12);
+  for K := 1 to N do
+    I.S := I.S + Pieces[Rnd mod 16];
+  if Rnd mod 3 = 0 then
+    I.S := '#' + IntToHex(Integer(Rnd), 1 + Integer(Rnd mod 8));
+  if Rnd mod 5 = 0 then
+    I.S := ' $' + LowerCase(IntToHex(Integer(Rnd), 2 * (1 + Integer(Rnd mod 4)))) + ' ';
+  I.I[0] := Integer(Rnd and $FF);
+  I.I[1] := Integer(Rnd);
+  for K := 0 to 7 do
+    I.F[K] := GenS(K);
+  if Rnd mod 2 = 0 then
+    for K := 0 to 7 do
+      I.F[K] := RndF(-0.2, 1.2);
+end;
+
+procedure GenDelim(Index: Integer; var I: TInp);
+const
+  Pieces: array[0..19] of AnsiString = ('a', 'bc', '1', '23', '-4', ' ', '  ', #9, ',', ',', '[', ']', '"', '"',
+    '''', ';', 'x"y', '""', '[1]', '[2,3]');
+  Dl: array[0..3] of AnsiChar = (',', '[', ';', ' ');
+  Qt: array[0..2] of AnsiChar = ('"', '''', '[');
+var
+  K, N: Integer;
+begin
+  I.S := '';
+  N := Integer(Rnd mod 14);
+  for K := 1 to N do
+    I.S := I.S + Pieces[Rnd mod 20];
+  if Rnd mod 4 = 0 then
+    I.S := 'key[' + IntToStr(Integer(Rnd mod 100)) + ',' + IntToStr(Integer(Rnd mod 100) - 50) + '][' +
+      IntToStr(Integer(Rnd)) + ']';
+  I.I[0] := Ord(Dl[Rnd mod 4]);
+  I.I[1] := Ord(Qt[Rnd mod 3]);
+  I.I[2] := Integer(Rnd mod 8) - 1;
+end;
+
+procedure GenQuoted(Index: Integer; var I: TInp);
+begin
+  GenDelim(Index, I);
+  if Rnd mod 2 = 0 then
+    I.S := '"' + I.S;
+  if Rnd mod 4 = 0 then
+    I.S := I.S + '"';
+end;
+
+procedure GenNumText2(Index: Integer; var I: TInp);
+begin
+  GenNumText(Index, I);
+  if Rnd mod 4 = 0 then
+    I.S := ' ' + I.S;
+  if Rnd mod 4 = 0 then
+    I.S := I.S + ' ';
+  if Rnd mod 6 = 0 then
+    I.S := StringReplace(I.S, '.', ',', []);
+  I.E[0] := GenExt(Index);
+end;
+
+procedure R_RoundPow2(Side: Integer; var I: TInp; var O: TOut);
+begin
+  if Side = 0 then PutI(O, OII1(OA($89A218))(I.I[0])) else PutI(O, Sub_0089A218(I.I[0]));
+end;
+
+procedure GenPow2(Index: Integer; var I: TInp);
+begin
+  case Index mod 4 of
+    0: I.I[0] := Integer(Rnd mod 70000) - 100;
+    1: I.I[0] := 1 shl (Rnd mod 31) + Integer(Rnd mod 3) - 1;
+    2: I.I[0] := Integer(Rnd);
+  else
+    I.I[0] := Integer(Rnd mod 9) - 4;
+  end;
+  if I.I[0] > $40000000 then
+    I.I[0] := I.I[0] and $3FFFFFFF;  { above 2^30 both loop for ever (the doubling overflows to 0) }
+end;
+
+procedure R_TryGame(Side: Integer; var I: TInp; var O: TOut);
+var
+  V: Extended;
+  R: Boolean;
+begin
+  V := -7;
+  if Side = 0 then R := OTryGame(OA($89A3C0))(DStr(I.S), V) else R := Sub_0089A3C0(I.S, V);
+  PutBool(O, R);
+  PutE(O, V);
+end;
+
+procedure R_GameStrToFloatDef(Side: Integer; var I: TInp; var O: TOut);
+begin
+  if Side = 0 then PutE(O, OStrToFloatDef(OA($89A5D4))(DStr(I.S), I.E[0]))
+  else PutE(O, Sub_0089A5D4(I.S, I.E[0]));
+end;
+
+procedure R_FloatToStrDot(Side: Integer; var I: TInp; var O: TOut);
+var
+  R: Pointer;
+begin
+  if Side = 0 then
+  begin
+    R := nil;
+    OExtStr(OA($89A60C))(I.E[0], R);
+    O.Text := OStr(R);
+  end
+  else
+    O.Text := Sub_0089A60C(I.E[0]);
+end;
+
+procedure R_D7FloatToStr(Side: Integer; var I: TInp; var O: TOut);
+var
+  R: Pointer;
+begin
+  if Side = 0 then
+  begin
+    R := nil;
+    OExtStr(OA($40EA70))(I.E[0], R);
+    O.Text := OStr(R);
+  end
+  else
+    O.Text := D7FloatToStr(I.E[0]);
+end;
+
+procedure R_IsHexChar(Side: Integer; var I: TInp; var O: TOut);
+var
+  C: AnsiChar;
+begin
+  C := AnsiChar(I.I[0]);
+  if Side = 0 then PutBool(O, OChB(OA($89A850))(C)) else PutBool(O, Sub_0089A850(C));
+end;
+
+procedure R_HexTrim(Side: Integer; var I: TInp; var O: TOut);
+var
+  R: Pointer;
+begin
+  if Side = 0 then
+  begin
+    R := nil;
+    OStrStr(OA($89A868))(DStr(I.S), R);
+    O.Text := OStr(R);
+  end
+  else
+    O.Text := Sub_0089A868(I.S);
+end;
+
+procedure R_Trim(Side: Integer; var I: TInp; var O: TOut);
+var
+  R: Pointer;
+begin
+  if Side = 0 then
+  begin
+    R := nil;
+    OStrStr(OA($40C138))(DStr(I.S), R);
+    O.Text := OStr(R);
+  end
+  else
+    O.Text := Trim(I.S);
+end;
+
+procedure R_IsHexString(Side: Integer; var I: TInp; var O: TOut);
+begin
+  if Side = 0 then PutBool(O, OStrB(OA($89A8E8))(DStr(I.S))) else PutBool(O, Sub_0089A8E8(I.S));
+end;
+
+procedure R_HexByteCount(Side: Integer; var I: TInp; var O: TOut);
+begin
+  if Side = 0 then PutI(O, OStrI(OA($89A980))(DStr(I.S))) else PutI(O, Sub_0089A980(I.S));
+end;
+
+procedure R_ColorToHex(Side: Integer; var I: TInp; var O: TOut);
+var
+  C: TVector;
+  R: Pointer;
+begin
+  C := Q4(I, 0);
+  if Side = 0 then
+  begin
+    R := nil;
+    OPtrStr(OA($89AA14))(@C, R);
+    O.Text := OStr(R);
+  end
+  else
+    O.Text := Sub_0089AA14(C);
+end;
+
+procedure R_IntToHex(Side: Integer; var I: TInp; var O: TOut);
+var
+  R: Pointer;
+  D: Integer;
+begin
+  D := I.I[0] mod 12;
+  if Side = 0 then
+  begin
+    R := nil;
+    OIIStr(OA($40C950))(I.I[1], D, R);
+    O.Text := OStr(R);
+  end
+  else
+    O.Text := IntToHex(I.I[1], D);
+end;
+
+procedure R_IntToStr(Side: Integer; var I: TInp; var O: TOut);
+var
+  R: Pointer;
+begin
+  if Side = 0 then
+  begin
+    R := nil;
+    OIStr(OA($40C758))(I.I[1], R);
+    O.Text := OStr(R);
+  end
+  else
+    O.Text := IntToStr(I.I[1]);
+end;
+
+procedure R_HexToColor3(Side: Integer; var I: TInp; var O: TOut);
+var
+  D, R: TAffineVector;
+begin
+  D := V3(I, 4);
+  FillChar(R, SizeOf(R), $CC);
+  if Side = 0 then OPtrPtrPtr(OA($89AB14))(DStr(I.S), @D, @R) else R := Sub_0089AB14(I.S, D);
+  PutV(O, R);
+end;
+
+procedure R_HexToColor4(Side: Integer; var I: TInp; var O: TOut);
+var
+  D, R: TVector;
+begin
+  D := Q4(I, 4);
+  FillChar(R, SizeOf(R), $CC);
+  if Side = 0 then OPtrPtrPtr(OA($89ACB0))(DStr(I.S), @D, @R) else R := Sub_0089ACB0(I.S, D);
+  PutQ(O, R);
+end;
+
+procedure R_DelimExists(Side: Integer; var I: TInp; var O: TOut);
+var
+  D: AnsiChar;
+begin
+  D := AnsiChar(I.I[0]);
+  if Side = 0 then PutBool(O, OStrChB(OA($89AF80))(DStr(I.S), D)) else PutBool(O, Sub_0089AF80(I.S, D));
+end;
+
+procedure R_DelimCount(Side: Integer; var I: TInp; var O: TOut);
+var
+  D, Q: AnsiChar;
+begin
+  D := AnsiChar(I.I[0]);
+  Q := AnsiChar(I.I[1]);
+  if Side = 0 then PutI(O, OStrChChI(OA($89AFC0))(DStr(I.S), D, Q)) else PutI(O, Sub_0089AFC0(I.S, D, Q));
+end;
+
+procedure R_DelimByIndex(Side: Integer; var I: TInp; var O: TOut);
+var
+  D, Q: AnsiChar;
+  R: Pointer;
+begin
+  D := AnsiChar(I.I[0]);
+  Q := AnsiChar(I.I[1]);
+  if Side = 0 then
+  begin
+    R := nil;
+    OStrChChIStr(OA($89B0B8))(DStr(I.S), D, Q, I.I[2], R);
+    O.Text := OStr(R);
+  end
+  else
+    O.Text := Sub_0089B0B8(I.S, D, Q, I.I[2]);
+end;
+
+procedure R_KeyIndices(Side: Integer; var I: TInp; var O: TOut);
+var
+  B, E: Pointer;
+  SB, SE: AnsiString;
+begin
+  if Side = 0 then
+  begin
+    B := nil;
+    E := nil;
+    PutI(O, OKeyIdx(OA($89B208))(DStr(I.S), B, E));
+    O.Text := OStr(B) + '|' + OStr(E);
+  end
+  else
+  begin
+    PutI(O, Sub_0089B208(I.S, SB, SE));
+    O.Text := SB + '|' + SE;
+  end;
+end;
+
+type
+  OQuoted = procedure(var Src: PAnsiChar; Quote: AnsiChar; var R: Pointer);
+
+procedure R_ExtractQuoted(Side: Integer; var I: TInp; var O: TOut);
+var
+  Buf: array[0..1023] of AnsiChar;
+  P: PAnsiChar;
+  R: Pointer;
+  Q: AnsiChar;
+begin
+  StrPLCopy(Buf, I.S, 1000);
+  P := @Buf[0];
+  Q := AnsiChar(I.I[1]);
+  if Rnd mod 2 = 0 then
+    Q := '"';
+  if Side = 0 then
+  begin
+    R := nil;
+    OQuoted(OA($40C38C))(P, Q, R);
+    O.Text := OStr(R);
+  end
+  else
+    O.Text := D7AnsiExtractQuotedStr(P, Q);
+  if P = nil then PutI(O, -1) else PutI(O, P - PAnsiChar(@Buf[0]));
+end;
+
+{ the original copies past the end of its result for an unterminated string with doubled quotes: into the
+  empty-string constant in the code section when the result is empty (an access violation in the game too) }
+function KnownQuotedAV(const I: TInp; const O0, O1: TOut): Boolean;
+begin
+  Result := O0.Exc = 'EAccessViolation';
+end;
+
+procedure R_CRCStr(Side: Integer; var I: TInp; var O: TOut);
+begin
+  if Side = 0 then PutI(O, Integer(OStrI(OA($4A1390))(DStr(I.S)))) else PutI(O, Integer(Sub_004A1390(I.S)));
+end;
+
+procedure R_CRCBuf(Side: Integer; var I: TInp; var O: TOut);
+var
+  N: Integer;
+begin
+  N := Length(I.S) - Integer(Rnd mod 3);
+  if Side = 0 then PutI(O, Integer(OPI(OA($4A13D0))(PAnsiChar(I.S), N)))
+  else PutI(O, Integer(Sub_004A13D0(PAnsiChar(I.S), N)));
+end;
+
+procedure R_Rol(Side: Integer; var I: TInp; var O: TOut);
+var
+  C: Byte;
+begin
+  C := Byte(I.I[0]);
+  if Side = 0 then PutI(O, Integer(OLwB(OA($6BCEBC))(LongWord(I.I[1]), C)))
+  else PutI(O, Integer(Sub_006BCEBC(LongWord(I.I[1]), C)));
+end;
+
+procedure R_HexOfBuf(Side: Integer; var I: TInp; var O: TOut);
+var
+  R, P: Pointer;
+  N: Integer;
+begin
+  N := Length(I.S) - Integer(Rnd mod 3);
+  P := PAnsiChar(I.S);
+  if Rnd mod 16 = 0 then
+    P := nil;
+  if Side = 0 then
+  begin
+    R := nil;
+    OPPStr(OA($6BE410))(P, N, R);
+    O.Text := OStr(R);
+  end
+  else
+    O.Text := Sub_006BE410(P, N);
+end;
+
+procedure R_MakeRGBA(Side: Integer; var I: TInp; var O: TOut);
+var
+  C: TRGBA;
+  B: array[0..3] of Byte;
+begin
+  Move(I.I[1], B, 4);
+  if Side = 0 then PutI(O, Integer(O4B(OA($584850))(B[0], B[1], B[2], B[3])))
+  else
+  begin
+    C := Sub_00584850(B[0], B[1], B[2], B[3]);
+    PutI(O, PInteger(@C)^);
+  end;
+end;
+
+procedure R_RGBAToVector(Side: Integer; var I: TInp; var O: TOut);
+var
+  C: TRGBA;
+  V: TVector;
+begin
+  Move(I.I[1], C, 4);
+  FillChar(V, SizeOf(V), $CC);
+  if Side = 0 then OLwP(OA($58486C))(LongWord(I.I[1]), @V) else Sub_0058486C(C, V);
+  PutQ(O, V);
+end;
+
+procedure R_ColorLerp(Side: Integer; var I: TInp; var O: TOut);
+var
+  C1, C2: TRGBA;
+  V: TVector;
+begin
+  Move(I.I[1], C1, 4);
+  Move(I.I[2], C2, 4);
+  FillChar(V, SizeOf(V), $CC);
+  if Side = 0 then OLerp(OA($5882D8))(nil, LongWord(I.I[1]), LongWord(I.I[2]), I.F[0], @V)
+  else V := TXColorTableInterface(nil).Sub_005882D8(C1, C2, I.F[0]);
+  PutQ(O, V);
+end;
+
+procedure GenBytes(Index: Integer; var I: TInp);
+begin
+  GenSingles(Index, I);
+  I.I[1] := Integer(Rnd);
+  I.I[2] := Integer(Rnd);
+  if Index mod 7 = 0 then
+    I.I[1] := -1;
+  if Index mod 11 = 0 then
+    I.I[2] := 0;
+  if Rnd mod 2 = 0 then
+    I.F[0] := RndF(-0.5, 1.5);
+end;
+
+procedure R_Smooth(Side: Integer; var I: TInp; var O: TOut);
+var
+  T: Single;
+begin
+  T := I.F[0];
+  if Side = 0 then PutS(O, OPtrS(OA($50BA2C))(@T)) else PutS(O, Sub_0050BA2C(T));
+  PutS(O, T);
+end;
+
+var
+  PerlinOrig: array[0..$1003] of Byte;
+  PerlinPort: TOSWPerlin3DNoise;
+
+procedure R_Perlin(Side: Integer; var I: TInp; var O: TOut);
+var
+  K: Integer;
+  R: Single;
+begin
+  if Side = 0 then
+  begin
+    FillChar(PerlinOrig, SizeOf(PerlinOrig), 0);
+    OSelfI(OA($50B918))(@PerlinOrig, I.I[0]);
+    SetString(O.Text, PAnsiChar(@PerlinOrig[4]), $1000);
+  end
+  else
+  begin
+    if PerlinPort = nil then
+      PerlinPort := TOSWPerlin3DNoise.Create(0);
+    PerlinPort.Sub_0050B918(I.I[0]);
+    SetString(O.Text, PAnsiChar(@PerlinPort.FPerm[0]), $1000);
+  end;
+  for K := 0 to 7 do
+  begin
+    if Side = 0 then R := OSelfSS(OA($50BA58))(@PerlinOrig, I.F[2 * K], I.F[2 * K + 1])
+    else R := PerlinPort.Sub_0050BA58(I.F[2 * K], I.F[2 * K + 1]);
+    PutS(O, R);
+  end;
+  for K := 0 to 3 do
+  begin
+    if Side = 0 then R := OSelfIISS(OA($50B9EC))(@PerlinOrig, I.I[1] + K, I.I[2] - K, I.F[K], I.F[K + 4])
+    else R := PerlinPort.Sub_0050B9EC(I.I[1] + K, I.I[2] - K, I.F[K], I.F[K + 4]);
+    PutS(O, R);
+  end;
+end;
+
+procedure GenPerlin(Index: Integer; var I: TInp);
+var
+  K: Integer;
+begin
+  I.I[0] := Integer(Rnd);
+  if Index < 8 then
+    I.I[0] := Index - 2;
+  I.I[1] := Integer(Rnd mod 600) - 300;
+  I.I[2] := Integer(Rnd);
+  for K := 0 to 15 do
+    if Rnd mod 8 = 0 then
+      I.F[K] := GenS(K)
+    else
+      I.F[K] := RndF(-300, 300);
+end;
+
+{ splines: Nb points in F[0..Nb-1] (Nb >= 2: GetMem(0) of the original gives nil, the routine writes to it) }
+procedure GenSpline(Index: Integer; var I: TInp);
+var
+  K: Integer;
+begin
+  I.I[0] := 2 + Integer(Rnd mod 15);
+  for K := 0 to 15 do
+    if Rnd mod 16 = 0 then
+      I.F[K] := GenS(K)
+    else
+      I.F[K] := RndF(-1000, 1000);
+end;
+
+procedure R_Cholesky(Side: Integer; var I: TInp; var O: TOut);
+var
+  P: PSplineFloatArray;
+  K, Nb: Integer;
+begin
+  Nb := I.I[0];
+  if Side = 0 then P := OPIP(OA($4AF500))(@I.F[0], Nb) else P := Sub_004AF500(@I.F[0], Nb);
+  for K := 0 to Nb - 1 do
+    PutS(O, P^[K]);
+  FreeMem(P);
+end;
+
+procedure R_Hermite(Side: Integer; var I: TInp; var O: TOut);
+var
+  M: PPtrArr;
+  K, J, Nb: Integer;
+begin
+  Nb := 2 + I.I[0] mod 6;
+  I.I[0] := Nb;
+  if Side = 0 then M := OPIP(OA($4AF6CC))(@I.F[0], Nb) else M := Sub_004AF6CC(@I.F[0], Nb);
+  for K := 0 to Nb - 2 do
+  begin
+    for J := 0 to 3 do
+      PutS(O, PSplineFloatArray(M^[K])^[J]);
+    FreeMem(M^[K]);
+  end;
+  FreeMem(M);
+end;
+
+procedure R_SplineValue(Side: Integer; var I: TInp; var O: TOut);
+var
+  M: PPtrArr;
+  K, Nb: Integer;
+  X: Single;
+begin
+  Nb := I.I[0];
+  M := Sub_004AF6CC(@I.F[0], Nb);
+  for K := 0 to 7 do
+  begin
+    X := BitsS(Rnd);
+    if Rnd mod 8 <> 0 then
+      X := RndF(-2, Nb + 1);
+    if Rnd mod 8 = 0 then
+      X := Integer(Rnd mod LongWord(Nb + 2)) - 1;
+    if Side = 0 then PutS(O, OPISS(OA($4AF8C0))(M, Nb, X)) else PutS(O, Sub_004AF8C0(M, Nb, X));
+  end;
+  for K := 0 to Nb - 2 do
+    FreeMem(M^[K]);
+  FreeMem(M);
+end;
+
+type
+  PSSnc = function(X: Single): Single;
+
+procedure AddSIx(Addr: LongWord; F: PSIc); begin AddK('x S->Integer (specials)', Addr, 1, R_KSI, F, 0, GenSingles); end;
+procedure AddSSnc(Addr: LongWord; F: PSSnc); begin AddK('x S->Single', Addr, 1, R_KSS1, F); end;
+
+procedure AddP(const Name: string; Addr: LongWord; NF, NE, NI: Integer; HasS: Boolean; Gen: TGenProc;
+  Run: TRunProc);
+begin
+  Add(Name, Addr, NF, NE, NI, HasS, Gen, Run);
+end;
+
+procedure Register6;
+begin
+  AddP('OSWUtils.RoundUpToPowerOf2', $89A218, 0, 0, 1, False, GenPow2, R_RoundPow2);
+  AddP('OSWUtils.TryStrToFloat(game)', $89A3C0, 0, 0, 0, True, GenNumText2, R_TryGame);
+  AddP('OSWUtils.StrToFloatDef', $89A5D4, 0, 1, 0, True, GenNumText2, R_GameStrToFloatDef);
+  AddP('OSWUtils.FloatToStrDot', $89A60C, 0, 1, 0, False, GenExts, R_FloatToStrDot);
+  AddP('SysUtils.FloatToStr', $40EA70, 0, 1, 0, False, GenExts, R_D7FloatToStr);
+  AddP('OSWUtils.IsHexChar', $89A850, 0, 0, 1, False, GenHex, R_IsHexChar);
+  AddP('OSWUtils.HexTrim', $89A868, 0, 0, 0, True, GenHex, R_HexTrim);
+  AddP('SysUtils.Trim', $40C138, 0, 0, 0, True, GenHex, R_Trim);
+  AddP('OSWUtils.IsHexString', $89A8E8, 0, 0, 0, True, GenHex, R_IsHexString);
+  AddP('OSWUtils.HexByteCount', $89A980, 0, 0, 0, True, GenHex, R_HexByteCount);
+  AddP('OSWUtils.ColorToHex', $89AA14, 4, 0, 0, False, GenHex, R_ColorToHex);
+  AddP('SysUtils.IntToHex', $40C950, 0, 0, 2, False, GenHex, R_IntToHex);
+  AddP('SysUtils.IntToStr', $40C758, 0, 0, 2, False, GenHex, R_IntToStr);
+  AddP('OSWUtils.HexToColor3', $89AB14, 8, 0, 0, True, GenHex, R_HexToColor3);
+  AddP('OSWUtils.HexToColor4', $89ACB0, 8, 0, 0, True, GenHex, R_HexToColor4);
+  AddP('OSWUtils.IsDelimiterCharExists', $89AF80, 0, 0, 1, True, GenDelim, R_DelimExists);
+  AddP('OSWUtils.GetDelimiterStringCount', $89AFC0, 0, 0, 2, True, GenDelim, R_DelimCount);
+  Tests[High(Tests)].Known := KnownQuotedAV;
+  AddP('OSWUtils.GetDelimiterStringByIndex', $89B0B8, 0, 0, 3, True, GenDelim, R_DelimByIndex);
+  Tests[High(Tests)].Known := KnownQuotedAV;
+  AddP('OSWUtils.DoParseKeyIndices', $89B208, 0, 0, 0, True, GenDelim, R_KeyIndices);
+  Tests[High(Tests)].Known := KnownQuotedAV;
+  AddP('SysUtils.AnsiExtractQuotedStr', $40C38C, 0, 0, 2, True, GenQuoted, R_ExtractQuoted);
+  Tests[High(Tests)].Known := KnownQuotedAV;
+  AddP('OSWZipFile.CRC32(string)', $4A1390, 0, 0, 0, True, GenText, R_CRCStr);
+  AddP('OSWZipFile.CRC32(buffer)', $4A13D0, 0, 0, 0, True, GenText, R_CRCBuf);
+  AddP('XHash.RotateLeft', $6BCEBC, 0, 0, 2, False, GenBytes, R_Rol);
+  AddP('XHash.HexOfBuffer', $6BE410, 0, 0, 0, True, GenText, R_HexOfBuf);
+  AddP('XColorTable.MakeRGBA', $584850, 0, 0, 2, False, GenBytes, R_MakeRGBA);
+  AddP('XColorTable.RGBAToVector', $58486C, 0, 0, 2, False, GenBytes, R_RGBAToVector);
+  AddP('XColorTable.ColorLerp', $5882D8, 1, 0, 3, False, GenBytes, R_ColorLerp);
+  AddSSnc($84B0DC, Sub_0084B0DC);
+  Tests[High(Tests)].Name := 'XCollisionMask.Sign 0x84B0DC';
+  AddSSnc($84B66C, Sub_0084B66C);
+  Tests[High(Tests)].Name := 'XCollisionMask.Sign 0x84B66C';
+  AddSSnc($84BC5C, Sub_0084BC5C);
+  Tests[High(Tests)].Name := 'XCollisionMask.Sign 0x84BC5C';
+  { the S->Integer roundings again with the special values (out of the Integer range, INF, NaN) }
+  AddSIx($4A698C, Sub_004A698C);
+  AddSIx($4A6A5C, Sub_004A6A5C);
+  AddSIx($4A6A6C, Sub_004A6A6C);
+  AddSIx($4A6AA0, Sub_004A6AA0);
+  AddSIx($4A6AD4, Sub_004A6AD4);
+  AddSIx($4A6AF8, Sub_004A6AF8);
+  AddP('OSWPerlinNoise.SmoothStep', $50BA2C, 1, 0, 0, False, GenSingles, R_Smooth);
+  AddP('OSWPerlinNoise.Tables+Noise', $50B918, 16, 0, 3, False, GenPerlin, R_Perlin);
+  AddP('OSWSpline.CholeskyTriDiag', $4AF500, 16, 0, 1, False, GenSpline, R_Cholesky);
+  AddP('OSWSpline.InterpolationHermite', $4AF6CC, 8, 0, 1, False, GenSpline, R_Hermite);
+  AddP('OSWSpline.ValeurSpline', $4AF8C0, 16, 0, 1, False, GenSpline, R_SplineValue);
+end;
+
+{ ---- part 7: the OSWGeometry / XMath routines not covered above (vector helpers, combinations, lerps,
+  rotations about an axis) ---- }
+
+type
+  OVVF = procedure(A, B: Pointer; F: Single);
+  OVVVF = procedure(A, B, C: Pointer; F: Single);
+  OVVRFF = procedure(A, B, R: Pointer; F1, F2: Single);
+  OVS = function(A: Pointer): Extended;
+  OSinCosE = procedure(Theta: Extended; S, C: Pointer);
+  OByteB = function(B: Byte): Boolean;
+  OLerpN = procedure(Src1, Src2: Pointer; T: Single; N: Integer; Dest: Pointer);
+
+  PQFV7 = function(const V: TVector; const Value: Single): TAffineVector;
+  PvarVV7 = procedure(var V1: TAffineVector; const V2: TAffineVector);
+  PvarVQ7 = procedure(var V1: TAffineVector; const V2: TVector);
+  PVVvarQ7 = procedure(const V1, V2: TAffineVector; var VR: TVector);
+  PQVvarQ7 = procedure(const V1: TVector; const V2: TAffineVector; var VR: TVector);
+  PvarQF7 = procedure(var V: TVector; const Factor: Single);
+  PQFQ7 = function(const V: TVector; const Factor: Single): TVector;
+  PQFvarQ7 = procedure(const V: TVector; const Factor: Single; var VR: TVector);
+  PVFvarV7 = procedure(const V: TAffineVector; const Factor: Single; var VR: TAffineVector);
+  PQVE7 = function(const V1: TVector; const V2: TAffineVector): Extended;
+  PMMB7 = function(const M1, M2: TMatrix): Boolean;
+  PQS7 = function(const V: TVector): Single;
+  PSinCosE7 = procedure(const Theta: Extended; var Sine, Cosine: Extended);
+  PvarQVF7 = procedure(var V: TVector; const Axis: TAffineVector; const Angle: Single);
+  PvarVVF7 = procedure(var V: TAffineVector; const Axis: TAffineVector; const Angle: Single);
+  PQVFQ7 = function(const V: TVector; const Axis: TAffineVector; const Angle: Single): TVector;
+  PQQFFQ7 = function(const V1, V2: TVector; const F1, F2: Single): TVector;
+  PQQFFvarQ7 = procedure(const V1, V2: TVector; const F1, F2: Single; var VR: TVector);
+  PQQFvarQ7 = procedure(const V1, V2: TVector; const F: Single; var VR: TVector);
+  PVVvarVF7 = procedure(const V1, V2: TAffineVector; var VR: TAffineVector; const F: Single);
+  PMMFM7 = function(const M1, M2: TMatrix; const T: Single): TMatrix;
+  PvarVVvarF7 = procedure(var VR: TAffineVector; const V: TAffineVector; var F: Single);
+  PvarQQvarF7 = procedure(var VR: TVector; const V: TVector; var F: Single);
+  PvarVVMF7 = procedure(var VR: TAffineVector; const V: TAffineVector; const M: TMatrix; const F: Single);
+  PMvarMvarF7 = procedure(const Src: TMatrix; var Dest: TMatrix; var Scale: Single);
+  PByteB7 = function(B: Byte): Boolean;
+  Pvar2f2f7 = procedure(var V: TVector2f; const W: TVector2f);
+  PLerpN7 = procedure(const Src1, Src2: Pointer; const T: Single; const N: Integer; Dest: Pointer);
+
+procedure R7_QFV(Side: Integer; var I: TInp; var O: TOut);
+var
+  A: TVector;
+  R: TAffineVector;
+begin
+  A := Q4(I, 0);
+  FillChar(R, SizeOf(R), $CC);
+  if Side = 0 then OVRF(OA(GCur^.Addr))(@A, @R, I.F[4]) else R := PQFV7(GCur^.Port)(A, I.F[4]);
+  PutV(O, R);
+end;
+
+procedure R7_varVV(Side: Integer; var I: TInp; var O: TOut);
+var
+  A, B: TAffineVector;
+begin
+  A := V3(I, 0);
+  B := V3(I, 3);
+  if Side = 0 then OVR(OA(GCur^.Addr))(@A, @B) else PvarVV7(GCur^.Port)(A, B);
+  PutV(O, A);
+end;
+
+procedure R7_varVQ(Side: Integer; var I: TInp; var O: TOut);
+var
+  A: TAffineVector;
+  B: TVector;
+begin
+  A := V3(I, 0);
+  B := Q4(I, 3);
+  if Side = 0 then OVR(OA(GCur^.Addr))(@A, @B) else PvarVQ7(GCur^.Port)(A, B);
+  PutV(O, A);
+end;
+
+procedure R7_VVvarQ(Side: Integer; var I: TInp; var O: TOut);
+var
+  A, B: TAffineVector;
+  R: TVector;
+begin
+  A := V3(I, 0);
+  B := V3(I, 3);
+  R := Q4(I, 6);
+  if Side = 0 then OVVR(OA(GCur^.Addr))(@A, @B, @R) else PVVvarQ7(GCur^.Port)(A, B, R);
+  PutQ(O, R);
+end;
+
+procedure R7_QVvarQ(Side: Integer; var I: TInp; var O: TOut);
+var
+  A, R: TVector;
+  B: TAffineVector;
+begin
+  A := Q4(I, 0);
+  B := V3(I, 4);
+  R := Q4(I, 7);
+  if Side = 0 then OVVR(OA(GCur^.Addr))(@A, @B, @R) else PQVvarQ7(GCur^.Port)(A, B, R);
+  PutQ(O, R);
+end;
+
+procedure R7_varQF(Side: Integer; var I: TInp; var O: TOut);
+var
+  A: TVector;
+begin
+  A := Q4(I, 0);
+  if Side = 0 then OVF(OA(GCur^.Addr))(@A, I.F[4]) else PvarQF7(GCur^.Port)(A, I.F[4]);
+  PutQ(O, A);
+end;
+
+procedure R7_QFQ(Side: Integer; var I: TInp; var O: TOut);
+var
+  A, R: TVector;
+begin
+  A := Q4(I, 0);
+  FillChar(R, SizeOf(R), $CC);
+  if Side = 0 then OVRF(OA(GCur^.Addr))(@A, @R, I.F[4]) else R := PQFQ7(GCur^.Port)(A, I.F[4]);
+  PutQ(O, R);
+end;
+
+procedure R7_QFvarQ(Side: Integer; var I: TInp; var O: TOut);
+var
+  A, R: TVector;
+begin
+  A := Q4(I, 0);
+  R := Q4(I, 5);
+  if Side = 0 then OVRF(OA(GCur^.Addr))(@A, @R, I.F[4]) else PQFvarQ7(GCur^.Port)(A, I.F[4], R);
+  PutQ(O, R);
+end;
+
+procedure R7_VFvarV(Side: Integer; var I: TInp; var O: TOut);
+var
+  A, R: TAffineVector;
+begin
+  A := V3(I, 0);
+  R := V3(I, 4);
+  if Side = 0 then OVRF(OA(GCur^.Addr))(@A, @R, I.F[3]) else PVFvarV7(GCur^.Port)(A, I.F[3], R);
+  PutV(O, R);
+end;
+
+procedure R7_QVE(Side: Integer; var I: TInp; var O: TOut);
+var
+  A: TVector;
+  B: TAffineVector;
+begin
+  A := Q4(I, 0);
+  B := V3(I, 4);
+  if Side = 0 then PutE(O, OVVE(OA(GCur^.Addr))(@A, @B)) else PutE(O, PQVE7(GCur^.Port)(A, B));
+end;
+
+procedure R7_MMB(Side: Integer; var I: TInp; var O: TOut);
+var
+  A, B: TMatrix;
+begin
+  A := M16(I, 0);
+  B := A;
+  if Rnd mod 2 = 0 then
+    B := M16(I, Integer(Rnd mod 16));
+  if Rnd mod 2 = 0 then
+    B[Rnd mod 4][Rnd mod 4] := I.F[Rnd mod 16];
+  if Side = 0 then PutBool(O, OVVB(OA(GCur^.Addr))(@A, @B)) else PutBool(O, PMMB7(GCur^.Port)(A, B));
+end;
+
+procedure R7_QS(Side: Integer; var I: TInp; var O: TOut);
+var
+  A: TVector;
+begin
+  A := Q4(I, 0);
+  if Side = 0 then PutE(O, OVS(OA(GCur^.Addr))(@A)) else PutE(O, PQS7(GCur^.Port)(A));
+end;
+
+procedure R7_SinCosE(Side: Integer; var I: TInp; var O: TOut);
+var
+  T, S, C: Extended;
+begin
+  T := I.E[0];
+  S := -1;
+  C := -1;
+  if Side = 0 then OSinCosE(OA(GCur^.Addr))(T, @S, @C) else PSinCosE7(GCur^.Port)(T, S, C);
+  PutE(O, S);
+  PutE(O, C);
+end;
+
+procedure R7_varQVF(Side: Integer; var I: TInp; var O: TOut);
+var
+  A: TVector;
+  B: TAffineVector;
+begin
+  A := Q4(I, 0);
+  B := V3(I, 4);
+  if Side = 0 then OVVF(OA(GCur^.Addr))(@A, @B, I.F[7]) else PvarQVF7(GCur^.Port)(A, B, I.F[7]);
+  PutQ(O, A);
+end;
+
+procedure R7_varVVF(Side: Integer; var I: TInp; var O: TOut);
+var
+  A, B: TAffineVector;
+begin
+  A := V3(I, 0);
+  B := V3(I, 3);
+  if Side = 0 then OVVF(OA(GCur^.Addr))(@A, @B, I.F[6]) else PvarVVF7(GCur^.Port)(A, B, I.F[6]);
+  PutV(O, A);
+end;
+
+procedure R7_QVFQ(Side: Integer; var I: TInp; var O: TOut);
+var
+  A, R: TVector;
+  B: TAffineVector;
+begin
+  A := Q4(I, 0);
+  B := V3(I, 4);
+  FillChar(R, SizeOf(R), $CC);
+  if Side = 0 then OVVRF(OA(GCur^.Addr))(@A, @B, @R, I.F[7]) else R := PQVFQ7(GCur^.Port)(A, B, I.F[7]);
+  PutQ(O, R);
+end;
+
+procedure R7_QQFFQ(Side: Integer; var I: TInp; var O: TOut);
+var
+  A, B, R: TVector;
+begin
+  A := Q4(I, 0);
+  B := Q4(I, 4);
+  FillChar(R, SizeOf(R), $CC);
+  if Side = 0 then OVVRFF(OA(GCur^.Addr))(@A, @B, @R, I.F[8], I.F[9])
+  else R := PQQFFQ7(GCur^.Port)(A, B, I.F[8], I.F[9]);
+  PutQ(O, R);
+end;
+
+procedure R7_QQFFvarQ(Side: Integer; var I: TInp; var O: TOut);
+var
+  A, B, R: TVector;
+begin
+  A := Q4(I, 0);
+  B := Q4(I, 4);
+  R := Q4(I, 10);
+  if Side = 0 then OVVRFF(OA(GCur^.Addr))(@A, @B, @R, I.F[8], I.F[9])
+  else PQQFFvarQ7(GCur^.Port)(A, B, I.F[8], I.F[9], R);
+  PutQ(O, R);
+end;
+
+procedure R7_QQFvarQ(Side: Integer; var I: TInp; var O: TOut);
+var
+  A, B, R: TVector;
+begin
+  A := Q4(I, 0);
+  B := Q4(I, 4);
+  R := Q4(I, 9);
+  if Side = 0 then OVVRF(OA(GCur^.Addr))(@A, @B, @R, I.F[8]) else PQQFvarQ7(GCur^.Port)(A, B, I.F[8], R);
+  PutQ(O, R);
+end;
+
+procedure R7_VVvarVF(Side: Integer; var I: TInp; var O: TOut);
+var
+  A, B, R: TAffineVector;
+begin
+  A := V3(I, 0);
+  B := V3(I, 3);
+  R := V3(I, 7);
+  if Side = 0 then OVVRF(OA(GCur^.Addr))(@A, @B, @R, I.F[6]) else PVVvarVF7(GCur^.Port)(A, B, R, I.F[6]);
+  PutV(O, R);
+end;
+
+procedure R7_MMFM(Side: Integer; var I: TInp; var O: TOut);
+var
+  A, B, R: TMatrix;
+  T: Single;
+begin
+  A := M16(I, 0);
+  B := M16(I, 5);
+  T := I.F[Rnd mod 16];
+  if Rnd mod 2 = 0 then
+    T := RndF(-0.5, 1.5);
+  FillChar(R, SizeOf(R), $CC);
+  if Side = 0 then OVVRF(OA(GCur^.Addr))(@A, @B, @R, T) else R := PMMFM7(GCur^.Port)(A, B, T);
+  PutM(O, R);
+end;
+
+procedure R7_varVVvarF(Side: Integer; var I: TInp; var O: TOut);
+var
+  A, B: TAffineVector;
+  F: Single;
+begin
+  A := V3(I, 0);
+  B := V3(I, 3);
+  F := I.F[6];
+  if Side = 0 then OVVR(OA(GCur^.Addr))(@A, @B, @F) else PvarVVvarF7(GCur^.Port)(A, B, F);
+  PutV(O, A);
+  PutS(O, F);
+end;
+
+procedure R7_varQQvarF(Side: Integer; var I: TInp; var O: TOut);
+var
+  A, B: TVector;
+  F: Single;
+begin
+  A := Q4(I, 0);
+  B := Q4(I, 4);
+  F := I.F[8];
+  if Side = 0 then OVVR(OA(GCur^.Addr))(@A, @B, @F) else PvarQQvarF7(GCur^.Port)(A, B, F);
+  PutQ(O, A);
+  PutS(O, F);
+end;
+
+procedure R7_varVVMF(Side: Integer; var I: TInp; var O: TOut);
+var
+  A, B: TAffineVector;
+  M: TMatrix;
+  F: Single;
+begin
+  A := V3(I, 0);
+  B := V3(I, 3);
+  M := M16(I, 3);
+  F := I.F[Rnd mod 16];
+  if Side = 0 then OVVVF(OA(GCur^.Addr))(@A, @B, @M, F) else PvarVVMF7(GCur^.Port)(A, B, M, F);
+  PutV(O, A);
+end;
+
+procedure R7_MvarMvarF(Side: Integer; var I: TInp; var O: TOut);
+var
+  A, R: TMatrix;
+  F: Single;
+begin
+  A := M16(I, 0);
+  R := M16(I, 9);
+  F := I.F[Rnd mod 16];
+  if Side = 0 then OVVR(OA(GCur^.Addr))(@A, @R, @F) else PMvarMvarF7(GCur^.Port)(A, R, F);
+  PutM(O, R);
+  PutS(O, F);
+end;
+
+procedure R7_ByteB(Side: Integer; var I: TInp; var O: TOut);
+var
+  B: Byte;
+begin
+  B := Byte(I.I[0]);
+  if Side = 0 then PutI(O, Ord(OByteB(OA(GCur^.Addr))(B))) else PutI(O, Ord(PByteB7(GCur^.Port)(B)));
+end;
+
+procedure R7_var2f2f(Side: Integer; var I: TInp; var O: TOut);
+var
+  A, B: TVector2f;
+begin
+  A[0] := I.F[0];
+  A[1] := I.F[1];
+  B[0] := I.F[2];
+  B[1] := I.F[3];
+  if Side = 0 then OVR(OA(GCur^.Addr))(@A, @B) else Pvar2f2f7(GCur^.Port)(A, B);
+  PutS(O, A[0]);
+  PutS(O, A[1]);
+end;
+
+{ the lerps of arrays: N records (size per routine) of F[0..] and F[8..], the result into a buffer of 4 vectors }
+procedure R7_LerpN(Side: Integer; var I: TInp; var O: TOut);
+var
+  A, B, R: array[0..15] of Single;
+  N, K: Integer;
+  T: Single;
+begin
+  N := I.I[0] mod 4;
+  I.I[0] := N;
+  for K := 0 to 15 do
+  begin
+    A[K] := I.F[K];
+    B[K] := I.F[(K + 8) mod 16];
+    R[K] := -77;
+  end;
+  T := RndF(-0.5, 1.5);
+  if Rnd mod 4 = 0 then
+    T := I.F[Rnd mod 16];
+  if Side = 0 then OLerpN(OA(GCur^.Addr))(@A, @B, T, N, @R) else PLerpN7(GCur^.Port)(@A, @B, T, N, @R);
+  for K := 0 to 15 do
+    PutS(O, R[K]);
+end;
+
+procedure GenByte(Index: Integer; var I: TInp);
+begin
+  I.I[0] := Index and $FF;
+end;
+
+procedure Add7(const Name: string; Addr: LongWord; NF: Integer; Run: TRunProc; const PortFn; NI: Integer = 0;
+  Gen: TGenProc = nil);
+begin
+  AddK(Name, Addr, NF, Run, PortFn, NI, Gen);
+end;
+
+procedure A7_PByteB7(const Name: string; Addr: LongWord; NF: Integer; Run: TRunProc; F: PByteB7; NI: Integer = 0;
+  Gen: TGenProc = nil);
+begin
+  AddK(Name, Addr, NF, Run, F, NI, Gen);
+end;
+
+procedure A7_PLerpN7(const Name: string; Addr: LongWord; NF: Integer; Run: TRunProc; F: PLerpN7; NI: Integer = 0;
+  Gen: TGenProc = nil);
+begin
+  AddK(Name, Addr, NF, Run, F, NI, Gen);
+end;
+
+procedure A7_PMMB7(const Name: string; Addr: LongWord; NF: Integer; Run: TRunProc; F: PMMB7; NI: Integer = 0;
+  Gen: TGenProc = nil);
+begin
+  AddK(Name, Addr, NF, Run, F, NI, Gen);
+end;
+
+procedure A7_PMMFM7(const Name: string; Addr: LongWord; NF: Integer; Run: TRunProc; F: PMMFM7; NI: Integer = 0;
+  Gen: TGenProc = nil);
+begin
+  AddK(Name, Addr, NF, Run, F, NI, Gen);
+end;
+
+procedure A7_PMvarMvarF7(const Name: string; Addr: LongWord; NF: Integer; Run: TRunProc; F: PMvarMvarF7; NI: Integer = 0;
+  Gen: TGenProc = nil);
+begin
+  AddK(Name, Addr, NF, Run, F, NI, Gen);
+end;
+
+procedure A7_PQFQ7(const Name: string; Addr: LongWord; NF: Integer; Run: TRunProc; F: PQFQ7; NI: Integer = 0;
+  Gen: TGenProc = nil);
+begin
+  AddK(Name, Addr, NF, Run, F, NI, Gen);
+end;
+
+procedure A7_PQFV7(const Name: string; Addr: LongWord; NF: Integer; Run: TRunProc; F: PQFV7; NI: Integer = 0;
+  Gen: TGenProc = nil);
+begin
+  AddK(Name, Addr, NF, Run, F, NI, Gen);
+end;
+
+procedure A7_PQFvarQ7(const Name: string; Addr: LongWord; NF: Integer; Run: TRunProc; F: PQFvarQ7; NI: Integer = 0;
+  Gen: TGenProc = nil);
+begin
+  AddK(Name, Addr, NF, Run, F, NI, Gen);
+end;
+
+procedure A7_PQQFFQ7(const Name: string; Addr: LongWord; NF: Integer; Run: TRunProc; F: PQQFFQ7; NI: Integer = 0;
+  Gen: TGenProc = nil);
+begin
+  AddK(Name, Addr, NF, Run, F, NI, Gen);
+end;
+
+procedure A7_PQQFFvarQ7(const Name: string; Addr: LongWord; NF: Integer; Run: TRunProc; F: PQQFFvarQ7; NI: Integer = 0;
+  Gen: TGenProc = nil);
+begin
+  AddK(Name, Addr, NF, Run, F, NI, Gen);
+end;
+
+procedure A7_PQQFvarQ7(const Name: string; Addr: LongWord; NF: Integer; Run: TRunProc; F: PQQFvarQ7; NI: Integer = 0;
+  Gen: TGenProc = nil);
+begin
+  AddK(Name, Addr, NF, Run, F, NI, Gen);
+end;
+
+procedure A7_PQS7(const Name: string; Addr: LongWord; NF: Integer; Run: TRunProc; F: PQS7; NI: Integer = 0;
+  Gen: TGenProc = nil);
+begin
+  AddK(Name, Addr, NF, Run, F, NI, Gen);
+end;
+
+procedure A7_PQVE7(const Name: string; Addr: LongWord; NF: Integer; Run: TRunProc; F: PQVE7; NI: Integer = 0;
+  Gen: TGenProc = nil);
+begin
+  AddK(Name, Addr, NF, Run, F, NI, Gen);
+end;
+
+procedure A7_PQVFQ7(const Name: string; Addr: LongWord; NF: Integer; Run: TRunProc; F: PQVFQ7; NI: Integer = 0;
+  Gen: TGenProc = nil);
+begin
+  AddK(Name, Addr, NF, Run, F, NI, Gen);
+end;
+
+procedure A7_PQVvarQ7(const Name: string; Addr: LongWord; NF: Integer; Run: TRunProc; F: PQVvarQ7; NI: Integer = 0;
+  Gen: TGenProc = nil);
+begin
+  AddK(Name, Addr, NF, Run, F, NI, Gen);
+end;
+
+procedure A7_PSinCosE7(const Name: string; Addr: LongWord; NF: Integer; Run: TRunProc; F: PSinCosE7; NI: Integer = 0;
+  Gen: TGenProc = nil);
+begin
+  AddK(Name, Addr, NF, Run, F, NI, Gen);
+end;
+
+procedure A7_PVFvarV7(const Name: string; Addr: LongWord; NF: Integer; Run: TRunProc; F: PVFvarV7; NI: Integer = 0;
+  Gen: TGenProc = nil);
+begin
+  AddK(Name, Addr, NF, Run, F, NI, Gen);
+end;
+
+procedure A7_PVVvarQ7(const Name: string; Addr: LongWord; NF: Integer; Run: TRunProc; F: PVVvarQ7; NI: Integer = 0;
+  Gen: TGenProc = nil);
+begin
+  AddK(Name, Addr, NF, Run, F, NI, Gen);
+end;
+
+procedure A7_PVVvarVF7(const Name: string; Addr: LongWord; NF: Integer; Run: TRunProc; F: PVVvarVF7; NI: Integer = 0;
+  Gen: TGenProc = nil);
+begin
+  AddK(Name, Addr, NF, Run, F, NI, Gen);
+end;
+
+procedure A7_Pvar2f2f7(const Name: string; Addr: LongWord; NF: Integer; Run: TRunProc; F: Pvar2f2f7; NI: Integer = 0;
+  Gen: TGenProc = nil);
+begin
+  AddK(Name, Addr, NF, Run, F, NI, Gen);
+end;
+
+procedure A7_PvarQF7(const Name: string; Addr: LongWord; NF: Integer; Run: TRunProc; F: PvarQF7; NI: Integer = 0;
+  Gen: TGenProc = nil);
+begin
+  AddK(Name, Addr, NF, Run, F, NI, Gen);
+end;
+
+procedure A7_PvarQQvarF7(const Name: string; Addr: LongWord; NF: Integer; Run: TRunProc; F: PvarQQvarF7; NI: Integer = 0;
+  Gen: TGenProc = nil);
+begin
+  AddK(Name, Addr, NF, Run, F, NI, Gen);
+end;
+
+procedure A7_PvarQVF7(const Name: string; Addr: LongWord; NF: Integer; Run: TRunProc; F: PvarQVF7; NI: Integer = 0;
+  Gen: TGenProc = nil);
+begin
+  AddK(Name, Addr, NF, Run, F, NI, Gen);
+end;
+
+procedure A7_PvarVQ7(const Name: string; Addr: LongWord; NF: Integer; Run: TRunProc; F: PvarVQ7; NI: Integer = 0;
+  Gen: TGenProc = nil);
+begin
+  AddK(Name, Addr, NF, Run, F, NI, Gen);
+end;
+
+procedure A7_PvarVV7(const Name: string; Addr: LongWord; NF: Integer; Run: TRunProc; F: PvarVV7; NI: Integer = 0;
+  Gen: TGenProc = nil);
+begin
+  AddK(Name, Addr, NF, Run, F, NI, Gen);
+end;
+
+procedure A7_PvarVVF7(const Name: string; Addr: LongWord; NF: Integer; Run: TRunProc; F: PvarVVF7; NI: Integer = 0;
+  Gen: TGenProc = nil);
+begin
+  AddK(Name, Addr, NF, Run, F, NI, Gen);
+end;
+
+procedure A7_PvarVVMF7(const Name: string; Addr: LongWord; NF: Integer; Run: TRunProc; F: PvarVVMF7; NI: Integer = 0;
+  Gen: TGenProc = nil);
+begin
+  AddK(Name, Addr, NF, Run, F, NI, Gen);
+end;
+
+procedure A7_PvarVVvarF7(const Name: string; Addr: LongWord; NF: Integer; Run: TRunProc; F: PvarVVvarF7; NI: Integer = 0;
+  Gen: TGenProc = nil);
+begin
+  AddK(Name, Addr, NF, Run, F, NI, Gen);
+end;
+
+procedure Register7;
+begin
+  A7_PQFV7('x Q,F->V', $4A23D4, 5, R7_QFV, Sub_004A23D4);
+  A7_PQFV7('x Q,F->V', $4A260C, 5, R7_QFV, Sub_004A260C);
+  A7_PvarVV7('x var V,V', $4A23F8, 6, R7_varVV, Sub_004A23F8);
+  A7_PvarVV7('x var V,V', $4A2630, 6, R7_varVV, Sub_004A2630);
+  A7_PvarVV7('x var V,V', $4A3648, 6, R7_varVV, Sub_004A3648);
+  A7_PvarVQ7('x var V,Q', $4A2414, 7, R7_varVQ, Sub_004A2414);
+  A7_PVVvarQ7('x V,V,var Q', $4A253C, 10, R7_VVvarQ, Sub_004A253C);
+  A7_PQVvarQ7('x Q,V,var Q', $4A255C, 11, R7_QVvarQ, Sub_004A255C);
+  A7_PvarQF7('x var Q,F', $4A35F4, 5, R7_varQF, Sub_004A35F4);
+  A7_PQFQ7('x Q,F->Q', $4A36CC, 5, R7_QFQ, Sub_004A36CC);
+  A7_PQFvarQ7('x Q,F,var Q', $4A36F8, 9, R7_QFvarQ, Sub_004A36F8);
+  A7_PVFvarV7('x V,F,var V', $4A36AC, 7, R7_VFvarV, Sub_004A36AC);
+  A7_PQVE7('x Q,V->Extended', $4A2A08, 7, R7_QVE, Sub_004A2A08);
+  A7_PMMB7('x M,M->Boolean', $4A3768, 16, R7_MMB, Sub_004A3768);
+  A7_PQS7('x Q->Single', $4A6D94, 4, R7_QS, Sub_004A6D94);
+  AddVS($4A6D7C, Sub_004A6D7C);
+  AddVVVS($4A6D20, Sub_004A6D20);
+  AddEE($4A67D4, Sub_004A67D4);
+  A7_PSinCosE7('x SinCos(Extended)', $4A6624, 0, R7_SinCosE, Sub_004A6624, 0, GenExts);
+  Tests[High(Tests)].NE := 1;
+  A7_PvarQVF7('x var Q,V,F', $4A3A48, 8, R7_varQVF, Sub_004A3A48);
+  A7_PvarQVF7('x var Q,V,F', $4A3AC4, 8, R7_varQVF, Sub_004A3AC4);
+  A7_PvarVVF7('x var V,V,F', $4A3A84, 7, R7_varVVF, Sub_004A3A84);
+  A7_PQVFQ7('x Q,V,F->Q', $4A3B00, 8, R7_QVFQ, Sub_004A3B00);
+  A7_PQVFQ7('x Q,V,F->Q', $4A3B68, 8, R7_QVFQ, Sub_004A3B68);
+  AddVVFV($4A3B34, Sub_004A3B34);
+  A7_PQQFFQ7('x Q,Q,F,F->Q', $4A2888, 10, R7_QQFFQ, Sub_004A2888);
+  A7_PQQFFvarQ7('x Q,Q,F,F,var Q', $4A28D4, 14, R7_QQFFvarQ, Sub_004A28D4);
+  A7_PQQFvarQ7('x Q,Q,F,var Q', $4A2968, 13, R7_QQFvarQ, Sub_004A2968);
+  A7_PVVvarVF7('x V,V,var V,F', $4A27A4, 10, R7_VVvarVF, Sub_004A27A4);
+  A7_PMMFM7('x M,M,T->M', $4A2C34, 16, R7_MMFM, Sub_004A2C34);
+  A7_PvarVVvarF7('x var V,V,var F', $4A2694, 7, R7_varVVvarF, Sub_004A2694);
+  A7_PvarVVvarF7('x var V,V,var F', $4A2784, 7, R7_varVVvarF, Sub_004A2784);
+  A7_PvarVVvarF7('x var V,V,var F', $4A2868, 7, R7_varVVvarF, Sub_004A2868);
+  A7_PvarQQvarF7('x var Q,Q,var F', $4A280C, 9, R7_varQQvarF, Sub_004A280C);
+  A7_PvarVVMF7('x var V,V,M,F', $4A26B4, 16, R7_varVVMF, Sub_004A26B4);
+  A7_PvarVVMF7('x var V,V,M,F', $4A2718, 16, R7_varVVMF, Sub_004A2718);
+  A7_PMvarMvarF7('x M,var M,var F', $4A5110, 16, R7_MvarMvarF, Sub_004A5110);
+  { 0x4A2F68 / 0x4A3084: 3DNow! code (femms, pfmul; the dispatchers below take it only when vSIMD = 1), an
+    illegal instruction on this CPU: not compared }
+  A7_PLerpN7('x lerp array', $4A2FDC, 16, R7_LerpN, Sub_004A2FDC, 1);
+  A7_PLerpN7('x lerp array', $4A3140, 16, R7_LerpN, Sub_004A3140, 1);
+  AddQQQ($4A238C, Sub_004A238C);
+  AddQQQ($4A257C, Sub_004A257C);
+  AddQQvarQ($4A25C4, Sub_004A25C4);
+  AddvarQQ($4A2430, Sub_004A2430);
+  AddvarQQ($4A264C, Sub_004A264C);
+  AddvarQQ($4A3664, Sub_004A3664);
+  A7_PByteB7('x Byte->Boolean', $50FC1C, 0, R7_ByteB, Sub_0050FC1C, 1, GenByte);
+  A7_PByteB7('x Byte->Boolean', $50FC28, 0, R7_ByteB, Sub_0050FC28, 1, GenByte);
+  A7_Pvar2f2f7('x var 2f,2f', $50FC34, 4, R7_var2f2f, Sub_0050FC34);
+  A7_Pvar2f2f7('x var 2f,2f', $50FC40, 4, R7_var2f2f, Sub_0050FC40);
+  A7_Pvar2f2f7('x var 2f,2f', $50FC70, 4, R7_var2f2f, Sub_0050FC70);
+end;
+
+{ ---- part 8: XMath quadrangles (fixed arrays of 4 points in the original, by reference; open arrays in the port)
+  and the field of view ---- }
+
+type
+  OQdQdS = function(A, B: Pointer): Extended;
+  OQdQdB = function(A, B: Pointer): Boolean;
+  OQdSS = function(A: Pointer; X, Y: Single): Extended;
+  OQdVV = function(A, P1, P2: Pointer): Extended;
+  OFov = function(P, D: Pointer; Angle: Single; Pt: Pointer): Boolean;
+
+  TQd8 = array[0..3] of TAffineVector;
+
+{ two quadrangles of 4 points (x, z of F[0..7] and F[8..15], y from the seed): axis-aligned boxes, rotated ones or
+  random points }
+procedure GenQuads(Index: Integer; var I: TInp);
+var
+  K: Integer;
+begin
+  GenSinglesPlain(Index, I);
+  if Index mod 3 = 0 then
+    for K := 0 to 15 do
+      I.F[K] := Round(RndF(-20, 20));
+  I.I[0] := Integer(Rnd);
+end;
+
+function Quad8(const I: TInp; K0: Integer): TQd8;
+var
+  K: Integer;
+begin
+  for K := 0 to 3 do
+  begin
+    Result[K][0] := I.F[(K0 + 2 * K) mod 16];
+    Result[K][1] := I.F[(K0 + 2 * K + 5) mod 16];
+    Result[K][2] := I.F[(K0 + 2 * K + 1) mod 16];
+  end;
+end;
+
+procedure R8_QdQdS(Side: Integer; var I: TInp; var O: TOut);
+var
+  A, B: TQd8;
+begin
+  A := Quad8(I, 0);
+  B := Quad8(I, 8);
+  if Side = 0 then PutE(O, OQdQdS(OA($510088))(@A, @B)) else PutE(O, Sub_00510088(A, B));
+end;
+
+procedure R8_QdQdB(Side: Integer; var I: TInp; var O: TOut);
+var
+  A, B: TQd8;
+begin
+  A := Quad8(I, 0);
+  B := Quad8(I, 8);
+  if Side = 0 then PutBool(O, OQdQdB(OA($510220))(@A, @B)) else PutBool(O, Sub_00510220(A, B));
+end;
+
+procedure R8_QdSS(Side: Integer; var I: TInp; var O: TOut);
+var
+  A: TQd8;
+begin
+  A := Quad8(I, 0);
+  if Side = 0 then PutE(O, OQdSS(OA($510190))(@A, I.F[8], I.F[9])) else PutE(O, Sub_00510190(A, I.F[8], I.F[9]));
+end;
+
+procedure R8_QdVV(Side: Integer; var I: TInp; var O: TOut);
+var
+  A: TQd8;
+  P1, P2: TAffineVector;
+begin
+  A := Quad8(I, 0);
+  P1 := V3(I, 8);
+  P2 := V3(I, 11);
+  if Side = 0 then PutE(O, OQdVV(OA($510324))(@A, @P1, @P2)) else PutE(O, Sub_00510324(A, P1, P2));
+end;
+
+procedure R8_Fov(Side: Integer; var I: TInp; var O: TOut);
+var
+  P, D, Pt: TAffineVector;
+begin
+  P := V3(I, 0);
+  D := V3(I, 3);
+  Pt := V3(I, 6);
+  if Side = 0 then PutBool(O, OFov(OA($510414))(@P, @D, I.F[9], @Pt)) else PutBool(O, Sub_00510414(P, D, I.F[9], Pt));
+end;
+
+procedure Register8;
+begin
+  Add('XMath.QuadranglesDistance', $510088, 16, 0, 0, False, GenQuads, R8_QdQdS);
+  Add('XMath.QuadranglesIntersect', $510220, 16, 0, 0, False, GenQuads, R8_QdQdB);
+  Add('XMath.QuadrangleDistanceToPoint', $510190, 10, 0, 0, False, GenQuads, R8_QdSS);
+  Add('XMath.QuadrangleSegmentDistance', $510324, 14, 0, 0, False, GenQuads, R8_QdVV);
+  Add('XMath.IsPointInFOV', $510414, 10, 0, 0, False, GenSingles, R8_Fov);
+  Add('XMath.IsPointInFOV (plain)', $510414, 10, 0, 0, False, GenSinglesPlain, R8_Fov);
+end;
+
+{ ---- part 9: ValueReader (enumeration names and their parsers, packing, launch angle), OSWParticleFX mode
+  names, XSpacePartition box/ray test, XDScriptEditor bit helpers and key names ---- }
+
+type
+  OByteStr = procedure(Mode: Byte; var R: Pointer);
+  OStrByte = function(S: Pointer): Byte;
+  OStrByteByte = function(S: Pointer; D: Byte): Byte;
+  PByteStr9 = function(Mode: Byte): AnsiString;
+  PStrByte9 = function(const S: AnsiString): Byte;
+
+  TNameTest = record
+    Addr: LongWord;
+    Count: Integer;
+    Fn: PByteStr9;
+  end;
+
+var
+  NamePool: array of AnsiString;
+  NameTests: array of TNameTest;
+
+procedure AddPool(const S: AnsiString);
+begin
+  SetLength(NamePool, Length(NamePool) + 1);
+  NamePool[High(NamePool)] := S;
+end;
+
+{ a name of the pool (some with another case, cut or extended), or junk }
+procedure GenName(Index: Integer; var I: TInp);
+var
+  K: Integer;
+begin
+  I.I[0] := Integer(Rnd mod 8);
+  I.I[1] := Integer(Rnd mod 4);
+  if (Length(NamePool) > 0) and (Rnd mod 8 <> 0) then
+  begin
+    I.S := NamePool[Rnd mod LongWord(Length(NamePool))];
+    case Rnd mod 6 of
+      0: I.S := UpperCase(I.S);
+      1: I.S := LowerCase(I.S);
+      2: I.S := Copy(I.S, 1, Length(I.S) - 1);
+      3: I.S := I.S + ' ';
+    end;
+  end
+  else
+  begin
+    I.S := '';
+    for K := 1 to Integer(Rnd mod 6) do
+      I.S := I.S + AnsiChar(32 + Rnd mod 95);
+  end;
+end;
+
+function FindNameTest(Addr: LongWord): Integer;
+var
+  K: Integer;
+begin
+  for K := 0 to High(NameTests) do
+    if NameTests[K].Addr = Addr then
+      Exit(K);
+  Result := -1;
+end;
+
+procedure R9_Name(Side: Integer; var I: TInp; var O: TOut);
+var
+  T: Integer;
+  M: Byte;
+  R: Pointer;
+begin
+  T := FindNameTest(GCur^.Addr);
+  M := Byte(I.I[0] mod NameTests[T].Count);
+  I.I[0] := M;
+  if Side = 0 then
+  begin
+    R := nil;
+    OByteStr(OA(GCur^.Addr))(M, R);
+    O.Text := OStr(R);
+  end
+  else
+    O.Text := NameTests[T].Fn(M);
+end;
+
+procedure R9_Parse(Side: Integer; var I: TInp; var O: TOut);
+begin
+  if Side = 0 then PutI(O, OStrByte(OA(GCur^.Addr))(DStr(I.S))) else PutI(O, PStrByte9(GCur^.Port)(I.S));
+end;
+
+procedure AddName(Addr: LongWord; Count: Integer; F: PByteStr9);
+var
+  K: Integer;
+begin
+  K := Length(NameTests);
+  SetLength(NameTests, K + 1);
+  NameTests[K].Addr := Addr;
+  NameTests[K].Count := Count;
+  NameTests[K].Fn := F;
+  for K := 0 to Count - 1 do
+    AddPool(F(K));
+  Add(Format('ValueReader name 0x%.6X', [Addr]), Addr, 0, 0, 1, False, GenName, R9_Name);
+end;
+
+procedure AddParse(Addr: LongWord; F: PStrByte9);
+begin
+  Add(Format('ValueReader parse 0x%.6X', [Addr]), Addr, 0, 0, 0, True, GenName, R9_Parse);
+  Move(F, Tests[High(Tests)].Port, SizeOf(Pointer));
+end;
+
+procedure Register9Names;
+begin
+  AddName($846DC4, 3, PlayerControlModeName);
+  AddName($846E1C, 7, AnimationModeName);
+  AddName($846E74, 3, AnimationCyclesModeName);
+  AddName($846ECC, 2, VerticalAlignmentName);
+  AddName($846F04, 2, HorizontalAlignmentName);
+  AddName($846F3C, 7, PickingModeName);
+  AddName($846F74, 2, Sub_00846F74);
+  AddName($846FCC, 2, Sub_00846FCC);
+  AddName($847024, 2, Sub_00847024);
+  AddName($84707C, 6, MovementModeName);
+  AddName($847144, 5, GridFormatName);
+  AddName($847164, 3, RelativePositionName);
+  AddName($847184, 4, RelativeQuarterName);
+  AddName($8471DC, 2, Sub_008471DC);
+  AddName($847234, 4, Sub_00847234);
+  AddName($84728C, 3, Sub_0084728C);
+  AddName($8472C4, 1, Sub_008472C4);
+  AddParse($846DE4, Sub_00846DE4);
+  AddParse($846E3C, Sub_00846E3C);
+  AddParse($846E94, Sub_00846E94);
+  AddParse($846EEC, Sub_00846EEC);
+  AddParse($846F24, Sub_00846F24);
+  AddParse($846F5C, Sub_00846F5C);
+  AddParse($846F94, Sub_00846F94);
+  AddParse($846FEC, Sub_00846FEC);
+  AddParse($847044, Sub_00847044);
+  AddParse($84709C, Sub_0084709C);
+  AddParse($8470D4, Sub_008470D4);
+  AddParse($84710C, Sub_0084710C);
+  AddParse($8471A4, Sub_008471A4);
+  AddParse($8471FC, Sub_008471FC);
+  AddParse($847254, Sub_00847254);
+  AddParse($8472AC, Sub_008472AC);
+  AddParse($8472E4, Sub_008472E4);
+  AddParse($8472FC, Sub_008472FC);
+end;
+
+type
+  OStr3Str = procedure(A, B, C: Pointer; var R: Pointer);
+  OHiLo = function(Hi, Lo: Integer): Int64;
+  OVarABXY = procedure(A, B: Pointer; X, Y: Single);
+  OWW = function(A, B: SmallInt): Integer;
+  OIIW = function(V, Index: Integer): Integer;
+  OBB = function(A, B: Byte): Integer;
+  OWIB = function(V: SmallInt; Index: Integer): Integer;
+  OVVSS = function(A, B: Pointer; S: Single): Extended;
+  OPPP = function(A, B, C: Pointer): Boolean;
+  OBBB = function(A, B: Byte): Boolean;
+  OPB = procedure(A: Pointer; B: Byte);
+  OPW = function(P: Pointer): Integer;
+
+procedure R9_PfxFrom(Side: Integer; var I: TInp; var O: TOut);
+var
+  D: Byte;
+  R: Integer;
+begin
+  D := Byte(I.I[1] mod 2);
+  if Side = 0 then R := OStrByteByte(OA(GCur^.Addr))(DStr(I.S), D)
+  else
+    case GCur^.Addr of
+      $888A9C: R := Ord(Sub_00888A9C(I.S, TOSWSourcePFXVelocityMode(D)));
+      $888AEC: R := Ord(Sub_00888AEC(I.S, TOSWSourcePFXDispersionMode(D)));
+      $888B3C: R := Ord(Sub_00888B3C(I.S, TOSWSourcePFXProgressMode(D)));
+    else
+      R := Ord(Sub_00888B8C(I.S, TOSWSourcePFXPositionMode(D)));
+    end;
+  PutI(O, R and $FF);
+end;
+
+procedure R9_PfxTo(Side: Integer; var I: TInp; var O: TOut);
+var
+  V: Byte;
+  R: Pointer;
+begin
+  if GCur^.Addr = $888B70 then V := Byte(I.I[0] mod 3) else V := Byte(I.I[0] mod 2);
+  I.I[0] := V;
+  if Side = 0 then
+  begin
+    R := nil;
+    OByteStr(OA(GCur^.Addr))(V, R);
+    O.Text := OStr(R);
+  end
+  else
+    case GCur^.Addr of
+      $888AD0: O.Text := Sub_00888AD0(TOSWSourcePFXVelocityMode(V));
+      $888B20: O.Text := Sub_00888B20(TOSWSourcePFXDispersionMode(V));
+      $888B70: O.Text := Sub_00888B70(TOSWSourcePFXProgressMode(V));
+    else
+      O.Text := Sub_00888BC0(TOSWSourcePFXPositionMode(V));
+    end;
+end;
+
+procedure GenPfx(Index: Integer; var I: TInp);
+const
+  Names: array[0..11] of AnsiString = ('svmAbsolute', 'svmRelative', 'spmAbsoluteOffset', 'spmRelative',
+    'sdmFast', 'sdmIsotropic', 'spmBurst', 'spmRingExp', 'spmIsoExp', 'SVMRELATIVE', 'x', '');
+begin
+  I.S := Names[Rnd mod 12];
+  if Rnd mod 4 = 0 then
+    I.S := LowerCase(I.S);
+  I.I[0] := Integer(Rnd mod 8);
+  I.I[1] := Integer(Rnd mod 8);
+end;
+
+procedure GenVendorLine(Index: Integer; var I: TInp);
+const
+  P: array[0..9] of AnsiString = ('#vendor_ifdef', ' ', 'NVidia', 'ATI', '#', 'x', '  #vendor_ifdef', ';', 'Intel',
+    '#vendor_ifdef VMWare');
+var
+  K: Integer;
+begin
+  I.S := '';
+  for K := 1 to 1 + Integer(Rnd mod 5) do
+    I.S := I.S + P[Rnd mod 10];
+  I.I[0] := Integer(Rnd mod 3);
+end;
+
+procedure R9_LinePrefix(Side: Integer; var I: TInp; var O: TOut);
+const
+  Seps: array[0..2] of AnsiString = (' ', ';', '');
+  Pre: array[0..2] of AnsiString = ('#vendor_ifdef', '#', '');
+var
+  R: Pointer;
+  S2, S3: AnsiString;
+begin
+  S2 := Seps[I.I[0] mod 3];
+  S3 := Pre[Rnd mod 3];
+  if Side = 0 then
+  begin
+    R := nil;
+    OStr3Str(OA($847FD0))(DStrN(I.S, 0), DStrN(S2, 1), DStrN(S3, 2), R);
+    O.Text := OStr(R);
+  end
+  else
+    O.Text := Sub_00847FD0(I.S, S2, S3);
+end;
+
+procedure R9_Digits(Side: Integer; var I: TInp; var O: TOut);
+begin
+  if Side = 0 then PutBool(O, OStrB(OA($848484))(DStr(I.S))) else PutBool(O, Sub_00848484(I.S));
+end;
+
+procedure R9_MakeInt64(Side: Integer; var I: TInp; var O: TOut);
+var
+  R: Int64;
+begin
+  if Side = 0 then R := OHiLo(OA($8484AC))(I.I[0], I.I[1]) else R := MakeInt64(I.I[0], I.I[1]);
+  PutB(O, 'd', R, 8);
+end;
+
+procedure R9_SetAB(Side: Integer; var I: TInp; var O: TOut);
+var
+  A, B: Single;
+begin
+  A := -1;
+  B := -2;
+  if Side = 0 then OVarABXY(OA($8484D0))(@A, @B, I.F[0], I.F[1]) else Sub_008484D0(A, B, I.F[0], I.F[1]);
+  PutS(O, A);
+  PutS(O, B);
+end;
+
+procedure R9_Packs(Side: Integer; var I: TInp; var O: TOut);
+var
+  K: Integer;
+begin
+  K := I.I[2] and 1;
+  if Side = 0 then
+  begin
+    PutI(O, OWW(OA($8484E4))(SmallInt(I.I[0]), SmallInt(I.I[1])));
+    PutI(O, SmallInt(OIIW(OA($8484F8))(I.I[0], K)));
+    PutI(O, Word(OBB(OA($848508))(Byte(I.I[0]), Byte(I.I[1]))));
+    PutI(O, Byte(OWIB(OA($84851C))(SmallInt(I.I[1]), K)));
+  end
+  else
+  begin
+    PutI(O, PackWordsTail(SmallInt(I.I[0]), SmallInt(I.I[1])));
+    PutI(O, UnpackWord(I.I[0], K));
+    PutI(O, Word(PackFlagsTail(Byte(I.I[0]), Byte(I.I[1]))));
+    PutI(O, UnpackFlag(SmallInt(I.I[1]), K));
+  end;
+end;
+
+procedure GenInts(Index: Integer; var I: TInp);
+begin
+  I.I[0] := Integer(Rnd);
+  I.I[1] := Integer(Rnd);
+  I.I[2] := Integer(Rnd);
+end;
+
+procedure R9_Launch(Side: Integer; var I: TInp; var O: TOut);
+var
+  A, B: TAffineVector;
+begin
+  A := V3(I, 0);
+  B := V3(I, 3);
+  if Side = 0 then PutE(O, OVVSS(OA(GCur^.Addr))(@A, @B, I.F[6]))
+  else if GCur^.Addr = $847314 then PutE(O, LaunchAngle(A, B, I.F[6]))
+  else PutE(O, ArrowSpeedFromAngle(A, B, I.F[6]));
+end;
+
+procedure GenLaunch(Index: Integer; var I: TInp);
+var
+  K: Integer;
+begin
+  GenSinglesPlain(Index, I);
+  if Rnd mod 2 = 0 then
+  begin
+    for K := 0 to 5 do
+      I.F[K] := RndF(-300, 300);
+    I.F[6] := RndF(1, 200);
+    if Rnd mod 2 = 0 then
+      I.F[6] := RndF(0, 89);
+  end;
+  if Rnd mod 8 = 0 then
+    I.F[Rnd mod 7] := GenS(Index);
+end;
+
+procedure R9_BBRay(Side: Integer; var I: TInp; var O: TOut);
+var
+  BB: TXSpaceCube;
+  Mn, Mx, P, T: TAffineVector;
+  K: Integer;
+begin
+  for K := 0 to 2 do
+  begin
+    Mn[K] := Min(I.F[K], I.F[K + 3]);
+    Mx[K] := Max(I.F[K], I.F[K + 3]);
+  end;
+  for K := 0 to 7 do
+  begin
+    if K and 1 = 0 then BB[K][0] := Mn[0] else BB[K][0] := Mx[0];
+    if K and 2 = 0 then BB[K][1] := Mn[1] else BB[K][1] := Mx[1];
+    if K < 4 then BB[K][2] := Mn[2] else BB[K][2] := Mx[2];
+    BB[K][3] := 1;
+  end;
+  { the corners of a face in order around it }
+  for K := 0 to 1 do
+  begin
+    P := AffineVectorFromVector(BB[K * 4 + 2]);
+    BB[K * 4 + 2] := BB[K * 4 + 3];
+    BB[K * 4 + 3] := VectorMake(P, 1);
+  end;
+  if Rnd mod 8 = 0 then
+    BB[Rnd mod 8][Rnd mod 3] := I.F[Rnd mod 16];
+  P := V3(I, 6);
+  T := V3(I, 9);
+  if Side = 0 then PutBool(O, OPPP(OA($4C5798))(@BB, @P, @T))
+  else PutBool(O, Sub_004C5798(OSWScene.THmgBoundingBox(BB), P, T));
+end;
+
+{ XDScriptEditor BitSet 0x5F9B88, SetBit 0x5F9B90, StringToVKey 0x5F9DE8: not in the unit's interface, not called
+  here }
+
+procedure Register9;
+begin
+  Register9Names;
+  Add('OSWParticleFX.VelocityModeFromString', $888A9C, 0, 0, 2, True, GenPfx, R9_PfxFrom);
+  Add('OSWParticleFX.DispersionModeFromString', $888AEC, 0, 0, 2, True, GenPfx, R9_PfxFrom);
+  Add('OSWParticleFX.ProgressModeFromString', $888B3C, 0, 0, 2, True, GenPfx, R9_PfxFrom);
+  Add('OSWParticleFX.PositionModeFromString', $888B8C, 0, 0, 2, True, GenPfx, R9_PfxFrom);
+  Add('OSWParticleFX.VelocityModeToString', $888AD0, 0, 0, 1, False, GenPfx, R9_PfxTo);
+  Add('OSWParticleFX.DispersionModeToString', $888B20, 0, 0, 1, False, GenPfx, R9_PfxTo);
+  Add('OSWParticleFX.ProgressModeToString', $888B70, 0, 0, 1, False, GenPfx, R9_PfxTo);
+  Add('OSWParticleFX.PositionModeToString', $888BC0, 0, 0, 1, False, GenPfx, R9_PfxTo);
+  Add('ValueReader.LinePrefixValue', $847FD0, 0, 0, 1, True, GenVendorLine, R9_LinePrefix);
+  Add('ValueReader.IsDigits', $848484, 0, 0, 0, True, GenNumText, R9_Digits);
+  Add('ValueReader.MakeInt64', $8484AC, 0, 0, 2, False, GenInts, R9_MakeInt64);
+  Add('ValueReader.SetPair', $8484D0, 2, 0, 0, False, GenSingles, R9_SetAB);
+  Add('ValueReader.Pack/Unpack words, flags', $8484E4, 0, 0, 3, False, GenInts, R9_Packs);
+  Add('ValueReader.LaunchAngle', $847314, 7, 0, 0, False, GenLaunch, R9_Launch);
+  Add('ValueReader.ArrowSpeedFromAngle', $8474B8, 7, 0, 0, False, GenLaunch, R9_Launch);
+  Add('XSpacePartition.BBIntersectsRay', $4C5798, 12, 0, 0, False, GenSinglesPlain, R9_BBRay);
+end;
+
+{ ---- part 10: Delphi 7 SysUtils string routines the port takes from FPC's SysUtils ---- }
+
+type
+  OSSI10 = function(A, B: Pointer): Integer;
+  OSSB10 = function(A, B: Pointer): Boolean;
+
+procedure GenCase(Index: Integer; var I: TInp);
+const
+  W: array[0..11] of AnsiString = ('abc', 'ABC', 'Abc', 'abd', 'ab', '', 'a'#0'b', 'Zz', '[', '`', '{', #$E4#$C4);
+begin
+  if Rnd mod 2 = 0 then
+  begin
+    GenText(Index, I);
+    I.S := Copy(I.S, 1, 1 + Integer(Rnd mod 12));
+  end
+  else
+    I.S := W[Rnd mod 12] + W[Rnd mod 12];
+  I.I[0] := Integer(Rnd mod 12);
+end;
+
+function Other10(const I: TInp): AnsiString;
+const
+  W: array[0..11] of AnsiString = ('abc', 'ABC', 'Abc', 'abd', 'ab', '', 'a'#0'b', 'Zz', '[', '`', '{', #$E4#$C4);
+begin
+  case I.I[0] mod 4 of
+    0: Result := UpperCase(I.S);
+    1: Result := I.S;
+    2: Result := W[I.I[0]];
+  else
+    Result := LowerCase(I.S) + 'x';
+  end;
+end;
+
+procedure R10_Upper(Side: Integer; var I: TInp; var O: TOut);
+var
+  R: Pointer;
+begin
+  if Side = 0 then
+  begin
+    R := nil;
+    OStrStr(OA(GCur^.Addr))(DStr(I.S), R);
+    O.Text := OStr(R);
+  end
+  else
+    case GCur^.Addr of
+      $40BCEC: O.Text := UpperCase(I.S);
+      $40BD3C: O.Text := LowerCase(I.S);
+      $40BE88: O.Text := D7AnsiLowerCase(I.S);
+    else
+      O.Text := D7AnsiUpperCase(I.S);
+    end;
+end;
+
+procedure R10_Cmp(Side: Integer; var I: TInp; var O: TOut);
+var
+  B: AnsiString;
+  R: Integer;
+begin
+  B := Other10(I);
+  if Side = 0 then R := OSSI10(OA(GCur^.Addr))(DStrN(I.S, 0), DStrN(B, 1))
+  else if GCur^.Addr = $40BD8C then R := CompareStr(I.S, B)
+  else if GCur^.Addr = $40BEF4 then R := D7AnsiCompareText(I.S, B)
+  else R := CompareText(I.S, B);
+  PutI(O, R);
+end;
+
+procedure R10_Same(Side: Integer; var I: TInp; var O: TOut);
+var
+  B: AnsiString;
+begin
+  B := Other10(I);
+  if Side = 0 then PutBool(O, OSSB10(OA(GCur^.Addr))(DStrN(I.S, 0), DStrN(B, 1)))
+  else if GCur^.Addr = $40BF2C then PutBool(O, D7AnsiSameText(I.S, B))
+  else PutBool(O, SameText(I.S, B));
+end;
+
+procedure Register10;
+begin
+  Add('SysUtils.UpperCase', $40BCEC, 0, 0, 0, True, GenCase, R10_Upper);
+  Add('SysUtils.LowerCase', $40BD3C, 0, 0, 0, True, GenCase, R10_Upper);
+  Add('SysUtils.AnsiUpperCase', $40BE54, 0, 0, 0, True, GenCase, R10_Upper);
+  Add('SysUtils.CompareStr', $40BD8C, 0, 0, 1, True, GenCase, R10_Cmp);
+  Add('SysUtils.CompareText', $40BDDC, 0, 0, 1, True, GenCase, R10_Cmp);
+  Add('SysUtils.SameText', $40BE30, 0, 0, 1, True, GenCase, R10_Same);
+  Add('SysUtils.AnsiLowerCase', $40BE88, 0, 0, 0, True, GenCase, R10_Upper);
+  Add('SysUtils.AnsiCompareText', $40BEF4, 0, 0, 1, True, GenCase, R10_Cmp);
+  Add('SysUtils.AnsiSameText', $40BF2C, 0, 0, 1, True, GenCase, R10_Same);
+end;
+
+{ ---- part 11: SysUtils.Format 0x40DDF8 (the port calls FPC's Format): the arguments as Delphi 7 TVarRec (value at
+  0, VType at 4) for the original and as FPC's array of const for the port ---- }
+
+type
+  TD7VarRec = packed record
+    Value: Pointer;
+    VType: Byte;
+    Pad: array[0..2] of Byte;
+  end;
+  OFormat = procedure(Fmt: Pointer; Args: Pointer; High: Integer; var R: Pointer);
+
+  TFmtArgs = record
+    N: Integer;
+    Kind: array[0..5] of AnsiChar;   { i integer, e extended, s string, c char, 6 Int64 }
+    Ints: array[0..5] of Integer;
+    Exts: array[0..5] of Extended;
+    I64s: array[0..5] of Int64;
+    Strs: array[0..5] of AnsiString;
+  end;
+
+var
+  FmtA: TFmtArgs;
+
+procedure GenFormat(Index: Integer; var I: TInp);
+const
+  IntP: array[0..11] of AnsiString = ('%d', '%5d', '%-5d', '%.3d', '%x', '%.8x', '%u', '%X', '%0:d', '%3x', '%.0d',
+    '%-8.3d');
+  { not here: '%e' (Delphi 7: 15 digits, FPC 17), '%g' without a precision (15 / 17), '%.4g' (exponent digits:
+    'E005' / 'E5'), more than 18 significant digits with %f / %n (Delphi 7 writes zeros), and values of 1E18 or
+    more with %f / %n (Delphi 7 switches to the general format): the port's Format differs there (see R11_FormatG
+    for %g); the values are kept below 1E6 }
+  ExtP: array[0..13] of AnsiString = ('%f', '%.2f', '%.0f', '%8.3f', '%.6f', '%.3e', '%.1f', '%.9f', '%n', '%.1n',
+    '%10.4e', '%-9.2f', '%.3d', '%5.3f');
+  StrP: array[0..5] of AnsiString = ('%s', '%10s', '%-4s', '%.2s', '%s|', '[%s]');
+  Lit: array[0..5] of AnsiString = (' ', 'x=', '%%', ', ', '', ';');
+var
+  K, N: Integer;
+  F: AnsiString;
+begin
+  N := 1 + Integer(Rnd mod 4);
+  F := '';
+  FmtA.N := N;
+  for K := 0 to N - 1 do
+  begin
+    F := F + Lit[Rnd mod 6];
+    case Rnd mod 4 of
+      0:
+        begin
+          FmtA.Kind[K] := 'i';
+          F := F + IntP[Rnd mod 12];
+          FmtA.Ints[K] := Integer(Rnd);
+          if Rnd mod 2 = 0 then
+            FmtA.Ints[K] := Integer(Rnd mod 2000) - 1000;
+          if Pos('0:', F) > 0 then
+            FmtA.Kind[K] := 'i';
+        end;
+      1, 2:
+        begin
+          FmtA.Kind[K] := 'e';
+          F := F + ExtP[Rnd mod 14];
+          if Copy(F, Length(F) - 1, 2) = '3d' then
+            FmtA.Kind[K] := 'i';
+          FmtA.Exts[K] := RndF(-1E6, 1E6);
+          if Rnd mod 2 = 0 then
+            FmtA.Exts[K] := RndF(-10, 10);
+          { short decimals, off the ties: Delphi 7 rounds the 18 BCD digits of FloatToDecimal, so a tie like
+            -82.45 (binary -82.4499..) gives '-82.5' with %.1f / %.3e where FPC's Format gives '-82.4' }
+          if Rnd mod 4 = 0 then
+            FmtA.Exts[K] := Round(RndF(-1E4, 1E4)) / 100 + 0.0001;
+        end;
+    else
+      FmtA.Kind[K] := 's';
+      F := F + StrP[Rnd mod 6];
+      FmtA.Strs[K] := Copy('abcdefghijklmnop', 1 + Integer(Rnd mod 8), Integer(Rnd mod 12));
+    end;
+  end;
+  I.S := F;
+  { the 0: index refers to the first argument: only valid when it is an integer }
+  if (Pos('0:', F) > 0) and (FmtA.Kind[0] <> 'i') then
+    I.S := StringReplace(F, '0:', '', [rfReplaceAll]);
+end;
+
+procedure R11_Format(Side: Integer; var I: TInp; var O: TOut);
+var
+  D: array[0..5] of TD7VarRec;
+  P: array[0..5] of TVarRec;
+  StrPtr: array[0..5] of Pointer;
+  K: Integer;
+  R: Pointer;
+begin
+  for K := 0 to FmtA.N - 1 do
+  begin
+    FillChar(D[K], SizeOf(D[K]), 0);
+    FillChar(P[K], SizeOf(P[K]), 0);
+    case FmtA.Kind[K] of
+      'i':
+        begin
+          D[K].VType := vtInteger;
+          D[K].Value := Pointer(PtrInt(FmtA.Ints[K]));
+          P[K].VType := vtInteger;
+          P[K].VInteger := FmtA.Ints[K];
+        end;
+      'e':
+        begin
+          D[K].VType := vtExtended;
+          D[K].Value := @FmtA.Exts[K];
+          P[K].VType := vtExtended;
+          P[K].VExtended := @FmtA.Exts[K];
+        end;
+    else
+      { three string slots: a fourth string argument is the empty string }
+      if K < 3 then
+        StrPtr[K] := DStrN(FmtA.Strs[K], K)
+      else
+        StrPtr[K] := nil;
+      D[K].VType := vtAnsiString;
+      D[K].Value := StrPtr[K];
+      P[K].VType := vtAnsiString;
+      if K >= 3 then
+        P[K].VAnsiString := nil
+      else
+        P[K].VAnsiString := Pointer(FmtA.Strs[K]);
+    end;
+  end;
+  if Side = 0 then
+  begin
+    R := nil;
+    { the format string in its own buffer: DStr shares no slot with the string arguments (slots 0..2) }
+    OFormat(OA($40DDF8))(DStr(I.S), @D[0], FmtA.N - 1, R);
+    O.Text := OStr(R);
+  end
+  else
+    O.Text := Format(I.S, Slice(P, FmtA.N));
+end;
+
+procedure GenFormatG(Index: Integer; var I: TInp);
+begin
+  I.E[0] := GenExt(Index);
+  if Rnd mod 2 = 0 then
+    I.E[0] := RndF(-1E6, 1E6);
+  case Rnd mod 4 of
+    0: I.E[0] := RndF(-100, 100) * 0.5;
+    1: I.E[0] := Round(RndF(-1E4, 1E4)) * Power(10, Integer(Rnd mod 40) - 20);
+  end;
+  I.I[0] := Integer(Rnd mod 22) - 2;
+end;
+
+{ Format('%g') and Format('%.<n>g') against D7FormatG }
+procedure R11_FormatG(Side: Integer; var I: TInp; var O: TOut);
+var
+  D: TD7VarRec;
+  R: Pointer;
+  F: AnsiString;
+begin
+  if I.I[0] < 0 then
+    F := '%g'
+  else
+    F := '%.' + IntToStr(I.I[0]) + 'g';
+  if Side = 0 then
+  begin
+    FillChar(D, SizeOf(D), 0);
+    D.VType := vtExtended;
+    D.Value := @I.E[0];
+    R := nil;
+    OFormat(OA($40DDF8))(DStr(F), @D, 0, R);
+    O.Text := OStr(R);
+  end
+  else if I.I[0] < 0 then
+    O.Text := D7FormatG(I.E[0])
+  else
+    O.Text := D7FormatG(I.E[0], I.I[0]);
+end;
+
+procedure Register11;
+begin
+  Add('SysUtils.Format', $40DDF8, 0, 0, 0, True, GenFormat, R11_Format);
+  Add('SysUtils.Format %g (D7FormatG)', $40DDF8, 0, 1, 1, False, GenFormatG, R11_FormatG);
+end;
+
 procedure Register;
 begin
+  Register6;
+  Register7;
+  Register8;
+  Register9;
+  Register10;
+  Register11;
   AddVVFV($4A2E78, Sub_004A2E78);
   AddEuler($4A610C, Sub_004A610C);
   AddEuler($4A61C8, Sub_004A61C8);
@@ -3357,6 +5399,7 @@ end;
 
 procedure RecoverPoint; assembler; nostackframe;
 asm
+  cld  { a fault inside a backward Move of the original (STD) leaves the direction flag set }
   mov esp, GuardESP
   pop dword ptr fs:[0]
   add esp, 4
@@ -3375,6 +5418,43 @@ begin
   Result := 0;  { ExceptionContinueExecution }
 end;
 
+{ A hardware exception inside the original's code with one of its own SEH frames on the stack (string routines:
+  try/finally of the temporaries) never reaches SehHandler: the system refuses those handlers (code outside any
+  loaded image) and ends the process. A vectored handler sees it first: a fault at an address of the mapped image
+  during a guarded call ends the call the same way. }
+type
+  TExcPointers = record
+    Rec: PExceptionRecord;
+    Ctx: PContext;
+  end;
+  PExcPointers = ^TExcPointers;
+
+var
+  GuardActive: Boolean = False;
+
+function AddVectoredExceptionHandler(First: LongWord; Handler: Pointer): Pointer; stdcall;
+  external 'kernel32.dll';
+
+function VehHandler(P: PExcPointers): LongInt; stdcall;
+var
+  Ip: PtrUInt;
+begin
+  Result := 0;  { EXCEPTION_CONTINUE_SEARCH }
+  if not GuardActive then
+    Exit;
+  Ip := P^.Ctx^.Eip;
+  { a fault in the original's code, or a Pascal exception (raise of an import stub) while the original runs:
+    its SEH frames would be walked }
+  if ((Ip >= PtrUInt(OA(cOrigBase))) and (Ip < PtrUInt(OA(cOrigBase)) + OrigSize)) or
+    ((GSide = 0) and (P^.Rec^.ExceptionCode = $E0465043)) then
+  begin
+    if GuardCode = 0 then
+      GuardCode := P^.Rec^.ExceptionCode;
+    P^.Ctx^.Eip := LongWord(PtrUInt(@RecoverPoint));
+    Result := -1;  { EXCEPTION_CONTINUE_EXECUTION }
+  end;
+end;
+
 function GuardedCallRun: LongWord; assembler; nostackframe;
 asm
   push ebp
@@ -3390,18 +5470,19 @@ asm
   jmp RecoverPoint
 end;
 
+{ the port's hardware exceptions come back as the Pascal exceptions of FPC's SEH frames (try/finally of string
+  temporaries): both sides are compared by these classes }
 function SehName(C: LongWord): string;
 begin
   case C of
-    $C000008E: Result := 'FLT_DIVIDE_BY_ZERO';
-    $C0000090: Result := 'FLT_INVALID';
-    $C0000091: Result := 'FLT_OVERFLOW';
-    $C0000093: Result := 'FLT_UNDERFLOW';
-    $C000008F: Result := 'FLT_INEXACT';
-    $C000008D: Result := 'FLT_DENORMAL';
-    $C0000092: Result := 'FLT_STACK_CHECK';
-    $C0000005: Result := 'ACCESS_VIOLATION';
-    $C00000FD: Result := 'STACK_OVERFLOW';
+    $C000008E: Result := 'EZeroDivide';
+    $C0000090, $C000008F, $C0000092: Result := 'EInvalidOp';
+    $C0000091: Result := 'EOverflow';
+    $C0000093, $C000008D: Result := 'EUnderflow';
+    $C0000005: Result := 'EAccessViolation';
+    $C0000094: Result := 'EDivByZero';
+    $C0000095: Result := 'EIntOverflow';
+    $E0465043: Result := 'PascalException';
   else
     Result := 'SEH_' + IntToHex(C, 8);
   end;
@@ -3421,8 +5502,16 @@ begin
   GO := @O;
   GPasExc := '';
   ResetFPU(cCW);
+  OrigRaised := '';
+  OrigImportRet := 0;
+  GuardActive := True;
   C := GuardedCallRun;
-  if C <> 0 then
+  GuardActive := False;
+  if (C = $E0465043) and (OrigRaised <> '') then
+    O.Exc := AnsiString(OrigRaised)   { a raise of the original: its class }
+  else if (C = $E0465043) and (OrigImportRet <> 0) then
+    O.Exc := AnsiString(Format('Import call at 0x%.6X', [OrigImportRet - 5]))
+  else if C <> 0 then
     O.Exc := AnsiString(SehName(C))
   else
     O.Exc := GPasExc;
@@ -3454,17 +5543,28 @@ begin
     GCur := @T;
     I0 := I;
     S := Rnd;
+    if K < Show then
+    begin
+      Write('  #', K, ' in:', InpStr(T, I), ' ...');
+      Flush(Output);
+    end;
     RunSide(T, 0, I, O0, S);
+    if K < Show then
+    begin
+      Write(' orig done');
+      Flush(Output);
+    end;
     I := I0;
     RunSide(T, 1, I, O1, S);
     Seed := S;
     if K < Show then
     begin
-      WriteLn('  #', K, ' in:', InpStr(T, I));
+      WriteLn;
       WriteLn('    orig:', OutStr(O0));
       WriteLn('    port:', OutStr(O1));
     end;
-    if not SameOut(O0, O1) and Assigned(T.Known) and T.Known(I, O0, O1) then
+    if not SameOut(O0, O1) and (((Copy(O0.Exc, 1, 6) = 'Import') and (O1.Exc <> '')) or
+      (Assigned(T.Known) and T.Known(I, O0, O1))) then
       Inc(KnownCount)
     else if not SameOut(O0, O1) then
     begin
@@ -3481,9 +5581,14 @@ begin
 end;
 
 { Delphi 7 TMemoryManager of the original (register convention as here): this program's heap }
+{ every block 256 bytes longer: a few routines of the original write past the length they set (D7
+  AnsiExtractQuotedStr 0x40C38C with an unterminated string), which must not break the heap of the harness }
+const
+  cOrigPad = 256;
+
 function HookGetMem(Size: Integer): Pointer;
 begin
-  Result := System.GetMem(Size);
+  Result := System.GetMem(Size + cOrigPad);
 end;
 
 function HookFreeMem(P: Pointer): Integer;
@@ -3495,7 +5600,7 @@ end;
 function HookReallocMem(P: Pointer; Size: Integer): Pointer;
 begin
   Result := P;
-  System.ReallocMem(Result, Size);
+  System.ReallocMem(Result, Size + cOrigPad);
 end;
 
 procedure SetOrigGlobals;
@@ -3558,6 +5663,7 @@ begin
   end;
   WriteLn('OC3Diff: original mapped at $', IntToHex(PtrUInt(OA(cOrigBase)), 8), ', ', Count, ' inputs per routine');
   SetOrigGlobals;
+  AddVectoredExceptionHandler(1, @VehHandler);
   Register;
   Total := 0;
   BadTests := 0;
