@@ -988,12 +988,32 @@ var
   { PORT: called by every scene object when it is destroyed (XHighlight: the highlight lists forget it) }
   PortSceneObjectDestroyed: procedure(Obj: TObject) = nil;
 
+type
+  TPortSceneObjectHook = procedure(Obj: TObject);
+
 procedure OC3CheckClientArrays(const Where: string);
+{ PORT: more units that keep references to scene objects past a frame (behaviours, effects) forget a destroyed
+  object through hooks added here; they are called after PortSceneObjectDestroyed }
+procedure PortAddSceneObjectDestroyedHook(Hook: TPortSceneObjectHook);
 
 implementation
 
 uses
   OC3Diag;
+
+var
+  PortSceneObjectHooks: array of TPortSceneObjectHook;
+
+procedure PortAddSceneObjectDestroyedHook(Hook: TPortSceneObjectHook);
+var
+  I: Integer;
+begin
+  for I := 0 to High(PortSceneObjectHooks) do
+    if @PortSceneObjectHooks[I] = @Hook then
+      Exit;
+  SetLength(PortSceneObjectHooks, Length(PortSceneObjectHooks) + 1);
+  PortSceneObjectHooks[High(PortSceneObjectHooks)] := Hook;
+end;
 
 procedure OC3CheckClientArrays(const Where: string);
 const
@@ -1290,9 +1310,13 @@ end;
 
 { 0x4C980C }
 destructor TOSWBaseSceneObject.Destroy;
+var
+  PortI: Integer;
 begin
   if Assigned(PortSceneObjectDestroyed) then
     PortSceneObjectDestroyed(Self);
+  for PortI := 0 to High(PortSceneObjectHooks) do
+    PortSceneObjectHooks[PortI](Self);
   Sub_004C9A10;
   FreeMem(FLocalMatrix);
   Sub_004C96D4;

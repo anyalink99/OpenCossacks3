@@ -40,6 +40,19 @@ Quirks of the original that ARE deterministic are kept exactly as they are, for 
 | `OSWGeometry` | The 3DNow! detection is not ported (`vSIMD` stays 0). | Identical to the original on every CPU without 3DNow! (all Intel, AMD since Bulldozer/Bobcat, all Zen). Differs only on old AMD K8/K10 (Athlon 64 ... Phenom II, Athlon II), where the original takes 3DNow! paths (see below). |
 | win64 notes (`OSWPersistentClasses`, `OSWUtils`, ...) | On win64 `Extended` is `Double` and there is no x87 path. | win64 is a compile check only; the product target is win32. |
 
+## Bugs of the original that its heap hid (guarded in the port)
+
+The original reads or writes past the end of some arrays and reads some freed objects. Delphi 7's memory manager
+left those bytes alone, so nothing showed; FPC's heap lays blocks out and reuses them differently, and the same
+accesses corrupted memory or read garbage. The port keeps the original's results where the access is inside and
+skips or neutralises it outside (`PORT:` comments name the address). Visible differences:
+
+| Where | The original | The port |
+|---|---|---|
+| `XHighlight` 0x5D9A2C (selection highlight) | Objects are added while rendered and drawn at the next render: an object destroyed in between is drawn once more, from freed memory, at its old place. | Destroyed scene objects leave the lists (`OSWScene.PortSceneObjectDestroyed`): that one frame of highlight is not drawn. Without it the access violation between glBegin and glEnd broke the OpenGL context for good. |
+| `XGroupDataViewer` 0x5D85C0, `XBehaviours` 0x61DD68, `OSWThorFX` 0x87E704, `XCamera` 0x7A6E28 | A group removed by a script stays in the viewer's lists and is drawn; a destroyed target of a rotation behaviour, a lightning effect or the elastic camera is still read. | Destroyed groups and scene objects are forgotten (`XGroup.PortGroupDestroyed`, `OSWScene.PortAddSceneObjectDestroyedHook`): the group is no longer drawn, the target becomes nil. |
+| `XWorld`, `XPath`, `XCollisionMask`, `XGameObjectsGrid`, `XMapGenerator`, `XProperty`, `XTerrainData`, `OSWVectorFileObjects`, `OSWTexture` | Reads and writes past the end of grids, masks and buffers (world sizes that are not a multiple of 16, the extra row of the path grid, non-square worlds, short index lists, option sets wider than a byte). | Accesses inside are the same; outside they are skipped or read as neutral values. Results differ only where the original used bytes that were not its own. |
+
 ## The 3DNow! paths of the original (why `vSIMD` stays 0)
 
 The original sets `vSIMD` when CPUID 0x80000001 reports 3DNow! (EDX bit 31), at 0x4A8784. About 28 vector routines

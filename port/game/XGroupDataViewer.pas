@@ -188,6 +188,7 @@ type
     function Sub_005D84B4(APlayer: TXPlayer): TXGroupSelectionViewer;      { 0x005D84B4 select player }
     procedure Sub_00890850(const ProgressTime: TProgressTimes); override;  { 0x005D8528 slot 12 }
     procedure Sub_004CBF58(var rci: TRenderContextInfo; ARenderSelf, ARenderChildren: Boolean); override; { 0x005D85C0 DoRender }
+    procedure PortForgetGroup(AGroup: TObject);
   published
     property GroupDataViewerCollection: TXGroupDataViewerCollection read FGroupDataViewerCollection;
     property GroupDataViewerCollectionRenderFix: TXGroupDataViewerCollection read FGroupDataViewerCollectionRenderFix;
@@ -213,6 +214,18 @@ type
   end;
 
 implementation
+
+var
+  PortViewers: TList = nil;                     { every TXGroupDataViewer, for PortForgetGroupEverywhere }
+
+procedure PortForgetGroupEverywhere(Group: TObject);
+var
+  I: Integer;
+begin
+  if PortViewers <> nil then
+    for I := PortViewers.Count - 1 downto 0 do
+      TXGroupDataViewer(PortViewers[I]).PortForgetGroup(Group);
+end;
 
 const
   { 0x5D7747: Single $3E860A92 (Pi / 12), the default angle step of the zone borders }
@@ -930,12 +943,18 @@ begin
   FGroupDataViewerCollectionRenderFix := TXGroupDataViewerCollection.Create(Self);
   FGroupZonesCollection := TXGroupZonesCollection.Create(Self);
   FPlayerZonesCollection := TXPlayerZonesCollection.Create(Self);
+  if PortViewers = nil then
+    PortViewers := TList.Create;
+  PortViewers.Add(Self);
+  XGroup.PortGroupDestroyed := PortForgetGroupEverywhere;
   { byte constant 0x5D83E0 = 13 }
   FObjectStyle := [osDirectDraw, osIgnoreDepthBuffer, TOSWObjectStyle(3)];
 end;
 
 destructor TXGroupDataViewer.Destroy;
 begin
+  if PortViewers <> nil then
+    PortViewers.Remove(Self);
   Sub_005D8460;
   FGroupDataViewerCollection.Free;
   FRenderCollection.Free;
@@ -944,6 +963,41 @@ begin
   FPlayerZonesCollection.Free;
   FSelections.Sub_0089E1B4;
   inherited Destroy;
+end;
+
+{ PORT: the groups given by the scripts (blinking/fading quads, zones, selections) are kept here and drawn at every
+  render; the game removes them only on request or when everything is cleared (a player deleted, a map loaded), so
+  a group destroyed in between (DScriptRemoveGroupByHandle) stayed in a collection and its game objects were read
+  from freed memory at the next render. The original does the same; its heap kept the old contents. Every
+  destroyed group leaves the viewer (XGroup.PortGroupDestroyed). }
+procedure TXGroupDataViewer.PortForgetGroup(AGroup: TObject);
+
+  procedure ForgetItems(C: TXGroupDataViewerCollection);
+  var
+    I: Integer;
+  begin
+    if C <> nil then
+      for I := C.Count - 1 downto 0 do
+        if Pointer(TXGroupDataViewerItem(C.Items[I]).FGroup) = Pointer(AGroup) then
+          C.Delete(I);
+  end;
+
+var
+  I: Integer;
+begin
+  if AGroup = nil then
+    Exit;
+  ForgetItems(FGroupDataViewerCollection);
+  ForgetItems(FRenderCollection);
+  ForgetItems(FGroupDataViewerCollectionRenderFix);
+  if FGroupZonesCollection <> nil then
+    for I := FGroupZonesCollection.Count - 1 downto 0 do
+      if Pointer(TXGroupZoneItem(FGroupZonesCollection.Items[I]).FGroup) = Pointer(AGroup) then
+        FGroupZonesCollection.Delete(I);
+  if FSelections <> nil then
+    for I := 0 to FSelections.FCount - 1 do
+      while TXGroupSelectionViewer(FSelections.Sub_0089DF30(I)).FGroups.Sub_0089E038(AGroup) >= 0 do
+        ;
 end;
 
 procedure TXGroupDataViewer.Sub_005D8454(X, Z: Single; var Height: Single);

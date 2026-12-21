@@ -634,6 +634,10 @@ const
   cOneSingle: Single = 1.0;                 { $008FA5C4 }
   cHalfSingle: Single = 0.5;                { $008FA5C8 }
 
+var
+  { PORT: called by every group when it is destroyed (XGroupDataViewer: the viewer lists forget it) }
+  PortGroupDestroyed: procedure(Group: TObject) = nil;
+
 function DecodeGroupHandle(Handle: Integer; Players: TObject): TXGroup;
 function Sub_007B03FC(Handle: Integer; Players: TObject): TXGroup; inline;
 function SignedUnit(V: Single): Single;
@@ -1085,10 +1089,13 @@ begin
   FNoRebuildCmds := False;
 end;
 
+{ 0x7B19F4 }
 destructor TXGroup.Destroy;
 var
   M: TObject;
 begin
+  if Assigned(PortGroupDestroyed) then
+    PortGroupDestroyed(Self);
   if (G_008FA508 <> nil) and (G_008FA508.GameManager <> nil) then
   begin
     G_008FA508.GameManager.F130.Sub_0079AEE8(Self);

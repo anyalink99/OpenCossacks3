@@ -407,9 +407,32 @@ begin
   Result := TXCameraList(FOwner);
 end;
 
+{ PORT: the elastic target (0x7AEF44, a game object the camera follows) is read at every frame (0x7A6E28: its
+  state, its object data, its position); the game does not forget it when the object is destroyed, so it was read
+  from freed memory (the original's heap kept the old contents). Every destroyed scene object is forgotten by every
+  camera (OSWScene.PortAddSceneObjectDestroyedHook). }
+var
+  PortCameras: TList = nil;
+
+procedure PortCameraForget(Obj: TObject);
+var
+  I: Integer;
+begin
+  if PortCameras <> nil then
+    for I := 0 to PortCameras.Count - 1 do
+      if Pointer(TXCamera(PortCameras[I]).FElasticTargetObject) = Pointer(Obj) then
+        TXCamera(PortCameras[I]).FElasticTargetObject := nil;
+end;
+
 constructor TXCamera.Create(AOwner: TComponent);
 begin
   inherited Create(AOwner);
+  if PortCameras = nil then
+  begin
+    PortCameras := TList.Create;
+    PortAddSceneObjectDestroyedHook(PortCameraForget);
+  end;
+  PortCameras.Add(Self);
   FOwner := nil; FField0100 := False;
   FField0243[0] := 0; FField0243[1] := 0; FField0243[2] := 0; FField0243[3] := 0;
   FField0243[4] := 0; FField0243[5] := 0; FField0243[6] := 0; FField0243[7] := 0;
@@ -483,6 +506,8 @@ end;
 
 destructor TXCamera.Destroy;
 begin
+  if PortCameras <> nil then
+    PortCameras.Remove(Self);
   FBoundary.Free;
   inherited Destroy;
 end;

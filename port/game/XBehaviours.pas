@@ -4121,9 +4121,38 @@ end;
 { TXRotationBehaviour                                                                                              }
 { ---------------------------------------------------------------------------------------------------------------- }
 
+{ PORT: the target object and the reached object are game objects given by the scripts (handles) and read at every
+  progress (the position of the target, the event of the reached object); the game does not forget them when they
+  are destroyed, so a destroyed target was read from freed memory (the original's heap kept the old contents).
+  Every destroyed scene object is forgotten by every rotation behaviour (OSWScene.PortAddSceneObjectDestroyedHook). }
+var
+  PortRotationBehaviours: TList = nil;
+
+procedure PortRotationForget(Obj: TObject);
+var
+  I: Integer;
+  B: TXRotationBehaviour;
+begin
+  if PortRotationBehaviours <> nil then
+    for I := 0 to PortRotationBehaviours.Count - 1 do
+    begin
+      B := TXRotationBehaviour(PortRotationBehaviours[I]);
+      if Pointer(B.FTargetObject) = Pointer(Obj) then
+        B.FTargetObject := nil;
+      if Pointer(B.FReachedObject) = Pointer(Obj) then
+        B.FReachedObject := nil;
+    end;
+end;
+
 { 0x61DB88 (written from the disassembly) }
 constructor TXRotationBehaviour.Create(AOwner: TOSWCollection);
 begin
+  if PortRotationBehaviours = nil then
+  begin
+    PortRotationBehaviours := TList.Create;
+    PortAddSceneObjectDestroyedHook(PortRotationForget);
+  end;
+  PortRotationBehaviours.Add(Self);
   FUpVector := ZVector;
   FDirVector := YVector;
   FLeftAngle := Pi;
@@ -4135,6 +4164,8 @@ end;
 { 0x61DC04 }
 destructor TXRotationBehaviour.Destroy;
 begin
+  if PortRotationBehaviours <> nil then
+    PortRotationBehaviours.Remove(Self);
   inherited Destroy;
 end;
 

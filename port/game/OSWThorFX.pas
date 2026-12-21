@@ -434,10 +434,33 @@ end;
 { TOSWBThorFX                                                                                               }
 { ---------------------------------------------------------------------------------------------------------- }
 
+{ PORT: the target object is an integer given by the scripts and read at every render (its absolute position); the
+  game does not forget it when the object is destroyed, so a destroyed target was read from freed memory (the
+  original's heap kept the old contents). Every destroyed scene object is forgotten by every lightning
+  (OSWScene.PortAddSceneObjectDestroyedHook). }
+var
+  PortThorEffects: TList = nil;
+
+procedure PortThorForget(Obj: TObject);
+var
+  I: Integer;
+begin
+  if PortThorEffects <> nil then
+    for I := 0 to PortThorEffects.Count - 1 do
+      if Pointer(TOSWBThorFX(PortThorEffects[I]).FTargetObject) = Pointer(Obj) then
+        TOSWBThorFX(PortThorEffects[I]).FTargetObject := nil;
+end;
+
 { 0x87E9D0 }
 constructor TOSWBThorFX.Create(AOwner: TOSWCollection);
 begin
   inherited Create(AOwner);
+  if PortThorEffects = nil then
+  begin
+    PortThorEffects := TList.Create;
+    PortAddSceneObjectDestroyedHook(PortThorForget);
+  end;
+  PortThorEffects.Add(Self);
   FTargetObject := nil;
   FTarget := TOSWCoordinates.Create(Self, Sub_004A21E8(0, 1, 0, 0), TOSWCoordinatesStyle(2));
   FOffset := TOSWCoordinates.Create(Self, Sub_004A21E8(0, 0, 0, 0), TOSWCoordinatesStyle(2));
@@ -464,6 +487,8 @@ end;
 { 0x87EB10 }
 destructor TOSWBThorFX.Destroy;
 begin
+  if PortThorEffects <> nil then
+    PortThorEffects.Remove(Self);
   SetManager(nil);
   FInnerColor.Free;
   FOuterColor.Free;
