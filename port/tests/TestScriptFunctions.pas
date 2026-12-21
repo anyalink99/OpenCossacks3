@@ -17,6 +17,7 @@ type
   TRecordingUnit = class(TDSUnit)
   public
     Declarations: TStringList;
+    Procs: TList;
     function Sub_0051A78C(const Declaration: string; Proc: Pointer): TDSFunction; override;
   end;
 
@@ -26,6 +27,7 @@ type
     procedure TestDefScalePropsOfNoObject;
     procedure TestSettingsMenuOptionsAreKnown;
     procedure TestScriptManagerOverridesAddFunction;
+    procedure TestProjectAccessorsCallTheScriptManager;
   end;
 
 implementation
@@ -33,7 +35,11 @@ implementation
 function TRecordingUnit.Sub_0051A78C(const Declaration: string; Proc: Pointer): TDSFunction;
 begin
   if Proc <> nil then
+  begin
     Declarations.Add(Trim(Declaration));
+    if Procs <> nil then
+      Procs.Add(Proc);
+  end;
   Result := nil;
 end;
 
@@ -111,6 +117,36 @@ begin
   Base := @TDSUnit.Sub_0051A78C;
   Own := @TXDMScript.Sub_0051A78C;
   AssertTrue('TXDMScript has its own AddFunction', Base <> Own);
+end;
+
+{ the typed views DateTimeMgr, AIRegionMgr and PlayersOf of XDScriptProject called themselves (endless recursion,
+  a stack overflow when a map's script asked for the AI region manager); they call the script manager's accessors
+  as the original does (0x6A903C: 0x705944, 0x705DB4; 0x6A9268: 0x705944, 0x705DE0). With no project and no date
+  manager the functions give their defaults. }
+procedure TTestScriptFunctions.TestProjectAccessorsCallTheScriptManager;
+type
+  TIntFunc = function: Integer; stdcall;
+  TBoolFunc = function: Boolean; stdcall;
+var
+  U: TRecordingUnit;
+  I: Integer;
+begin
+  U := TRecordingUnit.Create('test', [], nil);
+  U.Declarations := TStringList.Create;
+  U.Procs := TList.Create;
+  try
+    XDScriptProject.RegisterUnit(U);
+    I := U.Declarations.IndexOf('function GetAIRegionManagerEnabled(): Boolean');
+    AssertTrue('GetAIRegionManagerEnabled registered', I >= 0);
+    AssertFalse('no project: not enabled', TBoolFunc(U.Procs[I])());
+    I := U.Declarations.IndexOf('function GetYear(): Integer');
+    AssertTrue('GetYear registered', I >= 0);
+    AssertEquals('no date manager', 0, TIntFunc(U.Procs[I])());
+  finally
+    U.Procs.Free;
+    U.Declarations.Free;
+    U.Free;
+  end;
 end;
 
 initialization

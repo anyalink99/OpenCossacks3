@@ -125,17 +125,17 @@ uses
   result directly as that class) }
 function DateTimeMgr: TXDateTimeManager; inline;
 begin
-  Result := TXDateTimeManager(DateTimeMgr);
+  Result := TXDateTimeManager(Sub_00705944.Sub_00705DB4);
 end;
 
 function AIRegionMgr: TXAIRegionManager; inline;
 begin
-  Result := TXAIRegionManager(AIRegionMgr);
+  Result := TXAIRegionManager(Sub_00705944.Sub_00705DE0);
 end;
 
 function PlayersOf: TXPlayers; inline;
 begin
-  Result := TXPlayers(PlayersOf);
+  Result := TXPlayers(Sub_00705944.Sub_00705DBC);
 end;
 
 function AIRegionOf(Handle: Integer): TXAIRegion; inline;
