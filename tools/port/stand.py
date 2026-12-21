@@ -20,6 +20,8 @@ where it pauses as the original does).
                                    marker put in, as .local/port/bisect/<commit>.exe
   stand.py check [name]            the screen of the window against the game's own frame (PNGs of both in
                                    .local/port/stand/)
+  stand.py size [W H]              the drawing area to W x H (a window, not maximized); no size: maximized
+  stand.py shot [name]             the game's own frame as .local/port/stand/<name>.png
   stand.py cmd <line>              a raw logs/diagtest.txt command (click:x,y, key:esc, script:..., ...)
   stand.py quit                    close the test copy
 
@@ -364,6 +366,58 @@ def editor():
     return False
 
 
+def wait_view(pid, timeout=5):
+    """the client rectangle of the drawing window once it has a size (the game makes a new drawing window when
+    its window changes size)"""
+    t = time.time()
+    r = wt.RECT()
+    while time.time() - t < timeout:
+        time.sleep(0.2)
+        _, view = windows(pid)
+        if view and u32.GetClientRect(view, ctypes.byref(r)) and r.right and r.bottom:
+            break
+    return r
+
+
+def size(w=0, h=0):
+    """the drawing area to w x h pixels (the window restored and sized to fit it); 0: the window maximized"""
+    pid = pid_of()
+    top, view = windows(pid) if pid else (0, 0)
+    if not view:
+        say('no game window')
+        return False
+    if not w:
+        u32.ShowWindow(top, 3)                         # SW_MAXIMIZE
+    else:
+        u32.ShowWindow(top, 9)                         # SW_RESTORE
+        for _ in range(4):                             # the frame around the drawing area: size, look, size again
+            vr = wait_view(pid)
+            wr = wt.RECT()
+            u32.GetWindowRect(top, ctypes.byref(wr))
+            dw, dh = w - vr.right, h - vr.bottom
+            if not dw and not dh:
+                break
+            u32.SetWindowPos(top, 0, 20, 20, wr.right - wr.left + dw, wr.bottom - wr.top + dh, 0x0014)
+    bring_front(top)
+    wait_view(pid)
+    _, view = windows(pid)
+    r = wt.RECT()
+    u32.GetClientRect(view, ctypes.byref(r))
+    say('drawing area %dx%d' % (r.right, r.bottom))
+    return True
+
+
+def shot(name='shot'):
+    img = game_image(name)
+    if img is None:
+        say('the game does not answer')
+        return None
+    OUT.mkdir(parents=True, exist_ok=True)
+    img.save(OUT / (name + '.png'))
+    say('saved', OUT / (name + '.png'), '%dx%d' % (img.w, img.h))
+    return img
+
+
 def check(name='check'):
     pid = pid_of()
     _, view = windows(pid) if pid else (0, 0)
@@ -457,6 +511,10 @@ def main():
         build(a[1:])
     elif a[0] == 'check':
         check(a[1] if len(a) > 1 else 'check')
+    elif a[0] == 'size':
+        size(*(int(x) for x in a[1:3]))
+    elif a[0] == 'shot':
+        shot(a[1] if len(a) > 1 else 'shot')
     elif a[0] == 'cmd':
         say('taken' if command(' '.join(a[1:])) else 'not taken')
     elif a[0] == 'quit':

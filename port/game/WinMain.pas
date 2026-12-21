@@ -98,7 +98,7 @@ uses
   D7StrFloat, OC3Random, Graphics, OSWApplicationFileIO, OSWCrossPlatform, OSWGeometry, OSWSerializer, OSWUtils,
   OSWScene, OSWTexture, OSWVectorTypes, OSWFullScreenViewer, OSWWin32Viewer, OSWCadencer, XProject, XViewer, XTypes, XResource,
   XLocaleTable, XWideTable, XHardwareInfo, XDMScript, XLan, XRecordManager, GameUnit296, DPIAwareness, frmConfig,
-  frmHelloScreen, debug, XDScriptMisc, GameUnit352, OSWMod, OC3Diag, OC3Hang, DSProgram, OSWScreen, XDScriptGui;
+  frmHelloScreen, debug, XDScriptMisc, GameUnit352, OSWMod, OC3Diag, OC3Hang, OC3FrameMarker, DSProgram, OSWScreen, XDScriptGui;
 
 function PortHangState: string; forward;
 
@@ -871,6 +871,9 @@ begin
   if Doc.Sub_008990CC(OSWCrossPlatform.Sub_0089208C) and (Doc.Sub_0089909C > 0) then
   begin
     OSWScene.OC3GLArrayCheck := Doc.Sub_008990A4(0).Sub_008967B4('Diagnostics.GLArrayCheck', False);
+    { PORT: the overlay (frames per second, frame times, memory) at the top (on by default in development builds) }
+    OC3FrameMarker.FpsCounterOn := Doc.Sub_008990A4(0).Sub_008967B4('Diagnostics.ShowFPS',
+      OC3FrameMarker.FpsCounterOn);
     ReserveMB := Doc.Sub_008990A4(0).Sub_00896A8C('Diagnostics.ReserveLowMB', 0);
     while ReserveMB > 0 do                       { EXPERIMENT: takes address space below 2 GB }
     begin

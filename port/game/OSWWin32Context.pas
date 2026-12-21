@@ -860,6 +860,7 @@ begin
     wglDestroyPbufferARB(FHPBuffer);
     FHPBuffer := 0;
   end;
+  OC3FrameMarker.FrameMarkerContextGone(FRC);                             { PORT: the overlay's objects in it }
   if (FRC <> 0) and G008F4D00 then
     if not wglDeleteContext(FRC) then
       raise EOSWContext.Create(cDeleteContextFailed);
