@@ -1115,7 +1115,7 @@ var
 begin
   Result := 0;
   for I := Sub_00863B54 - 1 downto 0 do
-    Inc(Result, Sub_00863AA0(I).Sub_00864890);
+    Inc(Result, Sub_00863AA0(I).Sub_00864894);   { slot +30 }
 end;
 
 function TXStateMachine.Sub_008645E8: Integer;
@@ -1124,7 +1124,7 @@ var
 begin
   Result := 0;
   for I := Sub_00863B54 - 1 downto 0 do
-    Result := Result + Sub_00863AA0(I).Sub_00864894;
+    Result := Result + Sub_00863AA0(I).Sub_00864898;   { slot +34 }
 end;
 
 function TXStateMachine.Sub_0086461C: AnsiString;

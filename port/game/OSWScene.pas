@@ -4070,7 +4070,7 @@ begin
   if FDepthOfView <> AValue then
   begin
     FDepthOfView := AValue;
-    Sub_004CB85C;
+    Sub_004CB8DC;   { slot 42 TransformationChanged, as the original }
   end;
 end;
 
@@ -4082,7 +4082,7 @@ begin
   if FFocalLength <> AValue then
   begin
     FFocalLength := AValue;
-    Sub_004CB85C;
+    Sub_004CB8DC;   { slot 42 TransformationChanged, as the original }
   end;
 end;
 

@@ -1074,7 +1074,7 @@ begin
     end
     else
     begin
-      Box := Sub_004CA740;
+      Box := Sub_004CA6AC;   { slot 22 AxisAlignedBoundingBox (with the own matrix), as the original }
       ARenderSelf := (TOSWObjectStyle(3) in FObjectStyle) or Sub_004A8448(Box.Min, Box.Max, rci.rcci);
       ARenderChildren := ARenderSelf and (Count > 1);
     end;
@@ -4243,7 +4243,7 @@ begin
   T := AObject.Position.Sub_00890D28;
   P[1] := 0;
   T[1] := 0;
-  if Sub_004A3858(P, T) then
+  if Sub_0050FD4C(P, T) then   { equal within 1e-5 }
     Result := 2
   else
   begin
@@ -4251,7 +4251,7 @@ begin
     Delta := Sub_004A2504(P, T);
     Sub_004A328C(Dir);
     Sub_004A328C(Delta);
-    Dot := Sub_004A3528(Dir, Delta);
+    Dot := Sub_004A29D0(Dir, Delta);
     Side := Sub_004A2A60(Dir, Delta)[1];
     if Cos(Sub_004A64E4(45)) < Dot then Result := 0
     else if Cos(Sub_004A64E4(135)) > Dot then Result := 2
@@ -4270,7 +4270,7 @@ begin
   T := AObject.Position.Sub_00890D28;
   P[1] := 0;
   T[1] := 0;
-  if Sub_004A3858(P, T) then
+  if Sub_0050FD4C(P, T) then   { equal within 1e-5 }
     Result := 2
   else
   begin
@@ -4278,10 +4278,10 @@ begin
     Delta := Sub_004A2504(P, T);
     Sub_004A328C(Dir);
     Sub_004A328C(Delta);
-    Dot := Sub_004A3528(Dir, Delta);
+    Dot := Sub_004A29D0(Dir, Delta);
     Side := Sub_004A2A60(Dir, Delta)[1];
-    if Cos(Sub_004A64E4(Fov * 0.5)) < Dot then Result := 0
-    else if Cos(Sub_004A64E4(180 - Fov * 0.5)) > Dot then Result := 2
+    if Cos(Sub_004A64B8(Fov * 0.5)) < Dot then Result := 0
+    else if Cos(Sub_004A64B8(180 - Fov * 0.5)) > Dot then Result := 2
     else if Side < 0 then Result := 1
     else Result := 3;
   end;
@@ -4299,7 +4299,7 @@ begin
   T[2] := Z;
   P[1] := 0;
   T[1] := 0;
-  if Sub_004A3858(P, T) then
+  if Sub_0050FD4C(P, T) then   { equal within 1e-5 }
     Result := 2
   else
   begin
@@ -4307,10 +4307,10 @@ begin
     Delta := Sub_004A2504(P, T);
     Sub_004A328C(Dir);
     Sub_004A328C(Delta);
-    Dot := Sub_004A3528(Dir, Delta);
+    Dot := Sub_004A29D0(Dir, Delta);
     Side := Sub_004A2A60(Dir, Delta)[1];
-    if Cos(Sub_004A64E4(Fov * 0.5)) < Dot then Result := 0
-    else if Cos(Sub_004A64E4(180 - Fov * 0.5)) > Dot then Result := 2
+    if Cos(Sub_004A64B8(Fov * 0.5)) < Dot then Result := 0
+    else if Cos(Sub_004A64B8(180 - Fov * 0.5)) > Dot then Result := 2
     else if Side < 0 then Result := 1
     else Result := 3;
   end;

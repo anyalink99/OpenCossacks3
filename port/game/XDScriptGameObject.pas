@@ -3690,14 +3690,14 @@ begin
     if Sub_00705944.F4C.FEditManager <> nil then
       Sub_00705944.F4C.FEditManager.FField0164.Sub_0075DFE4(ScriptCurGO);
     if Sub_00705944.F4C.FGameManager <> nil then
-      Sub_00705944.F4C.FGameManager.FPickedObjects.Sub_0075DFE4(ScriptCurGO);
+      Sub_00705944.F4C.FGameManager.FPickedObjects.Sub_0075E72C(ScriptCurGO);   { 0x75E72C: virtual Add }
   end
   else
   begin
     if Sub_00705944.F4C.FEditManager <> nil then
       Sub_00705944.F4C.FEditManager.FField0164.Sub_0075E054(ScriptCurGO);
     if Sub_00705944.F4C.FGameManager <> nil then
-      Sub_00705944.F4C.FGameManager.FPickedObjects.Sub_0075E054(ScriptCurGO);
+      Sub_00705944.F4C.FGameManager.FPickedObjects.Sub_0075E734(ScriptCurGO);   { 0x75E734: removes the object only, not its group }
   end;
 end;
 
