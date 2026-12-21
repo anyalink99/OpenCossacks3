@@ -172,3 +172,13 @@
   `--tests --checks` runs the unit tests the same way. Code that wraps around as in the original (generators,
   hashes, rel32 displacements, IMUL products) turns the checks off locally with `{$PUSH}{$Q-}{$R-} ... {$POP}`;
   access-class casts (protected members) with `{$PUSH}{$OBJECTCHECKS OFF} ... {$POP}` (TestChecksFixes).
+
+## Freed objects read by the original (2026-12-21)
+- The original keeps some references past a frame or a tick and reads them after the object was destroyed (the
+  highlight lists, the group data viewer, behaviour, effect, camera and track point targets). Delphi 7's heap kept
+  the old contents, FPC's reuses the memory: the highlight case broke the editor's OpenGL context for good. Destroyed
+  scene objects and groups are now forgotten through `OSWScene.PortSceneObjectDestroyed`,
+  `OSWScene.PortAddSceneObjectDestroyedHook` and `XGroup.PortGroupDestroyed` (TestEditorGLFailure,
+  TestStaleReferences, TestStaleReferences2; DIFFERENCES.md).
+- To find more: a debug build with `-gh` (heaptrc, freed memory filled with $F0) run with `run.py --segv-log`
+  (under gdb, every access violation with its stack in `runs/<time>/gdb.txt`).
