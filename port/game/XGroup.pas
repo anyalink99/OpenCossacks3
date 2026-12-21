@@ -2447,7 +2447,7 @@ end;
 
 function TXGroup.GetAction(Index: Integer): TXStateMachineStack;
 begin
-  if Index < FActions.FCount then
+  if Cardinal(Index) < Cardinal(FActions.FCount) then { the original compares Index unsigned }
     Result := TXStateMachineStack(FActions.Get(Index))
   else
     Result := nil;
@@ -2455,7 +2455,7 @@ end;
 
 procedure TXGroup.RemoveAction(Index: Integer);
 begin
-  if Index < FActions.FCount then
+  if Cardinal(Index) < Cardinal(FActions.FCount) then { the original compares Index unsigned }
     FActions.DeleteAndFree(Index);
 end;
 
@@ -2486,14 +2486,14 @@ end;
 procedure TXGroup.DeleteTrack(Index: Integer);
 begin
   if G_008FA508.RecordManager.Sub_00732978(Self, Index) then
-    if Index < FField0953.FCount then
+    if Cardinal(Index) < Cardinal(FField0953.FCount) then { unsigned as the original }
       FField0953.Delete(Index);
 end;
 
 function TXGroup.TrackPosition(Index: Integer; out P: TAffineVector): Boolean;
 var V: TVector;
 begin
-  Result := Index < FField0953.FCount;
+  Result := Cardinal(Index) < Cardinal(FField0953.FCount); { unsigned as the original }
   if Result then
   begin
     V := TVectorList(FField0953).Get(Index);
@@ -2508,7 +2508,7 @@ end;
 function TXGroup.TrackAngle(Index: Integer; out A: Single): Boolean;
 var V: TVector;
 begin
-  Result := Index < FField0953.FCount;
+  Result := Cardinal(Index) < Cardinal(FField0953.FCount); { unsigned as the original }
   if Result then
   begin
     V := TVectorList(FField0953).Get(Index);
@@ -2521,7 +2521,7 @@ end;
 function TXGroup.TrackCols(Index: Integer; out C: Integer): Boolean;
 var V: TVector;
 begin
-  Result := Index < FField0953.FCount;
+  Result := Cardinal(Index) < Cardinal(FField0953.FCount); { unsigned as the original }
   if Result then
   begin
     V := TVectorList(FField0953).Get(Index);
