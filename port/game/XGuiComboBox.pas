@@ -150,7 +150,8 @@ begin
   FRowHeight := $D;
   FItemIndex := -1;
   FField0386 := -1;
-  FScrollBar := TXGuiScroll(Sub_004C9EE4(TXGuiScroll));
+  { the game creates a vertical scroll bar here (class reference 0x5A80A8, as for the '_vs' bar of XGuiLayer) }
+  FScrollBar := TXGuiScroll(Sub_004C9EE4(TXGuiVScroll));
   FScrollBar.SetVisible(False);
   FScrollBar.FNoScreenRect := True;
   FScrollBar.FOnChange := Sub_005F4A6C;

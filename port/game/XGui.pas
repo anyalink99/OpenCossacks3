@@ -1453,7 +1453,8 @@ procedure TXBaseControl.Sub_0076E724(Sender: TObject);
 var
   C: TOSWBaseGuiControl;
 begin
-  if not (Sender is TOSWBaseGuiControl) or (FStateMachine = nil) then
+  { the game checks the scroll bar class here (class reference 0x5A7CC0), not the plain control class }
+  if not (Sender is TXGuiScroll) or (FStateMachine = nil) then
     Exit;
   C := TOSWBaseGuiControl(Sender);
   Sub_00770E7C(11, C);
