@@ -1509,19 +1509,16 @@ begin
   S.Free;
 end;
 
-{ 0x60F998: PORT: the original returns the Boolean of the final line intersection (0x50E24C) inside
-  XMath 0x510C60, which the port declares as a procedure (needs.json) }
+{ 0x60F998: the Boolean of the final line intersection (0x50E24C) inside XMath 0x510C60 }
 function ScriptGetTriangleCircleCenter(const x1, y1, x2, y2, x3, y3: Single; var xc, yc: Single): Boolean; stdcall;
 begin
-  XMath.Sub_00510C60(xc, yc, x1, y1, x2, y2, x3, y3);
-  Result := True;
+  Result := XMath.Sub_00510C60(xc, yc, x1, y1, x2, y2, x3, y3);
 end;
 
-{ 0x60F9BC: PORT: see 0x60F998 (XMath 0x510D6C) }
+{ 0x60F9BC: see 0x60F998 (XMath 0x510D6C) }
 function ScriptGetTriangleCircleCenterTouchSides(const x1, y1, x2, y2, x3, y3: Single; var xc, yc: Single): Boolean; stdcall;
 begin
-  XMath.Sub_00510D6C(xc, yc, x1, y1, x2, y2, x3, y3);
-  Result := True;
+  Result := XMath.Sub_00510D6C(xc, yc, x1, y1, x2, y2, x3, y3);
 end;
 
 { 0x60F9E0 IsPointInHex }

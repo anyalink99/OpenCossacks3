@@ -102,8 +102,8 @@ function Sub_005109DC(X1, Y1, R1, X2, Y2, R2: Single): Boolean;        { IsCircl
 function Sub_00510A18(X1, Y1, R, X2, Y2: Single): Boolean;             { IsPointInCircle }
 function Sub_00510A48(List: TAffineVectorList; const P: TAffineVector): Boolean; { IsPointInPolygon }
 function Sub_00510BBC(const A, B: TAffineVector): Single;              { GetAngleBetweenVectors }
-procedure Sub_00510C60(var X, Y: Single; X1, Y1, X2, Y2, X3, Y3: Single); { GetTriangleCircleCenter }
-procedure Sub_00510D6C(var X, Y: Single; X1, Y1, X2, Y2, X3, Y3: Single); { GetTriangleCircleCenterTouchSides }
+function Sub_00510C60(var X, Y: Single; X1, Y1, X2, Y2, X3, Y3: Single): Boolean; { GetTriangleCircleCenter }
+function Sub_00510D6C(var X, Y: Single; X1, Y1, X2, Y2, X3, Y3: Single): Boolean; { GetTriangleCircleCenterTouchSides }
 
 const
   { 0x8F5CC8: gravity (Single 9.8, bytes CD CC 1C 41), read by ValueReader (f3) }
@@ -1125,7 +1125,8 @@ begin
   Result := Sub_004A6520(Result);
 end;
 
-procedure Sub_00510C60(var X, Y: Single; X1, Y1, X2, Y2, X3, Y3: Single);
+{ the result is the one of the line intersection (AL of 0x50E24C passes through, 0x510D5E) }
+function Sub_00510C60(var X, Y: Single; X1, Y1, X2, Y2, X3, Y3: Single): Boolean;
 var
   V1, V2, V3, V4, V5, V6, V7: TAffineVector;
 begin
@@ -1142,10 +1143,11 @@ begin
   Sub_004A328C(V7);
   Sub_004A3B9C(V6, Pi / 2);
   Sub_004A3B9C(V7, Pi / 2);
-  Sub_0050E24C(X, Y, V4[0], V4[2], V4[0] + V6[0], V4[2] + V6[2], V5[0], V5[2], V5[0] + V7[0], V5[2] + V7[2]);
+  Result := Sub_0050E24C(X, Y, V4[0], V4[2], V4[0] + V6[0], V4[2] + V6[2], V5[0], V5[2], V5[0] + V7[0], V5[2] + V7[2]);
 end;
 
-procedure Sub_00510D6C(var X, Y: Single; X1, Y1, X2, Y2, X3, Y3: Single);
+{ the result is the one of the line intersection (0x510E3A) }
+function Sub_00510D6C(var X, Y: Single; X1, Y1, X2, Y2, X3, Y3: Single): Boolean;
 var
   V1, V2, V3, D1, D2: TAffineVector;
 begin
@@ -1160,7 +1162,7 @@ begin
   Sub_004A328C(D2);
   Sub_004A3B9C(D1, 1.5707963705062866);
   Sub_004A3B9C(D2, 1.5707963705062866);
-  Sub_0050E24C(X, Y, V1[0], V1[2], V1[0] + D1[0], V1[2] + D1[2], V3[0], V3[2], V3[0] + D2[0], V3[2] + D2[2]);
+  Result := Sub_0050E24C(X, Y, V1[0], V1[2], V1[0] + D1[0], V1[2] + D1[2], V3[0], V3[2], V3[0] + D2[0], V3[2] + D2[2]);
 end;
 
 end.

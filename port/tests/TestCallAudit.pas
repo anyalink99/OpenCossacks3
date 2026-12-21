@@ -13,7 +13,7 @@ unit TestCallAudit;
 interface
 
 uses
-  Classes, SysUtils, fpcunit, testregistry, OSWVectorTypes, OSWGeometry, OSWScene, XGameObject, XStateMachine;
+  Classes, SysUtils, fpcunit, testregistry, OSWVectorTypes, OSWGeometry, OSWScene, XGameObject, XStateMachine, XMath;
 
 type
   TTestCallAudit = class(TTestCase)
@@ -23,6 +23,7 @@ type
     procedure TestCameraDepthOfViewChangesTransformation;
     procedure TestCameraFocalLengthChangesTransformation;
     procedure TestStateMachineCodeLengthSum;
+    procedure TestTriangleCircleCenterOfCollinearPoints;
   end;
 
 implementation
@@ -114,6 +115,20 @@ begin
   finally
     M.Free;
   end;
+end;
+
+{ XMath 0x510C60 / 0x510D6C give the result of their line intersection (the scripts GetTriangleCircleCenter and
+  GetTriangleCircleCenterTouchSides return it): the port declared them as procedures and the scripts got True }
+procedure TTestCallAudit.TestTriangleCircleCenterOfCollinearPoints;
+var
+  X, Y: Single;
+begin
+  AssertTrue('a triangle', Sub_00510C60(X, Y, 0, 0, 2, 0, 0, 2));
+  AssertEquals('centre x', 1.0, X, 1e-5);
+  AssertEquals('centre y', 1.0, Y, 1e-5);
+  AssertFalse('collinear points: parallel bisectors', Sub_00510C60(X, Y, 0, 0, 1, 1, 2, 2));
+  AssertTrue('touching the sides, a triangle', Sub_00510D6C(X, Y, 0, 0, 2, 0, 0, 2));
+  AssertFalse('touching the sides, collinear', Sub_00510D6C(X, Y, 0, 0, 1, 1, 2, 2));
 end;
 
 initialization
