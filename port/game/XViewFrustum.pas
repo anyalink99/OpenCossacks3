@@ -69,7 +69,7 @@ procedure Sub_0082A898(Obj: TAffineVectorList; var Dest: TXQuadrangle);
 
 implementation
 
-uses Math, OSWGeometry, OSWScene;
+uses Math, D7Math, OSWGeometry, OSWScene;
 
 const
   cBig = 3.4E38;
@@ -204,7 +204,7 @@ begin
   else
   begin
     D := S;
-    Result := Math.Sign(D);
+    Result := D7Sign(D);                     { Math.Sign(Double) 0x43A2AC }
   end;
 end;
 

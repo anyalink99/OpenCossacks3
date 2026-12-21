@@ -425,7 +425,7 @@ function WaterManager(Partition: TXSpacePartition): TObject;
 implementation
 
 uses
-  OSWOpenGL, OSWState, XGameObject, XPlayer, XRace, XDecal, XShadowMap, XLightShader, XViewFrustum, XWaterShader, XWater, XRenderPool,
+  D7Math, OSWOpenGL, OSWState, XGameObject, XPlayer, XRace, XDecal, XShadowMap, XLightShader, XViewFrustum, XWaterShader, XWater, XRenderPool,
   XCollisionInertia, XProject, XLODActor, XMeshObjectsLibrary, XRenderer, XHorizonRender, XTerrainBorders, XTerrain,
   OSWImposter, XBaseActor;
 
@@ -588,9 +588,10 @@ begin
   if B < A then Result := A else Result := B;
 end;
 
-function SameValueEps(A, B, Epsilon: Single): Boolean;              { Math.SameValue 0x43A2F4 }
+{ Math.SameValue 0x43A2F4; the original passes the epsilon as an Extended constant (1E-5, not Single(1E-5)) }
+function SameValueEps(A, B: Single; Epsilon: Extended): Boolean;
 begin
-  Result := Abs(A - B) <= Epsilon;
+  Result := D7SameValue(A, B, Epsilon);
 end;
 
 procedure OffsetAABB3(var BB: TXSpaceAABB; const D: TAffineVector); { 4C541C }

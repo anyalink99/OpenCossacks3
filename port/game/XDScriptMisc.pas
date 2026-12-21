@@ -33,7 +33,7 @@ function Sub_00608238(AUnit: TDSUnit): Boolean;  { RegisterFiles }
 implementation
 
 uses
-  Windows, SysUtils, StrUtils, Classes, Math, Graphics, Forms, Variants, ComObj, ActiveX, OC3Random,
+  Windows, SysUtils, StrUtils, Classes, Math, D7Math, Graphics, Forms, Variants, ComObj, ActiveX, OC3Random,
   OSWVectorTypes, dsBase, dsCommon, GameUnit177, debug, OSWCrossPlatform, OSWGeometry, OSWUtils, OSWSerializer,
   OSWApplicationFileIO, OSWFileStream, OSWRegExpr, ValueReader, XDMScript, XProject, XResource, XWideTable,
   XLocaleTable, XMapGenerator, XMapCover, XMath, XViewer, CPUInfo, DPIAwareness, RegLayers, SysDEP, tga;
@@ -675,7 +675,7 @@ end;
 { 0x60E464 }
 function ScriptExp(const val: Single): Single; stdcall;
 begin
-  Result := System.Exp(Ext(val));
+  Result := D7Exp(Ext(val));
 end;
 
 { 0x60E47C }

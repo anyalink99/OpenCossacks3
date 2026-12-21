@@ -197,7 +197,7 @@ function Sub_0072497C(X: Single): Single;                               { sign }
 implementation
 
 uses
-  Math, OSWGeometry, OSWSerializer, OSWApplicationFileIO, OSWMisc, XMath, XProject, XTerrain, XTerrainData,
+  Math, D7Math, OSWGeometry, OSWSerializer, OSWApplicationFileIO, OSWMisc, XMath, XProject, XTerrain, XTerrainData,
   XTerrainDataLite, XTerrainBorders, XRace, XResource, XLightPatterns, XWallConstructor, XCastleCollection,
   XCastleScheme, XSchemeObject, XDecal, XDecalSet, XTrackNode, XGameObject, XRenderer, XHorizonRender,
   XPatternMask, XWorld, XMap, XSeason, debug;
@@ -563,7 +563,7 @@ begin
     with TXProject(FProject).GetTerrain do
       K := Sub_004A6D18(K * 2 + FD4, K * 2 + FD8);
     K := Ceil(Log2(K));
-    FGlobalParams.FSize := Sub_004A6A5C(Power(2, K));
+    FGlobalParams.FSize := Sub_004A6A5C(D7Power(2, K));
     Sub_0071DA24;
   end;
 end;
@@ -756,7 +756,7 @@ begin
     else
     begin
       L20 := Sub_007281BC;
-      L1C := Power(L20, FLocalMap[I][J].FHillsHeightFactor);
+      L1C := D7Power(L20, FLocalMap[I][J].FHillsHeightFactor);
     end;
     FVectors.Sub_004A9E64(Q, Sub_004A2144(FVectors.Sub_004A9D98(Q)[0], FVectors.Sub_004A9D98(Q)[1], L1C));
   end;
@@ -2647,9 +2647,9 @@ begin
           PX := FPoints.Sub_004A9D98(0)[0] + O.FField58.Sub_005DFBF8(K).FBMPPosX * O.FField30;
           PY := FPoints.Sub_004A9D98(0)[2] + O.FField58.Sub_005DFBF8(K).FBMPPosY * O.FField30;
           Dist := Sqrt(Sqr(PX - I) + Sqr(PY - J));
-          WSum := WSum + Power(1 / Dist, FGlobalParams.FCastlePlateauFactor);
+          WSum := WSum + D7Power(1 / Dist, FGlobalParams.FCastlePlateauFactor);
           Sum := Sum + O.FField58.Sub_005DFBF8(K).FField20.FPosition[1] *
-            Power(1 / Dist, FGlobalParams.FCastlePlateauFactor);
+            D7Power(1 / Dist, FGlobalParams.FCastlePlateauFactor);
         end;
       if WSum > 0 then
         Sum := Sum / WSum;

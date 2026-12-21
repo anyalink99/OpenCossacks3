@@ -29,7 +29,7 @@ type
     procedure Sub_00517300; virtual;             { 0x517300  Clear }
     procedure Sub_0051732C(Source: TDSToken); virtual; { 0x51732C  Assign }
   end;
-{$A+}
+{$A8}  // Delphi 7 {$A+}; in FPC {$A+} would select the default C alignment
 
   TDSTokenizer = class(TObject)
   public

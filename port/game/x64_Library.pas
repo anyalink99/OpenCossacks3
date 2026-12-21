@@ -45,7 +45,7 @@ type
     destructor Destroy; override;                                       { 0x522228 }
     function Sub_00522250(const Text: AnsiString): Boolean;             { parse the description }
   end;
-{$A+}
+{$A8}  // Delphi 7 {$A+}; in FPC {$A+} would select the default C alignment
 
   TX64_LibMnemonics = class(TObject)
   public

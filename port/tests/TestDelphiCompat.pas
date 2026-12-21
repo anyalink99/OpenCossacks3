@@ -1,0 +1,241 @@
+unit TestDelphiCompat;
+{ Places where FPC 3.2.2 / its RTL compute differently from Delphi 7 and the port reproduces the original.
+  The expected float bits were produced by the routines of the game executable itself (System.@EXP 0x403414,
+  Math.IntPower 0x439F78, Math.Power 0x43A02C, Math.SameValue 0x43A2F4, Math.Sign 0x43A2AC), run on the x87
+  with the game's control word $133F; FPC's own routines give other last bits for most of these inputs.
+  The layout tests pin the compiler settings of oc3.inc that keep the Delphi 7 sizes. }
+
+{$I oc3.inc}
+
+interface
+
+uses
+  Classes, SysUtils, Math, fpcunit, testregistry, D7Math;
+
+type
+  TTestDelphiCompat = class(TTestCase)
+  private
+    FSavedCW: Word;
+  protected
+    procedure SetUp; override;
+    procedure TearDown; override;
+  published
+    procedure TestExp;
+    procedure TestIntPowerNegative;
+    procedure TestPower;
+    procedure TestPowerSpecialValues;
+    procedure TestSignDouble;
+    procedure TestSameValueExtendedEpsilon;
+    procedure TestSetSizes;
+    procedure TestEnumSizes;
+    procedure TestRecordAlignment;
+    procedure TestCardinalSubtraction;
+    procedure TestStringListDuplicateOrder;
+  end;
+
+implementation
+
+type
+  TExtBits = array[0..9] of Byte;
+
+{ 80-bit value written as in a disassembler listing: exponent word first, then the 64-bit mantissa }
+function ExtHex(const X: Extended): string;
+var
+  B: TExtBits absolute X;
+  I: Integer;
+begin
+  Result := '';
+  for I := 9 downto 0 do
+    Result := Result + IntToHex(B[I], 2);
+end;
+
+procedure TTestDelphiCompat.SetUp;
+begin
+  FSavedCW := Get8087CW;
+  Set8087CW($133F);   { the game's control word (0x4BDD10) }
+end;
+
+procedure TTestDelphiCompat.TearDown;
+begin
+  Set8087CW(FSavedCW);
+end;
+
+procedure TTestDelphiCompat.TestExp;
+begin
+  AssertEquals('Exp(-9.1)', '3FF1EA2E1FDB84363773', ExtHex(D7Exp(-9.1)));      { FPC: ...774 }
+  AssertEquals('Exp(-3.3)', '3FFA9712CDDC2DF41D24', ExtHex(D7Exp(-3.3)));      { FPC: ...D26 }
+  AssertEquals('Exp(0.7)', '400080E15309344C35FF', ExtHex(D7Exp(0.7)));
+  AssertEquals('Exp(2.5)', '4002C2EB7EC98F05D8EB', ExtHex(D7Exp(2.5)));        { FPC: ...8EA }
+  AssertEquals('Exp(11.75)', '400FF790C78D800D216A', ExtHex(D7Exp(11.75)));    { FPC: ...167 }
+end;
+
+procedure TTestDelphiCompat.TestIntPowerNegative;
+begin
+  { the original divides 1 by the positive power at the end; FPC inverts the base first }
+  AssertEquals('1.1^-7', '3FFE835E54977A503E00', ExtHex(D7IntPower(1.1, -7)));
+  AssertEquals('1.1^-6', '3FFE90815D0D068B7767', ExtHex(D7IntPower(1.1, -6)));
+  AssertEquals('1.1^-5', '3FFE9EF4B327ED9969BE', ExtHex(D7IntPower(1.1, -5)));
+  AssertEquals('1.1^-4', '3FFEAED9F845855BF451', ExtHex(D7IntPower(1.1, -4)));
+  AssertEquals('1.1^-3', '3FFEC0562AB2DF7EBFF3', ExtHex(D7IntPower(1.1, -3)));
+  AssertEquals('3^13', '4013C29E980000000000', ExtHex(D7IntPower(3, 13)));
+  AssertEquals('x^0', '3FFF8000000000000000', ExtHex(D7IntPower(0, 0)));
+end;
+
+procedure TTestDelphiCompat.TestPower;
+begin
+  AssertEquals('0.37^1.7', '3FFCBCE79DF52FEECB9E', ExtHex(D7Power(0.37, 1.7)));    { FPC: ...BA0 }
+  AssertEquals('12.5^0.45', '4000C76DF61A2BC61D10', ExtHex(D7Power(12.5, 0.45)));
+  AssertEquals('2^-3', '3FFC8000000000000000', ExtHex(D7Power(2, -3)));
+  AssertEquals('1.1^-5', '3FFE9EF4B327ED9969BE', ExtHex(D7Power(1.1, -5)));        { FPC: ...9BD }
+end;
+
+procedure TTestDelphiCompat.TestPowerSpecialValues;
+begin
+  { FCOMP/SAHF of the original: a NaN compares "equal to 0" }
+  AssertEquals('NaN^2', '00000000000000000000', ExtHex(D7Power(NaN, 2)));
+  AssertEquals('2^NaN', '3FFF8000000000000000', ExtHex(D7Power(2, NaN)));
+  AssertEquals('0^-2', '7FFF8000000000000000', ExtHex(D7Power(0, -2)));
+  AssertTrue('2^Inf', IsNan(D7Power(2, Infinity)));
+  AssertTrue('(-8)^(1/3)', IsNan(D7Power(-8, 1 / 3)));
+end;
+
+procedure TTestDelphiCompat.TestSignDouble;
+var
+  D: Double;
+begin
+  AssertEquals('+1', 1, D7Sign(0.25));
+  AssertEquals('-1', -1, D7Sign(-0.25));
+  AssertEquals('+0', 0, D7Sign(0.0));
+  D := -0.0;
+  PQWord(@D)^ := QWord($8000000000000000);
+  AssertEquals('-0', 0, D7Sign(D));
+  { the sign bit of a NaN decides; FPC's Math.Sign gives 0 }
+  PQWord(@D)^ := QWord($FFF8000000000000);
+  AssertEquals('-NaN', -1, D7Sign(D));
+  PQWord(@D)^ := QWord($7FF8000000000000);
+  AssertEquals('+NaN', 1, D7Sign(D));
+end;
+
+procedure TTestDelphiCompat.TestSameValueExtendedEpsilon;
+var
+  A, B: Single;
+begin
+  { two Singles 1E-5 + 2^-42 apart: inside the Extended epsilon 1E-5 the original passes (XSpacePartition,
+    0x821C54), outside Single(1E-5) }
+  PLongWord(@A)^ := $375A1A94;
+  PLongWord(@B)^ := $3649539F;
+  AssertTrue('Extended 1E-5', D7SameValue(A, B, 1E-5));
+  AssertFalse('Single(1E-5) would not match', Abs(A - B) <= Single(1E-5));
+  AssertTrue('symmetric', D7SameValue(B, A, 1E-5));
+  AssertFalse('far', D7SameValue(1.0, 1.001, 1E-5));
+  { epsilon 0: Max(Min(|A|, |B|) * 1E-16, 1E-16) }
+  AssertTrue('eps 0, close', D7SameValue(1.0, 1.0 + 1E-17));
+  AssertFalse('eps 0, apart', D7SameValue(1.0, 1.0 + 1E-15));
+end;
+
+type
+  TSet17 = set of 0..16;
+  TSet8To15 = set of 8..15;
+  TSet5To20 = set of 5..20;
+  TSet40 = set of 0..39;
+  TEnum300 = (e300Low = 0, e300High = 299);
+  TEnum3 = (e3A, e3B, e3C);
+  TSet3 = set of TEnum3;
+
+procedure TTestDelphiCompat.TestSetSizes;
+var
+  S: TSet8To15;
+begin
+  AssertEquals('set of an enum of 3', 1, SizeOf(TSet3));
+  AssertEquals('set of 0..16 (3 bytes -> 4)', 4, SizeOf(TSet17));
+  AssertEquals('set of 8..15', 1, SizeOf(TSet8To15));
+  AssertEquals('set of 5..20', 4, SizeOf(TSet5To20));
+  AssertEquals('set of 0..39', 5, SizeOf(TSet40));
+  AssertEquals('set of AnsiChar', 32, SizeOf(TSysCharSet));
+  S := [8];
+  AssertEquals('element 8 is bit 0', 1, PByte(@S)^);
+end;
+
+procedure TTestDelphiCompat.TestEnumSizes;
+begin
+  AssertEquals('3 values', 1, SizeOf(TEnum3));
+  AssertEquals('300 values', 2, SizeOf(TEnum300));
+  AssertEquals('Boolean', 1, SizeOf(Boolean));
+end;
+
+type
+  { oc3.inc: PACKRECORDS 8 = Delphi 7 $A8 }
+  TRecDouble = record
+    A: Byte;
+    D: Double;
+  end;
+  TRecExtended = record
+    A: Byte;
+    E: Extended;
+  end;
+  TRecInt64 = record
+    A: Byte;
+    I: Int64;
+  end;
+{$A+}
+  { FPC's $A+ is the default (C) packing, not Delphi's $A8: units must write $A8 }
+  TRecDoubleAPlus = record
+    A: Byte;
+    D: Double;
+  end;
+{$A8}
+
+procedure TTestDelphiCompat.TestRecordAlignment;
+begin
+  AssertEquals('Byte + Double', 16, SizeOf(TRecDouble));
+  AssertEquals('Double at 8', 8, PtrUInt(@TRecDouble(nil^).D));
+  AssertEquals('Byte + Extended', 24, SizeOf(TRecExtended));
+  AssertEquals('Extended at 8', 8, PtrUInt(@TRecExtended(nil^).E));
+  AssertEquals('Byte + Int64', 16, SizeOf(TRecInt64));
+  AssertEquals('FPC $A+ (not Delphi)', 12, SizeOf(TRecDoubleAPlus));
+end;
+
+procedure TTestDelphiCompat.TestCardinalSubtraction;
+var
+  A, B: Cardinal;
+  R: Int64;
+begin
+  { Delphi 7 evaluates Cardinal - Cardinal in 32 bits (4294967295 here); FPC widens it to Int64 (-1). A
+    translation that depends on the wrap must cast: Cardinal(A - B). }
+  A := 1;
+  B := 2;
+  R := A - B;
+  AssertEquals('FPC widens', -1, R);
+  R := Cardinal(A - B);
+  AssertEquals('Delphi value via cast', 4294967295, R);
+end;
+
+procedure TTestDelphiCompat.TestStringListDuplicateOrder;
+var
+  L: TStringList;
+begin
+  { Sorted + dupAccept, CaseSensitive False: Find stops at the first equal entry, so a new duplicate goes in
+    front of the older ones, as in Delphi 7 (0x427828) }
+  L := TStringList.Create;
+  try
+    L.CaseSensitive := False;
+    L.Sorted := True;
+    L.Duplicates := dupAccept;
+    L.AddObject('b', TObject(1));
+    L.AddObject('a', TObject(2));
+    L.AddObject('B', TObject(3));
+    L.AddObject('b', TObject(4));
+    AssertEquals(4, L.Count);
+    AssertEquals('a', L[0]);
+    AssertEquals('newest duplicate first', 4, PtrInt(L.Objects[1]));
+    AssertEquals(3, PtrInt(L.Objects[2]));
+    AssertEquals(1, PtrInt(L.Objects[3]));
+    AssertEquals('IndexOf: first equal', 1, L.IndexOf('B'));
+  finally
+    L.Free;
+  end;
+end;
+
+initialization
+  RegisterTest(TTestDelphiCompat);
+end.

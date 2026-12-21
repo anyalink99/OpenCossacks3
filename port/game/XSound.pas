@@ -288,7 +288,7 @@ function Sub_00833A28: Byte;                                            { best a
 implementation
 
 uses
-  OSWTexture, OSWState, OSWApplicationFileIO, OSWGeometry, OSWSMFMOD, OSWSMOpenAL, ValueReader, debug, XProject,
+  D7Math, OSWTexture, OSWState, OSWApplicationFileIO, OSWGeometry, OSWSMFMOD, OSWSMOpenAL, ValueReader, debug, XProject,
   XCamera;
 
 { ------------------------------------------------------------------ helpers }
@@ -1369,10 +1369,10 @@ begin
       else
       begin
         E := (2.0 * V - FRangeLow - FRangeHigh) * 3.0 / (FRangeHigh - FRangeLow);
-        E := Exp(E * E * (-0.5));
+        E := D7Exp(E * E * (-0.5));
         C := -4.5;
-        T := E - Exp(C);
-        V := T / (1.0 - Exp(C));
+        T := E - D7Exp(C);
+        V := T / (1.0 - D7Exp(C));
         if V < 0 then
           V := 0
         else if V > 1 then

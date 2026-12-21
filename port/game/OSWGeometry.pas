@@ -463,7 +463,7 @@ function IntersectLinePlane(const Point, Direction, Plane: TVector; IntersectPoi
 implementation
 
 uses
-  Math;
+  Math, D7Math;
 
 { ---- x87 behaviour helpers (Pascal; same results as the original instructions) ---- }
 
@@ -2539,7 +2539,7 @@ begin
   else if Sub_004A69CC(Exponent) = Exponent then
     Result := Sub_004A648C(Base, Sub_004A6A5C(Exponent))
   else
-    Result := Exp(Exponent * Ln(Base));
+    Result := D7Exp(Exponent * Ln(Base));   { System.@EXP 0x403414 }
 end;
 
 function Sub_004A64B8(const Degrees: Extended): Extended;

@@ -359,7 +359,7 @@ procedure Sub_0051603C(Obj: Pointer; Value: LongWord);                          
 implementation
 
 uses
-  OSWCrossPlatform;
+  OSWCrossPlatform, D7Math;
 
 const
   cFadeEpsilon: Extended = 0.01;                    { 0x516B5C }
@@ -1477,7 +1477,7 @@ begin
         FGroupInfo[G].Owner.Sub_004CC5C8.AbsolutePosition);
       SourceDistance := Sub_004A396C(FListener.AbsolutePosition, Emitter.Sub_004CC5C8.AbsolutePosition);
       if GroupDistance < SourceDistance then
-        Emitter.FGroupFactor := Power(GroupDistance / SourceDistance, FGroupInfo[G].Volume)
+        Emitter.FGroupFactor := D7Power(GroupDistance / SourceDistance, FGroupInfo[G].Volume)
       else
         Emitter.FGroupFactor := 1;
     end;

@@ -31,7 +31,7 @@ type
     function Sub_00521DC8: Byte;                 { ModR/M form of a string token: '/0'..'/7' = 1..8, '/r' 9, '/+' 10, else 0 }
     function Sub_00521F30: PX64ArgumentInfo;     { @FInfo }
   end;
-{$A+}
+{$A8}  // Delphi 7 {$A+}; in FPC {$A+} would select the default C alignment
 
   TX64_Tokenizer = class(TDSTokenizer)
   public
