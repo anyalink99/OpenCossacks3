@@ -920,10 +920,13 @@ begin
   for I := Y0 to Y1 do
     for J := X0 to X1 do
       if Sub_004A6B30(I, 0, FWidth - 1) and Sub_004A6B30(J, 0, FHeight - 1) then
-        if FCells[I][J].FTag > 1 then
-          FField0582[I][J].Cost := -2
-        else
-          FField0582[I][J].Cost := $7FFF;
+        { PORT: the original (0x7D95B4) tests the row I against the width and the column J against the height: on a
+          world that is not square it reads and writes past the end of its cells; the port skips those cells. }
+        if (I < FHeight) and (J < FWidth) then
+          if FCells[I][J].FTag > 1 then
+            FField0582[I][J].Cost := -2
+          else
+            FField0582[I][J].Cost := $7FFF;
 end;
 
 procedure TXWorld.Sub_007D9694(Y, X, Value: Integer);

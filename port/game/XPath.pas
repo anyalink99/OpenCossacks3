@@ -721,7 +721,8 @@ var
           if not LowerOnly or (L56 < Cell^.Cost) then
           begin
             Cell^.Cost := L56;
-            V^[NY div L2C][NX div L2C].Changed := True;
+            if W.PortBlockExists(NY div L2C, NX div L2C) then  { PORT: past the end, see below }
+              V^[NY div L2C][NX div L2C].Changed := True;
             Cell^.Direction := D;
           end;
           if (PByte(@Cell^.Closed)^ mod 2 = 0) and (Lists[Dir].Sub_0089DF38(TObject(Cell)) = -1) then
@@ -792,7 +793,13 @@ begin
   TX[2] := Y0;
   TY[2] := X0;
   G^[Y0][X0].Cost := 0;
-  V^[Y0 div L2C][X0 div L2C].Changed := True;
+  { PORT: the path cells (Sub_007D94A0) have one row and one column more than the world and the blocks of 16x16
+    cells (Sub_007D94A4) cover only whole blocks: a cell of the last row or column, or of the last partial block, has
+    no block. The original (0x85DDF0) marks its block "changed" anyway, past the end of the arrays of blocks; that went
+    unnoticed in the original's heap, in the port it overwrote other memory. The port marks only blocks that exist
+    (see TXWorld.PortBlockExists); the other cells are reset by nobody, as in the original. }
+  if W.PortBlockExists(Y0 div L2C, X0 div L2C) then
+    V^[Y0 div L2C][X0 div L2C].Changed := True;
   FOpen.Sub_0089DD90(TObject(@G^[Y0][X0]));
   FClosed.Sub_0089DD90(TObject(@G^[L8][LC]));
   Dir := 1;
@@ -822,7 +829,8 @@ begin
     if (XM >= 0) and Free(XM, Y) then
       Visit(Y, XM, 3, False);
     Inc(PByte(@G^[Y][X].Closed)^, Dir);
-    V^[Y div L2C][X div L2C].Changed := True;
+    if W.PortBlockExists(Y div L2C, X div L2C) then  { PORT: see above }
+      V^[Y div L2C][X div L2C].Changed := True;
     Lists[Dir].Sub_0089DE54(Lists[Dir].Sub_0089DF38(TObject(@G^[Y][X])));
     Inc(Cnt[Dir]);
     Dir := 3 - Dir;

@@ -1365,6 +1365,9 @@ begin
   end;
 end;
 
+{ PORT: the blocks of 16x16 cells of the world cover only whole blocks: a cell of the last, partial block has none.
+  The original (0x84D648) marks its block "changed" anyway, past the end of the arrays of blocks (in the original's heap
+  unnoticed, in the port it overwrote other memory); the port marks only blocks that exist. }
 procedure TXCollisionInterface.Sub_0084D648(X, Y: Integer);
 var
   Row, Col, I, J, Angle, MinY, MaxY, MinX, MaxX, HalfW, HalfH, Value, BS: Integer;
@@ -1447,7 +1450,8 @@ begin
           if Cells[I][J].FTag <> 1 then
           begin
             BS := W.FBlockSize;
-            Mask^[I div BS][J div BS].Changed := True;
+            if W.PortBlockExists(I div BS, J div BS) then  { PORT: see TXWorld.PortBlockExists }
+              Mask^[I div BS][J div BS].Changed := True;
           end;
         end
         else if Sub_004A6B30(Row, 0, FMask.FHeight) and Sub_004A6B30(Col, 0, FMask.FWidth) then
@@ -1459,7 +1463,8 @@ begin
               W.Sub_007D9694(I, J, Value);
             Cells[I][J].FTag := FNullPriority;
             BS := W.FBlockSize;
-            Mask^[I div BS][J div BS].Changed := True;
+            if W.PortBlockExists(I div BS, J div BS) then  { PORT: see above }
+              Mask^[I div BS][J div BS].Changed := True;
           end;
         end;
       end;

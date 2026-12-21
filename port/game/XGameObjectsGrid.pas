@@ -680,7 +680,13 @@ begin
     for Col := 0 to Columns - 1 do
     begin
       Row := Abs(Columns div 2 - Col);
-      if (Row < Height) and (Cells[Row][Col] = nil) and (Cells[Row + 1][Col] <> nil) then begin Result := True; Exit; end;
+      { PORT: for Row = Height - 1 the original (0x7C16DC) reads the row behind the last one, past the end of Cells,
+        and reads through that pointer; the port takes that row as empty. }
+      if (Row < Height) and (Cells[Row][Col] = nil) and (Row + 1 < Height) and (Cells[Row + 1][Col] <> nil) then
+      begin
+        Result := True;
+        Exit;
+      end;
     end;
   end;
 end;

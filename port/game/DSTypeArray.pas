@@ -41,7 +41,10 @@ function Sub_00517FF0(Low, High: Integer; ElemType: TDSTypeBase; const Prefix: s
 var
   E: TDSTypeArray;
 begin
-  E := TDSTypeArray(ElemType);
+  E := nil;
+  if ElemType.FKind = 6 then
+    E := TDSTypeArray(ElemType);                 { PORT: only an array type (kind 6) is one; the original reads its
+                                                   fields only then, the port's cast is checked (-CR) }
   if Low = 0 then
   begin
     if ElemType.FKind = 6 then
@@ -66,7 +69,10 @@ function Sub_005181A0(Low, High: Integer; ElemType: TDSTypeBase; const Prefix: s
 var
   E: TDSTypeArray;
 begin
-  E := TDSTypeArray(ElemType);
+  E := nil;
+  if ElemType.FKind = 6 then
+    E := TDSTypeArray(ElemType);                 { PORT: only an array type (kind 6) is one; the original reads its
+                                                   fields only then, the port's cast is checked (-CR) }
   if Low = 0 then
   begin
     if ElemType.FKind = 6 then
