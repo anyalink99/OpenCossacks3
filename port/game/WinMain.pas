@@ -843,6 +843,13 @@ begin
         Sub_00896A8C('Diagnostics.MaxDumps', OC3Diag.DiagMaxDumps));
   end;
   Doc.Free;
+  { PORT: the development switches from the ini of the executable (CossacksTest.ini for the test copy of run.py) }
+  Doc := TOSWParserEx.Create;
+  if Doc.Sub_008990CC(OSWCrossPlatform.Sub_0089208C) and (Doc.Sub_0089909C > 0) then
+  begin
+    OSWScene.OC3GLArrayCheck := Doc.Sub_008990A4(0).Sub_008967B4('Diagnostics.GLArrayCheck', False);
+  end;
+  Doc.Free;
   if OSWUtils.Sub_0089B514 then
   begin
     debug.LogFileEnabled := OSWUtils.Sub_0089B680('logfileenabled', debug.LogFileEnabled);

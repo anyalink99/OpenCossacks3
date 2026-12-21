@@ -277,12 +277,16 @@ def set_key(text, key, value):
     return re.sub(r'(?m)^(\s*' + re.escape(key) + r'\s*=\s*).*$', lambda m: m.group(1) + value, text, count=1)
 
 
-def prepare_quiet(game):
+def prepare_quiet(game, gl_check=False):
     """A test copy that keeps out of the user's way: CossacksTest.exe reads CossacksTest.ini, whose save folder
     is Documents/oc3test: a window of 800x600 in the corner, no sound, the lowest graphics. The user's
     cossacks.ini and profile are not touched; the test profile is made once from the user's one."""
     ini = (game / 'cossacks.ini').read_text(encoding='latin-1')
     ini = re.sub(r'(?m)^(\s*GameSaveDirectoryPath\s*=).*$', r'\1' + QUIET_PROFILE, ini, count=1)
+    ini = re.sub(r'(?m)^\s*Diagnostics\.GLArrayCheck\s*=.*\n?', '', ini)
+    if gl_check:                                      # --gl-check: arrays left enabled at the end of a frame
+        ini = re.sub(r'(?m)^(\s*)(GameSaveDirectoryPath\s*=.*)$', r'\1\2\n\1Diagnostics.GLArrayCheck = true', ini,
+                     count=1)
     (game / (QUIET_NAME + '.ini')).write_text(ini, encoding='latin-1')
     docs = Path(os.environ.get('USERPROFILE', '')) / 'Documents'
     src = docs / re.search(r'(?m)^\s*GameSaveDirectoryPath\s*=\s*(\S+)', (game / 'cossacks.ini').read_text(
@@ -449,6 +453,8 @@ def main():
                     help='keep out of the user\'s way: a copy CossacksTest.exe with its own ini and profile '
                          '(Documents/oc3test) runs on a hidden desktop: no window on the user\'s screen, no '
                          'focus taken, no sound, an 800x600 window, the lowest graphics')
+    ap.add_argument('--gl-check', action='store_true',
+                    help='with --quiet: the session log gets the OpenGL arrays left enabled at the end of a frame')
     ap.add_argument('--steps', default='', help=STEPS_HELP)
     ap.add_argument('args', nargs='*', help='command line of the game')
     a = ap.parse_args()
@@ -462,7 +468,7 @@ def main():
     if a.quiet:
         global SCREEN_FALLBACK, DESKTOP
         SCREEN_FALLBACK = False
-        prepare_quiet(game)
+        prepare_quiet(game, a.gl_check)
         DESKTOP = open_hidden_desktop()
     elif a.steps:
         sys.exit('--steps needs --quiet')

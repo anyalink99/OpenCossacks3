@@ -982,8 +982,67 @@ var
   { PORT: a trace of the rendered frames for development builds (WinMain, logs\diagtest.txt "trace:render"):
     when not nil, the scene objects visited by the render and the matrices of each frame are added here }
   OC3RenderTrace: TStrings = nil;
+  { PORT: development check (ini Diagnostics.GLArrayCheck, WinMain): at the end of every frame the client arrays and
+    vertex attribute arrays still enabled go to the session log with the state of the memory they point to }
+  OC3GLArrayCheck: Boolean = False;
+
+procedure OC3CheckClientArrays(const Where: string);
 
 implementation
+
+uses
+  OC3Diag;
+
+procedure OC3CheckClientArrays(const Where: string);
+const
+  Caps: array[0..3] of GLenum = (GL_VERTEX_ARRAY, GL_NORMAL_ARRAY, GL_COLOR_ARRAY, GL_TEXTURE_COORD_ARRAY);
+  Ptrs: array[0..3] of GLenum = (GL_VERTEX_ARRAY_POINTER, GL_NORMAL_ARRAY_POINTER, GL_COLOR_ARRAY_POINTER,
+    GL_TEXTURE_COORD_ARRAY_POINTER);
+var
+  I, U: Integer;
+  En: GLint;
+  P: Pointer;
+
+  procedure Rep(const N: string; P: Pointer);
+  var
+    MBI: TMemoryBasicInformation;
+  begin
+    FillChar(MBI, SizeOf(MBI), 0);
+    VirtualQuery(P, MBI, SizeOf(MBI));
+    DiagSessionWrite(Format('gl arrays %s: %s still enabled, ptr %p, memory state %x protect %x',
+      [Where, N, P, MBI.State, MBI.Protect]));
+  end;
+
+begin
+  for U := 0 to 7 do
+  begin
+    if Assigned(glClientActiveTextureARB) then
+      glClientActiveTextureARB(GL_TEXTURE0_ARB + U)
+    else if U > 0 then
+      Break;
+    for I := 0 to 3 do
+      if ((I = 3) or (U = 0)) and glIsEnabled(Caps[I]) then
+      begin
+        P := nil;
+        glGetPointerv(Ptrs[I], @P);
+        Rep(Format('array %x unit %d', [Caps[I], U]), P);
+      end;
+  end;
+  if Assigned(glClientActiveTextureARB) then
+    glClientActiveTextureARB(GL_TEXTURE0_ARB);
+  if Assigned(glGetVertexAttribivARB) and Assigned(glGetVertexAttribPointervARB) then
+    for I := 0 to 15 do
+    begin
+      En := 0;
+      glGetVertexAttribivARB(I, $8622, @En);                  { GL_VERTEX_ATTRIB_ARRAY_ENABLED }
+      if En <> 0 then
+      begin
+        P := nil;
+        glGetVertexAttribPointervARB(I, $8645, @P);           { GL_VERTEX_ATTRIB_ARRAY_POINTER }
+        Rep('attrib ' + IntToStr(I), P);
+      end;
+    end;
+end;
 
 { ------------------------------------------------------------------ bounding boxes (0x4C4D90..0x4C5390) }
 
@@ -6131,6 +6190,8 @@ begin
           FFramesPerSecond := (FFrameCount * vCounterFrequency) / PerfCounter;
         CheckOpenGLError;
       finally
+        if OC3GLArrayCheck then
+          OC3CheckClientArrays('frame');      { PORT: development check, see OC3GLArrayCheck }
         FRenderingContext.Sub_004C04C8;
       end;
       if Assigned(FAfterRender) and (GetOwner is TComponent) then
