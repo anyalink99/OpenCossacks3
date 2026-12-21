@@ -92,7 +92,7 @@ implementation
 {$R *.lfm}
 
 uses OC3Random, Graphics, OSWApplicationFileIO, OSWCrossPlatform, OSWGeometry, OSWSerializer, OSWUtils,
-  OSWScene, OSWTexture, OSWVectorTypes, OSWFullScreenViewer, OSWCadencer, XProject, XViewer, XTypes, XResource,
+  OSWScene, OSWTexture, OSWVectorTypes, OSWFullScreenViewer, OSWWin32Viewer, OSWCadencer, XProject, XViewer, XTypes, XResource,
   XLocaleTable, XWideTable, XHardwareInfo, XDMScript, XLan, XRecordManager, GameUnit296, DPIAwareness, frmConfig,
   frmHelloScreen, debug, XDScriptMisc, GameUnit352, OSWMod, OC3Diag, DSProgram;
 
@@ -449,7 +449,7 @@ begin
   end;
   if not FHideHelloScreen then
     frmHelloScreen.Sub_008D34BC.Show;
-  Application.ProcessMessages;
+  OSWCadencer.ProcessQueuedMessages;          { PORT: VCL semantics, see there }
   OC3Random.Randomize;
   FProject := TXProject.Create(MainForm, 'data\projects\project.main.prj', Windowed, MainForm.Handle, Self);
   P := Prj(FProject);
@@ -1066,6 +1066,8 @@ procedure TMainForm.ApplicationEventsActivate(Sender: TObject);
 var
   P: TXProject;
 begin
+  if OSWWin32Viewer.ApplicationActivationIsStale(True, GetForegroundWindow) then
+    Exit;                                         { PORT: a late event of the LCL, see there }
   P := Prj(FProject);
   if (P <> nil) and (P.Viewer <> nil) and (Byte(P.Mode) = 2) and (FVideoForm = nil) and not FActivating then
   begin
@@ -1085,6 +1087,8 @@ var
   P: TXProject;
   RM: TXRecordManager;
 begin
+  if OSWWin32Viewer.ApplicationActivationIsStale(False, GetForegroundWindow) then
+    Exit;                                         { PORT: a late event of the LCL, see there }
   P := Prj(FProject);
   if (P <> nil) and (P.Viewer <> nil) and (Byte(P.Mode) = 2) and (FVideoForm = nil) and not FActivating then
   begin

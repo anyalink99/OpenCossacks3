@@ -2946,7 +2946,7 @@ procedure TXProject.Sub_00718044;
 begin
   if Application = nil then
     Exit;
-  Application.ProcessMessages;
+  OSWCadencer.ProcessQueuedMessages;        { PORT: VCL semantics, see there }
   OSWCrossPlatform.Sub_00891628(1);
 end;
 

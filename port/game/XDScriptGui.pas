@@ -19,6 +19,10 @@ var
 
 function RegisterUnit(AUnit: TDSUnit): Boolean;
 function Sub_00665CC8(AUnit: TDSUnit): Boolean; inline;
+{ PORT: also the screenshots of automated test runs (WinMain, logs\diagtest.txt "shot:<file>") }
+procedure CreateSnapShotExt(const showgui: Boolean; const filename: AnsiString; const w, h: Integer); stdcall;
+{ PORT: for the tests (port/tests/TestGuiFade.pas) }
+procedure SetGUIElementFadingTimes(index: Integer; fadetime: Single; freezetime: Single); stdcall;
 
 implementation
 
@@ -1621,18 +1625,22 @@ end;
 
 { ---- 0x675E10..: fading (TOSWImageGuiControl) ---- }
 
-{ 0x675E10: negative times are ignored }
+{ 0x675E10: negative times are ignored.
+  PORT: no `with` here: inside `with TOSWImageGuiControl(...)` the name fadetime is the control's property
+  FadeTime, not the parameter, so the time stayed 0 and the fading of the interface (the "not enough houses"
+  icon) blinked every frame instead of fading in 0.85 s. }
 procedure SetGUIElementFadingTimes(index: Integer; fadetime: Single; freezetime: Single); stdcall;
 var
   Obj: TOSWBaseGuiControl;
+  Img: TOSWImageGuiControl;
 begin
   Obj := GuiElement(index);
   if (Obj <> nil) and (Obj is TOSWImageGuiControl) then
-    with TOSWImageGuiControl(Obj) do
-    begin
-      if not (fadetime < 0.0) then FFadeTime := fadetime;
-      if not (freezetime < 0.0) then FFadeFreezeTime := freezetime;
-    end;
+  begin
+    Img := TOSWImageGuiControl(Obj);
+    if not (fadetime < 0.0) then Img.FFadeTime := fadetime;
+    if not (freezetime < 0.0) then Img.FFadeFreezeTime := freezetime;
+  end;
 end;
 
 { 0x675E80 }

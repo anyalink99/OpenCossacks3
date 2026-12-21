@@ -30,6 +30,11 @@ type
     procedure CreateWnd; override;                                                   { 0x579FE8 }
     procedure DestroyWnd; override;                                                  { 0x57A040 }
     procedure Loaded; override;                                                      { 0x57A278 }
+    { PORT: the VCL hands a wheel turn nobody handled to the parent, up to the form (CM_MOUSEWHEEL), where the
+      game has its handler (TMainForm.MouseWheel, zoom of the camera). The LCL gives it to the window under the
+      cursor only, this viewer: the parent form dropped it (the form sees the viewer under the cursor), the
+      camera did not zoom. }
+    function DoMouseWheel(Shift: TShiftState; WheelDelta: Integer; MousePos: TPoint): Boolean; override;
     procedure WMEraseBkgnd(var Message: TLMEraseBkgnd); message LM_ERASEBKGND;      { 0x57A080 }
     procedure WMSize(var Message: TLMSize); message LM_SIZE;                        { 0x57A098 }
     procedure WMPaint(var Message: TLMPaint); message LM_PAINT;                     { 0x57A0C0 }
@@ -80,10 +85,56 @@ type
     property OnMouseLeave: TNotifyEvent read FOnMouseLeave write FOnMouseLeave;
   end;
 
+{ PORT: whether an activation event of the application (Activate True) or a deactivation event (False) no longer
+  holds, given the window now in the foreground. The LCL delivers these events later than the VCL: it posts them
+  (an asynchronous call queued at WM_ACTIVATEAPP), so a deactivation may arrive after the game's window took the
+  foreground again. Acting on such a deactivation in the full screen mode minimized the window and restored the
+  desktop's resolution, which activated the game again: the window flashed on and off after switching from the
+  windowed to the full screen mode. The game holds the foreground when the foreground window belongs to its
+  process (its game window, a dialog, the error window). }
+function ApplicationActivationIsStale(Activate: Boolean; Foreground: HWND): Boolean;
+
 implementation
 
 uses
   OSWOpenGL, GameUnit229;
+
+type
+  TWheelControl = class(TControl);              { DoMouseWheel is protected }
+
+function ApplicationActivationIsStale(Activate: Boolean; Foreground: HWND): Boolean;
+var
+  Process: DWORD;
+  Ours: Boolean;
+begin
+  Process := 0;
+  if Foreground <> 0 then
+    GetWindowThreadProcessId(Foreground, @Process);
+  Ours := (Foreground <> 0) and (Process = GetCurrentProcessId);
+  Result := Activate <> Ours;
+end;
+
+{ the parent control: the LCL parent, else the control of the parent window (the viewer of the game is put in its
+  form by window handle, ParentWindow, and has no LCL parent) }
+function WheelParent(C: TWinControl): TWinControl;
+begin
+  Result := C.Parent;
+  if (Result = nil) and C.HandleAllocated then
+    Result := FindControl(Windows.GetParent(C.Handle));
+end;
+
+function TOSWSceneViewer.DoMouseWheel(Shift: TShiftState; WheelDelta: Integer; MousePos: TPoint): Boolean;
+var
+  P: TWinControl;
+begin
+  Result := inherited DoMouseWheel(Shift, WheelDelta, MousePos);
+  P := WheelParent(Self);
+  while not Result and (P <> nil) do
+  begin
+    Result := TWheelControl(P).DoMouseWheel(Shift, WheelDelta, P.ScreenToClient(ClientToScreen(MousePos)));
+    P := WheelParent(P);
+  end;
+end;
 
 { 0x579D98 }
 constructor TOSWSceneViewer.Create(AOwner: TComponent);

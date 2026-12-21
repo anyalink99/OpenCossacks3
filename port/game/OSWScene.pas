@@ -6511,9 +6511,19 @@ begin
   end;
 end;
 
+{ the hook of OSWMisc's TOSWCoordinates.NotifyChange (0x890A94): a change of Position, Direction, Up, Scaling or
+  Rotation of a scene object reaches its CoordinateChanged, which marks its matrices for a rebuild. Without it a
+  scene object keeps the matrix it got first: the camera stays where it was made and the scene is not seen. }
+procedure CoordinatesOwnerChanged(AOwner: TPersistent; Sender: TOSWCoordinates);
+begin
+  TOSWBaseSceneObject(AOwner).Sub_004CB948(Sender);
+end;
+
 { 0x4D2D80 Initialization; 0x4D2D24 Finalization (the typed constant name arrays 0x8F4DD4 / 0x8F4DC8 are
   finalized by the compiler). }
 initialization
   Sub_00891638(vCounterFrequency);               { QueryPerformanceFrequency }
+  OSWMisc.vCoordinatesOwnerClass := TOSWBaseSceneObject;
+  OSWMisc.vCoordinatesOwnerChanged := @CoordinatesOwnerChanged;
 
 end.

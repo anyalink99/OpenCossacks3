@@ -110,7 +110,33 @@ type
 { 0x50A70C: number of cadencers registered for the ASAP mode (0 while the list does not exist) }
 function Sub_0050A70C: Integer;
 
+{ PORT: Application.ProcessMessages of the VCL: every message already in the queue, WM_PAINT included.
+  The LCL's one (TWin32WidgetSet.AppProcessMessages) first asks MsgWaitForMultipleObjects whether input
+  arrived since the queue was last looked at; inside a tick of the ASAP mode it never has (the main loop has just
+  taken the tick message), so the paint of the frame invalidated by the last tick waited behind the endless
+  tick messages: the game drew ~25 frames a second while the cadencer ticked ~9000 times (the original: one frame
+  per tick). Then the LCL's own work (its queue of asynchronous calls). }
+procedure ProcessQueuedMessages;
+
 implementation
+
+procedure ProcessQueuedMessages;
+var
+  Msg: Windows.TMsg;
+begin
+  while PeekMessageW(Msg, 0, 0, 0, PM_REMOVE) do
+  begin
+    if Msg.message = WM_QUIT then
+    begin
+      ExitCode := Msg.wParam;
+      Application.Terminate;
+      Exit;
+    end;
+    TranslateMessage(Msg);
+    DispatchMessageW(Msg);
+  end;
+  Application.ProcessMessages;
+end;
 
 type
   { the hidden window of the ASAP mode (native class 0x50A6B0, instance size $10) }
@@ -452,7 +478,7 @@ begin
   if FSleepLength >= 0 then
     Sleep(FSleepLength);
   if FMode = cmASAP then begin
-    Application.ProcessMessages;
+    ProcessQueuedMessages;
     if vASAPCadencerList = nil then
       Exit;
     if vASAPCadencerList.IndexOf(Self) < 0 then

@@ -79,9 +79,56 @@ type
     procedure Sub_005A6BA0;                                             { refresh }
   end;
 
+{ PORT: the cursor of a 32-bit image (BGRA, as Sub_005A62F0 makes it): transparent where the alpha is 0, the
+  colour elsewhere. The native passes a 24-bit bitmap of the inverted alpha as the mask; with the bitmaps of the
+  LCL CreateIconIndirect turned that mask black everywhere, and the cursor was drawn with its black square. The
+  mask is a monochrome bitmap of its own here (bit set = transparent, as the grey 255 of the native mask). }
+function CursorFromImage(Image: TBitmap; HotX, HotY: Integer): HCURSOR;
+
 implementation
 
 uses OSWApplicationFileIO, OSWGraphicsFormats, XViewer;
+
+function CursorFromImage(Image: TBitmap; HotX, HotY: Integer): HCURSOR;
+var
+  Color: TBitmap;
+  Mask: array of Byte;
+  RowBytes, I, J: Integer;
+  P: PByteArray;
+  II: TIconInfo;
+begin
+  Image.PixelFormat := pf32bit;
+  RowBytes := ((Image.Width + 15) div 16) * 2;           { CreateBitmap: rows of whole words }
+  SetLength(Mask, RowBytes * Image.Height);
+  Color := TBitmap.Create;
+  try
+    Color.Width := Image.Width;
+    Color.Height := Image.Height;
+    Color.PixelFormat := pf24bit;
+    for I := 0 to Image.Height - 1 do
+    begin
+      P := PByteArray(Image.ScanLine[I]);
+      for J := 0 to Image.Width - 1 do
+      begin
+        if P^[J * 4 + 3] = 0 then
+          Mask[I * RowBytes + J div 8] := Mask[I * RowBytes + J div 8] or ($80 shr (J mod 8));
+        Color.Canvas.Pixels[J, I] := Windows.RGB(P^[J * 4 + 2], P^[J * 4 + 1], P^[J * 4]);
+      end;
+    end;
+    II.fIcon := False;
+    II.xHotspot := DWORD(HotX);
+    II.yHotspot := DWORD(HotY);
+    II.hbmMask := CreateBitmap(Image.Width, Image.Height, 1, 1, Pointer(Mask));
+    II.hbmColor := Color.Handle;
+    try
+      Result := CreateIconIndirect(II);
+    finally
+      DeleteObject(II.hbmMask);
+    end;
+  finally
+    Color.Free;
+  end;
+end;
 
 { TXCursorItem }
 
@@ -129,11 +176,7 @@ end;
 { 0x5A62F0 }
 procedure TXCursorItem.Sub_005A62F0;
 var
-  B1, B2, B3: TBitmap;
-  I, J: Integer;
-  R, G, B, A: Byte;
-  P: PByteArray;
-  II: TIconInfo;
+  B1: TBitmap;
 begin
   if FHandle <> 0 then
   begin
@@ -146,44 +189,12 @@ begin
       FHandle := LoadCursorFromFileA(PAnsiChar(FFileIcon))
     else
     begin
-      B1 := nil;
-      B2 := nil;
-      B3 := nil;
+      B1 := TBitmap.Create;
       try
-        B1 := TBitmap.Create;
-        B2 := TBitmap.Create;
-        B3 := TBitmap.Create;
         TOSWGraphicFormats.Sub_004E6624(FFileIcon, B1, nil);
-        B1.PixelFormat := pf32bit;
-        B2.Width := B1.Width;
-        B2.Height := B1.Height;
-        B2.PixelFormat := pf24bit;
-        B3.Width := B1.Width;
-        B3.Height := B1.Height;
-        B3.PixelFormat := pf24bit;
-        for I := 0 to B1.Height - 1 do
-        begin
-          P := PByteArray(B1.ScanLine[I]);
-          for J := 0 to B1.Width - 1 do
-          begin
-            B := P^[J * 4];
-            G := P^[J * 4 + 1];
-            R := P^[J * 4 + 2];
-            A := not P^[J * 4 + 3];
-            B2.Canvas.Pixels[J, I] := Windows.RGB(A, A, A);
-            B3.Canvas.Pixels[J, I] := Windows.RGB(R, G, B);
-          end;
-        end;
-        II.fIcon := False;
-        II.xHotspot := DWORD(FSpotX);
-        II.yHotspot := DWORD(FSpotY);
-        II.hbmMask := B2.Handle;
-        II.hbmColor := B3.Handle;
-        FHandle := CreateIconIndirect(II);
+        FHandle := CursorFromImage(B1, FSpotX, FSpotY);    { PORT: the mask, see there }
       finally
         B1.Free;
-        B2.Free;
-        B3.Free;
       end;
     end;
     Screen.Cursors[FCursorIndex] := FHandle;
