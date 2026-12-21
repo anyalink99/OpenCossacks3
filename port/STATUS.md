@@ -16,9 +16,8 @@
 
 ## Known gaps in ported units
 
-- `// PORT: TODO` stubs remain, among others in `XGameObject` (26), `dsCompiler` (44, script code generation),
-  `DSManager` (25, parser), `X64_Command` (43), `XLightShader`, `XRenderer`, `XLODActor`, `XManager`,
-  `frmAIXEditor`, `OSWVectorFileObjects`, `OSWSpaceText`.
+- No `PORT: TODO` stubs remain in `port/game` (2026-12-21: the last routines without bodies were written from the
+  binary). Routines of the Steam API are not ported (the game runs without the Steam DLLs).
 - The 3DNow! detection in `OSWGeometry` is not ported, so the scalar paths always run. The original uses
   3DNow! only on old AMD CPUs.
 - The bytes that the script code generator emits have not yet been compared with the original's output.
