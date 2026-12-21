@@ -17,6 +17,7 @@ type
     procedure TestOwnForegroundWindow;
     procedure TestForeignForegroundWindow;
     procedure TestNoForegroundWindow;
+    procedure TestLostActivation;
   end;
 
 implementation
@@ -55,10 +56,31 @@ begin
   AssertFalse('deactivated, another program holds the foreground', ApplicationActivationIsStale(False, W));
 end;
 
+{ no foreground window tells nothing: the event is followed (an activation dropped here froze the game) }
 procedure TTestActivation.TestNoForegroundWindow;
 begin
-  AssertTrue(ApplicationActivationIsStale(True, 0));
-  AssertFalse(ApplicationActivationIsStale(False, 0));
+  AssertFalse('activation followed', ApplicationActivationIsStale(True, 0));
+  AssertFalse('deactivation followed', ApplicationActivationIsStale(False, 0));
+end;
+
+{ the game holds the foreground with its cadencer paused: the activation was lost and is run again; with the
+  cadencer running, or another program in the foreground, or none, nothing is done }
+procedure TTestActivation.TestLostActivation;
+var
+  W, Foreign: HWND;
+begin
+  W := CreateWindowEx(0, 'STATIC', 'oc3 test', WS_POPUP, 0, 0, 10, 10, 0, 0, HInstance, nil);
+  try
+    AssertTrue('ours, paused: lost', ActivationWasLost(W, False));
+    AssertFalse('ours, running', ActivationWasLost(W, True));
+  finally
+    DestroyWindow(W);
+  end;
+  Foreign := GetShellWindow;
+  if Foreign = 0 then Foreign := FindWindow('Shell_TrayWnd', nil);
+  if Foreign <> 0 then
+    AssertFalse('another program in the foreground', ActivationWasLost(Foreign, False));
+  AssertFalse('no foreground window', ActivationWasLost(0, False));
 end;
 
 initialization

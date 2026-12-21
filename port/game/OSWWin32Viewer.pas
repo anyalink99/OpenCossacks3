@@ -115,8 +115,15 @@ type
   foreground again. Acting on such a deactivation in the full screen mode minimized the window and restored the
   desktop's resolution, which activated the game again: the window flashed on and off after switching from the
   windowed to the full screen mode. The game holds the foreground when the foreground window belongs to its
-  process (its game window, a dialog, the error window). }
+  process (its game window, a dialog, the error window). No foreground window at all (Windows returns 0 for a
+  moment while it switches) tells nothing: the event is followed then. }
 function ApplicationActivationIsStale(Activate: Boolean; Foreground: HWND): Boolean;
+{ PORT: whether the foreground window belongs to the game's process }
+function ForegroundIsOurs(Foreground: HWND): Boolean;
+{ PORT: whether the game lost an activation: it holds the foreground but its cadencer stays paused (the
+  deactivation paused it, the activation that resumes it was dropped or never delivered: the game froze on its
+  last frame). WinMain then runs the activation itself (TMainForm.PortCheckActivation). }
+function ActivationWasLost(Foreground: HWND; CadencerEnabled: Boolean): Boolean;
 
 { PORT: the LCL creates every control with its shared window class 'Window' (CS_DBLCLKS only) and ignores
   Params.WindowClass, so the CS_OWNDC of CreateParams (0x579FC8) was lost: the viewer kept a common cache DC for its
@@ -188,16 +195,27 @@ end;
 type
   TWheelControl = class(TControl);              { DoMouseWheel is protected }
 
-function ApplicationActivationIsStale(Activate: Boolean; Foreground: HWND): Boolean;
+function ForegroundIsOurs(Foreground: HWND): Boolean;
 var
   Process: DWORD;
-  Ours: Boolean;
 begin
   Process := 0;
   if Foreground <> 0 then
     GetWindowThreadProcessId(Foreground, @Process);
-  Ours := (Foreground <> 0) and (Process = GetCurrentProcessId);
-  Result := Activate <> Ours;
+  Result := (Foreground <> 0) and (Process = GetCurrentProcessId);
+end;
+
+function ApplicationActivationIsStale(Activate: Boolean; Foreground: HWND): Boolean;
+begin
+  if Foreground = 0 then
+    Result := False
+  else
+    Result := Activate <> ForegroundIsOurs(Foreground);
+end;
+
+function ActivationWasLost(Foreground: HWND; CadencerEnabled: Boolean): Boolean;
+begin
+  Result := ForegroundIsOurs(Foreground) and not CadencerEnabled;
 end;
 
 { the parent control: the LCL parent, else the control of the parent window (the viewer of the game is put in its

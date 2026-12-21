@@ -48,6 +48,9 @@ type
     FVideoPlayList: TXVideoPlayList;             { 314 }
     FVideoRunned: Integer;                       { 318 }
     FVideoInfoFileName: String;                  { 31C }
+    FPortActivationTimer: TTimer;                { PORT: see PortCheckActivation }
+    FPortPausedByDeactivation: Boolean;          { PORT: the deactivation paused the cadencer (0x717840) }
+    procedure PortCheckActivation(Sender: TObject);
     procedure WMSysCommand(var Msg: TLMSysCommand); message LM_SYSCOMMAND;         { 0x8F0548 }
     procedure WMHotKey(var Msg: TLMessage); message WM_HOTKEY;                        { 0x8F05B0 }
     procedure CNChar(var Msg: TLMKeyUp); message CN_CHAR;                           { 0x8F0630 }
@@ -725,6 +728,10 @@ begin
   FActivating := False;
   ApplicationEvents.OnActivate := ApplicationEventsActivate;
   ApplicationEvents.OnDeactivate := ApplicationEventsDeactivate;
+  FPortActivationTimer := TTimer.Create(Self);
+  FPortActivationTimer.Interval := 500;
+  FPortActivationTimer.OnTimer := PortCheckActivation;
+  FPortActivationTimer.Enabled := True;
   V := P.Viewer;
   if Windowed then
   begin
@@ -1316,6 +1323,7 @@ begin
     if P.Cadencer.Enabled then
       P.Sub_007179A4(P.ClipCursor);
     P.Sub_0071777C;
+    FPortPausedByDeactivation := False;
     FActivating := False;
     Sub_008F07B0;
   end;
@@ -1327,15 +1335,20 @@ var
   RM: TXRecordManager;
 begin
   if OSWWin32Viewer.ApplicationActivationIsStale(False, GetForegroundWindow) then
-    Exit;                                         { PORT: a late event of the LCL, see there }
+  begin
+    PortCheckActivation(nil);                     { PORT: a late event of the LCL, see there }
+    Exit;
+  end;
   P := Prj(FProject);
   if (P <> nil) and (P.Viewer <> nil) and (Byte(P.Mode) = 2) and (FVideoForm = nil) and not FActivating then
   begin
     FActivating := True;
     RM := P.RecordManager;
     if (TXLan(RM).FMode = 0) and not TXLan(RM).Sub_005B72C0 then
-      P.Sub_00717840
-    else
+    begin
+      P.Sub_00717840;
+      FPortPausedByDeactivation := True;
+    end else
       P.Sub_007179A4(False);
     if P.Viewer.ViewerMode = vmFullScreen then
     begin
@@ -1376,6 +1389,25 @@ end;
 procedure TMainForm.VideoFormClick(Sender: TObject);
 begin
   if FVideoPlayList <> nil then FVideoPlayList.Sub_008D23C0;
+end;
+
+{ PORT: the deactivation of the application pauses the game's cadencer and the activation resumes it (0x8F0884 /
+  0x8F0918). The LCL delivers these events late (posted), late ones are dropped (ApplicationActivationIsStale), and
+  an activation could be lost: the game then stayed on its last frame for good while it held the foreground (the
+  editor "hung"; the main thread only waited for messages). Twice a second, and at every dropped deactivation, a
+  game that holds the foreground with its cadencer paused by the deactivation runs the activation itself (a
+  cadencer stopped for another reason, such as repeated errors, stays stopped). }
+procedure TMainForm.PortCheckActivation(Sender: TObject);
+var
+  P: TXProject;
+begin
+  P := Prj(FProject);
+  if FPortPausedByDeactivation and (P <> nil) and (P.Viewer <> nil) and (Byte(P.Mode) = 2) and (FVideoForm = nil) and
+    not FActivating and OSWWin32Viewer.ActivationWasLost(GetForegroundWindow, P.Cadencer.Enabled) then
+  begin
+    OC3Diag.DiagSessionWrite('activation lost: the game holds the foreground with its cadencer paused, resumed');
+    ApplicationEventsActivate(Self);
+  end;
 end;
 
 procedure TMainForm.PaintTimer(Sender: TObject);
