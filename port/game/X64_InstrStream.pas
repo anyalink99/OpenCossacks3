@@ -388,6 +388,7 @@ begin
   Result := Sub_0052E02C;
 end;
 
+{$PUSH}{$Q-}{$R-} { rel32 and address sums wrap as in the original }
 { 0x52DE34 }
 function TX64_InstrStream.Sub_0052DE34: Boolean;
 var
@@ -424,6 +425,7 @@ begin
     end;
   Result := True;
 end;
+{$POP}
 
 { 0x52DFE4: compares with the write position, as in the game }
 procedure TX64_InstrStream.Sub_0052DFE4(Size: Integer);
@@ -566,6 +568,7 @@ begin
   Result := True;
 end;
 
+{$PUSH}{$Q-}{$R-} { rel32 and address sums wrap as in the original }
 { 0x52E454 }
 function TX64_InstrStream.Sub_0052E454: Boolean;
 var
@@ -627,5 +630,6 @@ begin
   end;
   Result := True;
 end;
+{$POP}
 
 end.

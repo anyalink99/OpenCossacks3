@@ -2031,7 +2031,7 @@ begin
     C := TXLODActorCollection(FActors.List^[Actor]);
     if C.FImpostored and (C.FImposterBuilder <> nil) then
     begin
-      Result := C.FImposterBuilder.Sub_0055E158(TOSWBaseSceneObject(C), AMaterial);  // the game passes the collection
+      Result := C.FImposterBuilder.Sub_0055E158(TOSWBaseSceneObject(Pointer(C)), AMaterial);  // the game passes the collection
       Result.OnRender := Sub_00565E68;
       Result.OnRadius := Sub_00565E2C;
     end;
@@ -2066,7 +2066,7 @@ var
   SMode: TActorAnimationMode;
   SIgnore: Boolean;
 begin
-  E := TXLODActorCollection(AImposter.FImpostoredObject);
+  E := TXLODActorCollection(Pointer(AImposter.FImpostoredObject));
   if TMorphableMeshObject(TXLODActorItem(E.FItems.List^[0]).Sub_00561528).FMorphTargets.Count > 1 then
     V := E.FImposterFrame
   else

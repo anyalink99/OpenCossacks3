@@ -5427,6 +5427,7 @@ begin
 end;
 
 { 0x4F076C }
+{$PUSH}{$Q-}{$R-} { the hash wraps as in the original }
 class function TOSWLibMaterial.Sub_004F076C(const AName: String): Integer;
 var
   i, n: Integer;
@@ -5436,6 +5437,7 @@ begin
   for i := 1 to n do
     Result := (Result shl 1) + Byte(AName[i]);
 end;
+{$POP}
 
 { 0x4F0798 }
 procedure TOSWLibMaterial.dep_004F0798(Value: String);

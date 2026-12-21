@@ -1610,8 +1610,10 @@ begin
   B.GuiName := TXCmd(Cmd).FButtonName;
   B.Tag := 0;
   B.TabOrder := -1;
+  {$PUSH}{$OBJECTCHECKS OFF} { access class: unchecked cast as in the original (-CR) }
   if TGuiAccess(B).FCursor < 1 then
     TGuiAccess(B).FCursor := DefaultCursorIndex;
+  {$POP}
 end;
 
 { 0x76F8FC }
@@ -1638,8 +1640,10 @@ begin
   B.OnFadeInEnd := Sub_0076E318;
   B.OnFadeOutEnd := Sub_0076E470;
   B.OnFreezeEnd := Sub_0076E5C8;
+  {$PUSH}{$OBJECTCHECKS OFF} { access class: unchecked cast as in the original (-CR) }
   if TGuiAccess(B).FCursor < 1 then
     TGuiAccess(B).FCursor := DefaultCursorIndex;
+  {$POP}
   B.Tag := Tag;
   Result := B;
 end;
@@ -1706,8 +1710,10 @@ begin
   G.OnMouseEnter := Sub_0076DFB4;
   G.OnMouseLeave := Sub_0076E0CC;
   G.GuiName := ElementName;
+  {$PUSH}{$OBJECTCHECKS OFF} { access class: unchecked cast as in the original (-CR) }
   if TGuiAccess(G).FCursor < 1 then
     TGuiAccess(G).FCursor := DefaultCursorIndex;
+  {$POP}
   G.Tag := Tag;
   FScene.Sub_004CFEE0;
   Result := O;

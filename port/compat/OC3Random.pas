@@ -19,12 +19,15 @@ implementation
 uses
   Windows;
 
+{$PUSH}{$Q-}{$R-} { the generator wraps as in the original }
 function Random(const ARange: LongInt): LongInt;
 begin
   RandSeed := LongInt(Cardinal(RandSeed) * $08088405 + 1);
   Result := LongInt((UInt64(Cardinal(RandSeed)) * UInt64(Cardinal(ARange))) shr 32);
 end;
+{$POP}
 
+{$PUSH}{$Q-}{$R-} { the generator wraps as in the original }
 function Random: Extended;
 const
   Two2Neg32: Extended = 1.0 / 4294967296.0;
@@ -32,6 +35,7 @@ begin
   RandSeed := LongInt(Cardinal(RandSeed) * $08088405 + 1);
   Result := Cardinal(RandSeed) * Two2Neg32;
 end;
+{$POP}
 
 procedure Randomize;
 var

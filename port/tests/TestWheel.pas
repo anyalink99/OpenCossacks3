@@ -43,7 +43,9 @@ begin
     V := TOSWSceneViewer.Create(F);
     V.Parent := F;
     FCalls := 0;
+    {$PUSH}{$OBJECTCHECKS OFF} { access class: unchecked cast as in the original (-CR) }
     AssertTrue('handled', TViewerAccess(V).DoMouseWheel([], -120, Point(10, 10)));
+    {$POP}
     AssertEquals('the form''s handler ran once', 1, FCalls);
     AssertEquals('wheel delta', -120, FDelta);
   finally

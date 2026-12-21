@@ -228,7 +228,9 @@ end;
 { 0x890844: AComponent.Notification(ACadencer, opRemove) through VMT+$10 }
 procedure Sub_00890844(AComponent, ACadencer: TComponent);
 begin
+  {$PUSH}{$OBJECTCHECKS OFF} { access class: unchecked cast as in the original (-CR) }
   TComponentAccess(AComponent).Notification(ACadencer, opRemove);
+  {$POP}
 end;
 
 { TOSWCadenceAbleComponent }

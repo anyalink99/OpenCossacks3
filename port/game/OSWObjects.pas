@@ -1260,7 +1260,9 @@ constructor TOSWLinesNode.Create(ACollection: TCollection);
 begin
   inherited Create(ACollection);
   FColor := TOSWColor.Create(Self);
+  {$PUSH}{$OBJECTCHECKS OFF} { access class: unchecked cast as in the original (-CR) }
   FColor.Sub_004E9A58((TCollectionAccess(ACollection).GetOwner as TOSWLines).FNodeColor.Color);
+  {$POP}
   FColor.OnNotifyChange := OnColorChange;
 end;
 
@@ -1289,7 +1291,9 @@ end;
 
 function TOSWLinesNode.IsStoredColor: Boolean;
 begin
+  {$PUSH}{$OBJECTCHECKS OFF} { access class: unchecked cast as in the original (-CR) }
   Result := not Sub_004A3830((TCollectionAccess(Collection).GetOwner as TOSWLines).FNodeColor.Color, FColor.Color);
+  {$POP}
 end;
 
 { ------------------------------------------------------------------ TOSWLinesNodes }

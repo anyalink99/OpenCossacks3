@@ -153,7 +153,9 @@ begin
   P := WheelParent(Self);
   while not Result and (P <> nil) do
   begin
+    {$PUSH}{$OBJECTCHECKS OFF} { access class: unchecked cast as in the original (-CR) }
     Result := TWheelControl(P).DoMouseWheel(Shift, WheelDelta, P.ScreenToClient(ClientToScreen(MousePos)));
+    {$POP}
     P := WheelParent(P);
   end;
 end;

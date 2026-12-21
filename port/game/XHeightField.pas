@@ -1545,6 +1545,7 @@ begin
   Result := T;
 end;
 
+{$PUSH}{$Q-}{$R-} { integer products wrap as in the original (imul) }
 { 0x816258: offset of the sample M in the cell (I, J), simple mode. The angle is an Integer loaded straight into
   the FPU (fild), not stored as a Single first: beyond 2^24 a Single would round it. }
 procedure CoverSimpleJitter(I, J, M: Integer; out SX, SZ: Single);
@@ -1565,6 +1566,7 @@ begin
     SZ := Cos(Angle + 0.21 * Pi) * Size + 0.5;
   end;
 end;
+{$POP}
 
 { 0x815BA0 / 0x8168A4: bilinear height of the cell corners H00 (0, 0), H10 (1, 0), H11 (1, 1), H01 (0, 1) }
 function CoverBilinear(H00, H10, H11, H01, FX, FZ: Single): Single;

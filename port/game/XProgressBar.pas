@@ -224,7 +224,9 @@ var
   V: Integer;
 begin
   V := Sub_004A698C(Sub_004A2B6C(FMin, FMax, Progress));
+  {$PUSH}{$OBJECTCHECKS OFF} { access class: unchecked cast as in the original (-CR) }
   TGuiAccess(FControl).FWidth := V;
+  {$POP}
   FControl.Sub_008687C0(V);
 end;
 
@@ -234,26 +236,34 @@ var
   V: Integer;
 begin
   V := Sub_004A698C(Sub_004A2B6C(FMin, FMax, Progress));
+  {$PUSH}{$OBJECTCHECKS OFF} { access class: unchecked cast as in the original (-CR) }
   TGuiAccess(FControl).FHeight := V;
+  {$POP}
   FControl.Sub_008687C8(V);
 end;
 
 { 0x76A128 }
 procedure TXProgressBarTypeOffsetWidth.Update(Progress: Single);
 begin
+  {$PUSH}{$OBJECTCHECKS OFF} { access class: unchecked cast as in the original (-CR) }
   TGuiAccess(FControl).FPositionX := Sub_004A698C(Sub_004A2B6C(FMin, FMax, Progress));
+  {$POP}
 end;
 
 { 0x76A0EC }
 procedure TXProgressBarTypeOffsetHeight.Update(Progress: Single);
 begin
+  {$PUSH}{$OBJECTCHECKS OFF} { access class: unchecked cast as in the original (-CR) }
   TGuiAccess(FControl).FPositionY := Sub_004A698C(Sub_004A2B6C(FMin, FMax, Progress));
+  {$POP}
 end;
 
 { 0x76A0B8 }
 procedure TXProgressBarTypeRotate.Update(Progress: Single);
 begin
+  {$PUSH}{$OBJECTCHECKS OFF} { access class: unchecked cast as in the original (-CR) }
   TGuiAccess(FControl).FRotation := Sub_004A2B6C(FMin, FMax, Progress);
+  {$POP}
 end;
 
 { ---- TXProgressBarTypeRandomMat ---- }
@@ -648,7 +658,9 @@ begin
   begin
     if Obj.Sub_004C9D70(I) is TOSWBaseGuiTextControl then
     begin
+      {$PUSH}{$OBJECTCHECKS OFF} { access class: unchecked cast as in the original (-CR) }
       S := TGuiTextAccess(Obj.Sub_004C9D70(I)).FCaption;
+      {$POP}
       T := TXProject(FProject).Resource.LocaleTable.Sub_005DDBE8(S);
       if T <> '' then S := T;
       Res := TXProject(FProject).Resource;
@@ -717,7 +729,9 @@ begin
     if T.FControl = Self then
       N.Sub_008971C4('name', 'self')
     else
+      {$PUSH}{$OBJECTCHECKS OFF} { access class: unchecked cast as in the original (-CR) }
       N.Sub_008971C4('name', TGuiControlAccess(T.FControl).FGuiName);
+      {$POP}
     N.Sub_008971C4('class', T.ClassName);
     T.SaveToStruct(N);
   end;

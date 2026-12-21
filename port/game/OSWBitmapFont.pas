@@ -1222,7 +1222,9 @@ var
   I: Integer;
 begin
   for I := FUsers.Count - 1 downto 0 do
+    {$PUSH}{$OBJECTCHECKS OFF} { access class: unchecked cast as in the original (-CR) }
     TUpdateAbleAccess(FUsers[I]).Sub_00890854(Self);
+    {$POP}
 end;
 
 { TOSWBitmapFont }

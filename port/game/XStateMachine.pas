@@ -838,7 +838,9 @@ begin
       Sub_00863AA0(I).Sub_0086479C(nil);
       Sub_00863AA0(I).Free;
     end;
-    FStates.Sub_0089E038(Sub_00863AA0(I)); { PORT: the freed object is still the list item here, as native }
+    { PORT: the freed object is still the list item here, as native; Sub_00863AA0 inlined (its cast,
+      checked with -CR, would read the freed object) }
+    FStates.Sub_0089E038(FStates.Sub_0089DF30(I));
   end;
 end;
 
