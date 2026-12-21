@@ -34,7 +34,7 @@ procedure Sub_008C0D6C;
 implementation
 
 uses
-  dsBase, OSWSerializer, XDMScript, frmMemoEditor;
+  dsBase, OSWSerializer, XDMScript, frmMemoEditor, D7FloatStr;
 
 {$R *.lfm}
 
@@ -107,7 +107,7 @@ begin
                Val := IntToStr(PSmallInt(Data)^)
              else
                Val := IntToStr(PInteger(Data)^);
-          3: Val := FloatToStr(PSingle(Data)^);
+          3: Val := D7FloatToStr(PSingle(Data)^);
           4: Val := PAnsiString(Data)^;
           5: Val := BoolToStr(PBoolean(Data)^, False);
           6, 7: Val := T.Sub_0051FB9C + ' (' + IntToStr(Integer(PtrInt(Data))) + ')';

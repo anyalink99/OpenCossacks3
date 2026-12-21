@@ -205,7 +205,7 @@ function Sub_008995F8(Node: TOSWParserStruct): AnsiString;
 implementation
 
 uses
-  OSWApplicationFileIO, OSWUtils, OSWRegExpr, debug;
+  OSWApplicationFileIO, OSWUtils, OSWRegExpr, debug, D7FloatStr;
 
 const
   BinaryMagic: array[0..3] of Byte = ($14, $15, $16, $17);   { 0x8FB2FC }
@@ -564,7 +564,7 @@ end;
 { 0x89580C }
 procedure TOSWParserStruct.Sub_0089580C(Value: Single);
 begin
-  FValue := FloatToStr(Value);
+  FValue := D7FloatToStr(Value);   { the original widens to Extended (FPC's Single overload prints 9 digits) }
 end;
 
 { 0x895878: children are freed detached (the list is cleared afterwards) }

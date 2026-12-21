@@ -277,7 +277,7 @@ var
 implementation
 
 uses
-  Windows, Types, ValueReader, XDScriptCamera, XDScriptEnviroment, XDScriptGameObject, XDScriptGroup, XDScriptGui,
+  Windows, Types, D7FloatStr, ValueReader, XDScriptCamera, XDScriptEnviroment, XDScriptGameObject, XDScriptGroup, XDScriptGui,
   XDScriptLan, XDScriptMap, XDScriptMisc, XDScriptPlayer, XDScriptProject, XDScriptSound, XDScriptStateMachine,
   XDScriptTrigger, XDScriptUser, XDScriptBehaviour, XDScriptQueryMachine, XDScriptParser, XDScriptEditor,
   XDScriptDebug, XDScriptSteamAPP, OSWUtils, OSWScene, XDateTimeManager, XPlayer, XGroup, XGameObject, XAIRegion, XDecal,
@@ -3046,7 +3046,7 @@ begin
     P := DataAt(Off, V.FAddress);
     case TDSBaseDataObject(V).FDataType.FKind of
       1, 2: Stack.Sub_00865458(V.FName, IntToStr(PInteger(P)^));
-      3: Stack.Sub_00865458(V.FName, FloatToStr(PSingle(P)^));
+      3: Stack.Sub_00865458(V.FName, D7FloatToStr(PSingle(P)^));
       4: Stack.Sub_00865458(V.FName, PAnsiString(P)^);
       5: Stack.Sub_00865458(V.FName, BoolToStr(PBoolean(P)^, False));
     end;

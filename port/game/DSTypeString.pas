@@ -21,7 +21,7 @@ type
 implementation
 
 uses
-  SysUtils, Types;
+  SysUtils, Types, D7FloatStr;
 
 const
   cFuncFlags: TDSFlags = [3, 11];                { 0x0051E938 }
@@ -115,7 +115,7 @@ end;
 { $0051DF78: FromFloat }
 procedure Sub_0051DF78(var S: AnsiString; Value: Single); stdcall;
 begin
-  S := FloatToStr(Value);
+  S := D7FloatToStr(Value);
 end;
 
 { $0051DFCC: [] (1-based; the last character is not reachable, as in the game) }

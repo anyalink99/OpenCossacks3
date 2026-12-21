@@ -63,7 +63,7 @@ var
 
 implementation
 
-uses OSWGeometry, OSWApplicationFileIO;
+uses OSWGeometry, OSWApplicationFileIO, D7FloatStr;
 
 { 0x89A218 }
 function Sub_0089A218(Value: Integer): Integer;
@@ -229,7 +229,7 @@ var
   S: AnsiString;
   P: Byte;
 begin
-  S := FloatToStr(Value);
+  S := D7FloatToStr(Value);
   P := Byte(Pos(',', S));
   if P <> 0 then
   begin
