@@ -2492,10 +2492,54 @@ var
   It: TXMainWallBlockItem;
   K, R: Integer;
 
-  { PORT: body missing (native 0x799FEC, 686 bytes, nested routine that places the rows into the wall cells);
-    it returns <0 to try the next cell, >0 to stop and 0 to go on. }
+  { native 0x799FEC: puts the next game object of the current group (L14, L18) on the wall cell (L8, LC);
+    returns <0 to try the next cell, >0 when all groups are placed and 0 to go on. }
   function Sub_00799FEC(B: Boolean): Integer;
+  var Cell: TXCastleWallCell; G: TXGroup; V: TAffineVector; I: Integer;
   begin
+    Cell := L4.Sub_0074B088(L8, LC);
+    if Cell = nil then
+    begin
+      Result := -1;
+      Exit;
+    end;
+    if B and (L4.Sub_0074B088(L8, LC).FGameObject <> nil) and
+      (P1.Sub_0079AF74(TXGroup(TXGameObject(L4.Sub_0074B088(L8, LC).FGameObject).FGroup)) = -1) then
+    begin
+      Result := -1;
+      Exit;
+    end;
+    TXTrackPoint(P1.Sub_0079AF38(L14).Sub_007B1D58(L18).FField0495).F164 := L4.Sub_0074B088(L8, LC);
+    if L4.Sub_0074B088(L8, LC).FPosition[0] < L1C then L1C := L4.Sub_0074B088(L8, LC).FPosition[0];
+    if L4.Sub_0074B088(L8, LC).FPosition[0] > L20 then L20 := L4.Sub_0074B088(L8, LC).FPosition[0];
+    if L4.Sub_0074B088(L8, LC).FPosition[2] < L24 then L24 := L4.Sub_0074B088(L8, LC).FPosition[2];
+    if L4.Sub_0074B088(L8, LC).FPosition[2] > L28 then L28 := L4.Sub_0074B088(L8, LC).FPosition[2];
+    Inc(L18);
+    if P1.Sub_0079AF38(L14).Sub_007B1F4C > L18 then
+    begin
+      Result := 0;
+      Exit;
+    end;
+    V := Sub_004A2144((L20 + L1C) / 2, 0, (L28 + L24) / 2);
+    P1.Sub_0079AF38(L14).FField0822 := V;
+    L1C := 3.4E38;
+    L24 := 3.4E38;
+    L20 := -3.4E38;
+    L28 := -3.4E38;
+    Inc(L14);
+    L18 := 0;
+    if P1.Sub_0079AF6C > L14 then
+    begin
+      Result := 0;
+      Exit;
+    end;
+    for I := 0 to P1.Sub_0079AF6C - 1 do
+    begin
+      P1.Sub_0079AF38(I).FStretchWallMode := True;
+      G := P1.Sub_0079AF38(I);
+      G.FField0820 := Sub_005105F0(L4.Sub_0074B764) - 180;
+    end;
+    P1.Completed := True;
     Result := 1;
   end;
 
@@ -4354,9 +4398,177 @@ begin
   end;
 end;
 
+{ 0x7A0548: places the groups of G around the groups that are already standing (the covers); the first group
+  keeps its target position, every other group that intersects a placed one is moved beside it. }
 procedure TXFormationLogicAntiCover.Process(G: TXStretchGroupCollection);
+var
+  I, CurIdx: Integer;
+  Cur, P, E, X: TXGroup;
+  MaxTime: Single;
+  Flag: Boolean;
+  V14, V20, V2C, V38, V44, V50, V5C: TAffineVector;
+  Groups: TXGroups;
 begin
-  { PORT: body missing (native 0x7A0548, 2344 bytes; the recovered carrier belongs to another routine) }
+  for I := 0 to G.Sub_0079AF6C - 1 do
+  begin
+    G.Sub_0079AF38(I).FPositionChanged := False;
+    G.Sub_0079AF38(I).FStretchWallMode := False;
+    G.Sub_0079AF38(I).Sub_007B26CC;
+  end;
+  FGroups := G;
+  G.Completed := False;
+  if G.Sub_0079AF6C - 1 < 0 then Exit;
+  if (FCollisionInterface.FWorld = nil) or TXWorld(FCollisionInterface.FWorld).FPathGridDirty then
+  begin
+    FCollisionInterface.SetWorld(TXPlayer(G.Owner).Sub_0078E2D4);
+    FCollisionInterface.FPath.Sub_0085C838(0, 0, TXWorld(FCollisionInterface.FWorld).FHeight,
+      TXWorld(FCollisionInterface.FWorld).FWidth);
+    TXWorld(FCollisionInterface.FWorld).FPathGridDirty := False;
+  end;
+  FBound4C := 2147483647;
+  FBound54 := 2147483647;
+  FBound50 := -2147483647;
+  FBound58 := -2147483647;
+  FField5C := 1;
+  FCovers.Sub_0079AEA8;
+  for I := 0 to G.Sub_0079AF6C - 1 do
+  begin
+    FCovers.Sub_0079ADDC(G.Sub_0079AF38(I));
+    G.Sub_0079AF38(I).FTag := -1;
+  end;
+  Flag := False;
+  for I := 0 to FCovers.Sub_0079AF6C - 1 do
+    if not Sub_0079F8A0(I).FPosCorrected then
+    begin
+      Flag := True;
+      Break;
+    end;
+  if not Flag then Exit;
+  Sub_0079F948;
+  for I := 0 to FCovers.Sub_0079AF6C - 1 do
+  begin
+    Sub_0079F8A0(I).Sub_007B3C28;
+    E := Sub_0079F8A0(I);
+    Sub_00791DE8(E);
+    V2C := Sub_0079F8A0(I).FTargetDirection;
+    Sub_0079F8A0(I).FField0820 := Sub_004A6520(Sub_0050DBF0(-V2C[0], -V2C[2]));
+    if not Sub_0079F8A0(I).FCircularBuilded then
+      V5C := Sub_0079F8A0(I).Sub_007B4FA4(FGroups.Member0004)
+    else
+      V5C := Sub_0079F8A0(I).Sub_007B4F58(FGroups.Member0004);
+    Sub_0079F8A0(I).FField0822 := V5C;
+    V20 := V2C;
+    Sub_004A3A84(V20, YVector, Pi / 2);
+    Sub_0079F8A0(I).FField0821 := V20;
+    E.FField0819 := E.FGameObjectsGrid.Width;
+  end;
+  { the standing groups of the player that are not moved by this order are covers as well }
+  Groups := TXGroups(TXPlayer(FGroups.Owner).FGroups);
+  for I := 0 to Groups.Count - 1 do
+    if (FCovers.Sub_0079AF74(Groups.Sub_007C00F0(I)) = -1) and (Groups.Sub_007C00F0(I).FMovementGameObjects = 0) then
+    begin
+      Groups.Sub_007C00F0(I).Sub_007B3C28;
+      FCovers.Sub_0079ADDC(Groups.Sub_007C00F0(I));
+      Groups.Sub_007C00F0(I).FTag := 1;
+    end;
+  FCovers.Sub_0079B074;
+  MaxTime := -3.4E38;
+  Cur := nil;
+  for I := 0 to FCovers.Sub_0079AF6C - 1 do
+    if Sub_0079F8A0(I).FPosCorrected and (Sub_0079F8A0(I).FTag = -1) then
+    begin
+      Cur := Sub_0079F8A0(I);
+      Break;
+    end;
+  if Cur = nil then
+    for I := 0 to FCovers.Sub_0079AF6C - 1 do
+      if (Sub_0079F8A0(I).FTag = -1) and (Sub_0079F8A0(I).FLastMovementTime > MaxTime) then
+      begin
+        MaxTime := Sub_0079F8A0(I).FLastMovementTime;
+        Cur := Sub_0079F8A0(I);
+      end;
+  V14 := Cur.FTargetDirection;
+  V20 := V14;
+  Sub_004A3A84(V20, YVector, Pi / 2);
+  Cur.FTag := 0;
+  Cur.FField0820 := Sub_004A6520(Sub_0050DBF0(-V14[0], -V14[2]));
+  Cur.FField0821 := V20;
+  Sub_0079FD94(Cur);
+  CurIdx := 0;
+  repeat
+    P := nil;
+    for I := 0 to FCovers.Sub_0079AF6C - 1 do
+      if Sub_0079F8A0(I).FTag = 0 then
+      begin
+        P := Sub_0079F8A0(I);
+        CurIdx := I;
+        Break;
+      end;
+    if P = nil then
+      for I := 0 to FCovers.Sub_0079AF6C - 1 do
+        if Sub_0079F8A0(I).FPosCorrected and (Sub_0079F8A0(I).FTag = -1) then
+        begin
+          P := Sub_0079F8A0(I);
+          CurIdx := I;
+          Cur := P;
+          V14 := Cur.FTargetDirection;
+          V20 := V14;
+          Sub_004A3A84(V20, YVector, Pi / 2);
+          Break;
+        end;
+    if P = nil then
+      for I := 0 to FCovers.Sub_0079AF6C - 1 do
+        if (Sub_0079F8A0(I).FTag = -1) and not Sub_0079F8A0(I).FPosCorrected then
+        begin
+          P := Sub_0079F8A0(I);
+          CurIdx := I;
+          Cur := P;
+          V14 := Cur.FTargetDirection;
+          V20 := V14;
+          Sub_004A3A84(V20, YVector, Pi / 2);
+          Break;
+        end;
+    if (P = nil) or (P.Sub_007B1F4C = 0) then Break;
+    for I := 0 to FCovers.Sub_0079AF6C - 1 do
+    begin
+      if I = CurIdx then Continue;
+      if Sub_0079F8A0(I).Sub_007B1F4C <= 0 then Continue;
+      if Sub_0079F8A0(I).FTag <> -1 then Continue;
+      if Sub_0079F8A0(I).FPosCorrected then Continue;
+      V2C[0] := -Sin(Sub_004A64E4(P.FField0820));
+      V2C[1] := 0;
+      V2C[2] := -Cos(Sub_004A64E4(P.FField0820));
+      V38[0] := -Sin(Sub_004A64E4(Sub_0079F8A0(I).FField0820));
+      V38[1] := 0;
+      V38[2] := -Cos(Sub_004A64E4(Sub_0079F8A0(I).FField0820));
+      if not P.FCircularBuilded then
+        V44 := P.FField0822
+      else
+        V44 := P.Sub_007B4F58(FGroups.Member0004);
+      if not Sub_0079F8A0(I).FCircularBuilded then
+        V50 := Sub_0079F8A0(I).FField0822
+      else
+        V50 := Sub_0079F8A0(I).Sub_007B4F58(FGroups.Member0004);
+      if P.Sub_007BEDC0(V44, V50, V2C, V38, Sub_0079F8A0(I)) then
+      begin
+        if Sub_0079FF4C(Sub_0079F8A0(I), P, V14, 0) then
+          Sub_0079F8A0(I).FPositionChanged := True;
+        Sub_0079F8A0(I).FTag := 0;
+      end;
+    end;
+    P.FTag := 1;
+    Flag := False;
+    for I := 0 to FCovers.Sub_0079AF6C - 1 do
+      if Sub_0079F8A0(I).FTag < 1 then
+      begin
+        Flag := True;
+        Break;
+      end;
+  until not Flag;
+  FGroups.Completed := True;
+  for I := G.Sub_0079AF6C to FCovers.Sub_0079AF6C - 1 do
+    FCovers.Infos.Sub_0079AC88(I).Sub_0079211C;
+  FCollisionInterface.FPath.Sub_0085C838(FBound4C, FBound54, FBound50, FBound58);
 end;
 
 { ---- TXFormationLogicPointDot ---- }

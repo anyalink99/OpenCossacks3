@@ -9,7 +9,7 @@ interface
 
 uses
   Classes, Types, OSWVectorTypes, OSWPersistentClasses, OSWVectorLists, XPathTypes, XPath, XCollisionMask, XTrackNode,
-  XTopology;
+  XTopology, XCollisionTags;
 
 type
   TXCell = class(TPersistentObjectList)
@@ -122,11 +122,18 @@ var
     "Map is TXMap" tests of 0x7D816C/0x7D8A14, and TXMap.GetTerrain (0x739BF8). }
   GXMapClass: TClass = nil;
   GXMapGetTerrain: function(Map: TObject): TObject = nil;
+  GXMapGetResource: function(Map: TObject): TObject = nil;   { TXMap.GetResource (0x739C20) }
+
+{ Parts of UpdateMapData (0x7D8A14), factored out for the tests. WorldSlopeAngle: slope in degrees of a cell
+  triangle with the edge vectors (0, H1 - H2, Dir) and (Dir, H3 - H4, 0). WorldSlopeTag: new tag of a cell with
+  the tag OldTag for the slope Angle. }
+function WorldSlopeAngle(H1, H2, H3, H4, Dir: Single): Single;
+function WorldSlopeTag(Tags: TXAngleCollisionTagCollection; OldTag: Integer; Angle: Single): Integer;
 
 implementation
 
 uses
-  Math, OSWGeometry, XTerrain, XTerrainData;
+  Math, OSWGeometry, XTerrain, XTerrainData, XHeightField, XResource, XTile;
 
 { ----------------------------------------------------------------------------------------------------- TXCell }
 
@@ -680,13 +687,114 @@ begin
   end;
 end;
 
-procedure TXWorld.Sub_007D8A14(Map: TObject);
+function WorldSlopeAngle(H1, H2, H3, H4, Dir: Single): Single;
+var
+  V1, V2, N: TAffineVector;
+  C: Single;
 begin
-  // PORT: body missing (0x7D8A14, 2397 bytes: UpdateMapData - slope labels from the terrain heights and
-  // material labels from the terrain quads, then SmoothCollisionData, UpdatePathCellChanged, FField0640 := True).
-  // Needs the XTerrain/XProject APIs; port from the disassembly.
+  { 0x7D8B86..0x7D8CAB: two edge vectors of a cell triangle, normalized, normal = V1 x V2 (normalized),
+    angle = RadToDeg(ArcCos(normal.Y)) }
+  V1[0] := 0;
+  V1[1] := H1 - H2;
+  V1[2] := Dir;
+  Sub_004A328C(V1);
+  V2[0] := Dir;
+  V2[1] := H3 - H4;
+  V2[2] := 0;
+  Sub_004A328C(V2);
+  Sub_004A2A60(V1, V2, N);
+  Sub_004A328C(N);
+  C := Sub_004A67B8(N[1]);                           { ArcCos, stored as Single }
+  Result := Sub_004A6520(C);                        { RadToDeg }
+end;
+
+function WorldSlopeTag(Tags: TXAngleCollisionTagCollection; OldTag: Integer; Angle: Single): Integer;
+begin
+  { an angle tag replaces a free cell (0) or an earlier angle tag; other tags stay }
+  if Tags.Sub_005DD554(OldTag) or (OldTag = 0) then
+    Result := Tags.Sub_005DD594(Angle)
+  else
+    Result := OldTag;
+end;
+
+procedure TXWorld.Sub_007D8A14(Map: TObject);
+var
+  I, J, HW, HH, QW, QH: Integer;
+  Terrain: TXTerrain;
+  HF: TXHeightField;
+  Res: TXResource;
+  Angles: TXAngleCollisionTagCollection;
+  Z1, Z2, Z3, Z4, A1, A2, A: Single;
+  Color: TVector;
+  Tex: TTexPoint;
+  Tile: TTile;
+  Name: AnsiString;
+  C: TXWorldCells;
+
+  function Height(X, Y: Integer): Single;
+  var
+    Z: Single;
+  begin
+    Z := 0;
+    HF.FOnGetHeight(X, Y, Z, Color, Tex);
+    Result := Z;
+  end;
+
+  procedure SetMaterial(Cell: TXCell; TileType: Byte);
+  begin
+    Name := Res.FTileBlockLibrary.Sub_005444E0(TileType).FTileBlockName;
+    if Cell.FTag = 0 then
+      Cell.FTag := TXTileCollisionTagCollection(Res.FTileCollisionTagCollection).Sub_005DD2F0(Name);
+  end;
+
+begin
   if (GXMapClass <> nil) and (Map is GXMapClass) then
   begin
+    Terrain := TXTerrain(GXMapGetTerrain(Map));
+    HF := Terrain.FCC;
+    HH := HF.FData.FHeight;                          { -3C }
+    HW := HF.FData.FWidth;                           { -40 }
+    Res := TXResource(GXMapGetResource(Map));
+    Angles := TXAngleCollisionTagCollection(Res.FAngleCollisionTagCollection);
+    C := FCells;
+    FillChar(Color, SizeOf(Color), 0);
+    FillChar(Tex, SizeOf(Tex), 0);
+    { slope labels: two triangles per terrain quad, 2x2 world cells per quad }
+    for I := 0 to Terrain.FC8.FHeight - 1 do
+      for J := 0 to Terrain.FC8.FWidth - 1 do
+      begin
+        Z1 := Height(J - HW div 2, HH div 2 - I - 1);
+        Z2 := Height(J - HW div 2, HH div 2 - I);
+        Z3 := Height(J - HW div 2, HH div 2 - I - 1);
+        Z4 := Height(J + 1 - HW div 2, HH div 2 - I - 1);
+        A1 := WorldSlopeAngle(Z1, Z2, Z3, Z4, 1);
+        { the native code tests Sub_005DD554 twice here (same cell, same tag) }
+        C[2 * I + 1][2 * J].FTag := WorldSlopeTag(Angles, C[2 * I + 1][2 * J].FTag, A1);
+        Z1 := Height(J + 1 - HW div 2, HH div 2 - I);
+        Z2 := Height(J + 1 - HW div 2, HH div 2 - I - 1);
+        Z3 := Height(J + 1 - HW div 2, HH div 2 - I);
+        Z4 := Height(J - HW div 2, HH div 2 - I);
+        A2 := WorldSlopeAngle(Z1, Z2, Z3, Z4, -1);
+        C[2 * I][2 * J + 1].FTag := WorldSlopeTag(Angles, C[2 * I][2 * J + 1].FTag, A2);
+        A := Sub_004A6BEC(A1, A2);
+        C[2 * I][2 * J].FTag := WorldSlopeTag(Angles, C[2 * I][2 * J].FTag, A);
+        C[2 * I + 1][2 * J + 1].FTag := WorldSlopeTag(Angles, C[2 * I + 1][2 * J + 1].FTag, A);
+      end;
+    { material labels of the still free cells from the quad corner tile types }
+    QH := Terrain.FC8.FHeight;
+    QW := Terrain.FC8.FWidth;
+    for I := 0 to QH - 1 do
+      for J := 0 to QW - 1 do
+      begin
+        Terrain.FC8.Sub_0082EC5C(J, I, Tile);
+        SetMaterial(C[2 * I][2 * J], Tile.Types[0, 0]);
+        Terrain.FC8.Sub_0082EC5C(J, I, Tile);
+        SetMaterial(C[2 * I + 1][2 * J], Tile.Types[0, 1]);
+        Terrain.FC8.Sub_0082EC5C(J, I, Tile);
+        SetMaterial(C[2 * I][2 * J + 1], Tile.Types[1, 0]);
+        Terrain.FC8.Sub_0082EC5C(J, I, Tile);
+        SetMaterial(C[2 * I + 1][2 * J + 1], Tile.Types[1, 1]);
+      end;
     Sub_007D816C(Map);
     Sub_007D7774;
     FField0640 := True;

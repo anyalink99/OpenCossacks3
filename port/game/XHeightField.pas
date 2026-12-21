@@ -295,6 +295,16 @@ type
     property FBOHandle: TOSWFBOHandle read FFBOHandle;                        { 170 }
   end;
 
+{ pure parts of the ground cover sample placement (nested routines 0x815BA0 / 0x8168A4) }
+function CoverSampleSeed(X, Z: Single): Single;
+procedure CoverSimpleJitter(I, J, M: Integer; out SX, SZ: Single);
+function CoverBilinear(H00, H10, H11, H01, FX, FZ: Single): Single;
+function CoverPickMesh(Obj: TXCoverObj; R: Single): Integer;
+function CoverTriangleUp(X, Z: Single; H10, H01, H11, H00: Single): TAffineVector;
+{ the vertex normal of the overlay grid (nested routine 0x814770): Z the height of the vertex, HL / HR / HD / HU
+  the heights one step left / right / down / up, BL..BU True when that side is closed by cliffs }
+function OverlayNormal(Z, HL, HR, HD, HU: Single; BL, BR, BD, BU: Boolean; Sign: Integer): TAffineVector;
+
 implementation
 
 uses
@@ -387,6 +397,42 @@ var
 begin
   E := X * X;
   Result := Y * Y + E;
+end;
+
+{ 0x814770: the vertex normal of the overlay grid }
+function OverlayNormal(Z, HL, HR, HD, HU: Single; BL, BR, BD, BU: Boolean; Sign: Integer): TAffineVector;
+var
+  NX, NY: Integer;
+  SX, SY: Single;
+begin
+  NX := 0;
+  NY := 0;
+  SX := 0;
+  SY := 0;
+  if not BL then
+  begin
+    SX := (HL - Z) * 1;
+    Inc(NX);
+  end;
+  if not BR then
+  begin
+    SX := (Z - HR) * 1 + SX;
+    Inc(NX);
+  end;
+  if not BD then
+  begin
+    SY := (HD - Z) * 1;
+    Inc(NY);
+  end;
+  if not BU then
+  begin
+    SY := (Z - HU) * 1 + SY;
+    Inc(NY);
+  end;
+  if (NX > 0) and (NY > 0) then
+    Result := OSWGeometry.Sub_004A3308(GeomAffineVectorMake(SX / NX, SY / NY, Sign))
+  else
+    Result := cZVector;
 end;
 
 { ---------------------------------------------------------------------------------------------------------------- }
@@ -1160,8 +1206,62 @@ var
 
   { 0x814770: the overlay grid (1922 bytes of native code) }
   procedure DrawOverlay(const Color: TVector; Lift: Single);
+  var
+    N, Sign: Integer;
+    S: TXHeightFieldSector;
+    M: TXTerrainData;
+    StepX, StepY, HL, HR, HD, HU: Single;
+    C: TCacheCell;
+    LocalColor: TVector;
+
+    { a cliff on the grid cell under (X, Y) }
+    function Cliff(X, Y: Single): Boolean;
+    var
+      P: TOSWProxyObject;
+    begin
+      P := M.Sub_0082F1C8(GeomRound(X) + M.Width div 2, M.Height div 2 - GeomRound(Y));
+      Result := (P <> nil) and (P.MasterObject <> nil);
+    end;
+
   begin
-    // PORT: body missing (0x814770, 1922 bytes: nested overlay grid of the debug grids, bit hgOverlay)
+    LocalColor := Color;
+    glColor3fv(@LocalColor);
+    if not FFlag15C then
+      Sign := -1
+    else
+      Sign := 1;
+    for N := FCacheInfo.FSectorList.Count - 1 downto 0 do
+    begin
+      S := TXHeightFieldSector(FCacheInfo.FSectorList.Get(N));
+      StepX := (S.FMaxX - S.FMinX) / S.FColumns;
+      StepY := (S.FMaxY - S.FMinY) / S.FRows;
+      C.Position[0] := S.FMinX;
+      while C.Position[0] <= S.FMaxX do
+      begin
+        glBegin(GL_LINES);
+        C.Position[1] := S.FMinY;
+        M := FData;
+        while C.Position[1] <= S.FMaxY do
+        begin
+          FCacheInfo.FOnGetHeight(C.Position[0], C.Position[1], C.Position[2], C.Color, C.TexPoint);
+          FCacheInfo.FOnGetHeight(C.Position[0] - StepX, C.Position[1], HL, C.Color, C.TexPoint);
+          FCacheInfo.FOnGetHeight(C.Position[0] + StepX, C.Position[1], HR, C.Color, C.TexPoint);
+          FCacheInfo.FOnGetHeight(C.Position[0], C.Position[1] - StepY, HD, C.Color, C.TexPoint);
+          FCacheInfo.FOnGetHeight(C.Position[0], C.Position[1] + StepY, HU, C.Color, C.TexPoint);
+          C.Normal := OverlayNormal(C.Position[2], HL, HR, HD, HU,
+            Cliff(C.Position[0] - 1, C.Position[1]) and Cliff(C.Position[0] - 1, C.Position[1] + 1),
+            Cliff(C.Position[0], C.Position[1]) and Cliff(C.Position[0], C.Position[1] + 1),
+            Cliff(C.Position[0] - 1, C.Position[1]) and Cliff(C.Position[0], C.Position[1]),
+            Cliff(C.Position[0] - 1, C.Position[1] + 1) and Cliff(C.Position[0], C.Position[1] + 1), Sign);
+          glVertex3f(C.Position[0], C.Position[1], C.Position[2]);
+          glVertex3f(C.Normal[0] * Lift + C.Position[0], C.Normal[1] * Lift + C.Position[1],
+            C.Normal[2] * Lift + C.Position[2]);
+          C.Position[1] := C.Position[1] + StepY;
+        end;
+        glEnd;
+        C.Position[0] := C.Position[0] + StepX;
+      end;
+    end;
   end;
 
 begin
@@ -1432,6 +1532,140 @@ begin
   end;
 end;
 
+{ 0x815BA0 (head): the hash of a simple-mode sample position }
+function CoverSampleSeed(X, Z: Single): Single;
+var
+  T: Single;
+begin
+  T := (X + 100) * (-Z + 100);
+  if X + Z = -10 then
+    T := T / 10 / 0.12
+  else
+    T := T / (X + Z + 10) / 0.12;
+  Result := T;
+end;
+
+{ 0x816258: offset of the sample M in the cell (I, J), simple mode. The angle is an Integer loaded straight into
+  the FPU (fild), not stored as a Single first: beyond 2^24 a Single would round it. }
+procedure CoverSimpleJitter(I, J, M: Integer; out SX, SZ: Single);
+var
+  Size: Single;
+  Angle: Integer;
+begin
+  Size := Abs(Sin(Sqr(I + 1000) * (M + 1) + Sqr(J + 1000))) * 0.3 + 0.4;
+  Angle := (M + 1) * (I + 1000) * (J + 1000);
+  if Abs(Sin(Angle)) > 0.1 then
+  begin
+    SX := Abs(Sin(Angle)) * Size + 0.5;
+    SZ := Cos(Angle) * Size + 0.5;
+  end
+  else
+  begin
+    SX := Abs(Sin(Angle + 0.21 * Pi)) * Size + 0.5;
+    SZ := Cos(Angle + 0.21 * Pi) * Size + 0.5;
+  end;
+end;
+
+{ 0x815BA0 / 0x8168A4: bilinear height of the cell corners H00 (0, 0), H10 (1, 0), H11 (1, 1), H01 (0, 1) }
+function CoverBilinear(H00, H10, H11, H01, FX, FZ: Single): Single;
+begin
+  Result := (1 - FX) * H00 * (1 - FZ) + H10 * FX * (1 - FZ) + H11 * FX * FZ + (1 - FX) * H01 * FZ;
+end;
+
+{ 0x8168A4: the mesh of a sample by the mesh frequencies; R in 0..1. Returns Count when the running sum stays
+  below R (the original then reads one item past the mesh index list). }
+function CoverPickMesh(Obj: TXCoverObj; R: Single): Integer;
+var
+  N: Integer;
+  Acc: Single;
+begin
+  Acc := 0;
+  N := Obj.F8.F8;
+  Result := 0;
+  while Result < N do
+  begin
+    Acc := Obj.F8.Sub_004AA7E0(Result) / Obj.F34 + Acc;
+    if Acc >= R then
+      Exit;
+    Inc(Result);
+  end;
+end;
+
+{ 0x815BA0 / 0x8168A4: up vector of the terrain triangle under (X, Z). The heights are those of the grid corners
+  (AX + 1, AZ), (AX, AZ + 1), (AX + 1, AZ + 1), (AX, AZ) with AX = HX + Floor(X), AZ = HZ + Floor(-Z). }
+function CoverTriangleUp(X, Z: Single; H10, H01, H11, H00: Single): TAffineVector;
+var
+  IX, IZ: Integer;
+  P1, P2, P3, D1, D2, C: TAffineVector;
+  Tmp: Single;
+begin
+  IX := GeomFloor(X);
+  IZ := GeomFloor(Z);
+  P1 := OSWGeometry.Sub_004A2188(IX + 1, H10, IZ + 1);
+  P2 := OSWGeometry.Sub_004A2188(IX, H01, IZ);
+  if Z - IZ < X - IX then
+  begin
+    P3 := OSWGeometry.Sub_004A2188(IX + 1, H11, IZ);
+    OSWGeometry.Sub_004A2504(P2, P3, D1);
+    OSWGeometry.Sub_004A2504(P1, P3, D2);
+  end
+  else
+  begin
+    P3 := OSWGeometry.Sub_004A2188(IX, H00, IZ + 1);
+    OSWGeometry.Sub_004A2504(P2, P1, D1);
+    OSWGeometry.Sub_004A2504(P3, P1, D2);
+  end;
+  OSWGeometry.Sub_004A2A60(D2, D1, C);
+  Result := OSWGeometry.Sub_004A3308(C);
+  Result[0] := -Result[0];
+  Tmp := Result[2];
+  Result[2] := -Result[1];
+  Result[1] := Tmp;
+end;
+
+{ the up vector of the terrain under a cover sample (the native code reads only the three corners of the
+  triangle; the corner heights have no side effects) }
+function CoverSampleUp(HF: TXHeightField; X, Z: Single; HX, HZ: Integer): TAffineVector;
+var
+  AX, AZ: Integer;
+begin
+  AX := HX + GeomFloor(X);
+  AZ := GeomFloor(-Z) + HZ;
+  Result := CoverTriangleUp(X, Z, CoverCornerHeight(HF, AX + 1, AZ), CoverCornerHeight(HF, AX, AZ + 1),
+    CoverCornerHeight(HF, AX + 1, AZ + 1), CoverCornerHeight(HF, AX, AZ));
+end;
+
+{ 0x815BA0 / 0x8168A4: turns the up axis of the cover mesh onto the terrain normal and by Angle around it }
+procedure CoverOrientSample(Mesh: TXCoverMesh; const Up: TAffineVector; Angle: Single; out VA, VB: TVector);
+var
+  T: TVector;
+begin
+  VA := Mesh.FUp.FCoords;
+  OSWGeometry.Sub_004A227C(VB, Up, 0);
+  T := OSWGeometry.Sub_004A2A94(VA, VB);
+  VA := OSWGeometry.Sub_004A2A94(VB, T);
+  OSWGeometry.Sub_004A3A48(VA, Up, Angle);
+  OSWGeometry.Sub_004A3418(VA);
+  OSWGeometry.Sub_004A3A48(VB, Up, Angle);
+  OSWGeometry.Sub_004A3418(VB);
+end;
+
+{ 0x815BA0 / 0x8168A4 (tail): draws one cover mesh }
+procedure CoverRenderSample(HF: TXHeightField; Mesh: TXCoverMesh; const Pos, VA, VB: TVector; DistSquared: Single);
+begin
+  if HF.FFlag181 then
+  begin
+    if Mesh.FFadeScale then
+      Mesh.Sub_0057588C(Pos, VB, VA, DistSquared)
+    else
+      Mesh.Sub_005756B4(Pos, VB, VA);
+  end
+  else if Mesh.FFadeScale then
+    Mesh.Sub_00575478(Pos, VB, VA, DistSquared)
+  else
+    Mesh.Sub_00575308(Pos, VB, VA);
+end;
+
 { 0x816258: ground cover, simple mode }
 procedure TXHeightField.Sub_00816258(var rci: TRenderContextInfo; const Min, Max: TAffineVector);
 var
@@ -1440,11 +1674,49 @@ var
   Obj: TXCoverObj;
   Block: TXTileBlock;
   Lib: TXCoverObjLibrary;
-  SX, SZ, Size, Dist, Density, Angle: Single;
+  SX, SZ, Dist, Density: Single;
 
+  { 0x815BA0 }
   procedure PlaceSample(var X, Z: Single);
+  var
+    T, A, Fr, D2, H00, H10, H11, H01, FX, FZ: Single;
+    IX, IZ, MI, TI: Integer;
+    E: Extended;
+    TV, VA, VB: TVector;
+    Up: TAffineVector;
+    Mesh: TXCoverMesh;
   begin
-    // PORT: body missing (0x815BA0, 1691 bytes: nested sample placement of 0x816258)
+    T := CoverSampleSeed(X, Z);
+    A := (K + 1) * T;
+    Fr := T - GeomFloor(T / 1);
+    X := Sin(A) * (Fr * Obj.F28) + X;
+    Z := Z - Cos(A) * (Fr * Obj.F28);
+    GeomSetVector(V, X, -Z, 0, 1);
+    IX := GeomFloor(X) + HX;
+    IZ := GeomFloor(-Z) + HZ;
+    FX := HX + X - IX;
+    FZ := -Z + HZ - IZ;
+    H00 := CoverCornerHeight(Self, IX, IZ);
+    H10 := CoverCornerHeight(Self, IX + 1, IZ);
+    H11 := CoverCornerHeight(Self, IX + 1, IZ + 1);
+    H01 := CoverCornerHeight(Self, IX, IZ + 1);
+    if (Abs(H00 - H10) > 1) or (Abs(H00 - H11) > 1) or (Abs(H00 - H01) > 1) then
+      Exit;
+    V[2] := CoverBilinear(H00, H10, H11, H01, FX, FZ);
+    TV := OSWGeometry.Sub_004A4814(V, Sub_004CA134);
+    D2 := OSWGeometry.Sub_004A396C(rci.cameraPosition, TV);
+    MI := Abs(GeomFloor(T) mod Obj.F4.F8);
+    E := Sqr(X + 100);
+    TI := GeomFloor(Sqr(-Z + 100) + E) mod Obj.FC.F8;
+    Mesh := FCoverManager.Meshes.Sub_00575C38(Obj.F4.FList^[MI]);
+    if D2 > Mesh.FDMaxSquared then
+      Exit;
+    Up := CoverSampleUp(Self, X, Z, HX, HZ);
+    FCoverManager.Materials.FMaterials.Sub_004F0BE4(Obj.FC.FList^[TI]);
+    A := OSWGeometry.Sub_004A64E4(A);
+    CoverOrientSample(Mesh, Up, A, VA, VB);
+    Mesh.FMeshIndex := Mesh.Sub_005752B4(D2);
+    CoverRenderSample(Self, Mesh, V, VA, VB, D2);
   end;
 
 begin
@@ -1487,18 +1759,7 @@ begin
                     Inc(N);
                   for M := 0 to N - 1 do
                   begin
-                    Size := Abs(Sin(Sqr(I + 1000) * (M + 1) + Sqr(J + 1000))) * 0.3 + 0.4;
-                    Angle := (M + 1) * (I + 1000) * (J + 1000);
-                    if Abs(Sin(Angle)) > 0.1 then
-                    begin
-                      SX := Abs(Sin(Angle)) * Size + 0.5;
-                      SZ := Cos(Angle) * Size + 0.5;
-                    end
-                    else
-                    begin
-                      SX := Abs(Sin(Angle + 0.21 * Pi)) * Size + 0.5;
-                      SZ := Cos(Angle + 0.21 * Pi) * Size + 0.5;
-                    end;
+                    CoverSimpleJitter(I, J, M, SX, SZ);
                     SX := SX + I;
                     SZ := SZ + J;
                     PlaceSample(SX, SZ);
@@ -1529,9 +1790,54 @@ var
   Dist, Density, SX, SZ, Height, Angle, Range, Part: Single;
   Cells: array[0..24] of Integer;
 
+  { 0x8168A4 }
   procedure PlaceSample(var X, Z: Single);
+  var
+    T, A, D2, H00, H10, H11, H01, FX, FZ: Single;
+    IX, IZ, MI, TI, MeshIndex: Integer;
+    E: Extended;
+    TV, VA, VB: TVector;
+    Up: TAffineVector;
+    Mesh: TXCoverMesh;
   begin
-    // PORT: body missing (0x8168A4, 1732 bytes: nested sample placement of 0x816F70)
+    T := (X + 100) * (-Z + 100);
+    A := (K + 1) * T;
+    GeomSetVector(V1, X, -Z, 0, 1);
+    IX := GeomFloor(X) + HW;
+    IZ := GeomFloor(-Z) + HH;
+    FX := HW + X - IX;
+    FZ := -Z + HH - IZ;
+    H00 := CoverCornerHeight(Self, IX, IZ);
+    H10 := CoverCornerHeight(Self, IX + 1, IZ);
+    H11 := CoverCornerHeight(Self, IX + 1, IZ + 1);
+    H01 := CoverCornerHeight(Self, IX, IZ + 1);
+    if (Abs(H00 - H10) > 1) or (Abs(H00 - H11) > 1) or (Abs(H00 - H01) > 1) then
+      Exit;
+    V1[2] := CoverBilinear(H00, H10, H11, H01, FX, FZ);
+    TV := OSWGeometry.Sub_004A4814(V1, Sub_004CA134);
+    D2 := OSWGeometry.Sub_004A396C(rci.cameraPosition, TV);
+    if Obj.F8.F8 <> Obj.F4.F8 then
+      MI := Abs(GeomFloor(T) mod Obj.F4.F8)
+    else
+      MI := CoverPickMesh(Obj, Abs(Sin(T)));
+    E := Sqr(X + 100);
+    TI := GeomFloor(Sqr(-Z + 100) + E) mod Obj.FC.F8;
+    { PORT: when the frequencies sum below the pick, the original reads the item past the end of the mesh index
+      list; that undefined value is taken as 0 }
+    if MI < Obj.F4.F8 then
+      MeshIndex := Obj.F4.FList^[MI]
+    else
+      MeshIndex := 0;
+    Mesh := FCoverManager.Meshes.Sub_00575C38(MeshIndex);
+    if D2 > Mesh.FDMaxSquared then
+      Exit;
+    Up := CoverSampleUp(Self, X, Z, HW, HH);
+    FCoverManager.Materials.FMaterials.Sub_004F0BE4(Obj.FC.FList^[TI]);
+    CoverOrientSample(Mesh, Up, A, VA, VB);
+    Mesh.FMeshIndex := Mesh.Sub_005752B4(D2);
+    Height := Sqrt(D2) + Height - Dist;
+    D2 := Sqr(Obj.F20 / Height) * D2;
+    CoverRenderSample(Self, Mesh, V1, VA, VB, D2);
   end;
 
 begin

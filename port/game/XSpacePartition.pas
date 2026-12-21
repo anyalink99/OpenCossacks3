@@ -415,11 +415,19 @@ var
 { OSWGeometryBB.BBIntersectsRay 0x4C5798 (exported for XDScriptGameObject) }
 function Sub_004C5798(const BB: THmgBoundingBox; const Origin, Target: TAffineVector): Boolean;
 
+{ the world (TXRenderTree) of a partition and its terrain border settings, the water manager of its terrain
+  (exported for the unit tests) }
+function WorldBorderEnabled(World: TObject): Boolean;
+function WorldBorderExtend(World: TObject): Boolean;
+function WorldBorderMargin(World: TObject): Single;
+function WaterManager(Partition: TXSpacePartition): TObject;
+
 implementation
 
 uses
   OSWOpenGL, OSWState, XGameObject, XPlayer, XRace, XDecal, XShadowMap, XLightShader, XViewFrustum, XWaterShader, XWater, XRenderPool,
-  XCollisionInertia, XProject, XLODActor, XMeshObjectsLibrary;
+  XCollisionInertia, XProject, XLODActor, XMeshObjectsLibrary, XRenderer, XHorizonRender, XTerrainBorders, XTerrain,
+  OSWImposter, XBaseActor;
 
 { ---------------------------------------------------------------------------------------------------------------
   Local geometry helpers: Pascal versions of the OSWGeometry routines (native _Unit87) and OSWGeometryBB routines
@@ -940,91 +948,83 @@ begin
   Result := TOSWSceneBuffer(Buffer).FrameCount;
 end;
 
-{ the world of a partition: Parent (TXShadowMap) .Parent; its terrain border (+104 enabled, +11C settings: +118
-  margin, +15C extend) and its water manager (+B4 .E0) }
+{ the world of a partition: Parent (TXShadowMap) .Parent (TXRenderTree); its horizon render (+144: +104 enabled)
+  with the terrain borders (+11C: +118 border size, +15C enabled), and the water manager of its terrain
+  (+B4 TXTerrain, +E0 TXWaterManager) }
 function WorldBorderEnabled(World: TObject): Boolean;
 begin
-  Result := False; // PORT: body missing (grandparent +144 world object, +104 border enabled; class not identified)
+  Result := TXRenderTree(World).FHorizonRender.FEnabled;
 end;
 
 function WorldBorderExtend(World: TObject): Boolean;
 begin
-  Result := False; // PORT: body missing (grandparent +144 world, +11C settings, +15C extend)
+  Result := TXRenderTree(World).FHorizonRender.FTerrainBorders.FEnabled;
 end;
 
 function WorldBorderMargin(World: TObject): Single;
 begin
-  Result := 0; // PORT: body missing (grandparent +144 world, +11C settings, +118 margin)
+  Result := TXRenderTree(World).FHorizonRender.FTerrainBorders.FBorderSize;
 end;
 
 function WaterManager(Partition: TXSpacePartition): TObject;
 begin
-  Result := nil; // PORT: body missing (Parent.Parent +B4 .+E0 water manager; class not identified)
+  Result := TXRenderTree(Partition.Parent.Parent).FTerrain.FE0;
 end;
 
 function WaterLevel(Water: TObject): Integer;
 begin
-  Result := PInteger(PByte(Water) + 4)^;                            { water manager +4 (quality level) }
+  Result := TXWaterManager(Water).FField04;                         { water manager +4 (quality level) }
 end;
 
 function WaterShaderOf(Water: TObject): TObject;
 begin
-  Result := PPointer(PByte(Water) + $10)^;                         { water manager +10 (TXWaterShader) }
+  Result := TXWaterManager(Water).Shader;                           { water manager +10 (TXWaterShader) }
 end;
 
 function WaterStamp(Water: TObject): Integer;
 begin
-  Result := PInteger(PByte(Water) + $1C)^;                         { water manager +1C }
+  Result := TXWaterManager(Water).LastFrame;                        { water manager +1C }
 end;
 
 procedure SetWaterStamp(Water: TObject; Value: Integer);
 begin
-  PInteger(PByte(Water) + $1C)^ := Value;
+  TXWaterManager(Water).LastFrame := Value;
 end;
 
 procedure WaterShaderClearPending(Shader: TObject);                 { shader +170 := 0 }
 begin
-  // PORT: RESTORE when XWaterShader is ported: TXWaterShader(Shader).F170 := 0 (shader +170)
+  TXWaterShader(Shader).Member1117 := False;
 end;
 
 procedure WaterBeginRender(Water: TObject; Sender: TObject; var rci: TRenderContextInfo);
 begin
-  // PORT: RESTORE when XWater is ported: XWater.Sub_008520A8(Water, Sender, rci)
+  TXWaterManager(Water).Sub_008520A8(Sender, rci);
 end;
 
 procedure WaterEndRender(Water: TObject; Sender: TObject; var rci: TRenderContextInfo);
 begin
-  // PORT: RESTORE when XWater is ported: XWater.Sub_0085224C(Water, Sender, rci)
+  TXWaterManager(Water).Sub_0085224C(Sender, rci);
 end;
 
-{ XWaterShader (unported): 0x85600C (shader usable: 0x855FE8 GL extensions and +54), 0x855FE0 (OSWOpenGL flag
-  0x901B8D), 0x8564A0 (render the reflection). Until XWaterShader is ported these answer False / do nothing;
-  WaterManager is nil meanwhile, so the callers do not reach them. }
+{ XWaterShader: 0x85600C (shader usable), 0x855FE0 (GL_EXT_framebuffer_object), 0x8564A0 (render the reflection) }
 function WaterShader_0085600C(Shader: TObject): Boolean;
 begin
-  Result := False; // PORT: RESTORE TXWaterShader(Shader).Sub_0085600C
+  Result := TXWaterShader(Shader).Sub_0085600C;
 end;
 
 function WaterShader_00855FE0(Shader: TObject): Boolean;
 begin
-  Result := False; // PORT: RESTORE TXWaterShader(Shader).Sub_00855FE0
+  Result := TXWaterShader(Shader).Sub_00855FE0;
 end;
 
 procedure WaterShader_008564A0(Shader: TObject; var rci: TRenderContextInfo);
 begin
-  // PORT: RESTORE TXWaterShader(Shader).Sub_008564A0(rci)
+  TXWaterShader(Shader).Sub_008564A0(rci);
 end;
 
 function WaterReflectionCount: Integer;                              { pointer 0x8FCBE4 -> 0x8FAB8C }
 begin
   Result := vXSPWaterReflectionCount; // PORT: native global 0x8FAB8C of XWater (name not known yet), see needs
-end;
-
-{ OSWImposter: pool callback 0x825E34 }
-procedure ImposterRenderPool(Partition: TXSpacePartition; var rci: TRenderContextInfo; Item: TObject);
-begin
-  // PORT: body missing (0x825E34, 425 bytes: imposter batch render through OSWImposter 0x55DCAC/0x55DD98/0x55D070/
-  // 0x55DAF4 with the light shader switched off; counts into vXSPImposterObjects and 0x8F61FC)
 end;
 
 { XLODActor / XMeshObjectsLibrary: batch begin/end of a LOD actor pool item's owner (+8) }
@@ -3710,9 +3710,38 @@ begin
 end;
 
 procedure TXSpacePartition.PoolRenderImposters(var rci: TRenderContextInfo; Item: TObject); { 825E34 }
+var
+  It: TXRenderPoolItem;
+  Imp: TImposter;
+  S: TXSPShaderSave;
+  I: Integer;
+  O: TOSWBaseSceneObject;
+  Pos, LocalCamera: TVector;
 begin
   Inc(vXSPImposterBatches);
-  ImposterRenderPool(Self, rci, Item); // PORT: boundary OSWImposter, body of 0x825E34 kept in that unit's port
+  It := TXRenderPoolItem(Item);
+  Imp := TImposter(It.Owner);
+  { rebuild the imposter texture with the light shader switched off when it is no longer valid }
+  if not Imp.Sub_0055DCAC(rci, 0.2, 4000) or not Imp.Sub_0055DD98 then
+  begin
+    SaveAndUnapplyShader(Self, rci, S);
+    Imp.FBuilder.Sub_0055F498(rci, Imp.FImpostoredObject, Imp.FMaterial, Imp);
+    RestoreAppliedShader(Self, rci, S);
+  end;
+  Imp.Sub_0055D070(rci, It.List.Count);
+  for I := It.List.Count - 1 downto 0 do
+  begin
+    O := TXSpaceChild(It.List.List^[I]).FSceneObject;
+    Pos := O.Sub_004CA480^;
+    Sub_004A257C(rci.cameraPosition, Pos, LocalCamera);
+    if impoRotated in Imp.FBuilder.ImposterOptions then
+      Imp.Sub_0055D85C(rci, O.Sub_004CA154^, I)
+    else
+      Imp.Sub_0055D604(Pos, LocalCamera, O.Scale.Sub_00890BF0, I);
+  end;
+  Inc(vXSPImposterObjects, It.List.Count);
+  Inc(G008F61FC, It.List.Count * 2);
+  Imp.Sub_0055DAF4(rci, It.List.Count);
 end;
 
 procedure TXSpacePartition.RenderFinalPools(var rci: TRenderContextInfo);       { 825FE0 }

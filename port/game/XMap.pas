@@ -758,7 +758,13 @@ begin
   Result := TXMap(Map).Sub_00739BF8;
 end;
 
+function MapGetResource(Map: TObject): TObject;
+begin
+  Result := TXMap(Map).Sub_00739C20;
+end;
+
 initialization
   GXMapClass := TXMap;
   GXMapGetTerrain := MapGetTerrain;
+  GXMapGetResource := MapGetResource;
 end.

@@ -364,26 +364,39 @@ type
 
 function Sub_007A7864(A, B: Single): Single;
 
-implementation
-
-uses Math, OSWGeometry, XMath, OSWPersistentClasses, OSWApplicationFileIO, ValueReader, XProject, XPlayer, XGroup,
-  XTerrain, XTerrainData, XCliff, XSpacePartition, XLODProxyActor, XDateTimeManager, XProperty;
-
-const
-  { DATA 0x8FA5A4: the down direction of the ground probe }
-  DownVector: TVector = (0, -1, 0, 0);
-
 type
   { the eight corner points of the render view used by the fog distance (0x7AE320) }
   TXRenderFrustumCorners = record
     V64, V70, V7C, V88, V94, VA0, VAC, VB8: TAffineVector;
   end;
 
+{ the corners of the shadow map's view frustum of a render tree (exported for the unit tests) }
 function Sub_FrustumCorners(RenderTree: TObject): TXRenderFrustumCorners;
+
+implementation
+
+uses Math, OSWGeometry, XMath, OSWPersistentClasses, OSWApplicationFileIO, ValueReader, XProject, XPlayer, XGroup,
+  XTerrain, XTerrainData, XCliff, XSpacePartition, XLODProxyActor, XDateTimeManager, XProperty, XRenderer,
+  XShadowMap, XViewFrustum;
+
+const
+  { DATA 0x8FA5A4: the down direction of the ground probe }
+  DownVector: TVector = (0, -1, 0, 0);
+
+{ the corners of the shadow map's view frustum: render tree +C4 (TXShadowMap) +174 (TXViewFrustum) +64 }
+function Sub_FrustumCorners(RenderTree: TObject): TXRenderFrustumCorners;
+var
+  F: TXViewFrustum;
 begin
-  // PORT: body missing: reads the vectors at +$64..+$B8 of ((RenderTree+$C4)+$174); the render tree classes are
-  // not declared yet (needs entry for XProject.GetRenderTree's result type)
-  FillChar(Result, SizeOf(Result), 0);
+  F := TXRenderTree(RenderTree).FShadowMap.FFrustum;
+  Result.V64 := F.FCorners[0];
+  Result.V70 := F.FCorners[1];
+  Result.V7C := F.FCorners[2];
+  Result.V88 := F.FCorners[3];
+  Result.V94 := F.FCorners[4];
+  Result.VA0 := F.FCorners[5];
+  Result.VAC := F.FCorners[6];
+  Result.VB8 := F.FCorners[7];
 end;
 
 { ---------------------------------------------------------------------------------------------------------------- }
