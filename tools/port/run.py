@@ -347,7 +347,7 @@ STEPS_HELP = """steps of --steps, in order, separated by spaces (a run of the ga
 
 
 def game_command(game, line, timeout=10):
-    """A command for the game: logs\\diagtest.txt, read twice a second by development builds, which delete it."""
+    """A command for the game: logs\\diagtest.txt, read ten times a second by development builds, which delete it."""
     f = game / 'logs' / 'diagtest.txt'
     f.parent.mkdir(exist_ok=True)
     t0 = time.time()

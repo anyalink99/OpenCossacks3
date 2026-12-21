@@ -166,7 +166,7 @@ end;
     8 stack        stack overflow (endless recursion); critical
     9 fatal        fault in a thread nobody handles: the game ends
   -diagtest:raise makes a plain Pascal exception (EConvertError).
-  The same builds look for logs\diagtest.txt twice a second: a file with a kind (or a digit of the list) makes
+  The same builds look for logs\diagtest.txt ten times a second: a file with a kind (or a digit of the list) makes
   that error and is removed; for automated runs that should not take the focus to press keys. The file may also
   drive the interface: "click:x,y" (client coordinates of the game window: the game's cursor is put there, then
   the button is pressed on the next poll), "move:x,y", "wheel:n" (n notches, negative: towards the user), "mouse:off" (the real cursor again), "key:esc",
@@ -562,7 +562,7 @@ begin
       Keys := False;
   if Keys and OC3Diag.DiagEnabled and (DiagKeyHook = 0) then
   begin
-    with DiagSelfTestCreate('', 500) do
+    with DiagSelfTestCreate('', 100) do
     begin
       Timer.OnTimer := Poll;
       Timer.Enabled := True;

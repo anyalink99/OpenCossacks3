@@ -71,7 +71,7 @@ function Sub_00577DA8: HWND; inline;
 
 implementation
 
-uses OSWOpenGL, OC3Diag, OC3Hang;
+uses OSWOpenGL, OC3Diag, OC3Hang, OC3FrameMarker;
 
 resourcestring
   cIncompatibleContexts = 'Incompatible contexts';             { 65210 }
@@ -922,6 +922,7 @@ procedure TOSWWin32Context.SwapBuffers;
 begin
   if (FHPBuffer = 0) and (FDC <> 0) and (rcoDoubleBuffered in FOptions) then
   begin
+    OC3FrameMarker.FrameMarkerPaint(FDC);                                  { PORT: test stand (stand.py) }
     Windows.SwapBuffers(FDC);
     Inc(OC3Hang.HangSwap);                                                 { PORT: hang watchdog }
   end;
