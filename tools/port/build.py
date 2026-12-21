@@ -4,6 +4,7 @@
     python tools/port/build.py --unit X     # compile one unit only
 Only the units under port/ and the FPC RTL/FCL/LCL are on the search path."""
 import argparse
+import os
 import datetime
 import re
 import shutil
@@ -171,7 +172,11 @@ def main():
     for l in tail[:5]:
         print(' ', l[:200])
     if a.tests and p.returncode == 0:
-        r = subprocess.run([str(exe / 'OC3Tests.exe'), '--all', '--format=plain'], cwd=ROOT)
+        env = dict(os.environ)
+        game = ROOT / '.local/port/game'
+        if 'OC3_GAME_DIR' not in env and (game / 'data').is_dir():
+            env['OC3_GAME_DIR'] = str(game)        # the tests that read the game's own files
+        r = subprocess.run([str(exe / 'OC3Tests.exe'), '--all', '--format=plain'], cwd=ROOT, env=env)
         sys.exit(r.returncode)
     sys.exit(p.returncode)
 

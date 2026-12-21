@@ -9,7 +9,10 @@ Each new or changed window is saved as a PNG. At the end (exit, crash or timeout
 signal and backtrace, the new lines of the game's log, the dialogs seen and the screenshots. Everything goes to
 .local/port/runs/<time>/ (summary.txt, gdb.txt, *.png).
 --auto-ok presses the default button of dialogs (to get past message boxes); --keep leaves the game running at the
-end instead of terminating it."""
+end instead of terminating it.
+--quiet runs a test copy on a hidden desktop of its own: no window of the game ever appears on the user's screen,
+nothing takes the focus, no sound. --steps drives it there (see STEPS_HELP); screenshots of the game come from the
+game itself (OpenGL read back), since a hidden desktop has no screen picture of its windows."""
 import argparse
 import ctypes
 import ctypes.wintypes as wt
@@ -86,7 +89,10 @@ def rect(hwnd):
     return r.left, r.top, r.right, r.bottom
 
 
-def windows_of(pids):
+DESKTOP = None                       # --quiet: the hidden desktop the game runs on
+
+
+def windows_of(pids, any_class=True):
     res = []
 
     def cb(h, _):
@@ -95,8 +101,89 @@ def windows_of(pids):
         if p.value in pids and user32.IsWindowVisible(h):
             res.append(h)
         return True
-    user32.EnumWindows(WNDENUMPROC(cb), 0)
+    if DESKTOP:
+        user32.EnumDesktopWindows(DESKTOP, WNDENUMPROC(cb), 0)
+    else:
+        user32.EnumWindows(WNDENUMPROC(cb), 0)
     return res
+
+
+# --- hidden desktop (--quiet) ---------------------------------------------------------------------------------
+
+class STARTUPINFOW(ctypes.Structure):
+    _fields_ = [('cb', wt.DWORD), ('lpReserved', wt.LPWSTR), ('lpDesktop', wt.LPWSTR), ('lpTitle', wt.LPWSTR),
+                ('dwX', wt.DWORD), ('dwY', wt.DWORD), ('dwXSize', wt.DWORD), ('dwYSize', wt.DWORD),
+                ('dwXCountChars', wt.DWORD), ('dwYCountChars', wt.DWORD), ('dwFillAttribute', wt.DWORD),
+                ('dwFlags', wt.DWORD), ('wShowWindow', wt.WORD), ('cbReserved2', wt.WORD),
+                ('lpReserved2', ctypes.c_void_p), ('hStdInput', wt.HANDLE), ('hStdOutput', wt.HANDLE),
+                ('hStdError', wt.HANDLE)]
+
+
+class PROCESS_INFORMATION(ctypes.Structure):
+    _fields_ = [('hProcess', wt.HANDLE), ('hThread', wt.HANDLE), ('dwProcessId', wt.DWORD),
+                ('dwThreadId', wt.DWORD)]
+
+
+user32.CreateDesktopW.restype = wt.HANDLE
+user32.CreateDesktopW.argtypes = [wt.LPCWSTR, wt.LPCWSTR, ctypes.c_void_p, wt.DWORD, wt.DWORD, ctypes.c_void_p]
+user32.CloseDesktop.argtypes = [wt.HANDLE]
+user32.EnumDesktopWindows.argtypes = [wt.HANDLE, WNDENUMPROC, wt.LPARAM]
+kernel32.CreateProcessW.argtypes = [wt.LPCWSTR, wt.LPWSTR, ctypes.c_void_p, ctypes.c_void_p, wt.BOOL, wt.DWORD,
+                                    ctypes.c_void_p, wt.LPCWSTR, ctypes.POINTER(STARTUPINFOW),
+                                    ctypes.POINTER(PROCESS_INFORMATION)]
+kernel32.WaitForSingleObject.argtypes = [wt.HANDLE, wt.DWORD]
+kernel32.GetExitCodeProcess.argtypes = [wt.HANDLE, ctypes.POINTER(wt.DWORD)]
+kernel32.TerminateProcess.argtypes = [wt.HANDLE, wt.UINT]
+kernel32.CloseHandle.argtypes = [wt.HANDLE]
+HIDDEN_DESKTOP = 'OC3QuietRuns'
+
+
+class DesktopProcess:
+    """A process started on a desktop of its own: the part of subprocess.Popen that main() uses."""
+
+    def __init__(self, args, cwd, desktop, stdout=None):
+        si = STARTUPINFOW()
+        si.cb = ctypes.sizeof(si)
+        si.lpDesktop = 'WinSta0\\' + desktop
+        inherit = False
+        if stdout is not None:
+            import msvcrt
+            h = msvcrt.get_osfhandle(stdout.fileno())
+            os.set_handle_inheritable(h, True)
+            si.dwFlags |= 0x100                                   # STARTF_USESTDHANDLES
+            si.hStdOutput = si.hStdError = h
+            inherit = True
+        pi = PROCESS_INFORMATION()
+        cmd = ctypes.create_unicode_buffer(subprocess.list2cmdline([str(x) for x in args]))
+        if not kernel32.CreateProcessW(None, cmd, None, None, inherit, 0x08000000, None, str(cwd), ctypes.byref(si),
+                                       ctypes.byref(pi)):                # CREATE_NO_WINDOW: no console either
+            raise OSError(ctypes.get_last_error(), 'CreateProcessW failed')
+        kernel32.CloseHandle(pi.hThread)
+        self._h, self.pid, self.returncode = pi.hProcess, pi.dwProcessId, None
+
+    def poll(self):
+        if self.returncode is None and kernel32.WaitForSingleObject(self._h, 0) == 0:
+            c = wt.DWORD()
+            kernel32.GetExitCodeProcess(self._h, ctypes.byref(c))
+            self.returncode = c.value
+        return self.returncode
+
+    def wait(self, timeout=None):
+        kernel32.WaitForSingleObject(self._h, 0xFFFFFFFF if timeout is None else int(timeout * 1000))
+        if self.poll() is None:
+            raise subprocess.TimeoutExpired('game', timeout)
+        return self.returncode
+
+    def kill(self):
+        kernel32.TerminateProcess(self._h, 143)
+
+
+def open_hidden_desktop():
+    """The hidden desktop of the quiet runs (made once, shared by later runs while one holds it open)."""
+    h = user32.CreateDesktopW(HIDDEN_DESKTOP, None, None, 0, 0x10000000, None)   # GENERIC_ALL
+    if not h:
+        raise OSError(ctypes.get_last_error(), 'CreateDesktopW failed')
+    return h
 
 
 def children(hwnd):
@@ -218,6 +305,113 @@ def prepare_quiet(game):
         cfg.write_text(t, encoding='latin-1')
 
 
+def start_quiet_guard(pid, alive):
+    """--quiet: the game maximizes its window; on the hidden desktop it goes back to 800x600, so that the game
+    draws less and its screenshots stay small."""
+    import threading
+
+    def loop():
+        while alive():
+            for h in windows_of({pid}):
+                l, t, r, b = rect(h)
+                if r - l > 900 or b - t > 700:
+                    user32.ShowWindow(h, 4)                           # SW_SHOWNOACTIVATE: not maximized
+                    user32.SetWindowPos(h, 1, 0, 0, 800, 600, 0x0010) # HWND_BOTTOM, SWP_NOACTIVATE
+            time.sleep(0.1)
+    t = threading.Thread(target=loop, daemon=True)
+    t.start()
+    return t
+
+
+STEPS_HELP = """steps of --steps, in order, separated by spaces (a run of the game on the hidden desktop):
+  wait:N           wait N seconds (the first step should wait for the main menu: about 18 s)
+  shot:NAME        the game saves its picture; NAME.png goes into the run folder
+  script:FILE      a script file of the game run as -startscript runs one (relative to the game folder)
+  click:X,Y        a left click at the client point X,Y of the game window (the game's cursor moves there)
+  move:X,Y, mouse:off, key:esc|enter|space|<code>
+  <kind or 1..9>   a test error of OC3Diag (av, handled, script, ...)
+  button:TEXT      presses the button TEXT of the error window (Ignore_all: '_' stands for a space)"""
+
+
+def game_command(game, line, timeout=10):
+    """A command for the game: logs\\diagtest.txt, read twice a second by development builds, which delete it."""
+    f = game / 'logs' / 'diagtest.txt'
+    f.parent.mkdir(exist_ok=True)
+    t0 = time.time()
+    while f.exists() and time.time() - t0 < timeout:
+        time.sleep(0.1)
+    f.write_text(line, encoding='latin-1')
+    while f.exists() and time.time() - t0 < timeout:
+        time.sleep(0.1)
+    return not f.exists()
+
+
+def bmp_to_png(src, dst, max_width=1280):
+    """The game's 24/32-bit BMP as a PNG, scaled down by a whole step to at most max_width."""
+    d = src.read_bytes()
+    off = struct.unpack_from('<I', d, 10)[0]
+    w, h = struct.unpack_from('<ii', d, 18)
+    bp = struct.unpack_from('<H', d, 28)[0] // 8
+    bottom_up, h = h > 0, abs(h)
+    stride = (w * bp + 3) & ~3
+    step = max(1, -(-w // max_width))
+    rows = []
+    for y in range(0, h, step):
+        sy = h - 1 - y if bottom_up else y
+        r = d[off + sy * stride: off + sy * stride + w * bp]
+        px = bytearray()
+        for x in range(0, w, step):
+            px += bytes((r[x * bp + 2], r[x * bp + 1], r[x * bp]))
+        rows.append(b'\0' + bytes(px))
+    ow, oh = len(range(0, w, step)), len(rows)
+
+    def chunk(t, c):
+        return struct.pack('>I', len(c)) + t + c + struct.pack('>I', zlib.crc32(t + c) & 0xffffffff)
+    dst.write_bytes(b'\x89PNG\r\n\x1a\n' + chunk(b'IHDR', struct.pack('>IIBBBBB', ow, oh, 8, 2, 0, 0, 0)) +
+                    chunk(b'IDAT', zlib.compress(b''.join(rows), 6)) + chunk(b'IEND', b''))
+
+
+def run_steps(steps, game, out, pid, log):
+    """--steps, run in a thread while main() watches the game."""
+    for step in steps:
+        kind, _, arg = step.partition(':')
+        if kind == 'wait':
+            time.sleep(float(arg))
+            continue
+        if kind == 'shot':
+            bmp = game / 'logs' / f'shot-{arg}.bmp'
+            if bmp.exists():
+                bmp.unlink()
+            ok = game_command(game, 'shot:' + str(bmp.relative_to(game)))
+            t0 = time.time()
+            while not bmp.exists() and time.time() - t0 < 10:
+                time.sleep(0.2)
+            time.sleep(0.5)                                   # the file is written in one go; let it finish
+            if bmp.exists():
+                png_path = out / f'{arg}.png'
+                bmp_to_png(bmp, png_path)
+                bmp.unlink()
+                log(f'step {step}: {png_path}')
+            else:
+                log(f'step {step}: no picture (command taken: {ok})')
+            continue
+        if kind == 'button':
+            text_ = arg.replace('_', ' ')
+            sent = False
+            for h in windows_of({pid}):
+                if cls(h) == 'OC3DiagWindow':
+                    for c in children(h):
+                        if text(c).replace('&', '') == text_:
+                            user32.PostMessageW(h, 0x0111, user32.GetDlgCtrlID(c), c)   # WM_COMMAND
+                            sent = True
+            log(f'step {step}: {"sent" if sent else "no such button"}')
+            time.sleep(1)
+            continue
+        ok = game_command(game, step)
+        log(f'step {step}: {"taken" if ok else "not taken by the game"}')
+        time.sleep(0.5)
+
+
 def newest_log(game):
     logs = sorted((game / 'log').glob('*.log'), key=lambda p: p.stat().st_mtime) if (game / 'log').exists() else []
     return logs[-1] if logs else None
@@ -240,8 +434,9 @@ def main():
     ap.add_argument('--keep', action='store_true')
     ap.add_argument('--quiet', action='store_true',
                     help='keep out of the user\'s way: a copy CossacksTest.exe with its own ini and profile '
-                         '(Documents/oc3test): an 800x600 window in the corner, shown without the focus, no '
-                         'sound, the lowest graphics; no screen copies in the screenshots')
+                         '(Documents/oc3test) runs on a hidden desktop: no window on the user\'s screen, no '
+                         'focus taken, no sound, an 800x600 window, the lowest graphics')
+    ap.add_argument('--steps', default='', help=STEPS_HELP)
     ap.add_argument('args', nargs='*', help='command line of the game')
     a = ap.parse_args()
     # development runs show the error window of OC3Diag (off by default for players) unless told otherwise
@@ -252,9 +447,12 @@ def main():
     out.mkdir(parents=True, exist_ok=True)
     target = game / ((QUIET_NAME if a.quiet else 'Cossacks') + '.exe')
     if a.quiet:
-        global SCREEN_FALLBACK
+        global SCREEN_FALLBACK, DESKTOP
         SCREEN_FALLBACK = False
         prepare_quiet(game)
+        DESKTOP = open_hidden_desktop()
+    elif a.steps:
+        sys.exit('--steps needs --quiet')
     for name in ('steam_api.dll', 'steamwrap.dll'):
         if (game / name).exists():
             print(f'warning: {name} is in the game folder (Steam would attach)')
@@ -287,13 +485,10 @@ def main():
     old_diag = set(diag_dir.glob('*')) if diag_dir.exists() else set()
     old_lines = old_log.read_text(errors='replace').splitlines() if old_log else []
     if a.no_gdb:
-        si = None
         if a.quiet:
-            # the first ShowWindow of the game takes this: its window comes up without taking the focus
-            si = subprocess.STARTUPINFO()
-            si.dwFlags |= subprocess.STARTF_USESHOWWINDOW
-            si.wShowWindow = 4                   # SW_SHOWNOACTIVATE
-        proc = subprocess.Popen([str(target)] + a.args, cwd=game, startupinfo=si)
+            proc = DesktopProcess([target] + a.args, game, HIDDEN_DESKTOP)
+        else:
+            proc = subprocess.Popen([str(target)] + a.args, cwd=game)
         gdb_txt = None
     else:
         cmds = out / 'gdb-cmds.txt'
@@ -307,9 +502,13 @@ def main():
                     'x/6i $pc\nthread apply all bt 8\nkill\nquit\n')
         cmds.write_text('set pagination off\nset confirm off\nset print thread-events off\n' + body)
         gdb_txt = out / 'gdb.txt'
-        proc = subprocess.Popen([str(GDB), '-batch', '-x', str(cmds), '--args', str(target)] + a.args, cwd=game,
-                                stdout=open(gdb_txt, 'w'), stderr=subprocess.STDOUT)
+        gdb_args = [str(GDB), '-batch', '-x', str(cmds), '--args', str(target)] + a.args
+        if a.quiet:                                       # gdb starts the game on its own desktop: the hidden one
+            proc = DesktopProcess(gdb_args, game, HIDDEN_DESKTOP, stdout=open(gdb_txt, 'w'))
+        else:
+            proc = subprocess.Popen(gdb_args, cwd=game, stdout=open(gdb_txt, 'w'), stderr=subprocess.STDOUT)
     seen, dialogs, shots_taken, events = {}, [], [], []
+    quiet_guard = []
     t0 = time.time()
     game_pid = None
     print(f'run: {out}')
@@ -318,13 +517,18 @@ def main():
             pids = [proc.pid] if a.no_gdb else descendants(proc.pid, target.name)
             game_pid = pids[0] if pids else None
         if game_pid:
+            if a.quiet and not quiet_guard:
+                quiet_guard.append(start_quiet_guard(game_pid, lambda: proc.poll() is None))
+                if a.steps:
+                    import threading
+
+                    def log_step(line, _t0=t0):
+                        line = f'[{time.time() - _t0:5.1f}s] {line}'
+                        print(line, flush=True)
+                        events.append(line)
+                    threading.Thread(target=run_steps, args=(a.steps.split(), game, out, game_pid, log_step),
+                                     daemon=True).start()
             for h in windows_of({game_pid}):
-                if a.quiet and cls(h) == 'Window':
-                    l, t, r, b = rect(h)
-                    if r - l > 900 or b - t > 700:
-                        # the game maximizes its window: back to 800x600 in the corner, under the other windows
-                        user32.ShowWindow(h, 4)                       # SW_SHOWNOACTIVATE: not maximized
-                        user32.SetWindowPos(h, 1, 0, 0, 800, 600, 0x0010)   # HWND_BOTTOM, SWP_NOACTIVATE
                 d = describe(h)
                 key = (d['title'], d['class'], d['size'], tuple(d['texts']))
                 if seen.get(h) != key:
@@ -381,7 +585,10 @@ def main():
                 t = f.read_text(errors='replace').splitlines()
                 summary += ['    ' + l for l in t[:60]] + (['    ...'] if len(t) > 60 else [])
         summary.append('')
-    summary += ['--- windows'] + events + ['', '--- screenshots'] + [str(p) for p in shots_taken]
+    if DESKTOP:
+        user32.CloseDesktop(DESKTOP)
+    summary += ['--- windows and steps'] + events + ['', '--- screenshots'] + [str(p) for p in shots_taken] + \
+        [str(p) for p in sorted(out.glob('*.png')) if p not in shots_taken]
     (out / 'summary.txt').write_text('\n'.join(summary), encoding='utf-8')
     print('\n'.join(summary))
 

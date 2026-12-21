@@ -110,6 +110,57 @@
   fatal) 3 s after the start; in development builds (and with `-diagkeys`) Ctrl+Shift+1..9 at any time:
   1 av, 2 handled, 3 script, 4 scriptfault, 5 divzero, 6 index, 7 oom, 8 stack, 9 fatal (the list is also written
   to the session log); the same builds read `logs\diagtest.txt` (a kind or a digit) twice a second, for
-  automated runs. `run.py --quiet` runs a copy `CossacksTest.exe` with its own ini and profile (an 800x600
-  window in the corner under the other windows, no focus, no sound, the lowest graphics). Unit tests in
+  automated runs. `run.py --quiet` runs a copy `CossacksTest.exe` with its own ini and profile on a hidden
+  desktop of its own (no window on the user's screen, no focus, no sound, the lowest graphics). Unit tests in
   `port/tests/TestDiag.pas`.
+
+## Editor scene, minimap, interface fading (2026-12-21)
+- The 3D scene was black and the minimap empty: OSWMisc's TOSWCoordinates.NotifyChange calls the scene object's
+  CoordinateChanged through the hook vCoordinatesOwnerChanged, which nothing set. A scene object kept the matrix
+  of its first use: the camera stayed where it was made, looking nowhere. OSWScene sets the hook in its
+  initialization now (test port/tests/TestScene.pas).
+- Blinking interface icons (the "not enough houses" icon): SetGUIElementFadingTimes had `with
+  TOSWImageGuiControl(Obj) do FFadeTime := fadetime`, and inside the `with` the name fadetime is the control's
+  property FadeTime, so the time stayed 0 and each progress step ran a whole fade phase. Fixed without `with`
+  (test port/tests/TestGuiFade.pas). A scan for the same pattern (a parameter named like a member of the
+  with-object) found no other case.
+- Frames: the ASAP cadencer ticked ~9000 times a second but the game drew ~25 frames (the original: one frame
+  per tick, ~900 a second in the main menu on the hidden desktop, measured by reading the cadencer's FFrames and
+  the buffer's FramesPerSecond from both processes). The LCL's Application.ProcessMessages asks
+  MsgWaitForMultipleObjects for new input first and so left the waiting WM_PAINT behind the tick messages.
+  OSWCadencer.ProcessQueuedMessages does what the VCL's did (also used by XProject.Sub_00718044 and the hello
+  screen); now ~740 frames a second in the menu, one per tick (test port/tests/TestMessages.pas).
+- Units in the editor: OSWFileOSS registered no format (no initialization section), so the skinned unit models
+  (.oss) failed with "Unknown file extension" and the unit, left without meshes, gave an access violation in
+  every frame. Registered now (test port/tests/TestVectorFormats.pas: every model extension the actors name).
+- Cursor on a black square: CreateIconIndirect made an all-black (opaque) mask of the 24-bit LCL bitmap of the
+  inverted alpha. XCursor.CursorFromImage builds a monochrome mask (test port/tests/TestCursor.pas).
+- Mouse wheel (zoom of the camera): the game handles it in the main form's OnMouseWheel, the scene viewer
+  (TOSWSceneViewer, put in the form by ParentWindow, no LCL parent) is the window under the cursor. The VCL
+  hands an unhandled wheel turn up to the form; the LCL does not, and the form itself drops a wheel message when
+  another window is under the cursor. TOSWSceneViewer.DoMouseWheel passes it up (test port/tests/TestWheel.pas).
+- Test runs: `run.py --quiet --steps '...'` drives the game on the hidden desktop through logs\diagtest.txt
+  (development builds): wait:N, shot:NAME (the game's own screenshot, PNG in the run folder; PrintWindow sees
+  no OpenGL there), script:FILE, click:X,Y (client point; the game's cursor is moved there, the click goes to
+  the drawing window), key:..., dump:scene (logs\scene.txt), trace:render (logs\render.txt: objects,
+  matrices and fades of the frames of half a second). The main menu's Editor button is at 579,522 in the
+  784x561 client area of the quiet runs.
+
+## Buildings and ships, settings, cannons, full screen (2026-12-21)
+
+- Building and ship models (.osm, OSWFileOSM): the loader set the count of the vertex, index and texture
+  coordinate lists and then added the data, so every list began with as many zeros: all triangles used vertex 0
+  and nothing was drawn (decals and attached flags were). Now only the capacity is set (TestVectorFormats).
+- Skinned meshes drawn under a tangent-space shader state without tangent lists crashed (AV reading $10 in
+  TSkinnedMeshObject, after the attack-area order of cannons, ~1700 times a second): such a mesh is drawn by the
+  plain variant (SkinnedMeshUsesTangents, TestVectorFormats). Why the tangent tag was set there is not known
+  (no reproduction in the editor).
+- Script procedure GetGameObjectDefScalePropsByHandle was not registered: the random map scripts did not compile
+  (the only declaration of the original missing in the port, checked against all script names of the data).
+- GetProjectOptionAsString / SetProjectOptionAsString had no bodies: the settings menu showed empty values and
+  applied nothing. Written from the binary (31 options, ProjectOptionIndex; TestScriptFunctions).
+- Windowed -> full screen flashing: the LCL delivers Application OnActivate/OnDeactivate late (queued at
+  WM_ACTIVATEAPP); a late deactivation minimized the full-screen window. Late events are dropped
+  (OSWWin32Viewer.ApplicationActivationIsStale, TestActivation). Not run in quiet tests (changes the display mode).
+- Open: after the cannon AV the user's error window took clicks but its edit did not repaint (child paints
+  stayed at 10); an AV per frame in a quiet run (also inside glNewList) did not reproduce it.

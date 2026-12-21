@@ -169,6 +169,42 @@ begin
     TerminateProcess(GetCurrentProcess, 3);
 end;
 
+{$IFDEF OC3DEVBUILD}
+{ development builds: what the mouse and the keyboard of the game thread do while the window is open, into the
+  session log (changes only, at most 200 lines a window), to see why a window does not take a click }
+var
+  TraceLast: string = '';
+  TraceLines: Integer = 0;
+  TracePaints: Integer = 0;            { WM_PAINT of the window }
+  TraceChildPaints: Integer = 0;       { WM_CTLCOLOR* : a button, the text or the edit field draws itself }
+
+function TraceName(W: HWND): string;
+var
+  C: array[0..63] of WideChar;
+begin
+  if W = 0 then Exit('0');
+  GetClassNameW(W, C, 64);
+  Result := Format('%x %s', [W, string(WideString(C))]);
+end;
+
+procedure TraceInput(const Event: string);
+var
+  P: TPoint;
+  S: string;
+begin
+  if TraceLines >= 200 then Exit;
+  GetCursorPos(P);
+  S := Format('capture %s, active %s, focus %s, foreground %s, under the cursor %s, paints %d, child paints %d',
+    [TraceName(GetCapture), TraceName(GetActiveWindow), TraceName(GetFocus), TraceName(GetForegroundWindow),
+    TraceName(WindowFromPoint(P)), TracePaints, TraceChildPaints]);
+  if (Event = '') and (S = TraceLast) then Exit;
+  TraceLast := S;
+  Inc(TraceLines);
+  if Event <> '' then S := Event + '; ' + S;
+  DiagSessionWrite('error window input: ' + S);
+end;
+{$ENDIF}
+
 function WndProc(Wnd: HWND; Msg: UINT; WP: WPARAM; LP: LPARAM): LRESULT; stdcall;
 var
   R: TRect;
@@ -176,7 +212,21 @@ var
   Child: HWND;
 begin
   Result := 0;
+  {$IFDEF OC3DEVBUILD}
   case Msg of
+    WM_TIMER: TraceInput('');
+    WM_MOUSEACTIVATE: TraceInput('mouse activate');
+    WM_PARENTNOTIFY: if LoWord(WP) = WM_LBUTTONDOWN then TraceInput('button down on a child');
+    WM_ACTIVATE: TraceInput(Format('activate %d', [LoWord(WP)]));
+    WM_COMMAND: TraceInput(Format('command %d', [LoWord(WP)]));
+    WM_PAINT: Inc(TracePaints);
+    WM_CTLCOLORBTN, WM_CTLCOLORSTATIC, WM_CTLCOLOREDIT: Inc(TraceChildPaints);
+  end;
+  {$ENDIF}
+  case Msg of
+    {$IFDEF OC3DEVBUILD}
+    WM_TIMER: ;
+    {$ENDIF}
     WM_COMMAND:
       case LoWord(WP) of
         idCopy:
@@ -400,6 +450,14 @@ begin
   begin
     { the game goes on: shown without the focus, run by the game's own message loop }
     ShowWindow(Wnd, SW_SHOWNOACTIVATE);
+    {$IFDEF OC3DEVBUILD}
+    TraceLines := 0;
+    TraceLast := '';
+    TracePaints := 0;
+    TraceChildPaints := 0;
+    TraceInput('shown');
+    SetTimer(Wnd, 1, 250, nil);
+    {$ENDIF}
     Exit(daContinue);
   end;
 

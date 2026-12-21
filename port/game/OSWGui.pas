@@ -2215,6 +2215,10 @@ end;
 procedure TOSWImageGuiControl.Sub_00890850(const progressTime: TProgressTimes);
 begin
   inherited Sub_00890850(progressTime);
+  if (OC3RenderTrace <> nil) and FFadeStarted and (OC3RenderTrace.Count < 20000) then
+    OC3RenderTrace.Add(Format('fade %p phase=%d alpha=%.3f time=%.3f freeze=%.3f dt=%.4f options=%d visible=%d',
+      [Pointer(Self), Ord(FFadePhase), FFadeAlpha, FFadeTime, FFadeFreezeTime, progressTime.deltaTime,
+       Byte(FFadeOptions), Ord(FVisible)]));
   if FFadeStarted then
   begin
     case FFadePhase of

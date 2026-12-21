@@ -973,6 +973,11 @@ var
   vGLBaseSceneObjectNameChangeEvent: TNotifyEvent;
   vGLBehaviourNameChangeEvent: TNotifyEvent;                                    { 0x902E9C }
 
+var
+  { PORT: a trace of the rendered frames for development builds (WinMain, logs\diagtest.txt "trace:render"):
+    when not nil, the scene objects visited by the render and the matrices of each frame are added here }
+  OC3RenderTrace: TStrings = nil;
+
 implementation
 
 { ------------------------------------------------------------------ bounding boxes (0x4C4D90..0x4C5390) }
@@ -2662,6 +2667,9 @@ var
   ShouldRenderSelf, ShouldRenderChildren: Boolean;
   ABox: TAABB;
 begin
+  if (OC3RenderTrace <> nil) and (OC3RenderTrace.Count < 20000) then
+    OC3RenderTrace.Add(Format('render %s visible=%d children=%d culling=%d', [ClassName, Ord(FVisible),
+      Ord(FChildren <> nil), Ord(rci.visibilityCulling)]));
   if rci.visibilityCulling in [vcObjectBased, vcHierarchical] then
   begin
     if rci.visibilityCulling = vcObjectBased then
@@ -5971,6 +5979,26 @@ begin
 end;
 
 { 0x4D2140 DoBaseRender }
+procedure OC3TraceMatrices(const What: string);
+var
+  M: TMatrix;
+  I: Integer;
+  T: string;
+begin
+  if (OC3RenderTrace = nil) or (OC3RenderTrace.Count >= 20000) then Exit;
+  OC3RenderTrace.Add(What);
+  glGetFloatv(GL_PROJECTION_MATRIX, @M);
+  T := 'projection';
+  for I := 0 to 3 do
+    T := T + Format(' [%.3f %.3f %.3f %.3f]', [M[I][0], M[I][1], M[I][2], M[I][3]]);
+  OC3RenderTrace.Add(T);
+  glGetFloatv(GL_MODELVIEW_MATRIX, @M);
+  T := 'modelview';
+  for I := 0 to 3 do
+    T := T + Format(' [%.3f %.3f %.3f %.3f]', [M[I][0], M[I][1], M[I][2], M[I][3]]);
+  OC3RenderTrace.Add(T);
+end;
+
 procedure TOSWSceneBuffer.Sub_004D2140(const AViewPort: TRectangle; Resolution: Integer; ADrawState: TDrawState;
   BaseObject: TOSWBaseSceneObject);
 var
@@ -5978,6 +6006,9 @@ var
   MaxLights: Integer;
 begin
   Sub_004D200C(AViewPort, Resolution, nil);
+  if OC3RenderTrace <> nil then
+    OC3TraceMatrices(Format('frame viewport %d %d %d %d camera %s', [AViewPort.Left, AViewPort.Top, AViewPort.Width,
+      AViewPort.Height, BoolToStr(FCamera <> nil, FCamera.ClassName, 'nil')]));
   Sub_004BEA50;                                   { xglMapTexCoordToNull }
   Sub_004BEB0C;                                   { xglMapTexCoordToMain }
   if Assigned(FViewerBeforeRender) then

@@ -52,6 +52,12 @@ procedure Sub_0057A958;                                                  { Resto
 procedure Sub_0057A96C(Show: Boolean);                                   { ShowCursor }
 procedure Sub_0057A978(X, Y: Integer);                                   { SetCursorPos }
 procedure Sub_0057A980(var P: TPoint);                                   { GetCursorPos }
+
+var
+  { PORT: a cursor position for automated test runs (WinMain, logs\diagtest.txt "click:x,y" in development
+    builds), so that the game's interface can be driven without moving the user's mouse }
+  OC3TestCursor: Boolean = False;
+  OC3TestCursorPos: TPoint;
 function Sub_0057A988: Integer;                                          { screen width }
 function Sub_0057A998: Integer;                                          { screen height }
 
@@ -202,7 +208,10 @@ end;
 
 procedure Sub_0057A980(var P: TPoint);
 begin
-  Windows.GetCursorPos(P);
+  if OC3TestCursor then                          { PORT: test runs }
+    P := OC3TestCursorPos
+  else
+    Windows.GetCursorPos(P);
 end;
 
 function Sub_0057A988: Integer;

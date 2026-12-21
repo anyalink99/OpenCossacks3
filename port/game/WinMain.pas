@@ -94,7 +94,7 @@ implementation
 uses OC3Random, Graphics, OSWApplicationFileIO, OSWCrossPlatform, OSWGeometry, OSWSerializer, OSWUtils,
   OSWScene, OSWTexture, OSWVectorTypes, OSWFullScreenViewer, OSWWin32Viewer, OSWCadencer, XProject, XViewer, XTypes, XResource,
   XLocaleTable, XWideTable, XHardwareInfo, XDMScript, XLan, XRecordManager, GameUnit296, DPIAwareness, frmConfig,
-  frmHelloScreen, debug, XDScriptMisc, GameUnit352, OSWMod, OC3Diag, DSProgram;
+  frmHelloScreen, debug, XDScriptMisc, GameUnit352, OSWMod, OC3Diag, DSProgram, OSWScreen, XDScriptGui;
 
 { PORT: the active mods, for the error reports of OC3Diag }
 function DiagMods: string;
@@ -161,7 +161,12 @@ end;
     9 fatal        fault in a thread nobody handles: the game ends
   -diagtest:raise makes a plain Pascal exception (EConvertError).
   The same builds look for logs\diagtest.txt twice a second: a file with a kind (or a digit of the list) makes
-  that error and is removed; for automated runs that should not take the focus to press keys. }
+  that error and is removed; for automated runs that should not take the focus to press keys. The file may also
+  drive the interface: "click:x,y" (client coordinates of the game window: the game's cursor is put there, then
+  the button is pressed on the next poll), "move:x,y", "wheel:n" (n notches, negative: towards the user), "mouse:off" (the real cursor again), "key:esc",
+  "key:enter", "key:<virtual key code>", "script:<file>" (a script file run as -startscript runs one),
+  "shot:<file.bmp>" (a screenshot made by the game itself), "dump:scene" (the scene tree into logs\scene.txt), "dump:gui" (capture, focus, cursor clip into the session log),
+  "trace:render" (the objects and matrices of the frames of half a second into logs\render.txt). }
 const
   cDiagTestKinds: array['1'..'9'] of string =
     ('av', 'handled', 'script', 'scriptfault', 'divzero', 'index', 'oom', 'stack', 'fatal');
@@ -259,12 +264,222 @@ begin
     BeginThread(@DiagSelfTestThread, nil);
 end;
 
+var
+  DiagTraceStarted: Boolean = False;
+  DiagPendingClick: Boolean = False;
+  DiagClickPoint: TPoint;          { client point of DiagClickWindow }
+  DiagClickWindow: HWND;
+
+{ the window the game draws in and takes the mouse from: the form of the full screen viewer (the main form is
+  hidden while the game runs) }
+function DiagGameWindow: HWND;
+var
+  F: TComponent;
+  P: TXProject;
+begin
+  Result := 0;
+  if Application.MainForm is TMainForm then
+  begin
+    F := TMainForm(Application.MainForm).FProject;
+    if F <> nil then
+    begin
+      P := TXProject(F);
+      if (P.Viewer <> nil) and (P.Viewer.FullScreenViewer <> nil) and (P.Viewer.FullScreenViewer.Form <> nil) then
+        Result := P.Viewer.FullScreenViewer.Form.Handle;
+    end;
+  end;
+  if (Result = 0) and (Application.MainForm <> nil) then
+    Result := Application.MainForm.Handle;
+end;
+
+function DiagWindowName(W: HWND): string;
+var
+  C, T: array[0..63] of AnsiChar;
+  Ctl: TWinControl;
+begin
+  if W = 0 then Exit('0');
+  GetClassNameA(W, C, 64);
+  GetWindowTextA(W, T, 64);
+  Result := Format('%x %s "%s"', [W, StrPas(C), StrPas(T)]);
+  Ctl := FindControl(W);
+  if Ctl <> nil then
+    Result := Result + ' ' + Ctl.ClassName + ' ' + Ctl.Name;
+end;
+
+function DiagChildWindow(W: HWND; L: LPARAM): BOOL; stdcall;
+begin
+  OC3Diag.DiagSessionWrite('gui: child ' + DiagWindowName(W) + ' of ' + DiagWindowName(GetParent(W)));
+  Result := True;
+end;
+
+{ "dump:gui": who has the mouse and the keyboard of the game thread, into the session log }
+procedure DiagDumpGui;
+var
+  R: TRect;
+  P: TPoint;
+begin
+  GetClipCursor(R);
+  GetCursorPos(P);
+  OC3Diag.DiagSessionWrite(Format('gui: capture %s; active %s; focus %s; foreground %s; clip %d,%d-%d,%d; ' +
+    'cursor %d,%d; under cursor %s', [DiagWindowName(GetCapture), DiagWindowName(GetActiveWindow),
+    DiagWindowName(GetFocus), DiagWindowName(GetForegroundWindow), R.Left, R.Top, R.Right, R.Bottom, P.X, P.Y,
+    DiagWindowName(WindowFromPoint(P))]));
+  OC3Diag.DiagSessionWrite('gui: game window ' + DiagWindowName(DiagGameWindow));
+  EnumChildWindows(DiagGameWindow, @DiagChildWindow, 0);
+end;
+
+{ "dump:scene": the scene tree into logs\scene.txt: class, name, visibility, children and the absolute position of
+  every object (to the depth of 8, at most 3000 lines) }
+procedure DiagDumpScene;
+var
+  L: TStringList;
+
+  procedure Walk(O: TOSWBaseSceneObject; Depth: Integer);
+  var
+    I: Integer;
+    P: TVector;
+  begin
+    if (O = nil) or (L.Count >= 3000) then Exit;
+    P := O.Sub_004CA428;
+    L.Add(Format('%s%s "%s" visible=%s children=%d abs=(%.2f %.2f %.2f)',
+      [StringOfChar(' ', Depth * 2), O.ClassName, O.Name, BoolToStr(O.Visible, '1', '0'), O.Count, P[0], P[1],
+       P[2]]));
+    if Depth < 8 then
+      for I := 0 to O.Count - 1 do
+        Walk(O.Children[I], Depth + 1);
+  end;
+
+var
+  F: TComponent;
+begin
+  L := TStringList.Create;
+  try
+    if Application.MainForm is TMainForm then
+    begin
+      F := TMainForm(Application.MainForm).FProject;
+      if (F <> nil) and (TXProject(F).Scene <> nil) then
+      begin
+        L.Add('objects:');
+        Walk(TXProject(F).Scene.FObjects, 1);
+        L.Add('cameras:');
+        Walk(TXProject(F).Scene.FCameras, 1);
+      end;
+    end;
+    L.SaveToFile(OC3Diag.DiagLogDir + 'scene.txt');
+  finally
+    L.Free;
+  end;
+end;
+
+{ the interface commands of logs\diagtest.txt; False: not one of them }
+function DiagTestInput(const S: string): Boolean;
+var
+  H: HWND;
+  P: TPoint;
+  T: string;
+  VK, I: Integer;
+begin
+  Result := True;
+  H := DiagGameWindow;
+  if (Pos('click:', S) = 1) or (Pos('move:', S) = 1) then
+  begin
+    T := Copy(S, Pos(':', S) + 1, MaxInt);
+    I := Pos(',', T);
+    P.X := StrToIntDef(Trim(Copy(T, 1, I - 1)), 0);
+    P.Y := StrToIntDef(Trim(Copy(T, I + 1, MaxInt)), 0);
+    Windows.ClientToScreen(H, P);
+    OSWScreen.OC3TestCursorPos := P;
+    OSWScreen.OC3TestCursor := True;
+    { the mouse goes to the innermost visible window at the point (the drawing control over the form) }
+    DiagClickWindow := H;
+    repeat
+      DiagClickPoint := P;
+      Windows.ScreenToClient(DiagClickWindow, DiagClickPoint);
+      VK := ChildWindowFromPointEx(DiagClickWindow, DiagClickPoint, CWP_SKIPINVISIBLE or CWP_SKIPTRANSPARENT);
+      if (VK = 0) or (HWND(VK) = DiagClickWindow) then Break;
+      DiagClickWindow := HWND(VK);
+    until False;
+    PostMessage(DiagClickWindow, WM_MOUSEMOVE, 0, MakeLParam(DiagClickPoint.X, DiagClickPoint.Y));
+    DiagPendingClick := Pos('click:', S) = 1;      { pressed on the next poll: the interface sees the cursor first }
+    OC3Diag.DiagSessionWrite('test input: ' + S);
+  end
+  else if Pos('script:', S) = 1 then
+  begin
+    { a script file run in the global script context, as -startscript does: e.g.
+      _gui_SendTagToState('EventMainMenu', 107); opens the editor from the main menu }
+    T := Trim(Copy(S, 8, MaxInt));
+    OC3Diag.DiagSessionWrite('test input: ' + S + ' -> ' +
+      BoolToStr(XDMScript.Sub_00705944.Sub_0070ACA0(T), 'run', 'not found'));
+  end
+  else if Pos('shot:', S) = 1 then
+  begin
+    { the game's own picture of its window (the scene and the interface, read back from OpenGL): test runs
+      on a hidden desktop, where no screen copy of the window exists }
+    T := Trim(Copy(S, 6, MaxInt));
+    XDScriptGui.CreateSnapShotExt(True, T, 0, 0);
+    OC3Diag.DiagSessionWrite('test input: ' + S);
+  end
+  else if S = 'trace:render' then
+  begin
+    { the frames rendered until the next poll (half a second) go to logs\render.txt }
+    if OSWScene.OC3RenderTrace = nil then
+      OSWScene.OC3RenderTrace := TStringList.Create;
+    DiagTraceStarted := True;
+    OC3Diag.DiagSessionWrite('test input: ' + S);
+  end
+  else if S = 'dump:scene' then
+  begin
+    DiagDumpScene;
+    OC3Diag.DiagSessionWrite('test input: ' + S);
+  end
+  else if S = 'dump:gui' then
+    DiagDumpGui
+  else if S = 'mouse:off' then
+    OSWScreen.OC3TestCursor := False
+  else if Pos('wheel:', S) = 1 then
+  begin
+    { the wheel goes to the window with the focus, as Windows sends it; the position is that of the test cursor }
+    I := StrToIntDef(Trim(Copy(S, 7, MaxInt)), 1);
+    PostMessage(H, WM_MOUSEWHEEL, WPARAM(LongWord(SmallInt(I * WHEEL_DELTA)) shl 16),
+      MakeLParam(Word(OSWScreen.OC3TestCursorPos.X), Word(OSWScreen.OC3TestCursorPos.Y)));
+    OC3Diag.DiagSessionWrite('test input: ' + S);
+  end
+  else if Pos('key:', S) = 1 then
+  begin
+    T := Copy(S, 5, MaxInt);
+    if T = 'esc' then VK := VK_ESCAPE
+    else if T = 'enter' then VK := VK_RETURN
+    else if T = 'space' then VK := VK_SPACE
+    else VK := StrToIntDef(T, 0);
+    if VK <> 0 then
+    begin
+      PostMessage(H, WM_KEYDOWN, VK, 1);
+      PostMessage(H, WM_KEYUP, VK, LPARAM($C0000001));
+    end;
+    OC3Diag.DiagSessionWrite('test input: ' + S);
+  end
+  else
+    Result := False;
+end;
+
 { logs\diagtest.txt: a kind or a digit; the error is made here, in the game's message loop }
 procedure TDiagSelfTest.Poll(Sender: TObject);
 var
   F, S: string;
   L: TStringList;
 begin
+  if (OSWScene.OC3RenderTrace <> nil) and not DiagTraceStarted then
+  begin
+    OSWScene.OC3RenderTrace.SaveToFile(OC3Diag.DiagLogDir + 'render.txt');
+    FreeAndNil(OSWScene.OC3RenderTrace);
+  end;
+  DiagTraceStarted := False;
+  if DiagPendingClick then
+  begin
+    DiagPendingClick := False;
+    PostMessage(DiagClickWindow, WM_LBUTTONDOWN, MK_LBUTTON, MakeLParam(DiagClickPoint.X, DiagClickPoint.Y));
+    PostMessage(DiagClickWindow, WM_LBUTTONUP, 0, MakeLParam(DiagClickPoint.X, DiagClickPoint.Y));
+  end;
   F := OC3Diag.DiagLogDir + 'diagtest.txt';
   if not FileExists(F) then Exit;
   L := TStringList.Create;
@@ -282,6 +497,7 @@ begin
   if (Length(S) = 1) and (S[1] in ['1'..'9']) then
     S := cDiagTestKinds[S[1]];
   if S = '' then Exit;
+  if DiagTestInput(S) then Exit;
   Kind := S;
   try
     Run(nil);                                    { stops the timer: the error leaves this routine }
