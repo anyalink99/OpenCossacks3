@@ -1395,8 +1395,9 @@ begin
   glGetFloatv(GL_CURRENT_COLOR, @OldColor);
   if stLighting in rci.GLStates.States then
   begin
-    rci.GLStates.Sub_0088F650(GL_FRONT_AND_BACK, Color);
-    rci.GLStates.Sub_0088F5C0(GL_FRONT_AND_BACK, Color);
+    { 0x7EEC6C: the front face only (the state cache indexes its colours by Face - GL_FRONT) }
+    rci.GLStates.Sub_0088F650(GL_FRONT, Color);
+    rci.GLStates.Sub_0088F5C0(GL_FRONT, Color);
   end
   else
     glColor4fv(@Color);

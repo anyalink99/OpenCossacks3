@@ -266,6 +266,9 @@ function Sub_0082E10C(const C: TCell): ShortInt;
 function Sub_0082E14C(const C: TCell): Boolean;
 function Sub_0082E170(const C: TCell; Offset: ShortInt): Byte;
 function Sub_0082E1AC(const C: TCell; Value: Byte): Integer;
+{ PORT: the byte of the height texture that 0x82F5CC writes for the texel (I, J), or -1 when it lies past the end of
+  the TW * TH buffer (see there) }
+function PortHeightTexel(I, J, TW, TH: Integer): Integer;
 
 implementation
 
@@ -1297,11 +1300,21 @@ begin
   Sub_0082F490;
 end;
 
+{ PORT: 0x82F5CC steps the rows of the texture by its height, not by its width: on a texture higher than wide the
+  last rows lie past the end of the TW * TH bytes (the original writes there; that went unnoticed in its heap, in the
+  port it overwrites other memory). The port writes only the bytes inside the buffer, at the original's places. }
+function PortHeightTexel(I, J, TW, TH: Integer): Integer;
+begin
+  Result := (TH - 1 - J) * TH + I;
+  if (Result < 0) or (Result >= TW * TH) then
+    Result := -1;
+end;
+
 procedure TXTerrainData.Sub_0082F5CC;
 var
   Limit: GLint;
   SX, SY, Lo, Hi, V: Single;
-  I, J: Integer;
+  I, J, K: Integer;
   Existed: Boolean;
 begin
   if not FTextureChanged then
@@ -1350,8 +1363,9 @@ begin
     for J := 0 to FTextureHeight - 1 do
     begin
       V := FHeights[RoundS(I / SX)][RoundS(J / SY)] - Lo;
-      PByteArray8(FTextureData)^[(FTextureHeight - 1 - J) * FTextureHeight + I] :=
-        Byte(RoundS(V / (Hi - Lo) * 255));
+      K := PortHeightTexel(I, J, FTextureWidth, FTextureHeight);
+      if K >= 0 then
+        PByteArray8(FTextureData)^[K] := Byte(RoundS(V / (Hi - Lo) * 255));
     end;
   if FTextureHandle.Handle = 0 then
   begin
