@@ -444,6 +444,9 @@ procedure Sub_007D04EC(A0: TXGameObject; A1: Boolean);
 procedure Sub_007D050C(A0: TXGameObject; A1: Byte);
 procedure Sub_007D0534(A0: TXGameObject; A1: Single);
 procedure Sub_007D0560(A0: TXGameObject; A1: Boolean);
+{ PORT: the frame box centre of Sub_007CEF80 (0x7CEFC2..0x7CF0D0), separate so that it can be tested }
+function Sub_007CEF80BoxCentre(const AMin, AMax: TAffineVector; const AAbsolute: TMatrix;
+  const APosition: TVector): TAffineVector;
 
 var
   G_008FA5D4: TXGameObject = nil;          { the null game object (owner of the null track point) }
@@ -5265,10 +5268,27 @@ begin
   TagObject := nil;
 end;
 
+function Sub_007CEF80BoxCentre(const AMin, AMax: TAffineVector; const AAbsolute: TMatrix;
+  const APosition: TVector): TAffineVector;
+var
+  M44: TMatrix;
+  BMin, BMax: TAffineVector;
+begin
+  Result := NullVector;
+  M44 := AAbsolute;
+  M44[3] := OSWGeometry.NullHmgPoint;  { 0x7CEFF8: the translation row is replaced before the corners are transformed }
+  BMin := Sub_004A4910(AMin, M44);
+  BMax := Sub_004A4910(AMax, M44);
+  Sub_004A23F8(Result, BMin);
+  Sub_004A23F8(Result, BMax);
+  Sub_004A35D4(Result, 0.5);
+  Sub_004A2414(Result, APosition);
+end;
+
 procedure TXGameObject.Sub_007CEF80(AFrame: Integer; AUseFrame: Boolean);
 var
   Best, H: Single;
-  Mat, M44, M84, M118: TMatrix;
+  Mat, M84, M118: TMatrix;
   AMin, AMax, C, T0, T1, T2, E1, E2, N: TAffineVector;
   V, R1, R2, Wc4, Wd4, W158, W168: TVector;
   R3: TXLODPickInfo;
@@ -5276,14 +5296,7 @@ begin
   if AUseFrame then
   begin
     FActor.FMasterObject.Sub_005658F4(FActor.FLOD).Sub_005624F4(AFrame, AMin, AMax);
-    C := NullVector;
-    M44 := Sub_004CA154^;
-    AMin := Sub_004A4910(AMin, M44);
-    AMax := Sub_004A4910(AMax, M44);
-    Sub_004A23F8(C, AMin);
-    Sub_004A23F8(C, AMax);
-    Sub_004A35D4(C, 0.5);
-    Sub_004A2414(C, Sub_004CA480^);
+    C := Sub_007CEF80BoxCentre(AMin, AMax, Sub_004CA154^, Sub_004CA480^);
   end
   else
     Sub_004A21A0(C, Sub_004CA480^);

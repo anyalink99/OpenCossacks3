@@ -642,6 +642,10 @@ function DecodeGroupHandle(Handle: Integer; Players: TObject): TXGroup;
 function Sub_007B03FC(Handle: Integer; Players: TObject): TXGroup; inline;
 function SignedUnit(V: Single): Single;
 function Sub_007B5CB0(V: Single): Single; inline;
+{ PORT: the row centre of FirstRowCenter (0x7B40C4, AFront = True) and LastRowCenter (0x7B4218, AFront = False),
+  separate so that it can be tested }
+function XGroupRowCentre(const APosition, ADirection: TAffineVector; W, AMinX, AMinY: Single;
+  AFront: Boolean): TAffineVector;
 
 implementation
 
@@ -2109,32 +2113,46 @@ begin
 end;
 
 
-procedure TXGroup.FirstRowCenter(out R: TAffineVector);
-var W: Single; Dir, L, Rt, S, P1, P2: TAffineVector;
+{ 0x7B40C4 / 0x7B4218: the side offsets of both row ends are scaled by a local that is set to 0 at the start
+  ([esp] = 0 at 0x7B40D8 / 0x7B422C, read as [esp+4] after the push at 0x7B416D / 0x7B42C1), not by W, so both ends
+  are the row centre itself }
+function XGroupRowCentre(const APosition, ADirection: TAffineVector; W, AMinX, AMinY: Single;
+  AFront: Boolean): TAffineVector;
+var Side: Single; Dir, L, Rt, S, P1, P2: TAffineVector;
 begin
-  W := (FGameObjectsGrid.MaxY + FGameObjectsGrid.MinY) / 2;
-  Dir := VNormalize(FDirection);
+  Side := 0;
+  Dir := VNormalize(ADirection);
   L := VNormalize(RotateY3(Dir, Pi / 2));
   Rt := VNormalize(RotateY3(Dir, -Pi / 2));
-  S := VAdd(FPosition, VScale(Dir, W * FMinY));
-  P1 := VAdd(S, VScale(L, W * FMinX));
-  S := VAdd(FPosition, VScale(Dir, W * FMinY));
-  P2 := VAdd(S, VScale(Rt, W * FMinX));
-  R := Lerp3(P1, P2, 0.5);
+  if AFront then
+  begin
+    S := VAdd(APosition, VScale(Dir, W * AMinY));
+    P1 := VAdd(S, VScale(L, Side * AMinX));
+    S := VAdd(APosition, VScale(Dir, W * AMinY));
+    P2 := VAdd(S, VScale(Rt, Side * AMinX));
+  end
+  else
+  begin
+    S := VSub(APosition, VScale(Dir, W * AMinY));
+    P1 := VAdd(S, VScale(Rt, Side * AMinX));
+    S := VSub(APosition, VScale(Dir, W * AMinY));
+    P2 := VAdd(S, VScale(L, Side * AMinX));
+  end;
+  Result := Lerp3(P1, P2, 0.5);
+end;
+
+procedure TXGroup.FirstRowCenter(out R: TAffineVector);
+var W: Single;
+begin
+  W := (FGameObjectsGrid.MaxY + FGameObjectsGrid.MinY) / 2;
+  R := XGroupRowCentre(FPosition, FDirection, W, FMinX, FMinY, True);
 end;
 
 procedure TXGroup.LastRowCenter(out R: TAffineVector);
-var W: Single; Dir, L, Rt, S, P1, P2: TAffineVector;
+var W: Single;
 begin
   W := (FGameObjectsGrid.MaxY + FGameObjectsGrid.MinY) / 2;
-  Dir := VNormalize(FDirection);
-  L := VNormalize(RotateY3(Dir, Pi / 2));
-  Rt := VNormalize(RotateY3(Dir, -Pi / 2));
-  S := VSub(FPosition, VScale(Dir, W * FMinY));
-  P1 := VAdd(S, VScale(Rt, W * FMinX));
-  S := VSub(FPosition, VScale(Dir, W * FMinY));
-  P2 := VAdd(S, VScale(L, W * FMinX));
-  R := Lerp3(P1, P2, 0.5);
+  R := XGroupRowCentre(FPosition, FDirection, W, FMinX, FMinY, False);
 end;
 
 procedure TXGroup.RightSidePoint(out R: TAffineVector);

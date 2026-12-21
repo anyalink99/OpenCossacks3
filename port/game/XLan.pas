@@ -2312,7 +2312,7 @@ begin
     if not X.Sub_005B4368(AData) then
     begin
       XRecordPackage.Sub_005B3D2C(X);
-      X := nil;
+      X := nil;  { PORT: the native code keeps X and releases it again in the finally (0x5BA99A): a double free once the pool is full }
       debug.Sub_008CE250(False, 'UDP Internal error');
       Exit;
     end;
