@@ -16,15 +16,22 @@ type
     procedure TestControlOfTheClassKeepsItsDC;
     procedure TestOtherControlsKeepTheLCLClass;
     procedure TestSceneViewerUsesTheClass;
+    procedure TestRegistrationBeforeTheAncestorsKeepsTheHeap;
   end;
 
 implementation
 
 uses
-  WSLCLClasses, OSWWin32Viewer;
+  WSLCLClasses, Win32WSControls, OSWWin32Viewer;
 
 type
   TOwnDCControl = class(TWinControl);
+  TViewerRegistration = class(TOSWSceneViewer);   { WSRegisterClass is protected }
+  TOwnDCMiddle = class(TWinControl);
+  TOwnDCLeaf = class(TOwnDCMiddle);
+  TSentinel = class(TObject)
+    A, B, C, D, E, F, G, H: Pointer;
+  end;
 
 { the LCL registers its window class 'Window' in Application.Initialize }
 procedure NeedWidgetset;
@@ -97,10 +104,39 @@ begin
   end;
 end;
 
+{ the viewer registers its widgetset class when the LCL registers the viewer's class (first instance), not in a
+  unit's initialization before the LCL's own classes: the LCL then wrote into a block it had freed }
 procedure TTestOwnDC.TestSceneViewerUsesTheClass;
 begin
   NeedWidgetset;
+  TViewerRegistration.WSRegisterClass;
   AssertTrue('widgetset class of the viewer', FindWSComponentClass(TOSWSceneViewer) <> FindWSComponentClass(TWinControl));
+  AssertTrue('a win32 control class', IsWSComponentInheritsFrom(TOSWSceneViewer, TWin32WSWinControl));
+end;
+
+procedure TTestOwnDC.TestRegistrationBeforeTheAncestorsKeepsTheHeap;
+var
+  Sentinels: array[0..63] of TSentinel;
+  I: Integer;
+  F: TForm;
+begin
+  NeedWidgetset;
+  PortUseOwnDCWindowClass(TOwnDCLeaf);           { before the LCL knows TOwnDCMiddle }
+  for I := 0 to High(Sentinels) do
+    Sentinels[I] := TSentinel.Create;
+  F := TForm.CreateNew(nil);
+  try
+    F.HandleNeeded;
+    NewChild(F, TOwnDCMiddle);                   { now the LCL registers the ancestor }
+    AssertEquals('window class of the leaf', 'OSWSceneViewer', ClassNameOf(NewChild(F, TOwnDCLeaf).Handle));
+  finally
+    F.Free;
+  end;
+  for I := 0 to High(Sentinels) do
+  begin
+    AssertTrue('the method table of a later object', PPointer(Sentinels[I])^ = Pointer(TSentinel));
+    Sentinels[I].Free;
+  end;
 end;
 
 initialization

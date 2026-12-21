@@ -28,6 +28,8 @@ type
     procedure Notification(AComponent: TComponent; Operation: TOperation); override; { 0x579EB0 }
     procedure CreateParams(var Params: TCreateParams); override;                     { 0x579FC8 }
     procedure CreateWnd; override;                                                   { 0x579FE8 }
+    { PORT: registers the own window class (PortUseOwnDCWindowClass) when the LCL registers the class itself }
+    class procedure WSRegisterClass; override;
     procedure DestroyWnd; override;                                                  { 0x57A040 }
     procedure Loaded; override;                                                      { 0x57A278 }
     { PORT: the VCL hands a wheel turn nobody handled to the parent, up to the form (CM_MOUSEWHEEL), where the
@@ -121,7 +123,10 @@ function ApplicationActivationIsStale(Activate: Boolean; Foreground: HWND): Bool
   whole life for the OpenGL context, where the original (VCL: a window class of its own) has a private DC. After many
   new models in the editor wglMakeCurrent then failed for good. Windows looks at CS_OWNDC when GetDC is called, so the
   style must stay on the class: PortUseOwnDCWindowClass gives the controls of a class (and of its descendants) a
-  window class of their own, 'OSWSceneViewer', a copy of the LCL's 'Window' with CS_OWNDC. }
+  window class of their own, 'OSWSceneViewer', a copy of the LCL's 'Window' with CS_OWNDC.
+  It registers the ancestors of the class first: a class registered before them (as a unit's initialization did)
+  gets its node rebuilt when they come, and the LCL then wrote into a block it had freed (the method table of the
+  null game object's properties: the game and the unit tests crashed at their exit). }
 procedure PortUseOwnDCWindowClass(AClass: TWinControlClass);
 
 implementation
@@ -160,9 +165,24 @@ begin
   Result := Params.Window;
 end;
 
+type
+  TWinControlRegistration = class(TWinControl);   { WSRegisterClass is protected }
+
 procedure PortUseOwnDCWindowClass(AClass: TWinControlClass);
 begin
+  TWinControlRegistration.WSRegisterClass;        { the LCL's own nodes first: TLCLComponent .. TWinControl }
   RegisterWSComponent(AClass, TOSWOwnDCWSControl);
+end;
+
+class procedure TOSWSceneViewer.WSRegisterClass;
+const
+  Registered: Boolean = False;
+begin
+  if Registered then
+    Exit;
+  inherited WSRegisterClass;
+  PortUseOwnDCWindowClass(TOSWSceneViewer);
+  Registered := True;
 end;
 
 type
@@ -517,8 +537,5 @@ begin
     FBuffer.Sub_004D10C8(FOwnDC, False, 1);
   end;
 end;
-
-initialization
-  PortUseOwnDCWindowClass(TOSWSceneViewer);   { PORT: CS_OWNDC as the original (see above) }
 
 end.
