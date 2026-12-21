@@ -37,7 +37,7 @@ function Sub_0050DBF0(Sine, Cosine: Single): Single;                    { AngleB
 function Sub_0050DC48(Value: TMatrix2B): Byte;                          { Matrix2BType }
 function Sub_0050DC8C(const Value: TMatrix2L): LongInt;                 { Matrix2LNorm }
 function Sub_0050DCCC(const A, B: TMatrix2L; Mask: TMatrix2B): AnsiString; { Matrices2BToStr }
-function Sub_0050DFE0(X1, Y1, X2, Y2: Single): Single;                  { Det }
+function Sub_0050DFE0(X1, Y1, X2, Y2: Single): Extended;                  { Det }
 function Sub_0050DFF8(var X, Y: Single; X1, Y1, X2, Y2, X3, Y3, X4, Y4: Single): Boolean; { LineIntersection }
 function Sub_0050E164(var X, Y: Single; X1, Y1, X2, Y2, X3, Y3, X4, Y4: Single): Boolean; { LineIntersectionOutside }
 function Sub_0050E24C(var X, Y: Single; X1, Y1, X2, Y2, X3, Y3, X4, Y4: Single): Boolean; { InfiniteLineIntersection }
@@ -112,7 +112,7 @@ const
 implementation
 
 uses
-  OSWGeometry;
+  OSWGeometry, D7Math;
 
 const
   { 0x8F5D00: tile of a two-corner mask and variant bit }
@@ -237,7 +237,7 @@ begin
   end;
 end;
 
-function Sub_0050DFE0(X1, Y1, X2, Y2: Single): Single;
+function Sub_0050DFE0(X1, Y1, X2, Y2: Single): Extended;
 var
   P, Q: Extended;
 begin
@@ -544,9 +544,15 @@ end;
 function Sub_0050EEDC(A, B, C, D: TAffineVector; X, Y: Single): Single;
 var
   L: TAffineVector;
+  S: Single;
+  E: Extended;
 begin
   L := Sub_004A2188(X, 0, Y);
-  Result := Sub_004A6D20(L, A, B) + Sub_004A6D20(L, B, C) + Sub_004A6D20(L, C, D) + Sub_004A6D20(L, D, A);
+  { the original keeps the partial sums in 80-bit temporaries (0x50EF38, 0x50EF4F); only the result is a Single }
+  S := Sub_004A6D20(L, A, B);
+  E := Sub_004A6D20(L, B, C) + S;
+  E := E + Sub_004A6D20(L, C, D);
+  Result := E + Sub_004A6D20(L, D, A);
 end;
 
 function Sub_0050EF78(A, B, C, D: TAffineVector; X, Y: Single): LongInt;
@@ -957,12 +963,12 @@ var
 begin
   V := Sub_004A2504(Point, Position);
   D := Sub_004A3528(Direction, V);
-  if Cos(Sub_004A64E4(Angle)) > D then Result := False else Result := True;
+  if D7Cos(Sub_004A64E4(Angle)) > D then Result := False else Result := True;
 end;
 
 function Sub_00510464(Angle: Single): TAffineVector;
 begin
-  Result := Sub_004A2188(Cos(Sub_004A64B8(Angle + 90)), 0, -Sin(Sub_004A64B8(Angle + 90)));
+  Result := Sub_004A2188(D7Cos(Sub_004A64B8(Angle + 90)), 0, -D7Sin(Sub_004A64B8(Angle + 90)));
 end;
 
 procedure Sub_005104C0(const A, B: TVector; var R: TVector);
@@ -1021,7 +1027,7 @@ var
   L: Single;
 begin
   L := Sub_004A64E4(Angle);
-  V := Sub_004A2188(Sin(L), 0, Cos(L));
+  V := Sub_004A2188(D7Sin(L), 0, D7Cos(L));
 end;
 
 function Sub_005106B4(R1, R2: Single): LongInt;

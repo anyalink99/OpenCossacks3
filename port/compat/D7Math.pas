@@ -8,6 +8,8 @@ unit D7Math;
     Math.Power      0x43A02C  uses @EXP and IntPower above.
     Math.Sign       0x43A2AC  Double overload, decided on the bits: NaN gives +1/-1, FPC gives 0.
     Math.SameValue  0x43A2F4  Extended overload; callers pass an Extended epsilon.
+    System.@SIN     0x40342C  FSIN; an argument out of its range (|X| >= 2^63, C2 set) gives 0, FPC reduces it.
+    System.@COS     0x403404  FCOS, the same.
   On i386 (x87, the product target) the code is the original instruction sequence. On win64 there is no x87
   path; the FPC routines are used there (compile check only, not bit-identical). }
 {$I oc3.inc}
@@ -23,6 +25,8 @@ function D7IntPower(Base: Extended; Exponent: Integer): Extended;
 function D7Power(Base, Exponent: Extended): Extended;
 function D7Sign(AValue: Double): TValueSign;
 function D7SameValue(A, B: Extended; Epsilon: Extended = 0): Boolean;
+function D7Sin(X: Extended): Extended;
+function D7Cos(X: Extended): Extended;
 
 implementation
 
@@ -94,6 +98,32 @@ asm
         fwait
 end;
 
+{ 0x40342C }
+function D7Sin(X: Extended): Extended; assembler;
+asm
+        fld     tbyte ptr [X]
+        fsin
+        fnstsw  ax
+        sahf
+        jnp     @Done
+        fstp    st(0)
+        fldz
+@Done:
+end;
+
+{ 0x403404 }
+function D7Cos(X: Extended): Extended; assembler;
+asm
+        fld     tbyte ptr [X]
+        fcos
+        fnstsw  ax
+        sahf
+        jnp     @Done
+        fstp    st(0)
+        fldz
+@Done:
+end;
+
 {$ELSE}
 
 function D7Exp(X: Extended): Extended;
@@ -109,6 +139,16 @@ end;
 function D7IntPower(Base: Extended; Exponent: Integer): Extended;
 begin
   Result := Math.IntPower(Base, Exponent);
+end;
+
+function D7Sin(X: Extended): Extended;
+begin
+  Result := System.Sin(X);
+end;
+
+function D7Cos(X: Extended): Extended;
+begin
+  Result := System.Cos(X);
 end;
 
 {$ENDIF}

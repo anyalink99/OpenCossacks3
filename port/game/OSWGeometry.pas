@@ -504,7 +504,18 @@ begin
     Result := Low(Integer);
 end;
 
-{ fistp dword in the current (round-to-nearest-even) mode. }
+{ fistp dword in the current (round-to-nearest-even) mode (0x4A6A5C). Out of range: the invalid-operation
+  exception under the game's control word, the integer indefinite $80000000 when it is masked }
+{$IFDEF CPUI386}
+{$asmmode intel}
+function X87RoundToInt(X: Extended): Integer; assembler;
+asm
+  push eax
+  fld tbyte ptr [X]
+  fistp dword ptr [esp]
+  pop eax
+end;
+{$ELSE}
 function X87RoundToInt(const X: Extended): Integer;
 begin
   if (X >= -2147483648.5) and (X < 2147483647.5) then
@@ -512,8 +523,18 @@ begin
   else
     Result := Low(Integer);
 end;
+{$ENDIF}
 
-{ frndint in the current (round-to-nearest-even) mode. }
+{ frndint in the current (round-to-nearest-even) mode: keeps the sign of a zero result (-0.3 -> -0) and NaN /
+  INF as they are, as the instruction does (Round gave +0 and raised on NaN) }
+{$IFDEF CPUI386}
+{$asmmode intel}
+function X87RndInt(X: Extended): Extended; assembler;
+asm
+  fld tbyte ptr [X]
+  frndint
+end;
+{$ELSE}
 function X87RndInt(const X: Extended): Extended;
 begin
   if Abs(X) < 4503599627370496.0 then
@@ -521,22 +542,18 @@ begin
   else
     Result := X;
 end;
+{$ENDIF}
 
-{ System Sin/Cos of the original: fsin/fcos, 0 when the argument is out of the x87 range. }
+{ System Sin/Cos of the original (@SIN 0x40342C / @COS 0x403404): fsin/fcos, 0 when the argument is out of the
+  x87 range; INF / NaN raise as the instruction does (D7Math) }
 function X87Sin(const X: Extended): Extended;
 begin
-  if Abs(X) < 9.2233720368547758E18 then
-    Result := Sin(X)
-  else
-    Result := 0;
+  Result := D7Sin(X);
 end;
 
 function X87Cos(const X: Extended): Extended;
 begin
-  if Abs(X) < 9.2233720368547758E18 then
-    Result := Cos(X)
-  else
-    Result := 0;
+  Result := D7Cos(X);
 end;
 
 { ---- 0x4A211C .. 0x4A29D0: constructors, add, subtract, combine ---- }
@@ -1883,11 +1900,16 @@ begin
 end;
 
 function Sub_004A4B7C(const M: TMatrix): Single;
+var
+  E: Extended;
 begin
-  Result := M[0][0] * Sub_004A4B34(M[1][1], M[2][1], M[3][1], M[1][2], M[2][2], M[3][2], M[1][3], M[2][3], M[3][3])
-          - M[0][1] * Sub_004A4B34(M[1][0], M[2][0], M[3][0], M[1][2], M[2][2], M[3][2], M[1][3], M[2][3], M[3][3])
-          + M[0][2] * Sub_004A4B34(M[1][0], M[2][0], M[3][0], M[1][1], M[2][1], M[3][1], M[1][3], M[2][3], M[3][3])
-          - M[0][3] * Sub_004A4B34(M[1][0], M[2][0], M[3][0], M[1][1], M[2][1], M[3][1], M[1][2], M[2][2], M[3][2]);
+  { the original keeps the partial sums in 80-bit temporaries (0x4A4BA4, 0x4A4BD2, 0x4A4C00); only the result is
+    a Single (an expression of Singles here would spill them as Singles) }
+  E := Sub_004A4B34(M[1][1], M[2][1], M[3][1], M[1][2], M[2][2], M[3][2], M[1][3], M[2][3], M[3][3]) * M[0][0];
+  E := E - Sub_004A4B34(M[1][0], M[2][0], M[3][0], M[1][2], M[2][2], M[3][2], M[1][3], M[2][3], M[3][3]) * M[0][1];
+  E := E + Sub_004A4B34(M[1][0], M[2][0], M[3][0], M[1][1], M[2][1], M[3][1], M[1][3], M[2][3], M[3][3]) * M[0][2];
+  Result := E - Sub_004A4B34(M[1][0], M[2][0], M[3][0], M[1][1], M[2][1], M[3][1], M[1][2], M[2][2], M[3][2]) *
+    M[0][3];
 end;
 
 procedure Sub_004A4C3C(var M: TMatrix);
@@ -2366,8 +2388,13 @@ begin
 end;
 
 function Sub_004A5DE8(const Q: TQuaternion): Single;
+var
+  N: Single;
+  R: Extended;
 begin
-  Result := Sqrt(Sub_004A3264(Q.ImagPart) + Sqr(Q.RealPart));
+  N := Sub_004A3264(Q.ImagPart);   { 0x4A5DF5: the norm of the imaginary part is stored as a Single }
+  R := Q.RealPart;
+  Result := Sqrt(R * R + N);
 end;
 
 procedure Sub_004A5E10(var Q: TQuaternion);
@@ -2471,6 +2498,11 @@ var
   GimbalLock: Boolean;
   Q1, Q2: TQuaternion;
 begin
+  { 0x4A61D4..0x4A61F0: the original normalises X, Y and Z and drops the results (fstp st(0)); the calls stay
+    for their x87 side effects (a NaN angle raises EInvalidOp there) }
+  Sub_004A65BC(X);
+  Sub_004A65BC(Y);
+  Sub_004A65BC(Z);
   case Ord(Order) of
     0, 5: GimbalLock := Abs(Abs(Y) - c90) <= EPSILON2;
     1, 3: GimbalLock := Abs(Abs(Z) - c90) <= EPSILON2;
@@ -2595,6 +2627,19 @@ begin
   Cosine := C;
 end;
 
+{$IFDEF CPUI386}
+{ the instruction sequence of the original (an argument out of the FSINCOS range then gives Theta * Radius in
+  Cosine and a stack fault, as there) }
+procedure Sub_004A6644(const Theta, Radius: Single; var Sine, Cosine: Single); assembler;
+asm
+  fld dword ptr [Theta]
+  fsincos
+  fmul dword ptr [Radius]
+  fstp dword ptr [edx]
+  fmul dword ptr [Radius]
+  fstp dword ptr [eax]
+end;
+{$ELSE}
 procedure Sub_004A6644(const Theta, Radius: Single; var Sine, Cosine: Single);
 var
   S, C: Extended;
@@ -2603,6 +2648,7 @@ begin
   Cosine := C * Radius;
   Sine := S * Radius;
 end;
+{$ENDIF}
 
 { PrepareSinCosCache. Original quirk kept: StartAngle is used in degrees by SinCos (not converted). }
 procedure Sub_004A665C(var S, C: array of Single; StartAngle, StopAngle: Single);
@@ -2948,11 +2994,28 @@ begin
   end;
 end;
 
+{$IFDEF CPUI386}
+{ the instruction sequence of the original: DIV BX of DX:AX, so a quotient above $FFFF faults (EIntOverflow) as
+  there, instead of being truncated }
+procedure Sub_004A6F88(const Dividend: Integer; const Divisor: Word; var DivResult, Remainder: Word); assembler;
+asm
+  push ebx
+  mov ebx, edx
+  mov edx, eax
+  shr edx, 16
+  div bx
+  mov ebx, Remainder
+  mov word ptr [ecx], ax
+  mov word ptr [ebx], dx
+  pop ebx
+end;
+{$ELSE}
 procedure Sub_004A6F88(const Dividend: Integer; const Divisor: Word; var DivResult, Remainder: Word);
 begin
   DivResult := Word(LongWord(Dividend) div Divisor);
   Remainder := Word(LongWord(Dividend) mod Divisor);
 end;
+{$ENDIF}
 
 { ---- 0x4A6FA4 .. 0x4A870C: slerp, euler extraction, ray casts, frustum and clipping, packing ---- }
 
@@ -3507,7 +3570,7 @@ begin
     Inv[1] := cOneSingle / V[1];
     Inv[2] := cOneSingle / V[2];
     S := Sub_004A3DE8(Inv);
-    Result := Sub_004A405C(M, S);
+    Result := Sub_004A405C(S, M);   { 0x4A8605: the scale matrix first (EAX = S, EDX = M) }
   end
   else
     Result := M;
