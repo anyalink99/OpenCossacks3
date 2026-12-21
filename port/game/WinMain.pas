@@ -437,6 +437,13 @@ begin
     DiagDumpGui
   else if S = 'mouse:off' then
     OSWScreen.OC3TestCursor := False
+  else if S = 'quit' then
+  begin
+    { the game closes as by the close box of its window (a heap report of a -gh build is written at the exit) }
+    OC3Diag.DiagSessionWrite('test input: ' + S);
+    if Application.MainForm <> nil then
+      PostMessage(Application.MainForm.Handle, WM_CLOSE, 0, 0);
+  end
   else if Pos('wheel:', S) = 1 then
   begin
     { the wheel goes to the window with the focus, as Windows sends it; the position is that of the test cursor }
@@ -804,6 +811,7 @@ var
   SaveToGameRoot: Boolean;
   BuildVersion, SockDataFile, HttpDataFile, VerHost, UpdHost, Sock, KeyHost: string;
   OutHost, MaxHost: Integer;
+  ReserveMB: Integer;
   DisableHost: Boolean;
   Table: TXLocaleTable;
   List: TXLocaleTableList;
@@ -848,6 +856,13 @@ begin
   if Doc.Sub_008990CC(OSWCrossPlatform.Sub_0089208C) and (Doc.Sub_0089909C > 0) then
   begin
     OSWScene.OC3GLArrayCheck := Doc.Sub_008990A4(0).Sub_008967B4('Diagnostics.GLArrayCheck', False);
+    ReserveMB := Doc.Sub_008990A4(0).Sub_00896A8C('Diagnostics.ReserveLowMB', 0);
+    while ReserveMB > 0 do                       { EXPERIMENT: takes address space below 2 GB }
+    begin
+      if Windows.VirtualAlloc(nil, 16 shl 20, MEM_RESERVE, PAGE_NOACCESS) = nil then
+        Break;
+      Dec(ReserveMB, 16);
+    end;
   end;
   Doc.Free;
   if OSWUtils.Sub_0089B514 then

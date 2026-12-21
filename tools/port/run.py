@@ -277,13 +277,17 @@ def set_key(text, key, value):
     return re.sub(r'(?m)^(\s*' + re.escape(key) + r'\s*=\s*).*$', lambda m: m.group(1) + value, text, count=1)
 
 
-def prepare_quiet(game, gl_check=False):
+def prepare_quiet(game, gl_check=False, reserve_low=0):
     """A test copy that keeps out of the user's way: CossacksTest.exe reads CossacksTest.ini, whose save folder
     is Documents/oc3test: a window of 800x600 in the corner, no sound, the lowest graphics. The user's
     cossacks.ini and profile are not touched; the test profile is made once from the user's one."""
     ini = (game / 'cossacks.ini').read_text(encoding='latin-1')
     ini = re.sub(r'(?m)^(\s*GameSaveDirectoryPath\s*=).*$', r'\1' + QUIET_PROFILE, ini, count=1)
     ini = re.sub(r'(?m)^\s*Diagnostics\.GLArrayCheck\s*=.*\n?', '', ini)
+    ini = re.sub(r'(?m)^\s*Diagnostics\.ReserveLowMB\s*=.*\n?', '', ini)
+    if reserve_low:                                   # --reserve-low MB: address space below 2 GB taken at the start
+        ini = re.sub(r'(?m)^(\s*)(GameSaveDirectoryPath\s*=.*)$', r'\1\2\n\1Diagnostics.ReserveLowMB = %d' % reserve_low,
+                     ini, count=1)
     if gl_check:                                      # --gl-check: arrays left enabled at the end of a frame
         ini = re.sub(r'(?m)^(\s*)(GameSaveDirectoryPath\s*=.*)$', r'\1\2\n\1Diagnostics.GLArrayCheck = true', ini,
                      count=1)
@@ -416,6 +420,41 @@ def run_steps(steps, game, out, pid, log):
         time.sleep(0.5)
 
 
+def address_space(pid):
+    """', address space used N MB, largest free block M MB' of the 32-bit game (VirtualQueryEx over 4 GB)"""
+    import ctypes
+    from ctypes import wintypes
+
+    class MBI(ctypes.Structure):
+        _fields_ = [('BaseAddress', ctypes.c_void_p), ('AllocationBase', ctypes.c_void_p),
+                    ('AllocationProtect', wintypes.DWORD), ('PartitionId', wintypes.WORD),
+                    ('RegionSize', ctypes.c_size_t), ('State', wintypes.DWORD), ('Protect', wintypes.DWORD),
+                    ('Type', wintypes.DWORD)]
+    k = ctypes.WinDLL('kernel32', use_last_error=True)
+    k.OpenProcess.restype = wintypes.HANDLE
+    k.VirtualQueryEx.argtypes = [wintypes.HANDLE, ctypes.c_void_p, ctypes.POINTER(MBI), ctypes.c_size_t]
+    k.VirtualQueryEx.restype = ctypes.c_size_t
+    h = k.OpenProcess(0x0400 | 0x0010, False, pid)
+    if not h:
+        return ''
+    try:
+        addr, used, largest, low_free, low_largest, m = 0x10000, 0, 0, 0, 0, MBI()
+        while addr < 0x100000000 and k.VirtualQueryEx(h, addr, ctypes.byref(m), ctypes.sizeof(m)):
+            if m.State == 0x10000:                      # MEM_FREE
+                largest = max(largest, m.RegionSize)
+                if (m.BaseAddress or 0) < 0x80000000:
+                    size = min(m.RegionSize, 0x80000000 - (m.BaseAddress or 0))
+                    low_free += size
+                    low_largest = max(low_largest, size)
+            else:
+                used += m.RegionSize
+            addr = (m.BaseAddress or 0) + m.RegionSize
+        return (f', address space used {used >> 20} MB, largest free block {largest >> 20} MB, below 2 GB free '
+                f'{low_free >> 20} MB (largest {low_largest >> 20} MB)')
+    finally:
+        k.CloseHandle(h)
+
+
 def gui_objects(pid):
     """The GDI and USER objects of the game (GetGuiResources): a leak of them stops the drawing long before memory."""
     import ctypes
@@ -453,6 +492,7 @@ def main():
                     help='keep out of the user\'s way: a copy CossacksTest.exe with its own ini and profile '
                          '(Documents/oc3test) runs on a hidden desktop: no window on the user\'s screen, no '
                          'focus taken, no sound, an 800x600 window, the lowest graphics')
+    ap.add_argument('--reserve-low', type=int, default=0, help='experiment: MB of address space below 2 GB taken at the start')
     ap.add_argument('--gl-check', action='store_true',
                     help='with --quiet: the session log gets the OpenGL arrays left enabled at the end of a frame')
     ap.add_argument('--steps', default='', help=STEPS_HELP)
@@ -468,7 +508,7 @@ def main():
     if a.quiet:
         global SCREEN_FALLBACK, DESKTOP
         SCREEN_FALLBACK = False
-        prepare_quiet(game, a.gl_check)
+        prepare_quiet(game, a.gl_check, a.reserve_low)
         DESKTOP = open_hidden_desktop()
     elif a.steps:
         sys.exit('--steps needs --quiet')
@@ -554,7 +594,8 @@ def main():
                     mem_t[0] = time.time()
                     mi = psutil.Process(game_pid).memory_info()
                     line = (f'[{time.time() - t0:5.1f}s] memory: private {mi.private >> 20} MB, working set '
-                            f'{mi.rss >> 20} MB, handles {psutil.Process(game_pid).num_handles()}, {gui_objects(game_pid)}')
+                            f'{mi.rss >> 20} MB, handles {psutil.Process(game_pid).num_handles()}, {gui_objects(game_pid)}'
+                            f'{address_space(game_pid)}')
                     print(line, flush=True)
                     events.append(line)
             except Exception:

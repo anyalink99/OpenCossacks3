@@ -362,6 +362,9 @@ procedure RegisterOSWContextClass(AClass: TOSWContextClass); inline;
 
 implementation
 
+uses
+  OC3Diag;
+
 threadvar
   vCurrentContext: TOSWContext;              { TLS +$10 }
 
@@ -662,6 +665,8 @@ begin
       DoActivate;
     except
       { the game swallows activation failures here }
+      on E: Exception do     { PORT: OC3Diag: the failure goes to the session log }
+        DiagSessionWrite('context activation failed (swallowed as the original): ' + E.Message);
     end;
     vCurrentContext := Self;
   end;

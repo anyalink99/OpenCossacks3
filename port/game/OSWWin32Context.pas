@@ -897,6 +897,10 @@ begin
   begin
     { PORT: OC3Diag: the Windows error of the failure and the error the frame was ending with (a failed deactivation
       in a finally block replaces it) go to the session log }
+    DiagSessionWrite(Format('context deactivation failed: Windows error %d; current RC %x DC %x, own RC %x DC %x, ' +
+      'window of the DC %x (is a window %d), DC object type %d',
+      [GetLastError, PtrUInt(wglGetCurrentContext), PtrUInt(wglGetCurrentDC), PtrUInt(FRC), PtrUInt(FDC),
+       PtrUInt(WindowFromDC(FDC)), Ord(IsWindow(WindowFromDC(FDC))), GetObjectType(FDC)]));
     E := ExceptObject;
     if E is Exception then
       DiagSessionWrite(Format('context deactivation failed: Windows error %d; pending %s: %s',
