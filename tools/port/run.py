@@ -277,7 +277,7 @@ def set_key(text, key, value):
     return re.sub(r'(?m)^(\s*' + re.escape(key) + r'\s*=\s*).*$', lambda m: m.group(1) + value, text, count=1)
 
 
-def prepare_quiet(game, gl_check=False, reserve_low=0):
+def prepare_quiet(game, gl_check=False, reserve_low=0, user_graphics=False):
     """A test copy that keeps out of the user's way: CossacksTest.exe reads CossacksTest.ini, whose save folder
     is Documents/oc3test: a window of 800x600 in the corner, no sound, the lowest graphics. The user's
     cossacks.ini and profile are not touched; the test profile is made once from the user's one."""
@@ -304,7 +304,12 @@ def prepare_quiet(game, gl_check=False, reserve_low=0):
         res.write_text(set_key(t, 'DisplayMode', 'dmWindow'), encoding='latin-1')
     for cfg in dst.glob('profiles/*/profile.cfg'):
         t = cfg.read_text(encoding='latin-1')
-        for k, v in (('Width', '800'), ('Height', '600'), ('HDRType', 'htNone'), ('DOFEnable', 'False'),
+        if user_graphics:                             # --user-graphics: the graphics of the user's own profile
+            src_cfg = src / 'profiles' / cfg.parent.name / 'profile.cfg'
+            if src_cfg.exists():
+                t = src_cfg.read_text(encoding='latin-1')
+        for k, v in (('Width', '800'), ('Height', '600'), ('svgMusic', '0'), ('svgAmbient', '0'), ('svgSFX', '0'),
+                     ('svgVoice', '0'), ('svgInterface', '0'), ('Master', '0')) if user_graphics else (('Width', '800'), ('Height', '600'), ('HDRType', 'htNone'), ('DOFEnable', 'False'),
                      ('SSAOEnable', 'False'), ('FXAAEnable', 'False'), ('AntiAliasing', 'aaNone'),
                      ('WaterReflection', 'wrmLow'), ('ShadowMapEnabled', 'False'),
                      ('PFX', 'False'), ('svgMusic', '0'), ('svgAmbient', '0'), ('svgSFX', '0'), ('svgVoice', '0'),
@@ -492,6 +497,9 @@ def main():
                     help='keep out of the user\'s way: a copy CossacksTest.exe with its own ini and profile '
                          '(Documents/oc3test) runs on a hidden desktop: no window on the user\'s screen, no '
                          'focus taken, no sound, an 800x600 window, the lowest graphics')
+    ap.add_argument('--user-graphics', action='store_true',
+                    help='with --quiet: keep the graphics settings of the user\'s profile (HDR, DOF, PFX...), '
+                         'only the window size and the sound are changed')
     ap.add_argument('--reserve-low', type=int, default=0, help='experiment: MB of address space below 2 GB taken at the start')
     ap.add_argument('--gl-check', action='store_true',
                     help='with --quiet: the session log gets the OpenGL arrays left enabled at the end of a frame')
@@ -508,7 +516,7 @@ def main():
     if a.quiet:
         global SCREEN_FALLBACK, DESKTOP
         SCREEN_FALLBACK = False
-        prepare_quiet(game, a.gl_check, a.reserve_low)
+        prepare_quiet(game, a.gl_check, a.reserve_low, a.user_graphics)
         DESKTOP = open_hidden_desktop()
     elif a.steps:
         sys.exit('--steps needs --quiet')
