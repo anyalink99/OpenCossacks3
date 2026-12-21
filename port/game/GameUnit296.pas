@@ -13,6 +13,7 @@ function Sub_0067E180(const URL: AnsiString; ConnectTimeout, ReceiveTimeout, Sen
 implementation
 
 uses
+  D7StrFloat,
   Windows, SysUtils, Classes, WinInet;
 
 function Sub_0067E180(const URL: AnsiString; ConnectTimeout, ReceiveTimeout, SendTimeout, MaxSize: Integer): AnsiString;
@@ -51,7 +52,7 @@ begin
     BytesRead := 1023;
     Index := 0;
     if HttpQueryInfoA(hUrl, 5, @Buf, BytesRead, Index) then
-      Size := StrToIntDef(AnsiString(PAnsiChar(@Buf)), 0);
+      Size := D7StrToIntDef(AnsiString(PAnsiChar(@Buf)), 0);
     if (Size < 1) or ((MaxSize <> 0) and (MaxSize < Size)) then
     begin
       Failed := True;

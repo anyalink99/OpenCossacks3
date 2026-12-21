@@ -54,6 +54,9 @@ type
 
 implementation
 
+uses
+  D7StrFloat;
+
 { TDSList }
 
 constructor TDSList.Create;
@@ -347,7 +350,7 @@ begin
             3:
               begin
                 T.FText := Copy(FText, Start, FPos - Start);
-                if not TryStrToInt(T.FText, T.FIntValue) then
+                if not D7TryStrToInt(T.FText, T.FIntValue) then
                   T.FKind := 0;
               end;
             4:
@@ -356,7 +359,7 @@ begin
                 if DefaultFormatSettings.DecimalSeparator <> '.' then
                   T.FText := StringReplace(T.FText, '.', string(DefaultFormatSettings.DecimalSeparator),
                     [rfReplaceAll, rfIgnoreCase]);
-                if not TryStrToFloat(T.FText, T.FFloatValue) then
+                if not D7TryStrToFloat(T.FText, T.FFloatValue) then
                   T.FKind := 0;
               end;
           end;

@@ -80,6 +80,7 @@ function Sub_00558AE0(var S: String; Delimiter: AnsiChar): String;              
 implementation
 
 uses
+  D7StrFloat,
   D7Val, OSWGeometry, OSWOpenGL, OSWXOpenGL, OSWMeshUtils, OSWUtils;
 
 const
@@ -591,7 +592,7 @@ var
     function GetIndex(Count: Integer): Integer;
     begin
       S := Sub_00558AE0(FaceVertices, '/');
-      Result := StrToIntDef(S, 0);
+      Result := D7StrToIntDef(S, 0);
       if Result = 0 then
         Result := -1
       else if Result < 0 then
@@ -686,7 +687,7 @@ var
             Front.FDiffuse.dep_004E9A9C(3, Sub_0089A5D4(ObjMtl.MaterialStringProperty(MatName, 'd'), 1));
             if Front.FDiffuse.FColor[3] < 1 then
               LibMat.FMaterial.dep_004EF134(bmTransparency);
-            case StrToIntDef(ObjMtl.MaterialStringProperty(MatName, 'illum'), 1) of
+            case D7StrToIntDef(ObjMtl.MaterialStringProperty(MatName, 'illum'), 1) of
               0: LibMat.FMaterial.dep_004EF140([moNoLighting]);
               1: ;
               2: Front.FSpecular.Sub_004E9A90(ObjMtl.MaterialVectorProperty(MatName, 'Ks', clrBlack));
@@ -694,7 +695,7 @@ var
               LibMat.FMaterial.dep_004EF140([moNoLighting]);
               Front.FDiffuse.Sub_004E9A90(clrGray80);
             end;
-            Front.dep_004EA064(TShininess(StrToIntDef(ObjMtl.MaterialStringProperty(MatName, 'Ns'), 1)));
+            Front.dep_004EA064(TShininess(D7StrToIntDef(ObjMtl.MaterialStringProperty(MatName, 'Ns'), 1)));
             TexName := ObjMtl.MaterialStringProperty(MatName, 'map_Kd');
             if TexName <> '' then
             begin

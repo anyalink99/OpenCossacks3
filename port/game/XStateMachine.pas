@@ -302,7 +302,8 @@ function Sub_008644AC(Machine: TXStateMachine): Integer; inline;
 
 implementation
 
-uses StrUtils, OSWUtils, OSWApplicationFileIO, ValueReader, debug, XHash, DSProgram, XDMScript, XProject, XRecordManager,
+uses
+  D7StrFloat, StrUtils, OSWUtils, OSWApplicationFileIO, ValueReader, debug, XHash, DSProgram, XDMScript, XProject, XRecordManager,
   XStateMachineLibrary, OC3Diag;
 
 const
@@ -964,7 +965,7 @@ end;
 
 function TXStateMachine.Sub_0086409C(const Key: AnsiString): Integer;
 begin
-  Result := StrToIntDef(FStack.Sub_008653E4(Key), 0);
+  Result := D7StrToIntDef(FStack.Sub_008653E4(Key), 0);
 end;
 
 procedure TXStateMachine.Sub_008640F4(const Key: AnsiString; Value: Integer);
@@ -1016,7 +1017,7 @@ end;
 
 function TXStateMachine.Sub_008642F8(Index: Integer): Integer;
 begin
-  Result := StrToIntDef(FStack.Sub_008653AC(Index), 0);
+  Result := D7StrToIntDef(FStack.Sub_008653AC(Index), 0);
 end;
 
 procedure TXStateMachine.Sub_00864350(Index: Integer; Value: Integer);

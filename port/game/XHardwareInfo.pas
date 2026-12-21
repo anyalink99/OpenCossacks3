@@ -89,6 +89,9 @@ procedure Sub_008D2FCC;                                                     { qu
 
 implementation
 
+uses
+  D7StrFloat;
+
 type
   { D3DADAPTER_IDENTIFIER9 (size $44C) }
   TD3DAdapterIdentifier9 = packed record
@@ -358,7 +361,7 @@ begin
     AdapterSubSysId := Word(Ident.SubSysId);
     AdapterRevision := Word(Ident.Revision);
     AdapterWHQLLevel := Word(Ident.WHQLLevel);
-    G00902DDC := Cardinal(StrToIntDef(IntToStr(AdapterSubVersion) + IntToStr(AdapterBuild), AdapterBuild));
+    G00902DDC := Cardinal(D7StrToIntDef(IntToStr(AdapterSubVersion) + IntToStr(AdapterBuild), AdapterBuild));
   finally
     if D3D <> nil then D3D^^.Release(D3D);
     AdapterQueried := True;

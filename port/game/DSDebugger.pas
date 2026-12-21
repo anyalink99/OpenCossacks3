@@ -61,6 +61,7 @@ var
 implementation
 
 uses
+  D7StrFloat,
   DSTypeArray, X64_Types;
 
 procedure Sub_0051B69C(const Value: IDSDebugger);
@@ -266,7 +267,7 @@ begin
       end
       else
         Index := '';
-      N := StrToIntDef(S, 0);
+      N := D7StrToIntDef(S, 0);
       P := PByte(P) + TDSTypeBase(T).Sub_0051FBD0 * N;
       if T is TDSTypeArray then
         T := TDSTypeArray(T).FElemType;

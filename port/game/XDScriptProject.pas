@@ -40,6 +40,7 @@ function Sub_006A96BC(var F: TEvadePortalScan; Count: Byte): Byte;
 implementation
 
 uses
+  D7StrFloat,
   Windows, ShellApi, SysUtils, Classes, Math, Forms, Graphics,
   DDS,
   GameUnit245,
@@ -2299,7 +2300,7 @@ var
   S: AnsiString;
 begin
   S := DScriptGetProjectOptionAsString(aoption);
-  Result := StrToIntDef(S, -1);
+  Result := D7StrToIntDef(S, -1);
 end;
 
 { 0x6ACE14 }
@@ -2398,7 +2399,7 @@ begin
     end;
     9: { DDSDetailLevel }
     begin
-      B := StrToIntDef(Value, DDS.Sub_0088D8F0);
+      B := D7StrToIntDef(Value, DDS.Sub_0088D8F0);
       if DDS.Sub_0088D8F0 <> B then
       begin
         DDS.Sub_0088D8E8(B);
@@ -2409,8 +2410,8 @@ begin
       RT.SetShadowEnable(StrToBoolDef(Value, True));
     11: { ShadowMap }
     begin
-      RT.ShadowMap.SetDepthTextureWidth(StrToIntDef(Value, 1024));
-      RT.ShadowMap.SetDepthTextureHeight(StrToIntDef(Value, 1024));
+      RT.ShadowMap.SetDepthTextureWidth(D7StrToIntDef(Value, 1024));
+      RT.ShadowMap.SetDepthTextureHeight(D7StrToIntDef(Value, 1024));
     end;
     12: { HorizonRenderEnabled }
     begin

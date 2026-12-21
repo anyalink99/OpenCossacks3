@@ -25,7 +25,8 @@ function DScriptParserSelectByHandleByIndex(const aparser: Integer; index: Integ
 
 implementation
 
-uses Math, OSWGeometry, OSWPersistentClasses, OSWSerializer, OSWApplicationFileIO, XDMScript, XProject, XMap,
+uses
+  D7StrFloat, Math, OSWGeometry, OSWPersistentClasses, OSWSerializer, OSWApplicationFileIO, XDMScript, XProject, XMap,
   XRecordManager, XUserProfile, XStateMachine, XGameObject, XGroup, XPlayer, XDScriptMisc;
 
 function Script: TXDMScript; inline;
@@ -873,7 +874,7 @@ begin
   Result := -1;
   if not Valid(aparser) then Exit;
   for I := PS(aparser).Sub_008959B0 - 1 downto 0 do
-    Result := Math.Max(Result, StrToIntDef(PS(aparser).Sub_00895D5C(I).FName, -1));
+    Result := Math.Max(Result, D7StrToIntDef(PS(aparser).Sub_00895D5C(I).FName, -1));
 end;
 
 { 0x006EB204 }

@@ -20,6 +20,7 @@ function Sub_0065791C(AUnit: TDSUnit): Boolean; inline;
 implementation
 
 uses
+  D7StrFloat,
   SysUtils, Classes, Types, OSWVectorTypes, OSWGeometry, OSWMisc, OSWUtils, OSWSerializer, OSWPersistentClasses,
   XTypes, XMath, XDMScript, XProject, XManager, XGroup, XGameObject, XGameObjectsGrid, XStateMachine, XPlayer,
   XTrackPoint, XTrackNode, XCollisionMask, XSpacePartition, XMaterialLibraryInterface, ValueReader, XDScriptMisc;
@@ -3957,7 +3958,7 @@ end;
 { $00665390 }
 function DScriptGetGroupActionIntValueByName(grhandle: Integer; aaction: Integer; const aname: AnsiString): Integer; stdcall;
 begin
-  Result := StrToIntDef(DScriptGetGroupActionValueByName(grhandle, aaction, aname), 0);
+  Result := D7StrToIntDef(DScriptGetGroupActionValueByName(grhandle, aaction, aname), 0);
 end;
 
 { $006653EC }

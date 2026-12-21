@@ -28,6 +28,9 @@ type
 
 implementation
 
+uses
+  D7StrFloat;
+
 { 0x8C1F60 }
 class function TXFrmTools.Sub_008C1F60(Control: TObject; Def: Double): Double;
 var
@@ -36,7 +39,7 @@ begin
   S := Sub_008C2068(Control, '*');
   S := StringReplace(S, '.', DefaultFormatSettings.DecimalSeparator, [rfReplaceAll, rfIgnoreCase]);
   S := StringReplace(S, ',', DefaultFormatSettings.DecimalSeparator, [rfReplaceAll, rfIgnoreCase]);
-  Result := StrToFloatDef(S, Def);
+  Result := D7StrToFloatDef(S, Def);
 end;
 
 { 0x8C2068 }
@@ -84,7 +87,7 @@ begin
   begin
     Ev := TComboBox(Control).OnChange;                { +218 }
     TComboBox(Control).OnChange := nil;
-    TComboBox(Control).ItemIndex := StrToIntDef(S, TComboBox(Control).ItemIndex);
+    TComboBox(Control).ItemIndex := D7StrToIntDef(S, TComboBox(Control).ItemIndex);
     TComboBox(Control).OnChange := Ev;
   end
   else if Control is TButton then

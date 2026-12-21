@@ -256,7 +256,8 @@ function Sub_005B575C(V, Lo, Hi: Integer): Integer;
 
 implementation
 
-uses debug, GameUnit205;
+uses
+  D7StrFloat, debug, GameUnit205;
 
 const
   cBroadcast = '255.255.255.255';
@@ -525,7 +526,7 @@ begin
   L := nil;
   if Sub_005B72C0 then
   begin
-    FServerInfo.FID := StrToIntDef(AHost, 0);
+    FServerInfo.FID := D7StrToIntDef(AHost, 0);
     FField0517.FID := FField0520;
     try
       L := XRecordPackage.Sub_005B3D08;

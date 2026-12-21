@@ -5341,7 +5341,8 @@ const
 
 implementation
 
-uses Math;
+uses
+  D7StrFloat, Math;
 
 function GetGLVendor: TGLVendor;
 var
@@ -5378,7 +5379,7 @@ begin
       if VersionCharIsDigit(Buffer[I]) then Digits := Digits + Buffer[I];
       Inc(I);
     end;
-    CachedGLVersion := StrToIntDef(string(Digits), -1);
+    CachedGLVersion := D7StrToIntDef(string(Digits), -1);
   end;
   Result := CachedGLVersion;
 end;
@@ -5408,7 +5409,7 @@ begin
       if VersionCharIsDigit(Buffer[I]) then Digits := Digits + Buffer[I];
       Inc(I);
     end;
-    CachedRendererDigits := StrToIntDef(string(Digits), -1);
+    CachedRendererDigits := D7StrToIntDef(string(Digits), -1);
   end;
   Result := CachedRendererDigits;
 end;
@@ -6901,8 +6902,8 @@ begin
         Inc(Separator);
       Delete(Buffer, Separator, 255);
       Separator := Pos('.', Buffer);
-      Max := StrToInt(string(Copy(Buffer, 1, Separator - 1)));
-      Min := StrToInt(string(Copy(Buffer, Separator + 1, 255)));
+      Max := D7StrToInt(string(Copy(Buffer, 1, Separator - 1)));
+      Min := D7StrToInt(string(Copy(Buffer, Separator + 1, 255)));
     end
     else
       Abort;

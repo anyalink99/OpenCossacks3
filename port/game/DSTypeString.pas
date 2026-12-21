@@ -21,6 +21,7 @@ type
 implementation
 
 uses
+  D7StrFloat,
   SysUtils, Types, D7FloatStr;
 
 const
@@ -85,7 +86,7 @@ end;
 { $0051DE94: ToInt }
 function Sub_0051DE94(const S: AnsiString): Integer; stdcall;
 begin
-  Result := StrToIntDef(S, 0);
+  Result := D7StrToIntDef(S, 0);
 end;
 
 { $0051DEA8: ToBool }
@@ -97,7 +98,7 @@ end;
 { $0051DEBC: ToFloat }
 function Sub_0051DEBC(const S: AnsiString): Single; stdcall;
 begin
-  Result := StrToFloatDef(S, 0);
+  Result := D7StrToFloatDef(S, 0);
 end;
 
 { $0051DEDC: FromInt }

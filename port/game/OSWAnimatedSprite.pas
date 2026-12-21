@@ -473,7 +473,8 @@ function Sub_007F8710(Obj: TOSWBaseSceneObject; const Name: AnsiString): TOSWBAn
 
 implementation
 
-uses OSWOpenGL, OSWState, OSWCrossPlatform, OSWUtils, XLightShader, XParticleFX, XGameObject, XProject,
+uses
+  D7StrFloat, OSWOpenGL, OSWState, OSWCrossPlatform, OSWUtils, XLightShader, XParticleFX, XGameObject, XProject,
   XSpacePartition, XLODProxyActor, XDateTimeManager, XRenderer, XShadowMap;
 
 { ---------------------------------------------------------------------------------------------------------- }
@@ -2636,13 +2637,13 @@ begin
         begin
           W2 := Sub_0089B0B8(W, ',', '"', J);
           W2 := Trim(W2);
-          A[K] := StrToIntDef(W2, 0);
+          A[K] := D7StrToIntDef(W2, 0);
           Inc(K);
         end;
       end
       else
       begin
-        A[K] := StrToIntDef(W, 0);
+        A[K] := D7StrToIntDef(W, 0);
         Inc(K);
       end;
     end;

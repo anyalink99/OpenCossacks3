@@ -48,7 +48,8 @@ function Sub_005F84B8(AUnit: TDSUnit): Boolean; inline;
 
 implementation
 
-uses OSWVectorTypes, OSWGeometry, OSWScene, GameUnit214, XDMScript, XProject, XPlayer, XManager, XProfiler, XWorldViewer,
+uses
+  D7StrFloat, OSWVectorTypes, OSWGeometry, OSWScene, GameUnit214, XDMScript, XProject, XPlayer, XManager, XProfiler, XWorldViewer,
   XEditorBrushes;
 
 type
@@ -319,7 +320,7 @@ begin
           PosSpace := Pos(' ', KeyString);
           if PosSpace <> 0 then
           begin
-            NumTimes := Word(StrToInt(AnsiString(Copy(KeyString, PosSpace + 1, Length(KeyString) - PosSpace))));
+            NumTimes := Word(D7StrToInt(AnsiString(Copy(KeyString, PosSpace + 1, Length(KeyString) - PosSpace))));
             KeyString := Copy(KeyString, 1, PosSpace - 1);
           end;
           if Length(KeyString) = 1 then

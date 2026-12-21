@@ -288,6 +288,7 @@ function Sub_00833A28: Byte;                                            { best a
 implementation
 
 uses
+  D7StrFloat,
   D7Math, OSWTexture, OSWState, OSWApplicationFileIO, OSWGeometry, OSWSMFMOD, OSWSMOpenAL, ValueReader, debug, XProject,
   XCamera;
 
@@ -1291,7 +1292,7 @@ begin
         Info.Enabled := G.Sub_008967B4('enabled', False);
         Info.Volume := G.Sub_00896B1C('power', 0);
         Info.Owner := nil;                     { PORT: the game leaves this stack slot uninitialised }
-        Sub_00835508(StrToIntDef(G.FName, 0), Info);
+        Sub_00835508(D7StrToIntDef(G.FName, 0), Info);
       end;
   end;
   Doc.Free;

@@ -33,6 +33,7 @@ function Sub_00608238(AUnit: TDSUnit): Boolean;  { RegisterFiles }
 implementation
 
 uses
+  D7StrFloat,
   Windows, SysUtils, StrUtils, Classes, Math, D7Math, Graphics, Forms, Variants, ComObj, ActiveX, OC3Random,
   OSWVectorTypes, dsBase, dsCommon, GameUnit177, debug, OSWCrossPlatform, OSWGeometry, OSWUtils, OSWSerializer,
   OSWApplicationFileIO, OSWFileStream, OSWRegExpr, ValueReader, XDMScript, XProject, XResource, XWideTable,
@@ -481,7 +482,7 @@ end;
 { 0x60E184 }
 function ScriptStrToInt(const val: AnsiString): Integer; stdcall;
 begin
-  Result := StrToIntDef(val, 0);
+  Result := D7StrToIntDef(val, 0);
 end;
 
 { 0x60E198 }

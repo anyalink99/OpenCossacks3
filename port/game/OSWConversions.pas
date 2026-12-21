@@ -66,7 +66,8 @@ type
 
 implementation
 
-uses SysUtils, OSWUtils;
+uses
+  D7StrFloat, SysUtils, OSWUtils;
 
 { TOSWDataConvertor_Base }
 
@@ -111,7 +112,7 @@ begin
     Integer(Output) := 0;
     Exit;
   end;
-  Value := StrToIntDef(Text, 0);
+  Value := D7StrToIntDef(Text, 0);
   Result := Value <> 0;
   if Result then
     Integer(Output) := Value;
@@ -214,7 +215,7 @@ begin
     Word(Output) := 0;
     Exit;
   end;
-  Value := StrToIntDef(Text, 0);
+  Value := D7StrToIntDef(Text, 0);
   Result := Value <> 0;
   if Result then
     Word(Output) := Value;
@@ -241,7 +242,7 @@ begin
     LongWord(Output) := 0;
     Exit;
   end;
-  Value := StrToIntDef(Text, 0);
+  Value := D7StrToIntDef(Text, 0);
   Result := Value <> 0;
   if Result then
     LongWord(Output) := LongWord(Value);

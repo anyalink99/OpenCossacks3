@@ -47,6 +47,9 @@ type
 
 implementation
 
+uses
+  D7StrFloat;
+
 { ---------------------------------------------------------------- TXFontItem }
 
 procedure TXFontItem.Assign(Source: TPersistent);
@@ -126,7 +129,7 @@ begin
     for I := 0 to L.Sub_008959B0 - 1 do
     begin
       N := L.Sub_00895D5C(I);
-      G := FFont.Sub_0053CF38(StrToIntDef(N.FName, -1));
+      G := FFont.Sub_0053CF38(D7StrToIntDef(N.FName, -1));
       if G <> nil then
       begin
         G^.Width := N.Sub_00896A8C('Width', 0);

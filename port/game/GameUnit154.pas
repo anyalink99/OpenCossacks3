@@ -22,6 +22,7 @@ procedure Sub_00545880(const S: AnsiString);                              { set 
 implementation
 
 uses
+  D7StrFloat,
   OSWOpenGL;
 
 { 0x544B68 }
@@ -113,7 +114,7 @@ begin
   begin
     Sub_00544B68(GL_ARB_texture_env_crossbar or GL_NV_texture_env_combine4,
       'Requires GL_ARB_texture_env_crossbar or NV_texture_env_combine4');
-    N := StrToIntDef(Copy(S, 4, MaxInt), -1);
+    N := D7StrToIntDef(Copy(S, 4, MaxInt), -1);
     if (N >= 0) and (N < 8) then
       Src := N + $84C0;
   end;
@@ -159,7 +160,7 @@ begin
     end;
     if Copy(Dest, 1, 3) = 'tex' then
     begin
-      I := StrToIntDef(Copy(Dest, 4, MaxInt), -1);
+      I := D7StrToIntDef(Copy(Dest, 4, MaxInt), -1);
       Sub_00544B68(I >= 0, 'Invalid destination texture unit "' + Dest + '"');
       glActiveTextureARB(I + $84C0);
     end

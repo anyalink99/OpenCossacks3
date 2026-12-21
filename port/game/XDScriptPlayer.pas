@@ -328,7 +328,8 @@ function DScriptGetProgressMaxDisabled: Boolean; stdcall;
 
 implementation
 
-uses OSWVectorTypes, OSWGeometry, OSWPersistentClasses, OSWVectorLists, OSWUtils, OSWScene, OSWMisc, XMath,
+uses
+  D7StrFloat, OSWVectorTypes, OSWGeometry, OSWPersistentClasses, OSWVectorLists, OSWUtils, OSWScene, OSWMisc, XMath,
   XDMScript, XProject, XManager, XPlayer, XRace, XObjectCollection, ValueReader, XGroup, XGroupDataViewer,
   XStretchBrush, XStateMachine, XGameObject, XCollisionMask, XPath, XWorld, XMap, XCastleCollection,
   XWallConstructor;
@@ -2122,7 +2123,7 @@ begin
   if (P <> nil) and (A <> nil) then
   begin
     S := name;
-    Result := StrToIntDef(A.FStateMachines.Sub_008653E4(S), 0);
+    Result := D7StrToIntDef(A.FStateMachines.Sub_008653E4(S), 0);
   end
   else
     Result := 0;
@@ -2208,7 +2209,7 @@ begin
   if not enemyarmy then A := P.FArmies.Sub_0078A03C(armyindex)
   else A := P.FEnemyArmies.Sub_0078A03C(armyindex);
   if (P <> nil) and (A <> nil) then
-    Result := StrToIntDef(A.FStateMachines.Sub_008653AC(index), 0)
+    Result := D7StrToIntDef(A.FStateMachines.Sub_008653AC(index), 0)
   else
     Result := 0;
 end;

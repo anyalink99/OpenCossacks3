@@ -103,6 +103,9 @@ type
 
 implementation
 
+uses
+  D7StrFloat;
+
 { TXDummyCollection }
 
 procedure TXDummyCollection.Sub_00890850(const ProgressTime: TProgressTimes);
@@ -510,7 +513,7 @@ begin
     N := Root.Sub_008959B0;
     for I := 0 to N - 1 do
     begin
-      J := StrToIntDef(Root.Sub_00895D5C(I).FName, -1);
+      J := D7StrToIntDef(Root.Sub_00895D5C(I).FName, -1);
       if J >= 0 then
       begin
         C := FLevelNames.Count;

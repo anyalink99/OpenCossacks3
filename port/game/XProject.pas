@@ -362,7 +362,8 @@ var
 
 implementation
 
-uses Math, OC3Random, OSWFileStream, OSWGeometry, OSWUtils, OSWApplicationFileIO, OSWCrossPlatform, OSWScreen,
+uses
+  D7StrFloat, Math, OC3Random, OSWFileStream, OSWGeometry, OSWUtils, OSWApplicationFileIO, OSWCrossPlatform, OSWScreen,
   ValueReader, debug, XHash, XDMScript, XStateMachine, CPUInfo, DSProgram, DDS, XTile, XHeightField, XLightShader,
   OSWSound, XWorld, StrUtils, XGameObject, XMapCover, XProgressBar, XPattern, XParticleFX, XWideFont, XFont,
   XArrowBrush, XGroupDataViewer, XHighlight, OSWParticleFX, OSWFireFX, XTracerFX, OSWThorFX, OSWFountainFX, OSWTrail,
@@ -1885,7 +1886,7 @@ begin
     P := P + 1 + 8;
     E := StrUtils.PosEx(']', FFileGameMapVersion, P);
     if E > 0 then
-      FMapCoreVersion := StrToIntDef(Copy(FFileGameMapVersion, P, E - P), 0);
+      FMapCoreVersion := D7StrToIntDef(Copy(FFileGameMapVersion, P, E - P), 0);
   end;
   if System.Pos('OSWMap13', FFileGameMapVersion) > 0 then
   begin

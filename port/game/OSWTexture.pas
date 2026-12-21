@@ -1048,6 +1048,7 @@ function FindGLTextureImageClass(const AClassName: String): TOSWTextureImageClas
 implementation
 
 uses
+  D7StrFloat,
   OSWOpenGL, OSWXOpenGL, OSWScene, OSWApplicationFileIO, OSWGraphicsFormats, DDS, OSWUtils, OSWCrossPlatform;
 
 resourcestring
@@ -1745,8 +1746,8 @@ begin
     fs := Sub_004C32FC(buf, $40, False);
     try
       sl.LoadFromStream(fs);
-      FWidth := StrToInt(sl.Values['Width']);
-      FHeight := StrToInt(sl.Values['Height']);
+      FWidth := D7StrToInt(sl.Values['Width']);
+      FHeight := D7StrToInt(sl.Values['Height']);
     finally
       fs.Free;
       sl.Free;
@@ -6357,8 +6358,8 @@ begin
     fs := Sub_004C32FC(buf, $40, False);
     try
       sl.LoadFromStream(fs);
-      FWidth := StrToInt(sl.Values['Width']);
-      FHeight := StrToInt(sl.Values['Height']);
+      FWidth := D7StrToInt(sl.Values['Width']);
+      FHeight := D7StrToInt(sl.Values['Height']);
     finally
       fs.Free;
       sl.Free;

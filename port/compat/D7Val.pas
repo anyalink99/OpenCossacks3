@@ -15,6 +15,9 @@ interface
   (1 for an empty string). On failure Result is the unscaled, unsigned value read so far, as in the original. }
 function D7ValExt(const S: AnsiString; out Code: Integer): Extended;
 
+{ System.@Pow10 (0x4040BC -> 0x4040C4): R * 10^E with the image's power tables, under the current control word }
+function D7Pow10(R: Extended; E: Integer): Extended;
+
 implementation
 
 type

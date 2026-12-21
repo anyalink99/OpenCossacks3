@@ -205,6 +205,7 @@ function Sub_008995F8(Node: TOSWParserStruct): AnsiString;
 implementation
 
 uses
+  D7StrFloat,
   OSWApplicationFileIO, OSWUtils, OSWRegExpr, debug, D7FloatStr;
 
 const
@@ -506,7 +507,7 @@ end;
 { 0x895594 }
 function TOSWParserStruct.Sub_00895594: Integer;
 begin
-  Result := StrToIntDef(FValue, -1);
+  Result := D7StrToIntDef(FValue, -1);
 end;
 
 { 0x8955A0 }

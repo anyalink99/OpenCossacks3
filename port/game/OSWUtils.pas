@@ -63,7 +63,8 @@ var
 
 implementation
 
-uses OSWGeometry, OSWApplicationFileIO, D7FloatStr;
+uses
+  D7StrFloat, OSWGeometry, OSWApplicationFileIO, D7FloatStr;
 
 { 0x89A218 }
 function Sub_0089A218(Value: Integer): Integer;
@@ -378,7 +379,7 @@ end;
 
 function HexComponent(const T: AnsiString; Index: Integer): Single;
 begin
-  Result := StrToInt('$' + Copy(T, Index, 2)) / 255;
+  Result := D7StrToInt('$' + Copy(T, Index, 2)) / 255;
 end;
 
 { 0x89AB14 }
@@ -561,13 +562,13 @@ begin
         begin
           Token := Sub_0089B0B8(Part, ',', '"', J);
           Token := Trim(Token);
-          Indices[At] := StrToIntDef(Token, 0);
+          Indices[At] := D7StrToIntDef(Token, 0);
           Inc(At);
         end;
       end
       else
       begin
-        Indices[At] := StrToIntDef(Part, 0);
+        Indices[At] := D7StrToIntDef(Part, 0);
         Inc(At);
       end;
     end;
@@ -663,7 +664,7 @@ var
 begin
   N := Sub_0089B520(Name, 1);
   if N > 0 then
-    Result := StrToIntDef(Sub_0089B5E4(N, 1), Default)
+    Result := D7StrToIntDef(Sub_0089B5E4(N, 1), Default)
   else
     Result := Default;
 end;

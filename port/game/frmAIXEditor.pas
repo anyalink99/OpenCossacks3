@@ -301,7 +301,8 @@ implementation
 
 {$R *.lfm}
 
-uses Math, LCLType, frmScriptFieldsList, frmAIXVarsEditor, frmAIXArgsEditor, frmStateMachines, XDMScript, GameUnit429,
+uses
+  D7StrFloat, Math, LCLType, frmScriptFieldsList, frmAIXVarsEditor, frmAIXArgsEditor, frmStateMachines, XDMScript, GameUnit429,
   ValueReader, OSWApplicationFileIO;
 
 var
@@ -1343,7 +1344,7 @@ begin
         Break;
       T := T + S[I];
     end;
-    Line := StrToIntDef(T, 0);
+    Line := D7StrToIntDef(T, 0);
   end;
   Col := Pos('column: ', S);
   if Col <> 0 then
@@ -1355,7 +1356,7 @@ begin
         Break;
       T := T + S[I];
     end;
-    Col := StrToIntDef(T, 0);
+    Col := D7StrToIntDef(T, 0);
   end;
   P := Pos('state : [', S);
   if P <> 0 then

@@ -220,7 +220,8 @@ var
 
 implementation
 
-uses StrUtils, OSWOpenGL, OSWGeometry, OSWVectorLists, OSWContext, OSWState, OSWApplicationFileIO,
+uses
+  D7StrFloat, StrUtils, OSWOpenGL, OSWGeometry, OSWVectorLists, OSWContext, OSWState, OSWApplicationFileIO,
   OSWUtils, XDateTimeManager, OSWFileOSM;
 
 const
@@ -299,15 +300,15 @@ begin
     FName := Copy(Value, P, Q - P);
   P := Q + 1;
   Q := PosEx(',', Value, P);
-  FStartFrame := StrToInt(Copy(Value, P, Q - P));
+  FStartFrame := D7StrToInt(Copy(Value, P, Q - P));
   P := Q + 1;
   Q := PosEx(',', Value, P);
   if Q = 0 then
     Q := Length(Value);
-  FEndFrame := StrToInt(Copy(Value, P, Q - P));
+  FEndFrame := D7StrToInt(Copy(Value, P, Q - P));
   P := Q + 1;
   if P <= Length(Value) then
-    FAAGroup := StrToIntDef(Copy(Value, P, Length(Value)), -1)
+    FAAGroup := D7StrToIntDef(Copy(Value, P, Length(Value)), -1)
   else
     FAAGroup := -1;
 end;
@@ -366,7 +367,7 @@ begin
   Clear;
   { the header is compared with 'AAF' and the result is not used }
   SameText(OSWUtils.Sub_0089A22C(Stream), 'AAF');
-  for I := 0 to StrToInt(OSWUtils.Sub_0089A22C(Stream)) - 1 do
+  for I := 0 to D7StrToInt(OSWUtils.Sub_0089A22C(Stream)) - 1 do
   begin
     Line := OSWUtils.Sub_0089A22C(Stream);
     Sub_00551590.AsString := Line;

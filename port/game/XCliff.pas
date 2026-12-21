@@ -211,6 +211,7 @@ function Sub_0084F270(const A, B: TVector; Eps: Single): Boolean;          { equ
 implementation
 
 uses
+  D7StrFloat,
   OSWGeometry, OSWVectorLists, OSWApplicationFileIO, OSWSerializer, OSWOpenGL, XMath, XSeason,
   XTerrain, XWater, XWaterShader, XBaseActor, XSpacePartition;
 
@@ -1057,7 +1058,7 @@ begin
         for J := 0 to N2.Sub_008959B0 - 1 do
         begin
           N3 := N2.Sub_00895D5C(J);
-          M := StrToIntDef(N3.FName, -1);
+          M := D7StrToIntDef(N3.FName, -1);
           if not Sub_0050FBA0(M, 0, S.FBlockCounts[K] - 1) then Continue;
           B := S.FBlocks[K][M];
           if K <> Last then

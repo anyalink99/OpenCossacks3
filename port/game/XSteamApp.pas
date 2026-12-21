@@ -31,7 +31,8 @@ function Sub_006ED1F0(FileName: AnsiString): Boolean;                           
 
 implementation
 
-uses ValueReader, OSWUtils, GameUnit404;
+uses
+  D7StrFloat, ValueReader, OSWUtils, GameUnit404;
 
 var
   Saved8087CW: Word;                            { 0x904950 }
@@ -77,14 +78,14 @@ var
 begin
   AchievementIds.Sub_004A96C4;
   if Sub_00848484(List) then
-    AchievementIds.Sub_004AA56C(StrToIntDef(List, 0))
+    AchievementIds.Sub_004AA56C(D7StrToIntDef(List, 0))
   else if Sub_0089AF80(List, Delimiter) then
   begin
     N := Sub_0089AFC0(List, Delimiter, Quote);
     for I := 0 to N - 1 do
     begin
       S := Sub_0089B0B8(List, Delimiter, Quote, I);
-      AchievementIds.Sub_004AA56C(StrToIntDef(S, 0));
+      AchievementIds.Sub_004AA56C(D7StrToIntDef(S, 0));
     end;
   end;
 end;

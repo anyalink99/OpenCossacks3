@@ -91,7 +91,8 @@ implementation
 
 {$R *.lfm}
 
-uses OC3Random, Graphics, OSWApplicationFileIO, OSWCrossPlatform, OSWGeometry, OSWSerializer, OSWUtils,
+uses
+  D7StrFloat, OC3Random, Graphics, OSWApplicationFileIO, OSWCrossPlatform, OSWGeometry, OSWSerializer, OSWUtils,
   OSWScene, OSWTexture, OSWVectorTypes, OSWFullScreenViewer, OSWWin32Viewer, OSWCadencer, XProject, XViewer, XTypes, XResource,
   XLocaleTable, XWideTable, XHardwareInfo, XDMScript, XLan, XRecordManager, GameUnit296, DPIAwareness, frmConfig,
   frmHelloScreen, debug, XDScriptMisc, GameUnit352, OSWMod, OC3Diag, DSProgram, OSWScreen, XDScriptGui;
@@ -385,8 +386,8 @@ begin
   begin
     T := Copy(S, Pos(':', S) + 1, MaxInt);
     I := Pos(',', T);
-    P.X := StrToIntDef(Trim(Copy(T, 1, I - 1)), 0);
-    P.Y := StrToIntDef(Trim(Copy(T, I + 1, MaxInt)), 0);
+    P.X := D7StrToIntDef(Trim(Copy(T, 1, I - 1)), 0);
+    P.Y := D7StrToIntDef(Trim(Copy(T, I + 1, MaxInt)), 0);
     Windows.ClientToScreen(H, P);
     OSWScreen.OC3TestCursorPos := P;
     OSWScreen.OC3TestCursor := True;
@@ -439,7 +440,7 @@ begin
   else if Pos('wheel:', S) = 1 then
   begin
     { the wheel goes to the window with the focus, as Windows sends it; the position is that of the test cursor }
-    I := StrToIntDef(Trim(Copy(S, 7, MaxInt)), 1);
+    I := D7StrToIntDef(Trim(Copy(S, 7, MaxInt)), 1);
     PostMessage(H, WM_MOUSEWHEEL, WPARAM(LongWord(SmallInt(I * WHEEL_DELTA)) shl 16),
       MakeLParam(Word(OSWScreen.OC3TestCursorPos.X), Word(OSWScreen.OC3TestCursorPos.Y)));
     OC3Diag.DiagSessionWrite('test input: ' + S);
@@ -450,7 +451,7 @@ begin
     if T = 'esc' then VK := VK_ESCAPE
     else if T = 'enter' then VK := VK_RETURN
     else if T = 'space' then VK := VK_SPACE
-    else VK := StrToIntDef(T, 0);
+    else VK := D7StrToIntDef(T, 0);
     if VK <> 0 then
     begin
       PostMessage(H, WM_KEYDOWN, VK, 1);

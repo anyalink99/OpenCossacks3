@@ -170,6 +170,7 @@ procedure Sub_0058486C(C: TRGBA; var V: TVector);                       { RGBA b
 implementation
 
 uses
+  D7StrFloat,
   SysUtils, OSWGeometry, OSWApplicationFileIO, OSWUtils;
 
 function Sub_00584850(R, G, B, A: Byte): TRGBA;
@@ -320,7 +321,7 @@ var
     Parts.CommaText := Struct.Sub_00896BAC(Key, '');
     Result := Parts.Count >= 4;
     if Result then
-      C := Sub_00584850(StrToInt(Parts[0]), StrToInt(Parts[1]), StrToInt(Parts[2]), StrToInt(Parts[3]));
+      C := Sub_00584850(D7StrToInt(Parts[0]), D7StrToInt(Parts[1]), D7StrToInt(Parts[2]), D7StrToInt(Parts[3]));
   end;
 
 begin
@@ -480,8 +481,8 @@ var
 
   function C(I0: Integer): TRGBA;
   begin
-    Result := Sub_00584850(StrToInt(Parts[I0]), StrToInt(Parts[I0 + 1]), StrToInt(Parts[I0 + 2]),
-      StrToInt(Parts[I0 + 3]));
+    Result := Sub_00584850(D7StrToInt(Parts[I0]), D7StrToInt(Parts[I0 + 1]), D7StrToInt(Parts[I0 + 2]),
+      D7StrToInt(Parts[I0 + 3]));
   end;
 
 begin
@@ -509,16 +510,16 @@ begin
         if Parts.Count >= 32 then Sub_00587600(Hour).FLSDiffuse := C(28);
         if Parts.Count >= 36 then Sub_00587600(Hour).FLSSpecular := C(32);
         if Parts.Count >= 40 then   { the original takes the alpha of the moon ambient from part 27 }
-          Sub_00587600(Hour).FMoonAmbient := Sub_00584850(StrToInt(Parts[36]), StrToInt(Parts[37]),
-            StrToInt(Parts[38]), StrToInt(Parts[27]));
+          Sub_00587600(Hour).FMoonAmbient := Sub_00584850(D7StrToInt(Parts[36]), D7StrToInt(Parts[37]),
+            D7StrToInt(Parts[38]), D7StrToInt(Parts[27]));
         if Parts.Count >= 44 then Sub_00587600(Hour).FMoonDiffuse := C(40);
         if Parts.Count >= 48 then Sub_00587600(Hour).FMoonSpecular := C(44);
         if Parts.Count >= 52 then Sub_00587600(Hour).FShadowBlendingDiffuse := C(48);
-        if Parts.Count >= 53 then Sub_00587600(Hour).FFogStart := StrToInt(Parts[52]);
-        if Parts.Count >= 54 then Sub_00587600(Hour).FFogEnd := StrToInt(Parts[53]);
-        if Parts.Count >= 55 then Sub_00587600(Hour).FFogMode := StrToInt(Parts[54]);
-        if Parts.Count >= 56 then Sub_00587600(Hour).FHFogStart := StrToInt(Parts[55]);
-        if Parts.Count >= 57 then Sub_00587600(Hour).FHFogMode := StrToInt(Parts[56]);
+        if Parts.Count >= 53 then Sub_00587600(Hour).FFogStart := D7StrToInt(Parts[52]);
+        if Parts.Count >= 54 then Sub_00587600(Hour).FFogEnd := D7StrToInt(Parts[53]);
+        if Parts.Count >= 55 then Sub_00587600(Hour).FFogMode := D7StrToInt(Parts[54]);
+        if Parts.Count >= 56 then Sub_00587600(Hour).FHFogStart := D7StrToInt(Parts[55]);
+        if Parts.Count >= 57 then Sub_00587600(Hour).FHFogMode := D7StrToInt(Parts[56]);
         if Parts.Count >= 58 then
           Sub_00587600(Hour).FFogDepthFactor := Sub_0089A5D4(Parts[57], 0.8)
         else
@@ -869,7 +870,7 @@ begin
     N := Node.Sub_008959B0;
     for I := 0 to N - 1 do
     begin
-      J := StrToIntDef(Node.Sub_00895D5C(I).FName, -1);
+      J := D7StrToIntDef(Node.Sub_00895D5C(I).FName, -1);
       if J >= 0 then
         Sub_005882C0(J).Sub_00587618(Node.Sub_00895D5C(I).FValue);
     end;

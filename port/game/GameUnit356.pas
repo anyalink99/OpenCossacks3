@@ -34,6 +34,9 @@ function Sub_004E683C(var FileName: AnsiString; const Filter: AnsiString): Boole
 
 implementation
 
+uses
+  D7StrFloat;
+
 { 0x4E6810 }
 procedure Sub_004E6810(const Msg: AnsiString);
 begin
@@ -77,8 +80,8 @@ begin
   P := Pos('x', S);
   if P > 0 then
   begin
-    Image.Width := StrToIntDef(Trim(Copy(S, 1, P - 1)), 256);
-    Image.Height := StrToIntDef(Trim(Copy(S, P + 1, MaxInt)), 256);
+    Image.Width := D7StrToIntDef(Trim(Copy(S, 1, P - 1)), 256);
+    Image.Height := D7StrToIntDef(Trim(Copy(S, P + 1, MaxInt)), 256);
     Result := True;
   end
   else

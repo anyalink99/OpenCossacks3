@@ -277,6 +277,7 @@ var
 implementation
 
 uses
+  D7StrFloat,
   Windows, Types, D7FloatStr, ValueReader, XDScriptCamera, XDScriptEnviroment, XDScriptGameObject, XDScriptGroup, XDScriptGui,
   XDScriptLan, XDScriptMap, XDScriptMisc, XDScriptPlayer, XDScriptProject, XDScriptSound, XDScriptStateMachine,
   XDScriptTrigger, XDScriptUser, XDScriptBehaviour, XDScriptQueryMachine, XDScriptParser, XDScriptEditor,
@@ -1026,8 +1027,8 @@ begin
             P := U;
             Q := U;
           end;
-          A1[K] := StrToIntDef(P, 0);
-          A2[K] := StrToIntDef(Q, 0);
+          A1[K] := D7StrToIntDef(P, 0);
+          A2[K] := D7StrToIntDef(Q, 0);
           Inc(K);
         end;
       end
@@ -1044,8 +1045,8 @@ begin
           P := T;
           Q := T;
         end;
-        A1[K] := StrToIntDef(P, 0);
-        A2[K] := StrToIntDef(Q, 0);
+        A1[K] := D7StrToIntDef(P, 0);
+        A2[K] := D7StrToIntDef(Q, 0);
         Inc(K);
       end;
     end;
@@ -3002,7 +3003,7 @@ begin
       Continue;
     P := DataAt(Off, V.FAddress);
     case TDSBaseDataObject(V).FDataType.FKind of
-      1, 2: PInteger(P)^ := StrToIntDef(S2, PInteger(P)^);
+      1, 2: PInteger(P)^ := D7StrToIntDef(S2, PInteger(P)^);
       3: PSingle(P)^ := OSWUtils.Sub_0089A5D4(S2, PSingle(P)^);
       4: PAnsiString(P)^ := S2;
       5: PBoolean(P)^ := StrToBoolDef(S2, PBoolean(P)^);

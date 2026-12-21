@@ -174,7 +174,8 @@ procedure Sub_005922D4(var rci: TRenderContextInfo; const Viewport: TRectangle; 
 
 implementation
 
-uses OSWOpenGL, OSWState, OSWApplicationFileIO, ValueReader;
+uses
+  D7StrFloat, OSWOpenGL, OSWState, OSWApplicationFileIO, ValueReader;
 
 const
   G008F7098: Single = 1e-4;                      { 0x8F7098 infinite perspective epsilon }
@@ -972,7 +973,7 @@ begin
         N := Sub.Sub_008959B0;
         for I := 0 to N - 1 do
         begin
-          K := StrToIntDef(Sub.Sub_00895D5C(I).FName, 255);
+          K := D7StrToIntDef(Sub.Sub_00895D5C(I).FName, 255);
           if K <= 9 then
           begin
             W := 20;
@@ -987,7 +988,7 @@ begin
         N := Sub.Sub_008959B0;
         for I := 0 to N - 1 do
         begin
-          K := StrToIntDef(Sub.Sub_00895D5C(I).FName, 255);
+          K := D7StrToIntDef(Sub.Sub_00895D5C(I).FName, 255);
           if K <= 9 then
           begin
             F := 30;
