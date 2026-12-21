@@ -5,6 +5,7 @@
     python tools/port/build.py --program Cossacks.lpr --target win32 --checks
                                             # checked development build -> .local/port/bin-chk-win32/Cossacks.exe
     python tools/port/build.py --tests --checks   # unit tests with the same run-time checks
+    python tools/port/build.py --diff       # differential harness: original exe routines against the port
     python tools/port/build.py --program Cossacks.lpr --target win32 --heaptrc
                                             # heaptrc build -> .local/port/bin-gh-win32/Cossacks.exe (freed memory
                                             # is filled with $F0: run it with run.py --segv-log --exe ...)
@@ -41,6 +42,8 @@ CHECK_ARGS = ['-Cr', '-Co', '-Ct', '-Sa', '-dOC3CHECKS']
 # instead of reading the old contents (the Delphi 7 heap of the original kept them: XHighlight, 4b24fdf15). Exit
 # with the test step `quit` and HEAPTRC=log=<file> in the environment for the report of unfreed blocks.
 HEAPTRC = False
+# extra compiler options of a program (--diff: another image base, so that the original's range is free)
+EXTRA = []
 
 
 SYMBOLS = OUT / 'symbols'
@@ -104,6 +107,7 @@ def fpc_args(target, unit_out, exe_out=None):
     for s in SEARCH:
         args.append(f'-Fu{ROOT / s}')
         args.append(f'-Fi{ROOT / s}')
+    args += EXTRA
     if exe_out:
         args.append(f'-FE{exe_out}')
     args.append(str(target))
@@ -152,6 +156,9 @@ def main():
     ap.add_argument('--target', choices=sorted(TARGETS), default='win64')
     ap.add_argument('--debug', action='store_true', help='DWARF debug info and line info (-gw2 -gl), no strip')
     ap.add_argument('--tests', action='store_true', help='build port/tests/OC3Tests.lpr for win32 and run it')
+    ap.add_argument('--diff', action='store_true',
+                    help='build the differential harness port/tests/OC3Diff.lpr (win32, image base $10000000) and '
+                         'run it: pure routines of the original exe against the port (skipped without the exe)')
     ap.add_argument('--checks', action='store_true',
                     help='checked debug build (-Cr -Co -Ct -Sa, defines OC3CHECKS); implies --debug; own unit '
                          'folder (default --out chk / tests-chk), exe in .local/port/bin-chk-<target>, log '
@@ -161,7 +168,7 @@ def main():
                     help='debug build with the heap trace unit (-gh); own unit folder (default --out gh), exe in '
                          '.local/port/bin-gh-<target>, log build-log-gh.txt')
     a = ap.parse_args()
-    global SEARCH, TARGET, DEBUG, CHECKS, CHECK_ARGS, HEAPTRC
+    global SEARCH, TARGET, DEBUG, CHECKS, CHECK_ARGS, HEAPTRC, EXTRA
     CHECKS = a.checks
     HEAPTRC = a.heaptrc and not CHECKS
     if a.heaptrc and CHECKS:
@@ -172,6 +179,11 @@ def main():
         a.target, a.debug, a.program = 'win32', True, '../' + TESTS + '/OC3Tests.lpr'
         a.out = a.out or ('tests-chk' if CHECKS else 'tests')
         SEARCH = SEARCH + [TESTS]
+    if a.diff:
+        a.target, a.debug, a.program = 'win32', True, '../' + TESTS + '/OC3Diff.lpr'
+        a.out = a.out or 'diff'
+        SEARCH = SEARCH + [TESTS]
+        EXTRA = ['-WB10000000']
     if CHECKS:
         a.debug = True
         a.out = a.out or 'chk'
@@ -220,6 +232,9 @@ def main():
         if 'OC3_GAME_DIR' not in env and (game / 'data').is_dir():
             env['OC3_GAME_DIR'] = str(game)        # the tests that read the game's own files
         r = subprocess.run([str(exe / 'OC3Tests.exe'), '--all', '--format=plain'], cwd=ROOT, env=env)
+        sys.exit(r.returncode)
+    if a.diff and p.returncode == 0:
+        r = subprocess.run([str(exe / 'OC3Diff.exe')], cwd=ROOT)
         sys.exit(r.returncode)
     sys.exit(p.returncode)
 
