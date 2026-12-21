@@ -3728,7 +3728,10 @@ var
   I: Integer;
   J: Integer;
   Grid: TXMap;
-begin if Sub_00705944.Project<>nil then begin MaxH:=-3.4E38;
+begin
+CX := 0;  { CX/CY are never set in the native either (stack garbage there) }
+CY := 0;
+if Sub_00705944.Project<>nil then begin MaxH:=-3.4E38;
 MinH:=3.4E38;
 Terrain:=TXTerrain(Sub_00705944.Project.Map.GetTerrain);
 Grid:=Sub_00705944.Project.Map;

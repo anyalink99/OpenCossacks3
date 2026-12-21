@@ -2010,7 +2010,7 @@ end;
 
 { MatrixDecompose. Original quirks kept: the rows are not normalised (the VectorScale results are discarded),
   the squared norm is stored as the scale, and the perspective solution is transformed with an uninitialised
-  local matrix (TInvP is never written). }
+  local matrix (TInvP is never written; undefined stack data in the original, zero here). }
 function Sub_004A5218(const M: TMatrix; var Tran: TTransformations): Boolean;
 var
   LocMat, PMat, InvPMat, TInvP: TMatrix;
@@ -2039,6 +2039,7 @@ begin
     InvPMat := PMat;
     Sub_004A50B8(InvPMat);
     Sub_004A5048(InvPMat);
+    FillChar(TInvP, SizeOf(TInvP), 0);
     PSol := Sub_004A4814(Prhs, TInvP);
     Tran[12] := PSol[0];
     Tran[13] := PSol[1];

@@ -5614,7 +5614,9 @@ end;
 { $0064D9B8 }
 function SetGameObjectMyCollisionRadius(Radius:Single):Single;
 stdcall;
-begin if Sub_00705944.Sub_00705D48 then ScriptCurGO.Sub_007CDAF8(Radius);
+begin
+ Result := 0;  { the native returns an unset FPU stack slot }
+ if Sub_00705944.Sub_00705D48 then ScriptCurGO.Sub_007CDAF8(Radius);
 end;
 
 { $0064D9E4 }
@@ -5721,7 +5723,7 @@ end;
 { $0064DBB4 }
 function SetGameObjectMyArrowAutoChangeDir(arrowautochangedir:Boolean):Boolean;stdcall;
 begin
-
+ Result := False;  { the native returns the caller's EBX }
  if Sub_00705944.Sub_00705D48 then TXTrackPoint(ScriptCurGO.FField0495).FDC:=arrowautochangedir;
 end;
 
@@ -6032,6 +6034,7 @@ procedure Sub_0064E3A8(A: Integer); stdcall;
 var
   L: Integer;
 begin
+  L := 0;  { the native passes the caller's EBX, not A }
   if Sub_00705944.Sub_00705D48 then
     ScriptCurGO.Sub_007C75C8( L);
 end;
@@ -7896,6 +7899,7 @@ var
   Obj: TXGameObject;
   Behaviour: TXProgressChildrenBehaviour;
 begin Obj := ScriptGO(Handle);
+Result := 0;  { the native returns an unset stack slot }
 Behaviour := nil;
 if Obj<>nil then Behaviour := TXProgressChildrenBehaviour(Sub_004C4A80(Obj.GetBehaviours, TXProgressChildrenBehaviour));
 if(Behaviour<>nil)and(ScriptGO(Go)<>nil)then Behaviour.Sub_00614EA0(TObject(PtrInt(Go)));
@@ -7922,6 +7926,7 @@ var
   Obj: TXGameObject;
   Behaviour: TXProgressChildrenBehaviour;
 begin Obj := ScriptGO(Handle);
+Result := 0;  { the native returns the caller's ESI }
 Behaviour := nil;
 if Obj<>nil then Behaviour := TXProgressChildrenBehaviour(Sub_004C4A80(Obj.GetBehaviours, TXProgressChildrenBehaviour));
 if Behaviour<>nil then Behaviour.Sub_00614EB8(TObject(PtrInt(Go)));

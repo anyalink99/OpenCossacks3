@@ -577,18 +577,21 @@ begin
 end;
 
 //---------------------------------------------------------------------------------------------------------------------
-function InitMeshObjField(Field: Integer): TMesh3DS;
+{ 0x549A14. The native is a function with a record result that works on the result buffer in place: its
+  callers pass their own record as that buffer. PORT: a var parameter makes that explicit (with FPC the result
+  buffer may be a fresh temporary, and the counts read below would be undefined). }
+procedure InitMeshObjFieldIn(var Mesh: TMesh3DS; Field: Integer);
 
 var I: Integer;
 
 begin
-  with Result do
+  with Mesh do
   begin
     // test to see if Vertices are being allocated
     if (Field and InitVertexArray3DS) <> 0 then
     begin
       // if the vertex count is 0 then free the array
-      if NVertices = 0 then RelMeshObjField(Result, RelVertexArray3DS)
+      if NVertices = 0 then RelMeshObjField(Mesh, RelVertexArray3DS)
                        else
       begin
         // if this is the very first allocation
@@ -613,7 +616,7 @@ begin
 
     if (Field and InitTextArray3DS) <> 0 then
     begin
-      if NTextVerts = 0 then RelMeshObjField(Result, RelTextArray3DS)
+      if NTextVerts = 0 then RelMeshObjField(Mesh, RelTextArray3DS)
                         else
       begin
         if TextArray = nil then
@@ -633,7 +636,7 @@ begin
 
     if (Field and InitFaceArray3DS) <> 0 then
     begin
-      if NFaces = 0 then RelMeshObjField(Result, RelFaceArray3DS)
+      if NFaces = 0 then RelMeshObjField(Mesh, RelFaceArray3DS)
                     else
       begin
         if FaceArray = nil then
@@ -653,7 +656,7 @@ begin
 
     if (Field and InitMatArray3DS) <> 0 then
     begin
-      if NMats = 0 then RelMeshObjField(Result, RelMatArray3DS)
+      if NMats = 0 then RelMeshObjField(Mesh, RelMatArray3DS)
                    else
       begin
         if Matarray = nil then
@@ -673,7 +676,7 @@ begin
 
     if (Field and InitSmoothArray3DS) <> 0 then
     begin
-      if NFaces = 0 then RelMeshObjField(Result, RelSmoothArray3DS)
+      if NFaces = 0 then RelMeshObjField(Mesh, RelSmoothArray3DS)
                     else
       begin
         if SmoothArray = nil then
@@ -694,7 +697,7 @@ begin
 
     if (Field and InitProcData3DS) <> 0 then
     begin
-      if ProcSize = 0 then RelMeshObjField(Result, RelProcData3DS)
+      if ProcSize = 0 then RelMeshObjField(Mesh, RelProcData3DS)
                       else
       begin
         if ProcData = nil then
@@ -712,7 +715,7 @@ begin
 
     if (Field and InitVFlagArray3DS) <> 0 then
     begin
-      if NVertices = 0 then RelMeshObjField(Result, RelVFlagArray3DS)
+      if NVertices = 0 then RelMeshObjField(Mesh, RelVFlagArray3DS)
                        else
       begin
         if VFlagArray = nil then
@@ -731,6 +734,13 @@ begin
 end;
 
 //---------------------------------------------------------------------------------------------------------------------
+function InitMeshObjField(Field: Integer): TMesh3DS;
+begin
+  InitMeshObjFieldIn(Result, Field);
+end;
+
+//---------------------------------------------------------------------------------------------------------------------
+{ 0x549EC0 }
 function InitMeshObj(VertexCount, FaceCount, InitFlags: Word): TMesh3DS;
 
 begin
@@ -749,21 +759,21 @@ begin
 
     NFaces := FaceCount;
 
-    Result := InitMeshObjField(InitVertexArray3DS or InitFaceArray3DS);
+    InitMeshObjFieldIn(Result, InitVertexArray3DS or InitFaceArray3DS);
 
     if (InitFlags and InitTextArray3DS) <> 0 then
     begin
       NTextVerts := VertexCount;
-      Result := InitMeshObjField(InitTextArray3DS);
+      InitMeshObjFieldIn(Result, InitTextArray3DS);
     end;
 
     if (InitFlags and InitVFlagArray3DS) <> 0 then
     begin
       NVFlags := VertexCount;
-      Result := InitMeshObjField(InitVFlagArray3DS);
+      InitMeshObjFieldIn(Result, InitVFlagArray3DS);
     end;
 
-    if (InitFlags and InitSmoothArray3DS) <> 0 then Result := InitMeshObjField(InitSmoothArray3DS);
+    if (InitFlags and InitSmoothArray3DS) <> 0 then InitMeshObjFieldIn(Result, InitSmoothArray3DS);
   end;
 end;
 

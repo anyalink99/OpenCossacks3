@@ -3761,7 +3761,8 @@ function TRegExpr.Replace (AInputStr : RegExprString;
       AReplaceFunc : TRegExprReplaceFunction)
      : RegExprString;
  begin
-  ReplaceEx (AInputStr, AReplaceFunc);
+  // PORT: the library dropped the result here; unreferenced, so the game binary has no copy of this overload
+  Result := ReplaceEx (AInputStr, AReplaceFunc);
  end; { of function TRegExpr.Replace
 --------------------------------------------------------------}
 {$ENDIF}
