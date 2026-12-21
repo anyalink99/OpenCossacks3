@@ -98,7 +98,9 @@ uses
   D7StrFloat, OC3Random, Graphics, OSWApplicationFileIO, OSWCrossPlatform, OSWGeometry, OSWSerializer, OSWUtils,
   OSWScene, OSWTexture, OSWVectorTypes, OSWFullScreenViewer, OSWWin32Viewer, OSWCadencer, XProject, XViewer, XTypes, XResource,
   XLocaleTable, XWideTable, XHardwareInfo, XDMScript, XLan, XRecordManager, GameUnit296, DPIAwareness, frmConfig,
-  frmHelloScreen, debug, XDScriptMisc, GameUnit352, OSWMod, OC3Diag, DSProgram, OSWScreen, XDScriptGui;
+  frmHelloScreen, debug, XDScriptMisc, GameUnit352, OSWMod, OC3Diag, OC3Hang, DSProgram, OSWScreen, XDScriptGui;
+
+function PortHangState: string; forward;
 
 { PORT: the active mods, for the error reports of OC3Diag }
 function DiagMods: string;
@@ -694,6 +696,11 @@ begin
     else
       ShowMessage(ScriptMsg);
   OC3Diag.DiagStartupDone := True;
+  if OC3Diag.DiagEnabled then                                            { PORT: hang watchdog }
+  begin
+    OC3Hang.HangDescribe := PortHangState;
+    OC3Hang.HangStart;
+  end;
   DiagSelfTestStart;                                                     { PORT }
   Application.Title := P.Resource.LocaleTable.Sub_005DDBE8('CORE.APP.TITLE');
   if Application.Title = '' then
@@ -797,6 +804,7 @@ end;
 
 procedure TMainForm.FormDestroy(Sender: TObject);
 begin
+  OC3Hang.HangStop;                                                      { PORT }
   if FProject = nil then Exit;
   if FPaintTimer <> nil then
   begin
@@ -1401,6 +1409,7 @@ procedure TMainForm.PortCheckActivation(Sender: TObject);
 var
   P: TXProject;
 begin
+  Inc(OC3Hang.HangPulse);                                                { PORT: hang watchdog }
   P := Prj(FProject);
   if FPortPausedByDeactivation and (P <> nil) and (P.Viewer <> nil) and (Byte(P.Mode) = 2) and (FVideoForm = nil) and
     not FActivating and OSWWin32Viewer.ActivationWasLost(GetForegroundWindow, P.Cadencer.Enabled) then
@@ -1408,6 +1417,19 @@ begin
     OC3Diag.DiagSessionWrite('activation lost: the game holds the foreground with its cadencer paused, resumed');
     ApplicationEventsActivate(Self);
   end;
+end;
+
+{ PORT: the state for the hang watchdog (OC3Hang); read from its thread: text of plain fields only }
+function PortHangState: string;
+var
+  P: TXProject;
+begin
+  if (MainForm = nil) or (MainForm.FProject = nil) then Exit('no project');
+  P := Prj(MainForm.FProject);
+  Result := Format('mode %d, cadencer enabled %s, paused by deactivation %s, activating %s, video %s; %s',
+    [Byte(P.Mode), BoolToStr(P.Cadencer.Enabled, True), BoolToStr(MainForm.FPortPausedByDeactivation, True),
+     BoolToStr(MainForm.FActivating, True), BoolToStr(MainForm.FVideoForm <> nil, True),
+     OSWCadencer.PortCadencerState]);
 end;
 
 procedure TMainForm.PaintTimer(Sender: TObject);

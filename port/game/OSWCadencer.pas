@@ -118,7 +118,12 @@ function Sub_0050A70C: Integer;
   per tick). Then the LCL's own work (its queue of asynchronous calls). }
 procedure ProcessQueuedMessages;
 
+{ PORT: the state of the ASAP machinery, for the hang watchdog (OC3Hang) }
+function PortCadencerState: string;
+
 implementation
+
+uses OC3Hang;
 
 procedure ProcessQueuedMessages;
 var
@@ -235,6 +240,17 @@ begin
     end;
   end;
   Msg.Result := 0;
+end;
+
+function PortCadencerState: string;
+begin
+  Result := 'ASAP list ';
+  if vASAPCadencerList = nil then Result := Result + 'none' else Result := Result + IntToStr(vASAPCadencerList.Count);
+  if vHandler = nil then
+    Result := Result + ', no handler'
+  else
+    Result := Result + Format(', handler timer %d too fast %d', [vHandler.FTimer, vHandler.FTooFastCounter]);
+  if vWndProcInLoop then Result := Result + ', in its loop';
 end;
 
 { TOSWCadencer }
@@ -487,6 +503,7 @@ begin
   Inc(FProgressing);
   try
     FFrames := FFrames + 1;
+    Inc(OC3Hang.HangFrame);                                                { PORT: hang watchdog }
     if FPaused then begin
       if FFPS > 0 then
         FDeltaTime := 1 / FFPS * FTimeMultiplier

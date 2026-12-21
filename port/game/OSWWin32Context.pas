@@ -71,7 +71,7 @@ function Sub_00577DA8: HWND; inline;
 
 implementation
 
-uses OSWOpenGL, OC3Diag;
+uses OSWOpenGL, OC3Diag, OC3Hang;
 
 resourcestring
   cIncompatibleContexts = 'Incompatible contexts';             { 65210 }
@@ -921,7 +921,10 @@ end;
 procedure TOSWWin32Context.SwapBuffers;
 begin
   if (FHPBuffer = 0) and (FDC <> 0) and (rcoDoubleBuffered in FOptions) then
+  begin
     Windows.SwapBuffers(FDC);
+    Inc(OC3Hang.HangSwap);                                                 { PORT: hang watchdog }
+  end;
 end;
 
 { $005794B8 }
