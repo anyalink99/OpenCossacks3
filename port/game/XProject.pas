@@ -367,7 +367,7 @@ uses Math, OC3Random, OSWFileStream, OSWGeometry, OSWUtils, OSWApplicationFileIO
   XArrowBrush, XGroupDataViewer, XHighlight, OSWParticleFX, OSWFireFX, XTracerFX, OSWThorFX, OSWFountainFX, OSWTrail,
   OSWAtmosphere, OSWSpriteFX, OSWAnimatedSprite, XMiniMap, OSWGui, XPHDR, XHorizonRender, XLightPatterns, XStretchBrush,
   XProgressBarCollection, OSWMisc, OSWTexture, XSeason, XScenario, XMath, XLODActorLibrary, XLODActor,
-  XSkyDome, OSWLensFlare, OSWFileOSM, OSWOpenGL, XWaterField, XTopology, XPerformanceView, XTypes;
+  XSkyDome, OSWLensFlare, OSWFileOSM, OSWOpenGL, XWaterField, XTopology, XPerformanceView, XTypes, OC3Diag;
 
 const
   cXMathEpsilon: Single = 1e-5;   { XMath EPSILON 0x8F5CC4 (read through 0x8FC428; implementation-only there) }
@@ -2527,6 +2527,7 @@ begin
       GetCursorLayer.Sub_005A6B44(X, Y);
   except
     debug.Sub_008CECB0('OnException: MouseMove');
+    OC3Diag.DiagHandled('OnException: MouseMove');   { PORT: details to the session log }
     Sub_0071749C;
   end;
 end;
@@ -2548,6 +2549,7 @@ begin
     GetCursorLayer.Sub_005A6B44(X, Y);
   except
     debug.Sub_008CECB0('OnException: MouseDown');
+    OC3Diag.DiagHandled('OnException: MouseDown');   { PORT: details to the session log }
     Sub_0071749C;
   end;
 end;
@@ -2567,6 +2569,7 @@ begin
     GetCursorLayer.Sub_005A6B44(X, Y);
   except
     debug.Sub_008CECB0('OnException: MouseUp');
+    OC3Diag.DiagHandled('OnException: MouseUp');   { PORT: details to the session log }
     Sub_0071749C;
   end;
 end;
@@ -2583,6 +2586,7 @@ begin
     GetCursorLayer.Sub_005A6B44(FMouseX, FMouseY);
   except
     debug.Sub_008CECB0('OnException: MouseWheelUp');
+    OC3Diag.DiagHandled('OnException: MouseWheelUp');   { PORT: details to the session log }
     Sub_0071749C;
   end;
 end;
@@ -2599,6 +2603,7 @@ begin
     GetCursorLayer.Sub_005A6B44(FMouseX, FMouseY);
   except
     debug.Sub_008CECB0('OnException: MouseWheelDown');
+    OC3Diag.DiagHandled('OnException: MouseWheelDown');   { PORT: details to the session log }
     Sub_0071749C;
   end;
 end;
@@ -2616,6 +2621,7 @@ begin
     GetCursorLayer.Sub_005A6B44(FMouseX, FMouseY);
   except
     debug.Sub_008CECB0('OnException: MouseWheel');
+    OC3Diag.DiagHandled('OnException: MouseWheel');   { PORT: details to the session log }
     Sub_0071749C;
   end;
 end;
@@ -2629,6 +2635,7 @@ begin
       FGameManager.Sub_00741C18(Sender, Key, Shift);
   except
     debug.Sub_008CECB0('OnException: KeyDown');
+    OC3Diag.DiagHandled('OnException: KeyDown');   { PORT: details to the session log }
     Sub_0071749C;
   end;
 end;
@@ -2642,6 +2649,7 @@ begin
       FGameManager.Sub_00741C54(Sender, Key, Shift);
   except
     debug.Sub_008CECB0('OnException: KeyUp');
+    OC3Diag.DiagHandled('OnException: KeyUp');   { PORT: details to the session log }
     Sub_0071749C;
   end;
 end;
@@ -2666,6 +2674,7 @@ begin
     Sub_007179A4(FClipCursor);
   except
     debug.Sub_008CECB0('OnException: Resize');
+    OC3Diag.DiagHandled('OnException: Resize');   { PORT: details to the session log }
     Sub_0071749C;
   end;
 end;

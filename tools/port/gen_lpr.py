@@ -41,6 +41,7 @@ var
   FileIO: TOSWApplicationFileIO;
 
 begin
+  OC3DiagLCL.DiagHookApplication;  { port: errors of the main loop go to the error window }
   DEPStartup;
   if not IsNXLayerSet('') then
     NXLayerSet := SetNXLayer('')
@@ -134,7 +135,8 @@ def main():
             '{$MAXSTACKSIZE $01000000}', '{$MINSTACKSIZE $00F00000}', '',
             'uses',
             '  Interfaces, // LCL widgetset first',
-            '  Windows, SysUtils, Forms,']
+            '  Windows, SysUtils, Forms,',
+            '  OC3Diag, OC3DiagWindow, OC3DiagLCL, // port: error window, logs\\ and dumps (port/diag)']
     text = '\n'.join(head + body) + ';\n' + MAIN
     (ROOT / 'port/Cossacks.lpr').write_text(text, encoding='utf-8')
     print('units:', len(real), 'pending:', len(pending))

@@ -60,7 +60,7 @@ type
 implementation
 
 uses
-  DSTypeArray;
+  DSTypeArray, OC3Diag;
 
 const
   cErrVariableExpected: PAnsiChar = 'Syntax error: Line: %d, Column: %d: Variable expected';      { 0x539058 }
@@ -301,6 +301,12 @@ begin
     FreeAndNil(F38);
     FreeAndNil(F3C);
     List.Free;
+    { PORT: OC3Diag: the errors with source excerpts go to the session log; the source of the program is kept
+      for the script call stack of the error reports }
+    if F48 then
+      OC3Diag.DiagScriptCompileErrors(OC3Diag.DiagCompileContext, Source, OC3Diag.DiagCompileCodeFile, F44);
+    if Result <> nil then
+      OC3Diag.DiagScriptRegister(Result, Source, OC3Diag.DiagCompileContext, OC3Diag.DiagCompileCodeFile);
     F40.Release;
   end;
 end;

@@ -89,7 +89,7 @@ procedure Sub_0051D174(ABlock, AFrame: Pointer); stdcall;                       
 implementation
 
 uses
-  DSTypeArray, DSTypeClass, DSDebugger;
+  DSTypeArray, DSTypeClass, DSDebugger, OC3Diag;
 
 type
   TDSCodeEntry = procedure(Address: Pointer);
@@ -266,11 +266,13 @@ end;
 
 { debugger hooks }
 
-procedure Sub_0051D010(ABlock, AFrame: Pointer; ALine, AColumn: Integer); stdcall;
+{ PORT: the debugger part of each hook is a routine of its own. Sub_0051B6E8 returns an interface, and in FPC a
+  routine that holds an interface temporary sets up an exception frame on every call; these hooks run for every
+  statement of a script compiled with the debug flag, so their fast path must not hold one. }
+procedure DebuggerSourcePoint(ABlock, AFrame: Pointer; ALine, AColumn: Integer);
 var
   W: TDSWatcher;
 begin
-  if Sub_0051B6E8 <> nil then
   begin
     W := TDSWatcher.Create(ABlock, AFrame, ALine, AColumn);
     try
@@ -281,11 +283,17 @@ begin
   end;
 end;
 
-procedure Sub_0051D0C4(ABlock, AFrame: Pointer); stdcall;
+procedure Sub_0051D010(ABlock, AFrame: Pointer; ALine, AColumn: Integer); stdcall;
+begin
+  OC3Diag.DiagScriptPoint(ABlock, AFrame, ALine, AColumn);       { PORT: script trace of the error reports }
+  if DSDebugger.G00902F64 <> nil then                             { PORT: = Sub_0051B6E8 <> nil, see above }
+    DebuggerSourcePoint(ABlock, AFrame, ALine, AColumn);
+end;
+
+procedure DebuggerEnter(ABlock, AFrame: Pointer);
 var
   W: TDSWatcher;
 begin
-  if Sub_0051B6E8 <> nil then
   begin
     W := TDSWatcher.Create(ABlock, AFrame, 0, 0);
     try
@@ -296,11 +304,17 @@ begin
   end;
 end;
 
-procedure Sub_0051D174(ABlock, AFrame: Pointer); stdcall;
+procedure Sub_0051D0C4(ABlock, AFrame: Pointer); stdcall;
+begin
+  OC3Diag.DiagScriptEnter(ABlock, AFrame);                        { PORT }
+  if DSDebugger.G00902F64 <> nil then
+    DebuggerEnter(ABlock, AFrame);
+end;
+
+procedure DebuggerLeave(ABlock, AFrame: Pointer);
 var
   W: TDSWatcher;
 begin
-  if Sub_0051B6E8 <> nil then
   begin
     W := TDSWatcher.Create(ABlock, AFrame, 0, 0);
     try
@@ -309,6 +323,34 @@ begin
       W.Free;
     end;
   end;
+end;
+
+procedure Sub_0051D174(ABlock, AFrame: Pointer); stdcall;
+begin
+  OC3Diag.DiagScriptLeave(ABlock, AFrame);                        { PORT }
+  if DSDebugger.G00902F64 <> nil then
+    DebuggerLeave(ABlock, AFrame);
+end;
+
+{ PORT: OC3Diag names the blocks of its script call stack: the routine and the root program }
+function DiagBlockInfo(ABlock: Pointer; out Root: Pointer): string;
+var
+  P: TDSProgram;
+  N: Integer;
+begin
+  Result := '';
+  Root := nil;
+  if (ABlock = nil) or not (TObject(ABlock) is TDSProgramBlock) then Exit;
+  P := TDSProgramBlock(ABlock).F64;
+  if P = nil then Exit;
+  Result := P.FName;
+  N := 0;
+  while (P.F6C <> nil) and (N < 100) do
+  begin
+    P := P.F6C;
+    Inc(N);
+  end;
+  Root := P;
 end;
 
 { TDSProgram }
@@ -346,6 +388,7 @@ end;
 
 destructor TDSProgram.Destroy;
 begin
+  OC3Diag.DiagScriptUnregister(Self);                             { PORT }
   inherited Destroy;
   if F64 <> nil then
     F64.Free;
@@ -497,5 +540,8 @@ begin
   else
     Result := Self;
 end;
+
+initialization
+  OC3Diag.DiagBlockInfo := DiagBlockInfo;
 
 end.

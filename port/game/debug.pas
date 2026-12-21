@@ -157,7 +157,7 @@ implementation
 {$R *.lfm}
 
 uses
-  Clipbrd, OSWCrossPlatform, OSWApplicationFileIO, frmAIXEditor, dbgctrl, XProfiler, frmDMScriptEvaluate;
+  Clipbrd, OSWCrossPlatform, OSWApplicationFileIO, frmAIXEditor, dbgctrl, XProfiler, frmDMScriptEvaluate, OC3Diag;
 
 { the list shows the new line: ItemIndex := Items.Count - 1 }
 procedure ShowLastLine;
@@ -783,6 +783,7 @@ begin
     else
       Name := LogFileName + '_' + FormatDateTime('yymmdd_hhnnss', Now) + '.log';
     AssignFile(gLogFileHandle, Dir + Name);
+    OC3Diag.DiagGameLogFile := Dir + Name;        { PORT: the error reports quote the end of this log }
     {$I-}
     Append(gLogFileHandle);
     if IOResult <> 0 then

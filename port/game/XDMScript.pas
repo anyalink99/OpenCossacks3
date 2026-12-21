@@ -269,6 +269,7 @@ var
   gDMScriptInit: Integer = 0;                    { 0x905130 }
   gDMScript: TXDMScript = nil;                   { 0x905134 }
   gDMScriptConsole: AnsiString = '';             { 0x905138 }
+  gDiagFrameworkFile: AnsiString = '';           { PORT: file of the global code block (error reports) }
 
 implementation
 
@@ -278,7 +279,7 @@ uses
   XDScriptTrigger, XDScriptUser, XDScriptBehaviour, XDScriptQueryMachine, XDScriptParser, XDScriptEditor,
   XDScriptDebug, XDScriptSteamAPP, OSWUtils, OSWScene, XDateTimeManager, XPlayer, XGroup, XGameObject, XAIRegion, XDecal,
   XTrackNode, XLODActor, OSWGui, OSWTexture, debug, OSWApplicationFileIO, OSWMod, XRace, XFOWRender, OSWRegExpr,
-  OSWGeometry, XGui, XLocaleTable;
+  OSWGeometry, XGui, XLocaleTable, OC3Diag;
 
 { ------------------------------------------------------------------------------------------------ TScriptThread }
 
@@ -818,6 +819,9 @@ end;
 
 function TXDMScript.Sub_0070653C(const Code: AnsiString; Options: Cardinal): TDSProgram;
 begin
+  { PORT: with the OC3Diag script trace, the code calls the debugger hooks at each statement (option bit 6) }
+  if OC3Diag.DiagEnabled and OC3Diag.DiagScriptTrace then
+    Options := Options or $40;
   Result := Sub_00534F30(Code, Options, '');
 end;
 
@@ -1190,9 +1194,26 @@ begin
           begin
             try
               P := TOSWParserEx.Create;
+              { PORT: errors of this copy are looked up in its own text (OC3Diag) }
+              if OC3Diag.DiagEnabled then
+                try
+                  if Stream.Size < 64 shl 20 then
+                  begin
+                    SetLength(OC3Diag.DiagDefinitionText, Stream.Size);
+                    Stream.Position := 0;
+                    if Stream.Size > 0 then
+                      Stream.ReadBuffer(OC3Diag.DiagDefinitionText[1], Stream.Size);
+                    OC3Diag.DiagDefinitionOrigin := 'mod ' + Sub_004C3FB8.FMods.Sub_008933A4(I).Sub_00892900;
+                  end;
+                  Stream.Position := 0;
+                except
+                  OC3Diag.DiagDefinitionText := '';
+                end;
               P.Sub_0089917C(Stream);
               Sub_007075F4(P, False, A, B, C, False);
             finally
+              OC3Diag.DiagDefinitionText := '';             { PORT }
+              OC3Diag.DiagDefinitionOrigin := '';
               P.Free;
               Stream.Free;
             end;
@@ -1229,7 +1250,11 @@ begin
           if E <> nil then
             F8C.Sub_0089DD90(E)
           else
+          begin
             Sub_008CECB0('LoadGlobal() - failed to create constant: ' + It.FName + '=' + It.FValue);
+            OC3Diag.DiagScriptDefinitionError('dmscript.global: failed to create constant: ' + It.FName + ' = ' +
+              It.FValue, FB0, It.FName);                { PORT: file, line and text to the error reports }
+          end;
         end
         else if not Reload then
           Sub_0051A538(It.FName + '=' + It.FValue, TDSConstant(E))
@@ -1292,7 +1317,11 @@ begin
                 F88.Sub_0089DD90(Owner);
             end
             else
+            begin
               Sub_008CECB0('LoadGlobal() - failed to create class: ' + It.FName);
+              OC3Diag.DiagScriptDefinitionError('dmscript.global: failed to create class: ' + It.FName, FB0,
+                It.FName);                              { PORT }
+            end;
           end;
         end
         else if C then
@@ -1315,6 +1344,8 @@ begin
               begin
                 FreeMem(P);
                 Sub_008CECB0('LoadGlobal() - failed to create variable: ' + It.FName + '=' + It.FValue);
+                OC3Diag.DiagScriptDefinitionError('dmscript.global: failed to create variable: ' + It.FName + ' = ' +
+                  It.FValue, FB0, It.FName);            { PORT }
               end
               else
                 F84.Sub_0089DD90(Comp);
@@ -1366,6 +1397,10 @@ begin
       end;
     end;
     Sub_0070816C(Framework, Node);
+    if Included <> nil then                       { PORT: the file of the code block, for the error reports }
+      gDiagFrameworkFile := Framework
+    else
+      gDiagFrameworkFile := Path;
     if Sub_004C3FAC then
       Sub_004C3FB8.FMods.FDisabled := SavedDisabled;
     Sub_007089B8(Node, Reload);
@@ -1608,7 +1643,11 @@ begin
   begin
     if not Reload then
       F49 := True;
+    OC3Diag.DiagCompileContext := 'global scripts (CompileFramework)';  { PORT }
+    OC3Diag.DiagCompileCodeFile := gDiagFrameworkFile;
     F94 := Sub_0070653C(F90, Sub_00706508(ADebug, ARange));
+    OC3Diag.DiagCompileContext := '';
+    OC3Diag.DiagCompileCodeFile := '';
     F49 := False;
     if A and Reload then
       F94.Sub_0051D464;

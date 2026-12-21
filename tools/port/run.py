@@ -14,6 +14,7 @@ import argparse
 import ctypes
 import ctypes.wintypes as wt
 import os
+import re
 import shutil
 import struct
 import subprocess
@@ -148,8 +149,12 @@ class BITMAPINFOHEADER(ctypes.Structure):
                 ('biClrUsed', wt.DWORD), ('biClrImportant', wt.DWORD)]
 
 
+SCREEN_FALLBACK = True
+
+
 def shot(h, path):
-    """PrintWindow (works for covered windows); if it gives a black image (OpenGL), copy from the screen."""
+    """PrintWindow (works for covered windows); if it gives a black image (OpenGL), copy from the screen
+    (not in --quiet runs: the screen there shows the user's own windows)."""
     l, t, r, b = rect(h)
     w, hh = r - l, b - t
     if w <= 0 or hh <= 0 or w * hh > 40_000_000:
@@ -166,7 +171,7 @@ def shot(h, path):
         return bytes(buf)
     user32.PrintWindow(h, mdc, 2)
     data = grab()
-    if not any(data[i] for i in range(0, len(data), 997)):
+    if SCREEN_FALLBACK and not any(data[i] for i in range(0, len(data), 997)):
         gdi32.BitBlt(mdc, 0, 0, w, hh, sdc, l, t, 0x00CC0020)
         data = grab()
     gdi32.DeleteObject(bmp)
@@ -174,6 +179,43 @@ def shot(h, path):
     user32.ReleaseDC(0, sdc)
     png(path, w, hh, data)
     return True
+
+
+QUIET_NAME = 'CossacksTest'          # the game reads <exe name>.ini: its own ini and its own profile folder
+QUIET_PROFILE = 'oc3test'
+
+
+def set_key(text, key, value):
+    """key = value lines of the game's text formats (the first one)."""
+    return re.sub(r'(?m)^(\s*' + re.escape(key) + r'\s*=\s*).*$', lambda m: m.group(1) + value, text, count=1)
+
+
+def prepare_quiet(game):
+    """A test copy that keeps out of the user's way: CossacksTest.exe reads CossacksTest.ini, whose save folder
+    is Documents/oc3test: a window of 800x600 in the corner, no sound, the lowest graphics. The user's
+    cossacks.ini and profile are not touched; the test profile is made once from the user's one."""
+    ini = (game / 'cossacks.ini').read_text(encoding='latin-1')
+    ini = re.sub(r'(?m)^(\s*GameSaveDirectoryPath\s*=).*$', r'\1' + QUIET_PROFILE, ini, count=1)
+    (game / (QUIET_NAME + '.ini')).write_text(ini, encoding='latin-1')
+    docs = Path(os.environ.get('USERPROFILE', '')) / 'Documents'
+    src = docs / re.search(r'(?m)^\s*GameSaveDirectoryPath\s*=\s*(\S+)', (game / 'cossacks.ini').read_text(
+        encoding='latin-1')).group(1)
+    dst = docs / QUIET_PROFILE
+    if not dst.exists() and src.exists():
+        shutil.copytree(src, dst)
+    res = dst / 'resource.lib'
+    if res.exists():
+        t = res.read_text(encoding='latin-1')
+        res.write_text(set_key(t, 'DisplayMode', 'dmWindow'), encoding='latin-1')
+    for cfg in dst.glob('profiles/*/profile.cfg'):
+        t = cfg.read_text(encoding='latin-1')
+        for k, v in (('Width', '800'), ('Height', '600'), ('HDRType', 'htNone'), ('DOFEnable', 'False'),
+                     ('SSAOEnable', 'False'), ('FXAAEnable', 'False'), ('AntiAliasing', 'aaNone'),
+                     ('WaterReflection', 'wrmLow'), ('ShadowMapEnabled', 'False'),
+                     ('PFX', 'False'), ('svgMusic', '0'), ('svgAmbient', '0'), ('svgSFX', '0'), ('svgVoice', '0'),
+                     ('svgInterface', '0'), ('Master', '0')):
+            t = set_key(t, k, v)
+        cfg.write_text(t, encoding='latin-1')
 
 
 def newest_log(game):
@@ -196,12 +238,23 @@ def main():
                          'the last ones before an error box or the exit are the interesting ones')
     ap.add_argument('--auto-ok', action='store_true')
     ap.add_argument('--keep', action='store_true')
+    ap.add_argument('--quiet', action='store_true',
+                    help='keep out of the user\'s way: a copy CossacksTest.exe with its own ini and profile '
+                         '(Documents/oc3test): an 800x600 window in the corner, shown without the focus, no '
+                         'sound, the lowest graphics; no screen copies in the screenshots')
     ap.add_argument('args', nargs='*', help='command line of the game')
     a = ap.parse_args()
+    # development runs show the error window of OC3Diag (off by default for players) unless told otherwise
+    if not any(x.lower() in ('-errordialog', '-noerrordialog') for x in a.args):
+        a.args = ['-errordialog'] + a.args
     game, exe = Path(a.game), Path(a.exe)
     out = ROOT / '.local/port/runs' / time.strftime('%Y%m%d-%H%M%S')
     out.mkdir(parents=True, exist_ok=True)
-    target = game / 'Cossacks.exe'
+    target = game / ((QUIET_NAME if a.quiet else 'Cossacks') + '.exe')
+    if a.quiet:
+        global SCREEN_FALLBACK
+        SCREEN_FALLBACK = False
+        prepare_quiet(game)
     for name in ('steam_api.dll', 'steamwrap.dll'):
         if (game / name).exists():
             print(f'warning: {name} is in the game folder (Steam would attach)')
@@ -212,21 +265,35 @@ def main():
                 shutil.copy2(exe, target)
             except PermissionError:
                 # a finished run can keep the image mapped; a mapped exe can still be renamed
-                stale = target.with_name(f'Cossacks.stale-{int(time.time())}.exe')
+                stale = target.with_name(f'{target.stem}.stale-{int(time.time())}.exe')
                 target.rename(stale)
                 print(f'note: {target.name} was in use, renamed to {stale.name}')
                 shutil.copy2(exe, target)
     except PermissionError:
         sys.exit(f'cannot replace {target}: it is in use (a previous run still holds it)')
-    for old in game.glob('Cossacks.stale-*.exe'):
+    # a release build keeps its debug information in Cossacks.dbg (-Xg): the error reports read it from there
+    dbg, target_dbg = exe.with_suffix('.dbg'), target.with_suffix('.dbg')
+    if dbg.exists() and dbg.stat().st_mtime >= exe.stat().st_mtime - 60:
+        shutil.copy2(dbg, target_dbg)
+    elif target_dbg.exists():
+        target_dbg.unlink()
+    for old in list(game.glob('Cossacks.stale-*.exe')) + list(game.glob(QUIET_NAME + '.stale-*.exe')):
         try:
             old.unlink()
         except OSError:
             pass
     old_log = newest_log(game)
+    diag_dir = game / 'logs'
+    old_diag = set(diag_dir.glob('*')) if diag_dir.exists() else set()
     old_lines = old_log.read_text(errors='replace').splitlines() if old_log else []
     if a.no_gdb:
-        proc = subprocess.Popen([str(target)] + a.args, cwd=game)
+        si = None
+        if a.quiet:
+            # the first ShowWindow of the game takes this: its window comes up without taking the focus
+            si = subprocess.STARTUPINFO()
+            si.dwFlags |= subprocess.STARTF_USESHOWWINDOW
+            si.wShowWindow = 4                   # SW_SHOWNOACTIVATE
+        proc = subprocess.Popen([str(target)] + a.args, cwd=game, startupinfo=si)
         gdb_txt = None
     else:
         cmds = out / 'gdb-cmds.txt'
@@ -248,10 +315,16 @@ def main():
     print(f'run: {out}')
     while time.time() - t0 < a.seconds and proc.poll() is None:
         if game_pid is None:
-            pids = [proc.pid] if a.no_gdb else descendants(proc.pid, 'Cossacks.exe')
+            pids = [proc.pid] if a.no_gdb else descendants(proc.pid, target.name)
             game_pid = pids[0] if pids else None
         if game_pid:
             for h in windows_of({game_pid}):
+                if a.quiet and cls(h) == 'Window':
+                    l, t, r, b = rect(h)
+                    if r - l > 900 or b - t > 700:
+                        # the game maximizes its window: back to 800x600 in the corner, under the other windows
+                        user32.ShowWindow(h, 4)                       # SW_SHOWNOACTIVATE: not maximized
+                        user32.SetWindowPos(h, 1, 0, 0, 800, 600, 0x0010)   # HWND_BOTTOM, SWP_NOACTIVATE
                 d = describe(h)
                 key = (d['title'], d['class'], d['size'], tuple(d['texts']))
                 if seen.get(h) != key:
@@ -297,6 +370,16 @@ def main():
         summary += [f'--- log {log.name}: {len(lines)} lines, {len(errs)} ERROR'] + lines[:15]
         if len(lines) > 15:
             summary += ['...'] + lines[-25:]
+        summary.append('')
+    # error reports of the game (OC3Diag): logs\crash_*.txt, crash_*.dmp, session_*.log
+    new_diag = sorted(set(diag_dir.glob('*')) - old_diag) if diag_dir.exists() else []
+    if new_diag:
+        summary.append(f'--- error reports ({len(new_diag)} new files in {diag_dir})')
+        for f in new_diag:
+            summary.append(f'{f.name} ({f.stat().st_size} bytes)')
+            if f.suffix in ('.txt', '.log'):
+                t = f.read_text(errors='replace').splitlines()
+                summary += ['    ' + l for l in t[:60]] + (['    ...'] if len(t) > 60 else [])
         summary.append('')
     summary += ['--- windows'] + events + ['', '--- screenshots'] + [str(p) for p in shots_taken]
     (out / 'summary.txt').write_text('\n'.join(summary), encoding='utf-8')

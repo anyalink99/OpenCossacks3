@@ -327,7 +327,7 @@ implementation
 uses
   SysUtils, Windows, debug, OSWApplicationFileIO, OSWSerializer, ValueReader, XButton, XFont, XWideFont, XGuiScroll,
   XGuiComboBox, XGuiPageControl, XGuiBackground, XMaterialLibraryInterface, XCmd, XLan, XProject, GameUnit214,
-  XDScriptLan, XDScriptMisc;
+  XDScriptLan, XDScriptMisc, OC3Diag;
 
 const
   { 0x8FA55C }
@@ -457,6 +457,7 @@ begin
     FOwner.FProgressTime := Frac(FOwner.FProgressTime);
   except
     debug.Sub_008CECB0('OnException: ProgressGUI');
+    OC3Diag.DiagHandled('OnException: ProgressGUI');   { PORT: details to the session log }
     if FOwner.FScene <> nil then
       FOwner.FScene.Sub_004CFF0C;
   end;
@@ -470,6 +471,7 @@ begin
       FOwner.Sub_007704C8;
   except
     debug.Sub_008CECB0('OnException: ProgressKey');
+    OC3Diag.DiagHandled('OnException: ProgressKey');   { PORT: details to the session log }
     if FOwner.FScene <> nil then
       FOwner.FScene.Sub_004CFF0C;
   end;

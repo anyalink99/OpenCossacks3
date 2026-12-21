@@ -94,7 +94,257 @@ implementation
 uses OC3Random, Graphics, OSWApplicationFileIO, OSWCrossPlatform, OSWGeometry, OSWSerializer, OSWUtils,
   OSWScene, OSWTexture, OSWVectorTypes, OSWFullScreenViewer, OSWCadencer, XProject, XViewer, XTypes, XResource,
   XLocaleTable, XWideTable, XHardwareInfo, XDMScript, XLan, XRecordManager, GameUnit296, DPIAwareness, frmConfig,
-  frmHelloScreen, debug, XDScriptMisc, GameUnit352;
+  frmHelloScreen, debug, XDScriptMisc, GameUnit352, OSWMod, OC3Diag, DSProgram;
+
+{ PORT: the active mods, for the error reports of OC3Diag }
+function DiagMods: string;
+var
+  I: Integer;
+  M: TOSWModLib;
+begin
+  Result := '';
+  if (OSWApplicationFileIO.vAFIO = nil) or (OSWApplicationFileIO.vAFIO.FMods = nil) then Exit;
+  for I := 0 to OSWApplicationFileIO.vAFIO.FMods.Sub_0089339C - 1 do
+  begin
+    M := OSWApplicationFileIO.vAFIO.FMods.Sub_008933A4(I);
+    if (M = nil) or M.FDisabled then Continue;
+    if Result <> '' then Result := Result + ', ';
+    Result := Result + M.Sub_00892900;
+    if M.FFileID <> 0 then
+      Result := Result + ' (' + IntToStr(M.FFileID) + ')';
+  end;
+  if Result = '' then Result := 'none';
+end;
+
+{ PORT: reads a game file for the error reports the way the game reads it (mods, then .pak files and the game
+  folder), and says where it came from }
+function DiagReadFile(const Name: string; out Text, Origin: string): Boolean;
+var
+  I: Integer;
+  M: TOSWModLib;
+  Rel: AnsiString;
+begin
+  Result := OSWApplicationFileIO.Sub_004C3618(Name);
+  Text := '';
+  Origin := '';
+  if not Result then Exit;
+  Text := OSWUtils.Sub_0089A764(Name);
+  Origin := 'game data';
+  if (OSWApplicationFileIO.vAFIO <> nil) and (OSWApplicationFileIO.vAFIO.FMods <> nil) and
+    not OSWApplicationFileIO.vAFIO.FMods.FDisabled then
+  begin
+    Rel := OSWApplicationFileIO.vAFIO.FMods.Sub_008940FC(Name);
+    for I := OSWApplicationFileIO.vAFIO.FMods.Sub_0089339C - 1 downto 0 do
+    begin
+      M := OSWApplicationFileIO.vAFIO.FMods.Sub_008933A4(I);
+      if (M <> nil) and not M.FDisabled and (M.Sub_00892AB4(Rel) >= 0) then
+      begin
+        Origin := 'mod ' + M.Sub_00892900;
+        Break;
+      end;
+    end;
+  end;
+end;
+
+{ PORT: test errors, to check the error window and the reports.
+  -diagtest:<kind> makes one error 3 s after the start-up; in development builds (OC3DEVBUILD) and with the switch
+  -diagkeys, Ctrl+Shift+<digit> makes one at any time (the keys of the main row; Windows keeps Ctrl+Shift+0 for
+  the keyboard layouts):
+    1 av           access violation in the main loop (the game may go on)
+    2 handled      exception the game catches itself: only a line in logs\session_*.log, no window
+    3 script       script compile error
+    4 scriptfault  division by zero inside script code (script call stack)
+    5 divzero      integer division by zero in the engine
+    6 index        list index out of bounds (EListError, a Pascal exception)
+    7 oom          out of memory (a 1.9 GB allocation); critical: a dump is written
+    8 stack        stack overflow (endless recursion); critical
+    9 fatal        fault in a thread nobody handles: the game ends
+  -diagtest:raise makes a plain Pascal exception (EConvertError).
+  The same builds look for logs\diagtest.txt twice a second: a file with a kind (or a digit of the list) makes
+  that error and is removed; for automated runs that should not take the focus to press keys. }
+const
+  cDiagTestKinds: array['1'..'9'] of string =
+    ('av', 'handled', 'script', 'scriptfault', 'divzero', 'index', 'oom', 'stack', 'fatal');
+
+type
+  TDiagSelfTest = class
+    Kind: string;
+    Timer: TTimer;
+    procedure Run(Sender: TObject);
+    procedure Poll(Sender: TObject);
+  end;
+
+var
+  DiagKeyTest: TDiagSelfTest = nil;
+  DiagKeyHook: HHOOK = 0;
+
+function DiagSelfTestThread(P: Pointer): PtrInt;
+begin
+  PInteger(PtrUInt($20))^ := 1;
+  Result := 0;
+end;
+
+function DiagSelfTestRecurse(N: Integer): Integer;
+var
+  Pad: array[0..1023] of Byte;
+begin
+  Pad[N and 1023] := N;
+  Result := DiagSelfTestRecurse(N + 1) + Pad[(N + 7) and 1023];
+end;
+
+procedure TDiagSelfTest.Run(Sender: TObject);
+var
+  Prog: TDSProgram;
+  P: Pointer;
+  A, B: Integer;
+  L: TList;
+begin
+  Timer.Enabled := False;
+  OC3Diag.DiagSessionWrite('diagnostics self test: ' + Kind);
+  if Kind = 'av' then
+    PInteger(PtrUInt($10))^ := 1
+  else if Kind = 'raise' then
+    raise EConvertError.Create('diagnostics self test (' + Kind + ')')
+  else if Kind = 'handled' then
+    try
+      raise EListError.Create('diagnostics self test (handled): the game catches this one');
+    except
+      OC3Diag.DiagHandled('diagnostics self test (handled by the game)');
+    end
+  else if Kind = 'script' then
+  begin
+    OC3Diag.DiagCompileContext := 'diagnostics self test';
+    Prog := XDMScript.Sub_00705944.Sub_0070653C('var a: Integer;'#13#10'begin'#13#10'  a := ;'#13#10'end', $80);
+    OC3Diag.DiagCompileContext := '';
+    Prog.Free;
+  end
+  else if Kind = 'scriptfault' then
+  begin
+    OC3Diag.DiagCompileContext := 'diagnostics self test';
+    Prog := XDMScript.Sub_00705944.Sub_0070653C('var a, b: Integer;'#13#10'begin'#13#10'  a := 1;'#13#10 +
+      '  b := 0;'#13#10'  a := a div b;'#13#10'end', $80);
+    OC3Diag.DiagCompileContext := '';
+    if Prog <> nil then
+      try
+        Prog.Sub_0051D464;
+      finally
+        Prog.Free;
+      end;
+  end
+  else if Kind = 'divzero' then
+  begin
+    A := Length(Kind);
+    B := A - Length(Kind);
+    A := A div B;
+    Timer.Tag := A;
+  end
+  else if Kind = 'oom' then
+  begin
+    GetMem(P, $78000000);
+    FreeMem(P);
+  end
+  else if Kind = 'index' then
+  begin
+    L := TList.Create;
+    try
+      L.Add(nil);
+      Timer.Tag := PtrInt(L[Length(Kind)]);
+    finally
+      L.Free;
+    end;
+  end
+  else if Kind = 'stack' then
+    Timer.Tag := DiagSelfTestRecurse(0)
+  else if Kind = 'fatal' then
+    BeginThread(@DiagSelfTestThread, nil);
+end;
+
+{ logs\diagtest.txt: a kind or a digit; the error is made here, in the game's message loop }
+procedure TDiagSelfTest.Poll(Sender: TObject);
+var
+  F, S: string;
+  L: TStringList;
+begin
+  F := OC3Diag.DiagLogDir + 'diagtest.txt';
+  if not FileExists(F) then Exit;
+  L := TStringList.Create;
+  try
+    try
+      L.LoadFromFile(F);
+      S := LowerCase(Trim(L.Text));
+    except
+      Exit;                                      { still being written: the next poll }
+    end;
+  finally
+    L.Free;
+  end;
+  if not DeleteFile(F) then Exit;
+  if (Length(S) = 1) and (S[1] in ['1'..'9']) then
+    S := cDiagTestKinds[S[1]];
+  if S = '' then Exit;
+  Kind := S;
+  try
+    Run(nil);                                    { stops the timer: the error leaves this routine }
+  finally
+    Timer.Enabled := True;
+  end;
+end;
+
+function DiagSelfTestCreate(const Kind: string; Delay: Cardinal): TDiagSelfTest;
+begin
+  Result := TDiagSelfTest.Create;
+  Result.Kind := Kind;
+  Result.Timer := TTimer.Create(nil);
+  Result.Timer.Enabled := False;
+  Result.Timer.Interval := Delay;
+  Result.Timer.OnTimer := Result.Run;
+end;
+
+{ Ctrl+Shift+<digit> on the main thread: the hook only notes the kind; the error is made by the timer, in the
+  game's own message loop, as an error of the game would be }
+function DiagKeyHookProc(Code: Integer; W: WPARAM; L: LPARAM): LRESULT; stdcall;
+begin
+  if (Code = HC_ACTION) and (W >= Ord('1')) and (W <= Ord('9')) and (GetKeyState(VK_CONTROL) < 0) and
+    (GetKeyState(VK_SHIFT) < 0) and (GetKeyState(VK_MENU) >= 0) then
+  begin
+    { key down without auto repeat: bits 30 and 31 clear }
+    if (L and $C0000000 = 0) and (DiagKeyTest <> nil) and not DiagKeyTest.Timer.Enabled then
+    begin
+      DiagKeyTest.Kind := cDiagTestKinds[Chr(W)];
+      DiagKeyTest.Timer.Enabled := True;
+    end;
+    Exit(1);                                     { the game does not get these keys }
+  end;
+  Result := CallNextHookEx(DiagKeyHook, Code, W, L);
+end;
+
+procedure DiagSelfTestStart;
+var
+  I: Integer;
+  Keys: Boolean;
+begin
+  Keys := {$IFDEF OC3DEVBUILD} True {$ELSE} False {$ENDIF};
+  for I := 1 to ParamCount do
+    if Pos('-diagtest:', LowerCase(ParamStr(I))) = 1 then
+      DiagSelfTestCreate(LowerCase(Copy(ParamStr(I), 11, MaxInt)), 3000).Timer.Enabled := True
+    else if SameText(ParamStr(I), '-diagkeys') then
+      Keys := True
+    else if SameText(ParamStr(I), '-nodiagkeys') then
+      Keys := False;
+  if Keys and OC3Diag.DiagEnabled and (DiagKeyHook = 0) then
+  begin
+    with DiagSelfTestCreate('', 500) do
+    begin
+      Timer.OnTimer := Poll;
+      Timer.Enabled := True;
+    end;
+    DiagKeyTest := DiagSelfTestCreate('', 1);
+    DiagKeyHook := SetWindowsHookExW(WH_KEYBOARD, @DiagKeyHookProc, 0, GetCurrentThreadId);
+    if DiagKeyHook <> 0 then
+      OC3Diag.DiagSessionWrite('test errors on Ctrl+Shift+<digit>: 1 av, 2 handled, 3 script, ' +
+        '4 scriptfault, 5 divzero, 6 index, 7 oom, 8 stack, 9 fatal');
+  end;
+end;
 
 const
   { the colour constant passed for the ambient colour (0x8F590C, white) }
@@ -161,6 +411,7 @@ var
   P: TXProject;
   V: TXViewer;
   W: WideString;
+  ScriptMsg: AnsiString;                         { PORT }
 begin
   if Mode = 1 then
   begin
@@ -203,11 +454,20 @@ begin
   FProject := TXProject.Create(MainForm, 'data\projects\project.main.prj', Windowed, MainForm.Handle, Self);
   P := Prj(FProject);
   P.Cadencer.Enabled := False;
+  { PORT: with the diagnostics on, the native text goes to the OC3Diag window with the errors and the session log }
+  ScriptMsg := '';
   if XDMScript.Sub_00705944.F48 and (OSWApplicationFileIO.vAFIO <> nil) and
     (OSWApplicationFileIO.vAFIO.FMods.Count > 0) then
-    ShowMessage('Warning. Error compiling scripts. Try to disable some mods via Mod Manager or verify steam cache.')
+    ScriptMsg := 'Warning. Error compiling scripts. Try to disable some mods via Mod Manager or verify steam cache.'
   else if XDMScript.Sub_00705944.F48 then
-    ShowMessage('Warning. Error compiling scripts. Try to verify steam cache.');
+    ScriptMsg := 'Warning. Error compiling scripts. Try to verify steam cache.';
+  if ScriptMsg <> '' then
+    if OC3Diag.DiagEnabled and OC3Diag.DiagShowDialog then
+      OC3Diag.DiagScriptErrorsDialog(ScriptMsg)
+    else
+      ShowMessage(ScriptMsg);
+  OC3Diag.DiagStartupDone := True;
+  DiagSelfTestStart;                                                     { PORT }
   Application.Title := P.Resource.LocaleTable.Sub_005DDBE8('CORE.APP.TITLE');
   if Application.Title = '' then
   begin
@@ -347,6 +607,10 @@ begin
   MaxHost := 0;
   DisableHost := False;
   ModalResult_ := mrOk;
+  { PORT: OC3Diag settings: the Diagnostics.* keys are added to cossacks.ini (with comments) when missing }
+  OC3Diag.DiagEnsureSettingsFile(ExtractFilePath(Application.ExeName) + 'cossacks.ini');
+  OC3Diag.DiagModsInfo := DiagMods;
+  OC3Diag.DiagReadFile := DiagReadFile;
   Doc := TOSWParserEx.Create;
   if Doc.Sub_008990CC('cossacks.ini') and (Doc.Sub_0089909C > 0) then
   begin
@@ -354,6 +618,12 @@ begin
     debug.LogFileRoot := Doc.Sub_008990A4(0).Sub_008967B4('LogFileRoot', debug.LogFileRoot);
     debug.LogFileName := Doc.Sub_008990A4(0).Sub_00896BAC('LogFileName', debug.LogFileName);
     FHideHelloScreen := Doc.Sub_008990A4(0).Sub_008967B4('HideHelloScreen', False);
+    with Doc.Sub_008990A4(0) do                                            { PORT }
+      OC3Diag.DiagApplySettings(Sub_008967B4('Diagnostics.Enabled', OC3Diag.DiagEnabled),
+        Sub_008967B4('Diagnostics.ScriptTrace', OC3Diag.DiagScriptTrace),
+        Sub_008967B4('Diagnostics.ErrorDialog', OC3Diag.DiagShowDialog),
+        Sub_008967B4('Diagnostics.FullDump', OC3Diag.DiagFullDump),
+        Sub_00896A8C('Diagnostics.MaxDumps', OC3Diag.DiagMaxDumps));
   end;
   Doc.Free;
   if OSWUtils.Sub_0089B514 then

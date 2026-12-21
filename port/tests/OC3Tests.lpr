@@ -10,7 +10,7 @@ program OC3Tests;
 uses
   Interfaces, // LCL widgetset: the game units pull in LCL
   Classes, SysUtils, consoletestrunner,
-  TestScriptConstants;
+  TestScriptConstants, TestDiag;
 
 var
   App: TTestRunner;

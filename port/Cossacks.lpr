@@ -12,6 +12,7 @@ program Cossacks;
 uses
   Interfaces, // LCL widgetset first
   Windows, SysUtils, Forms,
+  OC3Diag, OC3DiagWindow, OC3DiagLCL, // port: error window, logs\ and dumps (port/diag)
   SysDEP,
   OSWZipFile,
   OSWFileStream,
@@ -331,6 +332,7 @@ var
   FileIO: TOSWApplicationFileIO;
 
 begin
+  OC3DiagLCL.DiagHookApplication;  { port: errors of the main loop go to the error window }
   DEPStartup;
   if not IsNXLayerSet('') then
     NXLayerSet := SetNXLayer('')

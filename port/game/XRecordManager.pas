@@ -142,7 +142,7 @@ implementation
 
 uses SysUtils, debug, OSWSerializer, OSWMisc, OSWScene, OSWCadencer, OSWApplicationFileIO, XMath, XProject,
   XGroup, XGameObject, XGameObjectsGrid, XPlayer, XSpacePartition, XAnimation, XDateTimeManager, XDScriptMisc,
-  XGui, XTrackPoint, XWallConstructor, XCastleCollection;
+  XGui, XTrackPoint, XWallConstructor, XCastleCollection, OC3Diag;
 
 { PORT: raw access to fields of classes whose declaration has no named field there yet (32-bit layout). }
 function RawPtr(Obj: Pointer; Ofs: Integer): Pointer; inline;
@@ -1555,6 +1555,7 @@ begin
     end;
   except
     debug.Sub_008CECB0('OnException: ActionExecutePackage');
+    OC3Diag.DiagHandled('OnException: ActionExecutePackage');   { PORT: details to the session log }
     Prj(Self).Sub_0071749C;
     Result := False;
     Exit;
@@ -1956,6 +1957,7 @@ begin
     if Ord(Prj(Self).FMode) = 2 then Prj(Self).GetGuiBaseControl.Sub_0076D394(Self, AClient);
   except
     debug.Sub_008CECB0('OnException: DoLanClientConnect');
+    OC3Diag.DiagHandled('OnException: DoLanClientConnect');   { PORT: details to the session log }
     Prj(Self).Sub_0071749C;
   end;
 end;
@@ -1967,6 +1969,7 @@ begin
     if Ord(Prj(Self).FMode) = 2 then Prj(Self).GetGuiBaseControl.Sub_0076D418(Self, AClient);
   except
     debug.Sub_008CECB0('OnException: DoLanClientDisconnect');
+    OC3Diag.DiagHandled('OnException: DoLanClientDisconnect');   { PORT: details to the session log }
     Prj(Self).Sub_0071749C;
   end;
 end;
@@ -1978,6 +1981,7 @@ begin
     if Ord(Prj(Self).FMode) = 2 then Prj(Self).GetGuiBaseControl.Sub_0076D208(Self, AClient);
   except
     debug.Sub_008CECB0('OnException: DoLanClientInfoChanged');
+    OC3Diag.DiagHandled('OnException: DoLanClientInfoChanged');   { PORT: details to the session log }
     Prj(Self).Sub_0071749C;
   end;
 end;
@@ -1989,6 +1993,7 @@ begin
     if Ord(Prj(Self).FMode) = 2 then Prj(Self).GetGuiBaseControl.Sub_0076D310(Self, AClient);
   except
     debug.Sub_008CECB0('OnException: DoLanError');
+    OC3Diag.DiagHandled('OnException: DoLanError');   { PORT: details to the session log }
     Prj(Self).Sub_0071749C;
   end;
 end;
@@ -2000,6 +2005,7 @@ begin
     if Ord(Prj(Self).FMode) = 2 then Prj(Self).GetGuiBaseControl.Sub_0076D49C(Self, Integer(PtrInt(AClient)));  { the game passes the client reference as the Id }
   except
     debug.Sub_008CECB0('OnException: DoLanTerminated');
+    OC3Diag.DiagHandled('OnException: DoLanTerminated');   { PORT: details to the session log }
     Prj(Self).Sub_0071749C;
   end;
 end;
@@ -2011,6 +2017,7 @@ begin
     if Ord(Prj(Self).FMode) = 2 then Prj(Self).GetGuiBaseControl.Sub_0076D1D0(Self);
   except
     debug.Sub_008CECB0('OnException: DoOnChangeServersList');
+    OC3Diag.DiagHandled('OnException: DoOnChangeServersList');   { PORT: details to the session log }
     Prj(Self).Sub_0071749C;
   end;
 end;
@@ -2022,6 +2029,7 @@ begin
     if Ord(Prj(Self).FMode) = 2 then Prj(Self).GetGuiBaseControl.Sub_0076D28C(Self, AClient);
   except
     debug.Sub_008CECB0('OnException: DoLanOnParserReceive');
+    OC3Diag.DiagHandled('OnException: DoLanOnParserReceive');   { PORT: details to the session log }
     Prj(Self).Sub_0071749C;
   end;
 end;
@@ -2033,6 +2041,7 @@ begin
     if Ord(Prj(Self).FMode) = 2 then Prj(Self).GetGuiBaseControl.Sub_0076D534(Self);
   except
     debug.Sub_008CECB0('OnException: DoLanOnReady');
+    OC3Diag.DiagHandled('OnException: DoLanOnReady');   { PORT: details to the session log }
     Prj(Self).Sub_0071749C;
   end;
 end;
@@ -2044,6 +2053,7 @@ begin
     if Ord(Prj(Self).FMode) = 2 then Prj(Self).GetGuiBaseControl.Sub_0076D5EC(Self);
   except
     debug.Sub_008CECB0('OnException: DoLanOnGenerate');
+    OC3Diag.DiagHandled('OnException: DoLanOnGenerate');   { PORT: details to the session log }
     Prj(Self).Sub_0071749C;
   end;
 end;
@@ -2055,6 +2065,7 @@ begin
     if Ord(Prj(Self).FMode) = 2 then Prj(Self).GetGuiBaseControl.Sub_0076D624(Self, AClient);
   except
     debug.Sub_008CECB0('OnException: DoLanOnLoaded');
+    OC3Diag.DiagHandled('OnException: DoLanOnLoaded');   { PORT: details to the session log }
     Prj(Self).Sub_0071749C;
   end;
 end;
@@ -2066,6 +2077,7 @@ begin
     if Ord(Prj(Self).FMode) = 2 then Prj(Self).GetGuiBaseControl.Sub_0076D56C(Self, Byte(Code));
   except
     debug.Sub_008CECB0('OnException: DoLanOnCommand');
+    OC3Diag.DiagHandled('OnException: DoLanOnCommand');   { PORT: details to the session log }
     Prj(Self).Sub_0071749C;
   end;
 end;

@@ -74,3 +74,42 @@
 - To check: the 8 "Function result does not seem to be set" warnings of the full build (`XDScriptGameObject`,
   `XDScriptProject`, `OSWRegExpr`), the remaining native-offset accesses (`DSDebugger`, `frmStateMachines`,
   `OSWSound`, `XCliff`), and the order of token reads in `DSManager` against the native code.
+
+## Error reports for players (port/diag)
+- On an error of the program or of a script the game writes a report; with `Diagnostics.ErrorDialog = true`
+  (off by default for players; without it the game shows its usual messages; on in development builds,
+  `build.py --debug` defines `OC3DEVBUILD`, and in `run.py` test runs, which pass `-errordialog`) it also shows a window (`OC3DiagWindow`) with
+  the error, the place and the stack. The game goes on behind it: the window opens without taking the focus and
+  is run by the game's message loop; later errors while it is open go into the same window (a count in its
+  title). Buttons: copy the report, open the logs folder, ignore this error, ignore all errors for the session,
+  close, quit. After the window is closed no new one opens for 2 minutes (10 s in development builds). A fatal
+  error has a modal window, and the process ends right after it (no unit finalization while other threads run).
+- Limits for errors by the hundred: a repeated error is a line in the session log (times 2..10, then every
+  100th); at most 50 reports and 3 dumps per session (later errors are lines); a session log stops at 50 MB;
+  the logs of the last 20 sessions, 50 reports and 10 dumps are kept. Without the window the game's own
+  message box is shown for the first error only.
+  Files go to `logs\` next to the game: `crash_*.txt` (report), `crash_*.dmp` (minidump, critical errors only:
+  faults of the OS, faults in generated script code, memory and stack errors), `session_*.log` (errors the game
+  handles itself, script compile errors). A repeated error is written once; old files are pruned.
+- Native stacks: file, line and routine from `OC3DiagSymbols` (line table and COFF symbols read once from the exe,
+  or from `Cossacks.dbg` of a release build when it lies next to the exe); every frame also has module+offset.
+- Release builds (`-Xg`): the debug information goes to `Cossacks.dbg`, which players do not get (ship only
+  `Cossacks.exe`). The exe names it in `.gnu_debuglink` with its CRC-32; reports and the window print that as
+  the build id (`Cossacks.dbg crc32 XXXXXXXX`). `build.py` keeps each release `.dbg` in `.local/port/symbols` as
+  `Cossacks-<crc>.dbg`; `OC3Symbolize <report.txt> .local/port/symbols` (built from `port/diag/OC3Symbolize.lpr`)
+  adds files, lines and routines to the offsets of a player's report or of text copied from the window.
+- Scripts: compile errors and faults name the file and its line, with the text around it: the code block of a
+  state's `.inc`/`.aix`, the code block of `dmscript.source`, each `.script` of its `files` list (found from the
+  `//#include<...>` lines of the joined source), definitions of `dmscript.global`; a file a mod replaced is named
+  as the mod's. Faults inside running script code also show the script call stack (statement trace, compile
+  option $40; costs about 1-2 ns per script statement).
+- Settings: `Diagnostics.*` keys in `cossacks.ini` (added with comments when missing): Enabled, ScriptTrace,
+  ErrorDialog, FullDump, MaxDumps. Paths in reports are relative to the game folder or written as %USERPROFILE%
+  etc.
+- Test errors: `Cossacks.exe -diagtest:<kind>` (av, raise, handled, script, scriptfault, divzero, index, oom, stack,
+  fatal) 3 s after the start; in development builds (and with `-diagkeys`) Ctrl+Shift+1..9 at any time:
+  1 av, 2 handled, 3 script, 4 scriptfault, 5 divzero, 6 index, 7 oom, 8 stack, 9 fatal (the list is also written
+  to the session log); the same builds read `logs\diagtest.txt` (a kind or a digit) twice a second, for
+  automated runs. `run.py --quiet` runs a copy `CossacksTest.exe` with its own ini and profile (an 800x600
+  window in the corner under the other windows, no focus, no sound, the lowest graphics). Unit tests in
+  `port/tests/TestDiag.pas`.

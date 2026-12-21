@@ -303,7 +303,7 @@ function Sub_008644AC(Machine: TXStateMachine): Integer; inline;
 implementation
 
 uses StrUtils, OSWUtils, OSWApplicationFileIO, ValueReader, debug, XHash, DSProgram, XDMScript, XProject, XRecordManager,
-  XStateMachineLibrary;
+  XStateMachineLibrary, OC3Diag;
 
 const
   cStackFlagsSet = 3;          { byte at $00865454 }
@@ -1454,7 +1454,17 @@ begin
   begin
     Text := FCode.Text;
     Options := Sub_008649F8;
+    OC3Diag.DiagCompileContext := 'script state ''' + FName + '''';  { PORT }
+    { PORT: the file that holds the code: the state's own file (.inc), else the machine's file (.aix) }
+    if Sub_00864888 and (FUsedFileName <> '') then
+      OC3Diag.DiagCompileCodeFile := FUsedFileName
+    else if FOwner <> nil then
+      OC3Diag.DiagCompileCodeFile := FOwner.FFileScript
+    else
+      OC3Diag.DiagCompileCodeFile := '';
     FProgram := XDMScript.Sub_00705944.Sub_0070653C(Text, Options);
+    OC3Diag.DiagCompileContext := '';
+    OC3Diag.DiagCompileCodeFile := '';
     FField0176 := XDMScript.Sub_00705944.F48;
   end;
   FCompiled := True;
