@@ -607,9 +607,11 @@ begin
   begin
     if Abs(GY - IY) < 0.000001 then
     begin
-      { PORT: the original starts from an uninitialised register here; True is the only value that lets the
-        four tests decide. The four tests all query the same cell, as in the original. }
-      Result := True;
+      { The original starts the 2x2 loop from the result register (bl) without setting it. Its only caller
+        (0x7DBAFA in 0x7DB9C8) reaches the call with bl = 0 (the failed 0x7DB468 result), so the loop leaves at
+        once and the answer is False without a cell test. The loop is kept for the record: all four tests query
+        the same cell, as in the original. }
+      Result := False;
       for I := 0 to 1 do
         for J := 0 to 1 do
         begin
