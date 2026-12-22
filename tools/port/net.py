@@ -225,7 +225,14 @@ class Copy:
         t = max(self._mtime + 4, float(int(time.time()) + 4))
         self._mtime = t
         os.utime(tmp, (t, t))
-        os.replace(tmp, self.save / 'bot.script')
+        for k in range(50):
+            try:
+                os.replace(tmp, self.save / 'bot.script')
+                return
+            except PermissionError:                      # the game reads the file at this moment
+                if k == 49:
+                    raise
+                time.sleep(0.05)
 
     def command(self, body, timeout=120):
         self.seq += 1

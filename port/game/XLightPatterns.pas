@@ -43,7 +43,7 @@ type
 
   { The light sources of a pattern (or the blend start state of TXLightPatterns). }
   TXLightSourceDataList = class(TObject)
-  private
+  public { read by the tests }
     FItems: TPersistentObjectList;               { 04 }
     FMainIndex: Integer;                         { 08 }
     FShadowIndex: Integer;                       { 0C }
@@ -109,7 +109,7 @@ type
   { Eighth route (class-metadata-witness-8): own fields evidenced by the installed constructor of each class, which
     creates the persistent object list it stores. }
   TXLensFlareDataList = class(TObject)
-  private
+  public { read by the tests }
     FItems: TPersistentObjectList;
   public
     constructor Create;
@@ -474,6 +474,7 @@ end;
 
 destructor TXLightSourceDataList.Destroy;
 begin
+  Sub_007E6E8C;
   FItems.Free;
   inherited Destroy;
 end;
@@ -853,6 +854,7 @@ end;
 
 destructor TXLensFlareDataList.Destroy;
 begin
+  Sub_007E89F0;
   FItems.Free;
   inherited Destroy;
 end;

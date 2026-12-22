@@ -425,7 +425,7 @@ end;
 
 procedure TXWaterCollection.Sub_008534CC;
 begin
-  FItems.Clear;
+  FItems.Clean;                { VMT +4C: frees the items }
 end;
 
 function TXWaterCollection.Sub_008534D8(Item: TXWaterItem): Integer;

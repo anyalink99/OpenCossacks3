@@ -605,7 +605,7 @@ end;
 procedure TOSWModLibrary.Sub_00893588;
 begin
   Sub_00893538;
-  FItems.Clear;
+  FItems.Clean;                { VMT +4C: frees the items }
   FFileCount := 0;
   Sub_00893554;
 end;

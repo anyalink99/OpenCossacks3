@@ -4316,7 +4316,7 @@ end;
 { 0x4EEC28 }
 procedure TOSWShaderTexEx.Sub_004EEC28;
 begin
-  FItems.Clear;
+  FItems.Clean;                { VMT +4C: frees the items }
 end;
 
 { 0x4EEC34 }

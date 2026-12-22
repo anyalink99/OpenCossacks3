@@ -77,7 +77,7 @@ type
 
   { the static colour tables }
   TXStaticColorTables = class(TObject)
-  private
+  public { read by the tests }
     FTables: TPersistentObjectList;              { 04 }
     FFileName: String;                           { 08 }
   public
@@ -367,6 +367,7 @@ end;
 
 destructor TXStaticColorTables.Destroy;
 begin
+  Sub_005859E4;
   FTables.Free;
   inherited Destroy;
 end;

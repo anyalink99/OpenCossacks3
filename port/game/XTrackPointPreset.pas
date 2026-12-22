@@ -321,7 +321,7 @@ end;
 
 procedure TXTrackPointPreset.Sub_00872124;
 begin
-  FItems.Clear;
+  FItems.Clean;                { VMT +4C: frees the items }
 end;
 
 function TXTrackPointPreset.Sub_00872130(Index: Cardinal): TXTrackPointMoveInfo;
@@ -540,7 +540,7 @@ end;
 
 procedure TXTrackPointLibrary.Sub_008726C0;
 begin
-  FItems.Clear;
+  FItems.Clean;                { VMT +4C: frees the items }
 end;
 
 function TXTrackPointLibrary.Sub_008726CC: Integer;

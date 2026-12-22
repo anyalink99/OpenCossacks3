@@ -427,7 +427,7 @@ end;
 
 procedure TOSWPakCollection.Sub_0089CDCC;
 begin
-  FItems.Clear;
+  FItems.Clean;                { VMT +4C: frees the items }
 end;
 
 function TOSWPakCollection.Sub_0089CDD8: Integer;

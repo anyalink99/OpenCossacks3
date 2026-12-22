@@ -5,7 +5,7 @@
 | Game units in `port/game` | all units of the inventory, `FileLWO` included; no `PORT: TODO` stubs |
 | Full program `OpenCossacks3.lpr` (`OpenCossacks3.exe`, settings in `OpenCossacks3.ini`) | builds and links for `i386-win32` (release, `--debug`, `--checks`, `--heaptrc`); `x86_64-win64` is a compile check |
 | Runs | from a copy of the game data without the Steam DLLs: the main menu, the settings, the editor (units, buildings, ships, minimap; the object tour of 892 objects runs clean), the start of a single player game with computer players |
-| Unit tests `port/tests` | 295, all pass (`build.py --tests`; one test with each fix) |
+| Unit tests `port/tests` | 328, all pass (`build.py --tests`; one test with each fix) |
 | Differential harness | 434 routines of the original exe against the port's, 0 differ under both control words (`build.py --diff`) |
 | Performance | slower than the original, most with many objects on the map; `tools/port/BENCH.md` |
 | Compatibility layer `port/compat` | sockets, UDP, OpenAL, Ogg Vorbis, FMOD 3, zlib, Unicode controls, Delphi 7 `Random` |
@@ -17,15 +17,18 @@
   textures (mill fields).
 - Not checked in a running game: saves and their loading, replays, sound, video, LAN and online play, a game against
   the AI to its end.
-- Not compared with the original: files written by the port (byte for byte; their compression alone is proven
-  equal, `DIFFERENCES.md`), the simulation tick by tick.
-- Script handles of game objects are raw pointers: a new object of the same class in the memory of a destroyed one
-  passes the class check (a table of live objects would close this).
+- Not compared with the original: the simulation tick by tick (saves and replays: `tools/port/SAVES.md`).
+- Script handles of game objects are raw pointers, checked only by the class found there (0x706090). A handle of a
+  destroyed object can name another object in both programs; only the original lets it through before the memory
+  is used again. No such use was seen so far (see "Script handles, freed memory and leaks").
+- The `--checks` build reports a script compile error in `eventunitcontrol.inc` (`10000000*999` does not fit into an
+  Integer), probably through the range check in the constant folding. The other builds compile it.
 - Routines of the Steam API are not ported (the game runs without the Steam DLLs); `@ValInt64` is needed only there.
 - The 3DNow! detection in `OSWGeometry` is not ported, so the scalar paths always run. The original uses 3DNow!
   only on old AMD CPUs.
-- At the exit about 111 MB in 243,000 blocks are not freed (heaptrc); how much of it the original leaves too is not
-  known.
+- At the exit the original leaves about 98 MB in 24,000 blocks and the port the same (see "Script handles, freed
+  memory and leaks"). Each new game leaves the zones of the path topology of the map before, about 1 KB each, also
+  in both.
 
 ## Next steps
 
@@ -201,11 +204,38 @@ The sections below record the work as it went, oldest first; numbers in them are
   hashes, rel32 displacements, IMUL products) turns the checks off locally with `{$PUSH}{$Q-}{$R-} ... {$POP}`;
   access-class casts (protected members) with `{$PUSH}{$OBJECTCHECKS OFF} ... {$POP}` (TestChecksFixes).
 
+## Script handles, freed memory and leaks (2026-12-22)
+- `port/compat/OC3ScriptMem`: GetMem, ReallocMem and FreeMem of the scripts keep the contents of a freed block until
+  the memory is used again, as the original's memory manager does. The computer player's scripts read an army after
+  they freed it (`_ai_ArmyJoin`, `_ai_CreateMinimalArmy`) and found a heap address as the count of its squads. Log
+  lines "TPtrList.GetPointer : index" in 8 minutes of battle: original 0, port before 167; port with the fix 0 in its
+  run of 4.5 minutes (TestScriptMem).
+- `Clear` and `Clean` of `TPersistentObjectList` (VMT +48 forgets the items, +4C frees them) were exchanged or missing
+  in 24 routines. Most lost memory: nearly all of the 220,000 extra blocks at the exit were the state machine
+  library, and `TXDynamicUniforms` lost its items with every destroyed game object that had some. One freed twice:
+  0x707FD4, the global script variables, types and constants, at the exit and at a reload of the global scripts. All
+  497 routines with such a call on either side were compared by address with the machine code: no difference left
+  (TestListItems).
+- Heap at the exit (10^6 bytes, blocks), main menu only: original 97.9 in 23,784; port 111.2 in 243,440 before, 98.3
+  in 25,739 after the first part of the fixes. After one game: original 101.4 in 37,815, port 101.7 in 40,468.
+- Memory in use (MB of 2^20, the free memory of the heap not counted) in the menu after games 1 to 4 of 40 s, each on
+  a new random map: original 304.8, 309.5, 312.2, 314.9; port 327.4, 330.2, 333.0, 349.9. After games 1 to 6 of 10 s:
+  port 329.3, 332.1, 334.9, 349.9, 352.6, 355.4. The growth of about 3 MB a game is the topology zones, which the
+  original loses too. The step of about 12 MB is one streamed sound of the game that stays loaded in the menu after
+  some 5 minutes. The original has the same sound objects there; its count does not show their bytes, because Delphi's
+  TMemoryStream takes its memory from Windows (GlobalAlloc), not from the memory manager. That is also a part of the
+  difference between the two columns. In a peaceful game of 400 s: original 410.7 to 415.2, port 454.5 to 460.0.
+- `port/diag/OC3Handles`: `Diagnostics.HandleCheck = true` counts every use of a handle whose game object was
+  destroyed, with the script line, in the session log. A battle of 4.5 minutes: 41.3 million handles, 1,393 objects
+  destroyed, no stale handle. `Compatibility.HandleGuard = true` keeps the memory of the last 65,536 destroyed objects
+  back, so that a stale handle always gives nil. Both are off by default (TestHandles).
+- Test commands (`logs/diagtest.txt`): `handles` writes the counts of the check, `heap` the bytes in use.
+
 ## Freed objects read by the original (2026-12-21)
 - The original keeps some references past a frame or a tick and reads them after the object was destroyed (the
-  highlight lists, the group data viewer, behaviour, effect, camera and track point targets). Delphi 7's heap kept
-  the old contents, FPC's reuses the memory: the highlight case broke the editor's OpenGL context for good. Destroyed
-  scene objects and groups are now forgotten through `OSWScene.PortSceneObjectDestroyed`,
+  highlight lists, the group data viewer, behaviour, effect, camera and track point targets). The original's heap
+  keeps the old contents, FPC's writes into them: the highlight case broke the editor's OpenGL context for good.
+  Destroyed scene objects and groups are now forgotten through `OSWScene.PortSceneObjectDestroyed`,
   `OSWScene.PortAddSceneObjectDestroyedHook` and `XGroup.PortGroupDestroyed` (TestEditorGLFailure,
   TestStaleReferences, TestStaleReferences2; DIFFERENCES.md).
 - To find more: `build.py --program Cossacks.lpr --target win32 --heaptrc` (heaptrc, freed memory filled with $F0,

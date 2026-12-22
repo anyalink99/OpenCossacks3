@@ -98,7 +98,7 @@ uses
   D7StrFloat, OC3Random, Graphics, OSWApplicationFileIO, OSWCrossPlatform, OSWGeometry, OSWSerializer, OSWUtils,
   OSWScene, OSWTexture, OSWVectorTypes, OSWFullScreenViewer, OSWWin32Viewer, OSWCadencer, XProject, XViewer, XTypes, XResource,
   XLocaleTable, XWideTable, XHardwareInfo, XDMScript, XLan, XRecordManager, GameUnit296, DPIAwareness, frmConfig, D7IniChange,
-  frmHelloScreen, debug, XDScriptMisc, GameUnit352, OSWMod, OC3Diag, OC3Hang, OC3FrameMarker, DSProgram, OSWScreen, XDScriptGui;
+  frmHelloScreen, debug, XDScriptMisc, GameUnit352, OSWMod, OC3Diag, OC3Hang, OC3FrameMarker, OC3Handles, DSProgram, OSWScreen, XDScriptGui;
 
 function PortHangState: string; forward;
 
@@ -440,12 +440,19 @@ begin
   end
   else if S = 'dump:gui' then
     DiagDumpGui
+  else if S = 'handles' then
+    OC3Handles.HandleReport               { the counts of Diagnostics.HandleCheck so far }
+  else if S = 'heap' then
+    { the bytes the program holds: unlike the private bytes without the free memory of the heap }
+    OC3Diag.DiagSessionWrite(Format('heap: %d bytes in use, %d from the system', [Int64(GetFPCHeapStatus.CurrHeapUsed),
+      Int64(GetFPCHeapStatus.CurrHeapSize)]))
   else if S = 'mouse:off' then
     OSWScreen.OC3TestCursor := False
   else if S = 'quit' then
   begin
     { the game closes as by the close box of its window (a heap report of a -gh build is written at the exit) }
     OC3Diag.DiagSessionWrite('test input: ' + S);
+    BackTraceStrFunc := @SysBackTraceStr;    { addresses only: with names the report of a -gh build takes hours }
     if Application.MainForm <> nil then
       PostMessage(Application.MainForm.Handle, WM_CLOSE, 0, 0);
   end
@@ -806,6 +813,7 @@ end;
 procedure TMainForm.FormDestroy(Sender: TObject);
 begin
   OC3Hang.HangStop;                                                      { PORT }
+  OC3Handles.HandleReport;                                               { PORT }
   if FProject = nil then Exit;
   if FPaintTimer <> nil then
   begin
@@ -875,6 +883,8 @@ begin
   begin
     OSWScene.OC3GLArrayCheck := Doc.Sub_008990A4(0).Sub_008967B4('Diagnostics.GLArrayCheck', False);
     { PORT: the overlay (frames per second, frame times, memory) at the top (on by default in development builds) }
+    OC3Handles.HandleCheck := Doc.Sub_008990A4(0).Sub_008967B4('Diagnostics.HandleCheck', False);
+    OC3Handles.HandleGuard := Doc.Sub_008990A4(0).Sub_008967B4('Compatibility.HandleGuard', False);
     OC3FrameMarker.FpsCounterOn := Doc.Sub_008990A4(0).Sub_008967B4('Diagnostics.ShowFPS',
       OC3FrameMarker.FpsCounterOn);
     XProject.PauseAfterLoad := Doc.Sub_008990A4(0).Sub_008967B4('Diagnostics.PauseAfterLoad', False);   { PORT: saves.py }

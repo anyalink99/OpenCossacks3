@@ -78,6 +78,8 @@ type
 
     constructor Create(AOwner: TComponent); override;                         { 0x7C3458 }
     destructor Destroy; override;                                             { 0x7C3498 }
+    function PortStateTargetObject: TObject;   { PORT }
+    procedure FreeInstance; override;          { PORT: a tombstone for stale script handles (OC3Handles) }
     procedure Assign(Source: TPersistent); override;                          { 0x7C39E0 }
     procedure Sub_00890850(const ProgressTime: TProgressTimes); override;     { 12 0x7C4BD4 }
     function Sub_004CC3B0: Boolean; override;                                 { 15 0x7C32B8 }
@@ -381,7 +383,7 @@ type
     property Actor: TXLODProxyActor read FActor write FActor;
     property OwnerPlayer: TObject read FOwnerPlayer write FOwnerPlayer;
     property Group: Pointer read FGroup write FGroup;
-    property StateTargetObject: TObject read FStateTargetObject write FStateTargetObject;
+    property StateTargetObject: TObject read PortStateTargetObject write FStateTargetObject;
     property StateTargetPosition: TAffineVector read FStateTargetPosition write FStateTargetPosition;
     property ObjectData: TXProperties read FObjectData write FObjectData;
     property TrackPoint: TObject read FField0495 write FField0495;
@@ -462,7 +464,7 @@ implementation
 
 uses
   Math, OSWGeometry, OSWCadencer, ValueReader, XPlayer, XGroup, XProject, XSpacePartition, XDecal, XRace, XTrackPoint,
-  XLightShader, XObjectCollection, XDateTimeManager, XLODActorLibrary, XBaseActor, XResource, OSWVectorFileObjects, XTerrain, XMaterialLibraryInterface, OSWSound, XTerrainData, XCliff, XCollisionInertia, XWorld, XRenderPool, OSWState, OSWOpenGL, OSWPersistentClasses, OSWImposter, XShadowMap, XSeason, OSWCollection, OSWSerializer, XParticleFX, Types, XMath, XSoundLibrary, XRenderer, XPath, XDScriptMisc;
+  XLightShader, XObjectCollection, XDateTimeManager, XLODActorLibrary, XBaseActor, XResource, OSWVectorFileObjects, XTerrain, XMaterialLibraryInterface, OSWSound, XTerrainData, XCliff, XCollisionInertia, XWorld, XRenderPool, OSWState, OSWOpenGL, OSWPersistentClasses, OSWImposter, XShadowMap, XSeason, OSWCollection, OSWSerializer, XParticleFX, Types, XMath, XSoundLibrary, XRenderer, XPath, XDScriptMisc, OC3Handles;
 
 function Sub_007C32EC(A0: TXGameObject): TXStateMachine; begin Result := A0.Sub_007C32EC; end;
 function Sub_007C3328(A0: TXGameObject): Boolean; begin Result := A0.Sub_007C3328; end;
@@ -516,6 +518,16 @@ begin
   Result.newTime := G_008FA508.FNewTime;
 end;
 
+{ PORT: the name of an object for the report of stale handles }
+function PortHandleName(O: TXGameObject): AnsiString;
+begin
+  Result := '';
+  if O.FObjectData <> nil then
+    Result := O.Sub_007C7DB8;
+  if Result = '' then
+    Result := O.ClassName;
+end;
+
 constructor TXGameObject.Create(AOwner: TComponent);
 begin
   inherited Create(AOwner);
@@ -524,8 +536,31 @@ end;
 
 destructor TXGameObject.Destroy;
 begin
+  if OC3Handles.HandleCheck then                          // PORT: the name for the tombstone
+    OC3Handles.HandleNote(Self, PortHandleName(Self), FUniqueID);
   Sub_007C37B4(False);
   inherited Destroy;
+end;
+
+{ PORT: the target, counted when it was destroyed (OC3Handles.HandleCheck) }
+function TXGameObject.PortStateTargetObject: TObject;
+begin
+  Result := FStateTargetObject;
+  if OC3Handles.HandleCheck and (Result <> nil) then
+    OC3Handles.HandleStaleUse(Result, get_caller_addr(get_frame));
+end;
+
+{ PORT: with OC3Handles.HandleGuard the memory of a destroyed object is not used again at once }
+procedure TXGameObject.FreeInstance;
+begin
+  if OC3Handles.HandleGuard or OC3Handles.HandleCheck then
+  begin
+    CleanupInstance;
+    if not OC3Handles.HandleBury(Self) then
+      FreeMem(Pointer(Self));
+  end
+  else
+    inherited FreeInstance;
 end;
 
 function TXGameObject.Sub_007C32B8: Boolean;

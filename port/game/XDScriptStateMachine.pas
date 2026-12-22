@@ -17,7 +17,7 @@ function Sub_006BE510(AUnit: TDSUnit): Boolean; inline;
 
 implementation
 
-uses OC3Random, OSWVectorTypes, OSWGeometry, OSWPersistentClasses, OSWVectorLists, OSWSerializer, dsBase,
+uses OC3Random, OC3ScriptMem, OSWVectorTypes, OSWGeometry, OSWPersistentClasses, OSWVectorLists, OSWSerializer, dsBase,
   XDMScript, XProject, XResource, XStateMachine, XStateMachineLibrary, SyncObjs, debug, XGui, XRace, XObjectCollection, XProperty, XGameObject, XGroup, XPlayer, XMap;
 
 function HandleOf(Obj: TObject): Integer; inline;
@@ -1166,7 +1166,7 @@ end;
 procedure DScriptGetMem(var p: Pointer; size: Integer); stdcall;
 begin
   try
-    System.GetMem(p, size);
+    p := OC3ScriptMem.ScriptGetMem(size);       { PORT: a freed block keeps its contents, as in the original }
   except
   end;
 end;
@@ -1175,7 +1175,7 @@ end;
 procedure DScriptReallocMem(var p: Pointer; size: Integer); stdcall;
 begin
   try
-    System.ReallocMem(p, size);
+    OC3ScriptMem.ScriptReallocMem(p, size);     { PORT }
   except
   end;
 end;
@@ -1185,7 +1185,7 @@ procedure DScriptFreeMem(const p: Pointer); stdcall;
 begin
   try
     if p <> nil then
-      System.FreeMem(p);
+      OC3ScriptMem.ScriptFreeMem(p);            { PORT }
   except
   end;
 end;

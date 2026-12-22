@@ -18,7 +18,7 @@ type
     FStateMachineArgs: TPersistentObjectList;    { 08 TXStateMachineArgs }
     constructor Create;                                              { 0x56A790 }
     destructor Destroy; override;                                    { 0x56A7E4 }
-    procedure Sub_0056A820;                                          { clear both lists }
+    procedure Sub_0056A820;                                          { free the items of both lists }
     function Sub_0056A838(const AName: AnsiString): TXStateMachine;  { find, else load }
     function Sub_0056A880(const AName: AnsiString): TXStateMachine;  { find (nil) }
     function Sub_0056A8A0(Index: Integer): TXStateMachine;           { machine (nil out of range) }
@@ -61,8 +61,8 @@ end;
 { 0x56A820 }
 procedure TXStateMachineLibrary.Sub_0056A820;
 begin
-  FStateMachines.Clear;        { VMT +4C }
-  FStateMachineArgs.Clear;
+  FStateMachines.Clean;        { VMT +4C: frees the items }
+  FStateMachineArgs.Clean;
 end;
 
 { 0x56A838 }

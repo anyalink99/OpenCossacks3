@@ -268,6 +268,7 @@ end;
 { 0x5DEEA0 }
 destructor TXWideTableList.Destroy;
 begin
+  Sub_005DEF4C;
   FItems.Free;
   inherited Destroy;
 end;

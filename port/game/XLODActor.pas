@@ -632,6 +632,7 @@ destructor TXLODActorCollection.Destroy;
 begin
   Sub_00562260;
   FItems.Free;
+  FImposterBuilder.Free;
   inherited;
 end;
 

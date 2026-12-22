@@ -283,7 +283,7 @@ uses
   XDScriptTrigger, XDScriptUser, XDScriptBehaviour, XDScriptQueryMachine, XDScriptParser, XDScriptEditor,
   XDScriptDebug, XDScriptSteamAPP, OSWUtils, OSWScene, XDateTimeManager, XPlayer, XGroup, XGameObject, XAIRegion, XDecal,
   XTrackNode, XLODActor, OSWGui, OSWTexture, debug, OSWApplicationFileIO, OSWMod, XRace, XFOWRender, OSWRegExpr,
-  OSWGeometry, XGui, XLocaleTable, OC3Diag;
+  OSWGeometry, XGui, XLocaleTable, OC3Diag, OC3Handles;
 
 { ------------------------------------------------------------------------------------------------ TScriptThread }
 
@@ -630,7 +630,16 @@ function TXDMScript.Sub_00705F70(P: TObject): TObject; begin Result := AsClass(P
 function TXDMScript.Sub_00705FB8(P: TObject): TObject; begin Result := AsClass(P, TXQuery); end;
 function TXDMScript.Sub_00706000(P: TObject): TObject; begin Result := AsClass(P, TXStateMachine); end;
 function TXDMScript.Sub_00706048(P: TObject): TObject; begin Result := AsClass(P, TXBaseState); end;
-function TXDMScript.Sub_00706090(P: TObject): TObject; begin Result := AsClass(P, TXGameObject); end;
+function TXDMScript.Sub_00706090(P: TObject): TObject;
+begin
+  Result := AsClass(P, TXGameObject);
+  if OC3Handles.HandleCheck then                                       { PORT: counts the stale handles }
+  begin
+    Inc(OC3Handles.HandleCalls);
+    if (Result = nil) and (P <> nil) then
+      OC3Handles.HandleStaleUse(P, get_caller_addr(get_frame));
+  end;
+end;
 function TXDMScript.Sub_00706180(P: TObject): TObject; begin Result := AsClass(P, TXPlayer); end;
 function TXDMScript.Sub_0070631C(P: TObject): TObject; begin Result := AsClass(P, TXAIRegion); end;
 function TXDMScript.Sub_00706364(P: TObject): TObject; begin Result := AsClass(P, TXDecal); end;
@@ -2094,21 +2103,21 @@ begin
       FreeMem(V.FAddress);
     V.Free;
   end;
-  F84.Clean;
+  F84.Clear;                    { VMT +48, all three: the items are freed above }
   for I := 0 to F88.Count - 1 do
   begin
     V := TDSBaseObject(F88.Sub_0089DF30(I));
     Sub_00520418(V);
     V.Free;
   end;
-  F88.Clean;
+  F88.Clear;
   for I := 0 to F8C.Count - 1 do
   begin
     V := TDSBaseObject(F8C.Sub_0089DF30(I));
     Sub_00520424(V);
     V.Free;
   end;
-  F8C.Clean;
+  F8C.Clear;
 end;
 
 { $007080A8 }

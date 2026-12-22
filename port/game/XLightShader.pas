@@ -383,6 +383,7 @@ end;
 { 0x858E54 }
 destructor TXDynamicUniforms.Destroy;
 begin
+  Sub_008590D4;
   FItems.Free;
   inherited Destroy;
 end;
@@ -620,6 +621,7 @@ end;
 { 0x85A7D4 }
 destructor TXCustomShaderLibrary.Destroy;
 begin
+  Sub_0085A858;
   FItems.Free;
   inherited Destroy;
 end;

@@ -468,7 +468,7 @@ end;
 
 destructor TXCastleBlockSet.Destroy;
 begin
-  Clear;
+  Clean;                       { VMT +4C: frees the items }
   inherited Destroy;
 end;
 
@@ -498,7 +498,7 @@ begin
   FGreen := Node.Sub_00896A8C('Green', 0);
   FBlue := Node.Sub_00896A8C('Blue', 0);
   L := Node.Sub_008959F8('CastleBlocks');
-  Clear;
+  Clean;                       { VMT +4C: frees the items }
   if L = nil then
     Exit;
   for I := 0 to L.Sub_008959B0 - 1 do
@@ -512,7 +512,7 @@ end;
 
 destructor TXCastleBlockSetList.Destroy;
 begin
-  Clear;
+  Clean;                       { VMT +4C: frees the items }
   inherited Destroy;
 end;
 
@@ -551,7 +551,7 @@ var
 begin
   if Node = nil then
     Exit;
-  Clear;
+  Clean;                       { VMT +4C: frees the items }
   for I := 0 to Node.Sub_008959B0 - 1 do
   begin
     S := Sub_00729A54;
@@ -694,7 +694,7 @@ end;
 
 destructor TXDonjonColorList.Destroy;
 begin
-  Clear;
+  Clean;                       { VMT +4C: frees the items }
   inherited Destroy;
 end;
 
@@ -719,7 +719,7 @@ var
 begin
   if Node = nil then
     Exit;
-  Clear;
+  Clean;                       { VMT +4C: frees the items }
   for I := 0 to Node.Sub_008959B0 - 1 do
   begin
     D := Sub_0072A044;
@@ -1249,9 +1249,9 @@ end;
 
 procedure TXCastleGenerator.Sub_0072B780;
 begin
-  FTowers.Clear;
-  FDonjons.Clear;
-  FRoadNodes.Clear;
+  FTowers.Clean;               { VMT +4C, all three: frees the items }
+  FDonjons.Clean;
+  FRoadNodes.Clean;
   SetLength(FPatternMask, 0, 0);
   FCastleTypeName := '';
   FCastleType := nil;

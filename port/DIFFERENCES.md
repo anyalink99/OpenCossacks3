@@ -66,9 +66,9 @@ Quirks of the original that ARE deterministic are kept exactly as they are, for 
 
 ## Bugs of the original that its heap hid (guarded in the port)
 
-The original reads or writes past the end of some arrays and reads some freed objects. Delphi 7's memory manager
-left those bytes alone, so nothing showed; FPC's heap lays blocks out and reuses them differently, and the same
-accesses corrupted memory or read garbage. The port keeps the original's results where the access is inside and
+The original reads or writes past the end of some arrays and reads some freed objects. Its memory manager
+(FastMM4) left those bytes alone, so nothing showed; FPC's heap lays blocks out and reuses them differently, and the
+same accesses corrupted memory or read garbage. The port keeps the original's results where the access is inside and
 skips or neutralises it outside (`PORT:` comments name the address). Visible differences:
 
 | Where | The original | The port |
@@ -76,6 +76,8 @@ skips or neutralises it outside (`PORT:` comments name the address). Visible dif
 | `XHighlight` 0x5D9A2C (selection highlight) | Objects are added while rendered and drawn at the next render: an object destroyed in between is drawn once more, from freed memory, at its old place. | Destroyed scene objects leave the lists (`OSWScene.PortSceneObjectDestroyed`): that one frame of highlight is not drawn. Without it the access violation between glBegin and glEnd broke the OpenGL context for good. |
 | `XGroupDataViewer` 0x5D85C0, `XBehaviours` 0x61DD68, `OSWThorFX` 0x87E704, `XCamera` 0x7A6E28 | A group removed by a script stays in the viewer's lists and is drawn; a destroyed target of a rotation behaviour, a lightning effect or the elastic camera is still read. | Destroyed groups and scene objects are forgotten (`XGroup.PortGroupDestroyed`, `OSWScene.PortAddSceneObjectDestroyedHook`): the group is no longer drawn, the target becomes nil. |
 | `XBehaviours` 0x6223E4 / 0x6250A4 (TLF animation), `XObjectEffect` 0x6CD560 (life colour), `XTrackPoint` +78 (turn target) | A destroyed TLF object or added object of a TLF animation behaviour, a destroyed reached object of a life colour effect and a destroyed turn target of a track point are still read (actor, matrix, states, position). | They are forgotten (`OSWScene.PortAddSceneObjectDestroyedHook`): the TLF object and the targets become nil (the effect then sets the states of its owner), an added object leaves the list with its matrix. |
+| Script memory: `GetMem`, `ReallocMem`, `FreeMem` of the scripts (0x6C450C, 0x6C4548, 0x6C4584) | A freed block keeps its contents until it is used again; the scripts of the computer player read freed armies. A block of more than 2,604 bytes normally loses its first 8 bytes. | The same (`OC3ScriptMem`), but large blocks keep their first 8 bytes too, and freed memory is given out again in another order. |
+| Script handles of game objects (0x706090) | A handle of a destroyed object passes the class check until its memory is used again: the script gets a dead object, `IsGameObjectByHandle` says True. | It gives nil, the scripts get 0 or False. When the memory holds a new game object, both programs take that one, but not the same one, because the memory is used again in another order. |
 | `XWorld`, `XPath`, `XCollisionMask`, `XGameObjectsGrid`, `XMapGenerator`, `XProperty`, `XTerrainData`, `OSWVectorFileObjects`, `OSWTexture` | Reads and writes past the end of grids, masks and buffers (world sizes that are not a multiple of 16, the extra row of the path grid, non-square worlds, short index lists, option sets wider than a byte). | Accesses inside are the same; outside they are skipped or read as neutral values. Results differ only where the original used bytes that were not its own. |
 
 ## The 3DNow! paths of the original (why `vSIMD` stays 0)

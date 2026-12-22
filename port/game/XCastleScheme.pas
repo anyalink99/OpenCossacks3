@@ -83,7 +83,7 @@ end;
 
 destructor TXCastleSchemeList.Destroy;
 begin
-  Clear;
+  Clean;                       { VMT +4C: frees the items }
   inherited Destroy;
 end;
 
@@ -108,7 +108,7 @@ var
 begin
   if Node = nil then
     Exit;
-  Clear;
+  Clean;                       { VMT +4C: frees the items }
   for I := 0 to Node.Sub_008959B0 - 1 do
   begin
     Scheme := Sub_005E01C0;

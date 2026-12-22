@@ -57,9 +57,14 @@ to find out. Short entries; the details live in the commit, the test or `STATUS.
   the VCL's loop: `OSWCadencer.ProcessQueuedMessages`).
 - The LCL does not pass an unhandled mouse wheel turn up to the form; it delivers `OnActivate`/`OnDeactivate` late.
 - The LCL paints from inside a `BeginPaint` of its own and passes its DC (for a `CS_OWNDC` window: the window's own).
-- Delphi 7's heap kept the contents of freed blocks; FPC's reuses them. Reads of destroyed objects that were
-  harmless in the original crash in the port (`DIFFERENCES.md`); find them with the `--heaptrc` build under gdb
-  (`run.py --segv-log`).
+- The original does not use Delphi 7's memory manager but FastMM4 (installed at 0x40AAED; get 0x409A38, free 0x409D48,
+  realloc 0x409EFC). The free of a small block (up to 2,604 bytes) writes only the header in front of it: the whole
+  contents, the class pointer included, stay until the block is given out again, the last freed one first. The free of
+  a medium block normally writes two pointers over its first 8 bytes. FPC's heap writes two pointers over the first 8
+  bytes of every freed block, over the class pointer of an object. Reads of destroyed objects that are harmless in the
+  original crash in the port (`DIFFERENCES.md`); find them with the `--heaptrc` build under gdb (`run.py --segv-log`).
+- `TPersistentObjectList`: VMT +48 is `Clear` (0x89DE2C, forgets the items), +4C is `Clean` (0x89E1A0, frees them),
+  0x89E1B4 frees the items and the list. The destructor of a list does not free the items.
 - `Cardinal - Cardinal` is evaluated in 64 bits by FPC (32 bits in Delphi 7): cast where the wrap matters
   (`Integer(N - 1)` as a loop bound). `TList.Count` is an Integer: no issue there.
 - NaN: FPC compiles `not (A > B)` as `A <= B`, which is False for NaN although `not` of False has to be True (3.2.2,
