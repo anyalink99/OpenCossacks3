@@ -28,7 +28,7 @@ FLOAT = re.compile(r'\b(fu?comp?p?i?p?|fi?comp?|u?comis[sd]|cmp\w*s[sd])\b')
 
 
 def single(text, start):
-    """the parenthesis at START holds one comparison and no and / or; one that goes on in the next line counts as well"""
+    """the parenthesis at START holds one comparison and no and / or (it may go on in the next line)"""
     depth, top = 0, ''
     for c in text[start:]:
         depth += (c in '([') - (c in ')]')

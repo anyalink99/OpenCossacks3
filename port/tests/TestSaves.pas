@@ -7,7 +7,8 @@ unit TestSaves;
 interface
 
 uses
-  Classes, SysUtils, Graphics, fpcunit, testregistry, OSWVectorTypes, OSWSerializer, ValueReader, XStateMachine, XRecordPackage,
+  Classes, SysUtils, Graphics, fpcunit, testregistry, OSWVectorTypes, OSWSerializer, ValueReader,
+  XStateMachine, XRecordPackage,
   XRecordManager, XResource, XProject, XWallConstructor, OSWZipFile, D7Bitmap, OC3FrameMarker,
   XGameObject, XCollisionInertia;
 
@@ -217,7 +218,8 @@ begin
     A.Sub_00735D44(FStream);
     { the value of a node without one is the character 0, also in the original's files }
     AssertEquals('an empty record: parser (name, value, no children), time, version 1, range -512..512, 96 zero '
-      + 'bytes, no packages', '00000000' + '0100000000' + '00000000' + '0000000000000040' + '01000000' + '000000C4' + '00000044'
+      + 'bytes, no packages', '00000000' + '0100000000' + '00000000' + '0000000000000040' +
+      '01000000' + '000000C4' + '00000044'
       + StringOfChar('0', 192) + '00000000', Hex);
   finally
     A.Free;
@@ -302,7 +304,8 @@ end;
 procedure TTestSaves.TestHeaderVersion;
 begin
   { this program has no version resource either; the port wrote the version of the game data (2.2.3) }
-  AssertEquals('OSWMap13.Map.Ver[0.0]Build.Ver[2.0.0.1199]Core.Ver[1]', Format(cMapHeaderFormat, ['0.0', G_008FA504, 1]));
+  AssertEquals('OSWMap13.Map.Ver[0.0]Build.Ver[2.0.0.1199]Core.Ver[1]',
+    Format(cMapHeaderFormat, ['0.0', G_008FA504, 1]));
 end;
 
 procedure TTestSaves.TestCounterHeldForThePicture;
@@ -368,7 +371,8 @@ begin
           Inc(Count);
           Inc(Raw, Length(Data));
           Inc(Packed_, Length(Stored));
-          WriteLn(R.Name, ': ', Length(Data), ' -> ', Length(Stored), ' bytes, unpacked in ', T1 - T0, ' ms, packed in ',
+          WriteLn(R.Name, ': ', Length(Data), ' -> ', Length(Stored), ' bytes, unpacked in ', T1 - T0,
+            ' ms, packed in ',
             T2 - T1, ' ms');
         end;
         Z.Sub_004A0844(Again);
@@ -416,8 +420,10 @@ begin
       PLongWord(@A.FPosition.FCoords[0])^ := Pushes[I, 0];
       PLongWord(@A.FPosition.FCoords[2])^ := Pushes[I, 1];
       TXCollisionInertia(A.FCollisionInertia).Sub_0082C320(B, True);
-      AssertEquals('X after push ' + IntToStr(I), IntToHex(Pushes[I, 2], 8), IntToHex(PLongWord(@B.FPosition.FCoords[0])^, 8));
-      AssertEquals('Z after push ' + IntToStr(I), IntToHex(Pushes[I, 3], 8), IntToHex(PLongWord(@B.FPosition.FCoords[2])^, 8));
+      AssertEquals('X after push ' + IntToStr(I), IntToHex(Pushes[I, 2], 8),
+        IntToHex(PLongWord(@B.FPosition.FCoords[0])^, 8));
+      AssertEquals('Z after push ' + IntToStr(I), IntToHex(Pushes[I, 3], 8),
+        IntToHex(PLongWord(@B.FPosition.FCoords[2])^, 8));
     end;
   finally
     B.Free;

@@ -63,8 +63,8 @@ Status legend: **done**, **in progress**, **next**, **later**.
   runs, a checked build, a heaptrc build, the object tour, a frame counter overlay.
 - Performance: the port is slower than the original, most with many units or buildings on the map (5000 hussars:
   41% of the original's frames per second, 1000 houses: 33%). Numbers and history: `tools/port/BENCH.md`.
-- Not checked yet: saves and their loading, replays, sound, video, LAN and online play, files written by the port
-  against the original's, the simulation tick by tick against the original.
+- Saves and replays go both ways between the original and the port, also as zip archives: `tools/port/SAVES.md`.
+- Not checked yet: sound, video, LAN and online play, the simulation tick by tick against the original.
 
 Next, in this order: compatibility checks (stage 6), the rest of the run-time checks (stage 7), performance (the
 bench), then the remaining differences in `DIFFERENCES.md`.
@@ -195,7 +195,8 @@ simulation hashes against the original.
 State: 1 is done (window, OpenGL, the main menu, the settings; the full screen switch is fixed but not yet
 checked by hand). Of 2, the editor (units,
 buildings, ships, the minimap, the object tour of 892 objects) and the start of a single player game with computer
-players run; a game against the AI, saves and their loading are next. 3 and 4 are not started; LAN tests use only
+players run, saves load in both directions; a game against the AI to its end is next. Of 4, the replays are checked
+(`tools/port/SAVES.md`). 3 and the network part of 4 are not started; LAN tests use only
 the local server next to the project. Performance against the original: `tools/port/bench.py`, `tools/port/BENCH.md`.
 
 ## Stage 8. 64-bit and more targets (later)

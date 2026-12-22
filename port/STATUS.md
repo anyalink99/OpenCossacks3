@@ -15,9 +15,10 @@
 
 - Fixed, not yet checked by hand: the full screen switch, the values of the settings menu, fields without
   textures (mill fields).
-- Not checked in a running game: saves and their loading, replays, sound, video, LAN and online play, a game against
-  the AI to its end.
-- Not compared with the original: the simulation tick by tick (saves and replays: `tools/port/SAVES.md`).
+- Not checked in a running game: sound, video, LAN and online play, a game against the AI to its end; saves of
+  network games and replays with many orders of a human player.
+- Not compared with the original: the simulation tick by tick. Saves and replays are: each program loads and plays the
+  files of the other, and saved again they have the same content (`tools/port/SAVES.md`).
 - Script handles of game objects are raw pointers, checked only by the class found there (0x706090). A handle of a
   destroyed object can name another object in both programs; only the original lets it through before the memory
   is used again. No such use was seen so far (see "Script handles, freed memory and leaks").

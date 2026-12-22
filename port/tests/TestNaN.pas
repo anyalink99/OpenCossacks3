@@ -9,8 +9,8 @@ unit TestNaN;
 interface
 
 uses
-  Math, SysUtils, fpcunit, testregistry, OSWVectorTypes, OSWGeometry, D7Compare, XGameObject, XCollisionInertia, XTrackPoint,
-  XSpacePartition, XDateTimeManager, OSWPersistentClasses;
+  Math, SysUtils, fpcunit, testregistry, OSWVectorTypes, OSWGeometry, D7Compare, XGameObject, XCollisionInertia,
+  XTrackPoint, XSpacePartition, XDateTimeManager, OSWPersistentClasses;
 
 type
   TTestNaN = class(TTestCase)

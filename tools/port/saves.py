@@ -63,8 +63,9 @@ def unpack(path):
     comp = d[30 + nlen + xlen:30 + nlen + xlen + csize]
     data = zlib.decompressobj(-15).decompress(comp)
     rest = d[30 + nlen + xlen + csize:]
-    return {'container': 'zip', 'size': len(d), 'version': ver, 'flags': flag, 'method': method, 'dostime': '%08x' % dos,
-            'crc': '%08x' % crc, 'crc_ok': zlib.crc32(data) == crc, 'csize': csize, 'usize': usize, 'usize_ok': usize == len(data),
+    return {'container': 'zip', 'size': len(d), 'version': ver, 'flags': flag, 'method': method,
+            'dostime': '%08x' % dos, 'crc': '%08x' % crc, 'crc_ok': zlib.crc32(data) == crc, 'csize': csize,
+            'usize': usize, 'usize_ok': usize == len(data),
             'name': name, 'extra': xlen, 'tail': rest.hex()}, data
 
 
@@ -126,6 +127,8 @@ def cause(p, at, sec, replay=False):
         return 'running time of the program'
     if replay and name == 'Header' and 61 <= off < 93:
         return 'identity of the map, drawn at every start'
+    if name == 'Header' and 62 + p[start + 61] <= off < 93:
+        return 'rest of a longer identity (map of the menu)'
     if name == 'MergeCameraEnd' and 18 + p[start + 18] < off < 18 + 256:
         return 'rest of a string buffer (stack)'
     k = p.rfind(b'\x09\0\0\0gScanGrid', max(0, at - 60), at)
@@ -139,7 +142,8 @@ def cause(p, at, sec, replay=False):
 
 def group_time(pa, pb, at):
     """the byte AT belongs to the time since the last movement of a group: the Single in front of the position of the
-    group, which stands a second time some lines before it; the two values are at most 2 units in the last place apart"""
+    group, which stands a second time some lines before it; the two values are at most 2 units in the last
+    place apart"""
     if pa.rfind(b'GameObjectEnd', 0, at) < pa.rfind(b'GameObjectBegin', 0, at):
         return False
     for x in range(at - 3, at + 1):
@@ -172,6 +176,53 @@ def explain(pa, pb, replay=False):
     return known, bad
 
 
+def picture(a, b, c):
+    """(largest step between the bitmaps A and B outside the box in which A and C, two runs of one program, differ,
+    mean step inside); the box is 4 pixels wider on every side"""
+    k = a.index(b'BM')
+    w, h = struct.unpack_from('<ii', a, k + 18)
+    line, first = (w * 3 + 3) // 4 * 4, k + struct.unpack_from('<I', a, k + 10)[0]
+    if a[:first] != b[:first]:
+        return 255, 0
+    at = [((n - first) % line // 3, (n - first) // line) for n in range(first, first + line * h) if a[n] != c[n]]
+    xs, ys = [p[0] for p in at], [p[1] for p in at]
+    x0, x1, y0, y1 = (min(xs) - 4, max(xs) + 4, min(ys) - 4, max(ys) + 4) if at else (1, 0, 1, 0)
+    out, total, count = 0, 0, 0
+    for n in range(first, first + line * h):
+        step = abs(a[n] - b[n])
+        x, y = (n - first) % line // 3, (n - first) // line
+        if x0 <= x <= x1 and y0 <= y <= y1:
+            total, count = total + step, count + 1
+        else:
+            out = max(out, step)
+    return out, total / max(count, 1)
+
+
+def unsteady(rest, po, pp, pc):
+    """the entries of REST (unexplained places between the resaves PO of the original and PP of the port) that stay
+    unexplained when a second resave PC of the original is known: values its own two runs differ in are accepted (the
+    file does not hold them, they come from the menu), the picture if it only differs in the water, which moves with
+    the running time of the program"""
+    if len(po) != len(pc):
+        return rest
+    where = {name: (s, e) for name, s, e in sections(po)}
+    left = []
+    for r in rest:
+        if r[0] not in where:
+            return rest
+        s, e = where[r[0]]
+        at = s + r[1]
+        if r[0] != 'GameMapSnapShotBegin' and po[at - 3:at + 4] == pc[at - 3:at + 4]:
+            left.append(r)
+    if any(r[0] == 'GameMapSnapShotBegin' for r in rest):
+        s, e = where['GameMapSnapShotBegin']
+        out, inside = picture(po[s:e], pp[s:e], pc[s:e])
+        say('picture: largest step outside the moving water %d, mean step inside %.2f' % (out, inside))
+        if out > 1 or inside > 8:
+            left.append(('GameMapSnapShotBegin', 0, str(out), '%.2f' % inside))
+    return left
+
+
 def diff(a, b, full=False, out=print):
     """the two files compared; the number of differing sections beside the container's own time stamp"""
     ia, pa = unpack(a)
@@ -197,7 +248,8 @@ def diff(a, b, full=False, out=print):
         bad += 1
         if len(x) == len(y):
             rs = ranges(x, y)
-            out('  %-22s %9d bytes  %d differing ranges, %d bytes' % (name, len(x), len(rs), sum(r[1] - r[0] for r in rs)))
+            out('  %-22s %9d bytes  %d differing ranges, %d bytes' % (
+                name, len(x), len(rs), sum(r[1] - r[0] for r in rs)))
         else:
             k = next((i for i in range(min(len(x), len(y))) if x[i] != y[i]), min(len(x), len(y)))
             rs = [[k, k + 16]]
@@ -205,8 +257,9 @@ def diff(a, b, full=False, out=print):
             out('  %-22s %9d / %d bytes; the first difference at +%d, the last at -%d' % (name, len(x), len(y), k, t))
         for r in rs if full else rs[:12]:
             lo, hi = r
-            out('      +%d..%d  %s | %s   after %s' % (lo, hi, x[lo:min(hi, lo + 24)].hex(), y[lo:min(hi, lo + 24)].hex(),
-                                                     ' < '.join('%s(-%d)' % (n, s + lo - o) for o, n in reversed(strings_before(pa, s + lo)))))
+            cut = slice(lo, min(hi, lo + 24))
+            names = ' < '.join('%s(-%d)' % (n, s + lo - o) for o, n in reversed(strings_before(pa, s + lo)))
+            out('      +%d..%d  %s | %s   after %s' % (lo, hi, x[cut].hex(), y[cut].hex(), names))
         if not full and len(rs) > 12:
             out('      ... %d more' % (len(rs) - 12))
     return bad
@@ -218,20 +271,51 @@ class SaveCopy(net.Copy):
     def __init__(self, index=0, exe=None):
         super().__init__(index, exe)
         self.name = 'OC3Save%d' % index
+        self.game = net.GAME
         self.save = net.DOCS / ('oc3save%d' % index)
         self.began = 0.0
         self.hold = True                            # the port stands still at the end of a load
 
     def prepare(self):
-        """as net.Copy, with the progress of the interface and the players on the main thread: bot.script runs in the
-        interface's progress; on its own thread that waits for the main thread, which a save makes wait for it"""
-        super().prepare()
-        ini = net.GAME / (self.name + '.ini')
-        text = re.sub(r'(?m)^\s*Diagnostics\.PauseAfterLoad\s*=.*\n?', '', ini.read_text(encoding='latin-1'))
-        ini.write_text(re.sub(r'(?m)^(\s*)(GameSaveDirectoryPath\s*=.*)$', r'\1\2\n\1Diagnostics.PauseAfterLoad = %s' % str(self.hold).lower(), text, count=1),
-                       encoding='latin-1')
-        for cfg in self.save.glob('profiles/*/profile.cfg'):
-            cfg.write_text(run.set_key(cfg.read_text(encoding='latin-1'), 'UseMultithreadedMode', 'False'), encoding='latin-1')
+        """the ini and the save folder of the copy. The progress of the interface and of the players runs on the main
+        thread: bot.script runs in the interface's progress; on its own thread that waits for the main thread, which
+        a save makes wait for it"""
+        ini = run.game_ini(net.GAME)
+        ini = re.sub(r'(?m)^\s*Diagnostics\.(GLArrayCheck|ReserveLowMB|ShowFPS|PauseAfterLoad)\s*=.*\n?', '', ini)
+        ini = re.sub(r'(?m)^(\s*)GameSaveDirectoryPath\s*=.*$', r'\1GameSaveDirectoryPath = %s\n'
+                     r'\1Diagnostics.PauseAfterLoad = %s' % (self.save.name, str(self.hold).lower()), ini, count=1)
+        (net.GAME / (self.name + '.ini')).write_text(ini, encoding='latin-1')
+        if not self.save.exists():
+            src = net.DOCS / run.QUIET_PROFILE
+            if not src.exists():
+                src = net.DOCS / run.user_profile(net.GAME)
+            shutil.copytree(src, self.save, ignore=shutil.ignore_patterns('bench', 'bot.script', 'logs', '*.dmp'))
+        settings = net.SETTINGS + (('UseMultithreadedMode', 'False'),)
+        for pattern, values in (('resource.lib', (('DisplayMode', 'dmWindow'),)), ('profiles/*/profile.cfg', settings),
+                                ('profiles/*/profile.dat', (('sndmute', '1'),))):
+            for f in self.save.glob(pattern):
+                text = f.read_text(encoding='latin-1')
+                for k, v in values:
+                    text = run.set_key(text, k, v)
+                f.write_text(text, encoding='latin-1')
+        (self.save / 'bench').mkdir(exist_ok=True)
+        for f in list((self.save / 'bench').glob('*')) + [self.save / 'bot.script']:
+            f.unlink(missing_ok=True)
+
+    def start(self):
+        """the exe is a copy that lets others read the data files it has open (net.share_reading), nothing else in it
+        is changed; it starts with -restart: past the start-up mutex, which any other copy may hold"""
+        self.prepare()
+        image, tables = net.share_reading(self.exe.read_bytes())
+        if not tables:
+            raise SystemExit('%s: no table of share modes' % self.exe.name)
+        target = net.GAME / (self.name + '.exe')
+        target.unlink(missing_ok=True)
+        target.write_bytes(image)
+        run.DESKTOP = run.open_hidden_desktop()
+        self.p = run.DesktopProcess([target, '-restart'], net.GAME, run.HIDDEN_DESKTOP)
+        self.pid = self.p.pid
+        say(self.name, 'started', self.exe.name, 'pid', self.pid)
 
     def begin(self):
         load = cpu()
@@ -241,7 +325,7 @@ class SaveCopy(net.Copy):
             load = cpu()
         stop()
         self.began = time.time() - 2
-        self.start(restart=True)
+        self.start()
         STORE.mkdir(parents=True, exist_ok=True)
         (STORE / 'pid.txt').write_text(str(self.pid))
         self.wait_for(lambda a: a['mode'] == '0' and a['state'], timeout=240)
@@ -273,7 +357,8 @@ class SaveCopy(net.Copy):
             bad = [x for x in re.findall(r'FileStreamExists: (\.\\data\\[^\r\n]+)', f.read_text(encoding='latin-1'))
                    if (net.GAME / x.strip()).is_file()]
             if bad:
-                raise RuntimeError('this run does not count, the game did not find %s (%s)' % (', '.join(sorted(set(bad))), f.name))
+                raise RuntimeError('this run does not count, the game did not find %s (%s)' % (
+                    ', '.join(sorted(set(bad))), f.name))
 
     def objects(self):
         """(facts, {(player, uid): fields}): the game time, the pause, every object of the players"""
@@ -292,11 +377,13 @@ def original(exe):
 
 def parse_objects(d):
     rows = d[4:4 + struct.unpack('<i', d[:4])[0]].decode('latin-1').split('\r\n')
-    return dict(x.split('=', 1) for x in rows[0].split('|')), {'%s:%s' % tuple(r.split('|')[:2]): r.split('|')[2:] for r in rows[1:] if r}
+    fields = [r.split('|') for r in rows[1:] if r]
+    return dict(x.split('=', 1) for x in rows[0].split('|')), {'%s:%s' % (f[0], f[1]): f[2:] for f in fields}
 
 
 def cpu():
-    r = os.popen('powershell -NoProfile -Command "(Get-CimInstance Win32_Processor | Measure-Object LoadPercentage -Average).Average"').read()
+    r = os.popen('powershell -NoProfile -Command '
+                 '"(Get-CimInstance Win32_Processor | Measure-Object LoadPercentage -Average).Average"').read()
     try:
         return float(r.strip().replace(',', '.'))
     except ValueError:
@@ -315,14 +402,16 @@ def stop():
     f.unlink(missing_ok=True)
 
 
-OBJECTS = r"""var s : String = 'gt='+FloatToStr(GetGameTime)+'|paused='+BoolToStr(GetProgressingPauseMode)+'|rec='+BoolToStr(GetRecordEnabled)+'|recmode='+IntToStr(GetRecordManagerGameMode);
+OBJECTS = r"""var s : String = 'gt='+FloatToStr(GetGameTime)+'|paused='+BoolToStr(GetProgressingPauseMode)+'|rec='+
+   BoolToStr(GetRecordEnabled)+'|recmode='+IntToStr(GetRecordManagerGameMode);
 var p, i, h, r : Integer;
 for p:=0 to gc_MaxPlayerCount-1 do
 begin
    s := s+'|r'+IntToStr(p)+'=';
    for r:=0 to gc_ResCount-1 do
    s := s+FloatToStr(gPlayer[p].res[r])+',';
-   s := s+'|a'+IntToStr(p)+'='+IntToStr(gPlayer[p].unitcount)+','+IntToStr(gPlayer[p].farm)+','+IntToStr(gPlayer[p].squads.GetCount)+','+IntToStr(gPlayer[p].aidata.armyList.GetCount);
+   s := s+'|a'+IntToStr(p)+'='+IntToStr(gPlayer[p].unitcount)+','+IntToStr(gPlayer[p].farm)+','+
+      IntToStr(gPlayer[p].squads.GetCount)+','+IntToStr(gPlayer[p].aidata.armyList.GetCount);
 end;
 s := s+#13+#10;
 for p:=0 to gc_MaxPlayerCount-1 do
@@ -332,12 +421,15 @@ begin
    for i:=0 to GetPlayerGameObjectsCountByHandle(pl)-1 do
    begin
       h := GetGameObjectHandleByIndex(i, pl);
-      s := s+IntToStr(p)+'|'+IntToStr(GetGameObjectUniqueIdByHandle(h))+'|'+GetGameObjectBaseNameByHandle(h)+'|'+IntToStr(GetGameObjectStatesTagByHandle(h))+'|'+FloatToStr(GetGameObjectPositionXByHandle(h))+'|'+FloatToStr(GetGameObjectPositionZByHandle(h));
+      s := s+IntToStr(p)+'|'+IntToStr(GetGameObjectUniqueIdByHandle(h))+'|'+GetGameObjectBaseNameByHandle(h)+'|'+
+         IntToStr(GetGameObjectStatesTagByHandle(h))+'|'+FloatToStr(GetGameObjectPositionXByHandle(h))+'|'+
+         FloatToStr(GetGameObjectPositionZByHandle(h));
       if (_misc_GetBaseObjID(h)=gc_baseid_obj) then
       begin
          var pobj : Pointer = _unit_GetTObj(h);
          if (pobj<>nil) then
-         s := s+'|'+BoolToStr(TObj(pobj).bdead)+'|'+BoolToStr(TObj(pobj).bbuilt)+'|'+FloatToStr(TObj(pobj).hp)+'|'+IntToStr(TObj(pobj).orders[0].itype);
+         s := s+'|'+BoolToStr(TObj(pobj).bdead)+'|'+BoolToStr(TObj(pobj).bbuilt)+'|'+FloatToStr(TObj(pobj).hp)+'|'+
+            IntToStr(TObj(pobj).orders[0].itype);
       end;
       s := s+#13+#10;
    end;
@@ -353,15 +445,21 @@ CloseFile(fo);"""
 SAMPLER = r"""if (not IsFileExists(GetAppSaveDirectoryPath+'last.txt')) then
 begin
 var ft : Integer = OpenFileWrite(GetAppSaveDirectoryPath+'last.txt');
-WriteString(ft, 'gt='+FloatToStr(GetGameTime)+'|total='+FloatToStr(GetTotalTime)+'|mode='+IntToStr(gInterface.gamemode)+'|stage='+IntToStr(gMap.gamestage)+'|recmode='+IntToStr(GetRecordManagerGameMode)+'|pause='+BoolToStr(GetProgressingPauseMode));
+WriteString(ft, 'gt='+FloatToStr(GetGameTime)+'|total='+FloatToStr(GetTotalTime)+'|mode='+
+   IntToStr(gInterface.gamemode)+'|stage='+IntToStr(gMap.gamestage)+'|recmode='+IntToStr(GetRecordManagerGameMode)+
+   '|pause='+BoolToStr(GetProgressingPauseMode)+'|map='+GetCurrentMapFileName);
 CloseFile(ft);
 end;
 var smp : String = GetAppSaveDirectoryPath+'bench\\sample'+IntToStr(Floor(GetGameTime/5)*5)+'.txt';
-if ((gInterface.gamemode=1) or (gInterface.gamemode=4)) and (gMap.gamestage=2) and (not IsFileExists(smp)) then
+var on : Boolean = ((gInterface.gamemode=1) or (gInterface.gamemode=4)) and (gMap.gamestage=2);
+if (StrPos('loaded', GetCurrentMapFileName)>0) then       // a mission has another mode and stage
+   on := True;
+if on and (not IsFileExists(smp)) then
 begin
 """ + OBJECTS.replace("GetAppSaveDirectoryPath+'objects.txt'", 'smp') + "\nend;\n"
 
-GAME_TIME = "res := 'gt='+FloatToStr(GetGameTime)+'|paused='+BoolToStr(GetProgressingPauseMode)+'|recmode='+IntToStr(GetRecordManagerGameMode)+'|map='+ExtractFileName(GetCurrentMapFileName);"
+GAME_TIME = r"""res := 'gt='+FloatToStr(GetGameTime)+'|paused='+BoolToStr(GetProgressingPauseMode)+'|recmode='+
+   IntToStr(GetRecordManagerGameMode)+'|map='+ExtractFileName(GetCurrentMapFileName);"""
 BOOL = {False: 'False', True: 'True'}
 # the data turn the zip archive off (init.script), so a save is written as it is unless it is turned on here
 SAVE = """var t0 : Float = GetRealTime;
@@ -399,8 +497,9 @@ def compare_objects(a, b, limit=6):
         if a[k][0] != b[k][0]:
             kinds += 1
         far = max(far, abs(num(a[k][2]) - num(b[k][2])), abs(num(a[k][3]) - num(b[k][3])))
-    lines.append('%d / %d objects, only in the first %d, only in the second %d, other fields differ in %d (other type %d, '
-                 'largest coordinate difference %.4f)' % (len(a), len(b), len(only_a), len(only_b), len(diffs), kinds, far))
+    lines.append('%d / %d objects, only in the first %d, only in the second %d, '
+                 'other fields differ in %d (other type %d, largest coordinate difference %.4f)' % (
+                     len(a), len(b), len(only_a), len(only_b), len(diffs), kinds, far))
     for k in only_a[:limit]:
         lines.append('   only in the first: %s %s' % (k, a[k]))
     for k in only_b[:limit]:
@@ -420,8 +519,8 @@ def noted(path):
 
 
 def sampled(c, seconds):
-    """lets the game go on with the sampler until the game time SECONDS or until the time stands still (the end of a
-    replay); (last state, {game second: (facts, objects)})"""
+    """lets the game go on with the sampler until the game time SECONDS or the end of a replay (its total time);
+    (last state, {game second: (facts, objects)})"""
     last, since, state = None, time.time(), None
     (c.save / 'last.txt').unlink(missing_ok=True)
     c.put_bot(SAMPLER)
@@ -437,10 +536,10 @@ def sampled(c, seconds):
             if last is None or r['gt'] != last['gt']:
                 since = time.time() - (0 if state is None else 45)   # 60 s for the load, 15 s without progress later
             last = r
-            if r['mode'] in ('1', '4') and r['stage'] == '2':
+            if r['mode'] in ('1', '4') and r['stage'] == '2' or 'loaded' in r.get('map', ''):
                 state = r
-                if num(r['gt']) >= seconds:
-                    break
+                if num(r['gt']) >= seconds or (r['mode'] == '4' and num(r['gt']) >= num(r['total']) + 1):
+                    break                               # a replay: the game runs on behind the last package
     out = {}
     for f in (c.save / 'bench').glob('sample*.txt'):
         out[int(f.stem[6:])] = parse_objects(f.read_bytes())
@@ -503,15 +602,18 @@ def compare_samples(a, b, na='recording', nb='playback'):
             continue
         (fa, oa), (fb, ob) = a[s], b[s]
         both = set(oa) & set(ob)
-        dist = sorted(((num(oa[k][2]) - num(ob[k][2])) ** 2 + (num(oa[k][3]) - num(ob[k][3])) ** 2) ** 0.5 for k in both - set(nowhere(oa)) - set(nowhere(ob)))
-        res = max([abs(num(x) - num(y)) for p in range(8) for x, y in zip(fa['r%d' % p].split(',')[:-1], fb['r%d' % p].split(',')[:-1])] or [0])
+        placed = both - set(nowhere(oa)) - set(nowhere(ob))
+        dist = sorted(math.dist([num(x) for x in oa[k][2:4]], [num(x) for x in ob[k][2:4]]) for k in placed)
+        stock = [[num(x) for p in range(8) for x in f['r%d' % p].split(',')[:-1]] for f in (fa, fb)]
+        res = max(abs(x - y) for x, y in zip(*stock))
         kinds = sum(oa[k][0] != ob[k][0] for k in both)
-        orders = sum(oa[k][7:] != ob[k][7:] for k in both)
+        orders = sum(x != y for k in both for x, y in zip(oa[k][7:], ob[k][7:]))
         counts = [k for k in fa if k[0] == 'a' and k[1:].isdigit() and k in fb and fa[k] != fb[k]]
-        say('%5d s: game time %.3f | %.3f, objects %d | %d, missing %d, extra %d, other type %d, other order %d, distance median %.3f max %.3f, '
-            'above 1: %d, largest resource difference %g%s' % (s, num(fa['gt']), num(fb['gt']), len(oa), len(ob), len(set(oa) - both), len(set(ob) - both),
-            kinds, orders, dist[len(dist) // 2] if dist else 0, dist[-1] if dist else 0, sum(x > 1 for x in dist), res,
-            ''.join(', player %s units,farm,squads,armies %s | %s' % (k[1:], fa[k], fb[k]) for k in counts)))
+        say('%5d s: game time %.3f | %.3f, objects %d | %d, missing %d, extra %d, other type %d, other order %d, '
+            'distance median %.3f max %.3f, above 1: %d, largest resource difference %g%s' % (
+                s, num(fa['gt']), num(fb['gt']), len(oa), len(ob), len(set(oa) - both), len(set(ob) - both), kinds,
+                orders, dist[len(dist) // 2] if dist else 0, dist[-1] if dist else 0, sum(x > 1 for x in dist), res,
+                ''.join(', player %s units,farm,squads,armies %s | %s' % (k[1:], fa[k], fb[k]) for k in counts)))
         if len(both) != len(oa) or len(both) != len(ob) or kinds:
             wrong.append(s)
         far = max(far, dist[-1] if dist else 0)
@@ -548,7 +650,8 @@ def play(exe, name, at, replay, seconds=0, zipped=False, key='12345,678', player
                 took[g] = round((num(r['t1']) - num(r['t0'])) * 86400, 2)
                 shutil.copy2(c.profile() / 'saves' / (g + '.map'), d / (g + '.map'))
                 note(d / (g + '.map'), facts, objs)
-            say(name, f, 'game time', gt, 'paused', facts['paused'], 'record', facts['rec'], facts['recmode'], len(objs), 'objects',
+            say(name, f, 'game time', gt, 'paused', facts['paused'], 'record', facts['rec'], facts['recmode'],
+                len(objs), 'objects',
                 (d / (f + '.map')).stat().st_size, 'bytes, seconds to save', took)
             if replay:                                        # at the same pause as the save
                 c.command("_map_RestoreSettings;\nUserProfileSaveReplay('r', gMap.name);", timeout=300)
@@ -563,11 +666,13 @@ def play(exe, name, at, replay, seconds=0, zipped=False, key='12345,678', player
 
 # bot.script of the time a file loads: at its first run in the loaded game, which stands still, it writes the objects
 # and saves the game (not for a replay) and the replay
-TRAP = r"""if (gMap.gamestage=2) and ((gInterface.gamemode=4) or ((gInterface.gamemode=1) and (StrPos('loaded', GetCurrentMapFileName)>0))) and (not IsFileExists(GetAppSaveDirectoryPath+'trap.txt')) then
+TRAP = r"""if (((gInterface.gamemode=4) and (gMap.gamestage=2)) or (StrPos('loaded', GetCurrentMapFileName)>0)) and
+   (not IsFileExists(GetAppSaveDirectoryPath+'trap.txt')) then
 begin
 SetProgressingPauseMode(True);
 var fz : Integer = OpenFileWrite(GetAppSaveDirectoryPath+'trap.txt');
-WriteString(fz, 'gt='+FloatToStr(GetGameTime)+'|paused='+BoolToStr(GetProgressingPauseMode)+'|recmode='+IntToStr(GetRecordManagerGameMode)+'|map='+gMap.name);
+WriteString(fz, 'gt='+FloatToStr(GetGameTime)+'|paused='+BoolToStr(GetProgressingPauseMode)+'|recmode='+
+   IntToStr(GetRecordManagerGameMode)+'|map='+gMap.name);
 CloseFile(fz);
 %(objects)s
 SetUseZLib(%(zip)s);
@@ -623,11 +728,14 @@ def load(exe, path, label, zipped=False):
         for f in [c.save / 'trap.txt', c.save / 'objects.txt'] + list(again.values()):
             f.unlink(missing_ok=True)
         (c.save / 'bench' / 'trap.script').write_text(TRAP % {
-            'objects': OBJECTS, 'zip': BOOL[zipped], 'save': '' if is_replay else "UserProfileSaveMap('again');"}, encoding='latin-1')
+            'objects': OBJECTS, 'zip': BOOL[zipped],
+            'save': '' if is_replay else "UserProfileSaveMap('again');"}, encoding='latin-1')
+        time.sleep(float(os.environ.get('OC3_MENU_SECONDS', 0)))   # players without a game keep times of the menu
         if original(exe) and not is_replay:      # a replay makes its map after the load routine: paused by the script
             dbg = pause_original(c)
         c.command("gint_gui_progresstick := 19;\nUserProfileRefresh%sList;\nUserProfileLoad%s('loaded');" % (
-            ('Replays', 'Replay') if is_replay else ('Saves', 'Map')), then="EvaluateFile(GetAppSaveDirectoryPath+'bench\\trap.script');\n")
+            ('Replays', 'Replay') if is_replay else ('Saves', 'Map')),
+            then="EvaluateFile(GetAppSaveDirectoryPath+'bench\\trap.script');\n")
         trap = None
         t0 = time.time()
         while trap is None:
@@ -666,6 +774,12 @@ def go(exe, path, label, seconds):
     """FILE (.map) loaded and played on for SECONDS of game time without an order of the human player; the samples go
     to FILE.<label>.go.json"""
     path = Path(path)
+    note = path
+    if not Path(str(path) + '.json').exists():      # a file put there by hand: the note of a resave (check, load)
+        note = next(path.parent.glob(path.stem + '-*.map.json'), None)
+        if not note:
+            raise RuntimeError('no note of %s: run check or load first' % path.name)
+        note = note.with_suffix('')
     c = SaveCopy(0, exe)
     c.hold = False
     c.begin()
@@ -674,7 +788,7 @@ def go(exe, path, label, seconds):
         shutil.copy2(path, dst)
         clear_samples(c)
         c.command("UserProfileRefreshSavesList;\nUserProfileLoadMap('loaded');")
-        last, got = sampled(c, num(noted(path)[0]['gt']) + seconds)
+        last, got = sampled(c, num(noted(note)[0]['gt']) + seconds)
         out = Path('%s.%s.go.json' % (path, label))
         out.write_text(json.dumps({'last': last, 'samples': got}))
         say('played on to', last and last['gt'], len(got), 'samples:', out.name)
@@ -684,15 +798,17 @@ def go(exe, path, label, seconds):
         c.end()
 
 
-def stage(state):
-    """a file of a program for the matrix: written by it, not a resave"""
-    return state.suffix in ('.map', '.rep') and '-' not in state.stem and Path(str(state) + '.json').exists()
+def stage(f):
+    """a file for the matrix: written by a game or put there by hand (a mission map), not a resave"""
+    return f.suffix in ('.map', '.rep') and '-' not in f.stem
 
 
 def check(dirs, zipped):
-    """the matrix: every save and replay of the games DIRS loaded by the original and by the port, saved again by both at
-    the same moment; passes if every differing byte has a known cause. With --zip the resaves are zip archives, and the
-    ones the original wrote are packed again with the zlib of the port (OC3Tests): the same bytes"""
+    """the matrix: every save and replay of the games DIRS loaded by the original and by the port, saved again by both
+    at the same moment; passes if no object is without a position and every differing byte has a known cause or lies
+    in a value that also differs between two runs of the original (up to three more, only for this). With --zip the
+    resaves are zip archives, and the ones the original wrote are packed again with the zlib of the port (OC3Tests):
+    the same bytes"""
     bad = 0
     zips = STORE / 'zips'
     shutil.rmtree(zips, ignore_errors=True)
@@ -700,7 +816,7 @@ def check(dirs, zipped):
     n = 0
     for d in dirs:
         for f in sorted(x for x in (STORE / d).iterdir() if stage(x)):
-            got = {}
+            got, lost = {}, 0
             for who in ('original', 'port'):
                 label = 'c' + who[0] + ('z' if zipped else '')
                 out = f.with_name('%s-%s%s' % (f.stem, label, f.suffix))
@@ -712,6 +828,7 @@ def check(dirs, zipped):
                     continue
                 if out.exists():
                     got[who] = unpack(out)
+                    lost += nan_report({0: noted(out)}, out.name)
                     if got[who][0]['container'] == 'zip' and who == 'original':
                         shutil.copy2(out, zips / ('%s-%s.map' % (d, out.stem)))
             n += 1
@@ -720,20 +837,29 @@ def check(dirs, zipped):
                 continue
             (io, po), (ip, pp) = got['original'], got['port']
             known, rest = explain(po, pp, f.suffix == '.rep')
-            facts = [k for k in ('container', 'version', 'flags', 'method', 'name', 'extra', 'usize') if io.get(k) != ip.get(k)]
+            count = len(rest)
+            for _ in range(3 if len(po) == len(pp) else 0):     # more runs of the original as the control: a counter
+                if rest:                                        # of the menu can be the same in two of them by chance
+                    load(EXES['original'], f, 'control', zipped)
+                    rest = unsteady(rest, po, pp, unpack(f.with_name('%s-control%s' % (f.stem, f.suffix)))[1])
+            if count > len(rest):
+                known['also differs between two runs of the original'] = count - len(rest)
+            facts = [k for k in ('container', 'version', 'flags', 'method', 'name', 'extra', 'usize')
+                     if io.get(k) != ip.get(k)]
             broken = [w for w, (i, _) in got.items() if not i.get('crc_ok', True) or not i.get('usize_ok', True)]
-            ok = not rest and not facts and not broken
+            ok = not rest and not facts and not broken and not lost
             bad += not ok
-            say('%s %s/%s: %d | %d bytes, unpacked %d | %d, known differences %s, others %d %s%s%s' % (
-                'pass' if ok else 'FAIL', d, f.name, io['size'], ip['size'], len(po), len(pp), known, len(rest), rest[:5],
-                ', container differs in %s' % facts if facts else '', ', broken archive of %s' % broken if broken else ''))
+            say('%s %s/%s: %d | %d bytes, unpacked %d | %d, known differences %s, others %d %s%s%s%s' % (
+                'pass' if ok else 'FAIL', d, f.name, io['size'], ip['size'], len(po), len(pp), known, len(rest),
+                rest[:5], ', container differs in %s' % facts if facts else '',
+                ', broken archive of %s' % broken if broken else '', ', %d without a position' % lost if lost else ''))
     if any(zips.iterdir()):
         r = subprocess.run([str(BUILT.with_name('OC3Tests.exe')), '--suite=TTestSaves', '--format=plain'],
                            capture_output=True, text=True, env=dict(os.environ, OC3_ZIP_DIR=str(zips)))
         for line in r.stdout.splitlines():
             if ' -> ' in line or 'entries' in line or 'Failed' in line:
                 say(line.strip())
-        ok = re.search(r'Number of failures:\s+0', r.stdout) and re.search(r'Number of errors:\s+0', r.stdout) and 'entries' in r.stdout
+        ok = all(re.search(x, r.stdout) for x in (r'Number of failures:\s+0', r'Number of errors:\s+0', 'entries'))
         bad += not ok
         say('%s the archives of the original packed again by the port' % ('pass' if ok else 'FAIL'))
     say('%s: %d files, %d failed' % ('PASS' if n and not bad else 'FAIL', n, bad))
@@ -762,8 +888,9 @@ def main():
         return
     cmd, rest = pos[0], pos[1:]
     if cmd == 'play':
-        play(EXES.get(rest[0], rest[0]), rest[1], [int(x) for x in opt.get('--at', '' if '--seconds' in opt else '30,120').split(',') if x], '--replay' in opt, int(opt.get('--seconds', 0)), '--zip' in opt,
-             opt.get('--key', '12345,678'), int(opt.get('--players', 3)))
+        at = opt.get('--at', '' if '--seconds' in opt else '30,120')
+        play(EXES.get(rest[0], rest[0]), rest[1], [int(x) for x in at.split(',') if x], '--replay' in opt,
+             int(opt.get('--seconds', 0)), '--zip' in opt, opt.get('--key', '12345,678'), int(opt.get('--players', 3)))
     elif cmd == 'load':
         load(EXES.get(rest[0], rest[0]), rest[1], opt.get('--label', rest[0]), '--zip' in opt)
     elif cmd == 'replay':
