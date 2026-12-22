@@ -85,6 +85,10 @@ type
 procedure Sub_0051D010(ABlock, AFrame: Pointer; ALine, AColumn: Integer); stdcall;  { source point }
 procedure Sub_0051D0C4(ABlock, AFrame: Pointer); stdcall;                        { enter program }
 procedure Sub_0051D174(ABlock, AFrame: Pointer); stdcall;                        { leave program }
+{ PORT: the same places in a script that has the hooks only for the script trace of the error reports }
+procedure PortTracePoint(ABlock, AFrame: Pointer; ALine, AColumn: Integer); stdcall;
+procedure PortTraceEnter(ABlock, AFrame: Pointer); stdcall;
+procedure PortTraceLeave(ABlock, AFrame: Pointer); stdcall;
 
 implementation
 
@@ -340,6 +344,24 @@ begin
   OC3Diag.DiagScriptLeave(ABlock, AFrame);                        { PORT }
   if DebuggerHooked then
     DebuggerLeave(ABlock, AFrame);
+end;
+
+{ PORT: the hooks of a script whose compilation did not ask for the debugger. In the original such a script has no
+  hooks at all; the port compiles them in for the script trace (DSManager.PortTraceOptions). Calling the debugger
+  window from them took a third to a half of the time of large scenes and of the start of a game. }
+procedure PortTracePoint(ABlock, AFrame: Pointer; ALine, AColumn: Integer); stdcall;
+begin
+  OC3Diag.DiagScriptPoint(ABlock, AFrame, ALine, AColumn);
+end;
+
+procedure PortTraceEnter(ABlock, AFrame: Pointer); stdcall;
+begin
+  OC3Diag.DiagScriptEnter(ABlock, AFrame);
+end;
+
+procedure PortTraceLeave(ABlock, AFrame: Pointer); stdcall;
+begin
+  OC3Diag.DiagScriptLeave(ABlock, AFrame);
 end;
 
 { PORT: OC3Diag names the blocks of its script call stack: the routine and the root program }

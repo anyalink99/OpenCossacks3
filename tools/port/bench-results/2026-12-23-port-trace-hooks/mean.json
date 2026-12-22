@@ -1,0 +1,614 @@
+{
+ "runs": [
+  "run1.json",
+  "run2.json",
+  "run3.json"
+ ],
+ "exe": [
+  "trace-hooks.exe"
+ ],
+ "view": [
+  1280,
+  768
+ ],
+ "settings": {
+  "Width": "1280",
+  "Height": "768",
+  "HDRType": "htPseudoHDR",
+  "ShaderType": "stSM30",
+  "AntiAliasing": "aaNone",
+  "TextureFilteringQuality": "tfAnisotropic16x",
+  "DDSDetailLevel": "0",
+  "WaterReflection": "wrmHigh",
+  "ShadowMap": "4096",
+  "ShadowMapEnabled": "True",
+  "SSAOEnable": "True",
+  "FXAAEnable": "True",
+  "DOFEnable": "True",
+  "PFX": "True",
+  "VSyncMode": "vsmNoSync",
+  "svgMusic": "0",
+  "svgAmbient": "0",
+  "svgSFX": "0",
+  "svgVoice": "0",
+  "svgInterface": "0",
+  "Master": "0"
+ },
+ "cameras": {
+  "units": [
+   140,
+   14,
+   400
+  ],
+  "buildings": [
+   140,
+   30,
+   190
+  ]
+ },
+ "hussar_step": 0.5,
+ "steps": {
+  "start": {
+   "time s": {
+    "values": [
+     15.684,
+     15.413,
+     15.941
+    ],
+    "mean": 15.679,
+    "min": 15.413,
+    "max": 15.941
+   }
+  },
+  "main_menu": {
+   "fps": {
+    "values": [
+     690.47,
+     636.8,
+     585.18
+    ],
+    "mean": 637.483,
+    "min": 585.18,
+    "max": 690.47
+   },
+   "frame ms": {
+    "values": [
+     1.448,
+     1.57,
+     1.709
+    ],
+    "mean": 1.576,
+    "min": 1.448,
+    "max": 1.709
+   },
+   "slowest second fps": {
+    "values": [
+     677.1,
+     622.39,
+     571.05
+    ],
+    "mean": 623.513,
+    "min": 571.05,
+    "max": 677.1
+   },
+   "working set MB": {
+    "values": [
+     396.2,
+     396.7,
+     396.4
+    ],
+    "mean": 396.433,
+    "min": 396.2,
+    "max": 396.7
+   },
+   "private MB": {
+    "values": [
+     773.5,
+     775.4,
+     775.2
+    ],
+    "mean": 774.7,
+    "min": 773.5,
+    "max": 775.4
+   },
+   "address space MB": {
+    "values": [
+     1350,
+     1350,
+     1366
+    ],
+    "mean": 1355.333,
+    "min": 1350,
+    "max": 1366
+   }
+  },
+  "editor": {
+   "time s": {
+    "values": [
+     0.17,
+     0.232,
+     0.23
+    ],
+    "mean": 0.211,
+    "min": 0.17,
+    "max": 0.232
+   },
+   "working set MB": {
+    "values": [
+     397.5,
+     400.0,
+     399.7
+    ],
+    "mean": 399.067,
+    "min": 397.5,
+    "max": 400.0
+   },
+   "private MB": {
+    "values": [
+     773.8,
+     776.2,
+     775.9
+    ],
+    "mean": 775.3,
+    "min": 773.8,
+    "max": 776.2
+   },
+   "address space MB": {
+    "values": [
+     1350,
+     1352,
+     1368
+    ],
+    "mean": 1356.667,
+    "min": 1350,
+    "max": 1368
+   }
+  },
+  "editor_empty": {
+   "fps": {
+    "values": [
+     908.53,
+     920.85,
+     915.36
+    ],
+    "mean": 914.913,
+    "min": 908.53,
+    "max": 920.85
+   },
+   "frame ms": {
+    "values": [
+     1.101,
+     1.086,
+     1.092
+    ],
+    "mean": 1.093,
+    "min": 1.086,
+    "max": 1.101
+   },
+   "slowest second fps": {
+    "values": [
+     898.62,
+     902.12,
+     904.09
+    ],
+    "mean": 901.61,
+    "min": 898.62,
+    "max": 904.09
+   },
+   "working set MB": {
+    "values": [
+     397.6,
+     399.5,
+     399.2
+    ],
+    "mean": 398.767,
+    "min": 397.6,
+    "max": 399.5
+   },
+   "private MB": {
+    "values": [
+     758.8,
+     760.6,
+     760.3
+    ],
+    "mean": 759.9,
+    "min": 758.8,
+    "max": 760.6
+   },
+   "address space MB": {
+    "values": [
+     1334,
+     1336,
+     1336
+    ],
+    "mean": 1335.333,
+    "min": 1334,
+    "max": 1336
+   }
+  },
+  "hussars_1000": {
+   "fps": {
+    "values": [
+     104.7,
+     105.8,
+     105.06
+    ],
+    "mean": 105.187,
+    "min": 104.7,
+    "max": 105.8
+   },
+   "frame ms": {
+    "values": [
+     9.551,
+     9.452,
+     9.519
+    ],
+    "mean": 9.507,
+    "min": 9.452,
+    "max": 9.551
+   },
+   "slowest second fps": {
+    "values": [
+     97.85,
+     94.66,
+     96.46
+    ],
+    "mean": 96.323,
+    "min": 94.66,
+    "max": 97.85
+   },
+   "working set MB": {
+    "values": [
+     411.8,
+     412.5,
+     412.2
+    ],
+    "mean": 412.167,
+    "min": 411.8,
+    "max": 412.5
+   },
+   "private MB": {
+    "values": [
+     726.4,
+     727.7,
+     727.2
+    ],
+    "mean": 727.1,
+    "min": 726.4,
+    "max": 727.7
+   },
+   "address space MB": {
+    "values": [
+     1286,
+     1288,
+     1288
+    ],
+    "mean": 1287.333,
+    "min": 1286,
+    "max": 1288
+   }
+  },
+  "hussars_5000": {
+   "fps": {
+    "values": [
+     20.69,
+     20.68,
+     20.65
+    ],
+    "mean": 20.673,
+    "min": 20.65,
+    "max": 20.69
+   },
+   "frame ms": {
+    "values": [
+     48.34,
+     48.363,
+     48.422
+    ],
+    "mean": 48.375,
+    "min": 48.34,
+    "max": 48.422
+   },
+   "slowest second fps": {
+    "values": [
+     18.85,
+     19.09,
+     18.77
+    ],
+    "mean": 18.903,
+    "min": 18.77,
+    "max": 19.09
+   },
+   "working set MB": {
+    "values": [
+     440.6,
+     440.5,
+     440.0
+    ],
+    "mean": 440.367,
+    "min": 440.0,
+    "max": 440.6
+   },
+   "private MB": {
+    "values": [
+     755.4,
+     755.7,
+     755.1
+    ],
+    "mean": 755.4,
+    "min": 755.1,
+    "max": 755.7
+   },
+   "address space MB": {
+    "values": [
+     1287,
+     1288,
+     1288
+    ],
+    "mean": 1287.667,
+    "min": 1287,
+    "max": 1288
+   }
+  },
+  "menu_after_hussars": {
+   "time s": {
+    "values": [
+     0.756,
+     0.71,
+     0.8
+    ],
+    "mean": 0.755,
+    "min": 0.71,
+    "max": 0.8
+   },
+   "working set MB": {
+    "values": [
+     417.5,
+     427.9,
+     427.8
+    ],
+    "mean": 424.4,
+    "min": 417.5,
+    "max": 427.9
+   },
+   "private MB": {
+    "values": [
+     732.8,
+     743.1,
+     742.7
+    ],
+    "mean": 739.533,
+    "min": 732.8,
+    "max": 743.1
+   },
+   "address space MB": {
+    "values": [
+     1288,
+     1287,
+     1287
+    ],
+    "mean": 1287.333,
+    "min": 1287,
+    "max": 1288
+   }
+  },
+  "editor_again": {
+   "time s": {
+    "values": [
+     0.046,
+     0.045,
+     0.046
+    ],
+    "mean": 0.046,
+    "min": 0.045,
+    "max": 0.046
+   },
+   "working set MB": {
+    "values": [
+     417.5,
+     427.9,
+     427.7
+    ],
+    "mean": 424.367,
+    "min": 417.5,
+    "max": 427.9
+   },
+   "private MB": {
+    "values": [
+     732.7,
+     743.0,
+     742.6
+    ],
+    "mean": 739.433,
+    "min": 732.7,
+    "max": 743.0
+   },
+   "address space MB": {
+    "values": [
+     1288,
+     1287,
+     1287
+    ],
+    "mean": 1287.333,
+    "min": 1287,
+    "max": 1288
+   }
+  },
+  "houses_1000": {
+   "fps": {
+    "values": [
+     106.01,
+     106.11,
+     105.4
+    ],
+    "mean": 105.84,
+    "min": 105.4,
+    "max": 106.11
+   },
+   "frame ms": {
+    "values": [
+     9.433,
+     9.424,
+     9.488
+    ],
+    "mean": 9.448,
+    "min": 9.424,
+    "max": 9.488
+   },
+   "slowest second fps": {
+    "values": [
+     103.47,
+     103.89,
+     102.01
+    ],
+    "mean": 103.123,
+    "min": 102.01,
+    "max": 103.89
+   },
+   "working set MB": {
+    "values": [
+     427.3,
+     431.9,
+     431.4
+    ],
+    "mean": 430.2,
+    "min": 427.3,
+    "max": 431.9
+   },
+   "private MB": {
+    "values": [
+     742.8,
+     747.6,
+     747.6
+    ],
+    "mean": 746.0,
+    "min": 742.8,
+    "max": 747.6
+   },
+   "address space MB": {
+    "values": [
+     1287,
+     1285,
+     1286
+    ],
+    "mean": 1286.0,
+    "min": 1285,
+    "max": 1287
+   }
+  },
+  "menu_after_houses": {
+   "time s": {
+    "values": [
+     0.852,
+     0.867,
+     0.836
+    ],
+    "mean": 0.852,
+    "min": 0.836,
+    "max": 0.867
+   },
+   "working set MB": {
+    "values": [
+     428.5,
+     432.1,
+     432.3
+    ],
+    "mean": 430.967,
+    "min": 428.5,
+    "max": 432.3
+   },
+   "private MB": {
+    "values": [
+     744.3,
+     748.0,
+     748.0
+    ],
+    "mean": 746.767,
+    "min": 744.3,
+    "max": 748.0
+   },
+   "address space MB": {
+    "values": [
+     1288,
+     1285,
+     1286
+    ],
+    "mean": 1286.333,
+    "min": 1285,
+    "max": 1288
+   }
+  },
+  "skirmish": {
+   "time s": {
+    "values": [
+     23.266,
+     23.707,
+     23.681
+    ],
+    "mean": 23.551,
+    "min": 23.266,
+    "max": 23.707
+   },
+   "fps": {
+    "values": [
+     326.89,
+     310.58,
+     339.16
+    ],
+    "mean": 325.543,
+    "min": 310.58,
+    "max": 339.16
+   },
+   "frame ms": {
+    "values": [
+     3.059,
+     3.22,
+     2.948
+    ],
+    "mean": 3.076,
+    "min": 2.948,
+    "max": 3.22
+   },
+   "slowest second fps": {
+    "values": [
+     319.96,
+     304.39,
+     334.34
+    ],
+    "mean": 319.563,
+    "min": 304.39,
+    "max": 334.34
+   },
+   "working set MB": {
+    "values": [
+     759.3,
+     758.7,
+     758.8
+    ],
+    "mean": 758.933,
+    "min": 758.7,
+    "max": 759.3
+   },
+   "private MB": {
+    "values": [
+     985.3,
+     985.6,
+     985.3
+    ],
+    "mean": 985.4,
+    "min": 985.3,
+    "max": 985.6
+   },
+   "address space MB": {
+    "values": [
+     1506,
+     1505,
+     1502
+    ],
+    "mean": 1504.333,
+    "min": 1502,
+    "max": 1506
+   }
+  }
+ }
+}

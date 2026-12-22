@@ -842,9 +842,10 @@ end;
 
 function TXDMScript.Sub_0070653C(const Code: AnsiString; Options: Cardinal): TDSProgram;
 begin
-  { PORT: with the OC3Diag script trace, the code calls the debugger hooks at each statement (option bit 6) }
+  { PORT: with the OC3Diag script trace, the code calls hooks at each statement (option bit 6); the debugger window is
+    called only in a script that the caller compiles for the debugger, as in the original }
   if OC3Diag.DiagEnabled and OC3Diag.DiagScriptTrace then
-    Options := Options or $40;
+    Options := PortTraceOptions(Options);
   Result := Sub_00534F30(Code, Options, '');
 end;
 

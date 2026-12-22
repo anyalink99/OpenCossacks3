@@ -87,6 +87,9 @@ to find out. Short entries; the details live in the commit, the test or `STATUS.
 
 ## Script engine
 
-- The port compiles the debugger hooks into every script (script trace of the error reports). The hooks call the
-  editor's script debugger window on the main thread only: from a script thread they read the main thread's freed
-  watcher.
+- The port compiles hooks into every script (script trace of the error reports). A script the caller did not compile for
+  the debugger gets hooks that only feed the trace (`DSManager.cPortTraceOnly`): the original has no hooks there, and
+  the call of the debugger window took a third to a half of the time of large scenes. The debugger's own hooks call
+  the window on the main thread only: from a script thread they read the main thread's freed watcher.
+- The compile lock (`TDSManager.F40`) lets its own thread in again and belongs to one manager: a value that holds for
+  one compilation is a threadvar and is put back at the end.

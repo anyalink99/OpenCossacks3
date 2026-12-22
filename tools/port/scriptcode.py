@@ -95,7 +95,7 @@ class Image:
         if not self.port:
             return '%08X' % va
         nm = self.names.get(va)
-        m = re.search(r'SUB_([0-9A-F]{8})', nm or '')
+        m = re.search(r'SUB_([0-9A-F]{8})', nm or '') or re.search(r'(PORTTRACE[A-Z]+)', nm or '')
         return m.group(1) if m else nm
 
 
@@ -659,6 +659,21 @@ def differences(a, b):
 
 
 HOOKS = {'native 0051D010': 5, 'native 0051D0C4': 3, 'native 0051D174': 3}   # with the pushes of their arguments
+# the port's hooks of a script that is not debugged (DSManager.cPortTraceOnly) and the debugger's at the same place
+TRACE_HOOKS = {'native PORTTRACEPOINT': 'native 0051D010', 'native PORTTRACEENTER': 'native 0051D0C4',
+               'native PORTTRACELEAVE': 'native 0051D174'}
+HOOK_OPTIONS = 0x80000040                          # option bits that only choose the hooks
+
+
+def plain_hooks(d):
+    """names the trace hooks as the debugger's hooks at the same place; returns how many calls of both kinds there are"""
+    n = collections.Counter()
+    for c in d['codes'].values():
+        for r in c['refs']:
+            n['trace'] += r[2] in TRACE_HOOKS
+            n['debugger'] += r[2] in HOOKS
+        c['refs'] = [r[:2] + (TRACE_HOOKS.get(r[2], r[2]),) + tuple(r[3:]) for r in c['refs']]
+    return n
 
 
 def without_hooks(c):
@@ -730,6 +745,10 @@ def order(d):
 def compare(pa, pb, show=10):
     a, b = load(pa), load(pb)
     print('A', a['exe'], '\nB', b['exe'])
+    for n, d in (('A', a), ('B', b)):
+        c = plain_hooks(d)
+        print('calls of hooks in the scripts of %s: %d of the script trace, %d of the debugger' % (
+            n, c['trace'], c['debugger']))
     oa, ob = order(a), order(b)
     both = [s for s in oa if s in set(ob)]
     print('scripts: A %d, B %d, both %d; compilations: A %d, B %d' % (
@@ -749,10 +768,10 @@ def compare(pa, pb, show=10):
     def by_source(d):
         out, errs, opts = collections.defaultdict(dict), {}, collections.defaultdict(set)
         for (s, o, n), c in d['codes'].items():
-            out[s][(o & ~0x40, n)] = c
+            out[s][(o & ~HOOK_OPTIONS, n)] = c
             c['hooks'] = bool(o & 0x40)
         for e in d['sequence']:
-            opts[e['source']].add(e['options'] & ~0x40)
+            opts[e['source']].add(e['options'] & ~HOOK_OPTIONS)
             errs.setdefault(e['source'], (e['errors'], e['code'] is not None))
         return out, errs, opts
 

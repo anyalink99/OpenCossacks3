@@ -37,6 +37,8 @@ each time it runs. There is no line table; with compile option $40 calls of the 
   routine, type or label; a constant or a string is read from memory. Both sides must name the same thing at the same
   place. Every other byte must be equal, and an address without a name counts as a difference.
 - With the script trace the calls of the hooks are taken out, and jumps are compared by the instruction they lead to.
+  Of two dumps with hooks the hooks are compared by place and arguments; the first lines of the report count those of
+  the trace (`PortTrace...`) and those of the debugger.
 - The declarations registered with the script host: names, parameters, types, flags, values and order.
 - `abi`: `ret n` of every native routine against the bytes the script code pushes for it.
 - The x87 control word of the main thread, sampled while the game runs.

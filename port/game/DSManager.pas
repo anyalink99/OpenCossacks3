@@ -57,10 +57,17 @@ type
     function VarInit(SL: TStringList): Boolean;                                  { [= expression] of var / global }
   end;
 
+const
+  { PORT: option bit 31, not used by the original: the hooks of this compilation are for the script trace only.
+    0x534F30 takes the bit out again: no script object has it. }
+  cPortTraceOnly = Cardinal($80000000);
+
+function PortTraceOptions(Options: Cardinal): Cardinal;
+
 implementation
 
 uses
-  DSTypeArray, OC3Diag;
+  DSTypeArray, X64_Command, OC3Diag;
 
 const
   cErrVariableExpected: PAnsiChar = 'Syntax error: Line: %d, Column: %d: Variable expected';      { 0x539058 }
@@ -95,6 +102,15 @@ const
   cErrCompilation = 'Syntax error: Line: %d, Column: %d: Compilation error';                     { 0x53573C }
   cMemberEndTokens: TDSTokenKindSet = [4..7, $1B, $28, $2C..$2E];                                  { 0x5372D0 }
   cNoEndTokens: TDSTokenKindSet = [];                                                              { 0x5355CC / 0x537BAC }
+
+{ PORT: options for a compilation with the script trace of the error reports. A script that is not debugged (option bit
+  6 not set by the caller) gets hooks that only feed the trace. }
+function PortTraceOptions(Options: Cardinal): Cardinal;
+begin
+  Result := Options;
+  if Result and $40 = 0 then
+    Result := Result or $40 or cPortTraceOnly;
+end;
 
 function DT(Obj: TDSBaseObject): TDSTypeBase; inline;
 begin
@@ -174,6 +190,7 @@ var
   RT: TDSTypeBase;
   Info: TDSVariableInfo;
   I: Integer;
+  SavedTraceOnly: Boolean;
 
   procedure CompileError;
   var
@@ -196,6 +213,11 @@ begin
   F44.Clear;
   F48 := False;
   List := nil;
+  { PORT: which hooks this compilation writes, see cPortTraceOnly. One value per thread, put back at the end: the
+    lock lets the same thread in again, and another manager compiles under a lock of its own. }
+  SavedTraceOnly := X64_Command.PortTraceOnly;
+  X64_Command.PortTraceOnly := 31 in Options;
+  Exclude(Options, 31);
   try
     F3C := TDSPasTokenizer.Create;
     F38 := TDSCompiler.Sub_0051FACC('', dsBase.TDSFlags(Options), Self);
@@ -298,6 +320,7 @@ begin
         CompileError;
     end;
   finally
+    X64_Command.PortTraceOnly := SavedTraceOnly;                  { PORT }
     FreeAndNil(F38);
     FreeAndNil(F3C);
     List.Free;

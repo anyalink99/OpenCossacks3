@@ -99,6 +99,10 @@ procedure Sub_00528FA8(var S: AnsiString; Index: Integer; C: AnsiChar); stdcall;
 procedure Sub_00528FD8(Line, Column: Integer; const Arr: AnsiString; Index: Integer); stdcall; { index error }
 procedure Sub_005290BC(var Instr: TX64Instruction);                            { clear instruction }
 
+threadvar
+  { PORT: the compilation running on this thread writes hooks for the script trace only (DSManager.cPortTraceOnly) }
+  PortTraceOnly: Boolean;
+
 implementation
 
 uses
@@ -915,6 +919,15 @@ begin
   Result := True;
 end;
 
+{ PORT: the hook the running compilation writes into the script }
+function HookAddress(Debugger, Trace: Pointer): LongInt;
+begin
+  if PortTraceOnly then
+    Result := LongInt(PtrInt(Trace))
+  else
+    Result := LongInt(PtrInt(Debugger));
+end;
+
 { 0x52AD2C: push Column, Line, ebp, block; call the debugger source-point hook }
 function TX64_Commands.Sub_0052AD2C(Prog: TObject; Skip: Boolean; A, B: Integer): Boolean;
 var
@@ -939,7 +952,7 @@ begin
     Sub_0051B584(I.Arg2, 0);
     Lib(I, 'push');
     if not Sub_00529208(I) then Exit;
-    SetImm(I.Arg1, 3, LongInt(PtrInt(@Sub_0051D010)));
+    SetImm(I.Arg1, 3, HookAddress(@Sub_0051D010, @PortTracePoint));
     I.Arg1.Fixup := 1;
     Lib(I, 'call');
     if not Sub_00529208(I) then Exit;
@@ -964,7 +977,7 @@ begin
     Sub_0051B584(I.Arg2, 0);
     Lib(I, 'push');
     if not Sub_00529208(I) then Exit;
-    SetImm(I.Arg1, 3, LongInt(PtrInt(@Sub_0051D0C4)));
+    SetImm(I.Arg1, 3, HookAddress(@Sub_0051D0C4, @PortTraceEnter));
     I.Arg1.Fixup := 1;
     Lib(I, 'call');
     if not Sub_00529208(I) then Exit;
@@ -998,7 +1011,7 @@ begin
     Sub_0051B584(I.Arg2, 0);
     Lib(I, 'push');
     if not Sub_00529208(I) then Exit;
-    SetImm(I.Arg1, 3, LongInt(PtrInt(@Sub_0051D174)));
+    SetImm(I.Arg1, 3, HookAddress(@Sub_0051D174, @PortTraceLeave));
     I.Arg1.Fixup := 1;
     Lib(I, 'call');
     if not Sub_00529208(I) then Exit;
