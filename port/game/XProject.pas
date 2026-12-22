@@ -343,10 +343,15 @@ type
   end;
 
 const
+  cOriginalBuild = '2.0.0.1199';                { version resource of cossacks_gog.exe }
   cMapHeaderFormat = 'OSWMap13.Map.Ver[%s]Build.Ver[%s]Core.Ver[%d]';
 
 var
   G_008FA504: AnsiString = '0.0';                { build version of the executable }
+  { PORT: development switch Diagnostics.PauseAfterLoad of the exe's ini, off by default (the original never pauses
+    by itself): a loaded save or replay stands still until the scripts end the pause, and the load starts with
+    RandSeed 1, which Randomize leaves alone (the scripts of the game draw 6 timers of every unit anew in a load) }
+  PauseAfterLoad: Boolean = False;
   G_008FA508: TXProject = nil;                   { the project }
   G_008FA50C: Byte = 0;
   G_008FA510: AnsiString = '';
@@ -363,17 +368,14 @@ var
 implementation
 
 uses
-  D7StrFloat, Math, OC3Random, OSWFileStream, OSWGeometry, OSWUtils, OSWApplicationFileIO, OSWCrossPlatform, OSWScreen,
+  D7StrFloat, D7Bitmap, Math, OC3Random, OSWFileStream, OSWGeometry, OSWUtils, OSWApplicationFileIO, OSWCrossPlatform, OSWScreen,
   ValueReader, debug, XHash, XDMScript, XStateMachine, CPUInfo, DSProgram, DDS, XTile, XHeightField, XLightShader,
   OSWSound, XWorld, StrUtils, XGameObject, XMapCover, XProgressBar, XPattern, XParticleFX, XWideFont, XFont,
   XArrowBrush, XGroupDataViewer, XHighlight, OSWParticleFX, OSWFireFX, XTracerFX, OSWThorFX, OSWFountainFX, OSWTrail,
   OSWAtmosphere, OSWSpriteFX, OSWAnimatedSprite, XMiniMap, OSWGui, XPHDR, XHorizonRender, XLightPatterns, XStretchBrush,
   XProgressBarCollection, OSWMisc, OSWTexture, XSeason, XScenario, XMath, XLODActorLibrary, XLODActor,
-  XSkyDome, OSWLensFlare, OSWFileOSM, OSWOpenGL, XWaterField, XTopology, XPerformanceView, XTypes, OC3Diag,
+  XSkyDome, OSWLensFlare, OSWFileOSM, OSWOpenGL, XWaterField, XTopology, XPerformanceView, XTypes, OC3Diag, OC3FrameMarker,
   OSWWin32Viewer;
-
-const
-  cXMathEpsilon: Single = 1e-5;   { XMath EPSILON 0x8F5CC4 (read through 0x8FC428; implementation-only there) }
 
 { native name tables (owned by OSWContext / OSWTexture / XWater; copied as typed constants) }
 const
@@ -1154,7 +1156,7 @@ begin
     begin
       I := 1;
       Stream.Write(I, 4);
-      FSnapShotBitmap.SaveToStream(Stream);
+      D7Bitmap.SaveBitmapD7(FSnapShotBitmap, Stream);
     end;
     ValueReader.Sub_00846A88(Stream, 'GameMapSnapShotEnd');
     ValueReader.Sub_00846A88(Stream, 'GameMapRecordBegin');
@@ -1229,7 +1231,7 @@ begin
     begin
       I := 1;
       Stream.Write(I, 4);
-      FSnapShotBitmap.SaveToStream(Stream);
+      D7Bitmap.SaveBitmapD7(FSnapShotBitmap, Stream);
     end;
     ValueReader.Sub_00846A88(Stream, 'GameMapSnapShotEnd');
     ValueReader.Sub_00846A88(Stream, 'GameMapRecordBegin');
@@ -1327,7 +1329,12 @@ begin
     try
       if HideGui then
         GetGuiBaseControl.SetVisible(False);
-      FViewer.GetBuffer.Sub_004D24D8(nil);
+      OC3FrameMarker.OverlayHeld := True;   { PORT: the port's own counter is not part of the picture of a save }
+      try
+        FViewer.GetBuffer.Sub_004D24D8(nil);
+      finally
+        OC3FrameMarker.OverlayHeld := False;
+      end;
       Shot := FViewer.GetBuffer.Sub_004D15B8;
       FSnapShotBitmap.Width := 256;
       FSnapShotBitmap.Height := 192;
@@ -1722,7 +1729,17 @@ begin
       Stream := TOSWProgressStream.Create(Stream, Sub_007174C4);
     try
       FFileNameGameMap := Name;
+      if PauseAfterLoad then
+      begin
+        OC3Random.RandSeed := 1;
+        OC3Random.SeedHeld := True;
+      end;
       Result := Sub_00714940(Stream, Profile, Option);
+      if PauseAfterLoad then             { PORT: test stand (saves.py): stopped before the first step of the loaded game }
+      begin
+        OC3Random.SeedHeld := False;
+        SetProgressPauseMode(True);
+      end;
     finally
       Stream.Free;
       TXProgressBar(GetRenderTree.FProgressBar).Sub_00769E60;
@@ -1825,7 +1842,7 @@ begin
         try
           Picture := TBitmap.Create;
           Picture.LoadFromStream(Source);
-          Picture.SaveToStream(Stream);
+          D7Bitmap.SaveBitmapD7(Picture, Stream);
         finally
           Picture.Free;
         end;
@@ -3021,8 +3038,10 @@ end;
 initialization
   { $0071830C }
   G_008FA50C := 0;
+  { PORT: the game reads the version resource of its own exe, else of 'editor.exe'. The port's exe has none; saves,
+    replays and LAN sessions carry the version of the game the port is compatible with }
   if not OSWCrossPlatform.Sub_00891E10(Application.ExeName, G_008FA504) then
-    OSWCrossPlatform.Sub_00891E10('editor.exe', G_008FA504);
+    G_008FA504 := cOriginalBuild;
 
 finalization
   { $007182BC: clears G_008FA510, G_00905140, G_008FA504 }

@@ -74,6 +74,8 @@ const
 var
   { the overlay (cossacks.ini Diagnostics.ShowFPS) }
   FpsCounterOn: Boolean = {$IFDEF OC3DEVBUILD} True {$ELSE} False {$ENDIF};
+  { nothing is painted while this is set (the picture taken for a save, XProject 0x712E88) }
+  OverlayHeld: Boolean = False;
   { False: no framebuffer object, the scissored clears straight into the frame (the fallback; tests) }
   OverlayUseFbo: Boolean = True;
 
@@ -714,7 +716,7 @@ begin
   Marker := FrameMarkerOn;
   if Marker then
     Inc(MarkerFrame);
-  if not (Marker or FpsCounterOn) then
+  if OverlayHeld or not (Marker or FpsCounterOn) then
     Exit;
   if not GetClientRect(WindowFromDC(DC), R) then
     Exit;

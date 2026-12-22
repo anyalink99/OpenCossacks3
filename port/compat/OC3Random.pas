@@ -9,6 +9,7 @@ interface
 
 var
   RandSeed: LongInt = 0;
+  SeedHeld: Boolean = False;                       { PORT: Randomize does nothing (test stand saves.py) }
 
 function Random(const ARange: LongInt): LongInt; overload;
 function Random: Extended; overload;
@@ -41,6 +42,7 @@ procedure Randomize;
 var
   Counter: Int64;
 begin
+  if SeedHeld then Exit;
   if QueryPerformanceCounter(Counter) then
     RandSeed := LongInt(Counter)
   else

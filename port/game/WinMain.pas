@@ -877,6 +877,7 @@ begin
     { PORT: the overlay (frames per second, frame times, memory) at the top (on by default in development builds) }
     OC3FrameMarker.FpsCounterOn := Doc.Sub_008990A4(0).Sub_008967B4('Diagnostics.ShowFPS',
       OC3FrameMarker.FpsCounterOn);
+    XProject.PauseAfterLoad := Doc.Sub_008990A4(0).Sub_008967B4('Diagnostics.PauseAfterLoad', False);   { PORT: saves.py }
     ReserveMB := Doc.Sub_008990A4(0).Sub_00896A8C('Diagnostics.ReserveLowMB', 0);
     while ReserveMB > 0 do                       { EXPERIMENT: takes address space below 2 GB }
     begin

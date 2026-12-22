@@ -96,7 +96,7 @@ const
   cHalfPiBits: LongWord = $3FC90FDB;             { pushed Single 1.5707964 }
   cMaxDistBits: LongWord = $7F7FC99E;            { initial nearest distance 3.4E38 }
   cWallHeight: Single = 3.25;                    { 0x40500000 }
-  cExtTag: AnsiString = 'EXT.';                  { 0x747024 / 0x747534 }
+  cExtTag: AnsiString = 'EXT.0';                 { 0x747024 / 0x747534 }
 
 { Single -> Extended without rounding (the game divides in the x87 register before Ceil) }
 function ToExt(S: Single): Extended; inline;
