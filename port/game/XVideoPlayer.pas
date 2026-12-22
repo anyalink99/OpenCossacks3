@@ -117,6 +117,9 @@ procedure Sub_008D1F1C;
 
 implementation
 
+uses
+  D7Compare;
+
 const
   CLSID_FilterGraph: TGUID = '{E436EBB3-524F-11CE-9F53-0020AF0BA770}';
 
@@ -257,7 +260,7 @@ var
 begin
   inherited Sub_00890850(ProgressTime);
   T := GetTimePosition;
-  if not (GetDuration > T) and Assigned(FOnVideoEnd) then
+  if NotTrue(GetDuration > T) and Assigned(FOnVideoEnd) then
     FOnVideoEnd(Self);
 end;
 

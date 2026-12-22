@@ -501,7 +501,7 @@ procedure Sub_00888BDC(const Dispersion: TOSWSourcePFXDispersionMode; var V: TAf
 
 implementation
 
-uses OC3Random, OSWOpenGL, OSWState, OSWGeometry, OSWCrossPlatform, XParticleFX, D7FloatStr;
+uses D7Compare, OC3Random, OSWOpenGL, OSWState, OSWGeometry, OSWCrossPlatform, XParticleFX, D7FloatStr;
 
 const
   { the OSWGeometry vector constants the game reads through pointers }
@@ -1229,7 +1229,7 @@ begin
   Timer := Sub_0089164C;
   { precompute the region boundaries }
   MinDist := Scene.CurrentGLCamera.NearPlane + 1;
-  if not (ZMaxDistance > 0) then
+  if NotTrue(ZMaxDistance > 0) then
   begin
     MaxDist := rci.rcci.farClippingDistance + 1;
     InvRegionSize := (cPFXNbRegions - 2) / (rci.rcci.farClippingDistance - Scene.CurrentGLCamera.NearPlane);
@@ -1616,7 +1616,7 @@ begin
       FTimeRemainder := FTimeRemainder + ProgressTime.deltaTime;
       if FSleepTime > 0 then
       begin
-        if not (FTimeRemainder > FSleepTime) then Exit;
+        if NotTrue(FTimeRemainder > FSleepTime) then Exit;
         FTimeRemainder := 0;
         FSleepTime := 0;
       end;
@@ -1634,7 +1634,7 @@ begin
       if FLifeTime > 0 then
       begin
         FLifeTime := FLifeTime - ProgressTime.deltaTime;
-        if not (FLifeTime > 0) then
+        if NotTrue(FLifeTime > 0) then
           Free;
       end;
     end;

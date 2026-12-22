@@ -82,6 +82,9 @@ procedure Sub_005F29B0(Inertia: TOSWBInertia);
 
 implementation
 
+uses
+  D7Compare;
+
 { 0x5F1614 }
 function Sub_005F1614(Behaviours: TOSWBehaviours): TOSWBInertia;
 var
@@ -414,12 +417,12 @@ procedure TOSWBInertia.Sub_004CC5F8(const ProgressTime: TProgressTimes);
     if RotationSpeed > 0 then
     begin
       RotationSpeed := FRotationDamping.Sub_005F17D0(RotationSpeed, ProgressTime.deltaTime);
-      if not (RotationSpeed > 0) then RotationSpeed := 0;
+      if NotTrue(RotationSpeed > 0) then RotationSpeed := 0;
     end
     else
     begin
       RotationSpeed := -FRotationDamping.Sub_005F17D0(-RotationSpeed, ProgressTime.deltaTime);
-      if not (RotationSpeed < 0) then RotationSpeed := 0;
+      if NotTrue(RotationSpeed < 0) then RotationSpeed := 0;
     end;
   end;
 

@@ -174,6 +174,9 @@ type
 
 implementation
 
+uses
+  D7Compare;
+
 const
   { TGLState ordinals passed to the state cache (GLScene order: stAlphaTest, stAutoNormal, stBlend,
     stColorMaterial, stCullFace, ...) }
@@ -946,9 +949,9 @@ begin
         end;
         { a particle that left the cube is created again in the creating cube (unordered compares
           respawn, as JB / JAE) }
-        if not (Ext(FWidth) / 2 >= Abs(FParticleCollection.Sub_0059569C(I).FPositions.Sub_004A9D98(J)[0])) or
-          not (Ext(FHeight) / 2 >= Abs(FParticleCollection.Sub_0059569C(I).FPositions.Sub_004A9D98(J)[1])) or
-          not (Ext(FDepth) / 2 >= Abs(FParticleCollection.Sub_0059569C(I).FPositions.Sub_004A9D98(J)[2])) then
+        if NotTrue(Ext(FWidth) / 2 >= Abs(FParticleCollection.Sub_0059569C(I).FPositions.Sub_004A9D98(J)[0])) or
+          NotTrue(Ext(FHeight) / 2 >= Abs(FParticleCollection.Sub_0059569C(I).FPositions.Sub_004A9D98(J)[1])) or
+          NotTrue(Ext(FDepth) / 2 >= Abs(FParticleCollection.Sub_0059569C(I).FPositions.Sub_004A9D98(J)[2])) then
         begin
           V[0] := Lerp(FParticleCollection.Sub_0059569C(I).FCreatingCubeStart[0],
             FParticleCollection.Sub_0059569C(I).FCreatingCubeEnd[0], Random);

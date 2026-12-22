@@ -23,6 +23,17 @@ Quirks of the original that ARE deterministic are kept exactly as they are, for 
 - The exchange sort in `XDScriptStateMachine` compares signed and sorts in the original order.
 - The result offsets in `OSWVectorLists`.
 
+## A NaN target of a walking unit (deliberate)
+
+- `0x7D09E4` (one step of a unit, `TXTrackPoint.Sub_007D09E4`): with a NaN target the original takes the branch "the
+  target is nearer than the step" (`jae` at `0x7D0A59` is not taken for NaN) and copies the target into the position:
+  the unit has no place on the map any more. The port moves the unit along its direction for that step, and the test
+  behind it (`0x7D3664`) ends the detour. A NaN target gets this far only if no contact check has ended the detour
+  before; the other NaN tests of the movement are as in the original (`KNOWLEDGE.md`, `TestNaN`).
+- `0x82CF93`, `0x82CFC7` (count of the frames a unit is stuck), `0x82C9E7`, `0x82CC99`, `0x82CCC9`, `0x7D3611`,
+  `0x7D362F` and `0x7D5E86`: the original takes the branch for NaN, the port does not. They matter only for a unit
+  that has already lost its position (`0x7D5E86`: for a standing unit with a NaN target), so they are left.
+
 ## The port's own name and settings
 
 - The executable is `OpenCossacks3.exe`. Its settings are in `OpenCossacks3.ini` next to it (the game reads the ini

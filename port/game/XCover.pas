@@ -179,7 +179,7 @@ type
 implementation
 
 uses
-  OSWOpenGL, OSWXOpenGL, OSWState, OSWApplicationFileIO;
+  D7Compare, OSWOpenGL, OSWXOpenGL, OSWState, OSWApplicationFileIO;
 
 const
   { PORT: the Single at 0x008F6180 (initial value 1.0) is reached only through the pointer slot 0x008FC250 and
@@ -402,7 +402,7 @@ var
 begin
   Result := FLODList.Sub_00574A00 - 1;
   for I := FLODList.Sub_00574A00 - 1 downto 0 do
-    if not (FLODList.Sub_00574A14(I).FDMinSquared > DistSquared) then
+    if NotTrue(FLODList.Sub_00574A14(I).FDMinSquared > DistSquared) then
     begin
       Result := I;
       Break;

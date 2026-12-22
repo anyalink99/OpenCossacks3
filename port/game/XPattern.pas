@@ -222,7 +222,6 @@ uses
 
 const
   { data of other units read by the image (vector-geometry constants), used by value }
-  EPSILON: Single = 1e-5;                                   { 0x8F5CC4 }
   YVector: TAffineVector = (0, 1, 0);                       { 0x8F4A74 }
   NullHmgVector: TVector = (0, 0, 0, 0);                    { 0x8F4B04 }
   NullHmgPoint: TVector = (0, 0, 0, 1);                     { 0x8F4A98 (read as an affine vector) }
@@ -799,7 +798,7 @@ begin
   if not FObjectsLoaded then Sub_0075CF6C;
   if not FDecalsLoaded then Sub_0075CFB8;
   if not FWatersLoaded then Sub_0075D004;
-  if Abs(A - Sub_004A6A5C(A / (Pi / 2)) * (Pi / 2)) < EPSILON then begin
+  if Abs(A - Sub_004A6A5C(A / (Pi / 2)) * (Pi / 2)) < cXMathEpsilon then begin
     L144 := Sub_004A2170(FOffsetX, 0, FOffsetZ);
     Sub_004A3B9C(L144, -A);
     L30 := P18 + L144[0];

@@ -3034,6 +3034,7 @@ begin
 end;
 
 { x87 path only (vSIMD = 0). }
+{ NaN gives AMin, as in the original (jae at 0x4A6E9C and 0x4A6ED5; for FPC "NaN < AMin" is False) }
 function Sub_004A6E64(const AValue, AMin, AMax: Single): Single;
 begin
   if AValue >= AMin then

@@ -77,6 +77,9 @@ var
 
 implementation
 
+uses
+  D7Compare;
+
 const
   { 0x8F5BE4 / 0x8F5BFC / 0x8F5C14: 0 = min, 1 = mid, 2 = max }
   cOctreeFlagMax: array[0..7] of array[0..2] of Byte = (
@@ -774,7 +777,7 @@ var
   P1, P2, P3: PAffineVector;
 begin
   Result := False;
-  if (AVelocity = 0) or not (Sub_004A3278(ARayVector) > 0) then
+  if (AVelocity = 0) or NotTrue(Sub_004A3278(ARayVector) > 0) then
     Exit;
   DistanceToTravel := AVelocity + ARadius + cOctreeSweepEpsilon;
   DistanceToTravelMinusRadius2 := Sqr(AVelocity + cOctreeSweepEpsilon);

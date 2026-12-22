@@ -275,7 +275,7 @@ function PortHeightUploadBytes(TW, TH: Integer): Integer;
 implementation
 
 uses
-  Math, OC3Random, OSWOpenGL, OSWGeometry, OSWVectorLists, OSWSerializer, OSWApplicationFileIO, XMath,
+  D7Compare, Math, OC3Random, OSWOpenGL, OSWGeometry, OSWVectorLists, OSWSerializer, OSWApplicationFileIO, XMath,
   XTerrainDataLite;
 
 type
@@ -1436,7 +1436,7 @@ begin
           PY := FHeight div 2 + J;
           if not Round then
             Sub_0082EE04(PX, PY, XTerrainDataLite.G008F617C)
-          else if not (Sqr(X - I) + Sqr(Y - J) > SmallInt(Radius * Radius) + 0.001) then
+          else if NotTrue(Sqr(X - I) + Sqr(Y - J) > SmallInt(Radius * Radius) + 0.001) then
             Sub_0082EE04(PX, PY, XTerrainDataLite.G008F617C);
         end;
     Inc(Radius);
@@ -1494,7 +1494,7 @@ begin
       if Sub_0082EB00(I, J) then
         if not Round then
           SmoothAt(I, J)
-        else if not (Sqr(X - I) + Sqr(Y - J) > SmallInt(Radius * Radius) + 0.001) then
+        else if NotTrue(Sqr(X - I) + Sqr(Y - J) > SmallInt(Radius * Radius) + 0.001) then
           SmoothAt(I, J);
   Inc(Radius);
   for I := X - Radius to X + Radius do
@@ -1528,7 +1528,7 @@ begin
           NY := FHeight div 2 + J;
           Att := Sub_0050FBE4(I - X, J - Y, A, B) * Ratio;
           H := Sub_0082EDCC(NX, NY) + Delta - Att;
-          if Square or not (Sqr(X - I) + Sqr(Y - J) > SmallInt(Radius * Radius) + 0.001) then
+          if Square or NotTrue(Sqr(X - I) + Sqr(Y - J) > SmallInt(Radius * Radius) + 0.001) then
             if Sub_0082F8C4(I, J, H) then
               Sub_0082EE04(NX, NY, H);
         end;
@@ -1552,7 +1552,7 @@ begin
         PY := FHeight div 2 + J;
         if not Round then
           Sub_0082EE04(PX, PY, (OC3Random.Random - 0.5) * Amount)
-        else if not (Sqr(X - I) + Sqr(Y - J) > SmallInt(Radius * Radius) + 0.001) then
+        else if NotTrue(Sqr(X - I) + Sqr(Y - J) > SmallInt(Radius * Radius) + 0.001) then
           Sub_0082EE04(PX, PY, (OC3Random.Random - 0.5) * Amount);
       end;
   N := TruncS(Amount * 0.25);
@@ -2086,7 +2086,7 @@ begin
         PY := J * 2 + Y;
         E := Sqr(Sub_0082E02C(PX) - CX);
         D := Sqr(Sub_0082E02C(PY) - CY) + E;
-        if not Round or not (D > Rad2) then
+        if not Round or NotTrue(D > Rad2) then
           PaintAt(PX, PY);
       end;
 end;
@@ -2161,7 +2161,7 @@ begin
           PY := P.Y + J * 2;
           E := Sqr(Sub_0082E02C(PX) - CX);
           D := Sqr(Sub_0082E02C(PY) - CY) + E;
-          if not P.Round or not (D > Rad2) then
+          if not P.Round or NotTrue(D > Rad2) then
             PaintAt(PX, PY, Byte(P.Height));
         end;
   end;
@@ -2192,7 +2192,7 @@ begin
           E := Sqr(Sub_0082E02C(PX) - CX);
           D := Sqr(Sub_0082E02C(PY) - CY) + E;
           if Sub_00830A8C(PX, PY, P.Mode, ShortInt(Byte(P.Height))) then
-            if not P.Round or not (D > Rad2) then
+            if not P.Round or NotTrue(D > Rad2) then
             begin
               Q.X := PX;
               Q.Y := PY;
@@ -2229,7 +2229,7 @@ begin
           PY := P.Y + J * 2;
           E := Sqr(Sub_0082E02C(PX) - CX);
           D := Sqr(Sub_0082E02C(PY) - CY) + E;
-          if not P.Round or not (D > Rad2) then
+          if not P.Round or NotTrue(D > Rad2) then
           begin
             L.X := PX;
             L.Y := PY;

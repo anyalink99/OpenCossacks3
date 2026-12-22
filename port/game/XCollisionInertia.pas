@@ -66,8 +66,12 @@ type
 
 implementation
 
+{ NaN: a unit on its own track point or two units at one place give a zero vector, and its normalise gives NaN, in the
+  original too. Its comparisons then leave the routine or end the detour. The comparisons below that are marked with the
+  address of the original's jump keep that: NotTrue(A >= B) is "A < B or NaN" (D7Compare). Tests: TestNaN. }
+
 uses
-  OSWMisc, XMath, XGameObject, XTrackPoint;
+  D7Compare, OSWMisc, XMath, XGameObject, XTrackPoint;
 
 { native +$54 of a scene object, bit 4 (outside the 4 values of TObjectChange) }
 procedure SetChangeBit4(O: TOSWBaseSceneObject);
@@ -138,7 +142,7 @@ procedure TXCollisionInertia.Sub_0082BBF0;
 begin
   F48 := Sub_004A215C(Sub_004A257C(FOwner.FPosition.FCoords, FOwner.FLocalMatrix^[3]));
   F48[1] := 0;
-  if Sub_004A31FC(F48) > EPSILON then
+  if Sub_004A31FC(F48) > cXMathEpsilon then
     Sub_004A328C(F48)
   else
     F48 := XVector;
@@ -169,14 +173,14 @@ begin
   { the native compares the current point as an unsigned value with the signed point count }
   if not (Int64(Cardinal(TP.F44)) < Int64(TP.Sub_007D1E20)) then Exit;
   S84 := Sub_005103E0(PosOf(O), PosOf(Other));
-  if Sub_005103E0(PosOf(O), TrackOf(O).Sub_007D5A2C(TrackOf(O).F44).FPosition) < S84 then Exit;
+  if NotTrue(Sub_005103E0(PosOf(O), TrackOf(O).Sub_007D5A2C(TrackOf(O).F44).FPosition) >= S84) then Exit;   { 82BD52 }
   OI := OtherInertia(Other);
-  R := F10 + OI.F10 + EPSILON;
+  R := F10 + OI.F10 + cXMathEpsilon;
   V3C := Sub_004A2504(TrackOf(O).Sub_007D5A2C(TrackOf(O).F44).FPosition, PosOf(O));
   V3C[1] := 0;
   Sub_004A328C(V3C);
   D := Sub_004A59E8(PosOf(Other), PosOf(O), V3C);
-  if not (R > D) then Exit;
+  if NotTrue(R > D) then Exit;                                                { 82BDEC }
   if TrackOf(Other).Sub_007D1CF8 then
     if Sub_004A3528(F48, TXGameObject(Other).Sub_007CC45C) >= 0 then Exit;
   T6C := Sub_004A2504(PosOf(Other), PosOf(O));
@@ -207,7 +211,7 @@ begin
     if Sub_005103E0(PosOf(O), V0C) > F10 then
     begin
       E94 := Cos(Sub_004A64E4(F34));
-      if E94 < Sub_004A3528(F48, V18) then
+      if NotTrue(E94 >= Sub_004A3528(F48, V18)) then                          { 82C014, 82C2BF }
       begin
         TrackOf(O).Sub_007D23D8(V0C);
         TrackOf(O).Sub_007D23CC(True);
@@ -227,7 +231,7 @@ begin
       V0C := Sub_004A2504(V48, Sub_004A368C(V30, OI.F10));
     V3C := TXGameObject(Other).Sub_007CC45C;
     V18 := Sub_004A2504(V0C, V24);
-    if not (Sub_005103E0(V24, V0C) > OI.F10) then Exit;
+    if NotTrue(Sub_005103E0(V24, V0C) > OI.F10) then Exit;                    { 82C0FA }
     E94 := Cos(Sub_004A64E4(F34));
     if E94 >= Sub_004A3528(V3C, V18) then Exit;
     TrackOf(Other).Sub_007D23D8(V0C);
@@ -248,7 +252,7 @@ begin
     begin
       V18 := Sub_004A2504(V0C, PosOf(O));
       E94 := Cos(Sub_004A64E4(F34));
-      if E94 < Sub_004A3528(F48, V18) then
+      if NotTrue(E94 >= Sub_004A3528(F48, V18)) then                          { 82C014, 82C2BF }
       begin
         TrackOf(O).Sub_007D23CC(True);
         TrackOf(O).Sub_007D23D8(V0C);
@@ -264,17 +268,21 @@ end;
 
 procedure TXCollisionInertia.Sub_0082C320(Other: TOSWBaseSceneObject; Clamp: Boolean);
 var
-  D: Single;
+  D, Dist: Single;
+  OI: TXCollisionInertia;
   Dir, NewPos, A, B: TAffineVector;
 begin
   A := FOwner.FPosition.Sub_00890D28;
   B := Other.FPosition.Sub_00890D28;
   Dir := Sub_004A2504(B, A);
-  if Sub_004A31FC(Dir) > EPSILON then
+  if Sub_004A31FC(Dir) > cXMathEpsilon then
     Sub_004A328C(Dir)
   else
     Dir := XVector;
-  D := F10 + OtherInertia(Other).F10 + EPSILON - Sub_005103E0(A, B);
+  { the distance first, as in the original: with a call inside the expression FPC rounds the sum of the radii to Single }
+  Dist := Sub_005103E0(A, B);
+  OI := OtherInertia(Other);
+  D := F10 + OI.F10 + cXMathEpsilon - Dist;
   if Clamp and (D > F18) then D := F18;
   NewPos := Sub_004A2338(B, Sub_004A368C(Dir, D));
   Other.FPosition.FCoords[0] := NewPos[0];
@@ -294,7 +302,7 @@ begin
   Sub_004A2504(B, A, Dir);
   Dir[1] := 0;
   Dist := Sub_004A31FC(Dir);
-  if Dist < EPSILON then
+  if NotTrue(Dist >= cXMathEpsilon) then                                      { 82C479 }
     Dir := XVector
   else
     Sub_004A35D4(Dir, 1 / Dist);
@@ -327,6 +335,17 @@ var
     F94 := nil;
   end;
 
+  { the distance first, the sum of the radii in full precision (as in 0x82C320) }
+  function OutOfReach: Boolean;
+  var
+    Dist: Single;
+    FI: TXCollisionInertia;
+  begin
+    Dist := Sub_005103E0(PosOf(F), TrackOf(O).F10);
+    FI := OtherInertia(F);
+    Result := NotTrue((F10 + FI.F10) * F14 >= Dist);                          { 82C662 }
+  end;
+
 begin
   O := FOwner;
   TP := TrackOf(O);
@@ -341,8 +360,7 @@ begin
     F := TOSWBaseSceneObject(F98);
     if TXGameObject(O).Sub_007CE3C0 = 0 then
       Stop
-    else if TrackOf(F).Sub_007D1CF8 and
-      not ((F10 + OtherInertia(F).F10) * F14 >= Sub_005103E0(PosOf(F), TrackOf(O).F10)) then
+    else if TrackOf(F).Sub_007D1CF8 and OutOfReach then
       Stop
     else
     begin
@@ -354,23 +372,25 @@ begin
       V14 := Sub_004A2504(F60, PosOf(F));
       V08[1] := 0;                                     { the native clears V08.Y again, not V14.Y }
       S4 := Sub_004A2A60(V08, V14)[1];
-      if S0 * S4 < 0 then
+      if NotTrue(S0 * S4 >= 0) then                                           { 82C74D }
         Stop;
     end;
   end
   else if FB0 then
   begin
-    { PORT: without way points the native normalises a frame vector it never wrote (stack garbage); a zero
-      vector is used here (the direction test then never stops the unit) }
-    FillChar(V20, SizeOf(V20), 0);
-    if TP.Sub_007D1E20 > 0 then
-      V20 := Sub_004A2504(TrackOf(O).Sub_007D5A2C(TrackOf(O).F44).FPosition, PosOf(O));
-    V20[1] := 0;
-    Sub_004A328C(V20);
     V2C := Sub_004A2504(TrackOf(O).F10, PosOf(O));
     V2C[1] := 0;
     Sub_004A328C(V2C);
-    if Sub_004A29D0(V20, V2C) < 0 then
+    { PORT: without way points the native normalises a frame vector it never wrote (stack garbage); the direction
+      of the detour itself is used here (the direction test then stops the unit only if that is NaN) }
+    V20 := V2C;
+    if TP.Sub_007D1E20 > 0 then
+    begin
+      V20 := Sub_004A2504(TrackOf(O).Sub_007D5A2C(TrackOf(O).F44).FPosition, PosOf(O));
+      V20[1] := 0;
+      Sub_004A328C(V20);
+    end;
+    if NotTrue(Sub_004A29D0(V20, V2C) >= 0) then                              { 82C819 }
     begin
       TrackOf(O).Sub_007D23CC(False);
       FB0 := False;
@@ -400,7 +420,7 @@ begin
   D := Sub_005103E0(PosOf(Other), PosOf(FOwner));
   OI := OtherInertia(Other);
   if F44 >= F40 then Exit;
-  if not (F10 + OI.F10 > D) then Exit;
+  if NotTrue(F10 + OI.F10 > D) then Exit;                                     { 82C8D5 }
   Inc(F44);
   if Other = F9C then
     FA4 := True;
@@ -521,7 +541,7 @@ begin
     V1C := F48;
     V28 := Sub_004A2504(PosOf(Other), PosOf(O));
     V28[1] := 0;
-    if EPSILON * EPSILON > Sub_004A3264(V28) then
+    if cXMathEpsilon * cXMathEpsilon > Sub_004A3264(V28) then
     begin
       V28 := F48;
       V28[1] := 0;
@@ -532,7 +552,7 @@ begin
     begin
       S4 := Sub_005103E0(PosOf(Other), OwnTP.F10) + OwnTP.F3C;
       S8 := F10 + OI.F10;
-      if S4 < S8 then
+      if NotTrue(S4 >= S8) then                                               { 82CDF2 }
       begin
         OwnTP.Sub_007D23CC(False);
         FB0 := False;
@@ -596,7 +616,7 @@ begin
         V18[1] := 0;
         Sub_004A328C(V18);
         E30 := Cos(Sub_004A64E4(F24));
-        if E30 < Sub_004A29D0(V0C, V18) then
+        if NotTrue(E30 >= Sub_004A29D0(V0C, V18)) then                         { 82D0D4 }
         begin
           TP.Sub_007D23CC(False);
           FB0 := False;
@@ -632,7 +652,7 @@ begin
         TP.Sub_007D23D8(T24);
         TP.Sub_007D23CC(True);
         F98 := F90;
-        if Sub_005103E0(F78, TP.F10) < F30 then
+        if NotTrue(Sub_005103E0(F78, TP.F10) >= F30) then                      { 82D2A5 }
         begin
           V00 := Sub_004A2504(TP.F10, PosOf(O));
           F88 := F88 + F1C;

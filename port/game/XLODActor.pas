@@ -275,7 +275,7 @@ function Sub_00560AEC: TXMeshObjectsData;
 implementation
 
 uses
-  OSWApplicationFileIO, debug, GameUnit352, OSWOpenGL, OSWXOpenGL;
+  D7Compare, OSWApplicationFileIO, debug, GameUnit352, OSWOpenGL, OSWXOpenGL;
 
 const
   { 0x008F6318: the names of TImposterOption written/read under 'ImposterOptions' }
@@ -501,7 +501,7 @@ begin
     begin
       FMeshData := A.FMeshObjectsLibrary.Sub_0055B884(A, AFileName);
       FMeshDataOwned := True;
-      if A.FMeshPooled and not (A.FMeshPoolMinDist > FDistanceMin) then
+      if A.FMeshPooled and NotTrue(A.FMeshPoolMinDist > FDistanceMin) then
         FMeshData.FMeshObjects.Field20 := 1
       else
         FMeshData.FMeshObjects.Field20 := 0;
@@ -1955,7 +1955,7 @@ begin
           Sub_00565958(FActorIndex, I).FTangentSpace, Sub_00565958(FActorIndex, I).FShaderLODFallback)
       else if Sub_00565958(FActorIndex, I).FMeshData.FMeshObjects.Field20 = 0 then
         if ((Sub_00565958(FActorIndex, I).FFrameInterpolation = afpNone) or (FReference = aarTransform)) and
-           not (Sub_00565958(FActorIndex, I).FDistanceMax > FDistanceMax) then
+           NotTrue(Sub_00565958(FActorIndex, I).FDistanceMax > FDistanceMax) then
         begin
           SetLODIndex(I);
           FFrameInterpolation := afpNone;
@@ -2432,7 +2432,7 @@ var
       for J := Sub_005658F4(I).Sub_00562434 - 1 downto 0 do
       begin
         U := Sub_005658F4(I).Sub_0056233C(J);
-        if (U.FMeshData.FMeshObjects.Field20 = 2) and not (U.FDistanceMin2 < Level.MinDistSqr) and
+        if (U.FMeshData.FMeshObjects.Field20 = 2) and NotTrue(U.FDistanceMin2 < Level.MinDistSqr) and
            (U.FDistanceMin2 < Level.MaxDistSqr) then
           if U.FMeshData.FMeshObjects.Sub_004FB258 > Target.F2C then
           begin

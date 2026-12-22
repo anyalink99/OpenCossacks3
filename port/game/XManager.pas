@@ -341,7 +341,7 @@ procedure Sub_00741C90(GM: TXGameManager);
 
 implementation
 
-uses OSWGeometry, OSWGui, XProject, XPlayer, XRenderer, XCamera, XSelectionBrush, GameUnit214,
+uses D7Compare, OSWGeometry, OSWGui, XProject, XPlayer, XRenderer, XCamera, XSelectionBrush, GameUnit214,
   XArrowBrush, GameUnit245, XButton, XSpacePartition, XViewer, XViewFrustum, XGroup, XMath, XMiniMap, XCursor,
   XGuiLayer, XWallConstructor, XPatternMask, XDecal, XResource, XPattern, XHorizonRender, XWorld, XMap,
   OC3Random;
@@ -2734,7 +2734,7 @@ end;
 
 function TXGameManager.Sub_00742A48: Boolean;
 begin
-  Result := not (Sub_004A323C(FField0094 - FField009C, FField0098 - FField00A0) < 25.0);
+  Result := NotTrue(Sub_004A323C(FField0094 - FField009C, FField0098 - FField00A0) < 25.0);
 end;
 
 procedure TXGameManager.Sub_00742AA0(Value: Single);

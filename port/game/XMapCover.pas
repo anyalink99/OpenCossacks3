@@ -344,7 +344,7 @@ function Sub_0073199C(List: TPersistentObjectList; Index: Integer): TXClimaticZo
 implementation
 
 uses
-  OSWApplicationFileIO, XSeasonType, GameUnit158, XTerrainData, XSeason, XMap, XResource, XProject, XMapGenerator;
+  D7Compare, OSWApplicationFileIO, XSeasonType, GameUnit158, XTerrainData, XSeason, XMap, XResource, XProject, XMapGenerator;
 
 { ------------------------------------------------------------------ TXTerrainLocalParamsItem }
 
@@ -1297,8 +1297,8 @@ var
 begin
   N := 0;
   for I := 0 to FRanges.Count - 1 do
-    if not (Sub_0073199C(FRanges, I).FField04 > A) and not (Sub_0073199C(FRanges, I).FField08 < B) and
-       not (Sub_0073199C(FRanges, I).FField0C > C) and not (Sub_0073199C(FRanges, I).FField10 < C) then
+    if NotTrue(Sub_0073199C(FRanges, I).FField04 > A) and NotTrue(Sub_0073199C(FRanges, I).FField08 < B) and
+       NotTrue(Sub_0073199C(FRanges, I).FField0C > C) and NotTrue(Sub_0073199C(FRanges, I).FField10 < C) then
       Inc(N);
   if N = 0 then
   begin

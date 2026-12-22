@@ -123,7 +123,7 @@ implementation
 {$R *.lfm}
 
 uses
-  ShellAPI, OSWGeometry, OSWUtils, OSWCrossPlatform, OSWApplicationFileIO, OSWGraphicsFormats, OSWScreen, OSWOpenGL,
+  D7Compare, ShellAPI, OSWGeometry, OSWUtils, OSWCrossPlatform, OSWApplicationFileIO, OSWGraphicsFormats, OSWScreen, OSWOpenGL,
   OSWContext, ValueReader, DPIAwareness, XDMScript, XDScriptMisc, XDScriptProject, XDScriptParser, frmProgress;
 
 { ---- string conversions (see the unit comment) ---- }
@@ -971,7 +971,7 @@ begin
       Inc(Frames);
       Sub_00891630(T1);
       if Assigned(Callback) then Callback(Self, ((T1 - T0) / Freq) / cBenchSeconds);
-    until not (((T1 - T0) / Freq) < cBenchSeconds);
+    until NotTrue(((T1 - T0) / Freq) < cBenchSeconds);
     if SM20 then
     begin
       Prog.Sub_004C06A4;

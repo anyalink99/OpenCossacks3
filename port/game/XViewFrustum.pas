@@ -69,7 +69,7 @@ procedure Sub_0082A898(Obj: TAffineVectorList; var Dest: TXQuadrangle);
 
 implementation
 
-uses Math, D7Math, OSWGeometry, OSWScene;
+uses D7Compare, Math, D7Math, OSWGeometry, OSWScene;
 
 const
   cBig = 3.4E38;
@@ -697,7 +697,7 @@ var
 begin
   Sub_004A2188(V, X, Y, Z);
   for I := 0 to 5 do
-    if not (Sub_004A582C(FPlanes[I], V) > 0) then
+    if NotTrue(Sub_004A582C(FPlanes[I], V) > 0) then
     begin
       Result := False;
       Exit;

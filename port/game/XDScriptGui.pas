@@ -26,7 +26,7 @@ procedure SetGUIElementFadingTimes(index: Integer; fadetime: Single; freezetime:
 
 implementation
 
-uses Types, Windows, Forms, Graphics, Clipbrd, OSWVectorTypes, OSWGeometry, OSWMisc, OSWScene, OSWGui,
+uses D7Compare, Types, Windows, Forms, Graphics, Clipbrd, OSWVectorTypes, OSWGeometry, OSWMisc, OSWScene, OSWGui,
   OSWContext, OSWTexture, OSWVectorLists, OSWSerializer, OSWUtils, OSWScreen, OSWCrossPlatform,
   OSWApplicationFileIO, OSWGraphicsFormats, OSWBitmapFont, OSWSpaceText, GameUnit214, XDMScript, XDScriptMisc,
   XProject, XResource, XGui, XGuiLayer, XViewer, XRenderer, XStateMachine, XMiniMap, XMMPrimitives, XButton,
@@ -1638,8 +1638,8 @@ begin
   if (Obj <> nil) and (Obj is TOSWImageGuiControl) then
   begin
     Img := TOSWImageGuiControl(Obj);
-    if not (fadetime < 0.0) then Img.FFadeTime := fadetime;
-    if not (freezetime < 0.0) then Img.FFadeFreezeTime := freezetime;
+    if NotTrue(fadetime < 0.0) then Img.FFadeTime := fadetime;
+    if NotTrue(freezetime < 0.0) then Img.FFadeFreezeTime := freezetime;
   end;
 end;
 

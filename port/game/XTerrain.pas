@@ -119,7 +119,7 @@ type
 implementation
 
 uses
-  OSWGeometry, XMath, OSWOpenGL, OSWPersistentClasses, OSWVectorFileObjects, XCliff, XWaterField,
+  D7Compare, OSWGeometry, XMath, OSWOpenGL, OSWPersistentClasses, OSWVectorFileObjects, XCliff, XWaterField,
   XSpacePartition, XRenderPool, XTerrainDataLite, XMap, XProject;
 
 { 0x80D584: a plain pattern (no H/L split) whose length byte and first three letters are equal (the native compares
@@ -1333,7 +1333,7 @@ var
 
 begin
   Result := True;
-  if Sub_004A3278(RayVector) < EPSILON then Exit;
+  if Sub_004A3278(RayVector) < cXMathEpsilon then Exit;
   MX := Sub_004A6A5C(FE8.BorderSize * 2) + FD4;
   MZ := Sub_004A6A5C(FE8.BorderSize * 2) + FD8;
   HX := MX div 2;
@@ -1341,10 +1341,10 @@ begin
   Step := Sub_004A36CC(RayVector, 2);
   P := RayStart;
   Q := P;
-  Sub_004A2188(Cr[0], EPSILON, 0, EPSILON);
-  Sub_004A2188(Cr[1], MX - EPSILON, 0, EPSILON);
-  Sub_004A2188(Cr[2], MX - EPSILON, 0, MZ - EPSILON);
-  Sub_004A2188(Cr[3], EPSILON, 0, MZ - EPSILON);
+  Sub_004A2188(Cr[0], cXMathEpsilon, 0, cXMathEpsilon);
+  Sub_004A2188(Cr[1], MX - cXMathEpsilon, 0, cXMathEpsilon);
+  Sub_004A2188(Cr[2], MX - cXMathEpsilon, 0, MZ - cXMathEpsilon);
+  Sub_004A2188(Cr[3], cXMathEpsilon, 0, MZ - cXMathEpsilon);
   for K := 0 to 3 do
   begin
     Cr[K][0] := Cr[K][0] - HX;
@@ -1376,7 +1376,7 @@ begin
       Exit;
     end;
     HY := Sub_0080FFE0(P[0], P[2]);
-    if not ((HY - P[1]) * Sign < 0) then Break;
+    if NotTrue((HY - P[1]) * Sign < 0) then Break;
     Q := P;
     P := Sub_004A238C(P, Step);
   until False;
@@ -1385,7 +1385,7 @@ begin
   while Sub_004A3224(H) >= FEC do
   begin
     HY := Sub_0080FFE0(P[0], P[2]);
-    if not ((HY - P[1]) * Sign > 0) then
+    if NotTrue((HY - P[1]) * Sign > 0) then
     begin
       Sub_004A35F4(H, -1);
       Sign := -Sign;

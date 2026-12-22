@@ -212,7 +212,7 @@ function Sub_0084F270(const A, B: TVector; Eps: Single): Boolean;          { equ
 implementation
 
 uses
-  D7StrFloat,
+  D7Compare, D7StrFloat,
   OSWGeometry, OSWVectorLists, OSWApplicationFileIO, OSWSerializer, OSWOpenGL, XMath, XSeason,
   XTerrain, XWaterShader, XBaseActor, XSpacePartition;
 
@@ -525,7 +525,7 @@ begin
     Max := Sub_004A4910(Max, Sub_004CC268);
     Result := (Max[2] - Min[2]) * FScaling.FCoords[1] + FMeshOffset[2];
   end;
-  if not (Result > 0) then
+  if NotTrue(Result > 0) then
     Result := 1;
 end;
 

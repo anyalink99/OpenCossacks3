@@ -133,7 +133,7 @@ type
 implementation
 
 uses
-  XBaseActor;
+  D7Compare, XBaseActor;
 
 { TXTrackPointMoveInfo }
 
@@ -349,7 +349,7 @@ begin
     begin
       Prior := TXTrackPointMoveInfo(FItems.List^[J]);
       { original: fcomp + jae, so an unordered compare also exchanges }
-      if not (Current.FMoveStep >= Prior.FMoveStep) then
+      if NotTrue(Current.FMoveStep >= Prior.FMoveStep) then
       begin
         FItems.Sub_0089DEC0(I, J);
         Current := Prior;

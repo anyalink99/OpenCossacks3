@@ -519,6 +519,9 @@ const
 
 implementation
 
+uses
+  D7Compare;
+
 const
   cColorWhite: TVector = (1, 1, 1, 1);           { 0x8F590C }
   cClrGray20: TVector = (0.2, 0.2, 0.2, 1);      { 0x8F58DC }
@@ -4380,9 +4383,9 @@ begin
     Result := False;
     if FFilterVisible and not O.FVisible then
       Exit;
-    if (FFilterBoundMin <> 0) and not (O.Sub_004CA7DC > FFilterBoundMin) then
+    if (FFilterBoundMin <> 0) and NotTrue(O.Sub_004CA7DC > FFilterBoundMin) then
       Exit;
-    if (FFilterBoundMax <> 0) and not (O.Sub_004CA7DC < FFilterBoundMax) then
+    if (FFilterBoundMax <> 0) and NotTrue(O.Sub_004CA7DC < FFilterBoundMax) then
       Exit;
     if not (((FConditRaceTag = cfExclude) and (FFilterRaceTag.Sub_004AA714(Tag) = -1)) or
       ((FConditRaceTag = cfInclude) and (FFilterRaceTag.Sub_004AA714(Tag) <> -1))) then
@@ -4400,9 +4403,9 @@ begin
     Result := False;
     if FFilterVisible and not O.FVisible then
       Exit;
-    if (FFilterBoundMin <> 0) and not (O.Sub_004CA7DC > FFilterBoundMin) then
+    if (FFilterBoundMin <> 0) and NotTrue(O.Sub_004CA7DC > FFilterBoundMin) then
       Exit;
-    if (FFilterBoundMax <> 0) and not (O.Sub_004CA7DC < FFilterBoundMax) then
+    if (FFilterBoundMax <> 0) and NotTrue(O.Sub_004CA7DC < FFilterBoundMax) then
       Exit;
     Result := True;
   end;

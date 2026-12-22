@@ -19,7 +19,7 @@ procedure Sub_00633498(Script: TDSUnit); inline;
 
 implementation
 
-uses OSWAnimatedSprite, OSWAtmosphere, XCollisionInertia, OSWBehaviours, OSWPersistentClasses, OSWVectorFileObjects, XBaseActor, XRace, XObjectCollection, XTile, XTerrain, XHeightField, XPath, XPicked, XManager, XResource, XRenderer, XLODActor, XStateMachineLibrary, OSWCadencer, OSWCollection, OSWFireFX, OSWFountainFX, OSWGeometry, OSWMisc, OSWParticleFX, OSWScene, OSWSerializer, OSWSpriteFX, OSWTexture, OSWThorFX, OSWTrail, ValueReader, XAnimation, XBehaviours, XCastleCollection, XCollisionMask, XDMScript, XDecal, XGameObject, XGroup, XLODProxyActor, XLightShader, XParticleFX, XPlayer, XProject, XProperty, XRecordManager, XSpacePartition, XStateMachine, XTracerFX, XTrackPoint, XTrackPointPreset, XWallConstructor, XWorld, XTypes;
+uses D7Compare, OSWAnimatedSprite, OSWAtmosphere, XCollisionInertia, OSWBehaviours, OSWPersistentClasses, OSWVectorFileObjects, XBaseActor, XRace, XObjectCollection, XTile, XTerrain, XHeightField, XPath, XPicked, XManager, XResource, XRenderer, XLODActor, XStateMachineLibrary, OSWCadencer, OSWCollection, OSWFireFX, OSWFountainFX, OSWGeometry, OSWMisc, OSWParticleFX, OSWScene, OSWSerializer, OSWSpriteFX, OSWTexture, OSWThorFX, OSWTrail, ValueReader, XAnimation, XBehaviours, XCastleCollection, XCollisionMask, XDMScript, XDecal, XGameObject, XGroup, XLODProxyActor, XLightShader, XParticleFX, XPlayer, XProject, XProperty, XRecordManager, XSpacePartition, XStateMachine, XTracerFX, XTrackPoint, XTrackPointPreset, XWallConstructor, XWorld, XTypes;
 
 { ---- helpers: the script handle of a game object is the object pointer, validated by TXDMScript ---- }
 
@@ -2495,7 +2495,7 @@ begin
       TXTrackPoint(O.FField0495).F50 := S3;
       if B then TXTrackPoint(O.FField0495).F49 := TXTrackPoint(O.FField0495).F49 + [e0] else TXTrackPoint(O.FField0495).F49 := TXTrackPoint(O.FField0495).F49 - [e0];
       if N <= 0 then N := 1000;
-      if not (Speed > 0) then Speed := 45;
+      if NotTrue(Speed > 0) then Speed := 45;
       K := Sub_004A6A6C((Speed / 2 + D) / Speed) - 1;
       if K <= 0 then K := 1;
       TXTrackPoint(O.FField0495).F38 := TXTrackPoint(O.FField0495).F34 * D / (N * K);

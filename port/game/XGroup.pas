@@ -649,12 +649,11 @@ function XGroupRowCentre(const APosition, ADirection: TAffineVector; W, AMinX, A
 
 implementation
 
-uses XPlayer, XProject, XManager, XStretchBrush, XWorld, XTrackPoint, XRecordManager, XMap, XTerrain, XScenario,
+uses D7Compare, XPlayer, XProject, XManager, XStretchBrush, XWorld, XTrackPoint, XRecordManager, XMap, XTerrain, XScenario,
   XSpacePartition, XAIRegion, XMath, OSWGeometry, ValueReader, XPath, XCastleCollection, GameUnit318;
 
 const
   cPI_Single: Single = 3.14159274101257;   { the Single variable read at native $008F4BDC }
-  cEPSILON_Single: Single = 1E-5;          { native $008F5CC4 }
   cXVector: TAffineVector = (1, 0, 0);     { native $008F4A68 }
   cBigFloat: Single = 3.4E38;              { $7F7FC99E }
 
@@ -737,11 +736,11 @@ var Den, T, U: Single;
 begin
   Result := False;
   Den := Cross2D(X2 - X1, Z2 - Z1, X3 - X4, Z3 - Z4);
-  if not (1E-10 >= Abs(Den)) then
+  if NotTrue(1E-10 >= Abs(Den)) then
   begin
     T := Cross2D(X3 - X1, Z3 - Z1, X3 - X4, Z3 - Z4) / Den;
     U := Cross2D(X2 - X1, Z2 - Z1, X3 - X1, Z3 - Z1) / Den;
-    if (T < 0) or (T > 1) or (U < 0) or (U > 1) then Exit;
+    if NotTrue(T >= 0) or (T > 1) or NotTrue(U >= 0) or (U > 1) then Exit;   { NaN too (0x50E0E6, 0x50E102, jb) }
     HX := (1 - T) * X1 + T * X2;
     HZ := (1 - T) * Z1 + T * Z2;
     Result := True;
@@ -753,7 +752,7 @@ function PointInCone(const Origin, Dir, P: TAffineVector; AngleDeg: Single): Boo
 var C: Single;
 begin
   C := VAngleCosine(Dir, VSub(P, Origin));
-  Result := not (Cos(AngleDeg * Single(0.01745329238474369)) > C);
+  Result := NotTrue(Cos(AngleDeg * Single(0.01745329238474369)) > C);
 end;
 
 { native _Unit117 $0050FD4C }
@@ -1354,7 +1353,7 @@ begin
   end;
   I := FStateMachine.Sub_00863C3C(AState);
   if I >= 0 then
-    if not (ADelay > 0) then
+    if NotTrue(ADelay > 0) then
       ExecuteStateIndex(I)
     else
       TXPlayer(GetPlayer).Sub_0078F704(Self, I, ADelay);
@@ -1401,7 +1400,7 @@ begin
         if (Other.GetCountGameObjects > 0) and Other.FEnabled then
         begin
           D := Distance(Other);
-          if not (D > MaxDistance) then
+          if NotTrue(D > MaxDistance) then
           begin
             QMine := Quarter(Other, FRQFOV);
             QOther := Other.Quarter(Self, FRQFOV);
@@ -1482,7 +1481,7 @@ var
       if (Other.GetCountGameObjects > 0) and Other.FEnabled and (Other <> Self) then
       begin
         D := Distance(Other);
-        if not (D > MaxDistance) then
+        if NotTrue(D > MaxDistance) then
         begin
           QMine := Quarter(Other, FRQFOV);
           QOther := Other.Quarter(Self, FRQFOV);
@@ -1594,7 +1593,7 @@ var I: Integer;
 begin
   Result := 0;
   for I := 0 to FriendCount - 1 do
-    if not (FriendDistance(I) > MaxDistance) and (FriendQuarter(I) = AQuarter) then
+    if NotTrue(FriendDistance(I) > MaxDistance) and (FriendQuarter(I) = AQuarter) then
       Inc(Result);
 end;
 
@@ -1603,7 +1602,7 @@ var I: Integer;
 begin
   Result := 0;
   for I := 0 to EnemyCount - 1 do
-    if not (EnemyDistance(I) > MaxDistance) and (EnemyQuarter(I) = AQuarter) then
+    if NotTrue(EnemyDistance(I) > MaxDistance) and (EnemyQuarter(I) = AQuarter) then
       Inc(Result);
 end;
 
@@ -1613,7 +1612,7 @@ begin
   Result := -1;
   Best := 3.4E38;
   for I := 0 to FriendCount - 1 do
-    if (FriendDistance(I) < Best) and not (FriendDistance(I) > MaxDistance) and (FriendQuarter(I) = AQuarter) then
+    if (FriendDistance(I) < Best) and NotTrue(FriendDistance(I) > MaxDistance) and (FriendQuarter(I) = AQuarter) then
     begin
       Result := I;
       Best := FriendDistance(I);
@@ -1626,7 +1625,7 @@ begin
   Result := -1;
   Best := 3.4E38;
   for I := 0 to EnemyCount - 1 do
-    if (EnemyDistance(I) < Best) and not (EnemyDistance(I) > MaxDistance) and (EnemyQuarter(I) = AQuarter) then
+    if (EnemyDistance(I) < Best) and NotTrue(EnemyDistance(I) > MaxDistance) and (EnemyQuarter(I) = AQuarter) then
     begin
       Result := I;
       Best := EnemyDistance(I);
@@ -1639,7 +1638,7 @@ begin
   Result := -1;
   Best := 3.4E38;
   for I := 0 to FriendCount - 1 do
-    if (FriendDistance(I) < Best) and not (FriendDistance(I) > MaxDistance) then
+    if (FriendDistance(I) < Best) and NotTrue(FriendDistance(I) > MaxDistance) then
     begin
       Result := I;
       Best := FriendDistance(I);
@@ -1652,7 +1651,7 @@ begin
   Result := -1;
   Best := 3.4E38;
   for I := 0 to EnemyCount - 1 do
-    if (EnemyDistance(I) < Best) and not (EnemyDistance(I) > MaxDistance) then
+    if (EnemyDistance(I) < Best) and NotTrue(EnemyDistance(I) > MaxDistance) then
     begin
       Result := I;
       Best := EnemyDistance(I);
@@ -1664,7 +1663,7 @@ var I: Integer;
 begin
   Result := False;
   for I := 0 to FriendCount - 1 do
-    if not (FriendDistance(I) > MaxDistance) then
+    if NotTrue(FriendDistance(I) > MaxDistance) then
     begin
       Result := True;
       Exit;
@@ -1676,7 +1675,7 @@ var I: Integer;
 begin
   Result := False;
   for I := 0 to EnemyCount - 1 do
-    if not (EnemyDistance(I) > MaxDistance) then
+    if NotTrue(EnemyDistance(I) > MaxDistance) then
     begin
       Result := True;
       Exit;
@@ -1688,7 +1687,7 @@ var I: Integer;
 begin
   Result := False;
   for I := 0 to FriendCount - 1 do
-    if not (FriendDistance(I) > MaxDistance) and (FriendQuarter(I) = AQuarter) then
+    if NotTrue(FriendDistance(I) > MaxDistance) and (FriendQuarter(I) = AQuarter) then
     begin
       Result := True;
       Exit;
@@ -1700,7 +1699,7 @@ var I: Integer;
 begin
   Result := False;
   for I := 0 to EnemyCount - 1 do
-    if not (EnemyDistance(I) > MaxDistance) and (EnemyQuarter(I) = AQuarter) then
+    if NotTrue(EnemyDistance(I) > MaxDistance) and (EnemyQuarter(I) = AQuarter) then
     begin
       Result := True;
       Exit;
@@ -1714,7 +1713,7 @@ begin
   Result := -1;
   Best := 3.4E38;
   for I := 0 to EnemyCount - 1 do
-    if not (EnemyDistance(I) > MaxDistance) and (EnemyDistance(I) < Best) and Sub_007B493C(EnemyGroup(I)) then
+    if NotTrue(EnemyDistance(I) > MaxDistance) and (EnemyDistance(I) < Best) and Sub_007B493C(EnemyGroup(I)) then
     begin
       Result := I;
       Best := EnemyDistance(I);
@@ -1727,7 +1726,7 @@ begin
   Result := -1;
   Best := 3.4E38;
   for I := 0 to EnemyCount - 1 do
-    if not (EnemyDistance(I) > MaxDistance) and (EnemyDistance(I) < Best) and EnemyGroup(I).Sub_007B493C(Self) then
+    if NotTrue(EnemyDistance(I) > MaxDistance) and (EnemyDistance(I) < Best) and EnemyGroup(I).Sub_007B493C(Self) then
     begin
       Result := I;
       Best := EnemyDistance(I);
@@ -1857,7 +1856,7 @@ begin
   Result := nil;
   D0 := FastDistance(Target);
   Dir := VSub(Target.FPosition, FPosition);
-  if VLength(Dir) > cEPSILON_Single then
+  if VLength(Dir) > cXMathEpsilon then
     NormalizeV(Dir)
   else
     Dir := cXVector;
@@ -1879,7 +1878,7 @@ begin
   Result := nil;
   D0 := FastDistance(Target);
   Dir := VSub(Target.FPosition, FPosition);
-  if VLength(Dir) > cEPSILON_Single then
+  if VLength(Dir) > cXMathEpsilon then
     NormalizeV(Dir)
   else
     Dir := cXVector;
@@ -2762,7 +2761,7 @@ begin
   Dir := VSub(P2, P1);
   Dir[1] := 0;
   Len := VLength(Dir);
-  if Len < cEPSILON_Single then
+  if Len < cXMathEpsilon then
     Exit(PointResult);
   ScaleV(Dir, 1 / Len);
   Next := P1;
@@ -2784,7 +2783,7 @@ begin
   Scale2D(E2, CellSize);
   Scale2D(E3, CellSize);
   Len2 := Len * Len;
-  if Distance2D(P1, P2) < cEPSILON_Single then
+  if Distance2D(P1, P2) < cXMathEpsilon then
     Exit(PointResult);
   while True do
   begin
@@ -2795,10 +2794,10 @@ begin
     end;
     Res := Next;
     T := 2 * Next[0];
-    if Abs(RoundS(T) - T) < cEPSILON_Single then
+    if Abs(RoundS(T) - T) < cXMathEpsilon then
       if Dir[0] < 0 then Res[0] := Res[0] - 0.05 else Res[0] := 0.05 + Res[0];
     T := 2 * Next[2];
-    if Abs(RoundS(T) - T) < cEPSILON_Single then
+    if Abs(RoundS(T) - T) < cXMathEpsilon then
       if Dir[2] < 0 then Res[2] := Res[2] - 0.05 else Res[2] := 0.05 + Res[2];
     Cells.Sub_007D9374(Res, PtX, PtY);
     if (PtY >= H) or (PtY < 0) or (PtX >= W) or (PtX < 0) then
@@ -3220,7 +3219,7 @@ begin
       Dif := VSub(QQ[0][J], Ctr);
       RR[0][J] := VAdd(Ctr, VScale(Dif, P6.FIntersectionKoef));
     end;
-    Result := XMath.Sub_00510088(RR[1], RR[0]) < cEPSILON_Single;
+    Result := XMath.Sub_00510088(RR[1], RR[0]) < cXMathEpsilon;
     Exit;
   end
   else if FCircularBuilded then
@@ -3287,7 +3286,7 @@ begin
   C := VDot(D, V);
   Cr := Cross3(D, V);
   CY := Cr[1];
-  if not (Cos(AAngle * 0.5 * (Pi / 180)) >= C) then
+  if NotTrue(Cos(AAngle * 0.5 * (Pi / 180)) >= C) then
     Result := 2
   else if Cos((180 - AAngle * 0.5) * (Pi / 180)) > C then
     Result := 0
@@ -3331,7 +3330,7 @@ begin
   for I := 0 to EnemyCount - 1 do
   begin
     Other := EnemyGroup(I);
-    if not (EnemyDistance(I) > ARadius) and (Other.FTagControl <> 8) then
+    if NotTrue(EnemyDistance(I) > ARadius) and (Other.FTagControl <> 8) then
     begin
       Dir := VAdd(NormDir(FPosition, Other.FPosition), Dir);
       Inc(N);
@@ -4218,9 +4217,9 @@ begin
     S4 := VLength(VSub(FTargetPosition, VB4));
     WalkablePoint(FTargetPosition, FTargetDirection, SC * 2, cHalfSingle, VC0);
     S8 := VLength(VSub(FTargetPosition, VC0));
-    if not (S4 > SC) then
+    if NotTrue(S4 > SC) then
     begin
-      if not (S8 + S4 > SC) then
+      if NotTrue(S8 + S4 > SC) then
       begin
         SC := S8 + S4;
         VA8 := VC0;
@@ -4720,7 +4719,7 @@ begin
       { widen the cross sections that are narrower than the formation }
       for L68 := 0 to P48.FCount - 2 do
       begin
-        if Distance2D(P48.FList^[L68], P4C.FList^[L68]) > cEPSILON_Single then
+        if Distance2D(P48.FList^[L68], P4C.FList^[L68]) > cXMathEpsilon then
         begin
           LFC := VNormalize(VSub(P48.FList^[L68], P4C.FList^[L68]));
           L108 := VNormalize(VSub(P4C.FList^[L68], P48.FList^[L68]));
@@ -4831,7 +4830,7 @@ begin
       end;
       for L68 := 0 to P48.FCount - 2 do
       begin
-        if Distance2D(P48.FList^[L68], P4C.FList^[L68]) > cEPSILON_Single then
+        if Distance2D(P48.FList^[L68], P4C.FList^[L68]) > cXMathEpsilon then
         begin
           LFC := VNormalize(VSub(P48.FList^[L68], P4C.FList^[L68]));
           L108 := VNormalize(VSub(P4C.FList^[L68], P48.FList^[L68]));
@@ -4969,26 +4968,26 @@ begin
           L12C := VAdd(L120, L108);
           XMath.Sub_0050E24C(L180[0], L180[2], L18C[0], L18C[2], L120[0], L120[2], L12C[0], L12C[2], L78, L7C);
           SetVec3(L198, L78, 0, L7C);
-          if VAngleCosine(VSub(L18C, L180), VSub(L198, L180)) < 0 then
+          if NotTrue(VAngleCosine(VSub(L18C, L180), VSub(L198, L180)) >= 0) then   { 0x7BB64F ff., jae: NaN too }
           begin
             L12C := P4C.FList^[L60];
             L120 := VAdd(L12C, LFC);
             XMath.Sub_0050E24C(L180[0], L180[2], L18C[0], L18C[2], L120[0], L120[2], L12C[0], L12C[2], L78, L7C);
             SetVec3(L198, L78, 0, L7C);
-            if VAngleCosine(VSub(L18C, L180), VSub(L198, L180)) < 0 then
+            if NotTrue(VAngleCosine(VSub(L18C, L180), VSub(L198, L180)) >= 0) then   { 0x7BB64F ff., jae: NaN too }
               L198 := L180;
           end;
           L120 := P48.FList^[L60 + 1];
           L12C := VAdd(L120, L108);
           XMath.Sub_0050E24C(L180[0], L180[2], L18C[0], L18C[2], L120[0], L120[2], L12C[0], L12C[2], L78, L7C);
           SetVec3(L1A4, L78, 0, L7C);
-          if VAngleCosine(VSub(L18C, L180), VSub(L18C, L1A4)) < 0 then
+          if NotTrue(VAngleCosine(VSub(L18C, L180), VSub(L18C, L1A4)) >= 0) then   { 0x7BB64F ff., jae: NaN too }
           begin
             L12C := P4C.FList^[L60 + 1];
             L120 := VAdd(L12C, LFC);
             XMath.Sub_0050E24C(L180[0], L180[2], L18C[0], L18C[2], L120[0], L120[2], L12C[0], L12C[2], L78, L7C);
             SetVec3(L1A4, L78, 0, L7C);
-            if VAngleCosine(VSub(L18C, L180), VSub(L18C, L1A4)) < 0 then
+            if NotTrue(VAngleCosine(VSub(L18C, L180), VSub(L18C, L1A4)) >= 0) then   { 0x7BB64F ff., jae: NaN too }
               L1A4 := L18C;
           end;
           if L60 = 0 then

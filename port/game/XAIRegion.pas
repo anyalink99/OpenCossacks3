@@ -219,7 +219,7 @@ procedure Sub_00768E58(Obj: TObject);
 implementation
 
 uses
-  XDMScript, ValueReader, XDScriptMisc, OSWApplicationFileIO;
+  D7Compare, XDMScript, ValueReader, XDScriptMisc, OSWApplicationFileIO;
 
 { 0x766C8C }
 function Sub_00766C8C(V: TXAIRegionScanMode): AnsiString;
@@ -972,7 +972,7 @@ var
   Inside: Boolean;
   Sector: TXSpaceSector;
 begin
-  if (GetSpacePartition <> nil) and not (FMinX > FMaxX) and not (FMinY > FMaxY) then
+  if (GetSpacePartition <> nil) and NotTrue(FMinX > FMaxX) and NotTrue(FMinY > FMaxY) then
   begin
     if Reset then
     begin

@@ -40,7 +40,7 @@ function Sub_006A96BC(var F: TEvadePortalScan; Count: Byte): Byte;
 implementation
 
 uses
-  D7StrFloat, OSWWin32Viewer,
+  D7Compare, D7StrFloat, OSWWin32Viewer,
   Windows, ShellApi, SysUtils, Classes, Math, Forms, Graphics,
   DDS,
   GameUnit245,
@@ -2889,8 +2889,8 @@ begin
         Accept := (cRatioEps >= Abs(vVideoModes[I].Width / vVideoModes[I].Height - cRatio169)) or
           (cRatioEps >= Abs(vVideoModes[I].Width / vVideoModes[I].Height - cRatio1610))
       else
-        Accept := not (cRatioEps > Abs(vVideoModes[I].Width / vVideoModes[I].Height - cRatio169)) and
-          not (cRatioEps > Abs(vVideoModes[I].Width / vVideoModes[I].Height - cRatio1610));
+        Accept := NotTrue(cRatioEps > Abs(vVideoModes[I].Width / vVideoModes[I].Height - cRatio169)) and
+          NotTrue(cRatioEps > Abs(vVideoModes[I].Width / vVideoModes[I].Height - cRatio1610));
       if not Accept then
         Continue;
       Node := Sub_00705944.F74.Sub_00895430('*');

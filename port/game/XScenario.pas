@@ -189,7 +189,7 @@ procedure Sub_007A4A90(Scenario: TObject);
 implementation
 
 uses
-  OSWGeometry, ValueReader, XProject, XPlayer, XGroup, XGameObject, XGameObjectsGrid, XCamera, XCameraTrack,
+  D7Compare, OSWGeometry, ValueReader, XProject, XPlayer, XGroup, XGameObject, XGameObjectsGrid, XCamera, XCameraTrack,
   XDateTimeManager;
 
 { ---------------------------------------------------------------- TXAction }
@@ -930,7 +930,7 @@ begin
       if Sub_007A4598 <> nil then
       begin
         FTime := TXDateTimeManager(Sub_007A45C0).GetCurrentIntervalFactor * ProgressTime.deltaTime + FTime;
-        if not (Sub_007A4598.FDeltaTime > FTime) then
+        if NotTrue(Sub_007A4598.FDeltaTime > FTime) then
         begin
           Sub_007A4598.Sub_007A29C4;
           FTime := FTime - Sub_007A4598.FDeltaTime;

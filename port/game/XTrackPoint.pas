@@ -230,7 +230,7 @@ var
 implementation
 
 uses
-  Types, OC3Random, OSWGeometry, OSWMisc, OSWScene, OSWApplicationFileIO, ValueReader, XMath, XDateTimeManager,
+  Types, D7Compare, OC3Random, OSWGeometry, OSWMisc, OSWScene, OSWApplicationFileIO, ValueReader, XMath, XDateTimeManager,
   XProject, XResource, XMap, XWorld, XCollisionMask, XTopology, XGroup, XRecordManager, XCastleCollection,
   XLODProxyActor, XAnimation, XBaseActor, XCollisionInertia, XTerrain;
 
@@ -452,7 +452,7 @@ begin
     A28 := 0;
     A30 := A18 + A28 + A20;
   end;
-  if not (A24 < FF4) then
+  if NotTrue(A24 < FF4) then
   begin
     FF0 := FF0 - A38 * S8;
     if FF0 < 0.0 then
@@ -507,10 +507,10 @@ begin
       Sub_007D0AD4(-1.0, (F104.FTurnRadius / A3C + 1.0) * D10);
   end;
   O := F8;
-  if not (A3C > S4) then
+  if NotTrue(A3C > S4) then
     O.FPosition.Sub_00890C7C(F20)
   else if O.FField0169 and ChangedBit4(O) and
-    (TXCollisionInertia(O.FCollisionInertia).F10 + EPSILON > A3C) then
+    (TXCollisionInertia(O.FCollisionInertia).F10 + cXMathEpsilon > A3C) then
     O.FPosition.Sub_00890C7C(Sub_004A27A4(O.FPosition.Sub_00890C98, R64, S4 / A3C))
   else if FFF or (A3C < F104.FTurnRadius) then
     O.FPosition.Sub_00890C7C(Sub_004A27A4(O.FPosition.Sub_00890C98, R64, S4 / A3C))
@@ -521,7 +521,7 @@ begin
     A44 := O.Sub_007C770C - O.Sub_007C76EC;
     Actor := TXBaseActor(O.Sub_007C76A8);
     A44 := Actor.OrignInterval * (A44 * 2.0) / 1000.0;
-    if not (A44 > A30) then
+    if NotTrue(A44 > A30) then
       F108 := True;
     if F108 then
     begin
@@ -531,7 +531,7 @@ begin
       A48 := TXBaseActor(O.Sub_007C76A8).OrignInterval * A48 / 1000.0;
       A44 := O.Sub_007C770C - O.Sub_007C76EC;
       A44 := TXBaseActor(O.Sub_007C76A8).OrignInterval * (CExt1_6 * A44) / 1000.0;
-      if not (A48 > A30) and not (A44 < A30) then
+      if NotTrue(A48 > A30) and NotTrue(A44 < A30) then
       begin
         O.FActor.FIntervalFactor := A48 / A30;
         F108 := False;
@@ -606,7 +606,7 @@ begin
   V[1] := 0;
   if A > FF4 then
     A := FF4;
-  if not (Sub_004A3214(V) > A) or Sub_0050FD4C(V, NullVector) then
+  if NotTrue(Sub_004A3214(V) > A) or Sub_0050FD4C(V, NullVector) then
   begin
     FFE := 0;
     F8.FPosition.Sub_00890C7C(F20);
@@ -1083,7 +1083,7 @@ begin
   if Sub_0050FD4C(P, NullVector) then
     P := Q;
   D := Sub_004A3528(P, Q);
-  Result := not (D < F40);
+  Result := NotTrue(D < F40);
 end;
 
 { 0x7D2570 }
@@ -1473,7 +1473,7 @@ begin
   Rem := DT + FE4;
   FE4 := 0;
   Done := False;
-  while (FMoveMode <> 0) and (Rem > EPSILON) and not Done and
+  while (FMoveMode <> 0) and (Rem > cXMathEpsilon) and not Done and
     ((Cardinal(F44) < FC.Count) or (Ord(F1C) = 1)) do
   begin
     Moved := True;
@@ -1535,12 +1535,12 @@ begin
     else
       L4C := F20;
     L4C[1] := 0;
-    if (D8 > F54) and not (D4 > F54) and not F1C and (F64 <> '') then
+    if (D8 > F54) and NotTrue(D4 > F54) and not F1C and (F64 <> '') then
       if ((Sub_005103E0(L4C, V34) < F54) and (Sub_007D1E2C = F44)) or
          ((Sub_005103E0(L40, V34) < F54) and (TXTrackPointPointInfo(FC.Sub_0089DF30(F44)).F10 > 0)) then
         F8.Sub_007CA310(F64);
     D4 := Sub_005103E0(F20, V34);
-    if not (D4 > F3C) then
+    if NotTrue(D4 > F3C) then                    { 7D3664: also with a NaN target, that ends a detour (D7Compare) }
     begin
       if F1C then
       begin
@@ -1621,7 +1621,7 @@ begin
         L10 := L4;
       end;
     end;
-    while (FMoveMode <> 0) and (L10 > EPSILON) and ((Cardinal(F44) < FC.Count) or (Ord(F1C) = 1)) do
+    while (FMoveMode <> 0) and (L10 > cXMathEpsilon) and ((Cardinal(F44) < FC.Count) or (Ord(F1C) = 1)) do
     begin
       B := True;
       Sub_004A21B4(V1C, F8.FPosition.Sub_00890D28);
@@ -1645,10 +1645,10 @@ begin
       V28[1] := 0;
       L4 := Sub_005103E0(V28, V1C);
       if F8.FField0169 and ChangedBit4(F8) then
-        L8 := TXCollisionInertia(F8.FCollisionInertia).F10 + EPSILON
+        L8 := TXCollisionInertia(F8.FCollisionInertia).F10 + cXMathEpsilon
       else if (P = nil) or not (FC.Count > F44) or
         (TXTrackPointPointInfo(FC.Sub_0089DF30(F44)).F10 = P.CollectingIndex) or (Sub_007D1E2C = F44) then
-        L8 := EPSILON
+        L8 := cXMathEpsilon
       else
         L8 := F3C;
       if L4 < L8 then
@@ -1676,7 +1676,7 @@ begin
       begin
         if (P <> nil) and (P.Flagman = F8) then
         begin
-          if (FEC.FSlowSpeedDist > EPSILON) and not (FF4 > FEC.FSlowSpeedDist) then
+          if (FEC.FSlowSpeedDist > cXMathEpsilon) and NotTrue(FF4 > FEC.FSlowSpeedDist) then
             Sub_007D5B88(FEC.Sub_00872130(0).FMoveStep)
           else
             Sub_007D5B88(F110);
@@ -1699,7 +1699,7 @@ begin
                 Sub_007D5B88(F110);
               end;
             end
-            else if (FF8 > P.MinY) and (Flag.FF8 > P.MinY) and (Flag.F10C > EPSILON) then
+            else if (FF8 > P.MinY) and (Flag.FF8 > P.MinY) and (Flag.F10C > cXMathEpsilon) then
             begin
               F115 := True;
               Sub_007D5B88(FF8 * Flag.F10C / Flag.FF8);
@@ -1776,14 +1776,14 @@ var
   V, U: TAffineVector;
 begin
   Sub_007D2998;
-  if not (FF4 > F3C) then
+  if NotTrue(FF4 > F3C) then
   begin
     Sub_007D3D98;
     if MovementMode = 0 then
       Exit;
     Sub_007D2998;
   end;
-  if (FFE = 0) and (FEC.FStrafeMoveStep > EPSILON) and (Sub_007D1E2C = F44) and (FF4 < FEC.FMaxStrafeDist) then
+  if (FFE = 0) and (FEC.FStrafeMoveStep > cXMathEpsilon) and (Sub_007D1E2C = F44) and (FF4 < FEC.FMaxStrafeDist) then
     case F8.Sub_007CC928(F20[0], F20[1], F20[2], 90) of
       1: FFE := 1;
       2: FFE := 3;
@@ -1791,7 +1791,7 @@ begin
     else
       FFE := 4;
     end;
-  if (FFE = 0) and (FEC.FMaxTurnAngle > EPSILON) then
+  if (FFE = 0) and (FEC.FMaxTurnAngle > cXMathEpsilon) then
   begin
     Sub_004A2520(F20, F8.FPosition.Sub_00890D28, V);
     V[1] := 0;
@@ -1835,7 +1835,7 @@ begin
       begin
         if F104 = nil then
           Sub_007D5AF0(F30)
-        else if not (FF0 < FEC.FMinMoveStep) then
+        else if NotTrue(FF0 < FEC.FMinMoveStep) then
         begin
           if F104.FMoveStep > F30 then
           begin
@@ -1846,7 +1846,7 @@ begin
               F10C := F104.FMoveStep;
             F104 := MI;
           end
-          else if not (F104.FNextMoveStep > F30) then
+          else if NotTrue(F104.FNextMoveStep > F30) then
           begin
             MI := F104.Sub_0087223C;
             if MI = F104 then
@@ -1862,13 +1862,13 @@ begin
       Done := True;
       FFD := 1;
       I := -1;
-      if FF4 < EPSILON then
+      if FF4 < cXMathEpsilon then
       begin
         I := F104.Sub_00871FA8(F8);
         FFD := 2;
         FFE := 0;
       end
-      else if F104.FMaxTurnAngle > EPSILON then
+      else if F104.FMaxTurnAngle > cXMathEpsilon then
       begin
         Sub_004A2520(F20, F8.FPosition.Sub_00890D28, V);
         V[1] := 0;
@@ -2064,7 +2064,7 @@ begin
   else
     R := Sub_007D0BE4(V, -1.0, DT);
   F8.Sub_004CB948(F8.FDirection);
-  if not R or (F38 < EPSILON) then
+  if not R or (F38 < cXMathEpsilon) then
   begin
     Sub_007D2788(0);
     Sub_007D243C;
@@ -2086,7 +2086,7 @@ begin
   if not F9C then
     Exit;
   FD4 := Sub_00872CE4.GetCurrentIntervalFactor * DT * FCC + FD4;
-  if not (FD4 > 0.0) then
+  if NotTrue(FD4 > 0.0) then
     Exit;
   T := Cos(Sub_004A64E4(FC4)) * FC8;
   if Sub_005103E0(FA0, FAC) / T < FD4 then
@@ -2477,7 +2477,7 @@ begin
     for I := FEC.Sub_00872228 - 1 downto 0 do
     begin
       F104 := FEC.Sub_00872130(I);
-      if not (F104.FMoveStep > F10C) then
+      if NotTrue(F104.FMoveStep > F10C) then
         Exit;
     end;
     F104 := FEC.Sub_00872130(0);
@@ -2498,7 +2498,7 @@ begin
   end;
   F30 := Value;
   if F104 <> nil then
-    if not (F104.FMoveStep > F30) and (F104.FNextMoveStep > F30) then
+    if NotTrue(F104.FMoveStep > F30) and (F104.FNextMoveStep > F30) then
       F10C := F30;
 end;
 
@@ -2610,7 +2610,7 @@ begin
     F158 := True;
     F8.Sub_007CA310(F154);
   end;
-  while (FMoveMode <> 0) and (L10 > EPSILON) and not B do
+  while (FMoveMode <> 0) and (L10 > cXMathEpsilon) and not B do
   begin
     F158 := False;
     Sub_007D5CF4(Sub_004A6E64(Sqr(L4 / F148), F138, F13C));
@@ -2669,7 +2669,7 @@ begin
     V40 := F20;
     V40[1] := 0;
     L4 := Sub_005103E0(V40, V34);
-    if not (L4 > F3C) then
+    if NotTrue(L4 > F3C) then                    { 7D628D, as 7D3664 }
     begin
       if F1C then
       begin
@@ -2709,7 +2709,7 @@ begin
     Exit;
   Sub_004A2504(B, A, T1);
   T1[1] := 0;
-  if Sub_004A3264(T1) < EPSILON then
+  if Sub_004A3264(T1) < cXMathEpsilon then
     Exit;
   Sub_004A2504(F20, A, T2);
   T2[1] := 0;

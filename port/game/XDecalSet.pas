@@ -211,14 +211,13 @@ type
 implementation
 
 uses
-  OC3Random, OSWGeometry, OSWApplicationFileIO, OSWMisc, XMath, XPatternFreqs, XProject, XMap, XResource,
+  D7Compare, OC3Random, OSWGeometry, OSWApplicationFileIO, OSWMisc, XMath, XPatternFreqs, XProject, XMap, XResource,
   XGlobalMap, debug;
 
 const
   cHalfPi: Single = 1.5707963267948966;          { $3FC90FDB }
   cPi: Single = 3.1415926535897932;              { $40490FDB }
   cEightPi: Extended = 25.132741228718345908;    { 0x809628 }
-  cXMathEpsilon: Single = 1e-5;                  { 0x8F5CC4, the XMath constant (implementation-private there) }
 
 { TXDecalInfo }
 
@@ -942,7 +941,7 @@ begin
     for I := 0 to L.FCount - 1 do
     begin
       Sum := L.Sub_00806914(I).FFrequency + Sum;
-      if not (Sum < R) then
+      if NotTrue(Sum < R) then
       begin
         Result := L.Sub_00806914(I);
         Break;

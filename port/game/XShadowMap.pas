@@ -747,9 +747,9 @@ begin
   MaxZ := Sub_004A6C14(Abs(MaxZ), Abs(MinZ));
   SX := MaxX;
   SZ := MaxZ;
-  if SZ > EPSILON then
+  if SZ > cXMathEpsilon then
     X := X * SZ;
-  if SX > EPSILON then
+  if SX > cXMathEpsilon then
     Y := Y * SX;
 end;
 
@@ -778,28 +778,28 @@ var
     L128 := Sub_004A3528(U2, U1);
     if (Abs(L124) > 0.9999) and (Abs(L128) > 0.99999) then
     begin
-      if Sub_004A31FC(A158[0]) > EPSILON then
+      if Sub_004A31FC(A158[0]) > cXMathEpsilon then
       begin
         Sub_0081C638(A158, FModelView, Tmp);
         A30 := Tmp;
         Sub_0081C638(A30, FProjection, Tmp);
         A30 := Tmp;
       end;
-      if Sub_004A31FC(A18C[0]) > EPSILON then
+      if Sub_004A31FC(A18C[0]) > cXMathEpsilon then
       begin
         Sub_0081C638(A18C, FModelView, Tmp);
         A60 := Tmp;
         Sub_0081C638(A60, FProjection, Tmp);
         A60 := Tmp;
       end;
-      if Sub_004A31FC(A120[0]) > EPSILON then
+      if Sub_004A31FC(A120[0]) > cXMathEpsilon then
       begin
         Sub_0081C638(A120, FModelView, Tmp);
         A90 := Tmp;
         Sub_0081C638(A90, FProjection, Tmp);
         A90 := Tmp;
       end;
-      if Sub_004A31FC(AF0[0]) > EPSILON then
+      if Sub_004A31FC(AF0[0]) > cXMathEpsilon then
       begin
         Sub_0081C638(AF0, FModelView, Tmp);
         AC0 := Tmp;
@@ -818,7 +818,7 @@ var
     Sub_0050F524(A90, A30);
     Sub_0050F0BC(AC0, A30);
     Sub_0050F524(AC0, A30);
-    if Sub_004A31FC(A60[0]) > EPSILON then
+    if Sub_004A31FC(A60[0]) > cXMathEpsilon then
       Sub_00829FC0(A30, A60, Result)
     else
       Result := A30;
@@ -851,29 +851,29 @@ begin
   FFrustum.FField0780 := L198;
   FFrustum.Sub_0082B4F4(A158);
   for I := 0 to 3 do
-    if Sub_004A31FC(A158[I]) > EPSILON then
+    if Sub_004A31FC(A158[I]) > cXMathEpsilon then
       A158[I][1] := L198;
   L194 := FFrustum.Sub_0082B850 - 0.1;
   FFrustum.FField0780 := L194;
   FFrustum.Sub_0082B4F4(A120);
   for I := 0 to 3 do
-    if Sub_004A31FC(A120[I]) > EPSILON then
+    if Sub_004A31FC(A120[I]) > cXMathEpsilon then
       A120[I][1] := L194;
   L190 := (FSpaceMaxHeight - FSpaceMinHeight) * FSpaceHeightScale + FSpaceMinHeight + FAddHeight;
   FFrustum.FField0780 := L190;
   FFrustum.Sub_0082B4F4(A18C);
   for I := 0 to 3 do
-    if Sub_004A31FC(A18C[I]) > EPSILON then
+    if Sub_004A31FC(A18C[I]) > cXMathEpsilon then
       A18C[I][1] := L190;
   V364 := FScene.FCurrentGLCamera.Sub_004CD2F4;
   if V364[1] < 0 then
-    L19C := A244[0][1] - EPSILON
+    L19C := A244[0][1] - cXMathEpsilon
   else
-    L19C := A244[1][1] - EPSILON;
+    L19C := A244[1][1] - cXMathEpsilon;
   FFrustum.FField0780 := L19C;
   FFrustum.Sub_0082B4F4(AF0);
   for I := 0 to 3 do
-    if Sub_004A31FC(AF0[I]) > EPSILON then
+    if Sub_004A31FC(AF0[I]) > cXMathEpsilon then
       AF0[I][1] := L19C;
   Sub_0050EA00(A158[0], A158[1], A158[2], A158[3]);
   Sub_0050F0BC(A18C, A158);
@@ -945,7 +945,7 @@ begin
   T2 := Sub_004A2504(A214[0], A214[1]);
   L124 := Sub_004A3528(T2, T1);
   { the original also computes |len(A214[0]-A214[3]) - len(A214[2]-A214[1])| and discards it }
-  if Sub_004A31FC(A214[0]) > EPSILON then
+  if Sub_004A31FC(A214[0]) > cXMathEpsilon then
   begin
     L3BC := Sub_004A31FC(Sub_004A2504(A214[0], A214[1]));
     if L3BC - Sub_004A31FC(Sub_004A2504(A214[2], A214[3])) > -1E-5 then

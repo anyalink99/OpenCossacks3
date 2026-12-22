@@ -288,7 +288,7 @@ function Sub_00833A28: Byte;                                            { best a
 implementation
 
 uses
-  D7StrFloat,
+  D7Compare, D7StrFloat,
   D7Math, OSWTexture, OSWState, OSWApplicationFileIO, OSWGeometry, OSWSMFMOD, OSWSMOpenAL, ValueReader, debug, XProject,
   XCamera;
 
@@ -1353,7 +1353,7 @@ begin
     if FDelay > 0 then
     begin
       FDelay := FDelay - DeltaTime;
-      if not (FDelay > 0) then
+      if NotTrue(FDelay > 0) then
       begin
         FDelay := -1;
         Sub_00835DCC;
@@ -1363,9 +1363,9 @@ begin
     if FUseRanges and (FOwner.FProject <> nil) then
     begin
       V := TXProject(FOwner.FProject).GetCamera.Sub_007AEB38;
-      if not (V > FRangeLow) then
+      if NotTrue(V > FRangeLow) then
         V := 0
-      else if not (V < FRangeHigh) then
+      else if NotTrue(V < FRangeHigh) then
         V := 0
       else
       begin
@@ -1584,7 +1584,7 @@ begin
   FFadeTime := 0;
   FFadeIn := False;
   FPlaying := Value;
-  if not (FadeTime > 0) then
+  if NotTrue(FadeTime > 0) then
   begin
     FadeTime := 0;
     Fade := False;
@@ -1599,7 +1599,7 @@ begin
     FFadeTime := FadeTime;
   end;
   if FEmitter <> nil then
-    if (not FPlaying) or not (FDelay > 0) then
+    if (not FPlaying) or NotTrue(FDelay > 0) then
       FEmitter.Sub_00516B70(FPlaying, Fade, FadeTime);
   if not FPlaying then
   begin

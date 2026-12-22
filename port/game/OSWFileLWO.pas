@@ -32,7 +32,7 @@ type
 implementation
 
 uses
-  OSWGeometry, OSWVectorLists, OSWTexture;
+  D7Compare, OSWGeometry, OSWVectorLists, OSWTexture;
 
 { 0x5571B0: one mesh object per layer. As in the original the PNTS chunk is fetched (Items[Idx]) before Idx is
   tested, and the vertex maps are searched in that chunk unconditionally. }
@@ -229,7 +229,7 @@ begin
     AssignTo(LibMat.FMaterial.BackProperties);
 
   Refl := Surf.FloatParam[ID_REFL];
-  if not (Refl > 0) then Exit;
+  if NotTrue(Refl > 0) then Exit;
   W := Surf.WordParam[ID_RFOP];
   if not (W > 1) then Exit;
   W := Surf.VXParam[ID_RIMG];

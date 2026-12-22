@@ -325,7 +325,7 @@ function Sub_0076B750(S: AnsiString): TXShortcutPressType;
 implementation
 
 uses
-  SysUtils, Windows, debug, OSWApplicationFileIO, OSWSerializer, ValueReader, XButton, XFont, XWideFont, XGuiScroll,
+  D7Compare, SysUtils, Windows, debug, OSWApplicationFileIO, OSWSerializer, ValueReader, XButton, XFont, XWideFont, XGuiScroll,
   XGuiComboBox, XGuiPageControl, XGuiBackground, XMaterialLibraryInterface, XCmd, XLan, XProject, GameUnit214,
   XDScriptLan, XDScriptMisc, OC3Diag;
 
@@ -2115,7 +2115,7 @@ begin
   begin
     D := TDelayTimeFree(FDelayFreeList.List^[I]);
     D.FTime := D.FTime - progressTime.deltaTime;
-    if not (D.FTime > 0) then
+    if NotTrue(D.FTime > 0) then
     begin
       D.FObject.Free;
       D.Free;
@@ -2391,7 +2391,7 @@ begin
   begin
     D := TDelayTimeExec(FDelayExecList.List^[I]);
     D.FTime := D.FTime - progressTime.deltaTime;
-    if not (D.FTime > 0) then
+    if NotTrue(D.FTime > 0) then
     begin
       Sub_0077110C(I);
       FDelayExecList.Sub_0089E128(I);

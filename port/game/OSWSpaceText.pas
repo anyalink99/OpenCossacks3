@@ -149,7 +149,7 @@ var
 implementation
 
 uses
-  Windows, SysUtils, OSWGeometry, OSWOpenGL, OSWState;
+  D7Compare, Windows, SysUtils, OSWGeometry, OSWOpenGL, OSWState;
 
 const
   GL_MODELVIEW_MATRIX_ = $0BA6;
@@ -554,13 +554,13 @@ begin
     IsSp := Text[I] in [#9, ' '..'/', ':'..'<', '>'..'@', '['..'^', '`', '{'..'~'];
     if IsSp then Sp := nil;
     CW := Sub_0053F5B8(Text[I]);
-    if not (CW > 0) then
+    if NotTrue(CW > 0) then
     begin
       Inc(I);
       Continue;
     end;
     W := W + CW + FHSpace;
-    if not (W < Width) then
+    if NotTrue(W < Width) then
     begin
       if Sp = LS then
       begin
@@ -633,13 +633,13 @@ begin
     IsSp := Pos(WideString(Text[I]), G_008F613C) > 0;
     if IsSp then Sp := nil;
     CW := Sub_0053F620(Text[I]);
-    if not (CW > 0) then
+    if NotTrue(CW > 0) then
     begin
       Inc(I);
       Continue;
     end;
     W := W + CW + FHSpace;
-    if not (W < Width) then
+    if NotTrue(W < Width) then
     begin
       if Sp = LS then
       begin

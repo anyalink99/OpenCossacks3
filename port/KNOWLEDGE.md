@@ -62,6 +62,13 @@ to find out. Short entries; the details live in the commit, the test or `STATUS.
   (`run.py --segv-log`).
 - `Cardinal - Cardinal` is evaluated in 64 bits by FPC (32 bits in Delphi 7): cast where the wrap matters
   (`Integer(N - 1)` as a loop bound). `TList.Count` is an Integer: no issue there.
+- NaN: FPC compiles `not (A > B)` as `A <= B`, which is False for NaN although `not` of False has to be True (3.2.2,
+  -O1 and -O2; the same for `<`, `>=`, `<=`; a `not` around `and` / `or` is right). In the original a NaN jumps out of
+  such a test. Never negate a float comparison with `not`; write `if A > B then ... else Exit`, or `NotTrue(A > B)`
+  (`port/compat/D7Compare.pas`), and do not turn it back. `tools/port/nancheck.py` finds new ones.
+- NaN: after `fcomp`, `sahf` the original's `jbe`, `jb` and `je` are taken for NaN, `ja`, `jae` and `jne` are not. So its
+  `if A < B then` (a `jae` around the branch) runs the branch for NaN, FPC's does not. Where a NaN can arrive the port
+  writes `if NotTrue(A >= B) then` with the address of the jump (movement and collisions, `TestNaN`).
 - FPC's `Format` and `FloatToStr` differ from Delphi 7 for floats (the digits, the rounding of ties, the exponent):
   texts of the original use `D7FloatStr` (`D7FloatToStr`, `D7FormatG`, `D7Format`), checked by `build.py --diff`.
 - The VCL re-reads the locale on `WM_WININICHANGE` (`D7IniChange`); the LCL does not.

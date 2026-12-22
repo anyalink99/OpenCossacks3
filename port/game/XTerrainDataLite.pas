@@ -92,7 +92,7 @@ var
 implementation
 
 uses
-  OC3Random, XMath, OSWGeometry, XTerrainData;
+  D7Compare, OC3Random, XMath, OSWGeometry, XTerrainData;
 
 { the colour vectors are OSWGeometry.XYZWHmgVector (0x8F4AF4, slot 0x8FC6C8) and OSWGeometry.NullHmgVector
   (0x8F4B04, slot 0x8FBD00) }
@@ -265,7 +265,7 @@ begin
           B := FHeight div 2 + J;
           if not Round then
             Sub_0059B934(A, B, XTerrainDataLiteSampleHeight)
-          else if not (Sqr(X - I) + Sqr(Y - J) > RadiusSqr(Radius) + cRadiusEps) then
+          else if NotTrue(Sqr(X - I) + Sqr(Y - J) > RadiusSqr(Radius) + cRadiusEps) then
             Sub_0059B934(A, B, XTerrainDataLiteSampleHeight);
         end;
 end;
@@ -304,7 +304,7 @@ begin
       if Sub_0059B780(I, J) then
         if not Round then
           Smooth(I, J)
-        else if not (Sqr(X - I) + Sqr(Y - J) > RadiusSqr(Radius) + cRadiusEps) then
+        else if NotTrue(Sqr(X - I) + Sqr(Y - J) > RadiusSqr(Radius) + cRadiusEps) then
           Smooth(I, J);
 end;
 
@@ -332,7 +332,7 @@ begin
           B := FHeight div 2 + J;
           D := XMath.Sub_0050FBE4(I - X, J - Y, S1, S2) * K;
           V := Sub_0059B8FC(A, B) + Delta - D;
-          if Square or not (Sqr(X - I) + Sqr(Y - J) > RadiusSqr(Radius) + cRadiusEps) then
+          if Square or NotTrue(Sqr(X - I) + Sqr(Y - J) > RadiusSqr(Radius) + cRadiusEps) then
             Sub_0059B934(A, B, V);
         end;
   end;
@@ -352,7 +352,7 @@ begin
         B := FHeight div 2 + J;
         if not Round then
           Sub_0059B934(A, B, (Random - 0.5) * Delta)
-        else if not (Sqr(X - I) + Sqr(Y - J) > RadiusSqr(Radius) + cRadiusEps) then
+        else if NotTrue(Sqr(X - I) + Sqr(Y - J) > RadiusSqr(Radius) + cRadiusEps) then
           Sub_0059B934(A, B, (Random - 0.5) * Delta);
       end;
   N := OSWGeometry.Sub_004A698C(Delta * 0.25);
@@ -506,7 +506,7 @@ begin
         PA := I * 2 + X;
         PB := J * 2 + Y;
         D := Sqr(XTerrainData.Sub_0082E02C(PA) - H1) + Sqr(XTerrainData.Sub_0082E02C(PB) - H2);
-        if not Round or not (D > T) then
+        if not Round or NotTrue(D > T) then
           PaintCell(PA, PB);
       end;
 end;
@@ -550,7 +550,7 @@ begin
           PA := Info.X + I * 2;
           PB := Info.Y + J * 2;
           D := Sqr(XTerrainData.Sub_0082E02C(PA) - H1) + Sqr(XTerrainData.Sub_0082E02C(PB) - H2);
-          if (Info.Round = 0) or not (D > T) then
+          if (Info.Round = 0) or NotTrue(D > T) then
             PaintTile(PA, PB, Byte(Info.Index));
         end;
   end;
