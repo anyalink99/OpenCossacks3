@@ -24,12 +24,16 @@ no sound, the drawing area 1280x768), on the hidden desktop of the quiet runs.
   bench.py run [--exe original|port|<file>] [--label NAME] [--visible]
   bench.py show <result.json> [<result.json> ...]     the results side by side
   bench.py mean <result.json> ... [--out mean.json]  every run's numbers and their mean
+  bench.py mean --md <result.json> ...               the same as a markdown table (tools/port/BENCH.md)
+  bench.py compare <mean.json> <mean.json> ... [--names a,b,..]   a markdown table, the first file the base
   bench.py start | do <code or file.script|fps|mem> ... | stop     a game for trying commands
   bench.py probe [--exe ...]                           start, main menu, frames per second, memory, quit
 
 Results: .local/port/bench/<label>-<date>.json and the pictures in .local/port/bench/<label>-<date>/.
 The base to compare the port with: tools/port/bench-baseline/original-run1..4.json (the original exe, four runs
-in a visible window) and their mean, original-mean.json / original-mean.txt."""
+in a visible window) and their mean, original-mean.json / original-mean.txt. The series of the port:
+tools/port/bench-results/<date>-<label>/. What it is for, when to run it, the current numbers and their history:
+tools/port/BENCH.md."""
 import argparse
 import ctypes
 import ctypes.wintypes as wt
@@ -684,11 +688,82 @@ def mean(paths, out_path=None):
     return res
 
 
+# the numbers of the markdown tables (tools/port/BENCH.md): (step, number, row text, True when more is better)
+KEY = [('start', 'time s', 'Start to the main menu, s', False),
+       ('main_menu', 'fps', 'Main menu, fps', True),
+       ('editor', 'time s', 'Main menu to the editor, s', False),
+       ('editor_empty', 'fps', 'Empty editor, fps', True),
+       ('hussars_1000', 'fps', '1000 hussars, fps', True),
+       ('hussars_5000', 'fps', '5000 hussars, fps', True),
+       ('menu_after_hussars', 'time s', 'Editor to the main menu (5000 hussars), s', False),
+       ('houses_1000', 'fps', '1000 houses, fps', True),
+       ('menu_after_houses', 'time s', 'Editor to the main menu (1000 houses), s', False),
+       ('skirmish', 'time s', 'Start button to a running game, s', False),
+       ('skirmish', 'fps', 'Single player game, fps', True),
+       ('main_menu', 'private MB', 'Main menu, private memory, MB', False),
+       ('skirmish', 'working set MB', 'Single player game, working set, MB', False),
+       ('skirmish', 'private MB', 'Single player game, private memory, MB', False)]
+
+
+def num(v, label):
+    return '%.2f' % v if 'time' in label else '%.1f' % v if v < 100 else '%.0f' % v
+
+
+def mean_values(path):
+    """(step, number) -> value of a mean JSON (bench.py mean --out) or of one result JSON"""
+    d = json.loads(Path(path).read_text(encoding='utf-8'))
+    if 'runs' in d:
+        return {(s, k): v['mean'] for s, ks in d['steps'].items() for k, v in ks.items()}, len(d['runs'])
+    return metric_rows(d), 1
+
+
+def compare(paths, names):
+    """a markdown table: the first file is the base, the others with their difference from it"""
+    sys.stdout.reconfigure(encoding='utf-8')
+    cols = [mean_values(p) for p in paths]
+    names = names or [Path(p).stem for p in paths]
+    print('| | ' + ' | '.join('%s (%d run%s)' % (n, c[1], 's' if c[1] > 1 else '') for n, c in zip(names, cols)) + ' |')
+    print('|---|' + '---:|' * len(cols))
+    for step, label, text, more in KEY:
+        base = cols[0][0].get((step, label))
+        cells = []
+        for i, (vals, _) in enumerate(cols):
+            v = vals.get((step, label))
+            if v is None:
+                cells.append('')
+            elif i == 0 or not base:
+                cells.append(num(v, label))
+            else:
+                d = (v - base) / base * 100
+                worse = (d < 0) if more else (d > 0)
+                mark = '' if abs(d) < 5 else (' 🔴' if worse else ' 🟢')
+                cells.append('%s (%+.0f%%)%s' % (num(v, label), d, mark))
+        print('| %s | %s |' % (text, ' | '.join(cells)))
+
+
+def runs_md(paths):
+    """a markdown table of the runs of one series with their mean and spread"""
+    rows = [metric_rows(json.loads(Path(p).read_text(encoding='utf-8'))) for p in paths]
+    print('| | ' + ' | '.join('run %d' % (i + 1) for i in range(len(rows))) + ' | mean | spread |')
+    print('|---|' + '---:|' * (len(rows) + 2))
+    for step, label, text, more in KEY:
+        vals = [r.get((step, label)) for r in rows]
+        got = [v for v in vals if v is not None]
+        if not got:
+            continue
+        avg = sum(got) / len(got)
+        sp = (max(got) - min(got)) / avg * 100 if avg else 0
+        print('| %s | %s | **%s** | %.0f%% |' % (text, ' | '.join('' if v is None else num(v, label) for v in vals),
+                                                num(avg, label), sp))
+
+
 # ------------------------------------------------------------------------------------------ main
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument('cmd', choices=['run', 'show', 'mean', 'probe', 'start', 'do', 'stop'])
+    ap.add_argument('cmd', choices=['run', 'show', 'mean', 'compare', 'probe', 'start', 'do', 'stop'])
+    ap.add_argument('--md', action='store_true')
+    ap.add_argument('--names')
     ap.add_argument('--out')
     ap.add_argument('files', nargs='*')
     ap.add_argument('--exe', default='original')
@@ -742,7 +817,13 @@ def main():
         show(a.files)
         return
     if a.cmd == 'mean':
-        mean(a.files, a.out)
+        if a.md:
+            runs_md(a.files)
+        else:
+            mean(a.files, a.out)
+        return
+    if a.cmd == 'compare':
+        compare(a.files, a.names.split(',') if a.names else None)
         return
     if a.cmd == 'probe':
         g = Game(exe, a.visible)

@@ -1,0 +1,55 @@
+step                number              run 1   run 2   run 3   run 4   mean    spread %
+start               time s              16.776  15.040  16.592  16.551  16.240  10.7    
+main_menu           fps                 621.8   565.0   607.7   611.6   601.5   9.4     
+main_menu           frame ms            1.608   1.770   1.646   1.635   1.665   9.7     
+main_menu           slowest second fps  610.4   547.6   582.3   588.4   582.2   10.8    
+main_menu           working set MB      412.5   390.5   393.4   393.2   397.4   5.5     
+main_menu           private MB          688.4   683.0   672.6   672.4   679.1   2.4     
+main_menu           address space MB    1235.0  1238.0  1219.0  1219.0  1227.8  1.5     
+editor              time s              0.168   0.180   0.164   0.165   0.169   9.5     
+editor              working set MB      413.8   392.8   394.7   394.5   398.9   5.3     
+editor              private MB          688.4   684.3   672.6   672.4   679.4   2.4     
+editor              address space MB    1235.0  1239.0  1219.0  1219.0  1228.0  1.6     
+editor_empty        fps                 783.7   801.5   810.6   805.9   800.4   3.4     
+editor_empty        frame ms            1.276   1.248   1.234   1.241   1.250   3.4     
+editor_empty        slowest second fps  759.0   781.6   776.3   775.9   773.2   2.9     
+editor_empty        working set MB      414.3   392.5   395.2   395.0   399.2   5.5     
+editor_empty        private MB          689.2   684.2   673.3   673.2   680.0   2.4     
+editor_empty        address space MB    1235.0  1239.0  1219.0  1219.0  1228.0  1.6     
+hussars_1000        fps                 85.0    85.3    86.2    88.3    86.2    3.8     
+hussars_1000        frame ms            11.764  11.720  11.603  11.330  11.604  3.7     
+hussars_1000        slowest second fps  77.5    77.3    75.0    80.7    77.6    7.4     
+hussars_1000        working set MB      426.5   403.6   406.0   405.5   410.4   5.6     
+hussars_1000        private MB          654.3   649.2   636.7   636.5   644.2   2.8     
+hussars_1000        address space MB    1189.0  1190.0  1172.0  1172.0  1180.8  1.5     
+hussars_5000        fps                 11.7    11.5    12.0    12.0    11.8    4.2     
+hussars_5000        frame ms            85.153  87.139  83.474  83.513  84.820  4.3     
+hussars_5000        slowest second fps  11.0    10.8    10.9    10.3    10.7    6.6     
+hussars_5000        working set MB      454.0   433.2   433.5   436.1   439.2   4.7     
+hussars_5000        private MB          681.9   678.6   664.3   666.8   672.9   2.6     
+hussars_5000        address space MB    1189.0  1190.0  1172.0  1172.0  1180.8  1.5     
+menu_after_hussars  time s              3.325   3.280   3.301   3.289   3.299   1.4     
+menu_after_hussars  working set MB      430.0   420.9   409.3   408.3   417.1   5.2     
+menu_after_hussars  private MB          656.8   666.3   639.2   638.1   650.1   4.3     
+menu_after_hussars  address space MB    1188.0  1189.0  1171.0  1172.0  1180.0  1.5     
+editor_again        time s              0.025   0.023   0.024   0.022   0.024   12.8    
+editor_again        working set MB      430.1   420.9   409.3   408.3   417.1   5.2     
+editor_again        private MB          656.8   666.4   639.2   638.4   650.2   4.3     
+editor_again        address space MB    1188.0  1189.0  1171.0  1172.0  1180.0  1.5     
+houses_1000         fps                 45.1    44.9    44.4    47.9    45.6    7.7     
+houses_1000         frame ms            22.177  22.281  22.526  20.870  21.963  7.5     
+houses_1000         slowest second fps  42.4    41.5    38.9    42.9    41.4    9.7     
+houses_1000         working set MB      439.1   422.7   420.6   420.9   425.8   4.3     
+houses_1000         private MB          667.5   668.9   651.0   651.3   659.7   2.7     
+houses_1000         address space MB    1186.0  1185.0  1169.0  1170.0  1177.5  1.4     
+menu_after_houses   time s              2.733   2.825   2.732   2.718   2.752   3.9     
+menu_after_houses   working set MB      440.4   416.3   421.9   421.0   424.9   5.7     
+menu_after_houses   private MB          667.5   662.6   652.0   651.3   658.4   2.5     
+menu_after_houses   address space MB    1186.0  1186.0  1170.0  1170.0  1178.0  1.4     
+skirmish            time s              37.712  38.590  38.107  38.068  38.119  2.3     
+skirmish            fps                 300.2   302.6   311.0   307.6   305.3   3.5     
+skirmish            frame ms            3.331   3.305   3.216   3.251   3.276   3.5     
+skirmish            slowest second fps  284.2   294.0   299.7   288.0   291.5   5.3     
+skirmish            working set MB      777.6   755.1   754.3   756.1   760.8   3.1     
+skirmish            private MB          959.9   926.9   925.5   927.9   935.0   3.7     
+skirmish            address space MB    1463.0  1434.0  1431.0  1428.0  1439.0  2.4     
