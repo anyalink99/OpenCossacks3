@@ -84,6 +84,10 @@ to find out. Short entries; the details live in the commit, the test or `STATUS.
   False to everything but `<>`. FPC also turns `not (a >= b)` into `a < b`. So `if a < b then X else Y` of the
   original is written `if a >= b then Y else X`, and `a = b` as neither below nor above. Look at the operand order
   of the original's `fcomp`: for `c < x` compiled with the constant first the branch is the other one.
+- The LCL ends the program with `Halt`, without a message, at an exception that reaches `TApplication.HandleException`
+  while it still handles another one. A modal box opened from an exception handler runs the timers of the game, so the
+  next error under it ended the game without a report. Open such a box from the message loop
+  (`Application.QueueAsyncCall`, `OC3DiagLCL`).
 
 ## Script engine
 

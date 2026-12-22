@@ -49,12 +49,13 @@ type
     procedure TestSymbolsOfAFile;
     procedure TestSourcesKeptOnlyWithTrace;
     procedure TestDefinitionErrorInModCopy;
+    procedure TestErrorWhileFirstMessageIsOpen;
   end;
 
 implementation
 
 uses
-  StrUtils, dsBase, DSManager, DSProgram, OSWSerializer, OSWCrossPlatform, OC3DiagSymbols;
+  Forms, StrUtils, OC3DiagLCL, dsBase, DSManager, DSProgram, OSWSerializer, OSWCrossPlatform, OC3DiagSymbols;
 
 const
   cRaiseMessage = 'diag test exception';
@@ -1007,6 +1008,56 @@ begin
   Log := ReadText(DiagSessionLogName);
   AssertTrue('line of the copy, mod named: ' + Log, Pos('none.global, line 3 (mod testmod)', Log) > 0);
   AssertTrue('its text: ' + Log, Pos('3>    gc_mod_bad = 2 shl;', Log) > 0);
+end;
+
+var
+  Notices: string;
+
+procedure MainLoopError(const Msg: string);
+begin
+  try
+    raise EConvertError.Create(Msg);
+  except
+    Application.HandleException(nil);
+  end;
+end;
+
+{ in place of the message box: a timer of the game makes errors while it is open }
+procedure NoticeWithErrors(const Msg: string);
+begin
+  Notices := Notices + Msg + ';';
+  MainLoopError('second error');
+  MainLoopError('third error');
+end;
+
+{ without the error window the first error shows a message box. The LCL ends the program without a word at an error
+  that comes while HandleException handles another one, so the box must not be open inside HandleException: with it
+  there this test program ends here }
+procedure TTestDiag.TestErrorWhileFirstMessageIsOpen;
+var
+  S: string;
+begin
+  Notices := '';
+  DiagNotice := NoticeWithErrors;
+  DiagHookApplication;
+  try
+    MainLoopError('first error');
+    AssertEquals('the message waits for the message loop', '', Notices);
+    Application.ProcessMessages;
+    AssertEquals('one message, for the first error', 'first error;', Notices);
+    MainLoopError('fourth error');
+    Application.ProcessMessages;
+    AssertEquals('no message for later errors', 'first error;', Notices);
+  finally
+    DiagUnhookApplication;
+    DiagNotice := nil;
+  end;
+  { one place in the program: one report file, and a line for each later error }
+  AssertTrue('the report of the first error', Pos('EConvertError: first error', AllReports) > 0);
+  S := ReadText(DiagSessionLogName);
+  AssertTrue('the second error: ' + S, Pos('again (2 times): EConvertError: second error', S) > 0);
+  AssertTrue('the third error: ' + S, Pos('again (3 times): EConvertError: third error', S) > 0);
+  AssertTrue('the fourth error: ' + S, Pos('again (4 times): EConvertError: fourth error', S) > 0);
 end;
 
 initialization

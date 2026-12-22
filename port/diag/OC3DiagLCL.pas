@@ -9,6 +9,13 @@ unit OC3DiagLCL;
 interface
 
 procedure DiagHookApplication;
+procedure DiagUnhookApplication;       { tests }
+
+type
+  TDiagNotice = procedure(const Msg: string);
+
+var
+  DiagNotice: TDiagNotice = nil;       { shows the message of the first error; nil: the message box of the LCL (tests) }
 
 implementation
 
@@ -18,10 +25,13 @@ uses
 type
   TDiagAppHandler = class
     procedure AppException(Sender: TObject; E: Exception);
+    procedure AppSecondException(Sender: TObject; E: Exception);
+    procedure ShowNotice(Data: PtrInt);
   end;
 
 var
   Handler: TDiagAppHandler;
+  NoticeText: string;
 
 procedure QuitNow;
 begin
@@ -45,9 +55,39 @@ begin
     QuitNow;
   { without the error window (Diagnostics.ErrorDialog = false): the report files are written, and the player
     gets the message the game shows without the diagnostics, for the first error only: errors may come by the
-    hundred and the game goes on }
+    hundred and the game goes on. The box runs a message loop, so the timers of the game go on under it, and the
+    LCL ends the program (Halt, without a word) at an exception that comes while HandleException still handles
+    another one: the box is opened by the message loop, after HandleException has returned }
   if not DiagShowDialog and DiagFirstNotice then
+  begin
+    NoticeText := E.Message;
+    Application.QueueAsyncCall(ShowNotice, 0);
+  end;
+end;
+
+procedure TDiagAppHandler.ShowNotice(Data: PtrInt);
+var
+  E: Exception;
+begin
+  if Assigned(DiagNotice) then
+  begin
+    DiagNotice(NoticeText);
+    Exit;
+  end;
+  E := Exception.Create(NoticeText);
+  try
     Application.ShowException(E);
+  finally
+    E.Free;
+  end;
+end;
+
+{ an exception while HandleException handles another one: the LCL calls Halt after this; the report says why }
+procedure TDiagAppHandler.AppSecondException(Sender: TObject; E: Exception);
+begin
+  if not DiagEnabled then Exit;
+  DiagReportCurrent('main loop of the game, while another error was handled (the program stops)', dkFatal);
+  QuitNow;
 end;
 
 procedure DiagHookApplication;
@@ -55,7 +95,18 @@ begin
   if Handler <> nil then Exit;
   Handler := TDiagAppHandler.Create;
   Application.AddOnExceptionHandler(Handler.AppException);
+  Application.OnCircularException := Handler.AppSecondException;
   DiagQuitProc := @QuitNow;
+end;
+
+procedure DiagUnhookApplication;
+begin
+  if Handler = nil then Exit;
+  Application.RemoveAsyncCalls(Handler);
+  Application.RemoveOnExceptionHandler(Handler.AppException);
+  Application.OnCircularException := nil;
+  DiagQuitProc := nil;
+  FreeAndNil(Handler);
 end;
 
 end.
