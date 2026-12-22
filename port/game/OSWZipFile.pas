@@ -9,7 +9,7 @@ unit OSWZipFile;
 interface
 
 uses
-  SysUtils, Classes, ZStream;
+  SysUtils, Classes, ZLib;
 
 type
   { 26 bytes on disk }
@@ -296,8 +296,6 @@ begin
     raise Exception.Create('Index out of range.');
   Strm := TStringStream.Create('');
   try
-    { PORT: the deflate bytes come from FPC's paszlib instead of the zlib objects linked into the original; the
-      archive stays readable by both, the compressed bytes may differ }
     Zip := TCompressionStream.Create(clDefault, Strm);
     try
       Zip.Write(Data^, Size);

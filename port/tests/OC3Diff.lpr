@@ -16,7 +16,7 @@ uses
   OC3DiffImage, // first: maps the image before anything else grows into its range
   Interfaces, // LCL widgetset: the game units pull in LCL
   Windows, SysUtils, Math, OSWVectorTypes, OSWGeometry, XMath, D7StrFloat, D7Val, D7Math, D7FloatStr, OC3Diag, OC3Random, XHash,
-  D7StrUtils, ValueReader, OSWParticleFX, XSpacePartition, OSWScene, OSWUtils, OSWZipFile, XColorTable, XCollisionMask, OSWPerlinNoise, OSWSpline;
+  D7StrUtils, ValueReader, OSWParticleFX, XSpacePartition, OSWScene, OSWUtils, OSWZipFile, ZLib, Classes, XColorTable, XCollisionMask, OSWPerlinNoise, OSWSpline;
 
 const
   cCW = $1372;        { the game's control word, around the calls of both sides }
@@ -5093,6 +5093,350 @@ begin
   Add('SysUtils.Format %g (D7FormatG)', $40DDF8, 0, 1, 1, False, GenFormatG, R11_FormatG);
 end;
 
+{ Delphi 7 TMemoryManager of the original (register convention as here): this program's heap }
+{ every block 256 bytes longer: a few routines of the original write past the length they set (D7
+  AnsiExtractQuotedStr 0x40C38C with an unterminated string), which must not break the heap of the harness }
+const
+  cOrigPad = 256;
+
+function HookGetMem(Size: Integer): Pointer;
+begin
+  Result := System.GetMem(Size + cOrigPad);
+end;
+
+function HookFreeMem(P: Pointer): Integer;
+begin
+  System.FreeMem(P);
+  Result := 0;
+end;
+
+function HookReallocMem(P: Pointer; Size: Integer): Pointer;
+begin
+  Result := P;
+  System.ReallocMem(Result, Size + cOrigPad);
+end;
+
+procedure SetOrigMemory;
+begin
+  OrigPokeLong($8F2044, LongWord(PtrUInt(@HookGetMem)));      { MemoryManager.GetMem }
+  OrigPokeLong($8F2048, LongWord(PtrUInt(@HookFreeMem)));     { MemoryManager.FreeMem }
+  OrigPokeLong($8F204C, LongWord(PtrUInt(@HookReallocMem)));  { MemoryManager.ReallocMem }
+end;
+
+{ ---- part 7: zlib (the streams of the original at 0x497778..0x497D26 with its deflate and inflate 1.0.4 against
+  ZLib.pas / D7ZDeflate.pas) and the archive entry read by TZipFile ---- }
+
+type
+  TGuardBlock = record
+    Region: Pointer;
+    Data: PByte;
+    Size: Integer;
+  end;
+
+var
+  { sError of ZLib as a resource string record with its text in place (identifier >= $10000, LoadResString
+    0x407AE0): the resources of the original are not available here }
+  ZErrorText: array[0..5] of AnsiChar = 'Error'#0;
+  ZErrorRec: array[0..1] of Pointer = (nil, @ZErrorText);
+  GuardBlocks: array[0..255] of TGuardBlock;
+  GuardCount: Integer;
+
+{ the memory of the original for these tests: every block ends right before a page without access (rounded to 4
+  bytes), because its inflate runs far past its window on some damaged streams; what a raise leaves behind is
+  released by GuardEnd }
+function ZGetMem(Size: Integer): Pointer;
+var
+  N: Integer;
+  P: PByte;
+begin
+  N := (Size + 4095) and not 4095;
+  P := VirtualAlloc(nil, N + 4096, MEM_RESERVE, PAGE_NOACCESS);
+  VirtualAlloc(P, N, MEM_COMMIT, PAGE_READWRITE);
+  GuardBlocks[GuardCount].Region := P;
+  Result := P + (N - (Size + 3) and not 3);
+  GuardBlocks[GuardCount].Data := Result;
+  GuardBlocks[GuardCount].Size := Size;
+  Inc(GuardCount);
+end;
+
+function ZFreeMem(P: Pointer): Integer;
+var
+  K: Integer;
+begin
+  Result := 0;
+  for K := 0 to GuardCount - 1 do
+    if GuardBlocks[K].Data = P then
+    begin
+      VirtualFree(GuardBlocks[K].Region, 0, MEM_RELEASE);
+      Dec(GuardCount);
+      GuardBlocks[K] := GuardBlocks[GuardCount];
+      Exit;
+    end;
+  Result := 1;
+end;
+
+function ZReallocMem(P: Pointer; Size: Integer): Pointer;
+var
+  K, N: Integer;
+begin
+  Result := ZGetMem(Size);
+  for K := 0 to GuardCount - 1 do
+    if GuardBlocks[K].Data = P then
+    begin
+      N := GuardBlocks[K].Size;
+      if N > Size then
+        N := Size;
+      Move(P^, Result^, N);
+      Break;
+    end;
+  ZFreeMem(P);
+end;
+
+procedure GuardEnd;
+begin
+  while GuardCount > 0 do
+  begin
+    Dec(GuardCount);
+    VirtualFree(GuardBlocks[GuardCount].Region, 0, MEM_RELEASE);
+  end;
+end;
+
+procedure GuardBegin;
+begin
+  GuardEnd;
+  OrigPokeLong($8F2044, LongWord(PtrUInt(@ZGetMem)));
+  OrigPokeLong($8F2048, LongWord(PtrUInt(@ZFreeMem)));
+  OrigPokeLong($8F204C, LongWord(PtrUInt(@ZReallocMem)));
+  OrigPokeLong($8FBEF0, LongWord(PtrUInt(@ZErrorRec)));
+end;
+
+{ a string constant of the original of any length, in the guarded memory }
+function ZStr(const S: AnsiString): Pointer;
+var
+  P: PByte;
+begin
+  if S = '' then
+    Exit(nil);
+  P := ZGetMem(Length(S) + 9);
+  PInteger(P)^ := -1;
+  PInteger(P + 4)^ := Length(S);
+  Move(PAnsiChar(S)^, P[8], Length(S) + 1);
+  Result := P + 8;
+end;
+
+type
+  OZCreateStr = function(Cls: Pointer; Alloc: Integer; S: Pointer): PPointer;
+  OZCreateComp = function(Cls: Pointer; Alloc: Integer; Level: Byte; Dest: Pointer): Pointer;
+  OZWrite = function(Self, Buf: Pointer; Count: Integer): Integer;
+  OZFree = procedure(Self: Pointer);
+  OZGet = procedure(Self: Pointer; Index: Integer; var R: Pointer);
+
+{ data of all kinds the matcher and the block chooser tell apart }
+function ZData(N: Integer): AnsiString;
+const
+  Words: array[0..15] of AnsiString = ('section.begin', 'section.end', 'Name = ', 'position', '0.25', 'unit',
+    'building', '='#13#10, '   ', 'struct.begin', '[*] = ;', 'peasant', 'colour', '-1', '12345', 'x');
+var
+  Kind, M, L, K: Integer;
+  S: AnsiString;
+begin
+  SetLength(Result, N);
+  Kind := Rnd mod 6;
+  L := 0;
+  M := Kind;
+  while L < N do
+  begin
+    if (Kind = 5) and ((L = 0) or (Rnd mod 100 = 0)) then
+      M := Rnd mod 5;
+    case M of
+      0: S := StringOfChar(AnsiChar(Rnd), 1 + Rnd mod 600);
+      1, 2:
+        begin
+          SetLength(S, 64);
+          for K := 1 to 64 do
+            if M = 1 then
+              S[K] := AnsiChar(Rnd)
+            else
+              S[K] := AnsiChar(Rnd mod 4);
+        end;
+      3: S := Words[Rnd mod 16];
+    else
+      if L = 0 then
+        S := 'abc'
+      else
+        S := Copy(Result, 1 + Integer(Rnd mod LongWord(L)), 3 + Rnd mod 300);
+      S := S + AnsiChar(Rnd);
+    end;
+    K := Length(S);
+    if K > N - L then
+      K := N - L;
+    Move(PAnsiChar(S)^, Result[L + 1], K);
+    Inc(L, K);
+  end;
+end;
+
+function ZSize(Index: Integer): Integer;
+const
+  Edges: array[0..17] of Integer = (0, 1, 2, 3, 4, 257, 258, 259, 16383, 16384, 32505, 32506, 32507, 32767, 32768,
+    32769, 65535, 65536);
+begin
+  if Index < 18 then
+    Result := Edges[Index]
+  else
+    case Rnd mod 8 of
+      0..3: Result := Rnd mod 500;
+      4..6: Result := Rnd mod 20000;
+    else
+      Result := Rnd mod 150000;
+    end;
+end;
+
+{ the bytes themselves are too many to print }
+procedure ZPut(var O: TOut; const S: AnsiString);
+begin
+  PutI(O, Length(S));
+  PutI(O, Integer(Sub_004A1390(S)));
+end;
+
+function ZDeflated(const S: AnsiString; Level: Integer; Part: Integer): AnsiString;
+var
+  Dest: TStringStream;
+  Z: ZLib.TCompressionStream;
+  P, N: Integer;
+begin
+  Dest := TStringStream.Create('');
+  Z := ZLib.TCompressionStream.Create(ZLib.TCompressionLevel(Level), Dest);
+  P := 0;
+  repeat
+    N := Length(S) - P;
+    if N > Part then
+      N := Part;
+    Z.Write(PAnsiChar(S)[P], N);
+    Inc(P, N);
+  until P = Length(S);
+  Z.Free;
+  Result := Dest.DataString;
+  Dest.Free;
+end;
+
+{ I[0]: TCompressionLevel, I[1]: bytes per Write }
+procedure GenZWrite(Index: Integer; var I: TInp);
+begin
+  I.S := ZData(ZSize(Index));
+  if Rnd mod 2 = 0 then
+    I.I[0] := 2
+  else
+    I.I[0] := Rnd mod 4;
+  if Rnd mod 2 = 0 then
+    I.I[1] := MaxInt
+  else
+    I.I[1] := 100 + Rnd mod 70000;
+end;
+
+procedure R_ZWrite(Side: Integer; var I: TInp; var O: TOut);
+var
+  Dest: PPointer;
+  Z: Pointer;
+  P, N: Integer;
+begin
+  if Side = 1 then
+  begin
+    ZPut(O, ZDeflated(I.S, I.I[0], I.I[1]));
+    Exit;
+  end;
+  { in the usual memory with 256 bytes to spare: on level 0 the original writes up to 6 bytes past its buffer }
+  Dest := OZCreateStr(OA($42861C))(PPointer(OA($422D78))^, 1, nil);
+  Z := OZCreateComp(OA($4978A0))(PPointer(OA($497524))^, 1, I.I[0], Dest);
+  P := 0;
+  repeat
+    N := Length(I.S) - P;
+    if N > I.I[1] then
+      N := I.I[1];
+    OZWrite(OA($497A4C))(Z, PAnsiChar(I.S) + P, N);
+    Inc(P, N);
+  until P = Length(I.S);
+  OZFree(OA($404574))(Z);
+  ZPut(O, OStr(PPointer(PAnsiChar(Dest) + 4)^));
+  OZFree(OA($404574))(Dest);
+end;
+
+{ on damaged data the original runs into its own access violations (unit comment of D7ZInflate); the port reports
+  the data error. With many inputs (1 of 40000) it also takes a symbol from old stack contents and ends in the CRC
+  check: that one is shown as a mismatch. }
+function KnownZRead(const I: TInp; const O0, O1: TOut): Boolean;
+begin
+  Result := (O0.Exc = 'EAccessViolation') and (O1.Exc = 'ECompressionError');
+end;
+
+{ an archive entry: S = the packed bytes, I[0] = its uncompressed size, I[1] = its CRC-32, I[2] = the damage }
+procedure GenZRead(Index: Integer; var I: TInp);
+var
+  D: AnsiString;
+  K: Integer;
+begin
+  D := ZData(ZSize(Index));
+  I.S := ZDeflated(D, Rnd mod 4, MaxInt);
+  I.S := Copy(I.S, 3, Length(I.S) - 6);
+  I.I[0] := Length(D);
+  I.I[1] := Integer(Sub_004A1390(D));
+  I.I[2] := Rnd mod 8;
+  case I.I[2] of
+    1: SetLength(I.S, Rnd mod LongWord(Length(I.S)));                 { cut off }
+    2: I.S[1 + Rnd mod LongWord(Length(I.S))] := AnsiChar(Rnd);       { a byte changed }
+    3: I.S[1 + Rnd mod LongWord(Length(I.S))] := AnsiChar(Rnd);
+    4: for K := 0 to Rnd mod 20 do
+         I.S[1 + Rnd mod LongWord(Length(I.S))] := AnsiChar(Rnd);
+    5: Inc(I.I[0], Integer(Rnd mod 10) - 5);                          { a wrong size }
+    6: I.S := ZData(1 + Rnd mod 300);                                 { no deflate data at all }
+  end;
+  if I.I[0] < 0 then
+    I.I[0] := 0;
+end;
+
+procedure R_ZRead(Side: Integer; var I: TInp; var O: TOut);
+var
+  Z: TZipFile;
+  Obj: array[0..15] of Pointer;
+  Arr: array[0..$31] of Byte;   { a dynamic array with one TLocalFile (42 bytes): counter, length, the record }
+  R: Pointer;
+begin
+  if Side = 1 then
+  begin
+    Z := TZipFile.Create;
+    try
+      SetLength(Z.Files, 1);
+      Z.Files[0].CompressedData := I.S;
+      Z.Files[0].CommonFileHeader.UncompressedSize := I.I[0];
+      Z.Files[0].CommonFileHeader.Crc32 := I.I[1];
+      ZPut(O, Z.Sub_004A0D74(0));
+    finally
+      Z.Free;
+    end;
+    Exit;
+  end;
+  GuardBegin;
+  FillChar(Obj, SizeOf(Obj), 0);
+  FillChar(Arr, SizeOf(Arr), 0);
+  PInteger(@Arr[0])^ := 1;
+  PInteger(@Arr[4])^ := 1;
+  PLongWord(@Arr[8 + $0E])^ := I.I[1];
+  PLongWord(@Arr[8 + $16])^ := I.I[0];
+  PPointer(@Arr[8 + $26])^ := ZStr(I.S);
+  Obj[1] := @Arr[8];
+  R := nil;
+  OZGet(OA($4A0D74))(@Obj, 0, R);
+  ZPut(O, OStr(R));
+  GuardEnd;
+  SetOrigMemory;
+end;
+
+procedure Register12;
+begin
+  AddP('ZLib write (deflate 1.0.4)', $4978A0, 0, 0, 2, False, GenZWrite, R_ZWrite);
+  AddP('OSWZipFile.GetUncompressed', $4A0D74, 0, 0, 3, False, GenZRead, R_ZRead);
+  Tests[High(Tests)].Known := KnownZRead;
+end;
+
 procedure Register;
 begin
   Register6;
@@ -5101,6 +5445,7 @@ begin
   Register9;
   Register10;
   Register11;
+  Register12;
   AddVVFV($4A2E78, Sub_004A2E78);
   AddEuler($4A610C, Sub_004A610C);
   AddEuler($4A61C8, Sub_004A61C8);
@@ -5587,34 +5932,11 @@ begin
   end;
 end;
 
-{ Delphi 7 TMemoryManager of the original (register convention as here): this program's heap }
-{ every block 256 bytes longer: a few routines of the original write past the length they set (D7
-  AnsiExtractQuotedStr 0x40C38C with an unterminated string), which must not break the heap of the harness }
-const
-  cOrigPad = 256;
-
-function HookGetMem(Size: Integer): Pointer;
-begin
-  Result := System.GetMem(Size + cOrigPad);
-end;
-
-function HookFreeMem(P: Pointer): Integer;
-begin
-  System.FreeMem(P);
-  Result := 0;
-end;
-
-function HookReallocMem(P: Pointer; Size: Integer): Pointer;
-begin
-  Result := P;
-  System.ReallocMem(Result, Size + cOrigPad);
-end;
-
 procedure SetOrigGlobals;
 begin
-  OrigPokeLong($8F2044, LongWord(PtrUInt(@HookGetMem)));      { MemoryManager.GetMem }
-  OrigPokeLong($8F2048, LongWord(PtrUInt(@HookFreeMem)));     { MemoryManager.FreeMem }
-  OrigPokeLong($8F204C, LongWord(PtrUInt(@HookReallocMem)));  { MemoryManager.ReallocMem }
+  SetOrigMemory;
+  { RaiseExceptionProc of its System unit (set at 0x405084): the thunk of the import, a stub here }
+  OrigPokeLong($8FD014, LongWord(PtrUInt(OA($401310))));
   { SysUtils globals the routines read (BSS of the original, normally set by its unit initialization) }
   OrigPokeByte($8FF8AB, Ord('.'));   { DecimalSeparator }
   OrigPokeByte($8FF8AA, Ord(','));   { ThousandSeparator }

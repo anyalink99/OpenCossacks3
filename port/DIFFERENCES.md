@@ -40,7 +40,7 @@ Quirks of the original that ARE deterministic are kept exactly as they are, for 
 
 | Where | Difference | Effect |
 |---|---|---|
-| `OSWZipFile`, `port/compat/ZLib.pas` | Compression uses FPC's `paszlib`, a Pascal port of zlib 1.1.2. The original links zlib 1.0.4 (the `deflate 1.0.4` / `inflate 1.0.4` strings in the exe). | Reading is compatible both ways. **The compressed bytes the port writes may differ** from the original's, although the original reads them. To be fixed (see below). |
+| `OSWZipFile`, `port/compat/ZLib.pas` | Compression is the original's own zlib 1.0.4, translated from the machine code of the exe (`D7ZDeflate`, `D7ZInflate`, 2026-12-22), not FPC's `paszlib` (1.1.2), which ended its blocks elsewhere: 71 of 885 test streams differed at the game's level 6. | None for the bytes written: equal to the original's at every level (`build.py --diff`, `ZLib write`). Reading gives the same data, the same short count for cut off data and the same exception for damaged data (`OSWZipFile.GetUncompressed`), except where the original leaves its memory: about 1% of damaged streams end there in an access violation, and rarely (1 of 40,000 test entries) it takes a symbol from old stack contents and fails at the CRC check. The port raises `ECompressionError` in both cases. With bytes left behind the end of the stream and a size in the header that is too large, the original never returns; the port fails at the CRC check. |
 | `OSWFileObj` (`.obj` export) and the other `%g` texts | Numbers are written with `D7FloatStr.D7FormatG`, the Delphi 7 conversion (2026-12-21, checked against the original's machine code by the differential harness `build.py --diff`). | None. The fixed, number and exponent formats (`%.nf`, `%n`, `%e`) of the original's texts go through `D7FloatStr.D7Format` (2026-12-22; the native `Format` against it in `build.py --diff`, ties such as -82.45 with `%.1f` included). The port's own diagnostic texts use FPC's `Format`. |
 | `XDScriptBehaviour` | The project's height routine (`var Height; X, Z`) is assigned to the ray-cast event (`X; var Y; Z`) through a raw `TMethod`, as the machine code does. FPC refuses the direct assignment that Delphi accepted. | None, as long as FPC's `register` convention places the parameters as Delphi does: the pointer in EDX, the two floats on the stack in the same order. To be covered by a test. |
 | `XDMScript` | The original checks a VMT through Delphi's VMT self-pointer. FPC VMTs have none, so the check is done another way. | None expected. |
@@ -110,8 +110,8 @@ exe, like `D7Val`. Then test it on a large set of values against the original's 
 
 ## Planned fixes (after the first complete real build)
 
-1. **Compression.** First check whether `paszlib` produces the same bytes as zlib 1.0.4 at the level and
-   strategy the game uses, on representative data. If it does not, port the zlib 1.0.4 deflate that is linked
-   into the exe, from the disassembly, as a compat unit, and use it for every write path.
+1. **Compression.** Done: `paszlib` did not give the original's bytes, so the deflate and the inflate of the exe
+   are ported (`port/compat/D7ZDeflate.pas`, `D7ZInflate.pas`) and used by `ZLib.pas`, the only path that
+   packs or unpacks archives.
 2. **Float formatting.** Done: `%g` (`D7FormatG`), `%.nf` / `%n` / `%e` (`D7Format`), in every place where
    the original writes floats with `Format`.

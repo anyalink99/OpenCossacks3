@@ -5,8 +5,8 @@
 | Game units in `port/game` | all units of the inventory, `FileLWO` included; no `PORT: TODO` stubs |
 | Full program `OpenCossacks3.lpr` (`OpenCossacks3.exe`, settings in `OpenCossacks3.ini`) | builds and links for `i386-win32` (release, `--debug`, `--checks`, `--heaptrc`); `x86_64-win64` is a compile check |
 | Runs | from a copy of the game data without the Steam DLLs: the main menu, the settings, the editor (units, buildings, ships, minimap; the object tour of 892 objects runs clean), the start of a single player game with computer players |
-| Unit tests `port/tests` | 234, all pass (`build.py --tests`; one test with each fix) |
-| Differential harness | 432 pure routines of the original exe against the port's, 0 differ (`build.py --diff`) |
+| Unit tests `port/tests` | 256, all pass (`build.py --tests`; one test with each fix) |
+| Differential harness | 434 routines of the original exe against the port's, 0 differ (`build.py --diff`) |
 | Performance | slower than the original, most with many objects on the map; `tools/port/BENCH.md` |
 | Compatibility layer `port/compat` | sockets, UDP, OpenAL, Ogg Vorbis, FMOD 3, zlib, Unicode controls, Delphi 7 `Random` |
 | Original forms `port/forms` | 14 `.lfm`, all stream into LCL |
@@ -17,8 +17,8 @@
   textures (mill fields).
 - Not checked in a running game: saves and their loading, replays, sound, video, LAN and online play, a game against
   the AI to its end.
-- Not compared with the original: files written by the port (byte for byte), the simulation tick by tick.
-- Delphi 7 difference still open (`DIFFERENCES.md`): the compression is not zlib 1.0.4 byte for byte (stage 6).
+- Not compared with the original: files written by the port (byte for byte; their compression alone is proven
+  equal, `DIFFERENCES.md`), the simulation tick by tick.
 - Script handles of game objects are raw pointers: a new object of the same class in the memory of a destroyed one
   passes the class check (a table of live objects would close this).
 - Routines of the Steam API are not ported (the game runs without the Steam DLLs); `@ValInt64` is needed only there.

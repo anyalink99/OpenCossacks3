@@ -56,7 +56,7 @@ Status legend: **done**, **in progress**, **next**, **later**.
 - `OpenCossacks3.exe` (i386-win32) builds from `port/` with no stubs and runs from a copy of the game data without the
   Steam DLLs: the main menu, the settings, the editor with units, buildings and ships, and the start of a single
   player game against computer players.
-- 234 unit tests (`build.py --tests`); 432 pure routines of the original exe give the same results bit for bit
+- 256 unit tests (`build.py --tests`); 434 routines of the original exe give the same results bit for bit
   (`build.py --diff`).
 - Error reports for players with stacks and the script call stack (`port/diag`); development tools: quiet test
   runs, a checked build, a heaptrc build, the object tour, a frame counter overlay.
@@ -66,7 +66,7 @@ Status legend: **done**, **in progress**, **next**, **later**.
   against the original's, the simulation tick by tick against the original.
 
 Next, in this order: compatibility checks (stage 6), the rest of the run-time checks (stage 7), performance (the
-bench), then the remaining Delphi 7 differences (`%.nf`/`%e`, zlib 1.0.4; see `DIFFERENCES.md`).
+bench), then the remaining differences in `DIFFERENCES.md`.
 
 ## Stage 0. Scaffolding (done)
 
@@ -163,9 +163,9 @@ in a running game.
   `register` versus `stdcall` callbacks, and the default `Result` of interface methods.
 
 State: on i386-win32 the x87 control word, `Random`, `Exp`/`Power`/`IntPower`, text to numbers (`StrToFloat`,
-`StrToInt`, `Val`), `FloatToStr`, `%g`, case conversion and quoted strings behave as Delphi 7 (tests and the
-differential harness). Open: `%.nf` and `%e` round a half differently in rare cases (about 85 calls), and the
-compression is not yet zlib 1.0.4 byte for byte.
+`StrToInt`, `Val`), `FloatToStr`, `%g`, `%.nf`, `%n`, `%e`, case conversion and quoted strings behave as Delphi 7
+(tests and the differential harness). The compression is the original's zlib 1.0.4, byte for byte (`D7ZDeflate`,
+`D7ZInflate`).
 
 ## Stage 6. Verification without running the game (in progress)
 
@@ -179,7 +179,7 @@ compression is not yet zlib 1.0.4 byte for byte.
   hashes between runs and between targets.
 
 State: done in another form for the pure routines: `build.py --diff` (`port/tests/OC3Diff.lpr`) maps the original
-exe into a test process and calls its routines and the port's on the same inputs (432 routines, 0 differ).
+exe into a test process and calls its routines and the port's on the same inputs (434 routines, 0 differ).
 `port/tests` (fpcunit) holds the unit tests, one with each fix. Next: routines with state (script parser, model
 loaders, path search), file round trips (read a file of the original, write it, compare the bytes), and the
 simulation hashes against the original.
