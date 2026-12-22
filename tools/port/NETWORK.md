@@ -80,25 +80,28 @@ copy reported as missing although they exist, and compares the maps.
   data). `GetLanMode`: 0 none, 1 client, 2 host in the room, 3 host in the game.
 - **Not lockstep: the host decides.** The game time of every copy advances by its own frame time times the game
   speed (`TXRecordManager` 0x732040). The host and the recording of a replay write *packages*: the script calls
-  `RecordCustomBegin('Read...')`, writes the fields and the package is stamped with the game time (a `Single`).
+  `RecordCustomBegin('Read...')`, writes the fields and the package is stamped with the game time (a `Single`). The
+  stamp is for the replay only: nothing is executed at a certain time.
   The units write a package for each event: new, death, move, order, construct, produce, gate, trade, upgrade
-  and more (`data/scripts/units/global.inc/write*.inc`, read by `read*.inc`); the progress writes the economy and
-  the squads of every player (`WriteLanSyncData`), and `WriteSync` / `WriteSyncUnitsParams` carry whole objects
-  (position, direction, state, target, hit points, building progress) or their parameters. A client executes the
-  packages one per tick in the order they came (0x732078); the host executes the packages of the clients (their
-  orders) at once. So a client follows the host's events; between them it moves the objects itself.
+  and more (`data/scripts/units/global.inc/write*.inc`, read by `read*.inc`). The progress writes the economy and
+  the squads of every player (`WriteLanSyncData`), the resources as differences to the last value, and the hit
+  points of buildings, not of units (`WriteSyncUnitsParams`). `WriteSync`, which would carry whole objects, is never
+  started. A client executes all packages it has in one tick, in the order they came (0x732078); the host executes
+  the packages of the clients (their orders) at the start of its next tick. So a client follows the host's events;
+  between them it moves the objects itself. More in `port/DESYNC.md`.
 - **Unique ids.** A package names an object by its unique id, and an id is only the next number of a counter that
   every copy keeps for itself (`GameObjectMakeUniqId`). `ReadNew` compares the host's id with the one the client
   made and only logs a difference (`created invalid uid`). So the maps must be generated alike: one environment
-  object more or less shifts all later ids. The network errors of the scripts are in `log/cos_*.log`
-  (`NET ERROR`; `_net_EnableDefLog` adds a line for every package).
-- **Repair at the start.** When the ids do not match, the client gets `leInvalidSynch`, sends its next id and its
-  number of environment objects (`_misc_WriteSyncClient`), and the host answers with the objects the client lacks
-  and the environment objects to remove (`_misc_WriteSyncServer`, `_misc_ReadSyncClient`). By the scripts it can
-  remove trees that the client has too many, and create units and buildings that the client lacks. It cannot
-  create trees and stones: the host marks every object that is not a unit or a building as not existing, and the
-  client creates an object only when its own next id is the wanted one. So a client without trees stays at its
-  low id, answers `nextuid<>syncuid` for every unit, and both sides repeat this through the whole game.
+  object more or less shifts all later ids. A shot takes an id too, and ids are never used again. The network errors
+  of the scripts are in `log/cos_*.log` (`NET ERROR`; `_net_EnableDefLog` adds a line for every package).
+- **Repair by request.** When the host names an id the client does not know, at the start or later in the game, the
+  client gets `leInvalidSynch`, sends its next id and its number of environment objects (`_misc_WriteSyncClient`),
+  and the host answers with the objects the client lacks and the environment objects to remove
+  (`_misc_WriteSyncServer`, `_misc_ReadSyncClient`). By the scripts it can remove trees that the client has too
+  many, and create units and buildings that the client lacks. It cannot create trees and stones: the host marks
+  every object that is not a unit or a building as not existing, and the client creates an object only when its own
+  next id is the wanted one. So a client without trees stays at its low id, answers `nextuid<>syncuid` for every
+  unit, and both sides repeat this through the whole game.
 - **Game time.** The host sends its game time and speed every 5 seconds (`gc_LAN_GAME_SYNC_GAMETIME`). A client
   takes the time over once, at the first such message, and later only changes its speed, by at most 12.5 %.
 - **Pause.** `WritePause` on the host pauses it at once and sends a package; a client pauses when the package
@@ -158,10 +161,9 @@ A game with different maps writes errors without end: the logs of the original g
 ## Open questions
 
 1. In one early game with three copies the paused clients were 1.9 s ahead of the host. It did not come back in
-   any later game, also not with the map broken on purpose (20 ms at 206 and 385 s). Not explained; that host was
-   writing a log of 10 GB at the time.
+   any later game, also not with the map broken on purpose (20 ms at 206 and 385 s). That host was
+   writing a log of 10 GB at the time. Probable cause: the game drops the time of a frame above 1 s (0x710606), and a
+   client slows down by 12.5 % at most. Not tested.
 2. Fighting, longer games, more players, and a slow or interrupted connection are not measured yet.
-3. Where a client can leave the host's state for good, and whether `WriteSync` brings it back. The goal: the port
-   as the host keeps clients (the port or the original) in step with packages the original already reads. A first
-   candidate: the original only logs different unique ids and plays on; the port could compare the maps after the
-   generation.
+3. Where a client can leave the host's state for good and what a port host can do about it: `port/DESYNC.md`, with
+   a list of tests for this stand.

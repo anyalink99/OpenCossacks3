@@ -22,8 +22,9 @@ notice any change; better performance is the only allowed difference.
 
 - **Data formats:** it reads and writes the same files byte for byte. That covers archives, maps, scenarios,
   config, profiles, saves and replays, and its own files must load in the original.
-- **Network:** it plays LAN and online games against the original. Message layouts, the lockstep turn order and
-  the simulation results must be identical, so games never fall out of sync.
+- **Network:** it plays LAN and online games against the original. Message layouts, the order of the
+  packages and the simulation results must be identical. The game is not lockstep: the host decides, and the copies can
+  drift apart with the original too. How that happens and how a port host can prevent it: `DESYNC.md`.
 - **Replays and saves:** replays recorded by the original play back identically in the port, and the other way
   round. Saves load in both directions.
 
@@ -155,7 +156,7 @@ in a running game.
 
 ## Stage 5. Delphi 7 compiler semantics (in progress)
 
-- **Determinism (lockstep multiplayer, replays):** the simulation runs on the x87 FPU with 80-bit `Extended`
+- **Determinism (multiplayer, replays):** the simulation runs on the x87 FPU with 80-bit `Extended`
   and the control word of the game. `Round`/`Trunc`, the maths and text conversion routines and `Random` must
   give Delphi 7's results: Delphi uses a 32-bit linear congruential generator with `RandSeed`, so the port has
   its own `Random` with the original algorithm. Check every floating-point path that feeds the simulation.
@@ -189,7 +190,7 @@ simulation hashes against the original.
 1. Start-up: window, OpenGL context, menu.
 2. Load a map, skirmish against the AI, save and load.
 3. Sound, video, LAN.
-4. Replay and lockstep compatibility checks against the original executable.
+4. Replay and network compatibility checks against the original executable.
 
 State: 1 is done (window, OpenGL, the main menu, the settings; the full screen switch is fixed but not yet
 checked by hand). Of 2, the editor (units,
