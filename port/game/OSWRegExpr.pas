@@ -680,7 +680,7 @@ function StrPCopy (Dest: PRegExprChar; const Source: RegExprString): PRegExprCha
 function StrLCopy (Dest, Source: PRegExprChar; MaxLen: Cardinal): PRegExprChar;
  var i: Integer;
  begin
-  for i := 0 to MaxLen - 1 do
+  for i := 0 to Integer(MaxLen - 1) do   { PORT: 32-bit Cardinal arithmetic as Delphi 7 (FPC computes it in Int64) }
    Dest [i] := Source [i];
   Result := Dest;
  end; { of function StrLCopy

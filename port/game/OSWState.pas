@@ -235,7 +235,20 @@ var
 implementation
 
 uses
-  OSWOpenGL, OSWGeometry, OSWContext, OSWTexture;
+  SysUtils, OSWOpenGL, OSWGeometry, OSWContext, OSWTexture, OC3Diag;
+
+var
+  StackOverflowLogged, TextureUnitLogged: Boolean;
+
+{ PORT: the native stacks of shaders and FBOs hold 8 and are not checked: a ninth push writes over the fields
+  behind them. The port does not push it (the pop of that one then finds another on top and leaves the stack
+  as it is) and says so once in the session log. }
+procedure LogStackFull(const What: string);
+begin
+  if StackOverflowLogged then Exit;
+  StackOverflowLogged := True;
+  DiagSessionWrite('graphics: the ' + What + ' stack of the GL state cache is full (8): a ninth was not pushed');
+end;
 
 type
   PAff = ^TAffineVector;
@@ -468,6 +481,12 @@ begin
     TOSWShader(FShaders[FShaderLevel]).PushUniform;
     TOSWShader(FShaders[FShaderLevel]).Sub_004EB794(TRenderContextInfo(rci));
   end;
+  if FShaderLevel >= High(FShaders) then
+  begin
+    LogStackFull('shader');
+    TOSWShader(Shader).Sub_004EB760(TRenderContextInfo(rci), Sender);
+    Exit;
+  end;
   Inc(FShaderLevel);
   FShaders[FShaderLevel] := Shader;
   TOSWShader(Shader).Sub_004EB760(TRenderContextInfo(rci), Sender);
@@ -504,6 +523,12 @@ begin
   begin
     if Sub_0088F2B8 <> nil then
       TOSWFBOHandle(Sub_0088F2B8).Sub_004C1580;
+    if FFBOLevel >= High(FFBOs) then
+    begin
+      LogStackFull('FBO');
+      TOSWFBOHandle(FBO).Sub_004C1564;
+      Exit;
+    end;
     Inc(FFBOLevel);
     FFBOs[FFBOLevel] := FBO;
     TOSWFBOHandle(FBO).Sub_004C1564;
@@ -734,6 +759,19 @@ end;
 
 procedure TOSWStateCache.Sub_0088F8A8(TextureUnit, Target, Handle: LongInt);
 begin
+  { PORT: the native cache has 8 texture units and does not check the index (another index reads and writes the
+    fields around it): the port binds without the cache and says so once }
+  if (TextureUnit < Low(FTextureHandle)) or (TextureUnit > High(FTextureHandle)) then
+  begin
+    glBindTexture(Target, Handle);
+    Inc(vBindTextureCount);
+    if not TextureUnitLogged then
+    begin
+      TextureUnitLogged := True;
+      DiagSessionWrite('graphics: texture unit ' + IntToStr(TextureUnit) + ' is outside the 8 of the GL state cache');
+    end;
+    Exit;
+  end;
   if Handle <> FTextureHandle[TextureUnit] then
   begin
     glBindTexture(Target, Handle);

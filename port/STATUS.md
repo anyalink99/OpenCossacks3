@@ -18,8 +18,7 @@
 - Not checked in a running game: saves and their loading, replays, sound, video, LAN and online play, a game against
   the AI to its end.
 - Not compared with the original: files written by the port (byte for byte), the simulation tick by tick.
-- Delphi 7 differences still open (`DIFFERENCES.md`): `%.nf` and `%e` round a half differently in rare cases
-  (about 85 calls); the compression is not zlib 1.0.4 byte for byte.
+- Delphi 7 difference still open (`DIFFERENCES.md`): the compression is not zlib 1.0.4 byte for byte (stage 6).
 - Script handles of game objects are raw pointers: a new object of the same class in the memory of a destroyed one
   passes the class check (a table of live objects would close this).
 - Routines of the Steam API are not ported (the game runs without the Steam DLLs); `@ValInt64` is needed only there.

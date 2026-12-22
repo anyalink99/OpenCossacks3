@@ -73,7 +73,10 @@ function Sub_004C2980(TexFormat: Integer): Boolean;                            {
 
 implementation
 
-uses OSWGeometry, OSWUtils, OSWCrossPlatform;
+uses OSWGeometry, OSWUtils, OSWCrossPlatform, OC3Diag;
+
+var
+  NormalMapEdgeLogged: Boolean = False;
 
 const
   { 0x4C2108 / 0x4C2118 (Extended) }
@@ -614,12 +617,26 @@ begin
       begin
         if WrapX then
           DX := (G(CurRow, (X - 1) and WMask) - G(CurRow, (X + 1) and WMask)) * Scale
+        else if (X = 0) and ((FWidth > 1) or (Y < FHeight - 1)) then
+          DX := (G(CurRow, X) - G(CurRow, X + 1)) * Scale   // (one pixel wide: X + 1 is the next row's first pixel, as the original)
         else if X = 0 then
-          DX := (G(CurRow, X) - G(CurRow, X + 1)) * Scale
+          DX := 0   // PORT: one pixel wide, the last row: the original reads past the image
         else if X < FWidth - 1 then
           DX := (G(CurRow, X - 1) - G(CurRow, X)) * Scale
+        else if Y < FHeight - 1 then
+          DX := (G(CurRow, X - 1) - G(CurRow, X + 1)) * Scale   // the first pixel of the next row, as the original
         else
-          DX := (G(CurRow, X - 1) - G(CurRow, X + 1)) * Scale;   // PORT: reads one pixel past the row, as the original
+        begin
+          { PORT: the last pixel of the last row: the original reads one pixel past the image (the heap behind it);
+            the port takes the pixel itself }
+          DX := (G(CurRow, X - 1) - G(CurRow, X)) * Scale;
+          if not NormalMapEdgeLogged then
+          begin
+            NormalMapEdgeLogged := True;
+            DiagSessionWrite(Format('graphics: a normal map (%d x %d, no wrap) read its last pixel past the image ' +
+              'in the original; the port uses the pixel itself', [FWidth, FHeight]));
+          end;
+        end;
         DY := (G(PrevRow, X) - G(NextRow, X)) * Scale;
         T := DX * DX + DY * DY + 1;
         InvLen := Sub_004A6934(T) * 127;

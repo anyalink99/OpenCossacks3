@@ -277,7 +277,7 @@ type
 implementation
 
 uses
-  Math, OSWOpenGL, OSWXOpenGL, OSWGeometry, OSWState, OSWUtils;
+  Math, OSWOpenGL, OSWXOpenGL, OSWGeometry, OSWState, OSWUtils, D7FloatStr;
 
 type
   PAffine = ^TAffineVector;
@@ -1175,7 +1175,7 @@ end;
 { 0x55E554 (the format string at 0x55E5A0 holds the code page byte $B0) }
 function TOSWStaticImposterBuilderCorona.GetDisplayName: string;
 begin
-  Result := Format('%.1f'#$B0' / %d samples', [FElevation, FSamples]);
+  Result := D7Format('%.1f'#$B0' / %d samples', [FElevation, FSamples]);
 end;
 
 { 0x55E5B4 }
@@ -1578,7 +1578,7 @@ begin
   Result := Format('%d x %d', [T.X, T.Y]);
   Fill := FCoronas.Sub_0055E730 * FSampleSize * FSampleSize;
   if Fill < T.X * T.Y then
-    Result := Result + Format(' (%.1f%%)', [(100 * Fill) / (T.X * T.Y)]);
+    Result := Result + D7Format(' (%.1f%%)', [(100 * Fill) / (T.X * T.Y)]);
 end;
 
 { 0x55F494 }

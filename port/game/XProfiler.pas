@@ -58,6 +58,9 @@ procedure Sub_005F1244(Manager: TProfilerManager);                        { upda
 
 implementation
 
+uses
+  D7FloatStr;
+
 constructor TProfilerManager.Create;
 begin
   FItems := TList.Create;
@@ -206,12 +209,12 @@ begin
       Inc(N);
       G.Cells[0, N] := IntToStr(N - 1);
       G.Cells[1, N] := P.FName;
-      G.Cells[2, N] := Format('%0.5f', [P.FMinTime]);
-      G.Cells[3, N] := Format('%0.5f', [P.FMaxTime]);
-      G.Cells[4, N] := Format('%0.5f', [P.FAvgTime]);
-      G.Cells[5, N] := Format('%0.5f', [P.FTotalTime]);
+      G.Cells[2, N] := D7Format('%0.5f', [P.FMinTime]);
+      G.Cells[3, N] := D7Format('%0.5f', [P.FMaxTime]);
+      G.Cells[4, N] := D7Format('%0.5f', [P.FAvgTime]);
+      G.Cells[5, N] := D7Format('%0.5f', [P.FTotalTime]);
       G.Cells[6, N] := IntToStr(Int64(P.FCount));
-      G.Cells[7, N] := Format('%0.5f%%', [P.FUsage * 100]);
+      G.Cells[7, N] := D7Format('%0.5f%%', [P.FUsage * 100]);
     end;
   end;
   G.RowCount := Max(2, N + 1);

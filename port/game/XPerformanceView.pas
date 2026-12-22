@@ -46,6 +46,9 @@ function Sub_005BBCC0(View: TObject; Index: Integer): Single;
 
 implementation
 
+uses
+  D7FloatStr;
+
 const
   GL_LINES = 1;
 
@@ -205,7 +208,7 @@ begin
   glVertex2f(FLogicWidth - 1, -Sum + Half);
   glEnd;
   FLine.Sub_00877624(rci);
-  S := Format('   %s   [Max = %0.5f,  FPS = %0.5f]', [FCaption, (MaxV - 1.0) / Scale, 1.0 / ((Sum - 1.0) / Scale)]);
+  S := D7Format('   %s   [Max = %0.5f,  FPS = %0.5f]', [FCaption, (MaxV - 1.0) / Scale, 1.0 / ((Sum - 1.0) / Scale)]);
   Sub_0086B018(rci, FTextColor, 0, 0, S, -1, -1, nil);
   rci.GLStates.Sub_0088F148(Byte(20));
   rci.GLStates.Sub_0088F148(Byte(2));

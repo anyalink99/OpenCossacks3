@@ -206,7 +206,7 @@ var
       if Best > Dist then
       begin
         Best := Dist;
-        FHit.Item := Sub_00743E24(Cnt - 1);
+        FHit.Item := Sub_00743E24(Cardinal(Cnt - 1));   { PORT: 32-bit Cardinal arithmetic as Delphi 7 }
         FHit.Mode := AMode;
         FHit.Axes := AAxes;
         FHit.Box := M;

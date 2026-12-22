@@ -10,7 +10,7 @@ unit TestDelphiCompat;
 interface
 
 uses
-  Classes, SysUtils, Math, fpcunit, testregistry, D7Math;
+  Classes, SysUtils, Math, fpcunit, testregistry, D7Math, OSWRegExpr, Windows, D7IniChange, D7FloatStr;
 
 type
   TTestDelphiCompat = class(TTestCase)
@@ -30,6 +30,9 @@ type
     procedure TestEnumSizes;
     procedure TestRecordAlignment;
     procedure TestCardinalSubtraction;
+    procedure TestCardinalLoopBound;
+    procedure TestIniChangeReadsTheLocale;
+    procedure TestFormatFixedAndExponent;
     procedure TestStringListDuplicateOrder;
   end;
 
@@ -208,6 +211,97 @@ begin
   AssertEquals('FPC widens', -1, R);
   R := Cardinal(A - B);
   AssertEquals('Delphi value via cast', 4294967295, R);
+end;
+
+{ the loop bound MaxLen - 1 of OSWRegExpr's StrLCopy (MaxLen: Cardinal) in 32 bits as Delphi 7: no pass for 0,
+  and the input reaches the expression whole (TRegExpr copies it with StrLCopy) }
+procedure TTestDelphiCompat.TestCardinalLoopBound;
+var
+  M: Cardinal;
+  R: TRegExpr;
+begin
+  M := 0;
+  AssertEquals('0 - 1 as the Delphi 7 loop bound', -1, Integer(M - 1));
+  M := $80000001;
+  AssertEquals('a bound past MaxInt is negative in Delphi 7', Integer($80000000), Integer(M - 1));
+  R := TRegExpr.Create;
+  try
+    R.Expression := 'b+c';
+    AssertFalse('empty input', R.Exec(''));
+    AssertTrue('match', R.Exec('aabbbcd'));
+    AssertEquals('match text', 'bbbc', R.Match[0]);
+  finally
+    R.Free;
+  end;
+end;
+
+{ WM_WININICHANGE as the VCL's TApplication: the game's DecimalSeparator (',') gives way to the user's }
+procedure TTestDelphiCompat.TestIniChangeReadsTheLocale;
+var
+  W: HWND;
+  Buf: array[0..7] of AnsiChar;
+  Expected: AnsiChar;
+  Saved: Char;
+begin
+  GetLocaleInfoA(LOCALE_USER_DEFAULT, LOCALE_SDECIMAL, Buf, SizeOf(Buf));
+  Expected := Buf[0];
+  Saved := DefaultFormatSettings.DecimalSeparator;
+  W := CreateWindowExA(0, 'STATIC', 'ini change test', 0, 0, 0, 10, 10, 0, 0, HInstance, nil);
+  AssertTrue('window', W <> 0);
+  try
+    HookIniChange(W);
+    DefaultFormatSettings.DecimalSeparator := '#';
+    SendMessageA(W, WM_WININICHANGE, 0, LPARAM(PAnsiChar('intl')));
+    AssertEquals('the user''s decimal separator', Expected, AnsiChar(DefaultFormatSettings.DecimalSeparator));
+    UpdateFormatSettings := False;
+    DefaultFormatSettings.DecimalSeparator := '#';
+    SendMessageA(W, WM_WININICHANGE, 0, 0);
+    AssertEquals('UpdateFormatSettings off: kept', '#', DefaultFormatSettings.DecimalSeparator);
+  finally
+    UpdateFormatSettings := True;
+    UnhookIniChange;
+    DestroyWindow(W);
+    DefaultFormatSettings.DecimalSeparator := Saved;
+  end;
+end;
+
+{ Format '%f', '%e', '%n' as Delphi 7 (FloatToText 0x40E5F8 / 0x40E5C1 from Format 0x40E297) }
+procedure TTestDelphiCompat.TestFormatFixedAndExponent;
+var
+  DS, TS: Char;
+  D: Double;
+begin
+  DS := DefaultFormatSettings.DecimalSeparator;
+  TS := DefaultFormatSettings.ThousandSeparator;
+  DefaultFormatSettings.DecimalSeparator := '.';
+  DefaultFormatSettings.ThousandSeparator := ',';
+  try
+    AssertEquals('%f: 2 decimals', '3.14', D7Format('%f', [3.14159]));
+    AssertEquals('%.4f', '0.1000', D7Format('%.4f', [0.1]));
+    AssertEquals('%.1f rounds the 18 digits up', '0.1', D7Format('%.1f', [0.05]));
+    D := 2.675;                                    { the Double is 2.67499.., the Extended literal 2.675 }
+    AssertEquals('%.2f of the Double 2.675', '2.67', D7Format('%.2f', [D]));
+    AssertEquals('%.2f of the Extended 2.675', '2.68', D7Format('%.2f', [2.675]));
+    AssertEquals('a negative value that rounds to 0 has no sign', '0.00', D7Format('%.2f', [-0.001]));
+    AssertEquals('negative', '-12.50', D7Format('%.2f', [-12.5]));
+    AssertEquals('%.0f: no separator', '3', D7Format('%.0f', [2.5]));
+    AssertEquals('small: zeros after the separator', '0.00012', D7Format('%.5f', [0.000123]));
+    AssertEquals('more than 18 integer digits: general', '1E20', D7Format('%f', [1E20]));
+    AssertEquals('%e: 15 digits, sign, 3 exponent digits', '1.23450000000000E+003', D7Format('%e', [1234.5]));
+    AssertEquals('%.3e', '1.23E-005', D7Format('%.3e', [0.0000123]));
+    AssertEquals('%e of 0', '0.00000000000000E+000', D7Format('%e', [0.0]));
+    AssertEquals('%n: thousands', '1,234,567.89', D7Format('%n', [1234567.891]));
+    AssertEquals('%g as D7FormatG', D7FormatG(0.1), D7Format('%g', [0.1]));
+    AssertEquals('width, right', '    3.14|', D7Format('%8.2f|', [3.14159]));
+    AssertEquals('width, left', '3.14    |', D7Format('%-8.2f|', [3.14159]));
+    AssertEquals('other specifiers, %%', 'x=7 y=ab 50.0% 1F', D7Format('x=%d y=%s %.1f%% %x', [7, 'ab', 50.0, 31]));
+    AssertEquals('index', 'b a 1.50', D7Format('%1:s %0:s %2:.2f', ['a', 'b', 1.5]));
+    AssertEquals('the native strings', '1.0000; -2.5000; 0.0000',
+      D7Format('%.4f; %.4f; %.4f', [1.0, -2.5, 0.0]));
+  finally
+    DefaultFormatSettings.DecimalSeparator := DS;
+    DefaultFormatSettings.ThousandSeparator := TS;
+  end;
 end;
 
 procedure TTestDelphiCompat.TestStringListDuplicateOrder;

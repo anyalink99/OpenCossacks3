@@ -4934,17 +4934,16 @@ procedure GenFormat(Index: Integer; var I: TInp);
 const
   IntP: array[0..11] of AnsiString = ('%d', '%5d', '%-5d', '%.3d', '%x', '%.8x', '%u', '%X', '%0:d', '%3x', '%.0d',
     '%-8.3d');
-  { not here: '%e' (Delphi 7: 15 digits, FPC 17), '%g' without a precision (15 / 17), '%.4g' (exponent digits:
-    'E005' / 'E5'), more than 18 significant digits with %f / %n (Delphi 7 writes zeros), and values of 1E18 or
-    more with %f / %n (Delphi 7 switches to the general format): the port's Format differs there (see R11_FormatG
-    for %g); the values are kept below 1E6 }
-  ExtP: array[0..13] of AnsiString = ('%f', '%.2f', '%.0f', '%8.3f', '%.6f', '%.3e', '%.1f', '%.9f', '%n', '%.1n',
-    '%10.4e', '%-9.2f', '%.3d', '%5.3f');
+  { the port's side is D7Format (the floats as Delphi 7: '%e' with 15 digits, '%g' with 3 exponent digits, the
+    18 BCD digits rounded, more than 18 integer digits general), the rest FPC's Format }
+  ExtP: array[0..19] of AnsiString = ('%f', '%.2f', '%.0f', '%8.3f', '%.6f', '%.3e', '%.1f', '%.9f', '%n', '%.1n',
+    '%10.4e', '%-9.2f', '%.3d', '%5.3f', '%e', '%g', '%.4g', '%.18f', '%-24.17e', '%.2n');
   StrP: array[0..5] of AnsiString = ('%s', '%10s', '%-4s', '%.2s', '%s|', '[%s]');
   Lit: array[0..5] of AnsiString = (' ', 'x=', '%%', ', ', '', ';');
 var
   K, N: Integer;
   F: AnsiString;
+  TieD: Double;
 begin
   N := 1 + Integer(Rnd mod 4);
   F := '';
@@ -4966,7 +4965,7 @@ begin
       1, 2:
         begin
           FmtA.Kind[K] := 'e';
-          F := F + ExtP[Rnd mod 14];
+          F := F + ExtP[Rnd mod 20];
           if Copy(F, Length(F) - 1, 2) = '3d' then
             FmtA.Kind[K] := 'i';
           FmtA.Exts[K] := RndF(-1E6, 1E6);
@@ -4976,6 +4975,14 @@ begin
             -82.45 (binary -82.4499..) gives '-82.5' with %.1f / %.3e where FPC's Format gives '-82.4' }
           if Rnd mod 4 = 0 then
             FmtA.Exts[K] := Round(RndF(-1E4, 1E4)) / 100 + 0.0001;
+          case Rnd mod 8 of
+            0: begin                                                 { the ties, as a Double }
+                 TieD := Round(RndF(-1E4, 1E4)) / 100;
+                 FmtA.Exts[K] := TieD;
+               end;
+            1: FmtA.Exts[K] := RndF(-1, 1) * Power(10, Integer(Rnd mod 50) - 25);
+            2: FmtA.Exts[K] := Round(RndF(-1E4, 1E4)) * Power(10, Integer(Rnd mod 30));
+          end;
         end;
     else
       FmtA.Kind[K] := 's';
@@ -5039,7 +5046,7 @@ begin
     O.Text := OStr(R);
   end
   else
-    O.Text := Format(I.S, Slice(P, FmtA.N));
+    O.Text := D7Format(I.S, Slice(P, FmtA.N));
 end;
 
 procedure GenFormatG(Index: Integer; var I: TInp);

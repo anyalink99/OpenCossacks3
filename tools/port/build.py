@@ -215,8 +215,8 @@ def main():
     p = subprocess.run(fpc_args(target, unit_out, exe), capture_output=True, text=True, cwd=ROOT,
                        encoding='utf-8', errors='replace')
     log = p.stdout + p.stderr
-    if p.returncode and 'Internal error 200611031' in log:
-        # FPC 3.2.2 stops so in XCover after an interface change of a unit it uses (stale .ppu files): the unit
+    if p.returncode and ('Internal error 200611031' in log or 'Compilation raised exception internally' in log):
+        # FPC 3.2.2 stops so (XCover, XSpacePartition) after an interface change of a unit used (stale .ppu): the unit
         # folder is emptied and the build is run once more (port/KNOWLEDGE.md)
         print('note: FPC internal error 200611031 (stale units): emptying', unit_out.name, 'and building again')
         shutil.rmtree(unit_out, ignore_errors=True)

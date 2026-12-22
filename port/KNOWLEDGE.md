@@ -5,8 +5,8 @@ to find out. Short entries; the details live in the commit, the test or `STATUS.
 
 ## Building
 
-- **FPC "Internal error 200611031" in `XCover.pas`.** FPC 3.2.2 stops so after an interface change of a unit that
-  `XCover` uses (stale `.ppu` files). Cure: empty the unit folder (`.local/port/<out>-win32`, `tests-win32`) and
+- **FPC "Internal error 200611031" in `XCover.pas`** (or "Compilation raised exception internally", seen in
+  `XSpacePartition.pas`). FPC 3.2.2 stops so after an interface change of a unit used there (stale `.ppu` files). Cure: empty the unit folder (`.local/port/<out>-win32`, `tests-win32`) and
   build again. `build.py` does this by itself once and says so ("note: FPC internal error 200611031").
 - Builds: `python tools/port/build.py --program OpenCossacks3.lpr --target win32` (release: the debug information
   goes to `OpenCossacks3.dbg`, kept in `.local/port/symbols` by its CRC-32); `--out dbg --debug` (development
@@ -60,9 +60,11 @@ to find out. Short entries; the details live in the commit, the test or `STATUS.
 - Delphi 7's heap kept the contents of freed blocks; FPC's reuses them. Reads of destroyed objects that were
   harmless in the original crash in the port (`DIFFERENCES.md`); find them with the `--heaptrc` build under gdb
   (`run.py --segv-log`).
-- `Cardinal - Cardinal` is evaluated in 64 bits by FPC (32 bits in Delphi 7).
-- FPC's `%.nf` / `%e` round a half differently from Delphi 7 in rare cases; `%g` uses the Delphi 7 routine
-  (`D7FloatStr`).
+- `Cardinal - Cardinal` is evaluated in 64 bits by FPC (32 bits in Delphi 7): cast where the wrap matters
+  (`Integer(N - 1)` as a loop bound). `TList.Count` is an Integer: no issue there.
+- FPC's `Format` and `FloatToStr` differ from Delphi 7 for floats (the digits, the rounding of ties, the exponent):
+  texts of the original use `D7FloatStr` (`D7FloatToStr`, `D7FormatG`, `D7Format`), checked by `build.py --diff`.
+- The VCL re-reads the locale on `WM_WININICHANGE` (`D7IniChange`); the LCL does not.
 
 ## Script engine
 

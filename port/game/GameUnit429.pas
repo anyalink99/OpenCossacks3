@@ -29,7 +29,7 @@ type
 implementation
 
 uses
-  D7StrFloat;
+  D7StrFloat, D7FloatStr;
 
 { 0x8C1F60 }
 class function TXFrmTools.Sub_008C1F60(Control: TObject; Def: Double): Double;
@@ -116,7 +116,7 @@ end;
 { 0x8C2440 }
 class procedure TXFrmTools.Sub_008C2440(Control: TObject; const Fmt: AnsiString; X: Double);
 begin
-  Sub_008C2178(Control, Format(Fmt, [X]));
+  Sub_008C2178(Control, D7Format(Fmt, [X]));   { PORT: Delphi 7 Format of a Double (D7FloatStr) }
 end;
 
 end.

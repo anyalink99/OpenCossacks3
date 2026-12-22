@@ -97,7 +97,7 @@ implementation
 uses
   D7StrFloat, OC3Random, Graphics, OSWApplicationFileIO, OSWCrossPlatform, OSWGeometry, OSWSerializer, OSWUtils,
   OSWScene, OSWTexture, OSWVectorTypes, OSWFullScreenViewer, OSWWin32Viewer, OSWCadencer, XProject, XViewer, XTypes, XResource,
-  XLocaleTable, XWideTable, XHardwareInfo, XDMScript, XLan, XRecordManager, GameUnit296, DPIAwareness, frmConfig,
+  XLocaleTable, XWideTable, XHardwareInfo, XDMScript, XLan, XRecordManager, GameUnit296, DPIAwareness, frmConfig, D7IniChange,
   frmHelloScreen, debug, XDScriptMisc, GameUnit352, OSWMod, OC3Diag, OC3Hang, OC3FrameMarker, DSProgram, OSWScreen, XDScriptGui;
 
 function PortHangState: string; forward;
@@ -732,6 +732,7 @@ begin
   SetWindowLong(Application.Handle, GWL_EXSTYLE,
     GetWindowLong(Application.Handle, GWL_EXSTYLE) and not WS_EX_APPWINDOW or WS_EX_TOOLWINDOW);
   ShowWindow(Application.Handle, SW_SHOW);
+  D7IniChange.HookIniChange(Application.Handle);   { PORT: WM_WININICHANGE as the VCL's TApplication (D7IniChange) }
   FActivating := False;
   ApplicationEvents.OnActivate := ApplicationEventsActivate;
   ApplicationEvents.OnDeactivate := ApplicationEventsDeactivate;

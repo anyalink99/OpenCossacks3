@@ -25,6 +25,16 @@ function D7FloatToTextGeneral(const Value: Extended; Precision, Digits: Integer)
 { Delphi 7 Format('%g') / Format('%.<Precision>g') (SysUtils.Format 0x40DDF8: ffGeneral, precision 15 when none
   is given, 3 exponent digits): FPC's Format writes 17 digits and the shortest exponent }
 function D7FormatG(const Value: Extended; Precision: Integer = 15): AnsiString;
+{ FloatToText(ffFixed / ffNumber, 18, Digits) (0x40E5F8): Digits decimals (at most 18); a value of more than 18
+  integer digits is written general. Thousands: ffNumber, the ThousandSeparator between groups of three. }
+function D7FloatToTextFixed(const Value: Extended; Digits: Integer; Thousands: Boolean = False): AnsiString;
+{ FloatToText(ffExponent, Precision, Digits) (0x40E5C1): Precision digits (2..18, zeros added), 'E', the sign
+  of the exponent always, at least Digits exponent digits (Digits above 4: none) }
+function D7FloatToTextExponent(const Value: Extended; Precision, Digits: Integer): AnsiString;
+{ Delphi 7 SysUtils.Format (0x40DDF8) for the floating point types ('e', 'f', 'g', 'n'; dispatch 0x40E297):
+  'f'/'n' are FloatToText(18, the given precision or 2), 'e'/'g' FloatToText(the given precision or 15, 3).
+  The other specifiers and 'm' go to FPC's Format one by one; '*' widths: the whole text to FPC's Format. }
+function D7Format(const Fmt: AnsiString; const Args: array of const): AnsiString;
 
 implementation
 
@@ -333,6 +343,8 @@ begin
       Result := Result + '-';
       Ex := -Ex;
     end;
+    if Cardinal(Digits) > 4 then                          { 0x40E5DE: more than 4 exponent digits are none }
+      Digits := 0;
     Str(Ex, S);
     while Length(S) < Digits do
       S := '0' + S;
@@ -340,11 +352,143 @@ begin
   end;
 end;
 
+function D7FloatToTextFixed(const Value: Extended; Digits: Integer; Thousands: Boolean): AnsiString;
+var
+  Rec: TD7FloatRec;
+  DS, TS: AnsiChar;
+  P, N, Group: Integer;
+begin
+  if Digits >= 18 then
+    Digits := 18;
+  D7FloatToDecimal(Rec, Value, 18, Digits);
+  if (Rec.Exponent = $7FFF) or (Rec.Exponent = SmallInt($8000)) or (Rec.Exponent > 18) then
+    Exit(D7FloatToTextGeneral(Value, 18, Digits));       { INF / NAN, and more than 18 integer digits }
+  DS := DefaultFormatSettings.DecimalSeparator;
+  TS := DefaultFormatSettings.ThousandSeparator;
+  if Rec.Negative then Result := '-' else Result := '';
+  P := 0;
+  N := Rec.Exponent;
+  if N <= 0 then
+    Result := Result + '0'
+  else
+  begin
+    if Thousands then
+      Group := (N - 1) mod 3 + 1
+    else
+      Group := 0;
+    repeat
+      if Rec.Digits[P] <> #0 then
+      begin
+        Result := Result + Rec.Digits[P];
+        Inc(P);
+      end
+      else
+        Result := Result + '0';
+      Dec(N);
+      if N = 0 then Break;
+      Dec(Group);
+      if (Group = 0) and (TS <> #0) then
+      begin
+        Result := Result + TS;
+        Group := 3;
+      end;
+    until False;
+    N := 0;
+  end;
+  if Digits = 0 then Exit;
+  if DS <> #0 then
+    Result := Result + DS;
+  while (N < 0) and (Digits > 0) do                      { the zeros after the separator }
+  begin
+    Result := Result + '0';
+    Dec(Digits);
+    Inc(N);
+  end;
+  while Digits > 0 do
+  begin
+    if Rec.Digits[P] <> #0 then
+    begin
+      Result := Result + Rec.Digits[P];
+      Inc(P);
+    end
+    else
+      Result := Result + '0';
+    Dec(Digits);
+  end;
+end;
+
+function D7FloatToTextExponent(const Value: Extended; Precision, Digits: Integer): AnsiString;
+var
+  Rec: TD7FloatRec;
+  P, I, Ex: Integer;
+  S: AnsiString;
+
+  function Next: AnsiChar;
+  begin
+    if Rec.Digits[P] <> #0 then
+    begin
+      Result := Rec.Digits[P];
+      Inc(P);
+    end
+    else
+      Result := '0';
+  end;
+
+begin
+  if Precision < 2 then
+    Precision := 2
+  else if Precision > 18 then
+    Precision := 18;
+  D7FloatToDecimal(Rec, Value, Precision, 9999);
+  if (Rec.Exponent = $7FFF) or (Rec.Exponent = SmallInt($8000)) then
+  begin
+    if Rec.Negative then Result := '-' else Result := '';
+    if Rec.Exponent = $7FFF then Result := Result + 'INF' else Result := Result + 'NAN';
+    Exit;
+  end;
+  if Rec.Negative then Result := '-' else Result := '';
+  P := 0;
+  Result := Result + Next + DefaultFormatSettings.DecimalSeparator;
+  for I := 1 to Precision - 1 do
+    Result := Result + Next;
+  Result := Result + 'E';
+  if Rec.Digits[0] = #0 then
+    Ex := 0
+  else
+    Ex := Rec.Exponent - 1;
+  if Ex < 0 then
+  begin
+    Result := Result + '-';
+    Ex := -Ex;
+  end
+  else
+    Result := Result + '+';
+  if Cardinal(Digits) > 4 then
+    Digits := 0;
+  Str(Ex, S);
+  while Length(S) < Digits do
+    S := '0' + S;
+  Result := Result + S;
+end;
+
 {$ELSE}
 
 function D7FloatToStr(const Value: Extended): AnsiString;
 begin
   Result := FloatToStr(Value);
+end;
+
+function D7FloatToTextFixed(const Value: Extended; Digits: Integer; Thousands: Boolean): AnsiString;
+begin
+  if Thousands then
+    Result := FloatToStrF(Value, ffNumber, 18, Digits)
+  else
+    Result := FloatToStrF(Value, ffFixed, 18, Digits);
+end;
+
+function D7FloatToTextExponent(const Value: Extended; Precision, Digits: Integer): AnsiString;
+begin
+  Result := FloatToStrF(Value, ffExponent, Precision, Digits);
 end;
 
 function D7FloatToTextGeneral(const Value: Extended; Precision, Digits: Integer): AnsiString;
@@ -360,6 +504,122 @@ begin
   if Cardinal(Precision) > 18 then
     Precision := 15;
   Result := D7FloatToTextGeneral(Value, Precision, 3);
+end;
+
+function D7Format(const Fmt: AnsiString; const Args: array of const): AnsiString;
+var
+  I, J, K, ArgIndex, Index, Width, Prec: Integer;
+  One: array[0..0] of TVarRec;
+  Left: Boolean;
+  C: AnsiChar;
+  Spec, S: AnsiString;
+  V: Extended;
+begin
+  if Pos('*', Fmt) > 0 then
+    Exit(SysUtils.Format(Fmt, Args));
+  Result := '';
+  ArgIndex := 0;
+  I := 1;
+  while I <= Length(Fmt) do
+  begin
+    if Fmt[I] <> '%' then
+    begin
+      Result := Result + Fmt[I];
+      Inc(I);
+      Continue;
+    end;
+    if (I < Length(Fmt)) and (Fmt[I + 1] = '%') then
+    begin
+      Result := Result + '%';
+      Inc(I, 2);
+      Continue;
+    end;
+    { % [index :] [-] [width] [. prec] type }
+    J := I + 1;
+    Index := -1;
+    Left := False;
+    Width := -1;
+    Prec := -1;
+    S := '';
+    while (J <= Length(Fmt)) and (Fmt[J] in ['0'..'9']) do
+    begin
+      S := S + Fmt[J];
+      Inc(J);
+    end;
+    if (J <= Length(Fmt)) and (Fmt[J] = ':') then
+    begin
+      Index := StrToIntDef(string(S), 0);
+      S := '';
+      Inc(J);
+    end;
+    K := J;                                              { the specifier without its index }
+    if (S = '') and (J <= Length(Fmt)) and (Fmt[J] = '-') then
+    begin
+      Left := True;
+      Inc(J);
+    end;
+    if S = '' then
+      while (J <= Length(Fmt)) and (Fmt[J] in ['0'..'9']) do
+      begin
+        S := S + Fmt[J];
+        Inc(J);
+      end;
+    if S <> '' then
+      Width := StrToIntDef(string(S), 0);
+    if (J <= Length(Fmt)) and (Fmt[J] = '.') then
+    begin
+      Inc(J);
+      S := '';
+      while (J <= Length(Fmt)) and (Fmt[J] in ['0'..'9']) do
+      begin
+        S := S + Fmt[J];
+        Inc(J);
+      end;
+      Prec := StrToIntDef(string(S), 0);
+    end;
+    if J > Length(Fmt) then
+      Exit(SysUtils.Format(Fmt, Args));                  { FPC raises as Delphi does }
+    C := UpCase(Fmt[J]);
+    if Index < 0 then K := I + 1;
+    Spec := '%' + Copy(Fmt, K, J - K + 1);
+    if Index >= 0 then
+      ArgIndex := Index;
+    if ArgIndex > High(Args) then
+      Exit(SysUtils.Format(Fmt, Args));
+    if (C in ['E', 'F', 'G', 'N']) and (Args[ArgIndex].VType in [vtExtended, vtCurrency]) then
+    begin
+      if Args[ArgIndex].VType = vtExtended then
+        V := Args[ArgIndex].VExtended^
+      else
+        V := Args[ArgIndex].VCurrency^;
+      case C of
+        'E', 'G':
+          begin
+            if Cardinal(Prec) > 18 then Prec := 15;
+            if C = 'E' then
+              S := D7FloatToTextExponent(V, Prec, 3)
+            else
+              S := D7FloatToTextGeneral(V, Prec, 3);
+          end;
+      else
+        if Cardinal(Prec) > 18 then Prec := 2;
+        S := D7FloatToTextFixed(V, Prec, C = 'N');
+      end;
+      if Length(S) < Width then
+        if Left then
+          S := S + StringOfChar(' ', Width - Length(S))
+        else
+          S := StringOfChar(' ', Width - Length(S)) + S;
+    end
+    else
+    begin
+      One[0] := Args[ArgIndex];
+      S := SysUtils.Format(Spec, One);
+    end;
+    Result := Result + S;
+    Inc(ArgIndex);
+    I := J + 1;
+  end;
 end;
 
 end.

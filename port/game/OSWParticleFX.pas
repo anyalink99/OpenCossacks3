@@ -501,7 +501,7 @@ procedure Sub_00888BDC(const Dispersion: TOSWSourcePFXDispersionMode; var V: TAf
 
 implementation
 
-uses OC3Random, OSWOpenGL, OSWState, OSWGeometry, OSWCrossPlatform, XParticleFX;
+uses OC3Random, OSWOpenGL, OSWState, OSWGeometry, OSWCrossPlatform, XParticleFX, D7FloatStr;
 
 const
   { the OSWGeometry vector constants the game reads through pointers }
@@ -2120,7 +2120,7 @@ end;
 { 0x88BFBC }
 function TPFXLifeColor.GetDisplayName: String;
 begin
-  Result := Format('LifeTime %f - Inner [%.2f, %.2f, %.2f, %.2f] - Outer [%.2f, %.2f, %.2f, %.2f]',
+  Result := D7Format('LifeTime %f - Inner [%.2f, %.2f, %.2f, %.2f] - Outer [%.2f, %.2f, %.2f, %.2f]',
     [LifeTime,
      ColorInner.Red, ColorInner.Green, ColorInner.Blue, ColorInner.Alpha,
      ColorOuter.Red, ColorOuter.Green, ColorOuter.Blue, ColorOuter.Alpha]);

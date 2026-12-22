@@ -71,6 +71,8 @@ procedure Sub_0088D9EC(col: Word; var r, g, b: Byte);                    { Decod
 procedure Sub_0088DA14(encData, decData: Pointer; w, h: Integer);        { DecodeDXT1toBitmap32 }
 procedure Sub_0088DCC8(encData, decData: Pointer; w, h: Integer);        { DecodeDXT3toBitmap32 }
 procedure Sub_0088DF98(encData, decData: Pointer; w, h: Integer);        { DecodeDXT5toBitmap32 }
+{ PORT: the bytes the compressed upload (0x88E474) reads: at least one block for every mip level }
+function DDSUploadBytes(W, H, MipLevels, BlockSize: Integer): Integer;
 
 var
   vDDSDetailLevel: Byte = 0;                     { 0x8FB058 }
@@ -80,7 +82,10 @@ var
 
 implementation
 
-uses OSWOpenGL, OSWMisc, OSWGraphics, OSWApplicationFileIO, ValueReader, OSWTexture;
+uses OSWOpenGL, OSWMisc, OSWGraphics, OSWApplicationFileIO, ValueReader, OSWTexture, OC3Diag;
+
+var
+  ShortDataLogged: Boolean = False;
 
 const
   { the copies of the texture format tables of OSWTexture (0x8FB068 / 0x8FB0A0, indexed from 1) }
@@ -152,6 +157,23 @@ begin
   else if Size = 0 then
     Sub_0088D908;
   Result := vDDSSharedData;
+end;
+
+function DDSUploadBytes(W, H, MipLevels, BlockSize: Integer): Integer;
+var
+  Lvl: Integer;
+begin
+  if MipLevels = 0 then
+    Exit(((W + 3) div 4) * ((H + 3) div 4) * BlockSize);
+  Result := 0;
+  for Lvl := 0 to MipLevels - 1 do
+  begin
+    if W = 0 then W := 1;
+    if H = 0 then H := 1;
+    Inc(Result, ((W + 3) div 4) * ((H + 3) div 4) * BlockSize);
+    W := W div 2;
+    H := H div 2;
+  end;
 end;
 
 { 0x88D984 }
@@ -537,8 +559,9 @@ end;
 { 0x88E7E0 }
 procedure TDDSImage32.Sub_0088E7E0(Stream: TStream; IgnoreDetailLevel: Boolean);
 var
-  factor, blockSize, skip, size, w, h: Integer;
+  factor, blockSize, skip, size, w, h, need: Integer;
   magic: AnsiString;
+  buf: PByte;
 begin
   if Stream = nil then Exit;
   Sub_0088E770;
@@ -603,7 +626,25 @@ begin
     Stream.Seek(Int64(skip), soCurrent);
     Dec(size, skip);
   end;
-  Stream.Read(Sub_0088EC6C(size)^, size);
+  { PORT: the native buffer holds the bytes of the file (linear size x factor); the upload of the mip levels reads
+    at least one block for each, which is more for a texture with many levels of 1 x 1 blocks
+    (pfx/textures/firepalette.dds: 1032 against 1024): the original reads past its buffer there. The buffer
+    holds what the upload reads, the bytes past the file's are zeros. }
+  need := DDSUploadBytes(FWidth, FHeight, FMipLevels, blockSize);
+  if need > size then
+  begin
+    buf := Sub_0088EC6C(need);
+    FillChar(buf[size], need - size, 0);
+    if not ShortDataLogged then
+    begin
+      ShortDataLogged := True;
+      DiagSessionWrite(SysUtils.Format('graphics: a DDS image holds %d bytes, its mip levels are uploaded from %d ' +
+        '(%d x %d, %d levels): the rest are zeros', [size, need, FWidth, FHeight, FMipLevels]));
+    end;
+  end
+  else
+    buf := Sub_0088EC6C(size);
+  Stream.Read(buf^, size);
   if FHeader.ddpfFourCC = $31545844 then
     FComponents := 3
   else

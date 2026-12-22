@@ -193,7 +193,7 @@ procedure DeRegisterManager(AManager: TObject);
 
 implementation
 
-uses OSWGeometry, OSWSpline;
+uses OSWGeometry, OSWSpline, D7FloatStr;
 
 type
   TComponentAccess = class(TComponent);
@@ -638,7 +638,7 @@ end;
 { 0x890DE0 }
 function TOSWNode.GetDisplayName: string;
 begin
-  Result := Format('%.4f; %.4f; %.4f', [FCoords[0], FCoords[1], FCoords[2]]);
+  Result := D7Format('%.4f; %.4f; %.4f', [FCoords[0], FCoords[1], FCoords[2]]);
 end;
 
 function TOSWNode.GetCoordinate(Index: Integer): Single;
