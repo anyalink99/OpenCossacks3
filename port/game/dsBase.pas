@@ -309,7 +309,7 @@ function Sub_0051F6F4(const S: string): Boolean;      { 'pointerof' }
 
 implementation
 
-uses DSTypeString;
+uses DSTypeString, D7FloatStr;
 
 const
   cTypeFlags: TDSFlags = [8];                    { 0x5212D0 }
@@ -1151,6 +1151,18 @@ begin
   Result := PInteger(@FFloatValue)^;
 end;
 
+{ Variants.@VarToLStr (0x41D16C) for the text of a constant: Single and Double go through Delphi 7's FloatToStr
+  (0x41D263 / 0x41D284 call 0x40EA70), FPC's conversion writes other digits ('0.0000199999994947575' for
+  '1.99999994947575E-5') }
+function VarText(const V: Variant): string;
+begin
+  case VarType(V) of
+    varSingle, varDouble: Result := D7FloatToStr(Extended(V));
+  else
+    Result := V;
+  end;
+end;
+
 { 0x520864; the constructor 0x5205FC runs the same body inline }
 procedure TDSConstant.Sub_00520864(const Value: Variant);
 var
@@ -1159,7 +1171,7 @@ begin
   FIntValue := 0;
   FFloatValue := 0;
   FBoolValue := False;
-  FText := Value;
+  FText := VarText(Value);
   FValue := Value;
   case FDataType.FKind of
     2:

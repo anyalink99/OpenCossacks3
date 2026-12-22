@@ -27,6 +27,7 @@ type
     procedure TestConstantReference;
     procedure TestDuplicateIsRejected;
     procedure TestBadSyntaxIsRejected;
+    procedure TestTextOfFloatConstant;
   end;
 
 implementation
@@ -123,6 +124,22 @@ begin
   AssertNull(Add('=1;'));
   AssertNull(Add('x 1;'));
   AssertNull(Add('y=;'));
+end;
+
+{ the text of a float constant is Delphi 7's FloatToStr of its value (0x5205FC -> @VarToLStr 0x41D16C -> 0x40EA70);
+  gc_economy_exp of the game's scripts was '0.0000199999994947575' in the port }
+procedure TTestScriptConstants.TestTextOfFloatConstant;
+var
+  C: TDSConstant;
+  Sep: Char;
+begin
+  Sep := DefaultFormatSettings.DecimalSeparator;
+  C := Add('gc_economy_exp=0.00002;');
+  AssertNotNull(C);
+  AssertEquals('1' + Sep + '99999994947575E-5', C.FText);
+  C := Add('gc_half=0.5;');
+  AssertNotNull(C);
+  AssertEquals('0' + Sep + '5', C.FText);
 end;
 
 initialization

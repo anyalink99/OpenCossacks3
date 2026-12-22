@@ -25,6 +25,7 @@ type
   published
     procedure TestDefScalePropsIsRegistered;
     procedure TestDefScalePropsOfNoObject;
+    procedure TestObjectProgressTakesItsArgument;
     procedure TestSettingsMenuOptionsAreKnown;
     procedure TestScriptManagerOverridesAddFunction;
     procedure TestProjectAccessorsCallTheScriptManager;
@@ -46,14 +47,18 @@ end;
 procedure TTestScriptFunctions.TestDefScalePropsIsRegistered;
 var
   U: TRecordingUnit;
+  I: Integer;
 begin
   U := TRecordingUnit.Create('test', [], nil);
   U.Declarations := TStringList.Create;
   try
     RegisterObjectCore(U);
     { the declaration as the game's binary has it }
-    AssertTrue(U.Declarations.IndexOf('procedure GetGameObjectDefScalePropsByHandle(const gohnd: Integer; ' +
-      'var x, y, z: Float; var rand: Boolean; var minfact, maxfact, deffact: Float)') >= 0);
+    I := U.Declarations.IndexOf('procedure GetGameObjectDefScalePropsByHandle(const gohnd: Integer; ' +
+      'var x, y, z: Float; var rand: Boolean; var minfact, maxfact, deffact: Float)');
+    AssertTrue(I >= 0);
+    { and in its place there: the last one of this group }
+    AssertEquals('function GetLibMaterialTextureFormat(const mathnd: Integer): Integer', U.Declarations[I - 1]);
   finally
     U.Declarations.Free;
     U.Free;
@@ -75,6 +80,55 @@ end;
 
 { the options of the engine the settings menu of the game shows (data\gui\menu.inc\showsettings.inc, the
   constants cProjOptions<X> = '<name>') are options the port reads and sets }
+{ calls Proc as the script code does (X64_Command 0x52A4E8: the argument pushed, no register set) and gives the
+  number of bytes the routine left on the stack: a stdcall routine takes its arguments off (ret n) }
+{$IFDEF CPUI386}
+function LeftOnStack(Proc: Pointer; Arg: Integer): Integer; assembler; nostackframe;
+asm
+        push    ebx
+        push    esi
+        push    edi
+        mov     ebx, esp
+        mov     ecx, eax
+        xor     eax, eax
+        push    edx
+        call    ecx
+        mov     eax, ebx
+        sub     eax, esp
+        mov     esp, ebx
+        pop     edi
+        pop     esi
+        pop     ebx
+end;
+{$ENDIF}
+
+{ GameObjectDoProgressByHandle (0x657080, ret 4) was a register call in the port: it took what EAX held for the
+  handle and left the argument on the stack }
+procedure TTestScriptFunctions.TestObjectProgressTakesItsArgument;
+{$IFDEF CPUI386}
+var
+  U: TRecordingUnit;
+  I: Integer;
+begin
+  U := TRecordingUnit.Create('test', [], nil);
+  U.Declarations := TStringList.Create;
+  U.Procs := TList.Create;
+  try
+    RegisterObjectCore(U);
+    I := U.Declarations.IndexOf('procedure GameObjectDoProgressByHandle(const gohnd: Integer)');
+    AssertTrue(I >= 0);
+    AssertEquals(0, LeftOnStack(U.Procs[I], 0));
+  finally
+    U.Procs.Free;
+    U.Declarations.Free;
+    U.Free;
+  end;
+end;
+{$ELSE}
+begin
+end;
+{$ENDIF}
+
 procedure TTestScriptFunctions.TestSettingsMenuOptionsAreKnown;
 const
   EngineOptions: array[0..10] of String = ('AntiAliasing', 'FXAAEnable', 'SSAOEnable', 'HDRType', 'VSyncMode',

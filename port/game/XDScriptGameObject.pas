@@ -11746,7 +11746,7 @@ if Obj<>nil then Obj.Field0418:=Sub_00705944.F4C.Cadencer.CurrentTime;
 end;
 
 { $00657080 }
-procedure ScriptObjectProgress(Obj: TObject);
+procedure ScriptObjectProgress(Obj: TObject); stdcall;
 var
   GameObject: TXGameObject;
   pt: TProgressTimes;
@@ -12359,7 +12359,6 @@ begin
   Script.Sub_0051A78C('procedure GetGameObjectAbsolutePositionByHandle(const gohnd: Integer; var x: Float; var y: Float; var z: Float)', @GetGameObjectAbsolutePositionByHandle);
   Script.Sub_0051A78C('procedure SetGameObjectAbsolutePositionByHandle(const gohnd: Integer; const x, y, z: Float)', @SetGameObjectAbsolutePositionByHandle);
   Script.Sub_0051A78C('procedure GetGameObjectAbsoluteScaleByHandle(const gohnd: Integer; var x: Float; var y: Float; var z: Float)', @GetGameObjectAbsoluteScaleByHandle);
-  Script.Sub_0051A78C('procedure GetGameObjectDefScalePropsByHandle(const gohnd: Integer; var x, y, z: Float; var rand: Boolean; var minfact, maxfact, deffact: Float)', @GetGameObjectDefScalePropsByHandle);
   Script.Sub_0051A78C('procedure GameObjectTryRootUseNoChildrenRecTransformationByHandle(const gohnd: Integer)', @GameObjectTryRootUseNoChildrenRecTransformationByHandle);
   Script.Sub_0051A78C(' function GameObjectSetupIdentityRecTransformationByHandle(const gohnd: Integer): Integer', @GameObjectSetupIdentityRecTransformationByHandle);
   Script.Sub_0051A78C(' function GameObjectRootSetupIdentityRecTransformationByHandle(const gohnd: Integer): Integer', @GameObjectRootSetupIdentityRecTransformationByHandle);
@@ -12405,6 +12404,7 @@ begin
   Script.Sub_0051A78C(' function GetGameObjectLibMaterialByHandle(const gohnd: Integer): Integer', @GetGameObjectLibMaterialByHandle);
   Script.Sub_0051A78C(' function GetLibMaterialShaderTexExCount(const mathnd: Integer): Integer', @Sub_006577D4);
   Script.Sub_0051A78C(' function GetLibMaterialTextureFormat(const mathnd: Integer): Integer', @GetLibMaterialTextureFormat);
+  Script.Sub_0051A78C('procedure GetGameObjectDefScalePropsByHandle(const gohnd: Integer; var x, y, z: Float; var rand: Boolean; var minfact, maxfact, deffact: Float)', @GetGameObjectDefScalePropsByHandle);
 end;
 
 { $00633498 }
