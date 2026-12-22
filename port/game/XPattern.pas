@@ -218,9 +218,10 @@ implementation
 uses
   OSWGeometry, OSWApplicationFileIO, OSWMisc, OSWTexture, XMath, XTerrain, XTerrainData, XTerrainDataLite,
   XTerrainBorders, XPatternMask, XMap, XSeason, XTile, XTileSeason, XProject, XDecal, XWaterField, XGameObject,
-  XGroup, debug, GameUnit158;
+  XGroup, debug, GameUnit158, D7StrUtils;
 
 const
+  cPatternInMemory = 64 * 1024 * 1024;                      { PORT: a larger pattern file is read in pieces }
   { data of other units read by the image (vector-geometry constants), used by value }
   YVector: TAffineVector = (0, 1, 0);                       { 0x8F4A74 }
   NullHmgVector: TVector = (0, 0, 0, 0);                    { 0x8F4B04 }
@@ -1305,6 +1306,53 @@ var
   I, J, Sz: Integer;
   R: TXPatternTileCellOld;
   B: Boolean;
+  { PORT: the original reads the file in pieces of 1 to 24 bytes, one call of the system each: 5 seconds of the start of
+    a game. Here the file comes into Data in one piece and the pieces are taken from there, in the same order; at the
+    end of a cut file a piece gets the bytes that are left, as from the file. When the one read does not bring all of
+    the file (a damaged archive), the pieces are read as before. }
+  Data: array of Byte;
+  Pos, Size: Int64;
+  Whole: Boolean;
+
+  procedure ReadWhole;
+  begin
+    Pos := St.Position;
+    Size := St.Size;
+    Whole := (Pos = 0) and (Size > 0) and (Size <= cPatternInMemory);
+    if not Whole then
+      Exit;
+    SetLength(Data, Size);
+    if St.Read(Data[0], Size) <> Size then
+    begin
+      Whole := False;
+      St.Position := 0;
+    end;
+  end;
+
+  procedure Get(var Buffer; Count: Integer);
+  begin
+    if not Whole then
+    begin
+      St.Read(Buffer, Count);
+      Exit;
+    end;
+    if Count > Size - Pos then
+      Count := Size - Pos;
+    if Count > 0 then
+    begin
+      Move(Data[Pos], Buffer, Count);
+      Inc(Pos, Count);
+    end;
+  end;
+
+  function Place: Int64;
+  begin
+    if Whole then
+      Result := Pos
+    else
+      Result := St.Position;
+  end;
+
 begin
   if not FLoaded then
   begin
@@ -1312,8 +1360,12 @@ begin
     if Sub_004C3618(S) then
     begin
       St := Sub_004C32FC(S, $20, False);
-      St.Read(FWidth, 4);
-      St.Read(FHeight, 4);
+      { PORT: the original leaves R as it lies on the stack: tiles of a file cut before the first of them would differ
+        from one player to the next }
+      FillChar(R, SizeOf(R), 0);
+      ReadWhole;
+      Get(FWidth, 4);
+      Get(FHeight, 4);
       Dec(FWidth);
       Dec(FHeight);
       FMask := nil;
@@ -1328,18 +1380,18 @@ begin
       SetLength(FCliffs, FHeight, FWidth);
       for I := 0 to FHeight - 1 do
         for J := 0 to FWidth - 1 do
-          St.Read(FMask[I][J], 1);
+          Get(FMask[I][J], 1);
       for I := 0 to FHeight do
         for J := 0 to FWidth do
-          St.Read(FHeights[I][J], 4);
+          Get(FHeights[I][J], 4);
       Sz := St.Size;
-      B := St.Position + FWidth * 24 * FHeight + FWidth * 16 * FHeight + FWidth * 13 * FHeight > St.Size;
+      B := Place + FWidth * 24 * FHeight + FWidth * 16 * FHeight + FWidth * 13 * FHeight > St.Size;
       if B then
       begin
         for I := 0 to FHeight - 1 do
           for J := 0 to FWidth - 1 do
           begin
-            St.Read(R, 5);
+            Get(R, 5);
             Move(R, FTiles[I][J], 4);
             FTiles[I][J].Variant := R.Variant;
             FTiles[I][J].Color := DefaultTileColor;
@@ -1348,15 +1400,15 @@ begin
       else
         for I := 0 to FHeight - 1 do
           for J := 0 to FWidth - 1 do
-            St.Read(FTiles[I][J], 24);
+            Get(FTiles[I][J], 24);
       for I := 0 to FHeight - 1 do
         for J := 0 to FWidth - 1 do
-          St.Read(FCellHeights[I][J], 16);
-      if Sz > St.Position then
+          Get(FCellHeights[I][J], 16);
+      if Sz > Place then
       begin
         for I := 0 to FHeight - 1 do
           for J := 0 to FWidth - 1 do
-            St.Read(FCliffs[I][J], 13);
+            Get(FCliffs[I][J], 13);
         FHasCliffs := True;
       end;
       Inc(FWidth);
@@ -1463,7 +1515,7 @@ var
 begin
   Result := nil;
   for I := 0 to FPatterns.FCount - 1 do
-    if SameText(Name, Sub_0075D108(I).FName) then
+    if D7SameText(Name, Sub_0075D108(I).FName) then
     begin
       Result := Sub_0075D108(I);
       Break;
@@ -1534,7 +1586,7 @@ begin
   for I := 0 to N - 1 do
   begin
     S := Parser.Sub_008990A4(I);
-    if SameText(Name, S.Sub_00896BAC('Name', '')) then
+    if D7SameText(Name, S.Sub_00896BAC('Name', '')) then
     begin
       Result := S;
       Break;
@@ -1559,7 +1611,7 @@ begin
     if I < Doc.Sub_0089909C then
     begin
       Node := Doc.Sub_008990A4(I);
-      if not SameText(Node.Sub_00896BAC('Name', ''), P.FName) then
+      if not D7SameText(Node.Sub_00896BAC('Name', ''), P.FName) then
         Node := Sub_0075D298(Doc, P.FName);
     end
     else
@@ -1596,7 +1648,7 @@ begin
     if I < Doc.Sub_0089909C then
     begin
       Node := Doc.Sub_008990A4(I);
-      if not SameText(Node.Sub_00896BAC('Name', ''), P.FName) then
+      if not D7SameText(Node.Sub_00896BAC('Name', ''), P.FName) then
         Node := Sub_0075D298(Doc, P.FName);
     end
     else
@@ -1633,7 +1685,7 @@ begin
     if I < Doc.Sub_0089909C then
     begin
       Node := Doc.Sub_008990A4(I);
-      if not SameText(Node.Sub_00896BAC('Name', ''), P.FName) then
+      if not D7SameText(Node.Sub_00896BAC('Name', ''), P.FName) then
         Node := Sub_0075D298(Doc, P.FName);
     end
     else
@@ -1678,7 +1730,7 @@ var
     if I < L.Sub_0089909C then
     begin
       Result := L.Sub_008990A4(I);
-      if not SameText(E.FName, Result.Sub_00896BAC('Name', '')) then
+      if not D7SameText(E.FName, Result.Sub_00896BAC('Name', '')) then
         Result := Sub_0075D298(L, E.FName);
     end
     else

@@ -205,11 +205,16 @@ begin
   inherited Destroy;
 end;
 
-{ 0x52914C }
+{ 0x52914C
+  PORT: the original grows the list by $200 entries at a time. The longest script makes a list of 800,000 entries:
+  FPC's heap copied it whole at each step and gave the old block back to Windows (seconds at the start and at the
+  start of a game; the original's memory manager leaves room behind a grown block). A quarter more each time keeps the
+  number of steps small. Only the room behind the entries differs: nothing reads it, and nothing keeps the address of
+  an entry while the list grows. }
 procedure TX64_Commands.Sub_0052914C(ACount: Integer);
 begin
   if ACount >= Length(F4) then
-    SetLength(F4, ACount + $200);
+    SetLength(F4, ACount + $200 + ACount div 4);
 end;
 
 { 0x529180 }

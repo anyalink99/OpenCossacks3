@@ -309,7 +309,7 @@ function Sub_0051F6F4(const S: string): Boolean;      { 'pointerof' }
 
 implementation
 
-uses DSTypeString, D7FloatStr;
+uses DSTypeString, D7FloatStr, D7StrUtils;
 
 const
   cTypeFlags: TDSFlags = [8];                    { 0x5212D0 }
@@ -532,16 +532,16 @@ end;
 
 function Sub_0051F588(const AName: string): TDSTypeBase;
 begin
-  Result := G00902FB8; if SameText(Result.FName, AName) then Exit;
-  Result := G00902FBC; if SameText(Result.FName, AName) then Exit;
-  Result := G00902FB0; if SameText(Result.FName, AName) then Exit;
-  Result := G00902FB4; if SameText(Result.FName, AName) then Exit;
-  Result := G00902FC4; if SameText(Result.FName, AName) then Exit;
-  Result := G00902FA4; if SameText(Result.FName, AName) then Exit;
-  Result := G00902FA0; if SameText(Result.FName, AName) then Exit;
-  Result := G00902FAC; if SameText(Result.FName, AName) then Exit;
-  Result := G00902FA8; if SameText(Result.FName, AName) then Exit;
-  Result := G00902FC0; if SameText(Result.FName, AName) then Exit;
+  Result := G00902FB8; if D7SameText(Result.FName, AName) then Exit;
+  Result := G00902FBC; if D7SameText(Result.FName, AName) then Exit;
+  Result := G00902FB0; if D7SameText(Result.FName, AName) then Exit;
+  Result := G00902FB4; if D7SameText(Result.FName, AName) then Exit;
+  Result := G00902FC4; if D7SameText(Result.FName, AName) then Exit;
+  Result := G00902FA4; if D7SameText(Result.FName, AName) then Exit;
+  Result := G00902FA0; if D7SameText(Result.FName, AName) then Exit;
+  Result := G00902FAC; if D7SameText(Result.FName, AName) then Exit;
+  Result := G00902FA8; if D7SameText(Result.FName, AName) then Exit;
+  Result := G00902FC0; if D7SameText(Result.FName, AName) then Exit;
   Result := nil;
 end;
 
@@ -568,12 +568,12 @@ end;
 
 function Sub_0051F6D8(const S: string): Boolean;
 begin
-  Result := SameText(S, 'sizeof');
+  Result := D7SameText(S, 'sizeof');
 end;
 
 function Sub_0051F6F4(const S: string): Boolean;
 begin
-  Result := SameText(S, 'pointerof');
+  Result := D7SameText(S, 'pointerof');
 end;
 
 { TDSBaseObject }
@@ -642,7 +642,7 @@ end;
 
 function TDSBaseObject.Sub_0051FBF0(const AName: string; Kind, Mode: Byte): TDSBaseObject;
 begin
-  if (Kind = Sub_0051FB98) and SameText(AName, FName) then
+  if (Kind = Sub_0051FB98) and D7SameText(AName, FName) then
     Result := Self
   else if (FOwner <> nil) and (Mode = 0) then
     Result := FOwner.Sub_0051FBF0(AName, Kind, 0)
@@ -735,7 +735,7 @@ var
 begin
   Result := -1;
   for I := 0 to Count - 1 do
-    if SameText(TDSBaseObject(List^[I]).FName, AName) then
+    if D7SameText(TDSBaseObject(List^[I]).FName, AName) then
     begin
       Result := I;
       Break;
@@ -751,7 +751,7 @@ begin
     for I := Count - 1 downto 0 do
     begin
       Result := Sub_0051FDF4(I);
-      if SameText(Result.FName, AName) then
+      if D7SameText(Result.FName, AName) then
         Exit;
     end;
   end
@@ -759,7 +759,7 @@ begin
     for I := Count - 1 downto 0 do
     begin
       Result := Sub_0051FDF4(I);
-      if (Result.FOwner = FOwner) and SameText(Result.FName, AName) then
+      if (Result.FOwner = FOwner) and D7SameText(Result.FName, AName) then
         Exit;
     end;
   Result := nil;
@@ -1059,7 +1059,7 @@ begin
   for I := Sub_00520078 - 1 downto 0 do
   begin
     Result := TDSFunction(Sub_00520050(I));
-    if (Result.FFuncKind = 3) and SameText(AName, Result.FName) then
+    if (Result.FFuncKind = 3) and D7SameText(AName, Result.FName) then
       Exit;
   end;
   Result := nil;
@@ -1072,7 +1072,7 @@ begin
   for I := Sub_00520078 - 1 downto 0 do
   begin
     Result := TDSFunction(Sub_00520050(I));
-    if (Result.FFuncKind = 4) and SameText(AName, Result.FName) then
+    if (Result.FFuncKind = 4) and D7SameText(AName, Result.FName) then
       Exit;
   end;
   Result := nil;

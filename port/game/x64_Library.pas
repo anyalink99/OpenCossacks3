@@ -81,7 +81,7 @@ var
 implementation
 
 uses
-  GameUnit368;
+  GameUnit368, D7StrUtils;
 
 function Sub_00522100: TX64_Library;
 begin
@@ -285,7 +285,7 @@ begin
   for I := Sub_005225CC - 1 downto 0 do
   begin
     Result := Sub_00522578(I);
-    if SameText(Result.FName, AName) then Exit;
+    if D7SameText(Result.FName, AName) then Exit;
   end;
   Result := nil;
 end;

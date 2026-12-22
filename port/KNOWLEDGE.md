@@ -93,3 +93,8 @@ to find out. Short entries; the details live in the commit, the test or `STATUS.
   the window on the main thread only: from a script thread they read the main thread's freed watcher.
 - The compile lock (`TDSManager.F40`) lets its own thread in again and belongs to one manager: a value that holds for
   one compilation is a threadvar and is put back at the end.
+- `scriptcode.py` names a number that is also the address of an object or a string; a float constant can be one by
+  chance. Such a guess on one side only is no difference when the numbers are equal.
+- A list that grows by a fixed step costs little in the original (FastMM4 leaves room behind a grown block) and much in
+  the port: FPC's heap copies a large block at every step and gives the old one back to Windows. The instruction list of
+  the longest script has 800,000 entries (`X64_Command` 0x52914C).

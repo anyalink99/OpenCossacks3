@@ -690,32 +690,48 @@ def without_hooks(c):
         if n:
             del items[len(items) - n + 1:]
             continue
-        b, names = bytearray(c['code'][at:at + size]), []
+        b, names, sure = bytearray(c['code'][at:at + size]), [], []
+        raw = bytearray(b)
         for off, n, what, kind in mine:
             v = int.from_bytes(c['code'][off:off + n], 'little', signed=True)
             if (c['code'][at] in (0xE8, 0xE9) or c['code'][at] == 0x0F and c['code'][at + 1] & 0xF0 == 0x80) and \
                     off + n == at + size and off + n + v in own:
                 names.append(('to', off + n + v))
-                b[off - at:off - at + n] = bytes(n)
+                sure.append(names[-1])
+                b[off - at:off - at + n] = raw[off - at:off - at + n] = bytes(n)
             else:
                 names.append(what)
+                if 'p' not in kind:
+                    sure.append(what)
                 if what.startswith(('address of', 'native')) or 'p' in kind:
                     b[off - at:off - at + n] = bytes(n)
-        items.append((bytes(b), names))
+                    if 'p' not in kind:
+                        raw[off - at:off - at + n] = bytes(n)
+        items.append((bytes(b), names, bytes(raw), sure))
     place[c['used']] = len(items)
     # a place whose instructions were the arguments of a hook is the place of the first one after them
     fix = {}
     for o in place:
         fix[o] = min(place[o], len(items))
-    return [(b, [('to', fix[x[1]]) if isinstance(x, tuple) else x for x in names]) for b, names in items], fix
+    def places(names):
+        return [('to', fix[x[1]]) if isinstance(x, tuple) else x for x in names]
+    return [(b, places(names), raw, places(sure)) for b, names, raw, sure in items], fix
+
+
+def same_item(p, q):
+    """one instruction of two codes: the same bytes and names, or the same number that only one side took for a pointer
+    (a float constant can be an address where that process has a string by chance)"""
+    return p[:2] == q[:2] or p[2:] == q[2:]
 
 
 def traced(a, b):
     """differences of a code without and one with the debugger hooks"""
     (x, px), (y, py) = without_hooks(a), without_hooks(b)
     out = []
-    if x != y:
-        i = next((i for i, (p, q) in enumerate(zip(x, y)) if p != q), min(len(x), len(y)))
+    i = next((i for i, (p, q) in enumerate(zip(x, y)) if not same_item(p, q)), None)
+    if i is None and len(x) != len(y):
+        i = min(len(x), len(y))
+    if i is not None:
         out.append((i, 'instruction %d of %d | %d: %s | %s' % (i, len(x), len(y), x[i:i + 1], y[i:i + 1])))
     for k, at in (('labels', 0), ('routines', 4)):
         u = [r[:at] + (px.get(r[at], r[at]),) + r[at + 1:] for r in a[k]]
@@ -883,15 +899,18 @@ def show_code(path, text):
 
 def selftest():
     """the comparison on made-up code"""
-    def code(var, call, jump='eb02', hooks=False, name='variable a:integer', extra=()):
+    def code(var, call, jump='eb02', hooks=False, name='variable a:integer', push=None, thing=None):
         h = bytes.fromhex('6a016a025568') + struct.pack('<I', var) + b'\xe8' + struct.pack('<I', call) if hooks else b''
-        # mov eax,[var]; jmp +2; xor ecx,ecx; call routine; ret
-        c = h + b'\xa1' + struct.pack('<I', var) + bytes.fromhex(jump + '31c9e8') + struct.pack('<I', call) + b'\xc3'
+        # mov eax,[var]; jmp +2; xor ecx,ecx; call routine; [push number;] ret
+        c = h + b'\xa1' + struct.pack('<I', var) + bytes.fromhex(jump + '31c9e8') + struct.pack('<I', call) + \
+            (b'\x68' + struct.pack('<I', push) if push else b'') + b'\xc3'
         n = len(h)
         refs = [(n + 1, 4, 'address of ' + name, 'f'), (n + 10, 4, 'address of routine f', 'f')]
         if hooks:
             refs = [(11, 4, 'native 0051D010', 'f')] + refs
-        return {'size': len(c), 'used': len(c), 'code': c, 'refs': refs + list(extra), 'bad': None, 'members': [],
+        if thing:
+            refs.append((n + 15, 4, thing, 'p'))
+        return {'size': len(c), 'used': len(c), 'code': c, 'refs': refs, 'bad': None, 'members': [],
                 'labels': [(0, 'routine main'), (n + 9, 'label')], 'routines': [('main', 0, 4, 0, 0)]}
     a = code(0x904464, 0x1000)
     assert differences(a, code(0xC658C0, 0x2000)) == []                       # the same things elsewhere
@@ -902,6 +921,14 @@ def selftest():
     assert traced(a, code(0xC658C0, 0x2000, hooks=True)) == []
     assert traced(a, code(0xC658C0, 0x2000, hooks=True, jump='eb00'))
     assert traced(a, code(0xC658C0, 0x2000, hooks=True, name='variable b:integer'))
+    # a pushed number that one side took for a pointer: the number decides; a pointer on both sides: what it points to
+    n, s = 0x43300000, "string 'x'"
+    for hooks, how in ((False, differences), (True, traced)):
+        def d(p, q):
+            return how(code(1 << 20, 0x1000, push=p[0], thing=p[1]), code(1 << 20, 0x1000, hooks=hooks, push=q[0],
+                                                                          thing=q[1]))
+        assert d((n, None), (n, None)) == d((n, None), (n, s)) == d((n, s), (n, None)) == d((n, s), (n + 64, s)) == []
+        assert d((n, None), (n + 64, None)) and d((n, None), (n + 64, s)) and d((n, s), (n + 64, s + 'y'))
     print('selftest passed')
 
 

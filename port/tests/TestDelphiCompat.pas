@@ -10,7 +10,7 @@ unit TestDelphiCompat;
 interface
 
 uses
-  Classes, SysUtils, Math, fpcunit, testregistry, D7Math, OSWRegExpr, Windows, D7IniChange, D7FloatStr;
+  Classes, SysUtils, Math, fpcunit, testregistry, D7Math, OSWRegExpr, Windows, D7IniChange, D7FloatStr, D7StrUtils;
 
 type
   TTestDelphiCompat = class(TTestCase)
@@ -34,6 +34,8 @@ type
     procedure TestIniChangeReadsTheLocale;
     procedure TestFormatFixedAndExponent;
     procedure TestStringListDuplicateOrder;
+    procedure TestSameTextAllBytes;
+    procedure TestSameTextStrings;
   end;
 
 implementation
@@ -328,6 +330,90 @@ begin
   finally
     L.Free;
   end;
+end;
+
+{ D7SameText must give the Boolean of FPC's SameText for every input: all pairs of bytes, alone and inside a string }
+procedure TTestDelphiCompat.TestSameTextAllBytes;
+var
+  I, J, Same: Integer;
+  A, B: AnsiString;
+begin
+  Same := 0;
+  for I := 0 to 255 do
+    for J := 0 to 255 do
+    begin
+      A := AnsiChar(I);
+      B := AnsiChar(J);
+      if D7SameText(A, B) <> SameText(A, B) then
+        Fail(Format('bytes %d and %d', [I, J]));
+      if D7SameText(A, B) then
+        Inc(Same);
+      A := 'aZ' + AnsiChar(I) + #0'q';
+      B := 'Az' + AnsiChar(J) + #0'Q';
+      if D7SameText(A, B) <> SameText(A, B) then
+        Fail(Format('bytes %d and %d in a string', [I, J]));
+      A := AnsiChar(I) + 'x' + AnsiChar(J);
+      B := AnsiChar(J) + 'X' + AnsiChar(I);
+      if D7SameText(A, B) <> SameText(A, B) then
+        Fail(Format('bytes %d and %d twice', [I, J]));
+    end;
+  { every byte is itself, and each of the 26 letters is also its other case }
+  AssertEquals('pairs that are the same', 256 + 2 * 26, Same);
+end;
+
+procedure TTestDelphiCompat.TestSameTextStrings;
+const
+  Chars: array[0..11] of AnsiChar = ('a', 'A', 'z', 'Z', '@', '`', '[', '{', #0, #128, #224, #255);
+var
+  Seed: Cardinal;
+
+  function Next(N: Integer): Integer;            { not Random: the game's generator stays as it is }
+  begin
+    Seed := Cardinal(Int64(Seed) * 1664525 + 1013904223);
+    Result := (Seed shr 8) mod Cardinal(N);
+  end;
+
+  function Text(Len: Integer): AnsiString;
+  var
+    I: Integer;
+  begin
+    SetLength(Result, Len);
+    for I := 1 to Len do
+      Result[I] := Chars[Next(Length(Chars))];
+  end;
+
+  procedure Check(const A, B: AnsiString);
+  begin
+    if (D7SameText(A, B) <> SameText(A, B)) or (D7SameText(B, A) <> SameText(A, B)) then
+      Fail('"' + A + '" and "' + B + '"');
+  end;
+
+var
+  I, Same: Integer;
+  A, B: AnsiString;
+begin
+  AssertTrue('two empty strings', D7SameText('', ''));
+  AssertFalse('empty and one letter', D7SameText('', 'a'));
+  AssertFalse('one letter and empty', D7SameText('a', ''));
+  AssertFalse('the start of the other', D7SameText('name', 'names'));
+  AssertFalse('the other way round', D7SameText('names', 'name'));
+  AssertTrue('letters', D7SameText('GetPlayerName', 'getplayerNAME'));
+  A := 'one string';
+  B := A;
+  AssertTrue('the same string', D7SameText(A, B));
+  Seed := 1;
+  Same := 0;
+  for I := 1 to 300000 do
+  begin
+    A := Text(Next(4));
+    B := Text(Next(4));
+    Check(A, B);
+    if D7SameText(A, B) then
+      Inc(Same);
+    Check(A, UpperCase(A));
+    Check(A + 'b', LowerCase(A) + 'B');
+  end;
+  AssertTrue('some of them were the same', Same > 1000);
 end;
 
 initialization

@@ -6,6 +6,7 @@ unit D7StrUtils;
     SysUtils.AnsiLowerCase         0x40BE88  widestring manager, which the LCL makes UTF-8 (no change of a byte
     SysUtils.AnsiCompareText       0x40BEF4  above $7F that is not valid UTF-8)
     SysUtils.AnsiSameText          0x40BF2C  CompareStringA(LOCALE_USER_DEFAULT, NORM_IGNORECASE, ...) - 2 = 0
+    SysUtils.SameText              0x40BE30  the same answer as FPC's, but strings of different length are not read
   Single-byte locale (SysLocale.FarEast False, as the game's): AnsiStrScan 0x411DE0 is StrScan there. }
 
 {$mode delphi}
@@ -17,6 +18,7 @@ function D7AnsiUpperCase(const S: AnsiString): AnsiString;
 function D7AnsiLowerCase(const S: AnsiString): AnsiString;
 function D7AnsiCompareText(const S1, S2: AnsiString): Integer;
 function D7AnsiSameText(const S1, S2: AnsiString): Boolean;
+function D7SameText(const S1, S2: AnsiString): Boolean;
 
 implementation
 
@@ -159,6 +161,42 @@ begin
       Src := StrEndOf(P);
     Put(P, Src - P - 1);
   end;
+end;
+
+{ 0x40BE30: the lengths first, then the letters, a-z as A-Z (0x40BDDC). FPC's SameText compares the letters of any two
+  strings; the script compiler and the patterns look names up in long lists with it. }
+function D7SameText(const S1, S2: AnsiString): Boolean;
+var
+  P, Q: PAnsiChar;
+  N: Integer;
+  A, B: Byte;
+begin
+  P := Pointer(S1);
+  Q := Pointer(S2);
+  Result := P = Q;
+  if Result or (P = nil) or (Q = nil) then
+    Exit;
+  N := Length(S1);
+  if N <> Length(S2) then
+    Exit;
+  while N > 0 do
+  begin
+    A := Byte(P^);
+    B := Byte(Q^);
+    if A <> B then
+    begin
+      if A in [97..122] then
+        Dec(A, 32);
+      if B in [97..122] then
+        Dec(B, 32);
+      if A <> B then
+        Exit;
+    end;
+    Inc(P);
+    Inc(Q);
+    Dec(N);
+  end;
+  Result := True;
 end;
 
 end.
