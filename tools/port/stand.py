@@ -323,7 +323,7 @@ def start(keys, exe=None):
             break
         except PermissionError:
             time.sleep(0.1)
-    shutil.copy2(exe or os.environ.get('STAND_EXE') or GAME / 'Cossacks.exe', GAME / EXE)
+    shutil.copy2(exe or os.environ.get('STAND_EXE') or GAME / (run.GAME_NAME + '.exe'), GAME / EXE)
     env = dict(os.environ, OC3_FRAME_MARKER='1')
     # its own process group, away from this command's job: the game outlives the command that started it
     p = subprocess.Popen([str(GAME / EXE)], cwd=str(GAME), env=env, creationflags=0x00000200 | 0x01000000)
@@ -479,10 +479,11 @@ def build(commits):
             ctx.write_text(t, encoding='latin-1')
         for d in ('dbg-win32', 'gen', 'bin-win32'):
             shutil.rmtree(WORKTREE / '.local' / 'port' / d, ignore_errors=True)
-        r = subprocess.run([sys.executable, 'tools/port/build.py', '--program', 'Cossacks.lpr', '--target', 'win32',
+        prog = 'OpenCossacks3' if (WORKTREE / 'port' / 'OpenCossacks3.lpr').exists() else 'Cossacks'   # older commits
+        r = subprocess.run([sys.executable, 'tools/port/build.py', '--program', prog + '.lpr', '--target', 'win32',
                             '--out', 'dbg', '--debug'], cwd=WORKTREE, capture_output=True, text=True)
         last = (r.stdout.strip().splitlines() or [''])[-1]
-        exe = WORKTREE / '.local' / 'port' / 'bin-win32' / 'Cossacks.exe'
+        exe = WORKTREE / '.local' / 'port' / 'bin-win32' / (prog + '.exe')
         if 'errors: 0' in last and last.startswith('exit 0') and exe.exists():
             shutil.copy2(exe, BISECT / (h + '.exe'))
             say(h, 'built', 'with the marker' if 'FrameMarkerPaint' in ctx.read_text(encoding='latin-1') else

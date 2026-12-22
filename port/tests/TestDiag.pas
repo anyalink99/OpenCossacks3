@@ -31,6 +31,8 @@ type
     procedure TestSettingsBlock;
     procedure TestPathsAreMasked;
     procedure TestSettingsReadByGameParser;
+    procedure TestMissingIniGetsDefaults;
+    procedure TestSecondCopySwitch;
     procedure TestScriptCompileErrorExcerpt;
     procedure TestScriptTraceAndFaultInScriptCode;
     procedure TestScriptTraceDropsReturnedRoutines;
@@ -52,7 +54,7 @@ type
 implementation
 
 uses
-  StrUtils, dsBase, DSManager, DSProgram, OSWSerializer, OC3DiagSymbols;
+  StrUtils, dsBase, DSManager, DSProgram, OSWSerializer, OSWCrossPlatform, OC3DiagSymbols;
 
 const
   cRaiseMessage = 'diag test exception';
@@ -415,6 +417,68 @@ begin
   finally
     Doc.Free;
     St.Free;
+  end;
+end;
+
+{ OpenCossacks3.ini: a missing one is written with the defaults (the original's save folder, the log switches,
+  the Diagnostics block); an existing one keeps its keys and gets the block once }
+procedure TTestDiag.TestMissingIniGetsDefaults;
+var
+  Name: string;
+  L: TStringList;
+  Doc: TOSWParserEx;
+begin
+  Name := GetTempDir + 'oc3-test-ini-' + IntToStr(GetCurrentProcessId) + '.ini';
+  DeleteFile(Name);
+  L := TStringList.Create;
+  Doc := TOSWParserEx.Create;
+  try
+    DiagEnsureSettingsFile(Name);
+    AssertTrue('written', FileExists(Name));
+    AssertTrue('read by the game''s parser', Doc.Sub_008990CC(Name) and (Doc.Sub_0089909C > 0));
+    with Doc.Sub_008990A4(0) do
+    begin
+      AssertEquals('the save folder of the original', 'cossacks', Sub_00896BAC('GameSaveDirectoryPath', ''));
+      AssertTrue('log on', Sub_008967B4('LogFileEnabled', False));
+      AssertEquals('log name', 'cos', Sub_00896BAC('LogFileName', ''));
+      AssertTrue('Diagnostics.Enabled', Sub_008967B4('Diagnostics.Enabled', False));
+    end;
+    L.Text := cIni;
+    L.SaveToFile(Name);
+    DiagEnsureSettingsFile(Name);
+    L.LoadFromFile(Name);
+    AssertTrue('own save folder kept', Pos('GameSaveDirectoryPath=oc3port', L.Text) > 0);
+    AssertTrue('block added', Pos('Diagnostics.Enabled', L.Text) > 0);
+    AssertEquals('added once', L.Text, DiagEnsureSettingsText(L.Text));
+  finally
+    Doc.Free;
+    L.Free;
+    DeleteFile(Name);
+  end;
+end;
+
+{ the start-up mutex of the original: AllowSecondCopy in the ini of the exe lets another copy start (OC3Tests.ini
+  here, read from the current folder as the game reads its own) }
+procedure TTestDiag.TestSecondCopySwitch;
+var
+  Name: string;
+  L: TStringList;
+begin
+  Name := OSWCrossPlatform.Sub_0089208C;
+  if FileExists(Name) then
+    Exit;                                         { not ours to change }
+  L := TStringList.Create;
+  try
+    AssertFalse('no ini, no switch: not allowed', OSWCrossPlatform.PortSecondCopyAllowed);
+    L.Text := 'section.begin'#13#10'   AllowSecondCopy = true'#13#10'section.end'#13#10;
+    L.SaveToFile(Name);
+    AssertTrue('AllowSecondCopy = true', OSWCrossPlatform.PortSecondCopyAllowed);
+    L.Text := DiagDefaultSettingsText;
+    L.SaveToFile(Name);
+    AssertFalse('the default ini: not allowed', OSWCrossPlatform.PortSecondCopyAllowed);
+  finally
+    L.Free;
+    DeleteFile(Name);
   end;
 end;
 

@@ -1,12 +1,12 @@
 """Follow a running game in real time: its session log, and gdb at a hang.
 
 The game's hang watchdog (port/diag/OC3Hang.pas) writes a HANG line to logs/session_*.log when no frame was shown
-for a few seconds while the game holds the foreground. This script waits for the game (Cossacks.exe or
+for a few seconds while the game holds the foreground. This script waits for the game (OpenCossacks3.exe or
 CossacksTest.exe) to start, follows its session log and prints the watchdog's lines; at a HANG line it attaches gdb
 and writes the stacks of all the threads and the game's state to logs/hang_<time>_<pid>.txt (once per HANG line,
 at most every 20 s). It ends when the game ends.
 
-    python tools/port/watch.py [--exe-name Cossacks.exe] [--now]
+    python tools/port/watch.py [--exe-name OpenCossacks3.exe] [--now]
 
 --now: take the stacks at once (and every --every seconds with --every), without waiting for a HANG line.
 """
@@ -71,7 +71,7 @@ def main():
     ap.add_argument('--now', action='store_true')
     ap.add_argument('--every', type=float, default=0)
     a = ap.parse_args()
-    names = {n.lower() for n in (a.exe_name or ['Cossacks.exe', 'CossacksTest.exe'])}
+    names = {n.lower() for n in (a.exe_name or ['OpenCossacks3.exe', 'CossacksTest.exe'])}
     print('waiting for the game...', flush=True)
     while True:
         pids = game_pids(names)

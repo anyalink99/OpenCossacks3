@@ -1,0 +1,71 @@
+# Knowledge base: facts and pitfalls of the port
+
+Things that were found once and must not be found again. Add a line when something costs more than a few minutes
+to find out. Short entries; the details live in the commit, the test or `STATUS.md`.
+
+## Building
+
+- **FPC "Internal error 200611031" in `XCover.pas`.** FPC 3.2.2 stops so after an interface change of a unit that
+  `XCover` uses (stale `.ppu` files). Cure: empty the unit folder (`.local/port/<out>-win32`, `tests-win32`) and
+  build again. `build.py` does this by itself once and says so ("note: FPC internal error 200611031").
+- Builds: `python tools/port/build.py --program OpenCossacks3.lpr --target win32` (release: the debug information
+  goes to `OpenCossacks3.dbg`, kept in `.local/port/symbols` by its CRC-32); `--out dbg --debug` (development
+  build, line info inside the exe, defines `OC3DEVBUILD`); `--checks` (run-time checks); `--heaptrc` (freed memory
+  filled with $F0, for reads of freed objects). Tests: `build.py --tests`, then `OC3Tests.exe --all --format=plain`
+  (exit code 0; 217 meant a crash at the exit). Differential harness: `build.py --diff` (needs `cossacks_gog.exe` in
+  the game folder).
+- An incremental build after a `--out rel` build overwrites `.local/port/bin-win32/OpenCossacks3.exe`: build the
+  debug one again when the tools need it (`logs\diagtest.txt` is read by development builds only).
+- Unexplained so far: the debug build (no optimization) is faster than the release on houses, on leaving the
+  editor and on the start of a game (`tools/port/BENCH.md`).
+
+## Starting the game
+
+- The exe reads the ini named after itself (`OpenCossacks3.exe` -> `OpenCossacks3.ini`, a test copy
+  `CossacksTest.exe` -> `CossacksTest.ini`); a missing `OpenCossacks3.ini` is written with the defaults.
+  `cossacks.ini` is not read by the port.
+- **"Can not be run twice"**: the start-up mutex `UnicornStartup` (the original's; the port and the original block
+  each other). `-restart` as the FIRST parameter gets past it (meant for the game's own restart). The port also
+  accepts `-secondcopy` anywhere on the command line or `AllowSecondCopy = true` in its ini.
+- Without `steam_api.dll` / `steamwrap.dll` next to the exe the game runs without Steam (no mods attached by Steam).
+  Never run tests in the Steam folder.
+- The game's working folder is the exe's folder (the program sets it at the start).
+
+## Test runs and measurements
+
+- `run.py --quiet` runs a copy (`CossacksTest.exe`, profile `Documents\oc3test`) on a hidden desktop of its own; it
+  is driven by `--steps` through `logs\diagtest.txt` (development builds). Shots there come from the game itself.
+- **Quiet runs and the game's own shots do not prove that frames reach the screen.** After changes to the viewer
+  window, its DC, the OpenGL context or the render loop measure with `tools/port/stand.py fps` on the visible
+  desktop (the editor once drew hundreds of frames a second and showed none: a second `BeginPaint` inside the
+  LCL's paint emptied the clip region of the `CS_OWNDC` DC).
+- Bench (`tools/port/bench.py`): the commands go through `bot.script`, which the game data runs every 20 GUI ticks
+  (latency up to about 2 s). Never delete `bot.script` while the game runs (the game keeps believing it exists and
+  fails every tick): replace it with an idle script. Script threads (`EvaluateFileThread`) must not call
+  game-object functions; time transitions with a watching thread. Measure the window and its drawing area
+  together after the restore of a maximized window (else the window became 136 x 39 and nothing was drawn).
+- Destroying thousands of objects in the editor makes the ORIGINAL show "Context deactivation failed" (a modal box
+  that holds its main thread); the port does not. The bench destroys nothing.
+- The port's frame counter (`Diagnostics.ShowFPS`, on in development builds) costs about 0.05 ms a frame: about 4%
+  at 500 frames per second and more.
+
+## Free Pascal / LCL against Delphi 7 / VCL
+
+- `TComponent` is 52 bytes in FPC, 48 in Delphi 7: native field offsets of its descendants are off by 4; fields are
+  reached by name.
+- The LCL's `Application.ProcessMessages` leaves a waiting `WM_PAINT` behind tick messages (one frame per tick needs
+  the VCL's loop: `OSWCadencer.ProcessQueuedMessages`).
+- The LCL does not pass an unhandled mouse wheel turn up to the form; it delivers `OnActivate`/`OnDeactivate` late.
+- The LCL paints from inside a `BeginPaint` of its own and passes its DC (for a `CS_OWNDC` window: the window's own).
+- Delphi 7's heap kept the contents of freed blocks; FPC's reuses them. Reads of destroyed objects that were
+  harmless in the original crash in the port (`DIFFERENCES.md`); find them with the `--heaptrc` build under gdb
+  (`run.py --segv-log`).
+- `Cardinal - Cardinal` is evaluated in 64 bits by FPC (32 bits in Delphi 7).
+- FPC's `%.nf` / `%e` round a half differently from Delphi 7 in rare cases; `%g` uses the Delphi 7 routine
+  (`D7FloatStr`).
+
+## Script engine
+
+- The port compiles the debugger hooks into every script (script trace of the error reports). The hooks call the
+  editor's script debugger window on the main thread only: from a script thread they read the main thread's freed
+  watcher.

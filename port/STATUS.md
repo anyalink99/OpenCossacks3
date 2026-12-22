@@ -3,7 +3,7 @@
 | Item | State |
 | --- | --- |
 | Game units in `port/game` | all units of the inventory, `FileLWO` included; no `PORT: TODO` stubs |
-| Full program `Cossacks.lpr` | builds and links for `i386-win32` (release, `--debug`, `--checks`, `--heaptrc`); `x86_64-win64` is a compile check |
+| Full program `OpenCossacks3.lpr` (`OpenCossacks3.exe`, settings in `OpenCossacks3.ini`) | builds and links for `i386-win32` (release, `--debug`, `--checks`, `--heaptrc`); `x86_64-win64` is a compile check |
 | Runs | from a copy of the game data without the Steam DLLs: the main menu, the settings, the editor (units, buildings, ships, minimap; the object tour of 892 objects runs clean), the start of a single player game with computer players |
 | Unit tests `port/tests` | 234, all pass (`build.py --tests`; one test with each fix) |
 | Differential harness | 432 pure routines of the original exe against the port's, 0 differ (`build.py --diff`) |

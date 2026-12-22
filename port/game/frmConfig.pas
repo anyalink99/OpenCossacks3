@@ -455,7 +455,8 @@ begin
   Sub_008EB0B8;
   if Self = Application.MainForm then
   begin
-    ShellExecuteA(0, 'open', 'cossacks.exe', nil, nil, 1);
+    { PORT: the port's own executable (the original starts 'cossacks.exe') }
+    ShellExecuteA(0, 'open', PAnsiChar(AnsiString(ExtractFileName(Application.ExeName))), nil, nil, 1);
     Sub_00891628(1000);
   end;
   Close;

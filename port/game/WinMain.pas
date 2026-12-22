@@ -847,12 +847,14 @@ begin
   MaxHost := 0;
   DisableHost := False;
   ModalResult_ := mrOk;
-  { PORT: OC3Diag settings: the Diagnostics.* keys are added to cossacks.ini (with comments) when missing }
-  OC3Diag.DiagEnsureSettingsFile(ExtractFilePath(Application.ExeName) + 'cossacks.ini');
+  { PORT: the settings of the port are in the ini of the executable (OpenCossacks3.ini; the original reads cossacks.ini
+    here and <exe name>.ini for the save folder). A missing one is made with the defaults; the Diagnostics.* keys
+    are added (with comments) when missing. cossacks.ini is not read. }
+  OC3Diag.DiagEnsureSettingsFile(ExtractFilePath(Application.ExeName) + OSWCrossPlatform.Sub_0089208C);
   OC3Diag.DiagModsInfo := DiagMods;
   OC3Diag.DiagReadFile := DiagReadFile;
   Doc := TOSWParserEx.Create;
-  if Doc.Sub_008990CC('cossacks.ini') and (Doc.Sub_0089909C > 0) then
+  if Doc.Sub_008990CC(OSWCrossPlatform.Sub_0089208C) and (Doc.Sub_0089909C > 0) then   { PORT: 'cossacks.ini' }
   begin
     debug.LogFileEnabled := Doc.Sub_008990A4(0).Sub_008967B4('LogFileEnabled', debug.LogFileEnabled);
     debug.LogFileRoot := Doc.Sub_008990A4(0).Sub_008967B4('LogFileRoot', debug.LogFileRoot);

@@ -1,13 +1,13 @@
 program OC3Symbolize;
 { Developer tool: adds source files, lines and routine names to an error report of a release build.
 
-  Players get Cossacks.exe without its debug information (Cossacks.dbg, written by the release build with -Xg);
-  their reports give every frame as module+offset ("Cossacks.exe+$4034EA") and name the .dbg of their build by
-  its CRC-32 ("Build id: Cossacks.dbg crc32 29065A48"). build.py keeps each release .dbg in the symbols folder
-  as Cossacks-<crc>.dbg.
+  Players get OpenCossacks3.exe without its debug information (OpenCossacks3.dbg, written by the release build with -Xg);
+  their reports give every frame as module+offset ("OpenCossacks3.exe+$4034EA") and name the .dbg of their build by
+  its CRC-32 ("Build id: OpenCossacks3.dbg crc32 29065A48"). build.py keeps each release .dbg in the symbols folder
+  as OpenCossacks3-<crc>.dbg. Any exe name works (a copy of the game under another name).
 
   Usage: OC3Symbolize <report.txt> <symbols folder | .dbg file> [--force]
-  The report may also be text copied from the error window ("Symbols: Cossacks.dbg crc32 ..."). The resolved
+  The report may also be text copied from the error window ("Symbols: OpenCossacks3.dbg crc32 ..."). The resolved
   report is written to standard output. --force uses a .dbg whose CRC does not match the report. }
 
 {$mode delphi}
@@ -37,7 +37,7 @@ begin
   Result := C;
 end;
 
-{ 'Cossacks.dbg crc32 29065A48' from a 'Build id:' or 'Symbols:' line }
+{ 'OpenCossacks3.dbg crc32 29065A48' from a 'Build id:' or 'Symbols:' line }
 function ReportBuildId(Report: TStrings; out Name: string; out CRC: DWORD): Boolean;
 var
   I, P, Pass: Integer;
@@ -132,8 +132,8 @@ begin
   for I := 0 to Report.Count - 1 do
   begin
     S := Report[I];
-    P := Pos('Cossacks.exe+$', S);
-    if (P > 0) and HexAfter(S, P + Length('Cossacks.exe+$'), Rva) then
+    P := Pos('.exe+$', LowerCase(S));                     { <any name>.exe+$offset }
+    if (P > 0) and HexAfter(S, P + Length('.exe+$'), Rva) then
     begin
       { frames after the first are return addresses: the call is the instruction before }
       IsReturn := (Pos('#', TrimLeft(S)) = 1) and (Pos('#0 ', TrimLeft(S)) <> 1);

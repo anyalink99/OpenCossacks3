@@ -66,6 +66,9 @@ function Sub_00891CF0(const FileName: AnsiString; var Major, Minor, Release, Bui
 function Sub_00891E10(const FileName: AnsiString; var Version: AnsiString): Boolean;                   { OSWGetFileVersion }
 function Sub_00891EE0: AnsiString;                                       { OSWGetAppSaveDirectoryPath }
 function Sub_0089208C: AnsiString;                                       { OSWGetAppIniFileName }
+{ PORT: another copy of the game may start although one runs (the start-up mutex exists): the command line has
+  -secondcopy, or the ini of the exe (OpenCossacks3.ini) has AllowSecondCopy = true }
+function PortSecondCopyAllowed: Boolean;
 function Sub_008921B4: LongWord;                                         { MemoryUsed }
 
 implementation
@@ -444,6 +447,24 @@ begin
       G008FB288 := 'cossacks.ini';
   end;
   Result := G008FB288;
+end;
+
+function PortSecondCopyAllowed: Boolean;
+var
+  I: Integer;
+  Parser: TOSWParserEx;
+begin
+  for I := 1 to ParamCount do
+    if SameText(ParamStr(I), '-secondcopy') then
+      Exit(True);
+  Result := False;
+  Parser := TOSWParserEx.Create;
+  try
+    if Parser.Sub_008990CC(Sub_0089208C) and (Parser.Sub_0089909C > 0) then
+      Result := Parser.Sub_008990A4(0).Sub_008967B4('AllowSecondCopy', False);
+  finally
+    Parser.Free;
+  end;
 end;
 
 function Sub_008921B4: LongWord;

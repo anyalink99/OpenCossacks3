@@ -1,9 +1,9 @@
 """Run the object tour of the editor and a map in quiet test runs, one after another, and summarise them.
 
     python tools/port/tour.py                       # the whole tour with the debug build
-    python tools/port/tour.py --exe .local/port/bin-gh-win32/Cossacks.exe --segv-log
+    python tools/port/tour.py --exe .local/port/bin-gh-win32/OpenCossacks3.exe --segv-log
                                                     # with the heaptrc build under gdb: access violations by stack
-    python tools/port/tour.py --parts map,play --exe .local/port/bin-chk-win32/Cossacks.exe
+    python tools/port/tour.py --parts map,play --exe .local/port/bin-chk-win32/OpenCossacks3.exe
 
 Parts: b (the batches of objects logs/tour/bNNN.script, each followed by logs/tour/clear.script), v (the objects
 of the environment player, vNNN.script + clearenv.script), map (logs/tour/loadmap.script and two camera moves),
@@ -60,7 +60,7 @@ def stacks(gdb_txt):
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('--game', default=str(ROOT / '.local/port/game'))
-    ap.add_argument('--exe', default=str(ROOT / '.local/port/bin-win32/Cossacks.exe'))
+    ap.add_argument('--exe', default=str(ROOT / '.local/port/bin-win32/OpenCossacks3.exe'))
     ap.add_argument('--parts', default='b,v,map,play', help='comma list of b, v, map, play')
     ap.add_argument('--segv-log', action='store_true', help='run under gdb and count the access violations')
     a = ap.parse_args()

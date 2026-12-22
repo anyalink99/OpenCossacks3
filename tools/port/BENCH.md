@@ -46,7 +46,7 @@ games at once.
 ## How to run it and record a series
 
 ```
-python tools/port/build.py --program Cossacks.lpr --target win32
+python tools/port/build.py --program OpenCossacks3.lpr --target win32
 python tools/port/bench.py run --exe port --label port-release --visible      # 4 times
 python tools/port/bench.py mean <the 4 result files> --out mean.json
 python tools/port/bench.py mean --md <the 4 result files>                       # the table of the series

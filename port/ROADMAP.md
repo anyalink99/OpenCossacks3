@@ -1,6 +1,6 @@
 # FPC port roadmap
 
-Goal: a working `Cossacks.exe` built with Free Pascal from this project's own Act 1 recovery (`decomp/`), behaving
+Goal: a working `OpenCossacks3.exe` built with Free Pascal from this project's own Act 1 recovery (`decomp/`), behaving
 exactly like the original game. Main target `i386-win32`; `x86_64-win64` is kept compiling, and Linux follows
 from the same sources.
 
@@ -53,7 +53,7 @@ Status legend: **done**, **in progress**, **next**, **later**.
 
 ## Where the port stands (2026-12-22)
 
-- `Cossacks.exe` (i386-win32) builds from `port/` with no stubs and runs from a copy of the game data without the
+- `OpenCossacks3.exe` (i386-win32) builds from `port/` with no stubs and runs from a copy of the game data without the
   Steam DLLs: the main menu, the settings, the editor with units, buildings and ships, and the start of a single
   player game against computer players.
 - 234 unit tests (`build.py --tests`); 432 pure routines of the original exe give the same results bit for bit
@@ -111,13 +111,13 @@ routines without a carrier body were written from the binary.
 
 - `.local/port/integ.py` builds everything (`port/compat` → `port/game` → `port/decl`). It collects the
   blockers and merges the `needs` files into the owner units.
-- `port/Cossacks.lpr` is the real program: the unit order comes from the executable's initialisation table, and
+- `port/OpenCossacks3.lpr` is the real program: the unit order comes from the executable's initialisation table, and
   the main block from the recovered `Cossacks.dpr`.
 - Resolve cyclic `uses` with the original interface/implementation split; keep the initialisation order.
 
-Exit criterion: `Cossacks.lpr` compiles and links into an executable.
+Exit criterion: `OpenCossacks3.lpr` compiles and links into an executable.
 
-Met: `python tools/port/build.py --program Cossacks.lpr --target win32` builds the whole program; `--debug` builds
+Met: `python tools/port/build.py --program OpenCossacks3.lpr --target win32` builds the whole program; `--debug` builds
 the development variant (line info, `OC3DEVBUILD`), `--checks` the variant with run-time checks, `--heaptrc` the
 variant that fills freed memory.
 

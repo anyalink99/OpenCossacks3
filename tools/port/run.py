@@ -1,4 +1,4 @@
-"""Test run of the ported Cossacks.exe with automatic data collection (Windows only).
+"""Test run of the port (OpenCossacks3.exe) with automatic data collection (Windows only).
 
     python tools/port/run.py [--seconds 90] [--game DIR] [--exe PATH] [--no-gdb] [--auto-ok] [--keep]
 
@@ -270,6 +270,23 @@ def shot(h, path):
 
 QUIET_NAME = 'CossacksTest'          # the game reads <exe name>.ini: its own ini and its own profile folder
 QUIET_PROFILE = 'oc3test'
+GAME_NAME = 'OpenCossacks3'          # the port's exe and its ini (OpenCossacks3.ini) in the game folder
+# the ini the port writes when it has none (OC3Diag.DiagDefaultSettingsText without the comments)
+DEFAULT_INI = ('section.begin\n   GameSaveDirectoryPath=cossacks\n   LogFileEnabled = true\n   LogFileRoot = true\n'
+               '   LogFileName = cos\n   HideHelloScreen = true\n   AllowSecondCopy = false\nsection.end\n')
+
+
+def game_ini(game):
+    """the text of the port's ini in the game folder (OpenCossacks3.ini), or the default one; the base of the inis of
+    the test copies (cossacks.ini is not read)"""
+    f = Path(game) / (GAME_NAME + '.ini')
+    return f.read_text(encoding='latin-1') if f.exists() else DEFAULT_INI
+
+
+def user_profile(game):
+    """the save folder of the port's ini: the profile the test profiles are made from"""
+    m = re.search(r'(?m)^\s*GameSaveDirectoryPath\s*=\s*(\S+)', game_ini(game))
+    return m.group(1) if m else 'cossacks'
 
 
 def set_key(text, key, value):
@@ -280,8 +297,8 @@ def set_key(text, key, value):
 def prepare_quiet(game, gl_check=False, reserve_low=0, user_graphics=False):
     """A test copy that keeps out of the user's way: CossacksTest.exe reads CossacksTest.ini, whose save folder
     is Documents/oc3test: a window of 800x600 in the corner, no sound, the lowest graphics. The user's
-    cossacks.ini and profile are not touched; the test profile is made once from the user's one."""
-    ini = (game / 'cossacks.ini').read_text(encoding='latin-1')
+    OpenCossacks3.ini and profile are not touched; the test profile is made once from the user's one."""
+    ini = game_ini(game)
     ini = re.sub(r'(?m)^(\s*GameSaveDirectoryPath\s*=).*$', r'\1' + QUIET_PROFILE, ini, count=1)
     ini = re.sub(r'(?m)^\s*Diagnostics\.GLArrayCheck\s*=.*\n?', '', ini)
     ini = re.sub(r'(?m)^\s*Diagnostics\.ReserveLowMB\s*=.*\n?', '', ini)
@@ -293,8 +310,7 @@ def prepare_quiet(game, gl_check=False, reserve_low=0, user_graphics=False):
                      count=1)
     (game / (QUIET_NAME + '.ini')).write_text(ini, encoding='latin-1')
     docs = Path(os.environ.get('USERPROFILE', '')) / 'Documents'
-    src = docs / re.search(r'(?m)^\s*GameSaveDirectoryPath\s*=\s*(\S+)', (game / 'cossacks.ini').read_text(
-        encoding='latin-1')).group(1)
+    src = docs / user_profile(game)
     dst = docs / QUIET_PROFILE
     if not dst.exists() and src.exists():
         shutil.copytree(src, dst)
@@ -481,7 +497,7 @@ def newest_log(game):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--game', default=str(ROOT / '.local/port/game'))
-    ap.add_argument('--exe', default=str(ROOT / '.local/port/bin-win32/Cossacks.exe'))
+    ap.add_argument('--exe', default=str(ROOT / '.local/port/bin-win32/OpenCossacks3.exe'))
     ap.add_argument('--seconds', type=float, default=90)
     ap.add_argument('--interval', type=float, default=2)
     ap.add_argument('--no-gdb', action='store_true')
@@ -512,7 +528,7 @@ def main():
     game, exe = Path(a.game), Path(a.exe)
     out = ROOT / '.local/port/runs' / time.strftime('%Y%m%d-%H%M%S')
     out.mkdir(parents=True, exist_ok=True)
-    target = game / ((QUIET_NAME if a.quiet else 'Cossacks') + '.exe')
+    target = game / ((QUIET_NAME if a.quiet else GAME_NAME) + '.exe')
     if a.quiet:
         global SCREEN_FALLBACK, DESKTOP
         SCREEN_FALLBACK = False
@@ -536,13 +552,13 @@ def main():
                 shutil.copy2(exe, target)
     except PermissionError:
         sys.exit(f'cannot replace {target}: it is in use (a previous run still holds it)')
-    # a release build keeps its debug information in Cossacks.dbg (-Xg): the error reports read it from there
+    # a release build keeps its debug information in OpenCossacks3.dbg (-Xg): the error reports read it from there
     dbg, target_dbg = exe.with_suffix('.dbg'), target.with_suffix('.dbg')
     if dbg.exists() and dbg.stat().st_mtime >= exe.stat().st_mtime - 60:
         shutil.copy2(dbg, target_dbg)
     elif target_dbg.exists():
         target_dbg.unlink()
-    for old in list(game.glob('Cossacks.stale-*.exe')) + list(game.glob(QUIET_NAME + '.stale-*.exe')):
+    for old in list(game.glob(GAME_NAME + '.stale-*.exe')) + list(game.glob(QUIET_NAME + '.stale-*.exe')):
         try:
             old.unlink()
         except OSError:

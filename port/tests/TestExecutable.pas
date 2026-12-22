@@ -24,11 +24,11 @@ procedure TTestExecutable.TestProgramAsksForLargeAddressSpace;
 var
   L: TStringList;
 begin
-  if not FileExists('port' + PathDelim + 'Cossacks.lpr') then
+  if not FileExists('port' + PathDelim + 'OpenCossacks3.lpr') then
     Exit;                                                         { not run from the repository }
   L := TStringList.Create;
   try
-    L.LoadFromFile('port' + PathDelim + 'Cossacks.lpr');
+    L.LoadFromFile('port' + PathDelim + 'OpenCossacks3.lpr');
     AssertTrue('{$SETPEFLAGS $20} in the program', Pos('{$SETPEFLAGS $20}', L.Text) > 0);
   finally
     L.Free;
@@ -42,9 +42,9 @@ var
   Characteristics: Word;
   Name: String;
 begin
-  Name := '.local' + PathDelim + 'port' + PathDelim + 'bin-win32' + PathDelim + 'Cossacks.exe';
-  if not FileExists(Name) or not FileExists('port' + PathDelim + 'Cossacks.lpr') or
-    (FileAge(Name) < FileAge('port' + PathDelim + 'Cossacks.lpr')) then
+  Name := '.local' + PathDelim + 'port' + PathDelim + 'bin-win32' + PathDelim + 'OpenCossacks3.exe';
+  if not FileExists(Name) or not FileExists('port' + PathDelim + 'OpenCossacks3.lpr') or
+    (FileAge(Name) < FileAge('port' + PathDelim + 'OpenCossacks3.lpr')) then
     Exit;                                                         { no game built since the program changed }
   F := TFileStream.Create(Name, fmOpenRead or fmShareDenyNone);
   try

@@ -2,12 +2,12 @@
 
     python tools/port/build.py              # compile port/OC3Port.lpr (all units), write .local/port/build-log.txt
     python tools/port/build.py --unit X     # compile one unit only
-    python tools/port/build.py --program Cossacks.lpr --target win32 --checks
-                                            # checked development build -> .local/port/bin-chk-win32/Cossacks.exe
+    python tools/port/build.py --program OpenCossacks3.lpr --target win32 --checks
+                                            # checked development build -> .local/port/bin-chk-win32/OpenCossacks3.exe
     python tools/port/build.py --tests --checks   # unit tests with the same run-time checks
     python tools/port/build.py --diff       # differential harness: original exe routines against the port
-    python tools/port/build.py --program Cossacks.lpr --target win32 --heaptrc
-                                            # heaptrc build -> .local/port/bin-gh-win32/Cossacks.exe (freed memory
+    python tools/port/build.py --program OpenCossacks3.lpr --target win32 --heaptrc
+                                            # heaptrc build -> .local/port/bin-gh-win32/OpenCossacks3.exe (freed memory
                                             # is filled with $F0: run it with run.py --segv-log --exe ...)
 Only the units under port/ and the FPC RTL/FCL/LCL are on the search path."""
 import argparse
@@ -215,13 +215,22 @@ def main():
     p = subprocess.run(fpc_args(target, unit_out, exe), capture_output=True, text=True, cwd=ROOT,
                        encoding='utf-8', errors='replace')
     log = p.stdout + p.stderr
+    if p.returncode and 'Internal error 200611031' in log:
+        # FPC 3.2.2 stops so in XCover after an interface change of a unit it uses (stale .ppu files): the unit
+        # folder is emptied and the build is run once more (port/KNOWLEDGE.md)
+        print('note: FPC internal error 200611031 (stale units): emptying', unit_out.name, 'and building again')
+        shutil.rmtree(unit_out, ignore_errors=True)
+        unit_out.mkdir(parents=True, exist_ok=True)
+        p = subprocess.run(fpc_args(target, unit_out, exe), capture_output=True, text=True, cwd=ROOT,
+                           encoding='utf-8', errors='replace')
+        log = p.stdout + p.stderr
     chk = '-chk' if CHECKS else '-gh' if HEAPTRC else ''
     (OUT / (f'build-log{chk}.txt' if not a.unit else f'unit-{a.unit}{chk}.txt')).write_text(log, encoding='utf-8')
     errs = summarise(log)
     print('exit', p.returncode, '| files with errors:', len(errs), '| errors:', sum(len(v) for v in errs.values()))
     for f, v in sorted(errs.items(), key=lambda x: -len(x[1]))[:15]:
         print(f'  {f}: {len(v)}  first: line {v[0][0]}: {v[0][1][:150]}')
-    if not a.unit and not DEBUG and p.returncode == 0 and Path(a.program).stem == 'Cossacks':
+    if not a.unit and not DEBUG and p.returncode == 0 and Path(a.program).stem == 'OpenCossacks3':
         keep_symbols(exe / (Path(a.program).stem + '.exe'))
     tail = [l for l in log.splitlines() if 'Fatal' in l or 'Compilation aborted' in l]
     for l in tail[:5]:

@@ -57,7 +57,7 @@ NAME = 'CossacksBench'
 PROFILE = 'oc3bench'
 DOCS = Path(os.environ.get('USERPROFILE', '')) / 'Documents'
 SAVE = DOCS / PROFILE
-EXES = {'original': GAME / 'cossacks_gog.exe', 'port': GAME / 'Cossacks.exe'}
+EXES = {'original': GAME / 'cossacks_gog.exe', 'port': GAME / 'OpenCossacks3.exe'}
 VIEW_W, VIEW_H = 1280, 768
 # the profile settings of every run: the highest the game's own settings menu offers (data/resources/config.res:
 # the High preset with the larger shadow map, DOF and particles; the menu offers no other HDR type and no
@@ -80,14 +80,13 @@ def say(*a):
 def prepare():
     """CossacksBench.ini (the user's ini with its own save folder, no development switches, the port's overlay
     off) and the profile with SETTINGS (made once from the user's profile, the settings put in at every start)"""
-    ini = (GAME / 'cossacks.ini').read_text(encoding='latin-1')
+    ini = run.game_ini(GAME)
     ini = re.sub(r'(?m)^(\s*GameSaveDirectoryPath\s*=).*$', r'\1' + PROFILE, ini, count=1)
     ini = re.sub(r'(?m)^\s*Diagnostics\.[A-Za-z]+\s*=.*\n?', '', ini)
     ini = re.sub(r'(?m)^(\s*)(GameSaveDirectoryPath\s*=.*)$', r'\1\2\n\1Diagnostics.ShowFPS = true', ini, count=1)
     (GAME / (NAME + '.ini')).write_text(ini, encoding='latin-1')
     if not SAVE.exists():
-        src = DOCS / re.search(r'(?m)^\s*GameSaveDirectoryPath\s*=\s*(\S+)', (GAME / 'cossacks.ini').read_text(
-            encoding='latin-1')).group(1)
+        src = DOCS / run.user_profile(GAME)
         shutil.copytree(src, SAVE)
     for cfg in SAVE.glob('profiles/*/profile.cfg'):
         t = cfg.read_text(encoding='latin-1')

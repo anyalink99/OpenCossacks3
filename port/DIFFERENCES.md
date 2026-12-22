@@ -23,6 +23,19 @@ Quirks of the original that ARE deterministic are kept exactly as they are, for 
 - The exchange sort in `XDScriptStateMachine` compares signed and sorts in the original order.
 - The result offsets in `OSWVectorLists`.
 
+## The port's own name and settings
+
+- The executable is `OpenCossacks3.exe`. Its settings are in `OpenCossacks3.ini` next to it (the game reads the ini
+  named after its exe). The original reads `cossacks.ini` for the log switches and `HideHelloScreen`, and the ini of
+  its exe for the save folder; the port reads only its own ini and never `cossacks.ini`. A missing
+  `OpenCossacks3.ini` is written with the defaults: the save folder `cossacks` (the original's own default, so the
+  profile is the one of the original), the log switches, `HideHelloScreen` and the `Diagnostics.*` block.
+- The start-up mutex is the original's (`UnicornStartup`), so the port and the original block each other as two
+  copies of the original do. The original lets a second copy start with `-restart` as the first parameter (meant
+  for its own restart); the port also starts one with `-secondcopy` anywhere on the command line or with
+  `AllowSecondCopy = true` in `OpenCossacks3.ini` (network tests on one computer).
+- The configuration dialog started alone starts the port's exe (the original starts `cossacks.exe`).
+
 ## Differences caused by Free Pascal / LCL
 
 | Where | Difference | Effect |

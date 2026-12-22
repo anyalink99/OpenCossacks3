@@ -34,14 +34,14 @@ unit OC3Diag;
   are read through DiagReadFile, which reads them as the game does (mods first) and names a mod that replaced
   one. Reports name the file, its line and the text around it.
 
-  Addresses: OC3DiagSymbols reads the line table and the symbols of the executable (or of Cossacks.dbg of a
+  Addresses: OC3DiagSymbols reads the line table and the symbols of the executable (or of OpenCossacks3.dbg of a
   release build) once and answers by binary search; a report also gives module+offset of every frame, so a
   stack can be resolved later against the symbols of the same build (Build: line of the report).
 
   Paths in reports and in the window are relative to the game folder; other folders of the user are written as
   %USERPROFILE%, %LOCALAPPDATA%, %APPDATA% and %TEMP% (DiagMaskPaths), so that no user name is sent.
 
-  Settings: keys Diagnostics.* in cossacks.ini (DiagEnsureSettingsText adds them with comments; WinMain reads
+  Settings: keys Diagnostics.* in OpenCossacks3.ini (DiagEnsureSettingsText adds them with comments; WinMain reads
   them with the game's own parser and calls DiagApplySettings). Command line overrides for tests: -nodiag,
   -noscripttrace, -errordialog, -noerrordialog (also no message boxes), -fulldump; environment
   OC3_ERROR_DIALOG=1, OC3_NO_ERROR_DIALOG=1, OC3_FULL_DUMP=1. Development builds (OC3DEVBUILD, build.py
@@ -84,7 +84,7 @@ type
     CanContinue: Boolean; const Key: string): TDiagAnswer;
 
 const
-  { the block DiagEnsureSettingsText adds to cossacks.ini (the game's parser skips lines starting with '/') }
+  { the block DiagEnsureSettingsText adds to the ini (the game's parser skips lines starting with '/') }
   DiagSettingsBlock: array[0..16] of string = (
     '   // OpenCossacks3 port: error reports. On an error the game writes the details to the logs folder',
     '   // next to the game: crash_*.txt reports, crash_*.dmp dumps and session_*.log. Send these files',
@@ -112,7 +112,7 @@ var
   DiagEnabled: Boolean = True;
   DiagScriptTrace: Boolean = True;
   DiagQuiet: Boolean = False;              { no message boxes at all (automated runs, tests) }
-  { the error window: off by default for players (cossacks.ini turns it on); on in development builds
+  { the error window: off by default for players (OpenCossacks3.ini turns it on); on in development builds
     (build.py --debug defines OC3DEVBUILD) and in run.py test runs (-errordialog) }
   DiagShowDialog: Boolean = {$IFDEF OC3DEVBUILD} True {$ELSE} False {$ENDIF};
   DiagFullDump: Boolean = False;
@@ -152,8 +152,12 @@ procedure DiagUninstall;
 function DiagInstalled: Boolean;
 procedure DiagReadSwitches;
 procedure DiagApplySettings(Enabled, ScriptTrace, ErrorDialog, FullDump: Boolean; MaxDumps: Integer);
-{ cossacks.ini text with the Diagnostics.* block added before the last section.end; Text itself when it has it }
+{ ini text with the Diagnostics.* block added before the first section.end; Text itself when it has it }
 function DiagEnsureSettingsText(const Text: string): string;
+{ the ini of a new installation: the keys of the game's own cossacks.ini (the save folder cossacks, as the original
+  without the key) and the Diagnostics.* block }
+function DiagDefaultSettingsText: string;
+{ FileName with the Diagnostics.* block; a missing file is written with DiagDefaultSettingsText }
 procedure DiagEnsureSettingsFile(const FileName: string);
 
 function DiagLogDir: string;
@@ -618,15 +622,33 @@ begin
   end;
 end;
 
+function DiagDefaultSettingsText: string;
+begin
+  Result := DiagEnsureSettingsText('section.begin' + sLineBreak +
+    '   GameSaveDirectoryPath=cossacks' + sLineBreak +
+    '   LogFileEnabled = true' + sLineBreak +
+    '   LogFileRoot = true' + sLineBreak +
+    '   LogFileName = cos' + sLineBreak +
+    '   HideHelloScreen = true' + sLineBreak +
+    '   // AllowSecondCopy: true lets one more copy of the game start while one runs (as -secondcopy)' + sLineBreak +
+    '   AllowSecondCopy = false' + sLineBreak +
+    'section.end' + sLineBreak);
+end;
+
 procedure DiagEnsureSettingsFile(const FileName: string);
 var
   Lines: TStringList;
   Old, New: string;
 begin
-  if not FileExists(FileName) then Exit;
   Lines := TStringList.Create;
   try
     try
+      if not FileExists(FileName) then
+      begin
+        Lines.Text := DiagDefaultSettingsText;
+        Lines.SaveToFile(FileName);
+        Exit;
+      end;
       Lines.LoadFromFile(FileName);
       Old := Lines.Text;
       New := DiagEnsureSettingsText(Old);

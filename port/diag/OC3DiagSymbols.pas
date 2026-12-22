@@ -35,7 +35,7 @@ function SymbolsLoad: Boolean;
 function SymbolsLookup(P: Pointer; out Info: TSymbolInfo): Boolean;
 { what was read, for the report: '<file>, N line rows, M symbols, K routine ranges' }
 function SymbolsSummary: string;
-{ release builds: name and CRC-32 of the .dbg file that belongs to this exe ('Cossacks.dbg crc32 29065A48'),
+{ release builds: name and CRC-32 of the .dbg file that belongs to this exe ('OpenCossacks3.dbg crc32 29065A48'),
   '' for a build with the debug information inside the exe }
 function SymbolsBuildId: string;
 { offline (tools): reads a .dbg (or an exe with debug information) instead of the running exe; addresses are
