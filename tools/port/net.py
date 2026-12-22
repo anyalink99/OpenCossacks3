@@ -2,10 +2,10 @@
 
 Each copy is OC3Net<i>.exe (a copy of the exe under test: the original cossacks_gog.exe or the port) with its own
 OC3Net<i>.ini and save folder Documents/oc3net<i> (made once from the quiet test profile: a window of 800x600,
-the lowest graphics, vertical sync, no sound). The copies run on the hidden desktop of the quiet runs; the second
-and later ones are started with -restart, which lets the original start next to a running copy (its start-up
-mutex). The game data's servers.dat must name one server, on this computer; the
-stand takes its address from there.
+the lowest graphics, vertical sync, no sound), in a light game folder of its own, .local/port/net/c<i>, whose data
+is a link to the one full folder of the stand, .local/port/net/base. The copies run on the hidden desktop of
+the quiet runs and are started with -restart, which lets a game start next to a running one (the start-up mutex).
+The game data's servers.dat must name one server, on this computer; the stand takes its address from there.
 
 The copies are driven as bench.py drives one: script code put into <save folder>/bot.script, which the game data
 runs on the main thread every 20 GUI ticks, and an answer file per command.
@@ -18,14 +18,19 @@ runs on the main thread every 20 GUI ticks, and an answer file per command.
   net.py go [--ai K]                             copy 0 starts the game (K computer players more), all wait for it
   net.py fp SECONDS                              every copy writes the fingerprint of its simulation, compared
   net.py check                                   the host pauses the game; the fingerprints of the paused copies
+  net.py objects                                 the same pause; every object compared by its unique id
   net.py run N [--ai K] [--seconds S] [--exe ...]  all of it: N copies, the lanserver, a game, S s compared
                                                  (--exe port,original: the host the port, the others the original)
   net.py stop                                    every copy of this stand
+  net.py selftest                                the change of the exe on made-up images, no game
 The pids of the copies are kept in .local/port/net/pids.txt, the fingerprints in <save folder>/fp.
 What the network of the game does and what this stand found: tools/port/NETWORK.md."""
+import hashlib
 import os
 import re
 import shutil
+import struct
+import subprocess
 import sys
 import time
 from pathlib import Path
@@ -49,9 +54,9 @@ def say(*a):
     bench.say(*a)
 
 
-def server():
-    """(host, port) of the only server in the game data's servers.dat; it must be on this computer"""
-    t = (GAME / 'data' / 'resources' / 'servers.dat').read_text(encoding='latin-1')
+def server(game=GAME):
+    """(host, port) of the only server in the servers.dat of a game folder; it must be on this computer"""
+    t = (game / 'data' / 'resources' / 'servers.dat').read_text(encoding='latin-1')
     live = [l.strip() for l in t.splitlines() if '=' in l and not l.strip().startswith('//')]
     m = re.fullmatch(r'\*\s*=\s*(127\.\d+\.\d+\.\d+):(\d+)', live[0]) if len(live) == 1 else None
     if not m:
@@ -59,9 +64,104 @@ def server():
     return m.group(1), int(m.group(2))
 
 
+# One full game folder for the stand, BASE; the copies are light: their exe, ini, DLLs, log and mods are their own,
+# data and dlcs are links (junctions) to BASE. BASE itself links the big folders of the data to the game folder.
+BASE = STATE / 'base'
+SHARED = ('materials', 'maps', 'sounds', 'hud')
+
+# The share modes of SysUtils.FileOpen in the exe, after its access modes: mode 0 (no share mode given) means that
+# nobody else can open the file. The game opens its data that way, also to see whether a file exists, and never
+# writes it. All copies generate the map at the same moment, so in one folder a file that one copy reads does not
+# exist for the others, and their maps differ (NETWORK.md, "Light copies"). The exe of a copy shares reading.
+SHARE_TABLES = (struct.pack('<8I', 0x80000000, 0x40000000, 0xC0000000, 0, 0, 1, 2, 3),        # Delphi 7
+                struct.pack('<9I', 0x80000000, 0x40000000, 0xC0000100, 0, 0, 0, 1, 2, 3))     # Free Pascal
+_ready = {}
+
+
+def share_reading(image):
+    """the exe with FILE_SHARE_READ for share mode 0 in its tables, and the number of the tables"""
+    n = 0
+    for table in SHARE_TABLES:
+        n += image.count(table)
+        image = image.replace(table, table[:-20] + struct.pack('<I', 1) + table[-16:])
+    return image, n
+
+
+def selftest():
+    """share_reading: only the share mode 0 changes, in both kinds of tables; an exe without a table is told apart"""
+    d7, fpc = SHARE_TABLES
+    image = b'head' + d7 + b'middle' + fpc + d7[:-4] + b'tail'
+    out, n = share_reading(image)
+    changed = [(i, image[i], out[i]) for i in range(len(image)) if image[i] != out[i]]
+    assert n == 2 and len(out) == len(image)
+    assert changed == [(4 + 12, 0, 1), (4 + len(d7) + 6 + 16, 0, 1)], changed
+    assert share_reading(out) == (out, 0) and share_reading(b'no table')[1] == 0
+    say('selftest passed')
+
+
+def is_link(path):
+    return os.path.lexists(path) and bool(os.lstat(path).st_file_attributes & 0x400)       # a reparse point
+
+
+def link(path, target):
+    if is_link(path):
+        return
+    if path.exists():
+        raise SystemExit('%s is a real folder, a link is expected: remove it' % path.relative_to(ROOT))
+    subprocess.run(['cmd', '/c', 'mklink', '/J', str(path), str(target)], capture_output=True, check=True)
+
+
+def base_folder():
+    """BASE brought up to date with the game folder, once per run of this program"""
+    if 'base' in _ready:
+        return
+    for sub in ('data', 'dlcs'):
+        shared = [str(GAME / sub / s) for s in SHARED] if sub == 'data' else []
+        r = subprocess.run(['robocopy', str(GAME / sub), str(BASE / sub), '/E', '/XJ', '/MT:8', '/NFL', '/NDL',
+                            '/NJH', '/NJS', '/NP', '/XD'] + shared, capture_output=True)
+        if r.returncode >= 8:
+            raise SystemExit('robocopy %s: exit code %d' % (sub, r.returncode))
+        for s in shared:
+            link(BASE / sub / Path(s).name, s)
+    _ready['base'] = True
+
+
+def shared_exe(exe):
+    """the exe for the copies, made once: they are hard links to it"""
+    if exe not in _ready:
+        image, n = share_reading(exe.read_bytes())
+        if not n:
+            raise SystemExit('%s: no table of share modes, copies of it would lose files to each other' % exe.name)
+        out = BASE / ('%s-%s.exe' % (exe.stem, hashlib.md5(image).hexdigest()[:8]))
+        for old in BASE.glob(exe.stem + '-????????.exe'):                     # of earlier builds
+            try:
+                if old != out:
+                    old.unlink()
+            except PermissionError:                                          # still running: next time
+                pass
+        if not out.exists():
+            out.write_bytes(image)
+        _ready[exe] = out
+    return _ready[exe]
+
+
+def copy_folder(folder):
+    base_folder()
+    for sub in ('log', 'mods'):
+        (folder / sub).mkdir(parents=True, exist_ok=True)
+    for f in list(GAME.glob('*.dll')) + [GAME / 'cossacks.ini']:
+        if f.exists():
+            shutil.copy2(f, folder / f.name)
+    for f in (GAME / 'mods').glob('*.ini'):
+        shutil.copy2(f, folder / 'mods' / f.name)
+    for sub in ('data', 'dlcs'):
+        link(folder / sub, BASE / sub)
+
+
 class Copy:
     def __init__(self, index, exe=None):
         self.i = index
+        self.game = STATE / ('c%d' % index)
         self.name = 'OC3Net%d' % index
         self.save = DOCS / ('oc3net%d' % index)
         self.exe = Path(exe) if exe else None
@@ -71,10 +171,12 @@ class Copy:
         self._mtime = 0.0
 
     def prepare(self):
+        copy_folder(self.game)
+        server(self.game)                            # stops here if it is not on this computer
         ini = run.game_ini(GAME)
         ini = re.sub(r'(?m)^(\s*GameSaveDirectoryPath\s*=).*$', r'\1' + self.save.name, ini, count=1)
         ini = re.sub(r'(?m)^\s*Diagnostics\.(GLArrayCheck|ReserveLowMB|ShowFPS)\s*=.*\n?', '', ini)
-        (GAME / (self.name + '.ini')).write_text(ini, encoding='latin-1')
+        (self.game / (self.name + '.ini')).write_text(ini, encoding='latin-1')
         if not self.save.exists():
             src = DOCS / run.QUIET_PROFILE
             if not src.exists():
@@ -94,19 +196,19 @@ class Copy:
         for f in list((self.save / 'bench').glob('*')) + [self.save / 'bot.script']:
             f.unlink(missing_ok=True)
 
-    def start(self, restart):
+    def start(self):
         self.prepare()
-        target = GAME / (self.name + '.exe')
+        target = self.game / (self.name + '.exe')
         for _ in range(50):
             try:
                 target.unlink(missing_ok=True)
                 break
             except PermissionError:
                 time.sleep(0.1)
-        shutil.copy2(self.exe, target)
+        os.link(shared_exe(self.exe), target)
         run.DESKTOP = run.open_hidden_desktop()
-        args = [target] + (['-restart'] if restart else [])
-        self.p = run.DesktopProcess(args, GAME, run.HIDDEN_DESKTOP)
+        args = [target, '-restart']                      # past the start-up mutex, which any other copy may hold
+        self.p = run.DesktopProcess(args, self.game, run.HIDDEN_DESKTOP)
         self.pid = self.p.pid
         say(self.name, 'started', self.exe.name, 'pid', self.pid)
 
@@ -169,7 +271,7 @@ class Copy:
         """logs in as the menu does, with a made-up account: the same name in every field"""
         if len(nick) < 4:
             raise SystemExit('a nickname must be at least 4 characters long: ' + nick)
-        host, port = server()
+        host, port = server(self.game)
         body = ("gProfileTmp.netemail := '%(n)s@local';\ngProfileTmp.netpass := '%(n)s';\ngProfileTmp.netcdkey := '%(n)s';\n"
                 "LanSetMyEmail(gProfileTmp.netemail);\nLanSetMyPassword(gProfileTmp.netpass);\n"
                 "LanSetMyCDKey(gProfileTmp.netcdkey);\n"
@@ -299,7 +401,6 @@ end;"""
 
 
 def read_fp(path):
-    import struct
     d = path.read_bytes()
     n = struct.unpack('<i', d[:4])[0]
     kv = dict(x.split('=', 1) for x in d[4:4 + n].decode('latin-1').split('|'))
@@ -421,6 +522,107 @@ def check(copies, settle=5.0):
     return ok, lines
 
 
+# every object of the players: p|uid|name|state tag|x|z|dead|built, one per line (into objects.txt)
+OBJECTS = r"""var s : String = 'gt='+FloatToStr(GetGameTime)+#13+#10;
+var p, i, h : Integer;
+for p:=0 to gc_MaxPlayerCount-1 do
+begin
+   var pl : Integer = GetPlayerHandleByIndex(p);
+   if (pl<>0) then
+   begin
+      for i:=0 to GetPlayerGameObjectsCountByHandle(pl)-1 do
+      begin
+         h := GetGameObjectHandleByIndex(i, pl);
+         s := s+IntToStr(p)+'|'+IntToStr(GetGameObjectUniqueIdByHandle(h))+'|'+GetGameObjectBaseNameByHandle(h)+'|'+IntToStr(GetGameObjectStatesTagByHandle(h))+'|'+FloatToStr(GetGameObjectPositionXByHandle(h))+'|'+FloatToStr(GetGameObjectPositionZByHandle(h));
+         if (_misc_GetBaseObjID(h)=gc_baseid_obj) then
+         begin
+            var pobj : Pointer = _unit_GetTObj(h);
+            if (pobj<>nil) then
+            s := s+'|dead='+BoolToStr(TObj(pobj).bdead)+'|built='+BoolToStr(TObj(pobj).bbuilt)+'|hp='+IntToStr(TObj(pobj).hp);
+         end;
+         s := s+#13+#10;
+      end;
+   end;
+end;
+var fo : Integer = OpenFileWrite(GetAppSaveDirectoryPath+'objects.txt');
+WriteString(fo, s);
+CloseFile(fo);
+res := 'paused='+BoolToStr(GetProgressingPauseMode);"""
+
+
+def objects(copies, settle=5.0, resume=True):
+    """the host pauses the game; every object of the players on every copy, compared by unique id:
+    ([(paused, game time, {uid: fields})], lines, nothing differs)"""
+    host = copies[0]
+    host.command("if not GetProgressingPauseMode then ExecuteState('WritePause');")
+    time.sleep(settle)
+    got = []
+    for c in copies:
+        a = c.command(OBJECTS)
+        d = (c.save / 'objects.txt').read_bytes()
+        rows = d[4:4 + struct.unpack('<i', d[:4])[0]].decode('latin-1').split('\r\n')
+        objs = [r.split('|') for r in rows[1:] if r]
+        got.append((a.get('paused'), float(rows[0][3:]), {int(o[1]): o for o in objs}, len(objs)))
+    if resume:
+        host.command("if GetProgressingPauseMode then ExecuteState('WritePause');")
+    lines, ok = [], True
+    for c, (paused, gt, objs, n) in zip(copies, got):
+        lines.append('%s: paused=%s game time %.3f, %d objects, %d unique ids' % (c.name, paused, gt, n, len(objs)))
+        ok = ok and n == len(objs)
+    h = got[0][2]
+    for c, (paused, gt, objs, n) in zip(copies[1:], got[1:]):
+        for uid in sorted(set(h) - set(objs)):
+            lines.append('  only on the host, not on %s: %s' % (c.name, ' '.join(h[uid])))
+        for uid in sorted(set(objs) - set(h)):
+            lines.append('  only on %s: %s' % (c.name, ' '.join(objs[uid])))
+        for uid in sorted(set(objs) & set(h)):
+            if (objs[uid][0], objs[uid][2]) != (h[uid][0], h[uid][2]):
+                lines.append('  uid %d is %s on the host and %s on %s' % (uid, h[uid], objs[uid], c.name))
+                ok = False
+        ok = ok and set(h) == set(objs)
+    return got, lines, ok
+
+
+MAP = """res := 'env='+IntToStr(GetPlayerGameObjectsCountByHandle(GetPlayerHandleByIndex(gc_playerind_env)))+'|lastenv='+IntToStr(gMap.lastenvuid)+'|nextuid='+IntToStr(GetMapNextUniqId);"""
+
+
+def lost_files(c):
+    """files that the newest log of a copy reports as missing although they exist: another copy had them open"""
+    logs = sorted((c.game / 'log').glob('cos_*.log'), key=lambda f: f.stat().st_mtime)
+    if not logs:
+        return {}
+    with open(logs[-1], 'rb') as f:
+        text = f.read(8 << 20).decode('latin-1')
+    lost = {}
+    for name in re.findall(r'(?:FileStreamExists|CreateFileStream): (\.\\data\\[^\r\n]+)', text):
+        name = name.strip().lower()
+        if (c.game / name[2:]).is_file():
+            lost[name[2:]] = lost.get(name[2:], 0) + 1
+    return lost
+
+
+def no_lost_files(copies):
+    ok = True
+    for c in copies:
+        lost = lost_files(c)
+        if lost:
+            ok = False
+            say(c.name, 'LOST %d files to another copy: %s' % (len(lost), ', '.join(sorted(lost)[:12])))
+    say('no copy lost a file' if ok else 'the comparison of this game may mean nothing')
+    return ok
+
+
+def same_map(copies):
+    """the generated map of every copy: the objects of the environment, the last unique id they have and the next
+    one. Different ids on two copies mean that no later event of the host finds its object on the client."""
+    got = [c.command(MAP) for c in copies]
+    for c, a in zip(copies, got):
+        say(c.name, 'map: %(env)s environment objects, last id %(lastenv)s, next id %(nextuid)s' % a)
+    ok = len({a['lastenv'] for a in got}) == 1 and got[0]['lastenv'] != '0'
+    say('same map' if ok else 'DIFFERENT MAPS: the comparison of this game means nothing')
+    return ok
+
+
 def room(copies):
     say(copies[0].name, copies[0].command(CREATE))
     time.sleep(3)
@@ -436,6 +638,8 @@ def go(copies, ai):
     for c in copies:
         a = c.wait_for(lambda a: a.get('mode') == '1' and a.get('stage') == '2', timeout=600, poll=2)
         say(c.name, 'in the game, game time', a.get('t'))
+    ok = no_lost_files(copies)
+    return same_map(copies) and ok
 
 
 def pids_file():
@@ -461,7 +665,6 @@ def write_pids(copies):
 
 
 def stop():
-    import subprocess
     for c in saved_copies():
         if c.alive():
             subprocess.run(['taskkill', '/PID', str(c.pid), '/F'], capture_output=True)
@@ -471,13 +674,13 @@ def stop():
 
 def start(n, exe):
     """N copies; EXE is one exe for all or a list, one per copy (the last one for the rest)"""
-    server()                                         # stops here if it is not on this computer
+    server()
     stop()
     exes = exe if isinstance(exe, list) else [exe]
     copies = []
     for i in range(n):
         c = Copy(i, exes[min(i, len(exes) - 1)])
-        c.start(restart=i > 0)
+        c.start()
         copies.append(c)
         write_pids(copies)
         c.wait_for(lambda a: a.get('state') not in (None, ''), timeout=180)
@@ -494,10 +697,17 @@ def main():
         exe = EXES.get(a[3], a[3]) if len(a) > 3 and a[2] == '--exe' else EXES['original']
         start(int(a[1]), exe)
         return
+    elif a[0] == 'selftest':
+        selftest()
     elif a[0] == 'stop':
         stop()
     elif a[0] == 'check':
         ok, lines = check(saved_copies())
+        for line in lines:
+            say(line)
+        say('same objects on every copy' if ok else 'DIFFERENT')
+    elif a[0] == 'objects':
+        _, lines, ok = objects(saved_copies())
         for line in lines:
             say(line)
         say('same objects on every copy' if ok else 'DIFFERENT')

@@ -10,17 +10,24 @@ way later (stage 6 and the desynchronisation goal in `port/ROADMAP.md`).
   address only, serves the game copies and connects to no other host. A nickname must be at least 4 characters long.
 - `data/resources/servers.dat` of the game folder names only that server, by its loopback address; `net.py` takes
   the address from there and refuses to start if it is not on this computer.
-- Each copy is `OC3Net<i>.exe` (a copy of the exe under test) with `OC3Net<i>.ini` and the save folder
-  `Documents/oc3net<i>`: a window of 800 x 600, the lowest graphics, vertical sync, no sound, on the hidden
+- **One full folder, light copies.** `.local/port/net/base` is the full game folder of the stand (about 2 GB; its
+  `materials`, `maps`, `sounds` and `hud` are junctions to the game folder). Each copy runs in
+  `.local/port/net/c<i>` (6 MB with the original): its exe, ini, DLLs, `log` and `mods` are its own, `data` and
+  `dlcs` are junctions to `base`. `net.py` keeps `base` up to date with the game folder. See "Light copies".
+- Each copy is `OC3Net<i>.exe` (the exe under test with shared reading, see "Light copies") with
+  `OC3Net<i>.ini` and the save folder `Documents/oc3net<i>`: a window of 800 x 600, the lowest
+  graphics, vertical sync, no sound, on the hidden
   desktop of the quiet runs. The game reads the ini named after its exe, so the copies do not share settings.
 - The copies are driven through `bot.script` as in `bench.py`: script code on the game's main thread every 20
-  GUI ticks, an answer file per command. No game code of ours is involved, so the original runs as it is.
+  GUI ticks, an answer file per command. No game code of ours is involved; the original runs as it is
+  but for the two bytes named in "Light copies".
 
 ```
 python tools/port/net.py run 1 --ai 2 --seconds 60     # one host against two computer players
 python tools/port/net.py run 2 --seconds 60            # a host and a client
 python tools/port/net.py run 3 --ai 2 --seconds 120    # a host, two clients, two computer players
 python tools/port/net.py check                         # the host pauses; the paused copies compared
+python tools/port/net.py objects                       # the same, every object by its unique id
 python tools/port/net.py stop
 ```
 
@@ -29,12 +36,40 @@ makes a room, the others join it and say they are ready; copy 0 starts the game 
 smallest map, a fixed map key, 15 minutes of peace, computer players of normal difficulty in free places); the
 fingerprints of the simulation are written and compared.
 
+After the start `net.py` compares the generated maps: the number of environment objects, the last unique id they
+have and the next one. If they differ it says so, and the comparison of that game means nothing.
+
 A fingerprint: the game time and, for every player, the number of game objects and the sums of their x and z.
+
+## Light copies
+
+What one copy of the original opens (every `CreateFileA` of a start and one game, seen with a debugger):
+
+- It never writes into `data` or `dlcs`; it writes its log and its save folder.
+- At the start it reads nearly every folder of `data`, 5,144 opens in `data/objects` alone. The copies start one
+  after the other, so this does no harm.
+- At the map generation, which all copies do at the same time, it opens about 2,400 files again: `materials` (845
+  files, 3 GB), `pattern` (681), `actors` (556), `terrain` (138), `gui` (137) and a few more, 308 MB without
+  `materials`. In the 40 seconds of play after that it opened nothing in `data`.
+- Most opens are exclusive: mode 0 means no sharing in Delphi 7, and the test of a file's existence (0x4A1708)
+  opens the file that way too. A file that one copy is reading does not exist for another one at that moment, and
+  the game goes on without it.
+
+So junctions alone are not enough. With own files only for `pattern`, `gen`, `gui`, `scripts` and other small
+folders (256 MB per copy) three copies still lost `tiles.mat`, `env.mat` and two actors to each other. Generating in
+turn, with the clients suspended, does not work either: the host waits for them.
+
+The stand therefore changes the exe of its copies: `SysUtils.FileOpen` takes the share mode from a table, and the
+entry of mode 0 becomes `FILE_SHARE_READ`. That is one byte in each of the two tables of the original (0x8F2878,
+0x8FB988) and one in the port. Nothing else of the game is touched, and `net.py` refuses an exe without the table.
+The copies are hard links to that one exe. After every start of a game `net.py` looks in the logs for files that a
+copy reported as missing although they exist, and compares the maps.
 
 ## What the game does
 
 - **Start-up mutex.** The original lets a second copy start only with `-restart` as its first parameter
-  (`port/KNOWLEDGE.md`); the stand starts every copy after the first with it.
+  (`port/KNOWLEDGE.md`); the stand starts every copy with it, the first
+  one too, because a game of another test may be running.
 - **Login.** The menu sends e-mail, password and game key (`LanSetMyEmail`, `LanSetMyPassword`,
   `LanSetMyCDKey`, then `LanPublicServerEnter(host, port)`); on `leShellGetAuth` the game logs in when
   `gint_gui_connectserverstate = 2` (`gui/menu.inc/onlanevent.inc`).
@@ -52,52 +87,81 @@ A fingerprint: the game time and, for every player, the number of game objects a
   (position, direction, state, target, hit points, building progress) or their parameters. A client executes the
   packages one per tick in the order they came (0x732078); the host executes the packages of the clients (their
   orders) at once. So a client follows the host's events; between them it moves the objects itself.
+- **Unique ids.** A package names an object by its unique id, and an id is only the next number of a counter that
+  every copy keeps for itself (`GameObjectMakeUniqId`). `ReadNew` compares the host's id with the one the client
+  made and only logs a difference (`created invalid uid`). So the maps must be generated alike: one environment
+  object more or less shifts all later ids. The network errors of the scripts are in `log/cos_*.log`
+  (`NET ERROR`; `_net_EnableDefLog` adds a line for every package).
+- **Repair at the start.** When the ids do not match, the client gets `leInvalidSynch`, sends its next id and its
+  number of environment objects (`_misc_WriteSyncClient`), and the host answers with the objects the client lacks
+  and the environment objects to remove (`_misc_WriteSyncServer`, `_misc_ReadSyncClient`). By the scripts it can
+  remove trees that the client has too many, and create units and buildings that the client lacks. It cannot
+  create trees and stones: the host marks every object that is not a unit or a building as not existing, and the
+  client creates an object only when its own next id is the wanted one. So a client without trees stays at its
+  low id, answers `nextuid<>syncuid` for every unit, and both sides repeat this through the whole game.
+- **Game time.** The host sends its game time and speed every 5 seconds (`gc_LAN_GAME_SYNC_GAMETIME`). A client
+  takes the time over once, at the first such message, and later only changes its speed, by at most 12.5 %.
 - **Pause.** `WritePause` on the host pauses it at once and sends a package; a client pauses when the package
   reaches it.
 - **A replay** is the same package stream with its time stamps (`XRecordManager`: parser metadata, the game time,
   the format version, the packed float range, the packages).
 
-## Results on the original (2026-12-22)
+## Results (2026-12-22)
 
-| Configuration | Result |
-|---|---|
-| 1 host, 2 computer players | the game starts; the computer players build (18 -> 22 / 24 objects in 60 s) |
-| 1 host, 2 clients | login, room, join, ready, start: all three in the game |
-| 1 host, 1 client, 1 computer player | in the game; paused: the same counts, the game times 5 ms apart, the position sums 83 apart (the client moves the objects itself between the host's events) |
-| 1 host, 2 clients, 2 computer players | all five in the game. Paused and compared twice, 40 s apart: the two clients show the same (game time within 4 ms, the same counts, the same largest position difference from the host); the host's game time is 1.9 s behind theirs, and the clients have two objects fewer of one computer player (103 / 105, then 112 / 114) |
+Every object of the players compared by its unique id while the host pauses the game (`net.py objects`), each
+copy in a full game folder of its own. All of it within the peace time: no fighting yet.
 
-## The port in the stand (2026-12-22)
+| Host | Clients | Computer players | Games | Compared at | Objects | Game times apart | Largest distance of one object |
+|---|---|---|---|---|---|---|---|
+| original | 2 original | 2 | 1 | 60, 120, 240, 400 s | 101, 122, 197, 303 | 20 ms | 1.4 |
+| original | original | 1 | 1 | 60, 180 s | 60, 90 | 19 ms | 1.4 |
+| port | port | 1 | 2 | 60, 180 s | 60, 85; 60, 93 | 20-38 ms | 3.2 |
+| port | original | 1 | 2 | 60, 180 s | 61, 89; 58, 85 | 17-20 ms | 2.1 |
+| original | port | 1 | 2 | 60, 180 s | 60, 88; 60, 89 | 29-38 ms | 1.6 |
+| port | 2 port | 2 | 1 | 60, 180 s | 102, 159 | 16-38 ms | 2.9 |
+| port | 2 original | 2 | 1 | 60, 180 s | 102, 163 | 16-19 ms | 2.5 |
 
-Two copies and one computer player, paused by the host about 55 s into the game (`net.py check`):
+Three more games with light copies, three copies and two computer players each, also had the same maps, no lost file
+and the same objects: three originals (94 objects at 15 s), the port as host with an original and a port client (96
+at 36 s, 147 at 163 s), the original as host with two port clients (96 at 35 s, 151 at 162 s).
 
-| Host | Client | Object counts | Game times | Position sums apart |
-|---|---|---|---|---|
-| port | original | the same | 3 ms | 0.00 |
-| original | port | the same | 7 ms | 1.80 |
-| port | port | the same (twice); once 22 / 24 at 60 s | 6-8 ms | 2.5, 13.4 (302 at 60 s) |
-| original | original | the same (twice) | 5 ms | 31.6, 206.4 |
+In every comparison all copies had the same unique ids with the same types and owners, and no copy logged a
+network error or a failed synchronisation. What differs with the original as well: the positions of moving units
+(a client moves them itself between the host's events), the state bits of some of them, and the hit points of a
+few buildings under construction.
 
-The port and the original play together in both roles: login, room, joining, the start, the map and the
-packages of the game.
+## The missing objects of the first runs
 
-A difference of two objects of a computer player (the client has fewer) is not explained yet:
+The first runs had all copies in one game folder. In 7 of 10 network games, with the original and with the port,
+the clients then lacked objects of the computer players (103 of 105, 112 of 114, 22 of 24) or stood far off. The
+cause was the stand, not the network:
 
-- the original, three copies, two computer players: in all three checks of one game (97 / 99, 103 / 105,
-  112 / 114; the first one without a pause), so it did not go away while the game was watched;
-- the port, two copies: in the only check of one game (22 / 24); that game was not checked again. The two later
-  games of the port had the same counts.
+- `data/pattern/pattern.lib` holds the patterns of the map generator (forests, stones). It is read twice at the
+  start, by the engine's generation and by the scripts' (`DoGenerate`), and opened exclusively. All copies
+  generate at the same time. A copy whose second reading met the file open in another copy went on without
+  patterns: `FileStreamExists: .\data\pattern\pattern.lib` in its log, and a map without trees and stones.
+- The next unique id of such a copy after the generation was 991 instead of 7131 (628 instead of 6863 with three
+  players), so host and client had no unit id in common, and the events of the host named objects the client did
+  not find. In six of the seven games the map of the client was the broken one (of both clients in the game with
+  103 of 105 and 112 of 114), in one the map of the host (the port, 22 of 24). The buildings that
+  the client could not place were the missing objects: at 43 s one mill of each computer player, at 85 s also
+  their stores and barracks. (That the different map or the unknown builders stop the placing is an inference.)
+- Proof: one copy alone with the file free gives the ids up to 6863; with the file held open by another program,
+  628 and no environment object. Three copies with the file held only for the host again give clients that
+  lack two objects (991 against 7131, 94 of 96); with a folder for each copy the difference is gone. The case of
+  the first runs, the client's map broken, was not made on purpose; it is read from their logs.
 
-The position sums run apart with the original too (a client moves the
-objects itself between the host's events), so they are no measure of a desynchronisation by themselves.
-Few runs so far: longer games and repeated measurements are still to come.
+Players on computers of their own cannot run into this. Two unchanged copies of the game in one folder can.
 
-Open questions for the port and the desynchronisation goal:
+A game with different maps writes errors without end: the logs of the original grew to 2.5-10 GB in one game.
 
-1. What the two objects are that the host has and the clients do not (objects that never get a package?), and
-   whether the difference stays at two.
-2. Why the clients' game time is ahead of the host's by about two seconds with three copies (5 ms with two):
-   perhaps the host, with the most work and the fewest frames, loses game time when a frame is longer than
-   the step the game allows.
-3. Where a client can leave the host's state for good (an event lost or applied to an object that is not
-   there), and whether `WriteSync` brings it back. The goal: the port as the host keeps clients (the port or
-   the original) in step with packages the original already reads.
+## Open questions
+
+1. In one early game with three copies the paused clients were 1.9 s ahead of the host. It did not come back in
+   any later game, also not with the map broken on purpose (20 ms at 206 and 385 s). Not explained; that host was
+   writing a log of 10 GB at the time.
+2. Fighting, longer games, more players, and a slow or interrupted connection are not measured yet.
+3. Where a client can leave the host's state for good, and whether `WriteSync` brings it back. The goal: the port
+   as the host keeps clients (the port or the original) in step with packages the original already reads. A first
+   candidate: the original only logs different unique ids and plays on; the port could compare the maps after the
+   generation.
