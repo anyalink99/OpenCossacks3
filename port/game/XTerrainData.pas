@@ -297,7 +297,7 @@ const
   DefaultCell: TCell = (A: 0; B: 0; C: $00FF0000; Dirty: False);
 
 { OSWGeometry rounding helpers of the image (Single argument): 0x4A6A5C Round, 0x4A698C Trunc, 0x4A6AA0 Floor,
-  0x4A6A6C Ceil, 0x4A6AF8 Sign }
+  0x4A6A6C Ceil (not a ceiling above zero: 2.5 gives 2), 0x4A6AF8 Sign }
 
 function RoundS(V: Single): Integer;
 begin
@@ -306,23 +306,17 @@ end;
 
 function TruncS(V: Single): Integer;
 begin
-  Result := Trunc(V);
+  Result := OSWGeometry.Sub_004A698C(V);
 end;
 
 function FloorS(V: Single): Integer;
 begin
-  if Frac(V) < 0 then
-    Result := Trunc(V) - 1
-  else
-    Result := Trunc(V);
+  Result := OSWGeometry.Sub_004A6AA0(V);
 end;
 
 function CeilS(V: Single): Integer;
 begin
-  if Frac(V) > 0 then
-    Result := Trunc(V) + 1
-  else
-    Result := Trunc(V);
+  Result := OSWGeometry.Sub_004A6A6C(V);
 end;
 
 function SignS(V: Single): Integer;

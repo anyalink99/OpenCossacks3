@@ -39,11 +39,11 @@ Consequences for every unit:
 - Strings in files and packets keep their original byte encoding: `AnsiString` in the system code page, or
   `WideString`/UTF-16. Nothing is converted to UTF-8 there.
 - `Random` comes from `port/compat/OC3Random`: the Delphi 7 generator, checked against the game executable.
-- Floating point: the original simulation runs on the x87 FPU with 80-bit `Extended` and the Delphi control word
-  `$1332`. Bit-identical results therefore need an x87 target. **`i386-win32` is the main build**: it has
-  the same FPU, 4-byte pointers (so the data layouts match without extra work) and loads the same 32-bit DLLs
-  as the game folder (Steam API, OpenAL, Ogg Vorbis, FMOD). `x86_64-win64` uses SSE2 and a 64-bit
-  `Extended` and needs 64-bit DLLs. Until stage 8 it is a compile check only.
+- Floating point: the original simulation runs on the x87 FPU with 80-bit `Extended`. The Delphi control word is
+  `$1332`; the running game has `$127F` (all exceptions masked, 53-bit precision). Bit-identical results therefore
+  need an x87 target. **`i386-win32` is the main build**: it has the same FPU, 4-byte pointers (so the data layouts
+  match without extra work) and loads the same 32-bit DLLs as the game folder (Steam API, OpenAL, Ogg Vorbis, FMOD).
+  `x86_64-win64` uses SSE2 and a 64-bit `Extended` and needs 64-bit DLLs. Until stage 8 it is a compile check only.
 - No "improvements": changing behaviour, rendering or timing to fix bugs or clean up code is out of scope. Keep
   the original quirks. Performance work is allowed only when the output stays identical.
 - Compatibility gets its own tests (stage 6): round trips of the original files, playback of replays recorded
@@ -57,7 +57,7 @@ Status legend: **done**, **in progress**, **next**, **later**.
 - `OpenCossacks3.exe` (i386-win32) builds from `port/` with no stubs and runs from a copy of the game data without the
   Steam DLLs: the main menu, the settings, the editor with units, buildings and ships, and the start of a single
   player game against computer players.
-- 256 unit tests (`build.py --tests`); 434 routines of the original exe give the same results bit for bit
+- 271 unit tests (`build.py --tests`); 434 routines of the original exe give the same results bit for bit
   (`build.py --diff`).
 - Error reports for players with stacks and the script call stack (`port/diag`); development tools: quiet test
   runs, a checked build, a heaptrc build, the object tour, a frame counter overlay.

@@ -66,6 +66,13 @@ to find out. Short entries; the details live in the commit, the test or `STATUS.
   texts of the original use `D7FloatStr` (`D7FloatToStr`, `D7FormatG`, `D7Format`), checked by `build.py --diff`.
 - The VCL re-reads the locale on `WM_WININICHANGE` (`D7IniChange`); the LCL does not.
 
+- The game does not run under Delphi's x87 control word: the main thread of the original has `$127F` (53 bits, every
+  exception masked) in a game, the port has it too; `build.py --diff` runs both sides under it and under `$1372`.
+- NaN in a comparison: Delphi 7 (`fcomp`, `sahf`, `jb` / `jbe` / `je`) takes it for below and for equal, FPC answers
+  False to everything but `<>`. FPC also turns `not (a >= b)` into `a < b`. So `if a < b then X else Y` of the
+  original is written `if a >= b then Y else X`, and `a = b` as neither below nor above. Look at the operand order
+  of the original's `fcomp`: for `c < x` compiled with the constant first the branch is the other one.
+
 ## Script engine
 
 - The port compiles the debugger hooks into every script (script trace of the error reports). The hooks call the

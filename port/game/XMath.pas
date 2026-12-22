@@ -14,6 +14,11 @@ interface
 uses
   SysUtils, OSWVectorTypes, OSWVectorLists;
 
+const
+  { 0x8F5CC4. Not named EPSILON: OSWGeometry has an EPSILON of its own (0x8F4BD4, 1e-40), and a unit that sees both
+    would take either of them without a warning }
+  cXMathEpsilon: Single = 1e-5;
+
 type
   TVector2f = array[0..1] of Single;
   { quadrangle: four corners (12-byte affine vectors) }
@@ -125,7 +130,6 @@ const
   FullTiles: array[0..1] of Byte = ($00, $0F);
   FullTilesExt: array[0..17] of Byte = ($00, $0F, $10, $11, $12, $13, $14, $15, $16, $17, $18, $19, $1A, $1B,
     $1C, $1D, $1E, $1F);
-  EPSILON: Single = 1e-5;               { 0x8F5CC4 }
   LINE_TOLERANCE: Single = 1e-10;       { 0x8F5CD4 }
   ZVector: TAffineVector = (0, 0, 1);   { 0x8F4A80 (through 0x8FC358) }
   NullHmgPoint: TAffineVector = (0, 0, 0); { 0x8F4A98, first three components }
@@ -180,7 +184,8 @@ end;
 function Sub_0050DBF0(Sine, Cosine: Single): Single;
 begin
   Result := Sub_004A67B8(Sub_004A6E64(Cosine, -1, 1));
-  if Sine < 0 then
+  if Sine >= 0 then
+  else                                      { NaN too }
     Result := -Result;
   Result := Sub_004A6530(Result);
 end;
@@ -312,7 +317,8 @@ begin
   begin
     Result := False;
     D := Sub_0050DFE0(X2 - X1, Y2 - Y1, X3 - X4, Y3 - Y4);
-    if Abs(D) > 1E-5 then
+    if 1E-5 >= Abs(D) then
+    else                                    { NaN too: X, Y are NaN and the result is True }
     begin
       T := Sub_0050DFE0(X2 - X1, Y2 - Y1, X3 - X1, Y3 - Y1) / D;
       X := (1 - T) * X3 + T * X4;
@@ -687,7 +693,11 @@ end;
 
 function Sub_0050FBB4(Value, Minimum, Maximum: Single): Boolean;
 begin
-  Result := (Minimum <= Maximum) and (Minimum <= Value) and (Value <= Maximum);
+  { fcomp, ja: NaN counts as below or equal }
+  if (Minimum > Maximum) or (Minimum > Value) or (Value > Maximum) then
+    Result := False
+  else
+    Result := True;
 end;
 
 function Sub_0050FBE4(A, B: LongInt; X, Y: Single): Single;
@@ -759,7 +769,11 @@ end;
 
 function Sub_0050FD08(const A, B: TAffineVector; Epsilon: Single): Boolean;
 begin
-  Result := (Abs(A[0] - B[0]) < Epsilon) and (Abs(A[1] - B[1]) < Epsilon) and (Abs(A[2] - B[2]) < Epsilon);
+  { fcomp, jae: NaN counts as below }
+  if (Abs(A[0] - B[0]) >= Epsilon) or (Abs(A[1] - B[1]) >= Epsilon) or (Abs(A[2] - B[2]) >= Epsilon) then
+    Result := False
+  else
+    Result := True;
 end;
 
 function Sub_0050FD4C(const A, B: TAffineVector): Boolean;
@@ -924,7 +938,7 @@ begin
       for J := 0 to 3 do
       begin
         D := Sub_004A5D98(A[I], A[(I + 1) mod 4], B[J], B[(J + 1) mod 4]);
-        if D < EPSILON then
+        if D < cXMathEpsilon then
         begin
           Result := True;
           Exit;
@@ -1049,7 +1063,7 @@ begin
   A14 := Sqrt(Sqr(P20 - P14) + Sqr(P1C - P10));
   if (P18 + P0C > A14) and (Abs(P18 - P0C) < A14) then
   begin
-    if Abs(P20 - P14) > EPSILON then
+    if Abs(P20 - P14) > cXMathEpsilon then
     begin
       A18 := (P1C - P10) * -2.0;
       A1C := Sqr(P20) - Sqr(P14) + Sqr(P1C) - Sqr(P10) + Sqr(P0C) - Sqr(P18);
@@ -1063,7 +1077,7 @@ begin
       X2 := (-AC - Sqrt(Sqr(AC) - 4.0 * A8 * A10)) / (2.0 * A8);
       Y2 := A18 * X2 + A1C;
     end
-    else if Abs(P1C - P10) > EPSILON then
+    else if Abs(P1C - P10) > cXMathEpsilon then
     begin
       X1 := Sqr(P18) - Sqr(P0C) - Sqr(P1C) + Sqr(P10);
       X1 := X1 / ((P1C - P10) * -2.0);

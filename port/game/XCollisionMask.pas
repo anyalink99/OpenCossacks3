@@ -638,10 +638,10 @@ end;
 
 function Sub_0084B0DC(V: Single): Single;
 begin
-  if V < 0 then
-    Result := -1
-  else
-    Result := 1;
+  if V >= 0 then
+    Result := 1
+  else                                      { NaN too }
+    Result := -1;
 end;
 
 function TXCollisionInterface.Sub_0084B10C(const P, Dir: TAffineVector; Dist: Single;
@@ -739,10 +739,10 @@ end;
 
 function Sub_0084B66C(V: Single): Single;
 begin
-  if V < 0 then
-    Result := -1
-  else
-    Result := 1;
+  if V >= 0 then
+    Result := 1
+  else                                      { NaN too }
+    Result := -1;
 end;
 
 function TXCollisionInterface.Sub_0084B714(const P, Dir: TAffineVector; Dist: Single;
@@ -846,10 +846,10 @@ end;
 
 function Sub_0084BC5C(V: Single): Single;
 begin
-  if V < 0 then
-    Result := -1
-  else
-    Result := 1;
+  if V >= 0 then
+    Result := 1
+  else                                      { NaN too }
+    Result := -1;
 end;
 
 function TXCollisionInterface.Sub_0084BC8C(const First, Last: TAffineVector; var Hit: TAffineVector): Byte;

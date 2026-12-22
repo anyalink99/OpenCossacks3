@@ -1029,7 +1029,8 @@ var
       L28 := Sqrt(Sqr(LC4[0] - L30) + Sqr(LC4[2] - L34));
       L2C := OSWGeometry.Sub_004A64F4(OSWGeometry.Sub_004A67D4((DecalHeight(FPrevDecalInfo) / 2.0 -
         FPrevDecalInfo.FStartTurnDepth) * Info.FScale / L28) * 2.0);
-      if not (L2C > Info.FTurnStep) then
+      if L2C > Info.FTurnStep then
+      else                                  { NaN too (0x808A5C, ja): the crossing nearer than the offset }
         L2C := Info.FTurnStep;
     end
     else
@@ -1110,7 +1111,8 @@ begin
         Continue;
       end;
       D1 := XMath.Sub_005103E0(LC4, List.Sub_004A9D98(I + 1));
-      if not (XMath.Sub_005103E0(LC4, List.Sub_004A9D98(I + 2)) > D1) then
+      if XMath.Sub_005103E0(LC4, List.Sub_004A9D98(I + 2)) > D1 then
+      else                                  { NaN too (0x808AE3, jbe) }
       begin
         FDecalList.Sub_0089DD90(LC);
         FDecalInfoList.Sub_0089DD90(S);

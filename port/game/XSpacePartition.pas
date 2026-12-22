@@ -490,15 +490,8 @@ begin
 end;
 
 procedure NormalizeVector(var V: TAffineVector);                   { 4A328C }
-var
-  L: Single;
 begin
-  L := Sqrt(V[0] * V[0] + V[1] * V[1] + V[2] * V[2]);
-  if L <> 0 then
-  begin
-    L := 1 / L;
-    V[0] := V[0] * L; V[1] := V[1] * L; V[2] := V[2] * L;
-  end;
+  OSWGeometry.Sub_004A328C(V);
 end;
 
 function VectorScale(const V: TAffineVector; F: Single): TAffineVector; { 4A368C }
@@ -534,43 +527,24 @@ begin
 end;
 
 function PointSegmentClosestPoint(const P, S0, S1: TAffineVector): TAffineVector; { 4A5A20 }
-var
-  D, W: TAffineVector;
-  C1, C2, T: Single;
 begin
-  D := VectorSubtract(S1, S0);
-  W := VectorSubtract(P, S0);
-  C1 := W[0] * D[0] + W[1] * D[1] + W[2] * D[2];
-  if C1 <= 0 then
-    Result := S0
-  else
-  begin
-    C2 := D[0] * D[0] + D[1] * D[1] + D[2] * D[2];
-    if C2 <= C1 then
-      Result := S1
-    else
-    begin
-      T := C1 / C2;
-      Result[0] := S0[0] + D[0] * T; Result[1] := S0[1] + D[1] * T; Result[2] := S0[2] + D[2] * T;
-    end;
-  end;
+  Result := OSWGeometry.Sub_004A5A20(P, S0, S1);
 end;
 
-function FloorInt(V: Single): Integer;                              { 4A698C (fistp, round-down mode) }
+function TruncInt(V: Single): Integer;                              { 4A698C (fistp, towards zero: $1F3F) }
 begin
-  Result := Trunc(V);
-  if Frac(V) < 0 then Dec(Result);
+  Result := OSWGeometry.Sub_004A698C(V);
 end;
 
-function CeilInt(V: Single): Integer;                               { 4A6A6C }
+{ 4A6A6C: the part towards zero, one more when the rest is negative. Not a ceiling: 2.5 gives 2 }
+function CeilInt(V: Single): Integer;
 begin
-  Result := FloorInt(V);
-  if V - Result > 0 then Inc(Result);
+  Result := OSWGeometry.Sub_004A6A6C(V);
 end;
 
 function MinFloat(A, B: Single): Single;                            { 4A6B7C }
 begin
-  if A < B then Result := A else Result := B;
+  if A >= B then Result := B else Result := A;      { NaN: A }
 end;
 
 function MaxFloat(A, B: Single): Single;                            { 4A6BEC }
@@ -1761,10 +1735,10 @@ begin
   if G.FSectors = nil then Exit;
   HX := (G.FCountX div 2) * G.FSectorWidth + (G.FCountX mod 2) * 0.5 * G.FSectorWidth;
   HY := (G.FCountY div 2) * G.FSectorHeight + (G.FCountY mod 2) * 0.5 * G.FSectorHeight;
-  X0 := FloorInt((B.Min[G.FColumnAxis] + HX) / G.FSectorWidth);
-  Y0 := FloorInt((B.Min[G.FRowAxis] + HY) / G.FSectorHeight);
-  X1 := FloorInt((B.Max[G.FColumnAxis] + HX) / G.FSectorWidth);
-  Y1 := FloorInt((B.Max[G.FRowAxis] + HY) / G.FSectorHeight);
+  X0 := TruncInt((B.Min[G.FColumnAxis] + HX) / G.FSectorWidth);
+  Y0 := TruncInt((B.Min[G.FRowAxis] + HY) / G.FSectorHeight);
+  X1 := TruncInt((B.Max[G.FColumnAxis] + HX) / G.FSectorWidth);
+  Y1 := TruncInt((B.Max[G.FRowAxis] + HY) / G.FSectorHeight);
   if X0 < 0 then X0 := 0 else if G.FCountX <= X0 then X0 := G.FCountX - 1;
   if Y0 < 0 then Y0 := 0 else if G.FCountY <= Y0 then Y0 := G.FCountY - 1;
   if X1 < 0 then X1 := 0 else if G.FCountX <= X1 then X1 := G.FCountX - 1;
@@ -2537,14 +2511,14 @@ end;
 
 function TXSpacePartition.CellX(Value: Single): Integer;                         { 822048 }
 begin
-  Result := FloorInt((FCountX div 2 * FSectorWidth + Value + FCountX mod 2 * 0.5 * FSectorWidth) / FSectorWidth);
+  Result := TruncInt((FCountX div 2 * FSectorWidth + Value + FCountX mod 2 * 0.5 * FSectorWidth) / FSectorWidth);
   if Result >= FCountX then Result := FCountX - 1
   else if Result < 0 then Result := 0;
 end;
 
 function TXSpacePartition.CellY(Value: Single): Integer;                         { 8220C4 }
 begin
-  Result := FloorInt((FCountY div 2 * FSectorHeight + Value + FCountY mod 2 * 0.5 * FSectorHeight) / FSectorHeight);
+  Result := TruncInt((FCountY div 2 * FSectorHeight + Value + FCountY mod 2 * 0.5 * FSectorHeight) / FSectorHeight);
   if Result >= FCountY then Result := FCountY - 1
   else if Result < 0 then Result := 0;
 end;

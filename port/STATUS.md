@@ -5,8 +5,8 @@
 | Game units in `port/game` | all units of the inventory, `FileLWO` included; no `PORT: TODO` stubs |
 | Full program `OpenCossacks3.lpr` (`OpenCossacks3.exe`, settings in `OpenCossacks3.ini`) | builds and links for `i386-win32` (release, `--debug`, `--checks`, `--heaptrc`); `x86_64-win64` is a compile check |
 | Runs | from a copy of the game data without the Steam DLLs: the main menu, the settings, the editor (units, buildings, ships, minimap; the object tour of 892 objects runs clean), the start of a single player game with computer players |
-| Unit tests `port/tests` | 256, all pass (`build.py --tests`; one test with each fix) |
-| Differential harness | 434 routines of the original exe against the port's, 0 differ (`build.py --diff`) |
+| Unit tests `port/tests` | 271, all pass (`build.py --tests`; one test with each fix) |
+| Differential harness | 434 routines of the original exe against the port's, 0 differ under both control words (`build.py --diff`) |
 | Performance | slower than the original, most with many objects on the map; `tools/port/BENCH.md` |
 | Compatibility layer `port/compat` | sockets, UDP, OpenAL, Ogg Vorbis, FMOD 3, zlib, Unicode controls, Delphi 7 `Random` |
 | Original forms `port/forms` | 14 `.lfm`, all stream into LCL |
@@ -26,7 +26,6 @@
   only on old AMD CPUs.
 - At the exit about 111 MB in 243,000 blocks are not freed (heaptrc); how much of it the original leaves too is not
   known.
-- The bytes that the script code generator emits have not yet been compared with the original's output.
 
 ## Next steps
 
@@ -170,6 +169,29 @@ The sections below record the work as it went, oldest first; numbers in them are
   (OSWWin32Viewer.ApplicationActivationIsStale, TestActivation). Not run in quiet tests (changes the display mode).
 - Open: after the cannon AV the user's error window took clicks but its edit did not repaint (child paints
   stayed at 10); an AV per frame in a quiet run (also inside glNewList) did not reproduce it.
+
+## The code of the scripts (2026-12-22)
+- The code that the script compiler emits is the original's: 2744 routines of all state machine files and of the
+  global code, 11.3 MB, no difference after the addresses are named (`tools/port/scriptcode.py`,
+  `tools/port/SCRIPTCODE.md`). The calls of the debugger hooks (script trace) are the only addition.
+- `GameObjectDoProgressByHandle` was a register call: it took what EAX held for the handle and left its argument on
+  the stack (0x657080, `ret 4`; TestScriptFunctions). No script of the game calls it, mods can.
+- The text of a float constant is Delphi 7's `FloatToStr` (0x41D16C; TestScriptConstants). Script code does not use it.
+- `GetGameObjectDefScalePropsByHandle` is registered in its place in the original's order (TestScriptFunctions).
+
+## NaN and the control word of the game (2026-12-22)
+- The game runs with every x87 exception masked (`$127F`), so x / 0 and the square root of a negative number go on
+  as NaN. `build.py --diff` runs `$1372` and `$127F` at the same time; under `$127F` 26 routines differed, 8 more
+  with 20000 inputs of another seed (`--inputs 20000 --seed 5EED --parts 3`). All follow the original's jumps now
+  (OSWGeometry, XMath, XCollisionMask, D7Val; TestMaskedFPU). The rule is in `KNOWLEDGE.md`.
+- XSpacePartition and XTerrainData had their own versions of some geometry routines. `Ceil` (0x4A6A6C) is not a
+  ceiling above zero (2.5 gives 2): the sector count of an uneven map width and the brush span of a ramp were one
+  step too large. The ray of `BBIntersectsRay` had a length rounded to Single (TestMaskedFPU).
+- XDecalSet: a turn that is too sharp gives NaN and takes the turn step (0x808A5C), as in the original. No test.
+- The harness crashed with 6000 inputs: the guarded memory of the zlib tests stayed on for the routines after them
+  and its table of blocks ran over. It is given back after every call.
+- Open: float comparisons of the other units have not been checked for NaN. Known in XGroup: `PointInCone` and
+  `Segments2DIntersect` (0x510414, 0x50DFF8) and four `VAngleCosine(..) < 0` after 0x7BB64F.
 
 ## Checked development build
 - `python tools/port/build.py --program Cossacks.lpr --target win32 --checks` builds a debug variant with run-time

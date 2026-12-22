@@ -519,8 +519,12 @@ on the host too.
 
 ### 4.12 Floating point
 
-- Both programs run the x87 with 64-bit mantissa and all exceptions masked (control word $133F; OpenGL start
-  0x4BDD10). A graphics driver could change the precision; nothing sets it back per frame. **Open**, not seen so far.
+- Both programs set the x87 to 64-bit mantissa and all exceptions masked (control word $133F; OpenGL start 0x4BDD10).
+  **Measured in the running game:** the main thread has $127F in both programs, a 53-bit mantissa. A library changes it
+  after the start (probably the graphics driver, inferred), and nothing sets it back. So two computers can calculate
+  with different precision, with the original too.
+- All exceptions are masked, so a calculation goes on with NaN and infinity. Delphi 7 and FPC compile comparisons
+  differently for NaN: a branch can go the other way in the port. **Proven** (`KNOWLEDGE.md`).
 - Positions are stored as Single, intermediate values are extended. Two *original* programs give equal results for
   equal input; the input (frame time) is never equal.
 - Packed values: an X or Z in a package has 16 bits from -512 to 512, a step of 0.0156 (0x8FA518, 0x8FA51C). It is
@@ -895,7 +899,7 @@ sum of the hit point differences; first moment of a different next id; bytes per
 5. Does the public server keep one order for all clients at the moment the host is lost? (T11)
 6. The group routines marked "not read" in 5.2, and behaviours and the polygon test of the camera: is there a rounding
    that matters? (T15)
-7. Does a graphics driver change the x87 precision while the game runs?
+7. Which library changes the x87 precision (4.12), and is it the same on every computer?
 8. Variables without a start value: neither the port nor the scripts were searched for them in full.
 9. Text form of floating point values in parser messages between port and original, also with a comma locale.
 10. The trade and gate packages, the balloon, ships and the scenario events were read less deeply than the rest.

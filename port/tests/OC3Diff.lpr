@@ -5,8 +5,11 @@ program OC3Diff;
     python tools/port/build.py --diff
   The exe is read from OC3_ORIG_EXE or <OC3_GAME_DIR or .local/port/game>/cossacks_gog.exe; when it is
   missing the run is skipped (exit 0). Options: -n <count> inputs per routine (default 4000), -v all mismatches,
-  -only <name part>, -show <n> (print the first n results of both sides). Exit code 1 when a routine differs. Both sides run under the control word of the game
-  ($1372); an exception of a side is part of its result. }
+  -only <name part>, -show <n> (print the first n results of both sides), -cw <hex> (the x87 control word of both
+  sides). Exit code 1 when a routine differs. The default control word $1372 lets NaN, infinity and a division by
+  zero raise an exception, which is part of the result of a side; so it does not compare what happens after them.
+  The running game has $127F: all exceptions masked, 53-bit precision. -seed <hex> gives other inputs, -part <k>/<n>
+  takes every n-th routine from the k-th on. }
 
 {$mode delphi}
 {$asmmode intel}
@@ -19,9 +22,14 @@ uses
   D7StrUtils, ValueReader, OSWParticleFX, XSpacePartition, OSWScene, OSWUtils, OSWZipFile, ZLib, Classes, XColorTable, XCollisionMask, OSWPerlinNoise, OSWSpline;
 
 const
-  cCW = $1372;        { the game's control word, around the calls of both sides }
   cHarnessCW = $133F; { the harness itself: all exceptions masked (printing a NaN input must not raise) }
   MaxItems = 24;
+
+var
+  CallCW: Word = $1372;  { the control word around the calls of both sides (-cw) }
+  SeedOption: LongWord = 0; { other inputs (-seed) }
+  Part: Integer = 0;        { only every Parts-th routine, from the Part-th on (-part) }
+  Parts: Integer = 1;
 
 type
   TItem = record
@@ -5140,15 +5148,21 @@ var
   ZErrorRec: array[0..1] of Pointer = (nil, @ZErrorText);
   GuardBlocks: array[0..255] of TGuardBlock;
   GuardCount: Integer;
+  GuardOn: Boolean = False;     { the original has the guarded memory (GuardBegin until the end of the call) }
 
 { the memory of the original for these tests: every block ends right before a page without access (rounded to 4
   bytes), because its inflate runs far past its window on some damaged streams; what a raise leaves behind is
-  released by GuardEnd }
+  released by GuardEnd (RunSide calls it after every call) }
 function ZGetMem(Size: Integer): Pointer;
 var
   N: Integer;
   P: PByte;
 begin
+  if GuardCount > High(GuardBlocks) then
+  begin
+    WriteLn('OC3Diff: more than ', Length(GuardBlocks), ' guarded blocks in one call');
+    Halt(2);
+  end;
   N := (Size + 4095) and not 4095;
   P := VirtualAlloc(nil, N + 4096, MEM_RESERVE, PAGE_NOACCESS);
   VirtualAlloc(P, N, MEM_COMMIT, PAGE_READWRITE);
@@ -5199,11 +5213,16 @@ begin
     Dec(GuardCount);
     VirtualFree(GuardBlocks[GuardCount].Region, 0, MEM_RELEASE);
   end;
+  { the ordinary memory again: the routines after the zlib ones would fill GuardBlocks and run past its end }
+  if GuardOn then
+    SetOrigMemory;
+  GuardOn := False;
 end;
 
 procedure GuardBegin;
 begin
   GuardEnd;
+  GuardOn := True;
   OrigPokeLong($8F2044, LongWord(PtrUInt(@ZGetMem)));
   OrigPokeLong($8F2048, LongWord(PtrUInt(@ZFreeMem)));
   OrigPokeLong($8F204C, LongWord(PtrUInt(@ZReallocMem)));
@@ -5853,12 +5872,14 @@ begin
   GI := @I;
   GO := @O;
   GPasExc := '';
-  ResetFPU(cCW);
+  ResetFPU(CallCW);
   OrigRaised := '';
   OrigImportRet := 0;
   GuardActive := True;
   C := GuardedCallRun;
   GuardActive := False;
+  if GuardOn then
+    GuardEnd;
   if (C = $E0465043) and (OrigRaised <> '') then
     O.Exc := AnsiString(OrigRaised)   { a raise of the original: its class }
   else if (C = $E0465043) and (OrigImportRet <> 0) then
@@ -5884,7 +5905,9 @@ var
 begin
   Result := 0;
   Shown := 0;
-  Seed := $2545F491 xor T.Addr;
+  Seed := $2545F491 xor T.Addr xor SeedOption;
+  if Seed = 0 then
+    Seed := 1;                { xorshift stays at 0 }
   for K := 0 to Count - 1 do
   begin
     FillChar(I.F, SizeOf(I.F), 0);
@@ -5978,6 +6001,22 @@ begin
     end
     else if ParamStr(K) = '-v' then
       Verbose := True
+    else if ParamStr(K) = '-cw' then
+    begin
+      Inc(K);
+      CallCW := StrToInt('$' + ParamStr(K));
+    end
+    else if ParamStr(K) = '-seed' then
+    begin
+      Inc(K);
+      SeedOption := LongWord(StrToInt64('$' + ParamStr(K)));
+    end
+    else if ParamStr(K) = '-part' then
+    begin
+      Inc(K);
+      Part := StrToInt(Copy(ParamStr(K), 1, Pos('/', ParamStr(K)) - 1)) - 1;
+      Parts := StrToInt(Copy(ParamStr(K), Pos('/', ParamStr(K)) + 1, 9));
+    end
     else if ParamStr(K) = '-only' then
     begin
       Inc(K);
@@ -6000,6 +6039,8 @@ begin
   for K := 0 to High(Tests) do
   begin
     if (Only <> '') and (Pos(Only, LowerCase(Tests[K].Name)) = 0) then
+      Continue;
+    if K mod Parts <> Part then
       Continue;
     WriteLn(Format('%-34s 0x%.6X', [Tests[K].Name, Tests[K].Addr]));
     KnownCount := 0;

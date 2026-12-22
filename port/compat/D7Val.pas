@@ -118,7 +118,18 @@ var
 begin
   if E < 0 then
   begin
+{$PUSH}{$Q-}{$R-}
     E := -E;
+{$POP}
+    if E = Low(Integer) then
+    begin
+      { the original goes on with $80000000 and divides by a value far behind its table, by 0 where the memory
+        is empty }
+      N := 0;
+      R := R / N;
+      Result := R;
+      Exit;
+    end;
     if E >= $1400 then
     begin
       Result := 0;

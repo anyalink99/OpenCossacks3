@@ -1136,10 +1136,13 @@ var
   D: Single;
 begin
   D := Stop - Start;
-  if D > cXPi then
-    D := -D - c2PI
-  else if D < -cXPi then
-    D := D + c2PI;
+  if cXPi >= D then                         { fld Pi, fcomp D, jae: NaN goes to the other branch }
+  begin
+    if -cXPi > D then
+      D := D + c2PI;
+  end
+  else
+    D := -D - c2PI;
   Result := D * T + Start;
 end;
 
@@ -1523,7 +1526,7 @@ begin
   Result := False;
   for J := 0 to 3 do
     for I := 0 to 3 do
-      if M1[I][J] <> M2[I][J] then Exit;
+      if (M1[I][J] < M2[I][J]) or (M1[I][J] > M2[I][J]) then Exit;      { jne: NaN counts as equal }
   Result := True;
 end;
 
@@ -2009,13 +2012,13 @@ var
   Det: Single;
 begin
   Det := Sub_004A4B7C(M);
-  if Abs(Det) < EPSILON then
-    M := IdentityHmgMatrix
-  else
+  if Abs(Det) >= EPSILON then
   begin
     Sub_004A4C3C(M);
     Sub_004A4F8C(M, 1 / Det);
-  end;
+  end
+  else                                      { NaN too }
+    M := IdentityHmgMatrix;
 end;
 
 procedure Sub_004A5110(const Src: TMatrix; var Dest: TMatrix; var Scale: Single);
@@ -2036,13 +2039,13 @@ var
   Scale: Single;
 begin
   Scale := Sub_004A3278(M[0]);
-  if Abs(Scale) < EPSILON then
+  if Abs(Scale) >= EPSILON then
+    Scale := 1.0 / Scale
+  else                                      { NaN too }
   begin
     Result := IdentityHmgMatrix;
     Exit;
-  end
-  else
-    Scale := 1.0 / Scale;
+  end;
   Result[0][3] := 0;
   Result[1][3] := 0;
   Result[2][3] := 0;
@@ -2062,11 +2065,15 @@ var
   Prhs, PSol: TVector;
   Row0, Row1, Row2, PDum3: TAffineVector;
   F: Single;
+  C: Extended;
   I, J: Integer;
 begin
   Result := False;
   LocMat := M;
-  if LocMat[3][3] = 0 then Exit;
+  { fcomp, je / jne: NaN counts as equal, so it is "< or >" here and not "<>" }
+  if (LocMat[3][3] < 0) or (LocMat[3][3] > 0) then
+  else
+    Exit;
   for I := 0 to 3 do
     for J := 0 to 3 do
       LocMat[I][J] := LocMat[I][J] / LocMat[3][3];
@@ -2074,8 +2081,12 @@ begin
   for I := 0 to 2 do
     PLongWord(@PMat[I][3])^ := 0;
   PMat[3][3] := 1;
-  if Sub_004A4B7C(PMat) = 0 then Exit;
-  if (LocMat[0][3] <> 0) or (LocMat[1][3] <> 0) or (LocMat[2][3] <> 0) then
+  F := Sub_004A4B7C(PMat);
+  if (F < 0) or (F > 0) then
+  else
+    Exit;
+  if (LocMat[0][3] < 0) or (LocMat[0][3] > 0) or (LocMat[1][3] < 0) or (LocMat[1][3] > 0) or
+    (LocMat[2][3] < 0) or (LocMat[2][3] > 0) then
   begin
     Prhs[0] := LocMat[0][3];
     Prhs[1] := LocMat[1][3];
@@ -2131,7 +2142,8 @@ begin
   Tran[5] := Tran[5] / Tran[2];
 
   PDum3 := Sub_004A2A60(Row1, Row2);
-  if Sub_004A29D0(Row0, PDum3) < 0 then
+  if Sub_004A29D0(Row0, PDum3) >= 0 then
+  else                                      { NaN too }
   begin
     for I := 0 to 2 do
       Tran[I] := -Tran[I];
@@ -2141,7 +2153,8 @@ begin
   end;
 
   Tran[7] := Sub_004A67D4(-Row0[2]);
-  if X87Cos(Tran[7]) <> 0 then
+  C := X87Cos(Tran[7]);
+  if (C < 0) or (C > 0) then
   begin
     Tran[6] := Sub_004A6838(Row1[2], Row2[2]);
     Tran[8] := Sub_004A6838(Row0[1], Row0[0]);
@@ -2299,7 +2312,8 @@ begin
   Factor := Numerator / Denominator;
   if Factor > 1 then
     Factor := 1
-  else if Factor < 0 then
+  else if Factor >= 0 then
+  else                                      { NaN too: a segment of no length }
     Factor := 0;
   Result := Sub_004A2338(SegmentStart, Sub_004A368C(Direction, Factor));
 end;
@@ -2341,44 +2355,57 @@ begin
   begin
     SN := B * E - C * D;
     TN := A * E - B * D;
-    if SN < 0 then
+    { "x >= 0 .. else" and not "x < 0": the original's jae sends NaN to the branch of the negative numbers }
+    if SN >= 0 then
+    begin
+      if SN > SD then
+      begin
+        SN := SD;
+        TN := E + B;
+        TD := C;
+      end;
+    end
+    else
     begin
       SN := 0;
       TN := E;
       TD := C;
-    end
-    else if SN > SD then
-    begin
-      SN := SD;
-      TN := E + B;
-      TD := C;
     end;
   end;
-  if TN < 0 then
+  if TN >= 0 then
   begin
-    TN := 0;
-    if -D < 0 then
-      SN := 0
-    else if -D > A then
-      SN := SD
-    else
+    if TN > TD then
     begin
-      SN := -D;
-      SD := A;
+      TN := TD;
+      if -D + B >= 0 then
+      begin
+        if -D + B > A then
+          SN := SD
+        else
+        begin
+          SN := -D + B;
+          SD := A;
+        end;
+      end
+      else
+        SN := 0;
     end;
   end
-  else if TN > TD then
+  else
   begin
-    TN := TD;
-    if -D + B < 0 then
-      SN := 0
-    else if -D + B > A then
-      SN := SD
-    else
+    TN := 0;
+    if -D >= 0 then
     begin
-      SN := -D + B;
-      SD := A;
-    end;
+      if -D > A then
+        SN := SD
+      else
+      begin
+        SN := -D;
+        SD := A;
+      end;
+    end
+    else
+      SN := 0;
   end;
   if Abs(SN) < SmallNumber then
     SC := 0
@@ -2519,6 +2546,7 @@ end;
 function Sub_004A61C8(const X, Y, Z: Single; Order: TEulerOrder): TQuaternion;
 var
   GimbalLock: Boolean;
+  Angle: Single;
   Q1, Q2: TQuaternion;
 begin
   { 0x4A61D4..0x4A61F0: the original normalises X, Y and Z and drops the results (fstp st(0)); the calls stay
@@ -2527,12 +2555,16 @@ begin
   Sub_004A65BC(Y);
   Sub_004A65BC(Z);
   case Ord(Order) of
-    0, 5: GimbalLock := Abs(Abs(Y) - c90) <= EPSILON2;
-    1, 3: GimbalLock := Abs(Abs(Z) - c90) <= EPSILON2;
-    2, 4: GimbalLock := Abs(Abs(X) - c90) <= EPSILON2;
+    0, 5: Angle := Y;
+    1, 3: Angle := Z;
+    2, 4: Angle := X;
   else
-    GimbalLock := False;
+    Angle := 0;                             { no gimbal lock }
   end;
+  if Abs(Abs(Angle) - c90) > EPSILON2 then
+    GimbalLock := False
+  else                                      { setbe: NaN too }
+    GimbalLock := True;
   if GimbalLock then
   begin
     case Ord(Order) of
@@ -2587,15 +2619,21 @@ begin
 end;
 
 function Sub_004A6410(const Base, Exponent: Single): Single;
+var
+  Whole: Extended;
 begin
   if PLongWord(@Exponent)^ = 0 then
     Result := cOne
   else if (PLongWord(@Base)^ = 0) and (Exponent > 0) then
     Result := cZero
-  else if Sub_004A69CC(Exponent) = Exponent then
-    Result := Sub_004A648C(Base, Sub_004A6A5C(Exponent))
   else
-    Result := D7Exp(Exponent * Ln(Base));   { System.@EXP 0x403414 }
+  begin
+    Whole := Sub_004A69CC(Exponent);
+    if (Whole < Exponent) or (Whole > Exponent) then
+      Result := D7Exp(Exponent * Ln(Base))  { System.@EXP 0x403414 }
+    else                                    { jne: NaN counts as equal }
+      Result := Sub_004A648C(Base, Sub_004A6A5C(Exponent));
+  end;
 end;
 
 function Sub_004A64B8(const Degrees: Extended): Extended;
@@ -2818,15 +2856,21 @@ end;
 function Sub_004A6A6C(const V: Single): Integer;
 begin
   Result := X87TruncToInt(V);
-  if Sub_004A69FC(V) < 0 then
-    Inc(Result);
+  if Sub_004A69FC(V) >= 0 then              { NaN: goes on }
+    Exit;
+{$PUSH}{$Q-}{$R-}
+  Inc(Result);
+{$POP}
 end;
 
 function Sub_004A6AA0(const V: Single): Integer;
 begin
   Result := X87TruncToInt(V);
-  if Sub_004A69FC(V) < 0 then
-    Dec(Result);
+  if Sub_004A69FC(V) >= 0 then              { NaN: goes on }
+    Exit;
+{$PUSH}{$Q-}{$R-}
+  Dec(Result);                              { out of range: $80000000 becomes $7FFFFFFF }
+{$POP}
 end;
 
 function Sub_004A6AD4(const V: Single): Integer;
@@ -2838,28 +2882,39 @@ end;
 
 function Sub_004A6AF8(const V: Single): Integer;
 begin
-  if V < 0 then
-    Result := -1
-  else if V > 0 then
-    Result := 1
-  else
-    Result := 0;
+  if V >= 0 then
+  begin
+    if V > 0 then
+      Result := 1
+    else
+      Result := 0;
+  end
+  else                                      { NaN too }
+    Result := -1;
 end;
 
 function Sub_004A6B30(const X, A, B: Single): Boolean;
 begin
-  if A < B then
-    Result := (A <= X) and (X <= B)
+  { fcomp, jae / ja: NaN counts as below or equal }
+  if A >= B then
+  begin
+    if (B > X) or (X > A) then
+      Result := False
+    else
+      Result := True;
+  end
+  else if (A > X) or (X > B) then
+    Result := False
   else
-    Result := (B <= X) and (X <= A);
+    Result := True;
 end;
 
 function Sub_004A6B7C(const A, B: Single): Single;
 begin
-  if A < B then
-    Result := A
-  else
-    Result := B;
+  if A >= B then
+    Result := B
+  else                                      { NaN too }
+    Result := A;
 end;
 
 function Sub_004A6BA4(const A, B: Extended): Extended;
@@ -2880,10 +2935,10 @@ end;
 
 function Sub_004A6C14(const A, B: Extended): Extended;
 begin
-  if B < A then
-    Result := A
-  else
-    Result := B;
+  if B >= A then
+    Result := B
+  else                                      { NaN too }
+    Result := A;
 end;
 
 function Sub_004A6C5C(const A, B, C: Single): Single;
@@ -2892,19 +2947,19 @@ begin
   begin
     if A >= C then
       Result := A
-    else if C < B then
-      Result := B
-    else
-      Result := C;
+    else if C >= B then
+      Result := C
+    else                                    { NaN too }
+      Result := B;
   end
   else
   begin
     if B >= C then
       Result := B
-    else if C < A then
-      Result := A
-    else
-      Result := C;
+    else if C >= A then
+      Result := C
+    else                                    { NaN too }
+      Result := A;
   end;
 end;
 
@@ -2981,20 +3036,23 @@ end;
 { x87 path only (vSIMD = 0). }
 function Sub_004A6E64(const AValue, AMin, AMax: Single): Single;
 begin
-  if AValue < AMin then
-    Result := AMin
-  else if AValue > AMax then
-    Result := AMax
-  else
-    Result := AValue;
+  if AValue >= AMin then
+  begin
+    if AValue > AMax then
+      Result := AMax
+    else
+      Result := AValue;
+  end
+  else                                      { NaN too }
+    Result := AMin;
 end;
 
 function Sub_004A6EC8(const AValue, AMin: Single): Single;
 begin
-  if AValue < AMin then
-    Result := AMin
-  else
-    Result := AValue;
+  if AValue >= AMin then
+    Result := AValue
+  else                                      { NaN too }
+    Result := AMin;
 end;
 
 function Sub_004A6EF0(const XP, YP: array of Single; const X, Y: Single): Boolean;
@@ -3052,15 +3110,15 @@ begin
   A := PSingleArray4(@QStart);
   B := PSingleArray4(@QEnd);
   CosOm := A^[0] * B^[0] + A^[1] * B^[1] + A^[2] * B^[2] + A^[3] * B^[3];
-  if CosOm < 0 then
+  if CosOm >= 0 then
+    for I := 0 to 3 do
+      To1[I] := B^[I]
+  else                                      { NaN too }
   begin
     CosOm := -CosOm;
     for I := 0 to 3 do
       To1[I] := -B^[I];
-  end
-  else
-    for I := 0 to 3 do
-      To1[I] := B^[I];
+  end;
   if (cOneSingle - CosOm) > EPSILON2 then
   begin
     Omega := Sub_004A677C(CosOm);

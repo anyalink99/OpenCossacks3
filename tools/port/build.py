@@ -18,6 +18,7 @@ import shutil
 import subprocess
 import sys
 from collections import Counter, defaultdict
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -158,7 +159,11 @@ def main():
     ap.add_argument('--tests', action='store_true', help='build port/tests/OC3Tests.lpr for win32 and run it')
     ap.add_argument('--diff', action='store_true',
                     help='build the differential harness port/tests/OC3Diff.lpr (win32, image base $10000000) and '
-                         'run it: pure routines of the original exe against the port (skipped without the exe)')
+                         'run it under two control words: pure routines of the original exe against the port '
+                         '(skipped without the exe)')
+    ap.add_argument('--inputs', type=int, default=4000, help='--diff: inputs per routine')
+    ap.add_argument('--seed', default='0', help='--diff: a hex number, other inputs than those of every run')
+    ap.add_argument('--parts', type=int, default=1, help='--diff: processes per control word (for many inputs)')
     ap.add_argument('--checks', action='store_true',
                     help='checked debug build (-Cr -Co -Ct -Sa, defines OC3CHECKS); implies --debug; own unit '
                          'folder (default --out chk / tests-chk), exe in .local/port/bin-chk-<target>, log '
@@ -243,8 +248,33 @@ def main():
         r = subprocess.run([str(exe / 'OC3Tests.exe'), '--all', '--format=plain'], cwd=ROOT, env=env)
         sys.exit(r.returncode)
     if a.diff and p.returncode == 0:
-        r = subprocess.run([str(exe / 'OC3Diff.exe')], cwd=ROOT)
-        sys.exit(r.returncode)
+        # both control words at the same time: under $1372 NaN, infinity and x / 0 raise an exception; $127F (every
+        # exception masked) is what the running game has, and shows what comes after them
+        runs = []
+        for cw in ('1372', '127F'):
+            for k in range(1, a.parts + 1):
+                args = ['-cw', cw, '-n', str(a.inputs), '-seed', a.seed, '-part', f'{k}/{a.parts}']
+                runs.append((cw, k, subprocess.Popen([str(exe / 'OC3Diff.exe'), *args], cwd=ROOT, text=True,
+                                                     encoding='utf-8', errors='replace', stdout=subprocess.PIPE)))
+        with ThreadPoolExecutor(len(runs)) as pool:             # the pipes are read at the same time
+            texts = list(pool.map(lambda x: x[2].communicate()[0], runs))
+        for cw in ('1372', '127F'):
+            log = OUT / f'diff-{cw}.txt'
+            print(f'==== control word ${cw} (the whole output: .local/port/{log.name})')
+            log.write_text('\n'.join(t for (c, _, _), t in zip(runs, texts) if c == cw), encoding='utf-8')
+            for (c, k, r), text in zip(runs, texts):
+                if c != cw:
+                    continue
+                lines = text.splitlines()
+                for n, line in enumerate(lines):
+                    if re.search(r'-> [1-9]\d* of ', line):
+                        start = max(m for m in range(n) if not lines[m].startswith(' '))
+                        print('\n'.join(x[:300] for x in lines[start:n + 1]))
+                if r.returncode not in (0, 1):
+                    print(f'part {k}: exit code {r.returncode & 0xFFFFFFFF:X} in', *lines[-1:])
+                else:
+                    print(*lines[-1:])
+        sys.exit(max(1 if r.returncode else 0 for _, _, r in runs))
     sys.exit(p.returncode)
 
 
