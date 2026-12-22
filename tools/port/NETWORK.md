@@ -64,7 +64,32 @@ A fingerprint: the game time and, for every player, the number of game objects a
 | 1 host, 2 computer players | the game starts; the computer players build (18 -> 22 / 24 objects in 60 s) |
 | 1 host, 2 clients | login, room, join, ready, start: all three in the game |
 | 1 host, 1 client, 1 computer player | in the game; paused: the same counts, the game times 5 ms apart, the position sums 83 apart (the client moves the objects itself between the host's events) |
-| 1 host, 2 clients, 2 computer players | all five in the game. Paused and compared twice, 40 s apart: the two clients agree to the last digit (game time within 4 ms, every count, every position sum); the host's game time is 1.9 s behind theirs, and the clients have two objects fewer of one computer player (103 / 105, then 112 / 114) |
+| 1 host, 2 clients, 2 computer players | all five in the game. Paused and compared twice, 40 s apart: the two clients show the same (game time within 4 ms, the same counts, the same largest position difference from the host); the host's game time is 1.9 s behind theirs, and the clients have two objects fewer of one computer player (103 / 105, then 112 / 114) |
+
+## The port in the stand (2026-12-22)
+
+Two copies and one computer player, paused by the host about 55 s into the game (`net.py check`):
+
+| Host | Client | Object counts | Game times | Position sums apart |
+|---|---|---|---|---|
+| port | original | the same | 3 ms | 0.00 |
+| original | port | the same | 7 ms | 1.80 |
+| port | port | the same (twice); once 22 / 24 at 60 s | 6-8 ms | 2.5, 13.4 (302 at 60 s) |
+| original | original | the same (twice) | 5 ms | 31.6, 206.4 |
+
+The port and the original play together in both roles: login, room, joining, the start, the map and the
+packages of the game.
+
+A difference of two objects of a computer player (the client has fewer) is not explained yet:
+
+- the original, three copies, two computer players: in all three checks of one game (97 / 99, 103 / 105,
+  112 / 114; the first one without a pause), so it did not go away while the game was watched;
+- the port, two copies: in the only check of one game (22 / 24); that game was not checked again. The two later
+  games of the port had the same counts.
+
+The position sums run apart with the original too (a client moves the
+objects itself between the host's events), so they are no measure of a desynchronisation by themselves.
+Few runs so far: longer games and repeated measurements are still to come.
 
 Open questions for the port and the desynchronisation goal:
 

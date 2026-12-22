@@ -19,6 +19,7 @@ runs on the main thread every 20 GUI ticks, and an answer file per command.
   net.py fp SECONDS                              every copy writes the fingerprint of its simulation, compared
   net.py check                                   the host pauses the game; the fingerprints of the paused copies
   net.py run N [--ai K] [--seconds S] [--exe ...]  all of it: N copies, the lanserver, a game, S s compared
+                                                 (--exe port,original: the host the port, the others the original)
   net.py stop                                    every copy of this stand
 The pids of the copies are kept in .local/port/net/pids.txt, the fingerprints in <save folder>/fp.
 What the network of the game does and what this stand found: tools/port/NETWORK.md."""
@@ -469,11 +470,13 @@ def stop():
 
 
 def start(n, exe):
+    """N copies; EXE is one exe for all or a list, one per copy (the last one for the rest)"""
     server()                                         # stops here if it is not on this computer
     stop()
+    exes = exe if isinstance(exe, list) else [exe]
     copies = []
     for i in range(n):
-        c = Copy(i, exe)
+        c = Copy(i, exes[min(i, len(exes) - 1)])
         c.start(restart=i > 0)
         copies.append(c)
         write_pids(copies)
@@ -516,7 +519,7 @@ def main():
         say('same objects on every copy' if ok else 'DIFFERENT')
     elif a[0] == 'run':
         opts = dict(zip(a[2::2], a[3::2]))
-        exe = EXES.get(opts.get('--exe', 'original'), opts.get('--exe'))
+        exe = [EXES.get(e, e) for e in opts.get('--exe', 'original').split(',')]   # port,original: per copy
         copies = start(int(a[1]), exe)
         for c in copies:
             say(c.name, c.login('net%d' % c.i))
