@@ -186,7 +186,7 @@ type
     procedure Sub_004CCB4C(SceneBuffer: TOSWSceneBuffer; var rci: TRenderContextInfo); override; { 0x805190 Render }
     procedure Sub_004CCB54(SceneBuffer: TOSWSceneBuffer; var rci: TRenderContextInfo); override; { 0x8051EC PostRender }
     property Trail: TOSWTrail read FTrail;
-  published
+  public
     property Manager: TOSWTrailFXManager read FManager write Sub_008038A8;
   end;
 

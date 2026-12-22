@@ -634,7 +634,7 @@ type
     property MeshObjects: TMeshObjectList read FMeshObjects;
     property Skeleton: TSkeleton read FSkeleton;
     property AutoScaling: TOSWCoordinates read FAutoScaling;
-  published
+  public
     property AutoCentering: TMeshAutoCenterings read FAutoCentering write FAutoCentering default [];
     property MaterialLibrary: TOSWMaterialLibrary read FMaterialLibrary write SetMaterialLibrary;
     property LightmapLibrary: TOSWMaterialLibrary read FLightmapLibrary write SetLightmapLibrary;

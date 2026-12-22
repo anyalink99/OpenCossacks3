@@ -15,7 +15,9 @@ uses
   OSWAnimatedSprite, OSWApplicationFileIO, OSWAtmosphere, OSWImposter, OSWMovement, OSWObjects, OSWParticleFX, OSWPerlinPFX,
   OSWScene, OSWTexture, OSWThorFX, OSWWin32Viewer, XArrowBrush, XBehaviours, XButton, XCastleGenerator,
   XCliff, XCollisionTags, XGroup, XGroupDataViewer, XLODActor, XMapCover, XObjectCollection, XParticleFX,
-  XProject, XTerrain, XTile, XViewer;
+  XProject, XTerrain, XTile, XViewer, D7Types, OSWFountainFX, OSWFullScreenViewer, OSWHUDObjects, OSWSpriteFX,
+  OSWTrail, OSWVectorFileObjects, XBaseActor, XCover, XCursor, XHorizonRender, XMiniMap, XRenderer, XVideoPlayer,
+  XWorldViewer;
 
 type
   TTestPublishedProps = class(TTestCase)
@@ -23,6 +25,10 @@ type
     procedure TestTableOfTheOriginal;
     procedure TestDefaultsOfTheOriginal;
     procedure TestRenamedEffectSourcesArePublishedUnderTheOriginalNames;
+    procedure TestDeclarationsOfTheOriginal;
+    procedure TestEnumerationsOfTheOriginal;
+    procedure TestTypesNamedAsInDelphi7;
+    procedure TestSceneViewerOnClickStoredByFunction;
   end;
 
 implementation
@@ -727,6 +733,110 @@ const
     (C: TXTLFAnimationBehaviour; N: 'TLFObject'; K: tkClass; F: ''; D: NoDefault)
   );
 
+type
+  TFixedRow = record
+    C: TClass;
+    N: string;
+    Pub: Boolean;     { published in the original }
+    K: TTypeKind;
+    T: string;        { name of the property's type in the original }
+    D: LongInt;       { default of an ordinal property, NoDefault for none or for other kinds }
+  end;
+
+const
+  { The properties whose declaration in the port differed from the original's class information (type, kind,
+    missing, published although the original keeps them public) and that were brought to the original's
+    declaration; the last five: TXBaseActor publishes again what TOSWBaseMesh keeps public. }
+  cFixed: array[0..86] of TFixedRow = (
+    (C: TSpriteAnimation; N: 'Uniforms'; Pub: True; K: tkClass; T: 'TXDynamicUniforms'; D: NoDefault),
+    (C: TOSWBAnimatedSpriteFX; N: 'Manager'; Pub: False; K: tkUnknown; T: ''; D: NoDefault),
+    (C: TOSWBAtmosphereFX; N: 'Manager'; Pub: False; K: tkUnknown; T: ''; D: NoDefault),
+    (C: TOSWBAtmosphereFX; N: 'Unscale'; Pub: False; K: tkUnknown; T: ''; D: NoDefault),
+    (C: TOSWBAtmosphereFX; N: 'Unrotate'; Pub: False; K: tkUnknown; T: ''; D: NoDefault),
+    (C: TOSWBAtmosphereFX; N: 'Unposition'; Pub: False; K: tkUnknown; T: ''; D: NoDefault),
+    (C: TOSWBFountainFX; N: 'Manager'; Pub: False; K: tkUnknown; T: ''; D: NoDefault),
+    (C: TOSWFullScreenViewer; N: 'VSync'; Pub: True; K: tkEnumeration; T: 'TVSyncMode'; D: 0),
+    (C: TOSWHUDSprite; N: 'Material'; Pub: False; K: tkUnknown; T: ''; D: NoDefault),
+    (C: TOSWSprite; N: 'Material'; Pub: False; K: tkUnknown; T: ''; D: NoDefault),
+    (C: TOSWSceneBuffer; N: 'BackgroundColor'; Pub: True; K: tkInteger; T: 'TColor'; D: -16777201),
+    (C: TOSWBSpriteFX; N: 'Manager'; Pub: False; K: tkUnknown; T: ''; D: NoDefault),
+    (C: TOSWBTrailFX; N: 'Manager'; Pub: False; K: tkUnknown; T: ''; D: NoDefault),
+    (C: TOSWBaseMesh; N: 'AutoCentering'; Pub: False; K: tkUnknown; T: ''; D: NoDefault),
+    (C: TOSWBaseMesh; N: 'MaterialLibrary'; Pub: False; K: tkUnknown; T: ''; D: NoDefault),
+    (C: TOSWBaseMesh; N: 'LightmapLibrary'; Pub: False; K: tkUnknown; T: ''; D: NoDefault),
+    (C: TOSWBaseMesh; N: 'UseMeshMaterials'; Pub: False; K: tkUnknown; T: ''; D: NoDefault),
+    (C: TOSWBaseMesh; N: 'NormalsOrientation'; Pub: False; K: tkUnknown; T: ''; D: NoDefault),
+    (C: TOSWBaseMesh; N: 'IgnoreMissingTextures'; Pub: False; K: tkUnknown; T: ''; D: NoDefault),
+    (C: TOSWSceneViewer; N: 'VSync'; Pub: True; K: tkEnumeration; T: 'TVSyncMode'; D: 1),
+    (C: TOSWSceneViewer; N: 'OnTouchMove'; Pub: True; K: tkMethod; T: 'TTouchEvent'; D: NoDefault),
+    (C: TOSWSceneViewer; N: 'OnTouchUp'; Pub: True; K: tkMethod; T: 'TTouchEvent'; D: NoDefault),
+    (C: TOSWSceneViewer; N: 'OnTouchDown'; Pub: True; K: tkMethod; T: 'TTouchEvent'; D: NoDefault),
+    (C: TOSWSceneViewer; N: 'OnClick'; Pub: True; K: tkMethod; T: 'TNotifyEvent'; D: NoDefault),
+    (C: TXBaseActor; N: 'IgnoreMissingTextures'; Pub: False; K: tkUnknown; T: ''; D: NoDefault),
+    (C: TXWaterProxy; N: 'WaterManager'; Pub: True; K: tkClass; T: 'TXWaterManager'; D: NoDefault),
+    (C: TXCoverMesh; N: 'AutoCentering'; Pub: False; K: tkUnknown; T: ''; D: NoDefault),
+    (C: TXCoverMesh; N: 'MaterialLibrary'; Pub: False; K: tkUnknown; T: ''; D: NoDefault),
+    (C: TXCoverMesh; N: 'LightmapLibrary'; Pub: False; K: tkUnknown; T: ''; D: NoDefault),
+    (C: TXCoverMesh; N: 'UseMeshMaterials'; Pub: False; K: tkUnknown; T: ''; D: NoDefault),
+    (C: TXCoverMesh; N: 'NormalsOrientation'; Pub: False; K: tkUnknown; T: ''; D: NoDefault),
+    (C: TXCoverMesh; N: 'IgnoreMissingTextures'; Pub: False; K: tkUnknown; T: ''; D: NoDefault),
+    (C: TXCursorLayer; N: 'Material'; Pub: False; K: tkUnknown; T: ''; D: NoDefault),
+    (C: TXHorizonRender; N: 'Players'; Pub: True; K: tkClass; T: 'TXPlayers'; D: NoDefault),
+    (C: TXLODActor; N: 'DynamicUniforms'; Pub: True; K: tkClass; T: 'TXDynamicUniforms'; D: NoDefault),
+    (C: TXLODActor; N: 'IgnoreMissingTextures'; Pub: False; K: tkUnknown; T: ''; D: NoDefault),
+    (C: TXMiniMap; N: 'Material'; Pub: False; K: tkUnknown; T: ''; D: NoDefault),
+    (C: TXObjectItem; N: 'Race'; Pub: True; K: tkClass; T: 'TCollection'; D: NoDefault),
+    (C: TXObjectCollection; N: 'Race'; Pub: True; K: tkClass; T: 'TCollection'; D: NoDefault),
+    (C: TXProject; N: 'GameMapType'; Pub: True; K: tkEnumeration; T: 'TXGameMapType'; D: NoDefault),
+    (C: TXRenderTree; N: 'SceneCliffCollection'; Pub: True; K: tkClass; T: 'TXDummyCollection'; D: NoDefault),
+    (C: TXRenderTree; N: 'SceneObjectCollection'; Pub: True; K: tkClass; T: 'TXDummyCollection'; D: NoDefault),
+    (C: TXRenderTree; N: 'CursorLayer'; Pub: True; K: tkClass; T: 'TXCursorLayer'; D: NoDefault),
+    (C: TXRenderTree; N: 'PerfView'; Pub: True; K: tkClass; T: 'TXPerfView'; D: NoDefault),
+    (C: TXRenderTree; N: 'PerfViewRender'; Pub: True; K: tkClass; T: 'TXPerfView'; D: NoDefault),
+    (C: TXRenderTree; N: 'PerfViewProgress'; Pub: True; K: tkClass; T: 'TXPerfView'; D: NoDefault),
+    (C: TXRenderTree; N: 'PerfViewLanSend'; Pub: True; K: tkClass; T: 'TXPerfView'; D: NoDefault),
+    (C: TXRenderTree; N: 'PerfViewLanRecv'; Pub: True; K: tkClass; T: 'TXPerfView'; D: NoDefault),
+    (C: TXRenderTree; N: 'SelectionBrush'; Pub: True; K: tkClass; T: 'TXSelectionBrush'; D: NoDefault),
+    (C: TXRenderTree; N: 'Environment'; Pub: True; K: tkClass; T: 'TXEnvironment'; D: NoDefault),
+    (C: TXRenderTree; N: 'GuiBaseControl'; Pub: True; K: tkClass; T: 'TXBaseControl'; D: NoDefault),
+    (C: TXRenderTree; N: 'ProgressBar'; Pub: True; K: tkClass; T: 'TXProgressBar'; D: NoDefault),
+    (C: TXRenderTree; N: 'Listener'; Pub: True; K: tkClass; T: 'TOSWDummyCube'; D: NoDefault),
+    (C: TXRenderTree; N: 'SceneCamerasCollection'; Pub: True; K: tkClass; T: 'TOSWDummyCube'; D: NoDefault),
+    (C: TXRenderTree; N: 'WorldViewer'; Pub: True; K: tkClass; T: 'TXWorldViewer'; D: NoDefault),
+    (C: TXRenderTree; N: 'PatternMask'; Pub: True; K: tkClass; T: 'TXPatternMask'; D: NoDefault),
+    (C: TXRenderTree; N: 'ArmiesViewer'; Pub: True; K: tkClass; T: 'TXArmiesViewer'; D: NoDefault),
+    (C: TXRenderTree; N: 'AIRegionViewer'; Pub: True; K: tkClass; T: 'TXAIRegionViewer'; D: NoDefault),
+    (C: TXRenderTree; N: 'ArrowBrush'; Pub: True; K: tkClass; T: 'TXArrowBrush'; D: NoDefault),
+    (C: TXRenderTree; N: 'GroupDataViewer'; Pub: True; K: tkClass; T: 'TXGroupDataViewer'; D: NoDefault),
+    (C: TXRenderTree; N: 'HighlightRender'; Pub: True; K: tkClass; T: 'TXHighlightRender'; D: NoDefault),
+    (C: TXRenderTree; N: 'PerlinFXRenderer'; Pub: True; K: tkClass; T: 'TOSWParticleFXRenderer'; D: NoDefault),
+    (C: TXRenderTree; N: 'FireFXRenderer'; Pub: True; K: tkClass; T: 'TOSWFireFXRenderer'; D: NoDefault),
+    (C: TXRenderTree; N: 'TracerFXRenderer'; Pub: True; K: tkClass; T: 'TXTracerFXRenderer'; D: NoDefault),
+    (C: TXRenderTree; N: 'ThorFXRenderer'; Pub: True; K: tkClass; T: 'TOSWThorFXRenderer'; D: NoDefault),
+    (C: TXRenderTree; N: 'FountainFXRenderer'; Pub: True; K: tkClass; T: 'TOSWFountainFXRenderer'; D: NoDefault),
+    (C: TXRenderTree; N: 'TrailFXRenderer'; Pub: True; K: tkClass; T: 'TOSWTrailFXRenderer'; D: NoDefault),
+    (C: TXRenderTree; N: 'AtmosphereFXRenderer'; Pub: True; K: tkClass; T: 'TOSWAtmosphereFXRenderer'; D: NoDefault),
+    (C: TXRenderTree; N: 'SpriteFXRenderer'; Pub: True; K: tkClass; T: 'TOSWSpriteFXRenderer'; D: NoDefault),
+    (C: TXRenderTree; N: 'AnimatedSpriteFXRenderer'; Pub: True; K: tkClass; T: 'TOSWAnimatedSpriteFXRenderer'; D: NoDefault),
+    (C: TXRenderTree; N: 'MiniMap'; Pub: True; K: tkClass; T: 'TXMiniMap'; D: NoDefault),
+    (C: TXRenderTree; N: 'HDRType'; Pub: True; K: tkEnumeration; T: 'TXHDRType'; D: NoDefault),
+    (C: TXRenderTree; N: 'OutShaderRender'; Pub: True; K: tkClass; T: 'TOSWDummyCube'; D: NoDefault),
+    (C: TXRenderTree; N: 'GraphDebugger'; Pub: True; K: tkClass; T: 'TXGraphDebugger'; D: NoDefault),
+    (C: TXTerrain; N: 'WaterManager'; Pub: True; K: tkClass; T: 'TXWaterManager'; D: NoDefault),
+    (C: TXVideoPlayer; N: 'Handle'; Pub: True; K: tkInteger; T: 'HWND'; D: NoDefault),
+    (C: TXViewer; N: 'Handle'; Pub: True; K: tkInteger; T: 'HWND'; D: NoDefault),
+    (C: TXViewer; N: 'VSyncMode'; Pub: True; K: tkEnumeration; T: 'TVSyncMode'; D: 1),
+    (C: TXViewer; N: 'TextureFilteringQuality'; Pub: True; K: tkEnumeration; T: 'TOSWTextureFilteringQuality'; D: NoDefault),
+    (C: TXViewer; N: 'AntiAliasing'; Pub: True; K: tkEnumeration; T: 'TOSWAntiAliasing'; D: NoDefault),
+    (C: TXViewer; N: 'DirectAntiAliasing'; Pub: True; K: tkEnumeration; T: 'TOSWAntiAliasing'; D: NoDefault),
+    (C: TXWorldViewer; N: 'Map'; Pub: True; K: tkClass; T: 'TObject'; D: NoDefault),
+    (C: TXBaseActor; N: 'AutoCentering'; Pub: True; K: tkSet; T: 'TMeshAutoCenterings'; D: 0),
+    (C: TXBaseActor; N: 'MaterialLibrary'; Pub: True; K: tkClass; T: 'TOSWMaterialLibrary'; D: NoDefault),
+    (C: TXBaseActor; N: 'LightmapLibrary'; Pub: True; K: tkClass; T: 'TOSWMaterialLibrary'; D: NoDefault),
+    (C: TXBaseActor; N: 'UseMeshMaterials'; Pub: True; K: tkBool; T: 'Boolean'; D: 1),
+    (C: TXBaseActor; N: 'NormalsOrientation'; Pub: True; K: tkEnumeration; T: 'TMeshNormalsOrientation'; D: 0)
+  );
+
 procedure TTestPublishedProps.TestTableOfTheOriginal;
 var
   I: Integer;
@@ -811,6 +921,96 @@ begin
     AssertNotNull(cOrig[I] + ' published', GetPropInfo(TXPFXLibSource, cOrig[I]));
     AssertNull(cPort[I] + ' (port name) not published', GetPropInfo(TXPFXLibSource, cPort[I]));
   end;
+end;
+
+procedure TTestPublishedProps.TestDeclarationsOfTheOriginal;
+var
+  I: Integer;
+  P: PPropInfo;
+  S, Errors: string;
+  Bad: Integer;
+begin
+  Errors := '';
+  Bad := 0;
+  for I := Low(cFixed) to High(cFixed) do
+    with cFixed[I] do
+    begin
+      S := C.ClassName + '.' + N;
+      P := GetPropInfo(C, N);
+      if not Pub then
+      begin
+        if P <> nil then
+        begin
+          Errors := Errors + ' published ' + S + ' (original: public);';
+          Inc(Bad);
+        end;
+        Continue;
+      end;
+      if P = nil then
+        Errors := Errors + ' missing ' + S + ';'
+      else if P^.PropType^.Kind <> K then
+        Errors := Errors + ' kind ' + S + ' ' + GetEnumName(TypeInfo(TTypeKind), Ord(P^.PropType^.Kind)) + ';'
+      else if not SameText(P^.PropType^.Name, T) then
+        Errors := Errors + ' type ' + S + ' ' + P^.PropType^.Name + ' (original: ' + T + ');'
+      else if (D <> NoDefault) and (P^.Default <> D) then
+        Errors := Errors + ' default ' + S + ' ' + IntToStr(P^.Default) + ';'
+      else if (D = NoDefault) and (K in [tkInteger, tkEnumeration, tkBool, tkSet, tkChar]) and
+        (P^.Default <> NoDefault) then
+        Errors := Errors + ' default ' + S + ' ' + IntToStr(P^.Default) + ' (original: none);'
+      else
+        Continue;
+      Inc(Bad);
+    end;
+  AssertEquals('differences:' + Errors, 0, Bad);
+end;
+
+procedure TTestPublishedProps.TestEnumerationsOfTheOriginal;
+
+  procedure Check(T: PTypeInfo; const Names: array of string);
+  var
+    I: Integer;
+  begin
+    AssertEquals(T^.Name + ' kind', Ord(tkEnumeration), Ord(T^.Kind));
+    AssertEquals(T^.Name + ' count', Length(Names), GetTypeData(T)^.MaxValue + 1);
+    for I := 0 to High(Names) do
+      AssertEquals(T^.Name + ' ' + IntToStr(I), Names[I], GetEnumName(T, I));
+  end;
+
+begin
+  Check(TypeInfo(TVSyncMode), ['vsmSync', 'vsmNoSync']);
+  Check(TypeInfo(TXGameMapType), ['gmtOriginal', 'gmtSave', 'gmtReplay']);
+  Check(TypeInfo(TXHDRType), ['htNone', 'htPseudoHDR']);
+  { they replace byte fields of the original's layout }
+  AssertEquals('TVSyncMode size', 1, SizeOf(TVSyncMode));
+  AssertEquals('TXGameMapType size', 1, SizeOf(TXGameMapType));
+  AssertEquals('TXHDRType size', 1, SizeOf(TXHDRType));
+end;
+
+procedure TTestPublishedProps.TestTypesNamedAsInDelphi7;
+var
+  TD: PTypeData;
+begin
+  AssertEquals('HWND', 'HWND', PTypeInfo(TypeInfo(D7Types.HWND))^.Name);
+  AssertEquals('HWND size', 4, SizeOf(D7Types.HWND));
+  AssertEquals('HWND unsigned', Ord(otULong), Ord(GetTypeData(TypeInfo(D7Types.HWND))^.OrdType));
+  AssertEquals('TColor', 'TColor', PTypeInfo(TypeInfo(D7Types.TColor))^.Name);
+  AssertEquals('TColor size', 4, SizeOf(D7Types.TColor));
+  AssertEquals('TColor signed', Ord(otSLong), Ord(GetTypeData(TypeInfo(D7Types.TColor))^.OrdType));
+  { the method type of the touch events: x, y, touchwidth, touchheight: Integer; touchid: Cardinal;
+    multitouch: Boolean }
+  TD := GetTypeData(TypeInfo(TTouchEvent));
+  AssertEquals('TTouchEvent kind', Ord(mkProcedure), Ord(TD^.MethodKind));
+  AssertEquals('TTouchEvent parameters', 6 + 1, TD^.ParamCount);   { FPC lists the hidden Self too }
+end;
+
+procedure TTestPublishedProps.TestSceneViewerOnClickStoredByFunction;
+var
+  P: PPropInfo;
+begin
+  { the original: stored IsOnClickStored (VCL TControl, not stored while an action supplies the handler) }
+  P := GetPropInfo(TOSWSceneViewer, 'OnClick');
+  AssertNotNull('OnClick published', P);
+  AssertEquals('stored by a static method', ptStatic, (P^.PropProcs shr 4) and 3);
 end;
 
 initialization

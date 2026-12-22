@@ -10,7 +10,7 @@ unit XHorizonRender;
 interface
 
 uses
-  Classes, OSWMisc, OSWTexture, OSWScene, XSpacePartition, XHeightField, XTerrainBorders;
+  Classes, OSWMisc, OSWTexture, OSWScene, XSpacePartition, XHeightField, XTerrainBorders, XPlayer;
 
 type
   TXHorizonRender = class(TOSWBaseSceneObject)
@@ -27,7 +27,7 @@ type
     FSpacePartitionRender: TOSWDirectOpenGL;     { 10C }
     FStretchBrushRender: TOSWDirectOpenGL;       { 110 }
     FGroupDataViewerRender: TOSWDirectOpenGL;    { 114 }
-    FPlayers: TObject;                           { 118 TXPlayers }
+    FPlayers: TXPlayers;                         { 118 }
     FTerrainBorders: TXTerrainBorders;           { 11C }
     procedure SetRenderTree(Value: TOSWBaseSceneObject);                       { 0x7778D4 }
     function GetSpacePartition: TXSpacePartition;                              { 0x777A20 }
@@ -52,7 +52,7 @@ type
     property HeightField: TXHeightField read GetHeightField;
     property Enabled: Boolean read FEnabled write FEnabled;
     property FogCorrecting: Boolean read FFogCorrecting write FFogCorrecting;
-    property Players: TObject read FPlayers write FPlayers;
+    property Players: TXPlayers read FPlayers write FPlayers;
     property TerrainBorders: TXTerrainBorders read FTerrainBorders;
   end;
 

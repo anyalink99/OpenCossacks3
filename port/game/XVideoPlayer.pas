@@ -17,7 +17,7 @@ unit XVideoPlayer;
 
 interface
 
-uses Windows, Classes, ActiveX, OSWMisc, DirectShow9, OSWSerializer;
+uses D7Types, Windows, Classes, ActiveX, OSWMisc, DirectShow9, OSWSerializer;
 
 type
   TXVideoPlayerState = (vpsStop, vpsPause, vpsPlay);
@@ -61,7 +61,7 @@ type
     DirectShow9 TypeInfo; their names are descriptive (no name reaches the image). }
   TXVideoPlayer = class(TXBaseVideoPlayer)
   private
-    FHandle: HWND;                               { 44 }
+    FHandle: D7Types.HWND;                       { 44 }
     FFileName: WideString;                       { 48 }
     FGraphBuilder: IGraphBuilder;                { 4C }
     FMediaControl: IMediaControl;                { 50 }
@@ -69,7 +69,7 @@ type
     FBasicVideo: IBasicVideo;                    { 58 }
     FVideoWindow: IVideoWindow;                  { 5C }
     FOnVideoEnd: TNotifyEvent;                   { 60 }
-    procedure SetHandle(Value: HWND);
+    procedure SetHandle(Value: D7Types.HWND);
   protected
     function GetDuration: Double; override;
     function GetTimePosition: Double; override;
@@ -87,7 +87,7 @@ type
     procedure Sub_008D20BC;                                 { stop and forget the file }
     procedure Sub_008D20D0;                                 { place the video window }
   published
-    property Handle: HWND read FHandle write SetHandle;
+    property Handle: D7Types.HWND read FHandle write SetHandle;
     property FileName: WideString read FFileName;
     property OnVideoEnd: TNotifyEvent read FOnVideoEnd write FOnVideoEnd;
   end;
@@ -262,7 +262,7 @@ begin
 end;
 
 { 0x8D1DE4 }
-procedure TXVideoPlayer.SetHandle(Value: HWND);
+procedure TXVideoPlayer.SetHandle(Value: D7Types.HWND);
 begin
   FHandle := Value;
   if (FFileName <> '') and (FVideoWindow <> nil) then

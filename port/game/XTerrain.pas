@@ -12,7 +12,7 @@ interface
 
 uses
   Classes, SysUtils, Math, OSWVectorTypes, OSWMisc, OSWTexture, OSWScene, OSWObjects, XShaderLOD, XTerrainData,
-  XHeightField, XTerrainBorders, XTile;
+  XHeightField, XTerrainBorders, XTile, XWater;
 
 type
   { the paint settings of 0x80EF04 (the script routine 0x6B3158 fills Field0..FieldA); Field8 is written back
@@ -39,7 +39,7 @@ type
     FD4: Integer;                        { D4 Width }
     FD8: Integer;                        { D8 Height }
     FDC: TOSWBaseSceneObject;            { DC ParentSceneObject (the space partition) }
-    FE0: TObject;                        { E0 WaterManager (TXWaterManager) }
+    FE0: TXWaterManager;                 { E0 WaterManager }
     FE4: TXShaderLODList;                { E4 cliff shader LODs }
     FE8: TXTerrainBorders;               { E8 borders }
     FEC: Single;                         { EC RayCastPrecision }
@@ -112,14 +112,14 @@ type
     property TerrainSet: TXTerrainSet read FD0 write SetTerrainSet;
     property TerrainData: TXTerrainData read FC8;
     property ParentSceneObject: TOSWBaseSceneObject read FDC write FDC;
-    property WaterManager: TObject read FE0 write FE0;
+    property WaterManager: TXWaterManager read FE0 write FE0;
     property RayCastPrecision: Single read FEC write FEC;
   end;
 
 implementation
 
 uses
-  OSWGeometry, XMath, OSWOpenGL, OSWPersistentClasses, OSWVectorFileObjects, XCliff, XWater, XWaterField,
+  OSWGeometry, XMath, OSWOpenGL, OSWPersistentClasses, OSWVectorFileObjects, XCliff, XWaterField,
   XSpacePartition, XRenderPool, XTerrainDataLite, XMap, XProject;
 
 { 0x80D584: a plain pattern (no H/L split) whose length byte and first three letters are equal (the native compares

@@ -243,7 +243,7 @@ type
     property Particles: TListSPTR read FParticles;
     property NbParticles: LongInt read FNbParticles;
     property OnCalcFloor: TFountainCalcFloorEvent read FOnCalcFloor write FOnCalcFloor;
-  published
+  public
     property Manager: TOSWFountainFXManager read FManager write SetManager;
   end;
 

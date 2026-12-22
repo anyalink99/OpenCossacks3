@@ -11,10 +11,15 @@ interface
 
 uses
   Classes, SysUtils, OSWMisc, OSWTexture, OSWScene, XViewFrustum, XPHDR, XShadowMap, XFOWRender, XCamera, XSound,
-  XTerrain, XSpacePartition, XStretchBrush, XTerrainBorders, XHorizonRender;
+  XTerrain, XSpacePartition, XStretchBrush, XTerrainBorders, XHorizonRender,
+  { the classes of the published scene objects of TXRenderTree }
+  OSWObjects, XMiniMap, XPerformanceView, XEnvironment, XGroupDataViewer, XHighlight, XSelectionBrush, XGui,
+  XProgressBar, XLODActorLibrary, XWorldViewer, XPatternMask, XArmiesViewer, XAIRegionViewer, XArrowBrush, XTracerFX,
+  OSWThorFX, OSWFountainFX, OSWFireFX, OSWTrail, OSWAtmosphere, OSWParticleFX, OSWSpriteFX, OSWAnimatedSprite, XCursor,
+  XGraphDebugger;
 
 type
-  TXHDRType = type Byte;
+  TXHDRType = (htNone, htPseudoHDR);
 
   TXRenderTree = class;
 
@@ -33,48 +38,48 @@ type
   TXRenderTree = class(TOSWBaseSceneObject)
   public
     FRender: TXRender;                           { A0 }
-    FSceneCliffCollection: TObject;              { A4 TXDummyCollection }
-    FSceneObjectCollection: TObject;             { A8 TXDummyCollection }
-    FSceneCamerasCollection: TOSWBaseSceneObject; { AC TOSWDummyCube }
+    FSceneCliffCollection: TXDummyCollection;    { A4 }
+    FSceneObjectCollection: TXDummyCollection;   { A8 }
+    FSceneCamerasCollection: TOSWDummyCube;      { AC }
     FSpacePartition: TXSpacePartition;           { B0 }
     FTerrain: TXTerrain;                         { B4 }
-    FEnvironment: TOSWBaseSceneObject;           { B8 TXEnvironment }
+    FEnvironment: TXEnvironment;                 { B8 }
     FCameraList: TXCameraList;                   { BC }
-    FListener: TOSWBaseSceneObject;              { C0 TOSWDummyCube }
+    FListener: TOSWDummyCube;                    { C0 }
     FShadowMap: TXShadowMap;                     { C4 }
-    FSelectionBrush: TOSWBaseSceneObject;        { C8 TXSelectionBrush }
-    FGuiBaseControl: TOSWBaseSceneObject;        { CC TXBaseControl }
+    FSelectionBrush: TXSelectionBrush;           { C8 }
+    FGuiBaseControl: TXBaseControl;              { CC }
     FRenderEnable: Boolean;                      { D0 }
     FProgressEnable: Boolean;                    { D1 }
     FProgressPauseMode: Boolean;                 { D2 }
     FShadowEnable: Boolean;                      { D3 }
     FSoundVolumes: TXSoundVolumes;               { D4 }
-    FWorldViewer: TOSWBaseSceneObject;           { D8 TXWorldViewer }
-    FPatternMask: TOSWBaseSceneObject;           { DC TXPatternMask }
-    FArmiesViewer: TOSWBaseSceneObject;          { E0 TXArmiesViewer }
-    FAIRegionViewer: TOSWBaseSceneObject;        { E4 TXAIRegionViewer }
-    FGroupDataViewer: TOSWBaseSceneObject;       { E8 TXGroupDataViewer }
-    FHighlightRender: TOSWBaseSceneObject;       { EC TXHighlightRender }
-    FArrowBrush: TOSWBaseSceneObject;            { F0 TXArrowBrush }
-    FPerlinFXRenderer: TOSWBaseSceneObject;      { F4 TOSWParticleFXRenderer }
-    FFireFXRenderer: TOSWBaseSceneObject;        { F8 TOSWFireFXRenderer }
-    FTracerFXRenderer: TOSWBaseSceneObject;      { FC TXTracerFXRenderer }
-    FThorFXRenderer: TOSWBaseSceneObject;        { 100 TOSWThorFXRenderer }
-    FFountainFXRenderer: TOSWBaseSceneObject;    { 104 TOSWFountainFXRenderer }
-    FTrailFXRenderer: TOSWBaseSceneObject;       { 108 TOSWTrailFXRenderer }
-    FAtmosphereFXRenderer: TOSWBaseSceneObject;  { 10C TOSWAtmosphereFXRenderer }
-    FSpriteFXRenderer: TOSWBaseSceneObject;      { 110 TOSWSpriteFXRenderer }
-    FAnimatedSpriteFXRenderer: TOSWBaseSceneObject; { 114 TOSWAnimatedSpriteFXRenderer }
+    FWorldViewer: TXWorldViewer;                 { D8 }
+    FPatternMask: TXPatternMask;                 { DC }
+    FArmiesViewer: TXArmiesViewer;               { E0 }
+    FAIRegionViewer: TXAIRegionViewer;           { E4 }
+    FGroupDataViewer: TXGroupDataViewer;         { E8 }
+    FHighlightRender: TXHighlightRender;         { EC }
+    FArrowBrush: TXArrowBrush;                   { F0 }
+    FPerlinFXRenderer: TOSWParticleFXRenderer;   { F4 }
+    FFireFXRenderer: TOSWFireFXRenderer;         { F8 }
+    FTracerFXRenderer: TXTracerFXRenderer;       { FC }
+    FThorFXRenderer: TOSWThorFXRenderer;         { 100 }
+    FFountainFXRenderer: TOSWFountainFXRenderer; { 104 }
+    FTrailFXRenderer: TOSWTrailFXRenderer;       { 108 }
+    FAtmosphereFXRenderer: TOSWAtmosphereFXRenderer;{ 10C }
+    FSpriteFXRenderer: TOSWSpriteFXRenderer;     { 110 }
+    FAnimatedSpriteFXRenderer: TOSWAnimatedSpriteFXRenderer;{ 114 }
     FFOWRender: TOSWFOWRender;                   { 118 }
-    FMiniMap: TOSWBaseSceneObject;               { 11C TXMiniMap }
-    FCursorLayer: TOSWBaseSceneObject;           { 120 TXCursorLayer }
-    FPerfView: TOSWBaseSceneObject;              { 124 TXPerfView }
-    FPerfViewRender: TOSWBaseSceneObject;        { 128 TXPerfView }
-    FPerfViewProgress: TOSWBaseSceneObject;      { 12C TXPerfView }
-    FPerfViewLanSend: TOSWBaseSceneObject;       { 130 TXPerfView }
-    FPerfViewLanRecv: TOSWBaseSceneObject;       { 134 TXPerfView }
+    FMiniMap: TXMiniMap;                         { 11C }
+    FCursorLayer: TXCursorLayer;                 { 120 }
+    FPerfView: TXPerfView;                       { 124 }
+    FPerfViewRender: TXPerfView;                 { 128 }
+    FPerfViewProgress: TXPerfView;               { 12C }
+    FPerfViewLanSend: TXPerfView;                { 130 }
+    FPerfViewLanRecv: TXPerfView;                { 134 }
     FStretchBrush: TXStretchBrush;               { 138 }
-    FProgressBar: TOSWBaseSceneObject;           { 13C TXProgressBar }
+    FProgressBar: TXProgressBar;                 { 13C }
     FViewFrustum: TXViewFrustum;                 { 140 }
     FHorizonRender: TXHorizonRender;             { 144 }
     FPHDR: TXPHDR;                               { 148 }
@@ -83,8 +88,8 @@ type
     FTerrainBorders: TXTerrainBorders;           { 150 }
     FFlag154: Boolean;                           { 154 }
     FHDRChanged: Boolean;                        { 155 set by SetHDRType when the old type was not 0 }
-    FOutShaderRender: TOSWBaseSceneObject;       { 158 TOSWDummyCube }
-    FGraphDebugger: TOSWBaseSceneObject;         { 15C TXGraphDebugger }
+    FOutShaderRender: TOSWDummyCube;             { 158 }
+    FGraphDebugger: TXGraphDebugger;             { 15C }
     FDOFEnable: Boolean;                         { 160 }
     FSSAOEnable: Boolean;                        { 161 }
     FFXAAEnable: Boolean;                        { 162 }
@@ -106,60 +111,60 @@ type
     procedure Sub_005DC74C;
   published
     property Render: TXRender read FRender;
-    property SceneCliffCollection: TObject read FSceneCliffCollection;
-    property SceneObjectCollection: TObject read FSceneObjectCollection;
-    property CursorLayer: TOSWBaseSceneObject read FCursorLayer;
-    property PerfView: TOSWBaseSceneObject read FPerfView;
-    property PerfViewRender: TOSWBaseSceneObject read FPerfViewRender;
-    property PerfViewProgress: TOSWBaseSceneObject read FPerfViewProgress;
-    property PerfViewLanSend: TOSWBaseSceneObject read FPerfViewLanSend;
-    property PerfViewLanRecv: TOSWBaseSceneObject read FPerfViewLanRecv;
+    property SceneCliffCollection: TXDummyCollection read FSceneCliffCollection;
+    property SceneObjectCollection: TXDummyCollection read FSceneObjectCollection;
+    property CursorLayer: TXCursorLayer read FCursorLayer;
+    property PerfView: TXPerfView read FPerfView;
+    property PerfViewRender: TXPerfView read FPerfViewRender;
+    property PerfViewProgress: TXPerfView read FPerfViewProgress;
+    property PerfViewLanSend: TXPerfView read FPerfViewLanSend;
+    property PerfViewLanRecv: TXPerfView read FPerfViewLanRecv;
     property ShadowMap: TXShadowMap read FShadowMap;
-    property SelectionBrush: TOSWBaseSceneObject read FSelectionBrush;
+    property SelectionBrush: TXSelectionBrush read FSelectionBrush;
     property SpacePartition: TXSpacePartition read FSpacePartition;
     property Terrain: TXTerrain read FTerrain;
-    property Environment: TOSWBaseSceneObject read FEnvironment;
-    property GuiBaseControl: TOSWBaseSceneObject read FGuiBaseControl;
-    property ProgressBar: TOSWBaseSceneObject read FProgressBar;
+    property Environment: TXEnvironment read FEnvironment;
+    property GuiBaseControl: TXBaseControl read FGuiBaseControl;
+    property ProgressBar: TXProgressBar read FProgressBar;
     property CameraList: TXCameraList read FCameraList;
-    property Listener: TOSWBaseSceneObject read FListener;
-    property SceneCamerasCollection: TOSWBaseSceneObject read FSceneCamerasCollection;
+    property Listener: TOSWDummyCube read FListener;
+    property SceneCamerasCollection: TOSWDummyCube read FSceneCamerasCollection;
     property ViewFrustum: TXViewFrustum read FViewFrustum;
     property RenderEnable: Boolean read FRenderEnable write FRenderEnable;
     property ProgressEnable: Boolean read FProgressEnable write FProgressEnable;
     property ProgressPauseMode: Boolean read FProgressPauseMode write FProgressPauseMode;
     property ShadowEnable: Boolean read FShadowEnable write SetShadowEnable;
     property SoundVolumes: TXSoundVolumes read FSoundVolumes;
-    property WorldViewer: TOSWBaseSceneObject read FWorldViewer;
-    property PatternMask: TOSWBaseSceneObject read FPatternMask;
-    property ArmiesViewer: TOSWBaseSceneObject read FArmiesViewer;
-    property AIRegionViewer: TOSWBaseSceneObject read FAIRegionViewer;
-    property ArrowBrush: TOSWBaseSceneObject read FArrowBrush;
-    property GroupDataViewer: TOSWBaseSceneObject read FGroupDataViewer;
-    property HighlightRender: TOSWBaseSceneObject read FHighlightRender;
+    property WorldViewer: TXWorldViewer read FWorldViewer;
+    property PatternMask: TXPatternMask read FPatternMask;
+    property ArmiesViewer: TXArmiesViewer read FArmiesViewer;
+    property AIRegionViewer: TXAIRegionViewer read FAIRegionViewer;
+    property ArrowBrush: TXArrowBrush read FArrowBrush;
+    property GroupDataViewer: TXGroupDataViewer read FGroupDataViewer;
+    property HighlightRender: TXHighlightRender read FHighlightRender;
     property StretchBrush: TXStretchBrush read FStretchBrush;
-    property PerlinFXRenderer: TOSWBaseSceneObject read FPerlinFXRenderer;
-    property FireFXRenderer: TOSWBaseSceneObject read FFireFXRenderer;
-    property TracerFXRenderer: TOSWBaseSceneObject read FTracerFXRenderer;
-    property ThorFXRenderer: TOSWBaseSceneObject read FThorFXRenderer;
-    property FountainFXRenderer: TOSWBaseSceneObject read FFountainFXRenderer;
-    property TrailFXRenderer: TOSWBaseSceneObject read FTrailFXRenderer;
-    property AtmosphereFXRenderer: TOSWBaseSceneObject read FAtmosphereFXRenderer;
-    property SpriteFXRenderer: TOSWBaseSceneObject read FSpriteFXRenderer;
-    property AnimatedSpriteFXRenderer: TOSWBaseSceneObject read FAnimatedSpriteFXRenderer;
+    property PerlinFXRenderer: TOSWParticleFXRenderer read FPerlinFXRenderer;
+    property FireFXRenderer: TOSWFireFXRenderer read FFireFXRenderer;
+    property TracerFXRenderer: TXTracerFXRenderer read FTracerFXRenderer;
+    property ThorFXRenderer: TOSWThorFXRenderer read FThorFXRenderer;
+    property FountainFXRenderer: TOSWFountainFXRenderer read FFountainFXRenderer;
+    property TrailFXRenderer: TOSWTrailFXRenderer read FTrailFXRenderer;
+    property AtmosphereFXRenderer: TOSWAtmosphereFXRenderer read FAtmosphereFXRenderer;
+    property SpriteFXRenderer: TOSWSpriteFXRenderer read FSpriteFXRenderer;
+    property AnimatedSpriteFXRenderer: TOSWAnimatedSpriteFXRenderer read FAnimatedSpriteFXRenderer;
     property FOWRender: TOSWFOWRender read FFOWRender;
-    property MiniMap: TOSWBaseSceneObject read FMiniMap;
+    property MiniMap: TXMiniMap read FMiniMap;
     property PHDR: TXPHDR read FPHDR;
     property HDRType: TXHDRType read FHDRType write SetHDRType;
     property HorizonRender: TXHorizonRender read FHorizonRender;
     property RenderGUI: Boolean read FRenderGUI write FRenderGUI;
     property TerrainBorders: TXTerrainBorders read FTerrainBorders;
-    property OutShaderRender: TOSWBaseSceneObject read FOutShaderRender;
+    property OutShaderRender: TOSWDummyCube read FOutShaderRender;
     property DOFEnable: Boolean read FDOFEnable write FDOFEnable;
     property SSAOEnable: Boolean read FSSAOEnable write FSSAOEnable;
     property FXAAEnable: Boolean read FFXAAEnable write FFXAAEnable;
     property FOWEnable: Boolean read GetFOWEnable write SetFOWEnable;
-    property GraphDebugger: TOSWBaseSceneObject read FGraphDebugger;
+    property GraphDebugger: TXGraphDebugger read FGraphDebugger;
   end;
 
 function Sub_005DA9DC(Index: Byte): AnsiString;
@@ -169,10 +174,7 @@ procedure Sub_005DBDC0(RenderTree: TObject);
 implementation
 
 uses
-  OSWSerializer, OSWObjects, OSWGui, XMiniMap, XPerformanceView, XSedimentInterface, XEnvironment, XWaterShader, XWater,
-  XGroupDataViewer, XHighlight, XSelectionBrush, XGui, XProgressBar, XLODActorLibrary, XWorldViewer, XPatternMask,
-  XArmiesViewer, XAIRegionViewer, XArrowBrush, XTracerFX, OSWThorFX, OSWFountainFX, OSWFireFX, OSWTrail,
-  OSWAtmosphere, OSWParticleFX, OSWSpriteFX, OSWAnimatedSprite, XCursor, OSWOpenGL, OSWState, OSWGeometry, XMath,
+  OSWSerializer, OSWGui, XSedimentInterface, XWaterShader, XWater, OSWOpenGL, OSWState, OSWGeometry, XMath,
   XBaseActor, XGameObject, OSWVectorFileObjects, XHeightField, XCover, XLightSourceManager, XColorTable, XLightShader,
   OSWVectorTypes;
 
@@ -234,7 +236,7 @@ begin
   FShadowEnable := True;
   FPHDR := TXPHDR.Create;
   FRenderGUI := True;
-  FHDRType := 1;
+  FHDRType := htPseudoHDR;
   FDOFEnable := True;
   FSSAOEnable := False;
   FFXAAEnable := False;
@@ -258,7 +260,7 @@ procedure TXRenderTree.SetHDRType(Value: TXHDRType);
 begin
   if Value <> FHDRType then
   begin
-    if FHDRType = 0 then
+    if FHDRType = htNone then
       FHDRChanged := False
     else
       FHDRChanged := True;
@@ -298,7 +300,7 @@ var
   L: TOSWBaseSceneObject;
   PV: TXPerfView;
 begin
-  FEnvironment := Sub_004C9F04(TXEnvironment);
+  FEnvironment := TXEnvironment(Sub_004C9F04(TXEnvironment));
   Env := TXEnvironment(FEnvironment);
   Env.FParticleCubeManager.FAir := Env.FAir;
   FShadowMap := TXShadowMap(Sub_004C9EE4(TXShadowMap));
@@ -313,12 +315,12 @@ begin
   FTerrain.FE8 := FTerrainBorders;
   FTerrainBorders.FTerrain := FTerrain;
   FTerrainBorders.Sub_0077A8E0;
-  FOutShaderRender := Sub_004C9EE4(TOSWDummyCube);
+  FOutShaderRender := TOSWDummyCube(Sub_004C9EE4(TOSWDummyCube));
   FOutShaderRender.SetVisible(False);
   FOutShaderRender.VisibilityCulling := TOSWVisibilityCulling(1);
-  FGroupDataViewer := SM.Sub_004C9EE4(TXGroupDataViewer);
+  FGroupDataViewer := TXGroupDataViewer(SM.Sub_004C9EE4(TXGroupDataViewer));
   FGroupDataViewer.SetVisible(True);
-  FHighlightRender := SM.Sub_004C9EE4(TXHighlightRender);
+  FHighlightRender := TXHighlightRender(SM.Sub_004C9EE4(TXHighlightRender));
   FHighlightRender.SetVisible(True);
   FSpacePartition := TXSpacePartition(SM.Sub_004C9EE4(TXSpacePartition));
   FTerrain.FDC := FSpacePartition;
@@ -327,59 +329,59 @@ begin
   SM.FGroupDataViewer := FGroupDataViewer;
   SM.FHighlightRender := FHighlightRender;
   SM.FSpacePartition := FSpacePartition;
-  FSceneCamerasCollection := Sub_004C9EE4(TOSWDummyCube);
+  FSceneCamerasCollection := TOSWDummyCube(Sub_004C9EE4(TOSWDummyCube));
   FCameraList := TXCameraList.Create(FSceneCamerasCollection);
-  FListener := FCameraList.FMainCamera.Sub_004C9EE4(TOSWDummyCube);
-  FSelectionBrush := FOutShaderRender.Sub_004C9EE4(TXSelectionBrush);
-  FGuiBaseControl := FOutShaderRender.Sub_004C9EE4(TXBaseControl);
+  FListener := TOSWDummyCube(FCameraList.FMainCamera.Sub_004C9EE4(TOSWDummyCube));
+  FSelectionBrush := TXSelectionBrush(FOutShaderRender.Sub_004C9EE4(TXSelectionBrush));
+  FGuiBaseControl := TXBaseControl(FOutShaderRender.Sub_004C9EE4(TXBaseControl));
   FGuiBaseControl.VisibilityCulling := TOSWVisibilityCulling(1);
   FGuiBaseControl.ObjectsSorting := TOSWObjectsSorting(1);
   FGuiBaseControl.SetVisible(False);
   Sub_00867D9C(TOSWBaseGuiControl(FGuiBaseControl));
-  FProgressBar := FOutShaderRender.Sub_004C9EE4(TXProgressBar);
+  FProgressBar := TXProgressBar(FOutShaderRender.Sub_004C9EE4(TXProgressBar));
   FProgressBar.VisibilityCulling := TOSWVisibilityCulling(1);
   FProgressBar.ObjectsSorting := TOSWObjectsSorting(1);
   FProgressBar.SetVisible(False);
-  FSceneCliffCollection := Sub_004C9EE4(TXDummyCollection);
-  FSceneObjectCollection := Sub_004C9EE4(TXDummyCollection);
+  FSceneCliffCollection := TXDummyCollection(Sub_004C9EE4(TXDummyCollection));
+  FSceneObjectCollection := TXDummyCollection(Sub_004C9EE4(TXDummyCollection));
   FSoundVolumes := TXSoundVolumes(FOutShaderRender.Sub_004C9EE4(TXSoundVolumes));
-  FWorldViewer := FOutShaderRender.Sub_004C9EE4(TXWorldViewer);
+  FWorldViewer := TXWorldViewer(FOutShaderRender.Sub_004C9EE4(TXWorldViewer));
   FWorldViewer.SetVisible(False);
   TXWorldViewer(FWorldViewer).SetTerrain(FTerrain);
-  FPatternMask := FOutShaderRender.Sub_004C9EE4(TXPatternMask);
+  FPatternMask := TXPatternMask(FOutShaderRender.Sub_004C9EE4(TXPatternMask));
   FPatternMask.SetVisible(False);
   TXPatternMask(FPatternMask).FTerrain := FTerrain;
-  FArmiesViewer := FOutShaderRender.Sub_004C9EE4(TXArmiesViewer);
+  FArmiesViewer := TXArmiesViewer(FOutShaderRender.Sub_004C9EE4(TXArmiesViewer));
   FArmiesViewer.SetVisible(False);
   TXArmiesViewer(FArmiesViewer).FTerrain := FTerrain;
-  FAIRegionViewer := FOutShaderRender.Sub_004C9EE4(TXAIRegionViewer);
+  FAIRegionViewer := TXAIRegionViewer(FOutShaderRender.Sub_004C9EE4(TXAIRegionViewer));
   FAIRegionViewer.SetVisible(False);
   TXAIRegionViewer(FAIRegionViewer).FTerrain := FTerrain;
-  FArrowBrush := FOutShaderRender.Sub_004C9EE4(TXArrowBrush);
+  FArrowBrush := TXArrowBrush(FOutShaderRender.Sub_004C9EE4(TXArrowBrush));
   FArrowBrush.SetVisible(False);
   FStretchBrush := TXStretchBrush(FOutShaderRender.Sub_004C9EE4(TXStretchBrush));
   FStretchBrush.SetVisible(False);
   FHorizonRender.SetRenderTree(Self);
-  FTracerFXRenderer := Sub_004C9EE4(TXTracerFXRenderer);
-  FThorFXRenderer := Sub_004C9EE4(TOSWThorFXRenderer);
-  FFountainFXRenderer := Sub_004C9EE4(TOSWFountainFXRenderer);
-  FFireFXRenderer := Sub_004C9EE4(TOSWFireFXRenderer);
-  FTrailFXRenderer := Sub_004C9EE4(TOSWTrailFXRenderer);
-  FAtmosphereFXRenderer := Sub_004C9EE4(TOSWAtmosphereFXRenderer);
-  FPerlinFXRenderer := Sub_004C9EE4(TOSWParticleFXRenderer);
-  FSpriteFXRenderer := Sub_004C9EE4(TOSWSpriteFXRenderer);
-  FAnimatedSpriteFXRenderer := Sub_004C9EE4(TOSWAnimatedSpriteFXRenderer);
+  FTracerFXRenderer := TXTracerFXRenderer(Sub_004C9EE4(TXTracerFXRenderer));
+  FThorFXRenderer := TOSWThorFXRenderer(Sub_004C9EE4(TOSWThorFXRenderer));
+  FFountainFXRenderer := TOSWFountainFXRenderer(Sub_004C9EE4(TOSWFountainFXRenderer));
+  FFireFXRenderer := TOSWFireFXRenderer(Sub_004C9EE4(TOSWFireFXRenderer));
+  FTrailFXRenderer := TOSWTrailFXRenderer(Sub_004C9EE4(TOSWTrailFXRenderer));
+  FAtmosphereFXRenderer := TOSWAtmosphereFXRenderer(Sub_004C9EE4(TOSWAtmosphereFXRenderer));
+  FPerlinFXRenderer := TOSWParticleFXRenderer(Sub_004C9EE4(TOSWParticleFXRenderer));
+  FSpriteFXRenderer := TOSWSpriteFXRenderer(Sub_004C9EE4(TOSWSpriteFXRenderer));
+  FAnimatedSpriteFXRenderer := TOSWAnimatedSpriteFXRenderer(Sub_004C9EE4(TOSWAnimatedSpriteFXRenderer));
   TOSWAnimatedSpriteFXRenderer(FAnimatedSpriteFXRenderer).LightShader := TOSWShader(SM.LightShader);
   FFOWRender := TOSWFOWRender(FOutShaderRender.Sub_004C9EE4(TOSWFOWRender));
-  FMiniMap := Sub_004C9EE4(TXMiniMap);
-  FPerfView := FOutShaderRender.Sub_004C9EE4(TXPerfView);
+  FMiniMap := TXMiniMap(Sub_004C9EE4(TXMiniMap));
+  FPerfView := TXPerfView(FOutShaderRender.Sub_004C9EE4(TXPerfView));
   PV := TXPerfView(FPerfView);
   PV.Sub_008687C0(400);
   PV.FPositionX := 10;
   PV.FPositionY := 10;
   PV.Sub_0086BF48('Engine ');
   PV.SetVisible(False);
-  FPerfViewRender := FOutShaderRender.Sub_004C9EE4(TXPerfView);
+  FPerfViewRender := TXPerfView(FOutShaderRender.Sub_004C9EE4(TXPerfView));
   PV := TXPerfView(FPerfViewRender);
   PV.Sub_008687C0(400);
   PV.Sub_005BB784(True);
@@ -388,7 +390,7 @@ begin
   TOSWLineBase(PV.FLine).LineColor.Sub_004E9BF0(1, 0, 0, 0.6);
   PV.Sub_0086BF48('Renderer ');
   PV.SetVisible(False);
-  FPerfViewProgress := FOutShaderRender.Sub_004C9EE4(TXPerfView);
+  FPerfViewProgress := TXPerfView(FOutShaderRender.Sub_004C9EE4(TXPerfView));
   PV := TXPerfView(FPerfViewProgress);
   PV.Sub_008687C0(400);
   PV.Sub_005BB784(True);
@@ -401,7 +403,7 @@ begin
   FPerfViewLanSend := nil;
   FPerfViewLanRecv := nil;
   L := Sub_004C9EE4(TOSWCamera);
-  FCursorLayer := Sub_004C9EE4(TXCursorLayer);
+  FCursorLayer := TXCursorLayer(Sub_004C9EE4(TXCursorLayer));
   TXMiniMap(FMiniMap).SetCamera(TOSWCamera(L));
   TXMiniMap(FMiniMap).SetTargetObject(SM);
   TXMiniMap(FMiniMap).SetRenderTree(Self);
@@ -547,7 +549,7 @@ begin
         FShadowMap.FEnabled := False;
       TOSWBaseGuiControl(FGuiBaseControl).FNoScreenRect := True;
       if FFlag154 then
-        case FHDRType of
+        case Ord(FHDRType) of
           1:
             begin
               if PHDR.DOFEnabled <> FDOFEnable then PHDR.DOFEnabled := FDOFEnable;
@@ -566,17 +568,17 @@ begin
               FHDRChanged := False;
             end;
         end;
-      FShadowMap.LightShader.Sub_0085B8CC(Ord((FHDRType = 1) and PHDR.Enabled), Ord(PHDR.DOFEnabled),
+      FShadowMap.LightShader.Sub_0085B8CC(Ord((FHDRType = htPseudoHDR) and PHDR.Enabled), Ord(PHDR.DOFEnabled),
         Ord(PHDR.ContrastEnabled), Ord(PHDR.GammaEnabled), Ord(PHDR.SSAOEnabled), Ord(PHDR.FXAAEnabled));
       Sub_004CBFB4(0, Count - 1, rci);
-      if (Sub_004B004C = gvNVidia) and (FHDRType = 1) and PHDR.Enabled and PHDR.SSAOEnabled then
+      if (Sub_004B004C = gvNVidia) and (FHDRType = htPseudoHDR) and PHDR.Enabled and PHDR.SSAOEnabled then
         Sub_005DB3FC(rci);
       if Env.FParticleCubeManager <> nil then
         Env.FParticleCubeManager.Sub_00596CCC(rci, ARenderSelf, False);
       Env.Sub_0059DD34(rci);
       if FFlag154 then
       begin
-        if FHDRType = 1 then
+        if FHDRType = htPseudoHDR then
         begin
           PHDR.Presets.Sub_005D6050(not FCameraList.FMainCamera.FDynamicDOF, Env.FBackLightLerpFactor);
           PHDR.Sub_005D1DF0(rci);
@@ -751,7 +753,7 @@ begin
   { the network views below the progress view, created once }
   if FPerfViewLanSend = nil then
   begin
-    FPerfViewLanSend := FOutShaderRender.Sub_004C9EE4(TXPerfView);
+    FPerfViewLanSend := TXPerfView(FOutShaderRender.Sub_004C9EE4(TXPerfView));
     V := TXPerfView(FPerfViewLanSend);
     V.Sub_005BB784(True);
     V.FScale := 1 / 15;
@@ -765,7 +767,7 @@ begin
   end;
   if FPerfViewLanRecv = nil then
   begin
-    FPerfViewLanRecv := FOutShaderRender.Sub_004C9EE4(TXPerfView);
+    FPerfViewLanRecv := TXPerfView(FOutShaderRender.Sub_004C9EE4(TXPerfView));
     V := TXPerfView(FPerfViewLanRecv);
     V.Sub_005BB784(True);
     V.FScale := 1 / 15;

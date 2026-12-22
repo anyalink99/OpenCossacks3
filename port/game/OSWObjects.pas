@@ -141,7 +141,6 @@ type
     property TexScroll: TAffineVector read FTexScroll write FTexScroll;
     property TexOffset: TAffineVector read FTexOffset write FTexOffset;
   published
-    property Material;
     property Width: Single read FWidth write SetWidth;
     property Height: Single read FHeight write SetHeight;
     property Rotation: Single read FRotation write SetRotation;

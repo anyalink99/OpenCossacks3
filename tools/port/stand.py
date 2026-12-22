@@ -307,7 +307,7 @@ def quit_game():
 
 def start(keys, exe=None):
     quit_game()
-    run.prepare_quiet(GAME, True, False, 0, True)
+    run.prepare_quiet(GAME, True, 0, True)
     over = {'Width': '1024', 'Height': '768'}
     over.update(dict(k.split('=', 1) for k in keys))
     prof = Path(os.environ['USERPROFILE']) / 'Documents' / run.QUIET_PROFILE

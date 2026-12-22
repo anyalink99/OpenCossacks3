@@ -10,7 +10,8 @@ unit XCliff;
 interface
 
 uses
-  Classes, SysUtils, OSWVectorTypes, OSWMisc, OSWScene, OSWTexture, OSWVectorFileObjects, XMaterialLibraryInterface;
+  Classes, SysUtils, OSWVectorTypes, OSWMisc, OSWScene, OSWTexture, OSWVectorFileObjects, XMaterialLibraryInterface,
+  XWater;
 
 const
   cXCliffPatternCount = 113;
@@ -162,14 +163,14 @@ type
     FValueB0: Single;                            { B0 }
     FValueB4: Single;                            { B4 }
     constructor Create(AOwner: TComponent); override;                { 0x851378 }
-    function GetWaterManager: TObject;                               { 0x851348 terrain +E0 }
+    function GetWaterManager: TXWaterManager;                        { 0x851348 terrain +E0 }
     function GetWaterOffset: Single;                                 { 0x85135C }
     function Sub_004C99EC: Boolean; override;                        { 0x85199C Blended: False }
     function Sub_004CA690: TVector; override;                        { 0x8519A0 (0.5, 0.5, 0.5, 0) }
     procedure Sub_004CBF58(var rci: TRenderContextInfo; ARenderSelf, ARenderChildren: Boolean); override; { 0x8513E8 }
   published
     property Terrain: TObject read FTerrain write FTerrain;
-    property WaterManager: TObject read GetWaterManager;
+    property WaterManager: TXWaterManager read GetWaterManager;
     property RayCastIntersected: Boolean read FFlagA4 write FFlagA4;
     property WaterOffset: Single read GetWaterOffset;
   end;
@@ -213,7 +214,7 @@ implementation
 uses
   D7StrFloat,
   OSWGeometry, OSWVectorLists, OSWApplicationFileIO, OSWSerializer, OSWOpenGL, XMath, XSeason,
-  XTerrain, XWater, XWaterShader, XBaseActor, XSpacePartition;
+  XTerrain, XWaterShader, XBaseActor, XSpacePartition;
 
 { 0x84EC9C }
 function Sub_0084EC9C(const Value: AnsiString): Boolean;
@@ -1203,7 +1204,7 @@ begin
 end;
 
 { 0x851348 }
-function TXWaterProxy.GetWaterManager: TObject;
+function TXWaterProxy.GetWaterManager: TXWaterManager;
 begin
   if FTerrain <> nil then
     Result := TXTerrain(FTerrain).FE0

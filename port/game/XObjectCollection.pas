@@ -41,7 +41,7 @@ type
     procedure SetRaceName(const Value: AnsiString);
     procedure SetCategorieName(const Value: AnsiString);
     function GetLODActorLibrary: TXLODActorLibrary;
-    function GetRace: TCollectionItem;
+    function GetRace: TCollection;
   published
     property Properties: TXProperties read FProperties write SetProperties;
     property PropertiesFileName: AnsiString read FPropertiesFileName write FPropertiesFileName;
@@ -57,12 +57,12 @@ type
     property RaceName: AnsiString read GetRaceName write SetRaceName;
     property CategorieName: AnsiString read GetCategorieName write SetCategorieName;
     property LODActorLibrary: TXLODActorLibrary read GetLODActorLibrary;
-    property Race: TCollectionItem read GetRace;
+    property Race: TCollection read GetRace;
   end;
 
   TXObjectCollection = class(TCollection)
   private
-    FRace: TCollectionItem;                        { 18 }
+    FRace: TCollection;                            { 18 the TXRace (a collection item), declared TCollection }
     FLODActorLibrary: TXLODActorLibrary;           { 1C }
     FFileName: AnsiString;                         { 20 }
     FNameIndex: TStringList;                       { 24 }
@@ -72,7 +72,7 @@ type
     destructor Destroy; override;
     procedure Assign(Source: TPersistent); override;
     function Sub_00573D24(Index: Integer): TXObjectItem;          { item }
-    procedure SetRace(Value: TCollectionItem);
+    procedure SetRace(Value: TCollection);
     function GetRaceName: AnsiString;
     function GetLODActorLibrary: TXLODActorLibrary;
     procedure SetLODActorLibrary(Value: TXLODActorLibrary);
@@ -85,7 +85,7 @@ type
     procedure Sub_00574144;                                       { collision mesh pass }
     procedure Sub_005741A8;                                       { rebuild the name index }
   published
-    property Race: TCollectionItem read FRace write SetRace;
+    property Race: TCollection read FRace write SetRace;
     property FileName: AnsiString read FFileName;
   published
     property LODActorLibrary: TXLODActorLibrary read GetLODActorLibrary write SetLODActorLibrary;
@@ -237,7 +237,7 @@ begin
   Result := TXObjectCollection(Collection).GetLODActorLibrary;
 end;
 
-function TXObjectItem.GetRace: TCollectionItem;
+function TXObjectItem.GetRace: TCollection;
 begin
   Result := TXObjectCollection(Collection).FRace;
 end;
@@ -246,7 +246,7 @@ constructor TXObjectItem.Create(ACollection: TCollection);
 begin
   inherited Create(ACollection);
   FProperties := TXProperties.Create(nil);
-  FProperties.SetStateMachineLibrary(TXRace(GetRace).GetStateMachineLibrary);
+  FProperties.SetStateMachineLibrary(TXRace(TObject(GetRace)).GetStateMachineLibrary);
   SetRaceName(TXObjectCollection(ACollection).GetRaceName);
   FPropertiesFileName := '';
   FLODActorLibItem := nil;
@@ -275,7 +275,7 @@ begin
   Result := TXObjectItem(Items[Index]);
 end;
 
-procedure TXObjectCollection.SetRace(Value: TCollectionItem);
+procedure TXObjectCollection.SetRace(Value: TCollection);
 var
   I, N: Integer;
 begin
@@ -289,7 +289,7 @@ end;
 function TXObjectCollection.GetRaceName: AnsiString;
 begin
   if FRace <> nil then
-    Result := TXRace(FRace).Name
+    Result := TXRace(TObject(FRace)).Name
   else
     Result := '';
 end;

@@ -13,10 +13,15 @@ uses
   Windows, Classes, Controls, LCLType, LMessages, OSWScene;
 
 type
+  { native TVSyncMode: the swap interval of the viewers (wglSwapIntervalEXT 1 / 0) }
+  TVSyncMode = (vsmSync, vsmNoSync);
+  { native TTouchEvent (method type information of the original) }
+  TTouchEvent = procedure(x, y, touchwidth, touchheight: Integer; touchid: Cardinal; multitouch: Boolean) of object;
+
   TOSWSceneViewer = class(TWinControl)
   public   { fields read by other units }
     FBuffer: TOSWSceneBuffer;                    { 208 }
-    FVSync: Byte;                                { 20C }
+    FVSync: TVSyncMode;                          { 20C }
     FOwnDC: HDC;                                 { 210 }
     FOnMouseEnter: TNotifyEvent;                 { 218 }
     FOnMouseLeave: TNotifyEvent;                 { 220 }
@@ -24,6 +29,10 @@ type
     FIsOpenGLAvailable: Boolean;                 { 229 }
     FLastScreenPos: TPoint;                      { 22A }
     FUpdating: Boolean;                          { 232 }
+    FOnTouchMove: TTouchEvent;                   { 238 }
+    FOnTouchUp: TTouchEvent;                     { 240 }
+    FOnTouchDown: TTouchEvent;                   { 248 }
+    function IsOnClickStored: Boolean;           { 0x48DBD8 (TControl.IsOnClickStored of the VCL) }
   protected
     procedure Notification(AComponent: TComponent; Operation: TOperation); override; { 0x579EB0 }
     procedure CreateParams(var Params: TCreateParams); override;                     { 0x579FC8 }
@@ -71,9 +80,9 @@ type
     procedure SetFieldOfView(const Value: Single);                                   { 0x57A394 }
     procedure Sub_0057A3E8;                                                          { BeginUpdate }
     procedure Sub_0057A3F0;                                                          { EndUpdate }
-    property VSync: Byte read FVSync write FVSync;
   published
     property Camera: TOSWCamera read GetCamera write SetCamera;
+    property VSync: TVSyncMode read FVSync write FVSync default vsmNoSync;
     property BeforeRender: TNotifyEvent read GetBeforeRender write SetBeforeRender;
     property PostRender: TNotifyEvent read GetPostRender write SetPostRender;
     property AfterRender: TNotifyEvent read GetAfterRender write SetAfterRender;
@@ -81,7 +90,10 @@ type
     property FieldOfView: Single read GetFieldOfView write SetFieldOfView;
     property OnMouseLeave: TNotifyEvent read FOnMouseLeave write FOnMouseLeave;
     property OnMouseEnter: TNotifyEvent read FOnMouseEnter write FOnMouseEnter;
-    property OnClick;
+    property OnTouchMove: TTouchEvent read FOnTouchMove write FOnTouchMove;
+    property OnTouchUp: TTouchEvent read FOnTouchUp write FOnTouchUp;
+    property OnTouchDown: TTouchEvent read FOnTouchDown write FOnTouchDown;
+    property OnClick stored IsOnClickStored;
     property OnDblClick;
     property OnMouseDown;
     property OnMouseMove;
@@ -256,7 +268,7 @@ begin
     ControlStyle := ControlStyle + [csFramed];
   Width := 100;
   Height := 100;
-  FVSync := 1;
+  FVSync := vsmNoSync;
   FBuffer := TOSWSceneBuffer.Create(Self);
   FBuffer.FViewerBeforeRender := Sub_0057A28C;
   FBuffer.FOnChange := Sub_0057A298;
@@ -468,6 +480,18 @@ begin
     FOnMouseLeave(Self);
 end;
 
+{ 0x48DBD8: the VCL's TControl.IsOnClickStored, the stored function of the published OnClick: not stored while
+  an action supplies the handler }
+type
+  TControlActionLinkAccess = class(TControlActionLink);   { IsOnExecuteLinked is protected outside Controls }
+
+function TOSWSceneViewer.IsOnClickStored: Boolean;
+begin
+  {$PUSH}{$OBJECTCHECKS OFF} { access class: unchecked cast }
+  Result := (ActionLink = nil) or not TControlActionLinkAccess(ActionLink).IsOnExecuteLinked;
+  {$POP}
+end;
+
 { 0x57A278 }
 procedure TOSWSceneViewer.Loaded;
 begin
@@ -478,7 +502,7 @@ end;
 { 0x57A28C }
 procedure TOSWSceneViewer.Sub_0057A28C(Sender: TObject);
 begin
-  Sub_00579554(FVSync);
+  Sub_00579554(Ord(FVSync));
 end;
 
 { 0x57A298 }

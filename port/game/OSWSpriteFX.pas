@@ -142,7 +142,7 @@ type
     procedure Sub_007F9B4C(Value: TOSWSpriteFXManager); inline;
     function Sub_007F9D28: Boolean; inline;
     property Sprite: TOSWSprite read FSprite;
-  published
+  public
     property Manager: TOSWSpriteFXManager read FManager write SetManager;
   end;
 

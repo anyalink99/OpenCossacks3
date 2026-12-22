@@ -11,7 +11,7 @@ interface
 
 uses
   Classes, SysUtils, fpcunit, testregistry, OSWVectorTypes, OSWScene, XSpacePartition, XShadowMap, XRenderer,
-  XHorizonRender, XTerrainBorders, XTerrain, XViewFrustum, XCamera;
+  XHorizonRender, XTerrainBorders, XTerrain, XViewFrustum, XCamera, XWater;
 
 type
   TTestSpacePartition = class(TTestCase)
@@ -142,7 +142,9 @@ begin
   AssertNull('no water manager', WaterManager(FPartition));
   W := TObject.Create;
   try
-    FTerrain.FE0 := W;
+    {$PUSH}{$OBJECTCHECKS OFF} { any object stands for the water manager here }
+    FTerrain.FE0 := TXWaterManager(W);
+    {$POP}
     AssertSame('water manager of the terrain', W, WaterManager(FPartition));
   finally
     FTerrain.FE0 := nil;

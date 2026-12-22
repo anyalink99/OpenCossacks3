@@ -428,7 +428,7 @@ begin
     OldGroupViewer := RT.FGroupDataViewer.FVisible;
     OldColorMode := RT.FTerrain.FCC.FColorMode;
     RT.FHorizonRender.FEnabled := False;
-    RT.SetHDRType(0);
+    RT.SetHDRType(htNone);
     RT.FShadowMap.FLightShader.dep_004EB804(False);
     RT.FShadowMap.FEnabled := False;
     RT.FStretchBrush.SetVisible(False);
@@ -573,7 +573,7 @@ begin
     OldGroupViewer := RT.FGroupDataViewer.FVisible;
     OldColorMode := RT.FTerrain.FCC.FColorMode;
     RT.FHorizonRender.FEnabled := False;
-    RT.SetHDRType(0);
+    RT.SetHDRType(htNone);
     RT.FShadowMap.FLightShader.dep_004EB804(False);
     RT.FShadowMap.FEnabled := False;
     RT.FStretchBrush.SetVisible(False);
@@ -684,7 +684,7 @@ begin
     OldGroupViewer := RT.FGroupDataViewer.FVisible;
     OldColorMode := RT.FTerrain.FCC.FColorMode;
     RT.FHorizonRender.FEnabled := False;
-    RT.SetHDRType(0);
+    RT.SetHDRType(htNone);
     RT.FShadowMap.FLightShader.dep_004EB804(False);
     RT.FShadowMap.FEnabled := False;
     RT.FStretchBrush.SetVisible(False);
@@ -791,7 +791,7 @@ begin
     OldStretch := RT.FStretchBrush.FVisible;
     OldGroupViewer := RT.FGroupDataViewer.FVisible;
     RT.FHorizonRender.FEnabled := False;
-    RT.SetHDRType(0);
+    RT.SetHDRType(htNone);
     RT.FShadowMap.FLightShader.dep_004EB804(False);
     RT.FShadowMap.FEnabled := False;
     RT.FStretchBrush.SetVisible(False);

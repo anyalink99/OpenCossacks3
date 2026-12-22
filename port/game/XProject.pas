@@ -17,7 +17,7 @@ uses Windows, Classes, SysUtils, Graphics, Controls, Forms, OSWPersistentClasses
 
 type
   TXProjectMode = (pmNone, pmEdit, pmRun);
-  TXGameMapType = type Byte;
+  TXGameMapType = (gmtOriginal, gmtSave, gmtReplay);
 
   { the 17 bytes at +$16C: native packed layout (TPoint fields at odd offsets) }
   TXProjectMouseState = packed record
@@ -369,7 +369,8 @@ uses
   XArrowBrush, XGroupDataViewer, XHighlight, OSWParticleFX, OSWFireFX, XTracerFX, OSWThorFX, OSWFountainFX, OSWTrail,
   OSWAtmosphere, OSWSpriteFX, OSWAnimatedSprite, XMiniMap, OSWGui, XPHDR, XHorizonRender, XLightPatterns, XStretchBrush,
   XProgressBarCollection, OSWMisc, OSWTexture, XSeason, XScenario, XMath, XLODActorLibrary, XLODActor,
-  XSkyDome, OSWLensFlare, OSWFileOSM, OSWOpenGL, XWaterField, XTopology, XPerformanceView, XTypes, OC3Diag;
+  XSkyDome, OSWLensFlare, OSWFileOSM, OSWOpenGL, XWaterField, XTopology, XPerformanceView, XTypes, OC3Diag,
+  OSWWin32Viewer;
 
 const
   cXMathEpsilon: Single = 1e-5;   { XMath EPSILON 0x8F5CC4 (read through 0x8FC428; implementation-only there) }
@@ -586,7 +587,7 @@ begin
   if G_008FA508 = nil then
     G_008FA508 := Self;
   inherited Create(AOwner);
-  FGameMapType := 0;
+  FGameMapType := gmtOriginal;
   FProjectBuildVersion := '0.0';
   FSnapShotBitmap := TBitmap.Create;
   FMachineLibrary := TXStateMachineLibrary.Create;
@@ -807,7 +808,7 @@ begin
   begin
     if FRecordManager.FMode <> 0 then
       FRecordManager.Sub_00735B64(3)
-    else if FGameMapType = 2 then
+    else if Ord(FGameMapType) = 2 then
       FRecordManager.Sub_00735B64(1)
     else
       FRecordManager.Sub_00735B64(2);
@@ -1011,14 +1012,14 @@ begin
     FViewer.FField30.Sub_0057B1C4(W);
     FGameManager.Sub_00742054(Node.Sub_008959F8('GameManager'));
     RT := FRender.FRenderTree;
-    RT.SetHDRType(XRenderer.Sub_005DA9FC(Node.Sub_00896BAC('HDRType', '')));
+    RT.SetHDRType(TXHDRType(XRenderer.Sub_005DA9FC(Node.Sub_00896BAC('HDRType', ''))));
     RT.FDOFEnable := Node.Sub_008967B4('DOFEnable', True);
     RT.FSSAOEnable := Node.Sub_008967B4('SSAOEnable', False);
     RT.FFXAAEnable := Node.Sub_008967B4('FXAAEnable', False);
     SetAntiAliasing(TOSWAntiAliasing(OSWSerializer.Sub_00895358(cAntiAliasingNames, Node.Sub_00896BAC('AntiAliasing', ''), 0)));
-    FViewer.SetVSyncMode(OSWSerializer.Sub_00895358(cVSyncModeNames, Node.Sub_00896BAC('VSyncMode', ''), 1));
-    FViewer.SetTextureFilteringQuality(OSWSerializer.Sub_00895358(cTextureFilteringNames,
-      Node.Sub_00896BAC('TextureFilteringQuality', ''), 0));
+    FViewer.SetVSyncMode(TVSyncMode(OSWSerializer.Sub_00895358(cVSyncModeNames, Node.Sub_00896BAC('VSyncMode', ''), 1)));
+    FViewer.SetTextureFilteringQuality(TOSWTextureFilteringQuality(OSWSerializer.Sub_00895358(cTextureFilteringNames,
+      Node.Sub_00896BAC('TextureFilteringQuality', ''), 0)));
     DDS.Sub_0088D8E8(Node.Sub_00896A8C('DDSDetailLevel', DDS.Sub_0088D8F0));
     FMap.FWaterManager.Sub_00851D04(OSWSerializer.Sub_00895358(cWaterReflectionNames, Node.Sub_00896BAC('WaterReflection', ''),
       FMap.FWaterManager.FField04));
@@ -1054,7 +1055,7 @@ begin
     Node.Sub_008970B0('ScreenResolution.Frequency', FViewer.FField30.FField0E4);
     FGameManager.Sub_0074206C(Node.Sub_00895430('GameManager'));
     RT := FRender.FRenderTree;
-    Node.Sub_008971C4('HDRType', XRenderer.Sub_005DA9DC(RT.FHDRType));
+    Node.Sub_008971C4('HDRType', XRenderer.Sub_005DA9DC(Ord(RT.FHDRType)));
     Node.Sub_00896E90('DOFEnable', RT.FDOFEnable);
     Node.Sub_00896E90('SSAOEnable', RT.FSSAOEnable);
     Node.Sub_00896E90('FXAAEnable', RT.FFXAAEnable);
@@ -1388,7 +1389,7 @@ begin
   FResource.FPFXCollection.Sub_00760CB8;
   Reset := not FromLoad;
   if Reset then
-    FGameMapType := 0;
+    FGameMapType := gmtOriginal;
   TXGroupDataViewer(GetRenderTree.FGroupDataViewer).Sub_005D8460;
   TXHighlightRender(GetRenderTree.FHighlightRender).Sub_005D9E14;
   GetAIRegionManager.FAIRegions.Clear;
@@ -1890,7 +1891,7 @@ begin
   end;
   if System.Pos('OSWMap13', FFileGameMapVersion) > 0 then
   begin
-    FGameMapType := 0;
+    FGameMapType := gmtOriginal;
     Pos0 := Stream.Position;
     Stream.Read(Count, 4);
     if Count = $20 then
@@ -2309,7 +2310,7 @@ begin
   FMode := pmNone;
   FResource.FPFXCollection.Sub_00760CB8;
   FRecordManager.Sub_00735B6C;
-  FGameMapType := 0;
+  FGameMapType := gmtOriginal;
   TXGroupDataViewer(GetRenderTree.FGroupDataViewer).Sub_005D8460;
   TXHighlightRender(GetRenderTree.FHighlightRender).Sub_005D9E14;
   GetAIRegionManager.FAIRegions.Clear;

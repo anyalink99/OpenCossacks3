@@ -7,8 +7,8 @@ unit XViewer;
 interface
 
 uses
-  Windows, SysUtils, Classes, Controls, Forms, Graphics, OSWScene, OSWContext, OSWVectorTypes, OSWGeometry, OSWTexture,
-  OSWFullScreenViewer, OSWWin32Viewer;
+  D7Types, Windows, SysUtils, Classes, Controls, Forms, Graphics, OSWScene, OSWContext, OSWVectorTypes, OSWGeometry,
+  OSWTexture, OSWFullScreenViewer, OSWWin32Viewer;
 
 type
   TXViewerMode = (vmNone, vmWindow, vmFullScreen, vmMemory);
@@ -20,7 +20,7 @@ type
     FMemoryViewer: TOSWMemoryViewer;             { 38 }
     FMode: Byte;                                 { 3C }
     FCamera: TOSWCamera;                         { 40 }
-    FHandle: HWND;                               { 44 }
+    FHandle: D7Types.HWND;                       { 44 }
     FForm: TForm;                                { 48 }
     FOnMouseLeave: TNotifyEvent;                 { 50 }
     FOnMouseEnter: TNotifyEvent;                 { 58 }
@@ -45,8 +45,8 @@ type
     destructor Destroy; override;                               { 0x57CFF4 }
     function GetForm: TForm;                                    { 0x57C5A4 }
     procedure SetForm(Value: TForm);                            { 0x57C5A8 }
-    function GetHandle: HWND;                                   { 0x57C5B4 }
-    procedure SetHandle(Value: HWND);                           { 0x57C5C8 }
+    function GetHandle: D7Types.HWND;                           { 0x57C5B4 }
+    procedure SetHandle(Value: D7Types.HWND);                   { 0x57C5C8 }
     function GetRefreshRate: Integer;                           { 0x57C5F4 }
     procedure SetRefreshRate(Value: Integer);                   { 0x57C600 }
     function GetCursor: TCursor;                                { 0x57C60C }
@@ -58,8 +58,8 @@ type
     function GetBuffer: TOSWSceneBuffer;                        { 0x57C968 }
     function GetCamera: TOSWCamera;                             { 0x57C998 }
     procedure SetCamera(Value: TOSWCamera);                     { 0x57C99C }
-    function GetVSyncMode: Byte;                                { 0x57C9EC }
-    procedure SetVSyncMode(V: Byte);                            { 0x57C9F4 }
+    function GetVSyncMode: TVSyncMode;                          { 0x57C9EC }
+    procedure SetVSyncMode(V: TVSyncMode);                      { 0x57C9F4 }
     function GetBeforeRender: TNotifyEvent;                     { 0x57CA10 }
     procedure SetBeforeRender(const Value: TNotifyEvent);       { 0x57CA54 }
     function GetPostRender: TNotifyEvent;                       { 0x57CA7C }
@@ -115,11 +115,11 @@ type
     procedure Sub_0057D290(K: Byte);                            { begin update of viewer K }
     procedure Sub_0057D2C0;                                     { begin update of current }
     procedure Sub_0057D2F4;                                     { end update of current }
-    procedure SetTextureFilteringQuality(A: Byte);              { 0x57D328 }
+    procedure SetTextureFilteringQuality(A: TOSWTextureFilteringQuality); { 0x57D328 }
     procedure Sub_0057D330(A: TOSWAntiAliasing);                { SetAntiAliasing }
     procedure Sub_0057D368(A: TOSWAntiAliasing);                { SetDirectAntiAliasing }
-    function GetTextureFilteringQuality: Byte;                  { 0x57D3A0 }
-    function Sub_0057D3A8: Byte;                                { GetAntiAliasing }
+    function GetTextureFilteringQuality: TOSWTextureFilteringQuality; { 0x57D3A0 }
+    function Sub_0057D3A8: TOSWAntiAliasing;                    { GetAntiAliasing }
     procedure Sub_0057D3B0(P: TOSWBaseSceneObject);             { render }
     procedure Sub_0057D3E4(A, B: Integer);                      { set size }
     property FField30: TOSWFullScreenViewer read FFullScreen;
@@ -130,6 +130,7 @@ type
     property ViewerMode: TXViewerMode read GetViewerModeE write SetViewerModeE;
     property Buffer: TOSWSceneBuffer read GetBuffer;
     property Camera: TOSWCamera read GetCamera write SetCamera;
+    property VSyncMode: TVSyncMode read GetVSyncMode write SetVSyncMode default vsmNoSync;
     property RefreshRate: Integer read GetRefreshRate write SetRefreshRate;
     property Cursor: TCursor read GetCursor write SetCursor default 0;
     property StayOnTop: Boolean read GetStayOnTop write SetStayOnTop default False;
@@ -151,9 +152,13 @@ type
     property Left: Integer read GetLeft write SetLeft;
     property Top: Integer read GetTop write SetTop;
     property Align: TAlign read GetAlign write SetAlign;
+    property TextureFilteringQuality: TOSWTextureFilteringQuality read GetTextureFilteringQuality
+      write SetTextureFilteringQuality;
+    property AntiAliasing: TOSWAntiAliasing read Sub_0057D3A8 write Sub_0057D330;
+    property DirectAntiAliasing: TOSWAntiAliasing read Sub_0057D3A8 write Sub_0057D368;
   published
     property Form: TForm read GetForm write SetForm;
-    property Handle: HWND read GetHandle write SetHandle;
+    property Handle: D7Types.HWND read GetHandle write SetHandle;
     property WindowViewer: TOSWSceneViewer read FSceneViewer;
     property BeforeRender: TNotifyEvent read GetBeforeRender write SetBeforeRender;
     property PostRender: TNotifyEvent read GetPostRender write SetPostRender;
@@ -237,12 +242,12 @@ begin
   Sub_0057C260;
 end;
 
-function TXViewer.GetHandle: HWND;
+function TXViewer.GetHandle: D7Types.HWND;
 begin
   if FMode = 2 then Result := FFullScreen.Sub_0057BBD4 else Result := FHandle;
 end;
 
-procedure TXViewer.SetHandle(Value: HWND);
+procedure TXViewer.SetHandle(Value: D7Types.HWND);
 begin
   FHandle := Value;
   if FMode <> 1 then Exit;
@@ -324,7 +329,7 @@ begin
   begin
     if Byte(FSceneViewer.FBuffer.FAntiAliasing) <> FAntiAliasing then
       FSceneViewer.FBuffer.SetDirectAntiAliasing(TOSWAntiAliasing(FAntiAliasing));
-    if FSceneViewer.FVSync <> FVSyncMode then FSceneViewer.FVSync := FVSyncMode;
+    if Ord(FSceneViewer.FVSync) <> FVSyncMode then FSceneViewer.FVSync := TVSyncMode(FVSyncMode);
     FSceneViewer.ParentWindow := GetHandle;
     FSceneViewer.Sub_00579EF0;
     FSceneViewer.Visible := True;
@@ -334,7 +339,7 @@ begin
   begin
     if Byte(FFullScreen.Buffer.FAntiAliasing) <> FAntiAliasing then
       FFullScreen.Buffer.SetDirectAntiAliasing(TOSWAntiAliasing(FAntiAliasing));
-    if FFullScreen.FVSync <> FVSyncMode then FFullScreen.FVSync := FVSyncMode;
+    if Ord(FFullScreen.FVSync) <> FVSyncMode then FFullScreen.FVSync := TVSyncMode(FVSyncMode);
     FFullScreen.SetForm(FForm);
     FFullScreen.Camera := FCamera;
     FFullScreen.Sub_0057B2DC;
@@ -381,13 +386,13 @@ begin
     FMemoryViewer.Camera := FCamera;
 end;
 
-function TXViewer.GetVSyncMode: Byte; begin Result := FVSyncMode; end;
+function TXViewer.GetVSyncMode: TVSyncMode; begin Result := TVSyncMode(FVSyncMode); end;
 
-procedure TXViewer.SetVSyncMode(V: Byte);
+procedure TXViewer.SetVSyncMode(V: TVSyncMode);
 begin
   FSceneViewer.FVSync := V;
   FFullScreen.FVSync := V;
-  FVSyncMode := V;
+  FVSyncMode := Ord(V);
 end;
 
 function TXViewer.GetBeforeRender: TNotifyEvent;
@@ -509,7 +514,7 @@ begin
   FSceneViewer.Visible := False;
   FMemoryViewer := TOSWMemoryViewer.Create(Self);
   FMode := 0;
-  SetVSyncMode(1);
+  SetVSyncMode(vsmNoSync);
   FCamera := nil;
   Sub_0057D3E4(800, 600);
   FCamera := nil;
@@ -528,7 +533,7 @@ begin
   FOnKeyPress := nil;
   FOnClose := nil;
   FOnCloseQuery := nil;
-  SetTextureFilteringQuality(0);
+  SetTextureFilteringQuality(tfNone);
   Sub_0057D368(TOSWAntiAliasing(0));
 end;
 
@@ -641,9 +646,9 @@ begin
   else if FMode = 3 then FMemoryViewer.Buffer.Sub_00890820;
 end;
 
-procedure TXViewer.SetTextureFilteringQuality(A: Byte);
+procedure TXViewer.SetTextureFilteringQuality(A: TOSWTextureFilteringQuality);
 begin
-  OSWTexture.Var_008F5AAC := A;   { through the slot 0x8FC60C }
+  OSWTexture.Var_008F5AAC := Ord(A);   { through the slot 0x8FC60C }
 end;
 
 procedure TXViewer.Sub_0057D330(A: TOSWAntiAliasing);
@@ -660,8 +665,12 @@ begin
   FAntiAliasing := Byte(A);
 end;
 
-function TXViewer.GetTextureFilteringQuality: Byte; begin Result := OSWTexture.Var_008F5AAC; end;
-function TXViewer.Sub_0057D3A8: Byte; begin Result := FAntiAliasing; end;
+function TXViewer.GetTextureFilteringQuality: TOSWTextureFilteringQuality;
+begin
+  Result := TOSWTextureFilteringQuality(OSWTexture.Var_008F5AAC);
+end;
+
+function TXViewer.Sub_0057D3A8: TOSWAntiAliasing; begin Result := TOSWAntiAliasing(FAntiAliasing); end;
 
 procedure TXViewer.Sub_0057D3B0(P: TOSWBaseSceneObject);
 begin

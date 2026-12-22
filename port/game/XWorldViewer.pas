@@ -17,7 +17,7 @@ type
   public
     FWorld: TXWorld;                             { A0 }
     FTerrain: TXTerrain;                         { A4 }
-    FMap: TXMap;                                 { A8 }
+    FMap: TObject;                               { A8 the TXMap, declared TObject }
     FOffset: Single;                             { AC }
     FCollisionColor: TVector;                    { B0 }
     FViewFrustum: TXViewFrustum;                 { C0 }
@@ -33,7 +33,7 @@ type
     function Sub_00777550(X, Z: Single): TPoint;                                         { world cell of a position }
     procedure SetWorld(Value: TXWorld);                                                  { 0x7775DC }
     procedure SetTerrain(Value: TXTerrain);                                              { 0x7775E4 }
-    procedure SetMap(Value: TXMap);                                                      { 0x7775EC }
+    procedure SetMap(Value: TObject);                                                      { 0x7775EC }
     procedure SetOffset(Value: Single);                                                  { 0x7775F4 }
     procedure Sub_00777604(const Value: TVector);                                        { collision colour }
     procedure SetTopOffset(Value: Single);                                               { 0x777624 }
@@ -43,7 +43,7 @@ type
   published
     property World: TXWorld read FWorld write SetWorld;
     property Terrain: TXTerrain read FTerrain write SetTerrain;
-    property Map: TXMap read FMap write SetMap;
+    property Map: TObject read FMap write SetMap;
     property Offset: Single read FOffset write SetOffset;
     property TopOffset: Single read FTopOffset write SetTopOffset;
     property CollisionVisible: Boolean read FCollisionVisible write FCollisionVisible;
@@ -96,7 +96,7 @@ begin
   FTerrain := Value;
 end;
 
-procedure TXWorldViewer.SetMap(Value: TXMap);
+procedure TXWorldViewer.SetMap(Value: TObject);
 begin
   FMap := Value;
 end;
@@ -123,8 +123,8 @@ end;
 
 function TXWorldViewer.Sub_00777550(X, Z: Single): TPoint;
 begin
-  Result.X := Sub_004A6A5C(Sqrt(FMap.Member0046) * (FMap.FWidth div 2 + X));
-  Result.Y := Sub_004A6A5C(Sqrt(FMap.Member0046) * (FMap.FHeight div 2 + Z));
+  Result.X := Sub_004A6A5C(Sqrt(TXMap(FMap).Member0046) * (TXMap(FMap).FWidth div 2 + X));
+  Result.Y := Sub_004A6A5C(Sqrt(TXMap(FMap).Member0046) * (TXMap(FMap).FHeight div 2 + Z));
 end;
 
 function TXWorldViewer.Sub_007772A8(X, Z: Single): Single;

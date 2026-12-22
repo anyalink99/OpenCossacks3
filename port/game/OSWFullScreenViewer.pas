@@ -10,7 +10,7 @@ unit OSWFullScreenViewer;
 interface
 
 uses
-  Windows, Classes, Controls, Forms, Menus, LCLType, LMessages, OSWScene;
+  Windows, Classes, Controls, Forms, Menus, LCLType, LMessages, OSWScene, OSWWin32Viewer;
 
 type
   { native TOSWScreenDepth }
@@ -42,7 +42,7 @@ type
     FOnCloseQuery: TCloseQueryEvent;             { D0 }
     FOldWndProc: TWndMethod;                     { D8 }
     FStayOnTop: Boolean;                         { E0 }
-    FVSync: Byte;                                { E1 TVSyncMode }
+    FVSync: TVSyncMode;                          { E1 }
     FRefreshRate: Integer;                       { E4 }
     FCursor: TCursor;                            { E8 }
     FPopupMenu: TPopupMenu;                      { EC }
@@ -105,7 +105,7 @@ type
     property ManualRendering: Boolean read FManualRendering write SetManualRendering;
     property ScreenDepth: TScreenDepth read FScreenDepth write SetScreenDepth default sd32bits;
     property StayOnTop: Boolean read FStayOnTop write SetStayOnTop default False;
-    property VSync: Byte read FVSync write FVSync default 0;
+    property VSync: TVSyncMode read FVSync write FVSync default vsmSync;
     property RefreshRate: Integer read FRefreshRate write FRefreshRate;
     property Cursor: TCursor read FCursor write SetCursor default crDefault;
     property PopupMenu: TPopupMenu read FPopupMenu write SetPopupMenu;
@@ -159,7 +159,7 @@ begin
   Width := 800;
   Height := 600;
   FScreenDepth := sd32bits;
-  FVSync := 0;
+  FVSync := vsmSync;
   FCursor := crDefault;
   Buffer.FViewerBeforeRender := Sub_0057AFE8;
 end;
@@ -186,7 +186,7 @@ end;
 { 0x57AFE8 }
 procedure TOSWFullScreenViewer.Sub_0057AFE8(Sender: TObject);
 begin
-  Sub_00579554(FVSync);
+  Sub_00579554(Ord(FVSync));
 end;
 
 { 0x57AFF4 }

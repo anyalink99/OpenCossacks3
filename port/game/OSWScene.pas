@@ -13,7 +13,7 @@ unit OSWScene;
 interface
 
 uses
-  Windows, Classes, SysUtils, Graphics, Math,
+  D7Types, Windows, Classes, SysUtils, Graphics, Math,
   OSWOpenGL, OSWVectorTypes, OSWGeometry, OSWMisc, OSWCollection, OSWPersistentClasses,
   OSWContext, OSWState, OSWTexture, OSWVectorLists, OSWSilhouette, OSWGraphics, OSWXOpenGL, OSWSerializer,
   OSWCrossPlatform;
@@ -683,7 +683,7 @@ type
     FFogEnable: Boolean;                         { 111 }
     FLighting: Boolean;                          { 112 }
     FDepthTest: Boolean;                         { 113 }
-    FBackgroundColor: TColor;                    { 114 }
+    FBackgroundColor: D7Types.TColor;            { 114 }
     FBackgroundAlpha: Single;                    { 118 }
     FAmbientColor: TOSWColor;                    { 11C }
     FAntiAliasing: TOSWAntiAliasing;             { 120 }
@@ -718,7 +718,7 @@ type
     FDeferredDistList: TSingleList;              { 1A8 }
     procedure SetFogEnvironment(AValue: TOSWFogEnvironment);
     function IsStoredFogEnvironment: Boolean;
-    procedure SetBackgroundColor(AColor: TColor);
+    procedure SetBackgroundColor(AColor: D7Types.TColor);
     procedure SetAmbientColor(AColor: TOSWColor);
     procedure SetContextOptions(Options: TContextOptions);
     procedure SetAccumBufferBits(const Val: Integer);
@@ -800,7 +800,7 @@ type
     property ViewerBeforeRender: TNotifyEvent read FViewerBeforeRender write FViewerBeforeRender;
   published
     property FogEnvironment: TOSWFogEnvironment read FFogEnvironment write SetFogEnvironment stored IsStoredFogEnvironment;
-    property BackgroundColor: TColor read FBackgroundColor write SetBackgroundColor default TColor($FF00000F);
+    property BackgroundColor: D7Types.TColor read FBackgroundColor write SetBackgroundColor default TColor($FF00000F);
     property AmbientColor: TOSWColor read FAmbientColor write SetAmbientColor;
     property ContextOptions: TContextOptions read FContextOptions write SetContextOptions default [roDoubleBuffer, roRenderToWindow];
     property AccumBufferBits: Integer read FAccumBufferBits write SetAccumBufferBits default 0;
@@ -6231,7 +6231,7 @@ begin
 end;
 
 { 0x4D274C }
-procedure TOSWSceneBuffer.SetBackgroundColor(AColor: TColor);
+procedure TOSWSceneBuffer.SetBackgroundColor(AColor: D7Types.TColor);
 begin
   if FBackgroundColor <> AColor then
     FBackgroundColor := AColor;

@@ -192,7 +192,7 @@ type
     procedure Sub_004CCB4C(SceneBuffer: TOSWSceneBuffer; var rci: TRenderContextInfo); override; { 0x80150C Render }
     procedure Sub_004CCB54(SceneBuffer: TOSWSceneBuffer; var rci: TRenderContextInfo); override; { 0x80156C PostRender }
     property Atmosphere: TOSWAtmosphere read FAtmosphere;
-  published
+  public
     property Manager: TOSWAtmosphereFXManager read FManager write SetManager;
     property Unscale: Boolean read FUnscale write FUnscale;
     property Unrotate: Boolean read FUnrotate write FUnrotate;

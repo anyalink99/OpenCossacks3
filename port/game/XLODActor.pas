@@ -19,7 +19,7 @@ interface
 uses
   Classes, SysUtils, OSWVectorTypes, OSWGeometry, OSWMisc, OSWPersistentClasses, OSWVectorLists, OSWScene,
   OSWTexture, OSWVectorFileObjects, OSWOctree, OSWImposter, OSWSerializer, XBaseActor, XShaderLOD,
-  XMeshObjectsLibrary;
+  XMeshObjectsLibrary, XLightShader;
 
 type
   TXLODActor = class;
@@ -151,7 +151,7 @@ type
     FMeshChildPoolMaxDist2: Single;              { 1A8 }
     FShaderLODList: TXShaderLODList;             { 1AC }
     FShaderLODChecked: Boolean;                  { 1B0 }
-    FDynamicUniforms: TObject;                   { 1B4 TXDynamicUniforms (XLightShader) }
+    FDynamicUniforms: TXDynamicUniforms;         { 1B4 }
     FLODLevel: Integer;                          { 1B8 AAGroup }
     FLODLinks: TPersistentObjectList;            { 1BC AAGroups: the actors of the other LOD levels }
     FLibItem: TObject;                           { 1C0 LibItemOwner (TXLODActorLibItem) }
@@ -246,7 +246,7 @@ type
     property MeshChildPoolMaxDist: Single read FMeshChildPoolMaxDist write SetMeshChildPoolMaxDist;
   published
     property ShaderLODList: TXShaderLODList read FShaderLODList;
-    property DynamicUniforms: TObject read FDynamicUniforms;
+    property DynamicUniforms: TXDynamicUniforms read FDynamicUniforms;
     property LibItemOwner: TObject read FLibItem write FLibItem;
   published
     property DirectLODIndex: Integer read FLODIndex write FLODIndex;
@@ -275,7 +275,7 @@ function Sub_00560AEC: TXMeshObjectsData;
 implementation
 
 uses
-  OSWApplicationFileIO, debug, GameUnit352, XLightShader, OSWOpenGL, OSWXOpenGL;
+  OSWApplicationFileIO, debug, GameUnit352, OSWOpenGL, OSWXOpenGL;
 
 const
   { 0x008F6318: the names of TImposterOption written/read under 'ImposterOptions' }

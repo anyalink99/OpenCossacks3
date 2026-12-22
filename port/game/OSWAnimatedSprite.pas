@@ -22,7 +22,7 @@ unit OSWAnimatedSprite;
 interface
 
 uses Classes, SysUtils, OSWCollection, OSWMisc, OSWScene, OSWPersistentClasses, OSWCadencer, OSWTexture,
-  OSWVectorTypes, OSWGeometry, OSWVectorLists, OSWSerializer;
+  OSWVectorTypes, OSWGeometry, OSWVectorLists, OSWSerializer, XLightShader;
 
 type
   TOSWAnimatedSprite = class;
@@ -175,7 +175,7 @@ type
     FMargins: TSpriteAnimMargins;                { 38 }
     FImageWidth: Integer;                        { 3C }
     FImageHeight: Integer;                       { 40 }
-    FUniforms: TObject;                          { 44 TXDynamicUniforms }
+    FUniforms: TXDynamicUniforms;                { 44 }
   public
     constructor Create(AOwner: TOSWCollection); override;                      { 0x7ED1EC }
     destructor Destroy; override;                                              { 0x7ED248 }
@@ -213,7 +213,7 @@ type
     property Margins: TSpriteAnimMargins read FMargins;
     property ImageWidth: Integer read FImageWidth write FImageWidth;
     property ImageHeight: Integer read FImageHeight write FImageHeight;
-    property Uniforms: TObject read FUniforms;
+    property Uniforms: TXDynamicUniforms read FUniforms;
   published
     property FrameRate: Single read Sub_007ED80C write Sub_007ED7C0;
   end;
@@ -456,7 +456,7 @@ type
     procedure Sub_007F83C8(Shader: TObject);                                   { create the shader uniforms }
     procedure Sub_007F8470(var rci: TRenderContextInfo; Shader: TObject);      { push the shader uniforms }
     property Sprite: TOSWAnimatedSprite read FSprite;
-  published
+  public
     property Manager: TOSWAnimatedSpriteFXManager read FManager write Sub_007F19D0;
   end;
 
@@ -474,7 +474,7 @@ function Sub_007F8710(Obj: TOSWBaseSceneObject; const Name: AnsiString): TOSWBAn
 implementation
 
 uses
-  D7StrFloat, OSWOpenGL, OSWState, OSWCrossPlatform, OSWUtils, XLightShader, XParticleFX, XGameObject, XProject,
+  D7StrFloat, OSWOpenGL, OSWState, OSWCrossPlatform, OSWUtils, XParticleFX, XGameObject, XProject,
   XSpacePartition, XLODProxyActor, XDateTimeManager, XRenderer, XShadowMap;
 
 { ---------------------------------------------------------------------------------------------------------- }

@@ -185,7 +185,9 @@ begin
   FGlobalStateMachineInterval := 500;
   FGroupsStateMachineInterval := 500;
   FObjectCollection := TXObjectCollection.Create(GetLODActorLibrary);
-  FObjectCollection.SetRace(Self);
+  {$PUSH}{$OBJECTCHECKS OFF} { the original declares the race of the collection as TCollection }
+  FObjectCollection.SetRace(TCollection(TObject(Self)));
+  {$POP}
   FTag := 0;
 end;
 

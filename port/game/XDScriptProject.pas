@@ -40,7 +40,7 @@ function Sub_006A96BC(var F: TEvadePortalScan; Count: Byte): Byte;
 implementation
 
 uses
-  D7StrFloat,
+  D7StrFloat, OSWWin32Viewer,
   Windows, ShellApi, SysUtils, Classes, Math, Forms, Graphics,
   DDS,
   GameUnit245,
@@ -2372,7 +2372,7 @@ begin
     0: { ShaderType }
       RT.ShadowMap.LightShader.SetShaderLevel(Sub_00858A40(Value));
     1: { HDRType }
-      RT.SetHDRType(Sub_005DA9FC(Value));
+      RT.SetHDRType(TXHDRType(Sub_005DA9FC(Value)));
     2: { DOFEnable }
       RT.DOFEnable := StrToBoolDef(Value, True);
     3: { SSAOEnable }
@@ -2382,7 +2382,7 @@ begin
     5: { AntiAliasing }
       P.SetAntiAliasing(TOSWAntiAliasing(Sub_00895358(cOptAntiAliasing, Value, Ord(P.GetAntiAliasing))));
     6: { VSyncMode }
-      P.Viewer.SetVSyncMode(Sub_00895358(cOptVSyncMode, Value, P.Viewer.GetVSyncMode and $7F));
+      P.Viewer.SetVSyncMode(TVSyncMode(Sub_00895358(cOptVSyncMode, Value, Ord(P.Viewer.GetVSyncMode) and $7F)));
     7: { WaterReflection }
     begin
       P.Map.FWaterManager.Sub_00851D04(Sub_00895358(cOptWaterReflection, Value, P.Map.FWaterManager.FField04));
@@ -2390,10 +2390,10 @@ begin
     end;
     8: { TextureFilteringQuality }
     begin
-      B := Sub_00895358(cOptTextureFiltering, Value, P.Viewer.GetTextureFilteringQuality and $7F);
-      if P.Viewer.GetTextureFilteringQuality <> B then
+      B := Sub_00895358(cOptTextureFiltering, Value, Ord(P.Viewer.GetTextureFilteringQuality) and $7F);
+      if Ord(P.Viewer.GetTextureFilteringQuality) <> B then
       begin
-        P.Viewer.SetTextureFilteringQuality(B);
+        P.Viewer.SetTextureFilteringQuality(TOSWTextureFilteringQuality(B));
         P.Resource.Sub_00754088(True);
       end;
     end;
@@ -2511,7 +2511,7 @@ begin
     14: { TerrainBordersVisible }
       Result := BoolToStr(RT.TerrainBorders.Visible, False);
     1: { HDRType }
-      Result := Sub_005DA9DC(RT.HDRType);
+      Result := Sub_005DA9DC(Ord(RT.HDRType));
     2: { DOFEnable }
       Result := BoolToStr(RT.DOFEnable, False);
     3: { SSAOEnable }
@@ -2521,11 +2521,11 @@ begin
     5: { AntiAliasing }
       Result := cOptAntiAliasing[Ord(P.GetAntiAliasing)];
     6: { VSyncMode }
-      Result := cOptVSyncMode[P.Viewer.GetVSyncMode];
+      Result := cOptVSyncMode[Ord(P.Viewer.GetVSyncMode)];
     7: { WaterReflection }
       Result := cOptWaterReflection[P.Map.FWaterManager.FField04];
     8: { TextureFilteringQuality }
-      Result := cOptTextureFiltering[P.Viewer.GetTextureFilteringQuality];
+      Result := cOptTextureFiltering[Ord(P.Viewer.GetTextureFilteringQuality)];
     9: { DDSDetailLevel }
       Result := IntToStr(DDS.Sub_0088D8F0);
     10: { ShadowMapEnabled }
@@ -2830,14 +2830,14 @@ end;
 function DScriptGetCurrentGameMapType():Integer;stdcall;
 begin
 
- Result:=Sub_00705944.Project.GameMapType;
+ Result:=Ord(Sub_00705944.Project.GameMapType);
 end;
 
 { 0x6AE9CC }
 procedure DScriptSetCurrentGameMapType(val:Integer);stdcall;
 begin
 
- Sub_00705944.Project.GameMapType := Byte(val);
+ Sub_00705944.Project.GameMapType := TXGameMapType(Byte(val));
 end;
 
 { 0x6AE9E4 }
@@ -3658,8 +3658,8 @@ end;
 procedure DScriptSetTextureFilteringQuality(const Value:AnsiString); stdcall;
 var
   Mode: Byte;
-begin if Sub_00705944.Project<>nil then begin Mode:=Sub_00895358(cOSWTextureFilteringQualityNames, Value, Sub_00705944.Project.Viewer.GetTextureFilteringQuality and $7F);
-if Mode<>Sub_00705944.Project.Viewer.GetTextureFilteringQuality then begin Sub_00705944.Project.Viewer.SetTextureFilteringQuality(Mode);
+begin if Sub_00705944.Project<>nil then begin Mode:=Sub_00895358(cOSWTextureFilteringQualityNames, Value, Ord(Sub_00705944.Project.Viewer.GetTextureFilteringQuality) and $7F);
+if Mode<>Ord(Sub_00705944.Project.Viewer.GetTextureFilteringQuality) then begin Sub_00705944.Project.Viewer.SetTextureFilteringQuality(TOSWTextureFilteringQuality(Mode));
 Sub_00705944.Project.Resource.Sub_00754088(True);
 end;
 end;
@@ -3672,7 +3672,7 @@ end;
 
 { 0x6AFC8C }
 function DScriptGetTextureFilteringQuality:AnsiString; stdcall;
-begin if Sub_00705944.Project<>nil then Result:=cOSWTextureFilteringQualityNames[TOSWTextureFilteringQuality(Sub_00705944.Project.Viewer.GetTextureFilteringQuality and $7F)]else Result:=cOSWTextureFilteringQualityNames[tfNone];
+begin if Sub_00705944.Project<>nil then Result:=cOSWTextureFilteringQualityNames[TOSWTextureFilteringQuality(Ord(Sub_00705944.Project.Viewer.GetTextureFilteringQuality) and $7F)]else Result:=cOSWTextureFilteringQualityNames[tfNone];
 end;
 
 { 0x6AFCD8 }
@@ -3682,12 +3682,12 @@ end;
 
 { 0x6AFD20 }
 procedure DScriptSetVSyncMode(const Value:AnsiString); stdcall;
-begin if Sub_00705944.Project<>nil then Sub_00705944.Project.Viewer.SetVSyncMode(Sub_00895358(G008F4D1C, Value, 1));
+begin if Sub_00705944.Project<>nil then Sub_00705944.Project.Viewer.SetVSyncMode(TVSyncMode(Sub_00895358(G008F4D1C, Value, 1)));
 end;
 
 { 0x6AFD58 }
 function DScriptGetVSyncMode:AnsiString; stdcall;
-begin if Sub_00705944.Project<>nil then Result:=G008F4D1C[Sub_00705944.Project.Viewer.GetVSyncMode and $7F]else Result:=G008F4D1C[1];
+begin if Sub_00705944.Project<>nil then Result:=G008F4D1C[Ord(Sub_00705944.Project.Viewer.GetVSyncMode) and $7F]else Result:=G008F4D1C[1];
 end;
 
 { 0x6AFDA4 }
