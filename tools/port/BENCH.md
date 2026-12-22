@@ -84,6 +84,7 @@ The original (mean of 4 runs) against the port of 2026-12-23 (mean of 3 runs). T
 - Packed units and houses reach about three quarters of the original's frame rate: 5000 hussars 72%, 1000 houses 76%.
 - Leaving the editor with many objects on the map takes 1.5 to 1.8 times as long.
 - The start of a single player game takes 1.7 times as long.
+- `PERFORMANCE.md` has newer numbers, after later changes for speed.
 
 **Known effects on the numbers:**
 

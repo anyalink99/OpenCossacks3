@@ -61,8 +61,9 @@ Status legend: **done**, **in progress**, **next**, **later**.
   (`build.py --diff`).
 - Error reports for players with stacks and the script call stack (`port/diag`); development tools: quiet test
   runs, a checked build, a heaptrc build, the object tour, a frame counter overlay.
-- Performance: the port is slower than the original, most with many units or buildings on the map (5000 hussars:
-  41% of the original's frames per second, 1000 houses: 33%). Numbers and history: `tools/port/BENCH.md`.
+- Performance: a game starts faster than in the original (11.9 s of processor time against 13.6 s). The port is slower
+  with many units or buildings on the map (5000 hussars: 72% of the original's frames per second, 1000 houses: 71%).
+  Causes and plan: `tools/port/PERFORMANCE.md`. Numbers and history: `tools/port/BENCH.md`.
 - Saves and replays go both ways between the original and the port, also as zip archives: `tools/port/SAVES.md`.
 - Not checked yet: sound, video, LAN and online play, the simulation tick by tick against the original.
 
