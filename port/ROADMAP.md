@@ -51,6 +51,23 @@ Consequences for every unit:
 
 Status legend: **done**, **in progress**, **next**, **later**.
 
+## Where the port stands (2026-12-22)
+
+- `Cossacks.exe` (i386-win32) builds from `port/` with no stubs and runs from a copy of the game data without the
+  Steam DLLs: the main menu, the settings, the editor with units, buildings and ships, and the start of a single
+  player game against computer players.
+- 234 unit tests (`build.py --tests`); 432 pure routines of the original exe give the same results bit for bit
+  (`build.py --diff`).
+- Error reports for players with stacks and the script call stack (`port/diag`); development tools: quiet test
+  runs, a checked build, a heaptrc build, the object tour, a frame counter overlay.
+- Performance: the port is slower than the original, most with many units or buildings on the map (5000 hussars:
+  41% of the original's frames per second, 1000 houses: 33%). Numbers and history: `tools/port/BENCH.md`.
+- Not checked yet: saves and their loading, replays, sound, video, LAN and online play, files written by the port
+  against the original's, the simulation tick by tick against the original.
+
+Next, in this order: compatibility checks (stage 6), the rest of the run-time checks (stage 7), performance (the
+bench), then the remaining Delphi 7 differences (`%.nf`/`%e`, zlib 1.0.4; see `DIFFERENCES.md`).
+
 ## Stage 0. Scaffolding (done)
 
 - `tools/port/inventory.py`: every recovered function (VA, size, carrier file, claim) joined with the native map
@@ -73,7 +90,7 @@ Exit criterion met: the skeleton builds with no errors or warnings.
 - Not ported (replaced, see stage 4): 14 third-party units (Unicode wrappers, editor control parts, Winsock
   header, FMOD, OpenAL, Ogg Vorbis headers), 2 RTL units, 38 empty init/fini stubs.
 
-## Stage 2. Unit bodies (in progress)
+## Stage 2. Unit bodies (done)
 
 Per unit in `port/game/<Unit>.pas`: interface from the skeleton plus the non-virtual methods and globals the code
 needs. Implementation: every function translated from its carrier into the real class and field names, native
@@ -87,7 +104,10 @@ call stubs replaced by real calls, and x86 inline assembler rewritten in Pascal.
 
 Exit criterion: every unit compiles on its own against the skeleton.
 
-## Stage 3. Integration build (in progress)
+Met: every unit of the inventory is ported, `filelwo` included; no `PORT: TODO` stubs remain in `port/game`. The
+routines without a carrier body were written from the binary.
+
+## Stage 3. Integration build (done)
 
 - `.local/port/integ.py` builds everything (`port/compat` → `port/game` → `port/decl`). It collects the
   blockers and merges the `needs` files into the owner units.
@@ -97,7 +117,11 @@ Exit criterion: every unit compiles on its own against the skeleton.
 
 Exit criterion: `Cossacks.lpr` compiles and links into an executable.
 
-## Stage 4. Platform layer (next)
+Met: `python tools/port/build.py --program Cossacks.lpr --target win32` builds the whole program; `--debug` builds
+the development variant (line info, `OC3DEVBUILD`), `--checks` the variant with run-time checks, `--heaptrc` the
+variant that fills freed memory.
+
+## Stage 4. Platform layer (done for win32, Steam later)
 
 The win32 build uses the same libraries as the original executable:
 
@@ -125,19 +149,25 @@ into the executable.
 | Steam API | Dynamic loading of `steam_api64.dll` with a no-Steam fallback |
 | FastMM, FastCode | FPC memory manager and RTL |
 
-## Stage 5. 64-bit and compiler semantics (next, needed for correct behaviour)
+State: the win32 build loads the same DLLs as the original and runs with the LCL forms. The Steam API routines are
+not ported: the game runs without the Steam DLLs. Sound, video and the network code are built but not yet checked
+in a running game.
 
-- **Determinism (lockstep multiplayer, replays):** Delphi `Extended` is 80-bit, but on win64 FPC it is `Double`.
-  The FPU control word, `Round`/`Trunc` and `Random` differ too: Delphi uses a 32-bit linear congruential
-  generator with `RandSeed`. Give the port its own `Random` with the original algorithm, and check every
-  floating-point path that feeds the simulation.
-- **Pointer size:** `Integer` ↔ `Pointer` casts, `Tag`/`Data` fields and pointer arithmetic become
-  `PtrInt`/`PtrUInt`. Records that are read from files must keep their 32-bit layout: `packed`, and
-  `Integer` instead of pointers.
+## Stage 5. Delphi 7 compiler semantics (in progress)
+
+- **Determinism (lockstep multiplayer, replays):** the simulation runs on the x87 FPU with 80-bit `Extended`
+  and the control word of the game. `Round`/`Trunc`, the maths and text conversion routines and `Random` must
+  give Delphi 7's results: Delphi uses a 32-bit linear congruential generator with `RandSeed`, so the port has
+  its own `Random` with the original algorithm. Check every floating-point path that feeds the simulation.
 - **Language details:** enum and set sizes (`{$Z}`, `{$PACKSET}`), `Boolean` sizes, `string` code pages,
   `register` versus `stdcall` callbacks, and the default `Result` of interface methods.
 
-## Stage 6. Verification without running the game (next)
+State: on i386-win32 the x87 control word, `Random`, `Exp`/`Power`/`IntPower`, text to numbers (`StrToFloat`,
+`StrToInt`, `Val`), `FloatToStr`, `%g`, case conversion and quoted strings behave as Delphi 7 (tests and the
+differential harness). Open: `%.nf` and `%e` round a half differently in rare cases (about 85 calls), and the
+compression is not yet zlib 1.0.4 byte for byte.
+
+## Stage 6. Verification without running the game (in progress)
 
 - **Differential tests:** compile the recovered Delphi 7 carriers of pure routines (geometry, parsers, compression,
   hash, script compiler, path finding) into a 32-bit test program. Run the same inputs through the FPC units and
@@ -148,18 +178,38 @@ into the executable.
 - **Headless simulation:** run the simulation from a scenario for N ticks with a fixed seed and compare state
   hashes between runs and between targets.
 
-## Stage 7. Runtime bring-up (later, on a machine that can run the game)
+State: done in another form for the pure routines: `build.py --diff` (`port/tests/OC3Diff.lpr`) maps the original
+exe into a test process and calls its routines and the port's on the same inputs (432 routines, 0 differ).
+`port/tests` (fpcunit) holds the unit tests, one with each fix. Next: routines with state (script parser, model
+loaders, path search), file round trips (read a file of the original, write it, compare the bytes), and the
+simulation hashes against the original.
+
+## Stage 7. Runtime bring-up (in progress)
 
 1. Start-up: window, OpenGL context, menu.
 2. Load a map, skirmish against the AI, save and load.
 3. Sound, video, LAN.
 4. Replay and lockstep compatibility checks against the original executable.
 
-## Stage 8. More targets (later)
+State: 1 is done (window, OpenGL, the main menu, the settings; the full screen switch is fixed but not yet
+checked by hand). Of 2, the editor (units,
+buildings, ships, the minimap, the object tour of 892 objects) and the start of a single player game with computer
+players run; a game against the AI, saves and their loading are next. 3 and 4 are not started; LAN tests use only
+the local server next to the project. Performance against the original: `tools/port/bench.py`, `tools/port/BENCH.md`.
 
-`i386-win32` is the compatibility build (see the hard requirement) and is built alongside win64 as soon as the
-i386 compiler is installed. After that comes `x86_64-linux` (GTK2/Qt LCL widgetset, OpenGL, OpenAL).
-Network and replay compatibility on 64-bit targets needs a proof that floating-point results match.
+## Stage 8. 64-bit and more targets (later)
+
+`i386-win32` is the compatibility build (see the hard requirement). The other targets come after stage 7.
+
+- **x86_64-win64:** kept compiling (a compile check only until then). It uses SSE2 and a 64-bit `Extended`
+  (`Double`), so the results of floating point differ from the x87 ones, and it needs 64-bit DLLs
+  (`steam_api64`, OpenAL, Ogg Vorbis).
+- **Pointer size:** `Integer` ↔ `Pointer` casts, `Tag`/`Data` fields and pointer arithmetic become
+  `PtrInt`/`PtrUInt`. Records that are read from files must keep their 32-bit layout: `packed`, and `Integer`
+  instead of pointers.
+- **x86_64-linux:** after win64 (GTK2/Qt LCL widgetset, OpenGL, OpenAL).
+- Network and replay compatibility on 64-bit targets needs a proof that floating-point results match the
+  original's.
 
 ## Rules
 
@@ -167,12 +217,12 @@ Sources: only this repository's `decomp/` recovery, the original game binaries, 
 distribution. Reconstructions from other projects are not used. No game files, compiler binaries or private data
 in Git.
 
-## Next stage: tests (agreed, after the porting stage)
+## Tests (agreed; in place since 2026-12-20)
 
 - `port/tests/` on fpcunit (part of FPC), run via `build.py --tests`, win32 only (x87/Extended).
 - Priority: determinism (OC3Random, Extended math, XHash), formats (saves, replays, profile,
   serializer, model/map loaders: read -> write -> identical bytes), script parser acceptance.
 - Only small synthetic vectors in the repository; tests that need the game's own files read a
   path from an environment variable and are skipped when it is not set.
-- Differential testing against the original routines under a CPU emulator: separate decision
-  (needs a download).
+- Differential testing against the original routines: done without an emulator, by mapping the original exe
+  into the test process (`build.py --diff`).

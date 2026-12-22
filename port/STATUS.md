@@ -1,34 +1,42 @@
-# FPC port status (2026-12-20)
+# FPC port status (2026-12-22)
 
 | Item | State |
 | --- | --- |
-| Type skeleton `port/decl` (170 units) | builds for `i386-win32` and `x86_64-win64` |
-| Game units in `port/game` | 166 of 291 |
-| Functions ported (reported per unit) | about 11000 of 19290 |
-| Units that compile on their own | 27; 109 compile only against stubs of units not yet ported |
-| Compatibility layer `port/compat` | 21 units: sockets, UDP, OpenAL, Ogg Vorbis, FMOD 3, zlib, Unicode controls, Delphi 7 `Random` |
+| Game units in `port/game` | all units of the inventory, `FileLWO` included; no `PORT: TODO` stubs |
+| Full program `Cossacks.lpr` | builds and links for `i386-win32` (release, `--debug`, `--checks`, `--heaptrc`); `x86_64-win64` is a compile check |
+| Runs | from a copy of the game data without the Steam DLLs: the main menu, the settings, the editor (units, buildings, ships, minimap; the object tour of 892 objects runs clean), the start of a single player game with computer players |
+| Unit tests `port/tests` | 234, all pass (`build.py --tests`; one test with each fix) |
+| Differential harness | 432 pure routines of the original exe against the port's, 0 differ (`build.py --diff`) |
+| Performance | slower than the original, most with many objects on the map; `tools/port/BENCH.md` |
+| Compatibility layer `port/compat` | sockets, UDP, OpenAL, Ogg Vorbis, FMOD 3, zlib, Unicode controls, Delphi 7 `Random` |
 | Original forms `port/forms` | 14 `.lfm`, all stream into LCL |
-| Full program `Cossacks.lpr` | does not build yet: the win32 build stops in `XRenderer`, which needs `XFOWRender` and neighbouring render units |
 
-## Largest units not ported yet
+## Known gaps
 
-`XDScriptMisc` (266), `XObjectEffect` (253), `XDScriptLan` (234), `XDScriptStateMachine` (212), `XGui` (156), `XDScriptCamera` (153), `XSound` (152), `OSWAnimatedSprite` (142), `XDScriptMap` (134), `XResource` (117), `XPHDRToneMapShader` (105), `XDScriptSound` (104), `XDScriptEditor` (95), `XMapCover` (94), `XAnimation` (93), `XDScriptEnviroment` (93), `XQueryMachine` (91), `XCastleGenerator` (89), `XDScriptParser` (88), `XAIRegion` (86), `XMapGenerator` (83), `XTrackPoint` (82), `XCastleCollection` (79), `XScenario` (78), `OSWAtmosphere` (74).
-
-## Known gaps in ported units
-
-- No `PORT: TODO` stubs remain in `port/game` (2026-12-21: the last routines without bodies were written from the
-  binary). Routines of the Steam API are not ported (the game runs without the Steam DLLs).
-- The 3DNow! detection in `OSWGeometry` is not ported, so the scalar paths always run. The original uses
-  3DNow! only on old AMD CPUs.
+- Fixed, not yet checked by hand: the full screen switch, the values of the settings menu, fields without
+  textures (mill fields).
+- Not checked in a running game: saves and their loading, replays, sound, video, LAN and online play, a game against
+  the AI to its end.
+- Not compared with the original: files written by the port (byte for byte), the simulation tick by tick.
+- Delphi 7 differences still open (`DIFFERENCES.md`): `%.nf` and `%e` round a half differently in rare cases
+  (about 85 calls); the compression is not zlib 1.0.4 byte for byte.
+- Script handles of game objects are raw pointers: a new object of the same class in the memory of a destroyed one
+  passes the class check (a table of live objects would close this).
+- Routines of the Steam API are not ported (the game runs without the Steam DLLs); `@ValInt64` is needed only there.
+- The 3DNow! detection in `OSWGeometry` is not ported, so the scalar paths always run. The original uses 3DNow!
+  only on old AMD CPUs.
+- At the exit about 111 MB in 243,000 blocks are not freed (heaptrc); how much of it the original leaves too is not
+  known.
 - The bytes that the script code generator emits have not yet been compared with the original's output.
 
 ## Next steps
 
-1. Port the render units the build stops on (`XFOWRender` and neighbours), then repeat the integration build
-   (`.local`-side tool `integ.py`) until `Cossacks.lpr` links for `i386-win32`.
-2. Replace the remaining stubs, starting with simulation, saves, replays and the network.
-3. Stage 6 of `ROADMAP.md`: differential tests against the original for pure routines, file round trips and
-   simulation hashes.
+See `ROADMAP.md`, "Where the port stands": compatibility checks (stage 6), the rest of the run-time checks
+(stage 7), performance (`tools/port/bench.py`), then the open Delphi 7 differences.
+
+## Log
+
+The sections below record the work as it went, oldest first; numbers in them are of their time.
 
 ## Porting stage complete (second session)
 
@@ -182,3 +190,15 @@
 - To find more: `build.py --program Cossacks.lpr --target win32 --heaptrc` (heaptrc, freed memory filled with $F0,
   exe in `.local/port/bin-gh-win32`) run with `run.py --segv-log --exe ...`
   (under gdb, every access violation with its stack in `runs/<time>/gdb.txt`).
+
+## The editor on the screen, frame counter, bench (2026-12-22)
+- The editor stood still on the screen while the game ran: within the LCL's paint (its own BeginPaint, the
+  viewer's private DC) the viewer called BeginPaint again and drew into an empty clip region. Within the LCL's
+  paint it now only draws (TestOwnDCPaint). `tools/port/stand.py` counts the frames that reach the screen.
+- Development builds paint a line with frames per second, frame times, processor time and memory at the top left
+  (`Diagnostics.ShowFPS`; `port/diag/OC3FrameMarker`, TestFrameMarker).
+- Script threads (EvaluateFileThread, EvaluateCodeThread) stopped on an access violation: the debugger hooks,
+  compiled in for the script trace, called the editor's script debugger window from the thread. The debugger is
+  called on the main thread only (TestScriptThreadDebugger).
+- `tools/port/bench.py`: the same scenario on the original and on the port; the base of the original and the port's
+  series in `tools/port/bench-baseline` and `tools/port/bench-results`, the comparison in `tools/port/BENCH.md`.
