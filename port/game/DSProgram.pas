@@ -89,7 +89,7 @@ procedure Sub_0051D174(ABlock, AFrame: Pointer); stdcall;                       
 implementation
 
 uses
-  DSTypeArray, DSTypeClass, DSDebugger, OC3Diag;
+  Classes, DSTypeArray, DSTypeClass, DSDebugger, OC3Diag;
 
 type
   TDSCodeEntry = procedure(Address: Pointer);
@@ -283,10 +283,20 @@ begin
   end;
 end;
 
+{ PORT: the debugger (the editor's script debugger window, installed at the start-up) is called on the main thread
+  only. The original compiles the hooks only into the scripts it debugs; the port puts them into every script for
+  the script trace of the error reports (OC3Diag, option bit 6), the scripts of EvaluateFileThread and
+  EvaluateCodeThread included, and the window keeps the watcher of the last call in a field of its own: a script
+  thread read the watcher of the main thread (freed or changed meanwhile) and stopped on an access violation. }
+function DebuggerHooked: Boolean; inline;
+begin
+  Result := (DSDebugger.G00902F64 <> nil) and (GetCurrentThreadId = Classes.MainThreadID);
+end;
+
 procedure Sub_0051D010(ABlock, AFrame: Pointer; ALine, AColumn: Integer); stdcall;
 begin
   OC3Diag.DiagScriptPoint(ABlock, AFrame, ALine, AColumn);       { PORT: script trace of the error reports }
-  if DSDebugger.G00902F64 <> nil then                             { PORT: = Sub_0051B6E8 <> nil, see above }
+  if DebuggerHooked then                                          { PORT: = Sub_0051B6E8 <> nil, see above }
     DebuggerSourcePoint(ABlock, AFrame, ALine, AColumn);
 end;
 
@@ -307,7 +317,7 @@ end;
 procedure Sub_0051D0C4(ABlock, AFrame: Pointer); stdcall;
 begin
   OC3Diag.DiagScriptEnter(ABlock, AFrame);                        { PORT }
-  if DSDebugger.G00902F64 <> nil then
+  if DebuggerHooked then
     DebuggerEnter(ABlock, AFrame);
 end;
 
@@ -328,7 +338,7 @@ end;
 procedure Sub_0051D174(ABlock, AFrame: Pointer); stdcall;
 begin
   OC3Diag.DiagScriptLeave(ABlock, AFrame);                        { PORT }
-  if DSDebugger.G00902F64 <> nil then
+  if DebuggerHooked then
     DebuggerLeave(ABlock, AFrame);
 end;
 

@@ -11,12 +11,11 @@ second. Times of the screens (editor, main menu, start of a game): a script thre
 state and for two more frames drawn, from the moment the command was run. Memory comes from Windows (working
 set, private bytes, address space of the 32-bit process, GDI objects).
 
-The scenario: start until the main menu; the editor; 1000 and then 5000 Polish winged hussars apart (step 0.7)
-and then pushing each other (step 0.5), each destroyed again; the main menu; the editor again with 1000 Polish
-houses, destroyed again; the main menu; a single player game (3 computer players, all Polish, no teams, the
-smallest map, Thousands, 15 minutes of peace, a fixed map key) from the start button until it runs. Fixed camera
-views (CAMERAS), a picture of each view. After many objects were destroyed the original game sometimes stops
-running commands (its drawing goes on): the step is marked failed and the game is started again.
+The scenario: start until the main menu; the editor; 1000 and then 5000 Polish winged hussars (HUSSAR_STEP);
+the main menu; the editor again with 1000 Polish houses; the main menu; a single player game (3 computer
+players, all Polish, no teams, the smallest map, Thousands, 15 minutes of peace, a fixed map key) from the start
+button until it runs. Fixed camera views (CAMERAS), a picture of each view. Nothing is destroyed: destroying
+thousands of objects in the editor makes the original show "Context deactivation failed" (the port does not).
 
 The game runs as CossacksBench.exe (a copy of the exe under test) with CossacksBench.ini and the profile folder
 Documents/oc3bench (made once from the user's profile; SETTINGS are put in at every start: the highest graphics,
@@ -24,10 +23,13 @@ no sound, the drawing area 1280x768), on the hidden desktop of the quiet runs.
 
   bench.py run [--exe original|port|<file>] [--label NAME] [--visible]
   bench.py show <result.json> [<result.json> ...]     the results side by side
+  bench.py mean <result.json> ... [--out mean.json]  every run's numbers and their mean
   bench.py start | do <code or file.script|fps|mem> ... | stop     a game for trying commands
   bench.py probe [--exe ...]                           start, main menu, frames per second, memory, quit
 
-Results: .local/port/bench/<label>-<date>.json and the pictures in .local/port/bench/<label>-<date>/."""
+Results: .local/port/bench/<label>-<date>.json and the pictures in .local/port/bench/<label>-<date>/.
+The base to compare the port with: tools/port/bench-baseline/original-run1..4.json (the original exe, four runs
+in a visible window) and their mean, original-mean.json / original-mean.txt."""
 import argparse
 import ctypes
 import ctypes.wintypes as wt
@@ -77,7 +79,7 @@ def prepare():
     ini = (GAME / 'cossacks.ini').read_text(encoding='latin-1')
     ini = re.sub(r'(?m)^(\s*GameSaveDirectoryPath\s*=).*$', r'\1' + PROFILE, ini, count=1)
     ini = re.sub(r'(?m)^\s*Diagnostics\.[A-Za-z]+\s*=.*\n?', '', ini)
-    ini = re.sub(r'(?m)^(\s*)(GameSaveDirectoryPath\s*=.*)$', r'\1\2\n\1Diagnostics.ShowFPS = false', ini, count=1)
+    ini = re.sub(r'(?m)^(\s*)(GameSaveDirectoryPath\s*=.*)$', r'\1\2\n\1Diagnostics.ShowFPS = true', ini, count=1)
     (GAME / (NAME + '.ini')).write_text(ini, encoding='latin-1')
     if not SAVE.exists():
         src = DOCS / re.search(r'(?m)^\s*GameSaveDirectoryPath\s*=\s*(\S+)', (GAME / 'cossacks.ini').read_text(
@@ -189,20 +191,46 @@ class Game:
     def fix_size(self):
         """the drawing area to VIEW_W x VIEW_H (the game maximizes its window; it makes a new drawing window when
         the size changes)"""
-        for _ in range(6):
+        for _ in range(10):
             top, view = self.windows()
-            w, h = self.view_size()
-            if (w, h) == (VIEW_W, VIEW_H):
+            if (self.view_size()) == (VIEW_W, VIEW_H):
                 return True
             if not top:
                 time.sleep(0.3)
                 continue
-            u32.ShowWindow(top, 4)                          # SW_SHOWNOACTIVATE: not maximized
+            if u32.IsZoomed(top) or u32.IsIconic(top):
+                u32.ShowWindow(top, 4)                      # SW_SHOWNOACTIVATE: not maximized
+                time.sleep(0.5)                             # the restored size, before anything is measured
+                continue
+            # the window and its drawing area measured together, after the restore: with the drawing area of
+            # the maximized window and the frame of the restored one the window became 136 x 39 and drew nothing
             l, t, r, b = run.rect(top)
-            if w and h:
+            w, h = self.view_size()
+            if w > 0 and h > 0:
                 u32.SetWindowPos(top, 0, 0, 0, r - l + VIEW_W - w, b - t + VIEW_H - h, 0x0014)
             time.sleep(0.5)
         return self.view_size() == (VIEW_W, VIEW_H)
+
+    def sized(self):
+        """fix_size, and an error when the drawing area is not VIEW_W x VIEW_H"""
+        if not self.fix_size():
+            raise RuntimeError('the drawing area is %d x %d, not %d x %d' % (self.view_size() + (VIEW_W, VIEW_H)))
+
+    def message_boxes(self):
+        """the texts of the game's message boxes (dialog class #32770) that are open"""
+        out = []
+        for h in run.windows_of({self.p.pid}):
+            if run.cls(h) != '#32770':
+                continue
+            texts = []
+            for c in run.children(h) + [h]:
+                n = u32.GetWindowTextLengthW(c)
+                b = ctypes.create_unicode_buffer(n + 1)
+                u32.GetWindowTextW(c, b, n + 1)
+                if b.value:
+                    texts.append(b.value)
+            out.append(' | '.join(texts))
+        return out
 
     # ---- commands
 
@@ -427,10 +455,13 @@ def camera(name):
         n=name, f=focal, y=h, z=h * k + back, y2=h + 0.0529899597168, z2=h * k + back + 0.0848083496093)
 
 
+# the grid step of the hussars: closer than two collision radii (0.32), so they push each other
+HUSSAR_STEP = 0.5
+
+
 def hussars(step, part):
     """Polish winged hussars of the interface player on a 100 x 50 grid of `step` around the centre:
-    part 1 the 40 x 25 block in the middle (1000), part 2 the rest (4000). 10000 hussars were too many: after
-    they were destroyed the original game stopped running its GUI progress (and with it the command hook)"""
+    part 1 the 40 x 25 block in the middle (1000), part 2 the rest (4000)"""
     inner = '(i>=30) and (i<70) and (j>=12) and (j<37)'
     return ("var plHnd : Integer = GetPlayerHandleInterfaceIO;\nvar i, j : Integer;\n"
             "for i := 0 to 99 do\nfor j := 0 to 49 do\n"
@@ -458,11 +489,6 @@ SPREAD = ("var plHnd : Integer = GetPlayerHandleInterfaceIO;\nvar i, h : Integer
           "res := 'objects='+IntToStr(GetPlayerGameObjectsCountByHandle(plHnd))+"
           "'|width='+FloatToStr(maxx-minx)+'|depth='+FloatToStr(maxz-minz);\n")
 
-CLEAR = ("var plHnd : Integer = GetPlayerHandleInterfaceIO;\nvar i : Integer;\n"
-         "for i := GetPlayerGameObjectsCountByHandle(plHnd)-1 downto 0 do\n"
-         "   GameObjectDestroyByHandle(GetGameObjectHandleByIndex(i, plHnd));\n"
-         "res := 'objects='+IntToStr(GetPlayerGameObjectsCountByHandle(plHnd));\n")
-
 # a single player game: the player and three computer players of normal difficulty, all Polish, each on his own
 # (no teams), the smallest map, start resources Thousands, 15 minutes of peace, the same map every time
 SKIRMISH = ("_map_ResetMapSettings(gMap, True, False, True, False, False, False);\n"
@@ -486,6 +512,8 @@ def scenario(g, out, shots):
         say(name, json.dumps(v))
 
     def measure(name, cam_shot=True, seconds=10, action='', cond='', settle=2.0):
+        if g.view_size() != (VIEW_W, VIEW_H):
+            g.sized()
         f = g.fps(seconds=seconds, action=action, cond=cond, settle=settle)
         m = g.memory()
         v = {'fps': f, 'memory': m}
@@ -496,7 +524,7 @@ def scenario(g, out, shots):
     # the main menu
     m = g.wait_for(lambda r: r['mode'] == '0', what='main menu', timeout=180)
     step('start', seconds_to_main_menu=round(m['gt'] - g.started, 3))
-    g.fix_size()
+    g.sized()
     time.sleep(3)
     measure('main_menu', cam_shot=False)
 
@@ -510,53 +538,19 @@ def scenario(g, out, shots):
         time.sleep(2)
         step(name, exit=tr, memory=g.memory())
 
-    def destroyed(name):
-        # the measurement waits in its own thread for the objects to be gone: after many objects were destroyed
-        # the original game sometimes stops running the commands (its GUI progress and drawing go on)
-        # (a game thread only waits: asking it for the objects there blocks); the destroying, on the main thread
-        # right after the thread starts, takes under a second
-        try:
-            measure(name, cam_shot=False, action=CLEAR, cond='wait', settle=5.0)
-            return True
-        except TimeoutError as e:
-            step(name, failed='%s: %s' % (type(e).__name__, e))
-            return False
-
-    def hook_alive():
-        try:
-            g.command('', timeout=15, what='hook check')
-            return True
-        except TimeoutError:
-            return False
-
-    def restart(name):
-        say('the game stopped running commands after', name, '- a new start')
-        out.setdefault('restarts', []).append(name)
-        g.kill()
-        time.sleep(1)
-        g.start()
-        g.wait_for(lambda r: r['mode'] == '0', what='main menu', timeout=180)
-        g.fix_size()
-        time.sleep(3)
-
     enter_editor('editor')
     g.command(camera('units'), what='camera')
     measure('editor_empty')
-    for kind, stepsize in (('still', 0.7), ('push', 0.5)):
-        for part, count in ((1, 1000), (2, 5000)):
-            t0 = time.time()
-            a = g.command(hussars(stepsize, part), what='hussars', timeout=300)
-            name = 'hussars_%d_%s' % (count, kind)
-            step(name, objects=int(a['objects']), place_seconds=round(time.time() - t0, 2),
-                 spread_before=g.command(SPREAD, what='spread'))
-            g.command(camera('units'), what='camera')
-            measure(name)
-            step(name, spread_after=g.command(SPREAD, what='spread'))
-        if not destroyed('hussars_%s_destroyed' % kind) or not hook_alive():
-            restart('hussars_%s_destroyed' % kind)
-            enter_editor('editor_%s' % kind)
+    for part, count in ((1, 1000), (2, 5000)):
+        t0 = time.time()
+        a = g.command(hussars(HUSSAR_STEP, part), what='hussars', timeout=300)
+        name = 'hussars_%d' % count
+        step(name, objects=int(a['objects']), place_seconds=round(time.time() - t0, 2),
+             spread_before=g.command(SPREAD, what='spread'))
         g.command(camera('units'), what='camera')
-    exit_to_menu('menu_after_editor')
+        measure(name)
+        step(name, spread_after=g.command(SPREAD, what='spread'))
+    exit_to_menu('menu_after_hussars')
 
     enter_editor('editor_again')
     g.command(camera('buildings'), what='camera')
@@ -564,10 +558,7 @@ def scenario(g, out, shots):
     step('houses_1000', objects=int(a['objects']))
     g.command(camera('buildings'), what='camera')
     measure('houses_1000')
-    if destroyed('houses_destroyed') and hook_alive():
-        exit_to_menu('menu_after_houses')
-    else:
-        restart('houses_destroyed')
+    exit_to_menu('menu_after_houses')
 
     # the single player game
     g.command("_gui_SendTagToState('EventMainMenu', 102);", what='custom game')
@@ -586,7 +577,7 @@ def run_bench(exe, label, visible):
     name = '%s-%s' % (label, stamp)
     shots = OUT / name
     res = {'label': label, 'exe': exe.name, 'exe_size': exe.stat().st_size, 'when': stamp,
-           'view': [VIEW_W, VIEW_H], 'settings': SETTINGS, 'cameras': CAMERAS, 'steps': {}}
+           'view': [VIEW_W, VIEW_H], 'settings': SETTINGS, 'cameras': CAMERAS, 'hussar_step': HUSSAR_STEP, 'steps': {}}
     g = Game(exe, visible)
     g.start()
     try:
@@ -641,11 +632,64 @@ def show(paths):
         print('  '.join(str(c).ljust(w) for c, w in zip(row, wid)))
 
 
+# the numbers of a step that are compared: (label, path in the step's values)
+METRICS = [('time s', ('seconds_to_main_menu',)), ('time s', ('enter', 'seconds')), ('time s', ('exit', 'seconds')),
+           ('time s', ('start', 'seconds')), ('fps', ('fps', 'fps')), ('frame ms', ('fps', 'frame_ms')),
+           ('slowest second fps', ('fps', 'fps_slowest_second')), ('working set MB', ('memory', 'working_set_mb')),
+           ('private MB', ('memory', 'private_mb')), ('address space MB', ('memory', 'address_space_mb'))]
+
+
+def metric_rows(r):
+    """(step, label) -> value of one result"""
+    out = {}
+    for k, s in r['steps'].items():
+        if not isinstance(s, dict):
+            continue
+        for label, path in METRICS:
+            v = s
+            for key in path:
+                v = v.get(key) if isinstance(v, dict) else None
+            if isinstance(v, (int, float)):
+                out[(k, label)] = v
+    return out
+
+
+def mean(paths, out_path=None):
+    """every run's numbers and their arithmetic mean (min and max too); a table, and JSON when out_path is given"""
+    rs = [json.loads(Path(p).read_text(encoding='utf-8')) for p in paths]
+    rows = [metric_rows(r) for r in rs]
+    keys = []
+    for m in rows:
+        for k in m:
+            if k not in keys:
+                keys.append(k)
+    res = {'runs': [Path(p).name for p in paths], 'exe': sorted({r['exe'] for r in rs}),
+           'view': rs[0]['view'], 'settings': rs[0]['settings'], 'cameras': rs[0]['cameras'],
+           'hussar_step': rs[0].get('hussar_step'), 'steps': {}}
+    table = [['step', 'number'] + ['run %d' % (i + 1) for i in range(len(rs))] + ['mean', 'spread %']]
+    for k in keys:
+        vals = [m.get(k) for m in rows]
+        got = [v for v in vals if v is not None]
+        avg = sum(got) / len(got)
+        spread = (max(got) - min(got)) / avg * 100 if avg else 0
+        res['steps'].setdefault(k[0], {})[k[1]] = {'values': vals, 'mean': round(avg, 3), 'min': min(got),
+                                                     'max': max(got)}
+        fmt = (lambda v: '' if v is None else ('%.3f' % v if ('time' in k[1] or 'ms' in k[1]) else '%.1f' % v))
+        table.append([k[0], k[1]] + [fmt(v) for v in vals] + [fmt(avg), '%.1f' % spread])
+    wid = [max(len(row[i]) for row in table) for i in range(len(table[0]))]
+    for row in table:
+        print('  '.join(c.ljust(w) for c, w in zip(row, wid)))
+    if out_path:
+        Path(out_path).write_text(json.dumps(res, indent=1), encoding='utf-8')
+    return res
+
+
 # ------------------------------------------------------------------------------------------ main
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument('cmd', choices=['run', 'show', 'probe', 'start', 'do', 'stop'])
+    ap.add_argument('cmd', choices=['run', 'show', 'mean', 'probe', 'start', 'do', 'stop'])
+    ap.add_argument('--out')
     ap.add_argument('files', nargs='*')
     ap.add_argument('--exe', default='original')
     ap.add_argument('--label')
@@ -658,7 +702,7 @@ def main():
         g = Game(exe, a.visible)
         g.start()
         m = g.wait_for(lambda r: r['mode'] == '0', what='main menu', timeout=120)
-        g.fix_size()
+        g.sized()
         state.write_text(json.dumps({'pid': g.p.pid, 'seq': g.seq}))
         say('main menu', m, g.view_size())
         return
@@ -696,6 +740,9 @@ def main():
         return
     if a.cmd == 'show':
         show(a.files)
+        return
+    if a.cmd == 'mean':
+        mean(a.files, a.out)
         return
     if a.cmd == 'probe':
         g = Game(exe, a.visible)

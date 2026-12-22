@@ -303,8 +303,18 @@ end;
 
 procedure TScriptThread.Execute;
 begin
-  if FProgram <> nil then
-    FProgram.Sub_0051D464;
+  try
+    if FProgram <> nil then
+      FProgram.Sub_0051D464;
+  except
+    { PORT: TThread keeps the exception and ends the thread without a word (as the original does); the session
+      log gets a line, so that a script thread that stops halfway shows why }
+    on E: Exception do
+    begin
+      OC3Diag.DiagHandled('script thread (EvaluateFileThread / EvaluateCodeThread)');
+      raise;
+    end;
+  end;
   Terminate;
 end;
 
