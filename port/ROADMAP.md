@@ -57,7 +57,7 @@ Status legend: **done**, **in progress**, **next**, **later**.
 - `OpenCossacks3.exe` (i386-win32) builds from `port/` with no stubs and runs from a copy of the game data without the
   Steam DLLs: the main menu, the settings, the editor with units, buildings and ships, and the start of a single
   player game against computer players.
-- 328 unit tests (`build.py --tests`); 434 routines of the original exe give the same results bit for bit
+- 332 unit tests (`build.py --tests`); 434 routines of the original exe give the same results bit for bit
   (`build.py --diff`).
 - Error reports for players with stacks and the script call stack (`port/diag`); development tools: quiet test
   runs, a checked build, a heaptrc build, the object tour, a frame counter overlay.

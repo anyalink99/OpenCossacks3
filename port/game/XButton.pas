@@ -770,4 +770,8 @@ begin
   Parser.Free;
 end;
 
+initialization
+  { 0x57F0A8 }
+  OSWGui.Sub_00867F3C(TXButton);
+
 end.

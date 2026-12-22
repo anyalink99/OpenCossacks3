@@ -115,7 +115,7 @@ type
 
 const
   { Typed constants 0x8F6140 / 0x8F6144 (empty changed-cell block used by SetSize / PrepareCells). }
-  G008F6140: TXPathCellChanged = (Changed: False; Blocked: False);
+  G008F6140: TXPathCellChanged = (Changed: True; Blocked: False);   { set by the unit initialization 0x541840 }
   G008F6144: TXPathCellChanged = (Changed: False; Blocked: False);
 
 var

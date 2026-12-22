@@ -485,4 +485,8 @@ begin
   inherited Sub_004CBF58(rci, RenderSelf, RenderChildren);
 end;
 
+initialization
+  { 0x5F43E8 }
+  OSWGui.Sub_00867F3C(TXGroupHUDCollection);
+
 end.

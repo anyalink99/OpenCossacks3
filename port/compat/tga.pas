@@ -41,7 +41,7 @@ procedure ReadAndUnPackRLE32(Stream: TStream; Dest: PAnsiChar; Size: Integer);  
 
 implementation
 
-uses OSWApplicationFileIO;
+uses OSWApplicationFileIO, OSWGraphicsFormats;
 
 type
   TPixel24 = packed record
@@ -221,5 +221,9 @@ begin
   for I := 0 to Height - 1 do
     Stream.Write(ScanLine[Height - I - 1]^, LineSize);
 end;
+
+initialization
+  { 0x543224 }
+  TOSWGraphicFormats.Sub_004E64FC('tga', 'Targa', TTGAImage);
 
 end.
