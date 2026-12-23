@@ -170,6 +170,15 @@ begin
   B.Sub_004CC720;
 end;
 
+{ the class is looked up first: the list of behaviours or effects of an object is made by its first use }
+function KnownClass(const ClassName: AnsiString): Boolean;
+var
+  K: TOSWCollectionItemClass;
+begin
+  K := Sub_004C4254(ClassName);
+  Result := (K <> nil) and K.InheritsFrom(TOSWBaseBehaviour);
+end;
+
 { BehaviourCreateWithKey / EffectCreateWithKey and the base object variants (0x6DD738, 0x6DDAE8, 0x6DDE74, 0x6DE1E4) }
 function CreateWithKey(C: TOSWCollection; const ClassName, Key: AnsiString; UseParser, Behaviours: Boolean): TOSWCollectionItem;
 var
@@ -303,7 +312,7 @@ var
   O: TXGameObject;
 begin
   O := GameObj(gohnd);
-  if O <> nil then
+  if (O <> nil) and KnownClass(classname) then
     Result := HR(CreateWithKey(O.GetBehaviours, classname, key, usecurrentparser, True))
   else
     Result := 0;
@@ -433,7 +442,7 @@ var
   O: TOSWBaseSceneObject;
 begin
   O := Sub_006D890C(H(objhnd));
-  if O <> nil then
+  if (O <> nil) and KnownClass(classname) then
     Result := HR(CreateWithKey(O.GetBehaviours, classname, key, usecurrentparser, True))
   else
     Result := 0;
@@ -545,7 +554,7 @@ var
   O: TXGameObject;
 begin
   O := GameObj(gohnd);
-  if O <> nil then
+  if (O <> nil) and KnownClass(classname) then
     Result := HR(CreateEffect(O.GetEffects, classname, uniq, usecurrentparser))
   else
     Result := 0;
@@ -557,7 +566,7 @@ var
   O: TXGameObject;
 begin
   O := GameObj(gohnd);
-  if O <> nil then
+  if (O <> nil) and KnownClass(classname) then
     Result := HR(CreateWithKey(O.GetEffects, classname, key, usecurrentparser, False))
   else
     Result := 0;
@@ -663,7 +672,7 @@ var
   O: TOSWBaseSceneObject;
 begin
   O := Sub_006D890C(H(objhnd));
-  if O <> nil then
+  if (O <> nil) and KnownClass(classname) then
     Result := HR(CreateEffect(O.GetEffects, classname, uniq, usecurrentparser))
   else
     Result := 0;
@@ -675,7 +684,7 @@ var
   O: TOSWBaseSceneObject;
 begin
   O := Sub_006D890C(H(objhnd));
-  if O <> nil then
+  if (O <> nil) and KnownClass(classname) then
     Result := HR(CreateWithKey(O.GetEffects, classname, key, usecurrentparser, False))
   else
     Result := 0;

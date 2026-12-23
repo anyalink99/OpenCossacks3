@@ -28,6 +28,8 @@ Marks used in all tables:
 6. **Hit points of units are the largest error and are never corrected.** In a fight 10 to 30 % of the living show other
    points on a client, nearly always too many. Deaths are right. Section 5.6. The main cause in a small fight is
    that clients strike the wrong target or nobody. Section 5.12. A port as client can avoid that. Section 5.13.
+   Blow by blow: **the same blow does the same damage on every copy**, only head shots differ. What differs is the
+   **number** of blows. Section 5.14.
 7. **The same battle on one program ends differently every time.** Who wins is close to chance, how many die is stable.
    Port and original can only be compared by such sums. Section 5.5.
 8. **Clients take hit points from buildings that nobody attacks**: a unit ordered at a castle fights a man on its way,
@@ -37,6 +39,12 @@ Marks used in all tables:
 10. A slow client is about 2 cells behind while units walk. In a large battle this alone put 20 % more of its units
    beyond one cell and 4 % more beyond four. Section 5.8.
 11. When the host disappears, the new host goes on with its own values, errors included. Section 5.10.
+12. **Units turn differently on each copy, but this changes no damage**: not who is hit, and not when the first blow
+   falls. Section 5.15.
+13. **Units stand at other places because of time, not because of the calculation.** With the same step, orders in the same
+   step and the same view, original and port stay equal to the last bit (1,500 and 1,900 steps, up to 252 men). In a
+   match the plan of a path comes up to 0.4 s apart, which makes a tenth of a cell, and at a rock or a tree a tenth of a
+   cell can decide for another detour: 27 cells and more, also between originals. Section 5.17.
 
 ## 2. The catalogue
 
@@ -550,27 +558,235 @@ points gain little. There other causes count, and the error changes its sign.
    as in the castle test. In a battle the hit mostly kills, and deaths come from the host: with and without head shots
    the port client was equally right.
 2. **A client strikes more often in close combat.** On the port client men lost 2 to 19 % too many against hussars (12
-   rounds, mean 11 %) and 0 to 9 % against pikemen (11 rounds, mean 4 %). Measured blow by blow: on the host a man
-   strikes every 0.49 to 0.50 game seconds, on a client, port or original, partly every 0.4 and partly every 0.5. Not
-   the cause: the attack pause (0 on all copies), the order (an attack order on the host each time), the camera (host
-   in view 0.492 to 0.499, away 0.490 and 0.492). The reason is **open**.
+   rounds, mean 11 %) and 0 to 9 % against pikemen (11 rounds, mean 4 %). On the host a man strikes every 0.5 game
+   seconds, on a client, port or original, partly every 0.4. **Found and proven by switching**: the speed of the
+   animation, and one blow more at the end of an attack. Section 5.14, causes 2 and 3.
 3. **The damage bonus of a squad** counts only on the host (read, lib/miscext2.script:421-431). A test with 38 pikemen
    in a line of bonus 2 pointed that way (host 14564, port 13100; with the bonus set to 0 11548 and 12180), but a second
    round with 17 in the squad did not (15844, 16256). Weak.
 
-None of the three can be repaired on a client without a package: `SendUnitHealth` corrects them all.
+Cause 2 can be repaired on a port client (5.14). For the others, and for original clients, only `SendUnitHealth` helps.
 
 **Replays** do not have the wrong target: the engine never runs the state there. A replay of an original host, played by
 the port with and without the switch, gave the same errors (4 to 9 % of the units, 0.3 to 0.9 points too few).
+
+### 5.14 Every single blow
+
+Every call of `_misc_DoDamage` (lib/miscext2.script:276) was written to a log on all three copies of one match: game
+time, attacker, victim, weapon, raw damage, protection, squad bonus and shield, walking horse, head shot, points before
+and after, applied or not, random key. Blows were paired by attacker, victim and time (tolerance 0.35 s). Frames 15.6 ms
+on all copies. "C1 / C2" are the two clients.
+
+**Three originals:**
+
+| Fight | Blows host / C1 / C2 | On both, same damage | On both, other damage | Only on the host | Only on the client |
+| --- | --- | --- | --- | --- | --- |
+| 8 pairs, pikeman against pikeman | 174 / 189 / 181 | 173 / 168 | 0 / 0 | 1 / 6 | 16 / 13 |
+| 8 pairs, winged hussars | 237 / 273 / 277 | 236 / 235 | 0 / 0 | 1 / 2 | 37 / 42 |
+| 8 pairs, musketeers | 55 / 16 / 16 | 16 / 16 | 0 / 0 | 39 / 39 | 0 / 0 |
+| 8 pairs, grenadier against pikeman | 88 / 67 / 69 | 55 / 55 | 0 / 0 | 33 / 33 | 12 / 14 |
+| 3 times 5 pikemen against 5 musketeers | 151 / 130 / 129 | 113 / 111 | 0 / 0 | 38 / 40 | 17 / 18 |
+| 40 against 40 pikemen | 883 / 712 / 732 | 626 / 626 | 0 / 0 | 257 / 257 | 86 / 106 |
+| 36 musketeers against 36 pikemen | 461 / 412 / 406 | 351 / 348 | 4 / 4 | 106 / 109 | 57 / 54 |
+
+**A blow that falls on both copies does the same damage on both.** All exceptions, here and with a port, are head shots.
+The key of `RandomExt` was equal in
+every pair of 32 fights with blows on all copies. In one more, 40 against 40, an original client had another key than the
+host in all 639 pairs, and did the same damage all the same; one fight later the keys were equal again. In close combat
+and musket fire the key did not move, so these blows do not use it. The head shot uses `random`, which has a stream of
+its own on every copy (read); its value was not logged.
+No points of a unit changed without a blow. The sum "only on the host, minus only
+on the client, plus other damage, plus killing blows held back" gives the whole difference of the points in every fight:
+**nothing is left unexplained**. In 40 against 40 the men lost 7064 points on the host, 5336 and 5392 on the clients.
+
+**The causes**
+
+| | Cause | Seen as | Share | Mark, place |
+| --- | --- | --- | --- | --- |
+| 1 | the client has lost the target (5.12) | only on the host | 215 of 257 in 40 against 40 and 29 of 39 of the musketeers; nearly all the rest are blows at a man already dead on the client | proven by switching; units/unit.inc/onaclanimationreachedattackend.inc:10 |
+| 2 | the animation of the blow runs at speed 1 instead of 0.8: a blow every 0.4 s | only on the client | hussars 21 to 26 of about 40 | proven by switching (hussars: script repair on one client 26 and 0; `KeepBlowSpeed` 24 on the original, 2 on the port, same fight). Attacks set 0.8 (units/unit.inc/ontagstates.inc:266-270). At the end of a turn or a walk a client calls `_unit_ForceStateTag` (ondirectionreached.inc:21, onendpointreached.inc:39), an older copy of the same code that knows only 1 (lib/unit.script:11173). The engine sets 1 too while a unit turns (0x7D47A8). The host uses `OnTagStates` |
+| 3 | one blow more at the end of an attack | only on the client | 12 to 16 in 8 pairs, 40 to 84 in 40 against 40 | proven by switching (`HoldBlow`, same fight: 10 on the original and 0 on the port, 84 and 4). The animation starts again by itself and strikes at once. On the host the end of the blow before is looked at first and often ends the attack; the client hears of it later |
+| 4 | the host's victim or attacker dies in that moment | only on the client | 34 to 41 in 40 against 40 | measured |
+| 5 | the killing blow is held back | points only | 0 to 21 blows of a fight | intended: deaths come from the host; lib/miscext2.script:382, 504 |
+| 6 | head shot, 5 %, up to 500 points | other damage | 4 of 355 | measured; only the host draws the number, lib/miscext2.script:420-437 |
+| 7 | bonus of the attacker's squad | other damage | not seen: the test could not form a squad | read, lib/miscext2.script:421-431 |
+| 8 | grenadiers in close combat: the host is in the attack but does not strike while the pause after a throw runs (`attackdelay`, set only on the host); a client strikes | only on the client | 50 of 89 and 87 of 142 in 36 against 36 | count measured, cause inferred from units/unit.inc/onaclanimationreachedattack.inc:9 and lib/unit.script:8188, 8209. Open |
+
+**What helps.** "Wrong" is the share of hurt, living men with other points than on the host, looked at every half game
+second; behind it the mean distance in points. One figure for each round (the first client
+where both had no help). Rounds differ much, so the fair comparison is an original and a port in the same fight: hussars
+65 against 17 %, 97 against 63 %, 41 (with `RepeatTarget`) against 31 %; 40 against 40 pikemen 52 against 49 %, 80 against
+32 %, 70 against 44 %, 65 against 46 %.
+
+| Fight | Original client, no help | Original client, port host with `RepeatTarget` | Port client with `KeepHostTarget`, `KeepBlowSpeed`, `HoldBlow` |
+| --- | --- | --- | --- |
+| 8 pairs, winged hussars | 43 % 7.0; 35 % 6.1; 60 % 16.5; 65 % 12.1; 97 % 39.6 | 87 % 24.3; 41 % 5.4 | 17 % 2.2; 63 % 8.5; 31 % 4.1 |
+| 8 pairs, musketeers | 96 % 18.7; 71 % 12.9 | **0 % 0.0** | 4 % 1.4 (only `KeepHostTarget` can act) |
+| 5 pikemen against 5 musketeers, 3 times | 41 % 6.9; 53 % 7.9 | 24 % 3.1 | 11 % 1.1 |
+| 36 musketeers against 36 pikemen | 63 % 10.2; 64 % 9.9 | 20 % 2.3 | **8 % 0.7** |
+| 36 grenadiers against 36 pikemen | 68 % 16.1 | 62 % 9.1 | 58 % 7.0 |
+| 30 against 30 pikemen | 70 % 19.1 | not tried | 62 % 7.2 |
+| 40 against 40 pikemen | 62 % 11.7; 52 % 8.1; 80 % 10.4 | 74 % 8.8; 70 % 8.1; 65 % 8.2 | 49 % 4.4; 32 % 3.0; 44 % 3.8; 46 % 4.0 |
+| the same, more than 10 points wrong | 29 %; 26 %; 30 % | 23 %; 24 %; 32 % | 5 %; 4 %; 3 %; 3 % |
+
+In two more fights, each the first of a match, both clients had no target from the start. The switches were set only when
+that fight had begun (inferred), so these are left out.
+
+- **Port client:** `KeepHostTarget`, `KeepBlowSpeed` and `HoldBlow` together. They work with any host and send nothing.
+- **Original clients, port host:** `RepeatTarget`. Shooters are then right: 62 blows on each copy. In close combat the
+  lost blows come back, but causes 2 and 3 now act on more blows, and the client has too few points instead of too many.
+  The host cannot reach causes 2 and 3 on an original client, because they lie between two packages. There only
+  `SendUnitHealth` helps. Price of `RepeatTarget`: 0.3 to 2.9 kB
+  for a whole fight of 15 to 24 s, at most 0.13 kB/s with 80 men.
+- What is left on the port client: 58 to 71 of about 100 lost blows in 40 against 40 would hit a man who has died
+  in the 0.2 s of `HoldBlow`, so they cost nothing. The rest is cause 8 and different neighbours.
+- **A building is hit alike on all copies**: 8 grenadiers 27 and 24 blows of 110, 3 howitzers 36 blows, every one equal on
+  the host, an original and a port. Archers: 25 blows on the host, 33 on both clients, the 8 more are cause 3.
+- Cannon balls: the men die on all copies within 0.04 s, but most of the blows are seen only on the host (7 of 8), because
+  the death arrives first.
+
+**In a battle of 2000 against 2000** (one match each, 150 s, the same seed; port host, a port client and an original client
+in the same fight). `H-blows-s7`: only `KeepHostTarget`, `KeepBlowSpeed` and `HoldBlow` on the port client. `H-full-s7`:
+these three, `RepeatTarget`, `SkipDeadOfficer` and the set of DESYNC.md 8.6.
+
+| | Port client, three switches | Original, nothing | Port client, all | Original, all on the host |
+| --- | --- | --- | --- | --- |
+| attackers that have no target here | 2.1 % | 10.5 % | 0.3 % | 0.3 % |
+| units with other hit points | 10.2 % | 11.2 % | 2.7 % | 2.9 % |
+| the same after the battle | 13.6 % | 15.8 % | 0.0 % | 0.0 % |
+| town hall, difference that lasts longer than 5 s | 0 | 600 | 0 | 0 |
+| units more than 4 away | 2.2 % | 2.6 % | 2.2 % | 2.4 % |
+| host packages, kB/s | 54.8 | 54.8 | 57.6 | 57.6 |
+
+So the three switches repair the targets of a port client, but hardly the share of units with other hit points: in a large
+battle that needs `SendUnitHealth`. `RepeatTarget` gives original clients their targets back, too (232 kB in this match,
+27,098 attacks). Places are not repaired by any of them. The counters of the clients were not written to a log.
+
+### 5.15 Turning
+
+A unit turns by speed times frame time, and the last step goes exactly to the end angle (0x7D0BE4, read). So the frame time
+moves only the way there, not the end. The speed of the animation (5.14, cause 2) is a factor of the turn as well.
+
+Measured with the logs of 5.14, angle on the client against the host at the same game time:
+
+| Units | More than 5 degrees apart | How long (median, longest) |
+| --- | --- | --- |
+| 15 pikemen, orders to walk back and aside | 5 to 10 % of the time while walking | 0.05 to 0.60 s, 1.4 s |
+| 15 winged hussars, the same, 15.6 ms on the client | 15 % | 0.15 s, 1.2 s |
+| 15 winged hussars, the same, **62 ms on the client** | 32 % | 0.60 s, 5.5 s |
+| 40 against 40 pikemen, during attacks | 27 to 37 % | 0.15 to 0.35 s, 7.2 s |
+
+- **After a walk the end angle is the same**: 35 of 35 rests, to the degree, also on a client with 62 ms frames.
+- **After a fight it can stay wrong** until the next order: 131 of 1104 rests of more than a second more than 5 degrees off,
+  the worst 174 degrees. The host does not send the angle again.
+- **The difference changes no blow.** `_misc_DoDamage` does not use an angle (read). In 40 against 40 the attacker stood
+  more than 5 degrees apart at 131 of 267 first blows, up to 68 degrees. The first blow still fell within 0.003 s of the
+  host's in 9 of 10 cases, the same for equal and for different angles, and 267 of 270 pairs of attacker and victim were
+  the same.
+- Reason: a client turns to the host's place and target by itself, and a client starts a turn during an attack when the
+  angle is off (units/unit.inc/ontagstates.inc:519-535). The host's angle comes only with the end of a turn or a shot.
+
+### 5.16 A script that saves a replay stops the game
+
+`UserProfileSaveReplay`, called by a script in the state `DoProgress`, stops the original and the port for ever. The state
+runs inside a call of the player thread to the main thread. Saving stops that thread and waits for its end, while the
+thread waits for the call to end (0x76B830, 0x78FA64, from 0x717B14). **Measured** on an original host and on a port host,
+with the call stack of the port.
+
+A player does not meet it: the menu, the window at the end of a game, quick save and autosave save from the main thread.
+Saving by the dialog on a port host in a network game worked (275 kB, the match went on). Only a changed script saves there.
+The port now lets a thread that is stopped from its own call end by itself. Test `TestProgressThreads` fails without
+that. In a match a port host saved twice from the progress state in 0.6 and 0.5 s, and the match went on.
+
+### 5.17 Paths, collisions and the first difference
+
+**Method.** Three copies in one match, all orders by the host, the unit list read by the game's own scripts: a private
+copy of the scripts writes every path request, every plan with its points, and the place of every watched unit in every
+step of the game. Men: 1 alone, 24 alone across the map, 60 (later 180) through a gap in a palisade, two groups of 28
+through each other, 12 past a standing man. Matches: o1 = three originals, p1 = port (host), port, original,
+m1 = three originals without the thread for the player machines (`UseMultithreadedMode` False), f1 = the same with a
+fixed step. In o1 other programs ran beside, so its frame times were uneven.
+
+**The passability map is equal** on all copies at the start, after the palisade and at the end (65,536 cells, four
+matches, 0 differ). Not tried: felled trees, ruins.
+
+**Start and order are equal too.** All watched men stood at equal places to the last bit, and got the same goal to the
+last bit. The tag "walk" is seen 0 to 45 ms after the host.
+
+**The first difference is the wait for the path.** The planner runs once per round of the global machine (section 4), and
+each copy has its own rhythm: the plan comes 0 to 373 ms after the request. The man who gets it first starts first.
+One man, o1: request at 27.32 on all copies, plan after 328 / 0 / 0 ms. From then on the copies are 0.2 to 0.5 cells
+apart and stay so on a straight way.
+
+Without the thread for the player machines the plan comes in the next step (22 ms at most, once 43). In m1 the 24 men
+were then 0.03 to 0.08 cells apart after 5 to 20 s, in o1 0.21 to 0.29, in p1 0.2 to 0.5 (medians). It is a setting of the
+original's profile too. What it costs in a large battle was not measured.
+
+**Paths** (o1, p1 and m1, host against each other copy, 1,821 pairs of plans):
+
+| input | pairs | same path | same but for the first point | other path |
+| --- | --- | --- | --- | --- |
+| all equal: the man and all others in the round | 1,118 | 1,118 | 0 | 0 |
+| the man equal, others in the round not | 358 | 355 | 0 | 3 |
+| the man stands elsewhere (up to 0.9 cells, one man 43) | 345 | 5 | 336 | 4 |
+
+- Equal input always gave an equal path, also between port and original.
+- The path of a man depends on who else is planned in the same round: the men with a goal in the same zone share one
+  route, and what is cut from its ends for the first one is kept for the next ones (0x7E0D8C). So the order in which the
+  requests fall into the rounds can change a path. Seen in 3 of 358 pairs, by 0.3 to 1.4 cells.
+- A blocked goal: each copy moves the goal to the next free place, and the host sends its own in the next package. If
+  nothing free is near for any man of the round, each copy takes a **random** place in the cell (0x7E0D8C, `Random`);
+  the host's place then overwrites it (read).
+
+**Detours are where men part.** While a man walks, the engine looks ahead on his line (0x7D6968, 0x7D6460) and puts a
+detour into the path when it touches a rock or a tree. Whether it does, and which side it takes, depends on the exact
+place. In four matches 27 of 1,041 walks had a detour on some copy; only 7 were the same on all three. The worst case came
+twice, for the same man at the same rock, in p1 and in m1, so **also between three originals**: one copy added 72 points to
+his path, the others 6 or none, from places 0.02 to 0.1 apart. The path was equal until then. After 30 s he was
+**27 cells away**, after the next order 43. This is the mechanism that turns a tenth of a cell into a man at another place.
+
+**Collisions add little.** Men do not block each other, they push by about 0.01 cells a contact.
+
+| apart from the host at the same game time, median / worst | 5 s | 10 s | 20 s |
+| --- | --- | --- | --- |
+| crowd through the gap, o1 | 0.03 to 0.11 / 0.48 | 0.05 to 0.12 / 0.72 | 0.05 to 0.11 / 0.72 |
+| crowd of 180 through one cell, p1 | 0.06 to 0.34 / 0.82 | 0.13 to 0.16 / 3.12 | 0.11 to 0.36 / 0.81 |
+| two groups through each other, p1 | 0.21 to 0.23 / 0.47 | 0.21 to 0.24 / 0.34 | 0.26 to 0.33 / 0.63 |
+
+The difference is there before the first contact and does not grow in the crowd. The lists of the cells have other
+contents after 5 s (one to two thirds of them equal, later fewer), and 1 to 6 % of the pairs stand in another order. The counter of blocked
+steps (+0x84) stayed 0 on all copies in every look (6 a second), so "who gives way" was never decided by it. The man in
+the way was pushed by 0.01 to 0.03 cells.
+
+**Would a fixed step solve it?**
+
+1. *A fixed step alone: no.* f1: step of 0.0328 game seconds on all three, and the player machines without their thread, so
+   the plan came one step after the request. The men were 0.02 to 0.1 cells apart (o1: 0.2 to 0.3), but none was equal
+   to the last bit after the first step. Two reasons: the order arrives in another step, and a man out of view moves in
+   every third step only, so his first step is cut at another place. The engine's own switch for a fixed step
+   (cadencer +0x70) also lets the real clock in: the start of a walk is measured with it (0x71108C, 0x7D1AA0).
+2. *A fixed step, orders in the same step, the same view: yes, to the last bit.* Four programs, each with its own game
+   on the same map, one step of 1/64 s per frame, the same orders at the same step number (three originals, one port). Over 1,500 steps, with 252
+   men, two orders and the crowd through the gap: **original and original equal to the last bit in every step, original
+   and port as well.** Orders were given without the random spread. A second
+   test: 120 men on the way past the rock above, 1,900 steps, original and port equal to the last bit as well.
+3. *The same with another camera on one copy: no.* 182 of 252 men differed from the first step after the order, because
+   men in view move in every step (DESYNC.md 4.1). At the end 0.05 cells median, 0.27 at most.
+
+So the simulation itself is deterministic, and the port is the same machine. What differs is **when** things happen: the
+length of the step, the step in which an order and a plan arrive, and the camera. Lockstep needs all four: fixed step,
+orders with a step number, movement without regard to the view, one state of the random numbers. An original client can
+do none of them, so for mixed matches only correction by the host helps.
 
 ## 6. What is still open
 
 | | Question | State |
 | --- | --- | --- |
-| e | cannon balls: who is hit | tried, the guns did not fire |
+| e | cannon balls: who is hit | 8 blows seen, the men died alike on all copies (5.14); too few for a rule |
+| o | grenadiers strike too often in close combat on clients | the pause after a throw is known only to the host (inferred, 5.14 cause 8) |
+| p | the bonus of a squad, blow by blow | the test could not form a squad |
 | g | the port as client among originals | not tried; as host see 5.11 |
 | j | production with both beats, measured | tried three times: the barracks took the order but made nothing. By reading, production does not hang on the beat (4.1) |
-| n | a melee client counts 1 to 19 % blows too many | the blows come every 0.4 instead of 0.5 s in part (5.13); the reason is not found |
 | k | the middle way (4.2) in a large battle | only its beat was measured, on a small map |
 | l | computer players with a faster beat | read only (4.1) |
 | m | host change with a slow new host, more tries | one try so far |
@@ -587,15 +803,15 @@ calculated from 9 bytes for a unit or building unless marked.
 | 3 | demolition of a player who left | covered by rank 2 | A | – | low |
 | 4 | the state at a host change | ranks 1 and 2 keep all clients close to the host, so the new host starts with nearly right values | A | none | low |
 | 4a | clients strike the wrong target (5.12) | **port client**: `KeepHostTarget`, the state at the end of a blow is not run. **Built and measured** (5.13) | A, on the client's side: works with any host | none | low: the state is not meant for clients |
-| 4b | the same, for original clients | the host repeats the target of striking men | A | 3 kB/s, at most 14, for each client | low, but rank 1 gives the same picture for less |
+| 4b | the same, for original clients | port host: `RepeatTarget`, the target with every attack tag and once more a second later. **Built and measured** (5.14) | A | at most 0.13 kB/s with 80 men in a fight (measured) | low; very good for shooters, no gain in close combat, there rank 1 |
 | 5 | beat of the global scripts hangs on the frame time | fixed beat of 3 to 8 rounds per second (4.2) | A for the host | none expected | medium: not tested in play; helps only hosts below about 30 frames |
 | 6 | the same, one round per frame | turn the worker off | A for the host | 0 to 3 ms per frame in a large battle | medium: computer players learn about the enemy 18 times as often |
 | 7 | a slow client is 2 cells behind | step in fixed time on that client | B | processor time on a computer that has none left | high |
 | 8 | pieces of a falling building | common `uniqrnd` | B | none | low, but only the picture gains (5.9) |
 | 9 | trees, fields, prices | send at a host change | B | one large package | medium |
 | 10 | random target search, capture, hunger | nothing to do: the host decides and sends | – | – | – |
-| 11 | an exactly equal calculation on all copies | – | C | – | – |
+| 11 | an exactly equal calculation on all copies | **only between ports**: fixed step, orders with the number of their step, movement without regard to the view, one state of random numbers. Shown to work step by step (5.17), not built | C | far less: orders instead of states | high: a mode of its own, original clients cannot join |
 
-**Recommendation: ranks 1 and 2, each with its own clock, and 4a in the port as client. Leave the beat as it is.**
+**Recommendation: ranks 1 and 2, each with its own clock, and 4a with 4c in the port as client. Leave the beat as it is.**
 The faster beat brought nothing in battle that could be measured. Its one clear gain, the buildings, is reached by
 rank 2 without touching any rule, and it would change the strength of computer players.

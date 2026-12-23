@@ -19,7 +19,7 @@ procedure Sub_00633498(Script: TDSUnit); inline;
 
 implementation
 
-uses D7Compare, OSWAnimatedSprite, OSWAtmosphere, XCollisionInertia, OSWBehaviours, OSWPersistentClasses, OSWVectorFileObjects, XBaseActor, XRace, XObjectCollection, XTile, XTerrain, XHeightField, XPath, XPicked, XManager, XResource, XRenderer, XLODActor, XStateMachineLibrary, OSWCadencer, OSWCollection, OSWFireFX, OSWFountainFX, OSWGeometry, OSWMisc, OSWParticleFX, OSWScene, OSWSerializer, OSWSpriteFX, OSWTexture, OSWThorFX, OSWTrail, ValueReader, XAnimation, XBehaviours, XCastleCollection, XCollisionMask, XDMScript, XDecal, XGameObject, XGroup, XLODProxyActor, XLightShader, XParticleFX, XPlayer, XProject, XProperty, XRecordManager, XSpacePartition, XStateMachine, XTracerFX, XTrackPoint, XTrackPointPreset, XWallConstructor, XWorld, XTypes;
+uses D7Compare, OC3SyncGuard, OSWAnimatedSprite, OSWAtmosphere, XCollisionInertia, OSWBehaviours, OSWPersistentClasses, OSWVectorFileObjects, XBaseActor, XRace, XObjectCollection, XTile, XTerrain, XHeightField, XPath, XPicked, XManager, XResource, XRenderer, XLODActor, XStateMachineLibrary, OSWCadencer, OSWCollection, OSWFireFX, OSWFountainFX, OSWGeometry, OSWMisc, OSWParticleFX, OSWScene, OSWSerializer, OSWSpriteFX, OSWTexture, OSWThorFX, OSWTrail, ValueReader, XAnimation, XBehaviours, XCastleCollection, XCollisionMask, XDMScript, XDecal, XGameObject, XGroup, XLODProxyActor, XLightShader, XParticleFX, XPlayer, XProject, XProperty, XRecordManager, XSpacePartition, XStateMachine, XTracerFX, XTrackPoint, XTrackPointPreset, XWallConstructor, XWorld, XTypes;
 
 { ---- helpers: the script handle of a game object is the object pointer, validated by TXDMScript ---- }
 
@@ -10944,6 +10944,9 @@ var
   Obj: TXGameObject;
 begin
  Obj := ScriptGO(gohandle);
+ if (Obj<>nil) and SyncGuardOn[sgKeepBlowSpeed] and (intervalfactor = 1) then   { PORT }
+  with Sub_00705944.F4C.FRecordManager do
+   if SyncKeepsBlowSpeed(Obj.FField0808, Obj.FField0808, Obj.Actor.IntervalFactor, 1, FField0328, FMode) then Exit;
  if Obj<>nil then Obj.Actor.IntervalFactor:=intervalfactor;
 end;
 
@@ -11655,7 +11658,7 @@ end;
   had no registration for it, and the scripts of the random map (texturemap.inc, generatemap.inc, dogenerate.inc)
   did not compile ("Unknown Name"). Written from its declaration: the scale property of the object
   (scaleproperty of its .prop: DefaultScale, RandomScale, MinScaleFactor, MaxScaleFactor, DefaultScaleFactor);
-  an object without one has scale 1 and no random scale. }
+  an object without one gives the scale it has now and no random scale ($00657830). }
 procedure GetGameObjectDefScalePropsByHandle(const Handle: Integer; var X, Y, Z: Single; var Rand: Boolean;
   var MinFact, MaxFact, DefFact: Single); stdcall;
 var
@@ -11666,7 +11669,11 @@ begin
   Rand := False;
   MinFact := 1; MaxFact := 1; DefFact := 1;
   Obj := ScriptGO(Handle);
-  if (Obj = nil) or (Obj.FObjectData = nil) then Exit;
+  if Obj = nil then Exit;                { the original has no test and ends with an access violation }
+  X := Obj.Scale.FCoords[0];             { $0065789F: without the property, the scale the object has now }
+  Y := Obj.Scale.FCoords[1];
+  Z := Obj.Scale.FCoords[2];
+  if Obj.FObjectData = nil then Exit;
   P := Obj.FObjectData.ScaleProperty;
   if (P = nil) or not Obj.FObjectData.Sub_00846754(P) then Exit;
   X := P.DefaultScale[0];

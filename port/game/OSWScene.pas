@@ -999,6 +999,7 @@ procedure PortAddSceneObjectDestroyedHook(Hook: TPortSceneObjectHook);
 implementation
 
 uses
+  D7Compare,
   OC3Diag;
 
 var
@@ -2307,7 +2308,7 @@ var
   Diff: Single;
   RotMatrix: TMatrix;
 begin
-  if AValue <> FRotation.X then
+  if not SameOrNaN(AValue, FRotation.X) then
   begin
     FIsCalculating := True;
     Diff := Sub_004A64B8(FRotation.X - AValue);
@@ -2353,7 +2354,7 @@ var
   Diff: Single;
   RotMatrix: TMatrix;
 begin
-  if AValue <> FRotation.Z then
+  if not SameOrNaN(AValue, FRotation.Z) then
   begin
     FIsCalculating := True;
     Diff := Sub_004A64B8(FRotation.Z - AValue);
@@ -2398,7 +2399,7 @@ var
   Diff: Single;
   RotMatrix: TMatrix;
 begin
-  if AValue <> FRotation.Y then
+  if not SameOrNaN(AValue, FRotation.Y) then
   begin
     FIsCalculating := True;
     Diff := Sub_004A64B8(FRotation.Y - AValue);

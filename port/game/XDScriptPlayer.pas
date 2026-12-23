@@ -986,7 +986,7 @@ end;
 procedure DScriptPlayerGameObjectByBaseNameSwitchToState(const playername: AnsiString; const basename: AnsiString; const statename: AnsiString); stdcall;
 var P: TXPlayer; I: Integer; Base, S: AnsiString;
 begin
-  Base := basename;
+  Base := statename;       { sic: 0x6946B3 takes the third argument, basename is not used }
   P := FindPlayer(playername);
   if P <> nil then
     for I := 0 to P.Sub_0078EDEC - 1 do

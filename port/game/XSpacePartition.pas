@@ -422,6 +422,10 @@ function WorldBorderExtend(World: TObject): Boolean;
 function WorldBorderMargin(World: TObject): Single;
 function WaterManager(Partition: TXSpacePartition): TObject;
 
+{ the contact test of two kinds of shape (0 rectangle or box, 1 circle or sphere). ATable: 0 begin/plane, 1 begin/space,
+  2 keep/plane, 3 keep/space (0x8FA6B4, 0x8FA6C4, 0x8FA6D4, 0x8FA6E4); for the tests }
+function SpaceContactTest(ATable, KindA, KindB: Integer): Pointer;
+
 implementation
 
 uses
@@ -486,9 +490,10 @@ begin
   Result[2] := A[0] * B[1] - A[1] * B[0];
 end;
 
-function VectorLength(const V: TAffineVector): Single;              { 4A31FC }
+{ the distances come back as Extended, as in the original: a caller compares or adds them before they are rounded }
+function VectorLength(const V: TAffineVector): Extended;            { 4A31FC }
 begin
-  Result := Sqrt(V[0] * V[0] + V[1] * V[1] + V[2] * V[2]);
+  Result := OSWGeometry.Sub_004A31FC(V);
 end;
 
 procedure NormalizeVector(var V: TAffineVector);                   { 4A328C }
@@ -501,9 +506,28 @@ begin
   Result[0] := V[0] * F; Result[1] := V[1] * F; Result[2] := V[2] * F;
 end;
 
-function VectorDistance(const A, B: TAffineVector): Single;         { 4A3910 }
+function VectorDistance(const A, B: TAffineVector): Extended;       { 4A3910 }
 begin
-  Result := Sqrt(Sqr(A[0] - B[0]) + Sqr(A[1] - B[1]) + Sqr(A[2] - B[2]));
+  Result := OSWGeometry.Sub_004A3910(A, B);
+end;
+
+{ is A nearer to P than B? The first distance is stored as Single, the second is compared as it stands in the register
+  (0x821715 / 0x82173E, 0x821A71 / 0x821A83, 0x821FAC / 0x821FBB) }
+function Nearer(const P, A, B: TAffineVector): Boolean;
+var
+  D: Single;
+begin
+  D := VectorDistance(P, A);
+  Result := VectorDistance(P, B) > D;
+end;
+
+{ is A farther from P than B? (0x82198D / 0x82199F, 0x821EDA / 0x821EE9) }
+function Farther(const P, A, B: TAffineVector): Boolean;
+var
+  D: Single;
+begin
+  D := VectorDistance(P, A);
+  Result := VectorDistance(P, B) < D;
 end;
 
 function VectorDistance2(const A, B: TVector): Single;              { 4A396C (W ignored) }
@@ -516,13 +540,13 @@ begin
   Result := Sqr(A[0] - B[0]) + Sqr(A[1] - B[1]) + Sqr(A[2] - B[2]);
 end;
 
-function PlaneEvaluateDistance(const Plane: TVector; const P: TAffineVector): Single; { 4A582C }
+function PlaneEvaluateDistance(const Plane: TVector; const P: TAffineVector): Extended; { 4A582C }
 begin
   Result := (Plane[0] * P[0] + Plane[1] * P[1] + Plane[2] * P[2] + Plane[3]) /
     Sqrt(Plane[0] * Plane[0] + Plane[1] * Plane[1] + Plane[2] * Plane[2]);
 end;
 
-function PointPlaneDistance(const P, PlanePoint, PlaneNormal: TAffineVector): Single; { 4A5954 }
+function PointPlaneDistance(const P, PlanePoint, PlaneNormal: TAffineVector): Extended; { 4A5954 }
 begin
   Result := (P[0] - PlanePoint[0]) * PlaneNormal[0] + (P[1] - PlanePoint[1]) * PlaneNormal[1] +
     (P[2] - PlanePoint[2]) * PlaneNormal[2];
@@ -1140,6 +1164,17 @@ const
     ((KeepRectRect, KeepRectCircle), (KeepCircleRect, KeepCircleCircle));
   cKeepTests3D: array[0..1, 0..1] of TXSpaceContactMarginTest =
     ((KeepBoxBox3D, KeepBoxSphere3D), (KeepSphereBox3D, KeepSphereSphere3D));
+
+function SpaceContactTest(ATable, KindA, KindB: Integer): Pointer;
+begin
+  case ATable of
+    0: Result := @cContactTests[KindA, KindB];
+    1: Result := @cContactTests3D[KindA, KindB];
+    2: Result := @cKeepTests[KindA, KindB];
+  else
+    Result := @cKeepTests3D[KindA, KindB];
+  end;
+end;
 
 { ---------------------------------------------------------------------------------------------------------------
   TXSpaceChild }
@@ -2311,8 +2346,8 @@ var
 begin
   for I := 0 to AList.Count - 1 do
     for J := 0 to I - 1 do
-      if VectorDistance(AffineVectorFromVector(TOSWBaseSceneObject(AList.Sub_0089DF30(I)).Sub_004CA480^), Origin) <
-        VectorDistance(AffineVectorFromVector(TOSWBaseSceneObject(AList.Sub_0089DF30(J)).Sub_004CA480^), Origin) then
+      if Nearer(Origin, AffineVectorFromVector(TOSWBaseSceneObject(AList.Sub_0089DF30(I)).Sub_004CA480^),
+        AffineVectorFromVector(TOSWBaseSceneObject(AList.Sub_0089DF30(J)).Sub_004CA480^)) then
         AList.Sub_0089DEC0(I, J);                                      { Exchange }
 end;
 
@@ -2342,7 +2377,7 @@ begin
     Dir := cXVector;
   Step := 0.1;
   Cur := RayStart;
-  while VectorDistance(RayStart, Cur) < VectorDistance(RayStart, RayStop) do
+  while Nearer(RayStart, Cur, RayStop) do
   begin
     L := SectorAt(Cur[0], Cur[2]);
     if L = nil then Break;
@@ -2379,7 +2414,7 @@ begin
         Out_ := SyncRayIsOut(Nxt[0], Nxt[1], Nxt[2], Dir[0], Dir[1], Dir[2], GetWidth, GetHeight);
         if Out_ then Break;
       end;
-      if VectorDistance(RayStart, Cur) > VectorDistance(RayStart, RayStop) then Break;
+      if Farther(RayStart, Cur, RayStop) then Break;
       if ((Nxt[0] * Dir[0] > 0) and (Abs(Nxt[0]) > GetWidth * 0.5)) or
         ((Nxt[2] * Dir[2] > 0) and (Abs(Nxt[2]) > GetHeight * 0.5)) then Break;
     end;
@@ -2457,7 +2492,7 @@ begin
     TestSector(L);
     Exit;
   end;
-  while VectorDistance(RayStart, Cur) < VectorDistance(RayStart, RayStop) do
+  while Nearer(RayStart, Cur, RayStop) do
   begin
     L := SectorAt(Cur[0], Cur[2]);
     if L = nil then Exit;
@@ -2471,7 +2506,7 @@ begin
         Out_ := SyncRayIsOut(Nxt[0], Nxt[1], Nxt[2], Dir[0], Dir[1], Dir[2], GetWidth, GetHeight);
         if Out_ then Break;
       end;
-      if VectorDistance(RayStart, Cur) > VectorDistance(RayStart, RayStop) then Break;
+      if Farther(RayStart, Cur, RayStop) then Break;
       if ((Nxt[0] * Dir[0] > 0) and (Abs(Nxt[0]) > GetWidth * 0.5)) or
         ((Nxt[2] * Dir[2] > 0) and (Abs(Nxt[2]) > GetHeight * 0.5)) then Break;
     end;

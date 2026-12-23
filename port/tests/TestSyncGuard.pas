@@ -50,6 +50,9 @@ type
     procedure TestHostKeepsOrderAgainstTheDead;
     procedure TestSquadOfADeadOfficer;
     procedure TestBlowEndIsLeftToTheHost;
+    procedure TestBlowKeepsItsSpeed;
+    procedure TestAttackCarriesItsTarget;
+    procedure TestBlowIsHeld;
     procedure TestAnimationLeavesBlowEndOut;
     procedure TestSizeInTheHeaderIsNotTrusted;
     procedure TestBigPackageArrivesWhole;
@@ -1930,6 +1933,51 @@ begin
   AssertFalse('the blow itself', SyncLeavesBlowEnd('OnAclAnimationReachedAttack', 3, 1, True));
   AssertEquals('counted', 2, SyncGuardCount[sgKeepHostTarget].Acted);
   AssertEquals('one in a package', 1, SyncGuardCount[sgKeepHostTarget].Second);
+end;
+
+procedure TTestSyncGuard.TestBlowKeepsItsSpeed;
+const
+  A = cSyncTagAttack or 8;                                  { attack, idle }
+begin
+  AssertFalse('off', SyncKeepsBlowSpeed(A, A, 0.8, 1, 3, 1));
+  SyncGuardOn[sgKeepBlowSpeed] := True;
+  AssertTrue('a turn ends during a blow', SyncKeepsBlowSpeed(A, A, 0.8, 1, 3, 1));
+  AssertFalse('nothing changed', SyncKeepsBlowSpeed(A, A, 0.8, 0.8, 3, 1));
+  AssertFalse('a walking unit', SyncKeepsBlowSpeed(16, 16, 0.8, 1, 3, 1));
+  AssertFalse('the attack ends', SyncKeepsBlowSpeed(A, 8, 0.8, 1, 3, 1));
+  AssertFalse('the attack begins', SyncKeepsBlowSpeed(8, A, 1, 0.8, 3, 1));
+  AssertFalse('the host', SyncKeepsBlowSpeed(A, A, 0.8, 1, 3, 3));
+  AssertFalse('a game alone', SyncKeepsBlowSpeed(A, A, 0.8, 1, 0, 0));
+  AssertFalse('a replay', SyncKeepsBlowSpeed(A, A, 0.8, 1, 1, 0));
+  AssertEquals('counted', 1, Integer(SyncGuardCount[sgKeepBlowSpeed].Acted));
+end;
+
+procedure TTestSyncGuard.TestAttackCarriesItsTarget;
+const
+  A = cSyncTagAttack or 8;
+begin
+  AssertEquals('off', $18, SyncTargetFlags(A, $18, True));
+  SyncGuardOn[sgRepeatTarget] := True;
+  AssertEquals('an attack', $19, SyncTargetFlags(A, $18, True));
+  AssertEquals('with the place and the angle', $1F, SyncTargetFlags(A, $1E, True));
+  AssertEquals('it has the target already', $19, SyncTargetFlags(A, $19, True));
+  AssertEquals('no target', $18, SyncTargetFlags(A, $18, False));
+  AssertEquals('no attack', $18, SyncTargetFlags(8, $18, True));
+  AssertEquals('counted', 2, Integer(SyncGuardCount[sgRepeatTarget].Acted));
+  AssertEquals('three bytes each', 6, Integer(SyncGuardCount[sgRepeatTarget].Bytes));
+end;
+
+procedure TTestSyncGuard.TestBlowIsHeld;
+begin
+  AssertFalse('off', SyncHoldsBlow(cSyncBlow, 3, 1, False));
+  SyncGuardOn[sgHoldBlow] := True;
+  AssertTrue('a client', SyncHoldsBlow(cSyncBlow, 3, 1, False));
+  AssertFalse('the first blow comes in a package', SyncHoldsBlow(cSyncBlow, 3, 1, True));
+  AssertFalse('the end of a blow', SyncHoldsBlow(cSyncBlowEnd, 3, 1, False));
+  AssertFalse('the host', SyncHoldsBlow(cSyncBlow, 3, 3, False));
+  AssertFalse('a replay', SyncHoldsBlow(cSyncBlow, 1, 0, False));
+  AssertFalse('a game alone', SyncHoldsBlow(cSyncBlow, 0, 0, False));
+  AssertEquals('counted', 1, Integer(SyncGuardCount[sgHoldBlow].Acted));
 end;
 
 { the animation runs the state on a host, and on a client that follows the host it does not }

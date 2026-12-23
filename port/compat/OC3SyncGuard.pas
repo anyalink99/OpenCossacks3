@@ -23,7 +23,8 @@ type
   TSyncGuard = (sgSkipBadClientOrder, sgSplitRiskyActions, sgFixOrderSize, sgSingleSendQueue, sgSendExactResources,
     sgSendTimeOften, sgSendBuildingHealth, sgRepeatDeaths, sgSendUnitHealth, sgWalkToHostPlace, sgStopEndlessRay,
     sgFillAfterDeaths, sgSkipUnknownSquads, sgSkipDeadTarget, sgKeepHostTarget,
-    sgSkipDeadOfficer);
+    sgSkipDeadOfficer,
+    sgKeepBlowSpeed, sgRepeatTarget, sgHoldBlow);
 
   TSyncCount = record
     Acted: Int64;                    { how often it did something }
@@ -36,7 +37,8 @@ const
   cSyncGuardName: array[TSyncGuard] of string = ('SkipBadClientOrder', 'SplitRiskyActions', 'FixOrderSize',
     'SingleSendQueue', 'SendExactResources', 'SendTimeOften', 'SendBuildingHealth', 'RepeatDeaths',
     'SendUnitHealth', 'WalkToHostPlace', 'StopEndlessRay', 'FillAfterDeaths',
-    'SkipUnknownSquads', 'SkipDeadTarget', 'KeepHostTarget', 'SkipDeadOfficer');
+    'SkipUnknownSquads', 'SkipDeadTarget', 'KeepHostTarget', 'SkipDeadOfficer',
+    'KeepBlowSpeed', 'RepeatTarget', 'HoldBlow');
   { the meaning of Acted and Second }
   cSyncGuardText: array[TSyncGuard] of array[0..1] of string = (
     ('packages of clients given up', 'move orders read with the right number of units'),
@@ -54,7 +56,10 @@ const
     ('unknown squads skipped', ''),
     ('attack orders against a dead target kept back', 'units in them'),
     ('ends of blows left to the host', 'of them while its package was carried out'),
-    ('squads of a dead officer refused', ''));
+    ('squads of a dead officer refused', ''),
+    ('blows kept at their speed', ''),
+    ('attacks sent with their target', 'targets sent once more'),
+    ('blows held back', 'of them given up'));
 
 var
   SyncGuardOn: array[TSyncGuard] of Boolean;      { all False }
@@ -273,6 +278,10 @@ const
   cSyncBlowEnd = 'OnAclAnimationReachedAttackEnd';
   cSyncNetGame = 3;                  { TXRecordManager.FField0328 }
   cSyncClient = 1;                   { TXRecordManager.FMode }
+  cSyncTagAttack = 1 shl 7;          { gc_statetag_action_attack }
+  cSyncTargetAgain = 1.0;            { RepeatTarget: game seconds }
+  cSyncBlow = 'OnAclAnimationReachedAttack';
+  cSyncBlowHeld = 0.2;               { HoldBlow: game seconds }
 
 { KeepHostTarget. The animation of a blow ends with the state OnAclAnimationReachedAttackEnd. There the unit takes the
   target of the first order in its own list. Only the host knows the orders a unit gave itself (to attack a man it
@@ -287,6 +296,30 @@ const
   carried out. True: do not run it; counted }
 function SyncLeavesBlowEnd(const State: AnsiString; GameMode, LanMode: Byte; InPackage: Boolean): Boolean;
 
+{ KeepBlowSpeed. A blow is played at 0.8 of the normal speed (units/unit.inc/ontagstates.inc:266-270). When a turn or a
+  walk ends, a client sets its tag states by itself (ondirectionreached.inc:21, onendpointreached.inc:39) with
+  _unit_ForceStateTag, an older copy of OnTagStates that knows only the speed 1 (lib/unit.script:10849, 11172). The
+  host uses OnTagStates. So a unit that strikes already when its turn ends goes on with a blow every 0.4 s instead of
+  every 0.5 s until its next tag. The engine does the same while a unit turns (XTrackPoint, 0x7D47A8). With the switch
+  a unit that strikes keeps its speed. TagBefore, TagNow: the tag states; Before, Now: the speed before and after.
+  True: put Before back; counted }
+function SyncKeepsBlowSpeed(TagBefore, TagNow: Integer; Before, Now: Single; GameMode, LanMode: Byte): Boolean;
+
+{ RepeatTarget. A client loses the target of a unit when an attack ends there (see KeepHostTarget). The host sends a
+  target only when it changes, so all later shots at the same man hit nobody on the client. With the switch each tag that
+  says "attack" carries the target (3 bytes more), and both go out once more cSyncTargetAgain later: that sets the
+  speed of the blows right, too (see KeepBlowSpeed). For original clients.
+  Tag: the tag that is written; Flags: what is written with it, bit 0: the target; HasTarget: there is one.
+  The result is the new Flags; counted }
+function SyncTargetFlags(Tag: Integer; Flags: Byte; HasTarget: Boolean): Byte;
+
+{ HoldBlow. The animation of a unit that goes on striking starts again by itself, and the next blow falls in the same
+  moment. On the host the end of the blow before is looked at first, and it often ends the attack. The client hears of
+  that some 0.1 s later, when its blow has fallen: one blow too many at the end of every attack. With the switch the
+  blow of an animation that starts again falls cSyncBlowHeld later, and only if the unit still attacks then. The first
+  blow of an attack comes with the tag of the host and is not held. True: hold it; counted }
+function SyncHoldsBlow(const State: AnsiString; GameMode, LanMode: Byte; InPackage: Boolean): Boolean;
+
 { ---- places of standing units }
 
 const
@@ -294,7 +327,6 @@ const
                                      { essential none, move idle, action none, execute none, visual none }
   cSyncTagState = $3FFF or (1 shl 14) or (1 shl 15) or ($3FF shl 16);   { all of the groups }
   cSyncTagLoad = $F shl 12 or $F shl 16;                                { weapon and carried resource: any }
-  cSyncTagAttack = 1 shl 7;          { gc_statetag_action_attack }
   cSyncTagWalks = 1 shl 4;           { gc_statetag_move_walk }
   cSyncTagStay = 1 shl 10;           { gc_statetag_execute_none }
   cSyncTagGo = 1 shl 11;             { gc_statetag_execute_move }
@@ -359,6 +391,31 @@ begin
   if not Result then Exit;
   Inc(SyncGuardCount[sgKeepHostTarget].Acted);
   if InPackage then Inc(SyncGuardCount[sgKeepHostTarget].Second);
+end;
+
+function SyncKeepsBlowSpeed(TagBefore, TagNow: Integer; Before, Now: Single; GameMode, LanMode: Byte): Boolean;
+begin
+  Result := SyncGuardOn[sgKeepBlowSpeed] and (TagBefore and TagNow and cSyncTagAttack <> 0) and (Now <> Before)
+    and (GameMode = cSyncNetGame) and (LanMode = cSyncClient);
+  if Result then
+    Inc(SyncGuardCount[sgKeepBlowSpeed].Acted);
+end;
+
+function SyncTargetFlags(Tag: Integer; Flags: Byte; HasTarget: Boolean): Byte;
+begin
+  Result := Flags;
+  if not SyncGuardOn[sgRepeatTarget] or not HasTarget or (Tag and cSyncTagAttack = 0) or (Flags and 1 <> 0) then Exit;
+  Result := Flags or 1;
+  Inc(SyncGuardCount[sgRepeatTarget].Acted);
+  Inc(SyncGuardCount[sgRepeatTarget].Bytes, 3);
+end;
+
+function SyncHoldsBlow(const State: AnsiString; GameMode, LanMode: Byte; InPackage: Boolean): Boolean;
+begin
+  Result := SyncGuardOn[sgHoldBlow] and not InPackage and (GameMode = cSyncNetGame) and (LanMode = cSyncClient)
+    and SameText(State, cSyncBlow);
+  if Result then
+    Inc(SyncGuardCount[sgHoldBlow].Acted);
 end;
 
 function SyncGuardAny: Boolean;

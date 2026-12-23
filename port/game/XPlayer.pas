@@ -303,6 +303,7 @@ type
     FPlayers: TXPlayers;                         { 40 }
     FTimes: TProgressTimes;                      { 48 deltaTime, 50 newTime }
     FIndex: Integer;                             { 58 }
+    FInCall: Boolean;                            { PORT: the main thread runs a synchronized call of this thread }
     constructor Create(APlayers: TXPlayers);
     destructor Destroy; override;
     procedure Sub_00790FA0;
@@ -3108,6 +3109,16 @@ end;
 procedure TXPlayers.Sub_0078FA64;
 begin
   if FProgressThread = nil then Exit;
+  { PORT: called from the script of a player that the thread itself runs: waiting for the thread would never end, see
+    TXBaseControl.Sub_0076B830 }
+  if FProgressThread.FInCall and (GetCurrentThreadId = MainThreadID) then
+  begin
+    FProgressThread.FPlayers := nil;
+    FProgressThread.FreeOnTerminate := True;
+    FProgressThread.Terminate;
+    FProgressThread := nil;
+    Exit;
+  end;
   if not FProgressThread.Terminated then
   begin
     FProgressThread.Terminate;
@@ -3688,12 +3699,15 @@ end;
 
 procedure TXProgressPlayers.Sub_00790FA0;
 begin
+  FInCall := True;                               { PORT: see TXPlayers.Sub_0078FA64; FPlayers is nil after it let go }
   try
     if FPlayers.Sub_0078F8E4(FIndex) <> nil then
       FPlayers.Sub_0078F8E4(FIndex).Sub_0078E840(FTimes);
   except
-    TXProject(FPlayers.FProject).Sub_0071749C;
+    if FPlayers <> nil then
+      TXProject(FPlayers.FProject).Sub_0071749C;
   end;
+  FInCall := False;
 end;
 
 procedure TXProgressPlayers.Execute;
@@ -3712,6 +3726,8 @@ begin
         begin
           FIndex := I;
           Synchronize(Sub_00790FA0);
+          if FPlayers = nil then
+            Exit;                                { PORT: let go in the call }
           Sleep(1);
         end;
       end;

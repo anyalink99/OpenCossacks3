@@ -73,6 +73,7 @@ type
   TXProgressControl = class(TThread)
   public
     FOwner: TXBaseControl;                       { 40 }
+    FInCall: Boolean;                            { PORT: the main thread runs a synchronized call of this thread }
     constructor Create(AOwner: TXBaseControl);                                           { 0x771524 }
     destructor Destroy; override;                                                        { 0x77156C }
     procedure Execute; override;                                                         { 0x7714A0 }
@@ -440,6 +441,8 @@ begin
     begin
       Synchronize(Sub_007713DC);
       O := FOwner;
+      if O = nil then
+        Exit;                                    { PORT: let go in the call, see Sub_0076B830 }
       if O.FProgressEnabled and (O.FProgressInterval > 0) and O.FVisible and (O.FProgressTime > 1.0) then
         Synchronize(Sub_00771310);
       Sleep(10);
@@ -452,29 +455,34 @@ end;
 { 0x771310 }
 procedure TXProgressControl.Sub_00771310;
 begin
+  FInCall := True;                               { PORT: see Sub_0076B830; FOwner is nil after it let go }
   try
     FOwner.Sub_0076CCD4;
-    FOwner.FProgressTime := Frac(FOwner.FProgressTime);
+    if FOwner <> nil then
+      FOwner.FProgressTime := Frac(FOwner.FProgressTime);
   except
     debug.Sub_008CECB0('OnException: ProgressGUI');
     OC3Diag.DiagHandled('OnException: ProgressGUI');   { PORT: details to the session log }
-    if FOwner.FScene <> nil then
+    if (FOwner <> nil) and (FOwner.FScene <> nil) then
       FOwner.FScene.Sub_004CFF0C;
   end;
+  FInCall := False;
 end;
 
 { 0x7713DC }
 procedure TXProgressControl.Sub_007713DC;
 begin
+  FInCall := True;                               { PORT: as above }
   try
     if TOSWKeyboard.Sub_005A23CC then
       FOwner.Sub_007704C8;
   except
     debug.Sub_008CECB0('OnException: ProgressKey');
     OC3Diag.DiagHandled('OnException: ProgressKey');   { PORT: details to the session log }
-    if FOwner.FScene <> nil then
+    if (FOwner <> nil) and (FOwner.FScene <> nil) then
       FOwner.FScene.Sub_004CFF0C;
   end;
+  FInCall := False;
 end;
 
 { ---- TXBaseControl ---- }
@@ -540,6 +548,19 @@ procedure TXBaseControl.Sub_0076B830;
 begin
   if FProgressControl <> nil then
   begin
+    { PORT: a script that the thread itself started (the progress state, a shortcut key) stops the thread when it
+      saves. It runs on the main thread, inside the thread's Synchronize; the original waits here for the end of the
+      thread, which waits for the end of the call: the game hangs for good. The thread does nothing but wait then, so
+      it is let go: it ends and frees itself after the call. }
+    if FProgressControl.FInCall and (GetCurrentThreadId = MainThreadID) then
+    begin
+      FProgressTime := Frac(FProgressTime);
+      FProgressControl.FOwner := nil;
+      FProgressControl.FreeOnTerminate := True;
+      FProgressControl.Terminate;
+      FProgressControl := nil;
+      Exit;
+    end;
     if not FProgressControl.IsTerminated then
     begin
       FProgressControl.Terminate;

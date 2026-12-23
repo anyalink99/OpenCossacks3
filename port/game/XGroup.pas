@@ -649,7 +649,7 @@ function XGroupRowCentre(const APosition, ADirection: TAffineVector; W, AMinX, A
 
 implementation
 
-uses D7Compare, XPlayer, XProject, XManager, XStretchBrush, XWorld, XTrackPoint, XRecordManager, XMap, XTerrain, XScenario,
+uses D7Compare, D7Math, XPlayer, XProject, XManager, XStretchBrush, XWorld, XTrackPoint, XRecordManager, XMap, XTerrain, XScenario,
   XSpacePartition, XAIRegion, XMath, OSWGeometry, ValueReader, XPath, XCastleCollection, GameUnit318;
 
 const
@@ -812,9 +812,10 @@ begin
   Result := XMath.Sub_0050E43C(HX, HZ, X1, Z1, X2, Z2, X3, Z3, X4, Z4);
 end;
 
-function VDist2XZ(const A, B: TAffineVector): Single; inline;
+{ square of the distance in the XZ plane, not rounded: the original compares it as it stands in the register }
+function VDist2XZ(const A, B: TAffineVector): Extended;
 begin
-  Result := Sqr(A[0] - B[0]) + Sqr(A[2] - B[2]);
+  Result := Sub_004A3988(A, B);
 end;
 
 function LerpS(A, B, T: Single): Single; inline;
@@ -2699,6 +2700,7 @@ var
   CellSize, W, H: Integer;
   Cells: TXWorld;
   Dir, Cur, Next, C, Step: TAffineVector;
+  D2Res: Single;
 
   { native $007B5CE0 (nested): the cell or a diagonal pair of its neighbours is walkable }
   function Walkable(X, Y: Integer): Boolean;
@@ -2799,7 +2801,9 @@ begin
     B := LineIntersection(Cur[0], Cur[2], V1.X, V1.Y, V2.X, V2.Y, P1[0], P1[2], P2[0], P2[2]);
     if LineIntersection(Res[0], Res[2], V2.X, V2.Y, V3.X, V3.Y, P1[0], P1[2], P2[0], P2[2]) then
     begin
-      if (not B) or (VDist2XZ(Res, P1) < VDist2XZ(Cur, P1)) then
+      if B then
+        D2Res := VDist2XZ(Res, P1);              { 0x7B630E: only this one is stored as Single }
+      if (not B) or (VDist2XZ(Cur, P1) > D2Res) then
         Cur := Res;
     end
     else if not B then
@@ -3966,7 +3970,7 @@ begin
       begin
         O := FTargetPosition;
         if FUseArrowAngle then
-          SetVec3(FTargetDirection, Cos((FAngle + 90.0) * (Pi / 180)), 0, -Sin((FAngle + 90.0) * (Pi / 180)));
+          SetVec3(FTargetDirection, D7Cos((FAngle + 90.0) * (Pi / 180)), 0, -D7Sin((FAngle + 90.0) * (Pi / 180)));
         NormalizeV(FTargetDirection);
         Ang := ArcCosS(VAngleCosine(cZNegVector, FTargetDirection));
         if NotTrue(Cross3(cZNegVector, FTargetDirection)[1] >= 0.0) then  { 7B693B }
@@ -4168,7 +4172,7 @@ begin
   if not FCircularBuilded then
   begin
     if FUseArrowAngle then
-      SetVec3(FTargetDirection, Cos((FAngle + 90) * (Pi / 180)), 0, -Sin((FAngle + 90) * (Pi / 180)));
+      SetVec3(FTargetDirection, D7Cos((FAngle + 90) * (Pi / 180)), 0, -D7Sin((FAngle + 90) * (Pi / 180)));
     NormalizeV(FTargetDirection);
     V60 := VNormalize(RotateY3(FTargetDirection, 1.5707963705062866));
     V6C := VNormalize(RotateY3(FTargetDirection, -1.5707963705062866));
@@ -4334,7 +4338,7 @@ var
   L38, L3C, L40, L44, L48, L50, L58, L5C: Single;
   L4C, L4D, L8C: Boolean;
   L60, L64, L68, L6C, L70, L74: Integer;
-  L78, L7C, L80, L84, L98, LAC, LB0: Single;
+  L78, L7C, L80, L84, L98, LAC, LB0, D2Near: Single;
   L8D: TXPathCell;
   L9C, LA0, LA4, LA8, LB8, LBC, LC0: Integer;
   LF0, LFC, L108, L114, L120, L12C, L138, L144, L150, L174, L180, L18C, L198, L1A4, L1B0, L1BC, L1C8,
@@ -4375,7 +4379,7 @@ begin
   begin
     FTargetPosition := ATarget;
     if FUseArrowAngle then
-      SetVec3(FTargetDirection, Cos((FAngle + 90) * (Pi / 180)), 0, -Sin((FAngle + 90) * (Pi / 180)));
+      SetVec3(FTargetDirection, D7Cos((FAngle + 90) * (Pi / 180)), 0, -D7Sin((FAngle + 90) * (Pi / 180)));
     NormalizeV(FTargetDirection);
     Sub_007B65FC;
     FFindPath := True;
@@ -4873,7 +4877,7 @@ begin
       LF0 := FTargetDirection;
       FTargetDirection := L150;
       if FUseArrowAngle then
-        SetVec3(FTargetDirection, Cos((FAngle + 90) * (Pi / 180)), 0, -Sin((FAngle + 90) * (Pi / 180)));
+        SetVec3(FTargetDirection, D7Cos((FAngle + 90) * (Pi / 180)), 0, -D7Sin((FAngle + 90) * (Pi / 180)));
       NormalizeV(FTargetDirection);
       if L0.FCount > 1 then
       begin
@@ -5216,12 +5220,14 @@ begin
             begin
               U2 := TXGameObject(FGameObjectsGrid.Sub_007C126C(L68, L6C));
               for I2 := TP(U2).F44 + 1 to TP(U2).Sub_007D1E20 - 1 do
-                if VDist2XZ(U2.Position.Sub_00890D28, TP(U2).Sub_007D5A2C(I2).FPosition) <
-                  VDist2XZ(U2.Position.Sub_00890D28, TP(U2).Sub_007D5A2C(TP(U2).F44).FPosition) then
+              begin
+                D2Near := VDist2XZ(U2.Position.Sub_00890D28, TP(U2).Sub_007D5A2C(I2).FPosition);   { 0x7BD544: Single }
+                if VDist2XZ(U2.Position.Sub_00890D28, TP(U2).Sub_007D5A2C(TP(U2).F44).FPosition) > D2Near then
                 begin
                   TP(U2).Sub_007D1D34(I2);
                   TP(U2).FE8 := I2;
                 end;
+              end;
               if not FExtPointsBuild then
                 TP(U2).Sub_007D5C00;
             end;

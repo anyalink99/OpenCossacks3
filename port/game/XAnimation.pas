@@ -130,6 +130,10 @@ type
     Member0087: Integer;                         { 44 state index of OnStateEndCyclesReached }
     Member1197: Integer;                         { 48 state index of OnStateStartCyclesReached }
     Member0025: Integer;                         { 4C state index of OnStateFBEndCyclesReached }
+    PortStartsAgain: Boolean;                    { PORT: HoldBlow: the cycle starts again by itself }
+    PortHeldUntil: Double;                       { game time at which the held blow falls, 0: none }
+    PortHeldState: Integer;
+    procedure PortHeldBlow;
     constructor Create;                                                    { 0x86F530 }
     destructor Destroy; override;                                          { 0x86F5C4 }
     procedure Sub_0086EDB8(AOwner: TObject);                               { set the owner game object }
@@ -911,7 +915,12 @@ begin
         GameObj(Owner).FActor.Sub_005688DC;
         Exit;
       end;
-      Sub_0086F4D0(0);
+      PortStartsAgain := True;                   { PORT }
+      try
+        Sub_0086F4D0(0);
+      finally
+        PortStartsAgain := False;
+      end;
     end;
     X := Sub_0086EE68;
     if X <> GameObj(Owner).FActor.Member0060 then
@@ -996,8 +1005,31 @@ begin
     if SyncGuardOn[sgKeepHostTarget] then       { PORT }
       with XDMScript.Sub_00705944.F4C.FRecordManager do
         if SyncLeavesBlowEnd(Item.FExecuteStateName, FField0328, FMode, FField0695 = 1) then Exit;
+    if SyncGuardOn[sgHoldBlow] then             { PORT }
+    begin
+      PortHeldUntil := 0;
+      if PortStartsAgain then
+        with XDMScript.Sub_00705944.F4C.FRecordManager do
+          if SyncHoldsBlow(Item.FExecuteStateName, FField0328, FMode, FField0695 = 1) then
+          begin
+            PortHeldUntil := SyncGameTime + cSyncBlowHeld;
+            PortHeldState := Item.FExecuteStateIndex;
+            Exit;
+          end;
+    end;
     GameObj(Owner).Sub_007CA4F8(Item.FExecuteStateIndex);
   end;
+end;
+
+{ PORT: HoldBlow: called with every step of the unit while a blow is held }
+procedure TXAnimationController.PortHeldBlow;
+begin
+  if XDMScript.Sub_00705944.F4C.FRecordManager.SyncGameTime < PortHeldUntil then Exit;
+  PortHeldUntil := 0;
+  if GameObj(Owner).FField0808 and cSyncTagAttack <> 0 then
+    GameObj(Owner).Sub_007CA4F8(PortHeldState)
+  else
+    Inc(SyncGuardCount[sgHoldBlow].Second);
 end;
 
 { 0x86F378 }

@@ -332,24 +332,19 @@ const
 { 0x4A6A5C: fistp under the current control word }
 function GeomRound(X: Single): Integer; inline;
 begin
-  Result := Round(X);
+  Result := OSWGeometry.Sub_004A6A5C(X);
 end;
 
 { 0x4A698C: Trunc }
 function GeomTrunc(X: Single): Integer; inline;
 begin
-  Result := Trunc(X);
+  Result := OSWGeometry.Sub_004A698C(X);
 end;
 
 { 0x4A6AA0: Floor }
 function GeomFloor(X: Single): Integer;
-var
-  F: Extended;
 begin
-  Result := Trunc(X);
-  F := X - Result;
-  if F < 0 then
-    Dec(Result);
+  Result := OSWGeometry.Sub_004A6AA0(X);
 end;
 
 { 0x4A69D8 (Extended) / 0x4A69FC (Single): Frac }

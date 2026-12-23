@@ -182,6 +182,10 @@ class Copy:
                 m = re.search(r'(?m)^\s*%s\s*=\s*(\S+)' % k, t)
                 if m and m.group(1) != v:
                     raise RuntimeError('%s did not keep its settings: %s = %s, not %s' % (self.name, k, m.group(1), v))
+        for h in run.windows_of({self.pid}) if self.pid else ():
+            l, t, r, b = run.rect(h)
+            if r - l > 900 or b - t > 700:
+                raise RuntimeError('%s has a window of %d x %d, not a small one' % (self.name, r - l, b - t))
 
     def prepare(self):
         copy_folder(self.game)
@@ -229,6 +233,7 @@ class Copy:
         args = [target, '-restart']                      # past the start-up mutex, which any other copy may hold
         self.p = run.DesktopProcess(args, self.game, run.HIDDEN_DESKTOP)
         self.pid = self.p.pid
+        run.start_quiet_guard(self.pid, self.alive)      # the game maximizes its window, whatever the profile says
         say(self.name, 'started', self.exe.name, 'pid', self.pid)
 
     def alive(self):

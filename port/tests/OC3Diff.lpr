@@ -20,7 +20,7 @@ uses
   OC3DiffObj, // no message boxes from here on
   Interfaces, // LCL widgetset: the game units pull in LCL
   Windows, SysUtils, Math, ScktComp, XRecordPackage, XLan, XLanPublicServer, OSWPersistentClasses, OSWSerializer,
-  XPattern, XMapGenerator, XMapCover, OSWVectorLists, debug, dsUnit, dsBase, OSWScene, OSWMisc, OSWCadencer, XStateMachine, XGameObject, XGroup, XPlayer, XProject, XRenderer,
+  XPattern, XMapGenerator, XMapCover, XGlobalMap, XManager, XStretchBrush, OSWVectorLists, debug, dsUnit, dsBase, OSWScene, OSWMisc, OSWCadencer, XStateMachine, XGameObject, XGroup, XPlayer, XProject, XRenderer,
   XMap, XTerrain, XGui, XProperty, XTrackPoint, XGameObjectsGrid, XRecordManager, XDMScript, XDScriptLan, XDScriptMisc, XAnimation, XWallConstructor, XCastleCollection,
   OSWVectorTypes, OSWGeometry, XMath, D7StrFloat, D7Val, D7Math, D7FloatStr, OC3Diag, OC3Random, XHash,
   D7StrUtils, ValueReader, OSWParticleFX, XSpacePartition, OSWUtils, OSWZipFile, ZLib, Classes, XColorTable,
@@ -6116,6 +6116,12 @@ begin
       FnsFirst := StrToInt(ParamStr(K + 3));
       Inc(K, 3);
     end
+    else if ParamStr(K) = '-fnstest' then    { <runs>: every script function as a test }
+    begin
+      Inc(K);
+      FnsRuns := StrToInt(ParamStr(K));
+      FnsFilter := '';
+    end
     else if ParamStr(K) = '-crowd' then      { <side> <units> <crowds> <ms> <first scene> <stuck limit>: see OC3DiffCrowd.inc }
     begin
       CrowdSide := StrToInt(ParamStr(K + 1));
@@ -6145,8 +6151,7 @@ begin
   if FnsRuns > 0 then
   begin
     CollectFns;
-    FnsMeasure(FnsFilter, FnsRuns, FnsFirst);
-    Halt(0);
+    Halt(Ord((FnsMeasure(FnsFilter, FnsRuns, FnsFirst, FnsFilter = '') > 0) and (FnsFilter = '')));
   end;
   if CrowdUnits > 0 then
   begin

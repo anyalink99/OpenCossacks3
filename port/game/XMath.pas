@@ -868,7 +868,7 @@ begin
     for I := 0 to 3 do
     begin
       D := Sub_004A5AD4(P, Q[I], Q[(I + 1) mod 4]);
-      if D < Radius then
+      if NotTrue(D >= Radius) then       { 51002D }
       begin
         Result := True;
         Break;
@@ -878,7 +878,7 @@ end;
 
 function Sub_0051004C(X1, Y1, R1, X2, Y2, R2: Single): Boolean;
 begin
-  Result := Sqr(X2 - X1) + Sqr(Y2 - Y1) <= Sqr(R2 + R1);
+  Result := NotTrue(Sqr(X2 - X1) + Sqr(Y2 - Y1) > Sqr(R2 + R1));       { 51007F, setbe }
 end;
 
 function Sub_00510088(const A, B: array of TAffineVector): Single;

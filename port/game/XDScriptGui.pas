@@ -2232,8 +2232,8 @@ var
 begin
   M := GameManager;
   L := M.FField0829;
-  if TXPlayers(DMS.Sub_00705DBC).FFrmRightFlankDefence = L then ;
-  if TXPlayers(DMS.Sub_00705DBC).FFrmLeftFlankDefence = L then Result := 2
+  if TXPlayers(DMS.Sub_00705DBC).FFrmRightFlankDefence = L then Result := 1
+  else if TXPlayers(DMS.Sub_00705DBC).FFrmLeftFlankDefence = L then Result := 2
   else if TXPlayers(DMS.Sub_00705DBC).FFrmClassicDefence = L then Result := 3
   else if TXPlayers(DMS.Sub_00705DBC).FFrmDeepDefence = L then Result := 4
   else if TXPlayers(DMS.Sub_00705DBC).FFrmRightFlankAttack = L then Result := 5

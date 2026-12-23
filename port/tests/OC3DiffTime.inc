@@ -5,6 +5,7 @@
 
 const
   dgTime = 512;
+  dgSect = 1024;      { the sections of a player's progress }
 
 var
   TimeObj: array[0..1] of Pointer;
@@ -106,6 +107,149 @@ begin
   O.Text := LogText;
 end;
 
+{ ---- the sections of the progress of a player ----
+  XPlayer 0x78D830 .. 0x78E14C: every unit stands in the section of its interval; a section steps its units when the
+  interval is over, at most a given number of them in one turn, the others in the turns after it. Which unit is stepped
+  in which turn, and with what time, decides the order of everything that happens in a match. }
+
+const
+  cSectUnits = 14;
+
+var
+  SectObj: array[0..1, 0..cSectUnits - 1] of Pointer;
+
+procedure HkUnitStep(Self, Times: Pointer);
+begin
+  LogS(' u');
+  LogI(PLongInt(GoF(Self, $174))^);
+  LogFields(Times, 'i0 i4 i8 iC');
+end;
+
+function HkSectClock(Self: Pointer): Pointer;
+begin
+  Result := TS^.Clock;
+end;
+
+procedure R_Sections(Side: Integer; var I: TInp; var O: TOut);
+type
+  TT_Int = function(Self: Pointer; A: Integer): Integer;
+const
+  cSpeed: array[0..5] of Single = (200, 100, 50, 150, 300, 400);
+  cStep: array[0..5] of Double = (0.01, 0.025, 1 / 60, 1 / 32, 0.1, 0.2);
+  cInterval: array[0..5] of Integer = (100, 150, 1000, 40, 0, 330);
+var
+  K, N, M, J: Integer;
+  Part: array[0..1] of Pointer;
+  G, P, S, L: Pointer;
+  Times: TProgressTimes;
+
+  procedure Draw(Obj: Pointer);
+  var
+    SMP: Pointer;
+  begin
+    SMP := GetP(PPointer(GoF(Obj, $C8))^, $28);
+    PutByte(SMP, 8, Ord(Rnd mod 8 <> 0));
+    PutByte(SMP, $C, Rnd and 1);
+    PutByte(SMP, $20, Rnd mod 3);
+    PutL(SMP, $24, cInterval[Rnd mod 6]);
+  end;
+
+begin
+  NetSide := Side;
+  LogReset;
+  NeedWorld;
+  NeedCrowd(1);
+  DetourSelect(dgLog or dgTrack or dgCrowd or dgSect);
+  PutF(TS^.Clock, $14, cSpeed[Rnd mod 6]);
+  PutF(TS^.Clock, $18, cSpeed[Rnd mod 3]);
+  for K := 0 to cSectUnits - 1 do
+  begin
+    if SectObj[Side, K] = nil then
+    begin
+      G := RawNew('TXGameObject', TXGameObject);
+      SectObj[Side, K] := G;
+      PLongInt(GoF(G, $174))^ := K + 1;
+      PPointer(GoF(G, $C8))^ := RawNew('TXProperties', TXProperties);
+      PutP(PPointer(GoF(G, $C8))^, $28, RawNew('TXStateMachineProperty', TXStateMachineProperty));
+    end;
+    G := SectObj[Side, K];
+    PPointer(GoF(G, $A8))^ := nil;
+    PPointer(GoF(G, $1A0))^ := nil;
+    Draw(G);
+  end;
+  PByte(FA(W^.Players, $AC, kPLAIN))^ := Ord(Rnd mod 12 = 0);
+  for M := 0 to 1 do
+  begin
+    if Side = 0 then
+      Part[M] := TT_NewP(OA($78DF0C))(OVMT('TXProgressPartition'), 1, W^.Pl[M])
+    else
+      Part[M] := TXProgressPartition.Create(TXPlayer(W^.Pl[M]));
+    PutP(W^.Pl[M], $18, Part[M]);
+    PutL(Part[M], $20, 1 + Rnd mod 6);
+    if Rnd and 1 = 0 then
+      PutL(Part[M], $C, 200 + Rnd mod 800);
+  end;
+  Times.newTime := RndF(0, 1000);
+  for K := 1 to 40 do
+  begin
+    M := Rnd and 1;
+    P := Part[M];
+    G := SectObj[Side, Rnd mod cSectUnits];
+    N := Rnd mod 12;
+    if K < 12 then
+      N := 0;
+    LogS(#10 + IntToStr(N) + ':');
+    case N of
+      0, 1:
+        begin
+          TN_PP(NM($78E054, @TXProgressPartition.Sub_0078E054))(P, G);
+          PPointer(GoF(G, $A8))^ := W^.Pl[M];
+        end;
+      2:
+        begin
+          TN_PP(NM($78E0A8, @TXProgressPartition.Sub_0078E0A8))(P, G);
+          PPointer(GoF(G, $A8))^ := W^.Pl[M];
+        end;
+      3: TN_PP(NM($78E14C, @TXProgressPartition.Sub_0078E14C))(P, G);
+      4:
+        begin      { another state: the unit changes its section in a later turn }
+          Draw(G);
+          PutByte(P, 8, 1);
+        end;
+      5: LogI(TT_Int(NM($78DD40, @TXProgressPartition.Sub_0078DD40))(P, cInterval[Rnd mod 6]));
+    else
+      if Rnd and 1 = 0 then
+        Times.deltaTime := cStep[Rnd mod 6]
+      else
+        Times.deltaTime := RndF(0, 0.3);
+      Times.newTime := Times.newTime + Times.deltaTime;
+      TN_PP(NM($78DFD4, @TXProgressPartition.Sub_0078DFD4))(P, @Times);
+    end;
+    LogI(PByte(P)[8]);
+    LogFields(P, 'f10');
+    L := GetP(P, $14);
+    LogS('a');
+    for J := 0 to ListCount(L) - 1 do
+      LogI(PLongInt(GoF(ListItem(L, J), $174))^);
+    for N := 0 to ListCount(GetP(P, $18)) - 1 do
+    begin
+      S := ListItem(GetP(P, $18), N);
+      LogS('s');
+      LogFields(S, 'i4 f8 iC i18 i1C i20 i24');
+      L := GetP(S, $10);
+      for J := 0 to ListCount(L) - 1 do
+        LogI(PLongInt(GoF(ListItem(L, J), $174))^);
+    end;
+  end;
+  for M := 0 to 1 do
+  begin
+    TN_P0(NM($78DD60, @TXProgressPartition.Sub_0078DD60))(Part[M]);
+    PutP(W^.Pl[M], $18, nil);
+  end;
+  DetourSelect(dgLog);
+  O.Text := LogText;
+end;
+
 procedure RegisterTime;
 begin
   CheckLayout(OSize('TXStateMachineProperty'), 'TXStateMachineProperty', [@TXStateMachineProperty(nil).FActive,
@@ -115,6 +259,15 @@ begin
   Both(dgTime, $7C4F50, @TXGameObject.Sub_007C4F50, @HkStateRun);
   Both(dgTime, $7C4EEC, @TXGameObject.Sub_007C4EEC, @HkMoveRun);
   Both(dgTime, $4CBB74, @TOSWBaseSceneObject.Sub_004CBB74, @HkSceneRun);
+  CheckLayout(OSize('TXProgressPartition'), 'TXProgressPartition', [@TXProgressPartition(nil).FReassigning,
+    @TXProgressPartition(nil).FAccumulator, @TXProgressPartition(nil).FSections, @TXProgressPartition(nil).FSectionMax],
+    [8, $10, $18, $20]);
+  CheckLayout(OSize('TXProgressSection'), 'TXProgressSection', [@TXProgressSection(nil).FInterval,
+    @TXProgressSection(nil).FActors, @TXProgressSection(nil).FTimes], [4, $10, $18]);
+  Both(dgSect, $7C4CC8, @TXGameObject.Sub_007C4CC8, @HkUnitStep);
+  Both(dgSect, $78DF00, @TXProgressPartition.Sub_0078DF00, @HkSectClock);
   Add('XGameObject: progress of the state', $7C4CC8, 0, 0, 1, False, GenNone, R_StateTime);
   Tests[High(Tests)].Share := 2;
+  Add('XPlayer: sections of the progress', $78DFD4, 0, 0, 1, False, GenNone, R_Sections);
+  Tests[High(Tests)].Share := 4;
 end;

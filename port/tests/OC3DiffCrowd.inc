@@ -839,6 +839,78 @@ begin
   end;
 end;
 
+{ do two units touch: the sixteen tests of the tables 0x8FA6B4 .. 0x8FA6F3 }
+procedure R_Contacts(Side: Integer; var I: TInp; var O: TOut);
+type
+  TT_Begin = function(A, B: Pointer): Boolean;
+  TT_Keep = function(A, B: Pointer; Margin: Single): Boolean;
+const
+  cOrder: array[0..1] of Integer = (0, 1);
+var
+  K, N: Integer;
+  Child: array[0..1] of Pointer;
+  B: array[0..5] of Single;
+  P: PSingle;
+  F: Pointer;
+  Axis: PByte;
+  Exact: Boolean;
+
+  function Draw(Size: Single): Single;
+  begin
+    if Exact then
+      Result := (Integer(Rnd mod 17) - 8) * 0.125 * Size      { touching shapes, sums without rounding }
+    else
+      Result := RndF(-Size, Size);
+    if not CalmPos and (Rnd mod 60 = 0) then
+      Result := BitsS($7FC00000);
+  end;
+
+begin
+  CrowdBegin(Side);
+  NeedCrowd(2);
+  if Side = 0 then
+    Axis := PByte(CS^.SP) + $14D
+  else
+    Axis := @TXSpacePartition(CS^.SP).FColumnAxis;
+  Axis[0] := 0;
+  Axis[1] := 2;
+  for K := 0 to 1 do
+    CrowdUnit(K, 1 + K, 1, 0);
+  CrowdPlace(cOrder, 2, 16, 4);
+  Exact := Rnd and 1 = 0;
+  for K := 0 to 1 do
+  begin
+    Child[K] := ListItem(PPointer(SpF($C0))^, K);
+    CrowdPos(K, P);
+    SetV(P, Draw(1.5), Draw(1.5), Draw(1.5));
+    PByte(FA(CS^.GO[K], $54, kSC))^ := 7;
+    for N := 0 to 2 do
+    begin
+      B[N] := Draw(1);
+      B[N + 3] := B[N] + Abs(Draw(1));
+    end;
+    Move(B, (PByte(Child[K]) + $34)^, SizeOf(B));
+    PutF(Child[K], $4C, Abs(Draw(1)));
+  end;
+  Axis[0] := Rnd mod 3;
+  Axis[1] := Rnd mod 3;
+  B[0] := Draw(0.5);
+  for K := 0 to 15 do
+  begin
+    if Side = 0 then
+      F := PPointer(PByte(OA($8FA6B4)) + K * 4)^
+    else
+      F := SpaceContactTest(K div 4, K div 2 mod 2, K mod 2);
+    if K < 8 then
+      LogI(Ord(TT_Begin(F)(Child[0], Child[1])))
+    else
+      LogI(Ord(TT_Keep(F)(Child[0], Child[1], B[0])));
+  end;
+  Axis[0] := 0;
+  Axis[1] := 2;
+  O.Text := LogText;
+end;
+
 procedure RegisterCrowd;
 begin
   CheckLayout(OSize('TXSpaceChild'), 'TXSpaceChild', [@TXSpaceChild(nil).FSceneObject, @TXSpaceChild(nil).FContacts,
@@ -854,4 +926,5 @@ begin
   Add('Units in contact', $82C86C, 0, 0, 1, False, GenNone, R_Crowd);
   Tests[High(Tests)].Share := 8;
   Tests[High(Tests)].Known := CrowdKnown;
+  Add('XSpacePartition: do two units touch', $81EF34, 0, 0, 1, False, GenNone, R_Contacts);
 end;

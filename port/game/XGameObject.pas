@@ -465,7 +465,7 @@ implementation
 uses
   D7Math, D7Compare, Math, OSWGeometry, OSWCadencer, ValueReader, XPlayer, XGroup, XProject, XSpacePartition, XDecal, XRace,
   XTrackPoint,
-  XLightShader, XObjectCollection, XDateTimeManager, XLODActorLibrary, XBaseActor, XResource, OSWVectorFileObjects, XTerrain, XMaterialLibraryInterface, OSWSound, XTerrainData, XCliff, XCollisionInertia, XWorld, XRenderPool, OSWState, OSWOpenGL, OSWPersistentClasses, OSWImposter, XShadowMap, XSeason, OSWCollection, OSWSerializer, XParticleFX, Types, XMath, XSoundLibrary, XRenderer, XPath, XDScriptMisc, OC3Handles;
+  XLightShader, XObjectCollection, XDateTimeManager, XLODActorLibrary, XBaseActor, XResource, OSWVectorFileObjects, XTerrain, XMaterialLibraryInterface, OSWSound, XTerrainData, XCliff, XCollisionInertia, XWorld, XRenderPool, OSWState, OSWOpenGL, OSWPersistentClasses, OSWImposter, XShadowMap, XSeason, OSWCollection, OSWSerializer, XParticleFX, Types, XMath, XSoundLibrary, XRenderer, XPath, XDScriptMisc, OC3Handles, XDMScript, OC3SyncGuard;
 
 function Sub_007C32EC(A0: TXGameObject): TXStateMachine; begin Result := A0.Sub_007C32EC; end;
 function Sub_007C3328(A0: TXGameObject): Boolean; begin Result := A0.Sub_007C3328; end;
@@ -1407,16 +1407,26 @@ procedure TXGameObject.Sub_007C4EEC(const ProgressTime: TProgressTimes; AFlag: B
 var
   D: Double;
   L: TXTrackPoint;
+  OldTag: Integer;
+  OldSpeed: Single;
 begin
   L := TXTrackPoint(FField0495);
   if TObject(L) <> G_008FA5D8 then
   begin
     L.FFF := AFlag;
     D := ProgressTime.newTime - FField0418;
+    OldTag := FField0808;                        { PORT: KeepBlowSpeed }
+    OldSpeed := FActor.FIntervalFactor;
     L.Sub_007D316C(D);
     TXTrackPoint(FField0495).Sub_007D47A8(D);
     TXTrackPoint(FField0495).Sub_007D496C(D);
+    if SyncGuardOn[sgKeepBlowSpeed] then         { PORT }
+      with XDMScript.Sub_00705944.F4C.FRecordManager do
+        if SyncKeepsBlowSpeed(OldTag, FField0808, OldSpeed, FActor.FIntervalFactor, FField0328, FMode) then
+          FActor.FIntervalFactor := OldSpeed;
   end;
+  if (FAnimationController <> nil) and (FAnimationController.PortHeldUntil > 0) then
+    FAnimationController.PortHeldBlow;           { PORT: HoldBlow }
 end;
 
 procedure TXGameObject.Sub_007C4F50(const ProgressTime: TProgressTimes);

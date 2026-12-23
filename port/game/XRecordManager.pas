@@ -18,6 +18,7 @@ type
     Reported: QWord;
     ResourcesSent: QWord;                            { SendExactResources }
     Deaths: TSyncDeaths;                             { RepeatDeaths }
+    Attacks: TSyncDeaths;                            { RepeatTarget: units that began an attack }
     Health: TSyncHealth;                             { SendUnitHealth }
     Buildings: TSyncHealth;                          { SendBuildingHealth }
     HealthSent: QWord;
@@ -169,6 +170,8 @@ type
     procedure SyncCutFill(P: TXPackage);
     procedure SyncSendRest;                          { FillAfterDeaths: the second package of the tick }
     procedure SyncRepeatDeaths;
+    function SyncAttackFlags(O: TObject; Flags: Byte): Byte;   { RepeatTarget: O is just written into action 9 }
+    procedure SyncRepeatTargets;
     procedure SyncCollectHealth(H: TSyncHealth; const Race: AnsiString);
     procedure SyncWriteHealth(P: TXPackage);         { SendUnitHealth, SendBuildingHealth }
     function SyncWriteLanRes(P: TXPackage): Integer; { SendExactResources }
@@ -188,7 +191,7 @@ var
 
 implementation
 
-uses SysUtils, debug, OSWSerializer, OSWMisc, OSWScene, OSWCadencer, OSWApplicationFileIO, XMath, XProject,
+uses SysUtils, D7Math, debug, OSWSerializer, OSWMisc, OSWScene, OSWCadencer, OSWApplicationFileIO, XMath, XProject,
   XGroup, XGameObject, XGameObjectsGrid, XPlayer, XSpacePartition, XAnimation, XDateTimeManager, XDScriptMisc,
   XGui, XTrackPoint, XWallConstructor, XCastleCollection, OC3Diag, dsBase, DSTypeArray, XDMScript, XWorld,
   OSWGeometry, Types;
@@ -343,6 +346,7 @@ begin
             end;
             FField0669.Clear;
             if SyncGuardOn[sgRepeatDeaths] then SyncRepeatDeaths;   { PORT }
+            if SyncGuardOn[sgRepeatTarget] then SyncRepeatTargets;  { PORT }
             if SyncGuardOn[sgFillAfterDeaths] then SyncBeforeTags;    { PORT }
             Sub_007333AC;
             SyncBeforeSend(FWriter);   { PORT }
@@ -887,6 +891,7 @@ begin
           Inc(Cnt);
           Sub_00734134(FWriter, E);
           S := E.FField0799 or (1 shl 3);
+          if SyncGuardOn[sgRepeatTarget] then S := SyncAttackFlags(E, S);   { PORT }
           FWriter.Sub_005B4620(S, 1);
           FWriter.Sub_005B4774(E.FField0808);
           if (S and 1) <> 0 then
@@ -1326,8 +1331,8 @@ begin
   if O <> nil then
   begin
     GO := TXGameObject(O);
-    GO.FUp.FCoords[0] := Sin(A);
-    GO.FUp.Sub_00890D34(2, Cos(A));
+    GO.FUp.FCoords[0] := D7Sin(A);
+    GO.FUp.Sub_00890D34(2, D7Cos(A));
     GO.FField0226 := True;
     XTrackPoint.TXTrackPoint(GO.FField0495).Sub_007D1D34(B);
     GO.FField0379 := False;
@@ -2244,6 +2249,7 @@ constructor TSyncState.Create;
 begin
   Actions := TSyncActionList.Create;
   Deaths := TSyncDeaths.Create;
+  Attacks := TSyncDeaths.Create;
   Health := TSyncHealth.Create;
   Buildings := TSyncHealth.Create;
   Targets := TSyncTargets.Create;
@@ -2254,6 +2260,7 @@ destructor TSyncState.Destroy;
 begin
   Actions.Free;
   Deaths.Free;
+  Attacks.Free;
   Health.Free;
   Targets.Free;
   Buildings.Free;
@@ -2267,6 +2274,7 @@ begin
   Actions.Clear;
   Cannot := [];
   Deaths.Clear;
+  Attacks.Clear;
   Health.Clear;
   Buildings.Clear;
   Places.Clear;
@@ -2566,6 +2574,39 @@ begin
   Inc(SyncGuardCount[sgRepeatDeaths].Acted);
   Inc(SyncGuardCount[sgRepeatDeaths].Second, N);
   Inc(SyncGuardCount[sgRepeatDeaths].Bytes, 8 * N);
+end;
+
+{ RepeatTarget: OC3SyncGuard }
+function TXRecordManager.SyncAttackFlags(O: TObject; Flags: Byte): Byte;
+var
+  E: TXGameObject;
+begin
+  Result := Flags;
+  E := TXGameObject(O);
+  if (FField0328 <> 3) or not (FMode in [2..3]) or (E.FStateTargetObject = nil) then Exit;
+  Result := SyncTargetFlags(E.FField0808, Flags, True);
+  if (E.FField0808 and cSyncTagAttack <> 0) and (E.FField0638 and cSyncTagAttack = 0) then
+    Sync.Attacks.Add(E.FUniqueID, SyncGameTime + cSyncTargetAgain);
+end;
+
+{ The tag of a unit that still strikes and its target go out once more with the next action 9 (11 bytes). The tag is the
+  same, so no animation starts again on the client }
+procedure TXRecordManager.SyncRepeatTargets;
+var
+  Id: Integer;
+  O: TObject;
+  E: TXGameObject;
+begin
+  while Sync.Attacks.Take(SyncGameTime, Id) do
+  begin
+    O := Prj(Self).GetSpacePartition.Sub_00828528(Id);
+    if O = nil then Continue;
+    E := TXGameObject(O);
+    if (E.FField0808 and cSyncTagAttack = 0) or (E.FStateTargetObject = nil) or (E.FField0799 and $18 <> 0) then Continue;
+    E.FField0799 := E.FField0799 or $11;
+    Inc(SyncGuardCount[sgRepeatTarget].Second);
+    Inc(SyncGuardCount[sgRepeatTarget].Bytes, 11);
+  end;
 end;
 
 { FillAfterDeaths. The host fills a squad in the tick in which a unit of it dies. For the host the unit is dead before

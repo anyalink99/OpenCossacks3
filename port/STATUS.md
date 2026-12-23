@@ -5,8 +5,8 @@
 | Game units in `port/game` | all units of the inventory, `FileLWO` included; no `PORT: TODO` stubs |
 | Full program `OpenCossacks3.lpr` (`OpenCossacks3.exe`, settings in `OpenCossacks3.ini`) | builds and links for `i386-win32` (release, `--debug`, `--checks`, `--heaptrc`); `x86_64-win64` is a compile check |
 | Runs | from a copy of the game data without the Steam DLLs: the main menu, the settings, the editor (units, buildings, ships, minimap; the object tour of 892 objects runs clean), the start of a single player game with computer players |
-| Unit tests `port/tests` | 401, all pass (`build.py --tests`; one test with each fix) |
-| Differential harness | 459 routines of the original exe against the port's, 0 differ under both control words (`build.py --diff`). New: network packages (57 % of the lines of the network units run in it), the recorder's tick, replay files, path search, the heights of the map generator |
+| Unit tests `port/tests` | 406, all pass (`build.py --tests`; one test with each fix) |
+| Differential harness | 461 routines and 3362 script functions of the original exe against the port's, 0 differ under both control words (`build.py --diff`). New: network packages (57 % of the lines of the network units run in it), the recorder's tick, replay files, path search, the heights of the map generator |
 | Performance | slower than the original, most with many objects on the map; `tools/port/BENCH.md` |
 | Compatibility layer `port/compat` | sockets, UDP, OpenAL, Ogg Vorbis, FMOD 3, zlib, Unicode controls, Delphi 7 `Random` |
 | Original forms `port/forms` | 14 `.lfm`, all stream into LCL |

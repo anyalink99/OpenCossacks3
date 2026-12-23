@@ -35,7 +35,8 @@ begin
 end;
 
 type
-  TKind = (kGO, kSC, kGR, kGrid, kPRJ, kCRD);     { game object, scene object, group, grid, project, coordinates }
+  TKind = (kGO, kSC, kGR, kGrid, kPRJ, kCRD, kPLAIN); { game object, scene object, group, grid, project, coordinates,
+                                                       kPLAIN: the same layout on both sides }
 
 { how much further a field of the original's offset Ofs is in the port; the distance changes where the alignment of
   a Double takes up the difference }
@@ -46,6 +47,7 @@ begin
     kGR: if Ofs < $28 then Result := 12 else Result := 8;
     kGrid: if Ofs < $28 then Result := 0 else Result := -4;
     kPRJ: if Ofs < $D8 then Result := 4 else Result := 0;
+    kPLAIN: Result := 0;
     kSC: Result := PtrInt(@TOSWBaseSceneObject(nil).FPosition) - $44;
   else
     Result := PtrInt(@TOSWCoordinates(nil).FCoords) - $1C;

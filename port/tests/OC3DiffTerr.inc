@@ -150,6 +150,9 @@ begin
   end;
 end;
 
+type
+  TFnOver = function(T: Pointer; X, Y, Z, Offset: Single): Single;
+
 procedure R_Ground(Side: Integer; var I: TInp; var O: TOut);
 var
   K, X, Y: Integer;
@@ -184,6 +187,8 @@ begin
     V := TFnHeight(NM($81118C, @TXTerrain.Sub_0081118C))(Ters[Side], Px, Pz);
     Put;
     V := TFnHeight(NM($817C30, @TXHeightField.Sub_00817C30))(TerHF[Side], Px, Pz);
+    Put;
+    V := TFnOver(NM($811F38, @TXTerrain.Sub_00811F38))(Ters[Side], Px, RndF(-9, 9), Pz, RndF(-1, 1));
     Put;
     LogI(Ord(TFnMark(NM($81348C, @TXHeightField.Sub_0081348C))(TerHF[Side], Rnd mod (cTerW * 2), Rnd mod (cTerH * 2))));
   end;

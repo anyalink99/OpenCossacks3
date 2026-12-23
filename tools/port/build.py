@@ -245,9 +245,10 @@ def main():
         game = ROOT / '.local/port/game'
         if 'OC3_GAME_DIR' not in env and (game / 'data').is_dir():
             env['OC3_GAME_DIR'] = str(game)        # the tests that read the game's own files
-        loops = subprocess.Popen([sys.executable, str(ROOT / 'tools/port/forcounters.py')], cwd=ROOT)
+        checks = [subprocess.Popen([sys.executable, str(ROOT / 'tools/port' / t)], cwd=ROOT)
+                  for t in ('forcounters.py', 'halfsums.py')]       # loop counters after their loop, rounded half sums
         r = subprocess.run([str(exe / 'OC3Tests.exe'), '--all', '--format=plain'], cwd=ROOT, env=env)
-        sys.exit(loops.wait() or r.returncode)      # loop counters used after their loop: also a failure
+        sys.exit(max([c.wait() for c in checks]) or r.returncode)      # a finding of the checks: also a failure
     if a.diff and p.returncode == 0:
         # both control words at the same time: under $1372 NaN, infinity and x / 0 raise an exception; $127F (every
         # exception masked) is what the running game has, and shows what comes after them
@@ -257,11 +258,16 @@ def main():
                 args = ['-cw', cw, '-n', str(a.inputs), '-seed', a.seed, '-part', f'{k}/{a.parts}']
                 runs.append((cw, k, subprocess.Popen([str(exe / 'OC3Diff.exe'), *args], cwd=ROOT, text=True,
                                                      encoding='utf-8', errors='replace', stdout=subprocess.PIPE)))
+        for k in range(1, a.parts + 1):                         # every function of the script API, a few inputs each
+            args = ['-cw', '127F', '-fnstest', '10', '-seed', a.seed, '-part', f'{k}/{a.parts}']
+            runs.append(('fns', k, subprocess.Popen([str(exe / 'OC3Diff.exe'), *args], cwd=ROOT, text=True,
+                                                    encoding='utf-8', errors='replace', stdout=subprocess.PIPE)))
         with ThreadPoolExecutor(len(runs)) as pool:             # the pipes are read at the same time
             texts = list(pool.map(lambda x: x[2].communicate()[0], runs))
-        for cw in ('1372', '127F'):
+        for cw in ('1372', '127F', 'fns'):
             log = OUT / f'diff-{cw}.txt'
-            print(f'==== control word ${cw} (the whole output: .local/port/{log.name})')
+            what = 'script functions' if cw == 'fns' else 'control word $' + cw
+            print(f'==== {what} (the whole output: .local/port/{log.name})')
             log.write_text('\n'.join(t for (c, _, _), t in zip(runs, texts) if c == cw), encoding='utf-8')
             for (c, k, r), text in zip(runs, texts):
                 if c != cw:

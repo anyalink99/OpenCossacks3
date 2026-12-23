@@ -374,6 +374,8 @@ end;
 { 0x60DF1C StrPosEx }
 function Sub_0060DF1C(const substr: AnsiString; const source: AnsiString; posfrom: Integer): Integer; stdcall;
 begin
+  if posfrom < 1 then
+    posfrom := 1;        { PosEx of Delphi 7 has no test: a search from 0 finds the text at the start }
   Result := PosEx(LowerCase(substr), LowerCase(source), posfrom);
 end;
 
@@ -604,13 +606,13 @@ end;
 { 0x60E324 }
 function ScriptSin(const val: Single): Single; stdcall;
 begin
-  Result := System.Sin(Ext(val));
+  Result := D7Sin(val);        { past 2^63 the original gives 0 }
 end;
 
 { 0x60E33C }
 function ScriptCos(const val: Single): Single; stdcall;
 begin
-  Result := System.Cos(Ext(val));
+  Result := D7Cos(val);
 end;
 
 { 0x60E354 }
@@ -818,7 +820,7 @@ function ScriptPointInSector(cx, cy: Single; sx1, sy1: Single; sx2, sy2: Single;
 begin
   px := px - cx;
   py := py - cy;
-  Result := ((Ext(sy1) - cy) * px + (Ext(cx) - sx1) * py < 0) and
+  Result := NotTrue((Ext(sy1) - cy) * px + (Ext(cx) - sx1) * py >= 0) and        { $0060E884, jae }
     ((Ext(sy2) - cy) * px + (Ext(cx) - sx2) * py > 0);
 end;
 

@@ -301,7 +301,7 @@ const
 
 function RoundS(V: Single): Integer;
 begin
-  Result := Round(V);
+  Result := OSWGeometry.Sub_004A6A5C(V);
 end;
 
 function TruncS(V: Single): Integer;

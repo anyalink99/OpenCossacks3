@@ -81,9 +81,15 @@ packages is also in the replay.
 | `SkipDeadTarget` | host | An attack order whose target is dead or gone is not sent. An original client keeps the handle of such a target and reads a destroyed object later. |
 | `SkipDeadOfficer` | host | A client asks for a new squad and its officer is dead or gone on the host when the order arrives: the squad is not made. The original makes it with the dead officer in it, on every copy, and reads a destroyed object when the body is removed. No extra bytes. |
 | `KeepHostTarget` | client | A unit keeps the target the host gave it when a blow ends. In the original the unit then takes the target of its own order, so its next blows hit an old target (a castle far away) or nobody (`DETERMINISM.md`, 5.12). The state `OnAclAnimationReachedAttackEnd` is not meant for clients, but the original runs it there while a package of the host is carried out; the port does not. |
+| `KeepBlowSpeed` | client | A unit that strikes keeps the speed of its blows (0.8). In the original a client sets it back to 1 when the unit ends a turn or a walk, and the unit strikes every 0.4 instead of 0.5 game seconds until its next tag (DETERMINISM.md 5.14). |
+| `HoldBlow` | client | When the animation of a blow starts again by itself, the blow falls 0.2 game seconds later, and only if the unit still attacks. In the original it falls at once, and the end of the attack that the host has already decided arrives after it: one blow too many at the end of an attack. |
+| `RepeatTarget` | host | The target goes out with every attack tag (3 bytes) and once more a second later with the tag (11 bytes). The original sends it only when it changes, and an original client has forgotten it by then. Meant for original clients; helps shooters, not close combat (DETERMINISM.md 5.14). |
 
 Always on, in every copy:
 
+- **SaveReplayFromScript.** A script that saves a replay from the progress state stops the thread that is running it. The
+  original waits for that thread for ever and hangs (0x76B830, 0x78FA64); the port lets it end by itself. The buttons
+  and keys of the game save from the main thread and do not meet this. Test: `TestProgressThreads`.
 - **BoundPackageCounts.** Two numbers of a received package are not trusted. The payload size in the header: the original
   reserves twice the size at once (0x5B4334), fails for $3FFFFFF9 and more, and the next receive writes behind the
   buffer. The port reserves up to 16 MB as before; the buffer of a bigger package grows with the bytes that came. The

@@ -487,8 +487,8 @@ the building (unit.script:11453), but for buildings `uniqrnd` was one number on 
 (**measured**, 3 of 3). For units it is equal. Men killed by the debris are killed by the host: in two tries the same men
 died on all three copies (**measured**).
 
-**The map and the first units are equal.** Two matches with different maps, each on three copies (original host, port and
-original as clients): all trees, stones and mines (3018 and 1922) had the same ids and places, 36,481 heights and the
+**The map and the first units are equal.** Three matches with different maps, each on three copies (original host, port and
+original as clients): all trees, stones and mines (3018, 1922 and 3336) had the same ids and places, 36,481 heights and the
 passability of 36,481 cells were the same, and so were the places of the 72 first units and buildings (**measured**). Only the size of plants differs, also between two
 originals. (An earlier version said that the first units start at slightly different places. The lines it named are in
 a routine that nothing calls.)
