@@ -8,6 +8,9 @@ through the game's own scripts (WriteNew on the host, WriteMove, WriteSquadNew .
   desync.py watch SECONDS [--every S] [--out FILE]   compares all copies again and again
   desync.py show                                     one comparison
   desync.py selftest                                 the comparison on made-up objects, no game
+  desync.py match --exe port,original,original,port --teams 2x2 --units 2000 --seconds 180 --seed 7 --line lan --out NAME
+                                                     a whole match of originals and ports (stand/match.py): armies,
+                                                     bases, orders, measurements, a summary in desync-results/NAME.json
 The game goes on until net.py stop. What the tests found: port/DESYNC.md, section 11."""
 import ctypes
 import math
@@ -222,6 +225,8 @@ class Logs:
         d = d[:d.rfind(b'\n') + 1]
         self.pos += len(d)
         for t in d.decode('latin-1').splitlines():
+            if 'FileStreamExists' in t:                       # a file asked for that is not there: the answer files
+                continue
             for kind, pat in self.KINDS:
                 if re.search(pat, t):
                     self.count[kind] = self.count.get(kind, 0) + 1
@@ -327,6 +332,10 @@ def main():
     opts = {k: v for k, v in zip(a, a[1:] + [''])}
     if a[0] == 'selftest':
         selftest()
+    elif a[0] == 'match':
+        sys.path.insert(0, str(Path(__file__).parent / 'stand'))
+        import match
+        raise SystemExit(match.main(a[1:]))
     elif a[0] == 'game':
         start(int(a[1]), int(opts.get('--ai', 0)), '--peace' in a, float(opts.get('--speed', 0)) or None)
     elif a[0] in ('show', 'watch'):

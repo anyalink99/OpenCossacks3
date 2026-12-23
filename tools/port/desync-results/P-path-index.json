@@ -1,0 +1,97 @@
+{
+ "what": "every squad gets a path of three points and then once a move order by the engine calls of a click (stand/pathtest.py); current point 0 makes 0x7CC1B8 read point -1",
+ "tries": [
+  {
+   "exe": "original",
+   "current point": 1,
+   "orders": 9,
+   "lost": 0
+  },
+  {
+   "exe": "original",
+   "current point": 0,
+   "orders": 9,
+   "lost": 0
+  },
+  {
+   "exe": "original",
+   "current point": 1,
+   "orders": 9,
+   "lost": 0
+  },
+  {
+   "exe": "original",
+   "current point": 0,
+   "orders": 9,
+   "lost": 0
+  },
+  {
+   "exe": "OpenCossacks3-main3.exe, without the fix",
+   "current point": 1,
+   "orders": 9,
+   "lost": 0
+  },
+  {
+   "exe": "OpenCossacks3-main3.exe, without the fix",
+   "current point": 0,
+   "orders": 9,
+   "lost": 4
+  },
+  {
+   "exe": "OpenCossacks3-main3.exe, without the fix",
+   "current point": 1,
+   "orders": 9,
+   "lost": 0
+  },
+  {
+   "exe": "OpenCossacks3-main3.exe, without the fix",
+   "current point": 0,
+   "orders": 9,
+   "lost": 4
+  },
+  {
+   "exe": "OpenCossacks3-main4.exe, with the fix",
+   "current point": 1,
+   "orders": 9,
+   "lost": 0
+  },
+  {
+   "exe": "OpenCossacks3-main4.exe, with the fix",
+   "current point": 0,
+   "orders": 9,
+   "lost": 0
+  },
+  {
+   "exe": "OpenCossacks3-main4.exe, with the fix",
+   "current point": 1,
+   "orders": 9,
+   "lost": 0
+  },
+  {
+   "exe": "OpenCossacks3-main4.exe, with the fix",
+   "current point": 0,
+   "orders": 9,
+   "lost": 0
+  }
+ ],
+ "the 4 bytes before the list, of all units with two points or more": {
+  "original: readable": 10235,
+  "original: fault": 0,
+  "port: readable": 8246,
+  "port: fault": 1832
+ },
+ "older matches": {
+  "orders with the formation call": 4927,
+  "hit an exception at least once": {
+   "original client": "2 of 2205",
+   "port client": "1 of 610",
+   "hosts": "0 of 2112"
+  }
+ },
+ "the same in a battle of 4000 units (Q-original-host-s7, two looks)": {
+  "original: readable": 23574,
+  "original: fault": 0,
+  "port: readable": 8365,
+  "port: fault": 2794
+ }
+}
