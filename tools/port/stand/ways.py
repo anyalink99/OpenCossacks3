@@ -5,6 +5,8 @@
   ways.py stops NAME               stops of the host that name another place than the unit's own
   ways.py steps NAME               how often a walking unit is moved on each copy
   ways.py plans NAME               first ways to the same goal: how often others, by start and by the men planned together
+  ways.py chain NAME               what a small difference at the start of a way becomes: with the same way, with another way and
+                                   with a wrong heading; how much of it lies along the way (time) and how much across
   ways.py story NAME CLIENT UID [from to]     one unit on both copies, seconds from the start of the file
 
 NAME is that of the match (.local/port/net/desync/m-NAME). Distances are units of length of the game. What the words of
@@ -342,6 +344,75 @@ def plans(host, client):
     return dict(r)
 
 
+STARTS = (0, .05, .2, .5, 1, 2, 4)
+
+
+def legs(host, client, uid, A, B, T):
+    """the ways of a unit to goals both copies have, when both had their way: {start: how far apart, other: another way,
+    bend, turned: difference of the headings, later: distance after 3 s, most: the largest until the next goal}"""
+    D, at, H, C = [apart(A[t], B[t]) for t in T], {t: n for n, t in enumerate(T)}, first_plans(host, uid), first_plans(client, uid)
+    for i, x in enumerate(H):
+        m = [y for y in C if y[0] == x[0] and abs(y[1] - x[1]) <= 30]
+        y = min(m, key=lambda y: abs(y[1] - x[1])) if m else x
+        n = at.get(max(x[2], y[2]))
+        if not m or n is None or x[2] not in A or y[2] not in B:
+            continue
+        e = n
+        while e + 1 < len(T) and (i + 1 == len(H) or T[e + 1] <= H[i + 1][1]):
+            e += 1
+        d = math.hypot(x[3][0] - y[3][0], x[3][1] - y[3][1])
+        yield {'start': d, 'other': other(x[3], y[3]) > 1.5 + d, 'bend': len(x[3]) > 4 or len(y[3]) > 4, 'most': max(D[n:e + 1]),
+               'turned': abs((A[x[2]][DIR] - B[y[2]][DIR] + 180) % 360 - 180), 'later': D[min(e, n + 30)], 'long': T[e] - T[n]}
+
+
+def chain(host, client):
+    """{'ways': {(start, another way): [ways, beyond 4 before the next goal]}, 'heading': {(start, right (< 10 degrees apart), between or
+    wrong (30 or more)): [ways, sum of the distance after 3 s]}, 'along': [squares along the way, squares across it]}"""
+    r = {'ways': collections.defaultdict(lambda: [0, 0]), 'heading': collections.defaultdict(lambda: [0, 0.]), 'along': [0., 0.]}
+    for uid, A, B, T in pairs(host, client):
+        for l in legs(host, client, uid, A, B, T):
+            k = STARTS[bisect.bisect_right(STARTS, l['start']) - 1]
+            if l['bend'] and l['long'] > 10:
+                c = r['ways'][k, l['other']]
+                c[0] += 1
+                c[1] += l['most'] > 4
+            if l['long'] > 15:
+                c = r['heading'][k, 'right' if l['turned'] < 10 else 'wrong' if l['turned'] >= 30 else 'between']
+                c[0] += 1
+                c[1] += l['later']
+        u, v, known = host.units[uid], client.units[uid], {}
+        wa, wb = ways_to_goal(host, uid, A), ways_to_goal(client, uid, B)
+        for n in range(3, len(T) - 3, 5):
+            t, p, q = T[n], T[n - 3], T[n + 3]
+            a, b, x, z = A[t], B[t], A[q][X] - A[p][X], A[q][Z] - A[p][Z]
+            s, d = math.hypot(x, z), apart(A[t], B[t])
+            if s > .5 and apart(B[q], B[p]) > .5 and d < 4 and \
+                    cause(a, b, u.states[a[ST]], v.states[b[ST]], (1, 1), wa[t], wb[t], u, v, known) == SAME:
+                f = ((b[X] - a[X]) * x + (b[Z] - a[Z]) * z) / s
+                r['along'][0] += f * f
+                r['along'][1] += d * d - f * f
+    return {k: dict(x) if k != 'along' else x for k, x in r.items()}
+
+
+def print_chain(got):
+    ways, turned, along = collections.defaultdict(lambda: [0, 0]), collections.defaultdict(lambda: [0, 0]), [0, 0]
+    for r in got:
+        for a, b in ((ways, r['ways']), (turned, r['heading'])):
+            for k, c in b.items():
+                a[k] = [x + y for x, y in zip(a[k], c)]
+        along = [x + y for x, y in zip(along, r['along'])]
+    print('ways with a bend, by the distance of the starts: another way | beyond 4 with another way | with the same way')
+    part = lambda c: 100 * c[1] / max(1, c[0])             # noqa: E731
+    for a, b in zip(STARTS, STARTS[1:] + (99,)):
+        o, s = ways[a, True], ways[a, False]
+        print('  %4g to %-4g %6d ways  %5.1f %% | %5.1f %% | %5.1f %%' % (a, b, o[0] + s[0], 100 * o[0] / max(1, o[0] + s[0]), part(o), part(s)))
+    more = sum(turned[a, 'wrong'][1] - turned[a, 'wrong'][0] * part(turned[a, 'right']) / 100 for a in STARTS)
+    n = sum(c[0] for c in turned.values())
+    print('heading wrong by 30 degrees or more: %.1f %% of the ways, adds %.1f %% to the distance after 3 s' % (
+        100 * sum(turned[a, 'wrong'][0] for a in STARTS) / max(1, n), 100 * more / max(1e-9, sum(c[1] for c in turned.values()))))
+    print('same way: %.0f %% of the squared distance lies along the way' % (100 * along[0] / max(1e-9, sum(along))))
+
+
 def story(host, client, uid, a=0., b=1e9):
     names = ((WALK, 'walk'), (TURNS, 'turn'), (IDLE, 'idle'), (ATTACK, 'attack'), (TOWALK, 'to walk'), (CHECK, 'check place'))
     A, B, last = host.rows(uid), client.rows(uid), [None, None]
@@ -379,11 +450,11 @@ def work(a):
     host = Copy(raw / 'way0.bin', until)
     if what == 'causes':
         return crossings(host, client, args)
-    return {'stops': stops, 'plans': plans}[what](host, client)
+    return {'stops': stops, 'plans': plans, 'chain': chain}[what](host, client)
 
 
 def main(a):
-    if len(a) < 2 or a[0] not in ('causes', 'stops', 'steps', 'plans', 'story'):
+    if len(a) < 2 or a[0] not in ('causes', 'stops', 'steps', 'plans', 'chain', 'story'):
         raise SystemExit(__doc__)
     what, name = a[:2]
     if what == 'story':
@@ -415,6 +486,8 @@ def main(a):
                 if q:
                     print('         of these ways begin', ', '.join('%s: %.0f %%' % (n, 100 * sum(e['over'] for e in q if a <= e['starts'] < b) / v) for n, a, b in (
                         ('< 0.05 apart', 0, .05), ('0.05 to 0.2', .05, .2), ('0.2 to 1', .2, 1), ('1 to 2', 1, 2), ('more', 2, 1e9))))
+    elif what == 'chain':
+        print_chain(got)
     else:
         for i, r in zip(copies, got):
             if what == 'plans':

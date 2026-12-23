@@ -403,7 +403,7 @@ uses
   D7Compare, Math, dsBase, XWorld, XMap, OSWGeometry, XMath, ValueReader, OSWApplicationFileIO, OSWScene, XProject,
   XRace, XObjectCollection,
   XProperty, XDMScript, XScenario, XDateTimeManager, XRecordManager, XManager, XSpacePartition, XCollisionMask,
-  XPath, XPicked;
+  XPath, XPicked, OC3SyncGuard;
 
 type
   { first-row centre of a group as a function result (XGroup.Sub_007B40C4 returns it through an out parameter) }
@@ -1874,6 +1874,10 @@ begin
   begin
     if (FWorkCount = 0) or (FWorkCount > FActors.Count) then
       FWorkCount := FActors.Count;
+    if SyncGuardOn[sgEvenSteps] and (FInterval >= 100) then  { PORT: units and peasants }
+      Start := Sub_004A6D18(0, FWorkCount - SyncSectionMax(FParent.FSectionMax, FActors.Count,
+        TXDateTimeManager(Sub_0078D84C).GetCurrentIntervalFactor * ProgressTime.deltaTime))
+    else
     Start := Sub_004A6D18(0, FWorkCount - FParent.FSectionMax);
     if Sub_0078D858 then
     begin

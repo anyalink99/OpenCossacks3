@@ -845,14 +845,25 @@ than 1.5 units (and the distance of the starts):
 | 0.05 to 0.2 | 5.1 and 5.4 % | 6.2 and 6.5 % | 3.1 % |
 | 0.2 to 1 | 12.1 and 11.3 % | 13.1 and 12.0 % | 10.4 % |
 
-Nine tenths of the units that got beyond 4 this way had started 0.2 or more apart. So something else makes a small
-difference first (3, 4 and 5 do), and the next plan enlarges it (**concluded**, not followed unit by unit). That equal
-starts give other ways at all comes at least partly from the memory of the planner (**read**): whoever goes round an
-obstacle first numbers the cells round it (0x7DF9D0), the numbers stay until something is built or destroyed there, and
-they decide on which side the next man passes. Results are also handed from man to man in a round (`HeadLimit`,
-`TailLimit` in 0x7E0D8C). Trial builds of the port: without the handing on 0.7 and 4.7 % of the equal starts gave other
-ways, without both 1.4 and 1.5 %. Alone this did not lower the share of units beyond 4 (3.8 % without both), because few
-of them start equal. These builds are trials and not in the tree.
+Nine tenths of the units that got beyond 4 this way had started 0.2 or more apart. **Followed way by way** (`ways.py
+chain`, both seeds): units that start equally far apart fare very differently, depending on whether the copies plan the
+same way.
+
+| Start apart | another way | beyond 4 before the next goal, with another way | with the same way |
+| --- | --- | --- | --- |
+| 0.2 to 0.5 | 9 % | 12 and 8 % | 1.5 and 1.1 % |
+| 0.5 to 1 | 13 % | 13 and 9 % | 2.2 and 1.2 % |
+| 1 to 2 | 16 % | 19 and 15 % | 2.4 and 1.4 % |
+
+So the small difference comes first (3, 4 and 5 make it) and the plan enlarges it five to eight times as often as a
+common way does. On a common way three quarters of the squared distance lie along the way: the small difference is one
+of time.
+
+That equal starts give other ways at all comes at least partly from the memory of the planner (**read**): whoever goes
+round an obstacle first numbers the cells round it (0x7DF9D0), the numbers stay until something is built or destroyed
+there, and they decide on which side the next man passes. Results are also handed from man to man in a round
+(`HeadLimit`, `TailLimit` in 0x7E0D8C). With both switched off (`PlanAlone`), 1.4 and 1.5 % of the equal starts gave
+other ways, without the handing on alone 0.7 and 4.7 %.
 
 **3. The moment of the plan.** Every copy plans in its own beat (5.17): the way comes 0.3 s after the goal in the
 median, 0.5 s in 90 %, and on two copies 0.1 s apart in the median, 0.3 s in 90 %, 0.5 s in 99 %. Until then a unit
@@ -877,15 +888,21 @@ stops where it is, and nothing corrects a unit that stands. Of the pairs that bo
 | originals as shipped, seed 8 | 23.9 % | 2.77 % | 0.48 % | |
 | without the foreign place, seed 8 | 23.1 % | 1.54 % | 0.13 % | 42 % to 0 |
 | with equal steps (`--without coarsesteps`) | 18.4 % | 3.32 % | 0.85 % | 6 % to 1 % |
+| the same, seed 8 | 16.6 % | 2.76 % | 0.62 % | 5 % to 1 % |
 | planner in every frame (`--thread 0`) | 23.5 % | 3.45 % | 0.86 % | 13 % to 0.5 % |
+| the same, seed 8 | 19.9 % | 1.88 % | 0.37 % | 18 % to 0.4 % |
+| without the foreign place, equal steps | 16.4 % | 1.30 % | 0.12 % | |
+| the same, seed 8 | 13.3 % | 0.95 % | 0.11 % | |
+| without the foreign place, planner in every frame | 23.4 % | 1.66 % | 0.11 % | |
+| the same, seed 8 | 19.2 % | 0.91 % | 0.07 % | |
 | ports as shipped | 24.5 % | 3.26 % | 0.58 % | |
 | **ports with all of it off, and the planner without memory** | **9.8 %** | **0.92 %** | **0.08 %** | |
 
-Each cause goes away when it is switched off. For the foreign place the sum fell in both pairs of matches. For equal
-steps and for the planner in every frame the sum beyond 4 did not fall: in these two matches the foreign place took
-units beyond 4 more often (814 and 835 times, 485 to 650 in the matches with it that ran otherwise as shipped or with
-another planner). Whether that is chance or an effect cannot be said from one match each. In the match with
-the planner in every frame the host showed an error box when the battle was over (`WriteMove:psquad=nil` in its log).
+Each cause goes away when it is switched off. Equal steps alone do not lower the share beyond 4, in both pairs of
+matches: the foreign place then takes more units there (814 and 631 times, 608 and 485 as shipped). Why is not known.
+Once the foreign place is corrected, equal steps take away another 43 and 38 %, the planner in every frame 28 and 41 %.
+So the foreign place comes first. In the match with the planner in every frame and seed 7 the host showed an error box
+when the battle was over (`WriteMove:psquad=nil` in its log).
 
 With everything off seven tenths of the time beyond 4 are gone, in unit seconds of both clients:
 
@@ -900,8 +917,92 @@ With everything off seven tenths of the time beyond 4 are gone, in unit seconds 
 So the amplifier stays: the starts are still 0.2 to 1 apart, which the stop rule (5) allows, and a plan makes more of
 it.
 
-**Not a cause:** lost or wrong orders (1 % of the time), the game clock, damage, the map, contacts (5.17). Rocks and
-trees are not the main source of large distances, as 5.17 suggested, but 8 to 12 %.
+**Other conditions** (three originals, seed 7; time beyond 4 units):
+
+| | beyond 1 | beyond 4 | what stands out |
+| --- | --- | --- | --- |
+| good line, equal computers | 25.7 % | 3.4 % | |
+| line with 60 ms delay for all | 26.8 % | 4.0 % | nothing |
+| the same, the host stood still once for 3.5 s | 33.8 % | 6.8 % | the clients are up to 4 s of game time ahead |
+| bad line for one client (120 ms, breaks of 3 s) | 38.0 % | 8.3 % | that client is behind; its neighbour has 3.9 % |
+| one client at 7 frames a second | 54.6 % | 11.9 % | plans and steps come later; its neighbour has 4.7 % |
+| two against two, 1000 units each | 23.9 % | 2.2 % | detours on one copy 39 %, foreign place 8 % |
+| seven minutes of battle | 22 % | 1.6 to 6.3 % in each minute | no growth with time |
+
+**Not a cause:** lost or wrong orders (1 % of the time), the game clock, damage, the map, contacts (5.17). **A wrong
+heading after a fight**: 20 % of the ways begin with headings 30 degrees or more apart, but compared with ways that
+start equally far apart they add -1 to +1 % to the distance after 3 s. **Gates and palisades**: 11 and 9 % of the time
+is spent within 6 units of them and 12 and 11 % of the time beyond 4; in the gate itself 1 and 0.6 % of the time, 1.6
+and 0.8 % of that beyond 4. Single units that get stuck there are not excluded by this. Rocks and trees are not the main
+source of large distances, as 5.17 suggested, but 8 to 12 %, in the battle of four players 39 %.
+
+**Not measured:** ships, workers, wars with computer players.
+
+### 5.19 The corrections in practice
+
+The causes of 5.18 taken away in four ways, one against one with 2000 units on each side, two different battles (seeds 7
+and 8), three copies, one match each. Share of the time that a unit of a client is farther from the host's place than:
+
+| | 1 | 4 | 16 |
+| --- | --- | --- | --- |
+| originals as shipped | 25.7 and 23.9 % | 3.41 and 2.77 % | 0.49 and 0.48 % |
+| port host without corrections, original clients | 28.7 and 23.3 % | 4.08 and 2.77 % | 0.93 and 0.50 % |
+| **port host** (`OwnPlaceAtStop`, `WalkToHostPlace`), original clients | 23.9 and 19.7 % | 2.01 and 1.38 % | 0.19 and 0.18 % |
+| **mod**, three originals | 7.6 and 6.0 % | 0.77 and 0.45 % | 0.09 and 0.06 % |
+| port host and mod, original clients | 7.4 and 5.8 % | 0.60 and 0.57 % | 0.04 and 0.11 % |
+| **ports**, also `PlanAlone`, `PlanAtOnce`, `EvenSteps` | 9.0 and 7.1 % | 0.84 and 0.69 % | 0.11 and 0.13 % |
+| the same ports and the mod | 7.3 and 6.1 % | 0.85 and 0.69 % | 0.08 and 0.16 % |
+| **ports**, also `ShortDetour` and `SendWays` | 8.2 and 6.7 % | 0.21 and 0.12 % | 0.01 and 0.01 % |
+| all of it, ports and the mod (seed 7) | 6.1 % | 0.20 % | 0.01 % |
+
+Single matches of the same kind differ by a third, so small differences between the rows mean nothing. The mod is
+`syncmod.py` (`match.py --mod all`), five changes in four scripts of the game. Results: `desync-results/ways-*.json`.
+
+**Under worse conditions** (seed 7, beyond 4, client 1 and client 2):
+
+| | as shipped | port host, original clients | mod, originals | ports |
+| --- | --- | --- | --- | --- |
+| client 2 at 6 to 7 frames a second | 4.66 and 11.90 % | 1.94 and 14.16 % | 0.71 and 1.01 % | 0.25 and 0.42 % |
+| bad line for client 2 (120 ms, breaks of 3 s) | 3.86 and 8.31 % | 2.03 and 6.06 % | 0.64 and 3.72 % | 0.19 and 6.71 % |
+| two against two, 1000 units each (three clients) | 2.2 % (mean) | 2.02 and 1.74 and 1.78 % | 0.66 and 0.64 and 0.66 % | 0.15 and 0.13 and 0.16 % |
+
+The port host alone hardly helps a client with a slow computer or a bad line: what goes wrong there, goes wrong on the
+client. The other clients gain in every row. On the bad line the mod did better than the ports, one match each; why is
+not known.
+
+**Which switch takes away what.** `OwnPlaceAtStop`: the foreign place, 36 and 42 % of the time beyond 4 before, at most
+1 % after. About a fifth of these stops have no target any more, because the enemy died in the same moment; a first
+version left them out and 7 to 10 % stayed. `EvenSteps`, `PlanAtOnce`, `PlanAlone`: together from 2.0 and 1.4 to 0.84
+and 0.69 %. `ShortDetour` and `SendWays`: what 5.18 calls the amplifier.
+
+**A detour on the long side: a mistake in the engine** (**read**, and **proven** with the port's code in
+`TestDetourTakesTheShortSide`). A unit that meets an obstacle on its way goes round it along a ring of numbered cells
+(0x7DFE14). Both directions are tried and the shorter one is taken. From the number 0 backwards the ring goes on at its
+last number, but the search takes any neighbour whose number is not below that of the start (0x7DF71A), often number 1.
+That leads straight back, the side counts as closed, and the unit walks round the long side. In a model with random
+obstacles this is 12 % of the detours, at worst nine times the way. On another copy the unit passes half a unit beside
+the obstacle, or meets it one cell further. The farthest units of the ports came from this, up to 48 apart. A mod cannot
+reach it.
+
+**The way of the host.** `SendWays` sends the points of every way with a bend in an action of its own (number 13), right
+after the host has planned, and again when the host's unit makes a detour. The client's unit walks by them. An original
+does not know the action, so all copies must be ports. About 35,000 ways in a match of 100 s, 0.97 MB: 9 kB/s more for
+each client, and 0.7 to 1 MB more in the replay. Without it four fifths of the ways that differ begin while the unit
+walks, so a common starting place at the last stop would not help. What stays are mostly detours that only the client
+makes, and ways that are straight on the host and bent on the client; those are not sent.
+
+**Nobody jumps** (**measured**, raw places every 0.1 s). The longest step is 4 units everywhere, as in the original.
+Steps of more than 1.5 units on a client: 12,659 in a match as shipped, 11,613 with the port host, about 20 with the mod
+or with ports.
+
+**The price.** The port host and the mod send nothing more (68 to 73 kB/s for each client, 7.8 to 8.4 MB of replay in
+100 s). With the mod an original client needs 30 ms for a frame instead of 18 to 26: it computes as much as the host now
+(`coarsesteps`). On ports no difference was seen.
+
+**Tried and dropped: the corners by usual orders.** A port host can lead original clients round its corners with move
+orders. With all corners the units were 3.7 behind, because every new goal costs a new plan and the corners slide while
+a unit walks: beyond 1 29 % instead of 26 %, beyond 4 3.7 %, 23 % more traffic. With the farthest corner only it was 33
+and 3.2 %. So for original clients the choice of another way stays, with a port host and with the mod.
 
 ## 6. What is still open
 
@@ -929,7 +1030,11 @@ calculated from 9 bytes for a unit or building unless marked.
 | 4 | the state at a host change | ranks 1 and 2 keep all clients close to the host, so the new host starts with nearly right values | A | none | low |
 | 4a | clients strike the wrong target (5.12) | **port client**: `KeepHostTarget`, the state at the end of a blow is not run. **Built and measured** (5.13) | A, on the client's side: works with any host | none | low: the state is not meant for clients |
 | 4b | the same, for original clients | port host: `RepeatTarget`, the target with every attack tag and once more a second later. **Built and measured** (5.14) | A | at most 0.13 kB/s with 80 men in a fight (measured) | low; very good for shooters, no gain in close combat, there rank 1 |
-| 4d | a stopped unit is sent with the enemy's place (5.18) | the attack script leaves the goal of a stopped unit alone, or a port host sends the unit's own place. **Tried in the script** (`--without foreignplace`): units beyond 4 from 3.4 to 2.3 % and from 2.8 to 1.5 % | A | none | low; the host's unit keeps its own place as goal while it stands |
+| 4d | a stopped unit is sent with the enemy's place (5.18) | port host: `OwnPlaceAtStop` sends the unit's own place. Mod: the attack script leaves the goal of a stopped unit alone (`foreignplace`). **Built and measured** (5.19) | A | none | low; the host's unit keeps its own place as goal while it stands |
+| 4e | a unit waits for its way or goes on along the old one (5.18) | every copy: a round of the players in every frame, port `PlanAtOnce`, mod `planatonce`. **Built and measured** (5.19). A port host cannot do it for original clients | A, on the client's side | processor time of the main thread | medium: the scripts of the players and the computer players run far more often (rank 6) |
+| 4f | coarse steps out of view on clients (5.18) | every copy: port `EvenSteps`, mod `coarsesteps`. **Built and measured** (5.19). A port host cannot do it | A, on the client's side | an original client computes as much as the host: frames 5 to 10 ms longer; not seen on a port | low |
+| 4g | another way or a detour for the same goal (5.18) | port `PlanAlone`, mod `planalone`: the search keeps nothing from the units before. What stays comes from the different starts. **Only between ports**: `ShortDetour`, a detour on the shorter side, and `SendWays`, the host sends the points of the way. **Built and measured** (5.19) | A, on the client's side; `SendWays` C | none; `SendWays` 9 kB/s (measured) | low; `SendWays`: original clients cannot read it |
+| 4h | a client stops up to 1 to 2 units from the host's place and stays there (5.18) | mod `closerstop`: at most 0.5. Port host: `WalkToHostPlace` sends it on foot | A | `WalkToHostPlace` 0.2 kB/s (measured) | low |
 | 5 | beat of the global scripts hangs on the frame time | fixed beat of 3 to 8 rounds per second (4.2) | A for the host | none expected | medium: not tested in play; helps only hosts below about 30 frames |
 | 6 | the same, one round per frame | turn the worker off | A for the host | 0 to 3 ms per frame in a large battle | medium: computer players learn about the enemy 18 times as often |
 | 7 | a slow client is 2 units behind | step in fixed time on that client | B | processor time on a computer that has none left | high |

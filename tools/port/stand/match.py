@@ -22,6 +22,7 @@
   --ways 1   tracer.lpr writes down the way of every unit every 0.1 s (way<i>.bin, 90 MB a minute for each copy): ways.py
   --without  causes of other places to switch off in the scripts of all copies, joined by +: foreignplace (the attack script
              writes the enemy's place over that of a stopped unit), coarsesteps (units out of view step as at war everywhere)
+  --mod      a trial mod for all copies: all, or names of syncmod.py joined by + (--without is the same, for one cause)
   --thread 0 the planner of ways without its worker thread: a round in every frame, so nobody waits for a way
 The match waits for the lock of the stand and gives it back. Summary: tools/port/desync-results/NAME.json; the course of
 the match, one line for each second: .local/port/net/desync/m-NAME/series.json. Several side by side: matchdata.py table.
@@ -46,6 +47,7 @@ import layout   # noqa: E402
 import net      # noqa: E402
 import run      # noqa: E402
 import scripts as S  # noqa: E402
+import syncmod  # noqa: E402
 
 ROOT = HERE.parents[2]
 WORK = ROOT / '.local/port/stand'
@@ -53,11 +55,6 @@ LOCK = Path(__file__).with_name('lock.py')
 RAW = ROOT / '.local/port/net/desync'
 RESULTS = HERE.parent / 'desync-results'
 SAMPLER, TRACER = WORK / 'sampler.exe', WORK / 'tracer.exe'
-WITHOUT = {
-    'foreignplace': ('lib/unit.script', '   if (bSetSTP) then\n   _unit_SetSTP(goHnd, stpx, stpz);\n   _unit_SetSTO(goHnd, newSTO);\n',
-                     '   if (bSetSTP) and ((GetGameObjectStatesTagByHandle(goHnd) and (gc_statetag_move_walk or gc_statetag_execute_move))<>0) then\n'
-                     '   _unit_SetSTP(goHnd, stpx, stpz);\n   _unit_SetSTO(goHnd, newSTO);\n'),
-    'coarsesteps': ('progress/progress.inc/nothing.inc', 'var fWarFactor : Float = Clamp(weight[i]/20, 0, 1);', 'var fWarFactor : Float = 1;')}
 FPC = ROOT / '.local/fpc64/fpc/3.2.2/bin/x86_64-win64/fpc.exe'
 LINES = {'lan': None, 'slow': 'delay=60 jitter=40 rate=250', 'bad': 'delay=120 jitter=120 rate=120 stall=3:40',
          'cut': 'delay=40 jitter=20 cut=60'}
@@ -130,7 +127,7 @@ net.copy_folder = copy_folder
 
 def without(names):
     """the copies of this match get a data folder with changed scripts; the folder of the other matches stays as it is"""
-    work, old = WORK / ('net-' + '-'.join(names)), Copy.__init__
+    work, old = WORK / ('net-' + ('mod' if len(names) > 2 else '-'.join(names))), Copy.__init__
     net.BASE = work / 'base'
 
     def base():
@@ -146,12 +143,7 @@ def without(names):
             else:
                 shutil.copy2(f, data / f.name)
         net.link(net.BASE / 'dlcs', (net.GAME / 'dlcs').resolve())
-        for n in names:
-            file, a, b = WITHOUT[n]
-            t = (data / 'scripts' / file).read_bytes().replace(b'\r\n', b'\n').decode('latin-1')
-            if t.count(a) != 1:
-                raise SystemExit('%s: the place to change is there %d times in %s' % (n, t.count(a), file))
-            (data / 'scripts' / file).write_bytes(t.replace(a, b).encode('latin-1').replace(b'\n', b'\r\n'))
+        syncmod.write(net.GAME / 'data/scripts', data / 'scripts', names)
         net._ready['base'] = True
 
     def init(self, index, exe, relay=0):
@@ -770,7 +762,7 @@ def battle(copies, o, orders, meta, mark):
 def options(a):
     o = {'exe': 'original,original', 'teams': '1x1', 'units': 2000, 'seconds': 120, 'seed': 1, 'line': 'lan', 'out': 'test',
          'nations': '', 'pace': 1.0, 'calm': 30, 'boxwait': 3.0, 'behind': 0, 'port': 31777, 'verify': 0, 'hold': 0, 'sleep': '', 'keep': 0, 'av': 1, 'sync': 'none', 'syncall': 0, 'reserve': 0.2,
-         'ways': 0, 'without': '', 'thread': 1}
+         'ways': 0, 'without': '', 'mod': '', 'thread': 1}
     if len(a) % 2:
         raise SystemExit('options are pairs: --name value')
     for k, v in zip(a[::2], a[1::2]):
@@ -779,9 +771,7 @@ def options(a):
             raise SystemExit('unknown option --%s, there are: %s' % (k, ', '.join('--' + x for x in o)))
         o[k] = type(o[k])(v)
     o['exe'] = o['exe'].split(',')
-    o['without'] = [x for x in o['without'].split('+') if x]
-    if not set(o['without']) <= set(WITHOUT):
-        raise SystemExit('--without knows: ' + ', '.join(WITHOUT))
+    o['without'] = syncmod.names(o['without'] or o['mod'])
     o['nations'] = (o['nations'].split(',') if o['nations'] else []) + list(NATIONS)
     return o
 

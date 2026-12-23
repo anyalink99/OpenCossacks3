@@ -189,6 +189,7 @@ type
     function Sub_007D5A50(A: Integer; const V: TAffineVector): TXTrackPointPointInfo;  { insert a point }
     procedure Sub_007D5A8C(A: Integer);                             { delete a point }
     procedure Sub_007D5AC0;                                         { clear the points }
+    function PortTakeWay(const Way: array of Single; OnTheWay: Boolean): Boolean;   { PORT: SendWays }
     procedure Sub_007D5AF0(Value: Single);                          { select the move info }
     procedure Sub_007D5B88(Value: Single);                          { set the speed }
     procedure Sub_007D5C00;
@@ -2464,6 +2465,38 @@ begin
   for I := FC.Count - 1 downto 0 do
     Sub_007D08D0(TXTrackPointPointInfo(FC.Sub_0089DF30(I)));
   FC.Clear;
+end;
+
+{ PORT: SendWays (OC3SyncGuard). From here by the points Way (x, z of each) to the goal it has. Not when it walks along the
+  points of a group or into a building. OnTheWay: it walks already; otherwise the planner has just made its way. }
+function TXTrackPoint.PortTakeWay(const Way: array of Single; OnTheWay: Boolean): Boolean;
+var
+  I: Integer;
+  V, Goal: TAffineVector;
+begin
+  Result := False;
+  if (F8 = nil) or F1C or (F12C >= 0) or (FC.Count < 2) then Exit;
+  for I := 0 to FC.Count - 1 do
+    if TXTrackPointPointInfo(FC.List^[I]).F14 then Exit;
+  Goal := TXTrackPointPointInfo(FC.List^[FC.Count - 1]).FPosition;
+  Sub_007D5AC0;
+  V := F8.FPosition.Sub_00890D28;
+  V[1] := 0;
+  Sub_007D5A40(V);
+  for I := 0 to Length(Way) div 2 - 1 do
+  begin
+    V[0] := Way[I * 2];
+    V[2] := Way[I * 2 + 1];
+    Sub_007D5A40(V);
+  end;
+  Sub_007D5A40(Goal);
+  if OnTheWay then
+  begin
+    F44 := 1;
+    F16C := 1;                                             { as after a detour: nothing has been drawn tight yet }
+    Sub_007D223C;
+  end;
+  Result := True;
 end;
 
 { 0x7D5AF0 }

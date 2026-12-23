@@ -110,6 +110,15 @@ class Test(unittest.TestCase):
         self.assertEqual(r['start < 0.05 apart'], [1, 1])
         self.assertEqual(r['same start, the same men in the round'], [1, 1])
 
+    def test_chain(self):
+        """another way takes the unit away, the same way walked later leaves a difference along the way only"""
+        way = (0, 0, 8, 6, 16, 0)
+        r = W.chain(play(walk(way)), play(walk((0, 0, 8, -6, 16, 0))))
+        self.assertEqual(r['ways'], {(0, True): [1, 1]})
+        r = W.chain(play(walk(way)), play(walk(way, start=6)))
+        self.assertEqual(r['ways'], {(0, False): [1, 0]})
+        self.assertGreater(r['along'][0], 10 * r['along'][1])
+
     def test_from_way(self):
         self.assertAlmostEqual(W.from_way((0, 0, 10, 0), 5, 3), 3)
         self.assertAlmostEqual(W.from_way((0, 0, 10, 0), 13, 4), 5)

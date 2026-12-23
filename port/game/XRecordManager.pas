@@ -176,6 +176,8 @@ type
     procedure SyncWriteHealth(P: TXPackage);         { SendUnitHealth, SendBuildingHealth }
     function SyncWriteLanRes(P: TXPackage): Integer; { SendExactResources }
     function SyncWritePlaces(P: TXPackage): Integer; { WalkToHostPlace }
+    function SyncWriteWays(P: TXPackage): Integer;   { SendWays }
+    function SyncReadWays(P: TXPackage): Boolean;
     function SyncGameTime: Double;                   { game seconds, as GetGameTime of the scripts }
     procedure SyncReport;                            { the game ends: the sums go to the log and begin anew }
     procedure SyncLog;
@@ -868,6 +870,7 @@ var
   B, S: Byte;
   L: TPersistentObjectList;
   E: TXGameObject;
+  Goal: TAffineVector;                                     { PORT: what is written as the state target position }
 begin
   if not (FField0328 in [0, 1]) and FField0681 then
   begin
@@ -892,6 +895,14 @@ begin
           Sub_00734134(FWriter, E);
           S := E.FField0799 or (1 shl 3);
           if SyncGuardOn[sgRepeatTarget] then S := SyncAttackFlags(E, S);   { PORT }
+          Goal := E.FStateTargetPosition;
+          if SyncGuardOn[sgOwnPlaceAtStop] and (FField0328 = 3) then        { PORT }
+            if SyncStopsElsewhere(E.FField0808, E.FStateTargetObject <> nil, PAffineVector(E.Sub_004CA480)^[0],
+              PAffineVector(E.Sub_004CA480)^[2], Goal[0], Goal[2]) then
+            begin
+              Goal := PAffineVector(E.Sub_004CA480)^;
+              S := S or 2;
+            end;
           FWriter.Sub_005B4620(S, 1);
           FWriter.Sub_005B4774(E.FField0808);
           if (S and 1) <> 0 then
@@ -899,13 +910,13 @@ begin
           if (S and 2) <> 0 then
             if FField0563 > 1 then
             begin
-              FWriter.Sub_005B46E0(E.FStateTargetPosition[0], FField0577, FField0576);
-              FWriter.Sub_005B46E0(E.FStateTargetPosition[2], FField0577, FField0576);
+              FWriter.Sub_005B46E0(Goal[0], FField0577, FField0576);
+              FWriter.Sub_005B46E0(Goal[2], FField0577, FField0576);
             end
             else
             begin
-              FWriter.Sub_005B468C(E.FStateTargetPosition[0]);
-              FWriter.Sub_005B468C(E.FStateTargetPosition[2]);
+              FWriter.Sub_005B468C(Goal[0]);
+              FWriter.Sub_005B468C(Goal[2]);
             end;
           if (S and 4) <> 0 then
             FWriter.Sub_005B468C(E.FField0794);
@@ -1611,6 +1622,9 @@ begin
   try
     while P.Sub_005B3E84(Id, 1) do
     begin
+      if (Id = cSyncWayAction) and SyncGuardOn[sgSendWays] then   { PORT: without SendWays it is unknown, as in the original }
+        Result := SyncReadWays(P)
+      else
       case Id of
         1: Result := Sub_007346D8(P);
         2: Result := Sub_0073486C(P);
@@ -2278,6 +2292,7 @@ begin
   Health.Clear;
   Buildings.Clear;
   Places.Clear;
+  SyncWays.Clear;
 end;
 
 function TXRecordManager.Sync: TSyncState;
@@ -2443,6 +2458,111 @@ begin
     SyncWalkEntry(P, E, SyncWalkTag(E.FField0808), V^, Result, Pos);
   end;
   if Result > 0 then P.Sub_005B4594(Result, 4, Pos);
+end;
+
+{ SendWays: action 13 with the points of the units that got a way with a bend. Not sent: units with a target of their own
+  player (they walk into a building), those that walk along the points of a group, and ways with a fixed point. }
+function TXRecordManager.SyncWriteWays(P: TXPackage): Integer;
+var
+  I, J, Pos, First, Last: Integer;
+  L: TPersistentObjectList;
+  E: TXGameObject;
+  T: TXTrackPoint;
+  Way: TSyncWay;
+  Fixed: Boolean;
+begin
+  Result := 0;
+  Pos := 0;
+  Way := nil;
+  L := Prj(Self).GetSpacePartition.FGameObjects;
+  for I := L.Count - 1 downto 0 do
+  begin
+    E := TXGameObject(L.List^[I]);
+    if E = nil then Continue;
+    T := TXTrackPoint(E.FField0495);
+    if (E.FField0808 and cSyncTagWalks = 0) or (T = nil) or (T.F12C >= 0) or (T.FC.Count < 2)
+      or ((E.FStateTargetObject <> nil) and (TXGameObject(E.FStateTargetObject).OwnerPlayer = E.OwnerPlayer)) then
+      Continue;
+    Fixed := False;
+    SetLength(Way, T.FC.Count * 2);
+    for J := 0 to T.FC.Count - 1 do
+      with TXTrackPointPointInfo(T.FC.List^[J]) do
+      begin
+        Way[J * 2] := FPosition[0];
+        Way[J * 2 + 1] := FPosition[2];
+        Fixed := Fixed or F14;
+      end;
+    if Fixed or not SyncWays.Look(E.FUniqueID, E.FStateTargetPosition[0], E.FStateTargetPosition[2], Way, T.F44, First,
+      Last) then Continue;
+    if Result = 0 then
+    begin
+      P.Sub_005B4838(cSyncWayAction);
+      Pos := P.FPosition;
+      P.Sub_005B4774(0);
+    end;
+    Inc(Result);
+    Sub_00734134(P, E);
+    P.Sub_005B4838(Last - First + 1);
+    for J := First to Last do
+    begin
+      if FField0563 > 1 then
+      begin
+        P.Sub_005B46E0(Way[J * 2], FField0577, FField0576);
+        P.Sub_005B46E0(Way[J * 2 + 1], FField0577, FField0576);
+      end
+      else
+      begin
+        P.Sub_005B468C(Way[J * 2]);
+        P.Sub_005B468C(Way[J * 2 + 1]);
+      end;
+    end;
+  end;
+  if Result > 0 then P.Sub_005B4594(Result, 4, Pos);
+end;
+
+{ A unit that walks takes the way at once; one that still waits for its plan takes it after the plan (XTopology) }
+function TXRecordManager.SyncReadWays(P: TXPackage): Boolean;
+var
+  I, J, N: Integer;
+  O: TObject;
+  E: TXGameObject;
+  T: TXTrackPoint;
+  Way: TSyncWay;
+  Points: Byte;
+begin
+  Result := False;
+  Way := nil;
+  N := P.Sub_005B415C;
+  for I := 1 to N do
+  begin
+    if P.Sub_005B3E30 - P.FReadPosition < 4 + Ord(FField0563 <= 0) then Exit;
+    Sub_007341E4(P, O);
+    Points := P.Sub_005B40BC;
+    if P.Sub_005B3E30 - P.FReadPosition < Points * (4 + 4 * Ord(FField0563 <= 1)) then Exit;
+    SetLength(Way, Points * 2);
+    for J := 0 to Points - 1 do
+    begin
+      if FField0563 > 1 then
+      begin
+        Way[J * 2] := P.Sub_005B4110(FField0577, FField0576);
+        Way[J * 2 + 1] := P.Sub_005B4110(FField0577, FField0576);
+      end
+      else
+      begin
+        Way[J * 2] := P.Sub_005B4148;
+        Way[J * 2 + 1] := P.Sub_005B4148;
+      end;
+    end;
+    if O = nil then Continue;
+    E := TXGameObject(O);
+    SyncWays.Put(E.FUniqueID, E.FStateTargetPosition[0], E.FStateTargetPosition[2], Way, GetTickCount64);
+    T := TXTrackPoint(E.FField0495);
+    if (T <> nil) and (T.FC.Count >= 2) and (E.FField0808 and cSyncTagWalks <> 0) then      { it has a way to this goal }
+      with TXTrackPointPointInfo(T.FC.List^[T.FC.Count - 1]) do
+        if Sqr(FPosition[0] - E.FStateTargetPosition[0]) + Sqr(FPosition[2] - E.FStateTargetPosition[2]) < 0.25 then
+          T.PortTakeWay(Way, (T.FMoveMode <> 0) or (T.F44 > 0));
+  end;
+  Result := True;
 end;
 
 { the units or buildings with their hit points: the field hp of the script type of the first argument of the unit's
@@ -2684,6 +2804,12 @@ begin
     Before := P.Sub_005B3E30;
     N := SyncWritePlaces(P);
     if N > 0 then SyncAdded(sgWalkToHostPlace, P, Before, N);
+  end;
+  if SyncGuardOn[sgSendWays] then
+  begin
+    Before := P.Sub_005B3E30;
+    N := SyncWriteWays(P);
+    if N > 0 then SyncAdded(sgSendWays, P, Before, N);
   end;
   if SyncGuardOn[sgSplitRiskyActions] then
   begin

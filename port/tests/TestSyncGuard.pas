@@ -46,6 +46,9 @@ type
     procedure TestUnknownSquadIsSkipped;
     procedure TestFillGoesToASecondPackage;
     procedure TestWhoWalksToTheHostsPlace;
+    procedure TestStopNamesTheUnitsPlace;
+    procedure TestStepsAreTheSameEverywhere;
+    procedure TestHostSendsItsWay;
     procedure TestOrderAgainstTheDead;
     procedure TestHostKeepsOrderAgainstTheDead;
     procedure TestSquadOfADeadOfficer;
@@ -1916,6 +1919,71 @@ begin
     if N < 7 then AssertEquals(30, X, 0) else AssertEquals(20, X, 0);
   end;
   S.Free;
+end;
+
+procedure TTestSyncGuard.TestStopNamesTheUnitsPlace;
+const
+  cStop = cSyncTagStands or (1 shl 29);
+begin
+  AssertFalse('off', SyncStopsElsewhere(cStop, True, 0, 0, 9, 0));
+  SyncGuardOn[sgOwnPlaceAtStop] := True;
+  AssertTrue('the place of the enemy', SyncStopsElsewhere(cStop, True, 0, 0, 9, 0));
+  AssertFalse('its own place', SyncStopsElsewhere(cStop, True, 3, 4, 3, 4));
+  AssertFalse('a gun fires at the ground', SyncStopsElsewhere(cStop or (1 shl 7), False, 0, 0, 9, 0));
+  AssertTrue('its enemy has just died', SyncStopsElsewhere(cStop, False, 0, 0, 1, 0));
+  AssertFalse('the client is not to compare', SyncStopsElsewhere(cSyncTagStands, True, 0, 0, 9, 0));
+  AssertFalse('it walks', SyncStopsElsewhere((cStop and not (1 shl 3)) or cSyncTagWalks, True, 0, 0, 9, 0));
+  AssertFalse('it is ordered to walk', SyncStopsElsewhere(cStop or cSyncTagGo, True, 0, 0, 9, 0));
+  AssertTrue(SyncStopsElsewhere(cStop, True, 0, 0, 1, 0));
+  AssertEquals('counted', 3, SyncGuardCount[sgOwnPlaceAtStop].Acted);
+  AssertEquals('one far away', 1, SyncGuardCount[sgOwnPlaceAtStop].Second);
+end;
+
+procedure TTestSyncGuard.TestHostSendsItsWay;
+var
+  S: TSyncWays;
+  A, B: Integer;
+  W: TSyncWay;
+begin
+  S := TSyncWays.Create;
+  try
+    AssertFalse('the way still leads to the goal before', S.Look(5, 30, 0, [0, 0, 5, 9, 9, 9], 0, A, B));
+    AssertTrue('a way with a bend', S.Look(5, 30, 0, [0, 0, 10, 8, 20, 8, 30, 0], 0, A, B));
+    AssertEquals('without the start', 1, A);
+    AssertEquals('and the goal', 2, B);
+    AssertFalse('once', S.Look(5, 30, 0, [0, 0, 10, 7, 20, 8, 30, 0], 1, A, B));
+    AssertFalse('a point has been passed', S.Look(5, 30, 0, [0, 0, 20, 8, 30, 0], 1, A, B));
+    AssertTrue('a detour on the way', S.Look(5, 30, 0, [0, 0, 20, 8, 21, 9, 22, 9, 30, 0], 2, A, B));
+    AssertEquals('from here on', 2, A);
+    AssertEquals(3, B);
+    AssertTrue('planned anew to the same goal', S.Look(5, 30, 0, [19, 7, 20, 12, 30, 0], 0, A, B));
+    AssertFalse('a straight way', S.Look(5, 60, 0, [20, 0, 60, 0], 0, A, B));
+    AssertFalse('nearly straight', S.Look(5, 60, 5, [20, 5, 40, 5.4, 60, 5], 0, A, B));
+    AssertFalse('nonsense', S.Look(5, 60, 5, [20, 5, 40, 9, 60, 5], 3, A, B));
+    AssertFalse(S.Look(0, 60, 5, [20, 5, 40, 9, 60, 5], 1, A, B));
+    AssertFalse('the client has none', S.Get(7, 30, 0, 1000, W));
+    S.Put(7, 30, 0, [10, 8, 20, 8], 1000);
+    AssertTrue('it comes before the own plan', S.Get(7, 30.01, 0, 1500, W));
+    AssertEquals(4, Length(W));
+    AssertEquals(8, W[3], 0);
+    AssertFalse('meant for another goal', S.Get(7, 31, 0, 1500, W));
+    AssertFalse('too old', S.Get(7, 30, 0, 2500, W));
+    S.Clear;
+    AssertFalse(S.Get(7, 30, 0, 1500, W));
+  finally
+    S.Free;
+  end;
+end;
+
+procedure TTestSyncGuard.TestStepsAreTheSameEverywhere;
+begin
+  AssertEquals('off', 50, SyncSectionMax(50, 2000, 0.02));
+  SyncGuardOn[sgEvenSteps] := True;
+  AssertTrue('a fifth of the units in a fifth of the time', Abs(SyncSectionMax(50, 2000, 0.02) - 401) <= 1);
+  AssertEquals('never fewer than the script wants', 700, SyncSectionMax(700, 2000, 0.02));
+  AssertEquals('all in a long frame', 2000, SyncSectionMax(50, 2000, 0.5));
+  AssertEquals('all are few', 50, SyncSectionMax(50, 30, 0.02));
+  AssertEquals('no time has passed', 50, SyncSectionMax(50, 2000, 0));
 end;
 
 procedure TTestSyncGuard.TestBlowEndIsLeftToTheHost;

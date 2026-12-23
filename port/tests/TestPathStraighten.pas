@@ -9,7 +9,8 @@ unit TestPathStraighten;
 interface
 
 uses
-  Classes, SysUtils, fpcunit, testregistry, XPath, XCollisionMask, XWorld, XTopology;
+  Classes, SysUtils, Types, Math, fpcunit, testregistry, XPath, XCollisionMask, XWorld, XTopology,
+  OC3SyncGuard;
 
 type
   TTestPathStraighten = class(TTestCase)
@@ -27,6 +28,7 @@ type
     procedure TestStraightLineUnchanged;
     procedure TestTopologyFreePoint;
     procedure TestWalkInARing;
+    procedure TestDetourTakesTheShortSide;
     procedure TestPositionInRegion;
   end;
 
@@ -199,6 +201,82 @@ begin
     AssertEquals(PX(5), P[High(P)].X);
     AssertEquals(PY(6), P[High(P)].Y);
   finally
+    T.Free;
+    W.Free;
+  end;
+end;
+
+{ A detour round a block of 3 x 3 cells, from every cell beside it to every other one. The ring has 16 cells, so no detour
+  needs more than 8 steps. The original often misses the side on which its numbers begin again and walks round the long
+  one (0x7DF71A); ShortDetour does not. }
+procedure TTestPathStraighten.TestDetourTakesTheShortSide;
+var
+  W: TXWorld;
+  T: TXTopology;
+  I, J, Long, All: Integer;
+  Ring: array[0..15] of TPoint;
+
+  { the longest detour in cells, with the marks of nobody before }
+  function Walk(A, B: TPoint): Single;
+  var
+    P: TXTopTrackPoints;
+    X, Y, N: Integer;
+  begin
+    for X := 0 to 31 do
+      for Y := 0 to 15 do
+      begin
+        T.FCells[X, Y].ZoneIndex := -1;
+        T.FCells[X, Y].PathIndex := -1;
+      end;
+    Result := 0;
+    if not T.Sub_007DFE14(P, (A.X - 16 + 0.5) / 2, (A.Y - 8 + 0.5) / 2, (B.X - 16 + 0.5) / 2, (B.Y - 8 + 0.5) / 2) then Exit;
+    for N := 1 to High(P) do
+      Result := Result + 2 * Max(Abs(P[N].X - P[N - 1].X), Abs(P[N].Y - P[N - 1].Y));
+  end;
+
+  procedure Count;
+  var
+    A, B: Integer;
+    L: Single;
+  begin
+    Long := 0;
+    All := 0;
+    for A := 0 to 15 do
+      for B := 0 to 15 do
+        if A <> B then
+        begin
+          L := Walk(Ring[A], Ring[B]);
+          if L > 0 then Inc(All);
+          if L > 8.01 then Inc(Long);
+        end;
+  end;
+
+begin
+  W := TXWorld.Create(16, 32);
+  T := TXTopology.Create(W, 32, 16);
+  try
+    T.Sub_007DB0D0(90);
+    W.CollisionInterface.FPriority := 90;
+    for I := 6 to 8 do
+      for J := 10 to 12 do
+        W.Sub_007D77BC(I, J, 101);
+    for I := 0 to 3 do
+    begin
+      Ring[I] := Point(9 + I, 5);
+      Ring[4 + I] := Point(13, 5 + I);
+      Ring[8 + I] := Point(13 - I, 9);
+      Ring[12 + I] := Point(9, 9 - I);
+    end;
+    Count;
+    AssertEquals('a way from every cell to every other', 240, All);
+    AssertTrue('the original walks round the long side', Long > 0);
+    SyncGuardOn[sgShortDetour] := True;
+    Count;
+    AssertEquals('still a way everywhere', 240, All);
+    AssertEquals('never the long side', 0, Long);
+  finally
+    SyncGuardOn[sgShortDetour] := False;
+    SyncGuardReset;
     T.Free;
     W.Free;
   end;

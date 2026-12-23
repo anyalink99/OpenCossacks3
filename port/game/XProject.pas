@@ -375,6 +375,7 @@ uses
   OSWAtmosphere, OSWSpriteFX, OSWAnimatedSprite, XMiniMap, OSWGui, XPHDR, XHorizonRender, XLightPatterns, XStretchBrush,
   XProgressBarCollection, OSWMisc, OSWTexture, XSeason, XScenario, XMath, XLODActorLibrary, XLODActor,
   XSkyDome, OSWLensFlare, OSWFileOSM, OSWOpenGL, XWaterField, XTopology, XPerformanceView, XTypes, OC3Diag, OC3FrameMarker,
+  OC3SyncGuard,
   OSWWin32Viewer;
 
 { native name tables (owned by OSWContext / OSWTexture / XWater; copied as typed constants) }
@@ -552,7 +553,8 @@ end;
 procedure TXProject.SetUseProgressPlayersThread(Value: Boolean);
 begin
   FUseProgressPlayersThread := Value;
-  Sub_00717A74(FUseMultithreadedMode and FUseProgressPlayersThread and (FMode <> pmNone));
+  Sub_00717A74(FUseMultithreadedMode and FUseProgressPlayersThread and (FMode <> pmNone)
+    and not SyncGuardOn[sgPlanAtOnce]);              { PORT: PlanAtOnce, a round of the players in every frame }
 end;
 
 procedure TXProject.SetUseProgressControlThread(Value: Boolean);
@@ -2838,7 +2840,8 @@ end;
 
 procedure TXProject.Sub_00717B2C;
 begin
-  Sub_00717A74(FUseMultithreadedMode and FUseProgressPlayersThread and (FMode <> pmNone));
+  Sub_00717A74(FUseMultithreadedMode and FUseProgressPlayersThread and (FMode <> pmNone)
+    and not SyncGuardOn[sgPlanAtOnce]);              { PORT: PlanAtOnce, a round of the players in every frame }
   Sub_00717A84(FUseMultithreadedMode and FUseProgressControlThread and (FMode = pmRun));
 end;
 

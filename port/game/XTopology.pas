@@ -130,6 +130,7 @@ type
     function Sub_007DC8E0(AComponent, ARadius: LongInt; X, Y: Single;
       var AX, AY: Single): Boolean;                                      { GetPositionInRegion }
     function PortLeftover(AComponent: LongInt): LongInt;                 { PORT: see PositionLeftover }
+    procedure ForgetMarks;                                               { PORT: PlanAlone }
     procedure Sub_007DCBC0;                                              { BuildTopology }
     procedure Sub_007DCDF0(X0, Y0, X1, Y1: LongInt);                     { BuildMainZones }
     procedure Sub_007DD27C(X0, Y0, X1, Y1: LongInt);                     { BuildAdditionalZones }
@@ -170,7 +171,15 @@ implementation
 uses
   D7Compare, SysUtils, Math, OC3Random, OSWGeometry, XMath, OSWMisc, OSWScene, OSWApplicationFileIO, XWorld,
   XGameObject,
-  XGroup, XPlayer, XTrackPoint, XProject, XMap;
+  XGroup, XPlayer, XTrackPoint, XProject, XMap, OC3SyncGuard;
+
+{ PORT: PlanAlone (OC3SyncGuard). The way round an obstacle is numbered cell by cell by the first who asks for it, and the
+  numbers stay: they decide on which side the next one passes. With PlanAlone they are taken back before the next
+  question, so that the way depends on the unit and the map only, and is the same on every copy. }
+var
+  Marked: array of record X, Y: Word; Zone, Path, NewZone, NewPath: LongInt; end;
+  MarkedCount: LongInt = 0;
+  MarkLock: TRTLCriticalSection;
 
 { ---- helpers ------------------------------------------------------------------------------------------------- }
 
@@ -1937,6 +1946,22 @@ begin
     SetLength(Points, 0);
 end;
 
+{ PORT: takes the numbers of the last question back, where nobody has changed them since }
+procedure TXTopology.ForgetMarks;
+var
+  I: LongInt;
+begin
+  for I := MarkedCount - 1 downto 0 do
+    if (Marked[I].X < FWidth) and (Marked[I].Y < FHeight) then
+      with FCells[Marked[I].X, Marked[I].Y] do
+        if (ZoneIndex = Marked[I].NewZone) and (PathIndex = Marked[I].NewPath) then
+        begin
+          ZoneIndex := Marked[I].Zone;
+          PathIndex := Marked[I].Path;
+        end;
+  MarkedCount := 0;
+end;
+
 function TXTopology.Sub_007DFE14(var Points: TXTopTrackPoints; SX, SY, EX, EY: Single): Boolean;
 var
   N: LongInt;
@@ -2078,6 +2103,15 @@ var
                 (((StartDistance + Direction <= 0) and (FCells[I, J].PathIndex >= FCells[StartX, StartY].PathIndex)) or
                 ((Direction > 0) and (StartDistance + Direction > 0) and (FCells[I, J].PathIndex = 0))) then
               begin
+                { PORT: ShortDetour. From the number 0 backwards the way goes on at the last number of the ring. The
+                  original takes any neighbour whose number is not below that of the start, often 1: that leads straight
+                  back, the side counts as closed, and the unit walks round the long side }
+                if SyncGuardOn[sgShortDetour] and (NX >= 0) and (StartDistance + Direction <= 0) and
+                  (FCells[I, J].PathIndex < FCells[NX, NY].PathIndex) then
+                begin
+                  Inc(SyncGuardCount[sgShortDetour].Acted);
+                  Continue;
+                end;
                 NX := I;
                 NY := J;
               end;
@@ -2159,6 +2193,17 @@ var
       Result := True;
       while FCells[CX, CY].PathIndex < 0 do
       begin
+        if SyncGuardOn[sgPlanAlone] then                   { PORT }
+        begin
+          if MarkedCount >= Length(Marked) then SetLength(Marked, MarkedCount * 2 + 1024);
+          Marked[MarkedCount].X := CX;
+          Marked[MarkedCount].Y := CY;
+          Marked[MarkedCount].Zone := FCells[CX, CY].ZoneIndex;
+          Marked[MarkedCount].Path := FCells[CX, CY].PathIndex;
+          Marked[MarkedCount].NewZone := LabelValue;
+          Marked[MarkedCount].NewPath := Distance;
+          Inc(MarkedCount);
+        end;
         FCells[CX, CY].PathIndex := Distance;
         FCells[CX, CY].ZoneIndex := LabelValue;
         Inc(Distance);
@@ -2226,7 +2271,16 @@ var
     end;
   end;
 
+var
+  Alone: Boolean;                                          { PORT }
 begin
+  Alone := SyncGuardOn[sgPlanAlone];
+  if Alone then
+  begin
+    EnterCriticalSection(MarkLock);
+    ForgetMarks;
+  end;
+  try
   W := World(Self);
   CI := W.CollisionInterface;
   CX := -1; CY := -1;
@@ -2296,6 +2350,9 @@ begin
         Result := Steps > 0;
       end;
     end;
+  end;
+  finally
+    if Alone then LeaveCriticalSection(MarkLock);
   end;
 end;
 
@@ -2577,6 +2634,7 @@ var
   CI: TXCollisionInterface;
   Obj: TXGameObject;
   Move: TXTrackPoint;
+  HostWay: TSyncWay;                                       { PORT }
 
   function Work(Index: LongInt): TXGameObject;
   begin
@@ -2800,6 +2858,14 @@ begin
           CurrentZone := Sub_007DAFB8(X, Y);
           if (CurrentZone >= 0) and (High(FZones[CurrentZone].FRoute) >= 0) then
           begin
+            if SyncGuardOn[sgPlanAlone] then               { PORT: nothing from the man before }
+            begin
+              I := -1;
+              HeadLimit := -1;
+              TailLimit := -1;
+              SearchPoint := -1;
+              Anchor := -1;
+            end;
             if (I >= 0) and (I <> CurrentZone) then
             begin
               HeadLimit := -1;
@@ -3255,6 +3321,11 @@ begin
           MoveOf(Work(J)).Sub_007D1D34(-1);
         end;
       end;
+    if SyncGuardOn[sgSendWays] then                        { PORT: the way of the host has come before the own plan }
+      for J := 0 to FWorkA.Count - 1 do
+        if SyncWays.Get(Work(J).FUniqueID, Work(J).StateTargetPosition[0], Work(J).StateTargetPosition[2],
+          GetTickCount64, HostWay) then
+          MoveOf(Work(J)).PortTakeWay(HostWay, False);
     Sub_007DB0C0.FPriority := SavedContext;
     Sub_007E38C4;
   end;
@@ -3539,4 +3610,6 @@ begin
   end;
 end;
 
+initialization
+  InitCriticalSection(MarkLock);
 end.

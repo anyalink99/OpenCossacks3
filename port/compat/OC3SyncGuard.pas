@@ -24,7 +24,8 @@ type
     sgSendTimeOften, sgSendBuildingHealth, sgRepeatDeaths, sgSendUnitHealth, sgWalkToHostPlace, sgStopEndlessRay,
     sgFillAfterDeaths, sgSkipUnknownSquads, sgSkipDeadTarget, sgKeepHostTarget,
     sgSkipDeadOfficer,
-    sgKeepBlowSpeed, sgRepeatTarget, sgHoldBlow);
+    sgKeepBlowSpeed, sgRepeatTarget, sgHoldBlow,
+    sgOwnPlaceAtStop, sgPlanAlone, sgPlanAtOnce, sgEvenSteps, sgShortDetour, sgSendWays);
 
   TSyncCount = record
     Acted: Int64;                    { how often it did something }
@@ -38,7 +39,8 @@ const
     'SingleSendQueue', 'SendExactResources', 'SendTimeOften', 'SendBuildingHealth', 'RepeatDeaths',
     'SendUnitHealth', 'WalkToHostPlace', 'StopEndlessRay', 'FillAfterDeaths',
     'SkipUnknownSquads', 'SkipDeadTarget', 'KeepHostTarget', 'SkipDeadOfficer',
-    'KeepBlowSpeed', 'RepeatTarget', 'HoldBlow');
+    'KeepBlowSpeed', 'RepeatTarget', 'HoldBlow',
+    'OwnPlaceAtStop', 'PlanAlone', 'PlanAtOnce', 'EvenSteps', 'ShortDetour', 'SendWays');
   { the meaning of Acted and Second }
   cSyncGuardText: array[TSyncGuard] of array[0..1] of string = (
     ('packages of clients given up', 'move orders read with the right number of units'),
@@ -59,7 +61,13 @@ const
     ('squads of a dead officer refused', ''),
     ('blows kept at their speed', ''),
     ('attacks sent with their target', 'targets sent once more'),
-    ('blows held back', 'of them given up'));
+    ('blows held back', 'of them given up'),
+    ('stops sent with the place of the unit', 'of them more than 4 away from it'),
+    ('', ''),
+    ('', ''),
+    ('rounds made larger', ''),
+    ('detours turned to the short side', ''),
+    ('packages with ways', 'ways'));
 
 var
   SyncGuardOn: array[TSyncGuard] of Boolean;      { all False }
@@ -361,6 +369,61 @@ type
 
 { the tag that makes a client walk its unit to the state target position, from the tag of the standing unit }
 function SyncWalkTag(Tag: Integer): Integer;
+{ ---- the way of a unit }
+
+{ OwnPlaceAtStop. A unit that may strike is stopped by the attack script: it writes the unit's own place into the state
+  target position and sets gc_statetag_sync_stp ("client, compare your place"), and at its end it writes the place of the
+  enemy there (lib/unit.script, _unit_TryAttack). Both leave in one message, and the client's unit walks to the enemy
+  (port/DETERMINISM.md, 5.18). True: At, the place of the unit, is to be sent instead of Goal. A unit that attacks
+  without a target object is a gun that fires at the ground, and the position stays. One that does not attack and has no
+  target was stopped in the moment its enemy died: it carries the enemy's place too. }
+function SyncStopsElsewhere(Tag: Integer; HasTarget: Boolean; AtX, AtZ, GoalX, GoalZ: Single): Boolean;
+
+const
+  cSyncStepRound = 0.1;              { EvenSteps: game seconds for one round of all units; a unit waits as long for its turn }
+{ EvenSteps. A unit out of view is moved every 0.2 game seconds at war and every 0.6 in peace, and "war" is measured by the
+  searches for an enemy, which only the host does (progress/progress.inc/nothing.inc). So a client moves its units in
+  steps three times as long. Max of Count units are moved in this frame of Seconds (game time); the result is the number
+  for the step of war. }
+function SyncSectionMax(Max, Count: Integer; Seconds: Double): Integer;
+
+const
+  cSyncWayAction = 13;               { SendWays: the number of the action in the host's package; the game has 0 to 12 }
+  cSyncWayPoints = 120;              { a way with more points is not sent }
+  cSyncWayBend = 0.5;                { a way that leaves the straight line by less is left to the clients }
+  cSyncWayMs = 1000;                 { so long a client waits with the way of the host for its own plan }
+
+type
+  TSyncWay = array of Single;        { x, z of each point }
+
+  { SendWays, only when every copy is a port. Host and client plan the way to a goal each for itself, and a start half a
+    unit apart is enough to pass an obstacle on the other side. So the host sends the points of a way with a bend, and the
+    client walks by them; also when the host's unit makes a detour on the way. An original does not know this action. }
+  TSyncWays = class
+  private
+    FUnits: array of record
+      ToX, ToZ, StartX, StartZ: Single;                    { host: the goal and the first point of the way seen last }
+      Count: Integer;                                      { host: its number of points }
+      At: QWord;                                           { client: when the way came, 0: none }
+      Points: TSyncWay;                                    { client: the points between the unit and the goal }
+    end;
+    FLock: TRTLCriticalSection;
+    procedure Need(Id: Integer);
+  public
+    constructor Create;
+    destructor Destroy; override;
+    procedure Clear;
+    { host: the unit Id is on its way Way to Goal, at the point Next. True: these points are to be sent, First to Last }
+    function Look(Id: Integer; GoalX, GoalZ: Single; const Way: array of Single; Next: Integer; out First, Last: Integer): Boolean;
+    { client: the points came for a unit with this goal }
+    procedure Put(Id: Integer; GoalX, GoalZ: Single; const Way: array of Single; Now_: QWord);
+    { client: it has made a plan of its own to this goal. True: Way is to be taken instead }
+    function Get(Id: Integer; GoalX, GoalZ: Single; Now_: QWord; out Way: TSyncWay): Boolean;
+  end;
+
+var
+  SyncWays: TSyncWays;
+
 { ---- the ray that never ends }
 
 const
@@ -1307,6 +1370,121 @@ begin
   end;
 end;
 
+{ ---------------------------------------------------------------- the way of a unit }
+
+function SyncStopsElsewhere(Tag: Integer; HasTarget: Boolean; AtX, AtZ, GoalX, GoalZ: Single): Boolean;
+var
+  D: Single;
+begin
+  Result := False;
+  if not SyncGuardOn[sgOwnPlaceAtStop] or (Tag and (1 shl 29) = 0) or (Tag and (cSyncTagWalks or cSyncTagGo) <> 0)
+    or (not HasTarget and (Tag and cSyncTagAttack <> 0)) then Exit;
+  D := Sqr(AtX - GoalX) + Sqr(AtZ - GoalZ);
+  Result := D > 0.01;
+  if not Result then Exit;
+  Inc(SyncGuardCount[sgOwnPlaceAtStop].Acted);
+  if D > 16 then Inc(SyncGuardCount[sgOwnPlaceAtStop].Second);
+end;
+
+function SyncSectionMax(Max, Count: Integer; Seconds: Double): Integer;
+var
+  N: Double;
+begin
+  Result := Max;
+  if not SyncGuardOn[sgEvenSteps] or (Count <= Max) then Exit;
+  N := Count * Seconds / cSyncStepRound;
+  if N >= Count then Result := Count
+  else if N > Max then Result := Trunc(N) + 1;
+  if Result > Max then Inc(SyncGuardCount[sgEvenSteps].Acted);
+end;
+
+constructor TSyncWays.Create;
+begin
+  inherited Create;
+  InitCriticalSection(FLock);
+end;
+
+destructor TSyncWays.Destroy;
+begin
+  DoneCriticalSection(FLock);
+  inherited Destroy;
+end;
+
+procedure TSyncWays.Clear;
+begin
+  EnterCriticalSection(FLock);
+  FUnits := nil;
+  LeaveCriticalSection(FLock);
+end;
+
+procedure TSyncWays.Need(Id: Integer);
+begin
+  if Id >= Length(FUnits) then SetLength(FUnits, Id * 2 + 256);
+end;
+
+function TSyncWays.Look(Id: Integer; GoalX, GoalZ: Single; const Way: array of Single; Next: Integer;
+  out First, Last: Integer): Boolean;
+var
+  I, N: Integer;
+  DX, DZ, L, D, Most: Single;
+  New: Boolean;
+begin
+  Result := False;
+  First := Next;
+  N := Length(Way) div 2;
+  Last := N - 2;                                           { the last one is the goal, which the client has }
+  if (Id <= 0) or (N < 2) or (Next < 0) or (Next >= N) then Exit;
+  if Sqr(Way[N * 2 - 2] - GoalX) + Sqr(Way[N * 2 - 1] - GoalZ) > 0.25 then Exit;    { still the way before }
+  Need(Id);
+  with FUnits[Id] do
+  begin
+    New := (N > Count) or (GoalX <> ToX) or (GoalZ <> ToZ) or (StartX <> Way[0]) or (StartZ <> Way[1]);
+    Count := N;
+    ToX := GoalX;
+    ToZ := GoalZ;
+    StartX := Way[0];
+    StartZ := Way[1];
+  end;
+  if First = 0 then First := 1;                            { the place where it started }
+  if not New or (Last < First) or (Last - First >= cSyncWayPoints) then Exit;
+  DX := GoalX - Way[0];
+  DZ := GoalZ - Way[1];
+  L := Sqrt(DX * DX + DZ * DZ);
+  Most := 0;
+  for I := First to Last do
+  begin
+    if L < 0.1 then D := Sqrt(Sqr(Way[I * 2] - Way[0]) + Sqr(Way[I * 2 + 1] - Way[1]))
+    else D := Abs((Way[I * 2] - Way[0]) * DZ - (Way[I * 2 + 1] - Way[1]) * DX) / L;
+    if D > Most then Most := D;
+  end;
+  Result := Most > cSyncWayBend;
+end;
+
+procedure TSyncWays.Put(Id: Integer; GoalX, GoalZ: Single; const Way: array of Single; Now_: QWord);
+begin
+  if Id <= 0 then Exit;
+  EnterCriticalSection(FLock);
+  Need(Id);
+  FUnits[Id].ToX := GoalX;
+  FUnits[Id].ToZ := GoalZ;
+  SetLength(FUnits[Id].Points, Length(Way));
+  if Length(Way) > 0 then Move(Way[0], FUnits[Id].Points[0], Length(Way) * SizeOf(Single));
+  FUnits[Id].At := Now_;
+  LeaveCriticalSection(FLock);
+end;
+
+function TSyncWays.Get(Id: Integer; GoalX, GoalZ: Single; Now_: QWord; out Way: TSyncWay): Boolean;
+begin
+  Way := nil;
+  Result := False;
+  if Id <= 0 then Exit;
+  EnterCriticalSection(FLock);
+  Result := (Id < Length(FUnits)) and (FUnits[Id].At <> 0) and (Now_ - FUnits[Id].At <= cSyncWayMs)
+    and (Sqr(FUnits[Id].ToX - GoalX) + Sqr(FUnits[Id].ToZ - GoalZ) < 0.01);
+  if Result then Way := Copy(FUnits[Id].Points);
+  LeaveCriticalSection(FLock);
+end;
+
 { ---------------------------------------------------------------- the ray that never ends }
 
 function SyncRayIsOut(PosX, PosY, PosZ, DirX, DirY, DirZ, Width, Height: Single): Boolean;
@@ -1317,4 +1495,8 @@ begin
   if Result then Inc(SyncGuardCount[sgStopEndlessRay].Acted);
 end;
 
+initialization
+  SyncWays := TSyncWays.Create;
+finalization
+  FreeAndNil(SyncWays);
 end.

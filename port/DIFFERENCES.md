@@ -57,11 +57,11 @@ Quirks of the original that ARE deterministic are kept exactly as they are, for 
 The original loses its equal worlds in several ways (`DESYNC.md`). The port has protections against them in the engine
 (`port/compat/OC3SyncGuard.pas`, the calls are marked `PORT`). Each has its own switch in `OpenCossacks3.ini`, for
 example `Sync.SendUnitHealth = true`. Only `SkipBadClientOrder` is on by default (`= false` switches it off): it sends
-nothing. The others are off, and then the bytes on the wire are the original's.
-They use only packages that an original accepts, so originals can play with a port that has them on. At the end of a game
-the log gets one line `SyncGuard ...` for each one that is on: how often it acted, the extra packages and bytes.
-`Sync.ReportSeconds = 20` writes the lines every 20 s too (development builds only). What goes into the host's game
-packages is also in the replay.
+nothing. The others are off, and then the bytes on the wire are the original's. They use only packages that an original
+accepts, so originals can play with a port that has them on (except `SendWays`). At the end of a game the log gets one
+line `SyncGuard ...` for each one that is on: how often it acted, the extra packages and bytes. `Sync.ReportSeconds =
+20` writes the lines every 20 s too (development builds only). What goes into the host's game packages is also in the
+replay.
 
 | Switch | Works on | What it does |
 |---|---|---|
@@ -84,6 +84,12 @@ packages is also in the replay.
 | `KeepBlowSpeed` | client | A unit that strikes keeps the speed of its blows (0.8). In the original a client sets it back to 1 when the unit ends a turn or a walk, and the unit strikes every 0.4 instead of 0.5 game seconds until its next tag (DETERMINISM.md 5.14). |
 | `HoldBlow` | client | When the animation of a blow starts again by itself, the blow falls 0.2 game seconds later, and only if the unit still attacks. In the original it falls at once, and the end of the attack that the host has already decided arrives after it: one blow too many at the end of an attack. |
 | `RepeatTarget` | host | The target goes out with every attack tag (3 bytes) and once more a second later with the tag (11 bytes). The original sends it only when it changes, and an original client has forgotten it by then. Meant for original clients; helps shooters, not close combat (DETERMINISM.md 5.14). |
+| `OwnPlaceAtStop` | host | A unit that the host stops because it may strike is sent with its own place. The original's attack script writes the place of the enemy over it before the message leaves, so clients walk the unit to the enemy (`DETERMINISM.md` 5.18). No extra bytes. |
+| `PlanAlone` | every copy | The search for a way keeps nothing from units that searched before: equal starts and goals give equal ways more often. Changes the ways themselves a little. |
+| `PlanAtOnce` | every copy | The scripts of the players run in every frame instead of on their own thread, so a unit gets its way in the next frame and not up to half a second later. |
+| `EvenSteps` | every copy | Units out of view move in steps of 0.1 game seconds on every copy. In the original the host moves them every 0.2 s in a war and the clients every 0.6 s. |
+| `ShortDetour` | every copy | A unit that meets an obstacle goes round it on the shorter side. The original often misses that side and walks round the long one (0x7DF71A, `DETERMINISM.md` 5.19). Only when all play the port, or host and client choose differently more often. |
+| `SendWays` | every copy, **only when all are ports** | The host sends the points of each way with a bend, and the units of the clients walk by them. The action (number 13) is unknown to the original: a replay made with it plays only on a port with the switch on, and an original client must not join. About 9 kB/s more for each client in a battle of 4000. |
 
 Always on, in every copy:
 
