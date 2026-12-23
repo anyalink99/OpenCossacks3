@@ -19,6 +19,10 @@
              with an exception in a log ends with exit code 3 and keeps its raw looks
   --verify 1 at the end the game is paused and the sampler compared with the list of the game's own script
   --keep 1   the raw looks stay (10 MB a minute for each copy)     --hold 1  the copies stay: match.py do | stop
+  --ways 1   tracer.lpr writes down the way of every unit every 0.1 s (way<i>.bin, 90 MB a minute for each copy): ways.py
+  --without  causes of other places to switch off in the scripts of all copies, joined by +: foreignplace (the attack script
+             writes the enemy's place over that of a stopped unit), coarsesteps (units out of view step as at war everywhere)
+  --thread 0 the planner of ways without its worker thread: a round in every frame, so nobody waits for a way
 The match waits for the lock of the stand and gives it back. Summary: tools/port/desync-results/NAME.json; the course of
 the match, one line for each second: .local/port/net/desync/m-NAME/series.json. Several side by side: matchdata.py table.
 
@@ -48,7 +52,12 @@ WORK = ROOT / '.local/port/stand'
 LOCK = Path(__file__).with_name('lock.py')
 RAW = ROOT / '.local/port/net/desync'
 RESULTS = HERE.parent / 'desync-results'
-SAMPLER = WORK / 'sampler.exe'
+SAMPLER, TRACER = WORK / 'sampler.exe', WORK / 'tracer.exe'
+WITHOUT = {
+    'foreignplace': ('lib/unit.script', '   if (bSetSTP) then\n   _unit_SetSTP(goHnd, stpx, stpz);\n   _unit_SetSTO(goHnd, newSTO);\n',
+                     '   if (bSetSTP) and ((GetGameObjectStatesTagByHandle(goHnd) and (gc_statetag_move_walk or gc_statetag_execute_move))<>0) then\n'
+                     '   _unit_SetSTP(goHnd, stpx, stpz);\n   _unit_SetSTO(goHnd, newSTO);\n'),
+    'coarsesteps': ('progress/progress.inc/nothing.inc', 'var fWarFactor : Float = Clamp(weight[i]/20, 0, 1);', 'var fWarFactor : Float = 1;')}
 FPC = ROOT / '.local/fpc64/fpc/3.2.2/bin/x86_64-win64/fpc.exe'
 LINES = {'lan': None, 'slow': 'delay=60 jitter=40 rate=250', 'bad': 'delay=120 jitter=120 rate=120 stall=3:40',
          'cut': 'delay=40 jitter=20 cut=60'}
@@ -117,6 +126,38 @@ def copy_folder(folder):
 
 
 net.copy_folder = copy_folder
+
+
+def without(names):
+    """the copies of this match get a data folder with changed scripts; the folder of the other matches stays as it is"""
+    work, old = WORK / ('net-' + '-'.join(names)), Copy.__init__
+    net.BASE = work / 'base'
+
+    def base():
+        if 'base' in net._ready:
+            return
+        data = net.BASE / 'data'
+        data.mkdir(parents=True, exist_ok=True)
+        for f in (net.GAME / 'data').iterdir():
+            if f.name == 'scripts':
+                shutil.copytree(f, data / f.name, dirs_exist_ok=True)
+            elif f.is_dir():
+                net.link(data / f.name, f.resolve())
+            else:
+                shutil.copy2(f, data / f.name)
+        net.link(net.BASE / 'dlcs', (net.GAME / 'dlcs').resolve())
+        for n in names:
+            file, a, b = WITHOUT[n]
+            t = (data / 'scripts' / file).read_bytes().replace(b'\r\n', b'\n').decode('latin-1')
+            if t.count(a) != 1:
+                raise SystemExit('%s: the place to change is there %d times in %s' % (n, t.count(a), file))
+            (data / 'scripts' / file).write_bytes(t.replace(a, b).encode('latin-1').replace(b'\n', b'\r\n'))
+        net._ready['base'] = True
+
+    def init(self, index, exe, relay=0):
+        old(self, index, exe, relay)
+        self.game = work / self.game.name
+    net.base_folder, Copy.__init__ = base, init
 
 
 def lock(what, minutes=15):
@@ -393,11 +434,12 @@ def place(site, army, dist):
 # ------------------------------------------------------------------------------------------------- the match
 
 def compile_sampler():
-    src = HERE / 'sampler.lpr'
-    if not SAMPLER.exists() or SAMPLER.stat().st_mtime < src.stat().st_mtime:
-        r = subprocess.run([str(FPC), '-Twin64', '-O2', '-FU%s' % WORK, '-FE%s' % WORK, str(src)], capture_output=True, text=True)
-        if r.returncode:
-            raise SystemExit(r.stdout[-1500:])
+    for exe in (SAMPLER, TRACER):
+        src = HERE / (exe.stem + '.lpr')
+        if not exe.exists() or exe.stat().st_mtime < src.stat().st_mtime:
+            r = subprocess.run([str(FPC), '-Twin64', '-O2', '-FU%s' % WORK, '-FE%s' % WORK, str(src)], capture_output=True, text=True)
+            if r.returncode:
+                raise SystemExit(r.stdout[-1500:])
 
 
 def commands(copy, body, timeout=40):
@@ -501,7 +543,7 @@ def play(o):
         first = int(copies[0].command(net.MAP)['lastenv']) + 1
         for i, c in enumerate(copies):
             f = raw / ('layout%d.txt' % i)
-            t = dict(layout.layout(c.exe), first=first, fast=FAST, full=FULL)
+            t = dict(layout.layout(c.exe), first=first, fast=FAST, full=FULL, trace=100)
             f.write_text('\n'.join('%s=%d' % x for x in t.items()))
             helpers.append(subprocess.Popen([str(SAMPLER), str(c.pid), str(f), str(raw / ('look%d.bin' % i)), str(stop)]))
         for i, c in enumerate(copies):
@@ -519,6 +561,13 @@ def play(o):
         if line:
             (raw / 'relay.jsonl.arm').write_text('')
         meta['types'] = commands(copies[0], S.TYPES)['types']
+        if o['ways']:
+            for i, c in enumerate(copies):
+                helpers.append(subprocess.Popen([str(TRACER), str(c.pid), str(raw / ('layout%d.txt' % i)), str(raw / ('way%d.bin' % i)), str(stop)]))
+            time.sleep(4)
+            got = [(raw / ('way%d.bin' % i)).stat().st_size for i in range(n)]
+            if min(got) < 100 * o['units']:                # a look at 1000 units has 16 KB
+                raise RuntimeError('tracer.lpr sees no units: %s bytes' % got)
         battle(copies, o, plan(o, players, teams, sites), meta, mark)
         time.sleep(o['calm'])
         mark('end')
@@ -720,7 +769,8 @@ def battle(copies, o, orders, meta, mark):
 
 def options(a):
     o = {'exe': 'original,original', 'teams': '1x1', 'units': 2000, 'seconds': 120, 'seed': 1, 'line': 'lan', 'out': 'test',
-         'nations': '', 'pace': 1.0, 'calm': 30, 'boxwait': 3.0, 'behind': 0, 'port': 31777, 'verify': 0, 'hold': 0, 'sleep': '', 'keep': 0, 'av': 1, 'sync': 'none', 'syncall': 0, 'reserve': 0.2}
+         'nations': '', 'pace': 1.0, 'calm': 30, 'boxwait': 3.0, 'behind': 0, 'port': 31777, 'verify': 0, 'hold': 0, 'sleep': '', 'keep': 0, 'av': 1, 'sync': 'none', 'syncall': 0, 'reserve': 0.2,
+         'ways': 0, 'without': '', 'thread': 1}
     if len(a) % 2:
         raise SystemExit('options are pairs: --name value')
     for k, v in zip(a[::2], a[1::2]):
@@ -729,6 +779,9 @@ def options(a):
             raise SystemExit('unknown option --%s, there are: %s' % (k, ', '.join('--' + x for x in o)))
         o[k] = type(o[k])(v)
     o['exe'] = o['exe'].split(',')
+    o['without'] = [x for x in o['without'].split('+') if x]
+    if not set(o['without']) <= set(WITHOUT):
+        raise SystemExit('--without knows: ' + ', '.join(WITHOUT))
     o['nations'] = (o['nations'].split(',') if o['nations'] else []) + list(NATIONS)
     return o
 
@@ -755,6 +808,9 @@ def main(a):
     if a[:1] in (['do'], ['stop']):
         return held(a)
     o = options(a)
+    if o['without']:
+        without(o['without'])
+    net.SETTINGS = tuple((k, str(bool(o['thread'])) if k == 'UseMultithreadedMode' else v) for k, v in net.SETTINGS)
     got = lock('take', 6 + int(o['seconds'] / 20))
     say('lock:', got)
     if got != 'taken':

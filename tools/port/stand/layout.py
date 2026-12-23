@@ -17,7 +17,8 @@ CACHE = ROOT / '.local/port/net/desync/layouts.json'
 
 ORIGINAL = dict(dms=0x905134, prj=0x4C, rec=0x6C, rectime=0x108, dt=0xD8, render=0x58, tree=0x34, part=0xB0, objs=0x190,
                 lptr=8, lcnt=0xC, sto=0xB0, stp=0xB8, data=0xC8, uid=0x174, tag=0x188, pos=0x44, xyz=0x1C, sm=0x28,
-                mach=0x10, args=0x1C, vals=0xC, plist=0x24, replay=0xFC, buf=8)
+                mach=0x10, args=0x1C, vals=0xC, plist=0x24, replay=0xFC, buf=8, tp=0xCC, vdir=0x100, ang=0xC4, t_pts=0xC, t_cur=0x44,
+                t_goal=0x20, t_ext=0x1C, t_speed=0x30, t_turn=0x38, t_mode=0x48, t_tmode=0x7C, p_pos=4)
 # name -> class and field of the port's source
 FIELDS = dict(prj=('TXDMSCRIPT', 'F4C'), rec=('TXPROJECT', 'FRECORDMANAGER'), rectime=('TXRECORDMANAGER', 'FFIELD0680'),
               dt=('TXPROJECT', 'FDELTATIME'), render=('TXPROJECT', 'FRENDER'), tree=('TXRENDER', 'FRENDERTREE'),
@@ -28,7 +29,12 @@ FIELDS = dict(prj=('TXDMSCRIPT', 'F4C'), rec=('TXPROJECT', 'FRECORDMANAGER'), re
               pos=('TXGAMEOBJECT', 'FPOSITION'), xyz=('TOSWCOORDINATES', 'FCOORDS'),
               sm=('TXPROPERTIES', 'FSTATEMACHINEPROPERTY'), mach=('TXSTATEMACHINEPROPERTY', 'FSTATEMACHINE'),
               args=('TXSTATEMACHINE', 'FARGS'), vals=('TXSTATEMACHINEARGS', 'FVALUES'), plist=('TPTRLIST', 'FLIST'),
-              replay=('TXRECORDMANAGER', 'FFIELD0684'), buf=('TXPACKAGE', 'FBUFFER'))
+              replay=('TXRECORDMANAGER', 'FFIELD0684'), buf=('TXPACKAGE', 'FBUFFER'),
+              # the way of a unit, for tracer.lpr
+              tp=('TXGAMEOBJECT', 'FFIELD0495'), vdir=('TXGAMEOBJECT', 'FFIELD0146'), ang=('TXGAMEOBJECT', 'FFIELD0794'),
+              t_pts=('TXTRACKPOINT', 'FC'), t_cur=('TXTRACKPOINT', 'F44'), t_goal=('TXTRACKPOINT', 'F20'),
+              t_ext=('TXTRACKPOINT', 'F1C'), t_speed=('TXTRACKPOINT', 'F30'), t_turn=('TXTRACKPOINT', 'F38'),
+              t_mode=('TXTRACKPOINT', 'FMOVEMODE'), t_tmode=('TXTRACKPOINT', 'F7C'), p_pos=('TXTRACKPOINTPOINTINFO', 'FPOSITION'))
 
 
 def is_original(exe):
@@ -42,10 +48,10 @@ def layout(exe):
         return dict(ORIGINAL)
     key = hashlib.md5(exe.read_bytes()).hexdigest()
     known = json.loads(CACHE.read_text()) if CACHE.exists() else {}
-    if key not in known:
+    if set(known.get(key, ())) != set(ORIGINAL):           # not known, or from before a field was added
         args = [str(GDB), '-batch', '-nx', '-ex', 'info address GDMSCRIPT', '-ex', 'set language c']
         for c, f in FIELDS.values():
-            args += ['-ex', 'print &((%s)0)->%s' % (c, f)]
+            args += ['-ex', 'print/x (int)&((%s)0)->%s' % (c, f)]
         out = subprocess.run(args + [str(exe)], capture_output=True, text=True).stdout
         at = re.search(r'static storage at address (0x[0-9a-f]+)', out)
         got = re.findall(r'^\$\d+ = .*?(0x[0-9a-f]+)\s*$', out, re.M)

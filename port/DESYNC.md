@@ -751,7 +751,9 @@ above 127. The player tries to buy; the host refuses. Not dangerous for the rest
 **S4. The stopped unit.** A unit stops on the client before the host's order arrives, or its path was blocked there.
 The correction `sync_stp` works only while the unit still walks (units/unit.inc/ontagstates.inc:631-666). It stays at
 the wrong place until its next order, perhaps to the end of the game. It then fights from there on the client's
-screen.
+screen. The correction itself can name a wrong place: the attack script puts the enemy's place over that of the stopped
+unit, and the client's unit runs to the enemy. In a large battle this is the largest cause of distances beyond 4 units
+(DETERMINISM.md 5.18).
 
 **S5. The running client.** The host stalls again and again (large battle, saving). The client is several seconds
 ahead. Timers and animations of the client run earlier than the orders: a unit reaches a mine before the order to go

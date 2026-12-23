@@ -7,6 +7,9 @@ Addresses are those of `cossacks_gog.exe`.
 **State: second version.** Section 6 lists what is still open.
 Not read, or not to the end: scenario machine, ship transport, balloon, computer players in detail, score.
 
+Distances are in units of length of the game, "units" for short where no men are meant. A cell of the passability map is
+half a unit wide (0x7D9374). A pikeman walks 1.2 units in a second of game time.
+
 Marks used in all tables:
 
 - **measured**: seen on the stand with original programs, numbers in section 5;
@@ -36,15 +39,19 @@ Marks used in all tables:
    and on the client its blows hit the castle. Proven by switching. Section 5.12.
 9. **A faster beat does not change a battle** in a way that could be measured, and it changes few rules: mainly how
    often a computer player looks at its enemy. Sections 4.1 and 5.7.
-10. A slow client is about 2 cells behind while units walk. In a large battle this alone put 20 % more of its units
-   beyond one cell and 4 % more beyond four. Section 5.8.
+10. A slow client is about 2 units behind while units walk. In a large battle this alone put 20 % more of its units
+   beyond one unit and 4 % more beyond four. Section 5.8.
 11. When the host disappears, the new host goes on with its own values, errors included. Section 5.10.
 12. **Units turn differently on each copy, but this changes no damage**: not who is hit, and not when the first blow
-   falls. Section 5.15.
+   falls. It does change the next walk, by 0.3 to 0.7 units. Section 5.15.
 13. **Units stand at other places because of time, not because of the calculation.** With the same step, orders in the same
-   step and the same view, original and port stay equal to the last bit (1,500 and 1,900 steps, up to 252 men). In a
-   match the plan of a path comes up to 0.4 s apart, which makes a tenth of a cell, and at a rock or a tree a tenth of a
-   cell can decide for another detour: 27 cells and more, also between originals. Section 5.17.
+   step and the same view, original and port stay equal to the last bit (1,500 and 1,900 steps, up to 252 men).
+   Section 5.17.
+14. **In a large battle the goals are equal 99 % of the time and the units still part.** The largest single cause beyond
+   4 units is a mistake in the attack script: a unit that stops is sent with the enemy's place instead of its own, and
+   the client's unit runs there. Next: the planner answers a small difference of the start with another way, plans come
+   earlier or later, a client moves units in longer steps than the host (0.39 s against 0.16 s on average). With all of
+   it switched off 0.9 % of the units are more than 4 away instead of 3.3 %. Section 5.18.
 
 ## 2. The catalogue
 
@@ -321,7 +328,7 @@ the battle but may have scrolled away (5.8).
 
 A unit in one run against the same unit in another run, and, for comparison, host against client inside one run:
 
-| After | Two runs: median distance, more than 4 cells | Host and client: median, more than 1, more than 4 | Hit points differ, two runs | Hit points differ, host and client |
+| After | Two runs: median distance, more than 4 units | Host and client: median, more than 1, more than 4 | Hit points differ, two runs | Hit points differ, host and client |
 | --- | --- | --- | --- | --- |
 | 2 s | 0.15, 0 % | 0.1 to 0.2, 0 %, 0 % | 1 % | 0.5 % |
 | 5 s | 0.7, 2 % | 0.1 to 0.2, 0.4 %, 0 % | 31 % | 14 % |
@@ -367,8 +374,8 @@ rounds without the worker. In that match the thread of the interface was off as 
 | sent by the host, kB/s | 31.0, 33.5 | 37.4, 32.3 | 33.9, 1.9 |
 | order to walking, median, host and client | 0.1 to 0.2 s | 0.1 to 0.2 s | 0.1 to 0.2 s |
 | the same, slowest tenth, on the host | 0.5 to 0.7 s | 0.6 to 0.7 s | 0.5 to 0.8 s |
-| client: units more than 1 cell away | 15 to 18 % | 18 to 20 % | 13 to 20 % |
-| client: more than 4 cells | 0.7 to 0.8 % | 0.9 to 1.2 % | 0.5 to 1.6 % |
+| client: units more than 1 unit away | 15 to 18 % | 18 to 20 % | 13 to 20 % |
+| client: more than 4 units | 0.7 to 0.8 % | 0.9 to 1.2 % | 0.5 to 1.6 % |
 | client: other hit points | 11 to 14 % | 12 to 13 % | 11 to 13 % |
 
 Delays were sampled every 0.1 s, so 0.1 means "at most 0.1". No row shows a difference that is larger than the spread
@@ -384,11 +391,11 @@ client 2 at 16 ms in the same rounds, so the difference between the two is the e
 | | Client 1, slow | Client 2, the control | Effect of the frame time |
 | --- | --- | --- | --- |
 | steps per unit and second (host 11) | 6.4 | 11.1 | |
-| small battle, after 2 s, all walk: median distance | **2.0** | 0.29 | 1.7 cells behind |
-| small battle, after 20 s: more than 1 cell | 44 % | 11 % | 33 points |
-| small battle: more than 4 cells | 0 % | 0 % | none |
-| **large battle: more than 1 cell** | **41 %** | 21 % | **20 points, half of all** |
-| **large battle: more than 4 cells** | **4.7 %** | 0.8 % | **3.9 points, four fifths of all** |
+| small battle, after 2 s, all walk: median distance | **2.0** | 0.29 | 1.7 units behind |
+| small battle, after 20 s: more than 1 unit | 44 % | 11 % | 33 points |
+| small battle: more than 4 units | 0 % | 0 % | none |
+| **large battle: more than 1 unit** | **41 %** | 21 % | **20 points, half of all** |
+| **large battle: more than 4 units** | **4.7 %** | 0.8 % | **3.9 points, four fifths of all** |
 | large battle: other hit points | 13.6 % | 13.1 % | none seen |
 
 The host sent 37 kB/s in the slow round and 31 to 34 in others. One round only, so the size is rough.
@@ -396,7 +403,7 @@ The host sent 37 kB/s in the slow round and 31 to 34 in others. One round only, 
 **The camera.** A first test was wrong and is withdrawn: the camera scrolls away by itself on the stand, so both clients
 had the battle out of view. The same holds for 5.2 to 5.7; whether the battle was in view there is not known. In the
 repeat the command was given again twice a second, and the rhythm of the movement was measured: a unit in view moved
-every 17 to 31 ms, a unit out of view every 77 ms, by 0.13 cells. So the mechanism of DESYNC.md 4.1 is **measured**.
+every 17 to 31 ms, a unit out of view every 77 ms, by 0.13 units. So the mechanism of DESYNC.md 4.1 is **measured**.
 
 Three rounds of the battle of 5.5 (looking client against client that looks away; then the two exchanged; then all away):
 
@@ -404,8 +411,8 @@ Three rounds of the battle of 5.5 (looking client against client that looks away
 | --- | --- | --- |
 | steps per unit and second | 12.7 to 13.4 | 9.6 to 11.0 |
 | median distance to the host after 10 s | 0.26, 0.27 | 0.15, 0.16, 0.22, 0.27 |
-| more than 1 cell after 20 s | 17 %, 21 % | 14 %, 20 %, 18 %, 20 % |
-| more than 4 cells | 0 % | 0 % |
+| more than 1 unit after 20 s | 17 %, 21 % | 14 %, 20 %, 18 %, 20 % |
+| more than 4 units | 0 % | 0 % |
 
 **No effect of the camera on the error was found** in this small battle. Few rounds: an effect of a few points would not
 have been seen, and long ways and crowds were not tried.
@@ -429,7 +436,7 @@ The program of the host was stopped.
   client 1. No value jumped. Before the change 12 % of the units had other hit points on client 2 than on the old host;
   these became the truth.
 - The centre was destroyed on both at the same time. In the end the same 68 units lived on both. 7 % stood more than
-  one cell apart and 10 % had other hit points, and this did not change any more in the last minute.
+  one unit apart and 10 % had other hit points, and this did not change any more in the last minute.
 - The 12 barracks of the player who left lost their 40000 points on the new host within about 12 s. The other client
   showed them **unhurt until they fell**. This is the demolition of 2.2, now measured.
 
@@ -446,13 +453,13 @@ The battle of 5.5, nine rounds with the port as host and two originals as client
 | 30 s | 35.1 (3.6) | 33.0 (3.4) | -6.0 % |
 
 No difference beyond chance. The value at 15 s stands out a little (t = 2.3), which is not unusual among five. The errors
-of the clients are the same too: after 30 s 15 to 17 % are more than one cell away (16 % with the original) and 38 % show
+of the clients are the same too: after 30 s 15 to 17 % are more than one unit away (16 % with the original) and 38 % show
 other hit points (33 %). Host frames were 16 to 22 ms with the port and 16 ms with the original.
 
 ### 5.12 Clients strike the wrong target
 
 **What was seen.** In matches of another test (2 x 2000 units) a castle stood at full hit points on the host, while the
-clients counted it down in steps of 30. The attackers were 40 to 71 cells away, in a fight with a man.
+clients counted it down in steps of 30. The attackers were 40 to 71 units away, in a fight with a man.
 
 **Why** (read, places given):
 
@@ -475,7 +482,7 @@ clients counted it down in steps of 30. The attackers were 40 to 71 cells away, 
 So it is not the package that fails. **The client itself overwrites the right target.** Shooters stop after every shot,
 so they lose the target at once; pikemen strike without a stop and stay nearly right. In a replay the state never runs.
 
-**Proven by switching.** 20 attackers of one kind, ordered at a castle 46 cells away; on their way 30 men with 4000 hit
+**Proven by switching.** 20 attackers of one kind, ordered at a castle 46 units away; on their way 30 men with 4000 hit
 points who do not strike back. 13 s each, one round per line, three originals. "Lost" is host / client 1 / client 2.
 
 | Attackers, switch | Castle lost | Men lost | Wrong target on client 1, client 2 |
@@ -505,16 +512,16 @@ from the beginning.
 
 | Package | Effect | Price | Side effects |
 | --- | --- | --- | --- |
-| action 9 with the unchanged tag and the target (flags 0x19) for men who strike | right target until the next attack ends, so it must be repeated | 11 bytes a unit (read: id 3, flags 1, tag 4, target 3). 144 men strike at a time in the large battle, at most 620: 3 kB/s, at most 14, for each client at two times a second | no new way: the distance to the host stayed 0.1 to 0.2 cells. `OnTagStates` runs again; an unchanged tag starts no animation (read, not looked at) |
+| action 9 with the unchanged tag and the target (flags 0x19) for men who strike | right target until the next attack ends, so it must be repeated | 11 bytes a unit (read: id 3, flags 1, tag 4, target 3). 144 men strike at a time in the large battle, at most 620: 3 kB/s, at most 14, for each client at two times a second | no new way: the distance to the host stayed 0.1 to 0.2 units. `OnTagStates` runs again; an unchanged tag starts no animation (read, not looked at) |
 | `ReadOrder` "attack this man" when the host makes such an order | right target for the whole fight with this man | about 23 bytes for each new victim (calculated) | the client's order list for the unit is cleared, and "hold ground" is switched off there; this list is what a new host goes on with |
 | `SendUnitHealth`, `SendBuildingHealth` | does not touch the cause, sets the result right each second | 0.9 kB/s | none known |
 
 
 **Units with a wrong target do not stand in wrong places.** Large battle of 5.7, both clients: 20 % of the striking units
-have no target on the client. Only 0.03 % of them are more than 4 cells away, against 0.9 % of those with the right
-target. They make up **0.1 % of all units beyond 4 cells**.
+have no target on the client. Only 0.03 % of them are more than 4 units away, against 0.9 % of those with the right
+target. They make up **0.1 % of all units beyond 4 units**.
 All units without a target on the client, also those that stand or walk, are 25 % of the units and 3 to 5 % of those
-beyond 4 cells. The error goes into the hit points, not into the places.
+beyond 4 units. The error goes into the hit points, not into the places.
 
 ### 5.13 `KeepHostTarget`: a port as client that keeps the host's target
 
@@ -686,6 +693,20 @@ Measured with the logs of 5.14, angle on the client against the host at the same
 - Reason: a client turns to the host's place and target by itself, and a client starts a turn during an attack when the
   angle is off (units/unit.inc/ontagstates.inc:519-535). The host's angle comes only with the end of a turn or a shot.
 
+**But it changes the next walk.** A man turns while he walks (0x7D31F8: turn, then a step in the new direction), so another
+start angle is another arc. Tested with two originals, each with its own game, equal steps and orders (as in 5.17, 2):
+96 men at 96 places, in the second copy every fourth man turned by 45, 90 and 180 degrees before the order.
+
+| Turned by | 1.6 s after the order, median / worst | 12 s | after a second order, 14 s |
+| --- | --- | --- | --- |
+| 0 (control) | 0 / 0, equal to the last bit | 0 / 0 | 0 / 0 |
+| 45 degrees | 0.27 / 1.14 units | 0.23 / 1.05 | 0.24 / 1.11 |
+| 90 degrees | 0.65 / 1.18 | 0.52 / 0.90 | 0.81 / 1.09 |
+| 180 degrees | 0.72 / 1.52 | 0.59 / 0.94 | 0.89 / 1.54 |
+
+So a wrong angle after a fight costs as much as the wait for the path (5.17) and does not heal on the way. No man took
+another detour in this test. How large its share is in a battle was not measured.
+
 ### 5.16 A script that saves a replay stops the game
 
 `UserProfileSaveReplay`, called by a script in the state `DoProgress`, stops the original and the port for ever. The state
@@ -715,11 +736,11 @@ last bit. The tag "walk" is seen 0 to 45 ms after the host.
 
 **The first difference is the wait for the path.** The planner runs once per round of the global machine (section 4), and
 each copy has its own rhythm: the plan comes 0 to 373 ms after the request. The man who gets it first starts first.
-One man, o1: request at 27.32 on all copies, plan after 328 / 0 / 0 ms. From then on the copies are 0.2 to 0.5 cells
+One man, o1: request at 27.32 on all copies, plan after 328 / 0 / 0 ms. From then on the copies are 0.2 to 0.5 units
 apart and stay so on a straight way.
 
 Without the thread for the player machines the plan comes in the next step (22 ms at most, once 43). In m1 the 24 men
-were then 0.03 to 0.08 cells apart after 5 to 20 s, in o1 0.21 to 0.29, in p1 0.2 to 0.5 (medians). It is a setting of the
+were then 0.03 to 0.08 units apart after 5 to 20 s, in o1 0.21 to 0.29, in p1 0.2 to 0.5 (medians). It is a setting of the
 original's profile too. What it costs in a large battle was not measured.
 
 **Paths** (o1, p1 and m1, host against each other copy, 1,821 pairs of plans):
@@ -728,12 +749,12 @@ original's profile too. What it costs in a large battle was not measured.
 | --- | --- | --- | --- | --- |
 | all equal: the man and all others in the round | 1,118 | 1,118 | 0 | 0 |
 | the man equal, others in the round not | 358 | 355 | 0 | 3 |
-| the man stands elsewhere (up to 0.9 cells, one man 43) | 345 | 5 | 336 | 4 |
+| the man stands elsewhere (up to 0.9 units, one man 43) | 345 | 5 | 336 | 4 |
 
 - Equal input always gave an equal path, also between port and original.
 - The path of a man depends on who else is planned in the same round: the men with a goal in the same zone share one
   route, and what is cut from its ends for the first one is kept for the next ones (0x7E0D8C). So the order in which the
-  requests fall into the rounds can change a path. Seen in 3 of 358 pairs, by 0.3 to 1.4 cells.
+  requests fall into the rounds can change a path. Seen in 3 of 358 pairs, by 0.3 to 1.4 units.
 - A blocked goal: each copy moves the goal to the next free place, and the host sends its own in the next package. If
   nothing free is near for any man of the round, each copy takes a **random** place in the cell (0x7E0D8C, `Random`);
   the host's place then overwrites it (read).
@@ -743,9 +764,9 @@ detour into the path when it touches a rock or a tree. Whether it does, and whic
 place. In four matches 27 of 1,041 walks had a detour on some copy; only 7 were the same on all three. The worst case came
 twice, for the same man at the same rock, in p1 and in m1, so **also between three originals**: one copy added 72 points to
 his path, the others 6 or none, from places 0.02 to 0.1 apart. The path was equal until then. After 30 s he was
-**27 cells away**, after the next order 43. This is the mechanism that turns a tenth of a cell into a man at another place.
+**27 units away**, after the next order 43. This is the mechanism that turns a tenth of a unit into a man at another place.
 
-**Collisions add little.** Men do not block each other, they push by about 0.01 cells a contact.
+**Collisions add little.** Men do not block each other, they push by about 0.01 units a contact.
 
 | apart from the host at the same game time, median / worst | 5 s | 10 s | 20 s |
 | --- | --- | --- | --- |
@@ -756,12 +777,12 @@ his path, the others 6 or none, from places 0.02 to 0.1 apart. The path was equa
 The difference is there before the first contact and does not grow in the crowd. The lists of the cells have other
 contents after 5 s (one to two thirds of them equal, later fewer), and 1 to 6 % of the pairs stand in another order. The counter of blocked
 steps (+0x84) stayed 0 on all copies in every look (6 a second), so "who gives way" was never decided by it. The man in
-the way was pushed by 0.01 to 0.03 cells.
+the way was pushed by 0.01 to 0.03 units.
 
 **Would a fixed step solve it?**
 
 1. *A fixed step alone: no.* f1: step of 0.0328 game seconds on all three, and the player machines without their thread, so
-   the plan came one step after the request. The men were 0.02 to 0.1 cells apart (o1: 0.2 to 0.3), but none was equal
+   the plan came one step after the request. The men were 0.02 to 0.1 units apart (o1: 0.2 to 0.3), but none was equal
    to the last bit after the first step. Two reasons: the order arrives in another step, and a man out of view moves in
    every third step only, so his first step is cut at another place. The engine's own switch for a fixed step
    (cadencer +0x70) also lets the real clock in: the start of a walk is measured with it (0x71108C, 0x7D1AA0).
@@ -771,12 +792,116 @@ the way was pushed by 0.01 to 0.03 cells.
    and port as well.** Orders were given without the random spread. A second
    test: 120 men on the way past the rock above, 1,900 steps, original and port equal to the last bit as well.
 3. *The same with another camera on one copy: no.* 182 of 252 men differed from the first step after the order, because
-   men in view move in every step (DESYNC.md 4.1). At the end 0.05 cells median, 0.27 at most.
+   men in view move in every step (DESYNC.md 4.1). At the end 0.05 units median, 0.27 at most.
 
 So the simulation itself is deterministic, and the port is the same machine. What differs is **when** things happen: the
 length of the step, the step in which an order and a plan arrive, and the camera. Lockstep needs all four: fixed step,
 orders with a step number, movement without regard to the view, one state of the random numbers. An original client can
 do none of them, so for mixed matches only correction by the host helps.
+
+### 5.18 What takes units apart in a large battle
+
+One against one, 2000 units on each side, 100 s of battle, three copies. On every copy the place, the state, the goal
+and the points of the way of every unit were written down ten times a second (`match.py --ways 1`). For each unit that
+got away from the host's place, `ways.py causes` looks for the time in which the distance grew and for what the two
+copies did then. Three matches as shipped: two with originals (seeds 7 and 8), one with ports (seed 7).
+
+**The orders are the same, the walking is not** (**measured**):
+
+- the goals of host and client are equal 99 % of the time, and most differences last 0.1 s, the way of the message;
+- the game clocks of the copies are 0.02 s apart or less in 90 % of the looks, once 0.15 s.
+
+So nothing is lost and no wrong order is given. The host sends goals and never places, and each copy brings the unit to
+the goal by itself. Shares of the time that units spend beyond a distance, by what brought them there:
+
+| What happens | beyond 1.5 | beyond 4 | beyond 16 | ports, beyond 4 |
+| --- | --- | --- | --- | --- |
+| a stop message names a foreign place | 9 % | 36 and 42 % | 64 % | 39 % |
+| both copies plan another way to the same goal | 9 % | 32 and 25 % | 31 % | 25 % |
+| the way comes earlier or later: one unit waits, or goes on along its old way | 18 % | 13 and 18 % | 5 % | 12 % |
+| coarse steps out of view, late start | 27 % | 6 and 5 % | 0 % | 8 % |
+| a detour round an obstacle on one copy only | 13 % | 8 and 9 % | 0 % | 12 % |
+| same way, what is left of an older difference; others | 24 % | 5 and 3 % | 0 % | 4 % |
+| *all units beyond it, share of the time* | | *3.4 and 2.8 %* | *0.5 %* | *3.3 %* |
+
+(The first and the third column: originals, seed 7. The second: seeds 7 and 8.)
+
+**1. The foreign place: a mistake in the attack script** (**read** and **proven by switching**). When a unit that walks
+to its enemy may strike, `_unit_TryAttack` stops it: `SetTagStates` writes the unit's own place into the goal (STP) and
+sets `sync_stp`, "client, compare your place" (lib/unit.script:8359). At its end the same function writes the place of
+the enemy into the goal (8447). Both leave in one message. The client's unit still walks, finds itself too far from "the
+host's place", drops its way and walks straight to the enemy (units/unit.inc/ontagstates.inc:631-666), while the host's
+unit stands. One stop in five carries a foreign place (7,922 of 39,018 with seed 7, 7,278 of 38,655 with seed 8). Mostly
+the next message comes before the unit has gone far; 570 to 670 times in a match and client it went more than 2 units
+(ports: 780 to 800), at worst 29.
+
+**2. Another way for the same goal: the amplifier** (**measured**). The planner answers a small difference of the start
+with a large one of the way, because it chooses corners and sides of obstacles. Ways with a bend that differ by more
+than 1.5 units (and the distance of the starts):
+
+| The unit starts on both copies | originals | ports | ports, all causes off |
+| --- | --- | --- | --- |
+| less than 0.05 apart | 3.0 and 2.9 % | 5.2 and 2.5 % | 0.7 and 0.8 % |
+| 0.05 to 0.2 | 5.1 and 5.4 % | 6.2 and 6.5 % | 3.1 % |
+| 0.2 to 1 | 12.1 and 11.3 % | 13.1 and 12.0 % | 10.4 % |
+
+Nine tenths of the units that got beyond 4 this way had started 0.2 or more apart. So something else makes a small
+difference first (3, 4 and 5 do), and the next plan enlarges it (**concluded**, not followed unit by unit). That equal
+starts give other ways at all comes at least partly from the memory of the planner (**read**): whoever goes round an
+obstacle first numbers the cells round it (0x7DF9D0), the numbers stay until something is built or destroyed there, and
+they decide on which side the next man passes. Results are also handed from man to man in a round (`HeadLimit`,
+`TailLimit` in 0x7E0D8C). Trial builds of the port: without the handing on 0.7 and 4.7 % of the equal starts gave other
+ways, without both 1.4 and 1.5 %. Alone this did not lower the share of units beyond 4 (3.8 % without both), because few
+of them start equal. These builds are trials and not in the tree.
+
+**3. The moment of the plan.** Every copy plans in its own beat (5.17): the way comes 0.3 s after the goal in the
+median, 0.5 s in 90 %, and on two copies 0.1 s apart in the median, 0.3 s in 90 %, 0.5 s in 99 %. Until then a unit
+stands or goes on along its old way, often away from the new goal.
+
+**4. Coarse steps** (**measured**, the reason **read**). Out of view a client moves a unit mostly every 0.3 to 0.5 s, by
+0.6 units and a horse by 1.1; the host every 0.1 to 0.2 s. On average, view included, 0.39 s against 0.16 s. The
+interval goes from 0.6 s in peace to 0.2 s at war, and "war" is measured by the searches for an enemy
+(progress/progress.inc/nothing.inc:453-466). Only the host searches (units/unit.inc/nothing.inc:96-111), so for a client
+it is always peace.
+
+**5. The stop.** A client's unit that is nearer than 1.0 to the host's place (1.25 in close combat, 2.0 for shooters)
+stops where it is, and nothing corrects a unit that stands. Of the pairs that both stand 28 % are more than 0.5 apart, 7
+% more than 1, 0.2 % more than 4.
+
+**Switched off one by one** (each match once unless marked; the same armies, places and orders):
+
+| | beyond 1 | beyond 4 | beyond 16 | its own share beyond 4 |
+| --- | --- | --- | --- | --- |
+| originals as shipped, seed 7 | 25.7 % | 3.40 % | 0.49 % | |
+| without the foreign place (`--without foreignplace`) | 25.4 % | 2.30 % | 0.20 % | 36 % to 0 |
+| originals as shipped, seed 8 | 23.9 % | 2.77 % | 0.48 % | |
+| without the foreign place, seed 8 | 23.1 % | 1.54 % | 0.13 % | 42 % to 0 |
+| with equal steps (`--without coarsesteps`) | 18.4 % | 3.32 % | 0.85 % | 6 % to 1 % |
+| planner in every frame (`--thread 0`) | 23.5 % | 3.45 % | 0.86 % | 13 % to 0.5 % |
+| ports as shipped | 24.5 % | 3.26 % | 0.58 % | |
+| **ports with all of it off, and the planner without memory** | **9.8 %** | **0.92 %** | **0.08 %** | |
+
+Each cause goes away when it is switched off. For the foreign place the sum fell in both pairs of matches. For equal
+steps and for the planner in every frame the sum beyond 4 did not fall: in these two matches the foreign place took
+units beyond 4 more often (814 and 835 times, 485 to 650 in the matches with it that ran otherwise as shipped or with
+another planner). Whether that is chance or an effect cannot be said from one match each. In the match with
+the planner in every frame the host showed an error box when the battle was over (`WriteMove:psquad=nil` in its log).
+
+With everything off seven tenths of the time beyond 4 are gone, in unit seconds of both clients:
+
+| Ports, beyond 4 | as shipped | all off |
+| --- | --- | --- |
+| foreign place | 11,800 | 0 |
+| another way, or a detour on one copy | 11,200 | 7,700 |
+| the way earlier or later | 3,700 | 70 |
+| coarse steps, late start | 2,300 | 330 |
+| the rest | 1,200 | 490 |
+
+So the amplifier stays: the starts are still 0.2 to 1 apart, which the stop rule (5) allows, and a plan makes more of
+it.
+
+**Not a cause:** lost or wrong orders (1 % of the time), the game clock, damage, the map, contacts (5.17). Rocks and
+trees are not the main source of large distances, as 5.17 suggested, but 8 to 12 %.
 
 ## 6. What is still open
 
@@ -804,9 +929,10 @@ calculated from 9 bytes for a unit or building unless marked.
 | 4 | the state at a host change | ranks 1 and 2 keep all clients close to the host, so the new host starts with nearly right values | A | none | low |
 | 4a | clients strike the wrong target (5.12) | **port client**: `KeepHostTarget`, the state at the end of a blow is not run. **Built and measured** (5.13) | A, on the client's side: works with any host | none | low: the state is not meant for clients |
 | 4b | the same, for original clients | port host: `RepeatTarget`, the target with every attack tag and once more a second later. **Built and measured** (5.14) | A | at most 0.13 kB/s with 80 men in a fight (measured) | low; very good for shooters, no gain in close combat, there rank 1 |
+| 4d | a stopped unit is sent with the enemy's place (5.18) | the attack script leaves the goal of a stopped unit alone, or a port host sends the unit's own place. **Tried in the script** (`--without foreignplace`): units beyond 4 from 3.4 to 2.3 % and from 2.8 to 1.5 % | A | none | low; the host's unit keeps its own place as goal while it stands |
 | 5 | beat of the global scripts hangs on the frame time | fixed beat of 3 to 8 rounds per second (4.2) | A for the host | none expected | medium: not tested in play; helps only hosts below about 30 frames |
 | 6 | the same, one round per frame | turn the worker off | A for the host | 0 to 3 ms per frame in a large battle | medium: computer players learn about the enemy 18 times as often |
-| 7 | a slow client is 2 cells behind | step in fixed time on that client | B | processor time on a computer that has none left | high |
+| 7 | a slow client is 2 units behind | step in fixed time on that client | B | processor time on a computer that has none left | high |
 | 8 | pieces of a falling building | common `uniqrnd` | B | none | low, but only the picture gains (5.9) |
 | 9 | trees, fields, prices | send at a host change | B | one large package | medium |
 | 10 | random target search, capture, hunger | nothing to do: the host decides and sends | – | – | – |

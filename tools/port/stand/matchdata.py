@@ -5,8 +5,8 @@
   matchdata.py compare [client=N] <files>   with and without protections: mean and spread over the matches
   matchdata.py box <box1.pkl>            the package a client had in hand when a message box opened
 
-Distances are in cells, times in seconds of the computer's clock unless it says game time. A client's unit is compared
-with the host's unit of the same unique id at the same moment of the clock."""
+Distances ("cells" in the labels) are units of length of the game, times in seconds of the computer's clock unless it says
+game time. A client's unit is compared with the host's unit of the same unique id at the same moment of the clock."""
 import bisect
 import collections
 import json
